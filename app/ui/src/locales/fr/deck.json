@@ -1,0 +1,54 @@
+{
+  "controls": {
+    "title": "Commandes Steam Deck",
+    "summary": "Configure les boutons arrière pour les menus Loner-Strike, la voix et les achats.",
+    "where": "En Mode Jeu, ouvre Counter-Strike dans ta bibliothèque, sélectionne l'icône de manette, puis « Modifier la configuration ». Si ta configuration n'a pas encore de touches clavier, pars du modèle Steam « Clavier (WASD) et souris ». Configure ensuite ces boutons et garde le reste :",
+    "button": "Bouton",
+    "key": "Touche",
+    "does": "À quoi il sert",
+    "rows": {
+      "l4": {
+        "button": "L4 (arrière, en haut à gauche)",
+        "key": "F3",
+        "does": "Menu Loner-Strike : modes, maps, bots, match"
+      },
+      "r4": {
+        "button": "R4 (arrière, en haut à droite)",
+        "key": "F4",
+        "does": "Menu rapide"
+      },
+      "l5": {
+        "button": "L5 (arrière, en bas à gauche)",
+        "key": "K",
+        "does": "Maintenir pour parler au micro"
+      },
+      "r5": {
+        "button": "R5 (arrière, en bas à droite)",
+        "key": "B",
+        "does": "Menu d'achat"
+      },
+      "dpad": {
+        "button": "Croix directionnelle haut, droite, bas, gauche",
+        "key": "1 2 3 4",
+        "does": "Armes, et les premiers choix des menus"
+      },
+      "lpad": {
+        "button": "Pavé tactile gauche en menu radial",
+        "key": "5 6 7 8 9 0 Y",
+        "does": "Les autres choix des menus (8 retour, 9 suite, 0 fermer) et le chat"
+      },
+      "view": {
+        "button": "Bouton Vue (à gauche de l'écran)",
+        "key": "Tab",
+        "does": "Scores"
+      }
+    },
+    "chat": "Chat et /commandes : appuie sur Y pour le chat, puis Steam + X pour le clavier. Tape, puis appuie sur Entrée sur le clavier.",
+    "rest": "Le menu d'achat accepte aussi un clic sur le pavé tactile. Plus de détails dans la doc."
+  },
+  "keyboard": {
+    "title": "Ouvrir le clavier Steam quand tu touches une zone de texte",
+    "note": "Sur l'écran tactile. Steam + X l'ouvre à tout moment.",
+    "noteGameMode": "En Mode Jeu, aussi quand tu cliques dessus avec le pavé tactile. Steam + X l'ouvre à tout moment."
+  }
+}

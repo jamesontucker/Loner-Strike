@@ -121,7 +121,6 @@
   "documentCouldntLoaded": "Dit document kon niet worden geladen.",
   "fileReadSaveCopy": "Dit bestand is alleen-lezen: sla eerst een kopie op in “Mijn plugins” en probeer het dan",
   "tryGameSeeRun": "Probeer {{name}} in je spel om hem hier te zien draaien. Oudere regels erover verschijnen ook.",
-  "tryMyGame": "Uitproberen in mijn spel",
   "typeName": "Typ een naam.",
   "useLettersNumbers": "Gebruik letters, cijfers, - en _.",
   "useLettersNumbersName": "Gebruik alleen letters, cijfers, - en _ in de naam (geen spaties).",
@@ -159,6 +158,8 @@
   "menuPlayersOpenGuns": "Een menu dat spelers met /guns openen en waaruit ze kiezen.",
   "timer": "Timer",
   "somethingEveryMinuteOnce": "Iets elke minuut, en één keer 5 seconden nadat een speler joint.",
+  "weaponTemplate": "Eigen wapen",
+  "weaponTemplateBlurb": "Reageert op eigen wapens uit de Wapenstudio: een treffer, een kill, en een item dat opgepakt of gebruikt wordt.",
   "nameWord": "naam",
   "fromIncludeFilesCount_one": "Uit {{count}} include-bestand in je spel, loner.inc en ls_components.inc. {{nothing}}",
   "fromIncludeFilesCount_other": "Uit {{count}} include-bestanden in je spel, loner.inc en ls_components.inc. {{nothing}}",
@@ -176,9 +177,8 @@
     "game": "Plugins van het spel",
     "include": "Include-bestanden"
   },
-  "barInfo": "Opslaan bewaart de vorige versie (“Geschiedenis”). “Compileren” controleert hem; “Uitproberen in mijn spel” zet hem in je spel en herstart de map. {{save}} slaat op, {{compile}} compileert.",
+  "barInfo": "Opslaan bewaart de vorige versie (“Geschiedenis”). “Compileren” controleert hem; “Playtest” zet hem in je spel en herstart de map. {{save}} slaat op, {{compile}} compileert.",
   "noHistory": "Nog geen eerdere versies: die worden bewaard vanaf de eerste keer dat het bestand hier wordt opgeslagen.",
-  "communityShareNote": "Community neemt geen plugins aan. Wil je er een delen, post de .sma dan zelf op GameBanana of AlliedModders ({{show}} onder “Meer”). Wil je hier een modus delen, maak hem dan in de <studio>Spelmodusstudio</studio>.",
   "wholePlugin": "hele plugin",
   "fromTemplate": "vanuit een sjabloon",
   "guideWhat": {
@@ -255,5 +255,8 @@
     "definedOnLine": "Gedefinieerd op regel {{line}} van dit bestand."
   },
   "draftFiles_one": "{{count}} pluginbestand",
-  "draftFiles_other": "{{count}} pluginbestanden"
+  "draftFiles_other": "{{count}} pluginbestanden",
+  "publishNo": "Community neemt geen plugins aan: niets dat code uitvoert, wordt daar gedeeld. Zet de .sma zelf op GameBanana of AlliedModders (“Tonen in…” onder “Meer”), of maak de modus in de Spelmodusstudio om hem te publiceren.",
+  "sendNo": "Plugins gaan van hieruit niet naar servers: “Exporteren…” maakt het bestand dat je er zelf op zet.",
+  "exportMenuNote": "Een bestand met de plugin, om naar iemand te sturen of op een server te zetten"
 }

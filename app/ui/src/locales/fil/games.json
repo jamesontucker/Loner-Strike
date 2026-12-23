@@ -24,13 +24,13 @@
     "4": "Mga baguhan: mabagal mag-react, spray nang spray at madalas magmintis",
     "1": "Karaniwang public server: ilang matalas, karamihan karaniwan, may ilang mahina",
     "8": "Magkakaiba lahat, mula baguhan hanggang sobrang galing. Hawak ng suki ang level niya",
-    "9": "Barkada sa comshop: lahat ng level, maraming asaran, at sama-samang naglalaro",
-    "2": "Solidong player na nagtutulungan bilang team",
+    "9": "Barkada sa comshop: lahat ng level, maraming asaran, at sama-samang naglalaro, may mas simpleng playbook ng panahong iyon sa mga map na walang sarili mong Tactics",
+    "2": "Solidong player na nagtutulungan bilang team. Sa mga map na walang sarili mong Tactics, mas simpleng playbook ng panahong iyon ang ginagamit nila",
     "3": "Bihasa: mabilis, tumpak, maiikling burst",
     "10": "Magaling mag-aim, mabagal at sistematiko. Madalas mag-camp at bihirang magsalita",
-    "5": "Sobrang galing at nakatutok. Nagba-bunnyhop sa pagitan ng laban",
+    "5": "Sobrang galing at nakatutok. Nagba-bunnyhop sa pagitan ng laban at ginagamit ang mga pro playbook ng panahong iyon sa mga map na walang sarili mong Tactics",
     "6": "Server ng mga hacker: lahat nandadaya (wallhack, aimbot, spinbot, triggerbot), kanya-kanyang paraan",
-    "7": "Lahat naka-max. Halos bawat bala na malapit sa iyo ay headshot"
+    "7": "Lahat naka-max. Halos bawat bala na malapit sa iyo ay headshot, at ginagamit nila ang mga pro playbook ng panahong iyon sa mga map na walang sarili mong Tactics"
   },
   "botsNote": {
     "waiting": "Sasali ang mga bot kapag may sumali",

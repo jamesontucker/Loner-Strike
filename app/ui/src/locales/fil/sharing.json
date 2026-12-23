@@ -34,6 +34,7 @@
     "acceptedAnInvite": "Tinanggap ang isang imbitasyon",
     "madeAnInviteForA": "Gumawa ng imbitasyon para sa isang Moderator",
     "typedInTheConsole": "Nag-type sa console: {{command}}",
+    "changedTheChatCommands": "Binago ang mga chat command",
     "changedTheModesInThe": "Binago ang mga mode sa botohan ng mode",
     "changedA5v5Match": "Binago ang isang 5v5 match",
     "sent": "Ipinadala ang {{cmd}}",
@@ -48,7 +49,8 @@
     "mutedAPlayer": "Na-mute ang isang player",
     "setFor": "Itinakda ang {{cvar}} sa {{value}} para sa {{mode}}",
     "setTo": "Itinakda ang {{cvar}} sa {{value}}",
-    "changedAModeSetting": "Binago ang isang setting ng mode"
+    "changedAModeSetting": "Binago ang isang setting ng mode",
+    "madeAChange": "Gumawa ng pagbabago"
   },
   "controlRoute": {
     "serviceUrl": "Service URL",

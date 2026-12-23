@@ -1,0 +1,192 @@
+{
+  "title": "Letöltések",
+  "button": "Letöltések",
+  "buttonLabel_one": "Letöltések: {{count}} folyamatban, {{pct}}%",
+  "buttonLabel_other": "Letöltések: {{count}} folyamatban, {{pct}}%",
+  "buttonWaiting": "Letöltések: várakozás az újrapróbálásra",
+  "close": "Bezárás",
+  "pause": "Szünet",
+  "resume": "Folytatás",
+  "pausing": "Szüneteltetés…",
+  "resuming": "Folytatás…",
+  "pauseAll": "Összes szüneteltetése",
+  "resumeAll": "Összes folytatása",
+  "cancel": "Letöltés megszakítása",
+  "cancelling": "Megszakítás…",
+  "cancelAsk": "{{name}}: megszakítod a letöltést? Az eddig letöltött rész ({{got}} / {{size}}) törlődik, és a funkció kikapcsol. Kapcsold be újra, hogy elölről letöltse.",
+  "pausedAt": "Szüneteltetve: {{pct}}%",
+  "of": "{{pct}}% / {{size}}",
+  "starting": "Indítás…",
+  "paused": "Szüneteltetve",
+  "retrying": "Megszakadt a kapcsolat. Újrapróbálás…",
+  "lowSpace": "Szüneteltetve: kevés a hely. {{need}} szabad hely kell itt: {{place}}, de csak {{free}} van. Szabadíts fel helyet, és magától folytatja.",
+  "lowSpaceShort": "Szüneteltetve: kevés a hely",
+  "waitingRetry": "Várakozás az újrapróbálásra: {{list}}",
+  "note": "A letöltések maguktól folytatódnak, amíg a Loner-Strike nyitva van, és legközelebb ott folytatják, ahol abbamaradtak.",
+  "manage": "Letöltések és funkciók",
+  "nothing": "Nincs folyamatban letöltés.",
+  "failed": "Nem sikerült módosítani a letöltéseket.",
+  "what": {
+    "ai": "MI-beszélgetés",
+    "speech": "a beszédmodell",
+    "orders": "a parancsmodell",
+    "live": "az élő mondatok hangmodellje"
+  },
+  "page": {
+    "title": "Letöltések és funkciók",
+    "note": "Minden, amit a Loner-Strike erre a gépre letölt, egy helyen. A játékod és az itteni szervereid közösen használják.",
+    "machine": "Ez a gép: {{cores}} szál · {{ram}} memória",
+    "machineGpu": "Ez a gép: {{cores}} szál · {{ram}} memória · {{gpu}}",
+    "noCard": "nincs használható videokártya",
+    "loadFailed": "Nem sikerült betölteni a letöltéseket. Próbáld újra egy kicsit később.",
+    "runFull": "Teljes telepítés futtatása",
+    "autoOn": "A funkciók bekapcsolása, amikor a letöltésük befejeződik",
+    "autoOnNote": "Ha ez ki van kapcsolva, letöltődnek, és megvárják, hogy bekapcsold őket itt: Játék › Botok › MI és hang.",
+    "switchesIn": "Be- és kikapcsolni, illetve beállítani itt tudod őket: <bots>Játék › Botok › MI és hang</bots>.",
+    "downloaded": "Letöltve",
+    "notDownloaded": "Nincs letöltve",
+    "downloading": "Letöltés… {{pct}}%",
+    "unpacking": "Kicsomagolás…",
+    "download": "Letöltés",
+    "downloadSize": "Letöltés ({{size}})",
+    "remove": "Eltávolítás",
+    "removing": "Eltávolítás…",
+    "starting": "Indítás…",
+    "switching": "Váltás…",
+    "saving": "Mentés…",
+    "ai": "MI-beszélgetés",
+    "aiNote": "MI-alapú beszélgetés: a botok úgy válaszolnak, mint az igazi játékosok, és megértik, amit kérsz tőlük.",
+    "aiRemoveAsk": "Eltávolítod erről a gépről: {{name}} ({{size}})? Az MI-beszélgetés kikapcsol, amíg újra le nem töltöd.",
+    "speech": "Beszédmodell",
+    "speechNote": "A „Beszélj a botokhoz” funkcióhoz és az itteni szervereid hangparancsaihoz.",
+    "speechRemoveAsk": "Eltávolítod a beszédmodellt? A hangparancsok minden itteni szerveren kikapcsolnak, és a „Beszélj a botokhoz” is.",
+    "orders": "Parancsmodell",
+    "ordersNote": "Az MI-beszélgetéssel vagy a beszédmodellel érkezik: a botok bárhogy megfogalmazott parancsot megértenek.",
+    "ordersRemoveAsk": "Eltávolítod a parancsmodellt ({{size}})? A botok továbbra is követik az általuk ismert parancsokat.",
+    "pack": "Bot-hangcsomag",
+    "packNote": "A botok hangjai. Magától is megjön, amikor először hostolsz játékot.",
+    "packNotYet": "Még nem érhető el",
+    "live": "Élő mondatok hangmodellje",
+    "liveNote": "Elkészíti azokat a mondatokat, amik nincsenek a hangcsomagban, a bot saját hangján. Csak akkor fut, amikor itt hostolsz játékot.",
+    "liveRemoveAsk": "Eltávolítod a hangmodellt ({{size}})? Az élő mondatok kikapcsolnak. A hangcsomag marad.",
+    "kept": "Újratelepítéshez megtartott modok és pályák",
+    "keptNote": "Hogy újratelepítéskor ne kelljen újra letölteni őket.",
+    "light": "Könnyű",
+    "full": "Teljes",
+    "base": "Alap",
+    "small": "Kicsi",
+    "big": "Nagy",
+    "size": "{{name}} {{size}}"
+  },
+  "fit": {
+    "rec": "Ajánlott ehhez a géphez",
+    "ok": "Működik ezen a gépen",
+    "slow": "Lassú ezen a gépen"
+  },
+  "fitWhy": {
+    "card": "Videokártyával a legjobb",
+    "apple": "A chip grafikus egységén fut",
+    "measured": "Ezen a gépen mérve",
+    "memory": "Macen 16 GB memória kell hozzá",
+    "small-card": "A videokártya túl kicsi hozzá",
+    "no-card": "Használható videokártya kell hozzá"
+  },
+  "linkGetMore": "MI-funkciók és egyéb letöltések: Letöltések és funkciók",
+  "linkBots": "Letöltések, méretek és eltávolítás: Beállítások › Letöltések és funkciók",
+  "specs": {
+    "needs": "Mi kell hozzá:",
+    "here": {
+      "rec": "Jól fut ezen a gépen:",
+      "ok": "Működik ezen a gépen:",
+      "slow": "Lassú ezen a gépen:",
+      "no": "Nem fut ezen a gépen:"
+    },
+    "why": {
+      "measured": "egy parancs itt {{ms}} ms alatt ment le.",
+      "card": "a videokártyán fut ({{gpu}}).",
+      "cpu": "a processzoron fut ({{cores}} szál).",
+      "few-threads": "{{cores}} szál, így kicsit lassabb.",
+      "apple": "egy 16 GB-os Apple chip gyorsan futtatja.",
+      "not-measured": "akkor választja, ha a kicsi már futott itt, és kiderült, hogy elég gyors.",
+      "fits": "{{cores}} szál és {{ram}} memória.",
+      "full-fits": "a Teljes változatot is elbírja, ami jobban beszél.",
+      "below-min": "{{cores}} szál és {{ram}} memória kevesebb, mint ami kell neki.",
+      "near-min": "{{cores}} szál és {{ram}}: elég, kicsit kevesebb az ajánlottnál.",
+      "any": "nem fut semmi, a mondatok előre elkészültek.",
+      "no-avx2": "a processzor nem támogatja az AVX2-t (2013 előtti Intel, 2015 előtti AMD).",
+      "live": {
+        "measured": "egy itt készült mondat időben elkészült.",
+        "apple": "egy 16 GB-os Apple chip kb. fél másodperc alatt készít el egy mondatot.",
+        "memory": "Macen 16 GB memória kell hozzá.",
+        "card": "a(z) {{gpu}} kártyán elfér.",
+        "small-card": "a(z) {{gpu}} kártyának túl kevés a saját memóriája hozzá; a processzoron egy mondat kb. 5 mp.",
+        "no-card": "nincs használható videokártya; a processzoron egy mondat kb. 5 mp.",
+        "measuredSlow": "egy itt készült mondat több mint 3 mp-ig tartott, így a botok a csomag mondatait mondják, a többit begépelik."
+      }
+    },
+    "more": "Minimális, ajánlott és lassabb gépek",
+    "min": "Minimum:",
+    "rec": "Ajánlott:",
+    "weaker": "Lassabb gépen:",
+    "measured": "Mérve ezen:",
+    "estimated": "(a mérésekből becsülve)",
+    "feature": {
+      "orders_small": {
+        "name": "Parancsértés (kicsi)",
+        "short": "A legtöbb PC-n működik. Videokártyával gyorsabb, de nem kell hozzá.",
+        "min": "AVX2-es processzor (Intel 2013-tól, AMD 2015-től), 2 szabad szál és 4 GB memória; 0,4 GB lemezhely. Videokártya nem kell.",
+        "rec": "4 szál és 8 GB, vagy bármilyen videokártya 1 GB szabad memóriával: a parancsokat jóval fél másodperc alatt megérti.",
+        "weaker": "Ha egy parancsot 1,5 mp alatt nem ért meg, a játék saját kifejezésillesztője kapja meg, így az egyszerű parancsok, mint a „hold B” vagy a „rush A”, így is működnek. AVX2 nélkül minden parancsot a kifejezésillesztő olvas."
+      },
+      "orders_big": {
+        "name": "Parancsértés (nagy)",
+        "short": "Többet megért. Legjobb 2 GB szabad memóriájú videokártyával vagy 16 GB-os Apple chippel.",
+        "minDisk": "AVX2-es processzor, 4 szál és 8 GB memória; {{disk}} lemezhely.",
+        "rec": "2 GB szabad memóriájú videokártya (parancsonként kb. 40 ms), vagy 16 GB-os Apple chip. Csak processzoron 0,6–1,3 mp.",
+        "weaker": "Csak ott választja, ahol kb. egy másodperc alatt válaszol; máshol a kicsi megy, és az 1,5 mp alatt meg nem értett parancs a kifejezésillesztőhöz kerül."
+      },
+      "ai_light": {
+        "name": "MI-beszélgetés (Könnyű)",
+        "short": "Az elmúlt tíz év legtöbb PC-jén működik: 4 szál és 8 GB memória.",
+        "min": "4 processzorszál és 8 GB memória (futás közben kb. 1,2–1,6 GB-ot használ); 0,55 GB lemezhely. Videokártya nem kell: bármilyen 64 bites processzoron fut, és a hozzá leggyorsabb buildet választja.",
+        "rec": "8 szál: egy válasz kb. 1–2,5 mp. Olyan videokártyán, amin elfér (Vulkan: NVIDIA, AMD vagy Intel; kb. 1 GB az élő hangmondatok és a parancsmodell mellett) kb. 0,2 mp. Egy Apple chip kb. egy tized másodperc alatt válaszol.",
+        "weaker": "Ha egy válasz nem készül el időben, írott sor lesz belőle, így a botok mindig válaszolnak; lassabb gépen több válasz lesz írott sor."
+      },
+      "ai_full": {
+        "name": "MI-beszélgetés (Teljes)",
+        "short": "Erős processzor kell hozzá (12 szál és 16 GB memória, 16 szál ajánlott), vagy egy videokártya kb. 2 GB szabad memóriával.",
+        "min": "6 mag / 12 szál és 16 GB memória (futás közben kb. 2,7 GB-ot használ); 1,3 GB lemezhely. Videokártya nem kell.",
+        "rec": "Videokártya kb. 2 GB szabad memóriával az élő hangmondatok és a parancsmodell mellett: egy válasz kb. 0,25 mp. Processzoron 8 mag / 16 szál és legalább 16 GB: kb. 1,5–3 mp. Egy Apple chip kb. 0,2 mp alatt válaszol.",
+        "weaker": "12 szál vagy 16 GB alatt is működik, de lassabban jönnek a válaszok, és több lesz belőlük írott sor: ott a Könnyű a jobb választás."
+      },
+      "voices_pack": {
+        "name": "Bothangok (a hangcsomag)",
+        "short": "Bármilyen gépen működik: a mondatok előre elkészültek.",
+        "minDisk": "Bármilyen gép; {{disk}} lemezhely.",
+        "rec": "Bármilyen gép.",
+        "weaker": "Nincs mit futtatni: a mondatok úgy szólnak, ahogy vannak."
+      },
+      "voices_live": {
+        "name": "Élő hangmondatok",
+        "short": "4 GB-os videokártya kell hozzá (6 GB ajánlott), vagy 16 GB-os Apple chip.",
+        "min": "Videokártya 4 GB saját memóriával (NVIDIA, AMD vagy Intel, Vulkanon keresztül), vagy egy 16 GB-os Apple M chip; 2,3 GB lemezhely.",
+        "rec": "Legalább 6 GB-os videokártya: egy mondat kb. fél másodperc (meccs közben 0,7 mp egy RTX 2080 Ti-n). Legalább 16 GB-os Apple M chip: kb. 0,5 mp.",
+        "weaker": "Processzoron egy mondat kb. 5 mp, ez túl lassú élőben: a botok azt mondják, ami a hangcsomagban van, a többit begépelik. Ha itt egy mondat 3 mp-nél tovább tart, az élő mondatok maguktól kikapcsolnak."
+      },
+      "speech_base": {
+        "name": "Beszélj a botokhoz (Alap)",
+        "short": "A legtöbb PC-n működik: 2015-ös vagy újabb processzor (AVX2-vel).",
+        "min": "AVX2-es processzor (Intel 2013-tól, AMD 2015-től) és 4 szál; 0,15 GB lemezhely. Videokártya nem kell.",
+        "rec": "Legalább 8 szál: egy rövid mondatot kb. 0,25–0,4 mp alatt hall meg. Videokártyával (Vulkan: NVIDIA, AMD vagy Intel) kb. egy tized másodperc.",
+        "weaker": "Kevesebb szállal tovább tart, mire megjelenik, amit mondtál (2 szálon kb. 0,7 mp). AVX2 nélkül nem fut: gépeld be inkább a parancsaidat."
+      },
+      "speech_small": {
+        "name": "Beszélj a botokhoz (Kicsi)",
+        "short": "Több szót hall meg helyesen. 16 szál kell hozzá (24 ajánlott), vagy egy videokártya.",
+        "min": "16 processzorszál AVX2-vel; 0,2 GB lemezhely.",
+        "rec": "Videokártya (Vulkan: NVIDIA, AMD vagy Intel): egy rövid mondat kb. 0,1 mp (meccs közben 0,3 mp, a mondat végét is beleértve). Processzoron legalább 24 szál: kb. 0,7 mp.",
+        "weaker": "16 szál alatt egy mondatot kb. 2 mp alatt hall meg: ott az Alap a jobb választás."
+      }
+    }
+  }
+}

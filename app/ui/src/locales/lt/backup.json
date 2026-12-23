@@ -5,8 +5,19 @@
     "bans": "Užbaninti žaidėjai ir IP bei nutildymai",
     "rotation": "Žemėlapių ciklas, kiekvieno režimo rotacija ir mėgstami žemėlapiai",
     "plugins": "Pluginai, kuriuos pridėjai puslapyje „Modai“",
+    "creations": "Ginklai, klasės, būtybės ir bangos iš studijų kartu su jų modeliais ir garsais, Žaidimo režimų studijos grafai ir režimų nustatymai, Pluginų studijos kodas ir Skinų studijos skinai",
     "content": "Tavo pridėti žemėlapiai, modeliai ir garsai, raundų muzika ir skinai bei GameBanana atsisiuntimai. Tavo žaidime rankiniu būdu nukopijuoti žemėlapiai atskiriami nuo Valve žemėlapių tik tada, kai kuris nors čia esantis serveris turi Valve failus palyginimui",
     "mods": "Įdiegti režimai ir priedai"
+  },
+  "toBuild": {
+    "title": "Režimai, kuriuos reikia sukompiliuoti iš naujo",
+    "build": "Kompiliuoti",
+    "building": "Kompiliuojama…",
+    "built": "Sukompiliuota: {{name}}. Jau gali žaisti.",
+    "done": "Sukompiliuota",
+    "failed": "Režime {{name}} pirma reikia ištaisyti problemas. Atidaryk jį Žaidimo režimų studijoje.",
+    "studio": "Atidaryti Žaidimo režimų studijoje",
+    "community": "Atidaryti Bendruomenę"
   },
   "prefsNote": "Atnaujinimų tikrinimas paleidus programą, serverių veikimas uždarius programą ir pranešimai apie prisijungimus bei pagalbininkus. Ne prieiga telefonu, pasirinktas žaidimas ar aplankai: jie priklauso šiam kompiuteriui.",
   "passwordsNote": "Konsolės (RCON) slaptažodis, prisijungimo slaptažodis, HLTV stebėtojų slaptažodis, Discord webhookai, svetainės būsenos tunelio žetonas ir slaptažodžiai nustatymų failuose (rcon_password ir sv_password faile server.cfg, adminų slaptažodžiai faile users.ini). Jie užrakinami čia pasirinktu slaptažodžiu, kurio paklausiama atkuriant.",

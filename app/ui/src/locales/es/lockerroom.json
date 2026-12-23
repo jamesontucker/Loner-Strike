@@ -1,0 +1,3905 @@
+{
+  "noAnswer": "{{name}} esperó tu respuesta. No contestaste antes de la siguiente noche, así que el clan lo tomó como:",
+  "noAnswerAll": "Nadie contestó antes de la siguiente noche, así que el clan lo tomó como:",
+  "ui": {
+    "why": "Qué está pasando",
+    "does": "Qué hace",
+    "nothing": "Solo palabras: no cambia nada",
+    "defaultNote": "Si no contestas antes de que empiece la siguiente noche, se elige la respuesta {{n}} por ti.",
+    "mustAnswer": "Contesta esto antes de que empiece la siguiente noche.",
+    "showEffects": "Mostrar qué hace cada respuesta",
+    "hideEffects": "Ocultar qué hace cada respuesta",
+    "waiting": "Esperando tu respuesta",
+    "cantAfford": "El fondo del clan tiene ${{fund}}: no alcanza para esta."
+  },
+  "fx": {
+    "feelUp": "A {{who}} le caes mejor",
+    "feelUpBig": "A {{who}} le caes mucho mejor",
+    "feelDown": "A {{who}} le caes peor",
+    "feelDownBig": "A {{who}} le caes mucho peor",
+    "moraleUp": "Sube la moral de {{who}}",
+    "moraleDown": "Baja la moral de {{who}}",
+    "otherUp": "A {{who}} le caes mejor",
+    "otherDown": "A {{who}} le caes peor",
+    "teamUp": "Sube la moral de todo el clan",
+    "teamDown": "Baja la moral de todo el clan",
+    "fundOut": "${{n}} salen del fondo del clan",
+    "fundIn": "${{n}} entran al fondo del clan",
+    "start": "Juega de titular {{who}} en la próxima partida (sale quien esté en peor forma entre los titulares)",
+    "sitOut": "Se queda fuera {{who}} en la próxima partida (juega quien está en el banco)",
+    "sitOutNoBench": "No hay nadie en el banco, así que aun así juega {{who}} la próxima partida",
+    "heatUp": "La rivalidad se calienta",
+    "heatDown": "La rivalidad se enfría",
+    "repUp": "Sube la reputación de tu clan",
+    "repDown": "Baja la reputación de tu clan",
+    "remembersGood": "Queda en la memoria de {{who}} (un buen recuerdo)",
+    "remembersBad": "Queda en la memoria de {{who}} (uno amargo)",
+    "someone": "esa persona",
+    "morale": "La moral cambia cómo juegan los bots: con la moral baja hay más tilt y clutches descuidados; con la moral alta, más firmes."
+  },
+  "ctx": {
+    "scrimStar": "{{asker}} fue la figura del clan en el scrim contra {{vs}} ({{k}} kills, {{d}} muertes). Una palabra tuya después de una buena noche mejora lo que siente por ti.",
+    "scrimWorst": "{{asker}} tuvo el peor scrim del clan ({{k}} kills, {{d}} muertes) mientras {{star}} carreaba. Cómo te lo tomes define su moral antes de la partida.",
+    "move": "{{asker}} no puede jugar a la hora de siempre la noche de liga. Mover la partida le permite jugar, pero molesta a quien se duerme temprano en el clan; con un suplente, juega el banco.",
+    "poach": "{{vs}} intentan reclutar a {{asker}}. Comprar camisetas con el fondo del clan demuestra que te importa; dejar que se vaya duele.",
+    "afterWin": "Le ganaste a {{vs}} {{us}}-{{them}}. {{asker}} está de buen humor: es un momento libre para levantar el espíritu del clan.",
+    "afterLoss": "Perdieron {{us}}-{{them}} y {{asker}} le echa la culpa a {{blamed}}, que murió primero {{od}} veces. A quien respaldes le vas a caer mejor; a la otra persona, peor.",
+    "rivalTaunt": "Alguien del clan contra el que acaban de jugar está hablando en #find-a-scrim. Una respuesta educada mantiene la calma; el trash talk calienta la rivalidad.",
+    "rivalSalty": "Alguien del clan al que acaban de ganar está poniendo excusas en #find-a-scrim. Una respuesta elegante mantiene la calma; restregárselo calienta la rivalidad.",
+    "bench": "{{asker}} está en el banco y quiere ser titular. Prometérselo le hace entrar en la próxima partida en lugar del titular en peor forma.",
+    "late": "La moral de {{asker}} está por el piso y viene con retraso. Esperar mantiene su buen ánimo; con un stand-in, se queda fuera de la próxima partida.",
+    "cheat": "Alguien acusó a {{asker}} de hacer trampa después de una gran noche. Darle tu respaldo genera confianza; dudar de su juego la daña.",
+    "dues": "Toca pagar la factura del servidor de juego. Puede pagarla el fondo, puede aportar el clan, o puedes dar largas (la gente se acuerda de quién dio largas).",
+    "kid": "El hijo de {{asker}} vio la partida. Un momento pequeño, pero que significa muchísimo.",
+    "music": "{{asker}} hizo un CD de calentamiento para el Vent. Una tontería, pero es su forma de motivar al clan.",
+    "strat": "{{asker}} cree que encontró un spot secreto. Escuchar su idea le hace sentir que se le toma en cuenta.",
+    "tired": "{{asker}} está en mala forma y con cansancio. Decirle que descanse demuestra que confías en el clan; presionar para que juegue hace que siga en el equipo, pero no cuesta nada más.",
+    "pcBroke": "La computadora de {{asker}} murió la noche antes de una partida. Pagar la reparación hace que juegue al cien por cien; una laptop significa una noche más floja; o juega el banco.",
+    "lifeAway": "{{asker}} tiene pronto algo importante en su vida real. Darle tiempo mantiene su buen ánimo; presionar para que se quede cuesta moral.",
+    "claimDemo": "{{vs}} dicen que {{name}} hace trampa, y los admins de la liga quieren revisar una demo. Enviarla suele limpiar su nombre y ayuda a tu reputación; ignorarlo deja que el rumor crezca.",
+    "sponsorOffer": "Una tienda local quiere su logo en tu clan. Paga un poco cada semana.",
+    "poachOffer": "Otro clan quiere reclutar a {{asker}}. Lo que decidas (que se quede, que se vaya o aceptar la venta) cambia tu roster y el fondo.",
+    "pickupFind": "{{asker}} jugó un mix con {{name}}, que jugaba bien. Invitar a esa persona a una prueba te deja ver sus números reales antes de reclutar a nadie."
+  },
+  "ev": {
+    "ringerNeeded": {
+      "context": "{{name}} podría perderse la partida contra {{nextVs}} y no tienes a nadie en el banco. En esa época, un stand-in de #findringer llenaba el hueco; aquí un bot amigo puede cubrir una noche (Equipo > Traer un stand-in).",
+      "say": {
+        "0": "el domingo es la boda de mi primo. yo pongo la música",
+        "1": "a lo mejor llego a casa a las 9:30",
+        "2": "si no, en #findringer hay como 40 personas en idle"
+      },
+      "choices": {
+        "0": {
+          "label": "estate en casa a las 9. necesitamos cinco",
+          "reply": "ok. pongo el tema del cs para el primer baile"
+        },
+        "1": {
+          "label": "ve. yo busco un stand-in",
+          "reply": "crack. trae a alguien que revise las esquinas",
+          "hint": "Trae un bot amigo como stand-in en Equipo antes de la partida. Si no, {{name}} juega igualmente."
+        },
+        "2": {
+          "label": "pon la música desde el vent. la vamos a escuchar",
+          "reply": "entonces pongo la macarena en la ronda 1"
+        }
+      }
+    },
+    "disputeFiled": {
+      "context": "{{vs}} perdieron {{us}}-{{them}} y presentaron una disputa ante los admins de {{league}}. Una disputa respondida con demos suele morir ahí; una pelea pública no le hace bien al nombre de nadie.",
+      "say": {
+        "0": "[{{league}}] {{vs}} presentó una disputa sobre su partida ({{us}}-{{them}}). motivo: \"jugador no registrado, rates\"",
+        "1": "[{{league}}] respondan en un plazo de 48 horas con demos y capturas. no discutan esto en canales públicos"
+      },
+      "choices": {
+        "0": {
+          "label": "manda las demos y las capturas",
+          "reply": "[{{league}}] recibido. disputa cerrada, el resultado se mantiene. gg"
+        },
+        "1": {
+          "label": "publica su disputa en el foro y búrlate",
+          "reply": "[{{league}}] publicar disputas está prohibido por el reglamento. se emite una advertencia"
+        },
+        "2": {
+          "label": "ignórala",
+          "reply": "[{{league}}] sin respuesta. el resultado se mantiene, pero los admins tomaron nota"
+        }
+      }
+    },
+    "flashBug": {
+      "context": "{{vs}} dicen que {{name}} tiró flash bugs (una flashbang a través de un punto donde ciega pero no se ve). Las ligas lo prohibieron; en la WCG costó tres rondas. Respaldar a tu jugador es lealtad; revisarlo es lo justo.",
+      "say": {
+        "0": "{{vs}} abrieron un thread. \"ABUSO DE FLASHBUG\" en mayúsculas",
+        "1": "dicen que la tiré a través de la pared a propósito",
+        "2": "la tiré a una pared. la atravesó. es culpa de la pared"
+      },
+      "choices": {
+        "0": {
+          "label": "nosotros no usamos bugs. fin del thread",
+          "reply": "subiendo un gif mío con cara de inocente"
+        },
+        "1": {
+          "label": "manda la demo. si es un spot con bug, dejamos de usarlo",
+          "reply": "bueno. pero si no es bug quiero una disculpa en mayúsculas"
+        },
+        "2": {
+          "label": "deja de tirarla ahí. no vale la pena perder por abandono",
+          "reply": "ok. aunque era un spot buenísimo"
+        }
+      }
+    },
+    "rosterLock": {
+      "context": "{{league}} cierra los rosters pronto: después nadie puede entrar ni irse hasta que termine la temporada (la regla de la época contra reforzarse para los playoffs). Es el último momento para reclutar o soltar a alguien en Pruebas.",
+      "say": {
+        "0": "cierre de roster en {{lock}} semana(s)",
+        "1": "después de eso, los que tenemos son los que hay",
+        "2": "agarramos a alguien de #findclan antes de que cierre?"
+      },
+      "choices": {
+        "0": {
+          "label": "estamos completos. estos cinco terminan lo que empezamos",
+          "reply": "* el tema cambió a: \"roster CERRADO (en espíritu). vamos con todo\""
+        },
+        "1": {
+          "label": "esta noche miro en Pruebas",
+          "reply": "esta vez trae a alguien que tenga micro",
+          "hint": "En Pruebas reclutas o sueltas jugadores; se cierra con el cierre de roster."
+        },
+        "2": {
+          "label": "el puesto de todos está en juego hasta el cierre",
+          "reply": "...genial. qué ambiente tan tranquilo hay ahora"
+        }
+      }
+    },
+    "pingComplaint": {
+      "context": "{{vs}} dicen que tu servidor de juego tenía lag. En esa época, un servidor malo costaba respeto y rivales para scrims. Un servidor mejor cuesta dinero del fondo.",
+      "say": {
+        "0": "<{{vs}}> gg pero su server es una tostadora. 140 de ping desde la casa de enfrente",
+        "1": "<{{vs}}> la próxima en nuestro server o no jugamos"
+      },
+      "choices": {
+        "0": {
+          "label": "pasamos al mejor hosting (${{cost}})",
+          "reply": "<{{vs}}> respeto. 30 de ping. ok, pueden quedarse"
+        },
+        "1": {
+          "label": "justo. la próxima en su server",
+          "reply": "<{{vs}}> trato hecho. la contraseña es la de siempre (password)"
+        },
+        "2": {
+          "label": "el lag es skill issue",
+          "reply": "<{{vs}}> jaja ok. disfruten scrimeando solos"
+        }
+      }
+    },
+    "newConfig": {
+      "context": "{{league}} publicó un config de liga nuevo con reglas de rates y scripts prohibidos. El config de {{name}} rompe varias. Las ligas advertían a los equipos o les daban la partida por perdida por configuraciones ilegales.",
+      "say": {
+        "0": "la liga subió un cfg nuevo. cl_updaterate 101 y se acabaron los trucos con ex_interp",
+        "1": "y parece que ahora mi bind de jumpthrow es ilegal",
+        "2": "uso ese bind desde la 1.3. es de la familia"
+      },
+      "choices": {
+        "0": {
+          "label": "borra el bind. no vamos a perder por un config",
+          "reply": "adiós viejo amigo. * {{name}} salió (Bind borrado)"
+        },
+        "1": {
+          "label": "total, nadie revisa los configs",
+          "reply": "eso mismo dije yo. a mi espejo"
+        },
+        "2": {
+          "label": "yo escribo un cfg limpio para los cinco",
+          "reply": "cfg_del_jefe.cfg. lo voy a enmarcar"
+        }
+      }
+    },
+    "cafeClosing": {
+      "context": "{{name}} juega desde un ciber, y cierra a medianoche. Una partida tarde podría quedar cortada. El fondo del clan podría pagar la sesión de toda la noche.",
+      "say": {
+        "0": "aviso. el ciber cierra a las 12",
+        "1": "el dueño dijo que si nos vamos a tiempo extra él mismo nos desenchufa",
+        "2": "y es capaz. una vez se lo hizo a un clan entero de quake"
+      },
+      "choices": {
+        "0": {
+          "label": "el fondo paga la noche entera (${{cost}})",
+          "reply": "el dueño dice gracias y que por favor se vayan antes de las 3"
+        },
+        "1": {
+          "label": "entonces no nos vamos a tiempo extra",
+          "reply": "cero presión entonces. nada de nada"
+        },
+        "2": {
+          "label": "mete al dueño al vent, lo hacemos fan",
+          "reply": "dice que en su casa tiene dial-up. dice que es broma. no es broma"
+        }
+      }
+    },
+    "lanMoney": {
+      "context": "Se viene una LAN y el clan está cerca de la cima. En esa época, los equipos se pagaban solos las LAN: aportando, vendiendo cosas, rogándoles a sus padres. El fondo del clan puede cubrir la inscripción, o cada quien paga lo suyo.",
+      "say": {
+        "0": "hay una lan dentro de dos fines de semana. $60 la inscripción por equipo",
+        "1": "mi mamá dice que nos lleva si dejamos de decir 'owned' delante de ella",
+        "2": "quién paga"
+      },
+      "choices": {
+        "0": {
+          "label": "el fondo paga la inscripción (${{cost}})",
+          "reply": "* el tema cambió a: \"LAN. VAMOS. traigan extensiones\""
+        },
+        "1": {
+          "label": "todos ponemos, como en los viejos tiempos",
+          "reply": "vendo mi colección de mousepads. los tres"
+        },
+        "2": {
+          "label": "esta vez no. jugamos online",
+          "reply": "ok. le digo a mi mamá que puede seguir diciéndolo"
+        }
+      }
+    },
+    "steamSwitch": {
+      "context": "Valve está pasando a todos de WON a Steam. CD keys viejas, servidores lentos e inicios de sesión que fallan en plena noche de liga: todos los de 2003-2004 lo recuerdan. {{name}} no puede entrar.",
+      "say": {
+        "0": "steam dice que mi cd key está en uso",
+        "1": "está en uso. por mí. hace cuatro años",
+        "2": "si esta cosa me desloguea el domingo el monitor sale volando por la ventana"
+      },
+      "choices": {
+        "0": {
+          "label": "loguéate esta noche y no te desloguees hasta 2005",
+          "reply": "nunca más apago esta máquina. ahora vive"
+        },
+        "1": {
+          "label": "sufrimos todos. fiesta en el vent, lo arreglamos juntos",
+          "reply": "cuatro personas leyendo códigos de error en voz alta. la mejor noche del mes"
+        }
+      }
+    },
+    "sourceOut": {
+      "context": "Acaba de salir Counter-Strike: Source. La mitad de la escena dice que la 1.6 está muerta; la otra mitad, que Source se juega como sobre jabón. {{name}} quiere probarlo.",
+      "say": {
+        "0": "salió el cs source",
+        "1": "los barriles SE CAEN",
+        "2": "nos cambiamos o qué"
+      },
+      "choices": {
+        "0": {
+          "label": "1.6 para siempre. jugamos el juego de verdad",
+          "reply": "ok abuelo. * {{name}} ahora se llama {{name}}|1.6"
+        },
+        "1": {
+          "label": "juégalo por diversión, la 1.6 va en serio",
+          "reply": "trato. después les cuento lo de los barriles"
+        },
+        "2": {
+          "label": "el que se cambie, se va",
+          "reply": "wow. ok. era UN barril"
+        }
+      }
+    },
+    "tkApology": {
+      "context": "{{name}} mató a alguien de su equipo esta noche. Los teamkills dañan la convivencia del clan; cómo lo manejes decide si se convierte en una pelea.",
+      "say": {
+        "0": "perdón por el tk",
+        "1": "{{withName}} se metió en mi spray. o sea se METIÓ"
+      },
+      "choices": {
+        "0": {
+          "label": "pasa. invita algo a todos en el vent",
+          "reply": "* {{name}} invita un refresco virtual a todos"
+        },
+        "1": {
+          "label": "cuidado con el spray. eso nos costó la ronda",
+          "reply": "ok. ok. ya sé"
+        },
+        "2": {
+          "label": "{{withName}}, deja de meterte delante de la gente",
+          "reply": "GRACIAS"
+        }
+      }
+    },
+    "comebackHype": {
+      "context": "Remontaron cinco rondas de desventaja y le ganaron a {{vs}} {{us}}-{{them}}. Estas noches quedan: el clan va a recordar lo que digas.",
+      "say": {
+        "0": "QUÉ",
+        "1": "estábamos muertos. literalmente muertos",
+        "2": "{{us}}-{{them}}. voy a enmarcar la tabla"
+      },
+      "choices": {
+        "0": {
+          "label": "en este clan nadie se rinde. nunca",
+          "reply": "* el tema cambió a: \"NO NOS RENDIMOS\""
+        },
+        "1": {
+          "label": "genial. ahora la próxima no vayamos cinco abajo",
+          "reply": "justo. pero en serio QUÉ"
+        }
+      }
+    },
+    "slumpTalk": {
+      "context": "Ya van {{streak}} derrotas seguidas. La moral se hunde en una mala racha y los bots con la moral baja se tiltean más. Ahora la palabra del capitán importa.",
+      "say": {
+        "0": "{{streak}} seguidas",
+        "1": "lo revisé. seguimos siendo un clan. legalmente",
+        "2": "qué cambiamos"
+      },
+      "choices": {
+        "0": {
+          "label": "nada. estamos cerca. mismo plan, mejor aim",
+          "reply": "ok. confiando en el plan. otra vez"
+        },
+        "1": {
+          "label": "planes nuevos. esta semana reviso Tácticas",
+          "reply": "por fin. yo iba a sugerir 'ganar'"
+        },
+        "2": {
+          "label": "el puesto de todos está en juego",
+          "reply": "* {{name}} pone modo +m. nadie habla por un minuto"
+        }
+      }
+    },
+    "topOfTable": {
+      "context": "Están primeros en {{league}}. Ahora todos los miran: mantener la humildad o celebrar, las dos opciones tienen sus fans en el clan.",
+      "say": {
+        "0": "estamos PRIMEROS",
+        "1": "actualicé la tabla 40 veces. seguimos primeros"
+      },
+      "choices": {
+        "0": {
+          "label": "súbelo a la web. que lo vean",
+          "reply": "noticia publicada. 'ARRODÍLLENSE' en el título. mucho?"
+        },
+        "1": {
+          "label": "ser primeros en la semana {{week}} no significa nada. a seguir trabajando",
+          "reply": "ok papá"
+        }
+      }
+    },
+    "kickedTaunt": {
+      "context": "{{name}} se fue de tu clan con rencor y ahora juega para {{newClan}}. Conoce tus planes. Contestar calienta la rivalidad; ignorarlo deja que se enfríe.",
+      "say": {
+        "0": "<{{name}}> me dijeron que siguen con el mismo split de B",
+        "1": "<{{name}}> nos vemos pronto. llevo mis apuntes"
+      },
+      "choices": {
+        "0": {
+          "label": "cambiamos todo el día que te fuiste",
+          "reply": "<{{name}}> jaja. sí, claro"
+        },
+        "1": {
+          "label": "no decir nada",
+          "reply": "* {{name}} salió (Ping timeout)"
+        }
+      }
+    },
+    "theirStarDm": {
+      "context": "{{name}}, de {{vs}}, carreó a su equipo esta noche ({{k}} kills) y te está escribiendo. Una buena palabra mantiene la escena amistosa; una pulla empieza una rivalidad.",
+      "say": {
+        "0": "gg. tu clan es mejor que su ranking",
+        "1": "aunque tu awper me debe una deagle"
+      },
+      "choices": {
+        "0": {
+          "label": "gg. estuviste de otro planeta hoy",
+          "reply": "gracias. a lo mejor nos vemos en los playoffs"
+        },
+        "1": {
+          "label": "disfrútalo. no va a pasar dos veces",
+          "reply": "captura guardada. nos vemos en la segunda vuelta"
+        }
+      }
+    },
+    "starHumble": {
+      "context": "{{name}} carreó la victoria contra {{vs}} con {{k}} kills, pero le da el mérito al clan. Tu respuesta marca el tono: una palabra en público levanta a todos, una en privado genera confianza.",
+      "say": {
+        "0": "{{k}} kills pero la verdad ustedes prepararon todo",
+        "1": "cada flash fue perfecta",
+        "2": "ok, la ronda de la deagle a lo mejor fue toda mía"
+      },
+      "choices": {
+        "0": {
+          "label": "es una victoria del clan. hoy todos la rompieron",
+          "reply": "* el tema cambió a: \"TODOS LA ROMPIMOS\""
+        },
+        "1": {
+          "label": "nah, fuiste lo mejor del server hoy",
+          "reply": "basta. no, sigue"
+        },
+        "2": {
+          "label": "la ronda de la deagle fue 100% suerte",
+          "reply": "fue 80% suerte. 20% muñeca"
+        }
+      }
+    },
+    "worstNight": {
+      "context": "{{name}} hizo {{k}}-{{d}} en la derrota y se está machacando por mensaje privado. La moral baja hace que un bot se tiltee y se ahogue en los clutches; tu respuesta la mueve.",
+      "say": {
+        "0": "{{k}} y {{d}}",
+        "1": "fui una kill regalada toda la noche",
+        "2": "puedes decirlo. no voy a llorar. mucho"
+      },
+      "choices": {
+        "0": {
+          "label": "una mala noche. sigues siendo de los míos",
+          "reply": "ok. ok. gracias. me voy a dormir"
+        },
+        "1": {
+          "label": "mira tu demo y dime qué ves",
+          "reply": "...veo a alguien metiéndose en una awp. muchas veces"
+        },
+        "2": {
+          "label": "sí, feo. duerme y se te pasa",
+          "reply": "gracias. muy cálido. como un congelador"
+        }
+      }
+    },
+    "clutchBrag": {
+      "context": "{{name}} ganó {{clutch}} clutch(es) esta noche y quiere que todos lo sepan. Un apodo del capitán dura meses; una broma evita que se le suban los humos.",
+      "say": {
+        "0": "lo vieron todos o tengo que mandar la demo",
+        "1": "porque mando la demo eh"
+      },
+      "choices": {
+        "0": {
+          "label": "todos saluden al rey del clutch",
+          "reply": "* {{name}} ahora se llama {{name}}|king"
+        },
+        "1": {
+          "label": "manda la demo. la quiero ver otra vez",
+          "reply": "subiendo. 4 horas con mi módem. vale la pena"
+        },
+        "2": {
+          "label": "estaban todos mirando para el otro lado",
+          "reply": "me estaban mirando A MÍ. esa es la gracia"
+        }
+      }
+    },
+    "openerHero": {
+      "context": "{{name}} ganó {{ok}} duelos de apertura esta noche: la primera kill de una ronda muchas veces es la ronda. Un elogio mantiene su confianza; pedirle que vaya más lento ayuda al equipo a tradear, pero a los entry les revienta que los frenen.",
+      "say": {
+        "0": "{{ok}} kills de apertura",
+        "1": "yo soy la puerta. los demás son el pasillo"
+      },
+      "choices": {
+        "0": {
+          "label": "nadie abre como tú. sigue pateando esa puerta",
+          "reply": "el domingo la saco de las bisagras",
+          "reply_off": "la temporada que viene la saco de las bisagras"
+        },
+        "1": {
+          "label": "genial. ahora espera un segundo así te podemos tradear",
+          "reply": "un segundo. UNO. bueno"
+        }
+      }
+    },
+    "firstDeadAgain": {
+      "context": "{{name}} murió primero {{od}} veces esta noche y se dio cuenta. Morir primero deja al equipo en 4v5. A algunos jugadores les hace falta confianza; a otros, otro rol.",
+      "say": {
+        "0": "{{od}} veces primero en morir",
+        "1": "las conté. en papel. con lápiz",
+        "2": "el problema soy yo?"
+      },
+      "choices": {
+        "0": {
+          "label": "alguien tiene que ir primero. a ti te sobran agallas",
+          "reply": "agallas. sí. tengo de eso. anotado"
+        },
+        "1": {
+          "label": "juega de segundo un tiempo. que otro peekee",
+          "reply": "ok. segundo. vida de medalla de plata"
+        },
+        "2": {
+          "label": "un poco, sí",
+          "reply": "genial genial genial. me desconecto"
+        }
+      }
+    },
+    "hotHand": {
+      "context": "{{name}} está en racha: sus últimas noches salieron muy bien. La forma cambia qué tan bien apunta un bot esta noche. Darle protagonismo a quien está en racha le hace crecer; un baño de realidad mantiene al clan parejo.",
+      "say": {
+        "0": "últimamente no puedo fallar",
+        "1": "ayer le disparé a una pared y se murió alguien detrás"
+      },
+      "choices": {
+        "0": {
+          "label": "aprovecha. el domingo nos carreas",
+          "label_off": "aprovecha. la temporada que viene nos carreas",
+          "reply": "carreando. traigan snacks para los pasajeros"
+        },
+        "1": {
+          "label": "genial, ahora haz que los demás quedemos bien",
+          "reply": "bueno. flasheando para la plebe"
+        }
+      }
+    },
+    "lostAim": {
+      "context": "{{name}} está en mala forma y perdiendo la confianza. Una noche en el banco puede resetear a cualquiera (juega el banco la próxima partida), pero que te saquen duele. La forma cambia qué tan bien apunta un bot.",
+      "say": {
+        "0": "creo que me olvidé de apuntar",
+        "1": "entré a un aim_map y perdí contra el mapa",
+        "2": "mándame al banco si quieres. lo entiendo"
+      },
+      "choices": {
+        "0": {
+          "label": "tómate una noche libre. resetea y vuelve con todo",
+          "reply": "ok. espectando y tomando notas. notas furiosas"
+        },
+        "1": {
+          "label": "juegas de titular. te necesito ahí",
+          "reply": "...ok. ok! cargando aim_map otra vez"
+        },
+        "2": {
+          "label": "hagamos aim_map juntos esta noche",
+          "reply": "dale. el que pierde escribe gg en el all chat"
+        }
+      }
+    },
+    "benchAnalyst": {
+      "context": "{{name}} estuvo en el banco y se pasó la noche mirando cada ronda. Un suplente que se siente útil sigue a gusto; uno que se siente olvidado se impacienta (estar en el banco baja la moral con el tiempo).",
+      "say": {
+        "0": "vi todas las rondas desde spec",
+        "1": "su awper siempre repeekea el mismo spot",
+        "2": "lo anoté. hay una lista"
+      },
+      "choices": {
+        "0": {
+          "label": "ahora eres nuestro scout de demos. título oficial",
+          "reply": "* {{name}} ahora se llama {{name}}|scout"
+        },
+        "1": {
+          "label": "sigue así. ya te va a tocar",
+          "reply": "eso también lo anoto. en la lista"
+        },
+        "2": {
+          "label": "genial. en fin",
+          "reply": "...en fin"
+        }
+      }
+    },
+    "awpEnvy": {
+      "context": "{{name}} quiere un turno con la AWP, que es el arma de {{withName}}. Los roles son algo personal: respaldar a una de las dos personas hace que la otra se sienta desplazada.",
+      "say": {
+        "0": "puedo probar la awp alguna vez",
+        "1": "{{withName}} la acapara como si fuera su mascota",
+        "2": "una vez hice 3 kills con ella en un servidor público. 3"
+      },
+      "choices": {
+        "0": {
+          "label": "úsala en el próximo scrim",
+          "reply": "SÍ. me compro una tapa para la mira"
+        },
+        "1": {
+          "label": "la awp es de {{withName}}. tú eres nuestro entry",
+          "reply": "bueno. entry. puerta. pasillo. yo"
+        },
+        "2": {
+          "label": "resuélvanlo en awp_map. quien gane se la queda",
+          "reply": "{{withName}} aceptó. va"
+        }
+      }
+    },
+    "anchorBored": {
+      "context": "{{name}} aguanta un sitio de bomba sin nadie al lado en cada ronda de CT: un trabajo paciente y solitario que casi nunca sale en los highlights. Sentir que se nota su trabajo es lo que mantiene a un anchor con ganas.",
+      "say": {
+        "0": "llevo tres temporadas aguantando b sin nadie",
+        "1": "les puse nombre a las cajas",
+        "2": "la de la izquierda es gerardo"
+      },
+      "choices": {
+        "0": {
+          "label": "nadie aguanta un sitio como tú en la liga. por eso estás ahí",
+          "reply": "gerardo también te dice gracias"
+        },
+        "1": {
+          "label": "quieres probar otro spot un tiempo?",
+          "reply": "...sí. pero quién cuida a gerardo",
+          "hint": "Las posiciones se definen en Equipo; esto es la charla, el cambio lo haces tú ahí."
+        },
+        "2": {
+          "label": "llévate un libro",
+          "reply": "ya lo hice. es sobre cómo aguantar b"
+        }
+      }
+    },
+    "lurkerAlone": {
+      "context": "{{name}} juega de lurker: se mete por detrás del enemigo mientras el equipo ataca en otro lado. Esta noche dice que el equipo murió antes de que el lurk sirviera. De quién fue el timing malo decide quién se lo toma como algo personal.",
+      "say": {
+        "0": "estaba detrás de los cinco",
+        "1": "y ahí se murieron todos",
+        "2": "me quedé en su spawn como un turista"
+      },
+      "choices": {
+        "0": {
+          "label": "justo. entramos muy temprano",
+          "reply": "gracias. el turista se retira"
+        },
+        "1": {
+          "label": "lurkea más cerca. un lurk que nadie tradea es una donación",
+          "reply": "una donación. wow. ok. más cerca"
+        },
+        "2": {
+          "label": "tú cantas el 'go' cuando estés detrás de ellos",
+          "reply": "yo puedo dar la call? el mejor día de mi vida"
+        }
+      }
+    },
+    "flashThanks": {
+      "context": "{{name}} juega de support: las flashes y los humos que ganan rondas sin aparecer en la tabla. Un gracias no cuesta nada y para esa persona importa.",
+      "say": {
+        "0": "quién tiró todas las flashes esta noche",
+        "1": "ah cierto. yo",
+        "2": "en fin, nadie dijo gracias. solo lo dejo anotado"
+      },
+      "choices": {
+        "0": {
+          "label": "todos díganle gracias a {{name}}. ya",
+          "reply": "* todo el canal dice gracias. {{name}} hace como que no le importa"
+        },
+        "1": {
+          "label": "las flashes son tu trabajo",
+          "reply": "y el gracias es mi sueldo. que no me pagan"
+        }
+      }
+    },
+    "spotFeud": {
+      "context": "{{name}} y {{withName}} quieren el mismo spot del mapa y se está volviendo una discusión. Ponerte del lado de una persona hace que la otra se sienta menos querida; repartirlo mantiene la paz pero no deja a nadie del todo satisfecho.",
+      "say": {
+        "0": "{{withName}} me volvió a robar el spot",
+        "1": "yo estaba ahí primero. desde 2002"
+      },
+      "choices": {
+        "0": {
+          "label": "el spot es de {{name}}. {{withName}}, búscate otro",
+          "reply": "gracias. se hizo justicia"
+        },
+        "1": {
+          "label": "{{withName}} lo juega mejor",
+          "reply": "* {{name}} está ausente (siendo peor en un spot)"
+        },
+        "2": {
+          "label": "mitad y mitad. listo",
+          "reply": "bueno. pero mi mitad es la buena"
+        }
+      }
+    },
+    "duoRequest": {
+      "context": "{{name}} quiere jugar al lado de {{withName}}, en pareja. Los dúos que se tienen confianza tradean mejor; decir que sí lo convierte en un plan que los bots recuerdan en el juego.",
+      "say": {
+        "0": "{{withName}} y yo queremos ir de dúo en b",
+        "1": "somos como un perro de dos cabezas. las dos apuntan"
+      },
+      "choices": {
+        "0": {
+          "label": "háganlo. perro de dos cabezas en b",
+          "reply": "GUAU"
+        },
+        "1": {
+          "label": "no. el plan los separa",
+          "reply": "el perro está triste. una cabeza está llorando"
+        }
+      }
+    },
+    "ventInsult": {
+      "context": "Después de la derrota, {{withName}} le dijo noob a {{name}} en el Vent, y a {{name}} le dolió y te lo cuenta por mensaje privado. Las peleas entre compañeros de clan empeoran toda la noche si nadie interviene.",
+      "say": {
+        "0": "{{withName}} me dijo noob en el vent",
+        "1": "delante de todos",
+        "2": "juego desde la beta 5"
+      },
+      "choices": {
+        "0": {
+          "label": "le voy a decir a {{withName}} que pare",
+          "reply": "gracias. beta 5. acuérdate"
+        },
+        "1": {
+          "label": "es el vent. todos dicen cosas después de perder",
+          "reply": "ok. anotado. por un noob, al parecer"
+        },
+        "2": {
+          "label": "los dos, pidan perdón y seguimos",
+          "reply": "...bueno. {{withName}} pidió perdón. más o menos. tenía un jaja en el medio"
+        }
+      }
+    },
+    "headsetDead": {
+      "context": "Se murió el micrófono del headset de {{name}}, así que solo puede escribir en el chat de equipo hasta que consiga uno nuevo. El fondo del clan podría pagarlo.",
+      "say": {
+        "0": "se me murió el micro",
+        "1": "ahora mis pensamientos solo les llegan por el chat de equipo",
+        "2": "y escribo lento cuando me matan"
+      },
+      "choices": {
+        "0": {
+          "label": "el fondo te compra un headset (${{cost}})",
+          "reply": "tiene una lucecita. ahora soy pro"
+        },
+        "1": {
+          "label": "escribe rápido. vas a sobrevivir",
+          "reply": "k"
+        },
+        "2": {
+          "label": "te presto el mío viejo. huele a doritos",
+          "reply": "huele. huele de verdad. gracias"
+        }
+      }
+    },
+    "opticalMouse": {
+      "context": "El viejo mouse de bolita de {{name}} por fin murió y se compró uno óptico. A un periférico nuevo hay que acostumbrarse unas noches, y en el clan todos tienen una opinión.",
+      "say": {
+        "0": "se me murió el mouse de bolita",
+        "1": "me compré uno óptico. tiene una luz roja abajo",
+        "2": "siento que estoy haciendo trampa"
+      },
+      "choices": {
+        "0": {
+          "label": "el futuro te saluda",
+          "reply": "el futuro es muy suave"
+        },
+        "1": {
+          "label": "pruébalo en un servidor público antes del domingo",
+          "label_off": "pruébalo en un servidor público antes de la próxima temporada",
+          "reply": "toda la semana probando en servidores públicos. que tiemblen"
+        },
+        "2": {
+          "label": "la banda del mouse de bolita nunca muere",
+          "reply": "* medio canal escribe 'limpia la bolita'"
+        }
+      }
+    },
+    "lcdDebate": {
+      "context": "{{name}} quiere cambiar su CRT por un LCD delgado. En esa época, los jugadores discutieron durante años sobre el lag de los LCD; {{withName}} está firmemente del lado del CRT.",
+      "say": {
+        "0": "estoy pensando en comprarme un lcd",
+        "1": "8ms de respuesta. plano. entra en mi escritorio",
+        "2": "{{withName}} está escribiendo algo enojado"
+      },
+      "choices": {
+        "0": {
+          "label": "cómpralo. los crt son estufas",
+          "reply": "pidiéndolo. mi escritorio te lo agradece"
+        },
+        "1": {
+          "label": "crt hasta que seas pro. 100hz o nada",
+          "reply": "ok abuelo. me quedo con mi estufa"
+        },
+        "2": {
+          "label": "cómpralo, lo probamos en un scrim y juzgamos",
+          "reply": "un clan científico. me encanta"
+        }
+      }
+    },
+    "examWeek": {
+      "context": "{{name}} tiene exámenes la semana que viene y en su casa quieren la computadora apagada. Dejarle estudiar hace que juegue el banco la próxima partida; presionar mantiene la alineación, pero te cuesta su buena voluntad.",
+      "say": {
+        "0": "finales la semana que viene",
+        "1": "mi mamá dice que si juego el domingo se lleva el cable de la corriente",
+        "2": "ya sabe dónde se enchufa"
+      },
+      "choices": {
+        "0": {
+          "label": "estudia. el banco se encarga",
+          "reply": "gracias. pásame el resultado. por mensaje. sin hacer ruido"
+        },
+        "1": {
+          "label": "una partida. dile que es para el colegio",
+          "reply": "no se lo va a creer. me conoce"
+        },
+        "2": {
+          "label": "juega y después estudiamos juntos en el vent",
+          "reply": "sabes álgebra? ...no sabes álgebra"
+        }
+      }
+    },
+    "nightShift": {
+      "context": "A {{name}} le cambiaron el turno a la noche en el trabajo, así que ahora le cuesta practicar por la tarde. Mostrar que lo entiendes mantiene su buen ánimo; pedirle más hace que esté con los nervios de punta.",
+      "say": {
+        "0": "me pusieron en el turno de noche en el trabajo",
+        "1": "los domingos todavía puedo",
+        "2": "en la práctica del miércoles voy a estar apilando cajas"
+      },
+      "choices": {
+        "0": {
+          "label": "lo que importa son los domingos. ya te ponemos al día",
+          "reply": "se agradece. apilando cajas con una sonrisa"
+        },
+        "1": {
+          "label": "intenta venir a la práctica de todos modos",
+          "reply": "lo intento. no prometo nada. las cajas no perdonan"
+        },
+        "2": {
+          "label": "mira las demos en el descanso",
+          "reply": "en una computadora del trabajo. qué podría salir mal"
+        }
+      }
+    },
+    "newJob": {
+      "context": "{{name}} consiguió un trabajo de verdad. La mayoría de los jugadores de la época trabajaban o estudiaban: el clan era un hobby que se pagaban de su bolsillo. Cómo tomes la noticia dice mucho.",
+      "say": {
+        "0": "me dieron el trabajo",
+        "1": "trabajo de verdad. un escritorio. una credencial con mi cara",
+        "2": "en la credencial tengo cara de que acabo de perder la ronda de pistolas"
+      },
+      "choices": {
+        "0": {
+          "label": "felicidades. tragos en el vent esta noche",
+          "reply": "* {{name}} abre una botella virtual"
+        },
+        "1": {
+          "label": "mientras tengas el domingo libre",
+          "reply": "el domingo está libre. el domingo es sagrado"
+        },
+        "2": {
+          "label": "genial, ahora eres nuestro sponsor",
+          "reply": "gano $9 la hora. a ustedes les tocan $2"
+        }
+      }
+    },
+    "birthday": {
+      "context": "Es el cumpleaños de {{name}}. Un pequeño gesto vale mucho en un clan que solo se ve online.",
+      "say": {
+        "0": "bueno, hoy es mi cumple",
+        "1": "nadie preguntó, pero bueno. solo lo pongo en el tema del canal"
+      },
+      "choices": {
+        "0": {
+          "label": "el fondo te regala un juego (${{cost}}). feliz cumple",
+          "reply": "ustedes. este es el mejor clan. no estoy llorando"
+        },
+        "1": {
+          "label": "feliz cumple! todos, spaméenlo",
+          "reply": "* el canal se llena de FELIZ CUMPLE"
+        },
+        "2": {
+          "label": "feliz cumple. práctica a las 8",
+          "reply": "wow. cuánto cariño. cuánto amor"
+        }
+      }
+    },
+    "schoolNight": {
+      "context": "El tiempo extra se alargó y {{name}} tiene clases en unas horas. En esa época, los jugadores adolescentes siempre estaban a una partida tarde de quedarse sin computadora.",
+      "say": {
+        "0": "es la 1am",
+        "1": "tengo un examen a las 8",
+        "2": "pero valió la pena. casi"
+      },
+      "choices": {
+        "0": {
+          "label": "ve a dormir. te lo ganaste",
+          "reply": "duermo en la silla. buenas noches"
+        },
+        "1": {
+          "label": "primero un repaso de demo. es broma. vete",
+          "reply": "por un segundo se me paró el corazón"
+        }
+      }
+    },
+    "movingHouse": {
+      "context": "{{name}} se muda y no va a tener internet para la próxima partida. Puede jugarla el banco, o puede intentar jugar desde otro lado (no es muy divertido, y va a notar quién presionó).",
+      "say": {
+        "0": "me mudo este fin de semana",
+        "1": "el técnico de internet viene 'entre el lunes y el viernes'",
+        "2": "o sea a lo mejor el viernes. a lo mejor en 2008"
+      },
+      "choices": {
+        "0": {
+          "label": "no juegues esta. suerte con las cajas",
+          "reply": "gracias. escucho el vent desde el teléfono. de alguna forma"
+        },
+        "1": {
+          "label": "búscate un ciber y juega desde ahí",
+          "reply": "un ciber. con mi mouse en una caja. ok"
+        }
+      }
+    },
+    "partnerUltimatum": {
+      "context": "La pareja de {{name}} está harta del CS todas las noches. El drama clásico de la época: el clan o la relación. Digas lo que digas, lo va a recordar.",
+      "say": {
+        "0": "mi pareja dice que es el cs o yo",
+        "1": "le dije 'te contesto después de la partida?'",
+        "2": "esa no era la respuesta"
+      },
+      "choices": {
+        "0": {
+          "label": "ve a arreglarlo. el clan va a seguir aquí",
+          "reply": "tienes razón. vuelvo en una hora. o en un año"
+        },
+        "1": {
+          "label": "trae a tu pareja al vent, nos vamos a portar bien",
+          "reply": "preguntó 'qué es el vent'. va de maravilla"
+        },
+        "2": {
+          "label": "el clan antes que todo",
+          "reply": "...voy a hacer como que no dijiste eso"
+        }
+      }
+    },
+    "lastSeasonTalk": {
+      "context": "{{name}}, quien más años tiene en el clan, se pregunta si esta es su última temporada. Con la edad los reflejos se vuelven más lentos y la vida real tira más fuerte. La promesa de ir juntos por algo puede hacer que siga.",
+      "say": {
+        "0": "estuve pensando",
+        "1": "mis reflejos no son los de la 1.3",
+        "2": "a lo mejor esta es mi última temporada"
+      },
+      "choices": {
+        "0": {
+          "label": "entonces ganemos algo antes",
+          "reply": "ok. una más. por la vieja guardia"
+        },
+        "1": {
+          "label": "lees el juego mejor que cualquiera de nosotros",
+          "reply": "es verdad. aunque lo leo lento"
+        },
+        "2": {
+          "label": "tú decides. lo vamos a respetar",
+          "reply": "se agradece. lo voy a pensar"
+        }
+      }
+    },
+    "teenProud": {
+      "context": "{{name}}, la persona más joven del clan, tuvo una gran noche ({{k}} kills) y está buscando un elogio. Los jugadores jóvenes crecen más rápido cuando sienten respaldo.",
+      "say": {
+        "0": "{{k}} kills",
+        "1": "ya juego bien? di la verdad. no, mejor sé amable"
+      },
+      "choices": {
+        "0": {
+          "label": "estás mejorando un montón",
+          "reply": "CAPTURA HECHA. esto va a mi pared"
+        },
+        "1": {
+          "label": "hazlo tres noches seguidas y hablamos",
+          "reply": "desafío aceptado. tres. contando"
+        }
+      }
+    },
+    "nicknameGiven": {
+      "context": "El clan le quiere poner un apodo a {{name}} después de esta noche. Los apodos quedan en un clan; uno bueno es una medalla, uno malo es una cicatriz.",
+      "say": {
+        "0": "necesitamos un apodo para {{name}}",
+        "1": "algo mejor que 'no se muere nunca'"
+      },
+      "choices": {
+        "0": {
+          "label": "el muro. de ahí no pasa nadie",
+          "reply": "* {{name}} ahora se llama {{name}}|wall"
+        },
+        "1": {
+          "label": "'lucky'",
+          "reply": "todo el canal está de acuerdo. {{name}}, no"
+        }
+      }
+    },
+    "carriedClaim": {
+      "context": "{{name}} tuvo la mejor noche y dijo en voz alta que a {{withName}} le carrearon. Sea verdad o no, duele, y el clan está mirando cómo manejas un ego.",
+      "say": {
+        "0": "gran esfuerzo de equipo",
+        "1": "de algunos más que de otros {{withName}}"
+      },
+      "choices": {
+        "0": {
+          "label": "los números no mienten",
+          "reply": "gracias. los números han hablado"
+        },
+        "1": {
+          "label": "ganamos los cinco. déjalo ahí",
+          "reply": "ok ok. era broma. casi"
+        },
+        "2": {
+          "label": "{{withName}} se comió la primera muerte para que tú farmearas",
+          "reply": "...la verdad es justo. respeto"
+        }
+      }
+    },
+    "quietIdea": {
+      "context": "{{name}} casi nunca habla, y ahora tiene una idea para una jugada. Escuchar su idea le hace sentir parte del clan; ignorarla hace que vuelva a quedarse en silencio.",
+      "say": {
+        "0": "hola",
+        "1": "perdón. tuve una idea",
+        "2": "y si hacemos fake a y en realidad vamos a a"
+      },
+      "choices": {
+        "0": {
+          "label": "un doble fake. me encanta. lo probamos el domingo",
+          "label_off": "un doble fake. me encanta. lo probamos la próxima temporada",
+          "reply": "en serio? ok. ok! lo dibujo en el paint"
+        },
+        "1": {
+          "label": "a lo mejor después",
+          "reply": "ok. perdón"
+        }
+      }
+    },
+    "aimDuel": {
+      "context": "{{name}} retó a {{withName}} a un 1v1 en aim_map. Las peleas amistosas sirven para descargar; tomar partido lo vuelve personal.",
+      "say": {
+        "0": "{{withName}}. aim_map. ya",
+        "1": "quien pierda se cambia el nick a 'perdi' por una semana"
+      },
+      "choices": {
+        "0": {
+          "label": "yo hosteo. todos a spec",
+          "reply": "* 6 personas entran al server a ver a dos fallando"
+        },
+        "1": {
+          "label": "{{withName}} gana esto fácil",
+          "reply": "ah ahora SÍ va en serio"
+        },
+        "2": {
+          "label": "guárdenlo para el domingo",
+          "label_off": "guárdenlo para la próxima temporada",
+          "reply": "buuuu. bueno. el domingo entonces",
+          "reply_off": "buuuu. bueno. la próxima temporada entonces"
+        }
+      }
+    },
+    "demoHomework": {
+      "context": "{{name}} miró la demo de la derrota en {{map}} durante tres horas y quiere cambiar cómo lo juega el clan. Estar de acuerdo lo convierte en un plan que los bots recuerdan en el juego.",
+      "say": {
+        "0": "miré nuestra demo. tres horas",
+        "1": "perdimos todas las rondas en que fuimos por mid",
+        "2": "todas. y cada una."
+      },
+      "choices": {
+        "0": {
+          "label": "entonces se acabó mid. plan nuevo",
+          "reply": "* el tema cambió a: \"MID ES LAVA\""
+        },
+        "1": {
+          "label": "perdimos por aim, no por mid",
+          "reply": "tres horas. tres. ok"
+        }
+      }
+    },
+    "callsIgnored": {
+      "context": "{{name}} da las calls y dice que esta noche nadie las siguió. Si a quien da las calls no le hacen caso, deja de intentarlo. Puedes cambiar quién da las calls en Equipo (Tu rol).",
+      "say": {
+        "0": "canté b. tres de ustedes fueron a a",
+        "1": "canté eco. dos de ustedes se compraron awp",
+        "2": "para qué hablo"
+      },
+      "choices": {
+        "0": {
+          "label": "todos siguen las calls de {{name}}. sin discusión",
+          "reply": "gracias. b es b"
+        },
+        "1": {
+          "label": "a lo mejor el problema eran las calls",
+          "reply": "...ok. entonces da tú las calls"
+        },
+        "2": {
+          "label": "hablemos de las calls antes de la próxima partida",
+          "reply": "reunión. miércoles. traigan lápiz"
+        }
+      }
+    },
+    "soundboard": {
+      "context": "{{name}} encontró una soundboard y la tuvo sonando en el Vent toda la noche. El clan está dividido entre los que se ríen y los que piden un kick del canal.",
+      "say": {
+        "0": "les gustó la soundboard",
+        "1": "tengo 40 sonidos más",
+        "2": "uno es una cabra"
+      },
+      "choices": {
+        "0": {
+          "label": "la cabra se queda. lo demás se va",
+          "reply": "la cabra te lo agradece"
+        },
+        "1": {
+          "label": "nada de soundboard durante las partidas. nunca",
+          "reply": "la cabra está llorando"
+        },
+        "2": {
+          "label": "solo después de la partida. se lo ganaron",
+          "reply": "trato. cabra con el pitazo final"
+        }
+      }
+    },
+    "wantMeHere": {
+      "context": "La moral de {{name}} está baja y pregunta si de verdad quieren que siga en el clan. La moral baja hace que un bot se tiltee; si sigue baja, los jugadores empiezan a querer irse.",
+      "say": {
+        "0": "pregunta honesta",
+        "1": "de verdad me quieren en este clan",
+        "2": "pueden decir que no. tengo un clan de repuesto. el de mi hermano"
+      },
+      "choices": {
+        "0": {
+          "label": "claro que sí. eres parte de esto",
+          "reply": "ok. ok bien. cancelo el plan del hermano"
+        },
+        "1": {
+          "label": "ven, juega con ganas y lo vas a sentir",
+          "reply": "eso no es un sí. pero ok"
+        },
+        "2": {
+          "label": "si te quieres ir, dilo",
+          "reply": "...wow. ok. anotado"
+        }
+      }
+    },
+    "bestClan": {
+      "context": "{{name}} está de muy buen humor y dice que este es el mejor clan en el que ha jugado. El buen humor se contagia: un clan feliz juega clutches más firmes.",
+      "say": {
+        "0": "hablando en serio",
+        "1": "el mejor clan en el que estuve. y estuve en nueve"
+      },
+      "choices": {
+        "0": {
+          "label": "nueve?? qué bueno que paraste aquí",
+          "reply": "el diez es el número mágico"
+        },
+        "1": {
+          "label": "tú eres buena parte de la razón",
+          "reply": "basta. bueno, uno más"
+        }
+      }
+    },
+    "neverAsked": {
+      "context": "{{name}} no siente que se le escuche: tú decides todo y nunca tiene voz. Lo que un jugador siente por ti afecta su moral y si se queda.",
+      "say": {
+        "0": "nunca me preguntas qué pienso",
+        "1": "de planes, alineaciones, de nada",
+        "2": "tengo ideas. algunas son buenas"
+      },
+      "choices": {
+        "0": {
+          "label": "justo. desde ahora tienes voz",
+          "reply": "ok. primera idea: rush b"
+        },
+        "1": {
+          "label": "alguien tiene que decidir",
+          "reply": "sí. pero siempre tú"
+        },
+        "2": {
+          "label": "dime una ahora",
+          "reply": "humos. nunca usamos humos. eso es todo"
+        }
+      }
+    },
+    "pistolHero": {
+      "context": "Ganaron las dos rondas de pistolas esta noche, y {{name}} marcó el camino. Una ronda de pistolas decide el dinero de las siguientes rondas, así que vale la pena notar quién las gana.",
+      "say": {
+        "0": "las dos de pistolas",
+        "1": "la banda de la glock y la usp"
+      },
+      "choices": {
+        "0": {
+          "label": "ahora eres nuestro especialista en pistolas",
+          "reply": "imprimiendo tarjetas de presentación"
+        },
+        "1": {
+          "label": "las pistolas ganan mitades. buen trabajo todos",
+          "reply": "* todos hacen como que hicieron una kill"
+        }
+      }
+    },
+    "headshotHabit": {
+      "context": "{{name}} metió muchos headshots esta noche y cree que por fin le hizo clic la colocación de la mira. Un elogio alimenta su confianza; burlarse un poco lo mantiene divertido.",
+      "say": {
+        "0": "la mira a la altura de la cabeza. toda la noche",
+        "1": "no la moví. me olvidé cómo. ahora se quedó trabada ahí"
+      },
+      "choices": {
+        "0": {
+          "label": "enséñanos a los demás",
+          "reply": "lección uno: ser yo"
+        },
+        "1": {
+          "label": "mira trabada. déjala así",
+          "reply": "nunca más toco el mouse"
+        }
+      }
+    },
+    "warmupRoutine": {
+      "context": "{{name}} cree que el clan empieza las partidas en frío y quiere un calentamiento antes de cada noche de liga. Estar de acuerdo lo convierte en un plan que los bots recuerdan.",
+      "say": {
+        "0": "perdemos las primeras cinco rondas todas las semanas",
+        "1": "server de dm, 20 minutos antes de cada partida",
+        "2": "sin excusas. traigan el aim"
+      },
+      "choices": {
+        "0": {
+          "label": "el calentamiento es obligatorio. desde el domingo",
+          "label_off": "el calentamiento es obligatorio. desde la próxima temporada",
+          "reply": "* el tema cambió a: \"DM 8:40. ESTÉN AHÍ\""
+        },
+        "1": {
+          "label": "calentamos en la primera mitad",
+          "reply": "sí. ese es el problema"
+        }
+      }
+    },
+    "skipPractice": {
+      "context": "{{name}} quiere saltarse la práctica esta semana. No tiene ganas. Una noche libre puede ayudar a la moral, pero el clan se fija en quién aparece.",
+      "say": {
+        "0": "el miércoles no voy",
+        "1": "esta semana no tengo ganas"
+      },
+      "choices": {
+        "0": {
+          "label": "tómatela. vuelve con energía",
+          "reply": "gracias. vuelvo el domingo, lo prometo",
+          "reply_off": "gracias. vuelvo la próxima temporada, lo prometo"
+        },
+        "1": {
+          "label": "ven de todos modos. ayuda más de lo que crees",
+          "reply": "bueno. voy y pongo mala cara"
+        },
+        "2": {
+          "label": "si faltas, juega otro de titular",
+          "reply": "wow. ok. ahí voy a estar"
+        }
+      }
+    },
+    "aimMapGrind": {
+      "context": "{{name}} lleva todas las noches dándole a los aim maps y se nota. El trabajo duro merece que se note, o se apaga en silencio.",
+      "say": {
+        "0": "aim_map todas las noches esta semana",
+        "1": "dos horas por noche",
+        "2": "mi muñeca ahora tiene personalidad"
+      },
+      "choices": {
+        "0": {
+          "label": "se nota. qué orgullo",
+          "reply": "ok con eso valió la pena"
+        },
+        "1": {
+          "label": "todos, aim_map con {{name}} esta noche",
+          "reply": "* entran 4 personas al aim_map. 3 se van a los 5 minutos"
+        },
+        "2": {
+          "label": "descansa la muñeca antes del domingo",
+          "label_off": "descansa la muñeca hasta la próxima temporada",
+          "reply": "la muñeca está de acuerdo contigo"
+        }
+      }
+    },
+    "benchVsCold": {
+      "context": "{{name}} está en el banco y señala que alguien de la alineación está en mala forma. Darle la titularidad saca de la próxima partida al titular en peor forma.",
+      "say": {
+        "0": "no es por molestar",
+        "1": "pero alguien de la alineación está helado",
+        "2": "y yo estoy en llamas. en llamas de verdad. soy una tostada"
+      },
+      "choices": {
+        "0": {
+          "label": "entras la próxima partida",
+          "reply": "ENTRA LA TOSTADA"
+        },
+        "1": {
+          "label": "la alineación se queda. prepárate",
+          "reply": "a punto. siempre a punto. como una tostada"
+        },
+        "2": {
+          "label": "gana el próximo scrim y el puesto es tuyo",
+          "reply": "trato. modo scrim activado"
+        }
+      }
+    },
+    "stickyKeys": {
+      "context": "{{name}} derramó refresco sobre el teclado y la W se traba. Hacer strafe con una tecla trabada no tiene gracia; el fondo del clan podría pagar un teclado nuevo.",
+      "say": {
+        "0": "se me cayó refresco en el teclado",
+        "1": "ahora la w se traba",
+        "2": "camino hacia adelante para siempre. como un héroe. o un bot"
+      },
+      "choices": {
+        "0": {
+          "label": "el fondo te compra un teclado (${{cost}})",
+          "reply": "no tiene refresco dentro. un lujo"
+        },
+        "1": {
+          "label": "saca la tecla y límpiala",
+          "reply": "ahora la tecla está en algún lado de mi alfombra"
+        },
+        "2": {
+          "label": "rush b. la w nació para esto",
+          "reply": "una sola dirección. cero arrepentimientos"
+        }
+      }
+    },
+    "starTooGood": {
+      "context": "{{name}} está jugando por encima del nivel del clan y lo sabe. Los clanes más grandes se fijan en jugadores así; cuánto valor sienta que se le da aquí decide si les hace caso.",
+      "say": {
+        "0": "no paran de agregarme al msn",
+        "1": "clanes de la división de arriba",
+        "2": "no les contesté. todavía"
+      },
+      "choices": {
+        "0": {
+          "label": "vamos a subir juntos. quédate",
+          "reply": "ok. una temporada. vamos para arriba"
+        },
+        "1": {
+          "label": "tú decides. me dolería perderte",
+          "reply": "la verdad eso significa mucho"
+        },
+        "2": {
+          "label": "vete si crees que son mejores",
+          "reply": "...no me esperaba eso"
+        }
+      }
+    },
+    "rageQuitPub": {
+      "context": "{{name}} tiene poco temple y se tilteó después de la derrota: hizo rage quit en un servidor público y alguien publicó el log del chat. El tilt también es real para los bots, y se nota en los clutches.",
+      "say": {
+        "0": "alguien subió mi chat del servidor público al foro",
+        "1": "no dije nada malo",
+        "2": "dije 47 cosas malas. en mayúsculas"
+      },
+      "choices": {
+        "0": {
+          "label": "respira después de perder. da una vuelta",
+          "reply": "dando una vuelta. alrededor de mi silla. es un comienzo"
+        },
+        "1": {
+          "label": "47? amateur. yo vi 60",
+          "reply": "la próxima el récord es mío"
+        },
+        "2": {
+          "label": "representas al clan. límpialo",
+          "reply": "ok. pidiendo perdón en mayúsculas"
+        }
+      }
+    },
+    "showoffBhop": {
+      "context": "{{name}} intentó un bunny hop y un tiro en el aire en una ronda seria y murió por fanfarronear. El estilo es divertido; el capitán decide cuánto de eso se puede permitir un clan.",
+      "say": {
+        "0": "ok ese tiro saltando TENÍA que pegar",
+        "1": "la hitbox me debe una disculpa"
+      },
+      "choices": {
+        "0": {
+          "label": "hazlo de nuevo. algún día va a pegar",
+          "reply": "ese es el espíritu. la hitbox me tiene miedo"
+        },
+        "1": {
+          "label": "los tiros saltando en servidores públicos, no en partidas",
+          "reply": "aburrido. bueno. con los pies en el piso"
+        }
+      }
+    },
+    "czRelease": {
+      "context": "Acaba de salir Condition Zero. Tiene sus propios bots y un aspecto nuevo, pero en las ligas se sigue jugando la 1.6. {{name}} quiere saber si al clan le importa.",
+      "say": {
+        "0": "salió el condition zero",
+        "1": "los bots tienen NOMBRES. uno me dijo camper",
+        "2": "lo jugamos o aquí somos de la 1.6"
+      },
+      "choices": {
+        "0": {
+          "label": "aquí somos de la 1.6. el cz es para los bots",
+          "reply": "* el tema cambió a: \"SOLO 1.6. a los del cz les damos bot_kick\""
+        },
+        "1": {
+          "label": "juéguenlo en las noches libres, por qué no",
+          "reply": "trato. le digo al bot que se llama Ringo que le mandas saludos"
+        },
+        "2": {
+          "label": "desinstálalo antes de que te arruine el aim",
+          "reply": "es otra rama del motor, mi aim está bien. probablemente"
+        }
+      }
+    },
+    "netcodePatch": {
+      "context": "Un parche nuevo de la 1.6 cambió cómo se registran los tiros y {{name}} dice que la AWP se siente rara. Los jugadores le echaban la culpa de todo a los parches; la confianza es la mitad del aim, así que tu respuesta importa para la moral.",
+      "say": {
+        "0": "valve sacó un parche",
+        "1": "mis tiros de awp llegan un frame tarde. lo SIENTO",
+        "2": "le di en la cara y siguió caminando hasta la bomba"
+      },
+      "choices": {
+        "0": {
+          "label": "es el parche. la awp de todos está rota",
+          "reply": "gracias. por fin alguien cuerdo"
+        },
+        "1": {
+          "label": "una hora de aim_map. después dime que es el parche",
+          "reply": "bueno. pero si es el parche lo quiero por escrito"
+        },
+        "2": {
+          "label": "publícalo en el foro con una demo, lo van a arreglar",
+          "reply": "publicado. ya hay 3 respuestas. dos dicen 'aprende a apuntar'"
+        }
+      }
+    },
+    "magicRates": {
+      "context": "{{name}} leyó un post del foro sobre rates 'secretos' que agrandan las hitboxes. Cada clan tenía uno de estos después de una derrota. No hace daño, pero seguirle el juego o burlarte cambia lo que siente por ti.",
+      "say": {
+        "0": "ok escuchen. cl_cmdrate 101, cl_updaterate 101, rate 25000",
+        "1": "Y ex_interp 0.01. las hitboxes son literalmente más grandes",
+        "2": "por esto perdimos. sus rates eran mejores"
+      },
+      "choices": {
+        "0": {
+          "label": "pónganlo todos. qué daño puede hacer",
+          "reply": "* el tema cambió a: \"rate 25000 o a la mierda\""
+        },
+        "1": {
+          "label": "perdimos porque nos metimos 9 veces en una awp",
+          "reply": "...esa también es una teoría"
+        },
+        "2": {
+          "label": "pruébenlo primero en un scrim. después me lo creo",
+          "reply": "ciencia. lo respeto"
+        }
+      }
+    },
+    "noDemo": {
+      "context": "La liga pedía demos en primera persona de cada jugador, guardadas por si había una disputa. Esta noche nadie grabó ninguna, y la victoria contra {{vs}} fue lo bastante ajustada como para que se quejen.",
+      "say": {
+        "0": "alguien grabó una demo",
+        "1": "alguien",
+        "2": "ya veo. somos un clan de confianza"
+      },
+      "choices": {
+        "0": {
+          "label": "todos bindean record a una tecla. desde ya",
+          "reply": "bind f10 \"record match\". hecho. por una vez"
+        },
+        "1": {
+          "label": "no van a disputar nada. tranquilos",
+          "reply": "últimas palabras famosas, guardadas para la historia"
+        }
+      }
+    },
+    "hltvSlots": {
+      "context": "{{league}} quiere poner un relay de HLTV en tu próxima partida contra {{nextVs}} para que la gente pueda verla (con retraso, para que nadie pueda hacer ghosting). Los espectadores hacen crecer el nombre de tu clan; también significa que la gente ve cada error.",
+      "say": {
+        "0": "[{{league}}] su partida vs {{nextVs}} fue elegida para un relay de hltv",
+        "1": "[{{league}}] ambos equipos deben aceptar. 90 segundos de retraso. respondan aquí"
+      },
+      "choices": {
+        "0": {
+          "label": "aceptamos. que miren",
+          "reply": "[{{league}}] confirmado. 64 slots. prohibido el ghosting"
+        },
+        "1": {
+          "label": "no, gracias, preferimos jugar tranquilos",
+          "reply": "[{{league}}] anotado. el relay pasa a otra partida"
+        }
+      }
+    },
+    "ventVsTeamspeak": {
+      "context": "Toca renovar el servidor de voz del clan. Ventrilo era lo que alquilaban la mayoría de los clanes; TeamSpeak se podía correr gratis en la computadora de alguien, si esa computadora quedaba encendida. Las comunicaciones de voz deciden rondas, así que no es poca cosa.",
+      "say": {
+        "0": "se vence el alquiler del vent. $10",
+        "1": "o corro teamspeak en mi pc gratis",
+        "2": "en mi pc también está el email de mi mamá. elijan bien"
+      },
+      "choices": {
+        "0": {
+          "label": "renueva el vent (${{cost}}). nada de sorpresas en noche de liga",
+          "reply": "renovado. misma contraseña. sigue siendo 'password'"
+        },
+        "1": {
+          "label": "teamspeak en tu pc. nos ahorramos el dinero",
+          "reply": "ok. que nadie me reinicie nada. nadie. MAMÁ"
+        }
+      }
+    },
+    "mircScript": {
+      "context": "{{name}} escribió un script de mIRC para el canal del clan. Los canales vivían de estos scripts: saludos automáticos, bots que kickean, anunciadores de scrims. Es el tipo de cosa que hace que un clan se sienta clan.",
+      "say": {
+        "0": "escribí un script",
+        "1": "!scrim publica nuestra búsqueda de scrim en 4 canales a la vez",
+        "2": "!rushb kickea a quien diga rush b. ya me kickeó dos veces"
+      },
+      "choices": {
+        "0": {
+          "label": "ponlo en el bot. es hermoso",
+          "reply": "* LonerBot pone modo +o LonerBot. empieza todo"
+        },
+        "1": {
+          "label": "déjalo. sácale el kick por rush b",
+          "reply": "el kick por rush b es toda la gracia pero ok"
+        },
+        "2": {
+          "label": "la última vez un script nos hizo banear de la red",
+          "reply": "ese era otro script. uno peor"
+        }
+      }
+    },
+    "pcwRequest": {
+      "context": "Un clan que no conoces quiere una pcw (practice clan war: un scrim) con condiciones raras. Aceptar scrims al azar hace crecer tu nombre en la escena y mantiene al clan afilado; rechazarlas no cuesta nada más que buena voluntad.",
+      "say": {
+        "0": "pcw? 5vs5 inferno, nuestro server, mr12",
+        "1": "tenemos 2 nuevos, tienen 13 pero son muy buenos. sin cheats lo prometemos"
+      },
+      "choices": {
+        "0": {
+          "label": "dale. pasa la ip",
+          "reply": "<xX_Pande_Xx> grax!! la pw es 'pande'. no le digan a nadie"
+        },
+        "1": {
+          "label": "no, gracias, tenemos la agenda llena",
+          "reply": "<xX_Pande_Xx> ok :( suerte"
+        },
+        "2": {
+          "label": "solo si los de 13 nos tienen piedad",
+          "reply": "<xX_Pande_Xx> dicen que no prometen nada"
+        }
+      }
+    },
+    "findClanLurker": {
+      "context": "Alguien vio a {{name}} en idle en #findclan, el canal donde los jugadores buscan un equipo nuevo. Puede no ser nada, o {{name}} puede estar mirando opciones. Cómo lo menciones cambia lo que siente por ti.",
+      "say": {
+        "0": "antes de que preguntes. sí, estoy en #findclan",
+        "1": "estoy en 30 canales. estoy en #knitting",
+        "2": "no me voy. probablemente"
+      },
+      "choices": {
+        "0": {
+          "label": "si algo anda mal, dímelo primero a mí",
+          "reply": "...ok. no anda nada mal. casi nada. gracias"
+        },
+        "1": {
+          "label": "/part de #findclan o /part de este",
+          "reply": "* {{name}} salió de #findclan (ok, ya)"
+        },
+        "2": {
+          "label": "jaja como sea",
+          "reply": "genial. genial genial"
+        }
+      }
+    },
+    "guestbookSpam": {
+      "context": "Alguien de {{rival}} llenó de mensajes el libro de visitas de la web de tu clan. Las guerras de libros de visitas eran un deporte de la escena. Responder calienta la rivalidad; limpiar sin hacer ruido queda más elegante.",
+      "say": {
+        "0": "nuestro libro de visitas tiene 41 mensajes nuevos",
+        "1": "todos de {{rival}}",
+        "2": "uno es solo la palabra 'noobs' con un midi"
+      },
+      "choices": {
+        "0": {
+          "label": "vayan a firmar el suyo. 42 veces",
+          "reply": "en eso. le pongo un midi más largo"
+        },
+        "1": {
+          "label": "bórralo y activa el captcha",
+          "reply": "borrado. el captcha es la foto de un gato. suerte"
+        },
+        "2": {
+          "label": "déjalo. es tráfico gratis",
+          "reply": "el contador de visitas subió 41. básicamente somos famosos"
+        }
+      }
+    },
+    "siteRedesign": {
+      "context": "{{name}} rehízo la web del clan y quiere un mejor hosting para que deje de caerse. La web del clan era tu cara en la escena. Lo que se pague sale del fondo.",
+      "say": {
+        "0": "la web nueva ya está arriba",
+        "1": "tiene página de bienvenida, intro en flash y un roster con nuestras edades",
+        "2": "eso sí, el hosting gratis se cae todas las noches a las 8. $20 por un hosting de verdad"
+      },
+      "choices": {
+        "0": {
+          "label": "paga el hosting (${{cost}}). se ve genial",
+          "reply": "pagado. ahora tiene contador de visitas. tenemos 3. todas mías"
+        },
+        "1": {
+          "label": "saca la intro en flash y el hosting gratis alcanza",
+          "reply": "la intro son 40 segundos de arte pero ok"
+        },
+        "2": {
+          "label": "nadie lee las webs de clanes",
+          "reply": "qué grosería. la leen 3 personas"
+        }
+      }
+    },
+    "predictionLow": {
+      "context": "Una web de noticias de la escena publicó predicciones y le dio a tu clan casi ninguna posibilidad contra {{nextVs}}. Que te den por muerto puede encender a un clan, o metérsele en la cabeza.",
+      "say": {
+        "0": "salieron las predicciones de fragwire",
+        "1": "{{nextVs}} 80%, nosotros 20%",
+        "2": "el comentario dice 'quiénes'"
+      },
+      "choices": {
+        "0": {
+          "label": "imprímelo. pégalo en el monitor",
+          "reply": "impreso. mi impresora lloró pero ya está"
+        },
+        "1": {
+          "label": "las predicciones las escriben tipos que están en 3 canales",
+          "reply": "cierto. uno de ellos está en el nuestro"
+        }
+      }
+    },
+    "forumFlamewar": {
+      "context": "{{name}} se metió en un flame war en el foro de la liga después de esta noche. Las peleas públicas hacen que la gente te note, y los admins reparten advertencias. El nombre de tu clan va pegado a cada post.",
+      "say": {
+        "0": "ok, hay un thread",
+        "1": "puede que le haya escrito 'ven a mi casa' a uno que vive en otro estado",
+        "2": "ya va por la página 6. la gente está posteando gifs de palomitas"
+      },
+      "choices": {
+        "0": {
+          "label": "tienes razón. gana el thread",
+          "reply": "página 9 allá vamos"
+        },
+        "1": {
+          "label": "desconéctate. que hable el marcador",
+          "reply": "me desconecto. después de una respuesta más"
+        },
+        "2": {
+          "label": "edita el post para que diga 'gg' y vete como una leyenda",
+          "reply": "editado. la gente está confundida. funciona"
+        }
+      }
+    },
+    "fragMovie": {
+      "context": "{{name}} está editando una frag movie del clan para YouTube: cámara lenta, una canción de rock, el clutch de esta noche. Las frag movies hacían conocidos a los clanes; hacer una necesita las demos de todos.",
+      "say": {
+        "0": "estoy haciendo una frag movie",
+        "1": "necesito las demos de todos y una canción que no sea de linkin park",
+        "2": "bueno. va a ser linkin park"
+      },
+      "choices": {
+        "0": {
+          "label": "todos manden las demos esta noche",
+          "reply": "la cámara lenta va a ser ILEGAL"
+        },
+        "1": {
+          "label": "hazla después de la temporada",
+          "reply": "ok pero para entonces el clutch va a ser viejo"
+        }
+      }
+    },
+    "xfireHours": {
+      "context": "El perfil de Xfire de {{name}} dice que jugó 61 horas esta semana. Darle duro a los servidores públicos es como la gente mejoraba, y como se quemaba. La moral cambia cómo juegan los bots.",
+      "say": {
+        "0": "xfire dice 61 horas esta semana",
+        "1": "es mucho?",
+        "2": "no me acuerdo del miércoles"
+      },
+      "choices": {
+        "0": {
+          "label": "tómate un día libre. sal a la calle. existe",
+          "reply": "la calle tiene unos gráficos horribles pero ok"
+        },
+        "1": {
+          "label": "62 la semana que viene. vamos subiendo",
+          "reply": "mi silla ya tiene un hundimiento. permanente"
+        },
+        "2": {
+          "label": "las horas no cuentan si no son práctica con nosotros",
+          "reply": "justo. 58 fueron de deathmatch"
+        }
+      }
+    },
+    "myspaceTopEight": {
+      "context": "{{name}} descubrió que no está en el Top 8 de MySpace de {{withName}}. Es una tontería, y también es exactamente como empezaban las peleas de clan de verdad. De qué lado te pongas cambia lo que sienten por ti las dos personas.",
+      "say": {
+        "0": "{{withName}} tiene un gato en su top 8",
+        "1": "un GATO. yo no estoy. el gato ni siquiera juega cs"
+      },
+      "choices": {
+        "0": {
+          "label": "{{withName}}, arregla tu top 8",
+          "reply": "justicia"
+        },
+        "1": {
+          "label": "el gato se lo ganó",
+          "reply": "increíble"
+        },
+        "2": {
+          "label": "hagan una página del clan. los cinco en el top 8 de todos",
+          "reply": "* el tema cambió a: \"el top 8 es SOLO DEL CLAN. los gatos van al top 9\""
+        }
+      }
+    },
+    "lanPartyHouse": {
+      "context": "{{name}} quiere organizar una LAN party en su casa: todos cargan su computadora hasta ahí por un fin de semana. Los clanes que jugaban en un mismo cuarto se unían más; cuesta el dinero de la pizza, del fondo.",
+      "say": {
+        "0": "lan party en mi casa el sábado",
+        "1": "traigan su pc, su monitor y una extensión",
+        "2": "tengo un switch y doce puertos. alcanza"
+      },
+      "choices": {
+        "0": {
+          "label": "el fondo paga la pizza (${{cost}})",
+          "reply": "* el tema cambió a: \"LAN SÁB. NO SE OLVIDEN OTRA VEZ EL CABLE DE CORRIENTE\""
+        },
+        "1": {
+          "label": "me apunto. cada uno trae su comida",
+          "reply": "alguien va a traer solo mountain dew. ya sabemos quién"
+        },
+        "2": {
+          "label": "esta semana no puedo",
+          "reply": "ok. el switch te va a extrañar"
+        }
+      }
+    },
+    "cafeDeal": {
+      "context": "El dueño de un ciber del barrio vio tu resultado y quiere que tu clan lleve el nombre del ciber en el tag por un tiempo. En buena parte del mundo, el ciber era la escena; tratos pequeños como este mantenían vivos a los clanes.",
+      "say": {
+        "0": "hola. soy Ivan, el dueño del ciber de la esquina",
+        "1": "ustedes ponen [cafe] en sus nombres en el server, yo le doy a su clan $20 de crédito",
+        "2": "también té gratis. el té es muy malo pero es gratis"
+      },
+      "choices": {
+        "0": {
+          "label": "trato. $20 y té malo",
+          "reply": "bien. el té los espera. siempre los espera"
+        },
+        "1": {
+          "label": "gracias, pero nuestro tag queda limpio",
+          "reply": "ok. la oferta sigue en pie. el té también"
+        }
+      }
+    },
+    "qualifierEntry": {
+      "context": "Hay una clasificatoria online para una gran LAN de invierno. La inscripción sale del fondo. Vienen en racha; ir por ella levanta al clan, saltársela es lo seguro para el dinero.",
+      "say": {
+        "0": "clasificatoria online para la lan de invierno este fin de semana",
+        "1": "$25 la inscripción. el ganador se lleva los vuelos",
+        "2": "estamos on fire ahora mismo. solo digo"
+      },
+      "choices": {
+        "0": {
+          "label": "nos anotamos (${{cost}})",
+          "reply": "* el tema cambió a: \"CLASIFICATORIA SÁB 2PM. duerman el viernes. DUERMAN\""
+        },
+        "1": {
+          "label": "este año no. primero la liga",
+          "reply": "justo. el año que viene somos el problema de todos"
+        }
+      }
+    },
+    "mrFifteen": {
+      "context": "Las partidas pasaron de MR12 (24 rondas) a MR15 (30 rondas) hacia finales de 2004. Las partidas más largas favorecen al clan más constante y cansan a todo el mundo.",
+      "say": {
+        "0": "ahora es mr15. treinta rondas",
+        "1": "mi muñeca presentó una queja ante la liga",
+        "2": "voy a necesitar una segunda bebida energética. como mínimo"
+      },
+      "choices": {
+        "0": {
+          "label": "más rondas, más tiempo para remontar",
+          "reply": "positivo. lo intento. mi muñeca no"
+        },
+        "1": {
+          "label": "dosifícate. nada de heroicidades antes de la ronda 10",
+          "reply": "nada de heroicidades antes de la 10. me lo escribo en la mano"
+        }
+      }
+    },
+    "mapPoolOut": {
+      "context": "La liga cambió su pool de mapas: sale un viejo favorito y entra un mapa nuevo. Cada jugador tiene sus mapas, y perder uno duele.",
+      "say": {
+        "0": "sacaron mill del pool",
+        "1": "entra tuscan. tuscan es mill con atardecer",
+        "2": "yo tenía un spot en mill. un spot hermoso"
+      },
+      "choices": {
+        "0": {
+          "label": "busca el spot en tuscan. está ahí",
+          "reply": "...SÍ está. un poco naranja pero está"
+        },
+        "1": {
+          "label": "mapa nuevo, nadie tiene planes todavía. es nuestra oportunidad",
+          "reply": "cierto. todos igual de perdidos"
+        }
+      }
+    },
+    "smurfSuspect": {
+      "context": "{{vs}} tenían un jugador del que nadie había oído hablar y que la rompió. En las divisiones bajas se sospechaba de smurfs (jugadores buenos con nombres nuevos). Reportar sin pruebas puede hacerlos quedar como malos perdedores.",
+      "say": {
+        "0": "quién era su lurker",
+        "1": "cuenta creada el martes. 31 kills",
+        "2": "smurf. 100% smurf"
+      },
+      "choices": {
+        "0": {
+          "label": "repórtalo a los admins",
+          "reply": "* [league] reporte recibido. pruebas, por favor"
+        },
+        "1": {
+          "label": "o simplemente es bueno. la próxima lo agarramos",
+          "reply": "bueno. pero me anoto su nombre"
+        },
+        "2": {
+          "label": "dilo en #find-a-scrim",
+          "reply": "están respondiendo. esto va a salir genial"
+        }
+      }
+    },
+    "wallhackHunch": {
+      "context": "{{name}} tuvo una noche dura y cree que alguien de {{vs}} usaba wall (veía a través de las paredes). En esa época, las acusaciones públicas hacían que suspendieran a quien acusaba; lo correcto era revisar la demo en privado.",
+      "say": {
+        "0": "su jugador me prefireó a través de la caja",
+        "1": "todas las rondas. la misma caja",
+        "2": "wall. tiene que ser"
+      },
+      "choices": {
+        "0": {
+          "label": "mándame la demo, yo la presento",
+          "reply": "mandando. tick 4400, mírale la mira"
+        },
+        "1": {
+          "label": "o deja de peekear la misma caja todas las rondas",
+          "reply": "...la caja era mi spot"
+        },
+        "2": {
+          "label": "noche dura. duerme. es una partida",
+          "reply": "ok. sigo pensando que tenía wall. me voy a dormir"
+        }
+      }
+    },
+    "screenshotRule": {
+      "context": "Las reglas de la liga pedían una ronda de capturas: ambos equipos en el medio del mapa antes de cada mitad, con la tabla abierta, para probar quién jugó. Tu clan se olvidó de subirlas después de ganarle a {{vs}}.",
+      "say": {
+        "0": "[{{league}}] faltan las capturas de su partida vs {{vs}}",
+        "1": "[{{league}}] súbanlas en un plazo de 24 horas o el resultado puede anularse"
+      },
+      "choices": {
+        "0": {
+          "label": "subiendo ya. perdón",
+          "reply": "[{{league}}] recibido. resultado confirmado"
+        },
+        "1": {
+          "label": "ganamos limpio. las capturas no importan",
+          "reply": "[{{league}}] las reglas son las reglas. se emite una advertencia a su clan"
+        }
+      }
+    },
+    "customSkin": {
+      "context": "{{name}} quiere usar una skin personalizada de AWP en las partidas de liga. La mayoría de las ligas solo permitían los modelos por defecto (una skin brillante puede ocultar un modelo de jugador). Decir que no es lo seguro; dejarlo pasar arriesga una advertencia.",
+      "say": {
+        "0": "me conseguí una skin nueva de awp",
+        "1": "es dorada. con llamas",
+        "2": "me hace 20% mejor. es ciencia"
+      },
+      "choices": {
+        "0": {
+          "label": "solo en servidores públicos. en liga, la de siempre",
+          "reply": "ok. las llamas me van a esperar"
+        },
+        "1": {
+          "label": "nadie revisa las skins. dale",
+          "reply": "las llamas te lo agradecen"
+        }
+      }
+    },
+    "clanSpray": {
+      "context": "{{name}} hizo un spray con el logo del clan. Los sprays eran tu firma en un server. Algo pequeño que hace que el clan se sienta clan.",
+      "say": {
+        "0": "les hice un spray",
+        "1": "es el logo pero con lentes de sol"
+      },
+      "choices": {
+        "0": {
+          "label": "todos lo usan. spray en cada sitio",
+          "reply": "* el tema cambió a: \"sprayéalo o no eres del clan\""
+        },
+        "1": {
+          "label": "bien. sácale los lentes",
+          "reply": "los lentes ahora son el clan. lo siento"
+        }
+      }
+    },
+    "pausedRound": {
+      "context": "Las primeras reglas de liga prohibían pausar: una pausa podía costarte una ronda. {{name}} pausó cuando le sonó el teléfono y cree que eso costó la partida. Justo o no, tu respuesta se le va a quedar.",
+      "say": {
+        "0": "sobre esa pausa",
+        "1": "me llamó mi mamá. al teléfono de la casa. el teléfono de la casa NO se puede no contestar",
+        "2": "los admins dijeron que nos costó una ronda"
+      },
+      "choices": {
+        "0": {
+          "label": "desenchufa el teléfono en noche de liga",
+          "reply": "desenchufando. va a pensar que me morí"
+        },
+        "1": {
+          "label": "una ronda no perdió esa partida. la perdimos nosotros",
+          "reply": "...gracias. aun así lo voy a desenchufar"
+        }
+      }
+    },
+    "dialUp": {
+      "context": "Los padres de {{name}} cancelaron la banda ancha. Con dial-up, el ping pasa de 40 a 250 y nadie le pega a nada. El fondo podría pagar un mes de DSL.",
+      "say": {
+        "0": "malas noticias",
+        "1": "mis padres cancelaron el dsl. llegó la libreta de notas",
+        "2": "estoy con 56k. puedo escuchar internet"
+      },
+      "choices": {
+        "0": {
+          "label": "el fondo paga un mes de dsl (${{cost}})",
+          "reply": "eres lo máximo. también voy a estudiar. un poco"
+        },
+        "1": {
+          "label": "arregla las notas y vuelve el dsl",
+          "reply": "ok. álgebra vs dust2. esta ronda la gana el álgebra"
+        },
+        "2": {
+          "label": "ping 250 es solo una dificultad más alta",
+          "reply": "voy a matar gente del pasado. todo un récord"
+        }
+      }
+    },
+    "newMouse": {
+      "context": "{{name}} está en mala forma y le echa la culpa al mouse. El mouse de bolita contra los nuevos ópticos era una discusión de verdad. Un mouse nuevo pagado por el fondo levanta más la moral que la puntería.",
+      "say": {
+        "0": "es el mouse",
+        "1": "la bolita tiene pelos. la limpié y aparecieron más pelos",
+        "2": "los nuevos ópticos no saltan. solo digo"
+      },
+      "choices": {
+        "0": {
+          "label": "el fondo compra uno óptico (${{cost}})",
+          "reply": "se acabaron los pelos. una nueva era"
+        },
+        "1": {
+          "label": "no es el mouse",
+          "reply": "un poquito es el mouse"
+        }
+      }
+    },
+    "crtOrLcd": {
+      "context": "{{name}} quiere cambiar su CRT enorme por un LCD delgado. Los jugadores juraban por los CRT de 100 Hz; los primeros LCD dejaban estela. Es más que nada un debate, pero a la gente le importa.",
+      "say": {
+        "0": "estoy pensando en comprarme un lcd",
+        "1": "es plano. mi escritorio tendría ESPACIO",
+        "2": "mi crt pesa más que yo"
+      },
+      "choices": {
+        "0": {
+          "label": "crt a 100hz hasta que se muera",
+          "reply": "bueno. nos va a sobrevivir a todos"
+        },
+        "1": {
+          "label": "cómpralo. el espacio en el escritorio es un buff",
+          "reply": "el ghosting es... artístico. me encanta"
+        }
+      }
+    },
+    "brokenMic": {
+      "context": "Se rompió el micrófono del headset de {{name}}, así que esta noche las calls fueron escritas. Las calls escritas llegan tarde. Un headset barato pagado por el fondo lo arregla.",
+      "say": {
+        "0": "se me murió el micro en la ronda 3",
+        "1": "escribí 'b' catorce veces",
+        "2": "nadie lo leyó. los vi a todos irse a a"
+      },
+      "choices": {
+        "0": {
+          "label": "el fondo compra un headset (${{cost}})",
+          "reply": "pedido. tiene una lucecita. es una lucecita bonita"
+        },
+        "1": {
+          "label": "pégalo con cinta por ahora",
+          "reply": "pegando. sueno como si estuviera en un túnel. un túnel de b"
+        }
+      }
+    },
+    "shoutcastOffer": {
+      "context": "Un caster aficionado quiere comentar tu partida contra {{nextVs}} en una radio por internet. En esa época los casts traían oyentes y reputación, y un poco de presión.",
+      "say": {
+        "0": "hola! hago un shoutcast en mi radio online",
+        "1": "me escuchan unas 200 personas. a veces 210",
+        "2": "puedo castear su próxima partida? prometo decir bien sus nombres"
+      },
+      "choices": {
+        "0": {
+          "label": "dale. di bien nuestros nombres",
+          "reply": "voy a practicar. en voz alta. en mi casa están encantados"
+        },
+        "1": {
+          "label": "no, gracias, jugamos mejor sin público",
+          "reply": "entendido. a lo mejor en los playoffs"
+        }
+      }
+    },
+    "ladderChallenge": {
+      "context": "Un clan de una web de ladder online te desafió a una partida de ladder: un mapa en su server, justo después de esta noche. Los ladders eran el juego paralelo de la escena: con ranking, públicos y llenos de trash talk. Aceptar (y ganar) hace crecer tu nombre; ignorarlo está bien.",
+      "say": {
+        "0": "les mandé un desafío en la web del ladder",
+        "1": "acepten o son unos miedosos. esas son las reglas"
+      },
+      "choices": {
+        "0": {
+          "label": "va. un mapa, ahora mismo",
+          "reply": "gg. el ladder dice que ahora están por delante de nosotros. revancha pronto"
+        },
+        "1": {
+          "label": "estamos ocupados con la liga",
+          "reply": "MIEDOSOS. anotado en el ladder"
+        }
+      }
+    },
+    "ventHostGone": {
+      "context": "La pequeña empresa que les alquilaba el servidor de Vent desapareció con el mes que pagaron. Los hostings baratos hacían eso. Un servidor nuevo cuesta dinero del fondo; quedarse sin él empeora la comunicación.",
+      "say": {
+        "0": "se cayó el vent",
+        "1": "la web del hosting ahora es la foto de un perro",
+        "2": "creo que desaparecieron. con nuestro dinero. y el perro"
+      },
+      "choices": {
+        "0": {
+          "label": "alquila en un hosting serio (${{cost}})",
+          "reply": "alquilado. este tiene número de teléfono. y suena"
+        },
+        "1": {
+          "label": "teamspeak gratis en la pc de alguien por ahora",
+          "reply": "ofrezco mi pc. a esta altura es más que nada ventiladores"
+        }
+      }
+    },
+    "demoReview": {
+      "context": "{{name}} miró la demo de la derrota ajustada contra {{vs}} y quiere una noche de análisis. Los clanes que miraban sus propias demos mejoraban; también significa escuchar sobre tus errores.",
+      "say": {
+        "0": "miré la demo",
+        "1": "perdimos {{map}} por cuatro rondas. cuatro",
+        "2": "noche de análisis mañana? traigan snacks y piel dura"
+      },
+      "choices": {
+        "0": {
+          "label": "mañana. todos al vent",
+          "reply": "llevo un puntero láser. para la pantalla"
+        },
+        "1": {
+          "label": "sabemos qué salió mal. próxima partida",
+          "reply": "ok. solo pongo los minutos en el tema del canal"
+        }
+      }
+    },
+    "clanSplitRumor": {
+      "context": "Un thread del foro dice que tu clan está por separarse. Rumores así acabaron con clanes reales cuando la gente empezaba a creerlos. Tu respuesta marca el ánimo del canal.",
+      "say": {
+        "0": "hay un thread que dice que nos separamos",
+        "1": "alguien dice que dos de nosotros ya se fueron a otro clan",
+        "2": "lo revisé. estamos todos. creo"
+      },
+      "choices": {
+        "0": {
+          "label": "publica el roster. no nos vamos a ningún lado",
+          "reply": "publicado. thread cerrado. se acabó el drama"
+        },
+        "1": {
+          "label": "que hablen. contestamos el domingo",
+          "label_off": "que hablen. contestamos la próxima temporada",
+          "reply": "* el tema cambió a: \"NO NOS SEPARAMOS (estamos perdiendo, que es distinto)\""
+        },
+        "2": {
+          "label": "alguien lo está pensando de verdad?",
+          "reply": "...nadie dice nada por un rato"
+        }
+      }
+    },
+    "abroadScrim": {
+      "context": "Un clan de otro país quiere un scrim. El ping va a ser horrible para un lado, pero los scrims entre regiones hacían circular tu nombre.",
+      "say": {
+        "0": "hola desde europa. scrim? 5vs5 dust2",
+        "1": "tenemos 120 de ping con ustedes. estamos acostumbrados. sufrimos bien"
+      },
+      "choices": {
+        "0": {
+          "label": "su server o el nuestro, ustedes eligen",
+          "reply": "son amables. nuestro server. esta vez sufren ustedes"
+        },
+        "1": {
+          "label": "demasiado ping, perdón",
+          "reply": "ok. a lo mejor algún día en la gran lan"
+        }
+      }
+    },
+    "lunchBet": {
+      "context": "{{name}} apostó su dinero del almuerzo a que el clan le gana a {{nextVs}} la semana que viene. Una pequeña apuesta hace que una partida le importe más.",
+      "say": {
+        "0": "le aposté a uno del colegio mi dinero del almuerzo a que le ganamos a {{nextVs}}",
+        "1": "por una semana",
+        "2": "así que hay que ganar o me muero de hambre"
+      },
+      "choices": {
+        "0": {
+          "label": "te vamos a alimentar. prometido",
+          "reply": "te lo voy a cobrar. mi estómago también"
+        },
+        "1": {
+          "label": "no apuestes por nosotros. nunca",
+          "reply": "wow. cuánta confianza. anotado"
+        }
+      }
+    },
+    "bootcamp": {
+      "context": "{{name}} quiere un bootcamp antes de los playoffs: un fin de semana en un mismo cuarto, practicando todo el día. Los bootcamps eran como se preparaban los mejores clanes. La comida y la gasolina salen del fondo.",
+      "say": {
+        "0": "los playoffs están cerca",
+        "1": "bootcamp en mi casa. de viernes a domingo",
+        "2": "necesitamos $30 para comida o comemos mi cereal. todo"
+      },
+      "choices": {
+        "0": {
+          "label": "háganlo. paga el fondo (${{cost}})",
+          "reply": "* el tema cambió a: \"BOOTCAMP VIE. traigan almohadas. y cfgs\""
+        },
+        "1": {
+          "label": "con practicar online alcanza",
+          "reply": "ok. el cereal está a salvo"
+        }
+      }
+    },
+    "betaStories": {
+      "context": "{{name}} vuelve a contar historias de la beta: los viejos tiempos del mod. Los más jóvenes ponen los ojos en blanco, pero escuchar no cuesta nada.",
+      "say": {
+        "0": "en la beta 5 te comprabas una deagle y matabas de un tiro",
+        "1": "y los mapas no tenían texturas. usábamos la imaginación",
+        "2": "los chicos de hoy con su netcode que funciona"
+      },
+      "choices": {
+        "0": {
+          "label": "cuenta otra vez la historia de cs_siege",
+          "reply": "ok entonces es 1999. imagínenlo"
+        },
+        "1": {
+          "label": "ok abuelo",
+          "reply": "...tengo 24. así empieza"
+        }
+      }
+    },
+    "smokeGuide": {
+      "context": "{{name}} escribió una guía de granadas para {{map}} y quiere publicarla en el foro de la escena. Las guías hacían conocidos a los jugadores; también le muestran tus humos a otros clanes.",
+      "say": {
+        "0": "escribí una guía de humos para {{map}}",
+        "1": "17 capturas. dónde ponerse, dónde apuntar, cuándo saltar"
+      },
+      "choices": {
+        "0": {
+          "label": "publícala. ponle el nombre del clan",
+          "reply": "publicada. alguien ya dijo 'grax crack'"
+        },
+        "1": {
+          "label": "guárdala para nosotros. es nuestra ventaja",
+          "reply": "ok. guía secreta. está en el foro privado"
+        }
+      }
+    },
+    "tagDebate": {
+      "context": "{{name}} quiere un clan tag más cool que {{tag}}. Los debates de tags eran eternos. No hace daño; tu respuesta solo le dice qué tan en serio te tomas sus ideas.",
+      "say": {
+        "0": "nuestro tag es aburrido",
+        "1": "qué tal xXx{{tag}}xXx",
+        "2": "o ~*{{tag}}*~. brilla"
+      },
+      "choices": {
+        "0": {
+          "label": "brillitos solo por una noche",
+          "reply": "el server nunca lo va a olvidar"
+        },
+        "1": {
+          "label": "el tag se queda",
+          "reply": "ok. ahora los brillitos solo viven en mi corazón"
+        }
+      }
+    },
+    "teamLanCafe": {
+      "context": "{{name}} quiere que el clan juegue la partida de la semana que viene junto desde un ciber, cinco máquinas en fila. Jugar en un mismo cuarto ayuda a la comunicación; las horas del ciber cuestan dinero del fondo.",
+      "say": {
+        "0": "idea",
+        "1": "la próxima partida jugamos todos desde el ciber. cinco en fila",
+        "2": "el dueño nos hace precio. $20 por la noche"
+      },
+      "choices": {
+        "0": {
+          "label": "resérvalo (${{cost}})",
+          "reply": "reservado. puestos del 7 al 11. el 9 tiene una tecla trabada. es el mío"
+        },
+        "1": {
+          "label": "cada uno juega desde su casa",
+          "reply": "ok. solitario pero barato"
+        }
+      }
+    },
+    "ircBanned": {
+      "context": "{{name}} se ganó un ban en el canal de IRC de la liga por hacer flood. Ahí se acuerdan los horarios de las partidas y se resuelven las disputas, así que por ahora otra persona tiene que vigilarlo.",
+      "say": {
+        "0": "me banearon de #league",
+        "1": "pegué un dragón en ascii de 300 líneas",
+        "2": "era un buen dragón"
+      },
+      "choices": {
+        "0": {
+          "label": "les pido a los ops que te desbaneen. nada de dragones",
+          "reply": "nada de dragones. quizá una lagartija chiquita"
+        },
+        "1": {
+          "label": "cumple el ban. te lo ganaste",
+          "reply": "justo. el dragón vive en mi corazón"
+        }
+      }
+    },
+    "blowoutWin": {
+      "context": "Aplastaron a {{vs}} {{us}}-{{them}} y {{name}} lideró con {{k}} kills. Una paliza se siente genial; cómo hablas de ella decide si el clan sigue con hambre o se acomoda.",
+      "say": {
+        "0": "{{us}}-{{them}}",
+        "1": "{{vs}} jugaron con el monitor apagado o qué",
+        "2": "{{k}} kills. lo quiero en mi lápida"
+      },
+      "choices": {
+        "0": {
+          "label": "eso fue una clase magistral. sáquenle captura",
+          "reply": "ya es mi fondo de pantalla"
+        },
+        "1": {
+          "label": "vale los mismos puntos que un 16-14. nada de relajarse",
+          "reply": "sí coach. me lo escribo en la mano"
+        },
+        "2": {
+          "label": "pongan el marcador en su canal",
+          "reply": "listo. nos banearon de su canal. valió la pena"
+        }
+      }
+    },
+    "blowoutLoss": {
+      "context": "{{vs}} les dieron una paliza {{us}}-{{them}}. Después de una noche así la moral se hunde, y los bots con la moral baja se tiltean y pierden clutches. Lo que digas ahora marca el ánimo de la semana.",
+      "say": {
+        "0": "{{us}}-{{them}}",
+        "1": "he tenido partidas más parejas contra bots en fácil",
+        "2": "ok qué pasó. en serio"
+      },
+      "choices": {
+        "0": {
+          "label": "mala noche. borren la demo y a otra cosa",
+          "reply": "demo borrada. emocionalmente también"
+        },
+        "1": {
+          "label": "volvemos a lo básico. planes default, tradear cada kill",
+          "reply": "lo básico. puedo con lo básico. creo"
+        },
+        "2": {
+          "label": "eso fue vergonzoso. todos",
+          "reply": "* {{name}} está ausente: replanteándose la vida"
+        }
+      }
+    },
+    "oneRoundAway": {
+      "context": "Perdieron {{us}}-{{them}}, a una o dos rondas de ganar. {{name}} murió primero {{od}} veces esta noche y se lo está tomando mal. Las derrotas ajustadas duelen más; tu respuesta puede convertirlo en motivación o en culpa.",
+      "say": {
+        "0": "{{us}}-{{them}}",
+        "1": "me morí primero {{od}} veces. las conté",
+        "2": "si sobrevivo en una de esas ganamos. lo sé"
+      },
+      "choices": {
+        "0": {
+          "label": "las partidas ajustadas son cosa de equipo. la perdimos entre todos",
+          "reply": "ok. aun así las sigo contando"
+        },
+        "1": {
+          "label": "con calma. espera una flash antes de asomarte",
+          "reply": "primero la flash. lo escribo en el monitor con marcador"
+        },
+        "2": {
+          "label": "sí. esa la perdimos por ti",
+          "reply": "...genial. gracias"
+        }
+      }
+    },
+    "overtimeWin": {
+      "context": "Ganaron {{us}}-{{them}} en tiempo extra (mitades de tres rondas con $10,000 cada uno, así que todos compran de todo). Ganar en tiempo extra une al clan; es buen momento para levantar a todos.",
+      "say": {
+        "0": "TIEMPO EXTRA. GANAMOS UN TIEMPO EXTRA",
+        "1": "mis vecinos lo escucharon todo"
+      },
+      "choices": {
+        "0": {
+          "label": "la mejor noche de la temporada. todos cumplieron",
+          "reply": "* el tema cambió a: \"los reyes del tiempo extra\""
+        },
+        "1": {
+          "label": "genial. la próxima ganemos en tiempo reglamentario",
+          "reply": "y dónde está la gracia"
+        }
+      }
+    },
+    "overtimeLoss": {
+      "context": "{{vs}} ganaron en tiempo extra, {{us}}-{{them}}. Perder después de más de 30 rondas es la peor derrota; la moral cae a menos que alguien levante al clan.",
+      "say": {
+        "0": "{{us}}-{{them}} en tiempo extra",
+        "1": "me voy a tirar un rato en el piso",
+        "2": "despiértenme para la práctica"
+      },
+      "choices": {
+        "0": {
+          "label": "los llevamos a tiempo extra. eso es crecer",
+          "reply": "crecer. ok. desde el piso"
+        },
+        "1": {
+          "label": "el fondo paga pizza para la próxima práctica ($15)",
+          "reply": "la pizza cura. es ciencia"
+        },
+        "2": {
+          "label": "nos arrugamos. asúmanlo",
+          "reply": "asumido. sigo en el piso"
+        }
+      }
+    },
+    "pistolKing": {
+      "context": "Ganaron las dos rondas de pistolas esta noche. Las rondas de pistolas deciden el dinero de las dos o tres rondas siguientes, así que pesan más de lo que parece. {{name}} quiere el crédito.",
+      "say": {
+        "0": "dos pistolas. dos",
+        "1": "señor de la glock. díganlo"
+      },
+      "choices": {
+        "0": {
+          "label": "señor de la glock. es oficial",
+          "reply": "* {{name}} ahora se llama {{name}}|glocklord"
+        },
+        "1": {
+          "label": "la usp hizo el trabajo. tú solo apuntaste",
+          "reply": "era MI usp"
+        }
+      }
+    },
+    "pistolsLost": {
+      "context": "Perdieron las dos rondas de pistolas esta noche, y cada una suele costar también una o dos rondas más. {{name}} quiere una noche de práctica de pistolas.",
+      "say": {
+        "0": "0 de 2 en pistolas",
+        "1": "les regalamos como seis rondas",
+        "2": "práctica de pistolas el miércoles?"
+      },
+      "choices": {
+        "0": {
+          "label": "sí. solo pistolas el miércoles",
+          "reply": "saquen las deagles. yo llevo los mapas aim"
+        },
+        "1": {
+          "label": "las pistolas son una moneda al aire. sáltenla",
+          "reply": "una moneda que siempre perdemos"
+        }
+      }
+    },
+    "aceNight": {
+      "context": "Alguien de tu clan hizo un ace esta noche: un solo jugador mató a los cinco enemigos. De los aces se habla durante semanas, y celebrarlos levanta a todos.",
+      "say": {
+        "0": "UN ACE",
+        "1": "cinco. CINCO. los conté con los dedos",
+        "2": "alguien clipee eso para un frag movie"
+      },
+      "choices": {
+        "0": {
+          "label": "clipéalo. va a la web",
+          "reply": "subiendo a 4 kb/s. nos vemos el jueves"
+        },
+        "1": {
+          "label": "pagar hosting de video de verdad ($10)",
+          "reply": "subido. 3 vistas. dos son mías"
+        }
+      }
+    },
+    "gotAced": {
+      "context": "Un jugador de {{vs}} les hizo un ace esta noche: uno solo los mató a los cinco en una ronda. Duele, y va a estar en sus highlights por años.",
+      "say": {
+        "0": "nos hicieron un ace",
+        "1": "me mataron al final. salgo en su frag movie para siempre"
+      },
+      "choices": {
+        "0": {
+          "label": "a todos les hacen un ace. ahora conocemos sus spots",
+          "reply": "...ok. eso ayuda un poco"
+        },
+        "1": {
+          "label": "nunca más. la próxima stackeamos ese sitio",
+          "reply": "stackear. yo me pongo detrás de todos"
+        }
+      }
+    },
+    "clutchMachine": {
+      "context": "{{name}} ganó {{clutch}} clutches esta noche (quedar último vivo y aun así ganar la ronda). Los clutches cambian partidas, y los elogios dan confianza.",
+      "say": {
+        "0": "{{clutch}} clutches btw",
+        "1": "no es que alguien lleve la cuenta. yo sí"
+      },
+      "choices": {
+        "0": {
+          "label": "sangre fría. una locura",
+          "reply": "fría. helada. como mi cuarto"
+        },
+        "1": {
+          "label": "buenos clutches. ahora deja de terminar siempre en clutch",
+          "reply": "qué grosería. justo. qué grosería"
+        },
+        "2": {
+          "label": "los clutches son divertidos. los trades son mejores",
+          "reply": "los trades no salen en los frag movies"
+        }
+      }
+    },
+    "theirClutches": {
+      "context": "{{vs}} ganaron varias rondas con un solo jugador vivo. Perder un 4v1 o un 3v1 casi siempre significa que nadie tradeó y todos entraron solos.",
+      "say": {
+        "0": "perdimos rondas que íbamos GANANDO",
+        "1": "4v1. CUATRO contra UNO",
+        "2": "quién entra solo en un 4v1"
+      },
+      "choices": {
+        "0": {
+          "label": "regla nueva: con uno de ventaja, entramos juntos",
+          "reply": "juntos. como una familia. una familia lenta"
+        },
+        "1": {
+          "label": "todos andaban cazando kills. se notó",
+          "reply": "...sí"
+        }
+      }
+    },
+    "winStreak": {
+      "context": "Ya son {{streak}} victorias seguidas. Las rachas suben la moral, pero los clanes en racha también se relajan en las prácticas.",
+      "say": {
+        "0": "{{streak}} seguidas",
+        "1": "ya somos buenos? buenos de verdad?",
+        "2": "pregunto por mi ego"
+      },
+      "choices": {
+        "0": {
+          "label": "somos buenos. sigamos así",
+          "reply": "ego alimentado. gracias"
+        },
+        "1": {
+          "label": "somos buenos hasta que dejemos de esforzarnos",
+          "reply": "profundo. lo escribo en la pared al lado de la lista de frags"
+        }
+      }
+    },
+    "streakFive": {
+      "context": "{{streak}} victorias seguidas. En la {{league}} ya se habla de tu clan. Cómo te muestres en los foros define tu reputación.",
+      "say": {
+        "0": "{{streak}} al hilo",
+        "1": "alguien abrió un hilo sobre nosotros. uno bueno esta vez",
+        "2": "primera vez que pasa"
+      },
+      "choices": {
+        "0": {
+          "label": "respondan en el hilo. con clase",
+          "reply": "publiqué 'gg a todos contra los que jugamos'. 40 respuestas"
+        },
+        "1": {
+          "label": "respondan 'esto acaba de empezar'",
+          "reply": "publicado. ahora tres clanes quieren scrim con nosotros. para matarnos"
+        },
+        "2": {
+          "label": "no publiquen nada. que hablen los resultados",
+          "reply": "misterioso. me gusta"
+        }
+      }
+    },
+    "lastPlace": {
+      "context": "Van últimos en la {{league}}. Terminar últimos puede significar bajar de división, y un clan en el fondo necesita una razón para seguir creyendo.",
+      "say": {
+        "0": "vamos últimos",
+        "1": "bajé por la tabla. y bajé. y ahí estábamos",
+        "2": "ideas?"
+      },
+      "choices": {
+        "0": {
+          "label": "planes nuevos esta semana. rehago el libro de jugadas",
+          "reply": "borrón y cuenta nueva. me encanta"
+        },
+        "1": {
+          "label": "estamos a una victoria de la mitad. una",
+          "reply": "una victoria. sé contar hasta uno"
+        },
+        "2": {
+          "label": "la verdad, nos ganamos el último lugar",
+          "reply": "* {{name}} salió de #clan... y volvió a entrar. eso dolió"
+        }
+      }
+    },
+    "midTable": {
+      "context": "Van en el puesto {{place}} de {{clans}}: muy lejos de la cima para ganar la liga, a salvo del fondo. En las semanas de mitad de tabla es donde se pierde la motivación.",
+      "say": {
+        "0": "puesto {{place}}",
+        "1": "ni bien ni mal. ahí, sin más",
+        "2": "como un auto beige"
+      },
+      "choices": {
+        "0": {
+          "label": "aprovechemos las semanas. probemos planes para la próxima temporada",
+          "reply": "temporada de laboratorio. traigo las gafas"
+        },
+        "1": {
+          "label": "tú decides: elige qué entrenamos",
+          "reply": "inferno. siempre es inferno"
+        },
+        "2": {
+          "label": "a lo mejor somos un clan del montón",
+          "reply": "beige confirmado"
+        }
+      }
+    },
+    "promotionRace": {
+      "context": "Están entre los dos primeros a final de temporada. Terminar arriba y ganar los playoffs puede hacerlos subir de {{division}}. La presión ayuda a algunos jugadores y quiebra a otros.",
+      "say": {
+        "0": "top dos. final de temporada",
+        "1": "si ganamos todo lo que queda subimos",
+        "2": "nunca he subido nada. ni una escalera"
+      },
+      "choices": {
+        "0": {
+          "label": "ganarlo todo. partida por partida",
+          "reply": "una por una. como escalones"
+        },
+        "1": {
+          "label": "pizza de celebración anticipada, la paga el fondo ($20)",
+          "reply": "pizza de precelebración. atrevido"
+        },
+        "2": {
+          "label": "no hablen de eso. trae mala suerte",
+          "reply": "* {{name}} toca madera tres veces en el escritorio"
+        }
+      }
+    },
+    "relegationFear": {
+      "context": "Están cerca del fondo de {{division}}, y los últimos clanes pueden bajar una división. A {{name}} le preocupa y te lo pregunta de frente.",
+      "say": {
+        "0": "vamos a descender?",
+        "1": "no salí de open para volver",
+        "2": "dime la verdad"
+      },
+      "choices": {
+        "0": {
+          "label": "no si ganamos dos de las últimas tres",
+          "reply": "dos de tres. ok. esa cuenta sí me sale"
+        },
+        "1": {
+          "label": "si bajamos, volvemos a subir. juntos",
+          "reply": "juntos. ok"
+        },
+        "2": {
+          "label": "tal vez. jueguen mejor y no pasará",
+          "reply": "...anotado"
+        }
+      }
+    },
+    "invitePressure": {
+      "context": "Están en {{division}}, la división más alta. Aquí todos los clanes tienen sponsor, una web con foro y una razón para ganarte. La presión es parte del juego.",
+      "say": {
+        "0": "división invite. lo logramos",
+        "1": "los otros clanes tienen mousepads con su propio logo",
+        "2": "nosotros tenemos un post-it"
+      },
+      "choices": {
+        "0": {
+          "label": "el fondo paga mousepads con logo de verdad ($40)",
+          "reply": "mousepads con logo. voy a llorar"
+        },
+        "1": {
+          "label": "les ganamos con post-its. es nuestro sello",
+          "reply": "el clan del post-it. underdogs para siempre"
+        }
+      }
+    },
+    "openSmurfs": {
+      "context": "{{vs}} los aplastaron en Open, la división más baja. A veces jugadores mejores crean clanes nuevos para farmear victorias fáciles aquí abajo (smurfing). Quejarse en público cuesta reputación; dejarlo pasar mantiene limpio tu nombre.",
+      "say": {
+        "0": "{{vs}} son smurfs. 100%",
+        "1": "tres de ellos tienen la misma config de mira",
+        "2": "nadie nuevo es tan bueno"
+      },
+      "choices": {
+        "0": {
+          "label": "publícalo en el foro de la liga",
+          "reply": "hilo publicado. 'SMURFS??' en el título"
+        },
+        "1": {
+          "label": "déjalo pasar. nos los cruzamos en Main",
+          "reply": "main. claro. justo después de ganar la lotería"
+        }
+      }
+    },
+    "playoffPush": {
+      "context": "La temporada casi termina y están en puestos de playoffs. La próxima partida, contra {{nextVs}}, podría decidirlo. Los clanes en esta situación suelen agregar una noche de práctica extra.",
+      "say": {
+        "0": "los playoffs están a un paso",
+        "1": "ahora {{nextVs}}",
+        "2": "práctica extra esta semana?"
+      },
+      "choices": {
+        "0": {
+          "label": "noche extra. todos en vent a las 8",
+          "reply": "vent a las 8. alarma puesta"
+        },
+        "1": {
+          "label": "descansen. ya hicimos el trabajo",
+          "reply": "descansando. con todo"
+        }
+      }
+    },
+    "cupRun": {
+      "context": "Eliminaron a {{vs}} de la copa. Las copas son cortas y locas, y una buena racha trae reputación y espectadores.",
+      "say": {
+        "0": "racha en la copa baby",
+        "1": "cuántas rondas más hasta ganar algo brillante"
+      },
+      "choices": {
+        "0": {
+          "label": "suban el bracket a la web",
+          "reply": "bracket subido. nuestro nombre va en NEGRITA"
+        },
+        "1": {
+          "label": "partido a partido",
+          "reply": "aburrido. correcto. aburrido"
+        }
+      }
+    },
+    "cupExit": {
+      "context": "{{vs}} los eliminaron de la copa. No cuesta nada en la tabla de posiciones de la liga, pero {{name}} se lo tomó como algo personal.",
+      "say": {
+        "0": "fuera de la copa",
+        "1": "de verdad quería ese gif del trofeo para la web"
+      },
+      "choices": {
+        "0": {
+          "label": "el mes que viene hay otra copa",
+          "reply": "ok. hago el gif de todos modos. por si acaso"
+        },
+        "1": {
+          "label": "las copas son práctica con bracket",
+          "reply": "...práctica. ok"
+        }
+      }
+    },
+    "lanWin": {
+      "context": "Le ganaron a {{vs}} en la LAN. Las victorias en persona se sienten más grandes: público de verdad, apretones de mano de verdad, sin excusas de lag.",
+      "say": {
+        "0": "ganamos en una LAN",
+        "1": "uno de otro equipo me pidió la sensibilidad",
+        "2": "se la dije. después se me olvidó cuál era"
+      },
+      "choices": {
+        "0": {
+          "label": "cena de equipo, paga el fondo ($20)",
+          "reply": "hamburguesas. las hamburguesas más profesionales"
+        },
+        "1": {
+          "label": "vayan a darles la mano. la gente se fija",
+          "reply": "manos estrechadas. firmes. profesionales"
+        }
+      }
+    },
+    "lanLoss": {
+      "context": "{{vs}} les ganaron en la LAN. Perder en persona, después del viaje y el dinero, pega más fuerte; esta noche la habitación del hotel va a estar en silencio.",
+      "say": {
+        "0": "viajamos hasta aquí para perder",
+        "1": "bueno. manejé. en mi auto",
+        "2": "en fin el hotel tiene piscina"
+      },
+      "choices": {
+        "0": {
+          "label": "piscina. ya. no vamos a desperdiciar el viaje",
+          "reply": "concurso de bombas. récord del clan"
+        },
+        "1": {
+          "label": "repaso de la demo en la habitación. diez minutos, después piscina",
+          "reply": "diez minutos. los estoy cronometrando"
+        }
+      }
+    },
+    "derbyWin": {
+      "context": "Le ganaron a {{vs}}, sus rivales. Las victorias en un clásico significan más para el clan; qué tan fuerte lo celebres decide si la rivalidad se calienta o se enfría.",
+      "say": {
+        "0": "le ganamos a {{vs}}",
+        "1": "quiero esto en una camiseta"
+      },
+      "choices": {
+        "0": {
+          "label": "pongan el marcador en #find-a-scrim",
+          "reply": "listo. están escribiendo. están escribiendo un montón"
+        },
+        "1": {
+          "label": "digan gg y que sea en serio",
+          "reply": "gg dicho. con clase. odié cada segundo"
+        }
+      }
+    },
+    "derbyLoss": {
+      "context": "Perdieron contra {{vs}}, sus rivales. {{name}} no los soporta, y esta es personal.",
+      "say": {
+        "0": "de todos los clanes. {{vs}}",
+        "1": "escribieron 'ez' antes de que cargara la tabla",
+        "2": "odio todo"
+      },
+      "choices": {
+        "0": {
+          "label": "la próxima les ganamos. lo prometo",
+          "reply": "más te vale cumplir"
+        },
+        "1": {
+          "label": "es solo un juego. ignoren el 'ez'",
+          "reply": "para ti es fácil decirlo. ez, literal"
+        }
+      }
+    },
+    "rivalDm": {
+      "context": "{{name}}, de {{newClan}}, un clan rival, te está escribiendo. Lo que digas va a terminar en capturas que circulan por ahí: puede calentar la rivalidad o calmarla.",
+      "say": {
+        "0": "me dijeron que han estado practicando",
+        "1": "qué tierno"
+      },
+      "choices": {
+        "0": {
+          "label": "nos vemos en el server",
+          "reply": "traigan un stand-in. van a necesitar dos"
+        },
+        "1": {
+          "label": "suerte esta temporada. en serio",
+          "reply": "...gracias? raro. ok"
+        }
+      }
+    },
+    "rivalCurse": {
+      "context": "{{vs}} les han ganado todas las veces que se han enfrentado. Un historial así se mete en la cabeza de los jugadores, y romperlo sería algo grande.",
+      "say": {
+        "0": "contra {{vs}} no ganamos ni una",
+        "1": "creo que se me metieron en la cabeza",
+        "2": "definitivamente están en mi cabeza. y sin pagar alquiler"
+      },
+      "choices": {
+        "0": {
+          "label": "hacemos un plan solo para ellos",
+          "reply": "un plan entero. para ellos. personal"
+        },
+        "1": {
+          "label": "son solo un clan. dejen de darles poder",
+          "reply": "...ok. recuperando mi cabeza"
+        }
+      }
+    },
+    "rivalScrimAsk": {
+      "context": "{{name}}, de {{newClan}}, un clan rival, les pide un scrim en público. En esa época, hacer un scrim con un rival era mostrarle tus planes; rechazarlo podía parecer miedo.",
+      "say": {
+        "0": "scrim esta noche? 5v5 en su server",
+        "1": "a menos que tengan miedo lol"
+      },
+      "choices": {
+        "0": {
+          "label": "no hacemos scrims con rivales. nos vemos en la liga",
+          "reply": "miedo. anotado. con captura"
+        },
+        "1": {
+          "label": "después de la temporada, por diversión",
+          "reply": "por diversión? raro. ok"
+        }
+      }
+    },
+    "kickedSeesLoss": {
+      "context": "{{name}}, que se fue de tu clan con rencor y ahora juega en {{newClan}}, vio que perdieron {{us}}-{{them}}. Responder mantiene viva la pelea; el silencio la enfría.",
+      "say": {
+        "0": "{{us}}-{{them}} lol",
+        "1": "qué pena. antes tenían un buen entry"
+      },
+      "choices": {
+        "0": {
+          "label": "estamos bien. qué tal la vida en el banco",
+          "reply": "lol. nos vemos en la liga"
+        },
+        "1": {
+          "label": "dejarlo en visto",
+          "reply": "* {{name}} está ausente: teniendo razón"
+        }
+      }
+    },
+    "theirStarRespect": {
+      "context": "{{name}}, la figura de {{vs}} esta noche ({{k}} kills), te escribe después de la derrota. Cómo respondas decide cómo ve su clan al tuyo.",
+      "say": {
+        "0": "gg. tradearon mejor que nosotros",
+        "1": "mis {{k}} kills no sirvieron de nada lol"
+      },
+      "choices": {
+        "0": {
+          "label": "fuiste lo mejor del server",
+          "reply": "thx. dile a tu awper que voy por su cabeza"
+        },
+        "1": {
+          "label": "{{k}} kills y una derrota. duro",
+          "reply": "wow. ok. nos vemos la próxima temporada"
+        }
+      }
+    },
+    "lagExcuse": {
+      "context": "{{vs}} le echan la culpa al lag por la derrota {{us}}-{{them}}, en público, en #find-a-scrim. Responder puede hacerte ver con clase o empezar una pelea.",
+      "say": {
+        "0": "<{{vs}}> {{them}}-{{us}} en un server con 200 de ping. claro. gran victoria chicos",
+        "1": "<{{vs}}> revancha en un server de verdad o no cuenta"
+      },
+      "choices": {
+        "0": {
+          "label": "gg. jugamos en el suyo cuando quieran",
+          "reply": "<{{vs}}> ...ok. quizá. ya veremos"
+        },
+        "1": {
+          "label": "la tabla no tiene columna de ping",
+          "reply": "<{{vs}}> sí la tiene pero bueno"
+        },
+        "2": {
+          "label": "ignorarlos",
+          "reply": "<{{vs}}> hola?? alguien??"
+        }
+      }
+    },
+    "theyTypedEz": {
+      "context": "{{vs}} celebran su victoria {{them}}-{{us}} en #find-a-scrim con un 'ez'. Responder les da atención; quedarse callado es lo elegante.",
+      "say": {
+        "0": "<{{vs}}> {{them}}-{{us}}. ez",
+        "1": "<{{vs}}> victoria regalada la verdad"
+      },
+      "choices": {
+        "0": {
+          "label": "ez hasta la revancha",
+          "reply": "<{{vs}}> lol ya veremos"
+        },
+        "1": {
+          "label": "gg",
+          "reply": "<{{vs}}> ...gg"
+        }
+      }
+    },
+    "lateStart": {
+      "context": "Los admins de la {{league}} dicen que su partida contra {{vs}} empezó 20 minutos tarde. En esa época los retrasos se llevaban un aviso, y los avisos quedaban en el historial del clan. Asumirlo es fácil; discutir cuesta reputación.",
+      "say": {
+        "0": "[{{league}}] su partida vs {{vs}} empezó 20 minutos después del horario programado",
+        "1": "[{{league}}] esto es un aviso. los avisos repetidos quedan en el historial del clan"
+      },
+      "choices": {
+        "0": {
+          "label": "culpa nuestra. no se repetirá",
+          "reply": "[{{league}}] anotado. gracias por la respuesta rápida"
+        },
+        "1": {
+          "label": "los que llegaron tarde fueron {{vs}}, no nosotros",
+          "reply": "[{{league}}] la demo dice otra cosa. el aviso se mantiene"
+        },
+        "2": {
+          "label": "el fondo le compra un router nuevo al más lento ($10)",
+          "reply": "[{{league}}] no necesitamos saber eso. aviso registrado"
+        }
+      }
+    },
+    "mapOfTheWeek": {
+      "context": "La {{league}} publicó el mapa de la próxima semana: {{nextMap}}. Los clanes que se entusiasman con el mapa llegan preparados; los demás improvisan.",
+      "say": {
+        "0": "[{{league}}] mapa de la próxima semana: {{nextMap}}",
+        "1": "[{{league}}] los servidores deben usar la config de la liga. suerte a todos los clanes"
+      },
+      "choices": {
+        "0": {
+          "label": "nuestro mapa. estamos listos",
+          "reply": "[{{league}}] confirmaciones recibidas"
+        },
+        "1": {
+          "label": "ok",
+          "reply": "[{{league}}] confirmaciones recibidas"
+        }
+      }
+    },
+    "adminVolunteer": {
+      "context": "A los admins de la {{league}} les faltan voluntarios y le pidieron a tu clan que ayude con las disputas. No se paga, se come noches que el clan preferiría usar para practicar y da respeto en la escena.",
+      "say": {
+        "0": "[{{league}}] buscamos admins voluntarios para el resto de la temporada",
+        "1": "[{{league}}] salió el nombre de su clan. les interesa?"
+      },
+      "choices": {
+        "0": {
+          "label": "claro, sacrifico algunas noches",
+          "reply": "[{{league}}] te damos la bienvenida. tienes @ en #league"
+        },
+        "1": {
+          "label": "ahora no puedo, perdón",
+          "reply": "[{{league}}] no hay problema. quizá la próxima temporada"
+        }
+      }
+    },
+    "fundBroke": {
+      "context": "Al fondo del clan le quedan ${{fund}}. El fondo paga el servidor del juego y Vent, y un clan que no puede pagar se queda sin servidor. O alguien aporta o el problema espera.",
+      "say": {
+        "0": "el fondo está en ${{fund}}",
+        "1": "la factura del server llega antes del sueldo",
+        "2": "ideas que no sean vender mi auto"
+      },
+      "choices": {
+        "0": {
+          "label": "cada uno aporta $5, $20 en total",
+          "reply": "enviado. con la tarjeta de mi mamá. ella sabe. más o menos"
+        },
+        "1": {
+          "label": "yo pongo $10",
+          "reply": "eso es de jefe"
+        },
+        "2": {
+          "label": "lo vemos la semana que viene",
+          "reply": "la factura del server les manda saludos"
+        }
+      }
+    },
+    "fundFlush": {
+      "context": "El fondo del clan tiene ${{fund}}. El dinero ahí guardado no hace nada, pero también es tu red de seguridad para las facturas del servidor y los viajes a LANs.",
+      "say": {
+        "0": "tenemos ${{fund}}",
+        "1": "somos ricos",
+        "2": "podemos comprar un jacuzzi"
+      },
+      "choices": {
+        "0": {
+          "label": "camisetas del clan para todos ($40)",
+          "reply": "talla xl. todas. talla única"
+        },
+        "1": {
+          "label": "un mejor servidor de juego para la temporada ($50)",
+          "reply": "server nuevo. 8 ms. siento los electrones"
+        },
+        "2": {
+          "label": "lo ahorramos. las LANs no son gratis",
+          "reply": "responsable. aburrido. correcto"
+        }
+      }
+    },
+    "merchMousepads": {
+      "context": "Los clanes con nombre tenían su propio merch: mousepads, stickers, camisetas con el logo. Cuesta dinero por adelantado y hace que el clan se vea establecido.",
+      "say": {
+        "0": "y si. mousepads del clan",
+        "1": "logo en la esquina. sutil",
+        "2": "o gigante. gigante también está bien"
+      },
+      "choices": {
+        "0": {
+          "label": "pedir diez ($35)",
+          "reply": "pedidos. seis semanas de envío. en barco al parecer"
+        },
+        "1": {
+          "label": "cuando ganemos algo",
+          "reply": "motivación desbloqueada"
+        }
+      }
+    },
+    "shopShoutout": {
+      "context": "El dueño de una pequeña tienda de computación vio a {{clan}} en la página de la liga y ofrece $15 si le agradecen a la tienda en la web del clan. Poco dinero, pero dinero; a algunos jugadores les parece poco serio.",
+      "say": {
+        "0": "hola. tengo megabyte mike's, la tienda de computadoras al lado del centro comercial",
+        "1": "$15 si ponen 'gracias a megabyte mike's' en la página del clan. una sola vez"
+      },
+      "choices": {
+        "0": {
+          "label": "trato hecho ($15)",
+          "reply": "genial. mi sobrino dice que ustedes son 'decentes'. todo un elogio"
+        },
+        "1": {
+          "label": "no gracias, la web queda limpia",
+          "reply": "justo. la oferta sigue en pie si cambian de opinión"
+        }
+      }
+    },
+    "ventSlots": {
+      "context": "Tu servidor de Ventrilo solo tiene 8 slots, y los amigos que vienen a mirar siguen quedándose fuera. En el chat de voz es donde los clanes dan las calls; un servidor más grande es una mejora de un solo pago que sale del fondo.",
+      "say": {
+        "0": "el vent está lleno otra vez",
+        "1": "8 slots. somos 6 y 2 son el hermanito de alguien",
+        "2": "pasar a 20 slots cuesta $12"
+      },
+      "choices": {
+        "0": {
+          "label": "mejorarlo ($12)",
+          "reply": "20 slots. hay lugar para todos los hermanitos del pueblo"
+        },
+        "1": {
+          "label": "kickeen a los hermanitos",
+          "reply": "listo. uno me dijo camper. me dolió"
+        }
+      }
+    },
+    "cafeBonus": {
+      "context": "El ciber que organizó el evento le dio $40 a tu clan por llenar el lugar de amigos. Meterlo al fondo paga facturas y viajes futuros; repartirlo deja contentos a los jugadores ahora.",
+      "say": {
+        "0": "el del ciber nos acaba de dar $40",
+        "1": "dice que trajimos más gente que la pizza",
+        "2": "al fondo o lo repartimos?"
+      },
+      "choices": {
+        "0": {
+          "label": "al fondo ($40)",
+          "reply": "al fondo entonces. responsable"
+        },
+        "1": {
+          "label": "repártanlo. cómprense algo",
+          "reply": "$8 cada uno. me compro un mousepad. uno bueno"
+        }
+      }
+    },
+    "shadyRep": {
+      "context": "La reputación de tu clan está turbia ahora mismo. En esa época eso significaba menos clanes para scrim e hilos sobre ustedes en los foros. Limpiarla requiere buen comportamiento que la gente pueda ver.",
+      "say": {
+        "0": "tres clanes nos dijeron que no a un scrim hoy",
+        "1": "uno dijo 'lol no' y después 'no' otra vez",
+        "2": "tenemos un problema de reputación"
+      },
+      "choices": {
+        "0": {
+          "label": "hilo público de disculpas. sin excusas",
+          "reply": "publicado. dos personas dijeron 'respeto'. es un comienzo"
+        },
+        "1": {
+          "label": "a quién le importa lo que piensen",
+          "reply": "* {{name}} cambia el tema: \"a quién le importa (nos importa un poquito)\""
+        }
+      }
+    },
+    "upsetWin": {
+      "context": "Por fin le ganaron a {{vs}}, un clan que antes los tenía dominados, y {{name}} lideró con {{k}} kills. Victorias así cambian cómo se ve el clan a sí mismo.",
+      "say": {
+        "0": "le ganamos a {{vs}}",
+        "1": "NOSOTROS le ganamos a {{vs}}",
+        "2": "alguien revise que el server no haya crasheado y elegido un ganador al azar"
+      },
+      "choices": {
+        "0": {
+          "label": "nos llevaste en la espalda. fue todo tuyo",
+          "reply": "fui casi todo yo. gracias por notarlo"
+        },
+        "1": {
+          "label": "esto es lo que somos ahora. no lo olviden",
+          "reply": "* el tema cambió a: \"le ganamos a {{vs}}. búsquenlo\""
+        }
+      }
+    },
+    "hltvCrowd": {
+      "context": "Cientos de personas vieron su partida por HLTV esta noche. El público trae reputación y la atención de los sponsors, y algunos jugadores se congelan cuando saben que los están mirando.",
+      "say": {
+        "0": "hltv tenía público esta noche",
+        "1": "alguien en el chat me llamó 'un monstruo'",
+        "2": "lo voy a poner en mi currículum"
+      },
+      "choices": {
+        "0": {
+          "label": "agradecer a los espectadores en la noticia",
+          "reply": "publicado. alguien respondió 'quiénes'. clásico"
+        },
+        "1": {
+          "label": "jueguen como si nadie mirara",
+          "reply": "nadie mira. excepto 400 personas"
+        }
+      }
+    }
+  },
+  "mem": {
+    "ringerNeeded": {
+      "0": "Le pediste que dejara una boda por una partida",
+      "1": "Le dijiste que disfrutara la boda",
+      "2": "Le dejaste poner la música de la boda desde Vent"
+    },
+    "flashBug": {
+      "0": "Le diste tu apoyo en el hilo del bug de la flash",
+      "1": "Le pediste la demo por un bug de la flash",
+      "2": "Le dijiste que dejara de usar el spot del bug de la flash"
+    },
+    "newConfig": {
+      "2": "Les escribiste a todos una config limpia"
+    },
+    "cafeClosing": {
+      "0": "Le pagaste la noche en el ciber",
+      "2": "Intentaste reclutar al dueño del ciber"
+    },
+    "steamSwitch": {
+      "0": "Le ayudaste a sobrevivir al cambio a Steam",
+      "1": "Organizaste una fiesta de ayuda con Steam en Vent"
+    },
+    "sourceOut": {
+      "1": "Le dejaste probar Source, por diversión",
+      "2": "Amenazaste a cualquiera que probara Source"
+    },
+    "tkApology": {
+      "other0": "Le restaste importancia a un teamkill por el bien del clan",
+      "1": "Le dijiste que cuidara su spray",
+      "other2": "Le echaste la culpa por meterse en un spray"
+    },
+    "comebackHype": {
+      "0": "Dijiste que en este clan nadie se rinde",
+      "1": "Pediste un mejor arranque para la próxima"
+    },
+    "slumpTalk": {
+      "1": "Prometiste planes nuevos en plena mala racha"
+    },
+    "starHumble": {
+      "1": "Dijiste que era lo mejor del server"
+    },
+    "worstNight": {
+      "0": "Le cubriste la espalda después de una mala noche",
+      "1": "Le pediste que viera su propia demo"
+    },
+    "clutchBrag": {
+      "0": "Le diste la corona del clutch",
+      "2": "Dijiste que su clutch fue suerte"
+    },
+    "openerHero": {
+      "0": "Elogiaste sus kills de apertura",
+      "1": "Le pediste que esperara el trade"
+    },
+    "firstDeadAgain": {
+      "0": "Dijiste que tiene agallas para entrar primero",
+      "1": "Le pediste que entrara segundo por un tiempo",
+      "2": "Dijiste que el problema era su juego"
+    },
+    "hotHand": {
+      "0": "Le dijiste que cargara al equipo mientras estuviera en racha"
+    },
+    "lostAim": {
+      "0": "Le diste una noche libre para resetear",
+      "1": "Mantuviste su puesto de titular cuando dudaba",
+      "2": "Jugaste aim_map con esa persona"
+    },
+    "benchAnalyst": {
+      "0": "Le encargaste analizar las demos de los rivales",
+      "1": "Le dijiste que ya le llegaría su turno"
+    },
+    "awpEnvy": {
+      "0": "Le dejaste probar la AWP",
+      "other0": "Le quitaste su AWP para un scrim",
+      "1": "No le dejaste usar la AWP",
+      "other1": "Dejaste que la AWP siguiera siendo suya"
+    },
+    "anchorBored": {
+      "0": "Dijiste que no hay mejor anchor en la liga",
+      "1": "Le ofreciste un puesto nuevo"
+    },
+    "lurkerAlone": {
+      "1": "Le pediste que hiciera el lurk más cerca",
+      "2": "Le dejaste decidir los tiempos del lurk"
+    },
+    "flashThanks": {
+      "0": "Hiciste que el clan le agradeciera las flashes",
+      "1": "Dijiste que las flashes son parte del trabajo"
+    },
+    "spotFeud": {
+      "0": "Le diste el puesto que quería",
+      "other0": "Le quitaste su puesto y se lo diste a otra persona",
+      "1": "Dijiste que alguien juega su puesto mejor",
+      "other1": "Dijiste que juega ese puesto mejor"
+    },
+    "duoRequest": {
+      "0": "Le formaste un dúo en B",
+      "other0": "Le pusiste pareja en B"
+    },
+    "ventInsult": {
+      "0": "Diste la cara por esa persona en Vent",
+      "other0": "Le dijiste que dejara de flamear",
+      "1": "Le restaste importancia a un flameo en su contra"
+    },
+    "headsetDead": {
+      "0": "Le compraste unos auriculares con el fondo",
+      "2": "Le prestaste tus auriculares viejos"
+    },
+    "opticalMouse": {
+      "1": "Le dijiste que probara primero el mouse nuevo"
+    },
+    "lcdDebate": {
+      "other0": "Te pusiste en contra del CRT",
+      "other1": "Defendiste el CRT"
+    },
+    "examWeek": {
+      "0": "Le dejaste estudiar en vez de jugar una partida",
+      "1": "Le metiste presión para jugar en plena época de exámenes",
+      "2": "Te ofreciste a estudiar en Vent con esa persona"
+    },
+    "nightShift": {
+      "0": "Te acomodaste a sus turnos de noche",
+      "1": "Le pediste que aun así llegara a la práctica"
+    },
+    "newJob": {
+      "0": "Celebraste su trabajo nuevo",
+      "2": "Bromeaste con que podría patrocinar al clan"
+    },
+    "birthday": {
+      "0": "Le hiciste un regalo de cumpleaños",
+      "2": "Apenas notaste su cumpleaños"
+    },
+    "schoolNight": {
+      "0": "Le pediste que se fuera a dormir después del tiempo extra"
+    },
+    "movingHouse": {
+      "0": "Le dejaste descansar mientras se mudaba",
+      "1": "Le pediste que jugara desde un ciber en plena mudanza"
+    },
+    "partnerUltimatum": {
+      "0": "Pusiste su relación primero",
+      "1": "Invitaste a su pareja a Vent",
+      "2": "Dijiste que el clan va antes que todo"
+    },
+    "lastSeasonTalk": {
+      "0": "Prometiste un trofeo antes de su retiro",
+      "1": "Dijiste que es quien mejor lee el juego"
+    },
+    "teenProud": {
+      "0": "Le dijiste que está mejorando mucho",
+      "1": "Le pusiste el reto de hacerlo tres veces"
+    },
+    "nicknameGiven": {
+      "0": "Le pusiste de apodo \"el muro\"",
+      "1": "Le pusiste de apodo \"Suerte\""
+    },
+    "carriedClaim": {
+      "other0": "Dejaste que dijeran que le llevaban en la espalda",
+      "1": "Le regañaste por flamear a un compañero",
+      "other1": "Diste la cara por esa persona ante un flameo"
+    },
+    "quietIdea": {
+      "0": "Probaste su idea",
+      "1": "Ignoraste su idea"
+    },
+    "demoHomework": {
+      "0": "Te tomaste en serio sus notas de la demo",
+      "1": "Ignoraste sus notas de la demo"
+    },
+    "callsIgnored": {
+      "0": "Respaldaste sus calls delante de todos",
+      "1": "Culpaste a sus calls"
+    },
+    "soundboard": {
+      "1": "Prohibiste su soundboard",
+      "2": "Le dejaste usar el soundboard en las victorias"
+    },
+    "wantMeHere": {
+      "0": "Le dijiste que su lugar está aquí",
+      "1": "Le dijiste que se ganara su lugar",
+      "2": "Le dijiste que lo dijera si se quería ir"
+    },
+    "bestClan": {
+      "1": "Dijiste que el clan es bueno gracias a esa persona"
+    },
+    "neverAsked": {
+      "0": "Le prometiste voz en las decisiones",
+      "1": "Dijiste que decides tú"
+    },
+    "pistolHero": {
+      "0": "Le nombraste especialista en pistolas"
+    },
+    "headshotHabit": {
+      "0": "Le pediste que enseñara a colocar la mira"
+    },
+    "warmupRoutine": {
+      "0": "Hiciste obligatorio el calentamiento"
+    },
+    "skipPractice": {
+      "1": "Le convenciste de venir a la práctica",
+      "2": "Amenazaste su puesto por faltar a la práctica"
+    },
+    "aimMapGrind": {
+      "0": "Notaste lo mucho que entrena el aim",
+      "2": "Le dijiste que descansara la muñeca"
+    },
+    "benchVsCold": {
+      "0": "Le diste la titularidad por encima de un titular en mala forma",
+      "1": "Le dejaste de suplente",
+      "2": "Le prometiste la titularidad si hacía un buen scrim"
+    },
+    "stickyKeys": {
+      "0": "Le compraste un teclado nuevo"
+    },
+    "starTooGood": {
+      "0": "Prometiste subir juntos",
+      "1": "Dijiste que odiarías perder a esa persona",
+      "2": "Le dijiste que se fuera si quería"
+    },
+    "rageQuitPub": {
+      "0": "Le dijiste que respirara después de perder",
+      "2": "Le dijiste que limpiara su chat en los servidores públicos"
+    },
+    "showoffBhop": {
+      "1": "Prohibiste los jumpshots en las partidas"
+    },
+    "czRelease": {
+      "1": "Le dejaste jugar Condition Zero por diversión",
+      "2": "Le dijiste que desinstalara Condition Zero"
+    },
+    "netcodePatch": {
+      "0": "Culpaste al parche, no a su aim",
+      "1": "Le pediste que jugara aim_map por culpa de un parche"
+    },
+    "magicRates": {
+      "2": "Aceptaste probar su teoría de los rates"
+    },
+    "noDemo": {
+      "0": "Hiciste que todos bindearan una tecla para grabar demo"
+    },
+    "ventVsTeamspeak": {
+      "1": "Confiaste la voz del clan a su computadora"
+    },
+    "mircScript": {
+      "0": "Pusiste su script de mIRC en el bot del clan",
+      "2": "Rechazaste su script de mIRC"
+    },
+    "findClanLurker": {
+      "0": "Preguntaste qué pasaba en vez de gritar",
+      "1": "Le pediste que saliera de #findclan"
+    },
+    "siteRedesign": {
+      "0": "Pagaste el hosting de su web",
+      "2": "Dijiste que nadie lee la web del clan"
+    },
+    "predictionLow": {
+      "0": "Convertiste la predicción en un objetivo"
+    },
+    "forumFlamewar": {
+      "1": "Le dijiste que dejara la pelea del foro",
+      "2": "Le ayudaste a terminar una flame war con estilo"
+    },
+    "fragMovie": {
+      "0": "Apoyaste su frag movie",
+      "1": "Pusiste su frag movie en pausa"
+    },
+    "xfireHours": {
+      "2": "Le dijiste que practicara con el clan"
+    },
+    "myspaceTopEight": {
+      "other0": "Le pediste que cambiara su Top 8 de MySpace",
+      "other1": "Defendiste a su gato"
+    },
+    "mrFifteen": {
+      "1": "Le dijiste que se dosificara en MR15"
+    },
+    "mapPoolOut": {
+      "0": "Le ayudaste a encontrar su puesto en el mapa nuevo"
+    },
+    "wallhackHunch": {
+      "1": "Culpaste a su peek, no a un cheat"
+    },
+    "customSkin": {
+      "1": "Le dejaste quedarse con la skin de AWP en llamas"
+    },
+    "pausedRound": {
+      "0": "Le dijiste que desconectara el teléfono",
+      "1": "No le echaste la culpa por la pausa"
+    },
+    "dialUp": {
+      "0": "Le pagaste el internet"
+    },
+    "crtOrLcd": {
+      "1": "Apoyaste su compra del LCD"
+    },
+    "demoReview": {
+      "0": "Organizaste una noche de repaso de demos"
+    },
+    "lunchBet": {
+      "0": "Prometiste ganar para que cobrara su apuesta del almuerzo",
+      "1": "Le dijiste que no apostara por el clan"
+    },
+    "betaStories": {
+      "0": "Le pediste las historias de las viejas betas"
+    },
+    "ircBanned": {
+      "0": "Conseguiste que le desbanearan de #league",
+      "1": "Le hiciste cumplir su ban del canal"
+    },
+    "blowoutWin": {
+      "0": "Dijiste que su noche fue una clase magistral",
+      "1": "Dijiste que una paliza vale lo mismo que un 16-14"
+    },
+    "blowoutLoss": {
+      "1": "Mandaste al clan de vuelta a lo básico"
+    },
+    "oneRoundAway": {
+      "0": "Dijiste que la derrota ajustada era de todos",
+      "1": "Le dijiste que dejara de morir primero",
+      "2": "Le echaste la culpa por una derrota ajustada"
+    },
+    "overtimeWin": {
+      "0": "Dijiste que fue la mejor noche de la temporada",
+      "1": "Pediste ganar en tiempo reglamentario la próxima vez"
+    },
+    "pistolKing": {
+      "0": "Le nombraste señor de la glock"
+    },
+    "pistolsLost": {
+      "0": "Aceptaste una noche de práctica de pistolas"
+    },
+    "gotAced": {
+      "0": "Le levantaste el ánimo después del ace en contra",
+      "1": "Prometiste stackear ese sitio"
+    },
+    "clutchMachine": {
+      "0": "Elogiaste sus clutches",
+      "1": "Le dijiste que dejara de terminar siempre en clutch"
+    },
+    "theirClutches": {
+      "0": "Pusiste una regla: con ventaja, entrar juntos"
+    },
+    "winStreak": {
+      "1": "Le advertiste que no se le subiera a la cabeza"
+    },
+    "lastPlace": {
+      "0": "Prometiste un enfoque nuevo yendo últimos"
+    },
+    "midTable": {
+      "1": "Le dejaste elegir qué entrenar"
+    },
+    "relegationFear": {
+      "0": "Le diste un plan para no descender",
+      "1": "Prometiste seguir juntos si descendían"
+    },
+    "playoffPush": {
+      "0": "Convocaste una práctica extra para los playoffs"
+    },
+    "cupExit": {
+      "0": "Prometiste otra copa el mes que viene"
+    },
+    "lanLoss": {
+      "1": "Repasaron juntos la derrota en la LAN"
+    },
+    "derbyLoss": {
+      "0": "Prometiste ganarle a {{vs}} la próxima vez"
+    },
+    "rivalCurse": {
+      "0": "Prometiste un plan solo para {{vs}}"
+    },
+    "upsetWin": {
+      "0": "Dijiste que la sorpresa fue obra suya"
+    },
+    "hltvCrowd": {
+      "1": "Le dijiste que ignorara al público"
+    }
+  },
+  "chat": {
+    "wonParty": {
+      "0": "{{vs}} ya están llorando en su foro",
+      "1": "captura o no pasó",
+      "2": "ya está en el álbum. enmarcado. de fondo de pantalla"
+    },
+    "lostQuiet": {
+      "0": "...",
+      "1": "sí. a dormir. práctica el miércoles"
+    },
+    "steamDown": {
+      "0": "steam está caído otra vez",
+      "1": "es una función. forja el carácter",
+      "2": "mi carácter ya está forjado gracias"
+    },
+    "ventPassword": {
+      "0": "quién cambió la contraseña del vent",
+      "1": "está en el topic. siempre ha estado en el topic"
+    },
+    "hltvWatchers": {
+      "0": "hubo gente viéndonos en hltv esta noche",
+      "1": "hola mamá"
+    },
+    "mapPoolMoan": {
+      "0": "odio {{map}}",
+      "1": "dices eso de todos los mapas"
+    },
+    "scrimFinder": {
+      "0": "5v5 nuke nuestro server, falta 1 stand-in, nada de smurfs",
+      "1": "quien sea, el mapa que sea, cuando sea. pls"
+    },
+    "overtimeNerves": {
+      "0": "todavía me tiemblan las manos por el tiempo extra",
+      "1": "a mí ya no. ahora no las siento. eso es mejor?"
+    },
+    "starRelax": {
+      "0": "{{k}} kills y aun así mi mamá me preguntó si hice la tarea",
+      "1": "y la hiciste?"
+    },
+    "worstJoke": {
+      "0": "{{k}}-{{d}}. tuve el monitor apagado todo el rato",
+      "1": "en serio?",
+      "2": "ahora sí"
+    },
+    "clutchReplay": {
+      "0": "todavía tiemblo por ese clutch",
+      "1": "estuviste tarareando en vent toda la ronda",
+      "2": "es mi canción de clutch. no preguntes"
+    },
+    "benchSnacks": {
+      "0": "espectar fue intenso. me comí una bolsa entera de papas fritas",
+      "1": "la próxima trae para todo el equipo"
+    },
+    "vetBack": {
+      "0": "en la 1.3 no teníamos humos",
+      "1": "en la 1.3 había humos",
+      "2": "no USÁBAMOS humos. es distinto"
+    },
+    "jokerHomework": {
+      "0": "alguien sabe qué es un coseno",
+      "1": "un seno con compañía"
+    },
+    "awperSpot": {
+      "0": "quiero un spot nuevo de awp",
+      "1": "tienes 6 spots de awp",
+      "2": "quiero 7"
+    },
+    "entryCount": {
+      "0": "cuántas veces morí primero esta noche. no respondan",
+      "1": "ok"
+    },
+    "sleepyChat": {
+      "0": "qué hora es",
+      "1": "hora de dormir",
+      "2": "hora de un pub rapidito"
+    },
+    "hotFormMood": {
+      "0": "la onda de este clan ahora mismo",
+      "1": "impecable. no lo digas en voz alta"
+    },
+    "lowMoodChat": {
+      "0": "soy yo o todos están medio hartos",
+      "1": "hartos no. con sueño. es distinto. la práctica sigue en pie"
+    },
+    "mousepadTalk": {
+      "0": "mousepad nuevo. es del tamaño de mi escritorio",
+      "1": "qué tan grande es tu escritorio",
+      "2": "ahora es el mousepad"
+    },
+    "nameChange": {
+      "0": "estoy pensando en cambiarme el nick",
+      "1": "a cuál",
+      "2": "el mismo pero con xX a los dos lados"
+    },
+    "headsetEcho": {
+      "0": "el micro de alguien hace eco en vent",
+      "1": "soy yo. estoy en el baño. aquí hay menos ruido"
+    },
+    "parentsCall": {
+      "0": "brb cena",
+      "1": "eso dijiste en la ronda 3. vamos en la 22"
+    },
+    "cleanSheet": {
+      "0": "{{us}}-{{them}}. eso cuenta como partida?",
+      "1": "humildad",
+      "2": "tuve humildad durante {{them}} rondas"
+    },
+    "blowoutLoss": {
+      "0": "{{us}}-{{them}}. podemos fingir que esto no pasó",
+      "1": "no. repaso de la demo el miércoles"
+    },
+    "aceCall": {
+      "0": "acabo de hacer un ace",
+      "1": "acabas de hacer un ace",
+      "2": "lo pongo en la web. en el encabezado. para siempre"
+    },
+    "tkJoke": {
+      "0": "dos teamkills esta noche. ahora jugamos ffa o qué",
+      "1": "solo los miércoles"
+    },
+    "pistolsLost": {
+      "0": "perdimos las dos pistolas otra vez",
+      "1": "las pistolas son una moneda al aire. y nuestra moneda está maldita"
+    },
+    "closeOne": {
+      "0": "{{us}}-{{them}}. mi corazón no aguanta estas",
+      "1": "tienes como 30",
+      "2": "exacto. mi corazón es viejo"
+    },
+    "quietGg": {
+      "0": "gg",
+      "1": "habla! quien nunca habla, habla!"
+    },
+    "fanMoment": {
+      "0": "este clan es lo mejor de mi semana",
+      "1": "qué asco. yo también"
+    },
+    "practiceNote": {
+      "0": "práctica el miércoles. 8pm. todos",
+      "1": "puede ser 8:30",
+      "2": "puede ser 8pm"
+    },
+    "crosshairTalk": {
+      "0": "de qué color usan la mira",
+      "1": "verde. como manda la naturaleza",
+      "2": "team cian. vemos mejor"
+    },
+    "vetBackPain": {
+      "0": "3 horas en esta silla y ahora mi espalda hace ruidos",
+      "1": "la silla también hace ruidos"
+    },
+    "streakWin": {
+      "0": "{{streak}} seguidas. ahora sí somos un clan de verdad",
+      "1": "siempre fuimos un clan de verdad. solo que perdíamos"
+    },
+    "teenCurfew": {
+      "0": "mi papá dice que la compu se apaga a las 11 los días de colegio",
+      "1": "entonces ganamos antes de las 10:59"
+    },
+    "hsCount": {
+      "0": "cuántos headshots hice",
+      "1": "menos de los que crees, más de los que mereces"
+    },
+    "awperDrop": {
+      "0": "alguien me tira un arma el próximo eco",
+      "1": "tirarte un arma? te tiré una FLASH la ronda pasada"
+    },
+    "supportFlashed": {
+      "0": "quién me flasheó en la ronda 9",
+      "1": "era una pop flash. para el enemigo. tú miraste"
+    },
+    "coldNight": {
+      "0": "mi aim se fue de vacaciones",
+      "1": "ya te mandará una postal"
+    },
+    "nervesBefore": {
+      "0": "ya tengo nervios por {{nextVs}}",
+      "1": "faltan seis días",
+      "2": "a mí los nervios me llegan temprano"
+    },
+    "lurkJoke": {
+      "0": "dónde estaba nuestro lurker en la ronda 14",
+      "1": "sigo lurkeando. manden ayuda"
+    },
+    "czBotsJoke": {
+      "0": "jugué cz una hora. un bot llamado Ringo me mató a cuchillo",
+      "1": "Ringo es mejor que media división open"
+    },
+    "patchNotes": {
+      "0": "las notas del parche dicen 'se corrigieron algunos exploits'",
+      "1": "cuáles",
+      "2": "no dicen. ese es el exploit"
+    },
+    "ratesArgument": {
+      "0": "tuve los rates mal toda la partida. updaterate en 20",
+      "1": "o sea que jugabas un pase de diapositivas. eso explica la ronda 8"
+    },
+    "hltvLurkers": {
+      "0": "alguien en el chat de hltv dijo que nuestro awper es 'decente'",
+      "1": "lo voy a enmarcar"
+    },
+    "ventEcho": {
+      "0": "quien tenga los altavoces encendidos en vent. me escucho dos veces",
+      "1": "no soy yo",
+      "2": "siempre eres tú"
+    },
+    "mircAway": {
+      "0": "* está ausente: comiendo (desde hace 3 días)",
+      "1": "ese mensaje de ausente es más viejo que el clan"
+    },
+    "findRingerChan": {
+      "0": "hago de stand-in para quien sea esta noche. awp o rifle. 60 de ping",
+      "1": "puedes hacernos de stand-in a las 9",
+      "2": "puedo a las 9:30. a las 9 ceno"
+    },
+    "pcwSpam": {
+      "0": "pcw 5o5 nuke/train nuestro srv, solo high skill, nada de newbs, sin lag, sin lloros",
+      "1": "o sea nadie"
+    },
+    "guestbookPost": {
+      "0": "{{vs}} firmaron nuestro libro de visitas. solo dice 'suerte'",
+      "1": "suerte 16 veces. la aceptamos"
+    },
+    "siteDown": {
+      "0": "la web del clan está caída",
+      "1": "límite de ancho de banda. alguien hizo hotlink a nuestro logo en un foro. somos famosos"
+    },
+    "newsBlurb": {
+      "0": "fragwire escribió una línea sobre que le ganamos a {{vs}}",
+      "1": "una línea?",
+      "2": "es una línea larga"
+    },
+    "fragMovieSong": {
+      "0": "encuesta canción del frag movie: rock o techno",
+      "1": "techno. con un drop de bajo en cada headshot",
+      "2": "te contrato"
+    },
+    "xfireNudge": {
+      "0": "xfire dice que juegas cs a las 4am",
+      "1": "xfire es un soplón"
+    },
+    "myspaceSong": {
+      "0": "mi myspace ahora pone el himno del clan",
+      "1": "tenemos himno?"
+    },
+    "lanCableHunt": {
+      "0": "quién tiene mi cable de red largo",
+      "1": "el azul?",
+      "2": "yo tengo el azul. está sosteniendo mi ventana abierta"
+    },
+    "cafeTea": {
+      "0": "el ciber cambió a monitores de 85hz",
+      "1": "el té sigue siendo malo eso sí"
+    },
+    "mr12Nostalgia": {
+      "0": "con mr12 esto habría terminado hace una hora",
+      "1": "con mr12 habríamos perdido hace una hora"
+    },
+    "mapPoolNews": {
+      "0": "[{{league}}] recordatorio: el map pool de esta temporada está publicado en la web. no se permiten mapas custom"
+    },
+    "ruleReminder": {
+      "0": "[{{league}}] recordatorio: prohibido pausar, prohibido plantar en silencio, las demos se guardan 48 horas, las disputas van solo a los admins"
+    },
+    "leagueSchedule": {
+      "0": "[{{league}}] ya están los horarios de la semana. partidas el domingo a las 9pm salvo que ambos equipos acuerden otra cosa",
+      "1": "y sí, 9pm en TU zona horaria. dejen de preguntar"
+    },
+    "smurfTalk": {
+      "0": "open está lleno de smurfs esta temporada",
+      "1": "o simplemente somos malos. prefiero lo de los smurfs"
+    },
+    "wallTalk": {
+      "0": "sabía dónde estaba. todas las rondas",
+      "1": "estabas en el mismo spot todas las rondas"
+    },
+    "sprayWar": {
+      "0": "alguien sprayeó encima de nuestro spray en el spawn T",
+      "1": "con QUÉ",
+      "2": "una foto de un bebé llorando. con nuestro tag encima"
+    },
+    "skinBan": {
+      "0": "[{{league}}] no se permiten modelos de jugador ni skins custom en partidas de liga. solo los originales"
+    },
+    "dialupLag": {
+      "0": "mi hermana levantó el teléfono en plena ronda. me desconecté",
+      "1": "en algunos países eso es derrota por abandono"
+    },
+    "demoCorrupt": {
+      "0": "mi demo pesa 0 kb",
+      "1": "grabaste el menú principal otra vez"
+    },
+    "lanFoodPlan": {
+      "0": "plan de comida para la lan: pizza, más pizza, una banana por salud",
+      "1": "yo me como la banana. por el equipo"
+    },
+    "lanNerves": {
+      "0": "la sala de la lan hace mucho ruido",
+      "1": "no es ruido, es tu corazón"
+    },
+    "qualifierBrackets": {
+      "0": "ya salieron los brackets",
+      "1": "nos tocó el grupo de la muerte. siempre es el grupo de la muerte"
+    },
+    "tsVsVent": {
+      "0": "teamspeak es mejor que vent",
+      "1": "dilo otra vez y te vas al banco",
+      "2": "vent es mejor que teamspeak"
+    },
+    "netsplit": {
+      "0": "* netsplit: medio canal se desconectó",
+      "1": "quedamos dos. los dos buenos"
+    },
+    "predictionsUp": {
+      "0": "fragwire nos da 55% contra {{nextVs}}",
+      "1": "55. somos los favoritos. eso nunca es bueno"
+    },
+    "cfgBackup": {
+      "0": "reinstalé windows. perdí mi cfg",
+      "1": "regla uno: respalda la cfg. regla dos: respalda la cfg"
+    },
+    "pugAfter": {
+      "0": "pub después de esto?",
+      "1": "pub. dust2 de 32 jugadores con el ff del server activado. como animales"
+    },
+    "blowoutBanter": {
+      "0": "{{us}}-{{them}}. eso fue una partida de verdad?",
+      "1": "fue un calentamiento con marcador"
+    },
+    "closeLossReplay": {
+      "0": "una ronda. UNA",
+      "1": "no paro de repetir la última ronda en mi cabeza",
+      "2": "la última ronda estuvo bien. fue el force buy de antes"
+    },
+    "pistolsWonChat": {
+      "0": "las rondas de pistolas son dinero gratis",
+      "1": "one-taps con deagle. somos leyendas. leyendas chiquitas"
+    },
+    "pistolsLostChat": {
+      "0": "perdimos las dos pistolas otra vez",
+      "1": "la usp me odia a mí personalmente"
+    },
+    "acedChat": {
+      "0": "nos hicieron un ace?",
+      "1": "nos hicieron un ace",
+      "2": "genial genial genial"
+    },
+    "streakChat": {
+      "0": "{{streak}} seguidas. que alguien le avise a mi mamá",
+      "1": "tu mamá está en el vent. ya sabe"
+    },
+    "losingRunChat": {
+      "0": "quizá necesitamos otro nombre de clan",
+      "1": "el problema no es el nombre. es el retake de b"
+    },
+    "lastPlaceChat": {
+      "0": "últimos de la {{league}}. desde aquí se ve a todos",
+      "1": "solo queda subir. o desaparecer. subir porfa"
+    },
+    "tableCheck": {
+      "0": "chequeo de tabla: estamos top tres",
+      "1": "deja de refrescarla. se actualiza los domingos"
+    },
+    "goingUpChat": {
+      "0": "si terminamos top dos salimos de {{division}}",
+      "1": "y a dónde vamos",
+      "2": "arriba. vamos arriba"
+    },
+    "cupRunChat": {
+      "0": "la racha en la copa sigue",
+      "1": "nadie diga la palabra final. nadie"
+    },
+    "cupOutChat": {
+      "0": "fuera de la copa",
+      "1": "más tiempo para la liga supongo"
+    },
+    "lanSoda": {
+      "0": "en la lan el refresco es gratis",
+      "1": "no es gratis. está en la inscripción",
+      "2": "entonces ya la pagué. tercera lata"
+    },
+    "lanHotel": {
+      "0": "el wifi del hotel tiene una rayita",
+      "1": "bien. a dormir. mañana jugamos"
+    },
+    "rivalForumFire": {
+      "0": "el foro de {{vs}} está en llamas",
+      "1": "no publiquen. dejen que arda"
+    },
+    "rivalLossChat": {
+      "0": "perder contra {{vs}} es lo peor",
+      "1": "/ignore a todo su clan. a todos"
+    },
+    "headToHead": {
+      "0": "nunca le ganamos a {{vs}}",
+      "1": "TODAVÍA no les ganamos"
+    },
+    "grudgeLaugh": {
+      "0": "seguro que la persona que kickeamos se está riendo ahora",
+      "1": "que se ría. se ríe como un módem de dial-up"
+    },
+    "theirAwper": {
+      "0": "su awper estuvo intratable esta noche",
+      "1": "anoten dónde se ponía. scoutear es gratis"
+    },
+    "demoReminder": {
+      "0": "recordatorio: guarden sus demos 48 horas después de cada partida de la {{league}}"
+    },
+    "resultsPosted": {
+      "0": "ya están los resultados de la semana en la web",
+      "1": "el nuestro no. lo ganamos. por favor"
+    },
+    "accuseRule": {
+      "0": "recordatorio: nada de acusaciones públicas. las disputas van a los admins con demos",
+      "1": "y si acuso en privado pero en público",
+      "2": "aviso emitido"
+    },
+    "scrimDefine": {
+      "0": "lf scrim, dust2, somos buenos",
+      "1": "define buenos"
+    },
+    "scrimBeg": {
+      "0": "necesito scrim pls",
+      "1": "pls"
+    },
+    "ringerAd": {
+      "0": "se busca stand-in para esta noche, 1 jugador, cualquier nivel",
+      "1": "con micro. sin respirar en el micro"
+    },
+    "fundLowChat": {
+      "0": "el fondo está en ${{fund}}",
+      "1": "eso es como cuatro pizzas. o un server"
+    },
+    "fundHighChat": {
+      "0": "tenemos dinero",
+      "1": "tenemos dinero para el server. es distinto"
+    },
+    "realClan": {
+      "0": "uno en #find-a-scrim dijo que somos 'un clan de verdad'",
+      "1": "enmárquenlo"
+    },
+    "noScrims": {
+      "0": "nadie quiere hacer scrim con nosotros",
+      "1": "nuestra reputación es como nuestro retake de b. no muy buena"
+    },
+    "overtimeAgain": {
+      "0": "tiempo extra otra vez",
+      "1": "perdemos tantos tiempos extra que deberíamos vender entradas"
+    },
+    "heartRate": {
+      "0": "la victoria más ajustada de la temporada",
+      "1": "tuve el pulso a 190",
+      "2": "bien. significa que te importó"
+    },
+    "inviteFridge": {
+      "0": "llegamos a {{division}}. esto va en serio",
+      "1": "ellos tienen sponsors. nosotros un refrigerador"
+    },
+    "openSmurfChat": {
+      "0": "la división open está llena de smurfs",
+      "1": "o somos malos. pueden ser las dos cosas"
+    },
+    "clanAce": {
+      "0": "ace esta noche",
+      "1": "de quién",
+      "2": "da igual. ace del clan. todos hicimos ace"
+    }
+  }
+}

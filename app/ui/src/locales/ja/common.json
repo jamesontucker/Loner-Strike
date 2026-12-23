@@ -100,12 +100,14 @@
     "appUnreachableRetry": "アプリに接続できませんでした。もう一度試してください。",
     "addFailed": "そのファイルを追加できませんでした。",
     "added": "追加しました",
-    "stillAdding": "追加中です。進行状況は「もっと探す」で確認できます。",
+    "stillAdding": "追加中です。進行状況は「マップなどを入手」で確認できます。",
     "lostComputer": "Loner-Strikeとの接続が切れました。何度も起きる場合はアプリを再起動してください。",
     "lostPhone": "コンピューターに接続できません。電源が入っていて、このスマホと同じWi-Fiにつながっているか確認してください。",
     "leaveAsk": "変更を保存せずに移動しますか？",
     "leave": "移動する",
-    "sending": "送信中…"
+    "sending": "送信中…",
+    "saveLeave": "保存して移動",
+    "saveLeaveFailed": "一部を保存できませんでした。変更はまだ残っています。"
   },
   "showAllMaps": "すべてのマップを表示",
   "size": "サイズ",
@@ -206,7 +208,55 @@
       "studio": "ゲームモードスタジオ",
       "plugins": "プラグインスタジオ",
       "creatures": "クリーチャースタジオ",
+      "weapons": "ウェポンスタジオ",
+      "classes": "クラススタジオ",
       "other": "別のページ"
     }
+  },
+  "noGameHelp": {
+    "title": "ゲームが見つかりません",
+    "needs": "Loner-Strikeは自分が持っているCounter-Strike 1.6かCondition Zeroで動きますが、このコンピューターにはどちらも見つかりませんでした。",
+    "store": "Steamで入手してください：<cs>Counter-Strike 1.6</cs>または<cz>Condition Zero</cz>。インストールしたら「再検索」をクリックしてください。",
+    "mac": "MacではCrossOverでWindows版を使います（<how>手順</how>）。",
+    "lookAgain": "再検索",
+    "looking": "検索中…",
+    "choose": "ゲームフォルダーを選ぶ",
+    "choosing": "選択中…",
+    "pickerFailed": "フォルダーの選択画面を開けませんでした。",
+    "unreachable": "アプリに接続できませんでした。",
+    "found": "見つかりました。再検索中…",
+    "hint": "別のSteamライブラリやドライブなど、変わった場所にインストールしましたか？Half-Lifeフォルダー（cstrikeかczeroが入っているフォルダー）を選んでください。",
+    "onComputer": "Loner-Strikeが動いているコンピューターでゲームを設定してください。",
+    "getIt": "ゲームを入手",
+    "stillNone": "まだCounter-Strike 1.6もCondition Zeroも見つかりません。別のSteamライブラリや別のドライブにある場合は、そのHalf-Lifeフォルダーを選んでください。"
+  },
+  "sexPick": {
+    "label": "男性か女性か",
+    "auto": "自動",
+    "man": "男性",
+    "woman": "女性",
+    "helpBots": "自動では、名前と「ボット」ページの男女比スライダーで決まります。声、チャット、AI会話もそれに合わせます。",
+    "helpFriend": "自動では、名前と男女比スライダー、CareerではそのCareerの男女構成で決まります。声、チャット、AI会話もそれに合わせます。",
+    "helpCareer": "自動では、そのCareerの男女構成で決まります。声、チャット、AI会話、文章（彼／彼女）もそれに合わせます。"
+  },
+  "modeGroups": {
+    "classic": "クラシック",
+    "dm": "デスマッチ",
+    "weapon": "武器限定",
+    "zombies": "ゾンビ",
+    "survival": "サバイバル",
+    "movement": "ムーブメント",
+    "party": "パーティー",
+    "rpg": "RPG",
+    "more": "その他のモード",
+    "moveTo": "移動先",
+    "moveLabel": "{{mode}}の移動先…",
+    "putBack": "元の場所に戻す",
+    "onlyHere": "このコンピューターのみ",
+    "movedTo": "このコンピューターでは、{{mode}}は{{group}}に表示されます。",
+    "putBackDone": "{{mode}}を元のグループに戻しました。",
+    "yours": "自分の作品",
+    "community": "コミュニティ",
+    "added": "追加済み"
   }
 }

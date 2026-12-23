@@ -16,7 +16,19 @@
     "restartAndJoin": "Starta om och anslut"
   },
   "stateTag": {
-    "cantReach": "Går inte att nå"
+    "cantReach": "Går inte att nå",
+    "notAnswering": "Körs · svarar inte",
+    "notAnsweringWhy": "Processen körs, men dess konsol har inte svarat på ett tag."
+  },
+  "serverUpdates": {
+    "waiting": "Uppdateringar väntar för den här servern ({{what}}).",
+    "whatsInThem": "Vad de innehåller",
+    "hide": "Dölj tills nya uppdateringar kommer",
+    "title": "Uppdateringar väntar för {{name}}",
+    "madeHere": "Görs här på din dator och laddas sedan upp till servern om den finns på en annan maskin. Dess inställningar, admins och banor finns kvar.",
+    "settingsOnHealth": "Inställningen för det finns under ”Hälsa”.",
+    "openHealth": "Öppna Hälsa",
+    "close": "Stäng"
   },
   "updateNote": {
     "updatesWaitingTheirTurnAnother": "Uppdateringar väntar på sin tur: en annan servers uppdateringar installeras nu.",
@@ -101,7 +113,14 @@
     "settingUpALinuxServer": "Konfigurera en Linux-server",
     "stepByStepFromRenting": "Steg för steg, från att hyra en maskin till första matchen",
     "settingUpALinuxServer2": "konfigurera en Linux-server",
-    "joiningBusy": "Ansluter…"
+    "joiningBusy": "Ansluter…",
+    "noGameTitle": "Hosting kräver spelet",
+    "needsGame": "Servrar skapas från ditt eget exemplar av Counter-Strike 1.6 eller Condition Zero: skaffa spelet först.",
+    "needsGameLong": "En server skapas från ditt eget exemplar av Counter-Strike 1.6 eller Condition Zero, och du ansluter till den med det spelet, så Loner-Strike behöver det på den här datorn först. Det hittade inget av dem här.",
+    "needsSetup": "Installera Loner-Strike i ditt spel först: servrar skapas från det.",
+    "notSetUpTitle": "Installera Loner-Strike först",
+    "notSetUpText": "Loner-Strike hittade spelet {{game}}, men det är inte installerat där än. En server skapas från ditt spel med Loner-Strike i (dess lägen, plugins och banor), så installera det först och skapa sedan en server här.",
+    "setItUp": "Installera"
   },
   "lockedFor": {
     "adminsOnly": "Bara admins",
@@ -163,6 +182,10 @@
     "thisNeedsTheServerRunning": "Det här kräver att servern körs, och {{host}} svarar inte.",
     "thisNeedsTheServerRunning2": "Det här kräver att servern körs. Ägaren eller en admin kan starta den.",
     "thisNeedsTheServerRunning3": "Det här kräver att servern körs.",
+    "stoppedModes": "Välj läget den startar i här eller i ”Starta i” ovan, och starta sedan servern. När den körs byter den här sidan läge direkt.",
+    "stoppedSettings": "De här inställningarna läses från servern när den körs. Starta den för att se och ändra dem.",
+    "stoppedBots": "De här inställningarna läses från servern när den körs. Starta den för att se och ändra dem. Den startar med bottarna den hade förra gången (en ny server startar med 9).",
+    "startsInMode": "Läge den startar i",
     "connectingToTheServer": "Ansluter till servern…",
     "theServerIsntAnsweringYet": "Servern svarar inte än.",
     "openTheConsole": "Öppna konsolen",
@@ -173,7 +196,7 @@
     "getMaps": "Skaffa banor",
     "backToMaps": "Tillbaka till banor",
     "rules": "Regler",
-    "funEffects": "Kul & effekter",
+    "funEffects": "Effekter",
     "modsCopiedTo": "Moddar kopierade till {{name}}",
     "startingIn": "Startar {{name}} i läget {{mode}}…",
     "itsOwnersLonerStrike": "ägarens Loner-Strike",
@@ -238,7 +261,16 @@
     "unsavedChanges": "Osparade ändringar",
     "giveTheServerAName": "Ge servern ett namn.",
     "visibilityChange": "{{visibility}}. Ändra det, lösenordet och adressen under <TabLink>Vem som får ansluta</TabLink>.",
-    "visibilityPasswordChange": "{{visibility}}, med anslutningslösenord. Ändra det, lösenordet och adressen under <TabLink>Vem som får ansluta</TabLink>."
+    "visibilityPasswordChange": "{{visibility}}, med anslutningslösenord. Ändra det, lösenordet och adressen under <TabLink>Vem som får ansluta</TabLink>.",
+    "otherFolders": "Andra mappar som spelet får läsa",
+    "otherFoldersInfo": "Mappar på serverns maskin, en per rad, som spelet får läsa utöver sin egen: banor eller annat innehåll som du har på annat håll, som /mnt/maps. Spelet kan inte ändra dem. En länk i serverns mapp till någon annanstans räcker inte längre: spelet är instängt i sin egen mapp och de här.",
+    "foundLinked": "De här mapparna är länkade från serverns mapp. Spelet kan själv ha skapat de länkarna.",
+    "allowFolder": "Tillåt",
+    "foundLinkedHow": "Tillåt bara mappar som du själv har skapat för den här servern, som banor du har på en annan disk. Tillåtna mappar hamnar i listan ovan; spara för att använda dem.",
+    "notThese": "Inte de här",
+    "blockedLinks": "Spelet kan inte längre följa de här länkarna i serverns mapp: de leder in i hemmappen, en systemmapp eller en annan servers mapp, som spärren håller det borta från. Banor eller modeller som de leder till går inte att öppna.",
+    "blockedLinksHow": "Kopiera eller flytta det de leder till in i serverns mapp, eller till en egen mapp utanför hemmappen (som /mnt/maps), och tillåt den mappen ovan.",
+    "gotIt": "Uppfattat"
   },
   "joinSettings": {
     "savedButIsntOnThe": "Sparat, men {{server}} finns inte i serverlistan än: {{error}}",
@@ -393,7 +425,7 @@
     "closeWithoutMakingIt": "Stäng utan att skapa",
     "couldntCheckTheServer": "Kunde inte kontrollera servern.",
     "connectingTo": "Ansluter till {{host}}…",
-    "sameModesSettingsAdminsAnd": "Samma lägen, inställningar, admins och banor som ditt eget spel",
+    "sameModesSettingsAdminsAnd": "Samma lägen, inställningar, admins, plugins och banor som ditt eget spel",
     "copyThisServersSetup": "Kopiera den här serverns upplägg",
     "theBasicsClassicDeathmatchKnife": "Grunderna: Klassiskt, Deathmatch, Knivarena, Surf och de andra inbyggda lägena",
     "settingUpOnItTakes": "Konfigurerar på {{host}}. Det tar 5 till 15 minuter. Håll Loner-Strike öppet tills det är klart.",
@@ -456,7 +488,8 @@
     "myGame": "Mitt spel",
     "startFresh": "Börja från början",
     "portUsedBy": "{{port}} av ”{{server}}”",
-    "portUsedByHltv": "{{port}} av HLTV på ”{{server}}”"
+    "portUsedByHltv": "{{port}} av HLTV på ”{{server}}”",
+    "makingTheServer": "Skapar servern…"
   },
   "importServer": {
     "closeWithoutAddingTheServer": "Stänga utan att lägga till servern?",
@@ -486,9 +519,9 @@
     "useAJoinPasswordFor": "Använd ett anslutningslösenord för privata matcher. Byt det när någon inte längre ska komma in.",
     "onlyInstallModsMapsAnd": "Installera bara moddar, banor och plugins från ställen du litar på: ett plugin körs på din dator eller maskin.",
     "letTheRightPeopleIn": "Släpp in rätt folk",
-    "thisNetworkOnlyYourWi": "Det här nätverket: bara ditt wifi eller LAN. Alla med adressen: vänner du skickar den till. Listad på Steam: vem som helst, och serverns adress visas offentligt (för en server på din PC är det din hemadress).",
+    "thisNetworkOnlyYourWi": "Det här nätverket: bara ditt wifi eller LAN. Alla med adressen: vänner du skickar den till. Listad på Steam: vem som helst, och serverns adress visas offentligt (för en server på din dator är det din hemadress).",
     "friendsOutsideYourNetworkNeed": "Vänner utanför ditt nätverk behöver en väg in: vidarebefordra serverns UDP-port i din router, eller spela alla över ett virtuellt LAN (ZeroTier, Radmin VPN, Tailscale). Se serverns flik ”Vem som får ansluta”.",
-    "onWindowsAllowLonerStrike": "På Windows: tillåt Loner-Strike och servern genom brandväggen när den frågar, annars kan folk inte ansluta. Klickade du på ”Avbryt”? ”Windows-säkerhet › Tillåt en app genom brandväggen › hlds.exe”: kryssa i ”Privat” och ”Offentlig”.",
+    "onWindowsAllowLonerStrike": "På Windows: tillåt Loner-Strike och servern genom brandväggen när den frågar, annars kan folk inte ansluta. Klickade du på ”Avbryt”? ”Windows-säkerhet › Tillåt en app genom brandväggen › Loner-Strike game server”: kryssa i ”Privat” och ”Offentlig”.",
     "shareTheWorkSharedControl": "Dela på jobbet (Delad kontroll)",
     "inviteOnlyPeopleYouTrust": "Bjud bara in folk du litar på, och börja med att göra dem till moderatorer: kicka, muta, korta bans och byta bana räcker de flesta kvällar.",
     "makeSomeoneAnAdminWhen": "Gör någon till admin när den behöver ändra inställningar, lägen, banor och göra omstarter. Vem som får ansluta, lösenord, maskinen och radering stannar hos dig.",
@@ -659,7 +692,7 @@
     "mods": "Moddar",
     "skinsModels": "Skins & modeller",
     "sounds": "Ljud",
-    "getMore": "Skaffa mer",
+    "getMore": "Skaffa banor & mer",
     "communityContent": "Community-innehåll",
     "server": "Server",
     "game": "Spel",
@@ -724,6 +757,10 @@
       "label": "Spelet i sin sandlåda",
       "why": "Spelets tjänst kommer från en äldre Loner-Strike. Den uppdateras nästa gång servern startar."
     },
+    "applimits": {
+      "label": "Loner-Strikes egna ändringar också i sandlådan",
+      "why": "Den här maskinen kan inte köra det Loner-Strike gör i serverns mapp (uppladdningar, inställningar, ändringar) med spelets begränsningar, så det körs utan dem. Det kräver systemd 245 eller senare (Ubuntu 20.04, Debian 11 och senare) och sudo utan lösenord för användaren som Loner-Strike loggar in som."
+    },
     "memory": {
       "why": "Minnet är nästan slut, så maskinen kan bli långsam eller stoppa servern. Färre bottar eller servrar på maskinen hjälper, eller ett abonnemang med mer minne."
     },
@@ -734,5 +771,114 @@
       "label": "Loggarna hålls i schack",
       "why": "Inget rensar serverns loggar, så de växer tills disken är full. Loner-Strike kan rensa dem en gång om dagen."
     }
+  },
+  "ownCopies": {
+    "allowPlayersWithTheirOwn": "Tillåt spelare med eget exemplar av spelet<span>Var och en får ett eget ID som inte kan sammanfalla med någon annans. Från nästa start</span>",
+    "allowPlayersWithTheirOwn2": "Tillåt spelare med eget exemplar av spelet",
+    "onFromTheNextStart": "Spelare med eget exemplar av spelet kan ansluta från nästa start",
+    "offFromTheNextStart": "Spelare med eget exemplar av spelet kan inte ansluta från nästa start",
+    "ownReunionSafe": "Den här servern laddar en Reunion som du har satt upp själv, och dess reunion.cfg är säker. Spelare med eget exemplar av spelet kan ansluta",
+    "ownReunionUnsafe": "Den här servern laddar en Reunion som du har satt upp själv, och dess reunion.cfg är inte säker: en spelare kan ta någon annans ID. Loner-Strike låter den vara som den är, och servern startar ändå. Gör den säker genom att ställa in det här i reunion.cfg och sedan starta om servern:",
+    "ownReunionSalt": "(32 bokstäver och siffror, inte med 0 först)",
+    "ownReunionUnknown": "Den här servern laddar en Reunion som du har satt upp själv, men dess reunion.cfg gick inte att kontrollera",
+    "claimWaiting": "Väntar på att ditt spel ansluter och gör anspråk på servern som din ({{secs}} s kvar)",
+    "claimDone": "Ditt spel har gjort anspråk på servern: du är dess ägare när du ansluter från den här datorn",
+    "claimRefused": "Servern avvisade ditt spels anspråk. Tryck på ”Anslut” igen",
+    "claimOtherId": "Ett annat exemplar av spelet har gjort anspråk på servern tidigare. För att göra anspråk med det här: ta bort den gamla ägaren på serverns sida ”Admins” och tryck sedan på ”Anslut” igen",
+    "claimExpired": "Ditt spel gjorde inte anspråk på servern i tid. Tryck på ”Anslut” igen"
+  },
+  "sections": {
+    "overview": "Översikt",
+    "game": "Spel",
+    "players": "Spelare",
+    "library": "Bibliotek",
+    "advanced": "Avancerat",
+    "why": {
+      "overview": "Är den uppe, kan folk komma in",
+      "game": "Vad som spelas och hur",
+      "players": "Vem som är inne, vem som styr, vad de gjorde",
+      "library": "Vad som finns på servern och vad den skickar till spelarna",
+      "advanced": "Ställs in en gång, ändras sällan"
+    },
+    "attn": {
+      "reports_one": "{{count}} anmälan väntar",
+      "reports_other": "{{count}} anmälningar väntar",
+      "updates_one": "{{count}} Loner-Strike-uppdatering väntar",
+      "updates_other": "{{count}} Loner-Strike-uppdateringar väntar"
+    },
+    "needsLook": "Behöver ses över"
+  },
+  "nextSteps": {
+    "title": "Nästa steg för en ny server",
+    "left_one": "{{count}} av {{total}} kvar",
+    "left_other": "{{count}} av {{total}} kvar",
+    "doneWord": "klart",
+    "mode": "Välj läge",
+    "modeNote": "”Spel › Lägen”, eller läget bredvid ”Starta servern”.",
+    "maps": "Ställ in banrotationen",
+    "mapsNote": "”Spel › Rotation & extra”: banorna den spelar, i ordning.",
+    "join": "Bestäm vem som får ansluta",
+    "joinNote": "Ett lösenord, och om den syns på serverlistorna.",
+    "admin": "Lägg till en admin",
+    "adminNote": "”Spelare › Admins”: vem som får köra kommandon på den, du först."
+  },
+  "sendBack": {
+    "what": "En uppdatering av den här servern gick inte in på dess maskin, och versionen den hade innan är inte tillbaka där än. Loner-Strike försöker själv igen med några minuters mellanrum. Servern förblir stoppad tills den är tillbaka, så att den aldrig körs halvt uppdaterad.",
+    "putBack": "Lägg tillbaka serverns senaste fungerande version",
+    "puttingBack": "Lägger tillbaka…",
+    "reinstall": "Installera om serverns filer",
+    "reinstalling": "Installerar om…",
+    "how": "”Lägg tillbaka” skickar filerna den hade före uppdateringen till dess maskin igen. Om det fortsätter att misslyckas (orsaken står ovan) skickar ”Installera om” allt igen så som den här versionen av Loner-Strike har det: Valves server kontrolleras, sedan bothjärnan och varje fil. Dess inställningar, statistik och bans finns kvar. Uppdateringen erbjuds igen efter båda.",
+    "putBackDone": "Den är tillbaka på sin senaste fungerande version.",
+    "reinstallGoing": "Installerar om filerna. Starta servern när det är klart.",
+    "short": "En uppdatering gick inte in på dess maskin och den senaste fungerande versionen är inte tillbaka än, så den förblir stoppad. Öppna servern för att lägga tillbaka den."
+  },
+  "status": {
+    "headUp": "Uppe på {{map}} · {{who}} av {{max}}",
+    "headConnecting": "Körs · ansluter…",
+    "headQuiet": "Körs, men svarar inte",
+    "headStopped": "Stoppad",
+    "headCrashed": "Stoppad efter en krasch",
+    "noteUp": "Vänner kan ansluta nu.",
+    "noteConnecting": "Den startar. Det tar några sekunder.",
+    "noteQuiet": "Processen körs men konsolen svarar inte, så inget här kan se vad den spelar. Starta om den; om det fortsätter, se",
+    "noteCrashed": "Den stoppade av sig själv. Vad som hände och vad du kan prova står under",
+    "noteStopped": "Starta den och skicka sedan adressen till dina vänner.",
+    "toHealth": "Hälsa ›",
+    "friendsJoin": "Vänner ansluter till",
+    "reachMachine": "På internet via maskinens adress.",
+    "reachDirect": "Från internet (”Direkt” är på). På ditt wifi: {{lan}}.",
+    "reachPlayit": "Från internet via playit.gg, medan Loner-Strike är öppet. På ditt wifi: {{lan}}.",
+    "reachLan": "Den är inställd på ”Det här nätverket”: bara folk på ditt wifi eller LAN kan ansluta.",
+    "reachLanOnly": "Fungerar bara på ditt wifi eller LAN tills vidare.",
+    "lanUnknown": "Kunde inte se den här datorns adress på ditt nätverk (den är inte på något, eller bara på ett VPN eller en virtuell adapter). Leta upp dess IPv4-adress i nätverksinställningarna; vänner ansluter till den adressen följd av :{{port}}.",
+    "lanUnknownShort": "adressen okänd (se nätverksinställningarna)",
+    "letThemIn": "Släpp in vänner från annat håll ›",
+    "copyInvite": "Kopiera inbjudan",
+    "copyAddress": "Kopiera adress",
+    "copiedInvite": "Inbjudan kopierad. Klistra in den till dina vänner.",
+    "copiedAddress": "Adressen kopierad",
+    "copyFailed": "Kunde inte kopiera den",
+    "whoFinds": "Vem som hittar den",
+    "withPassword": " · lösenord {{pw}}",
+    "noPassword": " · inget lösenord",
+    "listedNote": "Vem som helst kan hitta den under spelets flik ”Internet”.",
+    "unlistedNote": "Främlingar kan inte hitta den; vänner behöver adressen.",
+    "lanNote": "Bara folk på ditt nätverk ser den.",
+    "lsListed": "Den finns på Loner-Strikes serverlista också.",
+    "change": "Ändra ›"
+  },
+  "startsWith": {
+    "note": "Servern {{name}} är stoppad: det du ställer in här är vad den startar med."
+  },
+  "scope": {
+    "own": "Gäller bara {{name}}. Ditt spels egna finns under {{where}}."
+  },
+  "firewall": {
+    "ask": "Låta andra datorer ansluta till {{name}}? Windows brandvägg blockerar en ny server tills den är tillåten. Loner-Strike kan lägga till en regel för den, med namnet ”{{rule}}”: Windows ber dig bekräfta (en administratörsfråga från Windows PowerShell). Utan regeln kan Windows fråga av sig själv och då kalla serverns program ”Loner-Strike game server”.",
+    "allow": "Tillåt och starta",
+    "waiting": "Väntar på Windows…",
+    "without": "Starta utan regeln",
+    "failed": "Windows lade inte till brandväggsregeln. Servern startar ändå."
   }
 }

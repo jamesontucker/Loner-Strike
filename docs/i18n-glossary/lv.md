@@ -698,3 +698,119 @@ questions „nauda?, kāds ierocis?, hp?, cik kili?…”; fun „lec, tupies-ce
 | Studio checks: {{node}}, {{label}}, {{pin}} | always in „…”; "mezglam „X””, "pinā „X””; counts with no plural key in colon form („mezgli: {{count}}”) |
 | run-time error / stock maps / hidden server | izpildes kļūda / standarta kartes / slēptais serveris |
 | orphaned (pin, setting) | bez piederības |
+
+## 2.0 terms
+
+One word per thing (docs/i18n-glossary/terms-2.0.md). Career stays „Career” (with a noun when grammar needs a case: „režīmā Career”, „Career iestatījumi”, „jauns Career”).
+
+| English | Latvian |
+|---|---|
+| Career / Careers / New career | Career / Career saraksts (Your careers = Tavi Career) / Jauns Career |
+| tabs Home, Week / The week, Locker room, Result, League, Tryouts, Team, Practice, Scouting, Clan, Overlay, Web | Sākums, Nedēļa, Ģērbtuve, Rezultāts, Līga, Atlase, Komanda, Treniņš, Izlūkošana, Klans, Pārklājs, Tīmeklis |
+| Career settings / Living world (Focused / Lively / Full) / Custom world | Career iestatījumi / Dzīvā pasaule (Mierīga / Rosīga / Pilna) / Pielāgota pasaule |
+| clan / clan tag / clan fund (Fund) | klans / klana tags / klana kase (Kase) |
+| night / match night / scrim night / cup night / rest night | vakars / mača vakars / skrima vakars / kausa vakars / brīvais vakars |
+| off-night (practice that counts for the clan) | treniņvakars (never brīvais vakars) |
+| Play / Play it / Watch / Let bots play | Spēlēt / Spēlēt / Skatīties / Ļaut spēlēt botiem |
+| Match simulation (Quick / Light / Balanced / Full) | Maču simulācija (Ātrā / Vieglā / Līdzsvarotā / Pilnā) |
+| Tryouts / Transfers / roster / roster lock | Atlase / Pārejas / sastāvs / sastāva slēgšana |
+| ringer / bench (the sixth) | aizstājējs / rezerve, rezervists |
+| Captain / Coach / caller / IGL | Kapteinis / Treneris / kolers / IGL |
+| positions Entry, AWPer, Lurker, Support, Anchor | stay English |
+| morale / form (on fire / steady / cold) / nerve / tired | morāle / forma / nervi / noguris → use „nogurums” (no gendered adjective) |
+| Played together / chemistry | Spēlējuši kopā / saspēle |
+| Scrim reputation / rival / Rivals | Skrimu reputācija / sāncensis / Sāncenši |
+| Consequences (Relaxed / Standard / Hardcore) | Sekas (Mierīgi / Standarta / Hardcore); in text: sekas „Mierīgi”, Standarta līmenī |
+| Pace (Your own pace / Real time) | Temps (Savā tempā / Reāllaikā) |
+| Rival skill (Gentle / Normal / Steep) | Sāncenšu spēks (Maigs / Normāls / Skarbs) |
+| division; Open, Main, Premier, Invite | divīzija; names stay English |
+| promotion / relegation / table / playoffs / semifinal / final | paaugstināšana / izkrišana / tabula / izslēgšanas spēles / pusfināls / fināls |
+| Weekend cup / Regional cups / cup | Nedēļas nogales kauss / Reģionālie kausi / kauss |
+| Hall of Fame / Legacy / finale | Slavas zāle / Mantojums / noslēguma sezona |
+| Trophy cabinet / Trophies / Scoreboards | Trofeju skapis / Trofejas / Rezultātu tabulas |
+| Gear / Gear shop / Away | Aprīkojums / Aprīkojuma veikals / Prombūtne |
+| Make a player | Izveidot spēlētāju |
+| Co-op / officer | Co-op (kopspēle in sentences: co-op vakars) / virsnieks |
+| Crest & tag / Roster / Recruit | Emblēma un tags / Sastāvs / Vervēšana |
+| Cheating claim / HLTV viewers | Apsūdzība krāpšanā / HLTV skatītāji |
+| Locker room memory | Ģērbtuves atmiņa |
+| Practice / Drills / Dry run / Practice match / sparring clan | Treniņš / Vingrinājumi / Sausais treniņš / Treniņmačs / sparinga klans |
+| Tactics / plan / Playbook / Plan trail | Taktika / plāns / Plānu grāmata / Plāna taka |
+| Quick play / Match reviews / the coach | Ātrā spēle / Maču apskati / treneris |
+| Weapon Studio / Class Studio / Skin Studio | Ieroču studija / Klašu studija / Skinu studija |
+| Overlay / overlay key / In-game menu / borderless window | Pārklājs / pārklāja taustiņš / Spēles izvēlne / logs bez rāmja |
+| Share card | kopīgošanas kartīte |
+| AI Conversation tiers Light / Full | Vieglais / Pilnais |
+| Bot voices / Memory / Bot friends | Botu balsis / Atmiņa / Botu draugi |
+| player stats Aim / Reflexes / Nerve / Teamwork / Utility / Aggression | Tēmēšana / Refleksi / Nervi / Komandas darbs / Granātas / Agresivitāte |
+| Talk vs type / Men and women / Mic spammers | Runā vai raksta / Vīrieši un sievietes / Mikrofona spameri |
+| Bots remember you / What bots remember | Boti tevi atceras / Ko boti atceras |
+| bring (a bot friend) / Always bring / "X is your friend now" | ņemt līdzi / Vienmēr ņemt līdzi / „Tagad draugos: X” (no gendered participle) |
+| teamkill (UI) | savējo nogalināšana (stat: Savējo nogalinājumi; chat may say tīmkils) |
+| voice pack / pack lines / live lines | balss paka / frāzes no pakas / dzīvās frāzes |
+| the five / Tonight's five | piecinieks / šovakara piecinieks (standard form; not „piecnieks”) |
+| sidebar hubs Create / Host; Get maps & more | Radīt (as the shipped Tools group) / Hostēt; Iegūt kartes un vairāk |
+| Bot chat (tool) | Botu čats |
+| class / ability / power / trigger moment (Class Studio) | klase / spēja (on a key) / spēks (one effect, pl. spēki) / brīdis |
+| ready check / Ready / Can't tonight | gatavības pārbaude / Piedalos (status: Piedalās; never „Gatavs”) / Šovakar nevaru |
+| drill / Build a drill | vingrinājums / Izveidot vingrinājumu |
+| Downloads & features / speech model / order model / phrase matcher | Lejupielādes un funkcijas / runas modelis / pavēļu modelis / frāžu atpazinējs |
+| Clans you play in / Join a friend's clan | Klani, kuros spēlē / Pievienoties drauga klanam |
+| host's career (co-op) | „Career, hosts: {{host}}” (no possessive on the name) |
+| IRC system lines (Locker room; fixed formats, full diacritics) | topic: `* tēma nomainīta: „…”`; nick: `* {{name}} nomainīja niku uz X`; away: `* {{name}} ir prom (…)`; quit: `* {{name}} izgāja (…)`; part: `* {{name}} pameta #kanāls (…)`; mode: `* {{name}} uzstāda režīmu +m`; /me in 3rd person present (`* {{name}} atver virtuālu pudeli`) |
+| [league] admin lines | formal, full diacritics, the league says „jūs” to the clan: „[{{league}}] Saņemts. Rezultāts paliek spēkā.”; a literal [league] tag = „[līga]” |
+| Locker room fx subject when nobody is named (fx.someone) | Klana biedrs (chips use colon form: „{{who}}: morāle aug”) |
+| invalid solid / Triangulate (map editor) | nederīgs ķermenis / Triangulēt („Triangulēt nederīgos ķermeņus”) |
+| Terrain tool: Create / Sculpt / Paint; Raise, Lower, Flatten, Smooth, Noise, Walkable; heightmap; Resample | Reljefs: Izveidot / Modelēt / Krāsot; Pacelt, Nolaist, Nolīdzināt, Gludināt, Troksnis, Staigājams; augstumu karte; Pārveidot režģi |
+| surf ramp / Ramp tool / Arcs, Smooth path / bank | surf rampa / rīks „Rampa” / Loki, Gluds / sasvere |
+| sky box / texture lights / Decal tool / path corner / compile profile / switch | debesu kaste / tekstūru gaismas / rīks „Decal” / ceļa punkts / kompilēšanas profils / slēdzis |
+| Quick bot test / Timings (insights) | Ātrais botu tests / Laiki |
+| Weapon test / Time to kill / Win share (Map simulator) | Ieroča tests / Laiks līdz kilam / Uzvaru daļa |
+| Library (sidebar hub, Get more note) | Bibliotēka (as servers:tabs.library) |
+| forfeit / off-season / memorial / Graveyard | tehniskais zaudējums / starpsezona / piemiņas lapa / Kapsēta |
+| transfer file / carry-overs / world seed / world code | pārcelšanas fails / pārnesumi / Pasaules sēkla / Pasaules kods |
+| call (IGL) / to call / overrule | kols / kolot (kolo, koloja, koloju; nokolots, never „kolēja”) / atcelt lēmumu (in Co-op: „Kapteinis izlēma citādi”) |
+| form labels (Career) | karstā formā / stabilā formā / nedaudz ārā no formas |
+| frequency Rarely / Normal / Often | Reti / Normāli / Bieži |
+| poaching / trade (a kill: trade a teammate's death) | pārvilināšana / treidot (Career has no player trades) |
+| looks: engraved gun / clutch decal / MVP gold trim / jersey patch | gravēts ierocis / klača uzlīme / MVP zelta apdare / krekla uzšuve |
+| PUG, #pickup / Away message / timeout / LIVE | pugs (#pickup stays) / Away ziņa / taimauts / LIVE |
+| Weekend cup entry / prize | dalība ${{entry}} / balva |
+| tier (league editor) / Practice partner | līmenis / Treniņu partneris |
+| Match point, overtime, lo3 | Mača punkts, papildlaiks, lo3 |
+| grudge / derby / rivalry scale Friendly, Rivals, Heated, Bad blood | naids (tag NAIDS) / derbijs / Draudzība, Sāncensība, Karsta sāncensība, Asinsnaids |
+| Sign (a tryout candidate) / no-show | Pieņemt klanā (same for _f) / neierašanās |
+| Reputation words Shady / Unknown / Respected / Famous | Šaubīga / Nezināma / Cienīta / Slavena |
+| verdicts Cleared / Not proven / Guilty | Attaisnojums / Nav pierādīts / Vaina pierādīta |
+| Looks (clan page) / Spray pool / Soundboard / shoutbox | Izskats / Spreju kolekcija / Skaņu panelis / Shoutbox |
+| eco calls save / force | taupīšana / forss |
+| mood scale (−5…5) | Ar tevi cauri, Trako dusmās, Tur ļaunu prātu, Īgņojas, Vēsi, Neitrāli, Normāli, Priecīgi, Lojāli, Ietu par tevi ugunī, Kā ģimene |
+| power names (Class Studio / weapons:bh / Studio power nodes) Slow, Freeze, Burn, Poison, Mark, Knockback, Heal, Speed, Shield, Damage boost (bh Damage power-up), Invisible, Gravity, Double jump, Wall climb, Jetpack | Palēnināšana, Sasaldēšana, Dedzināšana, Saindēšana, Iezīmēšana, Atgrūšana, Dziedēšana, Ātrums, Vairogs, Bojājumu pastiprinājums, Neredzamība, Gravitācija, Dubultlēciens, Kāpšana pa sienām, Reaktīvā mugursoma |
+| custom weapon / alt fire / custom weapons menu | pielāgotais ierocis / alternatīvais šāviens (weapons:trg.secondary) / pielāgoto ieroču izvēlne |
+| Studio custom-weapon events (wpn~; studio:inspector.weaponLogicNote quotes them) | On Weapon Fire „Pielāgotā ieroča šāviens”, On Alt Fire „Alternatīvais šāviens”, On Weapon Hit „Pielāgotā ieroča trāpījums”, On Projectile Land / Touch / Bounce „Ieroča šāviņš nostrādāja / pieskārās / atlēca”, On Weapon Reload „Pielāgotā ieroča pārlāde”, On Weapon Equip „Pielāgotais ierocis izvilkts”, On Weapon Kill „Pielāgotā ieroča kils”, On Item Used „Pielāgotais priekšmets izmantots”, On Custom Weapon Bought „Pielāgotais ierocis nopirkts” |
+| Studio custom-weapon / class / power nodes | Get Held Custom Weapon „Nolasīt pielāgoto ieroci rokās”, Is Holding Custom Weapon „Tur pielāgoto ieroci”, Has Custom Weapon „Ir pielāgotais ierocis”, Take Custom Weapon „Atņemt pielāgoto ieroci”, Open Weapons Menu „Atvērt pielāgoto ieroču izvēlni”; On Class Chosen „Klase izvēlēta”, On Ability Used „Spēja izmantota”, Set Class „Iestatīt klasi”, Get Class „Nolasīt klasi”, Class Is „Ir šī klase”, Use Ability „Izmantot spēju”, Reset Ability Cooldown „Padarīt klases spēju gatavu” (Reset Cooldown is „Atiestatīt atdzišanu”), Open Class Menu „Atvērt klašu izvēlni”; Apply Power „Piešķirt spēku”, Clear Powers „Noņemt spēkus”, Has Power „Ir spēks” |
+| Studio hint / Jailbreak / race / ZE nodes | Nearest / Random / All Hint Spots „Tuvākā / Nejauša / Visas norādes vietas”; On Became Warden „Kļuva par uzraugu”, On Order Given „Pavēle dota”, On Rebel „Ieslodzītais dumpojas”, On Freekill „Notika freekill”, On Last Request Start / End „Pēdējā vēlēšanās sākusies / beigusies”, On Cells Open „Kameras atvērtas”, Get Warden „Nolasīt uzraugu”, Is Rebel „Ir dumpinieks”, Give Order „Dot pavēli”; On Race Start / Over „Sacīkstes sākušās / beigušās”, On Checkpoint Passed „Braucējs šķērsoja kontrolpunktu”, On Lap Done „Aplis pabeigts”, On Race Finish „Braucējs finišēja”, Get Race Place „Nolasīt vietu sacīkstēs”; On First Zombie „Pirmais zombijs izvēlēts”, On Infected „Cilvēks inficēts”, On Human Pressed Button „Cilvēks nospieda kartes pogu”, On Escape Opened „Bēgšanas ceļš atvērts”, On Escaped „Cilvēks aizbēga”, On Escape Round Over „Bēgšanas raunds beidzies”, Is Zombie „Ir zombijs”; Bot Say „Bots raksta čatā” |
+| game options 2.0 (loner_lv.txt GMS_) | Shop prices „Veikala cenas”, Bots use tactics „Boti lieto taktiku” (Nekad / Dažreiz / Vienmēr), Show what voice heard „Rādīt, ko balss dzirdēja”, Bots drive vehicles „Boti vada transportu”, Hostage AI „Ķīlnieku MI” |
+| grenade lineup (Practice, in game) | metiens (saved throw): Next lineup „Nākamais metiens”, „Nokrita %d u no mērķa” |
+| Jump to (nav search) / Back to game (overlay) | Pāriet uz (as the editor's Go to) / Atpakaļ uz spēli |
+| Base spot (map hint, Base Builder) | Bāzes vieta (pl. bāzes vietas) |
+| Tactics: stop / group / spot / Saved throws / Playbook slots | pietura / grupa / vieta / Saglabātie metieni / Pistoļu raunds, Ieroču raundi, Puslaika pēdējais raunds; roles keep English (AWPer, Entry fragger, Support, Lurker, Anchor, Rotator) except Bumbas nesējs, Kolers; template plan names stay English/ASCII (typed in chat: Rush, Execute, Split, Default, Fake, Eco rush, Retake…) |
+| Weapon Studio stats | atsitiens (recoil) / atgrūšana (knockback) / izkliede (spread) / aptvere, rezerves munīcija / skrotis (pellets) / šāviņš (projectile) / sadalīšanās, atvase (split, child) / Tikai daļa (Part only) / loģikas grafs / power-up stays |
+| fire modes / spread kinds | Pusautomāts, Automāts, Sērija, Pumpis, Aizslēgs / Lāzers, Konuss, Raksts |
+| Skin Studio | uzlīme (sticker) / Tonis, Nokrāsa, Krāsa (tint, hue, color) / slots Pirmā persona, Rokās, Uz zemes, Spēlētāja modelis / Spoguļot (Mirror) |
+| Tools groups (2.0) | Studijas / Testēt un labot / Karšu rīki / Skatīties / Pielāgot |
+| Overlay key / Color vision (accessibility) | pārklāja taustiņš / Krāsu redze |
+| bot chat 2.0 (botchat-01): Jailbreak bot warden | orders by the game's names, lowercase (palieciet kamerās, palieciet, kur esat, sekojiet man, ejiet uz ringu, skrējiens uz ringu, bokss, saimons saka, sarkanā gaisma, zaļā gaisma, pēdējais izstājas, paslēpes, nostājieties rindā, pēdējā vēlēšanās); kos = „šaut uz vietas” (prisoners may still type kos); players' "simon says" stays English (lv.ini doesn't map it) |
+| bot chat code values | {said}/{ask} (English from code) after a colon: „{other}, irc tu: {said}”, „darīšu: {ask}”; {spot} after a noun when it'd need a case: „turēsi spotu {spot}”, „uz spota {spot}”; {item} in parentheses or after a colon: „dropu ({item})”; {moment_map} after „kartē / kartes”; {moment_when} in parentheses; {plan} as „plānu {plan}” |
+| bot chat words | teamkill verb = notimkillot (chat); call it / call what u see = dod info / saki, ko redzi; mic spam = mic spams, mute = mjūtot / nomjūtot; LR / freeday stay |
+| Named bots / named bot / Kind of person / Hobbies | Boti ar vārdiem / bots ar vārdu / Cilvēku tips / Hobiji |
+| Practice page: Lineup library / Era demos / Off-night / Jump throw key / Build a drill | Metienu bibliotēka / Laikmeta demo / treniņvakars / Taustiņš metienam lēcienā / Izveidot vingrinājumu; drill names keep Prefire, Retake, Execute |
+| test range (Weapon/Class Studio) / Close-up / Hit areas | Šautuve / Tuvplāns / Trāpījumu zonas |
+| IRC topic with setter / away without name | `* {{name}} nomainīja tēmu: „…”` / `* ir prom (…)` |
+| Mic spam (per-bot setting) / By personality | Mikrofona spams / Pēc rakstura |
+| fence (gamelimits, Linux sandbox) / hitbox / model sequence | norobežojums (as servers:serverDetails) / hitbokss (pl. hitboksi) / sekvence |
+| flier (Creature Studio) / volley / ranged attack | lidojoša radība / zalve / uzbrukums „No attāluma” (Creature Studio label; never „tāluzbrukums”) |
+| pieces (terrain, ramp) / end cap / lip (ramp) | gabali / gala nobeigums / plakanā virsotne (as editor:rampTool) |
+| named bots (bot people) / bring in | boti ar vārdiem / ielādēt (as people:named.bring „Ielādēt botus”; Career "bring a roster" may say ievest) |
+| info_compile_parameters keys Map (BSP), Brushes (CSG), value Normal | stay English (FGD entity fields): „Map (BSP)” uz „Normal” |
+| Windows labels (unverified Latvian Windows) | firewall prompt „Atļaut piekļuvi”; hl.exe rekvizīti › cilne „Saderība” › „Palaist šo programmu kā administratoram”; Steam's „Verify integrity of game files” stays English (no Latvian Steam UI) |

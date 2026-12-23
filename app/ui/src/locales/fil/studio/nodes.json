@@ -1131,8 +1131,8 @@
     },
     "player~give_weapon": {
       "title": "Bigyan ng weapon",
-      "help": "Binibigyan ang buhay na player ng weapon at reserbang bala. Walang ginagawa para sa patay na player, o sa may hawak na ng weapon na iyon (minamarkahan iyon ng debugger). Pwedeng i-wire ang pangalan ng weapon (mula sa data table, halimbawa): ak47, deagle, knife...",
-      "more": "Ibinibigay ang weapon kasama ang reserbang bala. Makukuha rin ito ng player na may weapon na sa slot na iyon; i-strip muna para malinis ang loadout.",
+      "help": "Binibigyan ang buhay na player ng weapon at reserbang bala: stock na weapon, o custom weapon mula sa Weapon Studio (lsw:pangalan). Walang ginagawa para sa patay na player, o sa may hawak na ng stock weapon na iyon (minamarkahan pareho ng debugger). Pwedeng i-wire ang pangalan ng weapon (mula sa data table, halimbawa): ak47, deagle, knife, lsw:plasma_rifle...",
+      "more": "May kasamang “Reserbang bala” ang stock weapon. Hindi na ibinibigay ulit ang hawak na nila: magazine lang ang idinadagdag ng game sa reserbang bala nila, kung may puwang pa, gaya ng pagpulot ng kapareho. Ibinibigay din ang ibang weapon para sa parehong slot, kaya pareho nilang dala: gamitin muna ang “Tanggalan ng weapon” para malinis ang loadout. Hindi binibigyan ang bot ng weapon na hindi pinapayagan ng bot settings nito. Ang custom weapon (lsw:pangalan, kailangan ang plugin ng Weapon Studio sa server) ang kukuha sa slot nito: ihuhulog ang dating nandoon, at may sarili itong magazine at reserbang bala mula sa Weapon Studio (hindi ginagamit ang “Reserbang bala”); papalitan ng bago ang hawak na nila.",
       "example": "Pag-spawn ng player, tatakbo ang “Bigyan ng weapon”.",
       "in": {
         "exec": {
@@ -9072,7 +9072,7 @@
     },
     "bots~goal": {
       "title": "Bot: goal",
-      "help": "Binibigyan ang mga bot ng gagawin sa isang entity: depensahan o i-capture ito, gamitin ito (i-hold ang USE), i-loot ito, o pumunta at magbantay doon, may priority (0-100), nang ilang segundo, sa loob ng isang radius. Impluwensya ng personalidad: 0, susunod sila nang eksakto; 50, gaya ng dati; 100, ang personalidad at skill ng bawat bot ang magpapasya (pwedeng tanggihan ng maingat na bot ang delikadong trabaho, mas huling magsisimula ang mabagal).",
+      "help": "Binibigyan ang mga bot ng gagawin sa isang entity: depensahan o i-capture ito, gamitin ito (i-hold ang USE), i-loot ito, o pumunta at magbantay doon, may priority (0-100), nang ilang segundo, sa loob ng isang radius. O humabol ng player: i-wire ang player sa “Sa”, at hahabulin nila siya kahit saan siya pumunta (hindi hahabulin ng hinahabol ang sarili niya kung bot siya). Impluwensya ng personalidad: 0, susunod sila nang eksakto; 50, gaya ng dati; 100, ang personalidad at skill ng bawat bot ang magpapasya (pwedeng tanggihan ng maingat na bot ang delikadong trabaho, mas huling magsisimula ang mabagal).",
       "example": "Pagsimula ng round, tatakbo ang “Bot: goal”.",
       "in": {
         "exec": {
@@ -9122,14 +9122,14 @@
         },
         "kind": {
           "label": "Goal",
-          "help": "Pumili ng isa: Depensahan ito, I-capture ito, Gamitin ito, I-loot ito, Pumunta at magbantay doon, Habulin ito (player o creature, kahit saan pumunta).",
+          "help": "Pumili ng isa: Depensahan ito, I-capture ito, Gamitin ito, I-loot ito, Pumunta at magbantay doon, Habulin siya (isang player, kahit saan pumunta).",
           "choices": {
             "defend": "Depensahan ito",
             "capture": "I-capture ito",
             "use": "Gamitin ito",
             "loot": "I-loot ito",
             "go_hold": "Pumunta at magbantay doon",
-            "hunt": "Habulin ito (player o creature, kahit saan pumunta)"
+            "hunt": "Habulin siya (isang player, kahit saan pumunta)"
           }
         },
         "prio": {
@@ -9186,21 +9186,22 @@
         },
         "kind": {
           "label": "Mga goal",
-          "help": "Pumili ng isa: Lahat, Depensa, Capture, Gamitin, Loot, Pumunta at magbantay.",
+          "help": "Pumili ng isa: Lahat, Depensa, Capture, Gamitin, Loot, Pumunta at magbantay, Habulin.",
           "choices": {
             "0": "Lahat",
             "defend": "Depensa",
             "capture": "Capture",
             "use": "Gamitin",
             "loot": "Loot",
-            "go_hold": "Pumunta at magbantay"
+            "go_hold": "Pumunta at magbantay",
+            "hunt": "Habulin"
           }
         }
       }
     },
     "bots~offer": {
       "title": "Bot: offer",
-      "help": "Sinasabi sa mga bot na may mabibili o magagamit dito sa isang presyo (perk, upgrade bench, mystery box, trap, turret spot); kukunin nila ito gaya ng tao, kapag kaya nilang bayaran at tahimik ang paligid. Impluwensya ng personalidad: 0, susunod sila nang eksakto; 50, gaya ng dati; 100, ang personalidad at skill ng bawat bot ang magpapasya (pwedeng tanggihan ng maingat na bot ang delikadong trabaho, mas huling magsisimula ang mabagal).",
+      "help": "Sinasabi sa mga bot na may mabibili o magagamit dito sa isang presyo (perk, upgrade bench, mystery box, trap, turret spot); kukunin nila ito gaya ng tao, kapag kaya nilang bayaran at tahimik ang paligid. O isang bagay na pipindutan ng E, o pickup na dadaanan nila (walang presyo: HP kapag sugatan sila, weapon kapag wala silang pangunahing baril, at ang iba ayon sa bigat nito). Impluwensya ng personalidad: 0, susunod sila nang eksakto; 50, gaya ng dati; 100, ang personalidad at skill ng bawat bot ang magpapasya (pwedeng tanggihan ng maingat na bot ang delikadong trabaho, mas huling magsisimula ang mabagal).",
       "example": "Pagsimula ng round, tatakbo ang “Bot: offer”.",
       "in": {
         "exec": {
@@ -9467,6 +9468,53 @@
             "greedy": "Sakim",
             "skilled": "Magaling",
             "novice": "Baguhan"
+          }
+        }
+      }
+    },
+    "bot~say": {
+      "title": "Bot: mag-chat",
+      "help": "Pinapa-chat ang bot ng isang linya, sa lahat o sa team lang nito. I-wire ang Text mula sa “I-format ang text” o sa variable para buuin ito; idinudugtong pagkatapos ng text ang naka-wire na Value. Walang ginagawa para sa tao. Hindi ang lalabas sa “Nasabi” kapag hindi ito nasabi (naka-off ang bot chat, o sobrang daming linya nang sabay).",
+      "more": "Kasabay ng ibang chat ng bot lumalabas ang linya, kaya ilang saglit pa bago ito masabi, at ang patay na bot ay nagsasalita gaya ng mga patay. Hanggang 120 character; hindi nakakalusot ang mga chat command at color code. Sinusunod ang bot chat setting ng host: kapag naka-off ito, walang sasabihin ang mga bot.",
+      "cost": "Hanggang isang linya bawat 1.5 segundo ang kaya ng isang bot, at 5 nang sabay para sa lahat ng bot, tapos isa bawat segundo. Hindi na sasabihin ang lampas doon. Pagkatapos ng “Nag-chat ang player”, i-check na hindi bot ang player, kung hindi ay magsasagutan ang mga bot.",
+      "example": "Pag-spawn ng player, tatakbo ang “Bot: mag-chat” at ipi-print ang resulta nito.",
+      "in": {
+        "exec": {
+          "help": "Pinapatakbo ang node na ito."
+        },
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: player. Kailangan ng wire."
+        },
+        "text": {
+          "label": "Text",
+          "help": "Ang linyang sasabihin. Iwanang blangko para gamitin ang setting ng node."
+        },
+        "value": {
+          "label": "Value",
+          "help": "Ang value. Opsyonal."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Tutuloy kapag tapos na."
+        },
+        "said": {
+          "label": "Nasabi",
+          "help": "Oo kapag papunta na ang linya."
+        }
+      },
+      "params": {
+        "text": {
+          "label": "Text",
+          "help": "Text: mga letra, numero, space at simpleng bantas. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        },
+        "chat": {
+          "label": "Chat",
+          "help": "Pumili ng isa: Lahat, Team nito.",
+          "choices": {
+            "all": "Lahat",
+            "team": "Team nito"
           }
         }
       }
@@ -19146,7 +19194,7 @@
         },
         "start": {
           "label": "Simulang index",
-          "help": "Numero mula 0 hanggang 7."
+          "help": "Numero mula 0 hanggang 31."
         }
       }
     },
@@ -19899,6 +19947,1436 @@
             "break": "Basag na salamin",
             "lambda": "Lambda"
           }
+        }
+      }
+    },
+    "wpn~on_fire": {
+      "title": "Pumutok ang custom weapon",
+      "help": "Tumatakbo kapag pumutok ang custom weapon (Weapon Studio): ang bumaril, ang pangalan ng weapon, at kung saan lumalabas at papunta ang tira. Iwanang blangko ang pangalan ng weapon para sa kahit ano.",
+      "example": "Ipi-print ng “Pumutok ang custom weapon” sa server console ang ibinibigay nito.",
+      "out": {
+        "then": {
+          "help": "Tutuloy kapag tapos na."
+        },
+        "player": {
+          "label": "Bumaril",
+          "help": "Bumaril: player."
+        },
+        "weapon": {
+          "label": "Weapon",
+          "help": "Weapon: text."
+        },
+        "pos": {
+          "label": "Dulo ng baril",
+          "help": "Dulo ng baril: posisyon o direksyon (X, Y, Z)."
+        },
+        "dir": {
+          "label": "Tutok",
+          "help": "Tutok: posisyon o direksyon (X, Y, Z)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Pangalan ng weapon",
+          "help": "Pangalan, gaya ng alam ng map o ng game (letra, numero, _ . -)."
+        }
+      }
+    },
+    "wpn~on_alt_fire": {
+      "title": "Ginamit ang alt fire",
+      "help": "Tumatakbo kapag ginamit ang alt fire (ang right button) ng custom weapon: kung saan nakatutok ang may hawak at kung sino ang nandoon.",
+      "example": "Ipi-print ng “Ginamit ang alt fire” sa server console ang ibinibigay nito.",
+      "out": {
+        "then": {
+          "help": "Tutuloy kapag tapos na."
+        },
+        "player": {
+          "label": "Player",
+          "help": "Ang player."
+        },
+        "weapon": {
+          "label": "Weapon",
+          "help": "Weapon: text."
+        },
+        "pos": {
+          "label": "Posisyon ng tutok",
+          "help": "Posisyon ng tutok: posisyon o direksyon (X, Y, Z)."
+        },
+        "target": {
+          "label": "Tinututukan",
+          "help": "Tinututukan: entity (isang bagay sa map)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Pangalan ng weapon",
+          "help": "Pangalan, gaya ng alam ng map o ng game (letra, numero, _ . -)."
+        }
+      }
+    },
+    "wpn~on_hit": {
+      "title": "Tumama ang custom weapon",
+      "help": "Tumatakbo kapag tumama ang bala, projectile o chain ng custom weapon sa player o sa kahit anong nada-damage.",
+      "example": "Ipi-print ng “Tumama ang custom weapon” sa server console ang ibinibigay nito.",
+      "out": {
+        "then": {
+          "help": "Tutuloy kapag tapos na."
+        },
+        "player": {
+          "label": "Bumaril",
+          "help": "Bumaril: player."
+        },
+        "weapon": {
+          "label": "Weapon",
+          "help": "Weapon: text."
+        },
+        "victim": {
+          "label": "Tinamaan",
+          "help": "Tinamaan: entity (isang bagay sa map)."
+        },
+        "pos": {
+          "label": "Posisyon ng tama",
+          "help": "Posisyon ng tama: posisyon o direksyon (X, Y, Z)."
+        },
+        "damage": {
+          "label": "Damage",
+          "help": "Damage: numero."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Pangalan ng weapon",
+          "help": "Pangalan, gaya ng alam ng map o ng game (letra, numero, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_land": {
+      "title": "Sumabog ang projectile",
+      "help": "Tumatakbo kapag sumabog ang projectile ng custom weapon (impact, fuse, remote): kung saan, ang normal ng surface, at kung ano ang tinamaan nito.",
+      "example": "Ipi-print ng “Sumabog ang projectile” sa server console ang ibinibigay nito.",
+      "out": {
+        "then": {
+          "help": "Tutuloy kapag tapos na."
+        },
+        "player": {
+          "label": "May-ari",
+          "help": "May-ari: player."
+        },
+        "weapon": {
+          "label": "Weapon",
+          "help": "Weapon: text."
+        },
+        "proj": {
+          "label": "Projectile",
+          "help": "Projectile: entity (isang bagay sa map)."
+        },
+        "pos": {
+          "label": "Posisyon",
+          "help": "Ang posisyon."
+        },
+        "normal": {
+          "label": "Normal",
+          "help": "Normal: posisyon o direksyon (X, Y, Z)."
+        },
+        "hit": {
+          "label": "Tinamaan",
+          "help": "Tinamaan: entity (isang bagay sa map)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Pangalan ng weapon",
+          "help": "Pangalan, gaya ng alam ng map o ng game (letra, numero, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_touch": {
+      "title": "Dumampi ang projectile",
+      "help": "Tumatakbo kapag dumampi sa player ang projectile ng custom weapon (bago ito sumabog, dumikit o tumagos).",
+      "example": "Ipi-print ng “Dumampi ang projectile” sa server console ang ibinibigay nito.",
+      "out": {
+        "then": {
+          "help": "Tutuloy kapag tapos na."
+        },
+        "player": {
+          "label": "May-ari",
+          "help": "May-ari: player."
+        },
+        "weapon": {
+          "label": "Weapon",
+          "help": "Weapon: text."
+        },
+        "proj": {
+          "label": "Projectile",
+          "help": "Projectile: entity (isang bagay sa map)."
+        },
+        "victim": {
+          "label": "Nadampian",
+          "help": "Nadampian: entity (isang bagay sa map)."
+        },
+        "pos": {
+          "label": "Posisyon",
+          "help": "Ang posisyon."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Pangalan ng weapon",
+          "help": "Pangalan, gaya ng alam ng map o ng game (letra, numero, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_bounce": {
+      "title": "Tumalbog ang projectile",
+      "help": "Tumatakbo tuwing tumatalbog ang projectile ng custom weapon (o nagri-ricochet ang bala).",
+      "example": "Ipi-print ng “Tumalbog ang projectile” sa server console ang ibinibigay nito.",
+      "out": {
+        "then": {
+          "help": "Tutuloy kapag tapos na."
+        },
+        "player": {
+          "label": "May-ari",
+          "help": "May-ari: player."
+        },
+        "weapon": {
+          "label": "Weapon",
+          "help": "Weapon: text."
+        },
+        "proj": {
+          "label": "Projectile",
+          "help": "Projectile: entity (isang bagay sa map)."
+        },
+        "pos": {
+          "label": "Posisyon",
+          "help": "Ang posisyon."
+        },
+        "normal": {
+          "label": "Normal",
+          "help": "Normal: posisyon o direksyon (X, Y, Z)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Pangalan ng weapon",
+          "help": "Pangalan, gaya ng alam ng map o ng game (letra, numero, _ . -)."
+        }
+      }
+    },
+    "wpn~on_reload": {
+      "title": "Nag-reload ang custom weapon",
+      "help": "Tumatakbo kapag nagsimulang mag-reload ang custom weapon, o pinindot ang reload key nito (kapag may power ito na naka-trigger sa reload).",
+      "example": "Ipi-print ng “Nag-reload ang custom weapon” sa server console ang ibinibigay nito.",
+      "out": {
+        "then": {
+          "help": "Tutuloy kapag tapos na."
+        },
+        "player": {
+          "label": "Player",
+          "help": "Ang player."
+        },
+        "weapon": {
+          "label": "Weapon",
+          "help": "Weapon: text."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Pangalan ng weapon",
+          "help": "Pangalan, gaya ng alam ng map o ng game (letra, numero, _ . -)."
+        }
+      }
+    },
+    "wpn~on_equip": {
+      "title": "Inilabas ang custom weapon",
+      "help": "Tumatakbo kapag inilabas ng player ang custom weapon.",
+      "example": "Ipi-print ng “Inilabas ang custom weapon” sa server console ang ibinibigay nito.",
+      "out": {
+        "then": {
+          "help": "Tutuloy kapag tapos na."
+        },
+        "player": {
+          "label": "Player",
+          "help": "Ang player."
+        },
+        "weapon": {
+          "label": "Weapon",
+          "help": "Weapon: text."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Pangalan ng weapon",
+          "help": "Pangalan, gaya ng alam ng map o ng game (letra, numero, _ . -)."
+        }
+      }
+    },
+    "wpn~on_kill": {
+      "title": "Nakapatay ang custom weapon",
+      "help": "Tumatakbo kapag nakapatay ang custom weapon: ang pumatay, ang biktima at kung saan siya bumagsak.",
+      "example": "Ipi-print ng “Nakapatay ang custom weapon” sa server console ang ibinibigay nito.",
+      "out": {
+        "then": {
+          "help": "Tutuloy kapag tapos na."
+        },
+        "player": {
+          "label": "Pumatay",
+          "help": "Pumatay: player."
+        },
+        "weapon": {
+          "label": "Weapon",
+          "help": "Weapon: text."
+        },
+        "victim": {
+          "label": "Biktima",
+          "help": "Biktima: player."
+        },
+        "pos": {
+          "label": "Posisyon",
+          "help": "Ang posisyon."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Pangalan ng weapon",
+          "help": "Pangalan, gaya ng alam ng map o ng game (letra, numero, _ . -)."
+        }
+      }
+    },
+    "wpn~on_item": {
+      "title": "Ginamit ang item",
+      "help": "Tumatakbo kapag napulot ang item ng Weapon Studio (touch item) o ginamit mula sa bulsa (dalang item).",
+      "example": "Ipi-print ng “Ginamit ang item” sa server console ang ibinibigay nito.",
+      "out": {
+        "then": {
+          "help": "Tutuloy kapag tapos na."
+        },
+        "player": {
+          "label": "Player",
+          "help": "Ang player."
+        },
+        "weapon": {
+          "label": "Item",
+          "help": "Item: text."
+        },
+        "used": {
+          "label": "Ginamit mula sa bulsa",
+          "help": "Ginamit mula sa bulsa: oo o hindi."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Pangalan ng weapon",
+          "help": "Pangalan, gaya ng alam ng map o ng game (letra, numero, _ . -)."
+        }
+      }
+    },
+    "wpn~on_bought": {
+      "title": "Nabili ang custom weapon",
+      "help": "Tumatakbo kapag bumili ang player o bot ng custom weapon o item (Weapon Studio): mula sa weapons menu, sa console o sa sariling pagbili ng bot. Hindi kasama ang bala nito, at hindi ang ibinigay o napulot. Iwanang blangko ang pangalan ng weapon para sa kahit ano.",
+      "example": "Ipi-print ng “Nabili ang custom weapon” sa server console ang ibinibigay nito.",
+      "out": {
+        "then": {
+          "help": "Tutuloy kapag tapos na."
+        },
+        "player": {
+          "label": "Player",
+          "help": "Ang player."
+        },
+        "weapon": {
+          "label": "Weapon",
+          "help": "Ang pangalan nito sa Weapon Studio, gaya ng plasma_rifle."
+        },
+        "price": {
+          "label": "Presyo",
+          "help": "Ang ibinayad nila (0 sa mode na libre ang weapon)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Pangalan ng weapon",
+          "help": "Pangalan, gaya ng alam ng map o ng game (letra, numero, _ . -)."
+        }
+      }
+    },
+    "wpn~held": {
+      "title": "Kunin ang hawak na custom weapon",
+      "help": "Ang custom weapon (Weapon Studio) na hawak ng player: ang pangalan nito, gaya ng plasma_rifle. Blangkong text kapag sariling weapon ng game ang hawak o patay ang player.",
+      "example": "Pag-spawn ng player, babasahin ang “Kunin ang hawak na custom weapon” at ipi-print sa server console.",
+      "in": {
+        "player": {
+          "label": "Player",
+          "help": "Ang player. Kailangan ng wire."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Weapon",
+          "help": "Ang pangalan nito sa Weapon Studio; blangko kapag wala."
+        }
+      }
+    },
+    "wpn~is_holding": {
+      "title": "Hawak ang custom weapon?",
+      "help": "Hawak ba ng player ang custom weapon na ito (Weapon Studio)? Iwanang blangko ang weapon para sa kahit anong custom weapon.",
+      "example": "Pag-spawn ng player, babasahin ang “Hawak ang custom weapon?” at ipi-print sa server console.",
+      "in": {
+        "player": {
+          "label": "Player",
+          "help": "Ang player. Kailangan ng wire."
+        },
+        "weapon": {
+          "label": "Weapon",
+          "help": "Weapon: text. Iwanang blangko para gamitin ang setting ng node."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Hawak",
+          "help": "Hawak: oo o hindi."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Weapon",
+          "help": "Text: mga letra, numero, space at simpleng bantas. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        }
+      }
+    },
+    "wpn~has": {
+      "title": "May custom weapon ba?",
+      "help": "Dala ba ng player ang custom weapon na ito (hawak man o hindi), o nasa bulsa ba niya ang item na ito? Hindi para sa patay na player.",
+      "example": "Pag-spawn ng player, babasahin ang “May custom weapon ba?” at ipi-print sa server console.",
+      "in": {
+        "player": {
+          "label": "Player",
+          "help": "Ang player. Kailangan ng wire."
+        },
+        "weapon": {
+          "label": "Weapon",
+          "help": "Weapon: text. Iwanang blangko para gamitin ang setting ng node."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Meron",
+          "help": "Meron: oo o hindi."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Weapon",
+          "help": "Text: mga letra, numero, space at simpleng bantas. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        }
+      }
+    },
+    "wpn~take": {
+      "title": "Bawiin ang custom weapon",
+      "help": "Binabawi ang custom weapon sa player (o lahat ng hawak niya sa isang item); maiiwan ang iba niyang weapon. Hindi ang lalabas sa “Nabawi” kapag wala siya nito, patay siya, o hindi tumatakbo ang mga custom weapon.",
+      "more": "I-wire ang “Kunin ang hawak na custom weapon” sa Weapon para bawiin ang kahit anong hawak niya. Para magbigay, gamitin ang “Bigyan ng weapon”.",
+      "example": "Pag-spawn ng player, tatakbo ang “Bawiin ang custom weapon” at ipi-print ang resulta nito.",
+      "in": {
+        "exec": {
+          "help": "Pinapatakbo ang node na ito."
+        },
+        "player": {
+          "label": "Player",
+          "help": "Ang player. Kailangan ng wire."
+        },
+        "weapon": {
+          "label": "Weapon",
+          "help": "Weapon: text. Iwanang blangko para gamitin ang setting ng node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Tutuloy kapag tapos na."
+        },
+        "done": {
+          "label": "Nabawi",
+          "help": "Oo kapag meron siya nito at nawala na."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Weapon",
+          "help": "Text: mga letra, numero, space at simpleng bantas. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        }
+      }
+    },
+    "wpn~menu": {
+      "title": "Buksan ang weapons menu",
+      "help": "Binubuksan ang custom weapons menu para sa player, gaya ng pag-type ng /weapons: ang mga iniaalok ng mode na ito sa team niya. Sinusunod pa rin ng pagbili ang patakaran ng mode (buy zone, buy time, pera). Hindi ang lalabas sa “Nabuksan” para sa bot, o kung walang iniaalok ang mode.",
+      "more": "Ang laman nito ay ang listahang “Mga custom weapon” ng mode (sa panel ng mode, o sa tab na “Mga mode” ng Weapon Studio).",
+      "example": "Binubuksan ng pag-type ng /guns o !guns ang custom weapons menu: ang sariling salita ng mode mo para dito, sa setting ng “Chat command”.",
+      "in": {
+        "exec": {
+          "help": "Pinapatakbo ang node na ito."
+        },
+        "player": {
+          "label": "Player",
+          "help": "Ang player. Kailangan ng wire."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Tutuloy kapag tapos na."
+        },
+        "opened": {
+          "label": "Nabuksan",
+          "help": "Oo kapag bumukas ang menu."
+        }
+      }
+    },
+    "cls~on_chosen": {
+      "title": "Napili ang class",
+      "help": "Tumatakbo habang inilalapat ang class ng player (Class Studio): sa bawat spawn na may class (pinili sa menu o ibinigay ng mode), sa pagpili o class changer na agad na umeepekto, at sa “I-set ang class” (agad para sa buhay na player, sa susunod na spawn para sa patay). Pinapatakbo ulit ito ng “I-set ang class” sa flow na ito. Iwanang blangko ang pangalan ng class para sa kahit ano.",
+      "example": "Ipi-print ng “Napili ang class” sa server console ang ibinibigay nito.",
+      "out": {
+        "then": {
+          "help": "Tutuloy kapag tapos na."
+        },
+        "player": {
+          "label": "Player",
+          "help": "Ang player."
+        },
+        "class": {
+          "label": "Class",
+          "help": "Class: text."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Pangalan ng class",
+          "help": "Pangalan, gaya ng alam ng map o ng game (letra, numero, _ . -)."
+        }
+      }
+    },
+    "cls~on_ability": {
+      "title": "Ginamit ang ability",
+      "help": "Tumatakbo pagkatapos gamitin ng player ang isa sa mga ability ng class niya (slot 1 hanggang 16), gamit ang key nito, ng bot, o ng “Gamitin ang ability”. Iwanang blangko ang pangalan ng class para sa kahit ano.",
+      "example": "Ipi-print ng “Ginamit ang ability” sa server console ang ibinibigay nito.",
+      "out": {
+        "then": {
+          "help": "Tutuloy kapag tapos na."
+        },
+        "player": {
+          "label": "Player",
+          "help": "Ang player."
+        },
+        "class": {
+          "label": "Class",
+          "help": "Class: text."
+        },
+        "slot": {
+          "label": "Slot",
+          "help": "Slot: numero."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Pangalan ng class",
+          "help": "Pangalan, gaya ng alam ng map o ng game (letra, numero, _ . -)."
+        }
+      }
+    },
+    "cls~set": {
+      "title": "I-set ang class",
+      "help": "Ginagawa agad ang player na ganoong class (pangalan sa Class Studio, gaya ng medic): ang HP, bilis, model, weapon at ability nito. Inaalis ng blangkong class ang class niya. Hindi ang lalabas sa “Tapos na” kapag hindi tumatakbo ang gm_classes o walang ganoong class.",
+      "example": "Pag-spawn ng player, tatakbo ang “I-set ang class” at ipi-print ang resulta nito.",
+      "in": {
+        "exec": {
+          "help": "Pinapatakbo ang node na ito."
+        },
+        "player": {
+          "label": "Player",
+          "help": "Ang player. Kailangan ng wire."
+        },
+        "class": {
+          "label": "Class",
+          "help": "Class: text. Iwanang blangko para gamitin ang setting ng node."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Tutuloy kapag tapos na."
+        },
+        "done": {
+          "label": "Tapos na",
+          "help": "Tapos na: oo o hindi."
+        }
+      },
+      "params": {
+        "class": {
+          "label": "Class",
+          "help": "Text: mga letra, numero, space at simpleng bantas. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        }
+      }
+    },
+    "cls~get": {
+      "title": "Kunin ang class",
+      "help": "Ang class ng player ngayon (ang pangalan nito, gaya ng medic), o blangkong text kapag wala.",
+      "example": "Pag-spawn ng player, babasahin ang “Kunin ang class” at ipi-print sa server console.",
+      "in": {
+        "player": {
+          "label": "Player",
+          "help": "Ang player. Kailangan ng wire."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Class",
+          "help": "Class: text."
+        }
+      }
+    },
+    "cls~is": {
+      "title": "Pareho ang class?",
+      "help": "Ito ba ang class ng player? Ilang pangalan na may space sa pagitan: kahit alin sa mga ito.",
+      "example": "Pag-spawn ng player, babasahin ang “Pareho ang class?” at ipi-print sa server console.",
+      "in": {
+        "player": {
+          "label": "Player",
+          "help": "Ang player. Kailangan ng wire."
+        },
+        "class": {
+          "label": "Class",
+          "help": "Class: text. Iwanang blangko para gamitin ang setting ng node."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Tugma",
+          "help": "Tugma: oo o hindi."
+        }
+      },
+      "params": {
+        "class": {
+          "label": "Class",
+          "help": "Text: mga letra, numero, space at simpleng bantas. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        }
+      }
+    },
+    "cls~use_ability": {
+      "title": "Gamitin ang ability",
+      "help": "Ginagamit ang isa sa mga ability ng class ng player na parang pinindot niya ang key nito (bilang ang cooldown at bilang ng gamit). Hindi ang lalabas sa “Nagamit” kapag naka-cooldown, ubos na ang gamit, o wala siyang ganoong ability.",
+      "example": "Pag-spawn ng player, tatakbo ang “Gamitin ang ability” at ipi-print ang resulta nito.",
+      "in": {
+        "exec": {
+          "help": "Pinapatakbo ang node na ito."
+        },
+        "player": {
+          "label": "Player",
+          "help": "Ang player. Kailangan ng wire."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Tutuloy kapag tapos na."
+        },
+        "ran": {
+          "label": "Nagamit",
+          "help": "Nagamit: oo o hindi."
+        }
+      },
+      "params": {
+        "slot": {
+          "label": "Ability",
+          "help": "Pumili ng isa: Ability 1, Ability 2, Ability 3, Ability 4, Ability 5, Ability 6, Ability 7, Ability 8, Ability 9, Ability 10, Ability 11, Ability 12, at 4 pa.",
+          "choices": {
+            "1": "Ability 1",
+            "2": "Ability 2",
+            "3": "Ability 3",
+            "4": "Ability 4",
+            "5": "Ability 5",
+            "6": "Ability 6",
+            "7": "Ability 7",
+            "8": "Ability 8",
+            "9": "Ability 9",
+            "10": "Ability 10",
+            "11": "Ability 11",
+            "12": "Ability 12",
+            "13": "Ability 13",
+            "14": "Ability 14",
+            "15": "Ability 15",
+            "16": "Ability 16"
+          }
+        }
+      }
+    },
+    "cls~reset_cooldown": {
+      "title": "I-reset ang cooldown ng ability",
+      "help": "Tinatapos agad ang cooldown ng ability ng class ng player (o lahat ng ito): ready na ulit.",
+      "example": "Pag-spawn ng player, tatakbo ang “I-reset ang cooldown ng ability”.",
+      "in": {
+        "exec": {
+          "help": "Pinapatakbo ang node na ito."
+        },
+        "player": {
+          "label": "Player",
+          "help": "Ang player. Kailangan ng wire."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Tutuloy kapag tapos na."
+        }
+      },
+      "params": {
+        "slot": {
+          "label": "Ability",
+          "help": "Pumili ng isa: Lahat, Ability 1, Ability 2, Ability 3, Ability 4, Ability 5, Ability 6, Ability 7, Ability 8, Ability 9, Ability 10, Ability 11, at 5 pa.",
+          "choices": {
+            "0": "Lahat",
+            "1": "Ability 1",
+            "2": "Ability 2",
+            "3": "Ability 3",
+            "4": "Ability 4",
+            "5": "Ability 5",
+            "6": "Ability 6",
+            "7": "Ability 7",
+            "8": "Ability 8",
+            "9": "Ability 9",
+            "10": "Ability 10",
+            "11": "Ability 11",
+            "12": "Ability 12",
+            "13": "Ability 13",
+            "14": "Ability 14",
+            "15": "Ability 15",
+            "16": "Ability 16"
+          }
+        }
+      }
+    },
+    "cls~menu": {
+      "title": "Buksan ang class menu",
+      "help": "Binubuksan ang class menu para sa player, gaya ng pag-type ng /class: ang mga class ng mode, pinipili ayon sa patakaran nito. Hindi ang lalabas sa “Nabuksan” para sa bot, o kung hindi pumipili ang mga player (walang class, o ang mode ang nagbibigay).",
+      "more": "Ang laman nito, at kung agad o sa susunod na spawn umeepekto ang pagpili, ay nasa listahang “Mga class” ng mode. Dapat menu ang “Paano makakakuha ang mga player” nito.",
+      "example": "Binubuksan ng pag-type ng /hero o !hero ang class menu: ang sariling salita ng mode mo para dito, sa setting ng “Chat command”.",
+      "in": {
+        "exec": {
+          "help": "Pinapatakbo ang node na ito."
+        },
+        "player": {
+          "label": "Player",
+          "help": "Ang player. Kailangan ng wire."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Tutuloy kapag tapos na."
+        },
+        "opened": {
+          "label": "Nabuksan",
+          "help": "Oo kapag bumukas ang menu."
+        }
+      }
+    },
+    "power~apply": {
+      "title": "Ilapat ang power",
+      "help": "Naglalagay ng isa sa mga power ng Class Studio sa buhay na player nang ilang segundo: slow, freeze, sunog, shield, bilis, invisible at iba pa. Ang Lakas na 0 ay ang karaniwan. Ang “Galing kay” ang may kill sa sunog at lason, at siya ang pinanggagalingan ng tulak ng knockback. Natatapos ito sa pagkamatay at sa susunod na spawn.",
+      "more": "Ang ibig sabihin ng Lakas: sa Slow, Bilis at Gravity, multiplier ito ng normal (0.5 ay kalahati); sa Sunog, Lason at Heal, HP bawat segundo; sa Shield, ang bahagi ng tama mula sa harap na pinipigilan nito (0 hanggang 1); sa Damage power-up, multiplier ng damage; sa Invisible, mula 1 (hindi kita) hanggang 255 (kita); sa Double jump, dagdag na talon; sa Knockback, Wall climb at Jetpack, kung gaano kalakas. Agad nangyayari ang Knockback, anuman ang Segundo. Sa mode na may class, dumarating ang class ng player 0.2 segundo pagka-spawn niya at inaalis nito ang mga power: magsimula doon sa “Napili ang class”, hindi sa “Nag-spawn ang player”.",
+      "example": "Pag-spawn ng player, tatakbo ang “Ilapat ang power” at ipi-print ang resulta nito.",
+      "in": {
+        "exec": {
+          "help": "Pinapatakbo ang node na ito."
+        },
+        "player": {
+          "label": "Player",
+          "help": "Ang player. Kailangan ng wire."
+        },
+        "secs": {
+          "label": "Segundo",
+          "help": "Segundo: numero. Iwanang blangko para gamitin ang setting ng node."
+        },
+        "strength": {
+          "label": "Lakas",
+          "help": "Lakas: numero. Iwanang blangko para gamitin ang setting ng node."
+        },
+        "by": {
+          "label": "Galing kay",
+          "help": "Galing kay: player. Opsyonal."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Tutuloy kapag tapos na."
+        },
+        "done": {
+          "label": "Nailapat",
+          "help": "Nailapat: oo o hindi."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Power",
+          "help": "Pumili ng isa: Slow, Freeze, Sunog, Lason, Markahan (pulang glow), Knockback, Heal, Bilis, Shield, Damage power-up, Invisible, Gravity, at 3 pa.",
+          "choices": {
+            "slow": "Slow",
+            "freeze": "Freeze",
+            "burn": "Sunog",
+            "poison": "Lason",
+            "mark": "Markahan (pulang glow)",
+            "knockback": "Knockback",
+            "heal": "Heal",
+            "speed": "Bilis",
+            "shield": "Shield",
+            "power": "Damage power-up",
+            "invisible": "Invisible",
+            "gravity": "Gravity",
+            "double_jump": "Double jump",
+            "wall_climb": "Wall climb",
+            "jetpack": "Jetpack"
+          }
+        },
+        "secs": {
+          "label": "Segundo",
+          "help": "Numero mula 0.1 hanggang 600. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        },
+        "strength": {
+          "label": "Lakas",
+          "help": "Numero mula 0 hanggang 3000. Kung may wire sa pin na may parehong pangalan, iyon ang gagamitin."
+        }
+      }
+    },
+    "power~clear": {
+      "title": "Alisin ang mga power",
+      "help": "Tinatapos ang isang power sa player, o lahat ng ito: galing man sa “Ilapat ang power”, sa ability ng class o sa custom weapon. Naiiwan ang power ng class na tumatagal hanggang mamatay.",
+      "example": "Pag-spawn ng player, tatakbo ang “Alisin ang mga power”.",
+      "in": {
+        "exec": {
+          "help": "Pinapatakbo ang node na ito."
+        },
+        "player": {
+          "label": "Player",
+          "help": "Ang player. Kailangan ng wire."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Tutuloy kapag tapos na."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Power",
+          "help": "Pumili ng isa: Lahat, Slow, Freeze, Sunog, Lason, Markahan (pulang glow), Heal, Bilis, Shield, Damage power-up, Invisible, Gravity, at 3 pa.",
+          "choices": {
+            "all": "Lahat",
+            "slow": "Slow",
+            "freeze": "Freeze",
+            "burn": "Sunog",
+            "poison": "Lason",
+            "mark": "Markahan (pulang glow)",
+            "heal": "Heal",
+            "speed": "Bilis",
+            "shield": "Shield",
+            "power": "Damage power-up",
+            "invisible": "Invisible",
+            "gravity": "Gravity",
+            "double_jump": "Double jump",
+            "wall_climb": "Wall climb",
+            "jetpack": "Jetpack"
+          }
+        }
+      }
+    },
+    "power~has": {
+      "title": "May power ba?",
+      "help": "Nasa player ba ang power na ito ngayon? Galing man sa “Ilapat ang power”, sa ability ng class o sa custom weapon.",
+      "example": "Pag-spawn ng player, babasahin ang “May power ba?” at ipi-print sa server console.",
+      "in": {
+        "player": {
+          "label": "Player",
+          "help": "Ang player. Kailangan ng wire."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Meron",
+          "help": "Meron: oo o hindi."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Power",
+          "help": "Pumili ng isa: Slow, Freeze, Sunog, Lason, Markahan (pulang glow), Heal, Bilis, Shield, Damage power-up, Invisible, Gravity, Double jump, at 2 pa.",
+          "choices": {
+            "slow": "Slow",
+            "freeze": "Freeze",
+            "burn": "Sunog",
+            "poison": "Lason",
+            "mark": "Markahan (pulang glow)",
+            "heal": "Heal",
+            "speed": "Bilis",
+            "shield": "Shield",
+            "power": "Damage power-up",
+            "invisible": "Invisible",
+            "gravity": "Gravity",
+            "double_jump": "Double jump",
+            "wall_climb": "Wall climb",
+            "jetpack": "Jetpack"
+          }
+        }
+      }
+    },
+    "hint~nearest": {
+      "title": "Pinakamalapit na hint spot",
+      "help": "Ang hint ng map na ganitong uri na pinakamalapit sa isang posisyon, at kung saan ito nakaharap. Ang mga pwesto ay ang mga hint ng map (Map editor o Nav fixer, Hints); walang mahahanap sa map na walang hint.",
+      "more": "Nasa taas ng sahig ang pwesto: magdagdag ng 36 sa Z para doon ilagay ang player. Ang hint para sa isang team lang ay para lang sa team na iyon; ang walang team ay para sa pareho.",
+      "example": "Pagsimula ng round, babasahin ang “Pinakamalapit na hint spot” at ipi-print sa server console.",
+      "in": {
+        "pos": {
+          "label": "Posisyon",
+          "help": "Ang posisyon. Kailangan ng wire."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Pwesto",
+          "help": "Pwesto: posisyon o direksyon (X, Y, Z)."
+        },
+        "yaw": {
+          "label": "Harap",
+          "help": "Kung saan ito nakaharap, sa degrees (0 kapag hindi sinasabi ng hint)."
+        },
+        "found": {
+          "label": "Nahanap",
+          "help": "Nahanap: oo o hindi."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Uri",
+          "help": "Pumili ng isa: Camp spot, Sniper spot, Hold point, Button, Base spot, Jump, Duck, Iwasang zone.",
+          "choices": {
+            "camp": "Camp spot",
+            "sniper": "Sniper spot",
+            "hold": "Hold point",
+            "use": "Button",
+            "base": "Base spot",
+            "jump": "Jump",
+            "duck": "Duck",
+            "avoid": "Iwasang zone"
+          }
+        },
+        "team": {
+          "label": "Team",
+          "help": "Pumili ng isa: Kahit anong team, Terrorist, Counter-Terrorist.",
+          "choices": {
+            "any": "Kahit anong team",
+            "t": "Terrorist",
+            "ct": "Counter-Terrorist"
+          }
+        }
+      }
+    },
+    "hint~random": {
+      "title": "Random na hint spot",
+      "help": "Isa sa mga hint ng map na ganitong uri, iba bawat basa. Ang mga pwesto ay ang mga hint ng map (Map editor o Nav fixer, Hints); walang mahahanap sa map na walang hint.",
+      "more": "Itabi ang pwesto sa variable kapag kailangan mo ang pareho nang dalawang beses. Nasa taas ng sahig ang pwesto: magdagdag ng 36 sa Z para doon ilagay ang player.",
+      "example": "Pagsimula ng round, babasahin ang “Random na hint spot” at ipi-print sa server console.",
+      "out": {
+        "out": {
+          "label": "Pwesto",
+          "help": "Pwesto: posisyon o direksyon (X, Y, Z)."
+        },
+        "found": {
+          "label": "Nahanap",
+          "help": "Nahanap: oo o hindi."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Uri",
+          "help": "Pumili ng isa: Camp spot, Sniper spot, Hold point, Button, Base spot, Jump, Duck, Iwasang zone.",
+          "choices": {
+            "camp": "Camp spot",
+            "sniper": "Sniper spot",
+            "hold": "Hold point",
+            "use": "Button",
+            "base": "Base spot",
+            "jump": "Jump",
+            "duck": "Duck",
+            "avoid": "Iwasang zone"
+          }
+        },
+        "team": {
+          "label": "Team",
+          "help": "Pumili ng isa: Kahit anong team, Terrorist, Counter-Terrorist.",
+          "choices": {
+            "any": "Kahit anong team",
+            "t": "Terrorist",
+            "ct": "Counter-Terrorist"
+          }
+        }
+      }
+    },
+    "hint~all": {
+      "title": "Lahat ng hint spot",
+      "help": "Bawat hint ng map na ganitong uri, bilang array ng mga posisyon (blangko kapag wala). Ang mga pwesto ay ang mga hint ng map (Map editor o Nav fixer, Hints); walang mahahanap sa map na walang hint.",
+      "out": {
+        "out": {
+          "label": "Mga pwesto",
+          "help": "Mga pwesto: listahan ng mga posisyon o direksyon (X, Y, Z)."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Uri",
+          "help": "Pumili ng isa: Camp spot, Sniper spot, Hold point, Button, Base spot, Jump, Duck, Iwasang zone.",
+          "choices": {
+            "camp": "Camp spot",
+            "sniper": "Sniper spot",
+            "hold": "Hold point",
+            "use": "Button",
+            "base": "Base spot",
+            "jump": "Jump",
+            "duck": "Duck",
+            "avoid": "Iwasang zone"
+          }
+        },
+        "team": {
+          "label": "Team",
+          "help": "Pumili ng isa: Kahit anong team, Terrorist, Counter-Terrorist.",
+          "choices": {
+            "any": "Kahit anong team",
+            "t": "Terrorist",
+            "ct": "Counter-Terrorist"
+          }
+        }
+      }
+    },
+    "jail~on_warden": {
+      "title": "Naging Simon",
+      "help": "Tumatakbo kapag naging Simon ang isang guard: pinili, nag-claim o pumalit.",
+      "example": "Ipi-print ng “Naging Simon” sa server console ang ibinibigay nito.",
+      "out": {
+        "then": {
+          "help": "Tutuloy kapag tapos na."
+        },
+        "player": {
+          "label": "Simon",
+          "help": "Simon: player."
+        }
+      }
+    },
+    "jail~on_order": {
+      "title": "Nagbigay ng utos",
+      "help": "Tumatakbo kapag may utos sa mga preso. Walang tao sa “Simon” kapag ang kulungan ang nagbigay nito.",
+      "example": "Ipi-print ng “Nagbigay ng utos” sa server console ang ibinibigay nito.",
+      "out": {
+        "then": {
+          "help": "Tutuloy kapag tapos na."
+        },
+        "player": {
+          "label": "Simon",
+          "help": "Simon: player."
+        },
+        "order": {
+          "label": "Utos",
+          "help": "freeday, stay, follow, goto, race, box, simon, redlight, react, hide o none."
+        }
+      }
+    },
+    "jail~on_rebel": {
+      "title": "Naging rebelde",
+      "help": "Tumatakbo kapag naging kill on sight ang preso: dahil nag-rebelde, o na-out sa isa sa mga laro ni Simon.",
+      "example": "Ipi-print ng “Naging rebelde” sa server console ang ibinibigay nito.",
+      "out": {
+        "then": {
+          "help": "Tutuloy kapag tapos na."
+        },
+        "player": {
+          "label": "Preso",
+          "help": "Preso: player."
+        },
+        "why": {
+          "label": "Dahilan",
+          "help": "Dahilan: text."
+        },
+        "game": {
+          "label": "Natalo sa laro",
+          "help": "Natalo sa laro: oo o hindi."
+        }
+      }
+    },
+    "jail~on_freekill": {
+      "title": "May nag-freekill",
+      "help": "Tumatakbo kapag pumatay ang guard ng presong hindi kill on sight.",
+      "example": "Ipi-print ng “May nag-freekill” sa server console ang ibinibigay nito.",
+      "out": {
+        "then": {
+          "help": "Tutuloy kapag tapos na."
+        },
+        "guard": {
+          "label": "Guard",
+          "help": "Guard: player."
+        },
+        "victim": {
+          "label": "Preso",
+          "help": "Preso: player."
+        }
+      }
+    },
+    "jail~on_lr_start": {
+      "title": "Nagsimula ang last request",
+      "help": "Tumatakbo kapag nagsimula ang duel ng huling preso.",
+      "example": "Ipi-print ng “Nagsimula ang last request” sa server console ang ibinibigay nito.",
+      "out": {
+        "then": {
+          "help": "Tutuloy kapag tapos na."
+        },
+        "prisoner": {
+          "label": "Preso",
+          "help": "Preso: player."
+        },
+        "guard": {
+          "label": "Guard",
+          "help": "Guard: player."
+        },
+        "kind": {
+          "label": "Duel",
+          "help": "knife, deagle, scout, shotgun, s4s, guntoss, noscope, he, roulette o race."
+        }
+      }
+    },
+    "jail~on_lr_end": {
+      "title": "Natapos ang last request",
+      "help": "Tumatakbo kapag tapos na ang duel ng last request. Walang tao sa “Nanalo” kapag walang nanalo.",
+      "example": "Ipi-print ng “Natapos ang last request” sa server console ang ibinibigay nito.",
+      "out": {
+        "then": {
+          "help": "Tutuloy kapag tapos na."
+        },
+        "winner": {
+          "label": "Nanalo",
+          "help": "Nanalo: player."
+        },
+        "loser": {
+          "label": "Natalo",
+          "help": "Natalo: player."
+        },
+        "kind": {
+          "label": "Duel",
+          "help": "Duel: text."
+        }
+      }
+    },
+    "jail~on_cells": {
+      "title": "Bumukas ang selda",
+      "help": "Tumatakbo kapag bumukas ang selda. Ang nasa “Player” ay ang nagbukas nito, o walang tao.",
+      "example": "Ipi-print ng “Bumukas ang selda” sa server console ang ibinibigay nito.",
+      "out": {
+        "then": {
+          "help": "Tutuloy kapag tapos na."
+        },
+        "player": {
+          "label": "Player",
+          "help": "Ang player."
+        },
+        "how": {
+          "label": "Paano",
+          "help": "bot_press, human_press, menu, auto o freeday."
+        }
+      }
+    },
+    "jail~warden": {
+      "title": "Kunin ang Simon",
+      "help": "Ang buhay na Simon, o walang tao.",
+      "example": "Pagsimula ng round, babasahin ang “Kunin ang Simon” at ipi-print sa server console.",
+      "out": {
+        "out": {
+          "label": "Simon",
+          "help": "Simon: player."
+        }
+      }
+    },
+    "jail~is_rebel": {
+      "title": "Rebelde ba?",
+      "help": "Kill on sight ba ang presong ito? Hindi para sa guard at sa patay.",
+      "example": "Pag-spawn ng player, babasahin ang “Rebelde ba?” at ipi-print sa server console.",
+      "in": {
+        "player": {
+          "label": "Player",
+          "help": "Ang player. Kailangan ng wire."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Rebelde",
+          "help": "Rebelde: oo o hindi."
+        }
+      }
+    },
+    "jail~order": {
+      "title": "Magbigay ng utos",
+      "help": "Nagbibigay ng utos sa mga preso na parang galing kay Simon, binubuksan muna ang selda kapag kailangang bukas ito. Ang Posisyon ang lugar para sa Pumunta sa, Unahan at Red light (kapag walang wire: kung saan nakatingin si Simon). Hindi ang lalabas sa “Naibigay” kapag walang round, habang may last request, o walang Simon (gumagana ang Buksan ang selda at Freeday kahit wala siya).",
+      "cost": "Hanggang isang utos bawat segundo lang.",
+      "example": "Pagsimula ng round, tatakbo ang “Magbigay ng utos” at ipi-print ang resulta nito.",
+      "in": {
+        "exec": {
+          "help": "Pinapatakbo ang node na ito."
+        },
+        "pos": {
+          "label": "Posisyon",
+          "help": "Ang posisyon. Opsyonal."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Tutuloy kapag tapos na."
+        },
+        "done": {
+          "label": "Naibigay",
+          "help": "Naibigay: oo o hindi."
+        }
+      },
+      "params": {
+        "order": {
+          "label": "Utos",
+          "help": "Pumili ng isa: Buksan ang selda, Freeday, Huwag gumalaw sa pwesto, Sundan si Simon, Pumunta sa, Unahan, Boxing, Sabi ni Simon, Red light, green light, Out ang huling kumilos, Taguan, Kanselahin ang utos.",
+          "choices": {
+            "open": "Buksan ang selda",
+            "freeday": "Freeday",
+            "stay": "Huwag gumalaw sa pwesto",
+            "follow": "Sundan si Simon",
+            "goto": "Pumunta sa",
+            "race": "Unahan",
+            "box": "Boxing",
+            "simon": "Sabi ni Simon",
+            "redlight": "Red light, green light",
+            "react": "Out ang huling kumilos",
+            "hide": "Taguan",
+            "none": "Kanselahin ang utos"
+          }
+        }
+      }
+    },
+    "race~on_start": {
+      "title": "Nagsimula ang karera",
+      "help": "Tumatakbo kapag nagsimula ang karera.",
+      "example": "Ipi-print ng “Nagsimula ang karera” sa server console ang ibinibigay nito.",
+      "out": {
+        "then": {
+          "help": "Tutuloy kapag tapos na."
+        },
+        "laps": {
+          "label": "Mga lap",
+          "help": "Mga lap: numero."
+        },
+        "checkpoints": {
+          "label": "Mga checkpoint",
+          "help": "Mga checkpoint: numero."
+        }
+      }
+    },
+    "race~on_checkpoint": {
+      "title": "Nakadaan sa checkpoint ang racer",
+      "help": "Tumatakbo kapag dumaan ang racer sa susunod niyang checkpoint.",
+      "example": "Ipi-print ng “Nakadaan sa checkpoint ang racer” sa server console ang ibinibigay nito.",
+      "out": {
+        "then": {
+          "help": "Tutuloy kapag tapos na."
+        },
+        "player": {
+          "label": "Player",
+          "help": "Ang player."
+        },
+        "number": {
+          "label": "Checkpoint",
+          "help": "Checkpoint: numero."
+        }
+      }
+    },
+    "race~on_lap": {
+      "title": "Natapos ang lap",
+      "help": "Tumatakbo kapag natapos ng racer ang isang lap (pati ang huli).",
+      "example": "Ipi-print ng “Natapos ang lap” sa server console ang ibinibigay nito.",
+      "out": {
+        "then": {
+          "help": "Tutuloy kapag tapos na."
+        },
+        "player": {
+          "label": "Player",
+          "help": "Ang player."
+        },
+        "lap": {
+          "label": "Lap",
+          "help": "Lap: numero."
+        }
+      }
+    },
+    "race~on_finish": {
+      "title": "Tumawid sa finish ang racer",
+      "help": "Tumatakbo kapag tumawid ang racer sa finish line.",
+      "example": "Ipi-print ng “Tumawid sa finish ang racer” sa server console ang ibinibigay nito.",
+      "out": {
+        "then": {
+          "help": "Tutuloy kapag tapos na."
+        },
+        "player": {
+          "label": "Player",
+          "help": "Ang player."
+        },
+        "place": {
+          "label": "Pwesto",
+          "help": "Pwesto: numero."
+        },
+        "secs": {
+          "label": "Segundo",
+          "help": "Segundo: numero."
+        }
+      }
+    },
+    "race~on_end": {
+      "title": "Tapos na ang karera",
+      "help": "Tumatakbo kapag tapos na ang karera. Walang tao sa “Nanalo” kapag walang nakatapos.",
+      "example": "Ipi-print ng “Tapos na ang karera” sa server console ang ibinibigay nito.",
+      "out": {
+        "then": {
+          "help": "Tutuloy kapag tapos na."
+        },
+        "player": {
+          "label": "Nanalo",
+          "help": "Nanalo: player."
+        }
+      }
+    },
+    "race~place": {
+      "title": "Kunin ang pwesto sa karera",
+      "help": "Ang pwesto ng racer, ang lap niya ngayon at ang mga checkpoint na nadaanan niya dito. 0 kapag hindi siya kasali sa karera.",
+      "example": "Pag-spawn ng player, babasahin ang “Kunin ang pwesto sa karera” at ipi-print sa server console.",
+      "in": {
+        "player": {
+          "label": "Player",
+          "help": "Ang player. Kailangan ng wire."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Pwesto",
+          "help": "Pwesto: numero."
+        },
+        "lap": {
+          "label": "Lap",
+          "help": "Lap: numero."
+        },
+        "checkpoint": {
+          "label": "Mga checkpoint",
+          "help": "Mga checkpoint: numero."
+        }
+      }
+    },
+    "ze~on_first": {
+      "title": "Napili ang unang zombie",
+      "help": "Tumatakbo para sa bawat unang zombie pagsimula ng infection.",
+      "example": "Ipi-print ng “Napili ang unang zombie” sa server console ang ibinibigay nito.",
+      "out": {
+        "then": {
+          "help": "Tutuloy kapag tapos na."
+        },
+        "player": {
+          "label": "Zombie",
+          "help": "Zombie: player."
+        }
+      }
+    },
+    "ze~on_infected": {
+      "title": "Na-infect ang tao",
+      "help": "Tumatakbo kapag na-infect ng zombie ang isang tao. Hindi para sa mga unang zombie o sa mga bumabalik.",
+      "example": "Ipi-print ng “Na-infect ang tao” sa server console ang ibinibigay nito.",
+      "out": {
+        "then": {
+          "help": "Tutuloy kapag tapos na."
+        },
+        "player": {
+          "label": "Player",
+          "help": "Ang player."
+        },
+        "attacker": {
+          "label": "Na-infect ni",
+          "help": "Na-infect ni: player."
+        }
+      }
+    },
+    "ze~on_button": {
+      "title": "ZE: may taong pumindot ng button",
+      "help": "Tumatakbo kapag pinindot ng tao ang isa sa mga button ng map: pagtawag sa sasakyan, pagbukas ng pinto.",
+      "example": "Ipi-print ng “ZE: may taong pumindot ng button” sa server console ang ibinibigay nito.",
+      "out": {
+        "then": {
+          "help": "Tutuloy kapag tapos na."
+        },
+        "player": {
+          "label": "Player",
+          "help": "Ang player."
+        },
+        "button": {
+          "label": "Button",
+          "help": "Button: entity (isang bagay sa map)."
+        }
+      }
+    },
+    "ze~on_escape": {
+      "title": "Bukas na ang escape",
+      "help": "Tumatakbo kapag na-trigger ang dulo ng map at wala nang makakabalik. Ang nasa “Player” ay ang nag-trigger nito, o walang tao.",
+      "example": "Ipi-print ng “Bukas na ang escape” sa server console ang ibinibigay nito.",
+      "out": {
+        "then": {
+          "help": "Tutuloy kapag tapos na."
+        },
+        "player": {
+          "label": "Player",
+          "help": "Ang player."
+        }
+      }
+    },
+    "ze~on_escaped": {
+      "title": "Nakaligtas ang tao",
+      "help": "Tumatakbo para sa bawat taong nakatakas kapag naipanalo ang round sa escape.",
+      "example": "Ipi-print ng “Nakaligtas ang tao” sa server console ang ibinibigay nito.",
+      "out": {
+        "then": {
+          "help": "Tutuloy kapag tapos na."
+        },
+        "player": {
+          "label": "Player",
+          "help": "Ang player."
+        }
+      }
+    },
+    "ze~on_end": {
+      "title": "Natapos ang escape round",
+      "help": "Tumatakbo kapag natapos ang round ng Zombie Escape: kung sino ang nanalo, at bakit.",
+      "example": "Ipi-print ng “Natapos ang escape round” sa server console ang ibinibigay nito.",
+      "out": {
+        "then": {
+          "help": "Tutuloy kapag tapos na."
+        },
+        "humans": {
+          "label": "Panalo ang tao",
+          "help": "Panalo ang tao: oo o hindi."
+        },
+        "why": {
+          "label": "Dahilan",
+          "help": "Dahilan: text."
+        }
+      }
+    },
+    "ze~is_zombie": {
+      "title": "Zombie ba?",
+      "help": "Buhay na zombie ba ang player na ito?",
+      "example": "Pag-spawn ng player, babasahin ang “Zombie ba?” at ipi-print sa server console.",
+      "in": {
+        "player": {
+          "label": "Player",
+          "help": "Ang player. Kailangan ng wire."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Zombie",
+          "help": "Zombie: oo o hindi."
         }
       }
     }

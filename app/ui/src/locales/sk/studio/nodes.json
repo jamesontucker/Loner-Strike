@@ -1131,8 +1131,8 @@
     },
     "player~give_weapon": {
       "title": "Dať zbraň",
-      "help": "Dá živému hráčovi zbraň a náhradné náboje. Mŕtvemu hráčovi alebo tomu, kto už tú zbraň má, nedá nič (debugger to označí). Názov zbrane sa dá zapojiť káblom (napríklad z dátovej tabuľky): ak47, deagle, knife...",
-      "more": "Dá zbraň s rezervnou muníciou. Hráč, ktorý už v tom slote nejakú má, ju dostane tiež; pre čistú výbavu najprv použi „Odobrať zbrane“.",
+      "help": "Dá živému hráčovi zbraň a náhradné náboje: pôvodnú alebo vlastnú zo Štúdia zbraní (lsw:názov). Mŕtvemu hráčovi ani tomu, kto už tú pôvodnú zbraň má, nedá nič (debugger označí oboje). Názov zbrane sa dá zapojiť káblom (napríklad z dátovej tabuľky): ak47, deagle, knife, lsw:plasma_rifle...",
+      "more": "Pôvodná zbraň príde s nábojmi z pinu „Náhradné náboje“ v rezerve. Zbraň, ktorú hráč už má, znova nedostane: hra mu len pridá zásobník k náhradným nábojom, ak je miesto, rovnako ako keď zoberie zo zeme ďalší kus. Inú zbraň do toho istého slotu dostane tiež, takže bude mať obe: pre čistú výbavu najprv použi „Odobrať zbrane“. Bot nedostane zbraň, ktorú mu nastavenia botov nepovoľujú. Vlastná zbraň (lsw:názov, potrebuje na serveri plugin Štúdia zbraní) zaberie svoj slot: čo v ňom bolo, sa zahodí, a príde s vlastným zásobníkom a náhradnými nábojmi zo Štúdia zbraní („Náhradné náboje“ sa nepoužijú); takú, ktorú hráč už má, vymení za novú.",
       "example": "Keď sa hráč spawne, spustí sa „Dať zbraň“.",
       "in": {
         "exec": {
@@ -9072,7 +9072,7 @@
     },
     "bots~goal": {
       "title": "Boti: Cieľ",
-      "help": "Dá botom úlohu pri entite: brániť ju alebo obsadiť, použiť ju (držať USE), vylootiť ju alebo tam ísť a držať pozíciu, s prioritou (0-100), na niekoľko sekúnd, v okruhu. Vplyv povahy: 0 poslúchnu presne; 50 ako obvykle; 100 rozhoduje povaha a skill každého bota (opatrný môže riskantnú úlohu odmietnuť, pomalý začne neskôr).",
+      "help": "Dá botom úlohu pri entite: brániť ju alebo obsadiť, použiť ju (držať USE), vylootiť ju alebo tam ísť a držať pozíciu, s prioritou (0-100), na niekoľko sekúnd, v okruhu. Alebo loviť hráča: zapoj ho do pinu „Pri entite“ a boti ho budú prenasledovať, nech ide kamkoľvek (lovený, ak je to bot, neloví sám seba). Vplyv povahy: 0 poslúchnu presne; 50 ako obvykle; 100 rozhoduje povaha a skill každého bota (opatrný môže riskantnú úlohu odmietnuť, pomalý začne neskôr).",
       "example": "Keď sa začne kolo, spustí sa „Boti: Cieľ“.",
       "in": {
         "exec": {
@@ -9122,14 +9122,14 @@
         },
         "kind": {
           "label": "Cieľ",
-          "help": "Vyber jedno: Brániť, Obsadiť, Použiť, Vylootiť, Ísť a držať tam, Loviť (hráča alebo tvora, nech ide kamkoľvek).",
+          "help": "Vyber jedno: Brániť, Obsadiť, Použiť, Vylootiť, Ísť a držať tam, Loviť (hráča, nech ide kamkoľvek).",
           "choices": {
             "defend": "Brániť",
             "capture": "Obsadiť",
             "use": "Použiť",
             "loot": "Vylootiť",
             "go_hold": "Ísť a držať tam",
-            "hunt": "Loviť (hráča alebo tvora, nech ide kamkoľvek)"
+            "hunt": "Loviť (hráča, nech ide kamkoľvek)"
           }
         },
         "prio": {
@@ -9186,21 +9186,22 @@
         },
         "kind": {
           "label": "Ciele",
-          "help": "Vyber jedno: Všetky, Brániť, Obsadiť, Použiť, Vylootiť, Ísť a držať.",
+          "help": "Vyber jedno: Všetky, Brániť, Obsadiť, Použiť, Vylootiť, Ísť a držať, Loviť.",
           "choices": {
             "0": "Všetky",
             "defend": "Brániť",
             "capture": "Obsadiť",
             "use": "Použiť",
             "loot": "Vylootiť",
-            "go_hold": "Ísť a držať"
+            "go_hold": "Ísť a držať",
+            "hunt": "Loviť"
           }
         }
       }
     },
     "bots~offer": {
       "title": "Boti: Ponuka",
-      "help": "Povie botom, že sa tu dá niečo kúpiť alebo použiť za cenu (perk, pracovný stôl na vylepšenia, mystery box, pasca, miesto na vežu); vezmú si to ako človek, keď na to majú a je pokoj. Vplyv povahy: 0 poslúchnu presne; 50 ako obvykle; 100 rozhoduje povaha a skill každého bota (opatrný môže riskantnú úlohu odmietnuť, pomalý začne neskôr).",
+      "help": "Povie botom, že sa tu dá niečo kúpiť alebo použiť za cenu (perk, pracovný stôl na vylepšenia, mystery box, pasca, miesto na vežu); vezmú si to ako človek, keď na to majú a je pokoj. Alebo niečo, na čom sa stláča E, či pickup, cez ktorý prejdú (bez ceny: zdravie, keď sú zranení, zbraň, keď nemajú hlavnú, všetko ostatné podľa jeho váhy). Vplyv povahy: 0 poslúchnu presne; 50 ako obvykle; 100 rozhoduje povaha a skill každého bota (opatrný môže riskantnú úlohu odmietnuť, pomalý začne neskôr).",
       "example": "Keď sa začne kolo, spustí sa „Boti: Ponuka“.",
       "in": {
         "exec": {
@@ -9467,6 +9468,53 @@
             "greedy": "Chamtivý",
             "skilled": "Skúsený",
             "novice": "Nováčik"
+          }
+        }
+      }
+    },
+    "bot~say": {
+      "title": "Bot: Napísať",
+      "help": "Bot napíše riadok do chatu, všetkým alebo len svojmu tímu. Na zostavenie riadku zapoj do pinu Text výstup z „Formátovať text“ alebo premennú; zapojená Hodnota ide za text. Pre človeka nerobí nič. Napísané je Nie, keď sa riadok nenapísal (chat botov je vypnutý alebo je priveľa riadkov naraz).",
+      "more": "Riadok ide von spolu s ostatným chatom bota, takže sa napíše o chvíľu neskôr, a mŕtvy bot píše ako mŕtvi. Najviac 120 znakov; príkazy chatu a farebné kódy nikdy neprejdú. Platí nastavenie chatu botov u hostiteľa: keď je vypnutý, boti nenapíšu nič.",
+      "cost": "Bot napíše riadok najviac raz za 1,5 sekundy a všetci boti spolu najprv 5 naraz a potom jeden za sekundu. Čo je navyše, sa nenapíše. Po „Hráč napísal“ skontroluj, že hráč nie je bot, inak si boti budú odpovedať navzájom.",
+      "example": "Keď sa hráč spawne, spustí sa „Bot: Napísať“ a vypíše sa jeho výsledok.",
+      "in": {
+        "exec": {
+          "help": "Spustí tento node."
+        },
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: hráč. Potrebuje kábel."
+        },
+        "text": {
+          "label": "Text",
+          "help": "Riadok, ktorý napíše. Nechaj prázdne a použije sa nastavenie."
+        },
+        "value": {
+          "label": "Hodnota",
+          "help": "Hodnota. Voliteľné."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Pokračuje, keď je hotovo."
+        },
+        "said": {
+          "label": "Napísané",
+          "help": "Áno, keď je riadok na ceste."
+        }
+      },
+      "params": {
+        "text": {
+          "label": "Text",
+          "help": "Text: písmená, číslice, medzery a bežná interpunkcia. Ak do rovnomenného pinu vedie kábel, použije sa ten."
+        },
+        "chat": {
+          "label": "Chat",
+          "help": "Vyber jedno: Všetci, Vlastný tím.",
+          "choices": {
+            "all": "Všetci",
+            "team": "Vlastný tím"
           }
         }
       }
@@ -19146,7 +19194,7 @@
         },
         "start": {
           "label": "Počiatočný index",
-          "help": "Číslo od 0 do 7."
+          "help": "Číslo od 0 do 31."
         }
       }
     },
@@ -19899,6 +19947,1436 @@
             "break": "Rozbité sklo",
             "lambda": "Lambda"
           }
+        }
+      }
+    },
+    "wpn~on_fire": {
+      "title": "Pri výstrele zbrane",
+      "help": "Spustí sa, keď vlastná zbraň (Štúdio zbraní) vystrelí: strelec, názov zbrane a odkiaľ výstrel vychádza a kam smeruje. Nechaj názov zbrane prázdny pre akúkoľvek.",
+      "example": "Node „Pri výstrele zbrane“ vypíše do konzoly servera, čo dáva.",
+      "out": {
+        "then": {
+          "help": "Pokračuje, keď je hotovo."
+        },
+        "player": {
+          "label": "Strelec",
+          "help": "Strelec: hráč."
+        },
+        "weapon": {
+          "label": "Zbraň",
+          "help": "Zbraň: text."
+        },
+        "pos": {
+          "label": "Ústie hlavne",
+          "help": "Ústie hlavne: pozícia alebo smer (X, Y, Z)."
+        },
+        "dir": {
+          "label": "Mierenie",
+          "help": "Mierenie: pozícia alebo smer (X, Y, Z)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Názov zbrane",
+          "help": "Názov, ako ho pozná mapa alebo hra (písmená, číslice, _ . -)."
+        }
+      }
+    },
+    "wpn~on_alt_fire": {
+      "title": "Pri alternatívnej streľbe",
+      "help": "Spustí sa, keď sa použije alternatívna streľba vlastnej zbrane (pravé tlačidlo): kam ten, kto ju drží, mieri a kto tam je.",
+      "example": "Node „Pri alternatívnej streľbe“ vypíše do konzoly servera, čo dáva.",
+      "out": {
+        "then": {
+          "help": "Pokračuje, keď je hotovo."
+        },
+        "player": {
+          "label": "Hráč",
+          "help": "Hráč."
+        },
+        "weapon": {
+          "label": "Zbraň",
+          "help": "Zbraň: text."
+        },
+        "pos": {
+          "label": "Pozícia mierenia",
+          "help": "Pozícia mierenia: pozícia alebo smer (X, Y, Z)."
+        },
+        "target": {
+          "label": "Na čo mieri",
+          "help": "Na čo mieri: entita (vec v mape)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Názov zbrane",
+          "help": "Názov, ako ho pozná mapa alebo hra (písmená, číslice, _ . -)."
+        }
+      }
+    },
+    "wpn~on_hit": {
+      "title": "Pri zásahu zbraňou",
+      "help": "Spustí sa, keď guľka, projektil alebo reťaz vlastnej zbrane zasiahne hráča alebo čokoľvek, čo môže dostať poškodenie.",
+      "example": "Node „Pri zásahu zbraňou“ vypíše do konzoly servera, čo dáva.",
+      "out": {
+        "then": {
+          "help": "Pokračuje, keď je hotovo."
+        },
+        "player": {
+          "label": "Strelec",
+          "help": "Strelec: hráč."
+        },
+        "weapon": {
+          "label": "Zbraň",
+          "help": "Zbraň: text."
+        },
+        "victim": {
+          "label": "Zasiahnuté",
+          "help": "Zasiahnuté: entita (vec v mape)."
+        },
+        "pos": {
+          "label": "Pozícia zásahu",
+          "help": "Pozícia zásahu: pozícia alebo smer (X, Y, Z)."
+        },
+        "damage": {
+          "label": "Poškodenie",
+          "help": "Poškodenie: číslo."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Názov zbrane",
+          "help": "Názov, ako ho pozná mapa alebo hra (písmená, číslice, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_land": {
+      "title": "Pri dopade projektilu",
+      "help": "Spustí sa, keď sa projektil vlastnej zbrane odpáli (dopad, roznetka, diaľkové odpálenie): kde, normála povrchu a čo zasiahol.",
+      "example": "Node „Pri dopade projektilu“ vypíše do konzoly servera, čo dáva.",
+      "out": {
+        "then": {
+          "help": "Pokračuje, keď je hotovo."
+        },
+        "player": {
+          "label": "Vlastník",
+          "help": "Vlastník: hráč."
+        },
+        "weapon": {
+          "label": "Zbraň",
+          "help": "Zbraň: text."
+        },
+        "proj": {
+          "label": "Projektil",
+          "help": "Projektil: entita (vec v mape)."
+        },
+        "pos": {
+          "label": "Pozícia",
+          "help": "Pozícia."
+        },
+        "normal": {
+          "label": "Normála",
+          "help": "Normála: pozícia alebo smer (X, Y, Z)."
+        },
+        "hit": {
+          "label": "Zasiahnuté",
+          "help": "Zasiahnuté: entita (vec v mape)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Názov zbrane",
+          "help": "Názov, ako ho pozná mapa alebo hra (písmená, číslice, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_touch": {
+      "title": "Pri dotyku projektilu",
+      "help": "Spustí sa, keď sa projektil vlastnej zbrane dotkne hráča (predtým, ako sa odpáli, prilepí alebo preletí ďalej).",
+      "example": "Node „Pri dotyku projektilu“ vypíše do konzoly servera, čo dáva.",
+      "out": {
+        "then": {
+          "help": "Pokračuje, keď je hotovo."
+        },
+        "player": {
+          "label": "Vlastník",
+          "help": "Vlastník: hráč."
+        },
+        "weapon": {
+          "label": "Zbraň",
+          "help": "Zbraň: text."
+        },
+        "proj": {
+          "label": "Projektil",
+          "help": "Projektil: entita (vec v mape)."
+        },
+        "victim": {
+          "label": "Dotknuté",
+          "help": "Dotknuté: entita (vec v mape)."
+        },
+        "pos": {
+          "label": "Pozícia",
+          "help": "Pozícia."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Názov zbrane",
+          "help": "Názov, ako ho pozná mapa alebo hra (písmená, číslice, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_bounce": {
+      "title": "Pri odraze projektilu",
+      "help": "Spustí sa pri každom odraze projektilu vlastnej zbrane (alebo pri odraze guľky).",
+      "example": "Node „Pri odraze projektilu“ vypíše do konzoly servera, čo dáva.",
+      "out": {
+        "then": {
+          "help": "Pokračuje, keď je hotovo."
+        },
+        "player": {
+          "label": "Vlastník",
+          "help": "Vlastník: hráč."
+        },
+        "weapon": {
+          "label": "Zbraň",
+          "help": "Zbraň: text."
+        },
+        "proj": {
+          "label": "Projektil",
+          "help": "Projektil: entita (vec v mape)."
+        },
+        "pos": {
+          "label": "Pozícia",
+          "help": "Pozícia."
+        },
+        "normal": {
+          "label": "Normála",
+          "help": "Normála: pozícia alebo smer (X, Y, Z)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Názov zbrane",
+          "help": "Názov, ako ho pozná mapa alebo hra (písmená, číslice, _ . -)."
+        }
+      }
+    },
+    "wpn~on_reload": {
+      "title": "Pri prebíjaní zbrane",
+      "help": "Spustí sa, keď vlastná zbraň začne prebíjať alebo sa stlačí jej kláves na prebíjanie (pri správaniach na prebíjanie).",
+      "example": "Node „Pri prebíjaní zbrane“ vypíše do konzoly servera, čo dáva.",
+      "out": {
+        "then": {
+          "help": "Pokračuje, keď je hotovo."
+        },
+        "player": {
+          "label": "Hráč",
+          "help": "Hráč."
+        },
+        "weapon": {
+          "label": "Zbraň",
+          "help": "Zbraň: text."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Názov zbrane",
+          "help": "Názov, ako ho pozná mapa alebo hra (písmená, číslice, _ . -)."
+        }
+      }
+    },
+    "wpn~on_equip": {
+      "title": "Pri vytiahnutí zbrane",
+      "help": "Spustí sa, keď hráč vytiahne vlastnú zbraň.",
+      "example": "Node „Pri vytiahnutí zbrane“ vypíše do konzoly servera, čo dáva.",
+      "out": {
+        "then": {
+          "help": "Pokračuje, keď je hotovo."
+        },
+        "player": {
+          "label": "Hráč",
+          "help": "Hráč."
+        },
+        "weapon": {
+          "label": "Zbraň",
+          "help": "Zbraň: text."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Názov zbrane",
+          "help": "Názov, ako ho pozná mapa alebo hra (písmená, číslice, _ . -)."
+        }
+      }
+    },
+    "wpn~on_kill": {
+      "title": "Pri zabití zbraňou",
+      "help": "Spustí sa, keď vlastná zbraň zabije: kto zabil, obeť a kde padla.",
+      "example": "Node „Pri zabití zbraňou“ vypíše do konzoly servera, čo dáva.",
+      "out": {
+        "then": {
+          "help": "Pokračuje, keď je hotovo."
+        },
+        "player": {
+          "label": "Kto zabil",
+          "help": "Kto zabil: hráč."
+        },
+        "weapon": {
+          "label": "Zbraň",
+          "help": "Zbraň: text."
+        },
+        "victim": {
+          "label": "Obeť",
+          "help": "Obeť: hráč."
+        },
+        "pos": {
+          "label": "Pozícia",
+          "help": "Pozícia."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Názov zbrane",
+          "help": "Názov, ako ho pozná mapa alebo hra (písmená, číslice, _ . -)."
+        }
+      }
+    },
+    "wpn~on_item": {
+      "title": "Pri použití predmetu",
+      "help": "Spustí sa, keď sa predmet zo Štúdia zbraní zoberie (predmety na dotyk) alebo použije z vrecka (nosené predmety).",
+      "example": "Node „Pri použití predmetu“ vypíše do konzoly servera, čo dáva.",
+      "out": {
+        "then": {
+          "help": "Pokračuje, keď je hotovo."
+        },
+        "player": {
+          "label": "Hráč",
+          "help": "Hráč."
+        },
+        "weapon": {
+          "label": "Predmet",
+          "help": "Predmet: text."
+        },
+        "used": {
+          "label": "Použité z vrecka",
+          "help": "Použité z vrecka: áno alebo nie."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Názov zbrane",
+          "help": "Názov, ako ho pozná mapa alebo hra (písmená, číslice, _ . -)."
+        }
+      }
+    },
+    "wpn~on_bought": {
+      "title": "Pri kúpe vlastnej zbrane",
+      "help": "Spustí sa, keď hráč alebo bot kúpi vlastnú zbraň alebo predmet (Štúdio zbraní): z menu zbraní, z konzoly alebo vlastným nákupom bota. Nie náboje do nej ani zbraň, ktorú niekto dostane alebo nájde. Nechaj názov zbrane prázdny pre akúkoľvek.",
+      "example": "Node „Pri kúpe vlastnej zbrane“ vypíše do konzoly servera, čo dáva.",
+      "out": {
+        "then": {
+          "help": "Pokračuje, keď je hotovo."
+        },
+        "player": {
+          "label": "Hráč",
+          "help": "Hráč."
+        },
+        "weapon": {
+          "label": "Zbraň",
+          "help": "Jej názov v Štúdiu zbraní, napríklad plasma_rifle."
+        },
+        "price": {
+          "label": "Cena",
+          "help": "Koľko sa zaplatilo (0 v režime, kde sú zbrane zadarmo)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Názov zbrane",
+          "help": "Názov, ako ho pozná mapa alebo hra (písmená, číslice, _ . -)."
+        }
+      }
+    },
+    "wpn~held": {
+      "title": "Získať vlastnú zbraň v ruke",
+      "help": "Vlastná zbraň (Štúdio zbraní) v rukách hráča: jej názov, napríklad plasma_rifle. Prázdny text pre pôvodnú zbraň hry alebo mŕtveho hráča.",
+      "example": "Keď sa hráč spawne, prečíta sa „Získať vlastnú zbraň v ruke“ a vypíše sa do konzoly servera.",
+      "in": {
+        "player": {
+          "label": "Hráč",
+          "help": "Hráč. Potrebuje kábel."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Zbraň",
+          "help": "Jej názov v Štúdiu zbraní; prázdny, keď žiadna nie je."
+        }
+      }
+    },
+    "wpn~is_holding": {
+      "title": "Drží vlastnú zbraň",
+      "help": "Má hráč v rukách túto vlastnú zbraň (Štúdio zbraní)? Nechaj zbraň prázdnu pre akúkoľvek vlastnú zbraň.",
+      "example": "Keď sa hráč spawne, prečíta sa „Drží vlastnú zbraň“ a vypíše sa do konzoly servera.",
+      "in": {
+        "player": {
+          "label": "Hráč",
+          "help": "Hráč. Potrebuje kábel."
+        },
+        "weapon": {
+          "label": "Zbraň",
+          "help": "Zbraň: text. Nechaj prázdne a použije sa nastavenie."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Drží",
+          "help": "Drží: áno alebo nie."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Zbraň",
+          "help": "Text: písmená, číslice, medzery a bežná interpunkcia. Ak do rovnomenného pinu vedie kábel, použije sa ten."
+        }
+      }
+    },
+    "wpn~has": {
+      "title": "Má vlastnú zbraň",
+      "help": "Nosí hráč túto vlastnú zbraň (v rukách alebo nie) alebo má tento predmet vo vrecku? Pre mŕtveho hráča nie.",
+      "example": "Keď sa hráč spawne, prečíta sa „Má vlastnú zbraň“ a vypíše sa do konzoly servera.",
+      "in": {
+        "player": {
+          "label": "Hráč",
+          "help": "Hráč. Potrebuje kábel."
+        },
+        "weapon": {
+          "label": "Zbraň",
+          "help": "Zbraň: text. Nechaj prázdne a použije sa nastavenie."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Má",
+          "help": "Má: áno alebo nie."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Zbraň",
+          "help": "Text: písmená, číslice, medzery a bežná interpunkcia. Ak do rovnomenného pinu vedie kábel, použije sa ten."
+        }
+      }
+    },
+    "wpn~take": {
+      "title": "Odobrať vlastnú zbraň",
+      "help": "Zoberie hráčovi vlastnú zbraň (alebo všetky kusy predmetu); ostatné zbrane mu zostanú. Odobraté je Nie, keď ju hráč nemá, nežije alebo vlastné zbrane nebežia.",
+      "more": "Zapoj „Získať vlastnú zbraň v ruke“ do pinu Zbraň a zoberie sa to, čo má hráč v rukách. Na pridanie zbrane použi „Dať zbraň“.",
+      "example": "Keď sa hráč spawne, spustí sa „Odobrať vlastnú zbraň“ a vypíše sa jeho výsledok.",
+      "in": {
+        "exec": {
+          "help": "Spustí tento node."
+        },
+        "player": {
+          "label": "Hráč",
+          "help": "Hráč. Potrebuje kábel."
+        },
+        "weapon": {
+          "label": "Zbraň",
+          "help": "Zbraň: text. Nechaj prázdne a použije sa nastavenie."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Pokračuje, keď je hotovo."
+        },
+        "done": {
+          "label": "Odobraté",
+          "help": "Áno, keď ju hráč mal a teraz je preč."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Zbraň",
+          "help": "Text: písmená, číslice, medzery a bežná interpunkcia. Ak do rovnomenného pinu vedie kábel, použije sa ten."
+        }
+      }
+    },
+    "wpn~menu": {
+      "title": "Otvoriť menu zbraní",
+      "help": "Otvorí hráčovi menu vlastných zbraní, ako keď napíše /weapons: tie, ktoré tento režim ponúka jeho tímu. Nákup sa stále riadi pravidlami režimu (nákupná zóna, čas na nákup, peniaze). Otvorené je Nie pre botov alebo tam, kde režim žiadne neponúka.",
+      "more": "Ktoré zbrane v ňom sú, určuje zoznam Zbrane v režime (panel režimu alebo karta Režimy v Štúdiu zbraní).",
+      "example": "Napísanie /guns alebo !guns otvorí menu vlastných zbraní: vlastné slovo tvojho režimu, v nastavení nodu „Príkaz v chate“.",
+      "in": {
+        "exec": {
+          "help": "Spustí tento node."
+        },
+        "player": {
+          "label": "Hráč",
+          "help": "Hráč. Potrebuje kábel."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Pokračuje, keď je hotovo."
+        },
+        "opened": {
+          "label": "Otvorené",
+          "help": "Áno, keď sa menu otvorilo."
+        }
+      }
+    },
+    "cls~on_chosen": {
+      "title": "Pri výbere triedy",
+      "help": "Spustí sa, keď sa na hráča použije trieda (Štúdio tried): pri každom spawne s triedou (vybranou z menu alebo pridelenou režimom), pri výbere alebo meniči tried, ktorý platí hneď, a pri „Nastaviť triedu“ (hneď pre živého hráča, pri ďalšom spawne pre mŕtveho). „Nastaviť triedu“ v tomto toku ho spustí znova. Nechaj názov triedy prázdny pre akúkoľvek.",
+      "example": "Node „Pri výbere triedy“ vypíše do konzoly servera, čo dáva.",
+      "out": {
+        "then": {
+          "help": "Pokračuje, keď je hotovo."
+        },
+        "player": {
+          "label": "Hráč",
+          "help": "Hráč."
+        },
+        "class": {
+          "label": "Trieda",
+          "help": "Trieda: text."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Názov triedy",
+          "help": "Názov, ako ho pozná mapa alebo hra (písmená, číslice, _ . -)."
+        }
+      }
+    },
+    "cls~on_ability": {
+      "title": "Pri použití schopnosti",
+      "help": "Spustí sa, keď hráč použije jednu zo schopností svojej triedy (slot 1 až 16): jej klávesom, ako bot alebo cez „Použiť schopnosť“. Nechaj názov triedy prázdny pre akúkoľvek.",
+      "example": "Node „Pri použití schopnosti“ vypíše do konzoly servera, čo dáva.",
+      "out": {
+        "then": {
+          "help": "Pokračuje, keď je hotovo."
+        },
+        "player": {
+          "label": "Hráč",
+          "help": "Hráč."
+        },
+        "class": {
+          "label": "Trieda",
+          "help": "Trieda: text."
+        },
+        "slot": {
+          "label": "Slot",
+          "help": "Slot: číslo."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Názov triedy",
+          "help": "Názov, ako ho pozná mapa alebo hra (písmená, číslice, _ . -)."
+        }
+      }
+    },
+    "cls~set": {
+      "title": "Nastaviť triedu",
+      "help": "Hneď z hráča urobí túto triedu (názov zo Štúdia tried, napríklad medic): jej zdravie, rýchlosť, model, zbrane a schopnosti. Prázdna trieda mu triedu zoberie. Hotovo je Nie, keď gm_classes nebeží alebo taká trieda neexistuje.",
+      "example": "Keď sa hráč spawne, spustí sa „Nastaviť triedu“ a vypíše sa jeho výsledok.",
+      "in": {
+        "exec": {
+          "help": "Spustí tento node."
+        },
+        "player": {
+          "label": "Hráč",
+          "help": "Hráč. Potrebuje kábel."
+        },
+        "class": {
+          "label": "Trieda",
+          "help": "Trieda: text. Nechaj prázdne a použije sa nastavenie."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Pokračuje, keď je hotovo."
+        },
+        "done": {
+          "label": "Hotovo",
+          "help": "Hotovo: áno alebo nie."
+        }
+      },
+      "params": {
+        "class": {
+          "label": "Trieda",
+          "help": "Text: písmená, číslice, medzery a bežná interpunkcia. Ak do rovnomenného pinu vedie kábel, použije sa ten."
+        }
+      }
+    },
+    "cls~get": {
+      "title": "Získať triedu",
+      "help": "Trieda, ktorú hráč práve má (jej názov, napríklad medic), alebo prázdny text, keď nemá žiadnu.",
+      "example": "Keď sa hráč spawne, prečíta sa „Získať triedu“ a vypíše sa do konzoly servera.",
+      "in": {
+        "player": {
+          "label": "Hráč",
+          "help": "Hráč. Potrebuje kábel."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Trieda",
+          "help": "Trieda: text."
+        }
+      }
+    },
+    "cls~is": {
+      "title": "Má triedu",
+      "help": "Je trieda hráča táto? Viac názvov oddelených medzerami: ktorýkoľvek z nich.",
+      "example": "Keď sa hráč spawne, prečíta sa „Má triedu“ a vypíše sa do konzoly servera.",
+      "in": {
+        "player": {
+          "label": "Hráč",
+          "help": "Hráč. Potrebuje kábel."
+        },
+        "class": {
+          "label": "Trieda",
+          "help": "Trieda: text. Nechaj prázdne a použije sa nastavenie."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Zhoda",
+          "help": "Zhoda: áno alebo nie."
+        }
+      },
+      "params": {
+        "class": {
+          "label": "Trieda",
+          "help": "Text: písmená, číslice, medzery a bežná interpunkcia. Ak do rovnomenného pinu vedie kábel, použije sa ten."
+        }
+      }
+    },
+    "cls~use_ability": {
+      "title": "Použiť schopnosť",
+      "help": "Použije jednu zo schopností triedy hráča, akoby stlačil jej kláves (ráta sa cooldown aj počet použití). Prebehlo je Nie, keď beží cooldown, použitia sa minuli alebo hráč takú schopnosť nemá.",
+      "example": "Keď sa hráč spawne, spustí sa „Použiť schopnosť“ a vypíše sa jeho výsledok.",
+      "in": {
+        "exec": {
+          "help": "Spustí tento node."
+        },
+        "player": {
+          "label": "Hráč",
+          "help": "Hráč. Potrebuje kábel."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Pokračuje, keď je hotovo."
+        },
+        "ran": {
+          "label": "Prebehlo",
+          "help": "Prebehlo: áno alebo nie."
+        }
+      },
+      "params": {
+        "slot": {
+          "label": "Schopnosť",
+          "help": "Vyber jedno: Schopnosť 1, Schopnosť 2, Schopnosť 3, Schopnosť 4, Schopnosť 5, Schopnosť 6, Schopnosť 7, Schopnosť 8, Schopnosť 9, Schopnosť 10, Schopnosť 11, Schopnosť 12 a ďalšie (4).",
+          "choices": {
+            "1": "Schopnosť 1",
+            "2": "Schopnosť 2",
+            "3": "Schopnosť 3",
+            "4": "Schopnosť 4",
+            "5": "Schopnosť 5",
+            "6": "Schopnosť 6",
+            "7": "Schopnosť 7",
+            "8": "Schopnosť 8",
+            "9": "Schopnosť 9",
+            "10": "Schopnosť 10",
+            "11": "Schopnosť 11",
+            "12": "Schopnosť 12",
+            "13": "Schopnosť 13",
+            "14": "Schopnosť 14",
+            "15": "Schopnosť 15",
+            "16": "Schopnosť 16"
+          }
+        }
+      }
+    },
+    "cls~reset_cooldown": {
+      "title": "Resetovať cooldown schopnosti",
+      "help": "Hneď ukončí cooldown schopnosti triedy hráča (alebo všetkých): je znova pripravená.",
+      "example": "Keď sa hráč spawne, spustí sa „Resetovať cooldown schopnosti“.",
+      "in": {
+        "exec": {
+          "help": "Spustí tento node."
+        },
+        "player": {
+          "label": "Hráč",
+          "help": "Hráč. Potrebuje kábel."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Pokračuje, keď je hotovo."
+        }
+      },
+      "params": {
+        "slot": {
+          "label": "Schopnosť",
+          "help": "Vyber jedno: Všetky, Schopnosť 1, Schopnosť 2, Schopnosť 3, Schopnosť 4, Schopnosť 5, Schopnosť 6, Schopnosť 7, Schopnosť 8, Schopnosť 9, Schopnosť 10, Schopnosť 11 a ďalšie (5).",
+          "choices": {
+            "0": "Všetky",
+            "1": "Schopnosť 1",
+            "2": "Schopnosť 2",
+            "3": "Schopnosť 3",
+            "4": "Schopnosť 4",
+            "5": "Schopnosť 5",
+            "6": "Schopnosť 6",
+            "7": "Schopnosť 7",
+            "8": "Schopnosť 8",
+            "9": "Schopnosť 9",
+            "10": "Schopnosť 10",
+            "11": "Schopnosť 11",
+            "12": "Schopnosť 12",
+            "13": "Schopnosť 13",
+            "14": "Schopnosť 14",
+            "15": "Schopnosť 15",
+            "16": "Schopnosť 16"
+          }
+        }
+      }
+    },
+    "cls~menu": {
+      "title": "Otvoriť menu tried",
+      "help": "Otvorí hráčovi menu tried, ako keď napíše /class: triedy režimu, ktoré sa vyberajú podľa jeho pravidiel. Otvorené je Nie pre botov alebo tam, kde hráči nevyberajú (žiadne triedy alebo ich rozdáva režim).",
+      "more": "Ktoré triedy v ňom sú a či výber platí hneď, alebo až pri ďalšom spawne, určuje zoznam Triedy v režime. Jeho voľba „Ako ju hráči dostanú“ musí byť „Menu na výber“.",
+      "example": "Napísanie /hero alebo !hero otvorí menu tried: vlastné slovo tvojho režimu, v nastavení nodu „Príkaz v chate“.",
+      "in": {
+        "exec": {
+          "help": "Spustí tento node."
+        },
+        "player": {
+          "label": "Hráč",
+          "help": "Hráč. Potrebuje kábel."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Pokračuje, keď je hotovo."
+        },
+        "opened": {
+          "label": "Otvorené",
+          "help": "Áno, keď sa menu otvorilo."
+        }
+      }
+    },
+    "power~apply": {
+      "title": "Dať silu",
+      "help": "Dá živému hráčovi na niekoľko sekúnd jednu zo síl Štúdia tried: spomalenie, zmrazenie, horenie, štít, rýchlosť, neviditeľnosť a ďalšie. Intenzita 0 znamená bežnú hodnotu. Pôvodca dostane frag za horenie a jed a odhodenie odtláča hráča smerom od neho. Sila končí pri smrti a pri ďalšom spawne.",
+      "more": "Čo znamená Intenzita: Spomalenie, Rýchlosť a Gravitácia sú násobok normálu (0,5 je polovica); Horenie, Jed a Liečenie sú zdravie za sekundu; Štít je časť zásahu spredu, ktorú zastaví (0 až 1); Bonus k poškodeniu je násobok poškodenia; Neviditeľnosť je 1 (vôbec nevidno) až 255 (normálne vidno); Dvojitý skok je počet skokov navyše; pri Odhodení, Lezení po stenách a Jetpacku je to, ako silno pôsobia. Odhodenie nastane hneď, nech je v pine Sekundy čokoľvek. V režime s triedami dostane hráč triedu 0,2 sekundy po spawne a tá sily zruší: tam začni od „Pri výbere triedy“, nie od „Hráč sa spawnol“.",
+      "example": "Keď sa hráč spawne, spustí sa „Dať silu“ a vypíše sa jeho výsledok.",
+      "in": {
+        "exec": {
+          "help": "Spustí tento node."
+        },
+        "player": {
+          "label": "Hráč",
+          "help": "Hráč. Potrebuje kábel."
+        },
+        "secs": {
+          "label": "Sekundy",
+          "help": "Sekundy: číslo. Nechaj prázdne a použije sa nastavenie."
+        },
+        "strength": {
+          "label": "Intenzita",
+          "help": "Intenzita: číslo. Nechaj prázdne a použije sa nastavenie."
+        },
+        "by": {
+          "label": "Pôvodca",
+          "help": "Pôvodca: hráč. Voliteľné."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Pokračuje, keď je hotovo."
+        },
+        "done": {
+          "label": "Aplikované",
+          "help": "Aplikované: áno alebo nie."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Sila",
+          "help": "Vyber jedno: Spomalenie, Zmrazenie, Horenie, Jed, Označenie (červená žiara), Odhodenie, Liečenie, Rýchlosť, Štít, Bonus k poškodeniu, Neviditeľnosť, Gravitácia a ďalšie (3).",
+          "choices": {
+            "slow": "Spomalenie",
+            "freeze": "Zmrazenie",
+            "burn": "Horenie",
+            "poison": "Jed",
+            "mark": "Označenie (červená žiara)",
+            "knockback": "Odhodenie",
+            "heal": "Liečenie",
+            "speed": "Rýchlosť",
+            "shield": "Štít",
+            "power": "Bonus k poškodeniu",
+            "invisible": "Neviditeľnosť",
+            "gravity": "Gravitácia",
+            "double_jump": "Dvojitý skok",
+            "wall_climb": "Lezenie po stenách",
+            "jetpack": "Jetpack"
+          }
+        },
+        "secs": {
+          "label": "Sekundy",
+          "help": "Číslo od 0,1 do 600. Ak do rovnomenného pinu vedie kábel, použije sa ten."
+        },
+        "strength": {
+          "label": "Intenzita",
+          "help": "Číslo od 0 do 3000. Ak do rovnomenného pinu vedie kábel, použije sa ten."
+        }
+      }
+    },
+    "power~clear": {
+      "title": "Zrušiť sily",
+      "help": "Ukončí na hráčovi jednu silu alebo všetky: z „Dať silu“, schopnosti triedy alebo vlastnej zbrane. Sila triedy, ktorá trvá do smrti, zostane.",
+      "example": "Keď sa hráč spawne, spustí sa „Zrušiť sily“.",
+      "in": {
+        "exec": {
+          "help": "Spustí tento node."
+        },
+        "player": {
+          "label": "Hráč",
+          "help": "Hráč. Potrebuje kábel."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Pokračuje, keď je hotovo."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Sila",
+          "help": "Vyber jedno: Všetky, Spomalenie, Zmrazenie, Horenie, Jed, Označenie (červená žiara), Liečenie, Rýchlosť, Štít, Bonus k poškodeniu, Neviditeľnosť, Gravitácia a ďalšie (3).",
+          "choices": {
+            "all": "Všetky",
+            "slow": "Spomalenie",
+            "freeze": "Zmrazenie",
+            "burn": "Horenie",
+            "poison": "Jed",
+            "mark": "Označenie (červená žiara)",
+            "heal": "Liečenie",
+            "speed": "Rýchlosť",
+            "shield": "Štít",
+            "power": "Bonus k poškodeniu",
+            "invisible": "Neviditeľnosť",
+            "gravity": "Gravitácia",
+            "double_jump": "Dvojitý skok",
+            "wall_climb": "Lezenie po stenách",
+            "jetpack": "Jetpack"
+          }
+        }
+      }
+    },
+    "power~has": {
+      "title": "Má silu",
+      "help": "Má hráč práve túto silu? Z „Dať silu“, schopnosti triedy alebo vlastnej zbrane.",
+      "example": "Keď sa hráč spawne, prečíta sa „Má silu“ a vypíše sa do konzoly servera.",
+      "in": {
+        "player": {
+          "label": "Hráč",
+          "help": "Hráč. Potrebuje kábel."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Má",
+          "help": "Má: áno alebo nie."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Sila",
+          "help": "Vyber jedno: Spomalenie, Zmrazenie, Horenie, Jed, Označenie (červená žiara), Liečenie, Rýchlosť, Štít, Bonus k poškodeniu, Neviditeľnosť, Gravitácia, Dvojitý skok a ďalšie (2).",
+          "choices": {
+            "slow": "Spomalenie",
+            "freeze": "Zmrazenie",
+            "burn": "Horenie",
+            "poison": "Jed",
+            "mark": "Označenie (červená žiara)",
+            "heal": "Liečenie",
+            "speed": "Rýchlosť",
+            "shield": "Štít",
+            "power": "Bonus k poškodeniu",
+            "invisible": "Neviditeľnosť",
+            "gravity": "Gravitácia",
+            "double_jump": "Dvojitý skok",
+            "wall_climb": "Lezenie po stenách",
+            "jetpack": "Jetpack"
+          }
+        }
+      }
+    },
+    "hint~nearest": {
+      "title": "Najbližšie miesto nápovedy",
+      "help": "Nápoveda mapy tohto druhu najbližšie k pozícii a smer, ktorým je otočená. Miesta sú nápovedy mapy (Editor máp alebo Opravár navu, Nápovedy); na mape bez nich sa nič nenájde.",
+      "more": "Miesto je vo výške podlahy: keď tam chceš dať hráča, pridaj 36 k Z. Nápoveda pre jeden tím platí len pre ten tím; nápoveda bez tímu platí pre oba.",
+      "example": "Keď sa začne kolo, prečíta sa „Najbližšie miesto nápovedy“ a vypíše sa do konzoly servera.",
+      "in": {
+        "pos": {
+          "label": "Pozícia",
+          "help": "Pozícia. Potrebuje kábel."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Miesto",
+          "help": "Miesto: pozícia alebo smer (X, Y, Z)."
+        },
+        "yaw": {
+          "label": "Otočenie",
+          "help": "Smer, ktorým je otočená, v stupňoch (0, keď ho nápoveda neuvádza)."
+        },
+        "found": {
+          "label": "Nájdené",
+          "help": "Nájdené: áno alebo nie."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Druh",
+          "help": "Vyber jedno: Kemp, Snajperské miesto, Bod obrany, Tlačidlo, Miesto základne, Skok, Čupnutie, Zóna, ktorej sa vyhnúť.",
+          "choices": {
+            "camp": "Kemp",
+            "sniper": "Snajperské miesto",
+            "hold": "Bod obrany",
+            "use": "Tlačidlo",
+            "base": "Miesto základne",
+            "jump": "Skok",
+            "duck": "Čupnutie",
+            "avoid": "Zóna, ktorej sa vyhnúť"
+          }
+        },
+        "team": {
+          "label": "Tím",
+          "help": "Vyber jedno: Akýkoľvek tím, Teroristi, Protiteroristi.",
+          "choices": {
+            "any": "Akýkoľvek tím",
+            "t": "Teroristi",
+            "ct": "Protiteroristi"
+          }
+        }
+      }
+    },
+    "hint~random": {
+      "title": "Náhodné miesto nápovedy",
+      "help": "Jedna z nápovied mapy tohto druhu, pri každom čítaní iná. Miesta sú nápovedy mapy (Editor máp alebo Opravár navu, Nápovedy); na mape bez nich sa nič nenájde.",
+      "more": "Keď potrebuješ to isté miesto dvakrát, ulož si ho do premennej. Miesto je vo výške podlahy: keď tam chceš dať hráča, pridaj 36 k Z.",
+      "example": "Keď sa začne kolo, prečíta sa „Náhodné miesto nápovedy“ a vypíše sa do konzoly servera.",
+      "out": {
+        "out": {
+          "label": "Miesto",
+          "help": "Miesto: pozícia alebo smer (X, Y, Z)."
+        },
+        "found": {
+          "label": "Nájdené",
+          "help": "Nájdené: áno alebo nie."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Druh",
+          "help": "Vyber jedno: Kemp, Snajperské miesto, Bod obrany, Tlačidlo, Miesto základne, Skok, Čupnutie, Zóna, ktorej sa vyhnúť.",
+          "choices": {
+            "camp": "Kemp",
+            "sniper": "Snajperské miesto",
+            "hold": "Bod obrany",
+            "use": "Tlačidlo",
+            "base": "Miesto základne",
+            "jump": "Skok",
+            "duck": "Čupnutie",
+            "avoid": "Zóna, ktorej sa vyhnúť"
+          }
+        },
+        "team": {
+          "label": "Tím",
+          "help": "Vyber jedno: Akýkoľvek tím, Teroristi, Protiteroristi.",
+          "choices": {
+            "any": "Akýkoľvek tím",
+            "t": "Teroristi",
+            "ct": "Protiteroristi"
+          }
+        }
+      }
+    },
+    "hint~all": {
+      "title": "Všetky miesta nápovied",
+      "help": "Všetky nápovedy mapy tohto druhu ako pole pozícií (prázdne, keď žiadne nie sú). Miesta sú nápovedy mapy (Editor máp alebo Opravár navu, Nápovedy); na mape bez nich sa nič nenájde.",
+      "out": {
+        "out": {
+          "label": "Miesta",
+          "help": "Miesta: zoznam pozícií alebo smerov (X, Y, Z)."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Druh",
+          "help": "Vyber jedno: Kemp, Snajperské miesto, Bod obrany, Tlačidlo, Miesto základne, Skok, Čupnutie, Zóna, ktorej sa vyhnúť.",
+          "choices": {
+            "camp": "Kemp",
+            "sniper": "Snajperské miesto",
+            "hold": "Bod obrany",
+            "use": "Tlačidlo",
+            "base": "Miesto základne",
+            "jump": "Skok",
+            "duck": "Čupnutie",
+            "avoid": "Zóna, ktorej sa vyhnúť"
+          }
+        },
+        "team": {
+          "label": "Tím",
+          "help": "Vyber jedno: Akýkoľvek tím, Teroristi, Protiteroristi.",
+          "choices": {
+            "any": "Akýkoľvek tím",
+            "t": "Teroristi",
+            "ct": "Protiteroristi"
+          }
+        }
+      }
+    },
+    "jail~on_warden": {
+      "title": "Pri novom veliteľovi",
+      "help": "Spustí sa, keď sa dozorca stane veliteľom: náhodným výberom, prihlásením alebo prevzatím.",
+      "example": "Node „Pri novom veliteľovi“ vypíše do konzoly servera, čo dáva.",
+      "out": {
+        "then": {
+          "help": "Pokračuje, keď je hotovo."
+        },
+        "player": {
+          "label": "Veliteľ",
+          "help": "Veliteľ: hráč."
+        }
+      }
+    },
+    "jail~on_order": {
+      "title": "Pri rozkaze",
+      "help": "Spustí sa, keď väzni dostanú rozkaz. Veliteľ je nikto, keď rozkaz dala väznica.",
+      "example": "Node „Pri rozkaze“ vypíše do konzoly servera, čo dáva.",
+      "out": {
+        "then": {
+          "help": "Pokračuje, keď je hotovo."
+        },
+        "player": {
+          "label": "Veliteľ",
+          "help": "Veliteľ: hráč."
+        },
+        "order": {
+          "label": "Rozkaz",
+          "help": "freeday, stay, follow, goto, race, box, simon, redlight, react, hide alebo none."
+        }
+      }
+    },
+    "jail~on_rebel": {
+      "title": "Pri vzbure väzňa",
+      "help": "Spustí sa, keď je väzeň na odstrel: za vzburu alebo za vypadnutie z niektorej z hier veliteľa.",
+      "example": "Node „Pri vzbure väzňa“ vypíše do konzoly servera, čo dáva.",
+      "out": {
+        "then": {
+          "help": "Pokračuje, keď je hotovo."
+        },
+        "player": {
+          "label": "Väzeň",
+          "help": "Väzeň: hráč."
+        },
+        "why": {
+          "label": "Prečo",
+          "help": "Prečo: text."
+        },
+        "game": {
+          "label": "Prehra v hre",
+          "help": "Prehra v hre: áno alebo nie."
+        }
+      }
+    },
+    "jail~on_freekill": {
+      "title": "Pri freekille",
+      "help": "Spustí sa, keď dozorca zabije väzňa, ktorý nebol na odstrel.",
+      "example": "Node „Pri freekille“ vypíše do konzoly servera, čo dáva.",
+      "out": {
+        "then": {
+          "help": "Pokračuje, keď je hotovo."
+        },
+        "guard": {
+          "label": "Dozorca",
+          "help": "Dozorca: hráč."
+        },
+        "victim": {
+          "label": "Väzeň",
+          "help": "Väzeň: hráč."
+        }
+      }
+    },
+    "jail~on_lr_start": {
+      "title": "Pri začiatku posledného priania",
+      "help": "Spustí sa, keď sa začne duel posledného väzňa.",
+      "example": "Node „Pri začiatku posledného priania“ vypíše do konzoly servera, čo dáva.",
+      "out": {
+        "then": {
+          "help": "Pokračuje, keď je hotovo."
+        },
+        "prisoner": {
+          "label": "Väzeň",
+          "help": "Väzeň: hráč."
+        },
+        "guard": {
+          "label": "Dozorca",
+          "help": "Dozorca: hráč."
+        },
+        "kind": {
+          "label": "Duel",
+          "help": "knife, deagle, scout, shotgun, s4s, guntoss, noscope, he, roulette alebo race."
+        }
+      }
+    },
+    "jail~on_lr_end": {
+      "title": "Pri konci posledného priania",
+      "help": "Spustí sa, keď sa skončí duel posledného priania. Víťaz je nikto, keď nikto nevyhral.",
+      "example": "Node „Pri konci posledného priania“ vypíše do konzoly servera, čo dáva.",
+      "out": {
+        "then": {
+          "help": "Pokračuje, keď je hotovo."
+        },
+        "winner": {
+          "label": "Víťaz",
+          "help": "Víťaz: hráč."
+        },
+        "loser": {
+          "label": "Porazený",
+          "help": "Porazený: hráč."
+        },
+        "kind": {
+          "label": "Duel",
+          "help": "Duel: text."
+        }
+      }
+    },
+    "jail~on_cells": {
+      "title": "Pri otvorení ciel",
+      "help": "Spustí sa, keď sa otvoria cely. Hráč je ten, kto ich otvoril, alebo nikto.",
+      "example": "Node „Pri otvorení ciel“ vypíše do konzoly servera, čo dáva.",
+      "out": {
+        "then": {
+          "help": "Pokračuje, keď je hotovo."
+        },
+        "player": {
+          "label": "Hráč",
+          "help": "Hráč."
+        },
+        "how": {
+          "label": "Ako",
+          "help": "bot_press, human_press, menu, auto alebo freeday."
+        }
+      }
+    },
+    "jail~warden": {
+      "title": "Získať veliteľa",
+      "help": "Živý veliteľ alebo nikto.",
+      "example": "Keď sa začne kolo, prečíta sa „Získať veliteľa“ a vypíše sa do konzoly servera.",
+      "out": {
+        "out": {
+          "label": "Veliteľ",
+          "help": "Veliteľ: hráč."
+        }
+      }
+    },
+    "jail~is_rebel": {
+      "title": "Je rebel",
+      "help": "Je tento väzeň na odstrel? Pre dozorcov a mŕtvych nie.",
+      "example": "Keď sa hráč spawne, prečíta sa „Je rebel“ a vypíše sa do konzoly servera.",
+      "in": {
+        "player": {
+          "label": "Hráč",
+          "help": "Hráč. Potrebuje kábel."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Rebel",
+          "help": "Rebel: áno alebo nie."
+        }
+      }
+    },
+    "jail~order": {
+      "title": "Dať rozkaz",
+      "help": "Dá väzňom rozkaz ako od veliteľa; keď treba, najprv otvorí cely. Pozícia určuje kam pri rozkazoch Ísť na miesto, Preteky a Červená, zelená (bez kábla: kam sa veliteľ pozerá). Dané je Nie, keď nebeží kolo, počas posledného priania alebo bez veliteľa (Otvoriť cely a Freeday fungujú aj bez neho).",
+      "cost": "Najviac jeden rozkaz za sekundu.",
+      "example": "Keď sa začne kolo, spustí sa „Dať rozkaz“ a vypíše sa jeho výsledok.",
+      "in": {
+        "exec": {
+          "help": "Spustí tento node."
+        },
+        "pos": {
+          "label": "Pozícia",
+          "help": "Pozícia. Voliteľné."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Pokračuje, keď je hotovo."
+        },
+        "done": {
+          "label": "Dané",
+          "help": "Dané: áno alebo nie."
+        }
+      },
+      "params": {
+        "order": {
+          "label": "Rozkaz",
+          "help": "Vyber jedno: Otvoriť cely, Freeday, Zostať na mieste, Nasledovať veliteľa, Ísť na miesto, Preteky, Box, Simon hovorí, Červená, zelená, Kto zareaguje posledný, Schovávačka, Zrušiť rozkaz.",
+          "choices": {
+            "open": "Otvoriť cely",
+            "freeday": "Freeday",
+            "stay": "Zostať na mieste",
+            "follow": "Nasledovať veliteľa",
+            "goto": "Ísť na miesto",
+            "race": "Preteky",
+            "box": "Box",
+            "simon": "Simon hovorí",
+            "redlight": "Červená, zelená",
+            "react": "Kto zareaguje posledný",
+            "hide": "Schovávačka",
+            "none": "Zrušiť rozkaz"
+          }
+        }
+      }
+    },
+    "race~on_start": {
+      "title": "Pri štarte pretekov",
+      "help": "Spustí sa, keď sa začnú preteky.",
+      "example": "Node „Pri štarte pretekov“ vypíše do konzoly servera, čo dáva.",
+      "out": {
+        "then": {
+          "help": "Pokračuje, keď je hotovo."
+        },
+        "laps": {
+          "label": "Kolá",
+          "help": "Kolá: číslo."
+        },
+        "checkpoints": {
+          "label": "Checkpointy",
+          "help": "Checkpointy: číslo."
+        }
+      }
+    },
+    "race~on_checkpoint": {
+      "title": "Pri prejdení checkpointu",
+      "help": "Spustí sa, keď pretekár prejde svojím ďalším checkpointom.",
+      "example": "Node „Pri prejdení checkpointu“ vypíše do konzoly servera, čo dáva.",
+      "out": {
+        "then": {
+          "help": "Pokračuje, keď je hotovo."
+        },
+        "player": {
+          "label": "Hráč",
+          "help": "Hráč."
+        },
+        "number": {
+          "label": "Checkpoint",
+          "help": "Checkpoint: číslo."
+        }
+      }
+    },
+    "race~on_lap": {
+      "title": "Pri dokončení kola pretekov",
+      "help": "Spustí sa, keď pretekár dokončí kolo (aj posledné).",
+      "example": "Node „Pri dokončení kola pretekov“ vypíše do konzoly servera, čo dáva.",
+      "out": {
+        "then": {
+          "help": "Pokračuje, keď je hotovo."
+        },
+        "player": {
+          "label": "Hráč",
+          "help": "Hráč."
+        },
+        "lap": {
+          "label": "Kolo",
+          "help": "Kolo: číslo."
+        }
+      }
+    },
+    "race~on_finish": {
+      "title": "Pri príchode do cieľa",
+      "help": "Spustí sa, keď pretekár prejde cieľom.",
+      "example": "Node „Pri príchode do cieľa“ vypíše do konzoly servera, čo dáva.",
+      "out": {
+        "then": {
+          "help": "Pokračuje, keď je hotovo."
+        },
+        "player": {
+          "label": "Hráč",
+          "help": "Hráč."
+        },
+        "place": {
+          "label": "Poradie",
+          "help": "Poradie: číslo."
+        },
+        "secs": {
+          "label": "Sekundy",
+          "help": "Sekundy: číslo."
+        }
+      }
+    },
+    "race~on_end": {
+      "title": "Pri konci pretekov",
+      "help": "Spustí sa, keď sa preteky skončia. Víťaz je nikto, keď nikto nedošiel do cieľa.",
+      "example": "Node „Pri konci pretekov“ vypíše do konzoly servera, čo dáva.",
+      "out": {
+        "then": {
+          "help": "Pokračuje, keď je hotovo."
+        },
+        "player": {
+          "label": "Víťaz",
+          "help": "Víťaz: hráč."
+        }
+      }
+    },
+    "race~place": {
+      "title": "Získať poradie v pretekoch",
+      "help": "Poradie pretekára, kolo, na ktorom je, a checkpointy, ktoré v ňom prešiel. 0, keď nepretekuje.",
+      "example": "Keď sa hráč spawne, prečíta sa „Získať poradie v pretekoch“ a vypíše sa do konzoly servera.",
+      "in": {
+        "player": {
+          "label": "Hráč",
+          "help": "Hráč. Potrebuje kábel."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Poradie",
+          "help": "Poradie: číslo."
+        },
+        "lap": {
+          "label": "Kolo",
+          "help": "Kolo: číslo."
+        },
+        "checkpoint": {
+          "label": "Checkpointy",
+          "help": "Checkpointy: číslo."
+        }
+      }
+    },
+    "ze~on_first": {
+      "title": "Pri prvom zombie",
+      "help": "Spustí sa pre každého prvého zombie, keď sa začne nákaza.",
+      "example": "Node „Pri prvom zombie“ vypíše do konzoly servera, čo dáva.",
+      "out": {
+        "then": {
+          "help": "Pokračuje, keď je hotovo."
+        },
+        "player": {
+          "label": "Zombie",
+          "help": "Zombie: hráč."
+        }
+      }
+    },
+    "ze~on_infected": {
+      "title": "Pri nakazení",
+      "help": "Spustí sa, keď zombie nakazí človeka. Nie pre prvých zombie ani pre tých, čo sa vracajú.",
+      "example": "Node „Pri nakazení“ vypíše do konzoly servera, čo dáva.",
+      "out": {
+        "then": {
+          "help": "Pokračuje, keď je hotovo."
+        },
+        "player": {
+          "label": "Hráč",
+          "help": "Hráč."
+        },
+        "attacker": {
+          "label": "Kto nakazil",
+          "help": "Kto nakazil: hráč."
+        }
+      }
+    },
+    "ze~on_button": {
+      "title": "Pri stlačení tlačidla človekom",
+      "help": "Spustí sa, keď človek stlačí jedno z tlačidiel mapy: privolanie odvozu, otvorenie dverí.",
+      "example": "Node „Pri stlačení tlačidla človekom“ vypíše do konzoly servera, čo dáva.",
+      "out": {
+        "then": {
+          "help": "Pokračuje, keď je hotovo."
+        },
+        "player": {
+          "label": "Hráč",
+          "help": "Hráč."
+        },
+        "button": {
+          "label": "Tlačidlo",
+          "help": "Tlačidlo: entita (vec v mape)."
+        }
+      }
+    },
+    "ze~on_escape": {
+      "title": "Pri otvorení úteku",
+      "help": "Spustí sa, keď sa spustí koniec mapy a odvtedy sa už nikto nevracia. Hráč je ten, kto ho spustil, alebo nikto.",
+      "example": "Node „Pri otvorení úteku“ vypíše do konzoly servera, čo dáva.",
+      "out": {
+        "then": {
+          "help": "Pokračuje, keď je hotovo."
+        },
+        "player": {
+          "label": "Hráč",
+          "help": "Hráč."
+        }
+      }
+    },
+    "ze~on_escaped": {
+      "title": "Pri úteku",
+      "help": "Spustí sa pre každého človeka, ktorý unikol, keď sa kolo vyhrá útekom.",
+      "example": "Node „Pri úteku“ vypíše do konzoly servera, čo dáva.",
+      "out": {
+        "then": {
+          "help": "Pokračuje, keď je hotovo."
+        },
+        "player": {
+          "label": "Hráč",
+          "help": "Hráč."
+        }
+      }
+    },
+    "ze~on_end": {
+      "title": "Pri konci kola úteku",
+      "help": "Spustí sa, keď sa skončí kolo Zombie Escape: kto vyhral a prečo.",
+      "example": "Node „Pri konci kola úteku“ vypíše do konzoly servera, čo dáva.",
+      "out": {
+        "then": {
+          "help": "Pokračuje, keď je hotovo."
+        },
+        "humans": {
+          "label": "Vyhrali ľudia",
+          "help": "Vyhrali ľudia: áno alebo nie."
+        },
+        "why": {
+          "label": "Prečo",
+          "help": "Prečo: text."
+        }
+      }
+    },
+    "ze~is_zombie": {
+      "title": "Je zombie",
+      "help": "Je tento hráč živý zombie?",
+      "example": "Keď sa hráč spawne, prečíta sa „Je zombie“ a vypíše sa do konzoly servera.",
+      "in": {
+        "player": {
+          "label": "Hráč",
+          "help": "Hráč. Potrebuje kábel."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Zombie",
+          "help": "Zombie: áno alebo nie."
         }
       }
     }

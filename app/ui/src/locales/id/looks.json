@@ -1,0 +1,71 @@
+{
+  "button": "Penampilan",
+  "title": "{{name}}: penampilan",
+  "you": "Kamu",
+  "close": "Tutup",
+  "opening": "Membuka…",
+  "saving": "Menyimpan…",
+  "unreachable": "Tidak bisa terhubung ke Loner-Strike. Coba lagi sebentar lagi.",
+  "photo": {
+    "title": "Foto",
+    "note": "Gambar yang ditampilkan untuk orang ini di seluruh Career. Saat ini memakai gambar model-nya.",
+    "noteOwn": "Foto kamu sendiri, ditampilkan untuk orang ini di seluruh Career.",
+    "change": "Ganti foto",
+    "default": "Pakai bawaan",
+    "save": "Simpan foto",
+    "cancel": "Batal",
+    "saved": "Foto disimpan.",
+    "cleared": "Kembali ke gambar bawaan.",
+    "cropNote": "Seret gambar untuk menempatkannya di dalam kotak, dan perbesar kalau mau. Disimpan dalam ukuran 256 x 256.",
+    "cropLabel": "Kotak yang disimpan",
+    "zoom": "Zoom",
+    "tooBig": "Gambar itu terlalu besar. Pilih yang di bawah 20 MB.",
+    "notPicture": "File itu bukan gambar PNG, JPG, atau WebP.",
+    "tooManyPixels": "Gambar itu lebih dari 8192 piksel per sisi. Pilih yang lebih kecil.",
+    "tooSmall": "Gambar itu terlalu kecil. Pilih yang minimal 16 piksel per sisi.",
+    "unreadable": "Gagal membaca gambar itu. Mungkin file-nya rusak."
+  },
+  "model": {
+    "title": "Model",
+    "note": "Model pemain yang dipakainya di malam Career, untuk tiap sisi. Semua yang ikut malam itu melihatnya.",
+    "noteYou": "Model pemain yang kamu pakai di malam Career, untuk tiap sisi. Game memasangkannya saat kamu spawn (di malam co-op, game milik host yang memasangnya). Semua yang ikut melihatnya.",
+    "ct": "Sisi CT",
+    "t": "Sisi T",
+    "ctLabel": "Model di sisi CT",
+    "tLabel": "Model di sisi T",
+    "auto": "Otomatis",
+    "autoNote": "Otomatis: model clan untuk sisi ini, dengan logo clan kalau ada.",
+    "stock": "Model game",
+    "skins": "Studio skin",
+    "custom": "Model kustom",
+    "skinNote": "Skin buatan Studio skin untuk {{base}}. Dipakai dengan namanya sendiri, jadi {{base}} bawaan game tetap seperti semula.",
+    "customNote": "Model kustom dari folder models game kamu. Server malam co-op mendapat salinannya.",
+    "missing": "{{pick}} sudah tidak terinstal, jadi untuk sementara memakai “Otomatis”. Pilih yang lain, atau kembalikan file-nya.",
+    "preview": "Pratinjau model",
+    "previewAuto": "“Otomatis” tidak punya pratinjau: modelnya tergantung apa yang dipakai clan malam itu.",
+    "opening": "Membuka model…"
+  },
+  "voice": {
+    "title": "Suara",
+    "you": "Suaramu ya milikmu sendiri: mikrofonmu.",
+    "noPack": "Paket voice bot tidak ada di komputer ini. Ambil di halaman “Bot” untuk memilih suara.",
+    "noteM": "Suara untuk laki-laki yang chat dalam bahasa ini: {{lang}}. Otomatis: game memilih yang cocok dengan namanya.",
+    "noteF": "Suara untuk perempuan yang chat dalam bahasa ini: {{lang}}. Otomatis: game memilih yang cocok dengan namanya."
+  },
+  "named": {
+    "voiceNeedsSex": "Pilih Laki-laki atau Perempuan dulu untuk memilih suara.",
+    "voiceReset": "Suara kembali ke “Otomatis”: sudah tidak cocok dengan Laki-laki atau Perempuan.",
+    "voiceNote": "Suara untuk orang yang chat dalam bahasa ini, menurut setting halaman “Bot” saat ini: {{lang}}.",
+    "voiceResetKind_other": "Suara {{count}} bot bernama kembali ke “Otomatis”: sudah tidak cocok dengan umur tipe orangnya.",
+    "voiceResetAge": "Suara kembali ke “Otomatis”: sudah tidak cocok dengan umur barunya."
+  },
+  "micspam": {
+    "title": "Mic spam",
+    "note": "Apakah dia memutar musik atau spam klip suara di mic saat mic spammer aktif (Bot › Mic spammer). Di round live sebuah match, jauh lebih jarang.",
+    "auto": "Sesuai kepribadian",
+    "never": "Tidak pernah",
+    "music": "Musik",
+    "sound": "Klip suara",
+    "saving": "Menyimpan…"
+  }
+}

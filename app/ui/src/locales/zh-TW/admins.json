@@ -95,7 +95,7 @@
     "couldntLoadTheBans": "無法載入封鎖名單。"
   },
   "useBanAsk": {
-    "aTimedBanAlsoEnds": " 伺服器重新啟動時，限時封鎖也會結束。",
+    "timedBanKept": "重新啟動和更新後封鎖仍然有效：只要 Loner-Strike 開著，就會把它重新套用。",
     "ban": "封鎖",
     "banned": "已封鎖",
     "banForMinutes_other": "要封鎖玩家 {{player}} {{count}} 分鐘嗎？如果對方在玩會被踢出。",
@@ -119,13 +119,19 @@
     "unban": "解除封鎖",
     "unbanning": "解除封鎖中…",
     "unban2": "要解除封鎖玩家 {{player}} 嗎？",
-    "nobodyIsBannedForGood": "沒有人被永久封鎖。",
-    "bansForASetTime": "限時封鎖會持續到時間結束或伺服器重新啟動，所以不會列在這裡。要提早解除，請重新啟動遊戲或伺服器。",
+    "nobodyIsBanned": "目前沒有人被封鎖。",
+    "timedBansListed": "限時封鎖會顯示剩餘時間。重新啟動、更新或當機都不會解除封鎖：只要 Loner-Strike 開著，就會把它們重新套用。",
+    "leftMinutes_other": "剩 {{count}} 分鐘",
+    "leftHours_other": "剩 {{count}} 小時",
+    "leftDays_other": "剩 {{count}} 天",
+    "byName": " · 封鎖者：{{name}}",
     "moderatorsBanForUpTo": " 協管最多封鎖一週；管理員或服主可以解除永久封鎖。",
     "unbanned": "已解除封鎖"
   },
   "playerHistory": {
     "playerHistory": "玩家記錄",
+    "bannedLeft": "已封鎖 · {{left}}",
+    "unbanFirst": "要先解除封鎖，才能給對方角色。",
     "everyoneWhosJoinedNewestFirst": "所有加入過的人，最新的在最上面。",
     "everyoneWhosJoinedNewestFirst2": "所有加入過的人，最新的在最上面。一鍵就能給某人角色或封鎖對方。",
     "makeAnOwnerOwnersCan": "要把玩家 {{name}} 設為服主嗎？服主可以變更伺服器設定和執行主控台指令。",

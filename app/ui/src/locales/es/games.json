@@ -24,13 +24,13 @@
     "4": "Jugadores nuevos: reaccionan lento, sprayean y fallan mucho",
     "1": "Un servidor público típico: unos pocos jugadores buenos, la mayoría promedio, algunos malos",
     "8": "Cada uno distinto, de novato a muy bueno. Un habitual mantiene su nivel",
-    "9": "Amigos en el ciber: todos los niveles, muchas bromas y juegan juntos",
-    "2": "Jugadores sólidos que juegan en equipo",
+    "9": "Amigos en el ciber: todos los niveles, muchas bromas y juegan juntos, con jugadas simples de la época en mapas sin tus propias Tácticas",
+    "2": "Jugadores sólidos que juegan en equipo. En mapas sin tus propias Tácticas usan jugadas simples de la época",
     "3": "Experimentados: rápidos, precisos, ráfagas cortas",
     "10": "Buena puntería, lentos y metódicos. Campean mucho y casi no hablan",
-    "5": "Muy buenos y concentrados. Hacen bunny hop entre peleas",
+    "5": "Muy buenos y concentrados. Hacen bunny hop entre peleas y usan las jugadas pro de la época en mapas sin tus propias Tácticas",
     "6": "Un servidor de hackers: todos usan cheats (wallhack, aimbot, spinbot, triggerbot), cada uno a su manera",
-    "7": "Todo al máximo. Casi todas las balas que te pasan cerca son headshots"
+    "7": "Todo al máximo. Casi todas las balas que te pasan cerca son headshots, y usan las jugadas pro de la época en mapas sin tus propias Tácticas"
   },
   "botsNote": {
     "waiting": "Los bots entran cuando entra alguien",

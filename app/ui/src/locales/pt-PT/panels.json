@@ -38,9 +38,11 @@
   "findLikeSpawnDoor": "Procura, por exemplo «spawn» ou «door»",
   "follow": "Seguir",
   "following": "A seguir",
+  "you": "Tu ({{name}})",
   "go": "Ir para {{classname}}",
   "gravityZones": "Zonas de gravidade",
   "greenAreasShelteredRed": "As áreas verdes são abrigadas, as vermelhas expostas. Escolhe uma área para ver até onde está exposta em 16 direções (amarelo agachado, azul de pé).",
+  "greenAreasShelteredRed_cvd": "Áreas abrigadas: {{Good}}; áreas abertas: {{bad}}. Escolhe uma área para ver quão aberta está em 16 direções (amarelo agachado, azul de pé).",
   "group": "Grupo",
   "heatMap": "Mapa de calor",
   "height": "Altura",
@@ -53,7 +55,7 @@
   "now": "Agora mesmo",
   "keepCameraPlayerOrbit": "Manter a câmara neste jogador (vista em órbita)",
   "killed": "{{killer}} matou {{victim}}",
-  "knowledgeBuiltDifferentNav": "O conhecimento foi criado para outro nav. Joga o mapa outra vez com bots para o refazer.",
+  "knowledgeBuiltDifferentNav": "O conhecimento foi criado para outro nav. Volta a ser calculado sempre que o mapa corre com bots.",
   "layers": "Camadas",
   "leads": "Leva a",
   "locksAll": "Fechaduras (exigem todas)",
@@ -98,6 +100,7 @@
   "readingBotsLearned": "A ler o que os bots aprenderam…",
   "recentNotes": "Notas recentes",
   "redMarksKillsPink": "As marcas vermelhas são kills, as rosa são quedas. Espaço reproduz e pausa.",
+  "redMarksKillsPink_cvd": "Cor {{Kill}}: cruzes de kills; cor {{fall}}: cruzes de quedas, com uma linha desde onde o jogador estava. O Espaço reproduz e pausa.",
   "replay": "Replay",
   "rotatingButtons": "Botões rotativos",
   "rotatingDoors": "Portas rotativas",
@@ -112,6 +115,7 @@
   "slipperyAreas": "Áreas escorregadias",
   "solidWallsEntities": "Paredes sólidas (entidades)",
   "spawnPointsTOrange": "Pontos de spawn (T a laranja, CT a azul), luzes, itens, sons e outros marcadores.",
+  "spawnPointsTOrange_cvd": "Pontos de spawn (T: {{t}}, CT: {{ct}}), luzes, itens, sons e outros marcadores.",
   "spawnsItems": "Spawns e itens",
   "speed": "Velocidade",
   "spinningParts": "Partes giratórias",
@@ -179,6 +183,7 @@
   "corners": "Esquinas",
   "pickAreaAnglesBots": "Escolhe uma área para ver os ângulos que os bots vigiam a partir dela; mais claro = mais importante.",
   "mapWalkableAreasBots": "O mapa das áreas por onde os bots andam. As áreas a que nenhuma outra leva (ilhas) aparecem a vermelho; as ligações de sentido único a laranja.",
+  "mapWalkableAreasBots_cvd": "O mapa das áreas por onde os bots andam. Áreas a que nenhuma outra leva (ilhas): {{bad}}; ligações de sentido único: {{trap}}.",
   "yellowLineHeadingYellow": "A linha amarela é para onde vai; um poste amarelo é um ruído que ouviu.",
   "world": "o mundo",
   "cutOffRest_one": ", {{count}} isolada do resto",
@@ -210,5 +215,7 @@
     "east": "Este",
     "south": "Sul",
     "west": "Oeste"
-  }
+  },
+  "playAll": "Reproduzir tudo",
+  "knowledgeHow": "Os bots calculam o seu conhecimento do mapa (linhas de visão, cobertura, ângulos) a partir do nav sempre que o mapa corre com bots: no teu jogo, num servidor ou no Simulador de mapas. Demora uns minutos e vai sendo guardado."
 }

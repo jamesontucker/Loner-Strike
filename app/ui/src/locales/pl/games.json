@@ -24,13 +24,13 @@
     "4": "Nowi gracze: wolno reagują, sprayują i często pudłują",
     "1": "Typowy pub: kilku ostrych graczy, większość przeciętna, paru słabych",
     "8": "Każdy inny, od nowicjusza po bardzo dobrego. Stały bywalec trzyma swój poziom",
-    "9": "Znajomi na LAN-ie: każdy poziom, dużo docinek i grają razem",
-    "2": "Solidni gracze, którzy grają zespołowo",
+    "9": "Znajomi na LAN-ie: każdy poziom, dużo docinek i grają razem, a na mapach bez twoich własnych Taktyk grają prostsze rozpiski z tamtych lat",
+    "2": "Solidni gracze, którzy grają zespołowo. Na mapach bez twoich własnych Taktyk grają prostsze rozpiski z tamtych lat",
     "3": "Doświadczeni: szybcy, celni, krótkie serie",
     "10": "Dobry aim, wolni i metodyczni. Dużo kampią i rzadko gadają",
-    "5": "Bardzo dobrzy i skupieni. Między walkami skaczą bhopem",
+    "5": "Bardzo dobrzy i skupieni. Między walkami skaczą bhopem, a na mapach bez twoich własnych Taktyk grają rozpiski zawodowców z tamtych lat",
     "6": "Serwer z cziterami: każdy cziteruje (wallhack, aimbot, spinbot, triggerbot), każdy po swojemu",
-    "7": "Wszystko na maksa. Prawie każdy strzał w twoją stronę to headshot"
+    "7": "Wszystko na maksa. Prawie każdy strzał w twoją stronę to headshot, a na mapach bez twoich własnych Taktyk grają rozpiski zawodowców z tamtych lat"
   },
   "botsNote": {
     "waiting": "Boty dołączą, gdy ktoś wejdzie",

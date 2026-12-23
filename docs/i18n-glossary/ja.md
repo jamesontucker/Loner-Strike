@@ -424,3 +424,168 @@ bad or repeated id IDが不正か重複 · plain punctuation 一般的な記号 
 run-time error 実行時エラー · Plugin diag: tag タグ · declaration 宣言 · expression 式 · nesting ネスト ·
 deprecated 非推奨 · include インクルード · public / forward / native / const kept.
 `{{what}}` words for Studio checks are bare nouns (関数、マクロ、構造体、カスタムイベント), glued before 「{{name}}」.
+
+## 2.0 terms
+
+Settled by the ja lead, 2026-12-21, from terms-2.0.md. Use these words everywhere (app, server.json,
+nodes, loner_jp.txt, bot chat where it names them). Career and the parody names stay in Latin letters.
+
+Career, the mode and its pages:
+- Career → Career (name, never キャリア; with a noun where grammar needs one: Careerモード, Careerを始める)
+- Careers (list) → Career一覧
+- New career → 新しいCareer (button/wizard title); "your career" in sentences → 自分のCareer / このCareer
+- Home (tab) → ホーム
+- The week / Week → 今週 (tab) / 週 (第{{n}}週, 来週)
+- Locker room → ロッカールーム (the clan's IRC chat)
+- Team (tab) → チーム · League → リーグ · Web → Web
+- Career settings → Career設定
+- Living world → 生きた世界 (presets Focused / Lively / Full → 控えめ / にぎやか / フル)
+- Custom world → カスタム世界 (pairs with 生きた世界)
+
+Career concepts:
+- clan → クラン · clan tag → クランタグ · clan fund → クラン資金 (chip in 資金を出す; $ before the number)
+- night → 夜 (the calendar unit: 今夜, その夜, 次の夜; never 夜間) · match night → 公式戦の夜 (match = 公式戦)
+- scrim → スクリム (in Career; keeps it apart from Practice match 実戦練習) · cup match カップ戦
+- rest night / free day → 休みの夜 / オフ
+- Play it / Watch / Let bots play → プレイする / 観戦する / ボットに任せる (buttons プレイ / 観戦 / ボットに任せる)
+- hidden server → 非表示サーバー (same word as the servers page)
+- Match simulation → 試合シミュレーション (Quick / Light / Balanced / Full → 高速 / 軽め / バランス / フル)
+- Tryouts → トライアウト (what JP esports says) · sign him/her → 加入させる
+- Transfers → 移籍 · roster → ロスター · roster lock → 登録締め切り
+- ringer → 助っ人 · bench → 控え · the five / Tonight's five → 5人 / 今夜の5人
+- Captain / Coach → キャプテン / コーチ · caller / IGL → コーラー / IGL
+- positions Entry, AWPer, Lurker, Support, Anchor → エントリー / AWPer / ラーカー / サポート / アンカー
+  (JP scene words; bot-people play style Lurker stays 裏取り型)
+- morale / form / nerve / tired → 士気 / 調子 / 度胸 / 疲れ (form: on fire / steady / a bit cold → 絶好調 / 安定 / やや不調)
+- Played together (chemistry) → 一緒にプレイ（連携） label; chemistry 連携
+- Scrim reputation → スクリムの評判
+- rival / Rival skill → ライバル / ライバルの強さ (Gentle / Normal / Steep → やさしめ / ノーマル / 手強い)
+- Consequences → 負けの代償 (badge 代償; Relaxed / Standard / Hardcore → ゆるめ / 標準 / ハードコア)
+- Pace → ペース (Your own pace / Real time → 自分のペース / リアルタイム)
+- Open, Main, Premier, Invite → kept English (division names; league names built from them)
+- playoffs / semifinal / final / table → プレーオフ / 準決勝 / 決勝 / 順位表
+- Weekend cup / Regional cups → 週末カップ / 地域カップ · World Cyber Gathering kept
+- Hall of Fame / Legacy / finale → 殿堂 / レガシー / 最終章
+- Trophy cabinet / Scoreboards → トロフィー棚 / スコアボード集
+- Gear → 機材 · Away → 不在 · Make a player → プレイヤーを作成 (.lsplayer kept)
+- Co-op / officer → 協力プレイ / 幹部 (clan officer, as JP online-game guilds say)
+
+Practice, tactics, reviews:
+- Practice → 練習 · Drills → 練習メニュー (Grenades 投げ物 · Prefire プリファイア · Retakes リテイク ·
+  Aim & DM warmup エイム＆DMウォームアップ · Executes エクスキュート)
+- Dry run → 動き確認 · Practice match / sparring clan → 実戦練習 / 練習相手クラン
+- Lineup library / Jump throw key → 定点ライブラリ / ジャンプスローキー (lineup = 定点, as JP CS players say)
+- Tactics (tool) → 戦術 · plan / Playbook / Saved throws → プラン / プレイブック / 保存した投げ物
+- Plan trail → プランの道しるべ
+- Quick play → クイックプレイ · Match reviews / the coach → 試合レビュー / コーチ
+- Quick bot test → ボットでクイックテスト · test range → 試射場
+
+Studios and creation (katakana pattern of クリーチャースタジオ):
+- Weapon Studio → ウェポンスタジオ · Class Studio → クラススタジオ · Skin Studio → スキンスタジオ
+- Weapons & items → 武器＆アイテム · base weapon → ベース武器 · class → クラス
+- power / ability → パワー / アビリティ (an ability fires up to 4 powers)
+- sticker / recolor → ステッカー / 色変更
+- Mode balance / Bot people / Bot chat → モードバランス / ボットプレイヤー / ボットチャット
+
+Bots, voice, memory:
+- AI Conversation → AI会話 (shipped name, always)
+- Bot voices → ボットボイス · voice pack / pack lines / live lines → ボイスパック / パックのセリフ / ライブのセリフ
+- Talk vs type → 声とチャット (how much bots speak vs type)
+- Mic spammers → マイク荒らし
+- Men and women → 男女比 (share of women 女性の割合)
+- Memory / Bots remember you → 記憶 / ボットが覚えている
+- Bot friends → ボットフレンド
+- looks (Photo, Model, Voice) → 見た目（写真・モデル・声）
+- AI & voice (server tab) → AI＆ボイス (shipped)
+
+Overlay, sharing, devices:
+- Overlay / overlay key → オーバーレイ / オーバーレイキー · In-game menu → ゲーム内メニュー
+- Phone page / Use on your phone → スマホパネル / スマホで使う (shipped スマホパネル)
+- borderless window → ボーダーレスウィンドウ
+- Share / share card → 共有 / 共有カード
+- Steam Deck controls → Steam Deckの操作
+- transfer file (.lscareer, move to another computer) → 移行ファイル (never 移籍, that is player transfers)
+- forfeit / no-show → 不戦敗 / 不参加 · Graveyard / memorial → 墓場 / 追悼ページ · dropped by the league → 除名
+- World code / World seed → 世界コード / 世界シード · crest → エンブレム · jerseys → ユニフォーム (patch ワッペン)
+- the star (best player) → エース · loyalty / pull (transfers) → 忠誠心 / 魅力 · Custom (world badge) → カスタム
+- match week → 公式戦の週 · free day → オフ · Tonight's five / starters → 今夜の5人 / 先発（スタメン in chat-like labels）
+
+Added by the app-04 translator (map editor 2.0, insights, Locker room):
+- invalid solid → 不正なソリッド · Triangulate → 三角形分割 · Allow invalid solids → 不正なソリッドを許可
+- Terrain (tool) → 地形 · Sculpt → スカルプト · Raise / Lower / Flatten / Smooth / Noise / Walkable → 盛り上げ / 掘り下げ / 平ら / なめらか / ノイズ / 歩ける傾斜 · Falloff → 減衰 · cell → セル · heightmap → ハイトマップ · Resample → リサンプル · Paint by slope → 傾斜で塗る
+- surf ramp / Ramp tool → サーフランプ / ランプ · Bank → バンク · End caps → 端のキャップ · Flat top → 平らな上端
+- sky box → スカイボックス · decal → デカール · texture lights → テクスチャライト · path corner → パスコーナー · portals (.prt) → ポータル · Background pictures → 背景画像
+- compile profile → コンパイルプロファイル · switch (compiler option) → スイッチ · built in → 組み込み
+- Timings (editor panel) → 所要時間 · Stuck spots → スタック地点 · Hot spots → ホットスポット
+- Weapon test → 武器テスト · Time to kill → キルタイム · Win share → 勝率 · Test plans → プランをテスト · given up (plan) → 断念
+- Locker room fx chips: likes you more/less → 好感度が上がる/下がる; fx.someone (They) → 相手
+- Locker room chat voice: タメ口, short, 2ch/IRC-era slang (ｗ, ｵﾜﾀ, 鯖, ネカフェ, 老害 for "ok grandpa"); captain labels also タメ口; [{{league}}] admin bot stiff です/ます
+- IRC client lines keep "* ": topic → 「* トピック変更：「…」」; nick → 「* Aが{{name}}|xに名前を変更しました」; quit → 「* Aが退出しました（理由）」; away → 「* Aが離席に設定しました（…）」; mode → 「* Aがモード +m を設定」
+- "sunday" (match day) in chat → 日曜; _off "next season" → 来シーズン
+
+Settled by the app-01 translator (2026-12-21):
+- Scouting (tab) / scouting report → 偵察 / 偵察レポート · Recruit → 勧誘 · sits out → 休み (starter: 先発, as above)
+- Crest & tag → エンブレムとタグ · transfer file (.lscareer) → 移行ファイル · Player of the match → マン・オブ・ザ・マッチ
+- Clan site: shoutbox 一言掲示板 · hit counter アクセスカウンター · forum 掲示板 (thread スレッド, thread starter スレ主) · "Best viewed in 1024x768" 1024x768での閲覧推奨
+- Cheating claim → チート疑惑 (filing it 申し立て); verdicts Cleared / Not proven / Guilty → 潔白 / 証拠不十分 / 有罪; league admins 運営
+- Reputation 評判 (Shady / Unknown / Respected / Famous → 怪しい / 無名 / 一目置かれる / 有名); rivalry scale Friendly / Rivals / Heated / Bad blood → 友好的 / ライバル / 白熱 / 険悪; DERBY / GRUDGE → ダービー / 因縁
+- Map veto / strike → マップBAN / BAN · worn out (tired) → ヘトヘト · Match simulation "Every match" → 全試合
+- Mic spammers' soundboard → サウンドボード · Bot friends kinds: Met in a game / Made / After a real player → ゲームで出会った / 自作 / 実在のプレイヤーがモデル
+
+Settled in app-03 (career, chatlines, classes, coach, coop, downloads), 2026-12-21:
+- Career: ready check 準備確認 · off-night 自主練 · pickup game 野良試合 · Knows it (plan) 習熟度 · mood 気分 · league table heads P/W/L/+/- 試/勝/敗/± · Build a drill 練習メニューを作る
+- Bot chat page: line セリフ · section セクション · condition 条件 · flag フラグ · thread スレッド · Loner-Strike's lines / your lines Loner-Strikeのセリフ / 自分のセリフ
+- Coach: trade / not traded トレード / トレードなし · opening duel 初動の撃ち合い · buys フルバイ / エコ / 強制 / ピストル · review レビュー
+- Class Studio: cooldown 再使用まで · always on (passive) 常時発動 · stock player 通常プレイヤー · effective health 実質体力 · ability menu アビリティメニュー
+- Downloads: speech model 音声認識モデル · order model 指示理解モデル · phrase matcher フレーズ照合 · written line 定型のセリフ · Talk to the bots ボットに話しかける · Downloads & features ダウンロードと機能
+- Creatures (flying): roost ぶら下がり · flock 群れ · volley 連射 · cruise height 巡航高度
+- Steam Deck (Steam's ja UI): Edit Layout レイアウトを編集 · Radial Menu ラジアルメニュー · View button 表示ボタン · D-pad 十字キー
+
+Sidebar renamed in 2.0 (ja lead, 2026-12-21): use these in menu paths everywhere.
+- Create (nav section.tools, was Tools) → 作成 (path 「作成 > …」; the tools themselves are still ツール)
+- Get maps & more (nav section.more, was Get more) → マップなどを入手 · Get maps (button) → マップを入手
+- Effects (nav funTitle, was Fun & effects) → エフェクト · Practice → 練習 · Match reviews → 試合レビュー · Your game → 自分のゲーム
+- nav hub tabs (nav hub.*): Career / Play / Host / Create / Library / Community → Career / プレイ / ホスト / 作成 / ライブラリ / コミュニティ ("Host › New server" → 「ホスト &gt; 新しいサーバー」)
+- Weapon Studio's send dialog (weapons:send.*) uses the same wording as Class Studio's (classes:send.*)
+
+Settled in app-06 (weapons, tactics, skins, setup, servers, share), 2026-12-21:
+- Jump to (quick search, nav jump.*) → ジャンプ（「ジャンプ」（{{key}}）で…）
+- Tools groups 2.0: Studios / Test & fix / Map extras / Watch / Customize → スタジオ / テスト＆修正 / マップ拡張 / 観る / カスタマイズ
+- Weapon node titles used in text: On Weapon Fire / On Weapon Hit / On Projectile Land / Set Class → 武器を発砲した / 武器が命中した / 投射物が着弾した / クラスを設定
+- Weapon Studio: clip マガジン · spare ammo 予備弾 · spread スプレッド · cone コーン · pellets ペレット · alt fire サブ射撃 · fuse 信管 · split / child 分裂 / 子弾 · Part only パーツ専用 · power パワー · test range 試射場 · Works like / base ベース
+- Export for any server → どのサーバーでも使えるようにエクスポート · Base spot (Base Builder hint) → ベース地点 · own copy of the game (non-Steam) → 自分のゲームコピー
+- Skin Studio recolor modes Tint / Hue / Color → 色付け / 色相 / 塗り替え · sticker spots 胸 / 背中 / 腕 / 側面 / 反対側
+
+Settled in nodes-01 (weapon/class/power/hint/jail/race/ZE nodes), 2026-12-21:
+- Powers (Apply Power choices) → 鈍足 / フリーズ / 炎上 / 毒 / マーク（赤く光る） / ノックバック / 回復 / スピード / シールド / ダメージ強化 / 透明化 / 重力 / ダブルジャンプ / 壁登り / ジェットパック · Strength 強さ · By (who applied it) 付与者
+- Node titles: Apply / Clear / Has Power パワーを付与 / パワーを解除 / パワーが有効か · Use Ability アビリティを使用 · Reset Ability Cooldown アビリティのクールダウンをリセット (cooldown in node text クールダウン; the Class Studio field stays 再使用まで) · On Class Chosen クラスが決まった · Bot Say ボットに発言させる
+- Custom weapon nodes: On Alt Fire サブ射撃を使った · Get Held / Is Holding / Has / Take Custom Weapon 持っているカスタム武器 / カスタム武器を構えているか / カスタム武器を所持しているか / カスタム武器を取り上げる · Muzzle 銃口 · touch / carried items 接触アイテム / 携帯アイテム · Used from the pocket ポケットから使用
+- Hint spot (map hint as a node value) ヒント地点 (Nearest / Random / All 最寄りの / ランダムな / すべてのヒント地点) · Any team チーム問わず
+- Jailbreak orders (Give Order) 独房を開ける / フリーデイ / その場で待機 / 看守長について行く / 指定地点へ移動 / 競走 / ボクシング / サイモン・セッズ / だるまさんがころんだ / 最後に反応した人が脱落 / かくれんぼ / 命令を取り消す · Given 発令
+- Race / ZE nodes: Checkpoint Passed チェックポイント通過 · Lap Done 周回完了 · Race Finish ゴールした · first zombie 最初のゾンビ · Escape Opened 脱出開始 · Escaped 脱出した
+
+Settled in app-05 (lockerroom, looks, people, practice, range, rules, nav), 2026-12-21:
+- Looks → 見た目 (Photo / Model / Voice 写真 / モデル / 声; Automatic 自動; By personality 性格に合わせる) · named bot → 名前付きボット · Hobbies → 趣味
+- Locker room mem.* → plain past without subject (結婚式を抜けて試合に出させた), like career:lockermem
+- radar (was overview) → レーダー (レーダー（オーバービュー） where English pairs them) · test range → 試射場 · stock player → 通常プレイヤー · Telefrag テレフラグ
+- Practice: Review (tab) → レビュー · Era demos → 当時のデモ · rethrow 投げ直し · flash check フラッシュチェック · path preview 軌道プレビュー · sparring side 練習相手
+- Game option labels quoted in Rules notes (game file not yet translated; match them there): Like a pub 野良鯖並み · Rare/Some/Lots まれ/そこそこ/多い · Now and then/Often/Constantly ときどき/よく/ひっきりなし · Sometimes/Always ときどき/常に · Classic/Faster/Everything open クラシック/早め/全開放 · Saved/This map only 保存/このマップのみ · Kept 残す · Scarce 少なめ · Auto 自動
+
+Settled in rust-01 (server messages), 2026-12-21:
+- Weapon Studio: behavior → パワー (as power) · trigger (When) → 発動条件 · effect (fx) → 効果 · part (split piece) → パーツ · semi / bolt / automatic → セミ / ボルト / フルオート
+- Career: approach (transfer offer to another clan's player) → 声かけ · the era (finale) → この時代 · vacation → 休暇 · season length Normal / Short → ノーマル / ショート · update "goes in" → 適用される
+- Bot voices: live lines program → ライブのセリフ用のプログラム · voice model → 音声モデル
+- Editor budget rows: Planes / Clipnodes / Leaves / Marksurfaces → プレーン / クリップノード / リーフ / マークサーフェス
+
+Settled in game-01 (loner_jp.txt 2.0 lines), 2026-12-21:
+- Mode groups (F3 > Game mode): 武器縛り (Weapon only) · ムーブメント (Movement) · パーティー · サバイバル · その他のモード; Death Race kept English (its deadly crates 即死箱)
+- Hide and Seek: seekers 鬼 · hiders 隠れ側 · boosting 頭乗り; "(classic ZE)" in ZE values （定番ZE）; "Full" (damage/knockback) 等倍; "(the game's)" （ゲーム標準）
+- Death crates (a dead player's gear in one crate) 遺品の箱 · Bleed-out time 失血までの時間 · Mic spammers' "How many bots" 荒らしボットの数 · Sound spam 効果音連打
+- Practice in game: Drills 練習メニュー · jump/run throw ジャンプスロー / ランスロー · Stopped shots 止め撃ち · counts 勝ち%d / 負け%d · trail on the floor 床の道しるべ · Kill challenge キルチャレンジ · Target drills ターゲット練習
+- Career in game: lo3 lines (LIVE ON %d, LIVE! LIVE! LIVE!, --- MATCH IS LIVE ---, Good luck, have fun) stay English · CHAMPIONS チャンピオン / WORLD CHAMPIONS 世界チャンピオン · Scrapbook スコアボード集
+- Tactics route stop (a point on a plan's route) → 地点 (not ストップ), app and server.json alike
+
+Settled in botchat-01 (2026-12-21):
+- Jailbreak bot chat: rebel 反乱者 (kos stays kos) · last request ラストリクエスト / lr · freekill フリーキル · cells 独房; paintball hobby lines say サバゲー; mic spam マイクスパム
+- Bot chat slots that arrive in English: keep {said} and {ask} where English uses them, framed after a colon or in 「」 so the English quote sits apart (「{said}」って言ってたよな / ircで：{said}); leave only {moment_when} out of ja lines (it would type "yesterday" mid-sentence). {spot} {item} {plan} {nick} {moment_map} {moment_detail} stay
+- Mic spam / mic spammers: マイク荒らし everywhere, bot chat too (not マイクスパム)

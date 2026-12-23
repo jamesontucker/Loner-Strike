@@ -34,6 +34,7 @@
     "acceptedAnInvite": "초대 수락",
     "madeAnInviteForA": "운영자 초대 코드 생성",
     "typedInTheConsole": "콘솔에 입력: {{command}}",
+    "changedTheChatCommands": "채팅 명령어 변경",
     "changedTheModesInThe": "모드 투표 대상 모드 변경",
     "changedA5v5Match": "5v5 매치 변경",
     "sent": "보냄: {{cmd}}",
@@ -46,7 +47,8 @@
     "mutedAPlayer": "플레이어 음소거",
     "setFor": "{{mode}} 모드: {{cvar}} = {{value}} 설정",
     "setTo": "{{cvar}} = {{value}} 설정",
-    "changedAModeSetting": "모드 설정 변경"
+    "changedAModeSetting": "모드 설정 변경",
+    "madeAChange": "변경함"
   },
   "controlRoute": {
     "serviceUrl": "Service URL",

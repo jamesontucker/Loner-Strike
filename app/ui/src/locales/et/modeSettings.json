@@ -636,7 +636,7 @@
     }
   },
   "zp_starting_ammo_packs": {
-    "name": "Algsed ammo packid",
+    "name": "Algsed moonapakid",
     "options": {
       "0": "5",
       "1": "20",
@@ -1093,7 +1093,7 @@
     }
   },
   "gm_ze_knockback": {
-    "name": "Tagasilöök",
+    "name": "Tõuge",
     "options": {
       "0": "1,5x",
       "1": "2,5x",

@@ -11,7 +11,7 @@
     "ban": "밴",
     "isBanned": "{{player}} 님을 밴했어요",
     "banning": "{{player}} 님 밴하는 중…",
-    "aTimedBanAlsoEnds": "서버가 재시작되면 기간 밴도 풀려요.",
+    "timedBanKept": "재시작하거나 업데이트해도 유지돼요: Loner-Strike가 켜져 있는 동안 다시 적용해요.",
     "banWeek": "{{player}} 님을 1주 밴할까요? 플레이 중이면 강퇴돼요. {{note}}",
     "banGood": "{{player}} 님을 영구 밴할까요? 플레이 중이면 강퇴돼요. {{note}}"
   },

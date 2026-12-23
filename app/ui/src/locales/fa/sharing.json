@@ -34,6 +34,7 @@
     "acceptedAnInvite": "یک دعوت‌نامه را قبول کرد",
     "madeAnInviteForA": "برای یک ناظر دعوت‌نامه ساخت",
     "typedInTheConsole": "در کنسول نوشت: {{command}}",
+    "changedTheChatCommands": "دستورهای چت را تغییر داد",
     "changedTheModesInThe": "حالت‌های رأی‌گیری حالت را تغییر داد",
     "changedA5v5Match": "یک مسابقهٔ 5v5 را تغییر داد",
     "sent": "{{cmd}} را فرستاد",
@@ -48,7 +49,8 @@
     "mutedAPlayer": "یک بازیکن را بی‌صدا کرد",
     "setFor": "{{cvar}} را برای {{mode}} روی {{value}} گذاشت",
     "setTo": "{{cvar}} را روی {{value}} گذاشت",
-    "changedAModeSetting": "یک تنظیم حالت را تغییر داد"
+    "changedAModeSetting": "یک تنظیم حالت را تغییر داد",
+    "madeAChange": "یک تغییر داد"
   },
   "controlRoute": {
     "serviceUrl": "Service URL",

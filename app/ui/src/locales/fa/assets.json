@@ -134,5 +134,9 @@
   "textureCountMatchingMaps_one": "{{count}} تکسچر مطابق «{{query}}» در نقشه‌ها",
   "textureCountMatchingMaps_other": "{{count}} تکسچر مطابق «{{query}}» در نقشه‌ها",
   "mapsScopeSuffix": " · تکسچرهایی که نقشه‌ها داخل خودشان دارند",
-  "andMore": "و {{count}} مورد دیگر"
+  "andMore": "و {{count}} مورد دیگر",
+  "no3d": "این کامپیوتر اینجا نمی‌تواند سه‌بعدی نمایش دهد.",
+  "view3dStopped": "نمای سه‌بعدی روی این کامپیوتر مدام متوقف می‌شود. کارت محفوظ است.",
+  "tryAgain": "دوباره امتحان کن",
+  "resetView": "بازنشانی نما"
 }

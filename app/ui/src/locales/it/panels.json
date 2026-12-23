@@ -38,9 +38,11 @@
   "findLikeSpawnDoor": "Cerca, tipo «spawn» o «door»",
   "follow": "Segui",
   "following": "Stai seguendo",
+  "you": "Tu ({{name}})",
   "go": "Vai a {{classname}}",
   "gravityZones": "Zone di gravità",
   "greenAreasShelteredRed": "Le aree verdi sono riparate, quelle rosse esposte. Scegli un'area per vedere quanto è esposta in 16 direzioni (giallo accovacciati, blu in piedi).",
+  "greenAreasShelteredRed_cvd": "Aree riparate: {{Good}}; aree esposte: {{bad}}. Scegli un'area per vedere quanto è esposta in 16 direzioni (giallo: da accovacciati; blu: in piedi).",
   "group": "Gruppo",
   "heatMap": "Mappa di calore",
   "height": "Altezza",
@@ -53,7 +55,7 @@
   "now": "Proprio ora",
   "keepCameraPlayerOrbit": "Tieni la telecamera su questo giocatore (vista Orbita)",
   "killed": "{{killer}} uccide {{victim}}",
-  "knowledgeBuiltDifferentNav": "La conoscenza è stata creata per un nav diverso. Gioca di nuovo la mappa con i bot per ricostruirla.",
+  "knowledgeBuiltDifferentNav": "La conoscenza è stata creata per un nav diverso. Viene ricalcolata ogni volta che la mappa gira con i bot.",
   "layers": "Livelli",
   "leads": "Porta a",
   "locksAll": "Blocchi (tutti)",
@@ -98,6 +100,7 @@
   "readingBotsLearned": "Lettura di ciò che hanno imparato i bot…",
   "recentNotes": "Note recenti",
   "redMarksKillsPink": "I segni rossi sono kill, quelli rosa cadute. Spazio avvia e mette in pausa.",
+  "redMarksKillsPink_cvd": "{{Kill}}: croci delle kill; {{fall}}: croci delle cadute, con una linea da dove stava il giocatore. Spazio avvia e mette in pausa.",
   "replay": "Replay",
   "rotatingButtons": "Pulsanti rotanti",
   "rotatingDoors": "Porte rotanti",
@@ -112,6 +115,7 @@
   "slipperyAreas": "Aree scivolose",
   "solidWallsEntities": "Muri solidi (entità)",
   "spawnPointsTOrange": "Punti di spawn (T arancione, CT blu), luci, oggetti, suoni e altri marcatori.",
+  "spawnPointsTOrange_cvd": "Punti di spawn (T: {{t}}, CT: {{ct}}), luci, oggetti, suoni e altri marcatori.",
   "spawnsItems": "Spawn e oggetti",
   "speed": "Velocità",
   "spinningParts": "Parti che girano",
@@ -179,6 +183,7 @@
   "corners": "Angoli",
   "pickAreaAnglesBots": "Scegli un'area per vedere gli angoli che i bot tengono d'occhio da lì; più chiaro = più importante.",
   "mapWalkableAreasBots": "La mappa delle aree percorribili che i bot usano per muoversi. Le aree a cui non porta nessun'altra area (isole) sono in rosso; i collegamenti a senso unico in arancione.",
+  "mapWalkableAreasBots_cvd": "La mappa delle aree percorribili che i bot usano per spostarsi. Aree a cui non porta nessun'altra area (isole): {{bad}}; collegamenti a senso unico: {{trap}}.",
   "yellowLineHeadingYellow": "La linea gialla è dove sta andando; un paletto giallo è un rumore che ha sentito.",
   "world": "il mondo",
   "cutOffRest_one": ", {{count}} isolata dal resto",
@@ -210,5 +215,7 @@
     "east": "Est",
     "south": "Sud",
     "west": "Ovest"
-  }
+  },
+  "playAll": "Riproduci tutto",
+  "knowledgeHow": "I bot ricavano la loro conoscenza della mappa (linee di tiro, coperture, angoli) dal nav ogni volta che la mappa gira con i bot: nel tuo gioco, su un server o nel Simulatore mappe. Ci vogliono pochi minuti e viene salvata man mano."
 }

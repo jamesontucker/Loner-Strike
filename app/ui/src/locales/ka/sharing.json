@@ -34,6 +34,7 @@
     "acceptedAnInvite": "მოწვევა მიღებულია",
     "madeAnInviteForA": "შეიქმნა მოწვევა მოდერატორისთვის",
     "typedInTheConsole": "კონსოლში ჩაიწერა: {{command}}",
+    "changedTheChatCommands": "შეცვალა ჩატის ბრძანებები",
     "changedTheModesInThe": "შეიცვალა რეჟიმები რეჟიმის კენჭისყრაში",
     "changedA5v5Match": "შეიცვალა 5v5 მატჩი",
     "sent": "გაიგზავნა: {{cmd}}",
@@ -48,7 +49,8 @@
     "mutedAPlayer": "მოთამაშე დადუმდა",
     "setFor": "{{cvar}} = {{value}}, რეჟიმი: {{mode}}",
     "setTo": "{{cvar}} = {{value}}",
-    "changedAModeSetting": "შეიცვალა რეჟიმის პარამეტრი"
+    "changedAModeSetting": "შეიცვალა რეჟიმის პარამეტრი",
+    "madeAChange": "შეიტანა ცვლილება"
   },
   "controlRoute": {
     "serviceUrl": "Service URL",

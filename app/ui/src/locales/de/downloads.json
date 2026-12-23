@@ -1,0 +1,192 @@
+{
+  "title": "Downloads",
+  "button": "Downloads",
+  "buttonLabel_one": "Downloads: {{count}} läuft, {{pct}} %",
+  "buttonLabel_other": "Downloads: {{count}} laufen, {{pct}} %",
+  "buttonWaiting": "Downloads: warten auf neuen Versuch",
+  "close": "Schließen",
+  "pause": "Pausieren",
+  "resume": "Fortsetzen",
+  "pausing": "Wird pausiert…",
+  "resuming": "Wird fortgesetzt…",
+  "pauseAll": "Alle pausieren",
+  "resumeAll": "Alle fortsetzen",
+  "cancel": "Download abbrechen",
+  "cancelling": "Wird abgebrochen…",
+  "cancelAsk": "{{name}}: Download abbrechen? Was bisher da ist ({{got}} von {{size}}), wird gelöscht, und die Funktion schaltet sich aus. Schalte sie wieder ein, um von vorn herunterzuladen.",
+  "pausedAt": "Pausiert bei {{pct}} %",
+  "of": "{{pct}} % von {{size}}",
+  "starting": "Startet…",
+  "paused": "Pausiert",
+  "retrying": "Verbindung abgebrochen. Versucht es erneut…",
+  "lowSpace": "Pausiert: wenig Speicherplatz. Das braucht {{need}} frei auf {{place}}, da sind {{free}}. Mach etwas Platz frei, dann geht es von selbst weiter.",
+  "lowSpaceShort": "Pausiert: wenig Speicherplatz",
+  "waitingRetry": "Wartet auf neuen Versuch: {{list}}",
+  "note": "Downloads laufen von selbst weiter, solange Loner-Strike offen ist, und machen beim nächsten Öffnen da weiter, wo sie aufgehört haben.",
+  "manage": "Downloads & Funktionen",
+  "nothing": "Gerade wird nichts heruntergeladen.",
+  "failed": "Die Downloads ließen sich nicht ändern.",
+  "what": {
+    "ai": "KI-Gespräche",
+    "speech": "das Sprachmodell",
+    "orders": "das Befehlsmodell",
+    "live": "das Stimmmodell für Live-Zeilen"
+  },
+  "page": {
+    "title": "Downloads & Funktionen",
+    "note": "Alles, was Loner-Strike für diesen Computer herunterlädt, an einem Ort. Dein Spiel und deine Server hier teilen es sich.",
+    "machine": "Dieser Computer: {{cores}} Threads · {{ram}} Arbeitsspeicher",
+    "machineGpu": "Dieser Computer: {{cores}} Threads · {{ram}} Arbeitsspeicher · {{gpu}}",
+    "noCard": "keine nutzbare Grafikkarte",
+    "loadFailed": "Die Downloads ließen sich nicht laden. Versuch es gleich nochmal.",
+    "runFull": "Komplettes Setup starten",
+    "autoOn": "Funktionen einschalten, wenn ihr Download fertig ist",
+    "autoOnNote": "Ist das aus, werden sie heruntergeladen und warten, bis du sie unter Spielen › Bots › KI & Sprache einschaltest.",
+    "switchesIn": "Schalte sie ein oder aus und ändere ihre Einstellungen unter <bots>Spielen › Bots › KI & Sprache</bots>.",
+    "downloaded": "Heruntergeladen",
+    "notDownloaded": "Nicht heruntergeladen",
+    "downloading": "Wird heruntergeladen… {{pct}} %",
+    "unpacking": "Wird entpackt…",
+    "download": "Herunterladen",
+    "downloadSize": "{{size}} herunterladen",
+    "remove": "Entfernen",
+    "removing": "Wird entfernt…",
+    "starting": "Startet…",
+    "switching": "Wechselt…",
+    "saving": "Speichert…",
+    "ai": "KI-Gespräche",
+    "aiNote": "KI-gestützte Gespräche: Bots antworten wie echte Spieler und verstehen, worum du sie bittest.",
+    "aiRemoveAsk": "{{name}} ({{size}}) von diesem Computer entfernen? KI-Gespräche sind aus, bis du es wieder herunterlädst.",
+    "speech": "Sprachmodell",
+    "speechNote": "Für „Mit den Bots reden“ und Sprachbefehle auf deinen Servern hier.",
+    "speechRemoveAsk": "Das Sprachmodell entfernen? Sprachbefehle gehen auf jedem Server hier aus, und „Mit den Bots reden“ auch.",
+    "orders": "Befehlsmodell",
+    "ordersNote": "Kommt mit KI-Gesprächen oder dem Sprachmodell: Bots verstehen Befehle, egal wie sie formuliert sind.",
+    "ordersRemoveAsk": "Das Befehlsmodell ({{size}}) entfernen? Bots folgen weiter den Befehlen, die sie kennen.",
+    "pack": "Bot-Stimmen-Pack",
+    "packNote": "Die Stimmen der Bots. Es kommt auch von selbst, wenn du zum ersten Mal ein Spiel hostest.",
+    "packNotYet": "Noch nicht verfügbar",
+    "live": "Stimmmodell für Live-Zeilen",
+    "liveNote": "Erzeugt die Zeilen, die das Stimmen-Pack nicht hat, in der eigenen Stimme des Bots. Läuft nur, während hier ein Spiel gehostet wird.",
+    "liveRemoveAsk": "Das Stimmmodell ({{size}}) entfernen? Live-Zeilen gehen aus. Das Stimmen-Pack bleibt.",
+    "kept": "Für Neuinstallationen behaltene Mods und Maps",
+    "keptNote": "Damit eine Neuinstallation sie nicht nochmal herunterlädt.",
+    "light": "Leicht",
+    "full": "Voll",
+    "base": "Basis",
+    "small": "Klein",
+    "big": "Groß",
+    "size": "{{name}} {{size}}"
+  },
+  "fit": {
+    "rec": "Empfohlen für diesen Computer",
+    "ok": "Läuft auf diesem Computer",
+    "slow": "Langsam auf diesem Computer"
+  },
+  "fitWhy": {
+    "card": "Am besten mit Grafikkarte",
+    "apple": "Läuft auf der Grafik des Chips",
+    "measured": "Wie auf diesem Computer gemessen",
+    "memory": "Braucht auf dem Mac 16 GB Arbeitsspeicher",
+    "small-card": "Die Grafikkarte ist dafür zu klein",
+    "no-card": "Braucht eine nutzbare Grafikkarte"
+  },
+  "linkGetMore": "KI-Funktionen und andere Downloads: Downloads & Funktionen",
+  "linkBots": "Downloads, Größen und Entfernen: Einstellungen › Downloads & Funktionen",
+  "specs": {
+    "needs": "Was es braucht:",
+    "here": {
+      "rec": "Läuft gut auf diesem Computer:",
+      "ok": "Läuft auf diesem Computer:",
+      "slow": "Langsam auf diesem Computer:",
+      "no": "Läuft nicht auf diesem Computer:"
+    },
+    "why": {
+      "measured": "ein Befehl hat hier {{ms}} ms gedauert.",
+      "card": "es läuft auf der Grafikkarte ({{gpu}}).",
+      "cpu": "es läuft auf dem Prozessor ({{cores}} Threads).",
+      "few-threads": "{{cores}} Threads, also etwas langsamer.",
+      "apple": "ein Apple-Chip mit 16 GB schafft es schnell.",
+      "not-measured": "es wird gewählt, sobald das kleine hier gelaufen ist und gezeigt hat, dass es schnell genug ist.",
+      "fits": "{{cores}} Threads und {{ram}} Arbeitsspeicher.",
+      "full-fits": "es schafft auch Voll, das besser redet.",
+      "below-min": "{{cores}} Threads und {{ram}} Arbeitsspeicher liegen unter dem, was es braucht.",
+      "near-min": "{{cores}} Threads und {{ram}}: genug, etwas unter der Empfehlung.",
+      "any": "es läuft nichts, die Zeilen sind vorab erzeugt.",
+      "no-avx2": "der Prozessor hat kein AVX2 (Intel vor 2013, AMD vor 2015).",
+      "live": {
+        "measured": "eine hier erzeugte Zeile kam rechtzeitig.",
+        "apple": "ein Apple-Chip mit 16 GB erzeugt eine Zeile in etwa einer halben Sekunde.",
+        "memory": "ein Mac braucht dafür 16 GB Arbeitsspeicher.",
+        "card": "{{gpu}} hat genug Platz dafür.",
+        "small-card": "{{gpu}} hat dafür zu wenig eigenen Speicher; auf dem Prozessor dauert eine Zeile etwa 5 s.",
+        "no-card": "es gibt keine nutzbare Grafikkarte; auf dem Prozessor dauert eine Zeile etwa 5 s.",
+        "measuredSlow": "eine hier erzeugte Zeile hat über 3 s gedauert, also sagen Bots die Zeilen aus dem Pack und tippen den Rest."
+      }
+    },
+    "more": "Minimum, Empfehlung und langsamere Computer",
+    "min": "Minimum:",
+    "rec": "Empfohlen:",
+    "weaker": "Auf einem langsameren Computer:",
+    "measured": "Gemessen auf:",
+    "estimated": "(aus den Messungen geschätzt)",
+    "feature": {
+      "orders_small": {
+        "name": "Befehle verstehen (klein)",
+        "short": "Läuft auf den meisten PCs. Eine Grafikkarte macht es schneller, ist aber nicht nötig.",
+        "min": "Ein Prozessor mit AVX2 (Intel ab 2013, AMD ab 2015), 2 freie Threads und 4 GB Arbeitsspeicher; 0,4 GB Speicherplatz. Keine Grafikkarte nötig.",
+        "rec": "4 Threads und 8 GB oder irgendeine Grafikkarte mit 1 GB frei: Befehle werden in deutlich unter einer halben Sekunde verstanden.",
+        "weaker": "Ein Befehl, der nicht innerhalb von 1,5 s verstanden wird, geht an den eingebauten Phrasen-Abgleich des Spiels, so dass einfache Befehle wie „hold B“ oder „rush A“ weiter funktionieren. Ohne AVX2 liest der Phrasen-Abgleich jeden Befehl."
+      },
+      "orders_big": {
+        "name": "Befehle verstehen (groß)",
+        "short": "Versteht mehr. Am besten mit einer Grafikkarte mit 2 GB frei oder einem Apple-Chip mit 16 GB.",
+        "minDisk": "Ein Prozessor mit AVX2, 4 Threads und 8 GB Arbeitsspeicher; {{disk}} Speicherplatz.",
+        "rec": "Eine Grafikkarte mit 2 GB frei (etwa 40 ms pro Befehl) oder ein Apple-Chip mit 16 GB. Nur auf dem Prozessor dauert es 0,6 bis 1,3 s.",
+        "weaker": "Es wird nur gewählt, wo es in etwa einer Sekunde antwortet; sonst wird das kleine genutzt, und ein Befehl, der nicht in 1,5 s verstanden wird, geht an den Phrasen-Abgleich."
+      },
+      "ai_light": {
+        "name": "KI-Gespräche (Leicht)",
+        "short": "Läuft auf den meisten PCs der letzten zehn Jahre: 4 Threads und 8 GB Arbeitsspeicher.",
+        "min": "4 Prozessor-Threads und 8 GB Arbeitsspeicher (im Betrieb braucht es etwa 1,2 bis 1,6 GB); 0,55 GB Speicherplatz. Keine Grafikkarte nötig: es läuft auf jedem 64-Bit-Prozessor und wählt den schnellsten Build dafür.",
+        "rec": "8 Threads: eine Antwort in etwa 1 bis 2,5 s. Auf einer Grafikkarte mit genug Platz (Vulkan: NVIDIA, AMD oder Intel; etwa 1 GB neben Live-Zeilen und dem Befehlsmodell) etwa 0,2 s. Ein Apple-Chip antwortet in etwa einer Zehntelsekunde.",
+        "weaker": "Eine Antwort, die nicht rechtzeitig fertig ist, wird durch eine geschriebene Zeile ersetzt, so dass Bots immer antworten; auf einem langsameren Computer sind mehr davon geschriebene Zeilen."
+      },
+      "ai_full": {
+        "name": "KI-Gespräche (Voll)",
+        "short": "Braucht einen starken Prozessor (12 Threads und 16 GB Arbeitsspeicher, 16 Threads empfohlen) oder eine Grafikkarte mit etwa 2 GB frei.",
+        "min": "6 Kerne / 12 Threads und 16 GB Arbeitsspeicher (im Betrieb braucht es etwa 2,7 GB); 1,3 GB Speicherplatz. Keine Grafikkarte nötig.",
+        "rec": "Eine Grafikkarte mit etwa 2 GB frei neben Live-Zeilen und dem Befehlsmodell: eine Antwort in etwa 0,25 s. Auf dem Prozessor 8 Kerne / 16 Threads und 16 GB oder mehr: etwa 1,5 bis 3 s. Ein Apple-Chip antwortet in etwa 0,2 s.",
+        "weaker": "Unter 12 Threads oder 16 GB läuft es noch, aber Antworten kommen langsamer und mehr davon werden geschriebene Zeilen: dort ist Leicht die bessere Wahl."
+      },
+      "voices_pack": {
+        "name": "Bot-Stimmen (das Stimmen-Pack)",
+        "short": "Läuft auf jedem Computer: die Zeilen sind vorab erzeugt.",
+        "minDisk": "Jeder Computer; {{disk}} Speicherplatz.",
+        "rec": "Jeder Computer.",
+        "weaker": "Nichts muss laufen: die Zeilen werden so abgespielt, wie sie sind."
+      },
+      "voices_live": {
+        "name": "Live-Zeilen",
+        "short": "Braucht eine Grafikkarte mit 4 GB (6 GB empfohlen) oder einen Apple-Chip mit 16 GB.",
+        "min": "Eine Grafikkarte mit 4 GB eigenem Speicher (NVIDIA, AMD oder Intel, über Vulkan) oder ein Apple-M-Chip mit 16 GB; 2,3 GB Speicherplatz.",
+        "rec": "Eine Grafikkarte mit 6 GB oder mehr: eine Zeile in etwa einer halben Sekunde (0,7 s im Match auf einer RTX 2080 Ti). Ein Apple-M-Chip mit 16 GB oder mehr: etwa 0,5 s.",
+        "weaker": "Auf dem Prozessor dauert eine Zeile etwa 5 s, zu langsam für live: Bots sagen, was das Stimmen-Pack hat, und tippen den Rest. Dauert eine Zeile hier über 3 s, schalten sich Live-Zeilen von selbst wieder aus."
+      },
+      "speech_base": {
+        "name": "Mit den Bots reden (Basis)",
+        "short": "Läuft auf den meisten PCs: ein Prozessor ab 2015 (mit AVX2).",
+        "min": "Ein Prozessor mit AVX2 (Intel ab 2013, AMD ab 2015) und 4 Threads; 0,15 GB Speicherplatz. Keine Grafikkarte nötig.",
+        "rec": "8 Threads oder mehr: eine kurze Zeile wird in etwa 0,25 bis 0,4 s erkannt. Mit Grafikkarte (Vulkan: NVIDIA, AMD oder Intel) etwa eine Zehntelsekunde.",
+        "weaker": "Mit weniger Threads dauert es länger, bis das Gesagte erscheint (etwa 0,7 s bei 2). Ohne AVX2 läuft es nicht: tipp deine Befehle stattdessen."
+      },
+      "speech_small": {
+        "name": "Mit den Bots reden (Klein)",
+        "short": "Versteht mehr Wörter richtig. Braucht 16 Threads (24 empfohlen) oder eine Grafikkarte.",
+        "min": "16 Prozessor-Threads mit AVX2; 0,2 GB Speicherplatz.",
+        "rec": "Eine Grafikkarte (Vulkan: NVIDIA, AMD oder Intel): eine kurze Zeile in etwa 0,1 s (0,3 s im Match, das Zeilenende eingerechnet). Auf dem Prozessor, mit 24 Threads oder mehr: etwa 0,7 s.",
+        "weaker": "Unter 16 Threads dauert es etwa 2 s, bis eine Zeile ankommt: Dort ist Base die bessere Wahl."
+      }
+    }
+  }
+}

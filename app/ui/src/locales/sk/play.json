@@ -5,7 +5,11 @@
     "note": "Každý režim si pamätá vlastné nastavenia. Na každej karte vidíš, ako dobre ho boti <nowrap>hrajú.</nowrap>",
     "getMore": "Získať ďalšie režimy",
     "pick": "Vyber režim",
-    "community": "Ďalšie režimy z Komunity →"
+    "community": "Ďalšie režimy z Komunity →",
+    "search": "Hľadať režimy",
+    "recent": "Nedávno hrané",
+    "all": "Všetky režimy",
+    "noMatch": "Žiadny režim nezodpovedá „{{q}}“."
   },
   "launch": {
     "opening": "Otváranie hry {{game}}…",
@@ -17,8 +21,7 @@
     "restarting": "Reštartovanie hry {{game}}…",
     "restartingOn": "Reštartovanie hry {{game}} na mape {{map}}…",
     "startAgain": "Stále sa neotvorila? Spustiť znova",
-    "restartPlayMode": "Reštartovať hru {{game}} a hrať režim {{mode}} na mape {{map}}",
-    "restartPlay": "Reštartovať hru {{game}} a hrať mapu {{map}}",
+    "restartAndPlay": "Reštartovať a hrať",
     "playMode": "Hrať režim {{mode}} na mape {{map}}",
     "play": "Hrať mapu {{map}}",
     "restartingShort": "Reštartovanie…",
@@ -43,14 +46,10 @@
   "start": {
     "title": "Spustiť hru",
     "openOnComputer": "Hra {{game}} je otvorená na počítači. Tam spusti hru z jej menu New Game, alebo ju zavri a spusti hru tu.",
-    "openNotHosting": "Hra {{game}} je otvorená, ale nehostuje hru. Vyber všetko tu a Loner-Strike ju reštartuje rovno do tvojej hry, alebo spusti hru z jej menu New Game.",
-    "intro": "Vyber režim, mapu a botov. Loner-Strike spustí hru a sám sa pripojí.",
     "openMods": "Otvoriť Módy",
     "stuck": "Stále sa nepripája? Oprav to na stránke Módy.",
-    "fineTune": "Dolaď to v sekciách <bots>Boti</bots>, <rules>Pravidlá</rules> alebo <addons>Doplnky</addons> a čokoľvek neskôr zmeň tu alebo v hre klávesom F3.",
-    "or": "Alebo",
-    "openingLower": "otváranie hry {{game}}…",
-    "openMenu": "otvoriť hru {{game}} do hlavného menu"
+    "more": "Ďalšie: <bots>Boti</bots>, <rules>Pravidlá</rules>, <addons>Doplnky</addons>",
+    "openMainMenu": "Otvoriť hlavné menu"
   },
   "field": {
     "mode": "Režim",
@@ -58,21 +57,16 @@
     "modesFailed": "Režimy sa nepodarilo načítať",
     "retry": "Skúsiť znova",
     "loadingModes": "Načítavanie režimov…",
-    "modeInfo": "Režim, v ktorom sa hra spustí. Každý režim si pamätá vlastné nastavenia a v hre ho môžeš prepnúť.",
     "map": "Mapa",
-    "mapInfo": "Najprv nedávno hrané a obľúbené mapy, potom mapy robené pre tento režim. Otvor zoznam a píš, ak chceš hľadať.",
     "timeLimit": "Časový limit",
-    "timeLimitInfo": "Ako dlho sa hrá jedna mapa, kým príde ďalšia. Pri voľbe „Žiadny“ sa hrá, kým mapu nezmeníš.",
     "asMode": "Podľa režimu",
     "none": "Žiadny",
     "noBots": "Žiadni",
     "minutes": "{{n}} min",
     "friendlyFire": "Friendly fire",
-    "friendlyFireInfo": "Zap.: guľky a granáty zraňujú aj vlastný tím.",
     "off": "Vyp.",
     "on": "Zap.",
     "bots": "Boti",
-    "botsInfo": "Koľko botov hrá. Každý zaberá slot hráča, tak nechaj miesto pre kamošov.",
     "difficulty": "Obtiažnosť botov",
     "difficultyInfo": "Akí múdri sú boti: ako dobre vnímajú okolie, ich taktika, ako sa hýbu ako tím. Mierenie a reakcie určuje štýl botov. Ťažká sedí väčšine štýlov botov.",
     "level": {
@@ -82,11 +76,25 @@
       "expert": "Expert"
     },
     "style": "Štýl botov",
-    "styleInfo": "Ako boti mieria, reagujú a správajú sa: od nováčikov po podozrivo dobrých. Zmiešané lobby dá každému botovi vlastnú úroveň, ako na skutočnom serveri."
+    "styleGroup": {
+      "1": "Na pohodu",
+      "2": "Ako skutočný server",
+      "3": "Dobrí hráči",
+      "4": "Veľmi ťažké"
+    },
+    "botsSame": "Rovnaké ako na stránke <bots>Boti</bots> · zmeny platia po spustení hry"
+  },
+  "rules": {
+    "line": "Pravidlá: {{time}}, {{fire}}",
+    "asMode": "časový limit režimu",
+    "noLimit": "bez časového limitu",
+    "fireOn": "friendly fire zapnutý",
+    "fireOff": "friendly fire vypnutý"
   },
   "jump": {
     "title": "Rovno do hry",
-    "note": "Spustí sa hneď s nastaveniami vyššie."
+    "note": "Spustí sa hneď s nastaveniami vyššie.",
+    "noneForMode": "Pre režim {{mode}} zatiaľ nie sú žiadne mapy. Mapy preň: <link>Získať mapy</link>."
   },
   "live": {
     "changingMap": "Zmena mapy na {{map}}…",
@@ -98,9 +106,14 @@
     "playIt": "Hrať",
     "loadingPreset": "Načítavanie predvoľby „{{name}}“…",
     "gameMode": "Herný režim",
+    "switchMode": "Prepnúť režim…",
     "reloads": "Prepnutie znova načíta mapu.",
     "changeMapAsk": "Zmeniť mapu na {{map}}? Všetci hráči sa presunú na ňu.",
-    "changeMap": "Zmeniť mapu"
+    "changeMap": "Zmeniť mapu",
+    "keyOverlay": "V hre otvorí {{key}} overlay: boti, rozkazy, kolo a mapy bez odchodu z hry. <link>Nastavenia › Overlay</link>",
+    "keyMenu": "V hre otvorí {{key}} Menu v hre od Loner-Strike. <link>Nastavenia › Overlay</link>",
+    "keyTaken": "{{key}} už v tvojej hre robí „{{cmd}}“, takže overlay zatiaľ nemá kláves: <link>vyber iný v „Nastavenia › Overlay“</link>.",
+    "keyOff": "Kláves overlayu je vypnutý: napíš v hre /overlay alebo <link>zapni kláves v „Nastavenia › Overlay“</link>."
   },
   "maps": {
     "recent": "Nedávno hrané",
@@ -110,14 +123,20 @@
     "forThisMode": "Mapy pre tento režim",
     "search": "Hľadať mapy",
     "label": "Mapy",
-    "noMatchGetMore": "Žiadna mapa nezodpovedá. Ďalšie nájdeš v sekcii <link>Získať ďalšie</link>.",
+    "noMatchGetMore": "Žiadna mapa nezodpovedá. Ďalšie nájdeš cez <link>Získať mapy</link>.",
     "favorite": "obľúbená",
-    "recentShort": "Nedávne"
+    "recentShort": "Nedávne",
+    "otherMaps": "Ostatné mapy",
+    "showAll": "Zobraziť všetky mapy",
+    "includeZm": "Zahrnúť staré escape mapy zm_",
+    "zmEscapeTag": "zm_ escape",
+    "notForModeTry": "Mapa {{map}} nie je robená pre režim {{mode}}, takže sa na nej nemusí hrať dobre. Skús <pick>{{other}}</pick>.",
+    "notForModeGet": "Mapa {{map}} nie je robená pre režim {{mode}}, takže sa na nej nemusí hrať dobre. Mapy preň: <link>Získať mapy</link>."
   },
   "switch": {
     "noFavorites": "Zatiaľ žiadne obľúbené mapy. Označ mapy hviezdičkou na <link>stránke Mapy</link>.",
     "noRecent": "Zatiaľ žiadne hrané mapy.",
-    "noMaps": "Zatiaľ žiadne mapy. Nejaké získaš v sekcii <link>Získať ďalšie</link>.",
+    "noMaps": "Zatiaľ žiadne mapy. Nejaké získaš cez <link>Získať mapy</link>.",
     "label": "Hrať režim {{mode}}",
     "same": "Tento režim práve hráš. Vyber mapu, na ktorú chceš prejsť.",
     "pick": "Vyber mapu, na ktorej ho chceš hrať. Režim si pamätá vlastné nastavenia.",

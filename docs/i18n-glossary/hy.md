@@ -344,3 +344,132 @@ English. Bot command examples (go b, rush a) stay English.
 | deprecated / tag / forward, native, include | հնացած / tag / kept Latin | compiler explanations; code tokens stay |
 | creature type / weight / wave line | տեսակ / կշիռ / «ալիք N» տող | |
 | inserted names in checks | noun after the name: «{{name}} ֆունկցիան», «{{name}} փոփոխականը», տող {{row}} | never «{{name}}»-ը |
+
+## 2.0 terms
+
+| English | Հայերեն | Notes |
+|---|---|---|
+| Career (mode, a career save) | Career | never inflected, never translated; helper noun: «Career ռեժիմ», «այս Career խաղը», «նոր Career խաղ», «Career խաղեր» (Careers list) (app-02) |
+| clan / clan tag / clan fund | կլան / կլանի թեգ / կլանի դրամարկղ | chip in = փող գցել (UI: «գցել դրամարկղ») (app-02) |
+| night / match night / rest night / off-night | երեկո / մատչի երեկո / հանգստի երեկո / մարզման երեկո | night = one evening's game, never գիշեր; off-night ≠ rest night (app-02) |
+| scrim | միքս | glossary row; scrim reputation = միքսերի համբավ (app-02) |
+| Play it / Watch / Let bots play | Խաղալ / Դիտել / Թող բոտերը խաղան | one exact label everywhere Let bots play is quoted (app-02) |
+| season / week / match week | սեզոն / շաբաթ / խաղային շաբաթ | (app-02) |
+| forfeit | տեխնիկական պարտություն | (app-02) |
+| Consequences: Relaxed / Standard / Hardcore | Հետևանքներ՝ Հանգիստ / Ստանդարտ / Հարդքոր | badges «Նախկինում Հարդքոր» (app-02) |
+| Pace: Your own pace / Real time | Տեմպ՝ Քո տեմպով / Իրական ժամանակ | (app-02) |
+| Rival skill: Gentle / Normal / Steep | Մրցակիցների ուժը՝ Մեղմ / Սովորական / Կտրուկ | (app-02) |
+| Living world: Focused / Lively / Full | Կենդանի աշխարհ՝ Կենտրոնացած / Աշխույժ / Լրիվ | (app-02) |
+| Locker room / memories / Locker room memory | Հանդերձարան / հիշողություններ / Հանդերձարանի հիշողություն | page name capitalised; the memory label is one exact form (app-02) |
+| Tryouts / Transfers / ringer / bench | Փորձախաղեր / Տրանսֆերներ / ռինգեր / պահեստ (պահեստային) | ringer = one-night stand-in, explained in glossary.ringer (app-02) |
+| Captain / Coach / caller (IGL) | Կապիտան / Մարզիչ / քոլեր (IGL) | the coach (reviewer) = մարզիչ too (app-02) |
+| positions Entry, AWPer, Lurker, Support, Anchor | kept English | (app-02) |
+| morale / form / nerve / tired | տրամադրություն / ֆորմա / նյարդեր / հոգնած | (app-02) |
+| table / playoffs / semifinal / final | աղյուսակ / փլեյ-օֆֆ / կիսաեզրափակիչ / եզրափակիչ | (app-02) |
+| Weekend cup / Regional cups | Շաբաթ-կիրակիի գավաթ / Տարածաշրջանային գավաթներ | (app-02) |
+| promotion / relegation | բարձրացում / իջեցում (դուրս մնալ) | (app-02) |
+| Hall of Fame / Legacy / finale / Graveyard | Փառքի սրահ / Ժառանգություն / Ֆինալ / Գերեզմանոց | (app-02) |
+| Trophy cabinet / Scoreboards (Scrapbook page) | Գավաթների պահարան / Հաշվի աղյուսակներ | (app-02) |
+| Gear / Away / Make a player | Սարքավորումներ / Բացականեր / Ստեղծել խաղացող | (app-02) |
+| Co-op | Համատեղ խաղ (co-op) | (app-02) |
+| Tonight's five / the five | Այսօրվա հնգյակը / հնգյակը | the team's five, not a grenade lineup (app-02) |
+| grenade lineup | նռնակի նետում | a throw, not the team lineup (app-02) |
+| Practice / Dry run / Practice match / sparring clan | Մարզում / Փորձնական անցում / Մարզական խաղ / սպարինգ կլան | (app-02) |
+| Tactics / plan / Plan trail | Տակտիկա / պլան / Պլանի հետք | (app-02) |
+| Quick play / Match reviews | Արագ խաղ / Խաղերի վերլուծություն | (app-02) |
+| Overlay / In-game menu / borderless window | Օվերլեյ / Խաղի ներսի մենյու / առանց շրջանակի պատուհան | (app-02) |
+| knockback / recoil | հետշպրտում / հետհարված | different words (app-02) |
+| Weapon Studio / Class Studio / Skin Studio | Զենքերի ստուդիա / Կլասերի ստուդիա / Սկինների ստուդիա | like Արարածների ստուդիա (app-02) |
+| IRC system line: topic shown / topic change | Թեման՝ «…» / Թեման փոխվեց՝ «…» | one fixed format (app-02) |
+| IRC system line: nick change | * {{name}} մականունը փոխեց՝ {{new}} | one fixed format (app-02) |
+| IRC system line: away | {{name}} բացակա է՝ «…» (no message: {{name}} բացակա է) | one fixed format (app-02) |
+| IRC system line: join / part / quit | {{name}} միացավ ալիքին (կլանին) / {{name}} լքեց ալիքը (կլանը) / {{name}} դուրս եկավ (Quit: …) | one fixed format (app-02) |
+| [league] admin lines | formal, full letters, դուք to clans | (app-02) |
+| Home / Week / Team / League / Web / Clan (career tabs) | Գլխավոր / Շաբաթ / Թիմ / Լիգա / Վեբ / Կլան | (app-01) |
+| Career settings / Custom world | Career կարգավորումներ / Սեփական աշխարհ | (app-01) |
+| hidden server / Match simulation | թաքնված սերվեր / Մատչերի սիմուլյացիա (Արագ / Թեթև / Հավասարակշռված / Լրիվ) | (app-01) |
+| roster / roster lock / Played together | կազմ / կազմի փակում / Միասին խաղացած | (app-01) |
+| rival / rivalry | ոխերիմ մրցակից (short մրցակից) / մրցակցություն | (app-01) |
+| Grudge / Derby (tag, label, HLTV reason) | Ոխ / Դերբի | rematch = ռևանշ, never for Grudge (app-01) |
+| Bot friends / bring / Always bring | Բոտ-ընկերներ / բերել / Միշտ բերել | one friend «ընկեր» (app-01) |
+| Memory / Bots remember you / forget / Forget me / Clear all | Հիշողություն / Բոտերը հիշում են քեզ / Մոռանալ / Մոռանալ ինձ / Մաքրել ամբողջը | (app-01) |
+| Men and women / Talk vs type | Տղամարդիկ և կանայք / Խոսել թե գրել | (app-01) |
+| Bot voices / voice pack / pack lines / live lines / voice model | Բոտերի ձայներ / ձայնային փաթեթ / փաթեթի տողեր / կենդանի տողեր / ձայնային մոդել | (app-01) |
+| Mic spammers / Soundboard | Միկրոֆոնի սպամերներ / Սաունդբորդ | (app-01) |
+| trade (avenge a teammate) | թրեյդ (թրեյդ անել) | (app-01) |
+| stats Aim / Reflexes / Nerve / Teamwork / Utility / Aggression | Այմ / Ռեակցիա / Նյարդեր / Թիմային խաղ / Նռնակներ / Ագրեսիա | (app-01) |
+| player card / points budget | խաղացողի քարտ / միավորների բյուջե | (app-01) |
+| IRC system line: nick change (exact) | * {{name}} մականունը փոխեց՝ {{name}}\|bench | follows app-02's format (app-01) |
+| IRC channel / Now talking in | ալիք («#findclan ալիքում») / Այժմ զրուցում ես՝ {{chan}} | channel names never take endings (app-01) |
+| Playbook (Tactics tab; "era playbooks") | Պլեյբուք (which plan in which round); era playbooks = դարաշրջանի տակտիկաներ | (app-04) |
+| invalid solid / Triangulate | անվավեր մարմին / Եռանկյունացնել (Եռանկյունացվում է…) | editor; menu path «Խմբագրել › Եռանկյունացնել անվավեր մարմինները» (app-04) |
+| Terrain (editor tool) / sculpt / heightmap | Տեղանք / քանդակել / բարձրությունների քարտեզ | sculpt/paint brush = վրձին (not բրաշ) (app-04) |
+| surf ramp (Ramp tool) | սերֆի ռամպ («Ռամպ» գործիք) | (app-04) |
+| Quick bot test / Weapon test / Timings | Բոտերի արագ թեստ / Զենքի թեստ / Ժամանակներ | (app-04) |
+| decal / sky box / texture lights / compile profile / switch | դեկալ / երկնքի տուփ / տեքստուրային լույսեր / կոմպիլյացիայի պրոֆիլ / սվիչ | editorParity (app-04) |
+| IRC system line: mode | * {{name}} սահմանեց mode +m | mIRC mode lines; LonerBot lines the same (app-04) |
+| nav hubs Play / Host / Create / Library / Community | Խաղալ / Հոսթինգ / Ստեղծել / Գրադարան / Համայնք | paths quote them: «Հոսթինգ › Նոր սերվեր», «Գրադարան › Սկիններ և մոդելներ» (app-06) |
+| Get maps & more (page, nav:section.more) | Քարտեզներ և ավելին | replaces «Ստանալ ավելին»; Create (nav:section.tools) = Ստեղծել (app-06) |
+| Jump to (settings/app search) | Անցնել | = the editor's shipped Go to label (app-06) |
+| nodes On Weapon Fire / On Weapon Hit / On Projectile Land / Set Class | Զենքը կրակեց / Զենքը դիպավ / Արկը պայթեց / Սահմանել կլասը | distinct from shipped Weapon Fired «Խաղացողը կրակեց», Projectile Hit «Արկը դիպավ» (app-06) |
+| Downloads & features (Settings page) | Ներբեռնումներ և հնարավորություններ | AI features = AI հնարավորություններ (app-06) |
+| skin recolor modes Tint / Hue / Color; sticker; Mirror | Երանգավորում / Գունային տոն / Գույն; սթիքեր; Հայելային | Skin Studio; apply = դնել խաղում, take out = հանել (app-06) |
+| finale (the story's last season) | Ֆինալ («ֆինալից հետո») | replaces my earlier «վերջին սեզոն» note (app-02) |
+| Crest & tag / crest / jersey / patch | Զինանշան և թեգ / զինանշան / մարզաշապիկ / կարկատան | path «Կլան › Զինանշան և թեգ» (app-02) |
+| PUG / #pickup games / poaching | PUG / պիկապ խաղեր / որսորդություն (խաղացողների) | (app-02) |
+| map pool / tier (league editor) | քարտեզների ցանկ / մակարդակ | not «փուլ» (app-02) |
+| highlights / milestone / Hall of Fame round | հայլայթներ / հանգրվան / Փառքի սրահ | (app-02) |
+| forfeit vs no-show | տեխնիկական պարտություն / չներկայացում | (app-02) |
+| Trophies (menu) vs Cups | Մրցանակներ / Գավաթներ | (app-02) |
+| overrule (a call) | վերացնել որոշումը | suggest = առաջարկել (app-02) |
+| Scouting (tab) / scouting report / scout | Հետախուզում / հետախուզական հաշվետվություն / հետախուզել | (app-01) |
+| Recruit (page) / sign (a candidate) / candidate | Հավաքագրում / վերցնել կլան («Վերցնել կլան» button) / թեկնածու | Recruit as app-02's menu.recruit (app-01) |
+| reputation / cheating claim / verdict Cleared / Not proven / Guilty | համբավ / չիթի մեղադրանք / Արդարացված / Չապացուցված / Մեղավոր | (app-01) |
+| {{cup}} / {{top}} / {{worldLan}} helper nouns | «{{cup}} մրցաշարը», «{{top}} լիգայի չեմպիոնը», «{{worldLan}} մրցաշարը» / «{{worldLan}} LAN-ում» | never suffix on the placeholder (app-01) |
+| wild card / map veto / strike (a map) | ուայլդ քարտ / քարտեզների վետո / հանել (քարտեզը) | (app-01) |
+| worn out / rest night / Rest (button) | ուժասպառ / հանգստի երեկո / Հանգստանալ | (app-01) |
+| Looks (window) / Photo / Model / Voice | Արտաքին / Լուսանկար / Մոդել / Ձայն | as app-02's looks:* (app-01) |
+| Career settings › Storage (path) | «Career կարգավորումներ › Պահոց» | = career:menu.storage (app-01) |
+| boss / you in chat | շեֆ («շեֆը 1v3 հանեց») | Career chat calls the player boss (app-01) |
+| class / power / ability / stock player | կլաս (կլասեր) / ուժ / ունակություն / ստանդարտ խաղացող | SUPERSEDED, see CORRECTION below (exact English): was Latin translit «Im {{name}}», «Im klas», «Im unakutyun», «Im ararats» (app-03) |
+| Lineup (Career step) / Scout them | Կազմ / Հետախուզել | (app-03) |
+| Jailbreak warden / guard / prisoner / cells | բանտապետ / պահակ / բանտարկյալ / խցեր | freeday, LR, KOS, freekill stay English (app-03) |
+| drill / Build a drill | վարժություն / Ստեղծել վարժություն | (app-03) |
+| coach buys full buy / eco / force / pistol round | ֆուլ բայ / էկո / ֆորս / պիստոլետ | (app-03) |
+| co-op officer / ready check | օֆիցեր / պատրաստության ստուգում | league table Խ / Հ / Պ / +/- (app-03) |
+| creature drops / resistance / flock / roost / volley / projectile | գցածներ / դիմադրություն / երամ / կախվել (առաստաղից) / համազարկ / արկ | (app-03) |
+| threads / graphics card / speech model / order model / phrase matcher | հոսք / վիդեոքարտ / խոսքի մոդել / հրամանների մոդել / արտահայտությունների համընկնիչ | tiers Light/Full = Թեթև/Լրիվ, Base/Small/Big stay English (app-03) |
+| map knowledge (bots) / work out | քարտեզի իմացություն / հաշվարկել | (app-03) |
+| custom weapon / Custom weapons (inspector) | ոչ ստանդարտ զենք / «Ոչ ստանդարտ զենքեր» | as health:wtWeaponNote and studio:inspector.weapons.title; node titles «Ստանալ ձեռքի ոչ ստանդարտ զենքը», «Խլել ոչ ստանդարտ զենքը», «Բացել ոչ ստանդարտ զենքերի մենյուն» (game-01/nodes) |
+| alt fire (weapons:trg.secondary) | երկրորդական կրակ | node «Օգտագործվեց երկրորդական կրակը»; other wpn events «Արկը հպվեց խաղացողին», «Արկը ետ ցատկեց», «Զենքի լիցքավորումը սկսվեց» (not «Զենքը լիցքավորվեց» = shipped Reloaded), «Զենքը վերցվեց ձեռքը», «Զենքը սպանեց», «Առարկան օգտագործվեց», «Ոչ ստանդարտ զենքը գնվեց» (nodes) |
+| power (Class Studio / weapon behavior) / Strength pin | ուժ (ուժեր) / Ուժգնություն | as app-03 classes:ab; nodes «Կիրառել ուժ», «Հանել ուժերը», «Ունի՞ ուժը» (nodes) |
+| power names Slow / Freeze / Burn / Poison / Mark (red glow) / Knockback / Heal / Speed / Shield / Damage boost / Invisible / Gravity / Double jump / Wall climb / Jetpack | Դանդաղեցում / Սառեցում / Այրում / Թունավորում / Նշում (կարմիր փայլ) / Հետշպրտում / Բուժում / Արագություն / Վահան / Վնասի ուժեղացում / Անտեսանելի / Ձգողություն / Կրկնակի ցատկ / Պատերով մագլցում / Ռեակտիվ ուսապարկ | Invisible, Jetpack, Freeze, Shield, Double jump, Wall climb as app-03 classes:preset; weapons:bh.* should match (nodes) |
+| class (Class Studio) / Set Class / Open Class Menu / Ability N | կլաս / «Սահմանել կլասը» / «Բացել կլասերի մենյուն» / Ունակություն N | BB/ZP zombie classes stay «դասեր» as shipped (nodes) |
+| hint spot kinds; Base spot | Քեմփի կետ, Սնայփերի կետ, Դիրքի կետ, Կոճակ, Ցատկ, Կքանստել, Խուսափելու գոտի (toolsCommon); Բազայի կետ | toolsCommon:baseSpot should be «Բազայի կետ» (nodes) |
+| Jailbreak node orders (Studio UI, not typed) | Բացել խցերը, Ազատ օր, Մնալ տեղում, Հետևել բանտապետին, Գնալ նշված կետ, Մրցավազք, Բռնցքամարտ, Simon says, Red light, green light, Վերջինն արձագանքողը, Պահմտոցի, Չեղարկել հրամանը | what players type stays English (no orders/hy.ini) (nodes) |
+| racer / lap / checkpoint (Race nodes) | մրցորդ / շրջան / ստուգակետ | KZ GMS keeps «Չեքփոինթներ» (nodes) |
+| GMS 2.0 labels: Bots use tactics / Shop prices / Plan trail / Talk vs type / Mic spammers / Bots remember you / Men and women | Բոտերն օգտագործում են տակտիկաներ (Երբեք/Երբեմն/Միշտ) / Խանութի գներ (Կես/Սովորական/1.5x/Կրկնակի) / Պլանի հետք / Խոսել թե գրել (Միշտ գրել/Հիմնականում գրել/Մի քիչ խոսել/Ինչպես փաբլիկում/Հիմնականում խոսել/Միշտ խոսել) / Միկրոֆոնի սպամերներ / Բոտերը հիշում են քեզ / Տղամարդիկ և կանայք (Միայն տղամարդիկ/Հիմնականում տղամարդիկ/Մի քանի կին/Կես առ կես/Միայն կանայք) | modeSettings (game-01) |
+| GMS mic spam: How many bots / How often they play / Music on the mic / Sound spam | Քանի բոտ (Հազվադեպ/Մի քանիսը/Շատ) / Որքան հաճախ են միացնում (Ժամանակ առ ժամանակ/Հաճախ/Անընդհատ) / Երաժշտություն միկրոֆոնով / Ձայների սպամ | rules:notes.gm_micspam_* quote these (game-01) |
+| GMS value words | On/Off Միացված/Անջատված, Yes/No Այո/Ոչ, None Չկա, Allowed Թույլատրված, (the game's) (խաղի ստանդարտ), (classic ZE) (դասական ZE), Xs X վրկ, after X X վրկ անց, Bots play anyway Բոտերն այնուամենայնիվ խաղում են, Wait for a person Սպասել իրական խաղացողի | game decimals stay 1.5x / 0.5 վրկ as shipped (game-01) |
+| Jailbreak node titles / freeday in nodes | «Պահակը դարձավ բանտապետ», «Հրաման տրվեց», «Բանտարկյալն ապստամբեց», «Պահակը freekill արեց», «Վերջին ցանկությունը սկսվեց / ավարտվեց», «Խցերը բացվեցին», «Տալ հրաման»; Freeday kept English | follows app-03's freeday/KOS/freekill rule; last request = Վերջին ցանկություն as shipped GMS (nodes) |
+| Base spot (hint kind, nodes) | Բազայի տեղ | = toolsCommon:baseSpot as already written; replaces «Բազայի կետ» in my hint row above (nodes) |
+| Get maps & more (nav:section.more) — CORRECTION | Քարտեզներ և ավելին | app-05 (the nav source) ships this; replaces my «Ստանալ քարտեզներ և ավելին» row above; quotes in app-03/app-04 that used the old row need the same text (app-06) |
+| CORRECTION (lead): default names | My {{name}} / My class / My ability / My creature / My weapon (exact English) | the game cannot draw Armenian; exact English as Hebrew ships, not a transliteration; replaces the "Im …" row above. Get maps & more = «Քարտեզներ և ավելին» everywhere (app-05 nav label) |
+| CORRECTION (lead): Match simulation 4th level | «Բոլոր մատչերը» (Every match) | not «Լրիվ» |
+| IRC system line: topic set by a named user / away with the client's * / part naming the channel / netsplit | * {{name}} թեման փոխեց՝ «…» / * {{name}} բացակա է՝ «…» (no name: * բացակա է՝ «…») / * {{name}} լքեց #clan ալիքը / * netsplit՝ … | same wording as the fixed formats above, only the * the English has is added (app-05) |
+| Named bots / regulars / Hobbies (Bot people tabs) | Անվանական բոտեր / մշտականներ / Հոբբիներ | hobby groups e.g. «Այլ խաղեր», «Քոնը» (app-05) |
+| Mic spam (per-bot setting) / By personality / Sound clips | Միկրոֆոնի սպամ / Ըստ բնավորության / Ձայնային կտորներ | Bots page setting stays «Միկրոֆոնի սպամերներ» (app-05) |
+| Practice page: Lineup library / rethrow / flash check / path preview / session / Review tab / era demos / book | Նետումների գրադարան / Կրկին նետել / Ֆլեշի ստուգում / Հետագծի նախադիտում / սեսիա / Վերլուծություն / Այն ժամանակվա դեմոներ / Պլեյբուք | prefire / retake / execute = պրեֆայր / ռետեյք / էքզեքյութ; sparring side = սպարինգ կողմ (app-05) |
+| overlay Pin / Unpin / Full app / Panel | Ամրացնել / Ապամրացնել / Ամբողջ հավելվածը / Վահանակ | (app-05) |
+| nav groups Content / Yours / In a game / Your game; Effects (funTitle); Bot memory page | Բովանդակություն / Քոնը / Խաղի ընթացքում / Քո խաղը; Էֆեկտներ; Բոտերի հիշողություն | Get maps (button/link) stays shipped «Ստանալ քարտեզներ» (app-05) |
+| test range (Weapon/Class Studio) | փորձադաշտ | alt fire = Երկրորդական կրակ, Telefrag kept (app-05) |
+| mod pack (a whole download) | փաթեթ (Փաթեթ tag) | (app-05) |
+| On Projectile Land (node) — CORRECTION | Արկը պայթեց | replaces «Արկը վայրէջք կատարեց» (too close to shipped «Վայրէջք կատարեց» / «Խաղացողը վայրէջք կատարեց»); it fires when the projectile goes off (validator game/nodes) |
+| Freeday in Studio nodes — CORRECTION | Ազատ օր | Studio choices aren't typed: «Ազատ օր» as shipped modeSettings; order/how codes (freeday…) and anything a player types stay English (validator game/nodes) |
+| fence (gamelimits, Linux sandbox) | ցանկապատ («խաղի ցանկապատը») | (rust-01) |
+| weapon logic / jump throw | զենքի տրամաբանություն (Logic graph = Տրամաբանության գրաֆ) / ցատկով նետում | (rust-01) |
+| base weapon / model sequence | հիմքի զենք / սեքվենս («թիվ {{index}} սեքվենսը») | (rust-01) |
+| default league / tier names (My League, Division 1, Tier {{n}}) | exact English | tier names are league names that may reach the game; like the lead's default-names correction (rust-01) |
+| On Projectile Bounce (node) — CORRECTION | Արկն ետ ցատկեց | -ն before a vowel as the shipped locale writes it; replaces «Արկը ետ ցատկեց» in the alt fire row (validator 2 game/nodes) |
+| CORRECTION (validator app-03): Jailbreak freeday | «ազատ օր» (Freeday, lead ruling) | replaces 'freeday … stay English' in the app-03 Jailbreak row; LR, KOS, freekill stay English; last request = «Վերջին ցանկություն»; sign a player = «վերցնել կլան» everywhere (app-03 v1) |
+| freeday (Jailbreak) — CORRECTION | ազատ օր | UI and help text say «ազատ օր» (lead ruling; chatlines use it); only what a player types stays English; replaces "freeday stays English" in the app-03 Jailbreak row (validator app-03) |

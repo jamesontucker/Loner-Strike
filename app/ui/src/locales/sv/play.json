@@ -5,7 +5,11 @@
     "note": "Varje läge minns sina egna inställningar. Varje kort visar hur bra bottarna <nowrap>spelar det.</nowrap>",
     "getMore": "Skaffa fler lägen",
     "pick": "Välj ett läge",
-    "community": "Fler lägen från Community →"
+    "community": "Fler lägen från Community →",
+    "search": "Sök lägen",
+    "recent": "Nyligen spelade",
+    "all": "Alla lägen",
+    "noMatch": "Inga lägen matchar ”{{q}}”."
   },
   "launch": {
     "opening": "Öppnar {{game}}…",
@@ -17,8 +21,7 @@
     "restarting": "Startar om {{game}}…",
     "restartingOn": "Startar om {{game}} på banan {{map}}…",
     "startAgain": "Öppnas det inte? Starta igen",
-    "restartPlayMode": "Starta om {{game}} och spela {{mode}} på {{map}}",
-    "restartPlay": "Starta om {{game}} och spela {{map}}",
+    "restartAndPlay": "Starta om och spela",
     "playMode": "Spela {{mode}} på {{map}}",
     "play": "Spela {{map}}",
     "restartingShort": "Startar om…",
@@ -43,14 +46,10 @@
   "start": {
     "title": "Starta ett spel",
     "openOnComputer": "{{game}} är öppet på datorn. Starta ett spel där från menyn ”New Game”, eller stäng det och starta ett här.",
-    "openNotHosting": "{{game}} är öppet men hostar inget spel. Välj allt här så startar Loner-Strike om det med ditt spel, eller starta ett från menyn ”New Game”.",
-    "intro": "Välj ett läge, en bana och bottarna. Loner-Strike startar spelet och ansluter av sig självt.",
     "openMods": "Öppna Moddar",
     "stuck": "Ansluter det fortfarande inte? Reparera det under ”Moddar”.",
-    "fineTune": "Finjustera under <bots>Bottar</bots>, <rules>Regler</rules> eller <addons>Tillägg</addons>, och ändra vad som helst senare, här eller med F3 i spelet.",
-    "or": "Eller",
-    "openingLower": "öppnar {{game}}…",
-    "openMenu": "öppna {{game}} till huvudmenyn"
+    "more": "Mer: <bots>Bottar</bots>, <rules>Regler</rules>, <addons>Tillägg</addons>",
+    "openMainMenu": "Öppna huvudmenyn"
   },
   "field": {
     "mode": "Läge",
@@ -58,21 +57,16 @@
     "modesFailed": "Kunde inte ladda lägen",
     "retry": "Försök igen",
     "loadingModes": "Laddar lägen…",
-    "modeInfo": "Läget som spelet startar i. Varje läge minns sina egna inställningar, och du kan byta när du är inne.",
     "map": "Bana",
-    "mapInfo": "Nyligen spelade banor och favoriter kommer först, sedan banor gjorda för det här läget. Öppna listan och skriv för att söka.",
     "timeLimit": "Tidsgräns",
-    "timeLimitInfo": "Hur länge en bana pågår innan nästa. Med ”Ingen” spelas banan tills du byter.",
     "asMode": "Som läget har det",
     "none": "Ingen",
     "noBots": "Inga",
     "minutes": "{{n}} min",
     "friendlyFire": "Friendly fire",
-    "friendlyFireInfo": "På: kulor och granater skadar ditt eget lag.",
     "off": "Av",
     "on": "På",
     "bots": "Bottar",
-    "botsInfo": "Hur många bottar som spelar. Varje bot tar en spelarplats, så lämna plats för vänner.",
     "difficulty": "Botsvårighet",
     "difficultyInfo": "Hur smarta bottarna är: hur uppmärksamma de är, deras taktik, hur de rör sig som lag. Siktet och reaktionerna kommer från botstilen. ”Svår” passar de flesta botstilar.",
     "level": {
@@ -82,11 +76,25 @@
       "expert": "Expert"
     },
     "style": "Botstil",
-    "styleInfo": "Hur bottarna siktar, reagerar och beter sig: från nybörjare till misstänkt bra. ”Blandad lobby” ger varje bot sin egen nivå, som på en riktig server."
+    "styleGroup": {
+      "1": "Avslappnat",
+      "2": "Som en riktig server",
+      "3": "Bra spelare",
+      "4": "Väldigt svårt"
+    },
+    "botsSame": "Samma som under <bots>Bottar</bots> · ändringar gäller när du startar ett spel"
+  },
+  "rules": {
+    "line": "Regler: {{time}}, {{fire}}",
+    "asMode": "lägets tidsgräns",
+    "noLimit": "ingen tidsgräns",
+    "fireOn": "friendly fire på",
+    "fireOff": "friendly fire av"
   },
   "jump": {
     "title": "Hoppa in direkt",
-    "note": "Startar direkt med inställningarna ovan."
+    "note": "Startar direkt med inställningarna ovan.",
+    "noneForMode": "Inga banor för läget {{mode}} än. <link>Skaffa banor</link> som är gjorda för det."
   },
   "live": {
     "changingMap": "Byter bana till {{map}}…",
@@ -98,9 +106,14 @@
     "playIt": "Spela",
     "loadingPreset": "Laddar förinställningen ”{{name}}”…",
     "gameMode": "Spelläge",
+    "switchMode": "Byt läge…",
     "reloads": "Ett byte laddar om banan.",
     "changeMapAsk": "Byta bana till {{map}}? Alla som spelar flyttas dit.",
-    "changeMap": "Byt bana"
+    "changeMap": "Byt bana",
+    "keyOverlay": "I spelet öppnar {{key}} overlayen: bottar, order, ronden och banor utan att lämna spelet. <link>Inställningar › Overlay</link>",
+    "keyMenu": "I spelet öppnar {{key}} Loner-Strikes meny i spelet. <link>Inställningar › Overlay</link>",
+    "keyTaken": "{{key}} gör redan ”{{cmd}}” i ditt spel, så overlayen har ingen tangent än: <link>välj en annan under Inställningar › Overlay</link>.",
+    "keyOff": "Overlaytangenten är av: skriv /overlay i spelet, eller <link>slå på tangenten under Inställningar › Overlay</link>."
   },
   "maps": {
     "recent": "Nyligen spelade",
@@ -110,14 +123,20 @@
     "forThisMode": "Banor för det här läget",
     "search": "Sök banor",
     "label": "Banor",
-    "noMatchGetMore": "Ingen bana matchar. Hitta fler under <link>Skaffa mer</link>.",
+    "noMatchGetMore": "Ingen bana matchar. Hitta fler under <link>Skaffa banor & mer</link>.",
     "favorite": "favorit",
-    "recentShort": "Senaste"
+    "recentShort": "Senaste",
+    "otherMaps": "Andra banor",
+    "showAll": "Visa alla banor",
+    "includeZm": "Ta med gamla zm_-escapebanor",
+    "zmEscapeTag": "zm_ escape",
+    "notForModeTry": "Banan {{map}} är inte gjord för läget {{mode}}, så den kanske inte spelar bra. Testa <pick>{{other}}</pick>.",
+    "notForModeGet": "Banan {{map}} är inte gjord för läget {{mode}}, så den kanske inte spelar bra. <link>Skaffa banor</link> som är gjorda för det."
   },
   "switch": {
     "noFavorites": "Inga favoritbanor än. Stjärnmärk banor på <link>sidan Banor</link>.",
     "noRecent": "Inga banor spelade än.",
-    "noMaps": "Inga banor än. Hämta några från <link>Skaffa mer</link>.",
+    "noMaps": "Inga banor än. Hämta några under <link>Skaffa banor & mer</link>.",
     "label": "Spela {{mode}}",
     "same": "Du spelar redan det här läget. Välj en bana att byta till.",
     "pick": "Välj banan att spela det på. Läget minns sina egna inställningar.",

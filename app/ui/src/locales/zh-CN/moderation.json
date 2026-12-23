@@ -11,7 +11,7 @@
     "ban": "封禁",
     "isBanned": "{{player}} 已被封禁",
     "banning": "正在封禁 {{player}}…",
-    "aTimedBanAlsoEnds": "限时封禁在服务器重启时也会结束。",
+    "timedBanKept": "重启和更新后依然有效：只要 Loner-Strike 开着，就会把它重新加上。",
     "banWeek": "封禁 {{player}} 一周？如果对方在玩会被踢出。{{note}}",
     "banGood": "永久封禁 {{player}}？如果对方在玩会被踢出。{{note}}"
   },

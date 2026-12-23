@@ -388,7 +388,64 @@
     },
     "on": "開",
     "playersTo": "到",
-    "detailsKind": "詳細資料 · {{kind}}"
+    "detailsKind": "詳細資料 · {{kind}}",
+    "weapons": {
+      "title": "自訂武器",
+      "help": "這個模式提供哪些武器工作室的武器：可購買（用 /weapons：遊戲的購買選單列不出新武器）、每次出生都給，或關閉；價格或陣營留空就沿用武器本身的設定。",
+      "how": "模式如何提供 {{name}}",
+      "buy": "可購買",
+      "spawn": "每次出生",
+      "off": "關閉",
+      "ownPrice": "原本價格",
+      "price": "{{name}} 的價格",
+      "side": "誰能拿 {{name}}",
+      "ownSide": "原本陣營",
+      "both": "雙方",
+      "t": "恐怖分子",
+      "ct": "反恐小組",
+      "add": "加入武器…",
+      "makeFirst": "請先在武器工作室製作武器。",
+      "noneOn": "這個模式沒有自訂武器。加入在武器工作室做的武器吧。"
+    },
+    "classes": {
+      "title": "職業",
+      "none": "加入在職業工作室做的職業，讓這個模式提供。這裡沒有的話，模式就沒有職業。",
+      "pick": "玩家怎麼取得職業",
+      "when": "時機",
+      "change": "新選擇何時生效",
+      "pickWord": {
+        "menu": "選單挑選",
+        "team": "依隊伍",
+        "random": "隨機",
+        "forced": "由模式決定"
+      },
+      "pickNote": {
+        "menu": "每位玩家從選單中挑選（輸入 /class 可重新開啟）。",
+        "team": "每位玩家拿到自己隊伍清單中的第一個職業。",
+        "random": "每位玩家隨機拿到其中一個。",
+        "forced": "沒人能選：由模式的「設定職業」節點分配。"
+      },
+      "whenWord": {
+        "spawn": "每次出生",
+        "round": "每回合一次"
+      },
+      "changeWord": {
+        "next": "下次出生",
+        "now": "立即"
+      },
+      "whoMay": "誰能選 {{name}}",
+      "whoGets": "誰會拿到 {{name}}",
+      "missing": "（這個遊戲裡沒有）",
+      "add": "加入職業…",
+      "makeFirst": "請先在職業工作室製作職業。"
+    },
+    "detailsWeapon": "詳細資料 · 武器",
+    "thisWeapon": "這把武器的邏輯",
+    "weaponLogicTitle": "武器邏輯",
+    "weaponLogicNote": "{{weapon}} 的邏輯（武器工作室）。它不是模式：編譯後會在每個模式中載入，只對 {{weapon}} 的事件做出反應，所以只能從武器事件開始（「武器射擊時」、「武器命中時」、「投射物落地時」……）。你分享武器或把它傳到伺服器時，它會跟著一起走。",
+    "category": "類別",
+    "categoryNone": "無（列在「更多模式」下）",
+    "categoryNote": "模式在模式清單和模式選單中列在哪裡。會和模式一起儲存，所以分享時也會跟著走。"
   },
   "modelPointPicker": {
     "bone": "骨骼",
@@ -690,7 +747,10 @@
       "starterLibrary": "入門資源庫",
       "myLibrary": "我的資源庫",
       "values": "值",
-      "actions": "動作"
+      "actions": "動作",
+      "jailbreak": "越獄",
+      "racing": "競速",
+      "zombieEscape": "Zombie Escape"
     },
     "itsFields": "{{name}} 的各個欄位。",
     "favorites": "我的最愛"
@@ -921,7 +981,14 @@
     "runTheRealCompiler": "用真正的編譯器編譯這個模式，不安裝也不啟動遊戲（{{mod}}B 或 F7）",
     "graphHasChanges": "這個圖表有尚未儲存的修改。還是要開始新的嗎？",
     "thisGraphHasChangesThatArent": "這個圖表有尚未儲存的修改。還是要開啟範例嗎？",
-    "crumb": "{{kind}}：{{name}}"
+    "crumb": "{{kind}}：{{name}}",
+    "weaponLogicRun": "武器邏輯：「編譯」會安裝它；到遊戲裡試試這把武器",
+    "myWeaponLogic": "武器邏輯",
+    "backToWeapon": "回到武器工作室",
+    "logicFor": "{{name}} 的邏輯",
+    "publishWeaponLogic": "武器的邏輯會和武器一起發佈：請在武器工作室用「發佈…」。",
+    "publishFixFirst": "請先修正問題：「發佈」會先檢查模式，然後才分享。",
+    "sendNo": "遊戲模式工作室還不能把模式傳到伺服器。「安裝」會把它裝進你自己的遊戲。"
   },
   "tabBar": {
     "graphs": "圖表",
@@ -1152,7 +1219,11 @@
     "moreForName": "{{name}} 的更多選項",
     "nodes_other": "{{count}} 個節點",
     "countAll_other": "{{count}} 個模式",
-    "countShown": "{{shown}} / {{count}}"
+    "countShown": "{{shown}} / {{count}}",
+    "weaponLogic": "武器邏輯",
+    "weaponLogicNote": "這些屬於在武器工作室做的武器。它們不是遊戲模式：每一個都會在它的武器被使用時執行。",
+    "forWeapon": "武器：{{name}}",
+    "openWeapon": "在武器工作室開啟"
   },
   "count": {
     "warnings_other": "{{count}} 個警告",
@@ -1296,7 +1367,7 @@
     },
     "quest": {
       "name": "任務委託人",
-      "blurb": "一個 NPC 請你找回他的紙條；帶回去他就付錢。用到每位玩家的旗標、對話和可互動物件。"
+      "blurb": "一個 NPC 請你找回遺失的紙條；帶回去就付你錢。用到每位玩家的旗標、對話和可互動物件。"
     },
     "exampleName": "{{name}}（範例）",
     "tourName": "{{name}}（導覽）"
@@ -1403,5 +1474,27 @@
       "color": "顏色 {{number}}",
       "event": "事件 {{number}}"
     }
+  },
+  "translations": {
+    "title": "翻譯",
+    "noTexts": "還沒有訊息、選單或 HUD 文字。",
+    "none_other": "玩家會讀到 {{count}} 段文字。加入語言，讓每位玩家用自己遊戲的語言閱讀。",
+    "help": "玩家會用自己遊戲的語言看到這個模式。沒翻譯的部分會顯示英文。",
+    "count": "{{done}}/{{count}}",
+    "open": "翻譯…",
+    "intro": "用其他語言寫出模式的訊息、HUD 文字和選單。每位玩家會用自己遊戲的語言閱讀；留空的部分會顯示英文。由數值組成的文字（「格式化文字」、變數）會保持原樣。",
+    "language": "語言",
+    "add": "加入語言…",
+    "remove": "移除 {{lang}}",
+    "pickFirst": "加入一種語言來開始。",
+    "english": "英文",
+    "in": "{{text}}（{{lang}}）",
+    "unused_other": "有 {{count}} 則翻譯對應的文字已經不在模式裡了。",
+    "dropUnused": "移除它們",
+    "tooLong": "太長了，遊戲無法顯示：{{bytes}}/{{max}} 位元組（有些語言的一個字佔 2 或 3 位元組）。請縮短。",
+    "note": "安裝模式時會把這些寫進它的遊戲內字典。「匯出給任何伺服器」也會一併帶上。",
+    "done": "完成",
+    "exportSaveFirst": "請先儲存模式。",
+    "exportButton": "匯出…"
   }
 }

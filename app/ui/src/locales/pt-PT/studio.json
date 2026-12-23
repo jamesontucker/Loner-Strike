@@ -398,7 +398,64 @@
     },
     "on": "Ligado",
     "playersTo": "a",
-    "detailsKind": "Detalhes · {{kind}}"
+    "detailsKind": "Detalhes · {{kind}}",
+    "weapons": {
+      "title": "Armas personalizadas",
+      "help": "O que este modo oferece do Estúdio de armas: para comprar (com /weapons: o menu de compras do jogo não consegue listar armas novas), dada em cada spawn, ou desligada; um preço ou lado vazio mantém o da própria arma.",
+      "how": "Como o modo oferece {{name}}",
+      "buy": "Para comprar",
+      "spawn": "Em cada spawn",
+      "off": "Desligada",
+      "ownPrice": "preço próprio",
+      "price": "Preço de {{name}}",
+      "side": "Quem pode ter {{name}}",
+      "ownSide": "Lado próprio",
+      "both": "Ambos",
+      "t": "Terroristas",
+      "ct": "Contra-Terroristas",
+      "add": "Adicionar uma arma…",
+      "makeFirst": "Cria primeiro armas no Estúdio de armas.",
+      "noneOn": "Não há armas personalizadas neste modo. Adiciona algumas feitas no Estúdio de armas."
+    },
+    "classes": {
+      "title": "Classes",
+      "none": "Adiciona classes feitas no Estúdio de classes para este modo as oferecer. Sem nenhuma aqui, o modo não tem classes.",
+      "pick": "Como os jogadores recebem uma",
+      "when": "Quando",
+      "change": "Uma nova escolha aplica-se",
+      "pickWord": {
+        "menu": "Escolher num menu",
+        "team": "Por equipa",
+        "random": "Aleatoriamente",
+        "forced": "O modo define"
+      },
+      "pickNote": {
+        "menu": "Cada jogador escolhe num menu (escrever /class volta a abri-lo).",
+        "team": "Cada jogador recebe a primeira classe da lista para a sua equipa.",
+        "random": "Cada jogador recebe uma destas ao acaso.",
+        "forced": "Ninguém escolhe: os nodes «Definir classe» do modo distribuem-nas."
+      },
+      "whenWord": {
+        "spawn": "Em cada spawn",
+        "round": "Uma vez por ronda"
+      },
+      "changeWord": {
+        "next": "No próximo spawn",
+        "now": "De imediato"
+      },
+      "whoMay": "Quem pode escolher {{name}}",
+      "whoGets": "Quem recebe {{name}}",
+      "missing": "(não está neste jogo)",
+      "add": "Adicionar uma classe…",
+      "makeFirst": "Cria primeiro classes no Estúdio de classes."
+    },
+    "detailsWeapon": "Detalhes · Arma",
+    "thisWeapon": "A lógica desta arma",
+    "weaponLogicTitle": "Lógica da arma",
+    "weaponLogicNote": "A lógica de {{weapon}} (Estúdio de armas). Não é um modo: compilada, carrega em todos os modos e só reage aos eventos de {{weapon}}, por isso só começa a partir de eventos de arma («Esta arma disparou», «Esta arma acertou», «Projétil desta arma caiu»...). Vai com a arma quando a partilhas ou a envias para um servidor.",
+    "category": "Categoria",
+    "categoryNone": "Nenhuma (aparece em «Mais modos»)",
+    "categoryNote": "Onde o modo aparece nas listas de modos e no Menu de modos. É guardada com o modo, por isso vai com ele quando é partilhado."
   },
   "modelPointPicker": {
     "bone": "Osso",
@@ -703,7 +760,10 @@
       "starterLibrary": "Biblioteca inicial",
       "myLibrary": "A minha biblioteca",
       "values": "Valores",
-      "actions": "Ações"
+      "actions": "Ações",
+      "jailbreak": "Jailbreak",
+      "racing": "Corridas",
+      "zombieEscape": "Zombie Escape"
     },
     "itsFields": "Os campos de {{name}}.",
     "favorites": "Favoritos"
@@ -937,7 +997,14 @@
     "runTheRealCompiler": "Executar o compilador a sério neste modo, sem o instalar nem iniciar o jogo ({{mod}}B ou F7)",
     "graphHasChanges": "Este grafo tem alterações por guardar. Começar um novo mesmo assim?",
     "thisGraphHasChangesThatArent": "Este grafo tem alterações por guardar. Abrir o exemplo mesmo assim?",
-    "crumb": "{{kind}}: {{name}}"
+    "crumb": "{{kind}}: {{name}}",
+    "weaponLogicRun": "Lógica da arma: «Compilar» instala-a; experimenta a arma no jogo",
+    "myWeaponLogic": "Lógica da arma",
+    "backToWeapon": "Voltar ao Estúdio de armas",
+    "logicFor": "Lógica de {{name}}",
+    "publishWeaponLogic": "A lógica de uma arma é publicada com a arma: usa «Publicar…» no Estúdio de armas.",
+    "publishFixFirst": "Corrige primeiro os problemas: «Publicar» verifica o modo e depois partilha-o.",
+    "sendNo": "O Estúdio de modos ainda não envia modos para servidores. «Instalar» põe-no no teu próprio jogo."
   },
   "tabBar": {
     "graphs": "Grafos",
@@ -1182,7 +1249,11 @@
     "nodes_other": "{{count}} nodes",
     "countAll_one": "{{count}} modo",
     "countAll_other": "{{count}} modos",
-    "countShown": "{{shown}} de {{count}}"
+    "countShown": "{{shown}} de {{count}}",
+    "weaponLogic": "Lógica de armas",
+    "weaponLogicNote": "Estas pertencem a armas feitas no Estúdio de armas. Não são modos de jogo: cada uma corre sempre que a sua arma é usada.",
+    "forWeapon": "Arma: {{name}}",
+    "openWeapon": "Abrir no Estúdio de armas"
   },
   "count": {
     "warnings_one": "{{count}} warning",
@@ -1331,7 +1402,7 @@
     },
     "quest": {
       "name": "The Quest Giver",
-      "blurb": "Um NPC pede-te que encontres o bilhete dele; trá-lo de volta e ele paga. Flags por jogador, uma conversa e um objeto interativo."
+      "blurb": "Um NPC pede-te que encontres um bilhete perdido; trá-lo de volta e recebes o pagamento. Flags por jogador, uma conversa e um objeto interativo."
     },
     "exampleName": "{{name}} (exemplo)",
     "tourName": "{{name}} (visita guiada)"
@@ -1444,5 +1515,29 @@
       "color": "Cor {{number}}",
       "event": "Evento {{number}}"
     }
+  },
+  "translations": {
+    "title": "Traduções",
+    "noTexts": "Ainda não há mensagens, menus nem texto de HUD.",
+    "none_one": "{{count}} texto que os jogadores leem. Adiciona línguas para cada jogador o ler na língua do seu jogo.",
+    "none_other": "{{count}} textos que os jogadores leem. Adiciona línguas para cada jogador os ler na língua do seu jogo.",
+    "help": "Os jogadores leem o modo na língua do seu jogo. O que não estiver traduzido aparece em inglês.",
+    "count": "{{done}} de {{count}}",
+    "open": "Traduzir…",
+    "intro": "Escreve as mensagens, o texto de HUD e os menus do modo noutras línguas. Cada jogador lê-os na língua do seu jogo; o que ficar vazio aparece em inglês. O texto construído a partir de valores («Formatar texto», variáveis) fica como está.",
+    "language": "Língua",
+    "add": "Adicionar uma língua…",
+    "remove": "Remover {{lang}}",
+    "pickFirst": "Adiciona uma língua para começar.",
+    "english": "Inglês",
+    "in": "{{text}} em {{lang}}",
+    "unused_one": "{{count}} tradução é de texto que o modo já não tem.",
+    "unused_other": "{{count}} traduções são de texto que o modo já não tem.",
+    "dropUnused": "Removê-las",
+    "tooLong": "Demasiado comprido para o jogo mostrar: {{bytes}} bytes de {{max}} (as letras de algumas línguas ocupam 2 ou 3). Encurta-o.",
+    "note": "Instalar o modo escreve isto no dicionário dele no jogo. «Exportar para qualquer servidor» leva-o junto.",
+    "done": "Concluído",
+    "exportSaveFirst": "Guarda primeiro o modo.",
+    "exportButton": "Exportar…"
   }
 }

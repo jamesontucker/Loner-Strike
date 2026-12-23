@@ -126,5 +126,9 @@
   "textureCountMatchingAll_other": "所有纹理文件中有 {{count}} 个纹理匹配“{{query}}”",
   "textureCountMatchingMaps_other": "地图中有 {{count}} 个纹理匹配“{{query}}”",
   "mapsScopeSuffix": " · 地图内置的纹理",
-  "andMore": "还有 {{count}} 张"
+  "andMore": "还有 {{count}} 张",
+  "no3d": "这台电脑在这里显示不了 3D。",
+  "view3dStopped": "3D 视图在这台电脑上老是停止。你的工作不会丢。",
+  "tryAgain": "重试",
+  "resetView": "重置视图"
 }

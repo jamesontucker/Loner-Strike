@@ -1,0 +1,143 @@
+{
+  "title": "Bot dostlar",
+  "row": {
+    "label": "Bot dostlar",
+    "change": "Dəyiş",
+    "hide": "Gizlət",
+    "info": "Xoşunuza gələn və ya özünüzün yaratdığınız botlar (real insanlar «Dostlarla oyna» bölməsindədir). Bu oyuna kimin gələcəyini işarələyin.",
+    "none": "Hələ bot dostunuz yoxdur. Oyundan sonra birini əlavə edin və ya «Bot insanları» səhifəsində yaradın.",
+    "count": "Gəlir: {{count}} (ən çox {{max}})",
+    "countNote": "Bot dostlar bot sayına daxildir: {{bots}} bot = {{friends}} dost + {{rest}} başqası.",
+    "countOver": "Bu oyunda cəmi {{bots}} bot var: ilk {{bots}} dost gəlir (əvvəlcə «Həmişə gətir» olanlar).",
+    "max": "Eyni anda 8 dost gələ bilər. Başqasını gətirmək üçün birinin işarəsini götürün.",
+    "invite": "Gətir: {{name}}",
+    "always": "Həmişə gətir",
+    "alwaysInfo": "Bot sayı çatmayanda birinci gəlir.",
+    "team": "Komanda: {{name}}",
+    "teams": {
+      "with": "Sizinlə",
+      "against": "Sizə qarşı",
+      "random": "Təsadüfi"
+    },
+    "manage": "Dostları idarə et",
+    "saving": "Yadda saxlanılır…"
+  },
+  "kinds": {
+    "bot": "Oyunda tanış olub",
+    "made": "Yaradılıb",
+    "real": "Real oyunçu əsasında"
+  },
+  "last": {
+    "title": "Son oyununuzda kim var idi",
+    "note": "{{map}}, {{when}}. Dost kimi saxlamaq üçün bot əlavə edin.",
+    "kd": "{{kills}} frag, {{deaths}} ölüm",
+    "add": "Dost et",
+    "adding": "Əlavə olunur…",
+    "isFriend": "Dost",
+    "full": "Siyahınız doludur (32). Başqasını əlavə etmək üçün bir dostu çıxarın.",
+    "added": "{{name}} artıq dostunuzdur.",
+    "likes": {
+      "high": "Sizi sevir",
+      "mid": "Neytral",
+      "low": "Fanatınız deyil"
+    }
+  },
+  "unfriend": {
+    "tk": "{{name}} çoxlu teamkill-dən sonra sizi dostluqdan çıxardı.",
+    "insult": "{{name}} çoxlu təhqirdən sonra sizi dostluqdan çıxardı.",
+    "dismiss": "OK"
+  },
+  "people": {
+    "tab": "Bot dostlar",
+    "loading": "Bot dostlarınız oxunur…",
+    "title": "Bot dostlarınız",
+    "note": "{{max}} dostdan {{count}}. Dostlar öz səviyyəsində oynayır: eyni rəqəmləri olan hər kəsdən güclü deyillər.",
+    "empty": "Hələ bot dostunuz yoxdur. Oyundan sonra «Oyna» səhifəsində bot əlavə edin, oyunda /friend <ad> yazın və ya burada yaradın.",
+    "remove": "Çıxar",
+    "removing": "Çıxarılır…",
+    "removeAsk": "{{name}} bot dostlarınızdan çıxarılsın? Birgə tarixçəniz də silinir. Bot yenə daimi oyunçu kimi gələ bilər.",
+    "removed": "{{name}} artıq dostunuz deyil.",
+    "export": "İxrac et",
+    "import": "Dost idxal et",
+    "importing": "İdxal olunur…",
+    "imported": "{{name}} artıq dostunuzdur.",
+    "history": "Birgə oyun: {{games}}, sonuncu: {{when}}",
+    "historyNone": "Hələ birgə oyun yoxdur",
+    "make": "Dost yarat",
+    "full": "Siyahınız doludur (32 dost).",
+    "mic": "Mikrofon:",
+    "mics": {
+      "loves": "danışmağı sevir",
+      "sometimes": "bəzən",
+      "rarely": "nadir hallarda",
+      "never": "heç vaxt (yazır)"
+    },
+    "micAuto": "Avtomatik ({{habit}})",
+    "micAutoPlain": "Avtomatik",
+    "micInfo": "Bu dost oyunlarınızda yazmaq əvəzinə səsli çatda nə qədər danışır. Ümumi səviyyəni «Botlar» səhifəsindəki «Danış və ya yaz» ayarı təyin edir; mikrofonu sevən dost ondan xeyli çox danışır, utancaq biri isə çox vaxt yazır. «Avtomatik» xarakterinə görə seçir: nə qədər danışqan, neçə yaşında, nə qədər lovğa olduğuna görə."
+  },
+  "make": {
+    "title": "Dost yarat",
+    "note": "Career rejimindəki kimi oyunçu kartı: nişan, refleks, soyuqqanlılıq, komanda oyunu və qumbaralar üzrə {{budget}} xal. Aqressiya pulsuzdur.",
+    "name": "Ad",
+    "kind": "Növ",
+    "kindMade": "Uydurma",
+    "kindReal": "Real oyunçu əsasında",
+    "realRule": "Real oyunçu əsasında: çat yalnız xarakterə uyğun olur və real insan haqqında heç nə iddia etmir. Paylaşanda məsuliyyət sizin üzərinizdədir.",
+    "arch": "İnsan tipi",
+    "archNone": "Ada görə təsadüfi",
+    "traits": "Xüsusiyyətlər",
+    "traitAny": "İstənilən",
+    "pos": "Mövqe",
+    "gun": "Silah",
+    "left": "Qalan xal: {{count}}",
+    "over": "Büdcədən artıq xal: {{count}}",
+    "add": "Dost et",
+    "adding": "Yadda saxlanılır…",
+    "cancel": "Ləğv et",
+    "added": "{{name}} artıq dostunuzdur."
+  },
+  "pos": {
+    "entry": "Entry",
+    "awp": "AWPer",
+    "support": "Support",
+    "lurk": "Lurker",
+    "anchor": "Anchor"
+  },
+  "stats": {
+    "aim": "Nişan",
+    "reflexes": "Refleks",
+    "nerve": "Soyuqqanlılıq",
+    "teamwork": "Komanda oyunu",
+    "utility": "Qumbaralar",
+    "aggression": "Aqressiya"
+  },
+  "career": {
+    "recruitTitle": "Seçmədə bot dostlar",
+    "recruitNote": "Dostlarınız da seçməyə gələ bilər. Onları tanıyırsınız, ona görə rəqəmləri görünür.",
+    "recruit": "Seçməyə gətir",
+    "recruiting": "Yadda saxlanılır…",
+    "recruited": "{{name}} seçmədədir.",
+    "there": "Bu Career oyununda",
+    "mark": "Dost",
+    "none": "Hələ bot dostunuz yoxdur. «Bot insanları» səhifəsində yaradın.",
+    "ringerTitle": "Qonaq oyunçu",
+    "ringerNote": "Bot dost yalnız növbəti gecə əsas oyunçunun yerini tutur, sonra evə gedir.",
+    "ringerShort": "Əsas oyunçunuz çatmır: qonaq oyunçu boşluğu doldurur.",
+    "friend": "Dost",
+    "sitout": "Oynamır",
+    "pickFriend": "Dost seç",
+    "pickSitout": "Kimin oynamayacağını seç",
+    "bring": "Qonaq oyunçu gətir",
+    "bringing": "Yadda saxlanılır…",
+    "brought": "{{name}} növbəti gecə qonaq oyunçu kimi oynayır.",
+    "playing": "{{name}} növbəti gecə üçün qonaq oyunçunuzdur.",
+    "satOut": "{{name}} bu gecə oynamır.",
+    "sendHome": "Evə göndər",
+    "sending": "Yadda saxlanılır…",
+    "notNow": "Qonaq oyunçu növbəti scrim və ya matç üçündür, o başlamazdan əvvəl."
+  },
+  "errors": {
+    "unreachable": "Tətbiqə qoşulmaq alınmadı."
+  }
+}

@@ -5,8 +5,19 @@
     "bans": "Bannade spelare och IP-adresser, och mutes",
     "rotation": "Bancykeln, varje läges rotation och favoritbanor",
     "plugins": "Plugins som du själv lagt till på sidan Moddar",
+    "creations": "Vapen, klasser, varelser och vågor från studiorna, med modellerna och ljuden de använder, Spellägesstudions grafer och lägesinställningar, Pluginstudions källkod och Skinstudions skins",
     "content": "Banor, modeller och ljud som du lagt till, rondmusik och skins, och nedladdningarna från GameBanana. För ditt spel skiljs banor du själv kopierat in från Valves bara om en server här har Valves filer att jämföra med",
     "mods": "De installerade lägena och tilläggen"
+  },
+  "toBuild": {
+    "title": "Lägen att bygga igen",
+    "build": "Bygg",
+    "building": "Bygger…",
+    "built": "Läget {{name}} är byggt. Du kan spela det nu.",
+    "done": "Byggt",
+    "failed": "Läget {{name}} har problem som måste fixas först. Öppna det i Spellägesstudion.",
+    "studio": "Öppna i Spellägesstudion",
+    "community": "Öppna Community"
   },
   "prefsNote": "Uppdateringskontroll när appen startar, att servrar fortsätter köra när appen stängs, och aviseringar om anslutningar och hjälpare. Inte mobilåtkomst, vilket spel som är valt eller mappar: de hör till den här datorn.",
   "passwordsNote": "Konsollösenordet (RCON), anslutningslösenordet, HLTV-lösenordet för åskådare, Discord-webhooks, tunneltoken för webbstatus, och lösenord i inställningsfiler (rcon_password och sv_password i server.cfg, admins lösenord i users.ini). De låses med lösenordet du väljer här och efterfrågas vid återställning.",

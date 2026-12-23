@@ -1,0 +1,54 @@
+{
+  "controls": {
+    "title": "Steam-Deck-Steuerung",
+    "summary": "Leg die hinteren Tasten für die Loner-Strike-Menüs, Voice und Kaufen fest.",
+    "where": "Öffne im Spielmodus Counter-Strike in deiner Bibliothek, wähl das Controller-Symbol, dann „Layout bearbeiten“. Hat dein Layout noch keine Tastaturtasten, starte mit Steams Vorlage „Tastatur (WASD) und Maus“. Dann leg diese Tasten fest und lass den Rest, wie er ist:",
+    "button": "Taste",
+    "key": "Belegung",
+    "does": "Was sie macht",
+    "rows": {
+      "l4": {
+        "button": "L4 (hinten, oben links)",
+        "key": "F3",
+        "does": "Loner-Strike-Menü: Modi, Maps, Bots, Match"
+      },
+      "r4": {
+        "button": "R4 (hinten, oben rechts)",
+        "key": "F4",
+        "does": "Schnellmenü"
+      },
+      "l5": {
+        "button": "L5 (hinten, unten links)",
+        "key": "K",
+        "does": "Halten, um im Voice zu reden"
+      },
+      "r5": {
+        "button": "R5 (hinten, unten rechts)",
+        "key": "B",
+        "does": "Kaufmenü"
+      },
+      "dpad": {
+        "button": "Steuerkreuz oben, rechts, unten, links",
+        "key": "1 2 3 4",
+        "does": "Waffen und die ersten Menüpunkte"
+      },
+      "lpad": {
+        "button": "Linkes Trackpad als Radialmenü",
+        "key": "5 6 7 8 9 0 Y",
+        "does": "Die übrigen Menüpunkte (8 zurück, 9 mehr, 0 schließen) und Chat"
+      },
+      "view": {
+        "button": "Ansicht-Taste (links vom Bildschirm)",
+        "key": "Tab",
+        "does": "Scoreboard"
+      }
+    },
+    "chat": "Chat und /Befehle: drück Y für den Chat, dann Steam + X für die Tastatur. Tippen, dann darauf Enter drücken.",
+    "rest": "Das Kaufmenü geht auch per Trackpad-Klick. Mehr in der Doku."
+  },
+  "keyboard": {
+    "title": "Steam-Tastatur öffnen, wenn du auf ein Textfeld tippst",
+    "note": "Auf dem Touchscreen. Steam + X öffnet sie jederzeit.",
+    "noteGameMode": "Im Spielmodus auch, wenn du eins mit dem Trackpad anklickst. Steam + X öffnet sie jederzeit."
+  }
+}

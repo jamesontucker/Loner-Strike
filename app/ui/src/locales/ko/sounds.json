@@ -112,6 +112,8 @@
   "moved": "옮김",
   "nameOn": "{{name}} 켜짐",
   "nameOff": "{{name}} 꺼짐",
+  "turningOn": "{{name}} 켜는 중…",
+  "turningOff": "{{name}} 끄는 중…",
   "byAuthor": "제작: {{author}}",
   "nextMapNote": "사운드 변경은 다음 맵부터 시작돼요.",
   "turning": {

@@ -487,3 +487,132 @@ respondem-te». Personality levels: Neutra, Suave, Normal, Forte, Exagerada.
 | run-time error | erro de execução | crashed = crashou |
 | hosts (who can change a setting) | quem aloja o servidor | |
 | table cell rules (`tables.cell*`) | "aqui vai …" | lowercase, read after a colon |
+
+## 2.0 terms
+
+Settled 2026-12-21 for the 2.0 pass (from terms-2.0.md). Use only these words everywhere: sidebar,
+tabs, titles, sentences, server.json, Studio nodes, loner_pt.txt. Inflect like any noun. Career's
+parody names (leagues, World Cyber Gathering, clans, handles, cups, sponsors, sites, IRC channels)
+stay untranslated (career-names.md). pt-PT, not pt-BR: equipa, ecrã, telemóvel, guardar, partilhar.
+
+- Career → **Career** (name, never "carreira"; masculine like "o modo Career": "o teu Career", "no Career", "um Career novo"; "o modo Career" where a noun helps)
+- Careers (list) → **Careers** ("Os teus Careers" where a heading needs more)
+- New career → **Novo Career** (button/title); "começar um Career novo" in sentences
+- Home (career tab) → **Início**
+- The week / Week → **A semana / Semana**
+- Locker room → **Balneário** (o; the clan's IRC chat; the football word for the team's own room in Portugal)
+- Team (tab) → **Equipa**
+- League → **Liga**
+- Web (in-app browser) → **Web**
+- Career settings → **Definições do Career**
+- Living world → **Mundo vivo**; presets Focused / Lively / Full → Focado / Animado / Completo
+- Custom world → **Mundo personalizado**; badge CUSTOM → PERSONALIZADO
+- clan → **clã** (o clã, os clãs; never clube/guilda)
+- clan tag → **tag do clã** (a tag; shipped row)
+- clan fund → **fundo do clã** (o fundo); members "contribuem" / "metem dinheiro"
+- night → **noite** (one evening's game, the calendar unit): noite de jogo, noite de scrim, noite de taça
+- match night → **noite de jogo** (league match, counts for the table)
+- scrim → **scrim** (o scrim, os scrims; glossary)
+- rest night / free day → **noite de folga / dia de folga**
+- Play it / Watch / Let bots play → **Jogar / Ver / Deixar os bots jogar** (button and its quotes; lead 2026-12-22)
+- hidden server → **servidor oculto** (glossary)
+- Match simulation → **Simulação dos jogos**: Rápida / Leve / Equilibrada / Completa
+- Tryouts → **Captações** (as captações; the football word for tryouts in Portugal: "fazer captações")
+- Transfers → **Transferências**
+- roster lock → **fecho do plantel** (plantel = squad, football word; "plantel fechado")
+- ringer → **stand-in** (o stand-in, os stand-ins; esports word; never "suplente", that is bench)
+- bench → **banco** ("no banco"; the player: o suplente)
+- Captain / Coach (role) → **Capitão / Coach** (PT esports says "coach"; "treinador" fine in sentences)
+- caller / in-game leader (IGL) → **caller / IGL (líder in-game)** ("quem faz as calls")
+- Entry, AWPer, Lurker, Support, Anchor → kept English: **Entry, AWPer, Lurker, Support, Anchor** ("o anchor do B")
+- morale / form / nerve → **moral (o moral) / forma / sangue-frio**; on fire / steady / a bit cold → em brasa / estável / um pouco frio
+- Played together (chemistry) → **Jogaram juntos** (concept: entrosamento / química)
+- Scrim reputation → **Reputação nos scrims**
+- rival / Rival skill → **rival / Nível dos rivais**: Suave / Normal / Exigente
+- Consequences → **Consequências**: Descontraídas / Normais / Hardcore
+- Pace → **Ritmo**: Ao teu ritmo / Tempo real
+- Open, Main, Premier, Invite → **kept** (division names)
+- playoffs / semifinal / final / table → **playoffs / meia-final / final (a final) / classificação** ("a tabela" alone is the TAB scoreboard)
+- Weekend cup / Regional cups → **Taça de fim de semana / Taças regionais**
+- World Cyber Gathering → **kept**
+- Hall of Fame / Legacy / finale → **Hall of Fame (o) / Legado / temporada final** ("Galeria da Fama" only in long sentences; keep one: Hall of Fame)
+- Trophy cabinet / Scoreboards → **Vitrine de troféus / Tabelas finais** (screenshots of each night's final TAB)
+- Gear → **Material** (CRT, rato ótico, headset bought from the fund; never "Equipamento", too close to equipa)
+- Away → **Ausentes** (people missing nights)
+- Make a player → **Criar jogador**
+- Co-op / officer → **Co-op / oficial** (a friend with admin rights in the clan)
+- Practice → **Treino** (sidebar); verb "treinar"
+- Drills → **Exercícios**: Granadas, Prefire, Retakes, Aquecimento de aim e DM, Executes
+- Dry run → **Ensaio**
+- Practice match / sparring clan → **Jogo de treino / clã de sparring**
+- Lineup library / Jump throw key → **Biblioteca de lineups / Tecla de jump throw**
+- Tactics (tool) → **Táticas**
+- plan / Playbook / Saved throws → **plano / Playbook / Lançamentos guardados**
+- Plan trail → **Rasto do plano**
+- Quick play → **Jogo rápido**
+- Match reviews / the coach → **Análises de jogos / o coach**; a review → análise
+- Quick bot test → **Teste rápido com bots**
+- test range → **carreira de tiro**
+- Weapon Studio / Class Studio / Skin Studio → **Estúdio de armas / Estúdio de classes / Estúdio de skins**
+- Weapons & items → **Armas e itens**
+- base weapon → **arma base**
+- class → **classe**
+- power / ability → **poder / habilidade** (an ability fires up to 4 poderes)
+- sticker / recolor → **autocolante / mudar a cor** (noun: recoloração); glossary already has autocolante
+- Mode balance / Bot people / Bot chat → **Equilíbrio de modos / Pessoas dos bots / Chat dos bots** (first two shipped)
+- AI Conversation → **Conversa com IA** (shipped name; never Chatty bots / Smarter chat)
+- Bot voices → **Vozes dos bots**
+- voice pack / pack lines / live lines → **pacote de vozes / falas do pacote / falas em direto**
+- Talk vs type → **Falar ou escrever**
+- Mic spammers → **Spammers de micro**
+- Men and women → **Homens e mulheres**
+- Memory / Bots remember you → **Memória / Os bots lembram-se de ti**
+- Bot friends → **Bots amigos**
+- looks (Photo, Model, Voice) → **Aspeto (Foto, Modelo, Voz)**
+- AI & voice (server tab) → **IA e voz**
+- Overlay / overlay key → **overlay (o overlay) / tecla do overlay**
+- In-game menu → **Menu no jogo**
+- Phone page / Use on your phone → **Página do telemóvel / Usar no telemóvel**
+- borderless window → **janela sem margens**
+- Share / share card → **Partilhar / cartão de partilha**
+- Steam Deck controls → **Controlos do Steam Deck**
+- Get maps & more (sidebar, was Get more) → **Obter mapas e mais**
+- Create / Host / Library / Community (hub sections) → **Criar / Alojar / Biblioteca / Comunidade**
+- Tool groups (1.2 names) → Studios = **Estúdios**, Test & fix = **Testar e corrigir**, Map extras = **Extras de mapas**, Watch = **Ver**, Customize = **Personalizar**, Share = **Partilhar**
+- Your game (sidebar group) → **O teu jogo**
+- sign (a player) → **contratar**; signing fee → **prémio de assinatura**; prize money → **prémios**
+- forfeit / no-show → **falta de comparência** ("perder por falta de comparência")
+- upset (news) → **surpresa**; derby → **dérbi**
+- off-season → **defeso** (football word: "no defeso")
+- starter / starting five / bench player → **titular / os cinco titulares / suplente**
+- season → **temporada** (a temporada; same as "temporada final"); match week → **semana de jogo**
+- roster → **plantel** (as in fecho do plantel); Get ready (night button) → **Preparar**
+- lineup (tonight's five) → **alinhamento** ("Alinhamento desta noite"; grenade lineups stay "lineups"); ready check → **verificação de prontos**
+- (app-06) weapon-logic event nodes, quoted in Studio text (nodes-01 please match): On Weapon Fire / On Weapon Hit / On Projectile Land → **Esta arma disparou / Esta arma acertou / Projétil desta arma caiu** (shipped "Arma disparada" and "Projétil acertou" stay apart); Set Class → **Definir classe**; weapon logic → **lógica da arma**
+- (app-06) Armory (Last Stand) → **Arsenal** (loner_pt.txt); Shop prices → «Preços da loja»; Chat commands (server) → **Comandos do chat**; Color vision → **Visão das cores**; Jump to → **Ir para**; Back to game → **Voltar ao jogo**; Export for any server → **Exportar para qualquer servidor**
+- (rust-01) off-night (co-op/practice session on a night without a match) → **noite de treino** (lead; ≠ noite de folga = rest night; «noite livre» reads as a free night); crest → **brasão** (app «Clã › Brasão e tag»); match goes live → **ficar live** ("antes de a partida ficar live")
+- (rust-01) editor surf ramp / terrain → **rampa / terreno**; bank (ramp) → **inclinação lateral**; lip → **borda**; clip layer → **camada de clip**; sculpting → **escultura**; heightmap → **mapa de alturas** (as the app editor)
+- (app-01) Scouting (career tab) / scouting report → **Observação / relatório de observação**; Locker room memory → «Memória do balneário»; Soundboard (mic spammers) → **Soundboard** (o)
+- (app-01) cheating claim verdicts Cleared / Not proven / Guilty → **Inocente / Não provado / Culpa provada** (no gendered participle about the player); tags DERBY / GRUDGE → **DÉRBI / AJUSTE DE CONTAS**
+- (app-01) worn out / a bit tired / fresh (tiredness) → **de rastos / algum cansaço / com energia**; form tags Hot / Steady / Cold → **Em brasa / Estável / Fria** (agree with «Forma»)
+- (app-01) clan names in UI sentences: no article ("contra {{clan}}", "O clã {{clan}} lidera"); news headlines singular present ("{{w}} vence {{l}}")
+- (app-06) «Os bots usam táticas» (GMS_BOT_LS_PLANS, quoted in Tactics; game-01 please match); test fire = Disparo de teste; alt fire = disparo alternativo; fuse = espoleta; Remix… = Fazer remix… (shipped creatures)
+- (app-02) league tiers (league editor) → **divisão** («Divisão {{n}}», «Nome da divisão»); carry-overs (new career after the finale) → **heranças**; world seed / world code → **seed do mundo / código do mundo**
+- (app-02) overrule the caller → **passar por cima da call**; suggest a plan → **sugerir um plano**; Graveyard (Hardcore) → **Cemitério**; poaching → **aliciamento** (aliciar)
+- (app-02) earned looks → **visuais ganhos**; jersey patch → **emblema na camisola**; MVP trim → **friso de MVP**; engraved gun → **arma {{gun}} gravada** (arma before the name, no gendered article); clutch decal → **decal de clutch**; milestone → **marco**
+- (app-02) spare parts box → **caixa de peças**; PSU → **fonte**; Game feel in matches → **Ambiente nos jogos**; vacation (Real time) → **Férias**
+- custom-weapon events (Studio nodes) → **«Esta arma …»** pattern: Esta arma disparou / acertou / recarregou / matou / foi equipada; Projétil desta arma caiu / tocou / ressaltou; Disparo alternativo desta arma (shipped «Arma disparada», «Recarregou», «Projétil acertou» stay for the stock nodes)
+- powers (Class Studio / Apply Power) → as weapons:bh: Abrandar, Congelar, Queimar, Envenenar, Marcar (brilho vermelho), Knockback, Curar, Velocidade, Escudo, Power-up de dano, Invisível, Gravidade, Salto duplo, Trepar paredes, Jetpack; power Strength = **Intensidade**
+- ability cooldown → **recarga** (Repor recarga da habilidade); hint spot (map hints) → **ponto de dica** (Base spot = Ponto de base, as the editor label toolsCommon:baseSpot)
+- Practice in game: drill = **exercício**, lineup = **lineup** (a), throw = **lançamento**, retake/prefire/execute kept; Range and room = Distância e espaço
+- drill (Practice) → **exercício** ("Criar um exercício" for Build a drill); Steam Deck Edit Layout → «Editar layout» (Valve pt-PT Steam Input docs: «Layout de comando»)
+- invalid solid / Triangulate (editor) → **sólido inválido / Triangular** («Editar › Triangular sólidos inválidos»)
+- Terrain tool (editor) → **Terreno**: Criar / Esculpir / Pintar; Raise/Lower/Flatten/Smooth/Noise/Walkable = Subir/Baixar/Aplanar/Suavizar/Ruído/Transitável; sculpt brush = pincel; heightmap = mapa de alturas; Falloff = Atenuação
+- Surf ramp (editor) → **Rampa de surf** (tool «Rampa»); Sky box → **Skybox**; Texture lights → **Luzes de textura**; decal → **decal** (o)
+- compile profile / switches → **perfil de compilação / parâmetros**
+- Weapon test / Time to kill / Win share (mode balance) → **Teste de arma / Tempo para matar / Taxa de vitórias**; Timings (editor panel) → **Tempos**
+- Locker room / IRC chat voice → lowercase, **no diacritics** (as career:irc), "clan" in chat lines (clã in UI text), "obg" for thanks (avoids gendered obrigado/a), "ok cota" for "ok grandpa"
+- Bot chat, Jailbreak: a bot warden announcing the game says «o rei manda» / «macaquinho do chinês»; a bot telling a person what to type keeps **simon says** in English (orders/pt-PT.ini does not map it)
+- Bot chat, Locker room/memory slots that arrive in English ({said}, {ask}, {moment_when}): framed as «no irc: {said}», «hoje faço isso: {ask}»; {moment_when} left out; maps as «em {moment_map}» (no contracted article)
+- named bot (People › Named bots) → **bot com nome** (tab «Bots com nome»); hobby → **passatempo** (tab «Passatempos», as shipped people.json)
+- Zombie Plague ammo packs → **ammo packs** (kept English, as the mod prints them); jump throw / lineup / Playbook / sparring stay English

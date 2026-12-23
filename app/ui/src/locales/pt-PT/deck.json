@@ -1,0 +1,54 @@
+{
+  "controls": {
+    "title": "Controlos do Steam Deck",
+    "summary": "Configura os botões traseiros para os menus do Loner-Strike, a voz e as compras.",
+    "where": "No Modo de jogo, abre o Counter-Strike na biblioteca, seleciona o ícone do comando e depois «Editar layout». Se o teu layout ainda não tiver teclas de teclado, começa pelo modelo «Teclado (WASD) e Rato» da Steam. Depois configura estes botões e deixa o resto como está:",
+    "button": "Botão",
+    "key": "Tecla",
+    "does": "O que faz",
+    "rows": {
+      "l4": {
+        "button": "L4 (traseiro, em cima à esquerda)",
+        "key": "F3",
+        "does": "Menu do Loner-Strike: modos, mapas, bots, jogo"
+      },
+      "r4": {
+        "button": "R4 (traseiro, em cima à direita)",
+        "key": "F4",
+        "does": "Menu rápido"
+      },
+      "l5": {
+        "button": "L5 (traseiro, em baixo à esquerda)",
+        "key": "K",
+        "does": "Manter premido para falar na voz"
+      },
+      "r5": {
+        "button": "R5 (traseiro, em baixo à direita)",
+        "key": "B",
+        "does": "Menu de compras"
+      },
+      "dpad": {
+        "button": "Botões direcionais: cima, direita, baixo, esquerda",
+        "key": "1 2 3 4",
+        "does": "Armas e as primeiras opções dos menus"
+      },
+      "lpad": {
+        "button": "Trackpad esquerdo como Menu radial",
+        "key": "5 6 7 8 9 0 Y",
+        "does": "As outras opções dos menus (8 voltar, 9 mais, 0 fechar) e o chat"
+      },
+      "view": {
+        "button": "Botão View (⧉, à esquerda do ecrã)",
+        "key": "Tab",
+        "does": "Pontuação"
+      }
+    },
+    "chat": "Chat e /comandos: carrega em Y para o chat e depois em Steam + X para o teclado. Escreve e carrega em Enter no teclado.",
+    "rest": "O menu de compras também aceita um clique no trackpad. Mais na documentação."
+  },
+  "keyboard": {
+    "title": "Abrir o teclado da Steam quando tocas numa caixa de texto",
+    "note": "No ecrã tátil. Steam + X abre-o a qualquer momento.",
+    "noteGameMode": "No Modo de jogo, também quando clicas numa com o trackpad. Steam + X abre-o a qualquer momento."
+  }
+}

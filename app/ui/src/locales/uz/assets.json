@@ -134,5 +134,9 @@
   "textureCountMatchingMaps_one": "Kartalarda «{{query}}» so‘roviga mos {{count}} ta tekstura",
   "textureCountMatchingMaps_other": "Kartalarda «{{query}}» so‘roviga mos {{count}} ta tekstura",
   "mapsScopeSuffix": " · kartalar o‘z ichida olib yuradigan teksturalar",
-  "andMore": "va yana {{count}} ta"
+  "andMore": "va yana {{count}} ta",
+  "no3d": "Bu kompyuter bu yerda 3D chiza olmaydi.",
+  "view3dStopped": "3D ko‘rinish bu kompyuterda qayta-qayta to‘xtab qolyapti. Ishingiz xavfsiz.",
+  "tryAgain": "Qayta urinish",
+  "resetView": "Ko‘rinishni tiklash"
 }

@@ -1131,8 +1131,8 @@
     },
     "player~give_weapon": {
       "title": "Qurol berish",
-      "help": "Tirik o‘yinchiga qurol va zaxira o‘qlar beradi. O‘lgan yoki bu quroli allaqachon bor o‘yinchiga hech narsa qilmaydi (debugger buni belgilaydi). Qurol nomini sim orqali berish mumkin (masalan, ma’lumotlar jadvalidan): ak47, deagle, knife...",
-      "more": "Qurolni zaxira o‘qlari bilan beradi. O‘sha slotda quroli bor o‘yinchi ham uni oladi; toza to‘plam uchun avval qurollarni tortib oling.",
+      "help": "Tirik o‘yinchiga qurol va zaxira o‘qlar beradi: o‘yinning o‘z qurolini yoki Qurollar studiyasidagi maxsus qurolni (lsw:nom). O‘lgan o‘yinchiga yoki o‘yinning shu quroli allaqachon bor o‘yinchiga hech narsa qilmaydi (debugger ikkalasini ham belgilaydi). Qurol nomini sim orqali berish mumkin (masalan, ma’lumotlar jadvalidan): ak47, deagle, knife, lsw:plasma_rifle...",
+      "more": "O‘yinning o‘z quroli «Zaxira o‘qlar» bilan beriladi. Allaqachon bor qurol qayta berilmaydi: o‘yin, xuddi nusxasini yerdan olgandagidek, joy bo‘lsa, zaxira o‘qlariga bitta magazin qo‘shadi xolos. Shu slotdagi boshqa qurol ham beriladi, shunda ikkalasi ham qoladi: toza to‘plam uchun avval «Qurollarni tortib olish» tugunini ishlating. Botga uning bot sozlamalari ruxsat bermagan qurol berilmaydi. Maxsus qurol (lsw:nom, serverda Qurollar studiyasining plagini kerak) o‘z slotini egallaydi: u yerdagi qurol tashlanadi, maxsus qurol esa Qurollar studiyasidagi o‘z magazini va zaxira o‘qlari bilan keladi («Zaxira o‘qlar» ishlatilmaydi); allaqachon bori yangisiga almashtiriladi.",
       "example": "O‘yinchi spawn bo‘lganda «Qurol berish» ishga tushadi.",
       "in": {
         "exec": {
@@ -9072,7 +9072,7 @@
     },
     "bots~goal": {
       "title": "Botlar: maqsad",
-      "help": "Botlarga entity yonida vazifa beradi: uni himoya qilish yoki egallash, ishlatish (USE tugmasini bosib turish), lut qilish yoki borib o‘sha yerda turish, ustuvorlik (0-100) bilan, bir necha soniyaga, radius ichida. Xarakter ta’siri: 0 — aynan bajaradi; 50 — odatdagidek; 100 — har bir botning xarakteri va mahorati hal qiladi (ehtiyotkori xavfli ishdan bosh tortishi, sekini kechroq boshlashi mumkin).",
+      "help": "Botlarga entity yonida vazifa beradi: uni himoya qilish yoki egallash, ishlatish (USE tugmasini bosib turish), lut qilish yoki borib o‘sha yerda turish, ustuvorlik (0-100) bilan, bir necha soniyaga, radius ichida. Yoki o‘yinchini ovlash: o‘yinchini «Joyi» piniga ulang, botlar u qayerga borsa ham ortidan quvadi (ovlanayotgan bot bo‘lsa, o‘zini o‘zi ovlamaydi). Xarakter ta’siri: 0 — aynan bajaradi; 50 — odatdagidek; 100 — har bir botning xarakteri va mahorati hal qiladi (ehtiyotkori xavfli ishdan bosh tortishi, sekini kechroq boshlashi mumkin).",
       "example": "Raund boshlanganda «Botlar: maqsad» ishga tushadi.",
       "in": {
         "exec": {
@@ -9122,14 +9122,14 @@
         },
         "kind": {
           "label": "Maqsad",
-          "help": "Bittasini tanlang: Himoya qilish, Egallash, Ishlatish, Lut qilish, Borib o‘sha yerda turish, Ov qilish (o‘yinchi yoki maxluq, qayerga borsa ham).",
+          "help": "Bittasini tanlang: Himoya qilish, Egallash, Ishlatish, Lut qilish, Borib o‘sha yerda turish, Ov qilish (o‘yinchi, qayerga borsa ham).",
           "choices": {
             "defend": "Himoya qilish",
             "capture": "Egallash",
             "use": "Ishlatish",
             "loot": "Lut qilish",
             "go_hold": "Borib o‘sha yerda turish",
-            "hunt": "Ov qilish (o‘yinchi yoki maxluq, qayerga borsa ham)"
+            "hunt": "Ov qilish (o‘yinchi, qayerga borsa ham)"
           }
         },
         "prio": {
@@ -9186,21 +9186,22 @@
         },
         "kind": {
           "label": "Maqsadlar",
-          "help": "Bittasini tanlang: Hammasi, Himoya, Egallash, Ishlatish, Lut, Borib turish.",
+          "help": "Bittasini tanlang: Hammasi, Himoya, Egallash, Ishlatish, Lut, Borib turish, Ov.",
           "choices": {
             "0": "Hammasi",
             "defend": "Himoya",
             "capture": "Egallash",
             "use": "Ishlatish",
             "loot": "Lut",
-            "go_hold": "Borib turish"
+            "go_hold": "Borib turish",
+            "hunt": "Ov"
           }
         }
       }
     },
     "bots~offer": {
       "title": "Botlar: taklif",
-      "help": "Botlarga bu yerda nimanidir narxiga sotib olish yoki ishlatish mumkinligini aytadi (perk, yaxshilash dastgohi, sirli quti, tuzoq, turel joyi); ular buni odamdek, puli yetganda va tinch bo‘lganda oladi. Xarakter ta’siri: 0 — aynan bajaradi; 50 — odatdagidek; 100 — har bir botning xarakteri va mahorati hal qiladi (ehtiyotkori xavfli ishdan bosh tortishi, sekini kechroq boshlashi mumkin).",
+      "help": "Botlarga bu yerda nimanidir narxiga sotib olish yoki ishlatish mumkinligini aytadi (perk, yaxshilash dastgohi, sirli quti, tuzoq, turel joyi); ular buni odamdek, puli yetganda va tinch bo‘lganda oladi. Yoki E tugmasini bosadigan narsa, yoki ustidan yurib olinadigan bonus (narxsiz: jon — yaralanganda, qurol — asosiy quroli yo‘qligida, qolgani o‘z vazniga qarab). Xarakter ta’siri: 0 — aynan bajaradi; 50 — odatdagidek; 100 — har bir botning xarakteri va mahorati hal qiladi (ehtiyotkori xavfli ishdan bosh tortishi, sekini kechroq boshlashi mumkin).",
       "example": "Raund boshlanganda «Botlar: taklif» ishga tushadi.",
       "in": {
         "exec": {
@@ -9467,6 +9468,53 @@
             "greedy": "Ochko‘z",
             "skilled": "Mohir",
             "novice": "Yangi boshlovchi"
+          }
+        }
+      }
+    },
+    "bot~say": {
+      "title": "Botga chatda yozdirish",
+      "help": "Botga chatda qator yozdiradi: hammaga yoki faqat o‘z jamoasiga. Qatorni yasash uchun «Matn» piniga «Matnni formatlash» yoki o‘zgaruvchini ulang; ulangan «Qiymat» matndan keyin qo‘shiladi. Odam uchun hech narsa qilmaydi. Yozilmasa (bot chati o‘chiq yoki bir vaqtda juda ko‘p qator), «Aytildi» — yo‘q.",
+      "more": "Qator botning boshqa chati bilan birga chiqadi, shuning uchun biroz keyinroq yoziladi, o‘lgan bot esa o‘lganlar kabi gapiradi. 120 belgigacha; chat buyruqlari va rang kodlari hech qachon o‘tmaydi. Xostning bot chati sozlamasi hisobga olinadi: u o‘chiq bo‘lsa, botlar hech narsa yozmaydi.",
+      "cost": "Bitta bot ko‘pi bilan har 1,5 soniyada bir qator yozadi, barcha botlar birga esa avval 5 ta, keyin soniyasiga bittadan. Undan ortig‘i yozilmaydi. «O‘yinchi yozdi» tugunidan keyin o‘yinchi bot emasligini tekshiring, aks holda botlar bir-biriga javob beraveradi.",
+      "example": "O‘yinchi spawn bo‘lganda «Botga chatda yozdirish» ishga tushadi va natijasi yoziladi.",
+      "in": {
+        "exec": {
+          "help": "Bu tugunni ishga tushiradi."
+        },
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: o‘yinchi. Sim ulanishi kerak."
+        },
+        "text": {
+          "label": "Matn",
+          "help": "Aytiladigan qator. Bo‘sh qoldirilsa, sozlamadagi qiymat ishlatiladi."
+        },
+        "value": {
+          "label": "Qiymat",
+          "help": "Qiymat. Ixtiyoriy."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Tugagach davom etadi."
+        },
+        "said": {
+          "label": "Aytildi",
+          "help": "Qator yuborilgan bo‘lsa, ha."
+        }
+      },
+      "params": {
+        "text": {
+          "label": "Matn",
+          "help": "Matn: harflar, raqamlar, probellar va oddiy tinish belgilari. Shu nomli pinga sim ulangan bo‘lsa, o‘sha qiymat ishlatiladi."
+        },
+        "chat": {
+          "label": "Chat",
+          "help": "Bittasini tanlang: Hamma, O‘z jamoasi.",
+          "choices": {
+            "all": "Hamma",
+            "team": "O‘z jamoasi"
           }
         }
       }
@@ -19146,7 +19194,7 @@
         },
         "start": {
           "label": "Boshlang‘ich indeks",
-          "help": "0 dan 7 gacha son."
+          "help": "0 dan 31 gacha son."
         }
       }
     },
@@ -19899,6 +19947,1436 @@
             "break": "Singan oyna",
             "lambda": "Lambda"
           }
+        }
+      }
+    },
+    "wpn~on_fire": {
+      "title": "Qurol otganda",
+      "help": "Maxsus qurol (Qurollar studiyasi) o‘q uzganda ishga tushadi: otuvchi, qurol nomi, o‘q qayerdan chiqib, qayerga ketishi. Istalgan qurol uchun qurol nomini bo‘sh qoldiring.",
+      "example": "«Qurol otganda» o‘z chiqishlarini server konsoliga yozadi.",
+      "out": {
+        "then": {
+          "help": "Tugagach davom etadi."
+        },
+        "player": {
+          "label": "Otuvchi",
+          "help": "Otuvchi: o‘yinchi."
+        },
+        "weapon": {
+          "label": "Qurol",
+          "help": "Qurol: matn."
+        },
+        "pos": {
+          "label": "Stvol uchi",
+          "help": "Stvol uchi: joylashuv yoki yo‘nalish (X, Y, Z)."
+        },
+        "dir": {
+          "label": "Mo‘ljal",
+          "help": "Mo‘ljal: joylashuv yoki yo‘nalish (X, Y, Z)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Qurol nomi",
+          "help": "Karta yoki o‘yin biladigan nom (harflar, raqamlar, _ . -)."
+        }
+      }
+    },
+    "wpn~on_alt_fire": {
+      "title": "Qo‘shimcha otish ishlatilganda",
+      "help": "Maxsus qurolning qo‘shimcha otishi (o‘ng tugma) ishlatilganda ishga tushadi: qurol egasi qayerga mo‘ljal olgani va u yerda kim borligi.",
+      "example": "«Qo‘shimcha otish ishlatilganda» o‘z chiqishlarini server konsoliga yozadi.",
+      "out": {
+        "then": {
+          "help": "Tugagach davom etadi."
+        },
+        "player": {
+          "label": "O‘yinchi",
+          "help": "O‘yinchi."
+        },
+        "weapon": {
+          "label": "Qurol",
+          "help": "Qurol: matn."
+        },
+        "pos": {
+          "label": "Mo‘ljal joyi",
+          "help": "Mo‘ljal joyi: joylashuv yoki yo‘nalish (X, Y, Z)."
+        },
+        "target": {
+          "label": "Mo‘ljaldagi",
+          "help": "Mo‘ljaldagi: entity (kartadagi obyekt)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Qurol nomi",
+          "help": "Karta yoki o‘yin biladigan nom (harflar, raqamlar, _ . -)."
+        }
+      }
+    },
+    "wpn~on_hit": {
+      "title": "Qurol tekkanda",
+      "help": "Maxsus qurolning o‘qi, snaryadi yoki zanjiri o‘yinchiga yoki zarar oladigan istalgan narsaga tekkanda ishga tushadi.",
+      "example": "«Qurol tekkanda» o‘z chiqishlarini server konsoliga yozadi.",
+      "out": {
+        "then": {
+          "help": "Tugagach davom etadi."
+        },
+        "player": {
+          "label": "Otuvchi",
+          "help": "Otuvchi: o‘yinchi."
+        },
+        "weapon": {
+          "label": "Qurol",
+          "help": "Qurol: matn."
+        },
+        "victim": {
+          "label": "Tekkan",
+          "help": "Tekkan: entity (kartadagi obyekt)."
+        },
+        "pos": {
+          "label": "Tekkan joy",
+          "help": "Tekkan joy: joylashuv yoki yo‘nalish (X, Y, Z)."
+        },
+        "damage": {
+          "label": "Zarar",
+          "help": "Zarar: son."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Qurol nomi",
+          "help": "Karta yoki o‘yin biladigan nom (harflar, raqamlar, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_land": {
+      "title": "Snaryad tushganda",
+      "help": "Maxsus qurolning snaryadi portlaganda ishga tushadi (urilganda, detonatordan, masofadan): qayerda, sirtning normali va nimaga tekkani.",
+      "example": "«Snaryad tushganda» o‘z chiqishlarini server konsoliga yozadi.",
+      "out": {
+        "then": {
+          "help": "Tugagach davom etadi."
+        },
+        "player": {
+          "label": "Egasi",
+          "help": "Egasi: o‘yinchi."
+        },
+        "weapon": {
+          "label": "Qurol",
+          "help": "Qurol: matn."
+        },
+        "proj": {
+          "label": "Snaryad",
+          "help": "Snaryad: entity (kartadagi obyekt)."
+        },
+        "pos": {
+          "label": "Joylashuv",
+          "help": "Joylashuv."
+        },
+        "normal": {
+          "label": "Normal",
+          "help": "Normal: joylashuv yoki yo‘nalish (X, Y, Z)."
+        },
+        "hit": {
+          "label": "Tekkan",
+          "help": "Tekkan: entity (kartadagi obyekt)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Qurol nomi",
+          "help": "Karta yoki o‘yin biladigan nom (harflar, raqamlar, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_touch": {
+      "title": "Snaryad o‘yinchiga urilganda",
+      "help": "Maxsus qurolning snaryadi o‘yinchiga urilganda ishga tushadi (portlashi, yopishib qolishi yoki o‘tib ketishidan oldin).",
+      "example": "«Snaryad o‘yinchiga urilganda» o‘z chiqishlarini server konsoliga yozadi.",
+      "out": {
+        "then": {
+          "help": "Tugagach davom etadi."
+        },
+        "player": {
+          "label": "Egasi",
+          "help": "Egasi: o‘yinchi."
+        },
+        "weapon": {
+          "label": "Qurol",
+          "help": "Qurol: matn."
+        },
+        "proj": {
+          "label": "Snaryad",
+          "help": "Snaryad: entity (kartadagi obyekt)."
+        },
+        "victim": {
+          "label": "Urilgan",
+          "help": "Urilgan: entity (kartadagi obyekt)."
+        },
+        "pos": {
+          "label": "Joylashuv",
+          "help": "Joylashuv."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Qurol nomi",
+          "help": "Karta yoki o‘yin biladigan nom (harflar, raqamlar, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_bounce": {
+      "title": "Snaryad sakraganda",
+      "help": "Maxsus qurolning snaryadi har safar sakraganda (yoki o‘q rikoshet qilganda) ishga tushadi.",
+      "example": "«Snaryad sakraganda» o‘z chiqishlarini server konsoliga yozadi.",
+      "out": {
+        "then": {
+          "help": "Tugagach davom etadi."
+        },
+        "player": {
+          "label": "Egasi",
+          "help": "Egasi: o‘yinchi."
+        },
+        "weapon": {
+          "label": "Qurol",
+          "help": "Qurol: matn."
+        },
+        "proj": {
+          "label": "Snaryad",
+          "help": "Snaryad: entity (kartadagi obyekt)."
+        },
+        "pos": {
+          "label": "Joylashuv",
+          "help": "Joylashuv."
+        },
+        "normal": {
+          "label": "Normal",
+          "help": "Normal: joylashuv yoki yo‘nalish (X, Y, Z)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Qurol nomi",
+          "help": "Karta yoki o‘yin biladigan nom (harflar, raqamlar, _ . -)."
+        }
+      }
+    },
+    "wpn~on_reload": {
+      "title": "Qurol qayta o‘qlanganda",
+      "help": "Maxsus qurol qayta o‘qlay boshlaganda yoki uning qayta o‘qlash tugmasi bosilganda (qayta o‘qlash xatti-harakatlari bilan) ishga tushadi.",
+      "example": "«Qurol qayta o‘qlanganda» o‘z chiqishlarini server konsoliga yozadi.",
+      "out": {
+        "then": {
+          "help": "Tugagach davom etadi."
+        },
+        "player": {
+          "label": "O‘yinchi",
+          "help": "O‘yinchi."
+        },
+        "weapon": {
+          "label": "Qurol",
+          "help": "Qurol: matn."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Qurol nomi",
+          "help": "Karta yoki o‘yin biladigan nom (harflar, raqamlar, _ . -)."
+        }
+      }
+    },
+    "wpn~on_equip": {
+      "title": "Qurol qo‘lga olinganda",
+      "help": "O‘yinchi maxsus qurolni qo‘liga olganda ishga tushadi.",
+      "example": "«Qurol qo‘lga olinganda» o‘z chiqishlarini server konsoliga yozadi.",
+      "out": {
+        "then": {
+          "help": "Tugagach davom etadi."
+        },
+        "player": {
+          "label": "O‘yinchi",
+          "help": "O‘yinchi."
+        },
+        "weapon": {
+          "label": "Qurol",
+          "help": "Qurol: matn."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Qurol nomi",
+          "help": "Karta yoki o‘yin biladigan nom (harflar, raqamlar, _ . -)."
+        }
+      }
+    },
+    "wpn~on_kill": {
+      "title": "Qurol o‘ldirganda",
+      "help": "Maxsus qurol o‘ldirganda ishga tushadi: qotil, qurbon va u yiqilgan joy.",
+      "example": "«Qurol o‘ldirganda» o‘z chiqishlarini server konsoliga yozadi.",
+      "out": {
+        "then": {
+          "help": "Tugagach davom etadi."
+        },
+        "player": {
+          "label": "Qotil",
+          "help": "Qotil: o‘yinchi."
+        },
+        "weapon": {
+          "label": "Qurol",
+          "help": "Qurol: matn."
+        },
+        "victim": {
+          "label": "Qurbon",
+          "help": "Qurbon: o‘yinchi."
+        },
+        "pos": {
+          "label": "Joylashuv",
+          "help": "Joylashuv."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Qurol nomi",
+          "help": "Karta yoki o‘yin biladigan nom (harflar, raqamlar, _ . -)."
+        }
+      }
+    },
+    "wpn~on_item": {
+      "title": "Buyum ishlatilganda",
+      "help": "Qurollar studiyasi buyumi olinganda (tegib olinadigan buyumlar) yoki cho‘ntakdan ishlatilganda (olib yuriladigan buyumlar) ishga tushadi.",
+      "example": "«Buyum ishlatilganda» o‘z chiqishlarini server konsoliga yozadi.",
+      "out": {
+        "then": {
+          "help": "Tugagach davom etadi."
+        },
+        "player": {
+          "label": "O‘yinchi",
+          "help": "O‘yinchi."
+        },
+        "weapon": {
+          "label": "Buyum",
+          "help": "Buyum: matn."
+        },
+        "used": {
+          "label": "Cho‘ntakdan ishlatildi",
+          "help": "Cho‘ntakdan ishlatildi: ha yoki yo‘q."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Qurol nomi",
+          "help": "Karta yoki o‘yin biladigan nom (harflar, raqamlar, _ . -)."
+        }
+      }
+    },
+    "wpn~on_bought": {
+      "title": "Maxsus qurol sotib olinganda",
+      "help": "O‘yinchi yoki bot maxsus qurol yoki buyum (Qurollar studiyasi) sotib olganda ishga tushadi: qurollar menyusidan, konsoldan yoki botning o‘z xaridi bilan. Uning o‘qlari uchun emas, berilgan yoki topilgani uchun ham emas. Istalgan qurol uchun qurol nomini bo‘sh qoldiring.",
+      "example": "«Maxsus qurol sotib olinganda» o‘z chiqishlarini server konsoliga yozadi.",
+      "out": {
+        "then": {
+          "help": "Tugagach davom etadi."
+        },
+        "player": {
+          "label": "O‘yinchi",
+          "help": "O‘yinchi."
+        },
+        "weapon": {
+          "label": "Qurol",
+          "help": "Qurollar studiyasidagi nomi, masalan plasma_rifle."
+        },
+        "price": {
+          "label": "Narx",
+          "help": "To‘langan narx (qurollar bepul rejimda 0)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Qurol nomi",
+          "help": "Karta yoki o‘yin biladigan nom (harflar, raqamlar, _ . -)."
+        }
+      }
+    },
+    "wpn~held": {
+      "title": "Qo‘ldagi maxsus qurolni olish",
+      "help": "O‘yinchi qo‘lidagi maxsus qurol (Qurollar studiyasi): uning nomi, masalan plasma_rifle. O‘yinning o‘z quroli yoki o‘lgan o‘yinchi uchun bo‘sh matn.",
+      "example": "O‘yinchi spawn bo‘lganda «Qo‘ldagi maxsus qurolni olish» o‘qiladi va server konsoliga yoziladi.",
+      "in": {
+        "player": {
+          "label": "O‘yinchi",
+          "help": "O‘yinchi. Sim ulanishi kerak."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Qurol",
+          "help": "Qurollar studiyasidagi nomi; yo‘q bo‘lsa, bo‘sh."
+        }
+      }
+    },
+    "wpn~is_holding": {
+      "title": "Maxsus qurol qo‘ldami?",
+      "help": "Bu maxsus qurol (Qurollar studiyasi) o‘yinchining qo‘lidami? Istalgan maxsus qurol uchun qurolni bo‘sh qoldiring.",
+      "example": "O‘yinchi spawn bo‘lganda «Maxsus qurol qo‘ldami?» o‘qiladi va server konsoliga yoziladi.",
+      "in": {
+        "player": {
+          "label": "O‘yinchi",
+          "help": "O‘yinchi. Sim ulanishi kerak."
+        },
+        "weapon": {
+          "label": "Qurol",
+          "help": "Qurol: matn. Bo‘sh qoldirilsa, sozlamadagi qiymat ishlatiladi."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Qo‘lida",
+          "help": "Qo‘lida: ha yoki yo‘q."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Qurol",
+          "help": "Matn: harflar, raqamlar, probellar va oddiy tinish belgilari. Shu nomli pinga sim ulangan bo‘lsa, o‘sha qiymat ishlatiladi."
+        }
+      }
+    },
+    "wpn~has": {
+      "title": "Maxsus quroli bormi?",
+      "help": "O‘yinchida bu maxsus qurol bormi (qo‘lida yoki yo‘q) yoki cho‘ntagida bu buyum bormi? O‘lgan o‘yinchi uchun yo‘q.",
+      "example": "O‘yinchi spawn bo‘lganda «Maxsus quroli bormi?» o‘qiladi va server konsoliga yoziladi.",
+      "in": {
+        "player": {
+          "label": "O‘yinchi",
+          "help": "O‘yinchi. Sim ulanishi kerak."
+        },
+        "weapon": {
+          "label": "Qurol",
+          "help": "Qurol: matn. Bo‘sh qoldirilsa, sozlamadagi qiymat ishlatiladi."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Bormi",
+          "help": "Bormi: ha yoki yo‘q."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Qurol",
+          "help": "Matn: harflar, raqamlar, probellar va oddiy tinish belgilari. Shu nomli pinga sim ulangan bo‘lsa, o‘sha qiymat ishlatiladi."
+        }
+      }
+    },
+    "wpn~take": {
+      "title": "Maxsus qurolni tortib olish",
+      "help": "O‘yinchidan maxsus qurolni (yoki buyumning hammasini) tortib oladi; boshqa qurollari qoladi. Qurol unda bo‘lmasa, o‘lgan bo‘lsa yoki maxsus qurollar ishlamayotgan bo‘lsa, «Tortib olindi» — yo‘q.",
+      "more": "Qo‘lidagi narsani tortib olish uchun «Qo‘ldagi maxsus qurolni olish» tugunini «Qurol» piniga ulang. Qurol berish uchun «Qurol berish» tugunini ishlating.",
+      "example": "O‘yinchi spawn bo‘lganda «Maxsus qurolni tortib olish» ishga tushadi va natijasi yoziladi.",
+      "in": {
+        "exec": {
+          "help": "Bu tugunni ishga tushiradi."
+        },
+        "player": {
+          "label": "O‘yinchi",
+          "help": "O‘yinchi. Sim ulanishi kerak."
+        },
+        "weapon": {
+          "label": "Qurol",
+          "help": "Qurol: matn. Bo‘sh qoldirilsa, sozlamadagi qiymat ishlatiladi."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Tugagach davom etadi."
+        },
+        "done": {
+          "label": "Tortib olindi",
+          "help": "Qurol unda bo‘lgan va endi olingan bo‘lsa, ha."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Qurol",
+          "help": "Matn: harflar, raqamlar, probellar va oddiy tinish belgilari. Shu nomli pinga sim ulangan bo‘lsa, o‘sha qiymat ishlatiladi."
+        }
+      }
+    },
+    "wpn~menu": {
+      "title": "Qurollar menyusini ochish",
+      "help": "O‘yinchi uchun maxsus qurollar menyusini ochadi, xuddi /weapons yozgandagidek: bu rejim uning jamoasiga taklif qiladigan qurollar. Xarid baribir rejim qoidalariga bo‘ysunadi (xarid zonasi, xarid vaqti, pul). Botlar uchun yoki rejim hech narsa taklif qilmasa, «Ochildi» — yo‘q.",
+      "more": "Unda qaysi qurollar borligini rejimning «Qurollar» ro‘yxati belgilaydi (rejim paneli yoki Qurollar studiyasidagi «Rejimlar» varag‘i).",
+      "example": "/guns yoki !guns yozilsa, maxsus qurollar menyusi ochiladi: bu rejimingizning o‘z so‘zi, «Chat buyrug‘i» tugunining sozlamasida.",
+      "in": {
+        "exec": {
+          "help": "Bu tugunni ishga tushiradi."
+        },
+        "player": {
+          "label": "O‘yinchi",
+          "help": "O‘yinchi. Sim ulanishi kerak."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Tugagach davom etadi."
+        },
+        "opened": {
+          "label": "Ochildi",
+          "help": "Menyu ochilgan bo‘lsa, ha."
+        }
+      }
+    },
+    "cls~on_chosen": {
+      "title": "Klass tanlanganda",
+      "help": "O‘yinchining klassi (Klasslar studiyasi) qo‘llanganda ishga tushadi: klass bilan har spawnda (menyudan tanlangan yoki rejim bergan), darhol kuchga kiradigan tanlov yoki klass almashtirgichda va «Klassni o‘rnatish» tugunida (tirik o‘yinchi uchun darhol, o‘lgan uchun keyingi spawnda). Shu oqimdagi «Klassni o‘rnatish» uni yana ishga tushiradi. Istalgan klass uchun klass nomini bo‘sh qoldiring.",
+      "example": "«Klass tanlanganda» o‘z chiqishlarini server konsoliga yozadi.",
+      "out": {
+        "then": {
+          "help": "Tugagach davom etadi."
+        },
+        "player": {
+          "label": "O‘yinchi",
+          "help": "O‘yinchi."
+        },
+        "class": {
+          "label": "Klass",
+          "help": "Klass: matn."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Klass nomi",
+          "help": "Karta yoki o‘yin biladigan nom (harflar, raqamlar, _ . -)."
+        }
+      }
+    },
+    "cls~on_ability": {
+      "title": "Qobiliyat ishlatilganda",
+      "help": "O‘yinchi o‘z klassining qobiliyatlaridan birini (1 dan 16 gacha slot) ishlatgandan keyin ishga tushadi: tugmasi bilan, bot sifatida yoki «Qobiliyatni ishlatish» tuguni orqali. Istalgan klass uchun klass nomini bo‘sh qoldiring.",
+      "example": "«Qobiliyat ishlatilganda» o‘z chiqishlarini server konsoliga yozadi.",
+      "out": {
+        "then": {
+          "help": "Tugagach davom etadi."
+        },
+        "player": {
+          "label": "O‘yinchi",
+          "help": "O‘yinchi."
+        },
+        "class": {
+          "label": "Klass",
+          "help": "Klass: matn."
+        },
+        "slot": {
+          "label": "Slot",
+          "help": "Slot: son."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Klass nomi",
+          "help": "Karta yoki o‘yin biladigan nom (harflar, raqamlar, _ . -)."
+        }
+      }
+    },
+    "cls~set": {
+      "title": "Klassni o‘rnatish",
+      "help": "O‘yinchini hozir shu klassga o‘tkazadi (Klasslar studiyasidagi nom, masalan medic): uning joni, tezligi, modeli, qurollari va qobiliyatlari. Bo‘sh klass o‘yinchining klassini olib tashlaydi. gm_classes ishlamayotgan bo‘lsa yoki bunday klass bo‘lmasa, «Tayyor» — yo‘q.",
+      "example": "O‘yinchi spawn bo‘lganda «Klassni o‘rnatish» ishga tushadi va natijasi yoziladi.",
+      "in": {
+        "exec": {
+          "help": "Bu tugunni ishga tushiradi."
+        },
+        "player": {
+          "label": "O‘yinchi",
+          "help": "O‘yinchi. Sim ulanishi kerak."
+        },
+        "class": {
+          "label": "Klass",
+          "help": "Klass: matn. Bo‘sh qoldirilsa, sozlamadagi qiymat ishlatiladi."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Tugagach davom etadi."
+        },
+        "done": {
+          "label": "Tayyor",
+          "help": "Tayyor: ha yoki yo‘q."
+        }
+      },
+      "params": {
+        "class": {
+          "label": "Klass",
+          "help": "Matn: harflar, raqamlar, probellar va oddiy tinish belgilari. Shu nomli pinga sim ulangan bo‘lsa, o‘sha qiymat ishlatiladi."
+        }
+      }
+    },
+    "cls~get": {
+      "title": "O‘yinchining klassi",
+      "help": "O‘yinchining hozirgi klassi (nomi, masalan medic) yoki klass bo‘lmasa, bo‘sh matn.",
+      "example": "O‘yinchi spawn bo‘lganda «O‘yinchining klassi» o‘qiladi va server konsoliga yoziladi.",
+      "in": {
+        "player": {
+          "label": "O‘yinchi",
+          "help": "O‘yinchi. Sim ulanishi kerak."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Klass",
+          "help": "Klass: matn."
+        }
+      }
+    },
+    "cls~is": {
+      "title": "Klassi shumi?",
+      "help": "O‘yinchining klassi shumi? Bo‘sh joy bilan ajratilgan bir nechta nom: ulardan istalgani.",
+      "example": "O‘yinchi spawn bo‘lganda «Klassi shumi?» o‘qiladi va server konsoliga yoziladi.",
+      "in": {
+        "player": {
+          "label": "O‘yinchi",
+          "help": "O‘yinchi. Sim ulanishi kerak."
+        },
+        "class": {
+          "label": "Klass",
+          "help": "Klass: matn. Bo‘sh qoldirilsa, sozlamadagi qiymat ishlatiladi."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Shumi",
+          "help": "Shumi: ha yoki yo‘q."
+        }
+      },
+      "params": {
+        "class": {
+          "label": "Klass",
+          "help": "Matn: harflar, raqamlar, probellar va oddiy tinish belgilari. Shu nomli pinga sim ulangan bo‘lsa, o‘sha qiymat ishlatiladi."
+        }
+      }
+    },
+    "cls~use_ability": {
+      "title": "Qobiliyatni ishlatish",
+      "help": "O‘yinchi klassining qobiliyatlaridan birini xuddi uning tugmasini bosgandek ishlatadi (kuldaun va ishlatishlar soni hisobga olinadi). Kuldaunda bo‘lsa, ishlatishlar tugagan bo‘lsa yoki bunday qobiliyat bo‘lmasa, «Bajarildi» — yo‘q.",
+      "example": "O‘yinchi spawn bo‘lganda «Qobiliyatni ishlatish» ishga tushadi va natijasi yoziladi.",
+      "in": {
+        "exec": {
+          "help": "Bu tugunni ishga tushiradi."
+        },
+        "player": {
+          "label": "O‘yinchi",
+          "help": "O‘yinchi. Sim ulanishi kerak."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Tugagach davom etadi."
+        },
+        "ran": {
+          "label": "Bajarildi",
+          "help": "Bajarildi: ha yoki yo‘q."
+        }
+      },
+      "params": {
+        "slot": {
+          "label": "Qobiliyat",
+          "help": "Bittasini tanlang: 1-qobiliyat, 2-qobiliyat, 3-qobiliyat, 4-qobiliyat, 5-qobiliyat, 6-qobiliyat, 7-qobiliyat, 8-qobiliyat, 9-qobiliyat, 10-qobiliyat, 11-qobiliyat, 12-qobiliyat va yana 4 ta.",
+          "choices": {
+            "1": "1-qobiliyat",
+            "2": "2-qobiliyat",
+            "3": "3-qobiliyat",
+            "4": "4-qobiliyat",
+            "5": "5-qobiliyat",
+            "6": "6-qobiliyat",
+            "7": "7-qobiliyat",
+            "8": "8-qobiliyat",
+            "9": "9-qobiliyat",
+            "10": "10-qobiliyat",
+            "11": "11-qobiliyat",
+            "12": "12-qobiliyat",
+            "13": "13-qobiliyat",
+            "14": "14-qobiliyat",
+            "15": "15-qobiliyat",
+            "16": "16-qobiliyat"
+          }
+        }
+      }
+    },
+    "cls~reset_cooldown": {
+      "title": "Qobiliyat kuldaunini tiklash",
+      "help": "O‘yinchi klassi qobiliyatining (yoki hammasining) kuldaunini darhol tugatadi: u yana tayyor.",
+      "example": "O‘yinchi spawn bo‘lganda «Qobiliyat kuldaunini tiklash» ishga tushadi.",
+      "in": {
+        "exec": {
+          "help": "Bu tugunni ishga tushiradi."
+        },
+        "player": {
+          "label": "O‘yinchi",
+          "help": "O‘yinchi. Sim ulanishi kerak."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Tugagach davom etadi."
+        }
+      },
+      "params": {
+        "slot": {
+          "label": "Qobiliyat",
+          "help": "Bittasini tanlang: Hammasi, 1-qobiliyat, 2-qobiliyat, 3-qobiliyat, 4-qobiliyat, 5-qobiliyat, 6-qobiliyat, 7-qobiliyat, 8-qobiliyat, 9-qobiliyat, 10-qobiliyat, 11-qobiliyat va yana 5 ta.",
+          "choices": {
+            "0": "Hammasi",
+            "1": "1-qobiliyat",
+            "2": "2-qobiliyat",
+            "3": "3-qobiliyat",
+            "4": "4-qobiliyat",
+            "5": "5-qobiliyat",
+            "6": "6-qobiliyat",
+            "7": "7-qobiliyat",
+            "8": "8-qobiliyat",
+            "9": "9-qobiliyat",
+            "10": "10-qobiliyat",
+            "11": "11-qobiliyat",
+            "12": "12-qobiliyat",
+            "13": "13-qobiliyat",
+            "14": "14-qobiliyat",
+            "15": "15-qobiliyat",
+            "16": "16-qobiliyat"
+          }
+        }
+      }
+    },
+    "cls~menu": {
+      "title": "Klass menyusini ochish",
+      "help": "O‘yinchi uchun klass menyusini ochadi, xuddi /class yozgandagidek: rejim klasslari, rejim qoidalariga ko‘ra tanlanadi. Botlar uchun yoki o‘yinchilar tanlamaydigan joyda (klass yo‘q yoki ularni rejim tarqatadi), «Ochildi» — yo‘q.",
+      "more": "Unda qaysi klasslar borligini va tanlov darhol yoki keyingi spawnda kuchga kirishini rejimning «Klasslar» ro‘yxati belgilaydi. Uning «O‘yinchilar uni qanday oladi» sozlamasi menyu bo‘lishi kerak.",
+      "example": "/hero yoki !hero yozilsa, klass menyusi ochiladi: bu rejimingizning o‘z so‘zi, «Chat buyrug‘i» tugunining sozlamasida.",
+      "in": {
+        "exec": {
+          "help": "Bu tugunni ishga tushiradi."
+        },
+        "player": {
+          "label": "O‘yinchi",
+          "help": "O‘yinchi. Sim ulanishi kerak."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Tugagach davom etadi."
+        },
+        "opened": {
+          "label": "Ochildi",
+          "help": "Menyu ochilgan bo‘lsa, ha."
+        }
+      }
+    },
+    "power~apply": {
+      "title": "Kuchni qo‘llash",
+      "help": "Tirik o‘yinchiga Klasslar studiyasining kuchlaridan birini bir necha soniyaga beradi: sekinlashtirish, muzlatish, yondirish, qalqon, tezlik, ko‘rinmaslik va boshqalar. «Kuchi» 0 — odatiy qiymat. Yondirish va zaharlashda fragni «Kim tomonidan» oladi, itarilish ham o‘yinchini undan uzoqqa itaradi. O‘limda va keyingi spawnda tugaydi.",
+      "more": "«Kuchi» nimani bildiradi: Sekinlashtirish, Tezlik va Gravitatsiya — odatdagiga ko‘paytma (0,5 — yarmi); Yondirish, Zaharlash va Davolash — soniyasiga jon; Qalqon — old tomondan tekkan zarbaning qancha qismini to‘xtatishi (0 dan 1 gacha); Zararni kuchaytirish — zararga ko‘paytma; Ko‘rinmaslik — 1 (ko‘rinmaydi) dan 255 (ko‘rinadi) gacha; Ikki karra sakrash — qo‘shimcha sakrashlar; Itarilish, Devorga tirmashish va Jetpak — qanchalik kuchli. Itarilish «Soniyalar» qanday bo‘lishidan qat’i nazar darhol bo‘ladi. Klassli rejimda o‘yinchining klassi spawndan 0,2 soniya keyin keladi va kuchlarni tozalaydi: u yerda «O‘yinchi spawn bo‘ldi» tugunidan emas, «Klass tanlanganda» tugunidan boshlang.",
+      "example": "O‘yinchi spawn bo‘lganda «Kuchni qo‘llash» ishga tushadi va natijasi yoziladi.",
+      "in": {
+        "exec": {
+          "help": "Bu tugunni ishga tushiradi."
+        },
+        "player": {
+          "label": "O‘yinchi",
+          "help": "O‘yinchi. Sim ulanishi kerak."
+        },
+        "secs": {
+          "label": "Soniyalar",
+          "help": "Soniyalar: son. Bo‘sh qoldirilsa, sozlamadagi qiymat ishlatiladi."
+        },
+        "strength": {
+          "label": "Kuchi",
+          "help": "Kuchi: son. Bo‘sh qoldirilsa, sozlamadagi qiymat ishlatiladi."
+        },
+        "by": {
+          "label": "Kim tomonidan",
+          "help": "Kim tomonidan: o‘yinchi. Ixtiyoriy."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Tugagach davom etadi."
+        },
+        "done": {
+          "label": "Qo‘llandi",
+          "help": "Qo‘llandi: ha yoki yo‘q."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Kuch",
+          "help": "Bittasini tanlang: Sekinlashtirish, Muzlatish, Yondirish, Zaharlash, Belgilash (qizil nur), Itarilish, Davolash, Tezlik, Qalqon, Zararni kuchaytirish, Ko‘rinmaslik, Gravitatsiya va yana 3 ta.",
+          "choices": {
+            "slow": "Sekinlashtirish",
+            "freeze": "Muzlatish",
+            "burn": "Yondirish",
+            "poison": "Zaharlash",
+            "mark": "Belgilash (qizil nur)",
+            "knockback": "Itarilish",
+            "heal": "Davolash",
+            "speed": "Tezlik",
+            "shield": "Qalqon",
+            "power": "Zararni kuchaytirish",
+            "invisible": "Ko‘rinmaslik",
+            "gravity": "Gravitatsiya",
+            "double_jump": "Ikki karra sakrash",
+            "wall_climb": "Devorga tirmashish",
+            "jetpack": "Jetpak"
+          }
+        },
+        "secs": {
+          "label": "Soniyalar",
+          "help": "0,1 dan 600 gacha son. Shu nomli pinga sim ulangan bo‘lsa, o‘sha qiymat ishlatiladi."
+        },
+        "strength": {
+          "label": "Kuchi",
+          "help": "0 dan 3000 gacha son. Shu nomli pinga sim ulangan bo‘lsa, o‘sha qiymat ishlatiladi."
+        }
+      }
+    },
+    "power~clear": {
+      "title": "Kuchlarni olib tashlash",
+      "help": "O‘yinchidagi bitta kuchni yoki hammasini tugatadi: «Kuchni qo‘llash», klass qobiliyati yoki maxsus qurol bergan kuchlarni. Klassning o‘limgacha davom etadigan kuchi qoladi.",
+      "example": "O‘yinchi spawn bo‘lganda «Kuchlarni olib tashlash» ishga tushadi.",
+      "in": {
+        "exec": {
+          "help": "Bu tugunni ishga tushiradi."
+        },
+        "player": {
+          "label": "O‘yinchi",
+          "help": "O‘yinchi. Sim ulanishi kerak."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Tugagach davom etadi."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Kuch",
+          "help": "Bittasini tanlang: Hammasi, Sekinlashtirish, Muzlatish, Yondirish, Zaharlash, Belgilash (qizil nur), Davolash, Tezlik, Qalqon, Zararni kuchaytirish, Ko‘rinmaslik, Gravitatsiya va yana 3 ta.",
+          "choices": {
+            "all": "Hammasi",
+            "slow": "Sekinlashtirish",
+            "freeze": "Muzlatish",
+            "burn": "Yondirish",
+            "poison": "Zaharlash",
+            "mark": "Belgilash (qizil nur)",
+            "heal": "Davolash",
+            "speed": "Tezlik",
+            "shield": "Qalqon",
+            "power": "Zararni kuchaytirish",
+            "invisible": "Ko‘rinmaslik",
+            "gravity": "Gravitatsiya",
+            "double_jump": "Ikki karra sakrash",
+            "wall_climb": "Devorga tirmashish",
+            "jetpack": "Jetpak"
+          }
+        }
+      }
+    },
+    "power~has": {
+      "title": "Kuchi bormi?",
+      "help": "Bu kuch hozir o‘yinchidami? «Kuchni qo‘llash», klass qobiliyati yoki maxsus quroldan.",
+      "example": "O‘yinchi spawn bo‘lganda «Kuchi bormi?» o‘qiladi va server konsoliga yoziladi.",
+      "in": {
+        "player": {
+          "label": "O‘yinchi",
+          "help": "O‘yinchi. Sim ulanishi kerak."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Bormi",
+          "help": "Bormi: ha yoki yo‘q."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Kuch",
+          "help": "Bittasini tanlang: Sekinlashtirish, Muzlatish, Yondirish, Zaharlash, Belgilash (qizil nur), Davolash, Tezlik, Qalqon, Zararni kuchaytirish, Ko‘rinmaslik, Gravitatsiya, Ikki karra sakrash va yana 2 ta.",
+          "choices": {
+            "slow": "Sekinlashtirish",
+            "freeze": "Muzlatish",
+            "burn": "Yondirish",
+            "poison": "Zaharlash",
+            "mark": "Belgilash (qizil nur)",
+            "heal": "Davolash",
+            "speed": "Tezlik",
+            "shield": "Qalqon",
+            "power": "Zararni kuchaytirish",
+            "invisible": "Ko‘rinmaslik",
+            "gravity": "Gravitatsiya",
+            "double_jump": "Ikki karra sakrash",
+            "wall_climb": "Devorga tirmashish",
+            "jetpack": "Jetpak"
+          }
+        }
+      }
+    },
+    "hint~nearest": {
+      "title": "Eng yaqin ishora nuqtasi",
+      "help": "Joylashuvga eng yaqin shu turdagi karta ishorasi va u qaragan yo‘nalish. Nuqtalar — kartaning ishoralari (Karta muharriri yoki Nav tuzatish, «Ishoralar»); ishorasiz kartada hech narsa topilmaydi.",
+      "more": "Nuqta pol balandligida: o‘yinchini u yerga qo‘yish uchun Z ga 36 qo‘shing. Faqat bitta jamoa uchun ishora faqat o‘sha jamoa uchun hisoblanadi; jamoasiz ishora ikkalasi uchun.",
+      "example": "Raund boshlanganda «Eng yaqin ishora nuqtasi» o‘qiladi va server konsoliga yoziladi.",
+      "in": {
+        "pos": {
+          "label": "Joylashuv",
+          "help": "Joylashuv. Sim ulanishi kerak."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Nuqta",
+          "help": "Nuqta: joylashuv yoki yo‘nalish (X, Y, Z)."
+        },
+        "yaw": {
+          "label": "Qarash yo‘nalishi",
+          "help": "Qaragan yo‘nalishi, gradusda (ishora buni aytmasa, 0)."
+        },
+        "found": {
+          "label": "Topildi",
+          "help": "Topildi: ha yoki yo‘q."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Turi",
+          "help": "Bittasini tanlang: Kemp nuqtasi, Snayper nuqtasi, Ushlab turish nuqtasi, Tugma, Baza joyi, Sakrash, Cho‘kkalash, Chetlab o‘tish zonasi.",
+          "choices": {
+            "camp": "Kemp nuqtasi",
+            "sniper": "Snayper nuqtasi",
+            "hold": "Ushlab turish nuqtasi",
+            "use": "Tugma",
+            "base": "Baza joyi",
+            "jump": "Sakrash",
+            "duck": "Cho‘kkalash",
+            "avoid": "Chetlab o‘tish zonasi"
+          }
+        },
+        "team": {
+          "label": "Jamoa",
+          "help": "Bittasini tanlang: Istalgan jamoa, Terroristlar, Kontr-terroristlar.",
+          "choices": {
+            "any": "Istalgan jamoa",
+            "t": "Terroristlar",
+            "ct": "Kontr-terroristlar"
+          }
+        }
+      }
+    },
+    "hint~random": {
+      "title": "Tasodifiy ishora nuqtasi",
+      "help": "Kartaning shu turdagi ishoralaridan biri, har o‘qilganda boshqasi. Nuqtalar — kartaning ishoralari (Karta muharriri yoki Nav tuzatish, «Ishoralar»); ishorasiz kartada hech narsa topilmaydi.",
+      "more": "Bitta nuqta ikki marta kerak bo‘lsa, uni o‘zgaruvchida saqlang. Nuqta pol balandligida: o‘yinchini u yerga qo‘yish uchun Z ga 36 qo‘shing.",
+      "example": "Raund boshlanganda «Tasodifiy ishora nuqtasi» o‘qiladi va server konsoliga yoziladi.",
+      "out": {
+        "out": {
+          "label": "Nuqta",
+          "help": "Nuqta: joylashuv yoki yo‘nalish (X, Y, Z)."
+        },
+        "found": {
+          "label": "Topildi",
+          "help": "Topildi: ha yoki yo‘q."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Turi",
+          "help": "Bittasini tanlang: Kemp nuqtasi, Snayper nuqtasi, Ushlab turish nuqtasi, Tugma, Baza joyi, Sakrash, Cho‘kkalash, Chetlab o‘tish zonasi.",
+          "choices": {
+            "camp": "Kemp nuqtasi",
+            "sniper": "Snayper nuqtasi",
+            "hold": "Ushlab turish nuqtasi",
+            "use": "Tugma",
+            "base": "Baza joyi",
+            "jump": "Sakrash",
+            "duck": "Cho‘kkalash",
+            "avoid": "Chetlab o‘tish zonasi"
+          }
+        },
+        "team": {
+          "label": "Jamoa",
+          "help": "Bittasini tanlang: Istalgan jamoa, Terroristlar, Kontr-terroristlar.",
+          "choices": {
+            "any": "Istalgan jamoa",
+            "t": "Terroristlar",
+            "ct": "Kontr-terroristlar"
+          }
+        }
+      }
+    },
+    "hint~all": {
+      "title": "Barcha ishora nuqtalari",
+      "help": "Shu turdagi barcha karta ishoralari, joylashuvlar massivi sifatida (yo‘q bo‘lsa, bo‘sh). Nuqtalar — kartaning ishoralari (Karta muharriri yoki Nav tuzatish, «Ishoralar»); ishorasiz kartada hech narsa topilmaydi.",
+      "out": {
+        "out": {
+          "label": "Nuqtalar",
+          "help": "Nuqtalar: joylashuvlar yoki yo‘nalishlar ro‘yxati (X, Y, Z)."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Turi",
+          "help": "Bittasini tanlang: Kemp nuqtasi, Snayper nuqtasi, Ushlab turish nuqtasi, Tugma, Baza joyi, Sakrash, Cho‘kkalash, Chetlab o‘tish zonasi.",
+          "choices": {
+            "camp": "Kemp nuqtasi",
+            "sniper": "Snayper nuqtasi",
+            "hold": "Ushlab turish nuqtasi",
+            "use": "Tugma",
+            "base": "Baza joyi",
+            "jump": "Sakrash",
+            "duck": "Cho‘kkalash",
+            "avoid": "Chetlab o‘tish zonasi"
+          }
+        },
+        "team": {
+          "label": "Jamoa",
+          "help": "Bittasini tanlang: Istalgan jamoa, Terroristlar, Kontr-terroristlar.",
+          "choices": {
+            "any": "Istalgan jamoa",
+            "t": "Terroristlar",
+            "ct": "Kontr-terroristlar"
+          }
+        }
+      }
+    },
+    "jail~on_warden": {
+      "title": "Boshliq tayinlanganda",
+      "help": "Soqchi boshliq bo‘lganda ishga tushadi: tanlanganda, o‘zi olganda yoki o‘rnini egallaganda.",
+      "example": "«Boshliq tayinlanganda» o‘z chiqishlarini server konsoliga yozadi.",
+      "out": {
+        "then": {
+          "help": "Tugagach davom etadi."
+        },
+        "player": {
+          "label": "Boshliq",
+          "help": "Boshliq: o‘yinchi."
+        }
+      }
+    },
+    "jail~on_order": {
+      "title": "Buyruq berilganda",
+      "help": "Mahbuslar buyruq olganda ishga tushadi. Buyruqni qamoqxona bergan bo‘lsa, «Boshliq» — hech kim.",
+      "example": "«Buyruq berilganda» o‘z chiqishlarini server konsoliga yozadi.",
+      "out": {
+        "then": {
+          "help": "Tugagach davom etadi."
+        },
+        "player": {
+          "label": "Boshliq",
+          "help": "Boshliq: o‘yinchi."
+        },
+        "order": {
+          "label": "Buyruq",
+          "help": "freeday, stay, follow, goto, race, box, simon, redlight, react, hide yoki none."
+        }
+      }
+    },
+    "jail~on_rebel": {
+      "title": "Mahbus isyonchi bo‘lganda",
+      "help": "Mahbus «ko‘rgan joyda otiladi» (KOS) bo‘lganda ishga tushadi: isyon uchun yoki boshliq o‘yinlaridan birida chiqib ketgani uchun.",
+      "example": "«Mahbus isyonchi bo‘lganda» o‘z chiqishlarini server konsoliga yozadi.",
+      "out": {
+        "then": {
+          "help": "Tugagach davom etadi."
+        },
+        "player": {
+          "label": "Mahbus",
+          "help": "Mahbus: o‘yinchi."
+        },
+        "why": {
+          "label": "Sababi",
+          "help": "Sababi: matn."
+        },
+        "game": {
+          "label": "O‘yinda yutqazdi",
+          "help": "O‘yinda yutqazdi: ha yoki yo‘q."
+        }
+      }
+    },
+    "jail~on_freekill": {
+      "title": "Frikill bo‘lganda",
+      "help": "Soqchi KOS bo‘lmagan mahbusni o‘ldirganda ishga tushadi.",
+      "example": "«Frikill bo‘lganda» o‘z chiqishlarini server konsoliga yozadi.",
+      "out": {
+        "then": {
+          "help": "Tugagach davom etadi."
+        },
+        "guard": {
+          "label": "Soqchi",
+          "help": "Soqchi: o‘yinchi."
+        },
+        "victim": {
+          "label": "Mahbus",
+          "help": "Mahbus: o‘yinchi."
+        }
+      }
+    },
+    "jail~on_lr_start": {
+      "title": "So‘nggi istak boshlanganda",
+      "help": "Oxirgi mahbusning dueli boshlanganda ishga tushadi.",
+      "example": "«So‘nggi istak boshlanganda» o‘z chiqishlarini server konsoliga yozadi.",
+      "out": {
+        "then": {
+          "help": "Tugagach davom etadi."
+        },
+        "prisoner": {
+          "label": "Mahbus",
+          "help": "Mahbus: o‘yinchi."
+        },
+        "guard": {
+          "label": "Soqchi",
+          "help": "Soqchi: o‘yinchi."
+        },
+        "kind": {
+          "label": "Duel",
+          "help": "knife, deagle, scout, shotgun, s4s, guntoss, noscope, he, roulette yoki race."
+        }
+      }
+    },
+    "jail~on_lr_end": {
+      "title": "So‘nggi istak tugaganda",
+      "help": "So‘nggi istak dueli tugaganda ishga tushadi. Hech kim yutmasa, «G‘olib» — hech kim.",
+      "example": "«So‘nggi istak tugaganda» o‘z chiqishlarini server konsoliga yozadi.",
+      "out": {
+        "then": {
+          "help": "Tugagach davom etadi."
+        },
+        "winner": {
+          "label": "G‘olib",
+          "help": "G‘olib: o‘yinchi."
+        },
+        "loser": {
+          "label": "Yutqazgan",
+          "help": "Yutqazgan: o‘yinchi."
+        },
+        "kind": {
+          "label": "Duel",
+          "help": "Duel: matn."
+        }
+      }
+    },
+    "jail~on_cells": {
+      "title": "Kameralar ochilganda",
+      "help": "Kameralar ochilganda ishga tushadi. «O‘yinchi» — ularni ochgan kishi yoki hech kim.",
+      "example": "«Kameralar ochilganda» o‘z chiqishlarini server konsoliga yozadi.",
+      "out": {
+        "then": {
+          "help": "Tugagach davom etadi."
+        },
+        "player": {
+          "label": "O‘yinchi",
+          "help": "O‘yinchi."
+        },
+        "how": {
+          "label": "Qanday",
+          "help": "bot_press, human_press, menu, auto yoki freeday."
+        }
+      }
+    },
+    "jail~warden": {
+      "title": "Boshliqni olish",
+      "help": "Tirik boshliq yoki hech kim.",
+      "example": "Raund boshlanganda «Boshliqni olish» o‘qiladi va server konsoliga yoziladi.",
+      "out": {
+        "out": {
+          "label": "Boshliq",
+          "help": "Boshliq: o‘yinchi."
+        }
+      }
+    },
+    "jail~is_rebel": {
+      "title": "Isyonchimi?",
+      "help": "Bu mahbus KOS holatidami (ko‘rgan joyda otiladi)? Soqchilar va o‘lganlar uchun yo‘q.",
+      "example": "O‘yinchi spawn bo‘lganda «Isyonchimi?» o‘qiladi va server konsoliga yoziladi.",
+      "in": {
+        "player": {
+          "label": "O‘yinchi",
+          "help": "O‘yinchi. Sim ulanishi kerak."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Isyonchi",
+          "help": "Isyonchi: ha yoki yo‘q."
+        }
+      }
+    },
+    "jail~order": {
+      "title": "Buyruq berish",
+      "help": "Mahbuslarga boshliq nomidan buyruq beradi, kerak bo‘lsa, avval kameralarni ochadi. «Joylashuv» — «Joyga borish», «Poyga» va «Qizil chiroq» uchun manzil (sim ulanmasa: boshliq qaragan joy). Raund ketmayotgan bo‘lsa, so‘nggi istak paytida yoki boshliq bo‘lmasa, «Berildi» — yo‘q («Kameralarni ochish» va «Fridey» boshliqsiz ham ishlaydi).",
+      "cost": "Soniyasiga ko‘pi bilan bitta buyruq.",
+      "example": "Raund boshlanganda «Buyruq berish» ishga tushadi va natijasi yoziladi.",
+      "in": {
+        "exec": {
+          "help": "Bu tugunni ishga tushiradi."
+        },
+        "pos": {
+          "label": "Joylashuv",
+          "help": "Joylashuv. Ixtiyoriy."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Tugagach davom etadi."
+        },
+        "done": {
+          "label": "Berildi",
+          "help": "Berildi: ha yoki yo‘q."
+        }
+      },
+      "params": {
+        "order": {
+          "label": "Buyruq",
+          "help": "Bittasini tanlang: Kameralarni ochish, Fridey, Joyida turish, Boshliq ortidan yurish, Joyga borish, Poyga, Boks, Simon aytadi, Qizil chiroq, yashil chiroq, Eng oxirgi bajargan chiqadi, Berkinmachoq, Buyruqni bekor qilish.",
+          "choices": {
+            "open": "Kameralarni ochish",
+            "freeday": "Fridey",
+            "stay": "Joyida turish",
+            "follow": "Boshliq ortidan yurish",
+            "goto": "Joyga borish",
+            "race": "Poyga",
+            "box": "Boks",
+            "simon": "Simon aytadi",
+            "redlight": "Qizil chiroq, yashil chiroq",
+            "react": "Eng oxirgi bajargan chiqadi",
+            "hide": "Berkinmachoq",
+            "none": "Buyruqni bekor qilish"
+          }
+        }
+      }
+    },
+    "race~on_start": {
+      "title": "Poyga boshlanganda",
+      "help": "Poyga boshlanganda ishga tushadi.",
+      "example": "«Poyga boshlanganda» o‘z chiqishlarini server konsoliga yozadi.",
+      "out": {
+        "then": {
+          "help": "Tugagach davom etadi."
+        },
+        "laps": {
+          "label": "Aylanalar",
+          "help": "Aylanalar: son."
+        },
+        "checkpoints": {
+          "label": "Nazorat nuqtalari",
+          "help": "Nazorat nuqtalari: son."
+        }
+      }
+    },
+    "race~on_checkpoint": {
+      "title": "Nazorat nuqtasidan o‘tganda",
+      "help": "Poygachi navbatdagi nazorat nuqtasidan o‘tganda ishga tushadi.",
+      "example": "«Nazorat nuqtasidan o‘tganda» o‘z chiqishlarini server konsoliga yozadi.",
+      "out": {
+        "then": {
+          "help": "Tugagach davom etadi."
+        },
+        "player": {
+          "label": "O‘yinchi",
+          "help": "O‘yinchi."
+        },
+        "number": {
+          "label": "Nazorat nuqtasi",
+          "help": "Nazorat nuqtasi: son."
+        }
+      }
+    },
+    "race~on_lap": {
+      "title": "Aylana tugaganda",
+      "help": "Poygachi aylanani tugatganda ishga tushadi (oxirgisida ham).",
+      "example": "«Aylana tugaganda» o‘z chiqishlarini server konsoliga yozadi.",
+      "out": {
+        "then": {
+          "help": "Tugagach davom etadi."
+        },
+        "player": {
+          "label": "O‘yinchi",
+          "help": "O‘yinchi."
+        },
+        "lap": {
+          "label": "Aylana",
+          "help": "Aylana: son."
+        }
+      }
+    },
+    "race~on_finish": {
+      "title": "Poygachi marraga yetganda",
+      "help": "Poygachi marra chizig‘ini kesib o‘tganda ishga tushadi.",
+      "example": "«Poygachi marraga yetganda» o‘z chiqishlarini server konsoliga yozadi.",
+      "out": {
+        "then": {
+          "help": "Tugagach davom etadi."
+        },
+        "player": {
+          "label": "O‘yinchi",
+          "help": "O‘yinchi."
+        },
+        "place": {
+          "label": "O‘rin",
+          "help": "O‘rin: son."
+        },
+        "secs": {
+          "label": "Soniyalar",
+          "help": "Soniyalar: son."
+        }
+      }
+    },
+    "race~on_end": {
+      "title": "Poyga yakunlanganda",
+      "help": "Poyga tugaganda ishga tushadi. Hech kim marraga yetmasa, «G‘olib» — hech kim.",
+      "example": "«Poyga yakunlanganda» o‘z chiqishlarini server konsoliga yozadi.",
+      "out": {
+        "then": {
+          "help": "Tugagach davom etadi."
+        },
+        "player": {
+          "label": "G‘olib",
+          "help": "G‘olib: o‘yinchi."
+        }
+      }
+    },
+    "race~place": {
+      "title": "Poygadagi o‘rin",
+      "help": "Poygachining o‘rni, u bosayotgan aylana va shu aylanada o‘tgan nazorat nuqtalari. Poygada qatnashmasa, 0.",
+      "example": "O‘yinchi spawn bo‘lganda «Poygadagi o‘rin» o‘qiladi va server konsoliga yoziladi.",
+      "in": {
+        "player": {
+          "label": "O‘yinchi",
+          "help": "O‘yinchi. Sim ulanishi kerak."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "O‘rin",
+          "help": "O‘rin: son."
+        },
+        "lap": {
+          "label": "Aylana",
+          "help": "Aylana: son."
+        },
+        "checkpoint": {
+          "label": "Nazorat nuqtalari",
+          "help": "Nazorat nuqtalari: son."
+        }
+      }
+    },
+    "ze~on_first": {
+      "title": "Birinchi zombi tanlanganda",
+      "help": "Infeksiya boshlanganda har bir birinchi zombi uchun ishga tushadi.",
+      "example": "«Birinchi zombi tanlanganda» o‘z chiqishlarini server konsoliga yozadi.",
+      "out": {
+        "then": {
+          "help": "Tugagach davom etadi."
+        },
+        "player": {
+          "label": "Zombi",
+          "help": "Zombi: o‘yinchi."
+        }
+      }
+    },
+    "ze~on_infected": {
+      "title": "Odam zombiga aylanganda",
+      "help": "Zombi odamga yuqtirganda ishga tushadi. Birinchi zombilar va qaytib kelganlar uchun emas.",
+      "example": "«Odam zombiga aylanganda» o‘z chiqishlarini server konsoliga yozadi.",
+      "out": {
+        "then": {
+          "help": "Tugagach davom etadi."
+        },
+        "player": {
+          "label": "O‘yinchi",
+          "help": "O‘yinchi."
+        },
+        "attacker": {
+          "label": "Kim yuqtirdi",
+          "help": "Kim yuqtirdi: o‘yinchi."
+        }
+      }
+    },
+    "ze~on_button": {
+      "title": "Odam karta tugmasini bosganda",
+      "help": "Odam kartadagi tugmalardan birini bosganda ishga tushadi: transport chaqirish, eshik ochish.",
+      "example": "«Odam karta tugmasini bosganda» o‘z chiqishlarini server konsoliga yozadi.",
+      "out": {
+        "then": {
+          "help": "Tugagach davom etadi."
+        },
+        "player": {
+          "label": "O‘yinchi",
+          "help": "O‘yinchi."
+        },
+        "button": {
+          "label": "Tugma",
+          "help": "Tugma: entity (kartadagi obyekt)."
+        }
+      }
+    },
+    "ze~on_escape": {
+      "title": "Qochish yo‘li ochilganda",
+      "help": "Kartaning oxiri ishga tushib, endi hech kim qaytmaydigan bo‘lganda ishga tushadi. «O‘yinchi» — uni ishga tushirgan kishi yoki hech kim.",
+      "example": "«Qochish yo‘li ochilganda» o‘z chiqishlarini server konsoliga yozadi.",
+      "out": {
+        "then": {
+          "help": "Tugagach davom etadi."
+        },
+        "player": {
+          "label": "O‘yinchi",
+          "help": "O‘yinchi."
+        }
+      }
+    },
+    "ze~on_escaped": {
+      "title": "Odam qochib qutulganda",
+      "help": "Raund qochish bilan yutilganda qochib qutulgan har bir odam uchun ishga tushadi.",
+      "example": "«Odam qochib qutulganda» o‘z chiqishlarini server konsoliga yozadi.",
+      "out": {
+        "then": {
+          "help": "Tugagach davom etadi."
+        },
+        "player": {
+          "label": "O‘yinchi",
+          "help": "O‘yinchi."
+        }
+      }
+    },
+    "ze~on_end": {
+      "title": "Qochish raundi tugaganda",
+      "help": "Zombie Escape raundi tugaganda ishga tushadi: kim yutdi va nega.",
+      "example": "«Qochish raundi tugaganda» o‘z chiqishlarini server konsoliga yozadi.",
+      "out": {
+        "then": {
+          "help": "Tugagach davom etadi."
+        },
+        "humans": {
+          "label": "Odamlar yutdi",
+          "help": "Odamlar yutdi: ha yoki yo‘q."
+        },
+        "why": {
+          "label": "Sababi",
+          "help": "Sababi: matn."
+        }
+      }
+    },
+    "ze~is_zombie": {
+      "title": "Zombimi?",
+      "help": "Bu o‘yinchi tirik zombimi?",
+      "example": "O‘yinchi spawn bo‘lganda «Zombimi?» o‘qiladi va server konsoliga yoziladi.",
+      "in": {
+        "player": {
+          "label": "O‘yinchi",
+          "help": "O‘yinchi. Sim ulanishi kerak."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Zombi",
+          "help": "Zombi: ha yoki yo‘q."
         }
       }
     }

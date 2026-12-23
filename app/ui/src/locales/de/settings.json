@@ -33,15 +33,47 @@
     "autoNote": "Es fragt, bevor etwas installiert wird.",
     "autoLabel": "Beim Start von Loner-Strike nach Updates suchen"
   },
+  "overlay": {
+    "title": "Overlay",
+    "note": "Loner-Strike über deinem Spiel: Career, Bots, Befehle und Maps, ohne es zu verlassen.",
+    "onComputer": "Die Einstellungen des Overlays sind auf dem Computer, auf dem Loner-Strike läuft.",
+    "phoneNote": "Öffne das Overlay auf deinem Handy: Schalte den Handyzugriff unter „Am Handy nutzen“ ein und scanne dann seinen QR-Code. Der Handyzugriff ist {{state}}.",
+    "on": "an",
+    "off": "aus",
+    "phoneLink": "Am Handy nutzen →",
+    "looks": "So sieht es aus",
+    "looksNote": "Eine Vorschau des Overlays im Spiel und was wo funktioniert (Windows, Mac, Linux).",
+    "looksLink": "So sieht es aus →",
+    "moved": "„So sieht es aus“ zeigt das über einem Bild des Spiels; die Matchabend-Seite in Career hat dieselbe Vorschau.",
+    "key": "Overlay-Taste",
+    "keyPick": "Die Overlay-Taste",
+    "keyNote": "Drück {{key}} in einem Spiel, das du aus Loner-Strike gestartet oder gejoint hast: Das Overlay öffnet sich mit freier Maus. Drück die Taste noch mal, Esc oder „Zurück zum Spiel“ oder klick ins Spiel, und du spielst weiter. Loner-Strike bindet die Taste für dich in der userconfig.cfg des Spiels; deine anderen Binds bleiben, wie sie sind.",
+    "keyOff": "Aus: Keine Taste ist für das Overlay gebunden. Sag /overlay im Spiel oder bind selbst eine Taste auf ls_overlay.",
+    "keyMenu": "Das Ingame-Menü ist an, also öffnet diese Taste das Menü.",
+    "keyTaken": "{{key}} macht in deinem Spiel schon „{{cmd}}“, deshalb wird sie nicht fürs Overlay genutzt. Wähl eine andere Taste."
+  },
+  "jump": {
+    "label": "Einstellungsbereiche",
+    "new": "neu",
+    "withNew": "{{part}} (neu)",
+    "updateWaiting": "Ein Update wartet",
+    "groups": {
+      "general": "Allgemein",
+      "game": "Spiel",
+      "online": "Online",
+      "data": "Daten & Hilfe"
+    }
+  },
   "phone": {
     "title": "Am Handy nutzen",
     "note": "Steuere das Spiel vom Handy aus, im selben WLAN.",
     "access": "Handy-Zugriff",
     "accessNote": "Nur Handys, die den Code scannen, können sich verbinden. Schalte es aus, wenn du es nicht brauchst.",
+    "ownNetwork": "Nur für dein eigenes Netzwerk, etwa dein WLAN zu Hause. Die Handy-Verbindung ist nicht verschlüsselt, also schalte sie nicht auf einer LAN-Party, im Café, in der Schule oder in einem anderen geteilten WLAN ein: Jemand dort könnte den Anmeldecode des Handys abgreifen.",
     "qrAlt": "QR-Code, um Loner-Strike auf deinem Handy zu öffnen",
     "scan": "Scanne ihn mit der Handykamera.",
     "orOpen": "Oder öffne diese Adresse auf deinem Handy und leg sie auf deinen Home-Bildschirm:",
-    "firstVisit": "Beim ersten Besuch braucht es den Code (er steckt im QR-Code). Danach bleibt das Handy angemeldet.",
+    "firstVisit": "Beim ersten Besuch braucht es den Code (er steckt im QR-Code). Danach bleibt das Handy angemeldet, solange du es nutzt, und wird nach 30 Tagen ohne Nutzung abgemeldet.",
     "windowsPrivate": "Wenn das Handy die Seite nicht öffnen kann, hält Windows dieses WLAN vielleicht für öffentlich: Öffne in den Einstellungen unter Netzwerk und Internet dein WLAN und wähle Privates Netzwerk.",
     "macFirewall": "Wenn dein Mac gefragt hat, ob Loner-Strike eingehende Verbindungen annehmen darf, wähle Erlauben. Später ändern: Systemeinstellungen, Netzwerk, Firewall.",
     "loadFailed": "Handy-Zugriff konnte nicht geladen werden.",
@@ -57,6 +89,28 @@
     "changeFailed": "Handy-Zugriff konnte nicht geändert werden.",
     "turningOn": "Handy-Zugriff wird eingeschaltet…",
     "turningOff": "Handy-Zugriff wird ausgeschaltet…"
+  },
+  "access": {
+    "title": "Barrierefreiheit",
+    "colorVision": "Farbsehen",
+    "colorVisionNote": "Farben, die für deine Augen unterscheidbar bleiben, dazu Formen und Wörter überall, wo bisher nur die Farbe etwas gesagt hat: gewonnene und verlorene Runden, gut und schlecht, Statuspunkte, Teamfarben und Diagramme. Auf diesem Computer und deinem Handy.",
+    "cvOff": "Normale Farben",
+    "cvOffNote": "Loner-Strikes eigene Oliv- und Goldtöne.",
+    "cvDeut": "Rot-Grün (Deuteranopie)",
+    "cvDeutNote": "Grün und Rot sehen gleich aus. Die häufigste Form. Blau heißt gut, Orange heißt schlecht.",
+    "cvProt": "Rot-Grün (Protanopie)",
+    "cvProtNote": "Rot wirkt dunkel und fast wie Grün. Blau heißt gut, Orange heißt schlecht.",
+    "cvTrit": "Blau-Gelb (Tritanopie)",
+    "cvTritNote": "Blau und Grün sehen gleich aus, ebenso Gelb und Rosa. Türkis heißt gut, Rot heißt schlecht.",
+    "preview": "So sieht es aus:",
+    "wonLost": "gewonnen, verloren",
+    "running": "läuft",
+    "trouble": "bitte prüfen",
+    "good": "gut",
+    "bad": "schlecht",
+    "terrorists": "Terroristen",
+    "cts": "Counter-Terroristen",
+    "saving": "Farbsehen wird gespeichert…"
   },
   "app": {
     "title": "App",
@@ -92,7 +146,19 @@
     "choosing": "Auswahl…",
     "choosingFolder": "Ordner wird gewählt…",
     "pickInfo": "Für ein Spiel, das Loner-Strike nicht selbst gefunden hat, etwa auf einem anderen Laufwerk. Hinzugefügte Ordner stehen oben; Vergessen nimmt nur einen von der Liste und löscht nichts.",
-    "added": "Hinzugefügt. Starte das komplette Setup, um das Spiel darin einzurichten."
+    "added": "Hinzugefügt. Starte das komplette Setup, um das Spiel darin einzurichten.",
+    "folders": "Half-Life-Ordner, in denen Loner-Strike sucht:",
+    "mapsTitle": "Maps",
+    "autoRadar": "Radare für Maps ohne Radar erstellen",
+    "autoRadarNote": "Eine Map ohne Radar (die Map von oben, die Zuschauer sehen) bekommt im Hintergrund eins aus der Map gezeichnet, und Spieler, die deine Server joinen, laden es mit der Map herunter. Ein vorhandenes wird nie ersetzt.",
+    "autoRadarMaking": "Radar für {{map}} wird erstellt…",
+    "elsewhere": {
+      "title": "Suchst du eine Einstellung im Spiel?",
+      "playercfg": "Crosshair, Maus, Tasten, Sound und Video: <link>Crosshair & Config</link> unter „Bibliothek“.",
+      "play": "Bots, Rundenregeln und Effekte für die Spiele, die du startest: <bots>Bots</bots>, <rules>Regeln</rules> und <fun>Effekte</fun> unter „Spielen“.",
+      "server": "Die eines dedizierten Servers: seine eigene Seite unter „Hosten“.",
+      "jump": "Oder tipp den Namen der Einstellung in „Springen zu“ ({{key}}): Es findet auch einzelne Einstellungen."
+    }
   },
   "serversDir": {
     "title": "Server-Ordner",
@@ -194,6 +260,7 @@
     "removeFailed": "Loner-Strike konnte nicht aus {{game}} entfernt werden. Sonst wurde nichts gelöscht.",
     "deleting": "Server und App-Daten werden gelöscht…",
     "done": "Alles ist entfernt. Loner-Strike wird beendet.",
+    "doneKept": "Alles von Loner-Strike ist entfernt.",
     "removing": "Alles wird entfernt…",
     "quitting": "Wird beendet…",
     "left": "Alles andere ist entfernt, aber diese ließen sich nicht löschen. Lösch sie von Hand:",
@@ -210,5 +277,122 @@
     "away": "Server auf anderen Maschinen bleiben unberührt und laufen weiter: {{servers}}. Um einen davon auch abzuschalten, lösch ihn zuerst unter Server.",
     "sure": "Mir ist klar, dass das nicht rückgängig zu machen ist",
     "cancel": "Abbrechen"
+  },
+  "careerNotify": {
+    "title": "Career",
+    "note": "Career-Momente auf dem Desktop dieses Computers: Matchabende, Nachrichten, Angebote. Klick auf einen, um seine Seite zu öffnen.",
+    "saving": "Speichert…",
+    "loading": "Benachrichtigungen werden geladen…",
+    "master": "Career-Benachrichtigungen",
+    "masterNote": "Der Schalter für alle. Aus, und Career meldet sich nie.",
+    "what": "Was sich meldet",
+    "whatNote": "Die Standards folgen der „Lebendigen Welt“ deiner Career ({{preset}}). Schalte jede davon selbst um.",
+    "presets": {
+      "focused": "Fokussiert",
+      "standard": "Lebhaft",
+      "full": "Voll"
+    },
+    "reset": "Zurück zum Standard",
+    "changed": "geändert",
+    "kinds": {
+      "night": {
+        "name": "Matchabende",
+        "note": "Echtzeit: 30 Minuten vor einem Matchabend und wenn er beginnt."
+      },
+      "sim": {
+        "name": "Simulierte Abende fertig",
+        "note": "Wenn deine Bots einen Abend, den du übersprungen hast, fertig gespielt haben, mit dem Ergebnis."
+      },
+      "message": {
+        "name": "Nachrichten in der Kabine",
+        "note": "Ein Teammate oder der Clan-Channel will eine Antwort."
+      },
+      "scrim": {
+        "name": "Scrim-Anfragen",
+        "note": "Ein Clan fragt nach dem Scrim dieser Woche."
+      },
+      "transfer": {
+        "name": "Abwerbe- und Transferangebote",
+        "note": "Ein anderer Clan will einen deiner Spieler."
+      },
+      "results": {
+        "name": "Liga-Ergebnisse",
+        "note": "Die anderen Matches der Liga, gespielt, während du weg warst."
+      },
+      "taunt": {
+        "name": "Trashtalk von Rivalen",
+        "note": "Ein Rivale, der in #find-a-scrim trashtalkt."
+      },
+      "cup": {
+        "name": "Cup-Einladungen",
+        "note": "Ein Wochenend-Cup zum Mitmachen oder Auslassen."
+      },
+      "worlds": {
+        "name": "Qualifikation für {{worldLan}}",
+        "note": "Dein Clan hat es zur LAN {{worldLan}} geschafft."
+      },
+      "milestone": {
+        "name": "Trophäen und Auszeichnungen",
+        "note": "Eine Trophäe, ein Titel, eine gravierte Waffe oder ein Clutch-Decal."
+      }
+    },
+    "idle": "Dein Tempo: ein Stupser, wenn dein nächster Abend wartet",
+    "idleNote": "Ein sanftes „Dein nächster Abend ist bereit“ nach drei Tagen ohne Spielen. Nie mehr als einmal pro Abend.",
+    "how": "Wie sie ankommen",
+    "background": "Nur wenn Loner-Strike im Hintergrund ist",
+    "backgroundNote": "Was du in der App schon vor dir hast, meldet sich nie.",
+    "batch": "Zusammenfassen",
+    "batchNote": "Mehrere auf einmal kommen als eine an: „3 neue Nachrichten in #ascension“.",
+    "quiet": "Ruhezeiten",
+    "quietNote": "In diesen Stunden meldet sich nichts. Was reinkam, kommt danach gesammelt an.",
+    "from": "Von",
+    "to": "Bis",
+    "inGame": "Nie, während du im Spiel bist: Sie warten, bis du raus bist.",
+    "keep": {
+      "tray": {
+        "title": "Loner-Strike im Infobereich weiterlaufen lassen, solange eine Career in Echtzeit aktiv ist",
+        "note": "Aus, bis du es einschaltest. Das Fenster zu schließen versteckt es dann, statt die App zu beenden, damit Echtzeit-Erinnerungen weiter kommen. Es startet nie mit deinem Computer und läuft nie, nachdem du beendet hast: Das Symbol im Infobereich zeigt deinen nächsten Abend und hat „Beenden“."
+      },
+      "menuBar": {
+        "title": "Loner-Strike in der Menüleiste weiterlaufen lassen, solange eine Career in Echtzeit aktiv ist",
+        "note": "Aus, bis du es einschaltest. Das Fenster zu schließen versteckt es dann, statt die App zu beenden, damit Echtzeit-Erinnerungen weiter kommen. Es startet nie mit deinem Mac und läuft nie, nachdem du beendet hast: Das Symbol in der Menüleiste zeigt deinen nächsten Abend und hat „Beenden“."
+      },
+      "unavailable": "Dieser Computer kann kein Symbol im Infobereich zeigen (dafür braucht es die AppIndicator-Bibliothek, libayatana-appindicator3), deshalb beendet das Schließen des Fensters die App weiterhin."
+    },
+    "permission": {
+      "askTitle": "macOS fragt zuerst",
+      "ask": "macOS fragt einmal, ob Loner-Strike Mitteilungen zeigen darf.",
+      "allow": "Mitteilungen erlauben",
+      "asking": "Fragt macOS…",
+      "deniedTitle": "macOS blockiert die Mitteilungen von Loner-Strike",
+      "denied": "Schalte sie unter Systemeinstellungen › Mitteilungen › Loner-Strike ein.",
+      "openSettings": "Systemeinstellungen öffnen",
+      "opening": "Öffnet…"
+    },
+    "test": {
+      "title": "Ausprobieren",
+      "send": "Test-Benachrichtigung senden",
+      "sending": "Sendet…",
+      "sent": "Gesendet. Schau in die Ecke deines Bildschirms."
+    },
+    "click": {
+      "windows": "Klick auf eine Benachrichtigung, um ihre Seite zu öffnen, auf dem Bildschirm oder später im Benachrichtigungscenter.",
+      "mac": "Klick auf eine Mitteilung, im Banner oder in der Mitteilungszentrale, um ihre Seite zu öffnen.",
+      "linux": "Klick auf eine Benachrichtigung, um ihre Seite zu öffnen, auch aus der Benachrichtigungsliste, solange Loner-Strike läuft (auf Desktops, deren Benachrichtigungen Klicks annehmen: GNOME, KDE und die meisten anderen)."
+    },
+    "summary": "Benachrichtigungen: {{on}} von {{all}} Arten an.",
+    "summaryOff": "Benachrichtigungen sind aus.",
+    "open": "Benachrichtigungseinstellungen"
+  },
+  "reminders": {
+    "title": "Erinnerungen",
+    "upNext": "Als Nächstes",
+    "next": "{{kind}} gegen {{vs}} auf {{map}}",
+    "nextAt": "{{when}}: {{kind}} gegen {{vs}} auf {{map}}",
+    "kinds": {
+      "match": "Matchabend",
+      "scrim": "Scrim",
+      "cup": "Cup-Runde"
+    }
   }
 }

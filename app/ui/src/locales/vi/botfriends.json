@@ -1,0 +1,143 @@
+{
+  "title": "Bạn bot",
+  "row": {
+    "label": "Bạn bot",
+    "change": "Đổi",
+    "hide": "Ẩn",
+    "info": "Những bot bạn thích hoặc tự tạo (người thật nằm ở “Chơi với bạn bè”). Đánh dấu ai sẽ vào trận này.",
+    "none": "Chưa có bạn bot nào. Thêm sau một trận, hoặc tạo trên trang “Nhân vật bot”.",
+    "count": "Đến: {{count}} (tối đa {{max}})",
+    "countNote": "Bạn bot tính vào số bot: {{bots}} bot nghĩa là {{friends}} bạn bot và {{rest}} bot khác.",
+    "countOver": "Trận này chỉ có {{bots}} bot: {{bots}} bạn bot đầu tiên sẽ đến (ai được “Luôn rủ” đến trước).",
+    "max": "Mỗi lần tối đa 8 bạn bot. Bỏ chọn một người để rủ người khác.",
+    "invite": "Rủ {{name}}",
+    "always": "Luôn rủ",
+    "alwaysInfo": "Được vào trước khi không đủ chỗ cho bot.",
+    "team": "Đội của {{name}}",
+    "teams": {
+      "with": "Cùng bạn",
+      "against": "Đối đầu bạn",
+      "random": "Ngẫu nhiên"
+    },
+    "manage": "Quản lý bạn bot",
+    "saving": "Đang lưu…"
+  },
+  "kinds": {
+    "bot": "Gặp trong trận",
+    "made": "Tự tạo",
+    "real": "Theo người chơi thật"
+  },
+  "last": {
+    "title": "Ai đã ở trận gần nhất của bạn",
+    "note": "Map {{map}}, {{when}}. Thêm một bot để giữ làm bạn.",
+    "kd": "{{kills}} kill, {{deaths}} chết",
+    "add": "Kết bạn",
+    "adding": "Đang thêm…",
+    "isFriend": "Bạn bot",
+    "full": "Danh sách đã đầy (32). Gỡ một bạn bot để thêm người khác.",
+    "added": "{{name}} giờ là bạn của bạn.",
+    "likes": {
+      "high": "Quý bạn",
+      "mid": "Bình thường",
+      "low": "Không ưa lắm"
+    }
+  },
+  "unfriend": {
+    "tk": "{{name}} đã hủy kết bạn vì bạn teamkill quá nhiều.",
+    "insult": "{{name}} đã hủy kết bạn vì bạn chửi quá nhiều.",
+    "dismiss": "OK"
+  },
+  "people": {
+    "tab": "Bạn bot",
+    "loading": "Đang đọc danh sách bạn bot…",
+    "title": "Bạn bot của bạn",
+    "note": "{{count}}/{{max}} bạn bot. Bạn bot chơi đúng trình của mình: không giỏi hơn bất kỳ ai có cùng chỉ số.",
+    "empty": "Chưa có bạn bot nào. Thêm bot sau một trận ở “Chơi”, gõ /friend <tên> trong game, hoặc tạo ở đây.",
+    "remove": "Gỡ",
+    "removing": "Đang gỡ…",
+    "removeAsk": "Gỡ {{name}} khỏi danh sách bạn bot? Lịch sử chơi cùng nhau cũng mất. Bot này vẫn có thể xuất hiện như một bot quen mặt.",
+    "removed": "{{name}} không còn là bạn bot của bạn.",
+    "export": "Xuất",
+    "import": "Nhập một bạn bot",
+    "importing": "Đang nhập…",
+    "imported": "{{name}} giờ là bạn của bạn.",
+    "history": "{{games}} trận cùng nhau, lần cuối {{when}}",
+    "historyNone": "Chưa chơi trận nào cùng nhau",
+    "make": "Tạo bạn bot",
+    "full": "Danh sách đã đầy (32 bạn bot).",
+    "mic": "Mic:",
+    "mics": {
+      "loves": "rất thích nói",
+      "sometimes": "thỉnh thoảng",
+      "rarely": "hiếm khi",
+      "never": "không bao giờ (chỉ gõ)"
+    },
+    "micAuto": "Tự động ({{habit}})",
+    "micAutoPlain": "Tự động",
+    "micInfo": "Bạn bot này nói qua voice chat bao nhiêu trong các trận của bạn thay vì gõ. “Nói hay gõ” ở trang “Bot” đặt mức chung; bạn bot mê mic sẽ nói nhiều hơn hẳn mức đó, bạn bot nhút nhát thì chủ yếu gõ. “Tự động” tùy theo tính cách: hay nói đến đâu, bao nhiêu tuổi, thích khoe đến mức nào."
+  },
+  "make": {
+    "title": "Tạo bạn bot",
+    "note": "Thẻ người chơi giống Career: {{budget}} điểm chia cho aim, phản xạ, bản lĩnh, phối hợp và lựu đạn. Máu chiến thì miễn phí.",
+    "name": "Tên",
+    "kind": "Loại",
+    "kindMade": "Tự nghĩ ra",
+    "kindReal": "Theo người chơi thật",
+    "realRule": "Dựa trên một người chơi thật: chat chỉ theo tính cách và không bao giờ nói gì về người thật đó. Khi chia sẻ, bạn chịu trách nhiệm về nó.",
+    "arch": "Kiểu người",
+    "archNone": "Ngẫu nhiên theo tên",
+    "traits": "Đặc điểm",
+    "traitAny": "Bất kỳ",
+    "pos": "Vị trí",
+    "gun": "Súng",
+    "left": "Còn {{count}} điểm",
+    "over": "Vượt ngân sách: {{count}} điểm",
+    "add": "Kết bạn",
+    "adding": "Đang lưu…",
+    "cancel": "Hủy",
+    "added": "{{name}} giờ là bạn của bạn."
+  },
+  "pos": {
+    "entry": "Entry",
+    "awp": "AWPer",
+    "support": "Support",
+    "lurk": "Lurker",
+    "anchor": "Anchor"
+  },
+  "stats": {
+    "aim": "Aim",
+    "reflexes": "Phản xạ",
+    "nerve": "Bản lĩnh",
+    "teamwork": "Phối hợp",
+    "utility": "Lựu đạn",
+    "aggression": "Máu chiến"
+  },
+  "career": {
+    "recruitTitle": "Bạn bot đi thử việc",
+    "recruitNote": "Bạn bot cũng có thể thử việc. Bạn đã biết họ nên chỉ số của họ hiện ra luôn.",
+    "recruit": "Đưa đi thử việc",
+    "recruiting": "Đang lưu…",
+    "recruited": "{{name}} đang thử việc.",
+    "there": "Trong Career này",
+    "mark": "Bạn bot",
+    "none": "Chưa có bạn bot nào. Tạo trên trang “Nhân vật bot”.",
+    "ringerTitle": "Đánh thay",
+    "ringerNote": "Một bạn bot đánh thay đúng đêm tới, rồi về nhà.",
+    "ringerShort": "Bạn đang thiếu người đánh chính: một người đánh thay sẽ lấp chỗ trống.",
+    "friend": "Bạn bot",
+    "sitout": "Ngồi ngoài",
+    "pickFriend": "Chọn một bạn bot",
+    "pickSitout": "Chọn ai ngồi ngoài",
+    "bring": "Gọi người đánh thay",
+    "bringing": "Đang lưu…",
+    "brought": "{{name}} đánh thay ở đêm tới.",
+    "playing": "{{name}} là người đánh thay của bạn ở đêm tới.",
+    "satOut": "{{name}} ngồi ngoài đêm đó.",
+    "sendHome": "Cho về",
+    "sending": "Đang lưu…",
+    "notNow": "Người đánh thay chỉ gọi được cho trận scrim hoặc trận đấu kế tiếp, trước khi bắt đầu."
+  },
+  "errors": {
+    "unreachable": "Không kết nối được với app."
+  }
+}

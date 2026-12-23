@@ -5,7 +5,11 @@
     "note": "Setiap mode ingat tetapannya sendiri. Setiap kad menunjukkan sejauh mana bot <nowrap>pandai memainkannya.</nowrap>",
     "getMore": "Dapatkan lebih banyak mode",
     "pick": "Pilih mode",
-    "community": "Lagi mode dari Komuniti →"
+    "community": "Lagi mode dari Komuniti →",
+    "search": "Cari mode",
+    "recent": "Baru dimainkan",
+    "all": "Semua mode",
+    "noMatch": "Tiada mode yang sepadan dengan “{{q}}”."
   },
   "launch": {
     "opening": "Membuka {{game}}…",
@@ -17,8 +21,7 @@
     "restarting": "Memulakan semula {{game}}…",
     "restartingOn": "Memulakan semula {{game}} di map {{map}}…",
     "startAgain": "Masih belum terbuka? Mula lagi",
-    "restartPlayMode": "Mula semula {{game}} dan main {{mode}} di {{map}}",
-    "restartPlay": "Mula semula {{game}} dan main {{map}}",
+    "restartAndPlay": "Mula semula dan main",
     "playMode": "Main {{mode}} di {{map}}",
     "play": "Main {{map}}",
     "restartingShort": "Memulakan semula…",
@@ -43,14 +46,10 @@
   "start": {
     "title": "Mula game",
     "openOnComputer": "{{game}} sedang dibuka pada komputer. Mulakan game dari menu New Game di sana, atau tutupnya dan mulakan di sini.",
-    "openNotHosting": "{{game}} sedang dibuka, tetapi tidak host game. Pilih semuanya di sini dan Loner-Strike akan memulakannya semula ke dalam game anda, atau mulakan dari menu New Game.",
-    "intro": "Pilih mode, map dan bot. Loner-Strike memulakan game dan menyambung sendiri.",
     "openMods": "Buka Mod",
     "stuck": "Masih tak dapat bersambung? Baiki di “Mod”.",
-    "fineTune": "Laraskan di <bots>Bot</bots>, <rules>Peraturan</rules> atau <addons>Add-on</addons>, dan ubah apa sahaja kemudian, di sini atau dengan F3 dalam game.",
-    "or": "Atau",
-    "openingLower": "membuka {{game}}…",
-    "openMenu": "buka {{game}} ke menu utamanya"
+    "more": "Lagi: <bots>Bot</bots>, <rules>Peraturan</rules>, <addons>Add-on</addons>",
+    "openMainMenu": "Buka menu utama"
   },
   "field": {
     "mode": "Mode",
@@ -58,21 +57,16 @@
     "modesFailed": "Gagal memuatkan mode",
     "retry": "Cuba lagi",
     "loadingModes": "Memuatkan mode…",
-    "modeInfo": "Mode yang digunakan semasa game bermula. Setiap mode ingat tetapannya sendiri, dan anda boleh tukar selepas masuk.",
     "map": "Map",
-    "mapInfo": "Map yang baru dimainkan dan kegemaran di atas, kemudian map yang dibuat untuk mode ini. Buka senarai dan taip untuk mencari.",
     "timeLimit": "Had masa",
-    "timeLimitInfo": "Berapa lama satu map berlangsung sebelum map seterusnya. Dengan “Tiada”, map terus dimainkan sehingga anda menukarnya.",
     "asMode": "Ikut mode",
     "none": "Tiada",
     "noBots": "Tiada",
     "minutes": "{{n}} min",
     "friendlyFire": "Friendly fire",
-    "friendlyFireInfo": "Hidup: peluru dan grenade mencederakan pasukan sendiri.",
     "off": "Mati",
     "on": "Hidup",
     "bots": "Bot",
-    "botsInfo": "Berapa banyak bot bermain. Setiap bot ambil satu slot pemain, jadi tinggalkan ruang untuk kawan.",
     "difficulty": "Tahap kesukaran bot",
     "difficultyInfo": "Sepandai mana bot: kesedaran, taktik, cara bergerak sebagai pasukan. Aim dan reaksi datang dari gaya bot. “Sukar” sesuai untuk kebanyakan gaya bot.",
     "level": {
@@ -82,11 +76,25 @@
       "expert": "Pakar"
     },
     "style": "Gaya bot",
-    "styleInfo": "Cara bot aim, bertindak balas dan berkelakuan: dari pemain baharu hingga terlalu power sampai mencurigakan. “Lobi campur” beri setiap bot tahap sendiri, macam server betul."
+    "styleGroup": {
+      "1": "Santai",
+      "2": "Macam server sebenar",
+      "3": "Pemain bagus",
+      "4": "Sangat sukar"
+    },
+    "botsSame": "Sama seperti <bots>Bot</bots> · perubahan berkesan bila anda mula game"
+  },
+  "rules": {
+    "line": "Peraturan: {{time}}, {{fire}}",
+    "asMode": "had masa mode",
+    "noLimit": "tiada had masa",
+    "fireOn": "friendly fire hidup",
+    "fireOff": "friendly fire mati"
   },
   "jump": {
     "title": "Terus main",
-    "note": "Mula serta-merta dengan tetapan di atas."
+    "note": "Mula serta-merta dengan tetapan di atas.",
+    "noneForMode": "Belum ada map untuk mode {{mode}}. <link>Dapatkan map</link> yang dibuat untuknya."
   },
   "live": {
     "changingMap": "Menukar map ke {{map}}…",
@@ -98,9 +106,14 @@
     "playIt": "Main",
     "loadingPreset": "Memuatkan preset “{{name}}”…",
     "gameMode": "Mode game",
+    "switchMode": "Tukar mode…",
     "reloads": "Menukar akan memuatkan semula map.",
     "changeMapAsk": "Tukar map ke {{map}}? Semua yang sedang bermain akan berpindah ke situ.",
-    "changeMap": "Tukar map"
+    "changeMap": "Tukar map",
+    "keyOverlay": "Dalam game, {{key}} membuka overlay: bot, arahan, round dan map tanpa keluar dari game. <link>Tetapan › Overlay</link>",
+    "keyMenu": "Dalam game, {{key}} membuka menu dalam game Loner-Strike. <link>Tetapan › Overlay</link>",
+    "keyTaken": "{{key}} sudah buat “{{cmd}}” dalam game anda, jadi overlay belum ada kekunci: <link>pilih yang lain di Tetapan › Overlay</link>.",
+    "keyOff": "Kekunci overlay dimatikan: taip /overlay dalam game, atau <link>hidupkan kekunci di Tetapan › Overlay</link>."
   },
   "maps": {
     "recent": "Baru dimainkan",
@@ -110,14 +123,20 @@
     "forThisMode": "Map untuk mode ini",
     "search": "Cari map",
     "label": "Map",
-    "noMatchGetMore": "Tiada map yang sepadan. Cari lagi di <link>Tambah kandungan</link>.",
+    "noMatchGetMore": "Tiada map yang sepadan. Cari lagi dengan <link>Dapatkan map</link>.",
     "favorite": "kegemaran",
-    "recentShort": "Baru dimainkan"
+    "recentShort": "Baru dimainkan",
+    "otherMaps": "Map lain",
+    "showAll": "Tunjuk semua map",
+    "includeZm": "Termasuk map escape zm_ lama",
+    "zmEscapeTag": "escape zm_",
+    "notForModeTry": "{{map}} tidak dibuat untuk mode {{mode}}, jadi mungkin tidak best dimainkan. Cuba <pick>{{other}}</pick>.",
+    "notForModeGet": "{{map}} tidak dibuat untuk mode {{mode}}, jadi mungkin tidak best dimainkan. <link>Dapatkan map</link> yang dibuat untuknya."
   },
   "switch": {
     "noFavorites": "Belum ada map kegemaran. Bintangkan map di <link>halaman Map</link>.",
     "noRecent": "Belum ada map yang dimainkan.",
-    "noMaps": "Belum ada map. Dapatkan dari <link>Tambah kandungan</link>.",
+    "noMaps": "Belum ada map. Dapatkan dengan <link>Dapatkan map</link>.",
     "label": "Main {{mode}}",
     "same": "Anda sedang main mode ini. Pilih map untuk ditukar.",
     "pick": "Pilih map untuk memainkannya. Mode ini ingat tetapannya sendiri.",

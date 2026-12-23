@@ -142,5 +142,9 @@
   "textureCountMatchingMaps_few": "{{count}} teksture odgovaraju upitu „{{query}}“ u mapama",
   "textureCountMatchingMaps_other": "{{count}} tekstura odgovara upitu „{{query}}“ u mapama",
   "mapsScopeSuffix": " · teksture koje mape nose u sebi",
-  "andMore": "i još {{count}}"
+  "andMore": "i još {{count}}",
+  "no3d": "Ovo računalo ovdje ne može prikazati 3D.",
+  "view3dStopped": "3D prikaz se na ovom računalu stalno zaustavlja. Tvoj rad je na sigurnom.",
+  "tryAgain": "Pokušaj ponovno",
+  "resetView": "Vrati prikaz"
 }

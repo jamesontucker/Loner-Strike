@@ -11,7 +11,7 @@
     "ban": "Banaj",
     "isBanned": "Banano: {{player}}",
     "banning": "Banovanje: {{player}}…",
-    "aTimedBanAlsoEnds": "Vremenski ban završava i ako se server restarta.",
+    "timedBanKept": "Traje i nakon restarta i ažuriranja: Loner-Strike ga vraća dok je otvoren.",
     "banWeek": "Banati igrača {{player}} na tjedan dana? Ako igra, bit će izbačen. {{note}}",
     "banGood": "Banati igrača {{player}} zauvijek? Ako igra, bit će izbačen. {{note}}"
   },

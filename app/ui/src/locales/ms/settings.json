@@ -33,15 +33,47 @@
     "autoNote": "Ia bertanya dahulu sebelum memasang apa-apa.",
     "autoLabel": "Semak kemas kini bila Loner-Strike bermula"
   },
+  "overlay": {
+    "title": "Overlay",
+    "note": "Loner-Strike di atas game anda: Career, bot, arahan dan map tanpa keluar dari game.",
+    "onComputer": "Tetapan overlay ada di komputer yang menjalankan Loner-Strike.",
+    "phoneNote": "Buka overlay di telefon anda: hidupkan akses telefon di “Guna di telefon anda”, kemudian imbas kod QR-nya. Akses telefon: {{state}}.",
+    "on": "hidup",
+    "off": "mati",
+    "phoneLink": "Guna di telefon anda →",
+    "looks": "Rupanya",
+    "looksNote": "Pratonton overlay dalam game, dan apa yang berfungsi di mana (Windows, Mac, Linux).",
+    "looksLink": "Rupanya →",
+    "moved": "“Rupanya” menunjukkan ini di atas gambar game; halaman Malam perlawanan dalam Career ada pratonton yang sama.",
+    "key": "Kekunci overlay",
+    "keyPick": "Kekunci overlay",
+    "keyNote": "Tekan {{key}} dalam game yang anda mulakan atau sertai dari Loner-Strike: overlay dibuka dengan mouse anda bebas. Tekan sekali lagi, Esc, atau “Kembali ke game”, atau klik dalam game, dan anda main semula. Loner-Strike bind kekunci itu untuk anda dalam userconfig.cfg game; bind anda yang lain kekal.",
+    "keyOff": "Mati: tiada kekunci di-bind untuk overlay. Taip /overlay dalam game, atau bind kekunci ke ls_overlay sendiri.",
+    "keyMenu": "Menu dalam game hidup, jadi kekunci ini membuka menu.",
+    "keyTaken": "{{key}} sudah membuat “{{cmd}}” dalam game anda, jadi ia tidak digunakan untuk overlay. Pilih kekunci lain."
+  },
+  "jump": {
+    "label": "Bahagian tetapan",
+    "new": "baharu",
+    "withNew": "{{part}} (baharu)",
+    "updateWaiting": "Ada kemas kini menunggu",
+    "groups": {
+      "general": "Umum",
+      "game": "Game",
+      "online": "Online",
+      "data": "Data & bantuan"
+    }
+  },
   "phone": {
     "title": "Guna di telefon anda",
     "note": "Kawal game dari telefon anda di Wi-Fi yang sama.",
     "access": "Akses telefon",
     "accessNote": "Hanya telefon yang mengimbas kod boleh menyambung. Matikan bila tidak diperlukan.",
+    "ownNetwork": "Untuk rangkaian anda sendiri sahaja, contohnya Wi-Fi rumah. Pautan telefon tidak disulitkan, jadi jangan hidupkannya di LAN party, kafe, sekolah atau mana-mana Wi-Fi kongsi lain: orang lain di situ boleh menangkap kod log masuk telefon.",
     "qrAlt": "Kod QR untuk membuka Loner-Strike di telefon anda",
     "scan": "Imbas dengan kamera telefon anda.",
     "orOpen": "Atau buka alamat ini di telefon anda dan tambahnya ke skrin utama:",
-    "firstVisit": "Lawatan pertama perlukan kod (ada dalam QR). Selepas itu telefon kekal log masuk.",
+    "firstVisit": "Lawatan pertama perlukan kod (ada dalam QR). Selepas itu telefon kekal log masuk selagi anda menggunakannya, dan dilog keluar selepas 30 hari tidak digunakan.",
     "windowsPrivate": "Kalau telefon tak dapat membukanya, Windows mungkin anggap Wi-Fi ini awam: dalam Settings, Network & internet, buka Wi-Fi anda dan pilih Private network.",
     "macFirewall": "Kalau Mac anda bertanya sama ada Loner-Strike boleh menerima sambungan masuk, pilih Allow. Untuk menukarnya kemudian: System Settings, Network, Firewall.",
     "loadFailed": "Gagal memuatkan akses telefon.",
@@ -57,6 +89,28 @@
     "changeFailed": "Gagal menukar akses telefon.",
     "turningOn": "Menghidupkan akses telefon…",
     "turningOff": "Mematikan akses telefon…"
+  },
+  "access": {
+    "title": "Kebolehcapaian",
+    "colorVision": "Penglihatan warna",
+    "colorVisionNote": "Warna yang kekal berbeza untuk mata anda, serta bentuk dan perkataan di mana-mana warna sahaja yang memberitahu sesuatu: round menang dan kalah, baik dan buruk, titik status, warna pasukan dan carta. Di komputer ini dan telefon anda.",
+    "cvOff": "Warna biasa",
+    "cvOffNote": "Warna zaitun dan emas Loner-Strike sendiri.",
+    "cvDeut": "Merah-hijau (deuteranopia)",
+    "cvDeutNote": "Hijau dan merah nampak sama. Jenis yang paling biasa. Biru maksudnya baik, oren maksudnya buruk.",
+    "cvProt": "Merah-hijau (protanopia)",
+    "cvProtNote": "Merah nampak gelap dan hampir sama dengan hijau. Biru maksudnya baik, oren maksudnya buruk.",
+    "cvTrit": "Biru-kuning (tritanopia)",
+    "cvTritNote": "Biru dan hijau nampak sama, begitu juga kuning dan merah jambu. Biru kehijauan maksudnya baik, merah maksudnya buruk.",
+    "preview": "Rupanya:",
+    "wonLost": "menang, kalah",
+    "running": "berjalan",
+    "trouble": "perlu dilihat",
+    "good": "baik",
+    "bad": "buruk",
+    "terrorists": "Terrorist",
+    "cts": "Counter-Terrorist",
+    "saving": "Menyimpan penglihatan warna…"
   },
   "app": {
     "title": "Aplikasi",
@@ -92,7 +146,19 @@
     "choosing": "Memilih…",
     "choosingFolder": "Memilih folder…",
     "pickInfo": "Untuk game yang Loner-Strike tak jumpa sendiri, contohnya di drive lain. Folder yang anda tambah disenaraikan di atas; “Lupakan” hanya mengeluarkannya dari senarai dan tidak memadam apa-apa.",
-    "added": "Ditambah. Jalankan persediaan penuh untuk menyediakan game di dalamnya."
+    "added": "Ditambah. Jalankan persediaan penuh untuk menyediakan game di dalamnya.",
+    "folders": "Folder Half-Life yang dicari Loner-Strike:",
+    "mapsTitle": "Map",
+    "autoRadar": "Buat radar untuk map yang tiada radar",
+    "autoRadarNote": "Map tanpa overview (map dari atas yang dilihat penonton) akan dilukis satu dari map itu di latar belakang, dan pemain yang masuk ke server anda memuat turunnya bersama map. Overview yang sudah ada tidak akan diganti.",
+    "autoRadarMaking": "Membuat radar untuk {{map}}…",
+    "elsewhere": {
+      "title": "Cari tetapan dalam game?",
+      "playercfg": "Crosshair, mouse, kekunci, bunyi dan video: <link>Crosshair & config</link> dalam Pustaka.",
+      "play": "Bot, peraturan round dan kesan untuk game yang anda mulakan: <bots>Bot</bots>, <rules>Peraturan</rules> dan <fun>Kesan</fun> dalam Main.",
+      "server": "Tetapan dedicated server: di halamannya sendiri di bawah Host.",
+      "jump": "Atau taip nama tetapan dalam “Pergi ke” ({{key}}): ia juga boleh mencari tetapan tertentu."
+    }
   },
   "serversDir": {
     "title": "Folder server",
@@ -192,6 +258,7 @@
     "removeFailed": "Gagal membuang Loner-Strike dari {{game}}. Tiada apa lagi dipadam.",
     "deleting": "Memadam server dan data aplikasi…",
     "done": "Semuanya sudah dibuang. Loner-Strike sedang keluar.",
+    "doneKept": "Semua milik Loner-Strike sudah dibuang.",
     "removing": "Membuang semuanya…",
     "quitting": "Menutup…",
     "left": "Semua yang lain sudah dibuang, tetapi yang ini tidak dapat dipadam. Padamkannya sendiri:",
@@ -208,5 +275,122 @@
     "away": "Server di mesin lain tidak disentuh dan terus berjalan: {{servers}}. Untuk menutup salah satunya juga, padamnya di “Server” dahulu.",
     "sure": "Saya faham ini tidak boleh dibuat asal",
     "cancel": "Batal"
+  },
+  "careerNotify": {
+    "title": "Career",
+    "note": "Detik Career di desktop komputer ini: malam perlawanan, mesej, tawaran. Klik satu untuk membuka halamannya.",
+    "saving": "Menyimpan…",
+    "loading": "Memuatkan pemberitahuan…",
+    "master": "Pemberitahuan Career",
+    "masterNote": "Suis untuk semuanya. Bila mati, Career tidak akan muncul langsung.",
+    "what": "Apa yang diberitahu",
+    "whatNote": "Lalai ikut Dunia hidup dalam Career anda ({{preset}}). Tukar mana-mana sendiri.",
+    "presets": {
+      "focused": "Fokus",
+      "standard": "Meriah",
+      "full": "Penuh"
+    },
+    "reset": "Kembali ke lalai",
+    "changed": "diubah",
+    "kinds": {
+      "night": {
+        "name": "Malam perlawanan",
+        "note": "Masa sebenar: 30 minit sebelum malam perlawanan, dan bila ia bermula."
+      },
+      "sim": {
+        "name": "Malam simulasi selesai",
+        "note": "Bila bot anda selesai malam yang anda langkau, dengan skornya."
+      },
+      "message": {
+        "name": "Mesej Bilik persalinan",
+        "note": "Rakan sepasukan atau channel klan mahukan jawapan."
+      },
+      "scrim": {
+        "name": "Permintaan scrim",
+        "note": "Ada klan minta scrim minggu ini."
+      },
+      "transfer": {
+        "name": "Tawaran rampas pemain dan perpindahan",
+        "note": "Klan lain mahukan salah seorang pemain anda."
+      },
+      "results": {
+        "name": "Keputusan liga",
+        "note": "Perlawanan lain dalam liga, dimainkan semasa anda tiada."
+      },
+      "taunt": {
+        "name": "Trash talk seteru",
+        "note": "Seteru buat trash talk dalam #find-a-scrim."
+      },
+      "cup": {
+        "name": "Jemputan piala",
+        "note": "Piala hujung minggu untuk disertai atau dilepaskan."
+      },
+      "worlds": {
+        "name": "Kelayakan {{worldLan}}",
+        "note": "Klan anda layak ke LAN {{worldLan}}."
+      },
+      "milestone": {
+        "name": "Trofi dan anugerah",
+        "note": "Trofi, gelaran, senjata berukir atau decal clutch."
+      }
+    },
+    "idle": "Ikut rentak sendiri: peringatan bila malam seterusnya menunggu",
+    "idleNote": "Satu peringatan lembut “malam seterusnya sudah sedia” selepas tiga hari tidak main. Tidak akan lebih dari sekali untuk setiap malam.",
+    "how": "Cara ia sampai",
+    "background": "Hanya bila Loner-Strike di latar belakang",
+    "backgroundNote": "Apa yang anda sedang lihat dalam aplikasi tidak akan muncul.",
+    "batch": "Kumpulkan",
+    "batchNote": "Beberapa sekali gus sampai sebagai satu: “3 mesej baharu dalam #ascension”.",
+    "quiet": "Waktu senyap",
+    "quietNote": "Tiada apa muncul dalam waktu ini. Apa yang masuk sampai serentak selepas itu.",
+    "from": "Dari",
+    "to": "Hingga",
+    "inGame": "Tidak akan muncul semasa anda dalam game: ia menunggu sehingga anda keluar.",
+    "keep": {
+      "tray": {
+        "title": "Biarkan Loner-Strike berjalan dalam tray selagi Career Masa sebenar aktif",
+        "note": "Mati kecuali anda hidupkan. Menutup tetingkap kemudian menyoroknya dan tidak keluar, jadi peringatan Masa sebenar tetap sampai. Ia tidak akan bermula bersama komputer anda dan tidak akan berjalan selepas anda keluar: ikon tray menunjukkan malam seterusnya dan ada pilihan untuk keluar."
+      },
+      "menuBar": {
+        "title": "Biarkan Loner-Strike berjalan dalam menu bar selagi Career Masa sebenar aktif",
+        "note": "Mati kecuali anda hidupkan. Menutup tetingkap kemudian menyoroknya dan tidak keluar, jadi peringatan Masa sebenar tetap sampai. Ia tidak akan bermula bersama Mac anda dan tidak akan berjalan selepas anda keluar: ikon menu bar menunjukkan malam seterusnya dan ada pilihan untuk keluar."
+      },
+      "unavailable": "Komputer ini tidak boleh menunjukkan ikon tray (ia perlukan pustaka AppIndicator, libayatana-appindicator3), jadi menutup tetingkap tetap keluar dari aplikasi."
+    },
+    "permission": {
+      "askTitle": "macOS akan bertanya dahulu",
+      "ask": "macOS bertanya sekali sama ada Loner-Strike boleh menunjukkan pemberitahuan.",
+      "allow": "Benarkan pemberitahuan",
+      "asking": "Bertanya kepada macOS…",
+      "deniedTitle": "macOS menyekat pemberitahuan Loner-Strike",
+      "denied": "Hidupkannya dalam System Settings › Notifications › Loner-Strike.",
+      "openSettings": "Buka System Settings",
+      "opening": "Membuka…"
+    },
+    "test": {
+      "title": "Cuba satu",
+      "send": "Hantar pemberitahuan ujian",
+      "sending": "Menghantar…",
+      "sent": "Dihantar. Lihat di sudut skrin anda."
+    },
+    "click": {
+      "windows": "Klik pemberitahuan untuk membuka halamannya, di skrin atau kemudian dalam pusat pemberitahuan.",
+      "mac": "Klik pemberitahuan, dalam banner atau dalam Notification Center, untuk membuka halamannya.",
+      "linux": "Klik pemberitahuan untuk membuka halamannya, juga dari senarai pemberitahuan selagi Loner-Strike berjalan (pada desktop yang pemberitahuannya boleh diklik: GNOME, KDE dan kebanyakan yang lain)."
+    },
+    "summary": "Pemberitahuan: {{on}} daripada {{all}} jenis hidup.",
+    "summaryOff": "Pemberitahuan dimatikan.",
+    "open": "Tetapan pemberitahuan"
+  },
+  "reminders": {
+    "title": "Peringatan",
+    "upNext": "Seterusnya",
+    "next": "{{kind}} lawan {{vs}} di map {{map}}",
+    "nextAt": "{{when}}: {{kind}} lawan {{vs}} di map {{map}}",
+    "kinds": {
+      "match": "Malam perlawanan",
+      "scrim": "Scrim",
+      "cup": "Pusingan piala"
+    }
   }
 }

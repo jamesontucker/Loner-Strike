@@ -95,7 +95,7 @@
     "couldntLoadTheBans": "โหลดรายการแบนไม่ได้"
   },
   "useBanAsk": {
-    "aTimedBanAlsoEnds": " แบนแบบมีเวลาจะสิ้นสุดเมื่อเซิร์ฟรีสตาร์ทด้วย",
+    "timedBanKept": " แบนยังอยู่แม้รีสตาร์ทหรืออัปเดต: Loner-Strike จะใส่แบนกลับให้ตราบที่แอปเปิดอยู่",
     "ban": "แบน",
     "banned": "แบนแล้ว",
     "banForMinutes_other": "แบน {{player}} {{count}} นาทีไหม ถ้ากำลังเล่นอยู่จะโดนเตะ",
@@ -119,13 +119,19 @@
     "unban": "ปลดแบน",
     "unbanning": "กำลังปลดแบน…",
     "unban2": "ปลดแบน {{player}} ไหม",
-    "nobodyIsBannedForGood": "ไม่มีใครโดนแบนถาวร",
-    "bansForASetTime": "แบนแบบมีเวลาจะอยู่จนหมดเวลาหรือเซิร์ฟรีสตาร์ท จึงไม่แสดงที่นี่ ถ้าจะยกเลิกก่อนกำหนด ให้รีสตาร์ทเกมหรือเซิร์ฟ",
+    "nobodyIsBanned": "ยังไม่มีใครโดนแบน",
+    "timedBansListed": "แบนแบบมีเวลาจะแสดงเวลาที่เหลือ การรีสตาร์ท อัปเดต หรือแครชไม่ทำให้แบนหมด: Loner-Strike จะใส่แบนกลับให้ตราบที่แอปเปิดอยู่",
+    "leftMinutes_other": "เหลือ {{count}} นาที",
+    "leftHours_other": "เหลือ {{count}} ชม.",
+    "leftDays_other": "เหลือ {{count}} วัน",
+    "byName": " · โดย {{name}}",
     "moderatorsBanForUpTo": " ผู้ดูแลแบนได้ไม่เกินหนึ่งสัปดาห์ แอดมินหรือเจ้าของเป็นคนปลดแบนถาวร",
     "unbanned": "ปลดแบนแล้ว"
   },
   "playerHistory": {
     "playerHistory": "ประวัติผู้เล่น",
+    "bannedLeft": "โดนแบน · {{left}}",
+    "unbanFirst": "ปลดแบนก่อน แล้วค่อยให้บทบาท",
     "everyoneWhosJoinedNewestFirst": "ทุกคนที่เคยเข้ามา ล่าสุดอยู่บน",
     "everyoneWhosJoinedNewestFirst2": "ทุกคนที่เคยเข้ามา ล่าสุดอยู่บน ให้บทบาทหรือแบนได้ในคลิกเดียว",
     "makeAnOwnerOwnersCan": "ให้ {{name}} เป็นเจ้าของไหม เจ้าของเปลี่ยนการตั้งค่าเซิร์ฟและสั่งคำสั่งคอนโซลได้",

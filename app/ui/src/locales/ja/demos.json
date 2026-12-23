@@ -99,5 +99,8 @@
   "clipStopping": "停止中…",
   "clipSaved": "{{file}}を保存しました（{{size}} MB）",
   "clipTooBig": "Discordの上限10 MBを超えています。もっと短い範囲を選んでください。",
-  "clipNoFfmpeg": "クリップにはffmpegが必要ですが、見つかりません。アプリを再インストールしてください。"
+  "clipDownloading": "ffmpegをダウンロード中… {{got}}／{{total}} MB",
+  "clipFirstTime": "ffmpegがインストールされていない場合、最初のクリップ作成時にダウンロードします（約30 MB）。",
+  "clipRetry": "再試行",
+  "clipUsingInstalled": "インストール済みのffmpegを使います。"
 }

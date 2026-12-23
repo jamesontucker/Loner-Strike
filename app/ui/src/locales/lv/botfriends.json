@@ -1,0 +1,143 @@
+{
+  "title": "Botu draugi",
+  "row": {
+    "label": "Botu draugi",
+    "change": "Mainīt",
+    "hide": "Paslēpt",
+    "info": "Boti, kas tev patīk vai ko izveidoji (īstie cilvēki ir sadaļā „Spēlēt ar draugiem”). Atzīmē, kas nāk uz šo spēli.",
+    "none": "Vēl nav botu draugu. Pievieno kādu pēc spēles vai izveido rīkā „Botu personas”.",
+    "count": "Nāk: {{count}} (ne vairāk kā {{max}})",
+    "countNote": "Botu draugi ieskaitās botu skaitā (boti: {{bots}}; no tiem draugi: {{friends}}, citi: {{rest}}).",
+    "countOver": "Botu skaits šajā spēlē: {{bots}}, tāpēc nāk tikai pirmie draugi (ne vairāk kā {{bots}}), sākot ar tiem, kam atzīmēts „Vienmēr ņemt līdzi”.",
+    "max": "Vienlaikus var nākt 8 draugi. Noņem atzīmi kādam, lai ņemtu līdzi citu.",
+    "invite": "Ņemt līdzi: {{name}}",
+    "always": "Vienmēr ņemt līdzi",
+    "alwaysInfo": "Nāk pirms citiem, kad botu vietu nepietiek.",
+    "team": "Kurā komandā spēlē {{name}}",
+    "teams": {
+      "with": "Ar tevi",
+      "against": "Pret tevi",
+      "random": "Nejauši"
+    },
+    "manage": "Pārvaldīt draugus",
+    "saving": "Saglabā…"
+  },
+  "kinds": {
+    "bot": "No spēles",
+    "made": "Tavs veidojums",
+    "real": "Pēc īsta spēlētāja"
+  },
+  "last": {
+    "title": "Kas bija tavā pēdējā spēlē",
+    "note": "{{map}}, {{when}}. Pievieno botu, lai paturētu to draugos.",
+    "kd": "Kili: {{kills}}, nāves: {{deaths}}",
+    "add": "Pievienot draugu",
+    "adding": "Pievieno…",
+    "isFriend": "Draugs",
+    "full": "Tavs saraksts ir pilns (32). Noņem kādu draugu, lai pievienotu citu.",
+    "added": "Tagad draugos: {{name}}.",
+    "likes": {
+      "high": "Tu patīc",
+      "mid": "Neitrāli",
+      "low": "Nav sajūsmā"
+    }
+  },
+  "unfriend": {
+    "tk": "{{name}} izņēma tevi no draugiem: pārāk daudz reižu tu nogalināji savējo.",
+    "insult": "{{name}} izņēma tevi no draugiem: pārāk daudz apvainojumu.",
+    "dismiss": "Labi"
+  },
+  "people": {
+    "tab": "Botu draugi",
+    "loading": "Nolasa tavus botu draugus…",
+    "title": "Tavi botu draugi",
+    "note": "Draugi: {{count}} no {{max}}. Draugi spēlē savā līmenī: ne labāk kā jebkurš cits ar tādiem pašiem skaitļiem.",
+    "empty": "Vēl nav botu draugu. Pievieno botus pēc spēles sadaļā „Spēlēt”, spēlē ieraksti /friend <vārds> vai izveido kādu šeit.",
+    "remove": "Noņemt",
+    "removing": "Noņem…",
+    "removeAsk": "Noņemt no botu draugiem: {{name}}? Pazudīs arī kopīgā vēsture. Bots joprojām var parādīties kā pastāvīgais spēlētājs.",
+    "removed": "Vairs nav draugos: {{name}}.",
+    "export": "Eksportēt",
+    "import": "Importēt draugu",
+    "importing": "Importē…",
+    "imported": "Tagad draugos: {{name}}.",
+    "history": "Kopā nospēlētas spēles: {{games}}, pēdējā {{when}}",
+    "historyNone": "Vēl nav kopīgu spēļu",
+    "make": "Izveidot draugu",
+    "full": "Tavs saraksts ir pilns (32 draugi).",
+    "mic": "Mikrofons:",
+    "mics": {
+      "loves": "runā labprāt",
+      "sometimes": "dažreiz",
+      "rarely": "reti",
+      "never": "nekad (raksta)"
+    },
+    "micAuto": "Automātiski ({{habit}})",
+    "micAutoPlain": "Automātiski",
+    "micInfo": "Cik daudz šis draugs tavās spēlēs runā balss čatā, nevis raksta. „Runā vai raksta” lapā „Boti” nosaka kopējo līmeni; draugs, kuram patīk mikrofons, runā krietni vairāk, kautrīgs draugs pārsvarā raksta. „Automātiski” vadās pēc tā, kas draugs ir: cik pļāpīgs, cik vecs, cik ļoti patīk izrādīties."
+  },
+  "make": {
+    "title": "Izveidot draugu",
+    "note": "Spēlētāja kartīte kā režīmā Career: punkti ({{budget}}) jāsadala starp tēmēšanu, refleksiem, nerviem, komandas darbu un granātām. Agresivitāte ir bez maksas.",
+    "name": "Vārds",
+    "kind": "Veids",
+    "kindMade": "Izdomāts",
+    "kindReal": "Pēc īsta spēlētāja",
+    "realRule": "Balstīts uz īstu spēlētāju: čatā tiek atdarināts tikai raksturs, un tas nekad neko neapgalvo par īsto cilvēku. Ja to kopīgo, atbildība ir tava.",
+    "arch": "Cilvēku tips",
+    "archNone": "Nejauši pēc vārda",
+    "traits": "Īpašības",
+    "traitAny": "Jebkura",
+    "pos": "Pozīcija",
+    "gun": "Ierocis",
+    "left": "Atlikušie punkti: {{count}}",
+    "over": "Punkti pāri budžetam: {{count}}",
+    "add": "Pievienot draugu",
+    "adding": "Saglabā…",
+    "cancel": "Atcelt",
+    "added": "Tagad draugos: {{name}}."
+  },
+  "pos": {
+    "entry": "Entry",
+    "awp": "AWPer",
+    "support": "Support",
+    "lurk": "Lurker",
+    "anchor": "Anchor"
+  },
+  "stats": {
+    "aim": "Tēmēšana",
+    "reflexes": "Refleksi",
+    "nerve": "Nervi",
+    "teamwork": "Komandas darbs",
+    "utility": "Granātas",
+    "aggression": "Agresivitāte"
+  },
+  "career": {
+    "recruitTitle": "Botu draugi atlasē",
+    "recruitNote": "Tavi draugi arī var piedalīties atlasē. Tu viņus pazīsti, tāpēc viņu skaitļi ir redzami.",
+    "recruit": "Ņemt uz atlasi",
+    "recruiting": "Saglabā…",
+    "recruited": "Atlasē: {{name}}.",
+    "there": "Šajā Career",
+    "mark": "Draugs",
+    "none": "Vēl nav botu draugu. Izveido kādu rīkā „Botu personas”.",
+    "ringerTitle": "Aizstājējs",
+    "ringerNote": "Botu draugs aizstāj kādu tikai nākamajā vakarā un tad dodas mājās.",
+    "ringerShort": "Tev trūkst pamatsastāva spēlētāju: aizstājējs aizpilda robu.",
+    "friend": "Draugs",
+    "sitout": "Izlaiž",
+    "pickFriend": "Izvēlies draugu",
+    "pickSitout": "Izvēlies, kurš izlaiž",
+    "bring": "Ņemt aizstājēju",
+    "bringing": "Saglabā…",
+    "brought": "Nākamajā vakarā kā aizstājējs spēlē {{name}}.",
+    "playing": "Tavs aizstājējs nākamajā vakarā: {{name}}.",
+    "satOut": "Šoreiz izlaiž: {{name}}.",
+    "sendHome": "Sūtīt mājās",
+    "sending": "Saglabā…",
+    "notNow": "Aizstājēju var ņemt nākamajam skrimam vai mačam, pirms tas sācies."
+  },
+  "errors": {
+    "unreachable": "Neizdevās sasniegt lietotni."
+  }
+}

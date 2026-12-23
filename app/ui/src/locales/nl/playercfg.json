@@ -194,5 +194,10 @@
     "saving": "Bezig met opslaan…"
   },
   "saved": "Opgeslagen.",
+  "onDisk": {
+    "text": "De instellingen van {{label}} zijn veranderd sinds deze pagina ze las (het spel slaat zijn config op als het sluit). Opnieuw beginnen met de nieuwe instellingen, of je keuzes houden? Als je je keuzes opslaat, vervang je wat er veranderd is.",
+    "reload": "Nieuwe instellingen gebruiken",
+    "keep": "Mijn keuzes houden"
+  },
   "seeThrough": "Doorzichtig"
 }

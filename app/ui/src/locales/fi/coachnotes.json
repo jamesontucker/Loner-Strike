@@ -1,0 +1,30 @@
+{
+  "map": {
+    "title": "Missä se tapahtui",
+    "yourDeaths": "Omat kuolemat",
+    "theirDeaths": "Heidän kuolemansa",
+    "noMap": "Valmentajan kartta tarvitsee peliisi kartan {{map}}.",
+    "loading": "Haetaan valmentajan karttaa…",
+    "death": "Kierros {{round}}, {{t}} s: {{of}} kuoli, tappaja {{by}}",
+    "pin": "Huomio {{n}}",
+    "label": "Valmentajan kartta kartasta {{map}}: omat kuolemat, heidän kuolemansa ja mihin valmentajan huomiot osoittavat",
+    "drawing": "Piirretään karttaa…",
+    "noPicture": "Karttakuvaa ei voitu piirtää; kuolemat ja huomiot näytetään silti."
+  },
+  "words": {
+    "writing": "Valmentaja kirjoittaa…",
+    "written": "Kirjoitettu huomio"
+  },
+  "half": {
+    "title": "Puoliaika: valmentaja",
+    "score": "{{us}} : {{them}} {{round}} kierroksen jälkeen",
+    "kind": {
+      "keep": "Toimii",
+      "cost": "Maksaa kierroksia",
+      "try": "Seuraava puoliaika",
+      "later": "Seuraavalla kerralla puolella {{side}}"
+    },
+    "none": "Ensimmäisellä puoliajalla mikään ei erottunut.",
+    "what": "Ensimmäisen puoliajan tapahtumista: rahat, kuolemat, tradet, heidän pommipaikkansa ja teidän kuvionne."
+  }
+}

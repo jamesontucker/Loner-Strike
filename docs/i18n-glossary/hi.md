@@ -475,3 +475,126 @@ game. On / Off चालू / बंद. Setting values "5 सेकंड", mul
 | run-time error | रन-टाइम एरर | |
 | stock maps / hidden copy | ओरिजिनल मैप / छिपी कॉपी | test run |
 | what.* (studio.check) | फ़ंक्शन, मैक्रो, स्ट्रक्ट, कस्टम इवेंट | start the sentence: {{what}} “{{name}}” में … |
+
+## 2.0 terms
+
+| English | हिन्दी | Notes |
+|---|---|---|
+| Career | Career | name, never inflected; helper noun if needed (Career मोड, Career पेज) | app-03
+| clan / clan tag / clan fund | क्लैन / क्लैन टैग / क्लैन फ़ंड | Fund button फ़ंड | app-03
+| night / match night / tonight | रात / मैच की रात / आज रात | rest night आराम की रात; off-night प्रैक्टिस की रात (never rest) | app-03
+| Locker room | लॉकर रूम | page/tab name | app-03
+| Locker room memory (setting label) | लॉकर रूम की यादें | one fixed label | app-03
+| Tryouts / Transfers / roster / roster lock | ट्रायआउट / ट्रांसफ़र / रोस्टर / रोस्टर लॉक | | app-03
+| Play it / Watch / Let bots play | खेलें / देखें / बॉट को खेलने दें | one exact label each; shipped Play it = खेलें | app-03
+| Get ready (button) | तैयारी करें | | app-03
+| Lineup / the five / Tonight's five / bench | लाइनअप / पाँच खिलाड़ी (पाँचों) / आज रात के पाँच / बेंच | | app-03
+| scrim / scrim reputation | स्क्रिम (m) / स्क्रिम की साख | | app-03
+| form (hot/steady/cold) / morale / mood | फ़ॉर्म (गरम / स्थिर / ठंडा) / मनोबल / मूड | | app-03
+| rival / derby nights | राइवल / डर्बी वाली रातें | | app-03
+| table (league) / playoffs | टेबल / प्लेऑफ़ | | app-03
+| Away (missing nights) / Who's away | गैरहाज़िर / कौन नहीं है | | app-03
+| Living world | जीती-जागती दुनिया (lead 16:28) | | app-03
+| Match simulation | मैच सिम्युलेशन | Quick तेज़ (lead 16:28) | app-03
+| first-week guide / Help | पहले हफ़्ते की गाइड (f) / मदद | Next › आगे › | app-03
+| league report | लीग रिपोर्ट | | app-03
+| crest | लोगो | | app-03
+| Weapon Studio / Class Studio / Skin Studio | वेपन स्टूडियो / क्लास स्टूडियो / स्किन स्टूडियो | pattern of क्रीचर स्टूडियो | app-03
+| class / ability / power | क्लास (f) / एबिलिटी / पावर | | app-03
+| Match reviews / Quick play / Coach | मैच रिव्यू / क्विक प्ले / कोच | | app-03
+| Bot chat (page) / line / section / your lines / Loner-Strike's lines | बॉट चैट (f) / लाइन / सेक्शन / आपकी लाइनें / Loner-Strike की लाइनें | | app-03
+| Overlay / overlay key / In-game menu | ओवरले / ओवरले बटन / इन-गेम मेन्यू | keyboard key = बटन | app-06
+| Living world presets Focused / Lively / Full (SUPERSEDED: use the correction row फ़ोकस / चहल-पहल / पूरी) | फ़ोकस्ड / चहल-पहल / फ़ुल | settings careerNotify.presets | app-06
+| Host (nav hub) › New server | होस्ट › नया सर्वर | quoted paths | app-06
+| Get maps & more (nav) | मैप और बहुत कुछ पाएँ | servers:tabs.getMore; app-05 may settle, align | app-06
+| Weapon logic node titles On Weapon Fire / On Weapon Hit / On Projectile Land | हथियार से फ़ायर होने पर / हथियार का वार लगने पर / प्रोजेक्टाइल के फटने पर (lead 16:24) | "…पर" form keeps them apart from shipped Weapon Fired / Projectile Hit; nodes-01 please match | app-06
+| Set Class (node) / class (f) | क्लास सेट करें | | app-06
+| Tactics / plan / Playbook / Saved throws | टैक्टिक्स / प्लान (m) / प्लेबुक / सहेजे गए थ्रो | | app-06
+| Game option values (GMS_*_V, game-01; app-05 rules:notes quote them) | On/Off चालू/बंद · Yes/No हाँ/नहीं · None कोई नहीं · Allowed इजाज़त है · Blocked रोक है · No limit कोई लिमिट नहीं · Never कभी नहीं · seconds “30 सेकंड” · (classic ZE) (क्लासिक ZE) · (the game's) (गेम जैसा) · Auto ऑटो · Removed/Kept हटाएँ/रहने दें | game-01
+| GMS bots/voice (game-01) | Men and women पुरुष और महिलाएँ: सब पुरुष\|ज़्यादातर पुरुष\|कुछ महिलाएँ\|आधे-आधे\|सब महिलाएँ · Bots remember you बॉट आपको याद रखते हैं · Plan trail प्लान ट्रेल · Talk vs type बोलना या टाइप करना: हमेशा टाइप\|अक्सर टाइप\|थोड़ा बोलना\|पब जैसा\|अक्सर बोलना\|हमेशा बोलना · Mic spammers माइक स्पैमर · How many bots कितने बॉट: बहुत कम\|कुछ\|बहुत सारे · How often they play कितनी बार बजाते हैं: कभी-कभी\|अक्सर\|हर समय · Music on the mic माइक पर म्यूज़िक · Sound spam साउंड स्पैम · Show what voice heard बॉट ने क्या सुना, दिखाएँ · Bots use tactics बॉट टैक्टिक्स इस्तेमाल करें: कभी नहीं\|कभी-कभी\|हमेशा · Bots drive vehicles बॉट गाड़ी चलाएँ: कभी नहीं\|कभी-कभी\|जब भी मौका मिले | game-01
+| GMS modes A (game-01) | WC3: Ultimates locked for अल्टीमेट इतनी देर बंद · Shop while dead डेड होने पर भी खरीदें · Shop items where शॉप आइटम कहाँ खरीदें: कहीं भी\|सिर्फ़ बाय ज़ोन में · Limit HE grenades HE ग्रेनेड की लिमिट: बंद\|हर राउंड में एक HE. HNS: Hider HE/smoke छिपने वालों के HE ग्रेनेड / स्मोक · Silent footsteps बिना आवाज़ के कदम: किसी के नहीं\|छिपने वाले\|ढूँढने वाले\|सबके · No landing slowdown लैंडिंग पर स्लोडाउन नहीं · Boosting बूस्टिंग: इजाज़त है\|टीम वालों पर नहीं\|किसी पर नहीं · Seekers' slash ढूँढने वालों का स्लैश · Teams swap टीमें बदलें · Map doors मैप के दरवाज़े · Glass and vents काँच और वेंट · Map lighting मैप की रोशनी: नॉर्मल\|हल्का अँधेरा\|अँधेरा. Paintball: Main gun मेन गन: मेन्यू से चुनें\|किल से मिले\|रैंडम · Paint grenade पेंट ग्रेनेड · Vendetta (बदला) · Super Launcher (kept) · Sprint stamina स्प्रिंट स्टैमिना: कम\|नॉर्मल\|ज़्यादा. KZ: Checkpoints चेकपॉइंट: इजाज़त है\|बंद (सिर्फ़ प्रो रन) · Pause during a run रन के दौरान पॉज़ · Hook speed हुक की स्पीड: धीमी (क्लासिक)\|नॉर्मल\|तेज़ · Walk through climbers क्लाइंबर के आर-पार चलें · Timer display टाइमर कहाँ दिखे: राउंड टाइमर\|HUD\|बंद. Deathrun: extra life values बंद\|किल से मिले\|किल और T की जीत · No fall damage for T T को गिरने का डैमेज नहीं · Kill command kill कमांड: रोक है\|इजाज़त है · Walk through runners रनर के आर-पार चलें | game-01
+| GMS modes B (game-01) | Last Stand: Flying creatures उड़ने वाले क्रीचर: बंद\|वेव टेबल के हिसाब से\|पहले से · Setup time तैयारी का समय · Break between waves वेव के बीच ब्रेक · Money per wave हर वेव पर पैसे · Supply drops सप्लाई ड्रॉप · Shop prices शॉप के दाम: आधे\|नॉर्मल\|1.5x\|दोगुने · Enemies at once एक साथ कितने दुश्मन · Bots-only stands सिर्फ़ बॉट वाला बचाव / BR Bots-only games सिर्फ़ बॉट वाले गेम: किसी इंसान का इंतज़ार\|बॉट फिर भी खेलें · HE/flash/smoke carried कितने HE ग्रेनेड / फ़्लैशबैंग / स्मोक ग्रेनेड रख सकते हैं. BR: First zone shrink ज़ोन पहली बार कब छोटा हो · Start शुरुआत कैसे हो: आसमान से उतरें\|ज़मीन पर · Ammo एम्मो: कम\|नॉर्मल · Death crates (loot of the dead) मरने पर सामान का क्रेट (Death Race's own death crates = डेथ क्रेट) · Squad lobby स्क्वॉड लॉबी · Bleed-out time खून बहकर मरने का समय: नॉक डाउन नहीं\|… · Squad friendly fire स्क्वॉड में फ़्रेंडली फ़ायर · Healing items in slot 5 स्लॉट 5 में हीलिंग आइटम: चालू\|बंद (सिर्फ़ F और मेन्यू). BB: Prep time तैयारी का समय · Blocks per builder हर बिल्डर के ब्लॉक · Bot builder damage बॉट बिल्डर का डैमेज · Bots per base हर बेस पर बॉट · Bots build bases बॉट बेस बनाएँ · Bots split at बॉट कितने होने पर बँटें · Bots use saved bases बॉट सेव किए गए बेस इस्तेमाल करें · Guns & classes unlock गन और क्लास अनलॉक: क्लासिक\|तेज़\|सब कुछ खुला | game-01
+| GMS modes C (game-01) | SJ: Kick power किक की ताकत: हल्की\|नॉर्मल\|ज़ोरदार\|बहुत ज़ोरदार · Loose ball resets after छूटी बॉल रीसेट होने में · Goal guard radius गोल गार्ड का दायरा. SH: Save XP XP सहेजें: सहेजा जाता है\|सिर्फ़ इस मैप पर · Top-level hero limit टॉप लेवल हीरो की लिमिट: बंद\|आपके टॉप लेवल पर 1\|…2 · Drop heroes alive ज़िंदा रहते हीरो छोड़ें: इजाज़त है\|सिर्फ़ डेड होने पर · Catch-up XP कैच-अप XP · Objective XP ऑब्जेक्टिव XP · Headshot XP bonus हेडशॉट XP बोनस · Bots' power key delay बॉट के पावर बटन का डिले. Death Race: Crates break on क्रेट कब टूटें: छूने पर (क्रेट)\|छूने पर (टूटने वाली सारी चीज़ें)\|सिर्फ़ गोली से · Respawn where you died मरने की जगह पर रीस्पॉन · Slipstream स्लिपस्ट्रीम · Frost फ़्रॉस्ट. ZE: Zombie speed ज़ोंबी की स्पीड (250 (नाइफ़ जितनी)) · Human speed bonus इंसानों का स्पीड बोनस · First zombies' health पहले ज़ोंबियों की हेल्थ (बाकी ज़ोंबियों से दोगुनी) · First zombies held पहले ज़ोंबी इतनी देर रुके रहें · Late joiners as zombies देर से आने वाले ज़ोंबी बनें · Crouch knockback क्राउच पर नॉकबैक: पूरा\|0.5x\|0.25x · Humans can buy armor इंसान आर्मर खरीद सकें | game-01
+| GMS standard/GG/ZP (game-01) | Punish team kills टीम किल की सज़ा · Kick idlers & TKers AFK और टीम किलर को किक · Dead can watch डेड खिलाड़ी किसे देखें: किसी को भी\|अपनी टीम\|अपनी टीम, फ़र्स्ट पर्सन · All talk ऑल टॉक · Flashlights फ़्लैशलाइट · Win limit जीत की लिमिट (8 जीत) · Vehicle fights गाड़ियों की लड़ाई · Hostage AI होस्टेज AI: Condition Zero\|क्लासिक 1.6 · Armor: कोई नहीं\|आर्मर\|आर्मर + हेलमेट · Free flashbang फ़्री फ़्लैशबैंग · GG Late joiners start देर से आने वाले कहाँ से शुरू करें: लेवल 1\|औसत लेवल\|सबसे कम लेवल · Suicide loses a level सुसाइड पर एक लेवल कम · knife/grenade level kills: एक तिहाई\|आधे\|सभी · ZP Zombie leap ज़ोंबी की लंबी छलांग · Infection starts after संक्रमण इतनी देर बाद · Damage zombies take ज़ोंबी को कितना डैमेज लगे: आधा\|75% (नॉर्मल)\|पूरा · Human unlimited ammo इंसानों का अनलिमिटेड एम्मो: बंद\|रिज़र्व एम्मो\|रीलोड नहीं · Remove doors दरवाज़े हटाएँ: रहने दें\|घूमने वाले\|सभी · Top speed टॉप स्पीड | game-01
+| knockback / recoil | नॉकबैक / रिकॉइल | two different words (shipped) | game-01
+| grenade lineup (Practice throw) / team lineup | थ्रो (ग्रेनेड थ्रो) / लाइनअप | a grenade lineup is a throw, never लाइनअप | game-01
+| Practice / drill / Grenades, Aim, Prefire, Retakes, Executes | प्रैक्टिस / ड्रिल / ग्रेनेड, निशाना, प्रीफ़ायर, रीटेक, एक्ज़ीक्यूट | GM_MODE_DESC_PRACTICE | game-01
+| Death Race / Tour of Duty | Death Race / Tour of Duty | kept (mod name / official CZ name) | game-01
+| Studio 2.0 event titles (all "On X" nodes use the "…पर" form) | wpn: हथियार से फ़ायर होने पर · ऑल्ट फ़ायर होने पर · हथियार का वार लगने पर · प्रोजेक्टाइल के फटने पर · प्रोजेक्टाइल के खिलाड़ी को छूने पर · प्रोजेक्टाइल के उछलने पर · हथियार रीलोड होने पर · हथियार निकालने पर · हथियार से किल होने पर · आइटम इस्तेमाल होने पर · कस्टम हथियार खरीदे जाने पर · cls: क्लास चुने जाने पर · एबिलिटी इस्तेमाल होने पर · jail: वार्डन तय होने पर · ऑर्डर दिए जाने पर · बागी घोषित होने पर · फ़्रीकिल होने पर · लास्ट रिक्वेस्ट शुरू/खत्म होने पर · सेल खुलने पर · race: रेस शुरू होने पर · चेकपॉइंट पार होने पर · लैप पूरा होने पर · फ़िनिश लाइन पार होने पर · रेस खत्म होने पर · ze: पहला ज़ोंबी चुने जाने पर · खिलाड़ी संक्रमित होने पर · इंसान के बटन दबाने पर · एस्केप खुलने पर · एस्केप सफल होने पर · एस्केप राउंड खत्म होने पर | nodes-01
+| Studio 2.0 action/getter titles | Bot Say बॉट से कहलवाएँ · Get Held Custom Weapon हाथ का कस्टम हथियार पढ़ें · Is Holding / Has Custom Weapon कस्टम हथियार हाथ में है? / कस्टम हथियार पास है? · Take Custom Weapon कस्टम हथियार वापस लें · Open Weapons Menu कस्टम हथियार मेन्यू खोलें · Set Class क्लास सेट करें · Get Class क्लास पढ़ें · Class Is क्लास यही है? · Use Ability एबिलिटी इस्तेमाल करें · Reset Ability Cooldown एबिलिटी का कूलडाउन रीसेट करें · Open Class Menu क्लास मेन्यू खोलें · Apply Power पावर लगाएँ · Clear Powers पावर हटाएँ · Has Power पावर लगी है? · Nearest / Random / All Hint Spots सबसे पास की हिंट जगह / रैंडम हिंट जगह / सारी हिंट जगहें · Get Warden वार्डन पढ़ें · Is Rebel बागी है? · Give Order ऑर्डर दें · Get Race Place रेस में स्थान पढ़ें · Is Zombie ज़ोंबी है? | nodes-01
+| alt fire / custom weapon / stock weapon | ऑल्ट फ़ायर / कस्टम हथियार / गेम का अपना हथियार | nodes-01
+| Power names (power~ nodes; weapons:bh and classes:preset should match) | Slow धीमा · Freeze फ़्रीज़ · Burn आग · Poison ज़हर · Mark (red glow) मार्क (लाल चमक) · Knockback नॉकबैक · Heal हील · Speed स्पीड · Shield शील्ड · Damage boost डैमेज बूस्ट · Invisible अदृश्य · Gravity ग्रैविटी · Double jump डबल जंप · Wall climb दीवार पर चढ़ना · Jetpack जेटपैक · Strength ताकत · By किसकी ओर से | nodes-01
+| Base spot (hint kind, toolsCommon:baseSpot) | बेस की जगह | nodes-01
+| Jailbreak node orders (labels, not typed) | सेल खोलें · फ़्रीडे · वहीं रुकें · वार्डन के पीछे चलें · यहाँ जाएँ · रेस · बॉक्सिंग · Simon Says · रेड लाइट, ग्रीन लाइट · सबसे देर से रिएक्ट करने वाला · छुपन-छुपाई · ऑर्डर रद्द करें; KOS = KOS (देखते ही मार दो); rebel बागी | nodes-01
+| On Projectile Land (node) | प्रोजेक्टाइल के फटने पर | lead 16:24: it fires when the projectile goes off, not when it lands |
+| On Projectile Land (node, lead 16:24) | प्रोजेक्टाइल के फटने पर | replaces my earlier ज़मीन पर गिरने पर line | app-06
+| Career league words (rust) | वीटो (map veto मैप वीटो) · फ़ॉरफ़िट · टियर · डिवीज़न · रीजनल कप / वीकेंड कप · दौर (era) · फ़िनाले · मेमोरियल / कब्रिस्तान · छुट्टी (vacation) · ट्रांसफ़र फ़ाइल · रिंगर · कॉलर · vs = बनाम (tray) | rust-01
+| Co-op words | को-ऑप · होस्ट · इनवाइट · रेडी चेक · ऑफ़िसर · सुझाव · वोट | rust-01
+| voice pack / live lines / voice model / soundboard / clip | वॉइस पैक / लाइव लाइनें / वॉइस मॉडल / साउंडबोर्ड / क्लिप (f) | rust-01
+| jump throw key / push-to-talk key | जंप थ्रो बटन / पुश-टू-टॉक बटन | keyboard key = बटन | rust-01
+| weapon/class checks | बिहेवियर · इफ़ेक्ट · ट्रिगर (passive trigger पैसिव ट्रिगर) · सीक्वेंस · हिटबॉक्स · बेस हथियार · कस्टम हथियार · गेम का अपना हथियार | rust-01
+| invalid solid / valid brush / Triangulate | इनवैलिड सॉलिड / वैलिड ब्रश / ट्राइएंगुलेट करें | as app-04 editor | rust-01
+| terrain (rust) | टेरेन · तराशना (sculpt) · टुकड़ा (piece) · सेल · तला (bottom) · छेद · ताक़त / फ़ॉलऑफ़ · हाइटमैप · ढलान · “चलने लायक” ब्रश · “सब चलने लायक बनाएँ” | as app-04 editor | rust-01
+| surf ramp (rust) | सर्फ़ रैंप · झुकाव (bank) · सपाट ऊपरी हिस्सा (lip) · सिरों के कैप · क्लिप लेयर · कर्व · जोड़ (joint) · पॉइंट | as app-04 rampTool | rust-01
+| path corner (editor) | कॉर्नर (Add next corner “अगला कॉर्नर जोड़ें”) | brush corner (vertex) stays कोना | rust-01
+| compile profile / switch / stage / texture light / decal / portal file | कंपाइल प्रोफ़ाइल / स्विच / स्टेज / टेक्सचर लाइट / डेकल / पोर्टल फ़ाइल | info_compile_parameters fields (Map (BSP), Brushes (CSG), Normal) stay English like other entity-form fields | rust-01
+| fence (gamelimits sandbox) | फ़ेंस (गेम का फ़ेंस) | rust-01
+| IRC system lines (one format each, all files) | topic: `* टॉपिक बदला गया: “…”` · someone sets it: `* {{name}} ने टॉपिक सेट किया: “…”` · nick: `* {{name}} का नया नाम: {{name}}|x` · away: `* {{name}} अब away है: …` · quit: `* {{name}} ने quit किया (…)` (netsplit too: `ने quit किया`) · part: `* {{name}} ने #chan छोड़ दिया (…)` | recorded from app-04/app-05 outputs | app-03
+| Living world (correction of the app-03 row above) | जीती-जागती दुनिया | as app-02 settled; never लिविंग वर्ल्ड | app-03
+| Match simulation Quick (correction) | तेज़ | as app-02 league.levels.quick | app-03
+| Captain (role) | कप्तान | as app-02 | app-03
+| Get maps & more / Create (nav) | मैप और बहुत कुछ पाएँ / बनाएँ | quoted paths “बनाएँ > गेम मोड स्टूडियो” | app-03
+| Downloads & features (page) / Talk to the bots / AI & voice | डाउनलोड और फ़ीचर / बॉट से बात करें / AI और वॉइस | sizes Light/Full लाइट/फ़ुल; Base/Small/Big stay English | app-03
+| Build a drill (Practice) | ड्रिल बनाएँ | guessed in app-03; app-05 practice settles | app-03
+| knockback in Class Studio | नॉकबैक (key.knockback “हिट लगने पर नॉकबैक”) | recoil रिकॉइल | app-03
+| CORRECTION (lead 16:28) | Living world जीती-जागती दुनिया · Quick तेज़ · Captain कप्तान | the earlier लिविंग वर्ल्ड / क्विक rows are superseded |
+| Living world / Match simulation Quick (lead ruling 16:28 replaces 16:26 and the row above) | जीती-जागती दुनिया / तेज़ | as app-02 | app-03
+| Living world presets (correction of my app-06 row) | फ़ोकस / चहल-पहल / पूरी | as app-02 career morePeople.world.presets | app-06
+| Locker room / Living world quoted in settings | लॉकर रूम / जीती-जागती दुनिया | app-06 careerNotify follows lead 16:28 | app-06
+| Quick bot test / Timings (insights) / Hot spots | क्विक बॉट टेस्ट / टाइमिंग / हॉट स्पॉट | editor insights panel | app-04
+| Weapon test (Map simulator) / Time to kill / Win share | हथियार टेस्ट / मारने का समय / जीत का हिस्सा | stock weapons = गेम के अपने हथियार | app-04
+| sky box / texture lights / decal / Background pictures | स्काई बॉक्स / टेक्सचर लाइटें / डेकल / बैकग्राउंड तस्वीरें | editorParity, editor extras | app-04
+| Locker room effect chips | “{{who}} का आपसे लगाव बढ़ता/घटता है” · “{{who}} का मनोबल बढ़ता/गिरता है” · reputation साख (बढ़ती/गिरती है) · rivalry राइवलरी (भड़कती है / ठंडी पड़ती है) · fx.someone = साथी (works before का/को) | app-04
+| dispute (league) / [league] admin lines | शिकायत / formal, full letters, “।”: “[{{league}}] … दर्ज की है।”, “प्राप्त हुआ।”, “चेतावनी जारी की गई।” | app-04
+| Locker room chat voice | Devanagari, CS words often Latin (gg, ok, awp, mic), “.” between chat sentences; bots' first person kept gender-free (ने-perfective, infinitive + है, noun phrases, “हूँ” alone), never बोला/गया/करूँगा | app-04
+| Home / Week (Career tabs, quoted) | होम / हफ़्ता | quoted “होम”, “हफ़्ता” | app-01
+| Seasons spring/summer/fall/winter | वसंत / गर्मी / पतझड़ / सर्दी | career:seasons.*, as app-02 वसंत {{year}} | app-01
+| Grudge (tag, label, HLTV reason) / Derby | खुन्नस / डर्बी | one word for Grudge everywhere | app-01
+| rivalry scale Friendly / Rivals / Heated / Bad blood | दोस्ताना / राइवल / गरमा-गरमी / दुश्मनी | | app-01
+| reputation (Career) / Shady·Unknown·Respected·Famous | साख / संदिग्ध · अनजान · इज़्ज़तदार · मशहूर | scrim reputation स्क्रिम की साख | app-01
+| cheating claim / Cleared·Not proven·Guilty | चीटिंग का आरोप / बेदाग़ · साबित नहीं · दोषी | | app-01
+| Match simulation levels Quick / Light / Balanced / Every match | तेज़ / हल्का / संतुलित / हर मैच | | app-01
+| Weekend cups / Regional cups / quarterfinal | वीकेंड कप / रीजनल कप / क्वार्टर फ़ाइनल | | app-01
+| Rest night / worn out / fresh | आराम की रात / बहुत थका हुआ (थकान) / तरोताज़ा | Rest button आराम | app-01
+| positions / stats | एंट्री · AWPer · लर्कर · सपोर्ट · एंकर / निशाना · रिफ़्लेक्स · हिम्मत · टीमवर्क · यूटिलिटी · आक्रामकता | | app-01
+| Divisions Open / Main / Premier / Invite | stay English | parody names | app-01
+| Clan fund / Vent / sponsor | क्लैन फ़ंड / Vent / स्पॉन्सर | | app-01
+| header.ord (ordinal place) | #{{n}} | all ordinal forms | app-01
+| Make a player / Bio | खिलाड़ी बनाएँ / बायो | | app-01
+| IRC join / now talking (app-01 lines) | `{{name}} ने चैनल जॉइन किया` / `अब आप #{{chan}} में बात कर रहे हैं` / `टॉपिक: “…”` | other system lines as the IRC row above | app-01
+| Consequences Relaxed / Standard / Hardcore | अंजाम: रिलैक्स्ड / स्टैंडर्ड / हार्डकोर | career:fate.levels | app-02
+| Pace: Your own pace / Real time | रफ़्तार: अपनी रफ़्तार / रियल टाइम | career:clock.paces | app-02
+| Rival skill Gentle / Normal / Steep | राइवल स्किल: नरम / नॉर्मल / कड़ा | | app-02
+| forfeit / no-show | फ़ॉरफ़िट / नो-शो | as rust-01; never वॉकओवर | app-02
+| Custom world (badge Custom) | कस्टम दुनिया (निशान “कस्टम”) | out of Hall of Fame and ratings | app-02
+| Hall of Fame / legacy / carry-overs | हॉल ऑफ़ फ़ेम / विरासत / कैरी-ओवर | | app-02
+| Trophy cabinet / Scoreboards (scrapbook) / Gear shop | ट्रॉफ़ी कैबिनेट / स्कोरबोर्ड / गियर शॉप | | app-02
+| Crest & tag (Clan menu) | लोगो और टैग | quoted “क्लैन › लोगो और टैग” | app-02
+| Practice partner / sparring clan / Dry run | प्रैक्टिस पार्टनर / स्पैरिंग क्लैन / ड्राई रन | default name “Practice Partners” stays English (reaches the game) | app-02
+| Careers (list) / Career settings / Career menu | Career लिस्ट / Career सेटिंग्स / Career मेन्यू | | app-02
+| hidden server (bot nights) | छिपा सर्वर | | app-02
+| Game feel / Milestone toasts / Highlights / Share card | गेम का फ़ील / माइलस्टोन टोस्ट / हाइलाइट्स / शेयर कार्ड | | app-02
+| engraved gun / clutch decal / MVP gold trim | नाम खुदी गन / क्लच डेकल / MVP सुनहरी पट्टी | | app-02
+| tier (league editor) / Strength | टियर / ताकत | newTier “टियर {{n}}”; New Clan {{n}} / player{{n}} stay English | app-02
+| vs (tray next line, correction of the rust-01 "vs = बनाम" note) | “{{when}}, {{vs}} के ख़िलाफ़” | बनाम between a time and a clan reads wrong; use के ख़िलाफ़ as the rest of Career does | rust-01 v1
+| Named bots (People tab) / kind of person / hobby | नाम वाले बॉट / किस तरह का इंसान / हॉबी | level Newbie/Average/Good/Pro = नौसिखिया/औसत/अच्छा/प्रो; BotProfile.db field names (Skill, ReactionTime, Aggression, Teamwork) stay English | app-05
+| Lineup library / jump throw / rethrow / path preview / flash check | थ्रो लाइब्रेरी / जंप थ्रो / रीथ्रो / रास्ते का प्रीव्यू / फ़्लैश चेक | practice “landed” = सही गिरे; Era demos = उस दौर के डेमो | app-05
+| Test range (Studios) / stock player | टेस्ट रेंज / गेम का आम खिलाड़ी | range note.did.* fragments are full short Hindi clauses ending in “।” | app-05
+| Bots › Memory (path) / nav page | “बॉट › यादें” / बॉट की यादें | matches botmemory:tab यादें | app-05
+| mic spam / Mic spammer option values | माइक स्पैम / पर्सनैलिटी के हिसाब से · कभी नहीं · म्यूज़िक · साउंड क्लिप | | app-05
+| decal (correction of the डेकल rows above, lead 16:40) | डेकल | shipped spelling; never डेकल/डिकल (editorParity decals, compile profile fields) | app-04 v1
+| worn out (correction of the app-01 row, validator 2) | थकान nouns: “{{names}} पर थकान हावी है”, “बहुत थकान” | never थका हुआ/थकी हुई for a named player (shows gender) | app-01 v2
+| HNS Silent footsteps values (correction of the game-01 modes A row) | किसी के नहीं\|छिपने वालों के\|ढूँढने वालों के\|सबके | whose footsteps: one genitive form for every value | game-01 v2
+| GMS corrections (game-01 v1) | Silent footsteps values किसी के नहीं\|छिपने वालों के\|ढूँढने वालों के\|सबके · Flying creatures Earlier = जल्दी (not पहले से) · Bots use saved bases बॉट सहेजे गए बेस इस्तेमाल करें | replaces those parts of the GMS rows above | game-01 v1
+| Winner (node pin) | विजेता | as the shipped catalog (event~round_ended, score~end_round); never विनर | nodes-01 v1
+| decal (correction of the rust-01 and app-04 डेकल rows, lead 16:40) | डेकल | shipped spelling; never डेकल/डिकल | app-03 v2

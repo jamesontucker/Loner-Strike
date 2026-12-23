@@ -38,9 +38,11 @@
   "findLikeSpawnDoor": "Hľadaj, napríklad „spawn“ alebo „door“",
   "follow": "Sledovať",
   "following": "Sleduje sa",
+  "you": "Ty ({{name}})",
   "go": "Prejsť na {{classname}}",
   "gravityZones": "Gravitačné zóny",
   "greenAreasShelteredRed": "Zelené oblasti sú kryté, červené otvorené. Vyber oblasť a uvidíš, ako ďaleko je otvorená v 16 smeroch (žltá v čupe, modrá v stoji).",
+  "greenAreasShelteredRed_cvd": "Kryté oblasti: {{Good}}; otvorené: {{bad}}. Vyber oblasť a uvidíš, ako ďaleko je otvorená v 16 smeroch (žltá v čupe, modrá v stoji).",
   "group": "Skupina",
   "heatMap": "Heatmapa",
   "height": "Výška",
@@ -53,7 +55,7 @@
   "now": "Práve teraz",
   "keepCameraPlayerOrbit": "Držať kameru na tomto hráčovi (pohľad Orbit)",
   "killed": "{{killer}} zabíja {{victim}}",
-  "knowledgeBuiltDifferentNav": "Znalosť bola vytvorená pre iný nav. Zahraj mapu znova s botmi a znova sa vytvorí.",
+  "knowledgeBuiltDifferentNav": "Znalosti boli vytvorené pre iný nav. Prepočítajú sa znova vždy, keď mapa beží s botmi.",
   "layers": "Vrstvy",
   "leads": "Vedie k",
   "locksAll": "Zámky (všetky z)",
@@ -98,6 +100,7 @@
   "readingBotsLearned": "Čítanie toho, čo sa boti naučili…",
   "recentNotes": "Nedávne poznámky",
   "redMarksKillsPink": "Červené značky sú fragy, ružové pády. Medzerník spúšťa a pozastavuje.",
+  "redMarksKillsPink_cvd": "Fragy: krížiky ({{Kill}}); pády: krížiky ({{fall}}) s čiarou od miesta, kde hráč stál. Medzerník spúšťa a pozastavuje.",
   "replay": "Prehrávanie",
   "rotatingButtons": "Otočné tlačidlá",
   "rotatingDoors": "Otočné dvere",
@@ -112,6 +115,7 @@
   "slipperyAreas": "Šmykľavé oblasti",
   "solidWallsEntities": "Pevné steny (entity)",
   "spawnPointsTOrange": "Spawny (T oranžovo, CT modro), svetlá, predmety, zvuky a iné značky.",
+  "spawnPointsTOrange_cvd": "Spawny (T: {{t}}, CT: {{ct}}), svetlá, predmety, zvuky a iné značky.",
   "spawnsItems": "Spawny a predmety",
   "speed": "Rýchlosť",
   "spinningParts": "Rotujúce časti",
@@ -179,6 +183,7 @@
   "corners": "Rohy",
   "pickAreaAnglesBots": "Vyber oblasť a uvidíš uhly, ktoré z nej boti sledujú; svetlejšie = dôležitejšie.",
   "mapWalkableAreasBots": "Mapa priechodných oblastí, ktoré boti používajú na pohyb. Oblasti, do ktorých nevedie žiadna iná (ostrovy), sú červené; jednosmerné prepojenia oranžové.",
+  "mapWalkableAreasBots_cvd": "Mapa priechodných oblastí, ktoré boti používajú na pohyb. Oblasti, do ktorých nevedie žiadna iná (ostrovy): {{bad}}; jednosmerné prepojenia: {{trap}}.",
   "yellowLineHeadingYellow": "Žltá čiara ukazuje, kam smeruje; žltý stĺpik je zvuk, ktorý počul.",
   "world": "svet",
   "cutOffRest_one": ", {{count}} odrezaná od zvyšku",
@@ -214,5 +219,7 @@
     "east": "Východ",
     "south": "Juh",
     "west": "Západ"
-  }
+  },
+  "playAll": "Prehrať všetko",
+  "knowledgeHow": "Znalosti mapy (výhľady, krytie, uhly) si boti vytvárajú z navu vždy, keď mapa beží s botmi: v tvojej hre, na serveri alebo v Simulátore máp. Trvá to pár minút a ukladá sa to priebežne."
 }

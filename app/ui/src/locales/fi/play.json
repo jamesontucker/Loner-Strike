@@ -5,7 +5,11 @@
     "note": "Jokainen tila muistaa omat asetuksensa. Jokaisessa kortissa lukee, miten hyvin botit <nowrap>sitä pelaavat.</nowrap>",
     "getMore": "Hae lisää tiloja",
     "pick": "Valitse tila",
-    "community": "Lisää tiloja Yhteisöstä →"
+    "community": "Lisää tiloja Yhteisöstä →",
+    "search": "Hae tiloja",
+    "recent": "Viimeksi pelatut",
+    "all": "Kaikki tilat",
+    "noMatch": "Mikään tila ei vastaa hakua ”{{q}}”."
   },
   "launch": {
     "opening": "Avataan peliä {{game}}…",
@@ -17,8 +21,7 @@
     "restarting": "Käynnistetään peliä {{game}} uudelleen…",
     "restartingOn": "Käynnistetään peliä {{game}} uudelleen kartalla {{map}}…",
     "startAgain": "Eikö vieläkään auki? Käynnistä uudelleen",
-    "restartPlayMode": "Käynnistä {{game}} uudelleen ja pelaa tilaa {{mode}} kartalla {{map}}",
-    "restartPlay": "Käynnistä {{game}} uudelleen ja pelaa karttaa {{map}}",
+    "restartAndPlay": "Käynnistä uudelleen ja pelaa",
     "playMode": "Pelaa tilaa {{mode}} kartalla {{map}}",
     "play": "Pelaa karttaa {{map}}",
     "restartingShort": "Käynnistetään uudelleen…",
@@ -43,14 +46,10 @@
   "start": {
     "title": "Aloita peli",
     "openOnComputer": "{{game}} on auki tietokoneella. Aloita peli siellä sen ”New Game”-valikosta tai sulje se ja aloita peli täältä.",
-    "openNotHosting": "{{game}} on auki, mutta se ei isännöi peliä. Valitse kaikki täältä, niin Loner-Strike käynnistää sen uudelleen suoraan peliisi, tai aloita peli sen ”New Game”-valikosta.",
-    "intro": "Valitse tila, kartta ja botit. Loner-Strike käynnistää pelin ja muodostaa yhteyden siihen itse.",
     "openMods": "Avaa Modit",
     "stuck": "Eikö yhteys vieläkään muodostu? Korjaa se Modit-sivulla.",
-    "fineTune": "Hienosäädä sivuilla <bots>Botit</bots>, <rules>Säännöt</rules> tai <addons>Lisäosat</addons>, ja muuta mitä tahansa myöhemmin täällä tai pelissä F3:lla.",
-    "or": "Tai",
-    "openingLower": "avataan peliä {{game}}…",
-    "openMenu": "avaa {{game}} päävalikkoon"
+    "more": "Lisää: <bots>Botit</bots>, <rules>Säännöt</rules>, <addons>Lisäosat</addons>",
+    "openMainMenu": "Avaa päävalikko"
   },
   "field": {
     "mode": "Tila",
@@ -58,21 +57,16 @@
     "modesFailed": "Tilojen lataus epäonnistui",
     "retry": "Yritä uudelleen",
     "loadingModes": "Ladataan tiloja…",
-    "modeInfo": "Tila, jossa peli alkaa. Jokainen tila muistaa omat asetuksensa, ja voit vaihtaa tilaa pelin aikana.",
     "map": "Kartta",
-    "mapInfo": "Viimeksi pelatut ja suosikkikartat tulevat ensin, sitten tähän tilaan tehdyt kartat. Avaa lista ja hae kirjoittamalla.",
     "timeLimit": "Aikaraja",
-    "timeLimitInfo": "Kuinka kauan karttaa pelataan ennen seuraavaa. Valinnalla ”Ei mitään” samaa karttaa pelataan, kunnes vaihdat sen.",
     "asMode": "Tilan mukaan",
     "none": "Ei mitään",
     "noBots": "Ei yhtään",
     "minutes": "{{n}} min",
     "friendlyFire": "Friendly fire",
-    "friendlyFireInfo": "Päällä: luodit ja kranaatit vahingoittavat myös omaa joukkuetta.",
     "off": "Pois",
     "on": "Päällä",
     "bots": "Botit",
-    "botsInfo": "Montako bottia pelaa. Jokainen vie yhden pelaajapaikan, joten jätä tilaa kavereille.",
     "difficulty": "Bottien vaikeustaso",
     "difficultyInfo": "Kuinka fiksuja botit ovat: miten tarkkaavaisia ne ovat, millaisia taktiikoita ne käyttävät ja miten ne liikkuvat joukkueena. Tähtäys ja reaktiot tulevat bottityylistä. Vaikea sopii useimpiin bottityyleihin.",
     "level": {
@@ -82,11 +76,25 @@
       "expert": "Asiantuntija"
     },
     "style": "Bottityyli",
-    "styleInfo": "Miten botit tähtäävät, reagoivat ja käyttäytyvät: aloittelijoista epäilyttävän hyviin. Sekalobbyssa jokaisella botilla on oma tasonsa, kuin oikealla palvelimella."
+    "styleGroup": {
+      "1": "Leppoisat",
+      "2": "Kuin oikealla palvelimella",
+      "3": "Hyvät pelaajat",
+      "4": "Todella vaikeat"
+    },
+    "botsSame": "Sama kuin <bots>Botit</bots> · muutokset tulevat voimaan, kun aloitat pelin"
+  },
+  "rules": {
+    "line": "Säännöt: {{time}}, {{fire}}",
+    "asMode": "tilan oma aikaraja",
+    "noLimit": "ei aikarajaa",
+    "fireOn": "friendly fire päällä",
+    "fireOff": "friendly fire pois"
   },
   "jump": {
     "title": "Suoraan peliin",
-    "note": "Alkaa heti yllä olevilla asetuksilla."
+    "note": "Alkaa heti yllä olevilla asetuksilla.",
+    "noneForMode": "Tilalle {{mode}} ei ole vielä karttoja. <link>Hae karttoja</link>, jotka on tehty sille."
   },
   "live": {
     "changingMap": "Vaihdetaan kartaksi {{map}}…",
@@ -98,9 +106,14 @@
     "playIt": "Pelaa",
     "loadingPreset": "Ladataan esiasetusta ”{{name}}”…",
     "gameMode": "Pelitila",
+    "switchMode": "Vaihda tila…",
     "reloads": "Vaihto lataa kartan uudelleen.",
     "changeMapAsk": "Vaihdetaanko kartaksi {{map}}? Kaikki pelaajat siirtyvät sinne.",
-    "changeMap": "Vaihda kartta"
+    "changeMap": "Vaihda kartta",
+    "keyOverlay": "Pelissä {{key}} avaa overlayn: botit, käskyt, kierros ja kartat poistumatta pelistä. <link>Asetukset › Overlay</link>",
+    "keyMenu": "Pelissä {{key}} avaa Loner-Striken pelinsisäisen valikon. <link>Asetukset › Overlay</link>",
+    "keyTaken": "{{key}} tekee pelissäsi jo komennon ”{{cmd}}”, joten overlaylla ei vielä ole näppäintä: <link>valitse toinen kohdassa Asetukset › Overlay</link>.",
+    "keyOff": "Overlay-näppäin on pois päältä: sano pelissä /overlay tai <link>ota näppäin käyttöön kohdassa Asetukset › Overlay</link>."
   },
   "maps": {
     "recent": "Viimeksi pelatut",
@@ -110,14 +123,20 @@
     "forThisMode": "Kartat tälle tilalle",
     "search": "Hae karttoja",
     "label": "Kartat",
-    "noMatchGetMore": "Mikään kartta ei vastaa hakua. Löydä lisää sivulta <link>Hae lisää</link>.",
+    "noMatchGetMore": "Mikään kartta ei vastaa hakua. Löydä lisää sivulta <link>Hae karttoja</link>.",
     "favorite": "suosikki",
-    "recentShort": "Viimeisimmät"
+    "recentShort": "Viimeisimmät",
+    "otherMaps": "Muut kartat",
+    "showAll": "Näytä kaikki kartat",
+    "includeZm": "Näytä myös vanhat zm_-escape-kartat",
+    "zmEscapeTag": "zm_ escape",
+    "notForModeTry": "Karttaa {{map}} ei ole tehty tilalle {{mode}}, joten se ei ehkä toimi hyvin. Kokeile karttaa <pick>{{other}}</pick>.",
+    "notForModeGet": "Karttaa {{map}} ei ole tehty tilalle {{mode}}, joten se ei ehkä toimi hyvin. <link>Hae karttoja</link>, jotka on tehty sille."
   },
   "switch": {
     "noFavorites": "Ei vielä suosikkikarttoja. Merkitse karttoja tähdellä <link>Kartat-sivulla</link>.",
     "noRecent": "Ei vielä pelattuja karttoja.",
-    "noMaps": "Ei vielä karttoja. Hae niitä sivulta <link>Hae lisää</link>.",
+    "noMaps": "Ei vielä karttoja. Hae niitä sivulta <link>Hae karttoja</link>.",
     "label": "Pelaa tilaa {{mode}}",
     "same": "Pelaat jo tätä tilaa. Valitse kartta, johon vaihdetaan.",
     "pick": "Valitse kartta, jolla pelataan. Tila muistaa omat asetuksensa.",

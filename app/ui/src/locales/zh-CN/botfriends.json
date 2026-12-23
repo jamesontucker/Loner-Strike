@@ -1,0 +1,143 @@
+{
+  "title": "机器人好友",
+  "row": {
+    "label": "机器人好友",
+    "change": "更改",
+    "hide": "隐藏",
+    "info": "你喜欢或自己做的机器人（真人朋友在“和朋友玩”里）。勾选谁来这局游戏。",
+    "none": "还没有机器人好友。打完一局后加一个，或者在“机器人玩家”页面做一个。",
+    "count": "来 {{count}} 个（最多 {{max}} 个）",
+    "countNote": "机器人好友算在机器人数量里：{{bots}} 个机器人 = {{friends}} 个好友 + {{rest}} 个其他机器人。",
+    "countOver": "这局只有 {{bots}} 个机器人：前 {{bots}} 个好友会来（勾了“总是带上”的优先）。",
+    "max": "一次最多来 8 个好友。取消勾选一个才能带别人。",
+    "invite": "带上 {{name}}",
+    "always": "总是带上",
+    "alwaysInfo": "机器人数量不够时优先来。",
+    "team": "{{name}} 的队伍",
+    "teams": {
+      "with": "和你一队",
+      "against": "和你对着打",
+      "random": "随机"
+    },
+    "manage": "管理好友",
+    "saving": "保存中…"
+  },
+  "kinds": {
+    "bot": "在游戏里认识",
+    "made": "自己做的",
+    "real": "以真人玩家为原型"
+  },
+  "last": {
+    "title": "上一局都有谁",
+    "note": "{{map}}，{{when}}。加个机器人就能把它留作好友。",
+    "kd": "{{kills}} 杀，{{deaths}} 死",
+    "add": "加好友",
+    "adding": "添加中…",
+    "isFriend": "好友",
+    "full": "好友列表满了（32 个）。删掉一个才能加新的。",
+    "added": "{{name}} 现在是你的好友了。",
+    "likes": {
+      "high": "喜欢你",
+      "mid": "一般",
+      "low": "不太感冒"
+    }
+  },
+  "unfriend": {
+    "tk": "你误杀队友太多次，{{name}} 把你删了。",
+    "insult": "你骂人太多次，{{name}} 把你删了。",
+    "dismiss": "好的"
+  },
+  "people": {
+    "tab": "机器人好友",
+    "loading": "正在读取你的机器人好友…",
+    "title": "你的机器人好友",
+    "note": "{{count}} / {{max}} 个好友。好友按自己的水平打：不会比同样数值的其他机器人强。",
+    "empty": "还没有机器人好友。在“开始游戏”里打完一局后添加，在游戏里输入 /friend <名字>，或者在这里做一个。",
+    "remove": "移除",
+    "removing": "移除中…",
+    "removeAsk": "把 {{name}} 从机器人好友里移除吗？你们一起的记录也会删掉。这个机器人以后还可能作为常客出现。",
+    "removed": "{{name}} 已经不是你的好友了。",
+    "export": "导出",
+    "import": "导入好友",
+    "importing": "导入中…",
+    "imported": "{{name}} 现在是你的好友了。",
+    "history": "一起玩了 {{games}} 局，上次 {{when}}",
+    "historyNone": "还没一起玩过",
+    "make": "做一个好友",
+    "full": "好友列表满了（32 个）。",
+    "mic": "麦克风：",
+    "mics": {
+      "loves": "超爱说话",
+      "sometimes": "有时说",
+      "rarely": "很少说",
+      "never": "从不说（打字）"
+    },
+    "micAuto": "自动（{{habit}}）",
+    "micAutoPlain": "自动",
+    "micInfo": "这个好友在你的游戏里有多常用语音说话，而不是打字。“机器人”页面的“说话与打字”定整体比例；爱开麦的好友说得比这多得多，害羞的大多打字。“自动”按它的为人来定：多话不多话、多大年纪、多爱显摆。"
+  },
+  "make": {
+    "title": "做一个好友",
+    "note": "和 Career 一样的选手卡：{{budget}} 点分配到瞄准、反应、心态、配合和道具上。攻击性不占点数。",
+    "name": "名字",
+    "kind": "类型",
+    "kindMade": "虚构",
+    "kindReal": "以真人玩家为原型",
+    "realRule": "以真人玩家为原型：聊天只体现性格，绝不会冒充或评论这个真人。分享出去时由你负责。",
+    "arch": "玩家类型",
+    "archNone": "按名字随机",
+    "traits": "特征",
+    "traitAny": "任意",
+    "pos": "位置",
+    "gun": "枪",
+    "left": "剩余点数：{{count}}",
+    "over": "超出预算点数：{{count}}",
+    "add": "加好友",
+    "adding": "保存中…",
+    "cancel": "取消",
+    "added": "{{name}} 现在是你的好友了。"
+  },
+  "pos": {
+    "entry": "突破手",
+    "awp": "狙击手",
+    "support": "辅助",
+    "lurk": "自由人",
+    "anchor": "主防"
+  },
+  "stats": {
+    "aim": "瞄准",
+    "reflexes": "反应",
+    "nerve": "心态",
+    "teamwork": "配合",
+    "utility": "道具",
+    "aggression": "攻击性"
+  },
+  "career": {
+    "recruitTitle": "来试训的机器人好友",
+    "recruitNote": "你的好友也能来试训。你了解他们，所以能看到他们的数值。",
+    "recruit": "带去试训",
+    "recruiting": "保存中…",
+    "recruited": "{{name}} 来试训了。",
+    "there": "已在这个 Career 里",
+    "mark": "好友",
+    "none": "还没有机器人好友。去“机器人玩家”页面做几个。",
+    "ringerTitle": "外援",
+    "ringerNote": "一个机器人好友只替打下一晚，打完就回家。",
+    "ringerShort": "首发人数不够：找个外援来补。",
+    "friend": "好友",
+    "sitout": "休息",
+    "pickFriend": "选个好友",
+    "pickSitout": "选谁休息",
+    "bring": "叫外援",
+    "bringing": "保存中…",
+    "brought": "{{name}} 下一晚当外援上场。",
+    "playing": "{{name}} 是你下一晚的外援。",
+    "satOut": "{{name}} 这晚休息。",
+    "sendHome": "让他回家",
+    "sending": "保存中…",
+    "notNow": "外援只能在下一场约战或比赛开始前叫。"
+  },
+  "errors": {
+    "unreachable": "连不上应用。"
+  }
+}

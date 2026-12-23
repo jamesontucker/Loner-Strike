@@ -96,7 +96,7 @@
     "couldntLoadTheBans": "Não foi possível carregar os bans."
   },
   "useBanAsk": {
-    "aTimedBanAlsoEnds": " Um ban temporário também acaba se o servidor reiniciar.",
+    "timedBanKept": " Mantém-se depois de reinícios e atualizações: o Loner-Strike volta a aplicá-lo enquanto estiver aberto.",
     "ban": "Banir",
     "banned": "Ban aplicado",
     "banForMinutes_one": "Banir {{player}} durante {{count}} minuto? Se estiver a jogar, leva kick.",
@@ -124,13 +124,22 @@
     "unban": "Tirar o ban",
     "unbanning": "A tirar o ban…",
     "unban2": "Tirar o ban a {{player}}?",
-    "nobodyIsBannedForGood": "Ninguém tem ban permanente.",
-    "bansForASetTime": "Os bans por tempo definido duram até acabarem ou o servidor reiniciar, por isso não aparecem aqui. Para tirar um antes, reinicia o jogo ou o servidor.",
+    "nobodyIsBanned": "Ninguém tem ban.",
+    "timedBansListed": "Os bans por tempo definido mostram o tempo que falta. Um reinício, uma atualização ou um crash não os terminam: o Loner-Strike volta a aplicá-los enquanto estiver aberto.",
+    "leftMinutes_one": "falta {{count}} min",
+    "leftMinutes_other": "faltam {{count}} min",
+    "leftHours_one": "falta {{count}} h",
+    "leftHours_other": "faltam {{count}} h",
+    "leftDays_one": "falta {{count}} dia",
+    "leftDays_other": "faltam {{count}} dias",
+    "byName": " · por {{name}}",
     "moderatorsBanForUpTo": " Os moderadores dão ban até uma semana; um Admin ou o dono tira bans permanentes.",
     "unbanned": "Ban retirado"
   },
   "playerHistory": {
     "playerHistory": "Histórico de jogadores",
+    "bannedLeft": "Ban · {{left}}",
+    "unbanFirst": "Tira-lhe primeiro o ban para lhe dares um cargo.",
     "everyoneWhosJoinedNewestFirst": "Todos os que já entraram, os mais recentes primeiro.",
     "everyoneWhosJoinedNewestFirst2": "Todos os que já entraram, os mais recentes primeiro. Dá um cargo a alguém, ou bane-o, com um clique.",
     "makeAnOwnerOwnersCan": "Dar o cargo de Dono a {{name}}? Os donos podem mudar as definições do servidor e executar comandos na consola.",

@@ -97,7 +97,8 @@ def compare(name, en, other, rx, problems):
             groups.setdefault(base(f), []).append(en[f])
     for k, v in other.items():
         src = en.get(k) or en.get(f"{base(k)}_other") or en.get(base(k))
-        if src is None or not v or len(src.strip()) <= 1:
+        # (a list value is a set of chat lines, any number of them: nothing to compare)
+        if src is None or not v or not isinstance(src, str) or not isinstance(v, str) or len(src.strip()) <= 1:
             continue
         forms = groups.get(base(k), [])
         if forms:

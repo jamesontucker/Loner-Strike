@@ -3,8 +3,8 @@
   "actionsNote": "Kickear, banear y silenciar están en cada fila.",
   "aka": "También jugó como {{names}}.",
   "akaMore_one": "También jugó como {{names}} y {{count}} nombre más.",
-  "akaMore_other": "También jugó como {{names}} y {{count}} nombres más.",
   "akaMore_many": "También jugó como {{names}} y {{count}} nombres más.",
+  "akaMore_other": "También jugó como {{names}} y {{count}} nombres más.",
   "all": {
     "heal": "Curar a todos",
     "healing": "Curando a todos…",
@@ -36,7 +36,7 @@
   "banNote": {
     "lift": "Un Admin o el dueño puede quitarlo en Moderación, Bans.",
     "liftYou": "Puedes quitarlo en Moderación, Bans.",
-    "timed": "Un ban temporal también termina si el juego o el servidor se reinicia."
+    "timedKept": "Se mantiene tras reinicios y actualizaciones: Loner-Strike lo vuelve a aplicar mientras está abierto."
   },
   "banning": "Baneando…",
   "bringing": "Trayendo…",
@@ -143,8 +143,8 @@
   "saveFailed": "No se pudo guardar. Intenta de nuevo.",
   "saving": "Guardando…",
   "seen_one": "Visto {{count}} vez, la primera el {{date}}.",
-  "seen_other": "Visto {{count}} veces, la primera el {{date}}.",
   "seen_many": "Visto {{count}} veces, la primera el {{date}}.",
+  "seen_other": "Visto {{count}} veces, la primera el {{date}}.",
   "selectNote": "Selecciona a alguien para el modo Dios, las armas y el teletransporte. Kickear, banear, roles y lo demás están en … en su fila.",
   "sending": "Enviando…",
   "show": "Mostrar",
@@ -181,8 +181,8 @@
   "role": {
     "nowAdmin": "{{name}} ahora es admin",
     "vipFor_one": "{{name}} es VIP por {{count}} día",
-    "vipFor_other": "{{name}} es VIP por {{count}} días",
     "vipFor_many": "{{name}} es VIP por {{count}} días",
+    "vipFor_other": "{{name}} es VIP por {{count}} días",
     "nowVip": "{{name}} ahora es VIP",
     "makingAdmin": "Haciendo admin a {{name}}…",
     "makingVip": "Haciendo VIP a {{name}}…",

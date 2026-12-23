@@ -5,7 +5,11 @@
     "note": "Fiecare mod își ține minte setările. Pe fiecare card scrie cât de bine îl joacă <nowrap>boții.</nowrap>",
     "getMore": "Descarcă mai multe moduri",
     "pick": "Alege un mod",
-    "community": "Mai multe moduri din Comunitate →"
+    "community": "Mai multe moduri din Comunitate →",
+    "search": "Caută moduri",
+    "recent": "Jucate recent",
+    "all": "Toate modurile",
+    "noMatch": "Niciun mod nu se potrivește cu „{{q}}”."
   },
   "launch": {
     "opening": "Se deschide {{game}}…",
@@ -17,8 +21,7 @@
     "restarting": "Se repornește {{game}}…",
     "restartingOn": "Se repornește {{game}} pe {{map}}…",
     "startAgain": "Tot nu s-a deschis? Pornește din nou",
-    "restartPlayMode": "Repornește {{game}} și joacă {{mode}} pe {{map}}",
-    "restartPlay": "Repornește {{game}} și joacă pe {{map}}",
+    "restartAndPlay": "Repornește și joacă",
     "playMode": "Joacă {{mode}} pe {{map}}",
     "play": "Joacă pe {{map}}",
     "restartingShort": "Se repornește…",
@@ -43,14 +46,10 @@
   "start": {
     "title": "Pornește un joc",
     "openOnComputer": "{{game}} e deschis pe calculator. Pornește un joc de acolo, din meniul New Game, sau închide-l și pornește unul de aici.",
-    "openNotHosting": "{{game}} e deschis, dar nu hostează niciun joc. Alege totul aici și Loner-Strike îl repornește direct în jocul tău, sau pornește unul din meniul New Game.",
-    "intro": "Alege un mod, o hartă și boții. Loner-Strike pornește jocul și se conectează singur.",
     "openMods": "Deschide Moduri",
     "stuck": "Tot nu se conectează? Repară-l din Moduri.",
-    "fineTune": "Reglează fin din <bots>Boți</bots>, <rules>Reguli</rules> sau <addons>Addon-uri</addons> și schimbă orice mai târziu, aici sau cu F3 în joc.",
-    "or": "Sau",
-    "openingLower": "se deschide {{game}}…",
-    "openMenu": "deschide {{game}} în meniul principal"
+    "more": "Mai mult: <bots>Boți</bots>, <rules>Reguli</rules>, <addons>Addon-uri</addons>",
+    "openMainMenu": "Deschide meniul principal"
   },
   "field": {
     "mode": "Mod",
@@ -58,21 +57,16 @@
     "modesFailed": "Nu s-au putut încărca modurile",
     "retry": "Încearcă din nou",
     "loadingModes": "Se încarcă modurile…",
-    "modeInfo": "Modul în care pornește jocul. Fiecare mod își ține minte setările și poți schimba modul după ce intri.",
     "map": "Hartă",
-    "mapInfo": "Întâi vin hărțile jucate recent și favoritele, apoi hărțile făcute pentru modul ăsta. Deschide lista și scrie ca să cauți.",
     "timeLimit": "Limită de timp",
-    "timeLimitInfo": "Cât durează o hartă până la următoarea. Cu „Fără” se joacă până o schimbi tu.",
     "asMode": "Cum e în mod",
     "none": "Fără",
     "noBots": "Fără",
     "minutes": "{{n}} min",
     "friendlyFire": "Friendly fire",
-    "friendlyFireInfo": "Activat: gloanțele și grenadele îți rănesc și coechipierii.",
     "off": "Dezactivat",
     "on": "Activat",
     "bots": "Boți",
-    "botsInfo": "Câți boți joacă. Fiecare ocupă un slot, așa că lasă loc și pentru prieteni.",
     "difficulty": "Dificultatea boților",
     "difficultyInfo": "Cât de deștepți sunt boții: cât de atenți sunt, ce tactici au, cum se mișcă în echipă. Aimul și reflexele vin din stilul boților. „Greu” merge cu majoritatea stilurilor.",
     "level": {
@@ -82,11 +76,25 @@
       "expert": "Expert"
     },
     "style": "Stilul boților",
-    "styleInfo": "Cum țintesc, reacționează și se poartă boții: de la jucători noi până la suspect de buni. „Lobby mixt” dă fiecărui bot nivelul lui, ca pe un server adevărat."
+    "styleGroup": {
+      "1": "Relaxați",
+      "2": "Ca pe un server adevărat",
+      "3": "Jucători buni",
+      "4": "Foarte greu"
+    },
+    "botsSame": "La fel ca în <bots>Boți</bots> · schimbările se aplică când pornești un joc"
+  },
+  "rules": {
+    "line": "Reguli: {{time}}, {{fire}}",
+    "asMode": "limita de timp a modului",
+    "noLimit": "fără limită de timp",
+    "fireOn": "friendly fire activat",
+    "fireOff": "friendly fire dezactivat"
   },
   "jump": {
     "title": "Intră direct",
-    "note": "Pornește imediat cu setările de mai sus."
+    "note": "Pornește imediat cu setările de mai sus.",
+    "noneForMode": "Încă nu sunt hărți pentru modul {{mode}}. <link>Ia hărți</link> făcute pentru el."
   },
   "live": {
     "changingMap": "Se schimbă harta pe {{map}}…",
@@ -98,9 +106,14 @@
     "playIt": "Joacă",
     "loadingPreset": "Se încarcă presetarea „{{name}}”…",
     "gameMode": "Mod de joc",
+    "switchMode": "Schimbă modul…",
     "reloads": "Schimbarea reîncarcă harta.",
     "changeMapAsk": "Schimbi harta pe {{map}}? Toți cei care joacă trec pe ea.",
-    "changeMap": "Schimbă harta"
+    "changeMap": "Schimbă harta",
+    "keyOverlay": "În joc, {{key}} deschide overlay-ul: boți, ordine, runda și hărți fără să ieși din joc. <link>Setări › Overlay</link>",
+    "keyMenu": "În joc, {{key}} deschide meniul din joc al Loner-Strike. <link>Setări › Overlay</link>",
+    "keyTaken": "{{key}} face deja „{{cmd}}” în jocul tău, așa că overlay-ul nu are încă tastă: <link>alege alta în Setări › Overlay</link>.",
+    "keyOff": "Tasta de overlay e oprită: scrie /overlay în joc sau <link>pornește tasta în Setări › Overlay</link>."
   },
   "maps": {
     "recent": "Jucate recent",
@@ -110,14 +123,20 @@
     "forThisMode": "Hărți pentru modul ăsta",
     "search": "Caută hărți",
     "label": "Hărți",
-    "noMatchGetMore": "Nicio hartă nu se potrivește. Găsești mai multe în <link>Descarcă mai mult</link>.",
+    "noMatchGetMore": "Nicio hartă nu se potrivește. Găsești mai multe cu <link>Ia hărți</link>.",
     "favorite": "favorită",
-    "recentShort": "Recente"
+    "recentShort": "Recente",
+    "otherMaps": "Alte hărți",
+    "showAll": "Arată toate hărțile",
+    "includeZm": "Include hărțile vechi de escape zm_",
+    "zmEscapeTag": "escape zm_",
+    "notForModeTry": "Harta {{map}} nu e făcută pentru {{mode}}, așa că s-ar putea să nu se joace bine. Încearcă <pick>{{other}}</pick>.",
+    "notForModeGet": "Harta {{map}} nu e făcută pentru {{mode}}, așa că s-ar putea să nu se joace bine. <link>Ia hărți</link> făcute pentru el."
   },
   "switch": {
     "noFavorites": "Încă n-ai hărți favorite. Marchează-le cu stea pe <link>pagina Hărți</link>.",
     "noRecent": "N-ai jucat încă nicio hartă.",
-    "noMaps": "Încă nu ai hărți. Ia câteva din <link>Descarcă mai mult</link>.",
+    "noMaps": "Încă nu ai hărți. Ia câteva cu <link>Ia hărți</link>.",
     "label": "Joacă {{mode}}",
     "same": "Joci deja modul ăsta. Alege harta pe care treci.",
     "pick": "Alege harta pe care să-l joci. Modul își ține minte setările.",

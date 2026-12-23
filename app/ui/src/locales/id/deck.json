@@ -1,0 +1,54 @@
+{
+  "controls": {
+    "title": "Kontrol Steam Deck",
+    "summary": "Atur tombol belakang untuk menu Loner-Strike, voice dan beli.",
+    "where": "Di Mode Game, buka Counter-Strike di Pustaka Steam kamu, pilih ikon controller, lalu Edit Tata Letak. Kalau tata letakmu belum punya tombol keyboard, mulai dari template Keyboard (WASD) dan Mouse milik Steam. Lalu atur tombol-tombol ini dan biarkan sisanya:",
+    "button": "Tombol",
+    "key": "Keyboard",
+    "does": "Fungsinya",
+    "rows": {
+      "l4": {
+        "button": "L4 (belakang, kiri atas)",
+        "key": "F3",
+        "does": "Menu Loner-Strike: mode, map, bot, match"
+      },
+      "r4": {
+        "button": "R4 (belakang, kanan atas)",
+        "key": "F4",
+        "does": "Menu cepat"
+      },
+      "l5": {
+        "button": "L5 (belakang, kiri bawah)",
+        "key": "K",
+        "does": "Tahan untuk bicara di voice"
+      },
+      "r5": {
+        "button": "R5 (belakang, kanan bawah)",
+        "key": "B",
+        "does": "Menu beli"
+      },
+      "dpad": {
+        "button": "D-pad atas, kanan, bawah, kiri",
+        "key": "1 2 3 4",
+        "does": "Senjata, dan pilihan menu pertama"
+      },
+      "lpad": {
+        "button": "Trackpad kiri sebagai Menu Radial",
+        "key": "5 6 7 8 9 0 Y",
+        "does": "Pilihan menu lainnya (8 kembali, 9 lagi, 0 tutup) dan chat"
+      },
+      "view": {
+        "button": "Tombol View (di kiri layar)",
+        "key": "Tab",
+        "does": "Papan skor"
+      }
+    },
+    "chat": "Chat dan /perintah: tekan Y untuk chat, lalu Steam + X untuk keyboard. Ketik, lalu tekan Enter di keyboard itu.",
+    "rest": "Menu beli juga bisa dibuka dengan klik trackpad. Selengkapnya di dokumentasi."
+  },
+  "keyboard": {
+    "title": "Buka keyboard Steam saat kamu mengetuk kotak teks",
+    "note": "Di layar sentuh. Steam + X membukanya kapan saja.",
+    "noteGameMode": "Di Mode Game, juga saat kamu mengekliknya dengan trackpad. Steam + X membukanya kapan saja."
+  }
+}

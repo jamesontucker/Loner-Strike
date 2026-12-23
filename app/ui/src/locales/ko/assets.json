@@ -126,5 +126,9 @@
   "textureCountMatchingAll_other": "모든 텍스처 파일에서 “{{query}}” 검색 결과: 텍스처 {{count}}개",
   "textureCountMatchingMaps_other": "맵에서 “{{query}}” 검색 결과: 텍스처 {{count}}개",
   "mapsScopeSuffix": " · 맵 안에 들어 있는 텍스처",
-  "andMore": "외 {{count}}개"
+  "andMore": "외 {{count}}개",
+  "no3d": "이 컴퓨터에서는 여기서 3D를 표시할 수 없어요.",
+  "view3dStopped": "이 컴퓨터에서 3D 보기가 계속 멈춰요. 작업한 내용은 안전해요.",
+  "tryAgain": "다시 시도",
+  "resetView": "보기 초기화"
 }

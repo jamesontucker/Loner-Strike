@@ -69,5 +69,25 @@
   },
   "busy": {
     "copyingMap": "{{map}} kopyalanıyor…"
+  },
+  "rotation": {
+    "notOnServer_other": "Bu döngüdeki {{count}} harita bu sunucuda yok.",
+    "yourGameHas": "Senin oyununda olanlar: {{maps}}.",
+    "copyThem": "Onları kopyala",
+    "notInYourGame_other": "Senin oyununda da olmayanlar:",
+    "gameBananaPage": "GameBanana sayfası",
+    "getMaps": "Harita al",
+    "getMapsNote": "bunları bu sunucu için bulur.",
+    "added": "Bu döngü için oyunundan eklenenler:",
+    "remove": "Kaldır",
+    "removing": "Kaldırılıyor…",
+    "removed": "Kaldırıldı: {{maps}}."
+  },
+  "modeMaps": {
+    "notOnServer_other": "{{mode}} oynanıyor ve haritalarından {{count}} tanesi bu sunucuda yok.",
+    "notOnServerBefore_other": "{{mode}} modunun haritalarından {{count}} tanesi bu sunucuda yok.",
+    "copiedWhenSwitching": "Sunucu moda geçerken haritalar sunucuya kopyalanır.",
+    "copyAfter": "Geçiş bitince onları Modlar sayfasından kopyala.",
+    "rotation": "Döngüsü \"Döngü ve ekstralar\" bölümünde ›"
   }
 }

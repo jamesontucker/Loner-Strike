@@ -39,7 +39,9 @@
     "latency": "Ping",
     "peopleOfSlots_one": "{{slots}} slotdan {{count}} nəfər",
     "peopleOfSlots_other": "{{slots}} slotdan {{count}} nəfər",
-    "joiningBusy": "Qoşulur: {{server}}…"
+    "joiningBusy": "Qoşulur: {{server}}…",
+    "restartToJoin": "Counter-Strike açıqdır, amma Steam ilə başladılmayıb, ona görə server dəyişə bilmir. Oyun bağlanıb yenidən başladılsın və {{server}} serverinə qoşulsun? Oyunda yadda saxlanılmamış hər şey itir, sizin açdığınız oyundakı hamı isə oyundan çıxır.",
+    "restartAndJoin": "Yenidən başlat və qoşul"
   },
   "filterBar": {
     "game": "Oyun",
@@ -94,7 +96,7 @@
     "conditionZero": "Condition Zero"
   },
   "empty": {
-    "noServersAreOnThe": "Hazırda siyahıda server yoxdur. «Serverlər» bölməsində birini açın və onun «Kim qoşula bilər» tabında «Loner-Strike server siyahısında» ayarını açın.",
+    "noServersAreOnThe": "Hazırda siyahıda server yoxdur. «Hostinq › Yeni server» bölməsində server yaradın və onun «Kim qoşula bilər» tabında «Loner-Strike server siyahısında» ayarını açın.",
     "noFavoritesYetAddA": "Hələ seçilmiş yoxdur. Serveri ünvanı ilə əlavə edin və ya başqa tabda birini seçib «Seçilmişlərə əlavə et» düyməsini basın.",
     "serversYouJoinFromHere": "Buradan qoşulduğunuz serverlər burada görünür.",
     "noGamesFoundOnYour": "Şəbəkənizdə oyun tapılmadı. Oyunun digər kompüterdə işlədiyini və hər ikinizin eyni Wi-Fi-da olduğunu yoxlayın, sonra «Hamısını yenilə» düyməsini basın."

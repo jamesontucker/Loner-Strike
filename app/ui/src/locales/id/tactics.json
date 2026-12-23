@@ -1,0 +1,420 @@
+{
+  "pickMap": "Pilih map untuk dibuatkan rencana",
+  "pickMapNote": "Map yang jalurnya sudah dikenal bot.",
+  "makePlans": "Buat rencana",
+  "noNavMaps": "Bot belum kenal jalur di map mana pun milikmu. Dokter map bisa mengajari mereka satu map.",
+  "otherMap": "Map lain",
+  "couldntOpen": "Gagal membuka {{map}}",
+  "couldntLoad": "Gagal memuat rencana map ini.",
+  "reading": "Membaca {{map}}…",
+  "noNav": "Bot belum kenal map ini",
+  "noNavOne": "Bot butuh nav untuk tahu jalan di sebuah map sebelum bisa mengikuti rencana di sana. Dokter map bisa membuatnya.",
+  "openDoctor": "Buka Dokter map",
+  "somewhere": "Tempat tanpa nama",
+  "near": {
+    "site": "Dekat site {{site}}",
+    "t": "Dekat spawn T",
+    "ct": "Dekat spawn CT"
+  },
+  "noPlaces": "Nav map ini tidak punya nama tempat, jadi titik-titiknya dinamai dari yang ada di dekatnya.",
+  "addPlaces": "Beri nama tempat di Callout",
+  "groupN": "Grup {{n}}",
+  "unnamed": "Rencana tanpa nama",
+  "newPlan": "Rencana baru",
+  "newPlanButton": "Rencana baru…",
+  "plansFull": "Satu map bisa punya paling banyak {{count}} rencana.",
+  "modePlans_other": "+{{count}} rencana untuk mode game lain",
+  "modePlansInfo": "Rencana untuk sisi khusus sebuah mode (seperti pencari di Petak umpet) disimpan apa adanya.",
+  "everyone": "Semua",
+  "parts": "Bagian",
+  "tabs": {
+    "plans": "Rencana",
+    "book": "Playbook",
+    "throws": "Lemparan tersimpan"
+  },
+  "team": "Tim",
+  "undo": "Urungkan",
+  "redo": "Ulangi",
+  "skipped_other": "{{count}} baris rencana map ini tidak bisa dibaca. Saat disimpan, baris itu dibuang.",
+  "newer": "Rencana ini dibuat dengan Loner-Strike yang lebih baru. Setting yang tidak dikenal versi ini disimpan apa adanya.",
+  "bots_other": "{{count}} bot",
+  "whenShort": {
+    "any": "Round apa saja",
+    "pistol": "Pistol",
+    "broke": "Saat bokek"
+  },
+  "start": {
+    "t": "Belum ada rencana T",
+    "ct": "Belum ada rencana CT",
+    "text": "Mulai dari yang sudah jadi, seperti split atau rush, lalu seret titik-titiknya ke tempat yang kamu mau."
+  },
+  "newTitle": {
+    "t": "Rencana T baru",
+    "ct": "Rencana CT baru"
+  },
+  "whichSite": "Site yang mana?",
+  "placing": "Klik tujuan {{group}} berikutnya. Esc untuk batal.",
+  "mapHint": "Seret titik untuk memindahkannya. Seret map untuk melihat sekeliling, scroll untuk zoom.",
+  "madeToo": "Juga dibuat: {{plans}}. Rencana ini berakhir dengan salah satunya.",
+  "removeAsk": "Hapus “{{plan}}”?",
+  "saving": "Menyimpan…",
+  "saved": "Disimpan. Bot memakainya mulai round berikutnya.",
+  "couldntSave": "Gagal menyimpan rencana.",
+  "savedWhere": "Disimpan bersama map",
+  "saveInfo": "Rencana disimpan bersama map-nya, jadi ikut di-backup dan ikut terbawa saat kamu menyalin map ke server.",
+  "test": "Tes…",
+  "testNote": "Bot memainkan rencanamu di Simulator map, dan kamu lihat seberapa sering mereka menang",
+  "testSaves": "Menyimpan, lalu bot memainkan rencanamu di Simulator map",
+  "setting": "Seberapa sering bot pakai rencana…",
+  "settingNote": "“Bot pakai taktik” di halaman Bot",
+  "toServers": "Salin ke server kamu…",
+  "toServersNote": "Di halaman Map: pilih map-nya, lalu “Salin ke server”",
+  "record_other": "Sejauh ini menang {{won}} dari {{count}} round.",
+  "shared": {
+    "found_other": "Map ini datang dengan {{count}} rencana: {{names}}. Bot hanya memakainya kalau kamu menambahkannya.",
+    "add": "Tambah ke rencanaku",
+    "addMenu_other": "Tambah {{count}} rencana bawaan map ini",
+    "adding": "Menambahkan…",
+    "added_other": "Ditambahkan. Bot memakainya mulai round berikutnya.",
+    "full_other": "{{count}} rencana tidak ditambahkan: satu map paling banyak punya {{max}}."
+  },
+  "planSettings": "Setting rencana",
+  "planName": "Nama rencana",
+  "sayIt": "Ketik namanya di chat saat main dan timmu menjalankannya.",
+  "useIt": "Pakai",
+  "when": {
+    "any": "Round apa saja",
+    "pistol": "Round pistol",
+    "broke": "Saat bokek"
+  },
+  "howOften": "Seberapa sering",
+  "often": {
+    "rarely": "Jarang",
+    "normal": "Normal",
+    "often": "Sering",
+    "never": "Hanya kalau diminta"
+  },
+  "more": "Lainnya",
+  "moreSet": "Ada yang diatur di sini",
+  "duplicate": "Duplikat",
+  "removePlan": "Hapus rencana",
+  "remove": "Hapus",
+  "buy": "Belanja",
+  "buys": {
+    "any": "Seperti biasa",
+    "save": "Save",
+    "force": "Force buy"
+  },
+  "extras": "Bot tambahan",
+  "extrasInfo": "Ke mana bot pergi kalau timnya lebih besar dari rencana.",
+  "extrasBy": {
+    "auto": "Pilihan mereka",
+    "big": "Ke grup terbesar",
+    "even": "Menyebar",
+    "free": "Main sendiri"
+  },
+  "min": "Tim terkecil",
+  "minInfo": "Rencana tidak dipakai kalau pemain di tim kurang dari ini.",
+  "limit": "Kali per babak",
+  "limitInfo": "Paling banyak berapa kali dipakai sebelum ganti sisi.",
+  "noLimit": "Tanpa batas",
+  "deadline": "Menyerah setelah",
+  "deadlineInfo": "Kalau tim belum bergerak masuk sampai waktu ini, tim menjalankan rencana berikutnya, atau main sendiri.",
+  "none": "Tidak pernah",
+  "secs": "dtk",
+  "otherwise": "Lalu mainkan",
+  "otherwiseNone": "Main sendiri",
+  "finish": "Diakhiri dengan",
+  "finishInfo": "Rencana hanya awal round. Di akhirnya, bot memilih salah satu dari ini berdasarkan apa yang sudah mereka lihat.",
+  "modes": "Mode game",
+  "modesInfo": "Tidak ada yang dipilih: mode normal apa saja. Di mode yang punya cara main sendiri, T dan CT adalah sisi mode itu: Petak umpet yang sembunyi (T) dan pencari (CT), Jailbreak tahanan (T) dan sipir (CT), Base Builder pembangun (CT, titik terakhir adalah tempat mereka membangun), Bertahan terakhir yang bertahan (CT), Zombie Plague manusia (CT). Battle Royale: sisi mana saja; tiap grup adalah titik terjun satu skuad, lalu rute loot-nya.",
+  "addGroup": "Tambah grup",
+  "groupsFull": "Paling banyak {{count}} grup",
+  "groupName": "Nama grup",
+  "howMany": "Berapa orang di {{group}}",
+  "fewer": "Kurangi di {{group}}",
+  "moreIn": "Tambah di {{group}}",
+  "removeGroup": "Hapus grup",
+  "addStop": "Tambah titik",
+  "stopsFull": "Paling banyak {{count}}",
+  "clickMap": "Klik map…",
+  "removeStop": "Hapus titik {{n}}",
+  "doAt": "Di {{place}}",
+  "throwAt": "Lempar di {{place}}",
+  "acts": {
+    "go": "Terus jalan",
+    "wait": "Tunggu semua",
+    "hold": "Tahan di sini",
+    "end": "Masuk"
+  },
+  "noThrow": "Tanpa lemparan",
+  "nades": {
+    "flash": "Flash",
+    "smoke": "Smoke",
+    "he": "Granat HE"
+  },
+  "goneThrow": "Lemparan yang sudah dihapus",
+  "savedThrows": "Lemparan tersimpan",
+  "who": "Paling cocok untuk",
+  "whoInfo": "Bot yang paling jago dapat tugasnya.",
+  "kinds": {
+    "any": "Siapa saja",
+    "awp": "AWPer",
+    "entry": "Entry fragger",
+    "support": "Support",
+    "lurk": "Lurker",
+    "bomb": "Pembawa bom",
+    "caller": "Caller",
+    "anchor": "Anchor",
+    "rotator": "Rotator"
+  },
+  "job": "Tugas",
+  "jobs": {
+    "any": "Tidak ada",
+    "entry": "Masuk duluan",
+    "trade": "Trade kill",
+    "flank": "Flank",
+    "bait": "Pancing perhatian",
+    "alive": "Tetap hidup"
+  },
+  "gun": "Senjata",
+  "gunInfo": "Yang dicoba dibeli, kalau uangnya cukup.",
+  "guns": {
+    "any": "Pilihan mereka",
+    "awp": "AWP",
+    "rifle": "Rifle",
+    "smg": "SMG",
+    "cheap": "Senjata murah",
+    "save": "Hemat uang"
+  },
+  "bot": "Nama bot",
+  "botInfo": "Bot dengan nama ini dapat tugas ini kalau dia ada di tim.",
+  "anyone": "Siapa saja",
+  "pri": "Kalau kurang orang",
+  "priInfo": "Grup mana yang diisi duluan kalau tim lebih kecil dari rencana.",
+  "pris": {
+    "1": "Isi duluan",
+    "5": "Normal",
+    "9": "Isi terakhir"
+  },
+  "need": "Tidak pernah kosong",
+  "needInfo": "Kalau bot-nya mati, bot lain menggantikan",
+  "quiet": "Jalan pelan",
+  "knife": "Lari sambil pegang pisau",
+  "knifeInfo": "Sampai ketemu seseorang",
+  "stay": "Jangan rotate",
+  "stayInfo": "Mereka tetap di tempat saat bom ditanam di tempat lain",
+  "post": "Setelah plant",
+  "postInfoT": "Posisi yang mereka jaga begitu bom ditanam.",
+  "postInfoCt": "Tempat mereka kumpul begitu bom ditanam, sebelum masuk bersama.",
+  "addSpot": "Tambah posisi",
+  "removeSpot": "Hapus posisi {{n}}",
+  "postSpotOf": "Setelah plant, posisi {{n}} dari {{group}}",
+  "stopOf": "Titik {{n}} dari {{group}}",
+  "startOf": "Tempat awal {{group}}",
+  "onContact": "Lempar saat musuh muncul",
+  "waitFor": "Tunggu",
+  "waits": {
+    "all": "Semua orang",
+    "group": "Satu grup",
+    "for": "Beberapa saat",
+    "until": "Sampai waktu tertentu"
+  },
+  "theGroup": "Grup",
+  "howLong": "Berapa lama",
+  "leaveBy": "Pergi paling lambat",
+  "leaveByInfo": "Waktu dalam round saat mereka lanjut jalan, meskipun mereka masih mau menahan lebih lama.",
+  "intoRound": "Waktu dalam round",
+  "goEarly": "Jalan lebih awal saat",
+  "ends": {
+    "contact": "Melihat musuh",
+    "kill": "Ada kill",
+    "smoke": "Smoke mendarat"
+  },
+  "facing": "Hadap",
+  "faces": {
+    "auto": "Arah datangnya musuh",
+    "0": "Kanan (timur)",
+    "45": "Kanan atas",
+    "90": "Atas (utara)",
+    "135": "Kiri atas",
+    "180": "Kiri (barat)",
+    "225": "Kiri bawah",
+    "270": "Bawah (selatan)",
+    "315": "Kanan bawah"
+  },
+  "floor": "Lantai",
+  "floors": {
+    "low": "Bawah",
+    "mid": "Tengah",
+    "top": "Atas"
+  },
+  "problem": {
+    "noName": "Rencana butuh nama dengan huruf atau angka.",
+    "sameName": "Rencana lain untuk tim ini sudah pakai nama itu.",
+    "noWay": "Bot tidak bisa sampai ke sini dari titik sebelumnya. Mereka akan pakai tempat terdekat yang bisa dicapai, atau melewatinya."
+  },
+  "playPlan": "Putar rencana",
+  "playAgain": "Putar lagi",
+  "keepPlaying": "Lanjutkan",
+  "pause": "Jeda",
+  "timeline": "Waktu dalam round",
+  "log": {
+    "running": "Menjalankan {{plan}}.",
+    "ready": "Semua siap. Masuk.",
+    "flash": "{{group}}: flash out",
+    "smoke": "{{group}}: smoke out",
+    "he": "{{group}}: nade out",
+    "hold": "{{group}}: tahan di sini"
+  },
+  "templates": {
+    "blank": {
+      "name": "Rencana kosong",
+      "text": "Satu grup dan satu titik"
+    },
+    "rush": {
+      "name": "Rush",
+      "text": "Semua masuk sekaligus, di belakang flash"
+    },
+    "execute": {
+      "name": "Execute",
+      "text": "Smoke, flash, lalu masuk dengan trade di belakang"
+    },
+    "split": {
+      "name": "Split",
+      "text": "Dua grup menyerang site dari dua arah"
+    },
+    "default": {
+      "name": "Default",
+      "text": "Menyebar, lalu pilih cara menyelesaikan"
+    },
+    "fake": {
+      "name": "Fake",
+      "text": "Bikin ribut di satu site, serang site yang lain"
+    },
+    "contact": {
+      "name": "Contact",
+      "text": "Mendekat diam-diam, gas saat ketahuan"
+    },
+    "pick": {
+      "name": "Pick lalu gas",
+      "text": "AWP dapat satu kill, lalu semua masuk"
+    },
+    "eco": {
+      "name": "Eco rush",
+      "text": "Rush murah saat lagi bokek"
+    },
+    "antieco": {
+      "name": "Anti-eco",
+      "text": "Berpasangan saling trade, melawan tim yang bokek"
+    },
+    "postplant": {
+      "name": "Plant dan tahan",
+      "text": "Ambil site, lalu jaga dari jauh"
+    },
+    "212": {
+      "name": "2-1-2",
+      "text": "Dua di tiap site, satu di mid"
+    },
+    "32": {
+      "name": "3-2",
+      "text": "Tiga di satu site, dua di site lain"
+    },
+    "stack": {
+      "name": "Stack",
+      "text": "Hampir semua di satu site"
+    },
+    "push": {
+      "name": "Push lalu mundur",
+      "text": "Hadang mereka lebih awal, lalu jaga site"
+    },
+    "retake": {
+      "name": "Tahan dan retake",
+      "text": "Tahan, lalu kumpul dan retake bersama"
+    },
+    "ecostack": {
+      "name": "Eco stack",
+      "text": "Semua di satu site saat lagi bokek"
+    }
+  },
+  "book": {
+    "title": {
+      "t": "Playbook T",
+      "ct": "Playbook CT"
+    },
+    "intro": "Rencana mana yang dijalankan di round mana. Biarkan bagian kosong dan bot yang memilih.",
+    "none": "Buat beberapa rencana dulu, lalu tentukan di sini untuk round yang mana.",
+    "slot": {
+      "pistol": "Round pistol",
+      "won": "Setelah menang pistol",
+      "lost": "Setelah kalah pistol",
+      "gun": "Round senjata",
+      "slump": "Setelah beberapa kali kalah",
+      "last": "Round terakhir babak"
+    },
+    "info": {
+      "pistol": "Round pertama tiap babak.",
+      "won": "Round setelah round pistol yang kalian menangkan.",
+      "lost": "Round setelah kalian kalah di round pistol.",
+      "gun": "Semua round lain yang ada uang untuk belanja.",
+      "slump": "Saat tim terus kalah.",
+      "last": "Round terakhir sebelum ganti sisi."
+    },
+    "auto": "Bot yang memilih.",
+    "normal": "Round normal, tanpa rencana",
+    "gone": "{{plan}} (dihapus)",
+    "add": "Pilih rencana",
+    "another": "Tambah lagi",
+    "how": "Cara round senjata berjalan",
+    "order": "Berurutan",
+    "mix": "Campur",
+    "planN": "Rencana {{n}}",
+    "up": "Naikkan rencana {{n}}",
+    "down": "Turunkan rencana {{n}}",
+    "remove": "Keluarkan rencana {{n}}",
+    "full": "Paling banyak {{count}} baris"
+  },
+  "throws": {
+    "none": "Belum ada lemparan tersimpan di map ini.",
+    "fromTo": "{{from}} ke {{to}}",
+    "how": {
+      "duck": "sambil jongkok",
+      "jump": "sambil lompat",
+      "run": "sambil lari"
+    },
+    "used_other": "di {{count}} rencana",
+    "removeOne": "Hapus {{name}}",
+    "rename": "Ganti nama",
+    "renameOne": "Ganti nama {{name}}",
+    "newName": "Nama baru",
+    "badName": "Kasih nama dengan huruf atau angka.",
+    "sameName": "Lemparan tersimpan lain sudah pakai nama itu.",
+    "removeAsk_other": "{{count}} rencana memakai “{{name}}”. Hapus juga dari rencana-rencana itu?",
+    "howTo": "Cara menyimpan lemparan",
+    "step1": "Main di map {{map}} dan lempar granat ke tempat yang kamu mau.",
+    "step2": "Langsung setelahnya, ketik /savethrow dan sebuah nama, misalnya /savethrow smoke mid.",
+    "step3": "Lemparannya muncul di sini dan di daftar lemparan tiap rencana."
+  },
+  "groups": {
+    "Rush": "Rush",
+    "Entry": "Entry",
+    "Support": "Support",
+    "Bomb": "Bom",
+    "First way": "Jalur 1",
+    "Second way": "Jalur 2",
+    "Mid": "Mid",
+    "Lurker": "Lurker",
+    "Fake": "Fake",
+    "Hit": "Serang",
+    "Everyone": "Semua",
+    "AWP": "AWP",
+    "Others": "Lainnya",
+    "First": "Depan",
+    "Behind": "Belakang",
+    "First site": "Site pertama",
+    "Other site": "Site lain",
+    "Stack": "Stack",
+    "Anchor": "Anchor",
+    "Push": "Push"
+  }
+}

@@ -38,7 +38,9 @@
     "map": "Map",
     "latency": "Ping",
     "peopleOfSlots_other": "{{count}} người / {{slots}} slot",
-    "joiningBusy": "Đang vào {{server}}…"
+    "joiningBusy": "Đang vào {{server}}…",
+    "restartToJoin": "Counter-Strike đang mở nhưng không do Steam khởi động, nên không chuyển server được. Đóng game rồi mở lại vào {{server}}? Mọi thứ chưa lưu trong game sẽ mất, và ai đang ở trong trận bạn mở sẽ bị ngắt kết nối.",
+    "restartAndJoin": "Mở lại và vào"
   },
   "filterBar": {
     "game": "Game",
@@ -91,7 +93,7 @@
     "conditionZero": "Condition Zero"
   },
   "empty": {
-    "noServersAreOnThe": "Hiện chưa có server nào trong danh sách. Hãy mở một server trong “Server” và bật “Có trong danh sách server Loner-Strike” ở tab “Ai được vào” của nó.",
+    "noServersAreOnThe": "Hiện chưa có server nào trong danh sách. Tạo một server trong “Mở server > Server mới” và bật “Có trong danh sách server Loner-Strike” ở tab “Ai được vào” của nó.",
     "noFavoritesYetAddA": "Chưa có server yêu thích. Thêm server bằng địa chỉ, hoặc chọn một server ở tab khác và nhấn “Thêm vào yêu thích”.",
     "serversYouJoinFromHere": "Server bạn vào từ đây sẽ hiện ở đây.",
     "noGamesFoundOnYour": "Không tìm thấy game nào trong mạng của bạn. Hãy kiểm tra game đang chạy trên máy tính kia và cả hai đang dùng cùng Wi-Fi, rồi nhấn “Làm mới tất cả”."

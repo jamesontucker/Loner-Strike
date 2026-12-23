@@ -1,0 +1,3905 @@
+{
+  "noAnswer": "{{name}} laukė tavo atsakymo. Neatsakei iki kito vakaro, todėl klanas tai suprato taip:",
+  "noAnswerAll": "Niekas neatsakė iki kito vakaro, todėl klanas tai suprato taip:",
+  "ui": {
+    "why": "Kas vyksta",
+    "does": "Ką tai daro",
+    "nothing": "Tik žodžiai: niekas nesikeičia",
+    "defaultNote": "Jei neatsakysi iki kito vakaro pradžios, už tave bus pasirinktas atsakymas {{n}}.",
+    "mustAnswer": "Atsakyk į tai prieš prasidedant kitam vakarui.",
+    "showEffects": "Rodyti, ką daro kiekvienas atsakymas",
+    "hideEffects": "Slėpti, ką daro kiekvienas atsakymas",
+    "waiting": "Laukia tavo atsakymo",
+    "cantAfford": "Klano kasoje ${{fund}}: tam neužtenka."
+  },
+  "fx": {
+    "feelUp": "{{who}} tave vertina labiau",
+    "feelUpBig": "{{who}} tave vertina daug labiau",
+    "feelDown": "{{who}} tave vertina mažiau",
+    "feelDownBig": "{{who}} tave vertina daug mažiau",
+    "moraleUp": "{{who}}: nuotaika kyla",
+    "moraleDown": "{{who}}: nuotaika krenta",
+    "otherUp": "{{who}} tave vertina labiau",
+    "otherDown": "{{who}} tave vertina mažiau",
+    "teamUp": "Viso klano nuotaika kyla",
+    "teamDown": "Viso klano nuotaika krenta",
+    "fundOut": "${{n}} iš klano kasos",
+    "fundIn": "${{n}} į klano kasą",
+    "start": "{{who}}: žaidžia kitą mačą nuo pradžių (nežaidžia prasčiausios formos pagrindinės sudėties žaidėjas)",
+    "sitOut": "{{who}}: nežaidžia kito mačo (žaidžia atsarginis)",
+    "sitOutNoBench": "Atsarginių nėra, todėl {{who}} vis tiek žaidžia kitą mačą",
+    "heatUp": "Priešprieša įkaista",
+    "heatDown": "Priešprieša atvėsta",
+    "repUp": "Tavo klano reputacija kyla",
+    "repDown": "Tavo klano reputacija krenta",
+    "remembersGood": "{{who}} tai prisimins (geras prisiminimas)",
+    "remembersBad": "{{who}} tai prisimins (skaudus prisiminimas)",
+    "someone": "Žaidėjas",
+    "morale": "Nuotaika keičia, kaip žaidžia botai: prasta nuotaika – daugiau tilto ir aplaidžių clutchų, gera – stabilesni."
+  },
+  "ctx": {
+    "scrimStar": "Scrime su klanu {{vs}} geriausiai iš jūsų sužaidė {{asker}} (nužudymai: {{k}}, mirtys: {{d}}). Tavo žodis po gero vakaro pagerina žaidėjo požiūrį į tave.",
+    "scrimWorst": "{{asker}} sužaidė sunkiausią klano scrimą (nužudymai: {{k}}, mirtys: {{d}}), kol {{star}} tempė komandą. Kaip į tai reaguosi, lems šio žaidėjo nuotaiką prieš mačą.",
+    "move": "{{asker}} mačo vakarą negali žaisti įprastu laiku. Perkėlus mačą žmogus lieka, bet suerzinamas klano ankstyvas miegalius; jei žaidėją pakeisi, žais atsarginis.",
+    "poach": "Klanas {{vs}} bando prisivilioti žaidėją {{asker}}. Marškinėlių pirkimas iš klano kasos parodo, kad tau rūpi; paleidimas skaudina.",
+    "afterWin": "Įveikėte klaną {{vs}} {{us}}-{{them}}. {{asker}} geros nuotaikos: tai laisva akimirka sustiprinti klano dvasią.",
+    "afterLoss": "Pralaimėjote {{us}}-{{them}}, o {{asker}} kaltina žaidėją {{blamed}} (raunde žuvo pirmiausia {{od}} k.). Tas žaidėjas, kurį palaikysi, vertins tave labiau; kitas – mažiau.",
+    "rivalTaunt": "Žaidėjas iš klano, su kuriuo ką tik žaidėte, kalba kanale #find-a-scrim. Mandagus atsakymas išlaiko ramybę; trash talk įkaitina priešpriešą.",
+    "rivalSalty": "Žaidėjas iš klano, kurį ką tik įveikėte, teisinasi kanale #find-a-scrim. Kilnus atsakymas išlaiko ramybę; tyčiojimasis įkaitina priešpriešą.",
+    "bench": "{{asker}} sėdi ant atsarginių suolelio ir nori žaisti nuo pradžių. Pažadėjus kitame mače šis žaidėjas pakeis prasčiausios formos pagrindinės sudėties žaidėją.",
+    "late": "Žaidėjo {{asker}} nuotaika pačiame dugne, be to, žaidėjas vėluoja. Palaukus nuotaika pagerės; samdinys reiškia, kad šis žaidėjas nežais kito mačo.",
+    "cheat": "Po didelio vakaro kažkas pavadino žaidėją {{asker}} čiteriu. Palaikymas kuria pasitikėjimą; abejonė jį griauna.",
+    "dues": "Atėjo žaidimo serverio sąskaita. Gali sumokėti kasa, klanas gali susimesti arba gali tempti laiką (žmonės prisimena, kas tempė).",
+    "kid": "Žaidėjo {{asker}} vaikas žiūrėjo mačą. Maža akimirka, bet žmogui ji daug reiškia.",
+    "music": "{{asker}} padarė apšilimo CD Ventrilo kanalui. Kvaila, bet taip šis žaidėjas užveda klaną.",
+    "strat": "{{asker}} sako, kad rado slaptą vietą. Išklausius žmogus jausis išgirstas.",
+    "tired": "Žaidėjo {{asker}} forma prasta, o jėgos senka. Jei liepsi pailsėti, parodysi, kad pasitiki klanu; spaudimas išlaiko žaidėją sudėtyje, bet daugiau nieko nekainuoja.",
+    "pcBroke": "Žaidėjo {{asker}} kompiuteris mirė naktį prieš mačą. Apmokėtas remontas išlaiko visą jėgą; nešiojamas kompiuteris reiškia silpnesnį vakarą; arba žaidžia atsarginis.",
+    "lifeAway": "Žaidėjui {{asker}} realiame gyvenime artėja svarbus reikalas. Duotas laikas išlaiko gerą nuotaiką; spaudimas likti kainuoja nuotaiką.",
+    "claimDemo": "Klanas {{vs}} sako, kad {{name}} čitina, o lygos adminai nori peržiūrėti demo. Išsiuntus vardas paprastai išvalomas ir reputacija pagerėja; ignoruojant gandas auga.",
+    "sponsorOffer": "Vietinė parduotuvė nori, kad tavo klanas reklamuotų jos logotipą. Ji kas savaitę moka po truputį.",
+    "poachOffer": "Kitas klanas nori pasirašyti žaidėją {{asker}}. Pasilikti, paleisti ar parduoti: tai pakeis tavo sudėtį ir kasą.",
+    "pickupFind": "{{asker}} sužaidė pickup žaidimą su žaidėju {{name}}: žaidė puikiai. Pakvietus į atranką pamatysi tikrus skaičius, prieš ką nors pasirašant."
+  },
+  "ev": {
+    "ringerNeeded": {
+      "context": "{{name}} gali praleisti mačą su klanu {{nextVs}}, o atsarginių neturi. Tais laikais tuščią vietą užpildydavo samdinys iš #findringer; čia vienam vakarui gali pakeisti botas draugas („Komanda > Pasikviesti samdinį“).",
+      "say": {
+        "0": "pusbrolio vestuves sekmadieni. as dj",
+        "1": "gal grizciau namo iki 9:30",
+        "2": "jei ne, #findringer kokie 40 zmoniu idlina"
+      },
+      "choices": {
+        "0": {
+          "label": "bk namie iki 9. reikia penkiu",
+          "reply": "ok. pirmam sokiui paleisiu cs tema"
+        },
+        "1": {
+          "label": "eik. surasiu samdini",
+          "reply": "legenda. paimk ka nors, kas tikrina kampus",
+          "hint": "Prieš mačą skiltyje „Komanda“ pasikviesk botą draugą kaip samdinį. Be jo {{name}} vis tiek žaidžia."
+        },
+        "2": {
+          "label": "dj'ink is vento. mes girdesim",
+          "reply": "tai pirmam raundui leidziu macarena"
+        }
+      }
+    },
+    "disputeFiled": {
+      "context": "Klanas {{vs}} pralaimėjo {{us}}-{{them}} ir pateikė protestą lygos {{league}} adminams. Į protestą atsakius demo jis paprastai numiršta; viešas ginčas niekieno vardui nepadeda.",
+      "say": {
+        "0": "[{{league}}] Klanas {{vs}} pateikė protestą dėl jūsų mačo ({{us}}-{{them}}). Nurodyta priežastis: „neregistruotas žaidėjas, rates“.",
+        "1": "[{{league}}] Per 48 valandas pateikite demo įrašus ir ekrano kopijas. Šio klausimo viešuose kanaluose neaptarinėkite."
+      },
+      "choices": {
+        "0": {
+          "label": "nusiusk demo ir screenus",
+          "reply": "[{{league}}] Gauta. Protestas uždarytas, rezultatas paliekamas galioti. GG."
+        },
+        "1": {
+          "label": "ikelk ju protesta i foruma ir pasijuokim",
+          "reply": "[{{league}}] Taisyklės draudžia viešai skelbti protestus. Skiriamas įspėjimas."
+        },
+        "2": {
+          "label": "ignoruok",
+          "reply": "[{{league}}] Atsakymo negauta. Rezultatas paliekamas galioti, tačiau adminai tai užfiksavo."
+        }
+      }
+    },
+    "flashBug": {
+      "context": "Klanas {{vs}} sako, kad {{name}} mėtė flashbugus (flešą per vietą, kur jis apakina, bet nesimato). Lygos tai uždraudė; per WCG tai kainavo tris raundus. Palaikyti savo žaidėją – lojalu; patikrinti – sąžininga.",
+      "say": {
+        "0": "{{vs}} sukure tema forume. „FLASHBUG ABUSE“ didziosiom",
+        "1": "sako, kad tycia meciau per siena",
+        "2": "meciau i siena. praskrido kiaurai. sienos kalte"
+      },
+      "choices": {
+        "0": {
+          "label": "mes bugu nenaudojam. temos pabaiga",
+          "reply": "postinu gif'a, kaip nekaltai atrodau"
+        },
+        "1": {
+          "label": "nusiusk demo. jei ten bug vieta, nebenaudojam",
+          "reply": "gerai. bet jei ne bugas, noriu atsiprasymo didziosiom"
+        },
+        "2": {
+          "label": "nebemesk ten. neverta del to gaut forfeito",
+          "reply": "ok. bet vieta buvo tikrai gera"
+        }
+      }
+    },
+    "rosterLock": {
+      "context": "Lyga {{league}} netrukus užrakina sudėtis: po to niekas negali prisijungti ar išeiti iki sezono pabaigos (to meto taisyklė prieš stiprinimąsi atkrintamosioms). Tai paskutinė proga pasirašyti ar išmesti ką nors skiltyje „Atranka“.",
+      "say": {
+        "0": "sudeciu uzrakinimas po {{lock}} sav.",
+        "1": "po to ka turim, tas ir yra",
+        "2": "gal ka nors pasigriebiam is #findclan kol neuzsidare?"
+      },
+      "choices": {
+        "0": {
+          "label": "mums uztenka. sitas penketas baigs, ka pradejo",
+          "reply": "* tema pakeista: „sudėtis UŽRAKINTA (dvasiškai). važiuojam“"
+        },
+        "1": {
+          "label": "siandien pasizvalgysiu atrankoj",
+          "reply": "sikart paimk ka nors su mikrofonu",
+          "hint": "Skiltyje „Atranka“ pasirašai ir išmeti žaidėjus; ji užsidaro užrakinant sudėtis."
+        },
+        "2": {
+          "label": "iki uzrakinimo niekieno vieta negarantuota",
+          "reply": "...faina. labai rami atmosfera dabar"
+        }
+      }
+    },
+    "pingComplaint": {
+      "context": "Klanas {{vs}} sako, kad jūsų žaidimo serveris lagino. Tais laikais prastas serveris kainuodavo pagarbą ir scrimų partnerius. Geresnis serveris kainuoja pinigų iš kasos.",
+      "say": {
+        "0": "<{{vs}}> gg bet jusu serveris bulve. 140 pingo is kitos gatves puses",
+        "1": "<{{vs}}> kita karta musu serveris arba nezaidziam"
+      },
+      "choices": {
+        "0": {
+          "label": "keliam i geresni hostinga (${{cost}})",
+          "reply": "<{{vs}}> respect. 30 pingo. ok galit likt"
+        },
+        "1": {
+          "label": "teisingai. kita karta jusu serveris",
+          "reply": "<{{vs}}> sutarta. slaptazodis tas pats kaip visada (password)"
+        },
+        "2": {
+          "label": "lagas yra skill issue",
+          "reply": "<{{vs}}> lol ok. scriminkites patys su savim"
+        }
+      }
+    },
+    "newConfig": {
+      "context": "Lyga {{league}} išleido naują lygos configą su rates taisyklėmis ir uždraustais skriptais. Žaidėjo {{name}} configas kelias iš jų pažeidžia. Lygos už neleistinus nustatymus įspėdavo komandas arba skirdavo techninį pralaimėjimą.",
+      "say": {
+        "0": "lyga ikele nauja cfg. cl_updaterate 101 ir jokiu ex_interp triuku",
+        "1": "ir mano jumpthrow bindas dabar neva nelegalus",
+        "2": "ta binda naudoju nuo 1.3. jis seimos narys"
+      },
+      "choices": {
+        "0": {
+          "label": "istrink binda. nepralaimesim del configo",
+          "reply": "sudie senas drauge. * {{name}} atsijungė (Bindas ištrintas)"
+        },
+        "1": {
+          "label": "vis tiek niekas configu netikrina",
+          "reply": "as taip ir sakiau. savo veidrodziui"
+        },
+        "2": {
+          "label": "parasysiu svaru cfg visiems penkiems",
+          "reply": "cfg_by_the_boss.cfg. ireminsiu"
+        }
+      }
+    },
+    "cafeClosing": {
+      "context": "{{name}} žaidžia iš LAN kavinės, o ji užsidaro vidurnaktį. Vėlyvas mačas gali būti nutrauktas. Klano kasa galėtų apmokėti naktinę sesiją.",
+      "say": {
+        "0": "demesio. kavine uzsidaro 12",
+        "1": "savininkas sake, jei bus overtime, pats istrauks laida",
+        "2": "jis tikrai istrauks. karta taip padare visam quake klanui"
+      },
+      "choices": {
+        "0": {
+          "label": "kasa moka uz nakties sesija (${{cost}})",
+          "reply": "savininkas sako aciu ir dar prasom iseit iki 3"
+        },
+        "1": {
+          "label": "tai neinam i overtime",
+          "reply": "nu tai jokio spaudimo. visai jokio"
+        },
+        "2": {
+          "label": "pakviesk savininka i venta, padarysim ji fanu",
+          "reply": "sako namie turi dial up. sako cia juokas. nera"
+        }
+      }
+    },
+    "lanMoney": {
+      "context": "Artėja LAN'as, o klanas netoli viršūnės. Tais laikais komandos į LAN'us važiuodavo savo pinigais: susimesdavo, pardavinėdavo daiktus, maldaudavo tėvų. Klano kasa gali padengti dalyvio mokestį, arba kiekvienas moka už save.",
+      "say": {
+        "0": "po dvieju savaitgaliu lanas. $60 dalyvio mokestis komandai",
+        "1": "mama sako nuves, jei prie jos nebesakysim „pwned“",
+        "2": "kas moka"
+      },
+      "choices": {
+        "0": {
+          "label": "kasa sumoka mokesti (${{cost}})",
+          "reply": "* tema pakeista: „LANAS. VAŽIUOJAM. pasiimkit ilgintuvą“"
+        },
+        "1": {
+          "label": "visi susimetam, kaip senais laikais",
+          "reply": "parduodu savo kilimeliu kolekcija. visus tris"
+        },
+        "2": {
+          "label": "ne sikart. zaidziam online",
+          "reply": "ok. pasakysiu mamai, kad gali toliau taip sakyt"
+        }
+      }
+    },
+    "steamSwitch": {
+      "context": "Valve visus perkelia iš WON į Steam. Seni CD raktai, lėti serveriai ir prisijungimai, kurie nepavyksta mačo vakarą: kas žaidė 2003–2004 m., tą prisimena. {{name}} įstrigo.",
+      "say": {
+        "0": "steam sako mano cd key jau naudojamas",
+        "1": "naudojamas. manes. ketverius metus",
+        "2": "jei sita siuksle mane atjungs sekmadieni, monitorius skris pro langa"
+      },
+      "choices": {
+        "0": {
+          "label": "prisijunk siandien ir neatsijunk iki 2005",
+          "reply": "sito pc daugiau niekada neisjungsiu. jis dabar gyvena"
+        },
+        "1": {
+          "label": "visi kenciam. vent vakarelis, sutvarkysim kartu",
+          "reply": "keturi zmones garsiai skaito error kodus. geriausias menesio vakaras"
+        }
+      }
+    },
+    "sourceOut": {
+      "context": "Ką tik išėjo Counter-Strike: Source. Pusė scenos sako, kad 1.6 mirė, kita pusė – kad Source žaidžiasi kaip muilas. {{name}} nori pabandyti.",
+      "say": {
+        "0": "cs source isejo",
+        "1": "statines VIRSTA",
+        "2": "tai keiciam ar ka"
+      },
+      "choices": {
+        "0": {
+          "label": "1.6 forever. zaidziam tikra zaidima",
+          "reply": "ok seneli. * {{name}} dabar vadinasi {{name}}|1.6"
+        },
+        "1": {
+          "label": "source del fano, 1.6 rimtai",
+          "reply": "sutarta. pranesiu apie statines"
+        },
+        "2": {
+          "label": "kas pereis, tas lauk",
+          "reply": "wow. ok. tai buvo VIENA statine"
+        }
+      }
+    },
+    "tkApology": {
+      "context": "{{name}} šiandien nušovė komandos draugą. Teamkillai gadina santykius klane; nuo to, kaip į tai reaguosi, priklauso, ar tai virs nesantaika.",
+      "say": {
+        "0": "sorry uz tk",
+        "1": "{{withName}} ilindo tiesiai po mano spray. TIESIAI PO JI"
+      },
+      "choices": {
+        "0": {
+          "label": "buna. nupirk visiem po bokala vente",
+          "reply": "* {{name}} visiems siunčia virtualią kolą"
+        },
+        "1": {
+          "label": "ziurek, kur spreini. del to pralosem raunda",
+          "reply": "ok. ok. zinau"
+        },
+        "2": {
+          "label": "{{withName}}, nustok lyst i zmones",
+          "reply": "PAGALIAU kas nors pasake"
+        }
+      }
+    },
+    "comebackHype": {
+      "context": "Atsitiesėte iš penkių raundų deficito ir įveikėte klaną {{vs}} {{us}}-{{them}}. Tokie vakarai įsimena: klanas prisimins, ką pasakysi.",
+      "say": {
+        "0": "KA",
+        "1": "mes buvom lavonai. tiesiogine prasme lavonai",
+        "2": "{{us}}-{{them}}. rezultatu lentele ireminsiu"
+      },
+      "choices": {
+        "0": {
+          "label": "is sito klano niekas nepasiduoda. niekada",
+          "reply": "* tema pakeista: „MES NEPASIDUODAM“"
+        },
+        "1": {
+          "label": "super. o dabar kita karta nebukim minus penki",
+          "reply": "teisingai. bet vis tiek KA"
+        }
+      }
+    },
+    "slumpTalk": {
+      "context": "Pralaimėjimų iš eilės: {{streak}}. Per nesėkmių seriją nuotaika krenta, o prastos nuotaikos botai daugiau tiltina. Dabar kapitono žodis svarbus.",
+      "say": {
+        "0": "is eiles jau {{streak}}",
+        "1": "patikrinau. mes vis dar klanas. teisiskai",
+        "2": "ka keiciam"
+      },
+      "choices": {
+        "0": {
+          "label": "nieko. jau arti. tas pats planas, geresnis aimas",
+          "reply": "ok. pasitikim planu. vel"
+        },
+        "1": {
+          "label": "nauji planai. sia savaite pereisiu taktikas",
+          "reply": "pagaliau. as jau norejau pasiulyt „laimet“"
+        },
+        "2": {
+          "label": "kiekvieno vieta dabar ant plauko",
+          "reply": "* {{name}} nustato režimą +m. minutę niekas nekalba"
+        }
+      }
+    },
+    "topOfTable": {
+      "context": "Tavo klanas – pirmas lygoje {{league}}. Dabar visi stebi: ir kuklumas, ir šventimas turi savo gerbėjų klane.",
+      "say": {
+        "0": "mes PIRMOJ VIETOJ",
+        "1": "40 kartu refreshinau lentele. vis dar pirmoj vietoj"
+      },
+      "choices": {
+        "0": {
+          "label": "idek i svetaine. tegul mato",
+          "reply": "naujiena ikelta. pavadinime „NUSILENKIT“. per daug?"
+        },
+        "1": {
+          "label": "pirma vieta {{week}}-a savaite nieko nereiskia. dirbam toliau",
+          "reply": "ok tete"
+        }
+      }
+    },
+    "kickedTaunt": {
+      "context": "{{name}} paliko tavo klaną su nuoskauda ir dabar žaidžia klane {{newClan}}. Šis žaidėjas žino jūsų planus. Atsakymas įkaitina priešpriešą; ignoravimas leidžia jai atvėsti.",
+      "say": {
+        "0": "<{{name}}> girdejau, vis dar zaidziat ta pati B splita",
+        "1": "<{{name}}> iki greito. atsinesiu uzrasus"
+      },
+      "choices": {
+        "0": {
+          "label": "pakeitem viska ta diena, kai isejai",
+          "reply": "<{{name}}> lol. jo jo, aisku"
+        },
+        "1": {
+          "label": "nieko nesakyk",
+          "reply": "* {{name}} atsijungė (Ping timeout)"
+        }
+      }
+    },
+    "theirStarDm": {
+      "context": "{{name}} iš klano {{vs}} šįvakar tempė savo komandą (nužudymai: {{k}}) ir rašo tau. Geras žodis išlaiko sceną draugišką; dygus – pradeda priešpriešą.",
+      "say": {
+        "0": "gg. jusu klanas geresnis nei jusu reitingas",
+        "1": "bet jusu awperis man skolingas deagle"
+      },
+      "choices": {
+        "0": {
+          "label": "gg. siandien zaidei nerealiai",
+          "reply": "thx. gal iki pasimatymo atkrintamosiose"
+        },
+        "1": {
+          "label": "dziaukis. antra karta nepasikartos",
+          "reply": "screenshotinau. iki pasimatymo antram ture"
+        }
+      }
+    },
+    "starHumble": {
+      "context": "{{name}} nutempė pergalę prieš klaną {{vs}} (nužudymai: {{k}}), bet nuopelnus atiduoda klanui. Tavo atsakymas nustato toną: viešas žodis pakelia visus, asmeninis kuria pasitikėjimą.",
+      "say": {
+        "0": "killu {{k}}, bet atvirai jus viska paruoset",
+        "1": "kiekvienas flesas buvo tobulas",
+        "2": "ok gal deagle raundas buvo vien mano"
+      },
+      "choices": {
+        "0": {
+          "label": "cia klano pergale. siandien visi isnese",
+          "reply": "* tema pakeista: „VISI IŠNEŠĖ“"
+        },
+        "1": {
+          "label": "ne, siandien zaidei geriausiai is visu serveryje",
+          "reply": "nustok. ne, sakyk toliau"
+        },
+        "2": {
+          "label": "deagle raundas buvo 100% sekme",
+          "reply": "80% sekme. 20% riesas"
+        }
+      }
+    },
+    "worstNight": {
+      "context": "{{name}} pralaimėtame mače sužaidė {{k}}-{{d}} ir privačioje žinutėje graužiasi. Dėl prastos nuotaikos botas tiltina ir sugadina clutchus; tavo atsakymas tai pakeičia.",
+      "say": {
+        "0": "{{k}} ir {{d}}",
+        "1": "visa vakara buvau nemokamas killas",
+        "2": "gali sakyt. neverksiu. labai"
+      },
+      "choices": {
+        "0": {
+          "label": "vienas blogas vakaras. vis tiek mano zmogus",
+          "reply": "ok. ok. aciu. einu miegot"
+        },
+        "1": {
+          "label": "paziurek savo demo ir pasakyk, ka matai",
+          "reply": "...matau zmogu, lendanti po awp. daug kartu"
+        },
+        "2": {
+          "label": "jo, sunkiai. ismiegok",
+          "reply": "aciu. labai silta. kaip saldytuvas"
+        }
+      }
+    },
+    "clutchBrag": {
+      "context": "{{name}} šįvakar laimėjo clutch raundų: {{clutch}}, ir nori, kad visi žinotų. Kapitono duota pravardė prilimpa mėnesiams; pokštas neleidžia užriesti nosies.",
+      "say": {
+        "0": "visi mate ar reikia siust demo",
+        "1": "nes demo nusiusiu"
+      },
+      "choices": {
+        "0": {
+          "label": "slove clutchu karaliui",
+          "reply": "* {{name}} dabar vadinasi {{name}}|karalius"
+        },
+        "1": {
+          "label": "siusk demo. noriu paziuret dar karta",
+          "reply": "keliu. 4 valandos su mano modemu. verta"
+        },
+        "2": {
+          "label": "jie visi ziurejo i kita puse",
+          "reply": "jie ziurejo I MANE. tame ir esme"
+        }
+      }
+    },
+    "openerHero": {
+      "context": "{{name}} šįvakar laimėjo pirmų dvikovų: {{ok}}. Pirmas raundo nužudymas dažnai nulemia raundą. Pagyrimas palaiko pasitikėjimą; prašymas palėtinti padeda komandai atkeršyti, bet entry'iai nekenčia, kai juos stabdo.",
+      "say": {
+        "0": "pirmu killu: {{ok}}",
+        "1": "as esu durys. visi kiti koridorius"
+      },
+      "choices": {
+        "0": {
+          "label": "niekas taip neatidaro kaip tu. spardyk tas duris toliau",
+          "reply": "sekmadieni ispirsiu jas is vyriu",
+          "reply_off": "kita sezona ispirsiu jas is vyriu"
+        },
+        "1": {
+          "label": "super. o dabar palauk sekunde, kad galetume atkersyt",
+          "reply": "viena sekunde. VIENA. gerai"
+        }
+      }
+    },
+    "firstDeadAgain": {
+      "context": "Šįvakar {{name}} {{od}} k. žuvo pirmiausia ir tai pastebėjo. Kai kas nors žūva pirmiausia, komanda lieka 4v5. Vieniems žaidėjams reikia pasitikėjimo, kitiems – kito darbo.",
+      "say": {
+        "0": "{{od}} k. zuvau pirmiausia",
+        "1": "suskaiciavau. ant popieriaus. su rasikliu",
+        "2": "gal as problema"
+      },
+      "choices": {
+        "0": {
+          "label": "kazkas turi eit pirmas. tu turi drasos",
+          "reply": "drasos. jo. turiu. uzsirasiau"
+        },
+        "1": {
+          "label": "kuri laika eik antru numeriu. tegul kas kitas peekina",
+          "reply": "ok. antru numeriu. sidabro medalio gyvenimas"
+        },
+        "2": {
+          "label": "na, jo, truputi",
+          "reply": "faina faina faina. atsijungiu"
+        }
+      }
+    },
+    "hotHand": {
+      "context": "{{name}} geros formos: paskutiniai vakarai buvo puikūs. Forma keičia, kaip gerai botas taiko šįvakar. Palaikymas karštą žaidėją dar labiau įsiūbuoja; nuleidimas ant žemės išlaiko pusiausvyrą klane.",
+      "say": {
+        "0": "pastaruoju metu nepramazinu",
+        "1": "vakar soviau i siena ir uz jos kazkas mire"
+      },
+      "choices": {
+        "0": {
+          "label": "naudokis. sekmadieni tempsi mus",
+          "label_off": "naudokis. kita sezona tempsi mus",
+          "reply": "tempiu. keleiviams atsiveskit uzkandziu"
+        },
+        "1": {
+          "label": "super, dabar padaryk, kad ir mes atrodytume gerai",
+          "reply": "gerai. flesinu valstieciams"
+        }
+      }
+    },
+    "lostAim": {
+      "context": "{{name}} prastos formos ir praranda pasitikėjimą. Vakaras ant atsarginių suolelio gali padėti atsigauti (kitą mačą žaidžia atsarginis), bet išėmimas iš sudėties skaudina. Forma keičia, kaip gerai botas taiko.",
+      "say": {
+        "0": "rodos pamirsau kaip taikyt",
+        "1": "nuejau i aim_map ir pralosiau zemelapiui",
+        "2": "jei nori, sodink ant suolo. suprantu"
+      },
+      "choices": {
+        "0": {
+          "label": "pailsek viena vakara. persikrauk ir grizk su ugnim",
+          "reply": "ok. speconu ir rasau pastabas. piktas pastabas"
+        },
+        "1": {
+          "label": "zaidi nuo pradziu. man taves ten reikia",
+          "reply": "...ok. ok! vel kraunu aim_map"
+        },
+        "2": {
+          "label": "siandien einam i aim_map kartu",
+          "reply": "sutarta. kas pralos, raso gg i all chat"
+        }
+      }
+    },
+    "benchAnalyst": {
+      "context": "{{name}} sėdi ant atsarginių suolelio ir visą vakarą žiūrėjo kiekvieną raundą. Atsarginis, kuris jaučiasi naudingas, lieka patenkintas; pamirštas pradeda nerimti (sėdint ant suolelio nuotaika ilgainiui krenta).",
+      "say": {
+        "0": "ziurejau kiekviena raunda is speco",
+        "1": "ju awperis visada repeekina ta pacia vieta",
+        "2": "uzsirasiau. yra sarasas"
+      },
+      "choices": {
+        "0": {
+          "label": "nuo dabar tu musu demo skautas. oficialus titulas",
+          "reply": "* {{name}} dabar vadinasi {{name}}|skautas"
+        },
+        "1": {
+          "label": "tik taip toliau. tavo eile ateis",
+          "reply": "ir tai uzsirasau. i sarasa"
+        },
+        "2": {
+          "label": "faina. zodziu",
+          "reply": "...zodziu"
+        }
+      }
+    },
+    "awpEnvy": {
+      "context": "{{name}} nori pabandyti AWP, o tai žaidėjo {{withName}} ginklas. Rolės – asmeniškas reikalas: palaikius vieną, kitas žaidėjas jausis apeitas.",
+      "say": {
+        "0": "gal galiu kada pameginti awp",
+        "1": "{{withName}} ji saugo kaip augintini",
+        "2": "karta pube padariau su juo 3 killus. 3"
+      },
+      "choices": {
+        "0": {
+          "label": "kitam scrime imk tu",
+          "reply": "JES. perku dangteli optikai"
+        },
+        "1": {
+          "label": "awp turi {{withName}}. tu musu entry",
+          "reply": "gerai. entry. durys. koridorius. as"
+        },
+        "2": {
+          "label": "issiaiskinkit awp_map. laimetojas pasilieka",
+          "reply": "{{withName}} sutiko. pirmyn"
+        }
+      }
+    },
+    "anchorBored": {
+      "context": "{{name}} kiekvieną CT raundą solo laiko bombos vietą: kantrus, vienišas darbas, kuris retai patenka į highlightus. Kai darbą pastebi, anchoras lieka patenkintas.",
+      "say": {
+        "0": "b laikau solo jau tris sezonus",
+        "1": "dezems daviau vardus",
+        "2": "kairioji yra gerald"
+      },
+      "choices": {
+        "0": {
+          "label": "lygoj niekas geriau nelaiko. todel ir tu",
+          "reply": "gerald irgi sako aciu"
+        },
+        "1": {
+          "label": "nori kuri laika pabandyt kita pozicija?",
+          "reply": "...noriu. bet kas prizires gerald",
+          "hint": "Pozicijos nustatomos skiltyje „Komanda“; čia tik pokalbis, o pakeitimą padarysi ten."
+        },
+        "2": {
+          "label": "pasiimk knyga",
+          "reply": "pasiemiau. ji apie b laikyma"
+        }
+      }
+    },
+    "lurkerAlone": {
+      "context": "{{name}} lurkina: sėlina priešams už nugaros, kol komanda puola kitur. Šįvakar sako, kad komanda išmirė dar prieš lurkui suveikiant. Kieno laikas buvo blogas, nuo to priklauso, kas tai priims asmeniškai.",
+      "say": {
+        "0": "buvau uz nugaros visiems penkiems",
+        "1": "o tada jus visi numirete",
+        "2": "stoviniavau ju spawne kaip turistas su zemelapiu"
+      },
+      "choices": {
+        "0": {
+          "label": "teisingai. per anksti ilindom",
+          "reply": "aciu. turistas atsijungia"
+        },
+        "1": {
+          "label": "lurkink arciau. lurkas, kurio niekas neatkersija, yra auka",
+          "reply": "auka. wow. ok. arciau"
+        },
+        "2": {
+          "label": "kai busi jiem uz nugaros, tu sauk 'go'",
+          "reply": "as callinsiu? geriausia diena"
+        }
+      }
+    },
+    "flashThanks": {
+      "context": "{{name}} žaidžia supportą: flešai ir smokai, kurie laimi raundus, bet nesimato rezultatų lentelėje. Padėka nieko nekainuoja, o šiam žaidėjui svarbi.",
+      "say": {
+        "0": "kas siandien mete visus flesus",
+        "1": "a, tiesa. as",
+        "2": "bet niekas nepadekojo. tiesiog pastebiu"
+      },
+      "choices": {
+        "0": {
+          "label": "{{name}} nusipelne aciu. visi. dabar",
+          "reply": "* visas kanalas dėkoja. {{name}} apsimeta, kad nerūpi"
+        },
+        "1": {
+          "label": "flesai yra darbas",
+          "reply": "o aciu yra alga. nemokama"
+        }
+      }
+    },
+    "spotFeud": {
+      "context": "{{name}} ir {{withName}} nori tos pačios vietos žemėlapyje, ir tai virsta ginču. Palaikius vieną, kitas žaidėjas jausis mažiau vertinamas; padalijus išlaikoma ramybė, bet niekas nebus visiškai patenkintas.",
+      "say": {
+        "0": "{{withName}} vel uzeme mano vieta",
+        "1": "as ten buvau pirmiau. nuo 2002"
+      },
+      "choices": {
+        "0": {
+          "label": "ten zaidzia {{name}}. {{withName}}, susirask kita",
+          "reply": "aciu. teisingumas ivyko"
+        },
+        "1": {
+          "label": "{{withName}} ja zaidzia geriau",
+          "reply": "* {{name}} dabar away: vienoje vietoje žaidžia prasčiau"
+        },
+        "2": {
+          "label": "po puse kiekvienam. viskas",
+          "reply": "gerai. bet mano puse yra geroji"
+        }
+      }
+    },
+    "duoRequest": {
+      "context": "{{name}} nori žaisti poroje su žaidėju {{withName}}. Viena kita pasitikinčios poros geriau atkeršija; sutikus tai tampa planu, kurį botai prisimena žaidime.",
+      "say": {
+        "0": "{{withName}} ir as norim duo b",
+        "1": "mes kaip dvigalvis suo. abi galvos taiko"
+      },
+      "choices": {
+        "0": {
+          "label": "pirmyn. dvigalvis suo ant b",
+          "reply": "AU"
+        },
+        "1": {
+          "label": "ne. pagal plana jus atskirai",
+          "reply": "suo liudnas. viena galva verkia"
+        }
+      }
+    },
+    "ventInsult": {
+      "context": "Po pralaimėjimo {{withName}} per Ventrilo išvadino žaidėją {{name}} noobu, ir {{name}} privačioje žinutėje pyksta. Klano draugų nesantaika gadina visą vakarą, jei niekas neįsikiša.",
+      "say": {
+        "0": "{{withName}} vente isvadino mane noobu",
+        "1": "visu akivaizdoj",
+        "2": "zaidziu nuo beta 5"
+      },
+      "choices": {
+        "0": {
+          "label": "pasakysiu, kad {{withName}} baigtu",
+          "reply": "aciu. beta 5. atsimink"
+        },
+        "1": {
+          "label": "cia ventas. po pralaimejimo visi visko prisneka",
+          "reply": "ok. uzfiksuota. matyt, noobo"
+        },
+        "2": {
+          "label": "atsiprasykit is abieju pusiu ir judam toliau",
+          "reply": "...gerai. {{withName}} atsiprase. lyg ir. ten buvo lol"
+        }
+      }
+    },
+    "headsetDead": {
+      "context": "Žaidėjo {{name}} ausinių mikrofonas mirė, todėl iki naujo galima tik rašyti komandos čate. Klano kasa galėtų nupirkti naujas.",
+      "say": {
+        "0": "mano mikrofonas mire",
+        "1": "nuo siol mano mintis girdesit tik per team chat",
+        "2": "o po mirties rasau leeeetai"
+      },
+      "choices": {
+        "0": {
+          "label": "kasa nuperka tau ausines (${{cost}})",
+          "reply": "jos su lempute. dabar as pro"
+        },
+        "1": {
+          "label": "rasyk greit. isgyvensi",
+          "reply": "k"
+        },
+        "2": {
+          "label": "pasiskolink mano senas. jos smirda doritosais",
+          "reply": "smirda. tikrai smirda. aciu"
+        }
+      }
+    },
+    "opticalMouse": {
+      "context": "Sena žaidėjo {{name}} pelė su rutuliuku pagaliau mirė, todėl nupirkta optinė. Prie naujos įrangos priprantama per kelis vakarus, o kiekvienas klane turi savo nuomonę.",
+      "say": {
+        "0": "mano pele su rutuliuku mire",
+        "1": "nusipirkau optine. apacioj raudona lempute",
+        "2": "jauciuosi lyg citinciau"
+      },
+      "choices": {
+        "0": {
+          "label": "sveikinu, dabar tu ateityje",
+          "reply": "ateitis labai slidi"
+        },
+        "1": {
+          "label": "istestuok pube iki sekmadienio",
+          "label_off": "istestuok pube iki kito sezono",
+          "reply": "visa savaite testuoju pubuose. pubai saugokites"
+        },
+        "2": {
+          "label": "rutuliuko gauja niekada nemirsta",
+          "reply": "* pusė kanalo rašo „išvalyk rutuliuką“"
+        }
+      }
+    },
+    "lcdDebate": {
+      "context": "{{name}} nori CRT pakeisti plonu LCD. Tais laikais žaidėjai metų metus ginčijosi dėl LCD lago; {{withName}} tvirtai CRT pusėje.",
+      "say": {
+        "0": "galvoju pirkt lcd",
+        "1": "8ms reakcijos laikas. plokscias. telpa ant stalo",
+        "2": "{{withName}} kazka piktai raso"
+      },
+      "choices": {
+        "0": {
+          "label": "imk. crt yra sildytuvai",
+          "reply": "uzsakau. stalas tau dekoja"
+        },
+        "1": {
+          "label": "crt kol tapsi pro. 100hz arba nieko",
+          "reply": "ok seneli. pasilieku savo sildytuva"
+        },
+        "2": {
+          "label": "pirk, istestuosim scrime ir nuspresim",
+          "reply": "mokslinis klanas. dievinu"
+        }
+      }
+    },
+    "examWeek": {
+      "context": "{{name}} kitą savaitę laiko egzaminus, o tėvai nori išjungto kompiuterio. Leidus mokytis, kitą mačą žaidžia atsarginis; spaudžiant sudėtis lieka, bet prarandamas šio žaidėjo palankumas.",
+      "say": {
+        "0": "kita savaite egzai",
+        "1": "mama sako, jei sekmadieni zaisiu, atims maitinimo laida",
+        "2": "ji dabar zino, kur jis jungiasi"
+      },
+      "choices": {
+        "0": {
+          "label": "mokykis. atsarginiai susitvarkys",
+          "reply": "aciu. parasykit rezultata. sms. tyliai"
+        },
+        "1": {
+          "label": "vienas macas. pasakyk jai, kad tai mokyklai",
+          "reply": "ji tuo nepatikes. ji mane pazista"
+        },
+        "2": {
+          "label": "zaisk, o po to mokysimes kartu vente",
+          "reply": "tu moki algebra? ...tu nemoki algebros"
+        }
+      }
+    },
+    "nightShift": {
+      "context": "Žaidėją {{name}} darbe perkėlė į naktines pamainas, todėl vakarinės treniruotės dabar sunkios. Supratingumas išlaikys gerą nuotaiką; jei reikalausi daugiau, žaidėjas liks įtampoje.",
+      "say": {
+        "0": "darbe perkele i naktines",
+        "1": "sekmadieniais vis dar galiu",
+        "2": "per treciadienio treniruote krausiu dezes"
+      },
+      "choices": {
+        "0": {
+          "label": "svarbiausia sekmadieniai. padesim pasivyt",
+          "reply": "vertinu. kraunu dezes su sypsena"
+        },
+        "1": {
+          "label": "vis tiek pabandyk ateit i treniruote",
+          "reply": "pabandysiu. nieko nezadu. dezes negailestingos"
+        },
+        "2": {
+          "label": "per pertrauka ziurek demo",
+          "reply": "darbo kompe. kas gali nutikt"
+        }
+      }
+    },
+    "newJob": {
+      "context": "{{name}} gavo tikrą darbą. Dauguma to meto žaidėjų dirbo arba mokėsi: klanas buvo hobis, už kurį mokėdavo patys. Tai, kaip priimsi naujieną, daug pasako.",
+      "say": {
+        "0": "gavau darba",
+        "1": "tikras darbas. stalas. kortele su mano veidu",
+        "2": "veidas korteleje toks, lyg ka tik pralosiau pistol raunda"
+      },
+      "choices": {
+        "0": {
+          "label": "sveikinu. siandien vente stalas ant manes",
+          "reply": "* {{name}} atkemša virtualų butelį"
+        },
+        "1": {
+          "label": "svarbu, kad sekmadienis laisvas",
+          "reply": "sekmadienis laisvas. sekmadienis sventas"
+        },
+        "2": {
+          "label": "super, dabar tu musu sponsoris",
+          "reply": "uzdirbu $9 per valanda. jums $2"
+        }
+      }
+    },
+    "birthday": {
+      "context": "Šiandien žaidėjo {{name}} gimtadienis. Klane, kuris susitinka tik internete, net mažas gestas daug reiškia.",
+      "say": {
+        "0": "zodziu siandien mano gimtadienis",
+        "1": "ne kad kas klaustu. tiesiog idedu i topic"
+      },
+      "choices": {
+        "0": {
+          "label": "kasa nuperka tau zaidima (${{cost}}). su gimtadieniu",
+          "reply": "jus... cia geriausias klanas. as neverkiu"
+        },
+        "1": {
+          "label": "su gimtadieniu! visi spaminam",
+          "reply": "* kanalą užlieja SU GIMTADIENIU"
+        },
+        "2": {
+          "label": "sgd. treniruote 8",
+          "reply": "wow. kiek silumos. kiek meiles"
+        }
+      }
+    },
+    "schoolNight": {
+      "context": "Pratęsimas užsitęsė, o {{name}} po kelių valandų turi eiti į mokyklą. To meto paaugliams iki kompiuterio draudimo visada trūko vieno vėlyvo mačo.",
+      "say": {
+        "0": "jau 1 nakties",
+        "1": "8 turiu kontrolini",
+        "2": "bet buvo verta. beveik"
+      },
+      "choices": {
+        "0": {
+          "label": "eik miegot. nusipelnei",
+          "reply": "miegu kedeje. labanakt"
+        },
+        "1": {
+          "label": "pirma demo perziura. juokauju. eik",
+          "reply": "sekundei sirdis sustojo"
+        }
+      }
+    },
+    "movingHouse": {
+      "context": "{{name}} kraustosi ir kitam mačui neturės interneto. Mačą gali žaisti atsarginis, arba šis žaidėjas gali bandyti žaisti iš kur nors kitur (mažai malonumo, ir bus įsiminta, kas spaudė).",
+      "say": {
+        "0": "si savaitgali kraustausi",
+        "1": "interneto meistras ateis 'tarp pirmadienio ir penktadienio'",
+        "2": "tai gal penktadieni. gal 2008"
+      },
+      "choices": {
+        "0": {
+          "label": "si karta praleisk. sekmes su dezemis",
+          "reply": "aciu. vento klausysiu telefonu. kazkaip"
+        },
+        "1": {
+          "label": "susirask kavine ir zaisk is ten",
+          "reply": "kavine. su pele dezeje. ok"
+        }
+      }
+    },
+    "partnerUltimatum": {
+      "context": "Žaidėjo {{name}} antrajai pusei įgriso CS kiekvieną vakarą. Klasikinė to meto drama: klanas arba santykiai. Ką bepasakytum, tai bus prisiminta.",
+      "say": {
+        "0": "mano antra puse sako: arba cs, arba ji",
+        "1": "pasakiau 'gal galiu atsakyt po maco'",
+        "2": "tai buvo neteisingas atsakymas"
+      },
+      "choices": {
+        "0": {
+          "label": "eik susitvarkyk. klanas niekur nedings",
+          "reply": "tiesa. grisiu po valandos. arba po metu"
+        },
+        "1": {
+          "label": "pakviesk antra puse i venta, elgsimes graziai",
+          "reply": "paklause 'kas tas ventas'. sekasi puikiai"
+        },
+        "2": {
+          "label": "klanas svarbiau uz viska",
+          "reply": "...apsimesiu, kad to negirdejau"
+        }
+      }
+    },
+    "lastSeasonTalk": {
+      "context": "Klane daugiausia metų turi {{name}}, ir dabar šis žaidėjas svarsto, ar tai ne paskutinis sezonas. Vyresnių žaidėjų refleksai lėtėja, o tikras gyvenimas traukia vis stipriau. Pažadas kartu siekti kažko gali padėti tęsti.",
+      "say": {
+        "0": "pagalvojau",
+        "1": "refleksai jau ne tie, kaip per 1.3",
+        "2": "gal cia mano paskutinis sezonas"
+      },
+      "choices": {
+        "0": {
+          "label": "tada pirma ka nors laimekim",
+          "reply": "ok. dar vienas bandymas. uz senius"
+        },
+        "1": {
+          "label": "zaidima skaitai geriau uz bet kuri is musu",
+          "reply": "tiesa. tik letai skaitau"
+        },
+        "2": {
+          "label": "tavo sprendimas. gerbsim ji",
+          "reply": "vertinu. pagalvosiu"
+        }
+      }
+    },
+    "teenProud": {
+      "context": "Klane mažiausiai metų turi {{name}}: šįvakar sužaidė stiprų vakarą (nužudymai: {{k}}) ir laukia komplimento. Jauni žaidėjai auga greičiausiai, kai jaučia palaikymą.",
+      "say": {
+        "0": "killu: {{k}}",
+        "1": "ar as jau moku zaist. sakyk atvirai. ne, sakyk graziai"
+      },
+      "choices": {
+        "0": {
+          "label": "tau sekasi vis geriau ir geriau",
+          "reply": "SCREENSHOTINAU. kabinsiu ant sienos"
+        },
+        "1": {
+          "label": "pakartok tris vakarus is eiles, tada pasnekesim",
+          "reply": "issukis priimtas. trys. skaiciuoju"
+        }
+      }
+    },
+    "nicknameGiven": {
+      "context": "Po šio vakaro klanas nori duoti žaidėjui {{name}} pravardę. Pravardės klane prilimpa; gera – kaip ženklelis, pikta – kaip randas.",
+      "say": {
+        "0": "reikia pravardes. {{name}} nusipelne",
+        "1": "kazko geresnio nei 'niekadanemirsta'"
+      },
+      "choices": {
+        "0": {
+          "label": "siena. niekas nepraeina",
+          "reply": "* {{name}} dabar vadinasi {{name}}|siena"
+        },
+        "1": {
+          "label": "'fartas'",
+          "reply": "visas kanalas sutinka. {{name}} nesutinka"
+        }
+      }
+    },
+    "carriedClaim": {
+      "context": "{{name}} sužaidė geriausią vakarą ir garsiai pasakė, kad žaidėją {{withName}} tiesiog tempė kiti. Tiesa ar ne, tai skaudu, o klanas stebi, kaip susitvarkysi su ego.",
+      "say": {
+        "0": "puikios komandos pastangos",
+        "1": "kai kuriu labiau nei kitu, {{withName}}"
+      },
+      "choices": {
+        "0": {
+          "label": "skaiciai nemeluoja",
+          "reply": "aciu. skaiciai pasake savo"
+        },
+        "1": {
+          "label": "laimim penkiese. baik",
+          "reply": "ok ok. cia buvo juokas. beveik"
+        },
+        "2": {
+          "label": "{{withName}} mire pirmiausia, kad tu galetum farmint",
+          "reply": "...tiesa sakant teisingai. respect"
+        }
+      }
+    },
+    "quietIdea": {
+      "context": "{{name}} beveik niekada nekalba, o dabar turi idėją žaidimui. Išklausius šis žaidėjas jausis klano dalimi; numojus ranka vėl nutils.",
+      "say": {
+        "0": "ei",
+        "1": "sorry. turejau ideja",
+        "2": "o jei fakinam a ir is tikro einam a"
+      },
+      "choices": {
+        "0": {
+          "label": "dvigubas fake. patinka. bandom sekmadieni",
+          "label_off": "dvigubas fake. patinka. bandom kita sezona",
+          "reply": "tikrai? ok. ok! nupiesiu paint'e"
+        },
+        "1": {
+          "label": "gal veliau",
+          "reply": "ok. sorry"
+        }
+      }
+    },
+    "aimDuel": {
+      "context": "{{name}} iškvietė žaidėją {{withName}} į 1v1 žemėlapyje aim_map. Draugiškos kovos išleidžia garą; stojimas į vieną pusę paverčia tai asmenišku reikalu.",
+      "say": {
+        "0": "{{withName}}. aim_map. dabar",
+        "1": "kas pralos, savaitei pasikeicia nicka i 'as pralosiau'"
+      },
+      "choices": {
+        "0": {
+          "label": "as hostinu. visi i speca",
+          "reply": "* 6 žmonės prisijungia prie serverio pažiūrėti, kaip du prašauna"
+        },
+        "1": {
+          "label": "{{withName}} laimes lengvai",
+          "reply": "o dabar jau PRASIDEDA"
+        },
+        "2": {
+          "label": "pasilaikykit sekmadieniui",
+          "label_off": "pasilaikykit kitam sezonui",
+          "reply": "buuuu. gerai. tada sekmadieni",
+          "reply_off": "buuuu. gerai. tada kita sezona"
+        }
+      }
+    },
+    "demoHomework": {
+      "context": "{{name}} tris valandas žiūrėjo pralaimėto mačo žemėlapyje {{map}} demo ir nori pakeisti, kaip klanas jį žaidžia. Sutikus tai tampa planu, kurį botai prisimena žaidime.",
+      "say": {
+        "0": "perziurejau musu demo. tris valandas",
+        "1": "pralosem kiekviena raunda, kai ejom per mid",
+        "2": "kiek. viena."
+      },
+      "choices": {
+        "0": {
+          "label": "tada jokio mid. naujas planas",
+          "reply": "* tema pakeista: „MID YRA LAVA“"
+        },
+        "1": {
+          "label": "pralosem del aimo, ne del mid",
+          "reply": "tris valandas. tris. ok"
+        }
+      }
+    },
+    "callsIgnored": {
+      "context": "{{name}} callina planus ir sako, kad šįvakar niekas nesilaikė callų. Ignoruojamas caller'is nustoja stengtis. Kas callina, gali pakeisti skiltyje „Komanda“ („Tavo vaidmuo“).",
+      "say": {
+        "0": "callinau b. trys is jusu nuejo i a",
+        "1": "callinau save. du is jusu nusipirko awp",
+        "2": "kam as isvis kalbu"
+      },
+      "choices": {
+        "0": {
+          "label": "visi klauso, ka callina {{name}}. jokiu diskusiju",
+          "reply": "aciu. b reiskia b"
+        },
+        "1": {
+          "label": "gal problema buvo patys callai",
+          "reply": "...ok. tada callink tu"
+        },
+        "2": {
+          "label": "pasnekekim apie callus pries kita maca",
+          "reply": "susirinkimas. treciadieni. atsineskit rasikli"
+        }
+      }
+    },
+    "soundboard": {
+      "context": "{{name}} rado garsų lentą ir visą vakarą ją leido Ventrilo kanale. Klanas pasidalijo: vieni juokiasi, kiti nori išmesti iš kanalo.",
+      "say": {
+        "0": "patiko garsu lenta?",
+        "1": "turiu dar 40 garsu",
+        "2": "vienas is ju ozka"
+      },
+      "choices": {
+        "0": {
+          "label": "ozka lieka. visa kita lauk",
+          "reply": "ozka tau dekoja"
+        },
+        "1": {
+          "label": "per macus jokios garsu lentos. niekada",
+          "reply": "ozka verkia"
+        },
+        "2": {
+          "label": "tik po maco. uzsitarnauta",
+          "reply": "sutarta. ozka po finalinio svilpuko"
+        }
+      }
+    },
+    "wantMeHere": {
+      "context": "Žaidėjo {{name}} nuotaika prasta, ir kyla klausimas, ar klane apskritai laukiama šio žaidėjo. Dėl prastos nuotaikos botas tiltina; jei ji neatsigauna, žaidėjai pradeda norėti išeiti.",
+      "say": {
+        "0": "atviras klausimas",
+        "1": "ar jus isvis norit manes siame klane",
+        "2": "galit sakyt ne. turiu atsargini klana. brolio"
+      },
+      "choices": {
+        "0": {
+          "label": "aisku. tu sio klano dalis",
+          "reply": "ok. ok gerai. brolio planas atsauktas"
+        },
+        "1": {
+          "label": "ateik, zaisk is visu jegu ir pajusi",
+          "reply": "cia ne „taip“. bet ok"
+        },
+        "2": {
+          "label": "jei nori iseit, sakyk",
+          "reply": "...wow. ok. uzfiksuota"
+        }
+      }
+    },
+    "bestClan": {
+      "context": "{{name}} puikios nuotaikos ir sako, kad tai geriausias klanas, kuriame kada nors žaidė. Gera nuotaika užkrečiama: laimingas klanas stabiliau sužaidžia clutchus.",
+      "say": {
+        "0": "rimtai",
+        "1": "geriausias klanas, kuriame kada buvau. o buvau devyniuose"
+      },
+      "choices": {
+        "0": {
+          "label": "devyniuose?? gerai, kad sustojai pas mus",
+          "reply": "desimt yra magiskas skaicius"
+        },
+        "1": {
+          "label": "didele dalimi del taves",
+          "reply": "nustok. ok dar viena"
+        }
+      }
+    },
+    "neverAsked": {
+      "context": "{{name}} jaučia, kad į šio žaidėjo nuomonę neatsižvelgiama: viską sprendi tu. Tai, kaip žaidėjas tave vertina, veikia nuotaiką ir tai, ar žaidėjas liks klane.",
+      "say": {
+        "0": "niekada nepaklausi, ka as galvoju",
+        "1": "apie planus, sudetis, bet ka",
+        "2": "turiu minciu. kai kurios geros"
+      },
+      "choices": {
+        "0": {
+          "label": "teisingai. nuo dabar turi balsa",
+          "reply": "ok. pirma mintis: rush b"
+        },
+        "1": {
+          "label": "kazkas turi spresti",
+          "reply": "jo. bet visada tu"
+        },
+        "2": {
+          "label": "pasakyk viena dabar",
+          "reply": "smokai. mes niekada nenaudojam smoku. tiek"
+        }
+      }
+    },
+    "pistolHero": {
+      "context": "Šįvakar laimėjote abu pistoletų raundus, o {{name}} vedė į priekį. Pistoletų raundas nulemia pinigus keliems kitiems raundams, todėl verta pastebėti, kas juos laimi.",
+      "say": {
+        "0": "abu pistol raundai",
+        "1": "glock ir usp gauja"
+      },
+      "choices": {
+        "0": {
+          "label": "nuo dabar tu musu pistoletu specialistas",
+          "reply": "spausdinu vizitines"
+        },
+        "1": {
+          "label": "pistoletai laimi puses. visi sauniai",
+          "reply": "* visi apsimeta, kad kažką nušovė"
+        }
+      }
+    },
+    "headshotHabit": {
+      "context": "{{name}} šįvakar pataikė daug headshotų ir mano, kad taikiklio laikymas pagaliau susidėliojo. Pagyrimas augina pasitikėjimą; pajuokavimas palaiko linksmumą.",
+      "say": {
+        "0": "taikiklis galvos aukstyje. visa vakara",
+        "1": "nejudinau jo. pamirsau kaip. dabar jis ten istriges"
+      },
+      "choices": {
+        "0": {
+          "label": "ismokyk ir mus",
+          "reply": "pirma pamoka: buk manim"
+        },
+        "1": {
+          "label": "istriges taikiklis. taip ir palik",
+          "reply": "peles daugiau neliesiu"
+        }
+      }
+    },
+    "warmupRoutine": {
+      "context": "{{name}} mano, kad klanas mačus pradeda šaltas, ir nori apšilimo prieš kiekvieną mačo vakarą. Sutikus tai tampa planu, kurį botai prisimena.",
+      "say": {
+        "0": "kiekviena savaite pralosiam pirmus penkis raundus",
+        "1": "dm serveris, 20 minuciu pries kiekviena maca",
+        "2": "jokiu pasiteisinimu. atsineskit aima"
+      },
+      "choices": {
+        "0": {
+          "label": "apsilimas privalomas. nuo sekmadienio",
+          "label_off": "apsilimas privalomas. nuo kito sezono",
+          "reply": "* tema pakeista: „DM 8:40. BŪTINA“"
+        },
+        "1": {
+          "label": "apsilam per pirma puse",
+          "reply": "jo. tame ir problema"
+        }
+      }
+    },
+    "skipPractice": {
+      "context": "{{name}} šią savaitę nori praleisti treniruotę: nėra nuotaikos. Laisvas vakaras gali pakelti nuotaiką, bet klanas pastebi, kas ateina.",
+      "say": {
+        "0": "treciadieni praleisiu",
+        "1": "sia savaite tiesiog nera nuotaikos"
+      },
+      "choices": {
+        "0": {
+          "label": "praleisk. grizk su naujom jegom",
+          "reply": "aciu. sekmadieni griztu, zadu",
+          "reply_off": "aciu. kita sezona griztu, zadu"
+        },
+        "1": {
+          "label": "vis tiek ateik. padeda labiau nei manai",
+          "reply": "gerai. ateisiu ir bambesiu"
+        },
+        "2": {
+          "label": "praleisi – nuo pradziu zais kitas",
+          "reply": "wow. ok. busiu"
+        }
+      }
+    },
+    "aimMapGrind": {
+      "context": "{{name}} kas vakarą valandų valandas treniruojasi aim žemėlapiuose, ir tai matosi. Sunkus darbas turi būti pastebėtas, kitaip jis tyliai baigiasi.",
+      "say": {
+        "0": "visa savaite kas vakara aim_map",
+        "1": "po dvi valandas per vakara",
+        "2": "mano riesas dabar turi charakteri"
+      },
+      "choices": {
+        "0": {
+          "label": "matosi. didziuojuosi tavim",
+          "reply": "ok, del sito buvo verta"
+        },
+        "1": {
+          "label": "visi siandien i aim_map. {{name}} veda",
+          "reply": "* 4 žmonės prisijungia prie aim_map. 3 išeina po 5 minučių"
+        },
+        "2": {
+          "label": "iki sekmadienio pailsink riesa",
+          "label_off": "iki kito sezono pailsink riesa",
+          "reply": "riesas tau pritaria"
+        }
+      }
+    },
+    "benchVsCold": {
+      "context": "{{name}} sėdi ant atsarginių suolelio ir atkreipia dėmesį, kad kažkas sudėtyje prastos formos. Leidus šiam žaidėjui žaisti nuo pradžių, kitą mačą nežais prasčiausios formos pagrindinės sudėties žaidėjas.",
+      "say": {
+        "0": "nenoriu but tuo zmogum, bet",
+        "1": "kazkam sudetyje forma kaip ledas",
+        "2": "o man karsta. labai karsta. as skrebutis"
+      },
+      "choices": {
+        "0": {
+          "label": "kita maca zaidi tu",
+          "reply": "SKREBUTIS ZAIDZIA"
+        },
+        "1": {
+          "label": "sudetis lieka. laikykis parengty",
+          "reply": "pasiruosimas 100%. visada. kaip skrebutis"
+        },
+        "2": {
+          "label": "laimek kita scrima ir vieta tavo",
+          "reply": "sutarta. scrimo rezimas ijungtas"
+        }
+      }
+    },
+    "stickyKeys": {
+      "context": "{{name}} išliejo gazuoto gėrimo ant klaviatūros, ir W klavišas lipnus. Straifinti su lipniu klavišu jokio malonumo; klano kasa galėtų padengti naują klaviatūrą.",
+      "say": {
+        "0": "isliejau kolos ant klaviaturos",
+        "1": "w dabar limpa",
+        "2": "einu i prieki amzinai. kaip herojus. arba botas"
+      },
+      "choices": {
+        "0": {
+          "label": "kasa nuperka tau klaviatura (${{cost}})",
+          "reply": "joje nera kolos. prabanga"
+        },
+        "1": {
+          "label": "isimk klavisa ir isvalyk",
+          "reply": "klavisas dabar kazkur mano kilime"
+        },
+        "2": {
+          "label": "rush b. w tam ir sukurtas",
+          "reply": "viena kryptis. jokiu gailesciu"
+        }
+      }
+    },
+    "starTooGood": {
+      "context": "{{name}} žaidžia aukščiau klano lygio ir tai žino. Didesni klanai tokius žaidėjus pastebi; nuo to, kiek šis žaidėjas jaučiasi čia vertinamas, priklauso, ar jų klausys.",
+      "say": {
+        "0": "zmones vis prideda mane msn",
+        "1": "klanai is auksciau diviziono",
+        "2": "dar neatsakiau. kol kas"
+      },
+      "choices": {
+        "0": {
+          "label": "kylam kartu. lik",
+          "reply": "ok. vienas sezonas. kylam"
+        },
+        "1": {
+          "label": "tavo sprendimas. labai nenoreciau taves netekt",
+          "reply": "is tikro daug reiskia"
+        },
+        "2": {
+          "label": "eik, jei manai, kad jie geresni",
+          "reply": "...nesitikejau"
+        }
+      }
+    },
+    "rageQuitPub": {
+      "context": "Žaidėjo {{name}} nervai silpni, ir po pralaimėjimo prasidėjo tiltas: išėjo iš pub žaidimo per rage quit, o kažkas paskelbė čato įrašą. Tiltas būna ir botams, ir jis matosi clutchuose.",
+      "say": {
+        "0": "kazkas idejo mano pub chata i foruma",
+        "1": "nieko blogo nesakiau",
+        "2": "pasakiau 47 blogus dalykus. didziosiom"
+      },
+      "choices": {
+        "0": {
+          "label": "po pralaimejimu atsikvepk. pasivaiksciok",
+          "reply": "vaikstau. aplink kede. pradzia yra"
+        },
+        "1": {
+          "label": "47? megejas. maciau ir 60",
+          "reply": "kita karta rekordas mano"
+        },
+        "2": {
+          "label": "tu atstovauji klanui. susitvarkyk",
+          "reply": "ok. atsiprasau didziosiom"
+        }
+      }
+    },
+    "showoffBhop": {
+      "context": "{{name}} rimtame raunde bandė bunnyhopą ir šūvį ore ir žuvo, nes puikavosi. Stilius smagu; kapitonas sprendžia, kiek jo klanas gali sau leisti.",
+      "say": {
+        "0": "ok tas jumpshotas TUREJO pataikyt",
+        "1": "hitboxas man skolingas atsiprasyma"
+      },
+      "choices": {
+        "0": {
+          "label": "daryk dar. kazkada pataikys",
+          "reply": "stai kokia dvasia. hitboxas manes bijo"
+        },
+        "1": {
+          "label": "jumpshotai pubuose, ne macuose",
+          "reply": "nuobodu. gerai. ant zemes"
+        }
+      }
+    },
+    "czRelease": {
+      "context": "Ką tik išėjo Condition Zero. Jame savi botai ir nauja išvaizda, bet lygos žaidžia toliau 1.6. {{name}} nori žinoti, ar klanui tai rūpi.",
+      "say": {
+        "0": "condition zero isejo",
+        "1": "botai turi VARDUS. vienas pavadino mane kemperiu",
+        "2": "zaidziam ar cia 1.6 namai"
+      },
+      "choices": {
+        "0": {
+          "label": "1.6 namai. cz botams",
+          "reply": "* tema pakeista: „TIK 1.6. cz žaidėjai gaus bot_kick“"
+        },
+        "1": {
+          "label": "zaiskit ne macu vakarais, kodel ne",
+          "reply": "sutarta. botui vardu Ringo perduosiu nuo taves labu"
+        },
+        "2": {
+          "label": "issitrink, kol nesugadino aimo",
+          "reply": "cia kita variklio saka, mano aimas tvarkoj. turbut"
+        }
+      }
+    },
+    "netcodePatch": {
+      "context": "Naujas 1.6 patchas pakeitė, kaip registruojami šūviai, ir {{name}} sako, kad AWP jaučiasi keistai. Žaidėjai dėl visko kaltindavo patchus; pasitikėjimas – pusė aimo, todėl tavo atsakymas svarbus nuotaikai.",
+      "say": {
+        "0": "valve isleido patcha",
+        "1": "mano awp suviai pataiko kadru veliau. as tai JAUCIU",
+        "2": "pataikiau jam i veida, o jis nuejo prie bombos"
+      },
+      "choices": {
+        "0": {
+          "label": "kaltas patchas. visu awp sugede",
+          "reply": "aciu. pagaliau normalus zmogus"
+        },
+        "1": {
+          "label": "valanda aim_map. tada sakyk, kad patchas",
+          "reply": "gerai. bet jei patchas, noriu to rastu"
+        },
+        "2": {
+          "label": "ikelk i foruma su demo, sutaisys",
+          "reply": "ikeliau. jau 3 atsakymai. du sako „ismok taikyt“"
+        }
+      }
+    },
+    "magicRates": {
+      "context": "{{name}} perskaitė forumo įrašą apie „slaptus“ rates nustatymus, kurie padidina hitboxus. Po pralaimėjimo tokį turėdavo kiekvienas klanas. Tai nekenksminga, bet palaikymas ar pašaipa keičia, kaip šis žaidėjas tave vertina.",
+      "say": {
+        "0": "ok klausykit. cl_cmdrate 101, cl_updaterate 101, rate 25000",
+        "1": "IR ex_interp 0.01. hitboxai tiesiogine prasme didesni",
+        "2": "stai kodel pralosem. ju rates buvo geresni"
+      },
+      "choices": {
+        "0": {
+          "label": "visi nusistatykit. kuo tai pakenks",
+          "reply": "* tema pakeista: „rate 25000 arba rate GTFO“"
+        },
+        "1": {
+          "label": "pralosem, nes 9 kartus ilindom po awp",
+          "reply": "...ir tai teorija"
+        },
+        "2": {
+          "label": "pirma istestuokim scrime. tada patikesiu",
+          "reply": "mokslas. gerbiu"
+        }
+      }
+    },
+    "noDemo": {
+      "context": "Lyga reikalavo kiekvieno žaidėjo demo iš pirmo asmens, saugomo protesto atvejui. Šįvakar niekas neįrašė, o pergalė prieš klaną {{vs}} buvo tokia artima, kad jie gali skųstis.",
+      "say": {
+        "0": "kas nors irase demo?",
+        "1": "kas nors",
+        "2": "aisku. mes pasitikejimo klanas"
+      },
+      "choices": {
+        "0": {
+          "label": "visi bindina record ant klaviso. nuo dabar",
+          "reply": "bind f10 \"record match\". padaryta. pirma karta"
+        },
+        "1": {
+          "label": "protestuot nedris. atsipalaiduokit",
+          "reply": "garsieji paskutiniai zodziai, uzrasyti istorijai"
+        }
+      }
+    },
+    "hltvSlots": {
+      "context": "Lyga {{league}} nori jūsų kitam mačui su klanu {{nextVs}} paleisti HLTV retransliaciją, kad žmonės galėtų žiūrėti (su delsa, kad niekas negalėtų ghostinti). Žiūrovai kelia klano vardą, bet visi mato ir kiekvieną klaidą.",
+      "say": {
+        "0": "[{{league}}] Jūsų mačas su klanu {{nextVs}} atrinktas HLTV retransliacijai.",
+        "1": "[{{league}}] Būtinas abiejų komandų sutikimas. Delsa – 90 sekundžių. Atsakykite čia."
+      },
+      "choices": {
+        "0": {
+          "label": "mes uz. tegul ziuri",
+          "reply": "[{{league}}] Patvirtinta. 64 vietos. Ghostinti draudžiama."
+        },
+        "1": {
+          "label": "ne aciu, verciau pazaisim ramiai",
+          "reply": "[{{league}}] Užfiksuota. Retransliacija skiriama kitam mačui."
+        }
+      }
+    },
+    "ventVsTeamspeak": {
+      "context": "Klano balso serverio nuomą reikia pratęsti. Ventrilo nuomodavosi dauguma klanų; TeamSpeak galėjo nemokamai veikti kieno nors kompiuteryje, jei tas kompiuteris likdavo įjungtas. Balso ryšys lemia raundus, tad tai ne smulkmena.",
+      "say": {
+        "0": "vento nuoma baigesi. $10",
+        "1": "arba paleidziu teamspeak savo kompe nemokamai",
+        "2": "mano kompe dar veikia mamos pastas. rinkites ismintingai"
+      },
+      "choices": {
+        "0": {
+          "label": "pratesk venta (${{cost}}). jokiu staigmenu maco vakara",
+          "reply": "pratesta. slaptazodis tas pats. vis dar „password“"
+        },
+        "1": {
+          "label": "teamspeak tavo kompe. sutaupom",
+          "reply": "ok. niekas neperkrauna mano kompo. niekas. MAMA"
+        }
+      }
+    },
+    "mircScript": {
+      "context": "{{name}} parašė mIRC skriptą klano kanalui. Kanalai gyveno tokiais skriptais: automatiniai pasisveikinimai, kick botai, scrimų skelbėjai. Būtent tokie dalykai klaną paverčia klanu.",
+      "say": {
+        "0": "parasiau skripta",
+        "1": "!scrim paskelbia musu scrimo prasyma 4 kanaluose is karto",
+        "2": "!rushb kickina bet ka, kas pasako rush b. mane jau dukart iskickino"
+      },
+      "choices": {
+        "0": {
+          "label": "idek i bota. grazu",
+          "reply": "* LonerBot nustato režimą +o LonerBot. prasideda"
+        },
+        "1": {
+          "label": "palik. tik ismesk rush b kicka",
+          "reply": "rush b kickas yra visa esme, bet ok"
+        },
+        "2": {
+          "label": "praeita karta del skripto mus uzbanino tinkle",
+          "reply": "cia buvo kitas skriptas. blogesnis skriptas"
+        }
+      }
+    },
+    "pcwRequest": {
+      "context": "Nepažįstamas klanas nori pcw (practice clan war – scrimas) keistomis sąlygomis. Atsitiktiniai scrimai kelia tavo vardą scenoje ir palaiko klano formą; atsisakymas kainuoja tik palankumą.",
+      "say": {
+        "0": "pcw? 5on5 inferno, musu serveris, mr12",
+        "1": "turim 2 naujus, jiem 13 bet labai geri. jokiu citu pazadam"
+      },
+      "choices": {
+        "0": {
+          "label": "gerai. mesk ip",
+          "reply": "<xX_Pande_Xx> ty!! pw 'pande'. niekam nesakykit"
+        },
+        "1": {
+          "label": "ne aciu, grafikas pilnas",
+          "reply": "<xX_Pande_Xx> ok :( gl"
+        },
+        "2": {
+          "label": "tik jei 13-meciai pasigailes",
+          "reply": "<xX_Pande_Xx> sako nieko nezada"
+        }
+      }
+    },
+    "findClanLurker": {
+      "context": "Kažkas matė, kad {{name}} sėdi kanale #findclan, kur žaidėjai ieško naujos komandos. Gal tai nieko nereiškia, o gal {{name}} dairosi kitur. Nuo to, kaip apie tai užsiminsi, priklauso, kaip šis žaidėjas tave vertins.",
+      "say": {
+        "0": "kol dar nepaklausei. jo, as #findclan",
+        "1": "as 30 kanalu. as net #knitting",
+        "2": "niekur neisiu. turbut"
+      },
+      "choices": {
+        "0": {
+          "label": "jei kas negerai, pirma pasakyk man",
+          "reply": "...ok. viskas gerai. beveik. aciu"
+        },
+        "1": {
+          "label": "arba palik #findclan, arba sita",
+          "reply": "* {{name}} paliko #findclan (ok, nusiramink)"
+        },
+        "2": {
+          "label": "lol nesvarbu",
+          "reply": "faina. faina faina"
+        }
+      }
+    },
+    "guestbookSpam": {
+      "context": "Kažkas iš klano {{rival}} užtvindė jūsų klano svetainės svečių knygą. Svečių knygų karai buvo scenos sportas. Atsakymas tuo pačiu įkaitina priešpriešą; tylus sutvarkymas atrodo solidžiau.",
+      "say": {
+        "0": "musu sveciu knygoj 41 naujas irasas",
+        "1": "visi is {{rival}}",
+        "2": "vienas tiesiog zodis „noobai“ su prisegtu midi"
+      },
+      "choices": {
+        "0": {
+          "label": "eik pasirasyk ju knygoj. 42 kartus",
+          "reply": "jau darau. prisegu ilgesni midi"
+        },
+        "1": {
+          "label": "istrink ir ijunk captcha",
+          "reply": "istrinta. captcha yra kates paveiksliukas. sekmes"
+        },
+        "2": {
+          "label": "palik. nemokamas srautas",
+          "reply": "lankytoju skaitliukas +41. mes beveik zvaigzdes"
+        }
+      }
+    },
+    "siteRedesign": {
+      "context": "{{name}} perdarė klano svetainę ir nori geresnio hostingo, kad ji nebegriūtų. Klano svetainė buvo jūsų veidas scenoje. Mokama iš kasos.",
+      "say": {
+        "0": "nauja svetaine veikia",
+        "1": "yra splash puslapis, flash intro ir sudetis su musu amziais",
+        "2": "tik nemokamas hostas kas vakara 8 nuluzta. $20 uz normalu hostinga"
+      },
+      "choices": {
+        "0": {
+          "label": "sumokek uz hosta (${{cost}}). atrodo puikiai",
+          "reply": "sumoketa. dabar yra skaitliukas. 3 apsilankymai. visi mano"
+        },
+        "1": {
+          "label": "ismesk flash intro ir nemokamo hosto uzteks",
+          "reply": "intro yra 40 sekundziu meno, bet ok"
+        },
+        "2": {
+          "label": "niekas neskaito klanu svetainiu",
+          "reply": "grubu. 3 zmones skaito"
+        }
+      }
+    },
+    "predictionLow": {
+      "context": "Scenos naujienų svetainė paskelbė prognozes ir jūsų klanui prieš klaną {{nextVs}} beveik nedavė šansų. Nurašymas gali klaną įžiebti arba įlįsti jam į galvą.",
+      "say": {
+        "0": "fragwire prognozes jau yra",
+        "1": "{{nextVs}} 80%, mes 20%",
+        "2": "komentaras: „kas tokie“"
+      },
+      "choices": {
+        "0": {
+          "label": "atsispausdink. priklijuok prie monitoriaus",
+          "reply": "atspausdinta. printeris verke, bet padaryta"
+        },
+        "1": {
+          "label": "prognozes raso tipai, sedintys 3 kanaluose",
+          "reply": "tiesa. vienas ju ir musu kanale"
+        }
+      }
+    },
+    "forumFlamewar": {
+      "context": "{{name}} po šio vakaro įsivėlė į flame war lygos forume. Vieši kivirčai atkreipia dėmesį, o adminai dalija įspėjimus. Prie kiekvieno įrašo – tavo klano vardas.",
+      "say": {
+        "0": "ok zodziu yra tema",
+        "1": "gal parasiau „ateik pas mane“ tipui is kito miesto",
+        "2": "jau 6 puslapis. zmones deda popcorn gifus"
+      },
+      "choices": {
+        "0": {
+          "label": "tiesa tavo pusej. laimek tema",
+          "reply": "9 puslapi, mes ateinam"
+        },
+        "1": {
+          "label": "atsijunk. tegul kalba rezultatu lentele",
+          "reply": "atsijungiu. po dar vieno atsakymo"
+        },
+        "2": {
+          "label": "pakeisk posta i „gg“ ir iseik kaip legenda",
+          "reply": "pakeista. zmones sutrike. veikia"
+        }
+      }
+    },
+    "fragMovie": {
+      "context": "{{name}} montuoja klano frag movie YouTube'ui: sulėtinimai, roko daina, šio vakaro clutchas. Frag movies klanus išgarsindavo; tam reikia visų demo įrašų.",
+      "say": {
+        "0": "darau frag movie",
+        "1": "reikia visu demo ir dainos, kuri ne linkin park",
+        "2": "gerai. bus linkin park"
+      },
+      "choices": {
+        "0": {
+          "label": "visi siandien siunciam demo",
+          "reply": "slow motion bus NELEGALUS"
+        },
+        "1": {
+          "label": "daryk po sezono",
+          "reply": "ok bet tada clutchas bus pasenes"
+        }
+      }
+    },
+    "xfireHours": {
+      "context": "Žaidėjo {{name}} Xfire profilis rodo 61 sužaistą valandą per savaitę. Pubų grindinimas padėdavo tobulėti, bet vesdavo ir į perdegimą. Nuotaika keičia, kaip žaidžia botai.",
+      "say": {
+        "0": "xfire rodo 61 valanda per savaite",
+        "1": "ar cia daug",
+        "2": "neatsimenu treciadienio"
+      },
+      "choices": {
+        "0": {
+          "label": "paimk laisva diena. iseik i lauka. jis tikras",
+          "reply": "lauke baisi grafika, bet ok"
+        },
+        "1": {
+          "label": "kita savaite 62. kylam",
+          "reply": "kedeje dabar duobe. visam laikui"
+        },
+        "2": {
+          "label": "valandos nesiskaito, jei ne treniruote su mumis",
+          "reply": "teisingai. 58 is ju buvo deathmatch"
+        }
+      }
+    },
+    "myspaceTopEight": {
+      "context": "{{name}} sužinojo, kad nepateko į žaidėjo {{withName}} MySpace Top 8. Kvaila, bet būtent taip ir prasidėdavo tikri klanų kivirčai. Kurio pusę palaikysi, nuo to priklauso, kaip abu tave vertins.",
+      "say": {
+        "0": "{{withName}} top 8 turi kate",
+        "1": "KATE. manes ten nera. kate net cs nezaidzia"
+      },
+      "choices": {
+        "0": {
+          "label": "{{withName}}, susitvarkyk top 8",
+          "reply": "teisingumas"
+        },
+        "1": {
+          "label": "kate nusipelne",
+          "reply": "neitiketina"
+        },
+        "2": {
+          "label": "padarykim klano puslapi. visi penki kiekvieno top 8",
+          "reply": "* tema pakeista: „top 8 TIK KLANUI. katėms top 9“"
+        }
+      }
+    },
+    "lanPartyHouse": {
+      "context": "{{name}} nori surengti LAN vakarėlį namuose: visi savaitgaliui atsitempia savo kompiuterius. Viename kambaryje žaidę klanai susiburdavo stipriau; pica kainuoja pinigų iš kasos.",
+      "say": {
+        "0": "lan vakarelis pas mane sestadieni",
+        "1": "atsitempkit savo pc, monitoriu ir ilgintuva",
+        "2": "turiu viena switcha ir dvylika portu. bus gerai"
+      },
+      "choices": {
+        "0": {
+          "label": "kasa perka pica (${{cost}})",
+          "reply": "* tema pakeista: „LANAS ŠEŠTADIENĮ. NEPAMIRŠKIT VĖL MAITINIMO LAIDO“"
+        },
+        "1": {
+          "label": "as uz. kiekvienas atsinesa savo maista",
+          "reply": "kazkas atsines tik mountain dew. zinom kas"
+        },
+        "2": {
+          "label": "sia savaite negaliu",
+          "reply": "ok. switchas taves pasiilgs"
+        }
+      }
+    },
+    "cafeDeal": {
+      "context": "Vietinės LAN kavinės savininkas pamatė jūsų rezultatą ir nori, kad klanas kurį laiką nešiotų kavinės vardą savo tage. Daug kur pasaulyje kavinė ir buvo scena; tokie nedideli sandoriai išlaikydavo klanus gyvus.",
+      "say": {
+        "0": "labas. as Ivan, man priklauso kavine ant kampo",
+        "1": "jus dedat [cafe] i savo vardus serveryje, as duodu jusu klanui $20 kredito",
+        "2": "dar nemokama arbata. arbata labai bloga, bet nemokama"
+      },
+      "choices": {
+        "0": {
+          "label": "sutarta. $20 ir bloga arbata",
+          "reply": "gerai. arbata laukia. ji visada laukia"
+        },
+        "1": {
+          "label": "aciu, bet tagas lieka svarus",
+          "reply": "ok. pasiulymas galioja. arbata irgi galioja"
+        }
+      }
+    },
+    "qualifierEntry": {
+      "context": "Vyksta internetinė didelio žiemos LAN'o atranka. Dalyvio mokestis – iš kasos. Jūsų klanas laimi vieną mačą po kito; dalyvavimas pakelia klaną, praleidimas saugus pinigams.",
+      "say": {
+        "0": "si savaitgali online atranka i ziemos lana",
+        "1": "$25 dalyvio mokestis. laimetojui skrydziai",
+        "2": "mes dabar ant bangos. tiesiog sakau"
+      },
+      "choices": {
+        "0": {
+          "label": "dalyvaujam (${{cost}})",
+          "reply": "* tema pakeista: „ATRANKA ŠEŠTADIENĮ 14:00. penktadienį miegot. MIEGOT“"
+        },
+        "1": {
+          "label": "ne siais metais. pirma lyga",
+          "reply": "teisingai. kitais metais busim visu problema"
+        }
+      }
+    },
+    "mrFifteen": {
+      "context": "Apie 2004 m. pabaigą mačai perėjo nuo MR12 (24 raundai) prie MR15 (30 raundų). Ilgesni mačai palankesni stabilesniam klanui ir visus nuvargina.",
+      "say": {
+        "0": "dabar mr15. trisdesimt raundu",
+        "1": "mano riesas pateike skunda lygai",
+        "2": "reikes antro energetinio. maziausiai"
+      },
+      "choices": {
+        "0": {
+          "label": "daugiau raundu, daugiau laiko atsitiest",
+          "reply": "pozityvu. pabandysiu. riesas ne"
+        },
+        "1": {
+          "label": "taupyk jegas. jokiu herojisku veiksmu iki 10 raundo",
+          "reply": "jokiu herojisku veiksmu iki 10. rasau ant rankos"
+        }
+      }
+    },
+    "mapPoolOut": {
+      "context": "Lyga pakeitė žemėlapių rinkinį: senas mėgstamas iškrito, o atėjo naujas. Žaidėjai turi savo žemėlapius, ir netekti vieno skaudu.",
+      "say": {
+        "0": "is pool'o ismete mill",
+        "1": "ideda tuscan. tuscan yra mill su saulelydziu",
+        "2": "turejau vieta ant mill. grazia vieta"
+      },
+      "choices": {
+        "0": {
+          "label": "rask ta vieta tuscan. ji ten yra",
+          "reply": "...ji TIKRAI ten yra. siek tiek oranzine, bet yra"
+        },
+        "1": {
+          "label": "naujas zemelapis, dar niekas neturi planu. musu proga",
+          "reply": "tiesa. visiem vienodai tamsu"
+        }
+      }
+    },
+    "smurfSuspect": {
+      "context": "Klanas {{vs}} turėjo niekam negirdėtą žaidėją, kuris sudraskė visus. Žemesniuose divizionuose žmonės įtardavo smurfus (gerus žaidėjus su naujais vardais). Skundas be įrodymų gali atrodyti kaip nemokėjimas pralaimėti.",
+      "say": {
+        "0": "kas buvo ju lurkeris",
+        "1": "accountas sukurtas antradieni. 31 killas",
+        "2": "smurfas. 100% smurfas"
+      },
+      "choices": {
+        "0": {
+          "label": "pranesk adminams",
+          "reply": "* [league] Skundas gautas. Pateikite įrodymų."
+        },
+        "1": {
+          "label": "arba jis tiesiog geras. kita karta pagausim",
+          "reply": "gerai. bet jo varda uzsirasau"
+        },
+        "2": {
+          "label": "pasakyk tai #find-a-scrim",
+          "reply": "jie jau atsakineja. bus puiku"
+        }
+      }
+    },
+    "wallhackHunch": {
+      "context": "{{name}} sužaidė sunkų vakarą ir mano, kad vienas iš klano {{vs}} naudojo wallhacką (matė per sienas). Tais laikais už viešus kaltinimus suspenduodavo kaltintoją; teisingas žingsnis buvo tyli demo peržiūra.",
+      "say": {
+        "0": "ju tipas prefirino mane per deze",
+        "1": "kiekviena raunda. ta pacia deze",
+        "2": "wh. kitaip negali but"
+      },
+      "choices": {
+        "0": {
+          "label": "atsiusk man demo, pateiksiu",
+          "reply": "siunciu. tick 4400, ziurek i jo taikikli"
+        },
+        "1": {
+          "label": "arba nustok kiekviena raunda peekint ta pacia deze",
+          "reply": "...ta deze buvo mano vieta"
+        },
+        "2": {
+          "label": "sunkus vakaras. eik miegot. tai vienas macas",
+          "reply": "ok. vis tiek manau, kad walline. einu miegot"
+        }
+      }
+    },
+    "screenshotRule": {
+      "context": "Lygos taisyklės reikalavo screenshotų raundo: prieš kiekvieną pusę abi komandos žemėlapio viduryje, atidaryta rezultatų lentelė, kad būtų įrodyta, kas žaidė. Po pergalės prieš klaną {{vs}} pamiršote juos įkelti.",
+      "say": {
+        "0": "[{{league}}] Trūksta jūsų mačo su klanu {{vs}} ekrano kopijų.",
+        "1": "[{{league}}] Įkelkite jas per 24 valandas, priešingu atveju rezultatas gali būti panaikintas."
+      },
+      "choices": {
+        "0": {
+          "label": "keliu dabar. sorry",
+          "reply": "[{{league}}] Gauta. Rezultatas patvirtintas."
+        },
+        "1": {
+          "label": "laimejom garbingai. screenshotai nesvarbu",
+          "reply": "[{{league}}] Taisyklės yra taisyklės. Jūsų klanui skiriamas įspėjimas."
+        }
+      }
+    },
+    "customSkin": {
+      "context": "{{name}} nori lygos mačuose naudoti savą AWP skiną. Dauguma lygų leido tik standartinius modelius (ryškus skinas gali paslėpti žaidėjo modelį). Uždraudus rizikos nėra; leidus rizikuojama įspėjimu.",
+      "say": {
+        "0": "gavau nauja awp skina",
+        "1": "auksinis. su liepsnom",
+        "2": "su juo zaidziu 20% geriau. cia mokslas"
+      },
+      "choices": {
+        "0": {
+          "label": "tik pubuose. lygoj standartinis",
+          "reply": "ok. liepsnos manes palauks"
+        },
+        "1": {
+          "label": "niekas skinu netikrina. pirmyn",
+          "reply": "liepsnos tau dekoja"
+        }
+      }
+    },
+    "clanSpray": {
+      "context": "{{name}} padarė sprayų su klano logotipu. Sprayumi pasirašydavai ant serverio. Smulkmena, bet dėl jos klanas jaučiasi klanu.",
+      "say": {
+        "0": "padariau mums spray",
+        "1": "cia logo, bet su akiniais nuo saules"
+      },
+      "choices": {
+        "0": {
+          "label": "visi naudoja. spreinam kiekviena bombsite",
+          "reply": "* tema pakeista: „spreink arba tu ne klane“"
+        },
+        "1": {
+          "label": "faina. tik nuimk akinius",
+          "reply": "akiniai dabar yra klanas. sorry"
+        }
+      }
+    },
+    "pausedRound": {
+      "context": "Ankstyvos lygos taisyklės draudė pauzes: už pauzę galėjai netekti raundo. {{name}} padarė pauzę, kai suskambo telefonas, ir mano, kad dėl to pralaimėtas mačas. Teisinga ar ne, tavo atsakymas įstrigs atmintyje.",
+      "say": {
+        "0": "del tos pauzes",
+        "1": "skambino mama. i namu telefona. i namu telefona NEATSILIEPT negalima",
+        "2": "adminai sake, kad tai kainavo raunda"
+      },
+      "choices": {
+        "0": {
+          "label": "maco vakara istrauk telefono laida",
+          "reply": "istraukiu. ji pagalvos, kad numiriau"
+        },
+        "1": {
+          "label": "macas pralaimetas ne del vieno raundo. pralaimejom mes",
+          "reply": "...aciu. vis tiek istrauksiu"
+        }
+      }
+    },
+    "dialUp": {
+      "context": "Žaidėjo {{name}} tėvai atjungė plačiajuostį internetą. Su dial-up pingas iš 40 pakyla iki 250 ir niekas nebepataiko. Kasa galėtų apmokėti mėnesį DSL.",
+      "say": {
+        "0": "blogos naujienos",
+        "1": "tevai atjunge dsl. atejo mano pazymiai",
+        "2": "sedziu ant 56k. girdziu interneta"
+      },
+      "choices": {
+        "0": {
+          "label": "kasa sumoka menesi dsl (${{cost}})",
+          "reply": "tu herojus. ir pasimokysiu. truputi"
+        },
+        "1": {
+          "label": "pasitaisyk pazymius, susigrazinsi dsl",
+          "reply": "ok. algebra pries dust2. si raunda laimi algebra"
+        },
+        "2": {
+          "label": "250 pingo tiesiog sunkesnis lygis",
+          "reply": "pagaliau saudysiu i zmones is praeities"
+        }
+      }
+    },
+    "newMouse": {
+      "context": "{{name}} prastos formos ir kaltina pelę. Pelė su rutuliuku prieš naujas optines buvo tikras ginčas. Nauja pelė iš kasos labiau pakelia nuotaiką nei aimą.",
+      "say": {
+        "0": "kalta pele",
+        "1": "rutuliuke plaukai. isvaliau, atsirado daugiau plauku",
+        "2": "naujos optines nesokineja. tiesiog sakau"
+      },
+      "choices": {
+        "0": {
+          "label": "kasa perka optine (${{cost}})",
+          "reply": "jokiu plauku. nauja era"
+        },
+        "1": {
+          "label": "kalta ne pele",
+          "reply": "truputi vis tiek pele"
+        }
+      }
+    },
+    "crtOrLcd": {
+      "context": "{{name}} nori didelį CRT pakeisti plonu LCD. Žaidėjai prisiekdavo 100 Hz CRT; ankstyvi LCD liejo vaizdą. Tai daugiausia ginčas, bet žmonėms rūpi.",
+      "say": {
+        "0": "galvoju pirkt lcd",
+        "1": "jis plokscias. ant stalo atsirastu VIETOS",
+        "2": "mano crt sveria daugiau uz mane"
+      },
+      "choices": {
+        "0": {
+          "label": "crt 100hz kol numirs",
+          "reply": "gerai. jis pergyvens mus visus"
+        },
+        "1": {
+          "label": "imk. vieta ant stalo yra buffas",
+          "reply": "ghostingas... meniskas. dievinu"
+        }
+      }
+    },
+    "brokenMic": {
+      "context": "Žaidėjo {{name}} ausinių mikrofonas sulūžo, todėl šįvakar callai buvo rašomi. Parašyti callai ateina per vėlai. Pigios ausinės iš kasos tai sutvarkys.",
+      "say": {
+        "0": "mikrofonas mire 3 raunde",
+        "1": "parasiau 'b' keturiolika kartu",
+        "2": "niekas neskaite. maciau, kaip visi nuejot i a"
+      },
+      "choices": {
+        "0": {
+          "label": "kasa perka ausines (${{cost}})",
+          "reply": "uzsakyta. jos su lempute. grazi lempute"
+        },
+        "1": {
+          "label": "kol kas apvyniok lipnia juosta",
+          "reply": "vynioju. skamba lyg tunelyje. b tunelyje"
+        }
+      }
+    },
+    "shoutcastOffer": {
+      "context": "Komentatorius mėgėjas nori komentuoti jūsų mačą su klanu {{nextVs}} interneto radijo transliacijoje. Tais laikais komentarai atnešdavo klausytojų ir reputacijos, o kartu ir šiek tiek spaudimo.",
+      "say": {
+        "0": "ei! darau shoutcast savo radijo streame",
+        "1": "klauso apie 200 zmoniu. kartais 210",
+        "2": "galiu komentuot jusu kita maca? jusu vardus istarsiu teisingai, zadu"
+      },
+      "choices": {
+        "0": {
+          "label": "gerai. tik vardus istark teisingai",
+          "reply": "pasitreniruosiu. garsiai. kaimynai bute suzaveti"
+        },
+        "1": {
+          "label": "ne aciu, be ziurovu zaidziam geriau",
+          "reply": "supratau. gal atkrintamosiose"
+        }
+      }
+    },
+    "ladderChallenge": {
+      "context": "Klanas iš internetinės ladder svetainės iššaukė jus į ladder mačą: vienas žemėlapis jų serveryje, iškart po šio vakaro. Ladderiai buvo scenos šalutinis žaidimas: reitingai, viešumas ir daug trash talk. Priėmus (ir laimėjus) vardas kyla; ignoruoti irgi nieko blogo.",
+      "say": {
+        "0": "issaukem jusu klana ladder svetainej",
+        "1": "priimat arba bijot. tokios taisykles"
+      },
+      "choices": {
+        "0": {
+          "label": "gerai. vienas zemelapis, dabar pat",
+          "reply": "gg. ladderis sako, kad dabar jus auksciau uz mus. revansas greit"
+        },
+        "1": {
+          "label": "neturim laiko, zaidziam lyga",
+          "reply": "BIJOT. pazymeta ladderyje"
+        }
+      }
+    },
+    "ventHostGone": {
+      "context": "Maža įmonė, nuomojusi jums Vent serverį, dingo su jūsų sumokėtu mėnesiu. Pigūs hostai taip darydavo. Naujas serveris kainuoja iš kasos; be jo nukenčia komunikacija.",
+      "say": {
+        "0": "ventas nuluzo",
+        "1": "hosto svetaineje dabar suns nuotrauka",
+        "2": "rodos jie dingo. su musu pinigais. ir su sunim"
+      },
+      "choices": {
+        "0": {
+          "label": "isnuomok is tikro hosto (${{cost}})",
+          "reply": "isnuomota. sitas turi telefono numeri. jis skamba"
+        },
+        "1": {
+          "label": "kol kas nemokamas teamspeak kieno nors kompe",
+          "reply": "siulau savo kompa. jis dabar daugiausia ventiliatoriai"
+        }
+      }
+    },
+    "demoReview": {
+      "context": "{{name}} peržiūrėjo artimo pralaimėjimo prieš klaną {{vs}} demo ir nori analizės vakaro. Savo demo žiūrėję klanai tobulėdavo; tai taip pat reiškia išgirsti apie savo klaidas.",
+      "say": {
+        "0": "perziurejau demo",
+        "1": "{{map}} pralosem keturiais raundais. keturiais",
+        "2": "rytoj analizes vakaras? atsineskit uzkandziu ir storos odos"
+      },
+      "choices": {
+        "0": {
+          "label": "rytoj. visi vente",
+          "reply": "atsinesiu lazerine rodykle. ekranui"
+        },
+        "1": {
+          "label": "zinom, kas nepavyko. kitas macas",
+          "reply": "ok. tiesiog sudesiu laiko zymes i topic"
+        }
+      }
+    },
+    "clanSplitRumor": {
+      "context": "Forumo tema sako, kad jūsų klanas tuoj skils. Tokie gandai pražudydavo tikrus klanus, kai žmonės imdavo jais tikėti. Tavo atsakymas nustato nuotaiką kanale.",
+      "say": {
+        "0": "yra tema, kad mes skylam",
+        "1": "kazkas raso, kad du is musu jau perejo i kita klana",
+        "2": "patikrinau. visi cia. rodos"
+      },
+      "choices": {
+        "0": {
+          "label": "idek sudeti. niekur neinam",
+          "reply": "ideta. tema uzrakinta. drama baigta"
+        },
+        "1": {
+          "label": "tegul kalba. atsakysim sekmadieni",
+          "label_off": "tegul kalba. atsakysim kita sezona",
+          "reply": "* tema pakeista: „MES NESKYLAM (mes pralaimim, čia kas kita)“"
+        },
+        "2": {
+          "label": "ar kas nors is tikro apie tai galvoja?",
+          "reply": "...kuri laika niekas nieko nesako"
+        }
+      }
+    },
+    "abroadScrim": {
+      "context": "Klanas iš kitos šalies nori scrimo. Vienai pusei pingas bus baisus, bet tarpregioniniai scrimai išgarsindavo vardą.",
+      "say": {
+        "0": "labas is vokietija. scrim? 5on5 dust2",
+        "1": "mes turim 120 ping pas jus. mums tai normalu. mes gerai kencia"
+      },
+      "choices": {
+        "0": {
+          "label": "jusu serveris ar musu, rinkites",
+          "reply": "aciu uz geruma. musu serveris. sikart kencia jus"
+        },
+        "1": {
+          "label": "per didelis pingas, sorry",
+          "reply": "ok. gal kazkada dideliam lane"
+        }
+      }
+    },
+    "lunchBet": {
+      "context": "{{name}} lažinosi iš savo pietų pinigų, kad klanas kitą savaitę įveiks klaną {{nextVs}}. Nedidelės lažybos šiam žaidėjui padaro mačą dar svarbesnį.",
+      "say": {
+        "0": "susilazinau su vienu mokykloj is pietu pinigu, kad sutvarkysim {{nextVs}}",
+        "1": "savaitei",
+        "2": "tai turim laimet arba badausiu"
+      },
+      "choices": {
+        "0": {
+          "label": "pamaitinsim. zadu",
+          "reply": "laikau tave uz zodzio. mano skrandis irgi"
+        },
+        "1": {
+          "label": "niekada nesilazink uz mus",
+          "reply": "wow. koks pasitikejimas. uzfiksuota"
+        }
+      }
+    },
+    "bootcamp": {
+      "context": "{{name}} nori bootcampo prieš atkrintamąsias: savaitgalis viename kambaryje, treniruojantis visą dieną. Taip ruošdavosi geriausi klanai. Maistas ir kuras – iš kasos.",
+      "say": {
+        "0": "atkrintamosios arti",
+        "1": "bootcamp pas mane. nuo penktadienio iki sekmadienio",
+        "2": "reikia $30 maistui arba valgom mano dribsnius. visus"
+      },
+      "choices": {
+        "0": {
+          "label": "darom. kasa moka (${{cost}})",
+          "reply": "* tema pakeista: „BOOTCAMP PENKT. pagalvės. ir cfg“"
+        },
+        "1": {
+          "label": "online treniruociu uztenka",
+          "reply": "ok. dribsniai saugus"
+        }
+      }
+    },
+    "betaStories": {
+      "context": "{{name}} vėl pasakoja beta istorijas: senus modo laikus. Jaunesni žaidėjai varto akis, bet paklausyti nieko nekainuoja.",
+      "say": {
+        "0": "per beta 5 galejai nusipirkt deagle ir nusaut zmones vienu suviu",
+        "1": "o zemelapiai buvo be teksturu. naudojom vaizduote",
+        "2": "siuolaikiniai vaikai su savo veikianciu netcode"
+      },
+      "choices": {
+        "0": {
+          "label": "papasakok dar karta apie cs_siege",
+          "reply": "ok zodziu 1999. isivaizduokit"
+        },
+        "1": {
+          "label": "ok seneli",
+          "reply": "...man 24. taip ir prasideda"
+        }
+      }
+    },
+    "smokeGuide": {
+      "context": "{{name}} parašė granatų gidą žemėlapiui {{map}} ir nori jį paskelbti scenos forume. Gidai išgarsindavo žaidėjus; be to, kiti klanai pamatys jūsų smokus.",
+      "say": {
+        "0": "parasiau smoku gida mapui {{map}}",
+        "1": "17 screenshotu. kur stovet, kur taikyt, kada sokt"
+      },
+      "choices": {
+        "0": {
+          "label": "idek. uzdek klano varda",
+          "reply": "ideta. kazkas jau parase 'thx m8'"
+        },
+        "1": {
+          "label": "pasilaikom sau. cia musu pranasumas",
+          "reply": "ok. slaptas gidas. privaciam forume"
+        }
+      }
+    },
+    "tagDebate": {
+      "context": "{{name}} nori šaunesnio klano tago nei {{tag}}. Ginčai dėl tago būdavo begaliniai. Tai nekenksminga; tavo atsakymas tik parodo, kiek rimtai vertini šio žaidėjo idėjas.",
+      "say": {
+        "0": "musu tagas nuobodus",
+        "1": "o jei xXx{{tag}}xXx",
+        "2": "arba ~*{{tag}}*~. blizga"
+      },
+      "choices": {
+        "0": {
+          "label": "blizgesiai tik vienam vakarui",
+          "reply": "serveris niekada nepamirs"
+        },
+        "1": {
+          "label": "tagas lieka",
+          "reply": "ok. blizgesiai dabar tik mano sirdy"
+        }
+      }
+    },
+    "teamLanCafe": {
+      "context": "{{name}} nori, kad kitos savaitės mačą klanas žaistų kartu iš LAN kavinės, penki kompiuteriai iš eilės. Žaidimas viename kambaryje padeda komunikacijai; kavinės valandos kainuoja iš kasos.",
+      "say": {
+        "0": "ideja",
+        "1": "kita maca visi zaidziam is kavines. penki is eiles",
+        "2": "savininkas duoda nuolaida. $20 uz vakara"
+      },
+      "choices": {
+        "0": {
+          "label": "rezervuok (${{cost}})",
+          "reply": "rezervuota. vietos nuo 7 iki 11. 9-oje lipnus klavisas. ji mano"
+        },
+        "1": {
+          "label": "visi zaidzia is namu",
+          "reply": "ok. liudna, bet pigu"
+        }
+      }
+    },
+    "ircBanned": {
+      "context": "{{name}} gavo baną lygos IRC kanale už floodą. Ten derinami mačų laikai ir protestai, todėl kol kas jį turi stebėti kas nors kitas.",
+      "say": {
+        "0": "zodziu gavau bana #league",
+        "1": "idejau 300 eiluciu ascii drakona",
+        "2": "geras buvo drakonas"
+      },
+      "choices": {
+        "0": {
+          "label": "paprasysiu opu, kad atbanintu. jokiu drakonu daugiau",
+          "reply": "jokiu drakonu. gal mazas driezas"
+        },
+        "1": {
+          "label": "atsedek bana. nusipelnei",
+          "reply": "teisingai. drakonas gyvens mano sirdy"
+        }
+      }
+    },
+    "blowoutWin": {
+      "context": "Sutriuškinote klaną {{vs}} {{us}}-{{them}}, o {{name}} vedė į priekį (nužudymai: {{k}}). Triuškinanti pergalė – puikus jausmas; nuo to, kaip apie ją kalbėsi, priklauso, ar klanas liks alkanas, ar atsipalaiduos.",
+      "say": {
+        "0": "{{us}}-{{them}}",
+        "1": "{{vs}} atrode, lyg zaistu isjungtu monitorium",
+        "2": "killu: {{k}}. noriu sito ant antkapio"
+      },
+      "choices": {
+        "0": {
+          "label": "cia buvo pamoka. screenshotinkit",
+          "reply": "jau mano darbalaukio fonas"
+        },
+        "1": {
+          "label": "tiek pat tasku kaip uz 16-14. neatsipalaiduokit",
+          "reply": "taip, treneri. rasau ant rankos"
+        },
+        "2": {
+          "label": "idek rezultata i ju kanala",
+          "reply": "ideta. jie mus uzbanino savo kanale. verta"
+        }
+      }
+    },
+    "blowoutLoss": {
+      "context": "Klanas {{vs}} jus sutriuškino {{us}}-{{them}}. Po tokio vakaro nuotaika smunka, o prastos nuotaikos botai tiltina ir pralaimi clutchus. Ką pasakysi dabar, nulems visos savaitės nuotaiką.",
+      "say": {
+        "0": "{{us}}-{{them}}",
+        "1": "su easy botais buvo artimesniu macu",
+        "2": "ok kas cia buvo. rimtai"
+      },
+      "choices": {
+        "0": {
+          "label": "blogas vakaras. trinam demo ir judam toliau",
+          "reply": "demo istrintas. emociskai irgi"
+        },
+        "1": {
+          "label": "griztam prie pagrindu. default planai, treidinam kiekviena kill",
+          "reply": "pagrindai. pagrindus moku. rodos"
+        },
+        "2": {
+          "label": "cia buvo geda. visiems",
+          "reply": "* {{name}} dabar away: permąstau gyvenimą"
+        }
+      }
+    },
+    "oneRoundAway": {
+      "context": "Pralaimėjote {{us}}-{{them}}, vos raundas ar du iki pergalės. {{name}} šįvakar žuvo pirmiausia iš visų net {{od}} k. ir sunkiai tai išgyvena. Apmaudūs pralaimėjimai skaudžiausi; tavo atsakymas gali paversti tai kuru arba kaltinimais.",
+      "say": {
+        "0": "{{us}}-{{them}}",
+        "1": "kritau pirmiausia {{od}} k. suskaiciavau",
+        "2": "jei bent viena is tu isgyvenu, laimim. zinau"
+      },
+      "choices": {
+        "0": {
+          "label": "artimi macai - komandos reikalas. pralosem kartu",
+          "reply": "ok. bet vis tiek skaiciuoju"
+        },
+        "1": {
+          "label": "neskubek. pirma flesas, tada peekink",
+          "reply": "pirma flesas. rasau markeriu ant monitoriaus"
+        },
+        "2": {
+          "label": "jo. sita tu mums pralosei",
+          "reply": "...faina. aciu"
+        }
+      }
+    },
+    "overtimeWin": {
+      "context": "Laimėjote {{us}}-{{them}} per pratęsimą (kėliniai po tris raundus, visiems po $10 000, tad visi perka viską). Pergalės per pratęsimą suvienija klaną; tai geras metas visus pakelti.",
+      "say": {
+        "0": "PRATESIMAS. LAIMEJOM PRATESIMA",
+        "1": "kaimynai viska girdejo"
+      },
+      "choices": {
+        "0": {
+          "label": "geriausias sezono vakaras. visi padare savo darba",
+          "reply": "* tema pakeista: „pratęsimų meistrai“"
+        },
+        "1": {
+          "label": "super. kita karta laimim per normalu laika",
+          "reply": "o kur tada fanas"
+        }
+      }
+    },
+    "overtimeLoss": {
+      "context": "Klanas {{vs}} laimėjo per pratęsimą, {{us}}-{{them}}. Pralaimėti po daugiau nei 30 raundų – pats blogiausias pralaimėjimas; nuotaika krenta, nebent kas nors klaną pakelia.",
+      "say": {
+        "0": "{{us}}-{{them}} per pratesima",
+        "1": "einu kiek pagulet ant grindu",
+        "2": "pazadinkit per treniruote"
+      },
+      "choices": {
+        "0": {
+          "label": "nutempem juos iki pratesimo. cia progresas",
+          "reply": "progresas. ok. nuo grindu"
+        },
+        "1": {
+          "label": "kasa perka picu kitai treniruotei ($15)",
+          "reply": "pica gydo. moksliskai irodyta"
+        },
+        "2": {
+          "label": "subyrejom. pripazinkim",
+          "reply": "pripazistu. vis dar ant grindu"
+        }
+      }
+    },
+    "pistolKing": {
+      "context": "Šįvakar laimėjote abu pistoletų raundus. Pistoletų raundai nulemia pinigus kitiems dviem trims raundams, tad lemia daugiau, nei atrodo. {{name}} nori, kad tai būtų įvertinta.",
+      "say": {
+        "0": "du pistoliniai. DU",
+        "1": "glock lordas. sakykit"
+      },
+      "choices": {
+        "0": {
+          "label": "glock lordas. oficialiai",
+          "reply": "* {{name}} dabar vadinasi {{name}}|glocklord"
+        },
+        "1": {
+          "label": "darba padare usp. tu tik nusitaikei",
+          "reply": "tai buvo MANO usp"
+        }
+      }
+    },
+    "pistolsLost": {
+      "context": "Šįvakar pralaimėjote abu pistoletų raundus, o kiekvienas toks paprastai kainuoja dar vieną ar du raundus. {{name}} nori pistoletų treniruočių vakaro.",
+      "say": {
+        "0": "0 is 2 pistoliniu",
+        "1": "padovanojom jiems kokius sesis raundus",
+        "2": "treciadieni pistoliu treniruote?"
+      },
+      "choices": {
+        "0": {
+          "label": "jo. treciadieni tik pistoletai",
+          "reply": "deaglai lauk. atnesiu aim mapus"
+        },
+        "1": {
+          "label": "pistoliniai - loterija. praleidziam",
+          "reply": "loterija, kuria nuolat pralosiam"
+        }
+      }
+    },
+    "aceNight": {
+      "context": "Kažkas iš tavo klano šįvakar padarė ace: vienas žaidėjas per raundą nušovė visus penkis priešus. Apie ace kalbama savaitėmis, o jį pagerbus pakyla visų nuotaika.",
+      "say": {
+        "0": "ACE",
+        "1": "penki. PENKI. skaiciavau ant pirstu",
+        "2": "kas nors iskirpkit tai frag movie"
+      },
+      "choices": {
+        "0": {
+          "label": "kerpam. dedam i svetaine",
+          "reply": "keliu 4 kb/s greiciu. iki ketvirtadienio"
+        },
+        "1": {
+          "label": "mokam uz normalu video hostinga ($10)",
+          "reply": "ikelta. 3 perziuros. dvi mano"
+        }
+      }
+    },
+    "gotAced": {
+      "context": "Klano {{vs}} žaidėjas šįvakar padarė jums ace: vienas žaidėjas per raundą nušovė jus visus penkis. Skaudu, o jų highlightuose tai liks metų metus.",
+      "say": {
+        "0": "mums padare ace",
+        "1": "mane nusove penkta eile. amzinai ju frag movie"
+      },
+      "choices": {
+        "0": {
+          "label": "ace gauna visi. bent jau dabar zinom ju pozicijas",
+          "reply": "...ok. siek tiek padeda"
+        },
+        "1": {
+          "label": "daugiau niekada. kita karta stackinam ta taska",
+          "reply": "stackinam. stovesiu uz visu"
+        }
+      }
+    },
+    "clutchMachine": {
+      "context": "{{name}} šįvakar laimėjo clutchų: {{clutch}} (gyvas liko tik vienas žaidėjas, o raundas vis tiek laimėtas). Clutchai apverčia mačus, o pagyrimas augina pasitikėjimą.",
+      "say": {
+        "0": "clutchu: {{clutch}} btw",
+        "1": "ne kad kas skaiciuotu. as skaiciuoju"
+      },
+      "choices": {
+        "0": {
+          "label": "ledas venose. nerealu",
+          "reply": "ledas. salta. kaip mano kambary"
+        },
+        "1": {
+          "label": "geri clutchai. dabar padaryk, kad ju nereiketu",
+          "reply": "grubu. teisinga. grubu"
+        },
+        "2": {
+          "label": "clutchai smagu. treidai geriau",
+          "reply": "treidai i frag movie nepatenka"
+        }
+      }
+    },
+    "theirClutches": {
+      "context": "Klanas {{vs}} laimėjo kelis raundus, kai jiems buvo likęs tik vienas gyvas žaidėjas. Pralaimėtas 4v1 ar 3v1 dažniausiai reiškia, kad niekas netreidino ir visi lindo po vieną.",
+      "say": {
+        "0": "pralosem raundus, kuriuos VEDEM",
+        "1": "4v1. KETURI pries VIENA",
+        "2": "kas lenda po viena per 4v1"
+      },
+      "choices": {
+        "0": {
+          "label": "nauja taisykle: kai esam zmogum daugiau, einam kartu",
+          "reply": "kartu. kaip seima. leta seima"
+        },
+        "1": {
+          "label": "visi medziojo killus. matesi",
+          "reply": "...jo"
+        }
+      }
+    },
+    "winStreak": {
+      "context": "Pergalių iš eilės: {{streak}}. Serijos kelia nuotaiką, bet įsivažiavę klanai treniruotėse ima atsipalaiduoti.",
+      "say": {
+        "0": "{{streak}} is eiles",
+        "1": "tai mes dabar geri? tikrai geri?",
+        "2": "klausiu del savo ego"
+      },
+      "choices": {
+        "0": {
+          "label": "geri. tesiam",
+          "reply": "ego pasotintas. aciu"
+        },
+        "1": {
+          "label": "geri, kol nenustojam stengtis",
+          "reply": "gilu. uzrasau ant sienos salia frag saraso"
+        }
+      }
+    },
+    "streakFive": {
+      "context": "Pergalių iš eilės: {{streak}}. Lygoje {{league}} apie tavo klaną jau kalbama. Tai, kaip pasirodysite forumuose, formuoja jūsų reputaciją.",
+      "say": {
+        "0": "{{streak}} paeiliui",
+        "1": "kazkas sukure tema apie mus. si karta gera",
+        "2": "pirma karta taip"
+      },
+      "choices": {
+        "0": {
+          "label": "atrasyk temoj. kulturingai",
+          "reply": "parasiau 'gg visiems, su kuo zaidem'. 40 atsakymu"
+        },
+        "1": {
+          "label": "atrasyk 'mes tik pradedam'",
+          "reply": "parasiau. trys klanai nori su mumis scrimo. kad mus uzmustu"
+        },
+        "2": {
+          "label": "nerasom. tegul kalba rezultatai",
+          "reply": "paslaptinga. patinka"
+        }
+      }
+    },
+    "lastPlace": {
+      "context": "Tavo klanas – paskutinis lygoje {{league}}. Paskutinė vieta gali reikšti iškritimą į žemesnį divizioną, o dugne esančiam klanui reikia priežasties toliau tikėti.",
+      "say": {
+        "0": "mes paskutiniai",
+        "1": "slinkau lentele zemyn. ir zemyn. ir stai mes",
+        "2": "ideju?"
+      },
+      "choices": {
+        "0": {
+          "label": "sia savaite nauji planai. perdarysiu planu knyga",
+          "reply": "nauja pradzia. patinka"
+        },
+        "1": {
+          "label": "iki vidurio truksta vienos pergales. vienos",
+          "reply": "viena pergale. iki vieno skaiciuot moku"
+        },
+        "2": {
+          "label": "atvirai, paskutine vieta uzsitarnavom",
+          "reply": "* {{name}} paliko #clan... ir grįžo. skaudėjo"
+        }
+      }
+    },
+    "midTable": {
+      "context": "Tavo klano vieta – {{place}} iš {{clans}}: per toli nuo viršaus, kad laimėtų lygą, bet saugiai toli nuo dugno. Tokiomis savaitėmis lentelės viduryje motyvacija ima slysti.",
+      "say": {
+        "0": "{{place}} vieta",
+        "1": "nei gerai, nei blogai. tiesiog esam",
+        "2": "kaip pilkas passatas"
+      },
+      "choices": {
+        "0": {
+          "label": "isnaudojam savaites. testuojam planus kitam sezonui",
+          "reply": "laboratorijos sezonas. atsinesiu akinius"
+        },
+        "1": {
+          "label": "tu sprendi: tu renkies, ka treniruojam",
+          "reply": "inferno. visada inferno"
+        },
+        "2": {
+          "label": "gal mes tiesiog vidutinis klanas",
+          "reply": "pilkas passatas patvirtintas"
+        }
+      }
+    },
+    "promotionRace": {
+      "context": "Sezono pabaigoje esate tarp dviejų geriausių. Aukšta vieta ir atkrintamosios gali iškelti jus iš diviziono {{division}}. Spaudimas vieniems žaidėjams padeda, kitus palaužia.",
+      "say": {
+        "0": "top 2. sezono galas",
+        "1": "jei laimim visus likusius, kylam",
+        "2": "niekad niekur nekilau. net liftu"
+      },
+      "choices": {
+        "0": {
+          "label": "laimim viska. po viena maca",
+          "reply": "po viena. kaip laiptais"
+        },
+        "1": {
+          "label": "pica sventei is anksto, is kasos ($20)",
+          "reply": "pica pries svente. drasu"
+        },
+        "2": {
+          "label": "nekalbam apie tai. blogas zenklas",
+          "reply": "* {{name}} tris kartus pabeldžia į stalą"
+        }
+      }
+    },
+    "relegationFear": {
+      "context": "Esate netoli diviziono {{division}} dugno, o paskutiniai klanai gali iškristi divizionu žemiau. {{name}} nerimauja ir klausia tiesiai.",
+      "say": {
+        "0": "mes iskrentam?",
+        "1": "ne tam islipau is open, kad grizciau atgal",
+        "2": "sakyk atvirai"
+      },
+      "choices": {
+        "0": {
+          "label": "ne, jei laimesim du is paskutiniu triju",
+          "reply": "du is triju. ok. tokia matematika moku"
+        },
+        "1": {
+          "label": "jei iskrisim, sugrisim. kartu",
+          "reply": "kartu. ok"
+        },
+        "2": {
+          "label": "gal. zaisk geriau ir nebus to",
+          "reply": "...uzsirasiau"
+        }
+      }
+    },
+    "invitePressure": {
+      "context": "Esate divizione {{division}}, aukščiausiame. Kiekvienas klanas čia turi rėmėją, svetainę su forumu ir priežastį jus įveikti. Spaudimas – žaidimo dalis.",
+      "say": {
+        "0": "invite divizionas. pavyko",
+        "1": "kiti klanai turi peliu kilimelius su savo logo",
+        "2": "mes turim lipnu lapeli"
+      },
+      "choices": {
+        "0": {
+          "label": "kasa moka uz tikrus kilimelius su logo ($40)",
+          "reply": "kilimeliai su logo. tuoj apsiverksiu"
+        },
+        "1": {
+          "label": "mes juos laupom su lipniais lapeliais. tai musu stilius",
+          "reply": "lipniu lapeliu klanas. underdogai amzinai"
+        }
+      }
+    },
+    "openSmurfs": {
+      "context": "Klanas {{vs}} sutriuškino jus divizione Open, žemiausiame. Geresni žaidėjai kartais susikuria naujus klanus, kad čia lengvai rinktų pergales (smurfina). Viešas skundimasis kainuoja reputaciją; numojus ranka, vardas lieka švarus.",
+      "say": {
+        "0": "{{vs}} smurfai. 100%",
+        "1": "trys is ju turi ta pati crosshair configa",
+        "2": "joks naujokas nera toks geras"
+      },
+      "choices": {
+        "0": {
+          "label": "rasyk lygos forume",
+          "reply": "tema sukurta. pavadinime 'SMURFAI??'"
+        },
+        "1": {
+          "label": "paleidziam. susitiksim su jais Main",
+          "reply": "main. aisku. iskart po loterijos laimejimo"
+        }
+      }
+    },
+    "playoffPush": {
+      "context": "Sezonas beveik baigėsi, o jūs atkrintamųjų zonoje. Kitas mačas, prieš klaną {{nextVs}}, gali viską nulemti. Tokioje padėtyje klanai dažnai prideda papildomą treniruočių vakarą.",
+      "say": {
+        "0": "atkrintamosios cia pat",
+        "1": "toliau {{nextVs}}",
+        "2": "papildoma treniruote sia savaite?"
+      },
+      "choices": {
+        "0": {
+          "label": "papildomas vakaras. visi i venta 8",
+          "reply": "ventas 8. zadintuvas nustatytas"
+        },
+        "1": {
+          "label": "pailsekit. darba padarem",
+          "reply": "ilsiuosi. agresyviai"
+        }
+      }
+    },
+    "cupRun": {
+      "context": "Išmetėte klaną {{vs}} iš taurės. Taurės trumpos ir pašėlusios, o geras pasirodymas atneša reputacijos ir žiūrovų.",
+      "say": {
+        "0": "taures zygis baby",
+        "1": "kiek dar raundu iki kazko blizgancio"
+      },
+      "choices": {
+        "0": {
+          "label": "dedam bracketa i svetaine",
+          "reply": "bracketas ikeltas. musu vardas PARYSKINTAS"
+        },
+        "1": {
+          "label": "po viena maca",
+          "reply": "nuobodu. teisinga. nuobodu"
+        }
+      }
+    },
+    "cupExit": {
+      "context": "Klanas {{vs}} išmetė jus iš taurės. Lygos lentelėje tai nieko nekainuoja, bet {{name}} tai priėmė asmeniškai.",
+      "say": {
+        "0": "iskritom is taures",
+        "1": "taip norejau to taures gif'o svetainei"
+      },
+      "choices": {
+        "0": {
+          "label": "kita menesi bus kita taure",
+          "reply": "ok. gif'a vis tiek darau. del viso pikto"
+        },
+        "1": {
+          "label": "taures tai treniruotes su bracketu",
+          "reply": "...treniruotes. ok"
+        }
+      }
+    },
+    "lanWin": {
+      "context": "Įveikėte klaną {{vs}} LAN'e. Pergalės gyvai jaučiasi didesnės: tikra publika, tikri rankų paspaudimai, jokių pasiteisinimų lagu.",
+      "say": {
+        "0": "laimejom LAN'e",
+        "1": "vienas is kitos komandos paklause mano sensos",
+        "2": "pasakiau. paskui pamirsau kokia ji"
+      },
+      "choices": {
+        "0": {
+          "label": "komandos vakariene, moka kasa ($20)",
+          "reply": "burgeriai. patys profesionaliausi burgeriai"
+        },
+        "1": {
+          "label": "eik paspausk jiems ranka. zmones pastebi",
+          "reply": "rankos paspaustos. tvirtai. profesionaliai"
+        }
+      }
+    },
+    "lanLoss": {
+      "context": "Klanas {{vs}} įveikė jus LAN'e. Pralaimėti gyvai, po kelionės ir išleistų pinigų, skauda labiau; viešbučio kambaryje šįvakar bus tylu.",
+      "say": {
+        "0": "atvaziavom cia pralosti",
+        "1": "na. atvaziavom. mano masina",
+        "2": "zodziu viesbuty yra baseinas"
+      },
+      "choices": {
+        "0": {
+          "label": "baseinas. dabar. kelione nevaistom",
+          "reply": "bombos suoliu konkursas. klano rekordas"
+        },
+        "1": {
+          "label": "demo perziura kambary. desimt minuciu, tada baseinas",
+          "reply": "desimt minuciu. laikas eina"
+        }
+      }
+    },
+    "derbyWin": {
+      "context": "Įveikėte klaną {{vs}}, savo varžovus. Pergalės prieš varžovus klanui reiškia daugiau; kaip garsiai švęsite, nulems, ar priešprieša įkais, ar atvės.",
+      "say": {
+        "0": "laimejom pries {{vs}}",
+        "1": "noriu sito ant maikutes"
+      },
+      "choices": {
+        "0": {
+          "label": "idek rezultatu lentele i #find-a-scrim",
+          "reply": "ideta. jie raso. jie labai daug raso"
+        },
+        "1": {
+          "label": "parasyk gg ir nuosirdziai",
+          "reply": "gg parasytas. kulturingai. nekenciau kiekvienos sekundes"
+        }
+      }
+    },
+    "derbyLoss": {
+      "context": "Pralaimėjote savo varžovams, klanui {{vs}}. {{name}} jų nepakenčia, ir šitas pralaimėjimas – asmeniškas.",
+      "say": {
+        "0": "is visu klanu. {{vs}}",
+        "1": "jie parase 'ez' dar neuzsikrovus rezultatams",
+        "2": "nekenciu cia buti"
+      },
+      "choices": {
+        "0": {
+          "label": "kita karta juos laupom. pazadu",
+          "reply": "laikau tave uz zodzio"
+        },
+        "1": {
+          "label": "tai tik zaidimas. ignoruok ta 'ez'",
+          "reply": "tau tai ez sakyt. pazodziui"
+        }
+      }
+    },
+    "rivalDm": {
+      "context": "{{name}} iš klano {{newClan}}, vieno iš tavo varžovų, rašo tau. Ką beparašytum, bus užfiksuota ekrano nuotraukoje ir išplatinta: tai gali pakurstyti priešpriešą arba ją nuraminti.",
+      "say": {
+        "0": "girdejau treniruojates",
+        "1": "miela"
+      },
+      "choices": {
+        "0": {
+          "label": "pasimatysim serve",
+          "reply": "pasiimkit samdini. reiks dvieju"
+        },
+        "1": {
+          "label": "sekmes si sezona. nuosirdziai",
+          "reply": "...aciu? keista. ok"
+        }
+      }
+    },
+    "rivalCurse": {
+      "context": "Klanas {{vs}} jus įveikė kiekvieną kartą, kai susitikote. Tokia statistika įlenda žaidėjams į galvas, o ją nutraukti būtų didelis dalykas.",
+      "say": {
+        "0": "0 ir kiek tik nori pries {{vs}}",
+        "1": "manau jie mano galvoj",
+        "2": "jie tikrai mano galvoj. ir nuomos nemoka"
+      },
+      "choices": {
+        "0": {
+          "label": "sukuriam plana specialiai jiems",
+          "reply": "visas planas. jiems. asmeniskai"
+        },
+        "1": {
+          "label": "jie tik klanas. nustok duot jiems galios",
+          "reply": "...ok. atsiimu savo galva"
+        }
+      }
+    },
+    "rivalScrimAsk": {
+      "context": "{{name}} iš varžovų klano {{newClan}} viešai kviečia sužaisti scrimą. Tais laikais scrimas su varžovu reiškė parodyti jam savo planus, bet atsisakius galėjo atrodyti, kad bijote.",
+      "say": {
+        "0": "scrimas siandien? 5v5 jusu serve",
+        "1": "nebent bijot lol"
+      },
+      "choices": {
+        "0": {
+          "label": "su varzovais nescriminam. pasimatysim lygoj",
+          "reply": "bijo. uzsirasem. screenas yra"
+        },
+        "1": {
+          "label": "po sezono, del fano",
+          "reply": "del fano? keista. ok"
+        }
+      }
+    },
+    "kickedSeesLoss": {
+      "context": "{{name}} paliko tavo klaną su nuoskauda, dabar žaidžia klane {{newClan}} ir pamatė jūsų pralaimėjimą {{us}}-{{them}}. Atsakius nesantaika tęsis; tyla leis jai atvėsti.",
+      "say": {
+        "0": "{{us}}-{{them}} lol",
+        "1": "gaila. anksciau turejot gera entry"
+      },
+      "choices": {
+        "0": {
+          "label": "mums viskas gerai. kaip ten tavo suolelis",
+          "reply": "lol. pasimatysim lygoj"
+        },
+        "1": {
+          "label": "paliekam neatsakyta",
+          "reply": "* {{name}} dabar away: mėgaujuosi savo tiesa"
+        }
+      }
+    },
+    "theirStarRespect": {
+      "context": "{{name}}, šįvakar geriausias klano {{vs}} žaidėjas (nužudymų: {{k}}), rašo tau po jų pralaimėjimo. Nuo tavo atsakymo priklauso, kaip jų klanas žiūrės į tavąjį.",
+      "say": {
+        "0": "gg. jus treidinot geriau nei mes",
+        "1": "mano {{k}} kill nieko nedave lol"
+      },
+      "choices": {
+        "0": {
+          "label": "serve niekas nezaide geriau uz tave",
+          "reply": "thx. perduok savo awperiui: ateinu"
+        },
+        "1": {
+          "label": "{{k}} kill ir pralaimejimas. skaudu",
+          "reply": "wow. ok. iki kito sezono"
+        }
+      }
+    },
+    "lagExcuse": {
+      "context": "Klanas {{vs}} viešai, kanale #find-a-scrim, dėl pralaimėjimo {{us}}-{{them}} kaltina lagą. Atsakymas gali palikti gerą įspūdį arba įžiebti barnį.",
+      "say": {
+        "0": "<{{vs}}> {{them}}-{{us}} serve su 200 pingu. aha. puiki pergale vyrai",
+        "1": "<{{vs}}> revansas normaliam serve arba nesiskaito"
+      },
+      "choices": {
+        "0": {
+          "label": "gg. zaisim jusu serve kada tik norit",
+          "reply": "<{{vs}}> ...ok. gal. pamatysim"
+        },
+        "1": {
+          "label": "rezultatu lenteleje nera ping stulpelio",
+          "reply": "<{{vs}}> tiesa sakant yra, bet tiek to"
+        },
+        "2": {
+          "label": "ignoruojam",
+          "reply": "<{{vs}}> alio?? yra kas??"
+        }
+      }
+    },
+    "theyTypedEz": {
+      "context": "Klanas {{vs}} kanale #find-a-scrim švenčia savo pergalę {{them}}-{{us}} parašęs „ez“. Atsakius jie gaus dėmesio; tylėti – kultūringiausia.",
+      "say": {
+        "0": "<{{vs}}> {{them}}-{{us}}. ez",
+        "1": "<{{vs}}> atvirai, nemokama pergale"
+      },
+      "choices": {
+        "0": {
+          "label": "ez iki revanso",
+          "reply": "<{{vs}}> lol pamatysim"
+        },
+        "1": {
+          "label": "gg",
+          "reply": "<{{vs}}> ...gg"
+        }
+      }
+    },
+    "lateStart": {
+      "context": "Lygos {{league}} adminai sako, kad jūsų mačas prieš klaną {{vs}} prasidėjo 20 minučių pavėluotai. Tais laikais už vėlavimą duodavo įspėjimus, o įspėjimai patekdavo į klano bylą. Pripažinti lengva; ginčijantis prarandama reputacijos.",
+      "say": {
+        "0": "[{{league}}] Jūsų mačas prieš klaną {{vs}} prasidėjo 20 minučių vėliau, nei buvo numatyta.",
+        "1": "[{{league}}] Tai yra įspėjimas. Pakartotiniai įspėjimai įrašomi į klano bylą."
+      },
+      "choices": {
+        "0": {
+          "label": "musu kalte. daugiau nepasikartos",
+          "reply": "[{{league}}] Užfiksuota. Dėkojame už greitą atsakymą."
+        },
+        "1": {
+          "label": "veluojo {{vs}}, ne mes",
+          "reply": "[{{league}}] Demo įrašas rodo ką kita. Įspėjimas lieka galioti."
+        },
+        "2": {
+          "label": "kasa perka leciausiam is musu nauja routeri ($10)",
+          "reply": "[{{league}}] Ši informacija mums nereikalinga. Įspėjimas užfiksuotas."
+        }
+      }
+    },
+    "mapOfTheWeek": {
+      "context": "Lyga {{league}} paskelbė kitos savaitės žemėlapį: {{nextMap}}. Klanai, kurie užsidega dėl žemėlapio, ateina pasiruošę; kiti tiesiog improvizuoja.",
+      "say": {
+        "0": "[{{league}}] Kitos savaitės žemėlapis: {{nextMap}}.",
+        "1": "[{{league}}] Serveriuose privaloma naudoti lygos konfigūraciją. Sėkmės visiems klanams."
+      },
+      "choices": {
+        "0": {
+          "label": "musu mapas. esam ready",
+          "reply": "[{{league}}] Patvirtinimai gauti."
+        },
+        "1": {
+          "label": "ok",
+          "reply": "[{{league}}] Patvirtinimai gauti."
+        }
+      }
+    },
+    "adminVolunteer": {
+      "context": "Lygos {{league}} adminams trūksta savanorių, ir jie paprašė tavo klano padėti spręsti ginčus. Tai neapmokama, atima vakarus, kuriuos klanas mieliau skirtų treniruotėms, bet pelno pagarbą scenoje.",
+      "say": {
+        "0": "[{{league}}] Ieškome savanorių adminų likusiam sezonui.",
+        "1": "[{{league}}] Buvo paminėtas jūsų klano pavadinimas. Ar tai jus domina?"
+      },
+      "choices": {
+        "0": {
+          "label": "zinoma, paaukosiu kelis vakarus",
+          "reply": "[{{league}}] Sveikiname prisijungus. Kanale #league gaunate @."
+        },
+        "1": {
+          "label": "dabar negaliu, sorry",
+          "reply": "[{{league}}] Jokių problemų. Galbūt kitą sezoną."
+        }
+      }
+    },
+    "fundBroke": {
+      "context": "Klano kasoje liko ${{fund}}. Iš kasos mokama už žaidimo serverį ir Vent, o klanas, kuris negali susimokėti, netenka serverio. Kas nors susimeta, arba problema laukia.",
+      "say": {
+        "0": "kasoj ${{fund}}",
+        "1": "saskaita uz serva ateis anksciau nei alga",
+        "2": "ideju, tik ne parduot mano masina"
+      },
+      "choices": {
+        "0": {
+          "label": "visi susimetam po $5, is viso $20",
+          "reply": "pervedziau. mamos kortele. ji zino. beveik"
+        },
+        "1": {
+          "label": "$10 padengsiu is savo kiseniaus",
+          "reply": "boso ejimas"
+        },
+        "2": {
+          "label": "kita savaite ka nors sugalvosim",
+          "reply": "serverio saskaita sako labas"
+        }
+      }
+    },
+    "fundFlush": {
+      "context": "Klano kasoje yra ${{fund}}. Gulintys pinigai nieko neduoda, bet tai ir jūsų atsarga serverio sąskaitoms bei kelionėms į LAN'us.",
+      "say": {
+        "0": "turim ${{fund}}",
+        "1": "mes turtingi",
+        "2": "gal nusiperkam dzakuzi"
+      },
+      "choices": {
+        "0": {
+          "label": "klano maikutes visiems ($40)",
+          "reply": "dydis xl. visiems. vienas dydis tinka visiems"
+        },
+        "1": {
+          "label": "geresnis zaidimo serveris sezonui ($50)",
+          "reply": "naujas servas. 8 ms. jauciu elektronus"
+        },
+        "2": {
+          "label": "taupom. LAN'ai nera nemokami",
+          "reply": "atsakinga. nuobodu. teisingai"
+        }
+      }
+    },
+    "merchMousepads": {
+      "context": "Žinomi klanai turėjo savo atributiką: pelių kilimėlius, lipdukus, marškinėlius su logotipu. Tai kainuoja pinigų iš anksto, bet klanas atrodo rimtai.",
+      "say": {
+        "0": "o jei. klano kilimeliai",
+        "1": "logo kampe. subtiliai",
+        "2": "arba didziulis. didziulis irgi gerai"
+      },
+      "choices": {
+        "0": {
+          "label": "uzsakom desimt ($35)",
+          "reply": "uzsakyta. siuntimas sesios savaites. matyt laivu"
+        },
+        "1": {
+          "label": "kai ka nors laimesim",
+          "reply": "motyvacija atrakinta"
+        }
+      }
+    },
+    "shopShoutout": {
+      "context": "Mažos kompiuterių parduotuvės savininkas pamatė klaną {{clan}} lygos puslapyje ir siūlo $15, jei padėkosite parduotuvei savo klano svetainėje. Nedideli pinigai, bet pinigai; kai kuriems žaidėjams tai atrodo pigiai.",
+      "say": {
+        "0": "labas. as turiu megabyte mike's, kompu parduotuve prie prekybos centro",
+        "1": "$15, jei jusu klano puslapy parasysit 'aciu megabyte mike's'. vienkartinis dalykas"
+      },
+      "choices": {
+        "0": {
+          "label": "sutarta ($15)",
+          "reply": "puiku. sunenas sako, kad jus 'nieko'. didelis komplimentas"
+        },
+        "1": {
+          "label": "ne, aciu, svetaine lieka svari",
+          "reply": "suprantu. pasiulymas galioja, jei persigalvosit"
+        }
+      }
+    },
+    "ventSlots": {
+      "context": "Tavo Ventrilo serveris turi tik 8 vietas, o draugai, kurie ateina pažiūrėti, nuolat išmetami. Balso čate klanai callina strategijas; didesnis serveris kainuoja vienkartinį atnaujinimą iš kasos.",
+      "say": {
+        "0": "ventas vel pilnas",
+        "1": "8 vietos. mes 6 zmones, ir 2 is ju kazkieno mazieji broliai",
+        "2": "padidint iki 20 vietu kainuoja $12"
+      },
+      "choices": {
+        "0": {
+          "label": "didinam ($12)",
+          "reply": "20 vietu. uzteks visiems miesto broliukams"
+        },
+        "1": {
+          "label": "ismesk broliukus",
+          "reply": "padaryta. vienas pavadino mane kemperiu. skaudu"
+        }
+      }
+    },
+    "cafeBonus": {
+      "context": "Kavinė, kurioje vyko renginys, davė tavo klanui $40 už tai, kad pripildėte ją draugų. Į kasą įdėti pinigai padengs būsimas sąskaitas ir keliones; pasidalinti – žaidėjai džiaugsis dabar.",
+      "say": {
+        "0": "kavines dedas ka tik dave mums $40",
+        "1": "sako atvedem daugiau zmoniu nei pica",
+        "2": "i kasa ar dalinames?"
+      },
+      "choices": {
+        "0": {
+          "label": "i kasa ($40)",
+          "reply": "i kasa tai i kasa. atsakingai"
+        },
+        "1": {
+          "label": "dalinkites. nusipirkit ka nors sau",
+          "reply": "po $8. perku kilimeli. gera"
+        }
+      }
+    },
+    "shadyRep": {
+      "context": "Tavo klano reputacija šiuo metu abejotina. Tais laikais tai reiškė mažiau scrimų partnerių ir temas apie jus forumuose. Ją pataisyti padeda tik matomas geras elgesys.",
+      "say": {
+        "0": "trys klanai siandien atsisake scrimo",
+        "1": "vienas parase 'lol ne' ir paskui dar karta 'ne'",
+        "2": "turim reputacijos problema"
+      },
+      "choices": {
+        "0": {
+          "label": "viesa atsiprasymo tema. be pasiteisinimu",
+          "reply": "paskelbta. du parase 'respect'. pradzia yra"
+        },
+        "1": {
+          "label": "kam rupi ka jie galvoja",
+          "reply": "* {{name}} pakeitė temą: „kam rūpi (mums truputį rūpi)“"
+        }
+      }
+    },
+    "upsetWin": {
+      "context": "Pagaliau įveikėte klaną {{vs}}, kuris anksčiau jus nuolat mušdavo, o daugiausia prie pergalės prisidėjo {{name}} (nužudymų: {{k}}). Tokios pergalės pakeičia, kaip klanas mato save.",
+      "say": {
+        "0": "laimejom pries {{vs}}",
+        "1": "MES laimejom pries {{vs}}",
+        "2": "kas nors patikrinkit, ar servas nenuluzo ir neisrinko atsitiktinio laimetojo"
+      },
+      "choices": {
+        "0": {
+          "label": "tu mus istempei. cia viskas tavo",
+          "reply": "daugiausia as. aciu, kad pastebejai"
+        },
+        "1": {
+          "label": "dabar mes tokie. atsiminkit",
+          "reply": "* tema pakeista: „laimėjom prieš {{vs}}. pasitikrinkit“"
+        }
+      }
+    },
+    "hltvCrowd": {
+      "context": "Šįvakar jūsų mačą per HLTV stebėjo šimtai žmonių. Publika atneša reputacijos ir rėmėjų dėmesio, bet kai kurie žaidėjai sustingsta, kai žino, kad į juos žiūri.",
+      "say": {
+        "0": "hltv siandien buvo publikos",
+        "1": "kazkas chate mane pavadino 'tas monstras'",
+        "2": "dedu i savo CV"
+      },
+      "choices": {
+        "0": {
+          "label": "padekok ziurovams naujienoj",
+          "reply": "paskelbta. kazkas atsake 'kas'. klasika"
+        },
+        "1": {
+          "label": "zaisk lyg niekas neziuretu",
+          "reply": "niekas neziuri. isskyrus 400 zmoniu"
+        }
+      }
+    }
+  },
+  "mem": {
+    "ringerNeeded": {
+      "0": "Privertei išeiti iš vestuvių dėl mačo",
+      "1": "Liepei mėgautis vestuvėmis",
+      "2": "Leidai per Vent leisti muziką vestuvėse"
+    },
+    "flashBug": {
+      "0": "Palaikei temoje apie flešo bugą",
+      "1": "Dėl flešo bugo paprašei demo",
+      "2": "Liepei nebenaudoti flešo bugo vietos"
+    },
+    "newConfig": {
+      "2": "Visiems parašei švarų configą"
+    },
+    "cafeClosing": {
+      "0": "Sumokėjai už vakarą kavinėje",
+      "2": "Bandei užverbuoti kavinės savininką"
+    },
+    "steamSwitch": {
+      "0": "Padėjai išgyventi perėjimą į Steam",
+      "1": "Surengei Steam pagalbos vakarą per Vent"
+    },
+    "sourceOut": {
+      "1": "Leidai dėl smagumo pabandyti Source",
+      "2": "Grasinai kiekvienam, kas bandys Source"
+    },
+    "tkApology": {
+      "other0": "Dėl klano numojai ranka į teamkillą",
+      "1": "Liepei atsargiau spreinti",
+      "other2": "Apkaltinai, kad įlindo po šūviais"
+    },
+    "comebackHype": {
+      "0": "Pasakei, kad šiame klane niekas nepasiduoda",
+      "1": "Kitą kartą norėjai geresnės pradžios"
+    },
+    "slumpTalk": {
+      "1": "Per nesėkmių seriją pažadėjai naujų planų"
+    },
+    "starHumble": {
+      "1": "Pasakei, kad serveryje niekas nežaidė geriau"
+    },
+    "worstNight": {
+      "0": "Palaikei po blogo vakaro",
+      "1": "Liepei peržiūrėti savo demo"
+    },
+    "clutchBrag": {
+      "0": "Suteikei clutch karaliaus titulą",
+      "2": "Pasakei, kad clutchas buvo sėkmės reikalas"
+    },
+    "openerHero": {
+      "0": "Pagyrei už pirmuosius nužudymus",
+      "1": "Paprašei palaukti treido"
+    },
+    "firstDeadAgain": {
+      "0": "Pasakei, kad užtenka drąsos eiti pirma",
+      "1": "Paprašei kurį laiką eiti iš paskos",
+      "2": "Pavadinai pagrindine problema"
+    },
+    "hotHand": {
+      "0": "Liepei tempti, kol sekasi"
+    },
+    "lostAim": {
+      "0": "Davei laisvą vakarą atsigauti",
+      "1": "Palikai pagrindinėje sudėtyje, nors kilo abejonių",
+      "2": "Žaidei kartu aim_map"
+    },
+    "benchAnalyst": {
+      "0": "Patikėjai klano demo žvalgybą",
+      "1": "Pasakei, kad eilė dar ateis"
+    },
+    "awpEnvy": {
+      "0": "Leidai pabandyti AWP",
+      "other0": "Vienam scrimui atėmei AWP",
+      "1": "Neleidai imti AWP",
+      "other1": "Neatėmei AWP"
+    },
+    "anchorBored": {
+      "0": "Pasakei, kad lygoje niekas geriau neanchorina",
+      "1": "Pasiūlei naują poziciją"
+    },
+    "lurkerAlone": {
+      "1": "Paprašei lurkinti arčiau",
+      "2": "Leidai spręsti, kada lurkinti"
+    },
+    "flashThanks": {
+      "0": "Privertei klaną padėkoti už flešus",
+      "1": "Pasakei, kad flešai – tiesiog darbas"
+    },
+    "spotFeud": {
+      "0": "Atidavei norimą poziciją",
+      "other0": "Atėmei poziciją ir ją atidavei",
+      "1": "Pasakei, kad kažkas tą poziciją žaidžia geriau",
+      "other1": "Pasakei, kad tą poziciją žaidžia geriau"
+    },
+    "duoRequest": {
+      "0": "Sudarei duetą ant B",
+      "other0": "Suporavai ant B"
+    },
+    "ventInsult": {
+      "0": "Užstojai per Vent",
+      "other0": "Liepei liautis flaminti",
+      "1": "Numojai ranka, kai buvo flaminama"
+    },
+    "headsetDead": {
+      "0": "Iš kasos nupirkai ausines",
+      "2": "Paskolinai savo senas ausines"
+    },
+    "opticalMouse": {
+      "1": "Liepei pirma išbandyti naują pelę"
+    },
+    "lcdDebate": {
+      "other0": "Stojai prieš CRT",
+      "other1": "Palaikei CRT"
+    },
+    "examWeek": {
+      "0": "Leidai vietoj mačo mokytis",
+      "1": "Spaudei žaisti per egzaminus",
+      "2": "Pasiūlei mokytis kartu per Vent"
+    },
+    "nightShift": {
+      "0": "Prisitaikei prie naktinių pamainų",
+      "1": "Paprašei vis tiek ateiti į treniruotes"
+    },
+    "newJob": {
+      "0": "Atšventei naują darbą",
+      "2": "Pajuokavai, kad dabar galės remti klaną"
+    },
+    "birthday": {
+      "0": "Nupirkai gimtadienio dovaną",
+      "2": "Gimtadienį vos pastebėjai"
+    },
+    "schoolNight": {
+      "0": "Po pratęsimo išvarei miegoti"
+    },
+    "movingHouse": {
+      "0": "Leidai praleisti vakarus kraustymosi metu",
+      "1": "Kraustymosi metu liepei žaisti iš kavinės"
+    },
+    "partnerUltimatum": {
+      "0": "Santykius iškėlei aukščiau visko",
+      "1": "Pakvietei antrąją pusę į Vent",
+      "2": "Pasakei, kad klanas svarbiau už viską"
+    },
+    "lastSeasonTalk": {
+      "0": "Pažadėjai trofėjų, kol dar nebaigta žaisti",
+      "1": "Pasakei, kad žaidimą skaito geriausiai"
+    },
+    "teenProud": {
+      "0": "Pasakei, kad sekasi vis geriau",
+      "1": "Metei iššūkį pakartoti tai tris kartus"
+    },
+    "nicknameGiven": {
+      "0": "Davei pravardę „siena“",
+      "1": "Davei pravardę „fartas“"
+    },
+    "carriedClaim": {
+      "other0": "Leidai kitiems sakyti, kad žaidimą tempė kiti",
+      "1": "Subarei už komandos draugo flaminimą",
+      "other1": "Užstojai, kai buvo flaminama"
+    },
+    "quietIdea": {
+      "0": "Išbandei pasiūlytą idėją",
+      "1": "Numojai ranka į pasiūlytą idėją"
+    },
+    "demoHomework": {
+      "0": "Rimtai priėmei demo užrašus",
+      "1": "Ignoravai demo užrašus"
+    },
+    "callsIgnored": {
+      "0": "Prie visų palaikei callus",
+      "1": "Apkaltinai callus"
+    },
+    "soundboard": {
+      "1": "Uždraudei garsų lentą",
+      "2": "Leidai pasilikti garsų lentą pergalėms"
+    },
+    "wantMeHere": {
+      "0": "Pasakei, kad vieta – čia, klane",
+      "1": "Liepei užsitarnauti vietą",
+      "2": "Liepei pasakyti, jei norisi išeiti"
+    },
+    "bestClan": {
+      "1": "Pasakei, kad be šio žaidėjo klanas nebūtų toks geras"
+    },
+    "neverAsked": {
+      "0": "Pažadėjai, kad bus galima tarti žodį",
+      "1": "Pasakei, kad sprendi tu"
+    },
+    "pistolHero": {
+      "0": "Patikėjai pistoletų raundus"
+    },
+    "headshotHabit": {
+      "0": "Paprašei mokyti kitus taikiklio pozicijos"
+    },
+    "warmupRoutine": {
+      "0": "Apšilimą padarei privalomą"
+    },
+    "skipPractice": {
+      "1": "Įkalbėjai ateiti į treniruotę",
+      "2": "Dėl treniruočių pagrasinai vieta sudėtyje"
+    },
+    "aimMapGrind": {
+      "0": "Pastebėjai aim treniruotes",
+      "2": "Liepei pailsinti riešą"
+    },
+    "benchVsCold": {
+      "0": "Leidai startuoti vietoj formos neturinčio žaidėjo",
+      "1": "Palikai ant suolelio",
+      "2": "Už gerą scrimą pažadėjai vietą starte"
+    },
+    "stickyKeys": {
+      "0": "Nupirkai naują klaviatūrą"
+    },
+    "starTooGood": {
+      "0": "Pažadėjai kilti aukštyn kartu",
+      "1": "Pasakei, kad būtų gaila netekti",
+      "2": "Pasakei, kad gali eiti, jei nori"
+    },
+    "rageQuitPub": {
+      "0": "Liepei po pralaimėjimų giliai įkvėpti",
+      "2": "Liepei sutvarkyti kalbą pub čate"
+    },
+    "showoffBhop": {
+      "1": "Uždraudei jumpshotus mačuose"
+    },
+    "czRelease": {
+      "1": "Leidai dėl smagumo žaisti Condition Zero",
+      "2": "Liepei pašalinti Condition Zero"
+    },
+    "netcodePatch": {
+      "0": "Kaltinai patchą, ne taiklumą",
+      "1": "Dėl patcho išsiuntei į aim_map"
+    },
+    "magicRates": {
+      "2": "Sutikai išbandyti rate teoriją"
+    },
+    "noDemo": {
+      "0": "Privertei visus susibindinti demo klavišą"
+    },
+    "ventVsTeamspeak": {
+      "1": "Patikėjai rūpintis klano balso serveriu"
+    },
+    "mircScript": {
+      "0": "Įdėjai mIRC skriptą į klano botą",
+      "2": "Atmetei mIRC skriptą"
+    },
+    "findClanLurker": {
+      "0": "Paklausei, kas negerai, užuot rėkus",
+      "1": "Privertei išeiti iš #findclan"
+    },
+    "siteRedesign": {
+      "0": "Sumokėjai už svetainės hostingą",
+      "2": "Pasakei, kad klano svetainės niekas neskaito"
+    },
+    "predictionLow": {
+      "0": "Prognozę pavertei tikslu"
+    },
+    "forumFlamewar": {
+      "1": "Liepei baigti kivirčą forume",
+      "2": "Padėjai stilingai užbaigti flame karą"
+    },
+    "fragMovie": {
+      "0": "Palaikei frag movie",
+      "1": "Frag movie atidėjai"
+    },
+    "xfireHours": {
+      "2": "Liepei treniruotis su klanu"
+    },
+    "myspaceTopEight": {
+      "other0": "Privertei pakeisti MySpace Top 8",
+      "other1": "Užstojai katę"
+    },
+    "mrFifteen": {
+      "1": "Liepei per MR15 paskirstyti jėgas"
+    },
+    "mapPoolOut": {
+      "0": "Padėjai rasti poziciją naujame žemėlapyje"
+    },
+    "wallhackHunch": {
+      "1": "Kaltinai prastą peeką, ne čitą"
+    },
+    "customSkin": {
+      "1": "Leidai pasilikti liepsnojantį AWP skiną"
+    },
+    "pausedRound": {
+      "0": "Liepei atjungti telefoną",
+      "1": "Nekaltinai dėl pauzės"
+    },
+    "dialUp": {
+      "0": "Sumokėjai už internetą"
+    },
+    "crtOrLcd": {
+      "1": "Palaikei LCD pirkimą"
+    },
+    "demoReview": {
+      "0": "Surengei demo peržiūros vakarą"
+    },
+    "lunchBet": {
+      "0": "Pažadėjai laimėti lažybas dėl pietų",
+      "1": "Liepei nestatyti už klaną"
+    },
+    "betaStories": {
+      "0": "Paprašei senų beta laikų istorijų"
+    },
+    "ircBanned": {
+      "0": "Pasiekei, kad atbanintų #league kanale",
+      "1": "Privertei atsėdėti kanalo baną"
+    },
+    "blowoutWin": {
+      "0": "Pavadinai vakarą meistriškumo pamoka",
+      "1": "Pasakei, kad triuškinama pergalė skaičiuojasi taip pat kaip 16-14"
+    },
+    "blowoutLoss": {
+      "1": "Grąžinai klaną prie pagrindų"
+    },
+    "oneRoundAway": {
+      "0": "Pasakei, kad dėl apmaudaus pralaimėjimo kalti visi",
+      "1": "Liepei liautis žūti pirmiausia",
+      "2": "Apkaltinai dėl apmaudaus pralaimėjimo"
+    },
+    "overtimeWin": {
+      "0": "Pavadinai tai geriausiu sezono vakaru",
+      "1": "Kitą kartą norėjai laimėti be pratęsimo"
+    },
+    "pistolKing": {
+      "0": "Paskelbei glock lordu"
+    },
+    "pistolsLost": {
+      "0": "Sutikai surengti pistoletų treniruočių vakarą"
+    },
+    "gotAced": {
+      "0": "Padrąsinai po gauto ace",
+      "1": "Pažadėjai stackinti tą vietą"
+    },
+    "clutchMachine": {
+      "0": "Pagyrei už clutchus",
+      "1": "Liepei žaisti taip, kad clutchų nereikėtų"
+    },
+    "theirClutches": {
+      "0": "Nustatei taisyklę: pirmaujant – kartu"
+    },
+    "winStreak": {
+      "1": "Įspėjai neužriesti nosies"
+    },
+    "lastPlace": {
+      "0": "Paskutinėje vietoje pažadėjai naują požiūrį"
+    },
+    "midTable": {
+      "1": "Leidai rinktis, ką treniruoti"
+    },
+    "relegationFear": {
+      "0": "Davei planą, kaip neiškristi",
+      "1": "Pažadėjai laikytis kartu, net jei iškrisite"
+    },
+    "playoffPush": {
+      "0": "Prieš atkrintamąsias paskyrei papildomą treniruotę"
+    },
+    "cupExit": {
+      "0": "Pažadėjai kitą mėnesį kitą taurę"
+    },
+    "lanLoss": {
+      "1": "Kartu peržiūrėjote LAN'o pralaimėjimą"
+    },
+    "derbyLoss": {
+      "0": "Pažadėjai kitą kartą įveikti klaną {{vs}}"
+    },
+    "rivalCurse": {
+      "0": "Pažadėjai planą specialiai prieš klaną {{vs}}"
+    },
+    "upsetWin": {
+      "0": "Pasakei, kad sensacinga pergalė – šio žaidėjo nuopelnas"
+    },
+    "hltvCrowd": {
+      "1": "Liepei nekreipti dėmesio į publiką"
+    }
+  },
+  "chat": {
+    "wonParty": {
+      "0": "{{vs}} jau verkia savo forume",
+      "1": "screenas arba nebuvo",
+      "2": "jau rezultatu lentelese. iremintas. ant desktopo"
+    },
+    "lostQuiet": {
+      "0": "...",
+      "1": "jo. permiegam. treniruote treciadieni"
+    },
+    "steamDown": {
+      "0": "steamas vel neveikia",
+      "1": "cia feature. ugdo charakteri",
+      "2": "mano charakteris jau pilnai isugdytas aciu"
+    },
+    "ventPassword": {
+      "0": "kas pakeite vento slaptazodi",
+      "1": "jis topike. visada buvo topike"
+    },
+    "hltvWatchers": {
+      "0": "siandien mus ziurejo per hltv",
+      "1": "labas mama"
+    },
+    "mapPoolMoan": {
+      "0": "nekenciu {{map}}",
+      "1": "tu taip sakai apie kiekviena mapa"
+    },
+    "scrimFinder": {
+      "0": "5v5 nuke musu serve, reik 1 samdinio, be smurfu",
+      "1": "bet kas, bet koks mapas, bet kada. pls"
+    },
+    "overtimeNerves": {
+      "0": "rankos vis dar dreba po pratesimo",
+      "1": "mano nebedreba. nutirpo. ar tai geriau"
+    },
+    "starRelax": {
+      "0": "{{k}} kill, o mama vis tiek paklause, ar padariau namu darbus",
+      "1": "o padarei?"
+    },
+    "worstJoke": {
+      "0": "{{k}}-{{d}}. mano monitorius visa laika buvo isjungtas",
+      "1": "tikrai?",
+      "2": "dabar tai tikrai"
+    },
+    "clutchReplay": {
+      "0": "vis dar dreba rankos po to clutcho",
+      "1": "tu visa raunda niuniavai vente",
+      "2": "cia mano clutch daina. neklausk"
+    },
+    "benchSnacks": {
+      "0": "spectatint buvo intensyvu. suvalgiau visa pakeli trasku",
+      "1": "kita karta atsinesk visai komandai"
+    },
+    "vetBack": {
+      "0": "1.3 laikais mes neturejom smoku",
+      "1": "1.3 smokai buvo",
+      "2": "mes ju NENAUDOJOM. yra skirtumas"
+    },
+    "jokerHomework": {
+      "0": "kas nors zino, kas yra kosinusas",
+      "1": "sinusas su kosuliu"
+    },
+    "awperSpot": {
+      "0": "noriu naujos awp pozicijos",
+      "1": "tu turi 6 awp pozicijas",
+      "2": "noriu 7"
+    },
+    "entryCount": {
+      "0": "kiek kartu siandien kritau pirmiausia. neatsakinekit",
+      "1": "ok"
+    },
+    "sleepyChat": {
+      "0": "kiek valandu",
+      "1": "laikas miegot",
+      "2": "laikas vienam pubui"
+    },
+    "hotFormMood": {
+      "0": "koks vaibas siam klane dabar",
+      "1": "tobulas. nenuziurek"
+    },
+    "lowMoodChat": {
+      "0": "ar tik man taip, ar visiems jau gana",
+      "1": "ne gana, tiesiog nuovargis. yra skirtumas. treniruote vis tiek vyksta"
+    },
+    "mousepadTalk": {
+      "0": "naujas kilimelis. dydzio kaip mano stalas",
+      "1": "kokio dydzio tavo stalas",
+      "2": "dabar stalas ir yra kilimelis"
+    },
+    "nameChange": {
+      "0": "galvoju keist nicka",
+      "1": "i koki",
+      "2": "toki pati, tik su xX is abieju pusiu"
+    },
+    "headsetEcho": {
+      "0": "kazkieno mikrofonas vente aidi",
+      "1": "mano. as vonioj. cia tyliau"
+    },
+    "parentsCall": {
+      "0": "brb vakariene",
+      "1": "tu taip sakei 3 raunde. dabar 22"
+    },
+    "cleanSheet": {
+      "0": "{{us}}-{{them}}. ar cia isvis buvo macas",
+      "1": "kukliau",
+      "2": "kuklinausi per visus jiems atiduotus raundus ({{them}})"
+    },
+    "blowoutLoss": {
+      "0": "{{us}}-{{them}}. galim apsimest, kad nieko nebuvo",
+      "1": "ne. demo perziura treciadieni"
+    },
+    "aceCall": {
+      "0": "ar as ka tik padariau ace",
+      "1": "tu ka tik padarei ace",
+      "2": "dedu i svetaine. i headeri. amzinai"
+    },
+    "tkJoke": {
+      "0": "du teamkillai siandien. mes dabar zaidziam ffa",
+      "1": "tik treciadieniais"
+    },
+    "pistolsLost": {
+      "0": "vel pralosem abu pistolinius",
+      "1": "pistoliniai - loterija. musu bilietas prakeiktas"
+    },
+    "closeOne": {
+      "0": "{{us}}-{{them}}. sirdis tokiu nebelaiko",
+      "1": "tau gal 30",
+      "2": "butent. sirdis sena"
+    },
+    "quietGg": {
+      "0": "gg",
+      "1": "o! prakalbo! pagaliau prakalbo!"
+    },
+    "fanMoment": {
+      "0": "sitas klanas mano megstamiausia savaites dalis",
+      "1": "fu. man irgi"
+    },
+    "practiceNote": {
+      "0": "treniruote treciadieni. 20:00. visi",
+      "1": "o gal 20:30",
+      "2": "gali buti 20:00"
+    },
+    "crosshairTalk": {
+      "0": "kokios spalvos crosshaira naudojat",
+      "1": "zalia. kaip gamta numate",
+      "2": "zydra gauja. mes geriau matom"
+    },
+    "vetBackPain": {
+      "0": "3 valandas sedejau sitoj kedej, dabar nugara skleidzia garsus",
+      "1": "kede irgi skleidzia garsus"
+    },
+    "streakWin": {
+      "0": "{{streak}} is eiles. dabar mes tikras klanas",
+      "1": "visada buvom tikras klanas. tiesiog pralosdavom"
+    },
+    "teenCurfew": {
+      "0": "tevas sako, kad pries mokykla kompas isjungiamas 23:00",
+      "1": "tai laimim iki 22:59"
+    },
+    "hsCount": {
+      "0": "kiek headshotu padariau",
+      "1": "maziau nei galvoji, daugiau nei nusipelnei"
+    },
+    "awperDrop": {
+      "0": "kas nors numeskit man ginkla per kita eco",
+      "1": "numest ginkla? as tau praeita raunda FLESA numeciau"
+    },
+    "supportFlashed": {
+      "0": "kas mane apakino 9 raunde",
+      "1": "cia buvo pop flesas. priesams. tu pazirejai"
+    },
+    "coldNight": {
+      "0": "mano aimas atostogauja",
+      "1": "atsius atviruka"
+    },
+    "nervesBefore": {
+      "0": "jau nervinuosi del {{nextVs}}",
+      "1": "iki to dar sesios dienos",
+      "2": "as is anksto nervinuosi"
+    },
+    "lurkJoke": {
+      "0": "kur buvo musu lurkeris 14 raunde",
+      "1": "vis dar lurkina. siuskit pagalba"
+    },
+    "czBotsJoke": {
+      "0": "valanda pazaidziau cz. botas vardu Ringo papjove mane peiliu",
+      "1": "Ringo geresnis nei puse open diviziono"
+    },
+    "patchNotes": {
+      "0": "patch notes raso 'istaisyti kai kurie exploitai'",
+      "1": "kurie",
+      "2": "nepasake. tai ir yra exploitas"
+    },
+    "ratesArgument": {
+      "0": "visa maca mano reitai buvo blogi. updaterate buvo 20",
+      "1": "tai zaidei skaidriu sou. paaiskina 8 raunda"
+    },
+    "hltvLurkers": {
+      "0": "kazkas hltv chate pasake, kad musu awperis 'neblogas'",
+      "1": "dedu i remeli"
+    },
+    "ventEcho": {
+      "0": "kas vente turi ijungtas koloneles. girdziu save du kartus",
+      "1": "ne as",
+      "2": "visada tu"
+    },
+    "mircAway": {
+      "0": "* away: valgau (jau 3 dienas)",
+      "1": "ta away zinute senesne uz musu klana"
+    },
+    "findRingerChan": {
+      "0": "samdausi siandien bet kam. awp arba rifle. 60 ping",
+      "1": "gali pas mus pazaist 21:00",
+      "2": "galiu 21:30. 21:00 vakariene"
+    },
+    "pcwSpam": {
+      "0": "pcw 5o5 nuke/train musu srv, tik high skill, jokiu newbu, jokio lago, jokio verkimo",
+      "1": "tai niekas"
+    },
+    "guestbookPost": {
+      "0": "{{vs}} pasirase musu sveciu knygoj. parase tik 'fartas'",
+      "1": "16 kartu fartas. imam"
+    },
+    "siteDown": {
+      "0": "klano svetaine nuluzo",
+      "1": "srauto limitas. kazkas forume hotlinkino musu logo. isgarsejom"
+    },
+    "newsBlurb": {
+      "0": "fragwire parase eilute apie tai, kaip laupem {{vs}}",
+      "1": "viena eilute?",
+      "2": "ilga eilute"
+    },
+    "fragMovieSong": {
+      "0": "frag movie dainos balsavimas: rokas ar techno",
+      "1": "techno. su bosu ant kiekvieno headshoto",
+      "2": "darbas tavo"
+    },
+    "xfireNudge": {
+      "0": "xfire rodo, kad 4 ryto zaidi cs",
+      "1": "xfire stukacius"
+    },
+    "myspaceSong": {
+      "0": "mano myspace dabar groja musu klano himna",
+      "1": "mes turim himna?"
+    },
+    "lanCableHunt": {
+      "0": "pas ka mano ilgas lan kabelis",
+      "1": "melynas?",
+      "2": "melynas pas mane. juo pririsau langa, kad neuzsidarytu"
+    },
+    "cafeTea": {
+      "0": "kavine pasikeite monitorius i 85hz",
+      "1": "arbata vis tiek prasta"
+    },
+    "mr12Nostalgia": {
+      "0": "su mr12 tai butu pasibaige pries valanda",
+      "1": "su mr12 butume pralose pries valanda"
+    },
+    "mapPoolNews": {
+      "0": "[{{league}}] Primename: šio sezono žemėlapių sąrašas paskelbtas svetainėje. Nestandartiniai žemėlapiai draudžiami."
+    },
+    "ruleReminder": {
+      "0": "[{{league}}] Primename: jokių pauzių, jokio tylaus bombos padėjimo, demo įrašai saugomi 48 valandas, ginčai sprendžiami tik per adminus."
+    },
+    "leagueSchedule": {
+      "0": "[{{league}}] Savaitės tvarkaraščiai paskelbti. Mačai vyksta sekmadieniais 21:00, nebent abi komandos susitaria kitaip.",
+      "1": "ir taip, 21:00 pagal JUSU laiko zona. baikit klausinet"
+    },
+    "smurfTalk": {
+      "0": "open si sezona pilnas smurfu",
+      "1": "arba mes tiesiog prasti. man labiau patinka smurfai"
+    },
+    "wallTalk": {
+      "0": "jis zinojo, kur as. kiekviena raunda",
+      "1": "tu kiekviena raunda buvai toj pacioj vietoj"
+    },
+    "sprayWar": {
+      "0": "kazkas uzspreino ant musu spray t spawne",
+      "1": "KUO",
+      "2": "verkiancio kudikio paveiksliuku. su musu tagu"
+    },
+    "skinBan": {
+      "0": "[{{league}}] Nestandartiniai žaidėjų modeliai ir skinai lygos mačuose draudžiami. Leidžiami tik standartiniai."
+    },
+    "dialupLag": {
+      "0": "sese per raunda pakele ragela. mane atjunge",
+      "1": "kai kuriose salyse uz tai techninis pralaimejimas"
+    },
+    "demoCorrupt": {
+      "0": "mano demo 0 kb",
+      "1": "vel irasinejai pagrindini meniu"
+    },
+    "lanFoodPlan": {
+      "0": "lan maisto planas: pica, dar pica, bananas sveikatai",
+      "1": "banana suvalgysiu as. del komandos"
+    },
+    "lanNerves": {
+      "0": "lan sale tokia triuksminga",
+      "1": "ne sale triuksminga, cia tavo sirdis"
+    },
+    "qualifierBrackets": {
+      "0": "bracketai paskelbti",
+      "1": "pakliuvom i mirties grupe. visada mirties grupe"
+    },
+    "tsVsVent": {
+      "0": "teamspeak geriau nei vent",
+      "1": "pasakyk dar karta ir sedesi ant suolelio",
+      "2": "vent geriau nei teamspeak"
+    },
+    "netsplit": {
+      "0": "* netsplit: pusė kanalo atsijungė",
+      "1": "liko du. geriausi du"
+    },
+    "predictionsUp": {
+      "0": "fragwire mums duoda 55% pries {{nextVs}}",
+      "1": "55. mes favoritai. tai niekada nebuna gerai"
+    },
+    "cfgBackup": {
+      "0": "perinstaliavau windows. dingo cfg",
+      "1": "pirma taisykle: backupink cfg. antra taisykle: backupink cfg"
+    },
+    "pugAfter": {
+      "0": "pubas po sito?",
+      "1": "pubas. 32 zmoniu dust2 su ijungtu ff. kaip gyvuliai"
+    },
+    "blowoutBanter": {
+      "0": "{{us}}-{{them}}. cia buvo macas ar kas",
+      "1": "cia buvo apsilimas su rezultatu lentele"
+    },
+    "closeLossReplay": {
+      "0": "vienas raundas. VIENAS",
+      "1": "vis galvoj sukasi paskutinis raundas",
+      "2": "paskutinis raundas buvo ok. beda buvo force buy pries ji"
+    },
+    "pistolsWonChat": {
+      "0": "pistoliniai - nemokami pinigai",
+      "1": "deagle one-tapai. mes legendos. mazos legendos"
+    },
+    "pistolsLostChat": {
+      "0": "vel pralosem abu pistolinius",
+      "1": "usp manes asmeniskai nekencia"
+    },
+    "acedChat": {
+      "0": "mums padare ace?",
+      "1": "padare",
+      "2": "super super super"
+    },
+    "streakChat": {
+      "0": "{{streak}} is eiles. kas nors pasakykit mano mamai",
+      "1": "tavo mama vente. ji zino"
+    },
+    "losingRunChat": {
+      "0": "gal mums reikia naujo klano pavadinimo",
+      "1": "problema ne pavadinimas. problema b retake'as"
+    },
+    "lastPlaceChat": {
+      "0": "{{league}} dugnas. puikus vaizdas i visus",
+      "1": "kelias tik i virsu. arba lauk. i virsu pls"
+    },
+    "tableCheck": {
+      "0": "lenteles patikra: mes top 3",
+      "1": "nustok refreshint. atsinaujina sekmadieniais"
+    },
+    "goingUpChat": {
+      "0": "jei baigsim top 2, paliekam {{division}}",
+      "1": "o kur eisim",
+      "2": "i virsu. kylam i virsu"
+    },
+    "cupRunChat": {
+      "0": "taures zygis tesiasi",
+      "1": "niekas netarkit zodzio finalas. niekas"
+    },
+    "cupOutChat": {
+      "0": "iskritom is taures",
+      "1": "daugiau laiko lygai turbut"
+    },
+    "lanSoda": {
+      "0": "lane nemokama gazuote",
+      "1": "ne nemokama. iskaiciuota i dalyvio mokesti",
+      "2": "tai jau sumokejau. trecia skardine"
+    },
+    "lanHotel": {
+      "0": "viesbucio wifi viena juostele",
+      "1": "gerai. miegam. rytoj zaidziam"
+    },
+    "rivalForumFire": {
+      "0": "{{vs}} forumas dega",
+      "1": "nerasyk. tegul dega"
+    },
+    "rivalLossChat": {
+      "0": "pralost pries {{vs}} - blogiausia",
+      "1": "/ignore visam ju klanui. visiems"
+    },
+    "headToHead": {
+      "0": "mes niekada nelaimejom pries {{vs}}",
+      "1": "mes DAR nelaimejom pries juos"
+    },
+    "grudgeLaugh": {
+      "0": "lazinuos, kad musu ismestas narys dabar juokiasi",
+      "1": "tegul juokiasi. juokiasi kaip dial-up modemas"
+    },
+    "theirAwper": {
+      "0": "ju awperis siandien buvo nerealus",
+      "1": "uzsirasykit, kur stovejo. zvalgyba nemokama"
+    },
+    "demoReminder": {
+      "0": "primenu: demo saugokit 48 valandas po kiekvieno {{league}} maco"
+    },
+    "resultsPosted": {
+      "0": "sios savaites rezultatai svetaineje",
+      "1": "musu nera. mes laimejom. pls"
+    },
+    "accuseRule": {
+      "0": "primenu: jokiu viesu kaltinimu. gincai - adminams su demo",
+      "1": "o jei kaltinu privaciai viesai",
+      "2": "ispejimas skirtas"
+    },
+    "scrimDefine": {
+      "0": "ieskom scrimo, dust2, mes geri",
+      "1": "apibrezk geri"
+    },
+    "scrimBeg": {
+      "0": "reik scrimo pls",
+      "1": "pls"
+    },
+    "ringerAd": {
+      "0": "reik samdinio siandienai, 1 zaidejo, bet koks lygis",
+      "1": "butinas mikrofonas. butina nekvepuoti i mikrofona"
+    },
+    "fundLowChat": {
+      "0": "kasoj ${{fund}}",
+      "1": "cia kaip keturios picos. arba vienas servas"
+    },
+    "fundHighChat": {
+      "0": "turim pinigu",
+      "1": "turim pinigu serveriui. cia kas kita"
+    },
+    "realClan": {
+      "0": "vienas #find-a-scrim pasake, kad mes 'tikras klanas'",
+      "1": "iremink"
+    },
+    "noScrims": {
+      "0": "niekas nenori su mumis scrimo",
+      "1": "musu reputacija kaip musu b retake. ne kokia"
+    },
+    "overtimeAgain": {
+      "0": "vel pratesimas",
+      "1": "tiek pratesimu pralosiam, kad reiktu bilietus pardavinet"
+    },
+    "heartRate": {
+      "0": "artimiausia pergale per visa sezona",
+      "1": "mano pulsas buvo 190",
+      "2": "gerai. reiskia rupejo"
+    },
+    "inviteFridge": {
+      "0": "patekom i {{division}}. rimti reikalai",
+      "1": "jie turi remeju. mes turim saldytuva"
+    },
+    "openSmurfChat": {
+      "0": "open divizionas pilnas smurfu",
+      "1": "arba mes prasti. abu gali buti tiesa"
+    },
+    "clanAce": {
+      "0": "siandien ace",
+      "1": "kieno",
+      "2": "nesvarbu. klano ace. visi padarem ace"
+    }
+  }
+}

@@ -84,5 +84,45 @@
   },
   "busy": {
     "copyingMap": "جارٍ نسخ {{map}}…"
+  },
+  "rotation": {
+    "notOnServer_zero": "لا تنقص هذا الخادم أي خريطة من هذه الدورة.",
+    "notOnServer_one": "خريطة واحدة من هذه الدورة غير موجودة على هذا الخادم.",
+    "notOnServer_two": "خريطتان من هذه الدورة غير موجودتين على هذا الخادم.",
+    "notOnServer_few": "{{count}} خرائط من هذه الدورة غير موجودة على هذا الخادم.",
+    "notOnServer_many": "{{count}} خريطة من هذه الدورة غير موجودة على هذا الخادم.",
+    "notOnServer_other": "{{count}} خريطة من هذه الدورة غير موجودة على هذا الخادم.",
+    "yourGameHas": "في لعبتك: {{maps}}.",
+    "copyThem": "نسخها",
+    "notInYourGame_zero": "وليست في لعبتك أيضًا:",
+    "notInYourGame_one": "وليست في لعبتك أيضًا:",
+    "notInYourGame_two": "وليستا في لعبتك أيضًا:",
+    "notInYourGame_few": "وليست في لعبتك أيضًا:",
+    "notInYourGame_many": "وليست في لعبتك أيضًا:",
+    "notInYourGame_other": "وليست في لعبتك أيضًا:",
+    "gameBananaPage": "صفحة GameBanana",
+    "getMaps": "تنزيل الخرائط",
+    "getMapsNote": "يجدها لهذا الخادم.",
+    "added": "أُضيفت من لعبتك لهذه الدورة:",
+    "remove": "إزالة",
+    "removing": "جارٍ الإزالة…",
+    "removed": "تمت الإزالة: {{maps}}."
+  },
+  "modeMaps": {
+    "notOnServer_zero": "الوضع {{mode}} قيد اللعب، ولا تنقص هذا الخادم أي خريطة من خرائطه.",
+    "notOnServer_one": "الوضع {{mode}} قيد اللعب، وخريطة واحدة من خرائطه غير موجودة على هذا الخادم.",
+    "notOnServer_two": "الوضع {{mode}} قيد اللعب، وخريطتان من خرائطه غير موجودتين على هذا الخادم.",
+    "notOnServer_few": "الوضع {{mode}} قيد اللعب، وهناك {{count}} من خرائطه غير موجودة على هذا الخادم.",
+    "notOnServer_many": "الوضع {{mode}} قيد اللعب، وهناك {{count}} من خرائطه غير موجودة على هذا الخادم.",
+    "notOnServer_other": "الوضع {{mode}} قيد اللعب، وهناك {{count}} من خرائطه غير موجودة على هذا الخادم.",
+    "notOnServerBefore_zero": "كل خرائط الوضع {{mode}} موجودة على هذا الخادم.",
+    "notOnServerBefore_one": "خريطة واحدة من خرائط الوضع {{mode}} غير موجودة على هذا الخادم.",
+    "notOnServerBefore_two": "خريطتان من خرائط الوضع {{mode}} غير موجودتين على هذا الخادم.",
+    "notOnServerBefore_few": "{{count}} من خرائط الوضع {{mode}} غير موجودة على هذا الخادم.",
+    "notOnServerBefore_many": "{{count}} من خرائط الوضع {{mode}} غير موجودة على هذا الخادم.",
+    "notOnServerBefore_other": "{{count}} من خرائط الوضع {{mode}} غير موجودة على هذا الخادم.",
+    "copiedWhenSwitching": "تُنسخ إلى الخادم أثناء التبديل.",
+    "copyAfter": "يمكنك نسخها من صفحة «الأوضاع» بعد التبديل.",
+    "rotation": "دورته في «الدورة والملحقات» ›"
   }
 }

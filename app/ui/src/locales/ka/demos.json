@@ -100,5 +100,8 @@
   "clipStopping": "ჩერდება…",
   "clipSaved": "შენახულია: {{file}} ({{size}} MB)",
   "clipTooBig": "Discord-ის ლიმიტზე (10 MB) დიდია: აირჩიე უფრო მოკლე ნაწილი.",
-  "clipNoFfmpeg": "კლიპებს ffmpeg სჭირდება, რომელიც აქ არ არის. თავიდან დააინსტალირე აპი."
+  "clipDownloading": "ffmpeg იტვირთება… {{got}} / {{total}} MB",
+  "clipFirstTime": "თუ ffmpeg დაყენებული არ არის, პირველი კლიპი მას ჩამოტვირთავს (დაახლოებით 30 MB).",
+  "clipRetry": "ხელახლა ცდა",
+  "clipUsingInstalled": "გამოიყენება შენი დაყენებული ffmpeg."
 }

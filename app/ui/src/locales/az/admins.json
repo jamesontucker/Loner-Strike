@@ -96,7 +96,7 @@
     "couldntLoadTheBans": "Banları yükləmək alınmadı."
   },
   "useBanAsk": {
-    "aTimedBanAlsoEnds": " Müddətli ban server yenidən başlayanda da bitir.",
+    "timedBanKept": " Restartlardan və yeniləmələrdən sonra da qalır: Loner-Strike açıq olduqca onu geri qoyur.",
     "ban": "Ban et",
     "banned": "Ban olundu",
     "banForMinutes_one": "{{player}} {{count}} dəqiqəlik ban olunsun? Oynayırsa, kik olunur.",
@@ -124,13 +124,22 @@
     "unban": "Banı götür",
     "unbanning": "Ban götürülür…",
     "unban2": "{{player}} oyunçusunun banı götürülsün?",
-    "nobodyIsBannedForGood": "Heç kim həmişəlik ban olunmayıb.",
-    "bansForASetTime": "Müddətli banlar vaxtı bitənə və ya server yenidən başlayana qədər qalır, ona görə burada göstərilmir. Birini tez götürmək üçün oyunu və ya serveri yenidən başladın.",
+    "nobodyIsBanned": "Heç kim ban olunmayıb.",
+    "timedBansListed": "Müddətli banlarda qalan vaxt görünür. Restart, yeniləmə və ya çökmə onları bitirmir: Loner-Strike açıq olduqca onları geri qoyur.",
+    "leftMinutes_one": "{{count}} dəq qalıb",
+    "leftMinutes_other": "{{count}} dəq qalıb",
+    "leftHours_one": "{{count}} saat qalıb",
+    "leftHours_other": "{{count}} saat qalıb",
+    "leftDays_one": "{{count}} gün qalıb",
+    "leftDays_other": "{{count}} gün qalıb",
+    "byName": " · ban edən: {{name}}",
     "moderatorsBanForUpTo": " Moderatorlar ən çox bir həftəlik ban edir; həmişəlik banları Admin və ya sahib götürür.",
     "unbanned": "Ban götürüldü"
   },
   "playerHistory": {
     "playerHistory": "Oyunçu tarixçəsi",
+    "bannedLeft": "Ban olunub · {{left}}",
+    "unbanFirst": "Rol vermək üçün əvvəlcə banı götürün.",
     "everyoneWhosJoinedNewestFirst": "Qoşulmuş hər kəs, ən yenilər əvvəldə.",
     "everyoneWhosJoinedNewestFirst2": "Qoşulmuş hər kəs, ən yenilər əvvəldə. Bir kliklə kiməsə rol verin və ya ban edin.",
     "makeAnOwnerOwnersCan": "{{name}} sahib edilsin? Sahiblər server ayarlarını dəyişə və konsol əmrləri işlədə bilər.",

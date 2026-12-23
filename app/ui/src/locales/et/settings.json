@@ -33,15 +33,47 @@
     "autoNote": "Enne millegi installimist küsitakse luba.",
     "autoLabel": "Kontrolli uuendusi Loner-Strike'i käivitamisel"
   },
+  "overlay": {
+    "title": "Overlay",
+    "note": "Loner-Strike sinu mängu peal: Career, botid, käsud ja kaardid mängust lahkumata.",
+    "onComputer": "Overlay-seaded on arvutis, kus Loner-Strike töötab.",
+    "phoneNote": "Ava overlay telefonis: lülita jaotises „Kasuta telefonis“ sisse telefonist ligipääs ja skanni selle QR-kood. Telefonist ligipääs: {{state}}.",
+    "on": "sees",
+    "off": "väljas",
+    "phoneLink": "Kasuta telefonis →",
+    "looks": "Kuidas see välja näeb",
+    "looksNote": "Overlay eelvaade mängus ja mis kus töötab (Windows, Mac, Linux).",
+    "looksLink": "Kuidas see välja näeb →",
+    "moved": "„Kuidas see välja näeb“ näitab neid mängu pildi peal; Career-režiimi lehel „Matšiõhtu“ on sama eelvaade.",
+    "key": "Overlay-klahv",
+    "keyPick": "Overlay-klahv",
+    "keyNote": "Vajuta {{key}} mängus, mille Loner-Strike'ist käivitasid või millega liitusid: overlay avaneb ja hiir on vaba. Vajuta seda uuesti, Esc või „Tagasi mängu“ või klõpsa mängus ja mängid jälle edasi. Loner-Strike seob klahvi sinu eest mängu failis userconfig.cfg; sinu muud bindid jäävad, nagu on.",
+    "keyOff": "Väljas: overlay jaoks pole klahvi seotud. Kirjuta mängus /overlay või seo ise klahv käsule ls_overlay.",
+    "keyMenu": "Mängusisene menüü on sees, nii et see klahv avab menüü.",
+    "keyTaken": "{{key}} on sinu mängus juba seotud käsuga „{{cmd}}“, nii et overlay jaoks seda ei kasutata. Vali teine klahv."
+  },
+  "jump": {
+    "label": "Seadete jaotised",
+    "new": "uus",
+    "withNew": "{{part}} (uus)",
+    "updateWaiting": "Uuendus ootab",
+    "groups": {
+      "general": "Üldine",
+      "game": "Mäng",
+      "online": "Võrgus",
+      "data": "Andmed ja abi"
+    }
+  },
   "phone": {
     "title": "Kasuta telefonis",
     "note": "Juhi mängu telefonist samas WiFi-võrgus.",
     "access": "Telefonist ligipääs",
     "accessNote": "Ühenduda saavad ainult telefonid, mis koodi skannivad. Lülita see välja, kui sul seda vaja pole.",
+    "ownNetwork": "Ainult sinu enda võrgu jaoks, näiteks kodune WiFi. Telefoniühendus pole krüpteeritud, nii et ära lülita seda sisse LAN-peol, kohvikus, koolis ega muus jagatud WiFi-võrgus: keegi teine võiks seal telefoni sisselogimiskoodi kinni püüda.",
     "qrAlt": "QR-kood Loner-Strike'i avamiseks telefonis",
     "scan": "Skanni telefoni kaameraga.",
     "orOpen": "Või ava see aadress telefonis ja lisa see avakuvale:",
-    "firstVisit": "Esimesel külastusel on vaja koodi (see on QR-koodis). Pärast seda jääb telefon sisse logituks.",
+    "firstVisit": "Esimesel külastusel on vaja koodi (see on QR-koodis). Pärast seda jääb telefon kasutamise ajal sisse logituks ja logitakse välja pärast 30 päeva kasutamata olekut.",
     "windowsPrivate": "Kui telefon seda avada ei saa, võib Windows pidada seda WiFi-võrku avalikuks: ava „Sätted > Võrk ja Internet“, vali oma WiFi ja „Privaatvõrk“.",
     "macFirewall": "Kui Mac küsis, kas Loner-Strike võib vastu võtta sissetulevaid ühendusi, vali „Allow“. Hiljem muutmiseks: „System Settings > Network > Firewall“.",
     "loadFailed": "Telefonist ligipääsu ei õnnestunud laadida.",
@@ -57,6 +89,28 @@
     "changeFailed": "Telefonist ligipääsu ei õnnestunud muuta.",
     "turningOn": "Telefonist ligipääsu sisselülitamine…",
     "turningOff": "Telefonist ligipääsu väljalülitamine…"
+  },
+  "access": {
+    "title": "Ligipääsetavus",
+    "colorVision": "Värvinägemine",
+    "colorVisionNote": "Värvid, mis sinu silmale eristuvad, ning kujundid ja sõnad kõikjal, kus varem andis infot ainult värv: võidetud ja kaotatud raundid, hea ja halb, olekutäpid, tiimide värvid ja graafikud. Selles arvutis ja sinu telefonis.",
+    "cvOff": "Tavalised värvid",
+    "cvOffNote": "Loner-Strike'i enda oliiv- ja kuldvärvid.",
+    "cvDeut": "Puna-roheline (deuteranoopia)",
+    "cvDeutNote": "Roheline ja punane näevad sarnased välja. Kõige levinum tüüp. Sinine tähendab head, oranž halba.",
+    "cvProt": "Puna-roheline (protanoopia)",
+    "cvProtNote": "Punane paistab tume ja rohelise lähedane. Sinine tähendab head, oranž halba.",
+    "cvTrit": "Sini-kollane (tritanoopia)",
+    "cvTritNote": "Sinine ja roheline näevad sarnased välja, samuti kollane ja roosa. Sinakasroheline tähendab head, punane halba.",
+    "preview": "Kuidas see välja näeb:",
+    "wonLost": "võidetud, kaotatud",
+    "running": "töötab",
+    "trouble": "vajab ülevaatust",
+    "good": "hea",
+    "bad": "halb",
+    "terrorists": "Terroristid",
+    "cts": "Antiterroristid",
+    "saving": "Värvinägemise salvestamine…"
   },
   "app": {
     "title": "Rakendus",
@@ -92,7 +146,19 @@
     "choosing": "Valimine…",
     "choosingFolder": "Kausta valimine…",
     "pickInfo": "Mängule, mida Loner-Strike ise ei leidnud, näiteks teisel kettal. Lisatud kaustad on ülal loendis; „Unusta“ võtab ainult loendist ära ega kustuta midagi.",
-    "added": "Lisatud. Käivita täielik seadistus, et seal mäng seadistada."
+    "added": "Lisatud. Käivita täielik seadistus, et seal mäng seadistada.",
+    "folders": "Half-Life'i kaustad, kust Loner-Strike otsib:",
+    "mapsTitle": "Kaardid",
+    "autoRadar": "Tee radar kaartidele, millel seda pole",
+    "autoRadarNote": "Kaardile, millel pole ülevaatekaarti (kaart ülevalt, mida pealtvaatajad näevad), joonistatakse see taustal kaardi põhjal ja sinu serveritega liituvad mängijad laadivad selle koos kaardiga alla. Juba olemasolevat ei asendata kunagi.",
+    "autoRadarMaking": "Radari tegemine: {{map}}…",
+    "elsewhere": {
+      "title": "Otsid mõnda mängu seadet?",
+      "playercfg": "Sihik, hiir, klahvid, heli ja video: <link>Sihik ja konfig</link> jaotises „Kogu“.",
+      "play": "Botid, raundi reeglid ja efektid sinu käivitatud mängudele: <bots>Botid</bots>, <rules>Reeglid</rules> ja <fun>Efektid</fun> jaotises „Mängi“.",
+      "server": "Dedikeeritud serveri omad: selle enda leht jaotises „Hosti“.",
+      "jump": "Või kirjuta seadme nimi otsingusse „Mine“ ({{key}}): see leiab ka üksikuid seadeid."
+    }
   },
   "serversDir": {
     "title": "Serverite kaust",
@@ -194,6 +260,7 @@
     "removeFailed": "Loner-Strike'i ei õnnestunud mängust {{game}} eemaldada. Midagi muud ei kustutatud.",
     "deleting": "Serverite ja rakenduse andmete kustutamine…",
     "done": "Kõik on eemaldatud. Loner-Strike sulgub.",
+    "doneKept": "Kõik Loner-Strike'i asjad on eemaldatud.",
     "removing": "Kõige eemaldamine…",
     "quitting": "Sulgemine…",
     "left": "Kõik muu on eemaldatud, aga neid ei õnnestunud kustutada. Kustuta need käsitsi:",
@@ -210,5 +277,122 @@
     "away": "Teistes masinates olevaid servereid ei puudutata ja need töötavad edasi: {{servers}}. Kui tahad ka mõne neist maha võtta, kustuta see esmalt lehel „Serverid“.",
     "sure": "Saan aru, et seda ei saa tagasi võtta",
     "cancel": "Loobu"
+  },
+  "careerNotify": {
+    "title": "Career",
+    "note": "Career-režiimi hetked selle arvuti töölaual: matšiõhtud, sõnumid, pakkumised. Klõpsa ühel, et avada selle leht.",
+    "saving": "Salvestamine…",
+    "loading": "Teavituste laadimine…",
+    "master": "Career-teavitused",
+    "masterNote": "Lüliti kõigi jaoks. Kui see on väljas, ei hüppa Career kunagi esile.",
+    "what": "Millest teavitatakse",
+    "whatNote": "Vaikeväärtused järgivad sinu Career-mängu seadet „Elav maailm“ ({{preset}}). Muuda ükskõik millist ise.",
+    "presets": {
+      "focused": "Keskendunud",
+      "standard": "Elav",
+      "full": "Täielik"
+    },
+    "reset": "Tagasi vaikeväärtustele",
+    "changed": "muudetud",
+    "kinds": {
+      "night": {
+        "name": "Matšiõhtud",
+        "note": "Reaalaeg: 30 minutit enne matšiõhtut ja selle algusel."
+      },
+      "sim": {
+        "name": "Simuleeritud õhtud lõpetatud",
+        "note": "Kui sinu botid lõpetavad õhtu, mille vahele jätsid, koos skooriga."
+      },
+      "message": {
+        "name": "Riietusruumi sõnumid",
+        "note": "Tiimikaaslane või klanni kanal ootab vastust."
+      },
+      "scrim": {
+        "name": "Scrimikutsed",
+        "note": "Mõni klann küsib selle nädala scrimi."
+      },
+      "transfer": {
+        "name": "Ülelöömis- ja üleminekupakkumised",
+        "note": "Teine klann tahab ühte sinu mängijatest."
+      },
+      "results": {
+        "name": "Liiga tulemused",
+        "note": "Liiga teised matšid, mis mängiti sinu eemaloleku ajal."
+      },
+      "taunt": {
+        "name": "Rivaalide trash talk",
+        "note": "Rivaal ajab trash talki kanalis #find-a-scrim."
+      },
+      "cup": {
+        "name": "Karikakutsed",
+        "note": "Nädalavahetuse karikas, millega liituda või mis vahele jätta."
+      },
+      "worlds": {
+        "name": "Kvalifikatsioon: {{worldLan}}",
+        "note": "Sinu klann pääses LAN-turniirile {{worldLan}}."
+      },
+      "milestone": {
+        "name": "Trofeed ja auhinnad",
+        "note": "Trofee, tiitel, graveeritud relv või clutchi kleebis."
+      }
+    },
+    "idle": "Oma tempo: meeldetuletus, kui järgmine õhtu ootab",
+    "idleNote": "Üks leebe „järgmine õhtu on valmis“ pärast kolme päeva mängimata. Mitte kunagi rohkem kui kord õhtu kohta.",
+    "how": "Kuidas need saabuvad",
+    "background": "Ainult siis, kui Loner-Strike on taustal",
+    "backgroundNote": "See, mida rakenduses juba vaatad, kunagi esile ei hüppa.",
+    "batch": "Rühmita need",
+    "batchNote": "Mitu korraga saabuvad ühena: „3 uut sõnumit kanalis #ascension“.",
+    "quiet": "Vaiksed tunnid",
+    "quietNote": "Nendel tundidel ei hüppa midagi esile. Vahepeal saabunu tuleb pärast korraga.",
+    "from": "Alates",
+    "to": "Kuni",
+    "inGame": "Mitte kunagi, kui oled mängus: need ootavad, kuni sealt väljud.",
+    "keep": {
+      "tray": {
+        "title": "Hoia Loner-Strike süsteemisalves käimas, kui reaalajas Career-mäng on aktiivne",
+        "note": "Väljas, kui sa seda sisse ei lülita. Siis peidab akna sulgemine selle väljumise asemel ära, nii et reaalaja meeldetuletused tulevad ikka. See ei käivitu kunagi koos arvutiga ega tööta pärast väljumist: salveikoon näitab sinu järgmist õhtut ja selle menüüs on „Sulge Loner-Strike“."
+      },
+      "menuBar": {
+        "title": "Hoia Loner-Strike menüüribal käimas, kui reaalajas Career-mäng on aktiivne",
+        "note": "Väljas, kui sa seda sisse ei lülita. Siis peidab akna sulgemine selle väljumise asemel ära, nii et reaalaja meeldetuletused tulevad ikka. See ei käivitu kunagi koos Maciga ega tööta pärast väljumist: menüüriba ikoon näitab sinu järgmist õhtut ja selle menüüs on „Sulge Loner-Strike“."
+      },
+      "unavailable": "See arvuti ei saa süsteemisalve ikooni näidata (selleks on vaja AppIndicatori teeki libayatana-appindicator3), nii et akna sulgemine sulgeb ikkagi rakenduse."
+    },
+    "permission": {
+      "askTitle": "macOS küsib enne",
+      "ask": "macOS küsib ühe korra, kas Loner-Strike võib teavitusi näidata.",
+      "allow": "Luba teavitused",
+      "asking": "macOS-ilt küsimine…",
+      "deniedTitle": "macOS blokeerib Loner-Strike'i teavitused",
+      "denied": "Lülita need sisse: „System Settings › Notifications › Loner-Strike“.",
+      "openSettings": "Ava System Settings",
+      "opening": "Avamine…"
+    },
+    "test": {
+      "title": "Proovi üht",
+      "send": "Saada testteavitus",
+      "sending": "Saatmine…",
+      "sent": "Saadetud. Vaata ekraani nurka."
+    },
+    "click": {
+      "windows": "Klõpsa teavitusel, et avada selle leht, kas ekraanil või hiljem teavituskeskuses.",
+      "mac": "Klõpsa teavitusel, bänneris või teavituskeskuses („Notification Center“), et avada selle leht.",
+      "linux": "Klõpsa teavitusel, et avada selle leht, ka teavituste loendist, kuni Loner-Strike töötab (töölaudadel, mille teavitused klõpse vastu võtavad: GNOME, KDE ja enamik teisi)."
+    },
+    "summary": "Teavitused: sees {{on}} / {{all}} tüüpi.",
+    "summaryOff": "Teavitused on väljas.",
+    "open": "Teavituste seaded"
+  },
+  "reminders": {
+    "title": "Meeldetuletused",
+    "upNext": "Järgmisena",
+    "next": "{{kind}} vs {{vs}} · kaart {{map}}",
+    "nextAt": "{{when}}: {{kind}} vs {{vs}} · kaart {{map}}",
+    "kinds": {
+      "match": "Matšiõhtu",
+      "scrim": "Scrim",
+      "cup": "Karikaraund"
+    }
   }
 }

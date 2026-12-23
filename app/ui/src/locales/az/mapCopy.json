@@ -72,5 +72,29 @@
   },
   "busy": {
     "copyingMap": "Kopyalanır: {{map}}…"
+  },
+  "rotation": {
+    "notOnServer_one": "Bu rotasiyadakı {{count}} xəritə bu serverdə yoxdur.",
+    "notOnServer_other": "Bu rotasiyadakı {{count}} xəritə bu serverdə yoxdur.",
+    "yourGameHas": "Oyununuzda var: {{maps}}.",
+    "copyThem": "Onları kopyala",
+    "notInYourGame_one": "Oyununuzda da yoxdur:",
+    "notInYourGame_other": "Oyununuzda da yoxdur:",
+    "gameBananaPage": "GameBanana səhifəsi",
+    "getMaps": "Xəritə endir",
+    "getMapsNote": "onları bu server üçün tapır.",
+    "added": "Bu rotasiya üçün oyununuzdan əlavə olundu:",
+    "remove": "Çıxar",
+    "removing": "Çıxarılır…",
+    "removed": "Çıxarıldı: {{maps}}."
+  },
+  "modeMaps": {
+    "notOnServer_one": "{{mode}} oynanılır, onun {{count}} xəritəsi bu serverdə yoxdur.",
+    "notOnServer_other": "{{mode}} oynanılır, onun {{count}} xəritəsi bu serverdə yoxdur.",
+    "notOnServerBefore_one": "{{mode}} rejiminin {{count}} xəritəsi bu serverdə yoxdur.",
+    "notOnServerBefore_other": "{{mode}} rejiminin {{count}} xəritəsi bu serverdə yoxdur.",
+    "copiedWhenSwitching": "Server rejimi dəyişəndə onlar serverə kopyalanır.",
+    "copyAfter": "Rejim dəyişəndən sonra onları «Rejimlər» səhifəsindən kopyalayın.",
+    "rotation": "Onun rotasiyası «Rotasiya və digərləri» bölməsindədir ›"
   }
 }

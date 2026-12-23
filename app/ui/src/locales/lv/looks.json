@@ -1,0 +1,73 @@
+{
+  "button": "Izskats",
+  "title": "{{name}}: izskats",
+  "you": "Tu",
+  "close": "Aizvērt",
+  "opening": "Atver…",
+  "saving": "Saglabā…",
+  "unreachable": "Neizdevās sasniegt Loner-Strike. Mēģini vēlreiz pēc brīža.",
+  "photo": {
+    "title": "Foto",
+    "note": "Attēls, kas visur režīmā Career tiek rādīts šim cilvēkam. Pašlaik tas ir modeļa attēls.",
+    "noteOwn": "Tavs foto, kas visur režīmā Career tiek rādīts šim cilvēkam.",
+    "change": "Mainīt foto",
+    "default": "Lietot noklusējumu",
+    "save": "Saglabāt foto",
+    "cancel": "Atcelt",
+    "saved": "Foto saglabāts.",
+    "cleared": "Atpakaļ pie noklusējuma attēla.",
+    "cropNote": "Velc attēlu, lai to novietotu kvadrātā, un, ja gribi, pietuvini. Tas tiek saglabāts 256 x 256 izmērā.",
+    "cropLabel": "Kvadrāts, kas tiek saglabāts",
+    "zoom": "Tuvinājums",
+    "tooBig": "Šis attēls ir par lielu. Izvēlies attēlu, kas mazāks par 20 MB.",
+    "notPicture": "Šis fails nav PNG, JPG vai WebP attēls.",
+    "tooManyPixels": "Šis attēls ir lielāks par 8192 pikseļiem vienā malā. Izvēlies mazāku.",
+    "tooSmall": "Šis attēls ir par mazu. Izvēlies attēlu ar vismaz 16 pikseļiem katrā malā.",
+    "unreadable": "Neizdevās nolasīt šo attēlu. Tas var būt bojāts."
+  },
+  "model": {
+    "title": "Modelis",
+    "note": "Spēlētāja modelis, ko šis cilvēks valkā Career vakaros, katrai pusei. To redz visi, kas pievienojas vakaram.",
+    "noteYou": "Spēlētāja modelis, ko tu valkā Career vakaros, katrai pusei. Spēle to uzliek tev, kad spawnojies (co-op vakarā – hosta datorā). To redz visi, kas pievienojas.",
+    "ct": "CT puse",
+    "t": "T puse",
+    "ctLabel": "Modelis CT pusē",
+    "tLabel": "Modelis T pusē",
+    "auto": "Automātiski",
+    "autoNote": "Automātiski: klana modelis šai pusei, ar klana logo, ja tāds ir.",
+    "stock": "Spēles modeļi",
+    "skins": "Skinu studija",
+    "custom": "Pielāgoti modeļi",
+    "skinNote": "Skinu studijas skins modelim {{base}}. To valkā ar savu nosaukumu, tāpēc spēles modelis {{base}} paliek nemainīts.",
+    "customNote": "Pielāgots modelis no tavas spēles modeļu mapes. Co-op vakara serveris saņem tā kopiju.",
+    "missing": "Modelis {{pick}} vairs nav instalēts, tāpēc pagaidām ir „Automātiski”. Izvēlies citu vai atliec to atpakaļ.",
+    "preview": "Modeļa priekšskatījums",
+    "previewAuto": "„Automātiski” nav priekšskatījuma: tas ir tas, ko klans valkā konkrētajā vakarā.",
+    "opening": "Atver modeli…"
+  },
+  "voice": {
+    "title": "Balss",
+    "you": "Tava balss ir tava: tavs mikrofons.",
+    "noPack": "Botu balss pakas šajā datorā nav. Iegūsti to lapā „Boti”, lai izvēlētos balsi.",
+    "noteM": "Balsis vīrietim, kurš čatā raksta šajā valodā: {{lang}}. Automātiski: spēle izvēlas balsi, kas der vārdam.",
+    "noteF": "Balsis sievietei, kura čatā raksta šajā valodā: {{lang}}. Automātiski: spēle izvēlas balsi, kas der vārdam."
+  },
+  "named": {
+    "voiceNeedsSex": "Lai izvēlētos balsi, vispirms izvēlies „Vīrietis” vai „Sieviete”.",
+    "voiceReset": "Balss atgriezās uz „Automātiski”: tā vairs neatbilda izvēlei „Vīrietis” vai „Sieviete”.",
+    "voiceNote": "Balsis tam, kurš ar pašreizējiem lapas „Boti” iestatījumiem čatā raksta šajā valodā: {{lang}}.",
+    "voiceResetKind_zero": "Botu ar vārdiem balsis ({{count}}) atgriezās uz „Automātiski”: tās vairs neatbilda tipa vecumam.",
+    "voiceResetKind_one": "Botu ar vārdiem balsis ({{count}}) atgriezās uz „Automātiski”: tās vairs neatbilda tipa vecumam.",
+    "voiceResetKind_other": "Botu ar vārdiem balsis ({{count}}) atgriezās uz „Automātiski”: tās vairs neatbilda tipa vecumam.",
+    "voiceResetAge": "Balss atgriezās uz „Automātiski”: tā neatbilda jaunajam vecumam."
+  },
+  "micspam": {
+    "title": "Mikrofona spams",
+    "note": "Vai šis cilvēks mikrofonā atskaņo mūziku vai spamo skaņu klipus, kad mikrofona spameri ir ieslēgti („Boti” › „Mikrofona spameri”). Mača raundos tas notiek daudz retāk.",
+    "auto": "Pēc rakstura",
+    "never": "Nekad",
+    "music": "Mūzika",
+    "sound": "Skaņu klipi",
+    "saving": "Saglabā…"
+  }
+}

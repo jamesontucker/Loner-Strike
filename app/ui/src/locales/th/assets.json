@@ -126,5 +126,9 @@
   "textureCountMatchingAll_other": "{{count}} เท็กซ์เจอร์ที่ตรงกับ “{{query}}” ในไฟล์เท็กซ์เจอร์ทั้งหมด",
   "textureCountMatchingMaps_other": "{{count}} เท็กซ์เจอร์ที่ตรงกับ “{{query}}” ในแมพ",
   "mapsScopeSuffix": " · เท็กซ์เจอร์ที่อยู่ในแมพ",
-  "andMore": "และอีก {{count}} รายการ"
+  "andMore": "และอีก {{count}} รายการ",
+  "no3d": "คอมเครื่องนี้แสดงภาพ 3D ตรงนี้ไม่ได้",
+  "view3dStopped": "มุมมอง 3D หยุดทำงานบ่อยบนคอมเครื่องนี้ งานของคุณยังอยู่ครบ",
+  "tryAgain": "ลองอีกครั้ง",
+  "resetView": "รีเซ็ตมุมมอง"
 }

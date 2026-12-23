@@ -1,0 +1,72 @@
+{
+  "button": "Utseende",
+  "title": "{{name}}: utseende",
+  "you": "Du",
+  "close": "Stäng",
+  "opening": "Öppnar…",
+  "saving": "Sparar…",
+  "unreachable": "Kunde inte nå Loner-Strike. Försök igen om en stund.",
+  "photo": {
+    "title": "Foto",
+    "note": "Bilden som visas för den här personen överallt i Career. Just nu är det modellens bild.",
+    "noteOwn": "Ditt eget foto, som visas för den här personen överallt i Career.",
+    "change": "Byt foto",
+    "default": "Använd standard",
+    "save": "Spara foto",
+    "cancel": "Avbryt",
+    "saved": "Fotot är sparat.",
+    "cleared": "Tillbaka till standardbilden.",
+    "cropNote": "Dra bilden för att placera den i rutan, och zooma in om du vill. Den sparas i 256 x 256.",
+    "cropLabel": "Rutan som sparas",
+    "zoom": "Zoom",
+    "tooBig": "Bilden är för stor. Välj en som är under 20 MB.",
+    "notPicture": "Filen är ingen PNG-, JPG- eller WebP-bild.",
+    "tooManyPixels": "Bilden är större än 8192 pixlar på en sida. Välj en mindre.",
+    "tooSmall": "Bilden är för liten. Välj en som är minst 16 pixlar på varje sida.",
+    "unreadable": "Kunde inte läsa bilden. Den kan vara skadad."
+  },
+  "model": {
+    "title": "Modell",
+    "note": "Spelarmodellen som personen bär på Career-kvällar, för varje sida. Alla som är med på kvällen ser den.",
+    "noteYou": "Spelarmodellen som du bär på Career-kvällar, för varje sida. Spelet sätter den på dig när du spawnar (på en co-op-kväll hos värden). Alla som ansluter ser den.",
+    "ct": "CT-sidan",
+    "t": "T-sidan",
+    "ctLabel": "Modell på CT-sidan",
+    "tLabel": "Modell på T-sidan",
+    "auto": "Automatiskt",
+    "autoNote": "Automatiskt: klanens modell för den här sidan, med klanens logga om den har en.",
+    "stock": "Spelets modeller",
+    "skins": "Skinstudio",
+    "custom": "Egna modeller",
+    "skinNote": "Ett skin från Skinstudion av modellen {{base}}. Det bärs under ett eget namn, så att spelets egen modell {{base}} förblir som den är.",
+    "customNote": "En egen modell från ditt spels modellmapp. Servern för en co-op-kväll får en kopia.",
+    "missing": "Modellen {{pick}} är inte installerad längre, så det är Automatiskt så länge. Välj en annan, eller lägg tillbaka den.",
+    "preview": "Förhandsvisning av modellen",
+    "previewAuto": "Automatiskt har ingen förhandsvisning: det är vad klanen bär den kvällen.",
+    "opening": "Öppnar modellen…"
+  },
+  "voice": {
+    "title": "Röst",
+    "you": "Din röst är din egen: din mikrofon.",
+    "noPack": "Botröstpaketet finns inte på den här datorn. Skaffa det på sidan ”Bottar” för att välja en röst.",
+    "noteM": "Röster för en man som chattar på {{lang}}. Automatiskt: spelet väljer en som passar namnet.",
+    "noteF": "Röster för en kvinna som chattar på {{lang}}. Automatiskt: spelet väljer en som passar namnet."
+  },
+  "named": {
+    "voiceNeedsSex": "Välj Man eller Kvinna först för att välja en röst.",
+    "voiceReset": "Rösten gick tillbaka till Automatiskt: den passade inte Man eller Kvinna längre.",
+    "voiceNote": "Röster för någon som chattar på {{lang}} med inställningarna på sidan ”Bottar” just nu.",
+    "voiceResetKind_one": "En namngiven bots röst gick tillbaka till Automatiskt: den passade inte typens ålder längre.",
+    "voiceResetKind_other": "Rösterna för {{count}} namngivna bottar gick tillbaka till Automatiskt: de passade inte typens ålder längre.",
+    "voiceResetAge": "Rösten gick tillbaka till Automatiskt: den passade inte den nya åldern."
+  },
+  "micspam": {
+    "title": "Micspam",
+    "note": "Om personen spelar musik eller spammar ljudklipp i micen när micspammare är på (Bottar › Micspammare). I en matchs riktiga ronder händer det mycket mer sällan.",
+    "auto": "Efter personlighet",
+    "never": "Aldrig",
+    "music": "Musik",
+    "sound": "Ljudklipp",
+    "saving": "Sparar…"
+  }
+}

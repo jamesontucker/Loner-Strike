@@ -1,0 +1,30 @@
+{
+  "map": {
+    "title": "Saan nangyari",
+    "yourDeaths": "Mga death ninyo",
+    "theirDeaths": "Mga death nila",
+    "noMap": "Kailangan ng map ng coach ang {{map}} sa game mo.",
+    "loading": "Kinukuha ang map ng coach…",
+    "death": "Round {{round}}, {{t}} s: pinatay ni {{by}} si {{of}}",
+    "pin": "Note {{n}}",
+    "label": "Ang map ng coach sa {{map}}: mga death ninyo, ang sa kanila, at kung saan tumuturo ang mga note ng coach",
+    "drawing": "Iginuguhit ang map…",
+    "noPicture": "Hindi maiguhit ang larawan ng map; ipinapakita pa rin ang mga death at note."
+  },
+  "words": {
+    "writing": "Sinusulat ng coach…",
+    "written": "Nakasulat na note"
+  },
+  "half": {
+    "title": "Half-time: ang coach",
+    "score": "{{us}} : {{them}} pagkatapos ng {{round}} round",
+    "kind": {
+      "keep": "Gumagana",
+      "cost": "Nagpapatalo",
+      "try": "Susunod na half",
+      "later": "Pag {{side}} ulit kayo"
+    },
+    "none": "Walang tumayong kakaiba sa unang half.",
+    "what": "Mula sa nangyari sa unang half: ang pera, mga death, mga trade, ang mga site nila at ang mga plano ninyo."
+  }
+}

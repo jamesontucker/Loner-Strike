@@ -34,6 +34,7 @@
     "acceptedAnInvite": "Αποδέχτηκε μια πρόσκληση",
     "madeAnInviteForA": "Έφτιαξε πρόσκληση για Συντονιστή",
     "typedInTheConsole": "Έγραψε στην κονσόλα: {{command}}",
+    "changedTheChatCommands": "Άλλαξε τις εντολές chat",
     "changedTheModesInThe": "Άλλαξε τα modes της ψηφοφορίας modes",
     "changedA5v5Match": "Άλλαξε ένα match 5v5",
     "sent": "Έστειλε: {{cmd}}",
@@ -48,7 +49,8 @@
     "mutedAPlayer": "Έκανε mute σε παίκτη",
     "setFor": "Όρισε {{cvar}} σε {{value}} για το mode {{mode}}",
     "setTo": "Όρισε {{cvar}} σε {{value}}",
-    "changedAModeSetting": "Άλλαξε μια ρύθμιση mode"
+    "changedAModeSetting": "Άλλαξε μια ρύθμιση mode",
+    "madeAChange": "Έκανε μια αλλαγή"
   },
   "controlRoute": {
     "serviceUrl": "Service URL",

@@ -1,0 +1,30 @@
+{
+  "map": {
+    "title": "Nerede oldu",
+    "yourDeaths": "Senin ölümlerin",
+    "theirDeaths": "Onların ölümleri",
+    "noMap": "Koçun haritası için oyununda {{map}} olması gerekiyor.",
+    "loading": "Koçun haritası getiriliyor…",
+    "death": "{{round}}. raunt, {{t}} sn: {{of}}, {{by}} tarafından öldürüldü",
+    "pin": "Not {{n}}",
+    "label": "Koçun {{map}} haritası: senin ölümlerin, onlarınkiler ve koçun notlarının gösterdiği yerler",
+    "drawing": "Harita çiziliyor…",
+    "noPicture": "Harita resmi çizilemedi; ölümler ve notlar yine de gösteriliyor."
+  },
+  "words": {
+    "writing": "Koç yazıyor…",
+    "written": "Yazılı not"
+  },
+  "half": {
+    "title": "Devre arası: koç",
+    "score": "{{round}} raunt sonunda {{us}} : {{them}}",
+    "kind": {
+      "keep": "İşe yarıyor",
+      "cost": "Kaybettiriyor",
+      "try": "Sonraki devre",
+      "later": "Yine {{side}} olunca"
+    },
+    "none": "İlk devrede öne çıkan bir şey olmadı.",
+    "what": "İlk devrede olanlardan: para, ölümler, trade'ler, onların bölgeleri ve senin planların."
+  }
+}

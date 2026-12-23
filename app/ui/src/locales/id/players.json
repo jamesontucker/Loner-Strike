@@ -34,7 +34,7 @@
   "banNote": {
     "lift": "Admin atau pemilik bisa mencabutnya di “Moderasi > Ban”.",
     "liftYou": "Kamu bisa mencabutnya di “Moderasi > Ban”.",
-    "timed": "Ban berwaktu juga berakhir kalau game atau server di-restart."
+    "timedKept": "Tetap berlaku setelah restart dan update: Loner-Strike memasangnya lagi selama app terbuka."
   },
   "banning": "Mem-ban…",
   "bringing": "Membawa…",

@@ -100,12 +100,14 @@
     "appUnreachableRetry": "Kan de app niet bereiken. Probeer het opnieuw.",
     "addFailed": "Kon dat bestand niet toevoegen.",
     "added": "Toegevoegd",
-    "stillAdding": "Nog bezig met toevoegen. Kijk bij “Meer halen” hoe ver het is.",
+    "stillAdding": "Nog bezig met toevoegen. Kijk bij “Maps & meer halen” hoe ver het is.",
     "lostComputer": "Contact met Loner-Strike verloren. Gebeurt dit vaker, herstart dan de app.",
     "lostPhone": "Kan je computer niet bereiken. Controleer of die aanstaat en op dezelfde wifi zit als deze telefoon.",
     "leaveAsk": "Weggaan zonder je wijzigingen op te slaan?",
     "leave": "Weggaan",
-    "sending": "Bezig met versturen…"
+    "sending": "Bezig met versturen…",
+    "saveLeave": "Opslaan en weggaan",
+    "saveLeaveFailed": "Niet alles kon opgeslagen worden. Je wijzigingen staan er nog."
   },
   "showAllMaps": "Alle maps tonen",
   "size": "Grootte",
@@ -207,7 +209,55 @@
       "studio": "de Spelmodusstudio",
       "plugins": "de Pluginstudio",
       "creatures": "de Wezenstudio",
+      "weapons": "de Wapenstudio",
+      "classes": "de Klassenstudio",
       "other": "een andere pagina"
     }
+  },
+  "noGameHelp": {
+    "title": "Geen spel gevonden",
+    "needs": "Loner-Strike werkt met je eigen exemplaar van Counter-Strike 1.6 of Condition Zero, en kon geen van beide vinden op deze computer.",
+    "store": "Haal het op Steam: <cs>Counter-Strike 1.6</cs> of <cz>Condition Zero</cz>. Klik op “Opnieuw zoeken” zodra het geïnstalleerd is.",
+    "mac": "Op een Mac is het de Windows-versie, in CrossOver (<how>zo werkt het</how>).",
+    "lookAgain": "Opnieuw zoeken",
+    "looking": "Bezig met zoeken…",
+    "choose": "Spelfolder kiezen",
+    "choosing": "Bezig met kiezen…",
+    "pickerFailed": "Kon de folderkiezer niet openen.",
+    "unreachable": "Kon de app niet bereiken.",
+    "found": "Gevonden. Bezig met opnieuw zoeken…",
+    "hint": "Op een ongewone plek geïnstalleerd, zoals een andere Steam-bibliotheek of schijf? Kies de Half-Life-folder: die met cstrike of czero erin.",
+    "onComputer": "Stel het spel in op de computer waarop Loner-Strike draait.",
+    "getIt": "Spel halen",
+    "stillNone": "Nog steeds geen Counter-Strike 1.6 of Condition Zero gevonden. Staat het in een andere Steam-bibliotheek of op een andere schijf, kies dan de Half-Life-folder daarvan."
+  },
+  "sexPick": {
+    "label": "Man of vrouw",
+    "auto": "Automatisch",
+    "man": "Man",
+    "woman": "Vrouw",
+    "helpBots": "Automatisch kijkt naar de naam en de schuifregelaar “Mannen en vrouwen” op de pagina “Bots”. Stem, chat en AI-gesprekken volgen dat.",
+    "helpFriend": "Automatisch kijkt naar de naam en de schuifregelaar “Mannen en vrouwen”, of in Career naar de verhouding van de Career. Stem, chat en AI-gesprekken volgen dat.",
+    "helpCareer": "Automatisch kijkt naar de verhouding tussen mannen en vrouwen in de Career. Stem, chat, AI-gesprekken en de teksten (hij of zij) volgen dat."
+  },
+  "modeGroups": {
+    "classic": "Klassiek",
+    "dm": "Deathmatch",
+    "weapon": "Eén wapen",
+    "zombies": "Zombies",
+    "survival": "Survival",
+    "movement": "Beweging",
+    "party": "Party",
+    "rpg": "RPG",
+    "more": "Meer modi",
+    "moveTo": "Verplaatsen naar",
+    "moveLabel": "{{mode}} verplaatsen naar…",
+    "putBack": "Terugzetten waar het vandaan kwam",
+    "onlyHere": "Alleen op deze computer",
+    "movedTo": "{{mode}} staat op deze computer onder {{group}}.",
+    "putBackDone": "{{mode}} staat weer in de eigen groep.",
+    "yours": "Van jou",
+    "community": "Community",
+    "added": "Toegevoegd"
   }
 }

@@ -11,7 +11,7 @@
     "ban": "Zabanovať",
     "isBanned": "Ban: {{player}}",
     "banning": "Banovanie: {{player}}…",
-    "aTimedBanAlsoEnds": "Časový ban skončí aj vtedy, keď sa server reštartuje.",
+    "timedBanKept": "Platí aj po reštartoch a aktualizáciách: Loner-Strike ho vráti späť, kým beží.",
     "banWeek": "Zabanovať hráča {{player}} na týždeň? Ak hrá, dostane kick. {{note}}",
     "banGood": "Zabanovať hráča {{player}} natrvalo? Ak hrá, dostane kick. {{note}}"
   },

@@ -78,5 +78,37 @@
   },
   "busy": {
     "copyingMap": "Kopiowanie: {{map}}…"
+  },
+  "rotation": {
+    "notOnServer_one": "Na tym serwerze brakuje {{count}} mapy z tej rotacji.",
+    "notOnServer_few": "Na tym serwerze brakuje {{count}} map z tej rotacji.",
+    "notOnServer_many": "Na tym serwerze brakuje {{count}} map z tej rotacji.",
+    "notOnServer_other": "Na tym serwerze brakuje {{count}} mapy z tej rotacji.",
+    "yourGameHas": "Twoja gra ma: {{maps}}.",
+    "copyThem": "Skopiuj je",
+    "notInYourGame_one": "Twoja gra też jej nie ma:",
+    "notInYourGame_few": "Twoja gra też ich nie ma:",
+    "notInYourGame_many": "Twoja gra też ich nie ma:",
+    "notInYourGame_other": "Twoja gra też ich nie ma:",
+    "gameBananaPage": "Strona na GameBanana",
+    "getMaps": "Pobierz mapy",
+    "getMapsNote": "znajdzie je dla tego serwera.",
+    "added": "Dodane z twojej gry dla tej rotacji:",
+    "remove": "Usuń",
+    "removing": "Usuwanie…",
+    "removed": "Usunięto: {{maps}}."
+  },
+  "modeMaps": {
+    "notOnServer_one": "Działa tryb {{mode}}, a na tym serwerze brakuje {{count}} jego mapy.",
+    "notOnServer_few": "Działa tryb {{mode}}, a na tym serwerze brakuje {{count}} jego map.",
+    "notOnServer_many": "Działa tryb {{mode}}, a na tym serwerze brakuje {{count}} jego map.",
+    "notOnServer_other": "Działa tryb {{mode}}, a na tym serwerze brakuje {{count}} jego mapy.",
+    "notOnServerBefore_one": "Na tym serwerze brakuje {{count}} mapy trybu {{mode}}.",
+    "notOnServerBefore_few": "Na tym serwerze brakuje {{count}} map trybu {{mode}}.",
+    "notOnServerBefore_many": "Na tym serwerze brakuje {{count}} map trybu {{mode}}.",
+    "notOnServerBefore_other": "Na tym serwerze brakuje {{count}} mapy trybu {{mode}}.",
+    "copiedWhenSwitching": "Zostaną skopiowane na serwer przy przełączaniu.",
+    "copyAfter": "Skopiuj je na stronie Tryby po przełączeniu.",
+    "rotation": "Rotacja tego trybu jest w zakładce Rotacja i dodatki ›"
   }
 }

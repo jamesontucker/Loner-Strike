@@ -38,9 +38,11 @@
   "findLikeSpawnDoor": "Suchen, z. B. „spawn“ oder „door“",
   "follow": "Folgen",
   "following": "Folgt",
+  "you": "Du ({{name}})",
   "go": "Zu {{classname}}",
   "gravityZones": "Schwerkraftzonen",
   "greenAreasShelteredRed": "Grüne Areas sind geschützt, rote offen. Wähle eine Area, um zu sehen, wie weit sie in 16 Richtungen offen ist (gelb geduckt, blau stehend).",
+  "greenAreasShelteredRed_cvd": "{{Good}}: geschützte Areas, {{bad}}: offene. Wähle eine Area, um zu sehen, wie weit sie in 16 Richtungen offen ist (gelb geduckt, blau stehend).",
   "group": "Gruppe",
   "heatMap": "Heatmap",
   "height": "Höhe",
@@ -53,7 +55,7 @@
   "now": "Gerade eben",
   "keepCameraPlayerOrbit": "Kamera auf diesem Spieler halten (Orbit-Ansicht)",
   "killed": "{{killer}} hat {{victim}} getötet",
-  "knowledgeBuiltDifferentNav": "Das Map-Wissen wurde für eine andere Nav erstellt. Spiel die Map nochmal mit Bots, um es neu aufzubauen.",
+  "knowledgeBuiltDifferentNav": "Das Map-Wissen wurde für eine andere Nav erstellt. Es wird neu berechnet, sobald die Map mit Bots läuft.",
   "layers": "Ebenen",
   "leads": "Führt zu",
   "locksAll": "Gesperrt durch (alle)",
@@ -98,6 +100,7 @@
   "readingBotsLearned": "Map-Wissen der Bots wird gelesen…",
   "recentNotes": "Letzte Notizen",
   "redMarksKillsPink": "Rote Marken sind Kills, rosa sind Stürze. Leertaste spielt ab und pausiert.",
+  "redMarksKillsPink_cvd": "{{Kill}}: Kreuze für Kills; {{fall}}: Kreuze mit einer Linie von dort, wo der Spieler stand, für Stürze. Leertaste spielt ab und pausiert.",
   "replay": "Replay",
   "rotatingButtons": "Drehende Knöpfe",
   "rotatingDoors": "Drehtüren",
@@ -112,6 +115,7 @@
   "slipperyAreas": "Rutschige Bereiche",
   "solidWallsEntities": "Feste Wände (Entities)",
   "spawnPointsTOrange": "Spawnpunkte (T orange, CT blau), Lichter, Items, Sounds und andere Marker.",
+  "spawnPointsTOrange_cvd": "Spawnpunkte (T {{t}}, CT {{ct}}), Lichter, Items, Sounds und andere Marker.",
   "spawnsItems": "Spawns & Items",
   "speed": "Tempo",
   "spinningParts": "Drehende Teile",
@@ -179,6 +183,7 @@
   "corners": "Ecken",
   "pickAreaAnglesBots": "Wähle eine Area für die Winkel, die Bots von dort aus beobachten; heller = wichtiger.",
   "mapWalkableAreasBots": "Das Netz begehbarer Areas, mit dem Bots sich zurechtfinden. Areas, zu denen keine andere Area führt (Inseln), sind rot; Einbahn-Verbindungen orange.",
+  "mapWalkableAreasBots_cvd": "Das Netz begehbarer Areas, mit dem Bots sich zurechtfinden. Areas, zu denen keine andere Area führt (Inseln), sind in {{bad}}; Einbahn-Verbindungen in {{trap}}.",
   "yellowLineHeadingYellow": "Die gelbe Linie zeigt, wohin er unterwegs ist; ein gelber Pfahl ist ein Geräusch, das er gehört hat.",
   "world": "die Welt",
   "cutOffRest_one": ", {{count}} vom Rest abgeschnitten",
@@ -210,5 +215,7 @@
     "east": "Osten",
     "south": "Süden",
     "west": "Westen"
-  }
+  },
+  "playAll": "Alle abspielen",
+  "knowledgeHow": "Bots erarbeiten ihr Map-Wissen (Sichtlinien, Deckung, Winkel) aus der Nav, sobald die Map mit Bots läuft: in deinem Spiel, auf einem Server oder im Map-Simulator. Das dauert ein paar Minuten und wird nebenbei gespeichert."
 }

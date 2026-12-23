@@ -24,13 +24,13 @@
     "4": "Neue Spieler: reagieren langsam, sprayen und treffen oft daneben",
     "1": "Ein typischer Public-Server: ein paar starke Spieler, die meisten Durchschnitt, einige schlecht",
     "8": "Jeder anders, vom Neuling bis zum Profi. Ein Stammspieler behält sein Level",
-    "9": "Freunde auf einer LAN: jedes Level, viel Gelaber, und sie spielen zusammen",
-    "2": "Solide Spieler, die als Team spielen",
+    "9": "Freunde auf einer LAN: jedes Level, viel Gelaber, und sie spielen zusammen, auf Maps ohne deine eigenen Taktiken mit einfacheren Playbooks aus der Zeit",
+    "2": "Solide Spieler, die als Team spielen. Auf Maps ohne deine eigenen Taktiken spielen sie einfachere Playbooks aus der Zeit",
     "3": "Erfahren: schnell, präzise, kurze Salven",
     "10": "Gutes Aim, langsam und methodisch. Sie campen viel und reden kaum",
-    "5": "Sehr gut und fokussiert. Zwischen den Kämpfen bunnyhoppen sie",
+    "5": "Sehr gut und fokussiert. Zwischen den Kämpfen bunnyhoppen sie, und auf Maps ohne deine eigenen Taktiken spielen sie die Pro-Playbooks der Zeit",
     "6": "Ein Hacker-Server: Alle cheaten (Wallhacks, Aimbots, Spinbots, Triggerbots), jeder auf seine Art",
-    "7": "Alles auf Maximum. Fast jede Kugel in deiner Nähe ist ein Headshot"
+    "7": "Alles auf Maximum. Fast jede Kugel in deiner Nähe ist ein Headshot, und auf Maps ohne deine eigenen Taktiken spielen sie die Pro-Playbooks der Zeit"
   },
   "botsNote": {
     "waiting": "Bots kommen, sobald jemand joint",

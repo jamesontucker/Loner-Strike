@@ -1,0 +1,5794 @@
+{
+  "terms": {
+    "worldLan": "World Cyber Gathering",
+    "worldLanOld": "World Finals",
+    "parody": "World Cyber Gathering 上的战队和选手，都是对 2000 年代电竞圈的善意恶搞。"
+  },
+  "title": "Career",
+  "moreSite": {
+    "title": "你的战队网站",
+    "lead": "大比赛之后网站会自己更新。对手会在留言板上留言，而且不一定客气。它就是给你看着玩的；上面没有什么需要你处理。",
+    "customize": "自定义网站",
+    "ieTab": "{{name}} [{{tag}}] :: {{page}}",
+    "ieForum": "{{division}} 联赛论坛",
+    "navLabel": "网站页面",
+    "nav": {
+      "home": "首页",
+      "forums": "论坛",
+      "roster": "阵容",
+      "matches": "比赛",
+      "demos": "录像",
+      "sponsors": "赞助商",
+      "join": "加入我们"
+    },
+    "guest": "欢迎你，游客。请登录或注册。",
+    "online": "{{date}} · {{count}} 位会员在线",
+    "slogan": "[{{tag}}] · 成立于 {{year}} · {{division}} 级别",
+    "block": {
+      "nextMatch": "下一场比赛",
+      "shoutbox": "留言板",
+      "server": "服务器状态",
+      "poll": "投票",
+      "sponsors": "赞助商",
+      "online": "在线用户",
+      "music": "战队电台",
+      "forum": "论坛最新帖子"
+    },
+    "next": {
+      "vs": "vs",
+      "when": "{{date}}，{{time}}",
+      "none": "日程上没有比赛。",
+      "hltv": "HLTV 信息",
+      "label": {
+        "derby": "德比",
+        "grudge": "宿怨之战"
+      }
+    },
+    "server": {
+      "online": "在线",
+      "offline": "离线",
+      "name": "{{tag}} | 公共服 #1",
+      "line": "{{map}} · {{n}}/12 · 100 tick",
+      "unpaid": "战队基金现在没付服务器的钱。"
+    },
+    "poll": {
+      "q": "{{day}} 打哪张图最好？",
+      "nextTime": "下次再说",
+      "whatever": "“随便，{{name}} 选”",
+      "vote": "投票",
+      "voted": "感谢投票！"
+    },
+    "who": {
+      "members": "会员：",
+      "guests": "游客：{{n}}",
+      "most": "最高在线：{{n}}"
+    },
+    "post": {
+      "postedBy": "发帖人",
+      "on": "发表于 {{date}} · {{cat}}",
+      "onPlain": "发表于 {{date}}",
+      "catMatches": "比赛",
+      "catNews": "战队新闻",
+      "welcomeTitle": "欢迎来到 [{{tag}}]",
+      "title": {
+        "won": "{{tag}} {{us}} : {{them}} {{vs}}。太爽了！",
+        "wonQuiet": "{{tag}} {{us}} : {{them}} {{vs}}。太爽了！",
+        "lost": "{{tag}} {{us}} : {{them}} {{vs}}",
+        "tied": "{{tag}} {{us}} : {{them}} {{vs}}。平局。"
+      },
+      "result": "结果",
+      "demo": "录像",
+      "none": "这里还什么都没有。每个联赛之夜过后网站会自己更新。"
+    },
+    "shout": {
+      "clear": "清理刷屏",
+      "clearing": "清理中…",
+      "none": "还没人在留言板留言。"
+    },
+    "forum": {
+      "none": "还没有帖子。",
+      "all": "全部帖子 »"
+    },
+    "spons": {
+      "none": "还没有赞助商。观众多了自然会来。",
+      "link": "友情链接",
+      "irc": "LONERNET IRC",
+      "pays": "每周赞助 ${{pays}}。要看成绩。",
+      "localPays": "本地赞助商：每周赞助 ${{pays}}。",
+      "fund": "战队基金",
+      "fundLine": "战队现在的钱。上周："
+    },
+    "b88": {
+      "lanCafe": "网吧",
+      "headsets": "耳机店",
+      "hardware": "电脑城",
+      "pixelCorner": "PIXEL CORNER LAN CAFE",
+      "byteBarn": "BYTE BARN HARDWARE",
+      "cornerCafe": "CORNER CAFE"
+    },
+    "sponsor": {
+      "pixelCorner": "Pixel Corner LAN Cafe",
+      "byteBarn": "Byte Barn Hardware",
+      "cornerCafe": "The Corner Cafe"
+    },
+    "foot": {
+      "youAre": "你是第",
+      "since": "位访客，自 {{year}} 年起",
+      "best": "建议使用 1024x768 分辨率浏览",
+      "powered": "Powered by",
+      "visitors": "访客"
+    },
+    "roster": {
+      "leader": "队长",
+      "bench": "替补"
+    },
+    "matches": {
+      "date": "日期",
+      "vs": "对手",
+      "map": "地图",
+      "score": "比分",
+      "replay": "回放",
+      "result": "结果",
+      "scrim": "（约战）",
+      "none": "还没打过任何一晚。"
+    },
+    "demos": {
+      "demo": "录像",
+      "size": "大小",
+      "watch": "观看",
+      "note": "来自 Career 录像：点“观看”会打开回放。",
+      "none": "还没有 Career 录像。你在这台电脑上打的每一晚都会录下来。"
+    },
+    "amp": {
+      "lofiTag": "LO-FI 网络电台",
+      "cleanTag": "HI-FI",
+      "empty": "*** 没有 MP3 ***",
+      "noFile": "战队电台停播了。",
+      "muted": "电台已静音。",
+      "gameOn": "打比赛时停播。",
+      "blocked": "点播放。",
+      "cantPlay": "播放不了这个文件。",
+      "note": "[{{tag}}] 电台正在播放",
+      "restart": "回到开头",
+      "play": "播放",
+      "pause": "暂停",
+      "stop": "停止",
+      "volume": "音量"
+    },
+    "themes": {
+      "camo": "毒绿迷彩",
+      "chrome": "蓝色金属",
+      "inferno": "炼狱",
+      "plasma": "等离子",
+      "desert": "沙漠行动",
+      "carbon": "碳纤维"
+    },
+    "counters": {
+      "lcd": "绿色液晶",
+      "odometer": "里程表",
+      "flames": "火焰",
+      "hidden": "隐藏"
+    },
+    "custom": {
+      "title": "自定义你的网站",
+      "lead": "花几分钟玩一玩，不是建站工具。随这个 Career 一起保存；对手战队用的是自己生成的网站。",
+      "back": "返回网站",
+      "undo": "撤销更改",
+      "save": "保存",
+      "saving": "保存中…",
+      "saved": "你的网站已更新。",
+      "theme": "主题",
+      "colors": "颜色",
+      "fromLogo": "取自战队队徽",
+      "customColors": "自定义",
+      "fromLogoHint": "在主题之上，把队徽的颜色用在链接和标题上。",
+      "colorsHint": "最多选三种：1 光晕，2 链接，3 背景。",
+      "art": "横幅图",
+      "artSub": "横幅上摆姿势的人（用你首发五人的模型渲染），或者你自己的图片。",
+      "upload": "上传图片",
+      "yourImage": "你的横幅图片",
+      "removeImage": "移除图片",
+      "uploading": "上传中…",
+      "removing": "移除中…",
+      "imageTooBig": "图片最大 2 MB（PNG、JPEG 或 GIF）。",
+      "mp3TooBig": "MP3 最大 {{mb}} MB。",
+      "readFailed": "读不了这个文件。",
+      "siteTitle": "网站标题",
+      "slogan": "口号",
+      "blocks": "侧边栏模块",
+      "up": "把 {{name}} 上移",
+      "down": "把 {{name}} 下移",
+      "welcome": "你的欢迎帖",
+      "welcomePh": "欢迎来到 [{{tag}}] 的家。我们几乎每晚都约战，人都挺好，也不蹲点。基本不蹲。",
+      "radio": "战队电台",
+      "radioSub": "网站上一个 Winamp 风格的播放器，放你选的 MP3（应用不自带任何歌）。",
+      "pick": "选择 MP3…",
+      "noFile": "还没有 MP3（最大 {{mb}} MB）",
+      "tryIt": "试听",
+      "cantPlay": "这个 MP3 在这里播放不了。换个文件试试。",
+      "stopTry": "停止",
+      "remove": "移除",
+      "autoplay": "打开网站时自动播放",
+      "autoplaySub": "小声开始，短短淡入，离开网站就停。比赛中或游戏运行时绝不播放。",
+      "lofi": "Lo-fi（网络电台）",
+      "lofiSub": "把你的 MP3 放得像老式网络电台：高音柔一点，带点杂音。你的文件不会改动。",
+      "mono": "单声道",
+      "monoSub": "一个声道，像 56k 的网络电台。只在开了 Lo-fi 时有效。",
+      "volume": "音量",
+      "mutedNote": "网站所有音乐都在 Career 设置里静音了。",
+      "avatars": "用战队队徽当会员头像",
+      "avatarsSub": "在论坛和评论里。",
+      "counter": "访问计数器",
+      "preview": "实时预览",
+      "logoNote": "网站始终用你在“战队资料 › 队徽和标签”里的战队队徽：横幅、标签页图标、88x31 按钮、赞助商和奖杯。换了队徽，网站也跟着换。"
+    },
+    "rival": {
+      "title": "{{name}} 的网站",
+      "lead": "每个战队都有自己生成的网站，用自己的配色。对手会在他们的网站上议论你。",
+      "none": "没有其他战队的网站可以显示。",
+      "ieTab": "{{name}} :: {{motto}}",
+      "motto": {
+        "0": "我们从不睡觉",
+        "1": "先杀了再说",
+        "2": "拨号上网时代成立",
+        "3": "不蹲点（大部分时候）",
+        "4": "永远的路人王",
+        "5": "不是 lan 不打"
+      },
+      "slogan": "{{motto}} · {{division}} 第 {{place}} 名",
+      "record": "本赛季 {{w}} 胜 {{l}} 负",
+      "h2h": "交手记录",
+      "vs": "vs {{name}}",
+      "score": "{{them}} {{a}} – {{b}} {{tag}}",
+      "last": "上一场：{{a}} : {{b}}（{{map}}）",
+      "heat": "宿怨程度：{{word}}",
+      "heatWord": {
+        "hot": "火爆",
+        "warm": "升温",
+        "cold": "冷淡",
+        "friendly": "友好"
+      },
+      "noSponsor": "寻找赞助商中。欢迎发邮件！",
+      "membersOnly": "仅限会员",
+      "design": "网站设计：{{who}}（禁止盗用）",
+      "post": {
+        "next": {
+          "title": "{{day}}：下一个是 {{tag}}",
+          "body": "{{map}} 上对 {{tag}}。我们这儿没人怕 {{star}}。服务器上见，记得带上你们的录像。"
+        },
+        "nextLead": {
+          "title": "{{day}}：把没完的事做完",
+          "body": "{{tag}} 赢了两场就以为自己能争冠了。我们对他们是 {{a}} – {{b}}，在 {{map}} 上还会再来一次。带上你们的录像吧，{{tag}}。"
+        },
+        "beat": {
+          "title": "GG {{tag}}。才怪。",
+          "body": "{{map}} 上 {{us}} : {{them}}。{{who}} 热身的时候就说中了。下赛季老时间再见？"
+        },
+        "lostTo": {
+          "title": "关于上一场",
+          "body": "在 {{map}} 上 {{them}} : {{us}} 输给了 {{tag}}。就这一次。下次我们派真正的阵容。"
+        },
+        "record": {
+          "title": "{{w}} – {{l}}！",
+          "body": "{{star}} 又一次 carry 了全队。周五路人局，欢迎大家来。",
+          "bodySponsor": "{{star}} 又一次 carry 了全队。感谢 {{sponsor}} 送的新外设。"
+        },
+        "hello": {
+          "title": "新网站上线了",
+          "body": "欢迎来到 {{name}} 的家。论坛马上开放。大概吧。"
+        }
+      },
+      "shout": {
+        "ours": {
+          "0": "{{day}}见 带好纸巾",
+          "1": "{{day}} 我们的服 别找借口",
+          "2": "网站不错 可惜枪法不行"
+        },
+        "oursQuiet": "网站不错 换个友链？",
+        "theirs": "{{name}} 笑死",
+        "neutral": "两边都加油"
+      }
+    },
+    "titles": {
+      "title": "联赛冠军",
+      "line": "{{year}} 年{{season}}：以 {{ws}}-{{ls}} 击败 {{l}}"
+    }
+  },
+  "subtitle": "经营一支 Counter-Strike 战队",
+  "first": {
+    "title": "Career",
+    "text": "你来经营一支战队。每一晚都是真正的 CS：你和四个有名有姓的机器人，在真正的地图上对阵另一支战队的五个人。两晚之间，战队在更衣室里聊天，大家会记得你说过的话和发生过的事。",
+    "clan": "你从 Ascension 开始：四个常驻队员、一个替补，还有你。",
+    "nights": "先和 Hiisi 打一场约战，然后在联赛之夜对阵联赛不败的 Rampage Gaming。",
+    "start": "开始 Career",
+    "starting": "正在开始你的 Career…",
+    "started": "Career 已开始。",
+    "premadeTitle": "Ascension",
+    "ownTitle": "你自己的战队",
+    "ownText": "起个名字，选个标签，然后办试训。一开始只有你自己、$60 和一个谁都记不住的服务器密码。",
+    "name": "战队名",
+    "namePlaceholder": "Midnight Mice",
+    "tag": "标签",
+    "style": "标签样式",
+    "region": "所在国家",
+    "regionLine": "你从 {{league}} 起步，也就是 {{region}} 的联赛。那里最强的战队争夺 {{worldLan}} 的资格。",
+    "colors": "队徽颜色",
+    "color": {
+      "0": "背景",
+      "1": "边框",
+      "2": "字母"
+    },
+    "ownStart": "创建战队",
+    "cancel": "取消",
+    "orRoster": "或者带上别人做的战队：用一个 .lsroster 文件作为你的初始战队。",
+    "roster": "用阵容文件开始",
+    "orImport": "或者继续另一台电脑上的 Career：一个 .lscareer 文件。",
+    "import": "导入 Career 文件",
+    "imported": "Career 已导入。"
+  },
+  "header": {
+    "when": "{{year}} 年{{season}}，第 {{week}} 周",
+    "fund": "战队基金",
+    "fundInfo": "战队能花的钱。队员会凑钱；像队服这样的承诺是要花钱的。",
+    "switch": "Career 列表",
+    "newCareer": "再开一个 Career",
+    "delete": "删除这个 Career",
+    "deleteAsk": "删除 {{name}} 和里面保存的所有内容吗？这无法撤销。",
+    "deleteOk": "删除",
+    "deleteTransferAsk": "这个 Career 的转移文件只存在这里。删除 Career 也会删掉它，这个 Career 就再也不能转移到别处了。仍然删除 {{name}} 吗？",
+    "deleteTransferOk": "连同文件一起删除",
+    "saveTransferFirst": "先保存转移文件",
+    "saveTransferFailed": "转移文件没有保存成功，所以什么都没删。",
+    "deleted": "Career 已删除。",
+    "deleting": "删除中…",
+    "exportRoster": "只保存阵容（.lsroster）",
+    "exported": "已把你的战队保存为阵容文件。",
+    "exportCareer": "导出整个 Career（.lscareer）",
+    "exportedCareer": "已把 Career 保存为 {{file}}（{{size}}），包括它的录像、计分板截图和战队网站。",
+    "exportedCareerPhone": "Career 文件正在下载到这台设备（{{size}}），包括它的录像、计分板截图和战队网站。",
+    "exportAsk": "把这个 Career 保存为一个文件吗？一起带走的：Career 和它过去的赛季、人物照片、录像、计分板截图，以及你战队网站的横幅和音乐。留在这里的：在“形象”里选的皮肤工作室皮肤（那些人会换回基础模型），以及合作好友的链接（从新电脑重新邀请他们）。另一台电脑需要自己的游戏、地图和 AI 下载。",
+    "exportSize_other": "总共约 {{total}}：{{count}} 个录像（{{recordings}}），图片 {{pictures}}，网站 {{site}}。",
+    "exportOk": "保存 Career",
+    "exporting": "正在生成 Career 文件…",
+    "exportTooBig": "这个 Career 连同录像共 {{total}}，超过了一个 Career 文件的上限（24 GB）。先在“Career 设置 › 存储”里少保留一些录像。",
+    "switchCareer": "切换 Career",
+    "close": "关闭",
+    "ord_ordinal_other": "第 {{n}} 名",
+    "ofIn_other": "（{{division}} 共 {{count}} 支）",
+    "clansIn_other": "{{division}} 共 {{count}} 支战队",
+    "deleteDownloadedAsk": "你下载过这个 Career 的转移文件，但应用没法确定下载有没有完成。如果没完成，删除 {{name}} 就会删掉唯一的副本，这个 Career 再也不能转移到别处。先检查下载，还是仍然删除 {{name}}？",
+    "deleteDownloadedElsewhereAsk": "这个 Career 的转移文件下载到了手机或平板上，但应用没法确定那次下载有没有完成，而且它没有保存在别处。如果没完成，删除 {{name}} 就会删掉唯一的副本，这个 Career 再也不能转移到别处。仍然删除 {{name}} 吗？",
+    "downloadTransferFirst": "先下载转移文件",
+    "downloadedCheckNow": "转移文件正在下载，所以什么都没删。下载完后检查一下，确认文件完整。",
+    "nothingDeleted": "什么都没删。"
+  },
+  "tabs": {
+    "label": "Career",
+    "week": "本周",
+    "locker": "更衣室",
+    "result": "结果",
+    "league": "联赛",
+    "tryouts": "试训",
+    "team": "战队",
+    "practice": "练习",
+    "scouting": "侦察",
+    "clan": "战队资料",
+    "overlay": "悬浮窗",
+    "settings": "设置",
+    "backWeek": "本周",
+    "home": "首页",
+    "browser": "网页"
+  },
+  "night": {
+    "needFour_other": "一支战队要五个人：你加四个。这一晚开打前，先在试训里再签下 {{count}} 名选手。",
+    "needFourCoach_other": "你在场边当教练，所以战队需要五名选手。这一晚开打前，先在试训里再签下 {{count}} 名。",
+    "openTryouts": "打开试训",
+    "scrim": "约战",
+    "match": "联赛之夜",
+    "cup": "杯赛",
+    "rest": "休息之夜",
+    "vs": "vs {{clan}}",
+    "rulesScrim": "{{rounds}} 回合全部打完。半场换边。",
+    "rulesMatch": "{{rounds}} 回合，先赢 {{win}} 回合获胜。刀局选边，平局加时。",
+    "map": "地图：{{map}}",
+    "next": "下一场",
+    "later": "本周稍后",
+    "done": "已打完",
+    "play": "开始",
+    "playIt": "亲自上场",
+    "starting": "正在启动游戏…",
+    "started": "游戏正在启动。你会被分到你的队伍；准备好后在聊天里输入 /ready。",
+    "playNote": "你是五人之一。游戏以比赛模式启动，双方都用战队名；进去后输入 /ready。",
+    "playNoteCoach": "你是教练：“观战”让你在场边看比赛并指挥；“交给机器人”会在隐藏服务器上跑完。",
+    "waitingAnswers_other": "更衣室里有 {{count}} 个人在等你先回答。",
+    "toLocker": "打开更衣室",
+    "playing": "正在进行",
+    "liveScore": "第 {{round}} / {{max}} 回合：{{us}} - {{them}}",
+    "liveWarmup": "热身中。在游戏里输入 /ready。",
+    "playInGame": "在游戏里打完。结果会自动传到这里。",
+    "noResult": "没有收到结果。比赛结束前游戏就关了。",
+    "withoutFriends": "或者不带好友，作为你自己的一晚：",
+    "declineCost": "拒绝约战会让你在其他战队那里的约战口碑降一点。",
+    "playAgainNote": "比赛还没正式开始，所以什么都不算：从热身重新开始。",
+    "playAgain": "重新打",
+    "won": "胜 {{us}} - {{them}}",
+    "lost": "负 {{us}} - {{them}}",
+    "tied": "平 {{us}} - {{them}}",
+    "seeResult": "查看结果",
+    "allDone": "本赛季结束了。去“联赛”看看最后结果。",
+    "gameOther": "在应用顶部切换到 {{game}} 才能玩这个 Career。",
+    "watch": "观战",
+    "skip": "交给机器人",
+    "waysNote": "观战：你在游戏里观战，{{bench}} 替你上场。交给机器人：你的首发五人在隐藏服务器上打，比实时快大约 {{speed}} 倍，结果会传到这里。",
+    "watchStarted": "游戏正在启动。你来观战；比赛会自动开始。",
+    "skipStarted": "你的首发五人正在隐藏服务器上打这场。",
+    "skipStarting": "正在启动机器人…",
+    "watching": "正在观战",
+    "watchInGame": "在游戏里观战。结果会自动传到这里。",
+    "simulating": "机器人正在打（{{speed}}x）",
+    "simPreparing": "正在准备隐藏服务器",
+    "simNote": "如果你启动游戏或你的某个服务器，它会停下，之后从最后一个回合接着打。",
+    "stop": "停止",
+    "stopping": "停止中…",
+    "stopAsked": "正在停止。已经打完的回合会保留。",
+    "stoppedAt": "在第 {{round}} 回合后停止，比分 {{us}} - {{them}}。",
+    "goOnNote": "从那里接着打，就像当年联赛遇到掉线那样：比分和阵营保留，回来后的第一个回合所有人都是 $4,500。",
+    "goOnPlay": "继续：上场",
+    "goOnWatch": "继续：观战",
+    "startOver": "从头再来",
+    "startOverAsk": "这一晚从 0 - 0 重新开始吗？已经打完的回合会作废。",
+    "how": {
+      "watch": "你观战了这场。",
+      "skip": "你不在时，你的机器人打完了这场。",
+      "quick": "来自联赛报告（比赛模拟：快速）。",
+      "forfeit": "判负。",
+      "noshow": "缺席：没人按时开始。"
+    },
+    "waysNoteNoBench": "观战：你在游戏里观战。交给机器人：你的机器人在隐藏服务器上打，比实时快大约 {{speed}} 倍，结果会传到这里。",
+    "gameStarting": "游戏正在启动。可能要一分钟，第一次会更久。",
+    "missed": "游戏启动了，但不是今晚的 Career 比赛：它的设置没传到游戏里。退出游戏，然后在这里再按一次“开始”。",
+    "decline": "拒绝",
+    "declined": "已拒绝约战。",
+    "declinedNote": "你拒绝了这场约战。",
+    "saving": "保存中…",
+    "quickDone": "完成。结果已出，来自联赛报告。",
+    "tryout": "试训之夜",
+    "lan": "{{worldLan}}",
+    "dryrun": "走位演练",
+    "mapGetting": "正在获取 {{map}}…",
+    "mapGettingPct": "正在获取 {{map}}… {{pct}}%",
+    "mapGettingShort": "下载中…",
+    "mapGettingShortPct": "下载中 {{pct}}%",
+    "mapGot": "{{map}} 已就位。正在开始这一晚…",
+    "mapGetFailed": "无法下载 {{map}}（{{reason}}）。",
+    "mapGetSlow": "{{map}} 下载太久了。",
+    "mapInsteadAsk": "这台电脑上没有 {{map}}，现在也下载不了（离线，或者 GameBanana 和我们的备用源都失败了）。今晚改在 {{instead}} 上打吗？之后这一晚的记录会注明。",
+    "mapNoSourceAsk": "这台电脑上没有 {{map}}，Loner-Strike 也下载不了：它不在 Loner-Strike 知道去哪下载的地图里。把它放进游戏的 maps 文件夹再按“开始”，或者今晚改在 {{instead}} 上打？之后这一晚的记录会注明。",
+    "mapInsteadOk": "在 {{map}} 上打",
+    "mapWas": "代替下载不了的 {{was}}",
+    "firstSkipAsk": "第一场机器人比赛会下载 Valve 的独立服务器（约 {{mb}} MB）并设置隐藏服务器：通常要 {{min}} 到 {{max}} 分钟，进度会显示在这一晚的卡片上。之后机器人比赛大约一分钟就能开始。",
+    "firstSkipOk": "下载并开始",
+    "baseGetting": "Valve 的服务器还在下载。下完后就能交给机器人了。",
+    "baseOffer": "“交给机器人”需要 Valve 的独立服务器，约 {{mb}} MB。第一次会自动下载，要 {{min}} 到 {{max}} 分钟；现在就下载的话，你的第一场机器人比赛马上就能开始。",
+    "baseGet": "现在下载",
+    "baseStarting": "正在开始下载…",
+    "baseProgress": "正在为“交给机器人”下载 Valve 的服务器：{{pct}}%"
+  },
+  "lineup": {
+    "title": "今晚首发",
+    "theirs": "对方首发",
+    "you": "你",
+    "youMid": "你",
+    "youNote": "你亲自上场。你的数值来自你的实际表现。",
+    "bench": "替补",
+    "pos": {
+      "entry": "突破手",
+      "awp": "狙击手",
+      "lurk": "自由人",
+      "support": "辅助",
+      "anchor": "主防"
+    },
+    "posInfo": {
+      "entry": "T 方第一个冲进去。负责打开局的对枪。",
+      "awp": "架远点。每队一个，每回合都是同一个人。",
+      "lurk": "一个人在地图另一边活动。抓对面的转点。",
+      "support": "给突破手丢闪丢烟，突破手倒了负责补枪。",
+      "anchor": "CT 方一个人守一个包点；T 方跟在突破手后面的第二把步枪。"
+    },
+    "stats": "数值",
+    "aim": "瞄准",
+    "reflexes": "反应",
+    "nerve": "心态",
+    "teamwork": "配合",
+    "aggression": "攻击性",
+    "statInfo": {
+      "aim": "枪法准不准：在机器人风格最好和最差的瞄准之间处在什么位置，再加上本身水平。",
+      "reflexes": "敌人出现在视野里时反应有多快。",
+      "nerve": "局势不利时能不能扛住。心态差的死几次就上头；心态好的始终淡定。",
+      "teamwork": "会补枪、听从方案、等队友。",
+      "aggression": "爱拉出去打、往前压，而不是架着。",
+      "utility": "道具用得好不好：闪得白、烟封得住、雷炸得中。"
+    },
+    "morale": "士气",
+    "feel": "对你的态度",
+    "moods": {
+      "-5": "跟你没话说了",
+      "-4": "暴怒",
+      "-3": "心里有怨",
+      "-2": "不爽",
+      "-1": "冷淡",
+      "0": "一般",
+      "1": "还行",
+      "2": "开心",
+      "3": "忠心",
+      "4": "愿为你卖命",
+      "5": "亲如一家"
+    },
+    "age": "{{age}} 岁，{{region}}",
+    "form": "状态",
+    "forms": {
+      "hot": "手感火热",
+      "steady": "稳定",
+      "cold": "手有点冷"
+    },
+    "formInfo": "最近三晚打得怎么样（击杀、死亡、首杀对枪、残局）。手感火热今晚瞄准会好一点，手冷会差一点。",
+    "utility": "道具"
+  },
+  "regions": {
+    "us": "美国",
+    "uk": "英国",
+    "fi": "芬兰",
+    "se": "瑞典",
+    "de": "德国",
+    "pl": "波兰",
+    "fr": "法国",
+    "nl": "荷兰",
+    "dk": "丹麦",
+    "br": "巴西",
+    "ru": "俄罗斯",
+    "au": "澳大利亚",
+    "ca": "加拿大",
+    "es": "西班牙",
+    "ar": "阿根廷",
+    "cl": "智利",
+    "ua": "乌克兰",
+    "kr": "韩国",
+    "cn": "中国",
+    "jp": "日本",
+    "za": "南非",
+    "tr": "土耳其",
+    "eg": "埃及",
+    "nz": "新西兰"
+  },
+  "locker": {
+    "network": "irc.lonernet",
+    "messages": "消息",
+    "waiting": "{{name}} 在等你",
+    "sending": "发送中…",
+    "empty": "这里还什么都没有。",
+    "remembers": "{{name}} 记得什么",
+    "noMemories": "还什么都没有。他们会记住你说的话和发生的事。",
+    "times": "{{text}}（{{count}} 次）",
+    "week": "第 {{week}} 周",
+    "pick": "选一个人，看看他是谁。",
+    "you": "你",
+    "joined": "现在在 {{chan}} 聊天",
+    "earlier": "显示 {{season}}",
+    "andBefore": "{{season}} 及更早",
+    "loading": "加载中…"
+  },
+  "result": {
+    "none": "还没有结果。在“首页”开始下一晚。",
+    "victory": "胜利",
+    "defeat": "失败",
+    "draw": "平局",
+    "line": "{{kind}}，对阵 {{clan}}，{{map}}，{{rounds}} 回合。",
+    "potm": "全场最佳",
+    "potmLine": "{{k}} 杀，{{d}} 死",
+    "potmClutch_other": "{{count}} 次残局",
+    "board": "计分板",
+    "cols": {
+      "name": "选手",
+      "k": "击杀",
+      "d": "死亡",
+      "hs": "爆头率",
+      "adr": "ADR",
+      "open": "首杀",
+      "clutch": "残局",
+      "multi": "3 杀+"
+    },
+    "colInfo": {
+      "hs": "击杀中爆头的比例。",
+      "adr": "每回合造成的伤害。",
+      "open": "回合首杀的胜负次数。",
+      "multi": "拿下三杀或更多的回合数。"
+    },
+    "rounds": "逐回合",
+    "roundTitle": "第 {{n}} 回合：{{who}}（{{side}}），{{why}}",
+    "roundClutch": "{{name}} 赢下 1v{{vs}} 残局",
+    "why": {
+      "elim": "对方全灭",
+      "bomb": "C4 爆炸",
+      "defuse": "拆包成功",
+      "time": "时间耗尽",
+      "rescue": "人质获救",
+      "draw": "平局",
+      "": "赢下回合"
+    },
+    "half": "半场",
+    "changed": "带来的变化",
+    "remembersLine": "{{name}} 记得：{{text}}",
+    "rememberTogether": "{{names}} 记得：{{text}}",
+    "rememberNight": "{{names}} 记得这一晚：{{text}}",
+    "night": {
+      "ScrimWon": "约战以 {{us}}-{{them}} 赢了 {{vsName}}",
+      "ScrimLost": "约战以 {{us}}-{{them}} 输给 {{vsName}}",
+      "ScrimTied": "约战和 {{vsName}} 打成 {{us}}-{{them}}",
+      "MatchWon": "以 {{us}}-{{them}} 击败 {{vsName}}",
+      "MatchLost": "以 {{us}}-{{them}} 输给 {{vsName}}",
+      "MatchTied": "和 {{vsName}} 打成 {{us}}-{{them}} 平"
+    },
+    "nothingChanged": "没人往心里去。至少目前还没有。",
+    "replayCareer": "你 Career 里的一场比赛：每个人去了哪里，又倒在了哪里。",
+    "replayYours": "{{title}}：每个人去了哪里，又倒在了哪里。",
+    "replayNight": "你在 {{map}} 上对阵 {{vs}} 的那一晚（{{us}}-{{them}}）：每个人去了哪里，又倒在了哪里。",
+    "toLocker": "打开更衣室",
+    "back": "回到首页",
+    "you": "你",
+    "coach": "教练笔记",
+    "coachKind": {
+      "keep": "继续保持",
+      "cost": "这让你吃了亏",
+      "try": "下次试试这个"
+    },
+    "coachRounds": "第 {{rounds}} 回合",
+    "coachNone": "这次没有什么值得记下来的。",
+    "watchReplay": "在回放中观看",
+    "opening": "打开中…",
+    "noRecordingNow": "录像已经不在录像文件夹里了。",
+    "notRecorded": "这一晚没有可供回放的录像。",
+    "how": {
+      "skip": "交给机器人：你战队的机器人在隐藏服务器上打的。",
+      "watch": "观战：你在一旁观看，你战队的机器人上场。",
+      "quick": "交给机器人，比赛模拟设为“快速”：结果来自联赛报告，没有运行服务器。",
+      "forfeit": "判负：这一晚你们第二次中途离开。",
+      "noshow": "缺席：开赛时间后 15 分钟内没人开始，联赛判对方获胜。"
+    },
+    "standIn": "{{name}} 替你上场，所以是五打五。",
+    "noStandIn": "没有替补，所以你的战队四打五。",
+    "roundOpened": "{{by}} 在 {{t}} 秒首杀 {{of}}",
+    "roundBuys": "购买：T {{t}}，CT {{ct}}",
+    "buy": {
+      "0": "全起",
+      "1": "ECO",
+      "2": "强起"
+    },
+    "legend": {
+      "title": "格子是什么意思",
+      "won": "你们赢了",
+      "lost": "对面赢了",
+      "bomb": "C4 爆炸",
+      "defuse": "拆包成功",
+      "time": "时间耗尽",
+      "clutch": "残局（带边框）",
+      "hover": "指向一个回合看它的经过：谁首杀、残局、经济。"
+    },
+    "forfeitRounds_other": "打了 {{count}} 回合后判负：你们赢下的回合保留，对面直接拿到获胜所需的回合数。",
+    "lineUnplayed": "{{kind}}，对阵 {{clan}}，{{map}}，没有打。",
+    "shareMvp": "{{k}} 杀，{{d}} 死",
+    "shareLan": "分享 LAN",
+    "recordingsWhere": "保留多少个录像："
+  },
+  "continue": {
+    "line": "继续你的 Career：{{clan}}，{{year}} 年春季第 {{week}} 周",
+    "lineSeason": "继续你的 Career：{{clan}}，{{year}} 年{{season}}第 {{week}} 周",
+    "go": "打开 Career"
+  },
+  "hint": {
+    "new": "2.0 新功能：",
+    "line": "Career，经营你自己的 Counter-Strike 战队。",
+    "open": "打开 Career",
+    "hide": "隐藏"
+  },
+  "bios": {
+    "leek": "19 岁，俄亥俄。每场比赛都要刻一张热身 CD。打到第四回合就上头。",
+    "nap": "22 岁，曼彻斯特。在加油站上夜班，没客人的时候就练枪。",
+    "celery": "31 岁，密歇根。等孩子睡了才上线的家长。Vent 里唯一冷静的声音。",
+    "squishy": "18 岁，多伦多。和四个室友共用一根电话线。",
+    "ethan": "43 岁，休斯敦。会计。用一张谁也没让他做的电子表格管着战队预算。",
+    "lawnchair": "20 岁。联赛最强 AWP，不用问，他自己会告诉你。",
+    "clamp": "21 岁。先拉出去，再动脑子。基本只拉。",
+    "kevin": "26 岁。每支战队都有一个 Kevin。他们那个是不说话的。",
+    "radiator": "24 岁。守 B 点跟守自家钱包一样。",
+    "soggy": "17 岁。没人知道他是怎么摸到那儿的。反正他总在那儿。",
+    "kiuas": "23 岁。第一个冲进去，完了再说抱歉。",
+    "loyly": "25 岁。一场比赛只说一个词，通常是“nice”。",
+    "sisu": "29 岁。从没慌过。真的，有人专门问过。",
+    "vihta": "22 岁。给所有人丢闪，从不谢谁。",
+    "tonttu": "19 岁。绕得太远，人都快到另一张图上了。"
+  },
+  "irc": {
+    "start": {
+      "0": "现在在 #{{chan}} 聊天",
+      "1": "频道主题：“本周约战 sauna rush。周日比赛 night shift。都给我准时（说的就是你 nap）”",
+      "2": "谁老改服务器密码",
+      "3": "我 忘了 就重新设了个",
+      "4": "新的是啥",
+      "5": "忘了",
+      "6": "论坛置顶帖里有",
+      "7": "beta 那会都不用密码",
+      "8": "Sable 加入了频道",
+      "9": "sry 来晚了",
+      "10": "训练是明天",
+      "11": "那我就是来早了",
+      "12": "打 night shift 有啥战术没",
+      "13": "有 打死他们"
+    },
+    "scrimChan": {
+      "0": "5v5 dust2 你们服 要高手 开挂勿扰",
+      "1": "有没有人约战 我们人很好的",
+      "2": "hello"
+    },
+    "scrimWon": "{{us}}-{{them}} vs {{vs}} 约战赢了就算数",
+    "scrimLost": "{{us}}-{{them}} vs {{vs}} 约战而已 不算数 好吧算一点点",
+    "scrimTied": "{{us}}-{{them}} 平了 没人喜欢平局",
+    "matchWon": "{{us}}-{{them}} 我们赢了 {{vs}}！！！ 谁记一下",
+    "matchLost": "{{us}}-{{them}} 差一点 最扎心",
+    "matchLostBig": "{{us}}-{{them}} vs {{vs}} 今晚不在状态 下把再来",
+    "matchTied": "{{us}}-{{them}} 平了 跟他们打平 我认",
+    "youCarried": "老大打了 {{k}}-{{d}} 谁教你的",
+    "youRough": "老大 {{k}}-{{d}} 没事 谁都有这种晚上",
+    "youFine": "老大 {{k}}-{{d}} 稳",
+    "youClutched": "老大赢了个 1v{{vs}} 我看见了 我真的看见了！！！",
+    "clutched": "{{name}} 1v{{vs}} 我直接站起来了 椅子都没了",
+    "benchIn": "我上？？ 好 我找下鼠标",
+    "satOut": "行吧 我现在就是个交服务器钱的",
+    "grew": {
+      "aim": "{{name}} 现在能打中一个月前打不中的枪了。（瞄准 +1）",
+      "reflexes": "{{name}} 反应更快了。（反应 +1）",
+      "nerve": "{{name}} 现在在胶着的回合里更沉得住气。（心态 +1）",
+      "teamwork": "{{name}} 报点更多了，补枪也更好了。（配合 +1）",
+      "utility": "{{name}} 的道具丢得更准了。（道具 +1）",
+      "slower": "{{name}} 说还是 beta 版好。他的反应也这么觉得。（反应 -1）",
+      "aim_f": "{{name}} 现在能打中一个月前打不中的枪了。（瞄准 +1）",
+      "utility_f": "{{name}} 的道具丢得更准了。（道具 +1）",
+      "slower_f": "{{name}} 说还是 beta 版好。她的反应也这么觉得。（反应 -1）"
+    },
+    "scrimDeclined": "不跟 {{vs}} 约战了？？ 我整晚都空出来了",
+    "noServer": "他们服又 200 ping 我发誓是我先开的枪",
+    "noVent": "人呢 人呢！！！ 我死了在这打字",
+    "replayMatch": "管理同意跟 {{vs}} 重赛 同一张图 从 0-0 开始 第一场谁都别提",
+    "replayScrim": "{{vs}} 说行 再来一把",
+    "leaving": "gg 各位 找到别的队了 挺开心的 大部分时候",
+    "wentOn": {
+      "relegated": "联赛让战队从最底层重新加入 没有下次了",
+      "broke": "一个老队员把债还了 “别让我后悔”",
+      "walkout": "战队剩下的人还在 试训开着呢"
+    },
+    "noShow": "{{vs}} 在服务器上等了 15 分钟 判我们负 管理已经发在联赛帖里了",
+    "forfeited": "跟 {{vs}} 那场我们中途走了两次 联赛判他们 {{them}}-{{us}} 赢 这里谁都别提",
+    "smallKnock": "队伍受了点小打击：大家情绪都有点低，战队在联赛里的名声也降了一点",
+    "scrimFellThrough": "跟 {{vs}} 的约战没打成 谁也说不清是谁的锅",
+    "moveYes": "没问题 我们可以",
+    "moveNo": "那个时间不行 我们一半人要上班 按原定时间打",
+    "vacationBye": "我出去 {{days}} 天 我不在的时候别解散啊",
+    "vacationReply": "玩得开心 我们会在的 大概"
+  },
+  "events": {
+    "scrimStar": {
+      "say": {
+        "0": "约战 {{k}} 杀 谁截个图",
+        "1": "周日稳了"
+      },
+      "choices": {
+        "0": {
+          "label": "太变态了 周日再来一次",
+          "label_off": "太变态了 下赛季再来一次",
+          "reply": "我已经在练到时候的表情了"
+        },
+        "1": {
+          "label": "约战而已 周日才算数",
+          "label_off": "约战而已 下赛季才算数",
+          "reply": "好吧 哇 好吧"
+        }
+      }
+    },
+    "scrimWorst": {
+      "say": {
+        "0": "今晚抱歉 死了 {{d}} 次",
+        "1": "我鼠标放错垫子上了 说来话长"
+      },
+      "choices": {
+        "0": {
+          "label": "正常 约战就是干这个的",
+          "reply": "谢了 我去买个新垫子 或者找到对的那个"
+        },
+        "1": {
+          "label": "周日前给我搞定",
+          "label_off": "下赛季前给我搞定",
+          "reply": "嗯 好"
+        },
+        "2": {
+          "label": "{{star}} 把你带飞了 说声谢谢",
+          "reply": "谢了 {{star}} 应该吧"
+        }
+      }
+    },
+    "move": {
+      "say": {
+        "0": "周日我室友要打电话到 10 点",
+        "1": "比赛能挪到 10 点半吗",
+        "2": "是她奶奶 我不能再接起来吼一顿了"
+      },
+      "choices": {
+        "0": {
+          "label": "挪了 替我问奶奶好",
+          "reply": "奶奶说 rush b"
+        },
+        "1": {
+          "label": "那就要替补了 ethan 上",
+          "reply": "好吧 那我听语音吧"
+        }
+      }
+    },
+    "poach": {
+      "say": {
+        "0": "{{vs}} 叫我过去",
+        "1": "他们有队服"
+      },
+      "choices": {
+        "0": {
+          "label": "我们也做队服 从基金里出 $20",
+          "reply": "行 但我要 69 号"
+        },
+        "1": {
+          "label": "祝你好运 兄弟",
+          "reply": "哦 我以为你会说不"
+        }
+      }
+    },
+    "afterWin": {
+      "say": {
+        "0": "今晚打得好",
+        "1": "我家孩子看了最后一回合",
+        "2": "现在冰箱上贴着战队标签了"
+      },
+      "choices": {
+        "0": {
+          "label": "正式队员 就这么定了",
+          "reply": "有人哭了 是我"
+        },
+        "1": {
+          "label": "lol gg",
+          "reply": "gg"
+        }
+      }
+    },
+    "afterLoss": {
+      "say": {
+        "0": "{{us}}-{{them}}",
+        "1": "{{blamed}} 第一个死了 {{od}} 次 第一个！",
+        "2": "他每次这样我们就是 4v5",
+        "2_f": "她每次这样我们就是 4v5"
+      },
+      "choices": {
+        "0": {
+          "label": "{{blamed}} 周日打慢点",
+          "label_off": "{{blamed}} 下赛季打慢点",
+          "reply": "谢谢 总算有人说句公道话"
+        },
+        "1": {
+          "label": "那你去补他啊 那是你的活",
+          "reply": "哇 行 哇",
+          "label_f": "那你去补她啊 那是你的活"
+        },
+        "2": {
+          "label": "你俩都先去吃点东西",
+          "reply": "……我确实没吃晚饭"
+        }
+      }
+    },
+    "rivalTaunt": {
+      "say": {
+        "0": "{{them}}-{{us}} 下次带个枕头来",
+        "1": "{{clan}} lol 叫幼儿园还差不多"
+      },
+      "choices": {
+        "0": {
+          "label": "gg 下个月再打一场？",
+          "reply": "再说 也许吧 估计不会"
+        },
+        "1": {
+          "label": "你们全队都是机器人",
+          "reply": "你们也是 只是更菜"
+        }
+      },
+      "v1": {
+        "say": {
+          "0": "{{them}}-{{us}} ez",
+          "1": "跟 {{clan}} 说 还是回去打机器人吧 机器人下手轻点"
+        },
+        "choices": {
+          "0": {
+            "label": "gg wp 下周再来？",
+            "reply": "行 带支强点的队来"
+          },
+          "1": {
+            "label": "输给一群机器人 真行",
+            "reply": "打赢你们的机器人 好好想想吧"
+          }
+        }
+      },
+      "v2": {
+        "say": {
+          "0": "gg {{them}}-{{us}} 那是你们主力五人？",
+          "1": "{{clan}} 在场上跟迷路了一样 是真迷路"
+        },
+        "choices": {
+          "0": {
+            "label": "gg 同一张图再来？",
+            "reply": "同一张图 同一个比分"
+          },
+          "1": {
+            "label": "你们打得跟简单难度的机器人一样",
+            "reply": "简单机器人你们都输了"
+          }
+        }
+      },
+      "v3": {
+        "say": {
+          "0": "{{them}}-{{us}} 我们还是 80 ping",
+          "1": "{{clan}} 还是回去打路人吧"
+        },
+        "choices": {
+          "0": {
+            "label": "gg 来我们服再打一场？",
+            "reply": "你们的服 我们的规矩 行"
+          },
+          "1": {
+            "label": "你们五个就是挂着战队标签的机器人",
+            "reply": "你们还输给他们了 自己品品"
+          }
+        }
+      }
+    },
+    "rivalSalty": {
+      "say": {
+        "0": "{{them}}-{{us}} 运气好 再来？",
+        "1": "我们狙击手卡了 随便吧"
+      },
+      "choices": {
+        "0": {
+          "label": "gg 随时奉陪",
+          "reply": "下周 不卡 走着瞧"
+        },
+        "1": {
+          "label": "卡 是是是 看看计分板吧",
+          "reply": "好好享受 不会有第二次"
+        }
+      },
+      "v1": {
+        "say": {
+          "0": "{{them}}-{{us}} 随便 服务器卡成狗",
+          "1": "我们一半人 200 ping {{clan}} 别习惯了"
+        },
+        "choices": {
+          "0": {
+            "label": "gg 那换个好点的服再打",
+            "reply": "成交 到时候再说"
+          },
+          "1": {
+            "label": "我们这边服务器挺好的",
+            "reply": "你们就是运气好 自己心里清楚"
+          }
+        }
+      },
+      "v2": {
+        "say": {
+          "0": "{{them}}-{{us}} 我们突破手一整场都在瞬移",
+          "1": "{{clan}} 打赢了一次网卡 恭喜"
+        },
+        "choices": {
+          "0": {
+            "label": "gg 随时再来",
+            "reply": "下周 全员到齐 别找借口"
+          },
+          "1": {
+            "label": "网卡 是是是 看录像吧",
+            "reply": "我们会看你们的录像的 查挂"
+          }
+        }
+      }
+    },
+    "bench": {
+      "say": {
+        "0": "所以我到底能不能上场",
+        "1": "还是我就是来加油的"
+      },
+      "choices": {
+        "0": {
+          "label": "下场比赛你首发 说话算话",
+          "reply": "记下了 我写进表格里了"
+        },
+        "1": {
+          "label": "自己挣",
+          "reply": "我都挣到退休金了 行吧"
+        },
+        "2": {
+          "label": "……",
+          "reply": "* {{name}} 已改名为 {{name}}|bench"
+        }
+      }
+    },
+    "late": {
+      "say": {
+        "0": "刚睡醒",
+        "1": "在重装 steam 15 分钟",
+        "2": "它说要 4 小时 但它在骗人"
+      },
+      "choices": {
+        "0": {
+          "label": "我们等你",
+          "reply": "传奇 我带红牛过来"
+        },
+        "1": {
+          "label": "我们找了外援 这把你歇着",
+          "reply": "是 ethan 吗 是 ethan 吗"
+        }
+      }
+    },
+    "cheat": {
+      "say": {
+        "0": "{{vs}} 举报我了 lol",
+        "1": "管理要我的录像 全部",
+        "2": "连我吃饭那段都要"
+      },
+      "choices": {
+        "0": {
+          "label": "发过去 我们挺你",
+          "reply": "你看了？？ 全看了？？"
+        },
+        "1": {
+          "label": "你开了吗",
+          "reply": "开了啥"
+        }
+      }
+    },
+    "dues": {
+      "say": {
+        "0": "服务器该交钱了 $40",
+        "1": "我做了个谁交过钱的饼图",
+        "2": "是个圆"
+      },
+      "choices": {
+        "0": {
+          "label": "我来出 从基金里拿 $40",
+          "reply": "这个圆现在满了"
+        },
+        "1": {
+          "label": "每人凑 $5 基金出 $10",
+          "reply": "收钱中 leek 寄了张 cd 过来"
+        },
+        "2": {
+          "label": "要不就不交了",
+          "reply": "他们寄信来了 上面写着我的名字"
+        }
+      }
+    },
+    "kid": {
+      "say": {
+        "0": "今晚打得好",
+        "1": "我家孩子看了最后一回合",
+        "2": "现在冰箱上贴着战队标签了"
+      },
+      "choices": {
+        "0": {
+          "label": "正式队员 就这么定了",
+          "reply": "有人哭了 是我"
+        },
+        "1": {
+          "label": "lol gg",
+          "reply": "gg"
+        }
+      }
+    },
+    "strat": {
+      "say": {
+        "0": "我发现了一个点",
+        "1": "从来没有人看过那里！！！",
+        "2": "其实它现在就在你身后"
+      },
+      "choices": {
+        "0": {
+          "label": "给我看看",
+          "reply": "好 站着别动 不对 再定一点"
+        },
+        "1": {
+          "label": "是通风管吗",
+          "reply": "……不是"
+        }
+      }
+    },
+    "music": {
+      "say": {
+        "0": "刻了张新的热身 cd",
+        "1": "14 首全是同一首歌",
+        "2": "第 9 首稍微响一点"
+      },
+      "choices": {
+        "0": {
+          "label": "在 vent 里放",
+          "reply": "开到最大！！！"
+        },
+        "1": {
+          "label": "戴耳机",
+          "reply": "你对 celery 就不会这么说"
+        }
+      }
+    },
+    "tired": {
+      "say": {
+        "0": "下场比赛我可能来不了",
+        "1": "有个小家伙耳朵发炎了",
+        "2": "是我 我就是那个小家伙"
+      },
+      "choices": {
+        "0": {
+          "label": "好好休息 我们能行",
+          "reply": "谢了老大"
+        },
+        "1": {
+          "label": "我们需要你",
+          "reply": "知道 我会到的"
+        }
+      }
+    }
+  },
+  "memories": {
+    "clutched": "对 {{vsName}} 赢了个 1v{{vs}}。你亲眼看到了",
+    "sawYouClutch": "看着你对 {{vsName}} 赢下 1v{{vs}}",
+    "beat": "以 {{them}}-{{us}} 赢了你",
+    "lostTo": "以 {{them}}-{{us}} 输给你。说是网卡",
+    "scrimStar": {
+      "0": "你说那场约战太变态了，夸人的那种",
+      "1": "你说约战不算数"
+    },
+    "scrimWorst": {
+      "0": "你说约战打崩很正常",
+      "1": "你让他周日前搞定",
+      "2": "你让他谢谢 {{star}}",
+      "other2": "你说那场约战是 {{star}} 带飞的"
+    },
+    "move": {
+      "0": "你为了一通电话挪了整场比赛",
+      "other0": "比赛挪到 10 点半。都过睡觉时间了",
+      "1": "你为了一通电话找了替补"
+    },
+    "poach": {
+      "0": "你答应做队服",
+      "1": "你连留都没留"
+    },
+    "afterWin": {
+      "0": "你让孩子当了荣誉队员",
+      "1": "你说了句 gg 就下线了"
+    },
+    "afterLoss": {
+      "0": "输了之后你站在他这边",
+      "other0": "你把输球怪到他头上",
+      "1": "你说补枪是他的活",
+      "other1": "输了之后你替他说话",
+      "2": "你让他去吃晚饭。有用",
+      "other2": "你也让他去吃晚饭了"
+    },
+    "rivalTaunt": {
+      "0": "你要求再打一场",
+      "1": "你说他们全队都是机器人"
+    },
+    "rivalSalty": {
+      "0": "赢了他们之后你还提出再打一场",
+      "1": "你笑话他们拿网卡当借口"
+    },
+    "bench": {
+      "0": "你答应让他首发",
+      "1": "你让他自己挣",
+      "2": "你已读不回"
+    },
+    "late": {
+      "0": "你让联赛之夜等着他",
+      "1": "你找了外援来顶替"
+    },
+    "cheat": {
+      "0": "{{vs}} 喊他开挂时你挺了他",
+      "1": "你问他是不是开挂了"
+    },
+    "dues": {
+      "0": "你付了服务器的钱",
+      "1": "你让全战队凑钱",
+      "2": "你让他们自己处理账单"
+    },
+    "kid": {
+      "0": "你让孩子当了荣誉队员",
+      "1": "你说了句 gg 就下线了"
+    },
+    "strat": {
+      "0": "你学会了那个点",
+      "1": "你猜中了那个点"
+    },
+    "music": {
+      "0": "你在 vent 里放了那张 CD",
+      "1": "你禁了那张 CD"
+    },
+    "tired": {
+      "0": "你让他好好休息",
+      "1": "你需要他到场"
+    },
+    "nightScrimWon": "约战以 {{us}}-{{them}} 赢了 {{vsName}}。打出 {{k}}-{{d}}",
+    "nightScrimLost": "约战以 {{us}}-{{them}} 输给 {{vsName}}。打出 {{k}}-{{d}}",
+    "nightScrimTied": "约战和 {{vsName}} 打成 {{us}}-{{them}}。打出 {{k}}-{{d}}",
+    "nightMatchWon": "以 {{us}}-{{them}} 击败 {{vsName}}。打出 {{k}}-{{d}}",
+    "nightMatchLost": "以 {{us}}-{{them}} 输给 {{vsName}}。打出 {{k}}-{{d}}",
+    "nightMatchTied": "和 {{vsName}} 打成 {{us}}-{{them}}。打出 {{k}}-{{d}}",
+    "youCarried": "你在 {{vsName}} 身上拿了 {{k}} 个人头。老大是真会打",
+    "kickedMate": "你踢了 {{name}}，我的双排搭档",
+    "kickedTold": "你把我踢了。至少你跟我说了",
+    "kickedUntold": "你改了个频道主题就把我踢了",
+    "goalMet": "这个赛季达到了战队的期望",
+    "goalMissed": "这个赛季没达到战队的期望",
+    "ignoredCalls": "一晚上你无视了我的指挥 {{ignored}} 次",
+    "followedCalls": "我指挥的你跟了，{{judged}} 个回合里有 {{went}} 个",
+    "overruled": "你否决了我的指挥 {{overruled}} 次",
+    "oldRival": "早就记得 {{clan}}"
+  },
+  "errors": {
+    "unreachable": "Loner-Strike 没有响应。应用还在运行吗？",
+    "fileTooBig": "这个 Career 文件太大，导入不了。"
+  },
+  "coach": {
+    "keepOpenings": "{{name}} 首杀对枪赢了 {{won}} 次，输了 {{lost}} 次。让他先上。",
+    "keepSide": "你们在 {{side}} 方 {{of}} 个回合赢了 {{won}} 个。不管你们在那边怎么打的，都有效。",
+    "keepBest": "{{name}} 打出了 {{k}}-{{d}}。围绕他来打。",
+    "costPlace": "你们 {{deaths}} 次死亡里有 {{count}} 次在 {{place}}。对面知道你们会去那儿。",
+    "costOpenings": "你们 {{of}} 次首杀对枪输了 {{lost}} 次，其中 {{count}} 次是 {{name}}。大多数回合你们都是少一个人在打。",
+    "tryTiming": "他们打 T 的时候，{{of}} 个回合里有 {{count}} 个回合的首杀发生在 {{place}}，时间在 {{from}} 到 {{to}} 之间。在那之前派两个人到位。",
+    "tryForce": "你们强起了 {{count}} 次，全输了。先 ECO，下一回合一起起枪。",
+    "costPlaceAlone": "你们 {{deaths}} 次死亡里有 {{count}} 次在 {{place}}，其中 {{alone}} 次附近没人能补枪。要去就两个人一起去，不然别去。",
+    "costAhead": "你们有 {{count}} 个回合多两个人以上还输了（第 {{rounds}} 回合）。领先的时候守住已有的，让他们来找你们。",
+    "costEcoLoss": "你们有 {{count}} 个全起回合输给了对面的 ECO 或强起（第 {{rounds}} 回合）。别往手枪脸上冲：让他们来撞你们的步枪。",
+    "costPistol": "你们输了手枪局（第 {{round}} 回合）和之后的两个回合。手枪局决定接下来几回合的经济：抱团，买甲。",
+    "costClutches": "他们以一打二甚至更多赢了 {{count}} 次残局（第 {{rounds}} 回合）。对面只剩一个时，一起补枪，别单独拉出去。",
+    "costCalls": "有 {{count}} 次你们没去指挥让你们去的地方，其中 {{lost}} 个回合输了。让去哪就去哪，不然在队伍聊天里说明原因。",
+    "tryTrades": "你们 {{deaths}} 次死亡里有 {{count}} 次没人补枪：附近没人。两人一组，一个在另一个后面几步。",
+    "trySite": "他们打 T 的时候，{{of}} 个回合里有 {{count}} 个打的是 {{site}}，你们守住了 {{held}} 次。在 {{site}} 多放一个人。",
+    "tryPlanSwap": "{{plan}} {{of}} 个回合赢了 {{won}} 个；{{other}} {{otherOf}} 个回合赢了 {{otherWon}} 个。多用 {{other}}。",
+    "tryPlanDrop": "{{plan}} {{of}} 个回合只赢了 {{won}} 个。在练习里用走位演练走一遍，或者在“战术”里改改。",
+    "tryMeetups": "你们方案里有 {{count}} 次会合没赶上：时间点还没练熟。在练习里来一次走位演练会有帮助。",
+    "tryNades": "你们计划的道具有 {{count}} 个丢失误了。在练习里用走位演练把投掷走一遍。",
+    "keepTrades": "你们 {{deaths}} 次死亡里补回了 {{count}} 次。离得近能补枪才能赢回合：保持下去。",
+    "keepEco": "你们在第 {{round}} 回合用 ECO 或强起赢了对面的全起。这样偷下来的一回合能扭转半场。",
+    "keepPistol": "你们赢了手枪局（第 {{round}} 回合）和之后的两个回合。半场就是这么赢的。",
+    "keepPlan": "{{plan}} {{of}} 个回合赢了 {{won}} 个。继续用这个方案。",
+    "keepClutch": "{{name}} 在第 {{round}} 回合赢下 1v{{vs}}。这样的心态能赢下胶着的比赛。",
+    "play": {
+      "costPlace": "你的队伍 {{deaths}} 次死亡里有 {{count}} 次在 {{place}}。{{them}} 知道你们会去那儿。",
+      "costOpenings": "你的队伍 {{of}} 次首杀对枪输了 {{lost}} 次，其中 {{count}} 次是 {{name}}，大多数回合都少一个人在打。",
+      "tryTiming": "{{them}} 打 T 的时候，{{of}} 个回合里有 {{count}} 个回合的首杀发生在 {{place}}，时间在 {{from}} 到 {{to}} 之间。在那之前和一个队友一起到位。",
+      "tryForce": "你的队伍强起了 {{count}} 次，全输了。队伍 ECO 时跟着一起 ECO，下一回合一起起枪。",
+      "keepTrades": "你给队友补了 {{count}} 次枪。路人局就是这么赢的：继续跟紧，随时补枪。",
+      "keepOpenings": "你打的 {{of}} 次首杀对枪赢了 {{won}} 次。继续打，让一个队友紧跟在后面。",
+      "keepClutch": "你在第 {{round}} 回合赢下 1v{{vs}}。队友都倒了你还稳住了。",
+      "keepPlants": "你下了 {{count}} 次包。没人捡包的时候继续去捡。",
+      "keepKd": "你打出了 {{k}}-{{d}}，每回合 {{adr}} 伤害，全队最好。",
+      "costPlaceAlone": "你的队伍 {{deaths}} 次死亡里有 {{count}} 次在 {{place}}，其中 {{alone}} 次附近没人能补枪。要去就带个队友，不然别去。",
+      "costAhead": "你的队伍有 {{count}} 个回合多两个人以上还输了（第 {{rounds}} 回合）。领先的时候架住，让 {{them}} 来找你们。",
+      "costEcoLoss": "你的队伍有 {{count}} 个全起回合输给了 {{them}} 的 ECO 或强起（第 {{rounds}} 回合）。让他们来撞你们的步枪。",
+      "costPistol": "你的队伍输了手枪局（第 {{round}} 回合）和之后的两个回合。手枪局买甲，跟着队友。",
+      "costClutches": "{{them}} 以一打二甚至更多赢了 {{count}} 次残局（第 {{rounds}} 回合）。对面只剩一个时，和队友一起补枪，别单独拉出去。",
+      "costCalls": "有 {{count}} 次你没去队伍指挥让你去的地方，其中 {{lost}} 个回合输了。",
+      "tryTrades": "你的队伍 {{deaths}} 次死亡里有 {{count}} 次没人补枪。离队友近一点，好补枪。",
+      "trySite": "{{them}} 打 T 的时候，{{of}} 个回合里有 {{count}} 个打的是 {{site}}。早点去 {{site}}。",
+      "tryPlanSwap": "{{plan}} {{of}} 个回合赢了 {{won}} 个；{{other}} {{otherOf}} 个回合赢了 {{otherWon}} 个。多跟 {{other}}。",
+      "tryPlanDrop": "{{plan}} {{of}} 个回合只赢了 {{won}} 个。换个打法试试。",
+      "tryMeetups": "方案里有 {{count}} 次会合没赶上。按时到方案的会合点。",
+      "tryNades": "方案里的道具有 {{count}} 个丢失误了。在练习里把投掷学会。"
+    }
+  },
+  "quickLocked": "Career 之夜：地图、机器人和回合数都由这一晚决定。在 Career 里管理。",
+  "league": {
+    "none": "这个 Career 没有联赛赛季。",
+    "note": "八支战队，单循环互相打一次，然后第 8 周按积分榜排位，再打季后赛。",
+    "cols": {
+      "clan": "战队",
+      "played": "场次",
+      "won": "胜",
+      "lost": "负",
+      "rounds": "回合",
+      "roundsInfo": "赢的回合减输的回合：胜场相同时首先用它来排名。"
+    },
+    "rival": "宿敌",
+    "rivalInfo": "和你们有过节的战队：这些晚上观众更多，两边都打得特别来劲。",
+    "cutNote": "前四名进季后赛：第 1 对第 4，第 2 对第 3，然后是决赛。",
+    "week": "第 {{week}} 周",
+    "stage": {
+      "semi": "半决赛",
+      "final": "决赛"
+    },
+    "vs": "vs",
+    "how": {
+      "play": "你亲自上场",
+      "watch": "你观战",
+      "skip": "机器人代打",
+      "quick": "联赛报告",
+      "coop": "和好友一起打（合作）",
+      "noshow": "缺席：判对方获胜",
+      "forfeit": "判负：第二次中途离开"
+    },
+    "queued": "补进度中：接下来由机器人打",
+    "playingNow": "机器人正在打",
+    "waiting": "等待联赛",
+    "admins": "这场比赛在机器人的服务器上停了（{{why}}）。会再试一次，如果一直失败，联赛会根据报告来判定。",
+    "settled": "机器人的服务器没能打完这场比赛，所以联赛根据报告判定了结果。",
+    "yours": "你的联赛之夜",
+    "toPlay": "在你的联赛之夜之后",
+    "levelTitle": "比赛模拟",
+    "levelNote": "联赛里其他比赛怎么打。随时可以改；已经打完的比赛保留结果。",
+    "levels": {
+      "quick": {
+        "name": "快速",
+        "text": "从不运行服务器。其他所有比赛都直接来自联赛报告。"
+      },
+      "light": {
+        "name": "轻度",
+        "text": "只有你自己跳过的那几晚由机器人来打。其余都来自联赛报告。"
+      },
+      "balanced": {
+        "name": "均衡",
+        "text": "你宿敌和你下一个对手的比赛，由机器人在隐藏服务器上一场一场打。其余都来自联赛报告。"
+      },
+      "full": {
+        "name": "完整",
+        "text": "每场比赛都由机器人来打。适合性能强的电脑：每晚大约有半小时机器人在后台打比赛。"
+      }
+    },
+    "levelAlways": "你在游戏里时机器人从不打比赛，你也可以在“首页”暂停它们。",
+    "levelSaved": "比赛模拟：{{level}}。",
+    "saving": "保存中…",
+    "news": "联赛新闻",
+    "noNews": "还没有新闻。第一周的结果出来就会有。",
+    "fromReport": "（来自联赛报告）",
+    "ended": {
+      "champions": "{{league}} 冠军。谁去把积分榜打印出来裱起来。",
+      "final": "{{league}} 亚军。差得太少了，有人专门在论坛发了个帖。",
+      "semi": "在 {{league}} 半决赛出局。",
+      "missed": "没进季后赛。第五名，五味杂陈。",
+      "missedPlace": "没进季后赛：{{league}} {{place}}。"
+    },
+    "goesOn": "在第 {{round}} 回合停下：从那里接着打",
+    "pausedQueued": "等待中（已暂停）",
+    "pause": "暂停联赛比赛",
+    "resume": "继续联赛比赛",
+    "paused": "已暂停。你继续之前不会开始任何联赛比赛。",
+    "resumed": "联赛比赛继续进行。",
+    "pauseNote": "它们在后台运行，你玩的时候从不运行。暂停会停下正在打的那场；之后从最后一个回合接着打。",
+    "pausedNote": "已暂停：积分榜在等它们。"
+  },
+  "scout2": {
+    "matchHabits": "下面是 {{clan}} 的习惯，也就是你联赛之夜的对手：约战没有侦察报告。",
+    "lead": "数值都是真实的机器人设置。你亲眼见过的是准确的；其余是侦察得来的范围。",
+    "people": "可侦察的人",
+    "looking": "在找战队",
+    "nobody": "现在没人在找战队。试训时候选人会出现在 #findclan。",
+    "theirFive": "{{clan}} 的首发五人",
+    "tryoutsOn": "试训：已签 {{count}} 人，第一晚之前需要 {{need}} 人。",
+    "none": "还没有可侦察的人。",
+    "posAim": "{{pos}}，瞄准 {{aim}}",
+    "status": {
+      "seen": "试训时见过",
+      "report": "已侦察",
+      "unknown": "还没侦察",
+      "theirs": "效力于 {{clan}}"
+    },
+    "src": {
+      "seen": "试训时见过。准确。",
+      "report": "来自侦察报告。试训之夜会缩小范围。",
+      "unknown": "只有 #findclan 的帖子。范围很宽。",
+      "theirs": "效力于 {{clan}}。准确。",
+      "yours": "你的选手。准确。"
+    },
+    "yourPos": "你的{{pos}}",
+    "compare": "{{a}} 与 {{b}} 对比",
+    "legend": {
+      "known": "已知",
+      "range": "侦察范围",
+      "needs": "位置要求"
+    },
+    "needs": "这个位置要求 {{n}}",
+    "posNeeds": "{{pos}}要求 {{n}}+",
+    "what": {
+      "aim": "瞄准误差、甩枪、点射",
+      "reflexes": "反应时间",
+      "nerve": "上头、慌乱、残局",
+      "teamwork": "补枪、听从方案",
+      "aggression": "拉枪和前压",
+      "utility": "道具丢得准不准"
+    },
+    "words": {
+      "aim": {
+        "0": "老打空",
+        "1": "能打中身子",
+        "2": "能点头",
+        "3": "甩枪很准"
+      },
+      "reflexes": {
+        "0": "开枪慢",
+        "1": "有点慢",
+        "2": "反应快",
+        "3": "第一枪极快"
+      },
+      "nerve": {
+        "0": "很快就上头",
+        "1": "第四回合就上头",
+        "2": "稳",
+        "3": "1v1 很冷静"
+      },
+      "teamwork": {
+        "0": "独狼",
+        "1": "偶尔补枪",
+        "2": "叫了才补",
+        "3": "每次都补"
+      },
+      "aggression": {
+        "0": "很会藏",
+        "1": "有耐心",
+        "2": "会挑时机",
+        "3": "永远第一个冲"
+      },
+      "utility": {
+        "0": "买了闪不扔",
+        "1": "有一颗好闪",
+        "2": "烟落在该落的地方",
+        "3": "每颗道具都有用"
+      }
+    },
+    "form": "状态",
+    "formNote": "最近 3 晚，根据结果",
+    "noForm": "还没打过",
+    "rising": "上升中",
+    "cooling": "降温中",
+    "deciding": "关键差距",
+    "aimClose": "瞄准差不多。",
+    "decidingLine": "{{stat}} {{a}}，{{name}} 是 {{b}}。",
+    "invite": "邀请参加试训之夜",
+    "report": "获取侦察报告",
+    "habits": "{{clan}} 的习惯"
+  },
+  "practice2": {
+    "thursday": "周四",
+    "headA": "{{day}}是",
+    "scrim": "约战",
+    "scrimTerm": "和另一支战队练习。不计入积分榜；能练你的方案，也会影响状态、士气和你的约战口碑。",
+    "headB": "之夜。",
+    "step1": "在下面约个对手或者选一支陪练战队，",
+    "step2": "走位演练或陪练战队的话，勾选要练的方案；",
+    "step3": "亲自上场或者观战。",
+    "headC": "练过的方案在正式比赛里会打得更好。",
+    "topic": "发帖格式：人数、地区、服务器、地图、水平。禁挂 禁蹲 禁 kevin",
+    "postIn": "在 {{chan}} 发帖",
+    "post1": "[{{tag}}] 求约战 {{day}} 晚9点 5v5 {{map}} {{division}} 水平 我们服 给打 {{foe}} 热身",
+    "post2": "{{clan}} 还打不 {{map}} 你们服",
+    "posted": "已发到 #find-a-scrim。",
+    "offers": "{{day}}的邀约",
+    "offerLine": "{{region}}。{{map}}，{{rounds}} 回合。",
+    "dryOn": "你的首发五人在 {{map}} 上走一遍方案。",
+    "sameClan": "第 {{week}} 周你们会和他们打。双方都会摸清对方。",
+    "booked": "已约好",
+    "noOffers": "本周没有约好的约战。",
+    "setup": "练习设置",
+    "kinds": {
+      "dryrun": {
+        "name": "走位演练",
+        "text": "你的首发五人走一遍方案。没有敌人。熟悉路线、时间点和投掷。"
+      },
+      "scrim": {
+        "name": "约战",
+        "booked": "{{clan}}，{{day}}，{{rounds}} 回合。",
+        "none": "和 #find-a-scrim 里的一支战队打。",
+        "noneWhy": "没有约好的约战：在上面的 #find-a-scrim 发个帖来约一场。"
+      },
+      "spar": {
+        "name": "陪练战队",
+        "text": "一支机器人战队，打法风格由你来选。"
+      }
+    },
+    "like": "模仿 {{clan}}",
+    "fromScouting": "来自侦察",
+    "map": "地图",
+    "mapNote": "练习用下一场比赛的地图。",
+    "drill": "要练的方案",
+    "drillNone": "还没人跑过方案：打完第一晚就会熟悉战术本。",
+    "drillNote": "一个都没勾：会把整本战术都跑一遍。",
+    "start": {
+      "dryrun": "设置好并进入这一晚",
+      "scrim": "设置好并进入这一晚",
+      "spar": "设置好并进入这一晚"
+    },
+    "knows": "熟练度",
+    "knowsNote": "每个选手对每个方案有多熟，0 到 100。越高越能准时到点、按时会合、道具丢得准。走位演练和约战会提高它，方案长时间不用会下降。",
+    "knowsLegend": "绿色数字：你选的方案本周应该能涨多少。红色：太久没用在下降。",
+    "bench_other": "{{name}} 在替补席上，不会提升。",
+    "coachTitle": {
+      "scrim": "教练：上一场约战",
+      "match": "教练：上一场比赛",
+      "practice": "教练：上一次练习",
+      "none": "教练"
+    },
+    "coachWon": "vs {{clan}}，{{map}}，以 {{us}} : {{them}} 获胜",
+    "coachLost": "vs {{clan}}，{{map}}，以 {{us}} : {{them}} 落败",
+    "coachDrew": "vs {{clan}}，{{map}}，{{us}} : {{them}}",
+    "coachNone": "打完第一晚后会有教练笔记。",
+    "scrimPlans": "约战打的是你平常的方案。想练你选的方案，就选走位演练或陪练战队。",
+    "howItWorks": "怎么玩",
+    "bookedLine": "已约好：{{clan}}，{{day}}。",
+    "openFind": "#find-a-scrim 和其他邀约 ›"
+  },
+  "league2": {
+    "nextMatch": "你的下一场比赛",
+    "getReady": "做好准备",
+    "whereWeek": "第 {{week}} / {{weeks}} 周，{{map}}。",
+    "where": {
+      "semi": "半决赛，{{map}}。",
+      "final": "决赛，{{map}}。"
+    },
+    "whereLan": "{{worldLan}}，{{map}}。",
+    "stakes": {
+      "unbeaten": "{{clan}} 整个赛季一场没输。",
+      "winless": "{{clan}} 还一场没赢过。",
+      "top": "{{clan}} 积分榜第一。",
+      "rival": "{{clan}} 是你们的宿敌。"
+    },
+    "endedTitle": {
+      "champions": "冠军",
+      "final": "亚军",
+      "semi": "半决赛出局",
+      "missed": "没进季后赛"
+    },
+    "topFour": "{{n}} 支里前四名晋级",
+    "weekByTable": "第 {{week}} 周：按积分榜",
+    "wonIt": "{{stage}}：{{clan}}",
+    "withoutYou": "没有你参与。",
+    "withoutYouWon": "没有你参与。{{clan}} 夺冠。",
+    "playoffs": "季后赛",
+    "flyOut": "冠军飞赴赛场",
+    "titleDecided": "前四名打季后赛",
+    "worldFinals": "{{worldLan}}",
+    "ballroom": "鹿特丹的一间宴会厅",
+    "semi": "半决赛",
+    "final": "决赛",
+    "groups": "小组赛",
+    "grandFinal": "总决赛",
+    "cutNote": "虚线以上进季后赛。",
+    "mapLabel": "各地区的世界地图，标出通往 {{worldLan}} 的路",
+    "regionsLabel": "地区",
+    "home": "你的地区",
+    "fromThere": "来自这里：{{clans}}。",
+    "regions": {
+      "na": {
+        "name": "北美",
+        "note": "每支战队都有一个 Kevin。有的有俩。"
+      },
+      "sa": {
+        "name": "南美",
+        "note": "网吧按小时收费，所以每回合都在 rush。"
+      },
+      "eu": {
+        "name": "西欧",
+        "note": "一个 vent 服务器里九种语言。全在骂人。"
+      },
+      "ee": {
+        "name": "东欧",
+        "note": "冰冷的房间，烫手的枪管，全队共用一份游戏。"
+      },
+      "as": {
+        "name": "亚洲",
+        "note": "联赛开始以来就没人睡过觉。"
+      },
+      "me": {
+        "name": "非洲和中东",
+        "note": "来电了比赛才开始。"
+      },
+      "oc": {
+        "name": "大洋洲",
+        "note": "他们的 ping 长得像电话号码。照样能赢。"
+      }
+    },
+    "simNow": "比赛模拟：{{level}}。",
+    "toSettings": "Career 设置",
+    "past": {
+      "title": "联赛历史",
+      "line": "{{year}} 年{{season}}：{{w}} 在决赛以 {{ws}}-{{ls}} 击败 {{l}}",
+      "lineLeague": "{{year}} 年{{season}}，{{league}}：{{w}} 在决赛以 {{ws}}-{{ls}} 击败 {{l}}",
+      "before": "你来之前",
+      "founded": "{{league}} 始于 {{year}} 年春季。",
+      "rivalry": "{{a}} 和 {{b}} 已经在 {{finals}} 次决赛中相遇。",
+      "older_other": "还有 {{count}} 个赛季"
+    }
+  },
+  "worldView": {
+    "title": "地区杯",
+    "info": "每个地区在赛季后期都会让最强的四支战队打一场杯赛：先打半决赛，再打决赛和季军赛。冠军和你所在地区的前两名一起飞赴 {{worldLan}}。",
+    "path": {
+      "top": "你的地区有两支战队飞赴 {{worldLan}}：{{top}} 冠军和 {{cup}} 冠军。两个都拿下的话，亚军也能去。",
+      "wildcard": "第 {{week}} 周后在 {{division}} 排第一，你就能拿到 {{cup}} 的外卡，对阵本地区三支最强的战队。打进决赛就能飞赴 {{worldLan}}。",
+      "watch": "你所在地区的强队参加 {{cup}}：按纸面实力是 {{top}} 的前四名。两支决赛队伍飞赴 {{worldLan}}。顶级之下一个级别的第一名能拿到外卡。"
+    },
+    "drawnAfter": "杯赛在第 {{week}} 周后抽签。第 {{semi}} 周打半决赛，之后打决赛。",
+    "youreIn": "你入选了",
+    "how": {
+      "table": "前四名",
+      "wildcard": "外卡",
+      "paper": "纸面最强",
+      "top": "地区最强"
+    },
+    "semi": "半决赛 {{n}}",
+    "final": "决赛",
+    "third": "季军赛",
+    "yourNight": "你的比赛",
+    "star": "核心：{{name}}",
+    "strengthTip": "纸面实力有多强（首发五人的水平，0-100）",
+    "toBeat": "头号劲敌：{{clan}}。",
+    "unknown": "第 {{week}} 周后 {{cup}} 抽签时，才会知道参赛的强队。",
+    "bestOf": "{{region}} 最强",
+    "othersLabel": "其他地区的杯赛",
+    "cupDrawn": "已抽签",
+    "cupSemisOn": "半决赛",
+    "cupFinalOn": "即将决赛",
+    "cupWon": "{{clan}} 夺冠",
+    "cupWonLine": "{{clan}} 赢得 {{cup}}。{{second}} 获得亚军。",
+    "onServer": "由机器人在隐藏服务器上打",
+    "fieldTitle": "谁会飞赴 {{worldLan}}",
+    "fieldSoon": "所有地区杯结束后（顶级联赛还要等决赛结束）确定。",
+    "field": {
+      "champion": "{{top}} 冠军",
+      "runnerUp": "{{top}} 亚军",
+      "cup": "{{cup}} 冠军",
+      "cupRunnerUp": "{{cup}} 亚军",
+      "instead": "顶替你"
+    },
+    "waitingField_other": "你确定参加了，但抽签要等 {{count}} 场还在进行的地区杯比赛。",
+    "waitingFieldMaybe": "如果 {{champion}} 也拿下 {{cup}}，你也能去。比赛还在进行。",
+    "waitingFieldMaybeInCup": "如果你赢下 {{cup}}，或者 {{champion}} 赢下它，你也能去。比赛还在进行。",
+    "settle_other": "不等了：根据报告判定 {{count}} 场比赛",
+    "settling": "判定中…",
+    "settled": "已根据报告判定。",
+    "lanAway": "没有你参与，每个联赛周打一个小组赛日。机器人会像打联赛那样打。",
+    "lanStayed": "你留在家里。比赛在没有你的情况下进行。",
+    "lanChampion": "{{clan}} 是世界冠军。",
+    "historyTitle": "{{worldLan}}",
+    "historyLine": "{{year}} 年{{season}}：{{clan}} 世界冠军，{{second}} 亚军。",
+    "historyCups": "杯赛：{{cups}}。",
+    "youThere": {
+      "champions": "你们夺冠了。",
+      "final": "你们拿了亚军。",
+      "semi": "你们打进了半决赛。",
+      "group": "你们在小组赛出局。"
+    },
+    "irc": {
+      "cupIn": "我们进 {{cup}} 了！！ 四支队 冠军飞去世界总决赛",
+      "flyOut": "世界总决赛！！！ 我们要去了 谁去找下护照",
+      "cupDone": {
+        "won": "我们拿下 {{cup}} 了！！！ ${{prize}} 加奖杯 还有一张机票",
+        "final": "{{cup}} 决赛输了 不过有 ${{prize}} gg",
+        "third": "{{cup}} 第三 ${{prize}} 还行吧",
+        "fourth": "{{cup}} 第四 我们还会回来的"
+      }
+    },
+    "money": {
+      "cupPrize": "{{name}} 奖金"
+    },
+    "site": {
+      "cup": "{{winner}} 赢得 {{cup}}"
+    }
+  },
+  "news": {
+    "cupDrawn": "{{cup}} 抽签结果：{{clans}}。两支决赛队伍飞赴 {{worldLan}}。",
+    "cupDrawnIn": "你入选了 {{cup}}：{{clans}}。夺冠就能飞赴 {{worldLan}}。",
+    "cupWon": "{{clan}} 赢得 {{cup}}，决赛以 {{ws}}-{{ls}} 击败 {{l}}。",
+    "cupWonForfeit": "{{l}} 决赛被判负，{{clan}} 以 {{ws}}-{{ls}} 赢得 {{cup}}。",
+    "cupWonNoShow": "{{clan}} 赢得 {{cup}}：{{l}} 决赛根本没露面。",
+    "cupAbroad": "{{clan}} 赢得 {{cup}}，飞赴 {{worldLan}}。",
+    "worldsField": "{{worldLan}} 参赛队伍：{{clans}}。",
+    "worldChampion": "{{clan}} 是世界冠军。",
+    "win": "{{w}} 在 {{map}} 上以 {{ws}}-{{ls}} 击败 {{l}}。",
+    "rout": "{{w}} 以 {{ws}}-{{ls}} 碾压 {{l}}。谁去看看 {{l}} 还好吗。",
+    "close": "{{w}} 以 {{ws}}-{{ls}} 险胜 {{l}}。没人睡得着。",
+    "upset": "爆冷：{{w}} 以 {{ws}}-{{ls}} 击败 {{l}}。论坛炸了。",
+    "draw": "{{w}} 和 {{l}} 打成 {{ws}}-{{ls}} 平。",
+    "forfeit": "{{l}} 被判负，{{w}} 在 {{map}} 上以 {{ws}}-{{ls}} 击败 {{l}}。",
+    "forfeitFinal": "{{l}} 决赛被判负，{{w}} 以 {{ws}}-{{ls}} 夺冠。",
+    "noShow": "{{l}} 对阵 {{w}} 时根本没露面。判 {{w}} 以 {{ws}}-{{ls}} 获胜。",
+    "noShowFinal": "{{l}} 决赛根本没露面。{{w}} 以 {{ws}}-{{ls}} 夺冠。",
+    "top": "{{clan}} 以 {{won}}-{{lost}} 领跑积分榜。",
+    "unbeaten": "{{clan}} 打了 {{played}} 场依然不败。",
+    "champions": "{{clan}} 是冠军。",
+    "week": "第 {{week}} 周",
+    "rivalLoss": "{{clan}} 以 {{them}}-{{us}} 赢了你们。他们会把这场挂在嘴边好几周。宿敌就此诞生。",
+    "rivalWin": "你们以 {{us}}-{{them}} 险胜 {{clan}}。他们很不服气。宿敌就此诞生。",
+    "promoted": "{{clan}} 升入 {{league}}，拿到 ${{prize}} 奖金。",
+    "relegated": "{{clan}} 降入 {{league}}。没人在议论这事。所有人都在议论这事。",
+    "stayed": "{{clan}} 下赛季继续留在 {{league}}。",
+    "mapsChanged": "{{year}}：联赛地图池调整。新增：{{came}}。移除：{{went}}。",
+    "lastYear": "{{year}}：大家都说这是最后一个辉煌的年头。好好珍惜。",
+    "past": {
+      "lastFinal": "上赛季决赛：{{w}} 以 {{ws}}-{{ls}} 击败 {{l}}。",
+      "dynasty": "联赛 {{seasons}} 个赛季里 {{clan}} 拿了 {{titles}} 个冠军。人人都想当终结他们的那支战队。",
+      "rivalry": "又是 {{a}} 对 {{b}}？他们已经在 {{finals}} 次决赛中相遇。",
+      "retired": "{{name}}（{{clan}}）在 {{year}} 年退役。论坛至今还在争有没有人枪法比他更好。",
+      "rules": "{{year}}：联赛比赛采用 MR{{rounds}}，地图池是 {{maps}}。"
+    }
+  },
+  "pastSeasons": {
+    "title": "往届赛季",
+    "sub": "本赛季之前的每个赛季：最后的名次、精彩的比赛之夜和当时的更衣室。战队的其他往事链接在下面。",
+    "yours": "你的赛季",
+    "none": "你的第一个赛季还没结束。结束后会出现在这里：你的名次、可以回放的精彩之夜，还有当时的更衣室。",
+    "locker": "当时的更衣室（{{season}}）›",
+    "more": "更多往事",
+    "last": "上赛季：{{line}}",
+    "lineNone": "你打完的每个赛季、你来之前的历届联赛冠军，以及 {{worldLan}}。",
+    "open": "所有往届赛季 ›",
+    "links": {
+      "scoreboards": {
+        "name": "计分板截图",
+        "what": "每一晚最终的计分板截图。"
+      },
+      "trophies": {
+        "name": "奖杯",
+        "what": "战队赢得的东西，以及因此解锁的外观。"
+      },
+      "rivals": {
+        "name": "宿敌",
+        "what": "和你们老是碰上的战队的交手记录。"
+      },
+      "stats": {
+        "name": "你的统计文件",
+        "what": "每个赛季的选手、比赛和积分榜，可以导入表格。"
+      },
+      "hall": {
+        "name": "名人堂",
+        "what": "每个 Career 的高光时刻、墓地和终章，在 Career 列表页面里。"
+      }
+    }
+  },
+  "recruit": {
+    "title": "招人",
+    "sub": "新选手怎么加入 {{clan}}，以及现在开放了什么。",
+    "tryouts": "试训",
+    "tryoutsWhat": "来自 #findclan 的候选人。在试训之夜看他们打，或者读一份报告，然后签下他们。",
+    "tryoutsOpen_other": "开放中：{{count}} 个候选人在等。",
+    "tryoutsClosed": "现在关闭。你招进人（创建选手）时会开放，或者换季时有人退役导致战队缺人时开放。",
+    "openTryouts": "打开试训 ›",
+    "transfers": "转会",
+    "transfersWhat": "去挖别的战队的选手。忠诚度、钱和他记得的事决定成不成。",
+    "transfersOpen_other": "开放中：距离阵容锁定还有 {{count}} 周。",
+    "transfersLocked": "阵容已锁定，休赛期才开放。",
+    "transfersOff": "这个 Career 里关闭了：转会属于“完整”鲜活世界的一部分。",
+    "livingWorld": "鲜活世界 ›",
+    "openTransfers": "打开转会 ›",
+    "make": "创建选手",
+    "makeWhat": "在预算内按你的设计来。他会作为候选人加入试训，你在那里签下他。",
+    "makeHere": "见下方。",
+    "openMake": "创建选手 ›"
+  },
+  "tryouts": {
+    "title": "试训",
+    "note": "{{tag}} 的阵容。一支战队要五个人：你加四个。第五个坐替补席。",
+    "noteCoach": "{{tag}} 的阵容。你在场边当教练，所以战队需要五名选手。第六个坐替补席。",
+    "needLeft_other": "你已经签了 {{signed}} / {{need}} 人。第一晚之前再签 {{count}} 人。",
+    "ready": "已签 {{count}} 人。你可以打比赛了；除你之外最多 {{max}} 人。",
+    "candidates": "#findclan",
+    "candidatesNote": "在找战队的人。你还不知道他们的数值：读一份报告，或者办一场试训之夜亲眼看看。",
+    "none": "现在没人在找战队。",
+    "report": "读报告",
+    "night": "试训之夜",
+    "sign": "签下他",
+    "settingUp": "安排中…",
+    "signed": "{{name}} 加入了战队。",
+    "nightOn": "和 {{name}} 的试训之夜在“首页”：亲自上场、观战或者交给机器人。",
+    "oneOn": "“首页”上有一场试训之夜。先打完它再办下一场。",
+    "reportLine": "报告说：最强的是{{best}}，最弱的是{{worst}}。",
+    "tryoutLine": "试训之夜：{{k}} 杀，{{d}} 死（{{us}} - {{them}}）。",
+    "known": {
+      "unknown": "别人对他的评价：粗略猜测。",
+      "report": "来自报告：更接近了，但还不准确。",
+      "seen": "你亲眼看过他打：这些是他真实的数值。",
+      "unknown_f": "别人对她的评价：粗略猜测。",
+      "seen_f": "你亲眼看过她打：这些是她真实的数值。"
+    },
+    "cond": {
+      "starter": "只有让他首发才肯来。",
+      "awp": "只当狙击手才肯来。",
+      "fee": "要 ${{fee}} 交他的网费。",
+      "starter_f": "只有让她首发才肯来。",
+      "fee_f": "要 ${{fee}} 交她的网费。"
+    },
+    "lines": {
+      "0": "找战队 有麦 有自己的服（我哥的）",
+      "1": "找认真的战队 我每天练 6 小时 我妈说是 4 小时",
+      "2": "前 cal 选手 哪个 cal？重要吗",
+      "3": "枪法好 脾气差 枪法还在练",
+      "4": "什么位置都能打 只要是狙",
+      "5": "要 10 点以后打的战队 我要上学",
+      "6": "我们网吧的人头王 一共就 3 个人",
+      "7": "话少 靠谱 耳机是好的"
+    },
+    "irc": {
+      "open": {
+        "0": "现在在 #{{chan}} 聊天",
+        "1": "频道主题：“本周试训 缺 4 个 鼠标自带”"
+      },
+      "topicFull": "频道主题改为：“阵容已满 求约战 私聊队长”",
+      "joined": "{{name}} 加入了战队",
+      "great": "{{name}} 试训打了 {{k}}-{{d}}。赶紧签了，别让别人抢走。",
+      "fine": "{{name}} 试训打了 {{k}}-{{d}}。稳。不吓人，也不差。",
+      "rough": "{{name}} 试训打了 {{k}}-{{d}}。他怪鼠标。那鼠标挺好的。",
+      "reopen": "试训又开了 缺 {{need}} 个 #findclan 挺热闹",
+      "reopenBench": "试训又开了 替补还能加 {{room}} 个 #findclan 挺热闹",
+      "great_f": "{{name}} 试训打了 {{k}}-{{d}}。赶紧签了，别让别人抢走。",
+      "rough_f": "{{name}} 试训打了 {{k}}-{{d}}。她怪鼠标。那鼠标挺好的。"
+    },
+    "sign_f": "签下她"
+  },
+  "scout": {
+    "title": "侦察：{{clan}}",
+    "note": "他们每回合打的什么，来自你们对阵他们的 {{nights}} 晚和他们的 {{matches}} 场联赛。",
+    "onT": "T 方",
+    "onCT": "CT 方",
+    "runs": "{{of}} 个回合里用了 {{runs}} 次，赢了 {{won}} 次",
+    "read": "教练：{{clan}} 打 T 时最常去 {{site}}。你们打 CT 时在 {{site}} 的路口放三个人。"
+  },
+  "seasons": {
+    "spring": "春季",
+    "summer": "夏季",
+    "fall": "秋季",
+    "winter": "冬季"
+  },
+  "moreLeague": {
+    "when": {
+      "thisWeek": "本周",
+      "lastWeek": "上周",
+      "week": "第 {{week}} 周",
+      "long": "{{year}} 年{{season}}，第 {{week}} 周"
+    },
+    "forum": {
+      "title": "联赛论坛和新闻",
+      "sub": "联赛论坛和圈内新闻网站，内容都根据真实发生的事来写。看着玩就行；你永远不用发帖。",
+      "forums": "打开联赛论坛",
+      "division": "{{division}} 级别",
+      "general": "综合讨论",
+      "state": "新帖",
+      "thread": "主题 / 作者",
+      "replies": "回复",
+      "views": "查看",
+      "lastPost": "最后发表",
+      "by": "by",
+      "admin": "admin_Grumpf",
+      "anon": "小道消息",
+      "none": "还没有帖子。联赛里出了事就会有：举报开挂、转会传闻。",
+      "foot": "Powered by vBoard 3.0.1 · 在线用户：{{online}}（{{members}} 位会员，{{guests}} 位游客）",
+      "titles": {
+        "claim": "[{{tag}}] 开挂",
+        "rumor": "传闻：{{name}} 要去 {{them}}？",
+        "yours": "{{them}} 开挂？",
+        "other": "综合讨论"
+      }
+    },
+    "news": {
+      "none": "还没有头条。你的战绩、爆冷、转会、杯赛和举报都会出现在这里。",
+      "comments": "评论",
+      "sub": {
+        "derby": "宿敌之夜。论坛接下来一周只会聊这个。",
+        "result": "{{map}} 上的联赛之夜。",
+        "claim": "管理员会在一周内审查。",
+        "verdict_cleared": "管理员看过录像了。结案。",
+        "verdict_notProven": "什么都没查到。帖子已锁。",
+        "verdict_guilty": "本赛季剩余时间禁赛。",
+        "cup": "八支战队，一天打完，只有一个冠军。",
+        "transfer": "圈内的转会传闻，已证实。"
+      }
+    },
+    "thread": {
+      "title": "主题：“{{title}}”",
+      "sub": {
+        "claim": "你们赢了之后被举报引发的论坛风波。谁都不用发帖：最终由管理员说了算。",
+        "rumor": "转会传闻。半个论坛的人都认识某个认识某人的人。",
+        "yours": "你们对他们的举报，以及管理员的说法。",
+        "other": "来自联赛论坛。"
+      },
+      "admin": "联赛管理员",
+      "guest": "游客",
+      "joined": "注册时间：{{when}}",
+      "posts": "帖子：{{n}}",
+      "goneTitle": "帖子已不存在",
+      "gone": "论坛只保留最近十个帖子。这个已经沉了。",
+      "back": "返回论坛"
+    },
+    "rivals": {
+      "title": "宿敌",
+      "sub": "宿怨来自发生过的事：惜败、爆冷、淘汰赛、转投对面的选手、论坛骂战。不再碰面就会慢慢淡下去。",
+      "noneTitle": "还没有宿敌",
+      "none": "宿怨会自己产生：一场惜败、一次爆冷、一场淘汰赛、一个转投对面的选手、一次开挂举报。打完你的赛季，它们就会出现在这里。",
+      "meter": "宿怨程度",
+      "scale": {
+        "friendly": "友好",
+        "rivals": "对手",
+        "heated": "火药味",
+        "badBlood": "积怨已深"
+      },
+      "tag": {
+        "derby": "德比",
+        "grudge": "宿怨之战",
+        "next": "下一场"
+      },
+      "how": "怎么结下的梁子",
+      "met_other": "交手 {{count}} 次：赢 {{w}}，输 {{l}}",
+      "cools": "每周不碰面就会淡一点",
+      "moments": "难忘时刻",
+      "noMoments": "还没什么难忘的。胶着的比赛和宿敌之夜会成为难忘时刻。",
+      "derbyTitle": "德比之夜",
+      "derby": {
+        "0": "两边都打得特别来劲：心态和攻击性都略有提升，对面也一样。",
+        "1": "更多 HLTV 观众、fragwire 头条和论坛热议。",
+        "2": "前一晚在 #find-a-scrim 里互喷。",
+        "3": "里程碑会变成记忆和奖杯：第一次赢他们、5 连胜。"
+      },
+      "listTitle": "你们的宿敌",
+      "clan": "战队",
+      "h2h": "交手记录",
+      "now": "现在",
+      "word": {
+        "grudge": "宿怨",
+        "derby": "德比",
+        "rivals": "对手",
+        "friendly": "友好：约战伙伴",
+        "quiet": "平静"
+      },
+      "listNote": "同时最多 {{max}} 个。等一段宿怨彻底淡下去，可能会变成友好：他们会第一个回应你的约战帖。",
+      "looks": {
+        "champion": "冠军",
+        "jersey": "穿队服",
+        "sponsor": "有赞助"
+      }
+    },
+    "claim": {
+      "title": "开挂举报：{{name}}",
+      "sub": "{{by}} 说你们以 {{us}} : {{them}} 赢他们那场，{{name}} 开挂了。联赛管理员会在一周内审查。",
+      "subNoScore": "{{by}} 说你们赢他们那场，{{name}} 开挂了。联赛管理员会在一周内审查。",
+      "underReview": "审查中",
+      "verdict": {
+        "cleared": "清白",
+        "notProven": "证据不足",
+        "guilty": "罪名成立"
+      },
+      "steps": "案件经过",
+      "step": {
+        "claim": "举报",
+        "claimText": "{{when}}。{{who}} 先在论坛发帖，然后正式提交申请。",
+        "answer": "你的回应",
+        "answerText": "交录像，或者不交。在下一晚之前回应；不回应的话，录像会自动交上去。",
+        "answerNoDemo": "那一晚没有录像，所以没东西可交。",
+        "sent": "你交了录像。",
+        "notSent": "没交录像。",
+        "review": "管理员审查",
+        "reviewText": "两个管理员来看。他们在下一个比赛周做出决定。",
+        "verdict": "裁决",
+        "verdictText": "清白、证据不足或罪名成立。会发在论坛和 fragwire 上。"
+      },
+      "verdictText": {
+        "cleared": "{{name}} 是清白的。举报方收到了警告。",
+        "notProven": "没查到 {{name}} 有任何问题。大家都站在你这边。",
+        "guilty": "{{name}} 本赛季剩余时间禁赛。"
+      },
+      "demoTitle": "给管理员交录像",
+      "demoText": "Career 录下了那一晚。管理员会用 {{name}} 的视角来看。",
+      "noDemo": "Career 没有录下那一晚，所以没有录像可交。没有录像的话裁决是“证据不足”，大家还是会站在你这边。",
+      "demoName": "{{us}} vs {{them}}，{{map}}，完整比赛",
+      "demoInfo": "{{rounds}} 回合，在你的服务器上录制",
+      "bestProof": "最佳证据",
+      "sentTag": "已交",
+      "send": "交录像",
+      "sending": "提交中…",
+      "dontSend": "什么都不交",
+      "waitSent": "录像在管理员手里了。没别的要做。",
+      "waitNotSent": "没交录像。管理员会在没有录像的情况下决定。",
+      "nobodyCheats": "{{name}} 和你战队里的所有人一样是机器人：Career 里没人开挂。管理员怎么判，取决于你给的证据和你的口碑。",
+      "pm": "私信",
+      "locker": "更衣室",
+      "toThread": "看论坛帖子",
+      "canTitle": "可能的结果",
+      "can": {
+        "cleared": "交了录像。举报适得其反：{{by}} 收到警告，你的口碑上升。",
+        "notProven": "没交录像。被诬告照样对你有利：大家会站在你这边。",
+        "guilty": "只有自定义选手远超联赛水平、又没交任何证据时才会发生。那个选手会被禁赛。"
+      },
+      "delta": {
+        "cleared": "如果判清白：口碑 +8。赞助商和约战伙伴会注意到。",
+        "notProven": "如果证据不足：+1。大家会站在你这边。",
+        "yours": "举报别的战队开挂：管理员查不到问题时 −6。"
+      },
+      "earlier": "以前的案件",
+      "when": "时间",
+      "who": "对象",
+      "result": "结果",
+      "pastWho": "{{name}}，举报方 {{by}}",
+      "pastRes": {
+        "cleared": "清白（录像）",
+        "notProven": "证据不足",
+        "guilty": "罪名成立"
+      },
+      "youAccused": "你举报了 {{them}}",
+      "backfired": "适得其反，−6",
+      "noEarlier": "没有以前的案件。",
+      "noneTitle": "开挂举报",
+      "noneSub": "没人指控你的战队。",
+      "none": "没有针对 {{clan}} 的举报。这种事很少：大胜之后，被你们打败的战队可能会说你们的核心开挂。真发生了会出现在这里和更衣室里，点一下就能回应。",
+      "them": {
+        "title": "举报对方开挂",
+        "text": "只能举报赢过你们的战队，每赛季一次。Career 里没人开挂，所以管理员永远查不到问题：结果只会适得其反。",
+        "button": "举报对方开挂",
+        "busy": "发帖中…",
+        "ask": "举报 {{name}} 开挂？Career 里没人开挂，所以管理员什么都查不到：你会掉 6 点口碑，宿怨升温，整个论坛都会看到。",
+        "ok": "发布举报",
+        "used": "你本赛季的举报次数已经用掉了。",
+        "nobody": "本赛季还没有战队赢过你们。"
+      },
+      "shareBoard": "联赛管理处",
+      "shareCharge": "赛后开挂举报",
+      "shareDemo": "比赛录像"
+    },
+    "rep": {
+      "title": "口碑",
+      "word": {
+        "shady": "可疑",
+        "unknown": "无名",
+        "respected": "受尊敬",
+        "famous": "大名鼎鼎"
+      }
+    },
+    "hltv": {
+      "title": "{{day}}：{{clan}}",
+      "titleNone": "HLTV 观众",
+      "sub": "预计联赛 HLTV 上有约 {{n}} 人观看。",
+      "subNone": "比赛、杯赛和 LAN 之夜会在联赛 HLTV 上吸引观众。现在没有即将到来的比赛。",
+      "versus": "vs",
+      "noNext": "没有即将到来的比赛、杯赛或 LAN 之夜。",
+      "expected": "HLTV 预计观众",
+      "lastCrowd": "看了你们上一晚",
+      "lastTime": "上次 {{n}}",
+      "record": "{{division}} 纪录：{{n}}",
+      "note": "有恩怨、积分榜名次悬而未决、你们口碑高、比分胶着时，观众会更多。",
+      "whyTitle": "为什么这么多人",
+      "whyNone": "有比赛之夜临近时，这里会逐项显示观众来源。",
+      "why": {
+        "base": "{{division}} 的常规观众",
+        "derby": "和 {{clan}} 的德比",
+        "grudge": "宿怨之战：和 {{clan}} 积怨已深",
+        "topTwo": "{{division}} 前两名相遇",
+        "claim": "开挂举报帖",
+        "rep": "你们的口碑：{{word}}",
+        "final": "决赛",
+        "close": "胶着的比赛"
+      },
+      "after": "赛后",
+      "bigTitle": "观众多能涨口碑",
+      "big": "超过 {{n}} 名观众：不论输赢口碑 +3，赢了 +5。",
+      "sponsorTitle": "赞助商的兴趣",
+      "avg": "你们本赛季的观众：",
+      "avgN": "平均 {{n}}",
+      "avgNone": "本赛季还没有观众平均数。",
+      "sponsorText": "赞助商通常从 Main 开始找；观众能吸引到这么多的话，在 {{division}} 也会有赞助商找上门。",
+      "realSponsor": "你们的赞助商每个比赛周付钱（“战队资料”标签页）。",
+      "localName": "一家本地赞助商",
+      "localWants": "每周 ${{pays}}，队服上印他们的标。要求：平均 {{n}}+ 名观众。",
+      "localHas": "每周付 ${{pays}}；队服上印着他们的标。",
+      "sponsors": {
+        "pixelCorner": "Pixel Corner LAN cafe",
+        "byteBarn": "Byte Barn 电脑",
+        "cornerCafe": "Corner Cafe"
+      },
+      "dayTitle": "当天的比赛卡片",
+      "expectedLine": "HLTV 观众：预计约 {{n}} 人",
+      "crowdsTitle": "目前的观众",
+      "match": "比赛",
+      "viewers": "观众",
+      "vs": "vs {{clan}}",
+      "next": "（下一场）",
+      "about": "约 {{n}}",
+      "crowdsNone": "本赛季还没有观众。",
+      "sparkLabel": "{{count}} 晚的观众数，从 {{from}} 到 {{to}}"
+    },
+    "cup": {
+      "title": "周末杯",
+      "sub": "一天，八支战队，单败淘汰，先赢 13 回合。联赛之外：有奖金和口碑，不计入积分榜。",
+      "subNone": "联赛之外的一日杯赛：奖金、口碑和奖杯。不计入积分榜。",
+      "entry": "报名费 ${{n}}",
+      "entryPaid": "已付报名费 ${{n}}",
+      "prizeTag": "奖金 ${{n}} + 奖杯",
+      "prizeBig": "${{n}} + 奖杯",
+      "prizeNote": "冠军：口碑 +6，奖杯柜里添一座奖杯。亚军：${{runner}}。",
+      "offerText": "八支战队，三轮，一天打完。从战队基金出 ${{entry}} 报名（你们有 ${{fund}}）；你们的每一轮都是“本周”里的一晚。冠军拿 ${{prize}}，亚军拿 ${{runner}}。也可以不参加：什么都不会发生。",
+      "join": "报名，${{n}}",
+      "joining": "报名中…",
+      "skip": "不参加",
+      "noFund": "战队基金付不起 ${{n}} 的报名费（只有 ${{fund}}）。",
+      "none": "现在没有杯赛。大约每 {{every}} 周会有一场：会出现在“首页”和更衣室里。",
+      "off": "这个 Career 关闭了周末杯（“设置 > 鲜活世界和事件”）。",
+      "round": {
+        "1": "四分之一决赛",
+        "2": "半决赛",
+        "3": "决赛"
+      },
+      "third": "杯赛季军赛",
+      "roundShort": {
+        "1": "杯赛八强",
+        "2": "杯赛半决赛",
+        "3": "杯赛决赛"
+      },
+      "roundAt": "{{round}}，{{time}}",
+      "winnerOf": {
+        "2": "四分之一决赛 {{n}} 胜者",
+        "3": "半决赛 {{n}} 胜者"
+      },
+      "bots": "机器人代打",
+      "live": "直播中",
+      "yourNight": "你们的比赛：在“首页”",
+      "place": {
+        "won": "你们赢得了 {{name}}！",
+        "final": "你们输了决赛。{{winner}} 夺冠。",
+        "semi": "半决赛出局。{{winner}} 夺冠。",
+        "quarter": "首轮出局。{{winner}} 夺冠。"
+      },
+      "placeShort": {
+        "won": "冠军",
+        "final": "亚军",
+        "semi": "半决赛",
+        "quarter": "八强"
+      },
+      "yoursTitle": "你们的杯赛",
+      "noHistory": "还没打过杯赛。",
+      "every": "大约每 {{every}} 周会有一场新杯赛。已赢得杯赛：{{wins}}。",
+      "toWeek": "你们的杯赛之夜在“首页”",
+      "howTitle": "杯赛日怎么打",
+      "how": {
+        "0": "你们的每一轮都是一晚：亲自上场、观战或交给机器人，和平时一样。",
+        "1": "你打的时候，其他比赛由机器人来打。",
+        "2": "杯赛日很忙：每多打一轮选手就更累。本周的比赛在那之后。",
+        "3": "自己的节奏：这一天会等你。实时：比赛前一天下午 2 点、5 点和晚上 8 点开打。"
+      }
+    },
+    "week": {
+      "restNight": "休息之夜",
+      "rest": "休息",
+      "resting": "休息中…",
+      "restNow": "所有人休息。不花时间。",
+      "restLater": "你开始{{day}}的比赛时过去。",
+      "restLaterNone": "你开始下一晚时，休息之夜就过去了。",
+      "restClock": "一个真正的空闲晚上：按时钟过去。",
+      "rested": "所有人都休息好了。",
+      "restedInstead": "一场约战变成了休息之夜。",
+      "restOn": "休息，然后进入{{day}}",
+      "restInstead": "改成休息",
+      "wornOut_other": "{{names}} 累坏了",
+      "realtimeNote": "实时：这一周按时钟走，所以休息之夜就是一个真正的空闲晚上。"
+    },
+    "tired": {
+      "title": "疲劳程度",
+      "meter": "{{name}} 有多累",
+      "you": "精力充沛。在 Career 里你不会累；你的队友会。",
+      "worn": "累坏了。会打得差一点，直到一个休息之夜恢复大部分。",
+      "wornDay": "累坏了。会打得差一点，直到{{day}}的休息之夜恢复大部分。",
+      "tired": "有点累。几乎看不出来。",
+      "fine": "还好。",
+      "fresh": "精力充沛。",
+      "makesTitle": "什么会让他们累",
+      "makes": {
+        "0": "约战：很累。联赛之夜：有点累。练习之夜或 #pickup 野队局：一点点。",
+        "1": "周末杯那天，每打一轮都算一场比赛。",
+        "2": "外设（一台好显示器）能让人累得慢一点。"
+      },
+      "restTitle": "休息之夜有什么用",
+      "rest": {
+        "0": "每个人的疲劳减少约三分之一。",
+        "1": "自己的节奏：不用等。点“休息”，或者直接开始下一晚，它会自动过去。",
+        "1rt": "实时：按时钟走，前一晚过后一天它就过去了。",
+        "2": "有人累坏了的时候，推掉约战去休息没问题：没人会有意见。"
+      },
+      "chatTitle": "在 {{chan}}",
+      "chatNone": "频道里很安静。",
+      "chatNote": "只是闲聊：不用回。"
+    }
+  },
+  "ladder": {
+    "divisions": {
+      "open": "Open",
+      "main": "Main",
+      "premier": "Premier",
+      "invite": "Invite"
+    },
+    "next": {
+      "up": "升级：下赛季你们在 {{division}} 打。",
+      "down": "降级：下赛季你们在 {{division}} 打。",
+      "same": "下赛季你们留在 {{division}}。"
+    },
+    "start": "开始下赛季",
+    "starting": "正在开始新赛季…",
+    "started": "新赛季开始了。同样的战队，新的赛程。",
+    "history": "打过的赛季",
+    "line": "{{year}} 年{{season}}，{{league}}：8 支中排第 {{place}}，{{won}} 胜 {{lost}} 负，{{ended}}。",
+    "replayNight": "回放：{{what}} vs {{vs}}",
+    "replayTitle": "{{what}} vs {{vs}}，来自之前的赛季",
+    "ended": {
+      "champions": "夺冠",
+      "final": "决赛告负",
+      "semi": "半决赛出局",
+      "missed": "没进季后赛"
+    }
+  },
+  "money": {
+    "title": "战队基金",
+    "note": "每个比赛周：队员每人凑 ${{chip}}（闹别扭的不算），基金用来付这些。",
+    "items": {
+      "server": {
+        "name": "你们的服务器（每周 ${{cost}}）",
+        "text": "没有的话就去对面的服务器打，整周都会有人抱怨 ping。"
+      },
+      "vent": {
+        "name": "Vent（每周 ${{cost}}）",
+        "text": "没有的话战队只能打字指挥。每个人都会更烦躁一点。"
+      }
+    },
+    "sponsors": {
+      "lanCafe": "赞助商：街边那家网吧",
+      "headsets": "赞助商：一个耳机品牌",
+      "hardware": "赞助商：一个硬件品牌"
+    },
+    "sponsorText": "每周付 ${{pays}}。要看成绩。",
+    "lastWeek": "上周",
+    "chipIn": "{{count}} 名队员凑了钱",
+    "drift": "零钱和小额捐款",
+    "sponsor": "{{who}}",
+    "server": "服务器",
+    "vent": "Vent",
+    "no_server": "本周没有服务器",
+    "no_vent": "本周没有 Vent",
+    "broke": "（基金付不起）",
+    "seasonPrize": "{{name}} 的奖金",
+    "leagueEntry": "{{name}} 的报名费",
+    "worldsTrip": "{{worldLan}}：路费和报名费",
+    "worldsPrize": "{{worldLan}} 奖金",
+    "kept": {
+      "server": "服务器保住了。",
+      "vent": "Vent 保住了。"
+    },
+    "dropped": {
+      "server": "服务器没了。去别人的服，忍别人的 ping。",
+      "vent": "Vent 没了。只能打字了。"
+    }
+  },
+  "worlds": {
+    "title": "{{worldLan}}",
+    "invited": "你们打进了 Invite 决赛：受邀参加 {{worldLan}} LAN。机票和报名费要从基金出 ${{cost}}。",
+    "invitedChampion": "你们赢得了 {{top}}：成为你们地区参加 {{worldLan}} LAN 的两支战队之一。",
+    "invitedCup": "你们赢得了 {{cup}}：成为你们地区参加 {{worldLan}} LAN 的两支战队之一。",
+    "invitedCupRunnerUp": "你们打进了 {{cup}} 决赛：成为你们地区参加 {{worldLan}} LAN 的两支战队之一。",
+    "invitedRunnerUp": "你们是 {{top}} 亚军，而冠军又拿下了 {{cup}}，所以第二张门票归你们：你们要去 {{worldLan}} LAN 了。",
+    "invitedField": "你们入围了 {{worldLan}}：受邀参加 LAN。",
+    "invitedCost": "机票和报名费要从基金出 ${{cost}}。",
+    "go": "去 LAN（${{cost}}）",
+    "stay": "留在家里",
+    "stayNote": "留在家里的话，你们的名额会给本地区的下一支战队。这无法撤销。",
+    "stayNoteInstead": "留在家里的话，{{clan}} 会顶替你们参加。这无法撤销。",
+    "stayAsk": "留在家里？你们的名额会给本地区的下一支战队，LAN 会在没有你们的情况下开始。以后不能改。",
+    "stayAskInstead": "留在家里？你们的名额会给 {{clan}}，LAN 会在没有你们的情况下开始。以后不能改。",
+    "stayOk": "确定留在家里",
+    "short": "基金只有 ${{fund}}，路费要 ${{cost}}。先赢点钱，或者留在家里。",
+    "note": "八支战队，分两个四队小组（组内单循环），每组前两名进半决赛，然后是决赛。半决赛和决赛 BO3，地图通过 BP 决定。",
+    "vetoTitle": "对阵 {{clan}} 的地图 BP",
+    "vetoNote": "双方各禁一张图，你们先禁。剩下的三张按抽签顺序打。",
+    "struck": "{{clan}} 禁了 {{map}}",
+    "strike": "禁用 {{map}}",
+    "group": "{{g}} 组",
+    "stage": {
+      "semi": "半决赛",
+      "final": "决赛"
+    },
+    "done": {
+      "go": "行李打包好了。宴会厅见。",
+      "stay": "你们留在家里。LAN 照常进行。",
+      "strike": "已禁用 {{map}}。"
+    },
+    "ended": {
+      "champions": "世界冠军。${{prize}} 奖金，这事大家能念叨一辈子。",
+      "final": "世界亚军。${{prize}}，外加一个感叹就差那么一点的论坛帖。{{champion}} 捧走了奖杯。",
+      "semi": "半决赛出局。${{prize}}。{{champion}} 夺冠。",
+      "group": "小组赛出局。自助餐不错。{{champion}} 夺冠。"
+    },
+    "titleLast": "{{worldLan}}：最后一届大型 LAN"
+  },
+  "talk": {
+    "raw": "{{text}}",
+    "orType": "或者自己打字回答",
+    "sayTo": "对 {{name}} 说点什么",
+    "send": "发送",
+    "counted": "算作：{{choice}}",
+    "away": "{{name}} 不在",
+    "typing": "{{name}} 正在输入…",
+    "aiHint": "他们会用预设台词回答。打开 AI 对话，他们就能回应你实际打的字。",
+    "aiHintLink": "AI 对话",
+    "w": {
+      "warm": [
+        "哈哈 谢了兄弟",
+        "感谢",
+        "稳 我们能行",
+        "<3",
+        "有你在真好",
+        "我也是 今晚干就完了"
+      ],
+      "cold": [
+        "哦",
+        "你说是就是吧",
+        "随便",
+        "行。",
+        "再说吧",
+        "嗯"
+      ],
+      "hurt": [
+        "哇 行",
+        "冷静点兄弟",
+        "没必要吧",
+        "好的 记住了",
+        "靠 行吧",
+        "又不是我的锅"
+      ],
+      "ask": [
+        "不知道 也许？",
+        "应该吧",
+        "好问题 lol",
+        "约战完再问我",
+        "说实话不确定",
+        "看其他人吧"
+      ],
+      "plain": [
+        "嗯",
+        "lol",
+        "确实",
+        "对头",
+        "+1",
+        "ok",
+        "brb 去吃饭",
+        "今晚在不在？"
+      ],
+      "fedup": [
+        "现在别烦",
+        "别跟我说话",
+        "……",
+        "走开",
+        "懒得理你",
+        "我非得回吗"
+      ]
+    }
+  },
+  "make": {
+    "title": "创建选手",
+    "note": "{{budget}} 点分配到五项技能，所以别人分享的选手不会是超人。侵略性是风格不是技能：不花点数。",
+    "name": "名字",
+    "age": "年龄",
+    "pos": "位置",
+    "gun": "枪",
+    "bio": "简介",
+    "bioPlaceholder": "拿沙鹰的那个瑞典人",
+    "save": "保存为 .lsplayer 文件",
+    "add": "带他去试训",
+    "bringTitle": "导入别人的",
+    "bringNote": "别人做的选手或阵容（.lsplayer、.lsroster）会作为候选人进入 #findclan，和其他人一样，要看他们打过才知道水平。",
+    "import": "导入选手或阵容文件",
+    "brought": "#findclan 里来了 {{count}} 个新人。",
+    "rivalTitle": "用阵容建一个战队",
+    "rivalNote": "别人做的 .lsroster 会在下赛季加入你的联赛，顶替最弱战队的位置。",
+    "importRival": "把阵容导入为对手战队",
+    "rivalAdded": "加进来了。下赛季他们就在你的联赛里。",
+    "left_other": "还剩 {{count}} 点。",
+    "over_other": "超出预算 {{count}} 点。",
+    "add_f": "带她去试训"
+  },
+  "recordings": {
+    "title": "录像",
+    "now": "已录 {{count}} 晚，{{mb}} MB。",
+    "keep": "保留最近（晚）",
+    "cap": "最多（MB）",
+    "note": "决赛、半决赛和 {{worldLan}} 的比赛总会保留。超出上限时先删最旧的；它们的结果、计分板和教练笔记会留着。",
+    "save": "保存",
+    "saved": "录像设置已保存。"
+  },
+  "fate": {
+    "title": "失利代价",
+    "note": "输一场要付出多少代价。现在选好：之后只能调得更轻松，不能调得更难。",
+    "levels": {
+      "relaxed": {
+        "name": "轻松",
+        "text": "输了一晚？重打。打到一半停了的那晚可以从头来。"
+      },
+      "standard": {
+        "name": "标准",
+        "text": "结果算数。打到一半停了的那晚从停下的地方继续，就像当年联赛处理掉线那样。"
+      },
+      "hardcore": {
+        "name": "硬核",
+        "text": "只有一个 Career，每一步后自动保存，没有副本。一晚的比赛中途离开两次就判负。赛季结束时战队可能解散：连续两个赛季在 Open 垫底；一个赛季里有 5 个比赛周付不起账单且赛季结束时仍没钱；或者跟你一起上场的四个人里有三个在同一个休赛期离开。"
+      }
+    },
+    "hardcoreWarn": "硬核之后不能再开启。战队解散时会有一座纪念碑，由你选择：就此结束，或者以标准继续，但不再有徽章。",
+    "easeTo": "改为{{level}}",
+    "easeAsk": "把这个 Career 改为{{level}}？",
+    "easeHardcoreAsk": "把这个 Career 改为{{level}}？硬核徽章会永久消失：硬核不能再开回来。",
+    "easeOk": "改为{{level}}",
+    "eased": "这个 Career 现在是{{level}}了。",
+    "badgeLost": "曾是硬核",
+    "badgeFell": "倒下过一次",
+    "badgeLostInfo": "硬核直到 {{year}} 年{{season}}。",
+    "transfer": "转移到另一台电脑…",
+    "transferAsk": "生成这个 Career 的转移文件？硬核 Career 没有副本：这个文件是继续玩的唯一方式，文件一生成，Career 在这台电脑上就停止。在另一台电脑上导入它。一起带走的：Career 和它过去的赛季、人物照片、录像、计分板截图，以及你战队网站的横幅和音乐。留在这里的：在“形象”里选的皮肤工作室皮肤（那些人会换回基础模型），以及合作好友的链接（从新电脑重新邀请他们）。另一台电脑需要自己的游戏、地图和 AI 下载。",
+    "transferOk": "生成转移文件",
+    "transferring": "正在生成文件…",
+    "transferred": "转移文件已保存。在另一台电脑上导入它就能继续。",
+    "transferredTo": "转移文件已保存为 {{file}}。在另一台电脑上导入它就能继续。",
+    "transferKept": "转移文件保存在这个 Career 的文件夹里。可以从 Career 页面或它的“更多”菜单再次保存。",
+    "saveAgain": "再次保存转移文件",
+    "savingFile": "正在保存文件…",
+    "movedTitle": "这个 Career 已转移",
+    "movedText": "它的转移文件已经生成，所以现在在另一台电脑上玩。如果文件丢了，在这里再保存一次。删除这个 Career 也会删除这里保留的转移文件，所以在另一台电脑导入之前，先留一份保存好的副本。",
+    "movedOnlyHere": "转移文件还没有保存到别的地方。删除这个 Career 之前先保存它。",
+    "lastStop": "硬核：这晚已经离开过一次。再离开就判负。崩溃不算。",
+    "noStartOver": "这一档下结果算数：从停下的地方继续。",
+    "forfeited": "判负：这晚第二次离开，联赛把胜利判给了对面战队。",
+    "replay": "重打这一晚",
+    "replayAsk": "重打这一晚？它改变的一切都会退回：比分、积分榜、更衣室、钱。本周其他战队的结果也会重新打。",
+    "replayed": "已退回到这一晚开打之前。",
+    "graveyard": "墓地",
+    "graveyardNote": "没能撑下去的硬核战队。打开一个看它的纪念碑。",
+    "memorial": "谨此纪念",
+    "finished": "结束于 {{year}} 年{{season}}",
+    "ended": "消失于 {{year}} 年{{season}}",
+    "how": {
+      "relegated": {
+        "short": "被联赛除名",
+        "text": "连续两个赛季在 Open 垫底。管理员把 {{clan}} 从联赛除名，频道从此安静了。"
+      },
+      "broke": {
+        "short": "钱花光了",
+        "text": "一周又一周，基金付不起账单，赛季结束时还是付不起。先没了服务器，再没了 Vent，最后没了 {{clan}}。"
+      },
+      "walkout": {
+        "short": "阵容走光了",
+        "text": "跟你一起上场的四个人里有三个在同一个休赛期离开。{{clan}} 只剩一个没人的战队标签。"
+      }
+    },
+    "why": {
+      "walkout": "离开的人：{{names}}。",
+      "broke": "上赛季有 {{count}} 个比赛周没付账，最后一周也是。基金最后剩 {{fund}}。",
+      "relegated": "前一个赛季在 Open 排第 {{before}}（共 {{clans}} 队），之后排第 {{place}}（共 {{clans}} 队）。"
+    },
+    "seasons": "赛季",
+    "record": "比赛胜 - 负",
+    "titles": "冠军",
+    "best": "最好成绩",
+    "bestLine": "{{division}}，第 {{place}} 名",
+    "players": "最后的阵容",
+    "moments": {
+      "title": "高光时刻",
+      "none": "没什么值得记住的大场面。这也是故事的一部分。",
+      "bigWin": "在 {{map}} 上 {{us}} - {{them}} 赢下 {{vs}}",
+      "closeWin": "在 {{map}} 上 {{us}} - {{them}} 对 {{vs}}，一直咬到最后几回合",
+      "ace": "{{who}} 在 {{map}} 上对 {{vs}} 一人拿下五杀",
+      "clutches": "{{who}} 在 {{map}} 上对 {{vs}} 赢了 {{count}} 个残局"
+    },
+    "whatNow": "接下来呢？",
+    "whatNowText": "在硬核下，到这里就结束了。或者以标准继续，就像当年论坛发了讣告后有些人做的那样：纪念碑留着，硬核徽章永久消失。",
+    "goOn": "以标准继续",
+    "goOnAsk": "以标准继续？硬核徽章会永久消失。纪念碑留在 Career 里。",
+    "wentOn": "战队继续。新赛季开始。",
+    "restInPeace": "或者就停在这里：纪念碑会留在 Career 页面的墓地里。",
+    "downloadedUnchecked": "转移文件正在下载到这台设备。浏览器不会告诉应用下载何时完成，所以想确认文件完整，用“检查下载”并选中那个文件。",
+    "checkDownload": "检查下载",
+    "checking": "正在检查文件…",
+    "checkedOk": "下载的转移文件是完整的。它现在算作已保存的副本，删除这个 Career 时不会再提醒。",
+    "checkNone": "没有选择文件。",
+    "checkIncomplete": "这个文件不完整（可能还没下载完）。重新保存转移文件。",
+    "checkNotTransfer": "这不是转移文件。选择你为这个 Career 下载的 .lscareer 文件。",
+    "movedDownloaded": "你下载了转移文件，但浏览器不会告诉应用下载是否完成。检查一下下载，让应用知道它已保存，或者重新保存。",
+    "movedDownloadedComputer": "转移文件下载到了手机或平板上，但应用无法确认下载是否完成，而且它没有保存在别的地方。在那台设备上检查下载，或者在这里保存文件。"
+  },
+  "warnings": {
+    "relegation": {
+      "title": "再垫底一个赛季，联赛就要把你除名了。",
+      "text_other": "上赛季在 Open 倒数 {{count}} 名之内，现在排第 {{place}}（共 {{clans}} 队）。再在那个位置结束，管理员就会把战队除名。",
+      "irc": "admin: 提醒一下，连续两次在 Open 垫底的战队会失去名额。你们在名单上"
+    },
+    "broke": {
+      "title": "基金付不起账单了。",
+      "text_other": "本赛季已有 {{count}} 个比赛周没付服务器或 Vent 的钱（基金现在是 {{fund}}）。一个赛季 {{limit}} 周没付账、赛季结束时还没钱，战队就完了。",
+      "irc": "服务器的账单被退回来了。还没人敢明说"
+    },
+    "walkout": {
+      "title": "阵容快要走光了。",
+      "text": "{{names}} 在看别的战队。休赛期走掉三个，战队就完了。",
+      "irc": "有人看到你们两个在别的战队频道里挂着"
+    },
+    "leaving": {
+      "title": "有人想走。",
+      "text": "除非情况好转，{{names}} 会在休赛期离开：一场胜利、上场时间、一句好话都行。",
+      "irc": "{{names}} 把离开消息改成了“求队”"
+    },
+    "billsDue": {
+      "title": "基金付不起下周的账单。",
+      "text": "现在有 {{fund}}，而你留着的服务器和 Vent 每个比赛周要 ${{bills}}。硬核下先付账单，再轮到大家凑钱：少花点，或者砍掉点什么。",
+      "irc": "这个月服务器谁出钱？替朋友问的"
+    },
+    "slipping": {
+      "title": "士气在崩。",
+      "text_other": "{{names}} 再来一个糟糕的周就想走了。硬核下，老输的战队会留不住人。一场胜利、上场时间或一句好话都能扭转局面。",
+      "irc": "上一把打完没人打 gg"
+    },
+    "noShows": {
+      "title": "缺席会记在你头上。",
+      "text": "这个 Career 已经缺席 {{count}} 次。联赛记着，#clan 里的每个人也记着。",
+      "irc": "联赛帖子里有人问你们战队还在不在"
+    }
+  },
+  "clock": {
+    "title": "节奏",
+    "note": "想什么时候玩就什么时候玩，或者按真实时间：联赛之夜定时开打，就像真正的联赛。",
+    "paces": {
+      "own": {
+        "name": "自己的节奏",
+        "text": "你打的时候那一晚才发生。停一个月再回来，什么都没变。"
+      },
+      "realtime": {
+        "name": "实时",
+        "text": "联赛之夜在你选的晚上、你定的时间。错过一次就判负，当年联赛就是这样。之后可以换成自己的节奏，但不能换回来。"
+      }
+    },
+    "nights": "联赛之夜",
+    "time": "时间",
+    "pickNights": "每周选一到三个晚上。",
+    "badgeLost": "曾是实时",
+    "toOwn": "换成自己的节奏",
+    "toOwnAsk": "把这个 Career 换成自己的节奏？每晚不再有固定时间。实时徽章会永久消失：不能再换回来。",
+    "toOwnDone": "这个 Career 现在是自己的节奏了。",
+    "onNow": "进行中",
+    "inDays": "{{d}} 天 {{h}} 小时后",
+    "inHours": "{{h}} 小时 {{m}} 分钟后",
+    "inMinutes": "{{m}} 分钟后",
+    "moved": "（已改期）",
+    "scrimAnyTime": "在 IRC 里约好的：联赛之夜之前随时都能打。联赛之夜开始时还没打，就黄了。",
+    "fellThrough": "黄了：联赛之夜先到了。",
+    "opensAt": "{{time}} 开放，提前 15 分钟。在预定时间 15 分钟内开打，否则判负。",
+    "auto": "来不了？让机器人按时去打（替补顶你的位置）。",
+    "autoOn": "机器人会按时去打。",
+    "autoOff": "你自己上场。",
+    "askMove": "申请改期（本赛季还剩 {{left}} 次）",
+    "moveTo": "新时间",
+    "ask": "问问他们",
+    "asking": "询问中…",
+    "moveYes": "他们同意了。这一晚已改期。",
+    "moveNo": "他们不同意。时间不变（这次申请照样算数）。",
+    "moveTooLate": "来不及申请改期了：至少要提前三天申请。",
+    "moveRules": "至少提前三天申请，每个赛季三次，只能改到一周以内的时间。对面战队可以拒绝。",
+    "yourNights": "你的联赛之夜：{{days}} {{time}}。",
+    "vacation": "休假",
+    "vacationNote": "至少提前两天宣布。期间的联赛之夜会顺延到休假之后。本赛季还剩 {{left}} 天。",
+    "vacationLine": "{{from}} 到 {{to}} 不在",
+    "from": "从",
+    "to": "到",
+    "takeVacation": "开始休假",
+    "vacationSet": "休假已安排。战队在 #clan 里跟你说了拜拜。",
+    "reminders": "提醒",
+    "remindersNote": "每个联赛之夜开始前 30 分钟和开始时弹出桌面通知。加一个 Discord Webhook，手机上也能收到。链接只留在这台电脑上：导出的 Career 不会带走它。",
+    "discordLink": "Discord Webhook 链接",
+    "discordSave": "保存",
+    "discordSaved": "提醒也会发到 Discord。",
+    "discordOn": "提醒也会发到一个 Discord 频道。",
+    "discordOff": "停止",
+    "discordRemoved": "不再发 Discord 提醒。",
+    "noShows_other": "这个 Career 已缺席 {{count}} 次。"
+  },
+  "kick": {
+    "open": "把 {{name}} 踢出战队…",
+    "how": "{{name}} 怎么知道这件事？",
+    "tell": "先告诉他",
+    "topic": "直接改频道主题",
+    "note": "告诉他更厚道：他的朋友更能接受，他也不太会记仇。有些被踢的人从此消失。有些会加入你联赛里的另一个战队，而且什么都记得，包括你们的战术。",
+    "kicking": "踢出中…",
+    "wentGone": "{{name}} 走了。",
+    "wentRevenge": "{{name}} 走了。而且已经在 #find-a-scrim 里说话了。",
+    "left": "已不在战队。",
+    "nowIn": "现在效力于 {{clan}}。",
+    "irc": {
+      "tellYou": "嘿。这话不好说，但我们打算换个方向。你出局了。抱歉兄弟",
+      "tellHim": "哇。行。都这样了。随便",
+      "tellClan": "{{name}} 已被移出战队名单",
+      "topic": "主题已更改：阵容：除了 {{name}} 都在。周日试训",
+      "findsOut": "呃。我是被频道主题踢了？？认真的？",
+      "mateSad": "真难受。他是我搭档",
+      "mateAngry": "你连说都不跟他说一声？够冷血的",
+      "relieved": "说实话早该这样了",
+      "joined": "刚进了 {{clan}}。服务器上见。我知道你们怎么打",
+      "traitor": "{{name}} 进了 {{clan}}。叛徒",
+      "gone": "{{name}} 设置离开：“退役了。gg”",
+      "released": "lol {{clan}} 为了给 {{name}} 腾位置把我踢了。求队，私聊我",
+      "taunt": {
+        "0": "等不及打 {{map}} 了。你们要报的每个点我都知道",
+        "1": "还在打那套老东西？我们准备好了",
+        "2": "替我跟你们突破手问个好。还在探同一个角？"
+      },
+      "mateSad_f": "真难受。她是我搭档",
+      "mateAngry_f": "你连说都不跟她说一声？够冷血的"
+    },
+    "tell_f": "先告诉她",
+    "note_f": "告诉她更厚道：她的朋友更能接受，她也不太会记仇。有些被踢的人从此消失。有些会加入你联赛里的另一个战队，而且什么都记得，包括你们的战术。"
+  },
+  "takeover": {
+    "title": "或者接手一个战队",
+    "note": "成为联赛里现有战队的队长。每个战队的队员都对你有各自的期望。",
+    "rank": "纸面排名第 {{rank}}（实力 {{strength}}）",
+    "styles": {
+      "rush": "爱 rush",
+      "awp": "重狙",
+      "slow": "慢节奏默认",
+      "fakes": "爱打假动作",
+      "plain": "中规中矩"
+    },
+    "goals": {
+      "win": {
+        "label": "强队。",
+        "text": "期望：拿下联赛冠军。"
+      },
+      "playoffs": {
+        "label": "中游战队。",
+        "text": "期望：打进季后赛。"
+      },
+      "surprise": {
+        "label": "地区黑马。",
+        "text": "期望：赢一个不该赢的对手。"
+      },
+      "notLast": {
+        "label": "苦苦挣扎。",
+        "text": "期望：别垫底。"
+      }
+    },
+    "stars": "最强选手：{{stars}}",
+    "take": "接手 {{name}}",
+    "expects": "这个赛季战队期望：",
+    "judgedMet": "{{year}} 年{{season}}：{{goal}} 达成。",
+    "judgedMissed": "{{year}} 年{{season}}：{{goal}} 没达成。",
+    "irc": {
+      "joined": "你现在是 {{clan}} 的队长",
+      "wary": "所以你就是新来管事的。走着瞧",
+      "hello": {
+        "0": "欢迎。战术别改太多拜托",
+        "1": "嘿队长。什么时候练"
+      },
+      "goal": {
+        "win": "主题：新队长。目标不变：拿下联赛冠军",
+        "playoffs": "主题：新队长。进前四，不然拉倒",
+        "surprise": "主题：新队长。去毁掉谁的赛季吧",
+        "notLast": "主题：新队长。别垫底就行 ok"
+      },
+      "met": {
+        "win": "做到了。早说了我们能拿冠军",
+        "playoffs": "季后赛。说到做到",
+        "surprise": "谁都没想到。我们想到了",
+        "notLast": "没垫底！小胜也是胜"
+      },
+      "missed": {
+        "win": "我们本该拿冠军的。怎么回事",
+        "playoffs": "没进季后赛。这样不行",
+        "surprise": "又一个像样的对手都没赢",
+        "notLast": "垫底。好。真好"
+      }
+    }
+  },
+  "people": {
+    "title": "选手",
+    "note": "世界生成的选手里女性占多少：候选人、其他战队，所有没写进剧情的人。战队聊天、AI 对话、游戏里的文字和他们的声音都随之变化。",
+    "written": "之后可以在 Career 设置里改。写进剧情的人保持原样：Hiisi 和 Rampage Gaming 都是男性，Ascension 的选手除了 Mara 也都是男性。",
+    "fromNow": "只改变从现在起生成的选手：候选人、其他战队和所有新人。你现在的队友和你已经认识的人保持原样。",
+    "saving": "正在保存男女比例…",
+    "slider": "男女比例",
+    "men": "男",
+    "women": "女",
+    "value": "女性 {{women}}%，男性 {{men}}%"
+  },
+  "rivals": {
+    "title": "对手强度",
+    "note": "其他战队有多强，是一条曲线：底层弱一些，顶层强一些，所有人随赛季和年份进步。",
+    "later": "从现在起调整曲线：你接下来遇到的战队、他们进步多快，以及在温和下，最强的人能打到多高。已经发生的不变。",
+    "gentle": {
+      "name": "温和",
+      "text": "底层战队更弱，技术提升更慢，最顶层也削弱了，包括 {{worldLan}}，让最强的队伍也够得着。"
+    },
+    "normal": {
+      "name": "普通",
+      "text": "按设定的联赛：战队每周进步一点点，每年再涨一点。"
+    },
+    "steep": {
+      "name": "强劲",
+      "text": "一开始就更强，越往上越难，对手也一直在变强。"
+    },
+    "changed": "从现在起对手强度为{{name}}。"
+  },
+  "role": {
+    "title": "你的角色",
+    "note": "谁管理战队、你从哪个位置开始、谁来指挥。",
+    "awpSwapAsk": "{{name}} 是你们的狙击手，一支队伍只有一个。你拿 AWP，让 {{name}} 改打{{pos}}？",
+    "awpSwapOk": "我拿 AWP",
+    "coachNoBench": "替补席上没人。作为教练你不上场，所以战队需要五名选手：下一晚之前在试训里再签一个。",
+    "kindLabel": "你的角色",
+    "kinds": {
+      "player": {
+        "name": "队长",
+        "text": "你管理战队，并作为五人之一上场。"
+      },
+      "coach": {
+        "name": "教练",
+        "text": "你在场边管理战队：你的五个人上场，你观战或者交给机器人。"
+      }
+    },
+    "pos": "初始位置",
+    "posInfo": "你在每个方案里的起点：方案里那一类的小组归你，其余由机器人负责。两晚之间可以改。",
+    "caller": "谁指挥",
+    "callerInfo": "你来指挥，或者让一名队员指挥。指挥决定方案怎么收尾，每回合告诉你站哪，并指挥转点。",
+    "youCall": "你指挥",
+    "howToCall": "{{name}} 指挥。游戏里说“how about rush b”是建议一个方案（他可能拒绝），“lets do rush b”是推翻他的决定（会照你的来，他也会记住）。",
+    "saved": "已保存，下一晚生效。",
+    "went": "{{judged}} 个回合里你有 {{went}} 个去了指挥让你去的位置。",
+    "suggested_other": "{{count}} 次建议，采纳了 {{taken}} 次。",
+    "overruledLine_other": "你推翻了他 {{count}} 次。",
+    "irc": {
+      "ignored": "我让你去哪你都去了别的地方，{{ignored}} 次了。我还指挥个啥",
+      "followed": "今晚打得好。我要你在哪你就在哪",
+      "overruled": "你推翻了我 {{overruled}} 次。要不你来指挥",
+      "callerBenched": "{{name}} 现在坐替补，所以我来指挥。想换人就说",
+      "callerLeft": "{{name}} 走了，所以现在我来指挥。想换人就说",
+      "callerFriend": "{{name}} 现在是真人上场，不是机器人了，所以我来指挥。想换人就说",
+      "callerBenchedYou": "我坐替补了，没法指挥。现在你来，或者去战队页面选个人"
+    },
+    "howToCall_f": "{{name}} 指挥。游戏里说“how about rush b”是建议一个方案（她可能拒绝），“lets do rush b”是推翻她的决定（会照你的来，她也会记住）。",
+    "overruledLine_f_other": "你推翻了她 {{count}} 次。",
+    "easiest": "第一次玩 Career 最容易的位置。",
+    "recommendedBot": "推荐第一次玩 Career 时选。",
+    "trailWhy": "路线指引：冻结时间里，你在方案中的路线会显示在地上。学方案的时候很方便；熟了就关掉。",
+    "change": "更改…",
+    "done": "完成",
+    "lineCaller": "{{name}} 指挥",
+    "readsGame": "意识",
+    "reads": {
+      "sharp": "敏锐",
+      "average": "一般",
+      "raw": "生疏"
+    },
+    "callStyle": "风格",
+    "styles": {
+      "aggressive": "激进",
+      "careful": "谨慎",
+      "creative": "有创意"
+    },
+    "readInfo": "来自技术、指挥经验和团队配合。每指挥一个回合，指挥经验就涨一点。风格取决于这名选手喜欢怎么打。"
+  },
+  "practice": {
+    "title": "练习",
+    "note": "机器人靠练习学会方案。熟练的方案：准时到位，在集合点互相等，道具落在该落的地方。",
+    "dryRun": "走位演练",
+    "dryRunText": "你的五个人在下一场比赛的地图上走一遍你的方案，没人还手。学方案最快。",
+    "addDryRun": "安排一次走位演练",
+    "spar": "练习赛",
+    "sparText": "在下一场比赛的地图上，和你的陪练战队打 12 个回合，他们按你选的风格打。",
+    "styleLabel": "他们的打法",
+    "styles": {
+      "rush": "爱 rush",
+      "awp": "重狙",
+      "slow": "慢节奏默认",
+      "fakes": "爱打假动作",
+      "plain": "中规中矩",
+      "rival": "你的宿敌"
+    },
+    "addSpar": "安排一场练习赛",
+    "added": "已安排为下一晚。",
+    "onNow": "有一个练习之夜还没打：先上场、观战、交给机器人，或者取消它。",
+    "callOff": "取消",
+    "dryRunRules": "{{rounds}} 个回合走你的方案，对面站着不动。",
+    "sparRules": "{{rounds}} 个回合全部打完：{{line}}。",
+    "sparClan": "陪练战队",
+    "sparLine": {
+      "rush": "{{clan}} 每回合都 rush",
+      "awp": "{{clan}} 全员架狙",
+      "slow": "{{clan}} 打慢节奏默认",
+      "fakes": "{{clan}} 每隔一回合打一次假动作",
+      "plain": "{{clan}} 中规中矩地打",
+      "rival": "{{clan}} 模仿你的宿敌 {{rival}} 的打法",
+      "rivalNone": "{{clan}} 模仿你的宿敌的打法"
+    },
+    "knowsTitle": "每个方案的熟练度",
+    "knowsNone": "还没人跑过方案。每个方案在练习之前都是 {{start}}/100。",
+    "recordTitle": "今晚的方案",
+    "recordNote": "按方案统计你的回合：打得怎么样、集合成功几次、道具落对几颗。",
+    "recordRounds": "{{rounds}} 回合赢了 {{won}} 个",
+    "recordMeets": "集合 {{meets}} 次成功 {{met}} 次",
+    "recordThrows": "计划的 {{thrown}} 颗道具扔出了 {{good}} 颗",
+    "irc": {
+      "dryRun": "走位演练完了。走了 {{plans}} 套方案，集合 {{meets}} 次成功 {{met}} 次，{{thrown}} 颗雷落对 {{throws}} 颗"
+    }
+  },
+  "era": {
+    "irc": {
+      "farewell": "我就到这了兄弟们。新工作，现实生活，你懂的。玩得很开心。gg"
+    },
+    "finaleKicker": "{{year}} 年冬季",
+    "finaleTitle": "终章",
+    "finaleText": "这是故事的最后一个赛季。{{clan}} 的传承载入名人堂。之后岁月可以继续，你也可以开一个新 Career，带上这一个的一部分。",
+    "continue": "继续玩",
+    "continueAsk": "在终章之后继续玩？传承已经写下；岁月继续。",
+    "continued": "岁月继续。",
+    "new": "带继承开新 Career",
+    "newAsk": "带继承开始新 Career？这一个的传承已经写下。新的在同一个世界开始，你最好的选手作为老将加入，$40，还有记得你的对手。",
+    "newStarted": "新的 Career，同一个世界。",
+    "newNote": "新 Career 沿用这个世界的代码，所以会出现同样的人和战队。",
+    "legacy": "传承",
+    "legacyLine": "{{seasons}} 个赛季，比赛 {{won}} 胜 {{lost}} 负，{{titles}} 个冠军。最好成绩：{{best}}。",
+    "hall": "名人堂",
+    "hallNote": "这台电脑上每个打到终章的 Career，以及每个没撑到的硬核战队。",
+    "hallLegacy": "{{year}} 年打到终章",
+    "code": "世界代码（可选）",
+    "codeInfo": "另一个 Career 的世界代码：生成同样的人和战队。在 Career 列表的菜单里能找到某个 Career 的代码。",
+    "codePlaceholder": "来自另一个 Career",
+    "copyCode": "复制世界代码（{{code}}）",
+    "copied": "世界代码已复制。"
+  },
+  "calls": {
+    "label": "方案",
+    "suggest": "建议给 {{name}}",
+    "suggestNext": "建议下回合用",
+    "down": "{{name}} 已阵亡。下回合开始时你的建议会得到回复。",
+    "overrule": "推翻：就打这个",
+    "call": "就这么打",
+    "sending": "发送中…",
+    "suggested": "已向 {{name}} 建议 {{plan}}。回复会出现在游戏聊天里。",
+    "suggestedDown": "已建议 {{plan}}。{{name}} 已阵亡：下回合开始时回复会出现在游戏聊天里。",
+    "called": "已指挥：{{plan}}。"
+  },
+  "why": {
+    "label": "问教练",
+    "roundWon": "第 {{n}} 回合（赢）",
+    "roundLost": "第 {{n}} 回合（输）",
+    "ask": "为什么？",
+    "asking": "思考中…",
+    "titleWon": "为什么赢了第 {{n}} 回合",
+    "titleLost": "为什么输了第 {{n}} 回合",
+    "openedWon": "{{by}} 在第 {{t}} 秒首杀了 {{of}}，对面没补回来。",
+    "openedTraded": "{{by}} 在第 {{t}} 秒首杀了 {{of}}，但马上被补掉了。",
+    "openedLostTraded": "{{by}} 在第 {{t}} 秒首杀了我们的 {{of}}；我们补回来了。",
+    "openedLost": "{{by}} 在第 {{t}} 秒首杀了我们的 {{of}}，没人补枪。",
+    "downEarly": "开局 30 秒我们已经死了 {{us}} 个，他们死了 {{them}} 个。",
+    "buys": "我们的经济：{{ours}}，他们的：{{theirs}}。",
+    "plans": "我们打 {{plan}}，对上他们的 {{theirs}}。没集合上：{{missed}} 次。道具失误：{{bad}} 颗。",
+    "plansPicked": "我们打 {{plan}}，对上他们的 {{theirs}}。",
+    "planOurs": "我们打 {{plan}}。",
+    "clutchTheirs": "{{who}} 替他们赢了一个 1v{{vs}}。",
+    "clutchOurs": "{{who}} 替我们赢了一个 1v{{vs}}。",
+    "ended": "回合结束：{{why}}。",
+    "notThere": "你没去指挥让你去的位置（{{place}}）。"
+  },
+  "careers": {
+    "continue": "继续",
+    "open": "打开"
+  },
+  "clan2": {
+    "title": "你的战队",
+    "name": "战队名",
+    "tag": "战队标签",
+    "wear": "标签怎么挂",
+    "sym": "图案",
+    "sh": "形状",
+    "pat": "花纹",
+    "shape": "形状 {{n}}",
+    "pattern": "花纹 {{n}}",
+    "c1": "主色",
+    "c2": "副色",
+    "c3": "图案颜色",
+    "onPlayers": "选手身上的队徽",
+    "onPlayersOn": "Career 之夜你的五个人胸前印着队徽。",
+    "onPlayersOff": "你的五个人用游戏自带的模型。",
+    "surprise": "随机来一个",
+    "saved": "已保存",
+    "you": "你",
+    "board": "反恐精英",
+    "score": "比分",
+    "crestNote": "你的队徽：墙上、横幅上、你的喷漆和每个页面上都有。",
+    "needsJerseys": "需要先有队服：在奖杯柜里用战队基金买。",
+    "openCabinet": "奖杯柜",
+    "skinStudio": "皮肤工作室",
+    "skinStudioText": "战队赢得的外观会作为皮肤出现在那里。你也可以给武器和人物模型做自己的皮肤。",
+    "openSkinStudio": "打开皮肤工作室"
+  },
+  "week2": {
+    "title": "本周",
+    "paceOwn": "自己的节奏：每一晚按顺序进行，你不开始下一晚就什么都不会发生。",
+    "paceRealtime": "实时：联赛之夜按时间开打，约战在那之前随时都行。",
+    "upNext": "接下来：{{day}} {{kind}}",
+    "getReadyFor": "为{{day}}做准备",
+    "getReady": "做准备",
+    "daysLabel": "本周，周一到周日",
+    "tonight": "今晚",
+    "rest": "空闲日",
+    "restText": "今晚没安排。",
+    "freeDays_other": "{{count}} 个空闲日",
+    "dayRange": "{{from}} - {{to}}",
+    "freeText": "没安排：休息，或者想的话去打把路人局。",
+    "practiceMatch": "练习赛",
+    "mapAt": "{{map}}，{{time}}",
+    "won": "胜 {{us}} : {{them}}",
+    "lost": "负 {{us}} : {{them}}",
+    "tied": "平 {{us}} : {{them}}",
+    "leagueRound": "联赛第 {{n}} 轮",
+    "stage": {
+      "semi": "半决赛",
+      "final": "决赛"
+    },
+    "how": {
+      "play": "你上场",
+      "watch": "你观战，机器人上场",
+      "skip": "交给了机器人",
+      "quick": "交给了机器人，按数据算（联赛战报）",
+      "forfeit": "判负：第二次离开",
+      "noshow": "缺席：没人按时开打。"
+    },
+    "whyLost": "为什么输了",
+    "replay": "重打",
+    "play": "上场",
+    "skip": "交给机器人",
+    "rulesScrim": "{{rounds}} 回合",
+    "rulesMatch": "{{rounds}} 回合先赢 {{win}} 个",
+    "realtimeLine": "实时：你的联赛之夜、休假和提醒都在 Career 设置里。",
+    "realtimeSettings": "去修改",
+    "waysNote": "上场：你是五人之一。观战：你观战，{{bench}} 替你上。交给机器人：你的机器人在隐藏服务器上真打，约 {{speed}}x 速度。",
+    "waysNoteNoBench": "上场：你是五人之一。观战：你观战。交给机器人：你的机器人在隐藏服务器上真打，约 {{speed}}x 速度。",
+    "waysNoteQuick": "上场：你是五人之一。观战：你观战，{{bench}} 替你上。交给机器人：比赛模拟是快速，所以结果直接从联赛战报出来，不开服务器。",
+    "waysNoteQuickNoBench": "上场：你是五人之一。观战：你观战。交给机器人：比赛模拟是快速，所以结果直接从联赛战报出来，不开服务器。",
+    "waysNoteCoach": "观战：作为教练，你在游戏里观战并在场边指挥。交给机器人：你的五个人在隐藏服务器上真打，约 {{speed}}x 速度。",
+    "waysNoteCoachQuick": "观战：作为教练，你在游戏里观战并在场边指挥。交给机器人：比赛模拟是快速，所以结果直接从联赛战报出来，不开服务器。",
+    "openMatch": "打开比赛",
+    "watchLive": "看直播",
+    "and": "{{list}}和{{last}}",
+    "scrimsOn": "{{days}}约战",
+    "matchesOn": "{{days}}打联赛",
+    "suggested": "建议的节奏",
+    "yourNights": "你的联赛之夜：{{days}}，{{time}}。",
+    "ownNights": "自己的节奏：每一晚都等着你。",
+    "movedDefault": "（从默认的 {{time}} 改过来）",
+    "feedTitle": "陆续出炉的结果",
+    "feedWeek": "第 {{week}} 周",
+    "feedNews": "联赛新闻",
+    "feedYouPlayed": "这场你打了",
+    "feedNone": "本赛季还没有结果。",
+    "botsTitle": "机器人正在打",
+    "botsNote": "每场比赛都是真打的。没人看的比赛由机器人在隐藏服务器上打，约 {{speed}}x 速度。",
+    "live": "直播中",
+    "roundLeft_other": "第 {{round}} 回合。大约还剩 {{count}} 分钟",
+    "fixtureVs": "{{a}} vs {{b}}",
+    "waiting": "等待中",
+    "waitingMore_other": "{{list}}，还有 {{count}} 场",
+    "botsNone": "现在没有比赛在打。",
+    "botsFoot": "这台电脑一次只打一场。你在玩或者开着自己的服务器时它会暂停，之后从上一回合继续。",
+    "repTitle": "约战口碑",
+    "rep": {
+      "levels": {
+        "new": "新人",
+        "noshow": "放鸽子",
+        "flaky": "不靠谱",
+        "reliable": "靠谱",
+        "wanted": "人人都想约"
+      },
+      "showed": "{{of}} 场约战到了 {{n}} 场",
+      "toLast": "每场约战都打到了最后一回合",
+      "stopped_other": "{{count}} 场约战没打到最后一回合就停了",
+      "noQuit": "本赛季没人怒退",
+      "forfeits_other": "{{count}} 场约战中途彻底走人（判负）",
+      "declined_other": "拒绝了 {{clan}} {{count}} 次",
+      "noShows_other": "缺席 {{count}} 次",
+      "fellThrough_other": "{{count}} 场约战黄了：联赛之夜前没打",
+      "none": "本赛季还没打过约战。到场了才开始算。",
+      "foot": "拒绝约战、放鸽子或者不打完，都会拉低口碑。"
+    },
+    "back": "返回",
+    "night": {
+      "title": "联赛之夜",
+      "titleOther": "{{kind}}",
+      "line": "{{kind}}，对阵 {{clan}}，{{map}}。",
+      "steps": {
+        "locker": "更衣室",
+        "lockerOk": "没人在等回复",
+        "game": "游戏已启动",
+        "gameSub": "上场、观战或交给机器人",
+        "everyone": "全员到齐",
+        "everyoneSub": "热身：输入 /ready",
+        "knife": "刀局",
+        "knifeSub": "赢的一方选边",
+        "live": "正式开打",
+        "half": "半场",
+        "halfSub": "交换阵营"
+      },
+      "server": "服务器",
+      "conChan": "与此同时在 {{chan}}（更衣室）：",
+      "conVs": "{{us}} vs {{them}}，{{map}}",
+      "conRecorded": "每个回合都会录下来给教练看",
+      "caller": "你们的指挥",
+      "callsTonight": "今晚指挥。",
+      "youCall": "今晚你指挥。",
+      "yourSpot": "你的位置",
+      "benchPlays": "{{name}} 替你上场",
+      "fourOfYou": "替补席没人：四打五",
+      "coachSpot": "在场边，作为教练",
+      "book": "你的战术本",
+      "theirHabit": "他们的习惯",
+      "habit": "T 方常打 {{site}}；最常用 {{plan}}（{{runs}} 次）",
+      "callsYours": "比赛开打后：在队伍聊天里打出指挥（“lets do split A”），或者从这里发送，你的机器人就会执行。",
+      "recordedNotQuick": "你上场或观战时，每个回合都会录下来给教练看。快速模式下交给机器人就是联赛战报：不录像。",
+      "callsOpen": "比赛开打后：建议一个方案（指挥可能拒绝），或者直接推翻（照你的来，指挥会记住）。",
+      "tonight": "今晚",
+      "fivePlay": "今晚首发：{{names}}。",
+      "recorded": "每个回合都会录下来给教练看。",
+      "notRecorded": "今晚不录像，无法回放。",
+      "trailOn": "今晚的方案：T 方 {{t}}，CT 方 {{ct}}。跟着地上的路线走到你负责的位置。",
+      "trailOnCaller": "今晚的方案：每回合由指挥决定。跟着地上的路线走到你负责的位置。",
+      "trailNone": "这张地图没有路线指引：机器人还不认识它。",
+      "trailWhy": {
+        "nav": "{{map}} 还没有机器人导航文件。机器人第一次在上面打的时候会生成一个，下一次在这张图打时就有路线了。",
+        "sites": "机器人找不到 {{map}} 的两个包点，所以没有方案。",
+        "map": "你的游戏里还没有 {{map}}。",
+        "brain": "你游戏里的机器人大脑比路线指引旧：机器人照样执行方案，但没法给你指路。下一次 Loner-Strike 更新会带上它。"
+      },
+      "theirForm_other": "{{clan}} 最近 {{count}} 场赢了 {{won}} 场。",
+      "theyStack": "他们 T 方常打 {{site}}。",
+      "overlay": "在游戏上叠加显示的样子",
+      "lineAt": "{{kind}}，对阵 {{clan}}，{{when}}，{{map}}。"
+    },
+    "match": {
+      "first": "上半场",
+      "second": "下半场",
+      "round": "第 {{n}} 回合",
+      "left_other": "大约还剩 {{count}} 分钟",
+      "leadLabel": "每回合谁领先",
+      "roundTo": "第 {{n}} 回合归 {{clan}}",
+      "noRounds": "回合结果出来后会显示在这里。",
+      "firstTo": "先赢 {{win}} 回合",
+      "before_other": "你打开这个页面之前已打了 {{count}} 个回合"
+    },
+    "result": {
+      "line": "在 {{map}} 上对阵 {{clan}} 的{{kind}}。",
+      "next": "下一场",
+      "coachTitle": "教练笔记，{{map}}",
+      "everyRound": "每个回合",
+      "place": "在 {{league}} 排{{place}}。",
+      "h2h": "本赛季对 {{clan}} {{won}} 胜 {{lost}} 负。",
+      "fund": "付完本周账单后的战队基金：{{fund}}。",
+      "nextUp": "下一场：在 {{map}} 对阵 {{clan}}。",
+      "others": "其他比赛",
+      "flavor": {
+        "rout": "他们问你们是不是开挂了。这是这周别人说过最好听的话。",
+        "overtime": "打进加时。有人的爸妈下楼来了两趟。",
+        "close": "最后四个回合谁都不敢喘气。",
+        "honest": "赢得踏实、干净，还带点运气。",
+        "routLoss": "这场不用再提了。不过我们还是会聊上好几个小时。",
+        "closeLoss": "差一点点，每个人都有理由，而且理由全是 {{name}}。",
+        "better": "他们更强。#clan 里没人愿意承认。"
+      },
+      "toWeek": "回首页"
+    },
+    "why": {
+      "titleLost": "为什么输了，{{us}} : {{them}} 对 {{clan}}",
+      "titleWon": "怎么赢的，{{us}} : {{them}} 对 {{clan}}",
+      "titleTied": "比赛经过，{{us}} : {{them}} 对 {{clan}}",
+      "fromLog": "来自回合记录，不是猜的。",
+      "noteN": "笔记 {{n}} · ",
+      "noteRef": "笔记 {{n}}：{{kind}}",
+      "kind": {
+        "cost": "这让你吃了亏",
+        "try": "下次试试",
+        "keep": "继续保持"
+      },
+      "watchRounds_other": "看第 {{rounds}} 回合",
+      "all": "全部回合",
+      "cost": "让你吃亏的回合",
+      "calls": "你没听的指挥",
+      "stripWon": "第 {{n}} 回合，赢",
+      "stripLost": "第 {{n}} 回合，输",
+      "stripDraw": "第 {{n}} 回合，平",
+      "stripNote": "，教练有笔记",
+      "legendWon": "赢",
+      "legendLost": "输",
+      "legendUnder": "带下划线",
+      "legendNote": "：教练有笔记",
+      "cols": {
+        "round": "回合",
+        "side": "阵营",
+        "score": "比分",
+        "how": "方式",
+        "first": "首个阵亡",
+        "coach": "教练"
+      },
+      "won": "赢",
+      "lost": "输",
+      "draw": "平",
+      "ended": {
+        "elim": "全歼",
+        "bomb": "炸弹爆炸",
+        "defuse": "拆包成功",
+        "time": "时间耗尽",
+        "rescue": "人质获救",
+        "draw": "平局"
+      },
+      "firstDeath": "{{of}} 被 {{by}} 击杀，{{t}}",
+      "ask": "为什么？",
+      "callsLine": "{{name}} 指挥了 {{judged}} 个回合；你听了 {{followed}} 个。",
+      "callsLine_f": "{{name}} 指挥了 {{judged}} 个回合；你听了 {{followed}} 个。",
+      "callsIgnored_other": "你没听的是第 {{rounds}} 回合。"
+    },
+    "noGame": "先把游戏装好。上场、观战和交给机器人都需要这台电脑上有 Counter-Strike，并装好 Loner-Strike。",
+    "setUp": "安装游戏",
+    "answerFirst": "先回复更衣室",
+    "toSeasonEnd": "查看赛季结局",
+    "restPass": "休息之夜会在你开始下一晚时过去。",
+    "simProblem": {
+      "title": "一场联赛比赛没能开始",
+      "text": "{{match}} 没能在隐藏服务器上开始：{{why}}",
+      "aMatch": "一场联赛比赛",
+      "tries": "已尝试 {{tries}}/{{max}} 次。之后由联赛战报定结果，所以你的这一周不会卡在这里。",
+      "settle": "现在定结果",
+      "settling": "正在定结果…",
+      "quick": "联赛改用快速",
+      "saving": "保存中…"
+    }
+  },
+  "overlay2": {
+    "title": "悬浮窗",
+    "intro": "边玩边调整 Loner-Strike，任何模式都行：模式、地图、机器人、难度、指令。联赛比赛中会多一个 Career 标签页。",
+    "playing": "你在玩",
+    "normal": "普通游戏",
+    "normalSub": "{{mode}}，{{map}}，{{count}} 个机器人",
+    "career": "Career 比赛",
+    "careerSub": "对阵 {{clan}}",
+    "shows": "显示方式",
+    "win": "置顶窗口",
+    "winSub": "无边框游戏",
+    "menu": "游戏内菜单",
+    "menuSub": "全屏",
+    "phone": "手机",
+    "phoneSub": "第二块屏幕",
+    "winText": "一个停在游戏上方的 Loner-Strike 小窗口。游戏以和桌面同样大小的无边框窗口运行，所以小窗口能放在上面。在游戏里说 /overlay，或者按绑定了 ls_overlay 的键，来显示和隐藏它。",
+    "menuText": "用于真全屏。我们的服务器插件在游戏里画一个带编号的菜单，和社区服的菜单一样。按键 1 到 0。文字简短，没有图片。",
+    "phoneText": "就是你已经有的手机面板，控制项一样。Career 比赛会多出比分、指挥和更衣室。",
+    "does": "能做什么",
+    "doesEvery": "<b>所有游戏：</b>切换模式、换图或投票换图、加机器人或踢机器人、机器人难度和风格、指令（“守在这”“跟我来”）。",
+    "doesCareer": "<b>Career 比赛：</b>比分、指挥的方案、建议或推翻、暂停、其他比分、更衣室。模式、地图和机器人数量由联赛锁定。",
+    "where": "支持的平台",
+    "windows": "Windows",
+    "windowsOk": "无边框",
+    "windowsText": "窗口置顶；全屏时用菜单",
+    "mac": "Mac",
+    "macOk": "无边框",
+    "macText": "窗口置顶在 CrossOver 上方；全屏时用菜单",
+    "linux": "Linux",
+    "linuxBorderless": "无边框",
+    "linuxWindow": "在 X11 和 Wayland 上窗口置顶（GNOME：F9 接管鼠标和键盘，Esc 交还）；全屏时用菜单",
+    "deck": "Steam Deck",
+    "deckOk": "菜单、手机",
+    "deckText": "游戏模式下（那里一次只能显示一个窗口）；桌面模式和 Linux 一样",
+    "everywhere": "所有平台",
+    "everywhereOk": "菜单、手机",
+    "vac": "不注入、不挂钩、不读游戏内存。VAC 什么都看不到。",
+    "settings": "悬浮窗设置",
+    "settingsFor": "对整个应用生效",
+    "borderless": "以无边框窗口启动游戏",
+    "borderlessSub": "这样悬浮窗才能放在上面",
+    "borderlessOffWin": "关：真全屏时悬浮窗会把游戏最小化；无边框能让它停在游戏上方。",
+    "menuKey": "打开游戏内菜单而不是悬浮窗",
+    "menuKeyNote": "用于真全屏，那时悬浮窗显示不出来。开启后，悬浮窗按键（{{key}}）和 /overlay 会在游戏里打开 Loner-Strike 的编号菜单，而不是悬浮窗。",
+    "phonePage": "手机面板",
+    "phonePageSub": "在应用设置里扫二维码",
+    "saving": "保存中…",
+    "open": "打开悬浮窗",
+    "opening": "打开中…",
+    "preview": "预览：在游戏里这里会执行“{{what}}”。",
+    "art": "游戏画面示意图，上面叠着悬浮窗",
+    "panel": {
+      "hides": "/overlay 隐藏",
+      "tabs": {
+        "career": "Career",
+        "game": "游戏",
+        "bots": "机器人",
+        "orders": "指令",
+        "maps": "地图"
+      },
+      "mode": "模式",
+      "map": "地图",
+      "switch": "切换…",
+      "change": "更改…",
+      "difficulty": "机器人难度",
+      "bots": "机器人",
+      "style": "风格",
+      "fewer": "减一个机器人",
+      "more": "加一个机器人",
+      "locked": "本场比赛由联赛锁定。",
+      "lockedWhy": "本场比赛由联赛设定",
+      "leagueMode": "比赛（联赛规则）",
+      "kills": "{{name}}，{{count}} 杀",
+      "kick": "踢出",
+      "addBot": "加机器人",
+      "botStyle": "机器人风格",
+      "noBots": "游戏里没有机器人。",
+      "noKick": "联赛比赛：不能加人或踢人。",
+      "now": "当前：{{map}}",
+      "next": "下一张：{{map}}",
+      "nextNone": "下一张：无，每场比赛一张图",
+      "nextSame": "下一张：还是 {{map}}",
+      "vote": "投票",
+      "changeMap": "换图",
+      "round": "第 {{round}} 回合，{{half}}，你在 {{side}}",
+      "roundNoSide": "第 {{round}} 回合，{{half}}",
+      "first": "上半场",
+      "second": "下半场",
+      "overtime": "加时",
+      "call": "指挥",
+      "plan": "方案",
+      "you": "你",
+      "youCall": "你",
+      "noPlan": "还没指挥",
+      "timeout": "暂停（还剩 {{count}} 次）",
+      "timeoutPlain": "暂停",
+      "timeoutNone": "没有暂停了",
+      "suggest": "建议方案",
+      "callPlan": "指挥方案",
+      "callerDown": "已阵亡：建议会等到下回合",
+      "elsewhere": "其他比赛：",
+      "bots_": "（机器人）",
+      "locker": "更衣室：",
+      "new": "新消息",
+      "orders": {
+        "follow": "跟我来",
+        "hold": "守在这",
+        "gob": "去 B",
+        "save": "保枪",
+        "awp": "给我扔把 AWP"
+      },
+      "orderSent": "指令已发送：{{order}}",
+      "timeoutCalled": "已叫暂停。下一个冻结时间开始。",
+      "voteStarted": "游戏里的地图投票已开始。",
+      "noGame": "没有正在运行的游戏。从“开始游戏”启动一个。",
+      "notYours": "你在别人的服务器上玩，所以没法从这里改。",
+      "onServer": "在你的服务器 {{name}} 上",
+      "fullApp": "完整应用",
+      "panelView": "悬浮窗",
+      "kicked": "已把 {{name}} 踢出这局游戏。",
+      "nothingNew": "没有新消息",
+      "sameAsBots": "和“开始游戏 > 机器人”里的机器人数量相同。",
+      "changesNow": "立即生效，在这局游戏里。",
+      "roundRow": "回合",
+      "restartRound": "重开回合",
+      "friendlyFire": "友军伤害",
+      "ffOff": "关",
+      "ffOn": "开",
+      "timeLimit": "时间限制",
+      "noLimit": "不限",
+      "minutes": "{{n}} 分钟"
+    },
+    "menuLines": {
+      "title": "Loner-Strike",
+      "careerTitle": "Loner-Strike：Career",
+      "mode": "游戏模式",
+      "map": "换图",
+      "bots": "机器人：添加、踢出",
+      "difficulty": "机器人难度",
+      "style": "机器人风格",
+      "orders": "指令",
+      "vote": "投票",
+      "exit": "退出",
+      "timeout": "暂停",
+      "botsLocked": "机器人",
+      "mapLocked": "地图",
+      "locked": "（已锁定）",
+      "callsHint": "在队伍聊天里建议或推翻",
+      "left": "（还剩 {{count}} 次）"
+    },
+    "phoneView": {
+      "on": "<b>{{mode}}</b>，{{map}}",
+      "bots": "机器人",
+      "difficulty": "难度",
+      "orders": "指令",
+      "map": "地图",
+      "less": "− 机器人",
+      "more": "+ 机器人",
+      "change": "更改",
+      "vote": "投票",
+      "round": "第 {{round}} 回合。{{caller}}：{{plan}}",
+      "week": "本周",
+      "match": "比赛",
+      "scrim": "约战",
+      "now": "现在",
+      "timeout": "暂停",
+      "suggest": "建议",
+      "locker": "更衣室"
+    },
+    "chatPlay": "[bot] Fudge: 去 B，跟我来",
+    "chatCareer": "{{name}}: 你守中路门",
+    "on": "开",
+    "off": "关",
+    "values": "无边框窗口：{{borderless}} · 游戏内菜单：{{menu}} · 手机面板：{{phone}}",
+    "change": "在“设置 > 悬浮窗”里修改 →",
+    "noCareer": "开始一个 Career，就能在悬浮窗里看到你的下一晚。"
+  },
+  "glossary": {
+    "scrim": {
+      "word": "约战",
+      "text": "约战：和别的战队打练习。不计入积分榜；它能练你的方案，也会影响状态、士气和你的约战口碑。"
+    },
+    "lo3": {
+      "word": "lo3",
+      "text": "lo3，“live on three”：服务器重启三次，然后比赛正式开始。"
+    },
+    "ringer": {
+      "word": "外援",
+      "text": "外援：少一个人时借来顶一晚的替身。"
+    },
+    "vent": {
+      "word": "Vent",
+      "text": "Vent：Ventrilo，当年战队用的语音软件。"
+    },
+    "mr15": {
+      "word": "MR15",
+      "text": "MR15：一场比赛最多 30 回合，每边 15 回合。先赢 16 回合的获胜。"
+    },
+    "open": {
+      "word": "Open",
+      "text": "Open 是最低一级联赛。拿下你所在级别的冠军就能升级：Open、Main、Premier、Invite。"
+    },
+    "roster": {
+      "word": "阵容锁定",
+      "text": "阵容锁定：赛季最后两个联赛周（第 6 周之后，短赛季是第 4 周之后），直到赛季结束都不能再加新人。"
+    },
+    "igl": {
+      "word": "指挥",
+      "text": "指挥（IGL）：每回合定方案，回合中途也能改。任何位置都可以当指挥。"
+    },
+    "awp": {
+      "word": "AWP",
+      "text": "AWP：大狙。一枪一个，$4,750。"
+    }
+  },
+  "rooms": {
+    "careers": {
+      "title": "Career",
+      "sub": "经营一支 Counter-Strike 战队。从上次停下的地方继续，或者开始一个新 Career。",
+      "newCareer": "新建 Career",
+      "import": "导入 Career 文件",
+      "lastPlayed": "上次游玩：{{when}}",
+      "leagueLine": "{{game}}，{{league}}（{{region}}），<0>{{division}}</0> 联赛。{{when}}。",
+      "leagueLineShort": "{{game}}，{{league}}（{{region}}），{{division}}",
+      "noLeague": "{{game}}。{{when}}。",
+      "tookOver": "接手了一支现有战队",
+      "upNext": "接下来",
+      "nightLine": {
+        "scrim": "{{day}} <0>约战</0> vs {{vs}}{{at}}",
+        "match": "{{day}} 联赛 vs {{vs}}{{at}}",
+        "tryout": "{{day}} 试训之夜{{at}}",
+        "lan": "{{day}} LAN vs {{vs}}{{at}}",
+        "dryrun": "{{day}} 走位演练{{at}}",
+        "cup": "{{day}} 杯赛 vs {{vs}}{{at}}",
+        "rest": "{{day}} 休息之夜{{at}}"
+      },
+      "nextNight": "下一晚",
+      "thenNight": "然后",
+      "lockerRoom": "更衣室",
+      "waiting": "在等你回复",
+      "waitingTip": "在等你回复",
+      "nobodyWaiting": "没人在等",
+      "continue": "继续",
+      "open": "打开",
+      "record": "战绩",
+      "recordLine": "{{won}} 胜 {{lost}} 负",
+      "recordSeason": "本赛季",
+      "placeLine": "{{won}} 胜 {{lost}} 负，{{place}}",
+      "you": "你",
+      "season": "赛季",
+      "since": "始于 {{year}} 年{{season}}",
+      "lastPlayedShort": "上次游玩",
+      "onDisk": "占用空间",
+      "share": "占你所有录像的 {{pct}}%",
+      "other": "你的其他 Career",
+      "more": "更多",
+      "role": {
+        "player": "队长",
+        "coach": "教练"
+      },
+      "callsYou": "你指挥。",
+      "callsBot": "{{name}} 指挥。",
+      "badges": {
+        "relaxed": "轻松",
+        "standard": "标准",
+        "hardcore": "硬核",
+        "own": "自己的节奏",
+        "realtime": "实时",
+        "ultimate": "终极挑战",
+        "wasHardcore": "曾是硬核",
+        "wasRealtime": "曾是实时",
+        "dead": "已倒下"
+      },
+      "today": "今晚 {{time}}",
+      "yesterday": "昨天 {{time}}",
+      "daysAgo": "{{day}} {{time}}",
+      "weeksAgo_other": "{{count}} 周前",
+      "graveTitle": "名人堂和墓地",
+      "graveNote": "彻底解散的硬核战队，以及打到终章的 Career。它们的纪念碑留在这里，附带真实录像里的高光时刻。",
+      "hofTitle": "名人堂，所有 Career",
+      "inMemory": "谨此纪念",
+      "legacyOf": "传承：",
+      "memLine": "{{league}}，{{from}} 到 {{to}}。{{won}} 胜 {{lost}} 负。{{level}}。",
+      "memLineShort": "{{year}} 年{{season}}。{{won}} 胜 {{lost}} 负。",
+      "howEnded": "结局如何。",
+      "theFive": "五人阵容",
+      "bestMoments": "高光时刻",
+      "noMoments": "没有保存的时刻。",
+      "sawEra": "打到了终章",
+      "firstKicker": "Loner-Strike 2.0 新内容",
+      "firstTitle": "经营一支 Counter-Strike 战队",
+      "why1b": "真刀真枪的比赛。",
+      "why1": "每周你和四个机器人在真正的服务器上对阵另一支战队。或者观战，或者交给机器人。",
+      "why2b": "比赛之间。",
+      "why2": "<0>约战</0>、侦察对手、试训，还有一个看过录像的教练。",
+      "why3b": "队内风波。",
+      "why3": "你的战队在更衣室里聊天，而且记得你说过的话。",
+      "startFirst": "开始你的第一个 Career",
+      "quick": "快速开始",
+      "quickSub": "推荐设置，Ascension",
+      "newWords": "不懂这些行话？带虚线的词点一下就有解释：试试 <0>约战</0> 或 <1>Open</1>。",
+      "noneTitle": "还没有 Career",
+      "noneText": "每个 Career 都是一个独立的世界：自己的战队、选手和恩怨。你可以同时经营好几个。有从别的电脑带来的 Career 文件？<0>导入它</0>。",
+      "menu": {
+        "rename": "重命名"
+      },
+      "games": {
+        "cstrike": "CS 1.6",
+        "czero": "Condition Zero"
+      },
+      "todayDay": "今天 {{time}}",
+      "moreOf": "{{name}} 的更多选项",
+      "openMemorial": "打开它的页面",
+      "settings": "设置…",
+      "fromYear": "始于 {{year}} 年",
+      "setupLine": "始于 {{year}} 年春季 · {{length}}"
+    },
+    "newc": {
+      "back": "Career 列表",
+      "title": "新 Career",
+      "sub": "四个简单步骤。侧边的摘要会显示你将得到什么，任何一步都可以直接开始。",
+      "world": "世界",
+      "worldText": "一个全新的世界：CXL、它的战队、虚构的选手和他们之间的恩怨，还有被善意恶搞的 2000 年代职业选手。岁月一直走到 2007 年及以后。在应用当前设置的游戏里进行。",
+      "worldTextYear": "一个始于 {{year}} 年的世界：{{league}}、它的战队、虚构的选手和他们之间的恩怨。岁月一直走到 {{finale}} 年及以后。在应用当前设置的游戏里进行。",
+      "premadeLeague": "CXL – Cyberstrike Amateur League",
+      "startYear": "开始于",
+      "springYear": "{{year}} 年春季",
+      "yearSub": {
+        "2003": "MR12，元年",
+        "2004": "MR12 打到冬季",
+        "2005": "MR15，新地图",
+        "2006": "MR15",
+        "2007": "最后一年"
+      },
+      "pastText_other": "联赛已经有 {{count}} 个赛季的历史：往届冠军、更老的老将和恩怨，第一晚起就是 {{year}} 年的规则和地图。",
+      "pastNone": "{{league}} 的第一个赛季：还没有历史，大家从同一起跑线出发。",
+      "seasonLength": "赛季长度",
+      "lengths": {
+        "normal": {
+          "name": "普通",
+          "sub": "{{clans}} 支战队，{{weeks}} 个联赛周",
+          "season": "普通赛季",
+          "text": "{{clans}} 支战队：每队互相打一次（{{rr}} 周），第 {{weeks}} 周按积分榜对阵，然后是季后赛。"
+        },
+        "short": {
+          "name": "短",
+          "sub": "{{clans}} 支战队，{{weeks}} 个联赛周",
+          "season": "短赛季",
+          "text": "{{clans}} 支战队：每队互相打一次（{{rr}} 周），第 {{weeks}} 周按积分榜对阵，然后是季后赛。每周的钱、事件和对手的成长都会加快，让一个赛季的总量不变；第 {{lock}} 周之后阵容锁定。"
+        }
+      },
+      "estimate_other": "大约 {{count}} 个赛季打到 {{finale}} 年的终章 · 按常见玩法约 {{hours}} 小时",
+      "estimateWeeks_other": "实时：大约 {{count}} 周",
+      "estimateMonths_other": "实时：大约 {{count}} 个月",
+      "estimateYears_other": "实时：大约 {{count}} 年",
+      "estimateInfo": "常见玩法：大约一半比赛亲自上场，其余观战或跳过，偶尔打场约战：每个联赛之夜大约 {{minutes}} 分钟。一个赛季包括它的联赛周和季后赛；实时模式下，你选的每个晚上就是一个联赛之夜。终章之后岁月还能继续。",
+      "seed": "世界种子",
+      "seedNote": "（用于分享或重玩一个世界）",
+      "fate": "失利代价",
+      "fateNote": "之后可以调得更轻松，不能调得更难。",
+      "recommended": "推荐",
+      "fateShort": {
+        "relaxed": "输了或打平的那晚，在下一晚之前可以重打。停下的那晚可以从头来。",
+        "standard": "每个结果都算数。战队可能一路下滑，但永远不会解散。",
+        "hardcore": "只有一条命。战队可能彻底解散。"
+      },
+      "pace": "节奏",
+      "paceShort": {
+        "own": "你开始时那一晚才到来。",
+        "realtime": "联赛之夜按你的真实日历。"
+      },
+      "matchNights": "联赛之夜",
+      "at": "时间",
+      "nightsOwn": "自己的节奏：你不开始那一晚，就什么都不会发生。",
+      "nightsReal": "{{nights}} {{time}}，你的本地时间。联赛围着你排赛程。中间的晚上用<0>约战</0>填满。",
+      "noNights": "还没选晚上",
+      "and": "和",
+      "rivals": "对手强度",
+      "rivalsSub": {
+        "gentle": "底层更弱",
+        "normal": "按设定的联赛",
+        "steep": "他们会练"
+      },
+      "rivalsText": "你越往上爬、年头越往后，对手越强。这里调整的是整个范围。",
+      "chartAxis": "对手机器人的技术，从你联赛里最弱到最强的战队，假设你每年升一级联赛",
+      "chartAxisPhone": "对手技术，从最弱到最强，每年升一级联赛",
+      "chartLabel": "对手技术从 2004 年 Open 的 {{lo}} 到 {{hi}}，升到 2007 年 Invite 的 {{lo2}} 到 {{hi2}}",
+      "chartLabelFrom": "对手技术从 {{y1}} 年 Open 的 {{lo}} 到 {{hi}}，升到 {{y2}} 年 Invite 的 {{lo2}} 到 {{hi2}}",
+      "rivalsLine": "2004 年 <1>Open</1> 是 <0>{{lo}}–{{hi}}</0>，到 2007 年 Invite 升到 <2>{{lo2}}–{{hi2}}</2>（原版困难机器人大约 50）。每支战队还有自己的状态和成长。",
+      "rivalsLineFrom": "{{y1}} 年 <1>Open</1> 是 <0>{{lo}}–{{hi}}</0>，到 {{y2}} 年 Invite 升到 <2>{{lo2}}–{{hi2}}</2>（原版困难机器人大约 50）。每支战队还有自己的状态和成长。",
+      "rivalsTypical": "这是按设定生成的典型联赛。可以接手的战队会显示真实实力，你选了一支之后摘要里也会显示。",
+      "lengthLeague": "赛季长度由 {{league}} 决定：{{name}}。",
+      "players": "选手",
+      "you": "你在战队里",
+      "howPart": "你怎么参与",
+      "kinds": {
+        "player": {
+          "name": "队长",
+          "sub": "你上场并管理战队"
+        },
+        "coach": {
+          "name": "教练",
+          "sub": "你在场边管理战队"
+        }
+      },
+      "pos": "初始位置",
+      "posNote": "你在一个回合里干什么。比赛之间可以改。",
+      "posFill": "其余四个位置由你的机器人补上。",
+      "posText": {
+        "entry": {
+          "text": "第一个冲进去。打开局第一枪，好让队友补枪。",
+          "sides": "T：第一个进包点。CT：主动打前期对枪。"
+        },
+        "awp": {
+          "text": "拿 <0>AWP</0> 架远点。每队一个，每回合都是同一个人。",
+          "sides": "T：先抓掉一个，再跟上。CT：架远点。"
+        },
+        "lurk": {
+          "text": "一个人在地图另一边游走。专抓回防转点的人。",
+          "sides": "T：在远端悄悄摸。CT：守在对面想不到的地方。"
+        },
+        "support": {
+          "text": "给突破手扔闪光和烟，然后补突破手的枪。",
+          "sides": "T：方案里的道具。CT：回防时扔闪。"
+        },
+        "anchor": {
+          "text": "一个人守一个包点，拖时间等支援。",
+          "sides": "T：突破手身后的第二把步枪。CT：一个人守一个点。"
+        }
+      },
+      "igl": "指挥",
+      "iglNote": "谁来定方案。任何位置都能指挥。",
+      "callers": {
+        "you": {
+          "name": "你",
+          "sub": "你定方案，他们执行"
+        },
+        "youCoach": {
+          "name": "你，在场边",
+          "sub": "你定方案，他们执行"
+        },
+        "bot": {
+          "name": "一名机器人队友",
+          "sub": "你们五人里最会指挥的"
+        }
+      },
+      "callerText": {
+        "bot": "机器人定方案，回合中途也会改，也会指挥你：“你守中路门。”你可以建议或推翻；指挥会记住。",
+        "botCoach": "机器人定方案，回合中途也会改。你在场边可以建议方案或推翻他；指挥会记住。",
+        "youCoach": "你在场边指挥：在冻结时间或暂停时选方案（应用、手机或游戏聊天都行），你的五个人就执行。",
+        "you": "打字或者说出指挥（“lets do split A”）；你的机器人就会执行。",
+        "coach": "你在冻结时间和暂停时指挥，就像真正的教练。",
+        "botOwn": "你的战队现在还没人：在你从签下的选手里挑出指挥之前，由你来指挥。"
+      },
+      "clan": "你的战队",
+      "starts": {
+        "take": {
+          "name": "接手一支战队",
+          "sub": "从联赛里选一支"
+        },
+        "build": {
+          "name": "自己组建",
+          "sub": "队名、标签、队徽、试训"
+        },
+        "file": {
+          "name": "导入阵容",
+          "sub": "别人做的 .lsroster 文件"
+        }
+      },
+      "takeNote": "CXL，北美。ping 很烂，人很好，服务器密码没人记得。选一支战队吧。",
+      "takeNoteRegion": "{{league}}，{{region}}。{{note}}选一支战队吧。",
+      "takeRegion": "在哪个地区接手战队",
+      "premadeTag": "剧情战队",
+      "premadeGoal": "剧情战队。期望：打进季后赛，并且赢 Rampage Gaming 一次。",
+      "premadeText": "四个老队员，一个替补，再加上你。先和 Hiisi 打一场约战，然后是对阵 Rampage Gaming 的联赛之夜。",
+      "rival": "宿敌：",
+      "rivalLine": "{{name}}，联赛里不败的队伍。",
+      "aim": "{{pos}}，枪法 {{aim}}",
+      "clanName": "战队名",
+      "tag": "战队标签",
+      "tagStyle": "标签样式",
+      "region": "所在地区",
+      "logo": "队徽",
+      "logoToday": "现在：颜色<br/>（底色、边框、字母）",
+      "logoNext": "队徽编辑器",
+      "logoNextText": "形状、花纹、图案和颜色：Career 开始后在“战队资料 > 队徽和标签”里设置。",
+      "buildNote": "你从 <0>Open</0> 起步，战队基金 $60，阵容为空。试训人选来自 #findclan。",
+      "rosterNote": "用别人的战队作为你的初始战队：开局就签下它的选手。",
+      "fileCareerAside": "接着玩另一台电脑上的 Career 不算新 Career：在 Career 列表页面导入它的 .lscareer 文件。",
+      "fileCareerBack": "‹ 返回 Career 列表",
+      "makeFold": "为朋友的战队或阵容创建选手文件（.lsplayer）",
+      "makeTitle": "创建选手",
+      "summary": "你的新 Career",
+      "yourClan": "你的战队",
+      "springOf": "2004 年春季",
+      "sumNights": "联赛之夜",
+      "sumOwn": "你开始的时候",
+      "sumLength": "长度",
+      "sumLengthLine_other": "{{name}}，{{count}} 个赛季 · 约 {{hours}} 小时",
+      "sumRivals": "对手",
+      "sumRivalsLine": "{{name}}，从 {{lo}}–{{hi}} 往上涨",
+      "sumYou": "你",
+      "sumCalls": "指挥",
+      "sumWorld": "鲜活世界",
+      "sumSim": "比赛模拟",
+      "sumSimCpu": "（占用一些 CPU）",
+      "sumFund": "战队基金",
+      "sumFundLine": "起始 $60",
+      "fundWhat": "战队基金是什么？",
+      "startCareer": "开始 Career",
+      "realNote": "实时之后可以换成自己的节奏；它的徽章会永久消失。",
+      "needName": "先给战队起名并设一个标签。",
+      "pickNights": "实时模式要选一到三个晚上。",
+      "rosterPicked": "阵容文件已就绪",
+      "matchTime": "比赛时间",
+      "more": "更多选项",
+      "simLevel": "比赛模拟：联赛里的其他比赛",
+      "quick": {
+        "title": "快速开始",
+        "first": "第一次玩 Career 的最佳选择",
+        "sub": "下面的都替你选好了。想改什么都行，或者直接开始。",
+        "clan": "战队",
+        "clanStory": "剧情战队：四名选手、一间地下室、远大的计划",
+        "you": "你",
+        "results": "失利代价",
+        "pace": "节奏",
+        "world": "鲜活世界",
+        "rivals": "对手强度",
+        "more": "赛季",
+        "change": "更改",
+        "yourself": "自己设置",
+        "steps": "新 Career 步骤",
+        "step": {
+          "clan": "你的战队",
+          "you": "你",
+          "plays": "怎么玩",
+          "more": "更多选项"
+        },
+        "back": "返回",
+        "next": "下一步",
+        "seasonLine": "{{year}} 年春季，{{length}}赛季，比赛模拟：{{sim}}",
+        "callsBot": "由一名机器人队友指挥",
+        "callsYou": "由你指挥",
+        "simReal": "比赛模拟：其他战队的比赛由机器人在后台打，每次几场（占用一些 CPU）。",
+        "simQuick": "比赛模拟：其他战队的比赛结果直接来自联赛战报（不占 CPU）。",
+        "lead": "用推荐设置开始，或者先改改其中任何一项。"
+      }
+    },
+    "fund": {
+      "title": "战队基金：{{fund}}",
+      "intro": "战队的公共资金，就像一个 PayPal 存钱罐。队员每周凑钱；用来付服务器、Vent 和其他开销。",
+      "thisWeek": "上个比赛周",
+      "noWeek": "还没有比赛周。每个联赛之夜之后队员会凑钱。",
+      "in": "收入",
+      "out": "支出",
+      "owes": "欠款",
+      "left": "本周后剩余",
+      "lasts_other": "照这个速度，大约还能撑 {{count}} 周。",
+      "grows": "照这个速度，每周都在增长。",
+      "paysFor": "用来付什么",
+      "server": "<0>你的服务器</0>（每周 ${{cost}}）：主场比赛和<1>约战</1>在你自己的服务器上打，延迟低。没有它就去对面的服务器打。",
+      "vent": "<0>Vent</0>（每周 ${{cost}}）：没有它，指挥只能打字，团队配合会下降一点。",
+      "entry": "<0>联赛报名费</0>，从 Premier 起（每赛季一次）。",
+      "lan": "<0>LAN 之旅</0>：去 {{worldLan}} 的机票和报名费（约 ${{cost}}）。付不起就去不了。",
+      "keep": "保留",
+      "moreFrom": "更多钱从哪来",
+      "moreText": "季后赛和 LAN 的奖金，以及往上爬之后的赞助商（先是一家网吧，然后是耳机品牌）。赞助商要看成绩。",
+      "brokeFix": "出路：打赢比赛（大家高兴时凑钱的人更多）、少花钱，或者砍掉下面的 Vent 或服务器，但这会打击士气。",
+      "zero": "基金付不起你保留的服务器或 Vent 时，那一周就没得用。硬核下，账单会先从基金里付，然后才轮到大家凑钱；一个赛季里没付账的周太多，战队就完了：警告里会计数。",
+      "close": "关闭"
+    },
+    "locker": {
+      "waitingTip": "在等你回复",
+      "awayLabel": "离开消息",
+      "away": {
+        "leek": "在网吧。找戴帽子那个",
+        "nap": "zzz。比赛时叫我",
+        "celery": "在煮汤。10 分钟回来（从来不是 10 分钟）",
+        "squishy": "室友要用电话线 brb 到永远",
+        "ethan": "beta 版更好玩。离开",
+        "sulk": "现在别烦"
+      },
+      "nothing": "还什么都没有。去制造点回忆吧",
+      "op": "Op：负责指挥",
+      "voice": "Voice：坐替补",
+      "forms": {
+        "hot": "手感火热",
+        "steady": "稳定",
+        "cold": "手有点冷"
+      },
+      "pickupGo": "路人局 ›"
+    },
+    "settings": {
+      "title": "Career 设置",
+      "sub": "这个 Career 的录像和它自己的设置。悬浮窗设置对整个应用生效，在<0>悬浮窗页面</0>。",
+      "storage": "录像存储",
+      "storageText": "每场比赛的结果、击杀、下包和方案选择永久保留：几百 KB。完整录像（每个人每秒十次的位置，用于回放和教练）才是大头。",
+      "keepFor": "完整录像保留",
+      "lastN": "最近 {{n}} 场比赛",
+      "lastNSub": "你的和联赛的",
+      "all": "全部",
+      "allSub": "注意磁盘空间",
+      "howMany": "保留多少场",
+      "fewer": "更少",
+      "more": "更多",
+      "finals": "决赛和重要比赛总会保留",
+      "finalsSub": "半决赛、决赛、{{worldLan}} 的比赛",
+      "cap": "容量上限：<0>{{size}}</0>。超出时先删最旧的；它的结果、计分板和教练笔记会留着。",
+      "capLabel": "容量上限",
+      "now": "这个 Career：已录 {{count}} 场比赛，{{size}}。",
+      "nowLeague": "隐藏服务器录下的联赛比赛：{{count}} 场，{{size}}。上限两者一起算：共 {{total}}。",
+      "trimAsk_other": "这些设置现在会删除 {{count}} 个录像。它们的结果、数据统计和教练笔记会留着；但无法再回放。",
+      "trimOk_other": "删除 {{count}} 个录像",
+      "save": "保存",
+      "saved": "录像设置已保存。",
+      "perCareer": "每个 Career 的大小",
+      "used": "你所有 Career 共占用 {{used}}。",
+      "career": "Career",
+      "onDisk": "占用空间",
+      "keeps": "保留",
+      "keepsLine": "最近 {{n}} 场，最多 {{size}}",
+      "thisCareer": "这个 Career",
+      "levelTitle": "失利代价",
+      "levelNote": "可以调得更轻松，不能调得更难。",
+      "easeTo": "改为{{level}}",
+      "paceTitle": "节奏",
+      "toOwn": "换成自己的节奏",
+      "toOwnNote": "永久生效：实时徽章会消失，不会再回来。",
+      "ownNote": "自己的节奏：你打的时候那一晚才发生。",
+      "rivalsTitle": "对手强度",
+      "worldCode": "世界代码",
+      "copy": "复制",
+      "leagueTitle": "联赛",
+      "pauseTitle": "暂停联赛",
+      "ended": "已结束",
+      "lengthTitle": "长度",
+      "startedIn": "始于 {{year}} 年春季",
+      "toNormal": "从下赛季起改为普通赛季",
+      "toNormalAsk": "从下赛季起：八支战队、八个联赛周。短赛季不能再改回来。确定切换？",
+      "toNormalDone": "下赛季是普通赛季。",
+      "lengthNoteShort": "开局时选定。短赛季可以在两个赛季之间改成普通赛季，但不能改回来。",
+      "lengthNoteWait": "开局时选定。本赛季结束后，短赛季可以改成普通赛季（不能改回来）。",
+      "lengthNote": "开局时选定，整个 Career 都不变。",
+      "wasShort": "短赛季直到 {{year}} 年{{season}}",
+      "notifyTitle": "通知",
+      "subUx": "先是这个 Career 怎么玩，然后是它的录像。每个选项都会说明它的作用。游戏内悬浮窗在应用的“设置 > 悬浮窗”里设置。"
+    },
+    "noGame": {
+      "title": "Career 需要游戏",
+      "need": "你战队的比赛在这台电脑上你自己的 Counter-Strike 1.6 或 Condition Zero 里进行，但 Loner-Strike 在这里两个都没找到。先装好游戏，再开始你的 Career。"
+    }
+  },
+  "team2": {
+    "stage": "首发五人",
+    "yourClan": "你的战队",
+    "bench": "替补",
+    "benchEmpty": "空的。没人在热身。",
+    "benchLine": "{{pos}}，{{form}}",
+    "form": {
+      "hot": "手感火热",
+      "steady": "稳定",
+      "cold": "手有点冷"
+    },
+    "lfc": "求队中",
+    "lfcEmpty": "现在没人在找战队。试训开放后，他们会在这里发帖。",
+    "candLine": "{{pos}}，枪法 {{aim}}",
+    "wantsIn": "想加入",
+    "cond": {
+      "starter": "想打首发",
+      "awp": "想拿 AWP",
+      "fee": "要 ${{fee}}",
+      "starter_f": "想打首发"
+    },
+    "noStrength": "在试训里签下选手，这里就会显示你战队的实力。",
+    "teamplay": "团队配合",
+    "hint": "点击某人查看详情。要调整首发五人，在他们的卡片上用“换位…”或者把一个人拖到另一个人身上。方向键在人之间切换。",
+    "swapping": "换位中…",
+    "swapped": "{{a}} 和 {{b}} 交换了位置。",
+    "swappedIn": "{{in}} 换下 {{out}}。",
+    "youBio": "你。{{pos}}，也是把这支战队拢在一起的人。",
+    "aboutYou": "关于你",
+    "remembers": "记得：",
+    "close": "关闭",
+    "youLines": {
+      "anchor": "出钱最多。一个人守 B。",
+      "entry": "出钱最多。第一个冲进去。",
+      "awp": "出钱最多。手里永远是 AWP。",
+      "support": "出钱最多。负责扔闪。",
+      "lurk": "出钱最多。在地图上某个角落。"
+    },
+    "lines": {
+      "leek": "先冲进去，回头再解释。",
+      "nap": "永远迟到。从不空枪。",
+      "celery": "先扔闪，再道歉。",
+      "squishy": "在你身后。房租也拖在后面。",
+      "ethan": "总说 beta 版更好。",
+      "lawnchair": "跟你讲他那把 AWP 的故事。",
+      "clamp": "先拉出去，再动脑子。",
+      "kevin": "安静的那个。",
+      "radiator": "守 B 守得像 B 欠他钱。",
+      "soggy": "总在那儿。没人知道怎么做到的。"
+    },
+    "posLines": {
+      "entry": "第一个冲进去。",
+      "awp": "架远点。",
+      "support": "给突破手扔闪。",
+      "lurk": "一个人在另一边游走。",
+      "anchor": "一个人守一个点。"
+    },
+    "tie": {
+      "you": {
+        "likes": "喜欢你的管理方式",
+        "doubts": "对你有疑虑",
+        "followedCalls": "信任你的指挥",
+        "ignoredCalls": "说你不听指挥",
+        "overruled": "受够了被推翻",
+        "youCarried": "看到你 carry 全场",
+        "sawYouClutch": "看到你打赢残局",
+        "clutched": "你看到了那个残局",
+        "scrimStar_0": "你很喜欢那场约战",
+        "scrimStar_1": "你说那场不算数",
+        "scrimWorst_0": "你保持了冷静",
+        "scrimWorst_1": "你让他们改正",
+        "scrimWorst_2": "你让他们感谢 MVP",
+        "poach_0": "你承诺了队服",
+        "poach_1": "你没为他们争取",
+        "move_0": "你为他们改了比赛时间",
+        "move_other0": "比赛打到了睡觉时间之后",
+        "move_1": "你因为一通电话找了替补",
+        "afterWin_0": "荣誉成员那件事",
+        "afterLoss_0": "你站在他们那边",
+        "afterLoss_other0": "你怪了他们",
+        "afterLoss_1": "你说补枪是他们的活",
+        "afterLoss_other1": "你替他们说话",
+        "afterLoss_2": "你让他们去吃饭",
+        "rivalTaunt_0": "你要求再战",
+        "rivalTaunt_1": "你骂他们是机器人",
+        "rivalSalty_0": "你提出再战",
+        "rivalSalty_1": "你嘲笑他们卡",
+        "bench_0": "你答应给首发位置",
+        "bench_1": "你说凭本事挣",
+        "bench_2": "你已读不回",
+        "late_0": "你让联赛之夜等着",
+        "late_1": "你找了外援顶上",
+        "cheat_0": "你力挺他们",
+        "cheat_1": "你问他们是不是开挂",
+        "dues_0": "你付了服务器的钱",
+        "dues_1": "你让大家都凑钱",
+        "dues_2": "你把账单甩给了他们",
+        "kid_0": "荣誉成员那件事",
+        "music_0": "你在 Vent 里放了那张 CD",
+        "music_1": "你禁了那张 CD",
+        "tired_0": "你让他们休息",
+        "tired_1": "你需要他们在场",
+        "kickedMate": "你踢了他们的搭档",
+        "goalMet": "赛季按计划进行",
+        "goalMissed": "赛季没达到目标",
+        "strat_0": "你学会了那个点位"
+      },
+      "tk": "在 {{map}} 上的那次误杀",
+      "duo": "搭档",
+      "hobby": {
+        "music": "互换混音 CD 的朋友",
+        "work": "都有白天的工作",
+        "sleep": "都不怎么睡觉"
+      },
+      "region": "都来自{{region}}",
+      "samePos": "都想打{{pos}}",
+      "oneAwp": "一把 AWP，两个人"
+    },
+    "kick": {
+      "title": "把 {{name}} 踢出 {{clan}}？",
+      "sub_other": "{{pos}}，和你一起打了 {{count}} 晚。此操作无法撤销。",
+      "how": "你怎么告诉他",
+      "how_f": "你怎么告诉她",
+      "dm": "私聊",
+      "dmNote": "“抱歉兄弟，真的不太行”",
+      "dmNote_f": "“抱歉，真的不太行”",
+      "topic": "改频道主题",
+      "topicNote": "让他自己发现",
+      "topicNote_f": "让她自己发现",
+      "what": "会发生什么",
+      "working": "计算中…",
+      "clan": "战队：",
+      "mate": "{{name}} {{d}}（他的搭档）",
+      "mate_f": "{{name}} {{d}}（她的搭档）",
+      "relieved": "{{names}} 松了口气（士气 +1）",
+      "nobody": "没人太在意",
+      "five": "你的首发：",
+      "sub2": "{{name}} 从替补席上来，下一晚首发。",
+      "short_other": "除了你只剩 {{count}} 个人：重新开放试训。",
+      "noChange": "首发五人不变。",
+      "noBench_other": "除了你还剩 {{count}} 个人，没有替补。",
+      "after": "他之后：",
+      "after_f": "她之后：",
+      "revenge": "很可能会回来报仇。",
+      "gone": "很可能一去不回。",
+      "because": "原因：{{why}}。",
+      "why": {
+        "temper": "脾气火爆",
+        "ego": "自尊心太强",
+        "topic": "被频道主题踢掉",
+        "time_other": "已经待了 {{count}} 晚",
+        "sulking": "已经在跟你闹别扭",
+        "sulking_f": "已经在跟你闹别扭"
+      },
+      "wouldJoin": "{{clan}} 会收他。",
+      "wouldJoin_f": "{{clan}} 会收她。",
+      "ifBack": "如果他回来：",
+      "ifBack_f": "如果她回来：",
+      "backText": "他会加入对手，在 #find-a-scrim 里喷你们，对你们打得格外拼，他的新战队还会学会克制你们方案的打法。",
+      "backText_f": "她会加入对手，在 #find-a-scrim 里喷你们，对你们打得格外拼，她的新战队还会学会克制你们方案的打法。",
+      "plans": "他们知道你们 T 方常打 {{site}}（{{plans}}）。你换了战术本，这就会慢慢失效。",
+      "noPlans": "你们跑的方案还不够多，他们学不到什么。",
+      "ifGone": "如果他就此离开：",
+      "ifGone_f": "如果她就此离开：",
+      "goneText": "最后一条离开消息，频道里的名字变灰。有些人几年后会回来。大多数不会。",
+      "odds": "谁会回来，取决于脾气、自尊、你怎么踢的，以及他们待了多久。",
+      "do": "踢出 {{name}}",
+      "keep": "留下他",
+      "keep_f": "留下她"
+    },
+    "swap": "换位…",
+    "swapLabel": "把 {{name}} 和别人换位",
+    "benchIt": "下放替补…",
+    "benchLabel": "让 {{name}} 坐替补：选择谁上场",
+    "benchOne": "坐替补，{{name}} 上场",
+    "putIn": "放进首发…",
+    "putInLabel": "把 {{name}} 放进首发：选择谁去坐替补",
+    "pickSwap": "选择和 {{name}} 换位的人",
+    "pickBench": "选择替下 {{name}} 的人",
+    "pickIn": "选择 {{name}} 要替下的人",
+    "pickKeys": "按 Esc 取消",
+    "cancel": "取消",
+    "cancelSwap": "取消换位",
+    "toSwap": "和 {{name}} 换位",
+    "toBench": "让 {{name}} 坐替补",
+    "toIn": "让 {{name}} 上场",
+    "cantPick": "不能换",
+    "swappedBack": "已换回。",
+    "dragHint": "拖到某人身上换位",
+    "mic": "麦克风",
+    "mics": {
+      "loves": "爱说话",
+      "sometimes": "有时说",
+      "rarely": "很少说",
+      "never": "从不说（打字）"
+    },
+    "micAuto": "自动（{{habit}}）",
+    "micInfo": "这名选手在 Career 之夜用语音聊天说话（而不是打字）的频率。机器人页面里的“说话与打字”决定整体水平；爱开麦的人会说得比这多得多，害羞的人大多打字。自动按这个人的性格来：多话不多话、年纪多大、有多爱显摆。",
+    "together": "共同出战",
+    "togetherSeasons_other": "{{count}} 个赛季",
+    "togetherFirst": "第一个赛季",
+    "togetherInfo": "一起打得越久的队友，补枪和掩护会好一点，听指挥时也更少犹豫。默契会在一起打的夜晚里慢慢积累，所以明显更强的选手仍然值得引进。",
+    "noChem": "新选手和你的队伍没有默契。默契会在一起打的夜晚里慢慢积累。"
+  },
+  "more": {
+    "events": {
+      "pcBroke": {
+        "say": {
+          "0": "兄弟我电脑刚挂了。黑屏，一股烧塑料的味",
+          "1": "明天就比赛了。咋办？"
+        },
+        "choices": {
+          "0": {
+            "label": "战队基金出钱，换个新电源（${{repair}}）",
+            "reply": "你是神。趁店关门前冲过去"
+          },
+          "1": {
+            "label": "用笔记本打，尽力就好",
+            "reply": "行，但用触控板别指望奇迹 lol"
+          },
+          "2": {
+            "label": "这场你歇着，替补上",
+            "reply": "也是。我观战，顺便哭一会"
+          }
+        }
+      },
+      "lifeAway": {
+        "say": {
+          "0": "就一两周",
+          "1": "能不能排的时候绕开我？"
+        },
+        "choices": {
+          "0": {
+            "label": "去吧，我们能撑住",
+            "reply": "谢了兄弟，欠你一个"
+          },
+          "1": {
+            "label": "比赛你还能来吗？",
+            "reply": "唉。行吧，比赛来，约战不来"
+          }
+        }
+      },
+      "claimDemo": {
+        "say": {
+          "0": "{{vs}} 说 {{name}} 开挂。联赛论坛上已经有帖子了",
+          "1": "管理员想审一下。把录像发给他们？"
+        },
+        "choices": {
+          "0": {
+            "label": "发录像，我们没什么好藏的",
+            "reply": "发了。让他们看看那手枪法，一晚上枪枪爆头"
+          },
+          "1": {
+            "label": "别理，不值得",
+            "reply": "行。黑子总会黑的"
+          }
+        }
+      },
+      "sponsorOffer": {
+        "say": {
+          "0": "猜猜谁给我们发邮件了。本地一家店看到了我们的 hltv 人数",
+          "1": "他们愿意每个比赛周出 ${{pays}}，把 logo 挂我们网站上。接不接？"
+        },
+        "choices": {
+          "0": {
+            "label": "接",
+            "reply": "爽，马上回。我们有赞助了 lol"
+          },
+          "1": {
+            "label": "先不了，谢谢",
+            "reply": "你说了算。反正他们的横幅挺丑的"
+          }
+        }
+      },
+      "poachOffer": {
+        "say": {
+          "0": "那个……{{them}} 问我要不要过去",
+          "1": "他们名气更大。我不知道该怎么办"
+        },
+        "choices": {
+          "0": {
+            "label": "聊聊。怎样你才肯留下？",
+            "reply": "好。让我想想"
+          },
+          "1": {
+            "label": "基金出钱留你（${{pay}}）",
+            "reply": "真的？行，我留下"
+          },
+          "2": {
+            "label": "想走就走吧",
+            "reply": "谢谢你做的一切。gg"
+          }
+        }
+      },
+      "pickupFind": {
+        "say": {
+          "0": "昨晚打了把 pug，有个叫 {{name}} 的小孩把所有人都虐了",
+          "1": "打{{pos}}的。要我叫来试训吗？"
+        },
+        "choices": {
+          "0": {
+            "label": "叫来试训",
+            "reply": "把我们的 irc 频道发过去了"
+          },
+          "1": {
+            "label": "先算了",
+            "reply": "k，他们的损失"
+          }
+        }
+      }
+    },
+    "memories": {
+      "pcBroke": {
+        "0": "基金给他们买了新电源。",
+        "1": "为你用笔记本打了一场比赛。",
+        "2": "电脑挂了那次坐了替补。"
+      },
+      "lifeAway": {
+        "0": "你给了他们处理现实生活的假。",
+        "1": "你让他们照样来打比赛。"
+      },
+      "claimDemo": {
+        "0": "他们被说开挂时你发了录像。",
+        "1": "你没理会针对他们的开挂举报。"
+      },
+      "sponsorOffer": {
+        "0": "你接了本地赞助商。",
+        "1": "你拒绝了本地赞助商。"
+      },
+      "poachOffer": {
+        "0": "大战队来挖他们时你找他们谈了。",
+        "1": "基金出钱留住了他们。",
+        "2": "你放他们走了。"
+      },
+      "pickupFind": {
+        "0": "你邀请了他们在 #pickup 里找到的那个小孩。",
+        "1": "你没要他们在 #pickup 里找到的那个小孩。"
+      },
+      "cleared": "开挂举报后被管理员证明清白。",
+      "gotGear": "战队给他们买了新外设（{{item}}）。",
+      "rival": {
+        "firstWin": "第一次赢 {{vsName}}。",
+        "streak5": "对 {{vsName}} 五连胜。"
+      }
+    },
+    "irc": {
+      "derby": {
+        "0": "德比之夜。{{clan}} 准备凉凉",
+        "1": "希望 {{clan}} 带了纸巾",
+        "2": "ez 德比来了。{{clan}} = 送人头",
+        "3": "服务器见 {{clan}}。把你妈也带上"
+      },
+      "grudge": {
+        "0": "上次的事我们没忘，{{clan}}",
+        "1": "{{clan}} 走运了一次。不会有第二次",
+        "2": "这次是私仇 {{clan}}",
+        "3": "{{clan}} 打完这场最好别去论坛哭"
+      },
+      "bought": {
+        "jerseys": "队服到了！！胸前印着队徽，终于像个正经战队了",
+        "serverPack": "服务器上有我们的皮肤了。进来的人都能看到我们的队服颜色"
+      },
+      "gear": {
+        "crt": "19 寸 CRT！！！桌子都压弯了但是卧槽",
+        "mouse": "光电鼠标，再也不用抠滚球了。谢了兄弟们",
+        "headset": "新耳机，现在隔墙都能听到脚步声"
+      },
+      "pcBrokeDefault": {
+        "0": "电脑挂了但基金给换了新电源。比赛没问题",
+        "1": "电脑挂了，今晚用笔记本打。为我祈祷吧",
+        "2": "电脑挂了，这场我歇了"
+      },
+      "pcFixedSpares": "电脑挂了，还好备件箱救了我。换了电源，搞定",
+      "life": {
+        "exams": "提前说下：要考试了。再挂科我爸妈会杀了我",
+        "job": "找到工作了！！但是晚上的班，有些约战来不了",
+        "girlfriend": "那个我现在有女朋友了。有几个晚上她想让我陪她",
+        "parents": "我爸妈把我电脑收了。成绩。别问",
+        "moving": "下周搬家，有一阵子没网"
+      },
+      "benchRestless": "我还能上场吗，还是要永远坐冷板凳",
+      "restInsteadGrumble": "休息之夜？我们需要练啊……",
+      "restInsteadThanks": "明智。大家都累死了",
+      "cupOffer": "{{name}} 这个周末：8 支战队，一天打完。报名费 ${{entry}}，冠军 ${{prize}}。想参加的话在首页报名。",
+      "cupJoined": "我们报上 {{name}} 了！带零食",
+      "cupDone": {
+        "won": "我们拿下了 {{name}}！！！${{prize}} 外加一座奖杯",
+        "final": "{{name}} 决赛输了，但 ${{prize}} 也是 ${{prize}}。gg",
+        "semi": "{{name}} 半决赛出局。还行",
+        "quarter": "{{name}} 第一轮就出局了。下次吧"
+      },
+      "engraved": "我的 {{gun}} 拿了 500 杀。他们把我名字刻上去了 lol",
+      "clutchDecal": "1v{{vs}}。这个必须给我做个贴纸",
+      "poachRumor": "听说 {{them}} 一直在私聊 {{name}}。也许没啥",
+      "starStays": "我留下。一起把冠军拿下",
+      "starLeft": "{{name}} 去了 {{them}}。那就 gg 吧",
+      "pug": {
+        "0": "有人打 pug 吗？差 4 个",
+        "1": "又带着一群路人 carry 了一把 pug",
+        "2": "pug 一团糟，有人一晚上闪队友",
+        "3": "因为太强被 pug 踢了 lol",
+        "4": "pug 里有个 200 ping 的哥们拿鸟狙穿墙。服了",
+        "5": "pug 3-13 输了，分队的那个欠我的",
+        "6": "pug 服务器打到一半重启了，那就 gg 吧",
+        "7": "又在 dust2 打 pug。永远是 dust2",
+        "8": "pug 队长选了他表弟没选我。行吧",
+        "9": "pug 13-2 赢了，没人打 gg"
+      }
+    },
+    "forum": {
+      "claim": {
+        "0": "[{{tag}}] 的 {{name}} 明显开透视。看录像，每个角都预瞄",
+        "1": "lol 不是。人家就是强"
+      },
+      "rumor": {
+        "0": "传闻：{{name}} 在和 {{them}} 接触？"
+      },
+      "verdict": {
+        "cleared": "管理员：我们看了录像。{{name}} 是干净的。帖子已锁，举报者收到警告。",
+        "notProven": "管理员：没发现 {{name}} 有问题。帖子已锁。",
+        "guilty": "管理员：{{name}} 本赛季剩余比赛禁赛。",
+        "backfired": "管理员：什么都没发现。[{{tag}}]，下次发帖前先动动脑子。"
+      },
+      "yourClaim": {
+        "0": "[{{tag}}] 这边：我们怀疑 {{them}} 开挂。管理员请看一下。"
+      }
+    },
+    "news": {
+      "claim": "{{by}} 指控 [{{tag}}] 的 {{name}} 开挂",
+      "verdict": {
+        "cleared": "联赛还 [{{tag}}] 的 {{name}} 清白",
+        "notProven": "[{{tag}}] 的 {{name}} 开挂举报证据不足",
+        "guilty": "[{{tag}}] 的 {{name}} 被禁赛"
+      },
+      "cup": "{{winner}} 夺得 {{name}}",
+      "derby": "德比：{{a}} {{us}} : {{them}} {{b}}，{{map}}",
+      "result": "{{a}} {{us}} : {{them}} {{b}}，{{map}}",
+      "transfer": "{{name}} 离开 {{us}}，加盟 {{them}}",
+      "pastChampion": "{{w}} 在上赛季决赛击败 {{l}}"
+    },
+    "site": {
+      "post": {
+        "won": "在 {{map}} 上 {{us}} : {{them}} 战胜 {{vs}}。{{star}} 手感火热。感谢 {{viewers}} 位观众！",
+        "wonQuiet": "在 {{map}} 上 {{us}} : {{them}} 战胜 {{vs}}。{{star}} 手感火热。GG！",
+        "lost": "在 {{map}} 上 {{us}} : {{them}} 输给 {{vs}}。我们会回来的。",
+        "tied": "在 {{map}} 上 {{us}} : {{them}} 战平 {{vs}}。平局，但打得不错。",
+        "noShow": "对阵 {{vs}} 时没人进服务器。联赛判他们 {{them}} : {{us}} 获胜。",
+        "forfeit": "在 {{map}} 上对阵 {{vs}} 判负：我们离开了两次，联赛判他们 {{them}} : {{us}} 获胜。"
+      },
+      "vandal": {
+        "0": "[{{tag}}] = 运气好的菜鸡",
+        "1": "网站不错，可惜枪法不行",
+        "2": "开挂狗。下赛季见 [{{tag}}]"
+      }
+    },
+    "money": {
+      "approach": "向别的战队选手开价",
+      "cupEntry": "{{name}} 报名费",
+      "cupPrize": "{{name}} 奖金",
+      "gear": "外设：{{item}}",
+      "keepStar": "出钱留住 {{who}}",
+      "signFee": "{{who}} 的签约费",
+      "locker": "更衣室：“{{what}}”",
+      "looks": "形象：{{item}}",
+      "repair": "修电脑",
+      "transferFee": "{{who}} 的转会费"
+    },
+    "rivalry": {
+      "moment": {
+        "won": "在 {{map}} 上 {{us}} : {{them}} 获胜（{{best}} 最佳）",
+        "lost": "在 {{map}} 上 {{us}} : {{them}} 落败"
+      },
+      "why": {
+        "approach": "你去挖了他们的选手",
+        "assigned": "本赛季的宿敌",
+        "claim": "他们说你的选手开挂",
+        "closeLoss": "一场惜败",
+        "poached": "他们挖走了你的选手",
+        "poachedTheirs": "你挖走了他们的一名选手",
+        "yourClaim": "你说他们开挂",
+        "past": "在你之前的赛季就结下的"
+      }
+    }
+  },
+  "moreLinks": {
+    "label": "更多",
+    "m-site": "你的网站",
+    "m-cabinet": "奖杯柜",
+    "m-gear": "外设商店",
+    "m-forum": "论坛和新闻",
+    "m-rivals": "宿敌",
+    "m-claim": "开挂举报",
+    "m-cup": "周末杯",
+    "m-hltv": "HLTV 观众",
+    "m-life": "缺席",
+    "m-transfers": "转会",
+    "m-make": "创建选手",
+    "m-pickup": "#pickup",
+    "m-world": "鲜活世界和事件",
+    "back": "返回",
+    "m-scrapbook": "计分板截图"
+  },
+  "morePeople": {
+    "notHere": "这个 Career 还没有鲜活世界的数据。打一晚再回来看。",
+    "saving": "保存中…",
+    "buying": "购买中…",
+    "fund": "战队基金",
+    "fundShort": "战队基金没那么多钱。",
+    "pm": "私信",
+    "lockerRoom": "更衣室",
+    "questionNote": "和更衣室里的问题一样。不回答的话，下一晚开始时按默认选项处理。",
+    "world": {
+      "title": "鲜活世界和事件",
+      "sub": "你的战队周围有多少事情发生。大部分只是看看：每周最多一个鲜活世界事件需要你做决定，大多数周一个都没有。更衣室在每晚之后有自己的问题。",
+      "living": "鲜活世界",
+      "core": "核心内容始终都在：本周、比赛、你的人和更衣室、联赛、基金、角色、练习、轻度的宿敌关系、踢人、失利代价、节奏、赢得的外观。下面的都是可以关掉的额外内容。",
+      "presets": {
+        "focused": {
+          "name": "精简",
+          "text": "只有核心。只有你、你的战队和联赛。"
+        },
+        "standard": {
+          "name": "热闹",
+          "text": "少量额外内容：网站、观众、杯赛和疲劳。推荐。"
+        },
+        "full": {
+          "name": "完整",
+          "text": "全部：论坛风波、举报、现实生活、外设、挖人、路人局。"
+        }
+      },
+      "features": {
+        "site": "战队网站和论坛",
+        "hltv": "HLTV 观众",
+        "cups": "周末杯",
+        "burnout": "疲劳和休息",
+        "claims": "开挂举报",
+        "life": "现实生活",
+        "gear": "外设和坏电脑",
+        "transfers": "挖人和转会",
+        "pickup": "#pickup 路人局",
+        "news": "fragwire.net 和论坛风波"
+      },
+      "fullTag": "完整",
+      "often": "频率",
+      "freqs": {
+        "few": "少",
+        "normal": "普通",
+        "lots": "多"
+      },
+      "freqCards": {
+        "few": {
+          "n": "约 1/4",
+          "text": "的周会有一个问题（少）"
+        },
+        "normal": {
+          "n": "约 1/2",
+          "text": "的周会有一个问题（普通）"
+        },
+        "lots": {
+          "n": "约 1 个",
+          "text": "问题，每周最多（多）"
+        }
+      },
+      "oftenNote": "失利代价为轻松的 Career 减半。坏运气（电脑坏了、现实生活、举报）不会连续出现：出过一次之后，至少有 {{n}} 周的平静期。",
+      "music": "网站音乐",
+      "mute": "关闭所有网站音乐",
+      "muteText": "对每个 Career 和每个战队网站生效，覆盖任何网站的自动播放。",
+      "drama": "风波",
+      "dramaLine": "论坛帖子、留言本上捣乱的、宿敌的嘲讽",
+      "dramaText": "只供阅读。随 fragwire.net 和论坛风波一起开启。",
+      "dramaNeedsSite": "随 fragwire.net 和论坛风波一起开启：先在上面打开它。",
+      "dramaNote": "举报、现实生活、外设损坏和转会报价跟随上面的开关（热闹模式下关闭）。开启后，每种都很少见，能提前说的都会提前说，而且不会扎堆出现。",
+      "normal": "普通的一周",
+      "normalSub": "{{year}} 年{{season}}，第 {{week}} 周，{{preset}}、{{freq}}。战队周围发生的事，不用点任何东西：",
+      "asked_other": "本周更衣室的问题：{{count}} 个。只有有人在等你时才会亮起。",
+      "askedNone": "本周更衣室的问题：没有。只有有人在等你时才会亮起。",
+      "week": {
+        "short": {
+          "scrim": "约战",
+          "match": "联赛",
+          "rest": "休息",
+          "cup": "杯赛",
+          "lan": "LAN"
+        },
+        "kinds": {
+          "scrim": "约战",
+          "match": "联赛",
+          "cup": "周末杯",
+          "lan": "LAN"
+        },
+        "scrim": {
+          "won": "约战赢了 {{vs}}，{{us}} : {{them}}。",
+          "lost": "约战输给了 {{vs}}，{{us}} : {{them}}。",
+          "tied": "约战和 {{vs}} 打平，{{us}} : {{them}}。"
+        },
+        "match": {
+          "won": "联赛赢了 {{vs}}，{{us}} : {{them}}。",
+          "lost": "联赛输给了 {{vs}}，{{us}} : {{them}}。",
+          "tied": "联赛和 {{vs}} 打平，{{us}} : {{them}}。"
+        },
+        "cup": {
+          "won": "杯赛赢了 {{vs}}，{{us}} : {{them}}。",
+          "lost": "杯赛输给了 {{vs}}，{{us}} : {{them}}。",
+          "tied": "杯赛和 {{vs}} 打平，{{us}} : {{them}}。"
+        },
+        "lan": {
+          "won": "LAN 赛赢了 {{vs}}，{{us}} : {{them}}。",
+          "lost": "LAN 赛输给了 {{vs}}，{{us}} : {{them}}。",
+          "tied": "LAN 赛和 {{vs}} 打平，{{us}} : {{them}}。"
+        },
+        "hltv": "{{n}} 人在 HLTV 上观看。",
+        "rest": "休息之夜。不花时间。",
+        "restHow": "大家都恢复了精神",
+        "noResult": "和 {{vs}} 打了一场。"
+      },
+      "what": {
+        "focused": {
+          "0": "只有你的战队和联赛",
+          "1": "网页里保留你的战队网站和联赛论坛",
+          "2": "没有新闻网站、HLTV 观众、杯赛和疲劳",
+          "3": "比赛里：基本内容（lo3、赛点、简短战报）"
+        },
+        "standard": {
+          "0": "精简的全部内容，加上不怎么需要你操心的额外内容",
+          "1": "网页里多了 fragwire.net 新闻",
+          "2": "大比赛有 HLTV 观众",
+          "3": "大约每 3 周一个周末杯（可选）",
+          "4": "约战打多了会累；一个休息之夜就能恢复",
+          "5": "比赛里：截图、gg 和奖杯时刻"
+        },
+        "full": {
+          "0": "热闹的全部内容，加上各种风波",
+          "1": "大胜之后的开挂举报",
+          "2": "现实生活：选手缺席一晚，会提前打招呼",
+          "3": "外设损坏和外设商店",
+          "4": "挖人和转会",
+          "5": "#pickup 路人局"
+        }
+      },
+      "time": {
+        "focused": "时间：最少",
+        "standard": "时间：差不多，偶尔多一场杯赛",
+        "full": "时间：每周多几分钟；每周最多一个决定"
+      },
+      "recommended": "推荐",
+      "featureText": {
+        "site": "你战队的网站和联赛论坛，在“网页”里。每种预设都开启。",
+        "hltv": "大比赛会显示观众人数。观众多能涨名气，还能带来赞助商。",
+        "cups": "大约每 3 周有一个一天打完的奖金杯赛。从不强制。",
+        "burnout": "约战太多选手会累，发挥会差一点。一个休息之夜就能恢复。",
+        "claims": "大赛之后对手可能指控你的明星选手。管理员会审查；诬告会反噬。",
+        "life": "考试、工作、搬家：选手缺席一晚，通常会提前打招呼。",
+        "gear": "用基金买外设，小幅提升士气。比赛前电脑可能会坏。",
+        "transfers": "大战队会来挖你的明星选手，但只在警告之后、而且只在你的明星选手不开心时。你也可以去挖人。",
+        "pickup": "你的选手在两晚之间去打 #pickup 路人局。一个发掘人才的途径。",
+        "news": "联赛的新闻网站和论坛里的风波帖子，在“网页”里。精简模式下关闭。"
+      },
+      "customizeExtras": "自定义比赛额外内容：你在游戏里看到的东西"
+    },
+    "gear": {
+      "title": "外设",
+      "sub": "用战队基金买。外设让每晚的比赛更舒服：一点士气，少一点疲劳。从不增加枪法或技术。",
+      "items": {
+        "crt": {
+          "name": "19 寸 CRT 显示器",
+          "text": "二手，85 Hz。长夜里少头疼：疲劳积累慢 15%。",
+          "a": "一台 19 寸 CRT 显示器"
+        },
+        "mouse": {
+          "name": "光电鼠标",
+          "text": "400 dpi，不用再抠滚球。拿到的人士气 +1。",
+          "a": "一个光电鼠标"
+        },
+        "headset": {
+          "name": "封闭式耳机",
+          "text": "洗衣机响着也能听到脚步声。士气 +1。Ventrilo 听得更清楚。",
+          "a": "一副封闭式耳机"
+        },
+        "spares": {
+          "name": "备件箱",
+          "text": "架子上放着电源、内存和网卡。电脑坏了当晚免费修好。",
+          "a": "一个备件箱"
+        }
+      },
+      "buy": "购买…",
+      "buyAnother": "再买一个，${{cost}}",
+      "buyFor": "给谁买…",
+      "buyForPrice": "给谁买…",
+      "forWho": "给谁？",
+      "everyone": "每个人都有了。",
+      "have_other": "{{names}} 已经有了",
+      "onShelf_other": "架子上有 {{count}} 个备件箱",
+      "confirm": "给战队买{{item}}？从战队基金扣 ${{cost}}。",
+      "confirmFor": "给 {{name}} 买{{item}}？从战队基金扣 ${{cost}}。",
+      "buyOk": "购买，${{cost}}",
+      "who": "谁有什么",
+      "oldPc": "旧电脑",
+      "newPc": "较新的电脑",
+      "chips": {
+        "crt": "CRT 19 寸",
+        "headset": "耳机",
+        "speakers": "音箱",
+        "optical": "光电鼠标",
+        "ball": "滚球鼠标",
+        "oldPsu": "旧电源"
+      },
+      "whoNote": "旧配件更容易坏，而且大多在大比赛前（永远在大比赛前）。备件箱或基金能修好。",
+      "beforeNight": "比赛之前",
+      "hints": {
+        "0": "−${{cost}}，{{name}} 上场",
+        "1": "{{name}} 今晚发挥很差",
+        "2": "{{name}} 士气 −1"
+      },
+      "broken": "坏掉的电脑",
+      "nothingBroken": "现在没人的电脑坏了。坏了的话，主人会在比赛前给你发消息，你在这里或更衣室里做决定。",
+      "sparesLine_other": "架子上有 {{count}} 个备件箱：接下来坏的电脑免费修。",
+      "noSpares": "架子上没有备件。",
+      "repairLine": "用战队基金修一次要 ${{cost}}。",
+      "oldLine_other": "你有 {{count}} 名选手用的是旧电脑。"
+    },
+    "tx": {
+      "title": "转会",
+      "sub": "大战队想要你最好的人；你也可以去挖他们的。忠诚、钱和他们记得的事决定结果。",
+      "roster": "阵容 {{n}} / {{max}}：五人上场，其余替补",
+      "lockTag_other": "第 {{week}} 周后阵容锁定：还剩 {{count}} 周",
+      "lockedTag": "第 {{week}} 周后阵容已锁定",
+      "want": "他们想要 {{name}}",
+      "star": "你的明星选手：{{name}}",
+      "noStar": "你的明星选手",
+      "who": "{{pos}}，{{age}} 岁。",
+      "happy": "对你很满意。",
+      "unhappy": "不开心。",
+      "offered": "向他们许诺了首发位置。",
+      "loyalty": "对你的忠诚",
+      "loyaltyTip": "他们对你的感觉、士气、记得的事和跟你一起的赛季数。谈过之后，只要这些胜过对面战队的吸引力，他们就会留下。",
+      "memories": "记忆",
+      "pull": "对方的吸引力",
+      "pullTip": "他们的战队比你的强多少。",
+      "money": "钱",
+      "moneyTip": "基金可以出 ${{cost}} 留住他们（基金现有 ${{fund}}）。",
+      "weekN": "第 {{week}} 周",
+      "warned": "警告：#clan 里传言 {{name}} 有点坐不住了。",
+      "maybeOffer": "一周后还不开心：报价可能会来。",
+      "offerCame": "还是不开心：报价来了。",
+      "neverHappy": "开心的选手永远不会被挖走。",
+      "remembers": "记得：{{what}}。",
+      "hints": {
+        "0": "忠诚考验",
+        "1": "−${{cost}}，留下",
+        "2": "离开，+${{fee}} 转会费"
+      },
+      "theirs": "挖对方的选手",
+      "clan": "战队",
+      "player": "选手",
+      "theirWho": "{{pos}}，{{age}} 岁。{{clan}}。",
+      "theirUnhappy": "在现在的战队不开心。",
+      "theirHappy": "在现在的战队看起来挺开心。",
+      "cold": "{{clan}} 发现了你上次挖人：他们暂时拒绝和你约战。",
+      "happyThere": "在现在的战队很开心",
+      "rep": "你的名声",
+      "approach": "接触他们，${{cost}}",
+      "quiet": "先悄悄问问（免费）",
+      "asking": "询问中…",
+      "confirm": "向 {{name}} 开价？从战队基金扣 ${{cost}}。",
+      "confirmOk": "开价，${{cost}}",
+      "off": "这个 Career 的鲜活世界设置里关闭了挖人和转会。",
+      "locked": "第 {{week}} 周后阵容已锁定。",
+      "once": "每周只能接触一次：下周再试。",
+      "full": "你的阵容满了：{{n}} 名成员（五人上场，其余替补）。先踢掉一个人。",
+      "answers": {
+        "yes": "{{name}} 有兴趣：已作为候选人进入试训。",
+        "no": "{{name}} 拒绝了。",
+        "foundOut": "{{name}} 拒绝了，而且 {{clan}} 发现了：两周内不跟你约战。"
+      },
+      "note": "悄悄问能知道他们愿不愿意听。如果 {{clan}} 发现你接触过他们的人，{{clan}} 会在 {{weeks}} 周内拒绝和你约战。",
+      "moves": "本赛季的转会",
+      "cols": {
+        "player": "选手",
+        "from": "从",
+        "to": "到",
+        "share": "分享"
+      },
+      "moveAnswers": {
+        "yes": "你的试训",
+        "no": "（拒绝了）",
+        "foundOut": "（拒绝了，被发现）"
+      },
+      "stayed": "留下了（{{clan}} 曾报价）",
+      "noMoves": "本赛季还没有转会。"
+    },
+    "pug": {
+      "title": "#pickup",
+      "sub": "比赛之间，你的队友会在 Lonernet 上打路人局（PUG）。一个发掘新人才的途径，大战队也会借此发现你的人。",
+      "off": "这个 Career 的鲜活世界设置里关闭了 #pickup 路人局（“设置 > 鲜活世界和事件”）。",
+      "back": "回到更衣室",
+      "topic": "!add 加入 · 比赛周之间打 PUG",
+      "empty": "你的战队还没人打过 PUG。",
+      "thisWeek": "本周的 PUG",
+      "lastPug": "上一场 PUG",
+      "weekN": "第 {{week}} 周 · 来自你的战队",
+      "ours": "来自你的战队",
+      "nobody": "你的战队还没人打过。",
+      "found": "在 #pickup 里发现",
+      "findText": "{{pos}}，无战队。在 PUG 里很亮眼。侦察已经有报告了。",
+      "invite": "邀请试训",
+      "inviting": "邀请中…",
+      "noticed": "被注意到",
+      "seen": "其他战队注意到了 {{names}}",
+      "seenText": "每场 PUG 都会让他们被人看到。大战队会记住，这会增加报价的吸引力。",
+      "whoPlays": "谁在打 PUG",
+      "count_other": "{{name}}：{{count}} 场 PUG",
+      "tired": "打 PUG 会让他们有点累，也能保持手感。"
+    },
+    "life": {
+      "title": "缺席",
+      "sub": "考试、工作、女朋友、父母和搬家：人总会缺席几晚。你会提前知道，可以提前安排。",
+      "coming": "即将到来",
+      "cols": {
+        "who": "谁",
+        "what": "什么事",
+        "when": "什么时候",
+        "misses": "缺席"
+      },
+      "whys": {
+        "exams": "期末考试",
+        "job": "新工作，上晚班",
+        "girlfriend": "新交了女朋友",
+        "parents": "父母收走了电脑（成绩）",
+        "moving": "搬家，没网"
+      },
+      "thisWeek": "本周",
+      "nowUntil": "从现在到第 {{week}} 周",
+      "week": "第 {{week}} 周",
+      "weeks": "第 {{from}} 到 {{to}} 周",
+      "missAll": "全部缺席，包括联赛之夜",
+      "missScrims": "缺约战；联赛之夜照打",
+      "nobody": "没人缺席。有人要缺席时，你会提前一周知道。",
+      "off": "这个 Career 的鲜活世界设置里关闭了现实生活。",
+      "note": "缺席的人不上场：不足五人时替补上；替补席也没人，就四打五。",
+      "hints": {
+        "0": "{{name}} 对你更有好感了",
+        "1": "照打比赛，士气 −1"
+      },
+      "how": "怎么运作",
+      "how1": "少见且短暂：最多一两周，而且不会紧跟在别的坏运气之后。",
+      "how2": "会提前一周在更衣室里告诉你，方便你安排阵容。",
+      "how3": "你可以让他们照样来打联赛之夜；他们只缺约战，但会有点不开心。"
+    },
+    "cab": {
+      "title": "奖杯柜",
+      "sub": "奖杯靠比赛赢来，有些外观可以用战队基金买。只是外观，从不影响数值。",
+      "subSkins": "奖杯靠比赛赢来，有些外观可以用战队基金买。只是外观，从不影响数值。赢得的外观也会出现在皮肤工作室和普通游戏里。",
+      "lan": "LAN",
+      "cups": "杯赛和联赛",
+      "looks": "赢得的外观",
+      "former": "前成员",
+      "lanPlate": "LAN 冠军",
+      "lanPlate2": "LAN 亚军",
+      "lanName": "LAN",
+      "champions": "冠军",
+      "finalists": "进入决赛",
+      "runnerUp": "亚军",
+      "lanGoal": "LAN 冠军",
+      "lanGoalSub": "赢一次 LAN 就能放在这里",
+      "cupGoal": "周末杯",
+      "cupGoalSub": "赢一次就能放在这里",
+      "inCup": "正在参加杯赛",
+      "milestone": "宿敌里程碑",
+      "plaques": {
+        "firstWin": "首次战胜",
+        "streak5": "五连胜"
+      },
+      "weekN": "第 {{week}} 周",
+      "engraved": "{{name}} 的 {{gun}}，已刻名",
+      "engravedSub": "用它拿了 {{n}} 杀",
+      "jersey": "队服徽章",
+      "jerseyBought": "已买队服，${{cost}}",
+      "jerseyFree": "自定义世界里免费",
+      "sponsorPatch": "{{who}} 徽章",
+      "sizes": {
+        "small": "小号，在 Open",
+        "medium": "中号，在 Main 和 Premier",
+        "large": "大号，在 Invite"
+      },
+      "clutch": "残局贴纸：{{name}}",
+      "clutchSub": "在 {{gun}} 的侧面",
+      "mvp": "赛季 MVP 金边：{{name}}",
+      "mvpGoal": "赛季 MVP 金边",
+      "mvpGoalSub": "一个赛季的最高评分",
+      "pack": "战队皮肤包",
+      "packSub": "在你的服务器上",
+      "formerItem": {
+        "gun_engrave": "刻名的 {{gun}}：{{name}}",
+        "mvp_trim": "MVP 金边：{{name}}",
+        "clutch_decal": "残局贴纸：{{name}}"
+      },
+      "tookIt": "带去了 {{clan}}，{{when}}",
+      "leftCareer": "带着荣誉离开了圈子",
+      "noFormer": "还没人带着荣誉离开。",
+      "unlocks": "解锁",
+      "worn": "已佩戴",
+      "gone": "已离开",
+      "earned": "已赢得",
+      "onServer": "在你的服务器上",
+      "buyFor": "购买，${{cost}}",
+      "confirm": {
+        "jerseys": "给每个人买印着队徽的队服？从战队基金扣 ${{cost}}。",
+        "serverPack": "给你的服务器升级战队皮肤包？从战队基金扣 ${{cost}}。"
+      },
+      "sponsors": {
+        "lanCafe": "网吧",
+        "headsets": "耳机品牌",
+        "hardware": "硬件品牌",
+        "pixelCorner": "Pixel Corner",
+        "byteBarn": "Byte Barn",
+        "cornerCafe": "Corner Cafe"
+      },
+      "u": {
+        "jerseys": "首发五人身上的队徽",
+        "jerseysText": "用基金买的队服。战队里每个人都穿。",
+        "jerseysFree": "自定义世界里免费：战队里每个人都穿。",
+        "sponsorText": "在 Open 是小号，Main 及以上更大。赞助商走了就没了。",
+        "engraved": "刻名的 {{gun}}：{{name}}",
+        "engravedText": "用主武器拿了 {{n}} 杀。",
+        "clutchText": "在联赛比赛中赢下一个 1v{{vs}}。在 {{gun}} 的侧面。",
+        "personal": "个人荣誉跟着选手走",
+        "personalText": "刻名、MVP 金边和残局贴纸属于选手本人：他们离开后会在新战队继续佩戴，前成员架子上留一块小铭牌。杯赛、LAN 和宿敌奖牌留在战队。",
+        "pack": "服务器上的战队皮肤包",
+        "packText": "服务器升级，${{cost}}。进你服务器的每个人都能看到你战队的模型。",
+        "skins": "赢得的外观出现在皮肤工作室和普通游戏里",
+        "skinsText": "暂不可用。",
+        "skinsToMake": "有 {{n}} 个赢得的外观可以做成皮肤（或者移除）。",
+        "skinsMade": "你赢得的外观在皮肤工作室里，标着“已赢得”。在那里应用，就能在普通游戏里用。",
+        "earnedCount": "已赢得"
+      },
+      "rivals": "对手的展柜",
+      "noRivals": "还没有宿敌。先打几晚。",
+      "rival": {
+        "champion": "Open 冠军星",
+        "sponsor": "一个赞助商徽章（{{who}}）",
+        "jersey": "队服徽章",
+        "personal": {
+          "gun_engrave": "{{name}} 刻名的 {{gun}}",
+          "mvp_trim": "{{name}} 的 MVP 金边",
+          "clutch_decal": "{{name}} 的残局贴纸"
+        },
+        "empty": "架子上还什么都没有。"
+      },
+      "makeSkins": "制作皮肤",
+      "making": "正在制作皮肤…",
+      "openSkins": "打开皮肤工作室",
+      "skinsFailed": "没能画出赢得的外观。",
+      "skinsDone": "做好了 {{n}} 个赢得的皮肤。在皮肤工作室里找，标着“已赢得”。",
+      "skinsSome": "有 {{n}} 个赢得的皮肤没能做出来：{{why}}"
+    },
+    "make": {
+      "title": "创建选手",
+      "sub": "预算随 Career 增长。你设定选手能达到的上限；他们起点更低，随着出战的夜晚和练习成长。",
+      "subCustom": "自定义世界：没有点数上限。每项技能最高 95，选手一开始就是这个数值。",
+      "import": "导入 .lsplayer",
+      "save": "保存 .lsplayer",
+      "add": "加入试训",
+      "addF": "加入试训",
+      "country": "国家",
+      "style": "风格",
+      "styles": {
+        "calm": "耐心",
+        "balanced": "均衡",
+        "aggressive": "激进"
+      },
+      "guns": {
+        "ak47": "AK-47",
+        "m4a1": "M4A1",
+        "awp": "AWP",
+        "mp5": "MP5",
+        "galil": "Galil",
+        "famas": "FAMAS",
+        "deagle": "沙鹰"
+      },
+      "used": "/ {{cap}} 点已用（上限）",
+      "usedCustom": "点（自定义世界没有上限）",
+      "capTag": "{{div}} 级别上限：{{cap}}",
+      "capCustom": "自定义世界：无上限",
+      "full": "满 {{n}}",
+      "maxCustom": "最高 {{n}}",
+      "note": "上限随升级、杯赛冠军和 LAN 成绩提高，最多到 {{full}}。导入的选手超过上限会被压到上限。",
+      "noteCustom": "每项技能最高 {{max}}。导入的 .lsplayer 和 .lsroster 文件保留原数值。",
+      "ceilingOf": "{{skill}}：上限",
+      "now": "现在",
+      "ceiling": "你设定的上限",
+      "grow": "大约一个半赛季能达到。",
+      "legendCustom": "你的选手一开始就是这些数值：自定义世界里没有成长空间。",
+      "over_other": "超出上限 {{cap}} 共 {{count}} 点：降低一项技能才能加入这名选手。",
+      "needName": "给你的选手起个名字（至少两个字母）才能保存或加入。",
+      "fair": "公平竞赛",
+      "fair1": "一个碾压所有人的无名小卒会引人注意：对手可能会指控他，管理员会要录像。",
+      "fair2": "想要没有限制？开一个自定义世界的 Career（标为自定义，不进名人堂）。",
+      "fair1Custom": "这是一个自定义世界的 Career：没有限制，标为自定义，不进名人堂。",
+      "fair2Custom": "这里的对手还是按一贯的数值打；你创建的选手不受限。",
+      "voice": "声音",
+      "voiceNote": "这名选手在游戏语音聊天里用的声音，永久固定。自动：游戏会挑一个和名字相配的。",
+      "voiceAuto": "自动",
+      "voiceOption": "{{sex}}，{{age}}，{{language}} · {{id}}",
+      "voiceWoman": "女",
+      "voiceMan": "男",
+      "voicePlay": "试听",
+      "voiceStop": "停止"
+    },
+    "nc": {
+      "living": "鲜活世界",
+      "presets": {
+        "focused": "只有核心。",
+        "standard": "少量额外内容。默认。",
+        "full": "全部内容。"
+      },
+      "livingNote": "随时可以在设置里逐项修改。",
+      "custom": "自定义世界",
+      "badge": "自定义",
+      "customText": "一个沙盒：创建选手没有点数上限，任何阵容按原样导入。这个 Career 会标为自定义，不进名人堂和评分排行，也不能开硬核。",
+      "noHardcore": "自定义世界不能开。",
+      "withCustom": "开启自定义世界后",
+      "c1": "创建选手：每项技能最高 95，没有上限。",
+      "c2": "导入的 .lsplayer 和 .lsroster 文件保留原数值。",
+      "c3": "阵容可以超过八人，不用买队服也能让选手身上印上队徽。",
+      "c4": "不进名人堂，不进评分排行，不能开硬核。",
+      "c5": "其他玩法都一样：联赛、人物、剧情。"
+    }
+  },
+  "careerShare": {
+    "roundDiff": "回合差",
+    "topFragger": "头号杀手",
+    "story": "分享故事",
+    "storySeason": "这个赛季",
+    "storyBest": "最精彩的一晚",
+    "storyBestText": "在 {{map}} 上击败 {{vs}}。",
+    "storyTop": "头号杀手",
+    "storyTopText": "{{name}} 是全队击杀最多的人。",
+    "kills": "{{n}} 杀"
+  },
+  "stop": {
+    "what": {
+      "crash": "游戏崩溃了。",
+      "hang": "游戏无响应，已被关闭。",
+      "power": "电脑断电或意外重启。",
+      "quit": "你离开了这一晚。",
+      "restart": "电脑在这一晚中途重启了。",
+      "engineError": "游戏报告了引擎错误并关闭。",
+      "killed": "游戏被外部关闭了（比如任务管理器），没有崩溃迹象。",
+      "appCrashed": "Loner-Strike 在这一晚中途意外关闭，所以没法知道游戏是怎么结束的。",
+      "unknown": "游戏关闭了，没说原因。",
+      "serverStopped": "机器人在隐藏服务器上的这一晚被停止了。",
+      "serverCrash": "隐藏服务器崩溃了。",
+      "serverUnknown": "隐藏服务器关闭了，没说原因。",
+      "serverBusyGame": "已暂停：你打开了 Counter-Strike，游戏开着时机器人不在隐藏服务器上打。",
+      "serverBusyServer": "已暂停：你的一个服务器启动了，它运行时机器人不在隐藏服务器上打。"
+    },
+    "count": {
+      "crash": "这不算离开。",
+      "forfeit": "硬核下同一晚第二次离开就判负：这一晚算输。",
+      "lenient": "今晚这一次姑且相信你：不算离开。",
+      "unknownCounts": "今晚第二次了，而且没有崩溃迹象，所以算离开。",
+      "quitHardcore": "这算离开：这一晚再离开就判负。"
+    },
+    "next": {
+      "round": "这一晚从第 {{round}} 回合继续。",
+      "start": "这一晚从头开始。",
+      "roundBusyGame": "关掉游戏再按“交给机器人”：机器人从第 {{round}} 回合继续。或者按“继续”：你自己上场打完。",
+      "roundBusyServer": "停掉那个服务器再按“交给机器人”：机器人从第 {{round}} 回合继续。",
+      "startBusyGame": "关掉游戏再按“交给机器人”重新开始。",
+      "startBusyServer": "停掉那个服务器再按“交给机器人”重新开始。"
+    },
+    "history": "中断记录",
+    "after": "第 {{round}} 回合之后",
+    "before": "第一回合之前",
+    "short": {
+      "crash": "游戏崩溃",
+      "hang": "游戏卡死",
+      "power": "断电或意外重启",
+      "quit": "你离开了",
+      "unknown": "无故关闭",
+      "serverStopped": "已停止",
+      "serverCrash": "隐藏服务器崩溃",
+      "serverUnknown": "隐藏服务器已关闭",
+      "serverBusyGame": "已暂停：你打开了游戏",
+      "serverBusyServer": "已暂停：你的一个服务器启动了"
+    },
+    "counted": "算作离开",
+    "notCounted": "不算",
+    "doubt": "不算（姑且相信）",
+    "forfeitShort": "判负",
+    "evidence": "原因：{{why}}"
+  },
+  "gameFeel": {
+    "settings": {
+      "title": "比赛中的游戏体验",
+      "custom": "自定义",
+      "feature": "功能",
+      "yours": "你的设置",
+      "saving": "保存中…",
+      "levels": {
+        "off": "关",
+        "light": "轻度",
+        "on": "开"
+      },
+      "rows": {
+        "matchinfo": {
+          "name": "赛点、加时、lo3",
+          "note": "比赛信息，始终开启"
+        },
+        "report": {
+          "name": "比赛战报（MOTD）",
+          "note": "精简模式下为简短版"
+        },
+        "highlights": {
+          "name": "高光进入回放"
+        },
+        "milestones": {
+          "name": "里程碑提示",
+          "note": "精简模式下只显示大的"
+        },
+        "trophy": {
+          "name": "捧杯时刻",
+          "note": "精简模式下没有观众"
+        },
+        "ritual": {
+          "name": "计分板截图，存进“计分板截图”",
+          "note": "热闹模式下联赛和决赛截图，完整模式下每场都截"
+        },
+        "leave": {
+          "name": "机器人离场：gg 和断开连接"
+        },
+        "clutch": {
+          "name": "残局播报 + 死人聊天"
+        },
+        "contracts": {
+          "name": "教练目标",
+          "note": "1 个目标 / 2 个目标"
+        },
+        "hltv": {
+          "name": "HUD 上显示 HLTV 观众",
+          "note": "大比赛 / 每场比赛"
+        },
+        "share": {
+          "name": "分享卡片"
+        },
+        "lan": {
+          "name": "LAN 氛围：横幅、喷漆、观众"
+        },
+        "quake": {
+          "name": "路人局里的 Quake 音效",
+          "note": "仅在装好扩展时"
+        },
+        "salty": {
+          "name": "机器人的酸话"
+        }
+      },
+      "quakeLeague": "联赛中的 Quake 音效",
+      "quakeLeagueNote": "默认关闭；约战跟随这个设置",
+      "quakeMissing": "这个游戏里没装 Quake 音效扩展（“音效 > Quake 音效”）。",
+      "announcer": "播报员：{{name}}，即“音效 > Quake 音效”里选的音效包",
+      "always": "比赛信息始终开启",
+      "pick": "你对{{name}}的设置",
+      "presetMark": "（预设）",
+      "foot": "改动任何开关后，预设会显示“自定义”。轻松的失利代价不会改变这些。",
+      "mute": "关闭额外内容的所有比赛音效",
+      "when": "每晚开始时读取这些设置：比赛中途不会变。",
+      "lightMeans": "轻度 = 简短版：更短的比赛战报，只显示大里程碑，捧杯时没有观众，只有一个教练目标。"
+    },
+    "announcers": {
+      "classic": "经典",
+      "alt": "Unreal 风格"
+    },
+    "after": {
+      "highlights": "高光",
+      "playlist": "高光：{{vs}}",
+      "hl": {
+        "ace": "{{who}} ACE",
+        "multi": "{{who}} {{n}} 杀",
+        "clutch": "{{who}} 1v{{n}}",
+        "entry": "{{who}} 首杀",
+        "defuse": "拆包"
+      },
+      "watchAll_other": "在回放里看全部 {{count}} 个",
+      "noRecording": "这一晚没有录像，所以回放里看不了。",
+      "noHighlights": "今晚没有多杀、残局或拆包。",
+      "round": "第 {{round}} 回合",
+      "hofText": "这样的回合值得进名人堂。",
+      "hofAdd": "加入第 {{round}} 回合（{{what}}）",
+      "hofAsk": "把第 {{round}} 回合放进名人堂？这台电脑上的每个 Career 都会显示它。",
+      "hofOk": "加入",
+      "hofDone": "已进名人堂。",
+      "saving": "保存中…",
+      "report": "比赛战报",
+      "showReport": "显示比赛战报",
+      "hideReport": "隐藏比赛战报",
+      "milestones": "里程碑和外观",
+      "crossed": "{{who}}：{{kind}} {{marks}}",
+      "toCabinet": "在奖杯柜里查看",
+      "goals": "教练目标",
+      "goalDone": "完成：{{text}}",
+      "goalMissed": "未完成：{{text}}（{{got}}/{{target}}）",
+      "goalSetAfter": "在对阵 {{vs}} 的{{night}}后设定。{{why}}",
+      "scrapbook": "计分板截图",
+      "toScrapbook": "打开计分板截图",
+      "scrapAlt": "{{map}} 上的最终计分板",
+      "scrapSaved": "根据真实的最终比分和数据存进了计分板截图。",
+      "scrapShots_other": "外加你自己按 F5 截的 {{count}} 张图。",
+      "reportText": "游戏在计分板之后用 MOTD 窗口显示的数据页面。"
+    },
+    "looks": {
+      "gun_engrave": "刻名的枪",
+      "clutch_decal": "残局贴纸",
+      "mvp_trim": "MVP 金边",
+      "lan_gold": "LAN 冠军星",
+      "lan_silver": "LAN 亚军星",
+      "trophy": "奖杯",
+      "jerseys": "战队队服",
+      "serverPack": "服务器皮肤包",
+      "other": "新外观"
+    },
+    "milestoneKinds": {
+      "kills": "累计击杀",
+      "w": "{{gun}} 击杀",
+      "hs": "爆头",
+      "ace": "ACE",
+      "clutch": "残局",
+      "knife": "刀杀"
+    },
+    "scrap": {
+      "title": "计分板截图",
+      "sub": "每晚的最终计分板，就像当年战队截图发给联赛管理员那样。",
+      "empty": "还没有。开启计分板截图后，每晚的最终计分板都会出现在这里。",
+      "alt": "{{us}} vs {{them}}，{{map}}：最终计分板",
+      "caption": "{{us}} {{a}} - {{b}} {{them}} · {{map}}",
+      "fromStats": "根据真实的最终比分和数据保存",
+      "shots_other": "外加你自己按 F5 截的 {{count}} 张",
+      "pictures": "这一晚的图片",
+      "thumb": "图片 {{n}}",
+      "save": "保存图片",
+      "delete": "删除",
+      "deleting": "删除中…",
+      "deleteAsk": "删除这一晚的计分板图片？此操作无法撤销。",
+      "all": "每一晚",
+      "from": "来自 {{year}} 年{{season}}"
+    },
+    "overlay": {
+      "hltv": "HLTV",
+      "rising": "上涨中",
+      "goal": "教练：{{text}} · {{got}}/{{target}}",
+      "sampleGoal": "守住 B 点 3 次",
+      "sampleWhy": "他们的首杀出现在 B 包点，0:40 到 0:55 之间。"
+    },
+    "hall": {
+      "title": "精彩回合",
+      "line": "第 {{round}} 回合：{{what}}（{{clan}} {{a}} - {{b}} {{vs}}，{{map}}）"
+    }
+  },
+  "coop": {
+    "irc": {
+      "invited": "* {{name}} 通过合作邀请加入了。欢迎加入战队。",
+      "joined": "* {{name}} 现在是战队成员了（真人，不是机器人）。",
+      "left": "* {{name}} 永久离开了战队。",
+      "stays": "* {{name}} 的选手作为机器人留在阵容里。",
+      "cant": "今晚来不了，抱歉",
+      "crashed": "游戏崩了，马上回来",
+      "startedUp": "* 我们从高一级开始：{{league}}。",
+      "voteOpen": "* 投票：{{about}}。在合作面板里选。",
+      "votePicked": "* {{about}}：我们选 {{pick}}。",
+      "suggestionTaken": "* 队长采纳了 {{who}} 的想法：{{text}}",
+      "suggestionNot": "* 队长没采纳 {{who}} 的想法（{{text}}）：{{why}}",
+      "aim": "今晚练了 {{minutes}} 分钟枪法",
+      "utility": "今晚练了 {{minutes}} 分钟道具",
+      "pickup": "在 #pickup 打了一把 {{minutes}} 分钟的路人局",
+      "rageQuit": "{{name}} 又在比赛中途走了。这赛季第二次了，说一下而已"
+    },
+    "memories": {
+      "overruled": "队长在{{about}}上选了另一条路。",
+      "followed": "{{name}} 去了我指挥的位置（{{judged}} 次里 {{went}} 次）。",
+      "ignored": "{{name}} 不听我的指挥自己乱打（{{judged}} 次里只听了 {{went}} 次）。",
+      "rageQuit": "{{name}} 一个赛季里怒退了两次。"
+    }
+  },
+  "leagueEditor": {
+    "pickTitle": "联赛",
+    "premade": "The CXL",
+    "premadeSub": "预设的世界和它的联赛体系",
+    "premadeCustom": "预设的世界。可以在两个赛季之间改成你自己的联赛。",
+    "own": "你自己的联赛",
+    "ownSub": "你的级别、战队、选手和地图",
+    "summary": "{{tiers}} 个级别，{{clans}} 支战队，{{players}} 名选手，地图：{{maps}}。",
+    "eraShort": "当年的",
+    "startsIn": "你的战队从 {{tier}} 开始。",
+    "edit": "编辑联赛",
+    "small": "从一个小联赛开始",
+    "import": "导入 .lsleague",
+    "export": "导出",
+    "exportLeague": "导出联赛",
+    "working": "处理中…",
+    "checking": "检查中…",
+    "saving": "保存中…",
+    "back": "新 Career",
+    "backLeague": "联赛",
+    "title": "你的联赛",
+    "titleCareer": "修改联赛",
+    "sub": "级别、战队、选手和地图。初始名字是编的；想写什么都行。自定义世界：不进名人堂和评分。",
+    "subCareer": "用于下赛季。你保留的战队和选手什么都记得。你自己的战队在战队和战队资料页面里修改。",
+    "cancel": "取消",
+    "use": "使用这个联赛",
+    "save": "保存联赛",
+    "saved": "联赛已保存。",
+    "league": "联赛",
+    "name": "名称",
+    "length": "赛季长度",
+    "weeksMost": "最多 {{weeks}} 个联赛周",
+    "lengthNote": "战队数比赛季周数多的级别，只打循环赛的前几周：每支战队比赛场数相同。只有三支战队的级别没有半决赛：前两名直接打决赛。",
+    "maps": "地图池",
+    "mapsCount": "你的 {{of}} 张地图里的 {{n}} 张",
+    "mapsEra": "当年的地图，逐年变化",
+    "mapsInfo": "从这台电脑上的爆破图和人质图里选。一张都不选：用当年的地图，和任何 Career 一样。没有机器人导航文件的地图，第一次在上面打时会生成一个。",
+    "eraMaps": "当年的地图",
+    "mapMissing": "不在这台电脑上。当年的地图会在那一晚开始时下载；其他地图得放进游戏的 maps 文件夹，否则那一晚改在原版地图上打。",
+    "noNav": "还没有机器人导航文件",
+    "mapsFull": "地图池最多 {{n}} 张图。",
+    "mapsLoading": "正在查找你的地图…",
+    "mapsNone": "没找到爆破图或人质图。",
+    "tiers": "级别",
+    "tiersNote": "最高级别在最前面。赢下一个级别的季后赛就升级，垫底就降级。你的战队在最高级别时，它的冠军和你所在地区杯赛的冠军飞去 {{worldLan}}；你的战队在更低级别时，杯赛的两支决赛队伍去。",
+    "tierName": "级别名称",
+    "clansCount_other": "{{count}} 支战队",
+    "removeTier": "移除",
+    "tierSize": "一个级别列出 {{min}} 到 {{max}} 支战队（你的战队再加一支）。",
+    "addClan": "添加战队",
+    "addTier": "添加级别（最多 {{max}} 个）",
+    "newTier": "级别 {{n}}",
+    "newClan": "新战队 {{n}}",
+    "newPlayer": "选手{{n}}",
+    "noTier": "不在任何级别",
+    "noTierNote": "在世界里，但不在联赛里",
+    "sparring": "陪练战队",
+    "sparringInfo": "你约战、试人、练习时的对手战队。不设的话：Hiisi。",
+    "sparringAdd": "自己做一个陪练战队",
+    "sparringName": "陪练伙伴",
+    "start": "你的战队从这里开始",
+    "you": "（你）",
+    "yours": "你的",
+    "yoursNote": "你自己的战队：在战队和战队资料页面里修改。",
+    "clanName": "战队名",
+    "plays": "打法",
+    "tier": "级别",
+    "strength": "实力",
+    "strengthInfo": "战队有多强，30 到 92。为它生成的选手大致在这个水平。“把选手调到这个水平”会把每个人的技能调过去，保留各自的长处和短处。",
+    "setStrength": "把选手调到这个水平",
+    "removeClan": "移除这支战队",
+    "players": "选手",
+    "playersCount": "{{n}} / {{max}}。五人上场，其余坐替补。",
+    "nick": "昵称",
+    "real": "真名",
+    "realPlaceholder": "可选",
+    "role": "位置",
+    "age": "年龄",
+    "from": "来自",
+    "skill": "技术",
+    "bench": "替补",
+    "removePlayer": "移除 {{name}}",
+    "addPlayer": "添加选手",
+    "fill": "补足五名选手",
+    "fillNote": "一支战队五人上场。使用联赛时，缺的选手会按战队实力生成。",
+    "benchNote": "第五人之后的选手从替补开始。",
+    "gun": "枪",
+    "kind": "类型",
+    "kindAny": "任意",
+    "trait": {
+      "talk": "话多",
+      "humor": "幽默",
+      "warmth": "热情",
+      "ego": "自我",
+      "style": "打法"
+    },
+    "stat": {
+      "aim": "枪法",
+      "reflexes": "反应",
+      "nerve": "心态",
+      "teamwork": "团队配合",
+      "utility": "道具",
+      "aggression": "侵略性"
+    },
+    "skillsNote": "自定义世界没有点数上限：每项技能最高 95。",
+    "pickClan": "在左边选一支战队。",
+    "fewer_other": "{{count}} 支战队不足 {{n}} 名选手。",
+    "imported": "联赛已导入。",
+    "checked": "联赛检查通过。",
+    "check": "检查",
+    "takeNote": "你联赛里任何级别的任何战队都行：你从它的级别开始，接替它的位置。",
+    "buildNote": "你的战队加入 {{tier}}，#findclan 里有四名候选人可以签。",
+    "tierLine": "{{tiers}}",
+    "canChange": "为下赛季修改级别、战队、选手和地图，或者把联赛分享成文件。",
+    "between": "联赛可以在两个赛季之间修改。随时可以把它分享成文件。",
+    "change": "修改联赛",
+    "makeOwn": "改成你自己的联赛"
+  },
+  "menu": {
+    "label": "Career",
+    "yourCareers": "你的 Career",
+    "allCareers": "所有 Career",
+    "careers": "Career 列表",
+    "settings": "Career 设置",
+    "roster": "阵容",
+    "recruit": "招人",
+    "friends": "好友",
+    "overview": "本赛季",
+    "pastSeasons": "往届赛季",
+    "thisCareer": "这个 Career",
+    "livingWorld": "鲜活世界",
+    "ourSite": "我们的网站",
+    "forums": "论坛",
+    "hltv": "HLTV",
+    "claim": "开挂举报",
+    "crest": "队徽和标签",
+    "fund": "基金",
+    "trophies": "奖杯",
+    "scrapbook": "计分板截图",
+    "gear": "外设",
+    "rivals": "宿敌",
+    "cups": "杯赛",
+    "transfers": "转会",
+    "make": "创建选手",
+    "life": "缺席",
+    "pickup": "#pickup",
+    "watching": "观战中",
+    "getReady": "做准备",
+    "result": "结果",
+    "why": "为什么输了",
+    "whyWon": "怎么赢的",
+    "whyTied": "比赛经过",
+    "tryouts": "试训",
+    "week": "第 {{week}} 周",
+    "inDiv": "在 {{division}}",
+    "role": "你的角色",
+    "notify": "通知",
+    "storage": "存储",
+    "memory": "更衣室记忆",
+    "coop": "合作",
+    "advanced": "高级",
+    "help": "帮助",
+    "friendsSub": "好友用他们自己的 Loner-Strike，以本人身份加入你的战队。邀请一个，看看谁在。合作之夜的规则在“Career 设置 > 合作”里。",
+    "coopTitle": "合作",
+    "coopSub": "合作之夜怎么进行。好友和邀请在“战队 > 好友”里。",
+    "open": "Career 菜单",
+    "where": "你在哪里",
+    "scrapOn": "开启计分板截图 ›",
+    "fundSub": "每个比赛周进多少钱、用来付什么，以及更多钱能从哪来。",
+    "friendsCoop": "好友和合作",
+    "friendsCoopSub": "邀请好友、看看谁在、设置合作之夜怎么进行，都在这个页面。"
+  },
+  "browser": {
+    "lead": "你战队周围的网络：你的网站、联赛论坛、fragwire.net 和 HLTV。链接都在这个窗口里打开。",
+    "titleSite": "{{name}} [{{tag}}] :: {{page}}",
+    "titleNews": "fragwire.net :: 新闻",
+    "titleRival": "{{name}} :: 首页",
+    "titleHltv": "fragwire.net :: HLTV",
+    "titleClaim": "联赛管理员 :: 开挂举报",
+    "linkHome": "{{tag}} 首页",
+    "back": "后退",
+    "forward": "前进",
+    "refresh": "刷新",
+    "home": "主页",
+    "address": "地址",
+    "links": "链接",
+    "done": "完成",
+    "internet": "Internet",
+    "backToBrowser": "回到页面",
+    "rivalSites": "对手网站",
+    "claimApp": "回应举报或发起举报…",
+    "claimThread": "一项开挂举报。联赛管理员会在一周内审查。",
+    "sendDemo": "把录像发给管理员",
+    "fwTag": "新闻 · 比赛 · HLTV",
+    "fwAd": "PINGKING HOSTING · 12 人公共服务器 $9.95/月起 · 100 tick · 达拉斯、芝加哥、法兰克福",
+    "adminTitle": "联赛管理员",
+    "adminTag": "开挂举报 · 录像审查 · 裁决",
+    "pages": {
+      "site": {
+        "title": "我们的网站",
+        "lead": "你战队的主页，别的战队看到的就是这样。大比赛之后它会自己更新。"
+      },
+      "forum": {
+        "title": "论坛",
+        "lead": "联赛论坛：转会传闻、开挂举报和互喷。有事发生时就会冒出新帖。"
+      },
+      "news": {
+        "title": "fragwire.net",
+        "lead": "圈内的新闻网站：每场联赛结果和大新闻。"
+      },
+      "hltv": {
+        "title": "HLTV",
+        "lead": "谁在看你的大比赛。观众多能涨名气，还能带来赞助商。"
+      },
+      "rivalsite": {
+        "title": "对手网站",
+        "lead": "宿敌们的主页，以及他们怎么说你。"
+      },
+      "claim": {
+        "title": "联赛管理员",
+        "lead": "针对你战队的开挂举报：发录像，或者随它去。"
+      }
+    }
+  },
+  "home": {
+    "nextUp": "接下来 · {{day}}",
+    "restNight": "休息之夜",
+    "matchLine": "联赛：计入积分榜",
+    "scrimLine": "约战：不计入积分榜，用来练方案",
+    "playoffLine": "季后赛：赢了晋级，输了赛季结束",
+    "worldsGo": "你进了 {{worldLan}}：去 LAN（从基金出 ${{cost}} 作路费和报名费），或者留在家。无法撤销。",
+    "worldsVeto": "你在 {{worldLan}} 半决赛的地图 BP 在等你。",
+    "decide": "做决定",
+    "veto": "禁一张图",
+    "replayOffer": "轻松：在下一晚打之前，你可以重打对阵 {{vs}} 的那一晚。",
+    "cupLine": "杯赛：赢了进下一轮",
+    "lanLine": "{{worldLan}} 的比赛，在 LAN 现场",
+    "tryoutLine": "试训：签人之前先看候选人打一场",
+    "practiceLine": "练习：什么都不算，用来学方案",
+    "playNow": "去今晚 ›",
+    "toTonight": "打开今晚",
+    "needs": "需要你处理",
+    "new": "新",
+    "hardTag": "硬核",
+    "fate": {
+      "title": "赛季结束时战队可能怎么解散",
+      "money": "钱",
+      "roster": "阵容",
+      "table": "积分榜",
+      "moneyLine": "本赛季 {{limit}} 个比赛周里有 {{unpaid}} 个没付账",
+      "moneySafe": "本赛季每笔账单都付清了",
+      "moneyBills": "下周的 ${{bills}} 没法从 {{fund}} 里付：少花点，或者砍掉点什么。",
+      "moneyNow": "{{limit}} 周没付账、赛季结束时还没钱，战队就完了。付清最后一周就不算。",
+      "moneyPaid": "上周已付清。{{limit}} 周没付账、赛季结束时还没钱，战队就会解散。",
+      "rosterLine_other": "{{out}}/{{limit}} 名首发想走（{{names}}）",
+      "rosterSafe": "首发五人里没人想走",
+      "rosterSlipping": "{{names}}：再来一个糟糕的周就想走了。",
+      "rosterRule": "一个休赛期走掉 {{limit}} 人，战队就完了。一场胜利、上场时间或一句好话都能扭转局面。",
+      "tableBefore": "上赛季 Open 垫底；现在排第 {{place}}（共 {{clans}} 队）",
+      "tableBeforeNoPlace": "上赛季 Open 垫底",
+      "tableBeforeMore": "再垫底一次，联赛就会把战队除名。",
+      "tableNow": "Open 第 {{place}} 名（共 {{clans}} 队）",
+      "tableRule": "连续两个赛季在 Open 垫底，联赛就会把战队除名。",
+      "tableUp": "已在 Open 之上：联赛不会把你降下去"
+    },
+    "hardGo": {
+      "fund": "打开基金",
+      "league": "看积分榜",
+      "team": "看战队"
+    },
+    "cupOffer": "周末杯：{{name}}。一天打完的淘汰赛，有奖金：报名 ${{entry}}，冠军拿 ${{prize}}。不参加也没关系。",
+    "look": "看看",
+    "tired_other": "{{names}} 累了，休息之前会打得差一点。",
+    "howTired": "疲劳是怎么回事",
+    "steps": {
+      "team": {
+        "name": "阵容",
+        "sub": "你的五人和你的位置"
+      },
+      "scouting": {
+        "name": "侦察对手",
+        "sub": "他们的五人对上你的"
+      },
+      "practiceScrim": {
+        "name": "练习",
+        "sub": "约战会用你平时的方案"
+      },
+      "practice": {
+        "name": "方案和练习",
+        "sub": "方案、走位演练、陪练"
+      },
+      "night": {
+        "name": "开打",
+        "sub": "亲自上场、观战或交给机器人"
+      },
+      "lineup": {
+        "name": "阵容",
+        "sub": "今晚首发和你的位置"
+      }
+    },
+    "guideStep": "第一周指南，第 {{n}} 步",
+    "answer": "回复 {{name}}",
+    "allResults": "全部结果 ›",
+    "lockerFirst": "先去更衣室。",
+    "signFirst_other": "先签下 {{count}} 名选手",
+    "signFirstNote": "一个战队要五个人：你加四个。在 {{day}} 之前去试训签下他们。",
+    "signFirstNoteCoach": "你在场边当教练，所以战队需要五名选手。在 {{day}} 之前去试训签下他们。",
+    "needsNone": "现在没有要你处理的事。",
+    "needsLocker_other": "更衣室里有 {{count}} 人在等你回复",
+    "needsLockerWhy": "{{names}}。他们收到回复后，下一晚才会开始。",
+    "answerGo": "回复",
+    "needsTryouts_other": "去试训再签 {{count}} 名选手",
+    "needsTryoutsWhy": "战队凑不齐五个人，哪一晚都开不了。",
+    "tryoutsGo": "试训",
+    "needsOffer": "{{clan}} 想要 {{star}}",
+    "needsOfferWhy": "劝 {{star}} 留下，或者放人。阵容锁定前会有结果。",
+    "needsWindow_other": "转会窗口：还剩 {{count}} 周",
+    "needsWindowWhy": "第 {{week}} 周之后阵容锁定。之后到休赛期都不能再动。",
+    "transfersGo": "转会",
+    "needsScrim": "比赛前还没安排约战",
+    "needsScrimWhy": "可选。约战能让首发热热身，还能攒约战口碑。",
+    "scrimGo": "找约战",
+    "needsFund": "战队基金付不起一个比赛周",
+    "needsFundWhy": "现在是 {{fund}}；服务器和 Vent 每个比赛周要 ${{out}}。基金付不起就没了。",
+    "fundGo": "基金",
+    "needsAway_other": "{{names}} 这周来不了",
+    "needsAwayWhy": "现实生活有事。替补上；没有替补就四打五。",
+    "awayGo": "谁缺席",
+    "needsCoop_other": "今晚合作：{{names}} 在首发里",
+    "needsCoopWhy": "先在今晚的页面发起准备确认。在那里点亲自上场、观战或交给机器人，就是不带朋友打这一晚。",
+    "coopGo": "打开今晚",
+    "lockerThenReady": "先去更衣室，再做准备",
+    "getReadyFirst": "先做准备",
+    "glance": {
+      "label": "战队近况",
+      "tableBig": "第 {{place}} / {{count}}",
+      "tableNone": "还没打过比赛",
+      "tableSub": "{{won}} 胜 {{lost}} 负 · 前 {{cut}} 名进季后赛",
+      "tableSubEnded": "{{won}} 胜 {{lost}} 负 · 赛季已结束",
+      "form": "状态",
+      "formBig": "近 {{count}} 场赢 {{won}} 场",
+      "formNone": "还没打过联赛",
+      "formSub_other": "联赛 · 已打 {{count}} 场约战",
+      "won": "胜",
+      "lost": "负",
+      "drawn": "平",
+      "wonTitle": "{{us}} : {{them}} 赢了 {{clan}}",
+      "lostTitle": "{{us}} : {{them}} 输给 {{clan}}",
+      "drawnTitle": "{{us}} : {{them}} 和 {{clan}} 打平",
+      "fund": "战队基金",
+      "fundSub": "每个比赛周进账 +${{in}}，支出 -${{out}}",
+      "roster": "阵容",
+      "rosterBig_other": "{{count}} 名选手",
+      "fresh": "都很精神",
+      "tired_other": "{{count}} 人疲劳",
+      "nobodyAway": "没人缺席",
+      "away_other": "{{count}} 人缺席"
+    },
+    "seasonOver": "{{year}} 年{{season}} · 赛季结束",
+    "seasonOverLine": "这个赛季打完了。去联赛里看看结局，再开始下个赛季。",
+    "newSeason": {
+      "title": "新赛季：{{year}} 年{{season}}",
+      "up": "从 {{from}} 升到了 {{to}}。",
+      "down": "从 {{from}} 降到了 {{to}}。",
+      "same": "还在同一级别：{{to}}。",
+      "last": "上赛季：{{clans}} 支战队中排第 {{place}} 名，{{won}} 胜 {{lost}} 负。",
+      "prize": "${{prize}} 奖金进了基金，现在是 ${{fund}}。",
+      "fund": "基金现在是 ${{fund}}。",
+      "clans": "本赛季你所在联赛的战队：{{names}}。",
+      "clansMore": "本赛季你所在联赛的战队：{{names}}，还有 {{count}} 支。",
+      "offseason": "休赛期发生的事",
+      "ok": "知道了",
+      "table": "看联赛"
+    },
+    "newNote": {
+      "tag": "新",
+      "ok": "知道了",
+      "more": "怎么回事",
+      "fund": "战队基金每个比赛周都会变：队员凑钱进来，服务器和 Vent 要花钱。基金付不起，它们就没了。",
+      "report": "有些结果来自联赛报告：机器人按数值算出来的，没有开服务器。",
+      "rival": "{{clan}} 现在是你的宿敌（积分榜上的 RIVAL 标签）。德比之夜打得更火爆，论坛也会关注。",
+      "hltv": "HLTV 上有观众：你下一晚预计约 {{count}} 人。观众能涨口碑，还能招来赞助商。",
+      "reputation": "约战口碑：拒绝约战、放鸽子或提前退出都会掉口碑。别的战队答应之前会先看这个。",
+      "away": "现实生活：时不时会有选手缺一晚（考试、上班、搬家）。会提前一周告诉你。",
+      "form": "状态：每个选手最近三晚打得怎样。手感火热的打得好一点，手冷的差一点。"
+    }
+  },
+  "guide": {
+    "title": "第一周",
+    "of": "第 {{n}} 步，共 {{count}} 步",
+    "skip": "跳过指南",
+    "handoff": "基本的就这些。剩下的第一次出现时会自己解释：留意首页上的“新”提示。想再看指南的话在帮助里",
+    "handoffOk": "知道了",
+    "steps": {
+      "team": {
+        "title": "认识你的战队",
+        "text": "这就是兄弟们。去认识一下，你干的每件事他们都记着",
+        "go": "打开战队",
+        "here": "这就是我们。点卡片看看谁是谁、怎么看你。看完点下一步"
+      },
+      "tryouts": {
+        "title": "组起你的战队",
+        "text": "凑不齐五个人就不算战队。试训开着呢，去签 {{need}} 个人",
+        "go": "打开试训",
+        "here": "这些人在 #findclan 回了帖。看看数据，签 {{need}} 个，咱就是战队了"
+      },
+      "locker": {
+        "title": "回复更衣室",
+        "text": "更衣室里有人在等你，去说两句",
+        "go": "打开更衣室",
+        "here": "{{name}} 在等你。在聊天下面挑一个带编号的回复，没有错答案"
+      },
+      "lockerQuiet": {
+        "title": "逛逛更衣室",
+        "text": "更衣室是我们聊天的地方。去打个招呼，没人咬你",
+        "go": "打开更衣室",
+        "here": "这是我们的 irc。每晚打完大家都在这聊，还会问你事。点名字看他们怎么想。看完点下一步"
+      },
+      "ready": {
+        "title": "准备你的第一场约战",
+        "text": "今晚有约战，已经约好了。准备一下就开打",
+        "textOpen": "约战约好了，比赛之夜前随时都能打。准备一下就开打",
+        "go": "做准备",
+        "here": "步骤是这样：阵容、侦察对手、方案，然后开打。不想做的可以跳过"
+      },
+      "play": {
+        "title": "亲自上场、观战，还是交给机器人",
+        "text": "好，开打了。也可以观战，或者让机器人打。你说了算",
+        "go": "打开今晚",
+        "here": "亲自上场 = 你进游戏打。观战 = 你在旁边看。交给机器人 = 很快打完，你只拿结果",
+        "hereSim": "亲自上场 = 你进游戏打。观战 = 你在旁边看。交给机器人 = 他们在隐藏服务器上真打，大约 {{speed}} 倍速：约 {{minutes}} 分钟，你可以看直播，也可以先去别处逛逛",
+        "hereQuick": "亲自上场 = 你进游戏打。观战 = 你在旁边看。交给机器人 = 比赛模拟设的是快速，结果马上就出来"
+      },
+      "result": {
+        "title": "看结果",
+        "text": "打完了。去看看教练怎么说",
+        "go": "打开结果",
+        "here": "教练看了录像。一个让我们吃亏的点，一个可以试的，一个要保持的。看完点下一步"
+      },
+      "match": {
+        "title": "你的第一个比赛之夜",
+        "text": "周日这场算积分。准备比赛之夜吧",
+        "textDay": "{{day}} 这场算积分。准备比赛之夜吧",
+        "go": "做准备",
+        "here": "这场算数。侦察他们的五人，选好方案，然后开打"
+      }
+    },
+    "next": "下一步 ›",
+    "skipAsk": "跳过第一周指南？之后可以在帮助里再打开。",
+    "after": "第 {{n}} 步之后"
+  },
+  "help": {
+    "sub": "第一周指南、各个东西是什么意思、在哪能找到。",
+    "guideText": "六个简单步骤，反正你都要做：认识战队、回复更衣室、做准备、开打、看结果、你的第一个比赛之夜。",
+    "guideAgain": "再显示第一周指南",
+    "guideBack": "指南回来了，在你第一个比赛之夜之前，每个 Career 页面都会显示。",
+    "whereTitle": "东西在哪",
+    "where": {
+      "week": "下一晚、等你处理的事、这一周。",
+      "locker": "你的战队 IRC、#find-a-scrim 和 #pickup。",
+      "team": "首发五人、你的角色、招人、转会、谁缺席、朋友和合作。",
+      "league": "积分榜、赛季、宿敌和杯赛。",
+      "browser": "你战队周边的网络：你的网站、联赛论坛、fragwire.net、HLTV。",
+      "clan": "基金、外设、你的队徽、奖杯、最终计分板。",
+      "settings": "这个 Career 怎么玩、鲜活世界、通知、存储、高级。"
+    },
+    "whatTitle": "名词解释",
+    "whatSub": "Career 页面上的词是什么意思，各在哪解释。",
+    "whatGo": "打开",
+    "what": {
+      "fund": "战队基金：战队的公共资金。队员每个比赛周凑钱；服务器和 Vent 要花钱，基金付不起就没了。",
+      "table": "积分榜：胜、负和回合数。虚线以上的进季后赛。",
+      "form": "状态：选手最近三晚打得怎样（火热、稳定、手冷）。",
+      "mood": "心情：选手对战队和你的感觉（忠心、开心、还行……）。会随战绩和你的回复变化。",
+      "report": "联赛报告：机器人按数值算出来的结果，没有开服务器。",
+      "rival": "宿敌：你老是碰上的战队。德比之夜打得更火爆。",
+      "hltv": "HLTV 观众：看大比赛的人。观众能涨口碑，还能招来赞助商。",
+      "reputation": "约战口碑：别的战队信不信你会准时来、打到最后。",
+      "knows": "熟练度：每个选手对一套方案有多熟，0 到 100。练习能提高。",
+      "cups": "周末杯：一天打完的淘汰赛，有奖金。不参加也没关系。",
+      "worlds": "{{worldLan}}：赛季末的 LAN，各地区的顶尖战队参加。",
+      "away": "缺席：选手因为现实生活缺一晚，会提前一周告诉你。",
+      "transfers": "转会：大战队可能挖你的明星选手；你也可以去挖他们的。"
+    }
+  },
+  "choose": {
+    "keepLastTime": "最多 {{size}}；结果、计分板和教练笔记一直保留",
+    "keepAllTime": "永久保留每一场完整回放：注意硬盘空间",
+    "paceOwn": "开始 Career 时选定：自己的节奏不能改成实时。",
+    "paceRealtime": "实时可以改成自己的节奏，只能改一次；它的徽章会永久消失。",
+    "rivals": {
+      "gentle": "对手弱一些：顶端一直够得着",
+      "normal": "按原设定，越往上越强",
+      "steep": "对手更强，进步也更快"
+    },
+    "rivalsScale": "参考：游戏自带的困难机器人大约是 50。",
+    "rivalsNow": "{{league}} 现在的其他战队：强度 {{lo}} 到 {{hi}}，和接管列表里的数字一样。",
+    "sim": {
+      "quick": "不占 CPU：瞬间出结果。适合笔记本",
+      "light": "只有你跳过的晚上会用 CPU",
+      "balanced": "每晚占几分钟 CPU",
+      "full": "每晚占约 30 分钟 CPU：要好电脑"
+    }
+  },
+  "lineupStep": {
+    "title": "今晚的阵容",
+    "sub": "先点一名选手，再点另一名，就能互换。你的位置和谁指挥在下面。",
+    "picking": "现在点要和 {{name}} 互换的人。再点一次 {{name}} 取消。",
+    "five": "今晚上场",
+    "more": "3D 视图、合同和每个人的详细资料在"
+  },
+  "lockermem": {
+    "title": "来自更衣室",
+    "kind": {
+      "promise": "承诺",
+      "plan": "计划",
+      "argument": "争吵",
+      "praise": "夸奖",
+      "joke": "玩笑",
+      "nickname": "外号",
+      "ask": "要求"
+    },
+    "onMap": "在 {{map}} 上{{text}}",
+    "typed": {
+      "promise": {
+        "hold": "你答应守住{{what}}",
+        "drop": "你答应把你的 {{gun}} 扔给他",
+        "start": "你答应下场让他首发",
+        "win": "你说这场战队必赢",
+        "carry": "你答应要 carry",
+        "entry": "你答应打突破",
+        "jerseys": "你答应搞队服",
+        "other": "你答应过：“{{note}}”"
+      },
+      "plan": {
+        "plan": "你们定了个计划：{{what}}",
+        "other": "你们定了个计划：{{what}}"
+      },
+      "ask": {
+        "calm": "你让他打得稳一点",
+        "push": "你让他打得凶一点",
+        "team": "你让他跟团队一起打",
+        "better": "你让他把状态找回来",
+        "other": "你要求：“{{note}}”"
+      },
+      "argument": {
+        "other": "你们吵过：“{{note}}”"
+      },
+      "praise": {
+        "other": "你夸过他：“{{note}}”"
+      },
+      "joke": {
+        "other": "你开过玩笑：“{{note}}”"
+      },
+      "nickname": {
+        "him": "你叫他“{{what}}”",
+        "you": "他叫你“{{what}}”",
+        "other": "外号：“{{what}}”"
+      }
+    },
+    "choice": {
+      "bench": {
+        "0": "你答应下场让他首发",
+        "1": "你让他自己争取"
+      },
+      "poach": {
+        "0": "你答应搞队服"
+      },
+      "afterLoss": {
+        "0": "你让他打得稳一点",
+        "1": "你让他们给 {{blamed}} 补枪"
+      },
+      "scrimWorst": {
+        "1": "你让他周日前把问题解决"
+      },
+      "scrimStar": {
+        "0": "你说他这场约战打得变态，夸的那种"
+      },
+      "rivalTaunt": {
+        "1": "你说他们全队都是机器人"
+      },
+      "rivalSalty": {
+        "1": "赢了之后你嘲笑他们拿卡顿当借口"
+      },
+      "cheat": {
+        "0": "{{vs}} 喊他开挂时你站在他这边",
+        "1": "你问他是不是开挂"
+      },
+      "strat": {
+        "0": "你同意用他的秘密点位"
+      },
+      "music": {
+        "0": "你在 vent 上放了他的热身 CD"
+      },
+      "afterWin": {
+        "0": "你让那小孩当了荣誉队员"
+      },
+      "kid": {
+        "0": "你让那小孩当了荣誉队员"
+      },
+      "tired": {
+        "0": "你说没有他战队也能赢"
+      }
+    },
+    "state": {
+      "kept": "做到了",
+      "broken": "食言了",
+      "worked": "成了",
+      "flopped": "翻车了",
+      "agreed": "同意了",
+      "refused": "拒绝了",
+      "listened": "听了",
+      "ignored": "没听",
+      "done": "完成"
+    },
+    "held": "{{state}}：{{of}} 个回合守住了 {{held}} 个",
+    "irc": {
+      "kept": {
+        "hold": "你还真守住了{{what}}。{{of}} 回合守住 {{held}} 个。服",
+        "drop": "谢了给的 {{what}} <3",
+        "start": "说了让我首发就真让了 爽",
+        "win": "你说这把赢 还真赢了",
+        "carry": "行行行你carry了 服了 服了！",
+        "entry": "今晚突破打得漂亮"
+      },
+      "broken": {
+        "hold": "“我守{{what}}” 笑死 {{of}} 回合守住 {{held}} 个",
+        "drop": "话说那把 {{what}} 我还等着呢",
+        "start": "说好的让我首发呢",
+        "win": "“这把必赢” 呵呵",
+        "carry": "carry在哪呢",
+        "entry": "不是说你先冲吗？"
+      },
+      "worked": {
+        "plan": "{{what}} 跟说好的一样 成了"
+      },
+      "flopped": {
+        "plan": "{{map}} 上的 {{what}}…… 再也不搞了"
+      },
+      "listened": {
+        "ask": "按你说的做了 满意了吧"
+      },
+      "ignored": {
+        "ask": "好吧我没听 你咬我啊"
+      }
+    },
+    "remembered": "{{name}} 会记住这个的。",
+    "forgetOne": "忘掉这条",
+    "forgetBot": "忘掉 {{name}} 从这里记住的东西",
+    "forgetting": "忘记中…",
+    "forgot": "已忘掉。",
+    "settingsTitle": "更衣室记忆",
+    "settingsText": "机器人会记住更衣室里的承诺、计划、要求和争吵，在比赛里提起，并说结果怎样。不好的忘得更快。全都只存在这台电脑上。",
+    "count_other": "记住了 {{count}} 件事",
+    "none": "还没记住什么。",
+    "clearAll": "全部清除",
+    "clearAsk": "清除机器人从更衣室记住的所有东西？这无法撤销。",
+    "clearOk": "全部清除"
+  },
+  "stats": {
+    "title": "你的数据",
+    "info": "这个 Career 记录的每个数字：每个选手的总数据、每场比赛的计分板、每个回合（谁赢、怎么赢、购买和方案）、每个赛季的名次和联赛积分榜。表格文件每个一张表，可用 Excel、LibreOffice Calc、Google Sheets 或 Numbers 打开，另有一个文件说明每一列是什么。JSON 是一个包含全部内容的文件，给你自己的工具用。",
+    "nothingYet": "还没打过比赛：文件里会有你的战队、赛季和联赛积分榜。",
+    "summary_other": "目前 {{count}} 场比赛 · 你：{{k}} 击杀，{{d}} 死亡。",
+    "summaryNoYou_other": "目前 {{count}} 场比赛。",
+    "what": "保存后可用表格软件打开：选手、比赛、计分板、回合、赛季和联赛积分榜。",
+    "csv": "保存为表格（CSV）…",
+    "json": "保存为 JSON…",
+    "saving": "保存中…",
+    "savedFolder": "已保存到文件夹“{{folder}}”：先打开 players.csv 或 matches.csv。",
+    "savedFile": "已保存为 {{file}}。",
+    "menu": "把数据保存为表格…"
+  },
+  "live": {
+    "mapLabel": "{{map}} 俯视图，所有人的位置",
+    "noPicture": "这台电脑上没有 {{map}} 的图片，所以今晚没有地图。还活着的：",
+    "drawing": "正在画地图…",
+    "died": "阵亡",
+    "kd": "{{k}} 击杀，{{d}} 死亡",
+    "watchingAt": "机器人在打，你看的时候是 {{speed}} 倍速",
+    "noRecorder": "今晚没有实时地图：应用没能把比赛记录器加进你的游戏。每回合结束后比分照样会出来。下一晚开始时应用会再试；如果地图一直出不来，先去模组页面，在“修复 Loner-Strike”下点修复。",
+    "speed": "速度",
+    "speedNote": "没人看的时候，机器人会恢复 {{speed}} 倍速。",
+    "replayLater": "以后回放",
+    "replayLaterTitle": "保留这场比赛的录像，之后在回放里看，不管后面有多少新录像",
+    "kept": "已留作回放",
+    "keptTitle": "这场比赛的录像已保留。点一下让它跟旧录像一起被清理。",
+    "keeping": "保存中…",
+    "keptToast": "已保留。之后可以在回放里用任意速度看。",
+    "unkeptToast": "现在它会跟旧录像一起被清理。",
+    "over": "比赛结束",
+    "overLine": "比赛结束：{{a}} {{sa}} : {{sb}} {{b}}。",
+    "noReplay": "这场没有录像：它是不用机器人算出来的，或者录像被清理了（Career 设置，存储）。",
+    "notOn": "现在没在打",
+    "botsWarmup": "机器人在热身，马上开始。",
+    "notOnLine": "这场比赛现在没在打。等隐藏服务器轮到它就会开始。",
+    "waiting": "等机器人出生…",
+    "botsPlay": "机器人在打",
+    "lanGames": "其他战队的 {{worldLan}} 比赛"
+  }
+}

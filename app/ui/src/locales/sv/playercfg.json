@@ -194,5 +194,10 @@
     "saving": "Sparar…"
   },
   "saved": "Sparat.",
+  "onDisk": {
+    "text": "Inställningarna för {{label}} har ändrats sedan sidan läste dem (spelet sparar sin config när det stängs). Börja om från de nya inställningarna, eller behåll dina val? Sparar du dina val ersätts det som ändrats.",
+    "reload": "Använd de nya inställningarna",
+    "keep": "Behåll mina val"
+  },
   "seeThrough": "Genomskinlig"
 }

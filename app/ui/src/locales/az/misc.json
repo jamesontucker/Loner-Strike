@@ -110,24 +110,30 @@
   },
   "botCommands": {
     "title": "Botlara nə deyə bilərsiniz",
-    "note": "«Botlar çatınıza cavab verir» açıq olanda komanda çatında bunlara yaxın istənilən ifadə işləyir. Yalnız birindən istəmək üçün botun adı ilə başlayın. Hər bot xarakterinə görə qərar verir: lurker çağırışa məhəl qoymaya bilər, pulu olan sizə AWP ala bilər, çox vaxt kimsə cavab verir.",
+    "note": "«Botlar çatınıza cavab verir» açıq olanda komanda çatında bunlara yaxın istənilən ifadə işləyir. Yalnız birindən istəmək üçün botun adı ilə başlayın. Bir neçə adam olanda adı çəkilən bot ən son soruşanı dinləyir, qalanları isə bərabər bölünür. Hər bot xarakterinə görə qərar verir: lurker çağırışa məhəl qoymaya bilər, pulu olan sizə həmin AWP-ni ala bilər, çox vaxt da kimsə cavab verir.",
     "group": {
       "moving": "Hərəkət",
+      "time": "Nə qədər müddətə",
+      "teamwork": "Komanda oyunu",
       "buying": "Alış",
       "grenades": "Qumbaralar",
       "callouts": "Callout-lar",
       "bomb": "Bomba",
       "questions": "Suallar",
+      "games": "Oyunlar",
       "fun": "Sadəcə əyləncə üçün"
     },
     "lines": {
-      "moving": "b-yə gedin, a rush, a-ya bölünün, hamı midə, b-yə yavaş, b fake, geri çəkilin, flankı izlə, dalımca gəl, məni trade elə, bura gəl, burda gözlə, boş ver",
-      "buying": "eko, force, full buy, biri mənə awp alsın, mənə ak at, bombanı mənə ver",
-      "grenades": "mənə fleş at, longa fleş, midə tüstü at, qumbara atın",
+      "moving": "dalımca gəl, b-yə get, a-ya rush, rotate, b-yə yavaş, b fake, geri çəkil, flankı izlə, bura gəl, burda gözlə, wait for my go, be quiet, spread out, you go first, yolumdan çəkil, boş ver",
+      "time": "b-ni saxla 2 dəqiqəlik, bomba qoyulana kimi, raund bitənə kimi, mən dayan deyənə kimi",
+      "teamwork": "məni trade elə, məni boost elə, mən qoyanda qoru, peek eləmə məni gözlə, watch that door, hold your fire, canı azdı, protect Nap, let me clutch",
+      "buying": "eko, force alın, full alın, biri mənə awp alsın, mənə ak at, buy armor, pick up that gun, switch to your pistol, save your gun",
+      "grenades": "mənə fleş at, can you guys flash the bomb site, midə tüstü at, buy flashes, flash b when we get to the tunnel",
       "callouts": "longda iki, middə awp, hamısı b-də, bomba b-də, şortda biri canı azdı",
-      "bomb": "b-yə qoy, bura qoy, get defuse elə, bomba hardadı",
+      "bomb": "b-yə qoy, don't plant yet, bombanı mənə ver, guard the bomb, get defuse elə, bomba hardadı",
       "questions": "pul?, nə silahın var?, can?, neçə kill?, zireh var?, neçəsi qaldı?, hardadılar?, hardasan?, awp kimdədi?, ekodular?",
-      "fun": "tullanın, otur-dur, o divara spreylə"
+      "games": "strat roulette, red light green light, simon says jump, bıçaq dueli, b-yə yarışaq, gizlənpaç, pistols only next round",
+      "fun": "copy me, dəli bir şey elə, konga, be my bodyguards, shoot at the sky, silahları atın, disco, rəqs elə, lağ elə, o divara sprey vur"
     }
   },
   "docs": {
@@ -268,6 +274,7 @@
     "notWorking": "İşləmir: {{reason}}",
     "silentMac": "Mikrofondan səs gəlmir. «System Settings > Privacy & Security > Microphone» bölməsində Loner-Strike-a icazə verin, sonra bunu bağlayıb yenidən açın.",
     "silentWindows": "Mikrofondan səs gəlmir. Onun səssizə alınmadığını və Windows-un tətbiqlərə ondan istifadəyə icazə verdiyini yoxlayın («Settings > Privacy > Microphone»).",
+    "noMic": "Bu kompüterdə mikrofon tapılmadı. Mikrofon (və ya qulaqlıq) qoşun, sonra bunu bağlayıb yenidən açın. O vaxta qədər əmrləri botlara yazın.",
     "unsupported": "Mikrofondan səsli əmrlər Windows və Mac tətbiqlərində işləyir.",
     "noProgram": "Loner-Strike-ın bu nüsxəsində səs proqramı yoxdur. Tətbiqi yenidən quraşdırmaq bunu düzəltməlidir.",
     "key": "Basıb danış düyməsi",
@@ -289,7 +296,8 @@
     "askFirst": "Botlara səsli əmrlər açılsın? «Oyna» səhifəsindən oyun açdığınız müddətdə Loner-Strike mikrofonunuzu dinləyir və dediyinizi bu kompüterdə mətnə çevirir. Heç bir səs saxlanılmır və heç yerə göndərilmir, yalnız sizin öz səsiniz başa düşülür.",
     "askFirstPtt": "«Basıb danış» userconfig.cfg faylınıza düymə bind-i yazır.",
     "askInstall": "Əvvəlcə nitq modelləri lazımdır ({{size}}): bu kompüter üçün bir dəfə quraşdırılır və serverlərinizin səsi ilə ortaq işlədilir.",
-    "turnOn": "Aç"
+    "turnOn": "Aç",
+    "languageAndModel": "Dil və nitq modeli"
   },
   "voiceChoice": {
     "language": "Danışdığınız dil",
@@ -304,7 +312,9 @@
     "smallSlow": "Bu kompüterdə Small hər cümləni eşitmək üçün bir neçə saniyə çəkə bilər. Base daha sürətlidir.",
     "recommended": "Bu kompüter üçün tövsiyə olunur",
     "downloaded": "Endirilib",
-    "notDownloaded": "Seçiləndə endirilir"
+    "notDownloaded": "Seçiləndə endirilir",
+    "baseShort": "Sürətli, əksər oyunçular üçün uyğundur",
+    "smallShort": "Daha dəqiq, təxminən üç dəfə yavaş"
   },
   "files": {
     "parts_one": "{{count}} hissə",
@@ -402,6 +412,7 @@
     "stopRecPlain": "Yazını dayandır",
     "record": "Demo yaz",
     "more2": "Daha çox",
+    "controls": "Oyun idarəsi",
     "chooseMap": "Xəritə seçin",
     "changeMapBtn": "Xəritəni dəyiş",
     "cancel": "Ləğv et",
@@ -429,6 +440,8 @@
       "8": "Video oyun musiqisi, 2003-cü ildən efirdə",
       "9": "2000-ci illərin hitləri",
       "10": "Nu metal, Korn-dan Linkin Park-a qədər",
+      "11": "2000-ci illərin rep və R&B musiqisi, Parisin Generations hip-hop radiosundan",
+      "12": "90-cı və 2000-ci illərin köhnə R&B hitləri",
       "13": "Ambient və downtempo",
       "14": "Ritmsiz ambient fakturalar",
       "15": "İnstrumental hip-hop və future soul",

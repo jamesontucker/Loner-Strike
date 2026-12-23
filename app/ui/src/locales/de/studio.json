@@ -398,7 +398,64 @@
     },
     "on": "An",
     "playersTo": "bis",
-    "detailsKind": "Details · {{kind}}"
+    "detailsKind": "Details · {{kind}}",
+    "weapons": {
+      "title": "Eigene Waffen",
+      "help": "Was dieser Modus aus dem Waffen-Studio anbietet: zum Kaufen (über /weapons: Das Kaufmenü des Spiels kann keine neuen Waffen listen), bei jedem Spawn gegeben oder aus; ein leerer Preis oder eine leere Seite behält die Werte der Waffe.",
+      "how": "Wie der Modus {{name}} anbietet",
+      "buy": "Zum Kaufen",
+      "spawn": "Bei jedem Spawn",
+      "off": "Aus",
+      "ownPrice": "eigener Preis",
+      "price": "Preis von {{name}}",
+      "side": "Wer {{name}} haben darf",
+      "ownSide": "Eigene Seite",
+      "both": "Beide",
+      "t": "Terroristen",
+      "ct": "Counter-Terroristen",
+      "add": "Waffe hinzufügen…",
+      "makeFirst": "Erstell zuerst Waffen im Waffen-Studio.",
+      "noneOn": "Keine eigenen Waffen in diesem Modus. Füg welche aus dem Waffen-Studio hinzu."
+    },
+    "classes": {
+      "title": "Klassen",
+      "none": "Füg Klassen aus dem Klassen-Studio hinzu, die dieser Modus anbieten soll. Ohne welche hier hat der Modus keine Klassen.",
+      "pick": "Wie Spieler eine bekommen",
+      "when": "Wann",
+      "change": "Eine neue Wahl gilt",
+      "pickWord": {
+        "menu": "Aus einem Menü wählen",
+        "team": "Nach Team",
+        "random": "Zufällig",
+        "forced": "Der Modus legt sie fest"
+      },
+      "pickNote": {
+        "menu": "Jeder Spieler wählt aus einem Menü (/class öffnet es wieder).",
+        "team": "Jeder Spieler bekommt die erste Klasse, die für sein Team gelistet ist.",
+        "random": "Jeder Spieler bekommt zufällig eine davon.",
+        "forced": "Niemand wählt: Die „Klasse setzen“-Nodes des Modus verteilen sie."
+      },
+      "whenWord": {
+        "spawn": "Bei jedem Spawn",
+        "round": "Einmal pro Runde"
+      },
+      "changeWord": {
+        "next": "Beim nächsten Spawn",
+        "now": "Sofort"
+      },
+      "whoMay": "Wer {{name}} wählen darf",
+      "whoGets": "Wer {{name}} bekommt",
+      "missing": "(nicht in diesem Spiel)",
+      "add": "Klasse hinzufügen…",
+      "makeFirst": "Erstell zuerst Klassen im Klassen-Studio."
+    },
+    "detailsWeapon": "Details · Waffe",
+    "thisWeapon": "Logik dieser Waffe",
+    "weaponLogicTitle": "Waffenlogik",
+    "weaponLogicNote": "Die Logik von {{weapon}} (Waffen-Studio). Sie ist kein Modus: Kompiliert lädt sie in jedem Modus und reagiert nur auf die Events von {{weapon}}, deshalb startet sie nur mit Waffen-Events („Bei Waffenschuss“, „Bei Waffentreffer“, „Bei Projektil-Landung“ …). Sie geht mit der Waffe mit, wenn du sie teilst oder an einen Server schickst.",
+    "category": "Kategorie",
+    "categoryNone": "Keine (gelistet unter „Weitere Modi“)",
+    "categoryNote": "Wo der Modus in den Modus-Listen und im Spielmodus-Menü steht. Wird mit dem Modus gespeichert und geht also mit, wenn er geteilt wird."
   },
   "modelPointPicker": {
     "bone": "Bone",
@@ -545,8 +602,8 @@
     "imported_one": "{{count}} Eintrag in deine Bibliothek importiert.",
     "imported_other": "{{count}} Einträge in deine Bibliothek importiert.",
     "itemTip": "{{description}} · Version {{version}} (Doppelklick oder hineinziehen)",
-    "deleteGraphAsk_one": "Den Graph „{{name}}“ löschen? Sein einziger Node kommt in den Event Graph.",
-    "deleteGraphAsk_other": "Den Graph „{{name}}“ löschen? Seine {{count}} Nodes kommen in den Event Graph.",
+    "deleteGraphAsk_one": "Den Graphen „{{name}}“ löschen? {{count}} Node daraus kommt in den Event Graph.",
+    "deleteGraphAsk_other": "Den Graphen „{{name}}“ löschen? Seine {{count}} Nodes kommen in den Event Graph.",
     "typeLocal": "{{type}}, nur in dieser Funktion",
     "rightClickToRename": "Rechtsklick zum Umbenennen oder Löschen",
     "yourOwnEventsCall": "Deine eigenen Events: Ruf sie von überall auf, per Timer oder von der Map.",
@@ -703,7 +760,10 @@
       "starterLibrary": "Starter-Bibliothek",
       "myLibrary": "Meine Bibliothek",
       "values": "Werte",
-      "actions": "Aktionen"
+      "actions": "Aktionen",
+      "jailbreak": "Jailbreak",
+      "racing": "Rennen",
+      "zombieEscape": "Zombie Escape"
     },
     "itsFields": "Die Felder von „{{name}}“.",
     "favorites": "Favoriten"
@@ -937,7 +997,14 @@
     "runTheRealCompiler": "Den echten Compiler über diesen Modus laufen lassen, ohne ihn zu installieren oder das Spiel zu starten ({{mod}}B oder F7)",
     "graphHasChanges": "Dieser Graph hat ungespeicherte Änderungen. Trotzdem einen neuen starten?",
     "thisGraphHasChangesThatArent": "Dieser Graph hat ungespeicherte Änderungen. Trotzdem das Beispiel öffnen?",
-    "crumb": "{{kind}}: {{name}}"
+    "crumb": "{{kind}}: {{name}}",
+    "weaponLogicRun": "Waffenlogik: „Kompilieren“ installiert sie; probier die Waffe im Spiel aus",
+    "myWeaponLogic": "Waffenlogik",
+    "backToWeapon": "Zurück zum Waffen-Studio",
+    "logicFor": "Logik für {{name}}",
+    "publishWeaponLogic": "Die Logik einer Waffe wird mit ihrer Waffe veröffentlicht: Nimm „Veröffentlichen…“ im Waffen-Studio.",
+    "publishFixFirst": "Behebe zuerst die Probleme: „Veröffentlichen“ prüft den Modus und teilt ihn dann.",
+    "sendNo": "Das Spielmodus-Studio schickt noch keine Modi an Server. „Installieren“ bringt ihn in dein eigenes Spiel."
   },
   "tabBar": {
     "graphs": "Graphen",
@@ -1182,7 +1249,11 @@
     "nodes_other": "{{count}} Nodes",
     "countAll_one": "{{count}} Modus",
     "countAll_other": "{{count}} Modi",
-    "countShown": "{{shown}} von {{count}}"
+    "countShown": "{{shown}} von {{count}}",
+    "weaponLogic": "Waffenlogik",
+    "weaponLogicNote": "Diese gehören zu Waffen aus dem Waffen-Studio. Sie sind keine Spielmodi: Jede läuft, wann immer ihre Waffe benutzt wird.",
+    "forWeapon": "Waffe: {{name}}",
+    "openWeapon": "Im Waffen-Studio öffnen"
   },
   "count": {
     "warnings_one": "{{count}} Warnung",
@@ -1331,7 +1402,7 @@
     },
     "quest": {
       "name": "Der Auftraggeber",
-      "blurb": "Ein NPC bittet dich, seinen Zettel zu finden; bring ihn zurück, dann zahlt er. Flags pro Spieler, ein Gespräch und ein interaktives Objekt."
+      "blurb": "Ein NPC bittet dich, einen verlorenen Zettel zu finden; bring ihn zurück, dann zahlt er. Flags pro Spieler, ein Gespräch und ein interaktives Objekt."
     },
     "exampleName": "{{name}} (Beispiel)",
     "tourName": "{{name}} (Tour)"
@@ -1444,5 +1515,29 @@
       "color": "Farbe {{number}}",
       "event": "Event {{number}}"
     }
+  },
+  "translations": {
+    "title": "Übersetzungen",
+    "noTexts": "Noch keine Nachrichten, Menüs oder HUD-Texte.",
+    "none_one": "{{count}} Text, den Spieler lesen. Füg Sprachen hinzu, damit jeder Spieler ihn in der Sprache seines Spiels liest.",
+    "none_other": "{{count}} Texte, die Spieler lesen. Füg Sprachen hinzu, damit jeder Spieler sie in der Sprache seines Spiels liest.",
+    "help": "Spieler lesen den Modus in der Sprache ihres Spiels. Alles Unübersetzte erscheint auf Englisch.",
+    "count": "{{done}} von {{count}}",
+    "open": "Übersetzen…",
+    "intro": "Schreib die Nachrichten, HUD-Texte und Menüs des Modus in anderen Sprachen. Jeder Spieler liest sie in der Sprache seines Spiels; alles, was leer bleibt, erscheint auf Englisch. Text, der aus Werten gebaut wird („Text formatieren“, Variablen), bleibt, wie er ist.",
+    "language": "Sprache",
+    "add": "Sprache hinzufügen…",
+    "remove": "{{lang}} entfernen",
+    "pickFirst": "Füg eine Sprache hinzu, um anzufangen.",
+    "english": "Englisch",
+    "in": "{{text}} auf {{lang}}",
+    "unused_one": "{{count}} Übersetzung gehört zu Text, den der Modus nicht mehr hat.",
+    "unused_other": "{{count}} Übersetzungen gehören zu Text, den der Modus nicht mehr hat.",
+    "dropUnused": "Entfernen",
+    "tooLong": "Zu lang, um im Spiel angezeigt zu werden: {{bytes}} von {{max}} Bytes (Buchstaben mancher Sprachen brauchen 2 oder 3). Kürz den Text.",
+    "note": "Beim Installieren des Modus wird das in sein Ingame-Wörterbuch geschrieben. „Für jeden Server exportieren“ nimmt es mit.",
+    "done": "Fertig",
+    "exportSaveFirst": "Speichere zuerst den Modus.",
+    "exportButton": "Exportieren…"
   }
 }

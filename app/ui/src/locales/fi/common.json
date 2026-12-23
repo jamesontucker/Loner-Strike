@@ -100,12 +100,14 @@
     "appUnreachableRetry": "Sovellukseen ei saatu yhteyttä. Yritä uudelleen.",
     "addFailed": "Tiedoston lisääminen ei onnistunut.",
     "added": "Lisätty",
-    "stillAdding": "Lisätään vielä. Katso edistyminen sivulta ”Hae lisää”.",
+    "stillAdding": "Lisätään vielä. Katso edistyminen sivulta ”Hae karttoja ja muuta”.",
     "lostComputer": "Yhteys Loner-Strikeen katkesi. Jos tämä toistuu, käynnistä sovellus uudelleen.",
     "lostPhone": "Tietokoneeseesi ei saada yhteyttä. Tarkista, että se on päällä ja samassa Wi-Fi-verkossa kuin tämä puhelin.",
     "leaveAsk": "Poistutaanko tallentamatta muutoksia?",
     "leave": "Poistu",
-    "sending": "Lähetetään…"
+    "sending": "Lähetetään…",
+    "saveLeave": "Tallenna ja poistu",
+    "saveLeaveFailed": "Kaikkea ei voitu tallentaa. Muutoksesi ovat yhä tallessa täällä."
   },
   "showAllMaps": "Näytä kaikki kartat",
   "size": "Koko",
@@ -207,7 +209,55 @@
       "studio": "Pelitilastudio",
       "plugins": "Pluginstudio",
       "creatures": "Olentostudio",
+      "weapons": "Asestudio",
+      "classes": "Luokkastudio",
       "other": "toinen sivu"
     }
+  },
+  "noGameHelp": {
+    "title": "Peliä ei löytynyt",
+    "needs": "Loner-Strike toimii omalla Counter-Strike 1.6:n tai Condition Zeron kopiollasi, eikä se löytänyt kumpaakaan tältä tietokoneelta.",
+    "store": "Hanki se Steamista: <cs>Counter-Strike 1.6</cs> tai <cz>Condition Zero</cz>. Kun se on asennettu, klikkaa Etsi uudelleen.",
+    "mac": "Macilla se on Windows-versio CrossOverissa (<how>ohje</how>).",
+    "lookAgain": "Etsi uudelleen",
+    "looking": "Etsitään…",
+    "choose": "Valitse pelin kansio",
+    "choosing": "Valitaan…",
+    "pickerFailed": "Kansion valitsinta ei voitu avata.",
+    "unreachable": "Sovellukseen ei saatu yhteyttä.",
+    "found": "Löytyi. Etsitään uudelleen…",
+    "hint": "Asennettu johonkin erikoiseen paikkaan, kuten toiseen Steam-kirjastoon tai toiselle asemalle? Valitse Half-Life-kansio: se, jossa on cstrike tai czero.",
+    "onComputer": "Ota peli käyttöön tietokoneella, jolla Loner-Strike on käynnissä.",
+    "getIt": "Hanki peli",
+    "stillNone": "Counter-Strike 1.6:ta tai Condition Zeroa ei vieläkään löytynyt. Jos se on toisessa Steam-kirjastossa tai toisella asemalla, valitse sen Half-Life-kansio."
+  },
+  "sexPick": {
+    "label": "Mies vai nainen",
+    "auto": "Automaattinen",
+    "man": "Mies",
+    "woman": "Nainen",
+    "helpBots": "Automaattinen määräytyy nimen ja Botit-sivun Miehet ja naiset -liukusäätimen mukaan. Ääni, chat ja Tekoälykeskustelu seuraavat sitä.",
+    "helpFriend": "Automaattinen määräytyy nimen ja Miehet ja naiset -liukusäätimen mukaan, tai Career-tilassa Career-pelin jakauman mukaan. Ääni, chat ja Tekoälykeskustelu seuraavat sitä.",
+    "helpCareer": "Automaattinen määräytyy Career-pelin miesten ja naisten jakauman mukaan. Ääni, chat, Tekoälykeskustelu ja tekstit seuraavat sitä."
+  },
+  "modeGroups": {
+    "classic": "Klassinen",
+    "dm": "Deathmatch",
+    "weapon": "Vain tietyt aseet",
+    "zombies": "Zombit",
+    "survival": "Selviytyminen",
+    "movement": "Liikkuminen",
+    "party": "Seurapelit",
+    "rpg": "RPG",
+    "more": "Lisää tiloja",
+    "moveTo": "Siirrä",
+    "moveLabel": "Siirrä tila {{mode}}…",
+    "putBack": "Palauta alkuperäiseen paikkaan",
+    "onlyHere": "Vain tällä tietokoneella",
+    "movedTo": "Tila {{mode}} näkyy tällä tietokoneella ryhmässä {{group}}.",
+    "putBackDone": "Tila {{mode}} on taas omassa ryhmässään.",
+    "yours": "Omat",
+    "community": "Yhteisö",
+    "added": "Lisätyt"
   }
 }

@@ -398,7 +398,64 @@
     },
     "on": "Päällä",
     "playersTo": "–",
-    "detailsKind": "Tiedot · {{kind}}"
+    "detailsKind": "Tiedot · {{kind}}",
+    "weapons": {
+      "title": "Omat aseet",
+      "help": "Mitä tämä tila tarjoaa Asestudiosta: ostettavaksi (komennolla /weapons: pelin ostovalikko ei pysty listaamaan uusia aseita), annettuna joka spawnissa tai ei ollenkaan; tyhjä hinta tai puoli pitää aseen omat.",
+      "how": "Miten tila tarjoaa aseen {{name}}",
+      "buy": "Ostettavissa",
+      "spawn": "Joka spawnissa",
+      "off": "Pois",
+      "ownPrice": "oma hinta",
+      "price": "Aseen {{name}} hinta",
+      "side": "Kuka voi saada aseen {{name}}",
+      "ownSide": "Oma puoli",
+      "both": "Molemmat",
+      "t": "Terroristit",
+      "ct": "Vastaterroristit",
+      "add": "Lisää ase…",
+      "makeFirst": "Tee ensin aseita Asestudiossa.",
+      "noneOn": "Tässä tilassa ei ole omia aseita. Lisää Asestudiossa tehtyjä."
+    },
+    "classes": {
+      "title": "Luokat",
+      "none": "Lisää Luokkastudiossa tehtyjä luokkia, joita tämä tila tarjoaa. Jos tässä ei ole yhtään, tilassa ei ole luokkia.",
+      "pick": "Miten pelaajat saavat luokan",
+      "when": "Milloin",
+      "change": "Uusi valinta tulee voimaan",
+      "pickWord": {
+        "menu": "Valikosta",
+        "team": "Joukkueen mukaan",
+        "random": "Satunnaisesti",
+        "forced": "Tila päättää"
+      },
+      "pickNote": {
+        "menu": "Jokainen pelaaja valitsee valikosta (/class avaa sen uudelleen).",
+        "team": "Jokainen pelaaja saa ensimmäisen joukkueelleen listatun luokan.",
+        "random": "Jokainen pelaaja saa jonkin näistä satunnaisesti.",
+        "forced": "Kukaan ei valitse: tilan ”Aseta luokka” -solmut jakavat luokat."
+      },
+      "whenWord": {
+        "spawn": "Joka spawnissa",
+        "round": "Kerran kierroksessa"
+      },
+      "changeWord": {
+        "next": "Seuraavassa spawnissa",
+        "now": "Heti"
+      },
+      "whoMay": "Kuka saa valita luokan {{name}}",
+      "whoGets": "Kuka saa luokan {{name}}",
+      "missing": "(ei tässä pelissä)",
+      "add": "Lisää luokka…",
+      "makeFirst": "Tee ensin luokkia Luokkastudiossa."
+    },
+    "detailsWeapon": "Tiedot · Ase",
+    "thisWeapon": "Tämän aseen logiikka",
+    "weaponLogicTitle": "Aselogiikka",
+    "weaponLogicNote": "Aseen {{weapon}} logiikka (Asestudio). Se ei ole tila: käännettynä se latautuu jokaisessa tilassa ja reagoi vain aseen {{weapon}} tapahtumiin, joten se alkaa vain asetapahtumista (”Oma ase ampui”, ”Oma ase osui”, ”Ammus laskeutui”...). Se kulkee aseen mukana, kun jaat aseen tai lähetät sen palvelimelle.",
+    "category": "Kategoria",
+    "categoryNone": "Ei mitään (näkyy kohdassa ”Muut tilat”)",
+    "categoryNote": "Missä tila listataan tilalistoissa ja Pelitilavalikossa. Tallennetaan tilan mukana, joten se kulkee mukana, kun tila jaetaan."
   },
   "modelPointPicker": {
     "bone": "Luu",
@@ -703,7 +760,10 @@
       "starterLibrary": "Aloituskirjasto",
       "myLibrary": "Oma kirjasto",
       "values": "Arvot",
-      "actions": "Toiminnot"
+      "actions": "Toiminnot",
+      "jailbreak": "Jailbreak",
+      "racing": "Kilpa-ajo",
+      "zombieEscape": "Zombie Escape"
     },
     "itsFields": "Tietueen {{name}} kentät.",
     "favorites": "Suosikit"
@@ -937,7 +997,14 @@
     "runTheRealCompiler": "Aja oikea kääntäjä tälle tilalle asentamatta sitä tai käynnistämättä peliä ({{mod}}B tai F7)",
     "graphHasChanges": "Tässä graafissa on tallentamattomia muutoksia. Aloitetaanko uusi silti?",
     "thisGraphHasChangesThatArent": "Tässä graafissa on tallentamattomia muutoksia. Avataanko esimerkki silti?",
-    "crumb": "{{kind}}: {{name}}"
+    "crumb": "{{kind}}: {{name}}",
+    "weaponLogicRun": "Aselogiikka: ”Käännä” asentaa sen; kokeile asetta pelissä",
+    "myWeaponLogic": "Aselogiikka",
+    "backToWeapon": "Takaisin Asestudioon",
+    "logicFor": "Logiikka: {{name}}",
+    "publishWeaponLogic": "Aseen logiikka julkaistaan aseen mukana: julkaise se Asestudiossa (Julkaise…).",
+    "publishFixFirst": "Korjaa ongelmat ensin: ”Julkaise” tarkistaa tilan ja jakaa sen sitten.",
+    "sendNo": "Pelitilastudio ei vielä lähetä tiloja palvelimille. ”Asenna” laittaa tilan omaan peliisi."
   },
   "tabBar": {
     "graphs": "Graafit",
@@ -1182,7 +1249,11 @@
     "nodes_other": "{{count}} solmua",
     "countAll_one": "{{count}} tila",
     "countAll_other": "{{count}} tilaa",
-    "countShown": "{{shown}}/{{count}}"
+    "countShown": "{{shown}}/{{count}}",
+    "weaponLogic": "Aselogiikka",
+    "weaponLogicNote": "Nämä kuuluvat Asestudiossa tehtyihin aseisiin. Ne eivät ole pelitiloja: kukin ajetaan aina, kun sen asetta käytetään.",
+    "forWeapon": "Ase: {{name}}",
+    "openWeapon": "Avaa Asestudiossa"
   },
   "count": {
     "warnings_one": "{{count}} varoitus",
@@ -1331,7 +1402,7 @@
     },
     "quest": {
       "name": "Tehtävänantaja",
-      "blurb": "NPC pyytää sinua etsimään muistilappunsa; tuo se takaisin, niin hän maksaa. Pelaajakohtaiset liput, keskustelu ja käytettävä objekti."
+      "blurb": "NPC pyytää sinua etsimään kadonneen lapun; tuo se takaisin, niin saat palkan. Pelaajakohtaiset liput, keskustelu ja vuorovaikutteinen kohde."
     },
     "exampleName": "{{name}} (esimerkki)",
     "tourName": "{{name}} (opastus)"
@@ -1444,5 +1515,29 @@
       "color": "Väri {{number}}",
       "event": "Tapahtuma {{number}}"
     }
+  },
+  "translations": {
+    "title": "Käännökset",
+    "noTexts": "Ei vielä viestejä, valikoita tai HUD-tekstiä.",
+    "none_one": "{{count}} teksti, jonka pelaajat lukevat. Lisää kieliä, niin jokainen pelaaja lukee sen pelinsä kielellä.",
+    "none_other": "{{count}} tekstiä, joita pelaajat lukevat. Lisää kieliä, niin jokainen pelaaja lukee ne pelinsä kielellä.",
+    "help": "Pelaajat lukevat tilan pelinsä kielellä. Kaikki kääntämätön näkyy englanniksi.",
+    "count": "{{done}}/{{count}}",
+    "open": "Tee käännökset…",
+    "intro": "Kirjoita tilan viestit, HUD-tekstit ja valikot muilla kielillä. Jokainen pelaaja lukee ne pelinsä kielellä; tyhjäksi jätetty näkyy englanniksi. Arvoista koottu teksti (”Muotoile teksti”, muuttujat) pysyy sellaisenaan.",
+    "language": "Kieli",
+    "add": "Lisää kieli…",
+    "remove": "Poista kieli: {{lang}}",
+    "pickFirst": "Aloita lisäämällä kieli.",
+    "english": "Englanti",
+    "in": "{{text}} ({{lang}})",
+    "unused_one": "{{count}} käännös on tekstille, jota tilassa ei enää ole.",
+    "unused_other": "{{count}} käännöstä on tekstille, jota tilassa ei enää ole.",
+    "dropUnused": "Poista ne",
+    "tooLong": "Liian pitkä pelin näytettäväksi: {{bytes}}/{{max}} tavua (joidenkin kielten kirjaimet vievät 2 tai 3). Lyhennä sitä.",
+    "note": "Tilan asentaminen kirjoittaa nämä sen pelinsisäiseen sanakirjaan. Vienti mille tahansa palvelimelle ottaa sen mukaan.",
+    "done": "Valmis",
+    "exportSaveFirst": "Tallenna tila ensin.",
+    "exportButton": "Vie…"
   }
 }

@@ -72,5 +72,29 @@
   },
   "busy": {
     "copyingMap": "Копиране на {{map}}…"
+  },
+  "rotation": {
+    "notOnServer_one": "{{count}} карта от тази ротация липсва на този сървър.",
+    "notOnServer_other": "{{count}} карти от тази ротация липсват на този сървър.",
+    "yourGameHas": "Играта ти ги има: {{maps}}.",
+    "copyThem": "Копирай ги",
+    "notInYourGame_one": "Няма я и в играта ти:",
+    "notInYourGame_other": "Няма ги и в играта ти:",
+    "gameBananaPage": "Страница в GameBanana",
+    "getMaps": "Вземи карти",
+    "getMapsNote": "ги намира за този сървър.",
+    "added": "Добавени от играта ти за тази ротация:",
+    "remove": "Премахни",
+    "removing": "Премахване…",
+    "removed": "Премахнати: {{maps}}."
+  },
+  "modeMaps": {
+    "notOnServer_one": "Пуснат е режимът {{mode}}, а {{count}} от картите му липсва на този сървър.",
+    "notOnServer_other": "Пуснат е режимът {{mode}}, а {{count}} от картите му липсват на този сървър.",
+    "notOnServerBefore_one": "{{count}} от картите на режима {{mode}} липсва на този сървър.",
+    "notOnServerBefore_other": "{{count}} от картите на режима {{mode}} липсват на този сървър.",
+    "copiedWhenSwitching": "Копират се на сървъра при смяната.",
+    "copyAfter": "Копирай ги от страницата „Режими“, след като режимът се смени.",
+    "rotation": "Ротацията му е в „Ротация и още“ ›"
   }
 }

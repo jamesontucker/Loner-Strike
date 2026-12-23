@@ -1,0 +1,3905 @@
+{
+  "noAnswer": "{{name}} javobingizni kutdi. Keyingi kechagacha javob bermadingiz, shuning uchun klan buni shunday qabul qildi:",
+  "noAnswerAll": "Keyingi kechagacha hech kim javob bermadi, shuning uchun klan buni shunday qabul qildi:",
+  "ui": {
+    "why": "Nima bo‘lyapti",
+    "does": "Nima qiladi",
+    "nothing": "Shunchaki gap: hech narsa o‘zgarmaydi",
+    "defaultNote": "Keyingi kecha boshlanguncha javob bermasangiz, siz uchun {{n}}-javob tanlanadi.",
+    "mustAnswer": "Bunga keyingi kecha boshlanguncha javob bering.",
+    "showEffects": "Har bir javob nima qilishini ko‘rsatish",
+    "hideEffects": "Har bir javob nima qilishini yashirish",
+    "waiting": "Javobingiz kutilmoqda",
+    "cantAfford": "Klan kassasida ${{fund}} bor: buning uchun yetmaydi."
+  },
+  "fx": {
+    "feelUp": "{{who}} sizni ko‘proq yoqtiradi",
+    "feelUpBig": "{{who}} sizni ancha ko‘proq yoqtiradi",
+    "feelDown": "{{who}} sizni kamroq yoqtiradi",
+    "feelDownBig": "{{who}} sizni ancha kamroq yoqtiradi",
+    "moraleUp": "{{who}} ruhan ko‘tariladi",
+    "moraleDown": "{{who}} ruhan tushadi",
+    "otherUp": "{{who}} sizni ko‘proq yoqtiradi",
+    "otherDown": "{{who}} sizni kamroq yoqtiradi",
+    "teamUp": "Butun klanning ruhi ko‘tariladi",
+    "teamDown": "Butun klanning ruhi tushadi",
+    "fundOut": "Klan kassasidan ${{n}}",
+    "fundIn": "Klan kassasiga ${{n}}",
+    "start": "{{who}} keyingi matchda asosiy tarkibda o‘ynaydi (formasi eng past asosiy o‘yinchi o‘tirib turadi)",
+    "sitOut": "{{who}} keyingi matchda o‘tirib turadi (zaxiradagi o‘ynaydi)",
+    "sitOutNoBench": "Zaxirada hech kim yo‘q, shuning uchun {{who}} keyingi matchda baribir o‘ynaydi",
+    "heatUp": "Raqobat qiziydi",
+    "heatDown": "Raqobat soviydi",
+    "repUp": "Klaningiz obro‘si oshadi",
+    "repDown": "Klaningiz obro‘si pasayadi",
+    "remembersGood": "{{who}} buni eslab qoladi (yaxshi xotira)",
+    "remembersBad": "{{who}} buni eslab qoladi (achchiq xotira)",
+    "someone": "U",
+    "morale": "Ruh botlarning o‘yiniga ta’sir qiladi: ruh past bo‘lsa, tilt ko‘proq va klatchlar shalaqroq, ruh baland bo‘lsa — barqarorroq."
+  },
+  "ctx": {
+    "scrimStar": "{{asker}} {{vs}} klaniga qarshi klanvarda eng yaxshi o‘yinchingiz bo‘ldi ({{k}} ta o‘ldirish, {{d}} ta o‘lim). Yaxshi kechadan keyin aytgan bir og‘iz so‘zingiz uning sizga munosabatini yaxshilaydi.",
+    "scrimWorst": "Klanvarni klanda eng yomon {{asker}} o‘tkazdi ({{k}} ta o‘ldirish, {{d}} ta o‘lim), {{star}} esa jamoani olib chiqdi. Bunga qanday munosabat bildirishingiz matchdan oldin uning ruhiga ta’sir qiladi.",
+    "move": "{{asker}} match kechasi odatdagi vaqtda o‘ynay olmaydi. Matchni ko‘chirsangiz, u tarkibda qoladi, lekin klandagi erta yotadigan odamning g‘ashiga tegadi; o‘rinbosar qo‘yilsa, zaxiradagi o‘ynaydi.",
+    "poach": "{{vs}} klani {{asker}} o‘yinchingizni o‘ziga olmoqchi. Klan kassasidan forma sotib olsangiz, unga qadringizni ko‘rsatasiz; ketishiga yo‘l qo‘yish og‘ir botadi.",
+    "afterWin": "{{vs}} klanini {{us}}-{{them}} hisobida yutdingiz. {{asker}} yaxshi kayfiyatda: klan ruhini mustahkamlash uchun qulay payt.",
+    "afterLoss": "{{us}}-{{them}} hisobida yutqazdingiz va {{asker}} aybni {{blamed}} ustiga ag‘daryapti: u {{od}} marta birinchi bo‘lib o‘lgan. Kimni qo‘llab-quvvatlasangiz, u sizni ko‘proq yoqtiradi; ikkinchisi esa kamroq.",
+    "rivalTaunt": "Hozirgina siz o‘ynagan klanning bir o‘yinchisi #find-a-scrim kanalida gap otyapti. Odobli javob vaziyatni tinch saqlaydi; trash talk raqobatni qizdiradi.",
+    "rivalSalty": "Hozirgina siz yenggan klanning bir o‘yinchisi #find-a-scrim kanalida bahona qilyapti. Olijanob javob vaziyatni tinch saqlaydi; yuziga solish raqobatni qizdiradi.",
+    "bench": "{{asker}} zaxirada o‘tiribdi va asosiy tarkibda o‘ynashni xohlaydi. Va’da bersangiz, keyingi matchda u formasi eng past asosiy o‘yinchining o‘rniga chiqadi.",
+    "late": "{{asker}} ruhan butunlay tushgan va kechikyapti. Kutsangiz, ko‘ngli ko‘tariladi; o‘rinbosar olsangiz, u keyingi matchda o‘tirib turadi.",
+    "cheat": "Katta kechadan keyin kimdir {{asker}} o‘yinchingizni chiter deb atadi. Uni himoya qilish ishonchni mustahkamlaydi; shubha qilish unga putur yetkazadi.",
+    "dues": "O‘yin serverining to‘lovi keldi. Kassa to‘lashi mumkin, klan pul yig‘ishi mumkin yoki siz paysalga solishingiz mumkin (kim paysalga solganini odamlar eslab qoladi).",
+    "kid": "{{asker}} o‘yinchingizning farzandi matchni tomosha qildi. Kichik lahza, lekin u uchun juda muhim.",
+    "music": "{{asker}} Vent uchun razminka diskini yozdi. Kulgili, lekin bu uning klanga ruh berish usuli.",
+    "strat": "{{asker}} sirli joy topdim deb o‘ylayapti. Uni tinglasangiz, gapiga quloq solishayotganini his qiladi.",
+    "tired": "{{asker}} formasi past va charchagan. Dam olishni aytsangiz, klanga ishonishingizni ko‘rsatasiz; majburlasangiz, u tarkibda qoladi va boshqa hech narsa o‘zgarmaydi.",
+    "pcBroke": "Match oldidan kechasi {{asker}} o‘yinchingizning kompyuteri ishdan chiqdi. Ta’mir uchun to‘lasangiz, u to‘liq kuchda qoladi; noutbuk — kuchsizroq kecha degani; yoki zaxiradagi o‘ynaydi.",
+    "lifeAway": "{{asker}} o‘yinchingizning hayotida yaqinda muhim ish bor. Unga vaqt bersangiz, xursand bo‘ladi; qolishga majburlash ruhga zarar.",
+    "claimDemo": "{{vs}} klani {{name}} chit ishlatadi deyapti, liga adminlari esa demoni ko‘rib chiqmoqchi. Yuborsangiz, odatda nom oqlanadi va obro‘ingizga yordam beradi; e’tiborsiz qoldirsangiz, mish-mish kuchayadi.",
+    "sponsorOffer": "Mahalliy do‘kon logotipini klaningizga qo‘ymoqchi. Har hafta ozgina pul to‘laydi.",
+    "poachOffer": "Boshqa klan {{asker}} bilan shartnoma tuzmoqchi. Uni olib qolish, qo‘yib yuborish yoki sotish tarkibingiz va kassani o‘zgartiradi.",
+    "pickupFind": "{{asker}} miksda {{name}} bilan o‘ynadi va u zo‘r o‘yinchi ekan. Uni saralashga taklif qilsangiz, kim bilandir shartnoma tuzishdan oldin uning haqiqiy raqamlarini ko‘rasiz."
+  },
+  "ev": {
+    "ringerNeeded": {
+      "context": "{{name}} {{nextVs}} klaniga qarshi matchni o‘tkazib yuborishi mumkin, zaxirada esa hech kim yo‘q. O‘sha davrda bo‘sh joyni #findringer kanalidan topilgan o‘rinbosar to‘ldirardi; bu yerda bir kechaga bot do‘st o‘rinbosar bo‘la oladi («Jamoa» › «O‘rinbosar olib kelish»).",
+      "say": {
+        "0": "yakshanba amakivachchamning to'yi. men dj",
+        "1": "9:30 ga uyda bo'larman balki",
+        "2": "bo'lmasa #findringer'da 40 ta odam afk o'tiribdi"
+      },
+      "choices": {
+        "0": {
+          "label": "9 da uyda bo'l. bizga beshta odam kerak",
+          "reply": "ok. birinchi raqsga cs musiqasini qo'yaman"
+        },
+        "1": {
+          "label": "boraver. o'rinbosarni o'zim topaman",
+          "reply": "zo'rsan. burchak tekshiradigan birortasini olib kel",
+          "hint": "Matchdan oldin «Jamoa» bo‘limida bot do‘stni o‘rinbosar sifatida olib keling. Olib kelmasangiz, {{name}} baribir o‘ynaydi."
+        },
+        "2": {
+          "label": "ventdan turib dj qil. eshitib turamiz",
+          "reply": "unda 1-raundda makarena qo'yaman"
+        }
+      }
+    },
+    "disputeFiled": {
+      "context": "{{vs}} klani {{us}}-{{them}} hisobida yutqazdi va {{league}} adminlariga e’tiroz berdi. Demolar bilan javob berilgan e’tiroz odatda o‘z-o‘zidan so‘nadi; ochiq janjal hech kimning nomiga foyda keltirmaydi.",
+      "say": {
+        "0": "[{{league}}] {{vs}} klani matchingiz ({{us}}-{{them}}) bo‘yicha e’tiroz berdi. Ko‘rsatilgan sabab: «ro‘yxatda yo‘q o‘yinchi, rate sozlamalari»",
+        "1": "[{{league}}] Iltimos, 48 soat ichida demolar va skrinshotlar bilan javob bering. Bu masalani ochiq kanallarda muhokama qilmang"
+      },
+      "choices": {
+        "0": {
+          "label": "demolar bilan skrinshotlarni yuboramiz",
+          "reply": "[{{league}}] Qabul qilindi. E’tiroz yopildi, natija o‘z kuchida. gg"
+        },
+        "1": {
+          "label": "e'tirozini forumga qo'yib ustidan kulamiz",
+          "reply": "[{{league}}] E’tirozlarni ochiq e’lon qilish qoidalarga zid. Ogohlantirish berildi"
+        },
+        "2": {
+          "label": "parvo qilmaymiz",
+          "reply": "[{{league}}] Javob berilmadi. Natija o‘z kuchida, lekin adminlar buni qayd etdi"
+        }
+      }
+    },
+    "flashBug": {
+      "context": "{{vs}} klani {{name}} fleshbag tashlagan deyapti (fleshkani ko‘r qiladigan, lekin o‘zi ko‘rinmaydigan joydan otish). Ligalar buni taqiqlagan; WCG’da buning uchun uch raund olib qo‘yilgan. O‘yinchingizni himoya qilish — sodiqlik; tekshirish — adolat.",
+      "say": {
+        "0": "{{vs}} forumda tema ochibdi. capsda \"FLASHBUG ABUSE\" deb",
+        "1": "atayin devor orqali otgan emishman",
+        "2": "devorga otdim. o'tib ketdi. bu devorning aybi"
+      },
+      "choices": {
+        "0": {
+          "label": "biz bag ishlatmaymiz. tema yopildi",
+          "reply": "o'zimni begunoh qilib ko'rsatadigan gif tashlayman"
+        },
+        "1": {
+          "label": "demoni yubor. bag joyi bo'lsa, boshqa ishlatmaymiz",
+          "reply": "mayli. lekin bag bo'lmasa capsda kechirim so'rashsin"
+        },
+        "2": {
+          "label": "u yerdan otishni bas qil. texnik mag'lubiyatga arzimaydi",
+          "reply": "ok. lekin zo'r joy edi-da"
+        }
+      }
+    },
+    "rosterLock": {
+      "context": "{{league}} tez orada tarkiblarni yopadi: shundan keyin mavsum tugaguncha hech kim qo‘shila yoki keta olmaydi (pley-off oldidan kuchli o‘yinchilarni yig‘ib olishga qarshi o‘sha davr qoidasi). «Saralash» bo‘limida kim bilandir shartnoma tuzish yoki kimnidir chiqarish uchun oxirgi imkoniyat.",
+      "say": {
+        "0": "tarkib yopilishiga {{lock}} hafta qoldi",
+        "1": "keyin kim bor bo'lsa, o'sha",
+        "2": "yopilishidan oldin #findclan'dan birortasini olib qolamizmi?"
+      },
+      "choices": {
+        "0": {
+          "label": "bizda hammasi joyida. boshlaganimizni shu beshlik tugatadi",
+          "reply": "* mavzu o‘zgardi: \"tarkib YOPILDI (ruhan). ketdik\""
+        },
+        "1": {
+          "label": "bugun kechqurun saralashni ko'rib chiqaman",
+          "reply": "bu safar mikrofoni borini olib kel",
+          "hint": "«Saralash» — o‘yinchilar bilan shartnoma tuzish yoki ularni chiqarish joyi; u tarkib yopilishi bilan yopiladi."
+        },
+        "2": {
+          "label": "yopilguncha hammaning joyi ochiq",
+          "reply": "...zo'r. bu yerda hozir juda tinch vayb"
+        }
+      }
+    },
+    "pingComplaint": {
+      "context": "{{vs}} klani serveringiz lag bergan deyapti. O‘sha davrda yomon server hurmatni ham, klanvar sheriklarini ham yo‘qotardi. Yaxshiroq server kassadan pul talab qiladi.",
+      "say": {
+        "0": "<{{vs}}> gg lekin serverlaring kartoshka. ko'chaning narigi tomonidan 140 ping",
+        "1": "<{{vs}}> keyingi safar yo bizning server, yo o'ynamaymiz"
+      },
+      "choices": {
+        "0": {
+          "label": "yaxshiroq xostingga o'tamiz (${{cost}})",
+          "reply": "<{{vs}}> respekt. 30 ping. ok qolsalaring bo'ladi"
+        },
+        "1": {
+          "label": "to'g'ri. keyingi safar sizlarning serverda",
+          "reply": "<{{vs}}> kelishdik. parol har doimgidek (password)"
+        },
+        "2": {
+          "label": "lag bu skill muammosi",
+          "reply": "<{{vs}}> lol ok. o'zlaring bilan klanvar o'ynayveringlar"
+        }
+      }
+    },
+    "newConfig": {
+      "context": "{{league}} rate qoidalari va taqiqlangan skriptlar bilan yangi liga konfigini chiqardi. {{name}} o‘yinchingizning konfigi ulardan bir nechtasini buzadi. Ligalar noqonuniy sozlamalar uchun jamoalarga ogohlantirish yoki texnik mag‘lubiyat berardi.",
+      "say": {
+        "0": "liga yangi cfg chiqardi. cl_updaterate 101 va ex_interp hiylalari endi yo'q",
+        "1": "mening jumpthrow bindim ham endi noqonuniy emish",
+        "2": "bu bindni 1.3'dan beri ishlataman. u oila a'zosi"
+      },
+      "choices": {
+        "0": {
+          "label": "bindni o'chir. konfig deb yutqazmaymiz",
+          "reply": "xayr eski do'stim. * {{name}} chiqdi (Bind o'chirildi)"
+        },
+        "1": {
+          "label": "baribir hech kim konfig tekshirmaydi",
+          "reply": "men ham shunday dedim. ko'zguga"
+        },
+        "2": {
+          "label": "beshovimizga toza cfg yozib beraman",
+          "reply": "cfg_by_the_boss.cfg. ramkaga solib osib qo'yaman"
+        }
+      }
+    },
+    "cafeClosing": {
+      "context": "{{name}} kompyuter klubdan o‘ynaydi, klub esa yarim tunda yopiladi. Kech tugaydigan match chala qolishi mumkin. Klan kassasi tungi seans uchun to‘lashi mumkin.",
+      "say": {
+        "0": "diqqat. klub 12 da yopiladi",
+        "1": "egasi aytdi overtaymga chiqsak rozetkadan o'zi sug'urib tashlarkan",
+        "2": "qiladi u. bir marta butun boshli quake klanini shunday qilgan"
+      },
+      "choices": {
+        "0": {
+          "label": "tungi seansni kassa to'laydi (${{cost}})",
+          "reply": "egasi rahmat deyapti, yana iltimos soat 3 da ketinglar deyapti"
+        },
+        "1": {
+          "label": "unda overtaymga chiqmaymiz",
+          "reply": "demak hech qanday bosim yo'q. umuman"
+        },
+        "2": {
+          "label": "egasini ventga chaqir, uni fanatimizga aylantiramiz",
+          "reply": "uyimda dial-up deyapti. hazil deyapti. hazil emas"
+        }
+      }
+    },
+    "lanMoney": {
+      "context": "LAN yaqinlashyapti va klan jadvalning yuqorisida. O‘sha davrda jamoalar LAN’ga o‘z hisobidan borardi: pul yig‘ib, narsalarini sotib, ota-onasidan so‘rab. Klan kassasi ishtirok badalini to‘lashi mumkin yoki har kim o‘zi to‘laydi.",
+      "say": {
+        "0": "ikki haftadan keyin lan bor. jamoaga kirish $60",
+        "1": "oyim aytdi uning oldida 'pwned' demasak mashinada olib borarkan",
+        "2": "kim to'laydi"
+      },
+      "choices": {
+        "0": {
+          "label": "kirishni kassa to'laydi (${{cost}})",
+          "reply": "* mavzu o‘zgardi: \"LAN. BORAMIZ. uzaytirgich olib kelinglar\""
+        },
+        "1": {
+          "label": "hamma qo'shadi, eski zamondagidek",
+          "reply": "kovrik kolleksiyamni sotaman. uchalasini ham"
+        },
+        "2": {
+          "label": "bu safar yo'q. onlayn o'ynaymiz",
+          "reply": "ok. oyimga aytaman, bemalol aytaversin"
+        }
+      }
+    },
+    "steamSwitch": {
+      "context": "Valve hammani WON’dan Steam’ga o‘tkazyapti. Eski CD kalitlar, sekin serverlar va match kechasi ishlamay qoladigan login: 2003–2004-yillarni hamma shunday eslaydi. {{name}} kira olmay qoldi.",
+      "say": {
+        "0": "steam cd keyim band deyapti",
+        "1": "band. men ishlatyapman. to'rt yildan beri",
+        "2": "yakshanba meni chiqarib yuborsa monitorni derazadan otaman"
+      },
+      "choices": {
+        "0": {
+          "label": "bugun kechqurun kir va 2005 gacha chiqma",
+          "reply": "bu kompni endi hech qachon o'chirmayman. u endi tirik"
+        },
+        "1": {
+          "label": "hammamiz azob chekyapmiz. vent pati, birga tuzatamiz",
+          "reply": "to'rtta odam xato kodlarini baland ovozda o'qiyapti. oyning eng zo'r kechasi"
+        }
+      }
+    },
+    "sourceOut": {
+      "context": "Counter-Strike: Source endigina chiqdi. Sahnaning yarmi 1.6 o‘ldi deydi, qolgan yarmi Source sovundek o‘ynaladi deydi. {{name}} uni sinab ko‘rmoqchi.",
+      "say": {
+        "0": "cs source chiqdi",
+        "1": "bochkalar YIQILADI",
+        "2": "o'tamizmi yo nima"
+      },
+      "choices": {
+        "0": {
+          "label": "1.6 abadiy. biz haqiqiy o'yinni o'ynaymiz",
+          "reply": "ok bobo. * {{name}} endi {{name}}|1.6 nomi bilan tanilgan"
+        },
+        "1": {
+          "label": "sourceni kulgi uchun o'yna, jiddiysi 1.6'da",
+          "reply": "kelishdik. bochkalar haqida hisobot beraman"
+        },
+        "2": {
+          "label": "kim o'tsa, klandan chiqadi",
+          "reply": "voy. ok. BITTA bochka edi-ku"
+        }
+      }
+    },
+    "tkApology": {
+      "context": "{{name}} bugun o‘z jamoadoshini o‘ldirib qo‘ydi. Timkillar klan ichidagi munosabatga zarar qiladi; bunga qanday munosabat bildirishingiz janjalga aylanish-aylanmasligini hal qiladi.",
+      "say": {
+        "0": "tk uchun uzr",
+        "1": "{{withName}} spreyimga o'zi kirib keldi. rostdan ICHIGA"
+      },
+      "choices": {
+        "0": {
+          "label": "bo'lib turadi. ventda hammaga ichimlik olib ber",
+          "reply": "* {{name}} hammaga virtual gazli suv jo'natadi"
+        },
+        "1": {
+          "label": "spreyingga qara. o'sha raundni boy berdik",
+          "reply": "ok. ok. bilaman"
+        },
+        "2": {
+          "label": "{{withName}}, odamlarning ustiga yurishni bas qil",
+          "reply": "MANA bu gap"
+        }
+      }
+    },
+    "comebackHype": {
+      "context": "Besh raund orqada qolib, {{vs}} klanini {{us}}-{{them}} hisobida yutdingiz. Bunday kechalar esda qoladi: klan aytgan gapingizni eslab qoladi.",
+      "say": {
+        "0": "NIMAAA",
+        "1": "biz o'lgandik. tom ma'noda o'lgandik",
+        "2": "{{us}}-{{them}}. hisob jadvalini ramkaga solaman"
+      },
+      "choices": {
+        "0": {
+          "label": "bu klanda hech kim taslim bo'lmaydi. hech qachon",
+          "reply": "* mavzu o‘zgardi: \"BIZ TASLIM BO'LMAYMIZ\""
+        },
+        "1": {
+          "label": "zo'r. endi keyingi safar beshta orqada qolmaylik",
+          "reply": "to'g'ri. lekin baribir NIMAAA"
+        }
+      }
+    },
+    "slumpTalk": {
+      "context": "Ketma-ket {{streak}} mag‘lubiyat. Omadsiz davrda ruh tushadi, ruhi past botlar esa ko‘proq tiltga tushadi. Hozir kapitanning so‘zi muhim.",
+      "say": {
+        "0": "ketma-ket {{streak}}",
+        "1": "tekshirdim. biz hali ham klanmiz. rasman",
+        "2": "nimani o'zgartiramiz"
+      },
+      "choices": {
+        "0": {
+          "label": "hech narsani. oz qoldi. reja o'sha, aim yaxshiroq",
+          "reply": "ok. rejaga ishonamiz. yana"
+        },
+        "1": {
+          "label": "yangi rejalar. shu hafta taktikani ko'rib chiqaman",
+          "reply": "nihoyat. men 'yutish'ni taklif qilmoqchi edim"
+        },
+        "2": {
+          "label": "hammaning joyi xavf ostida",
+          "reply": "* {{name}} +m rejimini qo‘ydi. bir daqiqa hech kim gapirmaydi"
+        }
+      }
+    },
+    "topOfTable": {
+      "context": "{{league}} jadvalida birinchisiz. Endi hamma kuzatyapti: kamtar bo‘lish ham, nishonlash ham klanda o‘z tarafdorlariga ega.",
+      "say": {
+        "0": "biz BIRINCHIMIZ",
+        "1": "jadvalni 40 marta yangiladim. hali ham birinchi"
+      },
+      "choices": {
+        "0": {
+          "label": "saytga qo'y. hamma ko'rsin",
+          "reply": "yangilik chiqdi. sarlavhada 'TIZZA CHO'KINGLAR'. ko'p bo'ldimi?"
+        },
+        "1": {
+          "label": "{{week}}-haftada birinchi bo'lish hech narsa degani emas. ishlashda davom",
+          "reply": "xo'p dada"
+        }
+      }
+    },
+    "kickedTaunt": {
+      "context": "{{name}} klaningizdan alam bilan ketdi va endi {{newClan}} klanida o‘ynaydi. U rejalaringizni biladi. Javob berish raqobatni qizdiradi; e’tibor bermaslik uni sovitadi.",
+      "say": {
+        "0": "<{{name}}> eshitishimcha haliyam o'sha B splitni o'ynayapsizlar",
+        "1": "<{{name}}> tez orada ko'rishamiz. qaydlarimni olib kelaman"
+      },
+      "choices": {
+        "0": {
+          "label": "sen ketgan kuni hammasini o'zgartirdik",
+          "reply": "<{{name}}> lol. ha albatta"
+        },
+        "1": {
+          "label": "indamaymiz",
+          "reply": "* {{name}} chiqdi (Ping timeout)"
+        }
+      }
+    },
+    "theirStarDm": {
+      "context": "{{vs}} klanidan {{name}} bugun ularni olib chiqdi ({{k}} ta o‘ldirish) va sizga shaxsiy xabar yozyapti. Yaxshi so‘z sahnani do‘stona saqlaydi; tirnash raqobat boshlaydi.",
+      "say": {
+        "0": "gg. klaning reytingingdan kuchliroq",
+        "1": "lekin awpering menga bitta deagle qarz"
+      },
+      "choices": {
+        "0": {
+          "label": "gg. bugun aqlbovar qilmas o'ynading",
+          "reply": "rahmat. balki pley-offda ko'rishamiz"
+        },
+        "1": {
+          "label": "rohatlanib ol. ikkinchi marta bo'lmaydi",
+          "reply": "skrinshot qildim. 2-raundda ko'rishamiz"
+        }
+      }
+    },
+    "starHumble": {
+      "context": "{{name}} {{vs}} klaniga qarshi g‘alabani {{k}} ta o‘ldirish bilan olib chiqdi, lekin xizmatni klanga bermoqda. Javobingiz ohangni belgilaydi: hammaning oldida aytilgan so‘z hammani ko‘taradi, shaxsiy so‘z ishonch quradi.",
+      "say": {
+        "0": "{{k}} ta frag lekin rostini aytsam hammasini sizlar tayyorlab berdinglar",
+        "1": "har bir fleshka zo'r edi",
+        "2": "ok deagle raundi balki faqat meniki edi"
+      },
+      "choices": {
+        "0": {
+          "label": "bu klan g'alabasi. bugun hamma qoyil qildi",
+          "reply": "* mavzu o‘zgardi: \"HAMMA QOYIL QILDI\""
+        },
+        "1": {
+          "label": "yo'q, bugun serverda eng zo'ri sen eding",
+          "reply": "bas qil. yo'q davom et"
+        },
+        "2": {
+          "label": "deagle raundi 100% omad edi",
+          "reply": "80% omad edi. 20% bilak"
+        }
+      }
+    },
+    "worstNight": {
+      "context": "{{name}} mag‘lubiyatda {{k}}-{{d}} o‘ynadi va shaxsiy xabarda o‘zini koyiyapti. Ruh past bo‘lsa, bot tiltga tushadi va klatchlarda bo‘g‘ilib qoladi; javobingiz buni o‘zgartiradi.",
+      "say": {
+        "0": "{{k}} frag, {{d}} o'lim",
+        "1": "butun kecha tekin frag bo'ldim",
+        "2": "aytaver. yig'lamayman. ko'p"
+      },
+      "choices": {
+        "0": {
+          "label": "bitta yomon kecha. sen baribir o'zimizning odamsan",
+          "reply": "ok. ok. rahmat. uxlagani ketdim"
+        },
+        "1": {
+          "label": "demongni ko'r, nima ko'rganingni ayt",
+          "reply": "...awpga qarab yurgan odamni ko'ryapman. ko'p marta"
+        },
+        "2": {
+          "label": "ha, og'ir bo'ldi. uxlab o'tkaz",
+          "reply": "rahmat. juda iliq. muzlatkichdek"
+        }
+      }
+    },
+    "clutchBrag": {
+      "context": "{{name}} bugun {{clutch}} ta klatch raundini yutdi va buni hamma bilishini xohlaydi. Kapitan qo‘ygan laqab oylab yopishib qoladi; hazil esa uni yerga tushiradi.",
+      "say": {
+        "0": "hamma ko'rdimi yoki demoni yuborishim kerakmi",
+        "1": "chunki demoni yuboraman"
+      },
+      "choices": {
+        "0": {
+          "label": "klatch qiroliga shon-sharaflar",
+          "reply": "* {{name}} endi {{name}}|king nomi bilan tanilgan"
+        },
+        "1": {
+          "label": "demoni yubor. yana ko'rmoqchiman",
+          "reply": "yuklayapman. modemda 4 soat. arziydi"
+        },
+        "2": {
+          "label": "ularning hammasi boshqa tomonga qarab turgandi",
+          "reply": "ular MENGA qarab turgandi. gap shunda"
+        }
+      }
+    },
+    "openerHero": {
+      "context": "{{name}} bugun {{ok}} ta birinchi duelni yutdi: raunddagi birinchi frag ko‘pincha raundning o‘zi. Maqtov uni ishonchli saqlaydi; sekinroq kirishni so‘rash jamoaga trade qilishga yordam beradi, lekin entry o‘yinchilar ushlab turilishni yomon ko‘radi.",
+      "say": {
+        "0": "{{ok}} ta birinchi frag",
+        "1": "men eshikman. qolganlar koridor"
+      },
+      "choices": {
+        "0": {
+          "label": "hech kim sendek ocholmaydi. eshikni tepishda davom et",
+          "reply": "yakshanba uni oshig'i bilan sug'urib tashlayman",
+          "reply_off": "keyingi mavsum uni oshig'i bilan sug'urib tashlayman"
+        },
+        "1": {
+          "label": "zo'r. endi bir soniya kut, seni trade qilaylik",
+          "reply": "bir soniya. BITTA. mayli"
+        }
+      }
+    },
+    "firstDeadAgain": {
+      "context": "{{name}} bugun {{od}} marta birinchi bo‘lib o‘ldi va buni payqadi. Birinchi o‘lim jamoani 4 ga 5 holatda qoldiradi. Ba’zi o‘yinchilarga ishonch kerak, ba’zilariga boshqa vazifa.",
+      "say": {
+        "0": "{{od}} marta birinchi o'ldim",
+        "1": "sanadim. qog'ozda. ruchka bilan",
+        "2": "muammo menmi"
+      },
+      "choices": {
+        "0": {
+          "label": "kimdir birinchi kirishi kerak. sende jur'at bor",
+          "reply": "jur'at. ha. bor. yozib qo'ydim"
+        },
+        "1": {
+          "label": "bir muddat ikkinchi bo'lib o'yna. boshqasi chiqib qarasin",
+          "reply": "ok. ikkinchi. kumush medal hayoti"
+        },
+        "2": {
+          "label": "qisman, ha",
+          "reply": "zo'r zo'r zo'r. chiqib ketdim"
+        }
+      }
+    },
+    "hotHand": {
+      "context": "{{name}} hozir zo‘r formada: oxirgi kechalari juda yaxshi o‘tdi. Forma botning bugun qanchalik yaxshi nishonga olishiga ta’sir qiladi. Formadagi o‘yinchini qo‘llash uni yanada ko‘taradi; yerga tushirish klanni muvozanatda saqlaydi.",
+      "say": {
+        "0": "oxirgi paytda umuman xato qilmayapman",
+        "1": "kecha devorga otdim, orqasida kimdir o'ldi"
+      },
+      "choices": {
+        "0": {
+          "label": "shu to'lqinda ket. yakshanba bizni sen olib chiqasan",
+          "label_off": "shu to'lqinda ket. keyingi mavsum bizni sen olib chiqasan",
+          "reply": "olib chiqaman. yo'lovchilarga pista olib kelinglar"
+        },
+        "1": {
+          "label": "zo'r, endi qolganlarimizni ham yaxshi ko'rsat",
+          "reply": "mayli. qora xalq uchun fleshka otaman"
+        }
+      }
+    },
+    "lostAim": {
+      "context": "{{name}} formasi past va ishonchini yo‘qotyapti. Zaxirada bir kecha odamni tiklab yuborishi mumkin (keyingi matchda zaxiradagi o‘ynaydi), lekin tarkibdan chiqarilish og‘ir botadi. Forma botning qanchalik yaxshi nishonga olishiga ta’sir qiladi.",
+      "say": {
+        "0": "menimcha qanday otishni unutib qo'ydim",
+        "1": "aim_map'ga kirib kartaning o'ziga yutqazdim",
+        "2": "xohlasang zaxiraga o'tkaz. tushunaman"
+      },
+      "choices": {
+        "0": {
+          "label": "bir kecha dam ol. tiklan, qizib qaytasan",
+          "reply": "ok. tomosha qilib qayd yozaman. jahl bilan"
+        },
+        "1": {
+          "label": "sen asosiy tarkibdasan. sen menga kerak",
+          "reply": "...ok. ok! aim_map'ni yana ochyapman"
+        },
+        "2": {
+          "label": "bugun kechqurun birga aim_map o'ynaymiz",
+          "reply": "kelishdik. yutqazgan all chatga gg yozadi"
+        }
+      }
+    },
+    "benchAnalyst": {
+      "context": "{{name}} zaxirada o‘tirib, butun kechani har bir raundni tomosha qilib o‘tkazdi. O‘zini foydali his qilgan zaxiradagi o‘yinchi xursand bo‘ladi; unutilgandek his qilgani bezovtalanadi (zaxirada uzoq o‘tirganlarning ruhi vaqt o‘tib tushadi).",
+      "say": {
+        "0": "har bir raundni specdan ko'rdim",
+        "1": "ularning awperi doim bitta joydan qayta chiqadi",
+        "2": "yozib qo'ydim. ro'yxat bor"
+      },
+      "choices": {
+        "0": {
+          "label": "endi sen bizning demo razvedkachimizsan. rasmiy unvon",
+          "reply": "* {{name}} endi {{name}}|scout nomi bilan tanilgan"
+        },
+        "1": {
+          "label": "shunday davom et. navbating keladi",
+          "reply": "buni ham yozib qo'yaman. ro'yxatga"
+        },
+        "2": {
+          "label": "zo'r. xullas",
+          "reply": "...xullas"
+        }
+      }
+    },
+    "awpEnvy": {
+      "context": "{{name}} AWP’ni bir sinab ko‘rmoqchi, AWP esa {{withName}} quroli. Rollar shaxsiy narsa: birini qo‘llasangiz, ikkinchisi o‘zini chetlatilgandek his qiladi.",
+      "say": {
+        "0": "qachondir awpni sinab ko'rsam bo'ladimi",
+        "1": "{{withName}} uni uy hayvonidek hech kimga bermaydi",
+        "2": "bir marta pablikda u bilan 3 ta frag qilganman. 3"
+      },
+      "choices": {
+        "0": {
+          "label": "keyingi klanvarda ol",
+          "reply": "HA. optikaga qopqoq sotib olaman"
+        },
+        "1": {
+          "label": "awp — {{withName}} quroli. sen bizning entrymiz",
+          "reply": "mayli. entry. eshik. koridor. men"
+        },
+        "2": {
+          "label": "awp_map'da hal qilinglar. yutgan oladi",
+          "reply": "{{withName}} rozi bo'ldi. boshladik"
+        }
+      }
+    },
+    "anchorBored": {
+      "context": "{{name}} har CT raundida bomba nuqtasini yolg‘iz ushlab turadi: sabr talab qiladigan, yolg‘iz ish, kamdan-kam hayloytlarga tushadi. E’tibor sezsa, anchor xursand bo‘ladi.",
+      "say": {
+        "0": "uch mavsumdan beri b'ni yolg'iz ushlab turibman",
+        "1": "qutilarga ism qo'yib chiqdim",
+        "2": "chapdagisi gerald"
+      },
+      "choices": {
+        "0": {
+          "label": "ligadagi eng zo'r anchor. shuning uchun sen turibsan",
+          "reply": "gerald ham rahmat deyapti"
+        },
+        "1": {
+          "label": "bir muddat boshqa joyni sinab ko'rasanmi?",
+          "reply": "...ha. lekin geraldga kim qaraydi",
+          "hint": "Pozitsiyalar «Jamoa» bo‘limida belgilanadi; bu shunchaki gaplashish, o‘zgartirishni o‘sha yerda o‘zingiz qilasiz."
+        },
+        "2": {
+          "label": "kitob olib kel",
+          "reply": "olib keldim. b'ni ushlab turish haqida"
+        }
+      }
+    },
+    "lurkerAlone": {
+      "context": "{{name}} lurker: jamoa boshqa joyga hujum qilayotganda dushman orqasiga yashirincha o‘tadi. Bugun u lurk natija berguncha jamoa o‘lib bo‘lganini aytyapti. Kimning vaqti noto‘g‘ri bo‘lgani kim xafa bo‘lishini hal qiladi.",
+      "say": {
+        "0": "beshovining orqasida edim",
+        "1": "keyin hammang o'lib ketdinglar",
+        "2": "ularning spawnida turistdek yolg'iz qoldim"
+      },
+      "choices": {
+        "0": {
+          "label": "to'g'ri. juda erta kirdik",
+          "reply": "rahmat. turist ketdi"
+        },
+        "1": {
+          "label": "yaqinroq lurk qil. hech kim trade qilmaydigan lurk bu xayriya",
+          "reply": "xayriya. voy. ok. yaqinroq"
+        },
+        "2": {
+          "label": "ularning orqasiga o'tganingda 'go' deb sen aytasan",
+          "reply": "men aytamanmi? eng zo'r kun"
+        }
+      }
+    },
+    "flashThanks": {
+      "context": "{{name}} support o‘ynaydi: hisob jadvalida ko‘rinmasdan raund yutib beradigan fleshkalar va smoklar. Rahmat aytish hech narsaga tushmaydi, lekin u uchun muhim.",
+      "say": {
+        "0": "bugun har bir fleshkani kim otdi",
+        "1": "a ha. men",
+        "2": "xullas hech kim rahmat demadi. shunchaki aytib qo'yyapman"
+      },
+      "choices": {
+        "0": {
+          "label": "{{name}} uchun hamma rahmat desin. hoziroq",
+          "reply": "* butun kanal rahmat aytyapti. {{name}} parvo qilmayotgandek o'zini tutyapti"
+        },
+        "1": {
+          "label": "fleshka otish sening ishing",
+          "reply": "rahmat esa maosh. to'lanmaydigan"
+        }
+      }
+    },
+    "spotFeud": {
+      "context": "{{name}} va {{withName}} ikkalasi ham kartada bitta joyni xohlaydi va bu janjalga aylanyapti. Birining tarafini olsangiz, ikkinchisi o‘zini kamroq yoqtirilgandek his qiladi; joyni bo‘lib bersangiz, tinchlik saqlanadi, lekin hech kim to‘liq rozi bo‘lmaydi.",
+      "say": {
+        "0": "{{withName}} yana joyimni oldi",
+        "1": "u yerda birinchi men edim. 2002 dan beri"
+      },
+      "choices": {
+        "0": {
+          "label": "bu {{name}} joyi. {{withName}}, boshqasini top",
+          "reply": "rahmat. adolat qaror topdi"
+        },
+        "1": {
+          "label": "u joyni {{withName}} yaxshiroq o'ynaydi",
+          "reply": "* {{name}} ketdi (away): joyida yomonroq bo'lgani uchun"
+        },
+        "2": {
+          "label": "har biringizga yarmi. tamom",
+          "reply": "mayli. lekin mening yarmim yaxshi yarmi"
+        }
+      }
+    },
+    "duoRequest": {
+      "context": "{{name}} {{withName}} bilan juftlik bo‘lib yonma-yon o‘ynamoqchi. Bir-biriga ishonadigan juftliklar yaxshiroq trade qiladi; rozi bo‘lsangiz, bu botlar o‘yinda eslab qoladigan rejaga aylanadi.",
+      "say": {
+        "0": "men bilan {{withName}} b'ni ikkovlashib ushlamoqchimiz",
+        "1": "ikki boshli itdekmiz. ikkala boshi ham otadi"
+      },
+      "choices": {
+        "0": {
+          "label": "qilinglar. b'da ikki boshli it",
+          "reply": "VOV"
+        },
+        "1": {
+          "label": "yo'q. rejada sizlar alohida",
+          "reply": "it xafa. bitta boshi yig'layapti"
+        }
+      }
+    },
+    "ventInsult": {
+      "context": "Mag‘lubiyatdan keyin {{withName}} Ventda {{name}} o‘yinchingizni nub deb atadi, {{name}} esa shaxsiy xabarda xafaligini yozyapti. Hech kim aralashmasa, klandoshlar orasidagi janjal butun kechani buzadi.",
+      "say": {
+        "0": "{{withName}} ventda meni nub dedi",
+        "1": "hammaning oldida",
+        "2": "men beta 5'dan beri o'ynayman"
+      },
+      "choices": {
+        "0": {
+          "label": "{{withName}} bilan gaplashaman, bas qilsin",
+          "reply": "rahmat. beta 5. esingda tut"
+        },
+        "1": {
+          "label": "bu vent. mag'lubiyatdan keyin hamma nimadir deydi",
+          "reply": "ok. yozib qo'ydim. nub tomonidan, aftidan"
+        },
+        "2": {
+          "label": "ikkovingiz ham uzr so'ranglar, keyin davom etamiz",
+          "reply": "...mayli. {{withName}} uzr so'radi. qisman. ichida lol bor edi"
+        }
+      }
+    },
+    "headsetDead": {
+      "context": "{{name}} o‘yinchingizning naushnik mikrofoni ishdan chiqdi, shuning uchun yangisini olguncha faqat jamoa chatida yoza oladi. Klan kassasi yangisini olib berishi mumkin.",
+      "say": {
+        "0": "mikrofonim o'ldi",
+        "1": "endi fikrlarimni faqat team chatda o'qiysizlar",
+        "2": "o'lganimda esa sekin yozaman"
+      },
+      "choices": {
+        "0": {
+          "label": "kassa senga naushnik oladi (${{cost}})",
+          "reply": "chirog'i ham bor. endi men proman"
+        },
+        "1": {
+          "label": "tez yoz. o'lmaysan",
+          "reply": "k"
+        },
+        "2": {
+          "label": "eskimni ol. chips hidi keladi",
+          "reply": "rostdan keladi. juda keladi. rahmat"
+        }
+      }
+    },
+    "opticalMouse": {
+      "context": "{{name}} o‘yinchingizning eski sharikli sichqonchasi nihoyat o‘ldi va u optik sichqoncha oldi. Yangi jihozga ko‘nikish uchun bir necha kecha kerak, klandagi har kimning esa bu haqda o‘z fikri bor.",
+      "say": {
+        "0": "sharikli mishkam o'ldi",
+        "1": "optik oldim. tagida qizil chirog'i bor",
+        "2": "o'zimni chit ishlatayotgandek his qilyapman"
+      },
+      "choices": {
+        "0": {
+          "label": "kelajakka xush kelibsan",
+          "reply": "kelajak juda silliq ekan"
+        },
+        "1": {
+          "label": "yakshanbagacha pablikda sinab ko'r",
+          "label_off": "keyingi mavsumgacha pablikda sinab ko'r",
+          "reply": "butun hafta pablikda sinayman. pabliklar ehtiyot bo'linglar"
+        },
+        "2": {
+          "label": "sharikli mishka bandasi o'lmaydi",
+          "reply": "* kanalning yarmi 'sharikni tozala' deb yozyapti"
+        }
+      }
+    },
+    "lcdDebate": {
+      "context": "{{name}} CRT monitorini yupqa LCD’ga almashtirmoqchi. O‘sha davrda o‘yinchilar LCD lagi haqida yillab bahslashgan; {{withName}} qat’iy CRT tarafdori.",
+      "say": {
+        "0": "lcd olsammikin deyapman",
+        "1": "8ms javob vaqti. yupqa. stolimga sig'adi",
+        "2": "{{withName}} jahl bilan nimadir yozyapti"
+      },
+      "choices": {
+        "0": {
+          "label": "ol. crtlar bu isitgich",
+          "reply": "buyurtma qilyapman. stolim senga rahmat aytyapti"
+        },
+        "1": {
+          "label": "pro bo'lguncha crt. 100hz yoki hech narsa",
+          "reply": "ok bobo. isitgichim qoladi"
+        },
+        "2": {
+          "label": "ol, klanvarda sinab ko'rib baho beramiz",
+          "reply": "ilmiy klan. yoqdi"
+        }
+      }
+    },
+    "examWeek": {
+      "context": "{{name}} kelasi hafta imtihon topshiradi va ota-onasi kompyuterni o‘chirib qo‘yishni xohlaydi. O‘qishga ruxsat bersangiz, keyingi matchda zaxiradagi o‘ynaydi; majburlasangiz, tarkib saqlanadi, lekin uning sizga yaxshi munosabati pasayadi.",
+      "say": {
+        "0": "kelasi hafta imtihonlar",
+        "1": "oyim aytdi yakshanba o'ynasam kompning shnurini olib qo'yarkan",
+        "2": "endi qayerga ulanishini biladi"
+      },
+      "choices": {
+        "0": {
+          "label": "o'qi. zaxiradagi o'ynaydi",
+          "reply": "rahmat. hisobni smsda yozinglar. sekingina"
+        },
+        "1": {
+          "label": "bitta match. maktab uchun de",
+          "reply": "ishonmaydi. u meni taniydi"
+        },
+        "2": {
+          "label": "o'yna, keyin ventda men bilan o'qiysan",
+          "reply": "sen algebrani bilasanmi? ...sen algebrani bilmaysan"
+        }
+      }
+    },
+    "nightShift": {
+      "context": "{{name}} ishda tungi smenaga o‘tkazildi, shuning uchun endi kechki mashqlarga qatnashish qiyin. Tushunishingizni ko‘rsatsangiz, xursand bo‘ladi; ko‘proq talab qilsangiz, asabiylashib yuradi.",
+      "say": {
+        "0": "ishda meni tungi smenaga qo'yishdi",
+        "1": "yakshanbalar baribir bo'shman",
+        "2": "chorshanbadagi mashq paytida quti taxlayotgan bo'laman"
+      },
+      "choices": {
+        "0": {
+          "label": "muhimi yakshanba. qolganini o'rgatib qo'yamiz",
+          "reply": "rahmat. qutilarni tabassum bilan taxlayman"
+        },
+        "1": {
+          "label": "baribir mashqqa kelishga harakat qil",
+          "reply": "harakat qilaman. va'da bermayman. qutilar shafqatsiz"
+        },
+        "2": {
+          "label": "tanaffusda demolarni ko'r",
+          "reply": "ishdagi kompda. nima ham bo'lardi"
+        }
+      }
+    },
+    "newJob": {
+      "context": "{{name}} haqiqiy ishga kirdi. O‘sha davr o‘yinchilarining ko‘pchiligi kunduzi ishlagan yoki o‘qigan: klan o‘z puliga ushlab turiladigan hobbi edi. Bu xabarni qanday qabul qilishingiz ko‘p narsani aytadi.",
+      "say": {
+        "0": "ishga olishdi",
+        "1": "haqiqiy ish. stol. yuzim tushgan beyjik",
+        "2": "beyjikdagi yuzim pistolet raundini endigina boy bergandek"
+      },
+      "choices": {
+        "0": {
+          "label": "tabriklayman. bugun ventda ichamiz",
+          "reply": "* {{name}} virtual shishani ochadi"
+        },
+        "1": {
+          "label": "yakshanba bo'sh bo'lsa bo'ldi",
+          "reply": "yakshanba bo'sh. yakshanba muqaddas"
+        },
+        "2": {
+          "label": "zo'r, endi sen bizning homiymizsan",
+          "reply": "soatiga $9 olaman. sizga $2 tegadi"
+        }
+      }
+    },
+    "birthday": {
+      "context": "Bugun {{name}} o‘yinchingizning tug‘ilgan kuni. Faqat onlayn uchrashadigan klanda kichik bir e’tibor katta ahamiyatga ega.",
+      "say": {
+        "0": "xullas bugun tug'ilgan kunim",
+        "1": "hech kim so'ramadi-ku. shunchaki mavzuga yozib qo'yyapman"
+      },
+      "choices": {
+        "0": {
+          "label": "kassa senga o'yin sovg'a qiladi (${{cost}}). tug'ilgan kuning bilan",
+          "reply": "bollar. bu eng zo'r klan. yig'layotganim yo'q"
+        },
+        "1": {
+          "label": "tug'ilgan kuning bilan! hamma spam qilsin",
+          "reply": "* kanal TUG'ILGAN KUNING BILAN degan yozuvlarga to'lib ketdi"
+        },
+        "2": {
+          "label": "tkb. mashq 8 da",
+          "reply": "voy. qanday iliqlik. qanday mehr"
+        }
+      }
+    },
+    "schoolNight": {
+      "context": "Overtaym kechgacha cho‘zildi va {{name}} bir necha soatdan keyin maktabga boradi. O‘sha davrdagi o‘smir o‘yinchilar uchun bitta kech tugagan match kompyuterdan mahrum bo‘lishga yetardi.",
+      "say": {
+        "0": "soat tungi 1",
+        "1": "soat 8 da nazorat ishim bor",
+        "2": "lekin arzidi. deyarli"
+      },
+      "choices": {
+        "0": {
+          "label": "borib uxla. bunga loyiqsan",
+          "reply": "kreslomda uxlayman. xayrli tun"
+        },
+        "1": {
+          "label": "avval bitta demo tahlili. hazil. bor",
+          "reply": "bir soniya yuragim to'xtab qoldi"
+        }
+      }
+    },
+    "movingHouse": {
+      "context": "{{name}} ko‘chib o‘tyapti va keyingi matchda interneti bo‘lmaydi. Matchni zaxiradagi o‘ynashi mumkin yoki u boshqa joydan o‘ynashga urinadi (unchalik qiziq emas va kim majburlaganini u eslab qoladi).",
+      "say": {
+        "0": "shu dam olish kunlari ko'chyapman",
+        "1": "internetchi 'dushanbadan jumagacha' keladi",
+        "2": "demak balki juma. balki 2008"
+      },
+      "choices": {
+        "0": {
+          "label": "bu safar o'tirib tur. qutilar bilan omad",
+          "reply": "rahmat. ventni telefonda eshitaman. qandaydir"
+        },
+        "1": {
+          "label": "kompyuter klub top, o'sha yerdan o'yna",
+          "reply": "klub. mishkam qutida. ok"
+        }
+      }
+    },
+    "partnerUltimatum": {
+      "context": "{{name}} o‘yinchingizning sevgan insoni har kecha CS’dan charchadi. O‘sha davrning klassik dramasi: klanmi yoki munosabatmi. Nima desangiz ham, u eslab qoladi.",
+      "say": {
+        "0": "yarim aytdi yo cs yo men",
+        "1": "men 'matchdan keyin javob bersam bo'ladimi' dedim",
+        "2": "bu noto'g'ri javob ekan"
+      },
+      "choices": {
+        "0": {
+          "label": "bor, o'rtadagini tuzat. klan shu yerda bo'ladi",
+          "reply": "to'g'ri aytasan. bir soatda qaytaman. yoki bir yilda"
+        },
+        "1": {
+          "label": "ventga olib kel, odobli bo'lamiz",
+          "reply": "'vent nima' deb so'radi. hammasi zo'r ketyapti"
+        },
+        "2": {
+          "label": "klan hammasidan ustun",
+          "reply": "...buni aytmagandek qilaman"
+        }
+      }
+    },
+    "lastSeasonTalk": {
+      "context": "Klandagi eng kattasi {{name}} bu oxirgi mavsumimmi deb o‘ylayapti. Yoshi kattaroq o‘yinchilarning reaksiyasi sekinlashadi, hayot esa kuchliroq tortadi. Birga nimagadir erishish va’dasi uni davom ettirishi mumkin.",
+      "say": {
+        "0": "o'ylab yuribman",
+        "1": "reaksiyam 1.3 dagidek emas",
+        "2": "balki bu oxirgi mavsumimdir"
+      },
+      "choices": {
+        "0": {
+          "label": "unda avval biror narsa yutib olaylik",
+          "reply": "ok. yana bir urinish. qariyalar uchun"
+        },
+        "1": {
+          "label": "o'yinni hammamizdan yaxshi o'qiysan",
+          "reply": "bu rost. faqat sekin o'qiyman"
+        },
+        "2": {
+          "label": "o'zing hal qil. hurmat qilamiz",
+          "reply": "rahmat. o'ylab ko'raman"
+        }
+      }
+    },
+    "teenProud": {
+      "context": "Klandagi eng yoshi {{name}} kuchli kecha o‘tkazdi ({{k}} ta o‘ldirish) va maqtov kutyapti. Yosh o‘yinchilar qo‘llab-quvvatlanayotganini his qilsa, eng tez o‘sadi.",
+      "say": {
+        "0": "{{k}} ta frag",
+        "1": "endi zo'rmanmi. rostini ayt. yo'q yaxshi gap ayt"
+      },
+      "choices": {
+        "0": {
+          "label": "rostdan zo'r bo'lib boryapsan",
+          "reply": "SKRINSHOT QILDIM. devorimga osaman"
+        },
+        "1": {
+          "label": "ketma-ket uch kecha shunday qil, keyin gaplashamiz",
+          "reply": "qabul qilindi. uchta. sanayapman"
+        }
+      }
+    },
+    "nicknameGiven": {
+      "context": "Bugungi kechadan keyin klan {{name}} uchun laqab qo‘ymoqchi. Klanda laqablar yopishib qoladi: yaxshisi — nishon, yomoni — chandiq.",
+      "say": {
+        "0": "{{name}} uchun laqab kerak",
+        "1": "'o'lmaydigan'dan yaxshiroq biror narsa"
+      },
+      "choices": {
+        "0": {
+          "label": "devor. hech narsa o'tolmaydi",
+          "reply": "* {{name}} endi {{name}}|wall nomi bilan tanilgan"
+        },
+        "1": {
+          "label": "'omadli'",
+          "reply": "butun kanal rozi. {{name}} rozi emas"
+        }
+      }
+    },
+    "carriedClaim": {
+      "context": "{{name}} eng yaxshi kechani o‘tkazdi va hammaning oldida {{withName}} boshqalar hisobiga chiqdi, dedi. Rostmi-yo‘qmi, bu og‘ir botadi, klan esa manmanlikka qanday munosabat bildirishingizni kuzatyapti.",
+      "say": {
+        "0": "zo'r jamoaviy harakat",
+        "1": "ba'zilarimiz boshqalardan ko'proq, {{withName}}"
+      },
+      "choices": {
+        "0": {
+          "label": "raqamlar yolg'on gapirmaydi",
+          "reply": "rahmat. raqamlar o'z so'zini aytdi"
+        },
+        "1": {
+          "label": "biz beshovlon yutamiz. bas qil",
+          "reply": "ok ok. hazil edi. qisman"
+        },
+        "2": {
+          "label": "sen frag yig'ishing uchun birinchi o'limni {{withName}} oldi",
+          "reply": "...aslida to'g'ri. respekt"
+        }
+      }
+    },
+    "quietIdea": {
+      "context": "{{name}} deyarli hech qachon gapirmaydi, endi esa bir o‘yin g‘oyasi bor. Uni tinglasangiz, o‘zini klanning bir qismi deb his qiladi; e’tiborsiz qoldirsangiz, yana jim bo‘lib qoladi.",
+      "say": {
+        "0": "salom",
+        "1": "uzr. bir fikr keldi",
+        "2": "a'ga feyk qilib, aslida a'ga borsakchi"
+      },
+      "choices": {
+        "0": {
+          "label": "qo'sh feyk. yoqdi. yakshanba sinab ko'ramiz",
+          "label_off": "qo'sh feyk. yoqdi. keyingi mavsum sinab ko'ramiz",
+          "reply": "rostdanmi? ok. ok! paintda chizib beraman"
+        },
+        "1": {
+          "label": "balki keyinroq",
+          "reply": "ok. uzr"
+        }
+      }
+    },
+    "aimDuel": {
+      "context": "{{name}} aim_map’da {{withName}} bilan 1v1 o‘ynashga chaqiruv tashladi. Do‘stona olishuvlar bug‘ni chiqaradi; tomon tanlash esa ishni shaxsiylashtiradi.",
+      "say": {
+        "0": "{{withName}}. aim_map. hozir",
+        "1": "yutqazgan bir hafta nikini 'yutqazdim' qilib o'zgartiradi"
+      },
+      "choices": {
+        "0": {
+          "label": "serverni men ochaman. hamma specga",
+          "reply": "* ikki kishining mimo otishini ko'rish uchun serverga 6 kishi kirdi"
+        },
+        "1": {
+          "label": "{{withName}} buni bemalol yutadi",
+          "reply": "o endi BOSHLANDI"
+        },
+        "2": {
+          "label": "yakshanbaga saqlab qo'y",
+          "label_off": "keyingi mavsumga saqlab qo'y",
+          "reply": "buuuu. mayli. unda yakshanba",
+          "reply_off": "buuuu. mayli. unda keyingi mavsum"
+        }
+      }
+    },
+    "demoHomework": {
+      "context": "{{name}} {{map}} kartasidagi mag‘lubiyat demosini uch soat ko‘rdi va klan bu kartani qanday o‘ynashini o‘zgartirmoqchi. Rozi bo‘lsangiz, bu botlar o‘yinda eslab qoladigan rejaga aylanadi.",
+      "say": {
+        "0": "demomizni ko'rdim. uch soat",
+        "1": "midga chiqqan har bir raundni boy berganmiz",
+        "2": "har. biri."
+      },
+      "choices": {
+        "0": {
+          "label": "unda boshqa mid yo'q. yangi reja",
+          "reply": "* mavzu o‘zgardi: \"MID BU LAVA\""
+        },
+        "1": {
+          "label": "aimda yutqazdik, midda emas",
+          "reply": "uch soat. uch. ok"
+        }
+      }
+    },
+    "callsIgnored": {
+      "context": "{{name}} rejalarni aytadi va bugun hech kim kollariga amal qilmaganini aytyapti. O‘zini e’tiborsiz his qilgan koller harakat qilishni bas qiladi. Kim kollashini «Jamoa» bo‘limida («Rolingiz») o‘zgartirishingiz mumkin.",
+      "say": {
+        "0": "b dedim. uchtang a'ga ketdinglar",
+        "1": "save dedim. ikkitang awp oldinglar",
+        "2": "nega gapiraman o'zi"
+      },
+      "choices": {
+        "0": {
+          "label": "hamma {{name}} kollariga amal qiladi. bahs yo'q",
+          "reply": "rahmat. b degani b"
+        },
+        "1": {
+          "label": "balki muammo kollardadir",
+          "reply": "...ok. unda sen kolla"
+        },
+        "2": {
+          "label": "keyingi matchdan oldin kollarni gaplashib olamiz",
+          "reply": "yig'ilish. chorshanba. ruchka olib kelinglar"
+        }
+      }
+    },
+    "soundboard": {
+      "context": "{{name}} saundbord topib oldi va butun kecha Ventda qo‘yib chiqdi. Klan ikkiga bo‘lindi: kimdir kulyapti, kimdir uni kanaldan haydamoqchi.",
+      "say": {
+        "0": "saundbord yoqdimi",
+        "1": "yana 40 ta ovozim bor",
+        "2": "bittasi echki"
+      },
+      "choices": {
+        "0": {
+          "label": "echki qoladi. qolgani ketadi",
+          "reply": "echki senga rahmat aytyapti"
+        },
+        "1": {
+          "label": "match paytida saundbord yo'q. hech qachon",
+          "reply": "echki yig'layapti"
+        },
+        "2": {
+          "label": "faqat matchdan keyin. bunga loyiq bo'ldik",
+          "reply": "kelishdik. final hushtagida echki"
+        }
+      }
+    },
+    "wantMeHere": {
+      "context": "{{name}} ruhi tushgan va o‘zi kerakmi-yo‘qmi deb so‘rayapti. Ruh past bo‘lsa, bot tiltga tushadi; uzoq past qolsa, o‘yinchilar ketishni xohlay boshlaydi.",
+      "say": {
+        "0": "rostini so'rayman",
+        "1": "o'zi meni bu klanda xohlaysanmi",
+        "2": "yo'q desang ham bo'ladi. zaxira klanim bor. akamniki"
+      },
+      "choices": {
+        "0": {
+          "label": "albatta. sen shu klanning bir qismisan",
+          "reply": "ok. ok yaxshi. aka rejasini bekor qilaman"
+        },
+        "1": {
+          "label": "kel, jon kuydirib o'yna, o'zing his qilasan",
+          "reply": "bu ha degani emas. lekin ok"
+        },
+        "2": {
+          "label": "ketmoqchi bo'lsang, ayt",
+          "reply": "...voy. ok. yozib qo'ydim"
+        }
+      }
+    },
+    "bestClan": {
+      "context": "{{name}} zo‘r kayfiyatda va bu o‘zi o‘ynagan eng yaxshi klan ekanini aytyapti. Yaxshi kayfiyat yuqadi: xursand klan klatchlarni barqarorroq o‘ynaydi.",
+      "say": {
+        "0": "jiddiy gap",
+        "1": "men bo'lgan eng zo'r klan. to'qqiztasida bo'lganman"
+      },
+      "choices": {
+        "0": {
+          "label": "to'qqizta?? shu yerda to'xtaganing yaxshi",
+          "reply": "o'n sehrli raqam-ku"
+        },
+        "1": {
+          "label": "bunga sening hissang katta",
+          "reply": "bas qil. ok yana bitta ayt"
+        }
+      }
+    },
+    "neverAsked": {
+      "context": "{{name}} gapi eshitilmayotganini his qilyapti: hamma narsani siz hal qilasiz, unga esa hech qachon so‘z berilmaydi. O‘yinchining sizga munosabati uning ruhiga va klanda qolish-qolmasligiga ta’sir qiladi.",
+      "say": {
+        "0": "hech qachon mening fikrimni so'ramaysan",
+        "1": "rejalar, tarkib, umuman hech narsa haqida",
+        "2": "fikrlarim bor. ba'zilari yaxshi"
+      },
+      "choices": {
+        "0": {
+          "label": "to'g'ri. bundan keyin sening ham so'zing bor",
+          "reply": "ok. birinchi fikr: rash b"
+        },
+        "1": {
+          "label": "kimdir hal qilishi kerak",
+          "reply": "ha. lekin doim sen"
+        },
+        "2": {
+          "label": "hozir bittasini ayt",
+          "reply": "smoklar. biz hech qachon smok ishlatmaymiz. tamom"
+        }
+      }
+    },
+    "pistolHero": {
+      "context": "Bugun ikkala pistolet raundini yutdingiz, oldinda esa {{name}} bo‘ldi. Pistolet raundi keyingi bir necha raund uchun pulni hal qiladi, shuning uchun ularni kim yutayotganini payqash kerak.",
+      "say": {
+        "0": "ikkala pistolet",
+        "1": "glock va usp bandasi"
+      },
+      "choices": {
+        "0": {
+          "label": "endi sen bizning pistolet mutaxassisimizsan",
+          "reply": "vizitka chop etyapman"
+        },
+        "1": {
+          "label": "pistoletlar taymni yutadi. hammaga rahmat",
+          "reply": "* hamma o'zini frag qilgandek ko'rsatyapti"
+        }
+      }
+    },
+    "headshotHabit": {
+      "context": "{{name}} bugun ko‘p headshot urdi va pritselni to‘g‘ri tutish nihoyat qo‘liga o‘tirganini o‘ylayapti. Maqtov ishonchni oshiradi; masxara ishni qiziqarli saqlaydi.",
+      "say": {
+        "0": "pritsel bosh balandligida. butun kecha",
+        "1": "qimirlatmadim. qandayligini unutdim. endi o'sha yerda qotib qoldi"
+      },
+      "choices": {
+        "0": {
+          "label": "qolganlarimizga ham o'rgat",
+          "reply": "birinchi dars: men bo'l"
+        },
+        "1": {
+          "label": "qotib qolgan pritsel. shunday qolsin",
+          "reply": "mishkamga boshqa tegmayman"
+        }
+      }
+    },
+    "warmupRoutine": {
+      "context": "{{name}} klan matchlarni sovuq boshlaydi deb hisoblaydi va har match kechasidan oldin razminka qilmoqchi. Rozi bo‘lsangiz, bu botlar eslab qoladigan rejaga aylanadi.",
+      "say": {
+        "0": "har hafta birinchi beshta raundni boy beramiz",
+        "1": "dm server, har matchdan 20 daqiqa oldin",
+        "2": "bahona yo'q. aimingni olib kel"
+      },
+      "choices": {
+        "0": {
+          "label": "razminka majburiy. yakshanbadan boshlab",
+          "label_off": "razminka majburiy. keyingi mavsumdan boshlab",
+          "reply": "* mavzu o‘zgardi: \"DM 8:40. HAMMA BO'LSIN\""
+        },
+        "1": {
+          "label": "birinchi taymda qizib olamiz",
+          "reply": "ha. muammo ham shunda"
+        }
+      }
+    },
+    "skipPractice": {
+      "context": "{{name}} bu hafta mashqni o‘tkazib yubormoqchi. Kayfiyat yo‘q. Bir kecha dam olish ruhga yordam berishi mumkin, lekin klan kim kelayotganini ko‘rib turadi.",
+      "say": {
+        "0": "chorshanbaga kelmayman",
+        "1": "bu hafta shunchaki kayfiyat yo'q"
+      },
+      "choices": {
+        "0": {
+          "label": "dam ol. tetik bo'lib qayt",
+          "reply": "rahmat. yakshanba qaytaman, va'da",
+          "reply_off": "rahmat. keyingi mavsum qaytaman, va'da"
+        },
+        "1": {
+          "label": "baribir kel. o'ylaganingdan ko'ra ko'proq yordam beradi",
+          "reply": "mayli. kelaman va to'ng'illab o'tiraman"
+        },
+        "2": {
+          "label": "kelmasang, o'rningga boshqasi o'ynaydi",
+          "reply": "voy. ok. kelaman"
+        }
+      }
+    },
+    "aimMapGrind": {
+      "context": "{{name}} har kecha aim kartalarda ter to‘kyapti va bu ko‘rinib turibdi. Mehnatni payqash kerak, aks holda u jimgina to‘xtaydi.",
+      "say": {
+        "0": "shu hafta har kecha aim_map",
+        "1": "har kecha ikki soat",
+        "2": "bilagimning endi o'z xarakteri bor"
+      },
+      "choices": {
+        "0": {
+          "label": "ko'rinib turibdi. faxrlanaman",
+          "reply": "ok shu gap arzidi"
+        },
+        "1": {
+          "label": "hamma bugun {{name}} bilan aim_map'ga",
+          "reply": "* aim_map'ga 4 kishi kirdi. 5 daqiqadan keyin 3 tasi chiqib ketdi"
+        },
+        "2": {
+          "label": "yakshanbagacha bilagingga dam ber",
+          "label_off": "keyingi mavsumgacha bilagingga dam ber",
+          "reply": "bilagim sen bilan rozi"
+        }
+      }
+    },
+    "benchVsCold": {
+      "context": "Zaxiradagi {{name}} tarkibda formasi past o‘yinchi borligini ta’kidlayapti. Unga asosiy tarkibda joy bersangiz, keyingi matchda formasi eng past asosiy o‘yinchi chiqariladi.",
+      "say": {
+        "0": "o'sha odam bo'lmoqchi emasman-u",
+        "1": "lekin tarkibda kimdir muzdek sovuq",
+        "2": "men esa qizib turibman. juda qizib. kuyib ketdim"
+      },
+      "choices": {
+        "0": {
+          "label": "keyingi matchda sen o'ynaysan",
+          "reply": "KUYGAN NON MAYDONDA"
+        },
+        "1": {
+          "label": "tarkib o'zgarmaydi. tayyor tur",
+          "reply": "tayyorman. doim tayyorman. issiq non kabi"
+        },
+        "2": {
+          "label": "keyingi klanvarni yutsang, joy seniki",
+          "reply": "kelishdik. klanvar rejimi yoqildi"
+        }
+      }
+    },
+    "stickyKeys": {
+      "context": "{{name}} klaviaturasiga gazli suv to‘kib yubordi va W tugmasi yopishib qolyapti. Yopishgan tugma bilan strafe qilish qiziq emas; klan kassasi yangi klaviatura olib berishi mumkin.",
+      "say": {
+        "0": "klaviaturamga gazli suv to'kib yubordim",
+        "1": "endi w yopishib qoladi",
+        "2": "abadiy oldinga yuraman. qahramondek. yoki botdek"
+      },
+      "choices": {
+        "0": {
+          "label": "kassa senga klaviatura oladi (${{cost}})",
+          "reply": "ichida gazli suv yo'q. hashamat"
+        },
+        "1": {
+          "label": "tugmani sug'urib tozala",
+          "reply": "tugma endi gilamning qayeridadir"
+        },
+        "2": {
+          "label": "rash b. w shuning uchun yaratilgan",
+          "reply": "bitta yo'nalish. afsus yo'q"
+        }
+      }
+    },
+    "starTooGood": {
+      "context": "{{name}} klan darajasidan yuqori o‘ynayapti va buni biladi. Kattaroq klanlar bunday o‘yinchilarni payqaydi; bu yerda o‘zini qanchalik qadrli his qilishi ularga quloq solish-solmasligini hal qiladi.",
+      "say": {
+        "0": "msn'da meni qo'shib olishyapti",
+        "1": "bir divizion yuqoridagi klanlar",
+        "2": "javob bermadim. hozircha"
+      },
+      "choices": {
+        "0": {
+          "label": "yuqoriga birga chiqamiz. qol",
+          "reply": "ok. bitta mavsum. yuqoriga chiqamiz"
+        },
+        "1": {
+          "label": "o'zing hal qil. seni yo'qotishni xohlamayman",
+          "reply": "aslida bu ko'p narsani anglatadi"
+        },
+        "2": {
+          "label": "ular yaxshiroq deb o'ylasang, ket",
+          "reply": "...buni kutmagandim"
+        }
+      }
+    },
+    "rageQuitPub": {
+      "context": "{{name}} asabi bo‘sh va mag‘lubiyatdan keyin tiltga tushdi: pablikdan jahl bilan chiqib ketdi, kimdir chat logini forumga joyladi. Tilt botlarda ham bor va klatchlarda ko‘rinadi.",
+      "say": {
+        "0": "kimdir pablikdagi chatimni forumga qo'yibdi",
+        "1": "hech qanday yomon gap aytmadim",
+        "2": "47 ta yomon gap aytdim. capsda"
+      },
+      "choices": {
+        "0": {
+          "label": "mag'lubiyatdan keyin nafas ol. aylanib kel",
+          "reply": "aylanyapman. kreslom atrofida. boshlanishi"
+        },
+        "1": {
+          "label": "47? havaskor. men 60 tasini ko'rganman",
+          "reply": "keyingi safar rekord meniki"
+        },
+        "2": {
+          "label": "sen klan nomidan chiqasan. tozala buni",
+          "reply": "ok. capsda kechirim so'rayapman"
+        }
+      }
+    },
+    "showoffBhop": {
+      "context": "{{name}} jiddiy raundda banni-hop va sakrab otishga urindi va ko‘z-ko‘z qilaman deb o‘ldi. Stil qiziq; klan bunga qanchalik yo‘l qo‘ya olishini kapitan hal qiladi.",
+      "say": {
+        "0": "ok o'sha jumpshot TEGISHI kerak edi",
+        "1": "hitbox mendan kechirim so'rashi kerak"
+      },
+      "choices": {
+        "0": {
+          "label": "yana qil. bir kun tegadi",
+          "reply": "mana bu ruh. hitbox mendan qo'rqadi"
+        },
+        "1": {
+          "label": "jumpshot pablikda, matchda emas",
+          "reply": "zerikarli. mayli. yerdaman"
+        }
+      }
+    },
+    "czRelease": {
+      "context": "Condition Zero endigina chiqdi. Uning o‘z botlari va yangi ko‘rinishi bor, lekin liga o‘yinlari 1.6’da qoladi. {{name}} klanga bu qiziqmi-yo‘qmi bilmoqchi.",
+      "say": {
+        "0": "condition zero chiqdi",
+        "1": "botlarning ISMI bor. bittasi meni kemper dedi",
+        "2": "o'ynaymizmi yoki biz 1.6 uyimi"
+      },
+      "choices": {
+        "0": {
+          "label": "1.6 uyi. cz botlar uchun",
+          "reply": "* mavzu o‘zgardi: \"FAQAT 1.6. cz o'ynaganlar bot_kick qilinadi\""
+        },
+        "1": {
+          "label": "mashq kechalarida o'ynayveringlar, nega endi",
+          "reply": "kelishdik. Ringo degan botga sendan salom aytaman"
+        },
+        "2": {
+          "label": "aimingni buzmasidan oldin o'chirib tashla",
+          "reply": "bu boshqa engine tarmog'i, aimim joyida. ehtimol"
+        }
+      }
+    },
+    "netcodePatch": {
+      "context": "Yangi 1.6 patchi o‘qlar qanday hisoblanishini o‘zgartirdi va {{name}} AWP g‘alati bo‘lib qoldi deyapti. O‘yinchilar hamma narsaga patchni ayblardi; ishonch aimning yarmi, shuning uchun javobingiz ruhga ta’sir qiladi.",
+      "say": {
+        "0": "valve patch chiqardi",
+        "1": "awp o'qlarim bir kadr kech tegyapti. HIS qilyapman",
+        "2": "yuziga urdim, u bo'lsa bombaga qarab yurib ketdi"
+      },
+      "choices": {
+        "0": {
+          "label": "bu patch. hammaning awpi buzilgan",
+          "reply": "rahmat. nihoyat aqli joyida odam"
+        },
+        "1": {
+          "label": "bir soat aim_map. keyin patchni aybla",
+          "reply": "mayli. lekin patch bo'lsa, yozma ravishda tan olasan"
+        },
+        "2": {
+          "label": "demo bilan forumga yoz, tuzatishadi",
+          "reply": "yozdim. allaqachon 3 ta javob. ikkitasi 'otishni o'rgan' deyapti"
+        }
+      }
+    },
+    "magicRates": {
+      "context": "{{name}} hitboxlarni kattalashtiradigan «sirli» rate sozlamalari haqida forumda o‘qibdi. Har bir klanda mag‘lubiyatdan keyin shunday odam bo‘lardi. Zararsiz, lekin buni qo‘llash yoki masxara qilish uning sizga munosabatini o‘zgartiradi.",
+      "say": {
+        "0": "ok eshitinglar. cl_cmdrate 101, cl_updaterate 101, rate 25000",
+        "1": "VA ex_interp 0.01. hitboxlar tom ma'noda kattaroq",
+        "2": "shuning uchun yutqazdik. ularning rate'lari yaxshiroq edi"
+      },
+      "choices": {
+        "0": {
+          "label": "hamma qo'ysin. nima zarari bor",
+          "reply": "* mavzu o‘zgardi: \"rate 25000 yoki yo'qol\""
+        },
+        "1": {
+          "label": "9 marta awpga o'zimiz kirib borganimiz uchun yutqazdik",
+          "reply": "...bu ham bir nazariya"
+        },
+        "2": {
+          "label": "avval klanvarda sinab ko'r. keyin ishonaman",
+          "reply": "ilm. hurmat qilaman"
+        }
+      }
+    },
+    "noDemo": {
+      "context": "Liga har bir o‘yinchidan e’tiroz bo‘lib qolsa deb birinchi shaxs demolarini talab qilardi. Bugun hech kim demo yozmadi, {{vs}} klaniga qarshi g‘alaba esa ular shikoyat qilishi mumkin darajada yaqin bo‘ldi.",
+      "say": {
+        "0": "kimdir demo yozdimi",
+        "1": "birortangiz",
+        "2": "tushunarli. biz ishonch klanimiz"
+      },
+      "choices": {
+        "0": {
+          "label": "hamma recordni tugmaga bind qilsin. hoziroq",
+          "reply": "bind f10 \"record match\". tayyor. bir marta bo'lsa ham"
+        },
+        "1": {
+          "label": "e'tiroz qilishmaydi. tinchlan",
+          "reply": "mashhur so'nggi so'zlar, tarix uchun loglandi"
+        }
+      }
+    },
+    "hltvSlots": {
+      "context": "{{league}} {{nextVs}} klaniga qarshi keyingi matchingizga odamlar tomosha qilishi uchun HLTV relay qo‘ymoqchi (kechikish bilan, shunda hech kim gost qila olmaydi). Tomoshabinlar klaningiz nomini chiqaradi; bu odamlar har bir xatoni ko‘radi degani ham.",
+      "say": {
+        "0": "[{{league}}] {{nextVs}} klaniga qarshi matchingiz HLTV relay uchun tanlandi",
+        "1": "[{{league}}] Ikkala jamoa rozi bo‘lishi shart. 90 soniya kechikish. Shu yerda javob bering"
+      },
+      "choices": {
+        "0": {
+          "label": "biz rozimiz. tomosha qilishsin",
+          "reply": "[{{league}}] Tasdiqlandi. 64 ta slot. Undan gost qilmang"
+        },
+        "1": {
+          "label": "rahmat, kerak emas, tinch o'ynaymiz",
+          "reply": "[{{league}}] Qayd etildi. Relay boshqa matchga beriladi"
+        }
+      }
+    },
+    "ventVsTeamspeak": {
+      "context": "Klanning ovozli serveri muddati tugayapti. Ko‘pchilik klanlar Ventrilo ijaraga olardi; TeamSpeak’ni esa kimningdir kompyuterida bepul ishlatsa bo‘lardi, agar o‘sha kompyuter o‘chmasa. Ovozli aloqa raundlarni hal qiladi, demak bu arzimas narsa emas.",
+      "say": {
+        "0": "vent ijarasi tugadi. $10",
+        "1": "yoki teamspeakni kompimda bepul ishlataman",
+        "2": "kompimda oyimning pochtasi ham ishlaydi. o'ylab tanlanglar"
+      },
+      "choices": {
+        "0": {
+          "label": "ventni uzaytiramiz (${{cost}}). match kechasi kutilmagan narsa bo'lmasin",
+          "reply": "uzaytirildi. parol o'sha. haliyam 'password'"
+        },
+        "1": {
+          "label": "kompingda teamspeak. pulni tejaymiz",
+          "reply": "ok. hech kim kompimni o'chirmasin. hech kim. OYI"
+        }
+      }
+    },
+    "mircScript": {
+      "context": "{{name}} klan kanali uchun mIRC skripti yozdi. Kanallar shunday skriptlar bilan yashardi: avtosalomlar, kik botlar, klanvar e’lonchilari. Klanni klan qiladigan narsalar shular.",
+      "say": {
+        "0": "skript yozdim",
+        "1": "!scrim klanvar so'rovimizni birdaniga 4 ta kanalga tashlaydi",
+        "2": "!rushb rash b degan odamni kik qiladi. meni allaqachon ikki marta kikladi"
+      },
+      "choices": {
+        "0": {
+          "label": "botga qo'y. zo'r chiqibdi",
+          "reply": "* LonerBot LonerBot uchun +o rejimini qo‘ydi. boshlandi"
+        },
+        "1": {
+          "label": "qolsin. rash b kikini olib tashla",
+          "reply": "butun gap rash b kikida-ku, lekin ok"
+        },
+        "2": {
+          "label": "oxirgi marta skript tufayli bizni tarmoqdan banlashgan",
+          "reply": "u boshqa skript edi. yomonroq skript"
+        }
+      }
+    },
+    "pcwRequest": {
+      "context": "Siz tanimaydigan klan g‘alati shartlar bilan pcw (practice clan war: klanvar) so‘rayapti. Tasodifiy klanvarlarni qabul qilish sahnada nomingizni chiqaradi va klanni charxlaydi; rad etish faqat xayrixohlikka tushadi.",
+      "say": {
+        "0": "pcw? 5ga5 inferno, bizning server, mr12",
+        "1": "2 ta yangi bolamiz bor, 13 yoshda lekin juda zo'r. chit yo'q va'da"
+      },
+      "choices": {
+        "0": {
+          "label": "bo'pti. ipni tashla",
+          "reply": "<xX_Pande_Xx> rahmaat!! parol 'pande'. hech kimga aytma"
+        },
+        "1": {
+          "label": "rahmat, yo'q, bandmiz",
+          "reply": "<xX_Pande_Xx> ok :( omad"
+        },
+        "2": {
+          "label": "faqat 13 yoshlilar bizni ayasa",
+          "reply": "<xX_Pande_Xx> va'da berishmayapti"
+        }
+      }
+    },
+    "findClanLurker": {
+      "context": "Kimdir {{name}} o‘yinchingizni #findclan kanalida, o‘yinchilar yangi jamoa qidiradigan kanalda o‘tirganini ko‘ribdi. Bu hech narsa bo‘lmasligi ham mumkin, yoki {{name}} boshqa variantlarni ko‘zdan kechirayotgandir. Buni qanday ko‘tarishingiz uning sizga munosabatini o‘zgartiradi.",
+      "say": {
+        "0": "so'ramasingdan oldin. ha, #findclan'daman",
+        "1": "30 ta kanaldaman. #knitting'da ham bor",
+        "2": "ketmayman. ehtimol"
+      },
+      "choices": {
+        "0": {
+          "label": "biror gap bo'lsa, avval menga ayt",
+          "reply": "...ok. hech gap yo'q. deyarli. rahmat"
+        },
+        "1": {
+          "label": "yo #findclan'dan chiq, yo bu yerdan",
+          "reply": "* {{name}} #findclan kanalidan chiqdi (bo'pti-ey)"
+        },
+        "2": {
+          "label": "lol farqi yo'q",
+          "reply": "zo'r. zo'r zo'r"
+        }
+      }
+    },
+    "guestbookSpam": {
+      "context": "{{rival}} klanidan kimdir klan saytingizdagi mehmonlar kitobini spam bilan to‘ldirib tashladi. Mehmonlar kitobi urushlari sahnaning sport turi edi. Javob qaytarish raqobatni qizdiradi; jimgina tozalash olijanobroq ko‘rinadi.",
+      "say": {
+        "0": "mehmonlar kitobimizda 41 ta yangi yozuv",
+        "1": "hammasi {{rival}} tomonidan",
+        "2": "bittasida shunchaki 'nublar' degan so'z va midi qo'shilgan"
+      },
+      "choices": {
+        "0": {
+          "label": "borib ularnikiga yoz. 42 marta",
+          "reply": "ketdim. uzunroq midi qo'shaman"
+        },
+        "1": {
+          "label": "o'chir va captchani yoq",
+          "reply": "o'chirdim. captcha mushukning rasmi. omad"
+        },
+        "2": {
+          "label": "qolsin. tekin trafik",
+          "reply": "hisoblagich 41 ga oshdi. deyarli mashhurmiz"
+        }
+      }
+    },
+    "siteRedesign": {
+      "context": "{{name}} klan saytini qaytadan yasadi va sayt tushib qolmasligi uchun yaxshiroq xosting xohlaydi. Klan sayti sahnadagi yuzingiz edi. To‘lov kassadan chiqadi.",
+      "say": {
+        "0": "yangi sayt ishlayapti",
+        "1": "splash sahifa, flash intro va yoshlarimiz yozilgan tarkib bor",
+        "2": "lekin bepul xosting har kech soat 8 da o'chadi. normal xosting $20"
+      },
+      "choices": {
+        "0": {
+          "label": "xostingni to'la (${{cost}}). zo'r chiqibdi",
+          "reply": "to'landi. endi hisoblagich bor. 3 ta kirish. hammasi men"
+        },
+        "1": {
+          "label": "flash introni olib tashla, bepul xosting yetadi",
+          "reply": "intro 40 soniyalik san'at asari, lekin ok"
+        },
+        "2": {
+          "label": "klan saytlarini hech kim o'qimaydi",
+          "reply": "qo'pol. 3 kishi o'qiydi"
+        }
+      }
+    },
+    "predictionLow": {
+      "context": "Sahna yangiliklar sayti bashoratlar chiqardi va {{nextVs}} klaniga qarshi klaningizga deyarli imkon bermadi. Hisobdan chiqarib qo‘yilish klanni ruhlantirishi ham, ichini kemirishi ham mumkin.",
+      "say": {
+        "0": "fragwire bashoratlari chiqdi",
+        "1": "{{nextVs}} 80%, biz 20%",
+        "2": "izohda 'kimlar' deb yozilgan"
+      },
+      "choices": {
+        "0": {
+          "label": "chop et. monitorga yopishtirib qo'y",
+          "reply": "chop etdim. printerim yig'ladi lekin tayyor"
+        },
+        "1": {
+          "label": "bashoratlarni 3 ta kanaldagi bollar yozadi",
+          "reply": "to'g'ri. bittasi bizning kanalda"
+        }
+      }
+    },
+    "forumFlamewar": {
+      "context": "{{name}} bugungi kechadan keyin liga forumida flame urushiga kirishib ketdi. Ochiq janjallar odamlarning e’tiborini tortadi, adminlar esa ogohlantirish beradi. Har bir postga klaningiz nomi bog‘langan.",
+      "say": {
+        "0": "xullas bir tema bor",
+        "1": "boshqa viloyatdagi bir bolaga 'uyimga kel' deb yozgan bo'lishim mumkin",
+        "2": "hozir 6-sahifa. odamlar popkorn gif tashlayapti"
+      },
+      "choices": {
+        "0": {
+          "label": "sen haqsan. temani yut",
+          "reply": "9-sahifa, keldik"
+        },
+        "1": {
+          "label": "chiq. hisob jadvali gapirsin",
+          "reply": "chiqyapman. yana bitta javobdan keyin"
+        },
+        "2": {
+          "label": "postni 'gg' qilib tahrirla va afsonadek ket",
+          "reply": "tahrirladim. odamlar hayron. ishlayapti"
+        }
+      }
+    },
+    "fragMovie": {
+      "context": "{{name}} YouTube uchun klan frag muvisini montaj qilyapti: sekinlashtirish, rok qo‘shiq, bugungi klatch. Frag muvilar klanlarni tanitardi; bittasini yasash uchun hammaning demosi kerak.",
+      "say": {
+        "0": "frag muvi qilyapman",
+        "1": "hammaning demosi va linkin park bo'lmagan qo'shiq kerak",
+        "2": "mayli. linkin park"
+      },
+      "choices": {
+        "0": {
+          "label": "hamma bugun demolarni yuborsin",
+          "reply": "sekinlashtirish NOQONUNIY darajada bo'ladi"
+        },
+        "1": {
+          "label": "mavsumdan keyin qil",
+          "reply": "ok lekin unda klatch eskirib qoladi"
+        }
+      }
+    },
+    "xfireHours": {
+      "context": "{{name}} o‘yinchingizning Xfire profilida bu hafta 61 soat o‘ynagani yozilgan. Pablikda ter to‘kish odamlarni kuchliroq qilardi, va charchatib ham qo‘yardi. Ruh botlarning o‘yiniga ta’sir qiladi.",
+      "say": {
+        "0": "xfire bu hafta 61 soat deyapti",
+        "1": "bu ko'pmi",
+        "2": "chorshanbani eslolmayapman"
+      },
+      "choices": {
+        "0": {
+          "label": "bir kun dam ol. ko'chaga chiq. u haqiqiy",
+          "reply": "ko'chaning grafikasi dahshat lekin ok"
+        },
+        "1": {
+          "label": "kelasi hafta 62. yuqoriga ketyapmiz",
+          "reply": "kreslomda chuqurcha paydo bo'ldi. doimiy"
+        },
+        "2": {
+          "label": "biz bilan mashq bo'lmasa soatlar hisob emas",
+          "reply": "to'g'ri. 58 tasi deathmatch edi"
+        }
+      }
+    },
+    "myspaceTopEight": {
+      "context": "{{name}} {{withName}} o‘yinchingizning MySpace Top 8 ro‘yxatida yo‘qligini bilib qoldi. Bema’ni gap, lekin haqiqiy klan janjallari aynan shunday boshlangan. Kimning tarafini olishingiz ikkalasining sizga munosabatini o‘zgartiradi.",
+      "say": {
+        "0": "{{withName}} top 8 ro'yxatiga mushukni qo'yibdi",
+        "1": "MUSHUKNI. men yo'qman. mushuk hatto cs o'ynamaydi"
+      },
+      "choices": {
+        "0": {
+          "label": "{{withName}}, top 8 ro'yxatingni to'g'irla",
+          "reply": "adolat"
+        },
+        "1": {
+          "label": "mushuk bunga loyiq",
+          "reply": "aqlga sig'maydi"
+        },
+        "2": {
+          "label": "klan sahifasi ochamiz. beshovimiz hammaning top 8 ro'yxatida",
+          "reply": "* mavzu o‘zgardi: \"top 8 FAQAT KLAN UCHUN. mushuklar top 9 da\""
+        }
+      }
+    },
+    "lanPartyHouse": {
+      "context": "{{name}} uyida LAN pati o‘tkazmoqchi: hamma dam olish kunlari kompyuterini ko‘tarib keladi. Bitta xonada o‘ynagan klanlar ahilroq bo‘lgan; bu kassadan pitsa puliga tushadi.",
+      "say": {
+        "0": "shanba menikida lan pati",
+        "1": "kompyuter, monitor va uzaytirgichni o'zlaring olib kelinglar",
+        "2": "bitta svich va o'n ikkita port bor. yetadi"
+      },
+      "choices": {
+        "0": {
+          "label": "pitsani kassa oladi (${{cost}})",
+          "reply": "* mavzu o‘zgardi: \"LAN SHANBA. BU SAFAR QUVVAT KABELINI UNUTMANGLAR\""
+        },
+        "1": {
+          "label": "men boraman. hamma ovqatini o'zi olib keladi",
+          "reply": "kimdir faqat mountain dew olib keladi. kimligini bilamiz"
+        },
+        "2": {
+          "label": "bu hafta qo'limdan kelmaydi",
+          "reply": "ok. svich seni sog'inadi"
+        }
+      }
+    },
+    "cafeDeal": {
+      "context": "Mahalliy kompyuter klub egasi natijangizni ko‘rib, klaningiz bir muddat tegida klub nomini taqib yurishini xohlaydi. Dunyoning ko‘p joyida sahna aynan klub edi; bunday kichik kelishuvlar klanlarni tirik saqlardi.",
+      "say": {
+        "0": "salom. men Ivan, burchakdagi klub meniki",
+        "1": "serverda nikingizga [cafe] qo'shsangiz, klaningizga $20 lik kredit beraman",
+        "2": "yana tekin choy. choyi juda yomon lekin tekin"
+      },
+      "choices": {
+        "0": {
+          "label": "kelishdik. $20 va yomon choy",
+          "reply": "yaxshi. choy kutyapti. u doim kutadi"
+        },
+        "1": {
+          "label": "rahmat, lekin tegimiz toza qoladi",
+          "reply": "ok. taklif ochiq. choy ham ochiq"
+        }
+      }
+    },
+    "qualifierEntry": {
+      "context": "Katta qishki LAN uchun onlayn saralash bosqichi bor. Ishtirok puli kassadan chiqadi. Siz g‘alabalar seriyasidasiz; qatnashish klan ruhini ko‘taradi, o‘tkazib yuborish pul uchun xavfsiz.",
+      "say": {
+        "0": "shu dam olish kunlari qishki lan uchun onlayn saralash",
+        "1": "kirish $25. g'olibga samolyot chiptalari",
+        "2": "hozir zo'r formadamiz. shunchaki aytyapman"
+      },
+      "choices": {
+        "0": {
+          "label": "qatnashamiz (${{cost}})",
+          "reply": "* mavzu o‘zgardi: \"SARALASH SHANBA 14:00. juma uxlanglar. UXLANGLAR\""
+        },
+        "1": {
+          "label": "bu yil emas. avval liga",
+          "reply": "to'g'ri. kelasi yil hammaning boshog'rig'i bo'lamiz"
+        }
+      }
+    },
+    "mrFifteen": {
+      "context": "2004-yil oxirlarida matchlar MR12’dan (24 raund) MR15’ga (30 raund) o‘tdi. Uzunroq matchlar barqarorroq klanga qo‘l keladi va hammani charchatadi.",
+      "say": {
+        "0": "endi mr15. o'ttiz raund",
+        "1": "bilagim ligaga shikoyat yozdi",
+        "2": "ikkinchi energetik kerak bo'ladi. kamida"
+      },
+      "choices": {
+        "0": {
+          "label": "raund ko'p, qaytib kelishga vaqt ko'p",
+          "reply": "ijobiy. men harakat qilaman. bilagim qilmaydi"
+        },
+        "1": {
+          "label": "kuchingni teng taqsimla. 10-raundgacha qahramonlik yo'q",
+          "reply": "10 gacha qahramonlik yo'q. qo'limga yozib qo'yaman"
+        }
+      }
+    },
+    "mapPoolOut": {
+      "context": "Liga kartalar to‘plamini o‘zgartirdi: eski sevimli karta chiqdi, yangisi kirdi. O‘yinchilarning o‘z kartalari bo‘ladi va birini yo‘qotish og‘ir botadi.",
+      "say": {
+        "0": "millni map pooldan olib tashlashibdi",
+        "1": "tuscan kirdi. tuscan bu quyosh botishli mill",
+        "2": "millda joyim bor edi. chiroyli joy"
+      },
+      "choices": {
+        "0": {
+          "label": "tuscanda o'sha joyni top. u yerda bor",
+          "reply": "...rostdan BOR ekan. sal sarg'ish lekin bor"
+        },
+        "1": {
+          "label": "yangi karta, hali hech kimda reja yo'q. bizning imkoniyat",
+          "reply": "to'g'ri. hamma birdek adashgan"
+        }
+      }
+    },
+    "smurfSuspect": {
+      "context": "{{vs}} klanida hech kim eshitmagan bir o‘yinchi bor edi va u o‘ynab tashladi. Quyi divizionlarda odamlar smurflardan (yangi nik bilan o‘ynaydigan kuchli o‘yinchilardan) shubhalanardi. Dalilsiz shikoyat qilsangiz, yutqazishni ko‘tarolmaydiganlardek ko‘rinishingiz mumkin.",
+      "say": {
+        "0": "ularning lurkeri kim edi",
+        "1": "akkaunt seshanba ochilgan. 31 frag",
+        "2": "smurf. 100% smurf"
+      },
+      "choices": {
+        "0": {
+          "label": "adminlarga shikoyat qil",
+          "reply": "* [liga] Shikoyat qabul qilindi. Iltimos, dalil keltiring"
+        },
+        "1": {
+          "label": "yoki u shunchaki zo'r. keyingi safar olamiz",
+          "reply": "mayli. lekin ismini yozib qo'yaman"
+        },
+        "2": {
+          "label": "#find-a-scrim'da ayt",
+          "reply": "javob berishyapti. zo'r bo'ladi bu"
+        }
+      }
+    },
+    "wallhackHunch": {
+      "context": "{{name}} og‘ir kecha o‘tkazdi va {{vs}} klanidan kimdir WH ishlatgan (devor orqali ko‘rgan) deb o‘ylayapti. O‘sha davrda ochiq ayblov ayblovchining o‘zini diskvalifikatsiyaga olib kelardi; to‘g‘ri yo‘l — jimgina demoni ko‘rib chiqish.",
+      "say": {
+        "0": "ularning bolasi meni qutining orqasidan oldindan otdi",
+        "1": "har raund. o'sha quti",
+        "2": "wh. bo'lishi shart"
+      },
+      "choices": {
+        "0": {
+          "label": "demoni menga yubor, men topshiraman",
+          "reply": "yuboryapman. tick 4400, pritseliga qara"
+        },
+        "1": {
+          "label": "yoki har raund o'sha qutidan chiqishni bas qil",
+          "reply": "...quti mening joyim edi"
+        },
+        "2": {
+          "label": "og'ir kecha bo'ldi. uxla. bitta match",
+          "reply": "ok. baribir wh deb o'ylayman. uxlayapman"
+        }
+      }
+    },
+    "screenshotRule": {
+      "context": "Liga qoidasi skrinshot raundini talab qilardi: har taym oldidan ikkala jamoa kartaning o‘rtasida, hisob jadvali ochiq, kim o‘ynaganini isbotlash uchun. {{vs}} klanini yutgandan keyin klaningiz ularni yuklashni unutdi.",
+      "say": {
+        "0": "[{{league}}] {{vs}} klaniga qarshi matchingiz skrinshotlari yo‘q",
+        "1": "[{{league}}] 24 soat ichida yuklang, aks holda natija bekor qilinishi mumkin"
+      },
+      "choices": {
+        "0": {
+          "label": "hozir yuklayman. uzr",
+          "reply": "[{{league}}] Qabul qilindi. Natija tasdiqlandi"
+        },
+        "1": {
+          "label": "halol yutdik. skrinshotlarning ahamiyati yo'q",
+          "reply": "[{{league}}] Qoida — qoida. Klaningizga ogohlantirish berildi"
+        }
+      }
+    },
+    "customSkin": {
+      "context": "{{name}} liga matchlarida maxsus AWP skinidan foydalanmoqchi. Ko‘pchilik ligalar faqat standart modellarga ruxsat berardi (yorqin skin o‘yinchi modelini yashirishi mumkin). Yo‘q deyish xavfsiz; ko‘z yumsangiz, ogohlantirish olish xavfi bor.",
+      "say": {
+        "0": "yangi awp skini oldim",
+        "1": "tilla rang. olovli",
+        "2": "u meni 20% kuchliroq qiladi. bu ilm"
+      },
+      "choices": {
+        "0": {
+          "label": "faqat pablikda. ligada standart",
+          "reply": "ok. olov meni kutib turadi"
+        },
+        "1": {
+          "label": "skinni hech kim tekshirmaydi. ishlataver",
+          "reply": "olov senga rahmat aytyapti"
+        }
+      }
+    },
+    "clanSpray": {
+      "context": "{{name}} klan logotipidan sprey yasadi. Spreylar serverga imzo qo‘yish usuli edi. Klanni klan qilib his qildiradigan kichik narsa.",
+      "say": {
+        "0": "bizga sprey yasadim",
+        "1": "logotip, lekin qora ko'zoynak taqqan"
+      },
+      "choices": {
+        "0": {
+          "label": "hamma ishlatsin. har bir nuqtaga sprey",
+          "reply": "* mavzu o‘zgardi: \"sprey qilmasang klanda emassan\""
+        },
+        "1": {
+          "label": "zo'r. ko'zoynakni olib tashla",
+          "reply": "endi ko'zoynak klanning o'zi. uzr"
+        }
+      }
+    },
+    "pausedRound": {
+      "context": "Dastlabki liga qoidalari pauzani taqiqlagan: pauza uchun bir raund jarima berilishi mumkin edi. {{name}} telefoni jiringlaganda pauza qildi va match shu sababli boy berildi deb o‘ylayapti. Adolatlimi-yo‘qmi, javobingiz uning yodida qoladi.",
+      "say": {
+        "0": "o'sha pauza haqida",
+        "1": "oyim qo'ng'iroq qildi. uy telefoniga. uy telefoniga javob bermaslik MUMKIN EMAS",
+        "2": "adminlar bir raund ketdi deyishdi"
+      },
+      "choices": {
+        "0": {
+          "label": "match kechasi telefonni rozetkadan sug'urib qo'y",
+          "reply": "sug'uryapman. oyim meni o'lib qoldi deb o'ylaydi"
+        },
+        "1": {
+          "label": "bitta raund matchni yutqazmadi. biz yutqazdik",
+          "reply": "...rahmat. baribir sug'urib qo'yaman"
+        }
+      }
+    },
+    "dialUp": {
+      "context": "{{name}} o‘yinchingizning ota-onasi keng polosali internetni uzib qo‘ydi. Dial-up’da ping 40 dan 250 ga chiqadi va hech kim hech narsaga tekkiza olmaydi. Kassa bir oylik DSL uchun to‘lashi mumkin.",
+      "say": {
+        "0": "yomon xabar",
+        "1": "ota-onam dslni uzib qo'yishdi. tabelim keldi",
+        "2": "56k'daman. internetni eshityapman"
+      },
+      "choices": {
+        "0": {
+          "label": "bir oylik dslni kassa to'laydi (${{cost}})",
+          "reply": "sen qahramonsan. o'qiyman ham. ozgina"
+        },
+        "1": {
+          "label": "baholaringni to'g'irla, dsl qaytadi",
+          "reply": "ok. algebra dust2'ga qarshi. bu raundni algebra yutadi"
+        },
+        "2": {
+          "label": "250 ping shunchaki qiyinroq daraja",
+          "reply": "o'tmishdan turib odam otgan birinchi o'yinchi bo'laman"
+        }
+      }
+    },
+    "newMouse": {
+      "context": "{{name}} formasi past va sichqonchani ayblayapti. Sharikli sichqoncha yangi optiklarga qarshi — haqiqiy bahs edi. Kassadan yangi sichqoncha aimdan ko‘ra ko‘proq ruhni ko‘taradi.",
+      "say": {
+        "0": "hammasi mishkada",
+        "1": "sharigida soch bor. tozaladim, yana soch chiqdi",
+        "2": "yangi optiklar sakramaydi. shunchaki aytyapman"
+      },
+      "choices": {
+        "0": {
+          "label": "kassa optik oladi (${{cost}})",
+          "reply": "soch yo'q. yangi davr"
+        },
+        "1": {
+          "label": "gap mishkada emas",
+          "reply": "ozgina mishkada"
+        }
+      }
+    },
+    "crtOrLcd": {
+      "context": "{{name}} katta CRT monitorini yupqa LCD’ga almashtirmoqchi. O‘yinchilar 100 Hz CRT’larga qasam ichardi; ilk LCD’lar surkalib ko‘rsatardi. Bu asosan bahs, lekin odamlarga muhim.",
+      "say": {
+        "0": "lcd olsammikin deyapman",
+        "1": "yupqa. stolimda JOY bo'lardi",
+        "2": "crt'im mendan og'ir"
+      },
+      "choices": {
+        "0": {
+          "label": "o'lguncha 100hz crt",
+          "reply": "mayli. u hammamizdan uzoq yashaydi"
+        },
+        "1": {
+          "label": "ol. stoldagi joy bu buff",
+          "reply": "shleyf... san'at. yoqdi"
+        }
+      }
+    },
+    "brokenMic": {
+      "context": "{{name}} o‘yinchingizning naushnik mikrofoni buzildi, shuning uchun bugun kollar yozib aytildi. Yozilgan kollar kech yetib keladi. Kassadan arzon naushnik buni hal qiladi.",
+      "say": {
+        "0": "3-raundda mikrofonim o'ldi",
+        "1": "o'n to'rt marta 'b' deb yozdim",
+        "2": "hech kim o'qimadi. hammang a'ga ketdinglar, ko'rib turdim"
+      },
+      "choices": {
+        "0": {
+          "label": "kassa naushnik oladi (${{cost}})",
+          "reply": "buyurtma qildim. chirog'i bor. chiroyli chiroq"
+        },
+        "1": {
+          "label": "hozircha skotch bilan yopishtir",
+          "reply": "yopishtiryapman. tunnelda gapirayotgandek. b tunnelida"
+        }
+      }
+    },
+    "shoutcastOffer": {
+      "context": "Havaskor sharhlovchi {{nextVs}} klaniga qarshi matchingizni internet radiosida sharhlamoqchi. O‘sha davrda sharhlar tinglovchi va obro‘ olib kelardi, ozgina bosim ham.",
+      "say": {
+        "0": "salom! radio striminda shoutcast qilaman",
+        "1": "200 ga yaqin odam eshitadi. ba'zan 210",
+        "2": "keyingi matchingizni sharhlasam bo'ladimi? ismlaringizni to'g'ri aytaman, va'da"
+      },
+      "choices": {
+        "0": {
+          "label": "bo'pti. ismlarimizni to'g'ri ayt",
+          "reply": "mashq qilaman. baland ovozda. xonadoshim xursand"
+        },
+        "1": {
+          "label": "rahmat, yo'q, tomoshabinsiz yaxshiroq o'ynaymiz",
+          "reply": "tushundim. balki pley-offda"
+        }
+      }
+    },
+    "ladderChallenge": {
+      "context": "Onlayn ladder saytidagi bir klan sizni ladder matchiga chaqirdi: ularning serverida bitta karta, bugungi kechadan keyinoq. Ladderlar sahnaning yon o‘yini edi: reytingli, ochiq va trash talkka to‘la. Qabul qilish (va yutish) nomingizni chiqaradi; e’tibor bermaslik ham mumkin.",
+      "say": {
+        "0": "ladder saytida klaningni chaqirdim",
+        "1": "qabul qil yoki qo'rqding. qoida shu"
+      },
+      "choices": {
+        "0": {
+          "label": "mayli. bitta karta, hozir",
+          "reply": "gg. ladderda endi bizdan oldindasizlar. tez orada revansh"
+        },
+        "1": {
+          "label": "liga bilan bandmiz",
+          "reply": "QO'RQDI. ladderda qayd etildi"
+        }
+      }
+    },
+    "ventHostGone": {
+      "context": "Sizga Vent serverini ijaraga bergan kichik kompaniya siz to‘lagan oy puli bilan g‘oyib bo‘ldi. Arzon xostinglar shunaqa qilardi. Yangi server kassaga tushadi; usiz aloqa yomonlashadi.",
+      "say": {
+        "0": "vent ishlamayapti",
+        "1": "xostingning sayti endi itning rasmi",
+        "2": "menimcha qochib ketishdi. pulimiz bilan. it bilan"
+      },
+      "choices": {
+        "0": {
+          "label": "haqiqiy xostingdan ijaraga ol (${{cost}})",
+          "reply": "ijaraga oldim. buning telefon raqami bor. jiringlaydi"
+        },
+        "1": {
+          "label": "hozircha kimningdir kompida bepul teamspeak",
+          "reply": "kompimni beraman. u asosan ventilyatordan iborat"
+        }
+      }
+    },
+    "demoReview": {
+      "context": "{{name}} {{vs}} klaniga qarshi ozgina farq bilan boy berilgan match demosini ko‘rdi va tahlil kechasi o‘tkazmoqchi. O‘z demolarini ko‘rgan klanlar kuchayardi; bu xatolaringiz haqida eshitish degani ham.",
+      "say": {
+        "0": "demoni ko'rdim",
+        "1": "{{map}} kartasida to'rtta raund farq bilan yutqazdik. to'rtta",
+        "2": "ertaga tahlil kechasi? pista va qalin teri olib kelinglar"
+      },
+      "choices": {
+        "0": {
+          "label": "ertaga. hamma ventda",
+          "reply": "lazer ko'rsatkich olib kelaman. ekran uchun"
+        },
+        "1": {
+          "label": "nima xato ketganini bilamiz. keyingi match",
+          "reply": "ok. vaqt belgilarini mavzuga yozib qo'yaman"
+        }
+      }
+    },
+    "clanSplitRumor": {
+      "context": "Forumdagi bir temada klaningiz tarqalib ketayotgani aytilgan. Odamlar bunday mish-mishlarga ishona boshlaganda haqiqiy klanlar shu tariqa tugagan. Javobingiz kanaldagi kayfiyatni belgilaydi.",
+      "say": {
+        "0": "tarqalyapmiz degan tema bor",
+        "1": "kimdir ikkitamiz allaqachon boshqa klanga o'tdi deyapti",
+        "2": "tekshirdim. hammamiz shu yerdamiz. shekilli"
+      },
+      "choices": {
+        "0": {
+          "label": "tarkibni joyla. hech qayoqqa ketmaymiz",
+          "reply": "joyladim. tema yopildi. drama tugadi"
+        },
+        "1": {
+          "label": "gapiraversin. yakshanba javob beramiz",
+          "label_off": "gapiraversin. keyingi mavsum javob beramiz",
+          "reply": "* mavzu o‘zgardi: \"TARQALMAYAPMIZ (yutqazyapmiz, bu boshqa narsa)\""
+        },
+        "2": {
+          "label": "rostdan kimdir shuni o'ylayaptimi?",
+          "reply": "...bir muddat hech kim hech narsa demaydi"
+        }
+      }
+    },
+    "abroadScrim": {
+      "context": "Boshqa davlatdan bir klan klanvar so‘rayapti. Bir tomon uchun ping dahshat bo‘ladi, lekin boshqa mintaqalar bilan klanvarlar nomingizni yoyardi.",
+      "say": {
+        "0": "hallo germaniyadan. klanvar? 5ga5 dust2",
+        "1": "sizgacha 120 ping. biz o'rganganmiz. biz yaxshi azob chekamiz"
+      },
+      "choices": {
+        "0": {
+          "label": "sizlarning server yoki bizniki, o'zlaring tanlanglar",
+          "reply": "siz mehribon. bizning server. bu safar siz azob chekasiz"
+        },
+        "1": {
+          "label": "ping juda ko'p, uzr",
+          "reply": "ok. balki qachondir katta landa"
+        }
+      }
+    },
+    "lunchBet": {
+      "context": "{{name}} klan kelasi hafta {{nextVs}} klanini yutishiga tushlik pulini tikdi. Kichik garov matchni uning uchun yanada muhim qiladi.",
+      "say": {
+        "0": "maktabda bir bola bilan {{nextVs}} klanini yutamiz deb tushlik pulimni tikdim",
+        "1": "bir haftalik",
+        "2": "demak yutishimiz kerak, bo'lmasa och qolaman"
+      },
+      "choices": {
+        "0": {
+          "label": "seni boqamiz. va'da",
+          "reply": "so'zingdan qaytma. oshqozonim ham qaytmaydi"
+        },
+        "1": {
+          "label": "bizga hech qachon garov tikma",
+          "reply": "voy. qanday ishonch. yozib qo'ydim"
+        }
+      }
+    },
+    "bootcamp": {
+      "context": "{{name}} pley-off oldidan butkemp xohlaydi: dam olish kunlari bitta xonada, kun bo‘yi mashq. Eng kuchli klanlar shunday tayyorlanardi. Ovqat va benzin kassadan.",
+      "say": {
+        "0": "pley-off yaqin",
+        "1": "menikida butkemp. jumadan yakshanbagacha",
+        "2": "ovqatga $30 kerak, bo'lmasa mening yorma-donimni yeymiz. hammasini"
+      },
+      "choices": {
+        "0": {
+          "label": "qilamiz. kassa to'laydi (${{cost}})",
+          "reply": "* mavzu o‘zgardi: \"BUTKEMP JUMA. yostiq olib kelinglar. va cfglarni\""
+        },
+        "1": {
+          "label": "onlayn mashq yetarli",
+          "reply": "ok. yorma-don omon qoldi"
+        }
+      }
+    },
+    "betaStories": {
+      "context": "{{name}} yana beta haqidagi hikoyalarni aytyapti: modning eski kunlari. Yoshroq o‘yinchilar ko‘zlarini aylantiradi, lekin tinglash hech narsaga tushmaydi.",
+      "say": {
+        "0": "beta 5'da deagle olib odamni bitta o'q bilan o'ldirsa bo'lardi",
+        "1": "yana kartalarda tekstura yo'q edi. tasavvurimizdan foydalanardik",
+        "2": "hozirgi bolalar ishlaydigan netkod bilan"
+      },
+      "choices": {
+        "0": {
+          "label": "cs_siege hikoyasini yana aytib ber",
+          "reply": "xo'p, demak 1999-yil. tasavvur qilinglar"
+        },
+        "1": {
+          "label": "ok bobo",
+          "reply": "...men 24 yoshdaman. shunday boshlanadi"
+        }
+      }
+    },
+    "smokeGuide": {
+      "context": "{{name}} {{map}} kartasi uchun granata qo‘llanmasini yozdi va uni sahna forumiga joylamoqchi. Qo‘llanmalar o‘yinchilarni tanitardi; bu boshqa klanlarga smoklaringizni ko‘rsatish degani ham.",
+      "say": {
+        "0": "{{map}} uchun smok qo'llanmasini yozdim",
+        "1": "17 ta skrinshot. qayerda turish, qayerga qarash, qachon sakrash"
+      },
+      "choices": {
+        "0": {
+          "label": "joyla. klan nomini yoz",
+          "reply": "joyladim. kimdir allaqachon 'rahmat bratan' deb yozdi"
+        },
+        "1": {
+          "label": "o'zimizga qolsin. bu bizning ustunligimiz",
+          "reply": "ok. sirli qo'llanma. yopiq forumda turibdi"
+        }
+      }
+    },
+    "tagDebate": {
+      "context": "{{name}} {{tag}} tegidan ko‘ra zo‘rroq klan tegini xohlaydi. Teg haqidagi bahslar cheksiz edi. Zararsiz; javobingiz uning g‘oyalariga qanchalik jiddiy qarashingizni ko‘rsatadi, xolos.",
+      "say": {
+        "0": "tegimiz zerikarli",
+        "1": "xXx{{tag}}xXx qalay",
+        "2": "yoki ~*{{tag}}*~. yaltiraydi"
+      },
+      "choices": {
+        "0": {
+          "label": "yaltiroq faqat bir kechaga",
+          "reply": "server buni hech qachon unutmaydi"
+        },
+        "1": {
+          "label": "teg o'zgarmaydi",
+          "reply": "ok. yaltiroq endi faqat yuragimda"
+        }
+      }
+    },
+    "teamLanCafe": {
+      "context": "{{name}} kelasi haftadagi matchni klan bilan birga kompyuter klubdan, qator turgan beshta kompyuterdan o‘ynashni xohlaydi. Bitta xonada o‘ynash aloqaga yordam beradi; klub soatlari kassaga tushadi.",
+      "say": {
+        "0": "bir g'oya",
+        "1": "keyingi match hammamiz klubdan o'ynaymiz. qator beshta",
+        "2": "egasi chegirma beradi. bir kechaga $20"
+      },
+      "choices": {
+        "0": {
+          "label": "band qil (${{cost}})",
+          "reply": "band qildim. 7 dan 11 gacha joylar. 9 dagisining tugmasi yopishadi. u meniki"
+        },
+        "1": {
+          "label": "hamma uyidan o'ynaydi",
+          "reply": "ok. yolg'iz lekin arzon"
+        }
+      }
+    },
+    "ircBanned": {
+      "context": "{{name}} flood qilgani uchun liganing IRC kanalidan ban oldi. Match vaqtlari va e’tirozlar o‘sha yerda hal bo‘ladi, shuning uchun hozircha kanalni boshqa kimdir kuzatib turishi kerak.",
+      "say": {
+        "0": "xullas #league'dan ban oldim",
+        "1": "300 qatorli ascii ajdaho tashladim",
+        "2": "yaxshi ajdaho edi"
+      },
+      "choices": {
+        "0": {
+          "label": "oplardan banni ochishni so'rayman. boshqa ajdaho yo'q",
+          "reply": "boshqa ajdaho yo'q. balki kichkina kaltakesak"
+        },
+        "1": {
+          "label": "banni o'tab ol. loyiq bo'lding",
+          "reply": "to'g'ri. ajdaho yuragimda yashaydi"
+        }
+      }
+    },
+    "blowoutWin": {
+      "context": "{{vs}} klanini {{us}}-{{them}} hisobida tor-mor qildingiz, oldinda esa {{k}} ta o‘ldirish bilan {{name}} bo‘ldi. Yirik g‘alaba yoqimli; bu haqda qanday gapirishingiz klan och qoladimi yoki bo‘shashadimi, shuni hal qiladi.",
+      "say": {
+        "0": "{{us}}-{{them}}",
+        "1": "{{vs}} monitorni o'chirib o'ynayotganga o'xshardi",
+        "2": "{{k}} ta frag. qabr toshimga yozishsin"
+      },
+      "choices": {
+        "0": {
+          "label": "bu master-klass edi. skrinshot qil",
+          "reply": "allaqachon rabochiy stolimda"
+        },
+        "1": {
+          "label": "16-14 bilan bir xil ochko. bo'shashmanglar",
+          "reply": "xo'p murabbiy. qo'limga yozib qo'yaman"
+        },
+        "2": {
+          "label": "hisobni ularning kanaliga tashla",
+          "reply": "tashladim. bizni kanalidan banlashdi. arzidi"
+        }
+      }
+    },
+    "blowoutLoss": {
+      "context": "{{vs}} sizni {{us}}-{{them}} hisobida tor-mor qildi. Bunday kechadan keyin ruh tushadi, ruhi past botlar esa tiltga tushib, klatchlarni boy beradi. Hozir aytgan gapingiz butun hafta kayfiyatini belgilaydi.",
+      "say": {
+        "0": "{{us}}-{{them}}",
+        "1": "oson botlarga ham bundan yaqinroq o'ynaganmiz",
+        "2": "xo'sh nima bo'ldi o'zi. rostini aytinglar"
+      },
+      "choices": {
+        "0": {
+          "label": "yomon kecha. demoni o'chiramiz, unutamiz",
+          "reply": "demo o'chirildi. yuragimdan ham"
+        },
+        "1": {
+          "label": "asoslarga qaytamiz. oddiy rejalar, har bir killni trade qilinglar",
+          "reply": "asoslar. asoslarni eplayman. shekilli"
+        },
+        "2": {
+          "label": "sharmandalik bo'ldi. hammamiz uchun",
+          "reply": "* {{name}} ketdi (away): hayot haqida o'ylab ko'ryapman"
+        }
+      }
+    },
+    "oneRoundAway": {
+      "context": "{{us}}-{{them}} hisobida yutqazdingiz, g‘alabaga bir-ikki raund qoldi. {{name}} bugun {{od}} marta birinchi bo‘lib o‘ldi va buni og‘ir qabul qilyapti. Yaqin hisobdagi mag‘lubiyat eng alamli bo‘ladi: javobingiz uni g‘ayratga ham, ayblovga ham aylantirishi mumkin.",
+      "say": {
+        "0": "{{us}}-{{them}}",
+        "1": "{{od}} marta birinchi o'ldim. sanab chiqdim",
+        "2": "shulardan bittasida tirik qolsam yutardik. bilaman"
+      },
+      "choices": {
+        "0": {
+          "label": "yaqin o'yin butun jamoaniki. birga yutqazdik",
+          "reply": "ok. baribir sanayveraman"
+        },
+        "1": {
+          "label": "shoshilma. pik qilishdan oldin fleshni kut",
+          "reply": "avval flesh. monitorga marker bilan yozib qo'yaman"
+        },
+        "2": {
+          "label": "ha. o'sha o'yinni sen boy berding",
+          "reply": "...zo'r. rahmat"
+        }
+      }
+    },
+    "overtimeWin": {
+      "context": "{{us}}-{{them}} hisobida overtaymda yutdingiz (har birida $10,000 bilan uch raundlik taymlar, shuning uchun hamma hamma narsani oladi). Overtaymdagi g‘alaba klanni jipslashtiradi: hammaning ruhini ko‘tarish uchun yaxshi payt.",
+      "say": {
+        "0": "OVERTAYM. OVERTAYMNI YUTDIK",
+        "1": "qo'shnilar hammasini eshitdi"
+      },
+      "choices": {
+        "0": {
+          "label": "mavsumning eng zo'r kechasi. hamma o'z ishini qildi",
+          "reply": "* mavzu o‘zgardi: \"overtaym ustalari\""
+        },
+        "1": {
+          "label": "zo'r. keyingi safar asosiy vaqtda yutamiz",
+          "reply": "unda nimasi qiziq"
+        }
+      }
+    },
+    "overtimeLoss": {
+      "context": "{{vs}} klani overtaymda yutdi, {{us}}-{{them}}. 30 dan ortiq raunddan keyin yutqazish eng yomon mag‘lubiyat: kimdir klanni ko‘tarmasa, ruh tushadi.",
+      "say": {
+        "0": "overtaymda {{us}}-{{them}}",
+        "1": "bir oz polda yotib turaman",
+        "2": "mashqqa uyg'otinglar"
+      },
+      "choices": {
+        "0": {
+          "label": "ularni overtaymgacha olib bordik. bu o'sish",
+          "reply": "o'sish. ok. poldan turib aytyapman"
+        },
+        "1": {
+          "label": "keyingi mashqqa kassadan pitsa ($15)",
+          "reply": "pitsa davolaydi. bu ilm"
+        },
+        "2": {
+          "label": "qotib qoldik. tan olinglar",
+          "reply": "tan olyapman. hali ham poldaman"
+        }
+      }
+    },
+    "pistolKing": {
+      "context": "Bugun ikkala pistolet raundini ham yutdingiz. Pistolet raundlar keyingi ikki-uch raund uchun pulni belgilaydi, shuning uchun ular ko‘ringanidan ko‘ra ko‘proq narsani hal qiladi. {{name}} maqtovni o‘ziga olmoqchi.",
+      "say": {
+        "0": "ikkita pistolet. ikkita",
+        "1": "glok qiroli. aytinglar"
+      },
+      "choices": {
+        "0": {
+          "label": "glok qiroli. rasman",
+          "reply": "* {{name}} endi {{name}}|glokqiroli nomi bilan tanilgan"
+        },
+        "1": {
+          "label": "ishni usp qildi. sen shunchaki nishonga olding",
+          "reply": "u MENING usp'im edi"
+        }
+      }
+    },
+    "pistolsLost": {
+      "context": "Bugun ikkala pistolet raundini ham boy berdingiz, har biri odatda keyingi bir-ikki raundni ham olib ketadi. {{name}} pistolet mashqi kechasini xohlaydi.",
+      "say": {
+        "0": "pistoletlarda 2 dan 0",
+        "1": "ularga oltita raundni tekinga berdik",
+        "2": "chorshanba pistolet mashqi?"
+      },
+      "choices": {
+        "0": {
+          "label": "ha. chorshanba faqat pistolet",
+          "reply": "digllar tayyor. aim kartalarni men olib kelaman"
+        },
+        "1": {
+          "label": "pistolet raund bu tanga tashlash. kerakmas",
+          "reply": "doim yutqazadigan tanga"
+        }
+      }
+    },
+    "aceNight": {
+      "context": "Bugun klaningizdan kimdir eys qildi: bitta o‘yinchi raundda beshala raqibni o‘ldirdi. Eys haftalab gapiriladi, uni katta voqea qilish hammaning ruhini ko‘taradi.",
+      "say": {
+        "0": "EYS",
+        "1": "besh. BESH. barmoqlarimda sanadim",
+        "2": "kimdir buni frag muvi uchun kesib olsin"
+      },
+      "choices": {
+        "0": {
+          "label": "kesib ol. saytga qo'yamiz",
+          "reply": "4 kb/s da yuklayapman. payshanba ko'rishamiz"
+        },
+        "1": {
+          "label": "normalna video xostingga to'laymiz ($10)",
+          "reply": "joylandi. 3 ta ko'rish. ikkitasi menman"
+        }
+      }
+    },
+    "gotAced": {
+      "context": "Bugun {{vs}} klanining bir o‘yinchisi sizga eys qildi: bitta o‘yinchi raundda beshalangizni ham o‘ldirdi. Bu alamli, u yillar davomida ularning eng zo‘r lavhalarida turadi.",
+      "say": {
+        "0": "bizga eys qilishdi",
+        "1": "beshinchisi men edim. endi ularning frag muvisida abadiy qolaman"
+      },
+      "choices": {
+        "0": {
+          "label": "hammaga eys qilishadi. endi ularning joylarini bilamiz",
+          "reply": "...ok. ozgina yengil tortdim"
+        },
+        "1": {
+          "label": "boshqa bunaqasi bo'lmaydi. keyingi safar o'sha nuqtaga stak qilamiz",
+          "reply": "stak qilamiz. men hammaning orqasida turaman"
+        }
+      }
+    },
+    "clutchMachine": {
+      "context": "{{name}} bugun {{clutch}} marta klatch qildi (tirik qolgan oxirgi o‘yinchi bo‘lib, baribir raundni yutdi). Klatchlar matchni burib yuboradi, maqtov esa ishonch beradi.",
+      "say": {
+        "0": "aytgancha {{clutch}} ta klatch",
+        "1": "hech kim sanamayapti-ku. men sanayapman"
+      },
+      "choices": {
+        "0": {
+          "label": "tomirlaringda muz. aql bovar qilmaydi",
+          "reply": "muz. sovuq. xonamdek"
+        },
+        "1": {
+          "label": "klatchlar zo'r. endi oxirgi tirik qolishni bas qil",
+          "reply": "qo'pol. to'g'ri. lekin qo'pol"
+        },
+        "2": {
+          "label": "klatch qiziq. trade undan yaxshi",
+          "reply": "trade frag muviga tushmaydi"
+        }
+      }
+    },
+    "theirClutches": {
+      "context": "{{vs}} klani bir nechta raundni bitta tirik o‘yinchi bilan yutdi. 4v1 yoki 3v1 holatida yutqazish odatda hech kim trade qilmagani va hamma yolg‘iz kirganini bildiradi.",
+      "say": {
+        "0": "OLDINDA turib raund boy berdik",
+        "1": "4v1. TO'RTTA BIRGA",
+        "2": "4v1'da kim yolg'iz kiradi o'zi"
+      },
+      "choices": {
+        "0": {
+          "label": "yangi qoida: odam ko'p bo'lsa, birga kiramiz",
+          "reply": "birga. oiladek. sekin oiladek"
+        },
+        "1": {
+          "label": "hamma kill quvib ketdi. bilinib turdi",
+          "reply": "...ha"
+        }
+      }
+    },
+    "winStreak": {
+      "context": "Ketma-ket {{streak}} g‘alaba. Seriyalar ruhni ko‘taradi, lekin omadi kelib turgan klanlar mashqda bo‘shashib ham qoladi.",
+      "say": {
+        "0": "ketma-ket {{streak}}",
+        "1": "endi yaxshimizmi? rostdan yaxshimi?",
+        "2": "egoim uchun so'rayapman"
+      },
+      "choices": {
+        "0": {
+          "label": "yaxshimiz. shunday davom etamiz",
+          "reply": "ego to'ydi. rahmat"
+        },
+        "1": {
+          "label": "harakat qilishni to'xtatmagunimizcha yaxshimiz",
+          "reply": "chuqur gap. devorga frag ro'yxatining yoniga yozib qo'yaman"
+        }
+      }
+    },
+    "streakFive": {
+      "context": "Ketma-ket {{streak}} g‘alaba. Endi {{league}} ligasida klaningiz haqida gapirishyapti. Forumlarda o‘zingizni qanday tutishingiz obro‘ingizni belgilaydi.",
+      "say": {
+        "0": "ketma-ket {{streak}}",
+        "1": "kimdir biz haqimizda mavzu ochibdi. bu safar yaxshi gaplar",
+        "2": "birinchi marta shunaqa bo'lyapti"
+      },
+      "choices": {
+        "0": {
+          "label": "mavzuga javob yoz. madaniyatli bo'l",
+          "reply": "'o'ynagan hammaga gg' deb yozdim. 40 ta javob"
+        },
+        "1": {
+          "label": "'bu hali boshlanishi' deb yoz",
+          "reply": "yozdim. endi uchta klan biz bilan klanvar o'ynamoqchi. bizni o'ldirish uchun"
+        },
+        "2": {
+          "label": "hech narsa yozma. natijalar o'zi gapirsin",
+          "reply": "sirli. yoqdi"
+        }
+      }
+    },
+    "lastPlace": {
+      "context": "{{league}} ligasida oxirgi o‘rindasiz. Oxirgi bo‘lib tugatish divizionda pastga tushishni bildirishi mumkin, eng pastdagi klanga esa ishonishda davom etish uchun sabab kerak.",
+      "say": {
+        "0": "biz oxirgimiz",
+        "1": "jadvalni pastga aylantirdim. yana pastga. va o'sha yerda biz",
+        "2": "g'oyalar?"
+      },
+      "choices": {
+        "0": {
+          "label": "shu hafta yangi rejalar. pleybukni qaytadan yozaman",
+          "reply": "yangi boshlanish. yoqdi"
+        },
+        "1": {
+          "label": "o'rtaga bitta g'alaba qoldi. BITTA",
+          "reply": "bitta g'alaba. birgacha sanay olaman"
+        },
+        "2": {
+          "label": "rostini aytsam, oxirgi o'ringa loyiqmiz",
+          "reply": "* {{name}} #clan kanalidan chiqdi... va qaytib kirdi. og'ir botdi"
+        }
+      }
+    },
+    "midTable": {
+      "context": "{{clans}} ta klan ichida {{place}}-o‘rindasiz: ligani yutish uchun cho‘qqidan juda uzoq, pastdan esa xavfsiz. Jadval o‘rtasidagi haftalarda motivatsiya so‘nib qoladi.",
+      "say": {
+        "0": "{{place}}-o'rin",
+        "1": "yaxshi ham emas, yomon ham. shunchaki bor",
+        "2": "kulrang neksiyadek"
+      },
+      "choices": {
+        "0": {
+          "label": "shu haftalardan foydalanamiz. keyingi mavsum rejalarini sinaymiz",
+          "reply": "laboratoriya mavsumi. ko'zoynak olib kelaman"
+        },
+        "1": {
+          "label": "o'zing hal qil: nimani mashq qilishni sen tanla",
+          "reply": "inferno. doim inferno"
+        },
+        "2": {
+          "label": "balki biz shunchaki o'rtamiyona klandirmiz",
+          "reply": "neksiya tasdiqlandi"
+        }
+      }
+    },
+    "promotionRace": {
+      "context": "Mavsum oxirlab qolganda birinchi ikkilikdasiz. Yuqori o‘rin va pley-off sizni {{division}} divizionidan yuqoriga olib chiqishi mumkin. Bosim ba’zi o‘yinchilarga yordam beradi, ba’zilarini sindiradi.",
+      "say": {
+        "0": "birinchi ikkilik. mavsum oxiri",
+        "1": "hammasini yutsak, yuqoriga chiqamiz",
+        "2": "men hech qachon hech qayerga chiqmaganman. narvonga ham"
+      },
+      "choices": {
+        "0": {
+          "label": "hammasini yutamiz. bittadan match",
+          "reply": "bittadan. zinapoyadek"
+        },
+        "1": {
+          "label": "oldindan bayram pitsasi, kassadan ($20)",
+          "reply": "bayramdan oldingi pitsa. jasorat"
+        },
+        "2": {
+          "label": "bu haqda gapirmanglar. ko'z tegadi",
+          "reply": "* {{name}} stolni uch marta taqillatadi"
+        }
+      }
+    },
+    "relegationFear": {
+      "context": "{{division}} divizionining pastki qismidasiz, oxirgi klanlar bir divizion pastga tushishi mumkin. {{name}} xavotirda va sizdan to‘g‘ridan-to‘g‘ri so‘rayapti.",
+      "say": {
+        "0": "pastga tushyapmizmi?",
+        "1": "open'dan qaytib tushish uchun chiqmaganman",
+        "2": "rostini ayt"
+      },
+      "choices": {
+        "0": {
+          "label": "oxirgi uchtadan ikkitasini yutsak, yo'q",
+          "reply": "uchtadan ikkita. ok. bu matematikani eplayman"
+        },
+        "1": {
+          "label": "tushsak ham qaytib chiqamiz. birga",
+          "reply": "birga. ok"
+        },
+        "2": {
+          "label": "balki. yaxshiroq o'ynasang, bo'lmaydi",
+          "reply": "...tushundim"
+        }
+      }
+    },
+    "invitePressure": {
+      "context": "Siz {{division}} divizionidasiz, bu eng yuqori divizion. Bu yerdagi har bir klanning homiysi, forumli sayti va sizni yutish uchun sababi bor. Bosim ham shuning bir qismi.",
+      "say": {
+        "0": "invite divizion. yetib keldik",
+        "1": "boshqa klanlarda o'z logotipli kovriklar bor",
+        "2": "bizda yopishqoq qog'ozcha bor"
+      },
+      "choices": {
+        "0": {
+          "label": "kassa haqiqiy logotipli kovriklarga to'laydi ($40)",
+          "reply": "logotipli kovriklar. yig'lab yuboraman"
+        },
+        "1": {
+          "label": "ularni qog'ozchalar bilan yutamiz. bu bizning uslub",
+          "reply": "qog'ozcha klani. abadiy autsayderlar"
+        }
+      }
+    },
+    "openSmurfs": {
+      "context": "{{vs}} klani sizni eng quyi divizion Open’da tor-mor qildi. Kuchliroq o‘yinchilar ba’zan bu yerda oson g‘alaba yig‘ish uchun yangi klan ochadi (smurfing). Ochiq shikoyat obro‘ga zarar qiladi; e’tibor bermaslik nomingizni toza saqlaydi.",
+      "say": {
+        "0": "{{vs}} smurflar. 100%",
+        "1": "uchtasining pritsel konfigi bir xil",
+        "2": "yangi odam bunaqa zo'r bo'lmaydi"
+      },
+      "choices": {
+        "0": {
+          "label": "liga forumiga yoz",
+          "reply": "mavzu ochildi. sarlavhada 'SMURFLAR??'"
+        },
+        "1": {
+          "label": "qo'yaver. ular bilan Main'da uchrashamiz",
+          "reply": "main. albatta. lotereyani yutgandan keyin"
+        }
+      }
+    },
+    "playoffPush": {
+      "context": "Mavsum tugashiga oz qoldi va siz pley-off o‘rinlaridasiz. {{nextVs}} klaniga qarshi keyingi match buni hal qilishi mumkin. Bunday holatdagi klanlar ko‘pincha qo‘shimcha mashq kechasi qo‘shadi.",
+      "say": {
+        "0": "pley-off shundoq oldimizda",
+        "1": "keyingisi {{nextVs}}",
+        "2": "bu hafta qo'shimcha mashq?"
+      },
+      "choices": {
+        "0": {
+          "label": "qo'shimcha kecha. 8 da hamma ventda",
+          "reply": "8 da vent. budilnik qo'ydim"
+        },
+        "1": {
+          "label": "dam olinglar. ishni qilib bo'ldik",
+          "reply": "dam olyapman. jon-jahdim bilan"
+        }
+      }
+    },
+    "cupRun": {
+      "context": "{{vs}} klanini kubokdan chiqarib yubordingiz. Kuboklar qisqa va bashoratsiz bo‘ladi, yaxshi yurish obro‘ va tomoshabin olib keladi.",
+      "say": {
+        "0": "kubok yurishi, bratva",
+        "1": "yaltiroq narsa yutishimizga yana nechta raund qoldi"
+      },
+      "choices": {
+        "0": {
+          "label": "setkani saytga qo'y",
+          "reply": "setka qo'yildi. nomimiz QALIN harflarda"
+        },
+        "1": {
+          "label": "bittadan o'yin",
+          "reply": "zerikarli. to'g'ri. zerikarli"
+        }
+      }
+    },
+    "cupExit": {
+      "context": "{{vs}} klani sizni kubokdan chiqarib yubordi. Liga jadvaliga hech qanday ta’siri yo‘q, lekin {{name}} buni shaxsiy qabul qildi.",
+      "say": {
+        "0": "kubokdan chiqdik",
+        "1": "sayt uchun o'sha kubok gifini juda xohlagandim"
+      },
+      "choices": {
+        "0": {
+          "label": "keyingi oy yana kubok bor",
+          "reply": "ok. gifni baribir yasayman. har ehtimolga qarshi"
+        },
+        "1": {
+          "label": "kubok bu setkali mashq",
+          "reply": "...mashq. ok"
+        }
+      }
+    },
+    "lanWin": {
+      "context": "LAN’da {{vs}} klanini yutdingiz. Jonli g‘alabalar kattaroq tuyuladi: haqiqiy tomoshabinlar, haqiqiy qo‘l siqishlar, lag bahonasi yo‘q.",
+      "say": {
+        "0": "LAN'da yutdik",
+        "1": "boshqa jamoadan bir bola sensimni so'radi",
+        "2": "aytib berdim. keyin o'zim unutib qo'ydim"
+      },
+      "choices": {
+        "0": {
+          "label": "jamoaviy kechki ovqat, kassa to'laydi ($20)",
+          "reply": "burgerlar. eng professional burgerlar"
+        },
+        "1": {
+          "label": "borib qo'l berib ko'rishinglar. odamlar ko'radi",
+          "reply": "qo'l berildi. mahkam. professional"
+        }
+      }
+    },
+    "lanLoss": {
+      "context": "LAN’da {{vs}} klani sizni yutdi. Yo‘l va pul sarflagandan keyin jonli yutqazish og‘irroq botadi; bugun mehmonxona xonasi jim bo‘ladi.",
+      "say": {
+        "0": "bu yerga yutqazgani keldik",
+        "1": "aniqrog'i haydab keldik. mening mashinamda",
+        "2": "nima bo'lsa ham mehmonxonada basseyn bor"
+      },
+      "choices": {
+        "0": {
+          "label": "basseyn. hozir. safarni bekorga ketkazmaymiz",
+          "reply": "bombochka konkursi. klan rekordi"
+        },
+        "1": {
+          "label": "xonada demo tahlili. o'n daqiqa, keyin basseyn",
+          "reply": "o'n daqiqa. vaqtni o'lchayapman"
+        }
+      }
+    },
+    "derbyWin": {
+      "context": "Raqibingiz {{vs}} klanini yutdingiz. Raqiblik g‘alabalari klan uchun ko‘proq ma’no beradi; qanchalik baland bayram qilishingiz raqiblikni qizitadi yoki sovitadi.",
+      "say": {
+        "0": "{{vs}} klanini yutdik",
+        "1": "buni futbolkaga bostirmoqchiman"
+      },
+      "choices": {
+        "0": {
+          "label": "hisob jadvalini #find-a-scrim'ga tashla",
+          "reply": "tashladim. yozishyapti. juda ko'p yozishyapti"
+        },
+        "1": {
+          "label": "gg de, chin dildan",
+          "reply": "gg yozdim. madaniyatli. har soniyasidan jirkandim"
+        }
+      }
+    },
+    "derbyLoss": {
+      "context": "Raqibingiz {{vs}} klaniga yutqazdingiz. {{name}} ularni jinidan yomon ko‘radi, bu safar gap shaxsiy.",
+      "say": {
+        "0": "shuncha klan ichidan. aynan {{vs}}",
+        "1": "hisob jadvali ochilmasdan 'ez' deb yozishdi",
+        "2": "hammasi jonimga tegdi"
+      },
+      "choices": {
+        "0": {
+          "label": "keyingi safar yutamiz. va'da",
+          "reply": "gapingni esdan chiqarmayman"
+        },
+        "1": {
+          "label": "bu shunchaki o'yin. 'ez'ga e'tibor berma",
+          "reply": "aytishga oson. tom ma'noda ez"
+        }
+      }
+    },
+    "rivalDm": {
+      "context": "Raqiblaringizdan biri, {{newClan}} klanidan {{name}}, sizga yozyapti. Nima desangiz skrinshot qilinib, hammaga tarqaladi: bu raqiblikni qizitishi yoki tinchitishi mumkin.",
+      "say": {
+        "0": "eshitishimcha mashq qilyapsizlar",
+        "1": "voy, qanday yoqimli"
+      },
+      "choices": {
+        "0": {
+          "label": "serverda ko'rishamiz",
+          "reply": "o'rinbosar olib kelinglar. ikkitasi kerak bo'ladi"
+        },
+        "1": {
+          "label": "bu mavsum omad. chin dildan",
+          "reply": "...rahmat? g'alati. ok"
+        }
+      }
+    },
+    "rivalCurse": {
+      "context": "{{vs}} klani har uchrashuvda sizni yutgan. Bunday hisob o‘yinchilarning miyasiga o‘rnashib oladi, uni buzish katta voqea bo‘lardi.",
+      "say": {
+        "0": "{{vs}} bilan hisob: 0 ga hammasi",
+        "1": "menimcha ular miyamga kirib olgan",
+        "2": "aniq miyamda. ijarasiz yashashyapti"
+      },
+      "choices": {
+        "0": {
+          "label": "faqat ular uchun reja tuzamiz",
+          "reply": "butun boshli reja. ular uchun. shaxsiy"
+        },
+        "1": {
+          "label": "ular shunchaki klan. ularga kuch berishni bas qilinglar",
+          "reply": "...ok. miyamni qaytarib olyapman"
+        }
+      }
+    },
+    "rivalScrimAsk": {
+      "context": "Raqib klan {{newClan}} a’zosi {{name}} sizni hammaning oldida klanvarga chaqiryapti. O‘sha davrda raqib bilan klanvar o‘ynash rejalaringizni ko‘rsatishni bildirardi; rad etish esa qo‘rqoqlikdek ko‘rinishi mumkin edi.",
+      "say": {
+        "0": "bugun klanvar? 5v5 sizning serverda",
+        "1": "agar qo'rqmasanglar lol"
+      },
+      "choices": {
+        "0": {
+          "label": "raqiblar bilan klanvar o'ynamaymiz. ligada ko'rishamiz",
+          "reply": "qo'rqdi. yozib qo'ydik. skrinshot qildik"
+        },
+        "1": {
+          "label": "mavsumdan keyin, prikol uchun",
+          "reply": "prikol uchun? g'alati. ok"
+        }
+      }
+    },
+    "kickedSeesLoss": {
+      "context": "Klaningizdan arazlab ketgan va endi {{newClan}} klanida o‘ynayotgan {{name}} sizning {{us}}-{{them}} hisobidagi mag‘lubiyatingizni ko‘rdi. Javob bersangiz, adovat davom etadi; jim tursangiz, soviydi.",
+      "say": {
+        "0": "{{us}}-{{them}} lol",
+        "1": "attang. oldin yaxshi entry'laring bor edi"
+      },
+      "choices": {
+        "0": {
+          "label": "bizda hammasi joyida. zaxira o'rindig'i qalay, yoqyaptimi",
+          "reply": "lol. ligada ko'rishamiz"
+        },
+        "1": {
+          "label": "o'qib, javobsiz qoldir",
+          "reply": "* {{name}} ketdi (away): haq bo'lish bilan bandman"
+        }
+      }
+    },
+    "theirStarRespect": {
+      "context": "Bugun {{vs}} klanining eng zo‘r o‘yinchisi {{name}} ({{k}} ta frag) mag‘lubiyatdan keyin sizga yozyapti. Qanday javob berishingiz ularning klani sizning klaningizni qanday ko‘rishini hal qiladi.",
+      "say": {
+        "0": "gg. sizlar bizdan yaxshiroq trade qildinglar",
+        "1": "mening {{k}} ta killim hech narsa bermadi lol"
+      },
+      "choices": {
+        "0": {
+          "label": "serverdagi eng zo'r o'yinchi sen eding",
+          "reply": "rahmat. awperingga ayt, navbat unga keldi"
+        },
+        "1": {
+          "label": "{{k}} ta kill va mag'lubiyat. og'ir",
+          "reply": "voy. ok. keyingi mavsum ko'rishamiz"
+        }
+      }
+    },
+    "lagExcuse": {
+      "context": "{{vs}} klani {{us}}-{{them}} hisobidagi mag‘lubiyatda lagni ayblayapti, hammaning oldida, #find-a-scrim kanalida. Javobingiz sizni madaniyatli ko‘rsatishi yoki janjal boshlashi mumkin.",
+      "say": {
+        "0": "<{{vs}}> 200 pingli serverda {{them}}-{{us}}. ha, albatta. zo'r g'alaba bollar",
+        "1": "<{{vs}}> normalna serverda revansh, bo'lmasa hisobga kirmaydi"
+      },
+      "choices": {
+        "0": {
+          "label": "gg. xohlagan payt sizning serverda o'ynaymiz",
+          "reply": "<{{vs}}> ...ok. balki. ko'ramiz"
+        },
+        "1": {
+          "label": "hisob jadvalida ping ustuni yo'q",
+          "reply": "<{{vs}}> aslida bor, mayli"
+        },
+        "2": {
+          "label": "e'tibor berma",
+          "reply": "<{{vs}}> alo?? kim bor??"
+        }
+      }
+    },
+    "theyTypedEz": {
+      "context": "{{vs}} klani #find-a-scrim kanalida {{them}}-{{us}} hisobidagi g‘alabasini «ez» deb nishonlayapti. Javob bersangiz, ularga e’tibor berasiz; jim turish madaniyatliroq.",
+      "say": {
+        "0": "<{{vs}}> {{them}}-{{us}}. ez",
+        "1": "<{{vs}}> rostini aytsam, tekin g'alaba"
+      },
+      "choices": {
+        "0": {
+          "label": "revanshgacha ez",
+          "reply": "<{{vs}}> lol ko'ramiz"
+        },
+        "1": {
+          "label": "gg",
+          "reply": "<{{vs}}> ...gg"
+        }
+      }
+    },
+    "lateStart": {
+      "context": "{{league}} adminlari aytishicha, {{vs}} klaniga qarshi matchingiz 20 daqiqa kech boshlangan. O‘sha davrda kechikish uchun ogohlantirish berilardi, ogohlantirishlar esa klan tarixiga yozilardi. Aybni bo‘yinga olish oson; bahslashish obro‘ga zarar qiladi.",
+      "say": {
+        "0": "[{{league}}] {{vs}} klaniga qarshi matchingiz belgilangan vaqtdan 20 daqiqa keyin boshlandi",
+        "1": "[{{league}}] Bu ogohlantirish. Takroriy ogohlantirishlar klan tarixiga yoziladi"
+      },
+      "choices": {
+        "0": {
+          "label": "bizning aybimiz. boshqa takrorlanmaydi",
+          "reply": "[{{league}}] Qabul qilindi. Tezkor javobingiz uchun rahmat"
+        },
+        "1": {
+          "label": "{{vs}} kechikdi, biz emas",
+          "reply": "[{{league}}] Demo boshqacha ko‘rsatyapti. Ogohlantirish kuchda qoladi"
+        },
+        "2": {
+          "label": "eng sekin bolamizga kassadan yangi router ($10)",
+          "reply": "[{{league}}] Buni bilishimiz shart emas. Ogohlantirish qayd etildi"
+        }
+      }
+    },
+    "mapOfTheWeek": {
+      "context": "{{league}} ligasi keyingi hafta kartasini e’lon qildi: {{nextMap}}. Karta uchun ruhlangan klanlar tayyor keladi; boshqalari tavakkal o‘ynaydi.",
+      "say": {
+        "0": "[{{league}}] Keyingi hafta kartasi: {{nextMap}}",
+        "1": "[{{league}}] Serverlarda liga konfigi ishlatilishi shart. Barcha klanlarga omad"
+      },
+      "choices": {
+        "0": {
+          "label": "bu bizning karta. tayyormiz",
+          "reply": "[{{league}}] Tasdiqlar qabul qilindi"
+        },
+        "1": {
+          "label": "ok",
+          "reply": "[{{league}}] Tasdiqlar qabul qilindi"
+        }
+      }
+    },
+    "adminVolunteer": {
+      "context": "{{league}} adminlariga ko‘ngillilar yetishmayapti va ular klaningizdan nizolarni hal qilishda yordam so‘radi. Bu bepul, klan mashq qilishni afzal ko‘radigan kechalarni yeydi, lekin sahnada hurmat keltiradi.",
+      "say": {
+        "0": "[{{league}}] Mavsumning qolgan qismi uchun ko‘ngilli adminlar qidiryapmiz",
+        "1": "[{{league}}] Klaningiz nomi tilga olindi. Qiziqasizmi?"
+      },
+      "choices": {
+        "0": {
+          "label": "albatta, bir necha kechamni beraman",
+          "reply": "[{{league}}] Xush kelibsiz. #league kanalida sizga @ beriladi"
+        },
+        "1": {
+          "label": "hozir qo'limdan kelmaydi, uzr",
+          "reply": "[{{league}}] Muammo yo‘q. Balki keyingi mavsum"
+        }
+      }
+    },
+    "fundBroke": {
+      "context": "Klan kassasida ${{fund}} qoldi. Kassa o‘yin serveri va Vent uchun to‘laydi, to‘lay olmagan klan serveridan ayriladi. Kimdir pul tashlaydi yoki muammo kutib turadi.",
+      "say": {
+        "0": "kassada ${{fund}}",
+        "1": "server puli oylikdan oldin keladi",
+        "2": "mashinamni sotishdan boshqa g'oyalar bormi"
+      },
+      "choices": {
+        "0": {
+          "label": "hamma $5 dan tashlaydi, jami $20",
+          "reply": "yubordim. oyimning kartasidan. biladilar. deyarli"
+        },
+        "1": {
+          "label": "$10 ni o'zim to'layman",
+          "reply": "kattalarcha ish"
+        },
+        "2": {
+          "label": "keyingi hafta bir gap bo'lar",
+          "reply": "server hisobi salom aytyapti"
+        }
+      }
+    },
+    "fundFlush": {
+      "context": "Klan kassasida ${{fund}} bor. Turgan pul hech narsa qilmaydi, lekin u server to‘lovlari va LAN safarlari uchun zaxirangiz ham.",
+      "say": {
+        "0": "bizda ${{fund}} bor",
+        "1": "boyib ketdik",
+        "2": "jakuzi olsak bo'ladimi"
+      },
+      "choices": {
+        "0": {
+          "label": "hammaga klan futbolkasi ($40)",
+          "reply": "o'lchami xl. hammasi. hammaga bitta o'lcham"
+        },
+        "1": {
+          "label": "mavsumga yaxshiroq o'yin serveri ($50)",
+          "reply": "yangi server. 8 ms. elektronlarni sezyapman"
+        },
+        "2": {
+          "label": "saqlab qo'yamiz. LAN tekin emas",
+          "reply": "mas'uliyatli. zerikarli. to'g'ri"
+        }
+      }
+    },
+    "merchMousepads": {
+      "context": "Nomi chiqqan klanlarning o‘z merchi bo‘lardi: kovriklar, stikerlar, logotipli futbolkalar. Bu oldindan pul talab qiladi va klanni jiddiy ko‘rsatadi.",
+      "say": {
+        "0": "bir g'oya. klan kovriklari",
+        "1": "burchakda logotip. kamtarona",
+        "2": "yoki kattakon. kattakon ham yaxshi"
+      },
+      "choices": {
+        "0": {
+          "label": "o'nta buyurtma qil ($35)",
+          "reply": "buyurtma qildim. yetkazish olti hafta. qayiqda kelarkan"
+        },
+        "1": {
+          "label": "biror narsa yutganimizda",
+          "reply": "motivatsiya ochildi"
+        }
+      }
+    },
+    "shopShoutout": {
+      "context": "Kichik kompyuter do‘konining egasi liga sahifasida {{clan}} klanini ko‘rib qoldi va klan saytingizda do‘konga rahmat aytsangiz, $15 taklif qilyapti. Kichik pul, lekin pul; ba’zi o‘yinchilar buni arzon ko‘rinadi deb o‘ylaydi.",
+      "say": {
+        "0": "salom. savdo markazi yonidagi megabyte mike's kompyuter do'koni meniki",
+        "1": "klan sahifangizga 'rahmat: megabyte mike's' deb yozsangiz $15. bir martalik"
+      },
+      "choices": {
+        "0": {
+          "label": "kelishdik ($15)",
+          "reply": "zo'r. jiyanim sizlarni 'yomon emas' deydi. katta maqtov"
+        },
+        "1": {
+          "label": "yo'q rahmat, sayt toza qoladi",
+          "reply": "mayli. fikringiz o'zgarsa, taklif kuchda"
+        }
+      }
+    },
+    "ventSlots": {
+      "context": "Ventrilo serveringizda atigi 8 ta slot bor, tomosha qilgani kelgan do‘stlar doim chiqarib yuborilyapti. Klanlar strategiyani ovozli chatda aytadi; kattaroq server uchun kassadan bir martalik to‘lov kerak.",
+      "say": {
+        "0": "vent yana to'la",
+        "1": "8 slot. 6 kishimiz, 2 tasi kimningdir ukasi",
+        "2": "20 slotga o'tish $12"
+      },
+      "choices": {
+        "0": {
+          "label": "o'tkaz ($12)",
+          "reply": "20 slot. shahardagi hamma ukalarga joy bor"
+        },
+        "1": {
+          "label": "ukalarni kik qil",
+          "reply": "qildim. bittasi meni kemper dedi. alam qildi"
+        }
+      }
+    },
+    "cafeBonus": {
+      "context": "Tadbirni o‘tkazgan kompyuter klub zalni do‘stlaringiz bilan to‘ldirganingiz uchun klaningizga $40 berdi. Kassaga qo‘ysangiz, kelgusi to‘lov va safarlarga ketadi; bo‘lib olsangiz, o‘yinchilar hozir xursand bo‘ladi.",
+      "say": {
+        "0": "klub egasi hozir bizga $40 berdi",
+        "1": "pitsadan ko'ra biz ko'proq odam yig'ibmiz deydi",
+        "2": "kassagami yoki bo'lib olamizmi?"
+      },
+      "choices": {
+        "0": {
+          "label": "kassaga ($40)",
+          "reply": "kassaga ketdi. mas'uliyatli"
+        },
+        "1": {
+          "label": "bo'lib olinglar. o'zlaringga biror narsa olinglar",
+          "reply": "har biriga $8. kovrik olaman. zo'ridan"
+        }
+      }
+    },
+    "shadyRep": {
+      "context": "Hozir klaningizning obro‘si shubhali. O‘sha davrda bu kamroq klanvar sheriklari va forumlarda siz haqingizda mavzular degani edi. Uni tozalash uchun odamlar ko‘radigan yaxshi xulq kerak.",
+      "say": {
+        "0": "bugun uchta klan klanvarga yo'q dedi",
+        "1": "bittasi 'lol yo'q' dedi, keyin yana 'yo'q'",
+        "2": "obro'imizda muammo bor"
+      },
+      "choices": {
+        "0": {
+          "label": "ochiq uzr mavzusi. bahonasiz",
+          "reply": "yozdim. ikki kishi 'respekt' dedi. boshlanishi"
+        },
+        "1": {
+          "label": "ular nima o'ylashi kimga qiziq",
+          "reply": "* {{name}} mavzuni o‘zgartirdi: \"kimga qiziq (bizga ozgina qiziq)\""
+        }
+      }
+    },
+    "upsetWin": {
+      "context": "Oldin sizni doim yutib kelgan {{vs}} klanini nihoyat yutdingiz, bunga {{name}} {{k}} ta frag bilan boshchilik qildi. Bunday g‘alabalar klanning o‘ziga qarashini o‘zgartiradi.",
+      "say": {
+        "0": "{{vs}} klanini yutdik",
+        "1": "BIZ {{vs}} klanini yutdik",
+        "2": "kimdir tekshirsin, server qulab tasodifiy g'olib tanlamadimi"
+      },
+      "choices": {
+        "0": {
+          "label": "bizni sen olib chiqding. hammasi sening ishing",
+          "reply": "asosan men edim. sezganing uchun rahmat"
+        },
+        "1": {
+          "label": "endi biz shunaqamiz. esda tutinglar",
+          "reply": "* mavzu o‘zgardi: \"{{vs}} klanini yutdik. tekshirib ko'ringlar\""
+        }
+      }
+    },
+    "hltvCrowd": {
+      "context": "Bugun matchingizni HLTV’da yuzlab odam tomosha qildi. Tomoshabinlar obro‘ va homiylar e’tiborini olib keladi, ba’zi o‘yinchilar esa ko‘rib turishganini bilganda qotib qoladi.",
+      "say": {
+        "0": "bugun hltv'da tomoshabin ko'p edi",
+        "1": "chatda kimdir meni 'monstr' dedi",
+        "2": "rezyumemga yozib qo'yaman"
+      },
+      "choices": {
+        "0": {
+          "label": "yangiliklar postida tomoshabinlarga rahmat ayt",
+          "reply": "yozdim. kimdir 'kim?' deb javob berdi. klassika"
+        },
+        "1": {
+          "label": "hech kim ko'rmayotgandek o'ynanglar",
+          "reply": "hech kim ko'rmayapti. 400 kishidan tashqari"
+        }
+      }
+    }
+  },
+  "mem": {
+    "ringerNeeded": {
+      "0": "Match uchun uni to‘ydan chaqirib oldingiz",
+      "1": "Unga to‘yda maza qilishni aytdingiz",
+      "2": "To‘yda Vent’dan turib DJlik qilishiga ruxsat berdingiz"
+    },
+    "flashBug": {
+      "0": "Fleshbag mavzusida uni qo‘llab-quvvatladingiz",
+      "1": "Fleshbag sababli undan demoni so‘radingiz",
+      "2": "Unga fleshbag joyini ishlatmaslikni aytdingiz"
+    },
+    "newConfig": {
+      "2": "Hammaga toza konfig yozib berdingiz"
+    },
+    "cafeClosing": {
+      "0": "Uning kompyuter klubdagi tungi seansi uchun to‘ladingiz",
+      "2": "Kompyuter klub egasini klanga olishga urindingiz"
+    },
+    "steamSwitch": {
+      "0": "Steam’ga o‘tishdan omon chiqishiga yordam berdingiz",
+      "1": "Vent’da Steam bo‘yicha yordam kechasi o‘tkazdingiz"
+    },
+    "sourceOut": {
+      "1": "Unga qiziqish uchun Source’ni sinab ko‘rishga ruxsat berdingiz",
+      "2": "Source’ni sinaganlarga do‘q urdingiz"
+    },
+    "tkApology": {
+      "other0": "Klan uchun timkillni kulib o‘tkazib yubordingiz",
+      "1": "Unga spreyiga ehtiyot bo‘lishni aytdingiz",
+      "other2": "Spreyga o‘zi kirib kelgani uchun uni aybladingiz"
+    },
+    "comebackHype": {
+      "0": "Bu klanda hech kim taslim bo‘lmaydi, dedingiz",
+      "1": "Keyingi safar yaxshiroq boshlashni xohladingiz"
+    },
+    "slumpTalk": {
+      "1": "Omadsiz davrda yangi rejalar va’da qildingiz"
+    },
+    "starHumble": {
+      "1": "Uni serverdagi eng zo‘r o‘yinchi dedingiz"
+    },
+    "worstNight": {
+      "0": "Yomon kechadan keyin uni qo‘llab-quvvatladingiz",
+      "1": "Uni o‘z demosini ko‘rishga yubordingiz"
+    },
+    "clutchBrag": {
+      "0": "Uni klatch qiroli deb atadingiz",
+      "2": "Uning klatchini omad dedingiz"
+    },
+    "openerHero": {
+      "0": "Uning ochilish killarini maqtadingiz",
+      "1": "Undan trade’ni kutishni so‘radingiz"
+    },
+    "firstDeadAgain": {
+      "0": "Birinchi bo‘lib kirishga uning jur’ati bor, dedingiz",
+      "1": "Undan bir muddat ikkinchi bo‘lib o‘ynashni so‘radingiz",
+      "2": "Muammo u, dedingiz"
+    },
+    "hotHand": {
+      "0": "Qo‘li qizigan paytda jamoani olib chiqishini aytdingiz"
+    },
+    "lostAim": {
+      "0": "O‘ziga kelishi uchun unga bir kecha dam berdingiz",
+      "1": "O‘ziga ishonmay qolganda ham uni asosiy tarkibda qoldirdingiz",
+      "2": "U bilan aim_map o‘ynadingiz"
+    },
+    "benchAnalyst": {
+      "0": "Uni klanning demo razvedkachisi qildingiz",
+      "1": "Navbati kelishini aytdingiz"
+    },
+    "awpEnvy": {
+      "0": "Unga AWP’ni sinab ko‘rishga ruxsat berdingiz",
+      "other0": "Klanvar uchun uning AWP’ini boshqaga berdingiz",
+      "1": "Uni AWP’dan uzoqda tutdingiz",
+      "other1": "AWP’ni unda qoldirdingiz"
+    },
+    "anchorBored": {
+      "0": "Uni ligadagi eng zo‘r anchor dedingiz",
+      "1": "Unga yangi pozitsiya taklif qildingiz"
+    },
+    "lurkerAlone": {
+      "1": "Undan yaqinroqda lurk qilishni so‘radingiz",
+      "2": "Lurk vaqtini o‘zi hal qilishiga ruxsat berdingiz"
+    },
+    "flashThanks": {
+      "0": "Fleshlari uchun butun klanni unga rahmat aytdirdingiz",
+      "1": "Fleshlar shunchaki ish, dedingiz"
+    },
+    "spotFeud": {
+      "0": "Unga xohlagan pozitsiyasini berdingiz",
+      "other0": "Uning pozitsiyasini olib, boshqaga berdingiz",
+      "1": "Uning pozitsiyasini boshqasi yaxshiroq o‘ynaydi, dedingiz",
+      "other1": "O‘sha pozitsiyani u yaxshiroq o‘ynaydi, dedingiz"
+    },
+    "duoRequest": {
+      "0": "Uni B’da juftlikka qo‘ydingiz",
+      "other0": "Uni B’da sherik bilan juft qildingiz"
+    },
+    "ventInsult": {
+      "0": "Vent’da uni himoya qildingiz",
+      "other0": "Unga so‘kinishni bas qilishni aytdingiz",
+      "1": "Unga qarata aytilgan so‘kinishga e’tibor bermadingiz"
+    },
+    "headsetDead": {
+      "0": "Kassadan unga naushnik olib berdingiz",
+      "2": "Unga eski naushnigingizni berib turdingiz"
+    },
+    "opticalMouse": {
+      "1": "Unga avval yangi sichqonchani sinab ko‘rishni aytdingiz"
+    },
+    "lcdDebate": {
+      "other0": "CRT’ga qarshi chiqdingiz",
+      "other1": "CRT tarafini oldingiz"
+    },
+    "examWeek": {
+      "0": "Match o‘rniga dars qilishiga ruxsat berdingiz",
+      "1": "Imtihonlarga qaramay o‘ynashga undadingiz",
+      "2": "Vent’da u bilan birga dars qilishni taklif qildingiz"
+    },
+    "nightShift": {
+      "0": "Uning tungi smenalariga moslashdingiz",
+      "1": "Undan baribir mashqqa kelishni so‘radingiz"
+    },
+    "newJob": {
+      "0": "Uning yangi ishini nishonladingiz",
+      "2": "Endi klanga homiylik qila olishi haqida hazillashdingiz"
+    },
+    "birthday": {
+      "0": "Unga tug‘ilgan kun sovg‘asi oldingiz",
+      "2": "Uning tug‘ilgan kunini deyarli sezmadingiz"
+    },
+    "schoolNight": {
+      "0": "Overtaymdan keyin uni uxlashga jo‘natdingiz"
+    },
+    "movingHouse": {
+      "0": "Ko‘chayotgan paytda o‘ynamasligiga ruxsat berdingiz",
+      "1": "Ko‘chish paytida uni kompyuter klubdan o‘ynatdingiz"
+    },
+    "partnerUltimatum": {
+      "0": "Uning munosabatlarini birinchi o‘ringa qo‘ydingiz",
+      "1": "Uning sevgilisini Vent’ga taklif qildingiz",
+      "2": "Klan hammasidan muhim, dedingiz"
+    },
+    "lastSeasonTalk": {
+      "0": "U o‘yinni tashlashidan oldin kubok va’da qildingiz",
+      "1": "O‘yinni hammadan yaxshi u o‘qiydi, dedingiz"
+    },
+    "teenProud": {
+      "0": "Yaxshi o‘ynay boshlaganini aytdingiz",
+      "1": "Buni uch marta takrorlashga chaqirdingiz"
+    },
+    "nicknameGiven": {
+      "0": "Unga «devor» laqabini qo‘ydingiz",
+      "1": "Unga «omadli» laqabini qo‘ydingiz"
+    },
+    "carriedClaim": {
+      "other0": "Uni boshqalar ko‘tarib yurgan, deyishlariga yo‘l qo‘ydingiz",
+      "1": "Jamoadoshini so‘kkani uchun unga tanbeh berdingiz",
+      "other1": "So‘kinishga qarshi uni himoya qildingiz"
+    },
+    "quietIdea": {
+      "0": "Uning g‘oyasini sinab ko‘rdingiz",
+      "1": "Uning g‘oyasini nazar-pisand qilmadingiz"
+    },
+    "demoHomework": {
+      "0": "Uning demo bo‘yicha qaydlariga jiddiy qaradingiz",
+      "1": "Uning demo bo‘yicha qaydlariga e’tibor bermadingiz"
+    },
+    "callsIgnored": {
+      "0": "Hammaning oldida uning kollarini qo‘llab-quvvatladingiz",
+      "1": "Uning kollarini aybladingiz"
+    },
+    "soundboard": {
+      "1": "Uning saundbordini taqiqladingiz",
+      "2": "Saundbordini g‘alabalar uchun qoldirishga ruxsat berdingiz"
+    },
+    "wantMeHere": {
+      "0": "Uning joyi shu yerda ekanini aytdingiz",
+      "1": "O‘z o‘rnini ishlab olishi kerakligini aytdingiz",
+      "2": "Ketmoqchi bo‘lsa, aytishini so‘radingiz"
+    },
+    "bestClan": {
+      "1": "Klan u tufayli yaxshi, dedingiz"
+    },
+    "neverAsked": {
+      "0": "Uning fikri ham inobatga olinishini va’da qildingiz",
+      "1": "Men hal qilaman, dedingiz"
+    },
+    "pistolHero": {
+      "0": "Uni pistolet raundlar ustasi qildingiz"
+    },
+    "headshotHabit": {
+      "0": "Undan pritselni to‘g‘ri tutishni o‘rgatishni so‘radingiz"
+    },
+    "warmupRoutine": {
+      "0": "Razminkani majburiy qildingiz"
+    },
+    "skipPractice": {
+      "1": "Uni mashqqa kelishga ko‘ndirdingiz",
+      "2": "Mashq sababli uni tarkibdan chiqarish bilan qo‘rqitdingiz"
+    },
+    "aimMapGrind": {
+      "0": "Uning aim ustida tinmay ishlashini payqadingiz",
+      "2": "Unga bilagini dam oldirishni aytdingiz"
+    },
+    "benchVsCold": {
+      "0": "Formasi tushgan asosiy o‘yinchi o‘rniga uni o‘ynatdingiz",
+      "1": "Uni zaxirada qoldirdingiz",
+      "2": "Yaxshi klanvar uchun asosiy tarkibni va’da qildingiz"
+    },
+    "stickyKeys": {
+      "0": "Unga yangi klaviatura olib berdingiz"
+    },
+    "starTooGood": {
+      "0": "Birga yuqoriga chiqishni va’da qildingiz",
+      "1": "Uni yo‘qotishni istamasligingizni aytdingiz",
+      "2": "Xohlasa ketaverishini aytdingiz"
+    },
+    "rageQuitPub": {
+      "0": "Mag‘lubiyatlardan keyin chuqur nafas olishni aytdingiz",
+      "2": "Pablikdagi chatini tozalashni aytdingiz"
+    },
+    "showoffBhop": {
+      "1": "Matchlarda sakrab otishni taqiqladingiz"
+    },
+    "czRelease": {
+      "1": "Unga qiziqish uchun Condition Zero o‘ynashga ruxsat berdingiz",
+      "2": "Unga Condition Zero’ni o‘chirib tashlashni aytdingiz"
+    },
+    "netcodePatch": {
+      "0": "Uning aimini emas, patchni aybladingiz",
+      "1": "Patch tufayli uni aim_map’ga yubordingiz"
+    },
+    "magicRates": {
+      "2": "Uning rate nazariyasini sinab ko‘rishga rozi bo‘ldingiz"
+    },
+    "noDemo": {
+      "0": "Hammaga demo yozish tugmasini bind qildirdingiz"
+    },
+    "ventVsTeamspeak": {
+      "1": "Klanning ovozli chatini uning kompyuteriga ishonib topshirdingiz"
+    },
+    "mircScript": {
+      "0": "Uning mIRC skriptini klan botiga qo‘ydingiz",
+      "2": "Uning mIRC skriptini rad etdingiz"
+    },
+    "findClanLurker": {
+      "0": "Baqirish o‘rniga nima bo‘lganini so‘radingiz",
+      "1": "Uni #findclan kanalidan chiqishga majbur qildingiz"
+    },
+    "siteRedesign": {
+      "0": "Uning saytining xostingi uchun to‘ladingiz",
+      "2": "Klan saytini hech kim o‘qimaydi, dedingiz"
+    },
+    "predictionLow": {
+      "0": "Bashoratni maqsadga aylantirdingiz"
+    },
+    "forumFlamewar": {
+      "1": "Unga forumdagi janjalni bas qilishni aytdingiz",
+      "2": "Forumdagi janjalni chiroyli tugatishiga yordam berdingiz"
+    },
+    "fragMovie": {
+      "0": "Uning frag muvisini qo‘llab-quvvatladingiz",
+      "1": "Uning frag muvisini keyinga qoldirdingiz"
+    },
+    "xfireHours": {
+      "2": "Unga klan bilan mashq qilishni aytdingiz"
+    },
+    "myspaceTopEight": {
+      "other0": "Uni MySpace Top 8 ro‘yxatini o‘zgartirishga majbur qildingiz",
+      "other1": "Uning mushugini himoya qildingiz"
+    },
+    "mrFifteen": {
+      "1": "Unga MR15’da kuchini taqsimlashni aytdingiz"
+    },
+    "mapPoolOut": {
+      "0": "Yangi kartada o‘z joyini topishiga yordam berdingiz"
+    },
+    "wallhackHunch": {
+      "1": "Chitni emas, uning pikini aybladingiz"
+    },
+    "customSkin": {
+      "1": "Yonayotgan AWP skinini qoldirishiga ruxsat berdingiz"
+    },
+    "pausedRound": {
+      "0": "Unga telefon simini sug‘urib qo‘yishni aytdingiz",
+      "1": "Pauza uchun uni ayblamadingiz"
+    },
+    "dialUp": {
+      "0": "Uning interneti uchun to‘ladingiz"
+    },
+    "crtOrLcd": {
+      "1": "Uning LCD xaridini qo‘llab-quvvatladingiz"
+    },
+    "demoReview": {
+      "0": "Demo tahlili kechasini o‘tkazdingiz"
+    },
+    "lunchBet": {
+      "0": "Uning tushlik garovini yutib berishni va’da qildingiz",
+      "1": "Klan uchun garov o‘ynamaslikni aytdingiz"
+    },
+    "betaStories": {
+      "0": "Eski beta haqidagi hikoyalarini so‘radingiz"
+    },
+    "ircBanned": {
+      "0": "Uni #league kanalidagi bandan chiqarib oldingiz",
+      "1": "Kanaldagi banini oxirigacha o‘tashga majbur qildingiz"
+    },
+    "blowoutWin": {
+      "0": "Uning kechasini mahorat darsi dedingiz",
+      "1": "Katta hisobdagi g‘alaba ham 16-14 bilan bir xil, dedingiz"
+    },
+    "blowoutLoss": {
+      "1": "Klanni asoslarga qaytardingiz"
+    },
+    "oneRoundAway": {
+      "0": "Yaqin hisobdagi mag‘lubiyat hammaning aybi, dedingiz",
+      "1": "Unga birinchi bo‘lib o‘lishni bas qilishni aytdingiz",
+      "2": "Yaqin hisobdagi mag‘lubiyatda uni aybladingiz"
+    },
+    "overtimeWin": {
+      "0": "Buni mavsumning eng zo‘r kechasi dedingiz",
+      "1": "Keyingi safar asosiy vaqtda yutishni xohladingiz"
+    },
+    "pistolKing": {
+      "0": "Uni glok qiroli deb atadingiz"
+    },
+    "pistolsLost": {
+      "0": "Pistolet mashqi kechasiga rozi bo‘ldingiz"
+    },
+    "gotAced": {
+      "0": "Eys yegandan keyin ko‘nglini ko‘tardingiz",
+      "1": "O‘sha nuqtaga stak qilishni va’da qildingiz"
+    },
+    "clutchMachine": {
+      "0": "Uning klatchlarini maqtadingiz",
+      "1": "Oxirgi tirik qolishni bas qilishini aytdingiz"
+    },
+    "theirClutches": {
+      "0": "Qoida qo‘ydingiz: oldinda bo‘lsak, birga kiramiz"
+    },
+    "winStreak": {
+      "1": "Unga kibrga berilmaslikni aytdingiz"
+    },
+    "lastPlace": {
+      "0": "Oxirgi o‘rinda turib yangi yondashuv va’da qildingiz"
+    },
+    "midTable": {
+      "1": "Nimani mashq qilishni o‘zi tanlashiga ruxsat berdingiz"
+    },
+    "relegationFear": {
+      "0": "Divizionda qolish uchun unga reja berdingiz",
+      "1": "Pastga tushsak ham birga qolishni va’da qildingiz"
+    },
+    "playoffPush": {
+      "0": "Pley-off uchun qo‘shimcha mashq chaqirdingiz"
+    },
+    "cupExit": {
+      "0": "Keyingi oy yana kubok bo‘lishini va’da qildingiz"
+    },
+    "lanLoss": {
+      "1": "LAN’dagi mag‘lubiyatni birga tahlil qildingiz"
+    },
+    "derbyLoss": {
+      "0": "Keyingi safar {{vs}} klanini yutishni va’da qildingiz"
+    },
+    "rivalCurse": {
+      "0": "Faqat {{vs}} klani uchun reja va’da qildingiz"
+    },
+    "upsetWin": {
+      "0": "Kutilmagan g‘alabani u olib chiqdi, dedingiz"
+    },
+    "hltvCrowd": {
+      "1": "Unga tomoshabinlarga e’tibor bermaslikni aytdingiz"
+    }
+  },
+  "chat": {
+    "wonParty": {
+      "0": "{{vs}} allaqachon o'z forumida yig'layapti",
+      "1": "skrin bo'lmasa, bo'lmagan",
+      "2": "allaqachon albomda. ramkada. oboy qilib qo'ydim"
+    },
+    "lostQuiet": {
+      "0": "...",
+      "1": "ha. bir uxlab olaylik. chorshanba mashq"
+    },
+    "steamDown": {
+      "0": "steam yana ishlamayapti",
+      "1": "bu funksiya. xarakterni chiniqtiradi",
+      "2": "mening xarakterim allaqachon chiniqqan rahmat"
+    },
+    "ventPassword": {
+      "0": "vent parolini kim o'zgartirdi",
+      "1": "mavzuda yozilgan. doim mavzuda yozilgan"
+    },
+    "hltvWatchers": {
+      "0": "bugun bizni hltv'da tomosha qilishdi",
+      "1": "salom oyi"
+    },
+    "mapPoolMoan": {
+      "0": "{{map}} jonimga tegdi",
+      "1": "har kartada shuni aytasan"
+    },
+    "scrimFinder": {
+      "0": "5v5 nuke bizning serv, 1 ta ringer kerak, smurfsiz",
+      "1": "kim bo'lsa ham, qaysi karta bo'lsa ham, qachon bo'lsa ham. pls"
+    },
+    "overtimeNerves": {
+      "0": "overtaymdan beri qo'llarim qaltirayapti",
+      "1": "meniki to'xtadi. endi uvishib qoldi. bu yaxshimi"
+    },
+    "starRelax": {
+      "0": "{{k}} ta kill qildim, oyim baribir uy vazifasini qildingmi deb so'radi",
+      "1": "qildingmi?"
+    },
+    "worstJoke": {
+      "0": "{{k}}-{{d}}. butun o'yin monitorim o'chiq edi",
+      "1": "rostdanmi?",
+      "2": "hozir o'chiq"
+    },
+    "clutchReplay": {
+      "0": "o'sha klatchdan beri titrayapman",
+      "1": "butun raund ventda xirgoyi qilding",
+      "2": "bu mening klatch qo'shig'im. so'rama"
+    },
+    "benchSnacks": {
+      "0": "tomosha qilish qiyin bo'ldi. bir paket chipsni yeb qo'ydim",
+      "1": "keyingi safar hammaga yetadiganini olib kel"
+    },
+    "vetBack": {
+      "0": "1.3'da bizda smok yo'q edi",
+      "1": "1.3'da smok bor edi",
+      "2": "biz smok ISHLATMASDIK. farqi bor"
+    },
+    "jokerHomework": {
+      "0": "kosinus nimaligini kim biladi",
+      "1": "sinusning ukasi. pul topadigani"
+    },
+    "awperSpot": {
+      "0": "yangi awp joyi kerak",
+      "1": "senda 6 ta awp joyi bor",
+      "2": "7 ta kerak"
+    },
+    "entryCount": {
+      "0": "bugun necha marta birinchi o'ldim. javob bermanglar",
+      "1": "ok"
+    },
+    "sleepyChat": {
+      "0": "soat necha",
+      "1": "uxlash vaqti",
+      "2": "bitta pablik vaqti"
+    },
+    "hotFormMood": {
+      "0": "hozir klandagi kayfiyat",
+      "1": "zo'r. ko'z tegizma"
+    },
+    "lowMoodChat": {
+      "0": "faqat menmi yoki hamma charchab bo'ldimi",
+      "1": "bo'lgani yo'q. charchadik. farqi bor. mashq baribir bo'ladi"
+    },
+    "mousepadTalk": {
+      "0": "yangi kovrik. kattaligi stolimdek",
+      "1": "stoling qanchalik katta",
+      "2": "endi stol o'rnida kovrik"
+    },
+    "nameChange": {
+      "0": "nikimni o'zgartirmoqchiman",
+      "1": "nimaga",
+      "2": "o'shaning o'zi, faqat ikki tomonida xX"
+    },
+    "headsetEcho": {
+      "0": "ventda kimningdir mikrofoni aks-sado beryapti",
+      "1": "men. hojatxonadaman. bu yer jimroq"
+    },
+    "parentsCall": {
+      "0": "brb ovqat",
+      "1": "buni 3-raundda aytgansan. hozir 22-raund"
+    },
+    "cleanSheet": {
+      "0": "{{us}}-{{them}}. bu o'yin bo'ldimi o'zi",
+      "1": "kamtar bo'l",
+      "2": "{{them}} ta raund kamtar bo'ldim"
+    },
+    "blowoutLoss": {
+      "0": "{{us}}-{{them}}. bu bo'lmagandek qilsak bo'ladimi",
+      "1": "yo'q. chorshanba demo tahlili"
+    },
+    "aceCall": {
+      "0": "hozir eys qildimmi",
+      "1": "hozir eys qilding",
+      "2": "saytga qo'yaman. sarlavhaga. abadiy"
+    },
+    "tkJoke": {
+      "0": "bugun ikkita timkill. endi ffa o'ynayapmizmi",
+      "1": "faqat chorshanbalari"
+    },
+    "pistolsLost": {
+      "0": "yana ikkala pistoletni boy berdik",
+      "1": "pistolet raund bu tanga tashlash. bizning tanga la'natlangan"
+    },
+    "closeOne": {
+      "0": "{{us}}-{{them}}. yuragim bunaqasiga chidamaydi",
+      "1": "yoshing 30 da-ku",
+      "2": "xuddi shunday. yuragim qari"
+    },
+    "quietGg": {
+      "0": "gg",
+      "1": "gapirdi! indamas gapirdi!"
+    },
+    "fanMoment": {
+      "0": "bu klan haftamning eng yaxshi qismi",
+      "1": "fu. menda ham"
+    },
+    "practiceNote": {
+      "0": "chorshanba mashq. kechki 8. hamma",
+      "1": "8:30 bo'lsa bo'ladimi",
+      "2": "8 bo'lsa bo'ladi"
+    },
+    "crosshairTalk": {
+      "0": "qaysi rangli pritsel ishlatasizlar",
+      "1": "yashil. tabiat buyurganidek",
+      "2": "zangori jamoa. yaxshiroq ko'ramiz"
+    },
+    "vetBackPain": {
+      "0": "bu stulda 3 soat o'tirdim, endi belim g'ijirlayapti",
+      "1": "stul ham g'ijirlayapti"
+    },
+    "streakWin": {
+      "0": "ketma-ket {{streak}}. endi haqiqiy klanmiz",
+      "1": "doim haqiqiy klan edik. shunchaki yutqazardik"
+    },
+    "teenCurfew": {
+      "0": "dadam dars kunlari kompyuter 11 da o'chadi deydi",
+      "1": "unda 10:59 gacha yutamiz"
+    },
+    "hsCount": {
+      "0": "nechta xedshot qildim",
+      "1": "o'ylaganingdan kam, loyiq bo'lganingdan ko'p"
+    },
+    "awperDrop": {
+      "0": "keyingi ekoda kimdir menga qurol tashlasin",
+      "1": "qurol tashlaymi? o'tgan raund senga FLESH tashladim"
+    },
+    "supportFlashed": {
+      "0": "9-raundda meni kim fleshladi",
+      "1": "u pop flesh edi. raqib uchun. sen qarading"
+    },
+    "coldNight": {
+      "0": "aimim ta'tilga chiqdi",
+      "1": "otkritka yuboradi"
+    },
+    "nervesBefore": {
+      "0": "{{nextVs}} bilan matchdan oldin hozirdan asabiylashyapman",
+      "1": "unga hali olti kun bor",
+      "2": "men oldindan asabiylashadigan odamman"
+    },
+    "lurkJoke": {
+      "0": "14-raundda lurkerimiz qayerda edi",
+      "1": "hali ham lurk qilyapti. yordam yuboringlar"
+    },
+    "czBotsJoke": {
+      "0": "bir soat cz o'ynadim. Ringo degan bot meni pichoqladi",
+      "1": "Ringo open divizionning yarmidan zo'r"
+    },
+    "patchNotes": {
+      "0": "patch notelarda 'ba'zi eksploitlar tuzatildi' deyilgan",
+      "1": "qaysilari",
+      "2": "aytishmagan. eksploit shu"
+    },
+    "ratesArgument": {
+      "0": "butun match reytlarim noto'g'ri edi. updaterate 20 edi",
+      "1": "demak slayd-shou o'ynagansan. 8-raund tushunarli bo'ldi"
+    },
+    "hltvLurkers": {
+      "0": "hltv chatida kimdir awperimizni 'yomon emas' dedi",
+      "1": "ramkaga solaman"
+    },
+    "ventEcho": {
+      "0": "ventda kim kolonkasini yoqib o'tiribdi. o'zimni ikki marta eshityapman",
+      "1": "men emas",
+      "2": "doim sen"
+    },
+    "mircAway": {
+      "0": "* ketdi (away): ovqatlanyapman (3 kundan beri)",
+      "1": "bu away yozuvi klanimizdan qari"
+    },
+    "findRingerChan": {
+      "0": "bugun kimga bo'lsa ham ringer bo'laman. awp yoki avtomat. 60 ping",
+      "1": "soat 9 da bizga ringer bo'lasanmi",
+      "2": "9:30 da bo'laman. 9 da ovqat"
+    },
+    "pcwSpam": {
+      "0": "pcw 5na5 nuke/train bizning serv, faqat kuchlilar, nublar yo'q, lag yo'q, nolish yo'q",
+      "1": "demak hech kim"
+    },
+    "guestbookPost": {
+      "0": "{{vs}} mehmonlar kitobimizga yozibdi. faqat 'omadli' deb",
+      "1": "16 marta omadli. qabul qilamiz"
+    },
+    "siteDown": {
+      "0": "klan sayti ochilmayapti",
+      "1": "trafik limiti. kimdir forumda logotipimizga hotlink qilibdi. mashhurmiz"
+    },
+    "newsBlurb": {
+      "0": "fragwire {{vs}} klanini yutganimiz haqida bir qator yozibdi",
+      "1": "bir qator?",
+      "2": "uzun qator"
+    },
+    "fragMovieSong": {
+      "0": "frag muvi qo'shig'i uchun so'rovnoma: rok yoki texno",
+      "1": "texno. har xedshotda bass drop bilan",
+      "2": "ishga qabul qilinding"
+    },
+    "xfireNudge": {
+      "0": "xfire aytishicha soat 4 da cs o'ynayapsan",
+      "1": "xfire chaqimchi"
+    },
+    "myspaceSong": {
+      "0": "myspace'imda endi klan madhiyamiz chalinyapti",
+      "1": "bizda madhiya bormi?"
+    },
+    "lanCableHunt": {
+      "0": "uzun lan kabelim kimda",
+      "1": "ko'kimi?",
+      "2": "ko'ki menda. derazamni ochiq ushlab turibdi"
+    },
+    "cafeTea": {
+      "0": "klub 85hz monitorlar qo'yibdi",
+      "1": "lekin choyi hali ham bemaza"
+    },
+    "mr12Nostalgia": {
+      "0": "mr12'da bu bir soat oldin tugagan bo'lardi",
+      "1": "mr12'da biz bir soat oldin yutqazgan bo'lardik"
+    },
+    "mapPoolNews": {
+      "0": "[{{league}}] Eslatma: bu mavsum uchun kartalar to‘plami saytda e’lon qilingan. Maxsus kartalar mumkin emas"
+    },
+    "ruleReminder": {
+      "0": "[{{league}}] Eslatma: pauza qilish va ovozsiz bomba qo‘yish mumkin emas, demolar 48 soat saqlanadi, nizolar faqat adminlarga yuboriladi"
+    },
+    "leagueSchedule": {
+      "0": "[{{league}}] Haftalik jadvallar e’lon qilindi. Ikkala jamoa boshqacha kelishmasa, matchlar yakshanba soat 21:00 da",
+      "1": "va ha, SIZNING vaqt mintaqangizda 21:00. so'rashni bas qilinglar"
+    },
+    "smurfTalk": {
+      "0": "bu mavsum open smurflarga to'la",
+      "1": "yoki biz shunchaki yomonmiz. menga smurflar ma'qulroq"
+    },
+    "wallTalk": {
+      "0": "u qayerdaligimni bilardi. har raund",
+      "1": "sen har raund bir joyda turganding"
+    },
+    "sprayWar": {
+      "0": "kimdir t spawndagi spreyimiz ustidan sprey qilibdi",
+      "1": "NIMA bilan",
+      "2": "yig'layotgan chaqaloq rasmi. ustida bizning teg"
+    },
+    "skinBan": {
+      "0": "[{{league}}] Liga matchlarida maxsus o‘yinchi modellari va skinlar mumkin emas. Faqat standartlari"
+    },
+    "dialupLag": {
+      "0": "singlim raund o'rtasida telefonni ko'tardi. uzilib qoldim",
+      "1": "ba'zi davlatlarda bu texnik mag'lubiyat"
+    },
+    "demoCorrupt": {
+      "0": "demoyim 0 kb",
+      "1": "yana bosh menyuni yozib olibsan"
+    },
+    "lanFoodPlan": {
+      "0": "lan ovqat rejasi: pitsa, yana pitsa, sog'liq uchun bitta banan",
+      "1": "bananni men yeyman. jamoa uchun"
+    },
+    "lanNerves": {
+      "0": "lan zali juda shovqin",
+      "1": "shovqin emas, bu yuraging"
+    },
+    "qualifierBrackets": {
+      "0": "setkalar chiqdi",
+      "1": "o'lim guruhiga tushdik. doim o'lim guruhi"
+    },
+    "tsVsVent": {
+      "0": "teamspeak ventdan yaxshi",
+      "1": "yana bir marta aytsang, zaxiraga o'tirasan",
+      "2": "vent teamspeak'dan yaxshi"
+    },
+    "netsplit": {
+      "0": "* netsplit: kanalning yarmi chiqib ketdi",
+      "1": "ikkimiz qoldik. yaxshi ikkitamiz"
+    },
+    "predictionsUp": {
+      "0": "fragwire bizga {{nextVs}} bilan o'yinda 55% beryapti",
+      "1": "55. favoritmiz. bu hech qachon yaxshilikka emas"
+    },
+    "cfgBackup": {
+      "0": "windows'ni qayta o'rnatdim. cfg'im yo'qoldi",
+      "1": "birinchi qoida: cfg'ni zaxiraga ol. ikkinchi qoida: cfg'ni zaxiraga ol"
+    },
+    "pugAfter": {
+      "0": "keyin pablik?",
+      "1": "pablik. 32 kishilik dust2, serverda ff yoqiq. hayvonlardek"
+    },
+    "blowoutBanter": {
+      "0": "{{us}}-{{them}}. bu match bo'ldimi o'zi",
+      "1": "hisob jadvali bor razminka edi"
+    },
+    "closeLossReplay": {
+      "0": "bitta raund. BITTA",
+      "1": "oxirgi raundni miyamda qayta-qayta aylantiryapman",
+      "2": "oxirgi raund normalna edi. undan oldingi fors edi"
+    },
+    "pistolsWonChat": {
+      "0": "pistolet raund bu tekin pul",
+      "1": "digldan van taplar. afsonamiz. kichkina afsonalar"
+    },
+    "pistolsLostChat": {
+      "0": "yana ikkala pistoletni boy berdik",
+      "1": "usp meni shaxsan yomon ko'radi"
+    },
+    "acedChat": {
+      "0": "bizga eys qilishdimi",
+      "1": "bizga eys qilishdi",
+      "2": "zo'r zo'r zo'r"
+    },
+    "streakChat": {
+      "0": "ketma-ket {{streak}}. kimdir oyimga aytsin",
+      "1": "oying ventda. biladi"
+    },
+    "losingRunChat": {
+      "0": "balki klan nomini o'zgartirish kerakdir",
+      "1": "muammo nomda emas. b retake'da"
+    },
+    "lastPlaceChat": {
+      "0": "{{league}} ligasining eng pasti. hammaga zo'r ko'rinish",
+      "1": "faqat yuqoriga yo'l bor. yoki chiqib ketish. yuqoriga iltimos"
+    },
+    "tableCheck": {
+      "0": "jadvalni tekshirdim: top uchtalikdamiz",
+      "1": "yangilashni bas qil. yakshanbalari yangilanadi"
+    },
+    "goingUpChat": {
+      "0": "top ikkilikda tugatsak, {{division}} divizionidan chiqamiz",
+      "1": "qayerga boramiz",
+      "2": "yuqoriga. yuqoriga boramiz"
+    },
+    "cupRunChat": {
+      "0": "kubok yurishi davom etyapti",
+      "1": "hech kim final so'zini aytmasin. hech kim"
+    },
+    "cupOutChat": {
+      "0": "kubokdan chiqdik",
+      "1": "ligaga ko'proq vaqt qoladi shekilli"
+    },
+    "lanSoda": {
+      "0": "lan'da gazirovka tekin",
+      "1": "tekin emas. kirish puliga qo'shilgan",
+      "2": "unda men to'laganman. uchinchi banka"
+    },
+    "lanHotel": {
+      "0": "mehmonxona wifi'si bitta tayoqcha",
+      "1": "yaxshi. uxlanglar. ertaga o'ynaymiz"
+    },
+    "rivalForumFire": {
+      "0": "{{vs}} forumi yonyapti",
+      "1": "hech narsa yozma. yonaversin"
+    },
+    "rivalLossChat": {
+      "0": "{{vs}} klaniga yutqazish eng yomoni",
+      "1": "butun klaniga /ignore. hammasiga"
+    },
+    "headToHead": {
+      "0": "biz hech qachon {{vs}} klanini yutmaganmiz",
+      "1": "HALI yutmaganmiz"
+    },
+    "grudgeLaugh": {
+      "0": "kik qilganimiz hozir kulayotgandir",
+      "1": "kulaversin. dial-up modemdek kuladi"
+    },
+    "theirAwper": {
+      "0": "ularning awperi bugun aql bovar qilmas edi",
+      "1": "qayerda turganini yozib qo'yinglar. razvedka tekin"
+    },
+    "demoReminder": {
+      "0": "eslatma: har bir {{league}} matchidan keyin demolaringizni 48 soat saqlang"
+    },
+    "resultsPosted": {
+      "0": "bu haftaning natijalari saytda",
+      "1": "biznikimiz yo'q. biz yutganmiz. iltimos"
+    },
+    "accuseRule": {
+      "0": "eslatma: ochiq ayblovlar yo'q. nizolar demolar bilan faqat adminlarga",
+      "1": "hammaning oldida shaxsiy ayblasamchi",
+      "2": "ogohlantirish berildi"
+    },
+    "scrimDefine": {
+      "0": "lf klanvar, dust2, biz zo'rmiz",
+      "1": "zo'r degani qanaqa"
+    },
+    "scrimBeg": {
+      "0": "klanvar kerak pls",
+      "1": "pls"
+    },
+    "ringerAd": {
+      "0": "bugunga ringer kerak, 1 kishi, darajasi farqi yo'q",
+      "1": "mikrofoni bo'lishi shart. mikrofonga pishillamasligi shart"
+    },
+    "fundLowChat": {
+      "0": "kassada ${{fund}}",
+      "1": "bu taxminan to'rtta pitsa. yoki bitta server"
+    },
+    "fundHighChat": {
+      "0": "pulimiz bor",
+      "1": "server uchun pulimiz bor. bu boshqa gap"
+    },
+    "realClan": {
+      "0": "#find-a-scrim'da bir bola bizni 'haqiqiy klan' dedi",
+      "1": "ramkaga sol"
+    },
+    "noScrims": {
+      "0": "hech kim biz bilan klanvar o'ynashni xohlamayapti",
+      "1": "obro'yimiz b retake'imizdek. unchalik emas"
+    },
+    "overtimeAgain": {
+      "0": "yana overtaym",
+      "1": "shuncha overtaym yutqazamizki, bilet sotish kerak"
+    },
+    "heartRate": {
+      "0": "mavsumdagi eng yaqin g'alaba",
+      "1": "yurak urishim 190 edi",
+      "2": "yaxshi. demak qayg'urgansan"
+    },
+    "inviteFridge": {
+      "0": "{{division}} divizioniga chiqdik. haqiqiy ish",
+      "1": "ularda homiylar bor. bizda muzlatkich"
+    },
+    "openSmurfChat": {
+      "0": "open divizion smurflarga to'la",
+      "1": "yoki biz yomonmiz. ikkalasi ham rost bo'lishi mumkin"
+    },
+    "clanAce": {
+      "0": "bugun eys",
+      "1": "kimniki",
+      "2": "farqi yo'q. klan eysi. hammamiz eys qildik"
+    }
+  }
+}

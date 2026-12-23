@@ -1,0 +1,54 @@
+{
+  "controls": {
+    "title": "Controles do Steam Deck",
+    "summary": "Configure os botões traseiros para os menus do Loner-Strike, o voice e as compras.",
+    "where": "No Modo de Jogo, abra o Counter-Strike na sua biblioteca, selecione o ícone de controle e depois Editar layout. Se o seu layout ainda não tem teclas de teclado, comece pelo modelo Teclado (WASD) e mouse da Steam. Depois configure estes botões e mantenha o resto:",
+    "button": "Botão",
+    "key": "Tecla",
+    "does": "O que faz",
+    "rows": {
+      "l4": {
+        "button": "L4 (traseiro, em cima à esquerda)",
+        "key": "F3",
+        "does": "Menu do Loner-Strike: modos, mapas, bots, partida"
+      },
+      "r4": {
+        "button": "R4 (traseiro, em cima à direita)",
+        "key": "F4",
+        "does": "Menu rápido"
+      },
+      "l5": {
+        "button": "L5 (traseiro, embaixo à esquerda)",
+        "key": "K",
+        "does": "Segurar para falar no voice"
+      },
+      "r5": {
+        "button": "R5 (traseiro, embaixo à direita)",
+        "key": "B",
+        "does": "Menu de compra"
+      },
+      "dpad": {
+        "button": "Direcional para cima, direita, baixo, esquerda",
+        "key": "1 2 3 4",
+        "does": "Armas e as primeiras opções dos menus"
+      },
+      "lpad": {
+        "button": "Trackpad esquerdo como Menu radial",
+        "key": "5 6 7 8 9 0 Y",
+        "does": "As outras opções dos menus (8 voltar, 9 mais, 0 fechar) e o chat"
+      },
+      "view": {
+        "button": "Botão Exibir (à esquerda da tela)",
+        "key": "Tab",
+        "does": "Placar"
+      }
+    },
+    "chat": "Chat e /comandos: aperte Y para o chat e depois Steam + X para o teclado. Digite e aperte Enter nele.",
+    "rest": "O menu de compra também aceita um clique no trackpad. Mais na documentação."
+  },
+  "keyboard": {
+    "title": "Abrir o teclado da Steam ao tocar numa caixa de texto",
+    "note": "Na tela touch. Steam + X abre a qualquer hora.",
+    "noteGameMode": "No Modo de Jogo, também quando você clica numa com o trackpad. Steam + X abre a qualquer hora."
+  }
+}

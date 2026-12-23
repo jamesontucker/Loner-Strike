@@ -1,0 +1,72 @@
+{
+  "button": "Välimus",
+  "title": "{{name}}: välimus",
+  "you": "Sina",
+  "close": "Sulge",
+  "opening": "Avamine…",
+  "saving": "Salvestamine…",
+  "unreachable": "Loner-Strike'iga ei saanud ühendust. Proovi hetke pärast uuesti.",
+  "photo": {
+    "title": "Foto",
+    "note": "Pilt, mida selle inimese juures kõikjal Career-režiimis näidatakse. Praegu on see tema mudeli pilt.",
+    "noteOwn": "Sinu enda foto, mida selle inimese juures kõikjal Career-režiimis näidatakse.",
+    "change": "Vaheta fotot",
+    "default": "Kasuta vaikimisi pilti",
+    "save": "Salvesta foto",
+    "cancel": "Loobu",
+    "saved": "Foto salvestatud.",
+    "cleared": "Tagasi vaikimisi pildi juurde.",
+    "cropNote": "Lohista pilti, et see ruutu paigutada, ja suumi soovi korral sisse. See salvestatakse suurusega 256 x 256.",
+    "cropLabel": "Ruut, mis alles jääb",
+    "zoom": "Suum",
+    "tooBig": "See pilt on liiga suur. Vali alla 20 MB pilt.",
+    "notPicture": "See fail pole PNG-, JPG- ega WebP-pilt.",
+    "tooManyPixels": "Selle pildi külg on üle 8192 piksli. Vali väiksem.",
+    "tooSmall": "See pilt on liiga väike. Vali pilt, mille külg on vähemalt 16 pikslit.",
+    "unreadable": "Seda pilti ei õnnestunud lugeda. See võib olla vigane."
+  },
+  "model": {
+    "title": "Mudel",
+    "note": "Mängijamudel, mida ta Career-õhtutel kannab, kummagi poole jaoks eraldi. Seda näevad kõik, kes õhtuga liituvad.",
+    "noteYou": "Mängijamudel, mida sa Career-õhtutel kannad, kummagi poole jaoks eraldi. Mäng paneb selle sulle spawnides selga (co-op õhtul hosti arvutis). Seda näevad kõik, kes liituvad.",
+    "ct": "CT pool",
+    "t": "T pool",
+    "ctLabel": "Mudel CT poolel",
+    "tLabel": "Mudel T poolel",
+    "auto": "Automaatne",
+    "autoNote": "Automaatne: klanni mudel selle poole jaoks, klanni logoga, kui klannil see on.",
+    "stock": "Mängu mudelid",
+    "skins": "Skinistuudio",
+    "custom": "Oma mudelid",
+    "skinNote": "Skinistuudio skin mudelile {{base}}. Seda kantakse oma nime all, nii et mängu enda {{base}} jääb samaks.",
+    "customNote": "Oma mudel sinu mängu mudelite kaustast. Co-op õhtu server saab sellest koopia.",
+    "missing": "Mudel {{pick}} pole enam installitud, nii et praegu kehtib valik „Automaatne“. Vali teine või pane see tagasi.",
+    "preview": "Mudeli eelvaade",
+    "previewAuto": "Valikul „Automaatne“ pole eelvaadet: see on see, mida klann sel õhtul kannab.",
+    "opening": "Mudeli avamine…"
+  },
+  "voice": {
+    "title": "Hääl",
+    "you": "Sinu hääl on sinu enda oma: sinu mikrofon.",
+    "noPack": "Bottide häälepakki pole selles arvutis. Hääle valimiseks hangi see lehelt „Botid“.",
+    "noteM": "Hääled mehele, kes chatib keeles: {{lang}}. Automaatne: mäng valib nimele sobiva.",
+    "noteF": "Hääled naisele, kes chatib keeles: {{lang}}. Automaatne: mäng valib nimele sobiva."
+  },
+  "named": {
+    "voiceNeedsSex": "Hääle valimiseks vali enne „Mees“ või „Naine“.",
+    "voiceReset": "Hääl läks tagasi valikule „Automaatne“: see ei sobinud enam valikuga „Mees“ või „Naine“.",
+    "voiceNote": "Hääled kellelegi, kes chatib lehe „Botid“ praeguste seadetega keeles: {{lang}}.",
+    "voiceResetKind_one": "Ühe nimega boti hääl läks tagasi valikule „Automaatne“: see ei sobinud enam tüübi vanusega.",
+    "voiceResetKind_other": "{{count}} nimega boti hääled läksid tagasi valikule „Automaatne“: need ei sobinud enam tüübi vanusega.",
+    "voiceResetAge": "Hääl läks tagasi valikule „Automaatne“: see ei sobinud uue vanusega."
+  },
+  "micspam": {
+    "title": "Mikrispämm",
+    "note": "Kas ta mängib mikrisse muusikat või spämmib heliklippe, kui mikrispämmijad on sees („Botid › Mikrispämmijad“). Matši live-raundides juhtub seda palju harvem.",
+    "auto": "Iseloomu järgi",
+    "never": "Mitte kunagi",
+    "music": "Muusika",
+    "sound": "Heliklipid",
+    "saving": "Salvestamine…"
+  }
+}

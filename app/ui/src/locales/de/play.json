@@ -5,7 +5,11 @@
     "note": "Jeder Modus merkt sich seine eigenen Einstellungen. Jede Kachel zeigt, wie gut Bots ihn <nowrap>spielen.</nowrap>",
     "getMore": "Mehr Modi holen",
     "pick": "Wähle einen Modus",
-    "community": "Mehr Modi aus der Community →"
+    "community": "Mehr Modi aus der Community →",
+    "search": "Modi suchen",
+    "recent": "Zuletzt gespielt",
+    "all": "Alle Modi",
+    "noMatch": "Kein Modus passt zu „{{q}}“."
   },
   "launch": {
     "opening": "{{game}} wird geöffnet…",
@@ -17,8 +21,7 @@
     "restarting": "{{game}} startet neu…",
     "restartingOn": "{{game}} startet neu auf {{map}}…",
     "startAgain": "Immer noch nicht offen? Nochmal starten",
-    "restartPlayMode": "{{game}} neu starten und {{mode}} auf {{map}} spielen",
-    "restartPlay": "{{game}} neu starten und {{map}} spielen",
+    "restartAndPlay": "Neu starten und spielen",
     "playMode": "{{mode}} auf {{map}} spielen",
     "play": "{{map}} spielen",
     "restartingShort": "Startet neu…",
@@ -43,14 +46,10 @@
   "start": {
     "title": "Spiel starten",
     "openOnComputer": "{{game}} ist am Computer offen. Starte dort ein Spiel über „Neues Spiel“, oder schließ es und starte eins hier.",
-    "openNotHosting": "{{game}} ist offen, hostet aber kein Spiel. Wähle hier alles aus, dann startet Loner-Strike es mit deinem Spiel neu, oder starte eins über „Neues Spiel“ im Spielmenü.",
-    "intro": "Wähle einen Modus, eine Map und die Bots. Loner-Strike startet das Spiel und verbindet sich von selbst.",
     "openMods": "Mods öffnen",
     "stuck": "Verbindet immer noch nicht? Reparier es unter Mods.",
-    "fineTune": "Feinschliff gibt's unter <bots>Bots</bots>, <rules>Regeln</rules> oder <addons>Add-ons</addons>, und du kannst alles später ändern, hier oder im Spiel mit F3.",
-    "or": "Oder",
-    "openingLower": "{{game}} wird geöffnet…",
-    "openMenu": "{{game}} im Hauptmenü öffnen"
+    "more": "Mehr: <bots>Bots</bots>, <rules>Regeln</rules>, <addons>Add-ons</addons>",
+    "openMainMenu": "Hauptmenü öffnen"
   },
   "field": {
     "mode": "Modus",
@@ -58,21 +57,16 @@
     "modesFailed": "Modi konnten nicht geladen werden",
     "retry": "Nochmal",
     "loadingModes": "Modi werden geladen…",
-    "modeInfo": "Der Modus, in dem das Spiel startet. Jeder Modus merkt sich seine eigenen Einstellungen, und du kannst im Spiel wechseln.",
     "map": "Map",
-    "mapInfo": "Zuletzt gespielte Maps und Favoriten kommen zuerst, dann Maps für diesen Modus. Öffne die Liste und tippe, um zu suchen.",
     "timeLimit": "Zeitlimit",
-    "timeLimitInfo": "Wie lange eine Map läuft, bevor die nächste kommt. Bei „Keins“ läuft sie, bis du wechselst.",
     "asMode": "Wie im Modus",
     "none": "Keins",
     "noBots": "Keine",
     "minutes": "{{n}} Min.",
     "friendlyFire": "Friendly Fire",
-    "friendlyFireInfo": "An: Kugeln und Granaten verletzen dein eigenes Team.",
     "off": "Aus",
     "on": "An",
     "bots": "Bots",
-    "botsInfo": "Wie viele Bots mitspielen. Jeder belegt einen Slot, also lass Platz für Freunde.",
     "difficulty": "Bot-Schwierigkeit",
     "difficultyInfo": "Wie schlau die Bots sind: wie aufmerksam, ihre Taktik, wie sie als Team zusammenspielen. Aim und Reaktion kommen vom Bot-Stil. „Schwer“ passt zu den meisten Bot-Stilen.",
     "level": {
@@ -82,11 +76,25 @@
       "expert": "Experte"
     },
     "style": "Bot-Stil",
-    "styleInfo": "Wie die Bots zielen, reagieren und sich verhalten: von Anfängern bis verdächtig gut. „Gemischte Lobby“ gibt jedem Bot sein eigenes Level, wie auf einem echten Server."
+    "styleGroup": {
+      "1": "Locker",
+      "2": "Wie ein echter Server",
+      "3": "Gute Spieler",
+      "4": "Sehr schwer"
+    },
+    "botsSame": "Wie unter <bots>Bots</bots> · Änderungen greifen, wenn du ein Spiel startest"
+  },
+  "rules": {
+    "line": "Regeln: {{time}}, {{fire}}",
+    "asMode": "Zeitlimit des Modus",
+    "noLimit": "kein Zeitlimit",
+    "fireOn": "Friendly Fire an",
+    "fireOff": "Friendly Fire aus"
   },
   "jump": {
     "title": "Direkt loslegen",
-    "note": "Startet sofort mit den Einstellungen oben."
+    "note": "Startet sofort mit den Einstellungen oben.",
+    "noneForMode": "Noch keine Maps für {{mode}}. <link>Hol dir Maps</link>, die dafür gemacht sind."
   },
   "live": {
     "changingMap": "Map wird zu {{map}} gewechselt…",
@@ -98,9 +106,14 @@
     "playIt": "Spielen",
     "loadingPreset": "Preset „{{name}}“ wird geladen…",
     "gameMode": "Spielmodus",
+    "switchMode": "Modus wechseln…",
     "reloads": "Ein Wechsel lädt die Map neu.",
     "changeMapAsk": "Map zu {{map}} wechseln? Alle Spieler wechseln mit.",
-    "changeMap": "Map wechseln"
+    "changeMap": "Map wechseln",
+    "keyOverlay": "Im Spiel öffnet {{key}} das Overlay: Bots, Befehle, die Runde und Maps, ohne das Spiel zu verlassen. <link>Einstellungen › Overlay</link>",
+    "keyMenu": "Im Spiel öffnet {{key}} das Ingame-Menü von Loner-Strike. <link>Einstellungen › Overlay</link>",
+    "keyTaken": "{{key}} macht in deinem Spiel schon „{{cmd}}“, also hat das Overlay noch keine Taste: <link>Wähl eine andere unter Einstellungen › Overlay</link>.",
+    "keyOff": "Die Overlay-Taste ist aus: Sag im Spiel /overlay oder <link>schalte die Taste unter Einstellungen › Overlay ein</link>."
   },
   "maps": {
     "recent": "Zuletzt gespielt",
@@ -110,14 +123,20 @@
     "forThisMode": "Maps für diesen Modus",
     "search": "Maps suchen",
     "label": "Maps",
-    "noMatchGetMore": "Keine Map passt. Mehr findest du unter <link>Mehr holen</link>.",
+    "noMatchGetMore": "Keine Map passt. Mehr findest du unter <link>Maps holen</link>.",
     "favorite": "Favorit",
-    "recentShort": "Zuletzt"
+    "recentShort": "Zuletzt",
+    "otherMaps": "Andere Maps",
+    "showAll": "Alle Maps zeigen",
+    "includeZm": "Alte zm_-Escape-Maps einbeziehen",
+    "zmEscapeTag": "zm_-Escape",
+    "notForModeTry": "{{map}} ist nicht für {{mode}} gemacht und spielt sich darin vielleicht nicht gut. Probier <pick>{{other}}</pick>.",
+    "notForModeGet": "{{map}} ist nicht für {{mode}} gemacht und spielt sich darin vielleicht nicht gut. <link>Hol dir Maps</link>, die dafür gemacht sind."
   },
   "switch": {
     "noFavorites": "Noch keine Lieblings-Maps. Markiere Maps auf der <link>Maps-Seite</link> mit einem Stern.",
     "noRecent": "Noch keine Maps gespielt.",
-    "noMaps": "Noch keine Maps. Hol dir welche unter <link>Mehr holen</link>.",
+    "noMaps": "Noch keine Maps. Hol dir welche unter <link>Maps holen</link>.",
     "label": "{{mode}} spielen",
     "same": "Du spielst diesen Modus gerade. Wähle eine Map zum Wechseln.",
     "pick": "Wähle die Map, auf der du spielen willst. Der Modus merkt sich seine eigenen Einstellungen.",

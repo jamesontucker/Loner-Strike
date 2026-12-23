@@ -1,0 +1,54 @@
+{
+  "controls": {
+    "title": "Kontrole za Steam Deck",
+    "summary": "Podesi zadnje tastere za Loner-Strike menije, glas i kupovinu.",
+    "where": "U režimu Game Mode otvori Counter-Strike u biblioteci, izaberi ikonicu kontrolera, pa Edit Layout. Ako tvoj raspored još nema tastere tastature, kreni od Steam šablona Keyboard (WASD) and Mouse. Zatim podesi ove tastere, a ostale ostavi kako jesu:",
+    "button": "Dugme",
+    "key": "Taster",
+    "does": "Šta radi",
+    "rows": {
+      "l4": {
+        "button": "L4 (pozadi, gore levo)",
+        "key": "F3",
+        "does": "Loner-Strike meni: modovi, mape, botovi, meč"
+      },
+      "r4": {
+        "button": "R4 (pozadi, gore desno)",
+        "key": "F4",
+        "does": "Brzi meni"
+      },
+      "l5": {
+        "button": "L5 (pozadi, dole levo)",
+        "key": "K",
+        "does": "Drži za pričanje na glasovnom četu"
+      },
+      "r5": {
+        "button": "R5 (pozadi, dole desno)",
+        "key": "B",
+        "does": "Buy meni"
+      },
+      "dpad": {
+        "button": "D-pad gore, desno, dole, levo",
+        "key": "1 2 3 4",
+        "does": "Oružje i prvi izbori u menijima"
+      },
+      "lpad": {
+        "button": "Levi trackpad kao Radial Menu",
+        "key": "5 6 7 8 9 0 Y",
+        "does": "Ostali izbori u menijima (8 nazad, 9 još, 0 zatvori) i čet"
+      },
+      "view": {
+        "button": "Dugme View (levo od ekrana)",
+        "key": "Tab",
+        "does": "Tabela"
+      }
+    },
+    "chat": "Čet i /komande: pritisni Y za čet, pa Steam + X za tastaturu. Ukucaj, pa na njoj pritisni Enter.",
+    "rest": "Buy meni prima i klik trackpadom. Više u dokumentaciji."
+  },
+  "keyboard": {
+    "title": "Otvori Steam tastaturu kad dodirneš polje za tekst",
+    "note": "Na ekranu osetljivom na dodir. Steam + X je otvara bilo kad.",
+    "noteGameMode": "U režimu Game Mode i kad ga klikneš trackpadom. Steam + X je otvara bilo kad."
+  }
+}

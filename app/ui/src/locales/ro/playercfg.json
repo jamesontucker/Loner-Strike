@@ -194,5 +194,10 @@
     "saving": "Se salvează…"
   },
   "saved": "Salvat.",
+  "onDisk": {
+    "text": "Setările {{label}} s-au schimbat de când le-a citit pagina asta (jocul își salvează configul când se închide). O iei de la capăt cu setările noi sau îți păstrezi alegerile? Dacă îți salvezi alegerile, ele înlocuiesc ce s-a schimbat.",
+    "reload": "Folosește setările noi",
+    "keep": "Păstrează alegerile mele"
+  },
   "seeThrough": "Transparent"
 }

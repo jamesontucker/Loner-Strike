@@ -1,0 +1,143 @@
+{
+  "title": "Botvänner",
+  "row": {
+    "label": "Botvänner",
+    "change": "Ändra",
+    "hide": "Dölj",
+    "info": "Bottar du gillar eller har skapat (riktiga människor finns under ”Spela med vänner”). Bocka för vilka som följer med till den här matchen.",
+    "none": "Inga botvänner än. Lägg till en efter en match, eller skapa en på sidan ”Botfolk”.",
+    "count": "Följer med: {{count}} (max {{max}})",
+    "countNote": "Botvänner räknas in i antalet bottar: {{bots}} bottar betyder {{friends}} vänner och {{rest}} andra.",
+    "countOver": "Bara {{bots}} bottar i den här matchen: de {{bots}} första vännerna följer med (”Ta alltid med” först).",
+    "max": "8 vänner kan följa med samtidigt. Bocka ur en för att ta med en annan.",
+    "invite": "Ta med {{name}}",
+    "always": "Ta alltid med",
+    "alwaysInfo": "Följer med först när antalet bottar inte räcker till alla vänner.",
+    "team": "Lag för {{name}}",
+    "teams": {
+      "with": "Med dig",
+      "against": "Mot dig",
+      "random": "Slumpat"
+    },
+    "manage": "Hantera vänner",
+    "saving": "Sparar…"
+  },
+  "kinds": {
+    "bot": "Träffad i en match",
+    "made": "Skapad",
+    "real": "Baserad på en riktig spelare"
+  },
+  "last": {
+    "title": "Vilka som var med i din senaste match",
+    "note": "{{map}}, {{when}}. Lägg till en bot för att behålla den som vän.",
+    "kd": "Kills: {{kills}}, deaths: {{deaths}}",
+    "add": "Lägg till vän",
+    "adding": "Lägger till…",
+    "isFriend": "Vän",
+    "full": "Din lista är full (32). Ta bort en vän för att lägga till en annan.",
+    "added": "{{name}} är din vän nu.",
+    "likes": {
+      "high": "Gillar dig",
+      "mid": "Neutral",
+      "low": "Inget fan"
+    }
+  },
+  "unfriend": {
+    "tk": "{{name}} tog bort dig som vän efter för många teamkills.",
+    "insult": "{{name}} tog bort dig som vän efter för många förolämpningar.",
+    "dismiss": "OK"
+  },
+  "people": {
+    "tab": "Botvänner",
+    "loading": "Läser dina botvänner…",
+    "title": "Dina botvänner",
+    "note": "Vänner: {{count}} av {{max}}. Vänner spelar på sin egen nivå: inte bättre än någon annan med samma siffror.",
+    "empty": "Inga botvänner än. Lägg till bottar efter en match under ”Spela”, skriv /friend <namn> i spelet eller skapa en här.",
+    "remove": "Ta bort",
+    "removing": "Tar bort…",
+    "removeAsk": "Ta bort {{name}} från dina botvänner? Er gemensamma historik försvinner också. Boten kan fortfarande dyka upp som stammis.",
+    "removed": "{{name}} är inte din vän längre.",
+    "export": "Exportera",
+    "import": "Importera en vän",
+    "importing": "Importerar…",
+    "imported": "{{name}} är din vän nu.",
+    "history": "Matcher tillsammans: {{games}}, senast {{when}}",
+    "historyNone": "Inga matcher tillsammans än",
+    "make": "Skapa en vän",
+    "full": "Din lista är full (32 vänner).",
+    "mic": "Mic:",
+    "mics": {
+      "loves": "älskar att prata",
+      "sometimes": "ibland",
+      "rarely": "sällan",
+      "never": "aldrig (skriver)"
+    },
+    "micAuto": "Automatiskt ({{habit}})",
+    "micAutoPlain": "Automatiskt",
+    "micInfo": "Hur mycket den här vännen pratar i röstchatten i dina matcher i stället för att skriva. ”Prata eller skriva” på sidan ”Bottar” sätter den allmänna nivån; en vän som älskar micen pratar mycket mer än så, en blyg skriver mest. ”Automatiskt” går efter vem boten är: hur pratig, hur gammal och hur gärna den visar upp sig."
+  },
+  "make": {
+    "title": "Skapa en vän",
+    "note": "Ett spelarkort som i Career: {{budget}} poäng att fördela på aim, reflexer, nerver, lagspel och utility. Aggressivitet är gratis.",
+    "name": "Namn",
+    "kind": "Typ",
+    "kindMade": "Påhittad",
+    "kindReal": "Baserad på en riktig spelare",
+    "realRule": "Baserad på en riktig spelare: chatten bygger bara på personligheten och påstår aldrig något om den riktiga personen. Du ansvarar för den när du delar den.",
+    "arch": "Typ av person",
+    "archNone": "Slumpas fram från namnet",
+    "traits": "Egenskaper",
+    "traitAny": "Vilken som helst",
+    "pos": "Position",
+    "gun": "Vapen",
+    "left": "Poäng kvar: {{count}}",
+    "over": "Poäng över budgeten: {{count}}",
+    "add": "Lägg till vän",
+    "adding": "Sparar…",
+    "cancel": "Avbryt",
+    "added": "{{name}} är din vän nu."
+  },
+  "pos": {
+    "entry": "Entry",
+    "awp": "AWPer",
+    "support": "Support",
+    "lurk": "Lurker",
+    "anchor": "Anchor"
+  },
+  "stats": {
+    "aim": "Aim",
+    "reflexes": "Reflexer",
+    "nerve": "Nerver",
+    "teamwork": "Lagspel",
+    "utility": "Utility",
+    "aggression": "Aggressivitet"
+  },
+  "career": {
+    "recruitTitle": "Botvänner på provspel",
+    "recruitNote": "Dina vänner kan också provspela. Du känner dem, så deras siffror syns.",
+    "recruit": "Ta med till provspel",
+    "recruiting": "Sparar…",
+    "recruited": "{{name}} är med på provspelet.",
+    "there": "Med i den här Career",
+    "mark": "Vän",
+    "none": "Inga botvänner än. Skapa några på sidan ”Botfolk”.",
+    "ringerTitle": "Inhoppare",
+    "ringerNote": "En botvän hoppar in bara nästa kväll och går sedan hem.",
+    "ringerShort": "Du har för få startspelare: en inhoppare fyller luckan.",
+    "friend": "Vän",
+    "sitout": "Sitter över",
+    "pickFriend": "Välj en vän",
+    "pickSitout": "Välj vem som sitter över",
+    "bring": "Ta in en inhoppare",
+    "bringing": "Sparar…",
+    "brought": "{{name}} spelar nästa kväll som inhoppare.",
+    "playing": "{{name}} är din inhoppare nästa kväll.",
+    "satOut": "{{name}} sitter över.",
+    "sendHome": "Skicka hem",
+    "sending": "Sparar…",
+    "notNow": "En inhoppare gäller nästa scrim eller match, innan den börjar."
+  },
+  "errors": {
+    "unreachable": "Kunde inte nå appen."
+  }
+}

@@ -110,24 +110,30 @@
   },
   "botCommands": {
     "title": "Ano ang pwede mong sabihin sa mga bot",
-    "note": "Gumagana ang kahit anong salitang malapit dito, sa team chat, kapag naka-on ang “Sumasagot ang mga bot sa chat mo”. Magsimula sa pangalan ng bot para siya lang ang tanungin. Bawat bot ay nagdedesisyon ayon sa personalidad nito: baka hindi pansinin ng lurker ang call, baka bilhan ka ng AWP ng mayaman, at kadalasan may sumasagot. Naiintindihan ng mga bot ang utos sa Tagalog/Taglish (at sa English din).",
+    "note": "Gumagana ang kahit anong salitang malapit dito, sa team chat, kapag naka-on ang “Sinasagot ng bot ang chat mo”. Magsimula sa pangalan ng bot para siya lang ang tanungin. Kapag marami kayong tao, ang bot na tinawag sa pangalan ay nakikinig sa huling nagtanong, at hinahati nang pantay ang iba. Bawat bot ay nagdedesisyon ayon sa personalidad nito: baka hindi pansinin ng lurker ang call, baka bilhan ka ng AWP ng mayaman, at kadalasan may sumasagot. Naiintindihan ng mga bot ang utos sa Tagalog/Taglish (at sa English din).",
     "group": {
       "moving": "Paggalaw",
+      "time": "Gaano katagal",
+      "teamwork": "Teamwork",
       "buying": "Pagbili",
       "grenades": "Granada",
       "callouts": "Callouts",
       "bomb": "Ang bomba",
       "questions": "Mga tanong",
+      "games": "Mga laro",
       "fun": "Katuwaan lang"
     },
     "lines": {
-      "moving": "tara b, sugod a, hati tayo a, lahat mid, b dahan dahan, kunwari b, atras, bantay flank, sundan mo ko, trade mo ko, halika dito, hintay dito, wag na",
-      "buying": "eco, force, full buy, sino bibili sakin ng awp, pa-drop ng ak, akin na bomba",
-      "grenades": "pa-flash, flash mo long, smoke mo mid, nade mo sila",
+      "moving": "sundan mo ko, tara b, sugod sa a, rotate, dahan dahan b, kunwari b, atras, bantay flank, halika dito, hintay kayo dito, wait for my go, wag maingay, spread out, you go first, get out of my way, wag na",
+      "time": "hold b ng 2 minuto, hanggang ma-plant, hanggang matapos ang round, hanggang sabihin kong tigil",
+      "teamwork": "trade mo ko, boost mo ko, cover mo ako habang nagpaplant, wag sumilip hintayin mo ako, watch that door, hold your fire, mahina na, protect Nap, let me clutch",
+      "buying": "eco, force tayo, full buy, sino bibili sakin ng awp, pa-drop ng ak, buy armor, pick up that gun, switch to your pistol, save your gun",
+      "grenades": "flash mo ko, can you guys flash the bomb site, smoke mo mid, buy flashes, flash b when we get to the tunnel",
       "callouts": "dalawa long, awp sa mid, lahat sila b, bomba sa b, isa short low na",
-      "bomb": "plant mo b, plant mo dito, defuse mo na, asan bomba",
+      "bomb": "plant sa b, don't plant yet, akin na bomba, guard the bomb, defuse na, nasaan bomba",
       "questions": "pera mo?, anong baril mo?, hp mo?, ilan kill mo?, may armor ka?, ilan pa sila?, asan sila?, asan ka?, sino may awp?, eco ba sila?",
-      "fun": "talon kayo, crouch spam, spray mo yung pader"
+      "games": "strat roulette, red light green light, simon says jump, knife tayo, karera tayo sa b, taguan, pistol lang next round",
+      "fun": "copy me, gawa kayo ng kalokohan, pila sa likod ko, bantay ka sakin, shoot at the sky, itapon nyo baril nyo, disco, sayaw, roast me, spray mo yung pader"
     }
   },
   "docs": {
@@ -268,6 +274,7 @@
     "notWorking": "Hindi gumagana: {{reason}}",
     "silentMac": "Walang tunog mula sa mikropono. Payagan ang Loner-Strike sa “System Settings > Privacy & Security > Microphone”, tapos i-off at i-on ulit ito.",
     "silentWindows": "Walang tunog mula sa mikropono. I-check na hindi ito naka-mute, at pinapayagan ng Windows ang mga app na gamitin ito (“Settings > Privacy > Microphone”).",
+    "noMic": "Walang mikropono sa computer na ito. Magsaksak ng isa (o headset), tapos i-off at i-on ulit ito. Habang wala pa, i-type ang mga utos mo sa mga bot.",
     "unsupported": "Gumagana ang voice command mula sa mikropono sa Windows at Mac app.",
     "noProgram": "Walang voice program ang kopyang ito ng Loner-Strike. Dapat itong maayos ng pag-reinstall ng app.",
     "key": "Key ng push to talk",
@@ -289,7 +296,8 @@
     "askFirst": "I-on ang voice command sa bot? Habang nagho-host ka ng game mula sa “Maglaro”, pinapakinggan ng Loner-Strike ang mikropono mo at ginagawang text ang sinasabi mo sa computer na ito. Walang tunog na itinatabi o ipinapadala kahit saan, at sarili mong boses lang ang naiintindihan.",
     "askFirstPtt": "Naglalagay ang push to talk ng key bind sa userconfig.cfg mo.",
     "askInstall": "Kailangan muna nito ang mga speech model ({{size}}), isang beses lang ini-install para sa computer na ito at shared sa voice ng mga server mo.",
-    "turnOn": "I-on"
+    "turnOn": "I-on",
+    "languageAndModel": "Wika at speech model"
   },
   "voiceChoice": {
     "language": "Wikang sinasalita mo",
@@ -302,9 +310,11 @@
     "baseInfo": "Mabilis: naririnig ang maikling linya sa wala pang isang segundo sa karamihan ng computer, at mas maliit ang download. Ang tamang pili para sa karamihan ng player.",
     "smallInfo": "Mas tumpak, lalo na kapag may ingay ng game sa background at sa mga wikang madalas mali ang Base, pero mga tatlong beses na mas mabagal at mas malaki ang download. Para sa malalakas na computer.",
     "smallSlow": "Sa computer na ito, baka ilang segundo bago marinig ng Small ang bawat linya. Mas mabilis ang Base.",
-    "recommended": "Rekomendado para sa PC na ito",
+    "recommended": "Rekomendado para sa computer na ito",
     "downloaded": "Na-download",
-    "notDownloaded": "Ida-download kapag pinili"
+    "notDownloaded": "Ida-download kapag pinili",
+    "baseShort": "Mabilis, bagay sa karamihan ng player",
+    "smallShort": "Mas tumpak, mga tatlong beses na mas mabagal"
   },
   "files": {
     "parts_one": "{{count}} parte",
@@ -402,6 +412,7 @@
     "stopRecPlain": "Ihinto ang recording",
     "record": "Mag-record ng demo",
     "more2": "Iba pa",
+    "controls": "Mga control sa game",
     "chooseMap": "Pumili ng map",
     "changeMapBtn": "Palitan ang map",
     "cancel": "Kanselahin",
@@ -429,6 +440,8 @@
       "8": "Video game music, on air mula pa 2003",
       "9": "Mga hit noong 2000s",
       "10": "Nu metal, mula Korn hanggang Linkin Park",
+      "11": "Rap at R&B ng 2000s, mula sa Generations, isang hip-hop station sa Paris",
+      "12": "Throwback R&B mula sa 90s at 2000s",
       "13": "Ambient at downtempo",
       "14": "Ambient na texture na walang beat",
       "15": "Instrumental hip-hop at future soul",

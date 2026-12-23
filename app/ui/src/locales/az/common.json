@@ -100,12 +100,14 @@
     "appUnreachableRetry": "Tətbiqə qoşulmaq alınmadı. Yenidən cəhd edin.",
     "addFailed": "Bu faylı əlavə etmək alınmadı.",
     "added": "Əlavə olundu",
-    "stillAdding": "Hələ əlavə olunur. Gedişatı «Daha çox» səhifəsində izləyin.",
+    "stillAdding": "Hələ əlavə olunur. Gedişatı «Xəritələr və daha çox» səhifəsində izləyin.",
     "lostComputer": "Loner-Strike ilə əlaqə kəsildi. Təkrarlanarsa, tətbiqi yenidən başladın.",
     "lostPhone": "Kompüterinizə qoşulmaq olmur. Onun açıq olduğunu və bu telefonla eyni Wi-Fi şəbəkəsində olduğunu yoxlayın.",
     "leaveAsk": "Dəyişiklikləri yadda saxlamadan çıxırsınız?",
     "leave": "Çıx",
-    "sending": "Göndərilir…"
+    "sending": "Göndərilir…",
+    "saveLeave": "Yadda saxla və çıx",
+    "saveLeaveFailed": "Hər şeyi yadda saxlamaq alınmadı. Dəyişiklikləriniz hələ buradadır."
   },
   "showAllMaps": "Bütün xəritələri göstər",
   "size": "Ölçü",
@@ -207,7 +209,55 @@
       "studio": "Oyun rejimləri studiyası",
       "plugins": "Plagin studiyası",
       "creatures": "Məxluq studiyası",
+      "weapons": "Silah studiyası",
+      "classes": "Sinif studiyası",
       "other": "başqa bir səhifə"
     }
+  },
+  "noGameHelp": {
+    "title": "Oyun tapılmadı",
+    "needs": "Loner-Strike sizin öz Counter-Strike 1.6 və ya Condition Zero nüsxənizlə işləyir, amma bu kompüterdə heç birini tapmadı.",
+    "store": "Steam-dən alın: <cs>Counter-Strike 1.6</cs> və ya <cz>Condition Zero</cz>. Quraşdırılandan sonra «Yenidən axtar» düyməsini basın.",
+    "mac": "Mac-da bu Windows versiyasıdır, CrossOver-də (<how>necə</how>).",
+    "lookAgain": "Yenidən axtar",
+    "looking": "Axtarılır…",
+    "choose": "Oyun qovluğunu seç",
+    "choosing": "Seçilir…",
+    "pickerFailed": "Qovluq seçicisini açmaq alınmadı.",
+    "unreachable": "Tətbiqə qoşulmaq alınmadı.",
+    "found": "Tapıldı. Yenidən axtarılır…",
+    "hint": "Qeyri-adi bir yerə, məsələn başqa Steam kitabxanasına və ya diskə quraşdırılıb? Half-Life qovluğunu seçin: içində cstrike və ya czero olanı.",
+    "onComputer": "Oyunu Loner-Strike işləyən kompüterdə qurun.",
+    "getIt": "Oyunu əldə et",
+    "stillNone": "Counter-Strike 1.6 və ya Condition Zero hələ də tapılmadı. Başqa Steam kitabxanasında və ya başqa diskdədirsə, onun Half-Life qovluğunu seçin."
+  },
+  "sexPick": {
+    "label": "Kişi və ya qadın",
+    "auto": "Avtomatik",
+    "man": "Kişi",
+    "woman": "Qadın",
+    "helpBots": "«Avtomatik» ada və «Botlar» səhifəsindəki «Kişilər və qadınlar» sürgüsünə görə seçir. Səs, çat və «AI ilə söhbət» buna uyğunlaşır.",
+    "helpFriend": "«Avtomatik» ada və «Kişilər və qadınlar» sürgüsünə, Career rejimində isə Career oyununun qarışığına görə seçir. Səs, çat və «AI ilə söhbət» buna uyğunlaşır.",
+    "helpCareer": "«Avtomatik» Career oyununun kişi və qadın qarışığına görə seçir. Səs, çat, «AI ilə söhbət» və mətnlər buna uyğunlaşır."
+  },
+  "modeGroups": {
+    "classic": "Klassik",
+    "dm": "Deathmatch",
+    "weapon": "Bir silahla",
+    "zombies": "Zombilər",
+    "survival": "Sağ qalma",
+    "movement": "Hərəkət",
+    "party": "Əyləncə",
+    "rpg": "RPG",
+    "more": "Digər rejimlər",
+    "moveTo": "Köçür",
+    "moveLabel": "{{mode}} rejimini köçür…",
+    "putBack": "Əvvəlki yerinə qaytar",
+    "onlyHere": "Yalnız bu kompüterdə",
+    "movedTo": "Bu kompüterdə {{mode}} rejimi bu qrupdadır: {{group}}.",
+    "putBackDone": "{{mode}} rejimi öz qrupuna qayıtdı.",
+    "yours": "Sizinkilər",
+    "community": "İcma",
+    "added": "Əlavə olunanlar"
   }
 }

@@ -1131,8 +1131,8 @@
     },
     "player~give_weapon": {
       "title": "Donner une arme",
-      "help": "Donne une arme et des balles de réserve à un joueur vivant. Ne fait rien pour un joueur mort, ou qui a déjà cette arme (le débogueur le signale). Le nom d'une arme peut être branché (depuis une table de données, par exemple) : ak47, deagle, knife…",
-      "more": "Donne l'arme avec des munitions de réserve. Un joueur qui a déjà une arme dans ce slot la reçoit quand même ; utilise d'abord « Retirer les armes » pour un équipement propre.",
+      "help": "Donne une arme et des balles de réserve à un joueur vivant : une arme de base, ou une arme personnalisée du Studio d'armes (lsw:nom). Ne fait rien pour un joueur mort, ni pour un joueur qui a déjà cette arme de base (le débogueur signale les deux cas). Le nom d'une arme peut être branché (depuis une table de données, par exemple) : ak47, deagle, knife, lsw:plasma_rifle…",
+      "more": "Une arme de base arrive avec le nombre de balles indiqué dans « Balles de réserve ». Une arme qu'il a déjà n'est pas redonnée : le jeu ajoute seulement un chargeur à ses balles de réserve, s'il y a de la place, comme quand on en ramasse une copie. Une autre arme pour le même slot est donnée en plus, il porte donc les deux : utilise d'abord « Retirer les armes » pour un équipement propre. Un bot ne reçoit pas une arme que ses paramètres de bot n'autorisent pas. Une arme personnalisée (lsw:nom, qui demande le plugin du Studio d'armes sur le serveur) prend son slot : ce qui s'y trouvait est jeté, et elle arrive avec son propre chargeur et ses balles de réserve réglés dans le Studio d'armes (« Balles de réserve » n'est pas utilisé) ; s'il l'a déjà, elle est remplacée par une neuve.",
       "example": "Quand un joueur apparaît, « Donner une arme » s'exécute.",
       "in": {
         "exec": {
@@ -9072,7 +9072,7 @@
     },
     "bots~goal": {
       "title": "Bots : objectif",
-      "help": "Donne aux bots quelque chose à faire sur une entité : la défendre ou la capturer, l'utiliser (maintenir UTILISER), la looter, ou y aller et tenir la position, avec une priorité (0-100), pendant quelques secondes, dans un rayon. Influence de la personnalité : 0, ils obéissent à la lettre ; 50, comme d'habitude ; 100, la personnalité et le niveau de chaque bot décident (un prudent peut refuser une mission risquée, un lent commence plus tard).",
+      "help": "Donne aux bots quelque chose à faire sur une entité : la défendre ou la capturer, l'utiliser (maintenir UTILISER), la looter, ou y aller et tenir la position, avec une priorité (0-100), pendant quelques secondes, dans un rayon. Ou traquer un joueur : branche-le sur « Sur », et ils le poursuivent où qu'il aille (celui qui est traqué, si c'est un bot, ne se traque pas lui-même). Influence de la personnalité : 0, ils obéissent à la lettre ; 50, comme d'habitude ; 100, la personnalité et le niveau de chaque bot décident (un prudent peut refuser une mission risquée, un lent commence plus tard).",
       "example": "Quand un round commence, « Bots : objectif » s'exécute.",
       "in": {
         "exec": {
@@ -9122,14 +9122,14 @@
         },
         "kind": {
           "label": "Objectif",
-          "help": "Au choix : La défendre, La capturer, L'utiliser, La looter, Y aller et tenir, La traquer (un joueur ou une créature, où qu'il aille).",
+          "help": "Au choix : La défendre, La capturer, L'utiliser, La looter, Y aller et tenir, Le traquer (un joueur, où qu'il aille).",
           "choices": {
             "defend": "La défendre",
             "capture": "La capturer",
             "use": "L'utiliser",
             "loot": "La looter",
             "go_hold": "Y aller et tenir",
-            "hunt": "La traquer (un joueur ou une créature, où qu'il aille)"
+            "hunt": "Le traquer (un joueur, où qu'il aille)"
           }
         },
         "prio": {
@@ -9186,21 +9186,22 @@
         },
         "kind": {
           "label": "Objectifs",
-          "help": "Au choix : Tous, Défendre, Capturer, Utiliser, Looter, Aller et tenir.",
+          "help": "Au choix : Tous, Défendre, Capturer, Utiliser, Looter, Aller et tenir, Traquer.",
           "choices": {
             "0": "Tous",
             "defend": "Défendre",
             "capture": "Capturer",
             "use": "Utiliser",
             "loot": "Looter",
-            "go_hold": "Aller et tenir"
+            "go_hold": "Aller et tenir",
+            "hunt": "Traquer"
           }
         }
       }
     },
     "bots~offer": {
       "title": "Bots : offre",
-      "help": "Indique aux bots que quelque chose ici peut être acheté ou utilisé contre un prix (un perk, un établi d'amélioration, une boîte mystère, un piège, un emplacement de tourelle) ; ils le prennent comme le ferait une personne, quand ils en ont les moyens et que c'est calme. Influence de la personnalité : 0, ils obéissent à la lettre ; 50, comme d'habitude ; 100, la personnalité et le niveau de chaque bot décident (un prudent peut refuser une mission risquée, un lent commence plus tard).",
+      "help": "Indique aux bots que quelque chose ici peut être acheté ou utilisé contre un prix (un perk, un établi d'amélioration, une boîte mystère, un piège, un emplacement de tourelle) ; ils le prennent comme le ferait un humain, quand ils en ont les moyens et que c'est calme. Ou quelque chose à utiliser avec E, ou un bonus à ramasser en passant dessus (sans prix : de la vie quand ils sont blessés, une arme quand ils n'ont pas d'arme principale, le reste selon son poids). Influence de la personnalité : 0, ils obéissent à la lettre ; 50, comme d'habitude ; 100, la personnalité et le niveau de chaque bot décident (un prudent peut refuser une mission risquée, un lent commence plus tard).",
       "example": "Quand un round commence, « Bots : offre » s'exécute.",
       "in": {
         "exec": {
@@ -9467,6 +9468,53 @@
             "greedy": "Avide",
             "skilled": "Doué",
             "novice": "Novice"
+          }
+        }
+      }
+    },
+    "bot~say": {
+      "title": "Bot : dire",
+      "help": "Fait dire une réplique à un bot dans le chat, à tout le monde ou seulement à son équipe. Branche « Formater le texte » ou une variable sur « Texte » pour la construire ; une « Valeur » branchée s'ajoute après le texte. Ne fait rien pour un humain. « Dit » vaut non quand la réplique n'est pas partie (chat des bots désactivé, ou trop de répliques en même temps).",
+      "more": "La réplique part avec le reste du chat du bot, donc elle est dite un instant plus tard, et un bot mort parle comme les morts. 120 caractères maximum ; les commandes de chat et les codes couleur ne passent jamais. Le paramètre de chat des bots de l'hôte compte : s'il est désactivé, les bots ne disent rien.",
+      "cost": "Un bot dit au plus une réplique toutes les 1,5 seconde, et tous les bots ensemble 5 d'un coup puis une par seconde. Au-delà, rien n'est dit. Après « Message du joueur », vérifie que le joueur n'est pas un bot, sinon les bots se répondent entre eux.",
+      "example": "Quand un joueur apparaît, « Bot : dire » s'exécute et son résultat est affiché.",
+      "in": {
+        "exec": {
+          "help": "Exécute ce nœud."
+        },
+        "bot": {
+          "label": "Bot",
+          "help": "Bot : un joueur. Nécessite un câble."
+        },
+        "text": {
+          "label": "Texte",
+          "help": "La réplique à dire. Laisse vide pour utiliser la valeur réglée sur le nœud."
+        },
+        "value": {
+          "label": "Valeur",
+          "help": "La valeur. Facultatif."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Continue une fois terminé."
+        },
+        "said": {
+          "label": "Dit",
+          "help": "Oui quand la réplique est partie."
+        }
+      },
+      "params": {
+        "text": {
+          "label": "Texte",
+          "help": "Texte : lettres, chiffres, espaces et ponctuation simple. Un câble branché sur le pin du même nom est prioritaire."
+        },
+        "chat": {
+          "label": "Chat",
+          "help": "Au choix : Tout le monde, Son équipe.",
+          "choices": {
+            "all": "Tout le monde",
+            "team": "Son équipe"
           }
         }
       }
@@ -19146,7 +19194,7 @@
         },
         "start": {
           "label": "Index de départ",
-          "help": "Un nombre de 0 à 7."
+          "help": "Un nombre de 0 à 31."
         }
       }
     },
@@ -19899,6 +19947,1436 @@
             "break": "Verre brisé",
             "lambda": "Lambda"
           }
+        }
+      }
+    },
+    "wpn~on_fire": {
+      "title": "Tir d'arme perso",
+      "help": "S'exécute quand une arme personnalisée (Studio d'armes) tire : le tireur, le nom de l'arme, et d'où part le tir et où il va. Laisse le nom de l'arme vide pour n'importe laquelle.",
+      "example": "« Tir d'arme perso » affiche dans la console du serveur ce qu'il renvoie.",
+      "out": {
+        "then": {
+          "help": "Continue une fois terminé."
+        },
+        "player": {
+          "label": "Tireur",
+          "help": "Tireur : un joueur."
+        },
+        "weapon": {
+          "label": "Arme",
+          "help": "Arme : du texte."
+        },
+        "pos": {
+          "label": "Bouche du canon",
+          "help": "Bouche du canon : une position ou une direction (X, Y, Z)."
+        },
+        "dir": {
+          "label": "Visée",
+          "help": "Visée : une position ou une direction (X, Y, Z)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Nom de l'arme",
+          "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
+        }
+      }
+    },
+    "wpn~on_alt_fire": {
+      "title": "Tir secondaire d'arme perso",
+      "help": "S'exécute quand le tir secondaire (clic droit) d'une arme personnalisée est utilisé : où vise celui qui la tient, et qui s'y trouve.",
+      "example": "« Tir secondaire d'arme perso » affiche dans la console du serveur ce qu'il renvoie.",
+      "out": {
+        "then": {
+          "help": "Continue une fois terminé."
+        },
+        "player": {
+          "label": "Joueur",
+          "help": "Le joueur."
+        },
+        "weapon": {
+          "label": "Arme",
+          "help": "Arme : du texte."
+        },
+        "pos": {
+          "label": "Point visé",
+          "help": "Point visé : une position ou une direction (X, Y, Z)."
+        },
+        "target": {
+          "label": "Cible visée",
+          "help": "Cible visée : une entité (un élément de la map)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Nom de l'arme",
+          "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
+        }
+      }
+    },
+    "wpn~on_hit": {
+      "title": "Impact d'arme perso",
+      "help": "S'exécute quand une balle, un projectile ou une chaîne d'une arme personnalisée touche un joueur ou tout ce qui peut subir des dégâts.",
+      "example": "« Impact d'arme perso » affiche dans la console du serveur ce qu'il renvoie.",
+      "out": {
+        "then": {
+          "help": "Continue une fois terminé."
+        },
+        "player": {
+          "label": "Tireur",
+          "help": "Tireur : un joueur."
+        },
+        "weapon": {
+          "label": "Arme",
+          "help": "Arme : du texte."
+        },
+        "victim": {
+          "label": "Touché",
+          "help": "Touché : une entité (un élément de la map)."
+        },
+        "pos": {
+          "label": "Point d'impact",
+          "help": "Point d'impact : une position ou une direction (X, Y, Z)."
+        },
+        "damage": {
+          "label": "Dégâts",
+          "help": "Dégâts : un nombre."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Nom de l'arme",
+          "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_land": {
+      "title": "Projectile déclenché",
+      "help": "S'exécute quand le projectile d'une arme personnalisée se déclenche (à l'impact, par minuterie, à distance) : où, la normale de la surface, et ce qu'il a touché.",
+      "example": "« Projectile déclenché » affiche dans la console du serveur ce qu'il renvoie.",
+      "out": {
+        "then": {
+          "help": "Continue une fois terminé."
+        },
+        "player": {
+          "label": "Propriétaire",
+          "help": "Propriétaire : un joueur."
+        },
+        "weapon": {
+          "label": "Arme",
+          "help": "Arme : du texte."
+        },
+        "proj": {
+          "label": "Projectile",
+          "help": "Projectile : une entité (un élément de la map)."
+        },
+        "pos": {
+          "label": "Position",
+          "help": "La position."
+        },
+        "normal": {
+          "label": "Normale",
+          "help": "Normale : une position ou une direction (X, Y, Z)."
+        },
+        "hit": {
+          "label": "Touché",
+          "help": "Touché : une entité (un élément de la map)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Nom de l'arme",
+          "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_touch": {
+      "title": "Contact de projectile",
+      "help": "S'exécute quand le projectile d'une arme personnalisée touche un joueur (avant qu'il se déclenche, se colle ou le traverse).",
+      "example": "« Contact de projectile » affiche dans la console du serveur ce qu'il renvoie.",
+      "out": {
+        "then": {
+          "help": "Continue une fois terminé."
+        },
+        "player": {
+          "label": "Propriétaire",
+          "help": "Propriétaire : un joueur."
+        },
+        "weapon": {
+          "label": "Arme",
+          "help": "Arme : du texte."
+        },
+        "proj": {
+          "label": "Projectile",
+          "help": "Projectile : une entité (un élément de la map)."
+        },
+        "victim": {
+          "label": "Contact",
+          "help": "Contact : une entité (un élément de la map)."
+        },
+        "pos": {
+          "label": "Position",
+          "help": "La position."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Nom de l'arme",
+          "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_bounce": {
+      "title": "Rebond de projectile",
+      "help": "S'exécute à chaque rebond du projectile d'une arme personnalisée (ou ricochet d'une balle).",
+      "example": "« Rebond de projectile » affiche dans la console du serveur ce qu'il renvoie.",
+      "out": {
+        "then": {
+          "help": "Continue une fois terminé."
+        },
+        "player": {
+          "label": "Propriétaire",
+          "help": "Propriétaire : un joueur."
+        },
+        "weapon": {
+          "label": "Arme",
+          "help": "Arme : du texte."
+        },
+        "proj": {
+          "label": "Projectile",
+          "help": "Projectile : une entité (un élément de la map)."
+        },
+        "pos": {
+          "label": "Position",
+          "help": "La position."
+        },
+        "normal": {
+          "label": "Normale",
+          "help": "Normale : une position ou une direction (X, Y, Z)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Nom de l'arme",
+          "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
+        }
+      }
+    },
+    "wpn~on_reload": {
+      "title": "Rechargement d'arme perso",
+      "help": "S'exécute quand une arme personnalisée commence à recharger, ou quand sa touche de rechargement est pressée (avec des comportements de rechargement).",
+      "example": "« Rechargement d'arme perso » affiche dans la console du serveur ce qu'il renvoie.",
+      "out": {
+        "then": {
+          "help": "Continue une fois terminé."
+        },
+        "player": {
+          "label": "Joueur",
+          "help": "Le joueur."
+        },
+        "weapon": {
+          "label": "Arme",
+          "help": "Arme : du texte."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Nom de l'arme",
+          "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
+        }
+      }
+    },
+    "wpn~on_equip": {
+      "title": "Arme perso sortie",
+      "help": "S'exécute quand un joueur sort une arme personnalisée.",
+      "example": "« Arme perso sortie » affiche dans la console du serveur ce qu'il renvoie.",
+      "out": {
+        "then": {
+          "help": "Continue une fois terminé."
+        },
+        "player": {
+          "label": "Joueur",
+          "help": "Le joueur."
+        },
+        "weapon": {
+          "label": "Arme",
+          "help": "Arme : du texte."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Nom de l'arme",
+          "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
+        }
+      }
+    },
+    "wpn~on_kill": {
+      "title": "Kill à l'arme perso",
+      "help": "S'exécute quand une arme personnalisée tue : le tueur, la victime et l'endroit où elle est tombée.",
+      "example": "« Kill à l'arme perso » affiche dans la console du serveur ce qu'il renvoie.",
+      "out": {
+        "then": {
+          "help": "Continue une fois terminé."
+        },
+        "player": {
+          "label": "Tueur",
+          "help": "Tueur : un joueur."
+        },
+        "weapon": {
+          "label": "Arme",
+          "help": "Arme : du texte."
+        },
+        "victim": {
+          "label": "Victime",
+          "help": "Victime : un joueur."
+        },
+        "pos": {
+          "label": "Position",
+          "help": "La position."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Nom de l'arme",
+          "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
+        }
+      }
+    },
+    "wpn~on_item": {
+      "title": "Objet perso utilisé",
+      "help": "S'exécute quand un objet du Studio d'armes est ramassé (objets au contact) ou utilisé depuis la poche (objets transportés).",
+      "example": "« Objet perso utilisé » affiche dans la console du serveur ce qu'il renvoie.",
+      "out": {
+        "then": {
+          "help": "Continue une fois terminé."
+        },
+        "player": {
+          "label": "Joueur",
+          "help": "Le joueur."
+        },
+        "weapon": {
+          "label": "Objet",
+          "help": "Objet : du texte."
+        },
+        "used": {
+          "label": "Utilisé depuis la poche",
+          "help": "Utilisé depuis la poche : oui ou non."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Nom de l'arme",
+          "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
+        }
+      }
+    },
+    "wpn~on_bought": {
+      "title": "Arme perso achetée",
+      "help": "S'exécute quand un joueur ou un bot achète une arme ou un objet personnalisé (Studio d'armes) : depuis le menu des armes, la console ou les achats du bot lui-même. Pas ses munitions, ni une arme reçue ou trouvée. Laisse le nom de l'arme vide pour n'importe laquelle.",
+      "example": "« Arme perso achetée » affiche dans la console du serveur ce qu'il renvoie.",
+      "out": {
+        "then": {
+          "help": "Continue une fois terminé."
+        },
+        "player": {
+          "label": "Joueur",
+          "help": "Le joueur."
+        },
+        "weapon": {
+          "label": "Arme",
+          "help": "Son nom dans le Studio d'armes, comme plasma_rifle."
+        },
+        "price": {
+          "label": "Prix",
+          "help": "Ce qu'il a payé (0 dans un mode où les armes sont gratuites)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Nom de l'arme",
+          "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
+        }
+      }
+    },
+    "wpn~held": {
+      "title": "Arme perso en main",
+      "help": "L'arme personnalisée (Studio d'armes) dans les mains d'un joueur : son nom, comme plasma_rifle. Texte vide pour une arme du jeu lui-même ou un joueur mort.",
+      "example": "Quand un joueur apparaît, « Arme perso en main » est lu et affiché dans la console du serveur.",
+      "in": {
+        "player": {
+          "label": "Joueur",
+          "help": "Le joueur. Nécessite un câble."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Arme",
+          "help": "Son nom dans le Studio d'armes ; vide s'il n'y en a pas."
+        }
+      }
+    },
+    "wpn~is_holding": {
+      "title": "Tient l'arme perso ?",
+      "help": "Cette arme personnalisée (Studio d'armes) est-elle dans les mains du joueur ? Laisse l'arme vide pour n'importe quelle arme personnalisée.",
+      "example": "Quand un joueur apparaît, « Tient l'arme perso ? » est lu et affiché dans la console du serveur.",
+      "in": {
+        "player": {
+          "label": "Joueur",
+          "help": "Le joueur. Nécessite un câble."
+        },
+        "weapon": {
+          "label": "Arme",
+          "help": "Arme : du texte. Laisse vide pour utiliser la valeur réglée sur le nœud."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "En main",
+          "help": "En main : oui ou non."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Arme",
+          "help": "Texte : lettres, chiffres, espaces et ponctuation simple. Un câble branché sur le pin du même nom est prioritaire."
+        }
+      }
+    },
+    "wpn~has": {
+      "title": "A l'arme perso ?",
+      "help": "Le joueur porte-t-il cette arme personnalisée (en main ou non), ou a-t-il cet objet dans sa poche ? Non pour un joueur mort.",
+      "example": "Quand un joueur apparaît, « A l'arme perso ? » est lu et affiché dans la console du serveur.",
+      "in": {
+        "player": {
+          "label": "Joueur",
+          "help": "Le joueur. Nécessite un câble."
+        },
+        "weapon": {
+          "label": "Arme",
+          "help": "Arme : du texte. Laisse vide pour utiliser la valeur réglée sur le nœud."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Possède",
+          "help": "Possède : oui ou non."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Arme",
+          "help": "Texte : lettres, chiffres, espaces et ponctuation simple. Un câble branché sur le pin du même nom est prioritaire."
+        }
+      }
+    },
+    "wpn~take": {
+      "title": "Retirer l'arme perso",
+      "help": "Retire une arme personnalisée à un joueur (ou tous les exemplaires d'un objet) ; ses autres armes restent. « Retirée » vaut non quand il ne l'avait pas, qu'il est mort, ou que les armes personnalisées ne tournent pas.",
+      "more": "Branche « Arme perso en main » sur « Arme » pour retirer ce qu'il a en main. Pour en donner une, utilise « Donner une arme ».",
+      "example": "Quand un joueur apparaît, « Retirer l'arme perso » s'exécute et son résultat est affiché.",
+      "in": {
+        "exec": {
+          "help": "Exécute ce nœud."
+        },
+        "player": {
+          "label": "Joueur",
+          "help": "Le joueur. Nécessite un câble."
+        },
+        "weapon": {
+          "label": "Arme",
+          "help": "Arme : du texte. Laisse vide pour utiliser la valeur réglée sur le nœud."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Continue une fois terminé."
+        },
+        "done": {
+          "label": "Retirée",
+          "help": "Oui quand il l'avait et qu'elle n'est plus là."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Arme",
+          "help": "Texte : lettres, chiffres, espaces et ponctuation simple. Un câble branché sur le pin du même nom est prioritaire."
+        }
+      }
+    },
+    "wpn~menu": {
+      "title": "Ouvrir le menu des armes",
+      "help": "Ouvre le menu des armes personnalisées pour un joueur, comme quand il écrit /weapons : celles que ce mode propose à son équipe. L'achat suit toujours les règles du mode (zone d'achat, temps d'achat, argent). « Ouvert » vaut non pour les bots, ou là où le mode n'en propose aucune.",
+      "more": "Les armes qu'il contient, c'est la liste « Armes » du mode (le panneau du mode, ou l'onglet Modes du Studio d'armes).",
+      "example": "Écrire /guns ou !guns ouvre le menu des armes personnalisées : le mot de ton mode pour ça, dans le réglage de « Commande de chat ».",
+      "in": {
+        "exec": {
+          "help": "Exécute ce nœud."
+        },
+        "player": {
+          "label": "Joueur",
+          "help": "Le joueur. Nécessite un câble."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Continue une fois terminé."
+        },
+        "opened": {
+          "label": "Ouvert",
+          "help": "Oui quand le menu s'est ouvert."
+        }
+      }
+    },
+    "cls~on_chosen": {
+      "title": "Classe choisie",
+      "help": "S'exécute quand la classe d'un joueur (Studio de classes) est appliquée : à chaque spawn avec une classe (choisie dans le menu ou attribuée par le mode), lors d'un choix ou d'un changeur de classe qui compte tout de suite, et avec « Définir la classe » (tout de suite pour un joueur vivant, au prochain spawn pour un mort). Un « Définir la classe » dans ce flux le relance. Laisse le nom de classe vide pour n'importe laquelle.",
+      "example": "« Classe choisie » affiche dans la console du serveur ce qu'il renvoie.",
+      "out": {
+        "then": {
+          "help": "Continue une fois terminé."
+        },
+        "player": {
+          "label": "Joueur",
+          "help": "Le joueur."
+        },
+        "class": {
+          "label": "Classe",
+          "help": "Classe : du texte."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Nom de classe",
+          "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
+        }
+      }
+    },
+    "cls~on_ability": {
+      "title": "Capacité utilisée",
+      "help": "S'exécute après qu'un joueur a utilisé une des capacités de sa classe (slot 1 à 16), avec sa touche, par un bot, ou avec « Utiliser une capacité ». Laisse le nom de classe vide pour n'importe laquelle.",
+      "example": "« Capacité utilisée » affiche dans la console du serveur ce qu'il renvoie.",
+      "out": {
+        "then": {
+          "help": "Continue une fois terminé."
+        },
+        "player": {
+          "label": "Joueur",
+          "help": "Le joueur."
+        },
+        "class": {
+          "label": "Classe",
+          "help": "Classe : du texte."
+        },
+        "slot": {
+          "label": "Slot",
+          "help": "Slot : un nombre."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Nom de classe",
+          "help": "Un nom, tel que la map ou le jeu le connaît (lettres, chiffres, _ . -)."
+        }
+      }
+    },
+    "cls~set": {
+      "title": "Définir la classe",
+      "help": "Donne tout de suite cette classe à un joueur (le nom du Studio de classes, comme medic) : sa vie, sa vitesse, son modèle, ses armes et ses capacités. Une classe vide lui retire sa classe. « Fait » vaut non quand gm_classes ne tourne pas ou que cette classe n'existe pas.",
+      "example": "Quand un joueur apparaît, « Définir la classe » s'exécute et son résultat est affiché.",
+      "in": {
+        "exec": {
+          "help": "Exécute ce nœud."
+        },
+        "player": {
+          "label": "Joueur",
+          "help": "Le joueur. Nécessite un câble."
+        },
+        "class": {
+          "label": "Classe",
+          "help": "Classe : du texte. Laisse vide pour utiliser la valeur réglée sur le nœud."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Continue une fois terminé."
+        },
+        "done": {
+          "label": "Fait",
+          "help": "Fait : oui ou non."
+        }
+      },
+      "params": {
+        "class": {
+          "label": "Classe",
+          "help": "Texte : lettres, chiffres, espaces et ponctuation simple. Un câble branché sur le pin du même nom est prioritaire."
+        }
+      }
+    },
+    "cls~get": {
+      "title": "Classe du joueur",
+      "help": "La classe actuelle d'un joueur (son nom, comme medic), ou un texte vide s'il n'en a pas.",
+      "example": "Quand un joueur apparaît, « Classe du joueur » est lu et affiché dans la console du serveur.",
+      "in": {
+        "player": {
+          "label": "Joueur",
+          "help": "Le joueur. Nécessite un câble."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Classe",
+          "help": "Classe : du texte."
+        }
+      }
+    },
+    "cls~is": {
+      "title": "Est de la classe ?",
+      "help": "La classe du joueur est-elle celle-ci ? Plusieurs noms séparés par des espaces : n'importe lequel.",
+      "example": "Quand un joueur apparaît, « Est de la classe ? » est lu et affiché dans la console du serveur.",
+      "in": {
+        "player": {
+          "label": "Joueur",
+          "help": "Le joueur. Nécessite un câble."
+        },
+        "class": {
+          "label": "Classe",
+          "help": "Classe : du texte. Laisse vide pour utiliser la valeur réglée sur le nœud."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Correspond",
+          "help": "Correspond : oui ou non."
+        }
+      },
+      "params": {
+        "class": {
+          "label": "Classe",
+          "help": "Texte : lettres, chiffres, espaces et ponctuation simple. Un câble branché sur le pin du même nom est prioritaire."
+        }
+      }
+    },
+    "cls~use_ability": {
+      "title": "Utiliser une capacité",
+      "help": "Utilise une des capacités de classe du joueur comme s'il appuyait sur sa touche (son cooldown et ses utilisations comptent). « Utilisée » vaut non quand elle est en cooldown, qu'il n'y a plus d'utilisations, ou qu'il n'a pas cette capacité.",
+      "example": "Quand un joueur apparaît, « Utiliser une capacité » s'exécute et son résultat est affiché.",
+      "in": {
+        "exec": {
+          "help": "Exécute ce nœud."
+        },
+        "player": {
+          "label": "Joueur",
+          "help": "Le joueur. Nécessite un câble."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Continue une fois terminé."
+        },
+        "ran": {
+          "label": "Utilisée",
+          "help": "Utilisée : oui ou non."
+        }
+      },
+      "params": {
+        "slot": {
+          "label": "Capacité",
+          "help": "Au choix : Capacité 1, Capacité 2, Capacité 3, Capacité 4, Capacité 5, Capacité 6, Capacité 7, Capacité 8, Capacité 9, Capacité 10, Capacité 11, Capacité 12, et 4 autres.",
+          "choices": {
+            "1": "Capacité 1",
+            "2": "Capacité 2",
+            "3": "Capacité 3",
+            "4": "Capacité 4",
+            "5": "Capacité 5",
+            "6": "Capacité 6",
+            "7": "Capacité 7",
+            "8": "Capacité 8",
+            "9": "Capacité 9",
+            "10": "Capacité 10",
+            "11": "Capacité 11",
+            "12": "Capacité 12",
+            "13": "Capacité 13",
+            "14": "Capacité 14",
+            "15": "Capacité 15",
+            "16": "Capacité 16"
+          }
+        }
+      }
+    },
+    "cls~reset_cooldown": {
+      "title": "Réinitialiser le cooldown de capacité",
+      "help": "Termine tout de suite le cooldown d'une capacité de classe d'un joueur (ou de toutes) : elle est de nouveau prête.",
+      "example": "Quand un joueur apparaît, « Réinitialiser le cooldown de capacité » s'exécute.",
+      "in": {
+        "exec": {
+          "help": "Exécute ce nœud."
+        },
+        "player": {
+          "label": "Joueur",
+          "help": "Le joueur. Nécessite un câble."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Continue une fois terminé."
+        }
+      },
+      "params": {
+        "slot": {
+          "label": "Capacité",
+          "help": "Au choix : Toutes, Capacité 1, Capacité 2, Capacité 3, Capacité 4, Capacité 5, Capacité 6, Capacité 7, Capacité 8, Capacité 9, Capacité 10, Capacité 11, et 5 autres.",
+          "choices": {
+            "0": "Toutes",
+            "1": "Capacité 1",
+            "2": "Capacité 2",
+            "3": "Capacité 3",
+            "4": "Capacité 4",
+            "5": "Capacité 5",
+            "6": "Capacité 6",
+            "7": "Capacité 7",
+            "8": "Capacité 8",
+            "9": "Capacité 9",
+            "10": "Capacité 10",
+            "11": "Capacité 11",
+            "12": "Capacité 12",
+            "13": "Capacité 13",
+            "14": "Capacité 14",
+            "15": "Capacité 15",
+            "16": "Capacité 16"
+          }
+        }
+      }
+    },
+    "cls~menu": {
+      "title": "Ouvrir le menu des classes",
+      "help": "Ouvre le menu des classes pour un joueur, comme quand il écrit /class : les classes du mode, choisies selon ses règles. « Ouvert » vaut non pour les bots, ou là où les joueurs ne choisissent pas (pas de classes, ou le mode les attribue).",
+      "more": "Les classes qu'il contient, et si un choix compte tout de suite ou au prochain spawn, c'est la liste « Classes » du mode. Son réglage « Comment les joueurs en obtiennent une » doit être le menu.",
+      "example": "Écrire /hero ou !hero ouvre le menu des classes : le mot de ton mode pour ça, dans le réglage de « Commande de chat ».",
+      "in": {
+        "exec": {
+          "help": "Exécute ce nœud."
+        },
+        "player": {
+          "label": "Joueur",
+          "help": "Le joueur. Nécessite un câble."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Continue une fois terminé."
+        },
+        "opened": {
+          "label": "Ouvert",
+          "help": "Oui quand le menu s'est ouvert."
+        }
+      }
+    },
+    "power~apply": {
+      "title": "Appliquer un pouvoir",
+      "help": "Applique un des pouvoirs du Studio de classes à un joueur vivant pendant quelques secondes : ralentissement, gel, brûlure, bouclier, vitesse, invisibilité et plus. Une « Force » de 0 donne la valeur habituelle. « Par » reçoit le kill pour la brûlure et le poison, et c'est de lui que le knockback éloigne. Le pouvoir prend fin à la mort et au prochain spawn.",
+      "more": "Ce que veut dire « Force » : pour Ralentissement, Vitesse et Gravité, c'est un multiple de la normale (0.5, c'est la moitié) ; pour Brûlure, Poison et Soin, de la vie par seconde ; pour Bouclier, la part d'un coup de face qu'il arrête (0 à 1) ; pour Bonus de dégâts, un multiple des dégâts ; pour Invisible, de 1 (invisible) à 255 (visible) ; pour Double saut, les sauts en plus ; pour Knockback, Escalade des murs et Jetpack, la puissance. Le knockback est immédiat, quoi que dise « Secondes ». Dans un mode avec des classes, la classe d'un joueur arrive 0,2 seconde après son spawn et efface les pouvoirs : pars de « Classe choisie » dans ce cas, pas de « Joueur apparu ».",
+      "example": "Quand un joueur apparaît, « Appliquer un pouvoir » s'exécute et son résultat est affiché.",
+      "in": {
+        "exec": {
+          "help": "Exécute ce nœud."
+        },
+        "player": {
+          "label": "Joueur",
+          "help": "Le joueur. Nécessite un câble."
+        },
+        "secs": {
+          "label": "Secondes",
+          "help": "Secondes : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
+        },
+        "strength": {
+          "label": "Force",
+          "help": "Force : un nombre. Laisse vide pour utiliser la valeur réglée sur le nœud."
+        },
+        "by": {
+          "label": "Par",
+          "help": "Par : un joueur. Facultatif."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Continue une fois terminé."
+        },
+        "done": {
+          "label": "Appliqué",
+          "help": "Appliqué : oui ou non."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Pouvoir",
+          "help": "Au choix : Ralentissement, Gel, Brûlure, Poison, Marque (lueur rouge), Knockback, Soin, Vitesse, Bouclier, Bonus de dégâts, Invisible, Gravité, et 3 autres.",
+          "choices": {
+            "slow": "Ralentissement",
+            "freeze": "Gel",
+            "burn": "Brûlure",
+            "poison": "Poison",
+            "mark": "Marque (lueur rouge)",
+            "knockback": "Knockback",
+            "heal": "Soin",
+            "speed": "Vitesse",
+            "shield": "Bouclier",
+            "power": "Bonus de dégâts",
+            "invisible": "Invisible",
+            "gravity": "Gravité",
+            "double_jump": "Double saut",
+            "wall_climb": "Escalade des murs",
+            "jetpack": "Jetpack"
+          }
+        },
+        "secs": {
+          "label": "Secondes",
+          "help": "Un nombre de 0.1 à 600. Un câble branché sur le pin du même nom est prioritaire."
+        },
+        "strength": {
+          "label": "Force",
+          "help": "Un nombre de 0 à 3000. Un câble branché sur le pin du même nom est prioritaire."
+        }
+      }
+    },
+    "power~clear": {
+      "title": "Retirer les pouvoirs",
+      "help": "Met fin à un pouvoir sur un joueur, ou à tous : venus de « Appliquer un pouvoir », d'une capacité de classe ou d'une arme personnalisée. Un pouvoir de classe qui dure jusqu'à la mort reste.",
+      "example": "Quand un joueur apparaît, « Retirer les pouvoirs » s'exécute.",
+      "in": {
+        "exec": {
+          "help": "Exécute ce nœud."
+        },
+        "player": {
+          "label": "Joueur",
+          "help": "Le joueur. Nécessite un câble."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Continue une fois terminé."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Pouvoir",
+          "help": "Au choix : Tous, Ralentissement, Gel, Brûlure, Poison, Marque (lueur rouge), Soin, Vitesse, Bouclier, Bonus de dégâts, Invisible, Gravité, et 3 autres.",
+          "choices": {
+            "all": "Tous",
+            "slow": "Ralentissement",
+            "freeze": "Gel",
+            "burn": "Brûlure",
+            "poison": "Poison",
+            "mark": "Marque (lueur rouge)",
+            "heal": "Soin",
+            "speed": "Vitesse",
+            "shield": "Bouclier",
+            "power": "Bonus de dégâts",
+            "invisible": "Invisible",
+            "gravity": "Gravité",
+            "double_jump": "Double saut",
+            "wall_climb": "Escalade des murs",
+            "jetpack": "Jetpack"
+          }
+        }
+      }
+    },
+    "power~has": {
+      "title": "A le pouvoir ?",
+      "help": "Ce pouvoir est-il actif sur le joueur en ce moment ? Venu de « Appliquer un pouvoir », d'une capacité de classe ou d'une arme personnalisée.",
+      "example": "Quand un joueur apparaît, « A le pouvoir ? » est lu et affiché dans la console du serveur.",
+      "in": {
+        "player": {
+          "label": "Joueur",
+          "help": "Le joueur. Nécessite un câble."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Possède",
+          "help": "Possède : oui ou non."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Pouvoir",
+          "help": "Au choix : Ralentissement, Gel, Brûlure, Poison, Marque (lueur rouge), Soin, Vitesse, Bouclier, Bonus de dégâts, Invisible, Gravité, Double saut, et 2 autres.",
+          "choices": {
+            "slow": "Ralentissement",
+            "freeze": "Gel",
+            "burn": "Brûlure",
+            "poison": "Poison",
+            "mark": "Marque (lueur rouge)",
+            "heal": "Soin",
+            "speed": "Vitesse",
+            "shield": "Bouclier",
+            "power": "Bonus de dégâts",
+            "invisible": "Invisible",
+            "gravity": "Gravité",
+            "double_jump": "Double saut",
+            "wall_climb": "Escalade des murs",
+            "jetpack": "Jetpack"
+          }
+        }
+      }
+    },
+    "hint~nearest": {
+      "title": "Spot d'indice le plus proche",
+      "help": "L'indice de la map de ce type le plus proche d'une position, et son orientation. Les spots sont les indices de la map (« Éditeur de maps » ou « Réparateur de nav », « Indices ») ; une map sans indices ne trouve rien.",
+      "more": "Un spot est à hauteur du sol : ajoute 36 à Z pour y placer un joueur. Un indice réservé à une équipe ne compte que pour elle ; un indice sans équipe compte pour les deux.",
+      "example": "Quand un round commence, « Spot d'indice le plus proche » est lu et affiché dans la console du serveur.",
+      "in": {
+        "pos": {
+          "label": "Position",
+          "help": "La position. Nécessite un câble."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Spot",
+          "help": "Spot : une position ou une direction (X, Y, Z)."
+        },
+        "yaw": {
+          "label": "Orientation",
+          "help": "Son orientation, en degrés (0 quand l'indice ne la précise pas)."
+        },
+        "found": {
+          "label": "Trouvé",
+          "help": "Trouvé : oui ou non."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Type",
+          "help": "Au choix : Spot de camp, Spot de sniper, Point de tenue, Bouton, Spot de base, Saut, S'accroupir, Zone à éviter.",
+          "choices": {
+            "camp": "Spot de camp",
+            "sniper": "Spot de sniper",
+            "hold": "Point de tenue",
+            "use": "Bouton",
+            "base": "Spot de base",
+            "jump": "Saut",
+            "duck": "S'accroupir",
+            "avoid": "Zone à éviter"
+          }
+        },
+        "team": {
+          "label": "Équipe",
+          "help": "Au choix : N'importe quelle équipe, Terroristes, Antiterroristes.",
+          "choices": {
+            "any": "N'importe quelle équipe",
+            "t": "Terroristes",
+            "ct": "Antiterroristes"
+          }
+        }
+      }
+    },
+    "hint~random": {
+      "title": "Spot d'indice au hasard",
+      "help": "Un des indices de la map de ce type, un différent à chaque lecture. Les spots sont les indices de la map (« Éditeur de maps » ou « Réparateur de nav », « Indices ») ; une map sans indices ne trouve rien.",
+      "more": "Garde le spot dans une variable quand tu as besoin deux fois du même. Un spot est à hauteur du sol : ajoute 36 à Z pour y placer un joueur.",
+      "example": "Quand un round commence, « Spot d'indice au hasard » est lu et affiché dans la console du serveur.",
+      "out": {
+        "out": {
+          "label": "Spot",
+          "help": "Spot : une position ou une direction (X, Y, Z)."
+        },
+        "found": {
+          "label": "Trouvé",
+          "help": "Trouvé : oui ou non."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Type",
+          "help": "Au choix : Spot de camp, Spot de sniper, Point de tenue, Bouton, Spot de base, Saut, S'accroupir, Zone à éviter.",
+          "choices": {
+            "camp": "Spot de camp",
+            "sniper": "Spot de sniper",
+            "hold": "Point de tenue",
+            "use": "Bouton",
+            "base": "Spot de base",
+            "jump": "Saut",
+            "duck": "S'accroupir",
+            "avoid": "Zone à éviter"
+          }
+        },
+        "team": {
+          "label": "Équipe",
+          "help": "Au choix : N'importe quelle équipe, Terroristes, Antiterroristes.",
+          "choices": {
+            "any": "N'importe quelle équipe",
+            "t": "Terroristes",
+            "ct": "Antiterroristes"
+          }
+        }
+      }
+    },
+    "hint~all": {
+      "title": "Tous les spots d'indice",
+      "help": "Tous les indices de la map de ce type, sous forme de tableau de positions (vide s'il n'y en a aucun). Les spots sont les indices de la map (« Éditeur de maps » ou « Réparateur de nav », « Indices ») ; une map sans indices ne trouve rien.",
+      "out": {
+        "out": {
+          "label": "Spots",
+          "help": "Spots : une liste de positions ou de directions (X, Y, Z)."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Type",
+          "help": "Au choix : Spot de camp, Spot de sniper, Point de tenue, Bouton, Spot de base, Saut, S'accroupir, Zone à éviter.",
+          "choices": {
+            "camp": "Spot de camp",
+            "sniper": "Spot de sniper",
+            "hold": "Point de tenue",
+            "use": "Bouton",
+            "base": "Spot de base",
+            "jump": "Saut",
+            "duck": "S'accroupir",
+            "avoid": "Zone à éviter"
+          }
+        },
+        "team": {
+          "label": "Équipe",
+          "help": "Au choix : N'importe quelle équipe, Terroristes, Antiterroristes.",
+          "choices": {
+            "any": "N'importe quelle équipe",
+            "t": "Terroristes",
+            "ct": "Antiterroristes"
+          }
+        }
+      }
+    },
+    "jail~on_warden": {
+      "title": "Chef désigné",
+      "help": "S'exécute quand un gardien devient le chef : tiré au sort, par /w ou en prenant la relève.",
+      "example": "« Chef désigné » affiche dans la console du serveur ce qu'il renvoie.",
+      "out": {
+        "then": {
+          "help": "Continue une fois terminé."
+        },
+        "player": {
+          "label": "Chef",
+          "help": "Chef : un joueur."
+        }
+      }
+    },
+    "jail~on_order": {
+      "title": "Ordre donné",
+      "help": "S'exécute quand les prisonniers reçoivent un ordre. « Chef » est vide quand c'est la prison qui l'a donné.",
+      "example": "« Ordre donné » affiche dans la console du serveur ce qu'il renvoie.",
+      "out": {
+        "then": {
+          "help": "Continue une fois terminé."
+        },
+        "player": {
+          "label": "Chef",
+          "help": "Chef : un joueur."
+        },
+        "order": {
+          "label": "Ordre",
+          "help": "freeday, stay, follow, goto, race, box, simon, redlight, react, hide ou none."
+        }
+      }
+    },
+    "jail~on_rebel": {
+      "title": "Prisonnier à abattre",
+      "help": "S'exécute quand un prisonnier devient à abattre : pour rébellion, ou éliminé d'un des jeux du chef.",
+      "example": "« Prisonnier à abattre » affiche dans la console du serveur ce qu'il renvoie.",
+      "out": {
+        "then": {
+          "help": "Continue une fois terminé."
+        },
+        "player": {
+          "label": "Prisonnier",
+          "help": "Prisonnier : un joueur."
+        },
+        "why": {
+          "label": "Raison",
+          "help": "Raison : du texte."
+        },
+        "game": {
+          "label": "Jeu perdu",
+          "help": "Jeu perdu : oui ou non."
+        }
+      }
+    },
+    "jail~on_freekill": {
+      "title": "Freekill commis",
+      "help": "S'exécute quand un gardien tue un prisonnier qui n'était pas à abattre.",
+      "example": "« Freekill commis » affiche dans la console du serveur ce qu'il renvoie.",
+      "out": {
+        "then": {
+          "help": "Continue une fois terminé."
+        },
+        "guard": {
+          "label": "Gardien",
+          "help": "Gardien : un joueur."
+        },
+        "victim": {
+          "label": "Prisonnier",
+          "help": "Prisonnier : un joueur."
+        }
+      }
+    },
+    "jail~on_lr_start": {
+      "title": "Début de dernière volonté",
+      "help": "S'exécute quand le duel du dernier prisonnier commence.",
+      "example": "« Début de dernière volonté » affiche dans la console du serveur ce qu'il renvoie.",
+      "out": {
+        "then": {
+          "help": "Continue une fois terminé."
+        },
+        "prisoner": {
+          "label": "Prisonnier",
+          "help": "Prisonnier : un joueur."
+        },
+        "guard": {
+          "label": "Gardien",
+          "help": "Gardien : un joueur."
+        },
+        "kind": {
+          "label": "Duel",
+          "help": "knife, deagle, scout, shotgun, s4s, guntoss, noscope, he, roulette ou race."
+        }
+      }
+    },
+    "jail~on_lr_end": {
+      "title": "Fin de dernière volonté",
+      "help": "S'exécute quand le duel d'une dernière volonté est terminé. « Gagnant » est vide quand personne n'a gagné.",
+      "example": "« Fin de dernière volonté » affiche dans la console du serveur ce qu'il renvoie.",
+      "out": {
+        "then": {
+          "help": "Continue une fois terminé."
+        },
+        "winner": {
+          "label": "Gagnant",
+          "help": "Gagnant : un joueur."
+        },
+        "loser": {
+          "label": "Perdant",
+          "help": "Perdant : un joueur."
+        },
+        "kind": {
+          "label": "Duel",
+          "help": "Duel : du texte."
+        }
+      }
+    },
+    "jail~on_cells": {
+      "title": "Cellules ouvertes",
+      "help": "S'exécute quand les cellules s'ouvrent. « Joueur » est celui qui les a ouvertes, ou vide.",
+      "example": "« Cellules ouvertes » affiche dans la console du serveur ce qu'il renvoie.",
+      "out": {
+        "then": {
+          "help": "Continue une fois terminé."
+        },
+        "player": {
+          "label": "Joueur",
+          "help": "Le joueur."
+        },
+        "how": {
+          "label": "Comment",
+          "help": "bot_press, human_press, menu, auto ou freeday."
+        }
+      }
+    },
+    "jail~warden": {
+      "title": "Chef actuel",
+      "help": "Le chef en vie, ou personne.",
+      "example": "Quand un round commence, « Chef actuel » est lu et affiché dans la console du serveur.",
+      "out": {
+        "out": {
+          "label": "Chef",
+          "help": "Chef : un joueur."
+        }
+      }
+    },
+    "jail~is_rebel": {
+      "title": "Est à abattre ?",
+      "help": "Ce prisonnier est-il à abattre ? Non pour les gardiens et les morts.",
+      "example": "Quand un joueur apparaît, « Est à abattre ? » est lu et affiché dans la console du serveur.",
+      "in": {
+        "player": {
+          "label": "Joueur",
+          "help": "Le joueur. Nécessite un câble."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "À abattre",
+          "help": "À abattre : oui ou non."
+        }
+      }
+    },
+    "jail~order": {
+      "title": "Donner un ordre",
+      "help": "Donne un ordre aux prisonniers au nom du chef, en ouvrant d'abord les cellules quand l'ordre en a besoin. « Position » est l'endroit pour « Allez à », « Course » et « 1, 2, 3, soleil » (non branché : là où regarde le chef). « Donné » vaut non sans round en cours, pendant une dernière volonté, ou sans chef (« Ouvrir les cellules » et « Freeday » marchent sans chef).",
+      "cost": "Un ordre par seconde au maximum.",
+      "example": "Quand un round commence, « Donner un ordre » s'exécute et son résultat est affiché.",
+      "in": {
+        "exec": {
+          "help": "Exécute ce nœud."
+        },
+        "pos": {
+          "label": "Position",
+          "help": "La position. Facultatif."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Continue une fois terminé."
+        },
+        "done": {
+          "label": "Donné",
+          "help": "Donné : oui ou non."
+        }
+      },
+      "params": {
+        "order": {
+          "label": "Ordre",
+          "help": "Au choix : Ouvrir les cellules, Freeday, Ne bougez plus, Suivez le chef, Allez à, Course, Boxe, Jacques a dit, 1, 2, 3, soleil, Le dernier à réagir, Cache-cache, Annuler l'ordre.",
+          "choices": {
+            "open": "Ouvrir les cellules",
+            "freeday": "Freeday",
+            "stay": "Ne bougez plus",
+            "follow": "Suivez le chef",
+            "goto": "Allez à",
+            "race": "Course",
+            "box": "Boxe",
+            "simon": "Jacques a dit",
+            "redlight": "1, 2, 3, soleil",
+            "react": "Le dernier à réagir",
+            "hide": "Cache-cache",
+            "none": "Annuler l'ordre"
+          }
+        }
+      }
+    },
+    "race~on_start": {
+      "title": "Course lancée",
+      "help": "S'exécute quand la course démarre.",
+      "example": "« Course lancée » affiche dans la console du serveur ce qu'il renvoie.",
+      "out": {
+        "then": {
+          "help": "Continue une fois terminé."
+        },
+        "laps": {
+          "label": "Tours",
+          "help": "Tours : un nombre."
+        },
+        "checkpoints": {
+          "label": "Checkpoints",
+          "help": "Checkpoints : un nombre."
+        }
+      }
+    },
+    "race~on_checkpoint": {
+      "title": "Checkpoint franchi",
+      "help": "S'exécute quand un coureur passe son checkpoint suivant.",
+      "example": "« Checkpoint franchi » affiche dans la console du serveur ce qu'il renvoie.",
+      "out": {
+        "then": {
+          "help": "Continue une fois terminé."
+        },
+        "player": {
+          "label": "Joueur",
+          "help": "Le joueur."
+        },
+        "number": {
+          "label": "Checkpoint",
+          "help": "Checkpoint : un nombre."
+        }
+      }
+    },
+    "race~on_lap": {
+      "title": "Tour terminé",
+      "help": "S'exécute quand un coureur termine un tour (le dernier aussi).",
+      "example": "« Tour terminé » affiche dans la console du serveur ce qu'il renvoie.",
+      "out": {
+        "then": {
+          "help": "Continue une fois terminé."
+        },
+        "player": {
+          "label": "Joueur",
+          "help": "Le joueur."
+        },
+        "lap": {
+          "label": "Tour",
+          "help": "Tour : un nombre."
+        }
+      }
+    },
+    "race~on_finish": {
+      "title": "Ligne d'arrivée franchie",
+      "help": "S'exécute quand un coureur franchit la ligne d'arrivée.",
+      "example": "« Ligne d'arrivée franchie » affiche dans la console du serveur ce qu'il renvoie.",
+      "out": {
+        "then": {
+          "help": "Continue une fois terminé."
+        },
+        "player": {
+          "label": "Joueur",
+          "help": "Le joueur."
+        },
+        "place": {
+          "label": "Position",
+          "help": "Position : un nombre."
+        },
+        "secs": {
+          "label": "Secondes",
+          "help": "Secondes : un nombre."
+        }
+      }
+    },
+    "race~on_end": {
+      "title": "Course terminée",
+      "help": "S'exécute quand la course est terminée. « Gagnant » est vide quand personne n'a fini.",
+      "example": "« Course terminée » affiche dans la console du serveur ce qu'il renvoie.",
+      "out": {
+        "then": {
+          "help": "Continue une fois terminé."
+        },
+        "player": {
+          "label": "Gagnant",
+          "help": "Gagnant : un joueur."
+        }
+      }
+    },
+    "race~place": {
+      "title": "Position dans la course",
+      "help": "La position d'un coureur, le tour où il en est et les checkpoints qu'il y a passés. 0 quand il ne court pas.",
+      "example": "Quand un joueur apparaît, « Position dans la course » est lu et affiché dans la console du serveur.",
+      "in": {
+        "player": {
+          "label": "Joueur",
+          "help": "Le joueur. Nécessite un câble."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Position",
+          "help": "Position : un nombre."
+        },
+        "lap": {
+          "label": "Tour",
+          "help": "Tour : un nombre."
+        },
+        "checkpoint": {
+          "label": "Checkpoints",
+          "help": "Checkpoints : un nombre."
+        }
+      }
+    },
+    "ze~on_first": {
+      "title": "Premier zombie choisi",
+      "help": "S'exécute pour chaque premier zombie quand l'infection commence.",
+      "example": "« Premier zombie choisi » affiche dans la console du serveur ce qu'il renvoie.",
+      "out": {
+        "then": {
+          "help": "Continue une fois terminé."
+        },
+        "player": {
+          "label": "Zombie",
+          "help": "Zombie : un joueur."
+        }
+      }
+    },
+    "ze~on_infected": {
+      "title": "Joueur infecté",
+      "help": "S'exécute quand un zombie infecte un humain. Pas pour les premiers zombies ni pour ceux qui reviennent.",
+      "example": "« Joueur infecté » affiche dans la console du serveur ce qu'il renvoie.",
+      "out": {
+        "then": {
+          "help": "Continue une fois terminé."
+        },
+        "player": {
+          "label": "Joueur",
+          "help": "Le joueur."
+        },
+        "attacker": {
+          "label": "Infecté par",
+          "help": "Infecté par : un joueur."
+        }
+      }
+    },
+    "ze~on_button": {
+      "title": "Bouton pressé par un humain",
+      "help": "S'exécute quand un humain appuie sur un des boutons de la map : appeler le véhicule, ouvrir une porte.",
+      "example": "« Bouton pressé par un humain » affiche dans la console du serveur ce qu'il renvoie.",
+      "out": {
+        "then": {
+          "help": "Continue une fois terminé."
+        },
+        "player": {
+          "label": "Joueur",
+          "help": "Le joueur."
+        },
+        "button": {
+          "label": "Bouton",
+          "help": "Bouton : une entité (un élément de la map)."
+        }
+      }
+    },
+    "ze~on_escape": {
+      "title": "Évasion ouverte",
+      "help": "S'exécute quand la fin de la map se déclenche et que plus personne ne revient. « Joueur » est celui qui l'a déclenchée, ou vide.",
+      "example": "« Évasion ouverte » affiche dans la console du serveur ce qu'il renvoie.",
+      "out": {
+        "then": {
+          "help": "Continue une fois terminé."
+        },
+        "player": {
+          "label": "Joueur",
+          "help": "Le joueur."
+        }
+      }
+    },
+    "ze~on_escaped": {
+      "title": "Évasion réussie",
+      "help": "S'exécute pour chaque humain qui s'en est sorti quand le round est gagné par l'évasion.",
+      "example": "« Évasion réussie » affiche dans la console du serveur ce qu'il renvoie.",
+      "out": {
+        "then": {
+          "help": "Continue une fois terminé."
+        },
+        "player": {
+          "label": "Joueur",
+          "help": "Le joueur."
+        }
+      }
+    },
+    "ze~on_end": {
+      "title": "Fin du round d'évasion",
+      "help": "S'exécute quand un round de Zombie Escape se termine : qui a gagné, et pourquoi.",
+      "example": "« Fin du round d'évasion » affiche dans la console du serveur ce qu'il renvoie.",
+      "out": {
+        "then": {
+          "help": "Continue une fois terminé."
+        },
+        "humans": {
+          "label": "Victoire des humains",
+          "help": "Victoire des humains : oui ou non."
+        },
+        "why": {
+          "label": "Raison",
+          "help": "Raison : du texte."
+        }
+      }
+    },
+    "ze~is_zombie": {
+      "title": "Est un zombie ?",
+      "help": "Ce joueur est-il un zombie en vie ?",
+      "example": "Quand un joueur apparaît, « Est un zombie ? » est lu et affiché dans la console du serveur.",
+      "in": {
+        "player": {
+          "label": "Joueur",
+          "help": "Le joueur. Nécessite un câble."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Zombie",
+          "help": "Zombie : oui ou non."
         }
       }
     }

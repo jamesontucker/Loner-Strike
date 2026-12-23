@@ -1,0 +1,143 @@
+{
+  "title": "Bothaverok",
+  "row": {
+    "label": "Bothaverok",
+    "change": "Módosítás",
+    "hide": "Elrejtés",
+    "info": "Botok, akiket kedvelsz vagy te készítettél (az igazi emberek a „Haverokkal” oldalon vannak). Pipáld ki, ki jön ebbe a játékba.",
+    "none": "Még nincs bothaverod. Adj hozzá egyet egy játék után, vagy készíts egyet az „Emberek” oldalon.",
+    "count": "{{count}} jön (legfeljebb {{max}})",
+    "countNote": "A bothaverok beleszámítanak a botszámba: {{bots}} bot = {{friends}} haver és {{rest}} másik bot.",
+    "countOver": "Csak {{bots}} bot van ebben a játékban: az első {{bots}} haver jön (a „Mindig jön” jelölésűek elsőként).",
+    "max": "Egyszerre 8 haver jöhet. Vedd ki a pipát valakinél, hogy mást hozhass.",
+    "invite": "Jöjjön: {{name}}",
+    "always": "Mindig jön",
+    "alwaysInfo": "Elsőként jön, ha kevés a bothely.",
+    "team": "Csapat – {{name}}",
+    "teams": {
+      "with": "Veled",
+      "against": "Ellened",
+      "random": "Véletlen"
+    },
+    "manage": "Haverok kezelése",
+    "saving": "Mentés…"
+  },
+  "kinds": {
+    "bot": "Játékban ismerkedtetek meg",
+    "made": "Saját készítésű",
+    "real": "Valódi játékosról mintázva"
+  },
+  "last": {
+    "title": "Kik voltak az utolsó játékodban",
+    "note": "{{map}}, {{when}}. Adj hozzá egy botot, hogy haverként megtartsd.",
+    "kd": "{{kills}} ölés, {{deaths}} halál",
+    "add": "Haver hozzáadása",
+    "adding": "Hozzáadás…",
+    "isFriend": "Haver",
+    "full": "Megtelt a listád (32). Törölj egy havert, hogy újat adhass hozzá.",
+    "added": "{{name}} mostantól a haverod.",
+    "likes": {
+      "high": "Kedvel",
+      "mid": "Semleges",
+      "low": "Nem rajong érted"
+    }
+  },
+  "unfriend": {
+    "tk": "{{name}} kitörölt a haverjai közül a sok teamkill miatt.",
+    "insult": "{{name}} kitörölt a haverjai közül a sok sértegetés miatt.",
+    "dismiss": "OK"
+  },
+  "people": {
+    "tab": "Bothaverok",
+    "loading": "Bothaverok betöltése…",
+    "title": "Bothavereid",
+    "note": "{{count}}/{{max}} haver. A haverok a saját szintjükön játszanak: semmivel sem jobbak, mint bárki más ugyanilyen számokkal.",
+    "empty": "Még nincs bothaverod. Adj hozzá botokat egy játék után a „Játék” oldalon, írd be játékban: /friend <név>, vagy készíts egyet itt.",
+    "remove": "Eltávolítás",
+    "removing": "Eltávolítás…",
+    "removeAsk": "Eltávolítod a bothavereid közül: {{name}}? A közös múltatok is törlődik. A bot attól még felbukkanhat törzsjátékosként.",
+    "removed": "{{name}} már nem a haverod.",
+    "export": "Exportálás",
+    "import": "Haver importálása",
+    "importing": "Importálás…",
+    "imported": "{{name}} mostantól a haverod.",
+    "history": "{{games}} közös játék, legutóbb: {{when}}",
+    "historyNone": "Még nem játszottatok együtt",
+    "make": "Haver készítése",
+    "full": "Megtelt a listád (32 haver).",
+    "mic": "Mikrofon:",
+    "mics": {
+      "loves": "imád dumálni",
+      "sometimes": "néha",
+      "rarely": "ritkán",
+      "never": "soha (gépel)"
+    },
+    "micAuto": "Automatikus ({{habit}})",
+    "micAutoPlain": "Automatikus",
+    "micInfo": "Mennyit beszél ez a haver hangchaten a játékaidban ahelyett, hogy gépelne. Az általános szintet a „Botok” oldal „Beszéd vagy gépelés” beállítása adja meg; aki imádja a mikrofont, jóval többet beszél ennél, a félénk többnyire gépel. Az „Automatikus” a személyiséghez igazodik: mennyire beszédes, hány éves, mennyire szeret villogni."
+  },
+  "make": {
+    "title": "Haver készítése",
+    "note": "Olyan játékoskártya, mint a Career módban: {{budget}} pont célzásra, reflexekre, idegekre, csapatjátékra és utilityre. Az agresszió ingyen van.",
+    "name": "Név",
+    "kind": "Típus",
+    "kindMade": "Kitalált",
+    "kindReal": "Valódi játékosról mintázva",
+    "realRule": "Valódi játékosról mintázva: a chat csak a személyiséget hozza, és soha nem állít semmit a valódi emberről. Ha megosztod, te felelsz érte.",
+    "arch": "Embertípus",
+    "archNone": "A névből sorsolva",
+    "traits": "Tulajdonságok",
+    "traitAny": "Bármi",
+    "pos": "Poszt",
+    "gun": "Fegyver",
+    "left": "Még {{count}} pont maradt",
+    "over": "{{count}} ponttal a pontkeret felett",
+    "add": "Haver hozzáadása",
+    "adding": "Mentés…",
+    "cancel": "Mégse",
+    "added": "{{name}} mostantól a haverod."
+  },
+  "pos": {
+    "entry": "Entry",
+    "awp": "AWP-s",
+    "support": "Support",
+    "lurk": "Lurker",
+    "anchor": "Anchor"
+  },
+  "stats": {
+    "aim": "Célzás",
+    "reflexes": "Reflexek",
+    "nerve": "Idegek",
+    "teamwork": "Csapatjáték",
+    "utility": "Utility",
+    "aggression": "Agresszió"
+  },
+  "career": {
+    "recruitTitle": "Bothaverok a próbajátékon",
+    "recruitNote": "A haverjaid is jöhetnek próbajátékra. Ismered őket, így látod a számaikat.",
+    "recruit": "Próbajátékra",
+    "recruiting": "Mentés…",
+    "recruited": "{{name}} ott van a próbajátékon.",
+    "there": "Ebben a Careerben",
+    "mark": "Haver",
+    "none": "Még nincs bothaverod. Készíts néhányat az „Emberek” oldalon.",
+    "ringerTitle": "Beugró",
+    "ringerNote": "Egy bothaver csak a következő estére ugrik be, aztán hazamegy.",
+    "ringerShort": "Nincs meg az öt kezdőd: egy beugró pótolja a hiányt.",
+    "friend": "Haver",
+    "sitout": "Kimarad",
+    "pickFriend": "Válassz havert",
+    "pickSitout": "Válaszd ki, ki marad ki",
+    "bring": "Beugró hívása",
+    "bringing": "Mentés…",
+    "brought": "{{name}} beugróként játssza a következő estét.",
+    "playing": "{{name}} a beugród a következő estére.",
+    "satOut": "{{name}} kimarad.",
+    "sendHome": "Hazaküldés",
+    "sending": "Mentés…",
+    "notNow": "Beugrót a következő scrimre vagy meccsre hívhatsz, mielőtt elkezdődik."
+  },
+  "errors": {
+    "unreachable": "Nem sikerült elérni az appot."
+  }
+}

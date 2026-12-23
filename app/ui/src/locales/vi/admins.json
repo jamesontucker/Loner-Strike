@@ -95,7 +95,7 @@
     "couldntLoadTheBans": "Không tải được danh sách ban."
   },
   "useBanAsk": {
-    "aTimedBanAlsoEnds": " Ban có thời hạn cũng hết khi server khởi động lại.",
+    "timedBanKept": " Ban vẫn còn qua các lần khởi động lại và cập nhật: Loner-Strike áp lại ban khi app đang mở.",
     "ban": "Ban",
     "banned": "Đã ban",
     "banForMinutes_other": "Ban {{player}} trong {{count}} phút? Nếu đang chơi, họ sẽ bị kick.",
@@ -119,13 +119,19 @@
     "unban": "Gỡ ban",
     "unbanning": "Đang gỡ ban…",
     "unban2": "Gỡ ban cho {{player}}?",
-    "nobodyIsBannedForGood": "Không ai bị ban vĩnh viễn.",
-    "bansForASetTime": "Ban có thời hạn kéo dài đến khi hết hạn hoặc server khởi động lại, nên không liệt kê ở đây. Muốn gỡ sớm, hãy khởi động lại game hoặc server.",
+    "nobodyIsBanned": "Không ai bị ban.",
+    "timedBansListed": "Ban có thời hạn hiện thời gian còn lại. Khởi động lại, cập nhật hay crash đều không làm hết ban: Loner-Strike áp lại ban khi app đang mở.",
+    "leftMinutes_other": "còn {{count}} phút",
+    "leftHours_other": "còn {{count}} giờ",
+    "leftDays_other": "còn {{count}} ngày",
+    "byName": " · bởi {{name}}",
     "moderatorsBanForUpTo": " Điều hành viên ban tối đa một tuần; admin hoặc chủ server mới gỡ được ban vĩnh viễn.",
     "unbanned": "Đã gỡ ban"
   },
   "playerHistory": {
     "playerHistory": "Lịch sử người chơi",
+    "bannedLeft": "Bị ban · {{left}}",
+    "unbanFirst": "Gỡ ban trước rồi mới cấp vai trò được.",
     "everyoneWhosJoinedNewestFirst": "Mọi người đã từng vào, mới nhất trước.",
     "everyoneWhosJoinedNewestFirst2": "Mọi người đã từng vào, mới nhất trước. Cấp vai trò, hoặc ban, chỉ bằng một cú nhấp.",
     "makeAnOwnerOwnersCan": "Cho {{name}} làm chủ server? Chủ server đổi được cài đặt server và chạy lệnh console.",

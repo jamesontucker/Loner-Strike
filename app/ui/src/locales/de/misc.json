@@ -110,24 +110,30 @@
   },
   "botCommands": {
     "title": "Was du den Bots sagen kannst",
-    "note": "Jede ähnliche Formulierung klappt, im Teamchat, wenn „Bots antworten im Chat“ an ist. Fang mit dem Namen eines Bots an, um nur diesen zu fragen. Jeder Bot entscheidet nach seiner Persönlichkeit: Ein Lurker ignoriert vielleicht einen Call, ein reicher kauft dir vielleicht die AWP, und meistens antwortet irgendwer. Die Bots verstehen Befehle auf Deutsch (und auf Englisch).",
+    "note": "Alles, was ungefähr so klingt, funktioniert im Team-Chat, wenn „Bots antworten im Chat“ an ist. Fang mit dem Namen eines Bots an, um nur ihn zu fragen. Bei mehreren Leuten hört ein benannter Bot auf den, der zuletzt gefragt hat, und der Rest wird gleichmäßig aufgeteilt. Jeder Bot entscheidet nach seiner Persönlichkeit: Ein Lurker ignoriert vielleicht einen Call, ein reicher kauft dir vielleicht die AWP, und meistens antwortet irgendwer.",
     "group": {
       "moving": "Bewegung",
+      "time": "Wie lange",
+      "teamwork": "Teamplay",
       "buying": "Kaufen",
       "grenades": "Granaten",
       "callouts": "Callouts",
       "bomb": "Die Bombe",
       "questions": "Fragen",
+      "games": "Spielchen",
       "fun": "Nur zum Spaß"
     },
     "lines": {
-      "moving": "go b, rush a, split a, alle mid, b langsam, fake b, zurück, flanke checken, folg mir, trade mich, komm her, warte hier, egal",
-      "buying": "eco, force, full buy, kauf mir mal ne awp, drop mir ne ak, gib mir die bombe",
-      "grenades": "flash für mich, flash long, smoke mid, nade die",
+      "moving": "folgt mir, geht b, rush a, rotiert, geht langsam b, fake b, zieht euch zurück, achtet auf die flanke, komm her, wartet hier, wartet auf mein go, seid leise, verteilt euch, geh du zuerst, geh mir aus dem weg, egal",
+      "time": "haltet b für 2 minuten, bis zum plant, den rest der runde, bis ich stopp sag",
+      "teamwork": "tradet mich, boostet mich, deckt mich beim planten, nicht peeken wartet auf mich, achtet auf die tür, nicht schießen, er is low, beschützt Nap, lasst mich clutchen",
+      "buying": "eco, force, full buy, kauft mir wer ne awp, drop mir ne ak, kauft armor, heb die waffe auf, nimm deine pistole, rette deine waffe",
+      "grenades": "flash für mich, könnt ihr den bombenplatz flashen, smoke mid, kauft flashes, flash b wenn wir am tunnel sind",
       "callouts": "zwei long, awp mid, alle b, bombe b, einer short, der ist low",
-      "bomb": "plant b, plant hier, geh defusen, wo ist die bombe",
+      "bomb": "plant b, noch nicht planten, gib mir die bombe, bewacht die bombe, geh defusen, wo is die bombe",
       "questions": "geld?, welche waffe?, hp?, wie viele kills?, hast du armor?, wie viele noch?, wo sind die?, wo bist du?, wer hat die awp?, haben die eco?",
-      "fun": "spring, duck spam, spray die wand an"
+      "games": "strat roulette, ochs am berg, simon sagt spring, messerkampf gegen mich, wettrennen nach b, verstecken, nächste runde nur pistolen",
+      "fun": "macht mich nach, macht was verrücktes, polonaise, seid meine bodyguards, schießt in den himmel, werft eure waffe weg, disco, tanzt, roastet mich, sprayt die wand an"
     }
   },
   "docs": {
@@ -268,6 +274,7 @@
     "notWorking": "Funktioniert nicht: {{reason}}",
     "silentMac": "Kein Ton vom Mikrofon. Erlaube Loner-Strike unter Systemeinstellungen > Datenschutz & Sicherheit > Mikrofon und schalte das hier dann aus und wieder an.",
     "silentWindows": "Kein Ton vom Mikrofon. Prüf, dass es nicht stumm ist und Windows Apps den Zugriff erlaubt (Einstellungen > Datenschutz > Mikrofon).",
+    "noMic": "Auf diesem Computer wurde kein Mikrofon gefunden. Schließ eins an (oder ein Headset) und schalte das hier aus und wieder an. Bis dahin tippst du deine Befehle an die Bots.",
     "unsupported": "Sprachbefehle übers Mikrofon gibt es in den Apps für Windows und Mac.",
     "noProgram": "In dieser Loner-Strike-Kopie fehlt das Sprachprogramm. Die App neu zu installieren sollte helfen.",
     "key": "Push-to-Talk-Taste",
@@ -289,7 +296,8 @@
     "askFirst": "Bot-Sprachbefehle einschalten? Während du ein Spiel über „Spielen“ hostest, hört Loner-Strike dein Mikrofon und wandelt das Gesagte auf diesem Computer in Text um. Kein Ton wird gespeichert oder irgendwohin gesendet, und nur deine eigene Stimme wird verstanden.",
     "askFirstPtt": "Push-to-Talk legt eine Tastenbelegung in deiner userconfig.cfg an.",
     "askInstall": "Dafür braucht es zuerst die Sprachmodelle ({{size}}), einmal für diesen Computer installiert und mit dem Voice deiner Server geteilt.",
-    "turnOn": "Einschalten"
+    "turnOn": "Einschalten",
+    "languageAndModel": "Sprache und Sprachmodell"
   },
   "voiceChoice": {
     "language": "Sprache, die du sprichst",
@@ -302,9 +310,11 @@
     "baseInfo": "Schnell: versteht eine kurze Zeile auf den meisten Computern in deutlich unter einer Sekunde, und der kleinere Download. Die richtige Wahl für die meisten Spieler.",
     "smallInfo": "Genauer, vor allem mit Spielgeräuschen im Hintergrund und in Sprachen, bei denen Base oft danebenliegt, aber etwa dreimal langsamer und ein größerer Download. Für starke Computer.",
     "smallSlow": "Auf diesem Computer kann Small für jede Zeile ein paar Sekunden brauchen. Base ist schneller.",
-    "recommended": "Empfohlen für diesen PC",
+    "recommended": "Empfohlen für diesen Computer",
     "downloaded": "Heruntergeladen",
-    "notDownloaded": "Wird bei Auswahl geladen"
+    "notDownloaded": "Wird bei Auswahl geladen",
+    "baseShort": "Schnell, passt für die meisten",
+    "smallShort": "Genauer, etwa dreimal langsamer"
   },
   "files": {
     "parts_one": "{{count}} Teil",
@@ -402,6 +412,7 @@
     "stopRecPlain": "Aufnahme stoppen",
     "record": "Demo aufnehmen",
     "more2": "Mehr",
+    "controls": "Spielsteuerung",
     "chooseMap": "Map wählen",
     "changeMapBtn": "Map wechseln",
     "cancel": "Abbrechen",
@@ -429,6 +440,8 @@
       "8": "Videospielmusik, auf Sendung seit 2003",
       "9": "Hits der 2000er",
       "10": "Nu Metal, von Korn bis Linkin Park",
+      "11": "Rap und R&B der 2000er vom Pariser Hip-Hop-Sender Generations",
+      "12": "R&B-Klassiker aus den 90ern und 2000ern",
       "13": "Ambient und Downtempo",
       "14": "Ambient-Klangflächen ohne Beat",
       "15": "Instrumentaler Hip-Hop und Future Soul",

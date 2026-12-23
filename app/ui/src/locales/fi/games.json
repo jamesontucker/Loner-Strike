@@ -24,13 +24,13 @@
     "4": "Uusia pelaajia: hitaat reaktiot, sprayaavat ja ampuvat paljon ohi",
     "1": "Tyypillinen julkinen palvelin: muutama terävä pelaaja, useimmat keskivertoja, jotkut huonoja",
     "8": "Jokainen erilainen, aloittelijasta todella hyvään. Vakiopelaaja pitää tasonsa",
-    "9": "Kaverit LANeilla: kaikkia tasoja, paljon läppää, ja he pelaavat yhdessä",
-    "2": "Vankkoja pelaajia, jotka toimivat tiiminä",
+    "9": "Kaverit LANeilla: kaikkia tasoja, paljon läppää, ja he pelaavat yhdessä – kartoilla, joille et ole tehnyt omia taktiikoita, aikakauden yksinkertaisemmilla pelikirjoilla",
+    "2": "Vankkoja pelaajia, jotka toimivat tiiminä. Kartoilla, joille et ole tehnyt omia taktiikoita, he pelaavat aikakauden yksinkertaisempia pelikirjoja",
     "3": "Kokeneita: nopeita, tarkkoja, lyhyitä sarjoja",
     "10": "Hyvä tähtäys, hitaita ja järjestelmällisiä. Kemppaavat paljon ja puhuvat harvoin",
-    "5": "Todella hyviä ja keskittyneitä. Bunnyhoppaavat taistelujen välillä",
+    "5": "Todella hyviä ja keskittyneitä. Bunnyhoppaavat taistelujen välillä ja pelaavat aikakauden pro-pelikirjoja kartoilla, joille et ole tehnyt omia taktiikoita",
     "6": "Hakkeriserveri: kaikki huijaavat (wallhackit, aimbotit, spinbotit, triggerbotit), kukin omalla tavallaan",
-    "7": "Kaikki tapissa. Lähes jokainen lähelläsi lentävä luoti on headshot"
+    "7": "Kaikki tapissa. Lähes jokainen lähelläsi lentävä luoti on headshot, ja kartoilla, joille et ole tehnyt omia taktiikoita, he pelaavat aikakauden pro-pelikirjoja"
   },
   "botsNote": {
     "waiting": "Botit liittyvät, kun joku liittyy",

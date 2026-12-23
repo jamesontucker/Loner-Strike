@@ -194,5 +194,10 @@
     "saving": "Speichert…"
   },
   "saved": "Gespeichert.",
+  "onDisk": {
+    "text": "Die Einstellungen von {{label}} haben sich geändert, seit diese Seite sie gelesen hat (das Spiel speichert seine Config beim Schließen). Mit den neuen Einstellungen neu anfangen oder deine Auswahl behalten? Speicherst du deine Auswahl, ersetzt sie, was sich geändert hat.",
+    "reload": "Neue Einstellungen nutzen",
+    "keep": "Meine Auswahl behalten"
+  },
   "seeThrough": "Durchsichtig"
 }

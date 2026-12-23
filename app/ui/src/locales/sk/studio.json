@@ -408,7 +408,64 @@
     },
     "on": "Zap.",
     "playersTo": "do",
-    "detailsKind": "Podrobnosti · {{kind}}"
+    "detailsKind": "Podrobnosti · {{kind}}",
+    "weapons": {
+      "title": "Vlastné zbrane",
+      "help": "Čo tento režim ponúka zo Štúdia zbraní: na kúpu (cez /weapons: nákupné menu hry nové zbrane nevie zobraziť), dávané pri každom spawne, alebo vypnuté; prázdna cena alebo strana ponechá vlastnú hodnotu zbrane.",
+      "how": "Ako režim ponúka {{name}}",
+      "buy": "Na kúpu",
+      "spawn": "Každý spawn",
+      "off": "Vyp.",
+      "ownPrice": "vlastná cena",
+      "price": "Cena: {{name}}",
+      "side": "Kto môže mať {{name}}",
+      "ownSide": "Vlastná strana",
+      "both": "Obe",
+      "t": "Teroristi",
+      "ct": "Protiteroristi",
+      "add": "Pridať zbraň…",
+      "makeFirst": "Najprv vytvor zbrane v Štúdiu zbraní.",
+      "noneOn": "V tomto režime nie sú žiadne vlastné zbrane. Pridaj zbrane vytvorené v Štúdiu zbraní."
+    },
+    "classes": {
+      "title": "Triedy",
+      "none": "Pridaj triedy vytvorené v Štúdiu tried, ktoré má tento režim ponúkať. Bez nich režim nemá žiadne triedy.",
+      "pick": "Ako ju hráči dostanú",
+      "when": "Kedy",
+      "change": "Nový výber platí",
+      "pickWord": {
+        "menu": "Výber z menu",
+        "team": "Podľa tímu",
+        "random": "Náhodne",
+        "forced": "Určí režim"
+      },
+      "pickNote": {
+        "menu": "Každý hráč si vyberie z menu (/class ho znova otvorí).",
+        "team": "Každý hráč dostane prvú triedu uvedenú pre jeho tím.",
+        "random": "Každý hráč dostane náhodne jednu z týchto.",
+        "forced": "Nikto si nevyberá: triedy rozdávajú nody „Nastaviť triedu“ režimu."
+      },
+      "whenWord": {
+        "spawn": "Každý spawn",
+        "round": "Raz za kolo"
+      },
+      "changeWord": {
+        "next": "Pri ďalšom spawne",
+        "now": "Hneď"
+      },
+      "whoMay": "Kto si môže vybrať {{name}}",
+      "whoGets": "Kto dostane {{name}}",
+      "missing": "(nie je v tejto hre)",
+      "add": "Pridať triedu…",
+      "makeFirst": "Najprv vytvor triedy v Štúdiu tried."
+    },
+    "detailsWeapon": "Podrobnosti · Zbraň",
+    "thisWeapon": "Logika tejto zbrane",
+    "weaponLogicTitle": "Logika zbrane",
+    "weaponLogicNote": "Logika zbrane {{weapon}} (Štúdio zbraní). Nie je to režim: po skompilovaní sa načíta v každom režime a reaguje len na udalosti zbrane {{weapon}}, takže začína len od udalostí zbrane („Pri výstrele zbrane“, „Pri zásahu zbraňou“, „Pri dopade projektilu“…). Ide so zbraňou, keď ju zdieľaš alebo pošleš na server.",
+    "category": "Kategória",
+    "categoryNone": "Žiadna (v zozname „Ďalšie režimy“)",
+    "categoryNote": "Kde je režim uvedený v zoznamoch režimov a v Menu režimov. Ukladá sa s režimom, takže ide s ním aj pri zdieľaní."
   },
   "modelPointPicker": {
     "bone": "Kosť",
@@ -716,7 +773,10 @@
       "starterLibrary": "Štartovacia knižnica",
       "myLibrary": "Moja knižnica",
       "values": "Hodnoty",
-      "actions": "Akcie"
+      "actions": "Akcie",
+      "jailbreak": "Jailbreak",
+      "racing": "Preteky",
+      "zombieEscape": "Zombie Escape"
     },
     "itsFields": "Polia štruktúry {{name}}.",
     "favorites": "Obľúbené"
@@ -953,7 +1013,14 @@
     "runTheRealCompiler": "Spustiť na tento režim skutočný kompilátor, bez inštalácie a bez spustenia hry ({{mod}}B alebo F7)",
     "graphHasChanges": "Tento graf má neuložené zmeny. Aj tak začať nový?",
     "thisGraphHasChangesThatArent": "Tento graf má neuložené zmeny. Aj tak otvoriť ukážku?",
-    "crumb": "{{kind}}: {{name}}"
+    "crumb": "{{kind}}: {{name}}",
+    "weaponLogicRun": "Logika zbrane: „Kompilovať“ ju nainštaluje; zbraň vyskúšaj v hre",
+    "myWeaponLogic": "Logika zbrane",
+    "backToWeapon": "Späť do Štúdia zbraní",
+    "logicFor": "Logika pre {{name}}",
+    "publishWeaponLogic": "Logika zbrane sa publikuje so svojou zbraňou: použi „Publikovať…“ v Štúdiu zbraní.",
+    "publishFixFirst": "Najprv oprav problémy: „Publikovať“ režim skontroluje a potom ho zdieľa.",
+    "sendNo": "Štúdio herných režimov zatiaľ neposiela režimy na servery. „Inštalovať“ ho dá do tvojej vlastnej hry."
   },
   "tabBar": {
     "graphs": "Grafy",
@@ -1212,7 +1279,11 @@
     "countAll_one": "{{count}} režim",
     "countAll_few": "{{count}} režimy",
     "countAll_other": "{{count}} režimov",
-    "countShown": "{{shown}} z {{count}}"
+    "countShown": "{{shown}} z {{count}}",
+    "weaponLogic": "Logika zbraní",
+    "weaponLogicNote": "Tieto patria k zbraniam vytvoreným v Štúdiu zbraní. Nie sú to herné režimy: každá beží vždy, keď sa jej zbraň použije.",
+    "forWeapon": "Zbraň: {{name}}",
+    "openWeapon": "Otvoriť v Štúdiu zbraní"
   },
   "count": {
     "warnings_one": "{{count}} varovanie",
@@ -1366,7 +1437,7 @@
     },
     "quest": {
       "name": "The Quest Giver",
-      "blurb": "NPC ťa poprosí: nájdi jeho odkaz; prines ho späť a zaplatí. Príznaky na hráča, rozhovor a interaktívny objekt."
+      "blurb": "NPC ťa poprosí, nech nájdeš stratený odkaz; prines ho späť a zaplatí. Príznaky na hráča, rozhovor a interaktívny objekt."
     },
     "exampleName": "{{name}} (ukážka)",
     "tourName": "{{name}} (prehliadka)"
@@ -1485,5 +1556,31 @@
       "color": "Farba {{number}}",
       "event": "Udalosť {{number}}"
     }
+  },
+  "translations": {
+    "title": "Preklady",
+    "noTexts": "Zatiaľ žiadne správy, menu ani text v HUD.",
+    "none_one": "{{count}} text, ktorý hráči čítajú. Pridaj jazyky, aby si ho každý hráč čítal v jazyku svojej hry.",
+    "none_few": "{{count}} texty, ktoré hráči čítajú. Pridaj jazyky, aby si ich každý hráč čítal v jazyku svojej hry.",
+    "none_other": "{{count}} textov, ktoré hráči čítajú. Pridaj jazyky, aby si ich každý hráč čítal v jazyku svojej hry.",
+    "help": "Hráči čítajú režim v jazyku svojej hry. Čokoľvek nepreložené sa ukáže po anglicky.",
+    "count": "{{done}} z {{count}}",
+    "open": "Preložiť…",
+    "intro": "Napíš správy, text v HUD a menu režimu v iných jazykoch. Každý hráč ich číta v jazyku svojej hry; čo ostane prázdne, ukáže sa po anglicky. Text zostavený z hodnôt (Formátovať text, premenné) ostane taký, aký je.",
+    "language": "Jazyk",
+    "add": "Pridať jazyk…",
+    "remove": "Odobrať: {{lang}}",
+    "pickFirst": "Začni pridaním jazyka.",
+    "english": "Angličtina",
+    "in": "{{text}} ({{lang}})",
+    "unused_one": "{{count}} preklad je pre text, ktorý režim už nemá.",
+    "unused_few": "{{count}} preklady sú pre text, ktorý režim už nemá.",
+    "unused_other": "{{count}} prekladov je pre text, ktorý režim už nemá.",
+    "dropUnused": "Odstrániť ich",
+    "tooLong": "Príliš dlhé, aby to hra ukázala: {{bytes}} bajtov z {{max}} (písmená niektorých jazykov zaberajú 2 alebo 3). Skráť to.",
+    "note": "Inštalácia režimu ich zapíše do jeho herného slovníka. „Exportovať pre akýkoľvek server“ ho vezme so sebou.",
+    "done": "Hotovo",
+    "exportSaveFirst": "Najprv ulož režim.",
+    "exportButton": "Exportovať…"
   }
 }

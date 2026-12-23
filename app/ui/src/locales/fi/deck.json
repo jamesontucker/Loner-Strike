@@ -1,0 +1,54 @@
+{
+  "controls": {
+    "title": "Steam Deck -ohjaus",
+    "summary": "Aseta takapainikkeet Loner-Strike-valikoille, puheelle ja ostamiselle.",
+    "where": "Avaa pelitilassa (Game Mode) Counter-Strike kirjastostasi, valitse ohjainkuvake ja sitten Muokkaa asettelua (Edit Layout). Jos asettelussasi ei vielä ole näppäimistön näppäimiä, aloita Steamin Näppäimistö (WASD) ja hiiri -pohjasta. Aseta sitten nämä painikkeet ja jätä muut ennalleen:",
+    "button": "Painike",
+    "key": "Näppäin",
+    "does": "Mitä se tekee",
+    "rows": {
+      "l4": {
+        "button": "L4 (takana, ylhäällä vasemmalla)",
+        "key": "F3",
+        "does": "Loner-Strike-valikko: tilat, kartat, botit, ottelu"
+      },
+      "r4": {
+        "button": "R4 (takana, ylhäällä oikealla)",
+        "key": "F4",
+        "does": "Pikavalikko"
+      },
+      "l5": {
+        "button": "L5 (takana, alhaalla vasemmalla)",
+        "key": "K",
+        "does": "Puhu pohjassa pitämällä"
+      },
+      "r5": {
+        "button": "R5 (takana, alhaalla oikealla)",
+        "key": "B",
+        "does": "Ostovalikko"
+      },
+      "dpad": {
+        "button": "Ristiohjain ylös, oikealle, alas, vasemmalle",
+        "key": "1 2 3 4",
+        "does": "Aseet ja valikon ensimmäiset valinnat"
+      },
+      "lpad": {
+        "button": "Vasen kosketuslevy säteittäisenä valikkona (Radial Menu)",
+        "key": "5 6 7 8 9 0 Y",
+        "does": "Muut valikon valinnat (8 takaisin, 9 lisää, 0 sulje) ja chat"
+      },
+      "view": {
+        "button": "Näkymä-painike (näytön vasemmalla puolella)",
+        "key": "Tab",
+        "does": "Tulostaulu"
+      }
+    },
+    "chat": "Chat ja /komennot: paina Y avataksesi chatin ja sitten Steam + X avataksesi näppäimistön. Kirjoita ja paina sen Enteriä.",
+    "rest": "Ostovalikko toimii myös kosketuslevyn klikkauksella. Lisää ohjeissa."
+  },
+  "keyboard": {
+    "title": "Avaa Steamin näppäimistö, kun napautat tekstikenttää",
+    "note": "Kosketusnäytöllä. Steam + X avaa sen milloin tahansa.",
+    "noteGameMode": "Pelitilassa (Game Mode) myös, kun klikkaat kenttää kosketuslevyllä. Steam + X avaa sen milloin tahansa."
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "button": "Visual",
+  "title": "{{name}}: visual",
+  "you": "Você",
+  "close": "Fechar",
+  "opening": "Abrindo…",
+  "saving": "Salvando…",
+  "unreachable": "Não foi possível falar com o Loner-Strike. Tente de novo daqui a pouco.",
+  "photo": {
+    "title": "Foto",
+    "note": "A imagem mostrada para esta pessoa em todo o Career. Agora é a imagem do modelo dela.",
+    "noteOwn": "Sua própria foto, mostrada para esta pessoa em todo o Career.",
+    "change": "Trocar foto",
+    "default": "Usar a padrão",
+    "save": "Salvar foto",
+    "cancel": "Cancelar",
+    "saved": "Foto salva.",
+    "cleared": "De volta à imagem padrão.",
+    "cropNote": "Arraste a imagem para posicioná-la no quadrado e dê zoom se quiser. Ela fica em 256 x 256.",
+    "cropLabel": "O quadrado que fica",
+    "zoom": "Zoom",
+    "tooBig": "Essa imagem é grande demais. Escolha uma com menos de 20 MB.",
+    "notPicture": "Esse arquivo não é uma imagem PNG, JPG ou WebP.",
+    "tooManyPixels": "Essa imagem tem mais de 8192 pixels de lado. Escolha uma menor.",
+    "tooSmall": "Essa imagem é pequena demais. Escolha uma com pelo menos 16 pixels de lado.",
+    "unreadable": "Não foi possível ler essa imagem. Ela pode estar corrompida."
+  },
+  "model": {
+    "title": "Modelo",
+    "note": "O modelo de jogador que essa pessoa usa nas noites do Career, em cada lado. Todo mundo que entra na noite vê.",
+    "noteYou": "O modelo de jogador que você usa nas noites do Career, em cada lado. O jogo o coloca em você quando você dá spawn (numa noite co-op, no computador do host). Todo mundo que entra vê.",
+    "ct": "Lado CT",
+    "t": "Lado TR",
+    "ctLabel": "Modelo no lado CT",
+    "tLabel": "Modelo no lado TR",
+    "auto": "Automático",
+    "autoNote": "Automático: o modelo do clã para este lado, com o logo do clã quando ele tiver um.",
+    "stock": "Modelos do jogo",
+    "skins": "Estúdio de skins",
+    "custom": "Modelos personalizados",
+    "skinNote": "Uma skin de {{base}} feita no Estúdio de skins. Ela é usada com nome próprio, então o {{base}} original do jogo fica como está.",
+    "customNote": "Um modelo personalizado da pasta de modelos do seu jogo. O servidor de uma noite co-op recebe uma cópia.",
+    "missing": "{{pick}} não está mais instalado, então por enquanto fica no Automático. Escolha outro ou recoloque-o.",
+    "preview": "Prévia do modelo",
+    "previewAuto": "O Automático não tem prévia: é o que o clã estiver usando naquela noite.",
+    "opening": "Abrindo o modelo…"
+  },
+  "voice": {
+    "title": "Voz",
+    "you": "Sua voz é a sua: seu microfone.",
+    "noPack": "O pacote de vozes dos bots não está neste computador. Baixe-o na página Bots para escolher uma voz.",
+    "noteM": "Vozes para um homem que conversa em {{lang}}. Automático: o jogo escolhe uma que combine com o nome.",
+    "noteF": "Vozes para uma mulher que conversa em {{lang}}. Automático: o jogo escolhe uma que combine com o nome."
+  },
+  "named": {
+    "voiceNeedsSex": "Escolha Homem ou Mulher primeiro para escolher uma voz.",
+    "voiceReset": "A voz voltou para Automático: ela não combinava mais com Homem ou Mulher.",
+    "voiceNote": "Vozes para quem conversa em {{lang}} com as configurações atuais da página Bots.",
+    "voiceResetKind_one": "A voz de um bot nomeado voltou para Automático: ela não combinava mais com a idade do tipo de pessoa.",
+    "voiceResetKind_many": "As vozes de {{count}} bots nomeados voltaram para Automático: elas não combinavam mais com a idade do tipo de pessoa.",
+    "voiceResetKind_other": "As vozes de {{count}} bots nomeados voltaram para Automático: elas não combinavam mais com a idade do tipo de pessoa.",
+    "voiceResetAge": "A voz voltou para Automático: ela não combinava com a nova idade."
+  },
+  "micspam": {
+    "title": "Spam de mic",
+    "note": "Se a pessoa toca música ou spamma áudios no mic quando os spammers de mic estão ligados (Bots › Spammers de mic). Nos rounds valendo de uma partida é bem mais raro.",
+    "auto": "Pela personalidade",
+    "never": "Nunca",
+    "music": "Música",
+    "sound": "Áudios",
+    "saving": "Salvando…"
+  }
+}

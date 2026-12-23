@@ -34,6 +34,7 @@
     "acceptedAnInvite": "Принято приглашение",
     "madeAnInviteForA": "Создано приглашение для модератора",
     "typedInTheConsole": "Введено в консоль: {{command}}",
+    "changedTheChatCommands": "Изменены команды чата",
     "changedTheModesInThe": "Изменены режимы в голосовании за режим",
     "changedA5v5Match": "Изменён матч 5 на 5",
     "sent": "Отправлено: {{cmd}}",
@@ -52,7 +53,8 @@
     "mutedAPlayer": "Игроку дан мут",
     "setFor": "{{cvar}} = {{value}}, режим: {{mode}}",
     "setTo": "{{cvar}} = {{value}}",
-    "changedAModeSetting": "Изменена настройка режима"
+    "changedAModeSetting": "Изменена настройка режима",
+    "madeAChange": "Внесено изменение"
   },
   "controlRoute": {
     "serviceUrl": "Service URL",
@@ -194,7 +196,7 @@
     "useTheSharedByThis": "Использовать общий список «{{label}}» от {{servers}}? Список этого сервера заменится их списком.",
     "useTheSharedList": "Использовать общий список",
     "sAreReplacedWithThis": "Список «{{label}}» на {{server}} заменится списком этого сервера. Продолжить?",
-    "shareThe": "Сделать общим: {{label}}",
+    "shareThe": "Сделать общим список «{{label}}»",
     "shareAcrossServers": "Общий для серверов",
     "changesToTheHereAre": "Изменения в списке «{{label}}» здесь копируются на отмеченные серверы, а их изменения — сюда. Моды, плагины и другие настройки остаются раздельными.",
     "tickTheServersToShare": "Отметь серверы, с которыми делиться.",

@@ -134,5 +134,9 @@
   "textureCountMatchingMaps_one": "Мапуудад «{{query}}» хайлтад тохирох {{count}} текстур",
   "textureCountMatchingMaps_other": "Мапуудад «{{query}}» хайлтад тохирох {{count}} текстур",
   "mapsScopeSuffix": " · мапуудын дотроо агуулдаг текстурууд",
-  "andMore": "болон өөр {{count}}"
+  "andMore": "болон өөр {{count}}",
+  "no3d": "Энэ компьютер энд 3D зурж чадахгүй.",
+  "view3dStopped": "Энэ компьютер дээр 3D харагдац байн байн зогсож байна. Хийсэн ажил чинь аюулгүй.",
+  "tryAgain": "Дахин оролдох",
+  "resetView": "Харагдацыг буцаах"
 }

@@ -124,7 +124,6 @@
   "documentCouldntLoaded": "Tento dokument se nepodařilo načíst.",
   "fileReadSaveCopy": "Tento soubor je jen pro čtení: nejdřív ulož kopii do složky „Moje pluginy“ a pak to zkus",
   "tryGameSeeRun": "Vyzkoušej {{name}} ve své hře a uvidíš, jak tady běží. Ukážou se i starší řádky o něm.",
-  "tryMyGame": "Vyzkoušet v mé hře",
   "typeName": "Napiš název.",
   "useLettersNumbers": "Použij písmena, číslice, - a _.",
   "useLettersNumbersName": "V názvu použij jen písmena, číslice, - a _ (bez mezer).",
@@ -162,6 +161,8 @@
   "menuPlayersOpenGuns": "Menu, které hráči otevřou přes /guns a vybírají z něj.",
   "timer": "Časovač",
   "somethingEveryMinuteOnce": "Něco každou minutu a jednou 5 sekund po připojení hráče.",
+  "weaponTemplate": "Vlastní zbraň",
+  "weaponTemplateBlurb": "Reaguje na vlastní zbraně ze Studia zbraní: zásah, zabití a sebraný nebo použitý předmět.",
   "nameWord": "název",
   "fromIncludeFilesCount_one": "Z {{count}} include souboru ve tvé hře, loner.inc a ls_components.inc. {{nothing}}",
   "fromIncludeFilesCount_few": "Ze {{count}} include souborů ve tvé hře, loner.inc a ls_components.inc. {{nothing}}",
@@ -180,9 +181,8 @@
     "game": "Pluginy hry",
     "include": "Include soubory"
   },
-  "barInfo": "Uložení uchová předchozí verzi (Historie). Kompilace ho zkontroluje; „Vyzkoušet v mé hře“ ho dá do tvé hry a restartuje mapu. {{save}} ukládá, {{compile}} kompiluje.",
+  "barInfo": "Uložení uchová předchozí verzi (Historie). Kompilace ho zkontroluje; „Vyzkoušet ve hře“ ho dá do tvé hry a restartuje mapu. {{save}} ukládá, {{compile}} kompiluje.",
   "noHistory": "Zatím žádné dřívější verze: uchovávají se od prvního uložení souboru tady.",
-  "communityShareNote": "Komunita pluginy nebere. Plugin sdílíš tak, že jeho .sma zveřejníš na GameBanana nebo AlliedModders na vlastní pěst ({{show}} v nabídce „Další“). Pokud chceš sdílet režim tady, vytvoř ho ve <studio>Studiu herních režimů</studio>.",
   "wholePlugin": "celý plugin",
   "fromTemplate": "ze šablony",
   "guideWhat": {
@@ -260,5 +260,8 @@
   },
   "draftFiles_one": "{{count}} soubor pluginu",
   "draftFiles_few": "{{count}} soubory pluginů",
-  "draftFiles_other": "{{count}} souborů pluginů"
+  "draftFiles_other": "{{count}} souborů pluginů",
+  "publishNo": "Komunita pluginy nepřijímá: nic, co spouští kód, se tam nesdílí. Soubor .sma zveřejni na GameBanana nebo AlliedModders ručně („Zobrazit v…“ v nabídce „Další“), nebo udělej režim ve Studiu herních režimů a zveřejni ten.",
+  "sendNo": "Pluginy se odsud na servery neposílají: „Exportovat…“ vytvoří soubor, který tam dáš ručně.",
+  "exportMenuNote": "Soubor s pluginem, který můžeš někomu poslat nebo dát na server"
 }

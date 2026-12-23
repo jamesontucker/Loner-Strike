@@ -33,15 +33,47 @@
     "autoNote": "Zapyta, zanim cokolwiek zainstaluje.",
     "autoLabel": "Sprawdzaj aktualizacje przy starcie Loner-Strike"
   },
+  "overlay": {
+    "title": "Nakładka",
+    "note": "Loner-Strike nad twoją grą: Career, boty, rozkazy i mapy bez wychodzenia z gry.",
+    "onComputer": "Ustawienia nakładki są na komputerze, na którym działa Loner-Strike.",
+    "phoneNote": "Otwórz nakładkę na telefonie: włącz dostęp z telefonu w „Używaj na telefonie”, a potem zeskanuj kod QR. Dostęp z telefonu: {{state}}.",
+    "on": "włączony",
+    "off": "wyłączony",
+    "phoneLink": "Używaj na telefonie →",
+    "looks": "Jak to wygląda",
+    "looksNote": "Podgląd nakładki w grze i co gdzie działa (Windows, Mac, Linux).",
+    "looksLink": "Jak to wygląda →",
+    "moved": "„Jak to wygląda” pokazuje je na obrazku z gry; strona wieczoru meczowego w Career ma ten sam podgląd.",
+    "key": "Klawisz nakładki",
+    "keyPick": "Klawisz nakładki",
+    "keyNote": "Wciśnij {{key}} w grze uruchomionej z Loner-Strike albo na serwerze, do którego z niego dołączasz: nakładka się otworzy, a mysz będzie wolna. Wciśnij go znowu, Esc albo „Wróć do gry” lub kliknij w grę i grasz dalej. Loner-Strike samo przypisuje klawisz w userconfig.cfg gry; twoje inne bindy zostają bez zmian.",
+    "keyOff": "Wył.: żaden klawisz nie otwiera nakładki. Wpisz /overlay w grze albo zbinduj klawisz do ls_overlay ręcznie.",
+    "keyMenu": "Menu w grze jest włączone, więc ten klawisz otwiera menu.",
+    "keyTaken": "{{key}} robi już w twojej grze „{{cmd}}”, więc nie będzie otwierać nakładki. Wybierz inny klawisz."
+  },
+  "jump": {
+    "label": "Sekcje ustawień",
+    "new": "nowe",
+    "withNew": "{{part}} (nowe)",
+    "updateWaiting": "Czeka aktualizacja",
+    "groups": {
+      "general": "Ogólne",
+      "game": "Gra",
+      "online": "Online",
+      "data": "Dane i pomoc"
+    }
+  },
   "phone": {
     "title": "Używaj na telefonie",
     "note": "Steruj grą z telefonu w tej samej sieci Wi-Fi.",
     "access": "Dostęp z telefonu",
     "accessNote": "Połączyć się mogą tylko telefony, które zeskanują kod. Wyłącz to, gdy nie jest potrzebne.",
+    "ownNetwork": "Tylko w twojej własnej sieci, np. domowym Wi-Fi. Połączenie z telefonem nie jest szyfrowane, więc nie włączaj tego na LAN party, w kawiarni, szkole ani w żadnym innym wspólnym Wi-Fi: ktoś inny mógłby przechwycić kod logowania telefonu.",
     "qrAlt": "Kod QR, który otwiera Loner-Strike na telefonie",
     "scan": "Zeskanuj aparatem telefonu.",
     "orOpen": "Albo otwórz ten adres na telefonie i dodaj go do ekranu głównego:",
-    "firstVisit": "Przy pierwszej wizycie potrzebny jest kod (jest w kodzie QR). Potem telefon zostaje zalogowany.",
+    "firstVisit": "Przy pierwszej wizycie potrzebny jest kod (jest w QR). Potem telefon zostaje zalogowany, dopóki go używasz, i wylogowuje się po 30 dniach bez użycia.",
     "windowsPrivate": "Jeśli telefon nie może tego otworzyć, Windows może uważać tę sieć Wi-Fi za publiczną: w „Ustawienia > Sieć i Internet” otwórz swoje Wi-Fi i wybierz „Sieć prywatna”.",
     "macFirewall": "Jeśli Mac zapytał, czy Loner-Strike może przyjmować połączenia przychodzące, wybierz Pozwól. Żeby zmienić to później: Ustawienia systemowe > Sieć > Zapora.",
     "loadFailed": "Nie udało się wczytać dostępu z telefonu.",
@@ -57,6 +89,28 @@
     "changeFailed": "Nie udało się zmienić dostępu z telefonu.",
     "turningOn": "Włączanie dostępu z telefonu…",
     "turningOff": "Wyłączanie dostępu z telefonu…"
+  },
+  "access": {
+    "title": "Dostępność",
+    "colorVision": "Widzenie kolorów",
+    "colorVisionNote": "Kolory, które twoje oczy łatwo odróżnią, plus kształty i słowa wszędzie tam, gdzie wcześniej informował tylko kolor: wygrane i przegrane rundy, dobre i złe, kropki stanu, kolory drużyn i wykresy. Na tym komputerze i na telefonie.",
+    "cvOff": "Zwykłe kolory",
+    "cvOffNote": "Oliwkowe i złote kolory Loner-Strike.",
+    "cvDeut": "Czerwony-zielony (deuteranopia)",
+    "cvDeutNote": "Zielony i czerwony wyglądają podobnie. Najczęstszy rodzaj. Niebieski znaczy dobrze, pomarańczowy źle.",
+    "cvProt": "Czerwony-zielony (protanopia)",
+    "cvProtNote": "Czerwony wygląda ciemno i podobnie do zielonego. Niebieski znaczy dobrze, pomarańczowy źle.",
+    "cvTrit": "Niebieski-żółty (tritanopia)",
+    "cvTritNote": "Niebieski i zielony wyglądają podobnie, tak samo żółty i różowy. Turkusowy znaczy dobrze, czerwony źle.",
+    "preview": "Jak to wygląda:",
+    "wonLost": "wygrana, przegrana",
+    "running": "działa",
+    "trouble": "do sprawdzenia",
+    "good": "dobrze",
+    "bad": "źle",
+    "terrorists": "Terroryści",
+    "cts": "Antyterroryści",
+    "saving": "Zapisywanie widzenia kolorów…"
   },
   "app": {
     "title": "Aplikacja",
@@ -92,7 +146,19 @@
     "choosing": "Wybieranie…",
     "choosingFolder": "Wybieranie folderu…",
     "pickInfo": "Dla gry, której Loner-Strike sam nie znalazł, np. na innym dysku. Dodane foldery są na liście powyżej; Zapomnij tylko zdejmuje folder z listy i niczego nie kasuje.",
-    "added": "Dodano. Uruchom pełną instalację, żeby skonfigurować w nim grę."
+    "added": "Dodano. Uruchom pełną instalację, żeby skonfigurować w nim grę.",
+    "folders": "Foldery Half-Life, w których szuka Loner-Strike:",
+    "mapsTitle": "Mapy",
+    "autoRadar": "Rób radary dla map, które ich nie mają",
+    "autoRadarNote": "Mapa bez overview (widoku mapy z góry, który widzą widzowie) dostaje go w tle, narysowanego z mapy, a gracze wchodzący na twoje serwery pobierają go razem z mapą. Istniejący nigdy nie jest zastępowany.",
+    "autoRadarMaking": "Tworzenie radaru dla mapy {{map}}…",
+    "elsewhere": {
+      "title": "Szukasz ustawienia gry?",
+      "playercfg": "Celownik, mysz, klawisze, dźwięk i grafika: <link>Celownik i config</link> w sekcji Biblioteka.",
+      "play": "Boty, zasady rund i efekty w grach, które uruchamiasz: <bots>Boty</bots>, <rules>Zasady</rules> i <fun>Efekty</fun> w sekcji Graj.",
+      "server": "Ustawienia serwera dedykowanego: jego własna strona w sekcji Hostuj.",
+      "jump": "Możesz też wpisać nazwę ustawienia w „Przejdź do” ({{key}}): znajduje też pojedyncze ustawienia."
+    }
   },
   "serversDir": {
     "title": "Folder serwerów",
@@ -198,6 +264,7 @@
     "removeFailed": "Nie udało się usunąć Loner-Strike z {{game}}. Nic więcej nie zostało skasowane.",
     "deleting": "Kasowanie serwerów i danych aplikacji…",
     "done": "Wszystko usunięte. Loner-Strike się zamyka.",
+    "doneKept": "Usunięto wszystko, co należało do Loner-Strike.",
     "removing": "Usuwanie wszystkiego…",
     "quitting": "Zamykanie…",
     "left": "Reszta jest usunięta, ale tych nie dało się skasować. Skasuj je ręcznie:",
@@ -214,5 +281,122 @@
     "away": "Serwery na innych maszynach zostają bez zmian i dalej działają: {{servers}}. Żeby wyłączyć któryś z nich, najpierw usuń go w Serwerach.",
     "sure": "Rozumiem, że tego nie da się cofnąć",
     "cancel": "Anuluj"
+  },
+  "careerNotify": {
+    "title": "Career",
+    "note": "Chwile z Career na pulpicie tego komputera: wieczory meczowe, wiadomości, oferty. Kliknij powiadomienie, żeby otworzyć jego stronę.",
+    "saving": "Zapisywanie…",
+    "loading": "Wczytywanie powiadomień…",
+    "master": "Powiadomienia z Career",
+    "masterNote": "Przełącznik dla wszystkich naraz. Gdy jest wyłączony, nic z Career nie wyskakuje.",
+    "what": "Co powiadamia",
+    "whatNote": "Domyślne ustawienia wynikają z Żywego świata twojej Career ({{preset}}). Każde możesz przełączyć po swojemu.",
+    "presets": {
+      "focused": "Skupiony",
+      "standard": "Ożywiony",
+      "full": "Pełny"
+    },
+    "reset": "Przywróć domyślne",
+    "changed": "zmienione",
+    "kinds": {
+      "night": {
+        "name": "Wieczory meczowe",
+        "note": "Czas rzeczywisty: 30 minut przed wieczorem meczowym i gdy się zaczyna."
+      },
+      "sim": {
+        "name": "Zakończone symulowane wieczory",
+        "note": "Gdy twoje boty skończą pominięty wieczór, z wynikiem."
+      },
+      "message": {
+        "name": "Wiadomości z szatni",
+        "note": "Ktoś ze składu albo kanał klanu czeka na odpowiedź."
+      },
+      "scrim": {
+        "name": "Prośby o scrima",
+        "note": "Jakiś klan prosi o scrima w tym tygodniu."
+      },
+      "transfer": {
+        "name": "Podkupywanie i oferty transferowe",
+        "note": "Inny klan chce jednego z twoich graczy."
+      },
+      "results": {
+        "name": "Wyniki ligi",
+        "note": "Inne mecze ligi, rozegrane pod twoją nieobecność."
+      },
+      "taunt": {
+        "name": "Trash talk rywali",
+        "note": "Rywal rzuca trash talk na #find-a-scrim."
+      },
+      "cup": {
+        "name": "Zaproszenia na puchary",
+        "note": "Puchar weekendowy: dołączyć albo odpuścić."
+      },
+      "worlds": {
+        "name": "Kwalifikacja na {{worldLan}}",
+        "note": "Twój klan awansował na LAN {{worldLan}}."
+      },
+      "milestone": {
+        "name": "Trofea i nagrody",
+        "note": "Trofeum, tytuł, broń z grawerem albo decal za clutch."
+      }
+    },
+    "idle": "Własne tempo: przypomnienie, gdy czeka następny wieczór",
+    "idleNote": "Jedno delikatne „twój następny wieczór jest gotowy” po trzech dniach bez grania. Nigdy więcej niż raz na wieczór.",
+    "how": "Jak przychodzą",
+    "background": "Tylko gdy Loner-Strike jest w tle",
+    "backgroundNote": "To, na co już patrzysz w aplikacji, nigdy nie wyskakuje.",
+    "batch": "Grupuj",
+    "batchNote": "Kilka naraz przychodzi jako jedno: „3 nowe wiadomości na #ascension”.",
+    "quiet": "Godziny ciszy",
+    "quietNote": "W tych godzinach nic nie wyskakuje. To, co przyszło, pojawi się razem później.",
+    "from": "Od",
+    "to": "Do",
+    "inGame": "Nigdy, gdy jesteś w grze: czekają, aż z niej wyjdziesz.",
+    "keep": {
+      "tray": {
+        "title": "Trzymaj Loner-Strike w zasobniku, gdy aktywna jest Career w czasie rzeczywistym",
+        "note": "Wyłączone, dopóki tego nie włączysz. Zamknięcie okna wtedy je chowa zamiast zamykać aplikację, więc przypomnienia w czasie rzeczywistym dalej przychodzą. Nigdy nie startuje z komputerem i nigdy nie działa po wyjściu: ikona w zasobniku pokazuje twój następny wieczór i ma opcję Zakończ."
+      },
+      "menuBar": {
+        "title": "Trzymaj Loner-Strike na pasku menu, gdy aktywna jest Career w czasie rzeczywistym",
+        "note": "Wyłączone, dopóki tego nie włączysz. Zamknięcie okna wtedy je chowa zamiast zamykać aplikację, więc przypomnienia w czasie rzeczywistym dalej przychodzą. Nigdy nie startuje z Makiem i nigdy nie działa po wyjściu: ikona na pasku menu pokazuje twój następny wieczór i ma opcję Zakończ."
+      },
+      "unavailable": "Ten komputer nie może pokazać ikony w zasobniku (potrzebuje biblioteki AppIndicator, libayatana-appindicator3), więc zamknięcie okna dalej zamyka aplikację."
+    },
+    "permission": {
+      "askTitle": "macOS najpierw zapyta",
+      "ask": "macOS raz zapyta, czy Loner-Strike może pokazywać powiadomienia.",
+      "allow": "Pozwól na powiadomienia",
+      "asking": "Czekam na macOS…",
+      "deniedTitle": "macOS blokuje powiadomienia Loner-Strike",
+      "denied": "Włącz je w „Ustawienia systemowe › Powiadomienia › Loner-Strike”.",
+      "openSettings": "Otwórz Ustawienia systemowe",
+      "opening": "Otwieranie…"
+    },
+    "test": {
+      "title": "Wypróbuj",
+      "send": "Wyślij testowe powiadomienie",
+      "sending": "Wysyłanie…",
+      "sent": "Wysłano. Spójrz w róg ekranu."
+    },
+    "click": {
+      "windows": "Kliknij powiadomienie, żeby otworzyć jego stronę: na ekranie albo później w centrum powiadomień.",
+      "mac": "Kliknij powiadomienie, na banerze albo w Centrum powiadomień, żeby otworzyć jego stronę.",
+      "linux": "Kliknij powiadomienie, żeby otworzyć jego stronę, także z listy powiadomień, gdy Loner-Strike działa (na pulpitach, których powiadomienia przyjmują kliknięcia: GNOME, KDE i większość innych)."
+    },
+    "summary": "Powiadomienia: włączone {{on}} z {{all}} rodzajów.",
+    "summaryOff": "Powiadomienia są wyłączone.",
+    "open": "Ustawienia powiadomień"
+  },
+  "reminders": {
+    "title": "Przypomnienia",
+    "upNext": "Następne",
+    "next": "{{kind}} z {{vs}} na mapie {{map}}",
+    "nextAt": "{{when}}: {{kind}} z {{vs}} na mapie {{map}}",
+    "kinds": {
+      "match": "Wieczór meczowy",
+      "scrim": "Scrim",
+      "cup": "Runda pucharu"
+    }
   }
 }

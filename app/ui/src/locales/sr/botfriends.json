@@ -1,0 +1,143 @@
+{
+  "title": "Drugari-botovi",
+  "row": {
+    "label": "Drugari-botovi",
+    "change": "Promeni",
+    "hide": "Sakrij",
+    "info": "Botovi koji ti se sviđaju i botovi tvoje izrade (pravi ljudi su u odeljku „Igraj sa drugarima“). Štikliraj ko dolazi u ovu igru.",
+    "none": "Još nema drugara-botova. Dodaj nekog posle igre ili ga napravi na stranici „Ljudi-botovi“.",
+    "count": "Dolaze: {{count}} (najviše {{max}})",
+    "countNote": "Drugari-botovi ulaze u broj botova. Botovi: {{bots}} = drugari: {{friends}} + ostali: {{rest}}.",
+    "countOver": "Broj botova u ovoj igri je samo {{bots}}: dolaze prvi drugari po redu, do broja {{bots}} (prvo oni sa „Uvek dovedi“).",
+    "max": "Odjednom može da dođe 8 drugara. Odštikliraj jednog da dovedeš drugog.",
+    "invite": "Dovedi: {{name}}",
+    "always": "Uvek dovedi",
+    "alwaysInfo": "Dolazi prvi kad nema mesta za sve botove.",
+    "team": "Tim za bota {{name}}",
+    "teams": {
+      "with": "Sa tobom",
+      "against": "Protiv tebe",
+      "random": "Nasumično"
+    },
+    "manage": "Upravljaj drugarima",
+    "saving": "Čuvanje…"
+  },
+  "kinds": {
+    "bot": "Iz igre",
+    "made": "Tvoja izrada",
+    "real": "Po pravom igraču"
+  },
+  "last": {
+    "title": "Ko je bio u tvojoj poslednjoj igri",
+    "note": "{{map}}, {{when}}. Dodaj bota da ga zadržiš kao drugara.",
+    "kd": "Fragovi: {{kills}}, smrti: {{deaths}}",
+    "add": "Dodaj drugara",
+    "adding": "Dodavanje…",
+    "isFriend": "Drugar",
+    "full": "Lista je puna (32). Ukloni nekog drugara da dodaš novog.",
+    "added": "{{name}} je sad na listi drugara.",
+    "likes": {
+      "high": "Gotivi te",
+      "mid": "Neutralno",
+      "low": "Nije fan"
+    }
+  },
+  "unfriend": {
+    "tk": "{{name}} te briše iz drugara posle previše teamkillova.",
+    "insult": "{{name}} te briše iz drugara posle previše uvreda.",
+    "dismiss": "OK"
+  },
+  "people": {
+    "tab": "Drugari-botovi",
+    "loading": "Čitanje drugara-botova…",
+    "title": "Tvoji drugari-botovi",
+    "note": "Drugari: {{count}} od {{max}}. Drugari igraju na svom nivou: nisu ništa bolji od bilo koga drugog sa istim brojkama.",
+    "empty": "Još nema drugara-botova. Dodaj botove posle igre na stranici „Igraj“, ukucaj /friend <ime> u igri ili napravi nekog ovde.",
+    "remove": "Ukloni",
+    "removing": "Uklanjanje…",
+    "removeAsk": "Ukloniti bota {{name}} iz drugara-botova? Briše se i vaša zajednička istorija. Bot i dalje može da se pojavljuje kao stalni igrač.",
+    "removed": "{{name}} više nije na listi drugara.",
+    "export": "Izvezi",
+    "import": "Uvezi drugara",
+    "importing": "Uvoz…",
+    "imported": "{{name}} je sad na listi drugara.",
+    "history": "Zajedničke igre: {{games}}, poslednja {{when}}",
+    "historyNone": "Još nema zajedničkih igara",
+    "make": "Napravi drugara",
+    "full": "Lista je puna (32 drugara).",
+    "mic": "Mikrofon:",
+    "mics": {
+      "loves": "obožava da priča",
+      "sometimes": "ponekad",
+      "rarely": "retko",
+      "never": "nikad (kuca)"
+    },
+    "micAuto": "Automatski ({{habit}})",
+    "micAutoPlain": "Automatski",
+    "micInfo": "Koliko ovaj drugar priča u glasovnom četu u tvojim igrama umesto da kuca. „Mikrofon ili čet“ na stranici „Botovi“ određuje opšti nivo; drugar koji obožava mikrofon priča mnogo više od toga, a oni stidljiviji uglavnom kucaju. „Automatski“ ide po ličnosti: koliko voli da priča, godine i koliko voli da se razmeće."
+  },
+  "make": {
+    "title": "Napravi drugara",
+    "note": "Kartica igrača kao u modu Career. Poeni za aim, reflekse, nerve, timsku igru i granate: {{budget}}. Agresivnost je besplatna.",
+    "name": "Ime",
+    "kind": "Vrsta",
+    "kindMade": "Izmišljen lik",
+    "kindReal": "Po pravom igraču",
+    "realRule": "Po pravom igraču: čet prati samo ličnost i nikad ništa ne tvrdi o stvarnoj osobi. Odgovornost je tvoja kad ga podeliš.",
+    "arch": "Vrsta osobe",
+    "archNone": "Nasumično po imenu",
+    "traits": "Osobine",
+    "traitAny": "Bilo koja",
+    "pos": "Pozicija",
+    "gun": "Oružje",
+    "left": "Preostalo poena: {{count}}",
+    "over": "Poena preko budžeta: {{count}}",
+    "add": "Dodaj drugara",
+    "adding": "Čuvanje…",
+    "cancel": "Otkaži",
+    "added": "{{name}} je sad na listi drugara."
+  },
+  "pos": {
+    "entry": "Entry",
+    "awp": "AWPer",
+    "support": "Support",
+    "lurk": "Lurker",
+    "anchor": "Anchor"
+  },
+  "stats": {
+    "aim": "Aim",
+    "reflexes": "Refleksi",
+    "nerve": "Nervi",
+    "teamwork": "Timska igra",
+    "utility": "Granate",
+    "aggression": "Agresivnost"
+  },
+  "career": {
+    "recruitTitle": "Drugari-botovi na probama",
+    "recruitNote": "I tvoji drugari mogu na probu. Znaš ih, pa im se brojke vide.",
+    "recruit": "Dovedi na probe",
+    "recruiting": "Čuvanje…",
+    "recruited": "{{name}} je na probama.",
+    "there": "U ovoj Career igri",
+    "mark": "Drugar",
+    "none": "Još nema drugara-botova. Napravi ih na stranici „Ljudi-botovi“.",
+    "ringerTitle": "Zamena",
+    "ringerNote": "Drugar-bot uskače samo za sledeće veče, pa ide kući.",
+    "ringerShort": "Fali ti igrača za petorku: zamena popunjava rupu.",
+    "friend": "Drugar",
+    "sitout": "Pauzira",
+    "pickFriend": "Izaberi drugara",
+    "pickSitout": "Izaberi ko pauzira",
+    "bring": "Dovedi zamenu",
+    "bringing": "Čuvanje…",
+    "brought": "{{name}} igra sledeće veče kao zamena.",
+    "playing": "{{name}} ti je zamena za sledeće veče.",
+    "satOut": "{{name}} pauzira.",
+    "sendHome": "Pošalji kući",
+    "sending": "Čuvanje…",
+    "notNow": "Zamena se dovodi za sledeći scrim ili meč, pre nego što počne."
+  },
+  "errors": {
+    "unreachable": "Nema veze sa aplikacijom."
+  }
+}

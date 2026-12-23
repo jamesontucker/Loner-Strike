@@ -90,19 +90,19 @@
     "save": "Salvar",
     "cancel": "Cancelar",
     "days_one": "{{count}} dia",
-    "days_other": "{{count}} dias",
-    "days_many": "{{count}} dias"
+    "days_many": "{{count}} dias",
+    "days_other": "{{count}} dias"
   },
   "useModList": {
     "couldntLoadTheBans": "Não foi possível carregar os bans."
   },
   "useBanAsk": {
-    "aTimedBanAlsoEnds": " Um ban temporário também acaba se o servidor reiniciar.",
+    "timedBanKept": " Ele vale mesmo depois de reinícios e atualizações: o Loner-Strike o coloca de volta enquanto estiver aberto.",
     "ban": "Banir",
     "banned": "Banido",
     "banForMinutes_one": "Banir {{player}} por {{count}} minuto? Se estiver jogando, é kickado.",
-    "banForMinutes_other": "Banir {{player}} por {{count}} minutos? Se estiver jogando, é kickado.",
     "banForMinutes_many": "Banir {{player}} por {{count}} minutos? Se estiver jogando, é kickado.",
+    "banForMinutes_other": "Banir {{player}} por {{count}} minutos? Se estiver jogando, é kickado.",
     "banForHours_one": "Banir {{player}} por {{count}} hora? Se estiver jogando, é kickado.",
     "banForHours_many": "Banir {{player}} por {{count}} horas? Se estiver jogando, é kickado.",
     "banForHours_other": "Banir {{player}} por {{count}} horas? Se estiver jogando, é kickado.",
@@ -129,13 +129,25 @@
     "unban": "Desbanir",
     "unbanning": "Desbanindo…",
     "unban2": "Desbanir {{player}}?",
-    "nobodyIsBannedForGood": "Ninguém está banido para sempre.",
-    "bansForASetTime": "Bans temporários duram até acabar o tempo ou o servidor reiniciar, então não aparecem aqui. Para tirar um antes, reinicie o jogo ou o servidor.",
+    "nobodyIsBanned": "Ninguém está banido.",
+    "timedBansListed": "Bans temporários mostram o tempo que falta. Um reinício, uma atualização ou um crash não acabam com eles: o Loner-Strike os coloca de volta enquanto estiver aberto.",
+    "leftMinutes_one": "falta {{count}} min",
+    "leftMinutes_many": "faltam {{count}} min",
+    "leftMinutes_other": "faltam {{count}} min",
+    "leftHours_one": "falta {{count}} h",
+    "leftHours_many": "faltam {{count}} h",
+    "leftHours_other": "faltam {{count}} h",
+    "leftDays_one": "falta {{count}} dia",
+    "leftDays_many": "faltam {{count}} dias",
+    "leftDays_other": "faltam {{count}} dias",
+    "byName": " · por {{name}}",
     "moderatorsBanForUpTo": " Moderadores banem por até uma semana; um Admin ou o dono tira bans permanentes.",
     "unbanned": "Desbanido"
   },
   "playerHistory": {
     "playerHistory": "Histórico de jogadores",
+    "bannedLeft": "Banido · {{left}}",
+    "unbanFirst": "Desbana primeiro para dar um cargo.",
     "everyoneWhosJoinedNewestFirst": "Todo mundo que já entrou, mais recente primeiro.",
     "everyoneWhosJoinedNewestFirst2": "Todo mundo que já entrou, mais recente primeiro. Dê um cargo a alguém, ou bana, com um clique.",
     "makeAnOwnerOwnersCan": "Tornar {{name}} dono? Donos podem mudar as configurações do servidor e rodar comandos no console.",
@@ -155,11 +167,11 @@
     "nobodyHasJoinedYetPeople": "Ninguém entrou ainda. As pessoas aparecem aqui na primeira vez que conectam.",
     "onlyPeopleJoiningThroughSteam": "Só quem entra pela Steam tem SteamID. Num jogo em LAN ou offline, os jogadores aparecem como STEAM_ID_LAN e não dá para listar, dar cargos nem banir aqui.",
     "joined_one": " · entrou {{ago}} · {{count}} visita",
-    "joined_other": " · entrou {{ago}} · {{count}} visitas",
     "joined_many": " · entrou {{ago}} · {{count}} visitas",
+    "joined_other": " · entrou {{ago}} · {{count}} visitas",
     "lastSeen_one": " · visto por último {{ago}} · {{count}} visita",
-    "lastSeen_other": " · visto por último {{ago}} · {{count}} visitas",
-    "lastSeen_many": " · visto por último {{ago}} · {{count}} visitas"
+    "lastSeen_many": " · visto por último {{ago}} · {{count}} visitas",
+    "lastSeen_other": " · visto por último {{ago}} · {{count}} visitas"
   },
   "vip": {
     "forDays_one": "{{name}} é VIP por {{count}} dia",

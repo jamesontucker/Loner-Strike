@@ -1131,8 +1131,8 @@
     },
     "player~give_weapon": {
       "title": "Silah ver",
-      "help": "Hayatta olan bir oyuncuya bir silah ve yedek mermi verir. Ölü bir oyuncuya ya da o silah zaten olana hiçbir şey yapmaz (debugger bunu işaretler). Silahın adı kabloyla da verilebilir (örneğin bir veri tablosundan): ak47, deagle, knife...",
-      "more": "Silahı yedek mermiyle verir. O slotta zaten silahı olan oyuncu bunu da alır; temiz bir teçhizat için önce \"Silahları al\" kullan.",
+      "help": "Hayatta olan bir oyuncuya bir silah ve yedek mermi verir: oyunun orijinal silahlarından birini ya da Silah Stüdyosu'ndan özel bir silahı (lsw:ad). Ölü bir oyuncuya ya da o orijinal silah zaten elinde olana hiçbir şey yapmaz (debugger ikisini de işaretler). Silahın adı kabloyla da verilebilir (örneğin bir veri tablosundan): ak47, deagle, knife, lsw:plasma_rifle...",
+      "more": "Orijinal bir silah, \"Yedek mermi\" kadar yedek mermiyle gelir. Zaten sahip olduğu silah yeniden verilmez: yerden bir kopyasını almış gibi, oyun yer varsa yedek mermisine bir şarjör ekler. Aynı slot için başka bir silah da verilir, yani ikisini birden taşır: temiz bir teçhizat için önce \"Silahları al\" kullan. Bir bota, bot ayarlarının izin vermediği bir silah verilmez. Özel bir silah (lsw:ad; sunucuda Silah Stüdyosu'nun plugini gerekir) kendi slotuna geçer: orada olan yere düşer ve Silah Stüdyosu'ndaki kendi şarjörü ve yedek mermisiyle gelir (\"Yedek mermi\" kullanılmaz); zaten sahip olduğu özel silah yenisiyle değiştirilir.",
       "example": "Oyuncu spawn olunca \"Silah ver\" çalışır.",
       "in": {
         "exec": {
@@ -8604,7 +8604,7 @@
     "amx~call": {
       "title": "Plugin fonksiyonu çağır",
       "help": "Başka bir AMX Mod X plugin'indeki public bir fonksiyonu (dosyasıyla, örneğin gm_components.amxx) en fazla iki sayıyla çağırır; Sonuç, fonksiyonun döndürdüğü değerdir. Bunu kullanan topluluk modlarında \"başka plugin'leri çağırır\" görünür.",
-      "risk": "Başka bir plugin'i çağırır. O plugin ya da fonksiyon yoksa Çağrıldı Hayır olur ve hiçbir şey olmaz. Bunu içeren bir topluluk modunda \"başka plugin'leri çağırır\" görünür.",
+      "risk": "Başka bir plugin'i çağırır. O plugin ya da fonksiyon yoksa \"Çağrıldı\" hayır olur ve hiçbir şey olmaz. Bunu içeren bir topluluk modunda \"başka plugin'leri çağırır\" görünür.",
       "example": "Raunt başlayınca \"Plugin fonksiyonu çağır\" çalışır ve sonucu konsola yazılır.",
       "in": {
         "exec": {
@@ -9072,7 +9072,7 @@
     },
     "bots~goal": {
       "title": "Botlar: Hedef",
-      "help": "Botlara bir entity'de yapacak bir iş verir: savunmak ya da ele geçirmek, kullanmak (USE basılı tutmak), loot'lamak ya da gidip orayı tutmak; bir öncelikle (0-100), birkaç saniye boyunca, bir yarıçap içinde. Kişilik etkisi: 0 tam olarak itaat ederler; 50 her zamanki gibi; 100 her botun kişiliği ve becerisi karar verir (temkinli biri riskli bir işi reddedebilir, yavaş biri daha geç başlar).",
+      "help": "Botlara bir entity'de yapacak bir iş verir: savunmak ya da ele geçirmek, kullanmak (USE basılı tutmak), loot'lamak ya da gidip orayı tutmak; bir öncelikle (0-100), birkaç saniye boyunca, bir yarıçap içinde. Ya da bir oyuncuyu avlatır: oyuncuyu \"Nerede\" pin'ine bağla, nereye giderse peşinden giderler (avlanan bir botsa kendini avlamaz). Kişilik etkisi: 0 tam olarak itaat ederler; 50 her zamanki gibi; 100 her botun kişiliği ve becerisi karar verir (temkinli biri riskli bir işi reddedebilir, yavaş biri daha geç başlar).",
       "example": "Raunt başlayınca \"Botlar: Hedef\" çalışır.",
       "in": {
         "exec": {
@@ -9122,14 +9122,14 @@
         },
         "kind": {
           "label": "Hedef",
-          "help": "Birini seç: Savun, Ele geçir, Kullan, Loot'la, Git ve orayı tut, Avla (oyuncu ya da yaratık, nereye giderse).",
+          "help": "Birini seç: Savun, Ele geçir, Kullan, Loot'la, Git ve orayı tut, Avla (bir oyuncuyu, nereye giderse).",
           "choices": {
             "defend": "Savun",
             "capture": "Ele geçir",
             "use": "Kullan",
             "loot": "Loot'la",
             "go_hold": "Git ve orayı tut",
-            "hunt": "Avla (oyuncu ya da yaratık, nereye giderse)"
+            "hunt": "Avla (bir oyuncuyu, nereye giderse)"
           }
         },
         "prio": {
@@ -9186,21 +9186,22 @@
         },
         "kind": {
           "label": "Hedefler",
-          "help": "Birini seç: Hepsi, Savun, Ele geçir, Kullan, Loot'la, Git ve tut.",
+          "help": "Birini seç: Hepsi, Savun, Ele geçir, Kullan, Loot'la, Git ve tut, Avla.",
           "choices": {
             "0": "Hepsi",
             "defend": "Savun",
             "capture": "Ele geçir",
             "use": "Kullan",
             "loot": "Loot'la",
-            "go_hold": "Git ve tut"
+            "go_hold": "Git ve tut",
+            "hunt": "Avla"
           }
         }
       }
     },
     "bots~offer": {
       "title": "Botlar: Teklif",
-      "help": "Botlara burada bir şeyin bir fiyata satın alınabileceğini ya da kullanılabileceğini söyler (perk, geliştirme tezgâhı, gizemli kutu, tuzak, taret yeri); parası yettiğinde ve ortalık sakinken bir insan gibi alırlar. Kişilik etkisi: 0 tam olarak itaat ederler; 50 her zamanki gibi; 100 her botun kişiliği ve becerisi karar verir (temkinli biri riskli bir işi reddedebilir, yavaş biri daha geç başlar).",
+      "help": "Botlara burada bir şeyin bir fiyata satın alınabileceğini ya da kullanılabileceğini söyler (perk, geliştirme tezgâhı, gizemli kutu, tuzak, taret yeri); parası yettiğinde ve ortalık sakinken bir insan gibi alırlar. Ya da üstünde E'ye basılacak bir şey, ya da üstünden geçilecek bir bonus (fiyatsız: yaralıyken can, ana silahı yokken silah, gerisi ağırlığına göre). Kişilik etkisi: 0 tam olarak itaat ederler; 50 her zamanki gibi; 100 her botun kişiliği ve becerisi karar verir (temkinli biri riskli bir işi reddedebilir, yavaş biri daha geç başlar).",
       "example": "Raunt başlayınca \"Botlar: Teklif\" çalışır.",
       "in": {
         "exec": {
@@ -9467,6 +9468,53 @@
             "greedy": "Açgözlü",
             "skilled": "Becerikli",
             "novice": "Acemi"
+          }
+        }
+      }
+    },
+    "bot~say": {
+      "title": "Bota yazdır",
+      "help": "Bir bota sohbette bir satır yazdırır, herkese ya da sadece takımına. Satırı kurmak için \"Metin\" pin'ine \"Metni biçimle\"den ya da bir değişkenden kablo bağla; bağlanan \"Değer\" metnin arkasına eklenir. İnsanlar için hiçbir şey yapmaz. Yazamazsa \"Yazdı\" hayır olur (bot sohbeti kapalı ya da aynı anda çok fazla satır var).",
+      "more": "Satır botun diğer sohbetiyle birlikte gider, yani biraz sonra yazılır; ölü bir bot da ölüler gibi konuşur. En fazla 120 karakter; sohbet komutları ve renk kodları asla geçmez. Host'un bot sohbeti ayarı geçerlidir: kapalıysa botlar hiçbir şey yazmaz.",
+      "cost": "Bir bot en fazla 1,5 saniyede bir satır yazar; tüm botlar birlikte önce 5 satır, sonra saniyede bir. Fazlası yazılmaz. \"Oyuncu yazdı\" sonrasında oyuncunun bot olmadığını kontrol et, yoksa botlar birbirine cevap verir.",
+      "example": "Oyuncu spawn olunca \"Bota yazdır\" çalışır ve sonucu konsola yazılır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: oyuncu. Kablo bağlanmalı."
+        },
+        "text": {
+          "label": "Metin",
+          "help": "Yazılacak satır. Boş bırakırsan ayardaki değer kullanılır."
+        },
+        "value": {
+          "label": "Değer",
+          "help": "Değer. İsteğe bağlı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "said": {
+          "label": "Yazdı",
+          "help": "Satır yola çıktıysa evet."
+        }
+      },
+      "params": {
+        "text": {
+          "label": "Metin",
+          "help": "Metin: harf, rakam, boşluk ve basit noktalama. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        },
+        "chat": {
+          "label": "Sohbet",
+          "help": "Birini seç: Herkes, Kendi takımı.",
+          "choices": {
+            "all": "Herkes",
+            "team": "Kendi takımı"
           }
         }
       }
@@ -11547,7 +11595,7 @@
     },
     "timer~clear": {
       "title": "Zamanlayıcıyı temizle",
-      "help": "Bir zamanlayıcıyı durdurur (\"Gecikme\", \"Tekrarla\", \"Geri sayım\" ya da zamanlayıcı kuran bir node'un tutamacı).",
+      "help": "Bir zamanlayıcıyı durdurur: \"Gecikme\", \"Tekrarla\", \"Geri sayım\", \"Fonksiyonla zamanlayıcı kur\" ya da \"Event ile zamanlayıcı kur\" node'unun verdiği \"Zamanlayıcı\".",
       "in": {
         "exec": {
           "help": "Bu node'u çalıştırır."
@@ -13709,7 +13757,7 @@
     },
     "eng~score_color": {
       "title": "Skor tablosu takım rengi",
-      "help": "Bir oyuncuyu herkesin oyununda Terörist, Anti-Terörist veya izleyici olarak gösterir (isim rengi, skor tablosu bölümü) ama taşımaz: gerçek takımı, spawn'ları ve kuralları aynı kalır. \"Gerçek takım\" bunu geri alır. Yan etkiler: radar ve isim etiketleri gösterilen takımı izler, oyuncunun kendi satın alma menüsü ve takım HUD'ı da.",
+      "help": "Bir oyuncuyu herkesin oyununda Terörist, Anti-Terörist veya izleyici olarak gösterir (isim rengi, skor tablosu bölümü) ama taşımaz: gerçek takımı, spawn'ları ve kuralları aynı kalır. \"Şöyle göster\" ayarında \"Gerçek takım\" onu eski haline getirir. Yan etkiler: radar ve isim etiketleri gösterilen takımı izler, oyuncunun kendi satın alma menüsü ve takım HUD'ı da.",
       "more": "Sadece oyuncunun nasıl gösterildiği değişir. Oyun onu hasar, spawn, satın alma ve kazanma için yine gerçek takımında sayar. Herkesin radarı ve isim etiketleri gösterilen takımı izler, oyuncunun kendi oyunu da (satın alma menüsü o takımın silahlarını gösterir ama onları alamaz).",
       "risk": "Oyuncular kimin hangi takımda olduğunu karıştırabilir; bunu modun açıklamasında belirt.",
       "example": "Oyuncu spawn olunca \"Skor tablosu takım rengi\" çalışır.",
@@ -19146,7 +19194,7 @@
         },
         "start": {
           "label": "Başlangıç indeksi",
-          "help": "0 ile 7 arası bir sayı."
+          "help": "0 ile 31 arası bir sayı."
         }
       }
     },
@@ -19899,6 +19947,1436 @@
             "break": "Kırık cam",
             "lambda": "Lambda"
           }
+        }
+      }
+    },
+    "wpn~on_fire": {
+      "title": "Silah ateşlendi",
+      "help": "Özel bir silah (Silah Stüdyosu) ateş edince çalışır: ateş eden, silahın adı ve atışın çıktığı yer ile gittiği yön. Her silah için silah adını boş bırak.",
+      "example": "\"Silah ateşlendi\" verdiği her şeyi sunucu konsoluna yazar.",
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "player": {
+          "label": "Ateş eden",
+          "help": "Ateş eden: oyuncu."
+        },
+        "weapon": {
+          "label": "Silah",
+          "help": "Silah: metin."
+        },
+        "pos": {
+          "label": "Namlu",
+          "help": "Namlu: konum veya yön (X, Y, Z)."
+        },
+        "dir": {
+          "label": "Nişan yönü",
+          "help": "Nişan yönü: konum veya yön (X, Y, Z)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Silah adı",
+          "help": "Haritanın veya oyunun bildiği ad (harf, rakam, _ . -)."
+        }
+      }
+    },
+    "wpn~on_alt_fire": {
+      "title": "Alternatif ateş kullanıldı",
+      "help": "Özel bir silahın alternatif ateşi (sağ tık) kullanılınca çalışır: silahı tutanın nişan aldığı yer ve orada kim olduğu.",
+      "example": "\"Alternatif ateş kullanıldı\" verdiği her şeyi sunucu konsoluna yazar.",
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu."
+        },
+        "weapon": {
+          "label": "Silah",
+          "help": "Silah: metin."
+        },
+        "pos": {
+          "label": "Nişan noktası",
+          "help": "Nişan noktası: konum veya yön (X, Y, Z)."
+        },
+        "target": {
+          "label": "Nişan alınan",
+          "help": "Nişan alınan: entity (haritadaki bir nesne)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Silah adı",
+          "help": "Haritanın veya oyunun bildiği ad (harf, rakam, _ . -)."
+        }
+      }
+    },
+    "wpn~on_hit": {
+      "title": "Silah isabet etti",
+      "help": "Özel bir silahın kurşunu, mermisi ya da zinciri bir oyuncuya veya hasar alan herhangi bir şeye isabet edince çalışır.",
+      "example": "\"Silah isabet etti\" verdiği her şeyi sunucu konsoluna yazar.",
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "player": {
+          "label": "Ateş eden",
+          "help": "Ateş eden: oyuncu."
+        },
+        "weapon": {
+          "label": "Silah",
+          "help": "Silah: metin."
+        },
+        "victim": {
+          "label": "Vurulan",
+          "help": "Vurulan: entity (haritadaki bir nesne)."
+        },
+        "pos": {
+          "label": "Vuruş konumu",
+          "help": "Vuruş konumu: konum veya yön (X, Y, Z)."
+        },
+        "damage": {
+          "label": "Hasar",
+          "help": "Hasar: sayı."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Silah adı",
+          "help": "Haritanın veya oyunun bildiği ad (harf, rakam, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_land": {
+      "title": "Mermi yere düştü",
+      "help": "Özel bir silahın mermisi patlayınca çalışır (çarpma, fitil, uzaktan): nerede, yüzeyin normali ve neye çarptığı.",
+      "example": "\"Mermi yere düştü\" verdiği her şeyi sunucu konsoluna yazar.",
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "player": {
+          "label": "Sahibi",
+          "help": "Sahibi: oyuncu."
+        },
+        "weapon": {
+          "label": "Silah",
+          "help": "Silah: metin."
+        },
+        "proj": {
+          "label": "Mermi",
+          "help": "Mermi: entity (haritadaki bir nesne)."
+        },
+        "pos": {
+          "label": "Konum",
+          "help": "Konum."
+        },
+        "normal": {
+          "label": "Yüzey normali",
+          "help": "Yüzey normali: konum veya yön (X, Y, Z)."
+        },
+        "hit": {
+          "label": "Çarptığı",
+          "help": "Çarptığı: entity (haritadaki bir nesne)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Silah adı",
+          "help": "Haritanın veya oyunun bildiği ad (harf, rakam, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_touch": {
+      "title": "Mermi oyuncuya değdi",
+      "help": "Özel bir silahın mermisi bir oyuncuya değince çalışır (patlamadan, yapışmadan ya da içinden geçmeden önce).",
+      "example": "\"Mermi oyuncuya değdi\" verdiği her şeyi sunucu konsoluna yazar.",
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "player": {
+          "label": "Sahibi",
+          "help": "Sahibi: oyuncu."
+        },
+        "weapon": {
+          "label": "Silah",
+          "help": "Silah: metin."
+        },
+        "proj": {
+          "label": "Mermi",
+          "help": "Mermi: entity (haritadaki bir nesne)."
+        },
+        "victim": {
+          "label": "Değdiği",
+          "help": "Değdiği: entity (haritadaki bir nesne)."
+        },
+        "pos": {
+          "label": "Konum",
+          "help": "Konum."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Silah adı",
+          "help": "Haritanın veya oyunun bildiği ad (harf, rakam, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_bounce": {
+      "title": "Mermi sekti",
+      "help": "Özel bir silahın mermisi her sektiğinde çalışır (ya da bir kurşun sekince).",
+      "example": "\"Mermi sekti\" verdiği her şeyi sunucu konsoluna yazar.",
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "player": {
+          "label": "Sahibi",
+          "help": "Sahibi: oyuncu."
+        },
+        "weapon": {
+          "label": "Silah",
+          "help": "Silah: metin."
+        },
+        "proj": {
+          "label": "Mermi",
+          "help": "Mermi: entity (haritadaki bir nesne)."
+        },
+        "pos": {
+          "label": "Konum",
+          "help": "Konum."
+        },
+        "normal": {
+          "label": "Yüzey normali",
+          "help": "Yüzey normali: konum veya yön (X, Y, Z)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Silah adı",
+          "help": "Haritanın veya oyunun bildiği ad (harf, rakam, _ . -)."
+        }
+      }
+    },
+    "wpn~on_reload": {
+      "title": "Reload başladı",
+      "help": "Özel bir silah reload'a başlayınca ya da reload tuşuna basılınca çalışır (reload davranışları olan silahlarda).",
+      "example": "\"Reload başladı\" verdiği her şeyi sunucu konsoluna yazar.",
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu."
+        },
+        "weapon": {
+          "label": "Silah",
+          "help": "Silah: metin."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Silah adı",
+          "help": "Haritanın veya oyunun bildiği ad (harf, rakam, _ . -)."
+        }
+      }
+    },
+    "wpn~on_equip": {
+      "title": "Özel silah çekildi",
+      "help": "Bir oyuncu özel bir silahı eline alınca çalışır.",
+      "example": "\"Özel silah çekildi\" verdiği her şeyi sunucu konsoluna yazar.",
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu."
+        },
+        "weapon": {
+          "label": "Silah",
+          "help": "Silah: metin."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Silah adı",
+          "help": "Haritanın veya oyunun bildiği ad (harf, rakam, _ . -)."
+        }
+      }
+    },
+    "wpn~on_kill": {
+      "title": "Özel silahla öldürüldü",
+      "help": "Özel bir silah birini öldürünce çalışır: öldüren, kurban ve düştüğü yer.",
+      "example": "\"Özel silahla öldürüldü\" verdiği her şeyi sunucu konsoluna yazar.",
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "player": {
+          "label": "Öldüren",
+          "help": "Öldüren: oyuncu."
+        },
+        "weapon": {
+          "label": "Silah",
+          "help": "Silah: metin."
+        },
+        "victim": {
+          "label": "Kurban",
+          "help": "Kurban: oyuncu."
+        },
+        "pos": {
+          "label": "Konum",
+          "help": "Konum."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Silah adı",
+          "help": "Haritanın veya oyunun bildiği ad (harf, rakam, _ . -)."
+        }
+      }
+    },
+    "wpn~on_item": {
+      "title": "Eşya kullanıldı",
+      "help": "Silah Stüdyosu'ndan bir eşya yerden alınınca (dokununca alınan eşyalar) ya da cepten kullanılınca (taşınan eşyalar) çalışır.",
+      "example": "\"Eşya kullanıldı\" verdiği her şeyi sunucu konsoluna yazar.",
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu."
+        },
+        "weapon": {
+          "label": "Eşya",
+          "help": "Eşya: metin."
+        },
+        "used": {
+          "label": "Cepten kullanıldı",
+          "help": "Cepten kullanıldı: evet veya hayır."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Silah adı",
+          "help": "Haritanın veya oyunun bildiği ad (harf, rakam, _ . -)."
+        }
+      }
+    },
+    "wpn~on_bought": {
+      "title": "Özel silah satın alındı",
+      "help": "Bir oyuncu ya da bot özel bir silah veya eşya (Silah Stüdyosu) satın alınca çalışır: silah menüsünden, konsoldan ya da botun kendi alışverişinden. Mermisi için çalışmaz, verilen ya da yerden bulunan silah için de. Her silah için silah adını boş bırak.",
+      "example": "\"Özel silah satın alındı\" verdiği her şeyi sunucu konsoluna yazar.",
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu."
+        },
+        "weapon": {
+          "label": "Silah",
+          "help": "Silah Stüdyosu'ndaki adı, örneğin plasma_rifle."
+        },
+        "price": {
+          "label": "Fiyat",
+          "help": "Ödediği para (silahların bedava olduğu bir modda 0)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Silah adı",
+          "help": "Haritanın veya oyunun bildiği ad (harf, rakam, _ . -)."
+        }
+      }
+    },
+    "wpn~held": {
+      "title": "Eldeki özel silah",
+      "help": "Oyuncunun elindeki özel silah (Silah Stüdyosu): adı, örneğin plasma_rifle. Oyunun kendi silahlarından biri ya da ölü bir oyuncu için boş metin.",
+      "example": "Oyuncu spawn olunca \"Eldeki özel silah\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Silah",
+          "help": "Silah Stüdyosu'ndaki adı; yoksa boş."
+        }
+      }
+    },
+    "wpn~is_holding": {
+      "title": "Özel silah elinde mi?",
+      "help": "Bu özel silah (Silah Stüdyosu) oyuncunun elinde mi? Herhangi bir özel silah için silahı boş bırak.",
+      "example": "Oyuncu spawn olunca \"Özel silah elinde mi?\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        },
+        "weapon": {
+          "label": "Silah",
+          "help": "Silah: metin. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Elinde",
+          "help": "Elinde: evet veya hayır."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Silah",
+          "help": "Metin: harf, rakam, boşluk ve basit noktalama. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "wpn~has": {
+      "title": "Özel silahı var mı?",
+      "help": "Oyuncu bu özel silahı taşıyor mu (elinde olsun ya da olmasın), ya da bu eşya cebinde mi? Ölü bir oyuncu için hayır.",
+      "example": "Oyuncu spawn olunca \"Özel silahı var mı?\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        },
+        "weapon": {
+          "label": "Silah",
+          "help": "Silah: metin. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Var",
+          "help": "Var: evet veya hayır."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Silah",
+          "help": "Metin: harf, rakam, boşluk ve basit noktalama. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "wpn~take": {
+      "title": "Özel silahı al",
+      "help": "Bir oyuncudan özel bir silahı (ya da bir eşyadan elinde ne varsa hepsini) alır; diğer silahları kalır. Silah onda yoksa, oyuncu ölüyse ya da özel silahlar çalışmıyorsa \"Alındı\" hayır olur.",
+      "more": "Elinde ne varsa almak için \"Eldeki özel silah\" node'unu \"Silah\" pin'ine bağla. Silah vermek için \"Silah ver\" kullan.",
+      "example": "Oyuncu spawn olunca \"Özel silahı al\" çalışır ve sonucu konsola yazılır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        },
+        "weapon": {
+          "label": "Silah",
+          "help": "Silah: metin. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "done": {
+          "label": "Alındı",
+          "help": "Silah ondaydı ve artık yoksa evet."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Silah",
+          "help": "Metin: harf, rakam, boşluk ve basit noktalama. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "wpn~menu": {
+      "title": "Silah menüsünü aç",
+      "help": "Bir oyuncuya özel silah menüsünü açar, /weapons yazmak gibi: modun onun takımına sunduğu silahlar. Satın alma yine modun kurallarına uyar (satın alma bölgesi, satın alma süresi, para). Botlar için ya da modun hiç silah sunmadığı yerde \"Açıldı\" hayır olur.",
+      "more": "İçinde hangi silahların olduğunu modun \"Özel silahlar\" listesi belirler (modun paneli ya da Silah Stüdyosu'nun \"Modlar\" sekmesi).",
+      "example": "/guns ya da !guns yazmak özel silah menüsünü açar: modunun bunun için kendi kelimesi, \"Sohbet komutu\" node'unun ayarında.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "opened": {
+          "label": "Açıldı",
+          "help": "Menü açıldıysa evet."
+        }
+      }
+    },
+    "cls~on_chosen": {
+      "title": "Sınıf seçildi",
+      "help": "Bir oyuncunun sınıfı (Sınıf Stüdyosu) uygulanırken çalışır: sınıfı olan her spawn'da (menüden seçilmiş ya da mod tarafından verilmiş), hemen geçerli olan bir seçimde ya da sınıf değiştiricide ve \"Sınıf ayarla\" ile (hayattaki oyuncuda hemen, ölüde sonraki spawn'da). Bu akıştaki bir \"Sınıf ayarla\" onu yeniden çalıştırır. Her sınıf için sınıf adını boş bırak.",
+      "example": "\"Sınıf seçildi\" verdiği her şeyi sunucu konsoluna yazar.",
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu."
+        },
+        "class": {
+          "label": "Sınıf",
+          "help": "Sınıf: metin."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Sınıf adı",
+          "help": "Haritanın veya oyunun bildiği ad (harf, rakam, _ . -)."
+        }
+      }
+    },
+    "cls~on_ability": {
+      "title": "Yetenek kullanıldı",
+      "help": "Bir oyuncu sınıfının yeteneklerinden birini (1 ile 16 arası slot) kullandıktan sonra çalışır: tuşuyla, bot olarak ya da \"Yetenek kullan\" ile. Her sınıf için sınıf adını boş bırak.",
+      "example": "\"Yetenek kullanıldı\" verdiği her şeyi sunucu konsoluna yazar.",
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu."
+        },
+        "class": {
+          "label": "Sınıf",
+          "help": "Sınıf: metin."
+        },
+        "slot": {
+          "label": "Slot",
+          "help": "Slot: sayı."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Sınıf adı",
+          "help": "Haritanın veya oyunun bildiği ad (harf, rakam, _ . -)."
+        }
+      }
+    },
+    "cls~set": {
+      "title": "Sınıf ayarla",
+      "help": "Oyuncuyu hemen o sınıf yapar (Sınıf Stüdyosu'ndaki adı, örneğin medic): canı, hızı, modeli, silahları ve yetenekleri. Boş sınıf, oyuncunun sınıfını elinden alır. gm_classes çalışmıyorsa ya da öyle bir sınıf yoksa \"Yapıldı\" hayır olur.",
+      "example": "Oyuncu spawn olunca \"Sınıf ayarla\" çalışır ve sonucu konsola yazılır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        },
+        "class": {
+          "label": "Sınıf",
+          "help": "Sınıf: metin. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "done": {
+          "label": "Yapıldı",
+          "help": "Yapıldı: evet veya hayır."
+        }
+      },
+      "params": {
+        "class": {
+          "label": "Sınıf",
+          "help": "Metin: harf, rakam, boşluk ve basit noktalama. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "cls~get": {
+      "title": "Oyuncunun sınıfı",
+      "help": "Oyuncunun şu anki sınıfı (adı, örneğin medic); sınıfı yoksa boş metin.",
+      "example": "Oyuncu spawn olunca \"Oyuncunun sınıfı\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Sınıf",
+          "help": "Sınıf: metin."
+        }
+      }
+    },
+    "cls~is": {
+      "title": "Sınıfı bu mu?",
+      "help": "Oyuncunun sınıfı bu mu? Aralarında boşluk olan birkaç ad: herhangi biri.",
+      "example": "Oyuncu spawn olunca \"Sınıfı bu mu?\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        },
+        "class": {
+          "label": "Sınıf",
+          "help": "Sınıf: metin. Boş bırakırsan ayardaki değer kullanılır."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Bu mu",
+          "help": "Bu mu: evet veya hayır."
+        }
+      },
+      "params": {
+        "class": {
+          "label": "Sınıf",
+          "help": "Metin: harf, rakam, boşluk ve basit noktalama. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "cls~use_ability": {
+      "title": "Yetenek kullan",
+      "help": "Oyuncunun sınıf yeteneklerinden birini, tuşuna basmış gibi kullanır (bekleme süresi ve kullanım hakkı sayılır). Bekleme süresindeyse, hakkı bittiyse ya da öyle bir yeteneği yoksa \"Çalıştı\" hayır olur.",
+      "example": "Oyuncu spawn olunca \"Yetenek kullan\" çalışır ve sonucu konsola yazılır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "ran": {
+          "label": "Çalıştı",
+          "help": "Çalıştı: evet veya hayır."
+        }
+      },
+      "params": {
+        "slot": {
+          "label": "Yetenek",
+          "help": "Birini seç: Yetenek 1, Yetenek 2, Yetenek 3, Yetenek 4, Yetenek 5, Yetenek 6, Yetenek 7, Yetenek 8, Yetenek 9, Yetenek 10, Yetenek 11, Yetenek 12 ve 4 tane daha.",
+          "choices": {
+            "1": "Yetenek 1",
+            "2": "Yetenek 2",
+            "3": "Yetenek 3",
+            "4": "Yetenek 4",
+            "5": "Yetenek 5",
+            "6": "Yetenek 6",
+            "7": "Yetenek 7",
+            "8": "Yetenek 8",
+            "9": "Yetenek 9",
+            "10": "Yetenek 10",
+            "11": "Yetenek 11",
+            "12": "Yetenek 12",
+            "13": "Yetenek 13",
+            "14": "Yetenek 14",
+            "15": "Yetenek 15",
+            "16": "Yetenek 16"
+          }
+        }
+      }
+    },
+    "cls~reset_cooldown": {
+      "title": "Yetenek bekleme süresini sıfırla",
+      "help": "Oyuncunun bir sınıf yeteneğinin (ya da hepsinin) bekleme süresini hemen bitirir: yetenek yeniden hazır olur.",
+      "example": "Oyuncu spawn olunca \"Yetenek bekleme süresini sıfırla\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "slot": {
+          "label": "Yetenek",
+          "help": "Birini seç: Hepsi, Yetenek 1, Yetenek 2, Yetenek 3, Yetenek 4, Yetenek 5, Yetenek 6, Yetenek 7, Yetenek 8, Yetenek 9, Yetenek 10, Yetenek 11 ve 5 tane daha.",
+          "choices": {
+            "0": "Hepsi",
+            "1": "Yetenek 1",
+            "2": "Yetenek 2",
+            "3": "Yetenek 3",
+            "4": "Yetenek 4",
+            "5": "Yetenek 5",
+            "6": "Yetenek 6",
+            "7": "Yetenek 7",
+            "8": "Yetenek 8",
+            "9": "Yetenek 9",
+            "10": "Yetenek 10",
+            "11": "Yetenek 11",
+            "12": "Yetenek 12",
+            "13": "Yetenek 13",
+            "14": "Yetenek 14",
+            "15": "Yetenek 15",
+            "16": "Yetenek 16"
+          }
+        }
+      }
+    },
+    "cls~menu": {
+      "title": "Sınıf menüsünü aç",
+      "help": "Bir oyuncuya sınıf menüsünü açar, /class yazmak gibi: modun sınıfları, modun kurallarına göre seçilir. Botlar için ya da oyuncuların seçmediği yerde (sınıf yok ya da mod kendisi dağıtıyor) \"Açıldı\" hayır olur.",
+      "more": "İçinde hangi sınıfların olduğunu ve seçimin hemen mi yoksa sonraki spawn'da mı geçerli olacağını modun \"Sınıflar\" listesi belirler. Oradaki \"Oyuncular nasıl alır\" ayarı \"Seçim menüsü\" olmalı.",
+      "example": "/hero ya da !hero yazmak sınıf menüsünü açar: modunun bunun için kendi kelimesi, \"Sohbet komutu\" node'unun ayarında.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "opened": {
+          "label": "Açıldı",
+          "help": "Menü açıldıysa evet."
+        }
+      }
+    },
+    "power~apply": {
+      "title": "Güç uygula",
+      "help": "Sınıf Stüdyosu'nun güçlerinden birini hayattaki bir oyuncuya birkaç saniyeliğine uygular: yavaşlatma, dondurma, yakma, kalkan, hız, görünmezlik ve daha fazlası. \"Şiddet\" 0 her zamanki değerdir. \"Uygulayan\" yakma ve zehirlemede leşi alır, geri itmede de oyuncu ondan uzağa itilir. Ölünce ve sonraki spawn'da biter.",
+      "more": "\"Şiddet\" ne demek: Yavaşlatma, Hız ve Yerçekimi normalin katıdır (0,5 yarısı); Yakma, Zehirleme ve İyileştirme saniyede can miktarıdır; Kalkan, önden gelen bir vuruştan durdurduğu paydır (0 ile 1 arası); Hasar artışı hasarın katıdır; Görünmezlik 1 (görünmez) ile 255 (görünür) arasıdır; Çift zıplama ekstra zıplama sayısıdır; Geri itme, Duvara tırmanma ve Jetpack'te ne kadar güçlü olduğudur. Geri itme, \"Saniye\" ne derse desin hemen olur. Sınıflı bir modda oyuncunun sınıfı spawn'dan 0,2 saniye sonra gelir ve güçleri temizler: orada \"Oyuncu spawn oldu\" yerine \"Sınıf seçildi\" ile başla.",
+      "example": "Oyuncu spawn olunca \"Güç uygula\" çalışır ve sonucu konsola yazılır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        },
+        "secs": {
+          "label": "Saniye",
+          "help": "Saniye: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        },
+        "strength": {
+          "label": "Şiddet",
+          "help": "Şiddet: sayı. Boş bırakırsan ayardaki değer kullanılır."
+        },
+        "by": {
+          "label": "Uygulayan",
+          "help": "Uygulayan: oyuncu. İsteğe bağlı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "done": {
+          "label": "Uygulandı",
+          "help": "Uygulandı: evet veya hayır."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Güç",
+          "help": "Birini seç: Yavaşlatma, Dondurma, Yakma, Zehirleme, İşaretleme (kırmızı parıltı), Geri itme, İyileştirme, Hız, Kalkan, Hasar artışı, Görünmezlik, Yerçekimi ve 3 tane daha.",
+          "choices": {
+            "slow": "Yavaşlatma",
+            "freeze": "Dondurma",
+            "burn": "Yakma",
+            "poison": "Zehirleme",
+            "mark": "İşaretleme (kırmızı parıltı)",
+            "knockback": "Geri itme",
+            "heal": "İyileştirme",
+            "speed": "Hız",
+            "shield": "Kalkan",
+            "power": "Hasar artışı",
+            "invisible": "Görünmezlik",
+            "gravity": "Yerçekimi",
+            "double_jump": "Çift zıplama",
+            "wall_climb": "Duvara tırmanma",
+            "jetpack": "Jetpack"
+          }
+        },
+        "secs": {
+          "label": "Saniye",
+          "help": "0,1 ile 600 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        },
+        "strength": {
+          "label": "Şiddet",
+          "help": "0 ile 3000 arası bir sayı. Aynı adlı pin'e kablo bağlıysa onun değeri kullanılır."
+        }
+      }
+    },
+    "power~clear": {
+      "title": "Güçleri temizle",
+      "help": "Bir oyuncudaki bir gücü ya da hepsini bitirir: \"Güç uygula\"dan, bir sınıf yeteneğinden ya da özel bir silahtan gelenleri. Bir sınıfın ölene kadar süren gücü kalır.",
+      "example": "Oyuncu spawn olunca \"Güçleri temizle\" çalışır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Güç",
+          "help": "Birini seç: Hepsi, Yavaşlatma, Dondurma, Yakma, Zehirleme, İşaretleme (kırmızı parıltı), İyileştirme, Hız, Kalkan, Hasar artışı, Görünmezlik, Yerçekimi ve 3 tane daha.",
+          "choices": {
+            "all": "Hepsi",
+            "slow": "Yavaşlatma",
+            "freeze": "Dondurma",
+            "burn": "Yakma",
+            "poison": "Zehirleme",
+            "mark": "İşaretleme (kırmızı parıltı)",
+            "heal": "İyileştirme",
+            "speed": "Hız",
+            "shield": "Kalkan",
+            "power": "Hasar artışı",
+            "invisible": "Görünmezlik",
+            "gravity": "Yerçekimi",
+            "double_jump": "Çift zıplama",
+            "wall_climb": "Duvara tırmanma",
+            "jetpack": "Jetpack"
+          }
+        }
+      }
+    },
+    "power~has": {
+      "title": "Gücü var mı?",
+      "help": "Bu güç şu an oyuncuda var mı? \"Güç uygula\"dan, bir sınıf yeteneğinden ya da özel bir silahtan.",
+      "example": "Oyuncu spawn olunca \"Gücü var mı?\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Var",
+          "help": "Var: evet veya hayır."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Güç",
+          "help": "Birini seç: Yavaşlatma, Dondurma, Yakma, Zehirleme, İşaretleme (kırmızı parıltı), İyileştirme, Hız, Kalkan, Hasar artışı, Görünmezlik, Yerçekimi, Çift zıplama ve 2 tane daha.",
+          "choices": {
+            "slow": "Yavaşlatma",
+            "freeze": "Dondurma",
+            "burn": "Yakma",
+            "poison": "Zehirleme",
+            "mark": "İşaretleme (kırmızı parıltı)",
+            "heal": "İyileştirme",
+            "speed": "Hız",
+            "shield": "Kalkan",
+            "power": "Hasar artışı",
+            "invisible": "Görünmezlik",
+            "gravity": "Yerçekimi",
+            "double_jump": "Çift zıplama",
+            "wall_climb": "Duvara tırmanma",
+            "jetpack": "Jetpack"
+          }
+        }
+      }
+    },
+    "hint~nearest": {
+      "title": "En yakın ipucu noktası",
+      "help": "Bir konuma en yakın, bu türdeki harita ipucu ve baktığı yön. Noktalar haritanın ipuçlarıdır (Harita editörü ya da Nav düzeltici, İpuçları); hiç ipucu olmayan haritada bir şey bulunmaz.",
+      "more": "Nokta zemin yüksekliğindedir: oraya bir oyuncu koymak için Z'ye 36 ekle. Tek bir takıma ait ipucu sadece o takım için sayılır; takımı olmayan ikisi için de sayılır.",
+      "example": "Raunt başlayınca \"En yakın ipucu noktası\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "pos": {
+          "label": "Konum",
+          "help": "Konum. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Nokta",
+          "help": "Nokta: konum veya yön (X, Y, Z)."
+        },
+        "yaw": {
+          "label": "Baktığı yön",
+          "help": "Baktığı yön, derece cinsinden (ipucu belirtmiyorsa 0)."
+        },
+        "found": {
+          "label": "Bulundu",
+          "help": "Bulundu: evet veya hayır."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Tür",
+          "help": "Birini seç: Kamp noktası, Sniper noktası, Tutma noktası, Buton, Üs noktası, Zıplama, Eğilme, Kaçınma bölgesi.",
+          "choices": {
+            "camp": "Kamp noktası",
+            "sniper": "Sniper noktası",
+            "hold": "Tutma noktası",
+            "use": "Buton",
+            "base": "Üs noktası",
+            "jump": "Zıplama",
+            "duck": "Eğilme",
+            "avoid": "Kaçınma bölgesi"
+          }
+        },
+        "team": {
+          "label": "Takım",
+          "help": "Birini seç: Herhangi bir takım, Teröristler, Anti-Teröristler.",
+          "choices": {
+            "any": "Herhangi bir takım",
+            "t": "Teröristler",
+            "ct": "Anti-Teröristler"
+          }
+        }
+      }
+    },
+    "hint~random": {
+      "title": "Rastgele ipucu noktası",
+      "help": "Haritanın bu türdeki ipuçlarından biri, her okunuşta başka biri. Noktalar haritanın ipuçlarıdır (Harita editörü ya da Nav düzeltici, İpuçları); hiç ipucu olmayan haritada bir şey bulunmaz.",
+      "more": "Aynı noktaya iki kez ihtiyacın olacaksa onu bir değişkende sakla. Nokta zemin yüksekliğindedir: oraya bir oyuncu koymak için Z'ye 36 ekle.",
+      "example": "Raunt başlayınca \"Rastgele ipucu noktası\" okunur ve sunucu konsoluna yazılır.",
+      "out": {
+        "out": {
+          "label": "Nokta",
+          "help": "Nokta: konum veya yön (X, Y, Z)."
+        },
+        "found": {
+          "label": "Bulundu",
+          "help": "Bulundu: evet veya hayır."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Tür",
+          "help": "Birini seç: Kamp noktası, Sniper noktası, Tutma noktası, Buton, Üs noktası, Zıplama, Eğilme, Kaçınma bölgesi.",
+          "choices": {
+            "camp": "Kamp noktası",
+            "sniper": "Sniper noktası",
+            "hold": "Tutma noktası",
+            "use": "Buton",
+            "base": "Üs noktası",
+            "jump": "Zıplama",
+            "duck": "Eğilme",
+            "avoid": "Kaçınma bölgesi"
+          }
+        },
+        "team": {
+          "label": "Takım",
+          "help": "Birini seç: Herhangi bir takım, Teröristler, Anti-Teröristler.",
+          "choices": {
+            "any": "Herhangi bir takım",
+            "t": "Teröristler",
+            "ct": "Anti-Teröristler"
+          }
+        }
+      }
+    },
+    "hint~all": {
+      "title": "Tüm ipucu noktaları",
+      "help": "Bu türdeki tüm harita ipuçları, konumlardan oluşan bir array olarak (hiç yoksa boş). Noktalar haritanın ipuçlarıdır (Harita editörü ya da Nav düzeltici, İpuçları); hiç ipucu olmayan haritada bir şey bulunmaz.",
+      "out": {
+        "out": {
+          "label": "Noktalar",
+          "help": "Noktalar: konum veya yön listesi (X, Y, Z)."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Tür",
+          "help": "Birini seç: Kamp noktası, Sniper noktası, Tutma noktası, Buton, Üs noktası, Zıplama, Eğilme, Kaçınma bölgesi.",
+          "choices": {
+            "camp": "Kamp noktası",
+            "sniper": "Sniper noktası",
+            "hold": "Tutma noktası",
+            "use": "Buton",
+            "base": "Üs noktası",
+            "jump": "Zıplama",
+            "duck": "Eğilme",
+            "avoid": "Kaçınma bölgesi"
+          }
+        },
+        "team": {
+          "label": "Takım",
+          "help": "Birini seç: Herhangi bir takım, Teröristler, Anti-Teröristler.",
+          "choices": {
+            "any": "Herhangi bir takım",
+            "t": "Teröristler",
+            "ct": "Anti-Teröristler"
+          }
+        }
+      }
+    },
+    "jail~on_warden": {
+      "title": "Komutan oldu",
+      "help": "Bir gardiyan komutan olunca çalışır: rastgele seçilerek, üstlenerek ya da devralarak.",
+      "example": "\"Komutan oldu\" verdiği her şeyi sunucu konsoluna yazar.",
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "player": {
+          "label": "Komutan",
+          "help": "Komutan: oyuncu."
+        }
+      }
+    },
+    "jail~on_order": {
+      "title": "Emir verildi",
+      "help": "Mahkumlara bir emir verilince çalışır. Emri hapishane verdiyse \"Komutan\" boş olur.",
+      "example": "\"Emir verildi\" verdiği her şeyi sunucu konsoluna yazar.",
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "player": {
+          "label": "Komutan",
+          "help": "Komutan: oyuncu."
+        },
+        "order": {
+          "label": "Emir",
+          "help": "freeday, stay, follow, goto, race, box, simon, redlight, react, hide ya da none."
+        }
+      }
+    },
+    "jail~on_rebel": {
+      "title": "İsyancı oldu",
+      "help": "Bir mahkum görüldüğü yerde vurulacak hale gelince çalışır: isyan ettiği için ya da komutanın oyunlarından birinde elendiği için.",
+      "example": "\"İsyancı oldu\" verdiği her şeyi sunucu konsoluna yazar.",
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "player": {
+          "label": "Mahkum",
+          "help": "Mahkum: oyuncu."
+        },
+        "why": {
+          "label": "Neden",
+          "help": "Neden: metin."
+        },
+        "game": {
+          "label": "Oyunda elendi",
+          "help": "Oyunda elendi: evet veya hayır."
+        }
+      }
+    },
+    "jail~on_freekill": {
+      "title": "Freekill yapıldı",
+      "help": "Bir gardiyan, görüldüğü yerde vurulacaklardan olmayan bir mahkumu öldürünce çalışır.",
+      "example": "\"Freekill yapıldı\" verdiği her şeyi sunucu konsoluna yazar.",
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "guard": {
+          "label": "Gardiyan",
+          "help": "Gardiyan: oyuncu."
+        },
+        "victim": {
+          "label": "Mahkum",
+          "help": "Mahkum: oyuncu."
+        }
+      }
+    },
+    "jail~on_lr_start": {
+      "title": "Son istek başladı",
+      "help": "Son mahkumun düellosu başlayınca çalışır.",
+      "example": "\"Son istek başladı\" verdiği her şeyi sunucu konsoluna yazar.",
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "prisoner": {
+          "label": "Mahkum",
+          "help": "Mahkum: oyuncu."
+        },
+        "guard": {
+          "label": "Gardiyan",
+          "help": "Gardiyan: oyuncu."
+        },
+        "kind": {
+          "label": "Düello",
+          "help": "knife, deagle, scout, shotgun, s4s, guntoss, noscope, he, roulette ya da race."
+        }
+      }
+    },
+    "jail~on_lr_end": {
+      "title": "Son istek bitti",
+      "help": "Bir son istek düellosu bitince çalışır. İki taraf da kazanmadıysa \"Kazanan\" boş olur.",
+      "example": "\"Son istek bitti\" verdiği her şeyi sunucu konsoluna yazar.",
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "winner": {
+          "label": "Kazanan",
+          "help": "Kazanan: oyuncu."
+        },
+        "loser": {
+          "label": "Kaybeden",
+          "help": "Kaybeden: oyuncu."
+        },
+        "kind": {
+          "label": "Düello",
+          "help": "Düello: metin."
+        }
+      }
+    },
+    "jail~on_cells": {
+      "title": "Hücreler açıldı",
+      "help": "Hücreler açılınca çalışır. \"Oyuncu\" hücreleri açan kişidir; kimse açmadıysa boştur.",
+      "example": "\"Hücreler açıldı\" verdiği her şeyi sunucu konsoluna yazar.",
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu."
+        },
+        "how": {
+          "label": "Nasıl",
+          "help": "bot_press, human_press, menu, auto ya da freeday."
+        }
+      }
+    },
+    "jail~warden": {
+      "title": "Şu anki komutan",
+      "help": "Hayattaki komutan; yoksa kimse.",
+      "example": "Raunt başlayınca \"Şu anki komutan\" okunur ve sunucu konsoluna yazılır.",
+      "out": {
+        "out": {
+          "label": "Komutan",
+          "help": "Komutan: oyuncu."
+        }
+      }
+    },
+    "jail~is_rebel": {
+      "title": "İsyancı mı?",
+      "help": "Bu mahkum görüldüğü yerde vurulacak mı? Gardiyanlar ve ölüler için hayır.",
+      "example": "Oyuncu spawn olunca \"İsyancı mı?\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "İsyancı",
+          "help": "İsyancı: evet veya hayır."
+        }
+      }
+    },
+    "jail~order": {
+      "title": "Emir ver",
+      "help": "Mahkumlara komutanın emri olarak bir emir verir; emir hücrelerin açık olmasını gerektiriyorsa önce hücreleri açar. \"Konum\", \"Şuraya git\", \"Yarış\" ve \"Kırmızı ışık\" için yerdir (bağlı değilse: komutanın baktığı yer). Raunt yokken, son istek sırasında ya da komutan yokken \"Verildi\" hayır olur (\"Hücreleri aç\" ve \"Freeday\" komutansız da çalışır).",
+      "cost": "Saniyede en fazla bir emir.",
+      "example": "Raunt başlayınca \"Emir ver\" çalışır ve sonucu konsola yazılır.",
+      "in": {
+        "exec": {
+          "help": "Bu node'u çalıştırır."
+        },
+        "pos": {
+          "label": "Konum",
+          "help": "Konum. İsteğe bağlı."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "done": {
+          "label": "Verildi",
+          "help": "Verildi: evet veya hayır."
+        }
+      },
+      "params": {
+        "order": {
+          "label": "Emir",
+          "help": "Birini seç: Hücreleri aç, Freeday, Yerinde kal, Komutanı takip et, Şuraya git, Yarış, Boks, Simon diyor ki, Kırmızı ışık, yeşil ışık, En son yapan elenir, Saklambaç, Emri iptal et.",
+          "choices": {
+            "open": "Hücreleri aç",
+            "freeday": "Freeday",
+            "stay": "Yerinde kal",
+            "follow": "Komutanı takip et",
+            "goto": "Şuraya git",
+            "race": "Yarış",
+            "box": "Boks",
+            "simon": "Simon diyor ki",
+            "redlight": "Kırmızı ışık, yeşil ışık",
+            "react": "En son yapan elenir",
+            "hide": "Saklambaç",
+            "none": "Emri iptal et"
+          }
+        }
+      }
+    },
+    "race~on_start": {
+      "title": "Yarış başladı",
+      "help": "Yarış başlayınca çalışır.",
+      "example": "\"Yarış başladı\" verdiği her şeyi sunucu konsoluna yazar.",
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "laps": {
+          "label": "Tur sayısı",
+          "help": "Tur sayısı: sayı."
+        },
+        "checkpoints": {
+          "label": "Checkpoint sayısı",
+          "help": "Checkpoint sayısı: sayı."
+        }
+      }
+    },
+    "race~on_checkpoint": {
+      "title": "Checkpoint geçildi",
+      "help": "Bir yarışçı sıradaki checkpoint'inden geçince çalışır.",
+      "example": "\"Checkpoint geçildi\" verdiği her şeyi sunucu konsoluna yazar.",
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu."
+        },
+        "number": {
+          "label": "Checkpoint",
+          "help": "Checkpoint: sayı."
+        }
+      }
+    },
+    "race~on_lap": {
+      "title": "Tur bitti",
+      "help": "Bir yarışçı bir turu bitirince çalışır (sonuncusunu da).",
+      "example": "\"Tur bitti\" verdiği her şeyi sunucu konsoluna yazar.",
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu."
+        },
+        "lap": {
+          "label": "Tur",
+          "help": "Tur: sayı."
+        }
+      }
+    },
+    "race~on_finish": {
+      "title": "Yarışçı bitirdi",
+      "help": "Bir yarışçı bitiş çizgisini geçince çalışır.",
+      "example": "\"Yarışçı bitirdi\" verdiği her şeyi sunucu konsoluna yazar.",
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu."
+        },
+        "place": {
+          "label": "Sıra",
+          "help": "Sıra: sayı."
+        },
+        "secs": {
+          "label": "Saniye",
+          "help": "Saniye: sayı."
+        }
+      }
+    },
+    "race~on_end": {
+      "title": "Yarış bitti",
+      "help": "Yarış sona erince çalışır. Kimse bitiremediyse \"Kazanan\" boş olur.",
+      "example": "\"Yarış bitti\" verdiği her şeyi sunucu konsoluna yazar.",
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "player": {
+          "label": "Kazanan",
+          "help": "Kazanan: oyuncu."
+        }
+      }
+    },
+    "race~place": {
+      "title": "Yarıştaki sırası",
+      "help": "Bir yarışçının sırası, içinde olduğu tur ve o turda geçtiği checkpoint'ler. Yarışmıyorsa 0.",
+      "example": "Oyuncu spawn olunca \"Yarıştaki sırası\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Sıra",
+          "help": "Sıra: sayı."
+        },
+        "lap": {
+          "label": "Tur",
+          "help": "Tur: sayı."
+        },
+        "checkpoint": {
+          "label": "Checkpoint'ler",
+          "help": "Checkpoint'ler: sayı."
+        }
+      }
+    },
+    "ze~on_first": {
+      "title": "İlk zombi seçildi",
+      "help": "Enfeksiyon başlarken her ilk zombi için çalışır.",
+      "example": "\"İlk zombi seçildi\" verdiği her şeyi sunucu konsoluna yazar.",
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "player": {
+          "label": "Zombi",
+          "help": "Zombi: oyuncu."
+        }
+      }
+    },
+    "ze~on_infected": {
+      "title": "Enfekte oldu",
+      "help": "Bir zombi bir insanı enfekte edince çalışır. İlk zombiler ya da geri dönenler için çalışmaz.",
+      "example": "\"Enfekte oldu\" verdiği her şeyi sunucu konsoluna yazar.",
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu."
+        },
+        "attacker": {
+          "label": "Enfekte eden",
+          "help": "Enfekte eden: oyuncu."
+        }
+      }
+    },
+    "ze~on_button": {
+      "title": "İnsan butona bastı",
+      "help": "Bir insan haritanın butonlarından birine basınca çalışır: aracı çağırmak, kapı açmak gibi.",
+      "example": "\"İnsan butona bastı\" verdiği her şeyi sunucu konsoluna yazar.",
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu."
+        },
+        "button": {
+          "label": "Buton",
+          "help": "Buton: entity (haritadaki bir nesne)."
+        }
+      }
+    },
+    "ze~on_escape": {
+      "title": "Kaçış açıldı",
+      "help": "Haritanın sonu tetiklenince ve artık kimse geri dönmeyince çalışır. \"Oyuncu\" bunu tetikleyen kişidir; yoksa boştur.",
+      "example": "\"Kaçış açıldı\" verdiği her şeyi sunucu konsoluna yazar.",
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu."
+        }
+      }
+    },
+    "ze~on_escaped": {
+      "title": "İnsan kaçtı",
+      "help": "Raunt kaçışla kazanılınca, kurtulan her insan için çalışır.",
+      "example": "\"İnsan kaçtı\" verdiği her şeyi sunucu konsoluna yazar.",
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu."
+        }
+      }
+    },
+    "ze~on_end": {
+      "title": "Kaçış raundu bitti",
+      "help": "Bir Zombie Escape raundu bitince çalışır: kim kazandı ve neden.",
+      "example": "\"Kaçış raundu bitti\" verdiği her şeyi sunucu konsoluna yazar.",
+      "out": {
+        "then": {
+          "help": "Bitince devam eder."
+        },
+        "humans": {
+          "label": "İnsanlar kazandı",
+          "help": "İnsanlar kazandı: evet veya hayır."
+        },
+        "why": {
+          "label": "Neden",
+          "help": "Neden: metin."
+        }
+      }
+    },
+    "ze~is_zombie": {
+      "title": "Zombi mi?",
+      "help": "Bu oyuncu hayatta olan bir zombi mi?",
+      "example": "Oyuncu spawn olunca \"Zombi mi?\" okunur ve sunucu konsoluna yazılır.",
+      "in": {
+        "player": {
+          "label": "Oyuncu",
+          "help": "Oyuncu. Kablo bağlanmalı."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Zombi",
+          "help": "Zombi: evet veya hayır."
         }
       }
     }

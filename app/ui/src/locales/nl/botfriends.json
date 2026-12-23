@@ -1,0 +1,143 @@
+{
+  "title": "Botvrienden",
+  "row": {
+    "label": "Botvrienden",
+    "change": "Wijzigen",
+    "hide": "Verbergen",
+    "info": "Bots die je leuk vindt of zelf gemaakt hebt (echte mensen staan bij “Met vrienden”). Vink aan wie er naar dit spel komt.",
+    "none": "Nog geen botvrienden. Voeg er een toe na een spel, of maak er een op de pagina “Botmensen”.",
+    "count": "Komen mee: {{count}} (max. {{max}})",
+    "countNote": "Botvrienden tellen mee voor het aantal bots: {{bots}} bots betekent {{friends}} vrienden en {{rest}} anderen.",
+    "countOver": "Maar {{bots}} bots in dit spel: de eerste {{bots}} vrienden komen (“Altijd meenemen” eerst).",
+    "max": "Er kunnen 8 vrienden tegelijk komen. Vink er een uit om een ander mee te nemen.",
+    "invite": "{{name}} meenemen",
+    "always": "Altijd meenemen",
+    "alwaysInfo": "Komt als eerste als er te weinig bots zijn.",
+    "team": "Team voor {{name}}",
+    "teams": {
+      "with": "Met jou",
+      "against": "Tegen jou",
+      "random": "Willekeurig"
+    },
+    "manage": "Vrienden beheren",
+    "saving": "Bezig met opslaan…"
+  },
+  "kinds": {
+    "bot": "Ontmoet in een spel",
+    "made": "Gemaakt",
+    "real": "Gebaseerd op een echte speler"
+  },
+  "last": {
+    "title": "Wie er in je laatste spel zat",
+    "note": "{{map}}, {{when}}. Voeg een bot toe om die als vriend te houden.",
+    "kd": "{{kills}} kills, {{deaths}} deaths",
+    "add": "Vriend toevoegen",
+    "adding": "Bezig met toevoegen…",
+    "isFriend": "Vriend",
+    "full": "Je lijst is vol (32). Verwijder een vriend om een ander toe te voegen.",
+    "added": "{{name}} is nu je vriend.",
+    "likes": {
+      "high": "Mag je",
+      "mid": "Neutraal",
+      "low": "Geen fan"
+    }
+  },
+  "unfriend": {
+    "tk": "{{name}} heeft je ontvriend na te veel teamkills.",
+    "insult": "{{name}} heeft je ontvriend na te veel beledigingen.",
+    "dismiss": "OK"
+  },
+  "people": {
+    "tab": "Botvrienden",
+    "loading": "Je botvrienden worden gelezen…",
+    "title": "Je botvrienden",
+    "note": "{{count}} van {{max}} vrienden. Vrienden spelen op hun eigen niveau: niet beter dan wie dan ook met dezelfde cijfers.",
+    "empty": "Nog geen botvrienden. Voeg bots toe na een spel in “Spelen”, typ /friend <naam> in een spel, of maak er hier een.",
+    "remove": "Verwijderen",
+    "removing": "Bezig met verwijderen…",
+    "removeAsk": "{{name}} uit je botvrienden verwijderen? Jullie geschiedenis samen verdwijnt ook. De bot kan nog steeds als vaste speler opduiken.",
+    "removed": "{{name}} is je vriend niet meer.",
+    "export": "Exporteren",
+    "import": "Vriend importeren",
+    "importing": "Bezig met importeren…",
+    "imported": "{{name}} is nu je vriend.",
+    "history": "Spellen samen: {{games}}, laatst {{when}}",
+    "historyNone": "Nog geen spellen samen",
+    "make": "Vriend maken",
+    "full": "Je lijst is vol (32 vrienden).",
+    "mic": "Mic:",
+    "mics": {
+      "loves": "praat graag",
+      "sometimes": "soms",
+      "rarely": "zelden",
+      "never": "nooit (typt)"
+    },
+    "micAuto": "Automatisch ({{habit}})",
+    "micAutoPlain": "Automatisch",
+    "micInfo": "Hoeveel deze vriend in je spellen over voice praat in plaats van te typen. “Praten of typen” op de pagina “Bots” bepaalt het algemene niveau; een vriend die dol is op de mic praat er ruim boven, een verlegen vriend typt vooral. Automatisch gaat uit van wie de vriend is: hoe spraakzaam, hoe oud en hoe graag die opschept."
+  },
+  "make": {
+    "title": "Vriend maken",
+    "note": "Een spelerskaart zoals in Career: {{budget}} punten te verdelen over aim, reflexen, zenuwen, teamwork en utility. Agressie is gratis.",
+    "name": "Naam",
+    "kind": "Soort",
+    "kindMade": "Verzonnen",
+    "kindReal": "Gebaseerd op een echte speler",
+    "realRule": "Gebaseerd op een echte speler: de chat blijft bij de persoonlijkheid en beweert nooit iets over de echte persoon. Jij bent ervoor verantwoordelijk als je het deelt.",
+    "arch": "Type persoon",
+    "archNone": "Gekozen op basis van de naam",
+    "traits": "Eigenschappen",
+    "traitAny": "Maakt niet uit",
+    "pos": "Positie",
+    "gun": "Wapen",
+    "left": "Punten over: {{count}}",
+    "over": "Punten boven het budget: {{count}}",
+    "add": "Vriend toevoegen",
+    "adding": "Bezig met opslaan…",
+    "cancel": "Annuleren",
+    "added": "{{name}} is nu je vriend."
+  },
+  "pos": {
+    "entry": "Entry",
+    "awp": "AWPer",
+    "support": "Support",
+    "lurk": "Lurker",
+    "anchor": "Anchor"
+  },
+  "stats": {
+    "aim": "Aim",
+    "reflexes": "Reflexen",
+    "nerve": "Zenuwen",
+    "teamwork": "Teamwork",
+    "utility": "Utility",
+    "aggression": "Agressie"
+  },
+  "career": {
+    "recruitTitle": "Botvrienden bij de tryouts",
+    "recruitNote": "Je vrienden kunnen ook meedoen aan de tryouts. Jij kent ze, dus hun cijfers zijn zichtbaar.",
+    "recruit": "Naar tryouts brengen",
+    "recruiting": "Bezig met opslaan…",
+    "recruited": "{{name}} doet mee aan de tryouts.",
+    "there": "In deze Career",
+    "mark": "Vriend",
+    "none": "Nog geen botvrienden. Maak er een paar op de pagina “Botmensen”.",
+    "ringerTitle": "Invaller",
+    "ringerNote": "Een botvriend valt alleen de volgende avond in en gaat daarna naar huis.",
+    "ringerShort": "Je komt basisspelers tekort: een invaller vult het gat.",
+    "friend": "Vriend",
+    "sitout": "Zit op de bank",
+    "pickFriend": "Kies een vriend",
+    "pickSitout": "Kies wie er op de bank gaat",
+    "bring": "Invaller meenemen",
+    "bringing": "Bezig met opslaan…",
+    "brought": "{{name}} speelt de volgende avond als invaller.",
+    "playing": "{{name}} is je invaller voor de volgende avond.",
+    "satOut": "{{name}} zit deze keer op de bank.",
+    "sendHome": "Naar huis sturen",
+    "sending": "Bezig met opslaan…",
+    "notNow": "Een invaller is voor de volgende scrim of match, voordat die begint."
+  },
+  "errors": {
+    "unreachable": "Kon de app niet bereiken."
+  }
+}

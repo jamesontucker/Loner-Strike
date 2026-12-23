@@ -33,15 +33,47 @@
     "autoNote": "Bir şey kurmadan önce sorar.",
     "autoLabel": "Loner-Strike açılınca güncellemeleri kontrol et"
   },
+  "overlay": {
+    "title": "Overlay",
+    "note": "Oyunun üstünde Loner-Strike: oyundan çıkmadan Career, botlar, emirler ve haritalar.",
+    "onComputer": "Overlay'in ayarları Loner-Strike'ın çalıştığı bilgisayarda.",
+    "phoneNote": "Overlay'i telefonunda aç: \"Telefonda kullan\" bölümünde telefon erişimini aç, sonra QR kodunu okut. Telefon erişimi: {{state}}.",
+    "on": "açık",
+    "off": "kapalı",
+    "phoneLink": "Telefonda kullan →",
+    "looks": "Nasıl görünüyor",
+    "looksNote": "Overlay'in oyun içindeki bir önizlemesi ve nerede neyin çalıştığı (Windows, Mac, Linux).",
+    "looksLink": "Nasıl görünüyor →",
+    "moved": "\"Nasıl görünüyor\" bunları oyunun bir resminin üstünde gösterir; Career'deki Maç gecesi sayfasında da aynı önizleme var.",
+    "key": "Overlay tuşu",
+    "keyPick": "Overlay tuşu",
+    "keyNote": "Loner-Strike'tan başlattığın ya da katıldığın bir oyunda {{key}} tuşuna bas: overlay açılır ve fare serbest kalır. Tekrar bas, Esc'ye bas, \"Oyuna dön\" düğmesine bas ya da oyuna tıkla; oyuna geri dönersin. Loner-Strike tuşu senin için oyunun userconfig.cfg dosyasında bind eder; diğer bind'ların olduğu gibi kalır.",
+    "keyOff": "Kapalı: overlay için hiçbir tuş bind edilmez. Oyunda /overlay yaz ya da ls_overlay komutunu kendin bir tuşa bind et.",
+    "keyMenu": "Oyun içi menü açık, bu yüzden bu tuş menüyü açar.",
+    "keyTaken": "{{key}} oyununda zaten “{{cmd}}” yapıyor, bu yüzden overlay için kullanılmıyor. Başka bir tuş seç."
+  },
+  "jump": {
+    "label": "Ayar bölümleri",
+    "new": "yeni",
+    "withNew": "{{part}} (yeni)",
+    "updateWaiting": "Bekleyen bir güncelleme var",
+    "groups": {
+      "general": "Genel",
+      "game": "Oyun",
+      "online": "Çevrimiçi",
+      "data": "Veri ve yardım"
+    }
+  },
   "phone": {
     "title": "Telefonda kullan",
     "note": "Oyunu aynı Wi-Fi'daki telefonundan kontrol et.",
     "access": "Telefon erişimi",
     "accessNote": "Sadece kodu tarayan telefonlar bağlanabilir. İhtiyacın yokken kapat.",
+    "ownNetwork": "Sadece kendi ağın için, örneğin evdeki Wi-Fi. Telefon bağlantısı şifrelenmez; bu yüzden LAN partide, kafede, okulda ya da başka bir ortak Wi-Fi'da açma: oradaki biri telefonun giriş kodunu yakalayabilir.",
     "qrAlt": "Loner-Strike'ı telefonunda açmak için QR kod",
     "scan": "Telefonunun kamerasıyla tara.",
     "orOpen": "Ya da bu adresi telefonunda açıp ana ekranına ekle:",
-    "firstVisit": "İlk girişte kod gerekir (QR'ın içinde). Sonra telefonda oturum açık kalır.",
+    "firstVisit": "İlk girişte kod gerekir (QR'ın içinde). Sonra telefonu kullandığın sürece oturum açık kalır; 30 gün kullanılmazsa oturum kapanır.",
     "windowsPrivate": "Telefon açamıyorsa Windows bu Wi-Fi'ı herkese açık sanıyor olabilir: \"Ayarlar › Ağ ve İnternet\" altında Wi-Fi ağını aç ve \"Özel ağ\"ı seç.",
     "macFirewall": "Mac'in Loner-Strike'ın gelen bağlantıları kabul edip etmeyeceğini sorduysa \"İzin Ver\" seçeneğini seç. Sonradan değiştirmek için: \"Sistem Ayarları › Ağ › Güvenlik Duvarı\".",
     "loadFailed": "Telefon erişimi yüklenemedi.",
@@ -57,6 +89,28 @@
     "changeFailed": "Telefon erişimi değiştirilemedi.",
     "turningOn": "Telefon erişimi açılıyor…",
     "turningOff": "Telefon erişimi kapatılıyor…"
+  },
+  "access": {
+    "title": "Erişilebilirlik",
+    "colorVision": "Renk görme",
+    "colorVisionNote": "Gözünün ayırt edebildiği renkler; ayrıca sadece rengin bir şey anlattığı her yerde şekiller ve kelimeler: kazanılan ve kaybedilen rauntlar, iyi ve kötü, durum noktaları, takım renkleri ve grafikler. Bu bilgisayarda ve telefonunda.",
+    "cvOff": "Normal renkler",
+    "cvOffNote": "Loner-Strike'ın kendi zeytin yeşili ve altın renkleri.",
+    "cvDeut": "Kırmızı-yeşil (döteranopi)",
+    "cvDeutNote": "Yeşil ve kırmızı birbirine benzer. En yaygın türü. Mavi iyi, turuncu kötü demek.",
+    "cvProt": "Kırmızı-yeşil (protanopi)",
+    "cvProtNote": "Kırmızı koyu ve yeşile yakın görünür. Mavi iyi, turuncu kötü demek.",
+    "cvTrit": "Mavi-sarı (tritanopi)",
+    "cvTritNote": "Mavi ve yeşil birbirine benzer, sarı ve pembe de öyle. Camgöbeği iyi, kırmızı kötü demek.",
+    "preview": "Nasıl görünür:",
+    "wonLost": "kazanıldı, kaybedildi",
+    "running": "çalışıyor",
+    "trouble": "bakılması gerek",
+    "good": "iyi",
+    "bad": "kötü",
+    "terrorists": "Teröristler",
+    "cts": "Anti-Teröristler",
+    "saving": "Renk görme ayarı kaydediliyor…"
   },
   "app": {
     "title": "Uygulama",
@@ -92,7 +146,19 @@
     "choosing": "Seçiliyor…",
     "choosingFolder": "Klasör seçiliyor…",
     "pickInfo": "Loner-Strike'ın kendi bulamadığı bir oyun için, mesela başka bir diskteki. Eklediğin klasörler yukarıda listelenir; \"Unut\" sadece listeden çıkarır, hiçbir şey silmez.",
-    "added": "Eklendi. İçindeki oyunu kurmak için tam kurulumu çalıştır."
+    "added": "Eklendi. İçindeki oyunu kurmak için tam kurulumu çalıştır.",
+    "folders": "Loner-Strike'ın baktığı Half-Life klasörleri:",
+    "mapsTitle": "Haritalar",
+    "autoRadar": "Radarı olmayan haritalar için radar yap",
+    "autoRadarNote": "Overview'u (izleyicilerin gördüğü, haritanın yukarıdan görünümü) olmayan bir haritaya arka planda haritadan çizilmiş bir tane yapılır; sunucularına katılan oyuncular onu haritayla birlikte indirir. Zaten olan bir overview asla değiştirilmez.",
+    "autoRadarMaking": "Radar yapılıyor: {{map}}…",
+    "elsewhere": {
+      "title": "Oyundaki bir ayarı mı arıyorsun?",
+      "playercfg": "Nişangâh, fare, tuşlar, ses ve görüntü: \"Kütüphane\" bölümünde <link>Nişangâh ve config</link>.",
+      "play": "Başlattığın oyunların botları, raunt kuralları ve efektleri: \"Oyna\" bölümünde <bots>Botlar</bots>, <rules>Kurallar</rules> ve <fun>Efektler</fun>.",
+      "server": "Bir dedicated sunucunun ayarları: \"Sunucu aç\" altındaki kendi sayfasında.",
+      "jump": "Ya da ayarın adını \"Hızlı git\" kutusuna yaz ({{key}}): tek tek ayarları da bulur."
+    }
   },
   "serversDir": {
     "title": "Sunucu klasörü",
@@ -192,6 +258,7 @@
     "removeFailed": "Loner-Strike {{game}} oyunundan kaldırılamadı. Başka hiçbir şey silinmedi.",
     "deleting": "Sunucular ve uygulama verileri siliniyor…",
     "done": "Her şey kaldırıldı. Loner-Strike kapanıyor.",
+    "doneKept": "Loner-Strike'a ait her şey kaldırıldı.",
     "removing": "Her şey kaldırılıyor…",
     "quitting": "Kapanıyor…",
     "left": "Geri kalan her şey kaldırıldı ama bunlar silinemedi. Elle sil:",
@@ -208,5 +275,122 @@
     "away": "Başka makinelerdeki sunuculara dokunulmaz, çalışmaya devam ederler: {{servers}}. Birini de kapatmak istersen önce \"Sunucular\"dan sil.",
     "sure": "Bunun geri alınamayacağını anlıyorum",
     "cancel": "İptal"
+  },
+  "careerNotify": {
+    "title": "Career",
+    "note": "Career anları bu bilgisayarın masaüstünde: maç geceleri, mesajlar, teklifler. Sayfasını açmak için birine tıkla.",
+    "saving": "Kaydediliyor…",
+    "loading": "Bildirimler yükleniyor…",
+    "master": "Career bildirimleri",
+    "masterNote": "Hepsinin ana anahtarı. Kapalıyken Career hiç bildirim göstermez.",
+    "what": "Neler bildirilir",
+    "whatNote": "Varsayılanlar Career'inin Yaşayan dünya ayarına göre ({{preset}}). İstediğini kendin açıp kapat.",
+    "presets": {
+      "focused": "Odaklı",
+      "standard": "Hareketli",
+      "full": "Tam"
+    },
+    "reset": "Varsayılanlara dön",
+    "changed": "değişti",
+    "kinds": {
+      "night": {
+        "name": "Maç geceleri",
+        "note": "Gerçek zamanlı: bir maç gecesinden 30 dakika önce ve başladığında."
+      },
+      "sim": {
+        "name": "Simüle edilen geceler bitti",
+        "note": "Atladığın bir geceyi botların bitirince, skoruyla."
+      },
+      "message": {
+        "name": "Soyunma odası mesajları",
+        "note": "Bir takım arkadaşın ya da klan kanalı cevap bekliyor."
+      },
+      "scrim": {
+        "name": "Scrim istekleri",
+        "note": "Bir klan bu haftanın scrim'ini istiyor."
+      },
+      "transfer": {
+        "name": "Oyuncu kapma ve transfer teklifleri",
+        "note": "Başka bir klan oyuncularından birini istiyor."
+      },
+      "results": {
+        "name": "Lig sonuçları",
+        "note": "Sen yokken oynanan diğer lig maçları."
+      },
+      "taunt": {
+        "name": "Rakip laf sokmaları",
+        "note": "Bir rakip #find-a-scrim kanalında laf sokuyor."
+      },
+      "cup": {
+        "name": "Kupa davetleri",
+        "note": "Katılacağın ya da pas geçeceğin bir hafta sonu kupası."
+      },
+      "worlds": {
+        "name": "{{worldLan}} katılım hakkı",
+        "note": "Klanın {{worldLan}} LAN'ına gitmeye hak kazandı."
+      },
+      "milestone": {
+        "name": "Kupalar ve ödüller",
+        "note": "Bir kupa, bir unvan, isim kazınmış bir silah ya da bir clutch çıkartması."
+      }
+    },
+    "idle": "Kendi temponda: sıradaki gecen beklerken bir hatırlatma",
+    "idleNote": "Üç gün oynamadığında nazik bir \"sıradaki gecen hazır\" bildirimi. Bir gece için asla birden fazla değil.",
+    "how": "Nasıl gelirler",
+    "background": "Sadece Loner-Strike arka plandayken",
+    "backgroundNote": "Uygulamada zaten baktığın şey için bildirim çıkmaz.",
+    "batch": "Grupla",
+    "batchNote": "Aynı anda gelen birkaç bildirim tek bildirim olarak gelir: \"#ascension kanalında 3 yeni mesaj\".",
+    "quiet": "Sessiz saatler",
+    "quietNote": "Bu saatlerde hiçbir bildirim çıkmaz. Gelenler sonrasında toplu olarak gelir.",
+    "from": "Başlangıç",
+    "to": "Bitiş",
+    "inGame": "Oyundayken asla: oyundan çıkana kadar beklerler.",
+    "keep": {
+      "tray": {
+        "title": "Gerçek zamanlı bir Career aktifken Loner-Strike sistem tepsisinde çalışmaya devam etsin",
+        "note": "Sen açmadıkça kapalı. Açıkken pencereyi kapatmak uygulamadan çıkmak yerine onu gizler, böylece Gerçek zamanlı hatırlatmalar gelmeye devam eder. Asla bilgisayarınla birlikte başlamaz ve sen çıktıktan sonra asla çalışmaz: tepsi simgesi sıradaki geceni gösterir ve içinde \"Çık\" vardır."
+      },
+      "menuBar": {
+        "title": "Gerçek zamanlı bir Career aktifken Loner-Strike menü çubuğunda çalışmaya devam etsin",
+        "note": "Sen açmadıkça kapalı. Açıkken pencereyi kapatmak uygulamadan çıkmak yerine onu gizler, böylece Gerçek zamanlı hatırlatmalar gelmeye devam eder. Asla Mac'inle birlikte başlamaz ve sen çıktıktan sonra asla çalışmaz: menü çubuğu simgesi sıradaki geceni gösterir ve içinde \"Çık\" vardır."
+      },
+      "unavailable": "Bu bilgisayar tepsi simgesi gösteremiyor (AppIndicator kütüphanesi, libayatana-appindicator3 gerekiyor), bu yüzden pencereyi kapatmak yine uygulamadan çıkar."
+    },
+    "permission": {
+      "askTitle": "macOS önce soracak",
+      "ask": "macOS, Loner-Strike'ın bildirim gösterip gösteremeyeceğini bir kez sorar.",
+      "allow": "Bildirimlere izin ver",
+      "asking": "macOS'a soruluyor…",
+      "deniedTitle": "macOS, Loner-Strike'ın bildirimlerini engelliyor",
+      "denied": "Sistem Ayarları › Bildirimler › Loner-Strike yolundan aç.",
+      "openSettings": "Sistem Ayarları'nı aç",
+      "opening": "Açılıyor…"
+    },
+    "test": {
+      "title": "Bir tane dene",
+      "send": "Test bildirimi gönder",
+      "sending": "Gönderiliyor…",
+      "sent": "Gönderildi. Ekranının köşesine bak."
+    },
+    "click": {
+      "windows": "Sayfasını açmak için bir bildirime tıkla; ekranda ya da sonra bildirim merkezinde.",
+      "mac": "Sayfasını açmak için bir bildirime tıkla; afişte ya da Bildirim Merkezi'nde.",
+      "linux": "Sayfasını açmak için bir bildirime tıkla; Loner-Strike çalışırken bildirim listesinden de olur (bildirimleri tıklama alan masaüstlerinde: GNOME, KDE ve diğerlerinin çoğu)."
+    },
+    "summary": "Bildirimler: {{all}} türden {{on}} tanesi açık.",
+    "summaryOff": "Bildirimler kapalı.",
+    "open": "Bildirim ayarları"
+  },
+  "reminders": {
+    "title": "Hatırlatmalar",
+    "upNext": "Sıradaki",
+    "next": "{{kind}} · rakip: {{vs}} · harita: {{map}}",
+    "nextAt": "{{when}}: {{kind}} · rakip: {{vs}} · harita: {{map}}",
+    "kinds": {
+      "match": "Maç gecesi",
+      "scrim": "Scrim",
+      "cup": "Kupa turu"
+    }
   }
 }

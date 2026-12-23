@@ -127,7 +127,6 @@
   "documentCouldntLoaded": "Nie udało się wczytać tego dokumentu.",
   "fileReadSaveCopy": "Ten plik jest tylko do odczytu: najpierw zapisz kopię w Moich pluginach, potem spróbuj ponownie",
   "tryGameSeeRun": "Wypróbuj {{name}} w grze, żeby zobaczyć tu, jak działa. Starsze linie o nim też się pokażą.",
-  "tryMyGame": "Wypróbuj w mojej grze",
   "typeName": "Wpisz nazwę.",
   "useLettersNumbers": "Używaj liter, cyfr, - i _.",
   "useLettersNumbersName": "W nazwie używaj tylko liter, cyfr, - i _ (bez spacji).",
@@ -165,6 +164,8 @@
   "menuPlayersOpenGuns": "Menu, które gracze otwierają przez /guns i z niego wybierają.",
   "timer": "Timer",
   "somethingEveryMinuteOnce": "Coś co minutę i raz 5 sekund po wejściu gracza.",
+  "weaponTemplate": "Własna broń",
+  "weaponTemplateBlurb": "Reaguje na własne bronie ze Studia broni: trafienie, zabójstwo oraz podniesiony albo użyty przedmiot.",
   "nameWord": "nazwa",
   "fromIncludeFilesCount_one": "Z {{count}} pliku include w twojej grze, loner.inc i ls_components.inc. {{nothing}}",
   "fromIncludeFilesCount_few": "Z {{count}} plików include w twojej grze, loner.inc i ls_components.inc. {{nothing}}",
@@ -184,9 +185,8 @@
     "game": "Pluginy gry",
     "include": "Pliki include"
   },
-  "barInfo": "Zapis zachowuje poprzednią wersję (Historia). „Kompiluj” sprawdza kod, a „Wypróbuj w mojej grze” wrzuca plugin do gry i restartuje mapę. {{save}} zapisuje, {{compile}} kompiluje.",
+  "barInfo": "Zapis zachowuje poprzednią wersję (Historia). „Kompiluj” sprawdza kod, a „Playtest” wrzuca plugin do gry i restartuje mapę. {{save}} zapisuje, {{compile}} kompiluje.",
   "noHistory": "Na razie brak wcześniejszych wersji: są zachowywane od pierwszego zapisu pliku tutaj.",
-  "communityShareNote": "Społeczność nie przyjmuje pluginów. Żeby się nim podzielić, wrzuć jego .sma samodzielnie na GameBanana albo AlliedModders ({{show}} w menu Więcej). Żeby udostępnić tutaj tryb, zrób go w <studio>Studiu trybów gry</studio>.",
   "wholePlugin": "cały plugin",
   "fromTemplate": "z szablonu",
   "guideWhat": {
@@ -265,5 +265,8 @@
   "draftFiles_one": "{{count}} plik pluginu",
   "draftFiles_few": "{{count}} pliki pluginów",
   "draftFiles_many": "{{count}} plików pluginów",
-  "draftFiles_other": "{{count}} pliku pluginów"
+  "draftFiles_other": "{{count}} pliku pluginów",
+  "publishNo": "Społeczność nie przyjmuje pluginów: nie udostępnia się tam niczego, co uruchamia kod. Wrzuć plik .sma na GameBanana albo AlliedModders samodzielnie („Pokaż w…” w menu „Więcej”) albo zrób tryb w Studiu trybów gry, żeby go opublikować.",
+  "sendNo": "Pluginy nie trafiają stąd na serwery: „Eksportuj…” tworzy plik, który wrzucisz na serwer samodzielnie.",
+  "exportMenuNote": "Plik z pluginem do wysłania komuś albo wrzucenia na serwer"
 }

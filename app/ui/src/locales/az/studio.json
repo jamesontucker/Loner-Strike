@@ -398,7 +398,64 @@
     },
     "on": "Açıq",
     "playersTo": "ən çox",
-    "detailsKind": "Təfərrüatlar · {{kind}}"
+    "detailsKind": "Təfərrüatlar · {{kind}}",
+    "weapons": {
+      "title": "Xüsusi silahlar",
+      "help": "Bu rejimin Silah studiyasından təklif etdikləri: alış üçün (/weapons ilə: oyunun alış menyusu yeni silahları göstərə bilmir), hər spawn-da verilən və ya bağlı; qiymət və ya tərəf boş qalsa, silahın öz dəyəri işlədilir.",
+      "how": "Rejim {{name}} silahını necə təklif edir",
+      "buy": "Alış üçün",
+      "spawn": "Hər spawn-da",
+      "off": "Bağlı",
+      "ownPrice": "öz qiyməti",
+      "price": "Qiymət: {{name}}",
+      "side": "Kimdə ola bilər: {{name}}",
+      "ownSide": "Öz tərəfi",
+      "both": "Hər iki tərəf",
+      "t": "Terrorçular",
+      "ct": "Antiterrorçular",
+      "add": "Silah əlavə et…",
+      "makeFirst": "Əvvəlcə Silah studiyasında silah yaradın.",
+      "noneOn": "Bu rejimdə xüsusi silah yoxdur. Silah studiyasında yaradılanları əlavə edin."
+    },
+    "classes": {
+      "title": "Siniflər",
+      "none": "Bu rejimin təklif etməsi üçün Sinif studiyasında yaradılan sinifləri əlavə edin. Burada heç biri olmasa, rejimdə sinif yoxdur.",
+      "pick": "Oyunçular sinfi necə alır",
+      "when": "Nə vaxt",
+      "change": "Yeni seçim nə vaxt tətbiq olunur",
+      "pickWord": {
+        "menu": "Menyudan seçim",
+        "team": "Komandaya görə",
+        "random": "Təsadüfi",
+        "forced": "Rejim təyin edir"
+      },
+      "pickNote": {
+        "menu": "Hər oyunçu menyudan seçir (/class yazmaq onu yenidən açır).",
+        "team": "Hər oyunçu öz komandası üçün siyahıdakı ilk sinfi alır.",
+        "random": "Hər oyunçu bunlardan birini təsadüfi alır.",
+        "forced": "Heç kim seçmir: sinifləri rejimin «Sinfi təyin et» düyünləri paylayır."
+      },
+      "whenWord": {
+        "spawn": "Hər spawn-da",
+        "round": "Raundda bir dəfə"
+      },
+      "changeWord": {
+        "next": "Növbəti spawn-da",
+        "now": "Dərhal"
+      },
+      "whoMay": "{{name}} sinfini kim seçə bilər",
+      "whoGets": "{{name}} sinfini kim alır",
+      "missing": "(bu oyunda yoxdur)",
+      "add": "Sinif əlavə et…",
+      "makeFirst": "Əvvəlcə Sinif studiyasında sinif yaradın."
+    },
+    "detailsWeapon": "Təfərrüatlar · Silah",
+    "thisWeapon": "Bu silahın məntiqi",
+    "weaponLogicTitle": "Silah məntiqi",
+    "weaponLogicNote": "{{weapon}} silahının məntiqi (Silah studiyası). Bu, rejim deyil: kompilyasiya olunanda hər rejimdə yüklənir və yalnız {{weapon}} silahının hadisələrinə reaksiya verir, ona görə yalnız silah hadisələrindən başlayır («Bu silahla atəş açılanda», «Bu silah dəyəndə», «Mərmi yerə düşəndə»...). Paylaşanda və ya serverə göndərəndə silahla birlikdə gedir.",
+    "category": "Kateqoriya",
+    "categoryNone": "Yoxdur («Digər rejimlər» altında göstərilir)",
+    "categoryNote": "Rejimin rejim siyahılarında və Rejim menyusunda harada göstərildiyi. Rejimlə birlikdə saxlanılır, ona görə paylaşılanda onunla gedir."
   },
   "modelPointPicker": {
     "bone": "Sümük",
@@ -703,7 +760,10 @@
       "starterLibrary": "Başlanğıc kitabxanası",
       "myLibrary": "Kitabxanam",
       "values": "Dəyərlər",
-      "actions": "Əməliyyatlar"
+      "actions": "Əməliyyatlar",
+      "jailbreak": "Jailbreak",
+      "racing": "Yarış",
+      "zombieEscape": "Zombie Escape"
     },
     "itsFields": "Sahələri: {{name}}.",
     "favorites": "Seçilmişlər"
@@ -937,7 +997,14 @@
     "runTheRealCompiler": "Bu rejim üçün əsl kompilyatoru işə sal, quraşdırmadan və oyunu başlatmadan ({{mod}}B və ya F7)",
     "graphHasChanges": "Bu qrafda yadda saxlanmamış dəyişikliklər var. Yenə də yenisi başlansın?",
     "thisGraphHasChangesThatArent": "Bu qrafda yadda saxlanmamış dəyişikliklər var. Yenə də nümunə açılsın?",
-    "crumb": "{{kind}}: {{name}}"
+    "crumb": "{{kind}}: {{name}}",
+    "weaponLogicRun": "Silah məntiqi: «Kompilyasiya» onu quraşdırır; silahı oyunda sınayın",
+    "myWeaponLogic": "Silah məntiqi",
+    "backToWeapon": "Silah studiyasına qayıt",
+    "logicFor": "{{name}} üçün məntiq",
+    "publishWeaponLogic": "Silahın məntiqi silahla birlikdə dərc olunur: onu Silah studiyasında «Dərc et…» ilə paylaşın.",
+    "publishFixFirst": "Əvvəlcə problemləri düzəldin: «Dərc et» rejimi yoxlayır, sonra paylaşır.",
+    "sendNo": "Oyun rejimləri studiyası hələ rejimləri serverlərə göndərmir. «Quraşdır» onu öz oyununuza qoyur."
   },
   "tabBar": {
     "graphs": "Qraflar",
@@ -1182,7 +1249,11 @@
     "nodes_other": "{{count}} düyün",
     "countAll_one": "{{count}} rejim",
     "countAll_other": "{{count}} rejim",
-    "countShown": "{{shown}} / {{count}}"
+    "countShown": "{{shown}} / {{count}}",
+    "weaponLogic": "Silah məntiqi",
+    "weaponLogicNote": "Bunlar Silah studiyasında yaradılan silahlara aiddir. Oyun rejimi deyillər: hər biri öz silahı işlədiləndə işə düşür.",
+    "forWeapon": "Silah: {{name}}",
+    "openWeapon": "Silah studiyasında aç"
   },
   "count": {
     "warnings_one": "{{count}} xəbərdarlıq",
@@ -1331,7 +1402,7 @@
     },
     "quest": {
       "name": "Tapşırıq verən",
-      "blurb": "NPC sizdən qeydini tapmağı xahiş edir; geri gətirsəniz, pul verəcək. Hər oyunçu üçün bayraqlar, söhbət və qarşılıqlı əlaqəli obyekt."
+      "blurb": "NPC sizdən itmiş qeydi tapmağı xahiş edir; geri gətirsəniz, pul verir. Hər oyunçu üçün bayraqlar, söhbət və interaktiv obyekt."
     },
     "exampleName": "{{name}} (nümunə)",
     "tourName": "{{name}} (tur)"
@@ -1444,5 +1515,29 @@
       "color": "Rəng {{number}}",
       "event": "Hadisə {{number}}"
     }
+  },
+  "translations": {
+    "title": "Tərcümələr",
+    "noTexts": "Hələ mesaj, menyu və ya HUD mətni yoxdur.",
+    "none_one": "Oyunçuların oxuduğu {{count}} mətn. Dil əlavə edin ki, hər oyunçu onu öz oyununun dilində oxusun.",
+    "none_other": "Oyunçuların oxuduğu {{count}} mətn. Dil əlavə edin ki, hər oyunçu onları öz oyununun dilində oxusun.",
+    "help": "Oyunçular rejimi öz oyunlarının dilində oxuyur. Tərcümə olunmayan hər şey ingiliscə göstərilir.",
+    "count": "{{done}}/{{count}}",
+    "open": "Tərcümə et…",
+    "intro": "Rejimin mesajlarını, HUD mətnini və menyularını başqa dillərdə yazın. Hər oyunçu onları öz oyununun dilində oxuyur; boş qalan hər şey ingiliscə göstərilir. Dəyərlərdən qurulan mətn («Mətni formatla», dəyişənlər) olduğu kimi qalır.",
+    "language": "Dil",
+    "add": "Dil əlavə et…",
+    "remove": "Sil: {{lang}}",
+    "pickFirst": "Başlamaq üçün dil əlavə edin.",
+    "english": "İngiliscə",
+    "in": "{{lang}} dilində: {{text}}",
+    "unused_one": "{{count}} tərcümə rejimdə artıq olmayan mətn üçündür.",
+    "unused_other": "{{count}} tərcümə rejimdə artıq olmayan mətnlər üçündür.",
+    "dropUnused": "Onları sil",
+    "tooLong": "Oyunun göstərməsi üçün çox uzundur: {{bytes}}/{{max}} bayt (bəzi dillərin hərfləri 2 və ya 3 bayt tutur). Qısaldın.",
+    "note": "Rejimi quraşdırmaq bunları onun oyundaxili lüğətinə yazır. «İstənilən server üçün ixrac» da onları özü ilə aparır.",
+    "done": "Hazırdır",
+    "exportSaveFirst": "Əvvəlcə rejimi yadda saxlayın.",
+    "exportButton": "İxrac et…"
   }
 }

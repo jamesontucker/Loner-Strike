@@ -39,7 +39,9 @@
     "latency": "Ping",
     "peopleOfSlots_one": "{{count}} ember / {{slots}} hely",
     "peopleOfSlots_other": "{{count}} ember / {{slots}} hely",
-    "joiningBusy": "Csatlakozás: {{server}}…"
+    "joiningBusy": "Csatlakozás: {{server}}…",
+    "restartToJoin": "A Counter-Strike nyitva van, de nem a Steam indította, ezért nem tud szervert váltani. Bezárod, és újraindítod ezen a szerveren: {{server}}? Ami nincs mentve a játékban, elvész, és aki egy általad hostolt játékban van, lecsatlakozik.",
+    "restartAndJoin": "Újraindítás és csatlakozás"
   },
   "filterBar": {
     "game": "Játék",
@@ -94,7 +96,7 @@
     "conditionZero": "Condition Zero"
   },
   "empty": {
-    "noServersAreOnThe": "Most egy szerver sincs a listán. Hostolj egyet a „Szerverek” oldalon, és kapcsold be „A Loner-Strike szerverlistáján” beállítást a „Ki csatlakozhat” fülén.",
+    "noServersAreOnThe": "Most egy szerver sincs a listán. Készíts egyet a „Hosting › Új szerver” menüpontban, és kapcsold be „A Loner-Strike szerverlistáján” beállítást a „Ki csatlakozhat” fülén.",
     "noFavoritesYetAddA": "Még nincsenek kedvencek. Adj hozzá egy szervert a címével, vagy válassz egyet egy másik fülön, és nyomd meg a „Hozzáadás a kedvencekhez” gombot.",
     "serversYouJoinFromHere": "Azok a szerverek, amelyekhez innen csatlakozol, itt jelennek meg.",
     "noGamesFoundOnYour": "Nem található játék a hálózatodon. Ellenőrizd, hogy fut-e a játék a másik gépen, és hogy ugyanazon a wifin vagytok-e, aztán kattints a „Mind frissítése” gombra."

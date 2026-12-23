@@ -5,7 +5,11 @@
     "note": "May sariling settings ang bawat mode. Sinasabi ng bawat card kung gaano kagaling <nowrap>maglaro dito ang mga bot.</nowrap>",
     "getMore": "Kumuha pa ng mode",
     "pick": "Pumili ng mode",
-    "community": "Iba pang mode mula sa Komunidad →"
+    "community": "Iba pang mode mula sa Komunidad →",
+    "search": "Maghanap ng mode",
+    "recent": "Nilaro kamakailan",
+    "all": "Lahat ng mode",
+    "noMatch": "Walang mode na tugma sa “{{q}}”."
   },
   "launch": {
     "opening": "Binubuksan ang {{game}}…",
@@ -17,8 +21,7 @@
     "restarting": "Nire-restart ang {{game}}…",
     "restartingOn": "Nire-restart ang {{game}} sa {{map}}…",
     "startAgain": "Hindi pa rin bukas? Simulan ulit",
-    "restartPlayMode": "I-restart ang {{game}} at laruin ang {{mode}} sa {{map}}",
-    "restartPlay": "I-restart ang {{game}} at laruin ang {{map}}",
+    "restartAndPlay": "I-restart at maglaro",
     "playMode": "Laruin ang {{mode}} sa {{map}}",
     "play": "Laruin ang {{map}}",
     "restartingShort": "Nire-restart…",
@@ -43,14 +46,10 @@
   "start": {
     "title": "Magsimula ng game",
     "openOnComputer": "Bukas ang {{game}} sa computer. Magsimula ng game mula sa New Game menu nito doon, o isara ito at magsimula dito.",
-    "openNotHosting": "Bukas ang {{game}}, pero hindi ito nagho-host ng game. Piliin ang lahat dito at ire-restart ito ng Loner-Strike papunta sa game mo, o magsimula mula sa New Game menu nito.",
-    "intro": "Pumili ng mode, map at mga bot. Ang Loner-Strike na ang magsisimula ng game at kusang kokonekta.",
     "openMods": "Buksan ang Mods",
     "stuck": "Hindi pa rin kumokonekta? Ayusin ito sa “Mods”.",
-    "fineTune": "I-fine-tune ito sa <bots>Mga bot</bots>, <rules>Patakaran</rules> o <addons>Add-ons</addons>, at baguhin ang kahit ano mamaya, dito o gamit ang F3 sa game.",
-    "or": "O",
-    "openingLower": "binubuksan ang {{game}}…",
-    "openMenu": "buksan ang {{game}} sa main menu nito"
+    "more": "Iba pa: <bots>Mga bot</bots>, <rules>Patakaran</rules>, <addons>Add-ons</addons>",
+    "openMainMenu": "Buksan ang main menu"
   },
   "field": {
     "mode": "Mode",
@@ -58,21 +57,16 @@
     "modesFailed": "Hindi ma-load ang mga mode",
     "retry": "Subukan ulit",
     "loadingModes": "Nilo-load ang mga mode…",
-    "modeInfo": "Ang mode kung saan magsisimula ang game. May sariling settings ang bawat mode, at pwede kang lumipat kapag nasa loob ka na.",
     "map": "Map",
-    "mapInfo": "Nauuna ang mga map na nilaro kamakailan at mga paborito, tapos ang mga map na gawa para sa mode na ito. Buksan ang listahan at mag-type para maghanap.",
     "timeLimit": "Time limit",
-    "timeLimitInfo": "Gaano katagal ang isang map bago ang susunod. Sa “Wala”, tuloy-tuloy hanggang palitan mo.",
     "asMode": "Kung ano ang sa mode",
     "none": "Wala",
     "noBots": "Wala",
     "minutes": "{{n}} min",
     "friendlyFire": "Friendly fire",
-    "friendlyFireInfo": "On: tinatamaan ng bala at granada ang sarili mong team.",
     "off": "Off",
     "on": "On",
     "bots": "Mga bot",
-    "botsInfo": "Ilang bot ang maglalaro. Kumukuha ng isang player slot ang bawat isa, kaya mag-iwan ng puwang para sa barkada.",
     "difficulty": "Difficulty ng bot",
     "difficultyInfo": "Gaano katalino ang mga bot: gaano sila kaalerto, ang taktika nila, paano sila gumalaw bilang team. Ang aim at reaksyon nila ay galing sa bot style. Bagay ang Mahirap sa karamihan ng bot style.",
     "level": {
@@ -82,11 +76,25 @@
       "expert": "Expert"
     },
     "style": "Bot style",
-    "styleInfo": "Paano mag-aim, mag-react at kumilos ang mga bot: mula sa baguhan hanggang sa kahina-hinalang galing. Sa Halo-halong lobby, may sariling level ang bawat bot, parang totoong server."
+    "styleGroup": {
+      "1": "Chill lang",
+      "2": "Parang totoong server",
+      "3": "Magagaling na player",
+      "4": "Sobrang hirap"
+    },
+    "botsSame": "Pareho sa <bots>Mga bot</bots> · aandar ang mga pagbabago pagsimula mo ng game"
+  },
+  "rules": {
+    "line": "Patakaran: {{time}}, {{fire}}",
+    "asMode": "time limit ng mode",
+    "noLimit": "walang time limit",
+    "fireOn": "naka-on ang friendly fire",
+    "fireOff": "naka-off ang friendly fire"
   },
   "jump": {
     "title": "Diretso na sa laro",
-    "note": "Magsisimula agad gamit ang settings sa itaas."
+    "note": "Magsisimula agad gamit ang settings sa itaas.",
+    "noneForMode": "Wala pang map para sa {{mode}}. <link>Kumuha ng map</link> na ginawa para dito."
   },
   "live": {
     "changingMap": "Pinapalitan ang map papuntang {{map}}…",
@@ -98,9 +106,14 @@
     "playIt": "Laruin",
     "loadingPreset": "Nilo-load ang preset na “{{name}}”…",
     "gameMode": "Game mode",
+    "switchMode": "Lumipat ng mode…",
     "reloads": "Magre-reload ang map kapag lumipat.",
     "changeMapAsk": "Palitan ang map papuntang {{map}}? Lilipat dito ang lahat ng naglalaro.",
-    "changeMap": "Palitan ang map"
+    "changeMap": "Palitan ang map",
+    "keyOverlay": "Sa game, binubuksan ng {{key}} ang overlay: mga bot, utos, ang round at mga map nang hindi umaalis sa game. <link>Settings › Overlay</link>",
+    "keyMenu": "Sa game, binubuksan ng {{key}} ang in-game menu ng Loner-Strike. <link>Settings › Overlay</link>",
+    "keyTaken": "Ginagamit na ang {{key}} para sa “{{cmd}}” sa game mo, kaya wala pang key ang overlay: <link>pumili ng iba sa Settings › Overlay</link>.",
+    "keyOff": "Naka-off ang overlay key: i-type ang /overlay sa game, o <link>i-on ang key sa Settings › Overlay</link>."
   },
   "maps": {
     "recent": "Nilaro kamakailan",
@@ -110,14 +123,20 @@
     "forThisMode": "Mga map para sa mode na ito",
     "search": "Maghanap ng map",
     "label": "Mga map",
-    "noMatchGetMore": "Walang tugmang map. Maghanap pa sa <link>Kumuha pa</link>.",
+    "noMatchGetMore": "Walang tugmang map. Maghanap pa gamit ang <link>Kumuha ng map</link>.",
     "favorite": "paborito",
-    "recentShort": "Kamakailan"
+    "recentShort": "Kamakailan",
+    "otherMaps": "Ibang map",
+    "showAll": "Ipakita lahat ng map",
+    "includeZm": "Isama ang mga lumang zm_ escape map",
+    "zmEscapeTag": "zm_ escape",
+    "notForModeTry": "Hindi ginawa ang {{map}} para sa {{mode}}, kaya baka hindi maganda ang laro. Subukan ang <pick>{{other}}</pick>.",
+    "notForModeGet": "Hindi ginawa ang {{map}} para sa {{mode}}, kaya baka hindi maganda ang laro. <link>Kumuha ng map</link> na ginawa para dito."
   },
   "switch": {
     "noFavorites": "Wala pang paboritong map. Lagyan ng star ang mga map sa <link>page ng Mga map</link>.",
     "noRecent": "Wala pang nilarong map.",
-    "noMaps": "Wala pang map. Kumuha sa <link>Kumuha pa</link>.",
+    "noMaps": "Wala pang map. Kumuha gamit ang <link>Kumuha ng map</link>.",
     "label": "Laruin ang {{mode}}",
     "same": "Nilalaro mo na ang mode na ito. Pumili ng map na lilipatan.",
     "pick": "Piliin ang map kung saan ito lalaruin. May sariling settings ang mode.",

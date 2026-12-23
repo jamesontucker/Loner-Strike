@@ -33,15 +33,47 @@
     "autoNote": "Il demande avant d'installer quoi que ce soit.",
     "autoLabel": "Rechercher les mises à jour au démarrage de Loner-Strike"
   },
+  "overlay": {
+    "title": "Overlay",
+    "note": "Loner-Strike par-dessus ton jeu : Career, bots, ordres et maps sans le quitter.",
+    "onComputer": "Les paramètres de l'overlay sont sur l'ordinateur où tourne Loner-Strike.",
+    "phoneNote": "Ouvre l'overlay sur ton téléphone : active l'accès depuis le téléphone dans « Utiliser sur ton téléphone », puis scanne son QR code. L'accès depuis le téléphone est {{state}}.",
+    "on": "activé",
+    "off": "désactivé",
+    "phoneLink": "Utiliser sur ton téléphone →",
+    "looks": "À quoi ça ressemble",
+    "looksNote": "Un aperçu de l'overlay dans une partie, et ce qui marche où (Windows, Mac, Linux).",
+    "looksLink": "À quoi ça ressemble →",
+    "moved": "« À quoi ça ressemble » les montre sur une image du jeu ; la page « Soirée de match » de la Career a le même aperçu.",
+    "key": "Touche de l'overlay",
+    "keyPick": "La touche de l'overlay",
+    "keyNote": "Appuie sur {{key}} dans une partie lancée ou rejointe depuis Loner-Strike : l'overlay s'ouvre avec ta souris libre. Appuie de nouveau dessus, sur Échap ou sur « Retour au jeu », ou clique dans le jeu, et tu rejoues. Loner-Strike assigne la touche pour toi dans le userconfig.cfg du jeu ; tes autres binds restent tels quels.",
+    "keyOff": "Désactivé : aucune touche n'est assignée à l'overlay. Écris /overlay dans le jeu, ou binde toi-même une touche sur ls_overlay.",
+    "keyMenu": "Le menu en jeu est activé, donc cette touche ouvre le menu.",
+    "keyTaken": "{{key}} fait déjà « {{cmd}} » dans ton jeu : cette touche n'est donc pas utilisée pour l'overlay. Choisis-en une autre."
+  },
+  "jump": {
+    "label": "Sections des paramètres",
+    "new": "nouveau",
+    "withNew": "{{part}} (nouveau)",
+    "updateWaiting": "Une mise à jour attend",
+    "groups": {
+      "general": "Général",
+      "game": "Jeu",
+      "online": "En ligne",
+      "data": "Données et aide"
+    }
+  },
   "phone": {
     "title": "Utiliser sur ton téléphone",
     "note": "Contrôle le jeu depuis ton téléphone sur le même Wi-Fi.",
     "access": "Accès depuis le téléphone",
     "accessNote": "Seuls les téléphones qui scannent le code peuvent se connecter. Désactive-le quand tu n'en as pas besoin.",
+    "ownNetwork": "Uniquement pour ton propre réseau, comme le Wi-Fi de chez toi. Le lien avec le téléphone n'est pas chiffré : ne l'active pas à une LAN party, dans un café, à l'école ou sur n'importe quel autre Wi-Fi partagé, quelqu'un pourrait y intercepter le code de connexion du téléphone.",
     "qrAlt": "QR code pour ouvrir Loner-Strike sur ton téléphone",
     "scan": "Scanne-le avec l'appareil photo de ton téléphone.",
     "orOpen": "Ou ouvre cette adresse sur ton téléphone et ajoute-la à ton écran d'accueil :",
-    "firstVisit": "La première visite nécessite le code (il est dans le QR). Ensuite, le téléphone reste connecté.",
+    "firstVisit": "La première visite nécessite le code (il est dans le QR). Ensuite, le téléphone reste connecté tant que tu l'utilises, et il est déconnecté après 30 jours sans utilisation.",
     "windowsPrivate": "Si le téléphone n'arrive pas à l'ouvrir, Windows considère peut-être ce Wi-Fi comme public : dans « Paramètres > Réseau et Internet », ouvre ton Wi-Fi et choisis « Réseau privé ».",
     "macFirewall": "Si ton Mac a demandé si Loner-Strike peut accepter les connexions entrantes, choisis « Autoriser ». Pour changer ça plus tard : « Réglages Système > Réseau > Coupe-feu ».",
     "loadFailed": "Impossible de charger l'accès depuis le téléphone.",
@@ -57,6 +89,28 @@
     "changeFailed": "Impossible de modifier l'accès depuis le téléphone.",
     "turningOn": "Activation de l'accès depuis le téléphone…",
     "turningOff": "Désactivation de l'accès depuis le téléphone…"
+  },
+  "access": {
+    "title": "Accessibilité",
+    "colorVision": "Vision des couleurs",
+    "colorVisionNote": "Des couleurs qui restent distinctes pour tes yeux, plus des formes et des mots partout où la couleur seule t'indiquait quelque chose : rounds gagnés et perdus, bon et mauvais, pastilles d'état, couleurs des équipes et graphiques. Sur cet ordinateur et sur ton téléphone.",
+    "cvOff": "Couleurs habituelles",
+    "cvOffNote": "Les couleurs olive et or de Loner-Strike.",
+    "cvDeut": "Rouge-vert (deutéranopie)",
+    "cvDeutNote": "Le vert et le rouge se ressemblent. Le type le plus courant. Le bleu veut dire bon, l'orange veut dire mauvais.",
+    "cvProt": "Rouge-vert (protanopie)",
+    "cvProtNote": "Le rouge paraît sombre et proche du vert. Le bleu veut dire bon, l'orange veut dire mauvais.",
+    "cvTrit": "Bleu-jaune (tritanopie)",
+    "cvTritNote": "Le bleu et le vert se ressemblent, tout comme le jaune et le rose. Le bleu-vert veut dire bon, le rouge veut dire mauvais.",
+    "preview": "Aperçu :",
+    "wonLost": "gagné, perdu",
+    "running": "en cours",
+    "trouble": "à vérifier",
+    "good": "bon",
+    "bad": "mauvais",
+    "terrorists": "Terroristes",
+    "cts": "Antiterroristes",
+    "saving": "Enregistrement de la vision des couleurs…"
   },
   "app": {
     "title": "App",
@@ -92,7 +146,19 @@
     "choosing": "Sélection…",
     "choosingFolder": "Sélection d'un dossier…",
     "pickInfo": "Pour un jeu que Loner-Strike n'a pas trouvé tout seul, par exemple sur un autre disque. Les dossiers ajoutés sont listés au-dessus ; « Oublier » le retire seulement de la liste et ne supprime rien.",
-    "added": "Ajouté. Lance l'installation complète pour installer le jeu qui s'y trouve."
+    "added": "Ajouté. Lance l'installation complète pour installer le jeu qui s'y trouve.",
+    "folders": "Dossiers Half-Life où Loner-Strike cherche :",
+    "mapsTitle": "Maps",
+    "autoRadar": "Créer un radar pour les maps qui n'en ont pas",
+    "autoRadarNote": "Une map sans overview (la map vue de dessus que voient les spectateurs) en reçoit une, dessinée à partir de la map en arrière-plan, et les joueurs qui rejoignent tes serveurs la téléchargent avec la map. Une overview déjà présente n'est jamais remplacée.",
+    "autoRadarMaking": "Création d'un radar pour {{map}}…",
+    "elsewhere": {
+      "title": "Tu cherches un paramètre du jeu ?",
+      "playercfg": "Viseur, souris, touches, son et vidéo : <link>Viseur et config</link> dans « Bibliothèque ».",
+      "play": "Bots, règles des rounds et effets pour les parties que tu lances : <bots>Bots</bots>, <rules>Règles</rules> et <fun>Effets</fun> dans « Jouer ».",
+      "server": "Ceux d'un serveur dédié : sa propre page dans « Héberger ».",
+      "jump": "Ou tape le nom du paramètre dans « Aller à » ({{key}}) : il trouve aussi les paramètres un par un."
+    }
   },
   "serversDir": {
     "title": "Dossier des serveurs",
@@ -194,6 +260,7 @@
     "removeFailed": "Impossible de retirer Loner-Strike du jeu {{game}}. Rien d'autre n'a été supprimé.",
     "deleting": "Suppression des serveurs et des données de l'app…",
     "done": "Tout est supprimé. Loner-Strike se ferme.",
+    "doneKept": "Tout ce qui vient de Loner-Strike est supprimé.",
     "removing": "Suppression de tout…",
     "quitting": "Fermeture…",
     "left": "Tout le reste est supprimé, mais ces éléments n'ont pas pu l'être. Supprime-les à la main :",
@@ -210,5 +277,122 @@
     "away": "Les serveurs sur d'autres machines ne sont pas touchés et continuent de tourner : {{servers}}. Pour en arrêter un aussi, supprime-le d'abord dans « Serveurs ».",
     "sure": "Je comprends que c'est irréversible",
     "cancel": "Annuler"
+  },
+  "careerNotify": {
+    "title": "Career",
+    "note": "Les moments de ta Career sur le bureau de cet ordinateur : soirées de match, messages, offres. Clique sur une notification pour ouvrir sa page.",
+    "saving": "Enregistrement…",
+    "loading": "Chargement des notifications…",
+    "master": "Notifications de la Career",
+    "masterNote": "L'interrupteur pour toutes. Désactivé, la Career n'affiche jamais rien.",
+    "what": "Ce qui déclenche une notification",
+    "whatNote": "Les valeurs par défaut suivent le Monde vivant de ta Career ({{preset}}). Change celles que tu veux toi-même.",
+    "presets": {
+      "focused": "Concentré",
+      "standard": "Animé",
+      "full": "Complet"
+    },
+    "reset": "Revenir aux valeurs par défaut",
+    "changed": "modifié",
+    "kinds": {
+      "night": {
+        "name": "Soirées de match",
+        "note": "Temps réel : 30 minutes avant une soirée de match, et à son début."
+      },
+      "sim": {
+        "name": "Soirées simulées terminées",
+        "note": "Quand tes bots finissent une soirée que tu leur as laissée, avec le score."
+      },
+      "message": {
+        "name": "Messages du vestiaire",
+        "note": "Un membre de l'équipe ou le salon du clan attend une réponse."
+      },
+      "scrim": {
+        "name": "Demandes de scrim",
+        "note": "Un clan demande le scrim de la semaine."
+      },
+      "transfer": {
+        "name": "Débauchage et offres de transfert",
+        "note": "Un autre clan veut un de tes joueurs."
+      },
+      "results": {
+        "name": "Résultats de la ligue",
+        "note": "Les autres matchs de la ligue, joués pendant ton absence."
+      },
+      "taunt": {
+        "name": "Trash talk des rivaux",
+        "note": "Un rival qui fait du trash talk sur #find-a-scrim."
+      },
+      "cup": {
+        "name": "Invitations aux cups",
+        "note": "Une cup du week-end à rejoindre ou à laisser passer."
+      },
+      "worlds": {
+        "name": "Qualification : {{worldLan}}",
+        "note": "Ton clan est qualifié pour la LAN {{worldLan}}."
+      },
+      "milestone": {
+        "name": "Trophées et récompenses",
+        "note": "Un trophée, un titre, une arme gravée ou un sticker de clutch."
+      }
+    },
+    "idle": "À ton rythme : un rappel quand ta prochaine soirée attend",
+    "idleNote": "Un seul petit « ta prochaine soirée est prête » après trois jours sans jouer. Jamais plus d'une fois par soirée.",
+    "how": "Comment elles arrivent",
+    "background": "Seulement quand Loner-Strike est en arrière-plan",
+    "backgroundNote": "Ce que tu regardes déjà dans l'app ne s'affiche jamais.",
+    "batch": "Les regrouper",
+    "batchNote": "Plusieurs à la fois arrivent en une seule : « 3 nouveaux messages sur #ascension ».",
+    "quiet": "Heures calmes",
+    "quietNote": "Rien ne s'affiche pendant ces heures. Ce qui est arrivé entre-temps s'affiche d'un coup ensuite.",
+    "from": "De",
+    "to": "À",
+    "inGame": "Jamais pendant que tu es en jeu : elles attendent que tu en sortes.",
+    "keep": {
+      "tray": {
+        "title": "Garder Loner-Strike dans la zone de notification pendant qu'une Career en Temps réel est active",
+        "note": "Désactivé sauf si tu l'actives. Fermer la fenêtre la masque alors au lieu de quitter, pour que les rappels Temps réel arrivent quand même. Il ne démarre jamais avec ton ordinateur et ne tourne jamais une fois que tu as quitté : l'icône de la zone de notification affiche ta prochaine soirée et propose Quitter."
+      },
+      "menuBar": {
+        "title": "Garder Loner-Strike dans la barre des menus pendant qu'une Career en Temps réel est active",
+        "note": "Désactivé sauf si tu l'actives. Fermer la fenêtre la masque alors au lieu de quitter, pour que les rappels Temps réel arrivent quand même. Il ne démarre jamais avec ton Mac et ne tourne jamais une fois que tu as quitté : l'icône de la barre des menus affiche ta prochaine soirée et propose Quitter."
+      },
+      "unavailable": "Cet ordinateur ne peut pas afficher d'icône dans la zone de notification (il faut la bibliothèque AppIndicator, libayatana-appindicator3), donc fermer la fenêtre quitte quand même."
+    },
+    "permission": {
+      "askTitle": "macOS demandera d'abord",
+      "ask": "macOS demande une fois si Loner-Strike peut afficher des notifications.",
+      "allow": "Autoriser les notifications",
+      "asking": "Demande à macOS…",
+      "deniedTitle": "macOS bloque les notifications de Loner-Strike",
+      "denied": "Active-les dans Réglages Système › Notifications › Loner-Strike.",
+      "openSettings": "Ouvrir Réglages Système",
+      "opening": "Ouverture…"
+    },
+    "test": {
+      "title": "En essayer une",
+      "send": "Envoyer une notification de test",
+      "sending": "Envoi…",
+      "sent": "Envoyée. Regarde dans le coin de ton écran."
+    },
+    "click": {
+      "windows": "Clique sur une notification pour ouvrir sa page, à l'écran ou plus tard dans le centre de notifications.",
+      "mac": "Clique sur une notification, dans la bannière ou dans le Centre de notifications, pour ouvrir sa page.",
+      "linux": "Clique sur une notification pour ouvrir sa page, y compris depuis la liste des notifications tant que Loner-Strike tourne (sur les bureaux dont les notifications acceptent les clics : GNOME, KDE et la plupart des autres)."
+    },
+    "summary": "Types de notifications activés : {{on}} sur {{all}}.",
+    "summaryOff": "Les notifications sont désactivées.",
+    "open": "Paramètres des notifications"
+  },
+  "reminders": {
+    "title": "Rappels",
+    "upNext": "À venir",
+    "next": "{{kind}} contre {{vs}} sur {{map}}",
+    "nextAt": "{{when}} : {{kind}} contre {{vs}} sur {{map}}",
+    "kinds": {
+      "match": "Soirée de match",
+      "scrim": "Scrim",
+      "cup": "Match de cup"
+    }
   }
 }

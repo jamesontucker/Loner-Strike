@@ -96,7 +96,7 @@
     "couldntLoadTheBans": "Kunde inte läsa in bans."
   },
   "useBanAsk": {
-    "aTimedBanAlsoEnds": " En tidsbegränsad ban upphör också om servern startar om.",
+    "timedBanKept": " Den gäller även efter omstarter och uppdateringar: Loner-Strike lägger tillbaka den så länge appen är öppen.",
     "ban": "Banna",
     "banned": "Bannad",
     "banForMinutes_one": "Banna {{player}} i {{count}} minut? Är spelaren inne just nu kickas den direkt.",
@@ -124,13 +124,22 @@
     "unban": "Häv ban",
     "unbanning": "Häver ban…",
     "unban2": "Häva ban för {{player}}?",
-    "nobodyIsBannedForGood": "Ingen är permanent bannad.",
-    "bansForASetTime": "Tidsbegränsade bans varar tills de går ut eller servern startar om, så de listas inte här. Starta om spelet eller servern för att häva en i förtid.",
+    "nobodyIsBanned": "Ingen är bannad.",
+    "timedBansListed": "Tidsbegränsade bans visar tiden som är kvar. En omstart, en uppdatering eller en krasch avslutar dem inte: Loner-Strike lägger tillbaka dem så länge appen är öppen.",
+    "leftMinutes_one": "{{count}} min kvar",
+    "leftMinutes_other": "{{count}} min kvar",
+    "leftHours_one": "{{count}} h kvar",
+    "leftHours_other": "{{count}} h kvar",
+    "leftDays_one": "{{count}} dag kvar",
+    "leftDays_other": "{{count}} dagar kvar",
+    "byName": " · av {{name}}",
     "moderatorsBanForUpTo": " Moderatorer bannar i upp till en vecka; en admin eller ägaren häver permanenta bans.",
     "unbanned": "Ban hävd"
   },
   "playerHistory": {
     "playerHistory": "Spelarhistorik",
+    "bannedLeft": "Bannad · {{left}}",
+    "unbanFirst": "Häv ban först för att kunna ge spelaren en roll.",
     "everyoneWhosJoinedNewestFirst": "Alla som har anslutit, nyaste först.",
     "everyoneWhosJoinedNewestFirst2": "Alla som har anslutit, nyaste först. Ge någon en roll, eller banna, med ett klick.",
     "makeAnOwnerOwnersCan": "Göra {{name}} till ägare? Ägare kan ändra serverinställningar och köra konsolkommandon.",

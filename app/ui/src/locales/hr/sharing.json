@@ -34,6 +34,7 @@
     "acceptedAnInvite": "Pozivnica prihvaćena",
     "madeAnInviteForA": "Napravljena pozivnica za moderatora",
     "typedInTheConsole": "Upisano u konzolu: {{command}}",
+    "changedTheChatCommands": "Promijenjene chat naredbe",
     "changedTheModesInThe": "Promijenjeni načini u glasanju za način",
     "changedA5v5Match": "Promijenjen 5v5 meč",
     "sent": "Poslano: {{cmd}}",
@@ -50,7 +51,8 @@
     "mutedAPlayer": "Igrač utišan",
     "setFor": "{{cvar}}: postavljeno na {{value}} za način {{mode}}",
     "setTo": "{{cvar}}: postavljeno na {{value}}",
-    "changedAModeSetting": "Promijenjena postavka načina"
+    "changedAModeSetting": "Promijenjena postavka načina",
+    "madeAChange": "Napravljena promjena"
   },
   "controlRoute": {
     "serviceUrl": "Service URL",

@@ -39,7 +39,9 @@
     "latency": "Ping",
     "peopleOfSlots_one": "{{count}} person av {{slots}} platser",
     "peopleOfSlots_other": "{{count}} personer av {{slots}} platser",
-    "joiningBusy": "Ansluter till {{server}}…"
+    "joiningBusy": "Ansluter till {{server}}…",
+    "restartToJoin": "Counter-Strike är öppet men startades inte via Steam, så det kan inte byta server. Stänga det och starta det igen på {{server}}? Allt som inte är sparat i spelet går förlorat, och alla i ett spel som du hostar kopplas bort.",
+    "restartAndJoin": "Starta om och anslut"
   },
   "filterBar": {
     "game": "Spel",
@@ -94,7 +96,7 @@
     "conditionZero": "Condition Zero"
   },
   "empty": {
-    "noServersAreOnThe": "Inga servrar finns på listan just nu. Hosta en under ”Servrar” och slå på ”På Loner-Strikes serverlista” på dess flik ”Vem som får ansluta”.",
+    "noServersAreOnThe": "Inga servrar finns på listan just nu. Skapa en under ”Hosta › Ny server” och slå på ”I Loner-Strikes serverlista” på dess flik ”Vem som får ansluta”.",
     "noFavoritesYetAddA": "Inga favoriter än. Lägg till en server via dess adress, eller välj en i en annan flik och tryck på ”Lägg till i favoriter”.",
     "serversYouJoinFromHere": "Servrar du ansluter till härifrån dyker upp här.",
     "noGamesFoundOnYour": "Inga spel hittades på ditt nätverk. Kontrollera att spelet körs på den andra datorn och att ni båda är på samma wifi, och klicka sedan på ”Uppdatera alla”."

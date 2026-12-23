@@ -72,5 +72,29 @@
   },
   "busy": {
     "copyingMap": "კოპირდება: {{map}}…"
+  },
+  "rotation": {
+    "notOnServer_one": "ამ როტაციის {{count}} რუკა ამ სერვერზე არ არის.",
+    "notOnServer_other": "ამ როტაციის {{count}} რუკა ამ სერვერზე არ არის.",
+    "yourGameHas": "შენს თამაშს აქვს: {{maps}}.",
+    "copyThem": "კოპირება",
+    "notInYourGame_one": "არც შენს თამაშშია:",
+    "notInYourGame_other": "არც შენს თამაშშია:",
+    "gameBananaPage": "GameBanana-ს გვერდი",
+    "getMaps": "რუკების ჩამოტვირთვა",
+    "getMapsNote": "მათ ამ სერვერისთვის იპოვის.",
+    "added": "ამ როტაციისთვის შენი თამაშიდან დაემატა:",
+    "remove": "წაშლა",
+    "removing": "იშლება…",
+    "removed": "წაიშალა: {{maps}}."
+  },
+  "modeMaps": {
+    "notOnServer_one": "ახლა რეჟიმი {{mode}} თამაშდება, და მისი {{count}} რუკა ამ სერვერზე არ არის.",
+    "notOnServer_other": "ახლა რეჟიმი {{mode}} თამაშდება, და მისი {{count}} რუკა ამ სერვერზე არ არის.",
+    "notOnServerBefore_one": "რეჟიმის {{mode}} {{count}} რუკა ამ სერვერზე არ არის.",
+    "notOnServerBefore_other": "რეჟიმის {{mode}} {{count}} რუკა ამ სერვერზე არ არის.",
+    "copiedWhenSwitching": "გადართვისას სერვერზე დაკოპირდება.",
+    "copyAfter": "გადართვის შემდეგ დააკოპირე გვერდიდან „რეჟიმები“.",
+    "rotation": "მისი როტაცია არის აქ: როტაცია და სხვა ›"
   }
 }

@@ -38,9 +38,11 @@
   "findLikeSpawnDoor": "Sök, t.ex. ”spawn” eller ”door”",
   "follow": "Följ",
   "following": "Följer",
+  "you": "Du ({{name}})",
   "go": "Gå till {{classname}}",
   "gravityZones": "Gravitationszoner",
   "greenAreasShelteredRed": "Gröna areor är skyddade, röda öppna. Välj en area för att se hur öppen den är i 16 riktningar (gult duckande, blått stående).",
+  "greenAreasShelteredRed_cvd": "Skyddade areor (färg: {{Good}}), öppna areor (färg: {{bad}}). Välj en area för att se hur öppen den är åt 16 håll (gult hukande, blått stående).",
   "group": "Grupp",
   "heatMap": "Värmekarta",
   "height": "Höjd",
@@ -53,7 +55,7 @@
   "now": "Nyss",
   "keepCameraPlayerOrbit": "Håll kameran på den här spelaren (kretsvy)",
   "killed": "{{killer}} dödade {{victim}}",
-  "knowledgeBuiltDifferentNav": "Kunskapen byggdes för ett annat nav. Spela banan igen med bottar för att bygga om den.",
+  "knowledgeBuiltDifferentNav": "Kunskapen byggdes för ett annat nav. Den räknas ut igen varje gång banan körs med bottar.",
   "layers": "Lager",
   "leads": "Leder till",
   "locksAll": "Låser (alla)",
@@ -98,6 +100,7 @@
   "readingBotsLearned": "Läser vad bottarna lärt sig…",
   "recentNotes": "Senaste anteckningar",
   "redMarksKillsPink": "Röda markeringar är kills, rosa är fall. Mellanslag spelar upp och pausar.",
+  "redMarksKillsPink_cvd": "Kryss (färg: {{Kill}}) är kills; kryss (färg: {{fall}}) med en linje från där spelaren stod är fall. Mellanslag spelar upp och pausar.",
   "replay": "Repris",
   "rotatingButtons": "Roterande knappar",
   "rotatingDoors": "Roterande dörrar",
@@ -112,6 +115,7 @@
   "slipperyAreas": "Hala områden",
   "solidWallsEntities": "Solida väggar (entiteter)",
   "spawnPointsTOrange": "Spawnpunkter (T orange, CT blå), ljus, föremål, ljud och andra markörer.",
+  "spawnPointsTOrange_cvd": "Spawnpunkter (T: {{t}}, CT: {{ct}}), ljus, föremål, ljud och andra markörer.",
   "spawnsItems": "Spawnar & föremål",
   "speed": "Hastighet",
   "spinningParts": "Snurrande delar",
@@ -179,6 +183,7 @@
   "corners": "Hörn",
   "pickAreaAnglesBots": "Välj en area för att se vinklarna som bottarna bevakar därifrån; ljusare = viktigare.",
   "mapWalkableAreasBots": "Navigationsnätet med gångbara areor som bottarna använder för att ta sig fram. Areor som ingen annan area leder till (öar) visas i rött; enkelriktade kopplingar i orange.",
+  "mapWalkableAreasBots_cvd": "Nätet av gångbara areor som bottarna använder för att ta sig runt. Areor som ingen annan area leder till (öar) visas i färgen {{bad}}; enkelriktade länkar i färgen {{trap}}.",
   "yellowLineHeadingYellow": "Den gula linjen är vart den är på väg; en gul stolpe är ett ljud den hörde.",
   "world": "världen",
   "cutOffRest_one": ", {{count}} avskuren från resten",
@@ -210,5 +215,7 @@
     "east": "Öster",
     "south": "Söder",
     "west": "Väster"
-  }
+  },
+  "playAll": "Spela upp alla",
+  "knowledgeHow": "Bottarna räknar ut sin kunskap om banan (siktlinjer, skydd, vinklar) från navet varje gång banan körs med bottar: i ditt spel, på en server eller i Bansimulatorn. Det tar några minuter och sparas medan de håller på."
 }

@@ -96,7 +96,7 @@
     "couldntLoadTheBans": "Bännide laadimine ebaõnnestus."
   },
   "useBanAsk": {
-    "aTimedBanAlsoEnds": " Ajaline bänn lõpeb ka serveri taaskäivitusel.",
+    "timedBanKept": " Bänn püsib ka taaskäivituste ja uuenduste järel: Loner-Strike taastab selle, kui rakendus on lahti.",
     "ban": "Bänni",
     "banned": "Bännitud",
     "banForMinutes_one": "Kas bännida {{player}} {{count}} minutiks? Kui ta mängib, kickitakse ta.",
@@ -124,13 +124,22 @@
     "unban": "Eemalda bänn",
     "unbanning": "Bänni eemaldamine…",
     "unban2": "Kas eemaldada bänn: {{player}}?",
-    "nobodyIsBannedForGood": "Kedagi pole igaveseks bännitud.",
-    "bansForASetTime": "Ajutised bännid kestavad, kuni aeg saab otsa või server taaskäivitub, seega neid siin ei näidata. Kui tahad mõne varem lõpetada, taaskäivita mäng või server.",
+    "nobodyIsBanned": "Kedagi pole bännitud.",
+    "timedBansListed": "Ajutiste bännide juures on näha järelejäänud aeg. Taaskäivitus, uuendus ega krahh neid ei lõpeta: Loner-Strike taastab need, kui rakendus on lahti.",
+    "leftMinutes_one": "{{count}} min jäänud",
+    "leftMinutes_other": "{{count}} min jäänud",
+    "leftHours_one": "{{count}} h jäänud",
+    "leftHours_other": "{{count}} h jäänud",
+    "leftDays_one": "{{count}} päev jäänud",
+    "leftDays_other": "{{count}} päeva jäänud",
+    "byName": " · bännija: {{name}}",
     "moderatorsBanForUpTo": " Moderaatorid bännivad kuni nädalaks; igavese bänni eemaldab admin või omanik.",
     "unbanned": "Bänn eemaldatud"
   },
   "playerHistory": {
     "playerHistory": "Mängijate ajalugu",
+    "bannedLeft": "Bännitud · {{left}}",
+    "unbanFirst": "Rolli andmiseks eemalda enne bänn.",
     "everyoneWhosJoinedNewestFirst": "Kõik liitunud, uusimad eespool.",
     "everyoneWhosJoinedNewestFirst2": "Kõik liitunud, uusimad eespool. Anna kellelegi roll või bänni ta ühe klõpsuga.",
     "makeAnOwnerOwnersCan": "Kas teha {{name}} omanikuks? Omanikud saavad muuta serveri seadeid ja käivitada konsoolikäske.",

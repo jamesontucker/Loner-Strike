@@ -388,7 +388,64 @@
     },
     "on": "Hidup",
     "playersTo": "hingga",
-    "detailsKind": "Butiran · {{kind}}"
+    "detailsKind": "Butiran · {{kind}}",
+    "weapons": {
+      "title": "Senjata tersuai",
+      "help": "Apa yang mode ini tawarkan dari Studio senjata: untuk dibeli (dengan /weapons: menu beli game tidak boleh senaraikan senjata baharu), diberi setiap kali spawn, atau mati; harga atau pasukan yang kosong mengekalkan nilai asal senjata itu.",
+      "how": "Cara mode menawarkan {{name}}",
+      "buy": "Untuk dibeli",
+      "spawn": "Setiap spawn",
+      "off": "Mati",
+      "ownPrice": "harga asal",
+      "price": "Harga {{name}}",
+      "side": "Siapa boleh ada {{name}}",
+      "ownSide": "Pasukan asal",
+      "both": "Kedua-dua",
+      "t": "Terrorist",
+      "ct": "Counter-Terrorist",
+      "add": "Tambah senjata…",
+      "makeFirst": "Buat senjata dalam Studio senjata dahulu.",
+      "noneOn": "Tiada senjata tersuai dalam mode ini. Tambah yang dibuat dalam Studio senjata."
+    },
+    "classes": {
+      "title": "Kelas",
+      "none": "Tambah kelas yang dibuat dalam Studio kelas untuk ditawarkan oleh mode ini. Jika tiada di sini, mode itu tiada kelas.",
+      "pick": "Cara pemain dapat kelas",
+      "when": "Bila",
+      "change": "Pilihan baharu berkuat kuasa",
+      "pickWord": {
+        "menu": "Pilih dari menu",
+        "team": "Ikut pasukan",
+        "random": "Secara rawak",
+        "forced": "Mode yang tetapkan"
+      },
+      "pickNote": {
+        "menu": "Setiap pemain memilih dari menu (taip /class untuk membukanya semula).",
+        "team": "Setiap pemain dapat kelas pertama yang disenaraikan untuk pasukannya.",
+        "random": "Setiap pemain dapat salah satu daripada ini secara rawak.",
+        "forced": "Tiada siapa memilih: node “Tetapkan kelas” dalam mode yang memberikannya."
+      },
+      "whenWord": {
+        "spawn": "Setiap spawn",
+        "round": "Sekali setiap round"
+      },
+      "changeWord": {
+        "next": "Spawn seterusnya",
+        "now": "Serta-merta"
+      },
+      "whoMay": "Siapa boleh pilih {{name}}",
+      "whoGets": "Siapa dapat {{name}}",
+      "missing": "(tiada dalam game ini)",
+      "add": "Tambah kelas…",
+      "makeFirst": "Buat kelas dalam Studio kelas dahulu."
+    },
+    "detailsWeapon": "Butiran · Senjata",
+    "thisWeapon": "Logik senjata ini",
+    "weaponLogicTitle": "Logik senjata",
+    "weaponLogicNote": "Logik untuk {{weapon}} (Studio senjata). Ia bukan mode: bila di-compile, ia dimuatkan dalam setiap mode dan hanya bertindak pada event {{weapon}}, jadi ia bermula dari event senjata sahaja (“Bila senjata tersuai menembak”, “Bila senjata tersuai kena sasaran”, “Bila projektil mendarat”...). Ia ikut bersama senjata bila anda kongsi atau hantar ke server.",
+    "category": "Kategori",
+    "categoryNone": "Tiada (disenaraikan di bawah “Mode lain”)",
+    "categoryNote": "Di mana mode disenaraikan dalam senarai mode dan Menu mode. Disimpan bersama mode, jadi ia ikut bila mode dikongsi."
   },
   "modelPointPicker": {
     "bone": "Bone",
@@ -690,7 +747,10 @@
       "starterLibrary": "Pustaka permulaan",
       "myLibrary": "Pustaka saya",
       "values": "Nilai",
-      "actions": "Tindakan"
+      "actions": "Tindakan",
+      "jailbreak": "Jailbreak",
+      "racing": "Lumba",
+      "zombieEscape": "Zombie Escape"
     },
     "itsFields": "Medan {{name}}.",
     "favorites": "Kegemaran"
@@ -921,7 +981,14 @@
     "runTheRealCompiler": "Jalankan compiler sebenar pada mode ini, tanpa memasangnya atau memulakan game ({{mod}}B atau F7)",
     "graphHasChanges": "Graf ini ada perubahan yang belum disimpan. Mula yang baharu juga?",
     "thisGraphHasChangesThatArent": "Graf ini ada perubahan yang belum disimpan. Buka contoh juga?",
-    "crumb": "{{kind}}: {{name}}"
+    "crumb": "{{kind}}: {{name}}",
+    "weaponLogicRun": "Logik senjata: “Compile” memasangnya; cuba senjata itu dalam game",
+    "myWeaponLogic": "Logik senjata",
+    "backToWeapon": "Kembali ke Studio senjata",
+    "logicFor": "Logik untuk {{name}}",
+    "publishWeaponLogic": "Logik senjata diterbitkan bersama senjatanya: guna “Terbitkan…” untuknya dalam Studio senjata.",
+    "publishFixFirst": "Baiki masalah dahulu: “Terbitkan” menyemak mode, kemudian mengongsikannya.",
+    "sendNo": "Studio mode game belum boleh menghantar mode ke server. “Pasang” memasangnya dalam game anda sendiri."
   },
   "tabBar": {
     "graphs": "Graf",
@@ -1152,7 +1219,11 @@
     "moreForName": "Lagi untuk {{name}}",
     "nodes_other": "{{count}} node",
     "countAll_other": "{{count}} mode",
-    "countShown": "{{shown}} daripada {{count}}"
+    "countShown": "{{shown}} daripada {{count}}",
+    "weaponLogic": "Logik senjata",
+    "weaponLogicNote": "Ini milik senjata yang dibuat dalam Studio senjata. Ia bukan mode game: setiap satu berjalan bila senjatanya digunakan.",
+    "forWeapon": "Senjata: {{name}}",
+    "openWeapon": "Buka dalam Studio senjata"
   },
   "count": {
     "warnings_other": "{{count}} amaran",
@@ -1296,7 +1367,7 @@
     },
     "quest": {
       "name": "The Quest Giver",
-      "blurb": "Seorang NPC minta anda mencari notanya; bawa balik dan dia bayar. Flag setiap pemain, perbualan dan objek interaktif."
+      "blurb": "NPC minta anda mencari nota yang hilang; bawa balik dan dia bayar. Flag setiap pemain, perbualan dan objek interaktif."
     },
     "exampleName": "{{name}} (contoh)",
     "tourName": "{{name}} (panduan)"
@@ -1403,5 +1474,27 @@
       "color": "Warna {{number}}",
       "event": "Event {{number}}"
     }
+  },
+  "translations": {
+    "title": "Terjemahan",
+    "noTexts": "Belum ada mesej, menu atau teks HUD.",
+    "none_other": "{{count}} teks yang dibaca pemain. Tambah bahasa supaya setiap pemain membacanya dalam bahasa game masing-masing.",
+    "help": "Pemain membaca mode dalam bahasa game mereka. Apa-apa yang tidak diterjemah dipaparkan dalam bahasa Inggeris.",
+    "count": "{{done}} daripada {{count}}",
+    "open": "Terjemah…",
+    "intro": "Tulis mesej, teks HUD dan menu mode dalam bahasa lain. Setiap pemain membacanya dalam bahasa game masing-masing; apa-apa yang dibiarkan kosong dipaparkan dalam bahasa Inggeris. Teks yang dibina dari nilai (Format Text, pemboleh ubah) kekal seperti asal.",
+    "language": "Bahasa",
+    "add": "Tambah bahasa…",
+    "remove": "Buang {{lang}}",
+    "pickFirst": "Tambah bahasa untuk mula.",
+    "english": "Inggeris",
+    "in": "{{text}} dalam {{lang}}",
+    "unused_other": "{{count}} terjemahan adalah untuk teks yang tiada lagi dalam mode.",
+    "dropUnused": "Buang semuanya",
+    "tooLong": "Terlalu panjang untuk dipaparkan game: {{bytes}} byte daripada {{max}} (huruf sesetengah bahasa ambil 2 atau 3). Pendekkannya.",
+    "note": "Memasang mode menulis ini ke dalam kamus dalam game mode itu. Eksport untuk mana-mana server membawanya bersama.",
+    "done": "Siap",
+    "exportSaveFirst": "Simpan mode dahulu.",
+    "exportButton": "Eksport…"
   }
 }

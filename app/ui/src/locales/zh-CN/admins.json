@@ -95,7 +95,7 @@
     "couldntLoadTheBans": "加载不了封禁列表。"
   },
   "useBanAsk": {
-    "aTimedBanAlsoEnds": "限时封禁在服务器重启时也会结束。",
+    "timedBanKept": "重启和更新后封禁依然有效：只要 Loner-Strike 开着，就会把它恢复。",
     "ban": "封禁",
     "banned": "已封禁",
     "banForMinutes_other": "封禁 {{player}} {{count}} 分钟？如果对方在玩会被踢出。",
@@ -119,13 +119,19 @@
     "unban": "解封",
     "unbanning": "解封中…",
     "unban2": "解封 {{player}}？",
-    "nobodyIsBannedForGood": "没有人被永久封禁。",
-    "bansForASetTime": "限时封禁会持续到到期或服务器重启，所以不在这里列出。想提前解除，就重启游戏或服务器。",
+    "nobodyIsBanned": "没有人被封禁。",
+    "timedBansListed": "限时封禁会显示剩余时间。重启、更新或崩溃都不会让封禁失效：只要 Loner-Strike 开着，就会把它们恢复。",
+    "leftMinutes_other": "还剩 {{count}} 分钟",
+    "leftHours_other": "还剩 {{count}} 小时",
+    "leftDays_other": "还剩 {{count}} 天",
+    "byName": " · 由 {{name}} 封禁",
     "moderatorsBanForUpTo": "协管最多封禁一周；管理员或服主可以解除永久封禁。",
     "unbanned": "已解封"
   },
   "playerHistory": {
     "playerHistory": "玩家记录",
+    "bannedLeft": "已封禁 · {{left}}",
+    "unbanFirst": "先解封才能给他角色。",
     "everyoneWhosJoinedNewestFirst": "所有加入过的人，最新的在前。",
     "everyoneWhosJoinedNewestFirst2": "所有加入过的人，最新的在前。一键给人角色或封禁。",
     "makeAnOwnerOwnersCan": "让 {{name}} 当服主？服主可以修改服务器设置和执行控制台命令。",

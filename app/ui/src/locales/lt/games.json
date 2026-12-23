@@ -24,13 +24,13 @@
     "4": "Nauji žaidėjai: lėtai reaguoja, spray'ina ir daug prašauna",
     "1": "Tipiškas viešas serveris: keli stiprūs žaidėjai, dauguma vidutiniai, kai kurie prasti",
     "8": "Visi skirtingi – nuo naujokų iki labai gerų. Nuolatinis išlaiko savo lygį",
-    "9": "Draugai LAN'e: visų lygių, daug juokų, ir jie žaidžia kartu",
-    "2": "Solidūs žaidėjai, žaidžiantys kaip komanda",
+    "9": "Draugai LAN'e: visų lygių, daug juokų, ir jie žaidžia kartu, o žemėlapiuose be tavo taktikų naudoja paprastesnius to meto planus",
+    "2": "Solidūs žaidėjai, žaidžiantys kaip komanda. Žemėlapiuose be tavo taktikų naudoja paprastesnius to meto planus",
     "3": "Patyrę: greiti, taiklūs, trumpos serijos",
     "10": "Geras taiklumas, lėti ir metodiški. Daug kempina ir retai kalba",
-    "5": "Labai geri ir susikaupę. Tarp susišaudymų bunnyhopina",
+    "5": "Labai geri ir susikaupę. Tarp susišaudymų bunnyhopina, o žemėlapiuose be tavo taktikų žaidžia to meto profesionalų planus",
     "6": "Čiterių serveris: visi čitina (wallhack, aimbot, spinbot, triggerbot), kiekvienas savaip",
-    "7": "Viskas ant maksimumo. Beveik kiekviena kulka šalia tavęs – headshotas"
+    "7": "Viskas ant maksimumo. Beveik kiekviena kulka šalia tavęs – headshotas, o žemėlapiuose be tavo taktikų žaidžia to meto profesionalų planus"
   },
   "botsNote": {
     "waiting": "Botai prisijungia, kai kas nors prisijungia",

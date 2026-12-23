@@ -12,21 +12,25 @@
   "facing": "{{xyz}} · menghadap {{degrees}}°",
   "getMap": "Ambil map",
   "groups": {
-    "create": {
-      "label": "Buat",
-      "blurb": "Bangun map, mode game, makhluk dan plugin milikmu sendiri."
+    "studios": {
+      "label": "Studio",
+      "blurb": "Bikin map, mode game, senjata, kelas, makhluk dan plugin sendiri."
     },
-    "mapTools": {
-      "label": "Alat map",
-      "blurb": "Siapkan map apa pun untuk bot dan pemain: perbaiki yang kurang, ajari bot, beri nama tempat, buat radarnya."
+    "testFix": {
+      "label": "Tes & perbaiki",
+      "blurb": "Biarkan bot mencoba map atau mode, dan perbaiki yang kurang atau tempat mereka nyangkut."
     },
-    "personalize": {
-      "label": "Personalisasi",
-      "blurb": "Jadikan game milikmu: crosshair dan tombolmu, siapa bot-botnya, spray kamu."
+    "mapExtras": {
+      "label": "Ekstra map",
+      "blurb": "Beri nama tempat di map, buat rencana untuk bot-nya, buat radarnya, lihat-lihat isinya, dan jelajahi texture dan model."
     },
-    "watch": {
-      "label": "Tonton & periksa",
-      "blurb": "Jelajahi map, tonton match bot dan demo, lihat-lihat texture dan model."
+    "watching": {
+      "label": "Tonton",
+      "blurb": "Tonton rekaman match bot dan demo kamu."
+    },
+    "customize": {
+      "label": "Kustomisasi",
+      "blurb": "Bikin game jadi milikmu: crosshair dan tombolmu, siapa bot-botnya, spray-mu."
     },
     "share": {
       "label": "Bagikan",
@@ -66,6 +70,18 @@
       "label": "Studio mode game",
       "blurb": "Bikin mode game dari node dan kabel, lalu tes main dengan bot dan lihat jalannya."
     },
+    "weapons": {
+      "label": "Studio senjata",
+      "blurb": "Bikin senjata, item dan power-up, lalu coba di lapangan tembak 3D."
+    },
+    "skins": {
+      "label": "Studio skin",
+      "blurb": "Tampilan sendiri untuk senjata, model pemain dan tangan: gambar, warna dan stiker, langsung terlihat dalam 3D."
+    },
+    "classes": {
+      "label": "Studio kelas",
+      "blurb": "Bikin jenis pemain sendiri, seperti Scout atau Tank, untuk mode game apa pun."
+    },
     "creatures": {
       "label": "Studio makhluk",
       "blurb": "Bikin makhluk yang dikirim mode untuk menyerangmu: zombie, alien, turret dan bos, beserta gelombangnya."
@@ -80,7 +96,7 @@
     },
     "health": {
       "label": "Simulator map",
-      "blurb": "Bot memainkan match di sebuah map selama beberapa menit; laporannya menunjukkan di mana mereka bertarung, jatuh, nyangkut atau tidak pernah lewat."
+      "blurb": "Bot memainkan satu match penuh tanpa terlihat, dan laporannya menunjukkan di mana mereka bertarung, jatuh, nyangkut atau tidak pernah lewat. Tes main berarti kamu sendiri yang memainkannya."
     },
     "navfix": {
       "label": "Perbaikan nav",
@@ -90,9 +106,13 @@
       "label": "Callout",
       "blurb": "Beri nama tempat di map, supaya bot bilang posisinya dan paham tempat yang kamu maksud."
     },
+    "tactics": {
+      "label": "Taktik",
+      "blurb": "Buat rencana untuk sebuah map: siapa pergi ke mana, kapan menunggu, apa yang dilempar. Bot yang menjalankannya."
+    },
     "radar": {
       "label": "Pembuat radar",
-      "blurb": "Bikin overview map: gambar dari atas yang dilihat penonton, di server maupun lewat HLTV, digambar dari map-nya."
+      "blurb": "Bikin radar sebuah map (overview-nya): gambar dari atas yang dilihat penonton dan penonton HLTV, digambar dari map-nya."
     },
     "playercfg": {
       "label": "Crosshair & config",
@@ -129,6 +149,10 @@
     "balance": {
       "label": "Keseimbangan mode",
       "blurb": "Bot memainkan satu mode beberapa kali di setiap tingkat kesulitan; lihat sisi mana yang lebih sering menang, dan selisihnya."
+    },
+    "botchat": {
+      "label": "Chat bot",
+      "blurb": "Apa yang diketik bot: jelajahi semua kalimat, matikan kalimat dan tulis kalimat sendiri, dengan siapa yang mengucapkannya dan kapan."
     }
   },
   "replaysComeMapSimulator": "Replay berasal dari Simulator map: bot memainkan map dan kamu menonton ke mana mereka pergi.",

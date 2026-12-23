@@ -100,12 +100,14 @@
     "appUnreachableRetry": "Impossible de joindre l'app. Réessaie.",
     "addFailed": "Impossible d'ajouter ce fichier.",
     "added": "Ajouté",
-    "stillAdding": "Ajout en cours. Suis la progression dans « Obtenir plus ».",
+    "stillAdding": "Ajout en cours. Suis la progression dans « Maps et plus ».",
     "lostComputer": "Contact perdu avec Loner-Strike. Si ça se reproduit, redémarre l'app.",
     "lostPhone": "Impossible de joindre ton ordinateur. Vérifie qu'il est allumé et sur le même Wi-Fi que ce téléphone.",
     "leaveAsk": "Quitter sans enregistrer tes modifications ?",
     "leave": "Quitter",
-    "sending": "Envoi…"
+    "sending": "Envoi…",
+    "saveLeave": "Enregistrer et quitter",
+    "saveLeaveFailed": "Tout n'a pas pu être enregistré. Tes modifications sont toujours là."
   },
   "showAllMaps": "Afficher toutes les maps",
   "size": "Taille",
@@ -207,7 +209,55 @@
       "studio": "dans le Studio de modes",
       "plugins": "dans le Studio de plugins",
       "creatures": "dans le Studio de créatures",
+      "weapons": "dans le Studio d'armes",
+      "classes": "dans le Studio de classes",
       "other": "sur une autre page"
     }
+  },
+  "noGameHelp": {
+    "title": "Aucun jeu trouvé",
+    "needs": "Loner-Strike fonctionne avec ta propre copie de Counter-Strike 1.6 ou de Condition Zero, et n'a trouvé ni l'un ni l'autre sur cet ordinateur.",
+    "store": "Procure-le sur Steam : <cs>Counter-Strike 1.6</cs> ou <cz>Condition Zero</cz>. Une fois installé, clique sur « Chercher à nouveau ».",
+    "mac": "Sur Mac, c'est la version Windows, dans CrossOver (<how>comment faire</how>).",
+    "lookAgain": "Chercher à nouveau",
+    "looking": "Recherche…",
+    "choose": "Choisir le dossier du jeu",
+    "choosing": "Sélection…",
+    "pickerFailed": "Impossible d'ouvrir le sélecteur de dossier.",
+    "unreachable": "Impossible de joindre l'app.",
+    "found": "Trouvé. Nouvelle recherche…",
+    "hint": "Installé à un endroit inhabituel, comme une autre bibliothèque Steam ou un autre disque ? Choisis le dossier Half-Life : celui qui contient cstrike ou czero.",
+    "onComputer": "Installe le jeu sur l'ordinateur où tourne Loner-Strike.",
+    "getIt": "Obtenir le jeu",
+    "stillNone": "Toujours aucun Counter-Strike 1.6 ni Condition Zero trouvé. S'il est dans une autre bibliothèque Steam ou sur un autre disque, choisis son dossier Half-Life."
+  },
+  "sexPick": {
+    "label": "Homme ou femme",
+    "auto": "Automatique",
+    "man": "Homme",
+    "woman": "Femme",
+    "helpBots": "« Automatique » se base sur le nom et le curseur « Hommes et femmes » de la page Bots. La voix, le chat et la Conversation IA suivent.",
+    "helpFriend": "« Automatique » se base sur le nom et le curseur « Hommes et femmes », ou, en Career, sur le mélange hommes/femmes de la Career. La voix, le chat et la Conversation IA suivent.",
+    "helpCareer": "« Automatique » se base sur le mélange d'hommes et de femmes de la Career. La voix, le chat, la Conversation IA et les textes (il ou elle) suivent."
+  },
+  "modeGroups": {
+    "classic": "Classique",
+    "dm": "Deathmatch",
+    "weapon": "Une seule arme",
+    "zombies": "Zombies",
+    "survival": "Survie",
+    "movement": "Mouvement",
+    "party": "Délires",
+    "rpg": "RPG",
+    "more": "Plus de modes",
+    "moveTo": "Déplacer vers",
+    "moveLabel": "Déplacer le mode {{mode}} vers…",
+    "putBack": "Remettre à sa place",
+    "onlyHere": "Seulement sur cet ordinateur",
+    "movedTo": "Le mode {{mode}} est rangé dans « {{group}} » sur cet ordinateur.",
+    "putBackDone": "Le mode {{mode}} est de retour dans son groupe.",
+    "yours": "Les tiens",
+    "community": "Communauté",
+    "added": "Ajoutés"
   }
 }

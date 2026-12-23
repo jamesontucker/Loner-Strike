@@ -408,7 +408,64 @@
     },
     "on": "Uključeno",
     "playersTo": "do",
-    "detailsKind": "Detalji · {{kind}}"
+    "detailsKind": "Detalji · {{kind}}",
+    "weapons": {
+      "title": "Sopstveno oružje",
+      "help": "Šta ovaj mod nudi iz Studija oružja: za kupovinu (sa /weapons: buy meni igre ne može da prikaže novo oružje), dobija se na svakom spawnu, ili isključeno; prazna cena ili strana zadržavaju podešavanje samog oružja.",
+      "how": "Kako mod nudi oružje {{name}}",
+      "buy": "Za kupovinu",
+      "spawn": "Na svakom spawnu",
+      "off": "Isključeno",
+      "ownPrice": "cena oružja",
+      "price": "Cena oružja {{name}}",
+      "side": "Ko može da ima oružje {{name}}",
+      "ownSide": "Strana oružja",
+      "both": "Obe",
+      "t": "Teroristi",
+      "ct": "Kontra-teroristi",
+      "add": "Dodaj oružje…",
+      "makeFirst": "Prvo napravi oružje u Studiju oružja.",
+      "noneOn": "U ovom modu nema sopstvenog oružja. Dodaj oružje napravljeno u Studiju oružja."
+    },
+    "classes": {
+      "title": "Klase",
+      "none": "Dodaj klase napravljene u Studiju klasa da ih ovaj mod nudi. Bez njih mod nema klase.",
+      "pick": "Kako igrači dobijaju klasu",
+      "when": "Kada",
+      "change": "Nov izbor važi",
+      "pickWord": {
+        "menu": "Izbor iz menija",
+        "team": "Po timu",
+        "random": "Nasumično",
+        "forced": "Određuje mod"
+      },
+      "pickNote": {
+        "menu": "Svaki igrač bira iz menija (/class ga ponovo otvara).",
+        "team": "Svaki igrač dobija prvu klasu sa liste za svoj tim.",
+        "random": "Svaki igrač nasumično dobija jednu od ovih.",
+        "forced": "Niko ne bira: dele ih nodovi „Postavi klasu“ u modu."
+      },
+      "whenWord": {
+        "spawn": "Na svakom spawnu",
+        "round": "Jednom po rundi"
+      },
+      "changeWord": {
+        "next": "Na sledećem spawnu",
+        "now": "Odmah"
+      },
+      "whoMay": "Ko sme da izabere klasu {{name}}",
+      "whoGets": "Ko dobija klasu {{name}}",
+      "missing": "(nema je u ovoj igri)",
+      "add": "Dodaj klasu…",
+      "makeFirst": "Prvo napravi klase u Studiju klasa."
+    },
+    "detailsWeapon": "Detalji · Oružje",
+    "thisWeapon": "Logika ovog oružja",
+    "weaponLogicTitle": "Logika oružja",
+    "weaponLogicNote": "Logika oružja {{weapon}} (Studio oružja). Nije mod: kad se kompajlira, učitava se u svakom modu i reaguje samo na događaje oružja {{weapon}}, pa počinje samo od događaja oružja („Sopstveno oružje: pucanj“, „Sopstveno oružje: pogodak“, „Sopstveno oružje: projektil pao“...). Ide uz oružje kad ga deliš ili šalješ na server.",
+    "category": "Kategorija",
+    "categoryNone": "Bez (na listi pod „Još modova“)",
+    "categoryNote": "Gde se mod nalazi na listama modova i u Meniju modova. Čuva se sa modom, pa ide uz njega kad se deli."
   },
   "modelPointPicker": {
     "bone": "Kost",
@@ -716,7 +773,10 @@
       "starterLibrary": "Početna biblioteka",
       "myLibrary": "Moja biblioteka",
       "values": "Vrednosti",
-      "actions": "Akcije"
+      "actions": "Akcije",
+      "jailbreak": "Jailbreak",
+      "racing": "Trke",
+      "zombieEscape": "Zombie Escape"
     },
     "itsFields": "Polja strukture {{name}}.",
     "favorites": "Omiljeni"
@@ -953,7 +1013,14 @@
     "runTheRealCompiler": "Pokreni pravi kompajler na ovom modu, bez instaliranja i pokretanja igre ({{mod}}B ili F7)",
     "graphHasChanges": "Ovaj graf ima nesačuvane izmene. Ipak početi novi?",
     "thisGraphHasChangesThatArent": "Ovaj graf ima nesačuvane izmene. Ipak otvoriti primer?",
-    "crumb": "{{kind}}: {{name}}"
+    "crumb": "{{kind}}: {{name}}",
+    "weaponLogicRun": "Logika oružja: „Kompajliraj“ je instalira; probaj oružje u igri",
+    "myWeaponLogic": "Logika oružja",
+    "backToWeapon": "Nazad u Studio oružja",
+    "logicFor": "Logika za: {{name}}",
+    "publishWeaponLogic": "Logika oružja se objavljuje zajedno sa oružjem: koristi „Objavi…“ u Studiju oružja.",
+    "publishFixFirst": "Prvo popravi probleme: „Objavi“ proverava mod, pa ga onda deli.",
+    "sendNo": "Studio modova još ne šalje modove na servere. „Instaliraj“ ga stavlja u tvoju igru."
   },
   "tabBar": {
     "graphs": "Grafovi",
@@ -1212,7 +1279,11 @@
     "countAll_one": "{{count}} mod",
     "countAll_few": "{{count}} moda",
     "countAll_other": "{{count}} modova",
-    "countShown": "{{shown}} od {{count}}"
+    "countShown": "{{shown}} od {{count}}",
+    "weaponLogic": "Logika oružja",
+    "weaponLogicNote": "Ovo pripada oružju napravljenom u Studiju oružja. Nisu modovi igre: svaka radi kad god se njeno oružje koristi.",
+    "forWeapon": "Oružje: {{name}}",
+    "openWeapon": "Otvori u Studiju oružja"
   },
   "count": {
     "warnings_one": "{{count}} upozorenje",
@@ -1366,7 +1437,7 @@
     },
     "quest": {
       "name": "Davalac zadatka",
-      "blurb": "NPC traži da nađeš njegovu poruku; vrati je i on plaća. Oznake po igraču, razgovor i objekat za interakciju."
+      "blurb": "NPC traži da nađeš izgubljenu poruku; vrati je i dobijaš platu. Oznake po igraču, razgovor i objekat za interakciju."
     },
     "exampleName": "{{name}} (primer)",
     "tourName": "{{name}} (obilazak)"
@@ -1485,5 +1556,31 @@
       "color": "Boja {{number}}",
       "event": "Događaj {{number}}"
     }
+  },
+  "translations": {
+    "title": "Prevodi",
+    "noTexts": "Još nema poruka, menija ni HUD teksta.",
+    "none_one": "Tekstovi koje igrači čitaju: {{count}}. Dodaj jezike da ih svaki igrač čita na jeziku svoje igre.",
+    "none_few": "Tekstovi koje igrači čitaju: {{count}}. Dodaj jezike da ih svaki igrač čita na jeziku svoje igre.",
+    "none_other": "Tekstovi koje igrači čitaju: {{count}}. Dodaj jezike da ih svaki igrač čita na jeziku svoje igre.",
+    "help": "Igrači čitaju mod na jeziku svoje igre. Sve što nije prevedeno prikazuje se na engleskom.",
+    "count": "{{done}} od {{count}}",
+    "open": "Prevedi…",
+    "intro": "Napiši poruke, HUD tekst i menije moda na drugim jezicima. Svaki igrač ih čita na jeziku svoje igre; sve što ostane prazno prikazuje se na engleskom. Tekst sastavljen od vrednosti („Formatiraj tekst“, promenljive) ostaje kakav jeste.",
+    "language": "Jezik",
+    "add": "Dodaj jezik…",
+    "remove": "Ukloni jezik: {{lang}}",
+    "pickFirst": "Dodaj jezik za početak.",
+    "english": "Engleski",
+    "in": "{{text}} ({{lang}})",
+    "unused_one": "{{count}} prevod je za tekst koji mod više nema.",
+    "unused_few": "{{count}} prevoda su za tekst koji mod više nema.",
+    "unused_other": "{{count}} prevoda je za tekst koji mod više nema.",
+    "dropUnused": "Ukloni ih",
+    "tooLong": "Predugačko da bi ga igra prikazala: {{bytes}} od {{max}} bajtova (slova nekih jezika zauzimaju 2 ili 3). Skrati ga.",
+    "note": "Instaliranje moda upisuje ovo u njegov rečnik u igri. „Izvezi za bilo koji server“ ga nosi sa sobom.",
+    "done": "Gotovo",
+    "exportSaveFirst": "Prvo sačuvaj mod.",
+    "exportButton": "Izvezi…"
   }
 }

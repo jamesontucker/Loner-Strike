@@ -1,0 +1,72 @@
+{
+  "button": "Ulkonäkö",
+  "title": "{{name}}: ulkonäkö",
+  "you": "Sinä",
+  "close": "Sulje",
+  "opening": "Avataan…",
+  "saving": "Tallennetaan…",
+  "unreachable": "Loner-Strikeen ei saatu yhteyttä. Yritä hetken päästä uudelleen.",
+  "photo": {
+    "title": "Kuva",
+    "note": "Kuva, joka näytetään tästä henkilöstä kaikkialla Career-tilassa. Nyt se on hänen mallinsa kuva.",
+    "noteOwn": "Lisäämäsi kuva, joka näytetään tästä henkilöstä kaikkialla Career-tilassa.",
+    "change": "Vaihda kuva",
+    "default": "Käytä oletusta",
+    "save": "Tallenna kuva",
+    "cancel": "Peruuta",
+    "saved": "Kuva tallennettu.",
+    "cleared": "Palautettu oletuskuvaan.",
+    "cropNote": "Siirrä kuva neliöön vetämällä ja zoomaa halutessasi. Se tallennetaan kokoon 256 x 256.",
+    "cropLabel": "Säilytettävä neliö",
+    "zoom": "Zoomaus",
+    "tooBig": "Kuva on liian suuri. Valitse alle 20 MB:n kuva.",
+    "notPicture": "Tiedosto ei ole PNG-, JPG- tai WebP-kuva.",
+    "tooManyPixels": "Kuva on yli 8192 pikseliä sivultaan. Valitse pienempi.",
+    "tooSmall": "Kuva on liian pieni. Valitse kuva, jonka sivu on vähintään 16 pikseliä.",
+    "unreadable": "Kuvaa ei voitu lukea. Se voi olla vioittunut."
+  },
+  "model": {
+    "title": "Malli",
+    "note": "Pelaajamalli, jota hän käyttää Career-iltoina kummallakin puolella. Kaikki iltaan liittyvät näkevät sen.",
+    "noteYou": "Pelaajamalli, jota käytät Career-iltoina kummallakin puolella. Peli pukee sen päällesi, kun spawnaat (co-op-iltana isännän koneella). Kaikki liittyvät näkevät sen.",
+    "ct": "CT-puoli",
+    "t": "T-puoli",
+    "ctLabel": "Malli CT-puolella",
+    "tLabel": "Malli T-puolella",
+    "auto": "Automaattinen",
+    "autoNote": "Automaattinen: klaanin malli tälle puolelle, klaanin logolla, jos klaanilla on logo.",
+    "stock": "Pelin mallit",
+    "skins": "Skinistudio",
+    "custom": "Omat mallit",
+    "skinNote": "Skinistudiossa tehty skini mallista {{base}}. Sitä käytetään omalla nimellään, joten pelin oma {{base}} pysyy ennallaan.",
+    "customNote": "Oma malli pelisi models-kansiosta. Co-op-illan palvelin saa siitä kopion.",
+    "missing": "{{pick}} ei ole enää asennettuna, joten tilalla on toistaiseksi Automaattinen. Valitse toinen tai palauta se.",
+    "preview": "Mallin esikatselu",
+    "previewAuto": "Automaattisella ei ole esikatselua: se on sitä, mitä klaani sinä iltana käyttää.",
+    "opening": "Avataan mallia…"
+  },
+  "voice": {
+    "title": "Ääni",
+    "you": "Äänesi on omasi: mikrofonisi.",
+    "noPack": "Bottien äänipakettia ei ole tällä tietokoneella. Hae se Botit-sivulta, niin voit valita äänen.",
+    "noteM": "Äänet miehelle, jonka chattikieli on {{lang}}. Automaattinen: peli valitsee nimeen sopivan.",
+    "noteF": "Äänet naiselle, jonka chattikieli on {{lang}}. Automaattinen: peli valitsee nimeen sopivan."
+  },
+  "named": {
+    "voiceNeedsSex": "Valitse ensin Mies tai Nainen, niin voit valita äänen.",
+    "voiceReset": "Ääni palasi Automaattiseksi: se ei enää sopinut valintaan Mies tai Nainen.",
+    "voiceNote": "Äänet henkilölle, jonka chattikieli on Botit-sivun nykyisillä asetuksilla {{lang}}.",
+    "voiceResetKind_one": "Yhden nimetyn botin ääni palasi Automaattiseksi: se ei enää sopinut ihmistyypin ikään.",
+    "voiceResetKind_other": "{{count}} nimetyn botin äänet palasivat Automaattiseksi: ne eivät enää sopineet ihmistyypin ikään.",
+    "voiceResetAge": "Ääni palasi Automaattiseksi: se ei sopinut uuteen ikään."
+  },
+  "micspam": {
+    "title": "Mikkispämmi",
+    "note": "Soittaako hän mikkiin musiikkia vai spämmääkö hän ääniklippejä, kun mikkispämmääjät ovat päällä (Botit › Mikkispämmääjät). Ottelun live-kierroksilla sitä tapahtuu paljon harvemmin.",
+    "auto": "Luonteen mukaan",
+    "never": "Ei koskaan",
+    "music": "Musiikki",
+    "sound": "Ääniklipit",
+    "saving": "Tallennetaan…"
+  }
+}

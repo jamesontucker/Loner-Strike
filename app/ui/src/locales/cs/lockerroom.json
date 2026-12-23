@@ -1,0 +1,3905 @@
+{
+  "noAnswer": "Odpověď pro {{name}} do dalšího večera nepřišla, takže to klan bere jako:",
+  "noAnswerAll": "Do dalšího večera nikdo neodpověděl, takže to klan bere jako:",
+  "ui": {
+    "why": "Co se děje",
+    "does": "Co to udělá",
+    "nothing": "Jen slova: nic se nezmění",
+    "defaultNote": "Když neodpovíš do začátku dalšího večera, vybere se za tebe odpověď {{n}}.",
+    "mustAnswer": "Odpověz na tohle před začátkem dalšího večera.",
+    "showEffects": "Ukázat, co dělá každá odpověď",
+    "hideEffects": "Skrýt, co dělá každá odpověď",
+    "waiting": "Čeká na tvoji odpověď",
+    "cantAfford": "Klanová kasa má ${{fund}}: na tohle to nestačí."
+  },
+  "fx": {
+    "feelUp": "{{who}}: sympatie k tobě stoupnou",
+    "feelUpBig": "{{who}}: sympatie k tobě hodně stoupnou",
+    "feelDown": "{{who}}: sympatie k tobě klesnou",
+    "feelDownBig": "{{who}}: sympatie k tobě hodně klesnou",
+    "moraleUp": "{{who}}: morálka stoupne",
+    "moraleDown": "{{who}}: morálka klesne",
+    "otherUp": "{{who}}: sympatie k tobě stoupnou",
+    "otherDown": "{{who}}: sympatie k tobě klesnou",
+    "teamUp": "Morálka celého klanu stoupne",
+    "teamDown": "Morálka celého klanu klesne",
+    "fundOut": "${{n}} z klanové kasy",
+    "fundIn": "${{n}} do klanové kasy",
+    "start": "{{who}} hraje další zápas (člen základu v nejhorší formě jde na lavičku)",
+    "sitOut": "{{who}} vynechá další zápas (hraje lavička)",
+    "sitOutNoBench": "Na lavičce nikdo není, takže {{who}} další zápas stejně hraje",
+    "heatUp": "Rivalita se vyostří",
+    "heatDown": "Rivalita se uklidní",
+    "repUp": "Pověst tvého klanu stoupne",
+    "repDown": "Pověst tvého klanu klesne",
+    "remembersGood": "{{who}} si to zapamatuje (dobrá vzpomínka)",
+    "remembersBad": "{{who}} si to zapamatuje (bolavá vzpomínka)",
+    "someone": "Člen klanu",
+    "morale": "Morálka mění, jak boti hrají: nízká znamená víc tiltu a zpackaných clutchů, vysoká klidnější hru."
+  },
+  "ctx": {
+    "scrimStar": "Nejlepší výkon tvého klanu na scrimu proti klanu {{vs}}: {{asker}} (zabití: {{k}}, smrti: {{d}}). Pár slov od tebe po povedeném večeru zlepší, jak tě vnímá.",
+    "scrimWorst": "Nejhorší scrim v klanu: {{asker}} (zabití: {{k}}, smrti: {{d}}), zatímco {{star}} táhne celý tým. Jak to vezmeš, ovlivní morálku před zápasem.",
+    "move": "{{asker}} nemůže v zápasový večer hrát v obvyklý čas. Přesun zápasu znamená, že hraje, ale naštve to toho, kdo v klanu chodí spát nejdřív; náhradník znamená, že hraje lavička.",
+    "poach": "Klan {{vs}} se snaží přetáhnout k sobě člena klanu {{asker}}. Koupit dresy z klanové kasy ukáže, že ti na tom záleží; nechat odejít bolí.",
+    "afterWin": "Výhra nad klanem {{vs}} {{us}}-{{them}}. {{asker}} má dobrou náladu: teď je volná chvíle posílit ducha klanu.",
+    "afterLoss": "Prohra {{us}}-{{them}} a {{asker}} to hází na {{blamed}} (první smrt v kole: {{od}}×). Koho podpoříš, ten tě bude mít radši; druhá strana míň.",
+    "rivalTaunt": "Někdo z klanu, se kterým jste právě hráli, píše v #find-a-scrim. Slušná odpověď to uklidní; trash talk rivalitu vyostří.",
+    "rivalSalty": "Někdo z klanu, který jste právě porazili, se v #find-a-scrim vymlouvá. Velkorysá odpověď to uklidní; rýpání rivalitu vyostří.",
+    "bench": "{{asker}} sedí na lavičce a chce hrát v základu. Slib znamená, že v příštím zápase nastoupí místo člena základu v nejhorší formě.",
+    "late": "{{asker}} má morálku na dně a nestíhá. Počkat znamená spokojenost; záskok znamená, že příští zápas vynechá.",
+    "cheat": "Po velkém večeru padlo na {{asker}} obvinění z cheatování. Když se postavíš za spoluhráče, roste důvěra; pochybnosti ji podkopávají.",
+    "dues": "Přišel účet za herní server. Může ho zaplatit kasa, klan se může složit, nebo to můžeš odkládat (lidi si pamatují, kdo odkládal).",
+    "kid": "{{asker}}: zápas sledovalo i vlastní dítě. Maličkost, ale hodně to znamená.",
+    "music": "{{asker}} má vypálené CD na rozehřívačku ve Ventu. Hloupost, ale je to způsob, jak nabudit klan.",
+    "strat": "{{asker}} má prý tajný spot. Když si to vyslechneš, ocení, že někdo poslouchá.",
+    "tired": "{{asker}}: forma bez rytmu a k tomu únava. Poslat na odpočinek ukáže, že klanu věříš; když budeš tlačit, hraje dál a nic dalšího to nestojí.",
+    "pcBroke": "{{asker}}: večer před zápasem odešlo PC. Zaplatit opravu znamená plnou sílu; notebook znamená slabší večer; jinak hraje lavička.",
+    "lifeAway": "{{asker}} má před sebou něco v reálném životě. Dát volno znamená spokojenost; tlačit na zůstání stojí morálku.",
+    "claimDemo": "Klan {{vs}} tvrdí, že {{name}} cheatuje, a admini ligy chtějí prověřit demo. Poslat ho většinou očistí jméno a pomůže tvé pověsti; ignorování nechá fámu růst.",
+    "sponsorOffer": "Místní obchod chce mít své logo na tvém klanu. Každý týden za to trochu zaplatí.",
+    "poachOffer": "Jiný klan chce přijmout {{asker}}. Nechat si, pustit, nebo prodat: změní se soupiska i kasa.",
+    "pickupFind": "{{asker}} hlásí z pickupu někoho dobrého: {{name}}. Pozvánka na tryout ukáže skutečná čísla, než kohokoli přijmeš."
+  },
+  "ev": {
+    "ringerNeeded": {
+      "context": "{{name}} možná nestihne zápas proti klanu {{nextVs}} a na lavičce nikoho nemáš. Tehdy díru zaplnil záskok z #findringer; tady může na jeden večer zaskočit botí kamarád („Tým > Vzít záskok“).",
+      "say": {
+        "0": "v nedeli ma bratranec svatbu. delam tam dydzeje",
+        "1": "doma muzu bejt tak v pul desaty. mozna",
+        "2": "a kdyz ne, v #findringer jich idluje tak 40"
+      },
+      "choices": {
+        "0": {
+          "label": "bud doma v 9. potrebujem pet",
+          "reply": "ok. na prvni tanec pustim znelku z cs"
+        },
+        "1": {
+          "label": "jdi. zaskok sezenu",
+          "reply": "legenda. vem nekoho, kdo checkuje rohy",
+          "hint": "Před zápasem vezmi na kartě Tým botího kamaráda jako záskok. Bez něj {{name}} stejně hraje."
+        },
+        "2": {
+          "label": "dydzuj z ventu. budem to slyset",
+          "reply": "tak v prvnim kole poustim macarenu"
+        }
+      }
+    },
+    "disputeFiled": {
+      "context": "Klan {{vs}} prohrál {{us}}-{{them}} a podal protest u adminů ligy {{league}}. Protest zodpovězený demy většinou vyšumí; veřejná hádka nikomu jméno nezlepší.",
+      "say": {
+        "0": "[{{league}}] klan {{vs}} podal protest proti vašemu zápasu ({{us}}-{{them}}). uvedený důvod: „nenahlášený hráč, ratey“",
+        "1": "[{{league}}] odpovězte prosím do 48 hodin s demy a screenshoty. nediskutujte o tom ve veřejných kanálech"
+      },
+      "choices": {
+        "0": {
+          "label": "posilame dema a screeny",
+          "reply": "[{{league}}] přijato. protest uzavřen, výsledek platí. gg"
+        },
+        "1": {
+          "label": "hodime jejich protest na forum a vysmejem se mu",
+          "reply": "[{{league}}] zveřejňování protestů je proti pravidlům. uděleno varování"
+        },
+        "2": {
+          "label": "kaslem na to",
+          "reply": "[{{league}}] bez odpovědi. výsledek platí, ale admini si to poznamenali"
+        }
+      }
+    },
+    "flashBug": {
+      "context": "Klan {{vs}} obviňuje {{name}} z flashbugů (flashka hozená přes místo, kde oslepí, ale není vidět). Ligy to zakázaly; na WCG to stálo tři kola. Podpořit svého hráče je loajální; prověřit to je fér.",
+      "say": {
+        "0": "novy vlakno od {{vs}}. \"ZNEUZIVANI FLASHBUGU\" capsem",
+        "1": "prej ji hazu skrz zed schvalne",
+        "2": "hodim ji do zdi. proleti skrz. to je chyba zdi"
+      },
+      "choices": {
+        "0": {
+          "label": "bugy nedelame. konec vlakna",
+          "reply": "postuju gif, jak se tvarim nevinne"
+        },
+        "1": {
+          "label": "posli demo. jestli je to bug spot, prestanem ho pouzivat",
+          "reply": "fajn. ale jestli to bug neni, chci omluvu capsem"
+        },
+        "2": {
+          "label": "prestan to tam hazet. za kontumaci to nestoji",
+          "reply": "ok. ale byl to fakt dobrej spot"
+        }
+      }
+    },
+    "rosterLock": {
+      "context": "Liga {{league}} brzy uzavře soupisky: potom se až do konce sezóny nikdo nemůže přidat ani odejít (pravidlo té doby proti posilování na play-off). Je to poslední chvíle někoho v Tryoutech přijmout nebo propustit.",
+      "say": {
+        "0": "uzaverka soupisek za {{lock}} tyd.",
+        "1": "pak kdo je, ten je",
+        "2": "nesebereme nekoho z #findclan, nez se to zavre?"
+      },
+      "choices": {
+        "0": {
+          "label": "jsme kompletni. techhle pet dotahne, co jsme zacali",
+          "reply": "* téma změněno: „soupiska UZAVŘENÁ (v duchu). jedem“"
+        },
+        "1": {
+          "label": "dneska vecer mrknu do tryoutu",
+          "reply": "tentokrat vem nekoho s mikrofonem",
+          "hint": "V Tryoutech přijímáš a propouštíš hráče; zavírají se s uzávěrkou soupisek."
+        },
+        "2": {
+          "label": "do uzaverky nema nikdo misto jisty",
+          "reply": "...super. ted je tu fakt pohodova atmosfera"
+        }
+      }
+    },
+    "pingComplaint": {
+      "context": "Klan {{vs}} tvrdí, že váš herní server lagoval. Tehdy špatný server stál respekt i soupeře na scrimy. Lepší server stojí peníze z kasy.",
+      "say": {
+        "0": "<{{vs}}> gg ale vas server je brambora. 140 ping a bydlime pres ulici",
+        "1": "<{{vs}}> priste na nasem serveru, nebo nehrajem"
+      },
+      "choices": {
+        "0": {
+          "label": "upgrade na lepsi hosting (${{cost}})",
+          "reply": "<{{vs}}> respekt. 30 ping. ok, muzete zustat"
+        },
+        "1": {
+          "label": "fer. priste vas server",
+          "reply": "<{{vs}}> plati. heslo jako vzdycky (heslo)"
+        },
+        "2": {
+          "label": "lag je otazka skillu",
+          "reply": "<{{vs}}> lol ok. tak si scrimujte sami"
+        }
+      }
+    },
+    "newConfig": {
+      "context": "Liga {{league}} vydala nový ligový config s pravidly pro ratey a zakázanými skripty. Config, který používá {{name}}, pár z nich porušuje. Ligy za nepovolená nastavení dávaly týmům varování nebo kontumace.",
+      "say": {
+        "0": "liga hodila novej cfg. cl_updaterate 101 a konec triku s ex_interp",
+        "1": "a muj jumpthrow bind je prej ted nelegalni",
+        "2": "ten bind mam od 1.3. je to rodina"
+      },
+      "choices": {
+        "0": {
+          "label": "smaz ten bind. kvuli configu prohravat nebudem",
+          "reply": "sbohem, starej kamo. * {{name}} odchází (bind smazán)"
+        },
+        "1": {
+          "label": "configy stejne nikdo nekontroluje",
+          "reply": "presne to rikam. svymu zrcadlu"
+        },
+        "2": {
+          "label": "napisu cistej cfg pro nas vsech pet",
+          "reply": "cfg_od_sefa.cfg. davam si ho do ramecku"
+        }
+      }
+    },
+    "cafeClosing": {
+      "context": "{{name}} hraje z herny a ta zavírá o půlnoci. Pozdní zápas může skončit předčasně. Klanová kasa může zaplatit noční hraní.",
+      "say": {
+        "0": "pozor. herna zavira ve 12",
+        "1": "majitel rek, ze jestli pujdem do prodlouzeni, vytahne nam snuru sam",
+        "2": "on to udela. jednou to udelal celymu quake klanu"
+      },
+      "choices": {
+        "0": {
+          "label": "nocni hrani plati kasa (${{cost}})",
+          "reply": "majitel dekuje a taky prosi, at do 3 vypadnem"
+        },
+        "1": {
+          "label": "tak do prodlouzeni nepujdem",
+          "reply": "takze zadnej tlak. vubec zadnej"
+        },
+        "2": {
+          "label": "vem majitele na vent, udelame z nej fanouska",
+          "reply": "prej ma doma vytaceny pripojeni. prej je to vtip. neni"
+        }
+      }
+    },
+    "lanMoney": {
+      "context": "Blíží se LAN a klan je blízko čela tabulky. Tehdy si týmy cestu na LAN platily samy: skládaly se, prodávaly věci, prosily rodiče. Startovné může pokrýt klanová kasa, nebo si každý zaplatí sám.",
+      "say": {
+        "0": "za dva vikendy je lanka. startovny $60 za tym",
+        "1": "mama rika, ze nas odveze, kdyz pred ni prestanem rikat \"pwned\"",
+        "2": "kdo to plati"
+      },
+      "choices": {
+        "0": {
+          "label": "startovny plati kasa (${{cost}})",
+          "reply": "* téma změněno: „LAN. JEDEME. vemte prodlužku“"
+        },
+        "1": {
+          "label": "kazdej se slozi, jako za starejch casu",
+          "reply": "prodavam sbirku podlozek pod mys. vsechny tri"
+        },
+        "2": {
+          "label": "tentokrat ne. hrajem online",
+          "reply": "ok. reknu mame, ze to muze rikat dal"
+        }
+      }
+    },
+    "steamSwitch": {
+      "context": "Valve stěhuje všechny z WONu na Steam. Staré CD klíče, pomalé servery a přihlášení, která selžou zrovna v zápasový večer: v letech 2003–2004 to zažil každý. {{name}} se nemůže přihlásit.",
+      "say": {
+        "0": "steam pise, ze muj cd key se uz pouziva",
+        "1": "jo, pouziva. mnou. ctyri roky",
+        "2": "jestli me to v nedeli odhlasi, pustim monitor z okna. doslova windows"
+      },
+      "choices": {
+        "0": {
+          "label": "prihlas se dneska a neodhlasuj se do 2005",
+          "reply": "tohle pc uz nikdy nevypnu. ted zije"
+        },
+        "1": {
+          "label": "trpime vsichni. vent party, spravime to spolu",
+          "reply": "ctyri lidi nahlas predcitaj chybovy kody. nejlepsi vecer mesice"
+        }
+      }
+    },
+    "sourceOut": {
+      "context": "Právě vyšel Counter-Strike: Source. Půlka scény říká, že 1.6 je mrtvá, druhá půlka, že Source se hraje jak na mýdle. {{name}} ho chce zkusit.",
+      "say": {
+        "0": "vysel cs source",
+        "1": "sudy PADAJ",
+        "2": "prechazime nebo co"
+      },
+      "choices": {
+        "0": {
+          "label": "1.6 navzdy. hrajem pravou hru",
+          "reply": "ok dedo. * {{name}} má teď nick {{name}}|1.6"
+        },
+        "1": {
+          "label": "source pro zabavu, 1.6 naostro",
+          "reply": "plati. podam hlaseni o sudech"
+        },
+        "2": {
+          "label": "kdo prejde, leti",
+          "reply": "wow. ok. byl to JEDEN sud"
+        }
+      }
+    },
+    "tkApology": {
+      "context": "{{name}} má dnes na svědomí teamkill. Teamkilly kazí vztahy v klanu; jak to vyřešíš, rozhodne, jestli z toho bude spor.",
+      "say": {
+        "0": "sorry za ten tk",
+        "1": "{{withName}} skoci rovnou do myho spraye. jako DO NEJ"
+      },
+      "choices": {
+        "0": {
+          "label": "stava se. zaplat vsem ve ventu piti",
+          "reply": "* {{name}} posila vsem virtualni kofolu"
+        },
+        "1": {
+          "label": "hlidej si spray. stalo nas to kolo",
+          "reply": "ok. ok. ja vim"
+        },
+        "2": {
+          "label": "{{withName}}, prestan lezt lidem do rany",
+          "reply": "DEKUJU"
+        }
+      }
+    },
+    "comebackHype": {
+      "context": "Otočili jste ztrátu pěti kol a porazili klan {{vs}} {{us}}-{{them}}. Takové večery zůstanou: klan si bude pamatovat, co řekneš.",
+      "say": {
+        "0": "CO",
+        "1": "byli jsme mrtvi. doslova mrtvi",
+        "2": "{{us}}-{{them}}. tabulku si dam do ramecku"
+      },
+      "choices": {
+        "0": {
+          "label": "tenhle klan to nikdy nevzdava. nikdy",
+          "reply": "* téma změněno: „NEVZDÁVÁME TO“"
+        },
+        "1": {
+          "label": "super. priste ale nebudme pet kol pozadu",
+          "reply": "fer. ale stejne CO"
+        }
+      }
+    },
+    "slumpTalk": {
+      "context": "Prohry v řadě: {{streak}}. V krizi morálka padá a boti s nízkou morálkou víc tiltují. Teď na slovu kapitána záleží.",
+      "say": {
+        "0": "{{streak}} v rade",
+        "1": "zkontrolovano. porad jsme klan. pravne",
+        "2": "co zmenime"
+      },
+      "choices": {
+        "0": {
+          "label": "nic. jsme blizko. stejnej plan, lepsi aim",
+          "reply": "ok. verim planu. zase"
+        },
+        "1": {
+          "label": "novy plany. tenhle tyden projdu Taktiky",
+          "reply": "konecne. muj navrh byl \"vyhrat\""
+        },
+        "2": {
+          "label": "kazdyho misto je ve hre",
+          "reply": "* {{name}} nastavuje mód +m. minutu nikdo nemluví"
+        }
+      }
+    },
+    "topOfTable": {
+      "context": "Jste první v lize {{league}}. Teď se dívá každý: skromnost i oslavy mají v klanu svoje fanoušky.",
+      "say": {
+        "0": "jsme PRVNI",
+        "1": "40x refresh tabulky. porad prvni"
+      },
+      "choices": {
+        "0": {
+          "label": "hod to na web. at to vidi",
+          "reply": "novinka venku. v titulku \"KLEKNETE\". moc?"
+        },
+        "1": {
+          "label": "prvni v {{week}}. tydnu nic neznamena. makame dal",
+          "reply": "jasne, tati"
+        }
+      }
+    },
+    "kickedTaunt": {
+      "context": "Odchod ve zlém: {{name}} teď hraje za klan {{newClan}} a zná vaše plány. Odpověď rivalitu vyostří; ignorování ji nechá vychladnout.",
+      "say": {
+        "0": "<{{name}}> prej porad jedete ten samej split na B",
+        "1": "<{{name}}> brzo na videnou. vezmu si poznamky"
+      },
+      "choices": {
+        "0": {
+          "label": "v den tvyho odchodu jsme zmenili vsechno",
+          "reply": "<{{name}}> lol. no jasne"
+        },
+        "1": {
+          "label": "neodpovidat",
+          "reply": "* {{name}} odchází (Ping timeout)"
+        }
+      }
+    },
+    "theirStarDm": {
+      "context": "Klan {{vs}} dnes na zádech táhne {{name}} (zabití: {{k}}) a teď ti píše. Dobré slovo udrží na scéně přátelskou atmosféru; rýpnutí rozjede rivalitu.",
+      "say": {
+        "0": "gg. vas klan je lepsi, nez jak je na tom v zebricku",
+        "1": "ale vas awper mi dluzi deagla"
+      },
+      "choices": {
+        "0": {
+          "label": "gg. dneska to bylo neskutecny",
+          "reply": "dik. treba se uvidime v play-off"
+        },
+        "1": {
+          "label": "uzij si to. podruhy se to nestane",
+          "reply": "screenshotovano. uvidime se ve druhym kole"
+        }
+      }
+    },
+    "starHumble": {
+      "context": "Výhra nad klanem {{vs}} jde hlavně za {{name}} (zabití: {{k}}), zásluhy ale dostává klan. Tvoje odpověď udá tón: veřejné slovo zvedne všechny, osobní buduje důvěru.",
+      "say": {
+        "0": "{{k}} zabiti, ale uprimne vsechno jste to pripravili vy",
+        "1": "kazda flashka byla perfektni",
+        "2": "ok, to deagle kolo mozna bylo cely moje"
+      },
+      "choices": {
+        "0": {
+          "label": "to je vyhra klanu. dneska valel kazdej",
+          "reply": "* téma změněno: „VÁLEL KAŽDEJ“"
+        },
+        "1": {
+          "label": "kdepak, dneska nejlepsi na serveru jsi ty",
+          "reply": "prestan. ne, pokracuj"
+        },
+        "2": {
+          "label": "to deagle kolo bylo 100% stesti",
+          "reply": "bylo to 80% stesti. 20% zapesti"
+        }
+      }
+    },
+    "worstNight": {
+      "context": "{{name}} má v prohře {{k}}-{{d}} a v soukromé zprávě se tím trápí. Nízká morálka znamená víc tiltu a pokažených clutchů; tvoje odpověď s tím pohne.",
+      "say": {
+        "0": "{{k}} a {{d}}",
+        "1": "celej vecer free kill. to jsem ja",
+        "2": "klidne to rekni. brecet nebudu. moc"
+      },
+      "choices": {
+        "0": {
+          "label": "jeden spatnej vecer. porad jsi muj clovek",
+          "reply": "ok. ok. diky. jdu spat"
+        },
+        "1": {
+          "label": "pust si svoje demo a rekni mi, co vidis",
+          "reply": "...vidim nekoho, kdo leze do awp. mockrat"
+        },
+        "2": {
+          "label": "jo, drsny. vyspi se z toho",
+          "reply": "diky. fakt vrely. jak lednicka"
+        }
+      }
+    },
+    "clutchBrag": {
+      "context": "{{name}} má dnes na kontě vyhrané clutche ({{clutch}}) a chce, ať to všichni vědí. Přezdívka od kapitána vydrží měsíce; vtip vrátí nohy na zem.",
+      "say": {
+        "0": "videli to vsichni, nebo mam poslat demo",
+        "1": "protoze to demo poslu"
+      },
+      "choices": {
+        "0": {
+          "label": "slava krali clutchu",
+          "reply": "* {{name}} má teď nick {{name}}|king"
+        },
+        "1": {
+          "label": "posli demo. chci to videt znova",
+          "reply": "uploaduju. 4 hodiny na modemu. stoji to za to"
+        },
+        "2": {
+          "label": "vsichni koukali na druhou stranu",
+          "reply": "koukali PRIMO NA ME. o to jde"
+        }
+      }
+    },
+    "openerHero": {
+      "context": "{{name}} má dnes vyhrané úvodní souboje: {{ok}}. První zabití v kole často rozhodne celé kolo. Pochvala udrží sebevědomí; žádost o zpomalení pomůže týmu tradovat, ale entry hráči nesnášejí, když je někdo brzdí.",
+      "say": {
+        "0": "{{ok}}x opening kill",
+        "1": "ja jsem dvere. vsichni ostatni jsou chodba"
+      },
+      "choices": {
+        "0": {
+          "label": "nikdo neotvira jako ty. kopej do tech dveri dal",
+          "reply": "v nedeli je vykopnu z pantu",
+          "reply_off": "pristi sezonu je vykopnu z pantu"
+        },
+        "1": {
+          "label": "super. ted pockej sekundu, at te muzem tradnout",
+          "reply": "sekundu. JEDNU. fajn"
+        }
+      }
+    },
+    "firstDeadAgain": {
+      "context": "{{name}}: dnes {{od}}× první smrt v kole, a moc dobře to ví. Kdo umře první, nechá tým 4v5. Někdo potřebuje sebevědomí, někdo jinou roli.",
+      "say": {
+        "0": "{{od}}x prvni smrt",
+        "1": "spocitano. na papire. propiskou",
+        "2": "jsem problem ja?"
+      },
+      "choices": {
+        "0": {
+          "label": "nekdo musi jit prvni. ty na to mas odvahu",
+          "reply": "odvaha. jo. tu mam. zapsano"
+        },
+        "1": {
+          "label": "chvili hraj na dvojce. at peekuje nekdo jinej",
+          "reply": "ok. dvojka. zivot stribrny medaile"
+        },
+        "2": {
+          "label": "tak trochu jo",
+          "reply": "super super super. odhlasuju se"
+        }
+      }
+    },
+    "hotHand": {
+      "context": "{{name}} je v ráži: poslední večery vyšly skvěle. Forma mění, jak dobře bot dnes míří. Když necháš rozjetou formu jet, ještě poroste; střízlivý pohled drží klan při zemi.",
+      "say": {
+        "0": "posledni dobou nemuzu minout",
+        "1": "vcera strelim do zdi a za ni nekdo umre"
+      },
+      "choices": {
+        "0": {
+          "label": "jed na tom. v nedeli nas poneses",
+          "label_off": "jed na tom. pristi sezonu nas poneses",
+          "reply": "nesu. vemte pasazerum svacinu"
+        },
+        "1": {
+          "label": "super, ted udelej dobry jmeno i nam ostatnim",
+          "reply": "fajn. flashuju pro poddany"
+        }
+      }
+    },
+    "lostAim": {
+      "context": "{{name}} je bez rytmu a ztrácí sebevědomí. Večer na lavičce může pomoct se srovnat (další zápas hraje lavička), ale vyřazení ze sestavy zabolí. Forma mění, jak dobře bot míří.",
+      "say": {
+        "0": "asi uz neumim mirit",
+        "1": "pustim si aim_map a prohraju s mapou",
+        "2": "klidne me posad na lavicku. chapu to"
+      },
+      "choices": {
+        "0": {
+          "label": "dej si jeden vecer pauzu. srovnej se a vrat se v razi",
+          "reply": "ok. budu specovat a delat si poznamky. nastvany poznamky"
+        },
+        "1": {
+          "label": "hrajes v zakladu. potrebuju te tam",
+          "reply": "...ok. ok! znova nacitam aim_map"
+        },
+        "2": {
+          "label": "dneska vecer dame spolu aim_map",
+          "reply": "plati. kdo prohraje, pise gg do all chatu"
+        }
+      }
+    },
+    "benchAnalyst": {
+      "context": "{{name}} sedí na lavičce a celý večer sleduje každé kolo. Náhradník, který se cítí užitečný, je spokojený; kdo se cítí zapomenutý, začne být nervózní (lavička časem bere morálku).",
+      "say": {
+        "0": "koukam na kazdy kolo ze specu",
+        "1": "jejich awper vzdycky repeekne stejny misto",
+        "2": "mam to sepsany. je to seznam"
+      },
+      "choices": {
+        "0": {
+          "label": "jsi ted nas demo scout. oficialni titul",
+          "reply": "* {{name}} má teď nick {{name}}|scout"
+        },
+        "1": {
+          "label": "jen tak dal. prijde na tebe rada",
+          "reply": "tohle si taky zapisu. na seznam"
+        },
+        "2": {
+          "label": "fajn. kazdopadne",
+          "reply": "...kazdopadne"
+        }
+      }
+    },
+    "awpEnvy": {
+      "context": "{{name}} chce zkusit AWP, která patří {{withName}}. Role jsou osobní věc: podpoříš jednoho a druhá strana se cítí přehlížená.",
+      "say": {
+        "0": "muzu si nekdy zkusit awpu",
+        "1": "{{withName}} se o ni stara jak o domaciho mazlicka",
+        "2": "na pubu s ni mam jednou 3 killy. 3"
+      },
+      "choices": {
+        "0": {
+          "label": "vem si ji na pristim scrimu",
+          "reply": "JO. kupuju krytku na scope"
+        },
+        "1": {
+          "label": "awpa patri {{withName}}. ty jsi nas entry",
+          "reply": "fajn. entry. dvere. chodba. ja"
+        },
+        "2": {
+          "label": "rozhodnete to na awp_map. kdo vyhraje, necha si ji",
+          "reply": "{{withName}} souhlasi. jde se na to"
+        }
+      }
+    },
+    "anchorBored": {
+      "context": "{{name}} v každém CT kole drží bombsite bez pomoci: trpělivá, osamělá práce, která se málokdy dostane do sestřihu. Pocit, že si toho někdo všímá, drží anchora v pohodě.",
+      "say": {
+        "0": "becko drzim uplne solo uz tri sezony",
+        "1": "bedny uz maji jmena",
+        "2": "ta leva je pepik"
+      },
+      "choices": {
+        "0": {
+          "label": "nejlepsi anchor v lize. proto tam stojis ty",
+          "reply": "pepik taky dekuje"
+        },
+        "1": {
+          "label": "chces chvili zkusit jiny misto?",
+          "reply": "...jo. ale kdo se postara o pepika",
+          "hint": "Pozice se nastavují na kartě Tým; tohle je jen rozhovor, přesun uděláš tam."
+        },
+        "2": {
+          "label": "vem si knizku",
+          "reply": "mam. je o drzeni becka"
+        }
+      }
+    },
+    "lurkerAlone": {
+      "context": "{{name}} lurkuje: plíží se nepříteli za záda, zatímco tým útočí jinde. Dnes tvrdí, že tým umřel dřív, než lurk mohl vyjít. Čí timing byl mimo, rozhodne, kdo si to vezme osobně.",
+      "say": {
+        "0": "jsem jim vsem peti za zadama",
+        "1": "a pak jste vsichni umreli",
+        "2": "a ja u nich na spawnu solo jak turista"
+      },
+      "choices": {
+        "0": {
+          "label": "fer. sli jsme dovnitr moc brzo",
+          "reply": "dekuju. turista konci"
+        },
+        "1": {
+          "label": "lurkuj bliz. lurk, kterej nikdo netradne, je dar",
+          "reply": "dar. wow. ok. bliz"
+        },
+        "2": {
+          "label": "az jim budes za zadama, callnes \"go\"",
+          "reply": "ja budu callovat? nejlepsi den"
+        }
+      }
+    },
+    "flashThanks": {
+      "context": "{{name}} hraje support: flashky a smoky, které vyhrávají kola a v tabulce skóre nejsou vidět. Poděkování nic nestojí a hodně znamená.",
+      "say": {
+        "0": "kdo dneska hazel vsechny flashky",
+        "1": "aha. ja",
+        "2": "kazdopadne nikdo nepodekoval. jen to konstatuju"
+      },
+      "choices": {
+        "0": {
+          "label": "vsichni hned podekujte. {{name}} si to zaslouzi",
+          "reply": "* celej kanal dekuje. {{name}} dela, ze je to fuk"
+        },
+        "1": {
+          "label": "flashky jsou prace",
+          "reply": "a diky je vyplata. neplacena"
+        }
+      }
+    },
+    "spotFeud": {
+      "context": "{{name}} a {{withName}} chtějí stejné místo na mapě a mění se to v hádku. Když se postavíš na jednu stranu, druhá strana se cítí míň oblíbená; rozdělení udrží klid, ale úplně spokojený nebude nikdo.",
+      "say": {
+        "0": "{{withName}} mi zase krade misto",
+        "1": "to misto je moje. od 2002"
+      },
+      "choices": {
+        "0": {
+          "label": "to misto patri {{name}}. {{withName}}, najdi si jiny",
+          "reply": "dekuju. spravedlnosti je ucineno zadost"
+        },
+        "1": {
+          "label": "{{withName}} ho hraje lip",
+          "reply": "* {{name}} je pryč: na tom místě horší"
+        },
+        "2": {
+          "label": "kazdej pulku. hotovo",
+          "reply": "fajn. ale moje pulka je ta lepsi"
+        }
+      }
+    },
+    "duoRequest": {
+      "context": "{{name}} chce hrát ve dvojici s {{withName}}. Dvojice, které si věří, líp tradují; souhlas z toho udělá plán, který si boti ve hře pamatují.",
+      "say": {
+        "0": "ja a {{withName}} chcem hrat becko ve dvojce",
+        "1": "jsme jak dvouhlavej pes. miri obe hlavy"
+      },
+      "choices": {
+        "0": {
+          "label": "jo. dvouhlavej pes na becku",
+          "reply": "HAF"
+        },
+        "1": {
+          "label": "ne. plan vas ma rozdeleny",
+          "reply": "pes je smutnej. jedna hlava breci"
+        }
+      }
+    },
+    "ventInsult": {
+      "context": "Po prohře zaznělo ve Ventu od {{withName}} směrem k {{name}} „noob“ a {{name}} si teď v soukromé zprávě stěžuje. Spory mezi členy klanu zhorší celý večer, když nikdo nezasáhne.",
+      "say": {
+        "0": "{{withName}} mi ve ventu nadava do noobu",
+        "1": "pred vsema",
+        "2": "hraju od bety 5"
+      },
+      "choices": {
+        "0": {
+          "label": "reknu {{withName}}, at toho necha",
+          "reply": "dekuju. beta 5. pamatuj si to"
+        },
+        "1": {
+          "label": "je to vent. po prohre kazdej neco placne",
+          "reply": "ok. zapsano. prej noobem"
+        },
+        "2": {
+          "label": "oba se omluvte a jedem dal",
+          "reply": "...fajn. od {{withName}} prisla omluva. jakoze. bylo v ni lol"
+        }
+      }
+    },
+    "headsetDead": {
+      "context": "{{name}}: mikrofon na headsetu odešel, takže dokud nebude nový, jde jen psát do týmového chatu. Nový může zaplatit klanová kasa.",
+      "say": {
+        "0": "odesel mi mikrak",
+        "1": "moje myslenky ted uslysite jen pres tymovej chat",
+        "2": "a po smrti pisu pomalu"
+      },
+      "choices": {
+        "0": {
+          "label": "kasa ti koupi headset (${{cost}})",
+          "reply": "sviti na nem svetylko. ted jsem pro"
+        },
+        "1": {
+          "label": "pis rychle. prezijes",
+          "reply": "k"
+        },
+        "2": {
+          "label": "pujcim ti svuj starej. smrdi bramburkama",
+          "reply": "smrdi. fakt smrdi. diky"
+        }
+      }
+    },
+    "opticalMouse": {
+      "context": "{{name}}: konečně odešla stará kuličková myš, a tak je tu nová optická. Na nové vybavení se pár večerů zvyká a každý v klanu má svůj názor.",
+      "say": {
+        "0": "kulickova mys je mrtva",
+        "1": "mam optickou. ma vespod cerveny svetlo",
+        "2": "pripada mi to jak cheat"
+      },
+      "choices": {
+        "0": {
+          "label": "vitej v budoucnosti",
+          "reply": "budoucnost je hodne hladka"
+        },
+        "1": {
+          "label": "otestuj ji pred nedeli na pubu",
+          "label_off": "otestuj ji pred pristi sezonou na pubu",
+          "reply": "celej tyden testuju na pubech. puby, bacha"
+        },
+        "2": {
+          "label": "kulickovy mysi nikdy neumrou",
+          "reply": "* pulka kanalu pise „vycisti si kulicku“"
+        }
+      }
+    },
+    "lcdDebate": {
+      "context": "{{name}} chce vyměnit CRT za tenké LCD. Tehdy se o lagu LCD hádalo roky; {{withName}} stojí pevně na straně CRT.",
+      "say": {
+        "0": "premejslim o lcd",
+        "1": "odezva 8 ms. placaty. vejde se na stul",
+        "2": "{{withName}} pise neco nastvanyho"
+      },
+      "choices": {
+        "0": {
+          "label": "kup ho. crt jsou primotopy",
+          "reply": "objednavam. stul ti dekuje"
+        },
+        "1": {
+          "label": "crt, dokud nejsi pro. 100hz nebo nic",
+          "reply": "ok dedo. nechavam si primotop"
+        },
+        "2": {
+          "label": "kup ho, otestujem ho na scrimu a rozhodnem",
+          "reply": "vedeckej klan. to se mi libi"
+        }
+      }
+    },
+    "examWeek": {
+      "context": "{{name}} má příští týden zkoušky a rodiče chtějí vypnutý počítač. Nechat učit znamená, že další zápas hraje lavička; tlačit udrží sestavu, ale stojí to dobrou vůli.",
+      "say": {
+        "0": "pristi tyden zkousky",
+        "1": "mama rika, ze jestli budu v nedeli hrat, vezme mi napajeci kabel",
+        "2": "uz vi, kam se zapojuje"
+      },
+      "choices": {
+        "0": {
+          "label": "uc se. lavicka to zvladne",
+          "reply": "diky. posli mi vysledek. smskou. potichu"
+        },
+        "1": {
+          "label": "jeden zapas. rekni ji, ze je to do skoly",
+          "reply": "to mi nezbasti. zna me"
+        },
+        "2": {
+          "label": "zahraj si a pak se se mnou uc ve ventu",
+          "reply": "ty umis algebru? ...ty neumis algebru"
+        }
+      }
+    },
+    "nightShift": {
+      "context": "{{name}} má teď v práci noční směny, takže večerní tréninky jsou těžké. Pochopení udrží spokojenost; chtít víc drží v napětí.",
+      "say": {
+        "0": "v praci mi dali nocni",
+        "1": "nedele porad zvladnu",
+        "2": "ve stredu misto treninku skladam krabice"
+      },
+      "choices": {
+        "0": {
+          "label": "dulezity jsou nedele. zbytek ti probereme",
+          "reply": "vazim si toho. skladam krabice s usmevem"
+        },
+        "1": {
+          "label": "zkus na trenink stejne dorazit",
+          "reply": "zkusim. nic neslibuju. krabice jsou neuprosny"
+        },
+        "2": {
+          "label": "koukej na dema o pauze",
+          "reply": "na pracovnim pc. co by se mohlo pokazit"
+        }
+      }
+    },
+    "newJob": {
+      "context": "{{name}} má teď opravdovou práci. Většina hráčů té doby měla práci nebo školu: klan byl koníček, který si platili sami. Jak tu novinku vezmeš, hodně řekne.",
+      "say": {
+        "0": "mam tu praci",
+        "1": "opravdovou. stul. visacku s mym ksichtem",
+        "2": "ksicht na visacce jak po prohrany pistolce"
+      },
+      "choices": {
+        "0": {
+          "label": "gratulka. dneska piti ve ventu",
+          "reply": "* {{name}} otevira virtualni lahev"
+        },
+        "1": {
+          "label": "hlavne at mas volnou nedeli",
+          "reply": "nedele je volna. nedele je svata"
+        },
+        "2": {
+          "label": "super, ted jsi nas sponzor",
+          "reply": "beru $9 na hodinu. $2 z toho dostanes ty"
+        }
+      }
+    },
+    "birthday": {
+      "context": "{{name}} má narozeniny. V klanu, který se potkává jen online, znamená i malé gesto hodně.",
+      "say": {
+        "0": "tak mam narozky",
+        "1": "ne ze by se nekdo ptal. jen to davam do topicu"
+      },
+      "choices": {
+        "0": {
+          "label": "kasa ti koupi hru (${{cost}}). vsechno nejlepsi",
+          "reply": "lidi. tohle je nejlepsi klan. nebrecim"
+        },
+        "1": {
+          "label": "vsechno nejlepsi! vsichni to spamujte",
+          "reply": "* kanal zaplavilo VSECHNO NEJLEPSI"
+        },
+        "2": {
+          "label": "vse nej. trenink v 8",
+          "reply": "wow. to teplo. ta laska"
+        }
+      }
+    },
+    "schoolNight": {
+      "context": "Prodloužení se protáhlo a {{name}} má za pár hodin školu. Náctiletí hráči té doby byli vždycky jen jeden pozdní zápas od zákazu počítače.",
+      "say": {
+        "0": "je 1 rano",
+        "1": "v 8 pisu test",
+        "2": "ale stalo to za to. vetsinou"
+      },
+      "choices": {
+        "0": {
+          "label": "jdi spat. zaslouzis si to",
+          "reply": "spim na zidli. dobrou"
+        },
+        "1": {
+          "label": "nejdriv jeden rozbor dema. delam si srandu. bez",
+          "reply": "na vterinu se mi zastavilo srdce"
+        }
+      }
+    },
+    "movingHouse": {
+      "context": "{{name}} se stěhuje a na příští zápas nebude mít internet. Může hrát lavička, nebo to zkusit odjinud (žádná zábava, a zapamatuje si, kdo tlačil).",
+      "say": {
+        "0": "o vikendu se stehuju",
+        "1": "technik na internet prijde \"mezi pondelim a patkem\"",
+        "2": "takze mozna v patek. mozna 2008"
+      },
+      "choices": {
+        "0": {
+          "label": "tenhle vynech. hodne stesti s krabicema",
+          "reply": "diky. budu poslouchat vent na mobilu. nejak"
+        },
+        "1": {
+          "label": "najdi hernu a hraj odtamtud",
+          "reply": "herna. s mysi v krabici. ok"
+        }
+      }
+    },
+    "partnerUltimatum": {
+      "context": "Polovičce, kterou má {{name}}, už leze krkem CS každý večer. Klasické drama té doby: klan, nebo vztah. Ať řekneš cokoli, zapamatuje si to.",
+      "say": {
+        "0": "moje polovicka rika: bud cs, nebo vztah",
+        "1": "moje odpoved: \"muzu odpovedet po zapase?\"",
+        "2": "to byla spatna odpoved"
+      },
+      "choices": {
+        "0": {
+          "label": "jdi to spravit. klan tu bude",
+          "reply": "mas pravdu. jsem zpatky za hodinu. nebo za rok"
+        },
+        "1": {
+          "label": "vem polovicku na vent, budem hodny",
+          "reply": "prej \"co je vent\". jde to skvele"
+        },
+        "2": {
+          "label": "klan je nade vsim",
+          "reply": "...budu delat, ze tohle nezaznelo"
+        }
+      }
+    },
+    "lastSeasonTalk": {
+      "context": "Nejstarší člen klanu, {{name}}, přemýšlí, jestli je tohle poslední sezóna. Starším hráčům se zpomalují reflexy a skutečný život táhne víc. Slib, že spolu půjdete po něčem velkém, může pomoct vydržet.",
+      "say": {
+        "0": "tak premejslim",
+        "1": "reflexy uz nemam jako v 1.3",
+        "2": "mozna je tohle moje posledni sezona"
+      },
+      "choices": {
+        "0": {
+          "label": "tak nejdriv neco vyhrajem",
+          "reply": "ok. jeste jedna jizda. za stary pusky"
+        },
+        "1": {
+          "label": "ctes hru lip nez kdokoli z nas",
+          "reply": "to je pravda. jenom pomalu"
+        },
+        "2": {
+          "label": "tvoje rozhodnuti. budem ho respektovat",
+          "reply": "vazim si toho. promyslim to"
+        }
+      }
+    },
+    "teenProud": {
+      "context": "Nejmladší člen klanu, {{name}}, má silný večer (zabití: {{k}}) a loudí pochvalu. Mladí hráči rostou nejrychleji, když cítí podporu.",
+      "say": {
+        "0": "{{k}} zabiti",
+        "1": "uz to umim? rekni pravdu. ne, rekni neco hezkyho"
+      },
+      "choices": {
+        "0": {
+          "label": "zlepsujes se fakt rychle",
+          "reply": "SCREENSHOTNUTO. jde to na zed"
+        },
+        "1": {
+          "label": "dej to tri vecery po sobe a pak si promluvime",
+          "reply": "vyzva prijata. tri. pocitam"
+        }
+      }
+    },
+    "nicknameGiven": {
+      "context": "Klan chce po dnešku dát {{name}} přezdívku. Přezdívky v klanu drží; dobrá je odznak, zlá je jizva.",
+      "say": {
+        "0": "potrebujem prezdivku pro {{name}}",
+        "1": "neco lepsiho nez \"furt nazivu\""
+      },
+      "choices": {
+        "0": {
+          "label": "zed. nic neprojde",
+          "reply": "* {{name}} má teď nick {{name}}|wall"
+        },
+        "1": {
+          "label": "„klika“",
+          "reply": "celej kanal souhlasi. {{name}} ne"
+        }
+      }
+    },
+    "carriedClaim": {
+      "context": "{{name}} má nejlepší večer a nahlas tvrdí, že {{withName}} museli ostatní táhnout. Pravda nebo ne, bolí to a klan sleduje, jak si poradíš s egem.",
+      "say": {
+        "0": "skvelej tymovej vykon",
+        "1": "nekdo vic nez ostatni, {{withName}}"
+      },
+      "choices": {
+        "0": {
+          "label": "cisla nelzou",
+          "reply": "dekuju. cisla promluvila"
+        },
+        "1": {
+          "label": "vyhravame v peti. nech toho",
+          "reply": "ok ok. byl to vtip. vetsinou"
+        },
+        "2": {
+          "label": "{{withName}} bere prvni smrt a ty pak farmis",
+          "reply": "...to je vlastne fer. respekt"
+        }
+      }
+    },
+    "quietIdea": {
+      "context": "{{name}} skoro nemluví a teď má nápad na akci. Když si to vyslechneš, bude se cítit součástí klanu; když to odbydeš, zase zmlkne.",
+      "say": {
+        "0": "hele",
+        "1": "sorry. mam napad",
+        "2": "co kdybychom fejkli acko a pak fakt sli na acko"
+      },
+      "choices": {
+        "0": {
+          "label": "dvojitej fejk. to se mi libi. v nedeli to zkusime",
+          "label_off": "dvojitej fejk. to se mi libi. pristi sezonu to zkusime",
+          "reply": "fakt? ok. ok! nakreslim to v paintu"
+        },
+        "1": {
+          "label": "mozna pozdeji",
+          "reply": "ok. sorry"
+        }
+      }
+    },
+    "aimDuel": {
+      "context": "{{name}} chce s {{withName}} 1v1 na aim_map. Přátelské souboje upustí páru; když se postavíš na jednu stranu, bude z toho osobní věc.",
+      "say": {
+        "0": "{{withName}}. aim_map. hned",
+        "1": "kdo prohraje, ma na tejden nick \"lopata\""
+      },
+      "choices": {
+        "0": {
+          "label": "hostuju. vsichni do specu",
+          "reply": "* 6 lidi se pripojuje na server koukat, jak dva lidi minou"
+        },
+        "1": {
+          "label": "{{withName}} tohle da v pohode",
+          "reply": "tak ted je to VALKA"
+        },
+        "2": {
+          "label": "nech si to na nedeli",
+          "label_off": "nech si to na pristi sezonu",
+          "reply": "buuu. fajn. tak v nedeli",
+          "reply_off": "buuu. fajn. tak pristi sezonu"
+        }
+      }
+    },
+    "demoHomework": {
+      "context": "{{name}} má za sebou tři hodiny s demem prohry na mapě {{map}} a chce změnit, jak ji klan hraje. Souhlas z toho udělá plán, který si boti ve hře pamatují.",
+      "say": {
+        "0": "nase demo. tri hodiny",
+        "1": "kazdy kolo, kdy jsme sli mid, jsme prohrali",
+        "2": "kazdy. jedno."
+      },
+      "choices": {
+        "0": {
+          "label": "tak zadnej mid. novej plan",
+          "reply": "* téma změněno: „MID JE LÁVA“"
+        },
+        "1": {
+          "label": "prohrali jsme na aimu, ne na midu",
+          "reply": "tri hodiny. tri. ok"
+        }
+      }
+    },
+    "callsIgnored": {
+      "context": "{{name}} calluje plány a tvrdí, že dnes cally nikdo neposlouchal. Caller, který se cítí ignorovaný, to přestane zkoušet. Kdo calluje, změníš na kartě Tým („Tvoje role“).",
+      "say": {
+        "0": "callnu becko. tri z vas jdou na acko",
+        "1": "callnu save. dva z vas kupujou awpy",
+        "2": "proc vubec mluvim"
+      },
+      "choices": {
+        "0": {
+          "label": "vsichni poslouchejte cally od {{name}}. bez debat",
+          "reply": "dekuju. b znamena b"
+        },
+        "1": {
+          "label": "mozna byly problem ty cally",
+          "reply": "...ok. tak calluj ty"
+        },
+        "2": {
+          "label": "probereme cally pred dalsim zapasem",
+          "reply": "porada. streda. vemte si propisku"
+        }
+      }
+    },
+    "soundboard": {
+      "context": "{{name}} celý večer jede ve Ventu soundboard. Klan je rozpolcený: půlka se směje, půlka by nejradši dala kick z kanálu.",
+      "say": {
+        "0": "libil se vam soundboard?",
+        "1": "mam dalsich 40 zvuku",
+        "2": "jeden je koza"
+      },
+      "choices": {
+        "0": {
+          "label": "koza zustava. zbytek leti",
+          "reply": "koza dekuje"
+        },
+        "1": {
+          "label": "behem zapasu zadnej soundboard. nikdy",
+          "reply": "koza breci"
+        },
+        "2": {
+          "label": "jen po zapase. to si zaslouzime",
+          "reply": "plati. koza pri zaverecnym hvizdu"
+        }
+      }
+    },
+    "wantMeHere": {
+      "context": "{{name}} má morálku na dně a ptá se, jestli má v klanu vůbec místo. Nízká morálka znamená tilt; když vydrží dlouho, hráči začnou chtít pryč.",
+      "say": {
+        "0": "uprimna otazka",
+        "1": "chces me vubec v tomhle klanu",
+        "2": "klidne rekni ne. mam zalozni klan. brachuv"
+      },
+      "choices": {
+        "0": {
+          "label": "jasne. jsi soucast toho",
+          "reply": "ok. ok, dobre. rusim plan s brachou"
+        },
+        "1": {
+          "label": "chod, hraj naplno a poznas to",
+          "reply": "to neni ano. ale ok"
+        },
+        "2": {
+          "label": "jestli chces pryc, rekni to",
+          "reply": "...wow. ok. beru na vedomi"
+        }
+      }
+    },
+    "bestClan": {
+      "context": "{{name}} má skvělou náladu a říká, že tohle je nejlepší klan vůbec. Dobrá nálada je nakažlivá: spokojený klan hraje klidnější clutche.",
+      "say": {
+        "0": "ted vazne",
+        "1": "nejlepsi klan ever. a mam jich za sebou devet"
+      },
+      "choices": {
+        "0": {
+          "label": "devet?? dobre, ze to skoncilo tady",
+          "reply": "desitka je magicky cislo"
+        },
+        "1": {
+          "label": "mas na tom velkou zasluhu",
+          "reply": "prestan. ok, jeste jednou"
+        }
+      }
+    },
+    "neverAsked": {
+      "context": "{{name}} má pocit, že nemá slovo: o všem rozhoduješ ty a na názor se nikdo neptá. Jak to mezi vámi je, ovlivňuje morálku i to, jestli zůstane.",
+      "say": {
+        "0": "nikdy se neptas, co si myslim",
+        "1": "na plany, sestavy, cokoli",
+        "2": "mam nazory. nektery jsou dobry"
+      },
+      "choices": {
+        "0": {
+          "label": "fer. od ted mas slovo",
+          "reply": "ok. prvni nazor: rush b"
+        },
+        "1": {
+          "label": "nekdo rozhodovat musi",
+          "reply": "jo. jenze vzdycky ty"
+        },
+        "2": {
+          "label": "rekni mi jeden hned",
+          "reply": "smoky. nikdy nepouzivame smoky. to je vsechno"
+        }
+      }
+    },
+    "pistolHero": {
+      "context": "Obě dnešní pistolová kola jsou vaše a táhne je {{name}}. Pistolové kolo rozhoduje o penězích na pár dalších kol, takže stojí za to všimnout si, kdo je vyhrává.",
+      "say": {
+        "0": "obe pistolky",
+        "1": "glock a usp gang"
+      },
+      "choices": {
+        "0": {
+          "label": "pistolky jsou od ted tvoje parketa",
+          "reply": "tisknu vizitky"
+        },
+        "1": {
+          "label": "pistolky vyhravaji polocasy. dobra prace vsichni",
+          "reply": "* vsichni delaji, ze meli kill"
+        }
+      }
+    },
+    "headshotHabit": {
+      "context": "{{name}} má dnes spoustu headshotů a myslí si, že konečně sedlo umístění zaměřovače. Pochvala živí sebevědomí; škádlení udrží zábavu.",
+      "say": {
+        "0": "crosshair ve vysce hlavy. celej vecer",
+        "1": "nehybu s nim. uz nevim jak. zaseklo se to tam"
+      },
+      "choices": {
+        "0": {
+          "label": "nauc to nas ostatni",
+          "reply": "lekce jedna: bud ja"
+        },
+        "1": {
+          "label": "zaseknutej crosshair. tak to nech",
+          "reply": "uz nikdy nesahnu na mys"
+        }
+      }
+    },
+    "warmupRoutine": {
+      "context": "{{name}} si myslí, že klan začíná zápasy studený, a chce rozehřívačku před každým zápasovým večerem. Souhlas z toho udělá plán, který si boti pamatují.",
+      "say": {
+        "0": "kazdej tejden prohrajem prvnich pet kol",
+        "1": "dm server, 20 minut pred kazdym zapasem",
+        "2": "zadny vymluvy. vemte si aim"
+      },
+      "choices": {
+        "0": {
+          "label": "rozehrivacka je povinna. od nedele",
+          "label_off": "rozehrivacka je povinna. od pristi sezony",
+          "reply": "* téma změněno: „DM 20:40. BUĎTE TAM“"
+        },
+        "1": {
+          "label": "rozehrejem se v prvnim polocase",
+          "reply": "jo. v tom je ten problem"
+        }
+      }
+    },
+    "skipPractice": {
+      "context": "{{name}} chce tenhle týden vynechat trénink. Nemá na to náladu. Volný večer může pomoct morálce, ale klan si všímá, kdo chodí.",
+      "say": {
+        "0": "stredu vynecham",
+        "1": "tenhle tejden na to fakt nemam naladu"
+      },
+      "choices": {
+        "0": {
+          "label": "vynech. dobij baterky",
+          "reply": "diky. v nedeli jsem zpatky, slibuju",
+          "reply_off": "diky. pristi sezonu jsem zpatky, slibuju"
+        },
+        "1": {
+          "label": "prijd stejne. pomuze to vic, nez si myslis",
+          "reply": "fajn. prijdu a budu brucet"
+        },
+        "2": {
+          "label": "vynech a hraje nekdo jinej",
+          "reply": "wow. ok. budu tam"
+        }
+      }
+    },
+    "aimMapGrind": {
+      "context": "{{name}} poslední dobou každý večer drtí aim mapy a je to znát. Dřina si zaslouží, aby si jí někdo všiml, jinak potichu přestane.",
+      "say": {
+        "0": "celej tejden kazdej vecer aim_map",
+        "1": "dve hodiny denne",
+        "2": "moje zapesti ma ted vlastni povahu"
+      },
+      "choices": {
+        "0": {
+          "label": "je to znat. klobouk dolu",
+          "reply": "ok, tim se to vyplatilo"
+        },
+        "1": {
+          "label": "vsichni dneska na aim_map s {{name}}",
+          "reply": "* na aim_map se pripojujou 4 lidi. 3 po 5 minutach odchazej"
+        },
+        "2": {
+          "label": "do nedele setri zapesti",
+          "label_off": "do pristi sezony setri zapesti",
+          "reply": "zapesti s tebou souhlasi"
+        }
+      }
+    },
+    "benchVsCold": {
+      "context": "{{name}} sedí na lavičce a upozorňuje, že někdo v sestavě je bez rytmu. Místo v základu na příští zápas znamená, že vypadne člen základu v nejhorší formě.",
+      "say": {
+        "0": "nechci otravovat",
+        "1": "ale nekdo v sestave je studenej jak led",
+        "2": "a ja horim. fakt horim. jsem topinka"
+      },
+      "choices": {
+        "0": {
+          "label": "dalsi zapas hrajes",
+          "reply": "TOPINKA JE V ZAKLADU"
+        },
+        "1": {
+          "label": "sestava zustava. drz se v pohotovosti",
+          "reply": "v pohotovosti. vzdycky. jak topinka"
+        },
+        "2": {
+          "label": "vyhraj pristi scrim a je tvoje",
+          "reply": "plati. scrim mod zapnut"
+        }
+      }
+    },
+    "stickyKeys": {
+      "context": "{{name}}: na klávesnici se vylila kofola a teď se lepí W. Strafovat s lepící klávesou není žádná zábava; novou klávesnici může zaplatit klanová kasa.",
+      "say": {
+        "0": "vylila se mi kofola na klavesnici",
+        "1": "w se ted lepi",
+        "2": "jdu dopredu naporad. jak hrdina. nebo bot"
+      },
+      "choices": {
+        "0": {
+          "label": "kasa ti koupi klavesnici (${{cost}})",
+          "reply": "neni v ni zadna kofola. luxus"
+        },
+        "1": {
+          "label": "vypac klavesu a vycisti ji",
+          "reply": "klavesa je ted nekde v koberci"
+        },
+        "2": {
+          "label": "rush b. w je na to stvoreny",
+          "reply": "jeden smer. nic nelituju"
+        }
+      }
+    },
+    "starTooGood": {
+      "context": "{{name}} hraje nad úroveň klanu a ví to. Větší klany si takových hráčů všímají; jak moc tady cítí uznání, rozhodne, jestli bude jejich nabídky poslouchat.",
+      "say": {
+        "0": "porad si me nekdo pridava na icq",
+        "1": "klany z vyssi divize",
+        "2": "zatim bez odpovedi. zatim"
+      },
+      "choices": {
+        "0": {
+          "label": "postoupime spolu. zustan",
+          "reply": "ok. jedna sezona. jdem nahoru"
+        },
+        "1": {
+          "label": "je to na tobe. ztratit te by fakt bolelo",
+          "reply": "to pro me vlastne hodne znamena"
+        },
+        "2": {
+          "label": "jdi, jestli myslis, ze jsou lepsi",
+          "reply": "...tak tohle je prekvapeni"
+        }
+      }
+    },
+    "rageQuitPub": {
+      "context": "{{name}} má slabé nervy a po prohře přišel tilt: rage quit z pubu a někdo hodil chatlog na fórum. Tilt je skutečný i u botů a projeví se v clutchích.",
+      "say": {
+        "0": "nekdo hodil muj chat z pubu na forum",
+        "1": "nic zlyho tam neni",
+        "2": "je tam 47 zlejch veci. capsem"
+      },
+      "choices": {
+        "0": {
+          "label": "po prohre se nadechni. projdi se",
+          "reply": "prochazim se. kolem zidle. je to zacatek"
+        },
+        "1": {
+          "label": "47? amater. rekord je 60",
+          "reply": "priste je rekord muj"
+        },
+        "2": {
+          "label": "reprezentujes klan. dej to do poradku",
+          "reply": "ok. omlouvam se capsem"
+        }
+      }
+    },
+    "showoffBhop": {
+      "context": "{{name}}: bunny hop a jumpshot ve vážném kole a smrt při předvádění. Styl je zábava; kapitán rozhoduje, kolik si ho klan může dovolit.",
+      "say": {
+        "0": "ok, ten jumpshot MEL trefit",
+        "1": "hitbox mi dluzi omluvu"
+      },
+      "choices": {
+        "0": {
+          "label": "dej to znova. jednou to trefi",
+          "reply": "to je ten duch. hitbox se me boji"
+        },
+        "1": {
+          "label": "jumpshoty na pubu, ne v zapase",
+          "reply": "nuda. fajn. nohy na zemi"
+        }
+      }
+    },
+    "czRelease": {
+      "context": "Právě vyšlo Condition Zero. Má vlastní boty a nový vzhled, ale ligy zůstávají na 1.6. {{name}} chce vědět, jestli to klan zajímá.",
+      "say": {
+        "0": "vyslo condition zero",
+        "1": "boti maji JMENA. jeden mi nadava do kemparu",
+        "2": "budem to hrat, nebo jsme 1.6 barak"
+      },
+      "choices": {
+        "0": {
+          "label": "1.6 barak. cz je pro boty",
+          "reply": "* téma změněno: „JEN 1.6. hráči cz letí přes bot_kick“"
+        },
+        "1": {
+          "label": "na vecery bez zapasu, proc ne",
+          "reply": "plati. vyridim botovi jmenem Ringo, ze ho pozdravujes"
+        },
+        "2": {
+          "label": "odinstaluj to, nez ti to znici aim",
+          "reply": "je to jina vetev enginu, aim mam v pohode. asi"
+        }
+      }
+    },
+    "netcodePatch": {
+      "context": "Nový patch pro 1.6 změnil registraci zásahů a {{name}} tvrdí, že AWP je nějaká divná. Hráči sváděli na patche všechno; sebevědomí je půlka aimu, takže na tvé odpovědi záleží kvůli morálce.",
+      "say": {
+        "0": "valve pustil patch",
+        "1": "moje rany z awp padaj o frame pozdejc. CITIM to",
+        "2": "trefim ho do ksichtu a on si v klidu dojde k bombe"
+      },
+      "choices": {
+        "0": {
+          "label": "je to patch. awp je rozbita vsem",
+          "reply": "dekuju. konecne normalni clovek"
+        },
+        "1": {
+          "label": "hodinu aim_map. pak mi rekni, ze je to patch",
+          "reply": "fajn. ale jestli je to patch, chci to pisemne"
+        },
+        "2": {
+          "label": "hod to na forum s demem, opravi to",
+          "reply": "postnuto. uz 3 odpovedi. dve rikaj \"nauc se mirit\""
+        }
+      }
+    },
+    "magicRates": {
+      "context": "Na fóru je příspěvek o „tajném“ nastavení ratů, které zvětšuje hitboxy, a {{name}} mu věří. Po prohře měl takový každý klan. Je to neškodné, ale přikyvování i výsměch změní, jak tě vnímá.",
+      "say": {
+        "0": "ok poslouchejte. cl_cmdrate 101, cl_updaterate 101, rate 25000",
+        "1": "A ex_interp 0.01. hitboxy jsou doslova vetsi",
+        "2": "proto jsme prohrali. meli lepsi ratey"
+      },
+      "choices": {
+        "0": {
+          "label": "nastavte si to vsichni. co to muze zkazit",
+          "reply": "* téma změněno: „rate 25000, nebo táhni“"
+        },
+        "1": {
+          "label": "prohrali jsme, protoze jsme 9x vlezli do awp",
+          "reply": "...to je taky teorie"
+        },
+        "2": {
+          "label": "nejdriv to otestujem na scrimu. pak tomu uverim",
+          "reply": "veda. respekt"
+        }
+      }
+    },
+    "noDemo": {
+      "context": "Liga chtěla od každého hráče demo z vlastního pohledu, schované pro případ protestu. Dnes nikdo nenahrával a výhra nad klanem {{vs}} byla tak těsná, že si můžou stěžovat.",
+      "say": {
+        "0": "nahraval nekdo demo?",
+        "1": "kdokoli",
+        "2": "aha. jsme klan postavenej na duvere"
+      },
+      "choices": {
+        "0": {
+          "label": "vsichni si bindnou record na klavesu. od ted",
+          "reply": "bind f10 \"record match\". hotovo. pro jednou"
+        },
+        "1": {
+          "label": "protest nepodaj. v klidu",
+          "reply": "slavna posledni slova, zapsano pro historii"
+        }
+      }
+    },
+    "hltvSlots": {
+      "context": "Liga {{league}} chce na váš příští zápas proti klanu {{nextVs}} dát HLTV relay, aby se lidi mohli dívat (se zpožděním, aby nikdo nemohl ghostovat). Diváci budují jméno klanu; zároveň ale uvidí každou chybu.",
+      "say": {
+        "0": "[{{league}}] váš zápas vs {{nextVs}} byl vybrán pro hltv relay",
+        "1": "[{{league}}] musí souhlasit oba týmy. zpoždění 90 sekund. odpovězte zde"
+      },
+      "choices": {
+        "0": {
+          "label": "jdem do toho. at se divaj",
+          "reply": "[{{league}}] potvrzeno. 64 slotů. neghostujte z něj"
+        },
+        "1": {
+          "label": "diky, ne. radsi hrajem v klidu",
+          "reply": "[{{league}}] bereme na vědomí. relay půjde na jiný zápas"
+        }
+      }
+    },
+    "ventVsTeamspeak": {
+      "context": "Klanovému hlasovému serveru končí pronájem. Většina klanů si pronajímala Ventrilo; TeamSpeak šel provozovat zadarmo na něčím PC, pokud to PC zůstalo zapnuté. Hlasová komunikace rozhoduje kola, takže to není maličkost.",
+      "say": {
+        "0": "konci pronajem ventu. $10",
+        "1": "nebo pustim teamspeak na svym pc zadarmo",
+        "2": "na mym pc jede taky mamin mail. vybirejte moudre"
+      },
+      "choices": {
+        "0": {
+          "label": "prodluzujem vent (${{cost}}). zadny prekvapeni v zapasovej vecer",
+          "reply": "prodlouzeno. stejny heslo. porad \"heslo\""
+        },
+        "1": {
+          "label": "teamspeak na tvym pc. usetrime",
+          "reply": "ok. nikdo mi nerestartujte pc. nikdo. MAMI"
+        }
+      }
+    },
+    "mircScript": {
+      "context": "{{name}} má hotový mIRC skript pro klanový kanál. Kanály stály na takových skriptech: automatické pozdravy, kick boti, ohlašovače scrimů. Přesně tohle dělá z klanu klan.",
+      "say": {
+        "0": "skript hotovej",
+        "1": "!scrim posle nasi zadost o scrim do 4 kanalu najednou",
+        "2": "!rushb kickne kazdyho, kdo napise rush b. me uz kickl dvakrat"
+      },
+      "choices": {
+        "0": {
+          "label": "dej to na bota. je to krasa",
+          "reply": "* LonerBot nastavuje mód +o LonerBot. začíná to"
+        },
+        "1": {
+          "label": "nech si to. ale vyhod ten kick za rush b",
+          "reply": "kick za rush b je cela pointa, ale ok"
+        },
+        "2": {
+          "label": "minule nas kvuli skriptu zabanovali ze site",
+          "reply": "to byl jinej skript. horsi skript"
+        }
+      }
+    },
+    "pcwRequest": {
+      "context": "Klan, který neznáš, chce pcw (practice clan war: scrim) s divnými podmínkami. Náhodné scrimy budují jméno na scéně a drží klan v kondici; odmítnutí nestojí nic kromě dobré vůle.",
+      "say": {
+        "0": "pcw? 5on5 inferno, nas server, mr12",
+        "1": "mame 2 novy kluky, je jim 13, ale jsou fakt dobry. zadny cheaty, slibujem"
+      },
+      "choices": {
+        "0": {
+          "label": "jasne. posli ip",
+          "reply": "<xX_Pande_Xx> dik!! heslo je \"pande\". nikomu to nerikej"
+        },
+        "1": {
+          "label": "diky, ne, mame plno",
+          "reply": "<xX_Pande_Xx> ok :( gl"
+        },
+        "2": {
+          "label": "jen jestli na nas ti trinactileti budou hodni",
+          "reply": "<xX_Pande_Xx> prej nic neslibujou"
+        }
+      }
+    },
+    "findClanLurker": {
+      "context": "Někdo viděl {{name}} idlovat v #findclan, kanálu, kde hráči hledají nový tým. Může to být nic, nebo se {{name}} rozhlíží jinde. Jak to otevřeš, změní, jak tě vnímá.",
+      "say": {
+        "0": "nez se zeptas. jo, jsem v #findclan",
+        "1": "jsem ve 30 kanalech. jsem i v #knitting",
+        "2": "neodchazim. asi"
+      },
+      "choices": {
+        "0": {
+          "label": "jestli je neco spatne, rekni to nejdriv mne",
+          "reply": "...ok. nic neni spatne. vetsinou. diky"
+        },
+        "1": {
+          "label": "odejdi z #findclan, nebo z tohohle",
+          "reply": "* {{name}} opouští #findclan (ok, ježiš)"
+        },
+        "2": {
+          "label": "lol je mi to jedno",
+          "reply": "super. super super"
+        }
+      }
+    },
+    "guestbookSpam": {
+      "context": "Někdo z klanu {{rival}} zaspamoval knihu návštěv na webu tvého klanu. Války v knihách návštěv byly na scéně sport. Oplatit to vyostří rivalitu; potichu uklidit působí stylověji.",
+      "say": {
+        "0": "v knize navstev je 41 novejch prispevku",
+        "1": "vsechny od {{rival}}",
+        "2": "jeden je jen slovo \"lamy\" s prilozenym midi"
+      },
+      "choices": {
+        "0": {
+          "label": "jdete jim podepsat tu jejich. 42krat",
+          "reply": "jdu na to. prikladam delsi midi"
+        },
+        "1": {
+          "label": "smaz to a zapni captchu",
+          "reply": "smazano. captcha je obrazek kocky. hodne stesti"
+        },
+        "2": {
+          "label": "nech to bejt. je to traffic zadarmo",
+          "reply": "pocitadlo navstev vyskocilo o 41. jsme prakticky slavni"
+        }
+      }
+    },
+    "siteRedesign": {
+      "context": "{{name}} má hotový nový web klanu a chce lepší hosting, aby pořád nepadal. Web klanu byl tvoje tvář na scéně. Platí se z kasy.",
+      "say": {
+        "0": "novej web je venku",
+        "1": "ma uvodni stranku, flash intro a soupisku s nasim vekem",
+        "2": "ale free hosting kazdej vecer v 8 pada. $20 za poradnej hosting"
+      },
+      "choices": {
+        "0": {
+          "label": "zaplat hosting (${{cost}}). vypada to skvele",
+          "reply": "zaplaceno. ted ma pocitadlo. mame 3 navstevy. vsechny moje"
+        },
+        "1": {
+          "label": "zrus flash intro a free hosting staci",
+          "reply": "intro je 40 sekund umeni, ale ok"
+        },
+        "2": {
+          "label": "weby klanu nikdo necte",
+          "reply": "drzost. ctou ho 3 lidi"
+        }
+      }
+    },
+    "predictionLow": {
+      "context": "Zpravodajský web scény zveřejnil tipy a tvému klanu proti klanu {{nextVs}} nedává skoro žádnou šanci. Když vás někdo odepíše, klan to může nakopnout, nebo mu to vleze do hlavy.",
+      "say": {
+        "0": "fragwire ma venku tipy",
+        "1": "{{nextVs}} 80%, my 20%",
+        "2": "komentar rika \"kdo?\""
+      },
+      "choices": {
+        "0": {
+          "label": "vytiskni to. prilep to na monitor",
+          "reply": "vytisteno. tiskarna brecela, ale je to hotovy"
+        },
+        "1": {
+          "label": "tipy pisou typci ve 3 kanalech",
+          "reply": "pravda. jeden z nich je v nasem"
+        }
+      }
+    },
+    "forumFlamewar": {
+      "context": "Po dnešku je {{name}} uprostřed flamewaru na ligovém fóru. Veřejné hádky přitahují pozornost a admini rozdávají varování. Jméno tvého klanu visí u každého příspěvku.",
+      "say": {
+        "0": "ok, takze je tu vlakno",
+        "1": "mozna je tam moje \"prijd ke mne domu\" pro typka z druhyho konce republiky",
+        "2": "uz 6. stranka. lidi postujou gify s popcornem"
+      },
+      "choices": {
+        "0": {
+          "label": "mas pravdu. vyhraj to vlakno",
+          "reply": "9. stranko, jdeme si pro tebe"
+        },
+        "1": {
+          "label": "odhlas se. at mluvi tabulka",
+          "reply": "odhlasuju se. po jedny odpovedi"
+        },
+        "2": {
+          "label": "uprav prispevek na \"gg\" a odejdi jako legenda",
+          "reply": "upraveno. lidi jsou zmateny. funguje to"
+        }
+      }
+    },
+    "fragMovie": {
+      "context": "{{name}} stříhá klanovou frag movie na YouTube: zpomalovačky, rocková písnička, dnešní clutch. Frag movie zviditelňovaly klany; na jednu jsou potřeba dema od všech.",
+      "say": {
+        "0": "delam frag movie",
+        "1": "potrebuju dema od vsech a pisnicku, co neni linkin park",
+        "2": "fajn. bude to linkin park"
+      },
+      "choices": {
+        "0": {
+          "label": "vsichni poslete dema jeste dneska",
+          "reply": "ty zpomalovacky budou NELEGALNI"
+        },
+        "1": {
+          "label": "udelej to po sezone",
+          "reply": "ok, ale ten clutch bude do ty doby starej"
+        }
+      }
+    },
+    "xfireHours": {
+      "context": "Podle profilu na Xfire má {{name}} za tenhle týden odehraných 61 hodin. Drcením pubů se lidi zlepšovali, a taky vyhořeli. Morálka mění, jak boti hrají.",
+      "say": {
+        "0": "xfire rika 61 hodin za tenhle tejden",
+        "1": "je to hodne?",
+        "2": "nepamatuju si stredu"
+      },
+      "choices": {
+        "0": {
+          "label": "vezmi si den volna. jdi ven. fakt existuje",
+          "reply": "venku je priserna grafika, ale ok"
+        },
+        "1": {
+          "label": "pristi tejden 62. stoupame",
+          "reply": "na zidli mam ted dulek. trvalej"
+        },
+        "2": {
+          "label": "hodiny se nepocitaj, pokud to neni trenink s nama",
+          "reply": "fer. 58 z nich byl deathmatch"
+        }
+      }
+    },
+    "myspaceTopEight": {
+      "context": "{{name}} chybí v MySpace Top 8, které má {{withName}}. Je to hloupost, ale přesně takhle začínaly skutečné klanové spory. Na čí stranu se přidáš, ovlivní, jak tě oba vnímají.",
+      "say": {
+        "0": "{{withName}} ma v top 8 kocku",
+        "1": "KOCKU. ja tam nejsem. ta kocka ani nehraje cs"
+      },
+      "choices": {
+        "0": {
+          "label": "{{withName}}, oprav si top 8",
+          "reply": "spravedlnost"
+        },
+        "1": {
+          "label": "kocka si to zaslouzila",
+          "reply": "neuveritelny"
+        },
+        "2": {
+          "label": "udelame klanovou stranku. vsech pet v top 8 u vsech",
+          "reply": "* téma změněno: „top 8 JEN PRO KLAN. kočky dostanou top 9“"
+        }
+      }
+    },
+    "lanPartyHouse": {
+      "context": "{{name}} chce u sebe doma uspořádat LAN párty: všichni na víkend přitáhnou svoje PC. Klany, které hrály v jedné místnosti, se víc semkly; stojí to peníze na pizzu z kasy.",
+      "say": {
+        "0": "v sobotu lanka u me",
+        "1": "vemte si vlastni pc, monitor a prodluzku",
+        "2": "mam jeden switch a dvanact portu. to bude dobry"
+      },
+      "choices": {
+        "0": {
+          "label": "pizzu plati kasa (${{cost}})",
+          "reply": "* téma změněno: „LAN SOBOTA. TENTOKRÁT NEZAPOMEŇTE NAPÁJECÍ KABEL“"
+        },
+        "1": {
+          "label": "jdu do toho. jidlo si kazdej nese svoje",
+          "reply": "nekdo donese jen mountain dew. vime kdo"
+        },
+        "2": {
+          "label": "tenhle tejden nemuzu",
+          "reply": "ok. switchi budes chybet"
+        }
+      }
+    },
+    "cafeDeal": {
+      "context": "Majitel místní herny viděl váš výsledek a chce, abyste chvíli nosili název herny v tagu. V mnoha zemích byla herna celá scéna; malé dohody jako tahle držely klany při životě.",
+      "say": {
+        "0": "ahoj. ja jsem Ivan, mam hernu na rohu",
+        "1": "date si na serveru do jmen [cafe] a ja dam vasemu klanu kredit $20",
+        "2": "a caj zdarma. caj je hodne spatnej, ale zdarma"
+      },
+      "choices": {
+        "0": {
+          "label": "plati. $20 a spatnej caj",
+          "reply": "dobre. caj ceka. caj ceka vzdycky"
+        },
+        "1": {
+          "label": "diky, ale tag si nechame cistej",
+          "reply": "ok. nabidka plati. caj taky"
+        }
+      }
+    },
+    "qualifierEntry": {
+      "context": "Na velkou zimní LAN je online kvalifikace. Startovné jde z kasy. Máte sérii výher; jít do toho zvedne klan, vynechat je bezpečné pro peníze.",
+      "say": {
+        "0": "tenhle vikend online kvalda na zimni lan",
+        "1": "startovny $25. vitez ma letenky",
+        "2": "ted jsme v razi. jen rikam"
+      },
+      "choices": {
+        "0": {
+          "label": "jdem do toho (${{cost}})",
+          "reply": "* téma změněno: „KVALDA SOBOTA 14:00. v pátek se vyspěte. VYSPĚTE“"
+        },
+        "1": {
+          "label": "letos ne. liga ma prednost",
+          "reply": "fer. pristi rok budem problem pro vsechny"
+        }
+      }
+    },
+    "mrFifteen": {
+      "context": "Zhruba koncem roku 2004 se zápasy změnily z MR12 (24 kol) na MR15 (30 kol). Delší zápasy nahrávají stabilnějšímu klanu a všechny unaví.",
+      "say": {
+        "0": "ted mr15. tricet kol",
+        "1": "moje zapesti podalo protest u ligy",
+        "2": "budu potrebovat druhej energetak. minimalne"
+      },
+      "choices": {
+        "0": {
+          "label": "vic kol, vic casu na otocku",
+          "reply": "pozitivni. zkusim to. zapesti ne"
+        },
+        "1": {
+          "label": "rozloz si sily. zadny hrdinsky akce pred 10. kolem",
+          "reply": "zadny hrdinstvi pred 10. pisu si to na ruku"
+        }
+      }
+    },
+    "mapPoolOut": {
+      "context": "Liga změnila map pool: stará oblíbená mapa vypadla a přišla nová. Hráči mají svoje mapy a ztráta jedné bolí.",
+      "say": {
+        "0": "vyhodili z poolu mill",
+        "1": "prisel tuscan. tuscan je mill se zapadem slunce",
+        "2": "na millu mam spot. nadhernej spot"
+      },
+      "choices": {
+        "0": {
+          "label": "najdi ten spot na tuscanu. je tam",
+          "reply": "...fakt TAM JE. je trochu oranzovej, ale je tam"
+        },
+        "1": {
+          "label": "nova mapa, nikdo na ni nema plany. nase sance",
+          "reply": "pravda. vsichni jsou stejne ztraceny"
+        }
+      }
+    },
+    "smurfSuspect": {
+      "context": "Klan {{vs}} měl hráče, o kterém nikdo nikdy neslyšel, a ten se utrhl ze řetězu. V nižších divizích lidi podezírali smurfy (dobré hráče na nových jménech). Hlášení bez důkazů z vás může udělat ufňukané poražené.",
+      "say": {
+        "0": "kdo byl jejich lurker",
+        "1": "ucet zalozenej v utery. 31 killu",
+        "2": "smurf. 100% smurf"
+      },
+      "choices": {
+        "0": {
+          "label": "nahlas to adminum",
+          "reply": "* [league] hlášení přijato. důkazy prosím"
+        },
+        "1": {
+          "label": "nebo je proste dobrej. priste ho dostanem",
+          "reply": "fajn. ale zapisuju si jeho jmeno"
+        },
+        "2": {
+          "label": "napis to do #find-a-scrim",
+          "reply": "uz odpovidaj. to dopadne skvele"
+        }
+      }
+    },
+    "wallhackHunch": {
+      "context": "{{name}} má za sebou těžký večer a myslí si, že někdo z klanu {{vs}} jel wallhack (viděl přes zdi). Tehdy veřejná obvinění končila suspendací toho, kdo obviňoval; správný krok byl tichý rozbor dema.",
+      "say": {
+        "0": "jejich typek me prefiruje pres bednu",
+        "1": "kazdy kolo. porad ta sama bedna",
+        "2": "wallhack. musi bejt"
+      },
+      "choices": {
+        "0": {
+          "label": "posli mi demo, podam to",
+          "reply": "posilam. tick 4400, koukej na jeho crosshair"
+        },
+        "1": {
+          "label": "nebo prestan peekovat stejnou bednu kazdy kolo",
+          "reply": "...ta bedna byla muj spot"
+        },
+        "2": {
+          "label": "tezkej vecer. jdi spat. je to jeden zapas",
+          "reply": "ok. porad si myslim, ze mel wallhack. jdu spat"
+        }
+      }
+    },
+    "screenshotRule": {
+      "context": "Pravidla ligy chtěla screenshot kolo: oba týmy uprostřed mapy před každým poločasem, s tabulkou skóre, jako důkaz, kdo hrál. Tvůj klan je po výhře nad klanem {{vs}} zapomněl nahrát.",
+      "say": {
+        "0": "[{{league}}] chybí screenshoty z vašeho zápasu vs {{vs}}",
+        "1": "[{{league}}] nahrajte je do 24 hodin, jinak může být výsledek zrušen"
+      },
+      "choices": {
+        "0": {
+          "label": "nahravam ted. sorry",
+          "reply": "[{{league}}] přijato. výsledek potvrzen"
+        },
+        "1": {
+          "label": "vyhrali jsme ferove. screenshoty jsou jedno",
+          "reply": "[{{league}}] pravidla jsou pravidla. vašemu klanu bylo uděleno varování"
+        }
+      }
+    },
+    "customSkin": {
+      "context": "{{name}} chce v ligových zápasech používat vlastní skin na AWP. Většina lig povolovala jen výchozí modely (jasný skin může schovat model hráče). Říct ne je bezpečné; přimhouřit oko riskuje varování.",
+      "say": {
+        "0": "mam novej skin na awpu",
+        "1": "je zlatej. s plamenama",
+        "2": "jsem s nim o 20% lepsi. to je veda"
+      },
+      "choices": {
+        "0": {
+          "label": "jen na puby. v lize default",
+          "reply": "ok. plameny na me pockaj"
+        },
+        "1": {
+          "label": "skiny nikdo nekontroluje. jed",
+          "reply": "plameny dekujou"
+        }
+      }
+    },
+    "clanSpray": {
+      "context": "{{name}} má hotový sprej s logem klanu. Sprejem se server podepisoval. Maličkost, díky které klan působí jako klan.",
+      "say": {
+        "0": "mam pro nas sprej",
+        "1": "je to logo, ale ma slunecni bryle"
+      },
+      "choices": {
+        "0": {
+          "label": "vsichni ho pouzivejte. sprejujte kazdej plant",
+          "reply": "* téma změněno: „kdo nesprejuje, není v klanu“"
+        },
+        "1": {
+          "label": "pekny. ty bryle pryc",
+          "reply": "bryle jsou ted klan. sorry"
+        }
+      }
+    },
+    "pausedRound": {
+      "context": "Raná ligová pravidla zakazovala pauzy: pauza mohla stát kolo. {{name}}: zazvonil telefon, padla pauza a teď je tu pocit, že to stálo zápas. Fér nebo ne, tvoje odpověď zůstane v paměti.",
+      "say": {
+        "0": "k ty pauze",
+        "1": "volala mama. na pevnou. na pevnou se NEZVEDNOUT neda",
+        "2": "admini rikali, ze nas to stalo kolo"
+      },
+      "choices": {
+        "0": {
+          "label": "v zapasovej vecer vytahni telefon ze zasuvky",
+          "reply": "vytahuju. bude si myslet, ze me neco sezralo"
+        },
+        "1": {
+          "label": "jedno kolo ten zapas neprohralo. to my",
+          "reply": "...diky. stejne ho vytahnu"
+        }
+      }
+    },
+    "dialUp": {
+      "context": "{{name}}: rodiče zrušili širokopásmové připojení. Na vytáčeném připojení vyskočí ping ze 40 na 250 a nikdo nic netrefí. Kasa může zaplatit měsíc ADSL.",
+      "say": {
+        "0": "spatna zprava",
+        "1": "rodice zrusili adsl. prislo vysvedceni",
+        "2": "jedu na 56k. slysim internet"
+      },
+      "choices": {
+        "0": {
+          "label": "kasa zaplati mesic adsl (${{cost}})",
+          "reply": "jsi hrdina. a budu se i ucit. trochu"
+        },
+        "1": {
+          "label": "oprav znamky a adsl se vrati",
+          "reply": "ok. algebra vs dust2. tohle kolo bere algebra"
+        },
+        "2": {
+          "label": "ping 250 je jen tezsi obtiznost",
+          "reply": "budu prvni, kdo strili lidi z minulosti"
+        }
+      }
+    },
+    "newMouse": {
+      "context": "{{name}} je bez formy a svádí to na myš. Kuličková myš proti novým optickým byla skutečná hádka. Nová myš z kasy zvedne spíš morálku než aim.",
+      "say": {
+        "0": "je to mysi",
+        "1": "v kulicce jsou chlupy. cistim ji a chlupu pribejva",
+        "2": "novy opticky nepreskakujou. jen rikam"
+      },
+      "choices": {
+        "0": {
+          "label": "kasa koupi optickou (${{cost}})",
+          "reply": "zadny chlupy. nova era"
+        },
+        "1": {
+          "label": "mysi to neni",
+          "reply": "trosku to mysi je"
+        }
+      }
+    },
+    "crtOrLcd": {
+      "context": "{{name}} chce vyměnit velký CRT za tenké LCD. Hráči nedali dopustit na 100Hz CRT; první LCD rozmazávaly. Je to hlavně debata, ale lidem na tom záleží.",
+      "say": {
+        "0": "premejslim o lcd",
+        "1": "je placaty. na stole by bylo MISTO",
+        "2": "muj crt vazi vic nez ja"
+      },
+      "choices": {
+        "0": {
+          "label": "crt na 100hz, dokud neumre",
+          "reply": "fajn. prezije nas vsechny"
+        },
+        "1": {
+          "label": "kup ho. misto na stole je buff",
+          "reply": "ten ghosting je... umelecky. miluju to"
+        }
+      }
+    },
+    "brokenMic": {
+      "context": "{{name}}: rozbil se mikrofon na headsetu, takže se dnes cally psaly. Psané cally chodí pozdě. Levný headset z kasy to vyřeší.",
+      "say": {
+        "0": "mikrak mi odesel ve 3. kole",
+        "1": "14x pisu \"b\"",
+        "2": "nikdo to necet. a vsichni jdete na acko"
+      },
+      "choices": {
+        "0": {
+          "label": "kasa koupi headset (${{cost}})",
+          "reply": "objednano. sviti na nem svetylko. hezky svetylko"
+        },
+        "1": {
+          "label": "zatim to prelep paskou",
+          "reply": "lepim. zni to jak z tunelu. z beckovyho tunelu"
+        }
+      }
+    },
+    "shoutcastOffer": {
+      "context": "Někdo, kdo castuje pro radost, chce komentovat váš zápas proti klanu {{nextVs}} na internetovém rádiu. Casty tehdy přinášely posluchače, pověst a trochu tlaku.",
+      "say": {
+        "0": "cau! delam shoutcast na svym radiu",
+        "1": "posloucha asi 200 lidi. nekdy 210",
+        "2": "muzu castovat vas pristi zapas? vase jmena vyslovim spravne, slibuju"
+      },
+      "choices": {
+        "0": {
+          "label": "jasne. vyslov nase jmena spravne",
+          "reply": "budu trenovat. nahlas. spolubydlici ma radost"
+        },
+        "1": {
+          "label": "diky, ne, bez divaku hrajem lip",
+          "reply": "chapu. treba v play-off"
+        }
+      }
+    },
+    "ladderChallenge": {
+      "context": "Klan z online ladderu vás vyzval na ladder zápas: jedna mapa na jejich serveru, hned po dnešku. Laddery byly vedlejší hrou scény: s pořadím, veřejné a plné trash talku. Přijmout (a vyhrát) buduje jméno; ignorovat je v pohodě.",
+      "say": {
+        "0": "vyzvali sme vas klan na ladderu",
+        "1": "prijmete nebo se bojite. takovy sou pravidla"
+      },
+      "choices": {
+        "0": {
+          "label": "fajn. jedna mapa, hned",
+          "reply": "gg. ladder rika ze ste ted pred nama. odveta brzo"
+        },
+        "1": {
+          "label": "mame praci s ligou",
+          "reply": "BOJITE SE. zapsano na ladder"
+        }
+      }
+    },
+    "ventHostGone": {
+      "context": "Malá firma, co vám pronajímala Vent server, zmizela i se zaplaceným měsícem. Levné hostingy to dělaly. Nový server stojí peníze z kasy; bez něj trpí komunikace.",
+      "say": {
+        "0": "vent nejede",
+        "1": "web hostingu je ted obrazek psa",
+        "2": "myslim, ze zmizeli. s nasima penezma. a se psem"
+      },
+      "choices": {
+        "0": {
+          "label": "pronajmem u poradnyho hostingu (${{cost}})",
+          "reply": "pronajato. tenhle ma telefonni cislo. zvoni to"
+        },
+        "1": {
+          "label": "zatim free teamspeak na necim pc",
+          "reply": "dobrovolne davam svoje pc. je to hlavne vetraky"
+        }
+      }
+    },
+    "demoReview": {
+      "context": "{{name}} má zkouknuté demo těsné prohry s klanem {{vs}} a chce večer rozborů. Klany, které sledovaly vlastní dema, se zlepšovaly; znamená to ale taky poslouchat o svých chybách.",
+      "say": {
+        "0": "demo zkouknuty",
+        "1": "{{map}} jsme prohrali o ctyri kola. ctyri",
+        "2": "zitra vecer rozbor? vemte si chipsy a hrosi kuzi"
+      },
+      "choices": {
+        "0": {
+          "label": "zitra. vsichni na vent",
+          "reply": "vezmu laserovy ukazovatko. na monitor"
+        },
+        "1": {
+          "label": "vime, co se pokazilo. dalsi zapas",
+          "reply": "ok. jen hodim casy do topicu"
+        }
+      }
+    },
+    "clanSplitRumor": {
+      "context": "Vlákno na fóru tvrdí, že se tvůj klan rozpadá. Takové fámy skutečné klany ukončily, jakmile jim lidi začali věřit. Tvoje odpověď nastaví náladu v kanálu.",
+      "say": {
+        "0": "je tu vlakno, ze se rozpadame",
+        "1": "nekdo pise, ze dva z nas uz jsou v jinym klanu",
+        "2": "zkontrolovano. jsme tu vsichni. myslim"
+      },
+      "choices": {
+        "0": {
+          "label": "hod tam soupisku. nikam nejdem",
+          "reply": "postnuto. vlakno zamceny. drama skoncilo"
+        },
+        "1": {
+          "label": "at si mluvi. odpovime v nedeli",
+          "label_off": "at si mluvi. odpovime pristi sezonu",
+          "reply": "* téma změněno: „NEROZPADÁME SE (prohráváme, to je něco jinýho)“"
+        },
+        "2": {
+          "label": "premejsli o tom nekdo doopravdy?",
+          "reply": "...chvili nikdo nic nerika"
+        }
+      }
+    },
+    "abroadScrim": {
+      "context": "Klan z jiné země chce scrim. Ping bude pro jednu stranu příšerný, ale scrimy přes regiony šířily vaše jméno.",
+      "say": {
+        "0": "zdravime z brazilie. scrim? 5on5 dust2",
+        "1": "mame na vas ping 120. jsme zvykli. trpime dobre"
+      },
+      "choices": {
+        "0": {
+          "label": "vas server nebo nas, vyberte si",
+          "reply": "jste hodni. nas server. tentokrat trpite vy"
+        },
+        "1": {
+          "label": "moc velkej ping, sorry",
+          "reply": "ok. treba nekdy na velky lan"
+        }
+      }
+    },
+    "lunchBet": {
+      "context": "{{name}} má sázku: peníze na obědy na to, že klan příští týden porazí klan {{nextVs}}. Malá sázka dělá zápas důležitějším.",
+      "say": {
+        "0": "sazka s typkem ve skole: moje penize na obedy, ze porazime {{nextVs}}",
+        "1": "na celej tejden",
+        "2": "takze musime vyhrat, nebo umru hlady"
+      },
+      "choices": {
+        "0": {
+          "label": "nakrmime te. slibuju",
+          "reply": "beru te za slovo. muj zaludek taky"
+        },
+        "1": {
+          "label": "nikdy na nas nesazej. nikdy",
+          "reply": "wow. sebevedomi. beru na vedomi"
+        }
+      }
+    },
+    "bootcamp": {
+      "context": "{{name}} chce před play-off bootcamp: víkend v jedné místnosti a trénink celý den. Tak se připravovaly nejlepší klany. Jídlo a benzín jdou z kasy.",
+      "say": {
+        "0": "play-off se blizi",
+        "1": "bootcamp u me. od patku do nedele",
+        "2": "potrebujem $30 na jidlo, jinak jime moje cerealie. vsechny"
+      },
+      "choices": {
+        "0": {
+          "label": "jdem do toho. plati kasa (${{cost}})",
+          "reply": "* téma změněno: „BOOTCAMP PÁTEK. vemte polštáře. a cfg“"
+        },
+        "1": {
+          "label": "staci trenink online",
+          "reply": "ok. cerealie jsou v bezpeci"
+        }
+      }
+    },
+    "betaStories": {
+      "context": "{{name}} zase vypráví historky z bety: staré časy modu. Mladší hráči obracejí oči v sloup, ale poslouchat nic nestojí.",
+      "say": {
+        "0": "v bete 5 slo koupit deagla a davat lidi na jednu",
+        "1": "a mapy nemely textury. pouzivali jsme fantazii",
+        "2": "dnesni decka s tim jejich fungujicim netcodem"
+      },
+      "choices": {
+        "0": {
+          "label": "dej znova tu historku z cs_siege",
+          "reply": "ok, takze je rok 1999. predstavte si to"
+        },
+        "1": {
+          "label": "jasne, dedo",
+          "reply": "...je mi 24. takhle to zacina"
+        }
+      }
+    },
+    "smokeGuide": {
+      "context": "{{name}} má hotový průvodce granáty pro mapu {{map}} a chce ho dát na fórum scény. Průvodci dělali hráče známými; zároveň ale ostatním klanům ukážou vaše smoky.",
+      "say": {
+        "0": "smoke guide pro {{map}} je hotovej",
+        "1": "17 screenshotu. kde stat, kam mirit, kdy skocit"
+      },
+      "choices": {
+        "0": {
+          "label": "postni to. dej tam jmeno klanu",
+          "reply": "postnuto. nekdo uz napsal \"thx kamo\""
+        },
+        "1": {
+          "label": "nech si to pro nas. je to nase vyhoda",
+          "reply": "ok. tajnej guide. je v soukromym foru"
+        }
+      }
+    },
+    "tagDebate": {
+      "context": "{{name}} chce hustší tag klanu než {{tag}}. Debaty o tagu nekončily. Je to neškodné; tvoje odpověď jen ukáže, jak vážně bereš nápady ostatních.",
+      "say": {
+        "0": "nas tag je nuda",
+        "1": "co treba xXx{{tag}}xXx",
+        "2": "nebo ~*{{tag}}*~. trpyti se to"
+      },
+      "choices": {
+        "0": {
+          "label": "trpytky jen na jeden vecer",
+          "reply": "server na to nikdy nezapomene"
+        },
+        "1": {
+          "label": "tag zustava",
+          "reply": "ok. trpytky mam ted jen v srdci"
+        }
+      }
+    },
+    "teamLanCafe": {
+      "context": "{{name}} chce, aby klan příští týden odehrál zápas pohromadě z herny, pět počítačů v řadě. Hra v jedné místnosti pomáhá komunikaci; hodiny v herně platí kasa.",
+      "say": {
+        "0": "napad",
+        "1": "pristi zapas hrajem vsichni z herny. pet v rade",
+        "2": "majitel nam da slevu. $20 za vecer"
+      },
+      "choices": {
+        "0": {
+          "label": "zamluv to (${{cost}})",
+          "reply": "zamluveno. mista 7 az 11. na devitce se lepi klavesa. ta je moje"
+        },
+        "1": {
+          "label": "vsichni hrajou z domu",
+          "reply": "ok. smutny, ale levny"
+        }
+      }
+    },
+    "ircBanned": {
+      "context": "{{name}} má ban v IRC kanálu ligy za flood. Tam se domlouvají časy zápasů a řeší protesty, takže ho zatím musí hlídat někdo jiný.",
+      "say": {
+        "0": "tak mam ban z #league",
+        "1": "300 radku ascii draka. v kanalu",
+        "2": "byl to dobrej drak"
+      },
+      "choices": {
+        "0": {
+          "label": "pozadam opy o unban. uz zadny draci",
+          "reply": "uz zadny draci. mozna mala jesterka"
+        },
+        "1": {
+          "label": "odsed si ten ban. zaslouzis si ho",
+          "reply": "fer. drak zije dal v mym srdci"
+        }
+      }
+    },
+    "blowoutWin": {
+      "context": "Rozdrtili jste klan {{vs}} {{us}}-{{them}} a nejlíp hraje {{name}} (zabití: {{k}}). Takový debakl soupeře je skvělý pocit; jak o něm mluvíš, rozhodne, jestli klan zůstane hladový, nebo zpohodlní.",
+      "say": {
+        "0": "{{us}}-{{them}}",
+        "1": "u {{vs}} to vypadalo, ze maj vypnutej monitor",
+        "2": "{{k}} zabiti. chci to mit na nahrobku"
+      },
+      "choices": {
+        "0": {
+          "label": "to byla ucebnice. screenshotni to",
+          "reply": "uz to mam jako tapetu"
+        },
+        "1": {
+          "label": "stejny body jako za 16-14. nezpohodlnete",
+          "reply": "ano, trenere. pisu si to na ruku"
+        },
+        "2": {
+          "label": "hod skore do jejich kanalu",
+          "reply": "hozeno. dali nam ban v jejich kanalu. stalo to za to"
+        }
+      }
+    },
+    "blowoutLoss": {
+      "context": "Klan {{vs}} vás rozstřílel {{us}}-{{them}}. Po takovém večeru morálka klesá a boti s nízkou morálkou tiltují a prohrávají clutche. Co teď řekneš, nastaví náladu na celý týden.",
+      "say": {
+        "0": "{{us}}-{{them}}",
+        "1": "i proti botum na easy mam vyrovnanejsi zapasy",
+        "2": "ok co se stalo. fakt"
+      },
+      "choices": {
+        "0": {
+          "label": "blbej vecer. smazat demo a jedem dal",
+          "reply": "demo smazany. i citove"
+        },
+        "1": {
+          "label": "zpatky k zakladum. default plany, tradovat kazdej frag",
+          "reply": "zaklady. zaklady zvladnu. asi"
+        },
+        "2": {
+          "label": "to byla ostuda. vsichni",
+          "reply": "* {{name}} je pryč: přehodnocuje život"
+        }
+      }
+    },
+    "oneRoundAway": {
+      "context": "Prohra {{us}}-{{them}}, kolo nebo dvě od výhry. {{name}} má dnes {{od}}× první smrt v kole a nese to těžce. Těsné prohry bolí nejvíc; tvoje odpověď z toho udělá motivaci, nebo hledání viníka.",
+      "say": {
+        "0": "{{us}}-{{them}}",
+        "1": "{{od}}× prvni mrtvola. mam to spocitany",
+        "2": "stacilo jedno z toho prezit a mame to. vim to"
+      },
+      "choices": {
+        "0": {
+          "label": "tesny zapasy jsou tymova vec. prohrali jsme to spolu",
+          "reply": "ok. ale stejne to pocitam"
+        },
+        "1": {
+          "label": "zpomal. nez vykouknes, pockej na flashku",
+          "reply": "nejdriv flashka. pisu si to fixou na monitor"
+        },
+        "2": {
+          "label": "jo. tenhle jde na tvoje triko",
+          "reply": "...super. diky"
+        }
+      }
+    },
+    "overtimeWin": {
+      "context": "Výhra {{us}}-{{them}} v prodloužení (poločasy po třech kolech a každý má $10,000, takže všichni kupují všechno). Výhry v prodloužení klan stmelí; teď je dobrá chvíle všechny povzbudit.",
+      "say": {
+        "0": "PRODLOUZENI. VYHRALI JSME PRODLOUZENI",
+        "1": "sousedi slyseli uplne vsechno"
+      },
+      "choices": {
+        "0": {
+          "label": "nejlepsi vecer sezony. kazdej odvedl svoje",
+          "reply": "* téma změněno: „specialisti na prodloužení“"
+        },
+        "1": {
+          "label": "super. priste to vyhrajem v normalni hraci dobe",
+          "reply": "a kde je v tom zabava"
+        }
+      }
+    },
+    "overtimeLoss": {
+      "context": "Klan {{vs}} vyhrál v prodloužení, {{us}}-{{them}}. Prohra po víc než 30 kolech je ta nejhorší; morálka klesne, pokud klan někdo nepodrží.",
+      "say": {
+        "0": "{{us}}-{{them}} v prodlouzeni",
+        "1": "jdu si na chvili lehnout na zem",
+        "2": "vzbudte me na trenink"
+      },
+      "choices": {
+        "0": {
+          "label": "dotahli jsme je do prodlouzeni. to je pokrok",
+          "reply": "pokrok. ok. pisu ze zeme"
+        },
+        "1": {
+          "label": "kasa plati pizzu na dalsi trenink ($15)",
+          "reply": "pizza leci. to je veda"
+        },
+        "2": {
+          "label": "choknuli jsme to. priznejte si to",
+          "reply": "priznavam. porad lezim na zemi"
+        }
+      }
+    },
+    "pistolKing": {
+      "context": "Obě dnešní pistolová kola jsou vaše. Pistolky určují peníze na další dvě tři kola, takže rozhodují víc, než se zdá. {{name}} si za to chce připsat zásluhy.",
+      "say": {
+        "0": "dve pistolky. dve",
+        "1": "glock lord. rekni to"
+      },
+      "choices": {
+        "0": {
+          "label": "glock lord. je to oficialni",
+          "reply": "* {{name}} má teď nick {{name}}|glocklord"
+        },
+        "1": {
+          "label": "vsechno udelala usp. ty jen drzis mys",
+          "reply": "byla to MOJE usp"
+        }
+      }
+    },
+    "pistolsLost": {
+      "context": "Obě dnešní pistolová kola jsou prohraná a každé z nich obvykle stojí i další jedno dvě kola. {{name}} chce večer tréninku na pistolky.",
+      "say": {
+        "0": "pistolky 0 ze 2",
+        "1": "dali jsme jim tak sest kol zadarmo",
+        "2": "trenink pistolek ve stredu?"
+      },
+      "choices": {
+        "0": {
+          "label": "jo. ve stredu jen pistole",
+          "reply": "deagly ven. ja donesu aim mapy"
+        },
+        "1": {
+          "label": "pistolky jsou loterie. vynechame to",
+          "reply": "loterie, ve ktery furt prohravame"
+        }
+      }
+    },
+    "aceNight": {
+      "context": "V tvém klanu dnes padl ace: jeden hráč zabil v kole všech pět soupeřů. O acech se mluví týdny a když se z toho udělá událost, zvedne to náladu všem.",
+      "say": {
+        "0": "ACE",
+        "1": "pet. PET. pocitam to na prstech",
+        "2": "strihnete to nekdo do frag movie"
+      },
+      "choices": {
+        "0": {
+          "label": "vystrihnout. jde to na web",
+          "reply": "uploaduju rychlosti 4 kb/s. uvidime se ve ctvrtek"
+        },
+        "1": {
+          "label": "zaplatit poradnej video hosting ($10)",
+          "reply": "nahrano. 3 zhlednuti. dve jsou moje"
+        }
+      }
+    },
+    "gotAced": {
+      "context": "Hráč z klanu {{vs}} vám dnes dal ace: sám zabil v jednom kole všech pět z vás. Bolí to a v jejich sestřihu to bude ještě roky.",
+      "say": {
+        "0": "dostali jsme ace",
+        "1": "pata obet jsem ja. v jejich frag movie navzdycky"
+      },
+      "choices": {
+        "0": {
+          "label": "ace dostane kazdej. aspon zname jejich pozice",
+          "reply": "...ok. to trochu pomaha"
+        },
+        "1": {
+          "label": "uz nikdy. priste ten bombsite stackneme",
+          "reply": "stacknout. ja budu stat za vsema"
+        }
+      }
+    },
+    "clutchMachine": {
+      "context": "{{name}} má dnes na kontě vyhrané clutche: {{clutch}} (zůstat poslední naživu a kolo stejně vyhrát). Clutche otáčejí zápasy a pochvala dodává sebevědomí.",
+      "say": {
+        "0": "btw {{clutch}}× clutch",
+        "1": "ne ze by to nekdo pocital. ja jo"
+      },
+      "choices": {
+        "0": {
+          "label": "led v zilach. neskutecny",
+          "reply": "led. zima. jako u me v pokoji"
+        },
+        "1": {
+          "label": "super clutche. a ted prestan zustavat posledni nazivu",
+          "reply": "drzy. fer. drzy"
+        },
+        "2": {
+          "label": "clutche jsou zabava. trady jsou lepsi",
+          "reply": "trady se do frag movie nedavaj"
+        }
+      }
+    },
+    "theirClutches": {
+      "context": "Klan {{vs}} vyhrál několik kol s jediným hráčem naživu. Prohrát 4v1 nebo 3v1 obvykle znamená, že nikdo netradoval a každý šel dovnitř sám.",
+      "say": {
+        "0": "prohrali jsme kola, kde jsme meli PRESILU",
+        "1": "4v1. CTYRI proti JEDNOMU",
+        "2": "kdo leze ve 4v1 dovnitr sam"
+      },
+      "choices": {
+        "0": {
+          "label": "novy pravidlo: v presile jdeme dovnitr spolu",
+          "reply": "spolu. jako rodina. pomala rodina"
+        },
+        "1": {
+          "label": "kazdej honil fragy. a bylo to videt",
+          "reply": "...jo"
+        }
+      }
+    },
+    "winStreak": {
+      "context": "Výher v řadě: {{streak}}. Série zvedají morálku, ale klany na vlně v tréninku často polevují.",
+      "say": {
+        "0": "{{streak}} v rade",
+        "1": "jsme ted dobry? jako fakt dobry?",
+        "2": "ptam se kvuli svymu egu"
+      },
+      "choices": {
+        "0": {
+          "label": "jsme dobry. jedem dal",
+          "reply": "ego nakrmeny. diky"
+        },
+        "1": {
+          "label": "jsme dobry, dokud se snazime",
+          "reply": "hluboky. pisu to na zed vedle seznamu fragu"
+        }
+      }
+    },
+    "streakFive": {
+      "context": "Výher v řadě: {{streak}}. V lize {{league}} se teď o tvém klanu mluví. Jak se ukážeš na fórech, takovou budeš mít pověst.",
+      "say": {
+        "0": "{{streak}} za sebou",
+        "1": "nekdo o nas zalozil thread. tentokrat hezkej",
+        "2": "to se stalo poprvy"
+      },
+      "choices": {
+        "0": {
+          "label": "odpovedet v threadu. slusne",
+          "reply": "postnuto ‚gg vsem, s kym jsme hrali‘. 40 odpovedi"
+        },
+        "1": {
+          "label": "odpovedet ‚teprv zaciname‘",
+          "reply": "postnuto. tri klany s nama chtej scrim. aby nas zabily"
+        },
+        "2": {
+          "label": "nepostovat. at mluvi vysledky",
+          "reply": "tajemny. to se mi libi"
+        }
+      }
+    },
+    "lastPlace": {
+      "context": "V lize {{league}} jste poslední. Poslední místo může znamenat sestup o divizi a klan na dně potřebuje důvod dál věřit.",
+      "say": {
+        "0": "jsme posledni",
+        "1": "scrolluju tabulkou dolu. a dolu. a tam jsme my",
+        "2": "napady?"
+      },
+      "choices": {
+        "0": {
+          "label": "tenhle tejden novy plany. predelam rozpis",
+          "reply": "novej zacatek. to zeru"
+        },
+        "1": {
+          "label": "jsme jednu vyhru od stredu tabulky. jednu",
+          "reply": "jedna vyhra. do jedny napocitam"
+        },
+        "2": {
+          "label": "uprimne, posledni misto si zaslouzime",
+          "reply": "* {{name}} opouští #clan... a zase se vrací. to bolelo"
+        }
+      }
+    },
+    "midTable": {
+      "context": "Jste na {{place}}. místě z {{clans}}: na titul moc daleko od vrcholu, ode dna v bezpečí. V týdnech uprostřed tabulky se nejsnáz ztrácí motivace.",
+      "say": {
+        "0": "{{place}}.",
+        "1": "ani dobry, ani spatny. proste tam",
+        "2": "jako bezovy auto"
+      },
+      "choices": {
+        "0": {
+          "label": "vyuzijem ty tydny. testujem plany na pristi sezonu",
+          "reply": "laboratorni sezona. donesu brejle"
+        },
+        "1": {
+          "label": "je to na tobe: vyber, co budem drilovat",
+          "reply": "inferno. vzdycky je to inferno"
+        },
+        "2": {
+          "label": "mozna jsme proste prumernej klan",
+          "reply": "bezova potvrzena"
+        }
+      }
+    },
+    "promotionRace": {
+      "context": "Ke konci sezóny jste v první dvojce. Umístění nahoře a play-off vás můžou posunout z divize {{division}} výš. Tlak někomu pomáhá a jiného zlomí.",
+      "say": {
+        "0": "top dva. konec sezony",
+        "1": "kdyz vyhrajem vsechno, co zbyva, postoupime",
+        "2": "postup? ja se nevyskrabu ani na zebrik"
+      },
+      "choices": {
+        "0": {
+          "label": "vyhrat vsechno. zapas po zapasu",
+          "reply": "jeden po druhym. jako schody"
+        },
+        "1": {
+          "label": "predcasna oslavna pizza z kasy ($20)",
+          "reply": "pizza na predoslavu. odvazny"
+        },
+        "2": {
+          "label": "nemluvit o tom. nosi to smulu",
+          "reply": "* {{name}} třikrát klepe na stůl"
+        }
+      }
+    },
+    "relegationFear": {
+      "context": "Jste u dna divize {{division}} a poslední klany můžou spadnout o divizi níž. {{name}} má obavy a ptá se tě na rovinu.",
+      "say": {
+        "0": "spadnem?",
+        "1": "nevyhrabali jsme se z openu, abysme tam zase spadli",
+        "2": "na rovinu"
+      },
+      "choices": {
+        "0": {
+          "label": "ne, kdyz vyhrajem dva ze zbyvajicich tri",
+          "reply": "dva ze tri. ok. tuhle matiku dam"
+        },
+        "1": {
+          "label": "kdyz spadnem, zase se vratime. spolu",
+          "reply": "spolu. ok"
+        },
+        "2": {
+          "label": "mozna. hraj lip a nestane se to",
+          "reply": "...beru na vedomi"
+        }
+      }
+    },
+    "invitePressure": {
+      "context": "Jste v divizi {{division}}, té nejvyšší. Každý klan tady má sponzora, web s fórem a důvod vás porazit. Tlak k tomu patří.",
+      "say": {
+        "0": "invite divize. dokazali jsme to",
+        "1": "ostatni klany maj podlozky pod mys s vlastnim logem",
+        "2": "my mame lepici papirek"
+      },
+      "choices": {
+        "0": {
+          "label": "kasa zaplati poradny podlozky s logem ($40)",
+          "reply": "podlozky s logem. budu brecet"
+        },
+        "1": {
+          "label": "porazime je s papirkama. to je nase vec",
+          "reply": "klan lepicich papirku. navzdy outsideri"
+        }
+      }
+    },
+    "openSmurfs": {
+      "context": "Klan {{vs}} vás rozdrtil v divizi Open, té nejnižší. Lepší hráči občas zakládají nové klany, aby tu dole sbírali snadné výhry (smurfování). Veřejné stížnosti stojí pověst; když to necháš být, zůstane vaše jméno čisté.",
+      "say": {
+        "0": "{{vs}} jsou smurfi. 100%",
+        "1": "tri z nich maj v configu stejnej crosshair",
+        "2": "zadnej novacek neni takhle dobrej"
+      },
+      "choices": {
+        "0": {
+          "label": "hodit to na forum ligy",
+          "reply": "thread zalozenej. v nazvu ‚SMURFOVE??‘"
+        },
+        "1": {
+          "label": "nech to bejt. potkame je v mainu",
+          "reply": "main. jasne. hned po vyhre v loterii"
+        }
+      }
+    },
+    "playoffPush": {
+      "context": "Sezóna skoro končí a jste na místech pro play-off. Rozhodnout může příští zápas proti klanu {{nextVs}}. Klany v téhle situaci často přidají večer tréninku navíc.",
+      "say": {
+        "0": "play-off je na dosah",
+        "1": "dalsi na rade {{nextVs}}",
+        "2": "trenink navic tenhle tejden?"
+      },
+      "choices": {
+        "0": {
+          "label": "vecer navic. vsichni na ventu v 8",
+          "reply": "vent v 8. budik nastavenej"
+        },
+        "1": {
+          "label": "odpocinte si. praci mame odvedenou",
+          "reply": "odpocivam. agresivne"
+        }
+      }
+    },
+    "cupRun": {
+      "context": "Klan {{vs}} je díky vám venku z poháru. Poháry jsou krátké a divoké a dobrá jízda přinese pověst i diváky.",
+      "say": {
+        "0": "poharova jizda baby",
+        "1": "kolik kol jeste, nez vyhrajem neco lesklyho"
+      },
+      "choices": {
+        "0": {
+          "label": "hodit pavouka na web",
+          "reply": "pavouk je na webu. nase jmeno TUCNE"
+        },
+        "1": {
+          "label": "zapas po zapasu",
+          "reply": "nuda. spravne. nuda"
+        }
+      }
+    },
+    "cupExit": {
+      "context": "Klan {{vs}} vás vyřadil z poháru. V ligové tabulce to nic nestojí, ale {{name}} si to bere osobně.",
+      "say": {
+        "0": "venku z poharu",
+        "1": "ten gif s poharem na web byl muj sen"
+      },
+      "choices": {
+        "0": {
+          "label": "pristi mesic je dalsi pohar",
+          "reply": "ok. gif stejne delam. pro jistotu"
+        },
+        "1": {
+          "label": "pohary jsou jen trenink s pavoukem",
+          "reply": "...trenink. ok"
+        }
+      }
+    },
+    "lanWin": {
+      "context": "Výhra nad klanem {{vs}} na LANce. Výhry naživo chutnají víc: skuteční diváci, skutečné podání ruky, žádné výmluvy na lag.",
+      "say": {
+        "0": "vyhrali jsme na lance",
+        "1": "nejakej borec z jinyho tymu chtel moji sensitivitu",
+        "2": "dostal ji. ted si ji nepamatuju ja"
+      },
+      "choices": {
+        "0": {
+          "label": "tymova vecere, plati kasa ($20)",
+          "reply": "burgery. ty nejprofesionalnejsi burgery"
+        },
+        "1": {
+          "label": "jdete jim podat ruku. lidi si toho vsimnou",
+          "reply": "ruce podany. pevne. profesionalne"
+        }
+      }
+    },
+    "lanLoss": {
+      "context": "Klan {{vs}} vás porazil na LANce. Prohra naživo, po cestě a utracených penězích, bolí víc; na hotelovém pokoji bude dnes ticho.",
+      "say": {
+        "0": "jeli jsme takovej kus, abysme prohrali",
+        "1": "no. jeli mym autem",
+        "2": "aspon ze ma hotel bazen"
+      },
+      "choices": {
+        "0": {
+          "label": "bazen. hned. ten vylet nezahodime",
+          "reply": "soutez v bombach do vody. klanovej rekord"
+        },
+        "1": {
+          "label": "rozbor dema na pokoji. deset minut, pak bazen",
+          "reply": "deset minut. stopuju to"
+        }
+      }
+    },
+    "derbyWin": {
+      "context": "Porazili jste rivaly z klanu {{vs}}. Výhry nad rivalem znamenají pro klan víc; jak hlasitě budete slavit, rozhodne, jestli rivalita přituhne, nebo vychladne.",
+      "say": {
+        "0": "porazili jsme {{vs}}",
+        "1": "chci to mit na tricku"
+      },
+      "choices": {
+        "0": {
+          "label": "hodit skore do #find-a-scrim",
+          "reply": "hozeno. pisou. pisou hodne"
+        },
+        "1": {
+          "label": "napsat gg a myslet to vazne",
+          "reply": "gg napsany. s gracii. kazda sekunda byla utrpeni"
+        }
+      }
+    },
+    "derbyLoss": {
+      "context": "Prohra s rivaly z klanu {{vs}}. {{name}} je nemůže vystát a tohle je osobní.",
+      "say": {
+        "0": "ze vsech klanu zrovna {{vs}}",
+        "1": "napsali ‚ez‘ driv, nez se vubec nacetlo skore",
+        "2": "nesnasim to tady"
+      },
+      "choices": {
+        "0": {
+          "label": "priste je porazime. slibuju",
+          "reply": "drzim te za slovo"
+        },
+        "1": {
+          "label": "je to jen hra. na to ‚ez‘ se vykasli",
+          "reply": "pro tebe ez. doslova"
+        }
+      }
+    },
+    "rivalDm": {
+      "context": "Píše ti {{name}} z klanu {{newClan}}, jednoho z vašich rivalů. Cokoli napíšeš, skončí na screenshotu a koluje dál: rivalitu to může přiživit, nebo uklidnit.",
+      "say": {
+        "0": "prej trenujete",
+        "1": "roztomily"
+      },
+      "choices": {
+        "0": {
+          "label": "uvidime se na serveru",
+          "reply": "vemte si zaskok. budete potrebovat dva"
+        },
+        "1": {
+          "label": "hodne stesti v sezone. uprimne",
+          "reply": "...diky? divny. ok"
+        }
+      }
+    },
+    "rivalCurse": {
+      "context": "Klan {{vs}} vás porazil pokaždé, když jste se potkali. Taková bilance hráčům leze do hlavy a zlomit ji by byla velká věc.",
+      "say": {
+        "0": "proti {{vs}} 0 a nekonecno",
+        "1": "myslim, ze mi lezou do hlavy",
+        "2": "urcite mi lezou do hlavy. bydlej tam zadarmo"
+      },
+      "choices": {
+        "0": {
+          "label": "udelame plan jen na ne",
+          "reply": "celej plan. na ne. osobne"
+        },
+        "1": {
+          "label": "jsou to jen klan. prestan jim davat moc",
+          "reply": "...ok. beru si hlavu zpatky"
+        }
+      }
+    },
+    "rivalScrimAsk": {
+      "context": "{{name}} z rivalského klanu {{newClan}} veřejně žádá o scrim. V té době scrim s rivalem znamenal ukázat mu svoje plány; odmítnutí mohlo vypadat jako strach.",
+      "say": {
+        "0": "scrim dneska? 5v5 na vasem serveru",
+        "1": "pokud se teda nebojite lol"
+      },
+      "choices": {
+        "0": {
+          "label": "s rivalama scrimy nehrajem. uvidime se v lize",
+          "reply": "boji se. zapsano. screenshotnuto"
+        },
+        "1": {
+          "label": "po sezone, pro zabavu",
+          "reply": "pro zabavu? divny. ok"
+        }
+      }
+    },
+    "kickedSeesLoss": {
+      "context": "{{name}} teď hraje za klan {{newClan}} a od odchodu z tvého klanu má na vás pifku. A teď komentuje vaši prohru {{us}}-{{them}}. Odpověď udrží spor naživu; mlčení ho nechá vychladnout.",
+      "say": {
+        "0": "{{us}}-{{them}} lol",
+        "1": "skoda. driv jste meli na entry nekoho dobryho"
+      },
+      "choices": {
+        "0": {
+          "label": "my jsme v pohode. jak se ti sedi na lavicce",
+          "reply": "lol. uvidime se v lize"
+        },
+        "1": {
+          "label": "nechat to na precteno",
+          "reply": "* {{name}} je pryč: mám pravdu, nerušit"
+        }
+      }
+    },
+    "theirStarRespect": {
+      "context": "Po jejich prohře ti píše {{name}}, dnešní hvězda klanu {{vs}} (zabití: {{k}}). Podle tvé odpovědi bude jejich klan vidět ten tvůj.",
+      "say": {
+        "0": "gg. vy jste tradovali lip nez my",
+        "1": "moje fragy: {{k}}. k nicemu lol"
+      },
+      "choices": {
+        "0": {
+          "label": "nejlepsi na serveru jsi dneska ty",
+          "reply": "dik. vyrid tomu, kdo u vas drzi awp, ze si pro ni jdu"
+        },
+        "1": {
+          "label": "fragy: {{k}} a stejne prohra. drsny",
+          "reply": "wow. ok. uvidime se pristi sezonu"
+        }
+      }
+    },
+    "lagExcuse": {
+      "context": "Klan {{vs}} veřejně v #find-a-scrim svádí prohru {{us}}-{{them}} na lag. Odpovědí můžete působit s grácií, nebo rozpoutat hádku.",
+      "say": {
+        "0": "<{{vs}}> {{them}}-{{us}} na serveru s pingem 200. jasne. skvela vyhra borci",
+        "1": "<{{vs}}> odveta na normalnim serveru, jinak se to nepocita"
+      },
+      "choices": {
+        "0": {
+          "label": "gg. klidne si zahrajem na vasem, kdykoli",
+          "reply": "<{{vs}}> ...ok. mozna. uvidime"
+        },
+        "1": {
+          "label": "skore nema sloupec na ping",
+          "reply": "<{{vs}}> vlastne ma, ale dobre"
+        },
+        "2": {
+          "label": "ignorovat",
+          "reply": "<{{vs}}> halo?? je tu nekdo??"
+        }
+      }
+    },
+    "theyTypedEz": {
+      "context": "Klan {{vs}} slaví v #find-a-scrim výhru {{them}}-{{us}} slovem ‚ez‘. Odpověď jim dá pozornost; mlčet je stylovější.",
+      "say": {
+        "0": "<{{vs}}> {{them}}-{{us}}. ez",
+        "1": "<{{vs}}> uprimne vyhra zadarmo"
+      },
+      "choices": {
+        "0": {
+          "label": "ez do odvety",
+          "reply": "<{{vs}}> lol uvidime"
+        },
+        "1": {
+          "label": "gg",
+          "reply": "<{{vs}}> ...gg"
+        }
+      }
+    },
+    "lateStart": {
+      "context": "Admini ligy {{league}} hlásí, že váš zápas proti klanu {{vs}} začal o 20 minut později. V té době se za pozdní začátek dávala varování a ta šla do záznamu klanu. Přiznat to je snadné; hádka stojí pověst.",
+      "say": {
+        "0": "[{{league}}] váš zápas vs {{vs}} začal 20 minut po stanoveném čase",
+        "1": "[{{league}}] toto je varování. opakovaná varování se zapisují do záznamu klanu"
+      },
+      "choices": {
+        "0": {
+          "label": "nase chyba. uz se to nestane",
+          "reply": "[{{league}}] bereme na vědomí. děkujeme za rychlou odpověď"
+        },
+        "1": {
+          "label": "zpozdeni meli {{vs}}, ne my",
+          "reply": "[{{league}}] demo říká něco jiného. varování platí"
+        },
+        "2": {
+          "label": "kasa koupi nasemu nejpomalejsimu novej router ($10)",
+          "reply": "[{{league}}] to vědět nepotřebujeme. varování zaznamenáno"
+        }
+      }
+    },
+    "mapOfTheWeek": {
+      "context": "Liga {{league}} zveřejnila mapu na příští týden: {{nextMap}}. Klany, které se pro mapu nadchnou, přijdou připravené; ostatní to nějak zaimprovizují.",
+      "say": {
+        "0": "[{{league}}] mapa příštího týdne: {{nextMap}}",
+        "1": "[{{league}}] servery musí běžet s ligovým configem. hodně štěstí všem klanům"
+      },
+      "choices": {
+        "0": {
+          "label": "nase mapa. jsme pripraveni",
+          "reply": "[{{league}}] potvrzení přijata"
+        },
+        "1": {
+          "label": "ok",
+          "reply": "[{{league}}] potvrzení přijata"
+        }
+      }
+    },
+    "adminVolunteer": {
+      "context": "Adminům ligy {{league}} chybí dobrovolníci a požádali tvůj klan o pomoc se spory. Není to placené, bere to večery, kdy by klan radši trénoval, a na scéně to přinese respekt.",
+      "say": {
+        "0": "[{{league}}] hledáme dobrovolné adminy na zbytek sezóny",
+        "1": "[{{league}}] padlo jméno vašeho klanu. máte zájem?"
+      },
+      "choices": {
+        "0": {
+          "label": "jasne, par veceru obetuju",
+          "reply": "[{{league}}] vítejte na palubě. v #league dostáváte @"
+        },
+        "1": {
+          "label": "ted to nejde, sorry",
+          "reply": "[{{league}}] žádný problém. třeba příští sezónu"
+        }
+      }
+    },
+    "fundBroke": {
+      "context": "V klanové kase zbývá ${{fund}}. Z kasy se platí herní server a Vent a klan, který nemá na zaplacení, o server přijde. Buď se někdo složí, nebo problém počká.",
+      "say": {
+        "0": "kasa je na ${{fund}}",
+        "1": "ucet za server prijde driv nez vyplata",
+        "2": "napady? krome prodeje myho auta"
+      },
+      "choices": {
+        "0": {
+          "label": "kazdej posle $5, celkem $20",
+          "reply": "poslano. z maminy karty. vi o tom. vetsinou"
+        },
+        "1": {
+          "label": "$10 dam ze svyho",
+          "reply": "sefovskej tah"
+        },
+        "2": {
+          "label": "vyresime to pristi tejden",
+          "reply": "ucet za server pozdravuje"
+        }
+      }
+    },
+    "fundFlush": {
+      "context": "V klanové kase je ${{fund}}. Peníze, které tam jen leží, nic nedělají, ale jsou taky tvoje záchranná síť na účty za server a cesty na LANky.",
+      "say": {
+        "0": "mame ${{fund}}",
+        "1": "jsme bohaty",
+        "2": "muzem si koupit virivku"
+      },
+      "choices": {
+        "0": {
+          "label": "klanovy tricka pro vsechny ($40)",
+          "reply": "velikost xl. vsechny. univerzalni velikost"
+        },
+        "1": {
+          "label": "lepsi herni server na sezonu ($50)",
+          "reply": "novej server. 8 ms. citim ty elektrony"
+        },
+        "2": {
+          "label": "setrime. LANky nejsou zadarmo",
+          "reply": "zodpovedny. nudny. spravny"
+        }
+      }
+    },
+    "merchMousepads": {
+      "context": "Klany se jménem měly vlastní merch: podložky pod myš, samolepky, trička s logem. Stojí to peníze předem a klan pak vypadá zavedeně.",
+      "say": {
+        "0": "co kdyby. klanovy podlozky",
+        "1": "logo v rohu. decentne",
+        "2": "nebo obri. obri je taky dobry"
+      },
+      "choices": {
+        "0": {
+          "label": "objednat deset kusu ($35)",
+          "reply": "objednano. doruceni sest tejdnu. asi lodi"
+        },
+        "1": {
+          "label": "az neco vyhrajem",
+          "reply": "motivace odemcena"
+        }
+      }
+    },
+    "shopShoutout": {
+      "context": "Majitel malého obchodu s počítači viděl klan {{clan}} na stránce ligy a nabízí $15, když obchodu poděkujete na webu klanu. Malé peníze, ale peníze; někteří hráči si myslí, že to vypadá lacině.",
+      "say": {
+        "0": "cau. mam megabyte mike's, ten obchod s pc u obchodaku",
+        "1": "$15, kdyz date na stranku klanu ‚diky megabyte mike's‘. jednorazove"
+      },
+      "choices": {
+        "0": {
+          "label": "beru ($15)",
+          "reply": "super. synovec rika, ze jste ‚docela dobry‘. velka pochvala"
+        },
+        "1": {
+          "label": "diky, ale web zustane cistej",
+          "reply": "chapu. nabidka plati, kdybyste si to rozmysleli"
+        }
+      }
+    },
+    "ventSlots": {
+      "context": "Tvůj Ventrilo server má jen 8 slotů a kamarádi, kteří se chodí dívat, z něj pořád vypadávají. Přes voice chat klany callují strategie; větší server stojí jednorázový upgrade z kasy.",
+      "say": {
+        "0": "vent je zase plnej",
+        "1": "8 slotu. nas je 6 a 2 z toho jsou neci mali brachove",
+        "2": "upgrade na 20 slotu stoji $12"
+      },
+      "choices": {
+        "0": {
+          "label": "upgradovat ($12)",
+          "reply": "20 slotu. misto pro vsechny maly brachy ve meste"
+        },
+        "1": {
+          "label": "vykopnout maly brachy",
+          "reply": "hotovo. jeden mi nadal do kemparu. to boli"
+        }
+      }
+    },
+    "cafeBonus": {
+      "context": "Herna, která akci pořádala, dala tvému klanu $40 za to, že ji zaplnil kamarády. V kase to zaplatí budoucí účty a cesty; když to rozdělíš, budou hráči spokojení hned.",
+      "say": {
+        "0": "chlapek z herny nam dal $40",
+        "1": "prej jsme pritahli vic lidi nez pizza",
+        "2": "do kasy, nebo rozdelit?"
+      },
+      "choices": {
+        "0": {
+          "label": "do kasy ($40)",
+          "reply": "tak do kasy. zodpovedne"
+        },
+        "1": {
+          "label": "rozdelit. kupte si neco",
+          "reply": "$8 na hlavu. kupuju podlozku. hezkou"
+        }
+      }
+    },
+    "shadyRep": {
+      "context": "Pověst tvého klanu je teď pochybná. V té době to znamenalo méně soupeřů na scrimy a thready o vás na fórech. Napravit to chce dobré chování, které lidi uvidí.",
+      "say": {
+        "0": "tri klany dneska odmitly scrim",
+        "1": "jeden napsal ‚lol ne‘ a pak jeste ‚ne‘",
+        "2": "mame problem s povesti"
+      },
+      "choices": {
+        "0": {
+          "label": "verejnej omluvnej thread. bez vymluv",
+          "reply": "postnuto. dva lidi napsali ‚respekt‘. je to zacatek"
+        },
+        "1": {
+          "label": "koho zajima, co si myslej",
+          "reply": "* {{name}} mění téma na: „koho to zajímá (nás trochu jo)“"
+        }
+      }
+    },
+    "upsetWin": {
+      "context": "Konečně jste porazili klan {{vs}}, na který jste dřív neměli. Tahoun večera: {{name}} (zabití: {{k}}). Takové výhry mění, jak se klan sám vidí.",
+      "say": {
+        "0": "porazili jsme {{vs}}",
+        "1": "MY jsme porazili {{vs}}",
+        "2": "at nekdo zkontroluje, ze server nespadl a nevybral viteze nahodne"
+      },
+      "choices": {
+        "0": {
+          "label": "cely to stalo na tobe. vsechno tvoje zasluha",
+          "reply": "hlavne moje zasluha. diky, ze si toho nekdo vsim"
+        },
+        "1": {
+          "label": "takovi ted jsme. pamatujte si to",
+          "reply": "* téma změněno: „porazili jsme {{vs}}. dohledejte si to“"
+        }
+      }
+    },
+    "hltvCrowd": {
+      "context": "Dnes večer sledovaly váš zápas na HLTV stovky lidí. Publikum přináší pověst a pozornost sponzorů a někteří hráči ztuhnou, když vědí, že se lidi dívají.",
+      "say": {
+        "0": "na hltv dneska byl dav",
+        "1": "nekdo v chatu o mne psal ‚ta masina‘",
+        "2": "davam si to do zivotopisu"
+      },
+      "choices": {
+        "0": {
+          "label": "podekovat divakum v novinkach na webu",
+          "reply": "postnuto. nekdo odpovedel ‚kdo?‘. klasika"
+        },
+        "1": {
+          "label": "hrajte, jako by se nikdo nedival",
+          "reply": "nikdo se nediva. az na 400 lidi"
+        }
+      }
+    }
+  },
+  "mem": {
+    "ringerNeeded": {
+      "0": "Tvoje rozhodnutí: kvůli zápasu odejít ze svatby",
+      "1": "Tvoje rada: užít si svatbu",
+      "2": "Tvoje svolení: dělat na svatbě DJ přes Vent"
+    },
+    "flashBug": {
+      "0": "Tvoje podpora v threadu o flash bugu",
+      "1": "Tvoje žádost o demo kvůli flash bugu",
+      "2": "Tvůj zákaz pozice s flash bugem"
+    },
+    "newConfig": {
+      "2": "Tvůj čistý config pro všechny"
+    },
+    "cafeClosing": {
+      "0": "Večer v herně na tvoje náklady",
+      "2": "Tvůj pokus naverbovat majitele herny"
+    },
+    "steamSwitch": {
+      "0": "Tvoje pomoc s přechodem na Steam",
+      "1": "Tvoje Steam poradna na Ventu"
+    },
+    "sourceOut": {
+      "1": "Tvoje svolení zkusit si Source, pro zábavu",
+      "2": "Tvoje výhrůžky každému, kdo zkusí Source"
+    },
+    "tkApology": {
+      "other0": "Tvůj smích nad teamkillem, pro dobro klanu",
+      "1": "Tvoje rada: hlídat si spray",
+      "other2": "Tvoje výčitka za vlezení do spraye"
+    },
+    "comebackHype": {
+      "0": "Tvoje slova: z tohohle klanu se nikdo nevzdává",
+      "1": "Tvoje přání: příště lepší začátek"
+    },
+    "slumpTalk": {
+      "1": "Tvůj slib nových plánů v krizi"
+    },
+    "starHumble": {
+      "1": "Tvoje slova: nejlepší na serveru"
+    },
+    "worstNight": {
+      "0": "Tvoje podpora po špatném večeru",
+      "1": "Tvůj příkaz: pustit si vlastní demo"
+    },
+    "clutchBrag": {
+      "0": "Tvůj titul: král clutchů",
+      "2": "Tvoje slova: ten clutch byl jen o štěstí"
+    },
+    "openerHero": {
+      "0": "Tvoje pochvala za úvodní fragy",
+      "1": "Tvoje žádost: čekat na trade"
+    },
+    "firstDeadAgain": {
+      "0": "Tvoje slova: jít první chce kuráž",
+      "1": "Tvoje žádost: chvíli chodit až za někým",
+      "2": "Tvůj verdikt: celý problém je v tomhle člověku"
+    },
+    "hotHand": {
+      "0": "Tvoje rada: táhnout tým, dokud to padá"
+    },
+    "lostAim": {
+      "0": "Volný večer od tebe na reset",
+      "1": "Tvoje důvěra: místo v základu i přes pochyby",
+      "2": "Společný aim_map s tebou"
+    },
+    "benchAnalyst": {
+      "0": "Tvůj úkol: klanový průzkum soupeřů z dem",
+      "1": "Tvoje slova: šance ještě přijde"
+    },
+    "awpEnvy": {
+      "0": "Tvoje svolení zkusit AWP",
+      "other0": "Tvoje rozhodnutí: AWP na scrim do jiných rukou",
+      "1": "Tvoje rozhodnutí: AWP ne",
+      "other1": "Tvoje rozhodnutí: AWP zůstává, kde je"
+    },
+    "anchorBored": {
+      "0": "Tvoje slova: nejlepší anchor v lize",
+      "1": "Tvoje nabídka nové pozice"
+    },
+    "lurkerAlone": {
+      "1": "Tvoje žádost: lurkovat blíž",
+      "2": "Tvoje svolení: načasování lurku podle sebe"
+    },
+    "flashThanks": {
+      "0": "Tvoje výzva klanu: poděkovat za flashky",
+      "1": "Tvoje slova: flashky jsou prostě práce"
+    },
+    "spotFeud": {
+      "0": "Tvoje rozhodnutí: vytoužená pozice",
+      "other0": "Tvoje rozhodnutí: pozice předaná jinému",
+      "1": "Tvoje slova: někdo jiný tu pozici hraje líp",
+      "other1": "Tvoje slova: tuhle pozici hraje líp"
+    },
+    "duoRequest": {
+      "0": "Tvoje rozhodnutí: duo na B",
+      "other0": "Tvoje rozhodnutí: parťák na B"
+    },
+    "ventInsult": {
+      "0": "Tvoje zastání na Ventu",
+      "other0": "Tvoje výzva: přestat flamovat",
+      "1": "Tvoje mávnutí rukou nad flamem"
+    },
+    "headsetDead": {
+      "0": "Headset z klanové kasy, od tebe",
+      "2": "Tvůj starý headset, půjčený"
+    },
+    "opticalMouse": {
+      "1": "Tvoje rada: novou myš nejdřív otestovat"
+    },
+    "lcdDebate": {
+      "other0": "Tvůj hlas proti CRT",
+      "other1": "Tvoje podpora pro CRT"
+    },
+    "examWeek": {
+      "0": "Tvoje svolení: učit se místo zápasu",
+      "1": "Tvůj tlak: hrát i přes zkoušky",
+      "2": "Tvoje nabídka učit se spolu na Ventu"
+    },
+    "nightShift": {
+      "0": "Tvoje ohledy na noční směny",
+      "1": "Tvoje žádost: trénink i tak stihnout"
+    },
+    "newJob": {
+      "0": "Oslava nové práce, s tebou",
+      "2": "Tvůj vtip o sponzorování klanu z nové výplaty"
+    },
+    "birthday": {
+      "0": "Tvůj dárek k narozeninám",
+      "2": "Tvoje skoro nulová pozornost k narozeninám"
+    },
+    "schoolNight": {
+      "0": "Tvůj pokyn po prodloužení: do postele"
+    },
+    "movingHouse": {
+      "0": "Tvoje svolení: během stěhování vynechat",
+      "1": "Tvoje řešení stěhování: hrát z herny"
+    },
+    "partnerUltimatum": {
+      "0": "Tvoje priorita: vztah na prvním místě",
+      "1": "Tvoje pozvánka na Vent pro drahou polovičku",
+      "2": "Tvoje slova: klan je nade vším"
+    },
+    "lastSeasonTalk": {
+      "0": "Tvůj slib: trofej dřív, než pověsí myš na hřebík",
+      "1": "Tvoje slova: hru čte nejlíp"
+    },
+    "teenProud": {
+      "0": "Tvoje pochvala: je to čím dál lepší",
+      "1": "Tvoje výzva: zopakovat to třikrát"
+    },
+    "nicknameGiven": {
+      "0": "Tvoje přezdívka: Zeď",
+      "1": "Tvoje přezdívka: Lucky"
+    },
+    "carriedClaim": {
+      "other0": "Tvoje mlčení k řečem, že se jen veze",
+      "1": "Tvoje výtka za flamování spoluhráče",
+      "other1": "Tvoje zastání proti flamu"
+    },
+    "quietIdea": {
+      "0": "Vyzkoušený nápad, díky tobě",
+      "1": "Tvoje mávnutí rukou nad nápadem"
+    },
+    "demoHomework": {
+      "0": "Tvůj zájem o poznámky z dem",
+      "1": "Ignorované poznámky z dem"
+    },
+    "callsIgnored": {
+      "0": "Tvoje podpora callů před všemi",
+      "1": "Tvoje výčitky kvůli callům"
+    },
+    "soundboard": {
+      "1": "Tvůj zákaz soundboardu",
+      "2": "Tvoje svolení: soundboard po výhrách"
+    },
+    "wantMeHere": {
+      "0": "Tvoje ujištění: tohle je správné místo",
+      "1": "Tvoje slova: místo si musí zasloužit",
+      "2": "Tvoje slova: kdo chce pryč, ať to řekne"
+    },
+    "bestClan": {
+      "1": "Tvoje slova: klan je dobrý díky tomuhle člověku"
+    },
+    "neverAsked": {
+      "0": "Tvůj slib: právo mluvit do věcí",
+      "1": "Tvoje slova: rozhoduju já"
+    },
+    "pistolHero": {
+      "0": "Tvoje rozhodnutí: pistolová kola na starost"
+    },
+    "headshotHabit": {
+      "0": "Tvoje žádost: naučit ostatní crosshair placement"
+    },
+    "warmupRoutine": {
+      "0": "Tvoje rozhodnutí: rozehřívačka povinně"
+    },
+    "skipPractice": {
+      "1": "Tvoje přemlouvání na trénink",
+      "2": "Tvoje výhrůžka: bez tréninku přijde o místo"
+    },
+    "aimMapGrind": {
+      "0": "Tvůj zájem o dření na aim mapách",
+      "2": "Tvoje rada: dopřát zápěstí odpočinek"
+    },
+    "benchVsCold": {
+      "0": "Tvoje rozhodnutí: základ místo někoho bez formy",
+      "1": "Tvoje rozhodnutí: zůstat na lavičce",
+      "2": "Tvůj slib: za dobrý scrim místo v základu"
+    },
+    "stickyKeys": {
+      "0": "Nová klávesnice od tebe"
+    },
+    "starTooGood": {
+      "0": "Tvůj slib: postoupit spolu",
+      "1": "Tvoje slova: ta ztráta by hodně bolela",
+      "2": "Tvoje slova: kdo chce jít, ať jde"
+    },
+    "rageQuitPub": {
+      "0": "Tvoje rada: po prohrách se nadechnout",
+      "2": "Tvoje výzva: uklidit si chat na pubech"
+    },
+    "showoffBhop": {
+      "1": "Tvůj zákaz jumpshotů v zápasech"
+    },
+    "czRelease": {
+      "1": "Tvoje svolení hrát Condition Zero pro zábavu",
+      "2": "Tvůj příkaz: odinstalovat Condition Zero"
+    },
+    "netcodePatch": {
+      "0": "Tvoje slova: vina je v patchi, ne v mušce",
+      "1": "Tvůj příkaz kvůli patchi: na aim_map"
+    },
+    "magicRates": {
+      "2": "Tvůj souhlas otestovat teorii o rates"
+    },
+    "noDemo": {
+      "0": "Tvůj příkaz: všichni nabindovat klávesu na demo"
+    },
+    "ventVsTeamspeak": {
+      "1": "Tvoje důvěra: voice server klanu na tomhle PC"
+    },
+    "mircScript": {
+      "0": "Tvoje rozhodnutí: mIRC skript na klanového bota",
+      "2": "Tvoje zamítnutí mIRC skriptu"
+    },
+    "findClanLurker": {
+      "0": "Tvoje otázka, co se děje, místo křiku",
+      "1": "Tvůj příkaz: odejít z #findclan"
+    },
+    "siteRedesign": {
+      "0": "Tvoje platba za hosting webu",
+      "2": "Tvoje slova: klanový web nikdo nečte"
+    },
+    "predictionLow": {
+      "0": "Tvoje rozhodnutí: z predikce udělat cíl"
+    },
+    "forumFlamewar": {
+      "1": "Tvoje výzva: skončit s hádkou na fóru",
+      "2": "Tvoje pomoc ukončit flame war stylově"
+    },
+    "fragMovie": {
+      "0": "Tvoje podpora frag movie",
+      "1": "Tvoje rozhodnutí: frag movie u ledu"
+    },
+    "xfireHours": {
+      "2": "Tvoje rada: trénovat s klanem"
+    },
+    "myspaceTopEight": {
+      "other0": "Tvůj příkaz: změnit MySpace Top 8",
+      "other1": "Tvoje zastání kočky"
+    },
+    "mrFifteen": {
+      "1": "Tvoje rada: v MR15 si rozložit síly"
+    },
+    "mapPoolOut": {
+      "0": "Tvoje pomoc s pozicí na nové mapě"
+    },
+    "wallhackHunch": {
+      "1": "Tvoje slova: chyba v peeku, ne cheat"
+    },
+    "customSkin": {
+      "1": "Tvoje svolení: hořící skin na AWP zůstává"
+    },
+    "pausedRound": {
+      "0": "Tvoje rada: vytáhnout telefon ze zásuvky",
+      "1": "Pauza bez výčitek od tebe"
+    },
+    "dialUp": {
+      "0": "Tvoje platba za internet"
+    },
+    "crtOrLcd": {
+      "1": "Tvoje podpora koupě LCD"
+    },
+    "demoReview": {
+      "0": "Tvůj večer rozboru dem"
+    },
+    "lunchBet": {
+      "0": "Tvůj slib vyhrát sázku o oběd",
+      "1": "Tvoje rada: nesázet na klan"
+    },
+    "betaStories": {
+      "0": "Tvoje žádost o staré historky z bety"
+    },
+    "ircBanned": {
+      "0": "Tvoje pomoc s unbanem z #league",
+      "1": "Tvoje rozhodnutí: ban na kanálu se odsedí"
+    },
+    "blowoutWin": {
+      "0": "Tvoje slova: ten večer to byla ukázková lekce",
+      "1": "Tvoje slova: debakl se počítá stejně jako 16-14"
+    },
+    "blowoutLoss": {
+      "1": "Tvůj příkaz: zpátky k základům"
+    },
+    "oneRoundAway": {
+      "0": "Tvoje slova: těsná prohra jde na vrub všem",
+      "1": "Tvoje rada: přestat umírat první",
+      "2": "Tvoje výčitka za těsnou prohru"
+    },
+    "overtimeWin": {
+      "0": "Tvoje slova: nejlepší večer sezóny",
+      "1": "Tvoje přání: příště výhra v normální hrací době"
+    },
+    "pistolKing": {
+      "0": "Tvůj titul: glock lord"
+    },
+    "pistolsLost": {
+      "0": "Tvůj souhlas s večerem tréninku pistolek"
+    },
+    "gotAced": {
+      "0": "Tvoje povzbuzení po inkasovaném ace",
+      "1": "Tvůj slib: ten bombsite příště stacknout"
+    },
+    "clutchMachine": {
+      "0": "Tvoje pochvala za clutche",
+      "1": "Tvoje rada: přestat zůstávat poslední naživu"
+    },
+    "theirClutches": {
+      "0": "Tvoje pravidlo: v přesile jít spolu"
+    },
+    "winStreak": {
+      "1": "Tvoje varování před namyšleností"
+    },
+    "lastPlace": {
+      "0": "Tvůj slib nového přístupu na dně tabulky"
+    },
+    "midTable": {
+      "1": "Tvoje svolení vybrat, co se bude drilovat"
+    },
+    "relegationFear": {
+      "0": "Tvůj plán, jak se udržet",
+      "1": "Tvůj slib: při sestupu držet spolu"
+    },
+    "playoffPush": {
+      "0": "Tvůj trénink navíc kvůli play-off"
+    },
+    "cupExit": {
+      "0": "Tvůj slib dalšího poháru příští měsíc"
+    },
+    "lanLoss": {
+      "1": "Společný rozbor prohry na LANce"
+    },
+    "derbyLoss": {
+      "0": "Tvůj slib: příště porazit {{vs}}"
+    },
+    "rivalCurse": {
+      "0": "Tvůj slib plánu jen na {{vs}}"
+    },
+    "upsetWin": {
+      "0": "Tvoje slova: senzace stála na tomhle člověku"
+    },
+    "hltvCrowd": {
+      "1": "Tvoje rada: nevšímat si publika"
+    }
+  },
+  "chat": {
+    "wonParty": {
+      "0": "{{vs}} uz brecej na svym foru",
+      "1": "screenshot nebo se to nestalo",
+      "2": "uz je to v tabulkach skore. zaramovany. na plose"
+    },
+    "lostQuiet": {
+      "0": "...",
+      "1": "jo. vyspat se na to. trenink ve stredu"
+    },
+    "steamDown": {
+      "0": "steam zase nejede",
+      "1": "to je feature. buduje to charakter",
+      "2": "muj charakter je plne vybudovanej diky"
+    },
+    "ventPassword": {
+      "0": "kdo zmenil heslo na vent",
+      "1": "je v topicu. vzdycky bylo v topicu"
+    },
+    "hltvWatchers": {
+      "0": "dneska nas na hltv sledovali lidi",
+      "1": "ahoj mami"
+    },
+    "mapPoolMoan": {
+      "0": "nesnasim {{map}}",
+      "1": "to rikas u kazdy mapy"
+    },
+    "scrimFinder": {
+      "0": "5v5 nuke na nasem serveru, chybi 1 zaskok, zadny smurfy",
+      "1": "kdokoli, jakakoli mapa, kdykoli. pls"
+    },
+    "overtimeNerves": {
+      "0": "ruce se mi jeste klepou z prodlouzeni",
+      "1": "mne uz prestaly. ted je necitim. je to lepsi"
+    },
+    "starRelax": {
+      "0": "fragy {{k}} a mama se stejne ptala, jestli mam hotovy ukoly",
+      "1": "a mas?"
+    },
+    "worstJoke": {
+      "0": "{{k}}-{{d}}. monitor byl celou dobu vypnutej",
+      "1": "fakt byl?",
+      "2": "ted uz je"
+    },
+    "clutchReplay": {
+      "0": "porad se klepu z toho clutche",
+      "1": "cely kolo bylo na ventu slyset tvoje broukani",
+      "2": "to je moje clutch pisnicka. neptej se"
+    },
+    "benchSnacks": {
+      "0": "koukat ze specu bylo napinavy. padl na to celej pytlik chipsu",
+      "1": "priste prines pro celej tym"
+    },
+    "vetBack": {
+      "0": "v 1.3 jsme smoky nemeli",
+      "1": "v 1.3 smoky byly",
+      "2": "my jsme smoky NEPOUZIVALI. to je rozdil"
+    },
+    "jokerHomework": {
+      "0": "nevi nekdo, co je kosinus",
+      "1": "sinus, co kosi travu"
+    },
+    "awperSpot": {
+      "0": "chci novou awp pozici",
+      "1": "mas 6 awp pozic",
+      "2": "chci 7"
+    },
+    "entryCount": {
+      "0": "kolik dneska prvnich smrti na me. neodpovidejte",
+      "1": "ok"
+    },
+    "sleepyChat": {
+      "0": "kolik je hodin",
+      "1": "cas jit spat",
+      "2": "cas na jeden pub"
+    },
+    "hotFormMood": {
+      "0": "ta atmosfera v klanu ted",
+      "1": "dokonala. nezakrikni to"
+    },
+    "lowMoodChat": {
+      "0": "jsem to jen ja, nebo uz ma kazdej dost",
+      "1": "nemame dost. jsme unaveny. to je rozdil. trenink plati"
+    },
+    "mousepadTalk": {
+      "0": "nova podlozka. je velka jako muj stul",
+      "1": "jak velkej mas stul",
+      "2": "ted je to ta podlozka"
+    },
+    "nameChange": {
+      "0": "premejslim, ze si zmenim nick",
+      "1": "na co",
+      "2": "na stejnej, jen s xX z obou stran"
+    },
+    "headsetEcho": {
+      "0": "nekomu na ventu echuje mic",
+      "1": "to ja. jsem na zachode. je tu klid"
+    },
+    "parentsCall": {
+      "0": "brb vecere",
+      "1": "to tu padlo uz ve 3. kole. ted je 22."
+    },
+    "cleanSheet": {
+      "0": "{{us}}-{{them}}. byl to vubec zapas",
+      "1": "skromnost prosim",
+      "2": "skromnost mi vydrzela tolik kol, kolik dali oni: {{them}}"
+    },
+    "blowoutLoss": {
+      "0": "{{us}}-{{them}}. muzem delat, ze se to nestalo",
+      "1": "ne. rozbor dema ve stredu"
+    },
+    "aceCall": {
+      "0": "to byl ode me ace?",
+      "1": "jo, to byl ace",
+      "2": "davam to na web. do hlavicky. navzdy"
+    },
+    "tkJoke": {
+      "0": "dneska dva teamkilly. hrajem ted ffa nebo co",
+      "1": "jen ve stredu"
+    },
+    "pistolsLost": {
+      "0": "zase jsme prohrali obe pistolky",
+      "1": "pistolky jsou loterie. my mame prokletej los"
+    },
+    "closeOne": {
+      "0": "{{us}}-{{them}}. moje srdce tohle nedava",
+      "1": "je ti tak 30",
+      "2": "prave. mam stary srdce"
+    },
+    "quietGg": {
+      "0": "gg",
+      "1": "ono to mluvi! ticha voda promluvila!"
+    },
+    "fanMoment": {
+      "0": "tenhle klan je nejlepsi cast myho tydne",
+      "1": "fuj. taky"
+    },
+    "practiceNote": {
+      "0": "trenink ve stredu. 20:00. vsichni",
+      "1": "nemuze to bejt 20:30",
+      "2": "muze to bejt 20:00"
+    },
+    "crosshairTalk": {
+      "0": "jakou barvu crosshairu mate",
+      "1": "zelenou. jak to priroda zamyslela",
+      "2": "cyan gang. vidime lip"
+    },
+    "vetBackPain": {
+      "0": "3 hodiny na tyhle zidli a ted mi zada vydavaj zvuky",
+      "1": "zidle taky vydava zvuky"
+    },
+    "streakWin": {
+      "0": "{{streak}} v rade. ted jsme fakt klan",
+      "1": "vzdycky jsme byli fakt klan. jen jsme prohravali"
+    },
+    "teenCurfew": {
+      "0": "tata rika, ze kdyz je druhej den skola, pc jde v 11 vypnout",
+      "1": "tak vyhrajem do 22:59"
+    },
+    "hsCount": {
+      "0": "kolik mam headshotu",
+      "1": "min, nez si myslis, vic, nez si zaslouzis"
+    },
+    "awperDrop": {
+      "0": "muze mi nekdo pristi eco dropnout zbran",
+      "1": "zbran? minuly kolo ode me letela FLASHKA pro tebe"
+    },
+    "supportFlashed": {
+      "0": "kdo me oslepil v 9. kole",
+      "1": "to byla pop flashka. na soupere. a kdo se dival? ty"
+    },
+    "coldNight": {
+      "0": "moje muska je na dovoleny",
+      "1": "posle pohled"
+    },
+    "nervesBefore": {
+      "0": "uz ted mam nervy z {{nextVs}}",
+      "1": "to je za sest dni",
+      "2": "nervy mam vzdycky s predstihem"
+    },
+    "lurkJoke": {
+      "0": "kde byl nas lurker ve 14. kole",
+      "1": "porad lurkuje. poslete pomoc"
+    },
+    "czBotsJoke": {
+      "0": "hodina cz a nejakej bot jmenem Ringo me zabil nozem",
+      "1": "Ringo je lepsi nez pulka open divize"
+    },
+    "patchNotes": {
+      "0": "v patch notes pisou ‚opraveny nektere exploity‘",
+      "1": "ktery",
+      "2": "nenapsali. to je ten exploit"
+    },
+    "ratesArgument": {
+      "0": "celej zapas spatny rates. updaterate na 20",
+      "1": "takze prezentace misto hry. to vysvetluje 8. kolo"
+    },
+    "hltvLurkers": {
+      "0": "nekdo v hltv chatu napsal, ze nas awper je ‚slusnej‘",
+      "1": "ramuju to"
+    },
+    "ventEcho": {
+      "0": "kdo ma na ventu pusteny repraky. slysim se dvakrat",
+      "1": "ja to nejsem",
+      "2": "vzdycky jsi to ty"
+    },
+    "mircAway": {
+      "0": "* je pryč: jím (už 3 dny)",
+      "1": "ta away zprava je starsi nez nas klan"
+    },
+    "findRingerChan": {
+      "0": "dneska zaskocim komukoli. awp nebo rifle. 60 ping",
+      "1": "muzes za nas zaskocit v 9",
+      "2": "muzu v 9:30. v 9 je vecere"
+    },
+    "pcwSpam": {
+      "0": "pcw 5na5 nuke/train nas srv, jen high skill, zadny noobi, zadnej lag, zadny knourani",
+      "1": "takze nikdo"
+    },
+    "guestbookPost": {
+      "0": "{{vs}} nam napsali do knihy navstev. stoji tam jen ‚lucky‘",
+      "1": "lucky 16krat. bereme"
+    },
+    "siteDown": {
+      "0": "klanovej web nejede",
+      "1": "limit prenosu. nekdo hotlinknul nase logo na foru. jsme slavny"
+    },
+    "newsBlurb": {
+      "0": "fragwire o nas napsal radek, jak jsme porazili {{vs}}",
+      "1": "jeden radek?",
+      "2": "je to dlouhej radek"
+    },
+    "fragMovieSong": {
+      "0": "anketa na pisnicku do frag movie: rock nebo techno",
+      "1": "techno. s bass dropem na kazdej headshot",
+      "2": "bereme te"
+    },
+    "xfireNudge": {
+      "0": "xfire pise, ze hrajes cs ve 4 rano",
+      "1": "xfire je praskac"
+    },
+    "myspaceSong": {
+      "0": "na mym myspace ted hraje nase klanova hymna",
+      "1": "my mame hymnu?"
+    },
+    "lanCableHunt": {
+      "0": "kdo ma muj dlouhej lan kabel",
+      "1": "ten modrej?",
+      "2": "modrej mam ja. drzi mi otevreny okno"
+    },
+    "cafeTea": {
+      "0": "herna ma nove 85hz monitory",
+      "1": "caj je tam ale porad hnusnej"
+    },
+    "mr12Nostalgia": {
+      "0": "v mr12 by to skoncilo uz pred hodinou",
+      "1": "v mr12 bychom prohrali uz pred hodinou"
+    },
+    "mapPoolNews": {
+      "0": "[{{league}}] připomínka: map pool na tuto sezónu je zveřejněn na webu. žádné custom mapy"
+    },
+    "ruleReminder": {
+      "0": "[{{league}}] připomínka: žádné pauzy, žádné tiché planty, dema uchovávejte 48 hodin, spory řeší pouze admini"
+    },
+    "leagueSchedule": {
+      "0": "[{{league}}] rozpisy týdnů jsou venku. zápasy v neděli ve 21:00, pokud se oba týmy nedohodnou jinak",
+      "1": "a ano, 21:00 ve VASEM casovem pasmu. prestante se ptat"
+    },
+    "smurfTalk": {
+      "0": "open je tuhle sezonu plnej smurfu",
+      "1": "nebo jsme proste spatny. ja radsi smurfy"
+    },
+    "wallTalk": {
+      "0": "vedel, kde jsem. kazdy kolo",
+      "1": "kazdy kolo stojis na stejnym miste"
+    },
+    "sprayWar": {
+      "0": "nekdo prestrikal nas sprej na t spawnu",
+      "1": "CIM",
+      "2": "obrazkem breciciho mimina. s nasim tagem"
+    },
+    "skinBan": {
+      "0": "[{{league}}] vlastní modely hráčů a skiny nejsou v ligových zápasech povoleny. pouze výchozí"
+    },
+    "dialupLag": {
+      "0": "segra uprostred kola zvedla telefon. odpojilo me to",
+      "1": "to je v nekterych zemich kontumace"
+    },
+    "demoCorrupt": {
+      "0": "moje demo ma 0 kb",
+      "1": "zase se nahravalo hlavni menu"
+    },
+    "lanFoodPlan": {
+      "0": "plan jidla na lanku: pizza, dalsi pizza, banan pro zdravi",
+      "1": "ten banan snim ja. pro tym"
+    },
+    "lanNerves": {
+      "0": "na lance je takovej hluk",
+      "1": "to neni hluk, to je tvoje srdce"
+    },
+    "qualifierBrackets": {
+      "0": "pavouk je venku",
+      "1": "jsme ve skupine smrti. vzdycky je to skupina smrti"
+    },
+    "tsVsVent": {
+      "0": "teamspeak je lepsi nez vent",
+      "1": "rekni to jeste jednou a jdes na lavicku",
+      "2": "vent je lepsi nez teamspeak"
+    },
+    "netsplit": {
+      "0": "* netsplit: půlka kanálu odešla",
+      "1": "zbyli jsme dva. ti dobri dva"
+    },
+    "predictionsUp": {
+      "0": "fragwire nam dava 55 % proti {{nextVs}}",
+      "1": "55. jsme favoriti. to nikdy nevesti nic dobryho"
+    },
+    "cfgBackup": {
+      "0": "preinstalace windows. cfg je fuc",
+      "1": "pravidlo jedna: zalohuj cfg. pravidlo dve: zalohuj cfg"
+    },
+    "pugAfter": {
+      "0": "pub potom?",
+      "1": "pub. dust2 na 32 lidi se zapnutym ff. jako zvirata"
+    },
+    "blowoutBanter": {
+      "0": "{{us}}-{{them}}. byl to vubec zapas",
+      "1": "byla to rozehrivacka se skore"
+    },
+    "closeLossReplay": {
+      "0": "jedno kolo. JEDNO",
+      "1": "porad si v hlave prehravam posledni kolo",
+      "2": "posledni kolo bylo v pohode. to ten force buy pred nim"
+    },
+    "pistolsWonChat": {
+      "0": "pistolky jsou penize zadarmo",
+      "1": "deagle one-tapy. jsme legendy. maly legendy"
+    },
+    "pistolsLostChat": {
+      "0": "zase jsme prohrali obe pistolky",
+      "1": "usp-cka me osobne nenavidi"
+    },
+    "acedChat": {
+      "0": "dostali jsme ace?",
+      "1": "dostali jsme ace",
+      "2": "super super super"
+    },
+    "streakChat": {
+      "0": "{{streak}} za sebou. reknete to nekdo mame",
+      "1": "tvoje mama je na ventu. vi to"
+    },
+    "losingRunChat": {
+      "0": "mozna potrebujem novej nazev klanu",
+      "1": "problem neni v nazvu. problem je retake becka"
+    },
+    "lastPlaceChat": {
+      "0": "dno ligy {{league}}. krasnej vyhled na vsechny",
+      "1": "odsud jen nahoru. nebo ven. nahoru prosim"
+    },
+    "tableCheck": {
+      "0": "kontrola tabulky: jsme top tri",
+      "1": "prestan to refreshovat. aktualizuje se to v nedeli"
+    },
+    "goingUpChat": {
+      "0": "kdyz skoncime v top dvou, opustime divizi {{division}}",
+      "1": "a kam pujdem",
+      "2": "nahoru. pujdem nahoru"
+    },
+    "cupRunChat": {
+      "0": "poharova jizda pokracuje",
+      "1": "nikdo nerikejte slovo finale. nikdo"
+    },
+    "cupOutChat": {
+      "0": "venku z poharu",
+      "1": "vic casu na ligu, no"
+    },
+    "lanSoda": {
+      "0": "na lance je limo zadarmo",
+      "1": "neni zadarmo. je ve startovnym",
+      "2": "tak to mam zaplaceny. treti plechovka"
+    },
+    "lanHotel": {
+      "0": "wifi v hotelu ma jednu carku",
+      "1": "dobre. spat. zitra hrajem"
+    },
+    "rivalForumFire": {
+      "0": "forum {{vs}} hori",
+      "1": "nepostovat. at hori"
+    },
+    "rivalLossChat": {
+      "0": "prohra s {{vs}} je ta nejhorsi",
+      "1": "/ignore na celej jejich klan. na vsechny"
+    },
+    "headToHead": {
+      "0": "{{vs}} jsme jeste nikdy neporazili",
+      "1": "neporazili jsme je ZATIM"
+    },
+    "grudgeLaugh": {
+      "0": "vsadim se, ze ten, koho jsme vyhodili, se ted smeje",
+      "1": "at se smeje. smeje se jak vytacenej modem"
+    },
+    "theirAwper": {
+      "0": "jejich awper byl dneska neskutecnej",
+      "1": "zapiste si ty awp pozice. pruzkum je zadarmo"
+    },
+    "demoReminder": {
+      "0": "pripominka: dema uchovavejte 48 hodin po kazdem zapasu ligy {{league}}"
+    },
+    "resultsPosted": {
+      "0": "vysledky tohohle tydne jsou na webu",
+      "1": "nas tam neni. vyhrali jsme. prosim"
+    },
+    "accuseRule": {
+      "0": "pripominka: zadna verejna obvineni. spory jdou k adminum i s demy",
+      "1": "a co kdyz obvinim soukrome na verejnosti",
+      "2": "udeleno varovani"
+    },
+    "scrimDefine": {
+      "0": "lf scrim, dust2, jsme dobry",
+      "1": "definuj dobry"
+    },
+    "scrimBeg": {
+      "0": "potrebujem scrim pls",
+      "1": "pls"
+    },
+    "ringerAd": {
+      "0": "hledame zaskok na dnesek, 1 hrac, jakykoli skill",
+      "1": "musi mit mic. nesmi dejchat do micu"
+    },
+    "fundLowChat": {
+      "0": "kasa je na ${{fund}}",
+      "1": "to je tak ctyri pizzy. nebo jeden server"
+    },
+    "fundHighChat": {
+      "0": "mame prachy",
+      "1": "mame prachy na server. to je rozdil"
+    },
+    "realClan": {
+      "0": "nejakej borec v #find-a-scrim napsal, ze jsme ‚poradnej klan‘",
+      "1": "zaramovat"
+    },
+    "noScrims": {
+      "0": "nikdo s nama nechce scrim",
+      "1": "nase povest je jak nas retake becka. nic moc"
+    },
+    "overtimeAgain": {
+      "0": "zase prodlouzeni",
+      "1": "prohravame tolik prodlouzeni, ze bychom meli prodavat listky"
+    },
+    "heartRate": {
+      "0": "nejtesnejsi vyhra cely sezony",
+      "1": "tep 190",
+      "2": "dobre. znamena to, ze ti na tom zalezi"
+    },
+    "inviteFridge": {
+      "0": "jsme v divizi {{division}}. tohle je ono",
+      "1": "oni maj sponzory. my mame lednicku"
+    },
+    "openSmurfChat": {
+      "0": "open divize je plna smurfu",
+      "1": "nebo jsme spatny. muze platit oboji"
+    },
+    "clanAce": {
+      "0": "dneska ace",
+      "1": "ci",
+      "2": "na tom nezalezi. klanovej ace. dali jsme ace vsichni"
+    }
+  }
+}

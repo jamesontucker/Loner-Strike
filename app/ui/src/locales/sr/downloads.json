@@ -1,0 +1,193 @@
+{
+  "title": "Preuzimanja",
+  "button": "Preuzimanja",
+  "buttonLabel_one": "Preuzimanja: {{count}} u toku, {{pct}}%",
+  "buttonLabel_few": "Preuzimanja: {{count}} u toku, {{pct}}%",
+  "buttonLabel_other": "Preuzimanja: {{count}} u toku, {{pct}}%",
+  "buttonWaiting": "Preuzimanja: čeka se novi pokušaj",
+  "close": "Zatvori",
+  "pause": "Pauziraj",
+  "resume": "Nastavi",
+  "pausing": "Pauziranje…",
+  "resuming": "Nastavljanje…",
+  "pauseAll": "Pauziraj sve",
+  "resumeAll": "Nastavi sve",
+  "cancel": "Otkaži preuzimanje",
+  "cancelling": "Otkazivanje…",
+  "cancelAsk": "{{name}}: otkazati preuzimanje? Ono što je do sada preuzeto ({{got}} od {{size}}) briše se i funkcija se isključuje. Ponovo je uključi da se preuzme od početka.",
+  "pausedAt": "Pauzirano na {{pct}}%",
+  "of": "{{pct}}% od {{size}}",
+  "starting": "Pokretanje…",
+  "paused": "Pauzirano",
+  "retrying": "Veza je pukla. Novi pokušaj…",
+  "lowSpace": "Pauzirano: malo prostora. Potrebno je {{need}} slobodno na {{place}}, a ima {{free}}. Oslobodi malo prostora i nastaviće se samo od sebe.",
+  "lowSpaceShort": "Pauzirano: malo prostora",
+  "waitingRetry": "Čeka se novi pokušaj: {{list}}",
+  "note": "Preuzimanja se sama nastavljaju dok je Loner-Strike otvoren, a sledeći put kad ga otvoriš nastavljaju odakle su stala.",
+  "manage": "Preuzimanja i funkcije",
+  "nothing": "Ništa se ne preuzima.",
+  "failed": "Menjanje preuzimanja nije uspelo.",
+  "what": {
+    "ai": "AI razgovori",
+    "speech": "model govora",
+    "orders": "model naređenja",
+    "live": "glasovni model za replike uživo"
+  },
+  "page": {
+    "title": "Preuzimanja i funkcije",
+    "note": "Sve što Loner-Strike preuzima za ovaj računar, na jednom mestu. Tvoja igra i tvoji serveri ovde to dele.",
+    "machine": "Ovaj računar: {{cores}} niti · {{ram}} memorije",
+    "machineGpu": "Ovaj računar: {{cores}} niti · {{ram}} memorije · {{gpu}}",
+    "noCard": "nema grafičke kartice koju može da koristi",
+    "loadFailed": "Učitavanje preuzimanja nije uspelo. Pokušaj ponovo za trenutak.",
+    "runFull": "Pokreni kompletnu instalaciju",
+    "autoOn": "Uključi funkcije kad se njihovo preuzimanje završi",
+    "autoOnNote": "Kad je ovo isključeno, preuzimaju se i čekaju da ih uključiš u „Igraj › Botovi › AI i glas“.",
+    "switchesIn": "Uključi ih ili isključi i menjaj im podešavanja u <bots>Igraj › Botovi › AI i glas</bots>.",
+    "downloaded": "Preuzeto",
+    "notDownloaded": "Nije preuzeto",
+    "downloading": "Preuzimanje… {{pct}}%",
+    "unpacking": "Raspakivanje…",
+    "download": "Preuzmi",
+    "downloadSize": "Preuzmi {{size}}",
+    "remove": "Ukloni",
+    "removing": "Uklanjanje…",
+    "starting": "Pokretanje…",
+    "switching": "Prebacivanje…",
+    "saving": "Čuvanje…",
+    "ai": "AI razgovori",
+    "aiNote": "Razgovor uz pomoć veštačke inteligencije: botovi odgovaraju kao pravi igrači i razumeju šta ih pitaš.",
+    "aiRemoveAsk": "Ukloniti {{name}} ({{size}}) sa ovog računara? AI razgovori se isključuju dok ga ponovo ne preuzmeš.",
+    "speech": "Model govora",
+    "speechNote": "Za „Pričaj sa botovima“ i glasovne komande na tvojim serverima ovde.",
+    "speechRemoveAsk": "Ukloniti model govora? Glasovne komande se isključuju na svim serverima ovde, a i „Pričaj sa botovima“.",
+    "orders": "Model naređenja",
+    "ordersNote": "Dolazi uz AI razgovore ili model govora: botovi razumeju naređenja kako god da su sročena.",
+    "ordersRemoveAsk": "Ukloniti model naređenja ({{size}})? Botovi i dalje slušaju naređenja koja znaju.",
+    "pack": "Paket glasova botova",
+    "packNote": "Glasovi botova. Stiže i sam kad prvi put hostuješ igru.",
+    "packNotYet": "Još nije dostupno",
+    "live": "Glasovni model za replike uživo",
+    "liveNote": "Pravi replike koje paket glasova nema, glasom samog bota. Radi samo dok se ovde hostuje igra.",
+    "liveRemoveAsk": "Ukloniti glasovni model ({{size}})? Replike uživo se isključuju. Paket glasova ostaje.",
+    "kept": "Modovi i mape sačuvani za ponovnu instalaciju",
+    "keptNote": "Da ih ponovna instalacija ne preuzima opet.",
+    "light": "Lagani",
+    "full": "Puni",
+    "base": "Base",
+    "small": "Small",
+    "big": "Big",
+    "size": "{{name}} {{size}}"
+  },
+  "fit": {
+    "rec": "Preporučeno za ovaj računar",
+    "ok": "Radi na ovom računaru",
+    "slow": "Sporo na ovom računaru"
+  },
+  "fitWhy": {
+    "card": "Najbolje uz grafičku karticu",
+    "apple": "Radi na grafici čipa",
+    "measured": "Prema merenju na ovom računaru",
+    "memory": "Na Macu traži 16 GB memorije",
+    "small-card": "Grafička kartica je premala za ovo",
+    "no-card": "Treba grafička kartica koju može da koristi"
+  },
+  "linkGetMore": "AI funkcije i ostala preuzimanja: Preuzimanja i funkcije",
+  "linkBots": "Preuzimanja, veličine i uklanjanje: Podešavanja › Preuzimanja i funkcije",
+  "specs": {
+    "needs": "Šta traži:",
+    "here": {
+      "rec": "Radi dobro na ovom računaru:",
+      "ok": "Radi na ovom računaru:",
+      "slow": "Sporo na ovom računaru:",
+      "no": "Ne može da radi na ovom računaru:"
+    },
+    "why": {
+      "measured": "jedno naređenje je ovde trajalo {{ms}} ms.",
+      "card": "radi na grafičkoj kartici ({{gpu}}).",
+      "cpu": "radi na procesoru (niti: {{cores}}).",
+      "few-threads": "niti: {{cores}}, pa je malo sporije.",
+      "apple": "Apple čip sa 16 GB ga brzo pokreće.",
+      "not-measured": "bira se kad mali model proradi ovde i pokaže da je dovoljno brz.",
+      "fits": "niti: {{cores}}, memorija: {{ram}}.",
+      "full-fits": "radi i Puni, koji bolje priča.",
+      "below-min": "niti: {{cores}}, memorija: {{ram}}; to je ispod onoga što traži.",
+      "near-min": "niti: {{cores}}, memorija: {{ram}}; dovoljno, malo ispod preporučenog.",
+      "any": "ništa se ne pokreće, replike su napravljene unapred.",
+      "no-avx2": "procesor nema AVX2 (Intel pre 2013, AMD pre 2015).",
+      "live": {
+        "measured": "replika napravljena ovde stigla je na vreme.",
+        "apple": "Apple čip sa 16 GB pravi repliku za oko pola sekunde.",
+        "memory": "Macu za ovo treba 16 GB memorije.",
+        "card": "{{gpu}} ima mesta za ovo.",
+        "small-card": "{{gpu}} ima premalo sopstvene memorije za ovo; na procesoru replika traje oko 5 s.",
+        "no-card": "nema grafičke kartice koju može da koristi; na procesoru replika traje oko 5 s.",
+        "measuredSlow": "replika napravljena ovde trajala je preko 3 s, pa botovi izgovaraju replike iz paketa, a ostalo kucaju."
+      }
+    },
+    "more": "Minimum, preporuka i sporiji računari",
+    "min": "Minimum:",
+    "rec": "Preporučeno:",
+    "weaker": "Na sporijem računaru:",
+    "measured": "Mereno na:",
+    "estimated": "(procena na osnovu merenja)",
+    "feature": {
+      "orders_small": {
+        "name": "Razumevanje naređenja (Small)",
+        "short": "Radi na većini PC-ja. Grafička kartica ga ubrzava, ali nije potrebna.",
+        "min": "Procesor sa AVX2 (Intel od 2013, AMD od 2015), 2 slobodne niti i 4 GB memorije; 0,4 GB na disku. Grafička kartica nije potrebna.",
+        "rec": "4 niti i 8 GB, ili bilo koja grafička kartica sa 1 GB slobodno: naređenja se razumeju za znatno manje od pola sekunde.",
+        "weaker": "Naređenje koje nije shvaćeno za 1,5 s ide na prepoznavanje fraza same igre, pa jednostavna naređenja kao „hold B“ ili „rush A“ i dalje rade. Bez AVX2 prepoznavanje fraza čita sva naređenja."
+      },
+      "orders_big": {
+        "name": "Razumevanje naređenja (Big)",
+        "short": "Razume više. Najbolje uz grafičku karticu sa 2 GB slobodno ili Apple čip sa 16 GB.",
+        "minDisk": "Procesor sa AVX2, 4 niti i 8 GB memorije; {{disk}} na disku.",
+        "rec": "Grafička kartica sa 2 GB slobodno (oko 40 ms po naređenju) ili Apple čip sa 16 GB. Samo na procesoru traje od 0,6 do 1,3 s.",
+        "weaker": "Bira se samo tamo gde odgovara za oko sekundu; inače se koristi mali, a naređenje koje nije shvaćeno za 1,5 s ide na prepoznavanje fraza."
+      },
+      "ai_light": {
+        "name": "AI razgovori (Lagani)",
+        "short": "Radi na većini PC-ja iz poslednjih deset godina: 4 niti i 8 GB memorije.",
+        "min": "4 niti procesora i 8 GB memorije (dok radi, koristi oko 1,2 do 1,6 GB); 0,55 GB na disku. Grafička kartica nije potrebna: radi na bilo kom 64-bitnom procesoru i bira najbržu verziju za njega.",
+        "rec": "8 niti: odgovor za oko 1 do 2,5 s. Na grafičkoj kartici sa dovoljno mesta (Vulkan: NVIDIA, AMD ili Intel; oko 1 GB pored replika uživo i modela naređenja) oko 0,2 s. Apple čip odgovara za oko desetinu sekunde.",
+        "weaker": "Odgovor koji nije spreman na vreme postaje napisana rečenica, pa botovi uvek odgovore; na sporijem računaru više njih su napisane rečenice."
+      },
+      "ai_full": {
+        "name": "AI razgovori (Puni)",
+        "short": "Traži jak procesor (12 niti i 16 GB memorije, preporučeno 16 niti) ili grafičku karticu sa oko 2 GB viška.",
+        "min": "6 jezgara / 12 niti i 16 GB memorije (dok radi, koristi oko 2,7 GB); 1,3 GB na disku. Grafička kartica nije potrebna.",
+        "rec": "Grafička kartica sa oko 2 GB viška pored replika uživo i modela naređenja: odgovor za oko 0,25 s. Na procesoru, 8 jezgara / 16 niti i 16 GB ili više: oko 1,5 do 3 s. Apple čip odgovara za oko 0,2 s.",
+        "weaker": "Ispod 12 niti ili 16 GB i dalje radi, ali odgovori stižu sporije i više njih postaju napisane rečenice: tu je Lagani bolji izbor."
+      },
+      "voices_pack": {
+        "name": "Glasovi botova (paket glasova)",
+        "short": "Radi na svakom računaru: replike su napravljene unapred.",
+        "minDisk": "Bilo koji računar; {{disk}} na disku.",
+        "rec": "Bilo koji računar.",
+        "weaker": "Ništa se ne pokreće: replike se puštaju takve kakve su."
+      },
+      "voices_live": {
+        "name": "Replike uživo",
+        "short": "Traži grafičku karticu sa 4 GB (preporučeno 6 GB) ili Apple čip sa 16 GB.",
+        "min": "Grafička kartica sa 4 GB sopstvene memorije (NVIDIA, AMD ili Intel, preko Vulkana) ili Apple M čip sa 16 GB; 2,3 GB na disku.",
+        "rec": "Grafička kartica sa 6 GB ili više: replika za oko pola sekunde (0,7 s u meču na RTX 2080 Ti). Apple M čip sa 16 GB ili više: oko 0,5 s.",
+        "weaker": "Na procesoru replika traje oko 5 s, presporo za izgovor uživo: botovi izgovaraju ono što paket glasova ima, a ostalo kucaju. Ako replika ovde traje preko 3 s, replike uživo se same isključuju."
+      },
+      "speech_base": {
+        "name": "Pričaj sa botovima (Base)",
+        "short": "Radi na većini PC-ja: procesor od 2015. naovamo (sa AVX2).",
+        "min": "Procesor sa AVX2 (Intel od 2013, AMD od 2015) i 4 niti; 0,15 GB na disku. Grafička kartica nije potrebna.",
+        "rec": "8 niti ili više: kratka rečenica se čuje za oko 0,25 do 0,4 s. Sa grafičkom karticom (Vulkan: NVIDIA, AMD ili Intel) za oko desetinu sekunde.",
+        "weaker": "Sa manje niti ono što kažeš se pojavljuje sporije (oko 0,7 s na 2). Bez AVX2 ne može da radi: kucaj naređenja."
+      },
+      "speech_small": {
+        "name": "Pričaj sa botovima (Small)",
+        "short": "Tačnije čuje više reči. Traži 16 niti (preporučeno 24) ili grafičku karticu.",
+        "min": "16 niti procesora sa AVX2; 0,2 GB na disku.",
+        "rec": "Grafička kartica (Vulkan: NVIDIA, AMD ili Intel): kratka rečenica za oko 0,1 s (0,3 s u meču, sa krajem rečenice). Na procesoru, 24 niti ili više: oko 0,7 s.",
+        "weaker": "Ispod 16 niti rečenica se čuje tek posle oko 2 s: tu je Base bolji izbor."
+      }
+    }
+  }
+}

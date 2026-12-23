@@ -109,24 +109,30 @@
   },
   "botCommands": {
     "title": "你可以對機器人說什麼",
-    "note": "在開啟「機器人回你的話」時，在隊伍聊天裡用接近這些的說法都可以。以機器人的名字開頭就只問那一個。每個機器人依個性決定：偷繞型的可能無視喊話，有錢的可能幫你買那把 AWP，大部分時候都會有人回應。",
+    "note": "在開啟「機器人回你的話」時，在隊伍聊天裡用接近這些的說法都可以。以機器人的名字開頭就只問那一個。有好幾個真人時，被點名的機器人會聽最後問它的那個人，其餘的機器人平均分給大家。每個機器人依個性決定：偷繞型的可能無視喊話，有錢的可能幫你買那把 AWP，大部分時候都會有人回應。",
     "group": {
       "moving": "移動",
+      "time": "持續多久",
+      "teamwork": "團隊合作",
       "buying": "購買",
       "grenades": "投擲物",
       "callouts": "報點",
       "bomb": "炸彈",
       "questions": "問題",
+      "games": "小遊戲",
       "fun": "純粹好玩"
     },
     "lines": {
-      "moving": "走b，衝a，分a，大家走中路，摸b，假打b，撤退，看後路，跟我，補我，過來，在這等，算了",
-      "buying": "這局省，強買，全買，誰幫我買狙，丟把ak給我，炸彈給我",
-      "grenades": "幫我丟閃，閃a大，封中路，丟手榴彈",
+      "moving": "跟我，走b，衝a，rotate，摸b，假打b，撤退，看後路，過來，在這等，wait for my go，be quiet，spread out，you go first，get out of my way，算了",
+      "time": "守b 2分鐘，直到下包，整局，直到我說停",
+      "teamwork": "補我槍，疊我，掩護我下包，不要出去等我，watch that door，hold your fire，他殘血，protect Nap，let me clutch",
+      "buying": "這局省，強起，全買，誰幫我買狙，丟把ak給我，buy armor，pick up that gun，switch to your pistol，保槍",
+      "grenades": "幫我閃，can you guys flash the bomb site，封中路，buy flashes，flash b when we get to the tunnel",
       "callouts": "a大兩個，中路有狙，全在b，c4在b，a小一個 他殘了",
-      "bomb": "b裝c4，這裡裝c4，去拆彈，炸彈在哪",
+      "bomb": "包下b，don't plant yet，包給我，guard the bomb，去拆包，包在哪",
       "questions": "多少錢？，什麼槍？，幾滴血？，殺了幾個？，有甲嗎？，還剩幾個？，人在哪？，你在哪？，誰有狙？，他們eco嗎？",
-      "fun": "跳，狂蹲，噴那面牆"
+      "games": "strat roulette，red light green light，simon says jump，跟我尬刀，跟我賽跑到b，躲貓貓，下局手槍",
+      "fun": "copy me，來點瘋狂的，火車，當我保鑣，shoot at the sky，把槍丟地上，disco，跳舞，roast me，噴那面牆"
     }
   },
   "docs": {
@@ -266,6 +272,7 @@
     "notWorking": "無法運作：{{reason}}",
     "silentMac": "麥克風沒有聲音。請在「系統設定 > 隱私權與安全性 > 麥克風」允許 Loner-Strike，然後把這個選項關掉再打開。",
     "silentWindows": "麥克風沒有聲音。請確認麥克風沒有靜音，且 Windows 允許 App 使用它（「設定 > 隱私權 > 麥克風」）。",
+    "noMic": "這台電腦上找不到麥克風。插上一支（或耳機麥克風），再把這個關掉重開。在那之前，請用打字對機器人下指令。",
     "unsupported": "麥克風語音指令可以在 Windows 和 Mac 版 App 使用。",
     "noProgram": "這份 Loner-Strike 沒有包含語音程式。重新安裝 App 應該就能解決。",
     "key": "按鍵說話的按鍵",
@@ -287,7 +294,8 @@
     "askFirst": "要開啟機器人語音指令嗎？當你從「開始遊戲」開遊戲時，Loner-Strike 會聆聽你的麥克風，在這台電腦上把你說的話轉成文字。不會保留或傳送任何聲音，而且只聽得懂你自己的聲音。",
     "askFirstPtt": "「按鍵說話」會在你的 userconfig.cfg 加入一個按鍵綁定。",
     "askInstall": "需要先安裝語音模型（{{size}}），每台電腦只需安裝一次，並和你伺服器的語音共用。",
-    "turnOn": "開啟"
+    "turnOn": "開啟",
+    "languageAndModel": "語言與語音模型"
   },
   "voiceChoice": {
     "language": "你說的語言",
@@ -302,7 +310,9 @@
     "smallSlow": "在這台電腦上，Small 每句話可能要花幾秒才能聽完。Base 比較快。",
     "recommended": "推薦這台電腦使用",
     "downloaded": "已下載",
-    "notDownloaded": "選取時下載"
+    "notDownloaded": "選取時下載",
+    "baseShort": "快速，適合大部分玩家",
+    "smallShort": "比較準，但大約慢三倍"
   },
   "files": {
     "parts_other": "{{count}} 個部分",
@@ -397,6 +407,7 @@
     "stopRecPlain": "停止錄影",
     "record": "錄製錄影",
     "more2": "更多",
+    "controls": "遊戲控制",
     "chooseMap": "選擇地圖",
     "changeMapBtn": "換圖",
     "cancel": "取消",
@@ -420,6 +431,8 @@
       "8": "遊戲音樂，從 2003 年播到現在",
       "9": "2000 年代金曲",
       "10": "Nu metal，從 Korn 到 Linkin Park",
+      "11": "2000 年代的饒舌和 R&B，來自巴黎嘻哈電台 Generations",
+      "12": "90 和 2000 年代的懷舊 R&B",
       "13": "Ambient 和 downtempo",
       "14": "沒有節拍的環境音",
       "15": "器樂 hip-hop 和 future soul",

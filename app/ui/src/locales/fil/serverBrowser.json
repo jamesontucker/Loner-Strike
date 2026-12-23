@@ -39,7 +39,9 @@
     "latency": "Latency",
     "peopleOfSlots_one": "{{count}} tao sa {{slots}} slot",
     "peopleOfSlots_other": "{{count}} tao sa {{slots}} slot",
-    "joiningBusy": "Sumasali sa {{server}}…"
+    "joiningBusy": "Sumasali sa {{server}}…",
+    "restartToJoin": "Bukas ang Counter-Strike pero hindi ito sinimulan ng Steam, kaya hindi ito makakalipat ng server. Isara ito at simulan ulit sa {{server}}? Mawawala ang anumang hindi naka-save sa game, at matatanggal ang lahat ng nasa game na hino-host mo.",
+    "restartAndJoin": "I-restart at sumali"
   },
   "filterBar": {
     "game": "Game",
@@ -94,7 +96,7 @@
     "conditionZero": "Condition Zero"
   },
   "empty": {
-    "noServersAreOnThe": "Walang server sa listahan ngayon. Mag-host ng isa sa “Mga server” at i-on ang “Nasa listahan ng server ng Loner-Strike” sa tab na “Sino ang pwedeng sumali” nito.",
+    "noServersAreOnThe": "Walang server sa listahan ngayon. Gumawa ng isa sa “Mag-host › Bagong server” at i-on ang “Nasa listahan ng server ng Loner-Strike” sa tab na “Sino ang pwedeng sumali” nito.",
     "noFavoritesYetAddA": "Wala pang paborito. Magdagdag ng server gamit ang address nito, o pumili ng isa sa ibang tab at pindutin ang “Idagdag sa paborito”.",
     "serversYouJoinFromHere": "Lalabas dito ang mga server na sinalihan mo mula dito.",
     "noGamesFoundOnYour": "Walang nakitang game sa network mo. Tingnan kung tumatakbo ang game sa kabilang computer at nasa iisang Wi-Fi kayo, tapos i-click ang “I-refresh lahat”."

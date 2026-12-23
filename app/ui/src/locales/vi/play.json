@@ -5,7 +5,11 @@
     "note": "Mỗi chế độ tự nhớ cài đặt riêng. Mỗi thẻ cho biết bot chơi chế độ đó <nowrap>tốt đến đâu.</nowrap>",
     "getMore": "Tải thêm chế độ",
     "pick": "Chọn chế độ",
-    "community": "Thêm chế độ từ “Cộng đồng” →"
+    "community": "Thêm chế độ từ “Cộng đồng” →",
+    "search": "Tìm chế độ",
+    "recent": "Chơi gần đây",
+    "all": "Tất cả chế độ",
+    "noMatch": "Không có chế độ nào khớp với “{{q}}”."
   },
   "launch": {
     "opening": "Đang mở {{game}}…",
@@ -17,8 +21,7 @@
     "restarting": "Đang khởi động lại {{game}}…",
     "restartingOn": "Đang khởi động lại {{game}} trên map {{map}}…",
     "startAgain": "Vẫn chưa mở? Khởi động lại",
-    "restartPlayMode": "Khởi động lại {{game}} và chơi {{mode}} trên map {{map}}",
-    "restartPlay": "Khởi động lại {{game}} và chơi map {{map}}",
+    "restartAndPlay": "Khởi động lại và chơi",
     "playMode": "Chơi {{mode}} trên map {{map}}",
     "play": "Chơi map {{map}}",
     "restartingShort": "Đang khởi động lại…",
@@ -43,14 +46,10 @@
   "start": {
     "title": "Bắt đầu trận",
     "openOnComputer": "{{game}} đang mở trên máy tính. Bắt đầu trận từ menu “New Game” của game trên đó, hoặc đóng game rồi bắt đầu ở đây.",
-    "openNotHosting": "{{game}} đang mở nhưng chưa mở trận. Chọn mọi thứ ở đây và Loner-Strike sẽ khởi động lại game vào trận của bạn, hoặc bắt đầu từ menu “New Game” của game.",
-    "intro": "Chọn chế độ, map và bot. Loner-Strike tự khởi động game và kết nối.",
     "openMods": "Mở “Mod”",
     "stuck": "Vẫn không kết nối được? Sửa lỗi trong “Mod”.",
-    "fineTune": "Chỉnh chi tiết trong <bots>Bot</bots>, <rules>Luật chơi</rules> hoặc <addons>Add-on</addons>, và đổi bất cứ gì sau đó, ở đây hoặc bằng F3 trong game.",
-    "or": "Hoặc",
-    "openingLower": "đang mở {{game}}…",
-    "openMenu": "mở {{game}} vào menu chính"
+    "more": "Thêm: <bots>Bot</bots>, <rules>Luật chơi</rules>, <addons>Add-on</addons>",
+    "openMainMenu": "Mở menu chính"
   },
   "field": {
     "mode": "Chế độ",
@@ -58,21 +57,16 @@
     "modesFailed": "Không tải được danh sách chế độ",
     "retry": "Thử lại",
     "loadingModes": "Đang tải chế độ…",
-    "modeInfo": "Chế độ game khởi động vào. Mỗi chế độ tự nhớ cài đặt riêng, và bạn có thể đổi sau khi vào trận.",
     "map": "Map",
-    "mapInfo": "Map chơi gần đây và map yêu thích hiện trước, sau đó là map dành cho chế độ này. Mở danh sách và gõ để tìm.",
     "timeLimit": "Giới hạn thời gian",
-    "timeLimitInfo": "Một map kéo dài bao lâu trước khi sang map tiếp theo. “Không” thì chơi đến khi bạn đổi map.",
     "asMode": "Theo chế độ",
     "none": "Không",
     "noBots": "Không",
     "minutes": "{{n}} phút",
     "friendlyFire": "Bắn đồng đội",
-    "friendlyFireInfo": "Bật: đạn và lựu đạn gây sát thương cho đồng đội.",
     "off": "Tắt",
     "on": "Bật",
     "bots": "Bot",
-    "botsInfo": "Số bot tham gia. Mỗi bot chiếm một slot, nên chừa chỗ cho bạn bè.",
     "difficulty": "Độ khó bot",
     "difficultyInfo": "Bot thông minh đến đâu: mức độ để ý, chiến thuật, cách di chuyển theo đội. Tâm bắn và phản xạ thì do phong cách bot quyết định. “Khó” hợp với hầu hết các phong cách bot.",
     "level": {
@@ -82,11 +76,25 @@
       "expert": "Chuyên gia"
     },
     "style": "Phong cách bot",
-    "styleInfo": "Cách bot ngắm, phản xạ và hành xử: từ gà mới chơi đến giỏi đáng ngờ. “Phòng hỗn hợp” cho mỗi bot một trình độ riêng, như server thật."
+    "styleGroup": {
+      "1": "Thoải mái",
+      "2": "Như server thật",
+      "3": "Người chơi giỏi",
+      "4": "Rất khó"
+    },
+    "botsSame": "Giống <bots>Bot</bots> · thay đổi áp dụng khi bạn bắt đầu trận"
+  },
+  "rules": {
+    "line": "Luật: {{time}}, {{fire}}",
+    "asMode": "giới hạn thời gian theo chế độ",
+    "noLimit": "không giới hạn thời gian",
+    "fireOn": "bật bắn đồng đội",
+    "fireOff": "tắt bắn đồng đội"
   },
   "jump": {
     "title": "Vào chơi ngay",
-    "note": "Bắt đầu ngay với các cài đặt ở trên."
+    "note": "Bắt đầu ngay với các cài đặt ở trên.",
+    "noneForMode": "Chưa có map nào cho chế độ {{mode}}. <link>Tải map</link> dành cho nó."
   },
   "live": {
     "changingMap": "Đang đổi sang map {{map}}…",
@@ -98,9 +106,14 @@
     "playIt": "Chơi",
     "loadingPreset": "Đang tải preset “{{name}}”…",
     "gameMode": "Chế độ chơi",
+    "switchMode": "Đổi chế độ…",
     "reloads": "Chuyển chế độ sẽ tải lại map.",
     "changeMapAsk": "Đổi sang map {{map}}? Mọi người đang chơi sẽ chuyển theo.",
-    "changeMap": "Đổi map"
+    "changeMap": "Đổi map",
+    "keyOverlay": "Trong game, {{key}} mở overlay: bot, lệnh, round và map mà không phải rời game. <link>Cài đặt > Overlay</link>",
+    "keyMenu": "Trong game, {{key}} mở menu trong game của Loner-Strike. <link>Cài đặt > Overlay</link>",
+    "keyTaken": "{{key}} đã được dùng cho “{{cmd}}” trong game của bạn, nên overlay chưa có phím: <link>chọn phím khác trong Cài đặt > Overlay</link>.",
+    "keyOff": "Phím overlay đang tắt: gõ /overlay trong game, hoặc <link>bật phím trong Cài đặt > Overlay</link>."
   },
   "maps": {
     "recent": "Chơi gần đây",
@@ -110,14 +123,20 @@
     "forThisMode": "Map cho chế độ này",
     "search": "Tìm map",
     "label": "Map",
-    "noMatchGetMore": "Không có map nào khớp. Tìm thêm ở <link>Tải thêm</link>.",
+    "noMatchGetMore": "Không có map nào khớp. Tìm thêm bằng <link>Tải map</link>.",
     "favorite": "yêu thích",
-    "recentShort": "Gần đây"
+    "recentShort": "Gần đây",
+    "otherMaps": "Map khác",
+    "showAll": "Hiện tất cả map",
+    "includeZm": "Gồm cả map escape zm_ cũ",
+    "zmEscapeTag": "zm_ escape",
+    "notForModeTry": "Map {{map}} không làm cho chế độ {{mode}}, nên có thể chơi không hay. Thử <pick>{{other}}</pick>.",
+    "notForModeGet": "Map {{map}} không làm cho chế độ {{mode}}, nên có thể chơi không hay. <link>Tải map</link> dành cho nó."
   },
   "switch": {
     "noFavorites": "Chưa có map yêu thích. Gắn sao cho map ở <link>trang Map</link>.",
     "noRecent": "Chưa chơi map nào.",
-    "noMaps": "Chưa có map. Tải thêm ở <link>Tải thêm</link>.",
+    "noMaps": "Chưa có map. Tải map bằng <link>Tải map</link>.",
     "label": "Chơi {{mode}}",
     "same": "Bạn đang chơi chế độ này. Chọn map muốn đổi sang.",
     "pick": "Chọn map để chơi. Chế độ tự nhớ cài đặt riêng.",

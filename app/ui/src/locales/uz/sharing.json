@@ -34,6 +34,7 @@
     "acceptedAnInvite": "Taklifni qabul qildi",
     "madeAnInviteForA": "Moderator uchun taklif yaratdi",
     "typedInTheConsole": "Konsolda yozdi: {{command}}",
+    "changedTheChatCommands": "Chat buyruqlarini o‘zgartirdi",
     "changedTheModesInThe": "Rejim ovoz berishidagi rejimlarni o‘zgartirdi",
     "changedA5v5Match": "5v5 matchni o‘zgartirdi",
     "sent": "Yubordi: {{cmd}}",
@@ -48,7 +49,8 @@
     "mutedAPlayer": "O‘yinchini mut qildi",
     "setFor": "{{cvar}} qiymatini {{value}} qilib o‘rnatdi (rejim: {{mode}})",
     "setTo": "{{cvar}} qiymatini {{value}} qilib o‘rnatdi",
-    "changedAModeSetting": "Rejim sozlamasini o‘zgartirdi"
+    "changedAModeSetting": "Rejim sozlamasini o‘zgartirdi",
+    "madeAChange": "O‘zgartirish kiritdi"
   },
   "controlRoute": {
     "serviceUrl": "Service URL",

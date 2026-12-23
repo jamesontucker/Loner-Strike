@@ -12,21 +12,25 @@
   "facing": "{{xyz}} · rivolto a {{degrees}}°",
   "getMap": "Scarica la mappa",
   "groups": {
-    "create": {
-      "label": "Crea",
-      "blurb": "Costruisci le tue mappe, modalità di gioco, creature e plugin."
+    "studios": {
+      "label": "Studi",
+      "blurb": "Crea mappe, modalità di gioco, armi, classi, creature e plugin tutti tuoi."
     },
-    "mapTools": {
-      "label": "Strumenti per le mappe",
-      "blurb": "Prepara qualsiasi mappa per bot e giocatori: sistema quello che manca, insegnala ai bot, dai un nome alle zone, crea il suo radar."
+    "testFix": {
+      "label": "Prova e correggi",
+      "blurb": "Fai provare ai bot una mappa o una modalità, e correggi cosa manca o dove si bloccano."
     },
-    "personalize": {
+    "mapExtras": {
+      "label": "Extra delle mappe",
+      "blurb": "Dai un nome alle zone di una mappa, crea piani per i suoi bot, crea il suo radar, esplorala e sfoglia texture e modelli."
+    },
+    "watching": {
+      "label": "Guarda",
+      "blurb": "Guarda le partite dei bot registrate e le tue demo."
+    },
+    "customize": {
       "label": "Personalizza",
-      "blurb": "Rendi tuo il gioco: il tuo mirino e i tuoi tasti, chi sono i bot, il tuo spray."
-    },
-    "watch": {
-      "label": "Guarda e analizza",
-      "blurb": "Esplora le mappe, guarda partite dei bot e demo, sfoglia texture e modelli."
+      "blurb": "Rendi il gioco tuo: mirino e tasti, chi sono i bot, il tuo spray."
     },
     "share": {
       "label": "Condividi",
@@ -70,6 +74,18 @@
       "label": "Studio delle modalità",
       "blurb": "Crea una modalità di gioco con nodi e fili, poi provala con i bot e guardala in azione."
     },
+    "weapons": {
+      "label": "Studio delle armi",
+      "blurb": "Crea armi, oggetti e power-up, e provali in un poligono 3D."
+    },
+    "skins": {
+      "label": "Studio delle skin",
+      "blurb": "Un aspetto tutto tuo per armi, modelli dei giocatori e mani: immagini, colori e adesivi, visti dal vivo in 3D."
+    },
+    "classes": {
+      "label": "Studio delle classi",
+      "blurb": "Crea i tuoi tipi di giocatore, come uno Scout o un Tank, per qualsiasi modalità di gioco."
+    },
     "creatures": {
       "label": "Studio delle creature",
       "blurb": "Crea le creature che le modalità ti lanciano contro: zombie, alieni, torrette e boss, con le loro ondate."
@@ -84,7 +100,7 @@
     },
     "health": {
       "label": "Simulatore mappe",
-      "blurb": "I bot giocano una partita su una mappa per qualche minuto; un report mostra dove combattono, cadono, si bloccano o non vanno mai."
+      "blurb": "I bot giocano una partita intera lontano dai tuoi occhi, e un report mostra dove combattono, cadono, si bloccano o non vanno mai. «Prova in gioco» è quando ci giochi tu."
     },
     "navfix": {
       "label": "Correttore nav",
@@ -94,9 +110,13 @@
       "label": "Callout",
       "blurb": "Dai un nome alle zone di una mappa, così i bot dicono dove si trovano e capiscono dove intendi tu."
     },
+    "tactics": {
+      "label": "Tattiche",
+      "blurb": "Crea piani per una mappa: chi va dove, quando aspetta, cosa lancia. I bot li eseguono."
+    },
     "radar": {
       "label": "Creatore di radar",
-      "blurb": "Crea il radar (overview) di una mappa: l'immagine dall'alto che vedono gli spettatori e chi guarda via HLTV, disegnata dalla mappa."
+      "blurb": "Crea il radar di una mappa (la sua overview): l'immagine dall'alto che vedono gli spettatori e chi guarda via HLTV, disegnata dalla mappa."
     },
     "playercfg": {
       "label": "Mirino e config",
@@ -133,6 +153,10 @@
     "balance": {
       "label": "Bilanciamento modalità",
       "blurb": "I bot giocano una modalità più volte a ogni livello; vedi quale squadra vince di più, e di quanto."
+    },
+    "botchat": {
+      "label": "Chat dei bot",
+      "blurb": "Cosa dicono i bot: sfoglia ogni frase, disattiva quelle che vuoi e scrivi le tue, con chi le dice e quando."
     }
   },
   "replaysComeMapSimulator": "I replay vengono dal Simulatore mappe: i bot giocano una mappa e tu guardi dove sono andati.",

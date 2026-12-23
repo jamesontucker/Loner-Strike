@@ -1,0 +1,193 @@
+{
+  "title": "Atsisiuntimai",
+  "button": "Atsisiuntimai",
+  "buttonLabel_one": "Atsisiuntimai: vyksta {{count}}, {{pct}} %",
+  "buttonLabel_few": "Atsisiuntimai: vyksta {{count}}, {{pct}} %",
+  "buttonLabel_other": "Atsisiuntimai: vyksta {{count}}, {{pct}} %",
+  "buttonWaiting": "Atsisiuntimai: laukiama kito bandymo",
+  "close": "Uždaryti",
+  "pause": "Pristabdyti",
+  "resume": "Tęsti",
+  "pausing": "Stabdoma…",
+  "resuming": "Tęsiama…",
+  "pauseAll": "Pristabdyti visus",
+  "resumeAll": "Tęsti visus",
+  "cancel": "Atšaukti atsisiuntimą",
+  "cancelling": "Atšaukiama…",
+  "cancelAsk": "{{name}}: atšaukti atsisiuntimą? Kas jau atsisiųsta ({{got}} iš {{size}}), bus ištrinta, o funkcija išsijungs. Įjunk ją vėl, kad atsisiųstum nuo pradžių.",
+  "pausedAt": "Pristabdyta ties {{pct}} %",
+  "of": "{{pct}} % iš {{size}}",
+  "starting": "Pradedama…",
+  "paused": "Pristabdyta",
+  "retrying": "Ryšys nutrūko. Bandoma dar kartą…",
+  "lowSpace": "Pristabdyta: trūksta vietos. Reikia {{need}} laisvos vietos ({{place}}), yra {{free}}. Atlaisvink vietos, ir atsisiuntimas tęsis savaime.",
+  "lowSpaceShort": "Pristabdyta: trūksta vietos",
+  "waitingRetry": "Laukiama kito bandymo: {{list}}",
+  "note": "Atsisiuntimai tęsiasi savaime, kol Loner-Strike atidaryta, o kitą kartą ją atidarius tęsiami ten, kur sustojo.",
+  "manage": "Atsisiuntimai ir funkcijos",
+  "nothing": "Niekas nesisiunčia.",
+  "failed": "Nepavyko pakeisti atsisiuntimų.",
+  "what": {
+    "ai": "DI pokalbiai",
+    "speech": "kalbos atpažinimo modelis",
+    "orders": "įsakymų modelis",
+    "live": "gyvų frazių balso modelis"
+  },
+  "page": {
+    "title": "Atsisiuntimai ir funkcijos",
+    "note": "Viskas, ką Loner-Strike atsisiunčia šiam kompiuteriui, vienoje vietoje. Tavo žaidimas ir tavo serveriai čia tai naudoja bendrai.",
+    "machine": "Šis kompiuteris: gijos – {{cores}} · atmintis – {{ram}}",
+    "machineGpu": "Šis kompiuteris: gijos – {{cores}} · atmintis – {{ram}} · {{gpu}}",
+    "noCard": "nėra tinkamos vaizdo plokštės",
+    "loadFailed": "Nepavyko įkelti atsisiuntimų. Bandyk dar kartą po akimirkos.",
+    "runFull": "Atlikti pilną sąranką",
+    "autoOn": "Įjungti funkcijas, kai baigiamas jų atsisiuntimas",
+    "autoOnNote": "Kai išjungta, jos atsisiunčiamos ir laukia, kol jas įjungsi skiltyje „Žaisti › Botai › DI ir balsas“.",
+    "switchesIn": "Įjunk, išjunk ir keisk jų nustatymus skiltyje <bots>„Žaisti › Botai › DI ir balsas“</bots>.",
+    "downloaded": "Atsisiųsta",
+    "notDownloaded": "Neatsisiųsta",
+    "downloading": "Atsisiunčiama… {{pct}} %",
+    "unpacking": "Išpakuojama…",
+    "download": "Atsisiųsti",
+    "downloadSize": "Atsisiųsti {{size}}",
+    "remove": "Pašalinti",
+    "removing": "Šalinama…",
+    "starting": "Pradedama…",
+    "switching": "Perjungiama…",
+    "saving": "Saugoma…",
+    "ai": "DI pokalbiai",
+    "aiNote": "Pokalbiai su DI: botai atsako kaip tikri žaidėjai ir supranta, ko jų prašai.",
+    "aiRemoveAsk": "Pašalinti {{name}} ({{size}}) iš šio kompiuterio? DI pokalbiai bus išjungti, kol vėl atsisiųsi.",
+    "speech": "Kalbos atpažinimo modelis",
+    "speechNote": "Funkcijai „Kalbėtis su botais“ ir balso komandoms tavo serveriuose čia.",
+    "speechRemoveAsk": "Pašalinti kalbos atpažinimo modelį? Balso komandos išsijungs visuose serveriuose čia, kaip ir „Kalbėtis su botais“.",
+    "orders": "Įsakymų modelis",
+    "ordersNote": "Atsisiunčiamas kartu su DI pokalbiais arba kalbos atpažinimo modeliu: botai supranta įsakymus, kad ir kaip jie suformuluoti.",
+    "ordersRemoveAsk": "Pašalinti įsakymų modelį ({{size}})? Botai vis tiek vykdys žinomus įsakymus.",
+    "pack": "Botų balsų paketas",
+    "packNote": "Botų balsai. Jis taip pat atsisiunčiamas savaime, kai pirmą kartą hostini žaidimą.",
+    "packNotYet": "Dar neprieinamas",
+    "live": "Gyvų frazių balso modelis",
+    "liveNote": "Kuria frazes, kurių balsų pakete nėra, paties boto balsu. Veikia tik tada, kai žaidimas hostinamas čia.",
+    "liveRemoveAsk": "Pašalinti balso modelį ({{size}})? Gyvos frazės išsijungs. Balsų paketas liks.",
+    "kept": "Modai ir žemėlapiai, laikomi įdiegimui iš naujo",
+    "keptNote": "Kad įdiegiant iš naujo jų nereikėtų vėl atsisiųsti.",
+    "light": "Lengvas",
+    "full": "Pilnas",
+    "base": "Base",
+    "small": "Small",
+    "big": "Big",
+    "size": "{{name}} {{size}}"
+  },
+  "fit": {
+    "rec": "Rekomenduojama šiam kompiuteriui",
+    "ok": "Veikia šiame kompiuteryje",
+    "slow": "Lėtai veikia šiame kompiuteryje"
+  },
+  "fitWhy": {
+    "card": "Geriausia su vaizdo plokšte",
+    "apple": "Veikia lusto grafikoje",
+    "measured": "Pagal matavimus šiame kompiuteryje",
+    "memory": "Mac kompiuteryje reikia 16 GB atminties",
+    "small-card": "Vaizdo plokštėje tam per mažai atminties",
+    "no-card": "Reikia tinkamos vaizdo plokštės"
+  },
+  "linkGetMore": "DI funkcijos ir kiti atsisiuntimai: „Atsisiuntimai ir funkcijos“",
+  "linkBots": "Atsisiuntimai, dydžiai ir šalinimas: „Nustatymai › Atsisiuntimai ir funkcijos“",
+  "specs": {
+    "needs": "Ko reikia:",
+    "here": {
+      "rec": "Gerai veikia šiame kompiuteryje:",
+      "ok": "Veikia šiame kompiuteryje:",
+      "slow": "Lėtai veikia šiame kompiuteryje:",
+      "no": "Šiame kompiuteryje neveiks:"
+    },
+    "why": {
+      "measured": "įsakymas čia užtruko {{ms}} ms.",
+      "card": "veikia vaizdo plokštėje ({{gpu}}).",
+      "cpu": "veikia procesoriuje (gijų: {{cores}}).",
+      "few-threads": "gijų: {{cores}}, todėl šiek tiek lėčiau.",
+      "apple": "Apple lustas su 16 GB jį paleidžia greitai.",
+      "not-measured": "jis pasirenkamas, kai mažasis čia pasileidžia ir parodo, kad pakankamai greitas.",
+      "fits": "gijų: {{cores}}, atminties: {{ram}}.",
+      "full-fits": "čia veikia ir „Pilnas“, kuris kalba geriau.",
+      "below-min": "gijų: {{cores}}, atminties: {{ram}} – mažiau, nei reikia.",
+      "near-min": "gijų: {{cores}}, atminties: {{ram}}: užtenka, nors šiek tiek mažiau nei rekomenduojama.",
+      "any": "nieko nevykdoma, frazės sukurtos iš anksto.",
+      "no-avx2": "procesorius neturi AVX2 (Intel iki 2013 m., AMD iki 2015 m.).",
+      "live": {
+        "measured": "čia sukurta frazė spėjo laiku.",
+        "apple": "Apple lustas su 16 GB sukuria frazę maždaug per pusę sekundės.",
+        "memory": "Mac kompiuteriui tam reikia 16 GB atminties.",
+        "card": "{{gpu}} turi tam vietos.",
+        "small-card": "{{gpu}} turi tam per mažai savos atminties; procesoriuje frazė užtrunka apie 5 s.",
+        "no-card": "nėra tinkamos vaizdo plokštės; procesoriuje frazė užtrunka apie 5 s.",
+        "measuredSlow": "čia sukurta frazė užtruko ilgiau nei 3 s, todėl botai sako paketo frazes, o likusias rašo."
+      }
+    },
+    "more": "Minimalūs, rekomenduojami ir lėtesni kompiuteriai",
+    "min": "Minimalūs:",
+    "rec": "Rekomenduojami:",
+    "weaker": "Lėtesniame kompiuteryje:",
+    "measured": "Išmatuota su:",
+    "estimated": "(įvertinta pagal matavimus)",
+    "feature": {
+      "orders_small": {
+        "name": "Įsakymų supratimas (mažas)",
+        "short": "Veikia daugelyje kompiuterių. Vaizdo plokštė pagreitina, bet nebūtina.",
+        "min": "Procesorius su AVX2 (Intel nuo 2013 m., AMD nuo 2015 m.), 2 laisvos gijos ir 4 GB atminties; 0,4 GB disko. Vaizdo plokštės nereikia.",
+        "rec": "4 gijos ir 8 GB arba bet kuri vaizdo plokštė su 1 GB laisvos atminties: įsakymai suprantami gerokai greičiau nei per pusę sekundės.",
+        "weaker": "Įsakymas, kuris nesuprantamas per 1,5 s, perduodamas paties žaidimo frazių atpažintuvui, todėl paprasti įsakymai, pvz., „hold B“ ar „rush A“, vis tiek veikia. Be AVX2 visus įsakymus skaito frazių atpažintuvas."
+      },
+      "orders_big": {
+        "name": "Įsakymų supratimas (didelis)",
+        "short": "Supranta daugiau. Geriausia su vaizdo plokšte, turinčia 2 GB laisvos atminties, arba Apple lustu su 16 GB.",
+        "minDisk": "Procesorius su AVX2, 4 gijos ir 8 GB atminties; {{disk}} disko.",
+        "rec": "Vaizdo plokštė su 2 GB laisvos atminties (apie 40 ms įsakymui) arba Apple lustas su 16 GB. Tik procesoriuje užtrunka nuo 0,6 iki 1,3 s.",
+        "weaker": "Jis pasirenkamas tik ten, kur atsako maždaug per sekundę; kitur naudojamas mažasis, o per 1,5 s nesuprastas įsakymas perduodamas frazių atpažintuvui."
+      },
+      "ai_light": {
+        "name": "DI pokalbiai (Lengvas)",
+        "short": "Veikia daugelyje pastarojo dešimtmečio kompiuterių: 4 gijos ir 8 GB atminties.",
+        "min": "4 procesoriaus gijos ir 8 GB atminties (veikdamas naudoja apie 1,2–1,6 GB); 0,55 GB disko. Vaizdo plokštės nereikia: veikia bet kuriame 64 bitų procesoriuje ir pasirenka jam greičiausią versiją.",
+        "rec": "8 gijos: atsakymas maždaug per 1–2,5 s. Vaizdo plokštėje, kurioje yra tam vietos (Vulkan: NVIDIA, AMD ar Intel; apie 1 GB šalia gyvų frazių ir įsakymų modelio), – apie 0,2 s. Apple lustas atsako maždaug per dešimtąją sekundės dalį.",
+        "weaker": "Laiku neparuoštas atsakymas tampa parašyta fraze, todėl botai visada atsako; lėtesniame kompiuteryje parašytų frazių daugiau."
+      },
+      "ai_full": {
+        "name": "DI pokalbiai (Pilnas)",
+        "short": "Reikia galingo procesoriaus (12 gijų ir 16 GB atminties, rekomenduojama 16 gijų) arba vaizdo plokštės su maždaug 2 GB laisvos atminties.",
+        "min": "6 branduoliai / 12 gijų ir 16 GB atminties (veikdamas naudoja apie 2,7 GB); 1,3 GB disko. Vaizdo plokštės nereikia.",
+        "rec": "Vaizdo plokštė su maždaug 2 GB laisvos atminties šalia gyvų frazių ir įsakymų modelio: atsakymas maždaug per 0,25 s. Procesoriuje – 8 branduoliai / 16 gijų ir 16 GB ar daugiau: apie 1,5–3 s. Apple lustas atsako maždaug per 0,2 s.",
+        "weaker": "Turint mažiau nei 12 gijų ar 16 GB vis tiek veikia, bet atsakymai lėtesni ir daugiau jų tampa parašytomis frazėmis: tada geriau rinktis „Lengvas“."
+      },
+      "voices_pack": {
+        "name": "Botų balsai (balsų paketas)",
+        "short": "Veikia bet kuriame kompiuteryje: frazės sukurtos iš anksto.",
+        "minDisk": "Bet kuris kompiuteris; {{disk}} disko.",
+        "rec": "Bet kuris kompiuteris.",
+        "weaker": "Nėra ką vykdyti: frazės grojamos tokios, kokios yra."
+      },
+      "voices_live": {
+        "name": "Gyvos balso frazės",
+        "short": "Reikia vaizdo plokštės su 4 GB (rekomenduojama 6 GB) arba Apple lusto su 16 GB.",
+        "min": "Vaizdo plokštė su 4 GB savos atminties (NVIDIA, AMD ar Intel, per Vulkan) arba Apple M lustas su 16 GB; 2,3 GB disko.",
+        "rec": "Vaizdo plokštė su 6 GB ar daugiau: frazė maždaug per pusę sekundės (0,7 s mače su RTX 2080 Ti). Apple M lustas su 16 GB ar daugiau: apie 0,5 s.",
+        "weaker": "Procesoriuje frazė užtrunka apie 5 s – per lėtai, kad būtų sakoma gyvai: botai sako, kas yra balsų pakete, o likusias frazes rašo. Jei frazė čia užtrunka ilgiau nei 3 s, gyvos frazės savaime vėl išsijungia."
+      },
+      "speech_base": {
+        "name": "Kalbėtis su botais (Base)",
+        "short": "Veikia daugelyje kompiuterių: procesorius nuo 2015 m. (su AVX2).",
+        "min": "Procesorius su AVX2 (Intel nuo 2013 m., AMD nuo 2015 m.) ir 4 gijos; 0,15 GB disko. Vaizdo plokštės nereikia.",
+        "rec": "8 gijos ar daugiau: trumpa frazė išgirstama maždaug per 0,25–0,4 s. Su vaizdo plokšte (Vulkan: NVIDIA, AMD ar Intel) – maždaug per dešimtąją sekundės dalį.",
+        "weaker": "Su mažiau gijų tai, ką pasakei, pasirodo vėliau (apie 0,7 s su 2). Be AVX2 neveikia: įsakymus rašyk."
+      },
+      "speech_small": {
+        "name": "Kalbėtis su botais (Small)",
+        "short": "Teisingai išgirsta daugiau žodžių. Reikia 16 gijų (rekomenduojama 24) arba vaizdo plokštės.",
+        "min": "16 procesoriaus gijų su AVX2; 0,2 GB disko.",
+        "rec": "Vaizdo plokštė (Vulkan: NVIDIA, AMD ar Intel): trumpa frazė maždaug per 0,1 s (0,3 s mače, įskaitant frazės pabaigą). Procesoriuje, su 24 gijomis ar daugiau: apie 0,7 s.",
+        "weaker": "Turint mažiau nei 16 gijų, frazė išgirstama maždaug per 2 s: tada geriau rinktis „Base“."
+      }
+    }
+  }
+}

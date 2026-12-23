@@ -1,0 +1,30 @@
+{
+  "map": {
+    "title": "Kde se to stalo",
+    "yourDeaths": "Vaše smrti",
+    "theirDeaths": "Jejich smrti",
+    "noMap": "Mapa trenéra potřebuje ve tvé hře mapu {{map}}.",
+    "loading": "Načítání mapy trenéra…",
+    "death": "Kolo {{round}}, {{t}} s: {{by}} zabíjí {{of}}",
+    "pin": "Poznámka {{n}}",
+    "label": "Mapa trenéra pro {{map}}: vaše smrti, jejich smrti a kam ukazují trenérovy poznámky",
+    "drawing": "Kreslení mapy…",
+    "noPicture": "Obrázek mapy nejde nakreslit; smrti a poznámky jsou ale vidět."
+  },
+  "words": {
+    "writing": "Trenér to sepisuje…",
+    "written": "Sepsaná poznámka"
+  },
+  "half": {
+    "title": "Poločas: trenér",
+    "score": "{{us}} : {{them}} po {{round}} kolech",
+    "kind": {
+      "keep": "Funguje",
+      "cost": "Škodí",
+      "try": "Další poločas",
+      "later": "Až budete zase za {{side}}"
+    },
+    "none": "V prvním poločase nic nevyčnívalo.",
+    "what": "Z toho, co se stalo v prvním poločase: peníze, smrti, trady, jejich planty a vaše plány."
+  }
+}

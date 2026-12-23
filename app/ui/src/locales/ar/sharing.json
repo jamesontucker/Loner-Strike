@@ -34,6 +34,7 @@
     "acceptedAnInvite": "قبول دعوة",
     "madeAnInviteForA": "إنشاء دعوة لمشرف",
     "typedInTheConsole": "كتابة في الكونسول: {{command}}",
+    "changedTheChatCommands": "تغيير أوامر الدردشة",
     "changedTheModesInThe": "تغيير الأوضاع في تصويت الوضع",
     "changedA5v5Match": "تغيير مباراة 5 ضد 5",
     "sent": "إرسال {{cmd}}",
@@ -56,7 +57,8 @@
     "mutedAPlayer": "كتم لاعب",
     "setFor": "ضبط {{cvar}} على {{value}} للوضع {{mode}}",
     "setTo": "ضبط {{cvar}} على {{value}}",
-    "changedAModeSetting": "تغيير إعداد وضع"
+    "changedAModeSetting": "تغيير إعداد وضع",
+    "madeAChange": "إجراء تغيير"
   },
   "controlRoute": {
     "serviceUrl": "Service URL",

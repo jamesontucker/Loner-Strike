@@ -1131,8 +1131,8 @@
     },
     "player~give_weapon": {
       "title": "Beri senjata",
-      "help": "Memberi pemain yang hidup senjata dan peluru simpanan. Tiada kesan untuk pemain yang mati, atau yang sudah ada senjata itu (debugger menandakannya). Nama senjata boleh disambung dengan wayar (contohnya dari jadual data): ak47, deagle, knife...",
-      "more": "Memberi senjata bersama peluru simpanan. Pemain yang sudah ada senjata dalam slot itu tetap mendapatnya; guna “Lucut senjata” dahulu untuk loadout yang bersih.",
+      "help": "Memberi pemain yang hidup senjata dan peluru simpanan: senjata asal game, atau senjata tersuai dari Studio senjata (lsw:nama). Tiada kesan untuk pemain yang mati, atau yang sudah ada senjata asal itu (debugger menandakan kedua-duanya). Nama senjata boleh disambung dengan wayar (contohnya dari jadual data): ak47, deagle, knife, lsw:plasma_rifle...",
+      "more": "Senjata asal game diberi bersama “Peluru simpanan”. Senjata yang dia sudah ada tidak diberi lagi: game hanya menambah satu magazin ke peluru simpanannya, jika ada ruang, sama seperti mengutip senjata yang sama. Senjata lain untuk slot yang sama tetap diberi, jadi dia membawa kedua-duanya: guna “Lucut senjata” dahulu untuk loadout yang bersih. Bot tidak diberi senjata yang tetapan botnya tidak benarkan. Senjata tersuai (lsw:nama, perlukan plugin Studio senjata di server) mengambil slotnya: apa yang ada di situ dijatuhkan, dan ia datang dengan magazin dan peluru simpanannya sendiri dari Studio senjata (“Peluru simpanan” tidak digunakan); yang sudah ada ditukar dengan yang baharu.",
       "example": "Apabila pemain spawn, “Beri senjata” berjalan.",
       "in": {
         "exec": {
@@ -9072,7 +9072,7 @@
     },
     "bots~goal": {
       "title": "Bot: Matlamat",
-      "help": "Memberi bot sesuatu untuk dibuat pada sebuah entity: pertahankan atau tawan, guna (tahan USE), loot, atau pergi dan bertahan di situ, dengan keutamaan (0-100), selama beberapa saat, dalam satu jejari. Pengaruh personaliti: 0 mereka patuh sepenuhnya; 50 seperti biasa; 100 personaliti dan kemahiran setiap bot yang menentukan (bot yang berhati-hati mungkin menolak tugas berisiko, bot yang lambat bermula kemudian).",
+      "help": "Memberi bot sesuatu untuk dibuat pada sebuah entity: pertahankan atau tawan, guna (tahan USE), loot, atau pergi dan bertahan di situ, dengan keutamaan (0-100), selama beberapa saat, dalam satu jejari. Atau buru seorang pemain: sambungkan pemain itu ke “Pada”, dan bot mengejarnya ke mana sahaja dia pergi (yang diburu, jika ia bot, tidak memburu dirinya sendiri). Pengaruh personaliti: 0 bot patuh sepenuhnya; 50 seperti biasa; 100 personaliti dan kemahiran setiap bot yang menentukan (bot yang berhati-hati mungkin menolak tugas berisiko, bot yang lambat bermula kemudian).",
       "example": "Apabila round bermula, “Bot: Matlamat” berjalan.",
       "in": {
         "exec": {
@@ -9122,14 +9122,14 @@
         },
         "kind": {
           "label": "Matlamat",
-          "help": "Pilih satu: Pertahankan, Tawan, Guna, Loot, Pergi dan bertahan di situ, Buru (pemain atau makhluk, ke mana sahaja ia pergi).",
+          "help": "Pilih satu: Pertahankan, Tawan, Guna, Loot, Pergi dan bertahan di situ, Buru (seorang pemain, ke mana sahaja dia pergi).",
           "choices": {
             "defend": "Pertahankan",
             "capture": "Tawan",
             "use": "Guna",
             "loot": "Loot",
             "go_hold": "Pergi dan bertahan di situ",
-            "hunt": "Buru (pemain atau makhluk, ke mana sahaja ia pergi)"
+            "hunt": "Buru (seorang pemain, ke mana sahaja dia pergi)"
           }
         },
         "prio": {
@@ -9186,21 +9186,22 @@
         },
         "kind": {
           "label": "Matlamat",
-          "help": "Pilih satu: Semua, Pertahankan, Tawan, Guna, Loot, Pergi dan bertahan.",
+          "help": "Pilih satu: Semua, Pertahankan, Tawan, Guna, Loot, Pergi dan bertahan, Buru.",
           "choices": {
             "0": "Semua",
             "defend": "Pertahankan",
             "capture": "Tawan",
             "use": "Guna",
             "loot": "Loot",
-            "go_hold": "Pergi dan bertahan"
+            "go_hold": "Pergi dan bertahan",
+            "hunt": "Buru"
           }
         }
       }
     },
     "bots~offer": {
       "title": "Bot: Tawaran",
-      "help": "Memberitahu bot sesuatu di sini boleh dibeli atau diguna dengan harga (perk, meja upgrade, kotak misteri, perangkap, tempat turret); mereka mengambilnya seperti manusia, apabila mampu dan keadaan tenang. Pengaruh personaliti: 0 mereka patuh sepenuhnya; 50 seperti biasa; 100 personaliti dan kemahiran setiap bot yang menentukan (bot yang berhati-hati mungkin menolak tugas berisiko, bot yang lambat bermula kemudian).",
+      "help": "Memberitahu bot sesuatu di sini boleh dibeli atau diguna dengan harga (perk, meja upgrade, kotak misteri, perangkap, tempat turret); bot mengambilnya seperti manusia, apabila mampu dan keadaan tenang. Atau sesuatu untuk ditekan E, atau pickup yang dilalui (tanpa harga: darah bila cedera, senjata bila tiada senjata utama, yang lain mengikut pemberatnya). Pengaruh personaliti: 0 bot patuh sepenuhnya; 50 seperti biasa; 100 personaliti dan kemahiran setiap bot yang menentukan (bot yang berhati-hati mungkin menolak tugas berisiko, bot yang lambat bermula kemudian).",
       "example": "Apabila round bermula, “Bot: Tawaran” berjalan.",
       "in": {
         "exec": {
@@ -9467,6 +9468,53 @@
             "greedy": "Tamak",
             "skilled": "Mahir",
             "novice": "Baru belajar"
+          }
+        }
+      }
+    },
+    "bot~say": {
+      "title": "Bot cakap di chat",
+      "help": "Membuat bot menyebut satu ayat dalam chat, kepada semua orang atau pasukannya sahaja. Sambungkan “Teks” dari “Format teks” atau pemboleh ubah untuk membinanya; “Nilai” yang disambung diletak selepas teks. Tiada kesan untuk pemain manusia. “Disebut” ialah tidak jika ayat tidak dihantar (chat bot dimatikan, atau terlalu banyak ayat serentak).",
+      "more": "Ayat itu keluar bersama chat lain bot itu, jadi ia disebut sekejap kemudian, dan bot yang mati bercakap seperti pemain yang mati. Paling panjang 120 aksara; arahan chat dan kod warna tidak akan lepas. Tetapan chat bot host dikira: jika ia ditutup, bot tidak menyebut apa-apa.",
+      "cost": "Setiap bot menyebut paling kerap satu ayat setiap 1.5 saat, dan semua bot bersama 5 serentak dan kemudian satu sesaat. Lebih daripada itu tidak disebut. Selepas “Pemain chat”, semak pemain itu bukan bot, atau bot akan membalas satu sama lain.",
+      "example": "Apabila pemain spawn, “Bot cakap di chat” berjalan dan hasilnya dicetak.",
+      "in": {
+        "exec": {
+          "help": "Menjalankan node ini."
+        },
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: pemain. Perlu wayar."
+        },
+        "text": {
+          "label": "Teks",
+          "help": "Ayat untuk disebut. Biarkan kosong untuk guna tetapan."
+        },
+        "value": {
+          "label": "Nilai",
+          "help": "Nilai itu. Pilihan."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Diteruskan selepas siap."
+        },
+        "said": {
+          "label": "Disebut",
+          "help": "Ya jika ayat itu sedang dihantar."
+        }
+      },
+      "params": {
+        "text": {
+          "label": "Teks",
+          "help": "Teks: huruf, digit, space dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
+        },
+        "chat": {
+          "label": "Chat",
+          "help": "Pilih satu: Semua orang, Pasukannya.",
+          "choices": {
+            "all": "Semua orang",
+            "team": "Pasukannya"
           }
         }
       }
@@ -19146,7 +19194,7 @@
         },
         "start": {
           "label": "Indeks mula",
-          "help": "Nombor dari 0 hingga 7."
+          "help": "Nombor dari 0 hingga 31."
         }
       }
     },
@@ -19899,6 +19947,1436 @@
             "break": "Kaca pecah",
             "lambda": "Lambda"
           }
+        }
+      }
+    },
+    "wpn~on_fire": {
+      "title": "Bila senjata tersuai menembak",
+      "help": "Berjalan apabila senjata tersuai (Studio senjata) melepaskan tembakan: penembak, nama senjata, dan dari mana tembakan keluar dan ke mana ia pergi. Biarkan nama senjata kosong untuk mana-mana senjata.",
+      "example": "“Bila senjata tersuai menembak” mencetak apa yang diberinya ke konsol server.",
+      "out": {
+        "then": {
+          "help": "Diteruskan selepas siap."
+        },
+        "player": {
+          "label": "Penembak",
+          "help": "Penembak: pemain."
+        },
+        "weapon": {
+          "label": "Senjata",
+          "help": "Senjata: teks."
+        },
+        "pos": {
+          "label": "Muncung",
+          "help": "Muncung: kedudukan atau arah (X, Y, Z)."
+        },
+        "dir": {
+          "label": "Arah aim",
+          "help": "Arah aim: kedudukan atau arah (X, Y, Z)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Nama senjata",
+          "help": "Nama, seperti yang dikenali map atau game (huruf, digit, _ . -)."
+        }
+      }
+    },
+    "wpn~on_alt_fire": {
+      "title": "Bila senjata tersuai tembak alt",
+      "help": "Berjalan apabila tembak alt senjata tersuai (butang kanan) digunakan: ke mana pemegangnya aim dan siapa di situ.",
+      "example": "“Bila senjata tersuai tembak alt” mencetak apa yang diberinya ke konsol server.",
+      "out": {
+        "then": {
+          "help": "Diteruskan selepas siap."
+        },
+        "player": {
+          "label": "Pemain",
+          "help": "Pemain itu."
+        },
+        "weapon": {
+          "label": "Senjata",
+          "help": "Senjata: teks."
+        },
+        "pos": {
+          "label": "Kedudukan aim",
+          "help": "Kedudukan aim: kedudukan atau arah (X, Y, Z)."
+        },
+        "target": {
+          "label": "Yang di-aim",
+          "help": "Yang di-aim: entity (benda dalam map)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Nama senjata",
+          "help": "Nama, seperti yang dikenali map atau game (huruf, digit, _ . -)."
+        }
+      }
+    },
+    "wpn~on_hit": {
+      "title": "Bila senjata tersuai kena sasaran",
+      "help": "Berjalan apabila peluru, projektil atau rantai senjata tersuai kena pemain atau apa sahaja yang boleh menerima kerosakan.",
+      "example": "“Bila senjata tersuai kena sasaran” mencetak apa yang diberinya ke konsol server.",
+      "out": {
+        "then": {
+          "help": "Diteruskan selepas siap."
+        },
+        "player": {
+          "label": "Penembak",
+          "help": "Penembak: pemain."
+        },
+        "weapon": {
+          "label": "Senjata",
+          "help": "Senjata: teks."
+        },
+        "victim": {
+          "label": "Yang kena",
+          "help": "Yang kena: entity (benda dalam map)."
+        },
+        "pos": {
+          "label": "Kedudukan kena",
+          "help": "Kedudukan kena: kedudukan atau arah (X, Y, Z)."
+        },
+        "damage": {
+          "label": "Kerosakan",
+          "help": "Kerosakan: nombor."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Nama senjata",
+          "help": "Nama, seperti yang dikenali map atau game (huruf, digit, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_land": {
+      "title": "Bila projektil mendarat",
+      "help": "Berjalan apabila projektil senjata tersuai meletup (bila kena, fius, letupan jarak jauh): di mana, normal permukaan, dan apa yang dikenanya.",
+      "example": "“Bila projektil mendarat” mencetak apa yang diberinya ke konsol server.",
+      "out": {
+        "then": {
+          "help": "Diteruskan selepas siap."
+        },
+        "player": {
+          "label": "Pemilik",
+          "help": "Pemilik: pemain."
+        },
+        "weapon": {
+          "label": "Senjata",
+          "help": "Senjata: teks."
+        },
+        "proj": {
+          "label": "Projektil",
+          "help": "Projektil: entity (benda dalam map)."
+        },
+        "pos": {
+          "label": "Kedudukan",
+          "help": "Kedudukan itu."
+        },
+        "normal": {
+          "label": "Normal",
+          "help": "Normal: kedudukan atau arah (X, Y, Z)."
+        },
+        "hit": {
+          "label": "Yang kena",
+          "help": "Yang kena: entity (benda dalam map)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Nama senjata",
+          "help": "Nama, seperti yang dikenali map atau game (huruf, digit, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_touch": {
+      "title": "Bila projektil sentuh pemain",
+      "help": "Berjalan apabila projektil senjata tersuai menyentuh pemain (sebelum ia meletup, melekat atau menembusi).",
+      "example": "“Bila projektil sentuh pemain” mencetak apa yang diberinya ke konsol server.",
+      "out": {
+        "then": {
+          "help": "Diteruskan selepas siap."
+        },
+        "player": {
+          "label": "Pemilik",
+          "help": "Pemilik: pemain."
+        },
+        "weapon": {
+          "label": "Senjata",
+          "help": "Senjata: teks."
+        },
+        "proj": {
+          "label": "Projektil",
+          "help": "Projektil: entity (benda dalam map)."
+        },
+        "victim": {
+          "label": "Yang disentuh",
+          "help": "Yang disentuh: entity (benda dalam map)."
+        },
+        "pos": {
+          "label": "Kedudukan",
+          "help": "Kedudukan itu."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Nama senjata",
+          "help": "Nama, seperti yang dikenali map atau game (huruf, digit, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_bounce": {
+      "title": "Bila projektil melantun",
+      "help": "Berjalan setiap kali projektil senjata tersuai melantun (atau peluru memantul).",
+      "example": "“Bila projektil melantun” mencetak apa yang diberinya ke konsol server.",
+      "out": {
+        "then": {
+          "help": "Diteruskan selepas siap."
+        },
+        "player": {
+          "label": "Pemilik",
+          "help": "Pemilik: pemain."
+        },
+        "weapon": {
+          "label": "Senjata",
+          "help": "Senjata: teks."
+        },
+        "proj": {
+          "label": "Projektil",
+          "help": "Projektil: entity (benda dalam map)."
+        },
+        "pos": {
+          "label": "Kedudukan",
+          "help": "Kedudukan itu."
+        },
+        "normal": {
+          "label": "Normal",
+          "help": "Normal: kedudukan atau arah (X, Y, Z)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Nama senjata",
+          "help": "Nama, seperti yang dikenali map atau game (huruf, digit, _ . -)."
+        }
+      }
+    },
+    "wpn~on_reload": {
+      "title": "Bila senjata tersuai reload",
+      "help": "Berjalan apabila senjata tersuai mula reload, atau kekunci reloadnya ditekan (dengan kuasa reload).",
+      "example": "“Bila senjata tersuai reload” mencetak apa yang diberinya ke konsol server.",
+      "out": {
+        "then": {
+          "help": "Diteruskan selepas siap."
+        },
+        "player": {
+          "label": "Pemain",
+          "help": "Pemain itu."
+        },
+        "weapon": {
+          "label": "Senjata",
+          "help": "Senjata: teks."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Nama senjata",
+          "help": "Nama, seperti yang dikenali map atau game (huruf, digit, _ . -)."
+        }
+      }
+    },
+    "wpn~on_equip": {
+      "title": "Bila senjata tersuai dikeluarkan",
+      "help": "Berjalan apabila pemain mengeluarkan senjata tersuai.",
+      "example": "“Bila senjata tersuai dikeluarkan” mencetak apa yang diberinya ke konsol server.",
+      "out": {
+        "then": {
+          "help": "Diteruskan selepas siap."
+        },
+        "player": {
+          "label": "Pemain",
+          "help": "Pemain itu."
+        },
+        "weapon": {
+          "label": "Senjata",
+          "help": "Senjata: teks."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Nama senjata",
+          "help": "Nama, seperti yang dikenali map atau game (huruf, digit, _ . -)."
+        }
+      }
+    },
+    "wpn~on_kill": {
+      "title": "Bila senjata tersuai membunuh",
+      "help": "Berjalan apabila senjata tersuai membunuh: pembunuh, mangsa dan di mana mangsa jatuh.",
+      "example": "“Bila senjata tersuai membunuh” mencetak apa yang diberinya ke konsol server.",
+      "out": {
+        "then": {
+          "help": "Diteruskan selepas siap."
+        },
+        "player": {
+          "label": "Pembunuh",
+          "help": "Pembunuh: pemain."
+        },
+        "weapon": {
+          "label": "Senjata",
+          "help": "Senjata: teks."
+        },
+        "victim": {
+          "label": "Mangsa",
+          "help": "Mangsa: pemain."
+        },
+        "pos": {
+          "label": "Kedudukan",
+          "help": "Kedudukan itu."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Nama senjata",
+          "help": "Nama, seperti yang dikenali map atau game (huruf, digit, _ . -)."
+        }
+      }
+    },
+    "wpn~on_item": {
+      "title": "Bila item digunakan",
+      "help": "Berjalan apabila item Studio senjata diambil (item sentuh) atau digunakan dari poket (item bawa).",
+      "example": "“Bila item digunakan” mencetak apa yang diberinya ke konsol server.",
+      "out": {
+        "then": {
+          "help": "Diteruskan selepas siap."
+        },
+        "player": {
+          "label": "Pemain",
+          "help": "Pemain itu."
+        },
+        "weapon": {
+          "label": "Item",
+          "help": "Item: teks."
+        },
+        "used": {
+          "label": "Diguna dari poket",
+          "help": "Diguna dari poket: ya atau tidak."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Nama senjata",
+          "help": "Nama, seperti yang dikenali map atau game (huruf, digit, _ . -)."
+        }
+      }
+    },
+    "wpn~on_bought": {
+      "title": "Bila senjata tersuai dibeli",
+      "help": "Berjalan apabila pemain atau bot membeli senjata atau item tersuai (Studio senjata): dari menu senjata, konsol atau pembelian bot sendiri. Bukan pelurunya, dan bukan yang diberi atau dijumpai. Biarkan nama senjata kosong untuk mana-mana senjata.",
+      "example": "“Bila senjata tersuai dibeli” mencetak apa yang diberinya ke konsol server.",
+      "out": {
+        "then": {
+          "help": "Diteruskan selepas siap."
+        },
+        "player": {
+          "label": "Pemain",
+          "help": "Pemain itu."
+        },
+        "weapon": {
+          "label": "Senjata",
+          "help": "Namanya dalam Studio senjata, contohnya plasma_rifle."
+        },
+        "price": {
+          "label": "Harga",
+          "help": "Berapa yang dibayar (0 dalam mode yang senjatanya percuma)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Nama senjata",
+          "help": "Nama, seperti yang dikenali map atau game (huruf, digit, _ . -)."
+        }
+      }
+    },
+    "wpn~held": {
+      "title": "Dapatkan senjata tersuai dipegang",
+      "help": "Senjata tersuai (Studio senjata) di tangan pemain: namanya, contohnya plasma_rifle. Teks kosong untuk senjata asal game atau pemain yang mati.",
+      "example": "Apabila pemain spawn, “Dapatkan senjata tersuai dipegang” dibaca dan dicetak ke konsol server.",
+      "in": {
+        "player": {
+          "label": "Pemain",
+          "help": "Pemain itu. Perlu wayar."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Senjata",
+          "help": "Namanya dalam Studio senjata; kosong jika tiada."
+        }
+      }
+    },
+    "wpn~is_holding": {
+      "title": "Pegang senjata tersuai?",
+      "help": "Adakah senjata tersuai ini (Studio senjata) di tangan pemain? Biarkan senjata kosong untuk mana-mana senjata tersuai.",
+      "example": "Apabila pemain spawn, “Pegang senjata tersuai?” dibaca dan dicetak ke konsol server.",
+      "in": {
+        "player": {
+          "label": "Pemain",
+          "help": "Pemain itu. Perlu wayar."
+        },
+        "weapon": {
+          "label": "Senjata",
+          "help": "Senjata: teks. Biarkan kosong untuk guna tetapan."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Dipegang",
+          "help": "Dipegang: ya atau tidak."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Senjata",
+          "help": "Teks: huruf, digit, space dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
+        }
+      }
+    },
+    "wpn~has": {
+      "title": "Ada senjata tersuai?",
+      "help": "Adakah pemain membawa senjata tersuai ini (di tangan atau tidak), atau ada item ini dalam poketnya? Tidak untuk pemain yang mati.",
+      "example": "Apabila pemain spawn, “Ada senjata tersuai?” dibaca dan dicetak ke konsol server.",
+      "in": {
+        "player": {
+          "label": "Pemain",
+          "help": "Pemain itu. Perlu wayar."
+        },
+        "weapon": {
+          "label": "Senjata",
+          "help": "Senjata: teks. Biarkan kosong untuk guna tetapan."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Ada",
+          "help": "Ada: ya atau tidak."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Senjata",
+          "help": "Teks: huruf, digit, space dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
+        }
+      }
+    },
+    "wpn~take": {
+      "title": "Rampas senjata tersuai",
+      "help": "Merampas senjata tersuai daripada pemain (atau semua item itu yang dia ada); senjata lainnya kekal. “Dirampas” ialah tidak jika dia tiada senjata itu, dia mati, atau senjata tersuai tidak berjalan.",
+      "more": "Sambungkan “Dapatkan senjata tersuai dipegang” ke “Senjata” untuk merampas apa sahaja di tangannya. Untuk memberi satu, guna “Beri senjata”.",
+      "example": "Apabila pemain spawn, “Rampas senjata tersuai” berjalan dan hasilnya dicetak.",
+      "in": {
+        "exec": {
+          "help": "Menjalankan node ini."
+        },
+        "player": {
+          "label": "Pemain",
+          "help": "Pemain itu. Perlu wayar."
+        },
+        "weapon": {
+          "label": "Senjata",
+          "help": "Senjata: teks. Biarkan kosong untuk guna tetapan."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Diteruskan selepas siap."
+        },
+        "done": {
+          "label": "Dirampas",
+          "help": "Ya jika dia ada senjata itu dan kini sudah tiada."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Senjata",
+          "help": "Teks: huruf, digit, space dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
+        }
+      }
+    },
+    "wpn~menu": {
+      "title": "Buka menu senjata tersuai",
+      "help": "Membuka menu senjata tersuai untuk pemain, sama seperti menaip /weapons: senjata yang mode ini tawarkan kepada pasukannya. Pembelian tetap ikut peraturan mode (buy zone, masa beli, duit). “Dibuka” ialah tidak untuk bot, atau di mana mode tidak menawarkan apa-apa.",
+      "more": "Senjata yang ada dalam menu itu ialah senarai “Senjata tersuai” mode itu (panel mode, atau tab “Mode” dalam Studio senjata).",
+      "example": "Menaip /guns atau !guns membuka menu senjata tersuai: perkataan mode anda sendiri untuknya, dalam tetapan “Arahan chat”.",
+      "in": {
+        "exec": {
+          "help": "Menjalankan node ini."
+        },
+        "player": {
+          "label": "Pemain",
+          "help": "Pemain itu. Perlu wayar."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Diteruskan selepas siap."
+        },
+        "opened": {
+          "label": "Dibuka",
+          "help": "Ya jika menu dibuka."
+        }
+      }
+    },
+    "cls~on_chosen": {
+      "title": "Bila kelas dipilih",
+      "help": "Berjalan semasa kelas pemain (Studio kelas) dikenakan: pada setiap spawn dengan kelas (dipilih dari menu atau diberi oleh mode), pilihan atau penukar kelas yang berkesan serta-merta, dan “Tetapkan kelas” (serta-merta untuk pemain yang hidup, pada spawn seterusnya untuk yang mati). “Tetapkan kelas” dalam aliran ini menjalankannya sekali lagi. Biarkan nama kelas kosong untuk mana-mana kelas.",
+      "example": "“Bila kelas dipilih” mencetak apa yang diberinya ke konsol server.",
+      "out": {
+        "then": {
+          "help": "Diteruskan selepas siap."
+        },
+        "player": {
+          "label": "Pemain",
+          "help": "Pemain itu."
+        },
+        "class": {
+          "label": "Kelas",
+          "help": "Kelas: teks."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Nama kelas",
+          "help": "Nama, seperti yang dikenali map atau game (huruf, digit, _ . -)."
+        }
+      }
+    },
+    "cls~on_ability": {
+      "title": "Bila kebolehan digunakan",
+      "help": "Berjalan selepas pemain menggunakan salah satu kebolehan kelasnya (slot 1 hingga 16), dengan kekuncinya, oleh bot, atau dengan “Guna kebolehan”. Biarkan nama kelas kosong untuk mana-mana kelas.",
+      "example": "“Bila kebolehan digunakan” mencetak apa yang diberinya ke konsol server.",
+      "out": {
+        "then": {
+          "help": "Diteruskan selepas siap."
+        },
+        "player": {
+          "label": "Pemain",
+          "help": "Pemain itu."
+        },
+        "class": {
+          "label": "Kelas",
+          "help": "Kelas: teks."
+        },
+        "slot": {
+          "label": "Slot",
+          "help": "Slot: nombor."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Nama kelas",
+          "help": "Nama, seperti yang dikenali map atau game (huruf, digit, _ . -)."
+        }
+      }
+    },
+    "cls~set": {
+      "title": "Tetapkan kelas",
+      "help": "Menjadikan pemain kelas itu sekarang (nama dalam Studio kelas, contohnya medic): darah, kelajuan, model, senjata dan kebolehannya. Kelas kosong membuang kelasnya. “Siap” ialah tidak jika gm_classes tidak berjalan atau tiada kelas sebegitu.",
+      "example": "Apabila pemain spawn, “Tetapkan kelas” berjalan dan hasilnya dicetak.",
+      "in": {
+        "exec": {
+          "help": "Menjalankan node ini."
+        },
+        "player": {
+          "label": "Pemain",
+          "help": "Pemain itu. Perlu wayar."
+        },
+        "class": {
+          "label": "Kelas",
+          "help": "Kelas: teks. Biarkan kosong untuk guna tetapan."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Diteruskan selepas siap."
+        },
+        "done": {
+          "label": "Siap",
+          "help": "Siap: ya atau tidak."
+        }
+      },
+      "params": {
+        "class": {
+          "label": "Kelas",
+          "help": "Teks: huruf, digit, space dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
+        }
+      }
+    },
+    "cls~get": {
+      "title": "Dapatkan kelas",
+      "help": "Kelas pemain sekarang (namanya, contohnya medic), atau teks kosong jika tiada.",
+      "example": "Apabila pemain spawn, “Dapatkan kelas” dibaca dan dicetak ke konsol server.",
+      "in": {
+        "player": {
+          "label": "Pemain",
+          "help": "Pemain itu. Perlu wayar."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Kelas",
+          "help": "Kelas: teks."
+        }
+      }
+    },
+    "cls~is": {
+      "title": "Kelas ini?",
+      "help": "Adakah kelas pemain ialah kelas ini? Beberapa nama dengan space di antaranya: mana-mana satu.",
+      "example": "Apabila pemain spawn, “Kelas ini?” dibaca dan dicetak ke konsol server.",
+      "in": {
+        "player": {
+          "label": "Pemain",
+          "help": "Pemain itu. Perlu wayar."
+        },
+        "class": {
+          "label": "Kelas",
+          "help": "Kelas: teks. Biarkan kosong untuk guna tetapan."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Padan",
+          "help": "Padan: ya atau tidak."
+        }
+      },
+      "params": {
+        "class": {
+          "label": "Kelas",
+          "help": "Teks: huruf, digit, space dan tanda baca biasa. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
+        }
+      }
+    },
+    "cls~use_ability": {
+      "title": "Guna kebolehan",
+      "help": "Menggunakan salah satu kebolehan kelas pemain seolah-olah dia menekan kekuncinya (cooldown dan bilangan guna dikira). “Berjalan” ialah tidak jika ia masih cooldown, sudah habis guna, atau dia tiada kebolehan itu.",
+      "example": "Apabila pemain spawn, “Guna kebolehan” berjalan dan hasilnya dicetak.",
+      "in": {
+        "exec": {
+          "help": "Menjalankan node ini."
+        },
+        "player": {
+          "label": "Pemain",
+          "help": "Pemain itu. Perlu wayar."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Diteruskan selepas siap."
+        },
+        "ran": {
+          "label": "Berjalan",
+          "help": "Berjalan: ya atau tidak."
+        }
+      },
+      "params": {
+        "slot": {
+          "label": "Kebolehan",
+          "help": "Pilih satu: Kebolehan 1, Kebolehan 2, Kebolehan 3, Kebolehan 4, Kebolehan 5, Kebolehan 6, Kebolehan 7, Kebolehan 8, Kebolehan 9, Kebolehan 10, Kebolehan 11, Kebolehan 12, dan 4 lagi.",
+          "choices": {
+            "1": "Kebolehan 1",
+            "2": "Kebolehan 2",
+            "3": "Kebolehan 3",
+            "4": "Kebolehan 4",
+            "5": "Kebolehan 5",
+            "6": "Kebolehan 6",
+            "7": "Kebolehan 7",
+            "8": "Kebolehan 8",
+            "9": "Kebolehan 9",
+            "10": "Kebolehan 10",
+            "11": "Kebolehan 11",
+            "12": "Kebolehan 12",
+            "13": "Kebolehan 13",
+            "14": "Kebolehan 14",
+            "15": "Kebolehan 15",
+            "16": "Kebolehan 16"
+          }
+        }
+      }
+    },
+    "cls~reset_cooldown": {
+      "title": "Set semula cooldown kebolehan",
+      "help": "Menamatkan cooldown satu kebolehan kelas pemain sekarang (atau semuanya): ia sedia semula.",
+      "example": "Apabila pemain spawn, “Set semula cooldown kebolehan” berjalan.",
+      "in": {
+        "exec": {
+          "help": "Menjalankan node ini."
+        },
+        "player": {
+          "label": "Pemain",
+          "help": "Pemain itu. Perlu wayar."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Diteruskan selepas siap."
+        }
+      },
+      "params": {
+        "slot": {
+          "label": "Kebolehan",
+          "help": "Pilih satu: Semuanya, Kebolehan 1, Kebolehan 2, Kebolehan 3, Kebolehan 4, Kebolehan 5, Kebolehan 6, Kebolehan 7, Kebolehan 8, Kebolehan 9, Kebolehan 10, Kebolehan 11, dan 5 lagi.",
+          "choices": {
+            "0": "Semuanya",
+            "1": "Kebolehan 1",
+            "2": "Kebolehan 2",
+            "3": "Kebolehan 3",
+            "4": "Kebolehan 4",
+            "5": "Kebolehan 5",
+            "6": "Kebolehan 6",
+            "7": "Kebolehan 7",
+            "8": "Kebolehan 8",
+            "9": "Kebolehan 9",
+            "10": "Kebolehan 10",
+            "11": "Kebolehan 11",
+            "12": "Kebolehan 12",
+            "13": "Kebolehan 13",
+            "14": "Kebolehan 14",
+            "15": "Kebolehan 15",
+            "16": "Kebolehan 16"
+          }
+        }
+      }
+    },
+    "cls~menu": {
+      "title": "Buka menu kelas",
+      "help": "Membuka menu kelas untuk pemain, sama seperti menaip /class: kelas mode itu, dipilih ikut peraturannya. “Dibuka” ialah tidak untuk bot, atau di mana pemain tidak memilih (tiada kelas, atau mode yang memberikannya).",
+      "more": "Kelas yang ada dalam menu itu, dan sama ada pilihan berkesan sekarang atau pada spawn seterusnya, ditentukan oleh senarai “Kelas” mode itu. “Cara pemain dapat kelas” mode itu mestilah “Pilih dari menu”.",
+      "example": "Menaip /hero atau !hero membuka menu kelas: perkataan mode anda sendiri untuknya, dalam tetapan “Arahan chat”.",
+      "in": {
+        "exec": {
+          "help": "Menjalankan node ini."
+        },
+        "player": {
+          "label": "Pemain",
+          "help": "Pemain itu. Perlu wayar."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Diteruskan selepas siap."
+        },
+        "opened": {
+          "label": "Dibuka",
+          "help": "Ya jika menu dibuka."
+        }
+      }
+    },
+    "power~apply": {
+      "title": "Kenakan kuasa",
+      "help": "Mengenakan salah satu kuasa Studio kelas pada pemain yang hidup selama beberapa saat: lambatkan, beku, bakar, perisai, kelajuan, halimunan dan lain-lain. Kekuatan 0 ialah nilai biasa. “Oleh” mendapat kill untuk bakar dan racun, dan ialah orang yang menjadi punca tolakan. Ia tamat bila mati dan pada spawn seterusnya.",
+      "more": "Maksud Kekuatan: Lambatkan, Kelajuan dan Graviti didarab dengan nilai biasa (0.5 ialah separuh); Bakar, Racun dan Pulih ialah darah sesaat; Perisai ialah bahagian serangan dari depan yang ditahannya (0 hingga 1); Power-up kerosakan didarab dengan kerosakan; Halimunan ialah 1 (tidak nampak) hingga 255 (nampak); Double jump ialah lompatan tambahan; Tolakan, Panjat dinding dan Jetpack ialah sekuat mana. Tolakan berlaku serta-merta, walau apa pun nilai Saat. Dalam mode yang ada kelas, kelas pemain datang 0.2 saat selepas dia spawn dan membuang kuasa: di situ mulakan dari “Bila kelas dipilih”, bukan “Pemain spawn”.",
+      "example": "Apabila pemain spawn, “Kenakan kuasa” berjalan dan hasilnya dicetak.",
+      "in": {
+        "exec": {
+          "help": "Menjalankan node ini."
+        },
+        "player": {
+          "label": "Pemain",
+          "help": "Pemain itu. Perlu wayar."
+        },
+        "secs": {
+          "label": "Saat",
+          "help": "Saat: nombor. Biarkan kosong untuk guna tetapan."
+        },
+        "strength": {
+          "label": "Kekuatan",
+          "help": "Kekuatan: nombor. Biarkan kosong untuk guna tetapan."
+        },
+        "by": {
+          "label": "Oleh",
+          "help": "Oleh: pemain. Pilihan."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Diteruskan selepas siap."
+        },
+        "done": {
+          "label": "Dikenakan",
+          "help": "Dikenakan: ya atau tidak."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Kuasa",
+          "help": "Pilih satu: Lambatkan, Beku, Bakar, Racun, Tanda (cahaya merah), Tolakan, Pulih, Kelajuan, Perisai, Power-up kerosakan, Halimunan, Graviti, dan 3 lagi.",
+          "choices": {
+            "slow": "Lambatkan",
+            "freeze": "Beku",
+            "burn": "Bakar",
+            "poison": "Racun",
+            "mark": "Tanda (cahaya merah)",
+            "knockback": "Tolakan",
+            "heal": "Pulih",
+            "speed": "Kelajuan",
+            "shield": "Perisai",
+            "power": "Power-up kerosakan",
+            "invisible": "Halimunan",
+            "gravity": "Graviti",
+            "double_jump": "Double jump",
+            "wall_climb": "Panjat dinding",
+            "jetpack": "Jetpack"
+          }
+        },
+        "secs": {
+          "label": "Saat",
+          "help": "Nombor dari 0.1 hingga 600. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
+        },
+        "strength": {
+          "label": "Kekuatan",
+          "help": "Nombor dari 0 hingga 3000. Jika ada wayar ke pin yang sama nama, wayar itu yang digunakan."
+        }
+      }
+    },
+    "power~clear": {
+      "title": "Buang kuasa",
+      "help": "Menamatkan satu kuasa pada pemain, atau semuanya: dari “Kenakan kuasa”, kebolehan kelas atau senjata tersuai. Kuasa kelas yang kekal sehingga mati tetap ada.",
+      "example": "Apabila pemain spawn, “Buang kuasa” berjalan.",
+      "in": {
+        "exec": {
+          "help": "Menjalankan node ini."
+        },
+        "player": {
+          "label": "Pemain",
+          "help": "Pemain itu. Perlu wayar."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Diteruskan selepas siap."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Kuasa",
+          "help": "Pilih satu: Semuanya, Lambatkan, Beku, Bakar, Racun, Tanda (cahaya merah), Pulih, Kelajuan, Perisai, Power-up kerosakan, Halimunan, Graviti, dan 3 lagi.",
+          "choices": {
+            "all": "Semuanya",
+            "slow": "Lambatkan",
+            "freeze": "Beku",
+            "burn": "Bakar",
+            "poison": "Racun",
+            "mark": "Tanda (cahaya merah)",
+            "heal": "Pulih",
+            "speed": "Kelajuan",
+            "shield": "Perisai",
+            "power": "Power-up kerosakan",
+            "invisible": "Halimunan",
+            "gravity": "Graviti",
+            "double_jump": "Double jump",
+            "wall_climb": "Panjat dinding",
+            "jetpack": "Jetpack"
+          }
+        }
+      }
+    },
+    "power~has": {
+      "title": "Ada kuasa?",
+      "help": "Adakah kuasa ini pada pemain sekarang? Dari “Kenakan kuasa”, kebolehan kelas atau senjata tersuai.",
+      "example": "Apabila pemain spawn, “Ada kuasa?” dibaca dan dicetak ke konsol server.",
+      "in": {
+        "player": {
+          "label": "Pemain",
+          "help": "Pemain itu. Perlu wayar."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Ada",
+          "help": "Ada: ya atau tidak."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Kuasa",
+          "help": "Pilih satu: Lambatkan, Beku, Bakar, Racun, Tanda (cahaya merah), Pulih, Kelajuan, Perisai, Power-up kerosakan, Halimunan, Graviti, Double jump, dan 2 lagi.",
+          "choices": {
+            "slow": "Lambatkan",
+            "freeze": "Beku",
+            "burn": "Bakar",
+            "poison": "Racun",
+            "mark": "Tanda (cahaya merah)",
+            "heal": "Pulih",
+            "speed": "Kelajuan",
+            "shield": "Perisai",
+            "power": "Power-up kerosakan",
+            "invisible": "Halimunan",
+            "gravity": "Graviti",
+            "double_jump": "Double jump",
+            "wall_climb": "Panjat dinding",
+            "jetpack": "Jetpack"
+          }
+        }
+      }
+    },
+    "hint~nearest": {
+      "title": "Tempat petunjuk terdekat",
+      "help": "Petunjuk map jenis ini yang paling dekat dengan satu kedudukan, dan arah hadapnya. Tempat-tempat ini ialah petunjuk map (Editor map atau Pembaik nav, Petunjuk); map yang tiada petunjuk tidak menjumpai apa-apa.",
+      "more": "Tempat berada pada paras lantai: tambah 36 pada Z untuk meletakkan pemain di situ. Petunjuk untuk satu pasukan hanya dikira untuk pasukan itu; petunjuk tanpa pasukan dikira untuk kedua-duanya.",
+      "example": "Apabila round bermula, “Tempat petunjuk terdekat” dibaca dan dicetak ke konsol server.",
+      "in": {
+        "pos": {
+          "label": "Kedudukan",
+          "help": "Kedudukan itu. Perlu wayar."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Tempat",
+          "help": "Tempat: kedudukan atau arah (X, Y, Z)."
+        },
+        "yaw": {
+          "label": "Arah hadap",
+          "help": "Arah hadapnya, dalam darjah (0 jika petunjuk tidak menyatakannya)."
+        },
+        "found": {
+          "label": "Jumpa",
+          "help": "Jumpa: ya atau tidak."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Jenis",
+          "help": "Pilih satu: Tempat camp, Tempat sniper, Titik bertahan, Butang, Tempat base, Lompat, Crouch, Zon elak.",
+          "choices": {
+            "camp": "Tempat camp",
+            "sniper": "Tempat sniper",
+            "hold": "Titik bertahan",
+            "use": "Butang",
+            "base": "Tempat base",
+            "jump": "Lompat",
+            "duck": "Crouch",
+            "avoid": "Zon elak"
+          }
+        },
+        "team": {
+          "label": "Pasukan",
+          "help": "Pilih satu: Mana-mana pasukan, Terrorist, Counter-Terrorist.",
+          "choices": {
+            "any": "Mana-mana pasukan",
+            "t": "Terrorist",
+            "ct": "Counter-Terrorist"
+          }
+        }
+      }
+    },
+    "hint~random": {
+      "title": "Tempat petunjuk rawak",
+      "help": "Salah satu petunjuk map jenis ini, yang berbeza setiap kali dibaca. Tempat-tempat ini ialah petunjuk map (Editor map atau Pembaik nav, Petunjuk); map yang tiada petunjuk tidak menjumpai apa-apa.",
+      "more": "Simpan tempat itu dalam pemboleh ubah jika anda perlukan tempat yang sama dua kali. Tempat berada pada paras lantai: tambah 36 pada Z untuk meletakkan pemain di situ.",
+      "example": "Apabila round bermula, “Tempat petunjuk rawak” dibaca dan dicetak ke konsol server.",
+      "out": {
+        "out": {
+          "label": "Tempat",
+          "help": "Tempat: kedudukan atau arah (X, Y, Z)."
+        },
+        "found": {
+          "label": "Jumpa",
+          "help": "Jumpa: ya atau tidak."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Jenis",
+          "help": "Pilih satu: Tempat camp, Tempat sniper, Titik bertahan, Butang, Tempat base, Lompat, Crouch, Zon elak.",
+          "choices": {
+            "camp": "Tempat camp",
+            "sniper": "Tempat sniper",
+            "hold": "Titik bertahan",
+            "use": "Butang",
+            "base": "Tempat base",
+            "jump": "Lompat",
+            "duck": "Crouch",
+            "avoid": "Zon elak"
+          }
+        },
+        "team": {
+          "label": "Pasukan",
+          "help": "Pilih satu: Mana-mana pasukan, Terrorist, Counter-Terrorist.",
+          "choices": {
+            "any": "Mana-mana pasukan",
+            "t": "Terrorist",
+            "ct": "Counter-Terrorist"
+          }
+        }
+      }
+    },
+    "hint~all": {
+      "title": "Semua tempat petunjuk",
+      "help": "Setiap petunjuk map jenis ini, sebagai array kedudukan (kosong jika tiada). Tempat-tempat ini ialah petunjuk map (Editor map atau Pembaik nav, Petunjuk); map yang tiada petunjuk tidak menjumpai apa-apa.",
+      "out": {
+        "out": {
+          "label": "Tempat",
+          "help": "Tempat: senarai kedudukan atau arah (X, Y, Z)."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Jenis",
+          "help": "Pilih satu: Tempat camp, Tempat sniper, Titik bertahan, Butang, Tempat base, Lompat, Crouch, Zon elak.",
+          "choices": {
+            "camp": "Tempat camp",
+            "sniper": "Tempat sniper",
+            "hold": "Titik bertahan",
+            "use": "Butang",
+            "base": "Tempat base",
+            "jump": "Lompat",
+            "duck": "Crouch",
+            "avoid": "Zon elak"
+          }
+        },
+        "team": {
+          "label": "Pasukan",
+          "help": "Pilih satu: Mana-mana pasukan, Terrorist, Counter-Terrorist.",
+          "choices": {
+            "any": "Mana-mana pasukan",
+            "t": "Terrorist",
+            "ct": "Counter-Terrorist"
+          }
+        }
+      }
+    },
+    "jail~on_warden": {
+      "title": "Bila jadi warden",
+      "help": "Berjalan apabila seorang pengawal menjadi warden: dipilih, menuntut atau mengambil alih.",
+      "example": "“Bila jadi warden” mencetak apa yang diberinya ke konsol server.",
+      "out": {
+        "then": {
+          "help": "Diteruskan selepas siap."
+        },
+        "player": {
+          "label": "Warden",
+          "help": "Warden: pemain."
+        }
+      }
+    },
+    "jail~on_order": {
+      "title": "Bila arahan diberi",
+      "help": "Berjalan apabila banduan mendapat arahan. “Warden” ialah tiada sesiapa jika penjara yang memberinya.",
+      "example": "“Bila arahan diberi” mencetak apa yang diberinya ke konsol server.",
+      "out": {
+        "then": {
+          "help": "Diteruskan selepas siap."
+        },
+        "player": {
+          "label": "Warden",
+          "help": "Warden: pemain."
+        },
+        "order": {
+          "label": "Arahan",
+          "help": "freeday, stay, follow, goto, race, box, simon, redlight, react, hide atau none."
+        }
+      }
+    },
+    "jail~on_rebel": {
+      "title": "Bila banduan jadi pemberontak",
+      "help": "Berjalan apabila seorang banduan kena kill on sight: kerana memberontak, atau terkeluar dari salah satu permainan warden.",
+      "example": "“Bila banduan jadi pemberontak” mencetak apa yang diberinya ke konsol server.",
+      "out": {
+        "then": {
+          "help": "Diteruskan selepas siap."
+        },
+        "player": {
+          "label": "Banduan",
+          "help": "Banduan: pemain."
+        },
+        "why": {
+          "label": "Sebab",
+          "help": "Sebab: teks."
+        },
+        "game": {
+          "label": "Kalah permainan",
+          "help": "Kalah permainan: ya atau tidak."
+        }
+      }
+    },
+    "jail~on_freekill": {
+      "title": "Bila freekill",
+      "help": "Berjalan apabila pengawal membunuh banduan yang tidak kena kill on sight.",
+      "example": "“Bila freekill” mencetak apa yang diberinya ke konsol server.",
+      "out": {
+        "then": {
+          "help": "Diteruskan selepas siap."
+        },
+        "guard": {
+          "label": "Pengawal",
+          "help": "Pengawal: pemain."
+        },
+        "victim": {
+          "label": "Banduan",
+          "help": "Banduan: pemain."
+        }
+      }
+    },
+    "jail~on_lr_start": {
+      "title": "Bila last request bermula",
+      "help": "Berjalan apabila duel banduan terakhir bermula.",
+      "example": "“Bila last request bermula” mencetak apa yang diberinya ke konsol server.",
+      "out": {
+        "then": {
+          "help": "Diteruskan selepas siap."
+        },
+        "prisoner": {
+          "label": "Banduan",
+          "help": "Banduan: pemain."
+        },
+        "guard": {
+          "label": "Pengawal",
+          "help": "Pengawal: pemain."
+        },
+        "kind": {
+          "label": "Duel",
+          "help": "knife, deagle, scout, shotgun, s4s, guntoss, noscope, he, roulette atau race."
+        }
+      }
+    },
+    "jail~on_lr_end": {
+      "title": "Bila last request tamat",
+      "help": "Berjalan apabila duel last request tamat. “Pemenang” ialah tiada sesiapa jika tiada yang menang.",
+      "example": "“Bila last request tamat” mencetak apa yang diberinya ke konsol server.",
+      "out": {
+        "then": {
+          "help": "Diteruskan selepas siap."
+        },
+        "winner": {
+          "label": "Pemenang",
+          "help": "Pemenang: pemain."
+        },
+        "loser": {
+          "label": "Yang kalah",
+          "help": "Yang kalah: pemain."
+        },
+        "kind": {
+          "label": "Duel",
+          "help": "Duel: teks."
+        }
+      }
+    },
+    "jail~on_cells": {
+      "title": "Bila sel dibuka",
+      "help": "Berjalan apabila sel dibuka. “Pemain” ialah sesiapa yang membukanya, atau tiada sesiapa.",
+      "example": "“Bila sel dibuka” mencetak apa yang diberinya ke konsol server.",
+      "out": {
+        "then": {
+          "help": "Diteruskan selepas siap."
+        },
+        "player": {
+          "label": "Pemain",
+          "help": "Pemain itu."
+        },
+        "how": {
+          "label": "Cara",
+          "help": "bot_press, human_press, menu, auto atau freeday."
+        }
+      }
+    },
+    "jail~warden": {
+      "title": "Dapatkan warden",
+      "help": "Warden yang masih hidup, atau tiada sesiapa.",
+      "example": "Apabila round bermula, “Dapatkan warden” dibaca dan dicetak ke konsol server.",
+      "out": {
+        "out": {
+          "label": "Warden",
+          "help": "Warden: pemain."
+        }
+      }
+    },
+    "jail~is_rebel": {
+      "title": "Pemberontak?",
+      "help": "Adakah banduan ini kena kill on sight? Tidak untuk pengawal dan yang sudah mati.",
+      "example": "Apabila pemain spawn, “Pemberontak?” dibaca dan dicetak ke konsol server.",
+      "in": {
+        "player": {
+          "label": "Pemain",
+          "help": "Pemain itu. Perlu wayar."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Pemberontak",
+          "help": "Pemberontak: ya atau tidak."
+        }
+      }
+    },
+    "jail~order": {
+      "title": "Beri arahan",
+      "help": "Memberi banduan arahan seolah-olah dari warden, dengan membuka sel dahulu bila arahan itu perlukannya. “Kedudukan” ialah tempat untuk Pergi ke, Lumba dan Lampu merah (tanpa wayar: tempat warden pandang). “Diberi” ialah tidak jika tiada round berjalan, semasa last request, atau tiada warden (Buka sel dan Freeday berfungsi tanpa warden).",
+      "cost": "Paling banyak satu arahan sesaat.",
+      "example": "Apabila round bermula, “Beri arahan” berjalan dan hasilnya dicetak.",
+      "in": {
+        "exec": {
+          "help": "Menjalankan node ini."
+        },
+        "pos": {
+          "label": "Kedudukan",
+          "help": "Kedudukan itu. Pilihan."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Diteruskan selepas siap."
+        },
+        "done": {
+          "label": "Diberi",
+          "help": "Diberi: ya atau tidak."
+        }
+      },
+      "params": {
+        "order": {
+          "label": "Arahan",
+          "help": "Pilih satu: Buka sel, Freeday, Duduk diam, Ikut warden, Pergi ke, Lumba, Tinju, Simon kata, Lampu merah, lampu hijau, Yang terakhir bertindak, Sorok-sorok, Batalkan arahan.",
+          "choices": {
+            "open": "Buka sel",
+            "freeday": "Freeday",
+            "stay": "Duduk diam",
+            "follow": "Ikut warden",
+            "goto": "Pergi ke",
+            "race": "Lumba",
+            "box": "Tinju",
+            "simon": "Simon kata",
+            "redlight": "Lampu merah, lampu hijau",
+            "react": "Yang terakhir bertindak",
+            "hide": "Sorok-sorok",
+            "none": "Batalkan arahan"
+          }
+        }
+      }
+    },
+    "race~on_start": {
+      "title": "Bila lumba bermula",
+      "help": "Berjalan apabila lumba bermula.",
+      "example": "“Bila lumba bermula” mencetak apa yang diberinya ke konsol server.",
+      "out": {
+        "then": {
+          "help": "Diteruskan selepas siap."
+        },
+        "laps": {
+          "label": "Lap",
+          "help": "Lap: nombor."
+        },
+        "checkpoints": {
+          "label": "Checkpoint",
+          "help": "Checkpoint: nombor."
+        }
+      }
+    },
+    "race~on_checkpoint": {
+      "title": "Bila pelumba lalu checkpoint",
+      "help": "Berjalan apabila pelumba melalui checkpoint seterusnya.",
+      "example": "“Bila pelumba lalu checkpoint” mencetak apa yang diberinya ke konsol server.",
+      "out": {
+        "then": {
+          "help": "Diteruskan selepas siap."
+        },
+        "player": {
+          "label": "Pemain",
+          "help": "Pemain itu."
+        },
+        "number": {
+          "label": "Checkpoint",
+          "help": "Checkpoint: nombor."
+        }
+      }
+    },
+    "race~on_lap": {
+      "title": "Bila lap selesai",
+      "help": "Berjalan apabila pelumba menamatkan satu lap (termasuk lap terakhir).",
+      "example": "“Bila lap selesai” mencetak apa yang diberinya ke konsol server.",
+      "out": {
+        "then": {
+          "help": "Diteruskan selepas siap."
+        },
+        "player": {
+          "label": "Pemain",
+          "help": "Pemain itu."
+        },
+        "lap": {
+          "label": "Lap",
+          "help": "Lap: nombor."
+        }
+      }
+    },
+    "race~on_finish": {
+      "title": "Bila pelumba sampai penamat",
+      "help": "Berjalan apabila pelumba melepasi garisan penamat.",
+      "example": "“Bila pelumba sampai penamat” mencetak apa yang diberinya ke konsol server.",
+      "out": {
+        "then": {
+          "help": "Diteruskan selepas siap."
+        },
+        "player": {
+          "label": "Pemain",
+          "help": "Pemain itu."
+        },
+        "place": {
+          "label": "Kedudukan",
+          "help": "Kedudukan: nombor."
+        },
+        "secs": {
+          "label": "Saat",
+          "help": "Saat: nombor."
+        }
+      }
+    },
+    "race~on_end": {
+      "title": "Bila lumba tamat",
+      "help": "Berjalan apabila lumba tamat. “Pemenang” ialah tiada sesiapa jika tiada yang tamat.",
+      "example": "“Bila lumba tamat” mencetak apa yang diberinya ke konsol server.",
+      "out": {
+        "then": {
+          "help": "Diteruskan selepas siap."
+        },
+        "player": {
+          "label": "Pemenang",
+          "help": "Pemenang: pemain."
+        }
+      }
+    },
+    "race~place": {
+      "title": "Dapatkan kedudukan lumba",
+      "help": "Kedudukan pelumba, lap yang sedang dilaluinya dan checkpoint yang sudah dilaluinya dalam lap itu. 0 jika dia tidak berlumba.",
+      "example": "Apabila pemain spawn, “Dapatkan kedudukan lumba” dibaca dan dicetak ke konsol server.",
+      "in": {
+        "player": {
+          "label": "Pemain",
+          "help": "Pemain itu. Perlu wayar."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Kedudukan",
+          "help": "Kedudukan: nombor."
+        },
+        "lap": {
+          "label": "Lap",
+          "help": "Lap: nombor."
+        },
+        "checkpoint": {
+          "label": "Checkpoint",
+          "help": "Checkpoint: nombor."
+        }
+      }
+    },
+    "ze~on_first": {
+      "title": "Bila zombie pertama dipilih",
+      "help": "Berjalan untuk setiap zombie pertama semasa jangkitan bermula.",
+      "example": "“Bila zombie pertama dipilih” mencetak apa yang diberinya ke konsol server.",
+      "out": {
+        "then": {
+          "help": "Diteruskan selepas siap."
+        },
+        "player": {
+          "label": "Zombie",
+          "help": "Zombie: pemain."
+        }
+      }
+    },
+    "ze~on_infected": {
+      "title": "Bila dijangkiti",
+      "help": "Berjalan apabila zombie menjangkiti manusia. Bukan untuk zombie pertama atau yang kembali semula.",
+      "example": "“Bila dijangkiti” mencetak apa yang diberinya ke konsol server.",
+      "out": {
+        "then": {
+          "help": "Diteruskan selepas siap."
+        },
+        "player": {
+          "label": "Pemain",
+          "help": "Pemain itu."
+        },
+        "attacker": {
+          "label": "Dijangkiti oleh",
+          "help": "Dijangkiti oleh: pemain."
+        }
+      }
+    },
+    "ze~on_button": {
+      "title": "Bila manusia tekan butang",
+      "help": "Berjalan apabila manusia menekan salah satu butang map: memanggil kenderaan, membuka pintu.",
+      "example": "“Bila manusia tekan butang” mencetak apa yang diberinya ke konsol server.",
+      "out": {
+        "then": {
+          "help": "Diteruskan selepas siap."
+        },
+        "player": {
+          "label": "Pemain",
+          "help": "Pemain itu."
+        },
+        "button": {
+          "label": "Butang",
+          "help": "Butang: entity (benda dalam map)."
+        }
+      }
+    },
+    "ze~on_escape": {
+      "title": "Bila escape dibuka",
+      "help": "Berjalan apabila penghujung map dicetuskan dan tiada siapa kembali lagi. “Pemain” ialah sesiapa yang mencetuskannya, atau tiada sesiapa.",
+      "example": "“Bila escape dibuka” mencetak apa yang diberinya ke konsol server.",
+      "out": {
+        "then": {
+          "help": "Diteruskan selepas siap."
+        },
+        "player": {
+          "label": "Pemain",
+          "help": "Pemain itu."
+        }
+      }
+    },
+    "ze~on_escaped": {
+      "title": "Bila berjaya escape",
+      "help": "Berjalan untuk setiap manusia yang berjaya melarikan diri apabila round dimenangi dengan escape.",
+      "example": "“Bila berjaya escape” mencetak apa yang diberinya ke konsol server.",
+      "out": {
+        "then": {
+          "help": "Diteruskan selepas siap."
+        },
+        "player": {
+          "label": "Pemain",
+          "help": "Pemain itu."
+        }
+      }
+    },
+    "ze~on_end": {
+      "title": "Bila round escape tamat",
+      "help": "Berjalan apabila round Zombie Escape tamat: siapa menang, dan kenapa.",
+      "example": "“Bila round escape tamat” mencetak apa yang diberinya ke konsol server.",
+      "out": {
+        "then": {
+          "help": "Diteruskan selepas siap."
+        },
+        "humans": {
+          "label": "Manusia menang",
+          "help": "Manusia menang: ya atau tidak."
+        },
+        "why": {
+          "label": "Sebab",
+          "help": "Sebab: teks."
+        }
+      }
+    },
+    "ze~is_zombie": {
+      "title": "Zombie?",
+      "help": "Adakah pemain ini zombie yang masih hidup?",
+      "example": "Apabila pemain spawn, “Zombie?” dibaca dan dicetak ke konsol server.",
+      "in": {
+        "player": {
+          "label": "Pemain",
+          "help": "Pemain itu. Perlu wayar."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Zombie",
+          "help": "Zombie: ya atau tidak."
         }
       }
     }

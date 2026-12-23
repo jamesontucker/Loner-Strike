@@ -1,0 +1,30 @@
+{
+  "map": {
+    "title": "Wo es passiert ist",
+    "yourDeaths": "Eure Tode",
+    "theirDeaths": "Ihre Tode",
+    "noMap": "Die Map des Coachs braucht {{map}} in deinem Spiel.",
+    "loading": "Holt die Map des Coachs…",
+    "death": "Runde {{round}}, {{t}} s: {{of}} getötet von {{by}}",
+    "pin": "Notiz {{n}}",
+    "label": "Die Map des Coachs von {{map}}: eure Tode, ihre und worauf die Notizen des Coachs zeigen",
+    "drawing": "Zeichnet die Map…",
+    "noPicture": "Das Map-Bild ließ sich nicht zeichnen; die Tode und Notizen werden trotzdem gezeigt."
+  },
+  "words": {
+    "writing": "Der Coach schreibt es auf…",
+    "written": "Geschriebene Notiz"
+  },
+  "half": {
+    "title": "Halbzeit: der Coach",
+    "score": "{{us}} : {{them}} nach {{round}} Runden",
+    "kind": {
+      "keep": "Läuft",
+      "cost": "Kostet euch",
+      "try": "Nächste Halbzeit",
+      "later": "Wenn ihr wieder {{side}} seid"
+    },
+    "none": "In der ersten Halbzeit ist nichts aufgefallen.",
+    "what": "Aus dem, was in der ersten Halbzeit passiert ist: das Geld, die Tode, Trades, ihre Plätze und eure Pläne."
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "map": {
+    "title": "Kus see juhtus",
+    "yourDeaths": "Sinu tiimi surmad",
+    "theirDeaths": "Nende surmad",
+    "noMap": "Treeneri kaart vajab sinu mängus kaarti {{map}}.",
+    "loading": "Treeneri kaardi hankimine…",
+    "death": "Raund {{round}}, {{t}} s: {{of}}, tappis {{by}}",
+    "pin": "Märkus {{n}}",
+    "label": "Treeneri kaart {{map}}: sinu tiimi surmad, nende omad ja kuhu treeneri märkused osutavad",
+    "drawing": "Kaardi joonistamine…",
+    "noPicture": "Kaardi pilti ei õnnestunud joonistada; surmad ja märkused on ikka näha."
+  },
+  "words": {
+    "writing": "Treener kirjutab…",
+    "written": "Kirjutatud märkus"
+  },
+  "half": {
+    "title": "Poolaeg: treener",
+    "score": "{{us}} : {{them}} pärast {{round}} raundi",
+    "kind": {
+      "keep": "Töötab",
+      "cost": "Teeb haiget",
+      "try": "Järgmisel poolajal",
+      "later": "Kui oled jälle {{side}} poolel"
+    },
+    "none": "Esimesel poolajal ei paistnud midagi silma.",
+    "what": "Esimesel poolajal juhtunu põhjal: raha, surmad, trade'id, nende platsid ja sinu plaanid."
+  }
+}

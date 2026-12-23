@@ -109,24 +109,30 @@
   },
   "botCommands": {
     "title": "Apa yang anda boleh suruh bot",
-    "note": "Apa-apa ayat yang hampir dengan ini berfungsi, dalam chat pasukan, dengan “Bot balas chat anda” dihidupkan. Mula dengan nama bot untuk suruh bot itu sahaja. Setiap bot buat keputusan ikut personalitinya: lurker mungkin abaikan arahan, bot yang kaya mungkin belikan AWP untuk anda, dan selalunya ada yang menjawab.",
+    "note": "Apa-apa ayat yang hampir dengan ini berfungsi, dalam chat pasukan, dengan “Bot balas chat anda” dihidupkan. Mula dengan nama bot untuk suruh bot itu sahaja. Jika ada beberapa orang, bot yang dinamakan mendengar siapa yang paling akhir bertanya, dan selebihnya dibahagi sama rata. Setiap bot buat keputusan ikut personalitinya: lurker mungkin abaikan arahan, bot yang kaya mungkin belikan AWP untuk anda, dan selalunya ada yang menjawab.",
     "group": {
       "moving": "Bergerak",
+      "time": "Untuk berapa lama",
+      "teamwork": "Kerjasama",
       "buying": "Membeli",
       "grenades": "Grenade",
       "callouts": "Callout",
       "bomb": "Bom",
       "questions": "Soalan",
+      "games": "Permainan",
       "fun": "Suka-suka"
     },
     "lines": {
-      "moving": "pergi b, serbu a, pecah a, semua pergi mid, pergi b perlahan, acah b, undur, jaga flank, ikut aku, trade aku, mari sini, tunggu sini, tak jadi",
-      "buying": "eco, force, full buy, sape nak belanja aku awp, drop ak aku, bagi bom",
-      "grenades": "flash untuk aku, flash kat long, smoke mid, campak bom tangan kat diorang",
+      "moving": "ikut aku, pergi b, serbu a, rotate, pergi b perlahan, acah b, undur, jaga flank, mari sini, tunggu sini, wait for my go, be quiet, spread out, you go first, get out of my way, tak jadi",
+      "time": "jaga b selama 2 minit, sampai plant, sepanjang round, sampai aku cakap stop",
+      "teamwork": "trade aku, boost aku, cover aku masa aku plant, jangan peek tunggu aku, watch that door, hold your fire, dia low, protect Nap, let me clutch",
+      "buying": "eco, beli je, beli full, sape nak belanja aku awp, drop ak aku, buy armor, pick up that gun, switch to your pistol, save your gun",
+      "grenades": "flash untuk aku, can you guys flash the bomb site, smoke kat mid, buy flashes, flash b when we get to the tunnel",
       "callouts": "dua kat long, awp kat mid, diorang semua kat b, bom kat b, satu short dia low",
-      "bomb": "plant b, plant kat sini, pergi defuse, bom kat mana",
+      "bomb": "plant kat b, don't plant yet, bagi bom, guard the bomb, pergi defuse, bom kat mana",
       "questions": "duit berapa?, ko guna senjata apa?, hp ko berapa?, kill berapa?, ada armor tak?, tinggal berapa?, diorang kat mana?, ko kat mana?, sape pegang awp?, diorang eco ke?",
-      "fun": "lompat, cangkung-cangkung, spray dinding tu"
+      "games": "strat roulette, red light green light, simon says jump, lawan pisau, lumba ke b, sorok-sorok, pistols only next round",
+      "fun": "copy me, buat benda gila, keretapi, jadi bodyguard aku, shoot at the sky, campak senjata korang, disco, menari, roast me, spray dinding tu"
     }
   },
   "docs": {
@@ -266,6 +272,7 @@
     "notWorking": "Tidak berfungsi: {{reason}}",
     "silentMac": "Tiada bunyi dari mikrofon. Benarkan Loner-Strike dalam System Settings, Privacy & Security, Microphone, kemudian matikan dan hidupkan ini semula.",
     "silentWindows": "Tiada bunyi dari mikrofon. Pastikan ia tidak di-mute, dan Windows benarkan aplikasi menggunakannya (Settings, Privacy, Microphone).",
+    "noMic": "Tiada mikrofon dijumpai di komputer ini. Pasang satu (atau headset), kemudian matikan dan hidupkan ini semula. Sementara itu, taip arahan anda kepada bot.",
     "unsupported": "Arahan suara dari mikrofon berfungsi dalam aplikasi Windows dan Mac.",
     "noProgram": "Salinan Loner-Strike ini tiada program suara. Pasang semula aplikasi sepatutnya membaikinya.",
     "key": "Kekunci tekan untuk cakap",
@@ -287,7 +294,8 @@
     "askFirst": "Hidupkan arahan suara bot? Semasa anda host game dari “Main”, Loner-Strike mendengar mikrofon anda dan menukar apa yang anda cakap jadi teks di komputer ini. Tiada bunyi disimpan atau dihantar ke mana-mana, dan hanya suara anda sendiri difahami.",
     "askFirstPtt": "“Tekan untuk cakap” meletakkan bind kekunci dalam userconfig.cfg anda.",
     "askInstall": "Ia perlukan model percakapan dulu ({{size}}), dipasang sekali untuk komputer ini dan dikongsi dengan suara server anda.",
-    "turnOn": "Hidupkan"
+    "turnOn": "Hidupkan",
+    "languageAndModel": "Bahasa dan model percakapan"
   },
   "voiceChoice": {
     "language": "Bahasa yang anda tuturkan",
@@ -300,9 +308,11 @@
     "baseInfo": "Pantas: menangkap ayat pendek dalam masa kurang daripada sesaat pada kebanyakan komputer, dan muat turunnya lebih kecil. Pilihan yang sesuai untuk kebanyakan pemain.",
     "smallInfo": "Lebih tepat, terutamanya dengan bunyi game di latar dan dalam bahasa yang Base selalu salah dengar, tetapi lebih kurang tiga kali lebih perlahan dan muat turunnya lebih besar. Untuk komputer yang berkuasa.",
     "smallSlow": "Pada komputer ini Small mungkin ambil beberapa saat untuk menangkap setiap ayat. Base lebih pantas.",
-    "recommended": "Disyorkan untuk PC ini",
+    "recommended": "Disyorkan untuk komputer ini",
     "downloaded": "Dimuat turun",
-    "notDownloaded": "Dimuat turun bila dipilih"
+    "notDownloaded": "Dimuat turun bila dipilih",
+    "baseShort": "Pantas, sesuai untuk kebanyakan pemain",
+    "smallShort": "Lebih tepat, lebih kurang tiga kali lebih perlahan"
   },
   "files": {
     "parts_other": "{{count}} bahagian",
@@ -397,6 +407,7 @@
     "stopRecPlain": "Henti rakam",
     "record": "Rakam demo",
     "more2": "Lagi",
+    "controls": "Kawalan game",
     "chooseMap": "Pilih map",
     "changeMapBtn": "Tukar map",
     "cancel": "Batal",
@@ -420,6 +431,8 @@
       "8": "Muzik video game, bersiaran sejak 2003",
       "9": "Lagu hit era 2000-an",
       "10": "Nu metal, dari Korn hingga Linkin Park",
+      "11": "Rap dan R&B 2000-an, dari stesen hip-hop Paris, Generations",
+      "12": "R&B nostalgia dari tahun 90-an dan 2000-an",
       "13": "Ambient dan downtempo",
       "14": "Tekstur ambient tanpa beat",
       "15": "Hip-hop instrumental dan future soul",

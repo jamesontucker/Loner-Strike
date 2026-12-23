@@ -487,3 +487,142 @@ help is looked up in nodes.json (`lstr.py ro get studio/nodes nodes.<id>.title`)
 - Counts with a variable number and a noun: colon or parenthesis form so „de” is never wrong („Lungimea maximă a
   numelui: {{max}}.”, „multe noduri ({{count}})”, „foarte des ({{times}} pe secundă)”).
 - Studio {{what}} words: „Funcția”, „Macroul”, „Evenimentul personalizat”, „Structul” (sentence start).
+
+## 2.0 terms
+
+Settled 2026-12-21 from terms-2.0.md. Use only these words everywhere (sidebar, tabs, titles,
+sentences, server.json, in game). Career parody names (leagues, World Cyber Gathering, clans,
+handles, cups, sponsors, sites, IRC channels) stay untranslated (career-names.md).
+
+- Career → **Career** (name, never „carieră”). Neuter loan like „meci”/„server”: „un Career nou”,
+  „Career-ul tău”, „în Career”; the mode „modul Career” where a noun helps.
+- Careers (list) → Career-uri („Career-urile tale”)
+- New career → Career nou (button/title); „începe un Career nou” in sentences
+- Home (tab) → Acasă
+- The week / Week → Săptămâna / Săptămână
+- Locker room → Vestiar (the clan's IRC chat; „în vestiar”)
+- Team (tab) → Echipa
+- League → Liga
+- Web (tab) → Web
+- Career settings → Setările Career-ului (short label „Setări”)
+- Living world → Lume vie; presets Focused / Lively / Full → Concentrată / Animată / Completă
+- Custom world → Lume personalizată (sandbox)
+- clan → clan (clanul, clanuri); never „club” or „gildă”
+- clan tag → tag de clan („tagul”)
+- clan fund → fondul clanului („fondul”; members „contribuie”)
+- night → seară (one evening's game: „seară de meci”, „seară de scrim”, „seară de cupă”); never „noapte”
+- match night → seară de meci (counts for the clasament)
+- scrim → scrim / scrimuri (shipped)
+- rest night / free day → seară liberă / zi liberă
+- Play it / Watch / Let bots play → Joacă / Urmărește / Lasă boții să joace
+- hidden server → server ascuns (shipped)
+- Match simulation → Simularea meciurilor: Rapidă / Ușoară / Echilibrată / Completă
+- Tryouts (page) → Probe („a da probe”, „la probe”: what RO sports say)
+- Transfers → Transferuri
+- roster lock → blocarea rosterului („rosterul e blocat”)
+- ringer → înlocuitor („un înlocuitor pentru o seară”; „stand-in” only in casual chat lines)
+- bench → rezervă (the player; label „Rezervă”) / „pe bancă” (position)
+- Captain / Coach → Căpitan / Coach („coach-ul”; RO esports say coach)
+- caller / In-game leader (IGL) → caller / IGL („cel care dă call-urile”)
+- Entry, AWPer, Lurker, Support, Anchor → kept English (what RO players say)
+- morale / form / nerve → moral / formă (în formă / constant / cam rece) / sânge rece
+- Played together (chemistry) → Au jucat împreună (chimie)
+- Scrim reputation → Reputația la scrimuri
+- rival / Rival skill → rival / Nivelul rivalilor: Lejer / Normal / Dur
+- Consequences → Consecințe: Relaxat / Standard / Hardcore
+- Pace → Ritm: Ritmul tău / Timp real
+- Open, Main, Premier, Invite → kept (division names)
+- playoffs / semifinal / final / table → playoff / semifinală / finală / clasament („tabela de
+  scor” stays the TAB scoreboard)
+- Weekend cup / Regional cups → Cupa de weekend / Cupe regionale
+- World Cyber Gathering → kept; takes a noun when grammar needs one („LAN-ul {{worldLan}}”)
+- Hall of Fame / Legacy / finale → Hall of Fame (kept: RO sports and gaming write it so) /
+  Moștenire / sezonul final
+- Trophy cabinet / Scoreboards → Vitrina cu trofee / Tabele finale (screenshots of the final TAB)
+- Gear → Echipament (era hardware; spawn gear stays „echipament la spawn”)
+- Away → Absențe / absent („lipsește”)
+- Make a player → Creează un jucător
+- Co-op / officer → Co-op („în co-op”) / ofițer (friend with admin rights in the clan)
+- Practice → Antrenament (sidebar); verb „a se antrena”; in Career „antrenează planurile”
+- Drills → Exerciții: Grenade, Prefire, Retake-uri, Încălzire aim și DM, Execute-uri
+- Dry run → Repetiție (your five walk the plans, nobody shoots)
+- Practice match / sparring clan → Meci de antrenament / clan de sparring
+- Lineup library / Jump throw key → Biblioteca de lineup-uri / Tasta de jumpthrow
+- Tactics (tool) → Tactici
+- plan / Playbook / Saved throws → plan / Caiet de tactici / Aruncări salvate
+- Plan trail → Traseul planului
+- Quick play → Joc rapid
+- Match reviews / the coach → Analize de meci / coach-ul
+- Quick bot test → Test rapid cu boți
+- test range → poligon („poligonul de tragere” in sentences)
+- Weapon Studio / Class Studio / Skin Studio → Studio de arme / Studio de clase / Studio de skinuri
+  (pattern of Studio de creaturi)
+- Weapons & items → Arme și obiecte
+- base weapon → armă de bază
+- class → clasă (clase)
+- power / ability → putere / abilitate (an ability fires up to 4 powers)
+- sticker / recolor → sticker / recolorare (verb „recolorează”)
+- Mode balance / Bot people / Bot chat → Echilibrul modurilor / Personajele boților / Chatul boților (shipped)
+- AI Conversation → Conversație AI („Conversația AI”; shipped name, always)
+- Bot voices → Vocile boților
+- voice pack / pack lines / live lines → pachet de voci / replici din pachet / replici live
+- Talk vs type → Vorbit sau scris
+- Mic spammers → Spammeri pe mic
+- Men and women → Bărbați și femei
+- Memory / Bots remember you → Memorie / Boții te țin minte
+- Bot friends → Boți prieteni
+- looks (Photo, Model, Voice) → aspect (Poză, Model, Voce)
+- AI & voice (server tab) → AI și voce (shipped)
+- Overlay / overlay key → overlay („overlay-ul”) / tasta de overlay (what gamers say)
+- In-game menu → Meniul din joc
+- Phone page / Use on your phone → panoul de pe telefon (shipped) / Folosește de pe telefon
+- borderless window → fereastră fără margini (borderless)
+- Share / share card → Partajează (shipped) / card de partajat
+- Steam Deck controls → Controale Steam Deck
+- Career IRC / Locker room chat lines (lowercase: irc.*, events say/reply, away messages, forum chat, vandals) → typed without diacritics, like bot chat; sentence-case UI, memories, news, admin and "* " system lines keep full diacritics
+- forfeit → pierdut la masa verde („pierzi la masa verde”); no-show → neprezentare
+- tier (league editor) → eșalon („Eșalonul {{n}}”, „Eșaloane”); Map pool → Pool de hărți
+- Crest & tag → Emblemă și tag (crest „emblema”); patch → patch; engraved → gravat; MVP trim → ornament (auriu) de MVP
+- Gear shop → Magazin de echipament; poaching → furat de jucători; star (best player) → vedeta
+- Living world frequency Few / Normal / Lots → Rar / Normal / Des
+- league place (header.ord_ordinal_*) → „locul {{n}}” (sentences use it as is: „Fără playoff: locul 6 în liga X”); bare {{place}} → „locul {{place}}”
+- seasons → Primăvara / Vara / Toamna / Iarna („Primăvara 2004, săptămâna 3”)
+- cheating claim → acuzație de cheat; verdicts Cleared / Not proven / Guilty → Fără vină / Nedovedit / Vinovăție dovedită
+- reputation Shady / Unknown / Respected / Famous → Dubioasă / Necunoscută / Respectată / Celebră (agree with „reputația”)
+- rivalry Friendly / Rivals / Heated / Bad blood → Prietenoasă / Rivali / Încinsă / Dușmănie (lead: «sânge rău» reads as "a-și face sânge rău", upset); grudge → revanșă (caps REVANȘĂ); derby → derby
+- Rest (button) / worn out → Odihnă / la pământ (gender-free); third-place game → finala mică; quarterfinal → sfert de finală; cup entry → taxă
+- Career memories (memories.*) → first person of the one who remembers („Mi-ai zis să…”, „Am câștigat…”) so they stay gender-neutral
+- Locker room memory (Career settings) → Memoria vestiarului
+- Mic spammers / soundboard → Spammeri pe mic / soundboard; live lines / pack lines → replici live / replici din pachet
+- Host (hub section) → Hostează („Hostează › Server nou”); Library (hub) → Bibliotecă; Get maps & more → Descarcă hărți și altele
+- invalid solid → solid invalid (solide invalide); Triangulate → Triangulează („Editare › Triangulează solidele invalide”)
+- Terrain tool → Teren (Creează / Sculptează / Vopsește; Raise/Lower/Flatten/Smooth/Noise/Walkable → Ridică / Coboară / Nivelează / Netezește / Zgomot / Accesibil; Paint by slope → Vopsește după pantă; heightmap kept)
+- Surf ramp (tool) → Rampă de surf (tool name Rampă; Make ramp → Fă rampa)
+- Sky box → Skybox; Decal tool → Decal; Texture lights → Texturi care luminează; compile profile / switch → profil de compilare / switch (switch-uri); path corners → colțuri de traseu
+- Timings (Quick bot test panel) → Timpi; hot spot → punct fierbinte; stuck spot → loc de blocare
+- Weapon test (Map simulator) → Test de armă; Time to kill → Timp până la kill; Win share → Procent de victorii
+- Locker room IRC system lines: "* topic changed:" → „* topic schimbat:”, "is now known as" → „se numește acum”, "has quit" → „a ieșit”; partner (relationship) → jumătatea („jumătatea lui {{name}}”, gender-free)
+- Lineup (tonight's five) → Formula („Formula din seara asta”); Scout them → Studiază-i; Get ready → Pregătește-te; off-season → intersezon; transfer window → fereastra de transferuri; sign (a player) → a semna cu
+- ready check (co-op) → verificarea de prezență; Officer → Ofițer; Captain → Căpitan; bench → rezervă; W/L/D → V/Î/E (league P/W/L → M/V/Î)
+- Match reviews (coach) → Analize de meci (a review = analiză)
+- bot chat line (Chat lines studio) → replică / replici; thread → discuție; flag → flag („setează flagul”)
+- drill → exercițiu; Build a drill → Fă un exercițiu; Practice → Antrenament
+- stock player (Class Studio) → jucător obișnuit; look → aspect; trigger → trigger; uses → folosiri
+- Create (sidebar, was Tools) → Creează
+- Downloads & features → Descărcări și funcții; speech model / order model → model de vorbire / model de ordine; voice pack → pachetul de voci; AI tiers Light/Full → Ușor/Complet; speech Base/Small → Base/Small (English, as shipped misc:voiceChoice); threads → fire de execuție; phrase matcher → recunoașterea de fraze
+- creature flying: roost → stă (agățată) de tavan; flock → stol; volley → salvă; cruise height → înălțime de zbor; drops → drop-uri
+- Named bots (People) → Boți cu nume (a named bot = un bot cu nume); kind of person → tip de om (shipped); Hobbies tab → Hobby-uri; Sound clips (mic spam) → Clipuri de sunet
+- off-night (Practice/co-op: practice that counts for the Career clan) → seară de antrenament („Socotește ca seară de antrenament”); never „seară liberă”, which is rest night; radar (overview) → radar („Are radar”, „Creează radar”)
+- hubs: Career / Joacă / Hostează / Creează / Bibliotecă / Comunitate; Playtest → Testează
+- co-op host → hostul / hostului (as the app finals; not «gazda»); scrapbook tab (now "Scoreboards") → „Tabele finale”, its card → „card în Tabele finale”
+- weapon power / effect (Weapon Studio, also Class Studio) → putere / efect (lead: the UI says "power"; Strength = Intensitate); collision fields Collision / Custom / Box stay English in quotes
+- custom-weapon node titles On Weapon Fire / On Weapon Hit / On Projectile Land → „Arma trage” / „Arma lovește” / „Proiectilul aterizează” (clearly apart from shipped „Foc tras” / „Impact de proiectil”); Set Class → „Setează clasa”
+- Skin Studio recolor modes Tint / Hue / Color → Tentă / Nuanță / Culoare; sticker Mirror → Oglindește; slots First person / In hands / On the ground → Persoana întâi / În mâini / Pe jos
+- Weapon Studio: damage → daune; range (reach) → bătaie; spread → împrăștiere; pattern → tipar; pellets → alice; split / children → fragmentare / fragmente; Part only → Doar ca parte; fuse → fitil; Alt fire → Foc secundar
+- Tactics: stop → punct; spot (after the plant) → poziție; group → grup; Playbook tab → Caiet de tactici; template plan names typed in chat use no diacritics („Pick si intram”, „Plantam si tinem”)
+- share card squad → gașca („Gașca mea”); Export for any server → Exportă pentru orice server; chat commands (server) → comenzi de chat
+- custom weapon → armă custom (arme custom); weapon event nodes: Arma trage / Arma folosește focul secundar / Arma lovește / Proiectilul aterizează / Proiectilul atinge un jucător / Proiectilul ricoșează / Arma se reîncarcă / Arma omoară; Bot Say → „Bot: spune”
+- powers (Class Studio / Apply Power) → Încetinire, Înghețare, Ardere, Otrăvire, Marcaj (strălucire roșie), Knockback, Vindecare, Viteză, Scut, Daune sporite, Invizibilitate, Gravitație, Săritură dublă, Cățărare pe pereți, Jetpack; Strength (power) → Intensitate
+- hint kinds Base spot → Punct de bază (others as „Tools, editor, Studio”); hint node titles „… punct de hint”; race events „Cursă: start / checkpoint trecut / tură terminată / sosire / final”; ZE events „Primul zombi ales / Om infectat / Scăpare deschisă / Om scăpat”
+- in game Practice menu: range → poligon („Poligon și cameră”), lineup → lineup (lineup-uri), jump throw → jumpthrow; BR death crates → „Lăzile morților” (a dead player's loot; Death Race's deadly crates stay „lăzile morții”)
+- Jailbreak bot chat (warden/guard lines): freeday, lr / last request, kos, freekill, simon says, red light green light stay as RO JB servers type them; a bot warden talks to all prisoners in plural imperative („stati in celule”, „aliniati-va”); Career {said}/{ask}/{plan} arrive in English: put them after {other} or after a colon („{other} {said}. vedem”, „azi fac asa: {ask}”)

@@ -12,21 +12,25 @@
   "facing": "{{xyz}} · orientare {{degrees}}°",
   "getMap": "Ia harta",
   "groups": {
-    "create": {
-      "label": "Creează",
-      "blurb": "Construiește-ți hărțile, modurile de joc, creaturile și pluginurile."
+    "studios": {
+      "label": "Studiouri",
+      "blurb": "Fă-ți propriile hărți, moduri de joc, arme, clase, creaturi și pluginuri."
     },
-    "mapTools": {
-      "label": "Unelte pentru hărți",
-      "blurb": "Pregătește orice hartă pentru boți și jucători: repară ce lipsește, învață boții, numește locurile, fă-i radarul."
+    "testFix": {
+      "label": "Testare și reparare",
+      "blurb": "Lasă boții să încerce o hartă sau un mod și repară ce lipsește sau unde se blochează."
     },
-    "personalize": {
+    "mapExtras": {
+      "label": "Extra pentru hărți",
+      "blurb": "Numește locurile unei hărți, fă planuri pentru boții ei, fă-i radarul, uită-te prin ea și răsfoiește texturi și modele."
+    },
+    "watching": {
+      "label": "Urmărește",
+      "blurb": "Urmărește meciuri înregistrate cu boți și demo-urile tale."
+    },
+    "customize": {
       "label": "Personalizează",
-      "blurb": "Fă jocul al tău: crosshairul și tastele, cine sunt boții, sprayul tău."
-    },
-    "watch": {
-      "label": "Privește și analizează",
-      "blurb": "Explorează hărți, urmărește meciuri de boți și demo-uri, răsfoiește texturi și modele."
+      "blurb": "Fă jocul al tău: crosshairul și tastele tale, cine sunt boții, sprayul tău."
     },
     "share": {
       "label": "Partajează",
@@ -74,6 +78,18 @@
       "label": "Studio de moduri",
       "blurb": "Fă un mod de joc din noduri și fire, apoi testează-l cu boți și urmărește-l cum rulează."
     },
+    "weapons": {
+      "label": "Studio de arme",
+      "blurb": "Fă arme, obiecte și power-upuri și încearcă-le pe un poligon 3D."
+    },
+    "skins": {
+      "label": "Studio de skinuri",
+      "blurb": "Aspectul tău pentru arme, modele de jucător și mâini: imagini, culori și stickere, văzute live în 3D."
+    },
+    "classes": {
+      "label": "Studio de clase",
+      "blurb": "Fă-ți propriile tipuri de jucător, ca un Scout sau un Tank, pentru orice mod de joc."
+    },
     "creatures": {
       "label": "Studio de creaturi",
       "blurb": "Fă creaturile pe care ți le aruncă modurile: zombi, extratereștri, turete și bossi, cu valurile lor."
@@ -88,7 +104,7 @@
     },
     "health": {
       "label": "Simulator de hărți",
-      "blurb": "Boții joacă un meci pe o hartă câteva minute; un raport arată unde se bat, cad, se blochează sau nu merg niciodată."
+      "blurb": "Boții joacă un meci întreg, nevăzut, iar un raport arată unde se bat, cad, se blochează sau nu merg niciodată. „Testează” înseamnă că îl joci tu."
     },
     "navfix": {
       "label": "Reparator nav",
@@ -98,9 +114,13 @@
       "label": "Callout-uri",
       "blurb": "Numește locurile de pe o hartă, ca boții să spună unde sunt și să înțeleagă unde le zici."
     },
+    "tactics": {
+      "label": "Tactici",
+      "blurb": "Fă planuri pentru o hartă: cine merge unde, când așteaptă, ce aruncă. Boții le pun în practică."
+    },
     "radar": {
       "label": "Creator de radar",
-      "blurb": "Fă overview-ul unei hărți: imaginea de sus pe care o văd spectatorii și cei de pe HLTV, desenată din hartă."
+      "blurb": "Fă radarul unei hărți (overview-ul ei): imaginea de sus pe care o văd spectatorii și cei de pe HLTV, desenată din hartă."
     },
     "playercfg": {
       "label": "Crosshair și config",
@@ -137,6 +157,10 @@
     "balance": {
       "label": "Echilibrul modurilor",
       "blurb": "Boții joacă un mod de câteva ori la fiecare nivel; vezi care echipă câștigă mai des și cu cât."
+    },
+    "botchat": {
+      "label": "Chatul boților",
+      "blurb": "Ce spun boții: răsfoiește fiecare replică, oprește replici și scrie-le pe ale tale, cu cine le spune și când."
     }
   },
   "replaysComeMapSimulator": "Replay-urile vin din simulatorul de hărți: boții joacă o hartă și tu urmărești pe unde au mers.",

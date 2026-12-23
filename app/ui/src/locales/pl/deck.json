@@ -1,0 +1,54 @@
+{
+  "controls": {
+    "title": "Sterowanie Steam Deck",
+    "summary": "Ustaw tylne przyciski na menu Loner-Strike, głos i kupowanie.",
+    "where": "W Trybie gry otwórz Counter-Strike w bibliotece, wybierz ikonę kontrolera, potem „Edytuj układ”. Jeśli twój układ nie ma jeszcze klawiszy klawiatury, zacznij od szablonu Steam „Klawiatura (WASD) i mysz”. Potem ustaw te przyciski, a resztę zostaw:",
+    "button": "Przycisk",
+    "key": "Klawisz",
+    "does": "Co robi",
+    "rows": {
+      "l4": {
+        "button": "L4 (tył, lewy górny)",
+        "key": "F3",
+        "does": "Menu Loner-Strike: tryby, mapy, boty, mecz"
+      },
+      "r4": {
+        "button": "R4 (tył, prawy górny)",
+        "key": "F4",
+        "does": "Szybkie menu"
+      },
+      "l5": {
+        "button": "L5 (tył, lewy dolny)",
+        "key": "K",
+        "does": "Przytrzymaj, żeby mówić na czacie głosowym"
+      },
+      "r5": {
+        "button": "R5 (tył, prawy dolny)",
+        "key": "B",
+        "does": "Menu zakupów"
+      },
+      "dpad": {
+        "button": "D-pad w górę, w prawo, w dół, w lewo",
+        "key": "1 2 3 4",
+        "does": "Bronie i pierwsze opcje menu"
+      },
+      "lpad": {
+        "button": "Lewy trackpad jako menu radialne",
+        "key": "5 6 7 8 9 0 Y",
+        "does": "Pozostałe opcje menu (8 wstecz, 9 więcej, 0 zamknij) i czat"
+      },
+      "view": {
+        "button": "Przycisk Widok (na lewo od ekranu)",
+        "key": "Tab",
+        "does": "Wyniki"
+      }
+    },
+    "chat": "Czat i /komendy: naciśnij Y, żeby otworzyć czat, potem Steam + X, żeby otworzyć klawiaturę. Wpisz tekst i naciśnij na niej Enter.",
+    "rest": "Menu zakupów działa też po kliknięciu trackpada. Więcej w dokumentacji."
+  },
+  "keyboard": {
+    "title": "Otwieraj klawiaturę Steam po dotknięciu pola tekstowego",
+    "note": "Na ekranie dotykowym. Steam + X otwiera ją w każdej chwili.",
+    "noteGameMode": "W Trybie gry także po kliknięciu pola trackpadem. Steam + X otwiera ją w każdej chwili."
+  }
+}

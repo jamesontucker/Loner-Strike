@@ -1,0 +1,430 @@
+{
+  "pickMap": "Vali kaart, millele plaane teha",
+  "pickMapNote": "Kaardid, mida botid tunnevad.",
+  "makePlans": "Tee plaane",
+  "noNavMaps": "Botid ei tunne veel ühtegi sinu kaarti. Kaardiarst saab neile mõne õpetada.",
+  "otherMap": "Muu kaart",
+  "couldntOpen": "Kaarti {{map}} ei õnnestunud avada",
+  "couldntLoad": "Kaardi plaane ei õnnestunud laadida.",
+  "reading": "Kaardi {{map}} lugemine…",
+  "noNav": "Botid ei tunne seda kaarti veel",
+  "noNavOne": "Botid vajavad kaardil liikumiseks nav-faili, enne kui saavad seal plaane järgida. Kaardiarst oskab selle teha.",
+  "openDoctor": "Ava kaardiarst",
+  "somewhere": "Nimetu koht",
+  "near": {
+    "site": "{{site}}-platsi lähedal",
+    "t": "T spawni lähedal",
+    "ct": "CT spawni lähedal"
+  },
+  "noPlaces": "Selle kaardi nav-failis pole kohanimesid, nii et peatused nimetatakse selle järgi, mis on lähedal.",
+  "addPlaces": "Nimeta kohad tööriistas „Calloutid“",
+  "groupN": "Grupp {{n}}",
+  "unnamed": "Nimetu plaan",
+  "newPlan": "Uus plaan",
+  "newPlanButton": "Uus plaan…",
+  "plansFull": "Kaardil võib olla kuni {{count}} plaani.",
+  "modePlans_one": "+{{count}} plaan teisele mängurežiimile",
+  "modePlans_other": "+{{count}} plaani teistele mängurežiimidele",
+  "modePlansInfo": "Režiimi enda poolte plaanid (nagu Peituse otsijad) jäetakse nii, nagu on.",
+  "everyone": "Kõik",
+  "parts": "Osa",
+  "tabs": {
+    "plans": "Plaanid",
+    "book": "Mänguraamat",
+    "throws": "Salvestatud visked"
+  },
+  "team": "Tiim",
+  "undo": "Võta tagasi",
+  "redo": "Tee uuesti",
+  "skipped_one": "{{count}} rida selle kaardi plaanidest ei õnnestunud lugeda. Salvestamine jätab selle välja.",
+  "skipped_other": "{{count}} rida selle kaardi plaanidest ei õnnestunud lugeda. Salvestamine jätab need välja.",
+  "newer": "Need plaanid tehti uuema Loner-Strike'iga. Seaded, mida see versioon ei tunne, jäetakse nii, nagu on.",
+  "bots_one": "{{count}} bot",
+  "bots_other": "{{count}} botti",
+  "whenShort": {
+    "any": "Iga raund",
+    "pistol": "Püstoliraund",
+    "broke": "Rahata"
+  },
+  "start": {
+    "t": "T plaane veel pole",
+    "ct": "CT plaane veel pole",
+    "text": "Alusta valmisplaanist, nagu split või rush, ja lohista siis selle peatused sinna, kuhu tahad."
+  },
+  "newTitle": {
+    "t": "Uus T plaan",
+    "ct": "Uus CT plaan"
+  },
+  "whichSite": "Milline plats?",
+  "placing": "Klõpsa, kuhu grupp {{group}} järgmisena läheb. Esc tühistab.",
+  "mapHint": "Lohista peatust, et seda liigutada. Lohista kaarti, et ringi vaadata, keri suumimiseks.",
+  "madeToo": "Tehti ka: {{plans}}. See lõpeb ühega neist.",
+  "removeAsk": "Kas eemaldada „{{plan}}“?",
+  "saving": "Salvestamine…",
+  "saved": "Salvestatud. Botid kasutavad seda alates järgmisest raundist.",
+  "couldntSave": "Plaane ei õnnestunud salvestada.",
+  "savedWhere": "Salvestatud koos kaardiga",
+  "saveInfo": "Plaane hoitakse koos kaardiga, nii et need on varukoopiates ja lähevad kaasa, kui kaardi serverisse kopeerid.",
+  "test": "Testi…",
+  "testNote": "Botid mängivad sinu plaane kaardisimulaatoris ja sa näed, kui tihti nad võidavad",
+  "testSaves": "Salvestab, siis mängivad botid sinu plaane kaardisimulaatoris",
+  "setting": "Kui tihti botid plaane kasutavad…",
+  "settingNote": "Seade „Botid kasutavad taktikat“ lehel „Botid“",
+  "toServers": "Kopeeri oma serveritesse…",
+  "toServersNote": "Lehel „Kaardid“: vali kaart, siis „Kopeeri serverisse“",
+  "record_one": "Seni võidetud raunde: {{won}} / {{count}}.",
+  "record_other": "Seni võidetud raunde: {{won}} / {{count}}.",
+  "shared": {
+    "found_one": "Selle kaardiga tuli kaasa {{count}} plaan: {{names}}. Botid kasutavad seda ainult siis, kui selle lisad.",
+    "found_other": "Selle kaardiga tuli kaasa {{count}} plaani: {{names}}. Botid kasutavad neid ainult siis, kui need lisad.",
+    "add": "Lisa minu plaanidesse",
+    "addMenu_one": "Lisa kaardiga kaasa tulnud plaan",
+    "addMenu_other": "Lisa {{count}} kaardiga kaasa tulnud plaani",
+    "adding": "Lisamine…",
+    "added_one": "Lisatud. Botid kasutavad seda alates järgmisest raundist.",
+    "added_other": "Lisatud. Botid kasutavad neid alates järgmisest raundist.",
+    "full_one": "{{count}} plaan jäi lisamata: kaardil võib olla kuni {{max}} plaani.",
+    "full_other": "{{count}} plaani jäi lisamata: kaardil võib olla kuni {{max}} plaani."
+  },
+  "planSettings": "Plaani seaded",
+  "planName": "Plaani nimi",
+  "sayIt": "Ütle nimi mängus ja sinu tiim teeb selle ära.",
+  "useIt": "Kasuta",
+  "when": {
+    "any": "Iga raund",
+    "pistol": "Püstoliraundid",
+    "broke": "Kui raha pole"
+  },
+  "howOften": "Kui tihti",
+  "often": {
+    "rarely": "Harva",
+    "normal": "Tavaliselt",
+    "often": "Tihti",
+    "never": "Ainult küsimisel"
+  },
+  "more": "Veel",
+  "moreSet": "Siin on midagi määratud",
+  "duplicate": "Tee koopia",
+  "removePlan": "Eemalda plaan",
+  "remove": "Eemalda",
+  "buy": "Ostmine",
+  "buys": {
+    "any": "Nagu tavaliselt",
+    "save": "Säästa",
+    "force": "Osta ikkagi"
+  },
+  "extras": "Lisabotid",
+  "extrasInfo": "Kuhu botid lähevad, kui tiim on plaanist suurem.",
+  "extrasBy": {
+    "auto": "Ise valivad",
+    "big": "Suurimasse gruppi",
+    "even": "Hajutatult",
+    "free": "Mängivad omapäi"
+  },
+  "min": "Väikseim tiim",
+  "minInfo": "Plaani ei kasutata, kui tiimis on sellest vähem mängijaid.",
+  "limit": "Korda poolaja kohta",
+  "limitInfo": "Kõige rohkem kordi, mil seda kasutatakse enne poolte vahetust.",
+  "noLimit": "Piiranguta",
+  "deadline": "Loobu pärast",
+  "deadlineInfo": "Kui tiim pole selleks ajaks sisse minemas, mängib see järgmist plaani või omapäi.",
+  "none": "Mitte kunagi",
+  "secs": "s",
+  "otherwise": "Siis mängi",
+  "otherwiseNone": "Omapäi",
+  "finish": "Lõpp",
+  "finishInfo": "Plaan on ainult raundi algus. Selle lõpus valivad botid nähtu põhjal ühe neist.",
+  "modes": "Mängurežiimid",
+  "modesInfo": "Pole valitud: iga tavaline režiim. Omamoodi mängivas režiimis on T ja CT selle pooled: Peituses peitjad (T) ja otsijad (CT), Jailbreakis vangid (T) ja valvurid (CT), Base Builderis ehitajad (CT, viimane peatus on koht, kus nad ehitavad), Viimases kaitses kaitsjad (CT), Zombie Plague'is inimesed (CT). Battle Royale: kumbki pool; iga grupp on ühe salga maandumine ja siis selle saagiteekond.",
+  "addGroup": "Lisa grupp",
+  "groupsFull": "Kuni {{count}} gruppi",
+  "groupName": "Grupi nimi",
+  "howMany": "Mitu on grupis {{group}}",
+  "fewer": "Vähem gruppi {{group}}",
+  "moreIn": "Rohkem gruppi {{group}}",
+  "removeGroup": "Eemalda grupp",
+  "addStop": "Lisa peatus",
+  "stopsFull": "Kuni {{count}}",
+  "clickMap": "Klõpsa kaardil…",
+  "removeStop": "Eemalda peatus {{n}}",
+  "doAt": "Kohas {{place}}",
+  "throwAt": "Viske sihtkoht: {{place}}",
+  "acts": {
+    "go": "Jätka",
+    "wait": "Oota kõiki",
+    "hold": "Hoia siin",
+    "end": "Mine sisse"
+  },
+  "noThrow": "Viset pole",
+  "nades": {
+    "flash": "Flash",
+    "smoke": "Smoke",
+    "he": "HE-granaat"
+  },
+  "goneThrow": "Eemaldatud vise",
+  "savedThrows": "Salvestatud visked",
+  "who": "Sobib kõige paremini",
+  "whoInfo": "Ülesande saab bot, kes on selles kõige parem.",
+  "kinds": {
+    "any": "Ükskõik kes",
+    "awp": "AWPer",
+    "entry": "Entry fragger",
+    "support": "Support",
+    "lurk": "Lurker",
+    "bomb": "Pommikandja",
+    "caller": "Caller",
+    "anchor": "Ankur",
+    "rotator": "Rotator"
+  },
+  "job": "Ülesanne",
+  "jobs": {
+    "any": "Puudub",
+    "entry": "Esimesena sisse",
+    "trade": "Tappude tradimine",
+    "flank": "Tiivarünnak",
+    "bait": "Tähelepanu tõmbamine",
+    "alive": "Ellujäämine"
+  },
+  "gun": "Relv",
+  "gunInfo": "Mida nad püüavad osta, kui raha jätkub.",
+  "guns": {
+    "any": "Ise valivad",
+    "awp": "AWP",
+    "rifle": "Automaat",
+    "smg": "SMG",
+    "cheap": "Odav relv",
+    "save": "Raha säästmine"
+  },
+  "bot": "Boti nimi",
+  "botInfo": "Selle nimega bot saab selle ülesande, kui ta on tiimis.",
+  "anyone": "Ükskõik kes",
+  "pri": "Kui mängijaid on vähe",
+  "priInfo": "Millised grupid täidetakse esimesena, kui tiim on plaanist väiksem.",
+  "pris": {
+    "1": "Täida esimesena",
+    "5": "Tavaline",
+    "9": "Täida viimasena"
+  },
+  "need": "Ei jää kunagi tühjaks",
+  "needInfo": "Kui selle bot sureb, võtab teine üle",
+  "quiet": "Kõnni vaikselt",
+  "knife": "Jookse nuga käes",
+  "knifeInfo": "Kuni kellegagi kohtuvad",
+  "stay": "Ära kunagi roteeri",
+  "stayInfo": "Nad jäävad paigale, kui pomm pannakse maha mujal",
+  "post": "Pärast pommi mahapanekut",
+  "postInfoT": "Kohad, mida nad hoiavad, kui pomm on maas.",
+  "postInfoCt": "Kus nad kogunevad, kui pomm on maas, enne kui koos sisse lähevad.",
+  "addSpot": "Lisa koht",
+  "removeSpot": "Eemalda koht {{n}}",
+  "postSpotOf": "Pärast mahapanekut: grupi {{group}} koht {{n}}",
+  "stopOf": "Grupi {{group}} peatus {{n}}",
+  "startOf": "Kust grupp {{group}} alustab",
+  "onContact": "Viska, kui vaenlased ilmuvad",
+  "waitFor": "Oota",
+  "waits": {
+    "all": "Kõiki",
+    "group": "Üht gruppi",
+    "for": "Mõnda aega",
+    "until": "Kindla ajani"
+  },
+  "theGroup": "Grupp",
+  "howLong": "Kui kaua",
+  "leaveBy": "Lahku hiljemalt",
+  "leaveByInfo": "Aeg raundis, mil nad edasi liiguvad, isegi kui hoiaksid muidu kauem.",
+  "intoRound": "Aeg raundis",
+  "goEarly": "Mine varem",
+  "ends": {
+    "contact": "Vaenlast nähes",
+    "kill": "Tapu peale",
+    "smoke": "Smoke'i maandumisel"
+  },
+  "facing": "Vaata",
+  "faces": {
+    "auto": "Kust vaenlased tulevad",
+    "0": "Paremale (ida)",
+    "45": "Üles ja paremale",
+    "90": "Üles (põhi)",
+    "135": "Üles ja vasakule",
+    "180": "Vasakule (lääs)",
+    "225": "Alla ja vasakule",
+    "270": "Alla (lõuna)",
+    "315": "Alla ja paremale"
+  },
+  "floor": "Korrus",
+  "floors": {
+    "low": "Alumine",
+    "mid": "Keskmine",
+    "top": "Ülemine"
+  },
+  "problem": {
+    "noName": "Plaanil peab olema nimi tähtede või numbritega.",
+    "sameName": "Selle tiimi teisel plaanil on juba see nimi.",
+    "noWay": "Botid ei pääse siia eelmisest peatusest. Nad kasutavad lähimat kohta, kuhu pääsevad, või jätavad selle vahele."
+  },
+  "playPlan": "Esita plaan",
+  "playAgain": "Esita uuesti",
+  "keepPlaying": "Jätka",
+  "pause": "Paus",
+  "timeline": "Aeg raundis",
+  "log": {
+    "running": "Käib plaan „{{plan}}“.",
+    "ready": "Kõik on valmis. Läheme sisse.",
+    "flash": "{{group}}: flash tuleb",
+    "smoke": "{{group}}: smoke tuleb",
+    "he": "{{group}}: nade tuleb",
+    "hold": "{{group}}: hoiab siin"
+  },
+  "templates": {
+    "blank": {
+      "name": "Tühi plaan",
+      "text": "Üks grupp ja üks peatus"
+    },
+    "rush": {
+      "name": "Rush",
+      "text": "Kõik korraga sisse, flashi järel"
+    },
+    "execute": {
+      "name": "Execute",
+      "text": "Smoke, flash ja siis sisse, trade taga valmis"
+    },
+    "split": {
+      "name": "Split",
+      "text": "Kaks gruppi ründavad platsi kahest suunast"
+    },
+    "default": {
+      "name": "Default",
+      "text": "Laiali ja siis vali, kuidas lõpetada"
+    },
+    "fake": {
+      "name": "Fake",
+      "text": "Lärm ühel platsil, rünnak teisel"
+    },
+    "contact": {
+      "name": "Kontakt",
+      "text": "Hiili vaikselt ligi, mine, kui sind nähakse"
+    },
+    "pick": {
+      "name": "Pick ja mine",
+      "text": "AWP võtab tapu, siis lähevad kõik"
+    },
+    "eco": {
+      "name": "Eco rush",
+      "text": "Odav rush, kui raha pole"
+    },
+    "antieco": {
+      "name": "Anti-eco",
+      "text": "Paarid, kes tradevad, vaese tiimi vastu"
+    },
+    "postplant": {
+      "name": "Plant ja hoia",
+      "text": "Võta plats ja hoia seda eemalt"
+    },
+    "212": {
+      "name": "2-1-2",
+      "text": "Kaks kummalgi platsil, üks midis"
+    },
+    "32": {
+      "name": "3-2",
+      "text": "Kolm ühel platsil, kaks teisel"
+    },
+    "stack": {
+      "name": "Stack",
+      "text": "Peaaegu kõik ühel platsil"
+    },
+    "push": {
+      "name": "Push ja tagasi",
+      "text": "Kohtu nendega varakult, siis hoia platsi"
+    },
+    "retake": {
+      "name": "Hoia ja retake",
+      "text": "Hoia, siis kogune teistega ja võta plats koos tagasi"
+    },
+    "ecostack": {
+      "name": "Eco stack",
+      "text": "Kõik ühel platsil, kui raha pole"
+    }
+  },
+  "book": {
+    "title": {
+      "t": "T mänguraamat",
+      "ct": "CT mänguraamat"
+    },
+    "intro": "Millist plaani millises raundis mängida. Jäta osa tühjaks ja botid valivad ise.",
+    "none": "Tee enne mõned plaanid ja ütle siis siin, milliste raundide jaoks need on.",
+    "slot": {
+      "pistol": "Püstoliraund",
+      "won": "Pärast võidetud püstoliraundi",
+      "lost": "Pärast kaotatud püstoliraundi",
+      "gun": "Relvaraundid",
+      "slump": "Pärast mitut kaotust",
+      "last": "Poolaja viimane raund"
+    },
+    "info": {
+      "pistol": "Iga poolaja esimene raund.",
+      "won": "Raund pärast võidetud püstoliraundi.",
+      "lost": "Raund pärast kaotatud püstoliraundi.",
+      "gun": "Kõik ülejäänud raundid, kus on raha osta.",
+      "slump": "Kui tiim aina kaotab.",
+      "last": "Viimane raund enne poolte vahetust."
+    },
+    "auto": "Botid valivad ise.",
+    "normal": "Tavaline raund, plaanita",
+    "gone": "{{plan}} (eemaldatud)",
+    "add": "Vali plaan",
+    "another": "Lisa veel üks",
+    "how": "Kuidas relvaraundid käivad",
+    "order": "Järjekorras",
+    "mix": "Segamini",
+    "planN": "Plaan {{n}}",
+    "up": "Liiguta plaan {{n}} üles",
+    "down": "Liiguta plaan {{n}} alla",
+    "remove": "Võta plaan {{n}} välja",
+    "full": "Kuni {{count}} rida"
+  },
+  "throws": {
+    "none": "Sellel kaardil pole veel salvestatud viskeid.",
+    "fromTo": "{{from}} → {{to}}",
+    "how": {
+      "duck": "kükitades",
+      "jump": "hüpates",
+      "run": "joostes"
+    },
+    "used_one": "{{count}} plaanis",
+    "used_other": "{{count}} plaanis",
+    "removeOne": "Eemalda: {{name}}",
+    "rename": "Nimeta ümber",
+    "renameOne": "Nimeta ümber: {{name}}",
+    "newName": "Uus nimi",
+    "badName": "Anna sellele nimi tähtede või numbritega.",
+    "sameName": "Teisel salvestatud viskel on juba see nimi.",
+    "removeAsk_one": "{{count}} plaan kasutab viset „{{name}}“. Kas eemaldada see ka sealt?",
+    "removeAsk_other": "{{count}} plaani kasutab viset „{{name}}“. Kas eemaldada see ka neist?",
+    "howTo": "Kuidas viset salvestada",
+    "step1": "Mängi kaarti {{map}} ja viska granaat sinna, kuhu tahad.",
+    "step2": "Kohe pärast seda kirjuta /savethrow ja nimi, näiteks /savethrow midi smoke.",
+    "step3": "See ilmub siia ja iga plaani visete loendisse."
+  },
+  "groups": {
+    "Rush": "Rush",
+    "Entry": "Entry",
+    "Support": "Support",
+    "Bomb": "Pomm",
+    "First way": "Esimene tee",
+    "Second way": "Teine tee",
+    "Mid": "Mid",
+    "Lurker": "Lurker",
+    "Fake": "Fake",
+    "Hit": "Rünnak",
+    "Everyone": "Kõik",
+    "AWP": "AWP",
+    "Others": "Teised",
+    "First": "Esimesed",
+    "Behind": "Taga",
+    "First site": "Esimene plats",
+    "Other site": "Teine plats",
+    "Stack": "Stack",
+    "Anchor": "Ankur",
+    "Push": "Push"
+  }
+}

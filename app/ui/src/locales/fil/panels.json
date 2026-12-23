@@ -38,9 +38,11 @@
   "findLikeSpawnDoor": "Maghanap, gaya ng “spawn” o “door”",
   "follow": "Sundan",
   "following": "Sinusundan",
+  "you": "Ikaw ({{name}})",
   "go": "Pumunta sa {{classname}}",
   "gravityZones": "Mga gravity zone",
   "greenAreasShelteredRed": "Protektado ang mga berdeng area, bukas ang mga pula. Pumili ng area para makita kung gaano ito kabukas sa 16 na direksyon (dilaw nakayuko, asul nakatayo).",
+  "greenAreasShelteredRed_cvd": "Kulay {{Good}}: protektadong area; kulay {{bad}}: bukas. Pumili ng area para makita kung gaano ito kabukas sa 16 na direksyon (dilaw: nakayuko, asul: nakatayo).",
   "group": "Grupo",
   "heatMap": "Heat map",
   "height": "Taas",
@@ -53,7 +55,7 @@
   "now": "Kanina lang",
   "keepCameraPlayerOrbit": "Panatilihin ang camera sa player na ito (Orbit view)",
   "killed": "Pinatay ni {{killer}} si {{victim}}",
-  "knowledgeBuiltDifferentNav": "Ginawa ang map knowledge para sa ibang nav. Laruin ulit ang map kasama ang mga bot para buuin ito ulit.",
+  "knowledgeBuiltDifferentNav": "Ginawa ang map knowledge para sa ibang nav. Inaalam itong muli tuwing tumatakbo ang map na may mga bot.",
   "layers": "Mga layer",
   "leads": "Papunta sa",
   "locksAll": "Mga lock (kailangan lahat)",
@@ -98,6 +100,7 @@
   "readingBotsLearned": "Binabasa ang natutunan ng mga bot…",
   "recentNotes": "Mga bagong tala",
   "redMarksKillsPink": "Kill ang mga pulang marka, hulog ang mga pink. Nagpa-play at nagpa-pause ang Space.",
+  "redMarksKillsPink_cvd": "Ekis na kulay {{Kill}}: mga kill; ekis na kulay {{fall}} na may linya mula sa tinayuan ng player: mga hulog. Nagpa-play at nagpa-pause ang Space.",
   "replay": "Replay",
   "rotatingButtons": "Mga umiikot na button",
   "rotatingDoors": "Mga umiikot na pinto",
@@ -112,6 +115,7 @@
   "slipperyAreas": "Mga madulas na area",
   "solidWallsEntities": "Mga solid na pader (entity)",
   "spawnPointsTOrange": "Mga spawn point (T orange, CT asul), ilaw, item, sound at iba pang marker.",
+  "spawnPointsTOrange_cvd": "Mga spawn point (T: {{t}}, CT: {{ct}}), ilaw, item, sound at iba pang marker.",
   "spawnsItems": "Spawn at item",
   "speed": "Bilis",
   "spinningParts": "Mga umiikot na parte",
@@ -179,6 +183,7 @@
   "corners": "Mga kanto",
   "pickAreaAnglesBots": "Pumili ng area para sa mga anggulong binabantayan ng mga bot mula dito; mas maliwanag = mas mahalaga.",
   "mapWalkableAreasBots": "Ang map ng mga nalalakarang area na ginagamit ng mga bot sa paggalaw. Pula ang mga area na walang ibang area na papunta (isla); orange ang mga one-way link.",
+  "mapWalkableAreasBots_cvd": "Ang map ng mga nalalakarang area na ginagamit ng mga bot sa paggalaw. Kulay {{bad}} ang mga area na walang ibang area na papunta (isla); kulay {{trap}} ang mga one-way link.",
   "yellowLineHeadingYellow": "Ang dilaw na linya ay kung saan ito papunta; ang dilaw na poste ay ingay na narinig nito.",
   "world": "ang map",
   "cutOffRest_one": ", {{count}} ang hiwalay sa iba",
@@ -210,5 +215,7 @@
     "east": "Silangan",
     "south": "Timog",
     "west": "Kanluran"
-  }
+  },
+  "playAll": "I-play lahat",
+  "knowledgeHow": "Inaalam ng mga bot ang kaalaman nila sa map (sightline, cover, anggulo) mula sa nav tuwing tumatakbo ang map na may mga bot: sa game mo, sa isang server o sa Map simulator. Ilang minuto ito at sine-save habang tumatakbo."
 }

@@ -12,21 +12,25 @@
   "facing": "{{xyz}} · orientation {{degrees}}°",
   "getMap": "Obtenir la map",
   "groups": {
-    "create": {
-      "label": "Créer",
-      "blurb": "Construis tes propres maps, modes de jeu, créatures et plugins."
+    "studios": {
+      "label": "Studios",
+      "blurb": "Crée tes propres maps, modes de jeu, armes, classes, créatures et plugins."
     },
-    "mapTools": {
-      "label": "Outils de map",
-      "blurb": "Prépare n'importe quelle map pour les bots et les joueurs : corrige ce qui manque, apprends-la aux bots, nomme les lieux, fais son radar."
+    "testFix": {
+      "label": "Tester et corriger",
+      "blurb": "Fais essayer une map ou un mode aux bots, et corrige ce qui manque ou les endroits où ils se bloquent."
     },
-    "personalize": {
+    "mapExtras": {
+      "label": "Extras de map",
+      "blurb": "Nomme les lieux d'une map, fais des plans pour ses bots, crée son radar, balade-toi dedans et parcours les textures et les modèles."
+    },
+    "watching": {
+      "label": "Regarder",
+      "blurb": "Regarde des matchs de bots enregistrés et tes démos."
+    },
+    "customize": {
       "label": "Personnaliser",
-      "blurb": "Fais du jeu le tien : ton viseur et tes touches, qui sont les bots, ton spray."
-    },
-    "watch": {
-      "label": "Regarder et inspecter",
-      "blurb": "Explore des maps, regarde des matchs de bots et des démos, parcours les textures et les modèles."
+      "blurb": "Approprie-toi le jeu : ton viseur et tes touches, qui sont les bots, ton spray."
     },
     "share": {
       "label": "Partager",
@@ -70,6 +74,18 @@
       "label": "Studio de modes",
       "blurb": "Crée un mode de jeu avec des nœuds et des câbles, puis teste-le avec des bots et regarde-le tourner."
     },
+    "weapons": {
+      "label": "Studio d'armes",
+      "blurb": "Crée des armes, des objets et des power-ups, et essaie-les sur un stand de tir en 3D."
+    },
+    "skins": {
+      "label": "Studio de skins",
+      "blurb": "Ton propre look pour les armes, les modèles de joueur et les mains : images, couleurs et stickers, en direct en 3D."
+    },
+    "classes": {
+      "label": "Studio de classes",
+      "blurb": "Crée tes propres types de joueurs, comme un Scout ou un Tank, pour n'importe quel mode de jeu."
+    },
     "creatures": {
       "label": "Studio de créatures",
       "blurb": "Crée les créatures que les modes t'envoient : zombies, aliens, tourelles et boss, avec leurs vagues."
@@ -84,7 +100,7 @@
     },
     "health": {
       "label": "Simulateur de maps",
-      "blurb": "Des bots jouent un match sur une map pendant quelques minutes ; un rapport montre où ils se battent, tombent, se bloquent ou ne vont jamais."
+      "blurb": "Des bots jouent un match complet hors de ta vue, et un rapport montre où ils se battent, tombent, se bloquent ou ne vont jamais. Le test en jeu, c'est toi qui joues."
     },
     "navfix": {
       "label": "Réparateur de nav",
@@ -94,9 +110,13 @@
       "label": "Callouts",
       "blurb": "Nomme les lieux d'une map, pour que les bots disent où ils sont et comprennent où tu veux dire."
     },
+    "tactics": {
+      "label": "Tactiques",
+      "blurb": "Fais des plans pour une map : qui va où, quand ils attendent, ce qu'ils lancent. Les bots les exécutent."
+    },
     "radar": {
       "label": "Créateur de radar",
-      "blurb": "Crée l'overview d'une map : l'image vue de dessus que voient les spectateurs et le HLTV, dessinée à partir de la map."
+      "blurb": "Crée le radar d'une map (son overview) : l'image vue de dessus que voient les spectateurs, en jeu comme sur HLTV, dessinée à partir de la map."
     },
     "playercfg": {
       "label": "Viseur et config",
@@ -133,6 +153,10 @@
     "balance": {
       "label": "Équilibre des modes",
       "blurb": "Les bots jouent un mode plusieurs fois à chaque niveau ; vois quel camp gagne le plus, et de combien."
+    },
+    "botchat": {
+      "label": "Chat des bots",
+      "blurb": "Ce que disent les bots : parcours chaque réplique, désactive-en et écris les tiennes, avec qui les dit et quand."
     }
   },
   "replaysComeMapSimulator": "Les replays viennent du Simulateur de maps : des bots jouent une map et tu regardes où ils sont allés.",

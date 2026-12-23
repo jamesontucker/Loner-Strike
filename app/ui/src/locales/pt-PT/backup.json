@@ -5,8 +5,19 @@
     "bans": "Jogadores e IPs com ban, e silêncios",
     "rotation": "O ciclo de mapas, a rotação de cada modo e os mapas favoritos",
     "plugins": "Plugins que adicionaste tu na página «Mods»",
+    "creations": "Armas, classes, criaturas e vagas dos estúdios, com os modelos e sons que usam, os grafos e definições de modo do Estúdio de modos, o código do Estúdio de plugins e as skins do Estúdio de skins",
     "content": "Mapas, modelos e sons que adicionaste, música de ronda e skins, e as transferências do GameBanana. No teu jogo, os mapas que copiaste tu só se distinguem dos da Valve quando um servidor aqui tem os ficheiros da Valve para comparar",
     "mods": "Os modos e complementos instalados"
+  },
+  "toBuild": {
+    "title": "Modos para compilar outra vez",
+    "build": "Compilar",
+    "building": "A compilar…",
+    "built": "Compilado: {{name}}. Já o podes jogar.",
+    "done": "Compilado",
+    "failed": "{{name}} tem problemas para corrigir primeiro. Abre-o no Estúdio de modos.",
+    "studio": "Abrir no Estúdio de modos",
+    "community": "Abrir Comunidade"
   },
   "prefsNote": "Procurar atualizações quando a app arranca, manter os servidores a correr quando a app fecha, e notificações de entradas e de ajudantes. Não o acesso pelo telemóvel, o jogo escolhido nem as pastas: isso pertence a este computador.",
   "passwordsNote": "A palavra-passe da consola (RCON), a palavra-passe de entrada, a palavra-passe de espectador do HLTV, os webhooks do Discord, o token do túnel do estado do site e as palavras-passe nos ficheiros de definições (rcon_password e sv_password no server.cfg, palavras-passe dos admins no users.ini). Ficam protegidas com a palavra-passe que escolheres aqui, que é pedida ao restaurar.",

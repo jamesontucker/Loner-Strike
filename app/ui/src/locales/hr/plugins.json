@@ -124,7 +124,6 @@
   "documentCouldntLoaded": "Ovaj dokument nije se mogao učitati.",
   "fileReadSaveCopy": "Ova datoteka je samo za čitanje: prvo spremi kopiju u Moje plugine, zatim pokušaj to",
   "tryGameSeeRun": "Isprobaj {{name}} u svojoj igri da vidiš kako radi ovdje. Prikazuju se i stariji retci o njemu.",
-  "tryMyGame": "Isprobaj u mojoj igri",
   "typeName": "Upiši naziv.",
   "useLettersNumbers": "Koristi slova, brojke, - i _.",
   "useLettersNumbersName": "U nazivu koristi samo slova, brojke, - i _ (bez razmaka).",
@@ -162,6 +161,8 @@
   "menuPlayersOpenGuns": "Izbornik koji igrači otvaraju s /guns i biraju iz njega.",
   "timer": "Timer",
   "somethingEveryMinuteOnce": "Nešto svake minute, i jednom 5 sekundi nakon što igrač uđe.",
+  "weaponTemplate": "Vlastito oružje",
+  "weaponTemplateBlurb": "Reagira na vlastita oružja iz Studija oružja: pogodak, kill te podignut ili korišten predmet.",
   "nameWord": "naziv",
   "fromIncludeFilesCount_one": "Iz {{count}} include datoteke u tvojoj igri, loner.inc i ls_components.inc. {{nothing}}",
   "fromIncludeFilesCount_few": "Iz {{count}} include datoteke u tvojoj igri, loner.inc i ls_components.inc. {{nothing}}",
@@ -180,9 +181,8 @@
     "game": "Plugini igre",
     "include": "Include datoteke"
   },
-  "barInfo": "Spremanje čuva prethodnu verziju (Povijest). „Kompajliraj“ ga provjerava; „Isprobaj u mojoj igri“ stavlja ga u tvoju igru i restarta mapu. {{save}} sprema, {{compile}} kompajlira.",
+  "barInfo": "Spremanje čuva prethodnu verziju (Povijest). „Kompajliraj“ ga provjerava; „Playtest“ ga stavlja u tvoju igru i restarta mapu. {{save}} sprema, {{compile}} kompajlira.",
   "noHistory": "Još nema ranijih verzija: čuvaju se od prvog spremanja datoteke ovdje.",
-  "communityShareNote": "Zajednica ne prima plugine. Da ga podijeliš, objavi njegov .sma na GameBanani ili AlliedModdersu ({{show}} pod „Više“). Da ovdje podijeliš način, napravi ga u <studio>Studiju načina igre</studio>.",
   "wholePlugin": "cijeli plugin",
   "fromTemplate": "iz predloška",
   "guideWhat": {
@@ -260,5 +260,8 @@
   },
   "draftFiles_one": "{{count}} datoteka plugina",
   "draftFiles_few": "{{count}} datoteke plugina",
-  "draftFiles_other": "{{count}} datoteka plugina"
+  "draftFiles_other": "{{count}} datoteka plugina",
+  "publishNo": "Zajednica ne prima plugine: tamo se ne dijeli ništa što pokreće kod. Objavi .sma na GameBanani ili AlliedModdersu („Prikaži u…“ pod „Više“) ili napravi način u Studiju načina igre da ga objaviš.",
+  "sendNo": "Plugini se odavde ne šalju na servere: „Izvezi…“ pravi datoteku koju možeš staviti na server.",
+  "exportMenuNote": "Datoteka s pluginom, za slanje nekome ili za stavljanje na server"
 }

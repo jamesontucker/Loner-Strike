@@ -1,0 +1,54 @@
+{
+  "controls": {
+    "title": "Mga control sa Steam Deck",
+    "summary": "I-set ang mga back button para sa mga menu ng Loner-Strike, voice at pagbili.",
+    "where": "Sa Game Mode, buksan ang Counter-Strike sa library mo, piliin ang icon ng controller, tapos Edit Layout. Kung wala pang keyboard key ang layout mo, magsimula sa template ng Steam na Keyboard (WASD) and Mouse. Tapos i-set ang mga button na ito at iwan ang iba:",
+    "button": "Button",
+    "key": "Key",
+    "does": "Ginagawa nito",
+    "rows": {
+      "l4": {
+        "button": "L4 (likod, kaliwa sa itaas)",
+        "key": "F3",
+        "does": "Menu ng Loner-Strike: mga mode, map, bot, match"
+      },
+      "r4": {
+        "button": "R4 (likod, kanan sa itaas)",
+        "key": "F4",
+        "does": "Quick menu"
+      },
+      "l5": {
+        "button": "L5 (likod, kaliwa sa ibaba)",
+        "key": "K",
+        "does": "I-hold para magsalita sa voice"
+      },
+      "r5": {
+        "button": "R5 (likod, kanan sa ibaba)",
+        "key": "B",
+        "does": "Buy menu"
+      },
+      "dpad": {
+        "button": "D-pad taas, kanan, baba, kaliwa",
+        "key": "1 2 3 4",
+        "does": "Mga weapon, at ang mga unang pagpipilian sa menu"
+      },
+      "lpad": {
+        "button": "Kaliwang trackpad bilang Radial Menu",
+        "key": "5 6 7 8 9 0 Y",
+        "does": "Ang iba pang pagpipilian sa menu (8 bumalik, 9 iba pa, 0 isara) at chat"
+      },
+      "view": {
+        "button": "View button (sa kaliwa ng screen)",
+        "key": "Tab",
+        "does": "Scoreboard"
+      }
+    },
+    "chat": "Chat at /command: pindutin ang Y para sa chat, tapos Steam + X para sa keyboard. Mag-type, tapos pindutin ang Enter dito.",
+    "rest": "Pwede ring i-click ang trackpad sa buy menu. Higit pa sa docs."
+  },
+  "keyboard": {
+    "title": "Buksan ang keyboard ng Steam kapag nag-tap ka sa text box",
+    "note": "Sa touchscreen. Binubuksan ito ng Steam + X kahit kailan.",
+    "noteGameMode": "Sa Game Mode, pati kapag nag-click ka sa isa gamit ang trackpad. Binubuksan ito ng Steam + X kahit kailan."
+  }
+}

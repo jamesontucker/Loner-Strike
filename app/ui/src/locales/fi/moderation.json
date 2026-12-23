@@ -11,7 +11,7 @@
     "ban": "Bännää",
     "isBanned": "Bännätty: {{player}}",
     "banning": "Bännätään: {{player}}…",
-    "aTimedBanAlsoEnds": "Määräaikainen bänni päättyy myös, jos palvelin käynnistyy uudelleen.",
+    "timedBanKept": "Se säilyy uudelleenkäynnistysten ja päivitysten yli: Loner-Strike palauttaa sen aina, kun sovellus on auki.",
     "banWeek": "Bännätäänkö {{player}} viikoksi? Hänet potkaistaan, jos hän pelaa. {{note}}",
     "banGood": "Bännätäänkö {{player}} pysyvästi? Hänet potkaistaan, jos hän pelaa. {{note}}"
   },

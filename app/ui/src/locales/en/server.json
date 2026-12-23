@@ -2298,8 +2298,8 @@
       "plain": "This class plays like a stock player: give it something of its own.",
       "refused": "That has characters the game's console can't take.",
       "remoteServer": "This server is on another computer: send your classes to it instead.",
-      "removeUsed": "Not removed: {{users}} still use{{s}} {{name}}. Take it out there first.",
-      "removeUsedMany": "Not saved: {{users}} still use{{s}} {{names}}. Take it out there first, or keep the class.",
+      "removeUsed": "Not removed: {{name}} is still in use by {{users}}. Take it out there first.",
+      "removeUsedMany": "Not saved: still in use by {{users}}: {{names}}. Take it out there first, or keep the class.",
       "removed": "Removed {{name}}.",
       "saved": "Saved. New classes and models load with the next map.",
       "savedOne": "Saved {{name}}. It loads with the next map.",
@@ -2340,7 +2340,7 @@
         "notTheirs": "{{name}} isn't named for who shared it: it wasn't installed.",
         "remixFull": "No room for a copy: the game takes {{max}} classes. Remove one first.",
         "remixed": "Made {{name}}, your own copy of {{from}}. Share it when you've made it yours.",
-        "stillUsed": "Not removed: {{users}} still use{{s}} its classes. Remove or change {{that}} first.",
+        "stillUsed": "Not removed: its classes are still in use by {{users}}. Remove or change what uses them first.",
         "tooMany": "Not installed: with this the game would have more than {{max}} classes ({{have}} now). Remove some first."
       },
       "sharedPrefix": "Not saved: names like {{name}} (gb, a number and _) are for community classes. Pick another name.",
@@ -3272,11 +3272,11 @@
       "underTestGameMode": "Under test the Game Mode Studio doesn't install into your real game. Point LS_TEST_GAME at a copy (a sim server) for that.",
       "variableIsntMode": "That variable isn't in the mode.",
       "versionIsntKeptAny": "That version isn't kept any more.",
-      "weaponLogicClash": "A game mode already uses the id \\u{201c}{{id}}\\u{201d}: give this weapon's logic another.",
+      "weaponLogicClash": "A game mode already uses the id “{{id}}”: give this weapon's logic another.",
       "weaponLogicDidntBuild": "it couldn't be built on this computer.",
       "weaponLogicName": "A weapon's logic needs the weapon's name (small letters, digits and _).",
       "weaponLogicNotYours": "That weapon logic came with a shared weapon: remove the weapon in Community instead.",
-      "weaponLogicTaken": "Another weapon's logic already uses the id \\u{201c}{{id}}\\u{201d}."
+      "weaponLogicTaken": "Another weapon's logic already uses the id “{{id}}”."
     },
     "tactics": {
       "badBody": "Those plans couldn't be read.",

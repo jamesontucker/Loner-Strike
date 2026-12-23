@@ -5,7 +5,11 @@
     "note": "Katrs režīms atceras savus iestatījumus. Katrā kartītē redzams, cik labi to <nowrap>spēlē boti.</nowrap>",
     "getMore": "Iegūt vairāk režīmu",
     "pick": "Izvēlies režīmu",
-    "community": "Vairāk režīmu no kopienas →"
+    "community": "Vairāk režīmu no kopienas →",
+    "search": "Meklēt režīmus",
+    "recent": "Nesen spēlētie",
+    "all": "Visi režīmi",
+    "noMatch": "Neviens režīms neatbilst: „{{q}}”."
   },
   "launch": {
     "opening": "Atver {{game}}…",
@@ -17,8 +21,7 @@
     "restarting": "Restartē {{game}}…",
     "restartingOn": "Restartē {{game}} kartē {{map}}…",
     "startAgain": "Joprojām nav atvērts? Palaist vēlreiz",
-    "restartPlayMode": "Restartēt {{game}} un spēlēt {{mode}} kartē {{map}}",
-    "restartPlay": "Restartēt {{game}} un spēlēt {{map}}",
+    "restartAndPlay": "Restartēt un spēlēt",
     "playMode": "Spēlēt {{mode}} kartē {{map}}",
     "play": "Spēlēt {{map}}",
     "restartingShort": "Restartē…",
@@ -43,14 +46,10 @@
   "start": {
     "title": "Sākt spēli",
     "openOnComputer": "{{game}} ir atvērts datorā. Sāc spēli tur no New Game izvēlnes vai aizver to un sāc spēli šeit.",
-    "openNotHosting": "{{game}} ir atvērts, bet nehostē spēli. Izvēlies visu šeit, un Loner-Strike to restartēs jau ar tavu spēli, vai arī sāc spēli tā izvēlnē New Game.",
-    "intro": "Izvēlies režīmu, karti un botus. Loner-Strike palaiž spēli un pieslēdzas pats.",
     "openMods": "Atvērt modus",
     "stuck": "Joprojām nepieslēdzas? Salabo to sadaļā „Modi”.",
-    "fineTune": "Precīzāk noregulē sadaļās <bots>Boti</bots>, <rules>Noteikumi</rules> vai <addons>Papildinājumi</addons> un maini jebko vēlāk – šeit vai spēlē ar F3.",
-    "or": "Vai",
-    "openingLower": "atver {{game}}…",
-    "openMenu": "atver {{game}} galvenajā izvēlnē"
+    "more": "Vēl: <bots>Boti</bots>, <rules>Noteikumi</rules>, <addons>Papildinājumi</addons>",
+    "openMainMenu": "Atvērt galveno izvēlni"
   },
   "field": {
     "mode": "Režīms",
@@ -58,21 +57,16 @@
     "modesFailed": "Neizdevās ielādēt režīmus",
     "retry": "Mēģināt vēlreiz",
     "loadingModes": "Ielādē režīmus…",
-    "modeInfo": "Režīms, kurā sākas spēle. Katrs režīms atceras savus iestatījumus, un spēlē to var pārslēgt.",
     "map": "Karte",
-    "mapInfo": "Vispirms nesen spēlētās un izlases kartes, tad šim režīmam veidotās kartes. Atver sarakstu un raksti, lai meklētu.",
     "timeLimit": "Laika limits",
-    "timeLimitInfo": "Cik ilgi spēlē vienu karti līdz nākamajai. „Nav” – spēle turpinās, līdz to nomaini.",
     "asMode": "Kā režīmā",
     "none": "Nav",
     "noBots": "Nav",
     "minutes": "{{n}} min",
     "friendlyFire": "Uguns pa savējiem",
-    "friendlyFireInfo": "Ieslēgts: lodes un granātas ievaino arī tavu komandu.",
     "off": "Izsl.",
     "on": "Iesl.",
     "bots": "Boti",
-    "botsInfo": "Cik botu spēlē. Katrs aizņem spēlētāja vietu, tāpēc atstāj vietu draugiem.",
     "difficulty": "Botu grūtība",
     "difficultyInfo": "Cik gudri ir boti: cik uzmanīgi viņi ir, viņu taktika, kā viņi kustas kā komanda. Tēmēšanu un reakciju nosaka botu stils. Lielākajai daļai stilu der „Grūta”.",
     "level": {
@@ -82,11 +76,25 @@
       "expert": "Eksperts"
     },
     "style": "Botu stils",
-    "styleInfo": "Kā boti tēmē, reaģē un uzvedas: no iesācējiem līdz aizdomīgi labiem. „Jaukts lobijs” katram botam dod savu līmeni, kā īstā serverī."
+    "styleGroup": {
+      "1": "Mierīgi",
+      "2": "Kā īstā serverī",
+      "3": "Labi spēlētāji",
+      "4": "Ļoti grūti"
+    },
+    "botsSame": "Tāpat kā sadaļā <bots>Boti</bots> · izmaiņas stājas spēkā, kad sāc spēli"
+  },
+  "rules": {
+    "line": "Noteikumi: {{time}}, {{fire}}",
+    "asMode": "režīma laika limits",
+    "noLimit": "bez laika limita",
+    "fireOn": "uguns pa savējiem ieslēgta",
+    "fireOff": "uguns pa savējiem izslēgta"
   },
   "jump": {
     "title": "Sākt uzreiz",
-    "note": "Sāk uzreiz ar augstāk izvēlētajiem iestatījumiem."
+    "note": "Sāk uzreiz ar augstāk izvēlētajiem iestatījumiem.",
+    "noneForMode": "Režīmam {{mode}} vēl nav karšu. <link>Iegūsti kartes</link>, kas veidotas tam."
   },
   "live": {
     "changingMap": "Maina karti uz {{map}}…",
@@ -98,9 +106,14 @@
     "playIt": "Spēlēt",
     "loadingPreset": "Ielādē sagatavi „{{name}}”…",
     "gameMode": "Spēles režīms",
+    "switchMode": "Pārslēgt režīmu…",
     "reloads": "Pārslēgšana pārlādē karti.",
     "changeMapAsk": "Mainīt karti uz {{map}}? Visi spēlētāji pārvietosies uz to.",
-    "changeMap": "Mainīt karti"
+    "changeMap": "Mainīt karti",
+    "keyOverlay": "Spēlē {{key}} atver pārklāju: boti, pavēles, raunds un kartes, neizejot no spēles. <link>„Iestatījumi” › „Pārklājs”</link>",
+    "keyMenu": "Spēlē {{key}} atver Loner-Strike spēles izvēlni. <link>„Iestatījumi” › „Pārklājs”</link>",
+    "keyTaken": "{{key}} tavā spēlē jau dara „{{cmd}}”, tāpēc pārklājam vēl nav taustiņa: <link>izvēlies citu sadaļā „Iestatījumi” › „Pārklājs”</link>.",
+    "keyOff": "Pārklāja taustiņš ir izslēgts: raksti spēlē /overlay vai <link>ieslēdz taustiņu sadaļā „Iestatījumi” › „Pārklājs”</link>."
   },
   "maps": {
     "recent": "Nesen spēlētās",
@@ -110,14 +123,20 @@
     "forThisMode": "Kartes šim režīmam",
     "search": "Meklēt kartes",
     "label": "Kartes",
-    "noMatchGetMore": "Neviena karte neatbilst. Atrodi vairāk sadaļā „<link>Iegūt vairāk</link>”.",
+    "noMatchGetMore": "Neviena karte neatbilst. Atrodi vairāk sadaļā „<link>Iegūt kartes</link>”.",
     "favorite": "izlasē",
-    "recentShort": "Nesenās"
+    "recentShort": "Nesenās",
+    "otherMaps": "Citas kartes",
+    "showAll": "Rādīt visas kartes",
+    "includeZm": "Iekļaut vecās zm_ escape kartes",
+    "zmEscapeTag": "zm_ escape",
+    "notForModeTry": "Karte {{map}} nav veidota režīmam {{mode}}, tāpēc tā var labi nespēlēties. Pamēģini <pick>{{other}}</pick>.",
+    "notForModeGet": "Karte {{map}} nav veidota režīmam {{mode}}, tāpēc tā var labi nespēlēties. <link>Iegūsti kartes</link>, kas veidotas tam."
   },
   "switch": {
     "noFavorites": "Vēl nav izlases karšu. Atzīmē kartes ar zvaigznīti <link>Karšu lapā</link>.",
     "noRecent": "Vēl nav spēlētu karšu.",
-    "noMaps": "Vēl nav karšu. Iegūsti dažas sadaļā „<link>Iegūt vairāk</link>”.",
+    "noMaps": "Vēl nav karšu. Iegūsti dažas sadaļā „<link>Iegūt kartes</link>”.",
     "label": "Spēlēt {{mode}}",
     "same": "Tu jau spēlē šo režīmu. Izvēlies karti, uz kuru pāriet.",
     "pick": "Izvēlies karti, kurā to spēlēt. Režīms atceras savus iestatījumus.",

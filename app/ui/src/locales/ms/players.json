@@ -34,7 +34,7 @@
   "banNote": {
     "lift": "Admin atau pemilik boleh menarik baliknya di “Moderasi, Ban”.",
     "liftYou": "Anda boleh menarik baliknya di “Moderasi, Ban”.",
-    "timed": "Ban bermasa juga tamat kalau game atau server dimulakan semula."
+    "timedKept": "Ia kekal walaupun selepas mula semula dan kemas kini: Loner-Strike meletakkannya semula selagi ia dibuka."
   },
   "banning": "Mem-ban…",
   "bringing": "Membawa…",

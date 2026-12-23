@@ -116,6 +116,8 @@
   "moved": "ले जाया गया",
   "nameOn": "{{name}} चालू",
   "nameOff": "{{name}} बंद",
+  "turningOn": "{{name}} चालू हो रहा है…",
+  "turningOff": "{{name}} बंद हो रहा है…",
   "byAuthor": "मेकर: {{author}}",
   "nextMapNote": "साउंड के बदलाव अगले मैप से शुरू होते हैं।",
   "turning": {

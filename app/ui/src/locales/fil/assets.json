@@ -134,5 +134,9 @@
   "textureCountMatchingMaps_one": "{{count}} texture na tugma sa “{{query}}” sa mga map",
   "textureCountMatchingMaps_other": "{{count}} texture na tugma sa “{{query}}” sa mga map",
   "mapsScopeSuffix": " · mga texture na dala ng mga map sa loob nila",
-  "andMore": "at {{count}} pa"
+  "andMore": "at {{count}} pa",
+  "no3d": "Hindi kaya ng computer na ito ang 3D dito.",
+  "view3dStopped": "Paulit-ulit na humihinto ang 3D view sa computer na ito. Ligtas ang gawa mo.",
+  "tryAgain": "Subukan ulit",
+  "resetView": "I-reset ang view"
 }

@@ -1,0 +1,192 @@
+{
+  "title": "Download",
+  "button": "Download",
+  "buttonLabel_one": "Download: {{count}} in corso, {{pct}}%",
+  "buttonLabel_other": "Download: {{count}} in corso, {{pct}}%",
+  "buttonWaiting": "Download: in attesa di riprovare",
+  "close": "Chiudi",
+  "pause": "Pausa",
+  "resume": "Riprendi",
+  "pausing": "Messa in pausa…",
+  "resuming": "Ripresa…",
+  "pauseAll": "Metti tutto in pausa",
+  "resumeAll": "Riprendi tutto",
+  "cancel": "Annulla il download",
+  "cancelling": "Annullamento…",
+  "cancelAsk": "{{name}}: annullare il download? Quello scaricato finora ({{got}} di {{size}}) viene eliminato, e la funzione si disattiva. Riattivala per scaricarla da capo.",
+  "pausedAt": "In pausa al {{pct}}%",
+  "of": "{{pct}}% di {{size}}",
+  "starting": "Avvio…",
+  "paused": "In pausa",
+  "retrying": "Connessione persa. Nuovo tentativo…",
+  "lowSpace": "In pausa: spazio insufficiente. Servono {{need}} liberi su {{place}}, ce ne sono {{free}}. Libera un po' di spazio e riprende da solo.",
+  "lowSpaceShort": "In pausa: spazio insufficiente",
+  "waitingRetry": "In attesa di riprovare: {{list}}",
+  "note": "I download continuano da soli mentre Loner-Strike è aperto, e riprendono da dove si erano fermati la prossima volta che lo apri.",
+  "manage": "Download e funzionalità",
+  "nothing": "Nessun download in corso.",
+  "failed": "Impossibile modificare i download.",
+  "what": {
+    "ai": "Conversazione IA",
+    "speech": "il modello di riconoscimento vocale",
+    "orders": "il modello degli ordini",
+    "live": "il modello vocale delle frasi dal vivo"
+  },
+  "page": {
+    "title": "Download e funzionalità",
+    "note": "Tutto quello che Loner-Strike scarica per questo computer, in un posto solo. Il tuo gioco e i tuoi server qui lo condividono.",
+    "machine": "Questo computer: {{cores}} thread · {{ram}} di memoria",
+    "machineGpu": "Questo computer: {{cores}} thread · {{ram}} di memoria · {{gpu}}",
+    "noCard": "nessuna scheda video utilizzabile",
+    "loadFailed": "Impossibile caricare i download. Riprova tra un attimo.",
+    "runFull": "Esegui l'installazione completa",
+    "autoOn": "Attiva le funzionalità quando finisce il loro download",
+    "autoOnNote": "Se è disattivato, vengono scaricate e aspettano che tu le attivi in «Gioca › Bot › IA e voce».",
+    "switchesIn": "Attivale o disattivale e cambiane le impostazioni in <bots>Gioca › Bot › IA e voce</bots>.",
+    "downloaded": "Scaricato",
+    "notDownloaded": "Non scaricato",
+    "downloading": "Download… {{pct}}%",
+    "unpacking": "Estrazione…",
+    "download": "Scarica",
+    "downloadSize": "Scarica {{size}}",
+    "remove": "Rimuovi",
+    "removing": "Rimozione…",
+    "starting": "Avvio…",
+    "switching": "Cambio in corso…",
+    "saving": "Salvataggio…",
+    "ai": "Conversazione IA",
+    "aiNote": "Conversazioni basate sull'IA: i bot rispondono come giocatori veri e capiscono cosa gli chiedi.",
+    "aiRemoveAsk": "Rimuovere {{name}} ({{size}}) da questo computer? La Conversazione IA si disattiva finché non lo scarichi di nuovo.",
+    "speech": "Modello di riconoscimento vocale",
+    "speechNote": "Per «Parla con i bot» e per i comandi vocali sui tuoi server qui.",
+    "speechRemoveAsk": "Rimuovere il modello di riconoscimento vocale? I comandi vocali si disattivano su tutti i server qui, e anche «Parla con i bot».",
+    "orders": "Modello degli ordini",
+    "ordersNote": "Arriva con la Conversazione IA o il modello di riconoscimento vocale: i bot capiscono gli ordini in qualunque modo siano formulati.",
+    "ordersRemoveAsk": "Rimuovere il modello degli ordini ({{size}})? I bot continuano a seguire gli ordini che conoscono.",
+    "pack": "Pacchetto voci dei bot",
+    "packNote": "Le voci dei bot. Arriva anche da solo la prima volta che hosti una partita.",
+    "packNotYet": "Non ancora disponibile",
+    "live": "Modello vocale delle frasi dal vivo",
+    "liveNote": "Crea le frasi che il pacchetto voci non ha, con la voce del bot stesso. Gira solo mentre qui è hostata una partita.",
+    "liveRemoveAsk": "Rimuovere il modello vocale ({{size}})? Le frasi dal vivo si disattivano. Il pacchetto voci resta.",
+    "kept": "Mod e mappe conservate per reinstallare",
+    "keptNote": "Così la reinstallazione non le scarica di nuovo.",
+    "light": "Light",
+    "full": "Full",
+    "base": "Base",
+    "small": "Small",
+    "big": "Big",
+    "size": "{{name}} {{size}}"
+  },
+  "fit": {
+    "rec": "Consigliato per questo computer",
+    "ok": "Funziona su questo computer",
+    "slow": "Lento su questo computer"
+  },
+  "fitWhy": {
+    "card": "Va meglio con una scheda video",
+    "apple": "Gira sulla grafica del chip",
+    "measured": "Come misurato su questo computer",
+    "memory": "Su Mac servono 16 GB di memoria",
+    "small-card": "La scheda video è troppo piccola",
+    "no-card": "Serve una scheda video utilizzabile"
+  },
+  "linkGetMore": "Funzionalità IA e altri download: Download e funzionalità",
+  "linkBots": "Download, dimensioni e rimozione: «Impostazioni › Download e funzionalità»",
+  "specs": {
+    "needs": "Cosa serve:",
+    "here": {
+      "rec": "Gira bene su questo computer:",
+      "ok": "Funziona su questo computer:",
+      "slow": "Lento su questo computer:",
+      "no": "Non può girare su questo computer:"
+    },
+    "why": {
+      "measured": "un ordine qui ha richiesto {{ms}} ms.",
+      "card": "gira sulla scheda video ({{gpu}}).",
+      "cpu": "gira sul processore ({{cores}} thread).",
+      "few-threads": "{{cores}} thread, quindi un po' più lento.",
+      "apple": "un chip Apple con 16 GB lo fa girare veloce.",
+      "not-measured": "viene scelto quando quello piccolo ha girato qui e ha dimostrato di essere abbastanza veloce.",
+      "fits": "{{cores}} thread e {{ram}} di memoria.",
+      "full-fits": "fa girare anche Full, che conversa meglio.",
+      "below-min": "{{cores}} thread e {{ram}} di memoria sono sotto il necessario.",
+      "near-min": "{{cores}} thread e {{ram}}: bastano, un po' sotto il consigliato.",
+      "any": "non gira niente, le frasi sono già pronte.",
+      "no-avx2": "il processore non ha AVX2 (Intel prima del 2013, AMD prima del 2015).",
+      "live": {
+        "measured": "una frase creata qui è arrivata in tempo.",
+        "apple": "un chip Apple con 16 GB crea una frase in circa mezzo secondo.",
+        "memory": "un Mac ha bisogno di 16 GB di memoria.",
+        "card": "{{gpu}} ha spazio a sufficienza.",
+        "small-card": "{{gpu}} ha troppo poca memoria propria; sul processore una frase richiede circa 5 s.",
+        "no-card": "non c'è una scheda video utilizzabile; sul processore una frase richiede circa 5 s.",
+        "measuredSlow": "una frase creata qui ha richiesto più di 3 s, quindi i bot dicono le frasi del pacchetto e scrivono il resto."
+      }
+    },
+    "more": "Requisiti minimi, consigliati e computer più lenti",
+    "min": "Minimi:",
+    "rec": "Consigliati:",
+    "weaker": "Su un computer più lento:",
+    "measured": "Misurato su:",
+    "estimated": "(stimato dalle misurazioni)",
+    "feature": {
+      "orders_small": {
+        "name": "Comprensione degli ordini (small)",
+        "short": "Funziona sulla maggior parte dei PC. Una scheda video lo rende più rapido, ma non serve.",
+        "min": "Un processore con AVX2 (Intel dal 2013, AMD dal 2015), 2 thread liberi e 4 GB di memoria; 0,4 GB su disco. Nessuna scheda video necessaria.",
+        "rec": "4 thread e 8 GB, o qualsiasi scheda video con 1 GB libero: gli ordini vengono capiti in molto meno di mezzo secondo.",
+        "weaker": "Un ordine non capito entro 1,5 s passa al riconoscimento di frasi del gioco, quindi gli ordini semplici come «hold B» o «rush A» funzionano comunque. Senza AVX2 il riconoscimento di frasi legge ogni ordine."
+      },
+      "orders_big": {
+        "name": "Comprensione degli ordini (big)",
+        "short": "Capisce di più. Va meglio con una scheda video con 2 GB liberi, o un chip Apple con 16 GB.",
+        "minDisk": "Un processore con AVX2, 4 thread e 8 GB di memoria; {{disk}} su disco.",
+        "rec": "Una scheda video con 2 GB liberi (circa 40 ms per ordine), o un chip Apple con 16 GB. Solo col processore ci vogliono da 0,6 a 1,3 s.",
+        "weaker": "Viene scelto solo dove risponde in circa un secondo; altrove si usa quello piccolo, e un ordine non capito in 1,5 s passa al riconoscimento di frasi."
+      },
+      "ai_light": {
+        "name": "Conversazione IA (Light)",
+        "short": "Funziona sulla maggior parte dei PC degli ultimi dieci anni: 4 thread e 8 GB di memoria.",
+        "min": "4 thread del processore e 8 GB di memoria (mentre gira ne usa da 1,2 a 1,6 GB circa); 0,55 GB su disco. Nessuna scheda video necessaria: gira su qualsiasi processore a 64 bit, e sceglie la build più veloce per quel processore.",
+        "rec": "8 thread: una risposta in circa 1-2,5 s. Su una scheda video con spazio a sufficienza (Vulkan: NVIDIA, AMD o Intel; circa 1 GB oltre alle frasi vocali dal vivo e al modello degli ordini) circa 0,2 s. Un chip Apple risponde in circa un decimo di secondo.",
+        "weaker": "Una risposta che non è pronta in tempo diventa una frase scritta, quindi i bot rispondono sempre; su un computer più lento, più risposte sono frasi scritte."
+      },
+      "ai_full": {
+        "name": "Conversazione IA (Full)",
+        "short": "Serve un processore potente (12 thread e 16 GB di memoria, consigliati 16 thread), o una scheda video con circa 2 GB liberi.",
+        "min": "6 core / 12 thread e 16 GB di memoria (mentre gira ne usa circa 2,7 GB); 1,3 GB su disco. Nessuna scheda video necessaria.",
+        "rec": "Una scheda video con circa 2 GB liberi oltre alle frasi vocali dal vivo e al modello degli ordini: una risposta in circa 0,25 s. Sul processore, 8 core / 16 thread e 16 GB o più: circa 1,5-3 s. Un chip Apple risponde in circa 0,2 s.",
+        "weaker": "Sotto i 12 thread o i 16 GB funziona ancora, ma le risposte arrivano più lente e più spesso diventano frasi scritte: lì è meglio Light."
+      },
+      "voices_pack": {
+        "name": "Voci dei bot (il pacchetto voci)",
+        "short": "Funziona su qualsiasi computer: le frasi sono già pronte.",
+        "minDisk": "Qualsiasi computer; {{disk}} su disco.",
+        "rec": "Qualsiasi computer.",
+        "weaker": "Niente da far girare: le frasi vengono riprodotte così come sono."
+      },
+      "voices_live": {
+        "name": "Frasi vocali dal vivo",
+        "short": "Serve una scheda video con 4 GB (consigliati 6 GB), o un chip Apple con 16 GB.",
+        "min": "Una scheda video con 4 GB di memoria propria (NVIDIA, AMD o Intel, tramite Vulkan), o un chip Apple M con 16 GB; 2,3 GB su disco.",
+        "rec": "Una scheda video con 6 GB o più: una frase in circa mezzo secondo (0,7 s in partita su una RTX 2080 Ti). Un chip Apple M con 16 GB o più: circa 0,5 s.",
+        "weaker": "Sul processore una frase richiede circa 5 s, troppo per dirla dal vivo: i bot dicono quello che c'è nel pacchetto voci e scrivono il resto. Se qui una frase richiede più di 3 s, le frasi dal vivo si disattivano da sole."
+      },
+      "speech_base": {
+        "name": "Parla con i bot (Base)",
+        "short": "Funziona sulla maggior parte dei PC: un processore dal 2015 in poi (con AVX2).",
+        "min": "Un processore con AVX2 (Intel dal 2013, AMD dal 2015) e 4 thread; 0,15 GB su disco. Nessuna scheda video necessaria.",
+        "rec": "8 thread o più: una frase breve viene sentita in circa 0,25-0,4 s. Con una scheda video (Vulkan: NVIDIA, AMD o Intel) circa un decimo di secondo.",
+        "weaker": "Con meno thread ciò che dici ci mette di più a comparire (circa 0,7 s con 2). Senza AVX2 non può girare: scrivi gli ordini."
+      },
+      "speech_small": {
+        "name": "Parla con i bot (Small)",
+        "short": "Capisce bene più parole. Servono 16 thread (consigliati 24), o una scheda video.",
+        "min": "16 thread del processore con AVX2; 0,2 GB su disco.",
+        "rec": "Una scheda video (Vulkan: NVIDIA, AMD o Intel): una frase breve in circa 0,1 s (0,3 s in partita, fine della frase compresa). Sul processore, 24 thread o più: circa 0,7 s.",
+        "weaker": "Sotto i 16 thread una frase richiede circa 2 s per essere sentita: lì è meglio Base."
+      }
+    }
+  }
+}

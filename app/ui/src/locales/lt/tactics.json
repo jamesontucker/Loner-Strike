@@ -1,0 +1,440 @@
+{
+  "pickMap": "Pasirink žemėlapį, kuriam kursi planus",
+  "pickMapNote": "Žemėlapiai, kuriuose botai žino kelią.",
+  "makePlans": "Kurti planus",
+  "noNavMaps": "Botai dar nežino kelio nė viename tavo žemėlapyje. Žemėlapių gydytojas gali išmokyti juos vieno iš jų.",
+  "otherMap": "Kitas žemėlapis",
+  "couldntOpen": "Nepavyko atidaryti žemėlapio {{map}}",
+  "couldntLoad": "Nepavyko įkelti žemėlapio planų.",
+  "reading": "Skaitomas žemėlapis {{map}}…",
+  "noNav": "Botai šio žemėlapio dar nežino",
+  "noNavOne": "Kad galėtų sekti planus žemėlapyje, botams reikia nav failo, pagal kurį jie randa kelią. Žemėlapių gydytojas gali jį sukurti.",
+  "openDoctor": "Atidaryti žemėlapių gydytoją",
+  "somewhere": "Bevardė vieta",
+  "near": {
+    "site": "Prie taško {{site}}",
+    "t": "Prie T spawno",
+    "ct": "Prie CT spawno"
+  },
+  "noPlaces": "Šio žemėlapio nav faile nėra vietų pavadinimų, todėl sustojimai pavadinami pagal tai, kas šalia.",
+  "addPlaces": "Pavadinti vietas įrankyje „Callout'ai“",
+  "groupN": "Grupė {{n}}",
+  "unnamed": "Bevardis planas",
+  "newPlan": "Naujas planas",
+  "newPlanButton": "Naujas planas…",
+  "plansFull": "Viename žemėlapyje planų gali būti daugiausia {{count}}.",
+  "modePlans_one": "+{{count}} planas kitam žaidimo režimui",
+  "modePlans_few": "+{{count}} planai kitiems žaidimo režimams",
+  "modePlans_other": "+{{count}} planų kitiems žaidimo režimams",
+  "modePlansInfo": "Planai, skirti režimo savoms pusėms (pvz., ieškotojams režime „Slėpynės“), paliekami tokie, kokie yra.",
+  "everyone": "Visi",
+  "parts": "Dalis",
+  "tabs": {
+    "plans": "Planai",
+    "book": "Planų knyga",
+    "throws": "Išsaugoti metimai"
+  },
+  "team": "Komanda",
+  "undo": "Anuliuoti",
+  "redo": "Grąžinti",
+  "skipped_one": "Nepavyko perskaityti {{count}} šio žemėlapio planų eilutės. Išsaugant ji praleidžiama.",
+  "skipped_few": "Nepavyko perskaityti {{count}} šio žemėlapio planų eilučių. Išsaugant jos praleidžiamos.",
+  "skipped_other": "Nepavyko perskaityti {{count}} šio žemėlapio planų eilučių. Išsaugant jos praleidžiamos.",
+  "newer": "Šie planai sukurti naujesne Loner-Strike versija. Nustatymai, kurių ši versija nežino, paliekami tokie, kokie yra.",
+  "bots_one": "{{count}} botas",
+  "bots_few": "{{count}} botai",
+  "bots_other": "{{count}} botų",
+  "whenShort": {
+    "any": "Bet kuris raundas",
+    "pistol": "Pistoletų",
+    "broke": "Kai be pinigų"
+  },
+  "start": {
+    "t": "T planų dar nėra",
+    "ct": "CT planų dar nėra",
+    "text": "Pradėk nuo paruošto, pvz., splito ar rusho, tada nutempk jo sustojimus, kur nori."
+  },
+  "newTitle": {
+    "t": "Naujas T planas",
+    "ct": "Naujas CT planas"
+  },
+  "whichSite": "Kuris taškas?",
+  "placing": "Spustelėk, kur grupė {{group}} eina toliau. Esc atšaukia.",
+  "mapHint": "Vilk sustojimą, kad jį perkeltum. Vilk žemėlapį, kad apsižvalgytum, ratuku priartink.",
+  "madeToo": "Taip pat sukurta: {{plans}}. Planas baigiasi vienu iš jų.",
+  "removeAsk": "Pašalinti „{{plan}}“?",
+  "saving": "Saugoma…",
+  "saved": "Išsaugota. Botai jį naudos nuo kito raundo.",
+  "couldntSave": "Nepavyko išsaugoti planų.",
+  "savedWhere": "Išsaugota su žemėlapiu",
+  "saveInfo": "Planai laikomi kartu su žemėlapiu, todėl patenka į atsargines kopijas ir keliauja kartu, kai kopijuoji žemėlapį į serverį.",
+  "test": "Testuoti…",
+  "testNote": "Botai žaidžia tavo planus Žemėlapių simuliatoriuje, o tu matai, kaip dažnai jie laimi",
+  "testSaves": "Išsaugo, tada botai žaidžia tavo planus Žemėlapių simuliatoriuje",
+  "setting": "Kaip dažnai botai naudoja planus…",
+  "settingNote": "„Botai naudoja taktikas“ puslapyje „Botai“",
+  "toServers": "Kopijuoti į savo serverius…",
+  "toServersNote": "Puslapyje „Žemėlapiai“: pasirink žemėlapį, tada „Kopijuoti į serverį“",
+  "record_one": "Kol kas laimėta {{won}} iš {{count}} raundo.",
+  "record_few": "Kol kas laimėta {{won}} iš {{count}} raundų.",
+  "record_other": "Kol kas laimėta {{won}} iš {{count}} raundų.",
+  "shared": {
+    "found_one": "Šis žemėlapis atkeliavo su {{count}} planu: {{names}}. Botai jį naudos, tik jei jį pridėsi.",
+    "found_few": "Šis žemėlapis atkeliavo su {{count}} planais: {{names}}. Botai juos naudos, tik jei juos pridėsi.",
+    "found_other": "Šis žemėlapis atkeliavo su {{count}} planų: {{names}}. Botai juos naudos, tik jei juos pridėsi.",
+    "add": "Pridėti prie mano planų",
+    "addMenu_one": "Pridėti {{count}} planą, atkeliavusį su žemėlapiu",
+    "addMenu_few": "Pridėti {{count}} planus, atkeliavusius su žemėlapiu",
+    "addMenu_other": "Pridėti {{count}} planų, atkeliavusių su žemėlapiu",
+    "adding": "Pridedama…",
+    "added_one": "Pridėta. Botai jį naudos nuo kito raundo.",
+    "added_few": "Pridėta. Botai juos naudos nuo kito raundo.",
+    "added_other": "Pridėta. Botai juos naudos nuo kito raundo.",
+    "full_one": "{{count}} planas nepridėtas: žemėlapyje jų gali būti daugiausia {{max}}.",
+    "full_few": "{{count}} planai nepridėti: žemėlapyje jų gali būti daugiausia {{max}}.",
+    "full_other": "{{count}} planų nepridėta: žemėlapyje jų gali būti daugiausia {{max}}."
+  },
+  "planSettings": "Plano nustatymai",
+  "planName": "Plano pavadinimas",
+  "sayIt": "Pasakyk pavadinimą žaidime, ir tavo komanda jį vykdys.",
+  "useIt": "Naudoti",
+  "when": {
+    "any": "Bet kuris raundas",
+    "pistol": "Pistoletų raundai",
+    "broke": "Kai be pinigų"
+  },
+  "howOften": "Kaip dažnai",
+  "often": {
+    "rarely": "Retai",
+    "normal": "Normaliai",
+    "often": "Dažnai",
+    "never": "Tik paprašius"
+  },
+  "more": "Daugiau",
+  "moreSet": "Čia kažkas nustatyta",
+  "duplicate": "Dublikuoti",
+  "removePlan": "Pašalinti planą",
+  "remove": "Pašalinti",
+  "buy": "Pirkimas",
+  "buys": {
+    "any": "Kaip įprasta",
+    "save": "Taupyti",
+    "force": "Pirkti vis tiek"
+  },
+  "extras": "Papildomi botai",
+  "extrasInfo": "Kur eina botai, kai komanda didesnė nei planas.",
+  "extrasBy": {
+    "auto": "Jų pasirinkimu",
+    "big": "Į didžiausią grupę",
+    "even": "Išsisklaidyti",
+    "free": "Žaisti savarankiškai"
+  },
+  "min": "Mažiausia komanda",
+  "minInfo": "Planas nenaudojamas, jei komandoje mažiau žaidėjų nei tiek.",
+  "limit": "Kartų per kėlinį",
+  "limitInfo": "Daugiausia kartų, kiek jis naudojamas, kol pusės apsikeičia.",
+  "noLimit": "Be limito",
+  "deadline": "Atsisakyti po",
+  "deadlineInfo": "Jei iki šio laiko komanda dar nejuda į tašką, ji žaidžia kitą planą arba savarankiškai.",
+  "none": "Niekada",
+  "secs": "s",
+  "otherwise": "Tada žaisti",
+  "otherwiseNone": "Savarankiškai",
+  "finish": "Baigiasi",
+  "finishInfo": "Planas – tik raundo pradžia. Jo pabaigoje botai pasirenka vieną iš šių pagal tai, ką matė.",
+  "modes": "Žaidimo režimai",
+  "modesInfo": "Nieko nepasirinkta: bet kuris įprastas režimas. Režime, kuris žaidžiamas savaip, T ir CT yra jo pusės: „Slėpynės“ – besislepiantys (T) ir ieškotojai (CT), „Jailbreak“ – kaliniai (T) ir sargybiniai (CT), „Base Builder“ – statytojai (CT, paskutinis sustojimas yra ten, kur jie stato), „Paskutinė gynyba“ – gynėjai (CT), „Zombie Plague“ – žmonės (CT). „Battle Royale“: bet kuri pusė; kiekviena grupė – vieno būrio nusileidimas, tada jo grobio maršrutas.",
+  "addGroup": "Pridėti grupę",
+  "groupsFull": "Daugiausia grupių: {{count}}",
+  "groupName": "Grupės pavadinimas",
+  "howMany": "Kiek grupėje {{group}}",
+  "fewer": "Mažiau grupėje {{group}}",
+  "moreIn": "Daugiau grupėje {{group}}",
+  "removeGroup": "Pašalinti grupę",
+  "addStop": "Pridėti sustojimą",
+  "stopsFull": "Daugiausia: {{count}}",
+  "clickMap": "Spustelėk žemėlapį…",
+  "removeStop": "Pašalinti sustojimą {{n}}",
+  "doAt": "Vieta: {{place}}",
+  "throwAt": "Mesti į: {{place}}",
+  "acts": {
+    "go": "Eiti toliau",
+    "wait": "Laukti visų",
+    "hold": "Laikyti čia",
+    "end": "Eiti į tašką"
+  },
+  "noThrow": "Be metimo",
+  "nades": {
+    "flash": "Flešas",
+    "smoke": "Smokas",
+    "he": "HE granata"
+  },
+  "goneThrow": "Pašalintas metimas",
+  "savedThrows": "Išsaugoti metimai",
+  "who": "Geriausiai tinka",
+  "whoInfo": "Užduotį gauna botas, kuriam tai sekasi geriausiai.",
+  "kinds": {
+    "any": "Bet kas",
+    "awp": "AWPer",
+    "entry": "Entry fragger",
+    "support": "Support",
+    "lurk": "Lurker",
+    "bomb": "Bombos nešėjas",
+    "caller": "Caller",
+    "anchor": "Anchor",
+    "rotator": "Rotator"
+  },
+  "job": "Užduotis",
+  "jobs": {
+    "any": "Nėra",
+    "entry": "Įeiti pirma",
+    "trade": "Treidinti killus",
+    "flank": "Flankinti",
+    "bait": "Atitraukti dėmesį",
+    "alive": "Išgyventi"
+  },
+  "gun": "Ginklas",
+  "gunInfo": "Ką jie bando nusipirkti, jei užtenka pinigų.",
+  "guns": {
+    "any": "Jų pasirinkimu",
+    "awp": "AWP",
+    "rifle": "Automatas",
+    "smg": "SMG",
+    "cheap": "Pigus ginklas",
+    "save": "Taupyti pinigus"
+  },
+  "bot": "Boto vardas",
+  "botInfo": "Botas su šiuo vardu gauna šią užduotį, kai yra komandoje.",
+  "anyone": "Bet kas",
+  "pri": "Kai trūksta žmonių",
+  "priInfo": "Kurios grupės pildomos pirmos, kai komanda mažesnė nei planas.",
+  "pris": {
+    "1": "Pildyti pirmą",
+    "5": "Normaliai",
+    "9": "Pildyti paskutinę"
+  },
+  "need": "Niekada nepaliekama tuščia",
+  "needInfo": "Jei jos botas žūva, jį pakeičia kitas",
+  "quiet": "Eiti tyliai",
+  "knife": "Bėgti su peiliu",
+  "knifeInfo": "Kol ką nors sutinka",
+  "stay": "Niekada nerotuotis",
+  "stayInfo": "Jie lieka, kai bomba padedama kitur",
+  "post": "Po padėjimo",
+  "postInfoT": "Pozicijos, kurias jie laiko, kai bomba padėta.",
+  "postInfoCt": "Kur jie susitinka, kai bomba padėta, prieš kartu einant į tašką.",
+  "addSpot": "Pridėti poziciją",
+  "removeSpot": "Pašalinti poziciją {{n}}",
+  "postSpotOf": "Po padėjimo: grupės {{group}} pozicija {{n}}",
+  "stopOf": "Grupės {{group}} sustojimas {{n}}",
+  "startOf": "Kur grupė {{group}} pradeda",
+  "onContact": "Mesti, kai pasirodo priešai",
+  "waitFor": "Laukti",
+  "waits": {
+    "all": "Visų",
+    "group": "Vienos grupės",
+    "for": "Kurį laiką",
+    "until": "Iki tam tikro laiko"
+  },
+  "theGroup": "Grupė",
+  "howLong": "Kiek laiko",
+  "leaveBy": "Išeiti iki",
+  "leaveByInfo": "Raundo laikas, kai jie juda toliau, net jei laikytų ilgiau.",
+  "intoRound": "Raundo laikas",
+  "goEarly": "Eiti anksčiau, kai",
+  "ends": {
+    "contact": "Pamatomas priešas",
+    "kill": "Įvyksta killas",
+    "smoke": "Nusileidžia smokas"
+  },
+  "facing": "Žiūrėti",
+  "faces": {
+    "auto": "Iš kur ateina priešai",
+    "0": "Dešinėn (rytai)",
+    "45": "Aukštyn ir dešinėn",
+    "90": "Aukštyn (šiaurė)",
+    "135": "Aukštyn ir kairėn",
+    "180": "Kairėn (vakarai)",
+    "225": "Žemyn ir kairėn",
+    "270": "Žemyn (pietūs)",
+    "315": "Žemyn ir dešinėn"
+  },
+  "floor": "Aukštas",
+  "floors": {
+    "low": "Apačia",
+    "mid": "Vidurys",
+    "top": "Viršus"
+  },
+  "problem": {
+    "noName": "Planui reikia pavadinimo su raidėmis ar skaičiais.",
+    "sameName": "Kitas šios komandos planas jau turi tokį pavadinimą.",
+    "noWay": "Botai negali čia nueiti nuo ankstesnio sustojimo. Jie naudos artimiausią vietą, kurią gali pasiekti, arba jį praleis."
+  },
+  "playPlan": "Leisti planą",
+  "playAgain": "Leisti dar kartą",
+  "keepPlaying": "Leisti toliau",
+  "pause": "Pauzė",
+  "timeline": "Raundo laikas",
+  "log": {
+    "running": "Vykdomas planas {{plan}}.",
+    "ready": "Visi vietose. Einam.",
+    "flash": "{{group}}: metu flešą",
+    "smoke": "{{group}}: metu smoką",
+    "he": "{{group}}: metu granatą",
+    "hold": "{{group}}: laikom čia"
+  },
+  "templates": {
+    "blank": {
+      "name": "Tuščias planas",
+      "text": "Viena grupė ir vienas sustojimas"
+    },
+    "rush": {
+      "name": "Rush",
+      "text": "Visi iš karto, už flešo"
+    },
+    "execute": {
+      "name": "Execute",
+      "text": "Smokas, flešas, tada į tašką su treidu iš paskos"
+    },
+    "split": {
+      "name": "Split",
+      "text": "Dvi grupės puola tašką iš dviejų pusių"
+    },
+    "default": {
+      "name": "Default",
+      "text": "Išsisklaidyti, tada pasirinkti, kaip užbaigti"
+    },
+    "fake": {
+      "name": "Fake",
+      "text": "Triukšmas viename taške, puolimas kitame"
+    },
+    "contact": {
+      "name": "Kontaktas",
+      "text": "Tyliai prislinkti, pulti, kai pastebi"
+    },
+    "pick": {
+      "name": "Pickas ir pirmyn",
+      "text": "AWP padaro killą, tada eina visi"
+    },
+    "eco": {
+      "name": "Eko rush",
+      "text": "Pigus rushas, kai nėra pinigų"
+    },
+    "antieco": {
+      "name": "Anti-eko",
+      "text": "Poros, kurios treidina, prieš komandą be pinigų"
+    },
+    "postplant": {
+      "name": "Padėti ir laikyti",
+      "text": "Užimti tašką, tada laikyti jį iš toli"
+    },
+    "212": {
+      "name": "2-1-2",
+      "text": "Po du kiekviename taške, vienas mide"
+    },
+    "32": {
+      "name": "3-2",
+      "text": "Trys viename taške, du kitame"
+    },
+    "stack": {
+      "name": "Stack",
+      "text": "Beveik visi viename taške"
+    },
+    "push": {
+      "name": "Pushas ir atgal",
+      "text": "Pasitikti juos anksti, tada laikyti tašką"
+    },
+    "retake": {
+      "name": "Laikyti ir retakinti",
+      "text": "Laikyti, tada susiburti ir kartu retakinti"
+    },
+    "ecostack": {
+      "name": "Eko stack",
+      "text": "Visi viename taške, kai nėra pinigų"
+    }
+  },
+  "book": {
+    "title": {
+      "t": "T planų knyga",
+      "ct": "CT planų knyga"
+    },
+    "intro": "Kurį planą vykdyti kuriame raunde. Palik dalį tuščią, ir pasirinks botai.",
+    "none": "Pirma sukurk planų, tada čia nurodyk, kuriems raundams jie skirti.",
+    "slot": {
+      "pistol": "Pistoletų raundas",
+      "won": "Laimėjus pistoletų raundą",
+      "lost": "Pralaimėjus pistoletų raundą",
+      "gun": "Ginklų raundai",
+      "slump": "Po kelių pralaimėjimų",
+      "last": "Paskutinis kėlinio raundas"
+    },
+    "info": {
+      "pistol": "Pirmas kiekvieno kėlinio raundas.",
+      "won": "Raundas po laimėto pistoletų raundo.",
+      "lost": "Raundas po pralaimėto pistoletų raundo.",
+      "gun": "Visi kiti raundai, kai yra pinigų pirkti.",
+      "slump": "Kai komanda vis pralaimi.",
+      "last": "Paskutinis raundas prieš pusėms apsikeičiant."
+    },
+    "auto": "Renkasi botai.",
+    "normal": "Įprastas raundas, be plano",
+    "gone": "{{plan}} (pašalintas)",
+    "add": "Pasirinkti planą",
+    "another": "Pridėti dar vieną",
+    "how": "Kaip eina ginklų raundai",
+    "order": "Iš eilės",
+    "mix": "Sumaišyti",
+    "planN": "Planas {{n}}",
+    "up": "Perkelti planą {{n}} aukštyn",
+    "down": "Perkelti planą {{n}} žemyn",
+    "remove": "Išimti planą {{n}}",
+    "full": "Daugiausia eilučių: {{count}}"
+  },
+  "throws": {
+    "none": "Šiame žemėlapyje išsaugotų metimų dar nėra.",
+    "fromTo": "{{from}} → {{to}}",
+    "how": {
+      "duck": "pritūpus",
+      "jump": "šokant",
+      "run": "bėgant"
+    },
+    "used_one": "planuose: {{count}}",
+    "used_few": "planuose: {{count}}",
+    "used_other": "planuose: {{count}}",
+    "removeOne": "Pašalinti: {{name}}",
+    "rename": "Pervadinti",
+    "renameOne": "Pervadinti: {{name}}",
+    "newName": "Naujas pavadinimas",
+    "badName": "Duok pavadinimą su raidėmis ar skaičiais.",
+    "sameName": "Kitas išsaugotas metimas jau turi tokį pavadinimą.",
+    "removeAsk_one": "„{{name}}“ naudoja {{count}} planas. Pašalinti jį ir iš ten?",
+    "removeAsk_few": "„{{name}}“ naudoja {{count}} planai. Pašalinti jį ir iš jų?",
+    "removeAsk_other": "„{{name}}“ naudoja {{count}} planų. Pašalinti jį ir iš jų?",
+    "howTo": "Kaip išsaugoti metimą",
+    "step1": "Žaisk žemėlapyje {{map}} ir mesk granatą ten, kur nori.",
+    "step2": "Iškart po to parašyk /savethrow ir pavadinimą, pvz., /savethrow mid smokas.",
+    "step3": "Jis atsiras čia ir kiekvieno plano metimų sąraše."
+  },
+  "groups": {
+    "Rush": "Rush",
+    "Entry": "Entry",
+    "Support": "Support",
+    "Bomb": "Bomba",
+    "First way": "Pirmas kelias",
+    "Second way": "Antras kelias",
+    "Mid": "Midas",
+    "Lurker": "Lurker",
+    "Fake": "Fake",
+    "Hit": "Puolimas",
+    "Everyone": "Visi",
+    "AWP": "AWP",
+    "Others": "Kiti",
+    "First": "Pirmi",
+    "Behind": "Iš paskos",
+    "First site": "Pirmas taškas",
+    "Other site": "Kitas taškas",
+    "Stack": "Stack",
+    "Anchor": "Anchor",
+    "Push": "Pushas"
+  }
+}

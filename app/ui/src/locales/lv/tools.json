@@ -12,21 +12,25 @@
   "facing": "{{xyz}} · virziens {{degrees}}°",
   "getMap": "Iegūt karti",
   "groups": {
-    "create": {
-      "label": "Radīt",
-      "blurb": "Būvē savas kartes, spēles režīmus, radības un spraudņus."
+    "studios": {
+      "label": "Studijas",
+      "blurb": "Veido savas kartes, spēles režīmus, ieročus, klases, radības un spraudņus."
     },
-    "mapTools": {
+    "testFix": {
+      "label": "Testēt un labot",
+      "blurb": "Ļauj botiem izmēģināt karti vai režīmu un izlabo, kas trūkst vai kur viņi iesprūst."
+    },
+    "mapExtras": {
       "label": "Karšu rīki",
-      "blurb": "Sagatavo jebkuru karti botiem un spēlētājiem: salabo trūkstošo, iemāci botiem, nosauc vietas, uztaisi radaru."
+      "blurb": "Nosauc kartes vietas, veido plānus tās botiem, uztaisi tās radaru, apskaties to un pārlūko tekstūras un modeļus."
     },
-    "personalize": {
-      "label": "Personalizēt",
+    "watching": {
+      "label": "Skatīties",
+      "blurb": "Skaties ierakstītus botu mačus un savus demo."
+    },
+    "customize": {
+      "label": "Pielāgot",
       "blurb": "Padari spēli par savu: tavs tēmēklis un taustiņi, kas ir boti, tavs sprejs."
-    },
-    "watch": {
-      "label": "Skatīties un pētīt",
-      "blurb": "Apskati kartes, skaties botu mačus un demo, pārlūko tekstūras un modeļus."
     },
     "share": {
       "label": "Kopīgot",
@@ -74,6 +78,18 @@
       "label": "Režīmu studija",
       "blurb": "Uztaisi spēles režīmu no mezgliem un vadiem, tad testē to ar botiem un skaties, kā tas darbojas."
     },
+    "weapons": {
+      "label": "Ieroču studija",
+      "blurb": "Veido ieročus, priekšmetus un power-up, un izmēģini tos 3D šautuvē."
+    },
+    "skins": {
+      "label": "Skinu studija",
+      "blurb": "Tavs izskats ieročiem, spēlētāju modeļiem un rokām: attēli, krāsas un uzlīmes, redzami uzreiz 3D."
+    },
+    "classes": {
+      "label": "Klašu studija",
+      "blurb": "Veido savus spēlētāju tipus, piemēram, Skautu vai Tanku, jebkuram spēles režīmam."
+    },
     "creatures": {
       "label": "Radību studija",
       "blurb": "Taisi radības, ko režīmi met tev virsū: zombijus, citplanētiešus, torņus un bosus, kopā ar viļņiem."
@@ -88,7 +104,7 @@
     },
     "health": {
       "label": "Karšu simulators",
-      "blurb": "Boti dažas minūtes spēlē maču kartē; atskaite rāda, kur viņi cīnās, krīt, iesprūst vai nekad neiet."
+      "blurb": "Boti nospēlē pilnu maču neredzami, un atskaite rāda, kur viņi cīnās, krīt, iesprūst vai nekad neiet. Testēšanā to spēlē tu."
     },
     "navfix": {
       "label": "Nav failu labotājs",
@@ -98,9 +114,13 @@
       "label": "Kolauti",
       "blurb": "Nosauc vietas kartē, lai boti pasaka, kur ir, un saprot, kur tu domā."
     },
+    "tactics": {
+      "label": "Taktika",
+      "blurb": "Veido plānus kartei: kas kur iet, kad gaida, ko met. Boti tos izpilda."
+    },
     "radar": {
       "label": "Radaru veidotājs",
-      "blurb": "Uztaisi kartes pārskatu: skatu no augšas, ko redz skatītāji un HLTV skatītāji, zīmētu no kartes."
+      "blurb": "Uztaisi kartes radaru (tās pārskata karti): skatu no augšas, ko redz skatītāji un HLTV skatītāji, zīmētu no kartes."
     },
     "playercfg": {
       "label": "Tēmēklis un konfigs",
@@ -137,6 +157,10 @@
     "balance": {
       "label": "Režīma līdzsvars",
       "blurb": "Boti vairākas reizes spēlē režīmu katrā līmenī; redzi, kura puse uzvar biežāk un cik daudz."
+    },
+    "botchat": {
+      "label": "Botu čats",
+      "blurb": "Ko saka boti: pārlūko katru frāzi, izslēdz frāzes un raksti savas, ar to, kas tās saka un kad."
     }
   },
   "replaysComeMapSimulator": "Atkārtojumi nāk no karšu simulatora: boti spēlē karti, un tu skaties, kur viņi gāja.",

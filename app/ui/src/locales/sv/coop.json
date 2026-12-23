@@ -1,0 +1,337 @@
+{
+  "title": "Co-op",
+  "kicker": "Co-op · vänner i den här klanen",
+  "sub": "Vänner spelar i din klan som sig själva, från sitt eget Loner-Strike. Din app håller i din Career och sköter allt; deras appar ansluter direkt till din, aldrig via någon annans server.",
+  "friendsCount_one": "{{count}} vän, platser kvar: {{seats}}",
+  "friendsCount_other": "{{count}} vänner, platser kvar: {{seats}}",
+  "loading": "Laddar…",
+  "saving": "Sparar…",
+  "unreachable": "Loner-Strike svarade inte. Försök igen.",
+  "tryAgain": "Försök igen",
+  "trying": "Försöker…",
+  "turnOn": "Slå på co-op",
+  "turnOff": "Stäng av co-op",
+  "offAsk_one": "Stänga av co-op? Din vän förlorar åtkomsten direkt. Spelaren stannar kvar i truppen som bot.",
+  "offAsk_other": "Stänga av co-op? Alla {{count}} vänner förlorar åtkomsten direkt. Deras spelare stannar kvar i truppen som bottar.",
+  "th": {
+    "friend": "Vän",
+    "playsAs": "Spelar som",
+    "role": "Roll",
+    "status": "Status"
+  },
+  "joinedWhen": "gick med {{when}}",
+  "makingPlayer": "(skapar en spelare när vännen går med)",
+  "bench": "bänken",
+  "officer": {
+    "kicker": "Officer",
+    "sub": "Medan {{host}} är borta får du starta ready check och sätta de fem. Appen hos {{host}} måste fortfarande vara på.",
+    "in5": "En av de fem",
+    "other": "Byt med",
+    "swap": "Byt",
+    "hostSub": "En officer kan starta ready check och byta i de fem medan du är borta. Din app måste fortfarande vara på."
+  },
+  "online": "Online",
+  "seen": "sågs {{when}}",
+  "app": "app {{version}}",
+  "noSteam": "inget SteamID: spelar som bot",
+  "never": "aldrig",
+  "justNow": "nyss",
+  "minutesAgo_one": "för {{count}} minut sedan",
+  "minutesAgo_other": "för {{count}} minuter sedan",
+  "hoursAgo_one": "för {{count}} timme sedan",
+  "hoursAgo_other": "för {{count}} timmar sedan",
+  "noFriends": "Ingen än. Skapa en inbjudan för varje vän.",
+  "removeNote": "”Ta bort” tar bort vännens nyckel direkt: vännens app kan inte längre se den här Career. Du väljer om spelaren stannar som en bot du behåller, eller går.",
+  "remove": {
+    "btn": "Ta bort…",
+    "ask": "Ta bort {{name}} från klanen? Åtkomsten upphör direkt. Behålla spelaren i truppen som bot?",
+    "keepBot": "Ta bort, behåll som bot",
+    "goneAsk": "Ta bort {{name}} och släppa spelaren också?",
+    "gone": "Ta bort, spelaren går"
+  },
+  "invite": {
+    "title": "Bjud in en vän",
+    "sub": "En kod per vän: den fungerar en gång, i ett dygn. Den innehåller var din app finns, fingeravtrycket för dess certifikat och en engångshemlighet.",
+    "make": "Skapa en inbjudan",
+    "making": "Skapar inbjudan…",
+    "copyMessage": "Kopiera meddelandet",
+    "copyCode": "Kopiera koden",
+    "copied": "Kopierat.",
+    "copyFailed": "Kunde inte kopiera. Markera koden och kopiera den själv.",
+    "done": "Klar",
+    "howTheyUse": "Vännen klistrar in den i sitt eget Loner-Strike: ”Career”, ”Klaner du spelar i”, ”Gå med i en väns klan”. Vännen ser bara den här Career: aldrig dina filer, inställningar, andra Careers eller servrar.",
+    "pending": "Inbjudan inte använd",
+    "expires_one": "går ut om {{count}} timme",
+    "expires_other": "går ut om {{count}} timmar",
+    "notUsed": "Väntar på att din vän ska klistra in den.",
+    "cancel": "Dra tillbaka inbjudan",
+    "full": "En co-op-klan har högst fem personer: du och fyra vänner."
+  },
+  "inviteMessage": "Gå med i {{clan}} i min Career i Loner-Strike! I Loner-Strike: Career, Klaner du spelar i, Gå med i en väns klan, klistra sedan in den här koden (den fungerar en gång, i ett dygn):\n{{code}}",
+  "reach": {
+    "title": "Hur vänner når dig",
+    "sub": "Samma sätt som under ”Spela med vänner”: det här nätverket, Direkt (din router öppnar portarna), en playit.gg-tunnel eller ett virtuellt LAN (Tailscale, ZeroTier, Radmin, Hamachi).",
+    "addresses": "Adresser som vänner når den här datorn på (kommatecken mellan dem)",
+    "save": "Spara adresser",
+    "openPorts": "Öppna portar på min router",
+    "opening": "Frågar routern…",
+    "opened": "Din router öppnade portarna. Vänner når dig på {{address}}.",
+    "check": "Kolla om den nås",
+    "checking": "Kontrollerar…",
+    "reachable": "Nåbar",
+    "notReachable": "inte nåbar härifrån (en router kanske inte skickar tillbaka trafiken till dig själv: be en vän testa)",
+    "none": "Lägg till en adress först.",
+    "ports": "Portar: co-op-länk TCP {{link}}, kvällens match UDP {{game}}.",
+    "allGood": "Vänner kan nå dig på {{address}}.",
+    "details": "Nätverksdetaljer",
+    "help": "De kan inte nå dig än: så fixar du det"
+  },
+  "set": {
+    "title": "Co-op-kvällar",
+    "botTag": "Visa ”BOT” på scoreboarden för bottar (av: trovärdiga pingar)",
+    "balance": "Rivalkurvan räknar med personer",
+    "binding": "Omröstningar om planval är bindande (aldrig pengar, trupp eller kickar)",
+    "spectators": "Andra får titta på co-op-kvällar",
+    "wait": "Ready check väntar (minuter)",
+    "port": "Port för kvällens server (UDP)",
+    "gameAddress": "Spelets adress för vänner (när det inte är din adress med den porten)",
+    "gameAddressHint": "t.ex. en playit-UDP-tunnel: 147.185.221.10:41234",
+    "cap": "Truppgräns med co-op: {{count}} (upp till fem personer och en hel femma bottar)."
+  },
+  "bal": {
+    "title": "Balans",
+    "why": "Därför är ligan tuffare: {{people}} personer i din trupp, så nya klaner kommer in {{shift}} poäng starkare. Det ändras bara mellan säsonger, aldrig under en.",
+    "none": "Personer i din trupp: {{people}}. Rivalkurvan räknar med dem från nästa säsong (aldrig under en säsong).",
+    "measured": "Uppmätt {{level}} (intervall {{lo}}-{{hi}}).",
+    "startUp": "Starta en division upp",
+    "startUpAsk": "Starta i Main i stället för Open? De kvällar i Open-säsongen som inte spelats än ersätts av Main-säsongens. Bara före första ligamatchen.",
+    "startedUp": "Den här klanen startade en division upp."
+  },
+  "s2": {
+    "title": "Omröstningar och förslag",
+    "about": "Rösta om",
+    "aboutHint": "T-öppning på de_dust2",
+    "options": "Alternativ (kommatecken mellan dem)",
+    "optionsHint": "Long, mid-split, B-rush",
+    "open": "Öppna omröstningen",
+    "pick": "Välj {{option}}",
+    "picked": "Valt: {{option}}",
+    "suggestions": "Förslag",
+    "take": "Ta det",
+    "not": "Inte nu",
+    "why": "Varför (de ser det)",
+    "taken": "taget",
+    "notTaken": "inte taget",
+    "offnights": "Vännernas träningskvällar",
+    "offAim": "{{name}}: {{minutes}} minuters aimträning (vecka {{week}})",
+    "offPickup": "{{name}}: en pickupmatch på {{minutes}} minuter (vecka {{week}})",
+    "kind": {
+      "sign": "värva någon",
+      "rest": "en vilokväll",
+      "scrim": "flytta en scrim",
+      "other": "annat"
+    }
+  },
+  "tonight": {
+    "title": "Co-op i kväll",
+    "noneInFive": "Co-op: ingen av dina vänner är med bland kvällens fem. Deras spelare spelar som bottar om de är med.",
+    "startSub_one": "{{count}} vän är med bland de fem i kväll. Starta ready check: vännen får en notis i sin app.",
+    "startSub_other": "{{count}} vänner är med bland de fem i kväll. Starta ready check: deras appar meddelar dem.",
+    "startReady": "Starta ready check",
+    "host": "du, värden",
+    "ready": "Redo",
+    "cant": "Kan inte i kväll",
+    "noAnswer": "Inget svar än",
+    "offline": "appen offline sedan {{when}}",
+    "missing_one": "{{name}} är inte här. Byta in någon?",
+    "missing_other": "{{name}} med flera är inte här. Byta in någon?",
+    "missingSub": "Öppnar det vanliga bytet på sidan ”Laget”. Eller vänta på dem.",
+    "swap": "Byt…",
+    "wait": "Vänta 5 minuter till",
+    "cancel": "Ställ in kvällen",
+    "start": "Starta co-op-kvällen ({{ready}} av {{count}} redo)",
+    "starting": "Startar kvällens server…",
+    "startNote": "Kvällen körs på den dolda servern; ditt spel ansluter till den, och det gör även de vänner som svarade ”Redo”. Den som inte är redo spelar som bot.",
+    "running": "Co-op-kvällen är igång. Ditt spel ansluter till kvällens server; vännerna ansluter från sina appar.",
+    "rejoin": "Anslut till kvällen",
+    "rejoinNote": "Kraschade ditt spel eller kom det inte in? Anslut till kvällen igen. En bot spelar din plats tills du är tillbaka.",
+    "said": "{{name}} sa: {{answer}}"
+  },
+  "you": "Du",
+  "pos": {
+    "entry": "Entry",
+    "awp": "AWPer",
+    "support": "Support",
+    "lurk": "Lurker",
+    "anchor": "Anchor"
+  },
+  "games": {
+    "cstrike": "Counter-Strike 1.6",
+    "czero": "Condition Zero"
+  },
+  "joined": {
+    "kicker": "Co-op",
+    "title": "Klaner du spelar i",
+    "none": "Inga än. När en vän skickar en co-op-inbjudan klistrar du in den nedan.",
+    "hosted": "Career hos {{host}}",
+    "next": "nästa: mot {{vs}}",
+    "open": "Öppna"
+  },
+  "join": {
+    "paste": "Gå med i en väns klan: klistra in inbjudan",
+    "peek": "{{clan}}, Career hos {{host}} ({{game}}).",
+    "name": "Ditt namn i deras klan",
+    "nameHint": "från ditt Steam-namn",
+    "btn": "Gå med i klanen",
+    "joining": "Går med…",
+    "done": "Du är med i {{clan}}. Skapa din spelare härnäst.",
+    "note": "Ditt namn och ditt SteamID skickas till din väns app (så att kvällens server känner igen dig), inget annat."
+  },
+  "back": "‹ Careers",
+  "head": {
+    "when": "Career hos {{host}} · {{season}} {{year}}, vecka {{week}}",
+    "hosted": "Career hos {{host}}",
+    "connected": "Ansluten till appen hos {{host}}",
+    "offline": "Värden offline"
+  },
+  "offline": {
+    "title": "Värden offline: Loner-Strike hos {{host}} går inte att nå",
+    "refused": "Värdens app nekade",
+    "asOf": "Senast nådd: {{when}}. Inget fungerar utan värden; det här sparas här under tiden: tiden för nästa kväll (för påminnelser) och ditt eget kort.",
+    "next": "Nästa: mot {{vs}} på {{map}}"
+  },
+  "tabs": {
+    "team": "Laget",
+    "league": "Ligan",
+    "locker": "Omklädningsrummet",
+    "me": "Min spelare",
+    "scrapbook": "Scoreboards"
+  },
+  "person": "Person",
+  "bot": "Bot",
+  "captain": "Kapten",
+  "coachHost": "Coach, tittar från sidan",
+  "thatsYou": "Det är du",
+  "benchTitle": "Bänken",
+  "teamNote": "Du ser laget, ligan och Omklädningsrummet. Uppställningen, provspel, pengar och inställningar sköts av {{host}}.",
+  "league": {
+    "clan": "Klan",
+    "played": "S",
+    "won": "V",
+    "lost": "F",
+    "diff": "+/-",
+    "none": "Ingen ligasäsong än.",
+    "next": "Nästa: mot {{vs}} på {{map}}",
+    "results": "Senaste kvällarna",
+    "result": "mot {{vs}} på {{map}}: {{us}}-{{them}}",
+    "mine": "du {{k}}-{{d}}"
+  },
+  "mvp": "MVP",
+  "locker": {
+    "say": "Säg något i {{chan}}…",
+    "send": "Skicka",
+    "makeFirst": "Skapa din spelare först för att prata i #clan.",
+    "note": "Klanens beslut går fortfarande till {{host}}, kaptenen."
+  },
+  "me": {
+    "kicker": "Min spelare",
+    "nights_one": "{{count}} kväll spelad som person: kills {{k}}, deaths {{d}}.",
+    "nights_other": "{{count}} kvällar spelade som person: kills {{k}}, deaths {{d}}.",
+    "whenBots": "När bottar spelar en kväll utan dig",
+    "drift": "Utgår från skapelsebudgeten och rör sig lite mot vad du faktiskt gör under kvällarna (▲ ditt spel drog upp det). Under kvällar du spelar kommer dina siffror från vad du gör."
+  },
+  "make": {
+    "kicker": "Din spelare",
+    "title": "Skapa din spelare",
+    "editKicker": "Din spelares utseende",
+    "editTitle": "Namn, position och utseende",
+    "name": "Namn",
+    "country": "Land",
+    "age": "Ålder",
+    "pos": "Position",
+    "gun": "Vapen",
+    "bio": "Bio",
+    "points": "Poäng kvar: {{left}} (tak {{cap}})",
+    "note": "De här poängen gäller bara när bottar spelar en kväll utan dig. Under kvällar du spelar är siffrorna dina.",
+    "btn": "Skapa min spelare",
+    "save": "Spara",
+    "full": "Klanens trupp är full. Be värden göra plats."
+  },
+  "ready": {
+    "title": "Ready check: mot {{vs}} på {{map}}",
+    "inFive": "Du spelar {{pos}}",
+    "bench": "Du sitter på bänken i kväll",
+    "count": "{{ready}} av {{count}} har svarat redo",
+    "ready": "Redo",
+    "cant": "Kan inte i kväll",
+    "serverUp": "Kvällen är igång: mot {{vs}}. Anslut nu.",
+    "join": "Anslut till kvällen"
+  },
+  "avail": {
+    "ask": "mot {{vs}}, {{when}}: kan du?",
+    "yes": "Ja",
+    "maybe": "Kanske",
+    "no": "Nej"
+  },
+  "steam": {
+    "note": "Värdens app känner inte till ditt SteamID, så din spelare är en bot under co-op-kvällar. Skicka det från Steam på den här datorn (Steam måste vara igång). Det gäller från nästa kväll.",
+    "send": "Skicka mitt SteamID",
+    "sent": "Skickat. Din spelare är din från nästa kväll."
+  },
+  "play": {
+    "joining": "Startar spelet och ansluter…",
+    "restartAsk": "Ditt spel är öppet och kan inte styras till den här servern. Stänga det och ansluta?",
+    "restart": "Stäng och anslut"
+  },
+  "leave": {
+    "btn": "Lämna klanen…",
+    "ask": "Lämna {{clan}}? Din spelare stannar hos dem som bot; du behåller en kopia av din spelare och posten i Hall of Fame.",
+    "done": "Du har lämnat klanen."
+  },
+  "s2f": {
+    "kicker": "Omröstningar, förslag, träningskvällar",
+    "binding": "bindande",
+    "suggest": "Föreslå något för kaptenen",
+    "suggestHint": "t.ex. värva AWPern från #pickup",
+    "send": "Skicka",
+    "waiting": "väntar på svar",
+    "offnight": "Träningskväll ({{left}} kvar den här veckan)",
+    "aim": "Aimträning",
+    "pickup": "Pickupmatch",
+    "minutes": "Minuter",
+    "hits": "Träffprocent",
+    "kills": "Kills",
+    "deaths": "Deaths",
+    "sendOff": "Skicka"
+  },
+  "hall": {
+    "title": "Hall of Fame: co-op-klaner",
+    "people_one": "{{count}} person",
+    "people_other": "{{count}} personer",
+    "record": "{{w}}-{{l}} i ligamatcher",
+    "playedIn": "spelade i (Career hos {{host}})"
+  },
+  "ov": {
+    "vs": "mot {{vs}}",
+    "score": "Rond {{round}} av {{max}}: {{us}} - {{them}}"
+  },
+  "scrap": {
+    "none": "Inga co-op-kvällar med scoreboardkort än.",
+    "alt": "Slutscoreboarden mot {{vs}} på {{map}}",
+    "mine": "du {{k}}-{{d}}, {{adr}} skada per rond, rating {{rating}}"
+  },
+  "setWhy": {
+    "botTag": "På: bottar visas som BOT. Av (rekommenderas): bottar får trovärdiga pingar, som på en riktig scoreboard.",
+    "balance": "Rekommenderas. Fler personer bland de fem ger en starkare klan, så nya klaner i ligan kommer in lite starkare. Ändras bara mellan säsonger.",
+    "binding": "Av (rekommenderas): omröstningar om planer är råd och du väljer. På: omröstningen avgör. Aldrig för pengar, trupp eller kickar.",
+    "spectators": "Låter folk som inte spelar titta på en co-op-kväll på dess server."
+  },
+  "joinLink": "Gå med i en väns klan ›",
+  "talked": {
+    "kicker": "Vad bottarna minns av det du sa",
+    "text": "Löften, planer, önskemål och bråk från #clan. Bottarna tar upp dem i matcher. De är bara dina och stannar på värdens dator.",
+    "forgetOne": "Glöm",
+    "forgetAll": "Glöm allt",
+    "forgetting": "Glömmer…"
+  }
+}

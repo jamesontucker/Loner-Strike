@@ -24,13 +24,13 @@
     "4": "Người mới chơi: phản xạ chậm, xả đạn và trượt nhiều",
     "1": "Một server công cộng điển hình: vài cao thủ, đa số trung bình, vài người gà",
     "8": "Mỗi người một kiểu, từ gà mới đến rất giỏi. Người quen mặt giữ nguyên trình độ",
-    "9": "Bạn bè ở quán net: đủ mọi trình độ, cà khịa nhiều, và chơi cùng nhau",
-    "2": "Người chơi chắc tay, biết phối hợp đồng đội",
+    "9": "Bạn bè ở quán net: đủ mọi trình độ, cà khịa nhiều, và chơi cùng nhau, dùng bài đánh đơn giản kiểu thời đó trên map chưa có Chiến thuật của riêng bạn",
+    "2": "Người chơi chắc tay, biết phối hợp đồng đội. Trên map chưa có Chiến thuật của riêng bạn, họ dùng bài đánh đơn giản kiểu thời đó",
     "3": "Nhiều kinh nghiệm: nhanh, chính xác, bắn từng loạt ngắn",
     "10": "Ngắm tốt, chậm rãi và bài bản. Camp nhiều và hiếm khi nói",
-    "5": "Rất giỏi và tập trung. Bhop giữa các pha giao tranh",
+    "5": "Rất giỏi và tập trung. Bhop giữa các pha giao tranh và dùng bài đánh pro thời đó trên map chưa có Chiến thuật của riêng bạn",
     "6": "Server toàn hack: ai cũng gian lận (wallhack, aimbot, spinbot, triggerbot), mỗi người một kiểu",
-    "7": "Mọi thứ tối đa. Gần như viên nào bay gần bạn cũng là headshot"
+    "7": "Mọi thứ tối đa. Gần như viên nào bay gần bạn cũng là headshot, và dùng bài đánh pro thời đó trên map chưa có Chiến thuật của riêng bạn"
   },
   "botsNote": {
     "waiting": "Bot vào khi có người vào",

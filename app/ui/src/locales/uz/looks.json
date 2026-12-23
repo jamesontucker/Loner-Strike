@@ -1,0 +1,72 @@
+{
+  "button": "Ko‘rinish",
+  "title": "{{name}}: ko‘rinish",
+  "you": "Siz",
+  "close": "Yopish",
+  "opening": "Ochilmoqda…",
+  "saving": "Saqlanmoqda…",
+  "unreachable": "Loner-Strike ilovasiga ulanib bo‘lmadi. Birozdan keyin qayta urinib ko‘ring.",
+  "photo": {
+    "title": "Rasm",
+    "note": "Career rejimining hamma joyida shu odam uchun ko‘rsatiladigan rasm. Hozir bu uning modeli rasmi.",
+    "noteOwn": "Sizning rasmingiz, Career rejimining hamma joyida shu odam uchun ko‘rsatiladi.",
+    "change": "Rasmni o‘zgartirish",
+    "default": "Standartni ishlatish",
+    "save": "Rasmni saqlash",
+    "cancel": "Bekor qilish",
+    "saved": "Rasm saqlandi.",
+    "cleared": "Standart rasmga qaytarildi.",
+    "cropNote": "Rasmni kvadratga joylash uchun suring, xohlasangiz kattalashtiring. U 256 x 256 o‘lchamda saqlanadi.",
+    "cropLabel": "Saqlanadigan kvadrat",
+    "zoom": "Masshtab",
+    "tooBig": "Bu rasm juda katta. 20 MB dan kichigini tanlang.",
+    "notPicture": "Bu fayl PNG, JPG yoki WebP rasm emas.",
+    "tooManyPixels": "Bu rasmning bir tomoni 8192 pikseldan katta. Kichikrog‘ini tanlang.",
+    "tooSmall": "Bu rasm juda kichik. Har tomoni kamida 16 piksel bo‘lganini tanlang.",
+    "unreadable": "Bu rasmni o‘qib bo‘lmadi. U buzilgan bo‘lishi mumkin."
+  },
+  "model": {
+    "title": "Model",
+    "note": "Career kechalarida u har bir tomonda kiyadigan o‘yinchi modeli. Kechaga kirgan hamma uni ko‘radi.",
+    "noteYou": "Career kechalarida siz har bir tomonda kiyadigan o‘yinchi modeli. Spawn bo‘lganingizda o‘yin uni sizga kiygizadi (co-op kechasida — xost kompyuterida). Kirgan hamma uni ko‘radi.",
+    "ct": "CT tomoni",
+    "t": "T tomoni",
+    "ctLabel": "CT tomonidagi model",
+    "tLabel": "T tomonidagi model",
+    "auto": "Avtomatik",
+    "autoNote": "Avtomatik: klanning shu tomondagi modeli, klan logotipi bo‘lsa, logotip bilan.",
+    "stock": "O‘yin modellari",
+    "skins": "Skinlar studiyasi",
+    "custom": "Maxsus modellar",
+    "skinNote": "{{base}} modelining Skinlar studiyasidagi skini. U o‘z nomi bilan kiyiladi, shuning uchun o‘yinning o‘z {{base}} modeli o‘zgarmaydi.",
+    "customNote": "O‘yiningizning models jildidagi maxsus model. Co-op kechasining serveriga uning nusxasi yuboriladi.",
+    "missing": "{{pick}} endi o‘rnatilmagan, shuning uchun hozircha «Avtomatik» turibdi. Boshqasini tanlang yoki uni qayta o‘rnating.",
+    "preview": "Modelni oldindan ko‘rish",
+    "previewAuto": "«Avtomatik» variantini oldindan ko‘rib bo‘lmaydi: o‘sha kecha klan nimani kiysa, shu bo‘ladi.",
+    "opening": "Model ochilmoqda…"
+  },
+  "voice": {
+    "title": "Ovoz",
+    "you": "Sizning ovozingiz o‘zingizniki: mikrofoningiz.",
+    "noPack": "Bot ovozlari paketi bu kompyuterda yo‘q. Ovoz tanlash uchun uni «Botlar» sahifasida oling.",
+    "noteM": "Erkak uchun ovozlar (chat tili: {{lang}}). «Avtomatik»: o‘yin nomga mos ovozni tanlaydi.",
+    "noteF": "Ayol uchun ovozlar (chat tili: {{lang}}). «Avtomatik»: o‘yin nomga mos ovozni tanlaydi."
+  },
+  "named": {
+    "voiceNeedsSex": "Ovoz tanlash uchun avval «Erkak» yoki «Ayol» variantini tanlang.",
+    "voiceReset": "Ovoz yana «Avtomatik» holatida: u endi «Erkak» yoki «Ayol» variantiga mos kelmaydi.",
+    "voiceNote": "Hozirgi «Botlar» sahifasi sozlamalaridagi chat tili ({{lang}}) uchun ovozlar.",
+    "voiceResetKind_one": "Nomli botning ovozi yana «Avtomatik» holatida: u endi odam turining yoshiga mos kelmaydi.",
+    "voiceResetKind_other": "{{count}} ta nomli botning ovozi yana «Avtomatik» holatida: ular endi odam turining yoshiga mos kelmaydi.",
+    "voiceResetAge": "Ovoz yana «Avtomatik» holatida: u yangi yoshga mos kelmaydi."
+  },
+  "micspam": {
+    "title": "Mikrofon spami",
+    "note": "Mikrofon spammerlari yoqiq bo‘lganda («Botlar» › «Mikrofon spammerlari») u mikrofonda musiqa qo‘yadimi yoki ovoz kliplarini spam qiladimi. Matchning jonli raundlarida bu ancha kam bo‘ladi.",
+    "auto": "Xarakterga qarab",
+    "never": "Hech qachon",
+    "music": "Musiqa",
+    "sound": "Ovoz kliplari",
+    "saving": "Saqlanmoqda…"
+  }
+}

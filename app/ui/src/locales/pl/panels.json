@@ -38,9 +38,11 @@
   "findLikeSpawnDoor": "Szukaj, np. „spawn” albo „door”",
   "follow": "Śledź",
   "following": "Śledzenie",
+  "you": "Ty ({{name}})",
   "go": "Idź do {{classname}}",
   "gravityZones": "Strefy grawitacji",
   "greenAreasShelteredRed": "Zielone obszary są osłonięte, czerwone odkryte. Wybierz obszar, żeby zobaczyć, jak daleko jest odkryty w 16 kierunkach (żółte: kucając, niebieskie: stojąc).",
+  "greenAreasShelteredRed_cvd": "{{Good}}: obszary osłonięte; {{bad}}: odkryte. Wybierz obszar, żeby zobaczyć, jak daleko jest odkryty w 16 kierunkach (żółte: kucając, niebieskie: stojąc).",
   "group": "Grupa",
   "heatMap": "Mapa cieplna",
   "height": "Wysokość",
@@ -53,7 +55,7 @@
   "now": "Przed chwilą",
   "keepCameraPlayerOrbit": "Trzymaj kamerę na tym graczu (widok Orbita)",
   "killed": "{{killer}} zabił {{victim}}",
-  "knowledgeBuiltDifferentNav": "Wiedza powstała dla innego nava. Zagraj na tej mapie z botami jeszcze raz, żeby ją odbudować.",
+  "knowledgeBuiltDifferentNav": "Wiedza powstała dla innego nava. Zostanie wyliczona ponownie, gdy mapa ruszy z botami.",
   "layers": "Warstwy",
   "leads": "Prowadzi do",
   "locksAll": "Zamki (wszystkie)",
@@ -98,6 +100,7 @@
   "readingBotsLearned": "Wczytywanie tego, czego nauczyły się boty…",
   "recentNotes": "Ostatnie notatki",
   "redMarksKillsPink": "Czerwone znaczniki to zabójstwa, różowe to upadki. Spacja odtwarza i pauzuje.",
+  "redMarksKillsPink_cvd": "{{Kill}}: krzyżyki zabójstw; {{fall}}: krzyżyki upadków, z linią od miejsca, w którym był gracz. Spacja odtwarza i pauzuje.",
   "replay": "Powtórka",
   "rotatingButtons": "Obrotowe przyciski",
   "rotatingDoors": "Obrotowe drzwi",
@@ -112,6 +115,7 @@
   "slipperyAreas": "Śliskie obszary",
   "solidWallsEntities": "Ściany z kolizją (encje)",
   "spawnPointsTOrange": "Punkty spawnu (TT pomarańczowe, CT niebieskie), światła, przedmioty, dźwięki i inne znaczniki.",
+  "spawnPointsTOrange_cvd": "Punkty spawnu (TT: {{t}}, CT: {{ct}}), światła, przedmioty, dźwięki i inne znaczniki.",
   "spawnsItems": "Spawny i przedmioty",
   "speed": "Prędkość",
   "spinningParts": "Wirujące części",
@@ -179,6 +183,7 @@
   "corners": "Rogi",
   "pickAreaAnglesBots": "Wybierz obszar, żeby zobaczyć kąty, które boty z niego pilnują; jaśniejsze = ważniejsze.",
   "mapWalkableAreasBots": "Mapa obszarów, po których boty chodzą. Obszary, do których nic nie prowadzi (wyspy), są czerwone; jednokierunkowe połączenia pomarańczowe.",
+  "mapWalkableAreasBots_cvd": "Mapa obszarów, po których boty chodzą. Obszary, do których nic nie prowadzi (wyspy), mają kolor: {{bad}}; jednokierunkowe połączenia: {{trap}}.",
   "yellowLineHeadingYellow": "Żółta linia pokazuje, dokąd idzie; żółty słupek to hałas, który usłyszał.",
   "world": "świata",
   "cutOffRest_one": ", odcięte od reszty: {{count}}",
@@ -218,5 +223,7 @@
     "east": "Wschód",
     "south": "Południe",
     "west": "Zachód"
-  }
+  },
+  "playAll": "Odtwórz wszystko",
+  "knowledgeHow": "Boty wyliczają swoją wiedzę o mapie (linie widzenia, osłony, kąty) z nava, gdy mapa działa z botami: w twojej grze, na serwerze albo w Symulatorze map. Trwa to kilka minut i zapisuje się na bieżąco."
 }

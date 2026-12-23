@@ -150,5 +150,9 @@
   "textureCountMatchingMaps_many": "{{count}} тэкстур па запыце «{{query}}» у мапах",
   "textureCountMatchingMaps_other": "{{count}} тэкстуры па запыце «{{query}}» у мапах",
   "mapsScopeSuffix": " · тэкстуры, якія мапы нясуць у сабе",
-  "andMore": "і яшчэ {{count}}"
+  "andMore": "і яшчэ {{count}}",
+  "no3d": "Гэты камп'ютар не можа паказаць тут 3D.",
+  "view3dStopped": "3D-прагляд увесь час спыняецца на гэтым камп'ютары. Твая праца ў бяспецы.",
+  "tryAgain": "Паспрабаваць зноў",
+  "resetView": "Скінуць выгляд"
 }

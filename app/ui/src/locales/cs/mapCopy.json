@@ -75,5 +75,33 @@
   },
   "busy": {
     "copyingMap": "Kopírování mapy {{map}}…"
+  },
+  "rotation": {
+    "notOnServer_one": "{{count}} mapa z této rotace na tomto serveru není.",
+    "notOnServer_few": "{{count}} mapy z této rotace na tomto serveru nejsou.",
+    "notOnServer_other": "{{count}} map z této rotace na tomto serveru není.",
+    "yourGameHas": "Tvoje hra má: {{maps}}.",
+    "copyThem": "Zkopírovat je",
+    "notInYourGame_one": "Není ani ve tvé hře:",
+    "notInYourGame_few": "Nejsou ani ve tvé hře:",
+    "notInYourGame_other": "Nejsou ani ve tvé hře:",
+    "gameBananaPage": "Stránka na GameBanana",
+    "getMaps": "Získat mapy",
+    "getMapsNote": "je pro tento server najde.",
+    "added": "Přidáno z tvé hry pro tuto rotaci:",
+    "remove": "Odebrat",
+    "removing": "Odebírání…",
+    "removed": "Odebráno: {{maps}}."
+  },
+  "modeMaps": {
+    "notOnServer_one": "Hraje se režim {{mode}} a {{count}} z jeho map na tomto serveru není.",
+    "notOnServer_few": "Hraje se režim {{mode}} a {{count}} z jeho map na tomto serveru nejsou.",
+    "notOnServer_other": "Hraje se režim {{mode}} a {{count}} z jeho map na tomto serveru není.",
+    "notOnServerBefore_one": "{{count}} z map režimu {{mode}} na tomto serveru není.",
+    "notOnServerBefore_few": "{{count}} z map režimu {{mode}} na tomto serveru nejsou.",
+    "notOnServerBefore_other": "{{count}} z map režimu {{mode}} na tomto serveru není.",
+    "copiedWhenSwitching": "Při přepnutí se na server zkopírují.",
+    "copyAfter": "Po přepnutí je zkopíruj na stránce Módy.",
+    "rotation": "Jeho rotace je v sekci Rotace a doplňky ›"
   }
 }

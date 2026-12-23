@@ -16,7 +16,19 @@
     "restartAndJoin": "Qayta ishga tushirib kirish"
   },
   "stateTag": {
-    "cantReach": "Ulanib bo‘lmayapti"
+    "cantReach": "Ulanib bo‘lmayapti",
+    "notAnswering": "Ishlayapti · javob bermayapti",
+    "notAnsweringWhy": "Jarayoni ishlayapti, lekin konsoli ancha vaqtdan beri javob bermayapti."
+  },
+  "serverUpdates": {
+    "waiting": "Bu server uchun yangilanishlar kutmoqda ({{what}}).",
+    "whatsInThem": "Ularda nima bor",
+    "hide": "Yangi yangilanishlargacha yashirish",
+    "title": "Kutilayotgan yangilanishlar: {{name}}",
+    "madeHere": "Shu yerda, kompyuteringizda tayyorlanadi, server boshqa mashinada bo‘lsa, unga yuklanadi. Uning sozlamalari, adminlari va kartalari qoladi.",
+    "settingsOnHealth": "Buning sozlamasi «Holat» varag‘ida.",
+    "openHealth": "«Holat» varag‘ini ochish",
+    "close": "Yopish"
   },
   "updateNote": {
     "updatesWaitingTheirTurnAnother": "Yangilanishlar navbat kutmoqda: hozir boshqa serverniki o‘rnatilmoqda.",
@@ -101,7 +113,14 @@
     "settingUpALinuxServer": "Linux serverni sozlash",
     "stepByStepFromRenting": "Qadamma-qadam: mashina ijarasidan birinchi o‘yingacha",
     "settingUpALinuxServer2": "Linux serverni sozlash",
-    "joiningBusy": "Ulanmoqda…"
+    "joiningBusy": "Ulanmoqda…",
+    "noGameTitle": "Xosting uchun o‘yin kerak",
+    "needsGame": "Serverlar sizning Counter-Strike 1.6 yoki Condition Zero nusxangizdan yaratiladi: avval o‘yinni o‘rnating.",
+    "needsGameLong": "Server sizning Counter-Strike 1.6 yoki Condition Zero nusxangizdan yaratiladi va unga shu o‘yin orqali kirasiz, shuning uchun Loner-Strike’ga avval o‘yin shu kompyuterda kerak. Bu yerda ikkalasidan biri ham topilmadi.",
+    "needsSetup": "Avval o‘yiningizga Loner-Strike’ni o‘rnating: serverlar undan yaratiladi.",
+    "notSetUpTitle": "Avval Loner-Strike’ni o‘rnating",
+    "notSetUpText": "Loner-Strike {{game}} o‘yinini topdi, lekin unga hali o‘rnatilmagan. Server Loner-Strike o‘rnatilgan o‘yiningizdan (uning rejimlari, plaginlari va kartalari bilan) yaratiladi, shuning uchun avval o‘rnating, keyin shu yerda server yarating.",
+    "setItUp": "O‘rnatish"
   },
   "lockedFor": {
     "adminsOnly": "Faqat adminlar",
@@ -163,6 +182,10 @@
     "thisNeedsTheServerRunning": "Buning uchun server ishlab turishi kerak, {{host}} esa javob bermayapti.",
     "thisNeedsTheServerRunning2": "Buning uchun server ishlab turishi kerak. Uni ega yoki Admin ishga tushiradi.",
     "thisNeedsTheServerRunning3": "Buning uchun server ishlab turishi kerak.",
+    "stoppedModes": "Server qaysi rejimda boshlanishini shu yerda yoki yuqoridagi «Boshlang‘ich rejim» maydonida tanlang, keyin serverni ishga tushiring. Server ishlayotganda bu sahifa rejimlarni jonli almashtiradi.",
+    "stoppedSettings": "Bu sozlamalar ishlayotgan serverdan o‘qiladi. Ularni ko‘rish va o‘zgartirish uchun serverni ishga tushiring.",
+    "stoppedBots": "Bu sozlamalar ishlayotgan serverdan o‘qiladi. Ularni ko‘rish va o‘zgartirish uchun serverni ishga tushiring. Server oxirgi safar qancha bot bo‘lsa, shular bilan boshlanadi (yangi server 9 ta bot bilan boshlanadi).",
+    "startsInMode": "Boshlanadigan rejim",
     "connectingToTheServer": "Serverga ulanmoqda…",
     "theServerIsntAnsweringYet": "Server hali javob bermayapti.",
     "openTheConsole": "Konsolni ochish",
@@ -173,7 +196,7 @@
     "getMaps": "Karta olish",
     "backToMaps": "Kartalarga qaytish",
     "rules": "Qoidalar",
-    "funEffects": "Ko‘ngilochar effektlar",
+    "funEffects": "Effektlar",
     "modsCopiedTo": "Modlar {{name}} serveriga nusxalandi",
     "startingIn": "{{name}} ishga tushirilmoqda, rejim: {{mode}}…",
     "itsOwnersLonerStrike": "egasining Loner-Strike ilovasi",
@@ -238,7 +261,16 @@
     "unsavedChanges": "Saqlanmagan o‘zgarishlar",
     "giveTheServerAName": "Serverga nom bering.",
     "visibilityChange": "{{visibility}}. Buni, parolni va manzilni <TabLink>Kim kira oladi</TabLink> varag‘ida o‘zgartiring.",
-    "visibilityPasswordChange": "{{visibility}}, kirish paroli bilan. Buni, parolni va manzilni <TabLink>Kim kira oladi</TabLink> varag‘ida o‘zgartiring."
+    "visibilityPasswordChange": "{{visibility}}, kirish paroli bilan. Buni, parolni va manzilni <TabLink>Kim kira oladi</TabLink> varag‘ida o‘zgartiring.",
+    "otherFolders": "O‘yini o‘qishi mumkin bo‘lgan boshqa jildlar",
+    "otherFoldersInfo": "Server mashinasidagi jildlar, har qatorda bittadan, ularni server o‘yini o‘z jildidan tashqari o‘qishi mumkin: boshqa joyda saqlaydigan kartalaringiz yoki boshqa kontent, masalan /mnt/maps. O‘yin ularni o‘zgartira olmaydi. Server jildidagi boshqa joyga olib boradigan havola endi yetmaydi: o‘yin faqat o‘z jildi va shu jildlar bilan cheklangan.",
+    "foundLinked": "Bu jildlarga server jildidan havolalar bor. Bu havolalarni o‘yinning o‘zi yaratgan bo‘lishi mumkin.",
+    "allowFolder": "Ruxsat berish",
+    "foundLinkedHow": "Faqat shu server uchun o‘zingiz yaratgan jildlarga ruxsat bering, masalan boshqa diskda saqlaydigan kartalaringizga. Ruxsat berilganlari yuqoridagi ro‘yxatga tushadi; ishlatish uchun saqlang.",
+    "notThese": "Bular emas",
+    "blockedLinks": "Server o‘yini endi server jildidagi bu havolalarga o‘ta olmaydi: ular uy jildiga, tizim jildiga yoki boshqa server jildiga olib boradi, o‘yinning cheklovi esa uni u yerga kiritmaydi. Ular olib boradigan kartalar yoki modellar ochilmaydi.",
+    "blockedLinksHow": "Ular olib boradigan narsalarni server jildiga yoki uy jildidan tashqaridagi o‘z jildingizga (masalan /mnt/maps) nusxalang yoki ko‘chiring va o‘sha jildga yuqorida ruxsat bering.",
+    "gotIt": "Tushunarli"
   },
   "joinSettings": {
     "savedButIsntOnThe": "Saqlandi, lekin {{server}} hali serverlar ro‘yxatida yo‘q: {{error}}",
@@ -393,7 +425,7 @@
     "closeWithoutMakingIt": "Yaratmasdan yopish",
     "couldntCheckTheServer": "Serverni tekshirib bo‘lmadi.",
     "connectingTo": "Ulanmoqda: {{host}}…",
-    "sameModesSettingsAdminsAnd": "O‘z o‘yiningizdagidek rejimlar, sozlamalar, adminlar va kartalar",
+    "sameModesSettingsAdminsAnd": "O‘z o‘yiningizdagidek rejimlar, sozlamalar, adminlar, plaginlar va kartalar",
     "copyThisServersSetup": "Shu server sozlamalarini nusxalash",
     "theBasicsClassicDeathmatchKnife": "Asosiylari: klassika, deathmatch, pichoq, surf va boshqa o‘rnatilgan rejimlar",
     "settingUpOnItTakes": "{{host}} mashinasida sozlanmoqda. 5–15 daqiqa ketadi. Tugaguncha Loner-Strike’ni ochiq qoldiring.",
@@ -456,7 +488,8 @@
     "myGame": "Mening o‘yinim",
     "startFresh": "Noldan boshlash",
     "portUsedBy": "{{port}} — «{{server}}»",
-    "portUsedByHltv": "{{port}} — «{{server}}» serveridagi HLTV"
+    "portUsedByHltv": "{{port}} — «{{server}}» serveridagi HLTV",
+    "makingTheServer": "Server yaratilmoqda…"
   },
   "importServer": {
     "closeWithoutAddingTheServer": "Server qo‘shmasdan yopilsinmi?",
@@ -486,9 +519,9 @@
     "useAJoinPasswordFor": "Yopiq o‘yinlar uchun kirish parolini ishlating. Kimdir endi kirmasligi kerak bo‘lsa, uni o‘zgartiring.",
     "onlyInstallModsMapsAnd": "Mod, karta va plaginlarni faqat ishonchli joylardan o‘rnating: plagin kompyuteringiz yoki mashinangizda ishlaydi.",
     "letTheRightPeopleIn": "Kerakli odamlarni kiriting",
-    "thisNetworkOnlyYourWi": "Shu tarmoq: faqat Wi-Fi yoki LAN’ingiz. Manzili bor har kim: manzilni yuborgan do‘stlaringiz. Steam’da ro‘yxatda: istalgan kishi, server manzili ochiq ko‘rinadi (kompyuteringizdagi server uchun bu uy manzilingiz).",
+    "thisNetworkOnlyYourWi": "Shu tarmoq: faqat Wi-Fi yoki LAN’ingiz. Manzili bor har kim: manzilni yuborgan do‘stlaringiz. Steam’da ro‘yxatda: istalgan kishi, server manzili hammaga ko‘rinadi (kompyuteringizdagi server uchun bu uy manzilingiz).",
     "friendsOutsideYourNetworkNeed": "Tarmog‘ingizdan tashqaridagi do‘stlarga kirish yo‘li kerak: routeringizda server UDP portini yo‘naltiring yoki hammangiz virtual LAN (ZeroTier, Radmin VPN, Tailscale) orqali o‘ynang. Serverning «Kim kira oladi» varag‘iga qarang.",
-    "onWindowsAllowLonerStrike": "Windows’da so‘raganda Loner-Strike va serverga brandmauer orqali ruxsat bering, aks holda odamlar ulana olmaydi. «Cancel» tugmasini bosib yubordingizmi? «Windows Security» › «Allow an app through firewall» › hlds.exe: «Private» va «Public» katakchalarini belgilang.",
+    "onWindowsAllowLonerStrike": "Windows’da so‘raganda Loner-Strike va serverga brandmauer orqali ruxsat bering, aks holda odamlar ulana olmaydi. «Cancel» tugmasini bosib yubordingizmi? «Windows Security» › «Allow an app through firewall» › «Loner-Strike game server»: «Private» va «Public» katakchalarini belgilang.",
     "shareTheWorkSharedControl": "Ishni bo‘lishing (Umumiy boshqaruv)",
     "inviteOnlyPeopleYouTrust": "Faqat ishonchli odamlarni taklif qiling va ularni Moderatordan boshlang: kik, mut, qisqa ban va karta almashtirish ko‘p kechalarga yetadi.",
     "makeSomeoneAnAdminWhen": "Kimgadir sozlamalar, rejimlar, kartalar va restartlarni o‘zgartirish kerak bo‘lganda uni Admin qiling. «Kim kira oladi», parollar, mashina va o‘chirish sizda qoladi.",
@@ -659,7 +692,7 @@
     "mods": "Modlar",
     "skinsModels": "Skinlar va modellar",
     "sounds": "Ovozlar",
-    "getMore": "Ko‘proq kontent",
+    "getMore": "Kartalar va boshqalar",
     "communityContent": "Hamjamiyat kontenti",
     "server": "Server",
     "game": "O‘yin",
@@ -724,6 +757,10 @@
       "label": "O‘yin o‘z sandboxida",
       "why": "O‘yin xizmati Loner-Strike’ning eski versiyasidan. U server keyingi safar ishga tushganda yangilanadi."
     },
+    "applimits": {
+      "label": "Loner-Strike’ning o‘z o‘zgarishlari ham cheklangan muhitda",
+      "why": "Bu mashina Loner-Strike server jildida qiladigan ishlarni (yuklashlar, sozlamalar, tahrirlar) o‘yin cheklovlari bilan bajara olmaydi, shuning uchun ular cheklovsiz bajariladi. Buning uchun systemd 245 yoki yangirog‘i (Ubuntu 20.04, Debian 11 va keyingilari) hamda Loner-Strike kiradigan foydalanuvchi uchun parolsiz sudo kerak."
+    },
     "memory": {
       "why": "Xotira deyarli to‘lgan, shuning uchun mashina sekinlashishi yoki serverni to‘xtatishi mumkin. Bu mashinada kamroq bot yoki server, yoki ko‘proq xotirali tarif yordam beradi."
     },
@@ -734,5 +771,114 @@
       "label": "Loglar nazoratda",
       "why": "Server loglarini hech narsa qisqartirmaydi, shuning uchun ular disk to‘lguncha o‘sadi. Loner-Strike ularni kuniga bir marta qisqartirishi mumkin."
     }
+  },
+  "ownCopies": {
+    "allowPlayersWithTheirOwn": "O‘yinning o‘z nusxasi bilan o‘ynaydiganlarga ruxsat berish<span>Har biri boshqa hech kimnikiga mos kelmaydigan o‘z ID’sini oladi. Keyingi ishga tushirishdan</span>",
+    "allowPlayersWithTheirOwn2": "O‘yinning o‘z nusxasi bilan o‘ynaydiganlarga ruxsat berish",
+    "onFromTheNextStart": "Keyingi ishga tushirishdan o‘yinning o‘z nusxasi bilan o‘ynaydiganlar kira oladi",
+    "offFromTheNextStart": "Keyingi ishga tushirishdan o‘yinning o‘z nusxasi bilan o‘ynaydiganlar kira olmaydi",
+    "ownReunionSafe": "Bu server o‘zingiz sozlagan Reunion’ni yuklaydi va uning reunion.cfg fayli xavfsiz. O‘yinning o‘z nusxasi bilan o‘ynaydiganlar kira oladi",
+    "ownReunionUnsafe": "Bu server o‘zingiz sozlagan Reunion’ni yuklaydi, lekin uning reunion.cfg fayli xavfsiz emas: o‘yinchi boshqa birovning ID’sini olib qo‘yishi mumkin. Loner-Strike uni o‘zgartirmaydi va server baribir ishga tushadi. Xavfsiz qilish uchun reunion.cfg faylida quyidagilarni o‘rnating, keyin serverni qayta ishga tushiring:",
+    "ownReunionSalt": "(32 ta harf va raqam, 0 bilan boshlanmasin)",
+    "ownReunionUnknown": "Bu server o‘zingiz sozlagan Reunion’ni yuklaydi, lekin uning reunion.cfg faylini tekshirib bo‘lmadi",
+    "claimWaiting": "O‘yiningiz serverga kirib, uni o‘ziniki qilib olishi kutilmoqda ({{secs}} s qoldi)",
+    "claimDone": "O‘yiningiz bu serverni o‘ziniki qildi: shu kompyuterdan kirganingizda siz uning egasisiz",
+    "claimRefused": "Server o‘yiningizning egalik da’vosini rad etdi. «Kirish» tugmasini yana bosing",
+    "claimOtherId": "Bu serverga oldin o‘yinning boshqa nusxasi egalik qilgan. Uni shu nusxa bilan o‘zingizniki qilish uchun «Adminlar» sahifasida eski egani olib tashlang, keyin «Kirish» tugmasini yana bosing",
+    "claimExpired": "O‘yiningiz serverga o‘z vaqtida egalik qilmadi. «Kirish» tugmasini yana bosing"
+  },
+  "sections": {
+    "overview": "Umumiy ko‘rinish",
+    "game": "O‘yin",
+    "players": "O‘yinchilar",
+    "library": "Kutubxona",
+    "advanced": "Kengaytirilgan",
+    "why": {
+      "overview": "Ishlayaptimi, odamlar kira oladimi",
+      "game": "Nima va qanday o‘ynaladi",
+      "players": "Kim serverda, kim boshqaradi, nima qilishdi",
+      "library": "Serverda nima bor va u o‘yinchilarga nima yuboradi",
+      "advanced": "Bir marta sozlanadi, kam o‘zgaradi"
+    },
+    "attn": {
+      "reports_one": "{{count}} ta shikoyat kutmoqda",
+      "reports_other": "{{count}} ta shikoyat kutmoqda",
+      "updates_one": "{{count}} ta Loner-Strike yangilanishi kutmoqda",
+      "updates_other": "{{count}} ta Loner-Strike yangilanishi kutmoqda"
+    },
+    "needsLook": "Qarab chiqish kerak"
+  },
+  "nextSteps": {
+    "title": "Yangi server uchun keyingi qadamlar",
+    "left_one": "{{total}} tadan {{count}} tasi qoldi",
+    "left_other": "{{total}} tadan {{count}} tasi qoldi",
+    "doneWord": "tayyor",
+    "mode": "Rejimini tanlang",
+    "modeNote": "«O‘yin» › «Rejimlar» yoki «Serverni ishga tushirish» yonidagi rejim.",
+    "maps": "Kartalar rotatsiyasini sozlang",
+    "mapsNote": "«O‘yin» › «Rotatsiya va qo‘shimcha»: server o‘ynaydigan kartalar, tartibi bilan.",
+    "join": "Kim kira olishini hal qiling",
+    "joinNote": "Parol va server ro‘yxatlarda bo‘ladimi.",
+    "admin": "Admin qo‘shing",
+    "adminNote": "«O‘yinchilar» › «Adminlar»: unda kim buyruq bera oladi, birinchi bo‘lib siz."
+  },
+  "sendBack": {
+    "what": "Bu serverning yangilanishi uning mashinasiga o‘rnatilmadi, oldingi versiyasi esa hali u yerga qaytarilmadi. Loner-Strike har bir necha daqiqada o‘zi urinib ko‘radi. Qaytarilmaguncha server to‘xtagan holda turadi, shunda u hech qachon chala yangilangan holda ishlamaydi.",
+    "putBack": "Serverni oxirgi ishlagan versiyasiga qaytarish",
+    "puttingBack": "Qaytarilmoqda…",
+    "reinstall": "Server fayllarini qayta o‘rnatish",
+    "reinstalling": "Qayta o‘rnatilmoqda…",
+    "how": "Qaytarish yangilanishdan oldingi fayllarni uning mashinasiga yana yuboradi. Bu yana va yana muvaffaqiyatsiz bo‘lsa (sababi yuqorida), «Qayta o‘rnatish» Loner-Strike’ning shu versiyasidagi hamma narsani qaytadan yuboradi: Valve serveri tekshiriladi, keyin bot miyasi va har bir fayl. Sozlamalari, statistikasi va banlari qoladi. Ikkalasidan keyin ham yangilanish yana taklif qilinadi.",
+    "putBackDone": "Server oxirgi ishlagan versiyasiga qaytdi.",
+    "reinstallGoing": "Fayllari qayta o‘rnatilmoqda. Tugagach, serverni ishga tushiring.",
+    "short": "Yangilanish mashinasiga o‘rnatilmadi va oxirgi ishlagan versiyasi hali qaytarilmadi, shuning uchun server to‘xtagan holda turibdi. Qaytarish uchun serverni oching."
+  },
+  "status": {
+    "headUp": "Ishlayapti, karta: {{map}} · {{who}}/{{max}}",
+    "headConnecting": "Ishlayapti · ulanmoqda…",
+    "headQuiet": "Ishlayapti, lekin javob bermayapti",
+    "headStopped": "To‘xtagan",
+    "headCrashed": "Qulagandan keyin to‘xtadi",
+    "noteUp": "Do‘stlar hozir kira oladi.",
+    "noteConnecting": "Ishga tushmoqda. Bu bir necha soniya oladi.",
+    "noteQuiet": "Jarayoni ishlayapti, lekin konsoli javob bermayapti, shuning uchun bu yerda u nima o‘ynayotganini bilib bo‘lmaydi. Uni qayta ishga tushiring; bu takrorlanaversa, qarang:",
+    "noteCrashed": "U o‘zi to‘xtadi. Nima bo‘lgani va nima qilib ko‘rish kerakligi shu yerda:",
+    "noteStopped": "Uni ishga tushiring, keyin do‘stlarga manzilni yuboring.",
+    "toHealth": "Holat ›",
+    "friendsJoin": "Do‘stlar shu manzilga kiradi:",
+    "reachMachine": "Internetda mashinasining manzilida.",
+    "reachDirect": "Internetdan («To‘g‘ridan-to‘g‘ri» yoqiq). Wi-Fi’ingizda: {{lan}}.",
+    "reachPlayit": "Internetdan playit.gg orqali, Loner-Strike ochiq turganda. Wi-Fi’ingizda: {{lan}}.",
+    "reachLan": "«Shu tarmoq» tanlangan: faqat Wi-Fi yoki LAN’ingizdagi odamlar kira oladi.",
+    "reachLanOnly": "Hozircha faqat Wi-Fi yoki LAN’ingizda ishlaydi.",
+    "lanUnknown": "Bu kompyuterning tarmog‘ingizdagi manzilini aniqlab bo‘lmadi (u tarmoqqa ulanmagan yoki faqat VPN yoki virtual adapterda). Uning IPv4 manzilini tarmoq sozlamalaridan toping; do‘stlar o‘sha manzil va :{{port}} orqali kiradi.",
+    "lanUnknownShort": "manzil noma’lum (tarmoq sozlamalariga qarang)",
+    "letThemIn": "Boshqa joydagi do‘stlarni kiritish ›",
+    "copyInvite": "Taklifni nusxalash",
+    "copyAddress": "Manzilni nusxalash",
+    "copiedInvite": "Taklif nusxalandi. Uni do‘stlaringizga yuboring.",
+    "copiedAddress": "Manzil nusxalandi",
+    "copyFailed": "Nusxalab bo‘lmadi",
+    "whoFinds": "Kim topa oladi",
+    "withPassword": " · parol {{pw}}",
+    "noPassword": " · parolsiz",
+    "listedNote": "Uni istalgan kishi o‘yindagi «Internet» varag‘ida topa oladi.",
+    "unlistedNote": "Begonalar uni topa olmaydi; do‘stlarga manzil kerak.",
+    "lanNote": "Uni faqat tarmog‘ingizdagi odamlar ko‘radi.",
+    "lsListed": "U Loner-Strike serverlar ro‘yxatida ham bor.",
+    "change": "O‘zgartirish ›"
+  },
+  "startsWith": {
+    "note": "{{name}} serveri to‘xtagan: bu yerda sozlaganingiz bilan ishga tushadi."
+  },
+  "scope": {
+    "own": "{{name}} serverining o‘ziniki. O‘yiningiznikilar bu yerda: {{where}}."
+  },
+  "firewall": {
+    "ask": "{{name}} serveriga boshqa kompyuterlar kira olsinmi? Windows brandmaueri yangi serverni ruxsat berilmaguncha bloklaydi. Loner-Strike unga «{{rule}}» nomli bitta qoida qo‘sha oladi: Windows tasdiqlashni so‘raydi (Windows PowerShell’dan administrator so‘rovi). Busiz Windows o‘zi so‘rashi mumkin va server dasturini «Loner-Strike game server» deb ataydi.",
+    "allow": "Ruxsat berib ishga tushirish",
+    "waiting": "Windows kutilmoqda…",
+    "without": "Ruxsatsiz ishga tushirish",
+    "failed": "Windows brandmauer qoidasini qo‘shmadi. Server baribir ishga tushadi."
   }
 }

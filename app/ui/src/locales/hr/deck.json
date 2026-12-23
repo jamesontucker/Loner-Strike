@@ -1,0 +1,54 @@
+{
+  "controls": {
+    "title": "Kontrole za Steam Deck",
+    "summary": "Postavi stražnje gumbe za izbornike Loner-Strikea, voice i kupnju.",
+    "where": "U Game Modeu otvori Counter-Strike u biblioteci, odaberi ikonu kontrolera, pa Edit Layout. Ako tvoj raspored još nema tipke tipkovnice, kreni od Steamovog predloška Keyboard (WASD) and Mouse. Zatim postavi ove gumbe, a ostale ostavi:",
+    "button": "Gumb",
+    "key": "Tipka",
+    "does": "Što radi",
+    "rows": {
+      "l4": {
+        "button": "L4 (straga, gore lijevo)",
+        "key": "F3",
+        "does": "Izbornik načina: načini, mape, botovi, meč"
+      },
+      "r4": {
+        "button": "R4 (straga, gore desno)",
+        "key": "F4",
+        "does": "Brze radnje"
+      },
+      "l5": {
+        "button": "L5 (straga, dolje lijevo)",
+        "key": "K",
+        "does": "Drži za razgovor na voiceu"
+      },
+      "r5": {
+        "button": "R5 (straga, dolje desno)",
+        "key": "B",
+        "does": "Izbornik kupnje"
+      },
+      "dpad": {
+        "button": "D-pad gore, desno, dolje, lijevo",
+        "key": "1 2 3 4",
+        "does": "Oružje i prvi izbori u izbornicima"
+      },
+      "lpad": {
+        "button": "Lijevi trackpad kao Radial Menu",
+        "key": "5 6 7 8 9 0 Y",
+        "does": "Ostali izbori u izbornicima (8 natrag, 9 više, 0 zatvori) i chat"
+      },
+      "view": {
+        "button": "View gumb (lijevo od zaslona)",
+        "key": "Tab",
+        "does": "Rezultati"
+      }
+    },
+    "chat": "Chat i /naredbe: pritisni Y za chat, pa Steam + X za tipkovnicu. Upiši, pa na njoj pritisni Enter.",
+    "rest": "Izbornik kupnje radi i na klik trackpada. Više u dokumentaciji."
+  },
+  "keyboard": {
+    "title": "Otvori Steamovu tipkovnicu kad dodirneš tekstno polje",
+    "note": "Na zaslonu osjetljivom na dodir. Steam + X je otvara bilo kad.",
+    "noteGameMode": "U Game Modeu i kad neko polje klikneš trackpadom. Steam + X je otvara bilo kad."
+  }
+}

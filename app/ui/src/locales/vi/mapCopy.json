@@ -69,5 +69,25 @@
   },
   "busy": {
     "copyingMap": "Đang sao chép map {{map}}…"
+  },
+  "rotation": {
+    "notOnServer_other": "{{count}} map trong xoay vòng này chưa có trên server này.",
+    "yourGameHas": "Game của bạn có {{maps}}.",
+    "copyThem": "Sao chép sang server",
+    "notInYourGame_other": "Game của bạn cũng không có:",
+    "gameBananaPage": "Trang GameBanana",
+    "getMaps": "Tải map",
+    "getMapsNote": "tìm chúng cho server này.",
+    "added": "Đã thêm từ game của bạn cho xoay vòng này:",
+    "remove": "Gỡ",
+    "removing": "Đang gỡ…",
+    "removed": "Đã gỡ {{maps}}."
+  },
+  "modeMaps": {
+    "notOnServer_other": "Chế độ {{mode}} đang chạy, và {{count}} map của nó chưa có trên server này.",
+    "notOnServerBefore_other": "{{count}} map của chế độ {{mode}} chưa có trên server này.",
+    "copiedWhenSwitching": "Chúng sẽ được sao chép sang server khi chuyển chế độ.",
+    "copyAfter": "Sao chép chúng từ trang “Chế độ” sau khi đã chuyển.",
+    "rotation": "Xoay vòng của nó nằm trong Xoay vòng & bổ sung ›"
   }
 }

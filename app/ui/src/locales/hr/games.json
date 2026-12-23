@@ -24,13 +24,13 @@
     "4": "Novi igrači: sporo reagiraju, sprejaju i puno promašuju",
     "1": "Tipični javni server: nekoliko oštrih igrača, većina prosječna, neki loši",
     "8": "Svi različiti, od novih do jako dobrih. Stalni igrač zadržava svoju razinu",
-    "9": "Prijatelji na LAN-u: sve razine, puno zafrkancije i igraju zajedno",
-    "2": "Solidni igrači koji igraju timski",
+    "9": "Prijatelji na LAN-u: sve razine, puno zafrkancije, igraju zajedno, a na mapama bez tvojih Taktika vrte jednostavnije planove iz tog doba",
+    "2": "Solidni igrači koji igraju timski. Na mapama bez tvojih Taktika vrte jednostavnije planove iz tog doba",
     "3": "Iskusni: brzi, precizni, kratki rafali",
     "10": "Dobar nišan, sporo i metodično. Puno kampiraju i rijetko pričaju",
-    "5": "Jako dobri i fokusirani. Bunnyhopaju između borbi",
+    "5": "Jako dobri i fokusirani. Bunnyhopaju između borbi, a na mapama bez tvojih Taktika vrte pro planove iz tog doba",
     "6": "Čiterski server: svi cheataju (wallhack, aimbot, spinbot, triggerbot), svaki na svoj način",
-    "7": "Sve na maksimumu. Skoro svaki metak blizu tebe je headshot"
+    "7": "Sve na maksimumu. Skoro svaki metak blizu tebe je headshot, a na mapama bez tvojih Taktika vrte pro planove iz tog doba"
   },
   "botsNote": {
     "waiting": "Botovi ulaze kad netko uđe",

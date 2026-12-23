@@ -100,12 +100,14 @@
     "appUnreachableRetry": "Nepodařilo se spojit s aplikací. Zkus to znovu.",
     "addFailed": "Ten soubor se nepodařilo přidat.",
     "added": "Přidáno",
-    "stillAdding": "Pořád se přidává. Průběh najdeš na stránce Získat další.",
+    "stillAdding": "Pořád se přidává. Průběh najdeš na stránce Získat mapy a další.",
     "lostComputer": "Spojení s Loner-Strike se přerušilo. Pokud se to opakuje, restartuj aplikaci.",
     "lostPhone": "Nedaří se spojit s tvým počítačem. Zkontroluj, že je zapnutý a na stejné Wi-Fi jako tenhle telefon.",
     "leaveAsk": "Odejít bez uložení změn?",
     "leave": "Odejít",
-    "sending": "Odesílání…"
+    "sending": "Odesílání…",
+    "saveLeave": "Uložit a odejít",
+    "saveLeaveFailed": "Nepodařilo se uložit všechno. Tvoje změny tu pořád jsou."
   },
   "showAllMaps": "Zobrazit všechny mapy",
   "size": "Velikost",
@@ -208,7 +210,55 @@
       "studio": "ve Studiu herních režimů",
       "plugins": "ve Studiu pluginů",
       "creatures": "ve Studiu tvorů",
+      "weapons": "ve Studiu zbraní",
+      "classes": "ve Studiu tříd",
       "other": "na jiné stránce"
     }
+  },
+  "noGameHelp": {
+    "title": "Žádná hra nenalezena",
+    "needs": "Loner-Strike funguje s tvojí vlastní kopií Counter-Strike 1.6 nebo Condition Zero a na tomto počítači nenašel ani jednu.",
+    "store": "Pořiď si ji na Steamu: <cs>Counter-Strike 1.6</cs> nebo <cz>Condition Zero</cz>. Až bude nainstalovaná, klikni na „Hledat znovu“.",
+    "mac": "Na Macu je to verze pro Windows v CrossOveru (<how>jak na to</how>).",
+    "lookAgain": "Hledat znovu",
+    "looking": "Hledání…",
+    "choose": "Vybrat složku hry",
+    "choosing": "Vybírání…",
+    "pickerFailed": "Výběr složky nejde otevřít.",
+    "unreachable": "Aplikace neodpovídá.",
+    "found": "Nalezeno. Hledání znovu…",
+    "hint": "Nainstalováno někde neobvykle, třeba v jiné knihovně Steamu nebo na jiném disku? Vyber složku Half-Life: tu, ve které je cstrike nebo czero.",
+    "onComputer": "Nastav hru na počítači, na kterém běží Loner-Strike.",
+    "getIt": "Pořídit hru",
+    "stillNone": "Pořád nenalezen Counter-Strike 1.6 ani Condition Zero. Pokud je v jiné knihovně Steamu nebo na jiném disku, vyber jeho složku Half-Life."
+  },
+  "sexPick": {
+    "label": "Muž, nebo žena",
+    "auto": "Automaticky",
+    "man": "Muž",
+    "woman": "Žena",
+    "helpBots": "Automaticky se řídí jménem a posuvníkem „Muži a ženy“ na stránce Boti. Řídí se tím hlas, chat i AI konverzace.",
+    "helpFriend": "Automaticky se řídí jménem a posuvníkem „Muži a ženy“, nebo v Career poměrem v dané Career. Řídí se tím hlas, chat i AI konverzace.",
+    "helpCareer": "Automaticky se řídí poměrem mužů a žen v Career. Řídí se tím hlas, chat, AI konverzace i texty (on nebo ona)."
+  },
+  "modeGroups": {
+    "classic": "Klasika",
+    "dm": "Deathmatch",
+    "weapon": "Omezené zbraně",
+    "zombies": "Zombie",
+    "survival": "Přežití",
+    "movement": "Pohyb",
+    "party": "Párty",
+    "rpg": "RPG",
+    "more": "Další režimy",
+    "moveTo": "Přesunout do",
+    "moveLabel": "Přesunout režim {{mode}} do…",
+    "putBack": "Vrátit zpět",
+    "onlyHere": "Jen na tomto počítači",
+    "movedTo": "Režim {{mode}} je na tomto počítači ve skupině {{group}}.",
+    "putBackDone": "Režim {{mode}} je zpátky ve své skupině.",
+    "yours": "Tvoje",
+    "community": "Komunita",
+    "added": "Přidané"
   }
 }

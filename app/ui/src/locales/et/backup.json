@@ -5,8 +5,19 @@
     "bans": "Bännitud mängijad ja IP-d ning vaigistused",
     "rotation": "Kaarditsükkel, iga režiimi ringlus ja lemmikkaardid",
     "plugins": "Pluginad, mille lisasid ise lehel „Modid“",
+    "creations": "Stuudiotes tehtud relvad, klassid, olendid ja lained koos nende mudelite ja helidega, Mängurežiimide stuudio graafid ja režiimide seaded, Pluginastuudio lähtekood ning Skinistuudio skinid",
     "content": "Sinu lisatud kaardid, mudelid ja helid, raundimuusika ja skinid ning GameBanana allalaadimised. Sinu mängu puhul eristatakse ise sisse kopeeritud kaarte Valve'i omadest ainult siis, kui mõnel siinsel serveril on võrdlemiseks Valve'i failid",
     "mods": "Installitud režiimid ja lisad"
+  },
+  "toBuild": {
+    "title": "Uuesti ehitatavad režiimid",
+    "build": "Ehita",
+    "building": "Ehitamine…",
+    "built": "Ehitatud: {{name}}. Saad seda nüüd mängida.",
+    "done": "Ehitatud",
+    "failed": "Režiimis {{name}} on enne vaja probleemid parandada. Ava see Mängurežiimide stuudios.",
+    "studio": "Ava Mängurežiimide stuudios",
+    "community": "Ava Kogukond"
   },
   "prefsNote": "Uuenduste kontroll rakenduse käivitumisel, serverite töös hoidmine rakenduse sulgemisel ning liitumis- ja abiliste teavitused. Mitte telefonist ligipääs, valitud mäng ega kaustad: need kuuluvad sellele arvutile.",
   "passwordsNote": "Konsooli (RCON) parool, liitumisparool, HLTV-pealtvaatajate parool, Discordi webhookid, veebilehe oleku tunneli token ja paroolid seadete failides (rcon_password ja sv_password failis server.cfg, adminite paroolid failis users.ini). Need lukustatakse siin valitud parooliga ja seda küsitakse taastamisel.",

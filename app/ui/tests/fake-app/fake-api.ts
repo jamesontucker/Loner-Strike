@@ -300,6 +300,8 @@ export function resetFake() {
 const career = fixture("more-full");
 // (careerux: the careers list with the half-season career first, the others behind it)
 const careerNew = fixture("fresh");
+/** ?lsc: the career whose night is on now (the overlay's Career tab) */
+const careerNight = fixture("calling");
 // (careerux: the week-1 career gets the guide's step 2, someone waiting in the Locker room, and the
 // Browser: the same Living world data as the other career, with an empty site and forum)
 careerNew.career.events = [{ id: "strat", who: "nap", chan: "#clan", night: "scrim1", args: {}, answer: null }];
@@ -346,7 +348,7 @@ const coopHost = {
   votes: [], suggestions: [], offnights: [], former: [],
 };
 
-export function answer(path: string, post: boolean, body: Record<string, unknown> | null, target: string | null, o: { idle?: boolean; deck?: boolean; gameMode?: boolean; radar?: string | null } = {}): unknown {
+export function answer(path: string, post: boolean, body: Record<string, unknown> | null, target: string | null, o: { idle?: boolean; deck?: boolean; gameMode?: boolean; radar?: string | null; lsc?: boolean } = {}): unknown {
   const srv = target ? SERVERS.find((s) => s.id === target) : null;
   // Play > Practice (practice-fakes.ts)
   if (path.startsWith("/api/practice")) return practice(path, post, o);
@@ -354,6 +356,10 @@ export function answer(path: string, post: boolean, body: Record<string, unknown
     const d = drillCommunity(path, post, body);
     if (d !== undefined) return d;
   }
+  // (http://127.0.0.1:5300/?overlay=1&lsc: a Career night on in your game, so the overlay window has
+  // its Career tab: the career with a night being played, calling.json, round 8 of a scrim)
+  if (o.lsc && path === "/api/career") return { careers: [{ ...careerList.careers[0], id: careerNight.career.id, name: "Ascension", tonight: true }] };
+  if (o.lsc && path.startsWith(`/api/career/${careerNight.career.id}`)) return post ? { ok: true } : structuredClone(careerNight);
   // Career
   if (path === "/api/career") return careerList;
   if (path === "/api/career/world") return fixture("world");
@@ -381,6 +387,7 @@ export function answer(path: string, post: boolean, body: Record<string, unknown
       if (srv) return SERVER_LIVE[srv.id] ?? { online: false, reason: "The server isn't running.", reason_key: "game.offline", game_open: false };
       // (http://127.0.0.1:5300/?idle: your game isn't hosting, so Quick play shows its start form)
       if (o.idle) return { online: false, reason: "The game isn't running.", reason_key: "game.offline", game_open: false };
+      if (o.lsc) return { ...LOCAL, state: { ...LOCAL.state, lsc: 1 } };
       return LOCAL;
     case "/api/servers":
       return { servers: SERVERS };
@@ -586,9 +593,9 @@ export function fakeApi(req: IncomingMessage, res: ServerResponse, next: () => v
     } catch {
       body = null;
     }
-    // the page's own address says which fake: ?idle (your game not hosting)
+    // the page's own address says which fake: ?idle (your game not hosting), ?lsc (a Career night on)
     const page = new URL(String(req.headers.referer ?? "http://x/"), "http://x");
-    const out = answer(url.pathname, post, body, target === "local" ? null : target, { idle: page.searchParams.has("idle"), deck: page.searchParams.has("deck"), gameMode: page.searchParams.has("gamemode"), radar: page.searchParams.get("radar") });
+    const out = answer(url.pathname, post, body, target === "local" ? null : target, { idle: page.searchParams.has("idle"), deck: page.searchParams.has("deck"), gameMode: page.searchParams.has("gamemode"), radar: page.searchParams.get("radar"), lsc: page.searchParams.has("lsc") });
     res.setHeader("Content-Type", "application/json");
     res.end(JSON.stringify(out ?? {}));
   });

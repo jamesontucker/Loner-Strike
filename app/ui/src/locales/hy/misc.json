@@ -110,24 +110,30 @@
   },
   "botCommands": {
     "title": "Ինչ կարող ես ասել բոտերին",
-    "note": "Սրանց մոտ ցանկացած ձևակերպում աշխատում է թիմային չաթում, երբ «Բոտերը պատասխանում են քո չաթին»-ը միացված է։ Սկսիր բոտի անունով՝ միայն նրան խնդրելու համար։ Ամեն բոտ որոշում է իր բնավորությամբ․ լարքերը կարող է անտեսել կանչը, հարուստը կարող է քեզ AWP գնել, և մեծ մասամբ ինչ-որ մեկը պատասխանում է։",
+    "note": "Սրանց մոտ ցանկացած ձևակերպում աշխատում է թիմային չաթում, երբ «Բոտերը պատասխանում են քո չաթին» կարգավորումը միացված է։ Սկսիր բոտի անունով՝ միայն նրան խնդրելու համար։ Մի քանի մարդու դեպքում անունով կանչված բոտը լսում է վերջին խնդրողին, իսկ մնացածները հավասար բաշխվում են։ Ամեն բոտ որոշում է իր բնավորությամբ․ լարքերը կարող է անտեսել կանչը, հարուստը կարող է քեզ AWP գնել, և մեծ մասամբ ինչ-որ մեկը պատասխանում է։",
     "group": {
       "moving": "Շարժում",
+      "time": "Որքան ժամանակ",
+      "teamwork": "Թիմային խաղ",
       "buying": "Գնումներ",
       "grenades": "Նռնակներ",
       "callouts": "Քոլաութներ",
       "bomb": "Ռումբը",
       "questions": "Հարցեր",
+      "games": "Խաղեր",
       "fun": "Ուղղակի զվարճանքի համար"
     },
     "lines": {
-      "moving": "go b, rush a, split a, everyone mid, go b slow, fake b, fall back, watch flank, follow me, trade me, come here, wait here, nvm",
-      "buying": "eco, force, full buy, someone buy me an awp, drop me an ak, give me the bomb",
-      "grenades": "flash for me, flash long, smoke mid, nade them",
+      "moving": "follow me, go b, rush a, rotate, go b slow, fake b, fall back, watch flank, come here, wait here, wait for my go, be quiet, spread out, you go first, get out of my way, nvm",
+      "time": "hold b for 2 minutes, till the plant, rest of the round, till i say stop",
+      "teamwork": "trade me, boost me, cover me while i plant, don't peek wait for me, watch that door, hold your fire, he's low, protect Nap, let me clutch",
+      "buying": "eco, force, full buy, someone buy me an awp, drop me an ak, buy armor, pick up that gun, switch to your pistol, save your gun",
+      "grenades": "flash for me, can you guys flash the bomb site, smoke mid, buy flashes, flash b when we get to the tunnel",
       "callouts": "two long, awp mid, they're all b, bomb b, one short he's low",
-      "bomb": "plant b, plant here, go defuse, where's the bomb",
+      "bomb": "plant b, don't plant yet, give me the bomb, guard the bomb, go defuse, where's the bomb",
       "questions": "money?, what gun?, hp?, how many kills?, got armor?, how many left?, where are they?, where are you?, who has awp?, are they eco?",
-      "fun": "jump, crouch spam, spray that wall"
+      "games": "strat roulette, red light green light, simon says jump, knife fight me, race me to b, hide and seek, pistols only next round",
+      "fun": "copy me, do something crazy, conga line, be my bodyguards, shoot at the sky, throw your gun, disco, dance, roast me, spray that wall"
     }
   },
   "docs": {
@@ -268,6 +274,7 @@
     "notWorking": "Չի աշխատում՝ {{reason}}",
     "silentMac": "Միկրոֆոնից ձայն չկա։ Թույլ տուր Loner-Strike-ին «System Settings > Privacy & Security > Microphone»-ում, հետո անջատիր և նորից միացրու սա։",
     "silentWindows": "Միկրոֆոնից ձայն չկա։ Ստուգիր, որ այն լռեցված չէ, և Windows-ը թույլ է տալիս հավելվածներին օգտագործել այն («Settings > Privacy > Microphone»)։",
+    "noMic": "Այս համակարգչում միկրոֆոն չի գտնվել։ Միացրու միկրոֆոն (կամ ականջակալ), հետո անջատիր և նորից միացրու սա։ Մինչ այդ հրամանները բոտերին գրիր չաթում։",
     "unsupported": "Միկրոֆոնով ձայնային հրամաններն աշխատում են Windows-ի և Mac-ի հավելվածներում։",
     "noProgram": "Loner-Strike-ի այս օրինակը չի ներառում ձայնային ծրագիրը։ Հավելվածը վերատեղադրելը պետք է լուծի հարցը։",
     "key": "«Սեղմիր և խոսիր» ստեղն",
@@ -289,7 +296,8 @@
     "askFirst": "Միացնե՞լ բոտերի ձայնային հրամանները։ Մինչ «Խաղալ» էջից խաղ ես հոսթ անում, Loner-Strike-ը լսում է քո միկրոֆոնը և քո ասածն այս համակարգչում վերածում տեքստի։ Ոչ մի ձայն չի պահվում կամ ուղարկվում, և հասկացվում է միայն քո ձայնը։",
     "askFirstPtt": "«Սեղմիր և խոսիր»-ը ստեղնի կապ է ավելացնում քո userconfig.cfg-ում։",
     "askInstall": "Նախ պետք են խոսքի մոդելները ({{size}})՝ մեկ անգամ տեղադրված այս համակարգչի համար և ընդհանուր քո սերվերների ձայնի հետ։",
-    "turnOn": "Միացնել"
+    "turnOn": "Միացնել",
+    "languageAndModel": "Լեզուն և խոսքի մոդելը"
   },
   "voiceChoice": {
     "language": "Լեզուն, որով խոսում ես",
@@ -304,7 +312,9 @@
     "smallSlow": "Այս համակարգչում Small-ը կարող է մի քանի վայրկյան ծախսել ամեն տողը լսելու վրա։ Base-ն ավելի արագ է։",
     "recommended": "Խորհուրդ է տրվում այս համակարգչի համար",
     "downloaded": "Ներբեռնված",
-    "notDownloaded": "Կներբեռնվի ընտրելիս"
+    "notDownloaded": "Կներբեռնվի ընտրելիս",
+    "baseShort": "Արագ, հարմար է խաղացողների մեծ մասին",
+    "smallShort": "Ավելի ճշգրիտ, մոտ երեք անգամ դանդաղ"
   },
   "files": {
     "parts_one": "{{count}} մաս",
@@ -402,6 +412,7 @@
     "stopRecPlain": "Կանգնեցնել գրանցումը",
     "record": "Գրանցել դեմո",
     "more2": "Ավելին",
+    "controls": "Խաղի կառավարում",
     "chooseMap": "Ընտրիր քարտեզ",
     "changeMapBtn": "Փոխել քարտեզը",
     "cancel": "Չեղարկել",
@@ -429,6 +440,8 @@
       "8": "Տեսախաղերի երաժշտություն՝ եթերում 2003-ից",
       "9": "2000-ականների հիթեր",
       "10": "Nu metal՝ Korn-ից մինչև Linkin Park",
+      "11": "2000-ականների ռեփ և R&B՝ փարիզյան Generations հիփ-հոփ ռադիոկայանից",
+      "12": "90-ականների և 2000-ականների R&B-ի դասականներ",
       "13": "Ambient և downtempo",
       "14": "Ambient հյուսվածքներ՝ առանց ռիթմի",
       "15": "Գործիքային hip-hop և future soul",

@@ -75,5 +75,33 @@
   },
   "busy": {
     "copyingMap": "Kopírovanie mapy {{map}}…"
+  },
+  "rotation": {
+    "notOnServer_one": "{{count}} mapa z tejto rotácie nie je na tomto serveri.",
+    "notOnServer_few": "{{count}} mapy z tejto rotácie nie sú na tomto serveri.",
+    "notOnServer_other": "{{count}} máp z tejto rotácie nie je na tomto serveri.",
+    "yourGameHas": "Tvoja hra má: {{maps}}.",
+    "copyThem": "Skopírovať ich",
+    "notInYourGame_one": "Nie je ani v tvojej hre:",
+    "notInYourGame_few": "Nie sú ani v tvojej hre:",
+    "notInYourGame_other": "Nie sú ani v tvojej hre:",
+    "gameBananaPage": "Stránka na GameBanana",
+    "getMaps": "Získať mapy",
+    "getMapsNote": "ich nájde pre tento server.",
+    "added": "Pridané z tvojej hry pre túto rotáciu:",
+    "remove": "Odobrať",
+    "removing": "Odoberanie…",
+    "removed": "Odobrané: {{maps}}."
+  },
+  "modeMaps": {
+    "notOnServer_one": "Beží režim {{mode}} a na tomto serveri chýba {{count}} z jeho máp.",
+    "notOnServer_few": "Beží režim {{mode}} a na tomto serveri chýbajú {{count}} z jeho máp.",
+    "notOnServer_other": "Beží režim {{mode}} a na tomto serveri chýba {{count}} z jeho máp.",
+    "notOnServerBefore_one": "Na tomto serveri chýba {{count}} z máp režimu {{mode}}.",
+    "notOnServerBefore_few": "Na tomto serveri chýbajú {{count}} z máp režimu {{mode}}.",
+    "notOnServerBefore_other": "Na tomto serveri chýba {{count}} z máp režimu {{mode}}.",
+    "copiedWhenSwitching": "Pri prepnutí sa skopírujú na server.",
+    "copyAfter": "Po prepnutí ich skopíruj na karte Režimy.",
+    "rotation": "Jeho rotácia je v „Rotácia a extra“ ›"
   }
 }

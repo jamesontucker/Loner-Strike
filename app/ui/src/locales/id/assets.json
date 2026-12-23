@@ -126,5 +126,9 @@
   "textureCountMatchingAll_other": "{{count}} texture cocok dengan “{{query}}” di semua file texture",
   "textureCountMatchingMaps_other": "{{count}} texture cocok dengan “{{query}}” di map",
   "mapsScopeSuffix": " · texture yang dibawa map di dalamnya",
-  "andMore": "dan {{count}} lainnya"
+  "andMore": "dan {{count}} lainnya",
+  "no3d": "Komputer ini tidak bisa menampilkan 3D di sini.",
+  "view3dStopped": "Tampilan 3D terus berhenti di komputer ini. Pekerjaanmu aman.",
+  "tryAgain": "Coba lagi",
+  "resetView": "Reset tampilan"
 }

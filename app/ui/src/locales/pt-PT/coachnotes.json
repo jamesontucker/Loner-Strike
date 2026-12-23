@@ -1,0 +1,30 @@
+{
+  "map": {
+    "title": "Onde aconteceu",
+    "yourDeaths": "As vossas mortes",
+    "theirDeaths": "As mortes deles",
+    "noMap": "O mapa do coach precisa do mapa {{map}} no teu jogo.",
+    "loading": "A buscar o mapa do coach…",
+    "death": "Ronda {{round}}, {{t}} s: {{by}} matou {{of}}",
+    "pin": "Nota {{n}}",
+    "label": "O mapa do coach para {{map}}: as vossas mortes, as deles e para onde apontam as notas do coach",
+    "drawing": "A desenhar o mapa…",
+    "noPicture": "Não foi possível desenhar a imagem do mapa; as mortes e as notas continuam a aparecer."
+  },
+  "words": {
+    "writing": "O coach está a escrever…",
+    "written": "Nota escrita"
+  },
+  "half": {
+    "title": "Intervalo: o coach",
+    "score": "{{us}} : {{them}} após {{round}} rondas",
+    "kind": {
+      "keep": "A resultar",
+      "cost": "A custar-vos",
+      "try": "Próxima parte",
+      "later": "Quando voltarem a ser {{side}}"
+    },
+    "none": "Nada se destacou na primeira parte.",
+    "what": "Com base no que aconteceu na primeira parte: o dinheiro, as mortes, os trades, os bombsites deles e os vossos planos."
+  }
+}

@@ -33,15 +33,47 @@
     "autoNote": "Prieš ką nors diegiant, paklausiama.",
     "autoLabel": "Tikrinti atnaujinimus paleidžiant Loner-Strike"
   },
+  "overlay": {
+    "title": "Perdanga",
+    "note": "Loner-Strike virš tavo žaidimo: Career, botai, įsakymai ir žemėlapiai neišeinant iš jo.",
+    "onComputer": "Perdangos nustatymai yra kompiuteryje, kuriame veikia Loner-Strike.",
+    "phoneNote": "Atidaryk perdangą telefone: skiltyje „Naudoti telefone“ įjunk prieigą telefonu ir nuskenuok jos QR kodą. Prieiga telefonu: {{state}}.",
+    "on": "įjungta",
+    "off": "išjungta",
+    "phoneLink": "Naudoti telefone →",
+    "looks": "Kaip tai atrodo",
+    "looksNote": "Perdangos peržiūra žaidime ir kas kur veikia (Windows, Mac, Linux).",
+    "looksLink": "Kaip tai atrodo →",
+    "moved": "Skiltis „Kaip tai atrodo“ rodo juos ant žaidimo paveikslėlio; tokia pati peržiūra yra ir Career puslapyje „Mačo vakaras“.",
+    "key": "Perdangos klavišas",
+    "keyPick": "Perdangos klavišas",
+    "keyNote": "Paspausk {{key}} žaidime, kurį paleidai ar prie kurio prisijungei per Loner-Strike: perdanga atsidaro, o pelė lieka laisva. Paspausk jį dar kartą, Esc ar „Atgal į žaidimą“ arba spustelėk žaidime – ir vėl žaidi. Loner-Strike pati priskiria klavišą žaidimo faile userconfig.cfg; kiti tavo bindai lieka kaip buvę.",
+    "keyOff": "Išjungta: perdangai joks klavišas nepriskirtas. Žaidime parašyk /overlay arba savarankiškai priskirk klavišą komandai ls_overlay.",
+    "keyMenu": "Įjungtas meniu žaidime, todėl šis klavišas atidaro meniu.",
+    "keyTaken": "{{key}} tavo žaidime jau atlieka „{{cmd}}“, todėl perdangai jis nenaudojamas. Pasirink kitą klavišą."
+  },
+  "jump": {
+    "label": "Nustatymų skiltys",
+    "new": "nauja",
+    "withNew": "{{part}} (nauja)",
+    "updateWaiting": "Laukia atnaujinimas",
+    "groups": {
+      "general": "Bendri",
+      "game": "Žaidimas",
+      "online": "Internete",
+      "data": "Duomenys ir pagalba"
+    }
+  },
   "phone": {
     "title": "Naudoti telefone",
     "note": "Valdyk žaidimą telefonu per tą patį Wi-Fi.",
     "access": "Prieiga telefonu",
     "accessNote": "Prisijungti gali tik telefonai, nuskenavę kodą. Išjunk, kai nereikia.",
+    "ownNetwork": "Tik tavo tinklui, pvz., namų Wi-Fi. Ryšys su telefonu nešifruojamas, todėl neįjunk to LAN vakarėlyje, kavinėje, mokykloje ar bet kokiame kitame bendrame Wi-Fi: kas nors ten galėtų perimti telefono prisijungimo kodą.",
     "qrAlt": "QR kodas Loner-Strike atidaryti telefone",
     "scan": "Nuskenuok telefono kamera.",
     "orOpen": "Arba atidaryk šį adresą telefone ir pridėk jį prie pradžios ekrano:",
-    "firstVisit": "Pirmą kartą reikia kodo (jis yra QR kode). Po to telefonas lieka prijungtas.",
+    "firstVisit": "Pirmą kartą reikia kodo (jis yra QR kode). Po to telefonas lieka prijungtas, kol juo naudojiesi, ir atjungiamas po 30 dienų nenaudojimo.",
     "windowsPrivate": "Jei telefonas negali atidaryti, Windows gali manyti, kad šis Wi-Fi yra viešas: „Parametrai“ skiltyje „Tinklas ir internetas“ atidaryk savo Wi-Fi ir pasirink „Privatusis tinklas“.",
     "macFirewall": "Jei Mac klausė, ar Loner-Strike gali priimti gaunamus ryšius, pasirink „Allow“. Vėliau tai pakeisi: „System Settings“ > „Network“ > „Firewall“.",
     "loadFailed": "Nepavyko įkelti prieigos telefonu.",
@@ -57,6 +89,28 @@
     "changeFailed": "Nepavyko pakeisti prieigos telefonu.",
     "turningOn": "Įjungiama prieiga telefonu…",
     "turningOff": "Išjungiama prieiga telefonu…"
+  },
+  "access": {
+    "title": "Prieinamumas",
+    "colorVision": "Spalvų matymas",
+    "colorVisionNote": "Spalvos, kurias tavo akys atskiria, plius formos ir žodžiai visur, kur ką nors pasakydavo tik spalva: laimėti ir pralaimėti raundai, gerai ir blogai, būsenos taškai, komandų spalvos ir diagramos. Šiame kompiuteryje ir tavo telefone.",
+    "cvOff": "Įprastos spalvos",
+    "cvOffNote": "Loner-Strike alyvuogių ir aukso spalvos.",
+    "cvDeut": "Raudona–žalia (deuteranopija)",
+    "cvDeutNote": "Žalia ir raudona atrodo panašiai. Dažniausias atvejis. Mėlyna reiškia gerai, oranžinė – blogai.",
+    "cvProt": "Raudona–žalia (protanopija)",
+    "cvProtNote": "Raudona atrodo tamsi ir panaši į žalią. Mėlyna reiškia gerai, oranžinė – blogai.",
+    "cvTrit": "Mėlyna–geltona (tritanopija)",
+    "cvTritNote": "Mėlyna ir žalia atrodo panašiai, kaip ir geltona su rožine. Žydra reiškia gerai, raudona – blogai.",
+    "preview": "Kaip atrodo:",
+    "wonLost": "laimėta, pralaimėta",
+    "running": "veikia",
+    "trouble": "reikia pažiūrėti",
+    "good": "gerai",
+    "bad": "blogai",
+    "terrorists": "Teroristai",
+    "cts": "Antiteroristai",
+    "saving": "Saugomas spalvų matymas…"
   },
   "app": {
     "title": "Programa",
@@ -92,7 +146,19 @@
     "choosing": "Renkamasi…",
     "choosingFolder": "Renkamas aplankas…",
     "pickInfo": "Žaidimui, kurio Loner-Strike savaime nerado, pavyzdžiui, kitame diske. Pridėti aplankai rodomi aukščiau; „Pamiršti“ tik pašalina aplanką iš sąrašo ir nieko neištrina.",
-    "added": "Pridėta. Paleisk pilną sąranką, kad nustatytum jame esantį žaidimą."
+    "added": "Pridėta. Paleisk pilną sąranką, kad nustatytum jame esantį žaidimą.",
+    "folders": "Half-Life aplankai, kuriuose ieško Loner-Strike:",
+    "mapsTitle": "Žemėlapiai",
+    "autoRadar": "Kurti radarus žemėlapiams, kurie jų neturi",
+    "autoRadarNote": "Žemėlapis be radaro (vaizdo iš viršaus, kurį mato stebėtojai) jį gauna: radaras fone nupiešiamas iš žemėlapio, o prie tavo serverių prisijungiantys žaidėjai jį atsisiunčia kartu su žemėlapiu. Jau esamas radaras niekada nepakeičiamas.",
+    "autoRadarMaking": "Kuriamas radaras žemėlapiui {{map}}…",
+    "elsewhere": {
+      "title": "Ieškai žaidimo nustatymo?",
+      "playercfg": "Taikiklis, pelė, klavišai, garsas ir vaizdas: „<link>Taikiklis ir configas</link>“ skiltyje „Biblioteka“.",
+      "play": "Botai, raundų taisyklės ir efektai tavo paleidžiamiems žaidimams: „<bots>Botai</bots>“, „<rules>Taisyklės</rules>“ ir „<fun>Efektai</fun>“ skiltyje „Žaisti“.",
+      "server": "Dedikuoto serverio – jo paties puslapyje skiltyje „Hostinti“.",
+      "jump": "Arba įrašyk nustatymo pavadinimą lauke „Eiti į“ ({{key}}): jis randa ir pavienius nustatymus."
+    }
   },
   "serversDir": {
     "title": "Serverių aplankas",
@@ -196,6 +262,7 @@
     "removeFailed": "Nepavyko pašalinti Loner-Strike iš žaidimo {{game}}. Niekas kita neištrinta.",
     "deleting": "Trinami serveriai ir programos duomenys…",
     "done": "Viskas pašalinta. Loner-Strike užsidaro.",
+    "doneKept": "Viskas, kas priklauso Loner-Strike, pašalinta.",
     "removing": "Šalinama viskas…",
     "quitting": "Užsidaroma…",
     "left": "Visa kita pašalinta, bet šių nepavyko ištrinti. Ištrink juos rankiniu būdu:",
@@ -212,5 +279,122 @@
     "away": "Kitų mašinų serveriai neliečiami ir veikia toliau: {{servers}}. Jei nori išjungti ir juos, pirmiausia ištrink juos skiltyje „Serveriai“.",
     "sure": "Suprantu, kad to nebus galima atšaukti",
     "cancel": "Atšaukti"
+  },
+  "careerNotify": {
+    "title": "Career",
+    "note": "Career akimirkos šio kompiuterio darbalaukyje: mačo vakarai, žinutės, pasiūlymai. Spustelėk pranešimą, kad atidarytum jo puslapį.",
+    "saving": "Saugoma…",
+    "loading": "Įkeliami pranešimai…",
+    "master": "Career pranešimai",
+    "masterNote": "Bendras jungiklis visiems. Išjungus Career niekada neiššoka.",
+    "what": "Apie ką pranešama",
+    "whatNote": "Numatytosios reikšmės seka tavo Career nustatymą „Gyvas pasaulis“ ({{preset}}). Bet kurią gali perjungti savarankiškai.",
+    "presets": {
+      "focused": "Sutelktas",
+      "standard": "Gyvybingas",
+      "full": "Pilnas"
+    },
+    "reset": "Grąžinti numatytąsias",
+    "changed": "pakeista",
+    "kinds": {
+      "night": {
+        "name": "Mačo vakarai",
+        "note": "Realus laikas: 30 minučių prieš mačo vakarą ir jam prasidėjus."
+      },
+      "sim": {
+        "name": "Simuliuoti vakarai baigti",
+        "note": "Kai tavo botai baigia vakarą, kurį praleidai, su rezultatu."
+      },
+      "message": {
+        "name": "Rūbinės žinutės",
+        "note": "Komandos draugas ar klano kanalas laukia atsakymo."
+      },
+      "scrim": {
+        "name": "Scrimų prašymai",
+        "note": "Klanas prašo šios savaitės scrimo."
+      },
+      "transfer": {
+        "name": "Viliojimas ir perėjimų pasiūlymai",
+        "note": "Kitas klanas nori vieno iš tavo žaidėjų."
+      },
+      "results": {
+        "name": "Lygos rezultatai",
+        "note": "Kiti lygos mačai, sužaisti tau nesant."
+      },
+      "taunt": {
+        "name": "Varžovų trash talkas",
+        "note": "Varžovas trash talkina kanale #find-a-scrim."
+      },
+      "cup": {
+        "name": "Taurės kvietimai",
+        "note": "Savaitgalio taurė: užsiregistruoti ar praleisti."
+      },
+      "worlds": {
+        "name": "Kvalifikacija: {{worldLan}}",
+        "note": "Tavo klanas pateko į LAN turnyrą {{worldLan}}."
+      },
+      "milestone": {
+        "name": "Trofėjai ir apdovanojimai",
+        "note": "Trofėjus, titulas, išgraviruotas ginklas ar clutcho decalas."
+      }
+    },
+    "idle": "Savas tempas: priminimas, kai laukia kitas vakaras",
+    "idleNote": "Vienas švelnus „kitas vakaras paruoštas“ po trijų dienų be žaidimo. Niekada ne dažniau nei kartą vienam vakarui.",
+    "how": "Kaip jie atkeliauja",
+    "background": "Tik kai Loner-Strike veikia fone",
+    "backgroundNote": "Tai, ką programoje jau matai, niekada neiššoka.",
+    "batch": "Grupuoti",
+    "batchNote": "Keli vienu metu atkeliauja kaip vienas: „3 naujos žinutės kanale #ascension“.",
+    "quiet": "Tylos valandos",
+    "quietNote": "Šiomis valandomis niekas neiššoka. Kas atėjo, atkeliauja kartu vėliau.",
+    "from": "Nuo",
+    "to": "Iki",
+    "inGame": "Niekada, kol esi žaidime: jie palaukia, kol iš jo išeisi.",
+    "keep": {
+      "tray": {
+        "title": "Laikyti Loner-Strike veikiančią sistemos dėkle, kol aktyvi Career su realiu laiku",
+        "note": "Išjungta, kol neįjungsi. Tada uždarius langą programa paslepiama, o ne išjungiama, todėl realaus laiko priminimai vis tiek ateina. Ji niekada nepasileidžia kartu su kompiuteriu ir niekada neveikia po išėjimo: dėklo piktograma rodo kitą tavo vakarą ir turi „Išeiti“."
+      },
+      "menuBar": {
+        "title": "Laikyti Loner-Strike veikiančią meniu juostoje, kol aktyvi Career su realiu laiku",
+        "note": "Išjungta, kol neįjungsi. Tada uždarius langą programa paslepiama, o ne išjungiama, todėl realaus laiko priminimai vis tiek ateina. Ji niekada nepasileidžia kartu su tavo Mac ir niekada neveikia po išėjimo: meniu juostos piktograma rodo kitą tavo vakarą ir turi „Išeiti“."
+      },
+      "unavailable": "Šis kompiuteris negali rodyti piktogramos sistemos dėkle (reikia bibliotekos AppIndicator, libayatana-appindicator3), todėl uždarius langą programa vis tiek išjungiama."
+    },
+    "permission": {
+      "askTitle": "macOS pirma paklaus",
+      "ask": "macOS vieną kartą paklaus, ar Loner-Strike gali rodyti pranešimus.",
+      "allow": "Leisti pranešimus",
+      "asking": "Klausiama macOS…",
+      "deniedTitle": "macOS blokuoja Loner-Strike pranešimus",
+      "denied": "Įjunk juos: „System Settings“ › „Notifications“ › „Loner-Strike“.",
+      "openSettings": "Atidaryti „System Settings“",
+      "opening": "Atidaroma…"
+    },
+    "test": {
+      "title": "Išbandyk",
+      "send": "Siųsti bandomąjį pranešimą",
+      "sending": "Siunčiama…",
+      "sent": "Išsiųsta. Pažiūrėk į ekrano kampą."
+    },
+    "click": {
+      "windows": "Spustelėk pranešimą, kad atidarytum jo puslapį – ekrane arba vėliau pranešimų centre.",
+      "mac": "Spustelėk pranešimą reklamjuostėje arba „Notification Center“, kad atidarytum jo puslapį.",
+      "linux": "Spustelėk pranešimą, kad atidarytum jo puslapį, taip pat pranešimų sąraše, kol veikia Loner-Strike (darbalaukiuose, kurių pranešimai priima spustelėjimus: GNOME, KDE ir daugumoje kitų)."
+    },
+    "summary": "Pranešimai: įjungta {{on}} iš {{all}}.",
+    "summaryOff": "Pranešimai išjungti.",
+    "open": "Pranešimų nustatymai"
+  },
+  "reminders": {
+    "title": "Priminimai",
+    "upNext": "Kitas",
+    "next": "{{kind}} prieš {{vs}} žemėlapyje {{map}}",
+    "nextAt": "{{when}}: {{kind}} prieš {{vs}} žemėlapyje {{map}}",
+    "kinds": {
+      "match": "Mačo vakaras",
+      "scrim": "Scrimas",
+      "cup": "Taurės raundas"
+    }
   }
 }

@@ -33,15 +33,47 @@
     "autoNote": "Luôn hỏi trước khi cài bất cứ thứ gì.",
     "autoLabel": "Kiểm tra cập nhật khi Loner-Strike khởi động"
   },
+  "overlay": {
+    "title": "Overlay",
+    "note": "Loner-Strike nằm trên game của bạn: Career, bot, lệnh và map mà không cần thoát game.",
+    "onComputer": "Cài đặt overlay nằm trên máy tính đang chạy Loner-Strike.",
+    "phoneNote": "Mở overlay trên điện thoại: bật truy cập từ điện thoại trong “Dùng trên điện thoại”, rồi quét mã QR. Truy cập từ điện thoại đang {{state}}.",
+    "on": "bật",
+    "off": "tắt",
+    "phoneLink": "Dùng trên điện thoại →",
+    "looks": "Trông như thế nào",
+    "looksNote": "Xem trước overlay trong game, và chỗ nào dùng được gì (Windows, Mac, Linux).",
+    "looksLink": "Trông như thế nào →",
+    "moved": "“Trông như thế nào” hiện các mục này trên ảnh chụp game; trang “Đêm thi đấu” trong Career cũng có bản xem trước như vậy.",
+    "key": "Phím overlay",
+    "keyPick": "Phím overlay",
+    "keyNote": "Nhấn {{key}} trong trận bạn mở hoặc vào từ Loner-Strike: overlay mở ra và chuột được thả tự do. Nhấn lại phím đó, Esc, hoặc “Quay lại game”, hay nhấp vào game, là bạn chơi tiếp. Loner-Strike tự bind phím cho bạn trong userconfig.cfg của game; các bind khác của bạn giữ nguyên.",
+    "keyOff": "Tắt: không bind phím nào cho overlay. Gõ /overlay trong game, hoặc tự bind một phím cho ls_overlay.",
+    "keyMenu": "Menu trong game đang bật, nên phím này mở menu.",
+    "keyTaken": "{{key}} đã dùng cho “{{cmd}}” trong game của bạn, nên không dùng cho overlay. Chọn phím khác."
+  },
+  "jump": {
+    "label": "Các mục cài đặt",
+    "new": "mới",
+    "withNew": "{{part}} (mới)",
+    "updateWaiting": "Có bản cập nhật đang chờ",
+    "groups": {
+      "general": "Chung",
+      "game": "Game",
+      "online": "Online",
+      "data": "Dữ liệu & trợ giúp"
+    }
+  },
   "phone": {
     "title": "Dùng trên điện thoại",
     "note": "Điều khiển game từ điện thoại dùng chung Wi-Fi.",
     "access": "Truy cập từ điện thoại",
     "accessNote": "Chỉ điện thoại quét mã mới kết nối được. Tắt đi khi không cần.",
+    "ownNetwork": "Chỉ dành cho mạng của riêng bạn, như Wi-Fi ở nhà. Kết nối điện thoại không được mã hóa, nên đừng bật ở LAN quán net, quán cà phê, trường học hay bất kỳ Wi-Fi dùng chung nào: người khác ở đó có thể bắt được mã đăng nhập của điện thoại.",
     "qrAlt": "Mã QR để mở Loner-Strike trên điện thoại",
     "scan": "Quét bằng camera điện thoại.",
     "orOpen": "Hoặc mở địa chỉ này trên điện thoại và thêm vào màn hình chính:",
-    "firstVisit": "Lần đầu truy cập cần mã (đã có trong QR). Sau đó điện thoại sẽ luôn đăng nhập.",
+    "firstVisit": "Lần đầu truy cập cần mã (đã có trong QR). Sau đó điện thoại vẫn đăng nhập khi bạn còn dùng, và bị đăng xuất sau 30 ngày không dùng.",
     "windowsPrivate": "Nếu điện thoại không mở được, có thể Windows đang coi Wi-Fi này là mạng công cộng: trong “Cài đặt > Mạng & Internet”, mở Wi-Fi của bạn và chọn “Mạng riêng”.",
     "macFirewall": "Nếu Mac hỏi có cho Loner-Strike nhận kết nối đến không, chọn “Cho phép”. Để đổi sau này: “Cài đặt hệ thống > Mạng > Tường lửa”.",
     "loadFailed": "Không tải được mục truy cập từ điện thoại.",
@@ -57,6 +89,28 @@
     "changeFailed": "Không đổi được truy cập từ điện thoại.",
     "turningOn": "Đang bật truy cập từ điện thoại…",
     "turningOff": "Đang tắt truy cập từ điện thoại…"
+  },
+  "access": {
+    "title": "Trợ năng",
+    "colorVision": "Thị giác màu",
+    "colorVisionNote": "Màu sắc mà mắt bạn phân biệt được, cùng hình dạng và chữ ở mọi chỗ trước đây chỉ có màu báo cho bạn: round thắng và thua, tốt và xấu, chấm trạng thái, màu đội và biểu đồ. Trên máy tính này và điện thoại của bạn.",
+    "cvOff": "Màu thường",
+    "cvOffNote": "Màu xanh ô liu và vàng của Loner-Strike.",
+    "cvDeut": "Đỏ-xanh lục (deuteranopia)",
+    "cvDeutNote": "Xanh lục và đỏ trông giống nhau. Loại phổ biến nhất. Xanh dương là tốt, cam là xấu.",
+    "cvProt": "Đỏ-xanh lục (protanopia)",
+    "cvProtNote": "Đỏ trông tối và gần giống xanh lục. Xanh dương là tốt, cam là xấu.",
+    "cvTrit": "Xanh dương-vàng (tritanopia)",
+    "cvTritNote": "Xanh dương và xanh lục trông giống nhau, vàng và hồng cũng vậy. Xanh mòng két là tốt, đỏ là xấu.",
+    "preview": "Trông như thế này:",
+    "wonLost": "thắng, thua",
+    "running": "đang chạy",
+    "trouble": "cần xem",
+    "good": "tốt",
+    "bad": "xấu",
+    "terrorists": "Khủng bố",
+    "cts": "Chống khủng bố",
+    "saving": "Đang lưu cài đặt thị giác màu…"
   },
   "app": {
     "title": "App",
@@ -92,7 +146,19 @@
     "choosing": "Đang chọn…",
     "choosingFolder": "Đang chọn thư mục…",
     "pickInfo": "Cho game mà Loner-Strike không tự tìm thấy, ví dụ game ở ổ đĩa khác. Thư mục bạn thêm sẽ hiện ở trên; “Bỏ khỏi danh sách” chỉ gỡ nó khỏi danh sách, không xóa gì.",
-    "added": "Đã thêm. Chạy thiết lập đầy đủ để thiết lập game trong đó."
+    "added": "Đã thêm. Chạy thiết lập đầy đủ để thiết lập game trong đó.",
+    "folders": "Các thư mục Half-Life mà Loner-Strike tìm:",
+    "mapsTitle": "Map",
+    "autoRadar": "Tạo radar cho map chưa có",
+    "autoRadarNote": "Map chưa có overview (ảnh map nhìn từ trên xuống mà người xem thấy) sẽ được tự vẽ ngầm từ chính map, và người chơi vào server của bạn tải nó về cùng map. Overview đã có thì không bao giờ bị thay.",
+    "autoRadarMaking": "Đang tạo radar cho {{map}}…",
+    "elsewhere": {
+      "title": "Đang tìm một cài đặt trong game?",
+      "playercfg": "Tâm ngắm, chuột, phím, âm thanh và hình ảnh: <link>Tâm ngắm & config</link> trong “Thư viện của tôi”.",
+      "play": "Bot, luật round và hiệu ứng cho các trận bạn mở: <bots>Bot</bots>, <rules>Luật chơi</rules> và <fun>Hiệu ứng</fun> trong “Chơi”.",
+      "server": "Của dedicated server: trang riêng của nó trong “Mở server”.",
+      "jump": "Hoặc gõ tên cài đặt vào “Đi tới” ({{key}}): nó tìm được cả từng cài đặt riêng lẻ."
+    }
   },
   "serversDir": {
     "title": "Thư mục server",
@@ -192,6 +258,7 @@
     "removeFailed": "Không gỡ được Loner-Strike khỏi {{game}}. Chưa xóa gì khác.",
     "deleting": "Đang xóa các server và dữ liệu của app…",
     "done": "Đã gỡ toàn bộ. Loner-Strike đang thoát.",
+    "doneKept": "Mọi thứ của Loner-Strike đã được gỡ.",
     "removing": "Đang gỡ toàn bộ…",
     "quitting": "Đang thoát…",
     "left": "Mọi thứ khác đã được gỡ, nhưng không xóa được những mục này. Hãy xóa thủ công:",
@@ -208,5 +275,122 @@
     "away": "Server trên máy khác không bị đụng tới và vẫn chạy: {{servers}}. Muốn tắt luôn server nào thì xóa nó trong “Server” trước.",
     "sure": "Tôi hiểu thao tác này không thể hoàn tác",
     "cancel": "Hủy"
+  },
+  "careerNotify": {
+    "title": "Career",
+    "note": "Các khoảnh khắc Career trên màn hình máy tính này: đêm thi đấu, tin nhắn, lời mời. Nhấp vào một thông báo để mở trang của nó.",
+    "saving": "Đang lưu…",
+    "loading": "Đang tải thông báo…",
+    "master": "Thông báo Career",
+    "masterNote": "Công tắc cho tất cả. Tắt thì Career không bao giờ hiện thông báo.",
+    "what": "Thông báo những gì",
+    "whatNote": "Mặc định theo Thế giới sống của Career ({{preset}}). Bạn tự bật tắt từng cái được.",
+    "presets": {
+      "focused": "Tập trung",
+      "standard": "Sôi động",
+      "full": "Đầy đủ"
+    },
+    "reset": "Về mặc định",
+    "changed": "đã đổi",
+    "kinds": {
+      "night": {
+        "name": "Đêm thi đấu",
+        "note": "Thời gian thực: 30 phút trước đêm thi đấu, và khi nó bắt đầu."
+      },
+      "sim": {
+        "name": "Đêm mô phỏng đã xong",
+        "note": "Khi bot của bạn đánh xong một đêm bạn bỏ qua, kèm tỉ số."
+      },
+      "message": {
+        "name": "Tin nhắn Phòng thay đồ",
+        "note": "Một đồng đội hoặc kênh clan cần bạn trả lời."
+      },
+      "scrim": {
+        "name": "Lời mời scrim",
+        "note": "Một clan xin scrim tuần này."
+      },
+      "transfer": {
+        "name": "Lôi kéo và lời mời chuyển nhượng",
+        "note": "Clan khác muốn lấy một người chơi của bạn."
+      },
+      "results": {
+        "name": "Kết quả giải đấu",
+        "note": "Các trận khác của giải, đã đánh trong lúc bạn vắng mặt."
+      },
+      "taunt": {
+        "name": "Kình địch khịa",
+        "note": "Một kình địch đang khịa trong #find-a-scrim."
+      },
+      "cup": {
+        "name": "Lời mời cup",
+        "note": "Một cup cuối tuần để tham gia hoặc bỏ qua."
+      },
+      "worlds": {
+        "name": "Giành vé {{worldLan}}",
+        "note": "Clan của bạn đã giành vé dự LAN {{worldLan}}."
+      },
+      "milestone": {
+        "name": "Cúp và giải thưởng",
+        "note": "Một chiếc cúp, một danh hiệu, một khẩu súng khắc tên hoặc một decal clutch."
+      }
+    },
+    "idle": "Nhịp của bạn: nhắc khi đêm tiếp theo đang chờ",
+    "idleNote": "Một lời nhắc nhẹ “đêm tiếp theo đã sẵn sàng” sau ba ngày không chơi. Không bao giờ quá một lần cho mỗi đêm.",
+    "how": "Cách thông báo đến",
+    "background": "Chỉ khi Loner-Strike chạy nền",
+    "backgroundNote": "Những gì bạn đang xem trong app thì không bao giờ hiện thông báo.",
+    "batch": "Gộp lại",
+    "batchNote": "Nhiều cái đến cùng lúc thì gộp thành một: “3 tin nhắn mới trong #ascension”.",
+    "quiet": "Giờ yên lặng",
+    "quietNote": "Không có gì hiện lên trong những giờ này. Những gì đến sẽ hiện cùng lúc sau đó.",
+    "from": "Từ",
+    "to": "Đến",
+    "inGame": "Không bao giờ khi bạn đang trong game: chúng chờ đến khi bạn thoát ra.",
+    "keep": {
+      "tray": {
+        "title": "Giữ Loner-Strike chạy ở khay hệ thống khi có Career ở nhịp Thời gian thực",
+        "note": "Tắt trừ khi bạn bật. Khi đó đóng cửa sổ chỉ ẩn nó đi thay vì thoát, nên lời nhắc Thời gian thực vẫn đến. Nó không bao giờ khởi động cùng máy tính và không bao giờ chạy sau khi bạn thoát: biểu tượng ở khay hiện đêm tiếp theo của bạn và có nút Thoát."
+      },
+      "menuBar": {
+        "title": "Giữ Loner-Strike chạy trên thanh menu khi có Career ở nhịp Thời gian thực",
+        "note": "Tắt trừ khi bạn bật. Khi đó đóng cửa sổ chỉ ẩn nó đi thay vì thoát, nên lời nhắc Thời gian thực vẫn đến. Nó không bao giờ khởi động cùng Mac và không bao giờ chạy sau khi bạn thoát: biểu tượng trên thanh menu hiện đêm tiếp theo của bạn và có nút Thoát."
+      },
+      "unavailable": "Máy tính này không hiện được biểu tượng ở khay hệ thống (cần thư viện AppIndicator, libayatana-appindicator3), nên đóng cửa sổ vẫn là thoát."
+    },
+    "permission": {
+      "askTitle": "macOS sẽ hỏi trước",
+      "ask": "macOS hỏi một lần xem Loner-Strike có được hiện thông báo không.",
+      "allow": "Cho phép thông báo",
+      "asking": "Đang hỏi macOS…",
+      "deniedTitle": "macOS đang chặn thông báo của Loner-Strike",
+      "denied": "Bật lại trong “Cài đặt hệ thống > Thông báo > Loner-Strike”.",
+      "openSettings": "Mở Cài đặt hệ thống",
+      "opening": "Đang mở…"
+    },
+    "test": {
+      "title": "Thử một cái",
+      "send": "Gửi thông báo thử",
+      "sending": "Đang gửi…",
+      "sent": "Đã gửi. Nhìn vào góc màn hình nhé."
+    },
+    "click": {
+      "windows": "Nhấp vào thông báo để mở trang của nó, trên màn hình hoặc sau đó trong trung tâm thông báo.",
+      "mac": "Nhấp vào thông báo, ở banner hoặc trong Trung tâm thông báo, để mở trang của nó.",
+      "linux": "Nhấp vào thông báo để mở trang của nó, cả từ danh sách thông báo khi Loner-Strike đang chạy (trên các desktop có thông báo nhận nhấp chuột: GNOME, KDE và hầu hết các loại khác)."
+    },
+    "summary": "Thông báo: bật {{on}}/{{all}} loại.",
+    "summaryOff": "Thông báo đang tắt.",
+    "open": "Cài đặt thông báo"
+  },
+  "reminders": {
+    "title": "Lời nhắc",
+    "upNext": "Sắp tới",
+    "next": "{{kind}} vs {{vs}} trên map {{map}}",
+    "nextAt": "{{when}}: {{kind}} vs {{vs}} trên map {{map}}",
+    "kinds": {
+      "match": "Đêm thi đấu",
+      "scrim": "Scrim",
+      "cup": "Vòng cup"
+    }
   }
 }

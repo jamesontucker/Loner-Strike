@@ -125,7 +125,6 @@
   "documentCouldntLoaded": "Não foi possível carregar este documento.",
   "fileReadSaveCopy": "Este arquivo é somente leitura: salve uma cópia em Meus plugins primeiro e depois tente de novo",
   "tryGameSeeRun": "Teste {{name}} no seu jogo para vê-lo rodando aqui. As linhas antigas sobre ele aparecem também.",
-  "tryMyGame": "Testar no meu jogo",
   "typeName": "Digite um nome.",
   "useLettersNumbers": "Use letras, números, - e _.",
   "useLettersNumbersName": "Use só letras, números, - e _ no nome (sem espaços).",
@@ -163,6 +162,8 @@
   "menuPlayersOpenGuns": "Um menu que os jogadores abrem com /guns para escolher.",
   "timer": "Timer",
   "somethingEveryMinuteOnce": "Algo a cada minuto, e uma vez 5 segundos depois que um jogador entra.",
+  "weaponTemplate": "Arma personalizada",
+  "weaponTemplateBlurb": "Reage às armas personalizadas do Estúdio de armas: um acerto, uma kill e um item pego ou usado.",
   "nameWord": "nome",
   "fromIncludeFilesCount_one": "De {{count}} arquivo include no seu jogo, do loner.inc e do ls_components.inc. {{nothing}}",
   "fromIncludeFilesCount_many": "De {{count}} arquivos include no seu jogo, do loner.inc e do ls_components.inc. {{nothing}}",
@@ -181,9 +182,8 @@
     "game": "Plugins do jogo",
     "include": "Arquivos include"
   },
-  "barInfo": "Salvar guarda a versão anterior (Histórico). Compilar verifica; Testar no meu jogo coloca no seu jogo e reinicia o mapa. {{save}} salva, {{compile}} compila.",
+  "barInfo": "Salvar guarda a versão anterior (Histórico). Compilar verifica; o Playtest o coloca no seu jogo e reinicia o mapa. {{save}} salva, {{compile}} compila.",
   "noHistory": "Nenhuma versão anterior ainda: elas são guardadas a partir da primeira vez que o arquivo é salvo aqui.",
-  "communityShareNote": "A Comunidade não aceita plugins. Para compartilhar um, poste o .sma dele no GameBanana ou no AlliedModders você mesmo ({{show}} em Mais). Para compartilhar um modo aqui, crie-o no <studio>Estúdio de modos</studio>.",
   "wholePlugin": "plugin inteiro",
   "fromTemplate": "a partir de um modelo",
   "guideWhat": {
@@ -261,5 +261,8 @@
   },
   "draftFiles_one": "{{count}} arquivo de plugin",
   "draftFiles_many": "{{count}} arquivos de plugin",
-  "draftFiles_other": "{{count}} arquivos de plugin"
+  "draftFiles_other": "{{count}} arquivos de plugin",
+  "publishNo": "A Comunidade não aceita plugins: nada que roda código é compartilhado lá. Poste o .sma no GameBanana ou no AlliedModders você mesmo (Mostrar em… em Mais), ou faça o modo no Estúdio de modos para publicá-lo.",
+  "sendNo": "Daqui os plugins não vão para servidores: Exportar… cria o arquivo para você colocar em um.",
+  "exportMenuNote": "Um arquivo com o plugin, para mandar para alguém ou colocar num servidor"
 }

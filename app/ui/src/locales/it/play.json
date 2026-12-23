@@ -5,7 +5,11 @@
     "note": "Ogni modalità ricorda le sue impostazioni. Ogni scheda dice quanto bene ci giocano <nowrap>i bot.</nowrap>",
     "getMore": "Scarica altre modalità",
     "pick": "Scegli una modalità",
-    "community": "Altre modalità dalla Community →"
+    "community": "Altre modalità dalla Community →",
+    "search": "Cerca modalità",
+    "recent": "Giocate di recente",
+    "all": "Tutte le modalità",
+    "noMatch": "Nessuna modalità corrisponde a «{{q}}»."
   },
   "launch": {
     "opening": "Apertura di {{game}}…",
@@ -17,8 +21,7 @@
     "restarting": "Riavvio di {{game}}…",
     "restartingOn": "Riavvio di {{game}} sulla mappa {{map}}…",
     "startAgain": "Non si apre? Avvialo di nuovo",
-    "restartPlayMode": "Riavvia {{game}} e gioca a {{mode}} su {{map}}",
-    "restartPlay": "Riavvia {{game}} e gioca su {{map}}",
+    "restartAndPlay": "Riavvia e gioca",
     "playMode": "Gioca a {{mode}} su {{map}}",
     "play": "Gioca su {{map}}",
     "restartingShort": "Riavvio…",
@@ -43,14 +46,10 @@
   "start": {
     "title": "Avvia una partita",
     "openOnComputer": "{{game}} è aperto sul computer. Avvia una partita lì dal menu «Nuova partita», oppure chiudilo e avviane una da qui.",
-    "openNotHosting": "{{game}} è aperto, ma non sta hostando una partita. Scegli tutto qui e Loner-Strike lo riavvia nella tua partita, oppure avviane una dal menu «Nuova partita».",
-    "intro": "Scegli una modalità, una mappa e i bot. Loner-Strike avvia il gioco e si connette da solo.",
     "openMods": "Apri «Mod»",
     "stuck": "Ancora non si connette? Riparalo in «Mod».",
-    "fineTune": "Rifinisci tutto in <bots>Bot</bots>, <rules>Regole</rules> o <addons>Add-on</addons>, e cambia qualsiasi cosa dopo, qui o con F3 nel gioco.",
-    "or": "Oppure",
-    "openingLower": "apertura di {{game}}…",
-    "openMenu": "apri {{game}} al menu principale"
+    "more": "Altro: <bots>Bot</bots>, <rules>Regole</rules>, <addons>Add-on</addons>",
+    "openMainMenu": "Apri il menu principale"
   },
   "field": {
     "mode": "Modalità",
@@ -58,21 +57,16 @@
     "modesFailed": "Impossibile caricare le modalità",
     "retry": "Riprova",
     "loadingModes": "Caricamento modalità…",
-    "modeInfo": "La modalità con cui parte il gioco. Ogni modalità ricorda le sue impostazioni, e puoi cambiarla una volta dentro.",
     "map": "Mappa",
-    "mapInfo": "Prima le mappe giocate di recente e le preferite, poi le mappe fatte per questa modalità. Apri l'elenco e scrivi per cercare.",
     "timeLimit": "Limite di tempo",
-    "timeLimitInfo": "Quanto dura una mappa prima della successiva. «Nessuno» continua finché non la cambi.",
     "asMode": "Come da modalità",
     "none": "Nessuno",
     "noBots": "Nessuno",
     "minutes": "{{n}} min",
     "friendlyFire": "Fuoco amico",
-    "friendlyFireInfo": "Attivo: proiettili e granate colpiscono anche la tua squadra.",
     "off": "Disattivo",
     "on": "Attivo",
     "bots": "Bot",
-    "botsInfo": "Quanti bot giocano. Ognuno occupa uno slot, quindi lascia posto per gli amici.",
     "difficulty": "Difficoltà dei bot",
     "difficultyInfo": "Quanto sono svegli i bot: consapevolezza, tattica, come si muovono in squadra. Mira e riflessi dipendono dallo stile dei bot. «Difficile» va bene per la maggior parte degli stili.",
     "level": {
@@ -82,11 +76,25 @@
       "expert": "Esperto"
     },
     "style": "Stile dei bot",
-    "styleInfo": "Come i bot mirano, reagiscono e si comportano: dai giocatori alle prime armi a quelli sospettosamente bravi. «Lobby mista» dà a ogni bot il suo livello, come in un server vero."
+    "styleGroup": {
+      "1": "Tranquilli",
+      "2": "Come un server vero",
+      "3": "Giocatori forti",
+      "4": "Molto difficili"
+    },
+    "botsSame": "Come in <bots>Bot</bots> · le modifiche valgono quando avvii una partita"
+  },
+  "rules": {
+    "line": "Regole: {{time}}, {{fire}}",
+    "asMode": "il limite di tempo della modalità",
+    "noLimit": "nessun limite di tempo",
+    "fireOn": "fuoco amico attivo",
+    "fireOff": "fuoco amico disattivato"
   },
   "jump": {
     "title": "Entra subito",
-    "note": "Parte subito con le impostazioni qui sopra."
+    "note": "Parte subito con le impostazioni qui sopra.",
+    "noneForMode": "Ancora nessuna mappa per {{mode}}. <link>Scarica mappe</link> fatte per questa modalità."
   },
   "live": {
     "changingMap": "Passaggio alla mappa {{map}}…",
@@ -98,9 +106,14 @@
     "playIt": "Gioca",
     "loadingPreset": "Caricamento del preset «{{name}}»…",
     "gameMode": "Modalità di gioco",
+    "switchMode": "Cambia modalità…",
     "reloads": "Il cambio ricarica la mappa.",
     "changeMapAsk": "Cambiare la mappa in {{map}}? Tutti i giocatori ci vengono spostati.",
-    "changeMap": "Cambia mappa"
+    "changeMap": "Cambia mappa",
+    "keyOverlay": "In gioco, {{key}} apre l'overlay: bot, ordini, il round e le mappe senza uscire dal gioco. <link>Impostazioni › Overlay</link>",
+    "keyMenu": "In gioco, {{key}} apre il menu in gioco di Loner-Strike. <link>Impostazioni › Overlay</link>",
+    "keyTaken": "Nel tuo gioco {{key}} fa già «{{cmd}}», quindi l'overlay non ha ancora un tasto: <link>scegline un altro in Impostazioni › Overlay</link>.",
+    "keyOff": "Il tasto overlay è disattivato: scrivi /overlay in gioco, o <link>attiva il tasto in Impostazioni › Overlay</link>."
   },
   "maps": {
     "recent": "Giocate di recente",
@@ -110,14 +123,20 @@
     "forThisMode": "Mappe per questa modalità",
     "search": "Cerca mappe",
     "label": "Mappe",
-    "noMatchGetMore": "Nessuna mappa corrisponde. Trovane altre in <link>Scarica altro</link>.",
+    "noMatchGetMore": "Nessuna mappa corrisponde. Trovane altre con <link>Scarica mappe</link>.",
     "favorite": "preferita",
-    "recentShort": "Recenti"
+    "recentShort": "Recenti",
+    "otherMaps": "Altre mappe",
+    "showAll": "Mostra tutte le mappe",
+    "includeZm": "Includi le vecchie mappe escape zm_",
+    "zmEscapeTag": "escape zm_",
+    "notForModeTry": "La mappa {{map}} non è fatta per {{mode}}, quindi potrebbe non giocarsi bene. Prova <pick>{{other}}</pick>.",
+    "notForModeGet": "La mappa {{map}} non è fatta per {{mode}}, quindi potrebbe non giocarsi bene. <link>Scarica mappe</link> fatte per questa modalità."
   },
   "switch": {
     "noFavorites": "Ancora nessuna mappa preferita. Aggiungi la stella alle mappe nella <link>pagina Mappe</link>.",
     "noRecent": "Ancora nessuna mappa giocata.",
-    "noMaps": "Ancora nessuna mappa. Prendine qualcuna da <link>Scarica altro</link>.",
+    "noMaps": "Ancora nessuna mappa. Prendine qualcuna con <link>Scarica mappe</link>.",
     "label": "Gioca a {{mode}}",
     "same": "Stai già giocando in questa modalità. Scegli la mappa su cui passare.",
     "pick": "Scegli la mappa su cui giocarla. La modalità ricorda le sue impostazioni.",

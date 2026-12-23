@@ -33,15 +33,47 @@
     "autoNote": "Před instalací čehokoli se zeptá.",
     "autoLabel": "Kontrolovat aktualizace při spuštění Loner-Strike"
   },
+  "overlay": {
+    "title": "Overlay",
+    "note": "Loner-Strike přímo ve hře: Career, boti, příkazy a mapy bez opouštění hry.",
+    "onComputer": "Nastavení overlaye jsou na počítači, kde běží Loner-Strike.",
+    "phoneNote": "Otevři overlay v telefonu: zapni přístup z telefonu v „Používat v telefonu“ a naskenuj jeho QR kód. Přístup z telefonu: {{state}}.",
+    "on": "zapnutý",
+    "off": "vypnutý",
+    "phoneLink": "Používat v telefonu →",
+    "looks": "Jak to vypadá",
+    "looksNote": "Náhled overlaye ve hře a co kde funguje (Windows, Mac, Linux).",
+    "looksLink": "Jak to vypadá →",
+    "moved": "„Jak to vypadá“ je ukazuje přes obrázek hry; stejný náhled má i stránka Zápasový večer v Career.",
+    "key": "Klávesa overlaye",
+    "keyPick": "Klávesa overlaye",
+    "keyNote": "Stiskni {{key}} ve hře, kterou spustíš nebo ke které se připojíš přes Loner-Strike: overlay se otevře s volnou myší. Stiskni ji znovu, Esc nebo „Zpět do hry“, nebo klikni do hry, a hraješ dál. Loner-Strike ti klávesu nabinduje v userconfig.cfg hry; tvoje ostatní bindy zůstanou, jak jsou.",
+    "keyOff": "Vypnuto: pro overlay není nabindovaná žádná klávesa. Napiš ve hře /overlay, nebo si nabinduj klávesu na ls_overlay.",
+    "keyMenu": "Menu ve hře je zapnuté, takže tahle klávesa otevře menu.",
+    "keyTaken": "{{key}} už ve tvé hře dělá „{{cmd}}“, takže se pro overlay nepoužije. Vyber jinou klávesu."
+  },
+  "jump": {
+    "label": "Sekce nastavení",
+    "new": "nové",
+    "withNew": "{{part}} (nové)",
+    "updateWaiting": "Čeká aktualizace",
+    "groups": {
+      "general": "Obecné",
+      "game": "Hra",
+      "online": "Online",
+      "data": "Data a nápověda"
+    }
+  },
   "phone": {
     "title": "Používat v telefonu",
     "note": "Ovládej hru z telefonu na stejné Wi-Fi.",
     "access": "Přístup z telefonu",
     "accessNote": "Připojit se můžou jen telefony, které naskenují kód. Když ho nepotřebuješ, vypni ho.",
+    "ownNetwork": "Jen pro tvou vlastní síť, třeba domácí Wi-Fi. Spojení s telefonem není šifrované, takže ho nezapínej na LAN party, v kavárně, ve škole ani na jiné sdílené Wi-Fi: někdo jiný by tam mohl zachytit přihlašovací kód telefonu.",
     "qrAlt": "QR kód pro otevření Loner-Strike v telefonu",
     "scan": "Naskenuj ho fotoaparátem telefonu.",
     "orOpen": "Nebo otevři tuhle adresu v telefonu a přidej si ji na plochu:",
-    "firstVisit": "Při první návštěvě je potřeba kód (je v QR). Pak telefon zůstane přihlášený.",
+    "firstVisit": "Při první návštěvě je potřeba kód (je v QR). Pak telefon zůstane přihlášený, dokud ho používáš, a po 30 dnech bez použití se odhlásí.",
     "windowsPrivate": "Pokud to telefon neotevře, Windows si možná myslí, že je tahle Wi-Fi veřejná: v „Nastavení > Síť a internet“ otevři svou Wi-Fi a vyber „Soukromá síť“.",
     "macFirewall": "Pokud se tvůj Mac ptal, jestli Loner-Strike smí přijímat příchozí spojení, vyber Povolit. Změnit to později můžeš v Nastavení systému, Síť, Firewall.",
     "loadFailed": "Přístup z telefonu se nepodařilo načíst.",
@@ -57,6 +89,28 @@
     "changeFailed": "Přístup z telefonu se nepodařilo změnit.",
     "turningOn": "Zapínání přístupu z telefonu…",
     "turningOff": "Vypínání přístupu z telefonu…"
+  },
+  "access": {
+    "title": "Přístupnost",
+    "colorVision": "Barevné vidění",
+    "colorVisionNote": "Barvy, které tvoje oči rozliší, plus tvary a slova všude, kde něco říkala jen barva: vyhraná a prohraná kola, dobré a špatné, stavové tečky, barvy týmů a grafy. Na tomhle počítači i v telefonu.",
+    "cvOff": "Běžné barvy",
+    "cvOffNote": "Vlastní olivové a zlaté barvy Loner-Strike.",
+    "cvDeut": "Červená-zelená (deuteranopie)",
+    "cvDeutNote": "Zelená a červená vypadají stejně. Nejčastější druh. Modrá znamená dobré, oranžová špatné.",
+    "cvProt": "Červená-zelená (protanopie)",
+    "cvProtNote": "Červená vypadá tmavě a skoro jako zelená. Modrá znamená dobré, oranžová špatné.",
+    "cvTrit": "Modrá-žlutá (tritanopie)",
+    "cvTritNote": "Modrá a zelená vypadají stejně, stejně tak žlutá a růžová. Tyrkysová znamená dobré, červená špatné.",
+    "preview": "Jak to vypadá:",
+    "wonLost": "výhra, prohra",
+    "running": "běží",
+    "trouble": "ke kontrole",
+    "good": "dobré",
+    "bad": "špatné",
+    "terrorists": "Teroristé",
+    "cts": "Protiteroristé",
+    "saving": "Ukládání barevného vidění…"
   },
   "app": {
     "title": "Aplikace",
@@ -92,7 +146,19 @@
     "choosing": "Vybírání…",
     "choosingFolder": "Výběr složky…",
     "pickInfo": "Pro hru, kterou Loner-Strike sám nenašel, třeba na jiném disku. Přidané složky jsou uvedené výše; „Zapomenout“ ji jen odebere ze seznamu a nic nesmaže.",
-    "added": "Přidáno. Spusť celou instalaci, aby se v ní hra nastavila."
+    "added": "Přidáno. Spusť celou instalaci, aby se v ní hra nastavila.",
+    "folders": "Složky Half-Life, ve kterých Loner-Strike hledá:",
+    "mapsTitle": "Mapy",
+    "autoRadar": "Vytvářet radary pro mapy, které žádný nemají",
+    "autoRadarNote": "Mapa bez overview (pohledu na mapu shora, který vidí diváci) dostane na pozadí overview vykreslené z mapy a hráči, kteří se připojí na tvoje servery, si ho stáhnou s mapou. Overview, které už existuje, se nikdy nenahradí.",
+    "autoRadarMaking": "Vytváření radaru pro mapu {{map}}…",
+    "elsewhere": {
+      "title": "Hledáš nastavení hry?",
+      "playercfg": "Zaměřovač, myš, klávesy, zvuk a obraz: <link>Zaměřovač a config</link> v sekci Knihovna.",
+      "play": "Boti, pravidla kol a efekty pro hry, které spouštíš: <bots>Boti</bots>, <rules>Pravidla</rules> a <fun>Efekty</fun> v sekci Hrát.",
+      "server": "Nastavení dedikovaného serveru: jeho vlastní stránka v sekci Hostovat.",
+      "jump": "Nebo napiš název nastavení do „Přejít na“ ({{key}}): najde i jednotlivá nastavení."
+    }
   },
   "serversDir": {
     "title": "Složka serverů",
@@ -196,6 +262,7 @@
     "removeFailed": "Loner-Strike se nepodařilo odebrat ze hry {{game}}. Nic dalšího se nesmazalo.",
     "deleting": "Mazání serverů a dat aplikace…",
     "done": "Všechno je odebrané. Loner-Strike se ukončuje.",
+    "doneKept": "Všechno od Loner-Strike je odstraněné.",
     "removing": "Odebírání všeho…",
     "quitting": "Ukončování…",
     "left": "Všechno ostatní je odebrané, ale tohle se smazat nepodařilo. Smaž to ručně:",
@@ -212,5 +279,122 @@
     "away": "Servery na jiných strojích zůstanou nedotčené a poběží dál: {{servers}}. Pokud chceš odstranit i některý z nich, nejdřív ho smaž na stránce Servery.",
     "sure": "Chápu, že tohle nejde vrátit",
     "cancel": "Zrušit"
+  },
+  "careerNotify": {
+    "title": "Career",
+    "note": "Okamžiky z Career na ploše tohoto počítače: zápasové večery, zprávy, nabídky. Kliknutím otevřeš příslušnou stránku.",
+    "saving": "Ukládání…",
+    "loading": "Načítání oznámení…",
+    "master": "Oznámení Career",
+    "masterNote": "Vypínač pro všechna. Když je vypnutý, Career nikdy nevyskočí.",
+    "what": "Co upozorňuje",
+    "whatNote": "Výchozí stav se řídí Živým světem tvé Career ({{preset}}). Kterékoli z nich si můžeš přepnout po svém.",
+    "presets": {
+      "focused": "Soustředěný",
+      "standard": "Rušný",
+      "full": "Plný"
+    },
+    "reset": "Zpět na výchozí",
+    "changed": "změněno",
+    "kinds": {
+      "night": {
+        "name": "Zápasové večery",
+        "note": "Reálný čas: 30 minut před zápasovým večerem a při jeho začátku."
+      },
+      "sim": {
+        "name": "Dohrané simulované večery",
+        "note": "Když tvoji boti dohrají přeskočený večer, i se skóre."
+      },
+      "message": {
+        "name": "Zprávy ze Šatny",
+        "note": "Spoluhráč nebo kanál klanu chce odpověď."
+      },
+      "scrim": {
+        "name": "Žádosti o scrim",
+        "note": "Klan se ptá na scrim tento týden."
+      },
+      "transfer": {
+        "name": "Přetahování a nabídky přestupů",
+        "note": "Jiný klan chce jednoho z tvých hráčů."
+      },
+      "results": {
+        "name": "Výsledky ligy",
+        "note": "Ostatní zápasy ligy, odehrané během tvé nepřítomnosti."
+      },
+      "taunt": {
+        "name": "Trash talk rivalů",
+        "note": "Rival trashtalkuje v #find-a-scrim."
+      },
+      "cup": {
+        "name": "Pozvánky na poháry",
+        "note": "Víkendový pohár: přihlásit se, nebo ho pustit."
+      },
+      "worlds": {
+        "name": "Kvalifikace na {{worldLan}}",
+        "note": "Tvůj klan postoupil na LAN {{worldLan}}."
+      },
+      "milestone": {
+        "name": "Trofeje a ocenění",
+        "note": "Trofej, titul, zbraň s rytinou nebo clutch nálepka."
+      }
+    },
+    "idle": "Vlastní tempo: připomenutí, když čeká další večer",
+    "idleNote": "Jedno nenápadné „další večer je připravený“ po třech dnech bez hraní. Nikdy víc než jednou na večer.",
+    "how": "Jak chodí",
+    "background": "Jen když je Loner-Strike na pozadí",
+    "backgroundNote": "Co už máš v aplikaci otevřené, nikdy nevyskočí.",
+    "batch": "Seskupovat",
+    "batchNote": "Několik najednou dorazí jako jedno: „3 nové zprávy v #ascension“.",
+    "quiet": "Doba klidu",
+    "quietNote": "V těchto hodinách nic nevyskočí. Co mezitím přijde, dorazí pak najednou.",
+    "from": "Od",
+    "to": "Do",
+    "inGame": "Nikdy, když jsi ve hře: počkají, až z ní vyjdeš.",
+    "keep": {
+      "tray": {
+        "title": "Nechat Loner-Strike běžet v oznamovací oblasti, dokud je aktivní Career v reálném čase",
+        "note": "Vypnuto, dokud to nezapneš. Zavření okna ho pak jen skryje místo ukončení, takže připomínky v reálném čase dál chodí. Nikdy se nespouští s počítačem a nikdy neběží po ukončení: ikona v oznamovací oblasti ukazuje tvůj další večer a má volbu „Ukončit“."
+      },
+      "menuBar": {
+        "title": "Nechat Loner-Strike běžet v řádku nabídek, dokud je aktivní Career v reálném čase",
+        "note": "Vypnuto, dokud to nezapneš. Zavření okna ho pak jen skryje místo ukončení, takže připomínky v reálném čase dál chodí. Nikdy se nespouští s tvým Macem a nikdy neběží po ukončení: ikona v řádku nabídek ukazuje tvůj další večer a má volbu „Ukončit“."
+      },
+      "unavailable": "Tento počítač neumí zobrazit ikonu v oznamovací oblasti (potřebuje knihovnu AppIndicator, libayatana-appindicator3), takže zavření okna aplikaci dál ukončí."
+    },
+    "permission": {
+      "askTitle": "macOS se nejdřív zeptá",
+      "ask": "macOS se jednou zeptá, jestli Loner-Strike smí zobrazovat oznámení.",
+      "allow": "Povolit oznámení",
+      "asking": "Dotaz na macOS…",
+      "deniedTitle": "macOS blokuje oznámení Loner-Strike",
+      "denied": "Zapni je v „Nastavení systému › Oznámení › Loner-Strike“.",
+      "openSettings": "Otevřít Nastavení systému",
+      "opening": "Otevírání…"
+    },
+    "test": {
+      "title": "Vyzkoušet",
+      "send": "Poslat zkušební oznámení",
+      "sending": "Odesílání…",
+      "sent": "Odesláno. Podívej se do rohu obrazovky."
+    },
+    "click": {
+      "windows": "Kliknutím na oznámení otevřeš jeho stránku, na obrazovce nebo později v centru oznámení.",
+      "mac": "Kliknutím na oznámení, v banneru nebo v Centru oznámení, otevřeš jeho stránku.",
+      "linux": "Kliknutím na oznámení otevřeš jeho stránku, i ze seznamu oznámení, dokud Loner-Strike běží (v prostředích, kde oznámení reagují na kliknutí: GNOME, KDE a většina dalších)."
+    },
+    "summary": "Oznámení: zapnuto {{on}} z {{all}} druhů.",
+    "summaryOff": "Oznámení jsou vypnutá.",
+    "open": "Nastavení oznámení"
+  },
+  "reminders": {
+    "title": "Připomínky",
+    "upNext": "Na řadě",
+    "next": "{{kind}} proti {{vs}} na mapě {{map}}",
+    "nextAt": "{{when}}: {{kind}} proti {{vs}} na mapě {{map}}",
+    "kinds": {
+      "match": "Zápasový večer",
+      "scrim": "Scrim",
+      "cup": "Pohárové kolo"
+    }
   }
 }

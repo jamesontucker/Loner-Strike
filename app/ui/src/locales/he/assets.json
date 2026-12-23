@@ -142,5 +142,9 @@
   "textureCountMatchingMaps_two": "{{count}} טקסטורות שמתאימות ל־\"{{query}}\" במפות",
   "textureCountMatchingMaps_other": "{{count}} טקסטורות שמתאימות ל־\"{{query}}\" במפות",
   "mapsScopeSuffix": " · טקסטורות שמפות נושאות בתוכן",
-  "andMore": "ועוד {{count}}"
+  "andMore": "ועוד {{count}}",
+  "no3d": "המחשב הזה לא יכול להציג כאן תלת־ממד.",
+  "view3dStopped": "תצוגת התלת־ממד נעצרת שוב ושוב במחשב הזה. העבודה שלך שמורה.",
+  "tryAgain": "לנסות שוב",
+  "resetView": "איפוס התצוגה"
 }

@@ -110,24 +110,30 @@
   },
   "botCommands": {
     "title": "Botlarga nima deyish mumkin",
-    "note": "Jamoa chatida, «Botlar chatingizga javob beradi» yoqiq bo‘lsa, shularga yaqin har qanday ibora ishlaydi (botlar o‘zbekcha ham, inglizcha ham tushunadi). Faqat bittasidan so‘rash uchun bot ismidan boshlang. Har bir bot xarakteriga qarab hal qiladi: lurker chaqiriqni e’tiborsiz qoldirishi mumkin, puli ko‘pi sizga AWP olib berishi mumkin va ko‘pincha kimdir javob beradi.",
+    "note": "Jamoa chatida, «Botlar chatingizga javob beradi» yoqiq bo‘lsa, shularga yaqin har qanday ibora ishlaydi (botlar o‘zbekcha ham, inglizcha ham tushunadi). Faqat bittasidan so‘rash uchun bot ismidan boshlang. Bir nechta odam bo‘lsa, ismi aytilgan bot oxirgi so‘raganga quloq soladi, qolganlari teng taqsimlanadi. Har bir bot xarakteriga qarab hal qiladi: lurker chaqiriqni e’tiborsiz qoldirishi mumkin, puli ko‘pi sizga AWP olib berishi mumkin va ko‘pincha kimdir javob beradi.",
     "group": {
       "moving": "Harakat",
+      "time": "Qancha vaqtga",
+      "teamwork": "Jamoaviy o‘yin",
       "buying": "Xarid",
       "grenades": "Granatalar",
       "callouts": "Kollautlar",
       "bomb": "Bomba",
       "questions": "Savollar",
+      "games": "O‘yinlar",
       "fun": "Shunchaki qiziqish uchun"
     },
     "lines": {
-      "moving": "b ga bor, a ga rash, a split, hamma midga, b ga sekin, b feyk, orqaga chekin, flangni qarab tur, orqamdan yur, meni trade qil, bu yoqqa kel, shu yerda kut, kerak emas",
-      "buying": "eko, fors, full olamiz, kimdir menga awp olib bersin, menga ak tashla, bombani menga ber",
-      "grenades": "menga flesh tashla, longga flesh, midga smoke tashla, granata tashlanglar",
+      "moving": "orqamdan yur, b ga bor, a ga rash, rotate, b ga sekin, b feyk, orqaga chekin, flangni qarab tur, bu yoqqa kel, shu yerda kut, wait for my go, be quiet, spread out, you go first, get out of my way, kerak emas",
+      "time": "b ni ushla 2 daqiqaga, qo'yilguncha, raund tugaguncha, to'xta deguncha",
+      "teamwork": "meni trade qil, meni ko'tar, men qo'yayotganda prikroy, pik qilma meni kut, watch that door, hold your fire, joni kam, protect Nap, let me clutch",
+      "buying": "eko, fors, full olinglar, kimdir menga awp olib bersin, menga ak tashla, buy armor, pick up that gun, switch to your pistol, save your gun",
+      "grenades": "menga flesh tashla, can you guys flash the bomb site, midga smoke tashla, buy flashes, flash b when we get to the tunnel",
       "callouts": "longda ikkita, midda awp, hammasi b da, bomba b da, shortda bitta joni kam",
-      "bomb": "b ga qo'y, shu yerga qo'y, borib o'chir, bomba qayerda",
+      "bomb": "b ga qo'y, don't plant yet, bombani menga ber, guard the bomb, borib o'chir, bomba qayerda",
       "questions": "pul?, qanaqa qurol?, hp?, nechta kill?, bronya bormi?, nechta qoldi?, ular qayerda?, qayerdasan?, awp kimda?, ular ekomi?",
-      "fun": "sakra, o'tir tur, anavi devorga spray qil"
+      "games": "strat roulette, red light green light, simon says jump, men bilan pichoqda chiq, b ga poyga, berkinmachoq, pistols only next round",
+      "fun": "copy me, jinnilik qil, konga, be my bodyguards, shoot at the sky, throw your gun, disco, raqs qil, roast me, anavi devorga spray qil"
     }
   },
   "docs": {
@@ -268,6 +274,7 @@
     "notWorking": "Ishlamayapti: {{reason}}",
     "silentMac": "Mikrofondan ovoz yo‘q. «System Settings» → «Privacy & Security» → «Microphone» bo‘limida Loner-Strike’ga ruxsat bering, so‘ng buni o‘chirib, qayta yoqing.",
     "silentWindows": "Mikrofondan ovoz yo‘q. U o‘chirib qo‘yilmaganini va Windows ilovalarga undan foydalanishga ruxsat berganini tekshiring («Settings» → «Privacy» → «Microphone»).",
+    "noMic": "Bu kompyuterda mikrofon topilmadi. Mikrofon (yoki naushnik) ulang, keyin buni o‘chirib, qayta yoqing. Ungacha botlarga buyruqlarni yozib bering.",
     "unsupported": "Mikrofondan ovozli buyruqlar Windows va Mac ilovalarida ishlaydi.",
     "noProgram": "Loner-Strike’ning bu nusxasida ovoz dasturi yo‘q. Ilovani qayta o‘rnatish buni tuzatishi kerak.",
     "key": "Bosib gapirish tugmasi",
@@ -289,7 +296,8 @@
     "askFirst": "Botlarga ovozli buyruqlar yoqilsinmi? «O‘ynash» sahifasidan o‘yin ochganingizda Loner-Strike mikrofoningizni tinglaydi va aytganlaringizni shu kompyuterda matnga aylantiradi. Hech qanday ovoz saqlanmaydi va hech qayerga yuborilmaydi, faqat o‘z ovozingiz tushuniladi.",
     "askFirstPtt": "«Bosib gapirish» userconfig.cfg faylingizga tugma bind’ini qo‘yadi.",
     "askInstall": "Avval nutq modellari kerak ({{size}}), ular bu kompyuter uchun bir marta o‘rnatiladi va serverlaringiz ovozi bilan birgalikda ishlatiladi.",
-    "turnOn": "Yoqish"
+    "turnOn": "Yoqish",
+    "languageAndModel": "Til va nutq modeli"
   },
   "voiceChoice": {
     "language": "Siz gapiradigan til",
@@ -304,7 +312,9 @@
     "smallSlow": "Bu kompyuterda Small har bir gapni eshitishga bir necha soniya sarflashi mumkin. Base tezroq.",
     "recommended": "Bu kompyuter uchun tavsiya etiladi",
     "downloaded": "Yuklab olingan",
-    "notDownloaded": "Tanlanganda yuklab olinadi"
+    "notDownloaded": "Tanlanganda yuklab olinadi",
+    "baseShort": "Tez, ko‘pchilik o‘yinchilarga mos",
+    "smallShort": "Aniqroq, taxminan uch barobar sekinroq"
   },
   "files": {
     "parts_one": "{{count}} ta qism",
@@ -402,6 +412,7 @@
     "stopRecPlain": "Yozuvni to‘xtatish",
     "record": "Demo yozish",
     "more2": "Yana",
+    "controls": "O‘yin boshqaruvi",
     "chooseMap": "Kartani tanlang",
     "changeMapBtn": "Kartani almashtirish",
     "cancel": "Bekor qilish",
@@ -429,6 +440,8 @@
       "8": "Video o‘yin musiqasi, 2003-yildan beri efirda",
       "9": "2000-yillar xitlari",
       "10": "Nu metal, Korn’dan Linkin Park’gacha",
+      "11": "2000-yillar rap va R&B, Parijning Generations xip-xop radiosidan",
+      "12": "90-yillar va 2000-yillarning eski R&B qo‘shiqlari",
       "13": "Ambient va downtempo",
       "14": "Ritmsiz ambient teksturalar",
       "15": "Instrumental hip-hop va future soul",

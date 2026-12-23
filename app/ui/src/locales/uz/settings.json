@@ -33,15 +33,47 @@
     "autoNote": "Biror narsa o‘rnatishdan oldin so‘raydi.",
     "autoLabel": "Loner-Strike ishga tushganda yangilanishlarni tekshirish"
   },
+  "overlay": {
+    "title": "Overley",
+    "note": "Loner-Strike o‘yiningiz ustida: Career, botlar, buyruqlar va kartalar, o‘yindan chiqmasdan.",
+    "onComputer": "Overley sozlamalari Loner-Strike ishlayotgan kompyuterda.",
+    "phoneNote": "Overleyni telefoningizda oching: «Telefonda ishlatish» bo‘limida telefondan kirishni yoqing, keyin uning QR kodini skanerlang. Telefondan kirish: {{state}}.",
+    "on": "yoqiq",
+    "off": "o‘chiq",
+    "phoneLink": "Telefonda ishlatish →",
+    "looks": "Qanday ko‘rinadi",
+    "looksNote": "O‘yindagi overleyning namunasi va nima qayerda ishlaydi (Windows, Mac, Linux).",
+    "looksLink": "Qanday ko‘rinadi →",
+    "moved": "«Qanday ko‘rinadi» bularni o‘yin rasmi ustida ko‘rsatadi; Career rejimidagi «Match kechasi» sahifasida ham xuddi shu namuna bor.",
+    "key": "Overley tugmasi",
+    "keyPick": "Overley tugmasi",
+    "keyNote": "Loner-Strike’dan ishga tushirgan yoki kirgan o‘yiningizda {{key}} tugmasini bosing: overley sichqoncha bo‘sh holda ochiladi. Uni yana bossangiz, Esc yoki «O‘yinga qaytish» tugmasini bossangiz yoki o‘yinga bosib qo‘ysangiz, yana o‘ynaysiz. Loner-Strike tugmani o‘yindagi userconfig.cfg faylida o‘zi biriktiradi; boshqa bindlaringiz o‘zgarmaydi.",
+    "keyOff": "O‘chiq: overley uchun tugma biriktirilmagan. O‘yinda /overlay deb yozing yoki ls_overlay buyrug‘iga o‘zingiz tugma biriktiring.",
+    "keyMenu": "O‘yin ichidagi menyu yoqiq, shuning uchun bu tugma menyuni ochadi.",
+    "keyTaken": "{{key}} tugmasi o‘yiningizda allaqachon «{{cmd}}» buyrug‘ini bajaradi, shuning uchun overley uchun ishlatilmaydi. Boshqa tugma tanlang."
+  },
+  "jump": {
+    "label": "Sozlamalar bo‘limlari",
+    "new": "yangi",
+    "withNew": "{{part}} (yangi)",
+    "updateWaiting": "Yangilanish kutmoqda",
+    "groups": {
+      "general": "Umumiy",
+      "game": "O‘yin",
+      "online": "Onlayn",
+      "data": "Ma’lumotlar va yordam"
+    }
+  },
   "phone": {
     "title": "Telefonda ishlatish",
     "note": "O‘yinni shu Wi-Fi’dagi telefoningizdan boshqaring.",
     "access": "Telefondan kirish",
     "accessNote": "Faqat kodni skanerlagan telefonlar ulana oladi. Kerak bo‘lmaganda o‘chirib qo‘ying.",
+    "ownNetwork": "Faqat o‘z tarmog‘ingiz uchun, masalan uydagi Wi-Fi. Telefon aloqasi shifrlanmagan, shuning uchun uni LAN patida, kafeda, maktabda yoki boshqa umumiy Wi-Fi’da yoqmang: u yerdagi boshqa birov telefonning kirish kodini ilib olishi mumkin.",
     "qrAlt": "Loner-Strike ilovasini telefonda ochish uchun QR kod",
     "scan": "Telefoningiz kamerasi bilan skanerlang.",
     "orOpen": "Yoki telefoningizda shu manzilni ochib, uni bosh ekranga qo‘shing:",
-    "firstVisit": "Birinchi kirishda kod kerak (u QR ichida). Shundan keyin telefon ulangan holda qoladi.",
+    "firstVisit": "Birinchi kirishda kod kerak (u QR ichida). Shundan keyin telefon ishlatib turganingizcha ulangan holda qoladi, 30 kun ishlatilmasa uziladi.",
     "windowsPrivate": "Telefon ocholmasa, Windows bu Wi-Fi tarmog‘ini ommaviy deb hisoblagan bo‘lishi mumkin: «Settings» → «Network & internet» bo‘limida Wi-Fi’ni ochib, «Private network» variantini tanlang.",
     "macFirewall": "Mac sizdan Loner-Strike kiruvchi ulanishlarni qabul qilsinmi deb so‘ragan bo‘lsa, «Allow» tugmasini bosing. Keyin o‘zgartirish uchun: «System Settings» → «Network» → «Firewall».",
     "loadFailed": "Telefondan kirish sozlamalarini yuklab bo‘lmadi.",
@@ -57,6 +89,28 @@
     "changeFailed": "Telefondan kirishni o‘zgartirib bo‘lmadi.",
     "turningOn": "Telefondan kirish yoqilmoqda…",
     "turningOff": "Telefondan kirish o‘chirilmoqda…"
+  },
+  "access": {
+    "title": "Maxsus imkoniyatlar",
+    "colorVision": "Ranglarni ko‘rish",
+    "colorVisionNote": "Ko‘zingiz uchun bir-biridan ajralib turadigan ranglar, faqat rang biror narsani bildirgan joylarda esa shakl va so‘zlar ham: yutilgan va yutqazilgan raundlar, yaxshi va yomon, holat nuqtalari, jamoa ranglari va grafiklar. Shu kompyuterda va telefoningizda.",
+    "cvOff": "Odatiy ranglar",
+    "cvOffNote": "Loner-Strike’ning o‘z zaytun va oltin ranglari.",
+    "cvDeut": "Qizil-yashil (deyteranopiya)",
+    "cvDeutNote": "Yashil va qizil bir xil ko‘rinadi. Eng ko‘p uchraydigan turi. Ko‘k — yaxshi, to‘q sariq — yomon.",
+    "cvProt": "Qizil-yashil (protanopiya)",
+    "cvProtNote": "Qizil to‘q va yashilga yaqin ko‘rinadi. Ko‘k — yaxshi, to‘q sariq — yomon.",
+    "cvTrit": "Ko‘k-sariq (tritanopiya)",
+    "cvTritNote": "Ko‘k bilan yashil, sariq bilan pushti bir xil ko‘rinadi. Firuza — yaxshi, qizil — yomon.",
+    "preview": "Qanday ko‘rinadi:",
+    "wonLost": "yutildi, yutqazildi",
+    "running": "ishlayapti",
+    "trouble": "qarab chiqish kerak",
+    "good": "yaxshi",
+    "bad": "yomon",
+    "terrorists": "Terroristlar",
+    "cts": "Kontr-terroristlar",
+    "saving": "Ranglarni ko‘rish sozlamasi saqlanmoqda…"
   },
   "app": {
     "title": "Ilova",
@@ -92,7 +146,19 @@
     "choosing": "Tanlanmoqda…",
     "choosingFolder": "Jild tanlanmoqda…",
     "pickInfo": "Loner-Strike o‘zi topa olmagan o‘yin uchun, masalan boshqa diskdagi. Qo‘shgan jildlaringiz yuqorida ko‘rsatiladi; «Unutish» faqat uni ro‘yxatdan olib tashlaydi, hech narsani o‘chirmaydi.",
-    "added": "Qo‘shildi. Undagi o‘yinni sozlash uchun «To‘liq o‘rnatish» amalini ishga tushiring."
+    "added": "Qo‘shildi. Undagi o‘yinni sozlash uchun «To‘liq o‘rnatish» amalini ishga tushiring.",
+    "folders": "Loner-Strike qidiradigan Half-Life jildlari:",
+    "mapsTitle": "Kartalar",
+    "autoRadar": "Radari yo‘q kartalarga radar yasash",
+    "autoRadarNote": "Radari (overview: tomoshabinlar ko‘radigan, kartaning yuqoridan ko‘rinishi) yo‘q kartaga fonda kartaning o‘zidan radar chiziladi, serverlaringizga kirgan o‘yinchilar uni karta bilan birga yuklab oladi. Bor radar hech qachon almashtirilmaydi.",
+    "autoRadarMaking": "{{map}} kartasi uchun radar yasalmoqda…",
+    "elsewhere": {
+      "title": "O‘yin sozlamasini qidiryapsizmi?",
+      "playercfg": "Pritsel, sichqoncha, tugmalar, ovoz va video: «Kutubxona» ichidagi <link>Pritsel va konfig</link>.",
+      "play": "Siz boshlaydigan o‘yinlar uchun botlar, raund qoidalari va effektlar: «O‘ynash» ichidagi <bots>Botlar</bots>, <rules>Qoidalar</rules> va <fun>Effektlar</fun>.",
+      "server": "Alohida serverniki: «Xosting» ichidagi uning o‘z sahifasida.",
+      "jump": "Yoki sozlama nomini «O‘tish» ({{key}}) maydoniga yozing: u alohida sozlamalarni ham topadi."
+    }
   },
   "serversDir": {
     "title": "Serverlar jildi",
@@ -194,6 +260,7 @@
     "removeFailed": "Loner-Strike {{game}} o‘yinidan olib tashlanmadi. Boshqa hech narsa o‘chirilmadi.",
     "deleting": "Serverlar va ilova ma’lumotlari o‘chirilmoqda…",
     "done": "Hammasi olib tashlandi. Loner-Strike yopilmoqda.",
+    "doneKept": "Loner-Strike’ga tegishli hamma narsa olib tashlandi.",
     "removing": "Hammasi olib tashlanmoqda…",
     "quitting": "Yopilmoqda…",
     "left": "Qolgan hamma narsa olib tashlandi, lekin bularni o‘chirib bo‘lmadi. Ularni qo‘lda o‘chiring:",
@@ -210,5 +277,122 @@
     "away": "Boshqa mashinalardagi serverlarga tegilmaydi, ular ishlashda davom etadi: {{servers}}. Ulardan birini ham o‘chirish uchun avval uni «Serverlar» sahifasida o‘chiring.",
     "sure": "Buni qaytarib bo‘lmasligini tushunaman",
     "cancel": "Bekor qilish"
+  },
+  "careerNotify": {
+    "title": "Career",
+    "note": "Career voqealari shu kompyuterning ish stolida: match kechalari, xabarlar, takliflar. Sahifasini ochish uchun ustiga bosing.",
+    "saving": "Saqlanmoqda…",
+    "loading": "Bildirishnomalar yuklanmoqda…",
+    "master": "Career bildirishnomalari",
+    "masterNote": "Hammasi uchun bitta kalit. O‘chiq bo‘lsa, Career hech qachon bildirishnoma chiqarmaydi.",
+    "what": "Nima haqida xabar beriladi",
+    "whatNote": "Standart qiymatlar Career saqlanmangizdagi «Tirik dunyo» ({{preset}}) bo‘yicha. Istalganini o‘zingiz yoqib-o‘chiring.",
+    "presets": {
+      "focused": "Ixcham",
+      "standard": "Jonli",
+      "full": "To‘liq"
+    },
+    "reset": "Standartga qaytarish",
+    "changed": "o‘zgartirilgan",
+    "kinds": {
+      "night": {
+        "name": "Match kechalari",
+        "note": "Real vaqt: match kechasidan 30 daqiqa oldin va u boshlanganda."
+      },
+      "sim": {
+        "name": "Simulyatsiya qilingan kechalar tugadi",
+        "note": "Siz o‘tkazib yuborgan kechani botlaringiz o‘ynab bo‘lganda, hisob bilan."
+      },
+      "message": {
+        "name": "«Kiyinish xonasi» xabarlari",
+        "note": "Jamoadoshingiz yoki klan kanali javob kutyapti."
+      },
+      "scrim": {
+        "name": "Klanvar so‘rovlari",
+        "note": "Biror klan shu haftalik klanvarni so‘rayapti."
+      },
+      "transfer": {
+        "name": "O‘yinchi o‘g‘irlash va transfer takliflari",
+        "note": "Boshqa klan o‘yinchilaringizdan birini olmoqchi."
+      },
+      "results": {
+        "name": "Liga natijalari",
+        "note": "Siz yo‘qligingizda o‘ynalgan ligadagi boshqa matchlar."
+      },
+      "taunt": {
+        "name": "Raqiblarning kalaka gaplari",
+        "note": "Raqib #find-a-scrim kanalida kalaka qilyapti."
+      },
+      "cup": {
+        "name": "Kubokka takliflar",
+        "note": "Qatnashish yoki voz kechish mumkin bo‘lgan dam olish kuni kubogi."
+      },
+      "worlds": {
+        "name": "{{worldLan}} uchun yo‘llanma",
+        "note": "Klaningiz {{worldLan}} LAN turniriga yo‘llanma oldi."
+      },
+      "milestone": {
+        "name": "Kuboklar va mukofotlar",
+        "note": "Kubok, unvon, o‘yib yozilgan qurol yoki klatch stikeri."
+      }
+    },
+    "idle": "O‘z sur’atingizda: keyingi kechangiz kutayotganda eslatma",
+    "idleNote": "Uch kun o‘ynamasangiz, bitta yumshoq «keyingi kechangiz tayyor» eslatmasi. Bir kecha uchun hech qachon bir martadan ko‘p emas.",
+    "how": "Qanday keladi",
+    "background": "Faqat Loner-Strike fonda bo‘lganda",
+    "backgroundNote": "Ilovada allaqachon ko‘rib turgan narsangiz haqida bildirishnoma chiqmaydi.",
+    "batch": "Guruhlash",
+    "batchNote": "Bir vaqtda kelgan bir nechtasi bitta bo‘lib keladi: «#ascension kanalida 3 ta yangi xabar».",
+    "quiet": "Sokin soatlar",
+    "quietNote": "Bu soatlarda hech narsa chiqmaydi. Kelganlari keyin birga keladi.",
+    "from": "Qachondan",
+    "to": "Qachongacha",
+    "inGame": "O‘yinda bo‘lganingizda hech qachon chiqmaydi: o‘yindan chiqquningizcha kutib turadi.",
+    "keep": {
+      "tray": {
+        "title": "Real vaqtdagi Career faol bo‘lganda Loner-Strike tray’da (soat yonida) ishlab tursin",
+        "note": "O‘zingiz yoqmaguningizcha o‘chiq. Yoqilsa, oynani yopish ilovadan chiqmaydi, balki uni yashiradi, shunda Real vaqt eslatmalari kelaveradi. U hech qachon kompyuter bilan birga ishga tushmaydi va siz chiqqaningizdan keyin ishlamaydi: tray belgisi keyingi kechangizni ko‘rsatadi va unda «Chiqish» bor."
+      },
+      "menuBar": {
+        "title": "Real vaqtdagi Career faol bo‘lganda Loner-Strike menyu qatorida ishlab tursin",
+        "note": "O‘zingiz yoqmaguningizcha o‘chiq. Yoqilsa, oynani yopish ilovadan chiqmaydi, balki uni yashiradi, shunda Real vaqt eslatmalari kelaveradi. U hech qachon Mac bilan birga ishga tushmaydi va siz chiqqaningizdan keyin ishlamaydi: menyu qatoridagi belgi keyingi kechangizni ko‘rsatadi va unda «Chiqish» bor."
+      },
+      "unavailable": "Bu kompyuter tray belgisini ko‘rsata olmaydi (buning uchun AppIndicator kutubxonasi, libayatana-appindicator3 kerak), shuning uchun oynani yopish baribir ilovadan chiqadi."
+    },
+    "permission": {
+      "askTitle": "macOS avval so‘raydi",
+      "ask": "macOS Loner-Strike bildirishnoma ko‘rsatishi mumkinligini bir marta so‘raydi.",
+      "allow": "Bildirishnomalarga ruxsat berish",
+      "asking": "macOS’dan so‘ralmoqda…",
+      "deniedTitle": "macOS Loner-Strike bildirishnomalarini bloklayapti",
+      "denied": "Ularni «System Settings» › «Notifications» › «Loner-Strike» bo‘limida yoqing.",
+      "openSettings": "«System Settings» ilovasini ochish",
+      "opening": "Ochilmoqda…"
+    },
+    "test": {
+      "title": "Sinab ko‘ring",
+      "send": "Sinov bildirishnomasini yuborish",
+      "sending": "Yuborilmoqda…",
+      "sent": "Yuborildi. Ekraningiz burchagiga qarang."
+    },
+    "click": {
+      "windows": "Bildirishnoma sahifasini ochish uchun ustiga bosing: ekranda yoki keyinroq bildirishnomalar markazida.",
+      "mac": "Bildirishnoma sahifasini ochish uchun bannerda yoki «Notification Center» ichida uning ustiga bosing.",
+      "linux": "Bildirishnoma sahifasini ochish uchun ustiga bosing, Loner-Strike ishlab turganda bildirishnomalar ro‘yxatidan ham (bildirishnomalari bosishni qabul qiladigan ish stollarida: GNOME, KDE va ko‘pchilik boshqalari)."
+    },
+    "summary": "Bildirishnomalar: {{all}} turdan {{on}} tasi yoqiq.",
+    "summaryOff": "Bildirishnomalar o‘chiq.",
+    "open": "Bildirishnoma sozlamalari"
+  },
+  "reminders": {
+    "title": "Eslatmalar",
+    "upNext": "Navbatdagi",
+    "next": "{{kind}}: {{vs}} klaniga qarshi, {{map}} kartasida",
+    "nextAt": "{{when}}: {{kind}}, {{vs}} klaniga qarshi, {{map}} kartasida",
+    "kinds": {
+      "match": "Match kechasi",
+      "scrim": "Klanvar",
+      "cup": "Kubok raundi"
+    }
   }
 }

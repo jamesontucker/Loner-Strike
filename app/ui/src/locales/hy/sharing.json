@@ -34,6 +34,7 @@
     "acceptedAnInvite": "Ընդունեց հրավերը",
     "madeAnInviteForA": "Ստեղծեց հրավեր մոդերատորի համար",
     "typedInTheConsole": "Գրեց կոնսոլում՝ {{command}}",
+    "changedTheChatCommands": "Փոխեց չաթի հրամանները",
     "changedTheModesInThe": "Փոխեց ռեժիմները ռեժիմի քվեարկության մեջ",
     "changedA5v5Match": "Փոխեց 5v5 մատչը",
     "sent": "Ուղարկեց՝ {{cmd}}",
@@ -48,7 +49,8 @@
     "mutedAPlayer": "Լռեցրեց խաղացողին",
     "setFor": "Սահմանեց {{cvar}} = {{value}} ({{mode}} ռեժիմի համար)",
     "setTo": "Սահմանեց {{cvar}} = {{value}}",
-    "changedAModeSetting": "Փոխեց ռեժիմի կարգավորումը"
+    "changedAModeSetting": "Փոխեց ռեժիմի կարգավորումը",
+    "madeAChange": "Փոփոխություն արեց"
   },
   "controlRoute": {
     "serviceUrl": "Service URL",

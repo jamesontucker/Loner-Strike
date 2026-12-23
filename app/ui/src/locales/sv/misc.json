@@ -110,24 +110,30 @@
   },
   "botCommands": {
     "title": "Vad du kan säga till bottarna",
-    "note": "Alla formuleringar som liknar de här fungerar, i lagchatten, med ”Bottar svarar dig” på. Börja med en bots namn för att bara fråga den. Varje bot bestämmer efter sin personlighet: en lurker kan ignorera ett anrop, en rik bot kan köpa den där AWP:n åt dig, och för det mesta svarar någon. Bottarna förstår order på svenska (och på engelska).",
+    "note": "Allt som ligger nära de här formuleringarna fungerar, i lagchatten, med ”Bottar svarar dig” på. Börja med en bots namn för att bara fråga den. Är ni flera lyssnar en namngiven bot på den som frågade senast, och resten delas ut jämnt. Varje bot bestämmer efter sin personlighet: en lurker kan strunta i en call, en rik bot kan köpa den där AWP:n åt dig, och för det mesta svarar någon. Fraser som står på engelska förstås bara på engelska.",
     "group": {
       "moving": "Förflyttning",
+      "time": "Hur länge",
+      "teamwork": "Lagspel",
       "buying": "Köp",
       "grenades": "Granater",
       "callouts": "Callouts",
       "bomb": "Bomben",
       "questions": "Frågor",
+      "games": "Lekar",
       "fun": "Bara för skojs skull"
     },
     "lines": {
-      "moving": "gå b, rusha a, splitta a, alla mid, gå b sakta, fejka b, fall tillbaka, kolla flanken, följ mej, trada mej, kom hit, vänta här, glöm det",
-      "buying": "eco, forca, fullköp, nån köp en awp åt mej, droppa en ak, ge mej bomben",
-      "grenades": "flasha åt mej, flasha long, smoka mid, nada dom",
+      "moving": "följ mig, kör b, rusha a, rotate, gå b sakta, fejka b, fall tillbaka, kolla flanken, kom hit, vänta här, wait for my go, tyst nu, spread out, you go first, get out of my way, glöm det",
+      "time": "håll b i 2 minuter, tills planten, resten av rundan, tills jag säger stopp",
+      "teamwork": "trada mig, boosta mig, täck mig medan jag plantar, peeka inte vänta på mig, watch that door, håll elden, he's low, protect Nap, let me clutch",
+      "buying": "eco, forca, fullköp, nån köp en awp åt mig, droppa en ak, köp rustning, pick up that gun, switch to your pistol, save your gun",
+      "grenades": "flasha åt mig, can you guys flash the bomb site, smoka mid, köp flashar, flash b when we get to the tunnel",
       "callouts": "två long, awp mid, dom e alla b, bomben b, en short han e låg",
-      "bomb": "planta b, planta här, gå och desa, var e bomben",
+      "bomb": "planta b, don't plant yet, ge mig bomben, guard the bomb, gå och defusa, var e bomben",
       "questions": "pengar?, vilket vapen?, hp?, hur många kills?, har du kevlar?, hur många kvar?, var e dom?, var e du?, vem har awp?, kör dom eco?",
-      "fun": "hoppa, duckspamma, spraya väggen"
+      "games": "strat roulette, red light green light, simon says jump, knivfajta mig, spring ikapp mig till b, kurragömma, bara pistoler nästa runda",
+      "fun": "copy me, gör nåt galet, congalinje, livvakta mig, shoot at the sky, släng vapnen, disco, dansa, roast me, spraya den väggen"
     }
   },
   "docs": {
@@ -232,7 +238,7 @@
     "heard": "Vad den hörde (dess logg)",
     "removeOnComputer": "Använd datorn där Loner-Strike körs för att ta bort det.",
     "models": "Modeller för tal och förståelse",
-    "limits": "Bara engelska än så länge. Bara lagkamraters röst når bottarna.",
+    "limits": "Bara lagkamraters röst når bottarna.",
     "installSize": "Installera ({{size}})",
     "installingPct": "Installerar… {{pct}} % av {{size}}",
     "installedShort": "Röstkommandon till bottar installerade.",
@@ -268,6 +274,7 @@
     "notWorking": "Fungerar inte: {{reason}}",
     "silentMac": "Inget ljud från mikrofonen. Tillåt Loner-Strike under ”Systeminställningar > Integritet och säkerhet > Mikrofon” och stäng sedan av och slå på det här igen.",
     "silentWindows": "Inget ljud från mikrofonen. Kontrollera att den inte är avstängd och att Windows låter appar använda den (”Inställningar > Sekretess > Mikrofon”).",
+    "noMic": "Ingen mikrofon hittades på den här datorn. Koppla in en (eller ett headset) och stäng sedan av och slå på det här igen. Tills dess kan du skriva dina order till bottarna.",
     "unsupported": "Röstkommandon från mikrofonen fungerar i Windows- och Mac-apparna.",
     "noProgram": "Den här kopian av Loner-Strike saknar röstprogrammet. Installera om appen så bör det lösa sig.",
     "key": "Tangent för ”Tryck för att prata”",
@@ -289,7 +296,8 @@
     "askFirst": "Slå på röstkommandon till bottar? Medan du hostar ett spel från ”Spela” lyssnar Loner-Strike på din mikrofon och gör om det du säger till text på den här datorn. Inget ljud sparas eller skickas någonstans, och bara din egen röst förstås.",
     "askFirstPtt": "”Tryck för att prata” lägger en tangentbindning i din userconfig.cfg.",
     "askInstall": "Den behöver talmodellerna först ({{size}}), installerade en gång för den här datorn och delade med dina servrars röst.",
-    "turnOn": "Slå på"
+    "turnOn": "Slå på",
+    "languageAndModel": "Språk och talmodell"
   },
   "voiceChoice": {
     "language": "Språk du pratar",
@@ -304,7 +312,9 @@
     "smallSlow": "På den här datorn kan Small behöva några sekunder för att höra varje rad. Base är snabbare.",
     "recommended": "Rekommenderas för den här datorn",
     "downloaded": "Nedladdad",
-    "notDownloaded": "Laddas ner när den väljs"
+    "notDownloaded": "Laddas ner när den väljs",
+    "baseShort": "Snabb, passar de flesta spelare",
+    "smallShort": "Mer exakt, ungefär tre gånger långsammare"
   },
   "files": {
     "parts_one": "{{count}} del",
@@ -402,6 +412,7 @@
     "stopRecPlain": "Stoppa inspelningen",
     "record": "Spela in demo",
     "more2": "Mer",
+    "controls": "Spelkontroller",
     "chooseMap": "Välj en bana",
     "changeMapBtn": "Byt bana",
     "cancel": "Avbryt",
@@ -429,6 +440,8 @@
       "8": "Spelmusik, i sändning sedan 2003",
       "9": "Hits från 2000-talet",
       "10": "Nu metal, från Korn till Linkin Park",
+      "11": "Rap och R&B från 2000-talet, från hiphopkanalen Generations i Paris",
+      "12": "R&B-klassiker från 90- och 2000-talet",
       "13": "Ambient och downtempo",
       "14": "Ambienta ljudlandskap utan beat",
       "15": "Instrumental hiphop och future soul",

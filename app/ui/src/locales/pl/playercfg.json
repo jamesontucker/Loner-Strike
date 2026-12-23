@@ -194,5 +194,10 @@
     "saving": "Zapisywanie…"
   },
   "saved": "Zapisano.",
+  "onDisk": {
+    "text": "{{label}}: ustawienia zmieniły się, odkąd ta strona je odczytała (gra zapisuje config przy zamknięciu). Zacząć od nowych ustawień czy zachować twoje wybory? Zapisanie twoich wyborów zastąpi to, co się zmieniło.",
+    "reload": "Użyj nowych ustawień",
+    "keep": "Zachowaj moje wybory"
+  },
   "seeThrough": "Przezroczysty"
 }

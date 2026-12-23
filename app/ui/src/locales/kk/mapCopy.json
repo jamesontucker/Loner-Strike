@@ -72,5 +72,29 @@
   },
   "busy": {
     "copyingMap": "Көшірілуде: {{map}}…"
+  },
+  "rotation": {
+    "notOnServer_one": "Бұл ротациядағы {{count}} карта бұл серверде жоқ.",
+    "notOnServer_other": "Бұл ротациядағы {{count}} карта бұл серверде жоқ.",
+    "yourGameHas": "Ойыныңда бар: {{maps}}.",
+    "copyThem": "Оларды көшіру",
+    "notInYourGame_one": "Ойыныңда да жоқ:",
+    "notInYourGame_other": "Ойыныңда да жоқ:",
+    "gameBananaPage": "GameBanana беті",
+    "getMaps": "Тағы контент",
+    "getMapsNote": "оларды осы серверге тауып береді.",
+    "added": "Осы ротация үшін ойыныңнан қосылды:",
+    "remove": "Алып тастау",
+    "removing": "Алып тасталуда…",
+    "removed": "Алып тасталды: {{maps}}."
+  },
+  "modeMaps": {
+    "notOnServer_one": "{{mode}} режимі ойналып жатыр, ал оның {{count}} картасы бұл серверде жоқ.",
+    "notOnServer_other": "{{mode}} режимі ойналып жатыр, ал оның {{count}} картасы бұл серверде жоқ.",
+    "notOnServerBefore_one": "{{mode}} режимінің {{count}} картасы бұл серверде жоқ.",
+    "notOnServerBefore_other": "{{mode}} режимінің {{count}} картасы бұл серверде жоқ.",
+    "copiedWhenSwitching": "Режим ауысқанда олар серверге көшіріледі.",
+    "copyAfter": "Режим ауысқан соң оларды «Режимдер» бетінен көшір.",
+    "rotation": "Оның ротациясы «Ротация және басқалар» қойындысында ›"
   }
 }

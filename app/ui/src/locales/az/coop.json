@@ -1,0 +1,337 @@
+{
+  "title": "Co-op",
+  "kicker": "Co-op · bu klandakı dostlar",
+  "sub": "Dostlar öz Loner-Strike-larından klanınızda özləri kimi oynayır. Career oyununu sizin tətbiqiniz saxlayır və idarə edir; onların tətbiqləri birbaşa sizinkinə qoşulur, heç vaxt kiminsə serveri vasitəsilə yox.",
+  "friendsCount_one": "{{count}} dost, {{seats}} yer qalıb",
+  "friendsCount_other": "{{count}} dost, {{seats}} yer qalıb",
+  "loading": "Yüklənir…",
+  "saving": "Yadda saxlanılır…",
+  "unreachable": "Loner-Strike cavab vermədi. Yenidən cəhd edin.",
+  "tryAgain": "Yenidən cəhd et",
+  "trying": "Cəhd edilir…",
+  "turnOn": "Co-op-u aç",
+  "turnOff": "Co-op-u bağla",
+  "offAsk_one": "Co-op bağlansın? Dostunuz girişi dərhal itirir. Onun oyunçusu heyətdə bot kimi qalır.",
+  "offAsk_other": "Co-op bağlansın? {{count}} dostun hamısı girişi dərhal itirir. Onların oyunçuları heyətdə bot kimi qalır.",
+  "th": {
+    "friend": "Dost",
+    "playsAs": "Oyunçusu",
+    "role": "Rol",
+    "status": "Status"
+  },
+  "joinedWhen": "qoşulub: {{when}}",
+  "makingPlayer": "(qoşulanda oyunçu yaradır)",
+  "bench": "ehtiyat",
+  "officer": {
+    "kicker": "Müavin",
+    "sub": "{{host}} yoxkən hazırlıq yoxlamasını başlada və beşliyi qura bilərsiniz. {{host}} oyunçusunun tətbiqi yenə açıq olmalıdır.",
+    "in5": "Beşlikdən biri",
+    "other": "Kimlə dəyişsin",
+    "swap": "Dəyiş",
+    "hostSub": "Siz yoxkən müavin hazırlıq yoxlamasını başlada və beşlikdə dəyişiklik edə bilər. Tətbiqiniz yenə açıq olmalıdır."
+  },
+  "online": "Onlayn",
+  "seen": "görünüb: {{when}}",
+  "app": "tətbiq {{version}}",
+  "noSteam": "SteamID yoxdur: bot kimi oynayır",
+  "never": "heç vaxt",
+  "justNow": "indicə",
+  "minutesAgo_one": "{{count}} dəqiqə əvvəl",
+  "minutesAgo_other": "{{count}} dəqiqə əvvəl",
+  "hoursAgo_one": "{{count}} saat əvvəl",
+  "hoursAgo_other": "{{count}} saat əvvəl",
+  "noFriends": "Hələ heç kim yoxdur. Hər dost üçün dəvət yaradın.",
+  "removeNote": "Çıxarmaq onun açarını dərhal götürür: onun tətbiqi bu Career oyununu artıq görə bilmir. Oyunçusunun sizdə bot kimi qalıb-qalmayacağını və ya getməsini siz seçirsiniz.",
+  "remove": {
+    "btn": "Çıxar…",
+    "ask": "{{name}} klandan çıxarılsın? Girişi dərhal bitir. Onun oyunçusu heyətdə bot kimi qalsın?",
+    "keepBot": "Çıxar, bot kimi saxla",
+    "goneAsk": "{{name}} çıxarılsın və oyunçusu da getsin?",
+    "gone": "Çıxar, oyunçu getsin"
+  },
+  "invite": {
+    "title": "Dostu dəvət et",
+    "sub": "Hər dost üçün bir kod: bir dəfə, bir gün ərzində işləyir. İçində tətbiqinizin harada olduğu, onun sertifikatının barmaq izi və birdəfəlik gizli açar var.",
+    "make": "Dəvət yarat",
+    "making": "Dəvət yaradılır…",
+    "copyMessage": "Mesajı kopyala",
+    "copyCode": "Kodu kopyala",
+    "copied": "Kopyalandı.",
+    "copyFailed": "Kopyalamaq alınmadı. Kodu seçib özünüz kopyalayın.",
+    "done": "Hazırdır",
+    "howTheyUse": "Onu öz Loner-Strike-larında yapışdırırlar: «Career», «Oynadığınız klanlar», «Dostun klanına qoşul». Yalnız bu Career oyununu görəcəklər: heç vaxt fayllarınızı, ayarlarınızı, digər Career oyunlarınızı və ya serverlərinizi yox.",
+    "pending": "Dəvət işlədilməyib",
+    "expires_one": "{{count}} saat sonra bitir",
+    "expires_other": "{{count}} saat sonra bitir",
+    "notUsed": "Dostunuzun onu yapışdırması gözlənilir.",
+    "cancel": "Dəvəti ləğv et",
+    "full": "Co-op klanında ən çoxu beş nəfər olur: siz və dörd dost."
+  },
+  "inviteMessage": "Mənim Loner-Strike Career oyunumda {{clan}} klanına qoşul! Loner-Strike-da: «Career», «Oynadığınız klanlar», «Dostun klanına qoşul», sonra bu kodu yapışdır (bir dəfə, bir gün ərzində işləyir):\n{{code}}",
+  "reach": {
+    "title": "Dostlar sizə necə çatır",
+    "sub": "«Dostlarla oyna» ilə eyni yollar: bu şəbəkə, «Birbaşa» (routeriniz portları açır), playit.gg tuneli və ya virtual LAN (Tailscale, ZeroTier, Radmin, Hamachi).",
+    "addresses": "Dostların bu kompüterə çatdığı ünvanlar (aralarında vergül)",
+    "save": "Ünvanları yadda saxla",
+    "openPorts": "Routerimdə portları aç",
+    "opening": "Routerdən soruşulur…",
+    "opened": "Routeriniz portları açdı. Dostlar sizə bu ünvanla çatır: {{address}}.",
+    "check": "Bağlantını yoxla",
+    "checking": "Yoxlanılır…",
+    "reachable": "Çatmaq olur",
+    "notReachable": "buradan çatmaq olmur (router özünə qayıtmağa icazə verməyə bilər: dostunuzdan yoxlamağı xahiş edin)",
+    "none": "Əvvəlcə ünvan əlavə edin.",
+    "ports": "Portlar: co-op bağlantısı TCP {{link}}, gecənin oyunu UDP {{game}}.",
+    "allGood": "Dostlar sizə bu ünvanla çata bilər: {{address}}.",
+    "details": "Şəbəkə təfərrüatları",
+    "help": "Hələ sizə çata bilmirlər: necə düzəltmək olar"
+  },
+  "set": {
+    "title": "Co-op gecələri",
+    "botTag": "Hesab cədvəlində botlar üçün «BOT» göstər (bağlı: inandırıcı pinglər)",
+    "balance": "Rəqib əyrisi insanları nəzərə alır",
+    "binding": "Plan seçimi üzrə səsvermələr məcburidir (heç vaxt pul, heyət və ya kik üçün yox)",
+    "spectators": "Başqaları co-op gecələrini izləyə bilər",
+    "wait": "Hazırlıq yoxlaması gözləyir (dəqiqə)",
+    "port": "Gecə serverinin portu (UDP)",
+    "gameAddress": "Dostlar üçün oyun ünvanı (ünvanınız həmin portla deyilsə)",
+    "gameAddressHint": "məs. playit UDP tuneli: 147.185.221.10:41234",
+    "cap": "Co-op ilə heyət limiti: {{count}} (ən çoxu beş insan və tam bot beşliyi)."
+  },
+  "bal": {
+    "title": "Balans",
+    "why": "Bu liqa niyə daha çətindir: heyətinizdə {{people}} insan var, ona görə yeni klanlar {{shift}} xal güclü gəlir. Bu, yalnız mövsümlər arasında dəyişir, heç vaxt mövsüm ərzində yox.",
+    "none": "Heyətinizdə {{people}} insan var. Rəqib əyrisi onları növbəti mövsümdən nəzərə alır (heç vaxt mövsüm ərzində yox).",
+    "measured": "Ölçülən: {{level}} (aralıq {{lo}}-{{hi}}).",
+    "startUp": "Bir divizion yuxarıdan başla",
+    "startUpAsk": "Open əvəzinə Main-dən başlansın? Open mövsümünün hələ oynanılmamış gecələri Main gecələri ilə əvəz olunur. Yalnız ilk liqa matçından əvvəl.",
+    "startedUp": "Bu klan bir divizion yuxarıdan başladı."
+  },
+  "s2": {
+    "title": "Səsvermələr və təkliflər",
+    "about": "Nəyə səs verilir",
+    "aboutHint": "de_dust2-də T açılışı",
+    "options": "Variantlar (aralarında vergül)",
+    "optionsHint": "Long, Mid split, B rush",
+    "open": "Səsverməni aç",
+    "pick": "Seç: {{option}}",
+    "picked": "Seçildi: {{option}}",
+    "suggestions": "Təkliflər",
+    "take": "Qəbul et",
+    "not": "İndi yox",
+    "why": "Niyə (onlar görür)",
+    "taken": "qəbul olundu",
+    "notTaken": "qəbul olunmadı",
+    "offnights": "Dostların məşq gecələri",
+    "offAim": "{{name}}: {{minutes}} dəqiqəlik aim məşqi (həftə {{week}})",
+    "offPickup": "{{name}}: {{minutes}} dəqiqəlik pickup oyunu (həftə {{week}})",
+    "kind": {
+      "sign": "kimisə götürmək",
+      "rest": "istirahət gecəsi",
+      "scrim": "scrim-i köçürmək",
+      "other": "digər"
+    }
+  },
+  "tonight": {
+    "title": "Bu gecə co-op",
+    "noneInFive": "Co-op: dostlarınızdan heç biri bu gecənin beşliyində deyil. Onların oyunçuları beşlikdədirsə, bot kimi oynayır.",
+    "startSub_one": "Bu gecə {{count}} dost beşlikdədir. Hazırlıq yoxlamasını başladın: onların tətbiqləri onlara xəbər verir.",
+    "startSub_other": "Bu gecə {{count}} dost beşlikdədir. Hazırlıq yoxlamasını başladın: onların tətbiqləri onlara xəbər verir.",
+    "startReady": "Hazırlıq yoxlamasını başlat",
+    "host": "siz, host",
+    "ready": "Hazır",
+    "cant": "Bu gecə gələ bilmir",
+    "noAnswer": "Hələ cavab yoxdur",
+    "offline": "tətbiq oflayndır, son görünmə: {{when}}",
+    "missing_one": "{{name}} burada deyil. Yerinə başqasını qoymaq istəyirsiniz?",
+    "missing_other": "{{name}} və başqaları burada deyil. Yerlərinə başqalarını qoymaq istəyirsiniz?",
+    "missingSub": "«Komanda» səhifəsinin adi dəyişməsini açır. Ya da onları gözləyin.",
+    "swap": "Dəyiş…",
+    "wait": "Daha 5 dəqiqə gözlə",
+    "cancel": "Gecəni ləğv et",
+    "start": "Co-op gecəsini başlat ({{count}} nəfərdən {{ready}} hazırdır)",
+    "starting": "Gecə serveri başladılır…",
+    "startNote": "Gecə gizli serverdə keçir; oyununuz ona qoşulur, «Hazır» cavabı verən dostlarınız da. Hazır olmayan hər kəs bot kimi oynayır.",
+    "running": "Co-op gecəsi gedir. Oyununuz gecə serverinə qoşulur; dostlar öz tətbiqlərindən qoşulur.",
+    "rejoin": "Gecəyə qoşul",
+    "rejoinNote": "Oyununuz çökdü və ya qoşulmadı? Gecəyə yenidən qoşulun. Siz qayıdana qədər yerinizdə bot oynayır.",
+    "said": "{{name}} dedi: {{answer}}"
+  },
+  "you": "Siz",
+  "pos": {
+    "entry": "Entry",
+    "awp": "AWPer",
+    "support": "Support",
+    "lurk": "Lurker",
+    "anchor": "Anchor"
+  },
+  "games": {
+    "cstrike": "Counter-Strike 1.6",
+    "czero": "Condition Zero"
+  },
+  "joined": {
+    "kicker": "Co-op",
+    "title": "Oynadığınız klanlar",
+    "none": "Hələ yoxdur. Dostunuz sizə co-op dəvəti göndərəndə onu aşağıda yapışdırın.",
+    "hosted": "Host: {{host}}",
+    "next": "növbəti: {{vs}} klanına qarşı",
+    "open": "Aç"
+  },
+  "join": {
+    "paste": "Dostun klanına qoşul: dəvəti yapışdır",
+    "peek": "{{clan}}, host: {{host}} ({{game}}).",
+    "name": "Onların klanında adınız",
+    "nameHint": "Steam adınızdan",
+    "btn": "Klana qoşul",
+    "joining": "Qoşulur…",
+    "done": "{{clan}} klanındasınız. İndi oyunçunuzu yaradın.",
+    "note": "Adınız və SteamID-niz dostunuzun tətbiqinə gedir (gecə serveri sizi tanısın deyə), başqa heç nə."
+  },
+  "back": "‹ Career oyunları",
+  "head": {
+    "when": "Host: {{host}} · {{season}} {{year}}, həftə {{week}}",
+    "hosted": "Host: {{host}}",
+    "connected": "{{host}} oyunçusunun tətbiqinə qoşulub",
+    "offline": "Host oflayndır"
+  },
+  "offline": {
+    "title": "Host oflayndır: {{host}} oyunçusunun Loner-Strike-ına çatmaq olmur",
+    "refused": "Hostun tətbiqi rədd etdi",
+    "asOf": "Son əlaqə: {{when}}. Host olmadan heç nə işləmir; bu arada burada saxlanılır: növbəti gecənin vaxtı (xatırlatmalar üçün) və öz kartınız.",
+    "next": "Növbəti: {{vs}} klanına qarşı, xəritə: {{map}}"
+  },
+  "tabs": {
+    "team": "Komanda",
+    "league": "Liqa",
+    "locker": "Soyunma otağı",
+    "me": "Oyunçum",
+    "scrapbook": "Hesab cədvəlləri"
+  },
+  "person": "İnsan",
+  "bot": "Bot",
+  "captain": "Kapitan",
+  "coachHost": "Məşqçi, kənardan izləyir",
+  "thatsYou": "Bu sizsiniz",
+  "benchTitle": "Ehtiyat",
+  "teamNote": "Komandanı, liqanı və Soyunma otağını görürsünüz. Tərkib, seçmə, pul və ayarlar {{host}} oyunçusunundur.",
+  "league": {
+    "clan": "Klan",
+    "played": "O",
+    "won": "Q",
+    "lost": "M",
+    "diff": "+/-",
+    "none": "Hələ liqa mövsümü yoxdur.",
+    "next": "Növbəti: {{vs}} klanına qarşı, xəritə: {{map}}",
+    "results": "Son gecələr",
+    "result": "{{vs}} klanına qarşı, {{map}}: {{us}}-{{them}}",
+    "mine": "siz {{k}}-{{d}}"
+  },
+  "mvp": "MVP",
+  "locker": {
+    "say": "{{chan}} kanalına bir şey yazın…",
+    "send": "Göndər",
+    "makeFirst": "#clan kanalında danışmaq üçün əvvəlcə oyunçunuzu yaradın.",
+    "note": "Klanın seçimləri yenə kapitana, {{host}} oyunçusuna gedir."
+  },
+  "me": {
+    "kicker": "Oyunçum",
+    "nights_one": "İnsan kimi {{count}} gecə oynanılıb: {{k}} frag, {{d}} ölüm.",
+    "nights_other": "İnsan kimi {{count}} gecə oynanılıb: {{k}} frag, {{d}} ölüm.",
+    "whenBots": "Botlar gecəni sizsiz oynayanda",
+    "drift": "Yaradılış büdcəsindən gəlir və gecələrdə həqiqətən etdiyinizə doğru bir az dəyişir (▲ oyununuz onu qaldırıb). Oynadığınız gecələrdə rəqəmləriniz etdiyinizdən gəlir."
+  },
+  "make": {
+    "kicker": "Oyunçunuz",
+    "title": "Oyunçunuzu yaradın",
+    "editKicker": "Oyunçunuzun görünüşü",
+    "editTitle": "Ad, mövqe və görünüş",
+    "name": "Ad",
+    "country": "Ölkə",
+    "age": "Yaş",
+    "pos": "Mövqe",
+    "gun": "Silah",
+    "bio": "Bioqrafiya",
+    "points": "Qalan xal: {{left}} (limit {{cap}})",
+    "note": "Bu xallar yalnız botlar gecəni sizsiz oynayanda işləyir. Oynadığınız gecələrdə rəqəmlər sizindir.",
+    "btn": "Oyunçumu yarat",
+    "save": "Yadda saxla",
+    "full": "Klanın heyəti doludur. Hostdan yer açmağı xahiş edin."
+  },
+  "ready": {
+    "title": "Hazırlıq yoxlaması: {{vs}} klanına qarşı, xəritə: {{map}}",
+    "inFive": "Mövqeyiniz: {{pos}}",
+    "bench": "Bu gecə ehtiyatdasınız",
+    "count": "{{count}} nəfərdən {{ready}} hazır olduğunu dedi",
+    "ready": "Hazıram",
+    "cant": "Bu gecə gələ bilmərəm",
+    "serverUp": "Gecə başladı: {{vs}} klanına qarşı. İndi qoşulun.",
+    "join": "Gecəyə qoşul"
+  },
+  "avail": {
+    "ask": "{{vs}} klanına qarşı, {{when}}: gələ bilərsiniz?",
+    "yes": "Hə",
+    "maybe": "Bəlkə",
+    "no": "Yox"
+  },
+  "steam": {
+    "note": "Hostun tətbiqi SteamID-nizi bilmir, ona görə co-op gecələrində oyunçunuz botdur. Onu bu kompüterin Steam-indən göndərin (Steam açıq olmalıdır). Növbəti gecədən keçərlidir.",
+    "send": "SteamID-mi göndər",
+    "sent": "Göndərildi. Oyunçunuz növbəti gecədən sizindir."
+  },
+  "play": {
+    "joining": "Oyun başladılır və qoşulur…",
+    "restartAsk": "Oyununuz açıqdır və ona bu serverə qoşulmağı demək olmur. Bağlanıb qoşulsun?",
+    "restart": "Bağla və qoşul"
+  },
+  "leave": {
+    "btn": "Klandan çıx…",
+    "ask": "{{clan}} klanından çıxırsınız? Oyunçunuz onlarda bot kimi qalır; oyunçunuzun nüsxəsi və Şöhrət zalındakı qeyd sizdə qalır.",
+    "done": "Klandan çıxdınız."
+  },
+  "s2f": {
+    "kicker": "Səsvermələr, təkliflər, məşq gecələri",
+    "binding": "məcburi",
+    "suggest": "Kapitana bir şey təklif edin",
+    "suggestHint": "məs. #pickup-dakı AWPer-i götürək",
+    "send": "Göndər",
+    "waiting": "cavab gözlənilir",
+    "offnight": "Məşq gecəsi (bu həftə {{left}} qalıb)",
+    "aim": "Aim məşqi",
+    "pickup": "Pickup oyunu",
+    "minutes": "Dəqiqə",
+    "hits": "Dəymə %",
+    "kills": "Fraglar",
+    "deaths": "Ölümlər",
+    "sendOff": "Göndər"
+  },
+  "hall": {
+    "title": "Şöhrət zalı: co-op klanları",
+    "people_one": "{{count}} nəfər",
+    "people_other": "{{count}} nəfər",
+    "record": "Liqa matçlarında {{w}}-{{l}}",
+    "playedIn": "oynayıb (host: {{host}})"
+  },
+  "ov": {
+    "vs": "Rəqib: {{vs}}",
+    "score": "Raund {{round}} / {{max}}: {{us}} - {{them}}"
+  },
+  "scrap": {
+    "none": "Hələ hesab cədvəli kartı olan co-op gecəsi yoxdur.",
+    "alt": "{{vs}} klanına qarşı son hesab cədvəli, xəritə: {{map}}",
+    "mine": "siz {{k}}-{{d}}, raundda {{adr}} zərər, reytinq {{rating}}"
+  },
+  "setWhy": {
+    "botTag": "Açıq: botlar BOT kimi görünür. Bağlı (tövsiyə olunur): botlar real hesab cədvəlindəki kimi inandırıcı pinglər alır.",
+    "balance": "Tövsiyə olunur. Beşlikdə daha çox insan klanı gücləndirir, ona görə liqadakı yeni klanlar bir az güclü gəlir. Yalnız mövsümlər arasında dəyişir.",
+    "binding": "Bağlı (tövsiyə olunur): plan səsvermələri məsləhətdir, seçimi siz edirsiniz. Açıq: səsvermə qərar verir. Heç vaxt pul, heyət və ya kik üçün yox.",
+    "spectators": "Oynamayanlara co-op gecəsini onun serverində izləməyə icazə verir."
+  },
+  "joinLink": "Dostun klanına qoşul ›",
+  "talked": {
+    "kicker": "Botların dediklərinizdən yadda saxladıqları",
+    "text": "#clan kanalındakı sözlər, planlar, xahişlər və mübahisələr. Botlar onları matçlarda xatırladır. Yalnız sizindir və hostun kompüterində qalır.",
+    "forgetOne": "Unut",
+    "forgetAll": "Hamısını unut",
+    "forgetting": "Unudulur…"
+  }
+}

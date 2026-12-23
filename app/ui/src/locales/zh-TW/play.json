@@ -5,7 +5,11 @@
     "note": "每個模式都會記住自己的設定。每張卡片會標示機器人<nowrap>玩得好不好。</nowrap>",
     "getMore": "取得更多模式",
     "pick": "選擇模式",
-    "community": "到社群找更多模式 →"
+    "community": "到社群找更多模式 →",
+    "search": "搜尋模式",
+    "recent": "最近玩過",
+    "all": "所有模式",
+    "noMatch": "沒有符合「{{q}}」的模式。"
   },
   "launch": {
     "opening": "正在開啟 {{game}}…",
@@ -17,8 +21,7 @@
     "restarting": "正在重新啟動 {{game}}…",
     "restartingOn": "正在重新啟動 {{game}}，地圖 {{map}}…",
     "startAgain": "還是沒開？再啟動一次",
-    "restartPlayMode": "重新啟動 {{game}}，在 {{map}} 玩 {{mode}}",
-    "restartPlay": "重新啟動 {{game}}，玩 {{map}}",
+    "restartAndPlay": "重新啟動並開始",
     "playMode": "在 {{map}} 玩 {{mode}}",
     "play": "玩 {{map}}",
     "restartingShort": "重新啟動中…",
@@ -43,14 +46,10 @@
   "start": {
     "title": "開始遊戲",
     "openOnComputer": "{{game}} 已在電腦上開啟。請在那邊從「新遊戲」選單開一局，或是關掉它，在這裡開。",
-    "openNotHosting": "{{game}} 已開啟，但沒有在開遊戲。在這裡選好所有東西，Loner-Strike 會重新啟動它並進入你的遊戲；也可以從它的「新遊戲」選單開一局。",
-    "intro": "選好模式、地圖和機器人，Loner-Strike 會自動啟動遊戲並連線。",
     "openMods": "開啟「模組」",
     "stuck": "還是連不上？到「模組」修復。",
-    "fineTune": "可以在<bots>機器人</bots>、<rules>規則</rules>或<addons>擴充功能</addons>細調，之後也能隨時在這裡或在遊戲裡按 F3 修改。",
-    "or": "或",
-    "openingLower": "正在開啟 {{game}}…",
-    "openMenu": "開啟 {{game}} 到主選單"
+    "more": "更多：<bots>機器人</bots>、<rules>規則</rules>、<addons>擴充功能</addons>",
+    "openMainMenu": "開啟主選單"
   },
   "field": {
     "mode": "模式",
@@ -58,21 +57,16 @@
     "modesFailed": "無法載入模式",
     "retry": "重試",
     "loadingModes": "正在載入模式…",
-    "modeInfo": "遊戲開始時的模式。每個模式都會記住自己的設定，進遊戲後也可以切換。",
     "map": "地圖",
-    "mapInfo": "最近玩過和收藏的地圖排在最前面，接著是為這個模式做的地圖。打開清單直接打字就能搜尋。",
     "timeLimit": "時間限制",
-    "timeLimitInfo": "每張地圖玩多久才換下一張。選「無」會一直玩到你手動換圖。",
     "asMode": "依模式設定",
     "none": "無",
     "noBots": "無",
     "minutes": "{{n}} 分鐘",
     "friendlyFire": "友軍傷害",
-    "friendlyFireInfo": "開：子彈和手榴彈會傷到自己的隊友。",
     "off": "關",
     "on": "開",
     "bots": "機器人",
-    "botsInfo": "要有幾個機器人一起玩。每個機器人都會佔一個玩家名額，記得留位子給朋友。",
     "difficulty": "機器人難度",
     "difficultyInfo": "機器人有多聰明：警覺性、戰術、團隊走位。瞄準和反應則由機器人風格決定。大多數機器人風格選「困難」就很適合。",
     "level": {
@@ -82,11 +76,25 @@
       "expert": "專家"
     },
     "style": "機器人風格",
-    "styleInfo": "機器人怎麼瞄準、反應和行動：從新手到強得可疑都有。「混合房」會讓每個機器人程度不同，就像真的伺服器。"
+    "styleGroup": {
+      "1": "輕鬆玩",
+      "2": "像真的伺服器",
+      "3": "高手",
+      "4": "非常難"
+    },
+    "botsSame": "和<bots>機器人</bots>相同 · 變更會在你開始遊戲時套用"
+  },
+  "rules": {
+    "line": "規則：{{time}}，{{fire}}",
+    "asMode": "模式自己的時間限制",
+    "noLimit": "沒有時間限制",
+    "fireOn": "友軍傷害開",
+    "fireOff": "友軍傷害關"
   },
   "jump": {
     "title": "直接開打",
-    "note": "用上面的設定立刻開始。"
+    "note": "用上面的設定立刻開始。",
+    "noneForMode": "還沒有 {{mode}} 的地圖。<link>取得地圖</link>，找為它做的地圖。"
   },
   "live": {
     "changingMap": "正在換圖到 {{map}}…",
@@ -98,9 +106,14 @@
     "playIt": "開玩",
     "loadingPreset": "正在載入預設集「{{name}}」…",
     "gameMode": "遊戲模式",
+    "switchMode": "切換模式…",
     "reloads": "切換會重新載入地圖。",
     "changeMapAsk": "要換圖到 {{map}} 嗎？所有正在玩的人都會跟著過去。",
-    "changeMap": "換圖"
+    "changeMap": "換圖",
+    "keyOverlay": "在遊戲裡按 {{key}} 會開啟覆蓋介面：不用離開遊戲就能管機器人、下指令、看回合和換地圖。<link>設定 › 覆蓋介面</link>",
+    "keyMenu": "在遊戲裡按 {{key}} 會開啟 Loner-Strike 的遊戲內選單。<link>設定 › 覆蓋介面</link>",
+    "keyTaken": "{{key}} 在你的遊戲裡已經用來執行「{{cmd}}」，所以覆蓋介面還沒有按鍵：<link>到「設定 › 覆蓋介面」選另一個</link>。",
+    "keyOff": "覆蓋介面按鍵已關閉：在遊戲裡輸入 /overlay，或<link>到「設定 › 覆蓋介面」開啟按鍵</link>。"
   },
   "maps": {
     "recent": "最近玩過",
@@ -110,14 +123,20 @@
     "forThisMode": "適合這個模式的地圖",
     "search": "搜尋地圖",
     "label": "地圖",
-    "noMatchGetMore": "沒有符合的地圖。到<link>取得更多</link>找更多。",
+    "noMatchGetMore": "沒有符合的地圖。用<link>取得地圖</link>找更多。",
     "favorite": "收藏",
-    "recentShort": "最近"
+    "recentShort": "最近",
+    "otherMaps": "其他地圖",
+    "showAll": "顯示所有地圖",
+    "includeZm": "包含舊的 zm_ 逃脫地圖",
+    "zmEscapeTag": "zm_ 逃脫",
+    "notForModeTry": "{{map}} 不是為 {{mode}} 做的，可能不太好玩。試試<pick>{{other}}</pick>。",
+    "notForModeGet": "{{map}} 不是為 {{mode}} 做的，可能不太好玩。<link>取得地圖</link>，找為它做的地圖。"
   },
   "switch": {
     "noFavorites": "還沒有收藏的地圖。到<link>地圖頁面</link>幫地圖加星號。",
     "noRecent": "還沒玩過任何地圖。",
-    "noMaps": "還沒有地圖。到<link>取得更多</link>下載一些。",
+    "noMaps": "還沒有地圖。用<link>取得地圖</link>下載一些。",
     "label": "玩 {{mode}}",
     "same": "你正在玩這個模式。選一張要換的地圖。",
     "pick": "選擇要玩的地圖。模式會記住自己的設定。",

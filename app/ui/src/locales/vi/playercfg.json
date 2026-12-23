@@ -194,5 +194,10 @@
     "saving": "Đang lưu…"
   },
   "saved": "Đã lưu.",
+  "onDisk": {
+    "text": "Cài đặt của {{label}} đã thay đổi kể từ khi trang này đọc chúng (game lưu config khi đóng). Bắt đầu lại từ cài đặt mới, hay giữ các lựa chọn của bạn? Lưu lựa chọn của bạn sẽ thay thế những gì đã thay đổi.",
+    "reload": "Dùng cài đặt mới",
+    "keep": "Giữ lựa chọn của tôi"
+  },
   "seeThrough": "Trong suốt"
 }

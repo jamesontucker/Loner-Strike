@@ -75,5 +75,33 @@
   },
   "busy": {
     "copyingMap": "העתקת {{map}}…"
+  },
+  "rotation": {
+    "notOnServer_one": "מפה אחת בסבב הזה לא נמצאת בשרת הזה.",
+    "notOnServer_two": "{{count}} מפות בסבב הזה לא נמצאות בשרת הזה.",
+    "notOnServer_other": "{{count}} מפות בסבב הזה לא נמצאות בשרת הזה.",
+    "yourGameHas": "במשחק שלך יש: {{maps}}.",
+    "copyThem": "העתקה",
+    "notInYourGame_one": "גם לא במשחק שלך:",
+    "notInYourGame_two": "גם לא במשחק שלך:",
+    "notInYourGame_other": "גם לא במשחק שלך:",
+    "gameBananaPage": "העמוד ב־GameBanana",
+    "getMaps": "השגת מפות",
+    "getMapsNote": "מאתרת אותן בשביל השרת הזה.",
+    "added": "נוספו מהמשחק שלך לסבב הזה:",
+    "remove": "הסרה",
+    "removing": "הסרה…",
+    "removed": "הוסרו: {{maps}}."
+  },
+  "modeMaps": {
+    "notOnServer_one": "המצב {{mode}} פועל עכשיו, ומפה אחת שלו לא נמצאת בשרת הזה.",
+    "notOnServer_two": "המצב {{mode}} פועל עכשיו, ו־{{count}} מהמפות שלו לא נמצאות בשרת הזה.",
+    "notOnServer_other": "המצב {{mode}} פועל עכשיו, ו־{{count}} מהמפות שלו לא נמצאות בשרת הזה.",
+    "notOnServerBefore_one": "מפה אחת של המצב {{mode}} לא נמצאת בשרת הזה.",
+    "notOnServerBefore_two": "{{count}} מהמפות של המצב {{mode}} לא נמצאות בשרת הזה.",
+    "notOnServerBefore_other": "{{count}} מהמפות של המצב {{mode}} לא נמצאות בשרת הזה.",
+    "copiedWhenSwitching": "הן מועתקות לשרת בזמן המעבר.",
+    "copyAfter": "אחרי המעבר אפשר להעתיק אותן מעמוד \"מצבים\".",
+    "rotation": "הסבב שלו נמצא ב\"סבב ותוספות\" ›"
   }
 }

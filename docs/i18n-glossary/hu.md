@@ -681,3 +681,171 @@ orphaned (pin) | árva |
 `{{node}}`, `{{label}}` in checks | „{{node}}”: … colon form; never a suffix on the quote |
 `check.what.*` | bare noun without article („Függvény”, „Makró”, „Struct”, „Egyéni esemény”) before „{{name}}”: |
 interactable | interaktív tárgy |
+
+## 2.0 terms
+
+Settled 2026-12-21 for the 2.0 pass (from terms-2.0.md). Use these words everywhere: sidebar,
+tabs, sentences, server.json, Studio nodes, loner_hu.txt, bot chat. Inflect the native words
+like any noun.
+
+- Career → **Career** (name, Latin letters, never „karrier”). The mode/section: „Career mód” („a Career módban”). One career in a sentence: prefer a helper noun („a Career módod”, „új Career indítása”); where a suffix is unavoidable glue it like other names (r is pronounced, no hyphen): „Careert”, „Careerben”, „Careered”, „Careerek”
+- Careers (list) → **Careerek** (page title; „Careerjeid” in a sentence)
+- New career → **Új Career**
+- Home (career tab) → **Főoldal**
+- The week / Week → **A hét / Hét**
+- Locker room → **Öltöző** (the clan's IRC chat; the team's own room)
+- Team (tab) → **Csapat**
+- League → **Liga**
+- Web (in-app browser) → **Web**
+- Career settings → **Career-beállítások**
+- Living world → **Élő világ**; Focused / Lively / Full → Fókuszált / Élénk / Teljes
+- Custom world → **Egyéni világ**
+- clan → **klán** (klánt, klánok; never „klub”, „céh”)
+- clan tag → **klánjelzés** (the [aSc] bracket; „klántag” would read as clan member)
+- clan fund → **klánkassza**
+- night → **este** (one evening's game, never „éjszaka”): meccsest, scrimest, kupaest
+- match night → **meccsest**
+- scrim → **scrim** (glossary; scrimet, scrimek)
+- rest night / free day → **pihenőest / szabadnap**
+- Play it / Watch / Let bots play → **Én játszom / Nézem / A botok játsszák**
+- hidden server → **rejtett szerver** (glossary)
+- Match simulation → **Meccsszimuláció**; Quick / Light / Balanced / Full → Gyors / Könnyű / Kiegyensúlyozott / Teljes
+- Tryouts → **Próbajáték** (football word Hungarian clans used)
+- Transfers → **Átigazolások** (átigazolás)
+- roster lock → **keretzár**
+- ringer → **beugró** (beugró játékos, one night only)
+- bench → **kispad** („a kispadon”); the player: cserejátékos
+- Captain / Coach (role) → **Kapitány / Edző** (csapatkapitány in sentences; „Edző” as the app already ships)
+- caller / in-game leader (IGL) → **caller / IGL (in-game leader)** (glossary: never „hívó”)
+- Entry, AWPer, Lurker, Support, Anchor → **Entry, AWP-s, Lurker, Support, Anchor** (HU players say „AWP-s”)
+- morale / form / nerve → **morál / forma / idegek**; on fire / steady / a bit cold → lángol / stabil / kicsit hideg
+- Played together (chemistry) → **Együtt játszottak** (concept: összeszokottság)
+- Scrim reputation → **Scrim-hírnév**
+- rival / Rival skill → **rivális / Ellenfelek ereje**; Gentle / Normal / Steep → Enyhe / Normál / Kemény
+- Consequences → **Következmények**; Relaxed / Standard / Hardcore → Laza / Normál / Hardcore
+- Pace → **Tempó**; Your own pace / Real time → Saját tempó / Valós idő
+- Open, Main, Premier, Invite → **kept** (division names)
+- playoffs / semifinal / final / table → **rájátszás / elődöntő / döntő / tabella**
+- Weekend cup / Regional cups → **Hétvégi kupa / Regionális kupák**
+- World Cyber Gathering → **kept**
+- Hall of Fame / Legacy / finale → **Hírességek csarnoka / Örökség / finálé** (the story's last season; „döntő” is the final match)
+- Trophy cabinet / Scoreboards → **Trófeavitrin / Eredménytáblák**
+- Gear (era hardware from the fund) → **Hardver** („felszerelés” is in-game gear)
+- Away → **Távol** (távollét)
+- Make a player → **Játékos készítése**
+- Co-op / officer → **Co-op / tiszt** (Hungarian guilds' word for a member with admin rights)
+- Practice → **Gyakorlás**
+- Drills → **Gyakorlatok**
+- Dry run → **Szárazgyakorlat**
+- Practice match / sparring clan → **Edzőmeccs / sparringklán**
+- Lineup library / Jump throw key → **Lineup-gyűjtemény / jumpthrow-billentyű**
+- Tactics (tool) → **Taktikák**
+- plan / Playbook / Saved throws → **terv / Playbook / Mentett dobások**
+- Plan trail → **Tervnyomvonal**
+- Quick play → **Gyors játék**
+- Match reviews / the coach → **Meccselemzések / az edző**; a review → elemzés
+- Quick bot test → **Gyors botteszt**
+- test range → **lőtér**
+- Weapon Studio / Class Studio / Skin Studio → **Fegyverstúdió / Kasztstúdió / Skinstúdió** (pattern of Lénystúdió)
+- Weapons & items → **Fegyverek és tárgyak**
+- base weapon → **alapfegyver**
+- class → **kaszt** (kasztot, kasztok; the RPG word HU gamers use; never „osztály”)
+- power / ability → **erő / képesség** (a képesség fires up to 4 erő)
+- sticker / recolor → **matrica / átszínezés** (átszínez)
+- Mode balance / Bot people / Bot chat → **Módegyensúly / Botemberek / Botchat**
+- AI Conversation → **MI-beszélgetés** (glossary; never Chatty bots / Smarter chat)
+- Bot voices → **Bothangok**
+- voice pack / pack lines / live lines → **hangcsomag / csomagmondatok / élő mondatok**
+- Talk vs type → **Beszéd vagy gépelés**
+- Mic spammers → **Mikrofonspammerek**
+- Men and women → **Férfiak és nők**
+- Memory / Bots remember you → **Emlékezet / A botok emlékeznek rád**
+- Bot friends → **Bothaverok** (matches „Haverokkal”)
+- looks (Photo, Model, Voice) → **Kinézet (Fotó, Modell, Hang)**
+- AI & voice (server tab) → **MI és hang** (glossary)
+- Overlay / overlay key → **átfedés / átfedésbillentyű** (what Steam and Discord say in Hungarian)
+- In-game menu → **Játékon belüli menü**
+- Phone page / Use on your phone → **Telefonos oldal / Használat telefonon** (glossary)
+- borderless window → **keret nélküli ablak**
+- Share / share card → **Megosztás / megosztókártya**
+- Steam Deck controls → **Steam Deck-irányítás**
+- Get maps & more (page) → **Pályák és továbbiak** (was „Továbbiak”; „a „Pályák és továbbiak” oldalon”)
+- Library (sidebar group) → **Gyűjtemény** (as servers.json; „a Gyűjteményben”)
+- invalid solid / Triangulate (map editor) → **érvénytelen brush / Háromszögelés** (háromszögel)
+- Terrain (map editor tool) / sculpt / heightmap → **Terep / formázás / magasságtérkép**
+- sky box / decal / texture light (map editor) → **skybox / decal / textúrafény** (mappers keep skybox, decal)
+- compile profile / switch (compiler option) → **fordítási profil / kapcsoló**
+- Bring a ringer (Team button) → **Beugró hívása** (Locker room hints: „Csapat > Beugró hívása”)
+- Host (sidebar hub) / Create (sidebar hub, was Tools) → **Hosting / Alkotás** („Hosting › Új szerver”, „Alkotás › Játékmód-stúdió”; Hosting matches the shipped group name)
+- ready check (Career co-op) → **készenlét-ellenőrzés** (Ready / Can't tonight: Ott leszek / Ma nem megy)
+- Lineup / Scout them / Get ready (Career steps and buttons) → **Felállás / Felderítés / Felkészülés**
+- soundboard (mic spammers) → **soundboard** (soundboardhoz, soundboardon; HLDJ-era word HU players keep)
+- grudge (rivalry tag) / derby → **revans / derbi** (badge caps: REVANS, DERBI); Bad blood → Ellenséges
+- sign (a player) / Scouting (tab) → **leigazol / Felderítés**; scouting report → felderítési jelentés
+- Utility (player stat) → **Utility** (in sentences „utility”, „utilityre”); reputation → hírnév
+- Crest & tag (clan tab) → **Címer és klánjelzés**; Locker room memory (setting) → Öltöző emlékezete
+- forfeit / no-show (Career) → **játék nélküli vereség / meg nem jelenés** (sports wording; „Játék nélküli vereség: …”)
+- off-season → **szezonszünet**; tier (league editor) → **osztály** („{{n}}. osztály”, as HU leagues say)
+- transfer file (.lscareer, move to another computer) → **átviteli fájl** (not „átigazolás”, that's player transfers)
+- memorial / Graveyard (Hardcore) → **emlékoldal / Temető**; More (Career menu) → **Továbbiak**
+- Jump to (search palette, nav:jump) → **Ugrás** (button „Ugrás…”; in sentences „az „Ugrás” keresőben”)
+- Tools groups Studios / Test & fix / Map extras / Watch / Customize → **Stúdiók / Teszt és javítás / Pályaextrák / Nézés / Személyre szabás**
+- Weapon events (nodes) On Weapon Fire / On Weapon Hit / On Projectile Land → **Fegyver tüzelt / Fegyver talált / Lövedék becsapódott**; Set Class → Kaszt beállítása
+- Fire modes Semi / Auto / Burst / Pump / Bolt → **Félautomata / Automata / Sorozat / Pumpás / Ismétlő**; spread Laser / Cone / Pattern → Lézer / Kúp / Minta
+- ricochet → **geller** (gellert kap); split child (projectile) → gyerek-lövedék; Part only → Csak rész; fuse → gyújtó(idő)
+- Tactics stop / spot (post-plant) / group → **állomás / pozíció / csoport**; When broke → Pénz nélkül; Buy anyway → Force buy
+- Skin Studio recolor modes Tint / Hue / Color → **Színezés / Árnyalat / Szín**; model slots First person / In hands / On the ground → Belső nézet / Kézben / A földön
+- Shop prices (lst_shop_scale) → **Bolti árak**; players with their own copy of the game (Reunion) → saját játékpéldánnyal érkező játékosok
+- Named bot / Named bots (People tab) → **nevesített bot / Nevesített botok**; Kind of person → Embertípus (as people.json)
+- off-night (Practice/Career) → **szabad este** (as coop.json); practice session → **alkalom** (Alkalmak); sparring side → sparringcsapat
+- Get maps (button/link to the downloads page) → **Pályák beszerzése** (as maps.json); radar (was overview, 2.0) → **radar** („Van radarja”, „Radar készítése”), overview key stays „áttekintő billentyű”
+- Mic spammer options Rare / Some / Lots, Now and then / Often / Constantly → **Ritka / Néhány / Sok, Néha / Gyakran / Folyamatosan**; Talk vs type „Like a pub” → Mint egy pubon
+- position (Career player role slot) → **poszt** („Nincs ilyen poszt”, „posztot cserél”); map pool → **pályapool**; map veto → **pályavétó**
+- career file / league file → **Career-fájl / ligafájl**; game feel (Career setting) → **játékélmény**
+- co-op host (the friend whose app runs the career) → **host** („a host Loner-Strike-ja”, „Kérj új meghívót a hosttól”)
+- fence (gamelimits, Linux sandbox) → **kerítés** (as servers.json); CZ player class (servercontent) → **karakter** (not „kaszt”, that's Class Studio)
+- custom weapon (Weapon Studio) / stock weapon → **egyéni fegyver / beépített fegyver**; nodes: Fegyver elővéve, Fegyver ölt, Tárgy használva, Egyéni fegyver megvéve, Kézben lévő egyéni fegyver, Egyéni fegyver elvétele, Fegyvermenü megnyitása; Muzzle → Csőtorkolat
+- Class nodes → **Kaszt kiválasztva / Képesség használva / Játékos kasztja / Ez a kasztja? / Képesség használata / Képesség cooldownjának nullázása / Kasztmenü megnyitása**; „Ability 3” → „3. képesség”
+- powers (Apply Power) → **Erő alkalmazása / Erők megszüntetése / Hat rá az erő?**; Lassítás, Fagyasztás, Égetés, Mérgezés, Megjelölés (vörös fény), Hátralökés, Gyógyítás, Gyorsaság, Pajzs, Sebzésnövelés, Láthatatlanság, Gravitáció, Dupla ugrás, Falmászás, Jetpack; Strength → Erősség
+- Hint Spot nodes → **Legközelebbi / Véletlen / Összes jelölés**; Base spot (hint kind) → Bázishely
+- JB node events → **Parancsnok lett / Parancs kiadva / Lázadó lett / Freekill történt / LR elindult / LR véget ért / Cellák kinyíltak**; Give Order → Parancs kiadása; „az „LR …”” article
+- Race / ZE node events → **Verseny elindult / Checkpoint teljesítve / Versenykör teljesítve (lap, not round) / Célba ért / Verseny véget ért / Versenyhelyezés; Első zombi kiválasztva / Játékos megfertőződött / Ember megnyomott egy gombot / Menekülőút megnyílt / Elmenekült / Menekülős kör véget ért**
+- Bot Say (node) → **Bot: Chatüzenet** (like „Bot: Odamenés”); Said → Elküldve
+- In game (game-01): Timeout (Career menu) → **Időkérés**; custom weapon (Weapon Studio, JB duel) → **egyéni fegyver**; match point → **MECCSLABDA**; scrapbook (CF_) → **Eredménytáblák** (as the app); lo3 lines „LIVE ON %d”, „Good luck, have fun” kept
+- Mode groups (GM_GROUP_*) → **Klasszikus / Deathmatch / Csak egy fegyver / Zombik / Túlélés / Mozgás / Partijátékok / RPG / További módok**; Death Race kept as a mode name
+- Practice in game: bomb spot (drill builder) → **bombapont**; bot spot → bothely; Target drills → Célpontgyakorlatok; Shooting aids → Lövéssegédek; Range and room → Lőtér és terem; meeting points (exec coach) → találkozópontok
+- Settings: supply drops → **ellátmányledobás**; slipstream (Death Race) → **szélárnyék**; Seekers' slash (HNS) → Keresők halálos szúrása; „(the game's)” default → „(alap)”
+- GMS option labels (game-01, quoted in rules notes): Bots use tactics → **A botok taktikát használnak** (Soha / Néha / Mindig); Talk vs type values → Mindig gépelnek / Főleg gépelnek / Néha beszélnek / Mint egy pubon / Főleg beszélnek / Mindig beszélnek; How many bots → Hány bot; How often they play → Milyen gyakran spammelnek; Music on the mic → Zene a mikrofonon; Sound spam → Hangspam; Show what voice heard → Mit hallottak a botok
+- GMS kept/removed/allowed values: Kept → **Megtartva**, Removed → Eltávolítva, Allowed → Engedélyezve, Not allowed/Blocked → Tiltva; Auto → Automatikus; Scarce → Kevés; Drop in from the sky → Ugrás az égből; Saved / This map only → Mentve / Csak ez a pálya; Classic / Faster / Everything open (BB unlocks) → Klasszikus / Gyorsabb / Minden nyitva; Round table (LST fliers) → A hullámtábla szerint; (classic ZE) → (klasszikus ZE)
+- HNS: hiders / seekers → **bújók / keresők**; boosting → boostolás (Csapattársra nem / Senkire nem); ZP leap → Zombik nagy ugrása; zombie classes (ZP) → Zombikasztok; ammo pack stays „ammo pack” (as shipped)
+- claim (Career: a protest against a clan that beat you) → **óvás** („Szezononként egy óvás”); approach (offer to another clan's player) → **megkeresés**
+- creatures: flier → **repülő (lény)**; volley → **sortűz**; hover range → **lebegési távolság**
+- Class Studio passive trigger → **passzív trigger**; compile stage (csg/bsp/vis/rad) → **szakasz** (as shipped editor.json); Steam's Verify integrity of game files → „Játékfájlok sértetlenségének ellenőrzése” (as Steam shows it)
+- Career chat voice (Locker room IRC lines, `events.*` say/choices/reply, `talk.w.*`, shoutbox, #findclan posts) → **lowercase, no accents** like the hu bot chat („kosz fonok”, „valszeg”); narrator/system lines (`irc.grew.*`, „Sable belépett”, `tryouts.irc.great`) keep full spelling
+- Career site/forum: Shoutbox / Who's online / Clan radio → **Shoutbox / Ki van fent? / Klánrádió**; head to head → **egymás elleni mérleg**; rivalry heat Hot/Warm/Cold/Friendly → FORRÓ / LANGYOS / HIDEG / BARÁTI
+- Career coach/result: opening duel → **nyitó párbaj**; full buy / save / force buy kept; third-place game → **bronzmeccs**; wild card → **szabadkártya**; verdict Cleared / Not proven / Guilty → **Tisztázva / Nem bizonyított / Bűnös**
+- Bot memory: nickname → **becenév**; Forget me → **Felejts el**; worn out / tired (Career) → **kimerült / fáradt**; Recruit (Career page) → **Toborzás**
+- Build a drill (Practice) / drill spot → **Gyakorlat készítése / pozíció**; ability menu (Class Studio) → **képességmenü**; nemesis (bot chat) → **mumus**
+- order model / speech model / phrase matcher (Downloads) → **parancsmodell / beszédmodell / kifejezésillesztő**; Downloads & features → Letöltések és funkciók; league table heads P W L D → **M Gy V D**
+- Practice in game (game-01): Executes / execute → **exec** (execek); Prefire / Retakes → prefire / retake; lineup → lineup (lineupok); Path preview / Real path → **Röppálya-előnézet / Valódi röppálya**; Flash check → **Flash-ellenőrzés**; jump throw → jumpthrow; Kill challenge → Killkihívás; Rethrow → Újradobás; Back to the spot → Vissza oda, ahonnan dobtam
+- Loner-Strike in-game menu (GM_LS_*): Orders → Parancsok; Timeout → Időkérés; (locked) → (zárolva); order items Kövess / Várj itt / Irány B / Mentsd a fegyvered / Dobj egy AWP-t; custom weapon menu „Egyéni fegyverek”; class menu „Válassz kasztot”, Abilities → Képességek
+- Locker room chat voice (lockerroom say/label/reply): lowercase, **no diacritics** (as the hu botchat files: „keretzar”, „koszi”, „valszeg”); IRC client lines starting „* ” keep full spelling: „* a téma módosult: "…"”, „* {{name}} új neve: {{name}}|…”, „* {{name}} kilépett (…)”; `[{{league}}]` admin-bot lines are formal with full spelling; scores „{{us}}:{{them}}”; forfeit in chat → „zöld asztalnál bukni”
+- dispute (league, Locker room) → **óvás** (óvást nyújt be), same word as Career claim
+- Quick bot test views (insights): Timings → **Időzítések**; heat map → **hőtérkép**; Hot spots → **Forró pontok**; Stuck spots → **Elakadási helyek**
+- Surf ramp tool (editor) → **Surf rámpa / Rámpa**; Bank → Dőlés; End caps → Végzáró; Terrain tool: Raise/Lower/Flatten/Smooth/Noise/Walkable → Emelés / Süllyesztés / Lapítás / Simítás / Zaj / Bejárható; Resample → Újramintázás; falloff → lecsengés
+- Weapon test (health) → **Fegyverteszt**; Time to kill → Ölési idő; Win share → Győzelmi arány
+- Locker room / IRC chat voice (lockerroom say/reply/label/chat): lowercase, no accents (ékezet nélkül, like 2004 IRC and the shipped hu bot chat); context, hints, mem.* keep full spelling. IRC client lines keep full spelling (see the line above: „* a téma módosult: …”, „* {{name}} új neve: …”, „* {{name}} távol van: …”); the topic text itself is typed chat (no accents).
+- New option labels quoted in rules notes (not yet in loner_hu.txt): Bots use tactics Never/Sometimes/Always → **Soha / Néha / Mindig**; Guns & classes unlock Classic/Faster/Everything open → **Klasszikus / Gyorsabb / Minden nyitva**; Save XP Saved/This map only → **Mentve / Csak ez a pálya**; Map doors Removed/Kept → **Eltávolítva / Megtartva**; Enemies at once Auto → **Automatikus**; Bots per base No limit → **Nincs korlát**; Ammo Scarce/Normal → **Kevés / Normál**
+- ZP/BB zombie and human classes → **zombikaszt / emberi kaszt** (same „kaszt” word); test range (lőtér) power fragments lowercase after „Erő: ”; multipliers as „{{mult}}×” (never a suffix on the number)
+- Overlay → **átfedés** (Beállítások › Átfedés; „Játék indítása keret nélküli ablakban”); nav hubs Career / Játék / Hosting / Alkotás / Gyűjtemény / Közösség; Bot memory page → Botok emlékezete
+- Talk to the bots (voice orders feature) → **Beszélj a botokhoz** (as downloads); voice key / push to talk → voice billentyű / push to talk
+- Weapon Studio stats: recoil → **recoil** (kept, „recoilt”); spread → **szórás**; clip / spare ammo → **tár / tartalék lőszer**; pellets → **sörétek**; projectile / split child → **lövedék / gyerek-lövedék**; bounce → **pattanás**; fuse → **gyújtó(idő)**; power-up → **power-up** (power-upok); kill feed → **killfeed**; Alt fire → **Másodlagos tüzelés**
+- Share card sizes Wide / Square / Story / Whole page → **Széles / Négyzet / Történet / Teljes oldal** (Story as Instagram's Hungarian UI); caption → **képaláírás**; post → posztolás
+- Accessibility / Color vision (Settings) → **Akadálymentesség / Színlátás**; Export for any server (Studios) → **Exportálás bármely szerverre**; Chat commands (Rotation & extras) → **Chatparancsok**
+- Tactics: plan stop / post-plant spot → **állomás / pozíció**; template plan names stay CS slang (Rush, Execute, Split, Default, Fake, Contact, Stack, Eco rush, Anti-eco); Pistol round → **Pisztolykör**; Gun rounds → **Fegyveres körök**
+- Weapon/class nodes (nodes-01): On Alt Fire → **Másodlagos tüzelés használva**; On Projectile Touch / Bounce → Lövedék hozzáért / Lövedék pattant; On Weapon Reload → Fegyver újratöltése indult; Is Holding Custom Weapon → Egyéni fegyver a kezében?; Has Custom Weapon → Van egyéni fegyvere?; pins Aim / Aim position / Aimed at / Touched → Célzás / Célzott pozíció / Célpont / Érintett; Used from the pocket → Zsebből használva; Get Warden → Parancsnok; Is Rebel → Lázadó?; Is Zombie → Zombi?; pins Prisoner / Guard / Loser → Rab / Őr / Vesztes
+- division (league tier) → **osztály** (never „divízió”)
+- Career app-02 (settled): cheating claim → **csalási vád**; poaching → **csábítás**; Gear shop → **Hardverbolt**; LAN café (generic) → **netkávézó**; burnout / tiredness → **kiégés / fáradtság**; away message → **away üzenet**; tryout night → **próbajáték-este**; highlights → **kiemelt pillanatok**; Great rounds → **Nagy körök**; coach goals (contracts) → **edzői célok**
+- Career looks: Earned (Skin Studio mark) → **Kiérdemelt**; engraved gun / clutch decal / MVP gold trim / jersey patch → **gravírozott fegyver / clutch-matrica / MVP arany díszítés / mezfelvarró**; World code / World seed → **Világkód / Világseed**
+- Career player stats: Aim / Reflexes / Nerve / Teamwork / Utility / Aggression → **Célzás / Reflexek / Idegek / Csapatjáték / Utility / Agresszió**; Team buttons Swap… / Bench… / Put in lineup… → **Csere… / Kispadra… / Felállásba…**; Real time badge lost → „Volt valós idejű”
+- Career claim: the page, menu and news say „Csalási vád”; filing it in a sentence is „óvás” (óvást tenni) — both fine together

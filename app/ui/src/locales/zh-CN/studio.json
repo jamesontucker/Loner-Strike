@@ -388,7 +388,64 @@
     },
     "on": "开启",
     "playersTo": "到",
-    "detailsKind": "详情 · {{kind}}"
+    "detailsKind": "详情 · {{kind}}",
+    "weapons": {
+      "title": "自定义武器",
+      "help": "这个模式怎么提供武器工作室里的武器：购买（用 /weapons，游戏的购买菜单列不出新武器）、每次出生都发，或者关闭；价格或阵营留空则用武器自己的。",
+      "how": "这个模式怎么提供 {{name}}",
+      "buy": "购买",
+      "spawn": "每次出生",
+      "off": "关闭",
+      "ownPrice": "自带价格",
+      "price": "{{name}} 的价格",
+      "side": "谁能拿 {{name}}",
+      "ownSide": "自带阵营",
+      "both": "双方",
+      "t": "恐怖分子",
+      "ct": "反恐精英",
+      "add": "添加武器…",
+      "makeFirst": "先在武器工作室里做武器。",
+      "noneOn": "这个模式还没有自定义武器。添加在武器工作室里做的武器吧。"
+    },
+    "classes": {
+      "title": "职业",
+      "none": "添加在职业工作室里做的职业，让这个模式提供。这里一个都没有的话，模式就没有职业。",
+      "pick": "玩家怎么拿到职业",
+      "when": "时机",
+      "change": "重新选择后生效",
+      "pickWord": {
+        "menu": "从菜单选",
+        "team": "按队伍",
+        "random": "随机",
+        "forced": "由模式指定"
+      },
+      "pickNote": {
+        "menu": "每个玩家从菜单里选（输入 /class 重新打开）。",
+        "team": "每个玩家拿到自己队伍列表里的第一个职业。",
+        "random": "每个玩家随机拿到其中一个。",
+        "forced": "没人选：由模式里的“设置职业”节点分配。"
+      },
+      "whenWord": {
+        "spawn": "每次出生",
+        "round": "每回合一次"
+      },
+      "changeWord": {
+        "next": "下次出生",
+        "now": "立即"
+      },
+      "whoMay": "谁能选 {{name}}",
+      "whoGets": "谁会拿到 {{name}}",
+      "missing": "（这个游戏里没有）",
+      "add": "添加职业…",
+      "makeFirst": "先在职业工作室里做职业。"
+    },
+    "detailsWeapon": "详情 · 武器",
+    "thisWeapon": "这把武器的逻辑",
+    "weaponLogicTitle": "武器逻辑",
+    "weaponLogicNote": "{{weapon}} 的逻辑（武器工作室）。它不是模式：编译后会在每个模式里加载，只响应 {{weapon}} 的事件，所以只能从武器事件开始（“自定义武器开火”“武器命中”“投射物落地”…）。分享这把武器或发到服务器时，它会一起带上。",
+    "category": "分类",
+    "categoryNone": "无（列在“更多模式”下）",
+    "categoryNote": "模式在模式列表和模式菜单里列在哪一类。跟模式一起保存，所以分享时会一起带上。"
   },
   "modelPointPicker": {
     "bone": "骨骼",
@@ -690,7 +747,10 @@
       "starterLibrary": "入门库",
       "myLibrary": "我的库",
       "values": "值",
-      "actions": "操作"
+      "actions": "操作",
+      "jailbreak": "越狱",
+      "racing": "竞速",
+      "zombieEscape": "Zombie Escape"
     },
     "itsFields": "{{name}} 的各个字段。",
     "favorites": "收藏"
@@ -921,7 +981,14 @@
     "runTheRealCompiler": "对这个模式运行真正的编译器，不安装也不启动游戏（{{mod}}B 或 F7）",
     "graphHasChanges": "这个节点图有未保存的修改。仍然新建？",
     "thisGraphHasChangesThatArent": "这个节点图有未保存的修改。仍然打开示例？",
-    "crumb": "{{kind}}：{{name}}"
+    "crumb": "{{kind}}：{{name}}",
+    "weaponLogicRun": "武器逻辑：“编译”会安装它；到游戏里试试这把武器",
+    "myWeaponLogic": "武器逻辑",
+    "backToWeapon": "返回武器工作室",
+    "logicFor": "{{name}} 的逻辑",
+    "publishWeaponLogic": "武器的逻辑会跟武器一起发布：在武器工作室里“发布…”它。",
+    "publishFixFirst": "先修好这些问题：“发布”会先检查模式，再分享出去。",
+    "sendNo": "游戏模式工作室暂时还不能把模式发到服务器。“安装”会把它装进你自己的游戏。"
   },
   "tabBar": {
     "graphs": "节点图",
@@ -1152,7 +1219,11 @@
     "moreForName": "{{name}} 的更多操作",
     "nodes_other": "{{count}} 个节点",
     "countAll_other": "{{count}} 个模式",
-    "countShown": "{{shown}} / {{count}}"
+    "countShown": "{{shown}} / {{count}}",
+    "weaponLogic": "武器逻辑",
+    "weaponLogicNote": "这些属于武器工作室里做的武器。它们不是游戏模式：每个都在对应武器被使用时运行。",
+    "forWeapon": "武器：{{name}}",
+    "openWeapon": "在武器工作室中打开"
   },
   "count": {
     "warnings_other": "{{count}} 个警告",
@@ -1296,7 +1367,7 @@
     },
     "quest": {
       "name": "任务发布者",
-      "blurb": "一个 NPC 请你帮他找回纸条，带回来他就付钱。演示每个玩家的标记、对话和可互动物。"
+      "blurb": "一个 NPC 请你找回一张丢失的纸条，带回来就付钱。演示每个玩家的标记、对话和可互动物。"
     },
     "exampleName": "{{name}}（示例）",
     "tourName": "{{name}}（导览）"
@@ -1403,5 +1474,27 @@
       "color": "颜色 {{number}}",
       "event": "事件 {{number}}"
     }
+  },
+  "translations": {
+    "title": "翻译",
+    "noTexts": "还没有消息、菜单或 HUD 文字。",
+    "none_other": "有 {{count}} 条玩家会看到的文字。添加语言，让每个玩家用自己游戏的语言阅读。",
+    "help": "玩家会用自己游戏的语言看这个模式。没翻译的部分显示英文。",
+    "count": "{{done}}/{{count}}",
+    "open": "翻译…",
+    "intro": "把模式的消息、HUD 文字和菜单写成其他语言。每个玩家会用自己游戏的语言阅读；留空的部分显示英文。由数值拼出来的文字（“格式化文本”、变量）保持原样。",
+    "language": "语言",
+    "add": "添加语言…",
+    "remove": "移除{{lang}}",
+    "pickFirst": "先添加一种语言。",
+    "english": "英文",
+    "in": "{{text}}（{{lang}}）",
+    "unused_other": "有 {{count}} 条翻译对应的文字已经不在模式里了。",
+    "dropUnused": "移除它们",
+    "tooLong": "太长了，游戏显示不下：{{bytes}} 字节，上限 {{max}}（有些语言的一个字要占 2 或 3 字节）。请缩短。",
+    "note": "安装模式时会把这些写进它的游戏内词典。“导出”到任何服务器时也会一起带上。",
+    "done": "完成",
+    "exportSaveFirst": "先保存模式。",
+    "exportButton": "导出…"
   }
 }

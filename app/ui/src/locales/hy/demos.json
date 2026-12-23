@@ -100,5 +100,8 @@
   "clipStopping": "Կանգնեցվում է…",
   "clipSaved": "Պահպանվեց՝ {{file}} ({{size}} MB)",
   "clipTooBig": "Discord-ի 10 MB սահմանից ավելի է․ ընտրիր ավելի կարճ հատված։",
-  "clipNoFfmpeg": "Կլիպերի համար պետք է ffmpeg, որն այստեղ չկա։ Վերատեղադրիր հավելվածը։"
+  "clipDownloading": "ffmpeg-ը ներբեռնվում է… {{got}}/{{total}} MB",
+  "clipFirstTime": "Եթե ffmpeg-ը տեղադրված չէ, առաջին կլիպը կներբեռնի այն (մոտ 30 MB)։",
+  "clipRetry": "Կրկին փորձել",
+  "clipUsingInstalled": "Օգտագործվում է քո տեղադրված ffmpeg-ը։"
 }

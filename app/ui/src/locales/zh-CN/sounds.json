@@ -1,5 +1,5 @@
 {
-  "addedTracks_other": "已添加 {{count}} 首曲目，下一张地图开始播放。",
+  "addedTracks_other": "已添加 {{count}} 首曲目，从下一张地图开始播放。",
   "adding": "添加中…",
   "announcer": "播报语音",
   "appliesNextStart": "更改在下次启动游戏时生效。",
@@ -112,6 +112,8 @@
   "moved": "已移动",
   "nameOn": "{{name}} 已开启",
   "nameOff": "{{name}} 已关闭",
+  "turningOn": "正在开启 {{name}}…",
+  "turningOff": "正在关闭 {{name}}…",
   "byAuthor": "作者 {{author}}",
   "nextMapNote": "声音的更改从下一张地图开始生效。",
   "turning": {

@@ -1,0 +1,54 @@
+{
+  "controls": {
+    "title": "Điều khiển Steam Deck",
+    "summary": "Gán các nút sau lưng cho menu Loner-Strike, voice và mua đồ.",
+    "where": "Trong Game Mode, mở Counter-Strike trong thư viện, chọn biểu tượng tay cầm, rồi Edit Layout. Nếu layout của bạn chưa có phím bàn phím nào, bắt đầu từ mẫu Keyboard (WASD) and Mouse của Steam. Sau đó gán các nút này và giữ nguyên phần còn lại:",
+    "button": "Nút",
+    "key": "Phím",
+    "does": "Tác dụng",
+    "rows": {
+      "l4": {
+        "button": "L4 (sau lưng, trên bên trái)",
+        "key": "F3",
+        "does": "Menu Loner-Strike: chế độ, map, bot, trận đấu"
+      },
+      "r4": {
+        "button": "R4 (sau lưng, trên bên phải)",
+        "key": "F4",
+        "does": "Menu nhanh"
+      },
+      "l5": {
+        "button": "L5 (sau lưng, dưới bên trái)",
+        "key": "K",
+        "does": "Giữ để nói qua voice"
+      },
+      "r5": {
+        "button": "R5 (sau lưng, dưới bên phải)",
+        "key": "B",
+        "does": "Menu mua đồ"
+      },
+      "dpad": {
+        "button": "D-pad lên, phải, xuống, trái",
+        "key": "1 2 3 4",
+        "does": "Vũ khí, và các lựa chọn đầu của menu"
+      },
+      "lpad": {
+        "button": "Trackpad trái dạng Radial Menu",
+        "key": "5 6 7 8 9 0 Y",
+        "does": "Các lựa chọn menu còn lại (8 quay lại, 9 thêm, 0 đóng) và chat"
+      },
+      "view": {
+        "button": "Nút View (bên trái màn hình)",
+        "key": "Tab",
+        "does": "Bảng điểm"
+      }
+    },
+    "chat": "Chat và /lệnh: nhấn Y để chat, rồi Steam + X để mở bàn phím. Gõ xong, nhấn Enter trên bàn phím đó.",
+    "rest": "Menu mua đồ cũng nhận cú nhấp trackpad. Xem thêm trong tài liệu."
+  },
+  "keyboard": {
+    "title": "Mở bàn phím Steam khi chạm vào ô nhập chữ",
+    "note": "Trên màn hình cảm ứng. Steam + X mở nó bất cứ lúc nào.",
+    "noteGameMode": "Trong Game Mode, cả khi bạn nhấp vào ô bằng trackpad. Steam + X mở nó bất cứ lúc nào."
+  }
+}

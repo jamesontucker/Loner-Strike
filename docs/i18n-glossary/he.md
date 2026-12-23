@@ -624,3 +624,160 @@ Scoutz & Knivez. Translated: קלאסי, כולם נגד כולם (Free for all)
 - compiler diagnostics: deprecated = מיושן; declaration = הצהרה; tag, forward, native, include, const, case, switch kept Latin; run-time error = שגיאת זמן ריצה
 - orphaned (pin/setting) = יתום; stock maps = מפות מקוריות; hidden copy = עותק מוסתר
 - studio.check what.* carry the article (הפונקציה, המאקרו, ה־Struct, האירוע המותאם) and start their sentences: '{{what}} "{{name}}": …'
+
+## 2.0 terms
+
+Settled 2026-12-21 for the 2.0 pass (from terms-2.0.md). Use these words everywhere: sidebar,
+tabs, sentences, server.json, Studio nodes, loner_he.txt. Gender rules above still apply.
+
+- Career → **Career** (Latin, never קריירה; feminine like קריירה: "Career חדשה", "ה־Career שלך"); "מצב Career" where a noun is needed
+- Careers (list) → **Careers** ("ה־Careers שלך"; "רשימת ה־Careers" where a heading needs it)
+- New career → **Career חדשה**
+- Home (career tab) → **בית**
+- The week / Week → **השבוע / שבוע**
+- Locker room → **חדר ההלבשה** (the clan's IRC chat; the team's own room)
+- Team (tab) → **קבוצה**
+- League → **ליגה**
+- Web (in-app browser) → **ווב** (as "קונסולת הווב")
+- Career settings → **הגדרות Career**
+- Living world → **עולם חי**; presets Focused / Lively / Full → ממוקד / תוסס / מלא
+- Custom world → **עולם מותאם** (sandbox, out of the Hall of Fame)
+- clan / clan tag → **קלאן / תג קלאן** (glossary; never מועדון/גילדה)
+- clan fund → **קופת הקלאן**
+- night → **ערב** (one evening's game, never לילה): ערב ליגה, ערב סקרים, ערב גביע
+- match night → **ערב ליגה** (league match that counts for the table)
+- scrim → **סקרים / סקרימים** (glossary)
+- rest night / free day → **ערב חופשי / יום חופשי**
+- Play it / Watch / Let bots play → **לשחק / צפייה / לתת לבוטים לשחק**
+- hidden server → **שרת מוסתר** (glossary)
+- Match simulation → **סימולציית משחקים**; Quick / Light / Balanced / Full → מהירה / קלה / מאוזנת / מלאה
+- Tryouts → **מבחני קבלה** (tab may be "מבחנים")
+- Transfers → **העברות** (football Hebrew)
+- roster lock → **נעילת סגל**
+- ringer → **מחליף** (one-night stand-in; pl. מחליפים)
+- bench → **ספסל** ("על הספסל"; the player: שחקן ספסל)
+- Captain / Coach (role) → **קפטן / מאמן**
+- caller / in-game leader (IGL) → **קולר / IGL** ("מוביל במשחק (IGL)" where it needs explaining)
+- Entry, AWPer, Lurker, Support, Anchor → **kept Latin** (no Hebrew prefix glued on; "בתפקיד Entry")
+- morale / form / nerve → **מורל / כושר / קור רוח**; on fire / steady / a bit cold → בפורמה / יציב / קצת קר
+- Played together (chemistry) → **שיחקו יחד** (concept: כימיה)
+- Scrim reputation → **מוניטין בסקרימים**
+- rival / Rival skill → **יריב / רמת היריבים**; Gentle / Normal / Steep → מתונה / רגילה / קשוחה
+- Consequences → **השלכות**; Relaxed / Standard / Hardcore → רגוע / רגיל / הארדקור
+- Pace → **קצב**; Your own pace / Real time → בקצב שלך / זמן אמת
+- Open, Main, Premier, Invite (divisions) → **kept Latin**; World Cyber Gathering kept; all career-names.md names kept
+- playoffs / semifinal / final / table → **פלייאוף / חצי גמר / גמר / טבלה**
+- Weekend cup / Regional cups → **גביע סוף השבוע / גביעים אזוריים**
+- Hall of Fame / Legacy / finale → **היכל התהילה / מורשת / עונת הסיום**
+- Trophy cabinet / Scoreboards → **ארון הגביעים / טבלאות תוצאות**
+- Gear → **ציוד**
+- Away → **היעדרויות** (a person away: לא זמין / נעדר)
+- Make a player → **יצירת שחקן** (.lsplayer kept)
+- Co-op / officer → **קו-אופ / סגן** (a friend with admin rights in the clan)
+- Practice → **אימון**; Drills → **תרגילים**
+- Dry run → **ריצה יבשה**
+- Practice match / sparring clan → **משחק אימון / קלאן ספארינג**
+- Lineup library / Jump throw key → **ספריית ליינאפים / מקש ג'אמפ-ת'רו**
+- Tactics (tool) → **טקטיקות**
+- plan / Playbook / Saved throws → **תוכנית / פלייבוק / זריקות שמורות**
+- Plan trail → **שביל התוכנית**
+- Quick play → **משחק מהיר**
+- Match reviews / the coach → **ניתוחי משחק / המאמן**; a review → ניתוח
+- Quick bot test → **בדיקת בוטים מהירה**
+- test range → **מטווח**
+- Weapon Studio / Class Studio / Skin Studio → **סטודיו נשקים / סטודיו קלאסים / סטודיו סקינים** (pattern of סטודיו יצורים)
+- Weapons & items → **נשקים ופריטים**
+- base weapon → **נשק בסיס**
+- class (player type) → **קלאס / קלאסים** (what Israeli gamers say; not מחלקה)
+- power / ability → **כוח / יכולת** (an ability fires up to 4 כוחות)
+- sticker / recolor → **מדבקה / צביעה מחדש**
+- Mode balance / Bot people / Bot chat → **איזון מצבים / טיפוסי בוטים / צ'אט בוטים**
+- AI Conversation → **שיחת AI** (glossary; never Chatty bots / Smarter chat)
+- Bot voices → **קולות בוטים**
+- voice pack / pack lines / live lines → **חבילת קולות / משפטים מהחבילה / משפטים חיים**
+- Talk vs type → **לדבר או להקליד**
+- Mic spammers → **ספאמרים במיק**
+- Men and women → **גברים ונשים**
+- Memory / Bots remember you → **זיכרון / הבוטים זוכרים אותך**
+- Bot friends → **חברים בוטים**
+- looks (Photo, Model, Voice) → **מראה (תמונה, מודל, קול)**
+- AI & voice (server tab) → **AI וקול** (glossary)
+- Overlay / overlay key → **אוברליי / מקש אוברליי**
+- In-game menu → **תפריט במשחק**
+- Phone page / Use on your phone → **עמוד טלפון / שימוש בטלפון**
+- borderless window → **חלון ללא מסגרת**
+- Share / share card → **שיתוף / כרטיס שיתוף**
+- Steam Deck controls → **שליטה ב־Steam Deck**
+- Get maps & more (sidebar, was Get more) → **מפות ועוד**
+- Create / Host / Library (hub sections) → **יצירה / אירוח / ספרייה**
+- Get ready (night prep step/button) → **הכנה**; Scout them / scouting → **סקאוטינג**; sign (a player) → **להחתים**
+- Downloads & features (Settings page) → **הורדות ותכונות**; threads (CPU) → **תהליכונים**
+- Clans you play in / Join a friend's clan (co-op) → **קלאנים של חברים / הצטרפות לקלאן של חבר**; off-night → **ערב השלמה**
+- league table heads P / W / L / D → **מש' / נ' / ה' / ת'** (Home's one-letter form chips: נ / ה / ת)
+- Jailbreak games: Simon says → **שמעון אומר**; red light, green light → **דג מלוח** (the Israeli kids' game)
+- invalid solid / Triangulate (editor) → **בראש לא תקין / פירוק למשולשים** (menu: "פירוק בראשים לא תקינים למשולשים")
+- Terrain (editor tool) → **שטח**; sculpt / walkable → פיסול / עביר; heightmap → מפת גבהים; surf ramp → רמפת סרף
+- Decal tool / Texture lights / Sky box / compile profile → **דקאל / טקסטורות מאירות / סקייבוקס / פרופיל קומפילציה**
+- Quick bot test panels: Timings → **תזמונים**; Stuck spots / Hot spots → נקודות תקיעה / נקודות חמות
+- Locker room context lines: a clanmate ({{name}}, {{asker}}) gets no gendered verb; use "לפי {{name}}", "ל־{{name}} יש", noun forms; each placeholder only once (the checker counts them)
+- teamkill / trade (avenging a death) / drop (a gun to a teammate) → **טימקיל / טרייד / דרופ** (app-01, settled by its translator)
+- Utility (player stat) → **יוטיליטי**; Scouting (tab) → **סקאוטינג**; soundboard → **סאונדבורד**
+- full buy / save / force buy → **פול באי / סייב / פורס באי**; forfeit → **הפסד טכני**; no-show → **לא הופיעו**; rematch → **ריבאנץ'**; derby / grudge → **דרבי / חשבון פתוח**; wild card → **ווילד קארד**
+- graphics card / processor → **כרטיס מסך / מעבד**
+- likes you / doesn't like you (bot feelings) → **בקטע שלך / לא בקטע שלך** (no gendered verb on the bot's name)
+- "You" used as a player name (lineup, scoreboard, Locker room) → **אני** (never "את/ה")
+- Career "you" meaning the clan → plural (ניצחתם, אתם טסים); a person's memories are first person past (ניצחתי אותך, אמרת לי), which stays gender-neutral
+- `header.ord` = "מקום {{n}}"; sentences around {{place}} use a colon form ("סיום: {{place}} מתוך 8")
+- {{day}} is the Intl weekday ("יום ראשון"), Hebrew text, so a prefix may be glued: "ב{{day}}", "ל{{day}}"
+- no-show as a counted noun ("{{count}} no-shows") → **אי־הופעה / אי־הופעות** (app-02); off-season → **פגרה**; match week → **שבוע ליגה**; League round N → **מחזור ליגה N**
+- Graveyard / memorial / In memory of → **בית הקברות / דף זיכרון / לזכר**; transfer file (.lscareer) → **קובץ העברה**; carry-overs → **ירושה** ("Career חדשה עם ירושה")
+- World seed / World code → **סיד העולם / קוד עולם**; tier (league editor) → **דרגה**; practice partner → **קלאן ספארינג**
+- overrule / suggest (calls) → **עקיפה, לעקוף / הצעה**; poaching → **חטיפת שחקנים**; earned looks → **מראות שהורווחו**; patch / engraved / MVP trim → **פאץ' / חרוט / עיטור MVP**
+- In-game previews stay English (Hebrew players see the game in English): `overlay2.menuLines.*`, `overlay2.chatPlay/chatCareer`, quoted calls ("lets do split A"); default names that reach the game stay Latin: `leagueEditor.newClan`, `newPlayer`, `sparringName`
+- "+1 / −1" after Hebrew text gets an LRM before the sign (‎+1 מורל), or is rewritten ("המורל יורד ב־1")
+- Studio 2.0 nodes (nodes-01): custom weapon → **נשק מותאם** (stock weapon → נשק מקורי); events as sentences: "נשק מותאם ירה / פגע / הרג / נקנה", "קליע נחת / ניתר", "קלאס נבחר", "יכולת הופעלה", "אסיר מרד", "סוהר עשה פריקיל", "מתחרה עבר צ'קפוינט", "שחקן נדבק"
+- powers (Class Studio): האטה, הקפאה, שריפה, הרעלה, סימון (זוהר אדום), הדיפה, ריפוי, מהירות, מגן, בוסט נזק, אי־נראות, כבידה, קפיצה כפולה, טיפוס על קירות, ג'טפק; Apply / Clear Power → הפעלת כוח / ביטול כוחות
+- Jailbreak: guard / prisoner / rebel / last request / duel → **סוהר / אסיר / מורד / בקשה אחרונה / דו־קרב**; kill on sight → KOS; orders: פתיחת התאים, עמידה במקום, ללכת אחרי הסוהר הראשי, הליכה אל, אגרוף, האחרון להגיב, מחבואים
+- Race: racer / lap / checkpoint → **מתחרה / הקפה / צ'קפוינט**; ZE humans → **בני אדם**; Base spot (hint) → נקודת בסיס
+- ready check / claim (appeal a loss) / approach (transfer offer) / crest → **בדיקת מוכנות / ערעור / פנייה / סמל** (rust-01)
+- map veto → **וטו מפות** (one spelling, not ווטו); entry fee → **דמי השתתפות**; live lines program → התוכנה של המשפטים החיים
+- surf ramp parts: lip / bank / end cap / clip layer / pieces per curve → **שפה / הטיה / מכסה קצה / שכבת ה־clip / חלקים בכל עיקול** (rust-01)
+- compile switch → **מתג** (‎-fast kept); portal file (.prt) → **קובץ פורטלים**; budget counters Clipnodes / Leaves / Planes → התנגשות (Clipnodes) / נראות (Leaves) / מישורים (Planes)
+- Weapon/Class Studio: behavior → **התנהגות**; hitbox, sequence kept Latin (ה־hitbox, ה־sequence); stock weapon → נשק רגיל של המשחק
+- game-01 settings: Death Race (mode) → **Death Race** (kept Latin, like Deathrun); frost grenade → **רימון קרח**; HNS seekers' slash / boosting → **סלאש / בוסטים**
+- game-01 values: "(the game's)" default → **(כמו במשחק)**; "(classic ZE)" → **(ZE קלאסי)**; LST "Round table" (wave schedule) → **לפי טבלת הגלים**; All talk → **כולם שומעים את כולם**
+- Tactics group (some of the team moving together) → **חוליה** (team stays קבוצה); stop / spot → עצירה / נקודה; Tactics plan template names (Rush, Execute, Split, Eco rush...) stay Latin: players type them in game chat (app-06)
+- Weapon Studio stats: recoil / spread / pellets / fuse → **רתע / פיזור / רסיסים / מרעום**; fire modes Semi, Auto, Burst, Pump, Bolt → חצי־אוטו, אוטומטי, צרור, פאמפ, בריח; projectile child → קליע משנה; homing → הנחיה; power-up → פאוור־אפ (app-06)
+- Skin recolor modes Tint / Hue / Color → **שכבת צבע / גוון / צבע**; sticker Mirror → שיקוף (מראה = looks); default names that reach the game (weapons:blankName, mySuggested, skins:namePlaceholder) stay Latin (app-06)
+- Jump to (settings/search palette) → **מעבר מהיר**; Overlay key → מקש אוברליי; macOS System Settings › Notifications → "הגדרות המערכת › עדכונים" (app-06)
+- app-05: named bot → **בוט עם שם** (tab "בוטים עם שם"); hobby → **תחביב**; Bring in (BotProfile.db) → **ייבוא**; radar (overview) buttons → **רדאר** ("יצירת רדאר", "יש רדאר"; overview key stays "מקש ה־overview"); division → **דיוויזיה**
+- app-05 Practice: drill / session → **תרגיל / אימון**; lineup → **ליינאפ**; prefire / retake / execute → **פריפייר / ריטייק / אקסקיוט**; rethrow → **זריקה חוזרת**; flash check → **בדיקת פלאש**; Review tab → **ניתוח**; overlay pin / unpin → **נעיצה / ביטול הנעיצה**
+- app-05 Locker room: mIRC client lines stay English as mIRC showed them (`* {{name}} has left`, `sets away:`, `is now known as`), the text after them in Hebrew; topic change = `* הנושא שונה ל: "..."`; `mem.*` are the bot's first person ("גרמת לי…", "גיבית אותי…")
+- game-01 option labels (quote these in rules notes): Talk vs type → לדבר או להקליד: תמיד מקלידים / בעיקר מקלידים / לפעמים מדברים / כמו בשרת פאבליק / בעיקר מדברים / תמיד מדברים; Mic spammers → ספאמרים במיק; How many bots → כמה בוטים: נדיר / חלק / הרבה; How often they play → כל כמה זמן משמיעים: מדי פעם / לעיתים קרובות / כל הזמן; Music on the mic / Sound spam → מוזיקה במיק / ספאם סאונדים; Show what voice heard → הצגת מה שהבוטים שמעו
+- game-01 more labels: Men and women → רק גברים / בעיקר גברים / קצת נשים / חצי־חצי / רק נשים; Bots use tactics / Bots drive vehicles → אף פעם / לפעמים / תמיד (/ בכל הזדמנות); Bots-only games/stands → כשיש רק בוטים: מחכים לשחקן אנושי / הבוטים משחקים בכל זאת; BB unlocks Classic / Faster / Everything open → קלאסי / מהיר יותר / הכול פתוח; SH Saved / This map only → נשמר / רק במפה הזו; BR Drop in → צניחה מהשמיים; Scarce (ammo) → מועטה; HNS Removed / Kept → מוסרות / נשארות; Dead can watch → צפייה אחרי מוות; Hostage AI → התנהגות בני הערובה (AI): Condition Zero / 1.6 קלאסי
+- nodes-01: Bot Say → בוט: לכתוב בצ'אט (pin Said → נשלח); hint nodes → נקודת הרמז הקרובה / נקודת רמז אקראית / כל נקודות הרמז; getters קלאס השחקן / הנשק המותאם ביד / הסוהר הראשי / המקום במרוץ; Muzzle → לוע; By (who caused a power) → גורם; All of them → כולם (powers) / כולן (abilities); Jail order Race / Boxing / Cancel the order → מרוץ / אגרוף / ביטול הפקודה
+- app-01 Career/bots: Tryouts tab → **מבחני קבלה** (full form, also in sentences); Recruit → גיוס; candidate → מועמד; Position (player card) → עמדה; Spray pool → מאגר ספריים; shoutbox / hit counter → שאוטבוקס / מונה מבקרים; worn out → **בלי כוח** (colon form with names)
+- app-01 moods (lineup.moods, nouns so no gender): אין מה לדבר / זעם / מרירות / עצבים / קרירות / יחס ניטרלי / בסדר / סבבה / נאמנות / באש ובמים איתך / משפחה; scouting word chips are nouns too (הרבה החטאות, טילט מוקדם, תמיד טרייד…)
+- app-01 claims: Cleared / Not proven / Guilty → **זיכוי / לא הוכח / הרשעה**; reputation Shady / Unknown / Respected / Famous → מפוקפק / לא מוכר / מוערך / מפורסם; rivalry scale Friendly / Rivals / Heated / Bad blood → ידידותית / יריבות / לוהטת / דם רע
+- app-01 IRC: mIRC client lines stay English (`Now talking in #…`, `Sable has joined`, `* X is now known as`); channel topics are Hebrew: `הנושא: "…"` / `הנושא שונה ל: '…'`; "the boss" (the player) → הבוס, only in noun/colon forms ("{{k}}-{{d}} לבוס"), never with a verb; forum "Powered by" → מבוסס על
+- rust-01: terrain cell / piece / hole → **תא / חלק / חור**; terrain paint brush → **מברשת** (map brush stays בראש); Fill holes → "מילוי חורים"; Make it all walkable → "הפיכת הכול לעביר"; View › Background pictures → "תצוגה › תמונות רקע"; path_corner corner → פינה, Add next corner → "הוספת הפינה הבאה"
+- rust-01: weapon logic (Studio graph of a weapon) → **לוגיקה של נשק**; Career notifications → **התראות**; tray: "פתיחת Loner-Strike / יציאה מ־Loner-Strike"; gamelimits fence → **גדר**; pickup game (#pickup) → **משחק פיקאפ**; scrapbook card → צילום טבלת תוצאות
+- rust-01: mode list groups (common:modeGroups, until the app ships its own) → קלאסי, Deathmatch, נשק בלבד, זומבים, הישרדות, תנועה, מסיבה, RPG; "Update server files" → "עדכון קבצי השרת"; "Allow players with their own copy of the game" → "לאפשר לשחקנים עם עותק משלהם של המשחק"; Play voice toggle quoted as "לדבר עם הבוטים" (misc:playVoice.use)
+- Tryout night (one evening) → **ערב מבחנים**; the Tryouts tab/feature → **מבחני קבלה** (both fine together)
+- app-06 servers/setup: Last Stand armory → **נשקייה** (setting Shop prices → "מחירי החנות"); server tab Effects → **אפקטים**; players with their own copy of the game (non-Steam) → **שחקנים עם עותק משלהם של המשחק**; Export for any server → **ייצוא לכל שרת**; Color vision → **ראיית צבעים**; Studios / Test & fix / Map extras / Customize (Tools groups) → **סטודיואים / בדיקה ותיקון / תוספות למפה / התאמה אישית**
+- app-06 skins/weapons: model slots First person / In hands / On the ground → **גוף ראשון / בידיים / על הרצפה**; a CS player class (GIGN, "Condition Zero class") → **דמות** (קלאס is only Class Studio's); weapon logic → **לוגיקה של נשק** (as rust-01), its graph → **גרף לוגיקה**; trigger Alt fire → **ירי משני**; split child → **קליע משנה** ("Part only" = "רק חלק")
+- app-03: tonight's lineup (the five) → **הרכב** (grenade lineups stay ליינאפ); Knows it (plan knowledge) → **היכרות**; league report (results by the numbers) → **דוח ליגה**; mood → **מצב רוח** (Loyal / Happy / Fine → נאמן / שמח / בסדר)
+- app-03 Bot chat page: line / section / placeholder → **שורה / סעיף / מציין מקום**; "a person" (human, vs the bot "it") → **שחקן אנושי**; condition chips use colon framing ("{{what}}: לפחות {{value}}")
+- app-03 Downloads & features: speech model / order model / phrase matcher → **מודל הדיבור / מודל הפקודות / מזהה הביטויים**; size labels Light / Full / Base / Small / Big → קל / מלא / בסיסי / קטן / גדול; Talk to the bots → "לדבר עם הבוטים" (shipped misc)
+- app-03: creature drops / resistances → **שלל / עמידויות**; Build a drill (Practice) → **בניית תרגיל**; Steam Deck UI names (Game Mode, Edit Layout, Radial Menu, View) stay English (Steam has no Hebrew UI); default names that reach the game stay Latin (classes:myClass, myAbility, creatures:blankName)
+- app-04 editor Terrain: Create / Sculpt / Paint → **יצירה / פיסול / צביעה**; sculpt brush → **מברשת פיסול** (a paint brush is מברשת; a map brush stays בראש); Raise / Lower / Flatten / Smooth / Noise → הגבהה / הנמכה / השטחה / החלקה / רעש; Falloff → דעיכה; cell → תא; Resample → דגימה מחדש; Background pictures → תמונות רקע; portals → פורטלים
+- app-04 Ramp tool → **רמפה**; Path Smooth / Arcs → מסלול חלק / קשתות; Flat top → שפה שטוחה; End caps → מכסי קצה; Path corners (path_corner tools) → **פינות מסלול**; "Make detail" → הפיכה ל־detail; compile stage labels "בראשים (CSG)" (Hebrew first on Tools pages)
+- app-04 Map simulator: Weapon test → **בדיקת נשק**; Win share / Time to kill → **אחוז ניצחונות / זמן להריגה**; Test plans → **בדיקת תוכניות**; "given up" (a plan) → ננטשה
+- app-04 Locker room: fx chips "{{who}}: יותר בקטע שלך"; fx.someone → מישהו מהקלאן; bots' first-person lines avoid present tense (future, past or nouns: "אאמין", "הבנתי", "בשליחה"); /me actions with {{name}} written as nouns ("* סודה וירטואלית לכולם, באדיבות {{name}}"); roles in context "התפקיד של {{name}}: Lurker"; "ok grandpa" → אוקיי דינוזאור; [{{league}}] bot lines in formal Hebrew ("נא להשיב", "ניתנה אזהרה")
+- app-02 (Career): the five / lineup / starting position → **החמישה / הרכב / עמדת פתיחה**; kick from the clan → **הוצאה מהקלאן** (dialog title "להוציא את {{name}} מ־{{clan}}?"); PUG → **פאג / פאגים**; away message → **הודעת away**
+- app-02: Crest & tag (menu) → **סמל ותג**; jersey patch / engraved / clutch decal → **פאץ' על החולצה / חרוט / דקאל קלאץ'**; Custom (world badge) → **מותאם**; badges Fell / Was Hardcore / Was Real time → **נפלה / הייתה הארדקור / הייתה בזמן אמת** (Career is feminine)
+- app-02: Game feel in matches → **אווירה במשחקים**; highlights / milestones / coach contracts (goals) → **היילייטים / אבני דרך / חוזים של המאמן (יעדים)**; Great rounds → **סיבובים גדולים**; burnout → **שחיקה**
+- app-02: Overlay ways: Window on top / In-game menu / Phone → **חלון מעל המשחק / תפריט במשחק / טלפון**; overlay panel orders are Hebrew labels (אחריי, להחזיק כאן, הולכים B, סייב, דרופ AWP אליי), `menuLines.*` stay English
+- app-02: chips about a player (`team2.tie.*`, `tx.*`, memories) use noun/colon forms or 2nd-person past ("הבטחת חולצות", "תמיכה מצדך", "התשובה של {{name}}: לא"); chat speakers use future 1st person ("אני אצפה") or neutral words to stay gender-free
+- app-05: Get maps (link/button) → **השגת מפות**; Create (sidebar section) → **יצירה**; Effects (rules section, was Fun & effects) → **אפקטים**; jump-throw → **ג'אמפ-ת'רו**; dry run → **ריצה יבשה**; sparring side → **צד הספארינג**; era demos → **דמואים מהתקופה**
+- app-05 range: stock player → **שחקן רגיל**; units → **יחידות**; point blank → **מטווח אפס**; Hit areas / Trails / Close-up → **אזורי פגיעה / שובלים / תקריב**; Target: Auto → **מטרה: אוטומטי** (מטרה is feminine: עומדת, רצה)

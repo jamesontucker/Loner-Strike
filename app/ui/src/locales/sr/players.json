@@ -36,7 +36,7 @@
   "banNote": {
     "lift": "Admin ili vlasnik može da ga skine u „Moderacija > Banovi“.",
     "liftYou": "Možeš da ga skineš u „Moderacija > Banovi“.",
-    "timed": "Vremenski ban se završava i ako se igra ili server restartuje."
+    "timedKept": "Važi i posle restarta i ažuriranja: Loner-Strike ga vraća dok je otvoren."
   },
   "banning": "Banovanje…",
   "bringing": "Dovođenje…",

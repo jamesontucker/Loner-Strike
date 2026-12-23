@@ -34,6 +34,7 @@
     "acceptedAnInvite": "A acceptat o invitație",
     "madeAnInviteForA": "A creat o invitație pentru un Moderator",
     "typedInTheConsole": "A scris în consolă: {{command}}",
+    "changedTheChatCommands": "A schimbat comenzile de chat",
     "changedTheModesInThe": "A schimbat modurile din votul de mod",
     "changedA5v5Match": "A schimbat un meci 5v5",
     "sent": "A trimis {{cmd}}",
@@ -50,7 +51,8 @@
     "mutedAPlayer": "A dat mute unui jucător",
     "setFor": "A setat {{cvar}} la {{value}} pentru {{mode}}",
     "setTo": "A setat {{cvar}} la {{value}}",
-    "changedAModeSetting": "A schimbat o setare de mod"
+    "changedAModeSetting": "A schimbat o setare de mod",
+    "madeAChange": "A făcut o modificare"
   },
   "controlRoute": {
     "serviceUrl": "Service URL",

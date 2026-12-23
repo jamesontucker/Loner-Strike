@@ -732,3 +732,161 @@ doesn't understand them yet):
 | unsaved changes (quit dialog) | незбережені зміни | where.* in the locative: «в редакторі мап», «в Студії режимів» |
 | `{{what}}` = The Function / Macro / struct / Custom Event | Функція / Макрос / Структура / Власна подія | always at the start: «{{what}} «{{name}}»: …» |
 | sequence (creature animation) | анімація (sequence) | pin «Номер анімації» |
+
+## 2.0 terms
+
+Settled 2026-12-21 for the 2.0 pass (from terms-2.0.md). Use these words everywhere: sidebar,
+tabs, sentences, server.json, Studio nodes, loner_ua.txt. Inflect like any noun.
+
+- Career → **Career** (name, Latin letters, never «кар'єра»; indeclinable, agrees as feminine like «кар'єра»: «Нова Career», «твоя Career», «у Career»); where a case would show or a noun is needed: «режим Career», «налаштування Career»
+- Careers (list) → **Усі Career** (list title); in sentences «твої Career», «список Career»
+- New career → **Нова Career**
+- Home (career tab) → **Головна**
+- The week / Week → **Тиждень** («Цей тиждень»)
+- Locker room → **Роздягальня** (the clan's IRC chat; the sports word for the team's own room)
+- Team (tab) → **Команда**
+- League → **Ліга**
+- Web (in-app browser) → **Інтернет** (era word: сайти кланів, форум, новини)
+- Career settings → **Налаштування Career**
+- Living world → **Живий світ**; presets Focused / Lively / Full → Стриманий / Жвавий / Повний
+- Custom world → **Свій світ** (пісочниця: без ліміту очок, поза Залою слави)
+- clan → **клан** (never «клуб», «гільдія»)
+- clan tag → **клан-тег**
+- clan fund → **каса клану** (header short: «Каса»); chip in → скинутися
+- night → **вечір** (one evening's game, never «ніч»): ігровий вечір, вечір матчу, вечір скріму, кубковий вечір
+- match night → **вечір матчу** (матч ліги, іде в таблицю)
+- scrim → **скрім** (glossary; pl. скріми)
+- rest night / free day → **вільний вечір / вихідний**
+- Play it / Watch / Let bots play → **Грати / Дивитися / Хай грають боти** («Грати» = start the match)
+- hidden server → **прихований сервер**
+- Match simulation → **Симуляція матчів**; Quick / Light / Balanced / Full → Швидка / Легка / Збалансована / Повна
+- Tryouts → **Відбір** (page; «на відборі», «вечір відбору»)
+- Transfers → **Трансфери** (трансфер)
+- roster lock → **заморожування складу**
+- ringer → **заміна на вечір** (short «заміна»; «взяти заміну»)
+- bench → **запасний** (the player) / **на лаві запасних**; tab label «Запас»
+- Captain / Coach (role) → **Капітан / Тренер**
+- caller / in-game leader (IGL) → **колер / лідер у грі (IGL)**; short «колер», «IGL»
+- Entry, AWPer, Lurker, Support, Anchor → **Ентрі, Авапер, Луркер, Сапорт, Опорний** (CS role words in Cyrillic, as players say them)
+- morale / form / nerve → **мораль / форма / нерви**; on fire / steady / a bit cold → у ударі / рівно / трохи охолов
+- Played together (chemistry) → **Зіграність** (football word for players who know each other's game)
+- Scrim reputation → **Репутація у скрімах**
+- rival / Rival skill → **принциповий суперник** (short «суперник») / **Сила суперників**; Gentle / Normal / Steep → М'яка / Звичайна / Жорстка
+- Consequences → **Наслідки**; Relaxed / Standard / Hardcore → М'які / Звичайні / Хардкор
+- Pace → **Темп**; Your own pace / Real time → Свій темп / Реальний час
+- Open, Main, Premier, Invite → **kept** (division names, Latin letters)
+- playoffs / semifinal / final / table → **плей-оф / півфінал / фінал / таблиця**
+- Weekend cup / Regional cups → **Кубок вихідних / Регіональні кубки**
+- World Cyber Gathering → **kept**
+- Hall of Fame / Legacy / finale → **Зала слави / Спадщина / останній сезон** («фінал» is the final match)
+- Trophy cabinet / Scoreboards → **Вітрина трофеїв / Таблиці рахунку** (glossary «таблиця рахунку»)
+- Gear (era hardware from the fund) → **Залізо** (ЕПТ-монітор, миша, навушники; «спорядження» is in-game gear)
+- Away → **Відсутні** (person: «відсутній»: сесія, робота, переїзд)
+- Make a player → **Створити гравця**
+- Co-op / officer → **Кооп / заступник** (friend with admin rights in the clan: «заступник капітана», short «зам»)
+- ready check (co-op) → **перевірка готовності**
+- Practice → **Тренування** (section and Career practice)
+- Drills → **Вправи**
+- Dry run → **Холостий прогін** (your five walk the plans, nobody shoots back)
+- Practice match / sparring clan → **Тренувальний матч / спаринг-клан**
+- Lineup library / Jump throw key → **Бібліотека розкидок / клавіша джамп-кидка** («розкидка» = grenade lineup)
+- Tactics (tool) → **Тактики**
+- plan / Playbook / Saved throws → **план / План на матч / Збережені кидки**
+- Plan trail → **Слід плану**
+- Quick play → **Швидка гра**
+- Match reviews / the coach → **Розбори матчів / тренер**; a review → «розбір»
+- Quick bot test → **Швидкий тест ботами**
+- test range → **стрільбище**
+- Weapon Studio / Class Studio / Skin Studio → **Студія зброї / Студія класів / Студія скінів** (like Студія істот; «у Студії зброї»)
+- Weapons & items → **Зброя та предмети**
+- base weapon → **базова зброя**
+- class → **клас**
+- power / ability → **сила / здібність** (a здібність fires up to 4 сили)
+- sticker / recolor → **наліпка / перефарбування** (перефарбувати; spray glossary «наліпка»)
+- Mode balance / Bot people / Bot chat → **Баланс режиму / Особистості ботів / Чат ботів** (first two shipped)
+- AI Conversation → **Розмови з ШІ** (glossary; in «» as a name, declined; never Chatty bots / Smarter chat)
+- Bot voices → **Голоси ботів**
+- voice pack / pack lines / live lines → **голосовий пак / фрази з паку / живі фрази**
+- Talk vs type → **Голос чи чат**
+- Mic spammers → **Спамери в мікро** (music and sound clips on the mic)
+- Men and women → **Хлопці й дівчата**
+- Memory / Bots remember you → **Пам'ять / Боти пам'ятають тебе**
+- Bot friends → **Друзі-боти**
+- looks (Photo, Model, Voice) → **Образ (Фото, Модель, Голос)** (never «облік» = accounting)
+- AI & voice (server tab) → **ШІ та голос** (glossary)
+- Overlay / overlay key → **Оверлей / клавіша оверлею**
+- In-game menu → **Меню в грі**
+- Phone page / Use on your phone → **З телефона / На телефоні** (glossary «На телефоні», «панель на телефоні», «Доступ із телефона»)
+- borderless window → **вікно без рамки**
+- Share / share card → **Поділитися / картка** («картка результату»)
+- Steam Deck controls → **Керування Steam Deck**
+- Get maps & more (sidebar, was Get more «Більше контенту») → **Мапи та контент**
+- Create / Host / Library (hub sections) → **Створити / Хостинг / Бібліотека** («Моя бібліотека»)
+- Scouting (career tab) / scouting report → **Розвідка** / **звіт розвідки**
+- Recruit (career page) → **Набір**
+- forfeit / no-show → **технічна поразка** / **неявка**
+- wild card (regional cup) → **вайлд-кард**
+- trade (avenge a teammate's death) → **розмін**, розміняти
+- Soundboard (mic spammers) → **Саундборд**
+- shoutbox (clan site) → **шаутбокс**
+- off-night (co-op practice that counts) → **вечір поза матчами** (тренування аіму, мікс)
+- "a person" in Bot chat section names → **Людина** («Людина кемпить»), "someone" → хтось, "it" (the bot) → he-forms
+- Bot chat slots that arrive in English ({said}, {ask} in botchat-locker; {moment_when} in botchat-memory): frame {said}/{ask} after a colon («в ірці було: {said}», «буде {ask}»); leave {moment_when} out of Ukrainian lines
+- Jailbreak warden in bot chat → **вертухай** (as the shipped jb lines); KOS in chat → «кос», LR → «лр»; counts with {site} as «бунтарів: {site}», «в'язнів лишилось: {site}» (no plural noun after the number)
+- IRC in bot chat → **ірка** («в ірці»); drop (a gun to a teammate) → **дроп**, скинути
+- player numbers Aim / Reflexes / Nerve / Teamwork / Utility / Aggression → **Аїм / Реакція / Нерви / Командна гра / Гранати / Агресія** (Career, Bot friends); form Hot / Steady / Cold → У ударі / Рівно / Не в ударі (gender-neutral; not «Охолов»)
+- buys full buy / save / force buy → **фул бай / еко / форс**; worn out (tired) → **виснажений**; rest night button Rest → «Відпочити»
+- derby / grudge (rivalry tags) → **дербі / принциповий** (caps ДЕРБІ, ПРИНЦИПОВИЙ); head to head → **особисті зустрічі**; bad blood → ворожнеча
+- cheating claim → **звинувачення в читах**; verdicts Cleared / Not proven / Guilty → **Виправдано / Не доведено / Винний**
+- map veto / strike a map → **вето мап / викреслити**; runner-up → **срібний призер** (cup: фіналіст)
+- transfer file (.lscareer move) → **файл перенесення**; Career place ordinal `header.ord` → «{{n}}-е» (as in-game «%d-е»)
+- a player retiring (Career story) → «завершив виступи» (keep «кар'єра» out of Career text, the product name stays Career)
+- Set Class (Studio node, named in Class Studio) → **«Задати клас»**; Build a drill (Practice) → **«Створити вправу»**; Weapon skin → **скін зброї**
+- Downloads & features → **Завантаження та функції**; speech model / order model / phrase matcher → **модель мовлення / модель наказів / розпізнавач фраз**; Talk to the bots → «Говорити з ботами» (as shipped in misc)
+- ready-check answer Ready / Can't tonight → **«Я в грі» / «Не сьогодні»** (gender-neutral); bot chat placeholder ({name}) → **заповнювач**
+- Steam Deck (Steam's uk UI): Game Mode → ігровий режим, Edit Layout → «Редагувати розкладку», template «Клавіатура (WASD) і миша», Radial Menu → радіальне меню, D-pad → хрестовина
+- Consequences in sentences → «на Хардкорі», «значок Хардкору»; Go on as Standard / Make it {{level}} → «Продовжити на «Звичайних»» / «Перейти на «{{level}}»»; badge Fell → «Упав»; Graveyard / memorial → **Цвинтар / меморіал**
+- off-season → **міжсезоння**; match week → **ігровий тиждень**; tier (league editor) → **дивізіон**; World code / World seed → **Код світу / Сід світу**; Vacation (Real time) → **Відпустка**
+- overrule (the caller) → **скасувати рішення** (колера); in-game call phrases («how about rush b», «lets do split A») stay English: gm_tactics parses them
+- jerseys → **форма клану**; LAN café (era sponsor) → **комп'ютерний клуб**; PUG / pickup game → **пуг / пікап-гра** (#pickup stays); milestones → **досягнення**; highlights → **хайлайти**; Custom world badge CUSTOM → «СВІЙ СВІТ»
+- Weapon events (Studio nodes, named in Weapon Studio / weapon logic): On Weapon Fire / On Weapon Hit / On Projectile Land → **«Зброя вистрілила» / «Зброя влучила» / «Снаряд упав»** (past tense like «Раунд почався»)
+- More modes (mode-list group, `common:modeGroups.more`) → **Інші режими**; Jump to (search, `nav:jump`) → **Перейти до** («у «Перейти до»»)
+- Tools groups (2.0): Studios / Test & fix / Map extras / Watch / Customize → **Студії / Тест і виправлення / Для мап / Перегляд / Під себе**
+- Bots use tactics (GMS_BOT_LS_PLANS, named on the Bots page) → **Боти використовують тактики**; Tactics stop / spot / group → **зупинка / позиція / група** (site stays «точка»)
+- Weapon Studio words: custom weapon → **власна зброя**; item / power-up → **предмет / павер-ап**; projectile / split child → **снаряд / дочірній снаряд**; recoil / spread / pellets / clip / spare ammo → **віддача / розкид / дробини / магазин / запасні патрони**; kill feed → **кілфід**; Remix → «Ремікс»; Skin Studio recolor modes Tint / Hue / Color → **Відтінок / Тон / Колір**; sticker → наліпка
+- sign (a player, Tryouts/Home) → **взяти (в клан)** («Візьми на відборі ще {{count}} гравця»); transfer window → **трансферне вікно**
+- Bot chat page (`chatlines`): line / section / condition / flag / thread → **фраза / розділ / умова / прапорець / гілка**; Loner-Strike's lines / your lines → **фрази Loner-Strike / твої фрази**; section names use he-forms for the bot, «Людина …» for a person; "Do something crazy" → «Зроби щось дике»; conga line → «паровозик»
+- Locker room memory chips (`career:lockermem`) → noun-led, gender-free: «Обіцянка: …», «Прохання: …», «Домовилися про план: …», states «дотримано / порушено / виконано / проігноровано»
+- Class Studio: trigger → **тригер**, moments in neutral present («Спавниться», «Вбиває когось», «Отримує шкоду», «Гине»); stock player → **звичайний гравець**; effective health → **ефективне здоров'я**; ability menu → **меню здібностей**; quick picks Normal / Fast / Tough / High jumper → Звичайний / Швидкий / Живучий / Стрибун
+- coach review deaths (gender-free): «{{of}}: убивця {{by}} (…)», «{{of}}: тімкіл від {{by}}»; clutch line «{{who}}: виграний клатч 1v{{vs}}»; league table heads P / W / L → **І / В / П**
+- Downloads size labels Light / Full / Base / Small / Big → **Легка / Повна / Базова / Мала / Велика** (agree with «модель»)
+- Creature Studio flyers: drops → **лут**; resistance (damage by weapon) → **опір**; roost → **насідало** («висить на стелі»); flock → **зграя**; volley → **залп**; mode groups Weapon only / Survival / Movement / Party → **Одна зброя / Виживання / Рух / Розваги**
+- Bots page: Spray pool → **Спреї ботів**; Understanding what you ask (order files) → **Розуміння твоїх прохань**; bot memory words memory / moment / nickname / fades in → **спогад / момент / прізвисько / забудеться через …**; Forget / Forget me / Clear all → «Забути» / «Забути мене» / «Очистити все»; moments gender-free for the bot («Ти загинув від ножа {{bot}}», «тебе вбито {{count}} рази»)
+- Match simulation level "Every match" (was Full) → **Усі матчі**; weekend cup rounds (stages) → **етапи**; trash talk → **перепалки**; reputation words Shady / Unknown / Respected / Famous → Сумнівна / Невідома / Шанована / Знаменита
+- Career moods −5…5 (gender-free): Терпець урвався / У люті / Ображається / Дратується / Прохолодно / Нейтрально / Нормально / Радіє / За тебе горою / За тебе в огонь і воду / Як рідня
+- clan names as subjects (news, league, cups): noun-led, no verb agreement on the name: «Перемога {{w}} над {{l}} …», «Неявка {{l}} на фінал», «{{clan}} — чемпіони», «Переможець: {{winner}}»; `coach.*` notes talk to the clan as plural ви («Ходіть парами»), `coach.play.*` to the player as ти
+- a call / to call (caller's plan) → **кол / колити** («Колить {{name}}», «Колиш ти», «Кол: {{plan}}»); Living world frequency Few / Normal / Lots → **Рідко / Помірно / Часто**; Game feel in matches → **Атмосфера в матчах**, its level Light → **Мінімум**
+- Trophy cabinet looks: engraved gun / clutch decal / MVP gold trim / patch / clan skin pack → **ствол із гравіюванням / декаль за клатч / золота окантовка MVP / нашивка / пак скінів клану**; PSU → **БЖ**; spare parts box → **коробка із запчастинами**; badges Was Hardcore / Was Real time → «Був Хардкор» / «Був реальний час»
+- Map editor 2.0 (`editor`, `editorParity`): invalid solid / Triangulate → **некоректне тіло / Тріангулювати** (menu «Правка › Тріангулювати некоректні тіла»); terrain / sculpt / heightmap → **рельєф / ліпити / карта висот**; surf ramp → **серф-рампа** (tool «Рампа»); sky box → **скайбокс**; texture lights → **світло текстур**; decal (tool) → **декаль** («Декаль»); path corner → **точка шляху**; compile profile / switch → **профіль компіляції / ключ**; background picture → **фонове зображення**; engine limits → **ліміти рушія**
+- Map editor insights: Timings (panel) → **Таймінги**; stuck spot / hot spot → **місце застрягання / гаряча точка**; Map simulator weapon test → **Тест зброї**, Time to kill / Win share → «Час до вбивства» / «Частка перемог»
+- Locker room IRC client lines: «* тему змінено: «…»», nick change «* {{name}} змінює нік на …», quit/part «* {{name}} виходить (…)», away «* {{name}} іде в away (…)», mode «* X ставить режим +m»; league bot lines stay lowercase and formal («[{{league}}] отримано. …»); bot lines in present tense or noun-led to stay gender-free
+- Shop prices (GMS_LST_SHOP_SCALE) → «Ціни в магазині» (quoted by rules:tables.lst_shop.note)
+- Practice drill names (`practice:modes`): Grenades / Prefire / Retakes / Aim & DM warm-up / Executes / Review / Build a drill → **Гранати / Префаєр / Ретейки / Аїм і розминка в DM / Виходи / Аналіз / Створити вправу**; sparring side → **спаринг-команда**; rethrow → «Ще кидок»; flash check → «Перевірка флешки»
+- People page: Named bots → **Іменні боти**; Hobbies → **Хобі**; kind (of person) → **тип людини**; Mic spam (per person) → «Спам у мікро» (the bot setting stays «Спамери в мікро», a spammer = «спамер у мікро»)
+- Test range readouts (`range`): units → **юн.** («{{n}} юн./с»), stock player → **звичайний гравець**, Time to kill → «Час до вбивства»; counts as «Шкода: {{n}}», «Влучань: {{hits}} з {{of}}»
+- overview (map picture, nav/overview pages) → **радар**; Hide'n'Seek hiders / seekers → **хованці / шукачі**; Deathrun runners / trap terrorist → **ранери / терорист біля пасток**; Zombie Plague ammo packs stay **ammo packs**
+- call (кол) declines with one л: кол, колу, колів, колами; avoid the bare plural «коли» (reads as "when"): use «колів»/«колами» or rephrase. Never «колли».
+- verdict Guilty → «Вину доведено» (gender-neutral; not «Винний»)
+- Mode settings 2.0 (loner_ua.txt GMS_*, quoted by the Rules page notes), bots/voice: Men and women «Хлопці й дівчата» (Лише хлопці / Здебільшого хлопці / Трохи дівчат / Порівну / Лише дівчата); Bots remember you «Боти пам'ятають тебе»; Plan trail «Слід плану»; Talk vs type «Голос чи чат» (Завжди пишуть / Здебільшого пишуть / Інколи говорять / Як на пабліку / Здебільшого говорять / Завжди говорять); Mic spammers «Спамери в мікро», How many bots «Скільки ботів» (Мало / Кілька / Багато), How often they play «Як часто вмикають» (Час від часу / Часто / Постійно), Music on the mic «Музика в мікро», Sound spam «Спам звуками»; Show what voice heard «Показувати почуте»; Bots use tactics «Боти використовують тактики» (Ніколи / Інколи / Завжди); Bots drive vehicles «Боти водять техніку» (… / Коли тільки можуть); Hostage AI «ШІ заручників» (Condition Zero / Класичний 1.6)
+- Mode settings 2.0, standard CS: Punish team kills «Покарання за тімкіл»; Kick idlers & TKers «Кік AFK і тімкілерів»; Dead can watch «Мертві можуть дивитися» (За будь-ким / За своєю командою / За своєю командою, від першої особи); All talk «Голос для всіх (alltalk)»; Flashlights «Ліхтарики»; Win limit «Ліміт перемог»; Vehicle fights «Бої на техніці»; Top speed «Макс. швидкість» (Звичайна / Surf (3500)); Armor «Броня» (Немає / Кевлар / Кевлар + шолом); Free flashbang / smoke «Безкоштовна флешка / Безкоштовний смок»
+- Mode settings 2.0, Last Stand / Battle Royale: Flying creatures «Літаючі істоти» (Вимк. / За таблицею хвиль / Раніше); Setup time «Час на підготовку»; Break between waves «Перерва між хвилями»; Money per wave «Гроші за хвилю»; Supply drops «Скиди припасів» (Кожна хвиля / Кожні 2 хвилі…); Shop prices «Ціни в магазині» (Удвічі нижчі / Звичайні / 1,5x / Удвічі вищі); Enemies at once «Ворогів одночасно» (Авто…); Bots-only stands / games «Коли на сервері лише боти» (Чекати на людину / Боти грають самі); HE grenades / Flashbangs / Smoke grenades carried «HE-гранат / Флешок / Смоків із собою» (… (як у грі)); First zone shrink «Перше звуження зони»; Start «Старт» (Стрибок із неба / На землі); Ammo «Набої» (Дефіцит / Як зазвичай); Death crates «Ящики із загиблих»; Squad lobby «Лобі загонів»; Bleed-out time «Час до вибування» (Без збивання з ніг / …); Squad friendly fire «Вогонь по своїх у загоні»; Healing items in slot 5 «Лікування в слоті 5» (… / Вимк. (лише F і меню))
+- Mode settings 2.0, Zombie Escape / Zombie Plague: (classic ZE) «(класичний ZE)»; Zombie speed «Швидкість зомбі» (250 (як із ножем) …); Human speed bonus «Бонус швидкості людей»; First zombies' health «Здоров'я перших зомбі» (Удвічі більше, ніж у зомбі / …); First zombies held «Перших зомбі тримають»; Late joiners as zombies «Запізнілі стають зомбі»; Crouch knockback «Відкидання в присіді» (Повне / 0,5x / 0,25x); Zombie gravity «Гравітація зомбі»; Human health «Здоров'я людей»; Humans can buy armor «Люди можуть купувати броню»; Knockback «Відкидання»; Zombie leap «Стрибок зомбі» (Усі зомбі / Перший зомбі / Останній зомбі); Infection starts after «Зараження через»; Extra items «Додаткові предмети»; Zombie classes «Класи зомбі»; Last human bonus HP «Бонус HP останній людині»; Damage zombies take «Шкода по зомбі» (Половина / 75% (стандарт) / Повна); Damage per ammo pack «Шкода за ammo pack»; Human unlimited ammo «Безкінечні набої людей» (Запасні набої / Без перезарядки); Remove doors «Прибрати двері» (Ні, залишити / Обертові / Усі); Respawn delay «Затримка відродження»; First zombie health «Здоров'я першого зомбі» (Звичайне / Подвійне / Потрійне); Ammo packs for a win «Ammo packs за перемогу»; Weapon menu time «Час на меню зброї»; Zombie night vision «Нічне бачення зомбі» (Одразу ввімкнене / В інвентарі / Немає); Human armor «Броня людей»; Frost grenade freeze «Заморозка морозною гранатою»; Frost freeze time / Frost hits thrower «Тривалість заморозки / Мороз діє на того, хто кинув»
+- Mode settings 2.0, HNS / KZ / Paintball / Deathrun: Hider HE / smoke grenades «HE / Смоки в хованців»; Silent footsteps «Тихі кроки» (Ні в кого / У хованців / У шукачів / В усіх); No landing slowdown «Без сповільнення після приземлення»; Boosting «Бусти» (Дозволені / Не на тіммейтах / Ні на кому); Seekers' slash «Удар ножем у шукачів»; Teams swap «Зміна команд» (Коли виграють шукачі / Кожні N раундів); Map doors «Двері на мапі», Glass and vents «Скло й решітки вентиляції» (Прибрані / Залишені); Map lighting «Освітлення мапи» (Звичайне / Тьмяне / Темрява); Main gun «Основна зброя» (Вибір у меню / За вбивства / Випадкова); Paint grenade «Граната з фарбою»; Smoke grenade «Смок»; Vendetta «Вендета»; Super Launcher kept; Sprint stamina «Запас спринту» (Короткий / Звичайний / Довгий); Checkpoints «Чекпоінти» (Дозволені / Вимк. (лише pro-забіги)); Pause during a run «Пауза під час забігу»; Noclip while paused «Noclip на паузі»; Hook speed «Швидкість гака» (Повільна (класика)…); Walk through climbers / runners «Прохід крізь інших / крізь ранерів»; Menu on spawn «Меню на спавні»; Other weapons «Інша зброя»; Timer display «Показ таймера» (Таймер раунду / HUD / Вимк.); Extra lives values «Вимк. / За вбивства / За вбивства й перемоги T»; No fall damage for T «T без шкоди від падіння»; Kill command «Команда kill» (Заблокована / Дозволена)
+- Mode settings 2.0, WC3 / BB / SJ / SH / GG / Death Race: Ultimates locked for «Ульти заблоковано на старті» (Ні / 5 с…); Shop while dead «Магазин після смерті»; Shop items where «Де купувати предмети» (Будь-де / Лише в зоні купівлі); Limit HE grenades «Ліміт HE-гранат» (Вимк. / Одна HE за раунд); Prep time «Час на підготовку»; Blocks per builder «Блоків на будівельника»; Bot builder damage «Шкода ботів-будівельників»; Bots per base «Ботів на базу»; Bots build bases «Боти будують бази»; Bots split at «Боти діляться, коли їх» (4 і більше…); Bots use saved bases «Боти беруть збережені бази»; Guns & classes unlock «Відкриття зброї й класів» (Класика / Швидше / Усе відкрито); Kick power «Сила удару» (Слабка / Звичайна / Сильна / Дуже сильна); Loose ball resets after «Вільний м'яч повертається через»; Goal guard radius «Радіус захисту воріт»; Save XP «Збереження XP» (Зберігається / Лише на цю мапу); Top-level hero limit «Ліміт героїв топ-рівня»; Drop heroes alive «Скидати героїв за життя»; Catch-up XP «XP для відстаючих»; Objective XP «XP за цілі мапи»; Headshot XP bonus «Бонус XP за хедшот»; Bots' power key delay «Затримка сил у ботів»; GG: Bots skip grenade level «Боти пропускають рівень гранати», Late joiners start «Запізнілі починають з» (Рівня 1 / Середнього рівня / Найнижчого рівня), New grenade after «Нова граната через», AWP one shot «AWP з одного пострілу», Triple bonus «Потрійний бонус», Suicide loses a level «Самогубство забирає рівень», Games per map «Ігор на мапу», Knife / Grenade level kills «Вбивства на рівні ножа / гранати» (Третина / Половина / Усі); Death Race: Crates break on «Ящики ламаються від» (Дотику (ящики) / Дотику (усе ламке) / Лише пострілів), Respawn where you died «Відродження там, де загинув», Slipstream «Слипстрім»
+- In-game mode groups (GM_GROUP_*): Класика / Deathmatch / Одна зброя / Зомбі / Виживання / Рух / Розваги / RPG / Інші режими; Death Race kept; Practice mode «Тренування»; Practice in game: spot «позиція», lineup «розкидка», jump throw «джамп-кидок», range «стрільбище», game units «юн.» (as `range`), challenge «челендж», retake / execute «ретейк / вихід»; class key hints «утримуй E», «стрибок у повітрі», «завжди», «меню здібностей»; CP_DIR_AHEAD (ahead of you) «прямо» (fits «іди прямо», «50 м прямо»)
+- Studio nodes 2.0 (`studio/nodes.json`): Bot Say «Бот: сказати»; weapon events besides the three above: On Alt Fire «Альт. вогонь використано», On Projectile Touch / Bounce «Снаряд торкнувся / відскочив», On Weapon Reload «Перезарядка почалася», On Weapon Equip «Зброю взято в руки», On Weapon Kill «Зброя вбила», On Item Used «Предмет використано», On Custom Weapon Bought «Власну зброю куплено»; Get Held Custom Weapon «Власна зброя в руках», Is Holding / Has Custom Weapon «Тримає / Має власну зброю?», Take Custom Weapon «Забрати власну зброю», Open Weapons / Class Menu «Відкрити меню зброї / класів»; On Class Chosen «Клас обрано», On Ability Used «Здібність використано», Get Class «Отримати клас», Class Is «Має клас?», Use Ability «Використати здібність», Reset Ability Cooldown «Скинути кулдаун здібності»; Apply Power / Clear Powers / Has Power «Накласти силу / Зняти сили / Має силу?», power Strength «Потужність» (power names as weapons:bh: Сповільнення, Заморозка, Підпал, Отрута, Позначка, Відкидання, Лікування, Щит, Посилення шкоди, Невидимість, Подвійний стрибок, Лазіння по стінах, Джетпак); Nearest / Random / All Hint Spot(s) «Найближче / Випадкове місце підказки / Усі місця підказок»; Jailbreak events «Новий наглядач», «Наказ віддано», «Бунтаря позначено», «Стався фрікіл», «Останнє бажання почалося / завершилося», «Камери відчинено», Get Warden «Отримати наглядача», Is Rebel «Бунтар?», Give Order «Віддати наказ»; Race «Перегони почалися / завершилися», «Чекпоінт пройдено», «Коло пройдено», «Гравець фінішував», Get Race Place «Отримати місце в перегонах»; ZE «Перший зомбі з'явився», «Гравця заражено», «Людина натиснула кнопку», «Шлях до втечі відкрито», «Людина втекла», «Раунд втечі завершився», Is Zombie «Зомбі?»
+- Backend messages 2.0 (`server`): «Розмови з ШІ» as subject takes plural agreement («не запустилися», «їх знову вимкнено», «модель «Розмов з ШІ»»); plugin pack → **пак плагінів**; shared (published to the community list) weapon/class/name → **опублікований** («опублікована зброя», «опубліковані назви»)
+- Weapon Studio checks: behavior → **сила** (UI «Сила»; «До 4 сил на тригер»), trigger → **тригер**; model sequence → **послідовність** (анімація); Kind = item → «постав «Тип» на «Предмет»»
+- Creature / editor checks: flier → **літун**; collision box (Collision: Box) → **коробка колізії**; portal file (.prt) → **файл порталів**; gamelimits fence → **огорожа** (as the server page); Career "take over a clan" → **очолити клан** (wizard «Очолити клан»)
+- Jailbreak in bot chat (warden bot answers): freeday → **фрідей** (as shipped «фрідей дайте»); ring → **ринг**; boxing → бокс; hide and seek → хованки; red light green light → «тихіше їдеш, далі будеш»; simon says stays English («граємо в simon says», players type it); freekill → фрікіл; prisoner (insult) → зек
+- Bot chat fun asks: tag (caught) → **квач**; conga → паровозик (as above); fragmovie → **мувік**; mic spam (HLDJ) → спам в мікро, music → музон

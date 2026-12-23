@@ -1,0 +1,192 @@
+{
+  "title": "Downloads",
+  "button": "Downloads",
+  "buttonLabel_one": "Downloads: {{count}} bezig, {{pct}}%",
+  "buttonLabel_other": "Downloads: {{count}} bezig, {{pct}}%",
+  "buttonWaiting": "Downloads: wachten om het opnieuw te proberen",
+  "close": "Sluiten",
+  "pause": "Pauzeren",
+  "resume": "Hervatten",
+  "pausing": "Bezig met pauzeren…",
+  "resuming": "Bezig met hervatten…",
+  "pauseAll": "Alles pauzeren",
+  "resumeAll": "Alles hervatten",
+  "cancel": "Download annuleren",
+  "cancelling": "Bezig met annuleren…",
+  "cancelAsk": "{{name}}: de download annuleren? Wat er al binnen is ({{got}} van {{size}}) wordt verwijderd, en de functie gaat uit. Zet hem weer aan om opnieuw vanaf het begin te downloaden.",
+  "pausedAt": "Gepauzeerd op {{pct}}%",
+  "of": "{{pct}}% van {{size}}",
+  "starting": "Bezig met starten…",
+  "paused": "Gepauzeerd",
+  "retrying": "Verbinding verbroken. Bezig met opnieuw proberen…",
+  "lowSpace": "Gepauzeerd: weinig ruimte. Dit heeft {{need}} vrij nodig op {{place}}, er is {{free}}. Maak wat ruimte vrij, dan gaat het vanzelf verder.",
+  "lowSpaceShort": "Gepauzeerd: weinig ruimte",
+  "waitingRetry": "Wachten om het opnieuw te proberen: {{list}}",
+  "note": "Downloads gaan vanzelf door zolang Loner-Strike open is, en gaan de volgende keer dat je het opent verder waar ze gebleven waren.",
+  "manage": "Downloads & functies",
+  "nothing": "Er wordt niets gedownload.",
+  "failed": "Kon de downloads niet wijzigen.",
+  "what": {
+    "ai": "AI-gesprekken",
+    "speech": "het spraakmodel",
+    "orders": "het opdrachtmodel",
+    "live": "het stemmodel voor livezinnen"
+  },
+  "page": {
+    "title": "Downloads & functies",
+    "note": "Alles wat Loner-Strike voor deze computer downloadt, op één plek. Je spel en je servers hier delen het.",
+    "machine": "Deze computer: {{cores}} threads · {{ram}} geheugen",
+    "machineGpu": "Deze computer: {{cores}} threads · {{ram}} geheugen · {{gpu}}",
+    "noCard": "geen bruikbare videokaart",
+    "loadFailed": "Kon de downloads niet laden. Probeer het zo opnieuw.",
+    "runFull": "Volledige installatie",
+    "autoOn": "Functies aanzetten zodra hun download klaar is",
+    "autoOnNote": "Staat dit uit, dan worden ze gedownload en wachten ze tot je ze aanzet bij “Spelen › Bots › AI & spraak”.",
+    "switchesIn": "Zet ze aan of uit en wijzig hun instellingen bij <bots>Spelen › Bots › AI & spraak</bots>.",
+    "downloaded": "Gedownload",
+    "notDownloaded": "Niet gedownload",
+    "downloading": "Bezig met downloaden… {{pct}}%",
+    "unpacking": "Bezig met uitpakken…",
+    "download": "Downloaden",
+    "downloadSize": "{{size}} downloaden",
+    "remove": "Verwijderen",
+    "removing": "Bezig met verwijderen…",
+    "starting": "Bezig met starten…",
+    "switching": "Bezig met overschakelen…",
+    "saving": "Bezig met opslaan…",
+    "ai": "AI-gesprekken",
+    "aiNote": "Gesprekken met AI: bots praten terug als echte spelers en begrijpen wat je ze vraagt.",
+    "aiRemoveAsk": "{{name}} ({{size}}) van deze computer verwijderen? AI-gesprekken gaan uit tot je het opnieuw downloadt.",
+    "speech": "Spraakmodel",
+    "speechNote": "Voor “Praat met de bots”, en spraakopdrachten op je servers hier.",
+    "speechRemoveAsk": "Het spraakmodel verwijderen? Spraakopdrachten gaan uit op elke server hier, en “Praat met de bots” ook.",
+    "orders": "Opdrachtmodel",
+    "ordersNote": "Komt mee met AI-gesprekken of het spraakmodel: bots begrijpen opdrachten, hoe ze ook verwoord zijn.",
+    "ordersRemoveAsk": "Het opdrachtmodel ({{size}}) verwijderen? Bots volgen nog steeds de opdrachten die ze kennen.",
+    "pack": "Stempakket voor bots",
+    "packNote": "De stemmen van de bots. Het komt ook vanzelf de eerste keer dat je een spel host.",
+    "packNotYet": "Nog niet beschikbaar",
+    "live": "Stemmodel voor livezinnen",
+    "liveNote": "Maakt de zinnen die het stempakket niet heeft, in de eigen stem van de bot. Draait alleen terwijl hier een spel gehost wordt.",
+    "liveRemoveAsk": "Het stemmodel ({{size}}) verwijderen? Livezinnen gaan uit. Het stempakket blijft.",
+    "kept": "Bewaarde mods en maps voor herinstallaties",
+    "keptNote": "Zodat ze bij een herinstallatie niet opnieuw gedownload worden.",
+    "light": "Licht",
+    "full": "Volledig",
+    "base": "Base",
+    "small": "Small",
+    "big": "Big",
+    "size": "{{name}} {{size}}"
+  },
+  "fit": {
+    "rec": "Aanbevolen voor deze computer",
+    "ok": "Werkt op deze computer",
+    "slow": "Traag op deze computer"
+  },
+  "fitWhy": {
+    "card": "Het best met een videokaart",
+    "apple": "Draait op de graphics van de chip",
+    "measured": "Zo gemeten op deze computer",
+    "memory": "Heeft op een Mac 16 GB geheugen nodig",
+    "small-card": "De videokaart is er te klein voor",
+    "no-card": "Heeft een bruikbare videokaart nodig"
+  },
+  "linkGetMore": "AI-functies en andere downloads: Downloads & functies",
+  "linkBots": "Downloads, groottes en Verwijderen: Instellingen › Downloads & functies",
+  "specs": {
+    "needs": "Wat het nodig heeft:",
+    "here": {
+      "rec": "Draait goed op deze computer:",
+      "ok": "Werkt op deze computer:",
+      "slow": "Traag op deze computer:",
+      "no": "Kan niet draaien op deze computer:"
+    },
+    "why": {
+      "measured": "een opdracht duurde hier {{ms}} ms.",
+      "card": "het draait op de videokaart ({{gpu}}).",
+      "cpu": "het draait op de processor ({{cores}} threads).",
+      "few-threads": "{{cores}} threads, dus iets trager.",
+      "apple": "een Apple-chip met 16 GB draait het snel.",
+      "not-measured": "het wordt gekozen zodra het kleine model hier gedraaid heeft en snel genoeg bleek.",
+      "fits": "{{cores}} threads en {{ram}} geheugen.",
+      "full-fits": "het draait ook Volledig, dat beter praat.",
+      "below-min": "{{cores}} threads en {{ram}} geheugen is minder dan wat het nodig heeft.",
+      "near-min": "{{cores}} threads en {{ram}}: genoeg, iets minder dan aanbevolen.",
+      "any": "er draait niets, de zinnen zijn van tevoren gemaakt.",
+      "no-avx2": "de processor heeft geen AVX2 (Intel van vóór 2013, AMD van vóór 2015).",
+      "live": {
+        "measured": "een zin die hier gemaakt werd, kwam op tijd.",
+        "apple": "een Apple-chip met 16 GB maakt een zin in ongeveer een halve seconde.",
+        "memory": "een Mac heeft er 16 GB geheugen voor nodig.",
+        "card": "{{gpu}} heeft er ruimte voor.",
+        "small-card": "{{gpu}} heeft er te weinig eigen geheugen voor; op de processor duurt een zin zo'n 5 s.",
+        "no-card": "er is geen bruikbare videokaart; op de processor duurt een zin zo'n 5 s.",
+        "measuredSlow": "een zin die hier gemaakt werd, duurde meer dan 3 s, dus bots zeggen de zinnen uit het pakket en typen de rest."
+      }
+    },
+    "more": "Minimale, aanbevolen en tragere computers",
+    "min": "Minimaal:",
+    "rec": "Aanbevolen:",
+    "weaker": "Op een tragere computer:",
+    "measured": "Gemeten op:",
+    "estimated": "(geschat op basis van de metingen)",
+    "feature": {
+      "orders_small": {
+        "name": "Opdrachten begrijpen (klein)",
+        "short": "Werkt op de meeste pc's. Een videokaart maakt het sneller, maar is niet nodig.",
+        "min": "Een processor met AVX2 (Intel vanaf 2013, AMD vanaf 2015), 2 vrije threads en 4 GB geheugen; 0,4 GB schijfruimte. Geen videokaart nodig.",
+        "rec": "4 threads en 8 GB, of een videokaart met 1 GB vrij: opdrachten worden in ruim minder dan een halve seconde begrepen.",
+        "weaker": "Een opdracht die niet binnen 1,5 s begrepen wordt, gaat naar de eigen zinsherkenning van het spel, dus eenvoudige opdrachten als “hou b” of “rush a” werken nog steeds. Zonder AVX2 leest de zinsherkenning elke opdracht."
+      },
+      "orders_big": {
+        "name": "Opdrachten begrijpen (groot)",
+        "short": "Begrijpt meer. Het best met een videokaart met 2 GB vrij, of een Apple-chip met 16 GB.",
+        "minDisk": "Een processor met AVX2, 4 threads en 8 GB geheugen; {{disk}} schijfruimte.",
+        "rec": "Een videokaart met 2 GB vrij (zo'n 40 ms per opdracht), of een Apple-chip met 16 GB. Op alleen een processor duurt het 0,6 tot 1,3 s.",
+        "weaker": "Het wordt alleen gekozen waar het binnen ongeveer een seconde antwoordt; elders wordt het kleine gebruikt, en een opdracht die niet binnen 1,5 s begrepen wordt, gaat naar de zinsherkenning."
+      },
+      "ai_light": {
+        "name": "AI-gesprekken (Licht)",
+        "short": "Werkt op de meeste pc's van de laatste tien jaar: 4 threads en 8 GB geheugen.",
+        "min": "4 processorthreads en 8 GB geheugen (het gebruikt zo'n 1,2 tot 1,6 GB terwijl het draait); 0,55 GB schijfruimte. Geen videokaart nodig: het draait op elke 64-bitsprocessor en kiest daar de snelste build voor.",
+        "rec": "8 threads: een antwoord in zo'n 1 tot 2,5 s. Op een videokaart met ruimte ervoor (Vulkan: NVIDIA, AMD of Intel; zo'n 1 GB naast livezinnen en het opdrachtmodel) zo'n 0,2 s. Een Apple-chip antwoordt in ongeveer een tiende seconde.",
+        "weaker": "Een antwoord dat niet op tijd klaar is, wordt een geschreven zin, dus bots antwoorden altijd; op een tragere computer zijn er meer geschreven zinnen."
+      },
+      "ai_full": {
+        "name": "AI-gesprekken (Volledig)",
+        "short": "Heeft een sterke processor nodig (12 threads en 16 GB geheugen, 16 threads aanbevolen), of een videokaart met zo'n 2 GB over.",
+        "min": "6 cores / 12 threads en 16 GB geheugen (het gebruikt zo'n 2,7 GB terwijl het draait); 1,3 GB schijfruimte. Geen videokaart nodig.",
+        "rec": "Een videokaart met zo'n 2 GB over naast livezinnen en het opdrachtmodel: een antwoord in ongeveer 0,25 s. Op de processor 8 cores / 16 threads en 16 GB of meer: zo'n 1,5 tot 3 s. Een Apple-chip antwoordt in ongeveer 0,2 s.",
+        "weaker": "Onder 12 threads of 16 GB werkt het nog, maar antwoorden komen trager en meer ervan worden geschreven zinnen: Licht is daar de betere keuze."
+      },
+      "voices_pack": {
+        "name": "Botstemmen (het stempakket)",
+        "short": "Werkt op elke computer: de zinnen zijn van tevoren gemaakt.",
+        "minDisk": "Elke computer; {{disk}} schijfruimte.",
+        "rec": "Elke computer.",
+        "weaker": "Er draait niets: de zinnen worden afgespeeld zoals ze zijn."
+      },
+      "voices_live": {
+        "name": "Livezinnen",
+        "short": "Heeft een videokaart met 4 GB nodig (6 GB aanbevolen), of een Apple-chip met 16 GB.",
+        "min": "Een videokaart met 4 GB eigen geheugen (NVIDIA, AMD of Intel, via Vulkan), of een Apple M-chip met 16 GB; 2,3 GB schijfruimte.",
+        "rec": "Een videokaart met 6 GB of meer: een zin in ongeveer een halve seconde (0,7 s in een match op een RTX 2080 Ti). Een Apple M-chip met 16 GB of meer: zo'n 0,5 s.",
+        "weaker": "Op de processor duurt een zin zo'n 5 s, te traag om live te zeggen: bots zeggen wat het stempakket heeft en typen de rest. Duurt een zin hier meer dan 3 s, dan gaan livezinnen vanzelf weer uit."
+      },
+      "speech_base": {
+        "name": "Praat met de bots (Base)",
+        "short": "Werkt op de meeste pc's: een processor vanaf 2015 (met AVX2).",
+        "min": "Een processor met AVX2 (Intel vanaf 2013, AMD vanaf 2015) en 4 threads; 0,15 GB schijfruimte. Geen videokaart nodig.",
+        "rec": "8 threads of meer: een korte zin wordt in zo'n 0,25 tot 0,4 s verstaan. Met een videokaart (Vulkan: NVIDIA, AMD of Intel) in ongeveer een tiende seconde.",
+        "weaker": "Met minder threads duurt het langer voor wat je zei verschijnt (zo'n 0,7 s op 2). Zonder AVX2 kan het niet draaien: typ je opdrachten dan."
+      },
+      "speech_small": {
+        "name": "Praat met de bots (Small)",
+        "short": "Verstaat meer woorden goed. Heeft 16 threads nodig (24 aanbevolen), of een videokaart.",
+        "min": "16 processorthreads met AVX2; 0,2 GB schijfruimte.",
+        "rec": "Een videokaart (Vulkan: NVIDIA, AMD of Intel): een korte zin in zo'n 0,1 s (0,3 s in een match, het einde van de zin meegerekend). Op de processor, 24 threads of meer: zo'n 0,7 s.",
+        "weaker": "Onder 16 threads duurt het zo'n 2 s voor een zin verstaan wordt: Base is daar de betere keuze."
+      }
+    }
+  }
+}

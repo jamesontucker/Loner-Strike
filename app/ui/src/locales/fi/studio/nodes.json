@@ -1131,8 +1131,8 @@
     },
     "player~give_weapon": {
       "title": "Anna ase",
-      "help": "Antaa elossa olevalle pelaajalle aseen ja vara-ammuksia. Ei tee mitään kuolleelle pelaajalle eikä pelaajalle, jolla ase jo on (debuggeri merkitsee sen). Aseen nimen voi tuoda johdolla (vaikkapa datataulukosta): ak47, deagle, knife…",
-      "more": "Antaa aseen vara-ammuksineen. Pelaaja, jolla on jo ase samassa paikassa, saa senkin; käytä ensin solmua ”Riisu aseet”, jos haluat puhtaan varustuksen.",
+      "help": "Antaa elossa olevalle pelaajalle aseen ja vara-ammuksia: vakioaseen tai Asestudion oman aseen (lsw:nimi). Ei tee mitään kuolleelle pelaajalle eikä pelaajalle, jolla sama vakioase jo on (debuggeri merkitsee molemmat). Aseen nimen voi tuoda johdolla (vaikkapa datataulukosta): ak47, deagle, knife, lsw:plasma_rifle…",
+      "more": "Vakioaseen mukana tulee reserviin Vara-ammukset-kohdan verran ammuksia. Asetta, joka pelaajalla jo on, ei anneta uudelleen: peli vain lisää lippaan hänen vara-ammuksiinsa, jos niille on tilaa, kuten kopion poimiminen tekee. Saman paikan toinen ase annetaan myös, joten hänellä on molemmat: käytä ensin solmua ”Riisu aseet”, jos haluat puhtaan varustuksen. Botille ei anneta asetta, jota sen bottiasetukset eivät salli. Oma ase (lsw:nimi, vaatii Asestudion pluginin palvelimella) vie paikkansa: siinä ollut ase pudotetaan, ja oman aseen mukana tulee sen oma lipas ja vara-ammukset Asestudiosta (Vara-ammukset-kohtaa ei käytetä); jos pelaajalla on se jo, se vaihdetaan uuteen.",
       "example": "Kun pelaaja spawnaa, solmu ”Anna ase” suoritetaan.",
       "in": {
         "exec": {
@@ -9072,7 +9072,7 @@
     },
     "bots~goal": {
       "title": "Botit: tavoite",
-      "help": "Antaa boteille tekemistä entiteetin luona: puolusta tai valtaa se, käytä sitä (USE pohjassa), lootaa se tai mene ja pidä paikka siellä, prioriteetilla (0–100), muutaman sekunnin ajan, säteen sisällä. Luonteen vaikutus: 0 ne tottelevat tarkalleen; 50 tavalliseen tapaan; 100 jokaisen botin luonne ja taito ratkaisevat (varovainen voi kieltäytyä riskialttiista tehtävästä, hidas aloittaa myöhemmin).",
+      "help": "Antaa boteille tekemistä entiteetin luona: puolusta tai valtaa se, käytä sitä (USE pohjassa), lootaa se tai mene ja pidä paikka siellä, prioriteetilla (0–100), muutaman sekunnin ajan, säteen sisällä. Tai jahtaa pelaajaa: tuo pelaaja johdolla kohtaan Kohta, niin botit seuraavat häntä minne tahansa (jahdattu botti ei jahtaa itseään). Luonteen vaikutus: 0 ne tottelevat tarkalleen; 50 tavalliseen tapaan; 100 jokaisen botin luonne ja taito ratkaisevat (varovainen voi kieltäytyä riskialttiista tehtävästä, hidas aloittaa myöhemmin).",
       "example": "Kun kierros alkaa, solmu ”Botit: tavoite” suoritetaan.",
       "in": {
         "exec": {
@@ -9122,14 +9122,14 @@
         },
         "kind": {
           "label": "Tavoite",
-          "help": "Valitse: puolusta, valtaa, käytä, lootaa, mene ja pidä paikka, jahtaa (pelaaja tai olento, minne ikinä se meneekin).",
+          "help": "Valitse: puolusta, valtaa, käytä, lootaa, mene ja pidä paikka, jahtaa (pelaajaa, minne hän meneekin).",
           "choices": {
             "defend": "Puolusta",
             "capture": "Valtaa",
             "use": "Käytä",
             "loot": "Lootaa",
             "go_hold": "Mene ja pidä paikka",
-            "hunt": "Jahtaa (pelaaja tai olento, minne ikinä se meneekin)"
+            "hunt": "Jahtaa (pelaajaa, minne hän meneekin)"
           }
         },
         "prio": {
@@ -9186,21 +9186,22 @@
         },
         "kind": {
           "label": "Tavoitteet",
-          "help": "Valitse: kaikki, puolusta, valtaa, käytä, lootaa, mene ja pidä paikka.",
+          "help": "Valitse: kaikki, puolusta, valtaa, käytä, lootaa, mene ja pidä paikka, jahtaa.",
           "choices": {
             "0": "Kaikki",
             "defend": "Puolusta",
             "capture": "Valtaa",
             "use": "Käytä",
             "loot": "Lootaa",
-            "go_hold": "Mene ja pidä paikka"
+            "go_hold": "Mene ja pidä paikka",
+            "hunt": "Jahtaa"
           }
         }
       }
     },
     "bots~offer": {
       "title": "Botit: tarjous",
-      "help": "Kertoo boteille, että täällä voi ostaa tai käyttää jotain maksua vastaan (perkki, päivityspenkki, mysteerilaatikko, ansa, tykkitornin paikka); ne ottavat sen kuten ihminen, kun niillä on varaa ja on rauhallista. Luonteen vaikutus: 0 ne tottelevat tarkalleen; 50 tavalliseen tapaan; 100 jokaisen botin luonne ja taito ratkaisevat (varovainen voi kieltäytyä riskialttiista tehtävästä, hidas aloittaa myöhemmin).",
+      "help": "Kertoo boteille, että täällä voi ostaa tai käyttää jotain maksua vastaan (perkki, päivityspenkki, mysteerilaatikko, ansa, tykkitornin paikka); ne ottavat sen kuten ihminen, kun niillä on varaa ja on rauhallista. Tai jotain, missä painetaan E:tä, tai poimittava, jonka päältä kävellään (ei hintaa: terveys, kun botti on haavoittunut, ase, kun siltä puuttuu pääase, muu painonsa mukaan). Luonteen vaikutus: 0 ne tottelevat tarkalleen; 50 tavalliseen tapaan; 100 jokaisen botin luonne ja taito ratkaisevat (varovainen voi kieltäytyä riskialttiista tehtävästä, hidas aloittaa myöhemmin).",
       "example": "Kun kierros alkaa, solmu ”Botit: tarjous” suoritetaan.",
       "in": {
         "exec": {
@@ -9467,6 +9468,53 @@
             "greedy": "Ahne",
             "skilled": "Taitava",
             "novice": "Aloittelija"
+          }
+        }
+      }
+    },
+    "bot~say": {
+      "title": "Botti: sano",
+      "help": "Saa botin sanomaan repliikin chatissa kaikille tai vain omalle joukkueelleen. Rakenna teksti tuomalla Teksti johdolla solmusta ”Muotoile teksti” tai muuttujasta; johdolla tuotu Arvo tulee tekstin perään. Ihmiselle ei tee mitään. Sanottu on ei, kun repliikkiä ei sanottu (bottichat pois tai liian monta repliikkiä kerralla).",
+      "more": "Repliikki lähtee botin muun chatin mukana, joten se sanotaan hetken päästä, ja kuollut botti puhuu kuin kuolleet. Enintään 120 merkkiä; chat-komennot ja värikoodit eivät mene läpi. Isännän bottichat-asetus pätee: kun se on pois, botit eivät sano mitään.",
+      "cost": "Botti sanoo repliikin korkeintaan 1,5 sekunnin välein, ja kaikki botit yhteensä 5 kerralla ja sitten yhden sekunnissa. Ylimenevää ei sanota. Tarkista solmun ”Pelaaja kirjoitti” jälkeen, ettei pelaaja ole botti, tai botit vastaavat toisilleen.",
+      "example": "Kun pelaaja spawnaa, solmu ”Botti: sano” suoritetaan ja sen tulos tulostetaan.",
+      "in": {
+        "exec": {
+          "help": "Suorittaa tämän solmun."
+        },
+        "bot": {
+          "label": "Botti",
+          "help": "Botti: pelaaja. Tarvitsee johdon."
+        },
+        "text": {
+          "label": "Teksti",
+          "help": "Sanottava repliikki. Jätä tyhjäksi, niin käytetään asetusta."
+        },
+        "value": {
+          "label": "Arvo",
+          "help": "Arvo. Valinnainen."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Jatkaa, kun valmis."
+        },
+        "said": {
+          "label": "Sanottu",
+          "help": "Kyllä, kun repliikki on matkalla."
+        }
+      },
+      "params": {
+        "text": {
+          "label": "Teksti",
+          "help": "Teksti: kirjaimia, numeroita, välilyöntejä ja tavallisia välimerkkejä. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
+        },
+        "chat": {
+          "label": "Chat",
+          "help": "Valitse: kaikki, oma joukkue.",
+          "choices": {
+            "all": "Kaikki",
+            "team": "Oma joukkue"
           }
         }
       }
@@ -19146,7 +19194,7 @@
         },
         "start": {
           "label": "Aloitusindeksi",
-          "help": "Luku väliltä 0–7."
+          "help": "Luku väliltä 0–31."
         }
       }
     },
@@ -19899,6 +19947,1436 @@
             "break": "Rikkoutunut lasi",
             "lambda": "Lambda"
           }
+        }
+      }
+    },
+    "wpn~on_fire": {
+      "title": "Oma ase ampui",
+      "help": "Käynnistyy, kun oma ase (Asestudio) ampuu laukauksen: ampuja, aseen nimi sekä mistä laukaus lähtee ja minne se menee. Jätä aseen nimi tyhjäksi, niin mikä tahansa käy.",
+      "example": "Solmu ”Oma ase ampui” tulostaa antamansa arvot palvelimen konsoliin.",
+      "out": {
+        "then": {
+          "help": "Jatkaa, kun valmis."
+        },
+        "player": {
+          "label": "Ampuja",
+          "help": "Ampuja: pelaaja."
+        },
+        "weapon": {
+          "label": "Ase",
+          "help": "Ase: teksti."
+        },
+        "pos": {
+          "label": "Piippu",
+          "help": "Piippu: sijainti tai suunta (X, Y, Z)."
+        },
+        "dir": {
+          "label": "Tähtäys",
+          "help": "Tähtäys: sijainti tai suunta (X, Y, Z)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Aseen nimi",
+          "help": "Nimi, jolla kartta tai peli sen tuntee (kirjaimet, numerot, _ . -)."
+        }
+      }
+    },
+    "wpn~on_alt_fire": {
+      "title": "Toissijainen tulitus käytetty",
+      "help": "Käynnistyy, kun oman aseen toissijaista tulitusta (oikea painike) käytetään: mihin kantaja tähtää ja kuka siellä on.",
+      "example": "Solmu ”Toissijainen tulitus käytetty” tulostaa antamansa arvot palvelimen konsoliin.",
+      "out": {
+        "then": {
+          "help": "Jatkaa, kun valmis."
+        },
+        "player": {
+          "label": "Pelaaja",
+          "help": "Pelaaja."
+        },
+        "weapon": {
+          "label": "Ase",
+          "help": "Ase: teksti."
+        },
+        "pos": {
+          "label": "Tähtäyskohta",
+          "help": "Tähtäyskohta: sijainti tai suunta (X, Y, Z)."
+        },
+        "target": {
+          "label": "Tähtäyksen kohde",
+          "help": "Tähtäyksen kohde: entiteetti (kartan objekti)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Aseen nimi",
+          "help": "Nimi, jolla kartta tai peli sen tuntee (kirjaimet, numerot, _ . -)."
+        }
+      }
+    },
+    "wpn~on_hit": {
+      "title": "Oma ase osui",
+      "help": "Käynnistyy, kun oman aseen luoti, ammus tai ketju osuu pelaajaan tai mihin tahansa, mikä voi saada vahinkoa.",
+      "example": "Solmu ”Oma ase osui” tulostaa antamansa arvot palvelimen konsoliin.",
+      "out": {
+        "then": {
+          "help": "Jatkaa, kun valmis."
+        },
+        "player": {
+          "label": "Ampuja",
+          "help": "Ampuja: pelaaja."
+        },
+        "weapon": {
+          "label": "Ase",
+          "help": "Ase: teksti."
+        },
+        "victim": {
+          "label": "Osuman saanut",
+          "help": "Osuman saanut: entiteetti (kartan objekti)."
+        },
+        "pos": {
+          "label": "Osumakohta",
+          "help": "Osumakohta: sijainti tai suunta (X, Y, Z)."
+        },
+        "damage": {
+          "label": "Vahinko",
+          "help": "Vahinko: luku."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Aseen nimi",
+          "help": "Nimi, jolla kartta tai peli sen tuntee (kirjaimet, numerot, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_land": {
+      "title": "Ammus laskeutui",
+      "help": "Käynnistyy, kun oman aseen ammus laukeaa (osumasta, sytyttimestä tai etänä): missä, pinnan normaali ja mihin se osui.",
+      "example": "Solmu ”Ammus laskeutui” tulostaa antamansa arvot palvelimen konsoliin.",
+      "out": {
+        "then": {
+          "help": "Jatkaa, kun valmis."
+        },
+        "player": {
+          "label": "Omistaja",
+          "help": "Omistaja: pelaaja."
+        },
+        "weapon": {
+          "label": "Ase",
+          "help": "Ase: teksti."
+        },
+        "proj": {
+          "label": "Ammus",
+          "help": "Ammus: entiteetti (kartan objekti)."
+        },
+        "pos": {
+          "label": "Sijainti",
+          "help": "Sijainti."
+        },
+        "normal": {
+          "label": "Normaali",
+          "help": "Normaali: sijainti tai suunta (X, Y, Z)."
+        },
+        "hit": {
+          "label": "Osuman saanut",
+          "help": "Osuman saanut: entiteetti (kartan objekti)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Aseen nimi",
+          "help": "Nimi, jolla kartta tai peli sen tuntee (kirjaimet, numerot, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_touch": {
+      "title": "Ammus kosketti",
+      "help": "Käynnistyy, kun oman aseen ammus koskettaa pelaajaa (ennen kuin se laukeaa, tarttuu kiinni tai menee läpi).",
+      "example": "Solmu ”Ammus kosketti” tulostaa antamansa arvot palvelimen konsoliin.",
+      "out": {
+        "then": {
+          "help": "Jatkaa, kun valmis."
+        },
+        "player": {
+          "label": "Omistaja",
+          "help": "Omistaja: pelaaja."
+        },
+        "weapon": {
+          "label": "Ase",
+          "help": "Ase: teksti."
+        },
+        "proj": {
+          "label": "Ammus",
+          "help": "Ammus: entiteetti (kartan objekti)."
+        },
+        "victim": {
+          "label": "Kosketettu",
+          "help": "Kosketettu: entiteetti (kartan objekti)."
+        },
+        "pos": {
+          "label": "Sijainti",
+          "help": "Sijainti."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Aseen nimi",
+          "help": "Nimi, jolla kartta tai peli sen tuntee (kirjaimet, numerot, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_bounce": {
+      "title": "Ammus kimposi",
+      "help": "Käynnistyy aina, kun oman aseen ammus kimpoaa (tai luoti kimmahtaa).",
+      "example": "Solmu ”Ammus kimposi” tulostaa antamansa arvot palvelimen konsoliin.",
+      "out": {
+        "then": {
+          "help": "Jatkaa, kun valmis."
+        },
+        "player": {
+          "label": "Omistaja",
+          "help": "Omistaja: pelaaja."
+        },
+        "weapon": {
+          "label": "Ase",
+          "help": "Ase: teksti."
+        },
+        "proj": {
+          "label": "Ammus",
+          "help": "Ammus: entiteetti (kartan objekti)."
+        },
+        "pos": {
+          "label": "Sijainti",
+          "help": "Sijainti."
+        },
+        "normal": {
+          "label": "Normaali",
+          "help": "Normaali: sijainti tai suunta (X, Y, Z)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Aseen nimi",
+          "help": "Nimi, jolla kartta tai peli sen tuntee (kirjaimet, numerot, _ . -)."
+        }
+      }
+    },
+    "wpn~on_reload": {
+      "title": "Oman aseen lataus alkoi",
+      "help": "Käynnistyy, kun oman aseen lataus alkaa tai sen latausnäppäintä painetaan (lataustoimintojen kanssa).",
+      "example": "Solmu ”Oman aseen lataus alkoi” tulostaa antamansa arvot palvelimen konsoliin.",
+      "out": {
+        "then": {
+          "help": "Jatkaa, kun valmis."
+        },
+        "player": {
+          "label": "Pelaaja",
+          "help": "Pelaaja."
+        },
+        "weapon": {
+          "label": "Ase",
+          "help": "Ase: teksti."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Aseen nimi",
+          "help": "Nimi, jolla kartta tai peli sen tuntee (kirjaimet, numerot, _ . -)."
+        }
+      }
+    },
+    "wpn~on_equip": {
+      "title": "Oma ase otettu esiin",
+      "help": "Käynnistyy, kun pelaaja ottaa oman aseen esiin.",
+      "example": "Solmu ”Oma ase otettu esiin” tulostaa antamansa arvot palvelimen konsoliin.",
+      "out": {
+        "then": {
+          "help": "Jatkaa, kun valmis."
+        },
+        "player": {
+          "label": "Pelaaja",
+          "help": "Pelaaja."
+        },
+        "weapon": {
+          "label": "Ase",
+          "help": "Ase: teksti."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Aseen nimi",
+          "help": "Nimi, jolla kartta tai peli sen tuntee (kirjaimet, numerot, _ . -)."
+        }
+      }
+    },
+    "wpn~on_kill": {
+      "title": "Oma ase tappoi",
+      "help": "Käynnistyy, kun oma ase tappaa: tappaja, uhri ja paikka, johon uhri kaatui.",
+      "example": "Solmu ”Oma ase tappoi” tulostaa antamansa arvot palvelimen konsoliin.",
+      "out": {
+        "then": {
+          "help": "Jatkaa, kun valmis."
+        },
+        "player": {
+          "label": "Tappaja",
+          "help": "Tappaja: pelaaja."
+        },
+        "weapon": {
+          "label": "Ase",
+          "help": "Ase: teksti."
+        },
+        "victim": {
+          "label": "Uhri",
+          "help": "Uhri: pelaaja."
+        },
+        "pos": {
+          "label": "Sijainti",
+          "help": "Sijainti."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Aseen nimi",
+          "help": "Nimi, jolla kartta tai peli sen tuntee (kirjaimet, numerot, _ . -)."
+        }
+      }
+    },
+    "wpn~on_item": {
+      "title": "Esine käytetty",
+      "help": "Käynnistyy, kun Asestudion esine poimitaan (kosketettavat esineet) tai käytetään taskusta (kannettavat esineet).",
+      "example": "Solmu ”Esine käytetty” tulostaa antamansa arvot palvelimen konsoliin.",
+      "out": {
+        "then": {
+          "help": "Jatkaa, kun valmis."
+        },
+        "player": {
+          "label": "Pelaaja",
+          "help": "Pelaaja."
+        },
+        "weapon": {
+          "label": "Esine",
+          "help": "Esine: teksti."
+        },
+        "used": {
+          "label": "Käytetty taskusta",
+          "help": "Käytetty taskusta: kyllä tai ei."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Aseen nimi",
+          "help": "Nimi, jolla kartta tai peli sen tuntee (kirjaimet, numerot, _ . -)."
+        }
+      }
+    },
+    "wpn~on_bought": {
+      "title": "Oma ase ostettu",
+      "help": "Käynnistyy, kun pelaaja tai botti ostaa oman aseen tai esineen (Asestudio): asevalikosta, konsolista tai botin omana ostoksena. Ei sen ammuksia, eikä asetta, joka annetaan tai löydetään. Jätä aseen nimi tyhjäksi, niin mikä tahansa käy.",
+      "example": "Solmu ”Oma ase ostettu” tulostaa antamansa arvot palvelimen konsoliin.",
+      "out": {
+        "then": {
+          "help": "Jatkaa, kun valmis."
+        },
+        "player": {
+          "label": "Pelaaja",
+          "help": "Pelaaja."
+        },
+        "weapon": {
+          "label": "Ase",
+          "help": "Sen nimi Asestudiossa, esimerkiksi plasma_rifle."
+        },
+        "price": {
+          "label": "Hinta",
+          "help": "Mitä siitä maksettiin (0 tilassa, jossa aseet ovat ilmaisia)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Aseen nimi",
+          "help": "Nimi, jolla kartta tai peli sen tuntee (kirjaimet, numerot, _ . -)."
+        }
+      }
+    },
+    "wpn~held": {
+      "title": "Hae kädessä oleva oma ase",
+      "help": "Pelaajan kädessä oleva oma ase (Asestudio): sen nimi, esimerkiksi plasma_rifle. Tyhjä teksti, kun kädessä on pelin oma ase tai pelaaja on kuollut.",
+      "example": "Kun pelaaja spawnaa, solmun ”Hae kädessä oleva oma ase” arvo luetaan ja tulostetaan palvelimen konsoliin.",
+      "in": {
+        "player": {
+          "label": "Pelaaja",
+          "help": "Pelaaja. Tarvitsee johdon."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Ase",
+          "help": "Sen nimi Asestudiossa; tyhjä, jos ei ole."
+        }
+      }
+    },
+    "wpn~is_holding": {
+      "title": "Onko oma ase kädessä",
+      "help": "Onko tämä oma ase (Asestudio) pelaajan kädessä? Jätä ase tyhjäksi, niin mikä tahansa oma ase käy.",
+      "example": "Kun pelaaja spawnaa, solmun ”Onko oma ase kädessä” arvo luetaan ja tulostetaan palvelimen konsoliin.",
+      "in": {
+        "player": {
+          "label": "Pelaaja",
+          "help": "Pelaaja. Tarvitsee johdon."
+        },
+        "weapon": {
+          "label": "Ase",
+          "help": "Ase: teksti. Jätä tyhjäksi, niin käytetään asetusta."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Kädessä",
+          "help": "Kädessä: kyllä tai ei."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Ase",
+          "help": "Teksti: kirjaimia, numeroita, välilyöntejä ja tavallisia välimerkkejä. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
+        }
+      }
+    },
+    "wpn~has": {
+      "title": "Onko omaa asetta",
+      "help": "Onko pelaajalla tämä oma ase (kädessä tai ei) tai tämä esine taskussa? Ei kuolleelle pelaajalle.",
+      "example": "Kun pelaaja spawnaa, solmun ”Onko omaa asetta” arvo luetaan ja tulostetaan palvelimen konsoliin.",
+      "in": {
+        "player": {
+          "label": "Pelaaja",
+          "help": "Pelaaja. Tarvitsee johdon."
+        },
+        "weapon": {
+          "label": "Ase",
+          "help": "Ase: teksti. Jätä tyhjäksi, niin käytetään asetusta."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "On",
+          "help": "On: kyllä tai ei."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Ase",
+          "help": "Teksti: kirjaimia, numeroita, välilyöntejä ja tavallisia välimerkkejä. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
+        }
+      }
+    },
+    "wpn~take": {
+      "title": "Ota oma ase pois",
+      "help": "Ottaa pelaajalta pois oman aseen (tai kaikki tämän esineen kappaleet); muut aseet jäävät. Otettu on ei, kun pelaajalla ei ollut sitä, hän on kuollut tai omat aseet eivät ole käynnissä.",
+      "more": "Tuo solmu ”Hae kädessä oleva oma ase” johdolla liittimeen Ase, niin otetaan se, mikä kädessä on. Aseen antamiseen käytä solmua ”Anna ase”.",
+      "example": "Kun pelaaja spawnaa, solmu ”Ota oma ase pois” suoritetaan ja sen tulos tulostetaan.",
+      "in": {
+        "exec": {
+          "help": "Suorittaa tämän solmun."
+        },
+        "player": {
+          "label": "Pelaaja",
+          "help": "Pelaaja. Tarvitsee johdon."
+        },
+        "weapon": {
+          "label": "Ase",
+          "help": "Ase: teksti. Jätä tyhjäksi, niin käytetään asetusta."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Jatkaa, kun valmis."
+        },
+        "done": {
+          "label": "Otettu",
+          "help": "Kyllä, kun pelaajalla oli se ja se on poissa."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Ase",
+          "help": "Teksti: kirjaimia, numeroita, välilyöntejä ja tavallisia välimerkkejä. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
+        }
+      }
+    },
+    "wpn~menu": {
+      "title": "Avaa asevalikko",
+      "help": "Avaa pelaajalle omien aseiden valikon, samoin kuin /weapons chatissa: ne, joita tila tarjoaa hänen joukkueelleen. Ostaminen noudattaa silti tilan sääntöjä (ostoalue, ostoaika, rahat). Avattu on ei boteille tai kun tila ei tarjoa yhtään.",
+      "more": "Valikon aseet tulevat tilan Aseet-listasta (tilan paneeli tai Asestudion Tilat-välilehti).",
+      "example": "/guns tai !guns avaa omien aseiden valikon: tilasi oma sana sille, solmun ”Chat-komento” asetuksessa.",
+      "in": {
+        "exec": {
+          "help": "Suorittaa tämän solmun."
+        },
+        "player": {
+          "label": "Pelaaja",
+          "help": "Pelaaja. Tarvitsee johdon."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Jatkaa, kun valmis."
+        },
+        "opened": {
+          "label": "Avattu",
+          "help": "Kyllä, kun valikko aukesi."
+        }
+      }
+    },
+    "cls~on_chosen": {
+      "title": "Luokka valittu",
+      "help": "Käynnistyy, kun pelaajan luokka (Luokkastudio) otetaan käyttöön: jokaisessa spawnissa, kun luokka on (valittu valikosta tai tilan jakama), heti voimaan tulevassa valinnassa tai luokanvaihtajassa sekä solmussa ”Aseta luokka” (heti elossa olevalle, seuraavassa spawnissa kuolleelle). ”Aseta luokka” tässä suoritusvirrassa käynnistää sen uudelleen. Jätä luokan nimi tyhjäksi, niin mikä tahansa käy.",
+      "example": "Solmu ”Luokka valittu” tulostaa antamansa arvot palvelimen konsoliin.",
+      "out": {
+        "then": {
+          "help": "Jatkaa, kun valmis."
+        },
+        "player": {
+          "label": "Pelaaja",
+          "help": "Pelaaja."
+        },
+        "class": {
+          "label": "Luokka",
+          "help": "Luokka: teksti."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Luokan nimi",
+          "help": "Nimi, jolla kartta tai peli sen tuntee (kirjaimet, numerot, _ . -)."
+        }
+      }
+    },
+    "cls~on_ability": {
+      "title": "Kyky käytetty",
+      "help": "Käynnistyy, kun pelaaja on käyttänyt jonkin luokkansa kyvyistä (paikka 1–16) sen näppäimellä, bottina tai solmulla ”Käytä kykyä”. Jätä luokan nimi tyhjäksi, niin mikä tahansa käy.",
+      "example": "Solmu ”Kyky käytetty” tulostaa antamansa arvot palvelimen konsoliin.",
+      "out": {
+        "then": {
+          "help": "Jatkaa, kun valmis."
+        },
+        "player": {
+          "label": "Pelaaja",
+          "help": "Pelaaja."
+        },
+        "class": {
+          "label": "Luokka",
+          "help": "Luokka: teksti."
+        },
+        "slot": {
+          "label": "Paikka",
+          "help": "Paikka: luku."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Luokan nimi",
+          "help": "Nimi, jolla kartta tai peli sen tuntee (kirjaimet, numerot, _ . -)."
+        }
+      }
+    },
+    "cls~set": {
+      "title": "Aseta luokka",
+      "help": "Tekee pelaajasta heti tämän luokan (Luokkastudion nimi, esimerkiksi medic): sen terveys, nopeus, malli, aseet ja kyvyt. Tyhjä luokka poistaa hänen luokkansa. Tehty on ei, kun gm_classes ei ole käynnissä tai luokkaa ei ole.",
+      "example": "Kun pelaaja spawnaa, solmu ”Aseta luokka” suoritetaan ja sen tulos tulostetaan.",
+      "in": {
+        "exec": {
+          "help": "Suorittaa tämän solmun."
+        },
+        "player": {
+          "label": "Pelaaja",
+          "help": "Pelaaja. Tarvitsee johdon."
+        },
+        "class": {
+          "label": "Luokka",
+          "help": "Luokka: teksti. Jätä tyhjäksi, niin käytetään asetusta."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Jatkaa, kun valmis."
+        },
+        "done": {
+          "label": "Tehty",
+          "help": "Tehty: kyllä tai ei."
+        }
+      },
+      "params": {
+        "class": {
+          "label": "Luokka",
+          "help": "Teksti: kirjaimia, numeroita, välilyöntejä ja tavallisia välimerkkejä. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
+        }
+      }
+    },
+    "cls~get": {
+      "title": "Hae luokka",
+      "help": "Pelaajan nykyinen luokka (sen nimi, esimerkiksi medic) tai tyhjä teksti, jos luokkaa ei ole.",
+      "example": "Kun pelaaja spawnaa, solmun ”Hae luokka” arvo luetaan ja tulostetaan palvelimen konsoliin.",
+      "in": {
+        "player": {
+          "label": "Pelaaja",
+          "help": "Pelaaja. Tarvitsee johdon."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Luokka",
+          "help": "Luokka: teksti."
+        }
+      }
+    },
+    "cls~is": {
+      "title": "Onko luokka",
+      "help": "Onko pelaajan luokka tämä? Useita nimiä välilyönneillä erotettuina: mikä tahansa niistä.",
+      "example": "Kun pelaaja spawnaa, solmun ”Onko luokka” arvo luetaan ja tulostetaan palvelimen konsoliin.",
+      "in": {
+        "player": {
+          "label": "Pelaaja",
+          "help": "Pelaaja. Tarvitsee johdon."
+        },
+        "class": {
+          "label": "Luokka",
+          "help": "Luokka: teksti. Jätä tyhjäksi, niin käytetään asetusta."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "On",
+          "help": "On: kyllä tai ei."
+        }
+      },
+      "params": {
+        "class": {
+          "label": "Luokka",
+          "help": "Teksti: kirjaimia, numeroita, välilyöntejä ja tavallisia välimerkkejä. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
+        }
+      }
+    },
+    "cls~use_ability": {
+      "title": "Käytä kykyä",
+      "help": "Käyttää yhtä pelaajan luokan kyvyistä kuin hän olisi painanut sen näppäintä (jäähtymisaika ja käyttökerrat lasketaan). Käytetty on ei, kun kyky jäähtyy, käyttökerrat ovat loppu tai pelaajalla ei ole sellaista kykyä.",
+      "example": "Kun pelaaja spawnaa, solmu ”Käytä kykyä” suoritetaan ja sen tulos tulostetaan.",
+      "in": {
+        "exec": {
+          "help": "Suorittaa tämän solmun."
+        },
+        "player": {
+          "label": "Pelaaja",
+          "help": "Pelaaja. Tarvitsee johdon."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Jatkaa, kun valmis."
+        },
+        "ran": {
+          "label": "Käytetty",
+          "help": "Käytetty: kyllä tai ei."
+        }
+      },
+      "params": {
+        "slot": {
+          "label": "Kyky",
+          "help": "Valitse: kyky 1, kyky 2, kyky 3, kyky 4, kyky 5, kyky 6, kyky 7, kyky 8, kyky 9, kyky 10, kyky 11, kyky 12 ja 4 muuta.",
+          "choices": {
+            "1": "Kyky 1",
+            "2": "Kyky 2",
+            "3": "Kyky 3",
+            "4": "Kyky 4",
+            "5": "Kyky 5",
+            "6": "Kyky 6",
+            "7": "Kyky 7",
+            "8": "Kyky 8",
+            "9": "Kyky 9",
+            "10": "Kyky 10",
+            "11": "Kyky 11",
+            "12": "Kyky 12",
+            "13": "Kyky 13",
+            "14": "Kyky 14",
+            "15": "Kyky 15",
+            "16": "Kyky 16"
+          }
+        }
+      }
+    },
+    "cls~reset_cooldown": {
+      "title": "Nollaa kyvyn jäähtymisaika",
+      "help": "Lopettaa pelaajan luokan kyvyn jäähtymisajan heti (tai kaikkien kykyjen): kyky on taas valmis.",
+      "example": "Kun pelaaja spawnaa, solmu ”Nollaa kyvyn jäähtymisaika” suoritetaan.",
+      "in": {
+        "exec": {
+          "help": "Suorittaa tämän solmun."
+        },
+        "player": {
+          "label": "Pelaaja",
+          "help": "Pelaaja. Tarvitsee johdon."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Jatkaa, kun valmis."
+        }
+      },
+      "params": {
+        "slot": {
+          "label": "Kyky",
+          "help": "Valitse: kaikki, kyky 1, kyky 2, kyky 3, kyky 4, kyky 5, kyky 6, kyky 7, kyky 8, kyky 9, kyky 10, kyky 11 ja 5 muuta.",
+          "choices": {
+            "0": "Kaikki",
+            "1": "Kyky 1",
+            "2": "Kyky 2",
+            "3": "Kyky 3",
+            "4": "Kyky 4",
+            "5": "Kyky 5",
+            "6": "Kyky 6",
+            "7": "Kyky 7",
+            "8": "Kyky 8",
+            "9": "Kyky 9",
+            "10": "Kyky 10",
+            "11": "Kyky 11",
+            "12": "Kyky 12",
+            "13": "Kyky 13",
+            "14": "Kyky 14",
+            "15": "Kyky 15",
+            "16": "Kyky 16"
+          }
+        }
+      }
+    },
+    "cls~menu": {
+      "title": "Avaa luokkavalikko",
+      "help": "Avaa pelaajalle luokkavalikon, samoin kuin /class chatissa: tilan luokat, valittuina sen sääntöjen mukaan. Avattu on ei boteille tai kun pelaajat eivät valitse (ei luokkia, tai tila jakaa ne).",
+      "more": "Valikon luokat, ja tuleeko valinta voimaan heti vai seuraavassa spawnissa, tulevat tilan Luokat-listasta. Sen kohdan ”Miten pelaajat saavat luokan” pitää olla valikko.",
+      "example": "/hero tai !hero avaa luokkavalikon: tilasi oma sana sille, solmun ”Chat-komento” asetuksessa.",
+      "in": {
+        "exec": {
+          "help": "Suorittaa tämän solmun."
+        },
+        "player": {
+          "label": "Pelaaja",
+          "help": "Pelaaja. Tarvitsee johdon."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Jatkaa, kun valmis."
+        },
+        "opened": {
+          "label": "Avattu",
+          "help": "Kyllä, kun valikko aukesi."
+        }
+      }
+    },
+    "power~apply": {
+      "title": "Lisää voima",
+      "help": "Lisää elossa olevalle pelaajalle yhden Luokkastudion voimista muutamaksi sekunniksi: hidastus, jäädytys, palaminen, kilpi, nopeus, näkymättömyys ja muuta. Voimakkuus 0 on tavallinen. Aiheuttaja saa tapon palamisesta ja myrkystä, ja työntö vie poispäin hänestä. Voima päättyy kuollessa ja seuraavassa spawnissa.",
+      "more": "Mitä Voimakkuus tarkoittaa: Hidastus, Nopeus ja Painovoima ovat kertoimia normaalista (0,5 on puolet); Palaminen, Myrkky ja Parannus ovat terveyttä sekunnissa; Kilpi on osuus, jonka se pysäyttää edestä tulevasta osumasta (0–1); Vahinkobonus on vahingon kerroin; Näkymätön on 1 (ei näy) – 255 (näkyy); Tuplahyppy on lisähyppyjen määrä; Työnnössä, Seinäkiipeilyssä ja Jetpackissa se kertoo, kuinka voimakkaasti. Työntö tapahtuu heti, mitä tahansa Sekunnit sanoo. Tilassa, jossa on luokkia, pelaajan luokka tulee 0,2 sekuntia spawnin jälkeen ja poistaa voimat: aloita siellä solmusta ”Luokka valittu”, älä solmusta ”Pelaaja spawnasi”.",
+      "example": "Kun pelaaja spawnaa, solmu ”Lisää voima” suoritetaan ja sen tulos tulostetaan.",
+      "in": {
+        "exec": {
+          "help": "Suorittaa tämän solmun."
+        },
+        "player": {
+          "label": "Pelaaja",
+          "help": "Pelaaja. Tarvitsee johdon."
+        },
+        "secs": {
+          "label": "Sekunnit",
+          "help": "Sekunnit: luku. Jätä tyhjäksi, niin käytetään asetusta."
+        },
+        "strength": {
+          "label": "Voimakkuus",
+          "help": "Voimakkuus: luku. Jätä tyhjäksi, niin käytetään asetusta."
+        },
+        "by": {
+          "label": "Aiheuttaja",
+          "help": "Aiheuttaja: pelaaja. Valinnainen."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Jatkaa, kun valmis."
+        },
+        "done": {
+          "label": "Lisätty",
+          "help": "Lisätty: kyllä tai ei."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Voima",
+          "help": "Valitse: hidastus, jäädytys, palaminen, myrkky, merkintä (punainen hehku), työntö, parannus, nopeus, kilpi, vahinkobonus, näkymätön, painovoima ja 3 muuta.",
+          "choices": {
+            "slow": "Hidastus",
+            "freeze": "Jäädytys",
+            "burn": "Palaminen",
+            "poison": "Myrkky",
+            "mark": "Merkintä (punainen hehku)",
+            "knockback": "Työntö",
+            "heal": "Parannus",
+            "speed": "Nopeus",
+            "shield": "Kilpi",
+            "power": "Vahinkobonus",
+            "invisible": "Näkymätön",
+            "gravity": "Painovoima",
+            "double_jump": "Tuplahyppy",
+            "wall_climb": "Seinäkiipeily",
+            "jetpack": "Jetpack"
+          }
+        },
+        "secs": {
+          "label": "Sekunnit",
+          "help": "Luku väliltä 0,1–600. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
+        },
+        "strength": {
+          "label": "Voimakkuus",
+          "help": "Luku väliltä 0–3000. Jos samannimiseen liittimeen tulee johto, käytetään sitä."
+        }
+      }
+    },
+    "power~clear": {
+      "title": "Poista voimat",
+      "help": "Lopettaa pelaajalta yhden voiman tai kaikki: solmusta ”Lisää voima”, luokan kyvystä tai omasta aseesta. Luokan voima, joka kestää kuolemaan asti, jää.",
+      "example": "Kun pelaaja spawnaa, solmu ”Poista voimat” suoritetaan.",
+      "in": {
+        "exec": {
+          "help": "Suorittaa tämän solmun."
+        },
+        "player": {
+          "label": "Pelaaja",
+          "help": "Pelaaja. Tarvitsee johdon."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Jatkaa, kun valmis."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Voima",
+          "help": "Valitse: kaikki, hidastus, jäädytys, palaminen, myrkky, merkintä (punainen hehku), parannus, nopeus, kilpi, vahinkobonus, näkymätön, painovoima ja 3 muuta.",
+          "choices": {
+            "all": "Kaikki",
+            "slow": "Hidastus",
+            "freeze": "Jäädytys",
+            "burn": "Palaminen",
+            "poison": "Myrkky",
+            "mark": "Merkintä (punainen hehku)",
+            "heal": "Parannus",
+            "speed": "Nopeus",
+            "shield": "Kilpi",
+            "power": "Vahinkobonus",
+            "invisible": "Näkymätön",
+            "gravity": "Painovoima",
+            "double_jump": "Tuplahyppy",
+            "wall_climb": "Seinäkiipeily",
+            "jetpack": "Jetpack"
+          }
+        }
+      }
+    },
+    "power~has": {
+      "title": "Onko voima",
+      "help": "Onko tämä voima nyt pelaajalla? Solmusta ”Lisää voima”, luokan kyvystä tai omasta aseesta.",
+      "example": "Kun pelaaja spawnaa, solmun ”Onko voima” arvo luetaan ja tulostetaan palvelimen konsoliin.",
+      "in": {
+        "player": {
+          "label": "Pelaaja",
+          "help": "Pelaaja. Tarvitsee johdon."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "On",
+          "help": "On: kyllä tai ei."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Voima",
+          "help": "Valitse: hidastus, jäädytys, palaminen, myrkky, merkintä (punainen hehku), parannus, nopeus, kilpi, vahinkobonus, näkymätön, painovoima, tuplahyppy ja 2 muuta.",
+          "choices": {
+            "slow": "Hidastus",
+            "freeze": "Jäädytys",
+            "burn": "Palaminen",
+            "poison": "Myrkky",
+            "mark": "Merkintä (punainen hehku)",
+            "heal": "Parannus",
+            "speed": "Nopeus",
+            "shield": "Kilpi",
+            "power": "Vahinkobonus",
+            "invisible": "Näkymätön",
+            "gravity": "Painovoima",
+            "double_jump": "Tuplahyppy",
+            "wall_climb": "Seinäkiipeily",
+            "jetpack": "Jetpack"
+          }
+        }
+      }
+    },
+    "hint~nearest": {
+      "title": "Lähin vihjepaikka",
+      "help": "Tämäntyyppinen kartan vihje lähimpänä sijaintia sekä suunta, johon se osoittaa. Paikat ovat kartan vihjeitä (Karttaeditori tai Nav-korjain, Vihjeet); kartalta, jolla niitä ei ole, ei löydy mitään.",
+      "more": "Paikka on lattian korkeudella: lisää Z:aan 36, jos haluat asettaa pelaajan siihen. Vain yhden joukkueen vihje pätee vain sille joukkueelle; vihje ilman joukkuetta pätee molemmille.",
+      "example": "Kun kierros alkaa, solmun ”Lähin vihjepaikka” arvo luetaan ja tulostetaan palvelimen konsoliin.",
+      "in": {
+        "pos": {
+          "label": "Sijainti",
+          "help": "Sijainti. Tarvitsee johdon."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Paikka",
+          "help": "Paikka: sijainti tai suunta (X, Y, Z)."
+        },
+        "yaw": {
+          "label": "Suunta",
+          "help": "Suunta, johon se osoittaa, asteina (0, jos vihje ei kerro)."
+        },
+        "found": {
+          "label": "Löytyi",
+          "help": "Löytyi: kyllä tai ei."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Tyyppi",
+          "help": "Valitse: kemppauspaikka, tarkka-ampujan paikka, pitopiste, nappi, tukikohtapaikka, hyppy, kyykky, vältettävä alue.",
+          "choices": {
+            "camp": "Kemppauspaikka",
+            "sniper": "Tarkka-ampujan paikka",
+            "hold": "Pitopiste",
+            "use": "Nappi",
+            "base": "Tukikohtapaikka",
+            "jump": "Hyppy",
+            "duck": "Kyykky",
+            "avoid": "Vältettävä alue"
+          }
+        },
+        "team": {
+          "label": "Joukkue",
+          "help": "Valitse: mikä tahansa joukkue, terroristit, vastaterroristit.",
+          "choices": {
+            "any": "Mikä tahansa joukkue",
+            "t": "Terroristit",
+            "ct": "Vastaterroristit"
+          }
+        }
+      }
+    },
+    "hint~random": {
+      "title": "Satunnainen vihjepaikka",
+      "help": "Yksi kartan tämäntyyppisistä vihjeistä, eri joka kerta, kun se luetaan. Paikat ovat kartan vihjeitä (Karttaeditori tai Nav-korjain, Vihjeet); kartalta, jolla niitä ei ole, ei löydy mitään.",
+      "more": "Pidä paikka muuttujassa, kun tarvitset saman paikan kahdesti. Paikka on lattian korkeudella: lisää Z:aan 36, jos haluat asettaa pelaajan siihen.",
+      "example": "Kun kierros alkaa, solmun ”Satunnainen vihjepaikka” arvo luetaan ja tulostetaan palvelimen konsoliin.",
+      "out": {
+        "out": {
+          "label": "Paikka",
+          "help": "Paikka: sijainti tai suunta (X, Y, Z)."
+        },
+        "found": {
+          "label": "Löytyi",
+          "help": "Löytyi: kyllä tai ei."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Tyyppi",
+          "help": "Valitse: kemppauspaikka, tarkka-ampujan paikka, pitopiste, nappi, tukikohtapaikka, hyppy, kyykky, vältettävä alue.",
+          "choices": {
+            "camp": "Kemppauspaikka",
+            "sniper": "Tarkka-ampujan paikka",
+            "hold": "Pitopiste",
+            "use": "Nappi",
+            "base": "Tukikohtapaikka",
+            "jump": "Hyppy",
+            "duck": "Kyykky",
+            "avoid": "Vältettävä alue"
+          }
+        },
+        "team": {
+          "label": "Joukkue",
+          "help": "Valitse: mikä tahansa joukkue, terroristit, vastaterroristit.",
+          "choices": {
+            "any": "Mikä tahansa joukkue",
+            "t": "Terroristit",
+            "ct": "Vastaterroristit"
+          }
+        }
+      }
+    },
+    "hint~all": {
+      "title": "Kaikki vihjepaikat",
+      "help": "Kaikki tämäntyyppiset kartan vihjeet sijaintien taulukkona (tyhjä, jos niitä ei ole). Paikat ovat kartan vihjeitä (Karttaeditori tai Nav-korjain, Vihjeet); kartalta, jolla niitä ei ole, ei löydy mitään.",
+      "out": {
+        "out": {
+          "label": "Paikat",
+          "help": "Paikat: lista sijainteja tai suuntia (X, Y, Z)."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Tyyppi",
+          "help": "Valitse: kemppauspaikka, tarkka-ampujan paikka, pitopiste, nappi, tukikohtapaikka, hyppy, kyykky, vältettävä alue.",
+          "choices": {
+            "camp": "Kemppauspaikka",
+            "sniper": "Tarkka-ampujan paikka",
+            "hold": "Pitopiste",
+            "use": "Nappi",
+            "base": "Tukikohtapaikka",
+            "jump": "Hyppy",
+            "duck": "Kyykky",
+            "avoid": "Vältettävä alue"
+          }
+        },
+        "team": {
+          "label": "Joukkue",
+          "help": "Valitse: mikä tahansa joukkue, terroristit, vastaterroristit.",
+          "choices": {
+            "any": "Mikä tahansa joukkue",
+            "t": "Terroristit",
+            "ct": "Vastaterroristit"
+          }
+        }
+      }
+    },
+    "jail~on_warden": {
+      "title": "Pelaajasta tuli warden",
+      "help": "Käynnistyy, kun vartijasta tulee warden: arvottuna, ilmoittautumalla tai paikan ottamalla.",
+      "example": "Solmu ”Pelaajasta tuli warden” tulostaa antamansa arvot palvelimen konsoliin.",
+      "out": {
+        "then": {
+          "help": "Jatkaa, kun valmis."
+        },
+        "player": {
+          "label": "Warden",
+          "help": "Warden: pelaaja."
+        }
+      }
+    },
+    "jail~on_order": {
+      "title": "Käsky annettu",
+      "help": "Käynnistyy, kun vangit saavat käskyn. Wardenia ei ole, kun käskyn antoi vankila.",
+      "example": "Solmu ”Käsky annettu” tulostaa antamansa arvot palvelimen konsoliin.",
+      "out": {
+        "then": {
+          "help": "Jatkaa, kun valmis."
+        },
+        "player": {
+          "label": "Warden",
+          "help": "Warden: pelaaja."
+        },
+        "order": {
+          "label": "Käsky",
+          "help": "freeday, stay, follow, goto, race, box, simon, redlight, react, hide tai none."
+        }
+      }
+    },
+    "jail~on_rebel": {
+      "title": "Vanki kapinoi",
+      "help": "Käynnistyy, kun vanki merkitään tapettavaksi nähtäessä (KOS): kapinoinnista tai putoamisesta jostakin wardenin leikistä.",
+      "example": "Solmu ”Vanki kapinoi” tulostaa antamansa arvot palvelimen konsoliin.",
+      "out": {
+        "then": {
+          "help": "Jatkaa, kun valmis."
+        },
+        "player": {
+          "label": "Vanki",
+          "help": "Vanki: pelaaja."
+        },
+        "why": {
+          "label": "Syy",
+          "help": "Syy: teksti."
+        },
+        "game": {
+          "label": "Hävisi leikin",
+          "help": "Hävisi leikin: kyllä tai ei."
+        }
+      }
+    },
+    "jail~on_freekill": {
+      "title": "Freekill tehty",
+      "help": "Käynnistyy, kun vartija tappaa vangin, jota ei ollut merkitty tapettavaksi nähtäessä.",
+      "example": "Solmu ”Freekill tehty” tulostaa antamansa arvot palvelimen konsoliin.",
+      "out": {
+        "then": {
+          "help": "Jatkaa, kun valmis."
+        },
+        "guard": {
+          "label": "Vartija",
+          "help": "Vartija: pelaaja."
+        },
+        "victim": {
+          "label": "Vanki",
+          "help": "Vanki: pelaaja."
+        }
+      }
+    },
+    "jail~on_lr_start": {
+      "title": "Viimeinen toive alkoi",
+      "help": "Käynnistyy, kun viimeisen vangin kaksintaistelu alkaa.",
+      "example": "Solmu ”Viimeinen toive alkoi” tulostaa antamansa arvot palvelimen konsoliin.",
+      "out": {
+        "then": {
+          "help": "Jatkaa, kun valmis."
+        },
+        "prisoner": {
+          "label": "Vanki",
+          "help": "Vanki: pelaaja."
+        },
+        "guard": {
+          "label": "Vartija",
+          "help": "Vartija: pelaaja."
+        },
+        "kind": {
+          "label": "Kaksintaistelu",
+          "help": "knife, deagle, scout, shotgun, s4s, guntoss, noscope, he, roulette tai race."
+        }
+      }
+    },
+    "jail~on_lr_end": {
+      "title": "Viimeinen toive päättyi",
+      "help": "Käynnistyy, kun viimeisen toiveen kaksintaistelu on ohi. Voittajaa ei ole, kun kumpikaan ei voittanut.",
+      "example": "Solmu ”Viimeinen toive päättyi” tulostaa antamansa arvot palvelimen konsoliin.",
+      "out": {
+        "then": {
+          "help": "Jatkaa, kun valmis."
+        },
+        "winner": {
+          "label": "Voittaja",
+          "help": "Voittaja: pelaaja."
+        },
+        "loser": {
+          "label": "Häviäjä",
+          "help": "Häviäjä: pelaaja."
+        },
+        "kind": {
+          "label": "Kaksintaistelu",
+          "help": "Kaksintaistelu: teksti."
+        }
+      }
+    },
+    "jail~on_cells": {
+      "title": "Sellit avautuivat",
+      "help": "Käynnistyy, kun sellit avautuvat. Pelaaja on se, joka ne avasi, tai ei kukaan.",
+      "example": "Solmu ”Sellit avautuivat” tulostaa antamansa arvot palvelimen konsoliin.",
+      "out": {
+        "then": {
+          "help": "Jatkaa, kun valmis."
+        },
+        "player": {
+          "label": "Pelaaja",
+          "help": "Pelaaja."
+        },
+        "how": {
+          "label": "Miten",
+          "help": "bot_press, human_press, menu, auto tai freeday."
+        }
+      }
+    },
+    "jail~warden": {
+      "title": "Hae warden",
+      "help": "Elossa oleva warden tai ei ketään.",
+      "example": "Kun kierros alkaa, solmun ”Hae warden” arvo luetaan ja tulostetaan palvelimen konsoliin.",
+      "out": {
+        "out": {
+          "label": "Warden",
+          "help": "Warden: pelaaja."
+        }
+      }
+    },
+    "jail~is_rebel": {
+      "title": "Onko kapinallinen",
+      "help": "Onko tämä vanki merkitty tapettavaksi nähtäessä? Ei vartijoille eikä kuolleille.",
+      "example": "Kun pelaaja spawnaa, solmun ”Onko kapinallinen” arvo luetaan ja tulostetaan palvelimen konsoliin.",
+      "in": {
+        "player": {
+          "label": "Pelaaja",
+          "help": "Pelaaja. Tarvitsee johdon."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Kapinallinen",
+          "help": "Kapinallinen: kyllä tai ei."
+        }
+      }
+    },
+    "jail~order": {
+      "title": "Anna käsky",
+      "help": "Antaa vangeille käskyn wardenin nimissä ja avaa ensin sellit, jos käsky vaatii ne auki. Sijainti on kohde käskyille Menkää kohtaan, Kisa ja Punainen valo (ilman johtoa: kohta, johon warden katsoo). Annettu on ei, kun kierros ei ole käynnissä, viimeisen toiveen aikana tai kun wardenia ei ole (Avaa sellit ja Freeday toimivat ilmankin).",
+      "cost": "Korkeintaan yksi käsky sekunnissa.",
+      "example": "Kun kierros alkaa, solmu ”Anna käsky” suoritetaan ja sen tulos tulostetaan.",
+      "in": {
+        "exec": {
+          "help": "Suorittaa tämän solmun."
+        },
+        "pos": {
+          "label": "Sijainti",
+          "help": "Sijainti. Valinnainen."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Jatkaa, kun valmis."
+        },
+        "done": {
+          "label": "Annettu",
+          "help": "Annettu: kyllä tai ei."
+        }
+      },
+      "params": {
+        "order": {
+          "label": "Käsky",
+          "help": "Valitse: avaa sellit, freeday, pysykää paikoillanne, seuratkaa wardenia, menkää kohtaan, kisa, nyrkkeily, Kapteeni käskee, punainen valo, vihreä valo, viimeinen reagoija putoaa, piilosta, peru käsky.",
+          "choices": {
+            "open": "Avaa sellit",
+            "freeday": "Freeday",
+            "stay": "Pysykää paikoillanne",
+            "follow": "Seuratkaa wardenia",
+            "goto": "Menkää kohtaan",
+            "race": "Kisa",
+            "box": "Nyrkkeily",
+            "simon": "Kapteeni käskee",
+            "redlight": "Punainen valo, vihreä valo",
+            "react": "Viimeinen reagoija putoaa",
+            "hide": "Piilosta",
+            "none": "Peru käsky"
+          }
+        }
+      }
+    },
+    "race~on_start": {
+      "title": "Kisa alkoi",
+      "help": "Käynnistyy, kun kisa alkaa.",
+      "example": "Solmu ”Kisa alkoi” tulostaa antamansa arvot palvelimen konsoliin.",
+      "out": {
+        "then": {
+          "help": "Jatkaa, kun valmis."
+        },
+        "laps": {
+          "label": "Kierrokset",
+          "help": "Kierrokset: luku."
+        },
+        "checkpoints": {
+          "label": "Tarkistuspisteet",
+          "help": "Tarkistuspisteet: luku."
+        }
+      }
+    },
+    "race~on_checkpoint": {
+      "title": "Tarkistuspiste ohitettu",
+      "help": "Käynnistyy, kun kilpailija ohittaa seuraavan tarkistuspisteensä.",
+      "example": "Solmu ”Tarkistuspiste ohitettu” tulostaa antamansa arvot palvelimen konsoliin.",
+      "out": {
+        "then": {
+          "help": "Jatkaa, kun valmis."
+        },
+        "player": {
+          "label": "Pelaaja",
+          "help": "Pelaaja."
+        },
+        "number": {
+          "label": "Tarkistuspiste",
+          "help": "Tarkistuspiste: luku."
+        }
+      }
+    },
+    "race~on_lap": {
+      "title": "Kisakierros ajettu",
+      "help": "Käynnistyy, kun kilpailija ajaa kierroksen loppuun (myös viimeisen).",
+      "example": "Solmu ”Kisakierros ajettu” tulostaa antamansa arvot palvelimen konsoliin.",
+      "out": {
+        "then": {
+          "help": "Jatkaa, kun valmis."
+        },
+        "player": {
+          "label": "Pelaaja",
+          "help": "Pelaaja."
+        },
+        "lap": {
+          "label": "Kierros",
+          "help": "Kierros: luku."
+        }
+      }
+    },
+    "race~on_finish": {
+      "title": "Kilpailija maalissa",
+      "help": "Käynnistyy, kun kilpailija ylittää maaliviivan.",
+      "example": "Solmu ”Kilpailija maalissa” tulostaa antamansa arvot palvelimen konsoliin.",
+      "out": {
+        "then": {
+          "help": "Jatkaa, kun valmis."
+        },
+        "player": {
+          "label": "Pelaaja",
+          "help": "Pelaaja."
+        },
+        "place": {
+          "label": "Sija",
+          "help": "Sija: luku."
+        },
+        "secs": {
+          "label": "Sekunnit",
+          "help": "Sekunnit: luku."
+        }
+      }
+    },
+    "race~on_end": {
+      "title": "Kisa päättyi",
+      "help": "Käynnistyy, kun kisa on ohi. Voittajaa ei ole, kun kukaan ei päässyt maaliin.",
+      "example": "Solmu ”Kisa päättyi” tulostaa antamansa arvot palvelimen konsoliin.",
+      "out": {
+        "then": {
+          "help": "Jatkaa, kun valmis."
+        },
+        "player": {
+          "label": "Voittaja",
+          "help": "Voittaja: pelaaja."
+        }
+      }
+    },
+    "race~place": {
+      "title": "Hae kisan sija",
+      "help": "Kilpailijan sija, menossa oleva kierros ja sillä ohitetut tarkistuspisteet. 0, kun pelaaja ei ole kisassa.",
+      "example": "Kun pelaaja spawnaa, solmun ”Hae kisan sija” arvo luetaan ja tulostetaan palvelimen konsoliin.",
+      "in": {
+        "player": {
+          "label": "Pelaaja",
+          "help": "Pelaaja. Tarvitsee johdon."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Sija",
+          "help": "Sija: luku."
+        },
+        "lap": {
+          "label": "Kierros",
+          "help": "Kierros: luku."
+        },
+        "checkpoint": {
+          "label": "Tarkistuspisteet",
+          "help": "Tarkistuspisteet: luku."
+        }
+      }
+    },
+    "ze~on_first": {
+      "title": "Ensimmäinen zombi valittu",
+      "help": "Käynnistyy jokaiselle ensimmäiselle zombille, kun tartunta alkaa.",
+      "example": "Solmu ”Ensimmäinen zombi valittu” tulostaa antamansa arvot palvelimen konsoliin.",
+      "out": {
+        "then": {
+          "help": "Jatkaa, kun valmis."
+        },
+        "player": {
+          "label": "Zombi",
+          "help": "Zombi: pelaaja."
+        }
+      }
+    },
+    "ze~on_infected": {
+      "title": "Pelaaja sai tartunnan",
+      "help": "Käynnistyy, kun zombi tartuttaa ihmisen. Ei ensimmäisille zombeille eikä takaisin tuleville.",
+      "example": "Solmu ”Pelaaja sai tartunnan” tulostaa antamansa arvot palvelimen konsoliin.",
+      "out": {
+        "then": {
+          "help": "Jatkaa, kun valmis."
+        },
+        "player": {
+          "label": "Pelaaja",
+          "help": "Pelaaja."
+        },
+        "attacker": {
+          "label": "Tartuttaja",
+          "help": "Tartuttaja: pelaaja."
+        }
+      }
+    },
+    "ze~on_button": {
+      "title": "Ihminen painoi nappia",
+      "help": "Käynnistyy, kun ihminen painaa jotain kartan napeista: kutsuu kyydin, avaa oven.",
+      "example": "Solmu ”Ihminen painoi nappia” tulostaa antamansa arvot palvelimen konsoliin.",
+      "out": {
+        "then": {
+          "help": "Jatkaa, kun valmis."
+        },
+        "player": {
+          "label": "Pelaaja",
+          "help": "Pelaaja."
+        },
+        "button": {
+          "label": "Nappi",
+          "help": "Nappi: entiteetti (kartan objekti)."
+        }
+      }
+    },
+    "ze~on_escape": {
+      "title": "Pakotie aukesi",
+      "help": "Käynnistyy, kun kartan loppu laukeaa eikä kukaan enää palaa. Pelaaja on se, joka sen laukaisi, tai ei kukaan.",
+      "example": "Solmu ”Pakotie aukesi” tulostaa antamansa arvot palvelimen konsoliin.",
+      "out": {
+        "then": {
+          "help": "Jatkaa, kun valmis."
+        },
+        "player": {
+          "label": "Pelaaja",
+          "help": "Pelaaja."
+        }
+      }
+    },
+    "ze~on_escaped": {
+      "title": "Ihminen pakeni",
+      "help": "Käynnistyy jokaiselle paenneelle ihmiselle, kun kierros voitetaan pakenemalla.",
+      "example": "Solmu ”Ihminen pakeni” tulostaa antamansa arvot palvelimen konsoliin.",
+      "out": {
+        "then": {
+          "help": "Jatkaa, kun valmis."
+        },
+        "player": {
+          "label": "Pelaaja",
+          "help": "Pelaaja."
+        }
+      }
+    },
+    "ze~on_end": {
+      "title": "Escape-kierros päättyi",
+      "help": "Käynnistyy, kun Zombie Escape -kierros päättyy: kuka voitti ja miksi.",
+      "example": "Solmu ”Escape-kierros päättyi” tulostaa antamansa arvot palvelimen konsoliin.",
+      "out": {
+        "then": {
+          "help": "Jatkaa, kun valmis."
+        },
+        "humans": {
+          "label": "Ihmiset voittivat",
+          "help": "Ihmiset voittivat: kyllä tai ei."
+        },
+        "why": {
+          "label": "Syy",
+          "help": "Syy: teksti."
+        }
+      }
+    },
+    "ze~is_zombie": {
+      "title": "Onko zombi",
+      "help": "Onko tämä pelaaja elossa oleva zombi?",
+      "example": "Kun pelaaja spawnaa, solmun ”Onko zombi” arvo luetaan ja tulostetaan palvelimen konsoliin.",
+      "in": {
+        "player": {
+          "label": "Pelaaja",
+          "help": "Pelaaja. Tarvitsee johdon."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Zombi",
+          "help": "Zombi: kyllä tai ei."
         }
       }
     }

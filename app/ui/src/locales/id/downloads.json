@@ -1,0 +1,191 @@
+{
+  "title": "Unduhan",
+  "button": "Unduhan",
+  "buttonLabel_other": "Unduhan: {{count}} berjalan, {{pct}}%",
+  "buttonWaiting": "Unduhan: menunggu untuk mencoba lagi",
+  "close": "Tutup",
+  "pause": "Jeda",
+  "resume": "Lanjutkan",
+  "pausing": "Menjeda…",
+  "resuming": "Melanjutkan…",
+  "pauseAll": "Jeda semua",
+  "resumeAll": "Lanjutkan semua",
+  "cancel": "Batalkan unduhan",
+  "cancelling": "Membatalkan…",
+  "cancelAsk": "{{name}}: batalkan unduhannya? Yang sudah terunduh ({{got}} dari {{size}}) dihapus, dan fiturnya jadi nonaktif. Aktifkan lagi untuk mengunduhnya dari awal.",
+  "pausedAt": "Dijeda di {{pct}}%",
+  "of": "{{pct}}% dari {{size}}",
+  "starting": "Memulai…",
+  "paused": "Dijeda",
+  "retrying": "Koneksi terputus. Mencoba lagi…",
+  "lowSpace": "Dijeda: ruang disk hampir habis. Butuh {{need}} kosong di {{place}}, yang tersedia {{free}}. Kosongkan sedikit ruang dan unduhannya lanjut sendiri.",
+  "lowSpaceShort": "Dijeda: ruang disk hampir habis",
+  "waitingRetry": "Menunggu untuk mencoba lagi: {{list}}",
+  "note": "Unduhan berjalan sendiri selama Loner-Strike terbuka, dan lanjut dari posisi terakhir saat kamu membukanya lagi.",
+  "manage": "Unduhan & fitur",
+  "nothing": "Tidak ada yang sedang diunduh.",
+  "failed": "Gagal mengubah unduhan.",
+  "what": {
+    "ai": "Obrolan AI",
+    "speech": "model ucapan",
+    "orders": "model perintah",
+    "live": "model suara untuk kalimat live"
+  },
+  "page": {
+    "title": "Unduhan & fitur",
+    "note": "Semua yang diunduh Loner-Strike untuk komputer ini, di satu tempat. Game kamu dan server kamu di sini memakainya bersama.",
+    "machine": "Komputer ini: {{cores}} thread · memori {{ram}}",
+    "machineGpu": "Komputer ini: {{cores}} thread · memori {{ram}} · {{gpu}}",
+    "noCard": "tidak ada kartu grafis yang bisa dipakai",
+    "loadFailed": "Gagal memuat unduhan. Coba lagi sebentar lagi.",
+    "runFull": "Jalankan setup lengkap",
+    "autoOn": "Aktifkan fitur saat unduhannya selesai",
+    "autoOnNote": "Kalau ini nonaktif, fiturnya diunduh lalu menunggu kamu mengaktifkannya di “Main › Bot › AI & suara”.",
+    "switchesIn": "Aktifkan atau matikan, dan ubah pengaturannya, di <bots>Main › Bot › AI & suara</bots>.",
+    "downloaded": "Sudah diunduh",
+    "notDownloaded": "Belum diunduh",
+    "downloading": "Mengunduh… {{pct}}%",
+    "unpacking": "Mengekstrak…",
+    "download": "Unduh",
+    "downloadSize": "Unduh {{size}}",
+    "remove": "Hapus",
+    "removing": "Menghapus…",
+    "starting": "Memulai…",
+    "switching": "Mengganti…",
+    "saving": "Menyimpan…",
+    "ai": "Obrolan AI",
+    "aiNote": "Obrolan bertenaga AI: bot membalas seperti pemain sungguhan dan mengerti apa yang kamu minta.",
+    "aiRemoveAsk": "Hapus {{name}} ({{size}}) dari komputer ini? Obrolan AI nonaktif sampai kamu mengunduhnya lagi.",
+    "speech": "Model ucapan",
+    "speechNote": "Untuk “Ngobrol dengan bot”, dan perintah suara di server kamu di sini.",
+    "speechRemoveAsk": "Hapus model ucapan? Perintah suara jadi nonaktif di semua server di sini, begitu juga “Ngobrol dengan bot”.",
+    "orders": "Model perintah",
+    "ordersNote": "Ikut bersama Obrolan AI atau model ucapan: bot mengerti perintah apa pun kata-katanya.",
+    "ordersRemoveAsk": "Hapus model perintah ({{size}})? Bot tetap mengikuti perintah yang sudah mereka kenal.",
+    "pack": "Paket voice bot",
+    "packNote": "Suara para bot. Paket ini juga datang sendiri saat pertama kali kamu meng-host game.",
+    "packNotYet": "Belum tersedia",
+    "live": "Model suara untuk kalimat live",
+    "liveNote": "Membuat kalimat yang tidak ada di paket voice, dengan suara bot itu sendiri. Hanya berjalan selama ada game yang di-host di sini.",
+    "liveRemoveAsk": "Hapus model suara ({{size}})? Kalimat live jadi nonaktif. Paket voice tetap ada.",
+    "kept": "Mod dan map yang disimpan untuk instal ulang",
+    "keptNote": "Supaya instal ulang tidak mengunduhnya lagi.",
+    "light": "Ringan",
+    "full": "Penuh",
+    "base": "Base",
+    "small": "Small",
+    "big": "Big",
+    "size": "{{name}} {{size}}"
+  },
+  "fit": {
+    "rec": "Disarankan untuk komputer ini",
+    "ok": "Jalan di komputer ini",
+    "slow": "Lambat di komputer ini"
+  },
+  "fitWhy": {
+    "card": "Paling bagus dengan kartu grafis",
+    "apple": "Berjalan di grafis chip-nya",
+    "measured": "Sesuai pengukuran di komputer ini",
+    "memory": "Butuh memori 16 GB di Mac",
+    "small-card": "Kartu grafisnya terlalu kecil untuk ini",
+    "no-card": "Butuh kartu grafis yang bisa dipakai"
+  },
+  "linkGetMore": "Fitur AI dan unduhan lain: Unduhan & fitur",
+  "linkBots": "Unduhan, ukuran dan Hapus: Pengaturan › Unduhan & fitur",
+  "specs": {
+    "needs": "Yang dibutuhkan:",
+    "here": {
+      "rec": "Berjalan lancar di komputer ini:",
+      "ok": "Jalan di komputer ini:",
+      "slow": "Lambat di komputer ini:",
+      "no": "Tidak bisa jalan di komputer ini:"
+    },
+    "why": {
+      "measured": "satu perintah butuh {{ms}} ms di sini.",
+      "card": "berjalan di kartu grafis ({{gpu}}).",
+      "cpu": "berjalan di prosesor ({{cores}} thread).",
+      "few-threads": "{{cores}} thread, jadi sedikit lebih lambat.",
+      "apple": "chip Apple dengan 16 GB menjalankannya dengan cepat.",
+      "not-measured": "dipilih setelah yang kecil sudah jalan di sini dan terbukti cukup cepat.",
+      "fits": "{{cores}} thread dan memori {{ram}}.",
+      "full-fits": "komputer ini juga sanggup menjalankan Penuh, yang ngobrolnya lebih bagus.",
+      "below-min": "{{cores}} thread dan memori {{ram}} di bawah yang dibutuhkan.",
+      "near-min": "{{cores}} thread dan {{ram}}: cukup, sedikit di bawah yang disarankan.",
+      "any": "tidak ada yang dijalankan, kalimatnya sudah dibuat sebelumnya.",
+      "no-avx2": "prosesornya tidak punya AVX2 (Intel sebelum 2013, AMD sebelum 2015).",
+      "live": {
+        "measured": "kalimat yang dibuat di sini datang tepat waktu.",
+        "apple": "chip Apple dengan 16 GB membuat satu kalimat dalam sekitar setengah detik.",
+        "memory": "Mac butuh memori 16 GB untuk ini.",
+        "card": "{{gpu}} punya ruang untuk ini.",
+        "small-card": "memori {{gpu}} sendiri terlalu kecil untuk ini; di prosesor satu kalimat butuh sekitar 5 dtk.",
+        "no-card": "tidak ada kartu grafis yang bisa dipakai; di prosesor satu kalimat butuh sekitar 5 dtk.",
+        "measuredSlow": "kalimat yang dibuat di sini butuh lebih dari 3 dtk, jadi bot mengucapkan kalimat dari paket dan mengetik sisanya."
+      }
+    },
+    "more": "Minimum, yang disarankan dan komputer yang lebih lambat",
+    "min": "Minimum:",
+    "rec": "Disarankan:",
+    "weaker": "Di komputer yang lebih lambat:",
+    "measured": "Diukur di:",
+    "estimated": "(diperkirakan dari hasil pengukuran)",
+    "feature": {
+      "orders_small": {
+        "name": "Pemahaman perintah (Small)",
+        "short": "Jalan di kebanyakan PC. Kartu grafis membuatnya lebih cepat, tapi tidak wajib.",
+        "min": "Prosesor dengan AVX2 (Intel sejak 2013, AMD sejak 2015), 2 thread kosong dan memori 4 GB; disk 0,4 GB. Tidak butuh kartu grafis.",
+        "rec": "4 thread dan 8 GB, atau kartu grafis apa pun dengan 1 GB kosong: perintah dimengerti jauh di bawah setengah detik.",
+        "weaker": "Perintah yang tidak dimengerti dalam 1,5 dtk diserahkan ke pencocok frasa bawaan game, jadi perintah sederhana seperti “hold B” atau “rush A” tetap jalan. Tanpa AVX2, pencocok frasa yang membaca semua perintah."
+      },
+      "orders_big": {
+        "name": "Pemahaman perintah (Big)",
+        "short": "Mengerti lebih banyak. Paling bagus dengan kartu grafis yang punya 2 GB kosong, atau chip Apple dengan 16 GB.",
+        "minDisk": "Prosesor dengan AVX2, 4 thread dan memori 8 GB; disk {{disk}}.",
+        "rec": "Kartu grafis dengan 2 GB kosong (sekitar 40 ms per perintah), atau chip Apple dengan 16 GB. Dengan prosesor saja butuh 0,6 sampai 1,3 dtk.",
+        "weaker": "Model ini hanya dipilih kalau bisa menjawab dalam sekitar satu detik; selain itu yang kecil yang dipakai, dan perintah yang tidak dimengerti dalam 1,5 dtk diserahkan ke pencocok frasa."
+      },
+      "ai_light": {
+        "name": "Obrolan AI (Ringan)",
+        "short": "Jalan di kebanyakan PC dari sepuluh tahun terakhir: 4 thread dan memori 8 GB.",
+        "min": "4 thread prosesor dan memori 8 GB (memakai sekitar 1,2 sampai 1,6 GB selama berjalan); disk 0,55 GB. Tidak butuh kartu grafis: berjalan di prosesor 64-bit apa pun, dan memilih build tercepat untuknya.",
+        "rec": "8 thread: satu balasan dalam sekitar 1 sampai 2,5 dtk. Di kartu grafis yang punya ruang untuknya (Vulkan: NVIDIA, AMD atau Intel; sekitar 1 GB di samping kalimat live dan model perintah) sekitar 0,2 dtk. Chip Apple menjawab dalam sekitar sepersepuluh detik.",
+        "weaker": "Balasan yang belum siap tepat waktu diganti kalimat tertulis, jadi bot selalu menjawab; di komputer yang lebih lambat, lebih banyak balasannya berupa kalimat tertulis."
+      },
+      "ai_full": {
+        "name": "Obrolan AI (Penuh)",
+        "short": "Butuh prosesor kuat (12 thread dan memori 16 GB, disarankan 16 thread), atau kartu grafis dengan sekitar 2 GB yang tersisa.",
+        "min": "6 core / 12 thread dan memori 16 GB (memakai sekitar 2,7 GB selama berjalan); disk 1,3 GB. Tidak butuh kartu grafis.",
+        "rec": "Kartu grafis dengan sekitar 2 GB yang tersisa di samping kalimat live dan model perintah: satu balasan dalam sekitar 0,25 dtk. Di prosesor, 8 core / 16 thread dan 16 GB atau lebih: sekitar 1,5 sampai 3 dtk. Chip Apple menjawab dalam sekitar 0,2 dtk.",
+        "weaker": "Di bawah 12 thread atau 16 GB tetap jalan, tapi balasannya lebih lambat dan lebih banyak yang berupa kalimat tertulis: di situ Ringan pilihan yang lebih baik."
+      },
+      "voices_pack": {
+        "name": "Suara bot (paket voice)",
+        "short": "Jalan di komputer apa pun: kalimatnya sudah dibuat sebelumnya.",
+        "minDisk": "Komputer apa pun; disk {{disk}}.",
+        "rec": "Komputer apa pun.",
+        "weaker": "Tidak ada yang dijalankan: kalimatnya diputar apa adanya."
+      },
+      "voices_live": {
+        "name": "Kalimat live",
+        "short": "Butuh kartu grafis dengan 4 GB (disarankan 6 GB), atau chip Apple dengan 16 GB.",
+        "min": "Kartu grafis dengan memori sendiri 4 GB (NVIDIA, AMD atau Intel, lewat Vulkan), atau chip Apple M dengan 16 GB; disk 2,3 GB.",
+        "rec": "Kartu grafis dengan 6 GB atau lebih: satu kalimat dalam sekitar setengah detik (0,7 dtk saat match di RTX 2080 Ti). Chip Apple M dengan 16 GB atau lebih: sekitar 0,5 dtk.",
+        "weaker": "Di prosesor satu kalimat butuh sekitar 5 dtk, terlalu lambat untuk diucapkan live: bot mengucapkan yang ada di paket voice dan mengetik sisanya. Kalau satu kalimat di sini butuh lebih dari 3 dtk, kalimat live nonaktif lagi dengan sendirinya."
+      },
+      "speech_base": {
+        "name": "Ngobrol dengan bot (Base)",
+        "short": "Jalan di kebanyakan PC: prosesor keluaran 2015 ke atas (dengan AVX2).",
+        "min": "Prosesor dengan AVX2 (Intel sejak 2013, AMD sejak 2015) dan 4 thread; disk 0,15 GB. Tidak butuh kartu grafis.",
+        "rec": "8 thread atau lebih: kalimat pendek terdengar dalam sekitar 0,25 sampai 0,4 dtk. Dengan kartu grafis (Vulkan: NVIDIA, AMD atau Intel) sekitar sepersepuluh detik.",
+        "weaker": "Dengan thread yang lebih sedikit, ucapanmu lebih lama muncul (sekitar 0,7 dtk dengan 2 thread). Tanpa AVX2 tidak bisa jalan: ketik saja perintahmu."
+      },
+      "speech_small": {
+        "name": "Ngobrol dengan bot (Small)",
+        "short": "Lebih banyak kata yang terdengar dengan benar. Butuh 16 thread (disarankan 24), atau kartu grafis.",
+        "min": "16 thread prosesor dengan AVX2; disk 0,2 GB.",
+        "rec": "Kartu grafis (Vulkan: NVIDIA, AMD atau Intel): kalimat pendek dalam sekitar 0,1 dtk (0,3 dtk saat match, termasuk akhir kalimatnya). Di prosesor, 24 thread atau lebih: sekitar 0,7 dtk.",
+        "weaker": "Di bawah 16 thread satu kalimat butuh sekitar 2 dtk untuk terdengar: di situ Base pilihan yang lebih baik."
+      }
+    }
+  }
+}

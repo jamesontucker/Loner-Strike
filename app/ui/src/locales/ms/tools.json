@@ -12,21 +12,25 @@
   "facing": "{{xyz}} · menghadap {{degrees}}°",
   "getMap": "Dapatkan map",
   "groups": {
-    "create": {
-      "label": "Cipta",
-      "blurb": "Bina map, mode game, makhluk dan plugin anda sendiri."
+    "studios": {
+      "label": "Studio",
+      "blurb": "Buat map, mode game, senjata, kelas, makhluk dan plugin anda sendiri."
     },
-    "mapTools": {
-      "label": "Alatan map",
-      "blurb": "Sediakan mana-mana map untuk bot dan pemain: baiki apa yang hilang, ajar bot, namakan tempat, buat radarnya."
+    "testFix": {
+      "label": "Uji & baiki",
+      "blurb": "Biar bot cuba map atau mode, dan baiki apa yang hilang atau tempat mereka tersangkut."
     },
-    "personalize": {
+    "mapExtras": {
+      "label": "Tambahan map",
+      "blurb": "Namakan tempat di map, buat pelan untuk botnya, buat radarnya, jelajahinya, dan lihat texture dan model."
+    },
+    "watching": {
+      "label": "Tonton",
+      "blurb": "Tonton perlawanan bot yang dirakam dan demo anda."
+    },
+    "customize": {
       "label": "Peribadikan",
       "blurb": "Jadikan game milik anda: crosshair dan kekunci anda, siapa bot itu, spray anda."
-    },
-    "watch": {
-      "label": "Tonton & periksa",
-      "blurb": "Jelajah map, tonton perlawanan bot dan demo, lihat texture dan model."
     },
     "share": {
       "label": "Kongsi",
@@ -66,6 +70,18 @@
       "label": "Studio mode game",
       "blurb": "Buat mode game daripada node dan wayar, kemudian uji main dengan bot dan tengok ia berjalan."
     },
+    "weapons": {
+      "label": "Studio senjata",
+      "blurb": "Buat senjata, item dan power-up, dan cuba di lapang sasar 3D."
+    },
+    "skins": {
+      "label": "Studio skin",
+      "blurb": "Rupa anda sendiri untuk senjata, model pemain dan tangan: gambar, warna dan pelekat, dilihat secara live dalam 3D."
+    },
+    "classes": {
+      "label": "Studio kelas",
+      "blurb": "Buat jenis pemain anda sendiri, contohnya Scout atau Tank, untuk mana-mana mode game."
+    },
     "creatures": {
       "label": "Studio makhluk",
       "blurb": "Buat makhluk yang dilepaskan oleh mode: zombie, alien, turret dan bos, bersama gelombangnya."
@@ -80,7 +96,7 @@
     },
     "health": {
       "label": "Simulator map",
-      "blurb": "Bot bermain perlawanan di map selama beberapa minit; laporan menunjukkan di mana mereka bertempur, jatuh, tersangkut atau tidak pernah pergi."
+      "blurb": "Bot main satu perlawanan penuh tanpa dilihat, dan laporan menunjukkan di mana mereka bertempur, jatuh, tersangkut atau tidak pernah pergi. Uji main pula ialah anda sendiri yang main."
     },
     "navfix": {
       "label": "Pembaik nav",
@@ -90,9 +106,13 @@
       "label": "Callout",
       "blurb": "Namakan tempat di map, supaya bot boleh beritahu di mana mereka berada dan faham tempat yang anda maksudkan."
     },
+    "tactics": {
+      "label": "Taktik",
+      "blurb": "Buat pelan untuk map: siapa pergi ke mana, bila mereka tunggu, apa yang mereka baling. Bot yang laksanakan."
+    },
     "radar": {
       "label": "Pembuat radar",
-      "blurb": "Buat overview map: gambar dari atas yang dilihat oleh penonton dalam game dan di HLTV, dilukis daripada map."
+      "blurb": "Buat radar map (overview-nya): gambar dari atas yang dilihat oleh penonton dalam game dan di HLTV, dilukis daripada map."
     },
     "playercfg": {
       "label": "Crosshair & config",
@@ -129,6 +149,10 @@
     "balance": {
       "label": "Keseimbangan mode",
       "blurb": "Bot memainkan satu mode beberapa kali pada setiap tahap kesukaran; lihat belah mana yang lebih kerap menang, dan beza berapa."
+    },
+    "botchat": {
+      "label": "Chat bot",
+      "blurb": "Apa yang bot cakap: lihat setiap ayat, matikan ayat dan tulis ayat sendiri, dengan siapa yang sebut dan bila."
     }
   },
   "replaysComeMapSimulator": "Replay datang dari “Simulator map”: bot bermain di map dan anda tengok ke mana mereka pergi.",

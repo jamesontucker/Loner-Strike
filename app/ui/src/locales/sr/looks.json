@@ -1,0 +1,73 @@
+{
+  "button": "Izgled",
+  "title": "{{name}}: izgled",
+  "you": "Ti",
+  "close": "Zatvori",
+  "opening": "Otvaranje…",
+  "saving": "Čuvanje…",
+  "unreachable": "Nema veze sa aplikacijom Loner-Strike. Pokušaj ponovo za trenutak.",
+  "photo": {
+    "title": "Slika",
+    "note": "Slika koja se za ovu osobu prikazuje svuda u modu Career. Trenutno je to slika modela.",
+    "noteOwn": "Tvoja slika, prikazana za ovu osobu svuda u modu Career.",
+    "change": "Promeni sliku",
+    "default": "Koristi podrazumevanu",
+    "save": "Sačuvaj sliku",
+    "cancel": "Otkaži",
+    "saved": "Slika je sačuvana.",
+    "cleared": "Vraćena je podrazumevana slika.",
+    "cropNote": "Prevuci sliku da je smestiš u kvadrat i, ako želiš, uvećaj je. Čuva se u veličini 256 x 256.",
+    "cropLabel": "Kvadrat koji se čuva",
+    "zoom": "Uvećanje",
+    "tooBig": "Ta slika je prevelika. Izaberi neku manju od 20 MB.",
+    "notPicture": "Taj fajl nije slika u formatu PNG, JPG ili WebP.",
+    "tooManyPixels": "Ta slika ima više od 8192 piksela po strani. Izaberi manju.",
+    "tooSmall": "Ta slika je premala. Izaberi neku sa najmanje 16 piksela po strani.",
+    "unreadable": "Čitanje te slike nije uspelo. Možda je oštećena."
+  },
+  "model": {
+    "title": "Model",
+    "note": "Model igrača koji ova osoba nosi na Career večerima, za svaku stranu. Vidi ga svako ko uđe u to veče.",
+    "noteYou": "Model igrača koji nosiš na Career večerima, za svaku stranu. Igra ti ga stavlja kad se spawnuješ (na co-op večeri, na računaru hosta). Vidi ga svako ko uđe.",
+    "ct": "CT strana",
+    "t": "T strana",
+    "ctLabel": "Model na CT strani",
+    "tLabel": "Model na T strani",
+    "auto": "Automatski",
+    "autoNote": "Automatski: model klana za ovu stranu, sa logom klana ako ga klan ima.",
+    "stock": "Modeli iz igre",
+    "skins": "Studio skinova",
+    "custom": "Sopstveni modeli",
+    "skinNote": "Skin modela {{base}} iz Studija skinova. Nosi se pod svojim imenom, pa originalni model {{base}} u igri ostaje netaknut.",
+    "customNote": "Sopstveni model iz foldera models u tvojoj igri. Server co-op večeri dobija kopiju.",
+    "missing": "Model {{pick}} više nije instaliran, pa je zasad „Automatski“. Izaberi drugi ili ga vrati.",
+    "preview": "Pregled modela",
+    "previewAuto": "„Automatski“ nema pregled: zavisi od toga šta klan nosi to veče.",
+    "opening": "Otvaranje modela…"
+  },
+  "voice": {
+    "title": "Glas",
+    "you": "Tvoj glas je tvoj: tvoj mikrofon.",
+    "noPack": "Paket glasova botova nije na ovom računaru. Preuzmi ga na stranici „Botovi“ da možeš da biraš glas.",
+    "noteM": "Glasovi za muškarca koji četuje na jeziku: {{lang}}. Automatski: igra bira glas koji odgovara imenu.",
+    "noteF": "Glasovi za ženu koja četuje na jeziku: {{lang}}. Automatski: igra bira glas koji odgovara imenu."
+  },
+  "named": {
+    "voiceNeedsSex": "Prvo izaberi „Muškarac“ ili „Žena“, pa onda glas.",
+    "voiceReset": "Glas je vraćen na „Automatski“: više nije odgovarao izboru „Muškarac“ ili „Žena“.",
+    "voiceNote": "Glasovi za nekoga ko četuje na jeziku: {{lang}}, sa trenutnim podešavanjima stranice „Botovi“.",
+    "voiceResetKind_one": "Glas je vraćen na „Automatski“ kod {{count}} imenovanog bota: više nije odgovarao godinama za tu vrstu.",
+    "voiceResetKind_few": "Glas je vraćen na „Automatski“ kod {{count}} imenovana bota: više nije odgovarao godinama za tu vrstu.",
+    "voiceResetKind_other": "Glas je vraćen na „Automatski“ kod {{count}} imenovanih botova: više nije odgovarao godinama za tu vrstu.",
+    "voiceResetAge": "Glas je vraćen na „Automatski“: nije odgovarao novim godinama."
+  },
+  "micspam": {
+    "title": "Spam na mikrofonu",
+    "note": "Da li ova osoba pušta muziku ili spamuje zvučne klipove na mikrofonu kad su spameri uključeni („Botovi › Spameri na mikrofonu“). U rundama meča uživo to je mnogo ređe.",
+    "auto": "Po ličnosti",
+    "never": "Nikad",
+    "music": "Muzika",
+    "sound": "Zvučni klipovi",
+    "saving": "Čuvanje…"
+  }
+}

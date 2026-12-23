@@ -38,9 +38,11 @@
   "findLikeSpawnDoor": "Keresés, pl. „spawn” vagy „door”",
   "follow": "Követés",
   "following": "Követés",
+  "you": "Te ({{name}})",
   "go": "Ugrás ide: {{classname}}",
   "gravityZones": "Gravitációs zónák",
   "greenAreasShelteredRed": "A zöld területek védettek, a pirosak nyitottak. Válassz egy területet, hogy lásd, 16 irányban mennyire nyitott (sárga guggolva, kék állva).",
+  "greenAreasShelteredRed_cvd": "Fedezékes területek: {{Good}}; nyitottak: {{bad}}. Válassz egy területet, hogy lásd, 16 irányban mennyire nyitott (sárga: guggolva, kék: állva).",
   "group": "Csoport",
   "heatMap": "Hőtérkép",
   "height": "Magasság",
@@ -53,7 +55,7 @@
   "now": "Épp most",
   "keepCameraPlayerOrbit": "A kamera maradjon ezen a játékoson (Orbit nézet)",
   "killed": "{{killer}} megölte: {{victim}}",
-  "knowledgeBuiltDifferentNav": "A tudás egy másik navhoz készült. Játssz újra a pályán botokkal, hogy újraépüljön.",
+  "knowledgeBuiltDifferentNav": "A pályatudás egy másik navhoz készült. Újra kiszámolódik, amikor a pálya botokkal fut.",
   "layers": "Rétegek",
   "leads": "Ide vezet",
   "locksAll": "Zárak (mind)",
@@ -98,6 +100,7 @@
   "readingBotsLearned": "A botok tudásának beolvasása…",
   "recentNotes": "Legutóbbi jegyzetek",
   "redMarksKillsPink": "A piros jelek killek, a rózsaszínek esések. A szóköz lejátszik és szüneteltet.",
+  "redMarksKillsPink_cvd": "Killek: {{Kill}} kereszt; esések: {{fall}} kereszt egy vonallal onnan, ahol a játékos állt. A Szóköz lejátssza és megállítja.",
   "replay": "Visszajátszás",
   "rotatingButtons": "Forgó gombok",
   "rotatingDoors": "Forgóajtók",
@@ -112,6 +115,7 @@
   "slipperyAreas": "Csúszós területek",
   "solidWallsEntities": "Szilárd falak (entitások)",
   "spawnPointsTOrange": "Spawnpontok (T narancs, CT kék), fények, tárgyak, hangok és más jelölők.",
+  "spawnPointsTOrange_cvd": "Spawnpontok (T: {{t}}, CT: {{ct}}), fények, tárgyak, hangok és más jelölők.",
   "spawnsItems": "Spawnok és tárgyak",
   "speed": "Sebesség",
   "spinningParts": "Forgó részek",
@@ -179,6 +183,7 @@
   "corners": "Sarkok",
   "pickAreaAnglesBots": "Válassz egy területet, hogy lásd, milyen szögeket figyelnek onnan a botok; világosabb = fontosabb.",
   "mapWalkableAreasBots": "A bejárható területek térképe, amivel a botok közlekednek. Azok a területek, amikhez más terület nem vezet (szigetek), pirossal látszanak; az egyirányú kapcsolatok narancssárgával.",
+  "mapWalkableAreasBots_cvd": "A bejárható területek térképe, amin a botok közlekednek. Azok a területek, ahová egyetlen másik terület sem vezet (szigetek), ilyen színűek: {{bad}}; az egyirányú linkek ilyenek: {{trap}}.",
   "yellowLineHeadingYellow": "A sárga vonal mutatja, merre tart; egy sárga oszlop egy hang, amit hallott.",
   "world": "a world",
   "cutOffRest_one": ", {{count}} elvágva a többitől",
@@ -210,5 +215,7 @@
     "east": "Kelet",
     "south": "Dél",
     "west": "Nyugat"
-  }
+  },
+  "playAll": "Összes lejátszása",
+  "knowledgeHow": "A botok a navból számolják ki a pályatudásukat (rálátások, fedezékek, szögek), amikor a pálya botokkal fut: a játékodban, egy szerveren vagy a Pályaszimulátorban. Pár percig tart, és menet közben mentődik."
 }

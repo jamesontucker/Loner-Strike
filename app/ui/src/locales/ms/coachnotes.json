@@ -1,0 +1,30 @@
+{
+  "map": {
+    "title": "Di mana ia berlaku",
+    "yourDeaths": "Kematian anda",
+    "theirDeaths": "Kematian mereka",
+    "noMap": "Map jurulatih memerlukan map {{map}} dalam game anda.",
+    "loading": "Mendapatkan map jurulatih…",
+    "death": "Round {{round}}, {{t}} s: {{of}} dibunuh oleh {{by}}",
+    "pin": "Nota {{n}}",
+    "label": "Map jurulatih untuk {{map}}: kematian anda, kematian mereka, dan tempat yang ditunjuk oleh nota jurulatih",
+    "drawing": "Melukis map…",
+    "noPicture": "Gambar map tidak dapat dilukis; kematian dan nota masih ditunjukkan."
+  },
+  "words": {
+    "writing": "Jurulatih sedang menulis…",
+    "written": "Nota bertulis"
+  },
+  "half": {
+    "title": "Half-time: jurulatih",
+    "score": "{{us}} : {{them}} selepas {{round}} round",
+    "kind": {
+      "keep": "Menjadi",
+      "cost": "Merugikan",
+      "try": "Separuh kedua",
+      "later": "Bila anda {{side}} lagi"
+    },
+    "none": "Tiada apa yang menonjol pada separuh pertama.",
+    "what": "Berdasarkan apa yang berlaku pada separuh pertama: duit, kematian, trade, site mereka dan pelan anda."
+  }
+}

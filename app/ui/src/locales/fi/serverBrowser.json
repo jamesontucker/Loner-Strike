@@ -39,7 +39,9 @@
     "latency": "Viive",
     "peopleOfSlots_one": "{{count}} pelaaja / {{slots}} paikkaa",
     "peopleOfSlots_other": "{{count}} pelaajaa / {{slots}} paikkaa",
-    "joiningBusy": "Liitytään palvelimelle {{server}}…"
+    "joiningBusy": "Liitytään palvelimelle {{server}}…",
+    "restartToJoin": "Counter-Strike on auki, mutta sitä ei käynnistetty Steamin kautta, joten se ei voi vaihtaa palvelinta. Suljetaanko se ja käynnistetäänkö se uudelleen palvelimelle {{server}}? Kaikki tallentamaton pelissä menetetään, ja isännöimästäsi pelistä putoavat kaikki pelaajat.",
+    "restartAndJoin": "Käynnistä uudelleen ja liity"
   },
   "filterBar": {
     "game": "Peli",
@@ -94,7 +96,7 @@
     "conditionZero": "Condition Zero"
   },
   "empty": {
-    "noServersAreOnThe": "Listalla ei ole juuri nyt palvelimia. Isännöi sellainen kohdassa ”Palvelimet” ja kytke päälle ”Loner-Striken palvelinlistalla” sen ”Kuka voi liittyä” -välilehdellä.",
+    "noServersAreOnThe": "Listalla ei ole juuri nyt palvelimia. Tee sellainen kohdassa ”Isännöi › Uusi palvelin” ja kytke päälle ”Loner-Striken palvelinlistalla” sen ”Kuka voi liittyä” -välilehdellä.",
     "noFavoritesYetAddA": "Ei vielä suosikkeja. Lisää palvelin sen osoitteella tai valitse sellainen toiselta välilehdeltä ja paina ”Lisää suosikkeihin”.",
     "serversYouJoinFromHere": "Täältä liittymäsi palvelimet näkyvät tässä.",
     "noGamesFoundOnYour": "Verkostasi ei löytynyt pelejä. Tarkista, että peli on käynnissä toisella tietokoneella ja että olette samassa Wi-Fi-verkossa, ja napsauta sitten ”Päivitä kaikki”."

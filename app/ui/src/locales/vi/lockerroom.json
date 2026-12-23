@@ -1,0 +1,3905 @@
+{
+  "noAnswer": "{{name}} đã chờ câu trả lời của bạn. Bạn không trả lời trước đêm tiếp theo, nên clan coi như bạn chọn:",
+  "noAnswerAll": "Không ai trả lời trước đêm tiếp theo, nên clan coi như đã chọn:",
+  "ui": {
+    "why": "Chuyện gì đang xảy ra",
+    "does": "Tác dụng",
+    "nothing": "Chỉ là lời nói: không thay đổi gì",
+    "defaultNote": "Nếu bạn không trả lời trước khi đêm tiếp theo bắt đầu, câu trả lời số {{n}} sẽ được chọn thay bạn.",
+    "mustAnswer": "Trả lời việc này trước khi đêm tiếp theo bắt đầu.",
+    "showEffects": "Hiện tác dụng của từng câu trả lời",
+    "hideEffects": "Ẩn tác dụng của từng câu trả lời",
+    "waiting": "Đang chờ bạn trả lời",
+    "cantAfford": "Quỹ clan còn ${{fund}}: không đủ cho lựa chọn này."
+  },
+  "fx": {
+    "feelUp": "{{who}} quý bạn hơn",
+    "feelUpBig": "{{who}} quý bạn hơn nhiều",
+    "feelDown": "{{who}} bớt quý bạn",
+    "feelDownBig": "{{who}} bớt quý bạn nhiều",
+    "moraleUp": "Tinh thần của {{who}} tăng",
+    "moraleDown": "Tinh thần của {{who}} giảm",
+    "otherUp": "{{who}} quý bạn hơn",
+    "otherDown": "{{who}} bớt quý bạn",
+    "teamUp": "Tinh thần cả clan tăng",
+    "teamDown": "Tinh thần cả clan giảm",
+    "fundOut": "Trừ ${{n}} từ quỹ clan",
+    "fundIn": "Thêm ${{n}} vào quỹ clan",
+    "start": "{{who}} đánh chính trận tới (người đánh chính có phong độ kém nhất ngồi ngoài)",
+    "sitOut": "{{who}} ngồi ngoài trận tới (người dự bị vào thay)",
+    "sitOutNoBench": "Không có ai dự bị, nên {{who}} vẫn đánh trận tới",
+    "heatUp": "Kình địch thêm căng",
+    "heatDown": "Kình địch dịu đi",
+    "repUp": "Uy tín clan của bạn tăng",
+    "repDown": "Uy tín clan của bạn giảm",
+    "remembersGood": "{{who}} nhớ chuyện này (kỷ niệm đẹp)",
+    "remembersBad": "{{who}} nhớ chuyện này (vẫn còn cay)",
+    "someone": "Người đó",
+    "morale": "Tinh thần ảnh hưởng cách bot chơi: tinh thần thấp thì dễ tilt và clutch ẩu hơn, tinh thần cao thì clutch chắc hơn."
+  },
+  "ctx": {
+    "scrimStar": "{{asker}} là người chơi hay nhất của bạn trong trận scrim với {{vs}} ({{k}} kill, {{d}} lần chết). Một lời của bạn sau một đêm hay sẽ khiến người đó quý bạn hơn.",
+    "scrimWorst": "{{asker}} có trận scrim tệ nhất clan ({{k}} kill, {{d}} lần chết) trong khi {{star}} gánh. Cách bạn phản ứng sẽ ảnh hưởng tinh thần của người đó trước trận đấu.",
+    "move": "{{asker}} không chơi được vào giờ thường lệ trong đêm thi đấu. Dời trận thì giữ được người đó nhưng làm phiền người hay đi ngủ sớm trong clan; gọi người thay nghĩa là người dự bị vào đánh.",
+    "poach": "{{vs}} đang cố lôi kéo {{asker}}. Mua áo đấu bằng quỹ clan cho thấy bạn quan tâm; để người đó đi thì sẽ đau.",
+    "afterWin": "Bạn đã thắng {{vs}} {{us}}-{{them}}. {{asker}} đang vui: đây là dịp vun đắp tinh thần clan mà chẳng tốn gì.",
+    "afterLoss": "Bạn thua {{us}}-{{them}} và {{asker}} đổ lỗi cho {{blamed}}, người chết đầu tiên {{od}} lần. Bạn bênh ai thì người đó quý bạn hơn; người kia thì bớt quý.",
+    "rivalTaunt": "Một người chơi của clan bạn vừa đấu đang lên tiếng ở #find-a-scrim. Trả lời lịch sự thì mọi chuyện êm; cà khịa thì kình địch thêm căng.",
+    "rivalSalty": "Một người chơi của clan bạn vừa thắng đang đổ thừa ở #find-a-scrim. Trả lời rộng lượng thì mọi chuyện êm; xát muối thì kình địch thêm căng.",
+    "bench": "{{asker}} đang ngồi dự bị và muốn được đánh chính. Hứa cho đánh chính thì ở trận tới người đó sẽ thay người đánh chính có phong độ kém nhất.",
+    "late": "Tinh thần của {{asker}} đang chạm đáy và người đó lại đến muộn. Chờ thì người đó vui; gọi người đánh thay nghĩa là người đó ngồi ngoài trận tới.",
+    "cheat": "Có người gọi {{asker}} là hack sau một đêm bùng nổ. Đứng về phía người đó thì tạo được lòng tin; nghi ngờ thì làm mất lòng tin.",
+    "dues": "Đến hạn trả tiền server game. Quỹ có thể trả, cả clan có thể góp, hoặc bạn khất lại (mọi người sẽ nhớ ai đã khất).",
+    "kid": "Con của {{asker}} đã xem trận đấu. Chuyện nhỏ thôi, nhưng với người đó thì rất có ý nghĩa.",
+    "music": "{{asker}} làm một đĩa CD nhạc khởi động để bật trên Vent. Hơi ngớ ngẩn, nhưng đó là cách người đó hâm nóng clan.",
+    "strat": "{{asker}} nghĩ mình vừa tìm ra một chỗ bí mật. Chịu nghe người đó nói sẽ khiến người đó thấy được lắng nghe.",
+    "tired": "{{asker}} đang phong độ kém và mệt. Bảo người đó nghỉ cho thấy bạn tin clan; ép người đó chơi thì giữ được người nhưng không mất gì khác.",
+    "pcBroke": "PC của {{asker}} chết ngay đêm trước trận đấu. Trả tiền sửa thì người đó vẫn đánh hết sức; dùng laptop thì đêm đó yếu hơn; hoặc để người dự bị vào đánh.",
+    "lifeAway": "{{asker}} sắp có việc riêng ngoài đời. Cho người đó thời gian thì người đó vui; ép ở lại thì mất tinh thần.",
+    "claimDemo": "{{vs}} nói {{name}} hack, và admin giải muốn xem lại demo. Gửi demo thường sẽ minh oan và giúp uy tín của bạn; lờ đi thì tin đồn sẽ lan.",
+    "sponsorOffer": "Một cửa hàng gần nhà muốn đặt logo lên clan của bạn. Mỗi tuần họ trả một ít.",
+    "poachOffer": "Một clan khác muốn tuyển {{asker}}. Giữ lại, để đi, hay bán đi đều thay đổi đội hình và quỹ clan.",
+    "pickupFind": "{{asker}} vừa đánh một trận pickup với {{name}}, và người đó chơi hay. Mời đến thử việc giúp bạn xem số liệu thật trước khi tuyển ai."
+  },
+  "ev": {
+    "ringerNeeded": {
+      "context": "{{name}} có thể lỡ trận gặp {{nextVs}}, mà bạn lại không có ai dự bị. Thời đó, một người đánh thay từ #findringer sẽ lấp chỗ; ở đây một bạn bot có thể đánh thay một đêm (“Đội > Gọi người đánh thay”).",
+      "say": {
+        "0": "chủ nhật đám cưới ông anh họ. t làm dj",
+        "1": "chắc tầm 9h30 t về tới nhà",
+        "2": "ko thì #findringer có tầm 40 đứa đang treo"
+      },
+      "choices": {
+        "0": {
+          "label": "9h về nhà. mình cần đủ 5",
+          "reply": "ok. điệu nhảy đầu tiên t bật nhạc cs"
+        },
+        "1": {
+          "label": "đi đi. t tìm người đánh thay",
+          "reply": "đỉnh. kiếm đứa nào biết check góc nhé",
+          "hint": "Gọi một bạn bot đánh thay ở trang “Đội” trước trận. Không có ai thì {{name}} vẫn đánh."
+        },
+        "2": {
+          "label": "làm dj qua vent đi. ae nghe ké",
+          "reply": "vậy round 1 t bật macarena"
+        }
+      }
+    },
+    "disputeFiled": {
+      "context": "{{vs}} thua {{us}}-{{them}} và đã gửi khiếu nại lên admin {{league}}. Khiếu nại được trả lời bằng demo thường sẽ chìm xuồng; cãi nhau công khai thì chẳng ai được tiếng tốt.",
+      "say": {
+        "0": "[{{league}}] {{vs}} đã gửi khiếu nại về trận đấu của các bạn ({{us}}-{{them}}). Lý do: “người chơi không có trong danh sách, rate”",
+        "1": "[{{league}}] Vui lòng phản hồi trong vòng 48 giờ, kèm demo và ảnh chụp màn hình. Không thảo luận việc này trên các kênh công khai."
+      },
+      "choices": {
+        "0": {
+          "label": "gửi demo với ảnh chụp màn hình đi",
+          "reply": "[{{league}}] Đã nhận. Khiếu nại đã đóng, giữ nguyên kết quả. gg"
+        },
+        "1": {
+          "label": "đăng khiếu nại của tụi nó lên forum rồi cười vào mặt",
+          "reply": "[{{league}}] Đăng công khai nội dung khiếu nại là vi phạm luật. Đã gửi cảnh cáo."
+        },
+        "2": {
+          "label": "kệ nó",
+          "reply": "[{{league}}] Không có phản hồi. Giữ nguyên kết quả, nhưng admin đã ghi nhận."
+        }
+      }
+    },
+    "flashBug": {
+      "context": "{{vs}} nói {{name}} ném flash bug (ném flash qua một chỗ đặc biệt: vẫn làm mù mà không ai thấy quả flash). Các giải đã cấm chiêu này; ở WCG nó từng khiến một đội mất ba round. Bênh người của mình là trung thành; kiểm tra lại là công bằng.",
+      "say": {
+        "0": "{{vs}} lập thread rồi. “ABUSE FLASHBUG” viết hoa hết",
+        "1": "tụi nó bảo t cố tình ném xuyên tường",
+        "2": "t ném vào tường. nó xuyên qua. lỗi của cái tường chứ"
+      },
+      "choices": {
+        "0": {
+          "label": "clan mình ko chơi bug. hết thread",
+          "reply": "đang post cái gif t mặt ngây thơ vô số tội"
+        },
+        "1": {
+          "label": "gửi demo đi. nếu là chỗ bug thì mình thôi dùng",
+          "reply": "ok. mà nếu ko phải bug thì t đòi tụi nó xin lỗi viết hoa"
+        },
+        "2": {
+          "label": "đừng ném chỗ đó nữa. ko đáng bị xử thua",
+          "reply": "ok. mà công nhận chỗ đó ngon thật"
+        }
+      }
+    },
+    "rosterLock": {
+      "context": "{{league}} sắp khóa đội hình: sau đó không ai vào hay rời clan được cho đến hết mùa (luật thời đó để chống gom người trước playoff). Đây là lúc cuối để tuyển hoặc loại ai đó ở “Thử việc”.",
+      "say": {
+        "0": "còn {{lock}} tuần là khóa đội hình",
+        "1": "sau đó có ai thì đánh với người đó",
+        "2": "có ai đáng hốt ở #findclan trước khi khóa ko?"
+      },
+      "choices": {
+        "0": {
+          "label": "đủ rồi. 5 đứa này đánh tới cùng",
+          "reply": "* Đã đổi topic: “đội hình đã KHÓA (về mặt tinh thần). chiến thôi”"
+        },
+        "1": {
+          "label": "tối nay t vào Thử việc xem",
+          "reply": "lần này kiếm đứa nào có mic nhé",
+          "hint": "“Thử việc” là nơi bạn tuyển hoặc loại người chơi; trang này đóng lại khi khóa đội hình."
+        },
+        "2": {
+          "label": "chỗ của ai cũng chưa chắc cho tới lúc khóa",
+          "reply": "...ok. không khí trong này giờ bình yên ghê"
+        }
+      }
+    },
+    "pingComplaint": {
+      "context": "{{vs}} nói server game của bạn bị lag. Thời đó, server tệ khiến bạn mất uy tín và mất đối tác scrim. Server tốt hơn thì tốn tiền quỹ.",
+      "say": {
+        "0": "<{{vs}}> gg mà server tụi m cùi bắp vl. ở ngay bên kia đường mà ping 140",
+        "1": "<{{vs}}> lần sau server tụi t, ko thì nghỉ"
+      },
+      "choices": {
+        "0": {
+          "label": "nâng lên host xịn hơn (${{cost}})",
+          "reply": "<{{vs}}> nể. ping 30. ok cho ở lại"
+        },
+        "1": {
+          "label": "công bằng. lần sau server tụi m",
+          "reply": "<{{vs}}> chốt. pass vẫn như mọi khi (password)"
+        },
+        "2": {
+          "label": "lag là do trình",
+          "reply": "<{{vs}}> lol ok. tự scrim với nhau đi nhé"
+        }
+      }
+    },
+    "newConfig": {
+      "context": "{{league}} ra config giải mới, có luật về rate và cấm script. Config riêng của {{name}} phạm vài điều trong đó. Thời đó các giải cảnh cáo hoặc xử thua những đội dùng cài đặt trái luật.",
+      "say": {
+        "0": "giải ra cfg mới rồi. cl_updaterate 101 và cấm hết mấy trò ex_interp",
+        "1": "nghe đâu bind jumpthrow của t giờ cũng phạm luật",
+        "2": "t dùng bind đó từ hồi 1.3. nó là người nhà rồi"
+      },
+      "choices": {
+        "0": {
+          "label": "xóa bind đi. ko thua vì cái config",
+          "reply": "vĩnh biệt bạn già. * {{name}} đã thoát (Bind đã bị xóa)"
+        },
+        "1": {
+          "label": "có ai check config đâu",
+          "reply": "t cũng nói thế đấy. với cái gương"
+        },
+        "2": {
+          "label": "t viết cfg sạch cho cả 5 đứa",
+          "reply": "cfg_by_the_boss.cfg. đóng khung treo tường"
+        }
+      }
+    },
+    "cafeClosing": {
+      "context": "{{name}} chơi ở quán net, mà quán đóng cửa lúc nửa đêm. Trận muộn có thể bị cắt ngang. Quỹ clan có thể trả tiền ngồi qua đêm.",
+      "say": {
+        "0": "báo trước nhé. quán đóng cửa lúc 12h",
+        "1": "ông chủ bảo đánh hiệp phụ là ổng tự tay rút điện",
+        "2": "ổng làm thật đấy. từng rút điện cả một clan quake rồi"
+      },
+      "choices": {
+        "0": {
+          "label": "quỹ trả tiền ngồi qua đêm (${{cost}})",
+          "reply": "ông chủ cảm ơn, và nhờ 3h về giùm"
+        },
+        "1": {
+          "label": "vậy đừng để tới hiệp phụ",
+          "reply": "vậy là ko áp lực gì. ko tí nào"
+        },
+        "2": {
+          "label": "kéo ông chủ lên vent, biến ổng thành fan",
+          "reply": "ổng bảo ở nhà xài dial up. ổng bảo đùa thôi. ko phải đùa đâu"
+        }
+      }
+    },
+    "lanMoney": {
+      "context": "Sắp có LAN và clan đang ở gần đỉnh bảng. Thời đó các đội tự bỏ tiền đi LAN: góp nhau, bán đồ, xin bố mẹ. Quỹ clan có thể trả lệ phí, hoặc ai nấy tự trả.",
+      "say": {
+        "0": "2 tuần nữa có lan. lệ phí cả đội $60",
+        "1": "mẹ t bảo sẽ chở đi nếu tụi mình thôi nói “pwned” trước mặt mẹ",
+        "2": "ai trả"
+      },
+      "choices": {
+        "0": {
+          "label": "quỹ trả lệ phí (${{cost}})",
+          "reply": "* Đã đổi topic: “LAN. TỤI TA ĐI. nhớ mang ổ cắm”"
+        },
+        "1": {
+          "label": "ai cũng góp, như hồi xưa",
+          "reply": "t bán bộ sưu tập lót chuột. cả ba cái"
+        },
+        "2": {
+          "label": "lần này ko đi. đánh online thôi",
+          "reply": "ok. t về bảo mẹ cứ nói tiếp"
+        }
+      }
+    },
+    "steamSwitch": {
+      "context": "Valve đang chuyển mọi người từ WON sang Steam. CD key cũ, server chậm và đăng nhập lỗi đúng đêm thi đấu: ai chơi hồi 2003-2004 cũng nhớ. {{name}} đang bị kẹt.",
+      "say": {
+        "0": "steam bảo cd key của t đang được dùng",
+        "1": "thì đang dùng. bởi t. 4 năm rồi",
+        "2": "chủ nhật mà nó đá t ra là cái màn hình bay qua cửa sổ"
+      },
+      "choices": {
+        "0": {
+          "label": "tối nay đăng nhập rồi treo đó tới 2005",
+          "reply": "ko bao giờ tắt máy nữa. giờ nó sống rồi"
+        },
+        "1": {
+          "label": "ae cùng khổ. họp vent, sửa cùng nhau",
+          "reply": "4 đứa ngồi đọc to mã lỗi. đêm vui nhất tháng"
+        }
+      }
+    },
+    "sourceOut": {
+      "context": "Counter-Strike: Source vừa ra. Nửa cộng đồng bảo 1.6 chết rồi, nửa kia bảo Source chơi như trượt xà phòng. {{name}} muốn thử.",
+      "say": {
+        "0": "cs source ra rồi",
+        "1": "mấy cái thùng NÓ ĐỔ ĐƯỢC",
+        "2": "mình chuyển hay sao"
+      },
+      "choices": {
+        "0": {
+          "label": "1.6 mãi đỉnh. mình chơi game thật",
+          "reply": "ok cụ. * {{name}} giờ là {{name}}|1.6"
+        },
+        "1": {
+          "label": "source chơi cho vui, 1.6 mới đánh thật",
+          "reply": "chốt. t sẽ báo cáo về mấy cái thùng"
+        },
+        "2": {
+          "label": "đứa nào chuyển là bị loại",
+          "reply": "wow. ok. có MỘT cái thùng thôi mà"
+        }
+      }
+    },
+    "tkApology": {
+      "context": "{{name}} bắn chết đồng đội tối nay. Teamkill làm clan mất hòa khí; cách bạn xử lý quyết định nó có thành mâu thuẫn hay không.",
+      "say": {
+        "0": "sr vụ tk nhé",
+        "1": "{{withName}} tự đi vào làn đạn t. kiểu đi THẲNG VÀO luôn"
+      },
+      "choices": {
+        "0": {
+          "label": "chuyện thường. bao cả đội một chầu trên vent",
+          "reply": "* {{name}} gửi cả kênh một lon nước ngọt ảo"
+        },
+        "1": {
+          "label": "coi chừng tay xả. round đó mất vì vậy đấy",
+          "reply": "ok. ok. biết rồi"
+        },
+        "2": {
+          "label": "{{withName}}, đừng đi vào người ta nữa",
+          "reply": "CẢM ƠN nha"
+        }
+      }
+    },
+    "comebackHype": {
+      "context": "Bạn đã lội ngược dòng từ lúc thua 5 round để thắng {{vs}} {{us}}-{{them}}. Những đêm như này sẽ được nhớ mãi: clan sẽ nhớ bạn nói gì.",
+      "say": {
+        "0": "CÁI GÌ",
+        "1": "mình chết rồi mà. chết thật luôn rồi mà",
+        "2": "{{us}}-{{them}}. t đóng khung cái bảng điểm"
+      },
+      "choices": {
+        "0": {
+          "label": "ko ai bỏ cuộc trong clan này. ko bao giờ",
+          "reply": "* Đã đổi topic: “TỤI TA KO BỎ CUỘC”"
+        },
+        "1": {
+          "label": "hay đấy. giờ lần sau đừng để thua 5 round nữa",
+          "reply": "công nhận. nhưng mà vẫn CÁI GÌ"
+        }
+      }
+    },
+    "slumpTalk": {
+      "context": "Đã thua {{streak}} trận liên tiếp. Tinh thần đi xuống trong chuỗi thua, và bot tinh thần thấp sẽ tilt nhiều hơn. Lúc này lời của đội trưởng rất quan trọng.",
+      "say": {
+        "0": "thua {{streak}} trận liền",
+        "1": "t check rồi. mình vẫn là một clan. về mặt pháp lý",
+        "2": "giờ đổi cái gì đây"
+      },
+      "choices": {
+        "0": {
+          "label": "ko đổi gì. sắp được rồi. chiến thuật cũ, aim chuẩn hơn",
+          "reply": "ok. tin vào chiến thuật. thêm lần nữa"
+        },
+        "1": {
+          "label": "chiến thuật mới. tuần này t ngồi xem lại bên Chiến thuật",
+          "reply": "cuối cùng. t định gợi ý là “thắng” đấy"
+        },
+        "2": {
+          "label": "chỗ của ai cũng đang lung lay",
+          "reply": "* {{name}} đặt mode +m. cả kênh im lặng một phút"
+        }
+      }
+    },
+    "topOfTable": {
+      "context": "Bạn đang đứng đầu {{league}}. Giờ ai cũng để mắt tới: khiêm tốn hay ăn mừng đều có người ủng hộ trong clan.",
+      "say": {
+        "0": "mình đứng NHẤT",
+        "1": "t f5 bảng xếp hạng 40 lần rồi. vẫn nhất"
+      },
+      "choices": {
+        "0": {
+          "label": "đăng lên web đi. cho tụi nó thấy",
+          "reply": "lên bài rồi. tít có chữ “QUỲ XUỐNG”. lố quá ko?"
+        },
+        "1": {
+          "label": "nhất ở tuần {{week}} chả nghĩa lý gì. làm tiếp",
+          "reply": "dạ thưa phụ huynh"
+        }
+      }
+    },
+    "kickedTaunt": {
+      "context": "{{name}} rời clan của bạn trong hậm hực và giờ chơi cho {{newClan}}. Người đó biết các chiến thuật của bạn. Trả lời thì kình địch thêm căng; lờ đi thì nó nguội dần.",
+      "say": {
+        "0": "<{{name}}> nghe nói tụi m vẫn chạy bài split B cũ",
+        "1": "<{{name}}> sớm gặp lại. t mang theo sổ ghi chép"
+      },
+      "choices": {
+        "0": {
+          "label": "hôm m đi là tụi t đổi hết rồi",
+          "reply": "<{{name}}> lol. ừ chắc thế"
+        },
+        "1": {
+          "label": "im lặng",
+          "reply": "* {{name}} đã thoát (Ping timeout)"
+        }
+      }
+    },
+    "theirStarDm": {
+      "context": "{{name}} của {{vs}} gánh đội tối nay ({{k}} kill) và đang nhắn tin cho bạn. Một lời tử tế giữ cho cộng đồng thân thiện; một câu cà khịa thì mở màn kình địch.",
+      "say": {
+        "0": "gg. clan tụi m chơi hay hơn cái hạng của tụi m",
+        "1": "mà đứa awp nhà m nợ t một phát deagle"
+      },
+      "choices": {
+        "0": {
+          "label": "gg. tối nay m chơi như hack",
+          "reply": "thx. chắc hẹn ở playoff"
+        },
+        "1": {
+          "label": "hưởng đi. ko có lần hai đâu",
+          "reply": "đã chụp màn hình. hẹn hiệp 2"
+        }
+      }
+    },
+    "starHumble": {
+      "context": "{{name}} gánh chiến thắng trước {{vs}} với {{k}} kill nhưng lại nhường công cho clan. Cách bạn trả lời định ra không khí: một lời công khai nâng cả đội, một lời riêng tạo lòng tin.",
+      "say": {
+        "0": "{{k}} kill nhưng nói thật là nhờ ae dọn đường hết",
+        "1": "flash nào cũng chuẩn",
+        "2": "ok chắc round deagle là của riêng t"
+      },
+      "choices": {
+        "0": {
+          "label": "đó là chiến thắng của cả clan. tối nay ai cũng cháy",
+          "reply": "* Đã đổi topic: “AI CŨNG CHÁY”"
+        },
+        "1": {
+          "label": "thôi, tối nay m đỉnh nhất server",
+          "reply": "thôi đi. à ko, nói tiếp đi"
+        },
+        "2": {
+          "label": "round deagle là 100% hên",
+          "reply": "80% hên. 20% cổ tay"
+        }
+      }
+    },
+    "worstNight": {
+      "context": "{{name}} đánh {{k}}-{{d}} trong trận thua và đang tự trách mình trong tin nhắn riêng. Tinh thần thấp khiến bot tilt và hỏng clutch; câu trả lời của bạn sẽ kéo tinh thần lên hoặc xuống.",
+      "say": {
+        "0": "{{k}} với {{d}}",
+        "1": "cả tối t là kill free",
+        "2": "cứ nói đi. t ko khóc đâu. nhiều"
+      },
+      "choices": {
+        "0": {
+          "label": "một đêm tệ thôi. m vẫn là người của t",
+          "reply": "ok. ok. cảm ơn. đi ngủ đây"
+        },
+        "1": {
+          "label": "xem lại demo rồi kể t nghe m thấy gì",
+          "reply": "...t thấy một đứa cứ đi thẳng vào awp. nhiều lần"
+        },
+        "2": {
+          "label": "ừ, tệ thật. ngủ cho quên đi",
+          "reply": "cảm ơn. ấm áp ghê. như tủ lạnh"
+        }
+      }
+    },
+    "clutchBrag": {
+      "context": "{{name}} thắng {{clutch}} round clutch tối nay và muốn cả làng biết. Biệt danh đội trưởng đặt sẽ dính cả mấy tháng; một câu đùa giúp người đó khỏi bay lên mây.",
+      "say": {
+        "0": "ae thấy hết chưa hay t phải gửi demo",
+        "1": "vì t gửi demo thật đấy"
+      },
+      "choices": {
+        "0": {
+          "label": "tất cả cúi chào vua clutch",
+          "reply": "* {{name}} giờ là {{name}}|king"
+        },
+        "1": {
+          "label": "gửi demo đi. t muốn xem lại",
+          "reply": "đang up. modem nhà t mất 4 tiếng. đáng"
+        },
+        "2": {
+          "label": "tụi nó nhìn hướng khác hết mà",
+          "reply": "tụi nó nhìn THẲNG t đấy. thế mới hay"
+        }
+      }
+    },
+    "openerHero": {
+      "context": "{{name}} thắng {{ok}} pha mở màn tối nay: kill đầu tiên của round thường quyết định cả round. Khen thì người đó tự tin; bảo chậm lại thì đội dễ trade hơn, nhưng dân entry ghét bị kìm.",
+      "say": {
+        "0": "{{ok}} kill mở màn",
+        "1": "t là cánh cửa. cả đội là hành lang"
+      },
+      "choices": {
+        "0": {
+          "label": "ko ai mở màn bằng m. cứ đạp cửa tiếp đi",
+          "reply": "chủ nhật t đạp văng bản lề luôn",
+          "reply_off": "mùa sau t đạp văng bản lề luôn"
+        },
+        "1": {
+          "label": "hay đấy. giờ chờ một giây để tụi t trade cho m",
+          "reply": "một giây. MỘT. ok"
+        }
+      }
+    },
+    "firstDeadAgain": {
+      "context": "{{name}} chết đầu tiên {{od}} lần tối nay và tự nhận ra. Chết đầu khiến đội phải đánh 4v5. Có người cần sự tự tin, có người cần một vai trò khác.",
+      "say": {
+        "0": "chết đầu {{od}} lần",
+        "1": "t đếm rồi. trên giấy. bằng bút",
+        "2": "t là vấn đề à"
+      },
+      "choices": {
+        "0": {
+          "label": "phải có người đi đầu. m có gan",
+          "reply": "gan. ừ. t có cái đó. ghi nhận"
+        },
+        "1": {
+          "label": "đi thứ hai một thời gian. để đứa khác peek",
+          "reply": "ok. thứ hai. kiếp huy chương bạc"
+        },
+        "2": {
+          "label": "kiểu, ừ đấy",
+          "reply": "ok ok ok. off đây"
+        }
+      }
+    },
+    "hotHand": {
+      "context": "{{name}} đang phong độ cao: mấy đêm gần đây chơi rất tốt. Phong độ ảnh hưởng độ chuẩn của bot tối nay. Dồn đất diễn cho người đang nóng tay thì người đó càng lên; nhắc cho tỉnh thì clan giữ được thăng bằng.",
+      "say": {
+        "0": "dạo này t bắn ko trượt phát nào",
+        "1": "hôm qua t bắn vào tường mà có đứa sau tường chết"
+      },
+      "choices": {
+        "0": {
+          "label": "cứ thế mà chơi. chủ nhật m gánh tụi t",
+          "label_off": "cứ thế mà chơi. mùa sau m gánh tụi t",
+          "reply": "đang gánh. hành khách nhớ mang đồ ăn vặt"
+        },
+        "1": {
+          "label": "hay đấy, giờ làm cho tụi t trông cũng ngon đi",
+          "reply": "ok. flash cho đám dân đen"
+        }
+      }
+    },
+    "lostAim": {
+      "context": "{{name}} đang phong độ kém và mất tự tin. Một đêm ngồi dự bị có thể giúp làm mới lại (người dự bị đánh trận tới), nhưng bị gạt ra thì cũng đau. Phong độ ảnh hưởng độ chuẩn của bot.",
+      "say": {
+        "0": "chắc t quên cách aim rồi",
+        "1": "t vào aim_map mà thua cả cái map",
+        "2": "cho t ngồi dự bị cũng được. t hiểu mà"
+      },
+      "choices": {
+        "0": {
+          "label": "nghỉ một đêm đi. làm mới lại, quay về nóng tay",
+          "reply": "ok. ngồi spec ghi chép. ghi chép trong cay cú"
+        },
+        "1": {
+          "label": "m đánh chính. t cần m ở ngoài đó",
+          "reply": "...ok. ok! vào aim_map lại đây"
+        },
+        "2": {
+          "label": "tối nay cùng nhau cày aim_map",
+          "reply": "chơi luôn. ai thua gõ gg ở all chat"
+        }
+      }
+    },
+    "benchAnalyst": {
+      "context": "{{name}} ngồi dự bị và dành cả đêm xem từng round. Người dự bị thấy mình có ích thì vui; thấy bị lãng quên thì sốt ruột (ngồi dự bị lâu sẽ mất dần tinh thần).",
+      "say": {
+        "0": "t ngồi spec xem hết từng round",
+        "1": "đứa awp bên kia lúc nào cũng re-peek đúng một chỗ",
+        "2": "t ghi lại rồi. có hẳn danh sách"
+      },
+      "choices": {
+        "0": {
+          "label": "giờ m là trinh sát demo của clan. chức danh chính thức",
+          "reply": "* {{name}} giờ là {{name}}|scout"
+        },
+        "1": {
+          "label": "cứ thế nhé. sắp tới lượt m rồi",
+          "reply": "ghi luôn câu này. vào danh sách"
+        },
+        "2": {
+          "label": "ừ hay. mà thôi",
+          "reply": "...mà thôi"
+        }
+      }
+    },
+    "awpEnvy": {
+      "context": "{{name}} muốn được cầm AWP, mà đó là súng của {{withName}}. Vai trò là chuyện cá nhân: bênh một người thì người kia thấy bị gạt sang bên.",
+      "say": {
+        "0": "lúc nào cho t thử awp với",
+        "1": "{{withName}} ôm nó như ôm thú cưng",
+        "2": "có lần t làm 3 kill bằng nó trên pub. 3 đấy"
+      },
+      "choices": {
+        "0": {
+          "label": "scrim tới m cầm đi",
+          "reply": "YES. đi mua nắp ống ngắm"
+        },
+        "1": {
+          "label": "awp là của {{withName}}. m là entry của mình",
+          "reply": "ok. entry. cánh cửa. hành lang. t"
+        },
+        "2": {
+          "label": "giải quyết trên awp_map. ai thắng thì giữ",
+          "reply": "{{withName}} nhận kèo rồi. chiến"
+        }
+      }
+    },
+    "anchorBored": {
+      "context": "{{name}} một mình giữ một điểm đặt bom mỗi round CT: việc kiên nhẫn, cô đơn, hiếm khi lên highlight. Được để ý tới sẽ giúp người anchor vui.",
+      "say": {
+        "0": "t giữ b một mình ba mùa rồi",
+        "1": "t đặt tên cho mấy cái thùng rồi",
+        "2": "cái bên trái tên là gerald"
+      },
+      "choices": {
+        "0": {
+          "label": "anchor số một giải. vì vậy mới là m",
+          "reply": "gerald cũng cảm ơn"
+        },
+        "1": {
+          "label": "muốn thử chỗ khác một thời gian ko?",
+          "reply": "...có. nhưng ai trông gerald",
+          "hint": "Vị trí được đặt ở trang “Đội”; đây chỉ là nói chuyện, còn đổi thì bạn tự làm ở đó."
+        },
+        "2": {
+          "label": "mang sách theo mà đọc",
+          "reply": "mang rồi. sách dạy cách giữ b"
+        }
+      }
+    },
+    "lurkerAlone": {
+      "context": "{{name}} chơi lurk: lẻn ra sau lưng địch trong khi cả đội đánh chỗ khác. Tối nay người đó nói cả đội đã chết trước khi pha lurk kịp ăn. Timing của ai bị sai sẽ quyết định ai để bụng.",
+      "say": {
+        "0": "t ở sau lưng cả 5 đứa nó",
+        "1": "rồi cả lũ tụi m chết hết",
+        "2": "t đứng một mình trong spawn tụi nó như khách du lịch"
+      },
+      "choices": {
+        "0": {
+          "label": "công nhận. tụi t vào sớm quá",
+          "reply": "cảm ơn. khách du lịch xin rút"
+        },
+        "1": {
+          "label": "lurk gần lại. lurk mà ko ai trade được là đi làm từ thiện",
+          "reply": "từ thiện. wow. ok. gần lại"
+        },
+        "2": {
+          "label": "khi nào m ở sau lưng tụi nó thì m hô “go”",
+          "reply": "t được hô á? ngày đẹp nhất đời"
+        }
+      }
+    },
+    "flashThanks": {
+      "context": "{{name}} chơi support: những quả flash và smoke thắng round mà chẳng hiện lên bảng điểm. Một lời cảm ơn chẳng tốn gì mà với người đó rất có ý nghĩa.",
+      "say": {
+        "0": "ai ném hết flash tối nay ấy nhỉ",
+        "1": "à đúng rồi. t",
+        "2": "mà chả ai cảm ơn. t chỉ ghi nhận thế thôi"
+      },
+      "choices": {
+        "0": {
+          "label": "cả kênh cảm ơn {{name}} đi. ngay",
+          "reply": "* cả kênh cảm ơn. {{name}} làm như ko quan tâm"
+        },
+        "1": {
+          "label": "flash là việc của m mà",
+          "reply": "còn cảm ơn là tiền lương. bị nợ"
+        }
+      }
+    },
+    "spotFeud": {
+      "context": "{{name}} và {{withName}} cùng muốn một chỗ trên map và sắp thành cãi nhau. Bênh một người thì người kia thấy bạn thiên vị; chia đôi thì giữ hòa khí nhưng chẳng ai thỏa mãn hẳn.",
+      "say": {
+        "0": "{{withName}} lại lấy chỗ của t",
+        "1": "t ở đó trước. từ năm 2002"
+      },
+      "choices": {
+        "0": {
+          "label": "chỗ đó của {{name}}. {{withName}}, kiếm chỗ khác",
+          "reply": "cảm ơn. công lý đã được thực thi"
+        },
+        "1": {
+          "label": "{{withName}} chơi chỗ đó hay hơn",
+          "reply": "* {{name}} đặt away: “đang kém hơn ở một chỗ”"
+        },
+        "2": {
+          "label": "mỗi đứa một nửa. xong",
+          "reply": "ok. nhưng nửa của t là nửa ngon"
+        }
+      }
+    },
+    "duoRequest": {
+      "context": "{{name}} muốn chơi cặp với {{withName}}. Cặp đôi tin nhau thì trade tốt hơn; đồng ý thì nó thành một chiến thuật mà bot nhớ trong game.",
+      "say": {
+        "0": "t với {{withName}} muốn đánh cặp b",
+        "1": "tụi t như con chó hai đầu. đầu nào cũng aim"
+      },
+      "choices": {
+        "0": {
+          "label": "làm đi. chó hai đầu ở b",
+          "reply": "GÂU"
+        },
+        "1": {
+          "label": "ko. chiến thuật tách hai đứa ra",
+          "reply": "con chó buồn rồi. một cái đầu đang khóc"
+        }
+      }
+    },
+    "ventInsult": {
+      "context": "Sau trận thua, {{withName}} gọi {{name}} là noob trên Vent, và {{name}} đang bực trong tin nhắn riêng. Mâu thuẫn giữa người trong clan làm cả đêm tệ đi nếu không ai can.",
+      "say": {
+        "0": "{{withName}} chửi t là noob trên vent",
+        "1": "trước mặt cả đám",
+        "2": "t chơi từ hồi beta 5 đấy"
+      },
+      "choices": {
+        "0": {
+          "label": "t sẽ bảo {{withName}} thôi đi",
+          "reply": "cảm ơn. beta 5. nhớ đấy"
+        },
+        "1": {
+          "label": "vent mà. thua xong ai chả nói linh tinh",
+          "reply": "ok. ghi nhận. bởi một đứa noob, nghe bảo thế"
+        },
+        "2": {
+          "label": "cả hai xin lỗi nhau rồi bỏ qua",
+          "reply": "...ok. {{withName}} xin lỗi rồi. kiểu kiểu. có kèm chữ lol"
+        }
+      }
+    },
+    "headsetDead": {
+      "context": "Mic tai nghe của {{name}} hỏng, nên người đó chỉ gõ được team chat cho đến khi có cái mới. Quỹ clan có thể mua một cái.",
+      "say": {
+        "0": "mic t chết rồi",
+        "1": "từ giờ ae chỉ nghe được suy nghĩ của t qua team chat",
+        "2": "mà lúc chết rồi t gõ chậm lắm"
+      },
+      "choices": {
+        "0": {
+          "label": "quỹ mua cho m cái tai nghe (${{cost}})",
+          "reply": "nó có đèn. giờ t là pro"
+        },
+        "1": {
+          "label": "gõ nhanh lên. ko chết đâu",
+          "reply": "k"
+        },
+        "2": {
+          "label": "mượn cái cũ của t. nó có mùi doritos",
+          "reply": "có thật. thật sự có mùi. cảm ơn"
+        }
+      }
+    },
+    "opticalMouse": {
+      "context": "Con chuột bi cũ của {{name}} cuối cùng cũng chết, và người đó đã mua chuột quang. Đồ mới cần vài đêm để quen, và ai trong clan cũng có ý kiến.",
+      "say": {
+        "0": "con chuột bi của t chết rồi",
+        "1": "mua chuột quang. bên dưới có đèn đỏ",
+        "2": "t thấy như đang hack ấy"
+      },
+      "choices": {
+        "0": {
+          "label": "chào mừng đến tương lai",
+          "reply": "tương lai mượt ghê"
+        },
+        "1": {
+          "label": "test trên pub trước chủ nhật nhé",
+          "label_off": "test trên pub trước mùa sau nhé",
+          "reply": "cả tuần test trên pub. pub coi chừng"
+        },
+        "2": {
+          "label": "hội chuột bi bất tử",
+          "reply": "* nửa kênh gõ “lau bi đi”"
+        }
+      }
+    },
+    "lcdDebate": {
+      "context": "{{name}} muốn đổi màn hình CRT sang LCD mỏng. Thời đó người ta cãi nhau về độ trễ của LCD hàng năm trời; {{withName}} kiên quyết đứng về phía CRT.",
+      "say": {
+        "0": "đang tính mua lcd",
+        "1": "8ms. phẳng. vừa cái bàn",
+        "2": "{{withName}} đang gõ cái gì đó rất cay"
+      },
+      "choices": {
+        "0": {
+          "label": "mua đi. crt là cái lò sưởi",
+          "reply": "đặt luôn. cái bàn cảm ơn m"
+        },
+        "1": {
+          "label": "crt cho tới khi lên pro. 100hz ko thì thôi",
+          "reply": "ok cụ. t giữ cái lò sưởi"
+        },
+        "2": {
+          "label": "cứ mua, scrim test rồi phán",
+          "reply": "clan khoa học. t thích"
+        }
+      }
+    },
+    "examWeek": {
+      "context": "{{name}} tuần sau thi và bố mẹ muốn tắt máy. Cho đi học thì người dự bị đánh trận tới; ép chơi thì giữ được đội hình nhưng người đó mất thiện cảm với bạn.",
+      "say": {
+        "0": "tuần sau t thi cuối kỳ",
+        "1": "mẹ bảo chủ nhật mà chơi là mẹ tịch thu dây nguồn",
+        "2": "giờ mẹ biết nó cắm ở đâu rồi"
+      },
+      "choices": {
+        "0": {
+          "label": "đi học đi. dự bị lo",
+          "reply": "cảm ơn. nhắn t tỉ số nhé. nhắn tin. khẽ thôi"
+        },
+        "1": {
+          "label": "một trận thôi. bảo mẹ là đi học nhóm",
+          "reply": "mẹ ko tin đâu. mẹ biết t mà"
+        },
+        "2": {
+          "label": "đánh xong rồi lên vent học với t",
+          "reply": "m biết đại số á? ...m ko biết đại số"
+        }
+      }
+    },
+    "nightShift": {
+      "context": "{{name}} bị chuyển sang làm ca đêm, nên giờ khó đi tập buổi tối. Tỏ ra thông cảm thì người đó vui; đòi hỏi thêm thì người đó căng thẳng.",
+      "say": {
+        "0": "chỗ làm xếp t ca đêm rồi",
+        "1": "chủ nhật vẫn đánh được",
+        "2": "buổi tập thứ tư thì t đang xếp thùng"
+      },
+      "choices": {
+        "0": {
+          "label": "chủ nhật mới quan trọng. tụi t kèm m sau",
+          "reply": "quý quá. vừa xếp thùng vừa cười"
+        },
+        "1": {
+          "label": "cố đi tập luôn nhé",
+          "reply": "t cố. ko hứa đâu. thùng nó ko tha"
+        },
+        "2": {
+          "label": "giờ nghỉ thì xem demo",
+          "reply": "trên máy công ty. có gì sai được đâu"
+        }
+      }
+    },
+    "newJob": {
+      "context": "{{name}} có việc làm thật rồi. Phần lớn người chơi thời đó đi làm hoặc đi học: clan là thú vui họ tự bỏ tiền ra nuôi. Cách bạn đón tin này nói lên nhiều điều.",
+      "say": {
+        "0": "được nhận rồi",
+        "1": "việc thật. có bàn. có thẻ nhân viên in mặt t",
+        "2": "mặt t trên thẻ trông như vừa thua round súng lục"
+      },
+      "choices": {
+        "0": {
+          "label": "chúc mừng. tối nay nhậu trên vent",
+          "reply": "* {{name}} khui một chai ảo"
+        },
+        "1": {
+          "label": "miễn chủ nhật rảnh là được",
+          "reply": "chủ nhật rảnh. chủ nhật là thiêng liêng"
+        },
+        "2": {
+          "label": "ngon, giờ m là nhà tài trợ",
+          "reply": "t kiếm $9 một giờ. m được $2 trong đó"
+        }
+      }
+    },
+    "birthday": {
+      "context": "Hôm nay là sinh nhật {{name}}. Một cử chỉ nhỏ cũng có ý nghĩa lớn trong một clan chỉ gặp nhau trên mạng.",
+      "say": {
+        "0": "à hôm nay sinh nhật t",
+        "1": "ko phải có ai hỏi đâu. t chỉ ghi vào topic thôi"
+      },
+      "choices": {
+        "0": {
+          "label": "quỹ tặng m một game (${{cost}}). happy birthday",
+          "reply": "ae ơi. clan đỉnh nhất. t ko khóc đâu"
+        },
+        "1": {
+          "label": "happy birthday! cả kênh spam đi",
+          "reply": "* cả kênh ngập chữ HAPPY BIRTHDAY"
+        },
+        "2": {
+          "label": "hpbd. 8h tập",
+          "reply": "wow. ấm áp quá. tình cảm quá"
+        }
+      }
+    },
+    "schoolNight": {
+      "context": "Hiệp phụ kéo dài tới khuya và vài tiếng nữa {{name}} phải đi học. Người chơi tuổi teen thời đó lúc nào cũng chỉ cách việc bị cấm đụng máy đúng một trận khuya.",
+      "say": {
+        "0": "1h sáng rồi",
+        "1": "8h t có bài kiểm tra",
+        "2": "mà đáng. phần lớn là vậy"
+      },
+      "choices": {
+        "0": {
+          "label": "đi ngủ đi. m xứng đáng",
+          "reply": "ngủ trên ghế luôn. ngủ ngon"
+        },
+        "1": {
+          "label": "xem lại demo trước đã. đùa đấy. đi đi",
+          "reply": "tim t ngừng đập một giây đấy"
+        }
+      }
+    },
+    "movingHouse": {
+      "context": "{{name}} đang chuyển nhà và trận tới sẽ không có internet. Người dự bị có thể đánh thay, hoặc người đó cố chơi từ chỗ khác (chẳng vui gì, và người đó sẽ nhớ ai đã ép).",
+      "say": {
+        "0": "cuối tuần này t chuyển nhà",
+        "1": "bên mạng hẹn tới lắp “trong khoảng thứ hai đến thứ sáu”",
+        "2": "nên chắc thứ sáu. hoặc 2008"
+      },
+      "choices": {
+        "0": {
+          "label": "trận này ngồi ngoài đi. chuyển đồ may mắn nhé",
+          "reply": "cảm ơn. t nghe vent bằng điện thoại. bằng cách nào đó"
+        },
+        "1": {
+          "label": "kiếm quán net mà chơi",
+          "reply": "quán net. với con chuột trong thùng các-tông. ok"
+        }
+      }
+    },
+    "partnerUltimatum": {
+      "context": "Người yêu của {{name}} phát chán vì tối nào cũng CS. Drama kinh điển của thời đó: clan hay người yêu. Bạn nói gì người đó cũng sẽ nhớ.",
+      "say": {
+        "0": "người yêu t bảo chọn cs hoặc chọn người ta",
+        "1": "t bảo “cho t trả lời sau trận được ko”",
+        "2": "câu đó sai rồi"
+      },
+      "choices": {
+        "0": {
+          "label": "đi giải quyết đi. clan vẫn ở đây",
+          "reply": "m nói đúng. một tiếng nữa t quay lại. hoặc một năm"
+        },
+        "1": {
+          "label": "kéo người ta lên vent, tụi t sẽ ngoan",
+          "reply": "người ta hỏi “vent là cái gì”. đang suôn sẻ lắm"
+        },
+        "2": {
+          "label": "clan trên hết",
+          "reply": "...t sẽ giả vờ như m chưa nói câu đó"
+        }
+      }
+    },
+    "lastSeasonTalk": {
+      "context": "{{name}}, người lớn tuổi nhất clan, đang tự hỏi liệu đây có phải mùa cuối. Người chơi lớn tuổi phản xạ chậm dần và đời thực kéo mạnh hơn. Một lời hứa cùng nhau theo đuổi điều gì đó có thể giữ người đó lại.",
+      "say": {
+        "0": "dạo này t nghĩ nhiều",
+        "1": "phản xạ t ko còn như hồi 1.3",
+        "2": "chắc đây là mùa cuối của t"
+      },
+      "choices": {
+        "0": {
+          "label": "vậy thì vô địch cái gì đó trước đã",
+          "reply": "ok. thêm một lần nữa. vì hội già"
+        },
+        "1": {
+          "label": "m đọc trận hay hơn bất kỳ ai trong tụi t",
+          "reply": "đúng thế. có điều t đọc chậm"
+        },
+        "2": {
+          "label": "m quyết đi. tụi t tôn trọng",
+          "reply": "quý lắm. để t nghĩ"
+        }
+      }
+    },
+    "teenProud": {
+      "context": "{{name}}, người trẻ nhất clan, vừa có một đêm hay ({{k}} kill) và đang câu khen. Người chơi trẻ lớn nhanh nhất khi thấy mình được chống lưng.",
+      "say": {
+        "0": "{{k}} kill",
+        "1": "giờ t giỏi chưa. nói thật đi. à ko, nói tử tế thôi"
+      },
+      "choices": {
+        "0": {
+          "label": "m đang lên tay thật đấy",
+          "reply": "ĐÃ CHỤP MÀN HÌNH. treo lên tường luôn"
+        },
+        "1": {
+          "label": "làm thế ba đêm liền rồi tính",
+          "reply": "nhận kèo. ba. bắt đầu đếm"
+        }
+      }
+    },
+    "nicknameGiven": {
+      "context": "Sau tối nay clan muốn đặt biệt danh cho {{name}}. Biệt danh trong clan dính rất lâu; cái hay là huy hiệu, cái ác là vết sẹo.",
+      "say": {
+        "0": "phải đặt biệt danh cho {{name}}",
+        "1": "cái gì đó hay hơn “đứa ko bao giờ chết”"
+      },
+      "choices": {
+        "0": {
+          "label": "bức tường. ko gì lọt qua",
+          "reply": "* {{name}} giờ là {{name}}|wall"
+        },
+        "1": {
+          "label": "“thánh hên”",
+          "reply": "cả kênh đồng ý. {{name}} thì ko"
+        }
+      }
+    },
+    "carriedClaim": {
+      "context": "{{name}} có đêm hay nhất và nói thẳng là {{withName}} được gánh. Đúng hay sai thì cũng đau, và cả clan đang xem bạn xử lý cái tôi đó thế nào.",
+      "say": {
+        "0": "cả đội nỗ lực ghê",
+        "1": "có đứa nỗ lực hơn đứa khác đấy {{withName}}"
+      },
+      "choices": {
+        "0": {
+          "label": "số liệu ko biết nói dối",
+          "reply": "cảm ơn. số liệu đã lên tiếng"
+        },
+        "1": {
+          "label": "thắng là thắng cả 5. thôi đi",
+          "reply": "ok ok. đùa thôi. phần lớn là đùa"
+        },
+        "2": {
+          "label": "{{withName}} chết đầu để m farm đấy",
+          "reply": "...cái đó công nhận. nể"
+        }
+      }
+    },
+    "quietIdea": {
+      "context": "{{name}} hiếm khi nói, và giờ có ý tưởng cho một pha đánh. Chịu nghe thì người đó thấy mình là một phần của clan; gạt đi thì người đó lại im lặng.",
+      "say": {
+        "0": "hey",
+        "1": "sr. t có ý này",
+        "2": "hay mình giả vờ fake a rồi vào a thật"
+      },
+      "choices": {
+        "0": {
+          "label": "fake kép. t thích. chủ nhật thử luôn",
+          "label_off": "fake kép. t thích. mùa sau thử luôn",
+          "reply": "thật á? ok. ok! t vẽ bằng paint"
+        },
+        "1": {
+          "label": "để sau đi",
+          "reply": "ok. sr"
+        }
+      }
+    },
+    "aimDuel": {
+      "context": "{{name}} thách {{withName}} 1v1 trên aim_map. Đấu cho vui giúp xả hơi; đứng về một phe thì thành chuyện cá nhân.",
+      "say": {
+        "0": "{{withName}}. aim_map. ngay",
+        "1": "ai thua đổi tên thành “t thua” một tuần"
+      },
+      "choices": {
+        "0": {
+          "label": "t mở server. cả kênh vào spec",
+          "reply": "* 6 người vào server xem hai người bắn trượt"
+        },
+        "1": {
+          "label": "{{withName}} thắng dễ",
+          "reply": "ồ giờ thì CHIẾN"
+        },
+        "2": {
+          "label": "để dành cho chủ nhật",
+          "label_off": "để dành cho mùa sau",
+          "reply": "xììì. ok. vậy chủ nhật",
+          "reply_off": "xììì. ok. vậy mùa sau"
+        }
+      }
+    },
+    "demoHomework": {
+      "context": "{{name}} xem demo trận thua trên map {{map}} suốt ba tiếng và muốn đổi cách clan đánh map đó. Đồng ý thì nó thành một chiến thuật mà bot nhớ trong game.",
+      "say": {
+        "0": "t xem demo của mình rồi. ba tiếng",
+        "1": "round nào đi mid là thua round đó",
+        "2": "mọi. round."
+      },
+      "choices": {
+        "0": {
+          "label": "vậy thôi ko đi mid nữa. chiến thuật mới",
+          "reply": "* Đã đổi topic: “MID LÀ DUNG NHAM”"
+        },
+        "1": {
+          "label": "thua vì aim chứ ko phải vì mid",
+          "reply": "ba tiếng. ba. ok"
+        }
+      }
+    },
+    "callsIgnored": {
+      "context": "{{name}} là người gọi chiến thuật và nói tối nay chẳng ai nghe theo. Caller thấy bị phớt lờ thì sẽ thôi cố gắng. Bạn có thể đổi người gọi chiến thuật ở trang “Đội” (“Vai trò của bạn”).",
+      "say": {
+        "0": "t gọi b. ba đứa tụi m đi a",
+        "1": "t gọi save. hai đứa mua awp",
+        "2": "t nói làm gì nữa"
+      },
+      "choices": {
+        "0": {
+          "label": "tất cả nghe {{name}} gọi. ko bàn cãi",
+          "reply": "cảm ơn. b là b"
+        },
+        "1": {
+          "label": "có khi chính mấy cái call mới là vấn đề",
+          "reply": "...ok. vậy m gọi đi"
+        },
+        "2": {
+          "label": "trước trận tới ngồi bàn lại cách gọi",
+          "reply": "họp. thứ tư. mang bút"
+        }
+      }
+    },
+    "soundboard": {
+      "context": "{{name}} tìm được một cái soundboard và bật trên Vent cả đêm. Clan chia hai phe: một nửa cười, một nửa muốn kick khỏi kênh.",
+      "say": {
+        "0": "ae thích cái soundboard ko",
+        "1": "t còn 40 âm thanh nữa",
+        "2": "có một cái là tiếng dê"
+      },
+      "choices": {
+        "0": {
+          "label": "giữ con dê. còn lại bỏ hết",
+          "reply": "con dê cảm ơn"
+        },
+        "1": {
+          "label": "cấm soundboard trong trận. ko bao giờ",
+          "reply": "con dê khóc rồi"
+        },
+        "2": {
+          "label": "chỉ sau trận thôi. coi như phần thưởng",
+          "reply": "chốt. dê vang lên lúc hết trận"
+        }
+      }
+    },
+    "wantMeHere": {
+      "context": "Tinh thần của {{name}} đang thấp và người đó hỏi liệu mình có còn được cần không. Tinh thần thấp khiến bot tilt; nếu cứ thấp mãi, người chơi sẽ bắt đầu muốn rời đi.",
+      "say": {
+        "0": "hỏi thật",
+        "1": "m có thật sự muốn t ở clan này ko",
+        "2": "m nói ko cũng được. t có clan dự phòng. của em t"
+      },
+      "choices": {
+        "0": {
+          "label": "tất nhiên. m là một phần của clan",
+          "reply": "ok. ok tốt. hủy vụ qua clan em t"
+        },
+        "1": {
+          "label": "cứ có mặt, đánh hết sức, rồi m sẽ thấy",
+          "reply": "đó ko phải là có. nhưng ok"
+        },
+        "2": {
+          "label": "muốn đi thì nói",
+          "reply": "...wow. ok. ghi nhận"
+        }
+      }
+    },
+    "bestClan": {
+      "context": "{{name}} đang rất vui và nói đây là clan tốt nhất mình từng chơi. Không khí vui lây lan: clan vui thì clutch chắc hơn.",
+      "say": {
+        "0": "nói thật lòng",
+        "1": "clan đỉnh nhất t từng ở. mà t ở chín clan rồi"
+      },
+      "choices": {
+        "0": {
+          "label": "chín?? may mà m dừng ở đây",
+          "reply": "mười là con số đẹp"
+        },
+        "1": {
+          "label": "m là một lý do lớn đấy",
+          "reply": "thôi đi. ok thêm câu nữa"
+        }
+      }
+    },
+    "neverAsked": {
+      "context": "{{name}} thấy mình không được lắng nghe: bạn quyết hết mọi thứ và người đó chẳng bao giờ được góp ý. Người chơi nghĩ gì về bạn ảnh hưởng tới tinh thần và việc họ có ở lại hay không.",
+      "say": {
+        "0": "m chẳng bao giờ hỏi t nghĩ gì",
+        "1": "về chiến thuật, đội hình, gì cũng vậy",
+        "2": "t có ý kiến. vài cái hay đấy"
+      },
+      "choices": {
+        "0": {
+          "label": "công bằng. từ giờ m được góp ý",
+          "reply": "ok. ý đầu tiên: rush b"
+        },
+        "1": {
+          "label": "phải có người quyết chứ",
+          "reply": "ừ. mà lúc nào cũng là m"
+        },
+        "2": {
+          "label": "nói t nghe một cái đi",
+          "reply": "smoke. mình chả bao giờ dùng smoke. hết"
+        }
+      }
+    },
+    "pistolHero": {
+      "context": "Tối nay bạn thắng cả hai round súng lục, và {{name}} dẫn đầu. Round súng lục quyết định tiền cho mấy round sau, nên đáng để ý ai thắng chúng.",
+      "say": {
+        "0": "cả hai round súng lục",
+        "1": "hội glock và usp"
+      },
+      "choices": {
+        "0": {
+          "label": "giờ m là chuyên gia súng lục của clan",
+          "reply": "đang in danh thiếp"
+        },
+        "1": {
+          "label": "súng lục thắng cả hiệp. cả đội làm tốt lắm",
+          "reply": "* cả đội làm như mình có kill"
+        }
+      }
+    },
+    "headshotHabit": {
+      "context": "{{name}} tối nay ăn rất nhiều headshot và nghĩ cuối cùng mình đã ngộ ra cách đặt tâm. Khen thì thêm tự tin; trêu thì giữ được không khí vui.",
+      "say": {
+        "0": "tâm ngang đầu. cả tối",
+        "1": "t ko kéo nó. t quên cách kéo rồi. giờ nó kẹt ở đó"
+      },
+      "choices": {
+        "0": {
+          "label": "dạy cả đám đi",
+          "reply": "bài một: hãy là t"
+        },
+        "1": {
+          "label": "tâm kẹt. cứ để vậy",
+          "reply": "ko bao giờ đụng vào chuột nữa"
+        }
+      }
+    },
+    "warmupRoutine": {
+      "context": "{{name}} nghĩ clan vào trận lúc người còn nguội và muốn khởi động trước mỗi đêm thi đấu. Đồng ý thì nó thành một chiến thuật mà bot nhớ.",
+      "say": {
+        "0": "tuần nào cũng thua 5 round đầu",
+        "1": "server dm, 20 phút trước mỗi trận",
+        "2": "ko lý do. mang aim theo"
+      },
+      "choices": {
+        "0": {
+          "label": "bắt buộc khởi động. bắt đầu từ chủ nhật",
+          "label_off": "bắt buộc khởi động. bắt đầu từ mùa sau",
+          "reply": "* Đã đổi topic: “DM 8:40. CÓ MẶT ĐẦY ĐỦ”"
+        },
+        "1": {
+          "label": "mình khởi động trong hiệp một mà",
+          "reply": "ừ. vấn đề là ở đó"
+        }
+      }
+    },
+    "skipPractice": {
+      "context": "{{name}} muốn nghỉ tập tuần này. Không có hứng. Một đêm nghỉ có thể giúp tinh thần, nhưng clan để ý ai có mặt.",
+      "say": {
+        "0": "thứ tư t nghỉ nhé",
+        "1": "tuần này ko có hứng"
+      },
+      "choices": {
+        "0": {
+          "label": "nghỉ đi. quay lại tươi tỉnh",
+          "reply": "cảm ơn. chủ nhật quay lại, hứa",
+          "reply_off": "cảm ơn. mùa sau quay lại, hứa"
+        },
+        "1": {
+          "label": "cứ tới đi. có ích hơn m nghĩ",
+          "reply": "ok. t tới và cau có"
+        },
+        "2": {
+          "label": "nghỉ thì có đứa khác đánh chính",
+          "reply": "wow. ok. t sẽ có mặt"
+        }
+      }
+    },
+    "aimMapGrind": {
+      "context": "{{name}} tối nào cũng cày aim map và kết quả đã thấy rõ. Chăm chỉ đáng được ghi nhận, không thì nó sẽ lặng lẽ dừng lại.",
+      "say": {
+        "0": "cả tuần tối nào cũng aim_map",
+        "1": "mỗi tối hai tiếng",
+        "2": "cổ tay t giờ có tính cách riêng"
+      },
+      "choices": {
+        "0": {
+          "label": "thấy rõ đấy. tự hào về m",
+          "reply": "ok câu đó làm mọi thứ đáng giá"
+        },
+        "1": {
+          "label": "tối nay cả kênh vào aim_map với {{name}}",
+          "reply": "* 4 người vào aim_map. 3 người thoát sau 5 phút"
+        },
+        "2": {
+          "label": "cho cổ tay nghỉ trước chủ nhật",
+          "label_off": "cho cổ tay nghỉ tới mùa sau",
+          "reply": "cổ tay đồng ý với m"
+        }
+      }
+    },
+    "benchVsCold": {
+      "context": "{{name}} đang ngồi dự bị và chỉ ra rằng có người trong đội hình đang phong độ kém. Cho người đó đánh chính thì người đánh chính có phong độ kém nhất sẽ ngồi ngoài trận tới.",
+      "say": {
+        "0": "ko muốn làm người xấu đâu",
+        "1": "nhưng có đứa trong đội hình đang nguội ngắt",
+        "2": "còn t thì nóng. rất nóng. nóng giòn như bánh mì nướng"
+      },
+      "choices": {
+        "0": {
+          "label": "trận tới m vào",
+          "reply": "BÁNH MÌ VÀO SÂN"
+        },
+        "1": {
+          "label": "giữ nguyên đội hình. sẵn sàng đấy",
+          "reply": "sẵn sàng. lúc nào cũng sẵn sàng. như bánh mì"
+        },
+        "2": {
+          "label": "thắng scrim tới thì chỗ đó của m",
+          "reply": "chốt. bật chế độ scrim"
+        }
+      }
+    },
+    "stickyKeys": {
+      "context": "{{name}} làm đổ nước ngọt lên bàn phím và phím W bị dính. Strafe với phím dính thì chẳng vui gì; quỹ clan có thể mua bàn phím mới.",
+      "say": {
+        "0": "đổ nước ngọt lên bàn phím rồi",
+        "1": "giờ phím w bị dính",
+        "2": "t đi thẳng mãi mãi. như anh hùng. hoặc như bot"
+      },
+      "choices": {
+        "0": {
+          "label": "quỹ mua cho m cái bàn phím (${{cost}})",
+          "reply": "ko có tí nước ngọt nào trong đó. sang chảnh"
+        },
+        "1": {
+          "label": "cạy phím ra lau đi",
+          "reply": "cái phím giờ nằm đâu đó trong thảm nhà t"
+        },
+        "2": {
+          "label": "rush b. phím w sinh ra là để làm việc này",
+          "reply": "một hướng. ko hối tiếc"
+        }
+      }
+    },
+    "starTooGood": {
+      "context": "{{name}} đang chơi vượt trình độ của clan và tự biết điều đó. Các clan lớn để ý những người chơi như vậy; người đó thấy mình được trân trọng ở đây đến đâu sẽ quyết định có nghe họ hay không.",
+      "say": {
+        "0": "dạo này cứ có người add t trên msn",
+        "1": "clan ở hạng trên",
+        "2": "t chưa trả lời. chưa thôi"
+      },
+      "choices": {
+        "0": {
+          "label": "mình cùng nhau lên hạng. ở lại đi",
+          "reply": "ok. một mùa. lên hạng thôi"
+        },
+        "1": {
+          "label": "m tự quyết. mất m t tiếc lắm",
+          "reply": "câu đó có ý nghĩa thật đấy"
+        },
+        "2": {
+          "label": "thấy bên đó ngon hơn thì đi",
+          "reply": "...ko ngờ luôn"
+        }
+      }
+    },
+    "rageQuitPub": {
+      "context": "{{name}} bản lĩnh kém và tilt sau trận thua: người đó rage quit một trận pub và có người đăng log chat lên. Tilt là chuyện có thật với cả bot, và nó lộ ra trong các pha clutch.",
+      "say": {
+        "0": "có đứa đăng chat pub của t lên forum",
+        "1": "t có nói gì xấu đâu",
+        "2": "t nói 47 câu xấu. viết hoa"
+      },
+      "choices": {
+        "0": {
+          "label": "thua xong hít thở đi. đi lòng vòng",
+          "reply": "đang đi. quanh cái ghế. khởi đầu thế đã"
+        },
+        "1": {
+          "label": "47? gà. t từng thấy 60",
+          "reply": "lần sau kỷ lục là của t"
+        },
+        "2": {
+          "label": "m đại diện cho clan. dọn sạch đi",
+          "reply": "ok. đang xin lỗi bằng chữ viết hoa"
+        }
+      }
+    },
+    "showoffBhop": {
+      "context": "{{name}} thử bhop và nhảy bắn trong một round nghiêm túc rồi chết vì làm màu. Phong cách thì vui; đội trưởng quyết clan được phép chơi trội đến đâu.",
+      "say": {
+        "0": "ok phát nhảy bắn đó PHẢI trúng chứ",
+        "1": "hitbox nợ t một lời xin lỗi"
+      },
+      "choices": {
+        "0": {
+          "label": "làm lại đi. rồi sẽ có ngày trúng",
+          "reply": "tinh thần là thế. hitbox sợ t rồi"
+        },
+        "1": {
+          "label": "nhảy bắn ở pub thôi, ko phải trong trận",
+          "reply": "chán. ok. cấm túc"
+        }
+      }
+    },
+    "czRelease": {
+      "context": "Condition Zero vừa ra. Nó có bot riêng và giao diện mới, nhưng giải đấu vẫn chơi 1.6. {{name}} muốn biết clan có quan tâm không.",
+      "say": {
+        "0": "condition zero ra rồi",
+        "1": "bot có TÊN luôn. một con gọi t là camper",
+        "2": "mình chơi nó hay nhà này chỉ 1.6"
+      },
+      "choices": {
+        "0": {
+          "label": "nhà 1.6. cz để cho bot",
+          "reply": "* Đã đổi topic: “CHỈ 1.6. ai chơi cz sẽ bị bot_kick”"
+        },
+        "1": {
+          "label": "chơi vào mấy đêm rảnh, sao ko",
+          "reply": "chốt. t sẽ nhắn con bot tên Ringo là m gửi lời chào"
+        },
+        "2": {
+          "label": "gỡ nó đi trước khi nó phá aim m",
+          "reply": "nó là nhánh engine khác, aim t vẫn ổn. chắc thế"
+        }
+      }
+    },
+    "netcodePatch": {
+      "context": "Bản patch 1.6 mới đã đổi cách tính phát bắn trúng và {{name}} nói AWP có cảm giác sai sai. Hồi đó người chơi đổ mọi thứ cho patch; tự tin là một nửa của aim, nên cách bạn trả lời ảnh hưởng tới tinh thần.",
+      "say": {
+        "0": "valve vừa đẩy patch",
+        "1": "phát awp của t trúng trễ một frame. t CẢM NHẬN được",
+        "2": "t bắn vào mặt nó mà nó vẫn đi tới chỗ bom"
+      },
+      "choices": {
+        "0": {
+          "label": "do patch đấy. awp của ai cũng hỏng",
+          "reply": "cảm ơn. cuối cùng cũng có người tỉnh táo"
+        },
+        "1": {
+          "label": "aim_map một tiếng. rồi hẵng bảo do patch",
+          "reply": "ok. nhưng nếu do patch thì t đòi giấy trắng mực đen"
+        },
+        "2": {
+          "label": "đăng lên forum kèm demo, tụi nó sẽ sửa",
+          "reply": "đăng rồi. có 3 reply. hai cái bảo “học aim đi”"
+        }
+      }
+    },
+    "magicRates": {
+      "context": "{{name}} đọc được một bài trên forum về cài đặt rate “bí mật” làm hitbox to hơn. Clan nào cũng có một vụ như vậy sau trận thua. Vô hại thôi, nhưng hùa theo hay chế giễu đều thay đổi cách người đó nhìn bạn.",
+      "say": {
+        "0": "ok nghe này. cl_cmdrate 101, cl_updaterate 101, rate 25000",
+        "1": "VÀ ex_interp 0.01. hitbox to ra thật luôn",
+        "2": "vì vậy mình mới thua. rate tụi nó ngon hơn"
+      },
+      "choices": {
+        "0": {
+          "label": "cả đội set đi. có mất gì đâu",
+          "reply": "* Đã đổi topic: “rate 25000 ko thì CÚT”"
+        },
+        "1": {
+          "label": "mình thua vì đi thẳng vào awp 9 lần",
+          "reply": "...đó cũng là một giả thuyết"
+        },
+        "2": {
+          "label": "test trong scrim trước. rồi t mới tin",
+          "reply": "khoa học. t tôn trọng"
+        }
+      }
+    },
+    "noDemo": {
+      "context": "Giải yêu cầu mỗi người chơi có demo góc nhìn thứ nhất, giữ lại phòng khi có khiếu nại. Tối nay chẳng ai ghi demo, mà trận thắng {{vs}} lại sát nút tới mức họ có thể khiếu nại.",
+      "say": {
+        "0": "có ai ghi demo ko",
+        "1": "ai cũng được",
+        "2": "ra vậy. mình là clan của niềm tin"
+      },
+      "choices": {
+        "0": {
+          "label": "cả đội bind record vào một phím. bắt đầu từ giờ",
+          "reply": "bind f10 \"record match\". xong. hiếm hoi lắm mới vậy"
+        },
+        "1": {
+          "label": "tụi nó ko khiếu nại đâu. bình tĩnh",
+          "reply": "câu nói nổi tiếng trước khi toang, đã lưu vào lịch sử"
+        }
+      }
+    },
+    "hltvSlots": {
+      "context": "{{league}} muốn đặt HLTV relay cho trận tới của bạn gặp {{nextVs}} để mọi người xem (có độ trễ, nên không ai ghost được). Người xem giúp clan có tiếng; nhưng cũng có nghĩa mọi người thấy hết từng lỗi.",
+      "say": {
+        "0": "[{{league}}] Trận đấu của các bạn gặp {{nextVs}} đã được chọn để phát qua HLTV relay.",
+        "1": "[{{league}}] Cả hai đội phải đồng ý. Độ trễ 90 giây. Vui lòng trả lời tại đây."
+      },
+      "choices": {
+        "0": {
+          "label": "tụi t đồng ý. cho xem thoải mái",
+          "reply": "[{{league}}] Đã xác nhận. 64 slot. Nghiêm cấm ghost từ relay."
+        },
+        "1": {
+          "label": "thôi cảm ơn, tụi t muốn đánh yên ổn",
+          "reply": "[{{league}}] Đã ghi nhận. Relay sẽ chuyển sang trận khác."
+        }
+      }
+    },
+    "ventVsTeamspeak": {
+      "context": "Server voice của clan sắp hết hạn thuê. Ventrilo là thứ phần lớn clan thuê; TeamSpeak thì chạy miễn phí trên PC của ai đó được, miễn PC đó luôn bật. Voice quyết định round, nên đây không phải chuyện nhỏ.",
+      "say": {
+        "0": "hết hạn thuê vent rồi. $10",
+        "1": "hoặc t chạy teamspeak trên pc t, free",
+        "2": "pc t cũng chạy email của mẹ t. chọn cho khôn"
+      },
+      "choices": {
+        "0": {
+          "label": "gia hạn vent (${{cost}}). đêm thi đấu ko bất ngờ gì",
+          "reply": "gia hạn rồi. pass cũ. vẫn là “password”"
+        },
+        "1": {
+          "label": "teamspeak trên pc m. tiết kiệm",
+          "reply": "ok. ko ai được khởi động lại pc t. ko ai. MẸ ƠI"
+        }
+      }
+    },
+    "mircScript": {
+      "context": "{{name}} viết một script mIRC cho kênh của clan. Các kênh sống nhờ những script như vậy: tự chào, bot kick, thông báo scrim. Đó là thứ khiến clan thật sự giống một clan.",
+      "say": {
+        "0": "viết xong script rồi",
+        "1": "!scrim đăng lời mời scrim của mình vào 4 kênh cùng lúc",
+        "2": "!rushb kick đứa nào nói rush b. nó kick t hai lần rồi"
+      },
+      "choices": {
+        "0": {
+          "label": "cho nó lên bot đi. đẹp quá",
+          "reply": "* LonerBot đặt mode +o LonerBot. bắt đầu rồi"
+        },
+        "1": {
+          "label": "giữ lại. bỏ vụ kick rush b",
+          "reply": "vụ kick rush b là cả cái hay đấy nhưng ok"
+        },
+        "2": {
+          "label": "lần trước một cái script làm mình bị ban khỏi network",
+          "reply": "đó là script khác. một script tệ hơn"
+        }
+      }
+    },
+    "pcwRequest": {
+      "context": "Một clan bạn không quen muốn pcw (practice clan war: một trận scrim) với điều kiện kỳ cục. Nhận scrim ngẫu nhiên giúp clan có tiếng trong cộng đồng và giữ phong độ; từ chối thì chẳng mất gì ngoài chút thiện cảm.",
+      "say": {
+        "0": "pcw ko? 5vs5 inferno, server tụi t, mr12",
+        "1": "tụi t có 2 đứa mới, 13 tuổi mà chơi hay lắm. ko hack đâu hứa đấy"
+      },
+      "choices": {
+        "0": {
+          "label": "ok. gửi ip đi",
+          "reply": "<xX_Pande_Xx> tks!! pass là “pande”. đừng nói ai nhé"
+        },
+        "1": {
+          "label": "thôi cảm ơn, kín lịch rồi",
+          "reply": "<xX_Pande_Xx> ok :( gl"
+        },
+        "2": {
+          "label": "chỉ khi mấy đứa 13 tuổi nương tay",
+          "reply": "<xX_Pande_Xx> tụi nó bảo ko hứa đâu"
+        }
+      }
+    },
+    "findClanLurker": {
+      "context": "Có người thấy {{name}} đang treo ở #findclan, kênh nơi người chơi tìm đội mới. Có thể chẳng có gì, hoặc {{name}} đang dạo chợ. Cách bạn nhắc chuyện này sẽ thay đổi cách người đó nhìn bạn.",
+      "say": {
+        "0": "khỏi hỏi. đúng, t đang ở #findclan",
+        "1": "t ở 30 kênh. t ở cả #knitting",
+        "2": "t ko bỏ đi đâu. chắc vậy"
+      },
+      "choices": {
+        "0": {
+          "label": "có gì ko ổn thì nói t trước",
+          "reply": "...ok. ko có gì ko ổn. phần lớn là vậy. cảm ơn"
+        },
+        "1": {
+          "label": "rời #findclan hoặc rời kênh này",
+          "reply": "* {{name}} đã rời kênh #findclan (ok trời ạ)"
+        },
+        "2": {
+          "label": "lol kệ",
+          "reply": "ok. ok ok"
+        }
+      }
+    },
+    "guestbookSpam": {
+      "context": "Ai đó bên {{rival}} spam ngập sổ lưu bút trên web clan của bạn. Chiến tranh sổ lưu bút từng là môn thể thao của cộng đồng. Đáp trả thì kình địch thêm căng; lặng lẽ dọn dẹp thì trông đẳng cấp hơn.",
+      "say": {
+        "0": "sổ lưu bút mình có 41 bài mới",
+        "1": "toàn từ {{rival}}",
+        "2": "có một bài chỉ ghi chữ “noobs” kèm file midi"
+      },
+      "choices": {
+        "0": {
+          "label": "qua ký sổ tụi nó. 42 lần",
+          "reply": "làm ngay. kèm file midi dài hơn"
+        },
+        "1": {
+          "label": "xóa đi rồi bật captcha",
+          "reply": "xóa rồi. captcha là hình con mèo. chúc may mắn"
+        },
+        "2": {
+          "label": "để đó. traffic free mà",
+          "reply": "bộ đếm lượt truy cập tăng 41. coi như nổi tiếng rồi"
+        }
+      }
+    },
+    "siteRedesign": {
+      "context": "{{name}} làm lại web của clan và muốn host tốt hơn để nó thôi sập. Web clan là bộ mặt của bạn trong cộng đồng. Tiền trả lấy từ quỹ.",
+      "say": {
+        "0": "web mới lên rồi",
+        "1": "có trang chào, intro flash và danh sách thành viên kèm tuổi",
+        "2": "mà host free tối nào cũng sập lúc 8h. host thật thì $20"
+      },
+      "choices": {
+        "0": {
+          "label": "trả tiền host (${{cost}}). nhìn đẹp lắm",
+          "reply": "trả rồi. giờ có bộ đếm lượt truy cập. có 3 lượt. toàn t"
+        },
+        "1": {
+          "label": "bỏ intro flash đi là host free ổn",
+          "reply": "cái intro là 40 giây nghệ thuật đấy nhưng ok"
+        },
+        "2": {
+          "label": "chả ai đọc web clan",
+          "reply": "vô duyên. có 3 người đọc đấy"
+        }
+      }
+    },
+    "predictionLow": {
+      "context": "Một trang tin của cộng đồng đăng dự đoán và gần như không cho clan bạn cơ hội nào trước {{nextVs}}. Bị xem thường có thể khiến clan bừng lửa, hoặc khiến cả đội run.",
+      "say": {
+        "0": "fragwire ra dự đoán rồi",
+        "1": "{{nextVs}} 80%, mình 20%",
+        "2": "có comment hỏi “ai vậy”"
+      },
+      "choices": {
+        "0": {
+          "label": "in ra. dán lên màn hình",
+          "reply": "in rồi. máy in khóc nhưng xong"
+        },
+        "1": {
+          "label": "dự đoán toàn do mấy đứa ngồi ở 3 kênh viết",
+          "reply": "đúng. một đứa đang ở kênh mình"
+        }
+      }
+    },
+    "forumFlamewar": {
+      "context": "{{name}} lao vào một trận cãi nhau trên forum của giải sau tối nay. Cãi nhau công khai khiến người ta để ý, và admin thì phát cảnh cáo. Tên clan của bạn gắn vào từng bài viết.",
+      "say": {
+        "0": "ok là có một cái thread",
+        "1": "hình như t có viết “ra đây solo với t” cho một đứa ở tỉnh khác",
+        "2": "giờ sang trang 6 rồi. người ta đang post gif bỏng ngô"
+      },
+      "choices": {
+        "0": {
+          "label": "m đúng. thắng cái thread đi",
+          "reply": "trang 9 tới đây"
+        },
+        "1": {
+          "label": "off đi. để bảng điểm nói",
+          "reply": "đang off. sau một reply nữa"
+        },
+        "2": {
+          "label": "sửa bài thành “gg” rồi bỏ đi như huyền thoại",
+          "reply": "sửa rồi. người ta đang hoang mang. có hiệu quả"
+        }
+      }
+    },
+    "fragMovie": {
+      "context": "{{name}} đang dựng một frag movie của clan cho YouTube: quay chậm, nhạc rock, pha clutch tối nay. Frag movie giúp clan được biết tới; làm một cái cần demo của tất cả mọi người.",
+      "say": {
+        "0": "đang làm frag movie",
+        "1": "t cần demo của cả đội với một bài nhạc ko phải linkin park",
+        "2": "thôi. linkin park vậy"
+      },
+      "choices": {
+        "0": {
+          "label": "tối nay cả đội gửi demo",
+          "reply": "đoạn quay chậm sẽ PHẠM PHÁP luôn"
+        },
+        "1": {
+          "label": "hết mùa rồi làm",
+          "reply": "ok nhưng lúc đó pha clutch cũ mất rồi"
+        }
+      }
+    },
+    "xfireHours": {
+      "context": "Hồ sơ Xfire của {{name}} ghi tuần này chơi 61 tiếng. Cày pub là cách người ta lên trình, và cũng là cách người ta kiệt sức. Tinh thần ảnh hưởng cách bot chơi.",
+      "say": {
+        "0": "xfire bảo tuần này 61 tiếng",
+        "1": "vậy là nhiều à",
+        "2": "t ko nhớ thứ tư đã xảy ra gì"
+      },
+      "choices": {
+        "0": {
+          "label": "nghỉ một ngày đi. ra ngoài. ngoài đó có thật đấy",
+          "reply": "ngoài đó đồ họa tệ vl nhưng ok"
+        },
+        "1": {
+          "label": "tuần sau 62. đang leo",
+          "reply": "ghế t giờ lõm một chỗ. lõm vĩnh viễn"
+        },
+        "2": {
+          "label": "giờ chơi ko tính nếu ko phải tập với tụi t",
+          "reply": "công bằng. 58 tiếng là deathmatch"
+        }
+      }
+    },
+    "myspaceTopEight": {
+      "context": "{{name}} phát hiện mình không có trong Top 8 MySpace của {{withName}}. Chuyện ngớ ngẩn, nhưng cũng chính là cách những mối thù clan thật bắt đầu. Bạn đứng về phía ai sẽ thay đổi cách cả hai nhìn bạn.",
+      "say": {
+        "0": "{{withName}} để một con mèo trong top 8",
+        "1": "một con MÈO. t thì ko có. con mèo còn chả chơi cs"
+      },
+      "choices": {
+        "0": {
+          "label": "{{withName}}, sửa top 8 đi",
+          "reply": "công lý"
+        },
+        "1": {
+          "label": "con mèo xứng đáng",
+          "reply": "ko thể tin được"
+        },
+        "2": {
+          "label": "làm trang clan. cả 5 đứa vào top 8 của nhau",
+          "reply": "* Đã đổi topic: “top 8 CHỈ DÀNH CHO CLAN. mèo xếp thứ 9”"
+        }
+      }
+    },
+    "lanPartyHouse": {
+      "context": "{{name}} muốn tổ chức LAN party ở nhà: cả đội bê PC tới chơi trọn một cuối tuần. Clan nào từng chơi chung một phòng đều gắn bó hơn; tiền pizza lấy từ quỹ.",
+      "say": {
+        "0": "thứ bảy lan party ở nhà t",
+        "1": "tự mang pc, màn hình và ổ cắm nối dài",
+        "2": "t có một cái switch mười hai cổng. ổn mà"
+      },
+      "choices": {
+        "0": {
+          "label": "quỹ bao pizza (${{cost}})",
+          "reply": "* Đã đổi topic: “LAN THỨ BẢY. ĐỪNG QUÊN DÂY NGUỒN LẦN NỮA”"
+        },
+        "1": {
+          "label": "t tham gia. ai nấy tự mang đồ ăn",
+          "reply": "sẽ có đứa chỉ mang mỗi mountain dew. biết là ai rồi đấy"
+        },
+        "2": {
+          "label": "tuần này t ko được",
+          "reply": "ok. cái switch sẽ nhớ m"
+        }
+      }
+    },
+    "cafeDeal": {
+      "context": "Chủ một quán net gần nhà thấy kết quả của bạn và muốn clan gắn tên quán vào tag một thời gian. Ở nhiều nơi trên thế giới, quán net chính là cả cộng đồng; những thỏa thuận nhỏ như vậy giữ cho các clan sống sót.",
+      "say": {
+        "0": "chào. t là Ivan, chủ quán net ở góc đường",
+        "1": "tụi m gắn [cafe] vào tên trên server, t cho clan $20 giờ chơi",
+        "2": "kèm trà đá free. trà dở lắm nhưng free"
+      },
+      "choices": {
+        "0": {
+          "label": "chốt. $20 với trà dở",
+          "reply": "tốt. trà đang chờ. lúc nào nó cũng chờ"
+        },
+        "1": {
+          "label": "cảm ơn, nhưng tụi t giữ tag sạch",
+          "reply": "ok. lời mời vẫn còn. trà cũng còn"
+        }
+      }
+    },
+    "qualifierEntry": {
+      "context": "Có vòng loại online cho một giải LAN mùa đông lớn. Lệ phí lấy từ quỹ. Bạn đang có chuỗi thắng; tham gia thì clan phấn chấn, bỏ qua thì an toàn cho túi tiền.",
+      "say": {
+        "0": "cuối tuần này có vòng loại online cho lan mùa đông",
+        "1": "lệ phí $25. đội thắng được bao vé máy bay",
+        "2": "mình đang nóng tay đấy. nói vậy thôi"
+      },
+      "choices": {
+        "0": {
+          "label": "tụi t tham gia (${{cost}})",
+          "reply": "* Đã đổi topic: “VÒNG LOẠI T7 2H CHIỀU. tối thứ sáu đi ngủ. NGỦ”"
+        },
+        "1": {
+          "label": "năm nay ko. giải đấu trước đã",
+          "reply": "công bằng. năm sau tụi mình là ác mộng của mọi đội"
+        }
+      }
+    },
+    "mrFifteen": {
+      "context": "Khoảng cuối năm 2004, các trận đấu chuyển từ MR12 (24 round) sang MR15 (30 round). Trận dài hơn có lợi cho clan chắc tay hơn và làm ai cũng mệt.",
+      "say": {
+        "0": "giờ mr15 rồi. ba mươi round",
+        "1": "cổ tay t đã gửi đơn khiếu nại lên giải",
+        "2": "t sẽ cần lon nước tăng lực thứ hai. ít nhất"
+      },
+      "choices": {
+        "0": {
+          "label": "nhiều round hơn, nhiều thời gian lội ngược dòng hơn",
+          "reply": "tích cực ghê. t sẽ thử. cổ tay t thì ko"
+        },
+        "1": {
+          "label": "giữ sức. ko làm anh hùng trước round 10",
+          "reply": "ko làm anh hùng trước round 10. viết lên tay rồi"
+        }
+      }
+    },
+    "mapPoolOut": {
+      "context": "Giải đã đổi danh sách map: một map quen thuộc bị loại và một map mới được thêm vào. Ai cũng có map tủ, và mất một map thì đau.",
+      "say": {
+        "0": "tụi nó bỏ mill khỏi pool rồi",
+        "1": "thêm tuscan. tuscan là mill có hoàng hôn",
+        "2": "t có một chỗ trên mill. một chỗ đẹp lắm"
+      },
+      "choices": {
+        "0": {
+          "label": "tìm chỗ đó trên tuscan. nó có ở đó",
+          "reply": "...có THẬT. hơi cam cam nhưng có"
+        },
+        "1": {
+          "label": "map mới, chưa ai có chiến thuật. cơ hội của mình",
+          "reply": "đúng. ai cũng lạc như nhau"
+        }
+      }
+    },
+    "smurfSuspect": {
+      "context": "{{vs}} có một người chơi chưa ai nghe tên mà đánh bùng nổ. Ở các hạng thấp người ta hay nghi smurf (người chơi giỏi dùng tên mới). Báo cáo mà không có bằng chứng có thể khiến bạn trông như kẻ thua cay cú.",
+      "say": {
+        "0": "đứa lurk bên đó là ai vậy",
+        "1": "acc tạo hôm thứ ba. 31 kill",
+        "2": "smurf. 100% smurf"
+      },
+      "choices": {
+        "0": {
+          "label": "báo admin đi",
+          "reply": "* [league] Đã nhận báo cáo. Vui lòng gửi bằng chứng."
+        },
+        "1": {
+          "label": "hoặc nó chỉ giỏi thôi. lần sau xử nó",
+          "reply": "ok. nhưng t ghi tên nó lại"
+        },
+        "2": {
+          "label": "nói luôn ở #find-a-scrim",
+          "reply": "tụi nó đang trả lời. vụ này sẽ hay lắm đây"
+        }
+      }
+    },
+    "wallhackHunch": {
+      "context": "{{name}} có một đêm tệ và nghĩ một người bên {{vs}} dùng wall (nhìn xuyên tường). Thời đó, tố cáo công khai có thể khiến chính người tố bị đình chỉ; cách đúng là lặng lẽ xem lại demo.",
+      "say": {
+        "0": "đứa bên đó prefire t xuyên qua cái thùng",
+        "1": "round nào cũng vậy. đúng cái thùng đó",
+        "2": "wall. chắc chắn"
+      },
+      "choices": {
+        "0": {
+          "label": "gửi t demo, t nộp lên",
+          "reply": "đang gửi. tick 4400, xem tâm nó"
+        },
+        "1": {
+          "label": "hoặc thôi peek đúng cái thùng đó mỗi round đi",
+          "reply": "...cái thùng đó là chỗ của t mà"
+        },
+        "2": {
+          "label": "đêm tệ thôi. ngủ đi. có một trận mà",
+          "reply": "ok. vẫn nghĩ nó wall. đi ngủ"
+        }
+      }
+    },
+    "screenshotRule": {
+      "context": "Luật giải yêu cầu một round chụp màn hình: cả hai đội ra giữa map trước mỗi hiệp, mở bảng điểm, để chứng minh ai đã đánh. Clan của bạn quên tải ảnh lên sau khi thắng {{vs}}.",
+      "say": {
+        "0": "[{{league}}] Thiếu ảnh chụp màn hình cho trận đấu của các bạn gặp {{vs}}.",
+        "1": "[{{league}}] Vui lòng tải lên trong vòng 24 giờ, nếu không kết quả có thể bị hủy."
+      },
+      "choices": {
+        "0": {
+          "label": "đang up đây. sr",
+          "reply": "[{{league}}] Đã nhận. Kết quả được xác nhận."
+        },
+        "1": {
+          "label": "tụi t thắng sạch. ảnh chụp ko quan trọng",
+          "reply": "[{{league}}] Luật là luật. Đã gửi cảnh cáo tới clan của các bạn."
+        }
+      }
+    },
+    "customSkin": {
+      "context": "{{name}} muốn dùng skin AWP tự chế trong các trận của giải. Phần lớn các giải chỉ cho dùng model mặc định (skin sáng màu có thể che model người chơi). Từ chối thì an toàn; làm lơ thì có nguy cơ bị cảnh cáo.",
+      "say": {
+        "0": "có skin awp mới",
+        "1": "màu vàng. có lửa",
+        "2": "nó làm t giỏi hơn 20%. khoa học đấy"
+      },
+      "choices": {
+        "0": {
+          "label": "chỉ dùng ở pub. đánh giải thì mặc định",
+          "reply": "ok. ngọn lửa sẽ chờ t"
+        },
+        "1": {
+          "label": "chả ai check skin. cứ dùng",
+          "reply": "ngọn lửa cảm ơn m"
+        }
+      }
+    },
+    "clanSpray": {
+      "context": "{{name}} làm một spray logo clan. Spray là cách bạn ký tên lên một server. Chuyện nhỏ nhưng khiến clan thấy mình là một khối.",
+      "say": {
+        "0": "làm cho clan cái spray rồi",
+        "1": "là cái logo nhưng đeo kính râm"
+      },
+      "choices": {
+        "0": {
+          "label": "cả đội dùng. xịt khắp mọi site",
+          "reply": "* Đã đổi topic: “xịt nó lên ko thì ko phải người của clan”"
+        },
+        "1": {
+          "label": "đẹp. bỏ cái kính râm đi",
+          "reply": "cái kính râm giờ là clan rồi. sr"
+        }
+      }
+    },
+    "pausedRound": {
+      "context": "Luật giải thời đầu cấm tạm dừng: một lần dừng có thể khiến bạn mất một round. {{name}} đã tạm dừng khi điện thoại reo và nghĩ việc đó làm mất trận. Công bằng hay không, câu trả lời của bạn sẽ ở lại với người đó.",
+      "say": {
+        "0": "về vụ pause đó",
+        "1": "mẹ t gọi. điện thoại bàn. ko thể KO nghe điện thoại bàn",
+        "2": "admin bảo vụ đó làm mình mất một round"
+      },
+      "choices": {
+        "0": {
+          "label": "đêm thi đấu rút dây điện thoại ra",
+          "reply": "đang rút. mẹ sẽ tưởng t chết rồi"
+        },
+        "1": {
+          "label": "một round ko làm thua trận đó. cả đội làm",
+          "reply": "...cảm ơn. t vẫn sẽ rút dây"
+        }
+      }
+    },
+    "dialUp": {
+      "context": "Bố mẹ {{name}} cắt mạng băng thông rộng. Với dial-up, ping từ 40 lên 250 và chẳng ai bắn trúng gì. Quỹ có thể trả một tháng DSL.",
+      "say": {
+        "0": "tin xấu",
+        "1": "bố mẹ cắt dsl rồi. bảng điểm của t về nhà",
+        "2": "t đang xài 56k. t nghe được tiếng internet"
+      },
+      "choices": {
+        "0": {
+          "label": "quỹ trả một tháng dsl (${{cost}})",
+          "reply": "đại ca là anh hùng. t cũng sẽ học. một chút"
+        },
+        "1": {
+          "label": "sửa điểm đi, lấy lại dsl",
+          "reply": "ok. đại số vs dust2. round này đại số thắng"
+        },
+        "2": {
+          "label": "ping 250 chỉ là độ khó cao hơn thôi",
+          "reply": "t sẽ là người đầu tiên bắn người ở quá khứ"
+        }
+      }
+    },
+    "newMouse": {
+      "context": "{{name}} đang mất phong độ và đổ cho con chuột. Chuột bi hay chuột quang mới là một cuộc tranh cãi có thật. Con chuột mới mua bằng quỹ giúp tinh thần nhiều hơn là giúp aim.",
+      "say": {
+        "0": "tại con chuột",
+        "1": "bi có tóc. t lau rồi, tóc lại ra thêm",
+        "2": "chuột quang mới thì ko bị nhảy. nói vậy thôi"
+      },
+      "choices": {
+        "0": {
+          "label": "quỹ mua chuột quang (${{cost}})",
+          "reply": "hết tóc. kỷ nguyên mới"
+        },
+        "1": {
+          "label": "ko phải tại con chuột",
+          "reply": "tại con chuột một tí đấy"
+        }
+      }
+    },
+    "crtOrLcd": {
+      "context": "{{name}} muốn đổi màn CRT to sang LCD mỏng. Người chơi tin tuyệt đối vào CRT 100 Hz; LCD đời đầu thì bị nhòe. Phần lớn chỉ là tranh cãi, nhưng ai cũng để tâm.",
+      "say": {
+        "0": "đang tính mua lcd",
+        "1": "nó phẳng. bàn t sẽ có CHỖ",
+        "2": "cái crt của t nặng hơn t"
+      },
+      "choices": {
+        "0": {
+          "label": "crt 100hz cho tới khi nó chết",
+          "reply": "ok. nó sẽ sống lâu hơn tất cả tụi mình"
+        },
+        "1": {
+          "label": "mua đi. chỗ trên bàn là buff",
+          "reply": "bóng mờ thì... nghệ thuật. t thích"
+        }
+      }
+    },
+    "brokenMic": {
+      "context": "Mic tai nghe của {{name}} hỏng, nên tối nay các call đều phải gõ. Call gõ thì tới muộn. Một cái tai nghe rẻ mua bằng quỹ sẽ giải quyết được.",
+      "say": {
+        "0": "mic t chết từ round 3",
+        "1": "t gõ “b” mười bốn lần",
+        "2": "chả ai đọc. t thấy cả lũ đi a"
+      },
+      "choices": {
+        "0": {
+          "label": "quỹ mua tai nghe (${{cost}})",
+          "reply": "đặt rồi. nó có đèn. đèn đẹp lắm"
+        },
+        "1": {
+          "label": "dán băng keo tạm đi",
+          "reply": "đang dán. nghe như t đang ở trong đường hầm. đường hầm b"
+        }
+      }
+    },
+    "shoutcastOffer": {
+      "context": "Một caster nghiệp dư muốn bình luận trận của bạn gặp {{nextVs}} trên một kênh radio internet. Thời đó các buổi cast mang lại người nghe và uy tín, cùng một chút áp lực.",
+      "say": {
+        "0": "hey! t làm shoutcast trên kênh radio của t",
+        "1": "khoảng 200 người nghe. có lúc 210",
+        "2": "cho t cast trận tới của tụi m nhé? t đọc tên chuẩn, hứa đấy"
+      },
+      "choices": {
+        "0": {
+          "label": "ok. đọc tên tụi t cho chuẩn",
+          "reply": "t sẽ luyện. đọc to. bạn cùng phòng t sướng lắm"
+        },
+        "1": {
+          "label": "thôi cảm ơn, ko ai xem tụi t đánh hay hơn",
+          "reply": "hiểu rồi. chắc hẹn playoff"
+        }
+      }
+    },
+    "ladderChallenge": {
+      "context": "Một clan trên trang ladder online thách bạn một trận ladder: một map trên server của họ, ngay sau tối nay. Ladder là sân chơi phụ của cộng đồng: có xếp hạng, công khai, và đầy cà khịa. Nhận (và thắng) thì clan có tiếng; lờ đi cũng chẳng sao.",
+      "say": {
+        "0": "đã thách clan tụi m trên trang ladder",
+        "1": "nhận kèo ko thì là sợ. luật nó thế"
+      },
+      "choices": {
+        "0": {
+          "label": "ok. một map, ngay bây giờ",
+          "reply": "gg. ladder ghi tụi m xếp trên tụi t rồi. sớm tái đấu"
+        },
+        "1": {
+          "label": "tụi t đang bận đánh giải",
+          "reply": "SỢ. đã ghi lên ladder"
+        }
+      }
+    },
+    "ventHostGone": {
+      "context": "Công ty nhỏ cho bạn thuê server Vent đã biến mất cùng tháng tiền bạn đã trả. Host rẻ hay làm vậy. Server mới tốn tiền quỹ; không có thì việc liên lạc bị ảnh hưởng.",
+      "say": {
+        "0": "vent sập rồi",
+        "1": "web của bên host giờ là ảnh một con chó",
+        "2": "chắc tụi nó chạy rồi. ôm tiền mình. và con chó"
+      },
+      "choices": {
+        "0": {
+          "label": "thuê host đàng hoàng (${{cost}})",
+          "reply": "thuê rồi. bên này có số điện thoại. gọi được"
+        },
+        "1": {
+          "label": "tạm dùng teamspeak free trên pc ai đó",
+          "reply": "t xung phong pc t. giờ nó chủ yếu là quạt"
+        }
+      }
+    },
+    "demoReview": {
+      "context": "{{name}} xem demo trận thua sát nút trước {{vs}} và muốn có một buổi xem lại demo. Clan nào chịu xem demo của chính mình đều tiến bộ; nhưng cũng có nghĩa là phải nghe về lỗi của mình.",
+      "say": {
+        "0": "xem demo rồi",
+        "1": "mình thua map {{map}} có bốn round. bốn",
+        "2": "mai họp xem demo ko? mang đồ ăn vặt với mặt dày theo"
+      },
+      "choices": {
+        "0": {
+          "label": "mai. cả đội lên vent",
+          "reply": "t mang bút laser. để chỉ màn hình"
+        },
+        "1": {
+          "label": "biết sai ở đâu rồi. trận tới",
+          "reply": "ok. t chỉ post mốc thời gian lên topic thôi"
+        }
+      }
+    },
+    "clanSplitRumor": {
+      "context": "Một thread trên forum nói clan của bạn sắp tan rã. Những tin đồn như vậy từng giết chết những clan thật khi mọi người bắt đầu tin. Câu trả lời của bạn định ra không khí trong kênh.",
+      "say": {
+        "0": "có thread bảo mình sắp tan đàn",
+        "1": "có đứa bảo hai người mình đã vào clan khác rồi",
+        "2": "t check rồi. cả đội vẫn ở đây. chắc vậy"
+      },
+      "choices": {
+        "0": {
+          "label": "đăng đội hình lên. tụi t ko đi đâu cả",
+          "reply": "đăng rồi. thread bị khóa. hết drama"
+        },
+        "1": {
+          "label": "kệ tụi nó nói. chủ nhật mình trả lời",
+          "label_off": "kệ tụi nó nói. mùa sau mình trả lời",
+          "reply": "* Đã đổi topic: “TỤI TA KO TAN ĐÀN (chỉ đang thua thôi, khác nhau)”"
+        },
+        "2": {
+          "label": "có ai đang tính thật ko?",
+          "reply": "...một lúc lâu chẳng ai nói gì"
+        }
+      }
+    },
+    "abroadScrim": {
+      "context": "Một clan ở nước khác muốn scrim. Ping sẽ tệ cho một bên, nhưng scrim với clan nước ngoài giúp tên tuổi bạn lan xa.",
+      "say": {
+        "0": "hello từ đức. scrim ko? 5vs5 dust2",
+        "1": "tụi t ping 120 tới chỗ tụi m. quen rồi. tụi t chịu khổ giỏi lắm"
+      },
+      "choices": {
+        "0": {
+          "label": "server tụi m hay tụi t, tụi m chọn",
+          "reply": "tụi m tử tế ghê. server tụi t. lần này tụi m chịu khổ"
+        },
+        "1": {
+          "label": "ping cao quá, sr",
+          "reply": "ok. hẹn ở lan lớn một ngày nào đó"
+        }
+      }
+    },
+    "lunchBet": {
+      "context": "{{name}} cược tiền ăn trưa rằng clan sẽ thắng {{nextVs}} tuần sau. Một vụ cược nhỏ khiến trận đấu quan trọng hơn với người đó.",
+      "say": {
+        "0": "t cược tiền ăn trưa với một đứa ở trường là mình thắng {{nextVs}}",
+        "1": "cả tuần",
+        "2": "nên mình phải thắng ko thì t nhịn đói"
+      },
+      "choices": {
+        "0": {
+          "label": "tụi t nuôi m. hứa",
+          "reply": "t ghi nhớ đấy. cái bụng t cũng vậy"
+        },
+        "1": {
+          "label": "đừng bao giờ cược vào tụi t",
+          "reply": "wow. tự tin ghê. ghi nhận"
+        }
+      }
+    },
+    "bootcamp": {
+      "context": "{{name}} muốn có một đợt bootcamp trước playoff: cả cuối tuần ở chung một phòng, tập cả ngày. Bootcamp là cách những clan giỏi nhất chuẩn bị. Tiền ăn và xăng xe lấy từ quỹ.",
+      "say": {
+        "0": "sắp playoff rồi",
+        "1": "bootcamp ở nhà t. thứ sáu tới chủ nhật",
+        "2": "cần $30 tiền ăn ko thì ăn ngũ cốc của t. hết sạch"
+      },
+      "choices": {
+        "0": {
+          "label": "làm đi. quỹ trả (${{cost}})",
+          "reply": "* Đã đổi topic: “BOOTCAMP T6. mang gối. và cfg”"
+        },
+        "1": {
+          "label": "tập online là đủ",
+          "reply": "ok. ngũ cốc an toàn rồi"
+        }
+      }
+    },
+    "betaStories": {
+      "context": "{{name}} lại kể chuyện thời beta: những ngày đầu của bản mod. Mấy người trẻ thì lườm nguýt, nhưng ngồi nghe thì chẳng tốn gì.",
+      "say": {
+        "0": "hồi beta 5 mua deagle là one shot được người ta",
+        "1": "map còn chả có texture. toàn dùng trí tưởng tượng",
+        "2": "trẻ con bây giờ sướng, netcode chạy ngon"
+      },
+      "choices": {
+        "0": {
+          "label": "kể lại chuyện cs_siege đi",
+          "reply": "ok. năm 1999. hình dung đi"
+        },
+        "1": {
+          "label": "ok cụ",
+          "reply": "...t mới 24. bắt đầu từ đây đấy"
+        }
+      }
+    },
+    "smokeGuide": {
+      "context": "{{name}} viết một bài hướng dẫn ném lựu đạn cho map {{map}} và muốn đăng lên forum của cộng đồng. Bài hướng dẫn giúp người chơi nổi tiếng; nhưng cũng cho các clan khác thấy smoke của bạn.",
+      "say": {
+        "0": "viết xong guide smoke cho map {{map}} rồi",
+        "1": "17 ảnh chụp. đứng đâu, ngắm đâu, nhảy lúc nào"
+      },
+      "choices": {
+        "0": {
+          "label": "đăng đi. ghi tên clan lên",
+          "reply": "đăng rồi. có người comment “thx m8” luôn"
+        },
+        "1": {
+          "label": "giữ cho tụi mình. đó là lợi thế",
+          "reply": "ok. guide bí mật. để trong forum riêng"
+        }
+      }
+    },
+    "tagDebate": {
+      "context": "{{name}} muốn một tag clan ngầu hơn {{tag}}. Tranh cãi về tag thì không bao giờ hết. Vô hại thôi; câu trả lời của bạn chỉ cho người đó thấy bạn coi trọng ý tưởng của họ đến đâu.",
+      "say": {
+        "0": "tag mình chán quá",
+        "1": "hay là xXx{{tag}}xXx",
+        "2": "hoặc ~*{{tag}}*~. nó lấp lánh"
+      },
+      "choices": {
+        "0": {
+          "label": "lấp lánh đúng một đêm thôi",
+          "reply": "server sẽ ko bao giờ quên"
+        },
+        "1": {
+          "label": "giữ nguyên tag",
+          "reply": "ok. giờ sự lấp lánh chỉ còn trong tim t"
+        }
+      }
+    },
+    "teamLanCafe": {
+      "context": "{{name}} muốn cả clan đánh trận tuần sau cùng nhau ở quán net, năm máy ngồi một hàng. Chơi chung một phòng giúp liên lạc tốt hơn; tiền giờ chơi lấy từ quỹ.",
+      "say": {
+        "0": "có ý này",
+        "1": "trận tới cả đội ra quán net đánh. năm máy một hàng",
+        "2": "ông chủ giảm giá cho. $20 cả đêm"
+      },
+      "choices": {
+        "0": {
+          "label": "đặt chỗ đi (${{cost}})",
+          "reply": "đặt rồi. máy 7 tới 11. máy 9 bị dính phím. máy đó của t"
+        },
+        "1": {
+          "label": "ai nấy đánh ở nhà",
+          "reply": "ok. cô đơn nhưng rẻ"
+        }
+      }
+    },
+    "ircBanned": {
+      "context": "{{name}} bị ban khỏi kênh IRC của giải vì flood. Đó là nơi chốt giờ thi đấu và xử khiếu nại, nên tạm thời phải có người khác theo dõi.",
+      "say": {
+        "0": "vậy là t bị ban khỏi #league",
+        "1": "t dán một con rồng ascii 300 dòng",
+        "2": "con rồng đó đẹp mà"
+      },
+      "choices": {
+        "0": {
+          "label": "t sẽ xin op gỡ ban cho m. ko rồng nữa",
+          "reply": "ko rồng nữa. có khi một con thằn lằn nhỏ"
+        },
+        "1": {
+          "label": "chịu ban đi. m đáng bị vậy",
+          "reply": "công bằng. con rồng sống mãi trong tim t"
+        }
+      }
+    },
+    "blowoutWin": {
+      "context": "Bạn đè bẹp {{vs}} {{us}}-{{them}} và {{name}} dẫn đầu với {{k}} kill. Thắng đậm thì sướng; cách bạn nói về nó quyết định clan còn khát khao hay bắt đầu tự mãn.",
+      "say": {
+        "0": "{{us}}-{{them}}",
+        "1": "{{vs}} chơi như thể tắt màn hình",
+        "2": "{{k}} kill. khắc lên bia mộ t đi"
+      },
+      "choices": {
+        "0": {
+          "label": "dạy học luôn. chụp màn hình lại",
+          "reply": "làm hình nền máy t rồi"
+        },
+        "1": {
+          "label": "điểm vẫn như thắng 16-14. đừng tự mãn",
+          "reply": "vâng thưa huấn luyện viên. viết lên tay rồi"
+        },
+        "2": {
+          "label": "post tỉ số vào kênh tụi nó",
+          "reply": "post rồi. tụi nó ban mình khỏi kênh. đáng"
+        }
+      }
+    },
+    "blowoutLoss": {
+      "context": "{{vs}} đè bẹp bạn {{us}}-{{them}}. Sau một đêm như thế tinh thần đi xuống, và bot tinh thần thấp sẽ tilt và thua clutch. Những gì bạn nói lúc này định ra không khí cả tuần.",
+      "say": {
+        "0": "{{us}}-{{them}}",
+        "1": "t đánh bot easy còn sát hơn trận này",
+        "2": "ok chuyện gì vậy. nói thật đi"
+      },
+      "choices": {
+        "0": {
+          "label": "đêm tệ. xóa demo rồi quên đi",
+          "reply": "xóa demo rồi. xóa luôn cảm xúc"
+        },
+        "1": {
+          "label": "về lại căn bản. chiến thuật mặc định, ai chết là phải có người trade",
+          "reply": "căn bản. căn bản thì t làm được. chắc vậy"
+        },
+        "2": {
+          "label": "nhục thật. cả lũ luôn",
+          "reply": "* {{name}} đặt away: “đang suy nghĩ lại cuộc đời”"
+        }
+      }
+    },
+    "oneRoundAway": {
+      "context": "Bạn thua {{us}}-{{them}}, chỉ cách chiến thắng một hai round. Tối nay {{name}} chết đầu tiên {{od}} lần và đang rất buồn. Thua sát nút là đau nhất; câu trả lời của bạn có thể biến nó thành động lực hoặc thành đổ lỗi.",
+      "say": {
+        "0": "{{us}}-{{them}}",
+        "1": "t chết đầu {{od}} lần. t đếm rồi",
+        "2": "chỉ cần t sống 1 trong mấy round đó là thắng. t biết mà"
+      },
+      "choices": {
+        "0": {
+          "label": "thua sát là lỗi cả đội. thua cùng nhau",
+          "reply": "ok. mà t vẫn đếm"
+        },
+        "1": {
+          "label": "chậm lại. đợi flash rồi hãy peek",
+          "reply": "flash trước. t lấy bút lông viết lên màn hình rồi"
+        },
+        "2": {
+          "label": "ừ. trận đó m làm thua đấy",
+          "reply": "...hay. cảm ơn"
+        }
+      }
+    },
+    "overtimeWin": {
+      "context": "Bạn thắng {{us}}-{{them}} ở hiệp phụ (mỗi hiệp ba round, mỗi người $10,000, nên ai cũng mua đủ thứ). Thắng hiệp phụ làm clan gắn bó hơn; đây là lúc tốt để nâng tinh thần mọi người.",
+      "say": {
+        "0": "HIỆP PHỤ. TỤI MÌNH THẮNG HIỆP PHỤ",
+        "1": "hàng xóm nghe hết rồi"
+      },
+      "choices": {
+        "0": {
+          "label": "đêm đỉnh nhất mùa. ai cũng làm tròn việc",
+          "reply": "* Đã đổi topic: “chuyên gia hiệp phụ”"
+        },
+        "1": {
+          "label": "ngon. lần sau thắng luôn khỏi cần hiệp phụ nhé",
+          "reply": "thế thì còn gì vui"
+        }
+      }
+    },
+    "overtimeLoss": {
+      "context": "{{vs}} thắng ở hiệp phụ, {{us}}-{{them}}. Thua sau hơn 30 round là kiểu thua tệ nhất; tinh thần sẽ giảm nếu không ai vực clan dậy.",
+      "say": {
+        "0": "{{us}}-{{them}} hiệp phụ",
+        "1": "t nằm sàn một lúc đây",
+        "2": "tới giờ tập thì gọi t dậy"
+      },
+      "choices": {
+        "0": {
+          "label": "kéo được tụi nó vào hiệp phụ. thế là tiến bộ",
+          "reply": "tiến bộ. ok. nói từ dưới sàn"
+        },
+        "1": {
+          "label": "quỹ bao pizza buổi tập tới ($15)",
+          "reply": "pizza chữa lành. khoa học rồi"
+        },
+        "2": {
+          "label": "tụi mình khớp. nhận đi",
+          "reply": "nhận rồi. vẫn nằm sàn"
+        }
+      }
+    },
+    "pistolKing": {
+      "context": "Tối nay bạn thắng cả hai round súng lục. Round súng lục quyết định tiền cho hai ba round tiếp theo, nên chúng quan trọng hơn vẻ ngoài. {{name}} muốn được ghi công.",
+      "say": {
+        "0": "2 round pistol. HAI",
+        "1": "vua glock. nói đi"
+      },
+      "choices": {
+        "0": {
+          "label": "vua glock. chính thức",
+          "reply": "* {{name}} giờ là {{name}}|glocklord"
+        },
+        "1": {
+          "label": "cây usp làm hết. m chỉ chĩa nó thôi",
+          "reply": "nhưng đó là usp CỦA T"
+        }
+      }
+    },
+    "pistolsLost": {
+      "context": "Tối nay bạn thua cả hai round súng lục, và mỗi round như vậy thường kéo theo thua thêm một hai round sau đó. {{name}} muốn có một đêm tập súng lục.",
+      "say": {
+        "0": "0/2 round pistol",
+        "1": "cho không tụi nó tầm sáu round",
+        "2": "thứ 4 tập pistol ko?"
+      },
+      "choices": {
+        "0": {
+          "label": "ok. thứ 4 chỉ tập pistol",
+          "reply": "rút deagle ra. t mang mấy map aim theo"
+        },
+        "1": {
+          "label": "pistol là tung đồng xu. bỏ đi",
+          "reply": "đồng xu mà tụi mình thua hoài"
+        }
+      }
+    },
+    "aceNight": {
+      "context": "Tối nay có người trong clan ace một round: một mình hạ cả năm đối thủ. Ace được nhắc tới cả mấy tuần, và làm rùm beng lên sẽ nâng tinh thần mọi người.",
+      "say": {
+        "0": "ACE",
+        "1": "năm. NĂM. t đếm bằng ngón tay",
+        "2": "ai clip lại làm frag movie đi"
+      },
+      "choices": {
+        "0": {
+          "label": "clip đi. đăng lên web clan",
+          "reply": "đang up với tốc độ 4 kb/s. hẹn thứ năm"
+        },
+        "1": {
+          "label": "trả tiền host video xịn ($10)",
+          "reply": "up rồi. 3 view. 2 là của t"
+        }
+      }
+    },
+    "gotAced": {
+      "context": "Một người chơi của {{vs}} ace bạn tối nay: một mình hạ cả năm người bên bạn trong một round. Đau thật, và pha đó sẽ nằm trong highlight của họ nhiều năm.",
+      "say": {
+        "0": "bị ace rồi",
+        "1": "t là đứa thứ năm. t nằm trong frag movie của tụi nó mãi mãi"
+      },
+      "choices": {
+        "0": {
+          "label": "ai cũng có lúc bị ace. giờ biết chỗ tụi nó đứng rồi",
+          "reply": "...ok. đỡ được chút"
+        },
+        "1": {
+          "label": "ko bao giờ nữa. lần sau stack site đó",
+          "reply": "stack. t đứng sau lưng mọi người"
+        }
+      }
+    },
+    "clutchMachine": {
+      "context": "Tối nay {{name}} thắng {{clutch}} pha clutch (người cuối cùng còn sống mà vẫn thắng round). Clutch lật ngược trận đấu, và lời khen giúp tự tin hơn.",
+      "say": {
+        "0": "{{clutch}} pha clutch nhé",
+        "1": "ko phải có ai đếm đâu. t đếm"
+      },
+      "choices": {
+        "0": {
+          "label": "máu lạnh. ko tin nổi",
+          "reply": "lạnh. như phòng t"
+        },
+        "1": {
+          "label": "clutch hay đấy. giờ thôi làm đứa sống cuối đi",
+          "reply": "phũ. đúng. nhưng phũ"
+        },
+        "2": {
+          "label": "clutch thì vui. trade thì tốt hơn",
+          "reply": "trade đâu có được lên frag movie"
+        }
+      }
+    },
+    "theirClutches": {
+      "context": "{{vs}} thắng nhiều round chỉ với một người còn sống. Thua 4v1 hay 3v1 thường là vì không ai trade và ai cũng lao vào một mình.",
+      "say": {
+        "0": "mình thua mấy round đang HƠN người",
+        "1": "4v1. BỐN chọi MỘT",
+        "2": "ai lại vào một mình khi đang 4v1"
+      },
+      "choices": {
+        "0": {
+          "label": "luật mới: hơn người thì vào cùng nhau",
+          "reply": "cùng nhau. như một gia đình. một gia đình chậm chạp"
+        },
+        "1": {
+          "label": "ai cũng đi săn kill. nhìn là biết",
+          "reply": "...ừ"
+        }
+      }
+    },
+    "winStreak": {
+      "context": "Đã {{streak}} trận thắng liên tiếp. Chuỗi thắng nâng tinh thần, nhưng clan đang lên cũng dễ tập hời hợt.",
+      "say": {
+        "0": "{{streak}} trận liền",
+        "1": "giờ tụi mình giỏi rồi hả? giỏi thật luôn?",
+        "2": "hỏi giùm cái tôi của t"
+      },
+      "choices": {
+        "0": {
+          "label": "giỏi rồi. cứ thế mà giữ",
+          "reply": "cái tôi no rồi. cảm ơn"
+        },
+        "1": {
+          "label": "giỏi cho tới lúc thôi cố gắng",
+          "reply": "sâu sắc. t viết lên tường cạnh bảng frag"
+        }
+      }
+    },
+    "streakFive": {
+      "context": "{{streak}} trận thắng liên tiếp. Người trong {{league}} giờ đang bàn tán về clan bạn. Cách bạn thể hiện trên forum sẽ định hình uy tín của clan.",
+      "say": {
+        "0": "thắng {{streak}} trận liền",
+        "1": "có đứa lập thread về tụi mình. lần này là thread khen",
+        "2": "lần đầu luôn đó"
+      },
+      "choices": {
+        "0": {
+          "label": "trả lời thread. lịch sự vào",
+          "reply": "post rồi: “gg mọi đội đã gặp”. 40 reply"
+        },
+        "1": {
+          "label": "trả lời “tụi t mới khởi động thôi”",
+          "reply": "post rồi. giờ ba clan đòi scrim với tụi mình. để giết tụi mình"
+        },
+        "2": {
+          "label": "khỏi post. để kết quả lên tiếng",
+          "reply": "bí ẩn. t thích"
+        }
+      }
+    },
+    "lastPlace": {
+      "context": "Bạn đang đứng cuối {{league}}. Về cuối có thể bị xuống hạng, và một clan ở đáy bảng cần một lý do để tiếp tục tin tưởng.",
+      "say": {
+        "0": "tụi mình bét bảng",
+        "1": "t kéo xuống bảng xếp hạng. kéo nữa. và tụi mình ở đó",
+        "2": "ý kiến gì ko?"
+      },
+      "choices": {
+        "0": {
+          "label": "tuần này chiến thuật mới. t làm lại playbook",
+          "reply": "làm lại từ đầu. thích"
+        },
+        "1": {
+          "label": "chỉ cách giữa bảng một trận thắng. một thôi",
+          "reply": "một trận. đếm tới một thì t làm được"
+        },
+        "2": {
+          "label": "nói thật, tụi mình đáng bét",
+          "reply": "* {{name}} đã rời kênh #clan... rồi vào lại. đau đấy"
+        }
+      }
+    },
+    "midTable": {
+      "context": "Bạn đang đứng thứ {{place}} trên {{clans}} clan: quá xa top để vô địch, nhưng an toàn khỏi đáy bảng. Mấy tuần giữa bảng là lúc động lực dễ tụt.",
+      "say": {
+        "0": "thứ {{place}}",
+        "1": "ko tốt, ko tệ. chỉ ở đó thôi",
+        "2": "như con xe màu be"
+      },
+      "choices": {
+        "0": {
+          "label": "tận dụng mấy tuần này. thử chiến thuật cho mùa sau",
+          "reply": "mùa thí nghiệm. t mang kính bảo hộ"
+        },
+        "1": {
+          "label": "m quyết đi: m chọn tụi mình tập gì",
+          "reply": "inferno. lúc nào cũng inferno"
+        },
+        "2": {
+          "label": "chắc tụi mình chỉ là clan làng nhàng",
+          "reply": "xác nhận màu be"
+        }
+      }
+    },
+    "promotionRace": {
+      "context": "Bạn đang trong top hai khi mùa giải gần kết thúc. Đứng top và đi tiếp ở playoff có thể đưa bạn lên khỏi hạng {{division}}. Áp lực giúp ích cho người này nhưng đè bẹp người khác.",
+      "say": {
+        "0": "top 2. cuối mùa",
+        "1": "thắng hết là lên hạng",
+        "2": "t chưa từng lên cái gì. cả cái thang cũng chưa"
+      },
+      "choices": {
+        "0": {
+          "label": "thắng hết. từng trận một",
+          "reply": "từng trận một. như leo cầu thang"
+        },
+        "1": {
+          "label": "pizza ăn mừng sớm, quỹ trả ($20)",
+          "reply": "pizza ăn mừng trước. gan đấy"
+        },
+        "2": {
+          "label": "đừng nói tới. xui",
+          "reply": "* {{name}} gõ lên bàn ba cái"
+        }
+      }
+    },
+    "relegationFear": {
+      "context": "Bạn đang gần đáy hạng {{division}}, và mấy clan cuối bảng có thể bị xuống hạng. {{name}} đang lo và hỏi thẳng bạn.",
+      "say": {
+        "0": "tụi mình xuống hạng hả?",
+        "1": "t ko leo khỏi open để quay về đâu",
+        "2": "nói thật đi"
+      },
+      "choices": {
+        "0": {
+          "label": "ko đâu nếu thắng 2 trong 3 trận cuối",
+          "reply": "2 trên 3. ok. toán này t làm được"
+        },
+        "1": {
+          "label": "có xuống thì lại lên. cùng nhau",
+          "reply": "cùng nhau. ok"
+        },
+        "2": {
+          "label": "có thể. đánh tốt hơn thì ko bị",
+          "reply": "...ghi nhận"
+        }
+      }
+    },
+    "invitePressure": {
+      "context": "Bạn đang ở hạng {{division}}, hạng cao nhất. Clan nào ở đây cũng có nhà tài trợ, một website có forum, và một lý do để đánh bại bạn. Áp lực là một phần của cuộc chơi.",
+      "say": {
+        "0": "hạng invite. tụi mình lên được rồi",
+        "1": "mấy clan kia có lót chuột in logo riêng",
+        "2": "tụi mình có tờ giấy note"
+      },
+      "choices": {
+        "0": {
+          "label": "quỹ trả tiền lót chuột in logo xịn ($40)",
+          "reply": "lót chuột có logo. t sắp khóc"
+        },
+        "1": {
+          "label": "tụi mình thắng bằng giấy note. chất riêng đó",
+          "reply": "clan giấy note. mãi là cửa dưới"
+        }
+      }
+    },
+    "openSmurfs": {
+      "context": "{{vs}} đè bẹp bạn ở Open, hạng thấp nhất. Người chơi giỏi đôi khi lập clan mới để farm chiến thắng dễ ở đây (smurf). Than phiền công khai làm mất uy tín; bỏ qua thì giữ được tên tuổi sạch sẽ.",
+      "say": {
+        "0": "{{vs}} là smurf. 100%",
+        "1": "ba đứa bên đó xài chung config tâm ngắm",
+        "2": "người mới gì mà giỏi vậy"
+      },
+      "choices": {
+        "0": {
+          "label": "post lên forum giải",
+          "reply": "post thread rồi. tiêu đề “SMURF??”"
+        },
+        "1": {
+          "label": "bỏ qua. gặp lại tụi nó ở Main",
+          "reply": "main. ừ. ngay sau khi trúng số"
+        }
+      }
+    },
+    "playoffPush": {
+      "context": "Mùa giải sắp hết và bạn đang trong nhóm vào playoff. Trận tới, gặp {{nextVs}}, có thể quyết định tất cả. Clan ở vị trí này thường thêm một đêm tập.",
+      "say": {
+        "0": "playoff ngay trước mặt rồi",
+        "1": "trận tới gặp {{nextVs}}",
+        "2": "tuần này tập thêm ko?"
+      },
+      "choices": {
+        "0": {
+          "label": "thêm một đêm. 8h tất cả lên vent",
+          "reply": "vent lúc 8h. đặt báo thức rồi"
+        },
+        "1": {
+          "label": "nghỉ ngơi đi. tụi mình tập đủ rồi",
+          "reply": "đang nghỉ. nghỉ cực mạnh"
+        }
+      }
+    },
+    "cupRun": {
+      "context": "Bạn đã loại {{vs}} khỏi cup. Cup ngắn và điên rồ, và đi sâu thì có thêm uy tín và người xem.",
+      "say": {
+        "0": "đi sâu cup rồi ae ơi",
+        "1": "còn mấy vòng nữa mới được cầm cái gì lấp lánh"
+      },
+      "choices": {
+        "0": {
+          "label": "post nhánh đấu lên web",
+          "reply": "post rồi. tên tụi mình in ĐẬM"
+        },
+        "1": {
+          "label": "từng trận một",
+          "reply": "chán. đúng. chán"
+        }
+      }
+    },
+    "cupExit": {
+      "context": "{{vs}} đã loại bạn khỏi cup. Chẳng mất gì trên bảng xếp hạng, nhưng {{name}} để bụng chuyện này.",
+      "say": {
+        "0": "bị loại khỏi cup rồi",
+        "1": "t muốn có cái gif cúp cho web lắm"
+      },
+      "choices": {
+        "0": {
+          "label": "tháng sau có cup khác",
+          "reply": "ok. t vẫn làm gif. phòng khi"
+        },
+        "1": {
+          "label": "cup là buổi tập có nhánh đấu",
+          "reply": "...tập. ok"
+        }
+      }
+    },
+    "lanWin": {
+      "context": "Bạn đã thắng {{vs}} tại LAN. Thắng trực tiếp cảm giác lớn hơn: khán giả thật, bắt tay thật, không có cớ lag.",
+      "say": {
+        "0": "tụi mình thắng ở LAN",
+        "1": "có đứa đội khác hỏi sens của t",
+        "2": "t nói rồi. xong t quên mất nó là bao nhiêu"
+      },
+      "choices": {
+        "0": {
+          "label": "cả đội đi ăn tối, quỹ trả ($20)",
+          "reply": "burger. burger chuyên nghiệp nhất"
+        },
+        "1": {
+          "label": "qua bắt tay tụi nó đi. người ta để ý đó",
+          "reply": "bắt tay xong. chặt. chuyên nghiệp"
+        }
+      }
+    },
+    "lanLoss": {
+      "context": "{{vs}} đã thắng bạn tại LAN. Thua trực tiếp, sau bao nhiêu đường xá và tiền bạc, đau hơn nhiều; phòng khách sạn tối nay sẽ im ắng.",
+      "say": {
+        "0": "đi cả quãng đường tới đây để thua",
+        "1": "à. lái xe. xe của t",
+        "2": "mà khách sạn có hồ bơi"
+      },
+      "choices": {
+        "0": {
+          "label": "hồ bơi. ngay. ko phí chuyến này",
+          "reply": "thi nhảy bom. kỷ lục clan"
+        },
+        "1": {
+          "label": "xem lại demo trong phòng. mười phút, rồi hồ bơi",
+          "reply": "mười phút. t bấm giờ đấy"
+        }
+      }
+    },
+    "derbyWin": {
+      "context": "Bạn đã thắng {{vs}}, kình địch của bạn. Thắng kình địch có ý nghĩa hơn với clan; ăn mừng to cỡ nào sẽ quyết định mối thù nóng lên hay dịu đi.",
+      "say": {
+        "0": "thắng {{vs}} rồi",
+        "1": "t muốn in cái này lên áo"
+      },
+      "choices": {
+        "0": {
+          "label": "post bảng điểm lên #find-a-scrim",
+          "reply": "post rồi. tụi nó đang gõ. gõ nhiều lắm"
+        },
+        "1": {
+          "label": "nói gg và thật lòng",
+          "reply": "gg rồi. lịch sự. ghét từng giây"
+        }
+      }
+    },
+    "derbyLoss": {
+      "context": "Bạn thua {{vs}}, kình địch của bạn. {{name}} không ưa họ chút nào, và trận này là chuyện cá nhân.",
+      "say": {
+        "0": "bao nhiêu clan ko thua. lại thua {{vs}}",
+        "1": "bảng điểm còn chưa load xong tụi nó đã gõ “ez”",
+        "2": "t ghét chỗ này"
+      },
+      "choices": {
+        "0": {
+          "label": "lần sau thắng tụi nó. hứa",
+          "reply": "nhớ đấy nhé"
+        },
+        "1": {
+          "label": "chỉ là game. kệ cái “ez” đi",
+          "reply": "m nói thì ez. ez thật"
+        }
+      }
+    },
+    "rivalDm": {
+      "context": "{{name}} của {{newClan}}, một trong các kình địch, đang nhắn tin cho bạn. Bạn nói gì cũng sẽ bị chụp màn hình và chuyền tay: nó có thể làm mối thù nóng lên hoặc lắng xuống.",
+      "say": {
+        "0": "nghe nói tụi m đang tập à",
+        "1": "dễ thương ghê"
+      },
+      "choices": {
+        "0": {
+          "label": "gặp trên server",
+          "reply": "mang người đánh thay theo nhé. tụi m sẽ cần hai đứa"
+        },
+        "1": {
+          "label": "chúc mùa này may mắn. thật lòng",
+          "reply": "...cảm ơn? lạ ghê. ok"
+        }
+      }
+    },
+    "rivalCurse": {
+      "context": "{{vs}} thắng bạn mọi lần gặp nhau. Thành tích như vậy ám vào đầu người chơi, và phá được nó sẽ là chuyện lớn.",
+      "say": {
+        "0": "gặp {{vs}}: 0 thắng, thua sạch",
+        "1": "chắc tụi nó vào đầu t rồi",
+        "2": "chắc chắn luôn. ở miễn phí trong đầu t"
+      },
+      "choices": {
+        "0": {
+          "label": "làm hẳn một chiến thuật riêng cho tụi nó",
+          "reply": "nguyên một chiến thuật. cho tụi nó. thù riêng"
+        },
+        "1": {
+          "label": "chỉ là một clan thôi. đừng để tụi nó ám nữa",
+          "reply": "...ok. đòi lại cái đầu"
+        }
+      }
+    },
+    "rivalScrimAsk": {
+      "context": "{{name}} của {{newClan}}, một clan kình địch, đang rủ scrim công khai. Thời đó, scrim với kình địch nghĩa là để lộ chiến thuật; từ chối thì có thể bị coi là sợ.",
+      "say": {
+        "0": "tối nay scrim ko? 5v5 server tụi m",
+        "1": "trừ khi tụi m sợ lol"
+      },
+      "choices": {
+        "0": {
+          "label": "tụi t ko scrim với kình địch. gặp ở giải",
+          "reply": "sợ. ghi nhận. chụp màn hình rồi"
+        },
+        "1": {
+          "label": "hết mùa đi, đánh cho vui",
+          "reply": "cho vui? lạ ghê. ok"
+        }
+      }
+    },
+    "kickedSeesLoss": {
+      "context": "{{name}}, người đã rời clan bạn trong hằn học và giờ chơi cho {{newClan}}, đã thấy trận thua {{us}}-{{them}} của bạn. Trả lời thì mối thù còn sống; im lặng thì nó nguội dần.",
+      "say": {
+        "0": "{{us}}-{{them}} lol",
+        "1": "tiếc ghê. hồi trước tụi m có đứa entry ngon lắm"
+      },
+      "choices": {
+        "0": {
+          "label": "tụi t ổn. ngồi dự bị bên đó sướng ko",
+          "reply": "lol. gặp ở giải"
+        },
+        "1": {
+          "label": "seen rồi kệ",
+          "reply": "* {{name}} đặt away: “bận làm người đúng”"
+        }
+      }
+    },
+    "theirStarRespect": {
+      "context": "{{name}}, người chơi hay nhất của {{vs}} tối nay ({{k}} kill), đang nhắn cho bạn sau trận thua. Cách bạn trả lời quyết định clan họ nhìn clan bạn ra sao.",
+      "say": {
+        "0": "gg. tụi m trade tốt hơn tụi t",
+        "1": "{{k}} kill của t vô dụng lol"
+      },
+      "choices": {
+        "0": {
+          "label": "m là người chơi hay nhất server",
+          "reply": "thx. bảo awper bên m là t đang tới đấy"
+        },
+        "1": {
+          "label": "{{k}} kill mà vẫn thua. khổ ghê",
+          "reply": "wow. ok. hẹn mùa sau"
+        }
+      }
+    },
+    "lagExcuse": {
+      "context": "{{vs}} đang đổ tại lag cho trận thua {{us}}-{{them}}, công khai, ngay trong #find-a-scrim. Trả lời có thể khiến bạn trông lịch sự hoặc châm ngòi cãi nhau.",
+      "say": {
+        "0": "<{{vs}}> {{them}}-{{us}} trên server 200 ping. ừ. thắng hay lắm",
+        "1": "<{{vs}}> đánh lại trên server tử tế ko thì ko tính"
+      },
+      "choices": {
+        "0": {
+          "label": "gg. đánh ở server tụi m lúc nào cũng được",
+          "reply": "<{{vs}}> ...ok. có thể. để xem"
+        },
+        "1": {
+          "label": "bảng điểm làm gì có cột ping",
+          "reply": "<{{vs}}> có đấy nhưng thôi kệ"
+        },
+        "2": {
+          "label": "kệ đi",
+          "reply": "<{{vs}}> alo?? có ai ko??"
+        }
+      }
+    },
+    "theyTypedEz": {
+      "context": "{{vs}} đang ăn mừng chiến thắng {{them}}-{{us}} trong #find-a-scrim bằng một chữ “ez”. Trả lời là cho họ sự chú ý; im lặng mới là lịch sự.",
+      "say": {
+        "0": "<{{vs}}> {{them}}-{{us}}. ez",
+        "1": "<{{vs}}> nói thật là win free"
+      },
+      "choices": {
+        "0": {
+          "label": "ez tới lúc tái đấu thôi",
+          "reply": "<{{vs}}> lol để xem"
+        },
+        "1": {
+          "label": "gg",
+          "reply": "<{{vs}}> ...gg"
+        }
+      }
+    },
+    "lateStart": {
+      "context": "Admin {{league}} nói trận của bạn gặp {{vs}} bắt đầu trễ 20 phút. Thời đó, bắt đầu trễ bị cảnh cáo, và cảnh cáo được ghi vào hồ sơ clan. Nhận lỗi thì dễ; cãi lại thì mất uy tín.",
+      "say": {
+        "0": "[{{league}}] Trận của các bạn gặp {{vs}} bắt đầu trễ 20 phút so với lịch.",
+        "1": "[{{league}}] Đây là cảnh cáo. Cảnh cáo lặp lại sẽ được ghi vào hồ sơ clan."
+      },
+      "choices": {
+        "0": {
+          "label": "lỗi tụi t. sẽ ko tái diễn",
+          "reply": "[{{league}}] Đã ghi nhận. Cảm ơn các bạn đã phản hồi nhanh."
+        },
+        "1": {
+          "label": "{{vs}} trễ chứ ko phải tụi t",
+          "reply": "[{{league}}] Demo cho thấy điều ngược lại. Giữ nguyên cảnh cáo."
+        },
+        "2": {
+          "label": "quỹ mua router mới cho đứa mạng chậm nhất ($10)",
+          "reply": "[{{league}}] Chúng tôi không cần biết điều đó. Đã ghi nhận cảnh cáo."
+        }
+      }
+    },
+    "mapOfTheWeek": {
+      "context": "{{league}} đã công bố map tuần tới: {{nextMap}}. Clan nào hào hứng với map sẽ tới với sự chuẩn bị; những clan khác thì tới đâu hay tới đó.",
+      "say": {
+        "0": "[{{league}}] Map tuần tới: {{nextMap}}.",
+        "1": "[{{league}}] Server phải chạy config của giải. Chúc các clan may mắn."
+      },
+      "choices": {
+        "0": {
+          "label": "map của tụi mình. sẵn sàng rồi",
+          "reply": "[{{league}}] Đã nhận xác nhận."
+        },
+        "1": {
+          "label": "ok",
+          "reply": "[{{league}}] Đã nhận xác nhận."
+        }
+      }
+    },
+    "adminVolunteer": {
+      "context": "Admin {{league}} đang thiếu tình nguyện viên và nhờ clan bạn giúp xử lý khiếu nại. Không lương, chiếm những buổi tối clan muốn dành để tập, nhưng được giới CS nể trọng.",
+      "say": {
+        "0": "[{{league}}] Chúng tôi đang tìm admin tình nguyện cho phần còn lại của mùa giải.",
+        "1": "[{{league}}] Tên clan của các bạn đã được nhắc tới. Các bạn có quan tâm không?"
+      },
+      "choices": {
+        "0": {
+          "label": "ok, t bỏ ra vài buổi tối",
+          "reply": "[{{league}}] Chào mừng gia nhập. Bạn sẽ được cấp @ trong #league."
+        },
+        "1": {
+          "label": "giờ thì ko được, sorry",
+          "reply": "[{{league}}] Không sao. Hẹn mùa sau."
+        }
+      }
+    },
+    "fundBroke": {
+      "context": "Quỹ clan chỉ còn ${{fund}}. Quỹ trả tiền server game và Vent, và clan không trả nổi thì mất server. Hoặc có người góp tiền, hoặc vấn đề cứ nằm đó chờ.",
+      "say": {
+        "0": "quỹ còn ${{fund}}",
+        "1": "hóa đơn server tới trước ngày lãnh lương",
+        "2": "ý tưởng nào mà ko phải bán xe t ấy"
+      },
+      "choices": {
+        "0": {
+          "label": "mỗi đứa góp $5, tổng $20",
+          "reply": "gửi rồi. thẻ của mẹ t. mẹ biết. gần như biết"
+        },
+        "1": {
+          "label": "t tự bỏ $10",
+          "reply": "đúng chất đại ca"
+        },
+        "2": {
+          "label": "tuần sau tính",
+          "reply": "hóa đơn server gửi lời chào"
+        }
+      }
+    },
+    "fundFlush": {
+      "context": "Quỹ clan đang có ${{fund}}. Tiền nằm im thì chẳng làm gì, nhưng đó cũng là tiền dự phòng cho hóa đơn server và các chuyến đi LAN.",
+      "say": {
+        "0": "tụi mình có ${{fund}}",
+        "1": "giàu rồi",
+        "2": "mua bồn tắm nước nóng được ko"
+      },
+      "choices": {
+        "0": {
+          "label": "áo clan cho mỗi người ($40)",
+          "reply": "size xl. tất cả. một size cho mọi người"
+        },
+        "1": {
+          "label": "server game xịn hơn cho cả mùa ($50)",
+          "reply": "server mới. 8 ms. t cảm nhận được từng electron"
+        },
+        "2": {
+          "label": "để dành. đi LAN tốn tiền",
+          "reply": "có trách nhiệm. chán. đúng"
+        }
+      }
+    },
+    "merchMousepads": {
+      "context": "Clan có tiếng thời đó có đồ riêng: lót chuột, sticker, áo in logo. Phải bỏ tiền trước, nhưng khiến clan trông có tầm.",
+      "say": {
+        "0": "nghĩ thử xem. lót chuột clan",
+        "1": "logo ở góc. tinh tế",
+        "2": "hoặc to đùng. to cũng được"
+      },
+      "choices": {
+        "0": {
+          "label": "đặt mười cái ($35)",
+          "reply": "đặt rồi. ship sáu tuần. hình như đi bằng thuyền"
+        },
+        "1": {
+          "label": "khi nào vô địch cái gì đã",
+          "reply": "đã mở khóa động lực"
+        }
+      }
+    },
+    "shopShoutout": {
+      "context": "Chủ một tiệm máy tính nhỏ thấy {{clan}} trên trang của giải và đề nghị trả $15 nếu bạn cảm ơn tiệm trên web clan. Tiền ít, nhưng vẫn là tiền; vài người chơi thấy vậy hơi rẻ tiền.",
+      "say": {
+        "0": "chào. mình là chủ megabyte mike's, tiệm pc cạnh trung tâm thương mại",
+        "1": "$15 nếu ghi “cảm ơn megabyte mike's” trên trang clan. một lần thôi"
+      },
+      "choices": {
+        "0": {
+          "label": "chốt ($15)",
+          "reply": "tuyệt. đứa cháu mình bảo các bạn “cũng được”. khen lắm đấy"
+        },
+        "1": {
+          "label": "thôi cảm ơn, web để sạch",
+          "reply": "ok. đổi ý thì lời đề nghị vẫn còn"
+        }
+      }
+    },
+    "ventSlots": {
+      "context": "Server Ventrilo của bạn chỉ có 8 slot, và bạn bè vào xem cứ bị đá ra. Clan gọi chiến thuật qua voice chat; server lớn hơn tốn một lần nâng cấp từ quỹ.",
+      "say": {
+        "0": "vent lại full rồi",
+        "1": "8 slot. tụi mình có 6 người mà 2 đứa là em trai của ai đó",
+        "2": "nâng lên 20 slot mất $12"
+      },
+      "choices": {
+        "0": {
+          "label": "nâng đi ($12)",
+          "reply": "20 slot. đủ chỗ cho mọi đứa em trai trong thành phố"
+        },
+        "1": {
+          "label": "kick mấy đứa em trai ra",
+          "reply": "xong. một đứa gọi t là dân camp. tổn thương"
+        }
+      }
+    },
+    "cafeBonus": {
+      "context": "Quán net tổ chức sự kiện đã cho clan bạn $40 vì kéo bạn bè tới chật quán. Bỏ vào quỹ thì trả được hóa đơn và các chuyến đi sau này; chia ra thì người chơi vui ngay bây giờ.",
+      "say": {
+        "0": "chủ quán net vừa cho tụi mình $40",
+        "1": "bảo tụi mình kéo được nhiều khách hơn cả pizza",
+        "2": "bỏ quỹ hay chia?"
+      },
+      "choices": {
+        "0": {
+          "label": "bỏ vào quỹ ($40)",
+          "reply": "vào quỹ. có trách nhiệm"
+        },
+        "1": {
+          "label": "chia đi. tự mua gì đó",
+          "reply": "$8 mỗi đứa. t mua lót chuột. loại xịn"
+        }
+      }
+    },
+    "shadyRep": {
+      "context": "Uy tín clan bạn lúc này đang mờ ám. Thời đó, như vậy nghĩa là ít đối tác scrim hơn và có thread nói về bạn trên forum. Muốn gỡ lại thì cần cư xử tốt mà mọi người nhìn thấy được.",
+      "say": {
+        "0": "hôm nay ba clan từ chối scrim",
+        "1": "một clan bảo “lol ko” rồi lại “ko”",
+        "2": "tụi mình có vấn đề uy tín rồi"
+      },
+      "choices": {
+        "0": {
+          "label": "lập thread xin lỗi công khai. ko bào chữa",
+          "reply": "post rồi. hai người bảo “respect”. khởi đầu vậy là được"
+        },
+        "1": {
+          "label": "ai quan tâm tụi nó nghĩ gì",
+          "reply": "* {{name}} đã đổi topic: “ai quan tâm (quan tâm chút xíu)”"
+        }
+      }
+    },
+    "upsetWin": {
+      "context": "Cuối cùng bạn cũng thắng {{vs}}, clan trước đây toàn bắt bài bạn, và {{name}} dẫn đầu với {{k}} kill. Những chiến thắng như vậy thay đổi cách clan nhìn nhận chính mình.",
+      "say": {
+        "0": "thắng {{vs}} rồi",
+        "1": "TỤI MÌNH thắng {{vs}}",
+        "2": "ai check xem server có crash rồi chọn bừa đội thắng ko"
+      },
+      "choices": {
+        "0": {
+          "label": "m gánh cả đội. toàn bộ là m",
+          "reply": "chủ yếu là t thật. cảm ơn đã để ý"
+        },
+        "1": {
+          "label": "giờ tụi mình là vậy đó. nhớ lấy",
+          "reply": "* Đã đổi topic: “tụi t thắng {{vs}}. tra đi”"
+        }
+      }
+    },
+    "hltvCrowd": {
+      "context": "Tối nay có hàng trăm người xem trận của bạn trên HLTV. Đông người xem mang lại uy tín và sự chú ý của nhà tài trợ, và vài người chơi bị khớp khi biết có người đang xem.",
+      "say": {
+        "0": "tối nay hltv đông người xem ghê",
+        "1": "có người trong chat gọi t là “đứa bá đạo”",
+        "2": "t ghi vào CV luôn"
+      },
+      "choices": {
+        "0": {
+          "label": "cảm ơn người xem trong bài tin tức",
+          "reply": "post rồi. có người reply “ai vậy”. kinh điển"
+        },
+        "1": {
+          "label": "chơi như ko ai xem",
+          "reply": "ko ai xem. trừ 400 người"
+        }
+      }
+    }
+  },
+  "mem": {
+    "ringerNeeded": {
+      "0": "Bạn bắt mình bỏ đám cưới để đánh trận",
+      "1": "Bạn bảo mình cứ vui đám cưới đi",
+      "2": "Bạn cho mình làm DJ đám cưới qua Vent"
+    },
+    "flashBug": {
+      "0": "Bạn bênh mình trong thread flash bug",
+      "1": "Bạn đòi xem demo vụ flash bug",
+      "2": "Bạn bảo mình thôi ném flash bug chỗ đó"
+    },
+    "newConfig": {
+      "2": "Bạn viết cho mọi người một config sạch"
+    },
+    "cafeClosing": {
+      "0": "Bạn trả tiền cho mình chơi một đêm ở quán net",
+      "2": "Bạn tìm cách chiêu mộ chủ quán net"
+    },
+    "steamSwitch": {
+      "0": "Bạn giúp mình sống sót qua vụ chuyển sang Steam",
+      "1": "Bạn mở buổi hỗ trợ Steam trên Vent"
+    },
+    "sourceOut": {
+      "1": "Bạn cho mình thử Source, cho vui",
+      "2": "Bạn dọa bất kỳ ai dám thử Source"
+    },
+    "tkApology": {
+      "other0": "Bạn cười cho qua vụ teamkill vì cả clan",
+      "1": "Bạn bảo mình coi chừng lúc xả đạn",
+      "other2": "Bạn trách mình chạy vào làn đạn"
+    },
+    "comebackHype": {
+      "0": "Bạn nói clan này không ai bỏ cuộc",
+      "1": "Bạn muốn lần sau khởi đầu tốt hơn"
+    },
+    "slumpTalk": {
+      "1": "Bạn hứa có chiến thuật mới lúc đang sa sút"
+    },
+    "starHumble": {
+      "1": "Bạn gọi mình là người hay nhất server"
+    },
+    "worstNight": {
+      "0": "Bạn đứng về phía mình sau một đêm tệ",
+      "1": "Bạn bắt mình đi xem lại demo của chính mình"
+    },
+    "clutchBrag": {
+      "0": "Bạn phong mình là vua clutch",
+      "2": "Bạn bảo pha clutch của mình là ăn may"
+    },
+    "openerHero": {
+      "0": "Bạn khen mấy kill mở màn của mình",
+      "1": "Bạn bảo mình chờ đồng đội trade"
+    },
+    "firstDeadAgain": {
+      "0": "Bạn nói mình đủ gan để vào đầu tiên",
+      "1": "Bạn bảo mình vào thứ hai một thời gian",
+      "2": "Bạn nói mình là vấn đề"
+    },
+    "hotHand": {
+      "0": "Bạn bảo mình gánh khi đang nóng tay"
+    },
+    "lostAim": {
+      "0": "Bạn cho mình nghỉ một đêm để lấy lại cảm giác",
+      "1": "Bạn vẫn cho mình đánh chính khi mình nghi ngờ bản thân",
+      "2": "Bạn chơi aim_map cùng mình"
+    },
+    "benchAnalyst": {
+      "0": "Bạn cho mình làm người soi demo của clan",
+      "1": "Bạn nói sắp tới lượt mình"
+    },
+    "awpEnvy": {
+      "0": "Bạn cho mình thử AWP",
+      "other0": "Bạn đem AWP của mình cho người khác cầm một trận scrim",
+      "1": "Bạn không cho mình cầm AWP",
+      "other1": "Bạn để AWP vẫn là của mình"
+    },
+    "anchorBored": {
+      "0": "Bạn gọi mình là anchor giỏi nhất giải",
+      "1": "Bạn đề nghị cho mình vị trí mới"
+    },
+    "lurkerAlone": {
+      "1": "Bạn bảo mình lurk gần đội hơn",
+      "2": "Bạn để mình tự canh thời điểm lurk"
+    },
+    "flashThanks": {
+      "0": "Bạn bắt cả clan cảm ơn mình vì mấy quả flash",
+      "1": "Bạn nói ném flash chỉ là việc phải làm"
+    },
+    "spotFeud": {
+      "0": "Bạn cho mình vị trí mình muốn",
+      "other0": "Bạn lấy vị trí của mình đưa cho người khác",
+      "1": "Bạn nói có người chơi vị trí của mình tốt hơn",
+      "other1": "Bạn nói mình chơi vị trí đó tốt hơn"
+    },
+    "duoRequest": {
+      "0": "Bạn cho mình đánh cặp ở B",
+      "other0": "Bạn ghép cặp mình ở B"
+    },
+    "ventInsult": {
+      "0": "Bạn đứng ra bênh mình trên Vent",
+      "other0": "Bạn bảo mình thôi chửi",
+      "1": "Bạn phớt lờ khi mình bị chửi"
+    },
+    "headsetDead": {
+      "0": "Bạn lấy quỹ mua tai nghe cho mình",
+      "2": "Bạn cho mình mượn tai nghe cũ"
+    },
+    "opticalMouse": {
+      "1": "Bạn bảo mình thử chuột mới trước đã"
+    },
+    "lcdDebate": {
+      "other0": "Bạn đứng về phía chống CRT",
+      "other1": "Bạn bênh CRT"
+    },
+    "examWeek": {
+      "0": "Bạn cho mình nghỉ một trận để ôn thi",
+      "1": "Bạn ép mình vừa thi vừa đánh",
+      "2": "Bạn rủ mình học cùng trên Vent"
+    },
+    "nightShift": {
+      "0": "Bạn sắp xếp theo ca đêm của mình",
+      "1": "Bạn bảo mình vẫn phải đi tập"
+    },
+    "newJob": {
+      "0": "Bạn ăn mừng công việc mới của mình",
+      "2": "Bạn đùa là mình có thể tài trợ cho clan"
+    },
+    "birthday": {
+      "0": "Bạn tặng quà sinh nhật cho mình",
+      "2": "Bạn suýt quên sinh nhật mình"
+    },
+    "schoolNight": {
+      "0": "Bạn bắt mình đi ngủ sau hiệp phụ"
+    },
+    "movingHouse": {
+      "0": "Bạn cho mình ngồi ngoài lúc chuyển nhà",
+      "1": "Bạn bắt mình ra quán net đánh lúc đang chuyển nhà"
+    },
+    "partnerUltimatum": {
+      "0": "Bạn đặt chuyện tình cảm của mình lên trước",
+      "1": "Bạn mời người yêu của mình vào Vent",
+      "2": "Bạn nói clan quan trọng hơn mọi thứ"
+    },
+    "lastSeasonTalk": {
+      "0": "Bạn hứa sẽ có cúp trước khi mình giải nghệ",
+      "1": "Bạn nói mình đọc trận giỏi nhất"
+    },
+    "teenProud": {
+      "0": "Bạn nói mình đang tiến bộ",
+      "1": "Bạn thách mình làm được ba lần"
+    },
+    "nicknameGiven": {
+      "0": "Bạn đặt biệt danh cho mình là bức tường",
+      "1": "Bạn đặt biệt danh cho mình là đồ ăn may"
+    },
+    "carriedClaim": {
+      "other0": "Bạn để người ta bảo mình được gánh",
+      "1": "Bạn mắng mình vì chửi đồng đội",
+      "other1": "Bạn bênh mình khi bị chửi"
+    },
+    "quietIdea": {
+      "0": "Bạn thử ý tưởng của mình",
+      "1": "Bạn gạt phăng ý tưởng của mình"
+    },
+    "demoHomework": {
+      "0": "Bạn coi trọng ghi chú demo của mình",
+      "1": "Bạn lờ đi ghi chú demo của mình"
+    },
+    "callsIgnored": {
+      "0": "Bạn ủng hộ cách gọi chiến thuật của mình trước mặt mọi người",
+      "1": "Bạn đổ lỗi cho cách gọi chiến thuật của mình"
+    },
+    "soundboard": {
+      "1": "Bạn cấm soundboard của mình",
+      "2": "Bạn cho mình giữ soundboard để mở khi thắng"
+    },
+    "wantMeHere": {
+      "0": "Bạn nói chỗ của mình là ở đây",
+      "1": "Bạn bảo mình phải tự giành chỗ",
+      "2": "Bạn bảo nếu muốn đi thì cứ nói"
+    },
+    "bestClan": {
+      "1": "Bạn nói clan giỏi là nhờ mình"
+    },
+    "neverAsked": {
+      "0": "Bạn hứa cho mình được góp tiếng nói",
+      "1": "Bạn nói bạn là người quyết định"
+    },
+    "pistolHero": {
+      "0": "Bạn cho mình làm chuyên gia round súng lục"
+    },
+    "headshotHabit": {
+      "0": "Bạn nhờ mình dạy cách đặt tâm"
+    },
+    "warmupRoutine": {
+      "0": "Bạn bắt buộc mọi người khởi động"
+    },
+    "skipPractice": {
+      "1": "Bạn thuyết phục được mình đi tập",
+      "2": "Bạn dọa lấy chỗ của mình vì bỏ tập"
+    },
+    "aimMapGrind": {
+      "0": "Bạn để ý mình cày aim",
+      "2": "Bạn bảo mình cho cổ tay nghỉ"
+    },
+    "benchVsCold": {
+      "0": "Bạn cho mình đánh chính thay người đang lạnh tay",
+      "1": "Bạn để mình ngồi dự bị",
+      "2": "Bạn hứa cho mình đánh chính nếu scrim tốt"
+    },
+    "stickyKeys": {
+      "0": "Bạn mua bàn phím mới cho mình"
+    },
+    "starTooGood": {
+      "0": "Bạn hứa cùng nhau lên hạng",
+      "1": "Bạn nói bạn sẽ rất tiếc nếu mất mình",
+      "2": "Bạn bảo mình muốn đi thì cứ đi"
+    },
+    "rageQuitPub": {
+      "0": "Bạn bảo mình hít thở sâu sau mỗi trận thua",
+      "2": "Bạn bảo mình ăn nói sạch sẽ trên server pub"
+    },
+    "showoffBhop": {
+      "1": "Bạn cấm nhảy bắn trong trận đấu"
+    },
+    "czRelease": {
+      "1": "Bạn cho mình chơi Condition Zero cho vui",
+      "2": "Bạn bảo mình gỡ Condition Zero đi"
+    },
+    "netcodePatch": {
+      "0": "Bạn đổ tại bản patch, không phải tại aim của mình",
+      "1": "Bạn bắt mình lên aim_map vì một bản patch"
+    },
+    "magicRates": {
+      "2": "Bạn đồng ý thử giả thuyết rate của mình"
+    },
+    "noDemo": {
+      "0": "Bạn bắt mọi người bind phím ghi demo"
+    },
+    "ventVsTeamspeak": {
+      "1": "Bạn giao voice chat của clan cho máy của mình"
+    },
+    "mircScript": {
+      "0": "Bạn cài script mIRC của mình lên bot clan",
+      "2": "Bạn gạt bỏ script mIRC của mình"
+    },
+    "findClanLurker": {
+      "0": "Bạn hỏi mình có chuyện gì thay vì quát",
+      "1": "Bạn bắt mình rời #findclan"
+    },
+    "siteRedesign": {
+      "0": "Bạn trả tiền host web cho mình",
+      "2": "Bạn nói chẳng ai đọc web clan"
+    },
+    "predictionLow": {
+      "0": "Bạn biến lời dự đoán thành mục tiêu"
+    },
+    "forumFlamewar": {
+      "1": "Bạn bảo mình thôi cãi nhau trên forum",
+      "2": "Bạn giúp mình kết thúc vụ flame war thật đẹp"
+    },
+    "fragMovie": {
+      "0": "Bạn ủng hộ frag movie của mình",
+      "1": "Bạn hoãn frag movie của mình"
+    },
+    "xfireHours": {
+      "2": "Bạn bảo mình tập cùng clan"
+    },
+    "myspaceTopEight": {
+      "other0": "Bạn bắt mình đổi Top 8 trên MySpace",
+      "other1": "Bạn bênh con mèo của mình"
+    },
+    "mrFifteen": {
+      "1": "Bạn bảo mình giữ sức trong MR15"
+    },
+    "mapPoolOut": {
+      "0": "Bạn giúp mình tìm chỗ đứng trên map mới"
+    },
+    "wallhackHunch": {
+      "1": "Bạn đổ tại cách peek của mình, không phải hack"
+    },
+    "customSkin": {
+      "1": "Bạn cho mình giữ skin AWP lửa"
+    },
+    "pausedRound": {
+      "0": "Bạn bảo mình rút dây điện thoại",
+      "1": "Bạn không trách mình vụ tạm dừng"
+    },
+    "dialUp": {
+      "0": "Bạn trả tiền mạng cho mình"
+    },
+    "crtOrLcd": {
+      "1": "Bạn ủng hộ mình mua màn LCD"
+    },
+    "demoReview": {
+      "0": "Bạn tổ chức một đêm xem lại demo"
+    },
+    "lunchBet": {
+      "0": "Bạn hứa sẽ thắng giúp mình vụ cá cược bữa trưa",
+      "1": "Bạn bảo mình đừng cá cược vào clan"
+    },
+    "betaStories": {
+      "0": "Bạn hỏi chuyện hồi beta ngày xưa"
+    },
+    "ircBanned": {
+      "0": "Bạn xin gỡ ban cho mình ở #league",
+      "1": "Bạn bắt mình chịu hết án ban kênh"
+    },
+    "blowoutWin": {
+      "0": "Bạn nói đêm đó mình đánh như dạy bài",
+      "1": "Bạn nói thắng đậm cũng chỉ như thắng 16-14"
+    },
+    "blowoutLoss": {
+      "1": "Bạn đưa clan về lại căn bản"
+    },
+    "oneRoundAway": {
+      "0": "Bạn nói thua sát là lỗi của cả đội",
+      "1": "Bạn bảo mình thôi chết đầu",
+      "2": "Bạn đổ lỗi cho mình vì trận thua sát"
+    },
+    "overtimeWin": {
+      "0": "Bạn gọi đó là đêm đỉnh nhất mùa",
+      "1": "Bạn muốn lần sau thắng luôn khỏi cần hiệp phụ"
+    },
+    "pistolKing": {
+      "0": "Bạn phong mình là vua glock"
+    },
+    "pistolsLost": {
+      "0": "Bạn đồng ý một đêm tập súng lục"
+    },
+    "gotAced": {
+      "0": "Bạn động viên mình sau khi bị ace",
+      "1": "Bạn hứa sẽ stack site đó"
+    },
+    "clutchMachine": {
+      "0": "Bạn khen mấy pha clutch của mình",
+      "1": "Bạn bảo mình thôi làm người sống cuối"
+    },
+    "theirClutches": {
+      "0": "Bạn đặt luật: hơn người thì đi cùng nhau"
+    },
+    "winStreak": {
+      "1": "Bạn nhắc mình đừng có tự mãn"
+    },
+    "lastPlace": {
+      "0": "Bạn hứa cách làm mới khi đang bét bảng"
+    },
+    "midTable": {
+      "1": "Bạn để mình chọn tập gì"
+    },
+    "relegationFear": {
+      "0": "Bạn đưa ra kế hoạch trụ hạng cho mình",
+      "1": "Bạn hứa sẽ ở bên nhau nếu xuống hạng"
+    },
+    "playoffPush": {
+      "0": "Bạn gọi thêm một buổi tập cho playoff"
+    },
+    "cupExit": {
+      "0": "Bạn hứa tháng sau có cup khác"
+    },
+    "lanLoss": {
+      "1": "Bạn cùng mình xem lại trận thua ở LAN"
+    },
+    "derbyLoss": {
+      "0": "Bạn hứa lần sau sẽ thắng {{vs}}"
+    },
+    "rivalCurse": {
+      "0": "Bạn hứa làm một chiến thuật riêng cho {{vs}}"
+    },
+    "upsetWin": {
+      "0": "Bạn nói mình gánh trận thắng bất ngờ đó"
+    },
+    "hltvCrowd": {
+      "1": "Bạn bảo mình kệ đám đông"
+    }
+  },
+  "chat": {
+    "wonParty": {
+      "0": "{{vs}} đang khóc trên forum tụi nó rồi",
+      "1": "ko có ảnh là ko có thật",
+      "2": "lưu vào bảng điểm rồi. đóng khung. làm hình nền"
+    },
+    "lostQuiet": {
+      "0": "...",
+      "1": "ừ. ngủ một giấc đã. thứ 4 tập"
+    },
+    "steamDown": {
+      "0": "steam lại sập",
+      "1": "tính năng đó. rèn nhân cách",
+      "2": "nhân cách t rèn xong rồi cảm ơn"
+    },
+    "ventPassword": {
+      "0": "đứa nào đổi pass vent",
+      "1": "nó ở trong topic. lúc nào cũng ở trong topic"
+    },
+    "hltvWatchers": {
+      "0": "tối nay có người xem tụi mình trên hltv",
+      "1": "con chào mẹ"
+    },
+    "mapPoolMoan": {
+      "0": "t ghét {{map}}",
+      "1": "map nào m cũng nói vậy"
+    },
+    "scrimFinder": {
+      "0": "5v5 nuke server tụi t, cần 1 ringer, ko smurf",
+      "1": "ai cũng được, map nào cũng được, giờ nào cũng được. pls"
+    },
+    "overtimeNerves": {
+      "0": "tay t vẫn còn run từ hiệp phụ",
+      "1": "tay t hết run rồi. giờ tê luôn. vậy có tốt hơn ko"
+    },
+    "starRelax": {
+      "0": "{{k}} kill mà mẹ t vẫn hỏi làm bài tập chưa",
+      "1": "làm chưa?"
+    },
+    "worstJoke": {
+      "0": "{{k}}-{{d}}. màn hình t tắt suốt trận",
+      "1": "thật hả?",
+      "2": "giờ thì tắt thật"
+    },
+    "clutchReplay": {
+      "0": "t vẫn còn run vì pha clutch đó",
+      "1": "m ngân nga trên vent suốt round",
+      "2": "bài nhạc clutch của t. đừng hỏi"
+    },
+    "benchSnacks": {
+      "0": "ngồi xem căng thẳng ghê. ăn hết nguyên bịch snack",
+      "1": "lần sau mang đủ cho cả đội"
+    },
+    "vetBack": {
+      "0": "hồi 1.3 làm gì có khói",
+      "1": "1.3 có khói mà",
+      "2": "có nhưng tụi t ko XÀI. khác nhau đấy"
+    },
+    "jokerHomework": {
+      "0": "có ai biết cosin là gì ko",
+      "1": "cô ruột của sin"
+    },
+    "awperSpot": {
+      "0": "t muốn chỗ awp mới",
+      "1": "m có 6 chỗ awp rồi",
+      "2": "t muốn 7"
+    },
+    "entryCount": {
+      "0": "tối nay t chết đầu bao nhiêu lần. đừng trả lời",
+      "1": "ok"
+    },
+    "sleepyChat": {
+      "0": "mấy giờ rồi",
+      "1": "giờ đi ngủ",
+      "2": "giờ làm một ván pub"
+    },
+    "hotFormMood": {
+      "0": "không khí clan dạo này",
+      "1": "hoàn hảo. đừng nói gở"
+    },
+    "lowMoodChat": {
+      "0": "mỗi t thấy vậy hay cả lũ chán hết rồi",
+      "1": "ko chán. mệt. khác nhau. vẫn tập nhé"
+    },
+    "mousepadTalk": {
+      "0": "lót chuột mới. to bằng cái bàn t",
+      "1": "bàn m to cỡ nào",
+      "2": "giờ nó là cái lót chuột"
+    },
+    "nameChange": {
+      "0": "đang tính đổi tên",
+      "1": "thành gì",
+      "2": "y vậy mà có xX hai bên"
+    },
+    "headsetEcho": {
+      "0": "mic ai bị vọng trên vent",
+      "1": "t đấy. t trong nhà tắm. ở đây yên hơn"
+    },
+    "parentsCall": {
+      "0": "brb ăn cơm",
+      "1": "m nói câu đó từ round 3. giờ round 22 rồi"
+    },
+    "cleanSheet": {
+      "0": "{{us}}-{{them}}. vậy mà cũng gọi là trận à",
+      "1": "khiêm tốn đi",
+      "2": "t khiêm tốn được {{them}} round rồi"
+    },
+    "blowoutLoss": {
+      "0": "{{us}}-{{them}}. coi như chưa có gì xảy ra được ko",
+      "1": "ko. thứ 4 xem lại demo"
+    },
+    "aceCall": {
+      "0": "t vừa ace à",
+      "1": "m vừa ace",
+      "2": "đưa lên web. lên banner. mãi mãi"
+    },
+    "tkJoke": {
+      "0": "tối nay 2 teamkill. giờ mình đánh ffa à",
+      "1": "chỉ thứ 4 thôi"
+    },
+    "pistolsLost": {
+      "0": "lại thua cả hai round pistol",
+      "1": "pistol là tung đồng xu. đồng xu của mình bị nguyền"
+    },
+    "closeOne": {
+      "0": "{{us}}-{{them}}. tim t ko chịu nổi mấy trận này",
+      "1": "m mới tầm 30",
+      "2": "đúng. tim t già rồi"
+    },
+    "quietGg": {
+      "0": "gg",
+      "1": "nói rồi kìa! đứa ít nói lên tiếng rồi!"
+    },
+    "fanMoment": {
+      "0": "clan này là phần t thích nhất trong tuần",
+      "1": "sến. t cũng vậy"
+    },
+    "practiceNote": {
+      "0": "thứ 4 tập. 8h tối. đủ mặt",
+      "1": "8h30 được ko",
+      "2": "8h được"
+    },
+    "crosshairTalk": {
+      "0": "mọi người xài tâm màu gì",
+      "1": "xanh lá. như tạo hóa sắp đặt",
+      "2": "hội cyan. nhìn rõ hơn"
+    },
+    "vetBackPain": {
+      "0": "ngồi cái ghế này 3 tiếng giờ lưng t kêu răng rắc",
+      "1": "cái ghế cũng kêu"
+    },
+    "streakWin": {
+      "0": "{{streak}} trận liền. giờ tụi mình là clan thật rồi",
+      "1": "tụi mình lúc nào cũng là clan thật. chỉ là toàn thua"
+    },
+    "teenCurfew": {
+      "0": "bố t bảo tối đi học là 11h tắt máy",
+      "1": "vậy thắng trước 10h59"
+    },
+    "hsCount": {
+      "0": "t được bao nhiêu headshot",
+      "1": "ít hơn m nghĩ, nhiều hơn m đáng"
+    },
+    "awperDrop": {
+      "0": "eco sau ai drop súng cho t với",
+      "1": "drop súng? round trước t ném cho m nguyên quả FLASH đấy"
+    },
+    "supportFlashed": {
+      "0": "đứa nào flash t ở round 9",
+      "1": "pop flash đó. cho địch. tại m nhìn"
+    },
+    "coldNight": {
+      "0": "aim t đi nghỉ mát rồi",
+      "1": "nó sẽ gửi bưu thiếp về"
+    },
+    "nervesBefore": {
+      "0": "đã run vì {{nextVs}} rồi",
+      "1": "còn sáu ngày nữa mà",
+      "2": "t thuộc dạng run sớm"
+    },
+    "lurkJoke": {
+      "0": "round 14 lurker của mình ở đâu",
+      "1": "vẫn đang lurk. cứu"
+    },
+    "czBotsJoke": {
+      "0": "chơi cz một tiếng. bị con bot tên Ringo chém dao",
+      "1": "Ringo còn giỏi hơn nửa hạng open"
+    },
+    "patchNotes": {
+      "0": "patch note ghi “sửa vài lỗi exploit”",
+      "1": "lỗi nào",
+      "2": "ko nói. đó chính là exploit"
+    },
+    "ratesArgument": {
+      "0": "cả trận rate t sai. updaterate có 20",
+      "1": "vậy là m chơi slideshow. hiểu vụ round 8 rồi"
+    },
+    "hltvLurkers": {
+      "0": "có người trong chat hltv bảo awper mình “cũng được”",
+      "1": "đóng khung"
+    },
+    "ventEcho": {
+      "0": "đứa nào bật loa trên vent. t nghe tiếng mình hai lần",
+      "1": "ko phải t",
+      "2": "lúc nào cũng là m"
+    },
+    "mircAway": {
+      "0": "* đặt away: “đang ăn” (từ 3 ngày trước)",
+      "1": "cái away đó còn già hơn cả clan mình"
+    },
+    "findRingerChan": {
+      "0": "tối nay đánh thay cho ai cũng được. awp hoặc rifle. 60 ping",
+      "1": "9h đánh thay cho tụi t được ko",
+      "2": "9h30 được. 9h t ăn cơm"
+    },
+    "pcwSpam": {
+      "0": "pcw 5o5 nuke/train srv tụi t, chỉ skill cao, ko gà, ko lag, ko than",
+      "1": "vậy là ko ai luôn"
+    },
+    "guestbookPost": {
+      "0": "{{vs}} ký sổ lưu bút web mình. chỉ ghi “ăn may”",
+      "1": "ăn may 16 lần. nhận"
+    },
+    "siteDown": {
+      "0": "web clan sập rồi",
+      "1": "hết băng thông. có đứa hotlink logo mình lên forum. nổi tiếng rồi"
+    },
+    "newsBlurb": {
+      "0": "fragwire viết một dòng về vụ tụi mình thắng {{vs}}",
+      "1": "một dòng thôi?",
+      "2": "dòng dài lắm"
+    },
+    "fragMovieSong": {
+      "0": "vote nhạc frag movie: rock hay techno",
+      "1": "techno. headshot nào cũng drop bass",
+      "2": "m được tuyển"
+    },
+    "xfireNudge": {
+      "0": "xfire báo m chơi cs lúc 4h sáng",
+      "1": "xfire là đồ mách lẻo"
+    },
+    "myspaceSong": {
+      "0": "myspace t giờ phát bài ca của clan",
+      "1": "mình có bài ca à?"
+    },
+    "lanCableHunt": {
+      "0": "đứa nào cầm dây lan dài của t",
+      "1": "cái màu xanh hả?",
+      "2": "t cầm cái xanh. đang dùng để chặn cửa sổ"
+    },
+    "cafeTea": {
+      "0": "quán net lên màn 85hz rồi",
+      "1": "mà trà đá vẫn dở"
+    },
+    "mr12Nostalgia": {
+      "0": "hồi mr12 thì trận này xong cả tiếng trước rồi",
+      "1": "hồi mr12 thì tụi mình thua cả tiếng trước rồi"
+    },
+    "mapPoolNews": {
+      "0": "[{{league}}] Nhắc nhở: danh sách map của mùa này đã đăng trên trang web. Không dùng map tự chế."
+    },
+    "ruleReminder": {
+      "0": "[{{league}}] Nhắc nhở: không tạm dừng, không cài bom im lặng, demo lưu 48 giờ, khiếu nại chỉ gửi admin."
+    },
+    "leagueSchedule": {
+      "0": "[{{league}}] Đã có lịch thi đấu các tuần. Các trận diễn ra lúc 21h chủ nhật, trừ khi hai đội cùng đồng ý giờ khác.",
+      "1": "Và đúng vậy, 21h theo múi giờ CỦA CÁC BẠN. Đừng hỏi nữa."
+    },
+    "smurfTalk": {
+      "0": "mùa này open toàn smurf",
+      "1": "hoặc tại mình gà. t chọn smurf"
+    },
+    "wallTalk": {
+      "0": "nó biết t ở đâu. round nào cũng biết",
+      "1": "round nào m cũng đứng một chỗ"
+    },
+    "sprayWar": {
+      "0": "có đứa xịt spray đè lên spray mình ở spawn T",
+      "1": "xịt CÁI GÌ",
+      "2": "hình em bé đang khóc. có tag mình trên đó"
+    },
+    "skinBan": {
+      "0": "[{{league}}] Không được dùng model và skin nhân vật tùy chỉnh trong trận đấu của giải. Chỉ dùng mặc định."
+    },
+    "dialupLag": {
+      "0": "em gái t nhấc máy điện thoại giữa round. t bị disconnect",
+      "1": "ở vài nước vậy là xử thua đấy"
+    },
+    "demoCorrupt": {
+      "0": "demo t có 0 kb",
+      "1": "m lại ghi cái menu chính rồi"
+    },
+    "lanFoodPlan": {
+      "0": "kế hoạch ăn uống ở lan: pizza, thêm pizza, một quả chuối cho khỏe",
+      "1": "t ăn chuối. vì đội"
+    },
+    "lanNerves": {
+      "0": "phòng lan ồn quá",
+      "1": "ko phải ồn, tim m đập đấy"
+    },
+    "qualifierBrackets": {
+      "0": "có nhánh đấu rồi",
+      "1": "vào bảng tử thần. lúc nào cũng bảng tử thần"
+    },
+    "tsVsVent": {
+      "0": "teamspeak ngon hơn vent",
+      "1": "nói lại lần nữa là ngồi dự bị",
+      "2": "vent ngon hơn teamspeak"
+    },
+    "netsplit": {
+      "0": "* netsplit: nửa kênh đã thoát",
+      "1": "còn có hai đứa. hai đứa ngon"
+    },
+    "predictionsUp": {
+      "0": "fragwire cho tụi mình 55% trước {{nextVs}}",
+      "1": "55. tụi mình là cửa trên. chưa bao giờ là điềm lành"
+    },
+    "cfgBackup": {
+      "0": "cài lại win. mất cfg rồi",
+      "1": "luật một: backup cfg. luật hai: backup cfg"
+    },
+    "pugAfter": {
+      "0": "xong vụ này làm ván pub ko?",
+      "1": "pub. dust2 32 người, server bật ff. như thú hoang"
+    },
+    "blowoutBanter": {
+      "0": "{{us}}-{{them}}. đó là trận đấu thật à",
+      "1": "khởi động có bảng điểm thôi"
+    },
+    "closeLossReplay": {
+      "0": "một round. MỘT",
+      "1": "t cứ tua lại round cuối trong đầu",
+      "2": "round cuối ổn mà. là cái round force trước đó"
+    },
+    "pistolsWonChat": {
+      "0": "round pistol là tiền free",
+      "1": "deagle one-tap. tụi mình là huyền thoại. huyền thoại nhỏ"
+    },
+    "pistolsLostChat": {
+      "0": "lại thua cả hai round pistol nữa",
+      "1": "cây usp ghét cá nhân t"
+    },
+    "acedChat": {
+      "0": "mình bị ace à",
+      "1": "bị ace rồi",
+      "2": "ổn ổn ổn"
+    },
+    "streakChat": {
+      "0": "{{streak}} trận liền. ai báo mẹ t với",
+      "1": "mẹ m đang trên vent. mẹ biết rồi"
+    },
+    "losingRunChat": {
+      "0": "chắc phải đổi tên clan",
+      "1": "vấn đề ko phải cái tên. là vụ retake b"
+    },
+    "lastPlaceChat": {
+      "0": "đáy bảng {{league}}. ngắm được cả thiên hạ",
+      "1": "chỉ còn đường đi lên. hoặc đi luôn. đi lên giùm"
+    },
+    "tableCheck": {
+      "0": "check bảng: tụi mình top 3",
+      "1": "đừng f5 nữa. chủ nhật mới cập nhật"
+    },
+    "goingUpChat": {
+      "0": "top 2 là tụi mình rời hạng {{division}}",
+      "1": "đi đâu",
+      "2": "lên. đi lên"
+    },
+    "cupRunChat": {
+      "0": "hành trình cup tiếp tục",
+      "1": "ko đứa nào được nói chữ chung kết. ko đứa nào"
+    },
+    "cupOutChat": {
+      "0": "bị loại khỏi cup",
+      "1": "thôi thì có thêm thời gian cho giải"
+    },
+    "lanSoda": {
+      "0": "lan có nước ngọt free",
+      "1": "ko free. tính trong lệ phí rồi",
+      "2": "vậy là t trả rồi. lon thứ ba"
+    },
+    "lanHotel": {
+      "0": "wifi khách sạn có một vạch",
+      "1": "tốt. đi ngủ. mai đánh"
+    },
+    "rivalForumFire": {
+      "0": "forum {{vs}} đang cháy",
+      "1": "đừng post. để nó cháy"
+    },
+    "rivalLossChat": {
+      "0": "thua {{vs}} là đau nhất",
+      "1": "/ignore cả clan tụi nó. tất cả"
+    },
+    "headToHead": {
+      "0": "tụi mình chưa bao giờ thắng {{vs}}",
+      "1": "CHƯA thắng thôi"
+    },
+    "grudgeLaugh": {
+      "0": "cá là đứa bị kick đang cười đấy",
+      "1": "kệ nó cười. nó cười như modem quay số"
+    },
+    "theirAwper": {
+      "0": "awper bên đó tối nay bá thật",
+      "1": "ghi lại chỗ nó đứng. do thám free mà"
+    },
+    "demoReminder": {
+      "0": "nhắc nhở: giữ demo 48 giờ sau mỗi trận của {{league}}"
+    },
+    "resultsPosted": {
+      "0": "kết quả tuần này lên web rồi",
+      "1": "trận của mình chưa có. mình thắng mà. làm ơn"
+    },
+    "accuseRule": {
+      "0": "nhắc nhở: ko tố công khai. khiếu nại gửi admin kèm demo",
+      "1": "thế tố riêng tư ở chỗ công khai thì sao",
+      "2": "đã cảnh cáo"
+    },
+    "scrimDefine": {
+      "0": "tìm scrim, dust2, tụi t trình ổn",
+      "1": "ổn là sao"
+    },
+    "scrimBeg": {
+      "0": "cần scrim pls",
+      "1": "pls"
+    },
+    "ringerAd": {
+      "0": "cần 1 người đánh thay tối nay, trình nào cũng được",
+      "1": "phải có mic. ko được thở vào mic"
+    },
+    "fundLowChat": {
+      "0": "quỹ còn ${{fund}}",
+      "1": "bằng tầm bốn cái pizza. hoặc một cái server"
+    },
+    "fundHighChat": {
+      "0": "tụi mình có tiền",
+      "1": "có tiền trả server. khác nhau đấy"
+    },
+    "realClan": {
+      "0": "có người trong #find-a-scrim bảo tụi mình là “clan thật”",
+      "1": "đóng khung"
+    },
+    "noScrims": {
+      "0": "ko ai muốn scrim với tụi mình",
+      "1": "uy tín tụi mình như vụ retake b. ko ổn lắm"
+    },
+    "overtimeAgain": {
+      "0": "lại hiệp phụ",
+      "1": "thua hiệp phụ nhiều tới mức nên bán vé"
+    },
+    "heartRate": {
+      "0": "trận thắng sát nhất mùa",
+      "1": "nhịp tim t lên 190",
+      "2": "tốt. nghĩa là m quan tâm"
+    },
+    "inviteFridge": {
+      "0": "lên được hạng {{division}}. hàng thật rồi",
+      "1": "tụi nó có nhà tài trợ. tụi mình có cái tủ lạnh"
+    },
+    "openSmurfChat": {
+      "0": "hạng open toàn smurf",
+      "1": "hoặc tụi mình gà. cả hai đều có thể đúng"
+    },
+    "clanAce": {
+      "0": "tối nay có ace",
+      "1": "của ai",
+      "2": "ko quan trọng. ace của clan. cả lũ cùng ace"
+    }
+  }
+}

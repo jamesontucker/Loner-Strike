@@ -5,8 +5,19 @@
     "bans": "Ban edilmiş oyunçular və IP-lər, həmçinin mute-lar",
     "rotation": "Xəritə dövrü, hər rejimin rotasiyası və seçilmiş xəritələr",
     "plugins": "«Modlar» səhifəsində özünüzün əlavə etdiyi plaginlər",
+    "creations": "Studiyalardakı silahlar, siniflər, məxluqlar və dalğalar (istifadə etdikləri modellər və səslərlə), Oyun rejimləri studiyasının qrafları və rejim ayarları, Plagin studiyasının mənbə kodu və Skin studiyasının skinləri",
     "content": "Əlavə etdiyiniz xəritələr, modellər və səslər, raund musiqisi və skinlər, GameBanana endirmələri. Oyununuz üçün özünüzün kopyaladığınız xəritələr Valve-unkulardan yalnız buradakı serverdə müqayisə üçün Valve faylları olanda ayırd edilir",
     "mods": "Quraşdırılmış rejimlər və əlavələr"
+  },
+  "toBuild": {
+    "title": "Yenidən yığılmalı rejimlər",
+    "build": "Yığ",
+    "building": "Yığılır…",
+    "built": "Yığıldı: {{name}}. İndi oynaya bilərsiniz.",
+    "done": "Yığıldı",
+    "failed": "{{name}} rejimində əvvəlcə düzəldilməli problemlər var. Onu Oyun rejimləri studiyasında açın.",
+    "studio": "Oyun rejimləri studiyasında aç",
+    "community": "İcmanı aç"
   },
   "prefsNote": "Tətbiq başlayanda yeniləmələri yoxlamaq, tətbiq bağlananda serverləri işlək saxlamaq, qoşulma və köməkçi bildirişləri. Telefon girişi, hansı oyunun seçildiyi və qovluqlar yox: onlar bu kompüterə aiddir.",
   "passwordsNote": "Konsol (RCON) parolu, giriş parolu, HLTV tamaşaçı parolu, Discord webhook-ları, sayt statusu tunelinin tokeni və ayar fayllarındakı parollar (server.cfg-dəki rcon_password və sv_password, users.ini-dəki admin parolları). Burada seçdiyiniz parolla kilidlənir və bərpa zamanı soruşulur.",

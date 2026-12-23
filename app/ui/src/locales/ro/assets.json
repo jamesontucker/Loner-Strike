@@ -142,5 +142,9 @@
   "textureCountMatchingMaps_few": "{{count}} texturi care se potrivesc cu „{{query}}” în hărți",
   "textureCountMatchingMaps_other": "{{count}} de texturi care se potrivesc cu „{{query}}” în hărți",
   "mapsScopeSuffix": " · texturi pe care hărțile le au în ele",
-  "andMore": "și încă {{count}}"
+  "andMore": "și încă {{count}}",
+  "no3d": "Calculatorul ăsta nu poate afișa 3D aici.",
+  "view3dStopped": "Vizualizarea 3D tot se oprește pe calculatorul ăsta. Munca ta e în siguranță.",
+  "tryAgain": "Încearcă din nou",
+  "resetView": "Resetează vizualizarea"
 }

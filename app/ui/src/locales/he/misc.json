@@ -111,24 +111,30 @@
   },
   "botCommands": {
     "title": "מה אפשר להגיד לבוטים",
-    "note": "כל ניסוח קרוב לאלה עובד, בצ'אט הקבוצה, כש\"הבוטים עונים לך\" פועל. מתחילים בשם של בוט כדי לבקש רק ממנו. כל בוט מחליט לפי האישיות שלו: אורב עלול להתעלם מקריאה, עשיר עשוי לקנות לך את ה־AWP, ורוב הזמן מישהו עונה.",
+    "note": "כל ניסוח קרוב לאלה (באנגלית) עובד, בצ'אט הקבוצה, כש\"הבוטים עונים לך\" פועל. כדי לבקש רק מבוט אחד, מתחילים בשם שלו. כשיש כמה אנשים, בוט שקראו לו בשם מקשיב למי שביקש אחרון, והשאר מתחלקים באופן שווה. כל בוט מחליט לפי האישיות שלו: אורב עלול להתעלם מקריאה, עשיר עשוי לקנות לך את ה־AWP, ורוב הזמן מישהו עונה.",
     "group": {
       "moving": "תנועה",
+      "time": "לכמה זמן",
+      "teamwork": "עבודת צוות",
       "buying": "קנייה",
       "grenades": "רימונים",
       "callouts": "קולאאוטים",
       "bomb": "הפצצה",
       "questions": "שאלות",
+      "games": "משחקים",
       "fun": "סתם בשביל הכיף"
     },
     "lines": {
-      "moving": "go b, rush a, split a, everyone mid, go b slow, fake b, fall back, watch flank, follow me, trade me, come here, wait here, nvm",
-      "buying": "eco, force, full buy, someone buy me an awp, drop me an ak, give me the bomb",
-      "grenades": "flash for me, flash long, smoke mid, nade them",
+      "moving": "follow me, go b, rush a, rotate, go b slow, fake b, fall back, watch flank, come here, wait here, wait for my go, be quiet, spread out, you go first, get out of my way, nvm",
+      "time": "hold b for 2 minutes, till the plant, rest of the round, till i say stop",
+      "teamwork": "trade me, boost me, cover me while i plant, don't peek wait for me, watch that door, hold your fire, he's low, protect Nap, let me clutch",
+      "buying": "eco, force, full buy, someone buy me an awp, drop me an ak, buy armor, pick up that gun, switch to your pistol, save your gun",
+      "grenades": "flash for me, can you guys flash the bomb site, smoke mid, buy flashes, flash b when we get to the tunnel",
       "callouts": "two long, awp mid, they're all b, bomb b, one short he's low",
-      "bomb": "plant b, plant here, go defuse, where's the bomb",
+      "bomb": "plant b, don't plant yet, give me the bomb, guard the bomb, go defuse, where's the bomb",
       "questions": "money?, what gun?, hp?, how many kills?, got armor?, how many left?, where are they?, where are you?, who has awp?, are they eco?",
-      "fun": "jump, crouch spam, spray that wall"
+      "games": "strat roulette, red light green light, simon says jump, knife fight me, race me to b, hide and seek, pistols only next round",
+      "fun": "copy me, do something crazy, conga line, be my bodyguards, shoot at the sky, throw your gun, disco, dance, roast me, spray that wall"
     }
   },
   "docs": {
@@ -270,6 +276,7 @@
     "notWorking": "לא עובד: {{reason}}",
     "silentMac": "אין צליל מהמיקרופון. לאפשר ל־Loner-Strike ב\"הגדרות המערכת > פרטיות ואבטחה > מיקרופון\", ואז לכבות ולהפעיל את זה שוב.",
     "silentWindows": "אין צליל מהמיקרופון. לבדוק שהוא לא מושתק, ושב־Windows מותר לאפליקציות להשתמש בו (\"הגדרות > פרטיות > מיקרופון\").",
+    "noMic": "לא נמצא מיקרופון במחשב הזה. אפשר לחבר מיקרופון (או אוזניות עם מיק), ואז לכבות ולהפעיל את זה שוב. עד אז, אפשר להקליד לבוטים את הפקודות.",
     "unsupported": "פקודות קוליות מהמיקרופון עובדות באפליקציות ל־Windows ול־Mac.",
     "noProgram": "העותק הזה של Loner-Strike לא כולל את תוכנת הקול. התקנה מחדש של האפליקציה אמורה לתקן את זה.",
     "key": "מקש לחיצה לדיבור",
@@ -291,7 +298,8 @@
     "askFirst": "להפעיל פקודות קוליות לבוטים? כל עוד מארחים משחק מ\"משחק\", Loner-Strike מקשיבה למיקרופון והופכת את מה שנאמר לטקסט במחשב הזה. שום צליל לא נשמר או נשלח לשום מקום, ורק הקול שלך מובן.",
     "askFirstPtt": "\"לחיצה לדיבור\" מוסיפה bind ל־userconfig.cfg שלך.",
     "askInstall": "קודם צריך את מודלי הדיבור ({{size}}), שמותקנים פעם אחת למחשב הזה ומשותפים עם הקול של השרתים שלך.",
-    "turnOn": "הפעלה"
+    "turnOn": "הפעלה",
+    "languageAndModel": "שפה ומודל דיבור"
   },
   "voiceChoice": {
     "language": "השפה שמדברים בה",
@@ -306,7 +314,9 @@
     "smallSlow": "במחשב הזה Small עלול לקחת כמה שניות לשמוע כל שורה. Base מהיר יותר.",
     "recommended": "מומלץ למחשב הזה",
     "downloaded": "הורד",
-    "notDownloaded": "יורד כשבוחרים"
+    "notDownloaded": "יורד כשבוחרים",
+    "baseShort": "מהיר, מתאים לרוב השחקנים",
+    "smallShort": "מדויק יותר, איטי בערך פי שלושה"
   },
   "files": {
     "parts_one": "חלק אחד",
@@ -407,6 +417,7 @@
     "stopRecPlain": "עצירת ההקלטה",
     "record": "הקלטת דמו",
     "more2": "עוד",
+    "controls": "שליטה במשחק",
     "chooseMap": "בחירת מפה",
     "changeMapBtn": "החלפת מפה",
     "cancel": "ביטול",
@@ -438,6 +449,8 @@
       "8": "מוזיקת משחקי וידאו, משדרת מאז 2003",
       "9": "להיטים משנות ה־2000",
       "10": "נו מטאל, מ־Korn ועד Linkin Park",
+      "11": "ראפ ו־R&B של שנות ה־2000, מתחנת ההיפ־הופ הפריזאית Generations",
+      "12": "R&B נוסטלגי משנות ה־90 וה־2000",
       "13": "אמביינט ודאונטמפו",
       "14": "טקסטורות אמביינט בלי ביט",
       "15": "היפ־הופ אינסטרומנטלי ופיוצ'ר סול",

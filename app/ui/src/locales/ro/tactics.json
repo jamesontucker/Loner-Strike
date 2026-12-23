@@ -1,0 +1,440 @@
+{
+  "pickMap": "Alege o hartă pentru care faci planuri",
+  "pickMapNote": "Hărți pe care boții știu să se descurce.",
+  "makePlans": "Fă planuri",
+  "noNavMaps": "Boții încă nu se descurcă pe niciuna dintre hărțile tale. Doctorul de hărți îi poate învăța una.",
+  "otherMap": "Altă hartă",
+  "couldntOpen": "Nu s-a putut deschide harta {{map}}",
+  "couldntLoad": "Nu s-au putut încărca planurile hărții.",
+  "reading": "Se citește harta {{map}}…",
+  "noNav": "Boții nu cunosc încă harta asta",
+  "noNavOne": "Boții au nevoie de un nav ca să se descurce pe o hartă înainte să poată urma planuri pe ea. Doctorul de hărți poate face unul.",
+  "openDoctor": "Deschide Doctorul de hărți",
+  "somewhere": "Loc fără nume",
+  "near": {
+    "site": "Lângă bombsite-ul {{site}}",
+    "t": "Lângă spawnul T",
+    "ct": "Lângă spawnul CT"
+  },
+  "noPlaces": "Nav-ul hărții n-are nume de locuri, așa că punctele primesc numele după ce e în apropiere.",
+  "addPlaces": "Numește locurile în Callout-uri",
+  "groupN": "Grupul {{n}}",
+  "unnamed": "Plan fără nume",
+  "newPlan": "Plan nou",
+  "newPlanButton": "Plan nou…",
+  "plansFull": "Planuri pe o hartă: maximum {{count}}.",
+  "modePlans_one": "+{{count}} plan pentru alt mod de joc",
+  "modePlans_few": "+{{count}} planuri pentru alte moduri de joc",
+  "modePlans_other": "+{{count}} de planuri pentru alte moduri de joc",
+  "modePlansInfo": "Planurile pentru părțile proprii ale unui mod (ca cei care caută la De-a v-ați ascunselea) se păstrează cum sunt.",
+  "everyone": "Toată lumea",
+  "parts": "Parte",
+  "tabs": {
+    "plans": "Planuri",
+    "book": "Caiet de tactici",
+    "throws": "Aruncări salvate"
+  },
+  "team": "Echipă",
+  "undo": "Anulează",
+  "redo": "Refă",
+  "skipped_one": "{{count}} linie din planurile hărții nu a putut fi citită. La salvare nu e inclusă.",
+  "skipped_few": "{{count}} linii din planurile hărții nu au putut fi citite. La salvare nu sunt incluse.",
+  "skipped_other": "{{count}} de linii din planurile hărții nu au putut fi citite. La salvare nu sunt incluse.",
+  "newer": "Planurile astea au fost făcute cu un Loner-Strike mai nou. Setările pe care versiunea asta nu le cunoaște se păstrează cum sunt.",
+  "bots_one": "{{count}} bot",
+  "bots_few": "{{count}} boți",
+  "bots_other": "{{count}} de boți",
+  "whenShort": {
+    "any": "Orice rundă",
+    "pistol": "Pistol",
+    "broke": "Fără bani"
+  },
+  "start": {
+    "t": "Încă niciun plan T",
+    "ct": "Încă niciun plan CT",
+    "text": "Pornește de la unul gata făcut, ca un split sau un rush, apoi trage-i punctele unde vrei."
+  },
+  "newTitle": {
+    "t": "Plan T nou",
+    "ct": "Plan CT nou"
+  },
+  "whichSite": "Care bombsite?",
+  "placing": "Dă click unde merge grupul {{group}} mai departe. Esc anulează.",
+  "mapHint": "Trage un punct ca să-l muți. Trage harta ca să te uiți în jur, rotița pentru zoom.",
+  "madeToo": "S-au făcut și: {{plans}}. Se termină cu unul dintre ele.",
+  "removeAsk": "Elimini „{{plan}}”?",
+  "saving": "Se salvează…",
+  "saved": "Salvat. Boții îl folosesc de runda următoare.",
+  "couldntSave": "Nu s-au putut salva planurile.",
+  "savedWhere": "Salvate cu harta",
+  "saveInfo": "Planurile se păstrează cu harta, așa că sunt în backupuri și merg cu ea când copiezi harta pe un server.",
+  "test": "Testează…",
+  "testNote": "Boții îți joacă planurile în Simulatorul de hărți și vezi cât de des câștigă",
+  "testSaves": "Salvează, apoi boții îți joacă planurile în Simulatorul de hărți",
+  "setting": "Cât de des folosesc boții planurile…",
+  "settingNote": "„Boții folosesc tactici” pe pagina Boți",
+  "toServers": "Copiază pe serverele tale…",
+  "toServersNote": "Pe pagina Hărți: alege harta, apoi „Copiază pe un server”",
+  "record_one": "Runde câștigate până acum: {{won}} din {{count}}.",
+  "record_few": "Runde câștigate până acum: {{won}} din {{count}}.",
+  "record_other": "Runde câștigate până acum: {{won}} din {{count}}.",
+  "shared": {
+    "found_one": "Harta a venit cu {{count}} plan: {{names}}. Boții îl folosesc doar dacă îl adaugi.",
+    "found_few": "Harta a venit cu {{count}} planuri: {{names}}. Boții le folosesc doar dacă le adaugi.",
+    "found_other": "Harta a venit cu {{count}} de planuri: {{names}}. Boții le folosesc doar dacă le adaugi.",
+    "add": "Adaugă la planurile mele",
+    "addMenu_one": "Adaugă planul care a venit cu harta",
+    "addMenu_few": "Adaugă cele {{count}} planuri care au venit cu harta",
+    "addMenu_other": "Adaugă cele {{count}} de planuri care au venit cu harta",
+    "adding": "Se adaugă…",
+    "added_one": "Adăugat. Boții îl folosesc de runda următoare.",
+    "added_few": "Adăugate. Boții le folosesc de runda următoare.",
+    "added_other": "Adăugate. Boții le folosesc de runda următoare.",
+    "full_one": "{{count}} plan nu a fost adăugat: o hartă poate avea maximum {{max}}.",
+    "full_few": "{{count}} planuri nu au fost adăugate: o hartă poate avea maximum {{max}}.",
+    "full_other": "{{count}} de planuri nu au fost adăugate: o hartă poate avea maximum {{max}}."
+  },
+  "planSettings": "Setările planului",
+  "planName": "Numele planului",
+  "sayIt": "Spune numele într-un joc și echipa ta îl execută.",
+  "useIt": "Folosește-l",
+  "when": {
+    "any": "Orice rundă",
+    "pistol": "Runde de pistol",
+    "broke": "Fără bani"
+  },
+  "howOften": "Cât de des",
+  "often": {
+    "rarely": "Rar",
+    "normal": "Normal",
+    "often": "Des",
+    "never": "Doar când e cerut"
+  },
+  "more": "Mai mult",
+  "moreSet": "E ceva setat aici",
+  "duplicate": "Duplică",
+  "removePlan": "Elimină planul",
+  "remove": "Elimină",
+  "buy": "Cumpărare",
+  "buys": {
+    "any": "Ca de obicei",
+    "save": "Save",
+    "force": "Cumpără oricum"
+  },
+  "extras": "Boți în plus",
+  "extrasInfo": "Unde merg boții când echipa e mai mare decât planul.",
+  "extrasBy": {
+    "auto": "Cum vor ei",
+    "big": "La cel mai mare grup",
+    "even": "Repartizați egal",
+    "free": "Joacă pe cont propriu"
+  },
+  "min": "Echipa minimă",
+  "minInfo": "Planul nu e folosit dacă echipa are mai puțini jucători decât atât.",
+  "limit": "De câte ori pe repriză",
+  "limitInfo": "De câte ori e folosit cel mult înainte de schimbarea părților.",
+  "noLimit": "Fără limită",
+  "deadline": "Renunță după",
+  "deadlineInfo": "Dacă echipa nu a pornit spre intrare până la momentul ăsta, joacă planul următor sau pe cont propriu.",
+  "none": "Niciodată",
+  "secs": "s",
+  "otherwise": "Apoi joacă",
+  "otherwiseNone": "Pe cont propriu",
+  "finish": "Se termină cu",
+  "finishInfo": "Planul e doar începutul rundei. La finalul lui, boții aleg unul dintre astea în funcție de ce au văzut.",
+  "modes": "Moduri de joc",
+  "modesInfo": "Niciunul ales: orice mod normal. Într-un mod care se joacă altfel, T și CT sunt părțile lui: la De-a v-ați ascunselea cei care se ascund (T) și cei care caută (CT), la Jailbreak deținuții (T) și gardienii (CT), la Base Builder constructorii (CT, ultimul punct e locul unde construiesc), la Ultima rezistență apărătorii (CT), la Zombie Plague oamenii (CT). Battle Royale: oricare parte; fiecare grup e locul de aterizare al unei echipe, apoi traseul ei de loot.",
+  "addGroup": "Adaugă un grup",
+  "groupsFull": "Grupuri: maximum {{count}}",
+  "groupName": "Numele grupului",
+  "howMany": "Câți boți în grupul {{group}}",
+  "fewer": "Mai puțini în grupul {{group}}",
+  "moreIn": "Mai mulți în grupul {{group}}",
+  "removeGroup": "Elimină grupul",
+  "addStop": "Adaugă un punct",
+  "stopsFull": "Maximum {{count}}",
+  "clickMap": "Dă click pe hartă…",
+  "removeStop": "Elimină punctul {{n}}",
+  "doAt": "La {{place}}",
+  "throwAt": "Aruncă la {{place}}",
+  "acts": {
+    "go": "Continuă",
+    "wait": "Așteaptă-i pe toți",
+    "hold": "Ține poziția aici",
+    "end": "Intră"
+  },
+  "noThrow": "Fără aruncare",
+  "nades": {
+    "flash": "Flash",
+    "smoke": "Smoke",
+    "he": "Grenadă HE"
+  },
+  "goneThrow": "O aruncare eliminată",
+  "savedThrows": "Aruncări salvate",
+  "who": "Potrivit pentru",
+  "whoInfo": "Botul care se pricepe cel mai bine primește sarcina.",
+  "kinds": {
+    "any": "Oricine",
+    "awp": "AWPer",
+    "entry": "Entry fragger",
+    "support": "Support",
+    "lurk": "Lurker",
+    "bomb": "Cel cu bomba",
+    "caller": "Caller",
+    "anchor": "Anchor",
+    "rotator": "Rotator"
+  },
+  "job": "Sarcină",
+  "jobs": {
+    "any": "Niciuna",
+    "entry": "Intră primul",
+    "trade": "Dă trade la kill-uri",
+    "flank": "Flanchează",
+    "bait": "Atrage atenția",
+    "alive": "Rămâne în viață"
+  },
+  "gun": "Armă",
+  "gunInfo": "Ce încearcă să cumpere, dacă își permit.",
+  "guns": {
+    "any": "Cum vor ei",
+    "awp": "AWP",
+    "rifle": "Pușcă",
+    "smg": "SMG",
+    "cheap": "Armă ieftină",
+    "save": "Strânge bani"
+  },
+  "bot": "Numele botului",
+  "botInfo": "Un bot anume primește sarcina asta când e în echipă.",
+  "anyone": "Oricine",
+  "pri": "Când sunt puțini",
+  "priInfo": "Ce grupuri se umplu primele când echipa e mai mică decât planul.",
+  "pris": {
+    "1": "Se umple primul",
+    "5": "Normal",
+    "9": "Se umple ultimul"
+  },
+  "need": "Niciodată gol",
+  "needInfo": "Dacă botul lui moare, preia altul",
+  "quiet": "Merg pe shift",
+  "knife": "Aleargă cu cuțitul scos",
+  "knifeInfo": "Până dau de cineva",
+  "stay": "Nu rotesc niciodată",
+  "stayInfo": "Rămân pe loc când bomba e plantată în altă parte",
+  "post": "După plant",
+  "postInfoT": "Pozițiile pe care le țin după ce bomba e plantată.",
+  "postInfoCt": "Unde se strâng după ce bomba e plantată, înainte să intre împreună.",
+  "addSpot": "Adaugă o poziție",
+  "removeSpot": "Elimină poziția {{n}}",
+  "postSpotOf": "După plant, poziția {{n}} a grupului {{group}}",
+  "stopOf": "Punctul {{n}} al grupului {{group}}",
+  "startOf": "De unde pornește grupul {{group}}",
+  "onContact": "Aruncă atunci când apar inamicii",
+  "waitFor": "Așteaptă",
+  "waits": {
+    "all": "Pe toată lumea",
+    "group": "Un grup",
+    "for": "Un timp",
+    "until": "Până la un moment"
+  },
+  "theGroup": "Grup",
+  "howLong": "Cât timp",
+  "leaveBy": "Pleacă la",
+  "leaveByInfo": "Momentul din rundă când merg mai departe, chiar dacă ar ține mai mult.",
+  "intoRound": "Timpul din rundă",
+  "goEarly": "Pleacă mai devreme la",
+  "ends": {
+    "contact": "Un inamic văzut",
+    "kill": "Un kill",
+    "smoke": "Un smoke aterizat"
+  },
+  "facing": "Privire",
+  "faces": {
+    "auto": "De unde vin inamicii",
+    "0": "Dreapta (est)",
+    "45": "Sus-dreapta",
+    "90": "Sus (nord)",
+    "135": "Sus-stânga",
+    "180": "Stânga (vest)",
+    "225": "Jos-stânga",
+    "270": "Jos (sud)",
+    "315": "Jos-dreapta"
+  },
+  "floor": "Etaj",
+  "floors": {
+    "low": "Jos",
+    "mid": "Mijloc",
+    "top": "Sus"
+  },
+  "problem": {
+    "noName": "Planul are nevoie de un nume cu litere sau cifre.",
+    "sameName": "Alt plan al echipei ăsteia are numele ăsta.",
+    "noWay": "Boții nu pot ajunge aici de la punctul de dinainte. Vor folosi cel mai apropiat loc la care pot ajunge sau îl vor sări."
+  },
+  "playPlan": "Rulează planul",
+  "playAgain": "Rulează din nou",
+  "keepPlaying": "Continuă",
+  "pause": "Pauză",
+  "timeline": "Timpul din rundă",
+  "log": {
+    "running": "Rulează planul {{plan}}.",
+    "ready": "Toată lumea e gata. Intrăm.",
+    "flash": "{{group}}: dăm flash",
+    "smoke": "{{group}}: dăm smoke",
+    "he": "{{group}}: aruncăm grenada",
+    "hold": "{{group}}: ținem aici"
+  },
+  "templates": {
+    "blank": {
+      "name": "Plan gol",
+      "text": "Un grup și un punct"
+    },
+    "rush": {
+      "name": "Rush",
+      "text": "Toată lumea intră deodată, după un flash"
+    },
+    "execute": {
+      "name": "Execute",
+      "text": "Smoke, flash, apoi intrare cu trade din spate"
+    },
+    "split": {
+      "name": "Split",
+      "text": "Două grupuri lovesc site-ul din două părți"
+    },
+    "default": {
+      "name": "Default",
+      "text": "Echipa se răsfiră, apoi alege cum termină"
+    },
+    "fake": {
+      "name": "Fake",
+      "text": "Gălăgie pe un site, atacul pe celălalt"
+    },
+    "contact": {
+      "name": "Contact",
+      "text": "Se furișează pe shift, intră când sunt văzuți"
+    },
+    "pick": {
+      "name": "Pick si intram",
+      "text": "AWP-ul ia un kill, apoi intră toți"
+    },
+    "eco": {
+      "name": "Eco rush",
+      "text": "Un rush ieftin pentru când n-ai bani"
+    },
+    "antieco": {
+      "name": "Anti-eco",
+      "text": "Perechi care dau trade, contra unei echipe fără bani"
+    },
+    "postplant": {
+      "name": "Plantam si tinem",
+      "text": "Iei site-ul, apoi îl ții de la distanță"
+    },
+    "212": {
+      "name": "2-1-2",
+      "text": "Doi pe fiecare site, unul pe mid"
+    },
+    "32": {
+      "name": "3-2",
+      "text": "Trei pe un site, doi pe celălalt"
+    },
+    "stack": {
+      "name": "Stack",
+      "text": "Aproape toată lumea pe un site"
+    },
+    "push": {
+      "name": "Push si retragere",
+      "text": "Le ieși în cale devreme, apoi ții site-ul"
+    },
+    "retake": {
+      "name": "Hold si retake",
+      "text": "Țin site-ul, apoi se strâng și fac retake împreună"
+    },
+    "ecostack": {
+      "name": "Eco stack",
+      "text": "Toți pe un site când n-ai bani"
+    }
+  },
+  "book": {
+    "title": {
+      "t": "Caietul de tactici T",
+      "ct": "Caietul de tactici CT"
+    },
+    "intro": "Ce plan rulează în ce rundă. Lasă o parte goală și aleg boții.",
+    "none": "Fă întâi niște planuri, apoi spune aici pentru ce runde sunt.",
+    "slot": {
+      "pistol": "Runda de pistol",
+      "won": "După pistol câștigat",
+      "lost": "După pistol pierdut",
+      "gun": "Runde cu arme",
+      "slump": "După câteva înfrângeri",
+      "last": "Ultima rundă din repriză"
+    },
+    "info": {
+      "pistol": "Prima rundă din fiecare repriză.",
+      "won": "Runda de după o rundă de pistol câștigată.",
+      "lost": "Runda de după o rundă de pistol pierdută.",
+      "gun": "Orice altă rundă în care sunt bani de cumpărat.",
+      "slump": "Când echipa tot pierde.",
+      "last": "Ultima rundă înainte de schimbarea părților."
+    },
+    "auto": "Aleg boții.",
+    "normal": "O rundă normală, fără plan",
+    "gone": "{{plan}} (eliminat)",
+    "add": "Alege un plan",
+    "another": "Adaugă încă unul",
+    "how": "Cum merg rundele cu arme",
+    "order": "În ordine",
+    "mix": "Amestecat",
+    "planN": "Planul {{n}}",
+    "up": "Mută planul {{n}} în sus",
+    "down": "Mută planul {{n}} în jos",
+    "remove": "Scoate planul {{n}}",
+    "full": "Linii: maximum {{count}}"
+  },
+  "throws": {
+    "none": "Încă nicio aruncare salvată pe harta asta.",
+    "fromTo": "{{from}} spre {{to}}",
+    "how": {
+      "duck": "ghemuit",
+      "jump": "din săritură",
+      "run": "din fugă"
+    },
+    "used_one": "în {{count}} plan",
+    "used_few": "în {{count}} planuri",
+    "used_other": "în {{count}} de planuri",
+    "removeOne": "Elimină {{name}}",
+    "rename": "Redenumește",
+    "renameOne": "Redenumește {{name}}",
+    "newName": "Nume nou",
+    "badName": "Dă-i un nume cu litere sau cifre.",
+    "sameName": "Altă aruncare salvată are numele ăsta.",
+    "removeAsk_one": "{{count}} plan folosește „{{name}}”. O elimini și de acolo?",
+    "removeAsk_few": "{{count}} planuri folosesc „{{name}}”. O elimini și din ele?",
+    "removeAsk_other": "{{count}} de planuri folosesc „{{name}}”. O elimini și din ele?",
+    "howTo": "Cum salvezi o aruncare",
+    "step1": "Joacă pe {{map}} și aruncă o grenadă unde vrei.",
+    "step2": "Imediat după, scrie /savethrow și un nume, ca /savethrow smoke mid.",
+    "step3": "Apare aici și în lista de aruncări a fiecărui plan."
+  },
+  "groups": {
+    "Rush": "Rush",
+    "Entry": "Entry",
+    "Support": "Support",
+    "Bomb": "Bomba",
+    "First way": "Drumul 1",
+    "Second way": "Drumul 2",
+    "Mid": "Mid",
+    "Lurker": "Lurker",
+    "Fake": "Fake",
+    "Hit": "Atac",
+    "Everyone": "Toți",
+    "AWP": "AWP",
+    "Others": "Restul",
+    "First": "Primii",
+    "Behind": "În spate",
+    "First site": "Primul site",
+    "Other site": "Celălalt site",
+    "Stack": "Stack",
+    "Anchor": "Anchor",
+    "Push": "Push"
+  }
+}

@@ -116,6 +116,8 @@
   "moved": "Ko‘chirildi",
   "nameOn": "{{name}} yoqiq",
   "nameOff": "{{name}} o‘chiq",
+  "turningOn": "Yoqilmoqda: {{name}}…",
+  "turningOff": "O‘chirilmoqda: {{name}}…",
   "byAuthor": "muallif: {{author}}",
   "nextMapNote": "Ovoz o‘zgarishlari keyingi kartadan boshlanadi.",
   "turning": {

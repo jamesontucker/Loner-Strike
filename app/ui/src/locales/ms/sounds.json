@@ -112,6 +112,8 @@
   "moved": "Dipindahkan",
   "nameOn": "{{name}} hidup",
   "nameOff": "{{name}} mati",
+  "turningOn": "Menghidupkan {{name}}…",
+  "turningOff": "Mematikan {{name}}…",
   "byAuthor": "oleh {{author}}",
   "nextMapNote": "Perubahan bunyi bermula pada map seterusnya.",
   "turning": {

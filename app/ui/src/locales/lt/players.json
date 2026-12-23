@@ -36,7 +36,7 @@
   "banNote": {
     "lift": "Adminas arba savininkas gali jį atšaukti skiltyje „Moderavimas > Banai“.",
     "liftYou": "Gali jį atšaukti skiltyje „Moderavimas > Banai“.",
-    "timed": "Laikinas banas taip pat baigiasi, jei žaidimas ar serveris paleidžiamas iš naujo."
+    "timedKept": "Banas išlieka po paleidimų iš naujo ir atnaujinimų: kol programa Loner-Strike atidaryta, ji baną vėl uždeda."
   },
   "banning": "Baninama…",
   "bringing": "Atkeliama…",

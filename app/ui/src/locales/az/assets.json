@@ -134,5 +134,9 @@
   "textureCountMatchingMaps_one": "Xəritələrdə «{{query}}» ilə uyğun {{count}} tekstur",
   "textureCountMatchingMaps_other": "Xəritələrdə «{{query}}» ilə uyğun {{count}} tekstur",
   "mapsScopeSuffix": " · xəritələrin içində daşıdığı teksturlar",
-  "andMore": "və daha {{count}}"
+  "andMore": "və daha {{count}}",
+  "no3d": "Bu kompüter burada 3D göstərə bilmir.",
+  "view3dStopped": "3D görünüş bu kompüterdə tez-tez dayanır. İşiniz təhlükəsizdir.",
+  "tryAgain": "Yenidən cəhd et",
+  "resetView": "Görünüşü sıfırla"
 }

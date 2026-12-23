@@ -34,6 +34,7 @@
     "acceptedAnInvite": "Przyjęto zaproszenie",
     "madeAnInviteForA": "Utworzono zaproszenie dla Moderatora",
     "typedInTheConsole": "Wpisano w konsoli: {{command}}",
+    "changedTheChatCommands": "Zmieniono komendy na czacie",
     "changedTheModesInThe": "Zmieniono tryby w głosowaniu na tryb",
     "changedA5v5Match": "Zmieniono mecz 5v5",
     "sent": "Wysłano: {{cmd}}",
@@ -52,7 +53,8 @@
     "mutedAPlayer": "Wyciszono gracza",
     "setFor": "Ustawiono {{cvar}} na {{value}} dla {{mode}}",
     "setTo": "Ustawiono {{cvar}} na {{value}}",
-    "changedAModeSetting": "Zmieniono ustawienie trybu"
+    "changedAModeSetting": "Zmieniono ustawienie trybu",
+    "madeAChange": "Wprowadzono zmianę"
   },
   "controlRoute": {
     "serviceUrl": "Service URL",
@@ -191,13 +193,13 @@
     "messages": "Wiadomości na czacie"
   },
   "shareListFor": {
-    "useTheSharedByThis": "Użyć listy „{{label}}” udostępnianej przez {{servers}}? Lista tego serwera zostanie zastąpiona.",
+    "useTheSharedByThis": "Używać listy „{{label}}” udostępnianej przez {{servers}}? Lista tego serwera zostanie zastąpiona ich listą.",
     "useTheSharedList": "Użyj wspólnej listy",
     "sAreReplacedWithThis": "Lista „{{label}}” serwera {{server}} zostanie zastąpiona listą tego serwera. Kontynuować?",
-    "shareThe": "Dziel listę „{{label}}”",
+    "shareThe": "Udostępnij „{{label}}”",
     "shareAcrossServers": "Dziel między serwerami",
-    "changesToTheHereAre": "Zmiany na liście „{{label}}” tutaj są kopiowane na zaznaczone serwery, a ich zmiany trafiają tutaj. Mody, pluginy i inne ustawienia zostają osobne.",
-    "tickTheServersToShare": "Zaznacz serwery, z którymi chcesz dzielić.",
+    "changesToTheHereAre": "Zmiany w „{{label}}” tutaj są kopiowane na zaznaczone serwery, a ich zmiany trafiają tutaj. Mody, pluginy i inne ustawienia zostają osobne.",
+    "tickTheServersToShare": "Zaznacz serwery, z którymi chcesz dzielić listę.",
     "sharedBy": "Dzielona przez: {{servers}}."
   },
   "timeAgo": {
@@ -211,14 +213,14 @@
     "hours_other": "{{count}} godziny temu"
   },
   "shareList": {
-    "nowShares": "{{name}} dzieli teraz listę „{{label}}”",
-    "sharingWith": "Dzielenie listy „{{label}}” z {{name}}…",
-    "keepsOwn": "{{name}} ma teraz własną listę „{{label}}”",
-    "stopping": "Kończenie dzielenia listy „{{list}}”…",
+    "nowShares": "Serwer {{name}} dzieli teraz listę „{{label}}”",
+    "sharingWith": "Udostępnianie listy „{{label}}” serwerowi {{name}}…",
+    "keepsOwn": "Serwer {{name}} ma teraz własną listę „{{label}}”",
+    "stopping": "Kończenie udostępniania listy „{{list}}”…",
     "stoppingWith": "Kończenie dzielenia listy „{{label}}” z {{name}}…",
-    "stopped": "Zakończono dzielenie listy „{{list}}”",
-    "nowSharingWith": "Lista „{{list}}” dzielona teraz z: {{servers}}",
-    "sharingBusy": "Dzielenie listy „{{list}}”…"
+    "stopped": "Zakończono udostępnianie listy „{{list}}”",
+    "nowSharingWith": "Lista „{{list}}” jest teraz wspólna z: {{servers}}",
+    "sharingBusy": "Udostępnianie listy „{{list}}”…"
   },
   "ago": {
     "justNow": "przed chwilą",

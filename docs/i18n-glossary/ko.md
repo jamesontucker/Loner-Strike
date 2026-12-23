@@ -354,3 +354,142 @@ Not translated because a safety hook blocks shell commands containing the SSH fo
   stray 엉뚱한 · loose indentation 들여쓰기가 어긋나요 · forward/native/public/const/case/switch/default kept.
 - Wave ranges: "{{from}}웨이브", "{{from}}웨이브부터", "{{from}}~{{to}}웨이브". Shortcut placeholders: "저장은 {{save}}",
   "{{mod}} 키를 누른 채" (no particle right after a key placeholder).
+
+## 2.0 terms
+
+Settled by the ko lead, 2026-12-21, from terms-2.0.md. Use these words everywhere (app, server.json,
+Studio nodes, loner_ko.txt, bot chat where it names them). Career and the parody names (leagues, World
+Cyber Gathering, clans, handles, cups, sponsors, sites, IRC channels) stay in Latin letters.
+
+Career, the mode and its pages:
+- Career → **Career** (name, never 커리어; a noun around it where grammar needs one: Career 모드, Career 시작, 내 Career)
+- Careers (list) → Career 목록 · New career → 새 Career
+- Home (tab) → 홈 · The week / Week → 이번 주 (tab) / 주 ({{n}}주 차, 다음 주)
+- Locker room → 라커룸 (the clan's IRC chat) · Team → 팀 · League → 리그 · Web → 웹
+- Career settings → Career 설정
+- Living world → 살아 있는 세계 (presets Focused / Lively / Full → 집중 / 활발 / 전체) · Custom world → 커스텀 세계
+
+Career concepts:
+- clan → 클랜 · clan member → 클랜원 (what 2000s Korean clans said) · clan tag → 클랜 태그 · clan fund → 클랜 자금 (chip in 자금을 보태다)
+- player (a Career clan member, player card) → 선수 (선수 카드); 플레이어 stays for game/server players
+- night → 밤 for the evening itself (오늘 밤, 그날 밤); as the calendar unit say what it is: 경기 / 스크림 / 컵 경기 / 휴식, or 일정 (다음 일정). Never 야간
+- match night → 리그 경기 · scrim → 스크림 (glossary) · cup match → 컵 경기 · rest night / free day → 휴식 / 쉬는 날
+- Play it / Watch / Let bots play → 직접 플레이 / 관전 / 봇에게 맡기기 (buttons 플레이 / 관전 / 봇에게 맡기기)
+- hidden server → 숨은 서버 (shipped)
+- Match simulation → 경기 시뮬레이션 (Quick / Light / Balanced / Full → 빠르게 / 가볍게 / 균형 / 전부)
+- Tryouts → 입단 테스트 (Korean clan word) · sign (a candidate) → 영입하다 · Transfers → 이적 · roster → 로스터 · roster lock → 로스터 마감
+- ringer → 용병 (what Korean clans call a one-night stand-in) · bench → 후보 (벤치에 앉다 in chat) · Tonight's five / starters → 오늘의 5명 / 선발
+- Captain / Coach (your role) → 주장 / 코치
+- caller / In-game leader (IGL) → 오더 / IGL (Korean esports: the shotcaller "오더", "오더를 내리다")
+- Entry, AWPer, Lurker, Support, Anchor → 엔트리 / AWPer / 러커 / 서포트 / 앵커 (CS2 Korean scene words; bot-people play style Lurker stays 뒤치기형)
+- morale / form / nerve → 사기 / 컨디션 / 멘탈 (form on fire / steady / a bit cold → 절정 / 안정 / 조금 저조)
+- Played together (chemistry) → 함께 뛴 시즌 (chemistry 호흡)
+- Scrim reputation → 스크림 평판
+- rival / Rival skill → 라이벌 / 상대 실력 (Gentle / Normal / Steep → 무난 / 보통 / 험난)
+- Consequences → 패배의 대가 (Relaxed / Standard / Hardcore → 느긋 / 표준 / 하드코어)
+- Pace → 진행 방식 (Your own pace / Real time → 내 속도대로 / 실시간)
+- Open, Main, Premier, Invite → kept English (division names)
+- playoffs / semifinal / final / table → 플레이오프 / 준결승 / 결승 / 순위표
+- Weekend cup / Regional cups → 주말 컵 / 지역 컵 · World Cyber Gathering kept
+- Hall of Fame / Legacy / finale → 명예의 전당 / 유산 / 마지막 시즌
+- Trophy cabinet / Scoreboards → 트로피 진열장 / 점수판 모음
+- Gear → 장비 · Away → 부재 · Make a player → 선수 만들기 (.lsplayer kept)
+- Co-op / officer → 협동 / 운영진 (클랜 운영진, as Korean clans said)
+
+Practice, tactics, reviews:
+- Practice → 연습 · Drills → 훈련 (Grenades 투척물 · Prefire 프리파이어 · Retakes 리테이크 · Aim & DM warmup 에임 & DM 워밍업 · Executes 엑시큐트)
+- Dry run → 동선 연습 · Practice match / sparring clan → 스파링 경기 / 스파링 상대 클랜 (keeps it apart from 스크림)
+- Lineup library / Jump throw key → 라인업 라이브러리 / 점프 투척 키 (lineup 라인업, as Korean CS players say)
+- Tactics (tool) → 전술 · plan / Playbook / Saved throws → 작전 / 플레이북 / 저장한 투척
+- Plan trail → 작전 동선 표시
+- Quick play → 빠른 플레이 · Match reviews / the coach → 경기 리뷰 / 코치
+- Quick bot test → 빠른 봇 테스트 · test range → 사격장
+
+Studios and creation (pattern of 게임 모드 / 크리처 / 플러그인 스튜디오):
+- Weapon Studio → 무기 스튜디오 · Class Studio → 클래스 스튜디오 · Skin Studio → 스킨 스튜디오
+- Weapons & items → 무기 & 아이템 · base weapon → 베이스 무기 · class → 클래스 (shipped)
+- power / ability → 파워 / 스킬 (a 스킬 is a key that fires up to 4 파워; Korean gamers say 스킬)
+- sticker / recolor → 스티커 / 색 변경
+- Mode balance / Bot people / Bot chat → 모드 밸런스 / 봇 인물 (shipped) / 봇 채팅
+
+Bots, voice, memory:
+- AI Conversation → **AI 대화** (shipped name, always)
+- Bot voices → 봇 음성 · voice pack / pack lines / live lines → 음성 팩 / 팩 대사 / 실시간 대사
+- Talk vs type → 음성 vs 채팅
+- Mic spammers → 마이크 테러범 (mic spam 마이크 테러, the Korean pub word)
+- Men and women → 남녀 비율 (share of women 여성 비율)
+- Memory / Bots remember you → 기억 / 봇이 나를 기억
+- Bot friends → 봇 친구
+- looks (Photo, Model, Voice) → 외형 (사진 / 모델 / 목소리)
+- AI & voice (server tab) → AI & 음성 (shipped)
+
+Overlay, sharing, devices:
+- Overlay / overlay key → 오버레이 / 오버레이 키 · In-game menu → 게임 내 메뉴
+- Phone page / Use on your phone → 휴대폰 패널 (shipped) / 휴대폰에서 사용
+- borderless window → 테두리 없는 창 (as Korean game settings say)
+- Share / share card → 공유 / 공유 카드 · Steam Deck controls → Steam Deck 조작
+
+Sidebar renamed in 2.0 (use these in ‘…’ menu paths everywhere):
+- Create (nav section.tools, was Tools) → 만들기 (the tools themselves stay 도구) · Get maps & more → 맵·콘텐츠 받기 · Get maps (button) → 맵 받기
+- Effects (was Fun & effects) → 효과 · Practice → 연습 · Match reviews → 경기 리뷰 · Your game → 내 게임
+- nav hub tabs Career / Play / Host / Create / Library / Community → Career / 플레이 / 호스팅 / 만들기 / 라이브러리 / 커뮤니티
+- Tools groups Studios / Test & fix / Map extras / Watch / Customize → 스튜디오 / 테스트 & 수정 / 맵 부가 기능 / 보기 / 꾸미기
+
+Added by the app-06 translator (Weapon Studio, Tactics, Skin Studio, settings):
+- Weapon Studio terms: power-up 파워업 · projectile 투사체 · split / child / Part only 분열 / 자식 / 부품 전용 · fuse 신관 · Alt fire 보조 발사 · spread 탄퍼짐 · clip / spare ammo 탄창 / 예비 탄약 · fire modes Semi/Auto/Burst/Pump/Bolt 단발/연사/점사/펌프/볼트 · Works like / base 작동 방식 / 베이스 무기 · logic graph / Weapon logic 로직 그래프 / 무기 로직 · Send to servers 서버로 보내기
+- Weapon events (node titles): On Weapon Fire 커스텀 무기 발사됨 · On Weapon Hit 커스텀 무기 명중함 · On Projectile Land 투사체 착지함 · Set Class 클래스 설정
+- Tactics: stop 지점 · spot (post-plant) 자리 · group 그룹 · templates 러시 / 엑시큐트 / 스플릿 / 디폴트 / 페이크 / 에코 러시 / 안티 에코 · force buy 포스 바이 · save 세이브 · flash/smoke/nade out "플래시 간다 / 연막 간다 / 수류탄 간다"
+- Skin Studio: tint / hue / color 틴트 / 색조 / 색 · recolor 색 변경 · Mirror (sticker) 좌우 반전 · slots First person / In hands / On the ground 1인칭 / 손에 든 모습 / 바닥 · Put in my game 내 게임에 넣기 · Take out 빼기 · Take off (server) 내리기
+- Settings: Jump to 바로 가기 · Downloads & features 다운로드 & 기능 · Reminders 미리 알림 · Quiet hours 방해 금지 시간 · Color vision 색각 · Export for any server 모든 서버용으로 내보내기 · Chat commands 채팅 명령어
+
+Added by the app-02 translator (Career settings, week, team, Living world):
+- Career fate: forfeit 몰수패 · no-show 불참 · Graveyard 묘지 · memorial 추모 페이지 · transfer file (.lscareer) 이전용 파일 (not 이전 파일, which reads as "previous file") · clan dies / dropped by the league 해체 / 퇴출 · badges Was Hardcore / Was Real time / Fell 전 하드코어 / 전 실시간 / 몰락 · The ultimate run 궁극의 도전
+- Calls: suggest a plan 작전 제안 · overrule 오더 뒤집기 · Your caller 오더 (the person; "{{name}} 님이 오더를 내려요") · timeout 작전 타임 · meetup 합류 · Dry run 동선 연습 · knows a plan 작전 숙련도
+- Clan: crest 엠블럼 (Crest & tag 엠블럼 & 태그) · jerseys 유니폼 · star (best player) 에이스 · poaching 선수 빼가기 · loyalty / pull 충성도 / 끌림 · Custom world badge 커스텀 · Scoreboards 점수판 모음 · Trophy cabinet 트로피 진열장 · Former members 전 클랜원 · earned looks 획득한 외형 · Gear shop 장비 상점 · PSU (chat) 파워
+- Time words: {{season}} {{year}} → "{{year}}년 {{season}}" · week N "N주 차" · Real-time match nights 리그 경기 요일 / 일정
+
+Added by the app-05 translator (2026-12-22):
+- off-night (Practice session counted for Career) → 개인 훈련 (Count as an off-night 개인 훈련으로 인정)
+- League admin bot lines ([{{league}}] …) in stiff 합쇼체 (-습니다), the only chat voice that uses it
+- Named bots → 이름 있는 봇 · Hobbies → 취미 · Mic spam (Looks section) → 마이크 테러 · Sound clips → 효과음 · By personality → 성격대로
+- radar (2.0 English for the overview tool's map picture) → 레이더 (레이더(오버뷰) where English adds "(overview)")
+- Jump to… (nav) → 바로 가기…
+
+Added by the app-03 translator (Bot chat page, Class Studio, coach, co-op, downloads):
+- Bot chat page: line / section / group 대사 / 섹션 / 그룹 · Loner-Strike's lines / your lines Loner-Strike 대사 / 내 대사 · condition 조건 · flag 플래그 · thread 스레드 · placeholder 자리 표시자 · "a person" (human) 사람 vs "someone" 누군가 in section names · condition ops is / isn't / at least / at most / above / below 일치 / 아님 / 이상 / 이하 / 초과 / 미만 ("{{what}}: {{value}} {{op}}")
+- Class Studio: ability 스킬 · cooldown (Ready again after) 재사용 대기시간 · Uses each life 목숨당 사용 횟수 · passive / Always on 항상 켜짐 (패시브 트리거) · ability menu 스킬 메뉴 · stock player 기본 플레이어 · effective health 유효 체력 · humans / zombies 인간 / 좀비
+- Coach: Coach (switch) 코치 · trade / traded 트레이드 / 트레이드됨 · first death 첫 데스 · opening duel 첫 교전 · rounds that turned it 판도를 바꾼 라운드 · buys full / save / force / pistol 풀 바이 / 세이브 / 포스 / 권총 · half-time kinds Working / Hurting you / Next half 잘 통함 / 발목 잡음 / 후반에
+- Co-op: co-op night 협동 경기 · ready check 준비 확인 · off-night 개인 훈련 · Clans you play in 내가 뛰는 클랜 · Join a friend's clan 친구 클랜 참가 · My player 내 선수 · rival curve 상대 실력 곡선 · binding (vote) 구속력
+- Downloads: speech model 음성 인식 모델 · order model 명령 모델 · phrase matcher 문구 매칭 · Talk to the bots 봇에게 말하기 (shipped) · written line 미리 써 둔 대사 · Light / Full / Base / Small / Big 라이트 / 풀 / 기본 / 소형 / 대형
+- Practice drills: drill 훈련 · Build a drill 훈련 만들기 · New (Home note tag) 새 소식
+- Steam Deck (Steam's Korean UI): Edit Layout 레이아웃 편집 · Radial Menu 방사형 메뉴 · Keyboard (WASD) and Mouse 키보드 (WASD) 및 마우스 · View button 보기 버튼 · back buttons 뒷면 버튼
+- Map editor 2.0 (app-04): invalid solid → 잘못된 솔리드 · Triangulate → 삼각 분할 · portal / leaf → 포털 / 리프 · Background pictures → 배경 이미지
+- Terrain tool → 지형 (Create / Sculpt / Paint → 생성 / 다듬기 / 칠하기; Raise / Lower / Flatten / Smooth / Noise / Walkable → 올리기 / 내리기 / 평탄화 / 부드럽게 / 노이즈 / 걷기 가능; Falloff 감쇠; heightmap 높이맵; Paint by slope 경사별로 칠하기)
+- Surf ramp (Ramp tool) → 서핑 램프 (램프) · decal → 데칼 · sky box → 스카이박스 · texture lights → 텍스처 조명 · path corner → 경로 지점 (as shipped creatures: path_corner 지점) · compile profile / switch → 컴파일 프로필 / 스위치
+- Quick bot test panel: Timings → 이동 시간 · heat map / hot spot → 히트맵 / 핫스팟 · stuck spots → 끼인 곳 · Weapon test → 무기 테스트 (Time to kill 킬 소요 시간 · Win share 승률)
+- Locker room IRC client lines: topic changed → "* 토픽 변경: “…”" · has quit → "* X 님 퇴장 (…)" · left #chan → "* X 님 #chan 퇴장 (…)" · is now known as → "* X 님 닉 변경: …" · sets mode → "* X 님 모드 변경: …" (lead: the one style for all files; away "* X 님 자리 비움: …", netsplit "* 넷스플릿: …"; /me actions -ㅁ endings) · fx chips "{{who}}의 호감도 상승/하락", "{{who}}의 사기 상승/하락"
+
+Added by the app-01 translator (bots voice/memory/friends, Career site, league, news, tryouts):
+- Player stats (Career cards, bot friends): Aim 에임 · Reflexes 반응 속도 · Nerve 멘탈 · Teamwork 팀워크 · Utility 유틸리티 · Aggression 공격성 (lead: 유틸리티 everywhere, incl. leagueEditor.stat.utility)
+- Bot voices: live lines 실시간 대사 · pack lines 팩 대사 · voice model 음성 모델 · Runs on 실행 장치 · Mic spammers 마이크 테러범 · soundboard 사운드보드 · sound clip 효과음
+- Bot memory: memory / moment 기억 / 순간 · Forget / Forget me / Clear all 잊게 하기 / 나를 잊게 하기 / 모두 지우기 · nickname 별명 · bad memory 나쁜 기억 · fade 잊힘
+- Bot friends: bring / Always bring 데려오기 / 항상 데려오기 · Met in a game / Made / After a real player 게임에서 만남 / 직접 만듦 / 실제 플레이어 기반 · Sits out 쉬는 선수 · Send home 돌려보내기
+- Career clan site: shoutbox 한줄 게시판 · your clan's website 우리 클랜 홈페이지 · hit counter 방문자 카운터 · "Best viewed in 1024x768" 1024x768 해상도에 최적화 · LAN CAFE (generic banner) PC방
+- Chat voice: "the boss" (clanmates about the player) 클장 · Career news headlines in headline style ("{{w}}, … 승리.") with no particle right after a clan name
+- Scores followed by a particle: add 스코어 ("{{us}}-{{them}} 스코어로"), never "{{us}}-{{them}}로"
+
+Added by the rust-01 translator (server.json 2.0 messages):
+- Cheating claim (moreLeague) → 핵 의혹 (제기) · map veto (errors) → 맵 밴 · trip to the LAN → 원정; its cost → 여비 (as career:worlds.short ships) · transfer approach → 접촉 (as career:morePeople.tx ships 접촉하기; validator fix, not 영입 제안) · Career lineup (who plays tonight) → 라인업 as the app finals (UI title stays 오늘의 5명) · default first tier "Division 1" → 1부
+- gamelimits fence → 울타리 (as servers:serverDetails ships) · Play voice (setting name in messages) → ‘봇에게 말하기’ · Steam "Verify integrity of game files" → ‘게임 파일 무결성 확인’
+- Terrain/compile budget rows: Brushes 브러시 · Faces 면 · Planes 평면 · Clipnodes (collision) 클립노드 (충돌) · Leaves (visibility) 리프 (가시성) · Marksurfaces 마크서피스; info_compile_parameters field names (Map (BSP), Brushes (CSG), Normal) stay English (FGD)
+
+Added by the nodes-01 / game-01 translator (2026-12-22):
+- Weapon Studio event nodes (lead: 커스텀 무기 발사됨 / 커스텀 무기 명중함 so they differ from shipped 무기 발사함): On Alt Fire 보조 발사됨 · On Projectile Touch / Bounce 투사체 닿음 / 투사체 튕김 · On Weapon Reload / Equip / Kill 커스텀 무기 재장전함 / 커스텀 무기 꺼냄 / 커스텀 무기로 처치함 · On Item Used 아이템 사용함 · On Custom Weapon Bought 커스텀 무기 구매됨 · Get Held Custom Weapon 든 커스텀 무기 · Take Custom Weapon 커스텀 무기 빼앗기 · Open Weapons Menu 무기 메뉴 열기 · pocket (carried item) 소지품
+- Class nodes: On Class Chosen 클래스 선택됨 · On Ability Used 스킬 사용함 · Use Ability 스킬 사용 · Reset Ability Cooldown 스킬 쿨다운 초기화 (nodes keep shipped 쿨다운) · Ability N 스킬 N · Open Class Menu 클래스 메뉴 열기
+- Power names (nodes, match weapons:bh.*): Slow 감속 · Freeze 얼리기 · Burn 화상 · Poison 중독 · Mark 표시 · Knockback 넉백 · Heal 회복 · Speed 이동 속도 · Shield 실드 · Damage boost 대미지 증가 · Invisible 투명 · Gravity 중력 · Double jump 더블 점프 · Wall climb 벽 타기 · Jetpack 제트팩 · Apply / Clear Power 파워 적용 / 파워 해제 · By (power source) 가해자
+- Map hint spots: Hint Spot 힌트 지점 · Base spot 기지 위치 · Bot Say 봇 말하기 · Jail nodes 간수장 됨 / 명령 내려짐 / 반란자 지정됨 / 프리킬 발생함 / 감방 열림 / 명령 내리기
+- Game option values: Men and women 남녀 비율 (모두 남자|대부분 남자|여자 조금|반반|모두 여자) · Talk vs type 음성 vs 채팅 (항상 채팅|대부분 채팅|가끔 음성|공방처럼|대부분 음성|항상 음성) · Show what voice heard 알아들은 말 표시 · mode groups Weapon only 단일 무기 · Movement 무빙 · More modes 기타 모드
+
+Added by the botchat-01 translator (bot chat):
+- Jailbreak chat uses loner_ko.txt words: 간수장 / 간수 / 죄수 / 감방 / 링 / 프리데이 / 마지막 요청 / 시몬 가라사대 / 무궁화 꽃이 피었습니다 / 숨바꼭질 / 프리킬; KOS → 사살 대상, rebel → 반란자 (a phrase the player must type, like "simon says", stays English: orders/ko.ini maps no Jailbreak order) · pug / gather → 픽업 게임 (lead; not 클랜전) · unfriend (bot friends) → 친삭 · locker {said}/{ask} framed as "니가 그랬지: {said}" / "이거 함: {ask}" (English arrives from code) · 2005 hobby lines localized where a Korean equivalent exists (myspace → 싸이/일촌, limewire → 소리바다/당나귀, deviantart → 디씨, anime con → 코믹월드)
+- (lead) pickup game (#pickup, PUG) → 픽업 게임 everywhere; 공방 stays the pub server

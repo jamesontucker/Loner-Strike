@@ -1,0 +1,54 @@
+{
+  "controls": {
+    "title": "Steam Deck vadība",
+    "summary": "Iestati aizmugurējās pogas Loner-Strike izvēlnēm, balsij un pirkšanai.",
+    "where": "Režīmā Game Mode atver Counter-Strike savā bibliotēkā, izvēlies kontroliera ikonu, tad Edit Layout. Ja tavā izkārtojumā vēl nav tastatūras taustiņu, sāc no Steam veidnes Keyboard (WASD) and Mouse. Tad iestati šīs pogas, pārējās atstāj:",
+    "button": "Poga",
+    "key": "Taustiņš",
+    "does": "Ko tā dara",
+    "rows": {
+      "l4": {
+        "button": "L4 (aizmugurē, augšā pa kreisi)",
+        "key": "F3",
+        "does": "Loner-Strike izvēlne: režīmi, kartes, boti, mačs"
+      },
+      "r4": {
+        "button": "R4 (aizmugurē, augšā pa labi)",
+        "key": "F4",
+        "does": "Ātrā izvēlne"
+      },
+      "l5": {
+        "button": "L5 (aizmugurē, apakšā pa kreisi)",
+        "key": "K",
+        "does": "Turi, lai runātu balsī"
+      },
+      "r5": {
+        "button": "R5 (aizmugurē, apakšā pa labi)",
+        "key": "B",
+        "does": "Pirkšanas izvēlne"
+      },
+      "dpad": {
+        "button": "D-pad augšup, pa labi, lejup, pa kreisi",
+        "key": "1 2 3 4",
+        "does": "Ieroči un pirmās izvēlnes izvēles"
+      },
+      "lpad": {
+        "button": "Kreisais skārienpaliktnis kā Radial Menu",
+        "key": "5 6 7 8 9 0 Y",
+        "does": "Pārējās izvēlnes izvēles (8 atpakaļ, 9 vēl, 0 aizvērt) un čats"
+      },
+      "view": {
+        "button": "View poga (pa kreisi no ekrāna)",
+        "key": "Tab",
+        "does": "Rezultāti"
+      }
+    },
+    "chat": "Čats un /komandas: spied Y čatam, tad Steam + X tastatūrai. Raksti, tad spied uz tās Enter.",
+    "rest": "Pirkšanas izvēlni var atvērt arī ar skārienpaliktņa klikšķi. Vairāk dokumentācijā."
+  },
+  "keyboard": {
+    "title": "Atvērt Steam tastatūru, kad pieskaries teksta laukam",
+    "note": "Uz skārienekrāna. Steam + X to atver jebkurā brīdī.",
+    "noteGameMode": "Režīmā Game Mode arī tad, kad uzklikšķini uz lauka ar skārienpaliktni. Steam + X to atver jebkurā brīdī."
+  }
+}

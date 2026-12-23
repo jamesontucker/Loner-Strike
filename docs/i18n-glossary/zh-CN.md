@@ -466,3 +466,110 @@ recovery copy 恢复副本 · draft 草稿 · Recover / Discard 恢复 / 丢弃 
 bad or repeated id id 无效或重复 · plain punctuation 常见标点 · hidden server 隐藏服务器 · stock maps 原版地图 ·
 run-time error 运行时错误 · Plugin diag: tag 标签（tag） · deprecated 已弃用 · include 文件 · public / forward / native / const kept.
 `{{what}}` words for Studio checks are bare nouns (函数、宏、结构体、自定义事件), glued before “{{name}}”.
+
+## 2.0 terms
+
+Settled by the zh-CN lead, 2026-12-21, from terms-2.0.md. Use these words everywhere (app, server.json, nodes,
+loner_cn.txt, bot chat where it names them). Career and the parody names (career-names.md) stay in Latin letters,
+with a half-width space next to Chinese (“开始一个新 Career”).
+
+Career, the mode and its pages:
+- Career → Career (name, never 生涯; a noun around it only where grammar needs one: Career 模式)
+- Careers (list) → Career 列表 · New career → 新 Career (button 新建 Career); “your career” → 你的 Career
+- Home (tab) → 首页 · The week / Week → 本周 (tab) / 周（第 {{n}} 周、下周）
+- Locker room → 更衣室 (the clan's IRC chat; a name, keep it even though it is IRC)
+- Team (tab) → 战队 · League → 联赛 · Web → 网页 (the in-app browser)
+- Career settings → Career 设置
+- Living world → 鲜活世界 (presets Focused / Lively / Full → 精简 / 热闹 / 完整) · Custom world → 自定义世界
+
+Career concepts:
+- clan → 战队 (what the 2000s Chinese scene said; never 公会/俱乐部) · clan tag → 战队标签 · clan fund → 战队基金
+  (chip in 凑钱 / 出钱)
+- player (a clan member) → 选手 / 队员 (玩家 stays for people in a game or on a server)
+- night → 晚（今晚、那一晚、下一晚、第 3 晚; never 夜间） · match night → 联赛之夜 (league match 联赛) · cup match 杯赛
+- rest night / free day → 休息之夜 / 空闲日
+- Play it / Watch / Let bots play → 亲自上场 / 观战 / 交给机器人 (buttons 上场 / 观战 / 交给机器人)
+- hidden server → 隐藏服务器 (shipped)
+- Match simulation → 比赛模拟 (Quick / Light / Balanced / Full → 快速 / 轻度 / 均衡 / 完整)
+- Tryouts → 试训 (sign someone 签下) · Transfers → 转会 · roster → 阵容 · roster lock → 阵容锁定
+- ringer → 外援 (one night's stand-in) · bench → 替补 · the five / tonight's five → 首发五人 / 今晚首发
+- Captain / Coach → 队长 / 教练 · caller / In-game leader (IGL) → 指挥 / 指挥（IGL）
+- positions Entry, AWPer, Lurker, Support, Anchor → 突破手 / 狙击手 / 自由人 / 辅助 / 主防 (what Chinese casters say;
+  the bot-people play style Lurker stays 偷人型)
+- morale / form / nerve / tired → 士气 / 状态 / 心态 / 疲劳 (form on fire / steady / a bit cold → 手感火热 / 稳定 / 手有点冷)
+- Played together (chemistry) → 共同出战（默契）; chemistry alone 默契
+- Scrim reputation → 约战口碑 (scrim stays 约战, shipped)
+- rival / Rival skill → 宿敌 / 对手强度 (Gentle / Normal / Steep → 温和 / 普通 / 强劲)
+- Consequences → 失利代价 (Relaxed / Standard / Hardcore → 轻松 / 标准 / 硬核)
+- Pace → 节奏 (Your own pace / Real time → 自己的节奏 / 实时)
+- Open, Main, Premier, Invite → kept English (division names; league names built from them)
+- playoffs / semifinal / final / table → 季后赛 / 半决赛 / 决赛 / 积分榜
+- Weekend cup / Regional cups → 周末杯 / 地区杯 · World Cyber Gathering kept
+- Hall of Fame / Legacy / finale → 名人堂 / 传承 / 终章
+- Trophy cabinet / Scoreboards → 奖杯柜 / 计分板截图
+- Gear → 外设 (CRT, mouse, headset: what Chinese players call their hardware) · Away → 缺席
+- Make a player → 创建选手 (.lsplayer kept)
+- Co-op / officer → 合作 / 战队管理 (Co-op mode 合作模式)
+
+Practice, tactics, reviews:
+- Practice → 练习 · Drills → 练习项目 (Grenades 道具 · Prefire 预瞄 · Retakes 回防 · Aim & DM warmup 瞄准和 DM 热身 ·
+  Executes 战术执行)
+- Dry run → 走位演练 · Practice match / sparring clan → 练习赛 / 陪练战队
+- Lineup library / Jump throw key → 道具点位库 / 跳投键 (lineup = 道具点位)
+- Tactics (tool) → 战术 · plan / Playbook / Saved throws → 方案 / 战术本 / 已存道具
+- Plan trail → 路线指引
+- Quick play → 快速游戏 · Match reviews / the coach → 比赛复盘 / 教练
+- Quick bot test → 机器人快速测试 · test range → 靶场
+
+Studios and creation (pattern of 生物工作室):
+- Weapon Studio → 武器工作室 · Class Studio → 职业工作室 · Skin Studio → 皮肤工作室
+- Weapons & items → 武器和道具 · base weapon → 基础武器 · class → 职业
+- power / ability → 能力 / 技能 (an ability is a key that fires up to 4 powers: 一个技能最多触发 4 个能力)
+- sticker / recolor → 贴纸 / 改色
+- Mode balance / Bot people / Bot chat → 模式平衡 / 机器人玩家 (shipped) / 机器人聊天
+
+Bots, voice, memory:
+- AI Conversation → AI 对话 (shipped name, always)
+- Bot voices → 机器人语音 · voice pack / pack lines / live lines → 语音包 / 语音包台词 / 实时台词
+- Talk vs type → 说话与打字
+- Mic spammers → 麦霸 (bots blasting music or clips on the mic)
+- Men and women → 男女比例 (share of women 女性比例)
+- Memory / Bots remember you → 记忆 / 机器人记得你
+- Bot friends → 机器人好友
+- looks (Photo, Model, Voice) → 形象（照片、模型、声音）
+- AI & voice (server tab) → AI 和语音 (shipped)
+
+Overlay, sharing, devices:
+- Overlay / overlay key → 悬浮窗 / 悬浮窗按键 · In-game menu → 游戏内菜单
+- Phone page / Use on your phone → 手机面板 / 在手机上使用 (shipped)
+- borderless window → 无边框窗口
+- Share / share card → 分享 / 分享卡片
+- Steam Deck controls → Steam Deck 按键设置
+- (app-03) Get maps & more → 获取地图和更多 · hub Host / Create → 开服 / 创作 · Downloads & features → 下载和功能
+- (app-03) speech model / order model / phrase matcher → 语音识别模型 / 指令模型 / 短语匹配 · written line (AI fallback) → 预设台词
+- (app-03) Build a drill → 创建练习项目 · ability menu → 技能菜单 · ready check → 准备确认 · off-night → 休息夜练习 · rival curve → 对手强度曲线
+- (app-03) Bot chat sections: line → 台词 · section → 分类 · "do something crazy" → “来点疯的” · Steam Deck Radial Menu → 径向菜单
+- (app-04) invalid solid → 无效笔刷 · Triangulate → 三角化 · sky box → 天空盒 · texture lights → 纹理光源 · path corner → 路径点 · portal (VIS) → 入口（portal）
+- (app-04) Terrain → 地形 (Sculpt 雕刻 · Paint 上色 · heightmap 高度图 · falloff 衰减 · cell 单元) · surf ramp / Ramp tool → 冲浪坡道 / 坡道
+- (app-04) compile profile → 编译配置 · switch (command-line) → 参数 · Timings → 跑图时间 · Weapon test → 武器测试 · Library (hub) → 库 · ghosting → 场外报点
+- (app-02) Graveyard / memorial → 墓地 / 纪念碑 · transfer file (.lscareer) → 转移文件 · forfeit → 判负 · no-show → 缺席（约战口碑等级“放鸽子”）
+- (app-02) Top fragger → 头号杀手 · Highlights → 高光 · career kills (milestone) → 累计击杀 (never 生涯) · ace → ACE
+- (app-02) Away message (IRC) → 离开消息 · Op / Voice (IRC ranks) → kept as Op / Voice
+- (app-01) Clan (career tab) → 战队资料 (Team tab stays 战队) · crest / clan logo → 队徽 · Crest & tag → 队徽和标签
+- (app-01) division (word around Open/Main…) → 级别（“{{division}} 级别”） · promoted / relegated → 升级 / 降级
+- (app-01) seasons Spring / Summer / Fall / Winter → 春季 / 夏季 / 秋季 / 冬季; “{{season}} {{year}}” → “{{year}} 年{{season}}”; places 第 {{n}} 名
+- (app-01) rivalry / derby / grudge → 宿怨 / 德比 / 宿怨之战 · reputation → 口碑 · cheating claim → 开挂举报 · map veto / strike → 地图 BP / 禁
+- (app-01) shoutbox → 留言板 · Soundboard (mic spam) → 音效板 · live lines / voice model → 实时台词 / 语音模型
+- (botchat-01, lead) Locker room "irc" in bot lines → irc (IRC is a kept era name, terms-2.0) · drop (a gun to a mate) → 扔 / 扔把枪 · surf (hobby/mode) in bot lines → 滑翔 (as shipped lines say)
+- (app-06) Tactics: stop (route point) → 途经点 · post-plant spot → 位置 · group → 组 / 分组 · Rotator → 补防 · Bomb carrier → 背包手 · force buy → 强起 · plan templates are typeable short names (rush · 分点 · 假打 · 堆点 · eco rush)
+- (app-06) Weapon Studio: item / power-up → 道具 / 强化道具 · Alt fire → 副开火 · projectile children → 子投射物 · Part only → 仅作部件 · stock weapons → 游戏自带武器（原版） · power → 能力 (bh.*) · logic graph → 逻辑图
+- (app-06) Weapon node titles used in text: On Weapon Fire 自定义武器开火 (nodes-01 v1: 武器开火 clashed with a shipped title) · On Weapon Hit 武器命中 · On Projectile Land 投射物落地 · Set Class 设置职业
+- (app-06) Skin Studio recolor modes Tint / Hue / Color → 着色 / 色相 / 换色 · sticker spots 胸前 / 背后 / 手臂 / 侧面 / 另一侧 · share size Story → 快拍 · chat command aliases → 叫法 · Jump to (search) → 快速跳转
+- (app-05) Named bots → 命名机器人 · Mic spam (Looks / named bot option) → 刷麦 (the Bots setting Mic spammers stays 麦霸) · hobby "In {{lang}}" box → “{{lang}}叫法”
+- (app-05) pack (a plugin added as a whole download) → 整合包 · Death Race (mode) kept in English · radar (was overview) → 雷达图, “radar (overview)” → 雷达图（俯视图）; overview key stays 俯视图键
+- (app-05) era demos / era CTs (Practice) → 当年录像 / 当年职业 CT · sparring side → 陪练方 · smurf → 小号（开小号炸鱼）
+- (game-01) mode groups Weapon only / Movement / Party / Survival → 限定武器 / 身法 / 派对 / 生存 (lead: 限定武器 as the app mode list shows) · HNS seekers → 寻找者 (hiders 躲藏者) · Boosting (HNS) → 叠人
+- (game-01) aim stats taps / bursts / stopped shots → 单点 / 点射 / 急停射击 · Practice "your part" (exec) → 你的分工 · retake drill → 回防 · Rotate (trail) → 转点 · Save (order) → 保枪
+- (nodes-01) Weapon/Class node titles: On Alt Fire 武器副开火 · On Projectile Touch / Bounce 投射物触碰 / 投射物反弹 · On Weapon Reload / Equip / Kill 武器换弹 / 掏出武器 / 武器击杀 · On Item Used 道具使用 · On Custom Weapon Bought 自定义武器已购买 · Open Weapons / Class Menu 打开武器菜单 / 打开职业菜单 · On Class Chosen 职业已选定 · On Ability Used 技能已使用 · Use Ability 使用技能 · Apply / Clear Powers 施加能力 / 清除能力 · Bot Say 机器人发言 · Shooter / Owner (projectile) 射手 / 发射者 · Muzzle 枪口 · Normal 法线 · Strength 强度 · Damage boost 伤害加成
+- (nodes-01) Hint Spot nodes 提示点 (Nearest / Random / All 最近的 / 随机 / 所有提示点; kinds as toolsCommon) · Jailbreak nodes follow loner_cn.txt (狱长 · 狱警 · 囚犯 · 叛乱者 · 格杀勿论 · 乱杀 · 最后请求 · 自由日 · 牢门) · Race: racer 车手 · checkpoint 检查点 · lap 圈 · place 名次 · ZE: first zombie 首批僵尸 · escape 逃生 · Infected by 感染者
+- (rust-01) #pickup game → 散人局 · game fence (gamelimits) → 围栏 · scrapbook card → 纪念卡片 · Quiet hours → 免打扰时段 · default tier names "Division 1" / "Tier {{n}}" → 第 1 级别 / 第 {{n}} 级别 · clan/player key → 标识（key） · Light (AI model) → 轻量

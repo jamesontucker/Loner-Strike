@@ -111,24 +111,30 @@
   },
   "botCommands": {
     "title": "Čo môžeš botom povedať",
-    "note": "V tímovom chate funguje čokoľvek podobné, keď je zapnuté „Boti odpovedajú na tvoj chat“. Začni menom bota, ak sa chceš pýtať len jeho. Každý bot sa rozhodne podľa svojej povahy: lurker môže call ignorovať, bohatý ti tú AWP kúpi a väčšinou niekto odpovie. Boti rozumejú príkazom po slovensky aj po anglicky.",
+    "note": "V tímovom chate funguje čokoľvek podobné, keď je zapnuté „Boti odpovedajú na tvoj chat“. Začni menom bota, ak sa chceš pýtať len jeho. Keď je hráčov viac, bot oslovený menom počúva toho, kto sa ho pýtal naposledy, a ostatní boti sa rozdelia rovnomerne. Každý bot sa rozhodne podľa svojej povahy: lurker môže call ignorovať, bohatý ti tú AWP kúpi a väčšinou niekto odpovie. Boti rozumejú príkazom po slovensky aj po anglicky.",
     "group": {
       "moving": "Pohyb",
+      "time": "Ako dlho",
+      "teamwork": "Tímovosť",
       "buying": "Nákup",
       "grenades": "Granáty",
       "callouts": "Callouty",
       "bomb": "Bomba",
       "questions": "Otázky",
+      "games": "Hry",
       "fun": "Len pre zábavu"
     },
     "lines": {
-      "moving": "choďte b, rush a, rozdeľte sa na a, všetci mid, choďte b potichu, fake b, ustúpte, strážte flank, za mnou, pomsti ma, poď sem, čakaj tu, nevadí",
-      "buying": "eco, force, full buy, nech mi niekto kúpi awp, hoď mi kalacha, daj mi bombu",
-      "grenades": "flashni mi, flash na long, smoke na mid, hoď na nich granát",
+      "moving": "za mnou, ideme na b, rush a, rotate, ideme b pomaly, fake b, ustúpte, strážte flank, poď sem, čakaj tu, wait for my go, be quiet, spread out, you go first, get out of my way, nevadí",
+      "time": "drž pozíciu na b na 2 min, do plantu, do konca kola, kým nepoviem stop",
+      "teamwork": "tradni ma, boostni ma, kry ma kým plantím, nevykúkaj počkaj na mňa, watch that door, nestrieľajte, má málo, protect Nap, let me clutch",
+      "buying": "eko, forsujeme, kupujeme všetko, nech mi niekto kúpi awp, hoď mi kalacha, nakúpte vestu, pick up that gun, switch to your pistol, save your gun",
+      "grenades": "flashni mi, can you guys flash the bomb site, smoke na mid, nakúpte flashky, flash na b keď prídeme do tunelov",
       "callouts": "dvaja long, awp mid, všetci sú na b, bomba b, jeden short má málo",
-      "bomb": "plantni b, plantni tu, choď defuzovať, kde je bomba",
+      "bomb": "plantni na b, don't plant yet, daj mi bombu, guard the bomb, choď defuzovať, kde je bomba",
       "questions": "prachy?, akú zbraň?, hp?, koľko killov?, máš vestu?, koľko ich zostáva?, kde sú?, kde si?, kto má awp?, majú eco?",
-      "fun": "skáč, drepuj, nasprejuj tú stenu"
+      "games": "strat roulette, red light green light, simon says jump, nôž na nôž, pretek na b, na schovávačku, len pištole budúce kolo",
+      "fun": "copy me, sprav niečo šialené, vláčik, be my bodyguards, shoot at the sky, zahoďte zbrane, disco, tancuj, zdrb ma, nasprejuj tú stenu"
     }
   },
   "docs": {
@@ -270,6 +276,7 @@
     "notWorking": "Nefunguje: {{reason}}",
     "silentMac": "Z mikrofónu nejde žiadny zvuk. Povoľ Loner-Strike v „Systémové nastavenia > Súkromie a bezpečnosť > Mikrofón“ a potom toto vypni a znova zapni.",
     "silentWindows": "Z mikrofónu nejde žiadny zvuk. Skontroluj, či nie je stlmený a či Windows dovoľuje aplikáciám ho používať („Nastavenia > Ochrana osobných údajov > Mikrofón“).",
+    "noMic": "V tomto počítači sa nenašiel mikrofón. Pripoj ho (alebo headset), potom toto vypni a znova zapni. Dovtedy botom píš rozkazy.",
     "unsupported": "Hlasové príkazy z mikrofónu fungujú v aplikácii pre Windows a Mac.",
     "noProgram": "Táto kópia Loner-Strike neobsahuje hlasový program. Preinštalovanie aplikácie by to malo opraviť.",
     "key": "Kláves „Stlač a hovor“",
@@ -291,7 +298,8 @@
     "askFirst": "Zapnúť hlasové príkazy pre botov? Kým hostuješ hru zo stránky Hrať, Loner-Strike počúva tvoj mikrofón a na tomto počítači prevádza, čo hovoríš, na text. Žiadny zvuk sa neuchováva ani nikam neposiela a rozumie sa len tvojmu vlastnému hlasu.",
     "askFirstPtt": "„Stlač a hovor“ pridá bind klávesu do tvojho userconfig.cfg.",
     "askInstall": "Najprv potrebuje modely reči ({{size}}), nainštalované raz pre tento počítač a zdieľané s hlasom tvojich serverov.",
-    "turnOn": "Zapnúť"
+    "turnOn": "Zapnúť",
+    "languageAndModel": "Jazyk a model reči"
   },
   "voiceChoice": {
     "language": "Jazyk, ktorým hovoríš",
@@ -304,9 +312,11 @@
     "baseInfo": "Rýchly: krátky riadok na väčšine počítačov zachytí za oveľa menej ako sekundu a sťahuje sa menej. Správna voľba pre väčšinu hráčov.",
     "smallInfo": "Presnejší, hlavne s hlukom hry v pozadí a v jazykoch, v ktorých sa Base často mýli, ale asi trikrát pomalší a sťahuje sa viac. Pre silné počítače.",
     "smallSlow": "Na tomto počítači môže Small potrebovať na každý riadok pár sekúnd. Base je rýchlejší.",
-    "recommended": "Odporúčané pre toto PC",
+    "recommended": "Odporúčané pre tento počítač",
     "downloaded": "Stiahnuté",
-    "notDownloaded": "Stiahne sa po výbere"
+    "notDownloaded": "Stiahne sa po výbere",
+    "baseShort": "Rýchly, vhodný pre väčšinu hráčov",
+    "smallShort": "Presnejší, asi trikrát pomalší"
   },
   "files": {
     "parts_one": "{{count}} časť",
@@ -407,6 +417,7 @@
     "stopRecPlain": "Zastaviť nahrávanie",
     "record": "Nahrať demo",
     "more2": "Viac",
+    "controls": "Ovládanie hry",
     "chooseMap": "Vyber mapu",
     "changeMapBtn": "Zmeniť mapu",
     "cancel": "Zrušiť",
@@ -438,6 +449,8 @@
       "8": "Hudba z videohier, vo vysielaní od roku 2003",
       "9": "Hity z nultých rokov",
       "10": "Nu metal, od Korn po Linkin Park",
+      "11": "Rap a R&B z nultých rokov od parížskej hip-hopovej stanice Generations",
+      "12": "Retro R&B z 90. a nultých rokov",
       "13": "Ambient a downtempo",
       "14": "Ambientné textúry bez beatu",
       "15": "Inštrumentálny hip-hop a future soul",

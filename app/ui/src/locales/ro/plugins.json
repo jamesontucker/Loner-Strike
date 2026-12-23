@@ -124,7 +124,6 @@
   "documentCouldntLoaded": "Documentul ăsta nu s-a putut încărca.",
   "fileReadSaveCopy": "Fișierul e doar pentru citire: salvează mai întâi o copie în Pluginurile mele, apoi încearcă asta",
   "tryGameSeeRun": "Încearcă {{name}} în joc ca să-l vezi rulând aici. Apar și liniile mai vechi despre el.",
-  "tryMyGame": "Încearcă-l în joc",
   "typeName": "Scrie un nume.",
   "useLettersNumbers": "Folosește litere, cifre, - și _.",
   "useLettersNumbersName": "Folosește în nume doar litere, cifre, - și _ (fără spații).",
@@ -162,6 +161,8 @@
   "menuPlayersOpenGuns": "Un meniu pe care jucătorii îl deschid cu /guns și din care aleg.",
   "timer": "Timer",
   "somethingEveryMinuteOnce": "Ceva la fiecare minut și o singură dată, la 5 secunde după ce intră un jucător.",
+  "weaponTemplate": "Armă custom",
+  "weaponTemplateBlurb": "Reacționează la armele custom din Studioul de arme: o lovitură, un kill și un obiect luat sau folosit.",
   "nameWord": "nume",
   "fromIncludeFilesCount_one": "Din {{count}} fișier include din jocul tău, loner.inc și ls_components.inc. {{nothing}}",
   "fromIncludeFilesCount_few": "Din {{count}} fișiere include din jocul tău, loner.inc și ls_components.inc. {{nothing}}",
@@ -180,9 +181,8 @@
     "game": "Pluginurile jocului",
     "include": "Fișiere include"
   },
-  "barInfo": "Salvarea păstrează versiunea dinainte (Istoric). „Compilează” îl verifică; „Încearcă-l în joc” îl pune în joc și repornește harta. {{save}} salvează, {{compile}} compilează.",
+  "barInfo": "Salvarea păstrează versiunea dinainte (Istoric). „Compilează” îl verifică; „Testează” îl pune în jocul tău și repornește harta. {{save}} salvează, {{compile}} compilează.",
   "noHistory": "Încă nicio versiune anterioară: sunt păstrate de la prima salvare a fișierului aici.",
-  "communityShareNote": "Comunitatea nu primește pluginuri. Ca să distribui unul, postează tu fișierul .sma pe GameBanana sau AlliedModders ({{show}} din Mai mult). Ca să distribui un mod aici, creează-l în <studio>Studioul de moduri</studio>.",
   "wholePlugin": "plugin întreg",
   "fromTemplate": "dintr-un șablon",
   "guideWhat": {
@@ -260,5 +260,8 @@
   },
   "draftFiles_one": "{{count}} fișier de plugin",
   "draftFiles_few": "{{count}} fișiere de plugin",
-  "draftFiles_other": "{{count}} de fișiere de plugin"
+  "draftFiles_other": "{{count}} de fișiere de plugin",
+  "publishNo": "Comunitatea nu primește pluginuri: nimic care rulează cod nu se partajează acolo. Postează tu .sma-ul pe GameBanana sau AlliedModders („Arată în…”, sub „Mai mult”) sau fă modul în Studioul de moduri ca să-l publici.",
+  "sendNo": "Pluginurile nu se trimit de aici pe servere: „Exportă…” face fișierul pe care să-l pui tu pe unul.",
+  "exportMenuNote": "Un fișier cu pluginul, de trimis cuiva sau de pus pe un server"
 }

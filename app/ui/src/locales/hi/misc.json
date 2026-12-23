@@ -110,24 +110,30 @@
   },
   "botCommands": {
     "title": "आप बॉट से क्या कह सकते हैं",
-    "note": "इनसे मिलती-जुलती कोई भी बात टीम चैट में काम करती है, जब “बॉट आपकी चैट का जवाब दें” चालू हो। सिर्फ़ उसी से पूछने के लिए बॉट के नाम से शुरू करें। हर बॉट अपनी पर्सनैलिटी से तय करता है: लर्कर कॉल को अनदेखा कर सकता है, पैसे वाला आपके लिए वह AWP खरीद सकता है, और ज़्यादातर कोई न कोई जवाब देता है।",
+    "note": "इनसे मिलती-जुलती कोई भी बात टीम चैट में काम करती है, जब “बॉट आपकी चैट का जवाब दें” चालू हो। सिर्फ़ उसी से पूछने के लिए बॉट के नाम से शुरू करें। कई लोग हों तो नाम से बुलाया गया बॉट उसकी सुनता है जिसने आखिर में पूछा, और बाकी बॉट बराबर बँट जाते हैं। हर बॉट अपनी पर्सनैलिटी से तय करता है: लर्कर कॉल को अनदेखा कर सकता है, पैसे वाला आपके लिए वह AWP खरीद सकता है, और ज़्यादातर कोई न कोई जवाब देता है।",
     "group": {
       "moving": "चलना",
+      "time": "कितनी देर",
+      "teamwork": "टीमवर्क",
       "buying": "खरीदारी",
       "grenades": "ग्रेनेड",
       "callouts": "कॉलआउट्स",
       "bomb": "बम",
       "questions": "सवाल",
+      "games": "गेम",
       "fun": "बस मज़े के लिए"
     },
     "lines": {
-      "moving": "go b, rush a, split a, everyone mid, go b slow, fake b, fall back, watch flank, follow me, trade me, come here, wait here, nvm",
-      "buying": "eco, force, full buy, someone buy me an awp, drop me an ak, give me the bomb",
-      "grenades": "flash for me, flash long, smoke mid, nade them",
+      "moving": "follow me, go b, rush a, rotate, go b slow, fake b, fall back, watch flank, come here, wait here, wait for my go, be quiet, spread out, you go first, get out of my way, nvm",
+      "time": "hold b for 2 minutes, till the plant, rest of the round, till i say stop",
+      "teamwork": "trade me, boost me, cover me while i plant, don't peek wait for me, watch that door, hold your fire, he's low, protect Nap, let me clutch",
+      "buying": "eco, force, full buy, someone buy me an awp, drop me an ak, buy armor, pick up that gun, switch to your pistol, save your gun",
+      "grenades": "flash for me, can you guys flash the bomb site, smoke mid, buy flashes, flash b when we get to the tunnel",
       "callouts": "two long, awp mid, they're all b, bomb b, one short he's low",
-      "bomb": "plant b, plant here, go defuse, where's the bomb",
+      "bomb": "plant b, don't plant yet, give me the bomb, guard the bomb, go defuse, where's the bomb",
       "questions": "money?, what gun?, hp?, how many kills?, got armor?, how many left?, where are they?, where are you?, who has awp?, are they eco?",
-      "fun": "jump, crouch spam, spray that wall"
+      "games": "strat roulette, red light green light, simon says jump, knife fight me, race me to b, hide and seek, pistols only next round",
+      "fun": "copy me, do something crazy, conga line, be my bodyguards, shoot at the sky, throw your gun, disco, dance, roast me, spray that wall"
     }
   },
   "docs": {
@@ -268,6 +274,7 @@
     "notWorking": "काम नहीं कर रहा: {{reason}}",
     "silentMac": "माइक से कोई आवाज़ नहीं। “सिस्टम सेटिंग्ज़ > गोपनीयता और सुरक्षा > माइक्रोफ़ोन” में Loner-Strike को अनुमति दें, फिर इसे बंद करके फिर से चालू करें।",
     "silentWindows": "माइक से कोई आवाज़ नहीं। देखें कि वह म्यूट न हो, और Windows ऐप को उसे इस्तेमाल करने दे (“सेटिंग्स > गोपनीयता > माइक्रोफ़ोन”)।",
+    "noMic": "इस कंप्यूटर पर कोई माइक्रोफ़ोन नहीं मिला। एक लगाएँ (या हेडसेट), फिर इसे बंद करके फिर से चालू करें। तब तक बॉट को अपने ऑर्डर टाइप करें।",
     "unsupported": "आपके माइक से वॉइस कमांड Windows और Mac ऐप में काम करते हैं।",
     "noProgram": "Loner-Strike की इस कॉपी में वॉइस प्रोग्राम नहीं है। ऐप दोबारा इंस्टॉल करने से ठीक हो जाना चाहिए।",
     "key": "पुश-टू-टॉक बटन",
@@ -289,7 +296,8 @@
     "askFirst": "बॉट वॉइस कमांड चालू करें? जब आप “खेलें” से गेम होस्ट करते हैं, Loner-Strike आपका माइक सुनता है और आपकी बात इसी कंप्यूटर पर टेक्स्ट में बदलता है। कोई आवाज़ न रखी जाती है न कहीं भेजी जाती है, और सिर्फ़ आपकी अपनी आवाज़ समझी जाती है।",
     "askFirstPtt": "पुश टू टॉक आपकी userconfig.cfg में एक बटन बाइंड डालता है।",
     "askInstall": "पहले स्पीच मॉडल चाहिए ({{size}}), इस कंप्यूटर के लिए एक बार इंस्टॉल और आपके सर्वर की वॉइस के साथ शेयर।",
-    "turnOn": "चालू करें"
+    "turnOn": "चालू करें",
+    "languageAndModel": "भाषा और स्पीच मॉडल"
   },
   "voiceChoice": {
     "language": "आप कौन सी भाषा बोलते हैं",
@@ -302,9 +310,11 @@
     "baseInfo": "तेज़: ज़्यादातर कंप्यूटर पर छोटी लाइन एक सेकंड से काफ़ी कम में सुन लेता है, और डाउनलोड छोटा है। ज़्यादातर खिलाड़ियों के लिए सही।",
     "smallInfo": "ज़्यादा सटीक, खासकर बैकग्राउंड में गेम के शोर के साथ और उन भाषाओं में जिनमें Base अक्सर ग़लती करता है, पर लगभग तीन गुना धीमा और बड़ा डाउनलोड। दमदार कंप्यूटर के लिए।",
     "smallSlow": "इस कंप्यूटर पर Small हर लाइन सुनने में कुछ सेकंड ले सकता है। Base तेज़ है।",
-    "recommended": "इस PC के लिए सही",
+    "recommended": "इस कंप्यूटर के लिए सही",
     "downloaded": "डाउनलोड हो चुका",
-    "notDownloaded": "चुनने पर डाउनलोड होगा"
+    "notDownloaded": "चुनने पर डाउनलोड होगा",
+    "baseShort": "तेज़, ज़्यादातर खिलाड़ियों के लिए सही",
+    "smallShort": "ज़्यादा सटीक, लगभग तीन गुना धीमा"
   },
   "files": {
     "parts_one": "{{count}} हिस्सा",
@@ -402,6 +412,7 @@
     "stopRecPlain": "रिकॉर्डिंग रोकें",
     "record": "डेमो रिकॉर्ड करें",
     "more2": "और",
+    "controls": "गेम कंट्रोल",
     "chooseMap": "मैप चुनें",
     "changeMapBtn": "मैप बदलें",
     "cancel": "रद्द करें",
@@ -429,6 +440,8 @@
       "8": "वीडियो गेम म्यूज़िक, 2003 से ऑन एयर",
       "9": "2000 के दशक के हिट्स",
       "10": "Nu metal, Korn से Linkin Park तक",
+      "11": "2000s का रैप और R&B, पेरिस के हिप-हॉप स्टेशन Generations से",
+      "12": "90s और 2000s का पुराना R&B",
       "13": "Ambient और downtempo",
       "14": "बिना बीट के ambient टेक्सचर",
       "15": "Instrumental hip-hop और future soul",

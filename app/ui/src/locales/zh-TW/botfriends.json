@@ -1,0 +1,143 @@
+{
+  "title": "機器人好友",
+  "row": {
+    "label": "機器人好友",
+    "change": "變更",
+    "hide": "隱藏",
+    "info": "你喜歡或自己做的機器人（真人在「和好友一起玩」）。勾選誰要來這場遊戲。",
+    "none": "還沒有機器人好友。可以在遊戲結束後加一個，或在「機器人玩家」頁面自己做一個。",
+    "count": "會來：{{count}}（最多 {{max}}）",
+    "countNote": "機器人好友也算在機器人數量裡：{{bots}} 個機器人＝{{friends}} 個好友加 {{rest}} 個其他機器人。",
+    "countOver": "這場遊戲只有 {{bots}} 個機器人：只會來前 {{bots}} 個好友（「一定帶」的優先）。",
+    "max": "一次最多 8 個好友。取消勾選一個，才能帶另一個。",
+    "invite": "帶 {{name}}",
+    "always": "一定帶",
+    "alwaysInfo": "機器人名額不夠時優先加入。",
+    "team": "{{name}} 的隊伍",
+    "teams": {
+      "with": "跟你同隊",
+      "against": "跟你對打",
+      "random": "隨機"
+    },
+    "manage": "管理好友",
+    "saving": "儲存中…"
+  },
+  "kinds": {
+    "bot": "在遊戲中認識",
+    "made": "自己做的",
+    "real": "以真人為原型"
+  },
+  "last": {
+    "title": "上一場遊戲裡有誰",
+    "note": "{{map}}，{{when}}。加入一個機器人，就能把它留作好友。",
+    "kd": "{{kills}} 擊殺，{{deaths}} 死亡",
+    "add": "加好友",
+    "adding": "加入中…",
+    "isFriend": "好友",
+    "full": "你的好友清單滿了（32）。移除一個好友才能再加。",
+    "added": "{{name}} 現在是你的好友了。",
+    "likes": {
+      "high": "喜歡你",
+      "mid": "普通",
+      "low": "不太感冒"
+    }
+  },
+  "unfriend": {
+    "tk": "你誤殺太多次，{{name}} 把你刪好友了。",
+    "insult": "你罵太多次，{{name}} 把你刪好友了。",
+    "dismiss": "好"
+  },
+  "people": {
+    "tab": "機器人好友",
+    "loading": "正在讀取你的機器人好友…",
+    "title": "你的機器人好友",
+    "note": "好友 {{count}}／{{max}}。好友照自己的程度打：數值一樣的話，不會比其他人強。",
+    "empty": "還沒有機器人好友。可以在「開始遊戲」裡打完一場後加機器人、在遊戲中輸入 /friend <名字>，或在這裡自己做一個。",
+    "remove": "移除",
+    "removing": "移除中…",
+    "removeAsk": "要把 {{name}} 從機器人好友中移除嗎？你們一起玩的記錄也會一併刪除。這個機器人之後還是可能以常客身分出現。",
+    "removed": "{{name}} 已經不是你的好友了。",
+    "export": "匯出",
+    "import": "匯入好友",
+    "importing": "匯入中…",
+    "imported": "{{name}} 現在是你的好友了。",
+    "history": "一起玩過 {{games}} 場，最近一次：{{when}}",
+    "historyNone": "還沒一起玩過",
+    "make": "做一個好友",
+    "full": "你的好友清單滿了（32 個好友）。",
+    "mic": "麥克風：",
+    "mics": {
+      "loves": "超愛講話",
+      "sometimes": "有時候",
+      "rarely": "很少",
+      "never": "從不（都打字）"
+    },
+    "micAuto": "自動（{{habit}}）",
+    "micAutoPlain": "自動",
+    "micInfo": "這個好友在你的遊戲裡多常用語音說話，而不是打字。「機器人」頁面的「說話與打字」決定整體比例；愛開麥的好友會講得比這個比例多很多，害羞的大多打字。「自動」看它是什麼樣的人：多愛聊、年紀多大、多愛耍帥。"
+  },
+  "make": {
+    "title": "做一個好友",
+    "note": "跟 Career 一樣的選手卡：把 {{budget}} 點分配到瞄準、反應、心態、團隊合作和道具運用。侵略性不用點數。",
+    "name": "名字",
+    "kind": "類型",
+    "kindMade": "虛構",
+    "kindReal": "以真人為原型",
+    "realRule": "以真人為原型：聊天內容只會反映個性，絕不會聲稱任何關於那個真人的事。分享出去時，由你負責。",
+    "arch": "玩家類型",
+    "archNone": "依名字隨機決定",
+    "traits": "特徵",
+    "traitAny": "不限",
+    "pos": "位置",
+    "gun": "槍",
+    "left": "剩餘點數：{{count}}",
+    "over": "超出預算點數：{{count}}",
+    "add": "加好友",
+    "adding": "儲存中…",
+    "cancel": "取消",
+    "added": "{{name}} 現在是你的好友了。"
+  },
+  "pos": {
+    "entry": "突破手",
+    "awp": "狙擊手",
+    "support": "輔助",
+    "lurk": "自由人",
+    "anchor": "主防"
+  },
+  "stats": {
+    "aim": "瞄準",
+    "reflexes": "反應",
+    "nerve": "心態",
+    "teamwork": "團隊合作",
+    "utility": "道具運用",
+    "aggression": "侵略性"
+  },
+  "career": {
+    "recruitTitle": "試訓中的機器人好友",
+    "recruitNote": "你的好友也能來試訓。你本來就認識它們，所以看得到數值。",
+    "recruit": "帶去試訓",
+    "recruiting": "儲存中…",
+    "recruited": "{{name}} 來試訓了。",
+    "there": "在這個 Career 裡",
+    "mark": "好友",
+    "none": "還沒有機器人好友。到「機器人玩家」頁面做幾個吧。",
+    "ringerTitle": "外援",
+    "ringerNote": "機器人好友只幫忙打下一晚，之後就回家。",
+    "ringerShort": "你的先發人數不夠：找個外援補上。",
+    "friend": "好友",
+    "sitout": "休息",
+    "pickFriend": "選一個好友",
+    "pickSitout": "選誰休息",
+    "bring": "找外援",
+    "bringing": "儲存中…",
+    "brought": "{{name}} 下一晚以外援身分上場。",
+    "playing": "{{name}} 是你下一晚的外援。",
+    "satOut": "{{name}} 這晚休息。",
+    "sendHome": "請回家",
+    "sending": "儲存中…",
+    "notNow": "外援只能用在下一場約戰或比賽，而且要在開打前找。"
+  },
+  "errors": {
+    "unreachable": "無法連線到 App。"
+  }
+}

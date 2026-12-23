@@ -134,5 +134,9 @@
   "textureCountMatchingMaps_one": "{{count}} υφή που ταιριάζει με «{{query}}» σε maps",
   "textureCountMatchingMaps_other": "{{count}} υφές που ταιριάζουν με «{{query}}» σε maps",
   "mapsScopeSuffix": " · υφές που έχουν τα maps μέσα τους",
-  "andMore": "και {{count}} ακόμα"
+  "andMore": "και {{count}} ακόμα",
+  "no3d": "Αυτός ο υπολογιστής δεν μπορεί να δείξει 3D εδώ.",
+  "view3dStopped": "Η προβολή 3D σταματά συνέχεια σε αυτόν τον υπολογιστή. Η δουλειά σου είναι ασφαλής.",
+  "tryAgain": "Δοκίμασε ξανά",
+  "resetView": "Επαναφορά προβολής"
 }

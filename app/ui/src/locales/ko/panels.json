@@ -38,9 +38,11 @@
   "findLikeSpawnDoor": "찾기, 예: “spawn”, “door”",
   "follow": "따라가기",
   "following": "따라가는 중",
+  "you": "나 ({{name}})",
   "go": "이동: {{classname}}",
   "gravityZones": "중력 구역",
   "greenAreasShelteredRed": "초록 영역은 엄폐가 좋고 빨강은 트여 있어요. 영역을 고르면 16방향으로 얼마나 트였는지 나와요(노랑 앉기, 파랑 서기).",
+  "greenAreasShelteredRed_cvd": "{{Good}} 영역은 엄폐가 좋고, {{bad}} 영역은 트여 있어요. 영역을 고르면 16방향으로 얼마나 트였는지 나와요(노랑 앉기, 파랑 서기).",
   "group": "그룹",
   "heatMap": "히트맵",
   "height": "높이",
@@ -53,7 +55,7 @@
   "now": "방금",
   "keepCameraPlayerOrbit": "카메라를 이 플레이어에게 고정 (궤도 시점)",
   "killed": "{{killer}} 님이 {{victim}} 님을 처치",
-  "knowledgeBuiltDifferentNav": "지식이 다른 nav로 만들어졌어요. 봇과 맵을 다시 플레이하면 새로 만들어져요.",
+  "knowledgeBuiltDifferentNav": "다른 nav 파일로 만든 지식이에요. 봇과 함께 맵이 돌아갈 때마다 다시 계산돼요.",
   "layers": "레이어",
   "leads": "작동 대상",
   "locksAll": "잠금 (모두)",
@@ -98,6 +100,7 @@
   "readingBotsLearned": "봇이 학습한 내용 읽는 중…",
   "recentNotes": "최근 메모",
   "redMarksKillsPink": "빨간 표시는 킬, 분홍은 낙하예요. 스페이스바로 재생/일시정지.",
+  "redMarksKillsPink_cvd": "{{Kill}} 가위표는 킬, 플레이어가 서 있던 곳에서 선이 이어진 {{fall}} 가위표는 낙사예요. 스페이스바로 재생하고 일시정지해요.",
   "replay": "리플레이",
   "rotatingButtons": "회전 버튼",
   "rotatingDoors": "회전문",
@@ -112,6 +115,7 @@
   "slipperyAreas": "미끄러운 구역",
   "solidWallsEntities": "단단한 벽 (엔티티)",
   "spawnPointsTOrange": "스폰 지점(T 주황, CT 파랑), 조명, 아이템, 사운드 등 마커.",
+  "spawnPointsTOrange_cvd": "스폰 지점(T {{t}}, CT {{ct}}), 조명, 아이템, 사운드 및 기타 마커.",
   "spawnsItems": "스폰 & 아이템",
   "speed": "속도",
   "spinningParts": "회전하는 부분",
@@ -179,6 +183,7 @@
   "corners": "모서리",
   "pickAreaAnglesBots": "영역을 고르면 봇이 거기서 주시하는 각이 나와요. 밝을수록 중요해요.",
   "mapWalkableAreasBots": "봇이 돌아다닐 때 쓰는 걸을 수 있는 영역 지도예요. 다른 영역에서 이어지지 않는 영역(섬)은 빨강, 일방통행 연결은 주황으로 나와요.",
+  "mapWalkableAreasBots_cvd": "봇이 이동할 때 쓰는 걸을 수 있는 영역 지도예요. 다른 영역에서 이어지지 않는 영역(섬)은 {{bad}} 색, 한 방향 연결은 {{trap}} 색으로 보여요.",
   "yellowLineHeadingYellow": "노란 선은 가는 방향, 노란 기둥은 들은 소리예요.",
   "world": "월드",
   "cutOffRest_other": ", 나머지와 끊긴 영역 {{count}}개",
@@ -206,5 +211,7 @@
     "east": "동",
     "south": "남",
     "west": "서"
-  }
+  },
+  "playAll": "모두 재생",
+  "knowledgeHow": "봇은 봇과 함께 맵이 돌아갈 때마다(내 게임, 서버, 맵 시뮬레이터에서) nav 파일로 맵 지식(시야, 엄폐물, 각도)을 익혀요. 몇 분 걸리고, 익히는 대로 저장돼요."
 }

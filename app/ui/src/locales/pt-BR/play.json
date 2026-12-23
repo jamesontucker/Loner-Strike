@@ -5,7 +5,11 @@
     "note": "Cada modo lembra suas próprias configurações. Cada card mostra o quanto os bots <nowrap>jogam bem nele.</nowrap>",
     "getMore": "Baixar mais modos",
     "pick": "Escolha um modo",
-    "community": "Mais modos na Comunidade →"
+    "community": "Mais modos na Comunidade →",
+    "search": "Buscar modos",
+    "recent": "Jogados recentemente",
+    "all": "Todos os modos",
+    "noMatch": "Nenhum modo encontrado para “{{q}}”."
   },
   "launch": {
     "opening": "Abrindo o {{game}}…",
@@ -17,8 +21,7 @@
     "restarting": "Reiniciando o {{game}}…",
     "restartingOn": "Reiniciando o {{game}} em {{map}}…",
     "startAgain": "Ainda não abriu? Iniciar de novo",
-    "restartPlayMode": "Reiniciar o {{game}} e jogar {{mode}} em {{map}}",
-    "restartPlay": "Reiniciar o {{game}} e jogar em {{map}}",
+    "restartAndPlay": "Reiniciar e jogar",
     "playMode": "Jogar {{mode}} em {{map}}",
     "play": "Jogar em {{map}}",
     "restartingShort": "Reiniciando…",
@@ -43,14 +46,10 @@
   "start": {
     "title": "Iniciar um jogo",
     "openOnComputer": "O {{game}} está aberto no computador. Inicie uma partida pelo menu Novo jogo de lá, ou feche o jogo e inicie aqui.",
-    "openNotHosting": "O {{game}} está aberto, mas não está hospedando uma partida. Escolha tudo aqui e o Loner-Strike reinicia o jogo já na sua partida, ou inicie uma pelo menu Novo jogo.",
-    "intro": "Escolha um modo, um mapa e os bots. O Loner-Strike abre o jogo e conecta sozinho.",
     "openMods": "Abrir Mods",
     "stuck": "Ainda não conecta? Use Reparar em Mods.",
-    "fineTune": "Ajuste os detalhes em <bots>Bots</bots>, <rules>Regras</rules> ou <addons>Complementos</addons>, e mude o que quiser depois, aqui ou com F3 no jogo.",
-    "or": "Ou",
-    "openingLower": "abrindo o {{game}}…",
-    "openMenu": "abra o {{game}} no menu principal"
+    "more": "Mais: <bots>Bots</bots>, <rules>Regras</rules>, <addons>Complementos</addons>",
+    "openMainMenu": "Abrir o menu principal"
   },
   "field": {
     "mode": "Modo",
@@ -58,21 +57,16 @@
     "modesFailed": "Não foi possível carregar os modos",
     "retry": "Tentar de novo",
     "loadingModes": "Carregando modos…",
-    "modeInfo": "O modo em que o jogo começa. Cada modo lembra suas próprias configurações, e você pode trocar depois de entrar.",
     "map": "Mapa",
-    "mapInfo": "Mapas jogados recentemente e favoritos vêm primeiro, depois os mapas feitos para este modo. Abra a lista e digite para buscar.",
     "timeLimit": "Tempo limite",
-    "timeLimitInfo": "Quanto tempo um mapa dura antes do próximo. Com \"Nenhum\", o mapa segue até você trocar.",
     "asMode": "Igual ao modo",
     "none": "Nenhum",
     "noBots": "Nenhum",
     "minutes": "{{n}} min",
     "friendlyFire": "Fogo amigo",
-    "friendlyFireInfo": "Ligado: balas e granadas ferem o seu próprio time.",
     "off": "Desligado",
     "on": "Ligado",
     "bots": "Bots",
-    "botsInfo": "Quantos bots jogam. Cada um ocupa um slot de jogador, então deixe espaço para os amigos.",
     "difficulty": "Dificuldade dos bots",
     "difficultyInfo": "O quanto os bots são espertos: atenção, tática e como se movem em time. A mira e os reflexos vêm do estilo dos bots. Difícil combina com a maioria dos estilos.",
     "level": {
@@ -82,11 +76,25 @@
       "expert": "Expert"
     },
     "style": "Estilo dos bots",
-    "styleInfo": "Como os bots miram, reagem e se comportam: de iniciantes a suspeitamente bons. Lobby misto dá a cada bot o seu próprio nível, como num servidor de verdade."
+    "styleGroup": {
+      "1": "Tranquilos",
+      "2": "Como num servidor de verdade",
+      "3": "Jogadores bons",
+      "4": "Muito difíceis"
+    },
+    "botsSame": "Igual a <bots>Bots</bots> · as mudanças valem quando você começa um jogo"
+  },
+  "rules": {
+    "line": "Regras: {{time}}, {{fire}}",
+    "asMode": "tempo limite do modo",
+    "noLimit": "sem tempo limite",
+    "fireOn": "fogo amigo ligado",
+    "fireOff": "fogo amigo desligado"
   },
   "jump": {
     "title": "Entrar direto",
-    "note": "Começa na hora com as configurações acima."
+    "note": "Começa na hora com as configurações acima.",
+    "noneForMode": "Ainda não há mapas para {{mode}}. <link>Baixe mapas</link> feitos para ele."
   },
   "live": {
     "changingMap": "Trocando o mapa para {{map}}…",
@@ -98,9 +106,14 @@
     "playIt": "Jogar",
     "loadingPreset": "Carregando a predefinição \"{{name}}\"…",
     "gameMode": "Modo de jogo",
+    "switchMode": "Trocar modo…",
     "reloads": "Trocar recarrega o mapa.",
     "changeMapAsk": "Trocar o mapa para {{map}}? Todo mundo que está jogando vai junto.",
-    "changeMap": "Trocar mapa"
+    "changeMap": "Trocar mapa",
+    "keyOverlay": "No jogo, {{key}} abre o overlay: bots, ordens, o round e os mapas sem sair do jogo. <link>Configurações › Overlay</link>",
+    "keyMenu": "No jogo, {{key}} abre o menu do Loner-Strike no jogo. <link>Configurações › Overlay</link>",
+    "keyTaken": "{{key}} já faz “{{cmd}}” no seu jogo, então o overlay ainda não tem tecla: <link>escolha outra em Configurações › Overlay</link>.",
+    "keyOff": "A tecla do overlay está desligada: digite /overlay no jogo, ou <link>ligue a tecla em Configurações › Overlay</link>."
   },
   "maps": {
     "recent": "Jogados recentemente",
@@ -110,14 +123,20 @@
     "forThisMode": "Mapas para este modo",
     "search": "Buscar mapas",
     "label": "Mapas",
-    "noMatchGetMore": "Nenhum mapa encontrado. Ache mais em <link>Baixar mais</link>.",
+    "noMatchGetMore": "Nenhum mapa encontrado. Ache mais em <link>Baixar mapas</link>.",
     "favorite": "favorito",
-    "recentShort": "Recentes"
+    "recentShort": "Recentes",
+    "otherMaps": "Outros mapas",
+    "showAll": "Mostrar todos os mapas",
+    "includeZm": "Incluir os antigos mapas de escape zm_",
+    "zmEscapeTag": "escape zm_",
+    "notForModeTry": "{{map}} não foi feito para {{mode}}, então pode não ficar bom. Tente <pick>{{other}}</pick>.",
+    "notForModeGet": "{{map}} não foi feito para {{mode}}, então pode não ficar bom. <link>Baixe mapas</link> feitos para ele."
   },
   "switch": {
     "noFavorites": "Nenhum mapa favorito ainda. Marque mapas com estrela na <link>página Mapas</link>.",
     "noRecent": "Nenhum mapa jogado ainda.",
-    "noMaps": "Nenhum mapa ainda. Baixe alguns em <link>Baixar mais</link>.",
+    "noMaps": "Ainda não há mapas. Pegue alguns em <link>Baixar mapas</link>.",
     "label": "Jogar {{mode}}",
     "same": "Você já está jogando este modo. Escolha um mapa para trocar.",
     "pick": "Escolha o mapa onde jogar. O modo lembra suas próprias configurações.",

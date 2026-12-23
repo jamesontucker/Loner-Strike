@@ -109,24 +109,30 @@
   },
   "botCommands": {
     "title": "สิ่งที่สั่งบอทได้",
-    "note": "พิมพ์คล้ายๆ แบบนี้ในแชททีมก็ใช้ได้ เมื่อเปิด “บอทตอบแชทคุณ” อยู่ ขึ้นต้นด้วยชื่อบอทเพื่อสั่งแค่ตัวนั้น บอทแต่ละตัวตัดสินตามนิสัย: สายซุ่มอาจไม่สนคอล ตัวที่เงินเยอะอาจซื้อ AWP ให้ และส่วนใหญ่จะมีสักตัวตอบ",
+    "note": "พิมพ์คล้ายๆ แบบนี้ (เป็นภาษาอังกฤษ) ในแชททีมก็ใช้ได้ เมื่อเปิด “บอทตอบแชทคุณ” อยู่ ขึ้นต้นด้วยชื่อบอทเพื่อสั่งแค่ตัวนั้น ถ้ามีคนเล่นหลายคน บอทที่ถูกเรียกชื่อจะฟังคนที่สั่งล่าสุด และตัวที่เหลือจะแบ่งกันเท่าๆ กัน บอทแต่ละตัวตัดสินตามนิสัย: สายซุ่มอาจไม่สนคอล ตัวที่เงินเยอะอาจซื้อ AWP ให้ และส่วนใหญ่จะมีสักตัวตอบ",
     "group": {
       "moving": "การเคลื่อนที่",
+      "time": "นานแค่ไหน",
+      "teamwork": "ทีมเวิร์ก",
       "buying": "การซื้อ",
       "grenades": "ระเบิด",
       "callouts": "คอลเอาต์",
       "bomb": "ระเบิด C4",
       "questions": "คำถาม",
+      "games": "เกม",
       "fun": "เล่นสนุก"
     },
     "lines": {
-      "moving": "go b, rush a, split a, everyone mid, go b slow, fake b, fall back, watch flank, follow me, trade me, come here, wait here, nvm",
-      "buying": "eco, force, full buy, someone buy me an awp, drop me an ak, give me the bomb",
-      "grenades": "flash for me, flash long, smoke mid, nade them",
+      "moving": "follow me, go b, rush a, rotate, go b slow, fake b, fall back, watch flank, come here, wait here, wait for my go, be quiet, spread out, you go first, get out of my way, nvm",
+      "time": "hold b for 2 minutes, till the plant, rest of the round, till i say stop",
+      "teamwork": "trade me, boost me, cover me while i plant, don't peek wait for me, watch that door, hold your fire, he's low, protect Nap, let me clutch",
+      "buying": "eco, force, full buy, someone buy me an awp, drop me an ak, buy armor, pick up that gun, switch to your pistol, save your gun",
+      "grenades": "flash for me, can you guys flash the bomb site, smoke mid, buy flashes, flash b when we get to the tunnel",
       "callouts": "two long, awp mid, they're all b, bomb b, one short he's low",
-      "bomb": "plant b, plant here, go defuse, where's the bomb",
+      "bomb": "plant b, don't plant yet, give me the bomb, guard the bomb, go defuse, where's the bomb",
       "questions": "money?, what gun?, hp?, how many kills?, got armor?, how many left?, where are they?, where are you?, who has awp?, are they eco?",
-      "fun": "jump, crouch spam, spray that wall"
+      "games": "strat roulette, red light green light, simon says jump, knife fight me, race me to b, hide and seek, pistols only next round",
+      "fun": "copy me, do something crazy, conga line, be my bodyguards, shoot at the sky, throw your gun, disco, dance, roast me, spray that wall"
     }
   },
   "docs": {
@@ -266,6 +272,7 @@
     "notWorking": "ใช้งานไม่ได้: {{reason}}",
     "silentMac": "ไม่มีเสียงจากไมค์ อนุญาต Loner-Strike ใน “การตั้งค่าระบบ > ความเป็นส่วนตัวและความปลอดภัย > ไมโครโฟน” แล้วปิดตัวนี้และเปิดใหม่",
     "silentWindows": "ไม่มีเสียงจากไมค์ เช็กว่าไม่ได้ปิดเสียงไว้ และ Windows อนุญาตให้แอปใช้ไมค์ (“การตั้งค่า > ความเป็นส่วนตัว > ไมโครโฟน”)",
+    "noMic": "ไม่เจอไมโครโฟนในคอมเครื่องนี้ เสียบไมค์ (หรือหูฟังที่มีไมค์) แล้วปิดตัวนี้และเปิดใหม่ ระหว่างนี้พิมพ์สั่งบอทไปก่อน",
     "unsupported": "คำสั่งเสียงจากไมค์ใช้ได้ในแอปบน Windows และ Mac",
     "noProgram": "Loner-Strike ชุดนี้ไม่มีโปรแกรมเสียงมาด้วย ติดตั้งแอปใหม่น่าจะแก้ได้",
     "key": "ปุ่มกดเพื่อพูด",
@@ -287,7 +294,8 @@
     "askFirst": "เปิดคำสั่งเสียงบอทไหม ตอนคุณเปิดเกมเป็นโฮสต์จากหน้า “เล่น” Loner-Strike จะฟังไมค์ของคุณและแปลงสิ่งที่พูดเป็นข้อความบนคอมเครื่องนี้ ไม่มีการเก็บหรือส่งเสียงไปไหน และเข้าใจแค่เสียงของคุณเอง",
     "askFirstPtt": "กดเพื่อพูดจะใส่การผูกปุ่มไว้ใน userconfig.cfg",
     "askInstall": "ต้องมีโมเดลแปลงเสียงก่อน ({{size}}) ติดตั้งครั้งเดียวต่อคอมเครื่องนี้ และใช้ร่วมกับเสียงของเซิร์ฟเวอร์คุณ",
-    "turnOn": "เปิดใช้"
+    "turnOn": "เปิดใช้",
+    "languageAndModel": "ภาษาและโมเดลแปลงเสียง"
   },
   "voiceChoice": {
     "language": "ภาษาที่คุณพูด",
@@ -302,7 +310,9 @@
     "smallSlow": "บนคอมเครื่องนี้ Small อาจใช้เวลาหลายวินาทีต่อประโยค Base เร็วกว่า",
     "recommended": "แนะนำสำหรับคอมเครื่องนี้",
     "downloaded": "ดาวน์โหลดแล้ว",
-    "notDownloaded": "ดาวน์โหลดเมื่อเลือก"
+    "notDownloaded": "ดาวน์โหลดเมื่อเลือก",
+    "baseShort": "เร็ว เหมาะกับผู้เล่นส่วนใหญ่",
+    "smallShort": "แม่นกว่า ช้ากว่าประมาณสามเท่า"
   },
   "files": {
     "parts_other": "{{count}} ส่วน",
@@ -397,6 +407,7 @@
     "stopRecPlain": "หยุดอัด",
     "record": "อัดเดโม",
     "more2": "เพิ่มเติม",
+    "controls": "ควบคุมเกม",
     "chooseMap": "เลือกแมพ",
     "changeMapBtn": "เปลี่ยนแมพ",
     "cancel": "ยกเลิก",
@@ -420,6 +431,8 @@
       "8": "เพลงวิดีโอเกม ออนแอร์ตั้งแต่ 2003",
       "9": "เพลงฮิตยุค 2000",
       "10": "นูเมทัล ตั้งแต่ Korn ถึง Linkin Park",
+      "11": "แร็ปและ R&B ยุค 2000 จากสถานีฮิปฮอปปารีส Generations",
+      "12": "R&B ย้อนยุค 90 และ 2000",
       "13": "แอมเบียนต์และดาวน์เทมโป",
       "14": "เสียงแอมเบียนต์ไม่มีบีต",
       "15": "ฮิปฮอปบรรเลงและฟิวเจอร์โซล",

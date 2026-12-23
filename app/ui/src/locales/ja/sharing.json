@@ -34,6 +34,7 @@
     "acceptedAnInvite": "招待を承諾",
     "madeAnInviteForA": "モデレーターへの招待を作成",
     "typedInTheConsole": "コンソールに入力：{{command}}",
+    "changedTheChatCommands": "チャットコマンドを変更",
     "changedTheModesInThe": "モード投票のモードを変更",
     "changedA5v5Match": "5v5の試合を変更",
     "sent": "{{cmd}}を送信",
@@ -46,7 +47,8 @@
     "mutedAPlayer": "プレイヤーをミュート",
     "setFor": "{{mode}}で{{cvar}}を{{value}}に設定",
     "setTo": "{{cvar}}を{{value}}に設定",
-    "changedAModeSetting": "モードの設定を変更"
+    "changedAModeSetting": "モードの設定を変更",
+    "madeAChange": "何かを変更"
   },
   "controlRoute": {
     "serviceUrl": "サービスのURL",

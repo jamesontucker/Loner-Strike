@@ -5,8 +5,19 @@
     "bans": "Gebannen spelers en IP's, en mutes",
     "rotation": "De mapcycle, de rotatie van elke modus en favoriete maps",
     "plugins": "Plugins die je zelf hebt toegevoegd op de pagina “Mods”",
+    "creations": "Wapens, klassen, wezens en golven uit de studio's, met de models en geluiden die ze gebruiken, de graphs en modusinstellingen uit de Spelmodusstudio, de broncode uit de Pluginstudio en de skins uit de Skinstudio",
     "content": "Maps, models en geluiden die je hebt toegevoegd, rondemuziek en skins, en de GameBanana-downloads. Voor je spel worden maps die je zelf erin hebt gekopieerd alleen van die van Valve onderscheiden als een server hier de bestanden van Valve heeft om mee te vergelijken",
     "mods": "De geïnstalleerde modi en add-ons"
+  },
+  "toBuild": {
+    "title": "Modi om opnieuw te bouwen",
+    "build": "Bouwen",
+    "building": "Bezig met bouwen…",
+    "built": "{{name}} is gebouwd. Je kunt het nu spelen.",
+    "done": "Gebouwd",
+    "failed": "Bij {{name}} moeten eerst problemen worden opgelost. Open het in de Spelmodusstudio.",
+    "studio": "Openen in Spelmodusstudio",
+    "community": "Community openen"
   },
   "prefsNote": "Bij het starten van de app naar updates zoeken, servers laten draaien als de app sluit, en meldingen voor joins en helpers. Niet telefoontoegang, welk spel gekozen is, of folders: die horen bij deze computer.",
   "passwordsNote": "Het consolewachtwoord (RCON), het joinwachtwoord, het HLTV-toeschouwerswachtwoord, Discord-webhooks, de tunneltoken van de websitestatus, en wachtwoorden in instellingenbestanden (rcon_password en sv_password in server.cfg, wachtwoorden van admins in users.ini). Ze worden vergrendeld met het wachtwoord dat je hier kiest, en bij het terugzetten wordt naar dat wachtwoord gevraagd.",

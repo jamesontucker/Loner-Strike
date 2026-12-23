@@ -323,3 +323,110 @@ bad or repeated id id 無效或重複 · plain punctuation 一般標點 · hidde
 run-time error 執行階段錯誤 · crashed 當掉 (crash report 當機報告) · table row / column 列 / 欄 · Plugin diag: tag 標籤（tag）·
 declaration 宣告 · expression 運算式 · nesting 巢狀 · deprecated 已棄用 · public / forward / native / const kept.
 `{{what}}` words for Studio checks are bare nouns (函式、巨集、結構、自訂事件), glued before 「{{name}}」.
+
+## 2.0 terms
+
+Settled by the zh-TW lead, 2026-12-21, from terms-2.0.md. Use these words everywhere (app, server.json, nodes,
+loner_tw.txt, bot chat where it names them). Taiwan words, not zh-CN converted (盃 not 杯, 準決賽, 周邊 not 外設).
+Career and the parody names (career-names.md) stay in Latin letters, half-width space next to Chinese
+（「開始一個新 Career」）.
+
+Career, the mode and its pages:
+- Career → Career (name, never 生涯; a noun around it only where grammar needs one: Career 模式)
+- Careers (list) → Career 列表 · New career → 新 Career (button 建立 Career); "your career" → 你的 Career
+- Home (tab) → 首頁 · The week / Week → 本週 (tab) / 週（第 {{n}} 週、下週）
+- Locker room → 休息室 (the clan's IRC chat; a name, keep it even though it is IRC)
+- Team (tab) → 戰隊 · League → 聯賽 · Web → 網頁 (the in-app browser)
+- Career settings → Career 設定
+- Living world → 生動世界 (presets Focused / Lively / Full → 精簡 / 熱鬧 / 完整) · Custom world → 自訂世界
+
+Career concepts:
+- clan → 戰隊 (shipped; never 公會 / 俱樂部) · clan tag → 戰隊標籤 · clan fund → 戰隊基金 (chip in 出錢 / 湊錢)
+- player (a clan member) → 選手 / 隊員 (玩家 stays for people in a game or on a server)
+- night → 晚（今晚、那一晚、下一晚、第 3 晚; never 夜間） · match night → 聯賽之夜 · cup match → 盃賽
+- rest night / free day → 休息夜 / 空閒日
+- Play it / Watch / Let bots play → 親自上場 / 觀戰 / 交給機器人 (buttons 上場 / 觀戰 / 交給機器人)
+- hidden server → 隱藏伺服器 (shipped)
+- Match simulation → 比賽模擬 (Quick / Light / Balanced / Full → 快速 / 輕度 / 均衡 / 完整)
+- Tryouts → 試訓 (sign someone 簽下) · Transfers → 轉會 · roster → 陣容 · roster lock → 陣容鎖定
+- ringer → 外援 (one night's stand-in) · bench → 替補 · the five / tonight's five → 先發五人 / 今晚先發
+- Captain / Coach → 隊長 / 教練 · caller / In-game leader (IGL) → 指揮 / 指揮（IGL）
+- positions Entry, AWPer, Lurker, Support, Anchor → 突破手 / 狙擊手 / 自由人 / 輔助 / 主防
+  (the bot-people play style Lurker keeps its shipped word)
+- morale / form / nerve / tired → 士氣 / 狀態 / 心態 / 疲勞 (form on fire / steady / a bit cold → 手感火燙 / 穩定 / 手有點冷)
+- Played together (chemistry) → 共同出賽（默契）; chemistry alone 默契
+- scrim → 約戰 (shipped) · Scrim reputation → 約戰口碑
+- rival / Rival skill → 宿敵 / 對手強度 (Gentle / Normal / Steep → 溫和 / 普通 / 強勁)
+- Consequences → 落敗代價 (Relaxed / Standard / Hardcore → 輕鬆 / 標準 / 硬核)
+- Pace → 節奏 (Your own pace / Real time → 自己的節奏 / 即時)
+- Open, Main, Premier, Invite → kept English (division names; league names are built from them)
+- playoffs / semifinal / final / table → 季後賽 / 準決賽 / 決賽 / 積分榜
+- Weekend cup / Regional cups → 週末盃 / 地區盃 · World Cyber Gathering kept
+- Hall of Fame / Legacy / finale → 名人堂 / 傳承 / 終章
+- Trophy cabinet / Scoreboards → 獎盃櫃 / 計分板截圖
+- Gear → 周邊 (CRT, mouse, headset: what Taiwan players call their hardware, 電競周邊) · Away → 缺席
+- Make a player → 建立選手 (.lsplayer kept)
+- Co-op / officer → 合作 / 幹部 (Co-op mode 合作模式)
+
+Practice, tactics, reviews:
+- Practice → 練習 · Drills → 練習項目 (Grenades 投擲物 · Prefire 預瞄 · Retakes 回防 · Aim & DM warmup 瞄準與 DM 熱身 ·
+  Executes 戰術執行)
+- Dry run → 走位演練 · Practice match / sparring clan → 練習賽 / 陪練戰隊
+- Lineup library / Jump throw key → 投擲點位庫 / 跳投鍵 (lineup = 投擲點位)
+- Tactics (tool) → 戰術 · plan / Playbook / Saved throws → 方案 / 戰術本 / 已存投擲
+- Plan trail → 路線指引
+- Quick play → 快速遊戲 · Match reviews / the coach → 賽後檢討 / 教練
+- Quick bot test → 機器人快速測試 · test range → 靶場
+
+Studios and creation (pattern of 生物工作室):
+- Weapon Studio → 武器工作室 · Class Studio → 職業工作室 · Skin Studio → 造型工作室 (skin = 造型, shipped)
+- Weapons & items → 武器與道具 · base weapon → 基礎武器 · class → 職業
+- power / ability → 能力 / 技能 (an ability is a key that fires up to 4 powers: 一個技能最多觸發 4 個能力)
+- sticker / recolor → 貼紙 / 改色
+- Mode balance / Bot people / Bot chat → 模式平衡 / 機器人玩家 (shipped) / 機器人聊天
+
+Bots, voice, memory:
+- AI Conversation → AI 對話 (shipped name, always)
+- Bot voices → 機器人語音 · voice pack / pack lines / live lines → 語音包 / 語音包台詞 / 即時台詞
+- Talk vs type → 說話與打字
+- Mic spammers → 麥霸 (bots blasting music or clips on the mic)
+- Men and women → 男女比例 (share of women 女性比例)
+- Memory / Bots remember you → 記憶 / 機器人記得你
+- Bot friends → 機器人好友
+- looks (Photo, Model, Voice) → 外觀（照片、模型、聲音）
+- AI & voice (server tab) → AI 與語音 (shipped)
+
+Overlay, sharing, devices:
+- Overlay / overlay key → 覆蓋介面 / 覆蓋介面按鍵 (as Discord / NVIDIA 繁中 say 遊戲內覆蓋) · In-game menu → 遊戲內選單
+- Phone page / Use on your phone → 手機面板 / 在手機上使用 (shipped)
+- borderless window → 無邊框視窗
+- Share / share card → 分享 / 分享卡片
+- Steam Deck controls → Steam Deck 按鍵配置
+
+Settled while translating (translators append one line each below):
+- (app-01) Clan (career tab) → 戰隊資料 (Team tab stays 戰隊) · crest / clan logo → 隊徽 · Crest & tag → 隊徽與標籤 · division (word around Open/Main…) → 級別（「{{division}} 級別」）
+- (app-01) seasons → 春季 / 夏季 / 秋季 / 冬季; "{{season}} {{year}}" → 「{{year}} 年{{season}}」 · quarterfinal / groups → 八強賽 / 分組賽 · promoted / relegated → 升級 / 降級
+- (app-01) trade (a kill) → 補槍 · opening duel / first kill → 開局對槍 / 首殺 · full buy / save / force buy → 全起 / ECO / 強起 · forfeit / no-show → 判負 / 缺賽
+- (app-01) rivalry / derby / grudge → 宿怨 / 德比戰 / 宿怨之戰 · reputation → 口碑 · cheating claim → 開外掛檢舉 · map veto / strike → 地圖 BP / 禁 · shoutbox → 留言板
+- (app-01) player stats Aim / Reflexes / Nerve / Teamwork / Utility / Aggression → 瞄準 / 反應 / 心態 / 團隊合作 / 道具運用 / 侵略性 · tryout candidate → 人選 · transfer file (.lscareer) → 轉移檔
+- (app-01) Bot friends kinds Met in a game / Made / After a real player → 在遊戲中認識 / 自己做的 / 以真人為原型 · Always bring → 一定帶 · Soundboard (mic spam) → 音效板 · #pickup game → #pickup 路人局
+- (app-02) no-show → 缺賽 (Away stays 缺席 per 2.0 terms; app-01's 缺席 for no-show collides with it: align on 缺賽) · Graveyard / memorial → 墓園 / 紀念碑 · vacation → 休假 · world code / world seed → 世界代碼 / 世界種子
+- (app-02) suggest / overrule / call (a plan) → 建議 / 推翻 / 下指令 · rotate → 轉點 · star player → 王牌 · tier (league editor) → 級別 · Custom (badge) → 自訂
+- (app-02) jerseys / patch → 隊服 / 布章 (crest on the chest; not 臂章) · engraved gun → 刻名武器 · clutch decal → 殘局貼花 · MVP trim → MVP 金邊 · Scoreboards (screenshots) → 計分板截圖 · Game feel → 比賽臨場感 (not 遊戲感) · Light (level) → 輕量
+- (lead) bigger clans → 大戰隊
+- (app-03) nav hubs in menu paths: Host → 架設 (「架設 › 新增伺服器」) · Create → 創作 (「創作 > 遊戲模式工作室」) · Downloads & features → 下載與功能 · speech / order model → 語音辨識模型 / 指令模型 · phrase matcher → 片語比對 · written line (AI fallback) → 預寫台詞
+- (app-03) co-op: ready check → 準備確認 · off-night → 場外練習 · night server → 比賽伺服器 · Classes: ability menu → 技能選單 · cooldown (Ready again after) → 冷卻時間 · stock player → 原版玩家 · passive (Always on) → 常駐 · Build a drill → 建立練習項目
+- (app-03) Bot chat page: section → 段落 · flag → 旗標 · thread → 對話串 · regulars → 常客 · teabag → 蹲屍 · Steam Deck: Edit Layout 編輯配置 · Radial Menu 放射狀選單 · D-pad 方向鍵 · trackpad 觸控板
+- (app-06) Weapon Studio: base weapon 基礎武器 · Part only (split child) 僅作為部件 · projectile 投射物 · clip / spare ammo 彈匣 / 備彈 · recoil / spread 後座力 / 擴散 · fire modes 半自動 / 全自動 / 點放 / 泵動 / 栓動 · Alt fire 次要開火 · power-up 強化道具 · logic graph 邏輯圖表 · node titles used: On Weapon Fire 武器射擊時 · On Weapon Hit 武器命中時 · On Projectile Land 投射物落地時 · Set Class 設定職業
+- (app-06) Tactics: stop 停留點 · group 小組 · Bomb carrier 揹包手 · Rotator 補位手 · split / fake / stack 分攻 / 假打 / 堆點 · gun rounds 長槍局 · "Bots use tactics" (GMS_BOT_LS_PLANS) 機器人使用戰術 · Skins: tint / hue / color 染色 / 色相 / 換色 · Map extras 地圖附加 · Test & fix 測試與修復 · Customize 個人化 · Watch 觀看
+- (app-04) editor: invalid solid → 無效幾何體 (valid brushes 有效筆刷) · Triangulate → 三角化 · Terrain tool 地形 (sculpt 雕塑, Raise/Lower/Flatten/Smooth/Noise/Walkable 升高/降低/整平/平滑/雜訊/可行走, falloff 衰減, heightmap 高度圖, cell 格子, Resample 重新取樣) · surf ramp 衝浪斜坡 · sky box 天空盒 · texture light 材質光源 · compile profile / switch 編譯設定檔 / 參數 · portal kept (portal 檔 .prt) · path corner 路徑點 · Detail (func_detail) 細節
+- (app-04) Map tests: Timings 跑圖時間 · stock weapon 原版武器 · Weapon test 武器測試 · time to kill / win share 擊殺時間 / 勝率 · Test plans 測試方案
+- (app-04) Locker room IRC: "has quit" * {{name}} 已離線（…） · "sets mode +m" 設定模式 +m · ghosting (via HLTV) 偷看轉播報點 · frag movie 擊殺影片 · bootcamp 集訓 · shoutcast / caster 賽評 · ladder (site) 天梯 · guestbook 留言板 · partner 另一半 (never 他/她)
+- (botchat-01) Jailbreak bot chat: freekill 濫殺 (lead: same as the game text) · KOS 格殺勿論 · ring 擂台 · cells 牢房 · Simon Says 老師說 for the bot warden (game JB_ORDER_SIMON); a bot answering a person's "simon says" keeps it English (orders/zh-TW.ini maps no JB phrase) · 2005 Taiwan stand-ins: myspace 無名, anime con FF/漫博, limewire kuro, pokemon 神奇寶貝
+- (rust-01) off-night → 場外練習 · ready check → 準備確認 · co-op nights → 合作之夜 · behavior (Weapon Studio check lines) → 能力 · invalid solid → 無效幾何體 · fence (gamelimits) → 隔離 · ramp lip → 平頂 · Map (BSP) / Brushes (CSG) / Normal (FGD values) kept English in 「」
+- (game-01) Practice in game: lineup 投擲點位 · Path preview / Real path 軌跡預覽 / 實際軌跡 · Flash check 閃光檢查 · Target drills 標靶練習 · Shooting aids 射擊輔助 · wallbang 穿牆射擊 (noclip stays 穿牆) · taps / bursts 單發 / 點射 · stopped shots 急停射擊 · Scrapbook 計分板截圖 (剪貼簿 = clipboard) · ZE "classic ZE" 經典 ZE
+- (nodes-01) powers (Weapon/Class Studio, Apply Power): Slow 減速 · Freeze 冰凍 · Burn 燃燒 · Poison 中毒 · Mark (red glow) 標記（紅光） · Knockback 擊退 · Heal 治療 · Speed 加速 · Shield 護盾 · Damage boost / power-up 傷害強化 · Invisible 隱形 · Double jump 二段跳 · Wall climb 爬牆 · Jetpack 噴射背包 · alt fire 次要開火 · touch / carried item 觸碰型 / 攜帶型道具
+- (nodes-01) new event node titles end in 時 (武器射擊時, 武器命中時, 投射物落地時, 職業選定時, 技能使用時, 成為典獄長時, 通過檢查點時…), apart from shipped Weapon Fired 武器開火 / Checkpoint Reached 抵達檢查點 · Apply / Clear Powers 套用能力 / 清除能力 · Use Ability 使用技能 · Bot Say 機器人說話 · hint kinds: Base spot 基地點 (others as toolsCommon)
+- (app-05) Named bots → 指定機器人 · hubs Create / Library → 創作 / 資源庫 · Jump to → 跳至 · radar (overview, 2.0 wording) → 雷達圖（俯視圖 in parentheses） · sparring side (Practice) → 陪練方 · Era demos → 當年錄影 · off-night → 場外練習 (as coop)
+- (app-05) Locker room IRC: sets away → 「* X 設定離開：…」 · topic changed → 「* 主題已變更：「…」」 · smurf → 小號 · ace → ACE · Mic spam (Looks/People) → 麥霸
+- (lead, after validators) Map extras → 地圖附加功能 · spare ammo → 備用彈藥 (as shipped nodes) · Rotator → 轉點手 · stock weapon → 原版武器 · path corner → 路徑角點 (路徑點 = bot waypoint) · Timings → 跑圖時間 · freekill → 濫殺 · guestbook and shoutbox are the same clan-site board: 留言板

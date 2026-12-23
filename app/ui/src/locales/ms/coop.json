@@ -1,0 +1,328 @@
+{
+  "title": "Co-op",
+  "kicker": "Co-op · kawan dalam klan ini",
+  "sub": "Kawan main dalam klan anda sebagai diri mereka sendiri, dari Loner-Strike mereka. Aplikasi anda menyimpan Career dan menguruskannya; aplikasi mereka bersambung terus ke aplikasi anda, tidak melalui server sesiapa.",
+  "friendsCount_other": "{{count}} kawan, tinggal {{seats}} tempat",
+  "loading": "Memuatkan…",
+  "saving": "Menyimpan…",
+  "unreachable": "Loner-Strike tidak menjawab. Cuba lagi.",
+  "tryAgain": "Cuba lagi",
+  "trying": "Mencuba…",
+  "turnOn": "Hidupkan co-op",
+  "turnOff": "Matikan co-op",
+  "offAsk_other": "Matikan co-op? Kesemua {{count}} kawan hilang akses serta-merta. Pemain mereka kekal dalam roster sebagai bot.",
+  "th": {
+    "friend": "Kawan",
+    "playsAs": "Main sebagai",
+    "role": "Peranan",
+    "status": "Status"
+  },
+  "joinedWhen": "masuk {{when}}",
+  "makingPlayer": "(buat pemain bila masuk)",
+  "bench": "simpanan",
+  "officer": {
+    "kicker": "Pegawai",
+    "sub": "Semasa {{host}} tiada, anda boleh mulakan semakan sedia dan tetapkan lima pemain. Aplikasi {{host}} masih perlu hidup.",
+    "in5": "Salah seorang daripada lima",
+    "other": "Tukar dengan",
+    "swap": "Tukar",
+    "hostSub": "Pegawai boleh mulakan semakan sedia dan menukar lima pemain semasa anda tiada. Aplikasi anda masih perlu hidup."
+  },
+  "online": "Online",
+  "seen": "dilihat {{when}}",
+  "app": "aplikasi {{version}}",
+  "noSteam": "tiada SteamID: main sebagai bot",
+  "never": "tidak pernah",
+  "justNow": "baru sahaja",
+  "minutesAgo_other": "{{count}} minit lalu",
+  "hoursAgo_other": "{{count}} jam lalu",
+  "noFriends": "Belum ada sesiapa. Buat satu jemputan untuk setiap kawan.",
+  "removeNote": "“Buang” menarik balik key kawan itu serta-merta: aplikasinya tidak dapat melihat Career ini lagi. Anda pilih sama ada pemainnya kekal sebagai bot yang anda simpan, atau pergi.",
+  "remove": {
+    "btn": "Buang…",
+    "ask": "Buang {{name}} dari klan? Aksesnya tamat serta-merta. Kekalkan pemainnya dalam roster sebagai bot?",
+    "keepBot": "Buang, kekalkan sebagai bot",
+    "goneAsk": "Buang {{name}} dan lepaskan pemainnya juga?",
+    "gone": "Buang, pemain pergi"
+  },
+  "invite": {
+    "title": "Jemput kawan",
+    "sub": "Satu kod untuk setiap kawan: ia berfungsi sekali, selama sehari. Ia membawa lokasi aplikasi anda, cap jari sijilnya dan rahsia sekali guna.",
+    "make": "Buat jemputan",
+    "making": "Membuat jemputan…",
+    "copyMessage": "Salin mesej",
+    "copyCode": "Salin kod",
+    "copied": "Disalin.",
+    "copyFailed": "Tidak dapat menyalin. Pilih kod itu dan salin sendiri.",
+    "done": "Siap",
+    "howTheyUse": "Kawan anda tampal kod itu dalam Loner-Strike miliknya: Career, “Klan tempat anda main”, “Sertai klan kawan”. Dia hanya akan nampak Career ini: tidak sekali-kali fail, tetapan, Career lain atau server anda.",
+    "pending": "Jemputan belum digunakan",
+    "expires_other": "tamat dalam {{count}} jam",
+    "notUsed": "Menunggu kawan anda menampalnya.",
+    "cancel": "Batalkan jemputan",
+    "full": "Klan co-op paling ramai lima orang: anda dan empat kawan."
+  },
+  "inviteMessage": "Jom join klan {{clan}} dalam Career Loner-Strike aku! Dalam Loner-Strike: Career, Klan tempat anda main, Sertai klan kawan, lepas tu tampal kod ni (boleh guna sekali je, untuk sehari):\n{{code}}",
+  "reach": {
+    "title": "Cara kawan sampai kepada anda",
+    "sub": "Cara yang sama seperti “Main dengan kawan”: rangkaian ini, Terus (router anda membuka port), tunnel playit.gg, atau LAN maya (Tailscale, ZeroTier, Radmin, Hamachi).",
+    "addresses": "Alamat yang kawan guna untuk sampai ke komputer ini (pisahkan dengan koma)",
+    "save": "Simpan alamat",
+    "openPorts": "Buka port pada router saya",
+    "opening": "Meminta router…",
+    "opened": "Router anda sudah membuka port. Kawan boleh sampai kepada anda di {{address}}.",
+    "check": "Semak boleh dihubungi",
+    "checking": "Menyemak…",
+    "reachable": "Boleh dihubungi",
+    "notReachable": "tak boleh dihubungi dari sini (router mungkin tak boleh loop back: minta kawan cuba)",
+    "none": "Tambah alamat dahulu.",
+    "ports": "Port: pautan co-op TCP {{link}}, game malam itu UDP {{game}}.",
+    "allGood": "Kawan boleh sampai kepada anda di {{address}}.",
+    "details": "Butiran rangkaian",
+    "help": "Mereka belum boleh sampai kepada anda: cara membaikinya"
+  },
+  "set": {
+    "title": "Malam co-op",
+    "botTag": "Tunjuk “BOT” pada papan skor untuk bot (mati: ping yang meyakinkan)",
+    "balance": "Lengkung seteru mengira orang",
+    "binding": "Undian pilihan pelan mengikat (tidak sekali-kali duit, roster atau kick)",
+    "spectators": "Orang lain boleh menonton malam co-op",
+    "wait": "Semakan sedia menunggu (minit)",
+    "port": "Port server malam (UDP)",
+    "gameAddress": "Alamat game untuk kawan (bila ia bukan alamat anda dengan port itu)",
+    "gameAddressHint": "cth. tunnel UDP playit: 147.185.221.10:41234",
+    "cap": "Had roster dengan co-op: {{count}} (sehingga lima orang dan lima bot penuh)."
+  },
+  "bal": {
+    "title": "Keseimbangan",
+    "why": "Kenapa liga ini lebih sukar: {{people}} orang dalam roster anda, jadi klan baharu masuk {{shift}} mata lebih kuat. Ia hanya berubah antara musim, tidak sekali-kali semasa musim berjalan.",
+    "none": "{{people}} orang dalam roster anda. Lengkung seteru mengambil kira mereka mulai musim depan (tidak sekali-kali semasa musim berjalan).",
+    "measured": "Diukur {{level}} (julat {{lo}}-{{hi}}).",
+    "startUp": "Mula satu divisyen lebih tinggi",
+    "startUpAsk": "Mula dalam Main, bukan Open? Malam musim Open yang belum dimainkan diganti dengan malam Main. Hanya sebelum perlawanan liga pertama.",
+    "startedUp": "Klan ini bermula satu divisyen lebih tinggi."
+  },
+  "s2": {
+    "title": "Undian dan cadangan",
+    "about": "Undi untuk",
+    "aboutHint": "Pembukaan T di de_dust2",
+    "options": "Pilihan (pisahkan dengan koma)",
+    "optionsHint": "Long, Split mid, Rush B",
+    "open": "Buka undian",
+    "pick": "Pilih {{option}}",
+    "picked": "Dipilih: {{option}}",
+    "suggestions": "Cadangan",
+    "take": "Terima",
+    "not": "Bukan sekarang",
+    "why": "Kenapa (kawan itu nampak)",
+    "taken": "diterima",
+    "notTaken": "tidak diterima",
+    "offnights": "Malam latihan kawan",
+    "offAim": "{{name}}: {{minutes}} minit latihan aim (minggu {{week}})",
+    "offPickup": "{{name}}: game pickup {{minutes}} minit (minggu {{week}})",
+    "kind": {
+      "sign": "ambil pemain",
+      "rest": "malam rehat",
+      "scrim": "alih scrim",
+      "other": "lain-lain"
+    }
+  },
+  "tonight": {
+    "title": "Co-op malam ini",
+    "noneInFive": "Co-op: tiada kawan anda dalam lima malam ini. Pemain mereka main sebagai bot jika mereka masuk.",
+    "startSub_other": "{{count}} kawan dalam lima malam ini. Mulakan semakan sedia: aplikasi mereka akan memberitahu mereka.",
+    "startReady": "Mulakan semakan sedia",
+    "host": "anda, host",
+    "ready": "Sedia",
+    "cant": "Tak boleh malam ini",
+    "noAnswer": "Belum menjawab",
+    "offline": "aplikasi offline sejak {{when}}",
+    "missing_other": "{{name}} dan yang lain tiada di sini. Tukar seseorang masuk?",
+    "missingSub": "Membuka pertukaran biasa di halaman Pasukan. Atau tunggu mereka.",
+    "swap": "Tukar…",
+    "wait": "Tunggu 5 minit lagi",
+    "cancel": "Batalkan malam ini",
+    "start": "Mulakan malam co-op ({{ready}} daripada {{count}} sedia)",
+    "starting": "Memulakan server malam…",
+    "startNote": "Malam ini berjalan di server tersembunyi; game anda masuk ke situ, begitu juga kawan anda yang menjawab Sedia. Sesiapa yang tidak sedia main sebagai bot.",
+    "running": "Malam co-op sedang berjalan. Game anda masuk ke server malam; kawan masuk dari aplikasi mereka.",
+    "rejoin": "Masuk malam ini",
+    "rejoinNote": "Game anda crash atau tak masuk? Masuk malam ini semula. Bot main di slot anda sehingga anda kembali.",
+    "said": "{{name}} kata: {{answer}}"
+  },
+  "you": "Anda",
+  "pos": {
+    "entry": "Entry",
+    "awp": "AWPer",
+    "support": "Support",
+    "lurk": "Lurker",
+    "anchor": "Anchor"
+  },
+  "games": {
+    "cstrike": "Counter-Strike 1.6",
+    "czero": "Condition Zero"
+  },
+  "joined": {
+    "kicker": "Co-op",
+    "title": "Klan tempat anda main",
+    "none": "Belum ada. Bila kawan hantar jemputan co-op kepada anda, tampal di bawah.",
+    "hosted": "Career milik {{host}}",
+    "next": "seterusnya: vs {{vs}}",
+    "open": "Buka"
+  },
+  "join": {
+    "paste": "Sertai klan kawan: tampal jemputan yang dia hantar",
+    "peek": "{{clan}}, Career milik {{host}} ({{game}}).",
+    "name": "Nama anda dalam klan itu",
+    "nameHint": "dari nama Steam anda",
+    "btn": "Sertai klan",
+    "joining": "Menyertai…",
+    "done": "Anda kini dalam klan {{clan}}. Buat pemain anda seterusnya.",
+    "note": "Nama dan SteamID anda dihantar ke aplikasi kawan anda (supaya server malamnya kenal anda), tiada yang lain."
+  },
+  "back": "‹ Senarai Career",
+  "head": {
+    "when": "Career milik {{host}} · {{season}} {{year}}, minggu {{week}}",
+    "hosted": "Career milik {{host}}",
+    "connected": "Bersambung ke aplikasi {{host}}",
+    "offline": "Host offline"
+  },
+  "offline": {
+    "title": "Host offline: Loner-Strike milik {{host}} tidak dapat dihubungi",
+    "refused": "Aplikasi host menolak",
+    "asOf": "Kali terakhir dihubungi: {{when}}. Tiada apa yang berfungsi tanpa host; yang disimpan di sini buat sementara: masa malam seterusnya (untuk peringatan) dan kad anda sendiri.",
+    "next": "Seterusnya: vs {{vs}} di map {{map}}"
+  },
+  "tabs": {
+    "team": "Pasukan",
+    "league": "Liga",
+    "locker": "Bilik persalinan",
+    "me": "Pemain saya",
+    "scrapbook": "Papan skor"
+  },
+  "person": "Orang",
+  "bot": "Bot",
+  "captain": "Kapten",
+  "coachHost": "Jurulatih, menonton dari tepi",
+  "thatsYou": "Itu anda",
+  "benchTitle": "Simpanan",
+  "teamNote": "Anda nampak pasukan, liga dan Bilik persalinan. Barisan, uji bakat, duit dan tetapan ialah milik {{host}}.",
+  "league": {
+    "clan": "Klan",
+    "played": "P",
+    "won": "M",
+    "lost": "K",
+    "diff": "+/-",
+    "none": "Belum ada musim liga.",
+    "next": "Seterusnya: vs {{vs}} di map {{map}}",
+    "results": "Malam terakhir",
+    "result": "vs {{vs}} di map {{map}}: {{us}}-{{them}}",
+    "mine": "anda {{k}}-{{d}}"
+  },
+  "mvp": "MVP",
+  "locker": {
+    "say": "Cakap sesuatu dalam {{chan}}…",
+    "send": "Hantar",
+    "makeFirst": "Buat pemain anda dahulu untuk bercakap dalam #clan.",
+    "note": "Pilihan klan tetap diputuskan oleh {{host}}, kapten."
+  },
+  "me": {
+    "kicker": "Pemain saya",
+    "nights_other": "{{count}} malam dimainkan sebagai orang sebenar: {{k}} kill, {{d}} mati.",
+    "whenBots": "Bila bot memainkan satu malam tanpa anda",
+    "drift": "Dari bajet ciptaan, bergerak sedikit ke arah apa yang anda betul-betul buat pada malam perlawanan (▲ permainan anda menaikkannya). Pada malam yang anda main, nombor anda datang daripada apa yang anda buat."
+  },
+  "make": {
+    "kicker": "Pemain anda",
+    "title": "Buat pemain anda",
+    "editKicker": "Rupa pemain anda",
+    "editTitle": "Nama, posisi dan rupa",
+    "name": "Nama",
+    "country": "Negara",
+    "age": "Umur",
+    "pos": "Posisi",
+    "gun": "Senjata",
+    "bio": "Bio",
+    "points": "Mata tinggal: {{left}} (had {{cap}})",
+    "note": "Mata ini hanya digunakan bila bot memainkan satu malam tanpa anda. Pada malam yang anda main, nombor anda milik anda.",
+    "btn": "Buat pemain saya",
+    "save": "Simpan",
+    "full": "Roster klan sudah penuh. Minta host kosongkan tempat."
+  },
+  "ready": {
+    "title": "Semakan sedia: vs {{vs}} di map {{map}}",
+    "inFive": "Anda main sebagai {{pos}}",
+    "bench": "Anda simpanan malam ini",
+    "count": "{{ready}} daripada {{count}} jawab sedia",
+    "ready": "Sedia",
+    "cant": "Tak boleh malam ini",
+    "serverUp": "Malam ini sudah bermula: vs {{vs}}. Masuk sekarang.",
+    "join": "Masuk malam ini"
+  },
+  "avail": {
+    "ask": "vs {{vs}}, {{when}}: anda boleh hadir?",
+    "yes": "Ya",
+    "maybe": "Mungkin",
+    "no": "Tidak"
+  },
+  "steam": {
+    "note": "Aplikasi host tidak tahu SteamID anda, jadi pemain anda ialah bot pada malam co-op. Hantar dari Steam di komputer ini (Steam perlu berjalan). Ia dikira mulai malam seterusnya.",
+    "send": "Hantar SteamID saya",
+    "sent": "Dihantar. Pemain anda milik anda mulai malam seterusnya."
+  },
+  "play": {
+    "joining": "Memulakan game dan masuk…",
+    "restartAsk": "Game anda sedang dibuka dan tidak boleh disuruh masuk ke server ini. Tutup dan masuk?",
+    "restart": "Tutup dan masuk"
+  },
+  "leave": {
+    "btn": "Keluar dari klan…",
+    "ask": "Keluar dari klan {{clan}}? Pemain anda kekal bersama mereka sebagai bot; anda simpan salinan pemain anda dan entri Dewan Kemasyhuran.",
+    "done": "Anda sudah keluar dari klan."
+  },
+  "s2f": {
+    "kicker": "Undian, cadangan, malam latihan",
+    "binding": "mengikat",
+    "suggest": "Cadangkan sesuatu kepada kapten",
+    "suggestHint": "cth. ambil AWPer dari #pickup",
+    "send": "Hantar",
+    "waiting": "menunggu jawapan",
+    "offnight": "Malam latihan (tinggal {{left}} minggu ini)",
+    "aim": "Latihan aim",
+    "pickup": "Game pickup",
+    "minutes": "Minit",
+    "hits": "Kena %",
+    "kills": "Kill",
+    "deaths": "Mati",
+    "sendOff": "Hantar"
+  },
+  "hall": {
+    "title": "Dewan Kemasyhuran: Klan co-op",
+    "people_other": "{{count}} orang",
+    "record": "{{w}}-{{l}} dalam perlawanan liga",
+    "playedIn": "main dalam (Career milik {{host}})"
+  },
+  "ov": {
+    "vs": "vs {{vs}}",
+    "score": "Round {{round}} daripada {{max}}: {{us}} - {{them}}"
+  },
+  "scrap": {
+    "none": "Belum ada malam co-op dengan kad papan skor.",
+    "alt": "Papan skor akhir vs {{vs}} di map {{map}}",
+    "mine": "anda {{k}}-{{d}}, {{adr}} kerosakan setiap round, rating {{rating}}"
+  },
+  "setWhy": {
+    "botTag": "Hidup: bot dipaparkan sebagai BOT. Mati (disyorkan): bot dapat ping yang meyakinkan, macam papan skor sebenar.",
+    "balance": "Disyorkan. Lebih ramai orang dalam lima pemain menjadikan klan lebih kuat, jadi klan baharu dalam liga masuk sedikit lebih kuat. Hanya berubah antara musim.",
+    "binding": "Mati (disyorkan): undian pelan ialah nasihat dan anda yang pilih. Hidup: undian yang menentukan. Tidak sekali-kali untuk duit, roster atau kick.",
+    "spectators": "Membenarkan orang yang tidak bermain menonton malam co-op di servernya."
+  },
+  "joinLink": "Sertai klan kawan ›",
+  "talked": {
+    "kicker": "Apa yang bot ingat daripada apa yang anda cakap",
+    "text": "Janji, pelan, permintaan dan pertengkaran dari #clan. Bot mengungkitnya dalam perlawanan. Ia milik anda seorang dan kekal pada komputer host.",
+    "forgetOne": "Lupakan",
+    "forgetAll": "Lupakan semuanya",
+    "forgetting": "Melupakan…"
+  }
+}

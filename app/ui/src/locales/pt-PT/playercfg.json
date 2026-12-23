@@ -194,5 +194,10 @@
     "saving": "A guardar…"
   },
   "saved": "Guardado.",
+  "onDisk": {
+    "text": "As definições de {{label}} mudaram desde que esta página as leu (o jogo guarda a config quando fecha). Recomeçar a partir das definições novas ou manter as tuas escolhas? Guardar as tuas escolhas substitui o que mudou.",
+    "reload": "Usar as definições novas",
+    "keep": "Manter as minhas escolhas"
+  },
   "seeThrough": "Transparente"
 }

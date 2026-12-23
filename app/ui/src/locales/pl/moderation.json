@@ -11,7 +11,7 @@
     "ban": "Zbanuj",
     "isBanned": "{{player}} ma bana",
     "banning": "Banowanie: {{player}}…",
-    "aTimedBanAlsoEnds": "Ban czasowy kończy się też przy restarcie serwera.",
+    "timedBanKept": "Przetrwa restarty i aktualizacje: Loner-Strike przywraca go, gdy jest otwarte.",
     "banWeek": "Zbanować {{player}} na tydzień? Jeśli gra, wyleci z serwera. {{note}}",
     "banGood": "Zbanować {{player}} na zawsze? Jeśli gra, wyleci z serwera. {{note}}"
   },

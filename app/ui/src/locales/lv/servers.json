@@ -16,7 +16,19 @@
     "restartAndJoin": "Restartēt un pievienoties"
   },
   "stateTag": {
-    "cantReach": "Nesasniedzams"
+    "cantReach": "Nesasniedzams",
+    "notAnswering": "Darbojas · neatbild",
+    "notAnsweringWhy": "Tā process darbojas, bet konsole kādu laiku nav atbildējusi."
+  },
+  "serverUpdates": {
+    "waiting": "Šim serverim gaida atjauninājumi ({{what}}).",
+    "whatsInThem": "Kas tajos ir",
+    "hide": "Paslēpt līdz jauniem atjauninājumiem",
+    "title": "Atjauninājumi, kas gaida serveri {{name}}",
+    "madeHere": "Tiek sagatavoti šeit tavā datorā un, ja serveris ir citā mašīnā, augšupielādēti uz to. Tā iestatījumi, admini un kartes paliek.",
+    "settingsOnHealth": "Iestatījums tam ir cilnē „Stāvoklis”.",
+    "openHealth": "Atvērt cilni „Stāvoklis”",
+    "close": "Aizvērt"
   },
   "updateNote": {
     "updatesWaitingTheirTurnAnother": "Atjauninājumi gaida savu kārtu: pašlaik tiek atjaunināts cits serveris.",
@@ -103,7 +115,14 @@
     "settingUpALinuxServer": "Linux servera uzstādīšana",
     "stepByStepFromRenting": "Soli pa solim: no mašīnas īrēšanas līdz pirmajai spēlei",
     "settingUpALinuxServer2": "Linux servera uzstādīšana",
-    "joiningBusy": "Pievienojas…"
+    "joiningBusy": "Pievienojas…",
+    "noGameTitle": "Hostēšanai vajag spēli",
+    "needsGame": "Serveri tiek veidoti no tavas Counter-Strike 1.6 vai Condition Zero kopijas: vispirms iegādājies spēli.",
+    "needsGameLong": "Serveris tiek veidots no tavas Counter-Strike 1.6 vai Condition Zero kopijas, un tu tam pievienojies ar to pašu spēli, tāpēc Loner-Strike vajag, lai spēle vispirms būtu šajā datorā. Šeit neizdevās atrast nevienu no tām.",
+    "needsSetup": "Vispirms uzstādi Loner-Strike savā spēlē: serveri tiek veidoti no tās.",
+    "notSetUpTitle": "Vispirms uzstādi Loner-Strike",
+    "notSetUpText": "Loner-Strike atrada spēli {{game}}, bet tur tas vēl nav uzstādīts. Serveris tiek veidots no tavas spēles ar Loner-Strike tajā (tā režīmiem, spraudņiem un kartēm), tāpēc vispirms uzstādi to, tad izveido serveri šeit.",
+    "setItUp": "Uzstādīt"
   },
   "lockedFor": {
     "adminsOnly": "Tikai admini",
@@ -165,6 +184,10 @@
     "thisNeedsTheServerRunning": "Šim vajag, lai serveris darbotos, bet {{host}} neatbild.",
     "thisNeedsTheServerRunning2": "Šim vajag, lai serveris darbotos. To palaiž īpašnieks vai admins.",
     "thisNeedsTheServerRunning3": "Šim vajag, lai serveris darbotos.",
+    "stoppedModes": "Izvēlies režīmu, kurā tas palaižas, šeit vai augstāk laukā „Palaist režīmā”, tad palaid serveri. Kad tas darbojas, šī lapa pārslēdz režīmus uzreiz spēlē.",
+    "stoppedSettings": "Šie iestatījumi tiek nolasīti no darbojošā servera. Palaid to, lai tos redzētu un mainītu.",
+    "stoppedBots": "Šie iestatījumi tiek nolasīti no darbojošā servera. Palaid to, lai tos redzētu un mainītu. Tas palaižas ar botiem, kas tam bija pēdējo reizi (jauns serveris sāk ar 9).",
+    "startsInMode": "Režīms, kurā tas palaižas",
     "connectingToTheServer": "Savienojas ar serveri…",
     "theServerIsntAnsweringYet": "Serveris vēl neatbild.",
     "openTheConsole": "Atvērt konsoli",
@@ -175,7 +198,7 @@
     "getMaps": "Iegūt kartes",
     "backToMaps": "Atpakaļ uz kartēm",
     "rules": "Noteikumi",
-    "funEffects": "Izklaide un efekti",
+    "funEffects": "Efekti",
     "modsCopiedTo": "Modi nokopēti uz {{name}}",
     "startingIn": "Palaiž {{name}} režīmā {{mode}}…",
     "itsOwnersLonerStrike": "tā īpašnieka Loner-Strike",
@@ -242,7 +265,16 @@
     "unsavedChanges": "Nesaglabātas izmaiņas",
     "giveTheServerAName": "Dod serverim nosaukumu.",
     "visibilityChange": "{{visibility}}. To, paroli un adresi maini cilnē „<TabLink>Kas var pievienoties</TabLink>”.",
-    "visibilityPasswordChange": "{{visibility}}, ar pievienošanās paroli. To, paroli un adresi maini cilnē „<TabLink>Kas var pievienoties</TabLink>”."
+    "visibilityPasswordChange": "{{visibility}}, ar pievienošanās paroli. To, paroli un adresi maini cilnē „<TabLink>Kas var pievienoties</TabLink>”.",
+    "otherFolders": "Citas mapes, ko tā spēle drīkst lasīt",
+    "otherFoldersInfo": "Mapes servera mašīnā, pa vienai rindā, ko tā spēle drīkst lasīt papildus savai: kartes vai cits saturs, ko glabā citur, piemēram, /mnt/maps. Spēle tās nevar mainīt. Ar saiti servera mapē uz citu vietu vairs nepietiek: spēle ir norobežota savā mapē un šajās mapēs.",
+    "foundLinked": "Uz šīm mapēm ved saites no šī servera mapes. Šīs saites varēja izveidot arī pati spēle.",
+    "allowFolder": "Atļaut",
+    "foundLinkedHow": "Atļauj tikai mapes, ko izveidoji tieši šim serverim, piemēram, kartes, ko glabā citā diskā. Atļautās nonāk sarakstā augstāk; saglabā, lai tās izmantotu.",
+    "notThese": "Ne šīs",
+    "blockedLinks": "Tā spēle vairs nevar sekot šīm saitēm servera mapē: tās ved uz mājas mapi, sistēmas mapi vai cita servera mapi, kur to neielaiž norobežojums. Kartes vai modeļi, uz kuriem tās ved, neatvērsies.",
+    "blockedLinksHow": "Nokopē vai pārvieto to, uz ko tās ved, servera mapē vai savā mapē ārpus mājas mapes (piemēram, /mnt/maps) un atļauj šo mapi augstāk.",
+    "gotIt": "Skaidrs"
   },
   "joinSettings": {
     "savedButIsntOnThe": "Saglabāts, bet {{server}} vēl nav serveru sarakstā: {{error}}",
@@ -401,7 +433,7 @@
     "closeWithoutMakingIt": "Aizvērt, neizveidojot",
     "couldntCheckTheServer": "Neizdevās pārbaudīt serveri.",
     "connectingTo": "Savienojas ar {{host}}…",
-    "sameModesSettingsAdminsAnd": "Tādi paši režīmi, iestatījumi, admini un kartes kā tavai spēlei",
+    "sameModesSettingsAdminsAnd": "Tādi paši režīmi, iestatījumi, admini, spraudņi un kartes kā tavai spēlei",
     "copyThisServersSetup": "Kopēt šī servera uzstādījumu",
     "theBasicsClassicDeathmatchKnife": "Pamati: classic, deathmatch, knife, surf un pārējie iebūvētie režīmi",
     "settingUpOnItTakes": "Uzstāda mašīnā {{host}}. Aizņem 5 līdz 15 minūtes. Turi Loner-Strike atvērtu, līdz tas ir pabeigts.",
@@ -464,7 +496,8 @@
     "myGame": "Mana spēle",
     "startFresh": "Sākt no nulles",
     "portUsedBy": "{{port}} izmanto „{{server}}”",
-    "portUsedByHltv": "{{port}} izmanto HLTV serverī „{{server}}”"
+    "portUsedByHltv": "{{port}} izmanto HLTV serverī „{{server}}”",
+    "makingTheServer": "Veido serveri…"
   },
   "importServer": {
     "closeWithoutAddingTheServer": "Aizvērt, nepievienojot serveri?",
@@ -497,7 +530,7 @@
     "letTheRightPeopleIn": "Ielaid pareizos cilvēkus",
     "thisNetworkOnlyYourWi": "Šis tīkls: tikai tavs Wi-Fi vai LAN. Ikviens ar adresi: draugi, kam to nosūti. Steam sarakstā: jebkurš, un servera adrese ir redzama publiski (serverim tavā datorā tā ir tava mājas adrese).",
     "friendsOutsideYourNetworkNeed": "Draugiem ārpus tava tīkla vajag ceļu iekšā: pāradresē servera UDP portu maršrutētājā vai spēlējiet visi virtuālā LAN (ZeroTier, Radmin VPN, Tailscale). Skat. servera cilni „Kas var pievienoties”.",
-    "onWindowsAllowLonerStrike": "Uz Windows atļauj Loner-Strike un serveri caur ugunsmūri, kad tas prasa, citādi cilvēki nevarēs pieslēgties. Nospiedi „Atcelt”? Windows drošība › Atļaut programmu caur ugunsmūri › hlds.exe: atzīmē „Privāts” un „Publisks”.",
+    "onWindowsAllowLonerStrike": "Uz Windows atļauj Loner-Strike un serveri caur ugunsmūri, kad tas prasa, citādi cilvēki nevarēs pieslēgties. Nospiedi „Atcelt”? Windows drošība › Atļaut programmu caur ugunsmūri › Loner-Strike game server: atzīmē rūtiņas „Privāts” un „Publisks”.",
     "shareTheWorkSharedControl": "Sadali darbu („Kopīga vadība”)",
     "inviteOnlyPeopleYouTrust": "Uzaicini tikai cilvēkus, kuriem uzticies, un sāc ar moderatora lomu: lielākajā daļā vakaru pietiek ar kikiem, apklusināšanu, īsiem baniem un kartes maiņu.",
     "makeSomeoneAnAdminWhen": "Padari kādu par adminu, kad viņam jāmaina iestatījumi, režīmi, kartes un jārestartē. „Kas var pievienoties”, paroles, mašīna un dzēšana paliek tev.",
@@ -677,7 +710,7 @@
     "mods": "Modi",
     "skinsModels": "Skini un modeļi",
     "sounds": "Skaņas",
-    "getMore": "Iegūt vairāk",
+    "getMore": "Iegūt kartes un vairāk",
     "communityContent": "Kopienas saturs",
     "server": "Serveris",
     "game": "Spēle",
@@ -742,6 +775,10 @@
       "label": "Spēle savā smilškastē",
       "why": "Spēles serviss ir no vecākas Loner-Strike versijas. Tas tiks atjaunināts nākamajā servera palaišanā."
     },
+    "applimits": {
+      "label": "Arī Loner-Strike izmaiņas smilškastē",
+      "why": "Šī mašīna nevar izpildīt to, ko Loner-Strike dara servera mapē (augšupielādes, iestatījumi, labojumi), ar spēles ierobežojumiem, tāpēc tas notiek bez tiem. Vajag systemd 245 vai jaunāku (Ubuntu 20.04, Debian 11 un jaunākas) un sudo bez paroles lietotājam, ar kuru Loner-Strike pieslēdzas."
+    },
     "memory": {
       "why": "Atmiņa gandrīz beigusies, tāpēc mašīna var palēnināties vai apturēt serveri. Palīdz mazāk botu vai serveru šajā mašīnā vai plāns ar vairāk atmiņas."
     },
@@ -752,5 +789,117 @@
       "label": "Žurnāli nepāraug",
       "why": "Nekas neapgriež servera žurnālus, tāpēc tie aug, līdz disks ir pilns. Loner-Strike var tos apgriezt reizi dienā."
     }
+  },
+  "ownCopies": {
+    "allowPlayersWithTheirOwn": "Atļaut spēlētājus ar savu spēles kopiju<span>Katrs saņem savu ID, kas nevar sakrist ar kāda cita ID. No nākamās palaišanas</span>",
+    "allowPlayersWithTheirOwn2": "Atļaut spēlētājus ar savu spēles kopiju",
+    "onFromTheNextStart": "Spēlētāji ar savu spēles kopiju varēs pievienoties no nākamās palaišanas",
+    "offFromTheNextStart": "Spēlētāji ar savu spēles kopiju nevarēs pievienoties no nākamās palaišanas",
+    "ownReunionSafe": "Šis serveris ielādē tevis uzstādītu Reunion, un tā reunion.cfg ir drošs. Spēlētāji ar savu spēles kopiju var pievienoties",
+    "ownReunionUnsafe": "Šis serveris ielādē tevis uzstādītu Reunion, un tā reunion.cfg nav drošs: spēlētājs varētu piesavināties kāda cita ID. Loner-Strike to atstāj, kā ir, un serveris joprojām palaižas. Lai to padarītu drošu, iestati šos reunion.cfg, tad restartē serveri:",
+    "ownReunionSalt": "(32 burti un cipari, nesākas ar 0)",
+    "ownReunionUnknown": "Šis serveris ielādē tevis uzstādītu Reunion, bet tā reunion.cfg neizdevās pārbaudīt",
+    "claimWaiting": "Gaida, kamēr tava spēle pievienosies un pieteiks šo serveri kā tavu (atlicis: {{secs}} s)",
+    "claimDone": "Tava spēle pieteica šo serveri: kad pievienojies no šī datora, tev ir loma „Īpašnieks”",
+    "claimRefused": "Serveris noraidīja tavas spēles pieteikumu. Spied pogu „Pievienoties” vēlreiz",
+    "claimOtherId": "Šo serveri jau agrāk pieteica cita spēles kopija. Lai to pieteiktu ar šo, noņem veco īpašnieku tā lapā „Admini”, tad vēlreiz spied pogu „Pievienoties”",
+    "claimExpired": "Tava spēle laikus nepieteica serveri. Spied pogu „Pievienoties” vēlreiz"
+  },
+  "sections": {
+    "overview": "Pārskats",
+    "game": "Spēle",
+    "players": "Spēlētāji",
+    "library": "Bibliotēka",
+    "advanced": "Papildu",
+    "why": {
+      "overview": "Vai tas darbojas, vai cilvēki tiek iekšā",
+      "game": "Kas tiek spēlēts un kā",
+      "players": "Kas ir serverī, kas to vada, kas ko darīja",
+      "library": "Kas ir serverī un ko tas sūta spēlētājiem",
+      "advanced": "Iestata vienreiz, maina reti"
+    },
+    "attn": {
+      "reports_zero": "{{count}} sūdzības gaida",
+      "reports_one": "{{count}} sūdzība gaida",
+      "reports_other": "{{count}} sūdzības gaida",
+      "updates_zero": "{{count}} Loner-Strike atjauninājumi gaida",
+      "updates_one": "{{count}} Loner-Strike atjauninājums gaida",
+      "updates_other": "{{count}} Loner-Strike atjauninājumi gaida"
+    },
+    "needsLook": "Jāapskata"
+  },
+  "nextSteps": {
+    "title": "Nākamie soļi jaunam serverim",
+    "left_zero": "Atlikuši {{count}} no {{total}}",
+    "left_one": "Atlicis {{count}} no {{total}}",
+    "left_other": "Atlikuši {{count}} no {{total}}",
+    "doneWord": "izdarīts",
+    "mode": "Izvēlies tā režīmu",
+    "modeNote": "„Spēle” › „Režīmi” vai režīms blakus pogai „Palaist serveri”.",
+    "maps": "Iestati tā karšu rotāciju",
+    "mapsNote": "„Spēle” › „Rotācija un papildiespējas”: kartes, ko tas spēlē, pēc kārtas.",
+    "join": "Izlem, kas var pievienoties",
+    "joinNote": "Parole un vai tas ir serveru sarakstos.",
+    "admin": "Pievieno adminu",
+    "adminNote": "„Spēlētāji” › „Admini”: kas tajā var izpildīt komandas, sākot ar tevi."
+  },
+  "sendBack": {
+    "what": "Šī servera atjauninājums tā mašīnā neizdevās, un iepriekšējā versija tur vēl nav atjaunota. Loner-Strike pats mēģina vēlreiz ik pēc dažām minūtēm. Serveris paliek apturēts, līdz tā ir atpakaļ, lai tas nekad nedarbotos pa pusei atjaunināts.",
+    "putBack": "Atgriezt serveri pie pēdējās labās versijas",
+    "puttingBack": "Atgriež…",
+    "reinstall": "Pārinstalēt šī servera failus",
+    "reinstalling": "Pārinstalē…",
+    "how": "Atgriešana vēlreiz nosūta uz tā mašīnu failus, kas tam bija pirms atjauninājuma. Ja tā joprojām neizdodas (iemesls ir augstāk), pārinstalēšana nosūta visu no jauna tā, kā to satur šī Loner-Strike versija: tiek pārbaudīts Valve serveris, tad botu smadzenes un katrs fails. Tā iestatījumi, statistika un bani paliek. Pēc jebkura no tiem atjauninājums tiek piedāvāts vēlreiz.",
+    "putBackDone": "Tas ir atgriezts pie pēdējās labās versijas.",
+    "reinstallGoing": "Pārinstalē tā failus. Palaid serveri, kad tas būs pabeigts.",
+    "short": "Atjauninājums tā mašīnā neizdevās, un pēdējā labā versija vēl nav atjaunota, tāpēc tas paliek apturēts. Atver serveri, lai to atgrieztu."
+  },
+  "status": {
+    "headUp": "Darbojas kartē {{map}} · {{who}} no {{max}}",
+    "headConnecting": "Darbojas · pieslēdzas tam…",
+    "headQuiet": "Darbojas, bet neatbild",
+    "headStopped": "Apturēts",
+    "headCrashed": "Apturēts pēc avārijas",
+    "noteUp": "Draugi tagad var pievienoties.",
+    "noteConnecting": "Tas palaižas. Tas aizņem dažas sekundes.",
+    "noteQuiet": "Tā process darbojas, bet konsole neatbild, tāpēc šeit nevar uzzināt, ko tas spēlē. Restartē to; ja tas atkārtojas, skaties cilnē",
+    "noteCrashed": "Tas apstājās pats no sevis. Kas notika un ko mēģināt, ir cilnē",
+    "noteStopped": "Palaid to, tad nosūti draugiem adresi.",
+    "toHealth": "Stāvoklis ›",
+    "friendsJoin": "Adrese draugiem",
+    "reachMachine": "Internetā: tā mašīnas adrese.",
+    "reachDirect": "No interneta (ieslēgts „Tieši”). Tavā Wi-Fi: {{lan}}.",
+    "reachPlayit": "No interneta caur playit.gg, kamēr Loner-Strike ir atvērts. Tavā Wi-Fi: {{lan}}.",
+    "reachLan": "Iestatīts „Šis tīkls”: pievienoties var tikai cilvēki tavā Wi-Fi vai LAN.",
+    "reachLanOnly": "Pagaidām darbojas tikai tavā Wi-Fi vai LAN.",
+    "lanUnknown": "Neizdevās noteikt šī datora adresi tavā tīklā (tas nav tīklā vai ir tikai VPN vai virtuālajā adapterī). Atrodi tā IPv4 adresi tīkla iestatījumos; draugi pievienojas šai adresei ar :{{port}} beigās.",
+    "lanUnknownShort": "adrese nezināma (skaties tīkla iestatījumus)",
+    "letThemIn": "Ielaist draugus no citurienes ›",
+    "copyInvite": "Kopēt uzaicinājumu",
+    "copyAddress": "Kopēt adresi",
+    "copiedInvite": "Uzaicinājums nokopēts. Ielīmē to draugiem.",
+    "copiedAddress": "Adrese nokopēta",
+    "copyFailed": "Neizdevās nokopēt",
+    "whoFinds": "Kas to atrod",
+    "withPassword": " · parole {{pw}}",
+    "noPassword": " · bez paroles",
+    "listedNote": "Ikviens to var atrast spēles cilnē „Internet”.",
+    "unlistedNote": "Svešinieki to nevar atrast; draugiem vajag adresi.",
+    "lanNote": "To redz tikai cilvēki tavā tīklā.",
+    "lsListed": "Tas ir arī Loner-Strike serveru sarakstā.",
+    "change": "Mainīt ›"
+  },
+  "startsWith": {
+    "note": "Serveris {{name}} ir apturēts: tas palaidīsies ar to, ko iestati šeit."
+  },
+  "scope": {
+    "own": "Servera {{name}} pašu iestatījumi. Tavas spēles iestatījumi ir šeit: {{where}}."
+  },
+  "firewall": {
+    "ask": "Ļaut citiem datoriem pievienoties serverim {{name}}? Windows ugunsmūris bloķē jaunu serveri, līdz tas ir atļauts. Loner-Strike var tam pievienot vienu noteikumu ar nosaukumu „{{rule}}”: Windows lūgs to apstiprināt (administratora uzvedne no Windows PowerShell). Bez tā Windows var pajautāt pats, nosaucot servera programmu „Loner-Strike game server”.",
+    "allow": "Atļaut un palaist",
+    "waiting": "Gaida Windows…",
+    "without": "Palaist bez tā",
+    "failed": "Windows nepievienoja ugunsmūra noteikumu. Serveris tik un tā palaižas."
   }
 }

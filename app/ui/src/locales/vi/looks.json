@@ -1,0 +1,71 @@
+{
+  "button": "Ngoại hình",
+  "title": "{{name}}: ngoại hình",
+  "you": "Bạn",
+  "close": "Đóng",
+  "opening": "Đang mở…",
+  "saving": "Đang lưu…",
+  "unreachable": "Không kết nối được với Loner-Strike. Thử lại sau giây lát.",
+  "photo": {
+    "title": "Ảnh",
+    "note": "Ảnh hiện cho người này ở mọi nơi trong Career. Hiện đang là ảnh của model nhân vật.",
+    "noteOwn": "Ảnh riêng của bạn, hiện cho người này ở mọi nơi trong Career.",
+    "change": "Đổi ảnh",
+    "default": "Dùng mặc định",
+    "save": "Lưu ảnh",
+    "cancel": "Hủy",
+    "saved": "Đã lưu ảnh.",
+    "cleared": "Đã quay về ảnh mặc định.",
+    "cropNote": "Kéo ảnh để đặt vào ô vuông, và phóng to nếu muốn. Ảnh được giữ ở cỡ 256 x 256.",
+    "cropLabel": "Ô vuông được giữ lại",
+    "zoom": "Thu phóng",
+    "tooBig": "Ảnh quá lớn. Chọn ảnh dưới 20 MB.",
+    "notPicture": "File đó không phải ảnh PNG, JPG hay WebP.",
+    "tooManyPixels": "Ảnh lớn hơn 8192 pixel mỗi cạnh. Chọn ảnh nhỏ hơn.",
+    "tooSmall": "Ảnh quá nhỏ. Chọn ảnh ít nhất 16 pixel mỗi cạnh.",
+    "unreadable": "Không đọc được ảnh đó. Có thể ảnh bị hỏng."
+  },
+  "model": {
+    "title": "Model",
+    "note": "Model nhân vật người này mặc trong các đêm Career, cho từng phe. Ai vào đêm đó cũng thấy.",
+    "noteYou": "Model nhân vật bạn mặc trong các đêm Career, cho từng phe. Game khoác nó lên bạn khi spawn (vào đêm co-op thì trên server của chủ phòng). Ai vào cũng thấy.",
+    "ct": "Phe CT",
+    "t": "Phe T",
+    "ctLabel": "Model phe CT",
+    "tLabel": "Model phe T",
+    "auto": "Tự động",
+    "autoNote": "Tự động: model của clan cho phe này, kèm logo clan nếu có.",
+    "stock": "Model của game",
+    "skins": "Studio skin",
+    "custom": "Model tùy chỉnh",
+    "skinNote": "Một skin {{base}} làm bằng Studio skin. Nó được mặc dưới tên riêng, nên {{base}} gốc của game vẫn giữ nguyên.",
+    "customNote": "Một model tùy chỉnh trong thư mục models của game. Server của đêm co-op sẽ nhận một bản sao.",
+    "missing": "{{pick}} không còn được cài, nên tạm thời là Tự động. Chọn model khác, hoặc cài lại nó.",
+    "preview": "Xem trước model",
+    "previewAuto": "Tự động không có bản xem trước: đó là model clan mặc trong đêm đó.",
+    "opening": "Đang mở model…"
+  },
+  "voice": {
+    "title": "Giọng",
+    "you": "Giọng của bạn là của chính bạn: micro của bạn.",
+    "noPack": "Máy tính này chưa có gói giọng bot. Tải nó ở trang “Bot” để chọn giọng.",
+    "noteM": "Giọng cho một người nam chat bằng {{lang}}. Tự động: game chọn giọng hợp với tên.",
+    "noteF": "Giọng cho một người nữ chat bằng {{lang}}. Tự động: game chọn giọng hợp với tên."
+  },
+  "named": {
+    "voiceNeedsSex": "Chọn “Nam” hoặc “Nữ” trước để chọn giọng.",
+    "voiceReset": "Giọng đã quay về Tự động: nó không còn hợp với Nam hay Nữ nữa.",
+    "voiceNote": "Giọng cho người chat bằng {{lang}}, theo cài đặt hiện tại của trang “Bot”.",
+    "voiceResetKind_other": "Giọng của {{count}} bot có tên đã quay về Tự động: chúng không còn hợp với độ tuổi của kiểu người này.",
+    "voiceResetAge": "Giọng đã quay về Tự động: nó không hợp với độ tuổi mới."
+  },
+  "micspam": {
+    "title": "Spam mic",
+    "note": "Người này có phát nhạc hay spam clip âm thanh qua mic khi bật spam mic hay không (“Bot > Spam mic”). Trong các round chính thức của một trận đấu thì hiếm hơn nhiều.",
+    "auto": "Theo tính cách",
+    "never": "Không bao giờ",
+    "music": "Nhạc",
+    "sound": "Clip âm thanh",
+    "saving": "Đang lưu…"
+  }
+}

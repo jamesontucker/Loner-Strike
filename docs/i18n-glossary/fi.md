@@ -633,3 +633,169 @@ a config.
 | interactable | vuorovaikutteinen kohde |
 | `{{node}}`, `{{label}}` in checks | in ”…”, never inflected: ”{{node}}” tarvitsee…, liittimeen ”{{label}}”, Solmulla ”{{node}}” |
 | `check.what.*` | bare nominative (Funktio, Makro, Tietue, Oma tapahtuma) before ”{{name}}”: |
+
+## 2.0 terms
+
+Settled 2026-12-21 for the 2.0 pass (from terms-2.0.md). Use these words everywhere: sidebar,
+tabs, sentences, server.json, Studio nodes, loner_fi.txt. Inflect the Finnish words like any noun.
+
+- Career → **Career** (name, Latin letters, never "ura"/"Ura"). Never inflect the name itself
+  (no "Careerissa", "Careerin"): put a Finnish head noun after a hyphen and inflect that. The mode
+  = **Career-tila** ("Career-tilassa"); one career (a save/playthrough) = **Career-peli**
+  ("Career-pelisi", "Career-pelin asetukset"); in nominative headings/buttons bare "Career" is fine
+- Careers (list) → **Career-pelit**
+- New career → **Uusi Career** (in sentences "uusi Career-peli")
+- Home (career tab) → **Koti**
+- The week / Week → **Viikko**
+- Locker room → **Pukukoppi** (the clan's IRC chat; "pukukopissa")
+- Team (tab) → **Joukkue**
+- League → **Liiga**
+- Web (in-app browser) → **Netti**
+- Career settings → **Career-asetukset**
+- Living world → **Elävä maailma**; presets Focused / Lively / Full → Tiivis / Vilkas / Täysi
+- Custom world → **Oma maailma**
+- clan → **klaani** (never seura/kilta)
+- clan tag → **klaanitagi** (also just "tagi"; not "tägi")
+- clan fund → **klaanikassa** (members "laittavat rahaa kassaan")
+- roster → **kokoonpano**; "the five" / Tonight's five → viisikko / Illan viisikko
+- night → **ilta** (one evening's game; never "yö"): otteluilta, scrimi-ilta, cup-ilta, tryout-ilta
+- match night → **otteluilta**
+- scrim → **scrimi** (pl. scrimit; glossary)
+- rest night / free day → **vapaa ilta / vapaapäivä**
+- Play it / Watch / Let bots play → **Pelaa itse / Katso / Anna bottien pelata**
+- hidden server → **piilopalvelin** (glossary)
+- Match simulation → **Otteluiden simulointi**; Quick / Light / Balanced / Full → Nopea / Kevyt / Tasapainoinen / Täysi
+- Tryouts → **Tryoutit** (sg. tryout; what Finnish clans and esports say)
+- Transfers → **Siirrot** (siirto)
+- roster lock → **kokoonpanolukko**
+- ringer → **tuuraaja** (tuurata = fill in for one night)
+- bench → **vaihtopenkki** ("penkillä"); the player: vaihtopelaaja
+- Captain / Coach (role) → **Kapteeni / Valmentaja**
+- caller / in-game leader (IGL) → **calleri / pelinjohtaja (IGL)**
+- Entry, AWPer, Lurker, Support, Anchor → **Entry / Awppari / Lurkkaaja / Support / Ankkuri** (what players say; awppari and lurkkaaja are shipped glossary words)
+- morale / form / nerve → **moraali / vire / hermot**; on fire / steady / a bit cold → liekeissä / tasainen / vähän kylmä
+- Played together (chemistry) → **Pelanneet yhdessä** (concept: kemia)
+- Scrim reputation → **Scrimimaine**
+- rival / Rival skill → **rivaali / Vastustajien taso**; Gentle / Normal / Steep → Lempeä / Normaali / Kova
+- Consequences → **Seuraukset**; Relaxed / Standard / Hardcore → Rento / Tavallinen / Hardcore
+- Pace → **Tahti**; Your own pace / Real time → Oma tahti / Reaaliaika
+- Open, Main, Premier, Invite → **kept** (division names; division = divisioona)
+- season / promotion / relegation / fixtures → kausi / nousu / putoaminen / otteluohjelma
+- playoffs / semifinal / final / table → **pudotuspelit / välierä / finaali / sarjataulukko**
+- Weekend cup / Regional cups → **Viikonloppucup / Aluecupit** (cup, pl. cupit)
+- World Cyber Gathering → **kept**
+- Hall of Fame / Legacy / finale → **Kunniagalleria / Perintö / Loppunäytös** ("finaali" is the final match)
+- Trophy cabinet / Scoreboards → **Pokaalikaappi / Tulostaulut**
+- Gear (era hardware from the fund) → **Laitteet** ("varusteet" is in-game gear)
+- Away → **Poissa**
+- Make a player → **Luo pelaaja**
+- Co-op / officer → **Co-op / klaaniadmin** (a friend with admin rights in your career's clan)
+- Practice → **Harjoittelu** (nav section); a practice session = harjoitus
+- Drills → **Harjoitteet**
+- Dry run → **Kuivaharjoitus**
+- Practice match / sparring clan → **Harjoitusottelu / sparrausklaani**
+- Lineup library / Jump throw key → **Lineup-kirjasto / Jumpthrow-näppäin** (grenade lineup = lineup, pl. lineupit; creature wave lineup stays "aaltolista")
+- Tactics (tool) → **Taktiikat**
+- plan / Playbook / Saved throws → **kuvio (pelikuvio) / Pelikirja / Tallennetut heitot** ("suunnitelma" is the spray design)
+- Plan trail → **Kuviopolku**
+- Quick play → **Pikapeli**
+- Match reviews / the coach → **Otteluarviot / valmentaja**; one review = arvio
+- Quick bot test → **Pikatesti boteilla**
+- test range → **ampumarata**
+- Weapon Studio / Class Studio / Skin Studio → **Asestudio / Luokkastudio / Skinistudio** (pattern of Olentostudio, Pluginstudio)
+- Weapons & items → **Aseet ja esineet**
+- base weapon → **pohja-ase**
+- class → **luokka** (hahmoluokka where unclear)
+- power / ability → **voima / kyky** (an ability fires up to 4 voimaa)
+- sticker / recolor → **tarra / värjäys** (värjätä)
+- Mode balance / Bot people / Bot chat → **Pelitilan tasapaino / Bottihahmot / Bottichat** (shipped / shipped / settled)
+- AI Conversation → **Tekoälykeskustelu** (shipped; never Chatty bots / Smarter chat)
+- Bot voices → **Bottien äänet**
+- voice pack / pack lines / live lines → **äänipaketti / paketin repliikit / live-repliikit**
+- voice model → **äänimalli**
+- Talk vs type → **Puhe vai kirjoitus**
+- Mic spammers → **Mikkispämmääjät**
+- Men and women → **Miehet ja naiset**
+- Memory / Bots remember you → **Muisti / Botit muistavat sinut**
+- Bot friends → **Bottikaverit**
+- looks (Photo, Model, Voice) → **ulkonäkö (Kuva, Malli, Ääni)**
+- AI & voice (server tab) → **Tekoäly ja ääni** (shipped)
+- Overlay / overlay key → **Overlay / overlay-näppäin** (pl. overlayt; Finnish gamers say overlay)
+- In-game menu → **Pelinsisäinen valikko**
+- Phone page / Use on your phone → **Puhelinsivu / Puhelimella** (shipped)
+- borderless window → **reunaton ikkuna**
+- Share / share card → **Jaa / jakokortti**
+- Steam Deck controls → **Steam Deck -ohjaus**
+- Create / Host / Library (hub sections) → **Luo / Isännöi / Kirjasto**
+- Get maps & more (sidebar) → **Hae karttoja ja muuta**
+- ready check (co-op) → **valmiustarkistus**
+- Downloads & features (settings page) → **Lataukset ja ominaisuudet**; order model → **käskymalli**; phrase matcher → **fraasintunnistin**
+- Build a drill (Practice) → **Rakenna harjoite**; ability menu (Class Studio) → **kykyvalikko**; effective health → **todellinen kestävyys**
+- off-night (a practice session counted as training for your Career player) → **harjoitusilta** (not "vapaailta": that is a rest night); Jailbreak rebel / Simon says → use the shipped words **kapinallinen (kapinoida) / Kapteeni käskee** (Consistency sweep); red light, green light → **Punainen valo, vihreä valo**
+- Utility (player stat) / trade / teamkill → **Utility / trade, tradeta / teamkill, teamkillata** (CS words Finnish players use)
+- sign (a player, tryouts) → **värvätä** ("Värvää hänet"); force buy / full buy / save → force-osto / täysi osto / säästö
+- Soundboard (mic spammers) / Spray pool → **Soundboard / Bottien sprayt**
+- derby / grudge (rivalry tags) → **DERBY / KOSTO**; reputation → maine
+- invalid solid / Triangulate → **virheellinen brush / Kolmioi** (kolmioida; "Kolmioi virheelliset brushit")
+- Terrain (tool) / sculpt / falloff / heightmap / Resample → **Maasto / muotoilla / Pehmeys / korkeuskartta / Muuta solukokoa**
+- Ramp tool / surf ramp → **Ramppi / surf-ramppi** (lip = tasainen harja, end caps = päätykappaleet)
+- decal / sky box / texture light → **decal (pl. decalit) / sky box / tekstuurivalo**
+- compile profile / switch (command-line) → **käännösprofiili / valitsin**
+- Timings (Quick bot test panel) / stuck spot / hot spot → **Ajoitukset / jumikohta / kuuma kohta**
+- weapon test / time to kill / win share → **asetesti / tappoaika / voitto-osuus**
+- Locker room IRC client lines → "* aihe vaihdettu: ”…”", "* X tunnetaan nyt nimellä X|…", "* X on poistunut (…)"
+- forfeit / no-show → **luovutus / poisjäänti** (settled in app-02)
+- off-season → **kausitauko** ("saman kausitauon aikana")
+- memorial / Graveyard (Hardcore) → **muistosivu / Hautausmaa**; "In memory of" = Muistoissamme
+- transfer file (.lscareer) → **siirtotiedosto**
+- call / caller / to call (plans) → **calli / calleri / callata**; overrule = **ohittaa** (Ohita calleri)
+- trade (a kill) → **tradeta** (tradettiin, tradesimme)
+- division name in a sentence → **Open-divisioonassa** (never inflect Open itself)
+- crest / pattern (crest editor) / jersey → **vaakuna / kuviointi / pelipaita** ("kuvio" is a plan)
+- Custom world badge → **OMA** (Omassa maailmassa, merkitty Omaksi)
+- poaching / Gear shop → **kalastelu / Laitekauppa**
+- player stats Aim / Reflexes / Nerve / Aggression → **Tähtäys / Refleksit / Hermot / Aggressiivisuus** (Utility stays, Teamwork = Tiimipeli); IRC topic in UI = kanavan aihe
+- map veto (button) → **Bännää kartta**; karttaveto in prose
+- Named bots / Hobbies (Bot people tabs) / mic spam (one bot's setting) → **Nimetyt botit / Harrastukset / Mikkispämmi**; BotProfile.db field names (Skill, ReactionTime, Aggression, Teamwork, Default) stay English
+- Your game (sidebar) → **Oma peli**; Practice tabs Review / sparring side / era (2008–09 pro demos) → **Katsaus / sparrausjoukkue / aikakauden** ("aikakauden demot", "aikakauden CT:t")
+- Zombie Plague ammo pack / extra items → **ammuspakkaus / lisäesineet**
+- custom weapon (Weapon Studio) / alt fire / pocket (carried item) → **oma ase / toissijainen tulitus (shipped range:alt wording) / tasku**; Studio events "On Weapon X" = Oma ase ampui / osui…, Apply / Clear Powers = Lisää voima / Poista voimat
+- powers (Class Studio) Slow, Freeze, Burn, Poison, Mark, Knockback, Heal, Damage boost, Wall climb → **Hidastus, Jäädytys, Palaminen, Myrkky, Merkintä, Työntö, Parannus, Vahinkobonus, Seinäkiipeily** (Invisible = Näkymätön, Jetpack kept)
+- hint spot (Studio) / Base spot → **vihjepaikka / tukikohtapaikka**; race lap / racer → **kierros (title: Kisakierros) / kilpailija**
+- plan stop / post-plant spot (Tactics) → **pysähdyspaikka / paikka**; Rotator → **Rotaattori**; plan template names kept as CS calls (Rush, Execute, Split, Default, Fake, Contact, Stack, Anti-eco; Eco-rush, Planttaa ja pidä, Pito ja retake) (settled in app-06)
+- Weapon Studio triggers Fire / Alt fire → **Tulitus / Toissijainen tulitus**; projectile → **ammus**; split / child → **hajoaminen / osa** ("Vain osa" = Part only); recolor modes Tint / Hue / Color → **Sävytys / Värisävy / Väri**
+- tray (Windows/Linux) / menu bar (Mac) → **ilmaisinalue / valikkorivi**; Color vision (accessibility) → **Värinäkö**; Map simulator / map doctor → **Karttasimulaattori / Karttalääkäri** (shipped)
+- Weapon Studio behavior / trigger / effect / item / part (split child) → **toiminto / laukaisin / efekti / esine / osa** (settled in rust-01; creature behavior stays "käytös"); split (projectile) → hajota
+- hitbox (model) → **osumalaatikko**; stock pose → vakioasento
+- fence (gamelimits, Linux sandbox) → **aitaus** ("pelin aitaus")
+- game-01: mode groups Weapon only / Party → **Vain tietyt aseet / Seurapelit**; death crates (Death Race) → kuolemanlaatikot, (LS/BR drops of the dead) → Kuolleiden laatikot; slipstream → **Peesaus**; HNS nub slash → **tappoisku**; trail "Rotate" → **Rotaatio**; supply drops → huoltopudotukset
+- game-01: Career match HUD keeps CS slang **LIVE ON %d / LIVE! LIVE! LIVE! / MATCH POINT / gl hf**; "--- MATSI ON LIVE ---"; restart (lo3) → uudelleenaloitus; spoken/team-chat order examples stay English with "(englanniksi)"
+- app-02 (Career): tier (league editor) → **sarjataso** (Sarjataso {{n}}; "taso" alone is a level); practice partner → **harjoituskumppani**; world code / world seed → **maailman koodi / maailman siemen**; carry-overs (new career after the finale) → **perintöineen** ("Uusi Career perintöineen")
+- app-02 (Career): recordings → **tallenteet**; highlights → **kohokohdat**; milestone → **virstanpylväs**; match report (MOTD) → **otteluraportti**; Game feel → **pelin tuntuma**; coach goals (contracts) → **valmentajan tavoitteet**; plan meetups → **kohtaamiset** (kohtaamispisteet)
+- app-02 (Career): earned looks → **ansaitut ulkonäöt**; engraved gun / clutch decal / MVP gold trim / jersey patch → **kaiverrettu ase / clutch-tarra / MVP:n kultareunus / pelipaidan merkki**; spare parts box → **varaosalaatikko**; loyalty / pull (transfers) → **lojaalisuus / vetovoima**; Reads the game → **Pelinluku**; Starting position → **Aloituspaikka**
+- app-02 (Career): consequence levels in sentences → "tasolla Tavallinen", "Vaihda tasolle {{level}}"; Living world presets in sentences → "tasolla Tiivis / Vilkas"; {{worldLan}} in a sentence → "LAN-turnaus {{worldLan}}" (LAN-turnauksen {{worldLan}} ottelut)
+- app-01 (Career): scouting / scouting report → **scouttaus / scouttiraportti** (scoutata; tab "Scouttaus"); opening duel → **avauskaksintaistelu** (column "Avaukset"); Locker room memory → **Pukukopin muisti**; clan-site poll → **Gallup**; a named cup in a sentence → "turnaus {{cup}}" ("voitti turnauksen {{cup}}"); {{top}} (top league) → "liigan {{top}} mestari"
+- app-01 (Bots): voice chat → **äänichat**; frame time → **ruutuaika**; graphics card / processor → **näytönohjain / prosessori**; "Understanding what you ask" (order files) → **Pyyntöjesi ymmärtäminen**; Spray pool list in a sentence → "bottien spraylista"
+- app-01 (coach notes): Career coach.* talks to the clan in plural ("Pelatkaa pareittain"), coach.play.* to one player (singular); {{them}} arrives as English "CTs"/"Ts" → "vastustajat ({{them}})"; {{side}} (T/CT) → "Puoli {{side}}:"
+- app-03 (Bot chat editor): line → **repliikki** (Loner-Striken repliikit / omat repliikkisi); section → **osio**; condition → **ehto**; flag → **lippu**; turn a line off/on → **Poista käytöstä / Ota käyttöön**
+- app-03 (Class Studio): trigger moments → verb phrases ("Spawnaa", "Tappaa jonkun"); preset abilities → **Syöksy, Spurtti, Kilpi, Huuto, Räjähdys, Itsen parannus, Joukkueen parannus**; Classic in a sentence → "Klassinen-tilan peli"; stock player → **tavallinen pelaaja**; conga line → **letkajenkka**
+- app-03 (coach): buy types → **täysi / säästö / force / pistooli** (kierros)
+- app-03 (co-op): host in a sentence → "isäntä {{host}}" / "isännän {{host}} Career-peli"; tab Me → **Pelaajani**; Hall of fame → **Kunniagalleria**; League columns P/W/L → **O/V/H**; speech model → **puhemalli**; threads (CPU) → **säikeet**
+- app-03 (creatures): flying → lento/lentokorkeus/leijuntaetäisyys; roost → **lepäily** (lepäilee katoissa); flock → **parvi**; volley → **sarja**; drops → **pudotukset**; damage per weapon class → "Vahinko aseittain"
+- app-04 (editor): invalid solid → **virheellinen brush** (Kolmioi virheelliset brushit); terrain tools Raise / Lower / Flatten / Smooth / Noise / Walkable → **Nosta / Laske / Tasoita / Pehmennä / Kohina / Käveltävä**; sculpt brush (tool) → **sivellin** (Muotoilusivellin; "brush" stays the map solid); paint by slope → **Maalaa kaltevuuden mukaan**; terrain hole → **aukko**; texture lights → **Tekstuurivalot**; path corners → **Polun kulmat**; New map (command) in sentences → "Uuden kartan huone"
+- app-04 (insights/health): Quick bot test → **Pikatesti boteilla**; hot spot / stuck spot → **kuuma kohta / jumikohta**; weapon test lean → "näyttää vahvemmalta / heikommalta / suunnilleen tasaväkinen"; Test plans → **Testaa kuviot**; Get maps & more → **Hae karttoja ja muuta**
+- app-04 (Locker room): Bring a ringer (Team) → **Tuo tuuraaja**; rivalry → **rivaliteetti** (kuumenee / viilenee); dispute (league) → **protesti**; pickup game → **mixi**; fx.someone → **Hän** (fx chips built so "Hän" reads: "{{who}} piristyy (moraali nousee)"); captain chat voice spoken Finnish (mä/sä, -taa/-tää dropped: "ollaa", "tänää"); IRC: "* X asettaa tilan +m", "* X on nyt poissa (…)"; MSN → mese; Gerald (the box) → rauno
+- pickup game: UI/labels «pickup-peli»; chat slang «mixi» allowed in chat lines
+- app-06 (nav/settings): Jump to → **Siirry** (in prose "Siirry-haku"); hub names in paths → "kohdassa Isännöi / Luo / Kirjasto / Pelaa", "Kirjasto › Modit", "Isännöi › Uusi palvelin"; mode category More modes → **Muut tilat**; setting names quoted in app text (game-01 please match): lst_shop_scale Shop prices → **Kaupan hinnat**, bot_ls_plans Bots use tactics → **Botit käyttävät taktiikoita**
+- app-06 (servers): page sections Overview / Game / Players / Library / Advanced → **Yleiskatsaus / Peli / Pelaajat / Kirjasto / Lisäasetukset**; Chat commands (Rotation & extras) → **Chat-komennot** ("Omat sanasi komennolle /x"); own copy of the game (Reunion) → **oma kopio pelistä**; Put back (failed update) → **Palauta viimeiseen toimivaan versioon**
+- app-06 (share): card sizes Wide / Square / Story / Whole page → **Leveä / Neliö / Tarina / Koko sivu**; caption → **kuvateksti**; squad (friends card) → **porukka** ("Porukkani"); post → **julkaista**
+- app-06 (Skin Studio): slots First person / In hands / On the ground / Player model → **Ensimmäinen persoona / Käsissä / Maassa / Pelaajamalli**; sticker → **tarra**; dithering → **rasterointi**; quick tint → **Pikasävy**; Put in my game → **Laita peliini**; Send to my server → **Lähetä palvelimelleni**
+- app-06 (Tactics): plan templates (typed in chat) Rush / Execute / Split / Default / Fake / Contact / Stack / Anti-eco kept; **Pickki ja meno, Eco-rush, Planttaa ja pidä, Pushi ja paluu, Pito ja retake, Eco-stack, Tyhjä kuvio**; default group names **Eka reitti, Toka reitti, Isku, Ekat, Perässä, Eka paikka, Toinen paikka, Pushi, Pommi, Muut**; callouts in the log "flash / savu / kranu lähtee"; When broke → **Rahattomana**
+- app-06 (Weapon Studio): fire modes **Semi / Auto / Sarja / Pumppu / Lukkoliike**; clip / spare ammo → **lipas / varapanokset**; pellets → **haulit**; shotgun pattern → **haulikuvio** ("kuvio" alone is a plan); fuse → **sytytin**; ricochet → **kimmoke**; draw (animation) → **esiinotto**; roles Gun / Utility / Movement → **Taisteluase / Apuväline / Liikkuminen**; translocator → **translokaattori**; base's own model → "pohja-aseen oma ({{base}})"
+- app-06 (Studio): weapon-logic events quoted in text as **”Oma ase ampui” / ”Oma ase osui” / ”Ammus laskeutui”** (On Weapon Fire / Hit / On Projectile Land; nodes-01 please match), Set Class → **”Aseta luokka”**; mode Translations button → **Tee käännökset…** (never "Käännä": that is Compile); Export for any server → **Vie mille tahansa palvelimelle**
+- app-05 (Bot people): Reload the new files / Keep my edits (changed on disk) → **Lataa uudet tiedostot / Säilytä muokkaukseni**; hobby groups → **Muut pelit, Counter-Strike, Urheilu, Musiikki, Tietokoneet ja netti, TV, Elämä, Kortti- ja lautapelit, Ulkoilu, Itse tekeminen, Työt, Erikoiset, Omat**; "In {{lang}}" box → **”Kieli: {{lang}}”**; kind from name → **Päätellään nimestä**; Plays like → **Pelaa kuin**; aim levels → **Aloittelija / Keskiverto / Hyvä / Pro**; mic spam choices → **Luonteen mukaan / Ei koskaan / Musiikki / Ääniklipit**
+- app-05 (rules notes quote modeSettings options; modeSettings please match): bot_ls_plans **Ei koskaan / Joskus / Aina**; gm_micspam_rate **Silloin tällöin / Usein / Jatkuvasti**; gm_micspam_bots **Harvoja / Joitakin / Paljon**; gm_botvoice_talk Like a pub → **Kuin pubissa**; bb_unlocks **Klassinen / Nopeampi / Kaikki auki**; sh_savexp **Tallennettu / Vain tämä kartta**; hns_removedoors **Poistettu / Säilytetty**; Play hub in a sentence → **Pelaa-osiossa**
+- app-05 (test range): units → **yksikkö** ("{{n}} yksikköä"); stock player → **tavallinen pelaaja**; Get shot → **Tule ammutuksi**; kick (recoil) → **potku**, recoil → rekyyli, spread → hajonta; health / armor / damage → terveys / panssari / vahinko
+- rust-01 (server messages): portal file (.prt) → **portaalitiedosto**; collision box → **törmäyslaatikko** (field names ”Collision”/”Custom”/”Box” stay English); model sequence → **sekvenssi**; exit code → **paluukoodi**; Steam's Verify integrity of game files → ”Varmista pelitiedostojen eheys”; a Career tied to a setting → "Hardcore-Career-peli", "Rento-tason Career-peli", "Oma maailma -Career-peli"
+- game-01 (in game): Career orders menu items are Finnish labels ("Seuratkaa minua", "Menkää B:lle"), the title says they're said in English; Timeout → **Aikalisä**; Scrapbook in game → **Tulostaulut** (Career > Klaani > Tulostaulut); hint for gm_tactics calls → "(englanniksi)"; Practice in game: Flash check → **Flash-tarkistus**, Path preview / Real path → **Lentoradan esikatselu / Todellinen lentorata**, Target drills → **Maaliharjoitteet**, targets → maalit, taps / bursts → tapit / sarjat, bot spot / bomb spot → bottipaikka / pommin paikka; custom weapons menu → **Omat aseet**; HNS nub slash setting → "Etsijöiden tappoisku"; lst_fliers Round table → "Aaltotaulukon mukaan"; frost nade → jääkranaatti
+- nodes-01 (Studio): weapon events **Oma ase ampui / osui / tappoi / ostettu / otettu esiin, Oman aseen lataus alkoi, Toissijainen tulitus käytetty, Ammus laskeutui / kosketti / kimposi, Esine käytetty**; Muzzle → Piippu; Bot Say → **Botti: sano**; class nodes **Luokka valittu, Kyky käytetty, Aseta luokka, Hae luokka, Onko luokka, Käytä kykyä, Nollaa kyvyn jäähtymisaika, Avaa luokkavalikko**; power nodes **Lisää voima, Poista voimat, Onko voima** (Strength = Voimakkuus, By = Aiheuttaja, Double jump = Tuplahyppy, Shield = Kilpi); hint spots **Lähin / Satunnainen / Kaikki vihjepaikat** (Camp spot = Kemppauspaikka, Hold point = Pitopiste, Avoid zone = Vältettävä alue); Jailbreak events **Pelaajasta tuli warden, Käsky annettu, Vanki kapinoi, Freekill tehty, Viimeinen toive alkoi / päättyi, Sellit avautuivat**; race **Kisa alkoi / päättyi, Tarkistuspiste ohitettu, Kisakierros ajettu, Kilpailija maalissa**; ZE **Ensimmäinen zombi valittu, Pelaaja sai tartunnan (Tartuttaja), Ihminen painoi nappia, Pakotie aukesi, Ihminen pakeni, Escape-kierros päättyi**

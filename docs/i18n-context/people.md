@@ -50,3 +50,33 @@ a real server crowd.
 - `noYearsGameSkips`, `noQuotesGameCouldnt`, `keepUnder32Characters`, `noSpacesStartEnd`: name rules.
 - `whoHasWhichName` ("Who has which name"), `fixedTraits`, `names`: headings.
 - `weightNumber`: aria label of the number input.
+
+## 2.0 additions
+
+- `groupWho`, `groupNames`: two groups of tabs ("Who they are", "Names & friends"). `tabNamed`,
+  `tabHobbies`: new tabs (Named bots, Hobbies).
+- `onDisk.*`: the files changed on disk while the page was open; "Load the new files" vs
+  "Keep my edits".
+- `sexFor`: "Man or woman for {{n}}", `{{n}}` a bot name (a select's label).
+- **Named bots** (`named.*`): a bot with a fixed identity (kind of person, aim, reflexes,
+  aggression, teamwork, play style) whatever its name would roll. Can be brought in from a
+  **BotProfile.db** (keep the file name; it's CS/CZ's bot list with Skill, ReactionTime,
+  Aggression, Teamwork, templates and Default: keep those field names in `named.map.*`,
+  `named.gameLine`). `named.level.*` (Newbie, Average, Good, Pro) are skill bands.
+  `named.status.*`, `named.count.*`: short tags in the import preview. `named.col.*`: table
+  heads. `named.map.*`: how the file's numbers convert; keep the formula and numbers exactly.
+  `named.line` "Line {{n}}:" prefixes a file note. `named.micspam*`: whether the bot plays
+  music or sound clips over voice chat; "Mic spammers" is the Bots page setting's name.
+- **Hobbies** (`hobbies.*`, `hobbyWord.*`, `hobbyGroup.*`): what bots talk about in chat.
+  `hobbyWord.*` are the hobbies' names in the list, a mid-2000s gamer's life (LimeWire-era
+  "Downloading music", MySpace, Neopets, a paper route): translate as short nouns, keep game
+  and brand names (StarCraft: Brood War, RuneScape, GTA: San Andreas, Pokémon, Warhammer,
+  Magic: The Gathering, Habbo Hotel, MapleStory, HLTV, NFL, UFC, Formula 1). Where a hobby
+  is local to the US or UK (NFL, a paper route, the mall job), translate the meaning; don't
+  swap it for a local hobby. `hobbyGroup.own` "Your own" = hobbies the user added.
+  "What bots call them in {{lang}}" (`hobbies.callIt*`, `wordsIn`): the word bots **type in
+  chat** in that language, separate from the UI name: short, slangy (examples: "cant, wow
+  raid"). `hobbies.newHobby*`, `plainName*`: a new hobby's id is its English name in A to Z
+  letters. `hobbies.wordLong`: byte limits; keep the numbers. `hobbies.usedBy*_one/_other`:
+  `{{list}}` names, `{{lang}}` a language name. `hobbies.onlyFixed`, `aboutIn100`: how common
+  a hobby is.

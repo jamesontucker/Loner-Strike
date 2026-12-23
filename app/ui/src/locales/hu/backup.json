@@ -5,8 +5,19 @@
     "bans": "Bannolt játékosok és IP-k, valamint némítások",
     "rotation": "A pályaciklus, minden mód rotációja és a kedvenc pályák",
     "plugins": "A „Modok” oldalon általad hozzáadott pluginok",
+    "creations": "A stúdiók fegyverei, kasztjai, lényei és hullámai a használt modellekkel és hangokkal, a Játékmód-stúdió gráfjai és módbeállításai, a Pluginstúdió forráskódja és a Skinstúdió skinjei",
     "content": "Az általad hozzáadott pályák, modellek és hangok, a kör végi zenék és skinek, valamint a GameBanana-letöltések. A játékodnál a magad bemásolt pályák csak akkor különböztethetők meg a Valve-éitól, ha egy itteni szerveren megvannak a Valve fájljai az összevetéshez",
     "mods": "A telepített módok és kiegészítők"
+  },
+  "toBuild": {
+    "title": "Újra lefordítandó módok",
+    "build": "Fordítás",
+    "building": "Fordítás…",
+    "built": "Lefordítva: {{name}}. Már játszhatsz vele.",
+    "done": "Lefordítva",
+    "failed": "A(z) {{name}} módban előbb javítani kell néhány hibát. Nyisd meg a Játékmód-stúdióban.",
+    "studio": "Megnyitás a Játékmód-stúdióban",
+    "community": "Közösség megnyitása"
   },
   "prefsNote": "Frissítéskeresés az app indításakor, szerverek futva tartása az app bezárásakor, valamint csatlakozási és segítői értesítések. A telefonos hozzáférés, a kiválasztott játék és a mappák nem: azok ehhez a géphez tartoznak.",
   "passwordsNote": "A konzol (RCON) jelszava, a csatlakozási jelszó, a HLTV nézői jelszava, a Discord-webhookok, a weboldal-állapot alagúttokenje és a beállításfájlokban lévő jelszavak (rcon_password és sv_password a server.cfg-ben, az adminok jelszavai a users.ini-ben). Az itt választott jelszóval vannak lezárva, és visszaállításkor kéri.",

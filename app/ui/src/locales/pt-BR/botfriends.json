@@ -1,0 +1,143 @@
+{
+  "title": "Bots amigos",
+  "row": {
+    "label": "Bots amigos",
+    "change": "Trocar",
+    "hide": "Ocultar",
+    "info": "Bots que você curte ou criou (pessoas de verdade ficam em Jogar com amigos). Marque quem vem para este jogo.",
+    "none": "Nenhum bot amigo ainda. Adicione um depois de um jogo ou crie um na página Perfis dos bots.",
+    "count": "Vêm: {{count}} (até {{max}})",
+    "countNote": "Bots amigos contam no número de bots: {{bots}} bots são {{friends}} amigos e {{rest}} outros.",
+    "countOver": "Só {{bots}} bots neste jogo: vêm os primeiros {{bots}} amigos (os de \"Sempre trazer\" primeiro).",
+    "max": "Até 8 amigos podem vir de uma vez. Desmarque um para trazer outro.",
+    "invite": "Trazer {{name}}",
+    "always": "Sempre trazer",
+    "alwaysInfo": "Vem primeiro quando faltam vagas de bot.",
+    "team": "Time de {{name}}",
+    "teams": {
+      "with": "Com você",
+      "against": "Contra você",
+      "random": "Aleatório"
+    },
+    "manage": "Gerenciar amigos",
+    "saving": "Salvando…"
+  },
+  "kinds": {
+    "bot": "Conheceu num jogo",
+    "made": "Criado",
+    "real": "Inspirado num jogador real"
+  },
+  "last": {
+    "title": "Quem estava no seu último jogo",
+    "note": "{{map}}, {{when}}. Adicione um bot para mantê-lo como amigo.",
+    "kd": "{{kills}} kills, {{deaths}} mortes",
+    "add": "Adicionar amigo",
+    "adding": "Adicionando…",
+    "isFriend": "Amigo",
+    "full": "Sua lista está cheia (32). Remova um amigo para adicionar outro.",
+    "added": "{{name}} agora é seu amigo.",
+    "likes": {
+      "high": "Curte você",
+      "mid": "Neutro",
+      "low": "Não é fã"
+    }
+  },
+  "unfriend": {
+    "tk": "{{name}} desfez a amizade depois de tanto teamkill.",
+    "insult": "{{name}} desfez a amizade depois de tanto xingamento.",
+    "dismiss": "OK"
+  },
+  "people": {
+    "tab": "Bots amigos",
+    "loading": "Lendo seus bots amigos…",
+    "title": "Seus bots amigos",
+    "note": "{{count}} de {{max}} amigos. Amigos jogam no próprio nível: nada melhor que qualquer outro com os mesmos números.",
+    "empty": "Nenhum bot amigo ainda. Adicione bots depois de um jogo em Jogar, digite /friend <nome> num jogo ou crie um aqui.",
+    "remove": "Remover",
+    "removing": "Removendo…",
+    "removeAsk": "Remover {{name}} dos seus bots amigos? O histórico de vocês vai junto. O bot ainda pode aparecer como frequentador.",
+    "removed": "{{name}} não é mais seu amigo.",
+    "export": "Exportar",
+    "import": "Importar um amigo",
+    "importing": "Importando…",
+    "imported": "{{name}} agora é seu amigo.",
+    "history": "Jogos juntos: {{games}}, o último {{when}}",
+    "historyNone": "Nenhum jogo juntos ainda",
+    "make": "Criar um amigo",
+    "full": "Sua lista está cheia (32 amigos).",
+    "mic": "Mic:",
+    "mics": {
+      "loves": "adora falar",
+      "sometimes": "às vezes",
+      "rarely": "raramente",
+      "never": "nunca (digita)"
+    },
+    "micAuto": "Automático ({{habit}})",
+    "micAutoPlain": "Automático",
+    "micInfo": "Quanto este amigo fala no chat de voz nos seus jogos, em vez de digitar. \"Falar ou digitar\", na página Bots, define o nível geral; um amigo que adora o mic fala bem acima disso, um tímido digita quase tudo. Automático vai pelo jeito dele: o quanto é tagarela, a idade, o quanto gosta de se exibir."
+  },
+  "make": {
+    "title": "Criar um amigo",
+    "note": "Um card de jogador como o do Career: {{budget}} pontos para distribuir entre mira, reflexos, sangue-frio, trabalho em equipe e utilitários. Agressividade é de graça.",
+    "name": "Nome",
+    "kind": "Tipo",
+    "kindMade": "Inventado",
+    "kindReal": "Inspirado num jogador real",
+    "realRule": "Baseado num jogador real: o chat fica só na personalidade e nunca afirma nada sobre a pessoa real. Se você compartilhar, a responsabilidade é sua.",
+    "arch": "Tipo de pessoa",
+    "archNone": "Sorteado pelo nome",
+    "traits": "Traços",
+    "traitAny": "Qualquer",
+    "pos": "Posição",
+    "gun": "Arma",
+    "left": "Pontos sobrando: {{count}}",
+    "over": "Pontos acima do orçamento: {{count}}",
+    "add": "Adicionar amigo",
+    "adding": "Salvando…",
+    "cancel": "Cancelar",
+    "added": "{{name}} agora é seu amigo."
+  },
+  "pos": {
+    "entry": "Entry",
+    "awp": "AWPer",
+    "support": "Suporte",
+    "lurk": "Lurker",
+    "anchor": "Âncora"
+  },
+  "stats": {
+    "aim": "Mira",
+    "reflexes": "Reflexos",
+    "nerve": "Sangue-frio",
+    "teamwork": "Trabalho em equipe",
+    "utility": "Utilitários",
+    "aggression": "Agressividade"
+  },
+  "career": {
+    "recruitTitle": "Bots amigos na peneira",
+    "recruitNote": "Seus amigos também podem fazer peneira. Você os conhece, então os números deles aparecem.",
+    "recruit": "Levar para a peneira",
+    "recruiting": "Salvando…",
+    "recruited": "{{name}} está na peneira.",
+    "there": "Neste Career",
+    "mark": "Amigo",
+    "none": "Nenhum bot amigo ainda. Crie alguns na página Perfis dos bots.",
+    "ringerTitle": "Stand-in",
+    "ringerNote": "Um bot amigo substitui alguém só na próxima noite e depois vai para casa.",
+    "ringerShort": "Faltam titulares: um stand-in cobre o buraco.",
+    "friend": "Amigo",
+    "sitout": "Fica de fora",
+    "pickFriend": "Escolha um amigo",
+    "pickSitout": "Escolha quem fica de fora",
+    "bring": "Chamar um stand-in",
+    "bringing": "Salvando…",
+    "brought": "{{name}} joga a próxima noite como stand-in.",
+    "playing": "{{name}} é seu stand-in na próxima noite.",
+    "satOut": "{{name}} fica de fora.",
+    "sendHome": "Mandar para casa",
+    "sending": "Salvando…",
+    "notNow": "Um stand-in é para o próximo scrim ou partida, antes de começar."
+  },
+  "errors": {
+    "unreachable": "Não foi possível falar com o app."
+  }
+}

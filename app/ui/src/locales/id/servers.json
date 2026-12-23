@@ -16,7 +16,19 @@
     "restartAndJoin": "Restart dan gabung"
   },
   "stateTag": {
-    "cantReach": "Tidak terjangkau"
+    "cantReach": "Tidak terjangkau",
+    "notAnswering": "Berjalan · tidak merespons",
+    "notAnsweringWhy": "Prosesnya berjalan, tapi konsolnya sudah lama tidak merespons."
+  },
+  "serverUpdates": {
+    "waiting": "Ada update yang menunggu untuk server ini ({{what}}).",
+    "whatsInThem": "Isinya apa saja",
+    "hide": "Sembunyikan sampai ada update baru",
+    "title": "Update yang menunggu untuk {{name}}",
+    "madeHere": "Dibuat di sini, di komputermu, lalu diunggah ke server kalau server ada di mesin lain. Setting, admin dan map-nya tetap.",
+    "settingsOnHealth": "Setting untuk itu ada di “Kesehatan”.",
+    "openHealth": "Buka Kesehatan",
+    "close": "Tutup"
   },
   "updateNote": {
     "updatesWaitingTheirTurnAnother": "Update menunggu giliran: update server lain sedang dipasang.",
@@ -99,7 +111,14 @@
     "settingUpALinuxServer": "Menyiapkan server Linux",
     "stepByStepFromRenting": "Langkah demi langkah, dari sewa mesin sampai game pertama",
     "settingUpALinuxServer2": "menyiapkan server Linux",
-    "joiningBusy": "Bergabung…"
+    "joiningBusy": "Bergabung…",
+    "noGameTitle": "Hosting butuh game-nya",
+    "needsGame": "Server dibuat dari salinan Counter-Strike 1.6 atau Condition Zero milikmu sendiri: ambil game-nya dulu.",
+    "needsGameLong": "Server dibuat dari salinan Counter-Strike 1.6 atau Condition Zero milikmu sendiri, dan kamu masuk ke server itu dengan game tersebut, jadi Loner-Strike butuh game-nya ada di komputer ini dulu. Di sini tidak ditemukan keduanya.",
+    "needsSetup": "Siapkan Loner-Strike di game kamu dulu: server dibuat dari situ.",
+    "notSetUpTitle": "Siapkan Loner-Strike dulu",
+    "notSetUpText": "Loner-Strike menemukan {{game}}, tapi belum disiapkan di sana. Server dibuat dari game kamu yang sudah berisi Loner-Strike (mode, plugin dan map-nya), jadi siapkan dulu, lalu buat server di sini.",
+    "setItUp": "Siapkan"
   },
   "lockedFor": {
     "adminsOnly": "Khusus admin",
@@ -161,6 +180,10 @@
     "thisNeedsTheServerRunning": "Ini butuh server berjalan, dan {{host}} tidak menjawab.",
     "thisNeedsTheServerRunning2": "Ini butuh server berjalan. Pemilik atau Admin yang menyalakannya.",
     "thisNeedsTheServerRunning3": "Ini butuh server berjalan.",
+    "stoppedModes": "Pilih mode awalnya di sini atau di “Mulai dengan” di atas, lalu mulai server. Begitu server jalan, halaman ini mengganti mode secara langsung.",
+    "stoppedSettings": "Setting ini dibaca dari server yang sedang jalan. Mulai server untuk melihat dan mengubahnya.",
+    "stoppedBots": "Setting ini dibaca dari server yang sedang jalan. Mulai server untuk melihat dan mengubahnya. Server mulai dengan bot yang ada terakhir kali (server baru mulai dengan 9).",
+    "startsInMode": "Mode awal",
     "connectingToTheServer": "Menghubungkan ke server…",
     "theServerIsntAnsweringYet": "Server belum menjawab.",
     "openTheConsole": "Buka konsol",
@@ -171,7 +194,7 @@
     "getMaps": "Ambil map",
     "backToMaps": "Kembali ke map",
     "rules": "Aturan",
-    "funEffects": "Seru-seruan & efek",
+    "funEffects": "Efek",
     "modsCopiedTo": "Mod disalin ke {{name}}",
     "startingIn": "Memulai {{name}} dengan mode {{mode}}…",
     "itsOwnersLonerStrike": "Loner-Strike milik si pemilik",
@@ -234,7 +257,16 @@
     "unsavedChanges": "Ada perubahan yang belum disimpan",
     "giveTheServerAName": "Beri nama server.",
     "visibilityChange": "{{visibility}}. Ubah ini, password dan alamatnya di <TabLink>Siapa yang bisa masuk</TabLink>.",
-    "visibilityPasswordChange": "{{visibility}}, dengan password masuk. Ubah ini, password dan alamatnya di <TabLink>Siapa yang bisa masuk</TabLink>."
+    "visibilityPasswordChange": "{{visibility}}, dengan password masuk. Ubah ini, password dan alamatnya di <TabLink>Siapa yang bisa masuk</TabLink>.",
+    "otherFolders": "Folder lain yang boleh dibaca game-nya",
+    "otherFoldersInfo": "Folder di mesin server, satu per baris, yang boleh dibaca game-nya selain folder sendiri: map atau konten lain yang kamu simpan di tempat lain, seperti /mnt/maps. Game tidak bisa mengubahnya. Link di folder server ke tempat lain sekarang tidak cukup lagi: game dikurung di foldernya sendiri dan folder-folder ini.",
+    "foundLinked": "Folder-folder ini di-link dari folder server ini. Bisa jadi game sendiri yang membuat link itu.",
+    "allowFolder": "Izinkan",
+    "foundLinkedHow": "Izinkan hanya folder yang kamu buat sendiri untuk server ini, seperti map yang kamu simpan di disk lain. Folder yang diizinkan masuk ke daftar di atas; simpan untuk memakainya.",
+    "notThese": "Jangan yang ini",
+    "blockedLinks": "Game-nya tidak bisa lagi mengikuti link-link ini di folder server: link itu mengarah ke folder home, folder sistem atau folder server lain, yang tidak boleh dimasuki karena game dikurung. Map atau model yang dituju tidak akan terbuka.",
+    "blockedLinksHow": "Salin atau pindahkan isinya ke folder server, atau ke folder milikmu sendiri di luar folder home (seperti /mnt/maps) lalu izinkan folder itu di atas.",
+    "gotIt": "Oke, paham"
   },
   "joinSettings": {
     "savedButIsntOnThe": "Disimpan, tapi {{server}} belum ada di daftar server: {{error}}",
@@ -385,7 +417,7 @@
     "closeWithoutMakingIt": "Tutup tanpa membuat",
     "couldntCheckTheServer": "Gagal memeriksa server.",
     "connectingTo": "Menghubungkan ke {{host}}…",
-    "sameModesSettingsAdminsAnd": "Mode, setting, admin dan map sama seperti game kamu sendiri",
+    "sameModesSettingsAdminsAnd": "Mode, setting, admin, plugin dan map sama seperti game kamu sendiri",
     "copyThisServersSetup": "Salin setup server ini",
     "theBasicsClassicDeathmatchKnife": "Dasar: klasik, deathmatch, pisau, surf dan mode bawaan lainnya",
     "settingUpOnItTakes": "Menyiapkan di {{host}}. Butuh 5 sampai 15 menit. Biarkan Loner-Strike terbuka sampai selesai.",
@@ -448,7 +480,8 @@
     "myGame": "Game-ku",
     "startFresh": "Mulai dari nol",
     "portUsedBy": "{{port}} oleh “{{server}}”",
-    "portUsedByHltv": "{{port}} oleh HLTV di “{{server}}”"
+    "portUsedByHltv": "{{port}} oleh HLTV di “{{server}}”",
+    "makingTheServer": "Membuat server…"
   },
   "importServer": {
     "closeWithoutAddingTheServer": "Tutup tanpa menambahkan server?",
@@ -477,9 +510,9 @@
     "useAJoinPasswordFor": "Pakai password masuk untuk game privat. Ganti saat ada orang yang tidak boleh masuk lagi.",
     "onlyInstallModsMapsAnd": "Instal mod, map dan plugin hanya dari sumber yang kamu percaya: plugin berjalan di komputer atau mesinmu.",
     "letTheRightPeopleIn": "Beri akses ke orang yang tepat",
-    "thisNetworkOnlyYourWi": "Jaringan ini: hanya Wi-Fi atau LAN kamu. Siapa pun yang punya alamatnya: teman yang kamu kirimi alamatnya. Terdaftar di Steam: siapa saja, dan alamat server tampil secara publik (untuk server di PC kamu, itu alamat rumahmu).",
+    "thisNetworkOnlyYourWi": "Jaringan ini: hanya Wi-Fi atau LAN kamu. Siapa pun yang punya alamatnya: teman yang kamu kirimi alamatnya. Terdaftar di Steam: siapa saja, dan alamat server tampil secara publik (untuk server di komputer kamu, itu alamat rumahmu).",
     "friendsOutsideYourNetworkNeed": "Teman di luar jaringanmu butuh jalan masuk: forward port UDP server di router, atau main bareng lewat LAN virtual (ZeroTier, Radmin VPN, Tailscale). Lihat tab “Siapa yang bisa masuk” di server.",
-    "onWindowsAllowLonerStrike": "Di Windows, izinkan Loner-Strike dan server melewati firewall saat diminta, atau orang tidak bisa terhubung. Telanjur klik Batal? Keamanan Windows › Izinkan aplikasi melalui firewall › hlds.exe: centang Privat dan Publik.",
+    "onWindowsAllowLonerStrike": "Di Windows, izinkan Loner-Strike dan server melewati firewall saat diminta, atau orang tidak bisa terhubung. Telanjur klik Batal? Keamanan Windows › Izinkan aplikasi melalui firewall › Loner-Strike game server: centang Pribadi dan Publik.",
     "shareTheWorkSharedControl": "Berbagi pekerjaan (Kontrol bersama)",
     "inviteOnlyPeopleYouTrust": "Undang hanya orang yang kamu percaya, dan mulai sebagai Moderator: kick, mute, ban singkat dan ganti map sudah cukup untuk kebanyakan malam.",
     "makeSomeoneAnAdminWhen": "Jadikan seseorang Admin saat dia perlu mengubah setting, mode, map dan restart. “Siapa yang bisa masuk”, password, mesin dan menghapus tetap di tanganmu.",
@@ -641,7 +674,7 @@
     "mods": "Mod",
     "skinsModels": "Skin & model",
     "sounds": "Suara",
-    "getMore": "Tambah konten",
+    "getMore": "Ambil map & lainnya",
     "communityContent": "Konten komunitas",
     "server": "Server",
     "game": "Game",
@@ -706,6 +739,10 @@
       "label": "Game di dalam sandbox-nya",
       "why": "Layanan game berasal dari Loner-Strike versi lama. Akan diperbarui saat server start berikutnya."
     },
+    "applimits": {
+      "label": "Perubahan Loner-Strike sendiri juga di sandbox",
+      "why": "Mesin ini tidak bisa menjalankan pekerjaan Loner-Strike di folder server (unggahan, setting, edit) dengan batasan game, jadi pekerjaan itu jalan tanpa batasan. Butuh systemd 245 atau lebih baru (Ubuntu 20.04, Debian 11 dan seterusnya) dan sudo tanpa password untuk user yang dipakai Loner-Strike untuk login."
+    },
     "memory": {
       "why": "Memori hampir habis, jadi mesin bisa melambat atau menghentikan server. Kurangi bot atau server di mesin ini, atau pakai paket dengan memori lebih besar."
     },
@@ -716,5 +753,111 @@
       "label": "Log tetap terkendali",
       "why": "Tidak ada yang memangkas log server, jadi terus membesar sampai disk penuh. Loner-Strike bisa memangkasnya sekali sehari."
     }
+  },
+  "ownCopies": {
+    "allowPlayersWithTheirOwn": "Izinkan pemain dengan salinan game sendiri<span>Tiap pemain dapat ID sendiri yang tidak bisa sama dengan ID orang lain. Mulai start berikutnya</span>",
+    "allowPlayersWithTheirOwn2": "Izinkan pemain dengan salinan game sendiri",
+    "onFromTheNextStart": "Pemain dengan salinan game sendiri bisa masuk mulai start berikutnya",
+    "offFromTheNextStart": "Pemain dengan salinan game sendiri tidak bisa masuk mulai start berikutnya",
+    "ownReunionSafe": "Server ini memuat Reunion yang kamu pasang sendiri, dan reunion.cfg-nya aman. Pemain dengan salinan game sendiri bisa masuk",
+    "ownReunionUnsafe": "Server ini memuat Reunion yang kamu pasang sendiri, dan reunion.cfg-nya tidak aman: pemain bisa memakai ID orang lain. Loner-Strike membiarkannya apa adanya dan server tetap jalan. Supaya aman, atur ini di reunion.cfg, lalu restart server:",
+    "ownReunionSalt": "(32 huruf dan angka, tidak diawali 0)",
+    "ownReunionUnknown": "Server ini memuat Reunion yang kamu pasang sendiri, tapi reunion.cfg-nya tidak bisa dicek",
+    "claimWaiting": "Menunggu game kamu masuk dan mengklaim server ini sebagai milikmu (sisa {{secs}} dtk)",
+    "claimDone": "Game kamu sudah mengklaim server ini: kamu jadi Pemiliknya saat masuk dari komputer ini",
+    "claimRefused": "Server menolak klaim dari game kamu. Tekan “Gabung” lagi",
+    "claimOtherId": "Salinan game lain sudah pernah mengklaim server ini. Untuk mengklaim dengan salinan ini, hapus Pemilik lama di halaman Admin-nya, lalu tekan “Gabung” lagi",
+    "claimExpired": "Game kamu tidak mengklaim server tepat waktu. Tekan “Gabung” lagi"
+  },
+  "sections": {
+    "overview": "Ringkasan",
+    "game": "Game",
+    "players": "Pemain",
+    "library": "Pustaka",
+    "advanced": "Lanjutan",
+    "why": {
+      "overview": "Nyala atau tidak, bisa dimasuki atau tidak",
+      "game": "Apa yang dimainkan dan bagaimana",
+      "players": "Siapa yang main, siapa yang mengelola, apa yang mereka lakukan",
+      "library": "Isi server dan apa yang dikirimnya ke pemain",
+      "advanced": "Diatur sekali, jarang diubah"
+    },
+    "attn": {
+      "reports_other": "{{count}} laporan menunggu",
+      "updates_other": "{{count}} update Loner-Strike menunggu"
+    },
+    "needsLook": "Perlu dicek"
+  },
+  "nextSteps": {
+    "title": "Langkah berikutnya untuk server baru",
+    "left_other": "Sisa {{count}} dari {{total}}",
+    "doneWord": "selesai",
+    "mode": "Pilih mode-nya",
+    "modeNote": "“Game › Mode”, atau mode di sebelah “Mulai server”.",
+    "maps": "Atur rotasi map-nya",
+    "mapsNote": "“Game › Rotasi & ekstra”: map yang dimainkan, berurutan.",
+    "join": "Tentukan siapa yang bisa masuk",
+    "joinNote": "Password, dan apakah server tampil di daftar server.",
+    "admin": "Tambah admin",
+    "adminNote": "“Pemain › Admin”: siapa yang bisa menjalankan perintah di server, kamu dulu."
+  },
+  "sendBack": {
+    "what": "Update server ini gagal terpasang di mesinnya, dan versi sebelumnya belum kembali ke sana. Loner-Strike terus mencoba sendiri tiap beberapa menit. Server tetap berhenti sampai versi itu kembali, jadi tidak pernah jalan setengah ter-update.",
+    "putBack": "Kembalikan server ini ke versi terakhir yang berjalan baik",
+    "puttingBack": "Mengembalikan…",
+    "reinstall": "Instal ulang file server ini",
+    "reinstalling": "Menginstal ulang…",
+    "how": "“Kembalikan” mengirim lagi file yang dimiliki server sebelum update ke mesinnya. Kalau itu terus gagal (alasannya ada di atas), “Instal ulang” mengirim semuanya lagi seperti yang ada di versi Loner-Strike ini: server Valve dicek, lalu otak bot dan semua file. Setting, statistik dan ban-nya tetap. Setelah salah satunya, update ditawarkan lagi.",
+    "putBackDone": "Server sudah kembali ke versi terakhir yang berjalan baik.",
+    "reinstallGoing": "Menginstal ulang file-nya. Mulai server setelah selesai.",
+    "short": "Sebuah update gagal terpasang di mesinnya dan versi terakhir yang berjalan baik belum kembali, jadi server tetap berhenti. Buka server untuk mengembalikannya."
+  },
+  "status": {
+    "headUp": "Nyala di map {{map}} · {{who}} dari {{max}}",
+    "headConnecting": "Berjalan · menghubungkan…",
+    "headQuiet": "Berjalan, tapi tidak merespons",
+    "headStopped": "Berhenti",
+    "headCrashed": "Berhenti setelah crash",
+    "noteUp": "Teman bisa masuk sekarang.",
+    "noteConnecting": "Sedang mulai. Ini butuh beberapa detik.",
+    "noteQuiet": "Prosesnya berjalan tapi konsolnya tidak merespons, jadi di sini tidak bisa diketahui apa yang sedang dimainkan. Restart server; kalau terus terjadi, lihat",
+    "noteCrashed": "Server berhenti sendiri. Apa yang terjadi dan apa yang bisa dicoba ada di",
+    "noteStopped": "Mulai server, lalu kirim alamatnya ke teman.",
+    "toHealth": "Kesehatan ›",
+    "friendsJoin": "Teman masuk di",
+    "reachMachine": "Di internet, lewat alamat mesinnya.",
+    "reachDirect": "Dari internet (Langsung aktif). Di Wi-Fi kamu: {{lan}}.",
+    "reachPlayit": "Dari internet lewat playit.gg, selama Loner-Strike terbuka. Di Wi-Fi kamu: {{lan}}.",
+    "reachLan": "Diatur ke “Jaringan ini”: hanya orang di Wi-Fi atau LAN kamu yang bisa masuk.",
+    "reachLanOnly": "Untuk sekarang hanya bisa di Wi-Fi atau LAN kamu.",
+    "lanUnknown": "Alamat komputer ini di jaringanmu tidak bisa diketahui (tidak terhubung ke jaringan, atau hanya lewat VPN atau adapter virtual). Cari alamat IPv4-nya di pengaturan jaringan; teman masuk di alamat itu diikuti :{{port}}.",
+    "lanUnknownShort": "alamat tidak diketahui (lihat pengaturan jaringan)",
+    "letThemIn": "Biarkan teman di tempat lain masuk ›",
+    "copyInvite": "Salin undangan",
+    "copyAddress": "Salin alamat",
+    "copiedInvite": "Undangan disalin. Tempel ke teman-temanmu.",
+    "copiedAddress": "Alamat disalin",
+    "copyFailed": "Gagal menyalin",
+    "whoFinds": "Siapa yang bisa menemukannya",
+    "withPassword": " · password {{pw}}",
+    "noPassword": " · tanpa password",
+    "listedNote": "Siapa pun bisa menemukannya di tab Internet di game.",
+    "unlistedNote": "Orang asing tidak bisa menemukannya; teman butuh alamatnya.",
+    "lanNote": "Hanya orang di jaringanmu yang melihatnya.",
+    "lsListed": "Server ini juga ada di daftar server Loner-Strike.",
+    "change": "Ubah ›"
+  },
+  "startsWith": {
+    "note": "{{name}} sedang berhenti: yang kamu atur di sini adalah isi awalnya saat dimulai."
+  },
+  "scope": {
+    "own": "Milik {{name}} sendiri. Punya game kamu ada di {{where}}."
+  },
+  "firewall": {
+    "ask": "Izinkan komputer lain masuk ke {{name}}? Firewall Windows memblokir server baru sampai diizinkan. Loner-Strike bisa menambahkan satu aturan untuknya, bernama “{{rule}}”: Windows memintamu mengonfirmasi (jendela administrator dari Windows PowerShell). Tanpa itu, Windows mungkin bertanya sendiri, dengan nama program server “Loner-Strike game server”.",
+    "allow": "Izinkan dan mulai",
+    "waiting": "Menunggu Windows…",
+    "without": "Mulai tanpa itu",
+    "failed": "Windows tidak menambahkan aturan firewall. Server tetap dimulai."
   }
 }

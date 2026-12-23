@@ -1,0 +1,143 @@
+{
+  "title": "Bots amis",
+  "row": {
+    "label": "Bots amis",
+    "change": "Changer",
+    "hide": "Masquer",
+    "info": "Les bots que tu aimes bien ou que tu as créés (les vraies personnes sont dans « Jouer entre amis »). Coche ceux qui viennent à cette partie.",
+    "none": "Pas encore de bots amis. Ajoutes-en un après une partie, ou crée-en un sur la page « Personnalités des bots ».",
+    "count": "Viennent : {{count}} (max. {{max}})",
+    "countNote": "Les bots amis comptent dans le nombre de bots : {{bots}} bots, c'est {{friends}} amis et {{rest}} autres.",
+    "countOver": "Seulement {{bots}} bots dans cette partie : les {{bots}} premiers amis viennent (« Toujours inviter » en priorité).",
+    "max": "8 amis peuvent venir en même temps. Décoche-en un pour en inviter un autre.",
+    "invite": "Inviter {{name}}",
+    "always": "Toujours inviter",
+    "alwaysInfo": "Passe en premier quand il n'y a pas assez de places de bots.",
+    "team": "Équipe de {{name}}",
+    "teams": {
+      "with": "Avec toi",
+      "against": "Contre toi",
+      "random": "Au hasard"
+    },
+    "manage": "Gérer les amis",
+    "saving": "Enregistrement…"
+  },
+  "kinds": {
+    "bot": "Rencontre en partie",
+    "made": "Création",
+    "real": "D'après un vrai joueur"
+  },
+  "last": {
+    "title": "Qui était dans ta dernière partie",
+    "note": "{{map}}, {{when}}. Ajoute un bot pour le garder en ami.",
+    "kd": "Kills : {{kills}}, morts : {{deaths}}",
+    "add": "Ajouter en ami",
+    "adding": "Ajout…",
+    "isFriend": "Bot ami",
+    "full": "Ta liste est pleine (32). Retire un ami pour en ajouter un autre.",
+    "added": "{{name}} fait maintenant partie de tes bots amis.",
+    "likes": {
+      "high": "T'aime bien",
+      "mid": "Neutre",
+      "low": "Pas fan"
+    }
+  },
+  "unfriend": {
+    "tk": "{{name}} a mis fin à votre amitié après trop de teamkills.",
+    "insult": "{{name}} a mis fin à votre amitié après trop d'insultes.",
+    "dismiss": "OK"
+  },
+  "people": {
+    "tab": "Bots amis",
+    "loading": "Lecture de tes bots amis…",
+    "title": "Tes bots amis",
+    "note": "Amis : {{count}} sur {{max}}. Les amis jouent à leur propre niveau : pas mieux que n'importe qui d'autre avec les mêmes stats.",
+    "empty": "Pas encore de bots amis. Ajoute des bots après une partie dans « Jouer », tape /friend <nom> en jeu, ou crée-en un ici.",
+    "remove": "Retirer",
+    "removing": "Retrait…",
+    "removeAsk": "Retirer {{name}} de tes bots amis ? Votre historique commun est supprimé aussi. Le bot peut quand même revenir comme habitué.",
+    "removed": "{{name}} ne fait plus partie de tes bots amis.",
+    "export": "Exporter",
+    "import": "Importer un ami",
+    "importing": "Importation…",
+    "imported": "{{name}} fait maintenant partie de tes bots amis.",
+    "history": "Parties ensemble : {{games}}, la dernière {{when}}",
+    "historyNone": "Aucune partie ensemble pour l'instant",
+    "make": "Créer un ami",
+    "full": "Ta liste est pleine (32 amis).",
+    "mic": "Micro :",
+    "mics": {
+      "loves": "adore parler",
+      "sometimes": "parfois",
+      "rarely": "rarement",
+      "never": "jamais (écrit)"
+    },
+    "micAuto": "Automatique ({{habit}})",
+    "micAutoPlain": "Automatique",
+    "micInfo": "À quel point cet ami parle au micro dans tes parties au lieu d'écrire. « Parler ou écrire » sur la page « Bots » règle le niveau général ; un ami qui adore le micro parle bien plus, un timide écrit surtout. Automatique suit sa personnalité : bavardage, âge, goût pour la frime."
+  },
+  "make": {
+    "title": "Créer un ami",
+    "note": "Une carte de joueur comme dans Career : {{budget}} points à répartir entre visée, réflexes, sang-froid, jeu d'équipe et utilitaires. L'agressivité est gratuite.",
+    "name": "Nom",
+    "kind": "Type",
+    "kindMade": "Invention",
+    "kindReal": "D'après un vrai joueur",
+    "realRule": "Basé sur un vrai joueur : le chat reste limité à la personnalité et n'affirme jamais rien sur la vraie personne. Tu en es responsable quand tu le partages.",
+    "arch": "Type de personnalité",
+    "archNone": "Tiré du nom",
+    "traits": "Traits",
+    "traitAny": "Peu importe",
+    "pos": "Poste",
+    "gun": "Arme",
+    "left": "Points restants : {{count}}",
+    "over": "Points au-delà du budget : {{count}}",
+    "add": "Ajouter en ami",
+    "adding": "Enregistrement…",
+    "cancel": "Annuler",
+    "added": "{{name}} fait maintenant partie de tes bots amis."
+  },
+  "pos": {
+    "entry": "Entry",
+    "awp": "AWPer",
+    "support": "Support",
+    "lurk": "Lurker",
+    "anchor": "Anchor"
+  },
+  "stats": {
+    "aim": "Visée",
+    "reflexes": "Réflexes",
+    "nerve": "Sang-froid",
+    "teamwork": "Jeu d'équipe",
+    "utility": "Utilitaires",
+    "aggression": "Agressivité"
+  },
+  "career": {
+    "recruitTitle": "Bots amis au recrutement",
+    "recruitNote": "Tes amis peuvent aussi passer un test. Tu les connais, donc leurs stats sont visibles.",
+    "recruit": "Amener au recrutement",
+    "recruiting": "Enregistrement…",
+    "recruited": "{{name}} est en test.",
+    "there": "Dans cette Career",
+    "mark": "Bot ami",
+    "none": "Pas encore de bots amis. Crées-en sur la page « Personnalités des bots ».",
+    "ringerTitle": "Merc",
+    "ringerNote": "Un bot ami dépanne pour la prochaine soirée seulement, puis s'en va.",
+    "ringerShort": "Il te manque des titulaires : un merc comble le trou.",
+    "friend": "Bot ami",
+    "sitout": "Sur la touche",
+    "pickFriend": "Choisir un ami",
+    "pickSitout": "Choisir qui reste sur la touche",
+    "bring": "Prendre un merc",
+    "bringing": "Enregistrement…",
+    "brought": "{{name}} joue la prochaine soirée comme merc.",
+    "playing": "{{name}} est ton merc pour la prochaine soirée.",
+    "satOut": "{{name}} reste sur la touche.",
+    "sendHome": "Renvoyer",
+    "sending": "Enregistrement…",
+    "notNow": "Un merc, c'est pour le prochain scrim ou match, avant qu'il commence."
+  },
+  "errors": {
+    "unreachable": "Impossible de joindre l'app."
+  }
+}

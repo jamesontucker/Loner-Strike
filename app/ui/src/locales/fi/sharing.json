@@ -34,6 +34,7 @@
     "acceptedAnInvite": "Hyväksyi kutsun",
     "madeAnInviteForA": "Teki kutsun moderaattorille",
     "typedInTheConsole": "Kirjoitti konsoliin: {{command}}",
+    "changedTheChatCommands": "Muutti chat-komentoja",
     "changedTheModesInThe": "Muutti tilaäänestyksen tiloja",
     "changedA5v5Match": "Muutti 5v5-ottelua",
     "sent": "Lähetti: {{cmd}}",
@@ -48,7 +49,8 @@
     "mutedAPlayer": "Mykisti pelaajan",
     "setFor": "Asetti {{cvar}} = {{value}} (tila: {{mode}})",
     "setTo": "Asetti {{cvar}} = {{value}}",
-    "changedAModeSetting": "Muutti tilan asetusta"
+    "changedAModeSetting": "Muutti tilan asetusta",
+    "madeAChange": "Teki muutoksen"
   },
   "controlRoute": {
     "serviceUrl": "Service URL",

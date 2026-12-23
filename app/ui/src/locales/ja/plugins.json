@@ -118,7 +118,6 @@
   "documentCouldntLoaded": "このドキュメントを読み込めませんでした。",
   "fileReadSaveCopy": "このファイルは読み取り専用です。先に「マイプラグイン」にコピーを保存してから試してください",
   "tryGameSeeRun": "{{name}}をゲームで試すと、ここで動作を確認できます。以前の関連する行も表示されます。",
-  "tryMyGame": "ゲームで試す",
   "typeName": "名前を入力してください。",
   "useLettersNumbers": "英字、数字、-、_を使ってください。",
   "useLettersNumbersName": "名前には英字、数字、-、_だけを使ってください（空白は不可）。",
@@ -156,6 +155,8 @@
   "menuPlayersOpenGuns": "プレイヤーが/gunsで開いて選ぶメニュー。",
   "timer": "タイマー",
   "somethingEveryMinuteOnce": "毎分1回と、プレイヤーの参加5秒後に1回何かする。",
+  "weaponTemplate": "カスタム武器",
+  "weaponTemplateBlurb": "ウェポンスタジオのカスタム武器に反応します：命中、キル、アイテムの取得や使用。",
   "nameWord": "名前",
   "fromIncludeFilesCount_other": "ゲーム内のincludeファイル{{count}}個、loner.inc、ls_components.incから。{{nothing}}",
   "fromYourIncludeFiles": "ゲーム内のincludeファイル、loner.inc、ls_components.incから。{{nothing}}",
@@ -172,9 +173,8 @@
     "game": "ゲームのプラグイン",
     "include": "includeファイル"
   },
-  "barInfo": "保存すると直前の版が残ります（履歴）。「コンパイル」で確認し、「ゲームで試す」でゲームに入れてマップを再起動します。{{save}}で保存、{{compile}}でコンパイル。",
+  "barInfo": "保存すると直前の版が残ります（履歴）。「コンパイル」で確認し、「テストプレイ」でゲームに入れてマップを再起動します。{{save}}で保存、{{compile}}でコンパイル。",
   "noHistory": "以前のバージョンはまだありません。ここで初めてファイルを保存したときから保存されます。",
-  "communityShareNote": "コミュニティではプラグインを扱っていません。共有するには、.smaを自分でGameBananaかAlliedModdersに投稿してください（「その他」の「{{show}}」）。ここでモードを共有するには、<studio>ゲームモードスタジオ</studio>で作成してください。",
   "wholePlugin": "プラグイン全体",
   "fromTemplate": "テンプレートから",
   "guideWhat": {
@@ -250,5 +250,8 @@
     "searchEveryFunction": "すべての関数を検索",
     "definedOnLine": "このファイルの{{line}}行目で定義されています。"
   },
-  "draftFiles_other": "プラグインファイル{{count}}個"
+  "draftFiles_other": "プラグインファイル{{count}}個",
+  "publishNo": "コミュニティではプラグインを扱いません：コードを実行するものは共有されません。.smaは自分でGameBananaかAlliedModdersに投稿するか（「その他」の「…で表示」）、ゲームモードスタジオでモードを作って公開してください。",
+  "sendNo": "ここからプラグインをサーバーに送ることはできません：「書き出し…」でファイルを作り、自分でサーバーに置いてください。",
+  "exportMenuNote": "プラグインのファイル。誰かに送ったりサーバーに置いたりするためのものです"
 }

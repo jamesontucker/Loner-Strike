@@ -142,5 +142,9 @@
   "textureCountMatchingMaps_few": "{{count}} textúry zodpovedajú „{{query}}“ v mapách",
   "textureCountMatchingMaps_other": "{{count}} textúr zodpovedá „{{query}}“ v mapách",
   "mapsScopeSuffix": " · textúry, ktoré mapy nesú v sebe",
-  "andMore": "a ďalšie: {{count}}"
+  "andMore": "a ďalšie: {{count}}",
+  "no3d": "Tento počítač tu nedokáže vykresliť 3D.",
+  "view3dStopped": "3D zobrazenie sa na tomto počítači stále zastavuje. Tvoja práca je v bezpečí.",
+  "tryAgain": "Skúsiť znova",
+  "resetView": "Resetovať pohľad"
 }

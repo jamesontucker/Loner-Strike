@@ -38,9 +38,11 @@
   "findLikeSpawnDoor": "Meklē, piem., „spawn” vai „door”",
   "follow": "Sekot",
   "following": "Seko",
+  "you": "Tu ({{name}})",
   "go": "Iet uz {{classname}}",
   "gravityZones": "Gravitācijas zonas",
   "greenAreasShelteredRed": "Zaļās zonas ir aizsegtas, sarkanās – atklātas. Atlasi zonu, lai redzētu, cik tālu tā ir atklāta 16 virzienos (dzeltens – pietupies, zils – stāvus).",
+  "greenAreasShelteredRed_cvd": "{{Good}}: aizsegtas zonas; {{bad}}: atklātas. Izvēlies zonu, lai redzētu, cik tā ir atklāta 16 virzienos (dzeltens – tupus, zils – stāvus).",
   "group": "Grupa",
   "heatMap": "Siltuma karte",
   "height": "Augstums",
@@ -53,7 +55,7 @@
   "now": "Tikko",
   "keepCameraPlayerOrbit": "Turēt kameru uz šī spēlētāja (orbītas skats)",
   "killed": "{{killer}} nogalināja {{victim}}",
-  "knowledgeBuiltDifferentNav": "Zināšanas tika uzbūvētas citam nav failam. Uzspēlē karti vēlreiz ar botiem, lai tās uzbūvētu no jauna.",
+  "knowledgeBuiltDifferentNav": "Zināšanas tika uzbūvētas citam nav failam. Tās tiek izrēķinātas no jauna katru reizi, kad karte darbojas ar botiem.",
   "layers": "Slāņi",
   "leads": "Ved uz",
   "locksAll": "Slēdzenes (visas)",
@@ -98,6 +100,7 @@
   "readingBotsLearned": "Nolasa, ko boti iemācījušies…",
   "recentNotes": "Pēdējās piezīmes",
   "redMarksKillsPink": "Sarkanās atzīmes ir nogalinājumi, rozā – kritieni. Atstarpe atskaņo un aptur.",
+  "redMarksKillsPink_cvd": "{{Kill}}: krustiņi ir kili; {{fall}}: krustiņi ar līniju no vietas, kur spēlētājs stāvēja, ir kritieni. Atstarpe atskaņo un pauzē.",
   "replay": "Atkārtojums",
   "rotatingButtons": "Griežamas pogas",
   "rotatingDoors": "Griežamas durvis",
@@ -112,6 +115,7 @@
   "slipperyAreas": "Slidenas zonas",
   "solidWallsEntities": "Cietas sienas (entītijas)",
   "spawnPointsTOrange": "Spawna punkti (T oranži, CT zili), gaismas, priekšmeti, skaņas un citi marķieri.",
+  "spawnPointsTOrange_cvd": "Spawna punkti (T: {{t}}, CT: {{ct}}), gaismas, priekšmeti, skaņas un citi marķieri.",
   "spawnsItems": "Spawni un priekšmeti",
   "speed": "Ātrums",
   "spinningParts": "Rotējošas daļas",
@@ -179,6 +183,7 @@
   "corners": "Stūri",
   "pickAreaAnglesBots": "Atlasi zonu, lai redzētu leņķus, ko boti no tās vēro; gaišāks = svarīgāks.",
   "mapWalkableAreasBots": "Staigājamo zonu karte, ko boti izmanto pārvietošanās laikā. Zonas, uz kurām neved neviena cita (salas), ir sarkanas; vienvirziena saites – oranžas.",
+  "mapWalkableAreasBots_cvd": "Staigājamo zonu karte, ko boti izmanto, lai pārvietotos. Zonas, uz kurām neved neviena cita zona (salas), krāsā: {{bad}}; vienvirziena saites: {{trap}}.",
   "yellowLineHeadingYellow": "Dzeltenā līnija rāda, uz kurieni tas dodas; dzeltens stabiņš ir troksnis, ko tas dzirdēja.",
   "world": "pasaule",
   "cutOffRest_zero": ", nošķirtas no pārējām: {{count}}",
@@ -214,5 +219,7 @@
     "east": "Austrumi",
     "south": "Dienvidi",
     "west": "Rietumi"
-  }
+  },
+  "playAll": "Atskaņot visu",
+  "knowledgeHow": "Boti izrēķina savas kartes zināšanas (redzamības līnijas, aizsegu, leņķus) no nav faila katru reizi, kad karte darbojas ar botiem: tavā spēlē, serverī vai Karšu simulatorā. Tas aizņem dažas minūtes, un rezultāts tiek saglabāts pa ceļam."
 }

@@ -38,9 +38,11 @@
   "findLikeSpawnDoor": "Tìm, như “spawn” hoặc “door”",
   "follow": "Theo dõi",
   "following": "Đang theo dõi",
+  "you": "Bạn ({{name}})",
   "go": "Tới {{classname}}",
   "gravityZones": "Vùng trọng lực",
   "greenAreasShelteredRed": "Vùng xanh lá là chỗ kín, đỏ là chỗ trống. Chọn một vùng để xem độ trống theo 16 hướng (vàng: ngồi, xanh dương: đứng).",
+  "greenAreasShelteredRed_cvd": "{{Good}}: vùng kín; {{bad}}: vùng trống. Chọn một vùng để xem độ trống theo 16 hướng (vàng: ngồi, xanh dương: đứng).",
   "group": "Nhóm",
   "heatMap": "Bản đồ nhiệt",
   "height": "Chiều cao",
@@ -53,7 +55,7 @@
   "now": "Vừa xong",
   "keepCameraPlayerOrbit": "Giữ camera trên người chơi này (góc nhìn xoay quanh)",
   "killed": "{{killer}} hạ gục {{victim}}",
-  "knowledgeBuiltDifferentNav": "Kiến thức map được tạo cho nav khác. Chơi lại map với bot để tạo lại.",
+  "knowledgeBuiltDifferentNav": "Kiến thức map được tạo cho nav khác. Nó sẽ được tính lại mỗi khi map chạy với bot.",
   "layers": "Lớp",
   "leads": "Dẫn tới",
   "locksAll": "Khóa (cần đủ tất cả)",
@@ -98,6 +100,7 @@
   "readingBotsLearned": "Đang đọc những gì bot đã học…",
   "recentNotes": "Ghi chú gần đây",
   "redMarksKillsPink": "Dấu đỏ là kill, dấu hồng là lần rơi. Phím Space để phát và tạm dừng.",
+  "redMarksKillsPink_cvd": "Dấu chéo ({{Kill}}) là kill; dấu chéo ({{fall}}) kèm đường kẻ từ chỗ người chơi đứng là lần rơi. Phím Space để phát và tạm dừng.",
   "replay": "Replay",
   "rotatingButtons": "Nút xoay",
   "rotatingDoors": "Cửa xoay",
@@ -112,6 +115,7 @@
   "slipperyAreas": "Vùng trơn trượt",
   "solidWallsEntities": "Tường đặc (entity)",
   "spawnPointsTOrange": "Điểm spawn (T màu cam, CT màu xanh dương), đèn, vật phẩm, âm thanh và các điểm đánh dấu khác.",
+  "spawnPointsTOrange_cvd": "Điểm spawn (T: {{t}}, CT: {{ct}}), đèn, vật phẩm, âm thanh và các điểm đánh dấu khác.",
   "spawnsItems": "Spawn & vật phẩm",
   "speed": "Tốc độ",
   "spinningParts": "Bộ phận quay",
@@ -179,6 +183,7 @@
   "corners": "Góc tường",
   "pickAreaAnglesBots": "Chọn một vùng để xem các góc bot canh từ đó; càng sáng càng quan trọng.",
   "mapWalkableAreasBots": "Sơ đồ các vùng đi được mà bot dùng để di chuyển. Vùng không có vùng nào dẫn tới (đảo) hiện màu đỏ; liên kết một chiều màu cam.",
+  "mapWalkableAreasBots_cvd": "Sơ đồ các vùng đi được mà bot dùng để di chuyển. Vùng không có vùng nào dẫn tới (đảo) hiện theo màu: {{bad}}; liên kết một chiều: {{trap}}.",
   "yellowLineHeadingYellow": "Đường vàng là hướng nó đang đi; cột vàng là tiếng động nó nghe thấy.",
   "world": "map",
   "cutOffRest_other": ", {{count}} bị cô lập với phần còn lại",
@@ -206,5 +211,7 @@
     "east": "Đông",
     "south": "Nam",
     "west": "Tây"
-  }
+  },
+  "playAll": "Phát tất cả",
+  "knowledgeHow": "Bot tính kiến thức map (tầm nhìn, chỗ nấp, góc) từ nav mỗi khi map chạy với bot: trong game của bạn, trên server hoặc trong Mô phỏng map. Việc này mất vài phút và được lưu dần trong lúc chạy."
 }

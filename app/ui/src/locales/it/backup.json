@@ -5,8 +5,19 @@
     "bans": "Giocatori e IP bannati, e silenziamenti",
     "rotation": "Il ciclo delle mappe, la rotazione di ogni modalità e le mappe preferite",
     "plugins": "I plugin che hai aggiunto tu nella pagina «Mod»",
+    "creations": "Armi, classi, creature e ondate degli Studi, con i modelli e i suoni che usano, i grafi e le opzioni delle modalità dello Studio delle modalità, il sorgente dello Studio dei plugin e le skin dello Studio delle skin",
     "content": "Mappe, modelli e suoni che hai aggiunto, musica dei round e skin, e i download da GameBanana. Per il tuo gioco, le mappe che hai copiato tu si distinguono da quelle di Valve solo se un server qui ha i file di Valve con cui confrontarle",
     "mods": "Le modalità e gli add-on installati"
+  },
+  "toBuild": {
+    "title": "Modalità da ricompilare",
+    "build": "Compila",
+    "building": "Compilazione…",
+    "built": "Compilazione riuscita: {{name}}. Ora puoi giocarci.",
+    "done": "Compilata",
+    "failed": "La modalità {{name}} ha dei problemi da correggere. Aprila nello Studio delle modalità.",
+    "studio": "Apri nello Studio delle modalità",
+    "community": "Apri Community"
   },
   "prefsNote": "Il controllo degli aggiornamenti all'avvio dell'app, i server che restano attivi quando l'app si chiude, e le notifiche di ingressi e aiutanti. Non l'accesso dal telefono, quale gioco è scelto o le cartelle: quelle appartengono a questo computer.",
   "passwordsNote": "La password della console (RCON), la password d'accesso, la password spettatore di HLTV, i webhook di Discord, il token del tunnel per lo stato sul sito, e le password nei file di impostazioni (rcon_password e sv_password in server.cfg, le password degli admin in users.ini). Sono protette con la password che scegli qui, e vengono chieste al ripristino.",

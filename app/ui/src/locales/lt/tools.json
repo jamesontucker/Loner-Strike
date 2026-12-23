@@ -12,21 +12,25 @@
   "facing": "{{xyz}} · kryptis {{degrees}}°",
   "getMap": "Gauti žemėlapį",
   "groups": {
-    "create": {
-      "label": "Kurti",
-      "blurb": "Kurk savo žemėlapius, žaidimo režimus, būtybes ir pluginus."
+    "studios": {
+      "label": "Studijos",
+      "blurb": "Kurk savo žemėlapius, žaidimo režimus, ginklus, klases, būtybes ir pluginus."
     },
-    "mapTools": {
-      "label": "Žemėlapių įrankiai",
-      "blurb": "Paruošk bet kurį žemėlapį botams ir žaidėjams: pataisyk, ko trūksta, išmokyk botus, pavadink vietas, sukurk radarą."
+    "testFix": {
+      "label": "Testuoti ir taisyti",
+      "blurb": "Leisk botams išbandyti žemėlapį ar režimą ir pataisyk, ko trūksta ar kur jie įstringa."
     },
-    "personalize": {
-      "label": "Personalizavimas",
-      "blurb": "Pasidaryk žaidimą savą: taikiklis ir klavišai, kas yra botai, tavo sprayus."
+    "mapExtras": {
+      "label": "Žemėlapių papildymai",
+      "blurb": "Pavadink žemėlapio vietas, kurk planus jo botams, sukurk radarą, apžiūrėk jį ir naršyk tekstūras bei modelius."
     },
-    "watch": {
-      "label": "Žiūrėti ir tirti",
-      "blurb": "Apžiūrėk žemėlapius, žiūrėk botų mačus ir demo, naršyk tekstūras ir modelius."
+    "watching": {
+      "label": "Žiūrėti",
+      "blurb": "Žiūrėk įrašytus botų mačus ir savo demo."
+    },
+    "customize": {
+      "label": "Pritaikymas",
+      "blurb": "Padaryk žaidimą savu: taikiklis ir klavišai, kas yra botai, tavo sprayus."
     },
     "share": {
       "label": "Bendrinti",
@@ -74,6 +78,18 @@
       "label": "Režimų studija",
       "blurb": "Sukurk žaidimo režimą iš mazgų ir laidų, tada išbandyk jį su botais ir stebėk, kaip jis veikia."
     },
+    "weapons": {
+      "label": "Ginklų studija",
+      "blurb": "Kurk ginklus, daiktus ir power-upus ir išbandyk juos 3D šaudykloje."
+    },
+    "skins": {
+      "label": "Skinų studija",
+      "blurb": "Tavo išvaizda ginklams, žaidėjų modeliams ir rankoms: paveikslėliai, spalvos ir lipdukai, matomi gyvai 3D."
+    },
+    "classes": {
+      "label": "Klasių studija",
+      "blurb": "Kurk savas žaidėjų rūšis, pvz., žvalgą ar tanką, bet kuriam žaidimo režimui."
+    },
     "creatures": {
       "label": "Būtybių studija",
       "blurb": "Kurk būtybes, kurias režimai siunčia prieš tave: zombius, ateivius, bokštelius ir bosus, su jų bangomis."
@@ -88,7 +104,7 @@
     },
     "health": {
       "label": "Žemėlapių simuliatorius",
-      "blurb": "Botai kelias minutes žaidžia mačą žemėlapyje; ataskaita rodo, kur jie kaunasi, krenta, įstringa ar niekada neina."
+      "blurb": "Botai nematomai sužaidžia visą mačą, o ataskaita rodo, kur jie kaunasi, krenta, įstringa ar niekada neina. „Išbandyti“ – kai žaidi tu."
     },
     "navfix": {
       "label": "Nav failų taisymas",
@@ -98,9 +114,13 @@
       "label": "Callout'ai",
       "blurb": "Pavadink vietas žemėlapyje, kad botai sakytų, kur yra, ir suprastų, kur turi omenyje tu."
     },
+    "tactics": {
+      "label": "Taktikos",
+      "blurb": "Kurk planus žemėlapiui: kas kur eina, kada laukia, ką meta. Botai juos vykdo."
+    },
     "radar": {
       "label": "Radarų kūrėjas",
-      "blurb": "Sukurk žemėlapio apžvalgą: vaizdą iš viršaus, kurį mato stebėtojai ir HLTV žiūrovai, nupieštą iš žemėlapio."
+      "blurb": "Sukurk žemėlapio radarą (jo apžvalgą): vaizdą iš viršaus, kurį mato stebėtojai ir HLTV žiūrovai, nupieštą iš žemėlapio."
     },
     "playercfg": {
       "label": "Taikiklis ir configas",
@@ -137,6 +157,10 @@
     "balance": {
       "label": "Režimo balansas",
       "blurb": "Botai kelis kartus žaidžia režimą kiekvienu lygiu; pamatyk, kuri pusė laimi dažniau ir kiek."
+    },
+    "botchat": {
+      "label": "Botų čatas",
+      "blurb": "Ką sako botai: naršyk kiekvieną frazę, išjunk frazes ir rašyk savo, su tuo, kas ir kada jas sako."
     }
   },
   "replaysComeMapSimulator": "Pakartojimai gaunami iš žemėlapių simuliatoriaus: botai žaidžia žemėlapį, o tu žiūri, kur jie ėjo.",

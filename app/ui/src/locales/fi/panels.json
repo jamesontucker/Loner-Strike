@@ -38,9 +38,11 @@
   "findLikeSpawnDoor": "Etsi, esim. ”spawn” tai ”door”",
   "follow": "Seuraa",
   "following": "Seurataan",
+  "you": "Sinä ({{name}})",
   "go": "Siirry: {{classname}}",
   "gravityZones": "Painovoima-alueet",
   "greenAreasShelteredRed": "Vihreät alueet ovat suojaisia, punaiset avoimia. Valitse alue nähdäksesi, kuinka avoin se on 16 suuntaan (keltainen kyykyssä, sininen seisten).",
+  "greenAreasShelteredRed_cvd": "Suojaiset alueet: {{Good}}; avoimet: {{bad}}. Valitse alue nähdäksesi, kuinka avoin se on 16 suuntaan (keltainen kyykyssä, sininen seisten).",
   "group": "Ryhmä",
   "heatMap": "Lämpökartta",
   "height": "Korkeus",
@@ -53,7 +55,7 @@
   "now": "Juuri nyt",
   "keepCameraPlayerOrbit": "Pidä kamera tässä pelaajassa (kiertävä näkymä)",
   "killed": "{{killer}} tappoi pelaajan {{victim}}",
-  "knowledgeBuiltDifferentNav": "Tiedot koottiin eri nav-tiedostolle. Pelaa kartta uudelleen bottien kanssa, niin ne kootaan uudelleen.",
+  "knowledgeBuiltDifferentNav": "Tiedot koottiin eri nav-tiedostolle. Ne lasketaan uudelleen aina, kun karttaa pelataan bottien kanssa.",
   "layers": "Tasot",
   "leads": "Johtaa kohteeseen",
   "locksAll": "Lukot (kaikki)",
@@ -98,6 +100,7 @@
   "readingBotsLearned": "Luetaan bottien oppimaa…",
   "recentNotes": "Viimeisimmät merkinnät",
   "redMarksKillsPink": "Punaiset merkit ovat tappoja, vaaleanpunaiset putoamisia. Välilyönti toistaa ja pysäyttää.",
+  "redMarksKillsPink_cvd": "Ristit (väri: {{Kill}}) ovat tappoja; ristit (väri: {{fall}}), joista lähtee viiva pelaajan seisomapaikalle, ovat putoamisia. Välilyönti toistaa ja pysäyttää.",
   "replay": "Uusinta",
   "rotatingButtons": "Pyörivät napit",
   "rotatingDoors": "Pyörivät ovet",
@@ -112,6 +115,7 @@
   "slipperyAreas": "Liukkaat alueet",
   "solidWallsEntities": "Kiinteät seinät (entiteetit)",
   "spawnPointsTOrange": "Spawnipisteet (T oranssi, CT sininen), valot, esineet, äänet ja muut merkit.",
+  "spawnPointsTOrange_cvd": "Spawnipisteet (T: {{t}}, CT: {{ct}}), valot, esineet, äänet ja muut merkit.",
   "spawnsItems": "Spawnit ja esineet",
   "speed": "Nopeus",
   "spinningParts": "Pyörivät osat",
@@ -179,6 +183,7 @@
   "corners": "Kulmat",
   "pickAreaAnglesBots": "Valitse alue nähdäksesi kulmat, joita botit vahtivat sieltä; kirkkaampi = tärkeämpi.",
   "mapWalkableAreasBots": "Kartta käveltävistä alueista, joita botit käyttävät liikkumiseen. Alueet, joille mikään muu alue ei johda (saaret), näkyvät punaisina; yksisuuntaiset yhteydet oransseina.",
+  "mapWalkableAreasBots_cvd": "Kartta käveltävistä alueista, joita botit käyttävät liikkumiseen. Alueet, joille mikään muu alue ei johda (saaret), näkyvät värillä {{bad}}; yksisuuntaiset yhteydet värillä {{trap}}.",
   "yellowLineHeadingYellow": "Keltainen viiva näyttää, minne se on menossa; keltainen tolppa on ääni, jonka se kuuli.",
   "world": "maailma",
   "cutOffRest_one": ", {{count}} erillään muusta",
@@ -210,5 +215,7 @@
     "east": "Itä",
     "south": "Etelä",
     "west": "Länsi"
-  }
+  },
+  "playAll": "Toista kaikki",
+  "knowledgeHow": "Botit laskevat karttatietonsa (näkölinjat, suojat, kulmat) nav-tiedostosta aina, kun karttaa pelataan bottien kanssa: pelissäsi, palvelimella tai Karttasimulaattorissa. Se kestää muutaman minuutin ja tallentuu sitä mukaa."
 }

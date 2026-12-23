@@ -124,6 +124,8 @@
   "moved": "Przeniesiono",
   "nameOn": "{{name}}: wł.",
   "nameOff": "{{name}}: wył.",
+  "turningOn": "Włączanie: {{name}}…",
+  "turningOff": "Wyłączanie: {{name}}…",
   "byAuthor": "autor: {{author}}",
   "nextMapNote": "Zmiany dźwięków działają od następnej mapy.",
   "turning": {

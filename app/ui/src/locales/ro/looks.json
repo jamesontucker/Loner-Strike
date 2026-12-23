@@ -1,0 +1,73 @@
+{
+  "button": "Aspect",
+  "title": "{{name}}: aspect",
+  "you": "Tu",
+  "close": "Închide",
+  "opening": "Se deschide…",
+  "saving": "Se salvează…",
+  "unreachable": "Nu s-a putut contacta Loner-Strike. Încearcă din nou peste un moment.",
+  "photo": {
+    "title": "Poză",
+    "note": "Poza afișată pentru persoana asta peste tot în Career. Acum e poza modelului.",
+    "noteOwn": "Poza ta, afișată pentru persoana asta peste tot în Career.",
+    "change": "Schimbă poza",
+    "default": "Folosește poza implicită",
+    "save": "Salvează poza",
+    "cancel": "Anulează",
+    "saved": "Poza a fost salvată.",
+    "cleared": "Ai revenit la poza implicită.",
+    "cropNote": "Trage poza ca s-o așezi în pătrat și dă zoom dacă vrei. Se păstrează la 256 x 256.",
+    "cropLabel": "Pătratul care se păstrează",
+    "zoom": "Zoom",
+    "tooBig": "Poza e prea mare. Alege una sub 20 MB.",
+    "notPicture": "Fișierul ăsta nu e o poză PNG, JPG sau WebP.",
+    "tooManyPixels": "Poza are peste 8192 de pixeli pe o latură. Alege una mai mică.",
+    "tooSmall": "Poza e prea mică. Alege una de cel puțin 16 pixeli pe latură.",
+    "unreadable": "Nu s-a putut citi poza. Poate e deteriorată."
+  },
+  "model": {
+    "title": "Model",
+    "note": "Modelul de jucător purtat în serile de Career, pentru fiecare parte. Îl vede toată lumea care intră în seara respectivă.",
+    "noteYou": "Modelul de jucător pe care îl porți în serile de Career, pentru fiecare parte. Jocul ți-l pune când dai spawn (într-o seară co-op, la host). Îl vede toată lumea care intră.",
+    "ct": "Partea CT",
+    "t": "Partea T",
+    "ctLabel": "Modelul pe partea CT",
+    "tLabel": "Modelul pe partea T",
+    "auto": "Automat",
+    "autoNote": "Automat: modelul clanului pentru partea asta, cu logo-ul clanului dacă are unul.",
+    "stock": "Modelele jocului",
+    "skins": "Studio de skinuri",
+    "custom": "Modele personalizate",
+    "skinNote": "Un skin din Studioul de skinuri făcut din {{base}}. E purtat sub propriul nume, așa că {{base}} din joc rămâne cum e.",
+    "customNote": "Un model personalizat din folderul de modele al jocului tău. Serverul unei seri co-op primește o copie.",
+    "missing": "Modelul {{pick}} nu mai e instalat, așa că deocamdată e pe Automat. Alege altul sau pune-l la loc.",
+    "preview": "Previzualizare model",
+    "previewAuto": "Automat nu are previzualizare: depinde de ce poartă clanul în seara respectivă.",
+    "opening": "Se deschide modelul…"
+  },
+  "voice": {
+    "title": "Voce",
+    "you": "Vocea ta e a ta: microfonul tău.",
+    "noPack": "Pachetul de voci pentru boți nu e pe calculatorul ăsta. Descarcă-l de pe pagina Boți ca să alegi o voce.",
+    "noteM": "Voci de bărbat pentru cineva care scrie pe chat în limba: {{lang}}. Automat: jocul alege una potrivită cu numele.",
+    "noteF": "Voci de femeie pentru cineva care scrie pe chat în limba: {{lang}}. Automat: jocul alege una potrivită cu numele."
+  },
+  "named": {
+    "voiceNeedsSex": "Alege întâi Bărbat sau Femeie ca să alegi o voce.",
+    "voiceReset": "Vocea a revenit la Automat: nu se mai potrivea cu Bărbat sau Femeie.",
+    "voiceNote": "Voci pentru cineva care scrie pe chat în limba: {{lang}}, cu setările actuale de pe pagina Boți.",
+    "voiceResetKind_one": "Vocea unui bot cu nume a revenit la Automat: nu se mai potrivea cu vârsta tipului de om.",
+    "voiceResetKind_few": "Vocile a {{count}} boți cu nume au revenit la Automat: nu se mai potriveau cu vârsta tipului de om.",
+    "voiceResetKind_other": "Vocile a {{count}} de boți cu nume au revenit la Automat: nu se mai potriveau cu vârsta tipului de om.",
+    "voiceResetAge": "Vocea a revenit la Automat: nu se mai potrivea cu vârsta nouă."
+  },
+  "micspam": {
+    "title": "Spam pe mic",
+    "note": "Dacă dă drumul la muzică sau face spam cu clipuri de sunet pe mic când spammerii pe mic sunt activați (Boți › Spammeri pe mic). În rundele live ale unui meci e mult mai rar.",
+    "auto": "După personalitate",
+    "never": "Niciodată",
+    "music": "Muzică",
+    "sound": "Clipuri de sunet",
+    "saving": "Se salvează…"
+  }
+}

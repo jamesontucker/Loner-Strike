@@ -1,0 +1,3905 @@
+{
+  "noAnswer": "Naghintay si {{name}} ng sagot mo. Hindi ka sumagot bago ang susunod na gabi, kaya ito ang itinuring ng clan na sagot mo:",
+  "noAnswerAll": "Walang sumagot bago ang susunod na gabi, kaya ito ang itinuring ng clan na sagot:",
+  "ui": {
+    "why": "Ano ang nangyayari",
+    "does": "Ano ang epekto",
+    "nothing": "Salita lang: walang nagbabago",
+    "defaultNote": "Kapag hindi ka sumagot bago magsimula ang susunod na gabi, ang sagot na {{n}} ang pipiliin para sa iyo.",
+    "mustAnswer": "Sagutin ito bago magsimula ang susunod na gabi.",
+    "showEffects": "Ipakita ang epekto ng bawat sagot",
+    "hideEffects": "Itago ang epekto ng bawat sagot",
+    "waiting": "Hinihintay ang sagot mo",
+    "cantAfford": "${{fund}} ang laman ng pondo ng clan: kulang para rito."
+  },
+  "fx": {
+    "feelUp": "{{who}} ay mas natutuwa na sa iyo",
+    "feelUpBig": "{{who}} ay sobrang natutuwa na sa iyo",
+    "feelDown": "{{who}} ay hindi na gaanong natutuwa sa iyo",
+    "feelDownBig": "{{who}} ay sobrang naiinis na sa iyo",
+    "moraleUp": "{{who}} ay tataas ang morale",
+    "moraleDown": "{{who}} ay bababa ang morale",
+    "otherUp": "{{who}} ay mas natutuwa na sa iyo",
+    "otherDown": "{{who}} ay hindi na gaanong natutuwa sa iyo",
+    "teamUp": "Tataas ang morale ng buong clan",
+    "teamDown": "Bababa ang morale ng buong clan",
+    "fundOut": "${{n}} ang lalabas sa pondo ng clan",
+    "fundIn": "${{n}} ang papasok sa pondo ng clan",
+    "start": "{{who}} ay maglalaro sa susunod na match (uupo ang starter na pinakamalamig ang form)",
+    "sitOut": "{{who}} ay uupo sa susunod na match (ang bench ang maglalaro)",
+    "sitOutNoBench": "{{who}} pa rin ang maglalaro sa susunod na match: walang nasa bench",
+    "heatUp": "Iinit ang rivalry",
+    "heatDown": "Lalamig ang rivalry",
+    "repUp": "Tataas ang reputasyon ng clan mo",
+    "repDown": "Bababa ang reputasyon ng clan mo",
+    "remembersGood": "{{who}} ay maaalala ito (magandang alaala)",
+    "remembersBad": "{{who}} ay maaalala ito (masakit na alaala)",
+    "someone": "Siya",
+    "morale": "Binabago ng morale kung paano maglaro ang mga bot: kapag mababa, mas madalas ma-tilt at pumalpak sa clutch; kapag mataas, mas steady."
+  },
+  "ctx": {
+    "scrimStar": "Si {{asker}} ang pinakamagaling mong player sa scrim laban sa {{vs}} ({{k}} kill, {{d}} death). Ang isang salita mula sa iyo pagkatapos ng magandang gabi ay nagpapaganda ng tingin niya sa iyo.",
+    "scrimWorst": "Si {{asker}} ang may pinakamalalang scrim sa clan ({{k}} kill, {{d}} death) habang nag-carry si {{star}}. Ang pagtanggap mo rito ang huhubog sa morale niya bago ang match.",
+    "move": "Hindi makakalaro si {{asker}} sa karaniwang oras sa gabi ng match. Kapag inilipat ang match, kasali siya pero maiinis ang maagang natutulog sa clan; kapag sub, ang bench ang maglalaro.",
+    "poach": "Sinusubukang i-recruit ng {{vs}} si {{asker}}. Kapag bumili ka ng jersey mula sa pondo ng clan, makikita niyang may pakialam ka; masakit kapag pinakawalan mo siya.",
+    "afterWin": "Tinalo ng clan mo ang {{vs}} {{us}}-{{them}}. Maganda ang mood ni {{asker}}: libreng pagkakataon ito para palakasin ang samahan ng clan.",
+    "afterLoss": "Natalo ang clan mo {{us}}-{{them}} at sinisisi ni {{asker}} si {{blamed}}, na {{od}} beses unang namatay. Mas matutuwa sa iyo ang kakampihan mo; maiinis ang isa.",
+    "rivalTaunt": "Nagsasalita sa #find-a-scrim ang isang player mula sa clan na kalalaban lang ng clan mo. Kalmado ang lahat kapag magalang ang sagot; iinit ang rivalry kapag trash talk.",
+    "rivalSalty": "Nagdadahilan sa #find-a-scrim ang isang player mula sa clan na katatalo lang ng clan mo. Kalmado ang lahat kapag mabait ang sagot; iinit ang rivalry kapag ipinamukha mo pa.",
+    "bench": "Nasa bench si {{asker}} at gustong maglaro bilang starter. Kapag nangako ka, ipapalit siya sa starter na pinakamalamig ang form sa susunod na match.",
+    "late": "Nasa pinakamababa ang morale ni {{asker}} at male-late siya. Matutuwa siya kapag hinintay; kapag ringer, uupo siya sa susunod na match.",
+    "cheat": "May tumawag na cheater kay {{asker}} pagkatapos ng malaking gabi. Kapag kinampihan mo siya, lalakas ang tiwala; kapag pinagdudahan, masisira ito.",
+    "dues": "Due na ang bill ng game server. Pwedeng bayaran ng pondo, pwedeng mag-ambag ang clan, o pwede mong ipagpaliban (natatandaan ng mga tao kung sino ang nagpaliban).",
+    "kid": "Nanood ng match ang anak ni {{asker}}. Maliit na bagay, pero malaki ang ibig sabihin nito sa kanya.",
+    "music": "Gumawa si {{asker}} ng warmup CD para sa Vent. Corny, pero paraan niya ito para pataasin ang energy ng clan.",
+    "strat": "Akala ni {{asker}} may nahanap siyang secret spot. Kapag pinakinggan mo, mararamdaman niyang pinapakinggan siya.",
+    "tired": "Malamig ang form ni {{asker}} at pagod siya. Kapag pinagpahinga mo, ipinapakita mong may tiwala ka sa clan; kapag pinilit mo, kasali pa rin siya at wala nang ibang kapalit.",
+    "pcBroke": "Nasira ang PC ni {{asker}} sa gabi bago ang match. Kapag binayaran ang repair, buong lakas siya; kapag laptop, mas mahinang gabi; o ang bench ang maglalaro.",
+    "lifeAway": "May aasikasuhin si {{asker}} sa totoong buhay. Matutuwa siya kapag binigyan mo siya ng oras; bababa ang morale kapag pinilit mo siyang manatili.",
+    "claimDemo": "Sabi ng {{vs}}, nagche-cheat si {{name}}, at gustong i-review ng mga admin ng liga ang isang demo. Kadalasan, kapag ipinadala mo ito, malilinis ang pangalan at makakatulong sa reputasyon mo; kapag hindi pinansin, lalaki ang tsismis.",
+    "sponsorOffer": "Gustong ilagay ng isang tindahan dito sa lugar ang logo nito sa clan mo. Kaunti ang bayad bawat linggo.",
+    "poachOffer": "Gustong kunin ng ibang clan si {{asker}}. Kapag pinanatili mo siya, pinakawalan o ibinenta, magbabago ang roster mo at ang pondo.",
+    "pickupFind": "Nakalaro ni {{asker}} sa isang pickup game si {{name}}, na magaling pala. Kapag inimbita mo siya sa tryout, makikita mo ang totoong numero niya bago ka pumirma ng kahit sino."
+  },
+  "ev": {
+    "ringerNeeded": {
+      "context": "Baka hindi makalaro si {{name}} sa match laban sa {{nextVs}} at walang nasa bench. Noong panahong iyon, ringer mula sa #findringer ang pumupuno sa slot; dito, pwedeng pumalit ang isang kaibigang bot nang isang gabi (Team › Magdala ng ringer).",
+      "say": {
+        "0": "kasal ng pinsan ko sa sunday. ako dj",
+        "1": "baka makauwi ako 9:30 siguro",
+        "2": "kung hindi, mga 40 tao naka-idle sa #findringer"
+      },
+      "choices": {
+        "0": {
+          "label": "uwi ka ng 9. kailangan natin lima",
+          "reply": "sige. cs theme patutugtugin ko sa first dance"
+        },
+        "1": {
+          "label": "go ka na. ako hahanap ng ringer",
+          "reply": "idol. yung marunong mag-check ng kanto ha",
+          "hint": "Magdala ng kaibigang bot bilang ringer sa Team bago ang match. Kapag wala, maglalaro pa rin si {{name}}."
+        },
+        "2": {
+          "label": "mag-dj ka sa vent. rinig namin",
+          "reply": "edi macarena sa round 1"
+        }
+      }
+    },
+    "disputeFiled": {
+      "context": "Natalo ang {{vs}} {{us}}-{{them}} at nag-file ng dispute sa mga admin ng {{league}}. Kadalasang namamatay ang dispute na sinagot ng demo; walang nakikinabang sa away sa publiko.",
+      "say": {
+        "0": "[{{league}}] Nag-file ang {{vs}} ng dispute sa inyong match ({{us}}-{{them}}). Ibinigay na dahilan: \"player na wala sa listahan, rates\"",
+        "1": "[{{league}}] Mangyaring sumagot sa loob ng 48 oras kasama ang mga demo at screenshot. Huwag itong pag-usapan sa mga public channel."
+      },
+      "choices": {
+        "0": {
+          "label": "ipadala demo at screenshots",
+          "reply": "[{{league}}] Natanggap. Sarado na ang dispute, mananatili ang resulta. gg"
+        },
+        "1": {
+          "label": "i-post dispute nila sa forum tapos pagtawanan",
+          "reply": "[{{league}}] Labag sa patakaran ang pag-post ng dispute sa publiko. Binigyan kayo ng warning."
+        },
+        "2": {
+          "label": "dedma",
+          "reply": "[{{league}}] Walang sagot. Mananatili ang resulta, pero itinala ito ng mga admin."
+        }
+      }
+    },
+    "flashBug": {
+      "context": "Sabi ng {{vs}}, nag-flash bug si {{name}} (flashbang na dumadaan sa isang spot kung saan nakakabulag ito pero hindi nakikita). Ipinagbawal ito ng mga liga; sa WCG, tatlong round ang naging kapalit. Tapat ang pagkampi sa player mo; patas ang pag-check.",
+      "say": {
+        "0": "nag-post ng thread ang {{vs}}. \"FLASHBUG ABUSE\" naka-caps pa",
+        "1": "sinadya ko daw ibato palusot sa pader",
+        "2": "binato ko sa pader. lumusot. kasalanan ng pader yun"
+      },
+      "choices": {
+        "0": {
+          "label": "hindi tayo nagbu-bug. tapos ang thread",
+          "reply": "magpo-post ako ng gif ko na mukhang inosente"
+        },
+        "1": {
+          "label": "ipadala demo. kung bug spot yan, titigil tayo",
+          "reply": "sige. pero pag hindi bug, gusto ko ng sorry na naka-caps"
+        },
+        "2": {
+          "label": "wag mo na ibato dun. di sulit ma-forfeit",
+          "reply": "ok. ang ganda pa naman ng spot na yun"
+        }
+      }
+    },
+    "rosterLock": {
+      "context": "Malapit nang i-lock ng {{league}} ang mga roster: pagkatapos noon, walang pwedeng sumali o umalis hanggang matapos ang season (ang patakaran noon laban sa pagdadagdag ng malalakas bago ang playoffs). Ito na ang huling pagkakataon para pumirma o mag-drop ng kahit sino sa Tryouts.",
+      "say": {
+        "0": "{{lock}} linggo na lang bago roster lock",
+        "1": "after nun kung sino meron tayo, yun na yun",
+        "2": "may kukunin ba tayo sa #findclan bago magsara?"
+      },
+      "choices": {
+        "0": {
+          "label": "ok na tayo. tong lima tatapos ng sinimulan natin",
+          "reply": "* pinalitan ang topic: \"roster LOCKED (sa puso). tuloy lang\""
+        },
+        "1": {
+          "label": "titingin ako sa tryouts mamaya",
+          "reply": "yung may mic naman this time",
+          "hint": "Sa Tryouts ka pumipirma o nagda-drop ng player; nagsasara ito sa roster lock."
+        },
+        "2": {
+          "label": "bukas pwesto ng lahat hanggang lock",
+          "reply": "...ayos. sobrang chill ng vibes dito ngayon"
+        }
+      }
+    },
+    "pingComplaint": {
+      "context": "Sabi ng {{vs}}, nag-lag ang game server mo. Noong panahong iyon, nawawalan ng respeto at ka-scrim ang clan na pangit ang server. May bayad mula sa pondo ang mas magandang server.",
+      "say": {
+        "0": "<{{vs}}> gg pero patatas server nyo. 140 ping kahit katapat lang ng bahay",
+        "1": "<{{vs}}> sa susunod server namin o wag na tayo maglaro"
+      },
+      "choices": {
+        "0": {
+          "label": "lipat sa mas magandang host (${{cost}})",
+          "reply": "<{{vs}}> respect. 30 ping. ok pwede na kayo"
+        },
+        "1": {
+          "label": "sige. server nyo next time",
+          "reply": "<{{vs}}> deal. password pa rin gaya ng dati (password)"
+        },
+        "2": {
+          "label": "skill issue yang lag",
+          "reply": "<{{vs}}> lol ok. kayo-kayo na lang mag-scrim"
+        }
+      }
+    },
+    "newConfig": {
+      "context": "Naglabas ang {{league}} ng bagong league config na may patakaran sa rates at mga bawal na script. May ilang nilalabag ang sariling config ni {{name}}. Bina-warning o pina-forfeit ng mga liga ang team dahil sa ilegal na setting.",
+      "say": {
+        "0": "may bagong cfg ang liga. cl_updaterate 101 at bawal na ex_interp tricks",
+        "1": "bawal na din daw jumpthrow bind ko",
+        "2": "gamit ko na yung bind na yun since 1.3. pamilya ko na yun"
+      },
+      "choices": {
+        "0": {
+          "label": "burahin mo bind. di tayo matatalo dahil sa config",
+          "reply": "paalam kaibigan. * {{name}} ay umalis ('binura ang bind')"
+        },
+        "1": {
+          "label": "wala namang nagche-check ng config",
+          "reply": "yan din sabi ko. sa salamin"
+        },
+        "2": {
+          "label": "gagawa ako ng malinis na cfg para sa ating lima",
+          "reply": "cfg_ni_boss.cfg. ifa-frame ko"
+        }
+      }
+    },
+    "cafeClosing": {
+      "context": "Sa comshop naglalaro si {{name}}, at nagsasara ito ng hatinggabi. Pwedeng maputol ang late na match. Pwedeng bayaran ng pondo ng clan ang overnight.",
+      "say": {
+        "0": "heads up. sarado comshop ng 12",
+        "1": "sabi ng may-ari pag nag-overtime tayo siya mismo bubunot ng saksakan",
+        "2": "gagawin nya talaga. ginawa nya na sa isang buong quake clan dati"
+      },
+      "choices": {
+        "0": {
+          "label": "pondo magbabayad ng overnight (${{cost}})",
+          "reply": "salamat daw sabi ng may-ari at umalis daw tayo bago mag 3"
+        },
+        "1": {
+          "label": "edi wag tayo mag-overtime",
+          "reply": "walang pressure ah. wala talaga"
+        },
+        "2": {
+          "label": "isama mo may-ari sa vent, gagawin natin siyang fan",
+          "reply": "dial up daw sya sa bahay. joke lang daw. hindi joke yun"
+        }
+      }
+    },
+    "lanMoney": {
+      "context": "May paparating na LAN at malapit sa tuktok ang clan. Noong panahong iyon, sariling gastos ng team ang pagpunta sa LAN: ambagan, pagbebenta ng gamit, pagmamakaawa sa magulang. Pwedeng sagutin ng pondo ng clan ang entry, o magbabayad ang bawat isa para sa sarili.",
+      "say": {
+        "0": "may lan in two weekends. $60 entry para sa team",
+        "1": "ihahatid daw tayo ni mama basta tigilan na natin ang 'pwned' sa harap nya",
+        "2": "sino magbabayad"
+      },
+      "choices": {
+        "0": {
+          "label": "pondo magbabayad ng entry (${{cost}})",
+          "reply": "* pinalitan ang topic: \"LAN. PUPUNTA TAYO. magdala ng extension\""
+        },
+        "1": {
+          "label": "ambagan tayo lahat, parang dati",
+          "reply": "ibebenta ko mousepad collection ko. lahat ng tatlo"
+        },
+        "2": {
+          "label": "hindi muna ngayon. online lang tayo",
+          "reply": "ok. sasabihin ko kay mama pwede nya pa sabihin"
+        }
+      }
+    },
+    "steamSwitch": {
+      "context": "Inililipat ng Valve ang lahat mula WON papuntang Steam. Lumang CD key, mabagal na server at login na pumapalya sa gabi ng match: naaalala ito ng lahat noong 2003-2004. Naipit si {{name}}.",
+      "say": {
+        "0": "in use na daw cd key ko sabi ng steam",
+        "1": "in use nga. ako gumagamit. apat na taon na",
+        "2": "pag ni-logout ako nito sa sunday iwi-win2k ko monitor ko"
+      },
+      "choices": {
+        "0": {
+          "label": "mag-login ka ngayong gabi at wag ka mag-logout hanggang 2005",
+          "reply": "di ko na papatayin tong pc kahit kailan. buhay na sya"
+        },
+        "1": {
+          "label": "lahat tayo nagdurusa. vent party, sabay natin ayusin",
+          "reply": "apat na taong nagbabasa ng error code nang malakas. best night this month"
+        }
+      }
+    },
+    "sourceOut": {
+      "context": "Kalalabas lang ng Counter-Strike: Source. Sabi ng kalahati ng scene patay na ang 1.6, sabi naman ng kalahati parang sabon laruin ang Source. Gustong subukan ni {{name}}.",
+      "say": {
+        "0": "labas na cs source",
+        "1": "NATUTUMBA YUNG MGA DRUM",
+        "2": "lilipat ba tayo o ano"
+      },
+      "choices": {
+        "0": {
+          "label": "1.6 forever. yung totoong game lang tayo",
+          "reply": "ok lolo. * {{name}} ay kilala na ngayon bilang {{name}}|1.6"
+        },
+        "1": {
+          "label": "laro mo for fun, 1.6 pag seryoso",
+          "reply": "deal. ire-report ko sa inyo yung mga drum"
+        },
+        "2": {
+          "label": "kung sino lumipat, out",
+          "reply": "wow. ok. ISANG drum lang naman yun"
+        }
+      }
+    },
+    "tkApology": {
+      "context": "Nakapatay si {{name}} ng kakampi ngayong gabi. Nakakasira ng samahan ng clan ang teamkill; ang paghawak mo rito ang magpapasya kung magiging away ito.",
+      "say": {
+        "0": "sorry sa tk",
+        "1": "pumasok si {{withName}} sa spray ko. as in SINALUBONG nya"
+      },
+      "choices": {
+        "0": {
+          "label": "nangyayari yan. ilibre mo lahat sa vent",
+          "reply": "* {{name}} ay nagbibigay ng virtual na softdrinks sa lahat"
+        },
+        "1": {
+          "label": "ingat sa spray mo. round natin yun",
+          "reply": "oo na. oo na. alam ko"
+        },
+        "2": {
+          "label": "{{withName}}, wag ka na sumasalubong sa tao",
+          "reply": "SALAMAT naman"
+        }
+      }
+    },
+    "comebackHype": {
+      "context": "Bumawi ang clan mo kahit limang round ang lamang ng kalaban, at tinalo ang {{vs}} {{us}}-{{them}}. Tumatatak ang mga ganitong gabi: maaalala ng clan ang sasabihin mo.",
+      "say": {
+        "0": "ANO",
+        "1": "patay na tayo eh. as in patay na talaga",
+        "2": "{{us}}-{{them}}. ifa-frame ko scoreboard"
+      },
+      "choices": {
+        "0": {
+          "label": "walang sumusuko sa clan na to. kahit kailan",
+          "reply": "* pinalitan ang topic: \"HINDI TAYO SUMUSUKO\""
+        },
+        "1": {
+          "label": "ayos. sa susunod wag na tayo magpalamang ng lima",
+          "reply": "tama. pero ANO TALAGA YUN"
+        }
+      }
+    },
+    "slumpTalk": {
+      "context": "{{streak}} sunod-sunod na talo na. Bumababa ang morale kapag nasa slump, at mas madalas ma-tilt ang mga bot na mababa ang morale. Mahalaga ngayon ang salita ng captain.",
+      "say": {
+        "0": "talo na naman. sunod-sunod: {{streak}}",
+        "1": "chineck ko. clan pa rin tayo. legally",
+        "2": "ano babaguhin natin"
+      },
+      "choices": {
+        "0": {
+          "label": "wala. malapit na tayo. same plan, ayusin aim",
+          "reply": "ok. trust the plan. ulit"
+        },
+        "1": {
+          "label": "bagong plano. aayusin ko sa tactics this week",
+          "reply": "sa wakas. isu-suggest ko sana 'manalo'"
+        },
+        "2": {
+          "label": "nakataya pwesto ng lahat",
+          "reply": "* {{name}} ay nag-set ng mode +m. walang nagsalita nang isang minuto"
+        }
+      }
+    },
+    "topOfTable": {
+      "context": "Una ang clan mo sa {{league}}. Nakatingin na ang lahat ngayon: may tagahanga sa clan ang pagpapakumbaba at ang pagdiriwang.",
+      "say": {
+        "0": "UNA TAYO",
+        "1": "40 beses ko ni-refresh standings. una pa rin"
+      },
+      "choices": {
+        "0": {
+          "label": "i-post sa site. ipakita natin",
+          "reply": "naka-post na news. 'LUMUHOD KAYO' sa title. sobra ba?"
+        },
+        "1": {
+          "label": "walang kwenta pagiging una sa linggo {{week}}. trabaho lang",
+          "reply": "ok tay"
+        }
+      }
+    },
+    "kickedTaunt": {
+      "context": "Umalis si {{name}} sa clan mo nang may sama ng loob at naglalaro na ngayon para sa {{newClan}}. Alam niya ang mga plano ng clan mo. Iinit ang rivalry kapag sumagot ka; lalamig ito kapag hindi pinansin.",
+      "say": {
+        "0": "<{{name}}> balita ko same B split pa rin kayo",
+        "1": "<{{name}}> kita tayo soon. dala ko notes"
+      },
+      "choices": {
+        "0": {
+          "label": "binago namin lahat nung umalis ka",
+          "reply": "<{{name}}> lol. sige sabi mo eh"
+        },
+        "1": {
+          "label": "wag pansinin",
+          "reply": "* {{name}} ay umalis ('Ping timeout')"
+        }
+      }
+    },
+    "theirStarDm": {
+      "context": "Binuhat ni {{name}} ang {{vs}} ngayong gabi ({{k}} kill) at nagme-message siya sa iyo. Ang magandang salita ay nagpapanatiling friendly ng scene; ang pang-aasar ay nagsisimula ng rivalry.",
+      "say": {
+        "0": "gg. mas magaling clan nyo kesa sa rank nyo",
+        "1": "may utang na deagle sakin awper nyo ha"
+      },
+      "choices": {
+        "0": {
+          "label": "gg. halimaw ka kanina",
+          "reply": "thx. kita tayo sa playoffs siguro"
+        },
+        "1": {
+          "label": "enjoy mo na. di na mauulit yan",
+          "reply": "na-screenshot ko. kita tayo sa round 2"
+        }
+      }
+    },
+    "starHumble": {
+      "context": "Binuhat ni {{name}} ang panalo laban sa {{vs}} na may {{k}} kill pero sa clan niya ibinibigay ang credit. Ang sagot mo ang magtatakda ng tono: ang salita sa harap ng lahat ay nag-aangat sa lahat, ang personal ay nagpapatibay ng tiwala.",
+      "say": {
+        "0": "{{k}} kill pero kayo talaga nag-setup ng lahat",
+        "1": "perfect bawat flash",
+        "2": "ok siguro yung deagle round ako lang lahat"
+      },
+      "choices": {
+        "0": {
+          "label": "panalo ng clan yan. lahat kumana ngayong gabi",
+          "reply": "* pinalitan ang topic: \"LAHAT KUMANA\""
+        },
+        "1": {
+          "label": "hindi, ikaw pinakamagaling sa server kanina",
+          "reply": "tama na. ay hindi, sige pa"
+        },
+        "2": {
+          "label": "100% tsamba yung deagle round",
+          "reply": "80% tsamba. 20% pulso"
+        }
+      }
+    },
+    "worstNight": {
+      "context": "{{k}}-{{d}} si {{name}} sa talo at sinisisi ang sarili sa private message. Kapag mababa ang morale, natitilt ang bot at nagcho-choke sa clutch; ang sagot mo ang gagalaw dito.",
+      "say": {
+        "0": "{{k}} at {{d}}",
+        "1": "libreng kill ako buong gabi",
+        "2": "sabihin mo na. di ako iiyak. masyado"
+      },
+      "choices": {
+        "0": {
+          "label": "isang pangit na gabi lang. ikaw pa rin bata ko",
+          "reply": "ok. ok. salamat. tutulog na ko"
+        },
+        "1": {
+          "label": "panoorin mo demo mo tapos sabihin mo nakita mo",
+          "reply": "...may nakikita akong taong naglalakad papunta sa awp. paulit-ulit"
+        },
+        "2": {
+          "label": "oo, pangit. itulog mo na lang",
+          "reply": "salamat. ang init. parang ref"
+        }
+      }
+    },
+    "clutchBrag": {
+      "context": "Nanalo si {{name}} ng clutch round ngayong gabi ({{clutch}}) at gusto niyang malaman ng lahat. Ilang buwang dumidikit ang palayaw na galing sa captain; ang biro ay nagpapanatiling nakatapak siya sa lupa.",
+      "say": {
+        "0": "nakita nyo ba lahat yun o ipapadala ko pa demo",
+        "1": "kasi ipapadala ko talaga demo"
+      },
+      "choices": {
+        "0": {
+          "label": "mabuhay ang clutch king",
+          "reply": "* {{name}} ay kilala na ngayon bilang {{name}}|king"
+        },
+        "1": {
+          "label": "send mo demo. gusto ko ulit panoorin",
+          "reply": "ina-upload na. 4 na oras sa modem ko. sulit"
+        },
+        "2": {
+          "label": "nakatalikod lang naman silang lahat",
+          "reply": "nakatingin sila SAKIN. yun nga point"
+        }
+      }
+    },
+    "openerHero": {
+      "context": "Nanalo si {{name}} sa {{ok}} opening duel ngayong gabi: kadalasan, ang unang kill ng round ang mismong round. Kapag pinuri, mananatiling kumpiyansa siya; kapag pinabagal, makaka-trade ang team, pero ayaw ng mga entry player na pinipigilan sila.",
+      "say": {
+        "0": "opening kills: {{ok}}",
+        "1": "ako ang pinto. kayo ang hallway"
+      },
+      "choices": {
+        "0": {
+          "label": "walang nag-o-open gaya mo. sipain mo pa pinto",
+          "reply": "tanggal bisagra sa sunday",
+          "reply_off": "tanggal bisagra next season"
+        },
+        "1": {
+          "label": "ayos. ngayon hintay ka isang segundo para ma-trade ka namin",
+          "reply": "isang segundo. ISA. sige"
+        }
+      }
+    },
+    "firstDeadAgain": {
+      "context": "{{od}} beses unang namatay si {{name}} ngayong gabi at napansin niya. Kapag unang namatay, 4v5 ang team. May player na kailangan ng kumpiyansa, may kailangan ng ibang trabaho.",
+      "say": {
+        "0": "unang patay: {{od}} beses",
+        "1": "binilang ko. sa papel. naka-ballpen",
+        "2": "ako ba problema"
+      },
+      "choices": {
+        "0": {
+          "label": "may kailangang mauna. ikaw may lakas ng loob",
+          "reply": "lakas ng loob. oo. meron ako nun. noted"
+        },
+        "1": {
+          "label": "pangalawa ka muna. iba muna mag-peek",
+          "reply": "ok. pangalawa. silver medal life"
+        },
+        "2": {
+          "label": "medyo, oo",
+          "reply": "ayos ayos ayos. log off na ko"
+        }
+      }
+    },
+    "hotHand": {
+      "context": "Mainit ang form ni {{name}}: maganda ang mga huling gabi niya. Binabago ng form kung gaano kagaling umasinta ang bot ngayong gabi. Kapag sinuportahan pa ang mainit na player, lalo siyang lalakas; ang reality check ay nagpapanatiling pantay ang clan.",
+      "say": {
+        "0": "di ako makamintis lately",
+        "1": "binaril ko pader kahapon tapos may namatay sa likod"
+      },
+      "choices": {
+        "0": {
+          "label": "sakyan mo lang. ikaw bubuhat samin sa sunday",
+          "label_off": "sakyan mo lang. ikaw bubuhat samin next season",
+          "reply": "buhat mode. magdala kayo snacks mga pasahero"
+        },
+        "1": {
+          "label": "ayos, ngayon pagandahin mo naman kami",
+          "reply": "sige. magfa-flash ako para sa mga alipin"
+        }
+      }
+    },
+    "lostAim": {
+      "context": "Malamig ang form ni {{name}} at nawawalan ng kumpiyansa. Pwedeng ma-reset ang isang player sa isang gabi sa bench (ang bench ang maglalaro sa susunod na match), pero masakit ang matanggal sa lineup. Binabago ng form kung gaano kagaling umasinta ang bot.",
+      "say": {
+        "0": "parang nakalimutan ko na pano mag-aim",
+        "1": "nag-aim_map ako tapos natalo ako sa map",
+        "2": "i-bench mo ko kung gusto mo. gets ko"
+      },
+      "choices": {
+        "0": {
+          "label": "pahinga ka isang gabi. reset, balik kang mainit",
+          "reply": "ok. manonood at magno-notes. galit na notes"
+        },
+        "1": {
+          "label": "starter ka. kailangan kita dun",
+          "reply": "...ok. ok! load ulit aim_map"
+        },
+        "2": {
+          "label": "aim_map tayo mamaya sabay",
+          "reply": "game. talo mag-ta-type ng gg sa all chat"
+        }
+      }
+    },
+    "benchAnalyst": {
+      "context": "Nasa bench si {{name}} at buong gabing pinanood ang bawat round. Masaya ang sub na ramdam na may silbi siya; naiinip ang sub na pakiramdam ay nakalimutan na siya (bumababa ang morale ng mga benchwarmer habang tumatagal).",
+      "say": {
+        "0": "pinanood ko bawat round sa spec",
+        "1": "laging nagre-repeek awper nila sa iisang spot",
+        "2": "sinulat ko. may listahan"
+      },
+      "choices": {
+        "0": {
+          "label": "ikaw na demo scout natin. official title",
+          "reply": "* {{name}} ay kilala na ngayon bilang {{name}}|scout"
+        },
+        "1": {
+          "label": "ituloy mo yan. darating din turn mo",
+          "reply": "isusulat ko din yan. sa listahan"
+        },
+        "2": {
+          "label": "ayos. anyway",
+          "reply": "...anyway"
+        }
+      }
+    },
+    "awpEnvy": {
+      "context": "Gustong humawak ni {{name}} ng AWP, na baril ni {{withName}}. Personal ang mga role: kapag kinampihan mo ang isa, mararamdaman ng isa na nilaktawan siya.",
+      "say": {
+        "0": "pwede ko ba subukan awp minsan",
+        "1": "sinosolo ni {{withName}} parang alaga nya",
+        "2": "naka-3 kill ako dun sa pub minsan. 3"
+      },
+      "choices": {
+        "0": {
+          "label": "sayo na sa susunod na scrim",
+          "reply": "YES. bibili ako scope cap"
+        },
+        "1": {
+          "label": "kay {{withName}} ang awp. ikaw entry natin",
+          "reply": "sige. entry. pinto. hallway. ako"
+        },
+        "2": {
+          "label": "ayusin nyo sa awp_map. kung sino manalo, sa kanya",
+          "reply": "game daw si {{withName}}. laban na"
+        }
+      }
+    },
+    "anchorBored": {
+      "context": "Mag-isang nag-a-anchor si {{name}} ng isang bombsite bawat CT round: trabahong kailangan ng pasensya, malungkot, at bihirang mapasama sa highlight. Masaya ang anchor kapag napapansin.",
+      "say": {
+        "0": "tatlong season ko nang hawak mag-isa ang b",
+        "1": "pinangalanan ko na yung mga box",
+        "2": "si gerald yung nasa kaliwa"
+      },
+      "choices": {
+        "0": {
+          "label": "pinakamagaling na anchor sa liga. kaya ikaw yan",
+          "reply": "salamat din daw sabi ni gerald"
+        },
+        "1": {
+          "label": "gusto mo subukan ibang spot muna?",
+          "reply": "...oo. pero sino magbabantay kay gerald",
+          "hint": "Sa Team itinatakda ang mga posisyon; usapan lang ito, ikaw ang gagawa ng paglipat doon."
+        },
+        "2": {
+          "label": "magdala ka ng libro",
+          "reply": "nagdala ako. tungkol sa paghawak ng b"
+        }
+      }
+    },
+    "lurkerAlone": {
+      "context": "Nagla-lurk si {{name}}: palihim sa likod ng kalaban habang sa ibang lugar umaatake ang team. Ngayong gabi, sabi niya namatay ang team bago pa tumama ang lurk. Kung kaninong timing ang mali ang magpapasya kung sino ang masasaktan.",
+      "say": {
+        "0": "nasa likod ako nilang lima",
+        "1": "tapos namatay kayong lahat",
+        "2": "mag-isa ako sa spawn nila parang turista"
+      },
+      "choices": {
+        "0": {
+          "label": "tama. masyado tayong maagang pumasok",
+          "reply": "salamat. turista, out"
+        },
+        "1": {
+          "label": "lumapit ka pa. lurk na walang nag-trade, donasyon lang",
+          "reply": "donasyon. wow. ok. lapit pa"
+        },
+        "2": {
+          "label": "ikaw mag-call ng 'go' pag nasa likod ka na nila",
+          "reply": "ako magka-call? best day"
+        }
+      }
+    },
+    "flashThanks": {
+      "context": "Support si {{name}}: ang mga flash at smoke na nagpapanalo ng round pero hindi lumalabas sa scoreboard. Walang bayad ang salamat at mahalaga ito sa kanya.",
+      "say": {
+        "0": "sino nag-flash ng lahat kanina",
+        "1": "ay oo nga. ako",
+        "2": "anyway walang nag-thank you. sinasabi ko lang"
+      },
+      "choices": {
+        "0": {
+          "label": "lahat mag-thank you kay {{name}}. ngayon na",
+          "reply": "* nag-thank you ang buong channel. kunwari walang pakialam si {{name}}"
+        },
+        "1": {
+          "label": "trabaho mo talaga mag-flash",
+          "reply": "at sweldo ang thank you. unpaid"
+        }
+      }
+    },
+    "spotFeud": {
+      "context": "Parehong gusto nina {{name}} at {{withName}} ang iisang spot sa map at nauuwi na ito sa away. Kapag kinampihan mo ang isa, mararamdaman ng isa na hindi siya gaanong gusto; kapag hinati, tahimik pero walang buong masaya.",
+      "say": {
+        "0": "kinuha na naman ni {{withName}} spot ko",
+        "1": "ako nauna dun. since 2002"
+      },
+      "choices": {
+        "0": {
+          "label": "spot ni {{name}} yan. {{withName}}, hanap ka iba",
+          "reply": "salamat. may hustisya"
+        },
+        "1": {
+          "label": "mas magaling dun si {{withName}}",
+          "reply": "* {{name}} ay AFK: 'mas pangit sa isang spot'"
+        },
+        "2": {
+          "label": "tig-isang half kayo. tapos",
+          "reply": "sige. pero yung half ko yung maganda"
+        }
+      }
+    },
+    "duoRequest": {
+      "context": "Gustong maglaro ni {{name}} katabi ni {{withName}} bilang pares. Mas magaling mag-trade ang duo na may tiwala sa isa't isa; kapag pumayag ka, nagiging plano ito na naaalala ng mga bot sa game.",
+      "say": {
+        "0": "kami ni {{withName}} gusto mag-duo sa b",
+        "1": "parang asong dalawa ulo. parehong ulo nag-a-aim"
+      },
+      "choices": {
+        "0": {
+          "label": "go. asong dalawa ulo sa b",
+          "reply": "AW AW"
+        },
+        "1": {
+          "label": "hindi. hiwalay kayo sa plano",
+          "reply": "malungkot yung aso. umiiyak yung isang ulo"
+        }
+      }
+    },
+    "ventInsult": {
+      "context": "Pagkatapos ng talo, tinawag ni {{withName}} na noob si {{name}} sa Vent, at masama ang loob ni {{name}} sa private message. Pinapalala ng away ng magkaka-clan ang buong gabi kapag walang umaawat.",
+      "say": {
+        "0": "tinawag akong noob ni {{withName}} sa vent",
+        "1": "sa harap ng lahat",
+        "2": "naglalaro na ko since beta 5"
+      },
+      "choices": {
+        "0": {
+          "label": "sasabihan ko si {{withName}} na tumigil",
+          "reply": "salamat. beta 5. tandaan nyo yan"
+        },
+        "1": {
+          "label": "vent yan. lahat may nasasabi pag talo",
+          "reply": "ok. noted. ng isang noob daw"
+        },
+        "2": {
+          "label": "kayong dalawa, mag-sorry tapos move on",
+          "reply": "...sige. nag-sorry si {{withName}}. parang. may lol sa dulo"
+        }
+      }
+    },
+    "headsetDead": {
+      "context": "Nasira ang mic ng headset ni {{name}}, kaya sa team chat lang siya makakapag-type hanggang makabili ng bago. Pwedeng bayaran ng pondo ng clan.",
+      "say": {
+        "0": "patay mic ko",
+        "1": "sa team chat nyo na lang maririnig iniisip ko",
+        "2": "tsaka mabagal ako mag-type pag patay ako"
+      },
+      "choices": {
+        "0": {
+          "label": "pondo bibili ng headset mo (${{cost}})",
+          "reply": "may ilaw pa. pro na ko"
+        },
+        "1": {
+          "label": "bilisan mo mag-type. kaya mo yan",
+          "reply": "k"
+        },
+        "2": {
+          "label": "hiramin mo luma ko. amoy chippy",
+          "reply": "amoy nga. amoy talaga. salamat"
+        }
+      }
+    },
+    "opticalMouse": {
+      "context": "Sa wakas nasira na ang lumang ball mouse ni {{name}} at bumili siya ng optical. Ilang gabi bago masanay sa bagong gear, at may opinyon ang lahat sa clan.",
+      "say": {
+        "0": "patay na ball mouse ko",
+        "1": "bumili ako optical. may pulang ilaw sa ilalim",
+        "2": "pakiramdam ko nagche-cheat ako"
+      },
+      "choices": {
+        "0": {
+          "label": "welcome sa future",
+          "reply": "sobrang smooth ng future"
+        },
+        "1": {
+          "label": "i-test mo muna sa pub bago sunday",
+          "label_off": "i-test mo muna sa pub bago next season",
+          "reply": "buong linggo sa pub. ingat kayo mga pub"
+        },
+        "2": {
+          "label": "ball mouse gang forever",
+          "reply": "* nag-type ng 'linisin mo yung bola' ang kalahati ng channel"
+        }
+      }
+    },
+    "lcdDebate": {
+      "context": "Gustong palitan ni {{name}} ang CRT niya ng manipis na LCD. Noong panahong iyon, ilang taong pinagtalunan ng mga player ang lag ng LCD; matatag si {{withName}} sa panig ng CRT.",
+      "say": {
+        "0": "balak ko kumuha ng lcd",
+        "1": "8ms response time. flat. kasya sa mesa ko",
+        "2": "may tinatype si {{withName}} na galit"
+      },
+      "choices": {
+        "0": {
+          "label": "bilhin mo na. heater lang ang crt",
+          "reply": "order na. salamat daw sabi ng mesa ko"
+        },
+        "1": {
+          "label": "crt hanggang mag-pro ka. 100hz o wala",
+          "reply": "ok lolo. itatabi ko heater ko"
+        },
+        "2": {
+          "label": "bilhin mo, i-test natin sa scrim tapos husgahan",
+          "reply": "scientific na clan. love ko to"
+        }
+      }
+    },
+    "examWeek": {
+      "context": "May exam si {{name}} sa susunod na linggo at gusto ng magulang niya na nakapatay ang PC. Kapag pinag-aral mo siya, ang bench ang maglalaro sa susunod na match; kapag pinilit mo, buo ang lineup pero mababawasan ang tiwala niya.",
+      "say": {
+        "0": "finals next week",
+        "1": "sabi ni mama pag naglaro ako sa sunday kukunin nya power cable",
+        "2": "alam na nya kung san nakasaksak"
+      },
+      "choices": {
+        "0": {
+          "label": "mag-aral ka. kaya na ng bench",
+          "reply": "salamat. text mo sakin score. tahimik lang"
+        },
+        "1": {
+          "label": "isang match lang. sabihin mo para sa school",
+          "reply": "di yun maniniwala. kilala nya ko"
+        },
+        "2": {
+          "label": "laro ka, tapos aral tayo sa vent after",
+          "reply": "marunong ka algebra? ...hindi ka marunong algebra"
+        }
+      }
+    },
+    "nightShift": {
+      "context": "Nailipat si {{name}} sa night shift sa trabaho, kaya mahirap na ang practice sa gabi. Kapag ipinakita mong naiintindihan mo, matutuwa siya; kapag humingi ka pa ng higit, mapapraning siya.",
+      "say": {
+        "0": "ginawa nila kong night shift sa trabaho",
+        "1": "kaya ko pa naman sundays",
+        "2": "wednesday practice nagpapatong ako ng kahon nun"
+      },
+      "choices": {
+        "0": {
+          "label": "sunday ang importante. hahabulin ka namin",
+          "reply": "salamat. nagpapatong ng kahon nang nakangiti"
+        },
+        "1": {
+          "label": "subukan mo pa rin umabot sa practice",
+          "reply": "susubukan ko. walang pangako. walang awa yung mga kahon"
+        },
+        "2": {
+          "label": "panoorin mo demos pag break",
+          "reply": "sa pc ng opisina. ano kayang pwedeng mangyari"
+        }
+      }
+    },
+    "newJob": {
+      "context": "Nagkaroon si {{name}} ng totoong trabaho. Karamihan ng player noon ay may day job o nag-aaral: hobby ang clan na sila mismo ang gumagastos. Malaki ang sinasabi ng pagtanggap mo sa balita.",
+      "say": {
+        "0": "natanggap ako",
+        "1": "totoong trabaho. may mesa. may ID na may mukha ko",
+        "2": "mukha ko sa ID parang kakatalo lang sa pistol round"
+      },
+      "choices": {
+        "0": {
+          "label": "congrats. inuman sa vent mamaya",
+          "reply": "* {{name}} ay nagbubukas ng virtual na bote"
+        },
+        "1": {
+          "label": "basta free ka sa sunday",
+          "reply": "free ang sunday. sagrado ang sunday"
+        },
+        "2": {
+          "label": "ayos, ikaw na sponsor natin",
+          "reply": "$9 kita ko kada oras. $2 dun sa inyo"
+        }
+      }
+    },
+    "birthday": {
+      "context": "Birthday ngayon ni {{name}}. Malaki ang epekto ng maliit na gesture sa clan na online lang nagkikita.",
+      "say": {
+        "0": "so birthday ko pala",
+        "1": "di naman may nagtanong. nilagay ko lang sa topic"
+      },
+      "choices": {
+        "0": {
+          "label": "pondo bibili ng game mo (${{cost}}). happy birthday",
+          "reply": "kayo talaga. best clan to. hindi ako umiiyak"
+        },
+        "1": {
+          "label": "happy birthday! spam nyo lahat",
+          "reply": "* binaha ng HAPPY BIRTHDAY ang channel"
+        },
+        "2": {
+          "label": "hbd. practice ng 8",
+          "reply": "wow. ang init. ang pagmamahal"
+        }
+      }
+    },
+    "schoolNight": {
+      "context": "Ginabi ang overtime at may pasok si {{name}} sa loob ng ilang oras. Ang mga teen na player noon ay laging isang late na match na lang bago bawian ng PC.",
+      "say": {
+        "0": "1am na",
+        "1": "may test ako ng 8",
+        "2": "sulit naman. halos"
+      },
+      "choices": {
+        "0": {
+          "label": "tulog ka na. deserve mo yan",
+          "reply": "tutulog sa upuan. good night"
+        },
+        "1": {
+          "label": "isang demo review muna. joke. go na",
+          "reply": "huminto puso ko saglit dun"
+        }
+      }
+    },
+    "movingHouse": {
+      "context": "Lilipat ng bahay si {{name}} at walang internet sa susunod na match. Pwedeng ang bench ang maglaro, o pwede siyang sumubok maglaro mula sa ibang lugar (hindi masaya, at mapapansin niya kung sino ang namilit).",
+      "say": {
+        "0": "lilipat kami this weekend",
+        "1": "darating daw yung taga-internet 'between monday and friday'",
+        "2": "so baka friday. baka 2008"
+      },
+      "choices": {
+        "0": {
+          "label": "upo ka muna sa isang to. good luck sa mga kahon",
+          "reply": "salamat. makikinig ako sa vent sa phone. kahit papano"
+        },
+        "1": {
+          "label": "hanap ka comshop tapos dun ka maglaro",
+          "reply": "comshop. tapos mouse ko nasa kahon. ok"
+        }
+      }
+    },
+    "partnerUltimatum": {
+      "context": "Sawa na ang jowa ni {{name}} sa CS gabi-gabi. Ang klasikong drama noon: ang clan o ang relasyon. Kahit ano ang sabihin mo, maaalala niya ito.",
+      "say": {
+        "0": "sabi ng jowa ko cs daw o siya",
+        "1": "sabi ko 'pwede ba sagutin ko after ng match'",
+        "2": "mali pala yung sagot na yun"
+      },
+      "choices": {
+        "0": {
+          "label": "ayusin mo muna yan. nandito lang ang clan",
+          "reply": "tama ka. balik ako in an hour. o in a year"
+        },
+        "1": {
+          "label": "isama mo sa vent, babaitan namin",
+          "reply": "tanong nya 'ano yung vent'. ang ganda ng takbo"
+        },
+        "2": {
+          "label": "clan muna bago lahat",
+          "reply": "...kunwari di ko narinig yan"
+        }
+      }
+    },
+    "lastSeasonTalk": {
+      "context": "Si {{name}}, ang pinakamatanda sa clan, ay nag-iisip kung ito na ang huling season niya. Bumabagal ang reflex ng mas matatandang player at mas humihila ang totoong buhay. Pwedeng magpatuloy siya kapag nangako kayong may sabay na hahabulin.",
+      "say": {
+        "0": "nag-iisip ako",
+        "1": "hindi na ganun reflexes ko gaya nung 1.3",
+        "2": "baka last season ko na to"
+      },
+      "choices": {
+        "0": {
+          "label": "edi manalo muna tayo ng kahit ano",
+          "reply": "ok. isa pang run. para sa mga oldies"
+        },
+        "1": {
+          "label": "mas magaling ka magbasa ng laro kesa samin lahat",
+          "reply": "totoo yan. mabagal nga lang ako magbasa"
+        },
+        "2": {
+          "label": "desisyon mo yan. irerespeto namin",
+          "reply": "salamat. pag-iisipan ko"
+        }
+      }
+    },
+    "teenProud": {
+      "context": "Si {{name}}, ang pinakabata sa clan, ay may malakas na gabi ({{k}} kill) at nagpaparinig ng papuri. Pinakamabilis gumaling ang batang player kapag ramdam niyang may sumusuporta.",
+      "say": {
+        "0": "{{k}} kills",
+        "1": "magaling na ba ko. sabihin mo totoo. ay hindi, maging mabait ka"
+      },
+      "choices": {
+        "0": {
+          "label": "gumagaling ka na talaga",
+          "reply": "NA-SCREENSHOT KO. ididikit ko sa pader"
+        },
+        "1": {
+          "label": "gawin mo tatlong gabi sunod-sunod tapos usap tayo",
+          "reply": "challenge accepted. tatlo. binibilang ko"
+        }
+      }
+    },
+    "nicknameGiven": {
+      "context": "Gustong bigyan ng clan si {{name}} ng palayaw pagkatapos ng gabing ito. Dumidikit ang palayaw sa clan; badge ang maganda, peklat ang masama.",
+      "say": {
+        "0": "kailangan natin ng palayaw para kay {{name}}",
+        "1": "mas maganda sa 'yung hindi namamatay'"
+      },
+      "choices": {
+        "0": {
+          "label": "the wall. walang nakakalusot",
+          "reply": "* {{name}} ay kilala na ngayon bilang {{name}}|wall"
+        },
+        "1": {
+          "label": "'swerte'",
+          "reply": "payag buong channel. si {{name}} hindi"
+        }
+      }
+    },
+    "carriedClaim": {
+      "context": "Si {{name}} ang may pinakamagandang gabi at sinabi nang malakas na binuhat lang si {{withName}}. Totoo man o hindi, masakit iyon, at nanonood ang clan kung paano mo haharapin ang yabang.",
+      "say": {
+        "0": "great team effort",
+        "1": "yung iba mas nag-effort kesa sa iba {{withName}}"
+      },
+      "choices": {
+        "0": {
+          "label": "hindi nagsisinungaling ang numbers",
+          "reply": "salamat. nagsalita na ang numbers"
+        },
+        "1": {
+          "label": "lima tayong nananalo. tigilan mo na",
+          "reply": "ok ok. joke lang yun. halos"
+        },
+        "2": {
+          "label": "si {{withName}} nag-first death para makapag-farm ka",
+          "reply": "...may point ka dun. respect"
+        }
+      }
+    },
+    "quietIdea": {
+      "context": "Halos hindi nagsasalita si {{name}}, at ngayon may idea siya para sa isang play. Kapag pinakinggan mo, mararamdaman niyang parte siya ng clan; kapag binalewala, tatahimik ulit siya.",
+      "say": {
+        "0": "uy",
+        "1": "sorry. may idea ako",
+        "2": "pano kung mag-fake tayo sa a tapos a talaga pupuntahan"
+      },
+      "choices": {
+        "0": {
+          "label": "double fake. love ko to. try natin sa sunday",
+          "label_off": "double fake. love ko to. try natin next season",
+          "reply": "talaga? ok. ok! idodrawing ko sa paint"
+        },
+        "1": {
+          "label": "mamaya na siguro",
+          "reply": "ok. sorry"
+        }
+      }
+    },
+    "aimDuel": {
+      "context": "Hinamon ni {{name}} si {{withName}} ng 1v1 sa aim_map. Nakakapaglabas ng init ang friendly na laban; kapag pumili ka ng panig, nagiging personal ito.",
+      "say": {
+        "0": "{{withName}}. aim_map. ngayon na",
+        "1": "talo magpapalit ng pangalan na 'talo ako' isang linggo"
+      },
+      "choices": {
+        "0": {
+          "label": "ako host. spec kayong lahat",
+          "reply": "* 6 na tao ang pumasok sa server para panoorin ang dalawang taong puro mintis"
+        },
+        "1": {
+          "label": "easy panalo si {{withName}} dito",
+          "reply": "ay LABAN na to ngayon"
+        },
+        "2": {
+          "label": "itabi nyo para sa sunday",
+          "label_off": "itabi nyo para next season",
+          "reply": "boooo. sige. sa sunday na lang",
+          "reply_off": "boooo. sige. next season na lang"
+        }
+      }
+    },
+    "demoHomework": {
+      "context": "Tatlong oras pinanood ni {{name}} ang demo ng talo sa {{map}} at gusto niyang baguhin kung paano ito nilalaro ng clan. Kapag pumayag ka, nagiging plano ito na naaalala ng mga bot sa game.",
+      "say": {
+        "0": "pinanood ko demo natin. tatlong oras",
+        "1": "talo tayo bawat round na nag-mid tayo",
+        "2": "bawat. isa."
+      },
+      "choices": {
+        "0": {
+          "label": "edi wala nang mid. bagong plano",
+          "reply": "* pinalitan ang topic: \"LAVA ANG MID\""
+        },
+        "1": {
+          "label": "natalo tayo sa aim, hindi sa mid",
+          "reply": "tatlong oras. tatlo. ok"
+        }
+      }
+    },
+    "callsIgnored": {
+      "context": "Si {{name}} ang nagko-call ng mga plano at sabi niya walang sumunod sa mga call ngayong gabi. Tumitigil sa pagsubok ang caller na pakiramdam niya binabalewala siya. Pwede mong palitan kung sino ang nagko-call sa Team (Role mo).",
+      "say": {
+        "0": "b call ko. tatlo sa inyo nag-a",
+        "1": "save call ko. dalawa sa inyo bumili ng awp",
+        "2": "bakit pa ko nagsasalita"
+      },
+      "choices": {
+        "0": {
+          "label": "lahat susunod sa call ni {{name}}. walang debate",
+          "reply": "salamat. b means b"
+        },
+        "1": {
+          "label": "baka yung mga call ang problema",
+          "reply": "...ok. ikaw na mag-call"
+        },
+        "2": {
+          "label": "usap tayo tungkol sa calls bago next match",
+          "reply": "meeting. wednesday. magdala ng ballpen"
+        }
+      }
+    },
+    "soundboard": {
+      "context": "Nakahanap si {{name}} ng soundboard at buong gabi itong pinatugtog sa Vent. Hati ang clan: may tumatawa, may gustong i-kick siya sa channel.",
+      "say": {
+        "0": "nagustuhan nyo ba soundboard",
+        "1": "may 40 pa kong sounds",
+        "2": "yung isa kambing"
+      },
+      "choices": {
+        "0": {
+          "label": "maiiwan yung kambing. alis yung iba",
+          "reply": "salamat daw sabi ng kambing"
+        },
+        "1": {
+          "label": "bawal soundboard pag may match. kahit kailan",
+          "reply": "umiiyak yung kambing"
+        },
+        "2": {
+          "label": "after ng match lang. pinaghirapan yan",
+          "reply": "deal. kambing pag tapos ng laban"
+        }
+      }
+    },
+    "wantMeHere": {
+      "context": "Mababa ang morale ni {{name}} at nagtatanong siya kung gusto pa ba siya rito. Natitilt ang bot kapag mababa ang morale; kapag nanatili itong mababa, gugustuhin na ng player na umalis.",
+      "say": {
+        "0": "seryosong tanong",
+        "1": "gusto nyo ba talaga ko sa clan na to",
+        "2": "pwede nyo sabihing hindi. may backup clan ako. sa kapatid ko"
+      },
+      "choices": {
+        "0": {
+          "label": "syempre. parte ka nito",
+          "reply": "ok. ok buti. cancel na yung plan sa kapatid ko"
+        },
+        "1": {
+          "label": "pumasok ka, maglaro nang todo, mararamdaman mo",
+          "reply": "hindi yan oo. pero ok"
+        },
+        "2": {
+          "label": "kung gusto mo umalis, sabihin mo",
+          "reply": "...wow. ok. noted"
+        }
+      }
+    },
+    "bestClan": {
+      "context": "Sobrang ganda ng mood ni {{name}} at sabi niya ito ang pinakamagandang clan na nasalihan niya. Nakakahawa ang magandang mood: mas steady sa clutch ang masayang clan.",
+      "say": {
+        "0": "real talk",
+        "1": "best clan na nasalihan ko. siyam na clan na nasalihan ko"
+      },
+      "choices": {
+        "0": {
+          "label": "siyam?? buti dito ka huminto",
+          "reply": "sampu ang magic number"
+        },
+        "1": {
+          "label": "malaking parte ka kung bakit",
+          "reply": "tama na. ok isa pa"
+        }
+      }
+    },
+    "neverAsked": {
+      "context": "Pakiramdam ni {{name}} hindi siya pinakikinggan: ikaw ang nagdedesisyon sa lahat at hindi siya nakakapagsalita. Ang tingin ng player sa iyo ang nakakaapekto sa morale niya at kung mananatili siya.",
+      "say": {
+        "0": "di mo tinatanong kung ano iniisip ko",
+        "1": "sa plano, lineup, kahit ano",
+        "2": "may naiisip ako. yung iba maganda"
+      },
+      "choices": {
+        "0": {
+          "label": "tama. may say ka na simula ngayon",
+          "reply": "ok. unang idea: rush b"
+        },
+        "1": {
+          "label": "may kailangang magdesisyon",
+          "reply": "oo. pero laging ikaw"
+        },
+        "2": {
+          "label": "sabihin mo isa ngayon",
+          "reply": "smoke. di tayo gumagamit ng smoke. yun lang"
+        }
+      }
+    },
+    "pistolHero": {
+      "context": "Nanalo ang clan mo sa parehong pistol round ngayong gabi, at si {{name}} ang nanguna. Ang pistol round ang nagpapasya ng pera para sa mga susunod na round, kaya dapat pansinin kung sino ang nananalo rito.",
+      "say": {
+        "0": "parehong pistol",
+        "1": "glock at usp gang"
+      },
+      "choices": {
+        "0": {
+          "label": "ikaw na pistol specialist natin",
+          "reply": "magpapa-print na ko ng calling card"
+        },
+        "1": {
+          "label": "pistol ang nagpapanalo ng half. good job lahat",
+          "reply": "* kunwari may kill ang lahat"
+        }
+      }
+    },
+    "headshotHabit": {
+      "context": "Ang daming headshot ni {{name}} ngayong gabi at sa tingin niya na-gets na niya sa wakas ang crosshair placement. Nagpapalakas ng kumpiyansa ang papuri; nagpapasaya ang asaran.",
+      "say": {
+        "0": "crosshair nasa ulo level. buong gabi",
+        "1": "di ko ginalaw. nakalimutan ko pano. stuck na dun"
+      },
+      "choices": {
+        "0": {
+          "label": "turuan mo kami",
+          "reply": "lesson one: maging ako"
+        },
+        "1": {
+          "label": "stuck na crosshair. wag mo na galawin",
+          "reply": "di ko na hahawakan mouse ko kahit kailan"
+        }
+      }
+    },
+    "warmupRoutine": {
+      "context": "Sa tingin ni {{name}}, malamig ang simula ng clan sa mga match at gusto niya ng warmup bago ang bawat gabi ng match. Kapag pumayag ka, nagiging plano ito na naaalala ng mga bot.",
+      "say": {
+        "0": "talo tayo unang limang round linggo-linggo",
+        "1": "dm server, 20 minutes bago bawat match",
+        "2": "walang excuses. dalhin nyo aim nyo"
+      },
+      "choices": {
+        "0": {
+          "label": "required ang warmup. simula sunday",
+          "label_off": "required ang warmup. simula next season",
+          "reply": "* pinalitan ang topic: \"DM 8:40. DAPAT NANDUN\""
+        },
+        "1": {
+          "label": "sa first half tayo nagwa-warmup",
+          "reply": "oo. yun nga problema"
+        }
+      }
+    },
+    "skipPractice": {
+      "context": "Gustong lumaktaw ni {{name}} sa practice ngayong linggo. Wala siya sa mood. Makakatulong sa morale ang isang gabing pahinga, pero napapansin ng clan kung sino ang dumadating.",
+      "say": {
+        "0": "skip muna ko sa wednesday",
+        "1": "wala lang ako sa mood this week"
+      },
+      "choices": {
+        "0": {
+          "label": "sige. balik ka nang fresh",
+          "reply": "salamat. balik ako sunday, promise",
+          "reply_off": "salamat. balik ako next season, promise"
+        },
+        "1": {
+          "label": "pumunta ka pa rin. mas nakakatulong yan kesa sa akala mo",
+          "reply": "sige. pupunta ako tapos sisimangot"
+        },
+        "2": {
+          "label": "mag-skip ka tapos iba ang starter",
+          "reply": "wow. ok. nandun ako"
+        }
+      }
+    },
+    "aimMapGrind": {
+      "context": "Gabi-gabing nagga-grind ng aim map si {{name}} at kita na ang resulta. Dapat napapansin ang sipag, kung hindi tahimik itong titigil.",
+      "say": {
+        "0": "aim_map gabi-gabi this week",
+        "1": "dalawang oras kada gabi",
+        "2": "may sariling personality na pulso ko"
+      },
+      "choices": {
+        "0": {
+          "label": "kita naman. proud ako sayo",
+          "reply": "ok sulit na dahil dun"
+        },
+        "1": {
+          "label": "lahat, aim_map kasama si {{name}} mamaya",
+          "reply": "* 4 na tao ang pumasok sa aim_map. 3 ang umalis after 5 minutes"
+        },
+        "2": {
+          "label": "ipahinga mo pulso mo bago sunday",
+          "label_off": "ipahinga mo pulso mo hanggang next season",
+          "reply": "payag daw pulso ko"
+        }
+      }
+    },
+    "benchVsCold": {
+      "context": "Nasa bench si {{name}} at itinuturo na may player sa lineup na malamig ang form. Kapag ginawa mo siyang starter, matatanggal ang starter na pinakamalamig ang form sa susunod na match.",
+      "say": {
+        "0": "ayoko maging ganun pero",
+        "1": "may sobrang lamig sa lineup",
+        "2": "tapos ako mainit. sobrang init. toasted na ko"
+      },
+      "choices": {
+        "0": {
+          "label": "pasok ka next match",
+          "reply": "PASOK ANG TOASTED"
+        },
+        "1": {
+          "label": "walang galaw ang lineup. maging ready ka",
+          "reply": "ready. laging ready. parang toast"
+        },
+        "2": {
+          "label": "manalo ka sa next scrim tapos sayo na",
+          "reply": "deal. scrim mode on"
+        }
+      }
+    },
+    "stickyKeys": {
+      "context": "Natapunan ni {{name}} ng softdrinks ang keyboard niya at dumidikit na ang W. Hindi masayang mag-strafe kapag dumidikit ang key; pwedeng sagutin ng pondo ng clan ang bagong keyboard.",
+      "say": {
+        "0": "natapunan ko ng softdrinks keyboard ko",
+        "1": "dumidikit na w",
+        "2": "abante lang ako forever. parang bida. o parang bot"
+      },
+      "choices": {
+        "0": {
+          "label": "pondo bibili ng keyboard mo (${{cost}})",
+          "reply": "walang softdrinks sa loob. sosyal"
+        },
+        "1": {
+          "label": "tanggalin mo yung key tapos linisin",
+          "reply": "nasa carpet ko na yung key kung saan man"
+        },
+        "2": {
+          "label": "rush b. ginawa ang w para dito",
+          "reply": "isang direksyon. walang pagsisisi"
+        }
+      }
+    },
+    "starTooGood": {
+      "context": "Mas mataas ang level ng laro ni {{name}} kaysa sa clan at alam niya iyon. Napapansin ng mas malalaking clan ang ganitong player; kung gaano niya nararamdamang pinahahalagahan siya rito ang magpapasya kung makikinig siya sa kanila.",
+      "say": {
+        "0": "ang daming nag-a-add sakin sa msn",
+        "1": "mga clan galing sa division sa taas",
+        "2": "di ko pa sinasagot. pa"
+      },
+      "choices": {
+        "0": {
+          "label": "sabay tayong aakyat. dito ka lang",
+          "reply": "ok. isang season. akyat tayo"
+        },
+        "1": {
+          "label": "desisyon mo yan. ayoko lang mawala ka",
+          "reply": "malaking bagay sakin yan actually"
+        },
+        "2": {
+          "label": "sige kung tingin mo mas magaling sila",
+          "reply": "...di ko inexpect yun"
+        }
+      }
+    },
+    "rageQuitPub": {
+      "context": "Mababa ang tibay ng loob ni {{name}} at na-tilt pagkatapos ng talo: nag-rage quit siya sa isang pub game at may nag-post ng chat log. Totoo rin ang tilt sa mga bot, at lumalabas ito sa clutch.",
+      "say": {
+        "0": "may nag-post ng pub chat ko sa forum",
+        "1": "wala naman akong sinabing masama",
+        "2": "47 na masama sinabi ko. naka-caps"
+      },
+      "choices": {
+        "0": {
+          "label": "huminga ka muna pag talo. maglakad-lakad ka",
+          "reply": "naglalakad. paikot sa upuan ko. simula na yan"
+        },
+        "1": {
+          "label": "47? amateur. nakakita na ko ng 60",
+          "reply": "akin na record next time"
+        },
+        "2": {
+          "label": "dala mo pangalan ng clan. ayusin mo",
+          "reply": "ok. magso-sorry ako nang naka-caps"
+        }
+      }
+    },
+    "showoffBhop": {
+      "context": "Sinubukan ni {{name}} ang bunny hop at jump shot sa seryosong round at namatay sa pagpapasikat. Masaya ang style; ang captain ang nagpapasya kung gaano karami nito ang kaya ng clan.",
+      "say": {
+        "0": "ok dapat TUMAMA yung jumpshot na yun",
+        "1": "may utang na sorry sakin yung hitbox"
+      },
+      "choices": {
+        "0": {
+          "label": "ulitin mo. tatama din yan balang araw",
+          "reply": "ayan ang spirit. takot sakin hitbox"
+        },
+        "1": {
+          "label": "jumpshot sa pub, hindi sa match",
+          "reply": "boring. sige. nakatapak na"
+        }
+      }
+    },
+    "czRelease": {
+      "context": "Kalalabas lang ng Condition Zero. May sarili itong mga bot at bagong itsura, pero sa 1.6 pa rin ang laro ng liga. Gustong malaman ni {{name}} kung may pakialam ang clan.",
+      "say": {
+        "0": "labas na condition zero",
+        "1": "may PANGALAN yung mga bot. tinawag akong camper nung isa",
+        "2": "lalaruin ba natin o 1.6 lang tayo dito"
+      },
+      "choices": {
+        "0": {
+          "label": "1.6 lang dito. pang-bot ang cz",
+          "reply": "* pinalitan ang topic: \"1.6 LANG. bot_kick ang mga cz player\""
+        },
+        "1": {
+          "label": "laruin pag walang laban, bakit hindi",
+          "reply": "deal. sasabihin ko sa bot na si Ringo nag-hi ka"
+        },
+        "2": {
+          "label": "i-uninstall mo bago masira aim mo",
+          "reply": "ibang engine branch yan, ok aim ko. siguro"
+        }
+      }
+    },
+    "netcodePatch": {
+      "context": "Binago ng bagong patch ng 1.6 kung paano nagre-register ang tama at sabi ni {{name}} parang iba ang AWP. Patch ang sinisisi ng mga player sa lahat; kalahati ng aim ang kumpiyansa, kaya mahalaga ang sagot mo para sa morale.",
+      "say": {
+        "0": "nag-push ng patch valve",
+        "1": "late ng isang frame tama ng awp ko. RAMDAM ko",
+        "2": "tinamaan ko sa mukha tapos naglakad pa papunta sa bomb"
+      },
+      "choices": {
+        "0": {
+          "label": "patch yan. sira awp ng lahat",
+          "reply": "salamat. sa wakas may matinong tao"
+        },
+        "1": {
+          "label": "aim_map ka isang oras. tapos sabihin mo patch",
+          "reply": "sige. pero pag patch nga, gusto ko nakasulat"
+        },
+        "2": {
+          "label": "i-post mo sa forum kasama demo, aayusin nila",
+          "reply": "posted. 3 replies na. dalawa nagsabing 'mag-aral ka mag-aim'"
+        }
+      }
+    },
+    "magicRates": {
+      "context": "Nabasa ni {{name}} sa forum ang tungkol sa 'secret' na rate settings na nagpapalaki ng hitbox. May ganito ang bawat clan pagkatapos ng talo. Walang masama rito, pero kapag sinakyan o pinagtawanan mo, magbabago ang tingin niya sa iyo.",
+      "say": {
+        "0": "ok makinig kayo. cl_cmdrate 101, cl_updaterate 101, rate 25000",
+        "1": "TAPOS ex_interp 0.01. literal na lumalaki hitbox",
+        "2": "kaya tayo natalo. mas maganda rates nila"
+      },
+      "choices": {
+        "0": {
+          "label": "i-set nyo lahat. ano bang mawawala",
+          "reply": "* pinalitan ang topic: \"rate 25000 o rate GTFO\""
+        },
+        "1": {
+          "label": "natalo tayo kasi 9 na beses tayo sumalubong sa awp",
+          "reply": "...theory din yan"
+        },
+        "2": {
+          "label": "i-test muna sa scrim. tapos maniniwala ako",
+          "reply": "science. respeto"
+        }
+      }
+    },
+    "noDemo": {
+      "context": "Gusto ng liga ng first-person demo mula sa bawat player, itinatabi kung sakaling may dispute. Walang nag-record ngayong gabi, at dikit ang panalo laban sa {{vs}} kaya baka magreklamo sila.",
+      "say": {
+        "0": "may nag-record ba ng demo",
+        "1": "kahit sino",
+        "2": "i see. clan ng tiwala pala tayo"
+      },
+      "choices": {
+        "0": {
+          "label": "lahat mag-bind ng record sa isang key. simula ngayon",
+          "reply": "bind f10 \"record match\". done. for once"
+        },
+        "1": {
+          "label": "di sila magdi-dispute. relax",
+          "reply": "famous last words, naka-log para sa kasaysayan"
+        }
+      }
+    },
+    "hltvSlots": {
+      "context": "Gustong maglagay ng {{league}} ng HLTV relay sa susunod mong match laban sa {{nextVs}} para mapanood ng mga tao (may delay, para walang makapag-ghost). Nagpapalakas ng pangalan ng clan mo ang mga nanonood; ibig sabihin din nito na makikita ng mga tao ang bawat pagkakamali.",
+      "say": {
+        "0": "[{{league}}] Napili ang inyong match laban sa {{nextVs}} para sa isang HLTV relay.",
+        "1": "[{{league}}] Kailangang pumayag ang parehong team. 90 segundong delay. Sumagot dito."
+      },
+      "choices": {
+        "0": {
+          "label": "game kami. hayaan silang manood",
+          "reply": "[{{league}}] Kumpirmado. 64 na slot. Bawal mag-ghost mula rito."
+        },
+        "1": {
+          "label": "wag na, gusto namin maglaro nang tahimik",
+          "reply": "[{{league}}] Naitala. Sa ibang match mapupunta ang relay."
+        }
+      }
+    },
+    "ventVsTeamspeak": {
+      "context": "Kailangan nang i-renew ang voice server ng clan. Ventrilo ang inuupahan ng karamihan ng clan; pwedeng libreng patakbuhin ang TeamSpeak sa PC ng isang tao, basta nakabukas ang PC na iyon. Nagpapasya ng round ang voice comms, kaya hindi ito maliit na bagay.",
+      "say": {
+        "0": "tapos na upa ng vent. $10",
+        "1": "o patakbuhin ko teamspeak sa pc ko nang libre",
+        "2": "nandun din email ni mama sa pc ko. pumili kayo nang maayos"
+      },
+      "choices": {
+        "0": {
+          "label": "i-renew ang vent (${{cost}}). walang surprise sa gabi ng match",
+          "reply": "renewed. same password. 'password' pa rin"
+        },
+        "1": {
+          "label": "teamspeak sa pc mo. tipid",
+          "reply": "ok. walang magre-restart ng pc ko. wala. MA"
+        }
+      }
+    },
+    "mircScript": {
+      "context": "Gumawa si {{name}} ng mIRC script para sa channel ng clan. Nabubuhay ang mga channel sa ganitong script: auto-greet, kick bot, scrim announcer. Ganitong bagay ang nagpaparamdam na clan talaga ang clan.",
+      "say": {
+        "0": "gumawa ako ng script",
+        "1": "!scrim pino-post scrim request natin sa 4 na channel nang sabay",
+        "2": "!rushb kini-kick kung sino magsabi ng rush b. dalawang beses na ko na-kick"
+      },
+      "choices": {
+        "0": {
+          "label": "ilagay mo sa bot. ang ganda",
+          "reply": "* LonerBot ay nag-set ng mode +o LonerBot. nagsisimula na"
+        },
+        "1": {
+          "label": "itabi mo. tanggalin mo yung rush b kick",
+          "reply": "yung rush b kick nga yung buong point pero ok"
+        },
+        "2": {
+          "label": "nung huli, script ang dahilan kaya na-ban tayo sa network",
+          "reply": "ibang script yun. mas pangit na script"
+        }
+      }
+    },
+    "pcwRequest": {
+      "context": "Gusto ng isang clan na hindi mo kilala ng pcw (practice clan war: isang scrim) na may kakaibang kondisyon. Nagpapalakas ng pangalan mo sa scene at nagpapatalas sa clan ang pagtanggap ng random na scrim; walang mawawala sa pagtanggi maliban sa kaunting goodwill.",
+      "say": {
+        "0": "pcw? 5on5 inferno, server namin, mr12",
+        "1": "may 2 kaming bago, 13 years old pero magaling. walang cheats promise"
+      },
+      "choices": {
+        "0": {
+          "label": "sige. send mo ip",
+          "reply": "<xX_Pande_Xx> ty!! pw ay 'pande'. wag nyo sabihin kahit kanino"
+        },
+        "1": {
+          "label": "pass muna, may schedule na kami",
+          "reply": "<xX_Pande_Xx> ok :( gl"
+        },
+        "2": {
+          "label": "basta dahan-dahan samin yung mga 13 years old",
+          "reply": "<xX_Pande_Xx> walang pangako daw sabi nila"
+        }
+      }
+    },
+    "findClanLurker": {
+      "context": "May nakakita kay {{name}} na naka-idle sa #findclan, ang channel kung saan naghahanap ng bagong team ang mga player. Baka wala lang, o baka naghahanap-hanap si {{name}}. Ang paraan ng pagbanggit mo rito ang magbabago sa tingin niya sa iyo.",
+      "say": {
+        "0": "bago ka magtanong. oo nasa #findclan ako",
+        "1": "nasa 30 channel ako. nasa #knitting pa ko",
+        "2": "di ako aalis. siguro"
+      },
+      "choices": {
+        "0": {
+          "label": "kung may problema, sakin mo muna sabihin",
+          "reply": "...ok. walang problema. halos. salamat"
+        },
+        "1": {
+          "label": "umalis ka sa #findclan o dito",
+          "reply": "* {{name}} ay umalis sa #findclan ('ok grabe')"
+        },
+        "2": {
+          "label": "lol bahala ka",
+          "reply": "ayos. ayos ayos"
+        }
+      }
+    },
+    "guestbookSpam": {
+      "context": "Binaha ng isang player mula sa {{rival}} ang guestbook ng site ng clan mo. Sport ng scene noon ang guestbook war. Iinit ang rivalry kapag gumanti ka; mas classy tingnan ang tahimik na paglilinis.",
+      "say": {
+        "0": "41 bagong post sa guestbook natin",
+        "1": "lahat galing sa {{rival}}",
+        "2": "yung isa 'noobs' lang tapos may midi pa"
+      },
+      "choices": {
+        "0": {
+          "label": "pirmahan nyo guestbook nila. 42 beses",
+          "reply": "on it. mas mahabang midi ilalagay ko"
+        },
+        "1": {
+          "label": "burahin tapos i-on ang captcha",
+          "reply": "binura na. picture ng pusa yung captcha. good luck"
+        },
+        "2": {
+          "label": "hayaan mo. libreng traffic yan",
+          "reply": "umakyat ng 41 hit counter. sikat na tayo basically"
+        }
+      }
+    },
+    "siteRedesign": {
+      "context": "Inayos ulit ni {{name}} ang website ng clan at gusto niya ng mas magandang hosting para hindi na ito bumabagsak. Ang site ng clan ang mukha mo sa scene. Sa pondo manggagaling ang bayad.",
+      "say": {
+        "0": "live na bagong site",
+        "1": "may splash page, flash intro at roster na may edad natin",
+        "2": "bagsak nga lang libreng host gabi-gabi ng 8pm. $20 para sa totoong hosting"
+      },
+      "choices": {
+        "0": {
+          "label": "bayaran ang host (${{cost}}). ang ganda",
+          "reply": "bayad na. may hit counter na. 3 hits na tayo. ako lahat"
+        },
+        "1": {
+          "label": "tanggalin ang flash intro, ok na libreng host",
+          "reply": "40 segundong art yung intro pero ok"
+        },
+        "2": {
+          "label": "walang nagbabasa ng site ng clan",
+          "reply": "bastos. 3 tao nagbabasa"
+        }
+      }
+    },
+    "predictionLow": {
+      "context": "Naglabas ng prediction ang isang news site ng scene at halos walang tsansa ang binigay sa clan mo laban sa {{nextVs}}. Kapag minaliit ang clan, pwede itong gumanahan o mapraning.",
+      "say": {
+        "0": "labas na predictions ng fragwire",
+        "1": "{{nextVs}} 80%, tayo 20%",
+        "2": "sabi sa comment 'sino'"
+      },
+      "choices": {
+        "0": {
+          "label": "i-print mo. idikit sa monitor",
+          "reply": "na-print na. umiyak printer ko pero tapos na"
+        },
+        "1": {
+          "label": "predictions sinusulat lang ng mga taong nasa 3 channel",
+          "reply": "totoo. nasa channel natin yung isa"
+        }
+      }
+    },
+    "forumFlamewar": {
+      "context": "Nasangkot si {{name}} sa flame war sa forum ng liga pagkatapos ng gabing ito. Napapansin ang mga tao sa away sa publiko, at nagbibigay ng warning ang mga admin. Nakadikit ang pangalan ng clan mo sa bawat post.",
+      "say": {
+        "0": "ok so may thread",
+        "1": "baka nasulat ko 'punta ka sa bahay' sa taong nasa ibang probinsya",
+        "2": "page 6 na. may nagpo-post na ng popcorn gif"
+      },
+      "choices": {
+        "0": {
+          "label": "tama ka. ipanalo mo thread",
+          "reply": "page 9 here we come"
+        },
+        "1": {
+          "label": "mag-logoff ka. scoreboard na bahala",
+          "reply": "logoff na. after ng isa pang reply"
+        },
+        "2": {
+          "label": "i-edit mo post na 'gg' lang tapos alis ka na parang legend",
+          "reply": "na-edit. nalilito mga tao. gumagana"
+        }
+      }
+    },
+    "fragMovie": {
+      "context": "Gumagawa si {{name}} ng frag movie ng clan para sa YouTube: slow motion, rock song, ang clutch kanina. Napapansin ang clan dahil sa frag movie; kailangan ng demo ng lahat para makagawa nito.",
+      "say": {
+        "0": "gumagawa ako frag movie",
+        "1": "kailangan ko demo nyong lahat at kantang hindi linkin park",
+        "2": "sige na nga. linkin park"
+      },
+      "choices": {
+        "0": {
+          "label": "lahat mag-send ng demo mamaya",
+          "reply": "ILLEGAL sa ganda yung slow motion"
+        },
+        "1": {
+          "label": "gawin mo after ng season",
+          "reply": "ok pero luma na yung clutch nun"
+        }
+      }
+    },
+    "xfireHours": {
+      "context": "Sabi ng Xfire profile ni {{name}}, 61 oras siyang naglaro ngayong linggo. Sa pag-grind sa pub gumagaling ang mga tao, at dito rin sila nauubos. Binabago ng morale kung paano maglaro ang mga bot.",
+      "say": {
+        "0": "61 hours daw this week sabi ng xfire",
+        "1": "marami ba yun",
+        "2": "di ko maalala yung wednesday"
+      },
+      "choices": {
+        "0": {
+          "label": "pahinga ka isang araw. lumabas ka. totoo yun",
+          "reply": "pangit graphics sa labas pero ok"
+        },
+        "1": {
+          "label": "62 next week. paakyat tayo",
+          "reply": "may yupi na upuan ko. permanente na"
+        },
+        "2": {
+          "label": "di bilang ang oras kung di practice kasama namin",
+          "reply": "tama. 58 dun deathmatch"
+        }
+      }
+    },
+    "myspaceTopEight": {
+      "context": "Nalaman ni {{name}} na wala siya sa MySpace Top 8 ni {{withName}}. Kalokohan, pero ganito mismo nagsimula ang totoong away sa mga clan. Kung sino ang kakampihan mo ang gagalaw sa tingin nilang dalawa sa iyo.",
+      "say": {
+        "0": "may pusa sa top 8 ni {{withName}}",
+        "1": "PUSA. wala ako dun. hindi nga nagco-cs yung pusa"
+      },
+      "choices": {
+        "0": {
+          "label": "{{withName}}, ayusin mo top 8 mo",
+          "reply": "hustisya"
+        },
+        "1": {
+          "label": "deserve ng pusa yan",
+          "reply": "di ako makapaniwala"
+        },
+        "2": {
+          "label": "gawa tayo clan page. tayong lima sa top 8 ng lahat",
+          "reply": "* pinalitan ang topic: \"top 8 ay CLAN LANG. top 9 ang mga pusa\""
+        }
+      }
+    },
+    "lanPartyHouse": {
+      "context": "Gustong mag-host ni {{name}} ng LAN party sa bahay: dadalhin ng lahat ang PC nila nang isang weekend. Mas nagiging buo ang clan na naglaro sa iisang kwarto; may gastos na pang-pizza mula sa pondo.",
+      "say": {
+        "0": "lan party sa bahay sa saturday",
+        "1": "dalhin nyo sariling pc, monitor at extension",
+        "2": "isang switch lang meron ako, labindalawang port. ok lang yan"
+      },
+      "choices": {
+        "0": {
+          "label": "pondo bibili ng pizza (${{cost}})",
+          "reply": "* pinalitan ang topic: \"LAN SAT. WAG NYO NA ULIT KALIMUTAN POWER CABLE NYO\""
+        },
+        "1": {
+          "label": "game ako. kanya-kanyang baon",
+          "reply": "may magdadala lang ng mountain dew. alam natin kung sino"
+        },
+        "2": {
+          "label": "di ako pwede this week",
+          "reply": "ok. mamimiss ka ng switch"
+        }
+      }
+    },
+    "cafeDeal": {
+      "context": "Nakita ng may-ari ng isang comshop sa lugar ang resulta ng clan mo at gusto niyang dalhin ng clan mo ang pangalan ng comshop sa tag nang ilang panahon. Sa maraming bansa, ang comshop mismo ang scene; ang ganitong maliliit na deal ang bumuhay sa mga clan.",
+      "say": {
+        "0": "hi. ako si Ivan, may-ari ng comshop sa kanto",
+        "1": "lagay nyo [comshop] sa mga pangalan nyo sa server, bibigyan ko clan nyo ng $20 na credit",
+        "2": "may libre ding kape. sobrang pangit ng kape pero libre"
+      },
+      "choices": {
+        "0": {
+          "label": "deal. $20 at pangit na kape",
+          "reply": "ayos. naghihintay ang kape. laging naghihintay"
+        },
+        "1": {
+          "label": "salamat, pero malinis lang tag namin",
+          "reply": "ok. bukas pa rin offer. bukas din kape"
+        }
+      }
+    },
+    "qualifierEntry": {
+      "context": "May online qualifier para sa isang malaking winter LAN. Sa pondo manggagaling ang entry. Nasa winning streak kayo; nagpapaangat sa clan ang pagsali, ligtas sa pera ang hindi pagsali.",
+      "say": {
+        "0": "online qualifier para sa winter lan this weekend",
+        "1": "$25 entry. libreng flight ang panalo",
+        "2": "mainit tayo ngayon. sinasabi ko lang"
+      },
+      "choices": {
+        "0": {
+          "label": "sali tayo (${{cost}})",
+          "reply": "* pinalitan ang topic: \"QUALIFIER SAT 2PM. matulog sa friday. MATULOG\""
+        },
+        "1": {
+          "label": "hindi ngayong taon. liga muna",
+          "reply": "tama. next year problema na tayo ng lahat"
+        }
+      }
+    },
+    "mrFifteen": {
+      "context": "Lumipat ang mga match mula MR12 (24 round) papuntang MR15 (30 round) bandang dulo ng 2004. Pabor sa mas steady na clan ang mas mahabang match at napapagod ang lahat.",
+      "say": {
+        "0": "mr15 na. tatlumpung round",
+        "1": "nagsampa na ng reklamo pulso ko sa liga",
+        "2": "kailangan ko ng pangalawang energy drink. at least"
+      },
+      "choices": {
+        "0": {
+          "label": "mas maraming round, mas maraming oras bumawi",
+          "reply": "positive. susubukan ko. pulso ko hindi"
+        },
+        "1": {
+          "label": "dahan-dahan. walang hero play bago round 10",
+          "reply": "walang hero play bago 10. isusulat ko sa kamay ko"
+        }
+      }
+    },
+    "mapPoolOut": {
+      "context": "Binago ng liga ang map pool nito: tinanggal ang isang lumang paborito at pumasok ang bagong map. May kanya-kanyang map ang mga player, at masakit ang mawalan ng isa.",
+      "say": {
+        "0": "tinanggal nila mill sa pool",
+        "1": "pasok tuscan. mill lang na may sunset ang tuscan",
+        "2": "may spot ako sa mill. ang gandang spot"
+      },
+      "choices": {
+        "0": {
+          "label": "hanapin mo spot sa tuscan. andun yun",
+          "reply": "...ANDUN nga. medyo orange pero andun"
+        },
+        "1": {
+          "label": "bagong map, wala pang plano kahit sino. chance natin",
+          "reply": "totoo. pare-parehong ligaw lahat"
+        }
+      }
+    },
+    "smurfSuspect": {
+      "context": "May player ang {{vs}} na walang nakakakilala pero nagwala. Sa mas mababang division, pinagdududahan ng mga tao ang smurf (magagaling na player sa bagong pangalan). Kapag nag-report nang walang patunay, pwede kayong magmukhang pikon.",
+      "say": {
+        "0": "sino lurker nila",
+        "1": "ginawa account nung tuesday. 31 kills",
+        "2": "smurf. 100% smurf"
+      },
+      "choices": {
+        "0": {
+          "label": "i-report sa admins",
+          "reply": "* [league] Natanggap ang report. Pakipadala ang ebidensya."
+        },
+        "1": {
+          "label": "o magaling lang talaga. babawi tayo next time",
+          "reply": "sige. pero ililista ko pangalan nya"
+        },
+        "2": {
+          "label": "sabihin mo sa #find-a-scrim",
+          "reply": "sumasagot sila. magiging maganda to"
+        }
+      }
+    },
+    "wallhackHunch": {
+      "context": "Pangit ang gabi ni {{name}} at sa tingin niya may naka-wallhack sa {{vs}} (nakakakita sa likod ng pader). Noon, nasususpinde ang nag-aakusa sa publiko; ang tamang gawin ay tahimik na demo review.",
+      "say": {
+        "0": "pinre-fire ako ng player nila tagos sa box",
+        "1": "bawat round. parehong box",
+        "2": "walls. sure yan"
+      },
+      "choices": {
+        "0": {
+          "label": "send mo sakin demo, ako mag-file",
+          "reply": "sending. tick 4400, tingnan nyo crosshair nya"
+        },
+        "1": {
+          "label": "o tigilan mo pag-peek sa parehong box bawat round",
+          "reply": "...spot ko yung box"
+        },
+        "2": {
+          "label": "pangit na gabi. tulog ka na. isang match lang yan",
+          "reply": "ok. naka-walls pa rin sya sa tingin ko. tutulog na"
+        }
+      }
+    },
+    "screenshotRule": {
+      "context": "Gusto ng patakaran ng liga ng screenshot round: parehong team nasa gitna ng map bago ang bawat half, nakalabas ang scoreboard, para patunayan kung sino ang naglaro. Nakalimutan ng clan mo na i-upload ang mga ito matapos talunin ang {{vs}}.",
+      "say": {
+        "0": "[{{league}}] Kulang ang mga screenshot ng inyong match laban sa {{vs}}.",
+        "1": "[{{league}}] Mag-upload sa loob ng 24 oras, kung hindi ay maaaring baligtarin ang resulta."
+      },
+      "choices": {
+        "0": {
+          "label": "ina-upload na. sorry",
+          "reply": "[{{league}}] Natanggap. Kumpirmado ang resulta."
+        },
+        "1": {
+          "label": "patas kami nanalo. walang kwenta screenshots",
+          "reply": "[{{league}}] Patakaran ay patakaran. Binigyan ng warning ang inyong clan."
+        }
+      }
+    },
+    "customSkin": {
+      "context": "Gustong gumamit ni {{name}} ng custom AWP skin sa mga match ng liga. Default na model lang ang pinapayagan ng karamihan ng liga (pwedeng magtago ng player model ang matingkad na skin). Ligtas kapag hindi mo pinayagan; may panganib ng warning kapag hinayaan mo.",
+      "say": {
+        "0": "may bago akong awp skin",
+        "1": "gold. may apoy",
+        "2": "20% gumagaling ako dahil dito. science yan"
+      },
+      "choices": {
+        "0": {
+          "label": "sa pub lang. default sa liga",
+          "reply": "ok. hihintayin ako ng apoy"
+        },
+        "1": {
+          "label": "walang nagche-check ng skin. go",
+          "reply": "salamat daw sabi ng apoy"
+        }
+      }
+    },
+    "clanSpray": {
+      "context": "Gumawa si {{name}} ng spray ng logo ng clan. Spray ang paraan ng pagpirma sa isang server. Maliit na bagay na nagpaparamdam na iisang clan kayo.",
+      "say": {
+        "0": "ginawan ko tayo ng spray",
+        "1": "logo natin pero naka-shades"
+      },
+      "choices": {
+        "0": {
+          "label": "gamitin ng lahat. i-spray bawat site",
+          "reply": "* pinalitan ang topic: \"mag-spray ka o hindi ka parte ng clan\""
+        },
+        "1": {
+          "label": "ganda. tanggalin mo shades",
+          "reply": "shades na ang clan ngayon. sorry"
+        }
+      }
+    },
+    "pausedRound": {
+      "context": "Bawal ang pause sa mga unang patakaran ng liga: pwedeng mawalan ka ng round dahil sa pause. Nag-pause si {{name}} nang tumunog ang phone niya at sa tingin niya iyon ang nagpatalo sa match. Patas man o hindi, tatatak sa kanya ang sagot mo.",
+      "say": {
+        "0": "tungkol dun sa pause",
+        "1": "tumawag si mama. sa telepono sa bahay. di pwedeng HINDI sagutin ang telepono sa bahay",
+        "2": "sabi ng admins nabawasan tayo ng round dahil dun"
+      },
+      "choices": {
+        "0": {
+          "label": "bunutin ang telepono pag gabi ng match",
+          "reply": "binubunot na. iisipin nya patay na ko"
+        },
+        "1": {
+          "label": "hindi isang round nagpatalo satin. tayo",
+          "reply": "...salamat. bubunutin ko pa rin"
+        }
+      }
+    },
+    "dialUp": {
+      "context": "Kinansela ng magulang ni {{name}} ang broadband. Sa dial-up, mula 40 nagiging 250 ang ping at walang matamaan kahit sino. Pwedeng bayaran ng pondo ang isang buwan ng DSL.",
+      "say": {
+        "0": "bad news",
+        "1": "kinansela ng parents ko dsl. dumating report card ko",
+        "2": "naka-56k ako. naririnig ko yung internet"
+      },
+      "choices": {
+        "0": {
+          "label": "pondo magbabayad ng isang buwang dsl (${{cost}})",
+          "reply": "hero ka. mag-aaral din ako. konti"
+        },
+        "1": {
+          "label": "ayusin mo grades, balik dsl",
+          "reply": "ok. algebra vs dust2. panalo algebra this round"
+        },
+        "2": {
+          "label": "mas mahirap na difficulty lang ang ping 250",
+          "reply": "ako unang babaril ng tao mula sa nakaraan"
+        }
+      }
+    },
+    "newMouse": {
+      "context": "Off ang form ni {{name}} at sinisisi ang mouse. Totoong pinagtalunan noon ang ball mouse laban sa mga bagong optical. Mas pampataas ng morale kaysa pampagaling ng aim ang bagong mouse mula sa pondo.",
+      "say": {
+        "0": "mouse yan",
+        "1": "may buhok yung bola. nilinis ko, may dumating pang buhok",
+        "2": "di nagsi-skip yung bagong optical. sinasabi ko lang"
+      },
+      "choices": {
+        "0": {
+          "label": "pondo bibili ng optical (${{cost}})",
+          "reply": "wala nang buhok. bagong era"
+        },
+        "1": {
+          "label": "hindi mouse yan",
+          "reply": "medyo mouse din yan"
+        }
+      }
+    },
+    "crtOrLcd": {
+      "context": "Gustong palitan ni {{name}} ang malaking CRT niya ng manipis na LCD. Bilib na bilib ang mga player sa 100 Hz na CRT; nagsi-smear ang mga unang LCD. Kadalasang debate lang ito, pero may pakialam ang mga tao.",
+      "say": {
+        "0": "balak ko kumuha ng lcd",
+        "1": "flat. magkaka-SPACE mesa ko",
+        "2": "mas mabigat pa crt ko sakin"
+      },
+      "choices": {
+        "0": {
+          "label": "crt sa 100hz hanggang mamatay",
+          "reply": "sige. mas matagal pa yan mabubuhay satin lahat"
+        },
+        "1": {
+          "label": "bilhin mo. buff ang space sa mesa",
+          "reply": "yung ghosting... artistic. love ko"
+        }
+      }
+    },
+    "brokenMic": {
+      "context": "Nasira ang mic ng headset ni {{name}}, kaya tina-type ang mga call ngayong gabi. Late dumadating ang tina-type na call. Maaayos ito ng murang headset mula sa pondo.",
+      "say": {
+        "0": "namatay mic ko sa round 3",
+        "1": "labing-apat na beses ko tinype 'b'",
+        "2": "walang nagbasa. nakita ko kayong lahat nag-a"
+      },
+      "choices": {
+        "0": {
+          "label": "pondo bibili ng headset (${{cost}})",
+          "reply": "na-order na. may ilaw. maganda yung ilaw"
+        },
+        "1": {
+          "label": "tape-an mo muna",
+          "reply": "tine-tape na. parang nasa tunnel ako. b tunnel"
+        }
+      }
+    },
+    "shoutcastOffer": {
+      "context": "Gustong mag-commentate ng isang hobby caster sa match mo laban sa {{nextVs}} sa isang internet radio stream. Nagdala ng mga nakikinig at reputasyon ang mga cast noon, at kaunting pressure.",
+      "say": {
+        "0": "hi! nagso-shoutcast ako sa radio stream ko",
+        "1": "mga 200 nakikinig. minsan 210",
+        "2": "pwede ko i-cast next match nyo? tama ko bibigkasin pangalan nyo, promise"
+      },
+      "choices": {
+        "0": {
+          "label": "sige. bigkasin mo nang tama pangalan namin",
+          "reply": "magpa-practice ako. malakas. tuwang-tuwa roommate ko"
+        },
+        "1": {
+          "label": "wag na, mas magaling kami pag walang nanonood",
+          "reply": "gets. baka sa playoffs"
+        }
+      }
+    },
+    "ladderChallenge": {
+      "context": "Hinamon ka ng isang clan sa online ladder site ng ladder match: isang map sa server nila, pagkatapos mismo ng gabing ito. Side game ng scene ang mga ladder: may ranking, publiko, at puno ng trash talk. Nagpapalakas ng pangalan mo ang pagtanggap (at pagkapanalo); ayos lang kung hindi pansinin.",
+      "say": {
+        "0": "chinallenge namin clan nyo sa ladder site",
+        "1": "accept o takot kayo. yan rules"
+      },
+      "choices": {
+        "0": {
+          "label": "sige. isang map, ngayon na",
+          "reply": "gg. nauna na kayo samin sa ladder. rematch soon"
+        },
+        "1": {
+          "label": "busy kami sa liga",
+          "reply": "TAKOT. naka-note sa ladder"
+        }
+      }
+    },
+    "ventHostGone": {
+      "context": "Naglaho ang maliit na kumpanyang nagpaupa sa clan mo ng Vent server kasama ang buwang binayaran mo. Ganyan ang mga murang host. May gastos sa pondo ang bagong server; masisira ang komunikasyon kapag wala.",
+      "say": {
+        "0": "down vent",
+        "1": "picture na lang ng aso yung website ng host",
+        "2": "mukhang wala na sila. kasama pera natin. at yung aso"
+      },
+      "choices": {
+        "0": {
+          "label": "umupa sa totoong host (${{cost}})",
+          "reply": "naupahan na. may phone number to. nagri-ring"
+        },
+        "1": {
+          "label": "libreng teamspeak sa pc ng isa muna",
+          "reply": "volunteer pc ko. puro fan na lang laman"
+        }
+      }
+    },
+    "demoReview": {
+      "context": "Pinanood ni {{name}} ang demo ng dikit na talo sa {{vs}} at gusto niya ng review night. Gumaling ang mga clan na nanonood ng sarili nilang demo; ibig sabihin din nito na maririnig mo ang mga pagkakamali mo.",
+      "say": {
+        "0": "pinanood ko demo",
+        "1": "apat na round lang lamang nila sa {{map}}. apat",
+        "2": "review night bukas? magdala ng snacks. bawal balat-sibuyas"
+      },
+      "choices": {
+        "0": {
+          "label": "bukas. lahat sa vent",
+          "reply": "magdadala ako laser pointer. para sa screen"
+        },
+        "1": {
+          "label": "alam na natin mali. next match na",
+          "reply": "ok. ipo-post ko na lang mga timestamp sa topic"
+        }
+      }
+    },
+    "clanSplitRumor": {
+      "context": "May thread sa forum na nagsasabing malapit nang mabuwag ang clan mo. Ang ganitong tsismis ang tumapos sa totoong mga clan nang magsimulang maniwala ang mga tao. Ang sagot mo ang magtatakda ng mood sa channel.",
+      "say": {
+        "0": "may thread na nagsasabing mabubuwag na tayo",
+        "1": "may nagsasabi dalawa satin sumali na sa ibang clan",
+        "2": "chineck ko. nandito tayong lahat. ata"
+      },
+      "choices": {
+        "0": {
+          "label": "i-post ang roster. wala tayong pupuntahan",
+          "reply": "posted. naka-lock na thread. tapos drama"
+        },
+        "1": {
+          "label": "hayaan mo sila. sa sunday tayo sasagot",
+          "label_off": "hayaan mo sila. next season tayo sasagot",
+          "reply": "* pinalitan ang topic: \"HINDI TAYO MABUBUWAG (natatalo lang tayo, iba yun)\""
+        },
+        "2": {
+          "label": "may nag-iisip ba talaga nun?",
+          "reply": "...matagal na walang nagsalita"
+        }
+      }
+    },
+    "abroadScrim": {
+      "context": "Gusto ng isang clan mula sa ibang bansa ng scrim. Pangit ang ping para sa isang side, pero nakakapagpakilala ng pangalan mo ang scrim sa ibang region.",
+      "say": {
+        "0": "hallo from germany. scrim? 5on5 dust2",
+        "1": "we have 120 ping to you. we are used to it. we suffer gut"
+      },
+      "choices": {
+        "0": {
+          "label": "server nyo o samin, kayo pumili",
+          "reply": "you are kind. our server. this time you suffer"
+        },
+        "1": {
+          "label": "sobrang taas ng ping, sorry",
+          "reply": "ok. maybe at the big lan someday"
+        }
+      }
+    },
+    "lunchBet": {
+      "context": "Ipinusta ni {{name}} ang baon niya na tatalunin ng clan ang {{nextVs}} sa susunod na linggo. Kapag may maliit na pusta, mas mahalaga sa kanya ang match.",
+      "say": {
+        "0": "pinusta ko baon ko sa kaklase ko na tatalunin natin {{nextVs}}",
+        "1": "isang linggong baon",
+        "2": "kaya kailangan natin manalo o gugutumin ako"
+      },
+      "choices": {
+        "0": {
+          "label": "papakainin ka namin. promise",
+          "reply": "aasahan ko yan. pati tiyan ko"
+        },
+        "1": {
+          "label": "wag ka pumusta samin. kahit kailan",
+          "reply": "wow. confidence. noted"
+        }
+      }
+    },
+    "bootcamp": {
+      "context": "Gusto ni {{name}} ng bootcamp bago ang playoffs: isang weekend sa iisang kwarto, buong araw na practice. Ganito naghahanda ang pinakamagagaling na clan. Sa pondo manggagaling ang pagkain at gas.",
+      "say": {
+        "0": "malapit na playoffs",
+        "1": "bootcamp sa bahay. friday hanggang sunday",
+        "2": "kailangan natin $30 pangkain o cereal ko kakainin natin. lahat"
+      },
+      "choices": {
+        "0": {
+          "label": "go. pondo magbabayad (${{cost}})",
+          "reply": "* pinalitan ang topic: \"BOOTCAMP FRI. magdala ng unan. at cfg\""
+        },
+        "1": {
+          "label": "sapat na online practice",
+          "reply": "ok. ligtas ang cereal"
+        }
+      }
+    },
+    "betaStories": {
+      "context": "Nagkukuwento na naman si {{name}} tungkol sa beta: ang lumang panahon ng mod. Umiikot ang mata ng mga mas batang player, pero walang bayad ang makinig.",
+      "say": {
+        "0": "nung beta 5 pwede ka bumili ng deagle tapos one shot mga tao",
+        "1": "tsaka walang texture mga map. imagination lang gamit namin",
+        "2": "mga bata ngayon, gumagana na netcode"
+      },
+      "choices": {
+        "0": {
+          "label": "ikwento mo ulit yung cs_siege",
+          "reply": "ok so 1999. isipin nyo"
+        },
+        "1": {
+          "label": "ok lolo",
+          "reply": "...24 pa lang ako. ganito nagsisimula"
+        }
+      }
+    },
+    "smokeGuide": {
+      "context": "Gumawa si {{name}} ng grenade guide para sa {{map}} at gusto niyang i-post ito sa forum ng scene. Nakilala ang mga player dahil sa guide; ipinapakita rin nito sa ibang clan ang mga smoke mo.",
+      "say": {
+        "0": "gumawa ako smoke guide para sa {{map}}",
+        "1": "17 screenshot. san tatayo, san aasinta, kelan tatalon"
+      },
+      "choices": {
+        "0": {
+          "label": "i-post mo. lagyan ng pangalan ng clan",
+          "reply": "posted. may nag-'thx m8' na agad"
+        },
+        "1": {
+          "label": "satin lang yan. lamang natin yan",
+          "reply": "ok. secret guide. nasa private forum"
+        }
+      }
+    },
+    "tagDebate": {
+      "context": "Gusto ni {{name}} ng mas astig na tag ng clan kaysa sa {{tag}}. Walang katapusan ang debate sa tag. Walang masama rito; ang sagot mo lang ang magsasabi kung gaano mo sineseryoso ang mga idea niya.",
+      "say": {
+        "0": "boring tag natin",
+        "1": "eh kung xXx{{tag}}xXx",
+        "2": "o kaya ~*{{tag}}*~. kumikinang"
+      },
+      "choices": {
+        "0": {
+          "label": "kinang para sa isang gabi lang",
+          "reply": "di yan makakalimutan ng server"
+        },
+        "1": {
+          "label": "walang galaw ang tag",
+          "reply": "ok. sa puso ko na lang ang kinang"
+        }
+      }
+    },
+    "teamLanCafe": {
+      "context": "Gusto ni {{name}} na sabay maglaro ang clan sa match next week mula sa isang comshop, limang PC na magkakatabi. Nakakatulong sa comms ang paglalaro sa iisang kwarto; may gastos sa pondo ang oras sa comshop.",
+      "say": {
+        "0": "idea",
+        "1": "next match sa comshop tayo lahat. lima magkakatabi",
+        "2": "may discount daw sabi ng may-ari. $20 buong gabi"
+      },
+      "choices": {
+        "0": {
+          "label": "i-book na (${{cost}})",
+          "reply": "booked. pc 7 hanggang 11. may sticky key yung 9. akin yun"
+        },
+        "1": {
+          "label": "sa bahay maglalaro lahat",
+          "reply": "ok. malungkot pero tipid"
+        }
+      }
+    },
+    "ircBanned": {
+      "context": "Na-ban si {{name}} sa IRC channel ng liga dahil sa flooding. Doon pinag-uusapan ang oras ng match at mga dispute, kaya kailangang ibang tao muna ang magbantay doon.",
+      "say": {
+        "0": "so banned ako sa #league",
+        "1": "nag-paste ako ng 300 line na ascii dragon",
+        "2": "maganda naman yung dragon"
+      },
+      "choices": {
+        "0": {
+          "label": "sasabihan ko ops na i-unban ka. wala nang dragon",
+          "reply": "wala nang dragon. baka maliit na butiki lang"
+        },
+        "1": {
+          "label": "tiisin mo ban. deserve mo yan",
+          "reply": "tama. buhay pa rin dragon sa puso ko"
+        }
+      }
+    },
+    "blowoutWin": {
+      "context": "Dinurog ng clan mo ang {{vs}} {{us}}-{{them}} at si {{name}} ang nanguna na may {{k}} kill. Masarap sa pakiramdam ang blowout; ang pag-uusap mo rito ang magpapasya kung mananatiling gutom ang clan o magiging kampante.",
+      "say": {
+        "0": "{{us}}-{{them}}",
+        "1": "parang naka-off monitor ng {{vs}} habang naglalaro",
+        "2": "{{k}} kills. gusto ko yan sa lapida ko"
+      },
+      "choices": {
+        "0": {
+          "label": "clinic yun. i-screenshot nyo",
+          "reply": "desktop background ko na"
+        },
+        "1": {
+          "label": "parehong puntos lang ng 16-14. wag kampante",
+          "reply": "yes coach. isusulat ko sa kamay"
+        },
+        "2": {
+          "label": "i-post ang score sa channel nila",
+          "reply": "posted. na-ban tayo sa channel nila. sulit"
+        }
+      }
+    },
+    "blowoutLoss": {
+      "context": "Dinurog ng {{vs}} ang clan mo {{us}}-{{them}}. Pagkatapos ng ganitong gabi, bumababa ang morale, at natitilt at natatalo sa clutch ang mga bot na mababa ang morale. Ang sasabihin mo ngayon ang magtatakda ng mood ng linggo.",
+      "say": {
+        "0": "{{us}}-{{them}}",
+        "1": "mas dikit pa laban ko sa bots na easy",
+        "2": "ok ano nangyari. seryoso"
+      },
+      "choices": {
+        "0": {
+          "label": "pangit na gabi. i-delete ang demo tapos move on",
+          "reply": "deleted na demo. pati sa puso ko"
+        },
+        "1": {
+          "label": "balik basics. default plans, i-trade bawat kill",
+          "reply": "basics. kaya ko basics. siguro"
+        },
+        "2": {
+          "label": "nakakahiya yun. tayong lahat",
+          "reply": "* {{name}} ay AFK: 'pinag-iisipan ang buhay'"
+        }
+      }
+    },
+    "oneRoundAway": {
+      "context": "Natalo kayo nang {{us}}-{{them}}, isa o dalawang round na lang sana panalo na. {{od}} beses na unang namatay si {{name}} ngayong gabi at dinadamdam niya ito. Pinakamasakit ang dikit na talo; kaya ng sagot mo na gawin itong gasolina o sisihan.",
+      "say": {
+        "0": "{{us}}-{{them}}",
+        "1": "{{od}} beses ako unang namatay. binilang ko",
+        "2": "kung nabuhay ako kahit sa isa dun panalo tayo. alam ko yun"
+      },
+      "choices": {
+        "0": {
+          "label": "pang-team ang dikit na laban. sabay tayong natalo",
+          "reply": "ok. pero binibilang ko pa rin"
+        },
+        "1": {
+          "label": "dahan dahan. hintayin mo flash bago ka mag peek",
+          "reply": "flash muna. isusulat ko sa monitor gamit pentel pen"
+        },
+        "2": {
+          "label": "oo. ikaw nagpatalo satin dun",
+          "reply": "...ayos. salamat ha"
+        }
+      }
+    },
+    "overtimeWin": {
+      "context": "Nanalo kayo nang {{us}}-{{them}} sa overtime (tig-tatlong round bawat half na may $10,000 bawat isa, kaya lahat bumibili ng lahat). Pinagbubuklod ng panalo sa overtime ang clan; magandang pagkakataon ito para iangat ang lahat.",
+      "say": {
+        "0": "OVERTIME. NANALO TAYO SA OVERTIME",
+        "1": "rinig ng kapitbahay lahat"
+      },
+      "choices": {
+        "0": {
+          "label": "pinakamagandang gabi ng season. lahat ginawa trabaho nila",
+          "reply": "* pinalitan ang topic: \"mga hari ng overtime\""
+        },
+        "1": {
+          "label": "ayos. sa susunod manalo naman tayo nang walang overtime",
+          "reply": "san saya dun"
+        }
+      }
+    },
+    "overtimeLoss": {
+      "context": "Nanalo ang {{vs}} sa overtime, {{us}}-{{them}}. Pinakamasakit na klase ng talo ang matalo pagkatapos ng 30 pataas na round; bababa ang morale maliban kung may magpapalakas ng loob ng clan.",
+      "say": {
+        "0": "{{us}}-{{them}} sa overtime",
+        "1": "hihiga muna ko sa sahig saglit",
+        "2": "gisingin nyo ko pag practice na"
+      },
+      "choices": {
+        "0": {
+          "label": "dinala natin sila sa overtime. growth yan",
+          "reply": "growth. sige. galing sa sahig"
+        },
+        "1": {
+          "label": "pondo bibili ng pizza sa susunod na practice ($15)",
+          "reply": "nakakagaling ang pizza. science yan"
+        },
+        "2": {
+          "label": "nag-choke tayo. tanggapin natin",
+          "reply": "tanggap ko na. nasa sahig pa rin"
+        }
+      }
+    },
+    "pistolKing": {
+      "context": "Nanalo kayo sa parehong pistol round ngayong gabi. Ang pistol round ang nagse-set up ng pera para sa susunod na dalawa o tatlong round, kaya mas malaki ang epekto nila kaysa sa itsura. Gusto ni {{name}} ang credit.",
+      "say": {
+        "0": "dalawang pistol. dalawa",
+        "1": "glock lord. sabihin mo"
+      },
+      "choices": {
+        "0": {
+          "label": "glock lord. official na",
+          "reply": "* {{name}} ay kilala na ngayon bilang {{name}}|glocklord"
+        },
+        "1": {
+          "label": "yung usp ang gumawa. tinutok mo lang",
+          "reply": "usp KO yun"
+        }
+      }
+    },
+    "pistolsLost": {
+      "context": "Natalo kayo sa parehong pistol round ngayong gabi, at kadalasan bawat isa ay nagpapatalo rin ng susunod na isa o dalawang round. Gusto ni {{name}} ng gabi ng practice sa pistol.",
+      "say": {
+        "0": "0 sa 2 sa pistol",
+        "1": "parang anim na round binigay natin nang libre",
+        "2": "pistol practice sa wednesday?"
+      },
+      "choices": {
+        "0": {
+          "label": "oo. pistol lang sa wednesday",
+          "reply": "labas deagle. dadalhin ko mga aim map"
+        },
+        "1": {
+          "label": "tsambahan lang ang pistol. skip na",
+          "reply": "tsambang lagi nating talo"
+        }
+      }
+    },
+    "aceNight": {
+      "context": "May naka-ace sa clan mo ngayong gabi: pinatay ng iisang player ang limang kalaban. Ilang linggong pinag-uusapan ang ace, at kapag pinagdiwang mo ito, tumataas ang morale ng lahat.",
+      "say": {
+        "0": "ACE YUN",
+        "1": "lima. LIMA. binilang ko sa daliri",
+        "2": "may mag-clip nyan para sa frag movie"
+      },
+      "choices": {
+        "0": {
+          "label": "i-clip. ilalagay natin sa site",
+          "reply": "ina-upload sa 4 kb/s. kita tayo sa thursday"
+        },
+        "1": {
+          "label": "bayaran natin totoong video hosting ($10)",
+          "reply": "naka-host na. 3 views. dalawa ako"
+        }
+      }
+    },
+    "gotAced": {
+      "context": "May player ng {{vs}} na nag-ace sa inyo ngayong gabi: pinatay kayong lima ng iisang player sa isang round. Masakit, at nasa highlight reel nila ito nang ilang taon.",
+      "say": {
+        "0": "na-ace tayo",
+        "1": "ako yung panglima. nasa frag movie nila ko habambuhay"
+      },
+      "choices": {
+        "0": {
+          "label": "lahat naa-ace. alam na natin pwesto nila",
+          "reply": "...ok. medyo nakatulong"
+        },
+        "1": {
+          "label": "hindi na mauulit. i-stack natin yung site na yun next time",
+          "reply": "stack. tatayo ko sa likod ng lahat"
+        }
+      }
+    },
+    "clutchMachine": {
+      "context": "{{clutch}} clutch ang naipanalo ni {{name}} ngayong gabi (huling buhay, pero naipanalo pa rin ang round). Binabago ng clutch ang takbo ng match, at nagpapalakas ng kumpiyansa ang papuri.",
+      "say": {
+        "0": "{{clutch}} clutch btw",
+        "1": "hindi naman sa may nagbibilang. ako lang"
+      },
+      "choices": {
+        "0": {
+          "label": "yelo sa ugat. grabe",
+          "reply": "yelo. lamig. parang aircon ng comshop"
+        },
+        "1": {
+          "label": "galing ng clutch. ngayon wag ka nang laging huling buhay",
+          "reply": "bastos. pero tama. bastos"
+        },
+        "2": {
+          "label": "masaya ang clutch. mas maganda ang trade",
+          "reply": "walang trade sa frag movie"
+        }
+      }
+    },
+    "theirClutches": {
+      "context": "Ilang round ang naipanalo ng {{vs}} kahit isa na lang ang buhay sa kanila. Kapag natalo sa 4v1 o 3v1, kadalasan walang nag-trade at kanya-kanyang pasok ang lahat.",
+      "say": {
+        "0": "natalo tayo sa mga round na LAMANG tayo",
+        "1": "4v1. APAT laban sa ISA",
+        "2": "sino pumapasok mag-isa sa 4v1"
+      },
+      "choices": {
+        "0": {
+          "label": "bagong rule: pag lamang tayo ng tao, sabay tayong papasok",
+          "reply": "sabay. parang pamilya. pamilyang mabagal"
+        },
+        "1": {
+          "label": "lahat naghahabol ng kill. halata",
+          "reply": "...oo nga"
+        }
+      }
+    },
+    "winStreak": {
+      "context": "{{streak}} sunod-sunod na panalo na. Pinapataas ng streak ang morale, pero nagiging pabaya rin sa practice ang mga clan na sunod-sunod ang panalo.",
+      "say": {
+        "0": "{{streak}} sunod-sunod",
+        "1": "magaling na ba tayo? as in magaling talaga?",
+        "2": "tanong lang para sa ego ko"
+      },
+      "choices": {
+        "0": {
+          "label": "magaling tayo. ituloy lang",
+          "reply": "busog na ego. salamat"
+        },
+        "1": {
+          "label": "magaling tayo hangga't hindi tayo tumitigil",
+          "reply": "lalim. isusulat ko sa pader katabi ng frag list"
+        }
+      }
+    },
+    "streakFive": {
+      "context": "{{streak}} sunod-sunod na panalo. Pinag-uusapan na ng mga tao sa {{league}} ang clan mo. Ang asta mo sa forum ang huhubog sa reputasyon mo.",
+      "say": {
+        "0": "{{streak}} diretso",
+        "1": "may gumawa ng thread tungkol satin. mabait naman this time",
+        "2": "first time nangyari yun"
+      },
+      "choices": {
+        "0": {
+          "label": "mag-reply sa thread. classy lang",
+          "reply": "nag-post ako 'gg sa lahat ng nakalaban namin'. 40 replies"
+        },
+        "1": {
+          "label": "reply 'nagsisimula pa lang kami'",
+          "reply": "na-post. tatlong clan gusto na tayong i-scrim. para patayin tayo"
+        },
+        "2": {
+          "label": "wag mag-post. resulta na lang magsasalita",
+          "reply": "misteryoso. gusto ko yan"
+        }
+      }
+    },
+    "lastPlace": {
+      "context": "Huli kayo sa {{league}}. Kapag huli kayong natapos, pwede kayong bumaba ng division, at kailangan ng clan na nasa ilalim ng dahilan para patuloy na maniwala.",
+      "say": {
+        "0": "kulelat tayo",
+        "1": "nag-scroll ako pababa sa table. pababa pa. ayun tayo",
+        "2": "may idea kayo?"
+      },
+      "choices": {
+        "0": {
+          "label": "bagong plans ngayong linggo. aayusin ko ulit ang playbook",
+          "reply": "fresh start. gusto ko yan"
+        },
+        "1": {
+          "label": "isang panalo na lang nasa gitna na tayo. isa",
+          "reply": "isang panalo. kaya ko bilangin hanggang isa"
+        },
+        "2": {
+          "label": "totoo lang, deserve natin maging huli",
+          "reply": "* {{name}} ay umalis sa #clan... at sumali ulit. sakit nun"
+        }
+      }
+    },
+    "midTable": {
+      "context": "Ika-{{place}} kayo sa {{clans}} clan: masyadong malayo sa taas para manalo sa liga, ligtas naman sa ilalim. Sa mga linggong nasa gitna ng table nawawala ang gana.",
+      "say": {
+        "0": "ika-{{place}}",
+        "1": "hindi maganda, hindi pangit. andun lang",
+        "2": "parang kotseng beige"
+      },
+      "choices": {
+        "0": {
+          "label": "gamitin natin ang mga linggo. mag-test ng plans para next season",
+          "reply": "lab season. magdadala ko goggles"
+        },
+        "1": {
+          "label": "ikaw bahala: ikaw pumili ng ipa-practice natin",
+          "reply": "inferno. lagi namang inferno"
+        },
+        "2": {
+          "label": "baka mid clan lang talaga tayo",
+          "reply": "confirmed beige"
+        }
+      }
+    },
+    "promotionRace": {
+      "context": "Nasa top two kayo sa huling bahagi ng season. Kapag mataas ang pwesto ninyo sa dulo at umabante kayo sa playoffs, pwede kayong umakyat mula sa {{division}}. Nakakatulong ang pressure sa ibang player at nakakasira naman sa iba.",
+      "say": {
+        "0": "top two. patapos na season",
+        "1": "pag naipanalo natin lahat aakyat tayo",
+        "2": "never pa ko umakyat kahit saan. kahit sa hagdan"
+      },
+      "choices": {
+        "0": {
+          "label": "ipanalo lahat. isa-isang match lang",
+          "reply": "isa-isa. parang baitang"
+        },
+        "1": {
+          "label": "advance celebration pizza, sagot ng pondo ($20)",
+          "reply": "pre-celebration pizza. tapang ah"
+        },
+        "2": {
+          "label": "wag nyo pag-usapan. malas",
+          "reply": "* {{name}} ay kumakatok sa mesa nang tatlong beses"
+        }
+      }
+    },
+    "relegationFear": {
+      "context": "Malapit na kayo sa ilalim ng {{division}}, at pwedeng bumaba ng isang division ang mga huling clan. Nag-aalala si {{name}} at diretsahan kang tinatanong.",
+      "say": {
+        "0": "bababa ba tayo?",
+        "1": "hindi ako umakyat palabas ng open para bumalik lang",
+        "2": "totoo lang ha"
+      },
+      "choices": {
+        "0": {
+          "label": "hindi kung mananalo tayo sa dalawa sa huling tatlo",
+          "reply": "dalawa sa tatlo. ok. kaya ko yung math na yan"
+        },
+        "1": {
+          "label": "kung bumaba tayo, aakyat ulit tayo. sabay-sabay",
+          "reply": "sabay-sabay. sige"
+        },
+        "2": {
+          "label": "baka. galingan nyo at hindi mangyayari",
+          "reply": "...noted"
+        }
+      }
+    },
+    "invitePressure": {
+      "context": "Nasa {{division}} kayo, ang pinakamataas na division. Lahat ng clan dito may sponsor, website na may forum, at dahilan para talunin kayo. Kasama ang pressure.",
+      "say": {
+        "0": "invite division. nakaabot tayo",
+        "1": "yung ibang clan may mousepad na may sarili nilang logo",
+        "2": "tayo may sticky note"
+      },
+      "choices": {
+        "0": {
+          "label": "sagot ng pondo ang totoong mousepad na may logo ($40)",
+          "reply": "mousepad na may logo. iiyak ako"
+        },
+        "1": {
+          "label": "tatalunin natin sila gamit sticky note. yan ang trip natin",
+          "reply": "sticky note clan. underdog habambuhay"
+        }
+      }
+    },
+    "openSmurfs": {
+      "context": "Dinurog kayo ng {{vs}} sa Open, ang pinakamababang division. Minsan gumagawa ng bagong clan ang mas magagaling na player para mag-farm ng madaling panalo dito sa baba (smurfing). Nakakabawas ng reputasyon ang pagrereklamo sa publiko; malinis ang pangalan mo kapag hinayaan mo na lang.",
+      "say": {
+        "0": "smurf yang {{vs}}. 100%",
+        "1": "tatlo sa kanila pare-pareho crosshair config",
+        "2": "walang baguhan na ganun kagaling"
+      },
+      "choices": {
+        "0": {
+          "label": "i-post sa forum ng liga",
+          "reply": "na-post ang thread. 'SMURFS??' sa title"
+        },
+        "1": {
+          "label": "hayaan na. sa Main na lang tayo magkita",
+          "reply": "main. sige. pagkatapos ko manalo sa lotto"
+        }
+      }
+    },
+    "playoffPush": {
+      "context": "Patapos na ang season at pasok kayo sa playoffs. Ang susunod na match, laban sa {{nextVs}}, ang pwedeng magpasya. Kadalasang nagdadagdag ng extra na practice night ang mga clan na nasa ganitong pwesto.",
+      "say": {
+        "0": "andyan na playoffs",
+        "1": "{{nextVs}} next",
+        "2": "extra practice ngayong linggo?"
+      },
+      "choices": {
+        "0": {
+          "label": "extra na gabi. lahat sa vent ng 8",
+          "reply": "vent ng 8. naka-alarm na"
+        },
+        "1": {
+          "label": "magpahinga kayo. nagawa na natin trabaho",
+          "reply": "nagpapahinga. nang todo"
+        }
+      }
+    },
+    "cupRun": {
+      "context": "Pinatalsik ninyo ang {{vs}} sa cup. Maikli at magulo ang mga cup, at nagdadala ng reputasyon at manonood ang magandang takbo.",
+      "say": {
+        "0": "cup run baby",
+        "1": "ilang round pa bago tayo manalo ng makintab"
+      },
+      "choices": {
+        "0": {
+          "label": "i-post ang bracket sa site",
+          "reply": "na-post bracket. naka-BOLD pangalan natin"
+        },
+        "1": {
+          "label": "isa-isang game lang",
+          "reply": "boring. tama. boring"
+        }
+      }
+    },
+    "cupExit": {
+      "context": "Pinatalsik kayo ng {{vs}} sa cup. Walang epekto ito sa table ng liga, pero personal ang dating nito kay {{name}}.",
+      "say": {
+        "0": "laglag sa cup",
+        "1": "gustong-gusto ko pa naman yung trophy gif para sa site"
+      },
+      "choices": {
+        "0": {
+          "label": "may ibang cup next month",
+          "reply": "ok. gagawin ko pa rin gif. just in case"
+        },
+        "1": {
+          "label": "practice lang na may bracket ang cup",
+          "reply": "...practice. ok"
+        }
+      }
+    },
+    "lanWin": {
+      "context": "Tinalo ninyo ang {{vs}} sa LAN. Mas malaki ang dating ng panalo nang harapan: totoong crowd, totoong kamayan, walang palusot na lag.",
+      "say": {
+        "0": "nanalo tayo sa LAN",
+        "1": "may taga ibang team nagtanong ng sensitivity ko",
+        "2": "sinabi ko. tapos nakalimutan ko na kung ano"
+      },
+      "choices": {
+        "0": {
+          "label": "team dinner, sagot ng pondo ($20)",
+          "reply": "jollibee. pinaka-professional na jollibee"
+        },
+        "1": {
+          "label": "kamayan nyo sila. napapansin ng tao",
+          "reply": "nakipagkamay na. mahigpit. professional"
+        }
+      }
+    },
+    "lanLoss": {
+      "context": "Tinalo kayo ng {{vs}} sa LAN. Mas masakit matalo nang harapan, pagkatapos ng biyahe at gastos; tahimik ang kwarto sa hotel mamayang gabi.",
+      "say": {
+        "0": "bumiyahe pa tayo dito para matalo",
+        "1": "well. nag-drive. sa kotse ko",
+        "2": "anyway may pool ang hotel"
+      },
+      "choices": {
+        "0": {
+          "label": "pool. ngayon na. hindi natin sasayangin ang biyahe",
+          "reply": "cannonball contest. record ng clan"
+        },
+        "1": {
+          "label": "demo review sa kwarto. sampung minuto, tapos pool",
+          "reply": "sampung minuto. tinatiming ko"
+        }
+      }
+    },
+    "derbyWin": {
+      "context": "Tinalo ninyo ang {{vs}}, ang mga karibal ninyo. Mas mahalaga sa clan ang panalo laban sa karibal; ang ingay ng pagdiwang ninyo ang magpapasya kung iinit o lalamig ang rivalry.",
+      "say": {
+        "0": "tinalo natin {{vs}}",
+        "1": "gusto ko to sa t-shirt"
+      },
+      "choices": {
+        "0": {
+          "label": "i-post ang scoreboard sa #find-a-scrim",
+          "reply": "na-post. nagta-type sila. ang dami nilang tina-type"
+        },
+        "1": {
+          "label": "mag-gg at totohanin",
+          "reply": "nag-gg na. classy. labag sa loob ko bawat segundo"
+        }
+      }
+    },
+    "derbyLoss": {
+      "context": "Natalo kayo sa {{vs}}, ang mga karibal ninyo. Hindi sila matiis ni {{name}}, at personal ito.",
+      "say": {
+        "0": "sa dinami-rami ng clan. {{vs}} pa",
+        "1": "nag-type sila 'ez' bago pa mag-load ang scoreboard",
+        "2": "ayoko na dito"
+      },
+      "choices": {
+        "0": {
+          "label": "next time talo sila satin. promise",
+          "reply": "aasahan ko yan"
+        },
+        "1": {
+          "label": "laro lang yan. wag pansinin ang 'ez'",
+          "reply": "ez lang sayo sabihin. literal"
+        }
+      }
+    },
+    "rivalDm": {
+      "context": "Nagme-message sa iyo si {{name}} ng {{newClan}}, isa sa mga karibal mo. Kahit ano ang sabihin mo, ise-screenshot at ikakalat: kaya nitong painitin o palamigin ang rivalry.",
+      "say": {
+        "0": "balita ko nagpa-practice kayo",
+        "1": "cute"
+      },
+      "choices": {
+        "0": {
+          "label": "kita tayo sa server",
+          "reply": "magdala kayo ng ringer. dalawa kailangan nyo"
+        },
+        "1": {
+          "label": "good luck ngayong season. seryoso",
+          "reply": "...thanks? weird. ok"
+        }
+      }
+    },
+    "rivalCurse": {
+      "context": "Tinalo kayo ng {{vs}} sa bawat pagkikita ninyo. Pumapasok sa isip ng mga player ang ganitong record, at malaking bagay kapag nabasag ito.",
+      "say": {
+        "0": "0 panalo, lahat talo laban sa {{vs}}",
+        "1": "parang nasa isip ko na sila",
+        "2": "nasa isip ko talaga sila. libreng upa"
+      },
+      "choices": {
+        "0": {
+          "label": "gagawa tayo ng plan para sa kanila lang",
+          "reply": "buong plan. para sa kanila. personalan"
+        },
+        "1": {
+          "label": "clan lang sila. wag nyo silang bigyan ng ganyang power",
+          "reply": "...ok. babawiin ko na isip ko"
+        }
+      }
+    },
+    "rivalScrimAsk": {
+      "context": "Humihingi ng scrim sa publiko si {{name}} ng {{newClan}}, isang karibal na clan. Noong panahong iyon, ang pag-scrim sa karibal ay pagpapakita ng plans ninyo; kapag tumanggi ka, pwede kang magmukhang takot.",
+      "say": {
+        "0": "scrim mamaya? 5v5 server nyo",
+        "1": "unless takot kayo lol"
+      },
+      "choices": {
+        "0": {
+          "label": "hindi kami nags-scrim ng karibal. kita tayo sa liga",
+          "reply": "takot. noted. na-screenshot"
+        },
+        "1": {
+          "label": "pagkatapos ng season, for fun",
+          "reply": "for fun? weird. ok"
+        }
+      }
+    },
+    "kickedSeesLoss": {
+      "context": "Nakita ni {{name}}, na umalis sa clan mo nang may sama ng loob at naglalaro na ngayon para sa {{newClan}}, ang talo ninyo na {{us}}-{{them}}. Kapag sumagot ka, buhay ang away; kapag tumahimik ka, lalamig ito.",
+      "say": {
+        "0": "{{us}}-{{them}} lol",
+        "1": "sayang. dati may magaling kayong entry"
+      },
+      "choices": {
+        "0": {
+          "label": "ayos kami. kumusta naman ang bench mo",
+          "reply": "lol. kita tayo sa liga"
+        },
+        "1": {
+          "label": "i-seen lang",
+          "reply": "* {{name}} ay AFK: 'busy sa pagiging tama'"
+        }
+      }
+    },
+    "theirStarRespect": {
+      "context": "Nagme-message sa iyo si {{name}}, ang pinakamagaling na player ng {{vs}} ngayong gabi ({{k}} kill), pagkatapos ng talo nila. Ang sagot mo ang magpapasya kung paano titingnan ng clan nila ang clan mo.",
+      "say": {
+        "0": "gg. mas maayos kayo mag-trade kaysa samin",
+        "1": "walang nagawa {{k}} kills ko lol"
+      },
+      "choices": {
+        "0": {
+          "label": "ikaw pinakamagaling sa server",
+          "reply": "thx. sabihin mo sa awper nyo babalikan ko siya"
+        },
+        "1": {
+          "label": "{{k}} kills tapos talo. sakit nun",
+          "reply": "wow. ok. kita next season"
+        }
+      }
+    },
+    "lagExcuse": {
+      "context": "Sinisisi ng {{vs}} ang lag sa talo nila na {{us}}-{{them}}, sa publiko, sa #find-a-scrim. Kapag sumagot ka, pwede kang magmukhang classy o magsimula ng away.",
+      "say": {
+        "0": "<{{vs}}> {{them}}-{{us}} sa server na 200 ping. sige. galing nyo guys",
+        "1": "<{{vs}}> rematch sa totoong server or hindi bilang"
+      },
+      "choices": {
+        "0": {
+          "label": "gg. laro tayo sa server nyo kahit kailan",
+          "reply": "<{{vs}}> ...ok. siguro. tingnan natin"
+        },
+        "1": {
+          "label": "walang ping column ang scoreboard",
+          "reply": "<{{vs}}> meron kaya pero sige"
+        },
+        "2": {
+          "label": "dedmahin",
+          "reply": "<{{vs}}> hello?? may tao ba??"
+        }
+      }
+    },
+    "theyTypedEz": {
+      "context": "Ipinagdiriwang ng {{vs}} ang panalo nila na {{them}}-{{us}} sa #find-a-scrim gamit ang isang 'ez'. Kapag sumagot ka, binibigyan mo sila ng pansin; ang pananahimik ang classy na galaw.",
+      "say": {
+        "0": "<{{vs}}> {{them}}-{{us}}. ez",
+        "1": "<{{vs}}> libreng panalo totoo lang"
+      },
+      "choices": {
+        "0": {
+          "label": "ez hanggang rematch",
+          "reply": "<{{vs}}> lol tingnan natin"
+        },
+        "1": {
+          "label": "gg",
+          "reply": "<{{vs}}> ...gg"
+        }
+      }
+    },
+    "lateStart": {
+      "context": "Sabi ng mga admin ng {{league}}, 20 minutong late nagsimula ang match ninyo laban sa {{vs}}. Noong panahong iyon, may warning ang late na simula, at napupunta sa record ng clan ang mga warning. Madaling umamin; nakakabawas ng reputasyon ang pakikipagtalo.",
+      "say": {
+        "0": "[{{league}}] Nagsimula ang inyong match laban sa {{vs}} nang 20 minuto pagkatapos ng nakatakdang oras.",
+        "1": "[{{league}}] Ito ay isang warning. Itatala sa record ng clan ang mga paulit-ulit na warning."
+      },
+      "choices": {
+        "0": {
+          "label": "kasalanan namin. hindi na mauulit",
+          "reply": "[{{league}}] Naitala. Salamat sa mabilis na sagot."
+        },
+        "1": {
+          "label": "{{vs}} ang late, hindi kami",
+          "reply": "[{{league}}] Iba ang sinasabi ng demo. Mananatili ang warning."
+        },
+        "2": {
+          "label": "ibibili ng pondo ng bagong router yung pinakamabagal natin ($10)",
+          "reply": "[{{league}}] Hindi na namin kailangang malaman iyan. Naitala ang warning."
+        }
+      }
+    },
+    "mapOfTheWeek": {
+      "context": "Ipinost ng {{league}} ang map sa susunod na linggo: {{nextMap}}. Handang dumarating ang mga clan na nae-excite sa map; ang iba, bahala na.",
+      "say": {
+        "0": "[{{league}}] Map sa susunod na linggo: {{nextMap}}",
+        "1": "[{{league}}] Dapat gamitin ng mga server ang config ng liga. Good luck sa lahat ng clan."
+      },
+      "choices": {
+        "0": {
+          "label": "map natin to. ready kami",
+          "reply": "[{{league}}] Natanggap ang mga kumpirmasyon."
+        },
+        "1": {
+          "label": "ok",
+          "reply": "[{{league}}] Natanggap ang mga kumpirmasyon."
+        }
+      }
+    },
+    "adminVolunteer": {
+      "context": "Kulang ng volunteer ang mga admin ng {{league}} at hiningan ng tulong ang clan mo sa mga dispute. Walang bayad, kinakain nito ang mga gabing gusto sanang i-practice ng clan, at nagbibigay ito ng respeto sa scene.",
+      "say": {
+        "0": "[{{league}}] Naghahanap kami ng mga volunteer na admin para sa natitirang bahagi ng season.",
+        "1": "[{{league}}] Nabanggit ang pangalan ng inyong clan. Interesado ba kayo?"
+      },
+      "choices": {
+        "0": {
+          "label": "sige, isasakripisyo ko ilang gabi",
+          "reply": "[{{league}}] Maligayang pagdating. May @ ka na sa #league."
+        },
+        "1": {
+          "label": "hindi pwede ngayon, sorry",
+          "reply": "[{{league}}] Walang problema. Baka sa susunod na season."
+        }
+      }
+    },
+    "fundBroke": {
+      "context": "${{fund}} na lang ang pondo ng clan. Ang pondo ang nagbabayad ng game server at Vent, at nawawalan ng server ang clan na hindi makabayad. May mag-aambag, o maghihintay ang problema.",
+      "say": {
+        "0": "${{fund}} na lang pondo",
+        "1": "mauuna dumating bill ng server bago sweldo",
+        "2": "idea na hindi pagbebenta ng kotse ko"
+      },
+      "choices": {
+        "0": {
+          "label": "lahat mag-ambag ng $5, $20 lahat",
+          "reply": "sent. card ni mama. alam niya. medyo"
+        },
+        "1": {
+          "label": "sagot ko $10",
+          "reply": "boss move"
+        },
+        "2": {
+          "label": "aayusin natin next week",
+          "reply": "hi daw sabi ng bill ng server"
+        }
+      }
+    },
+    "fundFlush": {
+      "context": "May ${{fund}} sa pondo ng clan. Walang nagagawa ang perang nakatengga, pero ito rin ang safety net ninyo para sa bill ng server at biyahe sa LAN.",
+      "say": {
+        "0": "may ${{fund}} tayo",
+        "1": "mayaman na tayo",
+        "2": "pwede ba tayo bumili ng jacuzzi"
+      },
+      "choices": {
+        "0": {
+          "label": "clan shirt para sa lahat ($40)",
+          "reply": "size xl. lahat. one size fits all"
+        },
+        "1": {
+          "label": "mas magandang game server para sa season ($50)",
+          "reply": "bagong server. 8 ms. ramdam ko mga electron"
+        },
+        "2": {
+          "label": "itatabi natin. hindi libre ang LAN",
+          "reply": "responsable. boring. tama"
+        }
+      }
+    },
+    "merchMousepads": {
+      "context": "May sariling merch ang mga kilalang clan: mousepad, sticker, shirt na may logo. Gagastos ka agad, pero nagmumukhang established ang clan.",
+      "say": {
+        "0": "what if. clan mousepad",
+        "1": "logo sa gilid. subtle",
+        "2": "o malaki. ok din malaki"
+      },
+      "choices": {
+        "0": {
+          "label": "order ng sampu ($35)",
+          "reply": "na-order. anim na linggo shipping. by barko daw"
+        },
+        "1": {
+          "label": "pag may napanalunan na tayo",
+          "reply": "motivation unlocked"
+        }
+      }
+    },
+    "shopShoutout": {
+      "context": "Nakita ng may-ari ng isang maliit na computer shop ang {{clan}} sa page ng liga at nag-aalok ng $15 kung pasasalamatan ninyo ang shop sa clan site ninyo. Maliit na pera, pero pera; para sa ibang player, mukha itong cheap.",
+      "say": {
+        "0": "hey. ako may-ari ng megabyte mike's, yung pc shop malapit sa mall",
+        "1": "$15 kung ilalagay nyo 'thanks to megabyte mike's' sa clan page nyo. isang beses lang"
+      },
+      "choices": {
+        "0": {
+          "label": "deal ($15)",
+          "reply": "ayos. sabi ng pamangkin ko 'pwede na' daw kayo. malaking papuri yan"
+        },
+        "1": {
+          "label": "salamat na lang, malinis dapat ang site",
+          "reply": "sige. bukas pa rin offer kung magbago isip mo"
+        }
+      }
+    },
+    "ventSlots": {
+      "context": "8 slot lang ang Ventrilo server ninyo, at laging natatanggal ang mga kaibigang dumadalaw para manood. Sa voice chat nagtatawag ng strat ang mga clan; isang beses na bayad mula sa pondo ang upgrade sa mas malaking server.",
+      "say": {
+        "0": "puno na naman vent",
+        "1": "8 slots. 6 lang tayo tapos 2 dun bunsong kapatid ng kung sino",
+        "2": "$12 pag-upgrade sa 20 slots"
+      },
+      "choices": {
+        "0": {
+          "label": "i-upgrade ($12)",
+          "reply": "20 slots. kasya lahat ng bunso sa barangay"
+        },
+        "1": {
+          "label": "i-kick mga bunso",
+          "reply": "done. tinawag akong camper nung isa. sakit"
+        }
+      }
+    },
+    "cafeBonus": {
+      "context": "Binigyan ng $40 ng café na nag-host ng event ang clan mo dahil pinuno ninyo ang lugar ng mga kaibigan. Kapag inilagay sa pondo, pambayad ito sa mga susunod na bill at biyahe; kapag hinati, masaya ang mga player ngayon.",
+      "say": {
+        "0": "yung may-ari ng café binigyan tayo ng $40",
+        "1": "mas marami daw tayong dinalang tao kaysa sa pizza",
+        "2": "pondo o hatiin?"
+      },
+      "choices": {
+        "0": {
+          "label": "sa pondo ($40)",
+          "reply": "pondo na. responsable"
+        },
+        "1": {
+          "label": "hatiin. bumili kayo ng gusto nyo",
+          "reply": "$8 bawat isa. bibili ako mousepad. yung maganda"
+        }
+      }
+    },
+    "shadyRep": {
+      "context": "Kahina-hinala ang reputasyon ng clan mo ngayon. Noong panahong iyon, ibig sabihin nito ay mas kaunting kasama sa scrim at mga thread tungkol sa inyo sa forum. Para malinis ito, kailangan ng mabuting asal na nakikita ng tao.",
+      "say": {
+        "0": "tatlong clan tumanggi sa scrim ngayon",
+        "1": "yung isa 'lol no' tapos 'no' ulit",
+        "2": "may problema tayo sa reputasyon"
+      },
+      "choices": {
+        "0": {
+          "label": "public apology thread. walang palusot",
+          "reply": "na-post. dalawang tao nag-'respect'. simula na yun"
+        },
+        "1": {
+          "label": "pake ba natin sa iniisip nila",
+          "reply": "* pinalitan ni {{name}} ang topic: \"pake ba namin (konting pake lang)\""
+        }
+      }
+    },
+    "upsetWin": {
+      "context": "Sa wakas, tinalo ninyo ang {{vs}}, isang clan na laging nananalo sa inyo dati, at si {{name}} ang nanguna na may {{k}} kill. Binabago ng ganitong panalo ang tingin ng clan sa sarili nito.",
+      "say": {
+        "0": "tinalo natin {{vs}}",
+        "1": "TAYO tumalo sa {{vs}}",
+        "2": "may mag-check nga kung hindi nag-crash server tapos random na pumili ng panalo"
+      },
+      "choices": {
+        "0": {
+          "label": "binuhat mo kami. ikaw lahat yun",
+          "reply": "ako nga halos lahat. salamat at napansin mo"
+        },
+        "1": {
+          "label": "ganito na tayo ngayon. tandaan nyo",
+          "reply": "* pinalitan ang topic: \"tinalo namin {{vs}}. i-search nyo\""
+        }
+      }
+    },
+    "hltvCrowd": {
+      "context": "Daan-daang tao ang nanood ng match ninyo sa HLTV ngayong gabi. Nagdadala ng reputasyon at pansin ng sponsor ang crowd, at may mga player na nanlalamig kapag alam nilang may nanonood.",
+      "say": {
+        "0": "dami nanood sa hltv kanina",
+        "1": "may tumawag sakin sa chat na 'yung halimaw'",
+        "2": "ilalagay ko sa resume ko"
+      },
+      "choices": {
+        "0": {
+          "label": "pasalamatan ang mga nanood sa news post",
+          "reply": "na-post. may nag-reply 'sino'. classic"
+        },
+        "1": {
+          "label": "maglaro na parang walang nanonood",
+          "reply": "walang nanonood. maliban sa 400 na tao"
+        }
+      }
+    }
+  },
+  "mem": {
+    "ringerNeeded": {
+      "0": "Pinaalis mo siya sa kasal para sa isang match",
+      "1": "Sinabi mong i-enjoy niya ang kasal",
+      "2": "Pinag-DJ mo siya sa kasal mula sa Vent"
+    },
+    "flashBug": {
+      "0": "Kinampihan mo siya sa thread tungkol sa flash bug",
+      "1": "Hiningi mo ang demo dahil sa flash bug",
+      "2": "Pinatigil mo siya sa pwesto ng flash bug"
+    },
+    "newConfig": {
+      "2": "Ginawan mo ng malinis na config ang lahat"
+    },
+    "cafeClosing": {
+      "0": "Binayaran mo ang gabi niya sa café",
+      "2": "Sinubukan mong i-recruit ang may-ari ng café"
+    },
+    "steamSwitch": {
+      "0": "Tinulungan mo siyang makaraos sa paglipat sa Steam",
+      "1": "Nag-host ka ng Steam help party sa Vent"
+    },
+    "sourceOut": {
+      "1": "Hinayaan mo siyang subukan ang Source, for fun",
+      "2": "Pinagbantaan mo ang sinumang susubok sa Source"
+    },
+    "tkApology": {
+      "other0": "Tinawanan mo lang ang isang teamkill para sa clan",
+      "1": "Sinabihan mo siyang bantayan ang spray niya",
+      "other2": "Sinisi mo siya sa pagdaan sa harap ng spray"
+    },
+    "comebackHype": {
+      "0": "Sinabi mong walang sumusuko sa clan na ito",
+      "1": "Gusto mo ng mas magandang simula sa susunod"
+    },
+    "slumpTalk": {
+      "1": "Nangako ka ng bagong plans noong slump"
+    },
+    "starHumble": {
+      "1": "Tinawag mo siyang pinakamagaling sa server"
+    },
+    "worstNight": {
+      "0": "Sinuportahan mo siya pagkatapos ng pangit na gabi",
+      "1": "Pinanood mo sa kanya ang sarili niyang demo"
+    },
+    "clutchBrag": {
+      "0": "Tinawag mo siyang clutch king",
+      "2": "Sinabi mong tsamba ang clutch niya"
+    },
+    "openerHero": {
+      "0": "Pinuri mo ang mga opening kill niya",
+      "1": "Pinaghintay mo siya para sa trade"
+    },
+    "firstDeadAgain": {
+      "0": "Sinabi mong may lakas siya ng loob na mauna",
+      "1": "Pinalaro mo muna siya bilang pangalawang papasok",
+      "2": "Sinabi mong siya ang problema"
+    },
+    "hotHand": {
+      "0": "Sinabihan mo siyang magbuhat habang mainit siya"
+    },
+    "lostAim": {
+      "0": "Binigyan mo siya ng isang gabing pahinga para makapag-reset",
+      "1": "Pinanatili mo siya sa starting five kahit nagdududa siya",
+      "2": "Nakipaglaro ka sa kanya ng aim_map"
+    },
+    "benchAnalyst": {
+      "0": "Ginawa mo siyang demo scout ng clan",
+      "1": "Sinabi mong darating din ang turn niya"
+    },
+    "awpEnvy": {
+      "0": "Pinasubok mo sa kanya ang AWP",
+      "other0": "Ibinigay mo sa iba ang AWP niya para sa isang scrim",
+      "1": "Hindi mo siya pinahawak ng AWP",
+      "other1": "Pinanatili mong kanya ang AWP"
+    },
+    "anchorBored": {
+      "0": "Tinawag mo siyang pinakamagaling na anchor sa liga",
+      "1": "Inalok mo siya ng bagong pwesto"
+    },
+    "lurkerAlone": {
+      "1": "Pinag-lurk mo siya nang mas malapit sa team",
+      "2": "Hinayaan mo siyang magtawag ng timing ng lurk"
+    },
+    "flashThanks": {
+      "0": "Pinasalamatan mo sa buong clan ang mga flash niya",
+      "1": "Sinabi mong trabaho lang ang mga flash"
+    },
+    "spotFeud": {
+      "0": "Ibinigay mo sa kanya ang pwestong gusto niya",
+      "other0": "Kinuha mo ang pwesto niya at ibinigay sa iba",
+      "1": "Sinabi mong may mas magaling sa pwesto niya",
+      "other1": "Sinabi mong mas magaling siya sa pwestong iyon"
+    },
+    "duoRequest": {
+      "0": "Binigyan mo siya ng ka-duo sa B",
+      "other0": "Ipinares mo siya sa B"
+    },
+    "ventInsult": {
+      "0": "Ipinagtanggol mo siya sa Vent",
+      "other0": "Sinabihan mo siyang tumigil sa pang-flame",
+      "1": "Binalewala mo ang pang-flame sa kanya"
+    },
+    "headsetDead": {
+      "0": "Binilhan mo siya ng headset gamit ang pondo",
+      "2": "Pinahiram mo sa kanya ang luma mong headset"
+    },
+    "opticalMouse": {
+      "1": "Sinabihan mo siyang i-test muna ang bagong mouse"
+    },
+    "lcdDebate": {
+      "other0": "Kinontra mo ang CRT",
+      "other1": "Kinampihan mo ang CRT"
+    },
+    "examWeek": {
+      "0": "Hinayaan mo siyang mag-aral kahit may match",
+      "1": "Pinilit mo siyang maglaro kahit exam week",
+      "2": "Inalok mong mag-aral kayo nang sabay sa Vent"
+    },
+    "nightShift": {
+      "0": "Inayos mo ang iskedyul ayon sa night shift niya",
+      "1": "Hiniling mong umabot pa rin siya sa practice"
+    },
+    "newJob": {
+      "0": "Ipinagdiwang mo ang bago niyang trabaho",
+      "2": "Biniro mo siyang pwede na niyang i-sponsor ang clan"
+    },
+    "birthday": {
+      "0": "Binigyan mo siya ng regalo sa birthday niya",
+      "2": "Halos hindi mo napansin ang birthday niya"
+    },
+    "schoolNight": {
+      "0": "Pinatulog mo siya pagkatapos ng overtime"
+    },
+    "movingHouse": {
+      "0": "Pinagpahinga mo siya habang lumilipat siya ng bahay",
+      "1": "Pinalaro mo siya mula sa café habang lumilipat siya ng bahay"
+    },
+    "partnerUltimatum": {
+      "0": "Inuna mo ang relasyon niya",
+      "1": "Inimbitahan mo ang partner niya sa Vent",
+      "2": "Sinabi mong clan muna bago ang lahat"
+    },
+    "lastSeasonTalk": {
+      "0": "Nangako ka ng trophy bago siya mag-retire",
+      "1": "Sinabi mong siya ang pinakamagaling bumasa ng laro"
+    },
+    "teenProud": {
+      "0": "Sinabi mong gumagaling na siya",
+      "1": "Hinamon mo siyang gawin iyon nang tatlong beses"
+    },
+    "nicknameGiven": {
+      "0": "Binansagan mo siyang 'the wall'",
+      "1": "Binansagan mo siyang 'lucky'"
+    },
+    "carriedClaim": {
+      "other0": "Hinayaan mong sabihing binuhat lang siya",
+      "1": "Pinagsabihan mo siya sa pang-flame sa kakampi",
+      "other1": "Ipinagtanggol mo siya laban sa pang-flame"
+    },
+    "quietIdea": {
+      "0": "Sinubukan mo ang idea niya",
+      "1": "Binalewala mo ang idea niya"
+    },
+    "demoHomework": {
+      "0": "Sineryoso mo ang mga demo note niya",
+      "1": "Hindi mo pinansin ang mga demo note niya"
+    },
+    "callsIgnored": {
+      "0": "Sinuportahan mo ang mga call niya sa harap ng lahat",
+      "1": "Sinisi mo ang mga call niya"
+    },
+    "soundboard": {
+      "1": "Ipinagbawal mo ang soundboard niya",
+      "2": "Pinayagan mo ang soundboard niya kapag panalo"
+    },
+    "wantMeHere": {
+      "0": "Sinabi mong dito siya nababagay",
+      "1": "Sinabi mong paghirapan niya ang pwesto niya",
+      "2": "Sinabi mong sabihin niya kung gusto na niyang umalis"
+    },
+    "bestClan": {
+      "1": "Sinabi mong siya ang dahilan kung bakit magaling ang clan"
+    },
+    "neverAsked": {
+      "0": "Nangako kang may boses siya sa mga desisyon",
+      "1": "Sinabi mong ikaw ang magdedesisyon"
+    },
+    "pistolHero": {
+      "0": "Ginawa mo siyang pistol specialist"
+    },
+    "headshotHabit": {
+      "0": "Pinaturo mo sa kanya ang crosshair placement"
+    },
+    "warmupRoutine": {
+      "0": "Ginawa mong mandatory ang warmup"
+    },
+    "skipPractice": {
+      "1": "Nakumbinsi mo siyang pumunta sa practice",
+      "2": "Pinagbantaan mo ang pwesto niya dahil sa practice"
+    },
+    "aimMapGrind": {
+      "0": "Napansin mo ang pagsisipag niya sa aim",
+      "2": "Sinabihan mo siyang ipahinga ang pulso niya"
+    },
+    "benchVsCold": {
+      "0": "Pinag-start mo siya kapalit ng starter na malamig ang form",
+      "1": "Pinanatili mo siya sa bench",
+      "2": "Nangako kang ipa-start siya kapag maganda ang scrim"
+    },
+    "stickyKeys": {
+      "0": "Binilhan mo siya ng bagong keyboard"
+    },
+    "starTooGood": {
+      "0": "Nangako kang sabay kayong aakyat",
+      "1": "Sinabi mong ayaw mong mawala siya",
+      "2": "Sinabi mong umalis siya kung gusto niya"
+    },
+    "rageQuitPub": {
+      "0": "Sinabihan mo siyang huminga muna pagkatapos matalo",
+      "2": "Sinabihan mo siyang linisin ang chat niya sa pub"
+    },
+    "showoffBhop": {
+      "1": "Ipinagbawal mo ang jumpshot sa mga match"
+    },
+    "czRelease": {
+      "1": "Hinayaan mo siyang maglaro ng Condition Zero for fun",
+      "2": "Sinabihan mo siyang i-uninstall ang Condition Zero"
+    },
+    "netcodePatch": {
+      "0": "Sinisi mo ang patch, hindi ang aim niya",
+      "1": "Pinag-aim_map mo siya dahil sa patch"
+    },
+    "magicRates": {
+      "2": "Pumayag kang i-test ang rate theory niya"
+    },
+    "noDemo": {
+      "0": "Pinag-bind mo ng demo key ang lahat"
+    },
+    "ventVsTeamspeak": {
+      "1": "Ipinagkatiwala mo sa PC niya ang voice server ng clan"
+    },
+    "mircScript": {
+      "0": "Inilagay mo ang mIRC script niya sa clan bot",
+      "2": "Binasura mo ang mIRC script niya"
+    },
+    "findClanLurker": {
+      "0": "Tinanong mo kung ano ang problema imbes na sigawan siya",
+      "1": "Pinaalis mo siya sa #findclan"
+    },
+    "siteRedesign": {
+      "0": "Binayaran mo ang hosting ng site niya",
+      "2": "Sinabi mong walang nagbabasa ng clan site"
+    },
+    "predictionLow": {
+      "0": "Ginawa mong target ang prediction"
+    },
+    "forumFlamewar": {
+      "1": "Sinabihan mo siyang tigilan ang away sa forum",
+      "2": "Tinulungan mo siyang tapusin nang may istilo ang flame war"
+    },
+    "fragMovie": {
+      "0": "Sinuportahan mo ang frag movie niya",
+      "1": "Ipinagpaliban mo ang frag movie niya"
+    },
+    "xfireHours": {
+      "2": "Sinabihan mo siyang mag-practice kasama ang clan"
+    },
+    "myspaceTopEight": {
+      "other0": "Pinapalit mo sa kanya ang MySpace Top 8 niya",
+      "other1": "Ipinagtanggol mo ang pusa niya"
+    },
+    "mrFifteen": {
+      "1": "Sinabihan mo siyang dahan-dahanin ang sarili sa MR15"
+    },
+    "mapPoolOut": {
+      "0": "Tinulungan mo siyang hanapin ang pwesto niya sa bagong map"
+    },
+    "wallhackHunch": {
+      "1": "Sinisi mo ang peek niya, hindi ang cheat"
+    },
+    "customSkin": {
+      "1": "Hinayaan mo siyang gamitin ang nagliliyab na AWP skin"
+    },
+    "pausedRound": {
+      "0": "Pinabunot mo sa kanya ang telepono",
+      "1": "Hindi mo siya sinisi sa pause"
+    },
+    "dialUp": {
+      "0": "Binayaran mo ang internet niya"
+    },
+    "crtOrLcd": {
+      "1": "Sinuportahan mo ang pagbili niya ng LCD"
+    },
+    "demoReview": {
+      "0": "Nagdaos ka ng gabi ng demo review"
+    },
+    "lunchBet": {
+      "0": "Nangako kang ipapanalo ang pustahan niya sa lunch",
+      "1": "Sinabihan mo siyang huwag pumusta sa clan"
+    },
+    "betaStories": {
+      "0": "Hiningi mo ang mga lumang kwento ng beta"
+    },
+    "ircBanned": {
+      "0": "Napa-unban mo siya sa #league",
+      "1": "Pinatapos mo sa kanya ang ban niya sa channel"
+    },
+    "blowoutWin": {
+      "0": "Sinabi mong masterclass ang gabi niya",
+      "1": "Sinabi mong pareho lang ang bilang ng blowout at ng 16-14"
+    },
+    "blowoutLoss": {
+      "1": "Ibinalik mo sa basics ang clan"
+    },
+    "oneRoundAway": {
+      "0": "Sinabi mong kasalanan ng lahat ang dikit na talo",
+      "1": "Sinabihan mo siyang huwag nang laging mauunang mamatay",
+      "2": "Sinisi mo siya sa dikit na talo"
+    },
+    "overtimeWin": {
+      "0": "Sinabi mong pinakamagandang gabi ito ng season",
+      "1": "Gusto mong manalo nang walang overtime sa susunod"
+    },
+    "pistolKing": {
+      "0": "Tinawag mo siyang glock lord"
+    },
+    "pistolsLost": {
+      "0": "Pumayag ka sa isang gabi ng pistol practice"
+    },
+    "gotAced": {
+      "0": "Pinagaan mo ang loob niya pagkatapos ma-ace",
+      "1": "Nangako kang i-stack ang site na iyon"
+    },
+    "clutchMachine": {
+      "0": "Pinuri mo ang mga clutch niya",
+      "1": "Sinabi mong tigilan na niya ang pagiging huling buhay"
+    },
+    "theirClutches": {
+      "0": "Gumawa ka ng rule: magsama-sama kapag lamang"
+    },
+    "winStreak": {
+      "1": "Binalaan mo siyang huwag magyabang"
+    },
+    "lastPlace": {
+      "0": "Nangako ka ng bagong diskarte habang kulelat"
+    },
+    "midTable": {
+      "1": "Hinayaan mo siyang pumili ng ipa-practice"
+    },
+    "relegationFear": {
+      "0": "Binigyan mo siya ng plano para hindi bumaba",
+      "1": "Nangako kang magkakasama pa rin kayo kahit bumaba"
+    },
+    "playoffPush": {
+      "0": "Nagtawag ka ng extra practice para sa playoffs"
+    },
+    "cupExit": {
+      "0": "Nangako ka ng isa pang cup sa susunod na buwan"
+    },
+    "lanLoss": {
+      "1": "Sabay ninyong ni-review ang talo sa LAN"
+    },
+    "derbyLoss": {
+      "0": "Nangako kang tatalunin ang {{vs}} sa susunod"
+    },
+    "rivalCurse": {
+      "0": "Nangako ka ng plan para sa {{vs}} lang"
+    },
+    "upsetWin": {
+      "0": "Sinabi mong siya ang nagbuhat sa upset"
+    },
+    "hltvCrowd": {
+      "1": "Sinabihan mo siyang huwag pansinin ang crowd"
+    }
+  },
+  "chat": {
+    "wonParty": {
+      "0": "iyak na agad {{vs}} sa forum nila",
+      "1": "screenshot o hindi nangyari",
+      "2": "nasa mga scoreboard na. naka-frame. wallpaper ko pa"
+    },
+    "lostQuiet": {
+      "0": "...",
+      "1": "oo. itulog muna natin. practice sa wednesday"
+    },
+    "steamDown": {
+      "0": "down na naman steam",
+      "1": "feature yan. pampatibay ng character",
+      "2": "buo na character ko salamat"
+    },
+    "ventPassword": {
+      "0": "sino nagpalit ng password ng vent",
+      "1": "nasa topic. noon pa nasa topic yan"
+    },
+    "hltvWatchers": {
+      "0": "may nanood satin sa hltv kanina",
+      "1": "hi ma"
+    },
+    "mapPoolMoan": {
+      "0": "ayoko ng {{map}}",
+      "1": "sinasabi mo yan sa lahat ng map"
+    },
+    "scrimFinder": {
+      "0": "5v5 nuke server namin, need ringer 1, no smurfs",
+      "1": "kahit sino, kahit anong map, kahit kailan. pls"
+    },
+    "overtimeNerves": {
+      "0": "nanginginig pa kamay ko sa overtime",
+      "1": "yung akin tumigil na. manhid na. mas ok ba yun"
+    },
+    "starRelax": {
+      "0": "{{k}} kills tapos tinanong pa rin ako ni mama kung tapos na assignment ko",
+      "1": "tapos na ba?"
+    },
+    "worstJoke": {
+      "0": "{{k}}-{{d}}. naka-off pala monitor ko buong laro",
+      "1": "talaga?",
+      "2": "ngayon oo"
+    },
+    "clutchReplay": {
+      "0": "nanginginig pa ko sa clutch na yun",
+      "1": "nagha-hum ka sa vent buong round",
+      "2": "clutch song ko yun. wag na kayo magtanong"
+    },
+    "benchSnacks": {
+      "0": "intense manood. naubos ko isang supot ng chichirya",
+      "1": "next time magdala ka para sa buong team"
+    },
+    "vetBack": {
+      "0": "noong 1.3 wala pang smoke",
+      "1": "may smoke na sa 1.3",
+      "2": "hindi kami GUMAGAMIT ng smoke. magkaiba yun"
+    },
+    "jokerHomework": {
+      "0": "may nakakaalam ba ano ang cosine",
+      "1": "sine na may kasama. date tawag dun"
+    },
+    "awperSpot": {
+      "0": "gusto ko ng bagong awp spot",
+      "1": "may 6 awp spot ka na",
+      "2": "gusto ko 7"
+    },
+    "entryCount": {
+      "0": "ilang beses ako unang namatay kanina. wag nyo sagutin",
+      "1": "ok"
+    },
+    "sleepyChat": {
+      "0": "anong oras na",
+      "1": "oras na para matulog",
+      "2": "oras na para sa isang pub"
+    },
+    "hotFormMood": {
+      "0": "ang vibes ng clan ngayon",
+      "1": "perfect. wag mong i-jinx"
+    },
+    "lowMoodChat": {
+      "0": "ako lang ba o parang suko na lahat",
+      "1": "hindi suko. pagod. magkaiba yun. tuloy pa rin practice"
+    },
+    "mousepadTalk": {
+      "0": "bagong mousepad. kasinlaki ng mesa ko",
+      "1": "gaano kalaki mesa mo",
+      "2": "mousepad na ngayon"
+    },
+    "nameChange": {
+      "0": "balak ko palitan name ko",
+      "1": "sa ano",
+      "2": "pareho pero may xX sa magkabilang gilid"
+    },
+    "headsetEcho": {
+      "0": "may nag-e-echo na mic sa vent",
+      "1": "ako yun. nasa banyo ako. mas tahimik dito"
+    },
+    "parentsCall": {
+      "0": "brb kain",
+      "1": "sinabi mo yan round 3. round 22 na"
+    },
+    "cleanSheet": {
+      "0": "{{us}}-{{them}}. laro ba yun",
+      "1": "humble lang",
+      "2": "humble ako nang {{them}} round"
+    },
+    "blowoutLoss": {
+      "0": "{{us}}-{{them}}. pwede bang kunwari hindi nangyari",
+      "1": "hindi. demo review sa wednesday"
+    },
+    "aceCall": {
+      "0": "nag-ace ba ko",
+      "1": "nag-ace ka",
+      "2": "ilalagay ko sa site. sa header. habambuhay"
+    },
+    "tkJoke": {
+      "0": "dalawang teamkill kanina. ffa na ba tayo",
+      "1": "tuwing wednesday lang"
+    },
+    "pistolsLost": {
+      "0": "talo na naman tayo sa parehong pistol",
+      "1": "tsambahan ang pistol round. may sumpa barya natin"
+    },
+    "closeOne": {
+      "0": "{{us}}-{{them}}. hindi kaya ng puso ko to",
+      "1": "30 ka pa lang ata",
+      "2": "exactly. matanda na puso ko"
+    },
+    "quietGg": {
+      "0": "gg",
+      "1": "nagsalita! nagsalita yung tahimik!"
+    },
+    "fanMoment": {
+      "0": "ang clan na to ang paborito kong part ng linggo",
+      "1": "kadiri. pero same"
+    },
+    "practiceNote": {
+      "0": "practice wednesday. 8pm. lahat",
+      "1": "pwede 8:30",
+      "2": "pwede 8pm"
+    },
+    "crosshairTalk": {
+      "0": "anong kulay ng crosshair nyo",
+      "1": "green. gaya ng gusto ng kalikasan",
+      "2": "cyan gang. mas kita namin"
+    },
+    "vetBackPain": {
+      "0": "3 oras ako nakaupo dito tapos may tunog na likod ko",
+      "1": "may tunog din yung upuan"
+    },
+    "streakWin": {
+      "0": "{{streak}} sunod-sunod. totoong clan na tayo",
+      "1": "totoong clan naman tayo dati pa. talo lang tayo lagi"
+    },
+    "teenCurfew": {
+      "0": "sabi ni papa off na pc ng 11 pag may pasok kinabukasan",
+      "1": "edi manalo tayo bago mag 10:59"
+    },
+    "hsCount": {
+      "0": "ilang headshot nakuha ko",
+      "1": "mas konti sa akala mo, mas marami sa deserve mo"
+    },
+    "awperDrop": {
+      "0": "pa-drop naman ng baril next eco",
+      "1": "baril? nag-drop nga ako sayo ng FLASH last round"
+    },
+    "supportFlashed": {
+      "0": "sino nag-flash sakin sa round 9",
+      "1": "pop flash yun. para sa kalaban. tumingin ka"
+    },
+    "coldNight": {
+      "0": "naka-bakasyon aim ko",
+      "1": "magpapadala yan ng postcard"
+    },
+    "nervesBefore": {
+      "0": "kabado na agad ako sa {{nextVs}}",
+      "1": "anim na araw pa yun",
+      "2": "maaga talaga ako kabahan"
+    },
+    "lurkJoke": {
+      "0": "san yung lurker natin sa round 14",
+      "1": "naglu-lurk pa rin. tulong"
+    },
+    "czBotsJoke": {
+      "0": "nag cz ako isang oras. na-knife ako ng bot na si Ringo",
+      "1": "mas magaling pa si Ringo sa kalahati ng open division"
+    },
+    "patchNotes": {
+      "0": "sabi ng patch notes 'fixed some exploits'",
+      "1": "alin dun",
+      "2": "hindi sinabi. yun ang exploit"
+    },
+    "ratesArgument": {
+      "0": "mali rates ko buong match. updaterate 20",
+      "1": "slideshow pala nilalaro mo. kaya pala round 8"
+    },
+    "hltvLurkers": {
+      "0": "may nagsabi sa hltv chat na 'pwede na' daw awper natin",
+      "1": "ipa-frame na yan"
+    },
+    "ventEcho": {
+      "0": "kung sino man naka-speaker sa vent. dalawang beses ko naririnig sarili ko",
+      "1": "hindi ako yun",
+      "2": "ikaw lagi yun"
+    },
+    "mircAway": {
+      "0": "* AFK: 'kumakain' (simula 3 araw na ang nakalipas)",
+      "1": "mas matanda pa away message kaysa sa clan natin"
+    },
+    "findRingerChan": {
+      "0": "pwede mag-ring kahit kanino ngayong gabi. awp o rifle. 60 ping",
+      "1": "pwede ka mag-ring samin ng 9",
+      "2": "kaya ko 9:30. 9 dinner"
+    },
+    "pcwSpam": {
+      "0": "pcw 5o5 nuke/train srv namin, high skill only, no newbs, no lag, no whine",
+      "1": "edi wala"
+    },
+    "guestbookPost": {
+      "0": "nag-sign {{vs}} sa guestbook natin. 'tsamba' lang nakasulat",
+      "1": "16 na beses na tsamba. pwede na"
+    },
+    "siteDown": {
+      "0": "down clan site",
+      "1": "bandwidth limit. may nag-hotlink ng logo natin sa forum. sikat na tayo"
+    },
+    "newsBlurb": {
+      "0": "may isang linya sa fragwire tungkol sa pagtalo natin sa {{vs}}",
+      "1": "isang linya?",
+      "2": "mahabang linya yun"
+    },
+    "fragMovieSong": {
+      "0": "botohan sa kanta ng frag movie: rock o techno",
+      "1": "techno. may bass drop bawat headshot",
+      "2": "hired ka na"
+    },
+    "xfireNudge": {
+      "0": "sabi ng xfire nagko-cs ka ng 4am",
+      "1": "sumbungero xfire"
+    },
+    "myspaceSong": {
+      "0": "yung myspace ko pinapatugtog na clan anthem natin",
+      "1": "may anthem tayo?"
+    },
+    "lanCableHunt": {
+      "0": "sino may hawak ng mahaba kong lan cable",
+      "1": "yung asul?",
+      "2": "sakin yung asul. pantukod sa bintana ko"
+    },
+    "cafeTea": {
+      "0": "85hz na mga monitor sa comshop",
+      "1": "pangit pa rin yung kape nila"
+    },
+    "mr12Nostalgia": {
+      "0": "kung mr12 pa to tapos na sana to isang oras na ang nakalipas",
+      "1": "kung mr12 pa to talo na sana tayo isang oras na ang nakalipas"
+    },
+    "mapPoolNews": {
+      "0": "[{{league}}] Paalala: naka-post sa site ang map pool para sa season na ito. Bawal ang custom map."
+    },
+    "ruleReminder": {
+      "0": "[{{league}}] Paalala: bawal mag-pause, bawal ang silent plant, itago ang demo nang 48 oras, at sa mga admin lamang dadalhin ang dispute."
+    },
+    "leagueSchedule": {
+      "0": "[{{league}}] Naka-post na ang iskedyul ng linggo. Ang mga match ay sa Linggo, 9pm, maliban kung magkasundo ang dalawang team.",
+      "1": "at oo, 9pm sa time zone MO. tigil na sa pagtatanong"
+    },
+    "smurfTalk": {
+      "0": "puro smurf sa open ngayong season",
+      "1": "o bano lang tayo. mas gusto ko smurf"
+    },
+    "wallTalk": {
+      "0": "alam niya kung nasan ako. bawat round",
+      "1": "nasa iisang pwesto ka bawat round"
+    },
+    "sprayWar": {
+      "0": "may nag-spray sa ibabaw ng spray natin sa t spawn",
+      "1": "ng ANO",
+      "2": "picture ng umiiyak na baby. may tag natin"
+    },
+    "skinBan": {
+      "0": "[{{league}}] Hindi pinapayagan ang custom player model at skin sa mga match ng liga. Default lamang."
+    },
+    "dialupLag": {
+      "0": "ginamit ng ate ko yung telepono habang round. na-disconnect ako",
+      "1": "forfeit yan sa ibang bansa"
+    },
+    "demoCorrupt": {
+      "0": "0 kb demo ko",
+      "1": "main menu na naman ni-record mo"
+    },
+    "lanFoodPlan": {
+      "0": "food plan sa lan: pizza, pizza ulit, saging para healthy",
+      "1": "ako na kakain ng saging. para sa team"
+    },
+    "lanNerves": {
+      "0": "ang ingay sa lan room",
+      "1": "hindi maingay, puso mo yan"
+    },
+    "qualifierBrackets": {
+      "0": "labas na brackets",
+      "1": "nasa group of death tayo. lagi namang group of death"
+    },
+    "tsVsVent": {
+      "0": "mas maganda teamspeak kaysa vent",
+      "1": "ulitin mo yan at bench ka",
+      "2": "mas maganda vent kaysa teamspeak"
+    },
+    "netsplit": {
+      "0": "* netsplit: ang kalahati ng channel ay umalis",
+      "1": "dalawa na lang tayo. yung dalawang magaling"
+    },
+    "predictionsUp": {
+      "0": "55% tayo sa fragwire laban sa {{nextVs}}",
+      "1": "55. tayo ang favorite. hindi maganda yun lagi"
+    },
+    "cfgBackup": {
+      "0": "nag-reformat ako ng windows. nawala cfg ko",
+      "1": "rule one: i-backup ang cfg. rule two: i-backup ang cfg"
+    },
+    "pugAfter": {
+      "0": "pub pagkatapos nito?",
+      "1": "pub. 32 player dust2 naka-on ff ng server. parang mga hayop"
+    },
+    "blowoutBanter": {
+      "0": "{{us}}-{{them}}. match ba yun",
+      "1": "warmup na may scoreboard"
+    },
+    "closeLossReplay": {
+      "0": "isang round. ISA",
+      "1": "paulit-ulit ko nire-replay sa isip yung huling round",
+      "2": "ok lang yung huling round. yung force buy bago nun ang problema"
+    },
+    "pistolsWonChat": {
+      "0": "libreng pera ang pistol round",
+      "1": "deagle one-tap. alamat tayo. maliliit na alamat"
+    },
+    "pistolsLostChat": {
+      "0": "talo na naman tayo sa parehong pistol",
+      "1": "galit sakin personal yung usp"
+    },
+    "acedChat": {
+      "0": "na-ace ba tayo",
+      "1": "na-ace tayo",
+      "2": "ayos ayos ayos"
+    },
+    "streakChat": {
+      "0": "{{streak}} diretso. may magsabi nga kay mama",
+      "1": "nasa vent mama mo. alam niya"
+    },
+    "losingRunChat": {
+      "0": "baka kailangan natin ng bagong pangalan ng clan",
+      "1": "hindi pangalan ang problema. yung b retake"
+    },
+    "lastPlaceChat": {
+      "0": "pinakailalim ng {{league}}. kita natin lahat mula dito",
+      "1": "pataas na lang tayo. o palabas. pataas sana"
+    },
+    "tableCheck": {
+      "0": "table check: top three tayo",
+      "1": "tigilan mo kaka-refresh. tuwing sunday lang nag-a-update"
+    },
+    "goingUpChat": {
+      "0": "pag top two tayo aalis na tayo sa {{division}}",
+      "1": "san tayo pupunta",
+      "2": "pataas. pataas tayo"
+    },
+    "cupRunChat": {
+      "0": "tuloy ang cup run",
+      "1": "walang magsasabi ng salitang final. walang magsasabi"
+    },
+    "cupOutChat": {
+      "0": "laglag sa cup",
+      "1": "mas maraming oras para sa liga siguro"
+    },
+    "lanSoda": {
+      "0": "may libreng softdrinks sa lan",
+      "1": "hindi libre. kasama sa entry fee",
+      "2": "edi bayad ko na. pangatlong lata na"
+    },
+    "lanHotel": {
+      "0": "isang bar lang wifi ng hotel",
+      "1": "buti. matulog na. may laro bukas"
+    },
+    "rivalForumFire": {
+      "0": "nagliliyab forum ng {{vs}}",
+      "1": "wag mag-post. hayaan nyong masunog"
+    },
+    "rivalLossChat": {
+      "0": "pinakamasakit matalo sa {{vs}}",
+      "1": "/ignore sa buong clan nila. lahat sila"
+    },
+    "headToHead": {
+      "0": "hindi pa natin natatalo {{vs}} kahit kailan",
+      "1": "hindi PA natin natatalo"
+    },
+    "grudgeLaugh": {
+      "0": "pustahan tumatawa na yung ni-kick natin ngayon",
+      "1": "hayaan mong tumawa. parang dial-up modem tawa nun"
+    },
+    "theirAwper": {
+      "0": "grabe awper nila kanina",
+      "1": "isulat nyo kung san siya pumupwesto. libre ang scouting"
+    },
+    "demoReminder": {
+      "0": "paalala: itago ang mga demo nang 48 oras pagkatapos ng bawat match sa {{league}}"
+    },
+    "resultsPosted": {
+      "0": "naka-post na sa site ang results ngayong linggo",
+      "1": "wala yung atin. nanalo tayo dun. please"
+    },
+    "accuseRule": {
+      "0": "paalala: bawal ang pag-aakusa sa publiko. sa mga admin dadalhin ang dispute, kasama ang demo",
+      "1": "pano kung private ako mag-akusa pero sa publiko",
+      "2": "binigyan ng warning"
+    },
+    "scrimDefine": {
+      "0": "lf scrim, dust2, magaling kami",
+      "1": "define magaling"
+    },
+    "scrimBeg": {
+      "0": "need scrim pls",
+      "1": "pls"
+    },
+    "ringerAd": {
+      "0": "need ringer ngayong gabi, 1 player, kahit anong skill",
+      "1": "dapat may mic. dapat hindi humihinga sa mic"
+    },
+    "fundLowChat": {
+      "0": "${{fund}} na lang pondo",
+      "1": "parang apat na pizza yan. o isang server"
+    },
+    "fundHighChat": {
+      "0": "may pera tayo",
+      "1": "may pera tayo pang-server. iba yun"
+    },
+    "realClan": {
+      "0": "may nagsabi sa #find-a-scrim na 'totoong clan' daw tayo",
+      "1": "ipa-frame"
+    },
+    "noScrims": {
+      "0": "walang gustong mag-scrim satin",
+      "1": "parang b retake natin reputasyon natin. hindi maganda"
+    },
+    "overtimeAgain": {
+      "0": "overtime na naman",
+      "1": "sa dami ng talo natin sa overtime dapat magbenta na tayo ng ticket"
+    },
+    "heartRate": {
+      "0": "pinakadikit na panalo buong season",
+      "1": "190 heart rate ko",
+      "2": "buti. ibig sabihin may pake ka"
+    },
+    "inviteFridge": {
+      "0": "nakaabot tayo sa {{division}}. totoong laban na",
+      "1": "may sponsor sila. tayo may ref"
+    },
+    "openSmurfChat": {
+      "0": "puro smurf sa open division",
+      "1": "o bano tayo. pwedeng pareho"
+    },
+    "clanAce": {
+      "0": "may ace kanina",
+      "1": "kanino",
+      "2": "hindi mahalaga. clan ace. lahat tayo nag-ace"
+    }
+  }
+}

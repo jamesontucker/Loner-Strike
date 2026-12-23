@@ -194,5 +194,10 @@
     "saving": "Kaydediliyor…"
   },
   "saved": "Kaydedildi.",
+  "onDisk": {
+    "text": "{{label}} ayarları bu sayfa okuduktan sonra değişti (oyun kapanırken config'ini kaydeder). Yeni ayarlardan baştan mı başlansın, yoksa seçimlerin kalsın mı? Seçimlerini kaydedersen değişenlerin yerine geçer.",
+    "reload": "Yeni ayarları kullan",
+    "keep": "Seçimlerimi koru"
+  },
   "seeThrough": "Saydam"
 }

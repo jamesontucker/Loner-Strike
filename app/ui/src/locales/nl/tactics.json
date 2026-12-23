@@ -1,0 +1,430 @@
+{
+  "pickMap": "Kies een map om plannen voor te maken",
+  "pickMapNote": "Maps waarop de bots de weg kennen.",
+  "makePlans": "Plannen maken",
+  "noNavMaps": "Bots kennen op geen van je maps de weg nog. De mapdokter kan ze er een leren.",
+  "otherMap": "Andere map",
+  "couldntOpen": "Kon {{map}} niet openen",
+  "couldntLoad": "Kon de plannen van de map niet laden.",
+  "reading": "{{map}} wordt gelezen…",
+  "noNav": "Bots kennen deze map nog niet",
+  "noNavOne": "Bots hebben een nav nodig om de weg te vinden op een map voordat ze er plannen kunnen volgen. De mapdokter kan er een maken.",
+  "openDoctor": "Mapdokter openen",
+  "somewhere": "Naamloze plek",
+  "near": {
+    "site": "Bij bombsite {{site}}",
+    "t": "Bij T-spawn",
+    "ct": "Bij CT-spawn"
+  },
+  "noPlaces": "De nav van deze map heeft geen plaatsnamen, dus stops krijgen een naam naar wat er in de buurt is.",
+  "addPlaces": "Plekken een naam geven in Callouts",
+  "groupN": "Groep {{n}}",
+  "unnamed": "Naamloos plan",
+  "newPlan": "Nieuw plan",
+  "newPlanButton": "Nieuw plan…",
+  "plansFull": "Een map kan maximaal {{count}} plannen hebben.",
+  "modePlans_one": "+{{count}} plan voor een andere spelmodus",
+  "modePlans_other": "+{{count}} plannen voor andere spelmodi",
+  "modePlansInfo": "Plannen voor de eigen kanten van een modus (zoals de zoekers in Hide and Seek) blijven zoals ze zijn.",
+  "everyone": "Iedereen",
+  "parts": "Deel",
+  "tabs": {
+    "plans": "Plannen",
+    "book": "Playbook",
+    "throws": "Opgeslagen worpen"
+  },
+  "team": "Team",
+  "undo": "Ongedaan maken",
+  "redo": "Opnieuw",
+  "skipped_one": "{{count}} regel van de plannen van deze map kon niet worden gelezen. Bij opslaan wordt hij weggelaten.",
+  "skipped_other": "{{count}} regels van de plannen van deze map konden niet worden gelezen. Bij opslaan worden ze weggelaten.",
+  "newer": "Deze plannen zijn gemaakt met een nieuwere Loner-Strike. Instellingen die deze versie niet kent, blijven zoals ze zijn.",
+  "bots_one": "{{count}} bot",
+  "bots_other": "{{count}} bots",
+  "whenShort": {
+    "any": "Elke ronde",
+    "pistol": "Pistol",
+    "broke": "Als ze blut zijn"
+  },
+  "start": {
+    "t": "Nog geen T-plannen",
+    "ct": "Nog geen CT-plannen",
+    "text": "Begin met een kant-en-klaar plan, zoals een split of een rush, en sleep de stops dan waar je ze wilt hebben."
+  },
+  "newTitle": {
+    "t": "Nieuw T-plan",
+    "ct": "Nieuw CT-plan"
+  },
+  "whichSite": "Welke bombsite?",
+  "placing": "Klik waar {{group}} hierna heen gaat. Esc annuleert.",
+  "mapHint": "Sleep een stop om hem te verplaatsen. Sleep de map om rond te kijken, scroll om te zoomen.",
+  "madeToo": "Ook gemaakt: {{plans}}. Het eindigt met een daarvan.",
+  "removeAsk": "“{{plan}}” verwijderen?",
+  "saving": "Bezig met opslaan…",
+  "saved": "Opgeslagen. Bots gebruiken het vanaf de volgende ronde.",
+  "couldntSave": "Kon de plannen niet opslaan.",
+  "savedWhere": "Opgeslagen bij de map",
+  "saveInfo": "Plannen worden bij de map bewaard, dus ze zitten in back-ups en gaan mee als je de map naar een server kopieert.",
+  "test": "Testen…",
+  "testNote": "Bots spelen je plannen in de Mapsimulator, en je ziet hoe vaak ze winnen",
+  "testSaves": "Slaat op, daarna spelen bots je plannen in de Mapsimulator",
+  "setting": "Hoe vaak bots plannen gebruiken…",
+  "settingNote": "“Bots gebruiken tactieken” op de pagina “Bots”",
+  "toServers": "Naar je servers kopiëren…",
+  "toServersNote": "Op de pagina “Maps”: kies de map en dan “Naar een server kopiëren”",
+  "record_one": "Tot nu toe {{won}} van {{count}} ronde gewonnen.",
+  "record_other": "Tot nu toe {{won}} van {{count}} rondes gewonnen.",
+  "shared": {
+    "found_one": "Bij deze map zat {{count}} plan: {{names}}. Bots gebruiken het alleen als je het toevoegt.",
+    "found_other": "Bij deze map zaten {{count}} plannen: {{names}}. Bots gebruiken ze alleen als je ze toevoegt.",
+    "add": "Aan mijn plannen toevoegen",
+    "addMenu_one": "Het plan toevoegen dat bij de map zat",
+    "addMenu_other": "De {{count}} plannen toevoegen die bij de map zaten",
+    "adding": "Bezig met toevoegen…",
+    "added_one": "Toegevoegd. Bots gebruiken het vanaf de volgende ronde.",
+    "added_other": "Toegevoegd. Bots gebruiken ze vanaf de volgende ronde.",
+    "full_one": "{{count}} plan is niet toegevoegd: een map kan er maximaal {{max}} hebben.",
+    "full_other": "{{count}} plannen zijn niet toegevoegd: een map kan er maximaal {{max}} hebben."
+  },
+  "planSettings": "Planinstellingen",
+  "planName": "Naam van het plan",
+  "sayIt": "Zeg de naam in een game en je team voert het uit.",
+  "useIt": "Gebruiken",
+  "when": {
+    "any": "Elke ronde",
+    "pistol": "Pistolrondes",
+    "broke": "Als ze blut zijn"
+  },
+  "howOften": "Hoe vaak",
+  "often": {
+    "rarely": "Zelden",
+    "normal": "Normaal",
+    "often": "Vaak",
+    "never": "Alleen op verzoek"
+  },
+  "more": "Meer",
+  "moreSet": "Hier is iets ingesteld",
+  "duplicate": "Dupliceren",
+  "removePlan": "Plan verwijderen",
+  "remove": "Verwijderen",
+  "buy": "Kopen",
+  "buys": {
+    "any": "Zoals gewoonlijk",
+    "save": "Sparen",
+    "force": "Toch kopen"
+  },
+  "extras": "Extra bots",
+  "extrasInfo": "Waar bots heen gaan als het team groter is dan het plan.",
+  "extrasBy": {
+    "auto": "Eigen keuze",
+    "big": "Naar de grootste groep",
+    "even": "Verspreiden",
+    "free": "Op eigen houtje"
+  },
+  "min": "Kleinste team",
+  "minInfo": "Het plan wordt niet gebruikt als het team minder spelers heeft dan dit.",
+  "limit": "Keer per helft",
+  "limitInfo": "Hoe vaak het maximaal wordt gebruikt voordat de teams van kant wisselen.",
+  "noLimit": "Geen limiet",
+  "deadline": "Opgeven na",
+  "deadlineInfo": "Is het team op dit tijdstip nog niet onderweg naar binnen, dan speelt het het volgende plan, of op eigen houtje.",
+  "none": "Nooit",
+  "secs": "s",
+  "otherwise": "Dan spelen",
+  "otherwiseNone": "Op eigen houtje",
+  "finish": "Eindigt met",
+  "finishInfo": "Het plan is alleen het begin van de ronde. Aan het eind ervan kiezen de bots een van deze, op basis van wat ze hebben gezien.",
+  "modes": "Spelmodi",
+  "modesInfo": "Niets gekozen: elke normale modus. In een modus die op zijn eigen manier speelt, zijn T en CT de kanten van die modus: in Hide and Seek de verstoppers (T) en zoekers (CT), in Jailbreak de gevangenen (T) en bewakers (CT), in Base Builder de bouwers (CT, de laatste stop is waar ze bouwen), in Last Stand de verdedigers (CT), in Zombie Plague de mensen (CT). Battle Royale: beide kanten; elke groep is de drop van één squad, daarna zijn looproute.",
+  "addGroup": "Groep toevoegen",
+  "groupsFull": "Maximaal {{count}} groepen",
+  "groupName": "Naam van de groep",
+  "howMany": "Hoeveel in {{group}}",
+  "fewer": "Minder in {{group}}",
+  "moreIn": "Meer in {{group}}",
+  "removeGroup": "Groep verwijderen",
+  "addStop": "Stop toevoegen",
+  "stopsFull": "Maximaal {{count}}",
+  "clickMap": "Klik op de map…",
+  "removeStop": "Stop {{n}} verwijderen",
+  "doAt": "Bij {{place}}",
+  "throwAt": "Gooien bij {{place}}",
+  "acts": {
+    "go": "Doorlopen",
+    "wait": "Op iedereen wachten",
+    "hold": "Hier houden",
+    "end": "Naar binnen"
+  },
+  "noThrow": "Geen worp",
+  "nades": {
+    "flash": "Flash",
+    "smoke": "Smoke",
+    "he": "HE-granaat"
+  },
+  "goneThrow": "Een verwijderde worp",
+  "savedThrows": "Opgeslagen worpen",
+  "who": "Het best voor",
+  "whoInfo": "De bot die er het best in is, krijgt de taak.",
+  "kinds": {
+    "any": "Iedereen",
+    "awp": "AWPer",
+    "entry": "Entry fragger",
+    "support": "Support",
+    "lurk": "Lurker",
+    "bomb": "Bomdrager",
+    "caller": "Caller",
+    "anchor": "Anchor",
+    "rotator": "Rotator"
+  },
+  "job": "Taak",
+  "jobs": {
+    "any": "Geen",
+    "entry": "Als eerste erin",
+    "trade": "Kills traden",
+    "flank": "Flanken",
+    "bait": "Aandacht trekken",
+    "alive": "In leven blijven"
+  },
+  "gun": "Wapen",
+  "gunInfo": "Wat ze proberen te kopen, als ze het kunnen betalen.",
+  "guns": {
+    "any": "Eigen keuze",
+    "awp": "AWP",
+    "rifle": "Geweer",
+    "smg": "SMG",
+    "cheap": "Goedkoop wapen",
+    "save": "Geld sparen"
+  },
+  "bot": "Naam van de bot",
+  "botInfo": "Een bot met deze naam krijgt deze taak als die in het team zit.",
+  "anyone": "Iedereen",
+  "pri": "Bij te weinig spelers",
+  "priInfo": "Welke groepen het eerst worden gevuld als het team kleiner is dan het plan.",
+  "pris": {
+    "1": "Eerst vullen",
+    "5": "Normaal",
+    "9": "Laatst vullen"
+  },
+  "need": "Nooit leeg",
+  "needInfo": "Gaat de bot dood, dan neemt een andere het over",
+  "quiet": "Stil lopen",
+  "knife": "Met het mes uit rennen",
+  "knifeInfo": "Tot ze iemand tegenkomen",
+  "stay": "Nooit roteren",
+  "stayInfo": "Ze blijven staan als de bom ergens anders ligt",
+  "post": "Na de plant",
+  "postInfoT": "Plekken die ze houden zodra de bom ligt.",
+  "postInfoCt": "Waar ze samenkomen zodra de bom ligt, voordat ze samen naar binnen gaan.",
+  "addSpot": "Plek toevoegen",
+  "removeSpot": "Plek {{n}} verwijderen",
+  "postSpotOf": "Na de plant, plek {{n}} van {{group}}",
+  "stopOf": "Stop {{n}} van {{group}}",
+  "startOf": "Waar {{group}} begint",
+  "onContact": "Gooien als er vijanden opduiken",
+  "waitFor": "Wachten",
+  "waits": {
+    "all": "Op iedereen",
+    "group": "Op één groep",
+    "for": "Een tijdje",
+    "until": "Tot een tijdstip"
+  },
+  "theGroup": "Groep",
+  "howLong": "Hoelang",
+  "leaveBy": "Vertrekken om",
+  "leaveByInfo": "Tijd in de ronde waarop ze verder gaan, ook als ze langer zouden houden.",
+  "intoRound": "Tijd in de ronde",
+  "goEarly": "Eerder gaan bij",
+  "ends": {
+    "contact": "Een vijand zien",
+    "kill": "Een kill",
+    "smoke": "Een smoke die landt"
+  },
+  "facing": "Kijken",
+  "faces": {
+    "auto": "Waar vijanden vandaan komen",
+    "0": "Rechts (oost)",
+    "45": "Rechtsboven",
+    "90": "Boven (noord)",
+    "135": "Linksboven",
+    "180": "Links (west)",
+    "225": "Linksonder",
+    "270": "Onder (zuid)",
+    "315": "Rechtsonder"
+  },
+  "floor": "Verdieping",
+  "floors": {
+    "low": "Onderste",
+    "mid": "Middelste",
+    "top": "Bovenste"
+  },
+  "problem": {
+    "noName": "Het plan heeft een naam met letters of cijfers nodig.",
+    "sameName": "Een ander plan voor dit team heeft die naam al.",
+    "noWay": "Bots kunnen hier niet komen vanaf de vorige stop. Ze gebruiken de dichtstbijzijnde plek die ze wel kunnen bereiken, of slaan hem over."
+  },
+  "playPlan": "Plan afspelen",
+  "playAgain": "Opnieuw afspelen",
+  "keepPlaying": "Verder afspelen",
+  "pause": "Pauzeren",
+  "timeline": "Tijd in de ronde",
+  "log": {
+    "running": "{{plan}} loopt.",
+    "ready": "Iedereen is klaar. We gaan erin.",
+    "flash": "{{group}}: flash out",
+    "smoke": "{{group}}: smoke out",
+    "he": "{{group}}: nade out",
+    "hold": "{{group}}: houdt hier"
+  },
+  "templates": {
+    "blank": {
+      "name": "Leeg plan",
+      "text": "Eén groep en één stop"
+    },
+    "rush": {
+      "name": "Rush",
+      "text": "Iedereen tegelijk erin, achter een flash aan"
+    },
+    "execute": {
+      "name": "Execute",
+      "text": "Smoke, flash, dan erin met een trade erachter"
+    },
+    "split": {
+      "name": "Split",
+      "text": "Twee groepen vallen de site van twee kanten aan"
+    },
+    "default": {
+      "name": "Default",
+      "text": "Verspreiden, dan kiezen hoe je afmaakt"
+    },
+    "fake": {
+      "name": "Fake",
+      "text": "Lawaai bij de ene site, de aanval op de andere"
+    },
+    "contact": {
+      "name": "Contact",
+      "text": "Stil oprukken, gaan zodra je gezien wordt"
+    },
+    "pick": {
+      "name": "Pick, dan gaan",
+      "text": "De AWP pakt een kill, dan gaat iedereen"
+    },
+    "eco": {
+      "name": "Eco rush",
+      "text": "Een goedkope rush voor als je blut bent"
+    },
+    "antieco": {
+      "name": "Anti-eco",
+      "text": "Duo's die traden, tegen een blut team"
+    },
+    "postplant": {
+      "name": "Planten en houden",
+      "text": "Pak de site en houd hem dan van afstand"
+    },
+    "212": {
+      "name": "2-1-2",
+      "text": "Twee op elke site, één in mid"
+    },
+    "32": {
+      "name": "3-2",
+      "text": "Drie op de ene site, twee op de andere"
+    },
+    "stack": {
+      "name": "Stack",
+      "text": "Bijna iedereen op één site"
+    },
+    "push": {
+      "name": "Pushen, dan terug",
+      "text": "Ze vroeg opzoeken, dan de site houden"
+    },
+    "retake": {
+      "name": "Houden en retaken",
+      "text": "Houden, dan samenkomen en samen retaken"
+    },
+    "ecostack": {
+      "name": "Eco stack",
+      "text": "Allemaal op één site als je blut bent"
+    }
+  },
+  "book": {
+    "title": {
+      "t": "T-playbook",
+      "ct": "CT-playbook"
+    },
+    "intro": "Welk plan in welke ronde. Laat een deel leeg en de bots kiezen zelf.",
+    "none": "Maak eerst wat plannen en geef hier aan voor welke rondes ze zijn.",
+    "slot": {
+      "pistol": "Pistolronde",
+      "won": "Na gewonnen pistolronde",
+      "lost": "Na verloren pistolronde",
+      "gun": "Gunrondes",
+      "slump": "Na een paar verliezen",
+      "last": "Laatste ronde van de helft"
+    },
+    "info": {
+      "pistol": "De eerste ronde van elke helft.",
+      "won": "De ronde na een gewonnen pistolronde.",
+      "lost": "De ronde na een verloren pistolronde.",
+      "gun": "Alle andere rondes waarin er geld is om te kopen.",
+      "slump": "Als het team blijft verliezen.",
+      "last": "De laatste ronde voordat de teams van kant wisselen."
+    },
+    "auto": "De bots kiezen zelf.",
+    "normal": "Een normale ronde, geen plan",
+    "gone": "{{plan}} (verwijderd)",
+    "add": "Kies een plan",
+    "another": "Nog een toevoegen",
+    "how": "Hoe gunrondes gaan",
+    "order": "Op volgorde",
+    "mix": "Door elkaar",
+    "planN": "Plan {{n}}",
+    "up": "Plan {{n}} omhoog",
+    "down": "Plan {{n}} omlaag",
+    "remove": "Plan {{n}} eruit halen",
+    "full": "Maximaal {{count}} regels"
+  },
+  "throws": {
+    "none": "Nog geen opgeslagen worpen op deze map.",
+    "fromTo": "{{from}} naar {{to}}",
+    "how": {
+      "duck": "gehurkt",
+      "jump": "springend",
+      "run": "rennend"
+    },
+    "used_one": "in {{count}} plan",
+    "used_other": "in {{count}} plannen",
+    "removeOne": "{{name}} verwijderen",
+    "rename": "Hernoemen",
+    "renameOne": "{{name}} hernoemen",
+    "newName": "Nieuwe naam",
+    "badName": "Geef hem een naam met letters of cijfers.",
+    "sameName": "Een andere opgeslagen worp heeft die naam al.",
+    "removeAsk_one": "{{count}} plan gebruikt “{{name}}”. Ook daaruit verwijderen?",
+    "removeAsk_other": "{{count}} plannen gebruiken “{{name}}”. Ook daaruit verwijderen?",
+    "howTo": "Zo sla je een worp op",
+    "step1": "Speel {{map}} en gooi een granaat waar je hem wilt hebben.",
+    "step2": "Typ daarna meteen /savethrow en een naam, zoals /savethrow smoke mid.",
+    "step3": "Hij verschijnt hier en in de worplijst van elk plan."
+  },
+  "groups": {
+    "Rush": "Rush",
+    "Entry": "Entry",
+    "Support": "Support",
+    "Bomb": "Bom",
+    "First way": "Eerste route",
+    "Second way": "Tweede route",
+    "Mid": "Mid",
+    "Lurker": "Lurker",
+    "Fake": "Fake",
+    "Hit": "Aanval",
+    "Everyone": "Iedereen",
+    "AWP": "AWP",
+    "Others": "De rest",
+    "First": "Voorop",
+    "Behind": "Achteraan",
+    "First site": "Eerste site",
+    "Other site": "Andere site",
+    "Stack": "Stack",
+    "Anchor": "Anchor",
+    "Push": "Push"
+  }
+}

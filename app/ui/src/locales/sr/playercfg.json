@@ -194,5 +194,10 @@
     "saving": "Čuvanje…"
   },
   "saved": "Sačuvano.",
+  "onDisk": {
+    "text": "Podešavanja ({{label}}) su promenjena otkako ih je ova stranica pročitala (igra čuva config kad se zatvori). Kreni iz početka sa novim podešavanjima ili zadrži svoje izbore? Čuvanje tvojih izbora zamenjuje ono što je promenjeno.",
+    "reload": "Koristi nova podešavanja",
+    "keep": "Zadrži moje izbore"
+  },
   "seeThrough": "Providan"
 }

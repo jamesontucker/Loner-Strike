@@ -95,7 +95,7 @@
     "couldntLoadTheBans": "밴 목록을 불러오지 못했어요."
   },
   "useBanAsk": {
-    "aTimedBanAlsoEnds": " 서버가 재시작되면 기간 밴도 풀려요.",
+    "timedBanKept": " 재시작이나 업데이트 후에도 유지돼요. Loner-Strike가 켜져 있는 동안 다시 적용해요.",
     "ban": "밴",
     "banned": "밴됨",
     "banForMinutes_other": "{{player}} 님을 {{count}}분 밴할까요? 플레이 중이면 강퇴돼요.",
@@ -119,13 +119,19 @@
     "unban": "밴 해제",
     "unbanning": "밴 해제하는 중…",
     "unban2": "{{player}} 님 밴을 해제할까요?",
-    "nobodyIsBannedForGood": "영구 밴된 사람이 없어요.",
-    "bansForASetTime": "기간 밴은 기간이 끝나거나 서버가 재시작될 때까지라서 여기 나오지 않아요. 일찍 풀려면 게임이나 서버를 재시작하세요.",
+    "nobodyIsBanned": "밴된 사람이 없어요.",
+    "timedBansListed": "기간 밴은 남은 시간이 표시돼요. 재시작, 업데이트, 크래시로도 풀리지 않아요. Loner-Strike가 켜져 있는 동안 다시 적용해요.",
+    "leftMinutes_other": "{{count}}분 남음",
+    "leftHours_other": "{{count}}시간 남음",
+    "leftDays_other": "{{count}}일 남음",
+    "byName": " · 처리: {{name}} 님",
     "moderatorsBanForUpTo": " 운영자는 최대 1주까지 밴할 수 있고, 영구 밴 해제는 관리자나 소유자가 해요.",
     "unbanned": "밴 해제됨"
   },
   "playerHistory": {
     "playerHistory": "플레이어 기록",
+    "bannedLeft": "밴됨 · {{left}}",
+    "unbanFirst": "역할을 주려면 먼저 밴을 해제하세요.",
     "everyoneWhosJoinedNewestFirst": "접속했던 모든 사람, 최신순.",
     "everyoneWhosJoinedNewestFirst2": "접속했던 모든 사람, 최신순. 클릭 한 번으로 역할을 주거나 밴하세요.",
     "makeAnOwnerOwnersCan": "{{name}} 님을 소유자로 지정할까요? 소유자는 서버 설정을 바꾸고 콘솔 명령을 실행할 수 있어요.",

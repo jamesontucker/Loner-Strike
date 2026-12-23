@@ -1,0 +1,440 @@
+{
+  "pickMap": "Vyber mapu, pre ktorú chceš robiť plány",
+  "pickMapNote": "Mapy, na ktorých sa boti vyznajú.",
+  "makePlans": "Robiť plány",
+  "noNavMaps": "Boti sa zatiaľ nevyznajú na žiadnej z tvojich máp. Doktor máp ich nejakú naučí.",
+  "otherMap": "Iná mapa",
+  "couldntOpen": "Mapu {{map}} sa nepodarilo otvoriť",
+  "couldntLoad": "Plány mapy sa nepodarilo načítať.",
+  "reading": "Načítavanie mapy {{map}}…",
+  "noNav": "Boti túto mapu ešte nepoznajú",
+  "noNavOne": "Boti potrebujú nav, aby sa na mape vyznali, až potom na nej môžu hrať podľa plánov. Doktor máp ho vie vytvoriť.",
+  "openDoctor": "Otvoriť Doktora máp",
+  "somewhere": "Nepomenované miesto",
+  "near": {
+    "site": "Pri plante {{site}}",
+    "t": "Pri T spawne",
+    "ct": "Pri CT spawne"
+  },
+  "noPlaces": "Nav tejto mapy nemá názvy miest, takže zastávky sa pomenúvajú podľa toho, čo je blízko.",
+  "addPlaces": "Pomenovať miesta v Calloutoch",
+  "groupN": "Skupina {{n}}",
+  "unnamed": "Nepomenovaný plán",
+  "newPlan": "Nový plán",
+  "newPlanButton": "Nový plán…",
+  "plansFull": "Mapa môže mať najviac {{count}} plánov.",
+  "modePlans_one": "+{{count}} plán pre iný herný režim",
+  "modePlans_few": "+{{count}} plány pre iné herné režimy",
+  "modePlans_other": "+{{count}} plánov pre iné herné režimy",
+  "modePlansInfo": "Plány pre vlastné strany režimu (napríklad hľadajúcich v Schovávačke) ostávajú tak, ako sú.",
+  "everyone": "Všetci",
+  "parts": "Časť",
+  "tabs": {
+    "plans": "Plány",
+    "book": "Rozpis",
+    "throws": "Uložené hody"
+  },
+  "team": "Tím",
+  "undo": "Späť",
+  "redo": "Znova",
+  "skipped_one": "{{count}} riadok plánov tejto mapy sa nepodarilo prečítať. Uloženie ho vynechá.",
+  "skipped_few": "{{count}} riadky plánov tejto mapy sa nepodarilo prečítať. Uloženie ich vynechá.",
+  "skipped_other": "{{count}} riadkov plánov tejto mapy sa nepodarilo prečítať. Uloženie ich vynechá.",
+  "newer": "Tieto plány vznikli v novšej verzii Loner-Strike. Nastavenia, ktoré táto verzia nepozná, ostanú tak, ako sú.",
+  "bots_one": "{{count}} bot",
+  "bots_few": "{{count}} boti",
+  "bots_other": "{{count}} botov",
+  "whenShort": {
+    "any": "Hocijaké kolo",
+    "pistol": "Pištoľové kolo",
+    "broke": "Bez peňazí"
+  },
+  "start": {
+    "t": "Zatiaľ žiadne plány za T",
+    "ct": "Zatiaľ žiadne plány za CT",
+    "text": "Začni hotovým plánom, napríklad splitom alebo rushom, a potom potiahni jeho zastávky, kam chceš."
+  },
+  "newTitle": {
+    "t": "Nový plán za T",
+    "ct": "Nový plán za CT"
+  },
+  "whichSite": "Ktorý plant?",
+  "placing": "Klikni, kam ide skupina {{group}} ďalej. Esc zruší.",
+  "mapHint": "Zastávku presunieš ťahaním. Ťahaním mapy sa rozhliadaš, kolieskom približuješ.",
+  "madeToo": "Vytvorené aj: {{plans}}. Končí sa jedným z nich.",
+  "removeAsk": "Odstrániť „{{plan}}“?",
+  "saving": "Ukladanie…",
+  "saved": "Uložené. Boti to použijú od ďalšieho kola.",
+  "couldntSave": "Plány sa nepodarilo uložiť.",
+  "savedWhere": "Uložené s mapou",
+  "saveInfo": "Plány sa uchovávajú s mapou, takže sú v zálohách a idú s ňou, keď mapu kopíruješ na server.",
+  "test": "Otestovať…",
+  "testNote": "Boti zahrajú tvoje plány v Simulátore máp a uvidíš, ako často vyhrávajú",
+  "testSaves": "Uloží a potom boti zahrajú tvoje plány v Simulátore máp",
+  "setting": "Ako často boti používajú plány…",
+  "settingNote": "„Boti používajú taktiky“ na stránke Boti",
+  "toServers": "Kopírovať na tvoje servery…",
+  "toServersNote": "Na stránke Mapy: vyber mapu a potom „Kopírovať na server“",
+  "record_one": "Zatiaľ vyhrané kolá: {{won}} z {{count}}.",
+  "record_few": "Zatiaľ vyhrané kolá: {{won}} z {{count}}.",
+  "record_other": "Zatiaľ vyhrané kolá: {{won}} z {{count}}.",
+  "shared": {
+    "found_one": "S touto mapou prišiel {{count}} plán: {{names}}. Boti ho použijú, len ak ho pridáš.",
+    "found_few": "S touto mapou prišli {{count}} plány: {{names}}. Boti ich použijú, len ak ich pridáš.",
+    "found_other": "S touto mapou prišlo {{count}} plánov: {{names}}. Boti ich použijú, len ak ich pridáš.",
+    "add": "Pridať k mojim plánom",
+    "addMenu_one": "Pridať plán, ktorý prišiel s mapou",
+    "addMenu_few": "Pridať {{count}} plány, ktoré prišli s mapou",
+    "addMenu_other": "Pridať {{count}} plánov, ktoré prišli s mapou",
+    "adding": "Pridávanie…",
+    "added_one": "Pridané. Boti ho použijú od ďalšieho kola.",
+    "added_few": "Pridané. Boti ich použijú od ďalšieho kola.",
+    "added_other": "Pridané. Boti ich použijú od ďalšieho kola.",
+    "full_one": "{{count}} plán sa nepridal: mapa môže mať najviac {{max}}.",
+    "full_few": "{{count}} plány sa nepridali: mapa môže mať najviac {{max}}.",
+    "full_other": "{{count}} plánov sa nepridalo: mapa môže mať najviac {{max}}."
+  },
+  "planSettings": "Nastavenia plánu",
+  "planName": "Názov plánu",
+  "sayIt": "Napíš názov v hre a tvoj tím ho zahrá.",
+  "useIt": "Kedy ho hrať",
+  "when": {
+    "any": "Hocijaké kolo",
+    "pistol": "Pištoľové kolá",
+    "broke": "Keď nie sú peniaze"
+  },
+  "howOften": "Ako často",
+  "often": {
+    "rarely": "Zriedka",
+    "normal": "Normálne",
+    "often": "Často",
+    "never": "Len na požiadanie"
+  },
+  "more": "Viac",
+  "moreSet": "Niečo je tu nastavené",
+  "duplicate": "Duplikovať",
+  "removePlan": "Odstrániť plán",
+  "remove": "Odstrániť",
+  "buy": "Nákup",
+  "buys": {
+    "any": "Ako zvyčajne",
+    "save": "Šetriť",
+    "force": "Force buy"
+  },
+  "extras": "Boti navyše",
+  "extrasInfo": "Kam idú boti, keď je tím väčší ako plán.",
+  "extrasBy": {
+    "auto": "Podľa seba",
+    "big": "K najväčšej skupine",
+    "even": "Rovnomerne",
+    "free": "Hrajú po svojom"
+  },
+  "min": "Najmenší tím",
+  "minInfo": "Plán sa nepoužije, ak je v tíme menej hráčov.",
+  "limit": "Koľkokrát za polčas",
+  "limitInfo": "Najviac koľkokrát sa použije pred výmenou strán.",
+  "noLimit": "Bez limitu",
+  "deadline": "Vzdať po",
+  "deadlineInfo": "Ak tím do tohto času nie je na ceste dnu, hrá ďalší plán alebo po svojom.",
+  "none": "Nikdy",
+  "secs": "s",
+  "otherwise": "Potom hrať",
+  "otherwiseNone": "Po svojom",
+  "finish": "Končí sa",
+  "finishInfo": "Plán je len začiatok kola. Na jeho konci si boti podľa toho, čo videli, vyberú jeden z týchto.",
+  "modes": "Herné režimy",
+  "modesInfo": "Nič nevybraté: hocijaký bežný režim. V režime, ktorý sa hrá po svojom, sú T a CT jeho strany: Schovávačka – skrývajúci sa (T) a hľadajúci (CT); Jailbreak – väzni (T) a dozorcovia (CT); Base Builder – stavitelia (CT, posledná zastávka je miesto, kde stavajú); Posledný odpor – obrancovia (CT); Zombie Plague – ľudia (CT). Battle Royale: hocijaká strana; každá skupina je výsadok jedného squadu a potom jeho trasa za lootom.",
+  "addGroup": "Pridať skupinu",
+  "groupsFull": "Najviac {{count}} skupín",
+  "groupName": "Názov skupiny",
+  "howMany": "Koľko v skupine {{group}}",
+  "fewer": "Menej v skupine {{group}}",
+  "moreIn": "Viac v skupine {{group}}",
+  "removeGroup": "Odstrániť skupinu",
+  "addStop": "Pridať zastávku",
+  "stopsFull": "Najviac {{count}}",
+  "clickMap": "Klikni na mapu…",
+  "removeStop": "Odstrániť zastávku {{n}}",
+  "doAt": "Na mieste {{place}}",
+  "throwAt": "Hodiť na {{place}}",
+  "acts": {
+    "go": "Ísť ďalej",
+    "wait": "Počkať na všetkých",
+    "hold": "Držať tu",
+    "end": "Ísť dnu"
+  },
+  "noThrow": "Bez hodu",
+  "nades": {
+    "flash": "Flash",
+    "smoke": "Smoke",
+    "he": "Granát HE"
+  },
+  "goneThrow": "Odstránený hod",
+  "savedThrows": "Uložené hody",
+  "who": "Najlepšie pre",
+  "whoInfo": "Úlohu dostane bot, ktorý je v nej najlepší.",
+  "kinds": {
+    "any": "Hocikto",
+    "awp": "AWPer",
+    "entry": "Entry fragger",
+    "support": "Support",
+    "lurk": "Lurker",
+    "bomb": "Nosič bomby",
+    "caller": "Caller",
+    "anchor": "Anchor",
+    "rotator": "Rotator"
+  },
+  "job": "Úloha",
+  "jobs": {
+    "any": "Žiadna",
+    "entry": "Ísť dnu na čele",
+    "trade": "Tradovať",
+    "flank": "Flankovať",
+    "bait": "Odpútať pozornosť",
+    "alive": "Prežiť"
+  },
+  "gun": "Zbraň",
+  "gunInfo": "Čo sa snažia kúpiť, ak na to majú.",
+  "guns": {
+    "any": "Podľa seba",
+    "awp": "AWP",
+    "rifle": "Puška",
+    "smg": "Samopal",
+    "cheap": "Lacná zbraň",
+    "save": "Šetriť peniaze"
+  },
+  "bot": "Meno bota",
+  "botInfo": "Bot s týmto menom dostane túto úlohu, keď je v tíme.",
+  "anyone": "Hocikto",
+  "pri": "Keď je málo hráčov",
+  "priInfo": "Ktoré skupiny sa naplnia prvé, keď je tím menší ako plán.",
+  "pris": {
+    "1": "Naplniť prvú",
+    "5": "Normálne",
+    "9": "Naplniť poslednú"
+  },
+  "need": "Nikdy neostane prázdna",
+  "needInfo": "Ak jej bot zomrie, prevezme to iný",
+  "quiet": "Ísť potichu",
+  "knife": "Bežať s nožom",
+  "knifeInfo": "Kým na niekoho nenarazia",
+  "stay": "Nikdy nerotovať",
+  "stayInfo": "Ostanú, keď bomba padne inde",
+  "post": "Po plante",
+  "postInfoT": "Pozície, ktoré držia, keď je bomba položená.",
+  "postInfoCt": "Kde sa stretnú, keď je bomba položená, a potom idú dnu spolu.",
+  "addSpot": "Pridať pozíciu",
+  "removeSpot": "Odstrániť pozíciu {{n}}",
+  "postSpotOf": "Po plante, pozícia {{n}} skupiny {{group}}",
+  "stopOf": "Zastávka {{n}} skupiny {{group}}",
+  "startOf": "Kde začína skupina {{group}}",
+  "onContact": "Hodiť, keď sa ukážu nepriatelia",
+  "waitFor": "Čakať",
+  "waits": {
+    "all": "Na všetkých",
+    "group": "Na jednu skupinu",
+    "for": "Nejaký čas",
+    "until": "Do určitého času"
+  },
+  "theGroup": "Skupina",
+  "howLong": "Ako dlho",
+  "leaveBy": "Odísť najneskôr",
+  "leaveByInfo": "Čas v kole, keď sa pohnú ďalej, aj keby držali dlhšie.",
+  "intoRound": "Čas v kole",
+  "goEarly": "Ísť skôr, keď",
+  "ends": {
+    "contact": "Kontakt s nepriateľom",
+    "kill": "Padne frag",
+    "smoke": "Dopadne smoke"
+  },
+  "facing": "Pozerať",
+  "faces": {
+    "auto": "Odkiaľ idú nepriatelia",
+    "0": "Doprava (východ)",
+    "45": "Hore vpravo",
+    "90": "Hore (sever)",
+    "135": "Hore vľavo",
+    "180": "Doľava (západ)",
+    "225": "Dole vľavo",
+    "270": "Dole (juh)",
+    "315": "Dole vpravo"
+  },
+  "floor": "Poschodie",
+  "floors": {
+    "low": "Spodné",
+    "mid": "Stredné",
+    "top": "Horné"
+  },
+  "problem": {
+    "noName": "Plán potrebuje názov s písmenami alebo číslicami.",
+    "sameName": "Iný plán tohto tímu už má tento názov.",
+    "noWay": "Boti sa sem z predchádzajúcej zastávky nedostanú. Použijú najbližšie miesto, kam sa dostanú, alebo ju preskočia."
+  },
+  "playPlan": "Prehrať plán",
+  "playAgain": "Prehrať znova",
+  "keepPlaying": "Pokračovať",
+  "pause": "Pozastaviť",
+  "timeline": "Čas v kole",
+  "log": {
+    "running": "Hrá sa {{plan}}.",
+    "ready": "Všetci pripravení. Ideme dnu.",
+    "flash": "{{group}}: flash ide",
+    "smoke": "{{group}}: smoke ide",
+    "he": "{{group}}: granát ide",
+    "hold": "{{group}}: držíme tu"
+  },
+  "templates": {
+    "blank": {
+      "name": "Prázdny plán",
+      "text": "Jedna skupina a jedna zastávka"
+    },
+    "rush": {
+      "name": "Rush",
+      "text": "Všetci naraz dnu, za flashom"
+    },
+    "execute": {
+      "name": "Execute",
+      "text": "Smoke, flash a potom dnu s tradom za chrbtom"
+    },
+    "split": {
+      "name": "Split",
+      "text": "Dve skupiny idú na plant z dvoch strán"
+    },
+    "default": {
+      "name": "Default",
+      "text": "Rozostúpiť sa a potom vybrať, kde to dokončiť"
+    },
+    "fake": {
+      "name": "Fake",
+      "text": "Hluk na jednom plante, útok na druhom"
+    },
+    "contact": {
+      "name": "Contact",
+      "text": "Potichu sa priplížiť, ísť, keď vás uvidia"
+    },
+    "pick": {
+      "name": "Pick a ideme",
+      "text": "AWP dá frag a potom idú všetci"
+    },
+    "eco": {
+      "name": "Eco rush",
+      "text": "Lacný rush, keď nie sú peniaze"
+    },
+    "antieco": {
+      "name": "Anti-eco",
+      "text": "Dvojice, ktoré tradujú, proti tímu bez peňazí"
+    },
+    "postplant": {
+      "name": "Plant a hold",
+      "text": "Zobrať plant a potom ho držať z diaľky"
+    },
+    "212": {
+      "name": "2-1-2",
+      "text": "Dvaja na každom plante, jeden na mide"
+    },
+    "32": {
+      "name": "3-2",
+      "text": "Traja na jednom plante, dvaja na druhom"
+    },
+    "stack": {
+      "name": "Stack",
+      "text": "Skoro všetci na jednom plante"
+    },
+    "push": {
+      "name": "Push a ustup",
+      "text": "Stretnúť ich skoro a potom držať plant"
+    },
+    "retake": {
+      "name": "Hold a retake",
+      "text": "Držať, potom sa stretnúť a retaknúť spolu"
+    },
+    "ecostack": {
+      "name": "Eco stack",
+      "text": "Všetci na jednom plante, keď nie sú peniaze"
+    }
+  },
+  "book": {
+    "title": {
+      "t": "Rozpis za T",
+      "ct": "Rozpis za CT"
+    },
+    "intro": "Ktorý plán hrať v ktorom kole. Nechaj časť prázdnu a boti si vyberú sami.",
+    "none": "Najprv vytvor nejaké plány a potom tu urči, pre ktoré kolá sú.",
+    "slot": {
+      "pistol": "Pištoľové kolo",
+      "won": "Po vyhratých pištoliach",
+      "lost": "Po prehratých pištoliach",
+      "gun": "Kolá so zbraňami",
+      "slump": "Po pár prehrách",
+      "last": "Posledné kolo polčasu"
+    },
+    "info": {
+      "pistol": "Prvé kolo každého polčasu.",
+      "won": "Kolo po vyhratom pištoľovom kole.",
+      "lost": "Kolo po prehratom pištoľovom kole.",
+      "gun": "Každé ďalšie kolo s peniazmi na nákup.",
+      "slump": "Keď tím stále prehráva.",
+      "last": "Posledné kolo pred výmenou strán."
+    },
+    "auto": "Boti si vyberú sami.",
+    "normal": "Bežné kolo, bez plánu",
+    "gone": "{{plan}} (odstránený)",
+    "add": "Vybrať plán",
+    "another": "Pridať ďalší",
+    "how": "Ako idú kolá so zbraňami",
+    "order": "Po poradí",
+    "mix": "Zmiešane",
+    "planN": "Plán {{n}}",
+    "up": "Posunúť plán {{n}} vyššie",
+    "down": "Posunúť plán {{n}} nižšie",
+    "remove": "Vybrať plán {{n}}",
+    "full": "Najviac {{count}} riadkov"
+  },
+  "throws": {
+    "none": "Na tejto mape zatiaľ nie sú uložené hody.",
+    "fromTo": "{{from}} → {{to}}",
+    "how": {
+      "duck": "v podrepe",
+      "jump": "vo výskoku",
+      "run": "v behu"
+    },
+    "used_one": "v {{count}} pláne",
+    "used_few": "v {{count}} plánoch",
+    "used_other": "v {{count}} plánoch",
+    "removeOne": "Odstrániť {{name}}",
+    "rename": "Premenovať",
+    "renameOne": "Premenovať {{name}}",
+    "newName": "Nový názov",
+    "badName": "Daj mu názov s písmenami alebo číslicami.",
+    "sameName": "Iný uložený hod už má tento názov.",
+    "removeAsk_one": "„{{name}}“ používa {{count}} plán. Odstrániť ho aj odtiaľ?",
+    "removeAsk_few": "„{{name}}“ používajú {{count}} plány. Odstrániť ho aj z nich?",
+    "removeAsk_other": "„{{name}}“ používa {{count}} plánov. Odstrániť ho aj z nich?",
+    "howTo": "Ako uložiť hod",
+    "step1": "Hraj mapu {{map}} a hoď granát tam, kam ho chceš.",
+    "step2": "Hneď potom napíš /savethrow a názov, napríklad /savethrow mid smoke.",
+    "step3": "Objaví sa tu a v zozname hodov každého plánu."
+  },
+  "groups": {
+    "Rush": "Rush",
+    "Entry": "Entry",
+    "Support": "Support",
+    "Bomb": "Bomba",
+    "First way": "Prvá cesta",
+    "Second way": "Druhá cesta",
+    "Mid": "Mid",
+    "Lurker": "Lurker",
+    "Fake": "Fake",
+    "Hit": "Útok",
+    "Everyone": "Všetci",
+    "AWP": "AWP",
+    "Others": "Ostatní",
+    "First": "Prví",
+    "Behind": "Vzadu",
+    "First site": "Prvý plant",
+    "Other site": "Druhý plant",
+    "Stack": "Stack",
+    "Anchor": "Anchor",
+    "Push": "Push"
+  }
+}

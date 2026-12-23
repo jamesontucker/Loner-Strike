@@ -116,6 +116,8 @@
   "moved": "Flyttad",
   "nameOn": "{{name}} på",
   "nameOff": "{{name}} av",
+  "turningOn": "Slår på {{name}}…",
+  "turningOff": "Slår av {{name}}…",
   "byAuthor": "av {{author}}",
   "nextMapNote": "Ljudändringar börjar gälla på nästa bana.",
   "turning": {

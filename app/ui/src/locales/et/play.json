@@ -5,7 +5,11 @@
     "note": "Iga režiim jätab oma seaded meelde. Iga kaart ütleb, kui hästi botid seda <nowrap>mängivad.</nowrap>",
     "getMore": "Hangi veel režiime",
     "pick": "Vali režiim",
-    "community": "Veel režiime kogukonnast →"
+    "community": "Veel režiime kogukonnast →",
+    "search": "Otsi režiime",
+    "recent": "Hiljuti mängitud",
+    "all": "Kõik režiimid",
+    "noMatch": "Otsingule „{{q}}“ ei vasta ükski režiim."
   },
   "launch": {
     "opening": "Mängu {{game}} avamine…",
@@ -17,8 +21,7 @@
     "restarting": "Mängu {{game}} taaskäivitamine…",
     "restartingOn": "Mängu {{game}} taaskäivitamine kaardil {{map}}…",
     "startAgain": "Ikka ei avanenud? Käivita uuesti",
-    "restartPlayMode": "Taaskäivita {{game}}: {{mode}} kaardil {{map}}",
-    "restartPlay": "Taaskäivita {{game}} ja mängi kaarti {{map}}",
+    "restartAndPlay": "Taaskäivita ja mängi",
     "playMode": "Mängi: {{mode}} kaardil {{map}}",
     "play": "Mängi kaarti {{map}}",
     "restartingShort": "Taaskäivitamine…",
@@ -43,14 +46,10 @@
   "start": {
     "title": "Alusta mängu",
     "openOnComputer": "{{game}} on arvutis avatud. Alusta mängu seal selle menüüst „New Game“ või sulge see ja alusta siin.",
-    "openNotHosting": "{{game}} on avatud, kuid ei hosti mängu. Vali siin kõik ja Loner-Strike taaskäivitab selle sinu mänguks, või alusta mängu selle menüüst „New Game“.",
-    "intro": "Vali režiim, kaart ja botid. Loner-Strike käivitab mängu ja ühendub ise.",
     "openMods": "Ava „Modid“",
     "stuck": "Ikka ei ühendu? Paranda see lehel „Modid“.",
-    "fineTune": "Peenhäälesta lehtedel <bots>Botid</bots>, <rules>Reeglid</rules> või <addons>Lisad</addons> ning muuda hiljem mida tahes siin või mängus klahviga F3.",
-    "or": "Või",
-    "openingLower": "mängu {{game}} avamine…",
-    "openMenu": "ava {{game}} peamenüüsse"
+    "more": "Veel: <bots>Botid</bots>, <rules>Reeglid</rules>, <addons>Lisad</addons>",
+    "openMainMenu": "Ava peamenüü"
   },
   "field": {
     "mode": "Režiim",
@@ -58,21 +57,16 @@
     "modesFailed": "Režiime ei õnnestunud laadida",
     "retry": "Proovi uuesti",
     "loadingModes": "Režiimide laadimine…",
-    "modeInfo": "Režiim, milles mäng algab. Iga režiim jätab oma seaded meelde ja mängus saad režiimi vahetada.",
     "map": "Kaart",
-    "mapInfo": "Esmalt hiljuti mängitud ja lemmikkaardid, siis selle režiimi jaoks tehtud kaardid. Ava loend ja kirjuta otsimiseks.",
     "timeLimit": "Ajalimiit",
-    "timeLimitInfo": "Kui kaua kaart kestab enne järgmist. „Puudub“: kaarti mängitakse, kuni sa selle vahetad.",
     "asMode": "Nagu režiimis",
     "none": "Puudub",
     "noBots": "Puuduvad",
     "minutes": "{{n}} min",
     "friendlyFire": "Friendly fire",
-    "friendlyFireInfo": "Sees: kuulid ja granaadid teevad oma tiimile haiget.",
     "off": "Väljas",
     "on": "Sees",
     "bots": "Botid",
-    "botsInfo": "Mitu botti mängib. Iga bot võtab mängijakoha, nii et jäta sõpradele ruumi.",
     "difficulty": "Bottide raskusaste",
     "difficultyInfo": "Kui nutikad botid on: kui palju nad märkavad, nende taktika, kuidas nad tiimina liiguvad. Sihtimine ja reaktsioonid tulevad bottide stiilist. Raske sobib enamiku stiilidega.",
     "level": {
@@ -82,11 +76,25 @@
       "expert": "Ekspert"
     },
     "style": "Bottide stiil",
-    "styleInfo": "Kuidas botid sihivad, reageerivad ja käituvad: algajatest kahtlaselt headeni. Segalobby annab igale botile oma taseme nagu päris serveris."
+    "styleGroup": {
+      "1": "Rahulik",
+      "2": "Nagu päris server",
+      "3": "Head mängijad",
+      "4": "Väga raske"
+    },
+    "botsSame": "Sama mis lehel „<bots>Botid</bots>“ · muudatused rakenduvad, kui alustad mängu"
+  },
+  "rules": {
+    "line": "Reeglid: {{time}}, {{fire}}",
+    "asMode": "režiimi ajalimiit",
+    "noLimit": "ajalimiiti pole",
+    "fireOn": "friendly fire sees",
+    "fireOff": "friendly fire väljas"
   },
   "jump": {
     "title": "Hüppa kohe sisse",
-    "note": "Alustab kohe ülaltoodud seadetega."
+    "note": "Alustab kohe ülaltoodud seadetega.",
+    "noneForMode": "Režiimi {{mode}} jaoks pole veel kaarte. <link>Hangi kaarte</link>, mis on selle jaoks tehtud."
   },
   "live": {
     "changingMap": "Kaardi vahetamine: {{map}}…",
@@ -98,9 +106,14 @@
     "playIt": "Mängi",
     "loadingPreset": "Eelseade „{{name}}“ laadimine…",
     "gameMode": "Mängurežiim",
+    "switchMode": "Vaheta režiimi…",
     "reloads": "Vahetamine laadib kaardi uuesti.",
     "changeMapAsk": "Vahetada kaardiks {{map}}? Kõik mängijad liiguvad sinna.",
-    "changeMap": "Vaheta kaart"
+    "changeMap": "Vaheta kaart",
+    "keyOverlay": "Mängus avab {{key}} overlay: botid, käsud, raund ja kaardid ilma mängust lahkumata. <link>Seaded › Overlay</link>",
+    "keyMenu": "Mängus avab {{key}} Loner-Strike'i mängusisese menüü. <link>Seaded › Overlay</link>",
+    "keyTaken": "{{key}} täidab sinu mängus juba käsku „{{cmd}}“, nii et overlay'l pole veel klahvi: <link>vali teine jaotises „Seaded › Overlay“</link>.",
+    "keyOff": "Overlay-klahv on väljas: kirjuta mängus /overlay või <link>lülita klahv sisse jaotises „Seaded › Overlay“</link>."
   },
   "maps": {
     "recent": "Hiljuti mängitud",
@@ -110,14 +123,20 @@
     "forThisMode": "Kaardid selle režiimi jaoks",
     "search": "Otsi kaarte",
     "label": "Kaardid",
-    "noMatchGetMore": "Kaarte ei leitud. Leia rohkem lehelt „<link>Hangi juurde</link>“.",
+    "noMatchGetMore": "Ükski kaart ei sobi. Leia rohkem nupuga „<link>Hangi kaarte</link>“.",
     "favorite": "lemmik",
-    "recentShort": "Hiljutised"
+    "recentShort": "Hiljutised",
+    "otherMaps": "Muud kaardid",
+    "showAll": "Näita kõiki kaarte",
+    "includeZm": "Kaasa vanad zm_ escape-kaardid",
+    "zmEscapeTag": "zm_ escape",
+    "notForModeTry": "Kaart {{map}} pole tehtud režiimi {{mode}} jaoks, nii et see ei pruugi hästi mängida. Proovi kaarti <pick>{{other}}</pick>.",
+    "notForModeGet": "Kaart {{map}} pole tehtud režiimi {{mode}} jaoks, nii et see ei pruugi hästi mängida. <link>Hangi kaarte</link>, mis on selle jaoks tehtud."
   },
   "switch": {
     "noFavorites": "Lemmikkaarte veel pole. Märgi kaardid tärniga lehel „<link>Kaardid</link>“.",
     "noRecent": "Ühtegi kaarti pole veel mängitud.",
-    "noMaps": "Kaarte veel pole. Hangi neid lehelt „<link>Hangi juurde</link>“.",
+    "noMaps": "Kaarte veel pole. Hangi neid nupuga „<link>Hangi kaarte</link>“.",
     "label": "Mängi: {{mode}}",
     "same": "Mängid juba seda režiimi. Vali kaart, millele vahetada.",
     "pick": "Vali kaart, millel mängida. Režiim jätab oma seaded meelde.",

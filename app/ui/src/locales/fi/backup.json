@@ -5,8 +5,19 @@
     "bans": "Bännätyt pelaajat ja IP-osoitteet sekä mykistykset",
     "rotation": "Karttakierto, kunkin tilan kierto ja suosikkikartat",
     "plugins": "Pluginit, jotka lisäsit itse ”Modit”-sivulla",
+    "creations": "Studioiden aseet, luokat, olennot ja aallot käyttämiensä mallien ja äänien kanssa, Pelitilastudion graafit ja tila-asetukset, Pluginstudion lähdekoodi ja Skinistudion skinit",
     "content": "Lisäämäsi kartat, mallit ja äänet, kierroksen lopun musiikki ja skinit sekä GameBanana-lataukset. Pelisi osalta itse kopioimasi kartat erotetaan Valven kartoista vain, jos jollakin tämän tietokoneen palvelimella on Valven tiedostot vertailua varten",
     "mods": "Asennetut tilat ja lisäosat"
+  },
+  "toBuild": {
+    "title": "Uudelleen rakennettavat tilat",
+    "build": "Rakenna",
+    "building": "Rakennetaan…",
+    "built": "Rakennettu: {{name}}. Voit pelata sitä nyt.",
+    "done": "Rakennettu",
+    "failed": "Tilassa {{name}} on ensin korjattavaa. Avaa se Pelitilastudiossa.",
+    "studio": "Avaa Pelitilastudiossa",
+    "community": "Avaa Yhteisö"
   },
   "prefsNote": "Päivitysten tarkistus sovelluksen käynnistyessä, palvelimien pitäminen käynnissä sovelluksen sulkeutuessa sekä liittymis- ja auttajailmoitukset. Ei puhelinkäyttöä, valittua peliä eikä kansioita: ne kuuluvat tälle tietokoneelle.",
   "passwordsNote": "Konsolin (RCON) salasana, liittymissalasana, HLTV:n katsojasalasana, Discord-webhookit, verkkosivun tilatunnelin tunnus ja asetustiedostojen salasanat (rcon_password ja sv_password server.cfg-tiedostossa, adminien salasanat users.ini-tiedostossa). Ne lukitaan tässä valitsemallasi salasanalla, ja sitä kysytään palautettaessa.",

@@ -1,0 +1,54 @@
+{
+  "controls": {
+    "title": "Controale Steam Deck",
+    "summary": "Setează butoanele din spate pentru meniurile Loner-Strike, voce și cumpărare.",
+    "where": "În Modul Joc, deschide Counter-Strike din bibliotecă, selectează pictograma controlerului, apoi Editează configurația. Dacă configurația ta nu are încă taste de tastatură, pornește de la șablonul Steam Tastatură (WASD) și mouse. Apoi setează butoanele astea și lasă restul cum sunt:",
+    "button": "Buton",
+    "key": "Tastă",
+    "does": "Ce face",
+    "rows": {
+      "l4": {
+        "button": "L4 (spate, stânga sus)",
+        "key": "F3",
+        "does": "Meniul Loner-Strike: moduri, hărți, boți, meci"
+      },
+      "r4": {
+        "button": "R4 (spate, dreapta sus)",
+        "key": "F4",
+        "does": "Meniul rapid"
+      },
+      "l5": {
+        "button": "L5 (spate, stânga jos)",
+        "key": "K",
+        "does": "Ține apăsat ca să vorbești pe voce"
+      },
+      "r5": {
+        "button": "R5 (spate, dreapta jos)",
+        "key": "B",
+        "does": "Meniul de cumpărare"
+      },
+      "dpad": {
+        "button": "D-pad sus, dreapta, jos, stânga",
+        "key": "1 2 3 4",
+        "does": "Arme și primele opțiuni din meniu"
+      },
+      "lpad": {
+        "button": "Trackpadul stâng ca Meniu radial",
+        "key": "5 6 7 8 9 0 Y",
+        "does": "Celelalte opțiuni din meniu (8 înapoi, 9 mai mult, 0 închide) și chatul"
+      },
+      "view": {
+        "button": "Butonul Vizualizare (în stânga ecranului)",
+        "key": "Tab",
+        "does": "Tabela de scor"
+      }
+    },
+    "chat": "Chat și /comenzi: apasă Y pentru chat, apoi Steam + X pentru tastatură. Scrie, apoi apasă Enter pe ea.",
+    "rest": "Meniul de cumpărare merge și cu un click pe trackpad. Mai multe în documentație."
+  },
+  "keyboard": {
+    "title": "Deschide tastatura Steam când atingi un câmp de text",
+    "note": "Pe ecranul tactil. Steam + X o deschide oricând.",
+    "noteGameMode": "În Modul Joc, și când dai click pe unul cu trackpadul. Steam + X o deschide oricând."
+  }
+}

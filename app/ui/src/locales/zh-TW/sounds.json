@@ -112,6 +112,8 @@
   "moved": "已移動",
   "nameOn": "{{name}} 開",
   "nameOff": "{{name}} 關",
+  "turningOn": "正在開啟 {{name}}…",
+  "turningOff": "正在關閉 {{name}}…",
   "byAuthor": "作者：{{author}}",
   "nextMapNote": "音效的變更從下一張地圖開始。",
   "turning": {

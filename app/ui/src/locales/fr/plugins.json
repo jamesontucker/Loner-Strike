@@ -121,7 +121,6 @@
   "documentCouldntLoaded": "Ce document n'a pas pu être chargé.",
   "fileReadSaveCopy": "Ce fichier est en lecture seule : enregistre d'abord une copie dans « Mes plugins », puis réessaie",
   "tryGameSeeRun": "Essaie {{name}} dans ton jeu pour le voir tourner ici. Les lignes plus anciennes le concernant s'affichent aussi.",
-  "tryMyGame": "L'essayer dans mon jeu",
   "typeName": "Tape un nom.",
   "useLettersNumbers": "Utilise des lettres, des chiffres, - et _.",
   "useLettersNumbersName": "N'utilise que des lettres, des chiffres, - et _ dans le nom (pas d'espaces).",
@@ -159,6 +158,8 @@
   "menuPlayersOpenGuns": "Un menu que les joueurs ouvrent avec /guns pour y choisir.",
   "timer": "Timer",
   "somethingEveryMinuteOnce": "Quelque chose toutes les minutes, et une fois 5 secondes après l'arrivée d'un joueur.",
+  "weaponTemplate": "Arme personnalisée",
+  "weaponTemplateBlurb": "Réagit aux armes personnalisées du Studio d'armes : un coup, un kill, et un objet ramassé ou utilisé.",
   "nameWord": "nom",
   "fromIncludeFilesCount_one": "Depuis {{count}} fichier include de ton jeu, loner.inc et ls_components.inc. {{nothing}}",
   "fromIncludeFilesCount_other": "Depuis {{count}} fichiers include de ton jeu, loner.inc et ls_components.inc. {{nothing}}",
@@ -176,9 +177,8 @@
     "game": "Plugins du jeu",
     "include": "Fichiers include"
   },
-  "barInfo": "Enregistrer garde la version précédente (Historique). « Compiler » le vérifie ; « L'essayer dans mon jeu » le met dans ton jeu et redémarre la map. {{save}} enregistre, {{compile}} compile.",
+  "barInfo": "Enregistrer garde la version précédente (Historique). « Compiler » le vérifie ; « Tester en jeu » le met dans ton jeu et redémarre la map. {{save}} enregistre, {{compile}} compile.",
   "noHistory": "Pas encore de versions précédentes : elles sont gardées dès le premier enregistrement du fichier ici.",
-  "communityShareNote": "« Communauté » n'accepte pas les plugins. Pour en partager un, publie toi-même son .sma sur GameBanana ou AlliedModders ({{show}} dans « Plus »). Pour partager un mode ici, crée-le dans le <studio>Studio de modes</studio>.",
   "wholePlugin": "plugin complet",
   "fromTemplate": "à partir d'un modèle",
   "guideWhat": {
@@ -255,5 +255,8 @@
     "definedOnLine": "Défini à la ligne {{line}} de ce fichier."
   },
   "draftFiles_one": "{{count}} fichier de plugin",
-  "draftFiles_other": "{{count}} fichiers de plugin"
+  "draftFiles_other": "{{count}} fichiers de plugin",
+  "publishNo": "La Communauté n'accepte pas les plugins : rien qui exécute du code n'y est partagé. Publie toi-même le .sma sur GameBanana ou AlliedModders (« Afficher dans… » sous « Plus »), ou crée le mode dans le Studio de modes pour le publier.",
+  "sendNo": "Les plugins ne partent pas vers les serveurs d'ici : « Exporter… » crée le fichier à y mettre toi-même.",
+  "exportMenuNote": "Un fichier avec le plugin, à envoyer à quelqu'un ou à mettre sur un serveur"
 }

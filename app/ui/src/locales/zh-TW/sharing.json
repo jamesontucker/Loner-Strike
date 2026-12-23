@@ -34,6 +34,7 @@
     "acceptedAnInvite": "接受了邀請",
     "madeAnInviteForA": "建立了協管邀請",
     "typedInTheConsole": "在主控台輸入：{{command}}",
+    "changedTheChatCommands": "修改了聊天指令",
     "changedTheModesInThe": "變更了模式投票中的模式",
     "changedA5v5Match": "變更了 5v5 比賽",
     "sent": "送出了 {{cmd}}",
@@ -46,7 +47,8 @@
     "mutedAPlayer": "禁言了一名玩家",
     "setFor": "為模式 {{mode}} 把 {{cvar}} 設為 {{value}}",
     "setTo": "把 {{cvar}} 設為 {{value}}",
-    "changedAModeSetting": "變更了模式設定"
+    "changedAModeSetting": "變更了模式設定",
+    "madeAChange": "做了一項變更"
   },
   "controlRoute": {
     "serviceUrl": "Service URL",

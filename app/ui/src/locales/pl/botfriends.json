@@ -1,0 +1,143 @@
+{
+  "title": "Kumple-boty",
+  "row": {
+    "label": "Kumple-boty",
+    "change": "Zmień",
+    "hide": "Ukryj",
+    "info": "Lubiane i stworzone przez ciebie boty (prawdziwi ludzie są w „Graj ze znajomymi”). Zaznacz, kto przyjdzie na tę grę.",
+    "none": "Nie masz jeszcze kumpli-botów. Dodaj kogoś po grze albo stwórz kumpla na stronie Ludzie.",
+    "count": "Przychodzi: {{count}} (maks. {{max}})",
+    "countNote": "Kumple-boty wliczają się do liczby botów (boty: {{bots}}, z tego kumple: {{friends}}, reszta: {{rest}}).",
+    "countOver": "Liczba botów w tej grze: {{bots}}, więc przychodzą kumple z pierwszych {{bots}} miejsc (najpierw ci z „Zawsze zabieraj”).",
+    "max": "Naraz może przyjść 8 kumpli. Odznacz kogoś, żeby zabrać kogoś innego.",
+    "invite": "Zabierz: {{name}}",
+    "always": "Zawsze zabieraj",
+    "alwaysInfo": "Ma pierwszeństwo, gdy botów jest za mało.",
+    "team": "Drużyna: {{name}}",
+    "teams": {
+      "with": "Z tobą",
+      "against": "Przeciwko tobie",
+      "random": "Losowo"
+    },
+    "manage": "Zarządzaj kumplami",
+    "saving": "Zapisywanie…"
+  },
+  "kinds": {
+    "bot": "Z gry",
+    "made": "Twój projekt",
+    "real": "Na wzór gracza"
+  },
+  "last": {
+    "title": "Kto był w twojej ostatniej grze",
+    "note": "{{map}}, {{when}}. Dodaj bota do kumpli, żeby go zatrzymać.",
+    "kd": "fragi: {{kills}}, zgony: {{deaths}}",
+    "add": "Dodaj kumpla",
+    "adding": "Dodawanie…",
+    "isFriend": "Kumpel",
+    "full": "Twoja lista jest pełna (32). Usuń kumpla, żeby dodać innego.",
+    "added": "Dodano do kumpli: {{name}}",
+    "likes": {
+      "high": "Lubi cię",
+      "mid": "Neutralnie",
+      "low": "Nie przepada za tobą"
+    }
+  },
+  "unfriend": {
+    "tk": "{{name}} usuwa cię z kumpli po zbyt wielu teamkillach.",
+    "insult": "{{name}} usuwa cię z kumpli po zbyt wielu wyzwiskach.",
+    "dismiss": "OK"
+  },
+  "people": {
+    "tab": "Kumple-boty",
+    "loading": "Wczytywanie kumpli-botów…",
+    "title": "Twoi kumple-boty",
+    "note": "Kumple: {{count}} z {{max}}. Kumple grają na swoim poziomie: nie lepiej niż ktokolwiek inny z takimi samymi statystykami.",
+    "empty": "Nie masz jeszcze kumpli-botów. Dodaj boty po grze na stronie Graj, wpisz w grze /friend <nick> albo stwórz kumpla tutaj.",
+    "remove": "Usuń",
+    "removing": "Usuwanie…",
+    "removeAsk": "Usunąć {{name}} z kumpli-botów? Wasza wspólna historia też zniknie. Bot może dalej wpadać jako stały bywalec.",
+    "removed": "Usunięto z kumpli: {{name}}",
+    "export": "Eksportuj",
+    "import": "Importuj kumpla",
+    "importing": "Importowanie…",
+    "imported": "Dodano do kumpli: {{name}}",
+    "history": "Wspólne gry: {{games}}, ostatnio {{when}}",
+    "historyNone": "Jeszcze żadnej wspólnej gry",
+    "make": "Stwórz kumpla",
+    "full": "Twoja lista jest pełna (32 kumple).",
+    "mic": "Mikrofon:",
+    "mics": {
+      "loves": "uwielbia gadać",
+      "sometimes": "czasem",
+      "rarely": "rzadko",
+      "never": "nigdy (pisze)"
+    },
+    "micAuto": "Automatycznie ({{habit}})",
+    "micAutoPlain": "Automatycznie",
+    "micInfo": "Ile ten kumpel mówi na czacie głosowym w twoich grach, zamiast pisać. „Mikrofon czy czat” na stronie Boty ustawia ogólny poziom; kumpel, który uwielbia mikrofon, mówi dużo częściej, a nieśmiały głównie pisze. „Automatycznie” zależy od tego, kim jest: ile gada, ile ma lat i jak bardzo lubi się popisywać."
+  },
+  "make": {
+    "title": "Stwórz kumpla",
+    "note": "Karta gracza jak w Career: {{budget}} pkt do rozdania na aim, refleks, nerwy, grę zespołową i granaty. Agresja jest za darmo.",
+    "name": "Nick",
+    "kind": "Rodzaj",
+    "kindMade": "Fikcyjna postać",
+    "kindReal": "Na wzór gracza",
+    "realRule": "Na wzór prawdziwego gracza: czat opiera się tylko na osobowości i nigdy niczego nie twierdzi o prawdziwej osobie. Jeśli to udostępnisz, odpowiadasz za to.",
+    "arch": "Rodzaj człowieka",
+    "archNone": "Losowo z nicku",
+    "traits": "Cechy",
+    "traitAny": "Dowolne",
+    "pos": "Pozycja",
+    "gun": "Broń",
+    "left": "Zostało pkt: {{count}}",
+    "over": "Ponad budżet: {{count}} pkt",
+    "add": "Dodaj kumpla",
+    "adding": "Zapisywanie…",
+    "cancel": "Anuluj",
+    "added": "Dodano do kumpli: {{name}}"
+  },
+  "pos": {
+    "entry": "Entry",
+    "awp": "AWPer",
+    "support": "Support",
+    "lurk": "Lurker",
+    "anchor": "Anchor"
+  },
+  "stats": {
+    "aim": "Aim",
+    "reflexes": "Refleks",
+    "nerve": "Nerwy",
+    "teamwork": "Gra zespołowa",
+    "utility": "Granaty",
+    "aggression": "Agresja"
+  },
+  "career": {
+    "recruitTitle": "Kumple-boty na testach",
+    "recruitNote": "Twoi kumple też mogą przyjść na testy. Znasz ich, więc widać ich statystyki.",
+    "recruit": "Zabierz na testy",
+    "recruiting": "Zapisywanie…",
+    "recruited": "Na testach: {{name}}",
+    "there": "W tej Career",
+    "mark": "Kumpel",
+    "none": "Nie masz jeszcze kumpli-botów. Stwórz ich na stronie Ludzie.",
+    "ringerTitle": "Zastępstwo",
+    "ringerNote": "Kumpel-bot gra na zastępstwo tylko w najbliższy wieczór, potem wraca do domu.",
+    "ringerShort": "Brakuje ci graczy do piątki: zastępstwo załata lukę.",
+    "friend": "Kumpel",
+    "sitout": "Pauzuje",
+    "pickFriend": "Wybierz kumpla",
+    "pickSitout": "Wybierz, kto pauzuje",
+    "bring": "Weź zastępstwo",
+    "bringing": "Zapisywanie…",
+    "brought": "{{name}} gra najbliższy wieczór na zastępstwo.",
+    "playing": "Zastępstwo na najbliższy wieczór: {{name}}",
+    "satOut": "{{name}} pauzuje.",
+    "sendHome": "Odeślij do domu",
+    "sending": "Zapisywanie…",
+    "notNow": "Zastępstwo bierze się na najbliższy scrim albo mecz, zanim się zacznie."
+  },
+  "errors": {
+    "unreachable": "Brak połączenia z aplikacją."
+  }
+}

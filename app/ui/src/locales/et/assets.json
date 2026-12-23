@@ -134,5 +134,9 @@
   "textureCountMatchingMaps_one": "{{count}} tekstuur päringule „{{query}}“ kaartides",
   "textureCountMatchingMaps_other": "{{count}} tekstuuri päringule „{{query}}“ kaartides",
   "mapsScopeSuffix": " · tekstuurid, mida kaardid enda sees kannavad",
-  "andMore": "ja veel {{count}}"
+  "andMore": "ja veel {{count}}",
+  "no3d": "See arvuti ei saa siin 3D-pilti kuvada.",
+  "view3dStopped": "3D-vaade jääb selles arvutis pidevalt seisma. Sinu töö on alles.",
+  "tryAgain": "Proovi uuesti",
+  "resetView": "Lähtesta vaade"
 }

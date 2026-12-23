@@ -1,0 +1,420 @@
+{
+  "pickMap": "Chọn map để làm chiến thuật",
+  "pickMapNote": "Những map mà bot đã biết đường.",
+  "makePlans": "Làm chiến thuật",
+  "noNavMaps": "Bot chưa biết đường ở map nào của bạn. Bác sĩ map có thể dạy chúng một map.",
+  "otherMap": "Map khác",
+  "couldntOpen": "Không mở được {{map}}",
+  "couldntLoad": "Không tải được chiến thuật của map.",
+  "reading": "Đang đọc {{map}}…",
+  "noNav": "Bot chưa biết map này",
+  "noNavOne": "Bot cần nav để biết đường trên map rồi mới theo được chiến thuật. Bác sĩ map có thể tạo nav.",
+  "openDoctor": "Mở Bác sĩ map",
+  "somewhere": "Chỗ chưa đặt tên",
+  "near": {
+    "site": "Gần site {{site}}",
+    "t": "Gần spawn T",
+    "ct": "Gần spawn CT"
+  },
+  "noPlaces": "Nav của map này không có tên khu vực, nên các điểm dừng được đặt tên theo chỗ gần đó.",
+  "addPlaces": "Đặt tên khu vực trong Callout",
+  "groupN": "Nhóm {{n}}",
+  "unnamed": "Chiến thuật chưa đặt tên",
+  "newPlan": "Chiến thuật mới",
+  "newPlanButton": "Chiến thuật mới…",
+  "plansFull": "Một map có tối đa {{count}} chiến thuật.",
+  "modePlans_other": "+{{count}} chiến thuật cho chế độ khác",
+  "modePlansInfo": "Chiến thuật cho phe riêng của một chế độ (như phe đi tìm của Trốn tìm) được giữ nguyên.",
+  "everyone": "Cả đội",
+  "parts": "Phần",
+  "tabs": {
+    "plans": "Chiến thuật",
+    "book": "Playbook",
+    "throws": "Đường ném đã lưu"
+  },
+  "team": "Phe",
+  "undo": "Hoàn tác",
+  "redo": "Làm lại",
+  "skipped_other": "Không đọc được {{count}} dòng trong chiến thuật của map này. Lưu lại sẽ bỏ chúng đi.",
+  "newer": "Các chiến thuật này được làm bằng Loner-Strike mới hơn. Những cài đặt bản này không biết được giữ nguyên.",
+  "bots_other": "{{count}} bot",
+  "whenShort": {
+    "any": "Round bất kỳ",
+    "pistol": "Pistol",
+    "broke": "Khi cháy túi"
+  },
+  "start": {
+    "t": "Chưa có chiến thuật T",
+    "ct": "Chưa có chiến thuật CT",
+    "text": "Bắt đầu từ một mẫu có sẵn, như split hay rush, rồi kéo các điểm dừng tới chỗ bạn muốn."
+  },
+  "newTitle": {
+    "t": "Chiến thuật T mới",
+    "ct": "Chiến thuật CT mới"
+  },
+  "whichSite": "Site nào?",
+  "placing": "Nhấp vào chỗ {{group}} đi tiếp. Esc để hủy.",
+  "mapHint": "Kéo một điểm dừng để di chuyển nó. Kéo map để nhìn quanh, lăn chuột để thu phóng.",
+  "madeToo": "Cũng đã tạo: {{plans}}. Nó kết thúc bằng một trong số đó.",
+  "removeAsk": "Gỡ “{{plan}}”?",
+  "saving": "Đang lưu…",
+  "saved": "Đã lưu. Bot dùng nó từ round tới.",
+  "couldntSave": "Không lưu được chiến thuật.",
+  "savedWhere": "Lưu cùng map",
+  "saveInfo": "Chiến thuật được giữ cùng map, nên có trong bản sao lưu và đi theo khi bạn sao chép map lên server.",
+  "test": "Test…",
+  "testNote": "Bot đánh theo chiến thuật của bạn trong Mô phỏng map, và bạn xem chúng thắng thường xuyên đến đâu",
+  "testSaves": "Lưu, rồi bot đánh theo chiến thuật của bạn trong Mô phỏng map",
+  "setting": "Bot dùng chiến thuật thường xuyên đến đâu…",
+  "settingNote": "“Bot dùng chiến thuật” ở trang “Bot”",
+  "toServers": "Sao chép sang server của bạn…",
+  "toServersNote": "Ở trang “Map”: chọn map, rồi “Sao chép sang server”",
+  "record_other": "Đến giờ thắng {{won}}/{{count}} round.",
+  "shared": {
+    "found_other": "Map này đi kèm {{count}} chiến thuật: {{names}}. Bot chỉ dùng nếu bạn thêm chúng.",
+    "add": "Thêm vào chiến thuật của tôi",
+    "addMenu_other": "Thêm {{count}} chiến thuật đi kèm map",
+    "adding": "Đang thêm…",
+    "added_other": "Đã thêm. Bot dùng chúng từ round tới.",
+    "full_other": "{{count}} chiến thuật chưa được thêm: một map có tối đa {{max}}."
+  },
+  "planSettings": "Cài đặt chiến thuật",
+  "planName": "Tên chiến thuật",
+  "sayIt": "Gõ tên này trong trận là đội bạn chạy nó.",
+  "useIt": "Dùng",
+  "when": {
+    "any": "Round bất kỳ",
+    "pistol": "Round súng lục",
+    "broke": "Khi cháy túi"
+  },
+  "howOften": "Bao lâu một lần",
+  "often": {
+    "rarely": "Hiếm khi",
+    "normal": "Bình thường",
+    "often": "Thường xuyên",
+    "never": "Chỉ khi được gọi"
+  },
+  "more": "Thêm",
+  "moreSet": "Có cài đặt ở đây",
+  "duplicate": "Nhân bản",
+  "removePlan": "Gỡ chiến thuật",
+  "remove": "Gỡ",
+  "buy": "Mua đồ",
+  "buys": {
+    "any": "Như thường",
+    "save": "Save",
+    "force": "Force"
+  },
+  "extras": "Bot dư",
+  "extrasInfo": "Bot đi đâu khi đội đông hơn chiến thuật.",
+  "extrasBy": {
+    "auto": "Tùy bot",
+    "big": "Vào nhóm đông nhất",
+    "even": "Chia đều",
+    "free": "Tự chơi"
+  },
+  "min": "Số người tối thiểu",
+  "minInfo": "Chiến thuật không được dùng khi đội ít người hơn số này.",
+  "limit": "Số lần mỗi hiệp",
+  "limitInfo": "Số lần dùng nhiều nhất trước khi đổi phe.",
+  "noLimit": "Không giới hạn",
+  "deadline": "Bỏ chiến thuật sau",
+  "deadlineInfo": "Nếu đến lúc này đội vẫn chưa lên đường vào site, nó chạy chiến thuật tiếp theo, hoặc tự chơi.",
+  "none": "Không bao giờ",
+  "secs": "s",
+  "otherwise": "Sau đó chơi",
+  "otherwiseNone": "Tự chơi",
+  "finish": "Kết thúc bằng",
+  "finishInfo": "Chiến thuật chỉ là phần mở đầu round. Khi hết nó, bot chọn một trong các cách này tùy những gì đã thấy.",
+  "modes": "Chế độ chơi",
+  "modesInfo": "Không chọn gì: mọi chế độ thường. Ở chế độ có cách chơi riêng, T và CT là các phe của nó: Trốn tìm phe trốn (T) và phe tìm (CT), Jailbreak tù nhân (T) và cai ngục (CT), Base Builder phe xây (CT, điểm dừng cuối là chỗ họ xây), Tử thủ phe thủ (CT), Zombie Plague con người (CT). Battle Royale: phe nào cũng được; mỗi nhóm là chỗ nhảy dù của một tổ đội, rồi đến đường nhặt đồ của nó.",
+  "addGroup": "Thêm nhóm",
+  "groupsFull": "Tối đa {{count}} nhóm",
+  "groupName": "Tên nhóm",
+  "howMany": "Số người trong {{group}}",
+  "fewer": "Bớt người trong {{group}}",
+  "moreIn": "Thêm người vào {{group}}",
+  "removeGroup": "Gỡ nhóm",
+  "addStop": "Thêm điểm dừng",
+  "stopsFull": "Tối đa {{count}}",
+  "clickMap": "Nhấp vào map…",
+  "removeStop": "Gỡ điểm dừng {{n}}",
+  "doAt": "Tại {{place}}",
+  "throwAt": "Ném tại {{place}}",
+  "acts": {
+    "go": "Đi tiếp",
+    "wait": "Chờ đủ người",
+    "hold": "Giữ ở đây",
+    "end": "Vào site"
+  },
+  "noThrow": "Không ném",
+  "nades": {
+    "flash": "Flash",
+    "smoke": "Khói",
+    "he": "Lựu đạn HE"
+  },
+  "goneThrow": "Một đường ném đã bị gỡ",
+  "savedThrows": "Đường ném đã lưu",
+  "who": "Hợp nhất với",
+  "whoInfo": "Bot giỏi việc này nhất sẽ nhận nó.",
+  "kinds": {
+    "any": "Bất kỳ ai",
+    "awp": "AWPer",
+    "entry": "Entry fragger",
+    "support": "Support",
+    "lurk": "Lurker",
+    "bomb": "Người cầm bom",
+    "caller": "Caller",
+    "anchor": "Anchor",
+    "rotator": "Rotator"
+  },
+  "job": "Nhiệm vụ",
+  "jobs": {
+    "any": "Không có",
+    "entry": "Vào đầu tiên",
+    "trade": "Trade kill",
+    "flank": "Đánh bọc sườn",
+    "bait": "Làm mồi",
+    "alive": "Giữ mạng"
+  },
+  "gun": "Súng",
+  "gunInfo": "Thứ bot cố mua, nếu đủ tiền.",
+  "guns": {
+    "any": "Tùy bot",
+    "awp": "AWP",
+    "rifle": "Súng trường",
+    "smg": "SMG",
+    "cheap": "Súng rẻ",
+    "save": "Giữ tiền"
+  },
+  "bot": "Tên bot",
+  "botInfo": "Bot có tên này nhận nhiệm vụ khi nó ở trong đội.",
+  "anyone": "Bất kỳ ai",
+  "pri": "Khi thiếu người",
+  "priInfo": "Nhóm nào được lấp trước khi đội ít người hơn chiến thuật.",
+  "pris": {
+    "1": "Lấp trước",
+    "5": "Bình thường",
+    "9": "Lấp sau cùng"
+  },
+  "need": "Không bao giờ để trống",
+  "needInfo": "Nếu bot của nhóm chết, bot khác sẽ thay",
+  "quiet": "Đi bộ không tiếng",
+  "knife": "Cầm dao chạy",
+  "knifeInfo": "Cho đến khi gặp ai đó",
+  "stay": "Không bao giờ rotate",
+  "stayInfo": "Ở yên khi bom được cài ở chỗ khác",
+  "post": "Sau khi cài bom",
+  "postInfoT": "Những chỗ bot giữ khi bom đã cài.",
+  "postInfoCt": "Chỗ bot tập hợp khi bom đã cài, trước khi cùng nhau vào.",
+  "addSpot": "Thêm chỗ",
+  "removeSpot": "Gỡ chỗ {{n}}",
+  "postSpotOf": "Sau khi cài bom, chỗ {{n}} của {{group}}",
+  "stopOf": "Điểm dừng {{n}} của {{group}}",
+  "startOf": "Chỗ {{group}} xuất phát",
+  "onContact": "Ném khi địch xuất hiện",
+  "waitFor": "Chờ",
+  "waits": {
+    "all": "Cả đội",
+    "group": "Một nhóm",
+    "for": "Một lúc",
+    "until": "Đến một thời điểm"
+  },
+  "theGroup": "Nhóm",
+  "howLong": "Bao lâu",
+  "leaveBy": "Rời đi lúc",
+  "leaveByInfo": "Thời điểm trong round mà bot đi tiếp, dù đáng ra còn giữ lâu hơn.",
+  "intoRound": "Thời gian trong round",
+  "goEarly": "Đi sớm khi",
+  "ends": {
+    "contact": "Thấy địch",
+    "kill": "Có kill",
+    "smoke": "Khói đã nổ"
+  },
+  "facing": "Nhìn",
+  "faces": {
+    "auto": "Hướng địch tới",
+    "0": "Phải (đông)",
+    "45": "Lên và phải",
+    "90": "Lên (bắc)",
+    "135": "Lên và trái",
+    "180": "Trái (tây)",
+    "225": "Xuống và trái",
+    "270": "Xuống (nam)",
+    "315": "Xuống và phải"
+  },
+  "floor": "Tầng",
+  "floors": {
+    "low": "Dưới",
+    "mid": "Giữa",
+    "top": "Trên"
+  },
+  "problem": {
+    "noName": "Chiến thuật cần một cái tên có chữ hoặc số.",
+    "sameName": "Đã có chiến thuật khác của phe này mang tên đó.",
+    "noWay": "Bot không tới được đây từ điểm dừng trước. Chúng sẽ dùng chỗ gần nhất tới được, hoặc bỏ qua."
+  },
+  "playPlan": "Chạy chiến thuật",
+  "playAgain": "Chạy lại",
+  "keepPlaying": "Chạy tiếp",
+  "pause": "Tạm dừng",
+  "timeline": "Thời gian trong round",
+  "log": {
+    "running": "Đang chạy {{plan}}.",
+    "ready": "Đủ người rồi. Vào thôi.",
+    "flash": "{{group}}: flash out",
+    "smoke": "{{group}}: smoke out",
+    "he": "{{group}}: nade out",
+    "hold": "{{group}}: giữ ở đây"
+  },
+  "templates": {
+    "blank": {
+      "name": "Chiến thuật trống",
+      "text": "Một nhóm và một điểm dừng"
+    },
+    "rush": {
+      "name": "Rush",
+      "text": "Cả đội vào cùng lúc, sau một quả flash"
+    },
+    "execute": {
+      "name": "Execute",
+      "text": "Khói, flash, rồi vào với người trade phía sau"
+    },
+    "split": {
+      "name": "Split",
+      "text": "Hai nhóm đánh vào site từ hai hướng"
+    },
+    "default": {
+      "name": "Default",
+      "text": "Tản ra, rồi chọn cách kết thúc"
+    },
+    "fake": {
+      "name": "Fake",
+      "text": "Gây ồn ở một site, đánh thật ở site kia"
+    },
+    "contact": {
+      "name": "Contact",
+      "text": "Lặng lẽ áp sát, bị phát hiện thì vào"
+    },
+    "pick": {
+      "name": "Pick rồi vào",
+      "text": "AWP lấy một kill, rồi cả đội vào"
+    },
+    "eco": {
+      "name": "Eco rush",
+      "text": "Rush giá rẻ khi cháy túi"
+    },
+    "antieco": {
+      "name": "Anti-eco",
+      "text": "Đi theo cặp để trade, khi đối thủ cháy túi"
+    },
+    "postplant": {
+      "name": "Cài rồi giữ",
+      "text": "Chiếm site, rồi giữ nó từ xa"
+    },
+    "212": {
+      "name": "2-1-2",
+      "text": "Hai người mỗi site, một người ở mid"
+    },
+    "32": {
+      "name": "3-2",
+      "text": "Ba người một site, hai người site kia"
+    },
+    "stack": {
+      "name": "Stack",
+      "text": "Gần cả đội dồn vào một site"
+    },
+    "push": {
+      "name": "Push rồi lùi",
+      "text": "Đón địch sớm, rồi giữ site"
+    },
+    "retake": {
+      "name": "Giữ rồi retake",
+      "text": "Giữ, rồi tập hợp và cùng retake"
+    },
+    "ecostack": {
+      "name": "Eco stack",
+      "text": "Dồn cả đội vào một site khi cháy túi"
+    }
+  },
+  "book": {
+    "title": {
+      "t": "Playbook T",
+      "ct": "Playbook CT"
+    },
+    "intro": "Chạy chiến thuật nào ở round nào. Để trống một phần thì bot tự chọn.",
+    "none": "Làm vài chiến thuật trước, rồi ghi ở đây chúng dành cho round nào.",
+    "slot": {
+      "pistol": "Round súng lục",
+      "won": "Sau khi thắng pistol",
+      "lost": "Sau khi thua pistol",
+      "gun": "Round súng",
+      "slump": "Sau vài round thua",
+      "last": "Round cuối của hiệp"
+    },
+    "info": {
+      "pistol": "Round đầu tiên của mỗi hiệp.",
+      "won": "Round sau một round súng lục bạn thắng.",
+      "lost": "Round sau một round súng lục bạn thua.",
+      "gun": "Mọi round khác có tiền mua đồ.",
+      "slump": "Khi đội cứ thua liên tục.",
+      "last": "Round cuối trước khi đổi phe."
+    },
+    "auto": "Bot tự chọn.",
+    "normal": "Round thường, không chiến thuật",
+    "gone": "{{plan}} (đã gỡ)",
+    "add": "Chọn chiến thuật",
+    "another": "Thêm cái nữa",
+    "how": "Round súng chạy thế nào",
+    "order": "Theo thứ tự",
+    "mix": "Trộn lẫn",
+    "planN": "Chiến thuật {{n}}",
+    "up": "Đưa chiến thuật {{n}} lên",
+    "down": "Đưa chiến thuật {{n}} xuống",
+    "remove": "Bỏ chiến thuật {{n}} ra",
+    "full": "Tối đa {{count}} dòng"
+  },
+  "throws": {
+    "none": "Map này chưa có đường ném nào được lưu.",
+    "fromTo": "{{from}} tới {{to}}",
+    "how": {
+      "duck": "ngồi",
+      "jump": "nhảy",
+      "run": "chạy"
+    },
+    "used_other": "trong {{count}} chiến thuật",
+    "removeOne": "Gỡ {{name}}",
+    "rename": "Đổi tên",
+    "renameOne": "Đổi tên {{name}}",
+    "newName": "Tên mới",
+    "badName": "Đặt một cái tên có chữ hoặc số.",
+    "sameName": "Đã có đường ném khác mang tên đó.",
+    "removeAsk_other": "{{count}} chiến thuật đang dùng “{{name}}”. Gỡ nó khỏi chúng luôn?",
+    "howTo": "Cách lưu một đường ném",
+    "step1": "Chơi map {{map}} và ném lựu đạn tới chỗ bạn muốn.",
+    "step2": "Ngay sau đó, gõ /savethrow kèm một cái tên, như /savethrow khoi mid.",
+    "step3": "Nó hiện ở đây và trong danh sách đường ném của mọi chiến thuật."
+  },
+  "groups": {
+    "Rush": "Rush",
+    "Entry": "Entry",
+    "Support": "Support",
+    "Bomb": "Bom",
+    "First way": "Hướng 1",
+    "Second way": "Hướng 2",
+    "Mid": "Mid",
+    "Lurker": "Lurker",
+    "Fake": "Fake",
+    "Hit": "Đánh chính",
+    "Everyone": "Cả đội",
+    "AWP": "AWP",
+    "Others": "Còn lại",
+    "First": "Đi đầu",
+    "Behind": "Theo sau",
+    "First site": "Site đầu",
+    "Other site": "Site kia",
+    "Stack": "Stack",
+    "Anchor": "Anchor",
+    "Push": "Push"
+  }
+}

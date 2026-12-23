@@ -1,0 +1,54 @@
+{
+  "controls": {
+    "title": "Steam Deck-irányítás",
+    "summary": "A hátsó gombok beállítása a Loner-Strike menükhöz, a hanghoz és a vásárláshoz.",
+    "where": "Játék módban nyisd meg a Counter-Strike-ot a könyvtáradban, válaszd a kontroller ikont, majd az Elrendezés szerkesztése lehetőséget. Ha az elrendezésedben még nincsenek billentyűzetgombok, indulj ki a Steam Billentyűzet (WASD) és egér sablonjából. Aztán állítsd be ezeket a gombokat, a többi maradhat:",
+    "button": "Gomb",
+    "key": "Billentyű",
+    "does": "Mit csinál",
+    "rows": {
+      "l4": {
+        "button": "L4 (hátul, bal fent)",
+        "key": "F3",
+        "does": "Loner-Strike menü: módok, pályák, botok, meccs"
+      },
+      "r4": {
+        "button": "R4 (hátul, jobb fent)",
+        "key": "F4",
+        "does": "Gyorsmenü"
+      },
+      "l5": {
+        "button": "L5 (hátul, bal lent)",
+        "key": "K",
+        "does": "Nyomva tartva beszéd a hangchaten"
+      },
+      "r5": {
+        "button": "R5 (hátul, jobb lent)",
+        "key": "B",
+        "does": "Vásárlómenü"
+      },
+      "dpad": {
+        "button": "D-pad fel, jobbra, le, balra",
+        "key": "1 2 3 4",
+        "does": "Fegyverek és az első menüpontok"
+      },
+      "lpad": {
+        "button": "Bal trackpad körmenüként",
+        "key": "5 6 7 8 9 0 Y",
+        "does": "A többi menüpont (8 vissza, 9 tovább, 0 bezárás) és a chat"
+      },
+      "view": {
+        "button": "Nézet gomb (a képernyőtől balra)",
+        "key": "Tab",
+        "does": "Eredménytábla"
+      }
+    },
+    "chat": "Chat és /parancsok: nyomd meg az Y-t a chathez, aztán Steam + X a billentyűzethez. Gépelj, aztán nyomj rajta Entert.",
+    "rest": "A vásárlómenü trackpad-kattintásra is reagál. Bővebben a dokumentációban."
+  },
+  "keyboard": {
+    "title": "A Steam billentyűzetének megnyitása, ha egy szövegmezőre koppintasz",
+    "note": "Az érintőképernyőn. Steam + X bármikor megnyitja.",
+    "noteGameMode": "Játék módban akkor is, ha trackpaddel kattintasz egyre. Steam + X bármikor megnyitja."
+  }
+}

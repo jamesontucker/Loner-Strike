@@ -38,9 +38,11 @@
   "findLikeSpawnDoor": "Ieškok, pvz., „spawn“ ar „door“",
   "follow": "Sekti",
   "following": "Sekama",
+  "you": "Tu ({{name}})",
   "go": "Eiti į {{classname}}",
   "gravityZones": "Gravitacijos zonos",
   "greenAreasShelteredRed": "Žalios zonos apsaugotos, raudonos atviros. Pasirink zoną, kad pamatytum, kiek ji atvira 16 krypčių (geltona – tupint, mėlyna – stovint).",
+  "greenAreasShelteredRed_cvd": "Uždengtos zonos: {{Good}}, atviros: {{bad}}. Pasirink zoną ir pamatysi, kiek ji atvira 16 krypčių (geltona – pritūpus, mėlyna – stovint).",
   "group": "Grupė",
   "heatMap": "Šilumos žemėlapis",
   "height": "Aukštis",
@@ -53,7 +55,7 @@
   "now": "Ką tik",
   "keepCameraPlayerOrbit": "Laikyti kamerą ant šio žaidėjo (orbitos vaizdas)",
   "killed": "{{killer}} nužudė {{victim}}",
-  "knowledgeBuiltDifferentNav": "Žinios sukurtos kitam nav failui. Sužaisk žemėlapį su botais dar kartą, kad jos būtų sukurtos iš naujo.",
+  "knowledgeBuiltDifferentNav": "Žinios sukurtos kitam nav failui. Jos vėl išsiaiškinamos kaskart, kai žemėlapis paleidžiamas su botais.",
   "layers": "Sluoksniai",
   "leads": "Veda į",
   "locksAll": "Užraktai (visi)",
@@ -98,6 +100,7 @@
   "readingBotsLearned": "Skaitoma, ką išmoko botai…",
   "recentNotes": "Paskutinės pastabos",
   "redMarksKillsPink": "Raudonos žymės – nužudymai, rožinės – kritimai. Tarpas paleidžia ir pristabdo.",
+  "redMarksKillsPink_cvd": "Kryžiukai: {{Kill}} – nužudymai; {{fall}} su linija nuo vietos, kur žaidėjas stovėjo, – kritimai. Tarpas paleidžia ir pristabdo.",
   "replay": "Pakartojimas",
   "rotatingButtons": "Besisukantys mygtukai",
   "rotatingDoors": "Besisukančios durys",
@@ -112,6 +115,7 @@
   "slipperyAreas": "Slidžios zonos",
   "solidWallsEntities": "Kietos sienos (esybės)",
   "spawnPointsTOrange": "Spawno taškai (T oranžiniai, CT mėlyni), šviesos, daiktai, garsai ir kiti žymekliai.",
+  "spawnPointsTOrange_cvd": "Spawno taškai (T: {{t}}, CT: {{ct}}), šviesos, daiktai, garsai ir kitos žymės.",
   "spawnsItems": "Spawnai ir daiktai",
   "speed": "Greitis",
   "spinningParts": "Besisukančios dalys",
@@ -179,6 +183,7 @@
   "corners": "Kampai",
   "pickAreaAnglesBots": "Pasirink zoną, kad pamatytum kampus, kuriuos botai iš jos stebi; šviesesnis = svarbesnis.",
   "mapWalkableAreasBots": "Vaikščiojamų zonų žemėlapis, kuriuo botai naudojasi judėdami. Zonos, į kurias neveda jokia kita zona (salos), rodomos raudonai; vienkryptės jungtys – oranžiškai.",
+  "mapWalkableAreasBots_cvd": "Vaikščiojamų zonų žemėlapis, kuriuo botai naudojasi judėdami. Zonos, į kurias neveda jokia kita zona (salos), pažymėtos spalva: {{bad}}; vienpusės jungtys – spalva: {{trap}}.",
   "yellowLineHeadingYellow": "Geltona linija rodo, kur jis eina; geltonas stulpelis – išgirstas triukšmas.",
   "world": "pasaulis",
   "cutOffRest_one": ", {{count}} atkirsta nuo likusių",
@@ -214,5 +219,7 @@
     "east": "Rytai",
     "south": "Pietūs",
     "west": "Vakarai"
-  }
+  },
+  "playAll": "Leisti viską",
+  "knowledgeHow": "Botai žemėlapio žinias (matymo linijas, priedangas, kampus) išsiaiškina iš nav failo kaskart, kai žemėlapis paleidžiamas su botais: tavo žaidime, serveryje ar Žemėlapių simuliatoriuje. Tai trunka kelias minutes ir išsaugoma eigoje."
 }

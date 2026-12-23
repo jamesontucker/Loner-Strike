@@ -134,5 +134,9 @@
   "textureCountMatchingMaps_one": "{{count}} ტექსტურა „{{query}}“-ით რუკებში",
   "textureCountMatchingMaps_other": "{{count}} ტექსტურა „{{query}}“-ით რუკებში",
   "mapsScopeSuffix": " · ტექსტურები, რომლებიც რუკებს შიგნით აქვთ",
-  "andMore": "და კიდევ {{count}}"
+  "andMore": "და კიდევ {{count}}",
+  "no3d": "ამ კომპიუტერს აქ 3D-ის დახატვა არ შეუძლია.",
+  "view3dStopped": "3D ხედი ამ კომპიუტერზე სულ ჩერდება. შენი ნამუშევარი დაცულია.",
+  "tryAgain": "ხელახლა ცდა",
+  "resetView": "ხედის ჩამოყრა"
 }

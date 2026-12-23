@@ -96,7 +96,7 @@
     "couldntLoadTheBans": "बैन लोड नहीं हो सके।"
   },
   "useBanAsk": {
-    "aTimedBanAlsoEnds": " तय समय वाला बैन सर्वर रीस्टार्ट होने पर भी खत्म हो जाता है।",
+    "timedBanKept": " रीस्टार्ट और अपडेट के बाद भी यह बना रहता है: Loner-Strike खुला रहने पर इसे वापस लगा देता है।",
     "ban": "बैन करें",
     "banned": "बैन किया गया",
     "banForMinutes_one": "{{player}} को {{count}} मिनट के लिए बैन करें? गेम में हों तो उन्हें किक कर दिया जाएगा।",
@@ -124,13 +124,22 @@
     "unban": "अनबैन करें",
     "unbanning": "अनबैन किया जा रहा है…",
     "unban2": "{{player}} को अनबैन करें?",
-    "nobodyIsBannedForGood": "कोई हमेशा के लिए बैन नहीं है।",
-    "bansForASetTime": "तय समय वाले बैन उनका समय खत्म होने या सर्वर रीस्टार्ट होने तक रहते हैं, इसलिए वे यहाँ लिस्ट नहीं होते। किसी को पहले हटाने के लिए गेम या सर्वर रीस्टार्ट करें।",
+    "nobodyIsBanned": "कोई बैन नहीं है।",
+    "timedBansListed": "तय समय वाले बैन के साथ बचा हुआ समय दिखता है। रीस्टार्ट, अपडेट या क्रैश से वे खत्म नहीं होते: Loner-Strike खुला रहने पर उन्हें वापस लगा देता है।",
+    "leftMinutes_one": "{{count}} मिनट बाकी",
+    "leftMinutes_other": "{{count}} मिनट बाकी",
+    "leftHours_one": "{{count}} घंटा बाकी",
+    "leftHours_other": "{{count}} घंटे बाकी",
+    "leftDays_one": "{{count}} दिन बाकी",
+    "leftDays_other": "{{count}} दिन बाकी",
+    "byName": " · {{name}} ने किया",
     "moderatorsBanForUpTo": " मॉडरेटर एक हफ़्ते तक बैन करते हैं; हमेशा वाले बैन कोई एडमिन या ओनर हटाता है।",
     "unbanned": "अनबैन किया गया"
   },
   "playerHistory": {
     "playerHistory": "खिलाड़ियों की हिस्ट्री",
+    "bannedLeft": "बैन · {{left}}",
+    "unbanFirst": "रोल देने के लिए पहले अनबैन करें।",
     "everyoneWhosJoinedNewestFirst": "अब तक जुड़ा हर व्यक्ति, सबसे नया पहले।",
     "everyoneWhosJoinedNewestFirst2": "अब तक जुड़ा हर व्यक्ति, सबसे नया पहले। एक क्लिक में किसी को रोल दें, या बैन करें।",
     "makeAnOwnerOwnersCan": "{{name}} को ओनर बनाएँ? ओनर सर्वर सेटिंग्स बदल सकते हैं और कंसोल कमांड चला सकते हैं।",

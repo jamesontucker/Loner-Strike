@@ -34,6 +34,7 @@
     "acceptedAnInvite": "รับคำเชิญ",
     "madeAnInviteForA": "สร้างคำเชิญผู้ดูแล",
     "typedInTheConsole": "พิมพ์ในคอนโซล: {{command}}",
+    "changedTheChatCommands": "เปลี่ยนคำสั่งแชท",
     "changedTheModesInThe": "เปลี่ยนโหมดในการโหวตโหมด",
     "changedA5v5Match": "เปลี่ยนแมตช์ 5v5",
     "sent": "ส่ง {{cmd}}",
@@ -46,7 +47,8 @@
     "mutedAPlayer": "มิวต์ผู้เล่น",
     "setFor": "ตั้ง {{cvar}} เป็น {{value}} สำหรับโหมด {{mode}}",
     "setTo": "ตั้ง {{cvar}} เป็น {{value}}",
-    "changedAModeSetting": "เปลี่ยนการตั้งค่าโหมด"
+    "changedAModeSetting": "เปลี่ยนการตั้งค่าโหมด",
+    "madeAChange": "แก้ไขบางอย่าง"
   },
   "controlRoute": {
     "serviceUrl": "Service URL",

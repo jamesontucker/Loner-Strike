@@ -194,5 +194,10 @@
     "saving": "Saugoma…"
   },
   "saved": "Išsaugota.",
+  "onDisk": {
+    "text": "Nustatymai ({{label}}) pasikeitė po to, kai šis puslapis juos perskaitė (žaidimas išsaugo configą, kai užsidaro). Pradėti iš naujo nuo naujų nustatymų ar palikti savo pasirinkimus? Išsaugojus tavo pasirinkimus, tai, kas pasikeitė, bus perrašyta.",
+    "reload": "Naudoti naujus nustatymus",
+    "keep": "Palikti mano pasirinkimus"
+  },
   "seeThrough": "Permatomas"
 }

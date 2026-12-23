@@ -12,21 +12,25 @@
   "facing": "{{xyz}} · Blick nach {{degrees}}°",
   "getMap": "Map holen",
   "groups": {
-    "create": {
-      "label": "Erstellen",
-      "blurb": "Bau deine eigenen Maps, Spielmodi, Kreaturen und Plugins."
+    "studios": {
+      "label": "Studios",
+      "blurb": "Bau deine eigenen Maps, Spielmodi, Waffen, Klassen, Kreaturen und Plugins."
     },
-    "mapTools": {
-      "label": "Map-Werkzeuge",
-      "blurb": "Mach jede Map fit für Bots und Spieler: Fehlendes beheben, Bots anlernen, Orte benennen, Radar erstellen."
+    "testFix": {
+      "label": "Testen & beheben",
+      "blurb": "Lass Bots eine Map oder einen Modus ausprobieren und behebe, was fehlt oder wo sie hängen bleiben."
     },
-    "personalize": {
+    "mapExtras": {
+      "label": "Map-Extras",
+      "blurb": "Benenne die Orte einer Map, mach Pläne für ihre Bots, erstell ihr Radar, schau dich in ihr um und stöbere in Texturen und Models."
+    },
+    "watching": {
+      "label": "Ansehen",
+      "blurb": "Sieh dir aufgenommene Bot-Matches und deine Demos an."
+    },
+    "customize": {
       "label": "Personalisieren",
       "blurb": "Mach das Spiel zu deinem: dein Crosshair und deine Tasten, wer die Bots sind, dein Spray."
-    },
-    "watch": {
-      "label": "Ansehen & prüfen",
-      "blurb": "Schau dich in Maps um, sieh dir Bot-Matches und Demos an, stöbere in Texturen und Models."
     },
     "share": {
       "label": "Teilen",
@@ -70,6 +74,18 @@
       "label": "Spielmodus-Studio",
       "blurb": "Bau einen Spielmodus aus Nodes und Verbindungen, dann teste ihn mit Bots und sieh ihm beim Laufen zu."
     },
+    "weapons": {
+      "label": "Waffen-Studio",
+      "blurb": "Bau Waffen, Items und Power-ups und probier sie auf einem 3D-Schießstand aus."
+    },
+    "skins": {
+      "label": "Skin-Studio",
+      "blurb": "Dein eigener Look für Waffen, Spielermodelle und Hände: Bilder, Farben und Sticker, live in 3D."
+    },
+    "classes": {
+      "label": "Klassen-Studio",
+      "blurb": "Bau eigene Spielerklassen, etwa einen Scout oder einen Tank, für jeden Spielmodus."
+    },
     "creatures": {
       "label": "Kreaturen-Studio",
       "blurb": "Bau die Kreaturen, die Modi auf dich hetzen: Zombies, Aliens, Geschütze und Bosse, samt ihren Wellen."
@@ -84,7 +100,7 @@
     },
     "health": {
       "label": "Map-Simulator",
-      "blurb": "Bots spielen ein paar Minuten ein Match auf einer Map; ein Bericht zeigt, wo sie kämpfen, fallen, hängen bleiben oder nie hingehen."
+      "blurb": "Bots spielen ungesehen ein ganzes Match, und ein Bericht zeigt, wo sie kämpfen, stürzen, hängen bleiben oder nie hingehen. Playtest heißt, du spielst selbst."
     },
     "navfix": {
       "label": "Nav-Reparatur",
@@ -94,9 +110,13 @@
       "label": "Callouts",
       "blurb": "Benenne Orte auf einer Map, damit Bots sagen, wo sie sind, und verstehen, welchen Ort du meinst."
     },
+    "tactics": {
+      "label": "Taktiken",
+      "blurb": "Mach Pläne für eine Map: wer wohin geht, wann sie warten, was sie werfen. Bots setzen sie um."
+    },
     "radar": {
       "label": "Radar-Ersteller",
-      "blurb": "Erstell die Übersicht einer Map: das Bild von oben, das Zuschauer und HLTV-Zuschauer sehen, aus der Map gezeichnet."
+      "blurb": "Erstell das Radar einer Map (ihre Übersicht): das Bild von oben, das Zuschauer und HLTV-Zuschauer sehen, aus der Map gezeichnet."
     },
     "playercfg": {
       "label": "Crosshair & Config",
@@ -133,6 +153,10 @@
     "balance": {
       "label": "Modus-Balance",
       "blurb": "Bots spielen einen Modus mehrmals bei jeder Stärke; du siehst, welche Seite öfter gewinnt und wie deutlich."
+    },
+    "botchat": {
+      "label": "Bot-Chat",
+      "blurb": "Was Bots sagen: Stöbere in jeder Zeile, schalte Zeilen aus, schreib eigene und leg fest, wer sie wann sagt."
     }
   },
   "replaysComeMapSimulator": "Replays kommen aus dem Map-Simulator: Bots spielen eine Map und du siehst, wohin sie gingen.",

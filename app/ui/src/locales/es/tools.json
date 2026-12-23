@@ -12,21 +12,25 @@
   "facing": "{{xyz}} · mirando a {{degrees}}°",
   "getMap": "Conseguir el mapa",
   "groups": {
-    "create": {
-      "label": "Crear",
-      "blurb": "Construye tus propios mapas, modos de juego, criaturas y plugins."
+    "studios": {
+      "label": "Estudios",
+      "blurb": "Crea tus propios mapas, modos de juego, armas, clases, criaturas y plugins."
     },
-    "mapTools": {
-      "label": "Herramientas de mapas",
-      "blurb": "Deja cualquier mapa listo para bots y jugadores: arregla lo que falta, enséñales a los bots, nombra lugares, haz su radar."
+    "testFix": {
+      "label": "Probar y arreglar",
+      "blurb": "Deja que los bots prueben un mapa o un modo, y arregla lo que falta o donde se traban."
     },
-    "personalize": {
+    "mapExtras": {
+      "label": "Extras de mapas",
+      "blurb": "Nombra los lugares de un mapa, crea planes para sus bots, haz su radar, recórrelo y explora texturas y modelos."
+    },
+    "watching": {
+      "label": "Ver",
+      "blurb": "Mira partidas de bots grabadas y tus demos."
+    },
+    "customize": {
       "label": "Personalizar",
       "blurb": "Haz tuyo el juego: tu mira y tus teclas, quiénes son los bots, tu spray."
-    },
-    "watch": {
-      "label": "Ver e inspeccionar",
-      "blurb": "Recorre mapas, mira partidas de bots y demos, explora texturas y modelos."
     },
     "share": {
       "label": "Compartir",
@@ -74,6 +78,18 @@
       "label": "Estudio de modos",
       "blurb": "Arma un modo de juego con nodos y cables, pruébalo con bots y míralo correr."
     },
+    "weapons": {
+      "label": "Estudio de armas",
+      "blurb": "Crea armas, objetos y power-ups, y pruébalos en un campo de tiro 3D."
+    },
+    "skins": {
+      "label": "Estudio de skins",
+      "blurb": "Tu propio aspecto para armas, modelos de jugador y manos: imágenes, colores y stickers, en vivo en 3D."
+    },
+    "classes": {
+      "label": "Estudio de clases",
+      "blurb": "Crea tus propios tipos de jugador, como un Scout o un Tanque, para cualquier modo de juego."
+    },
     "creatures": {
       "label": "Estudio de criaturas",
       "blurb": "Crea las criaturas que los modos te lanzan: zombis, aliens, torretas y jefes, con sus oleadas."
@@ -88,7 +104,7 @@
     },
     "health": {
       "label": "Simulador de mapas",
-      "blurb": "Los bots juegan una partida en un mapa por unos minutos; un reporte muestra dónde pelean, caen, se traban o nunca van."
+      "blurb": "Los bots juegan una partida completa sin que la veas, y un reporte muestra dónde pelean, caen, se traban o nunca van. Probar es jugarlo tú."
     },
     "navfix": {
       "label": "Reparador de nav",
@@ -98,9 +114,13 @@
       "label": "Calls",
       "blurb": "Nombra los lugares de un mapa, para que los bots digan dónde están y entiendan a dónde te refieres."
     },
+    "tactics": {
+      "label": "Tácticas",
+      "blurb": "Crea planes para un mapa: quién va adónde, cuándo esperan, qué tiran. Los bots los ejecutan."
+    },
     "radar": {
       "label": "Creador de radar",
-      "blurb": "Haz el overview de un mapa: la imagen desde arriba que ven los espectadores, también en HLTV, dibujada a partir del mapa."
+      "blurb": "Haz el radar de un mapa (su overview): la imagen desde arriba que ven los espectadores, también en HLTV, dibujada a partir del mapa."
     },
     "playercfg": {
       "label": "Mira y config",
@@ -137,6 +157,10 @@
     "balance": {
       "label": "Equilibrio de modos",
       "blurb": "Los bots juegan un modo varias veces en cada nivel; mira qué bando gana más, y por cuánto."
+    },
+    "botchat": {
+      "label": "Chat de los bots",
+      "blurb": "Lo que dicen los bots: revisa cada frase, desactiva frases y escribe las tuyas, con quién las dice y cuándo."
     }
   },
   "replaysComeMapSimulator": "Las repeticiones vienen del Simulador de mapas: los bots juegan un mapa y tú ves a dónde fueron.",

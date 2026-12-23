@@ -1,5 +1,5 @@
 {
-  "addedTracks_other": "{{count}} parça eklendi. Sonraki haritadan itibaren çalar.",
+  "addedTracks_other": "{{count}} parça eklendi. Sonraki haritadan itibaren çalarlar.",
   "adding": "Ekleniyor…",
   "announcer": "Spiker",
   "appliesNextStart": "Değişiklikler oyun bir sonraki başladığında uygulanır.",
@@ -112,6 +112,8 @@
   "moved": "Taşındı",
   "nameOn": "{{name}} açık",
   "nameOff": "{{name}} kapalı",
+  "turningOn": "Açılıyor: {{name}}…",
+  "turningOff": "Kapatılıyor: {{name}}…",
   "byAuthor": "yapan: {{author}}",
   "nextMapNote": "Ses değişiklikleri sonraki haritada başlar.",
   "turning": {

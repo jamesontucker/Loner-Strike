@@ -1,0 +1,328 @@
+{
+  "title": "合作",
+  "kicker": "合作 · 這支戰隊裡的好友",
+  "sub": "好友用自己的 Loner-Strike，以本人身分加入你的戰隊。你的 App 保存這個 Career 並負責管理；他們的 App 直接連到你的，從不經過任何人的伺服器。",
+  "friendsCount_other": "{{count}} 位好友，還剩 {{seats}} 個位子",
+  "loading": "載入中…",
+  "saving": "儲存中…",
+  "unreachable": "Loner-Strike 沒有回應。再試一次。",
+  "tryAgain": "再試一次",
+  "trying": "嘗試中…",
+  "turnOn": "開啟合作",
+  "turnOff": "關閉合作",
+  "offAsk_other": "要關閉合作嗎？{{count}} 位好友會立刻全部失去存取權。他們的選手會以機器人身分留在陣容裡。",
+  "th": {
+    "friend": "好友",
+    "playsAs": "扮演",
+    "role": "角色",
+    "status": "狀態"
+  },
+  "joinedWhen": "{{when}}加入",
+  "makingPlayer": "（加入時建立選手）",
+  "bench": "替補",
+  "officer": {
+    "kicker": "幹部",
+    "sub": "{{host}} 不在時，你可以開始準備確認並安排先發五人。{{host}} 的 App 還是要開著。",
+    "in5": "先發五人之一",
+    "other": "換成",
+    "swap": "互換",
+    "hostSub": "你不在時，幹部可以開始準備確認並調換先發五人。你的 App 還是要開著。"
+  },
+  "online": "線上",
+  "seen": "{{when}}上線過",
+  "app": "App {{version}}",
+  "noSteam": "沒有 SteamID：以機器人身分上場",
+  "never": "從未",
+  "justNow": "剛剛",
+  "minutesAgo_other": "{{count}} 分鐘前",
+  "hoursAgo_other": "{{count}} 小時前",
+  "noFriends": "還沒有人。為每位好友各建立一個邀請。",
+  "removeNote": "「移除」會立刻收回對方的金鑰：對方的 App 再也看不到這個 Career。你可以決定對方的選手要以機器人身分留下，還是一起離開。",
+  "remove": {
+    "btn": "移除…",
+    "ask": "要把 {{name}} 移出戰隊嗎？對方的存取權會立刻結束。要把對方的選手以機器人身分留在陣容裡嗎？",
+    "keepBot": "移除，留下機器人",
+    "goneAsk": "要移除 {{name}}，並讓對方的選手也一起離開嗎？",
+    "gone": "移除，選手離開"
+  },
+  "invite": {
+    "title": "邀請好友",
+    "sub": "每位好友一個代碼：只能用一次，一天內有效。裡面包含你的 App 位址、它憑證的指紋和一次性密鑰。",
+    "make": "建立邀請",
+    "making": "正在建立邀請…",
+    "copyMessage": "複製訊息",
+    "copyCode": "複製代碼",
+    "copied": "已複製。",
+    "copyFailed": "無法複製。請自己選取代碼並複製。",
+    "done": "完成",
+    "howTheyUse": "對方在自己的 Loner-Strike 貼上：Career、你參加的戰隊、加入好友的戰隊。對方只會看到這個 Career：絕不會看到你的檔案、設定、其他 Career 或伺服器。",
+    "pending": "邀請尚未使用",
+    "expires_other": "{{count}} 小時後過期",
+    "notUsed": "等待你的好友貼上。",
+    "cancel": "取消邀請",
+    "full": "合作戰隊最多五個人：你和四位好友。"
+  },
+  "inviteMessage": "來我的 Loner-Strike Career 加入 {{clan}}！在 Loner-Strike 裡：Career、你參加的戰隊、加入好友的戰隊，然後貼上這個代碼（只能用一次，一天內有效）：\n{{code}}",
+  "reach": {
+    "title": "好友怎麼連到你",
+    "sub": "跟「和好友一起玩」的方式一樣：本網路、直連（你的路由器開放連接埠）、playit.gg 通道，或虛擬區域網路（Tailscale、ZeroTier、Radmin、Hamachi）。",
+    "addresses": "好友連到這台電腦用的位址（用逗號分隔）",
+    "save": "儲存位址",
+    "openPorts": "在我的路由器上開放連接埠",
+    "opening": "正在詢問路由器…",
+    "opened": "你的路由器已開放連接埠。好友可以從 {{address}} 連到你。",
+    "check": "檢查能否連線",
+    "checking": "檢查中…",
+    "reachable": "可以連線",
+    "notReachable": "從這裡連不到（路由器可能不支援回送：請好友試試看）",
+    "none": "請先新增一個位址。",
+    "ports": "連接埠：合作連線 TCP {{link}}，比賽遊戲 UDP {{game}}。",
+    "allGood": "好友可以從 {{address}} 連到你。",
+    "details": "網路詳細資料",
+    "help": "他們還連不到你：怎麼解決"
+  },
+  "set": {
+    "title": "合作之夜",
+    "botTag": "在計分板上幫機器人標示「BOT」（關閉：顯示逼真的 ping）",
+    "balance": "對手強度曲線計入真人人數",
+    "binding": "方案投票結果具約束力（絕不包括錢、陣容或踢人）",
+    "spectators": "其他人可以觀看合作之夜",
+    "wait": "準備確認等待時間（分鐘）",
+    "port": "比賽伺服器連接埠（UDP）",
+    "gameAddress": "給好友的遊戲位址（不是你的位址加那個連接埠時）",
+    "gameAddressHint": "例如 playit UDP 通道：147.185.221.10:41234",
+    "cap": "合作時的陣容上限：{{count}}（最多五個真人，加上一整組五個機器人）。"
+  },
+  "bal": {
+    "title": "平衡",
+    "why": "這個聯賽為什麼比較難：你的陣容裡有 {{people}} 個真人，所以新加入的戰隊會強 {{shift}} 分。只會在賽季之間變動，賽季中絕不會。",
+    "none": "你的陣容裡有 {{people}} 個真人。對手強度曲線會從下一季開始把他們算進去（賽季中絕不會）。",
+    "measured": "測得 {{level}}（範圍 {{lo}}-{{hi}}）。",
+    "startUp": "從高一個級別開始",
+    "startUpAsk": "要從 Main 而不是 Open 開始嗎？Open 賽季還沒打的晚會換成 Main 的。只能在第一場聯賽比賽前改。",
+    "startedUp": "這支戰隊從高一個級別開始。"
+  },
+  "s2": {
+    "title": "投票和建議",
+    "about": "投票主題",
+    "aboutHint": "de_dust2 的 T 方開局",
+    "options": "選項（用逗號分隔）",
+    "optionsHint": "長 A, 中路分推, rush B",
+    "open": "開始投票",
+    "pick": "選 {{option}}",
+    "picked": "已選：{{option}}",
+    "suggestions": "建議",
+    "take": "採納",
+    "not": "現在不要",
+    "why": "原因（對方看得到）",
+    "taken": "已採納",
+    "notTaken": "未採納",
+    "offnights": "好友的場外練習",
+    "offAim": "{{name}}：{{minutes}} 分鐘瞄準練習（第 {{week}} 週）",
+    "offPickup": "{{name}}：一場 {{minutes}} 分鐘的路人局（第 {{week}} 週）",
+    "kind": {
+      "sign": "簽人",
+      "rest": "休息夜",
+      "scrim": "改約戰時間",
+      "other": "其他"
+    }
+  },
+  "tonight": {
+    "title": "今晚合作",
+    "noneInFive": "合作：你的好友都不在今晚先發五人裡。如果他們的選手在裡面，會以機器人身分上場。",
+    "startSub_other": "今晚有 {{count}} 位好友在先發五人裡。開始準備確認：他們的 App 會通知他們。",
+    "startReady": "開始準備確認",
+    "host": "你，房主",
+    "ready": "準備好了",
+    "cant": "今晚不行",
+    "noAnswer": "還沒回應",
+    "offline": "App 從 {{when}}起離線",
+    "missing_other": "{{name}} 和其他人不在。要換人上嗎？",
+    "missingSub": "會開啟「戰隊」頁面的一般換人功能。或者等他們。",
+    "swap": "換人…",
+    "wait": "再等 5 分鐘",
+    "cancel": "取消這晚",
+    "start": "開始合作之夜（{{ready}}/{{count}} 準備好了）",
+    "starting": "正在啟動比賽伺服器…",
+    "startNote": "這晚在隱藏伺服器上進行；你的遊戲會加入，回答「準備好了」的好友也會加入。沒準備好的人會以機器人身分上場。",
+    "running": "合作之夜進行中。你的遊戲會加入比賽伺服器；好友從他們的 App 加入。",
+    "rejoin": "加入這晚",
+    "rejoinNote": "遊戲當掉了或沒加入？再加入一次。你回來之前由機器人代打你的位置。",
+    "said": "{{name}} 說：{{answer}}"
+  },
+  "you": "你",
+  "pos": {
+    "entry": "突破手",
+    "awp": "狙擊手",
+    "support": "輔助",
+    "lurk": "自由人",
+    "anchor": "主防"
+  },
+  "games": {
+    "cstrike": "Counter-Strike 1.6",
+    "czero": "Condition Zero"
+  },
+  "joined": {
+    "kicker": "合作",
+    "title": "你參加的戰隊",
+    "none": "還沒有。好友傳合作邀請給你時，貼在下面。",
+    "hosted": "{{host}} 的 Career",
+    "next": "下一場：對 {{vs}}",
+    "open": "開啟"
+  },
+  "join": {
+    "paste": "加入好友的戰隊：貼上對方的邀請",
+    "peek": "{{clan}}，{{host}} 的 Career（{{game}}）。",
+    "name": "你在對方戰隊裡的名字",
+    "nameHint": "取自你的 Steam 名稱",
+    "btn": "加入戰隊",
+    "joining": "加入中…",
+    "done": "你已加入 {{clan}}。接下來建立你的選手。",
+    "note": "只有你的名字和 SteamID 會傳到好友的 App（讓對方的比賽伺服器認得你），其他什麼都不會。"
+  },
+  "back": "‹ Career 列表",
+  "head": {
+    "when": "{{host}} 的 Career · {{year}} 年{{season}}，第 {{week}} 週",
+    "hosted": "{{host}} 的 Career",
+    "connected": "已連線到 {{host}} 的 App",
+    "offline": "房主離線"
+  },
+  "offline": {
+    "title": "房主離線：連不到 {{host}} 的 Loner-Strike",
+    "refused": "房主的 App 拒絕連線",
+    "asOf": "上次連到：{{when}}。房主不在時什麼都不能做；這段期間保留在這裡的有：下一晚的時間（用來提醒）和你自己的卡片。",
+    "next": "下一場：在 {{map}} 對 {{vs}}"
+  },
+  "tabs": {
+    "team": "戰隊",
+    "league": "聯賽",
+    "locker": "休息室",
+    "me": "我的選手",
+    "scrapbook": "計分板截圖"
+  },
+  "person": "真人",
+  "bot": "機器人",
+  "captain": "隊長",
+  "coachHost": "教練，在場邊看",
+  "thatsYou": "這是你",
+  "benchTitle": "替補",
+  "teamNote": "你看得到戰隊、聯賽和休息室。陣容、試訓、錢和設定都歸 {{host}} 管。",
+  "league": {
+    "clan": "戰隊",
+    "played": "賽",
+    "won": "勝",
+    "lost": "敗",
+    "diff": "+/-",
+    "none": "還沒有聯賽賽季。",
+    "next": "下一場：在 {{map}} 對 {{vs}}",
+    "results": "最近幾晚",
+    "result": "在 {{map}} 對 {{vs}}：{{us}}-{{them}}",
+    "mine": "你 {{k}}-{{d}}"
+  },
+  "mvp": "MVP",
+  "locker": {
+    "say": "在 {{chan}} 說點什麼…",
+    "send": "傳送",
+    "makeFirst": "先建立你的選手，才能在 #clan 說話。",
+    "note": "戰隊的決定還是交給隊長 {{host}}。"
+  },
+  "me": {
+    "kicker": "我的選手",
+    "nights_other": "以真人身分打了 {{count}} 晚：{{k}} 擊殺、{{d}} 死亡。",
+    "whenBots": "機器人代你上場的晚上",
+    "drift": "來自建立時的點數，會稍微往你在比賽中的實際表現靠攏（▲ 表示你的表現把它拉高了）。在你親自打的晚上，你的數值來自你的實際表現。"
+  },
+  "make": {
+    "kicker": "你的選手",
+    "title": "建立你的選手",
+    "editKicker": "你的選手外觀",
+    "editTitle": "名字、位置和外觀",
+    "name": "名字",
+    "country": "國家",
+    "age": "年齡",
+    "pos": "位置",
+    "gun": "槍",
+    "bio": "簡介",
+    "points": "剩餘點數：{{left}}（上限 {{cap}}）",
+    "note": "這些點數只在機器人代你打某一晚時才有作用。在你親自打的晚上，數值都是你自己的。",
+    "btn": "建立我的選手",
+    "save": "儲存",
+    "full": "戰隊陣容滿了。請房主騰出位子。"
+  },
+  "ready": {
+    "title": "準備確認：在 {{map}} 對 {{vs}}",
+    "inFive": "你打{{pos}}",
+    "bench": "你今晚坐板凳",
+    "count": "{{count}} 人中有 {{ready}} 人回答準備好了",
+    "ready": "準備好了",
+    "cant": "今晚不行",
+    "serverUp": "比賽開始了：對 {{vs}}。現在就加入。",
+    "join": "加入這晚"
+  },
+  "avail": {
+    "ask": "對 {{vs}}，{{when}}：你能來嗎？",
+    "yes": "可以",
+    "maybe": "也許",
+    "no": "不行"
+  },
+  "steam": {
+    "note": "房主的 App 不知道你的 SteamID，所以合作之夜你的選手會是機器人。從這台電腦的 Steam 傳送過去（Steam 必須開著）。從下一晚開始生效。",
+    "send": "傳送我的 SteamID",
+    "sent": "已傳送。從下一晚起你的選手就是你本人。"
+  },
+  "play": {
+    "joining": "正在啟動遊戲並加入…",
+    "restartAsk": "你的遊戲開著，沒辦法叫它加入這台伺服器。要關掉再加入嗎？",
+    "restart": "關閉並加入"
+  },
+  "leave": {
+    "btn": "離開戰隊…",
+    "ask": "要離開 {{clan}} 嗎？你的選手會以機器人身分留在那裡；你會保留一份你的選手副本和名人堂紀錄。",
+    "done": "你已離開戰隊。"
+  },
+  "s2f": {
+    "kicker": "投票、建議、場外練習",
+    "binding": "具約束力",
+    "suggest": "向隊長提出建議",
+    "suggestHint": "例如：簽下 #pickup 那個狙擊手",
+    "send": "傳送",
+    "waiting": "等待回應",
+    "offnight": "場外練習（本週還剩 {{left}} 次）",
+    "aim": "瞄準練習",
+    "pickup": "路人局",
+    "minutes": "分鐘",
+    "hits": "命中率 %",
+    "kills": "擊殺",
+    "deaths": "死亡",
+    "sendOff": "送出"
+  },
+  "hall": {
+    "title": "名人堂：合作戰隊",
+    "people_other": "{{count}} 人",
+    "record": "聯賽比賽 {{w}} 勝 {{l}} 敗",
+    "playedIn": "參加過（{{host}} 的 Career）"
+  },
+  "ov": {
+    "vs": "對 {{vs}}",
+    "score": "第 {{round}} 回合（共 {{max}}）：{{us}} - {{them}}"
+  },
+  "scrap": {
+    "none": "還沒有附計分板卡片的合作之夜。",
+    "alt": "在 {{map}} 對 {{vs}} 的最終計分板",
+    "mine": "你 {{k}}-{{d}}，每回合 {{adr}} 傷害，評分 {{rating}}"
+  },
+  "setWhy": {
+    "botTag": "開啟：機器人會顯示為 BOT。關閉（建議）：機器人會有逼真的 ping，像真的計分板一樣。",
+    "balance": "建議開啟。先發五人裡真人越多，戰隊越強，所以聯賽裡新加入的戰隊也會強一點。只會在賽季之間變動。",
+    "binding": "關閉（建議）：方案投票只是參考，由你決定。開啟：由投票決定。絕不適用於錢、陣容或踢人。",
+    "spectators": "讓沒上場的人能在伺服器上觀看合作之夜。"
+  },
+  "joinLink": "加入好友的戰隊 ›",
+  "talked": {
+    "kicker": "機器人記得你說過的話",
+    "text": "來自 #clan 的承諾、方案、要求和爭執。機器人會在比賽中提起。這些只屬於你，並存在房主的電腦上。",
+    "forgetOne": "忘掉",
+    "forgetAll": "全部忘掉",
+    "forgetting": "正在忘掉…"
+  }
+}

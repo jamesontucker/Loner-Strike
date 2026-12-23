@@ -38,7 +38,9 @@
     "map": "地图",
     "latency": "延迟",
     "peopleOfSlots_other": "{{count}} 人 / {{slots}} 个位置",
-    "joiningBusy": "正在加入 {{server}}…"
+    "joiningBusy": "正在加入 {{server}}…",
+    "restartToJoin": "Counter-Strike 已经开着，但不是通过 Steam 启动的，所以没法切换服务器。关掉它，再在 {{server}} 上重新启动吗？游戏里没保存的内容会丢失，你开的游戏里的人也会掉线。",
+    "restartAndJoin": "重启并加入"
   },
   "filterBar": {
     "game": "游戏",
@@ -91,7 +93,7 @@
     "conditionZero": "Condition Zero"
   },
   "empty": {
-    "noServersAreOnThe": "列表里现在没有服务器。在“服务器”里开一台，并在它的“谁能加入”标签里打开“显示在 Loner-Strike 服务器列表”。",
+    "noServersAreOnThe": "列表里现在没有服务器。在“开服 > 新建服务器”里开一台，并在它的“谁能加入”标签里打开“显示在 Loner-Strike 服务器列表”。",
     "noFavoritesYetAddA": "还没有收藏。按地址添加服务器，或者在其他标签里选一台，点“加入收藏”。",
     "serversYouJoinFromHere": "你从这里加入过的服务器会显示在这里。",
     "noGamesFoundOnYour": "你的网络里没找到游戏。确认另一台电脑上游戏在运行，并且你们连的是同一个 Wi-Fi，然后点“全部刷新”。"

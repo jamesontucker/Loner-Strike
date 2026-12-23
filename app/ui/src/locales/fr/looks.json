@@ -1,0 +1,72 @@
+{
+  "button": "Apparence",
+  "title": "{{name}} : apparence",
+  "you": "Toi",
+  "close": "Fermer",
+  "opening": "Ouverture…",
+  "saving": "Enregistrement…",
+  "unreachable": "Impossible de joindre Loner-Strike. Réessaie dans un instant.",
+  "photo": {
+    "title": "Photo",
+    "note": "L'image affichée pour cette personne partout dans Career. Pour l'instant, c'est l'image de son modèle.",
+    "noteOwn": "Ta propre photo, affichée pour cette personne partout dans Career.",
+    "change": "Changer de photo",
+    "default": "Utiliser l'image par défaut",
+    "save": "Enregistrer la photo",
+    "cancel": "Annuler",
+    "saved": "Photo enregistrée.",
+    "cleared": "Retour à l'image par défaut.",
+    "cropNote": "Fais glisser l'image pour la placer dans le carré, et zoome si tu veux. Elle est conservée en 256 x 256.",
+    "cropLabel": "Le carré conservé",
+    "zoom": "Zoom",
+    "tooBig": "Cette image est trop lourde. Choisis-en une de moins de 20 Mo.",
+    "notPicture": "Ce fichier n'est pas une image PNG, JPG ou WebP.",
+    "tooManyPixels": "Cette image dépasse 8192 pixels de côté. Choisis-en une plus petite.",
+    "tooSmall": "Cette image est trop petite. Choisis-en une d'au moins 16 pixels de côté.",
+    "unreadable": "Impossible de lire cette image. Elle est peut-être endommagée."
+  },
+  "model": {
+    "title": "Modèle",
+    "note": "Le modèle de joueur porté lors des soirées Career, pour chaque côté. Tout le monde dans la soirée le voit.",
+    "noteYou": "Le modèle de joueur que tu portes lors des soirées Career, pour chaque côté. Le jeu te l'applique quand tu apparais (lors d'une soirée coop, sur l'ordinateur de l'hôte). Tout le monde dans la soirée le voit.",
+    "ct": "Côté CT",
+    "t": "Côté T",
+    "ctLabel": "Modèle côté CT",
+    "tLabel": "Modèle côté T",
+    "auto": "Automatique",
+    "autoNote": "Automatique : le modèle du clan pour ce côté, avec le logo du clan s'il en a un.",
+    "stock": "Modèles du jeu",
+    "skins": "Studio de skins",
+    "custom": "Modèles personnalisés",
+    "skinNote": "Un skin du Studio de skins basé sur {{base}}. Il est porté sous son propre nom, donc le modèle {{base}} du jeu reste tel quel.",
+    "customNote": "Un modèle personnalisé du dossier models de ton jeu. Le serveur d'une soirée coop en reçoit une copie.",
+    "missing": "Le modèle {{pick}} n'est plus installé, donc il passe en Automatique pour l'instant. Choisis-en un autre ou remets-le en place.",
+    "preview": "Aperçu du modèle",
+    "previewAuto": "Automatique n'a pas d'aperçu : c'est ce que le clan porte ce soir-là.",
+    "opening": "Ouverture du modèle…"
+  },
+  "voice": {
+    "title": "Voix",
+    "you": "Ta voix est la tienne : ton micro.",
+    "noPack": "Le pack de voix des bots n'est pas sur cet ordinateur. Récupère-le sur la page Bots pour choisir une voix.",
+    "noteM": "Voix pour un homme qui écrit en {{lang}}. Automatique : le jeu en choisit une qui va avec le nom.",
+    "noteF": "Voix pour une femme qui écrit en {{lang}}. Automatique : le jeu en choisit une qui va avec le nom."
+  },
+  "named": {
+    "voiceNeedsSex": "Choisis d'abord Homme ou Femme pour choisir une voix.",
+    "voiceReset": "La voix est repassée en Automatique : elle ne correspondait plus à Homme ou Femme.",
+    "voiceNote": "Voix pour quelqu'un qui écrit en {{lang}} avec les paramètres actuels de la page Bots.",
+    "voiceResetKind_one": "La voix d'un bot nommé est repassée en Automatique : elle ne correspondait plus à l'âge de son type.",
+    "voiceResetKind_other": "Les voix de {{count}} bots nommés sont repassées en Automatique : elles ne correspondaient plus à l'âge de leur type.",
+    "voiceResetAge": "La voix est repassée en Automatique : elle ne correspondait plus au nouvel âge."
+  },
+  "micspam": {
+    "title": "Spam micro",
+    "note": "Musique ou sons spammés au micro quand les spammeurs de micro sont activés (Bots › Spammeurs de micro). Pendant les rounds live d'un match, c'est beaucoup plus rare.",
+    "auto": "Selon la personnalité",
+    "never": "Jamais",
+    "music": "Musique",
+    "sound": "Extraits sonores",
+    "saving": "Enregistrement…"
+  }
+}

@@ -16,7 +16,19 @@
     "restartAndJoin": "Yenidən başlat və qoşul"
   },
   "stateTag": {
-    "cantReach": "Əlçatan deyil"
+    "cantReach": "Əlçatan deyil",
+    "notAnswering": "İşləyir · cavab vermir",
+    "notAnsweringWhy": "Prosesi işləyir, amma konsolu bir müddətdir cavab vermir."
+  },
+  "serverUpdates": {
+    "waiting": "Bu server üçün yeniləmələr gözləyir ({{what}}).",
+    "whatsInThem": "İçində nə var",
+    "hide": "Yeni yeniləmələrə qədər gizlət",
+    "title": "{{name}} üçün gözləyən yeniləmələr",
+    "madeHere": "Burada, kompüterinizdə hazırlanır, server başqa maşındadırsa, sonra ora yüklənir. Ayarları, adminləri və xəritələri qalır.",
+    "settingsOnHealth": "Bunun ayarı «Sağlamlıq» tabındadır.",
+    "openHealth": "Sağlamlıq tabını aç",
+    "close": "Bağla"
   },
   "updateNote": {
     "updatesWaitingTheirTurnAnother": "Yeniləmələr növbə gözləyir: hazırda başqa serverinkilər quraşdırılır.",
@@ -101,7 +113,14 @@
     "settingUpALinuxServer": "Linux server qurmaq",
     "stepByStepFromRenting": "Addım-addım: maşın kirayəsindən ilk oyuna qədər",
     "settingUpALinuxServer2": "Linux server qurmaq",
-    "joiningBusy": "Qoşulur…"
+    "joiningBusy": "Qoşulur…",
+    "noGameTitle": "Server açmaq üçün oyun lazımdır",
+    "needsGame": "Serverlər sizin öz Counter-Strike 1.6 və ya Condition Zero nüsxənizdən yaradılır: əvvəlcə oyunu əldə edin.",
+    "needsGameLong": "Server sizin öz Counter-Strike 1.6 və ya Condition Zero nüsxənizdən yaradılır və ona həmin oyunla qoşulursunuz, ona görə Loner-Strike-a əvvəlcə bu kompüterdə oyun lazımdır. Burada heç birini tapmadı.",
+    "needsSetup": "Əvvəlcə Loner-Strike-ı oyununuzda qurun: serverlər ondan yaradılır.",
+    "notSetUpTitle": "Əvvəlcə Loner-Strike-ı qurun",
+    "notSetUpText": "Loner-Strike {{game}} oyununu tapdı, amma orada hələ qurulmayıb. Server içində Loner-Strike olan oyununuzdan (rejimləri, plaginləri və xəritələri ilə) yaradılır, ona görə əvvəlcə onu qurun, sonra burada server yaradın.",
+    "setItUp": "Qur"
   },
   "lockedFor": {
     "adminsOnly": "Yalnız adminlər",
@@ -163,6 +182,10 @@
     "thisNeedsTheServerRunning": "Bunun üçün server işləməlidir, {{host}} isə cavab vermir.",
     "thisNeedsTheServerRunning2": "Bunun üçün server işləməlidir. Onu sahib və ya Admin başladır.",
     "thisNeedsTheServerRunning3": "Bunun üçün server işləməlidir.",
+    "stoppedModes": "Başlanğıc rejimini burada və ya yuxarıdakı «Başlanğıc rejimi» sahəsində seçin, sonra serveri başladın. Server işləyəndə bu səhifə rejimləri canlı dəyişir.",
+    "stoppedSettings": "Bu ayarlar işləyən serverdən oxunur. Görmək və dəyişmək üçün onu başladın.",
+    "stoppedBots": "Bu ayarlar işləyən serverdən oxunur. Görmək və dəyişmək üçün onu başladın. Server keçən dəfəki botlarla başlayır (yeni server 9 botla başlayır).",
+    "startsInMode": "Başladığı rejim",
     "connectingToTheServer": "Serverə qoşulur…",
     "theServerIsntAnsweringYet": "Server hələ cavab vermir.",
     "openTheConsole": "Konsolu aç",
@@ -173,7 +196,7 @@
     "getMaps": "Xəritə əldə et",
     "backToMaps": "Xəritələrə qayıt",
     "rules": "Qaydalar",
-    "funEffects": "Əyləncə və effektlər",
+    "funEffects": "Effektlər",
     "modsCopiedTo": "Modlar köçürüldü: {{name}}",
     "startingIn": "Başladılır: {{name}}, rejim: {{mode}}…",
     "itsOwnersLonerStrike": "sahibinin Loner-Strike tətbiqi",
@@ -238,7 +261,16 @@
     "unsavedChanges": "Saxlanmamış dəyişikliklər",
     "giveTheServerAName": "Serverə ad verin.",
     "visibilityChange": "{{visibility}}. Bunu, parolu və ünvanı <TabLink>Kim qoşula bilər</TabLink> tabında dəyişin.",
-    "visibilityPasswordChange": "{{visibility}}, giriş parolu ilə. Bunu, parolu və ünvanı <TabLink>Kim qoşula bilər</TabLink> tabında dəyişin."
+    "visibilityPasswordChange": "{{visibility}}, giriş parolu ilə. Bunu, parolu və ünvanı <TabLink>Kim qoşula bilər</TabLink> tabında dəyişin.",
+    "otherFolders": "Oyununun oxuya biləcəyi digər qovluqlar",
+    "otherFoldersInfo": "Serverin maşınındakı qovluqlar (hər sətirdə bir), oyunun öz qovluğundan başqa oxuya biləcəyi: başqa yerdə saxladığınız xəritələr və ya digər məzmun, məsələn /mnt/maps. Oyun onları dəyişə bilməz. Serverin qovluğunda başqa yerə aparan link artıq kifayət etmir: oyun öz qovluğu və bunlarla məhdudlaşdırılıb.",
+    "foundLinked": "Bu qovluqlara serverin qovluğundan link var. Bu linkləri oyunun özü də yarada bilər.",
+    "allowFolder": "İcazə ver",
+    "foundLinkedHow": "Yalnız bu server üçün özünüzün yaratdığı qovluqlara icazə verin, məsələn başqa diskdə saxladığınız xəritələr. İcazə verilənlər yuxarıdakı siyahıya düşür; işlətmək üçün yadda saxlayın.",
+    "notThese": "Bunlar yox",
+    "blockedLinks": "Oyun serverin qovluğundakı bu linklərlə artıq gedə bilmir: onlar ev qovluğuna, sistem qovluğuna və ya başqa serverin qovluğuna aparır, hasar isə oyunu oradan uzaq saxlayır. Onların apardığı xəritələr və modellər açılmayacaq.",
+    "blockedLinksHow": "Onların apardığı faylları serverin qovluğuna, ya da ev qovluğundan kənarda öz qovluğunuza (məsələn /mnt/maps) köçürün və ya kopyalayın, sonra həmin qovluğa yuxarıda icazə verin.",
+    "gotIt": "Aydındır"
   },
   "joinSettings": {
     "savedButIsntOnThe": "Yadda saxlanıldı, amma {{server}} hələ server siyahısında deyil: {{error}}",
@@ -393,7 +425,7 @@
     "closeWithoutMakingIt": "Yaratmadan bağla",
     "couldntCheckTheServer": "Serveri yoxlamaq alınmadı.",
     "connectingTo": "Qoşulur: {{host}}…",
-    "sameModesSettingsAdminsAnd": "Öz oyununuzdakı rejimlər, ayarlar, adminlər və xəritələr",
+    "sameModesSettingsAdminsAnd": "Öz oyununuzdakı rejimlər, ayarlar, adminlər, plaginlər və xəritələr",
     "copyThisServersSetup": "Bu serverin quruluşunu köçür",
     "theBasicsClassicDeathmatchKnife": "Əsaslar: klassik, deathmatch, bıçaq, surf və digər daxili rejimlər",
     "settingUpOnItTakes": "{{host}} üzərində qurulur. 5-15 dəqiqə çəkir. Bitənə qədər Loner-Strike-ı açıq saxlayın.",
@@ -456,7 +488,8 @@
     "myGame": "Mənim oyunum",
     "startFresh": "Sıfırdan başla",
     "portUsedBy": "{{port}}: «{{server}}»",
-    "portUsedByHltv": "{{port}}: «{{server}}» serverinin HLTV-si"
+    "portUsedByHltv": "{{port}}: «{{server}}» serverinin HLTV-si",
+    "makingTheServer": "Server yaradılır…"
   },
   "importServer": {
     "closeWithoutAddingTheServer": "Server əlavə etmədən bağlansın?",
@@ -486,9 +519,9 @@
     "useAJoinPasswordFor": "Şəxsi oyunlar üçün giriş parolu işlədin. Kimsə daha girməməlidirsə, onu dəyişin.",
     "onlyInstallModsMapsAnd": "Mod, xəritə və plaginləri yalnız etibar etdiyiniz yerlərdən quraşdırın: plagin sizin kompüterinizdə və ya maşınınızda işləyir.",
     "letTheRightPeopleIn": "Düzgün insanları buraxın",
-    "thisNetworkOnlyYourWi": "«Bu şəbəkə»: yalnız Wi-Fi və ya LAN-ınız. «Ünvanı olan hər kəs»: ünvanı göndərdiyiniz dostlar. «Steam-də siyahıda»: hamı, həm də serverin ünvanı açıq görünür (PC-nizdəki server üçün bu, ev ünvanınızdır).",
+    "thisNetworkOnlyYourWi": "«Bu şəbəkə»: yalnız Wi-Fi və ya LAN-ınız. «Ünvanı olan hər kəs»: ünvanı göndərdiyiniz dostlar. «Steam-də siyahıda»: hamı, həm də serverin ünvanı açıq görünür (kompüterinizdəki server üçün bu, ev ünvanınızdır).",
     "friendsOutsideYourNetworkNeed": "Şəbəkənizdən kənardakı dostlara giriş yolu lazımdır: routerinizdə serverin UDP portunu yönləndirin və ya hamı virtual LAN üzərindən oynasın (ZeroTier, Radmin VPN, Tailscale). Serverin «Kim qoşula bilər» tabına baxın.",
-    "onWindowsAllowLonerStrike": "Windows-da soruşanda Loner-Strike-a və serverə firewall-dan icazə verin, yoxsa insanlar qoşula bilməz. «Cancel» basmısınız? «Windows Security › Allow an app through firewall › hlds.exe»: Private və Public işarələyin.",
+    "onWindowsAllowLonerStrike": "Windows-da soruşanda Loner-Strike-a və serverə firewall-dan icazə verin, yoxsa insanlar qoşula bilməz. «Cancel» basmısınız? «Windows Security › Allow an app through firewall › Loner-Strike game server»: Private və Public işarələyin.",
     "shareTheWorkSharedControl": "İşi bölüşün (Ortaq idarə)",
     "inviteOnlyPeopleYouTrust": "Yalnız etibar etdiyiniz insanları dəvət edin və onları Moderator kimi başladın: kik, mute, qısa banlar və xəritə dəyişmək əksər axşamlara bəs edir.",
     "makeSomeoneAnAdminWhen": "Kiminsə ayarları, rejimləri, xəritələri və restartları dəyişməsi lazım olanda onu Admin edin. «Kim qoşula bilər», parollar, maşın və silmək sizdə qalır.",
@@ -659,7 +692,7 @@
     "mods": "Modlar",
     "skinsModels": "Skinlər və modellər",
     "sounds": "Səslər",
-    "getMore": "Daha çox",
+    "getMore": "Xəritələr və daha çox",
     "communityContent": "İcma kontenti",
     "server": "Server",
     "game": "Oyun",
@@ -724,6 +757,10 @@
       "label": "Oyun öz sandbox-undadır",
       "why": "Oyunun xidməti köhnə Loner-Strike versiyasındandır. Serverin növbəti başlanğıcında yenilənir."
     },
+    "applimits": {
+      "label": "Loner-Strike-ın öz dəyişiklikləri də sandbox-da",
+      "why": "Bu maşın Loner-Strike-ın serverin qovluğunda etdiklərini (yükləmələr, ayarlar, redaktələr) oyunun məhdudiyyətləri ilə işlədə bilmir, ona görə onlar məhdudiyyətsiz işləyir. Bunun üçün systemd 245 və ya daha yenisi (Ubuntu 20.04, Debian 11 və sonrakılar) və Loner-Strike-ın daxil olduğu istifadəçi üçün parolsuz sudo lazımdır."
+    },
     "memory": {
       "why": "Yaddaş demək olar ki, tükənib, ona görə maşın ləngiyə və ya serveri dayandıra bilər. Bu maşında daha az bot və ya server, ya da daha çox yaddaşlı plan kömək edir."
     },
@@ -734,5 +771,114 @@
       "label": "Loglar nəzarət altındadır",
       "why": "Serverin loglarını heç nə qısaltmır, ona görə disk dolana qədər böyüyürlər. Loner-Strike onları gündə bir dəfə qısalda bilər."
     }
+  },
+  "ownCopies": {
+    "allowPlayersWithTheirOwn": "Oyunun öz nüsxəsi olan oyunçulara icazə ver<span>Hər birinə heç kəsinki ilə üst-üstə düşməyən öz ID-si verilir. Növbəti başlanğıcdan</span>",
+    "allowPlayersWithTheirOwn2": "Oyunun öz nüsxəsi olan oyunçulara icazə ver",
+    "onFromTheNextStart": "Oyunun öz nüsxəsi olan oyunçular növbəti başlanğıcdan qoşula bilər",
+    "offFromTheNextStart": "Oyunun öz nüsxəsi olan oyunçular növbəti başlanğıcdan qoşula bilməz",
+    "ownReunionSafe": "Bu server özünüzün qurduğu Reunion-u yükləyir və onun reunion.cfg faylı təhlükəsizdir. Oyunun öz nüsxəsi olan oyunçular qoşula bilər",
+    "ownReunionUnsafe": "Bu server özünüzün qurduğu Reunion-u yükləyir, amma onun reunion.cfg faylı təhlükəsiz deyil: oyunçu başqasının ID-sini götürə bilər. Loner-Strike onu olduğu kimi saxlayır və server yenə başlayır. Təhlükəsiz etmək üçün reunion.cfg faylında bunları təyin edin, sonra serveri yenidən başladın:",
+    "ownReunionSalt": "(32 hərf və rəqəm, 0 ilə başlamır)",
+    "ownReunionUnknown": "Bu server özünüzün qurduğu Reunion-u yükləyir, amma onun reunion.cfg faylını yoxlamaq alınmadı",
+    "claimWaiting": "Oyununuzun qoşulub bu serverin sahibliyini təsdiqləməsi gözlənilir ({{secs}} s qalıb)",
+    "claimDone": "Oyununuz bu serverin sahibliyini təsdiqlədi: bu kompüterdən qoşulanda serverin Sahibi sizsiniz",
+    "claimRefused": "Server oyununuzun sahiblik təsdiqini rədd etdi. Yenidən «Qoşul» düyməsini basın",
+    "claimOtherId": "Bu serverin sahibliyini əvvəllər oyunun başqa nüsxəsi təsdiqləyib. Bu nüsxə ilə təsdiqləmək üçün serverin «Adminlər» səhifəsində köhnə Sahibi silin, sonra yenidən «Qoşul» düyməsini basın",
+    "claimExpired": "Oyununuz serverin sahibliyini vaxtında təsdiqləmədi. Yenidən «Qoşul» düyməsini basın"
+  },
+  "sections": {
+    "overview": "Ümumi baxış",
+    "game": "Oyun",
+    "players": "Oyunçular",
+    "library": "Kitabxana",
+    "advanced": "Əlavə ayarlar",
+    "why": {
+      "overview": "İşləyirmi, insanlar girə bilirmi",
+      "game": "Nə oynanılır və necə",
+      "players": "Kim oyundadır, kim idarə edir, nə ediblər",
+      "library": "Serverdə nə var və oyunçulara nə göndərir",
+      "advanced": "Bir dəfə qurulur, nadir hallarda dəyişir"
+    },
+    "attn": {
+      "reports_one": "{{count}} şikayət gözləyir",
+      "reports_other": "{{count}} şikayət gözləyir",
+      "updates_one": "{{count}} Loner-Strike yeniləməsi gözləyir",
+      "updates_other": "{{count}} Loner-Strike yeniləməsi gözləyir"
+    },
+    "needsLook": "Baxmaq lazımdır"
+  },
+  "nextSteps": {
+    "title": "Yeni server üçün növbəti addımlar",
+    "left_one": "{{total}} addımdan {{count}} qalıb",
+    "left_other": "{{total}} addımdan {{count}} qalıb",
+    "doneWord": "hazırdır",
+    "mode": "Rejimini seçin",
+    "modeNote": "«Oyun › Rejimlər», ya da «Serveri başlat» yanındakı rejim.",
+    "maps": "Xəritə rotasiyasını qurun",
+    "mapsNote": "«Oyun › Rotasiya və digərləri»: oynadığı xəritələr, sırası ilə.",
+    "join": "Kimin qoşula biləcəyinə qərar verin",
+    "joinNote": "Parol, həm də server siyahılarında olub-olmaması.",
+    "admin": "Admin əlavə edin",
+    "adminNote": "«Oyunçular › Adminlər»: serverdə kim əmr işlədə bilər, əvvəlcə siz."
+  },
+  "sendBack": {
+    "what": "Bu serverin yeniləməsi öz maşınında quraşdırılmadı, əvvəlki versiyası isə hələ ora qaytarılmayıb. Loner-Strike bir neçə dəqiqədən bir özü yenidən cəhd edir. Server geri qaytarılana qədər dayanmış qalır ki, heç vaxt yarımçıq yenilənmiş halda işləməsin.",
+    "putBack": "Bu serveri son işlək versiyasına qaytar",
+    "puttingBack": "Geri qaytarılır…",
+    "reinstall": "Bu serverin fayllarını yenidən quraşdır",
+    "reinstalling": "Yenidən quraşdırılır…",
+    "how": "«Geri qaytar» yeniləmədən əvvəlki faylları maşına yenidən göndərir. Bu yenə alınmasa (səbəbi yuxarıdadır), «Yenidən quraşdır» hər şeyi Loner-Strike-ın bu versiyasındakı kimi yenidən göndərir: Valve-in serveri yoxlanılır, sonra bot beyni və bütün fayllar. Ayarları, statistikası və banları qalır. Hər ikisindən sonra yeniləmə yenidən təklif olunur.",
+    "putBackDone": "Server son işlək versiyasına qaytarıldı.",
+    "reinstallGoing": "Faylları yenidən quraşdırılır. Bitəndə serveri başladın.",
+    "short": "Yeniləmə öz maşınında quraşdırılmadı, son işlək versiyası isə hələ qaytarılmayıb, ona görə server dayanmış qalır. Geri qaytarmaq üçün serveri açın."
+  },
+  "status": {
+    "headUp": "İşləyir · xəritə: {{map}} · {{who}}/{{max}}",
+    "headConnecting": "İşləyir · qoşulur…",
+    "headQuiet": "İşləyir, amma cavab vermir",
+    "headStopped": "Dayanıb",
+    "headCrashed": "Çökmədən sonra dayanıb",
+    "noteUp": "Dostlar indi qoşula bilər.",
+    "noteConnecting": "Başlayır. Bu bir neçə saniyə çəkir.",
+    "noteQuiet": "Prosesi işləyir, amma konsolu cavab vermir, ona görə burada nə oynadığını bilmək olmur. Yenidən başladın; təkrarlanırsa, baxın:",
+    "noteCrashed": "Özbaşına dayandı. Nə baş verdiyi və nə etmək lazım olduğu buradadır:",
+    "noteStopped": "Başladın, sonra dostlara ünvanı göndərin.",
+    "toHealth": "Sağlamlıq ›",
+    "friendsJoin": "Dostlar bu ünvana qoşulur:",
+    "reachMachine": "İnternetdə maşınının ünvanı ilə.",
+    "reachDirect": "İnternetdən («Birbaşa» açıqdır). Wi-Fi-ınızda: {{lan}}.",
+    "reachPlayit": "İnternetdən playit.gg vasitəsilə, Loner-Strike açıq olduqca. Wi-Fi-ınızda: {{lan}}.",
+    "reachLan": "«Bu şəbəkə» seçilib: yalnız Wi-Fi və ya LAN-ınızdakı insanlar qoşula bilər.",
+    "reachLanOnly": "Hələlik yalnız Wi-Fi və ya LAN-ınızda işləyir.",
+    "lanUnknown": "Bu kompüterin şəbəkənizdəki ünvanını müəyyən etmək alınmadı (şəbəkədə deyil, ya da yalnız VPN və ya virtual adapterdədir). IPv4 ünvanını şəbəkə ayarlarınızda tapın; dostlar həmin ünvana, sonuna :{{port}} əlavə edərək qoşulur.",
+    "lanUnknownShort": "ünvan məlum deyil (şəbəkə ayarlarınıza baxın)",
+    "letThemIn": "Başqa yerdəki dostları da burax ›",
+    "copyInvite": "Dəvəti kopyala",
+    "copyAddress": "Ünvanı kopyala",
+    "copiedInvite": "Dəvət kopyalandı. Onu dostlarınıza göndərin.",
+    "copiedAddress": "Ünvan kopyalandı",
+    "copyFailed": "Kopyalamaq alınmadı",
+    "whoFinds": "Kim tapır",
+    "withPassword": " · parol: {{pw}}",
+    "noPassword": " · parolsuz",
+    "listedNote": "Hər kəs onu oyunun «Internet» tabında tapa bilər.",
+    "unlistedNote": "Yad insanlar onu tapa bilməz; dostlara ünvan lazımdır.",
+    "lanNote": "Onu yalnız şəbəkənizdəki insanlar görür.",
+    "lsListed": "Loner-Strike server siyahısında da var.",
+    "change": "Dəyiş ›"
+  },
+  "startsWith": {
+    "note": "{{name}} dayanıb: burada təyin etdiyiniz şeylərlə başlayacaq."
+  },
+  "scope": {
+    "own": "{{name}} serverinin özününkü. Oyununuzunkular buradadır: {{where}}."
+  },
+  "firewall": {
+    "ask": "Başqa kompüterlər {{name}} serverinə qoşula bilsin? Windows firewall-u yeni serveri icazə verilənə qədər bloklayır. Loner-Strike onun üçün «{{rule}}» adlı bir qayda əlavə edə bilər: Windows təsdiq istəyəcək (Windows PowerShell-dən administrator sorğusu). Bu olmadan Windows serverin proqramını «Loner-Strike game server» adı ilə özü soruşa bilər.",
+    "allow": "İcazə ver və başlat",
+    "waiting": "Windows gözlənilir…",
+    "without": "Qaydasız başlat",
+    "failed": "Windows firewall qaydasını əlavə etmədi. Server yenə də başlayır."
   }
 }

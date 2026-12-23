@@ -5,7 +5,11 @@
     "note": "Her mod kendi ayarlarını hatırlar. Her kart, botların o modu ne kadar iyi <nowrap>oynadığını söyler.</nowrap>",
     "getMore": "Daha fazla mod al",
     "pick": "Bir mod seç",
-    "community": "Topluluktan daha fazla mod →"
+    "community": "Topluluktan daha fazla mod →",
+    "search": "Mod ara",
+    "recent": "Son oynananlar",
+    "all": "Tüm modlar",
+    "noMatch": "\"{{q}}\" ile eşleşen mod yok."
   },
   "launch": {
     "opening": "{{game}} açılıyor…",
@@ -17,8 +21,7 @@
     "restarting": "{{game}} yeniden başlatılıyor…",
     "restartingOn": "{{game}} yeniden başlatılıyor, harita: {{map}}…",
     "startAgain": "Hâlâ açılmadı mı? Tekrar başlat",
-    "restartPlayMode": "{{game}} oyununu yeniden başlat, {{map}} haritasında {{mode}} oyna",
-    "restartPlay": "{{game}} oyununu yeniden başlat, {{map}} haritasında oyna",
+    "restartAndPlay": "Yeniden başlat ve oyna",
     "playMode": "{{map}} haritasında {{mode}} oyna",
     "play": "{{map}} oyna",
     "restartingShort": "Yeniden başlatılıyor…",
@@ -43,14 +46,10 @@
   "start": {
     "title": "Oyun başlat",
     "openOnComputer": "{{game}} bilgisayarda açık. Oradaki \"New Game\" menüsünden bir oyun başlat ya da kapatıp buradan başlat.",
-    "openNotHosting": "{{game}} açık ama bir oyun host etmiyor. Her şeyi burada seç, Loner-Strike oyunu yeniden başlatıp seni oyununa sokar; ya da \"New Game\" menüsünden başlat.",
-    "intro": "Bir mod, bir harita ve botları seç. Loner-Strike oyunu başlatır ve kendiliğinden bağlanır.",
     "openMods": "Modlar sayfasını aç",
     "stuck": "Hâlâ bağlanmıyor mu? Modlar sayfasından onar.",
-    "fineTune": "İnce ayarı <bots>Botlar</bots>, <rules>Kurallar</rules> ya da <addons>Eklentiler</addons> sayfasında yap; her şeyi sonra burada ya da oyunda F3 ile değiştirebilirsin.",
-    "or": "Ya da",
-    "openingLower": "{{game}} açılıyor…",
-    "openMenu": "{{game}} oyununu ana menüsünde aç"
+    "more": "Daha fazlası: <bots>Botlar</bots>, <rules>Kurallar</rules>, <addons>Eklentiler</addons>",
+    "openMainMenu": "Ana menüyü aç"
   },
   "field": {
     "mode": "Mod",
@@ -58,21 +57,16 @@
     "modesFailed": "Modlar yüklenemedi",
     "retry": "Tekrar dene",
     "loadingModes": "Modlar yükleniyor…",
-    "modeInfo": "Oyunun başlayacağı mod. Her mod kendi ayarlarını hatırlar, oyuna girince mod değiştirebilirsin.",
     "map": "Harita",
-    "mapInfo": "Önce son oynanan ve favori haritalar, sonra bu mod için yapılmış haritalar gelir. Listeyi açıp aramak için yaz.",
     "timeLimit": "Süre sınırı",
-    "timeLimitInfo": "Bir sonrakine geçmeden önce haritanın ne kadar süreceği. \"Yok\" seçersen sen değiştirene kadar oynanır.",
     "asMode": "Modun kendi süresi",
     "none": "Yok",
     "noBots": "Yok",
     "minutes": "{{n}} dk",
     "friendlyFire": "Dost ateşi",
-    "friendlyFireInfo": "Açık: kurşunlar ve el bombaları kendi takımına da hasar verir.",
     "off": "Kapalı",
     "on": "Açık",
     "bots": "Botlar",
-    "botsInfo": "Kaç bot oynayacağı. Her bot bir oyuncu slotu kaplar, arkadaşlarına yer bırak.",
     "difficulty": "Bot zorluğu",
     "difficultyInfo": "Botların ne kadar zeki olduğu: ne kadar dikkatli oldukları, taktikleri, takım olarak nasıl hareket ettikleri. Nişan ve tepkileri bot tarzından gelir. \"Zor\" çoğu bot tarzına uyar.",
     "level": {
@@ -82,11 +76,25 @@
       "expert": "Uzman"
     },
     "style": "Bot tarzı",
-    "styleInfo": "Botların nasıl nişan aldığı, tepki verdiği ve davrandığı: yeni oyunculardan şüphe verecek kadar iyilere. Karışık lobi her bota kendi seviyesini verir, gerçek bir sunucu gibi."
+    "styleGroup": {
+      "1": "Rahat",
+      "2": "Gerçek sunucu gibi",
+      "3": "İyi oyuncular",
+      "4": "Çok zor"
+    },
+    "botsSame": "<bots>Botlar</bots> ile aynı · değişiklikler oyun başlatınca uygulanır"
+  },
+  "rules": {
+    "line": "Kurallar: {{time}}, {{fire}}",
+    "asMode": "modun süre sınırı",
+    "noLimit": "süre sınırı yok",
+    "fireOn": "dost ateşi açık",
+    "fireOff": "dost ateşi kapalı"
   },
   "jump": {
     "title": "Hemen gir",
-    "note": "Yukarıdaki ayarlarla hemen başlar."
+    "note": "Yukarıdaki ayarlarla hemen başlar.",
+    "noneForMode": "{{mode}} için henüz harita yok. Onun için yapılmış haritaları <link>Harita al</link> ile bul."
   },
   "live": {
     "changingMap": "Harita değiştiriliyor: {{map}}…",
@@ -98,9 +106,14 @@
     "playIt": "Oyna",
     "loadingPreset": "\"{{name}}\" hazır ayarı yükleniyor…",
     "gameMode": "Oyun modu",
+    "switchMode": "Mod değiştir…",
     "reloads": "Mod değiştirmek haritayı yeniden yükler.",
     "changeMapAsk": "Harita {{map}} olarak değiştirilsin mi? Oynayan herkes oraya geçer.",
-    "changeMap": "Harita değiştir"
+    "changeMap": "Harita değiştir",
+    "keyOverlay": "Oyunda {{key}} tuşu overlay'i açar: oyundan çıkmadan botlar, emirler, raunt ve haritalar. <link>Ayarlar › Overlay</link>",
+    "keyMenu": "Oyunda {{key}} tuşu Loner-Strike'ın oyun içi menüsünü açar. <link>Ayarlar › Overlay</link>",
+    "keyTaken": "{{key}} tuşu oyununda zaten \"{{cmd}}\" komutunu çalıştırıyor, bu yüzden overlay'in henüz tuşu yok: <link>Ayarlar › Overlay bölümünden başka bir tuş seç</link>.",
+    "keyOff": "Overlay tuşu kapalı: oyunda sohbete /overlay yaz ya da <link>tuşu Ayarlar › Overlay bölümünden aç</link>."
   },
   "maps": {
     "recent": "Son oynananlar",
@@ -110,14 +123,20 @@
     "forThisMode": "Bu modun haritaları",
     "search": "Harita ara",
     "label": "Haritalar",
-    "noMatchGetMore": "Eşleşen harita yok. Daha fazlasını <link>Daha fazlası</link> sayfasında bul.",
+    "noMatchGetMore": "Eşleşen harita yok. <link>Harita al</link> ile daha fazlasını bul.",
     "favorite": "favori",
-    "recentShort": "Son"
+    "recentShort": "Son",
+    "otherMaps": "Diğer haritalar",
+    "showAll": "Tüm haritaları göster",
+    "includeZm": "Eski zm_ escape haritalarını da göster",
+    "zmEscapeTag": "zm_ escape",
+    "notForModeTry": "{{map}} haritası {{mode}} için yapılmadı, iyi oynanmayabilir. <pick>{{other}}</pick> dene.",
+    "notForModeGet": "{{map}} haritası {{mode}} için yapılmadı, iyi oynanmayabilir. Onun için yapılmış haritaları <link>Harita al</link> ile bul."
   },
   "switch": {
     "noFavorites": "Henüz favori harita yok. Haritaları <link>Haritalar sayfasında</link> yıldızla.",
     "noRecent": "Henüz oynanmış harita yok.",
-    "noMaps": "Henüz harita yok. <link>Daha fazlası</link> sayfasından indir.",
+    "noMaps": "Henüz harita yok. <link>Harita al</link> ile indir.",
     "label": "{{mode}} oyna",
     "same": "Zaten bu modu oynuyorsun. Geçmek için bir harita seç.",
     "pick": "Oynanacak haritayı seç. Mod kendi ayarlarını hatırlar.",

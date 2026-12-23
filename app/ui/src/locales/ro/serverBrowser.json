@@ -40,7 +40,9 @@
     "peopleOfSlots_one": "{{count}} om (sloturi: {{slots}})",
     "peopleOfSlots_few": "{{count}} oameni (sloturi: {{slots}})",
     "peopleOfSlots_other": "{{count}} de oameni (sloturi: {{slots}})",
-    "joiningBusy": "Se intră pe {{server}}…"
+    "joiningBusy": "Se intră pe {{server}}…",
+    "restartToJoin": "Counter-Strike e deschis și nu a fost pornit de Steam, așa că nu poate schimba serverul. Îl închizi și îl pornești din nou pe {{server}}? Ce nu e salvat în joc se pierde, iar cei din jocul pe care îl hostezi sunt deconectați.",
+    "restartAndJoin": "Repornește și intră"
   },
   "filterBar": {
     "game": "Joc",
@@ -97,7 +99,7 @@
     "conditionZero": "Condition Zero"
   },
   "empty": {
-    "noServersAreOnThe": "Nu e niciun server în listă acum. Hostează unul din Servere și pornește „În lista de servere Loner-Strike” în fila „Cine poate intra” a lui.",
+    "noServersAreOnThe": "Nu e niciun server în listă acum. Fă unul din „Hostează › Server nou” și pornește „În lista de servere Loner-Strike” în fila „Cine poate intra” a lui.",
     "noFavoritesYetAddA": "Încă niciun favorit. Adaugă un server după adresă sau alege unul din altă filă și apasă „Adaugă la favorite”.",
     "serversYouJoinFromHere": "Serverele pe care intri de aici apar aici.",
     "noGamesFoundOnYour": "Niciun joc găsit în rețeaua ta. Verifică dacă jocul rulează pe celălalt calculator și dacă sunteți pe același Wi-Fi, apoi apasă „Reîmprospătează tot”."

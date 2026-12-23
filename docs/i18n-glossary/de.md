@@ -699,3 +699,130 @@ every piece agrees with the feminine Kreatur (pronoun sie/ihr).
 | deprecated / declaration / body / tag (Pawn) | veraltet / Deklaration / Rumpf / Tag (das) | public, forward, native, const stay |
 | run-time error | Laufzeitfehler | |
 | stock maps | Standard-Maps | |
+
+## 2.0 terms
+
+Settled 2026-12-21 for the 2.0 pass (from terms-2.0.md). Use these words everywhere: sidebar,
+tabs, sentences, server.json, Studio nodes, loner_de.txt. Inflect like any noun.
+
+- Career → **Career** (die; pl. Careers; name, never „Karriere“): „deine Career“, „der Career-Modus“ where a noun is needed
+- Careers (list) → **Careers**
+- New career → **Neue Career**
+- Home (career tab) → **Start**
+- The week / Week → **Die Woche / Woche**
+- Locker room → **Kabine** (die; the clan's IRC chat; football word for the team's own room)
+- Team (tab) → **Team**
+- League → **Liga**
+- Web (in-app browser) → **Web**
+- Career settings → **Career-Einstellungen**
+- Living world → **Lebendige Welt**; presets Focused / Lively / Full → Fokussiert / Lebhaft / Voll
+- Custom world → **Eigene Welt**
+- clan → **Clan** (der, pl. Clans; never Verein/Gilde)
+- clan tag → **Clantag** (der)
+- clan fund → **Clankasse** (die)
+- night → **Abend** (one evening's game; never „Nacht“): Matchabend, Scrimabend, Cup-Abend
+- match night → **Matchabend**
+- scrim → **Scrim** (das, pl. Scrims; glossary)
+- rest night / free day → **freier Abend / freier Tag**
+- Play it / Watch / Let bots play → **Selbst spielen / Zuschauen / Bots spielen lassen**
+- hidden server → **versteckter Server** (glossary)
+- Match simulation → **Match-Simulation**; Quick / Light / Balanced / Full → Schnell / Leicht / Ausgewogen / Voll
+- Tryouts → **Tryouts** (die; what German clans said)
+- Transfers → **Transfers** (der Transfer)
+- roster lock → **Kadersperre**
+- ringer → **Merc** (der, pl. Mercs; „mercen“; what German clans called a one-night stand-in)
+- bench → **Bank** („auf der Bank“; the player: Ersatzspieler)
+- Captain / Coach (role) → **Captain / Coach**
+- caller / in-game leader (IGL) → **Caller / Ingame-Leader (IGL)**
+- Entry, AWPer, Lurker, Support, Anchor → **kept English** (der Entry, der AWPer…)
+- morale / form / nerve → **Moral / Form / Nerven**; on fire / steady / a bit cold → läuft heiß / stabil / etwas kalt
+- Played together (chemistry) → **Zusammen gespielt** (concept: eingespielt)
+- Scrim reputation → **Scrim-Ruf**
+- rival / Rival skill → **Rivale / Gegnerstärke**; Gentle / Normal / Steep → Sanft / Normal / Hart
+- Consequences → **Konsequenzen**; Relaxed / Standard / Hardcore → Entspannt / Standard / Hardcore
+- Pace → **Tempo**; Your own pace / Real time → Dein Tempo / Echtzeit
+- Open, Main, Premier, Invite → **kept** (division names)
+- playoffs / semifinal / final / table → **Playoffs / Halbfinale / Finale / Tabelle**
+- Weekend cup / Regional cups → **Wochenend-Cup / Regional-Cups**
+- World Cyber Gathering → **kept**
+- Hall of Fame / Legacy / finale → **Hall of Fame / Vermächtnis / Schlusskapitel** („Finale“ is the final match)
+- Trophy cabinet / Scoreboards → **Trophäenschrank / Scoreboards**
+- Gear (era hardware from the fund) → **Hardware** („Ausrüstung“ is in-game gear)
+- Away → **Abwesend**
+- Make a player → **Spieler erstellen**
+- Co-op / officer → **Koop / Co-Leader** (German clan word for a friend with admin rights)
+- Practice → **Training**
+- Drills → **Übungen**
+- Dry run → **Trockenübung**
+- Practice match / sparring clan → **Trainingsmatch / Sparring-Clan**
+- Lineup library / Jump throw key → **Lineup-Sammlung / Jumpthrow-Taste**
+- Tactics (tool) → **Taktiken**
+- plan / Playbook / Saved throws → **Plan / Playbook / Gespeicherte Würfe**
+- Plan trail → **Plan-Spur**
+- Quick play → **Schnelles Spiel**
+- Match reviews / the coach → **Match-Analysen / der Coach**
+- Quick bot test → **Schneller Bot-Test**
+- test range → **Schießstand**
+- Weapon Studio / Class Studio / Skin Studio → **Waffen-Studio / Klassen-Studio / Skin-Studio**
+- Weapons & items → **Waffen & Items**
+- base weapon → **Basiswaffe**
+- class → **Klasse**
+- power / ability → **Kraft / Fähigkeit** (an ability fires up to 4 Kräfte)
+- sticker / recolor → **Sticker / Umfärben** (umfärben)
+- Mode balance / Bot people / Bot chat → **Modus-Balance / Bot-Leute / Bot-Chat**
+- AI Conversation → **KI-Gespräche** (glossary; never Chatty bots / Smarter chat)
+- Bot voices → **Bot-Stimmen**
+- voice pack / pack lines / live lines → **Stimmen-Pack / Pack-Zeilen / Live-Zeilen**
+- Talk vs type → **Reden oder tippen**
+- Mic spammers → **Mic-Spammer**
+- Men and women → **Männer und Frauen**
+- Memory / Bots remember you → **Gedächtnis / Bots erinnern sich an dich**
+- Bot friends → **Bot-Freunde**
+- looks (Photo, Model, Voice) → **Aussehen (Foto, Model, Stimme)**
+- AI & voice (server tab) → **KI & Sprache** (glossary)
+- Overlay / overlay key → **Overlay / Overlay-Taste**
+- In-game menu → **Ingame-Menü**
+- Phone page / Use on your phone → **Handy-Seite / Am Handy nutzen** (glossary)
+- borderless window → **randloses Fenster**
+- Share / share card → **Teilen / Share-Karte**
+- Steam Deck controls → **Steam-Deck-Steuerung**
+- Get maps & more (sidebar, was Get more) → **Maps & mehr holen** (keeps „Mehr holen“'s verb)
+- Create / Host / Library (hub sections) → **Erstellen / Hosten / Bibliothek**; „Hosten › Neuer Server“
+- Quick play → **Schnelles Spiel** (above); Match reviews → **Match-Analysen**; a review → **Analyse**
+- ready check (co-op) → **Ready-Check**; off-night → **Trainingsabend**; officer → **Co-Leader** (above)
+- voice model (live lines) → **Stimmmodell** (AI model, so „Modell“); soundboard → **Soundboard**
+- roster → **Kader** (.lsroster file: Roster-Datei); sign a player → **verpflichten**
+- forfeit / no-show → **kampflos aufgegeben / nicht angetreten**; wild card → **Wildcard**
+- cheating claim / reputation → **Cheat-Vorwurf / Ruf**
+- Downloads & features (settings page) → **Downloads & Funktionen**; order model / speech model / live lines voice model → Befehlsmodell / Sprachmodell / Stimmmodell für Live-Zeilen
+- Build a drill (Practice) → **Übung bauen**; co-op: Clans you play in → „Clans, in denen du spielst“, Join a friend's clan → „Clan eines Freundes beitreten“
+- Crest & tag (Clan menu) → **Wappen & Clantag**; crest → Wappen
+- transfer file (move a career to another computer) → **Umzugsdatei**
+- forfeit as a sentence: „gilt als kampflos aufgegeben“; counts: „{{count}}-mal nicht angetreten“
+- Graveyard / memorial → **Friedhof / Gedenkseite**
+- Gear shop / spare parts box → **Hardware-Shop / Ersatzteilkiste**
+- Custom (Custom world badge) → **Eigene** (caps badge EIGENE)
+- Go on (resume a stopped night yourself) → **Weitermachen**
+- invalid solid / Triangulate (map editor) → **ungültiges Solid** (pl. Solids) / **Triangulieren**
+- Terrain tool / surf ramp / texture lights / compile profile / switch (compiler) → **Terrain / Surf-Rampe / Texturlichter / Compile-Profil / Schalter**
+- Timings (editor panel) / stuck spots → **Laufzeiten / Hängestellen**
+- weapon test / time to kill / win share → **Waffentest / Time to Kill / Siegquote**
+- dispute (league) → **Protest** („Protest einlegen“); pcw in Kabine chat → **fw** (Funwar), as German clans typed it
+- recoil / knockback (Weapon Studio, ZP tables) → **Rückstoß** (as the Studio node „Rückstoß“) / **Knockback** (kept English so the two never collide); spread → Streuung, pellets → Schrotkörner, clip / spare ammo → Magazin / Reservemunition
+- weapon event nodes / Set Class → **Bei Waffenschuss / Bei Waffentreffer / Bei Projektil-Landung** („Bei …“ like „Bei Tick“) / **Klasse setzen**
+- Tools groups (1.2+): Studios / Test & fix / Map extras / Watch / Customize → **Studios / Testen & beheben / Map-Extras / Ansehen / Personalisieren**
+- Jump to (command palette) / Back to game (overlay) → **Springen zu / Zurück zum Spiel**
+- Export for any server → **Für jeden Server exportieren**; share card in UI text → Share-Karte (short „Karte“ inside the Share dialog)
+- tactics: plan templates keep the clan words (Rush, Execute, Split, Default, Fake, Contact, Stack, Eco-Rush, Anti-Eco, Pick & Go); force buy → Force-Buy; gun rounds → Gunrounds; post-plant → nach dem Plant
+- Named bots (Bot people tab) → **Benannte Bots**; Review (Practice tab) → **Auswertung**; session → **Session**; Jump to… (page search) → **Gehe zu…**
+- radar / overview (map) → **Radar** (das; „Radar (Übersicht)“ where English pairs them); Lockerroom `mem.*`: past tense „Du hast …“ without a pronoun for the bot (men and women), e.g. „Du hast einen Startplatz versprochen“
+- Rules option words quoted in notes (until loner_de.txt has them): Selten / Einige / Viele; Ab und zu / Oft / Ständig; Klassisch / Schneller / Alles offen; Gespeichert / Nur diese Map; Entfernt / Behalten; Nicht erlaubt; Knapp; Duos und Squads; „Kills und T-Siege“
+- league tier (Career league editor, „Tier {{n}}“) → **Division** („Division 2“; matches the division names Open/Main/…)
+- behavior (Weapon Studio trigger behavior) → **Kraft** (pl. Kräfte; the UI calls them "Special powers" → „Spezialkräfte“, one: „Kraft“; same word as Class Studio; lead 2026-12-21, replaces „Verhalten“)
+- fence (gamelimits, Linux sandbox) → **Zaun** („der Zaun des Spiels“)
+- Play voice (voice orders to bots, on/off) → **Sprachsteuerung**
+- Studio 2.0 "On X" event nodes → **„Bei …“** throughout (Bei Klassenwahl, Bei Fähigkeitseinsatz, Bei Alt-Feuer, Bei Nachladen, Bei Waffen-Kill, Bei Kauf eigener Waffe, Bei neuem Warden, Bei Rennstart, Bei Rennrunde (lap; „Runde“ alone = CS round), Bei Zieleinlauf, Bei Infektion, Bei Fluchtöffnung); custom weapon → **eigene Waffe**; Bot Say → **Bot: Schreiben**
+- Class/power nodes: Use Ability / Reset Ability Cooldown → **Fähigkeit nutzen / Fähigkeits-Cooldown zurücksetzen** (plain „Cooldown zurücksetzen“ is cd~reset); Apply/Clear/Has Power → **Kraft anwenden / Kräfte beenden / Hat Kraft**; power choices as Weapon Studio's bh.* (Verlangsamen, Verbrennen, Vergiften, Markieren, Schadens-Power-up, Wandklettern …)
+- Jailbreak nodes: Warden stays, guard **Wärter**, prisoner **Gefangener**, kill on sight **zum Abschuss frei** (as loner_de.txt), Last Request / Freeday / Freekill stay; hint spot → **Hinweis-Spot** (Base spot: Basis-Spot)
+- In game (loner_de.txt, 2.0): HNS hider / seeker → **Verstecker / Sucher** (the shipped words: „Flashbangs der Verstecker“, app tactics text; settled 2026-12-21, never Hider / Seeker); Practice page in game text → Seite „Training“; bomb spot (drill) → **Plant-Spot**; jump throw → **Jumpthrow**; scrapbook → **Scoreboards** (the app's Clan menu name); "the game's" default in values → „(Spielstandard)“
+- season → **Saison** (Career's season; matches the app's Career text)

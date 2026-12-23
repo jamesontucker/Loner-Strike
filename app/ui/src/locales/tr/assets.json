@@ -126,5 +126,9 @@
   "textureCountMatchingAll_other": "\"{{query}}\" ile eşleşen {{count}} texture (tüm texture dosyaları)",
   "textureCountMatchingMaps_other": "\"{{query}}\" ile eşleşen {{count}} texture (haritalar)",
   "mapsScopeSuffix": " · haritaların içinde taşıdığı texture'lar",
-  "andMore": "ve {{count}} tane daha"
+  "andMore": "ve {{count}} tane daha",
+  "no3d": "Bu bilgisayar burada 3D çizemiyor.",
+  "view3dStopped": "3D görünüm bu bilgisayarda sürekli duruyor. Çalışman güvende.",
+  "tryAgain": "Tekrar dene",
+  "resetView": "Görünümü sıfırla"
 }

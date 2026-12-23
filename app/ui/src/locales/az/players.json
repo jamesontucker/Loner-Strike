@@ -35,7 +35,7 @@
   "banNote": {
     "lift": "Admin və ya sahib onu «Moderasiya > Banlar» bölməsində götürə bilər.",
     "liftYou": "Onu «Moderasiya > Banlar» bölməsində götürə bilərsiniz.",
-    "timed": "Müddətli ban oyun və ya server yenidən başlayanda da bitir."
+    "timedKept": "Restart və yeniləmələrdən sonra da qalır: Loner-Strike açıq olduqca onu geri qoyur."
   },
   "banning": "Ban edilir…",
   "bringing": "Gətirilir…",

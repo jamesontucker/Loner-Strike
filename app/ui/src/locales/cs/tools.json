@@ -12,21 +12,25 @@
   "facing": "{{xyz}} · natočení {{degrees}}°",
   "getMap": "Získat mapu",
   "groups": {
-    "create": {
-      "label": "Tvořit",
-      "blurb": "Stav vlastní mapy, herní režimy, tvory a pluginy."
+    "studios": {
+      "label": "Studia",
+      "blurb": "Vytvoř si vlastní mapy, herní režimy, zbraně, třídy, tvory a pluginy."
     },
-    "mapTools": {
-      "label": "Nástroje map",
-      "blurb": "Připrav jakoukoli mapu pro boty i hráče: oprav, co chybí, nauč boty, pojmenuj místa, udělej radar."
+    "testFix": {
+      "label": "Test a opravy",
+      "blurb": "Nech boty vyzkoušet mapu nebo režim a oprav, co chybí nebo kde se zasekávají."
     },
-    "personalize": {
+    "mapExtras": {
+      "label": "Doplňky map",
+      "blurb": "Pojmenuj místa na mapě, udělej plány pro její boty, vytvoř její radar, rozhlédni se po ní a procházej textury a modely."
+    },
+    "watching": {
+      "label": "Sledování",
+      "blurb": "Sleduj zaznamenané zápasy botů a svoje dema."
+    },
+    "customize": {
       "label": "Přizpůsobení",
       "blurb": "Udělej si hru po svém: zaměřovač a klávesy, kdo jsou boti, tvůj sprej."
-    },
-    "watch": {
-      "label": "Sledování a průzkum",
-      "blurb": "Prohlížej mapy, sleduj zápasy botů a dema, procházej textury a modely."
     },
     "share": {
       "label": "Sdílení",
@@ -74,6 +78,18 @@
       "label": "Studio herních režimů",
       "blurb": "Poskládej herní režim z nodů a kabelů, pak ho otestuj s boty a sleduj, jak běží."
     },
+    "weapons": {
+      "label": "Studio zbraní",
+      "blurb": "Vytvářej zbraně, předměty a power-upy a zkoušej je na 3D střelnici."
+    },
+    "skins": {
+      "label": "Studio skinů",
+      "blurb": "Vlastní vzhled pro zbraně, modely hráčů a ruce: obrázky, barvy a nálepky, živě ve 3D."
+    },
+    "classes": {
+      "label": "Studio tříd",
+      "blurb": "Vytvoř si vlastní druhy hráčů, třeba Scouta nebo Tanka, pro jakýkoli herní režim."
+    },
     "creatures": {
       "label": "Studio tvorů",
       "blurb": "Vytvoř tvory, které na tebe režimy pošlou: zombíky, vetřelce, věže a bosse, i s jejich vlnami."
@@ -88,7 +104,7 @@
     },
     "health": {
       "label": "Simulátor map",
-      "blurb": "Boti pár minut hrají zápas na mapě; zpráva ukáže, kde bojují, padají, zasekávají se nebo kam nikdy nejdou."
+      "blurb": "Boti mimo dohled odehrají celý zápas a zpráva ukáže, kde bojují, padají, zasekávají se nebo kam nikdy nejdou. Při playtestu hraješ ty."
     },
     "navfix": {
       "label": "Opravář navu",
@@ -98,9 +114,13 @@
       "label": "Callouty",
       "blurb": "Pojmenuj místa na mapě, ať boti říkají, kde jsou, a rozumí, kde myslíš."
     },
+    "tactics": {
+      "label": "Taktiky",
+      "blurb": "Dělej plány pro mapu: kdo jde kam, kdy čeká, co hází. Boti je provedou."
+    },
     "radar": {
       "label": "Tvůrce radaru",
-      "blurb": "Vytvoř overview mapy: obrázek shora, který vidí diváci a sledující HLTV, nakreslený z mapy."
+      "blurb": "Vytvoř radar mapy (její overview): obrázek shora, který vidí diváci a sledující HLTV, nakreslený z mapy."
     },
     "playercfg": {
       "label": "Zaměřovač a config",
@@ -137,6 +157,10 @@
     "balance": {
       "label": "Vyváženost režimu",
       "blurb": "Boti hrají režim několikrát na každé úrovni; uvidíš, která strana vyhrává častěji a o kolik."
+    },
+    "botchat": {
+      "label": "Chat botů",
+      "blurb": "Co boti píšou: projdi každou hlášku, vypni hlášky a napiš vlastní, i s tím, kdo je říká a kdy."
     }
   },
   "replaysComeMapSimulator": "Záznamy pocházejí ze Simulátoru map: boti hrají mapu a ty sleduješ, kam chodili.",

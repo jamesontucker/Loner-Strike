@@ -34,6 +34,7 @@
     "acceptedAnInvite": "Запрашэнне прынята",
     "madeAnInviteForA": "Створана запрашэнне для мадэратара",
     "typedInTheConsole": "Каманда ў кансолі: {{command}}",
+    "changedTheChatCommands": "Змена каманд чату",
     "changedTheModesInThe": "Змена рэжымаў у галасаванні за рэжым",
     "changedA5v5Match": "Змена матчу 5 на 5",
     "sent": "Адпраўлена: {{cmd}}",
@@ -52,7 +53,8 @@
     "mutedAPlayer": "Мут гульца",
     "setFor": "{{cvar}} = {{value}} для рэжыму {{mode}}",
     "setTo": "{{cvar}} = {{value}}",
-    "changedAModeSetting": "Змена налады рэжыму"
+    "changedAModeSetting": "Змена налады рэжыму",
+    "madeAChange": "Змена"
   },
   "controlRoute": {
     "serviceUrl": "Service URL",

@@ -5,8 +5,19 @@
     "bans": "Pemain dan IP yang di-ban, serta mute",
     "rotation": "Kitaran map, putaran setiap mode dan map kegemaran",
     "plugins": "Plugin yang anda tambah sendiri di halaman Mod",
+    "creations": "Senjata, kelas, makhluk dan gelombang dari studio, berserta model dan bunyi yang digunakannya, graf dan tetapan mode dari Studio mode game, kod sumber Studio plugin, dan skin dari Studio skin",
     "content": "Map, model dan bunyi yang anda tambah, muzik round dan skin, serta muat turun GameBanana. Untuk game anda, map yang anda salin sendiri hanya dapat dibezakan dari milik Valve bila ada server di sini yang ada fail Valve untuk dibandingkan",
     "mods": "Mode dan add-on yang dipasang"
+  },
+  "toBuild": {
+    "title": "Mode untuk dibina semula",
+    "build": "Bina",
+    "building": "Membina…",
+    "built": "Mode {{name}} sudah dibina. Anda boleh main sekarang.",
+    "done": "Dibina",
+    "failed": "Mode {{name}} ada masalah yang perlu dibaiki dahulu. Buka dalam Studio mode game.",
+    "studio": "Buka dalam Studio mode game",
+    "community": "Buka Komuniti"
   },
   "prefsNote": "Semak kemas kini bila aplikasi bermula, kekalkan server berjalan bila aplikasi ditutup, dan pemberitahuan orang masuk dan helper. Bukan akses telefon, game yang dipilih, atau folder: itu milik komputer ini.",
   "passwordsNote": "Kata laluan konsol (RCON), kata laluan masuk, kata laluan penonton HLTV, webhook Discord, token tunnel status laman web, dan kata laluan dalam fail tetapan (rcon_password dan sv_password dalam server.cfg, kata laluan admin dalam users.ini). Semuanya dikunci dengan kata laluan yang anda pilih di sini, dan diminta semasa memulihkan.",

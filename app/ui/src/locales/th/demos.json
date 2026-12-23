@@ -99,5 +99,8 @@
   "clipStopping": "กำลังหยุด…",
   "clipSaved": "บันทึก {{file}} แล้ว ({{size}} MB)",
   "clipTooBig": "เกิน 10 MB ของ Discord: เลือกช่วงที่สั้นลง",
-  "clipNoFfmpeg": "คลิปต้องใช้ ffmpeg แต่ไม่พบ ติดตั้งแอปใหม่"
+  "clipDownloading": "กำลังดาวน์โหลด ffmpeg… {{got}} จาก {{total}} MB",
+  "clipFirstTime": "ถ้ายังไม่ได้ติดตั้ง ffmpeg คลิปแรกจะดาวน์โหลดให้ (ประมาณ 30 MB)",
+  "clipRetry": "ลองอีกครั้ง",
+  "clipUsingInstalled": "ใช้ ffmpeg ที่ติดตั้งไว้"
 }

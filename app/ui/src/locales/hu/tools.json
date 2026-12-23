@@ -12,21 +12,25 @@
   "facing": "{{xyz}} · irány: {{degrees}}°",
   "getMap": "Pálya beszerzése",
   "groups": {
-    "create": {
-      "label": "Alkotás",
-      "blurb": "Készíts saját pályákat, játékmódokat, lényeket és pluginokat."
+    "studios": {
+      "label": "Stúdiók",
+      "blurb": "Készíts saját pályákat, játékmódokat, fegyvereket, kasztokat, lényeket és pluginokat."
     },
-    "mapTools": {
-      "label": "Pályaeszközök",
-      "blurb": "Készíts fel bármelyik pályát botoknak és játékosoknak: pótold, ami hiányzik, tanítsd meg a botokat, nevezd el a helyeket, készítsd el a radarját."
+    "testFix": {
+      "label": "Teszt és javítás",
+      "blurb": "A botok kipróbálnak egy pályát vagy módot, te pedig kijavítod, ami hiányzik, vagy ahol elakadnak."
     },
-    "personalize": {
+    "mapExtras": {
+      "label": "Pályaextrák",
+      "blurb": "Nevezd el egy pálya helyeit, készíts terveket a botjainak, készítsd el a radarját, nézz körül rajta, és böngéssz a textúrák és modellek között."
+    },
+    "watching": {
+      "label": "Nézés",
+      "blurb": "Nézd vissza a rögzített botmeccseket és a demóidat."
+    },
+    "customize": {
       "label": "Személyre szabás",
-      "blurb": "Tedd a játékot a sajátoddá: a célkereszted és a billentyűid, kik a botok, a sprayd."
-    },
-    "watch": {
-      "label": "Nézés és vizsgálat",
-      "blurb": "Nézz körül a pályákon, nézz botmeccseket és demókat, böngéssz textúrák és modellek között."
+      "blurb": "Tedd a sajátoddá a játékot: a célkereszted és a billentyűid, kik a botok, a sprayd."
     },
     "share": {
       "label": "Megosztás",
@@ -70,6 +74,18 @@
       "label": "Játékmód-stúdió",
       "blurb": "Rakj össze egy játékmódot csomópontokból és vezetékekből, aztán próbáld ki botokkal, és nézd, ahogy fut."
     },
+    "weapons": {
+      "label": "Fegyverstúdió",
+      "blurb": "Készíts fegyvereket, tárgyakat és power-upokat, és próbáld ki őket egy 3D lőtéren."
+    },
+    "skins": {
+      "label": "Skinstúdió",
+      "blurb": "Saját kinézet fegyverekre, játékosmodellekre és kezekre: képek, színek és matricák, élőben 3D-ben."
+    },
+    "classes": {
+      "label": "Kasztstúdió",
+      "blurb": "Készíts saját játékostípusokat, például Felderítőt vagy Tankot, bármelyik játékmódhoz."
+    },
     "creatures": {
       "label": "Lénystúdió",
       "blurb": "Készítsd el a lényeket, amiket a módok rád küldenek: zombik, aliensek, lövegtornyok és bossok, a hullámaikkal együtt."
@@ -84,7 +100,7 @@
     },
     "health": {
       "label": "Pályaszimulátor",
-      "blurb": "A botok pár percig meccset játszanak egy pályán; a jelentés megmutatja, hol harcolnak, esnek le, akadnak el, vagy hova nem mennek soha."
+      "blurb": "A botok a háttérben lejátszanak egy teljes meccset, és a jelentés megmutatja, hol harcolnak, esnek le, akadnak el, vagy hová nem mennek soha. A tesztjátékban te játszol."
     },
     "navfix": {
       "label": "Nav-javító",
@@ -94,9 +110,13 @@
       "label": "Callout-ok",
       "blurb": "Nevezd el a pálya helyeit, hogy a botok megmondják, hol vannak, és értsék, hova gondolsz."
     },
+    "tactics": {
+      "label": "Taktikák",
+      "blurb": "Készíts terveket egy pályához: ki merre megy, mikor vár, mit dob. A botok végrehajtják."
+    },
     "radar": {
       "label": "Radarkészítő",
-      "blurb": "Készítsd el a pálya áttekintőjét: a felülnézeti képet, amit a nézők és a HLTV-nézők látnak, a pályából rajzolva."
+      "blurb": "Készítsd el a pálya radarját (az áttekintőjét): a felülnézeti képet, amit a nézők és a HLTV-nézők látnak, a pályából rajzolva."
     },
     "playercfg": {
       "label": "Célkereszt és config",
@@ -133,6 +153,10 @@
     "balance": {
       "label": "Játékmód-egyensúly",
       "blurb": "A botok többször lejátsszák a játékmódot minden szinten; nézd meg, melyik oldal nyer többet, és mennyivel."
+    },
+    "botchat": {
+      "label": "Botchat",
+      "blurb": "Amit a botok mondanak: böngészd az összes mondatot, kapcsolj ki mondatokat, és írj sajátokat, azzal együtt, hogy ki és mikor mondja."
     }
   },
   "replaysComeMapSimulator": "A visszajátszások a Pályaszimulátorból jönnek: a botok játszanak egy pályán, te pedig megnézed, merre mentek.",

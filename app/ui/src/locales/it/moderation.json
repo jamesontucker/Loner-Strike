@@ -11,7 +11,7 @@
     "ban": "Banna",
     "isBanned": "Ban attivo per {{player}}",
     "banning": "Ban di {{player}}…",
-    "aTimedBanAlsoEnds": "Un ban a tempo finisce anche se il server si riavvia.",
+    "timedBanKept": "Resta valido anche dopo riavvii e aggiornamenti: Loner-Strike lo riapplica finché è aperto.",
     "banWeek": "Bannare {{player}} per una settimana? Se sta giocando, scatta subito il kick. {{note}}",
     "banGood": "Bannare {{player}} per sempre? Se sta giocando, scatta subito il kick. {{note}}"
   },

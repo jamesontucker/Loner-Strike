@@ -110,24 +110,30 @@
   },
   "botCommands": {
     "title": "Ce que tu peux dire aux bots",
-    "note": "Toute formulation proche fonctionne, dans le chat d'équipe, avec « Les bots te répondent » activé. Commence par le nom d'un bot pour ne t'adresser qu'à lui. Chaque bot décide selon sa personnalité : un lurker peut ignorer un call, un riche peut t'acheter cette AWP, et la plupart du temps quelqu'un répond. Les bots comprennent les ordres en français (et en anglais).",
+    "note": "Toute formulation proche fonctionne, dans le chat d'équipe, avec « Les bots te répondent » activé. Commence par le nom d'un bot pour ne t'adresser qu'à lui. À plusieurs joueurs humains, un bot appelé par son nom écoute la dernière personne qui lui a parlé, et les autres bots sont répartis équitablement. Chaque bot décide selon sa personnalité : un lurker peut ignorer un call, un riche peut t'acheter cette AWP, et la plupart du temps quelqu'un répond. Les bots comprennent les ordres en français (et en anglais).",
     "group": {
       "moving": "Déplacements",
+      "time": "Pour combien de temps",
+      "teamwork": "Jeu d'équipe",
       "buying": "Achats",
       "grenades": "Grenades",
       "callouts": "Callouts",
       "bomb": "La bombe",
       "questions": "Questions",
+      "games": "Jeux",
       "fun": "Juste pour le fun"
     },
     "lines": {
-      "moving": "go b, rush a, split a, tout le monde mid, b doucement, fake b, on recule, surveille les arrières, suis-moi, trade-moi, viens ici, attends ici, laisse tomber",
-      "buying": "eco, force, full buy, qqn m'achète une awp, drop-moi une ak, file-moi la bombe",
-      "grenades": "flash pour moi, flash long, smoke mid, balance une grenade sur eux",
+      "moving": "suis-moi, va b, on rush a, rotate, b doucement, fake en b, repliez-vous, surveille les arrières, viens ici, attends ici, wait for my go, be quiet, spread out, you go first, get out of my way, laisse tomber",
+      "time": "tiens b pendant 2 minutes, jusqu'à la pose, pour le reste du round, jusqu'à ce que je dise stop",
+      "teamwork": "trade-moi, boost-moi, couvre-moi pendant que je pose, peek pas attends-moi, watch that door, hold your fire, il est low, protect Nap, let me clutch",
+      "buying": "éco, force, full buy, qqn m'achète une awp, drop-moi une ak, buy armor, pick up that gun, switch to your pistol, save your gun",
+      "grenades": "flash pour moi, can you guys flash the bomb site, smoke mid, buy flashes, flash b when we get to the tunnel",
       "callouts": "deux long, awp mid, ils sont tous en b, bombe en b, un short il est low",
-      "bomb": "pose en b, pose ici, va defuse, elle est où la bombe",
+      "bomb": "pose en b, don't plant yet, file-moi la bombe, guard the bomb, va defuse, elle est où la bombe",
       "questions": "thunes?, t'as quelle arme?, hp?, combien de kills?, t'as un gilet?, il en reste combien?, ils sont où?, t'es où?, qui a l'awp?, ils sont en eco?",
-      "fun": "saute, spam accroupi, spray ce mur"
+      "games": "strat roulette, red light green light, simon says jump, duel au cut, course jusqu'en b, cache-cache, pistols only next round",
+      "fun": "copy me, fais un truc de fou, chenille, be my bodyguards, shoot at the sky, throw your gun, disco, danse, roast me, spray ce mur"
     }
   },
   "docs": {
@@ -268,6 +274,7 @@
     "notWorking": "Ne fonctionne pas : {{reason}}",
     "silentMac": "Aucun son du micro. Autorise Loner-Strike dans « Réglages Système > Confidentialité et sécurité > Microphone », puis désactive et réactive ceci.",
     "silentWindows": "Aucun son du micro. Vérifie qu'il n'est pas coupé et que Windows autorise les apps à l'utiliser (« Paramètres > Confidentialité > Microphone »).",
+    "noMic": "Aucun micro trouvé sur cet ordinateur. Branches-en un (ou un casque), puis désactive et réactive cette option. En attendant, tape tes ordres aux bots.",
     "unsupported": "Les commandes vocales depuis ton micro fonctionnent dans les apps Windows et Mac.",
     "noProgram": "Cette copie de Loner-Strike n'inclut pas le programme vocal. Réinstaller l'app devrait régler ça.",
     "key": "Touche pour parler",
@@ -289,7 +296,8 @@
     "askFirst": "Activer les commandes vocales des bots ? Pendant que tu héberges une partie depuis « Jouer », Loner-Strike écoute ton micro et transforme ce que tu dis en texte sur cet ordinateur. Aucun son n'est gardé ni envoyé où que ce soit, et seule ta propre voix est comprise.",
     "askFirstPtt": "« Appuyer pour parler » ajoute un bind de touche dans ton userconfig.cfg.",
     "askInstall": "Il faut d'abord les modèles de parole ({{size}}), installés une seule fois pour cet ordinateur et partagés avec la voix de tes serveurs.",
-    "turnOn": "Activer"
+    "turnOn": "Activer",
+    "languageAndModel": "Langue et modèle de parole"
   },
   "voiceChoice": {
     "language": "Langue que tu parles",
@@ -302,9 +310,11 @@
     "baseInfo": "Rapide : entend une phrase courte en bien moins d'une seconde sur la plupart des ordinateurs, et le téléchargement est plus léger. Le bon choix pour la plupart des joueurs.",
     "smallInfo": "Plus précis, surtout avec le bruit du jeu en fond et dans les langues où Base se trompe souvent, mais environ trois fois plus lent et un téléchargement plus gros. Pour les ordinateurs puissants.",
     "smallSlow": "Sur cet ordinateur, Small peut mettre quelques secondes à entendre chaque phrase. Base est plus rapide.",
-    "recommended": "Recommandé pour ce PC",
+    "recommended": "Recommandé pour cet ordinateur",
     "downloaded": "Téléchargé",
-    "notDownloaded": "Se télécharge une fois choisi"
+    "notDownloaded": "Se télécharge une fois choisi",
+    "baseShort": "Rapide, convient à la plupart des joueurs",
+    "smallShort": "Plus précis, environ trois fois plus lent"
   },
   "files": {
     "parts_one": "{{count}} partie",
@@ -402,6 +412,7 @@
     "stopRecPlain": "Arrêter l'enregistrement",
     "record": "Enregistrer une démo",
     "more2": "Plus",
+    "controls": "Commandes du jeu",
     "chooseMap": "Choisis une map",
     "changeMapBtn": "Changer de map",
     "cancel": "Annuler",
@@ -429,6 +440,8 @@
       "8": "Musique de jeux vidéo, à l'antenne depuis 2003",
       "9": "Les tubes des années 2000",
       "10": "Nu metal, de Korn à Linkin Park",
+      "11": "Rap et R&B des années 2000, par la radio hip-hop parisienne Generations",
+      "12": "R&B rétro des années 90 et 2000",
       "13": "Ambient et downtempo",
       "14": "Textures ambient sans rythme",
       "15": "Hip-hop instrumental et future soul",

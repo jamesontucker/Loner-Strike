@@ -388,3 +388,151 @@ title goes in „…“ with "mazgas" in front taking the case: „naudok mazgą
 | Studio checks: {{node}}, {{label}}, {{pin}} | always quoted „…“ with "mazgas"/"jungtis" in front when a case is needed; counts with no plural key in colon form („mazgų: {{count}}“) or „{{times}} k. per sekundę“ |
 | hidden server / stock maps / run-time error | paslėptas serveris / standartiniai žemėlapiai / vykdymo klaida |
 | creature wave line / weight | bangos eilutė / svoris |
+
+## 2.0 terms
+
+Settled 2026-12-21 for the 2.0 pass (from terms-2.0.md). Use these words everywhere: sidebar, tabs,
+page titles, sentences, server.json, Studio nodes, loner_lt.txt. Inflect like any noun.
+
+- Career → **Career** (product name, Latin letters, never „karjera“; indeclinable, agrees as feminine like „karjera“: „Nauja Career“, „tavo Career“); where a case is needed put a noun in front: „režimas Career“, „režime Career“, „Career nustatymai“
+- Careers (list) → **Career sąrašas** (list title); in sentences „tavo Career“, „visos Career“
+- New career → **Nauja Career**
+- Home (career tab) → **Pradžia**
+- The week / Week → **Savaitė** („Ši savaitė“)
+- Locker room → **Rūbinė** (the clan's IRC chat; „rūbinėje“, as LT basketball says „komandos rūbinė“)
+- Team (career tab) → **Komanda** (your clan's page: penketas, atsarginiai, kortelės); "your team" in sentences = „tavo klanas“
+- League → **Lyga**
+- Web (in-app browser) → **Internetas** (klano svetainė, forumas, naujienos)
+- Career settings → **Career nustatymai**
+- Living world → **Gyvas pasaulis**; presets Focused / Lively / Full → Sutelktas / Gyvybingas / Pilnas
+- Custom world → **Savas pasaulis** (like „savos būtybės“; sandbox: be taškų ribos, ne Šlovės galerijoje); badge CUSTOM → SAVAS
+- clan → **klanas** (never „klubas“, „gildija“)
+- clan tag → **klano tagas** (what LT players say; [aSc])
+- clan fund → **klano kasa** (header short „Kasa“); chip in → susimesti (pinigų)
+- night → **vakaras** (one evening's game, never „naktis“): mačo vakaras, scrimo vakaras, taurės vakaras
+- match night → **mačo vakaras** (lygos mačas, skaičiuojamas lentelėje)
+- scrim → **scrimas** (glossary; scrimai, scrimo, per scrimą)
+- rest night / free day → **laisvas vakaras / laisva diena**
+- Play it / Watch / Let bots play → **Žaisti / Stebėti / Tegul žaidžia botai** („Žaisti“ = start the match)
+- hidden server → **paslėptas serveris** (glossary)
+- Match simulation → **Mačų simuliacija**; Quick / Light / Balanced / Full → Greita / Lengva / Subalansuota / Pilna
+- Tryouts → **Atranka** („žaidėjas atrankoje“, „atrankos vakaras“)
+- Recruit (career page) → **Verbavimas** (verb verbuoti)
+- Transfers → **Perėjimai** (sports word: „perėjimas į kitą klaną“, „perėjimų langas“)
+- roster lock → **sudėčių užrakinimas**
+- ringer → **samdinys** (CS „merc“; „pasikviesti samdinį vienam vakarui“)
+- bench → **atsarginių suolelis** („ant suolelio“); the player: **atsarginis**; tab label „Atsarginiai“
+- Captain / Coach (role) → **Kapitonas / Treneris**
+- caller / in-game leader (IGL) → **caller'is / IGL (žaidimo lyderis)**; verb „callinti“ („Callina: {{name}}“, „Tu callini“)
+- Entry, AWPer, Lurker, Support, Anchor → **kept** (LT players use the English role words; with endings after apostrophe or plain: entry'is, AWPeris, lurkeris, supportas, anchoras; labels stay English)
+- morale / form / nerve → **nuotaika / forma / nervai**; on fire / steady / a bit cold → pagavo ritmą / stabiliai / šiek tiek atšalo (verbs, no gendered adjectives)
+- Played together (chemistry) → **Susižaidimas** (sports word)
+- Scrim reputation → **Scrimų reputacija**
+- rival / Rival skill → **varžovas** / **Varžovų lygis**; Gentle / Normal / Steep → Švelnus / Normalus / Aukštas
+- Consequences → **Pasekmės**; Relaxed / Standard / Hardcore → Atlaidžios / Standartinės / Hardcore
+- Pace → **Tempas**; Your own pace / Real time → Savas tempas / Realus laikas
+- Open, Main, Premier, Invite → **kept** (division names)
+- playoffs / semifinal / final / table → **atkrintamosios / pusfinalis / finalas / lentelė**
+- Weekend cup / Regional cups → **Savaitgalio taurė / Regioninės taurės**
+- World Cyber Gathering → **kept**; all parody names per career-names.md kept
+- Hall of Fame / Legacy / finale → **Šlovės galerija / Palikimas / paskutinis sezonas** („finalas“ is the final match)
+- Trophy cabinet / Scoreboards → **Trofėjų lentyna / Rezultatų lentelės**
+- Gear (era hardware from the fund) → **Įranga** (CRT monitorius, optinė pelė, ausinės); in-game gear stays „ekipuotė“
+- Away → **Nedalyvauja** (tab); a person: „praleidžia vakarus: egzaminai, darbas, kraustymasis“ (no gendered participles)
+- Make a player → **Sukurti žaidėją**
+- Co-op / officer → **Co-op / pavaduotojas** (a friend with admin rights in the clan)
+- Practice → **Treniruotės** (section; Career practice too; one session „treniruotė“)
+- Drills → **Pratimai**
+- Dry run → **Repeticija** (penketas praeina planus, niekas nešaudo atgal)
+- Practice match / sparring clan → **Treniruočių mačas / sparingo klanas**
+- Lineup library / Jump throw key → **Lineupų biblioteka / jumpthrow klavišas** (lineup, jumpthrow: what LT players say)
+- Tactics (tool) → **Taktikos**
+- plan / Playbook / Saved throws → **planas / Planų knyga** (which plan in which round) **/ Išsaugoti metimai**
+- Plan trail → **Plano pėdsakas**
+- Quick play → **Greitas žaidimas**
+- Match reviews / the coach → **Mačų analizės / treneris**; a review → „analizė“ („Apžvalga“ is Overview)
+- Quick bot test → **Greitas botų testas**
+- test range → **šaudykla**
+- Weapon Studio / Class Studio / Skin Studio → **Ginklų studija / Klasių studija / Skinų studija** (like Būtybių studija)
+- Weapons & items → **Ginklai ir daiktai**
+- base weapon → **bazinis ginklas**
+- class → **klasė**
+- power / ability → **galia / gebėjimas** (gebėjimas paleidžia iki 4 galių)
+- sticker / recolor → **lipdukas / perdažymas** (perdažyti)
+- Mode balance / Bot people / Bot chat → **Režimo balansas / Botų asmenybės / Botų čatas** (shipped)
+- AI Conversation → **DI pokalbiai** (glossary; plural name: „DI pokalbių“, „su DI pokalbiais“; never Chatty bots / Smarter chat)
+- Bot voices → **Botų balsai**
+- voice pack / pack lines / live lines → **balsų paketas / frazės iš paketo / gyvos frazės**
+- Talk vs type → **Kalba ar rašo**
+- Mic spammers → **Mikrofono spameriai** (muzika ir garsai per mikrofoną)
+- Men and women → **Vyrai ir moterys**
+- Memory / Bots remember you → **Atmintis / Botai tave prisimena**
+- Bot friends → **Botai draugai** (one: botas draugas; "X is your friend now" = „Pridėta prie draugų: X“)
+- looks (Photo, Model, Voice) → **Išvaizda (Nuotrauka, Modelis, Balsas)**
+- AI & voice (server tab) → **DI ir balsas** (glossary)
+- Overlay / overlay key → **Perdanga / perdangos klavišas** (as LT Steam says „Steam perdanga“)
+- In-game menu → **Meniu žaidime**
+- Phone page / Use on your phone → **Naudoti telefone** (shipped)
+- borderless window → **langas be rėmelio**
+- Share / share card → **Dalintis / rezultato kortelė** („bendrinimas“ stays for playit.gg server sharing)
+- Steam Deck controls → **Steam Deck valdymas**
+- Career IRC / Locker room / forum chat lines written lowercase in chat voice may drop diacritics like botchat does („sorry uz veluojima“); proper-case UI and narrator lines keep diacritics
+- memories and "you said/did" lines: verb or noun forms, never gendered participles for the user or a player
+- off-night (Practice session that counts for the Career clan) → **savarankiška treniruotė** („Įskaityti kaip savarankišką treniruotę“; a PRACTICE, never „laisvas vakaras“, which is rest night)
+- Locker room IRC system lines (full diacritics, keep the leading "* " only where English has it): `* topic changed: "X"` → `* tema pakeista: „X“`; `* {{name}} sets topic: "X"` → `* {{name}} pakeitė temą: „X“`; `* {{name}} sets away: X` / `has set away (X)` → `* {{name}} dabar away: X`; nick change `* {{name}} is now known as {{name}}|x` → `* {{name}} dabar vadinasi {{name}}|x`; `* {{name}} has left #clan` → `* {{name}} paliko #clan`; `* netsplit: …` keeps „netsplit“; /me actions third person present („* {{name}} tris kartus pabeldžia į stalą“)
+- [{{league}}] admin bot lines: stiff formal Lithuanian with full diacritics and capitalised sentences („[{{league}}] Įspėjimas lieka galioti.“), impersonal/passive, no slang
+- header.ord (place ordinal) → **„{{n}} vieta“** (nominative, so every `{{place}}` built from it already says „vieta“: frame it with a colon or dash, „Galutinė pozicija – {{place}}“, never add another „vieta“ or a case ending)
+- division (Open/Main/Premier/Invite) → **divizionas** („divizione {{division}}“, „DIVIZIONAS {{division}}“); the tier names stay English
+- Grudge (tag, label, HLTV reason) → **kerštas** (tag KERŠTAS, „keršto mačas“; rematch is a different word); Derby → **DERBIS**
+- crest / Crest & tag (Clan page) → **herbas / Herbas ir tagas** („Klanas › Herbas ir tagas“)
+- Scouting (tab) → **Žvalgyba**; Storage (Career settings section) → **Įrašų saugykla** („Career nustatymai › Įrašų saugykla“)
+- shoutbox (clan site) → **šaukykla**
+- sign a player (tryouts) → **pasirašyti** („Pasirašyti jį / ją“, „pasirašyk dar {{count}} žaidėją“); sits out → **nežaidžia** („Nežaidžia: {{name}}“)
+- Replay (tool) quoted in sentences → **įrankis „Pakartojimas“** („Žiūrėti įrankyje „Pakartojimas““)
+- player mood tags (lineup.moods) and form: verb/adverb phrases, never gendered adjectives („Verda iš pykčio“, „Džiaugiasi“, „Už tave numirtų“; „Pagavo ritmą / Stabiliai / Atšalo“)
+- Cup match → **Taurės mačas**; Rest night → **Laisvas vakaras**; Match night → **Mačo vakaras**
+- bot friend tags: „Iš draugų“ (Friend tag), „Pridėta prie draugų: {{name}}“; Bot people page quoted as puslapyje „Botų asmenybės“
+- Soundboard (mic spam) → **Garsų lenta**; clip → įrašas; live lines / pack lines → gyvos frazės / paketo frazės
+- Build a drill (Community) → **Sukurti pratimą**; Create (sidebar) → **Kurti**; Get maps & more → **Gauti žemėlapių ir daugiau**
+- Set Class (mode node) → **Nustatyti klasę** („sprendžia mazgas „Nustatyti klasę““)
+- Class Studio power presets → **Spurtas, Dvigubas šuolis, Reaktyvinė kuprinė, Laipiojimas sienomis, Sprintas, Nematomumas, Savigyda, Komandos gydymas, Skydas, Riksmas, Užšaldymas, Sprogimas, Savas derinys**; builds → Įprasta / Greita / Tvirta / Aukštai šokanti; tabs Išvaizda / Rodikliai / Ginklai / Gebėjimai / Kas gali rinktis
+- Locker room memory → **Rūbinės atmintis**; Get ready (button) → **Ruoštis** („Ruoškis: {{day}}“ for the prompt)
+- ready check → **pasiruošimo patikra**; Ready / Can't tonight → **Galiu / Šįvakar negaliu**; Clans you play in → **Klanai, kuriuose žaidi**; Join a friend's clan → **Prisijungti prie draugo klano**
+- league table P/W/L → **M/P/Pr**; form letters W/L/D → **P/Pr/L**
+- Bot chat section names ("Asked to …") → **Klausia… / Prašo… / Liepia…**, quoted chat phrase in Lithuanian only if orders/lt.ini maps it, else English („Liepia „šaudykit vienas į kitą““, „Klausia „wtf““)
+- Downloads & features → **Atsisiuntimai ir funkcijos**; speech model → **kalbos atpažinimo modelis**; order model → **įsakymų modelis**; Talk to the bots → **Kalbėtis su botais**; phrase matcher → **frazių atpažintuvas**; Base/Small/Big stay English, Light/Full → Lengvas/Pilnas
+- invalid solid / Triangulate (map editor) → **netaisyklingas kūnas / Trianguliuoti** („Taisa › Trianguliuoti netaisyklingus kūnus“; valid brushes = taisyklingi brushai)
+- Terrain tool → **Reljefas** (įrankis „Reljefas“); modes Create / Sculpt / Paint → **Kurti / Formuoti / Dažyti**; sculpt tools Raise / Lower / Flatten / Smooth / Noise / Walkable → **Pakelti / Nuleisti / Išlyginti / Sušvelninti / Nelygumai / Praeinama**; terrain brush → **teptukas** (never „brushas“); Radius / Strength / Falloff → **Spindulys / Stiprumas / Slopimas**; cell → **langelis**; Paint by slope → **Dažyti pagal nuolydį**; heightmap → **aukščių žemėlapis**; Resample → **Perskirstyti**; Fill holes → **Užpildyti skyles**
+- Ramp tool / surf ramp → **Rampa / surf rampa**; Make ramp → Sukurti rampą
+- sky box → **dangaus dėžė**; texture lights → **šviečiančios tekstūros**; Decal tool → įrankis **„Decal“**, decals → decalai; path corners → path corner'iai; compile profile / switches → **kompiliavimo profilis / parametrai**; func_detail brush → **detalė** („Paversti detale (func_detail)“)
+- Quick bot test / Timings (editor panels) → **Greitas botų testas / Laikai**; Weapon test (Map simulator) → **Ginklo testas**; Test plans → **Testuoti planus**
+- IRC quit line: `* {{name}} has quit (X)` → **`* {{name}} atsijungė (X)`**; `* X sets mode +m` → `* X nustato režimą +m`; Locker room chat lines (say/label/reply, chat.*) are written lowercase without diacritics like shipped bot chat („sorry uz tk“); context/hint/fx/mem lines and every `* …` / `[{{league}}]` line (topic text in „…“ included) keep full diacritics
+- forfeit / no-show / off-season → **techninis pralaimėjimas / neatvykimas / tarpsezonis**; Graveyard (dead careers) → **Kapinės**
+- cheating claim → **kaltinimas čitinimu** (menu „Kaltinimas čitinimu“, admins „Lygos adminai“); Practice partner → **sparingo partneris**
+- earned looks → **užsitarnauta išvaizda**; Skin Studio tag Earned is „Užsitarnauta“ (lead ruling; not „Uždirbti“); Scoreboards (scrapbook) quoted „Rezultatų lentelės“; Milestones → **pasiekimai**
+- league editor: tier → **divizionas** (Tiers „Divizionai“, „Divizionas {{n}}“; „lygis“ is level/skill), Map pool → **Žemėlapių rinkinys**, Strength → **Stiprumas**, A league of your own → **Sava lyga**; game feel → **Žaidimo pojūtis**, highlights → **Įspūdingiausi momentai**, match report → **mačo ataskaita**
+- hub pages Host / Library / Create → **Hostinti / Biblioteka / Kurti** (menu paths „Hostinti › Naujas serveris“, „Biblioteka › Modai“); Jump to / Go to (nav search) → **Eiti į** (same as the editor's shipped „Go to“ = „Eiti į“, VAL rule: Jump to matches the editor); server sections Game / Players / Advanced → **Žaidimas / Žaidėjai / Išplėstiniai**
+- Overlay key / in-game menu → **perdangos klavišas / meniu žaidime**; Color vision → **Spalvų matymas**; Quiet hours → **Tylos valandos**; Accessibility → **Prieinamumas**
+- Tactics (strat doc): site → **taškas** („Prie taško A“, „Kuris taškas?“); stop / spot (post-plant) / group → **sustojimas / pozicija / grupė**; plan templates keep English names (Rush, Execute, Split, Default, Fake, Stack); roles AWPer/Entry fragger/Support/Lurker/Caller/Anchor/Rotator stay English, Bomb carrier → Bombos nešėjas; force buy → **Pirkti vis tiek**; Bots use tactics (GMS_BOT_LS_PLANS) → **Botai naudoja taktikas**
+- Tools groups Studios / Test & fix / Map extras / Watch / Customize → **Studijos / Testuoti ir taisyti / Žemėlapių papildymai / Žiūrėti / Pritaikymas**; Export for any server → **Eksportuoti bet kuriam serveriui**; Base spot → **Bazės vieta**
+- Skin Studio: tint / hue / color (recolor modes) → **Tonavimas / Atspalvis / Spalva** (states Tonuota / Atspalvis N° / Perdažyta); sticker → lipdukas; slots First person / In hands / On the ground / Player model → **Pirmuoju asmeniu / Rankose / Ant žemės / Žaidėjo modelis**; gun parts: slide **pistoleto užraktas**, bolt **užraktas** (never „spyna“, a door lock), handguard **laibagalis**, magazine **dėtuvė**, stock **buožė**, trigger **nuleistukas**, hammer **gaidukas**
+- Weapon Studio: fire modes Semi / Auto / Burst / Pump / Bolt → **Pavieniai / Automatinis / Serijomis / Pompinis / Slankusis užraktas**; spread Laser / Cone / Pattern → **Lazeris / Kūgis / Raštas**; clip → **apkaba**, spare ammo → atsarginiai šoviniai, recoil → atatranka, spread → sklaida, projectile → sviedinys, split child → vaikinis sviedinys, fuse → degiklis, power-up → power-upas, Alt fire → Alternatyvus šūvis, Part only → Tik dalis, Lifetime → Gyvavimo laikas, Bounces → Atšokimai; units → vnt.; custom weapons → **savi ginklai**; logic graph → **logikos grafas** (button „Redaguoti Žaidimo režimų studijoje“)
+- custom-weapon node titles (suggested, nodes file decides): On Weapon Fire / On Weapon Hit / On Projectile Land → **Šis ginklas iššovė / Šis ginklas pataikė / Sviedinys nusileido** (kept apart from shipped „Žaidėjas iššovė“)
+- Share cards: Share → **Dalintis**, caption → **aprašymas**, Story → **Istorija**, card → **kortelė**
+- rivalry (meter, rival-site heat, news) → **priešprieša** (heat KARŠTA / ŠILTA / ŠALTA / DRAUGIŠKA); „Varžybos“ only as the scale step "Rivals"; Opening column → **Pirmos dvikovos**
+- Practice drills: Flash check → **Flešo patikra**; Executes → **Execute'ai**; Retakes → **Retake'ai**; Prefire stays **Prefire**; Dry run → **Repeticija**; Jump throw key → **Jumpthrow klavišas**; Lineup library → **Lineupų biblioteka**; smoke / flash / HE (lineup filters) → **Smokas / Flešas / HE**
+- Back to game (overlay) → **Atgal į žaidimą**; Playtest (cross-link) → **Išbandyti**; Named bots → **Konkretūs botai**; bot levels Newbie/Average/Good/Pro → **Naujokas / Vidutinis / Geras / Profas**
+- overview (map radar) → **radaras** („Turi radarą“, „Sukurti radarą“); the in-game overview key → **apžvalgos klavišas**
+- test range (Weapon/Class Studio) → **šaudykla**; stock player → **įprastas žaidėjas**; range note.did.* fragments impersonal („taikinį nustumia“, „tave pritraukia“), tags neuter („Užšaldyta“, „Sulėtinta iki {{pct}} %“)
+- Effects (fun settings title, English now "Effects") → **Efektai**
+- custom-weapon node titles (nodes-01, settled): one pattern for every wpn~ event, „Šis ginklas / Šis daiktas / Sviedinys“ + past verb: **Šis ginklas iššovė, … iššovė alternatyviai, … pataikė, … užtaisomas, … ištrauktas, … nužudė, … nupirktas; Šis daiktas panaudotas; Sviedinys nusileido / palietė žaidėją / atšoko**; getters/actions with „savas“: **Laikomas savas ginklas, Ar laiko savą ginklą, Ar turi savą ginklą, Atimti savą ginklą, Atidaryti ginklų meniu**
+- Class / power nodes: **Klasė pasirinkta, Gebėjimas panaudotas, Gauti klasę, Ar tokia klasė, Naudoti gebėjimą, Atstatyti gebėjimo atvėsimą, Atidaryti klasių meniu; Suteikti galią, Panaikinti galias, Ar turi galią**; power names = weapons:bh (Damage boost → **Žalos power-upas**, Mark → **Pažymėjimas (raudonas švytėjimas)**); Ability N → **Gebėjimas N**
+- Jail / race / ZE / hint nodes: **Paskirtas prižiūrėtojas, Duotas įsakymas, Kalinys tapo maištininku, Įvykdytas freekillas, Paskutinis noras prasidėjo / baigėsi, Kameros atidarytos, Duoti įsakymą; Checkpointas įveiktas, Ratas baigtas, Pasiektas finišas, Vieta lenktynėse; Pirmasis zombis parinktas, Žmogus užkrėstas, Pabėgimas atvertas, Žmogus pabėgo; Artimiausia / Atsitiktinė užuominos vieta, Visos užuominų vietos**; Bot Say → **Rašyti boto vardu**
+- in-game menus (game-01): mode groups as app common:modeGroups; Loner-Strike menu lines as career:overlay2.menuLines (Orders → **Įsakymai**); Supply drops → **Oro siuntos**; Mic spammers how many → **Retas kuris / Šiek tiek / Daug**; Jailbreak typed orders follow orders/lt.ini (follow me → „sekit paskui mane“, go → „pirmyn“, line up → „išsirikiuokite“), unmapped stay English (open the cells, freeze, Simon says jump); in PRAC_*EXEC* the side is written „(pusė %s)“
+- league editor tier (lead ruling, replaces „lygis“ above) → **divizionas** („Divizionas {{n}}“, default „Divizionas 1“, „divizione“, „Lygoje būna nuo 1 iki 4 divizionų“)
+- Career transfer file → **perkėlimo failas**; fence (gamelimits, Linux) → **tvora**; flier (Creature Studio) → **skraidanti būtybė**
+- Weapon Studio behavior → **galia** (as the app's „Ypatingos galios“ / „Pridėti galią“); hitbox → hitboxas
+- Ramp tool parts: lip **plokščias viršus**, end cap **galo nuolydis**, joint **sandūra**, bank **pokrypis**, clip layer **CLIP sluoksnis**, piece **gabalas**; engine budget rows: Faces **Plokštumos** (as the editor's ramp bar and common:faces), Planes **Planes** (kept), Leaves **Lapai**, Clipnodes **Clipnode'ai**, Marksurfaces kept
+- OS labels quoted in rust: Windows firewall prompt „Leisti prieigą“; hl.exe „Ypatybės“ › „Suderinamumas“ › „Vykdyti šią programą kaip administratorių“ (unverified on a real Windows); Steam „Verify integrity of game files“ stays English (no Lithuanian Steam UI)
+- Bot chat 2.0 (botchat lines, lowercase, no diacritics): Jailbreak warden = **wardenas** (shipped); the bot warden names orders as loner_lt.txt does („likite kamerose“, „likite vietoje“, „eikite i ringa“, „simonas sako“, „raudona sviesa, zalia sviesa“, „slepynes“, „boksas“, „paskutinis noras“, freeday/kos/lr/rebelas/freekillas kept); the phrase a player must type stays English („neparasei simon says“)
+- Bot chat slots: {spot} after a noun („pozicija {spot}“, „pozicijoj {spot}“); {moment_map} after „mape / mapas / mapo“; English {said}/{ask} in parentheses or after a colon („{other} ({said}). irodysiu“, „bus: {ask}“); {job} in parentheses („darbas ({job})“); unfriend → **istryniau is draugu / nebe draugai**; mic spam → **mic spamas**, mute → **mutinti**

@@ -16,7 +16,19 @@
     "restartAndJoin": "Käynnistä uudelleen ja liity"
   },
   "stateTag": {
-    "cantReach": "Ei yhteyttä"
+    "cantReach": "Ei yhteyttä",
+    "notAnswering": "Käynnissä · ei vastaa",
+    "notAnsweringWhy": "Sen prosessi on käynnissä, mutta sen konsoli ei ole vastannut vähään aikaan."
+  },
+  "serverUpdates": {
+    "waiting": "Tälle palvelimelle odottaa päivityksiä ({{what}}).",
+    "whatsInThem": "Mitä niissä on",
+    "hide": "Piilota uusiin päivityksiin asti",
+    "title": "Päivityksiä odottaa: {{name}}",
+    "madeHere": "Tehdään täällä tietokoneellasi ja lähetetään palvelimelle, jos se on toisella koneella. Sen asetukset, adminit ja kartat säilyvät.",
+    "settingsOnHealth": "Asetus tälle on Kunto-välilehdellä.",
+    "openHealth": "Avaa Kunto",
+    "close": "Sulje"
   },
   "updateNote": {
     "updatesWaitingTheirTurnAnother": "Päivitykset odottavat vuoroaan: toisen palvelimen päivityksiä asennetaan parhaillaan.",
@@ -101,7 +113,14 @@
     "settingUpALinuxServer": "Linux-palvelimen käyttöönotto",
     "stepByStepFromRenting": "Vaihe vaiheelta koneen vuokraamisesta ensimmäiseen peliin",
     "settingUpALinuxServer2": "Linux-palvelimen käyttöönotto",
-    "joiningBusy": "Liitytään…"
+    "joiningBusy": "Liitytään…",
+    "noGameTitle": "Isännöinti vaatii pelin",
+    "needsGame": "Palvelimet tehdään omasta Counter-Strike 1.6- tai Condition Zero -kopiostasi: hanki peli ensin.",
+    "needsGameLong": "Palvelin tehdään omasta Counter-Strike 1.6- tai Condition Zero -kopiostasi, ja liityt siihen samalla pelillä, joten Loner-Strike tarvitsee pelin ensin tälle tietokoneelle. Kumpaakaan ei löytynyt täältä.",
+    "needsSetup": "Ota Loner-Strike ensin käyttöön pelissäsi: palvelimet tehdään siitä.",
+    "notSetUpTitle": "Ota Loner-Strike ensin käyttöön",
+    "notSetUpText": "Loner-Strike löysi pelin {{game}}, mutta sitä ei ole vielä otettu siinä käyttöön. Palvelin tehdään pelistäsi, jossa on Loner-Strike (sen tilat, pluginit ja kartat), joten ota se ensin käyttöön ja tee sitten palvelin täällä.",
+    "setItUp": "Ota käyttöön"
   },
   "lockedFor": {
     "adminsOnly": "Vain adminit",
@@ -163,6 +182,10 @@
     "thisNeedsTheServerRunning": "Tämä vaatii, että palvelin on käynnissä, eikä {{host}} vastaa.",
     "thisNeedsTheServerRunning2": "Tämä vaatii, että palvelin on käynnissä. Omistaja tai admin käynnistää sen.",
     "thisNeedsTheServerRunning3": "Tämä vaatii, että palvelin on käynnissä.",
+    "stoppedModes": "Valitse tila, jossa palvelin käynnistyy, täällä tai yllä kohdassa ”Käynnistystila” ja käynnistä palvelin. Kun se on käynnissä, tämä sivu vaihtaa tiloja lennossa.",
+    "stoppedSettings": "Nämä asetukset luetaan käynnissä olevalta palvelimelta. Käynnistä se, niin voit nähdä ja muuttaa niitä.",
+    "stoppedBots": "Nämä asetukset luetaan käynnissä olevalta palvelimelta. Käynnistä se, niin voit nähdä ja muuttaa niitä. Se käynnistyy samoilla boteilla kuin viime kerralla (uusi palvelin käynnistyy 9 botilla).",
+    "startsInMode": "Käynnistystila",
     "connectingToTheServer": "Yhdistetään palvelimeen…",
     "theServerIsntAnsweringYet": "Palvelin ei vastaa vielä.",
     "openTheConsole": "Avaa konsoli",
@@ -173,7 +196,7 @@
     "getMaps": "Hae karttoja",
     "backToMaps": "Takaisin karttoihin",
     "rules": "Säännöt",
-    "funEffects": "Hauskanpito ja efektit",
+    "funEffects": "Efektit",
     "modsCopiedTo": "Modit kopioitu palvelimelle {{name}}",
     "startingIn": "Käynnistetään {{name}} (tila: {{mode}})…",
     "itsOwnersLonerStrike": "omistajan Loner-Strike",
@@ -238,7 +261,16 @@
     "unsavedChanges": "Tallentamattomia muutoksia",
     "giveTheServerAName": "Anna palvelimelle nimi.",
     "visibilityChange": "{{visibility}}. Muuta tätä, salasanaa ja osoitetta välilehdellä <TabLink>Kuka voi liittyä</TabLink>.",
-    "visibilityPasswordChange": "{{visibility}}, liittymissalasanalla. Muuta tätä, salasanaa ja osoitetta välilehdellä <TabLink>Kuka voi liittyä</TabLink>."
+    "visibilityPasswordChange": "{{visibility}}, liittymissalasanalla. Muuta tätä, salasanaa ja osoitetta välilehdellä <TabLink>Kuka voi liittyä</TabLink>.",
+    "otherFolders": "Muut kansiot, joita sen peli saa lukea",
+    "otherFoldersInfo": "Palvelimen koneen kansiot, yksi per rivi, joita sen peli saa lukea oman kansionsa lisäksi: karttoja tai muuta sisältöä, jota säilytät muualla, kuten /mnt/maps. Peli ei voi muuttaa niitä. Linkki palvelimen kansiosta muualle ei enää riitä: peli on aidattu omaan kansioonsa ja näihin.",
+    "foundLinked": "Näihin kansioihin on linkki tämän palvelimen kansiosta. Peli itse on voinut tehdä ne linkit.",
+    "allowFolder": "Salli",
+    "foundLinkedHow": "Salli vain kansiot, jotka teit itse tälle palvelimelle, kuten toisella levyllä säilyttämäsi kartat. Sallitut menevät yllä olevaan listaan; tallenna, niin ne otetaan käyttöön.",
+    "notThese": "Ei näitä",
+    "blockedLinks": "Sen peli ei voi enää seurata näitä palvelimen kansion linkkejä: ne vievät kotikansioon, järjestelmäkansioon tai toisen palvelimen kansioon, joista aitaus pitää sen poissa. Kartat tai mallit, joihin ne vievät, eivät aukea.",
+    "blockedLinksHow": "Kopioi tai siirrä se, mihin ne vievät, palvelimen kansioon tai omaan kansioon kotikansion ulkopuolelle (kuten /mnt/maps) ja salli se kansio yllä.",
+    "gotIt": "Selvä"
   },
   "joinSettings": {
     "savedButIsntOnThe": "Tallennettu, mutta palvelin {{server}} ei ole vielä palvelinlistalla: {{error}}",
@@ -393,7 +425,7 @@
     "closeWithoutMakingIt": "Sulje tekemättä",
     "couldntCheckTheServer": "Palvelinta ei voitu tarkistaa.",
     "connectingTo": "Yhdistetään koneeseen {{host}}…",
-    "sameModesSettingsAdminsAnd": "Samat tilat, asetukset, adminit ja kartat kuin omassa pelissäsi",
+    "sameModesSettingsAdminsAnd": "Samat tilat, asetukset, adminit, pluginit ja kartat kuin omassa pelissäsi",
     "copyThisServersSetup": "Kopioi tämän palvelimen asetukset",
     "theBasicsClassicDeathmatchKnife": "Perusteet: klassinen, deathmatch, puukko, surf ja muut sisäänrakennetut tilat",
     "settingUpOnItTakes": "Otetaan käyttöön koneella {{host}}. Kestää 5–15 minuuttia. Pidä Loner-Strike auki, kunnes se on valmis.",
@@ -456,7 +488,8 @@
     "myGame": "Oma pelini",
     "startFresh": "Aloita puhtaalta pöydältä",
     "portUsedBy": "{{port}}: ”{{server}}”",
-    "portUsedByHltv": "{{port}}: HLTV (”{{server}}”)"
+    "portUsedByHltv": "{{port}}: HLTV (”{{server}}”)",
+    "makingTheServer": "Tehdään palvelinta…"
   },
   "importServer": {
     "closeWithoutAddingTheServer": "Suljetaanko lisäämättä palvelinta?",
@@ -486,9 +519,9 @@
     "useAJoinPasswordFor": "Käytä liittymissalasanaa yksityisissä peleissä. Vaihda se, kun jonkun ei enää pidä päästä sisään.",
     "onlyInstallModsMapsAnd": "Asenna modeja, karttoja ja plugineja vain luotettavista lähteistä: plugin pyörii tietokoneellasi tai koneellasi.",
     "letTheRightPeopleIn": "Päästä oikeat ihmiset sisään",
-    "thisNetworkOnlyYourWi": "Tämä verkko: vain Wi-Fi tai lähiverkkosi. Kuka tahansa, jolla on osoite: kaverit, joille lähetät sen. Listattu Steamissa: kuka tahansa, ja palvelimen osoite näkyy julkisesti (kotikoneella olevalle palvelimelle se on kotiosoitteesi).",
+    "thisNetworkOnlyYourWi": "Tämä verkko: vain Wi-Fi tai lähiverkkosi. Kuka tahansa, jolla on osoite: kaverit, joille lähetät sen. Listattu Steamissa: kuka tahansa, ja palvelimen osoite näkyy julkisesti (tietokoneellasi pyörivälle palvelimelle se on kotiosoitteesi).",
     "friendsOutsideYourNetworkNeed": "Verkkosi ulkopuolella olevat kaverit tarvitsevat reitin sisään: ohjaa palvelimen UDP-portti reitittimessäsi tai pelatkaa kaikki virtuaalisen lähiverkon kautta (ZeroTier, Radmin VPN, Tailscale). Katso palvelimen ”Kuka voi liittyä” -välilehti.",
-    "onWindowsAllowLonerStrike": "Salli Windowsissa Loner-Strike ja palvelin palomuurin läpi, kun se kysyy, tai muut eivät voi yhdistää. Painoitko ”Peruuta”? ”Windowsin suojaus › Salli sovellus palomuurin läpi › hlds.exe”: valitse ”Yksityinen” ja ”Julkinen”.",
+    "onWindowsAllowLonerStrike": "Salli Windowsissa Loner-Strike ja palvelin palomuurin läpi, kun se kysyy, tai muut eivät pysty muodostamaan yhteyttä. Painoitko ”Peruuta”? ”Windowsin suojaus › Salli sovellus palomuurin läpi › Loner-Strike game server”: valitse ”Yksityinen” ja ”Julkinen”.",
     "shareTheWorkSharedControl": "Jaa työ (jaettu hallinta)",
     "inviteOnlyPeopleYouTrust": "Kutsu vain ihmisiä, joihin luotat, ja tee heistä aluksi moderaattoreita: potkiminen, mykistäminen, lyhyet bännit ja kartan vaihtaminen riittävät useimpina iltoina.",
     "makeSomeoneAnAdminWhen": "Tee jostakusta admin, kun hänen täytyy muuttaa asetuksia, tiloja, karttoja ja uudelleenkäynnistyksiä. ”Kuka voi liittyä”, salasanat, kone ja poistaminen jäävät sinulle.",
@@ -659,7 +692,7 @@
     "mods": "Modit",
     "skinsModels": "Skinit ja mallit",
     "sounds": "Äänet",
-    "getMore": "Hae lisää",
+    "getMore": "Hae karttoja ja muuta",
     "communityContent": "Yhteisön sisältö",
     "server": "Palvelin",
     "game": "Peli",
@@ -724,6 +757,10 @@
       "label": "Peli hiekkalaatikossaan",
       "why": "Pelin palvelu on vanhemmasta Loner-Strikesta. Se päivitetään palvelimen seuraavassa käynnistyksessä."
     },
+    "applimits": {
+      "label": "Myös Loner-Striken omat muutokset hiekkalaatikossa",
+      "why": "Tämä kone ei pysty ajamaan pelin rajoituksilla sitä, mitä Loner-Strike tekee palvelimen kansiossa (lähetykset, asetukset, muokkaukset), joten ne ajetaan ilman rajoituksia. Se vaatii systemd:n version 245 tai uudemman (Ubuntu 20.04, Debian 11 ja uudemmat) sekä sudon ilman salasanaa käyttäjälle, jona Loner-Strike kirjautuu."
+    },
     "memory": {
       "why": "Muisti on melkein lopussa, joten kone voi hidastua tai pysäyttää palvelimen. Auttaa, kun koneella on vähemmän botteja tai palvelimia, tai paketti, jossa on enemmän muistia."
     },
@@ -734,5 +771,114 @@
       "label": "Lokit kurissa",
       "why": "Mikään ei karsi palvelimen lokeja, joten ne kasvavat, kunnes levy on täynnä. Loner-Strike voi karsia ne kerran päivässä."
     }
+  },
+  "ownCopies": {
+    "allowPlayersWithTheirOwn": "Salli pelaajat, joilla on oma kopio pelistä<span>Jokainen saa oman tunnisteen, joka ei voi olla sama kuin kenenkään muun. Seuraavasta käynnistyksestä alkaen</span>",
+    "allowPlayersWithTheirOwn2": "Salli pelaajat, joilla on oma kopio pelistä",
+    "onFromTheNextStart": "Pelaajat, joilla on oma kopio pelistä, voivat liittyä seuraavasta käynnistyksestä alkaen",
+    "offFromTheNextStart": "Pelaajat, joilla on oma kopio pelistä, eivät voi liittyä seuraavasta käynnistyksestä alkaen",
+    "ownReunionSafe": "Tämä palvelin lataa itse asentamasi Reunionin, ja sen reunion.cfg on turvallinen. Pelaajat, joilla on oma kopio pelistä, voivat liittyä",
+    "ownReunionUnsafe": "Tämä palvelin lataa itse asentamasi Reunionin, eikä sen reunion.cfg ole turvallinen: pelaaja voisi ottaa jonkun toisen tunnisteen. Loner-Strike jättää sen ennalleen, ja palvelin käynnistyy silti. Tee siitä turvallinen asettamalla nämä tiedostoon reunion.cfg ja käynnistämällä palvelin sitten uudelleen:",
+    "ownReunionSalt": "(32 kirjainta ja numeroa, ei ala nollalla)",
+    "ownReunionUnknown": "Tämä palvelin lataa itse asentamasi Reunionin, mutta sen tiedostoa reunion.cfg ei voitu tarkistaa",
+    "claimWaiting": "Odotetaan, että pelisi liittyy ja lunastaa tämän palvelimen omaksesi ({{secs}} s jäljellä)",
+    "claimDone": "Pelisi lunasti tämän palvelimen: olet sen Omistaja, kun liityt tältä tietokoneelta",
+    "claimRefused": "Palvelin hylkäsi pelisi lunastuksen. Paina ”Liity” uudelleen",
+    "claimOtherId": "Toinen kopio pelistä on lunastanut tämän palvelimen aiemmin. Jos haluat lunastaa sen tällä, poista vanha Omistaja palvelimen Adminit-sivulta ja paina sitten ”Liity” uudelleen",
+    "claimExpired": "Pelisi ei lunastanut palvelinta ajoissa. Paina ”Liity” uudelleen"
+  },
+  "sections": {
+    "overview": "Yleiskatsaus",
+    "game": "Peli",
+    "players": "Pelaajat",
+    "library": "Kirjasto",
+    "advanced": "Lisäasetukset",
+    "why": {
+      "overview": "Onko se päällä, pääsevätkö ihmiset sisään",
+      "game": "Mitä pelataan ja miten",
+      "players": "Kuka on paikalla, kuka sitä pyörittää, mitä he tekivät",
+      "library": "Mitä palvelimella on ja mitä se lähettää pelaajille",
+      "advanced": "Asetetaan kerran, muutetaan harvoin"
+    },
+    "attn": {
+      "reports_one": "{{count}} ilmoitus odottaa",
+      "reports_other": "{{count}} ilmoitusta odottaa",
+      "updates_one": "{{count}} Loner-Strike-päivitys odottaa",
+      "updates_other": "{{count}} Loner-Strike-päivitystä odottaa"
+    },
+    "needsLook": "Vaatii huomiota"
+  },
+  "nextSteps": {
+    "title": "Seuraavat vaiheet uudelle palvelimelle",
+    "left_one": "{{count}}/{{total}} jäljellä",
+    "left_other": "{{count}}/{{total}} jäljellä",
+    "doneWord": "valmis",
+    "mode": "Valitse sen tila",
+    "modeNote": "Peli › Tilat, tai tilavalinta kohdan ”Käynnistä palvelin” vieressä.",
+    "maps": "Aseta sen karttakierto",
+    "mapsNote": "Peli › Kierto ja lisät: kartat, joita se pelaa, järjestyksessä.",
+    "join": "Päätä, kuka voi liittyä",
+    "joinNote": "Salasana, ja näkyykö se palvelinlistoilla.",
+    "admin": "Lisää admin",
+    "adminNote": "Pelaajat › Adminit: ketkä voivat ajaa siinä komentoja, sinä ensimmäisenä."
+  },
+  "sendBack": {
+    "what": "Tämän palvelimen päivitys ei mennyt läpi sen koneella, eikä aiempaa versiota ole vielä palautettu sinne. Loner-Strike yrittää itse uudelleen muutaman minuutin välein. Palvelin pysyy pysäytettynä, kunnes se on palautettu, joten se ei koskaan pyöri puoliksi päivitettynä.",
+    "putBack": "Palauta palvelin viimeiseen toimivaan versioon",
+    "puttingBack": "Palautetaan…",
+    "reinstall": "Asenna palvelimen tiedostot uudelleen",
+    "reinstalling": "Asennetaan uudelleen…",
+    "how": "Palautus lähettää koneelle uudelleen tiedostot, jotka palvelimella oli ennen päivitystä. Jos se epäonnistuu toistuvasti (syy on yllä), uudelleenasennus lähettää kaiken uudelleen sellaisena kuin tämä Loner-Striken versio sen sisältää: Valven palvelin tarkistetaan, sitten bottiaivot ja jokainen tiedosto. Palvelimen asetukset, tilastot ja bännit säilyvät. Päivitystä tarjotaan uudelleen kummankin jälkeen.",
+    "putBackDone": "Palvelin on palautettu viimeiseen toimivaan versioon.",
+    "reinstallGoing": "Sen tiedostoja asennetaan uudelleen. Käynnistä palvelin, kun se on valmis.",
+    "short": "Päivitys ei mennyt läpi sen koneella, eikä viimeistä toimivaa versiota ole vielä palautettu, joten palvelin pysyy pysäytettynä. Avaa palvelin ja palauta se."
+  },
+  "status": {
+    "headUp": "Päällä · kartta {{map}} · {{who}}/{{max}}",
+    "headConnecting": "Käynnissä · yhdistetään…",
+    "headQuiet": "Käynnissä, mutta ei vastaa",
+    "headStopped": "Pysäytetty",
+    "headCrashed": "Pysähtyi kaatumisen jälkeen",
+    "noteUp": "Kaverit voivat liittyä nyt.",
+    "noteConnecting": "Se käynnistyy. Tähän menee muutama sekunti.",
+    "noteQuiet": "Sen prosessi on käynnissä, mutta sen konsoli ei vastaa, joten täältä ei näe, mitä se pelaa. Käynnistä se uudelleen; jos sama toistuu, katso",
+    "noteCrashed": "Se pysähtyi itsestään. Mitä tapahtui ja mitä voit kokeilla, kerrotaan kohdassa",
+    "noteStopped": "Käynnistä se ja lähetä kavereille osoite.",
+    "toHealth": "Kunto ›",
+    "friendsJoin": "Kaverit liittyvät osoitteessa",
+    "reachMachine": "Internetissä sen koneen osoitteessa.",
+    "reachDirect": "Internetistä (Suora on päällä). Wi-Fissäsi: {{lan}}.",
+    "reachPlayit": "Internetistä playit.gg:n kautta, kun Loner-Strike on auki. Wi-Fissäsi: {{lan}}.",
+    "reachLan": "Asetuksena on ”Tämä verkko”: vain Wi-Fi- tai lähiverkkosi käyttäjät voivat liittyä.",
+    "reachLanOnly": "Toimii toistaiseksi vain Wi-Fissäsi tai lähiverkossasi.",
+    "lanUnknown": "Tämän tietokoneen osoitetta verkossasi ei saatu selville (se ei ole verkossa tai on vain VPN:ssä tai virtuaalisessa sovittimessa). Katso sen IPv4-osoite verkkoasetuksistasi; kaverit liittyvät siihen osoitteeseen, jonka perään lisätään :{{port}}.",
+    "lanUnknownShort": "osoite tuntematon (katso verkkoasetuksesi)",
+    "letThemIn": "Päästä muualla olevat kaverit sisään ›",
+    "copyInvite": "Kopioi kutsu",
+    "copyAddress": "Kopioi osoite",
+    "copiedInvite": "Kutsu kopioitu. Liitä se kavereillesi.",
+    "copiedAddress": "Osoite kopioitu",
+    "copyFailed": "Kopiointi ei onnistunut",
+    "whoFinds": "Kuka sen löytää",
+    "withPassword": " · salasana {{pw}}",
+    "noPassword": " · ei salasanaa",
+    "listedNote": "Kuka tahansa löytää sen pelin ”Internet”-välilehdeltä.",
+    "unlistedNote": "Tuntemattomat eivät löydä sitä; kaverit tarvitsevat osoitteen.",
+    "lanNote": "Vain verkkosi käyttäjät näkevät sen.",
+    "lsListed": "Se on myös Loner-Striken palvelinlistalla.",
+    "change": "Muuta ›"
+  },
+  "startsWith": {
+    "note": "{{name}} on pysäytetty: tässä tekemilläsi asetuksilla se käynnistyy."
+  },
+  "scope": {
+    "own": "Palvelimen {{name}} omat. Pelisi omat ovat kohdassa {{where}}."
+  },
+  "firewall": {
+    "ask": "Annetaanko muiden tietokoneiden liittyä palvelimelle {{name}}? Windowsin palomuuri estää uuden palvelimen, kunnes se sallitaan. Loner-Strike voi lisätä sille yhden säännön nimeltä ”{{rule}}”: Windows pyytää vahvistusta (järjestelmänvalvojan kehote Windows PowerShellistä). Ilman sääntöä Windows voi kysyä itse ja nimetä palvelimen ohjelmaksi ”Loner-Strike game server”.",
+    "allow": "Salli ja käynnistä",
+    "waiting": "Odotetaan Windowsia…",
+    "without": "Käynnistä ilman",
+    "failed": "Windows ei lisännyt palomuurisääntöä. Palvelin käynnistyy silti."
   }
 }

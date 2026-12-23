@@ -34,6 +34,7 @@
     "acceptedAnInvite": "Bir daveti kabul etti",
     "madeAnInviteForA": "Bir Moderatör için davet oluşturdu",
     "typedInTheConsole": "Konsola yazdı: {{command}}",
+    "changedTheChatCommands": "Sohbet komutlarını değiştirdi",
     "changedTheModesInThe": "Mod oylamasındaki modları değiştirdi",
     "changedA5v5Match": "Bir 5v5 maçı değiştirdi",
     "sent": "Gönderdi: {{cmd}}",
@@ -46,7 +47,8 @@
     "mutedAPlayer": "Bir oyuncuyu susturdu",
     "setFor": "{{mode}} için {{cvar}} = {{value}} yaptı",
     "setTo": "{{cvar}} = {{value}} yaptı",
-    "changedAModeSetting": "Bir mod ayarını değiştirdi"
+    "changedAModeSetting": "Bir mod ayarını değiştirdi",
+    "madeAChange": "Bir değişiklik yaptı"
   },
   "controlRoute": {
     "serviceUrl": "Service URL",
@@ -188,7 +190,7 @@
     "useTheSharedByThis": "{{servers}} tarafından paylaşılan \"{{label}}\" listesi kullanılsın mı? Bu sunucununki onlarınkiyle değiştirilir.",
     "useTheSharedList": "Paylaşılan listeyi kullan",
     "sAreReplacedWithThis": "{{server}} sunucusundaki \"{{label}}\" listesi bu sunucununkiyle değiştirilecek. Devam edilsin mi?",
-    "shareThe": "Paylaş: {{label}}",
+    "shareThe": "Paylaş: \"{{label}}\"",
     "shareAcrossServers": "Sunucular arasında paylaş",
     "changesToTheHereAre": "Buradaki \"{{label}}\" listesinde yapılan değişiklikler işaretlediğin sunuculara kopyalanır, onlarınkiler de buraya gelir. Modlar, pluginler ve diğer ayarlar ayrı kalır.",
     "tickTheServersToShare": "Paylaşılacak sunucuları işaretle.",
@@ -199,14 +201,14 @@
     "hours_other": "{{count}} saat önce"
   },
   "shareList": {
-    "nowShares": "{{name}} artık listeyi paylaşıyor: {{label}}",
-    "sharingWith": "Liste paylaşılıyor ({{label}}): {{name}}…",
-    "keepsOwn": "{{name}} artık kendi listesini kullanıyor: {{label}}",
-    "stopping": "Liste paylaşımı durduruluyor: {{list}}…",
+    "nowShares": "{{name}} artık \"{{label}}\" listesini paylaşıyor",
+    "sharingWith": "\"{{label}}\" listesi paylaşılıyor: {{name}}…",
+    "keepsOwn": "{{name}} artık kendi \"{{label}}\" listesini kullanıyor",
+    "stopping": "\"{{list}}\" listesinin paylaşımı durduruluyor…",
     "stoppingWith": "Liste paylaşımı durduruluyor ({{label}}): {{name}}…",
-    "stopped": "Liste paylaşımı durduruldu: {{list}}",
+    "stopped": "\"{{list}}\" listesinin paylaşımı durduruldu",
     "nowSharingWith": "\"{{list}}\" listesi artık şu sunucularla paylaşılıyor: {{servers}}",
-    "sharingBusy": "Liste paylaşılıyor: {{list}}…"
+    "sharingBusy": "\"{{list}}\" listesi paylaşılıyor…"
   },
   "ago": {
     "justNow": "az önce",

@@ -118,7 +118,6 @@
   "documentCouldntLoaded": "Bu doküman yüklenemedi.",
   "fileReadSaveCopy": "Bu dosya salt okunur: önce \"Pluginlerim\"e kopyasını kaydet, sonra tekrar dene",
   "tryGameSeeRun": "Burada çalıştığını görmek için {{name}} pluginini oyununda dene. Onunla ilgili eski satırlar da görünür.",
-  "tryMyGame": "Oyunumda dene",
   "typeName": "Bir ad yaz.",
   "useLettersNumbers": "Harf, rakam, - ve _ kullan.",
   "useLettersNumbersName": "Adda sadece harf, rakam, - ve _ kullan (boşluk yok).",
@@ -156,6 +155,8 @@
   "menuPlayersOpenGuns": "Oyuncuların /guns ile açıp seçim yaptığı bir menü.",
   "timer": "Zamanlayıcı",
   "somethingEveryMinuteOnce": "Her dakika bir şey yapar, bir oyuncu girdikten 5 saniye sonra da bir kez.",
+  "weaponTemplate": "Özel silah",
+  "weaponTemplateBlurb": "Silah Stüdyosu'ndaki özel silahlara tepki verir: isabet, leş ve alınan ya da kullanılan bir eşya.",
   "nameWord": "ad",
   "fromIncludeFilesCount_other": "Oyunundaki {{count}} include dosyasından, loner.inc ve ls_components.inc'ten. {{nothing}}",
   "fromYourIncludeFiles": "Oyunundaki include dosyalarından, loner.inc ve ls_components.inc'ten. {{nothing}}",
@@ -172,9 +173,8 @@
     "game": "Oyunun pluginleri",
     "include": "Include dosyaları"
   },
-  "barInfo": "Kaydetmek önceki sürümü saklar (Geçmiş). \"Derle\" kontrol eder; \"Oyunumda dene\" oyununa koyup haritayı yeniden başlatır. {{save}} kaydeder, {{compile}} derler.",
+  "barInfo": "Kaydetmek önceki sürümü saklar (Geçmiş). \"Derle\" onu kontrol eder; \"Test et\" onu oyununa koyar ve haritayı yeniden başlatır. {{save}} kaydeder, {{compile}} derler.",
   "noHistory": "Henüz önceki sürüm yok: dosya burada ilk kaydedildiğinden itibaren saklanır.",
-  "communityShareNote": "Topluluk plugin kabul etmiyor. Paylaşmak için .sma dosyasını GameBanana ya da AlliedModders'a kendin yükle (\"Daha fazla\" menüsünde: {{show}}). Burada bir mod paylaşmak için onu <studio>Oyun Modu Stüdyosu</studio> ile yap.",
   "wholePlugin": "tüm plugin",
   "fromTemplate": "şablondan",
   "guideWhat": {
@@ -250,5 +250,8 @@
     "searchEveryFunction": "tüm fonksiyonlarda ara",
     "definedOnLine": "Bu dosyanın {{line}}. satırında tanımlı."
   },
-  "draftFiles_other": "{{count}} plugin dosyası"
+  "draftFiles_other": "{{count}} plugin dosyası",
+  "publishNo": "Topluluk plugin kabul etmiyor: kod çalıştıran hiçbir şey orada paylaşılmaz. .sma dosyasını GameBanana'ya ya da AlliedModders'a kendin koy (\"Daha fazla\" altındaki \"Finder'da göster\" ya da \"Explorer'da göster\" ile) ya da yayınlamak için modu Oyun Modu Stüdyosu'nda yap.",
+  "sendNo": "Pluginler buradan sunuculara gitmez: \"Dışa aktar…\" bir sunucuya kendin koyman için dosyayı hazırlar.",
+  "exportMenuNote": "Birine göndermek ya da bir sunucuya koymak için plugini içeren bir dosya"
 }

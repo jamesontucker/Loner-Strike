@@ -1,0 +1,30 @@
+{
+  "map": {
+    "title": "Gde se desilo",
+    "yourDeaths": "Smrti tvog tima",
+    "theirDeaths": "Njihove smrti",
+    "noMap": "Za trenerov prikaz treba ti mapa {{map}} u igri.",
+    "loading": "Učitavanje trenerove mape…",
+    "death": "Runda {{round}}, {{t}} s: {{by}} ubija igrača {{of}}",
+    "pin": "Beleška {{n}}",
+    "label": "Trenerov prikaz mape {{map}}: smrti tvog tima, njihove smrti i mesta na koja pokazuju trenerove beleške",
+    "drawing": "Crtanje mape…",
+    "noPicture": "Slika mape nije mogla da se nacrta; smrti i beleške se i dalje vide."
+  },
+  "words": {
+    "writing": "Trener piše…",
+    "written": "Napisana beleška"
+  },
+  "half": {
+    "title": "Poluvreme: trener",
+    "score": "{{us}} : {{them}}, odigrano rundi: {{round}}",
+    "kind": {
+      "keep": "Radi",
+      "cost": "Košta te",
+      "try": "Sledeće poluvreme",
+      "later": "Kad si opet {{side}}"
+    },
+    "none": "U prvom poluvremenu ništa se nije izdvojilo.",
+    "what": "Na osnovu prvog poluvremena: pare, smrti, tradeovi, njihovi sajtovi i tvoji planovi."
+  }
+}

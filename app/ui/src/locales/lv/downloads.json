@@ -1,0 +1,193 @@
+{
+  "title": "Lejupielādes",
+  "button": "Lejupielādes",
+  "buttonLabel_zero": "Lejupielādes: notiek {{count}}, {{pct}}%",
+  "buttonLabel_one": "Lejupielādes: notiek {{count}}, {{pct}}%",
+  "buttonLabel_other": "Lejupielādes: notiek {{count}}, {{pct}}%",
+  "buttonWaiting": "Lejupielādes: gaida atkārtotu mēģinājumu",
+  "close": "Aizvērt",
+  "pause": "Pauzēt",
+  "resume": "Turpināt",
+  "pausing": "Pauzē…",
+  "resuming": "Turpina…",
+  "pauseAll": "Pauzēt visas",
+  "resumeAll": "Turpināt visas",
+  "cancel": "Atcelt lejupielādi",
+  "cancelling": "Atceļ…",
+  "cancelAsk": "{{name}}: atcelt lejupielādi? Tas, kas ir lejupielādēts ({{got}} no {{size}}), tiek dzēsts, un funkcija tiek izslēgta. Ieslēdz to vēlreiz, lai lejupielādētu no sākuma.",
+  "pausedAt": "Pauzēts pie {{pct}}%",
+  "of": "{{pct}}% no {{size}}",
+  "starting": "Sāk…",
+  "paused": "Pauzēts",
+  "retrying": "Savienojums pārtrūka. Mēģina vēlreiz…",
+  "lowSpace": "Pauzēts: maz vietas. Vajag {{need}} brīvas vietas ({{place}}), ir {{free}}. Atbrīvo vietu, un lejupielāde turpināsies pati.",
+  "lowSpaceShort": "Pauzēts: maz vietas",
+  "waitingRetry": "Gaida atkārtotu mēģinājumu: {{list}}",
+  "note": "Lejupielādes turpinās pašas, kamēr Loner-Strike ir atvērts, un nākamreiz, kad to atver, turpina no vietas, kur palika.",
+  "manage": "Lejupielādes un funkcijas",
+  "nothing": "Nekas netiek lejupielādēts.",
+  "failed": "Neizdevās mainīt lejupielādes.",
+  "what": {
+    "ai": "MI sarunas",
+    "speech": "runas modelis",
+    "orders": "pavēļu modelis",
+    "live": "dzīvo frāžu balss modelis"
+  },
+  "page": {
+    "title": "Lejupielādes un funkcijas",
+    "note": "Viss, ko Loner-Strike lejupielādē šim datoram, vienuviet. Tava spēle un tavi serveri šajā datorā to lieto kopīgi.",
+    "machine": "Šis dators: {{cores}} pavedieni · {{ram}} atmiņa",
+    "machineGpu": "Šis dators: {{cores}} pavedieni · {{ram}} atmiņa · {{gpu}}",
+    "noCard": "nav izmantojamas videokartes",
+    "loadFailed": "Neizdevās ielādēt lejupielādes. Pēc brīža mēģini vēlreiz.",
+    "runFull": "Veikt pilnu uzstādīšanu",
+    "autoOn": "Ieslēgt funkcijas, kad to lejupielāde pabeigta",
+    "autoOnNote": "Kad šis ir izslēgts, tās lejupielādējas un gaida, līdz tu tās ieslēgsi sadaļā „Spēlēt” › „Boti” › „MI un balss”.",
+    "switchesIn": "Ieslēdz vai izslēdz tās un maini to iestatījumus sadaļā <bots>„Spēlēt” › „Boti” › „MI un balss”</bots>.",
+    "downloaded": "Lejupielādēts",
+    "notDownloaded": "Nav lejupielādēts",
+    "downloading": "Lejupielādē… {{pct}}%",
+    "unpacking": "Atarhivē…",
+    "download": "Lejupielādēt",
+    "downloadSize": "Lejupielādēt {{size}}",
+    "remove": "Noņemt",
+    "removing": "Noņem…",
+    "starting": "Palaiž…",
+    "switching": "Pārslēdz…",
+    "saving": "Saglabā…",
+    "ai": "MI sarunas",
+    "aiNote": "Sarunas ar MI: boti atbild kā īsti spēlētāji un saprot, ko tu viņiem prasi.",
+    "aiRemoveAsk": "Noņemt {{name}} ({{size}}) no šī datora? MI sarunas izslēgsies, līdz to atkal lejupielādēsi.",
+    "speech": "Runas modelis",
+    "speechNote": "Funkcijai „Runāt ar botiem” un balss komandām tavos serveros šajā datorā.",
+    "speechRemoveAsk": "Noņemt runas modeli? Balss komandas izslēgsies visos serveros šajā datorā, un arī „Runāt ar botiem”.",
+    "orders": "Pavēļu modelis",
+    "ordersNote": "Nāk kopā ar MI sarunām vai runas modeli: boti saprot pavēles, lai kā tās būtu formulētas.",
+    "ordersRemoveAsk": "Noņemt pavēļu modeli ({{size}})? Boti joprojām izpildīs pavēles, ko zina.",
+    "pack": "Botu balss paka",
+    "packNote": "Botu balsis. Tā arī nāk pati, kad pirmo reizi hostē spēli.",
+    "packNotYet": "Vēl nav pieejama",
+    "live": "Dzīvo frāžu balss modelis",
+    "liveNote": "Izveido frāzes, kuru balss pakā nav, paša bota balsī. Darbojas tikai tad, kad šeit tiek hostēta spēle.",
+    "liveRemoveAsk": "Noņemt balss modeli ({{size}})? Dzīvās frāzes izslēgsies. Balss paka paliek.",
+    "kept": "Pārinstalēšanai paturētie modi un kartes",
+    "keptNote": "Lai pārinstalējot tie nebūtu jālejupielādē vēlreiz.",
+    "light": "Vieglais",
+    "full": "Pilnais",
+    "base": "Base",
+    "small": "Small",
+    "big": "Big",
+    "size": "{{name}} {{size}}"
+  },
+  "fit": {
+    "rec": "Ieteicams šim datoram",
+    "ok": "Darbojas šajā datorā",
+    "slow": "Lēns šajā datorā"
+  },
+  "fitWhy": {
+    "card": "Vislabāk ar videokarti",
+    "apple": "Darbojas uz čipa grafikas",
+    "measured": "Kā izmērīts šajā datorā",
+    "memory": "Mac datorā vajag 16 GB atmiņas",
+    "small-card": "Videokarte tam ir par mazu",
+    "no-card": "Vajag izmantojamu videokarti"
+  },
+  "linkGetMore": "MI funkcijas un citas lejupielādes: Lejupielādes un funkcijas",
+  "linkBots": "Lejupielādes, izmēri un noņemšana: „Iestatījumi” › „Lejupielādes un funkcijas”",
+  "specs": {
+    "needs": "Ko tam vajag:",
+    "here": {
+      "rec": "Labi darbojas šajā datorā:",
+      "ok": "Darbojas šajā datorā:",
+      "slow": "Lēns šajā datorā:",
+      "no": "Nevar darboties šajā datorā:"
+    },
+    "why": {
+      "measured": "pavēle šeit aizņēma {{ms}} ms.",
+      "card": "tas darbojas uz videokartes ({{gpu}}).",
+      "cpu": "tas darbojas uz procesora (pavedieni: {{cores}}).",
+      "few-threads": "pavedieni: {{cores}}, tāpēc mazliet lēnāk.",
+      "apple": "Apple čips ar 16 GB to darbina ātri.",
+      "not-measured": "tas tiek izvēlēts, kad mazais šeit ir darbojies un parādījis, ka ir pietiekami ātrs.",
+      "fits": "pavedieni: {{cores}}, atmiņa: {{ram}}.",
+      "full-fits": "tas darbina arī modeli „Pilnais”, kas runā labāk.",
+      "below-min": "pavedieni: {{cores}}, atmiņa: {{ram}} – tas ir mazāk, nekā vajag.",
+      "near-min": "pavedieni: {{cores}}, atmiņa: {{ram}}: pietiek, bet mazliet zem ieteicamā.",
+      "any": "nekas netiek darbināts, frāzes ir sagatavotas iepriekš.",
+      "no-avx2": "procesoram nav AVX2 (Intel pirms 2013. gada, AMD pirms 2015. gada).",
+      "live": {
+        "measured": "šeit izveidota frāze pienāca laikā.",
+        "apple": "Apple čips ar 16 GB izveido frāzi apmēram pussekundē.",
+        "memory": "Mac datoram tam vajag 16 GB atmiņas.",
+        "card": "{{gpu}}: tam pietiek vietas.",
+        "small-card": "{{gpu}}: par maz savas atmiņas; uz procesora frāze aizņem ap 5 s.",
+        "no-card": "nav izmantojamas videokartes; uz procesora frāze aizņem ap 5 s.",
+        "measuredSlow": "šeit izveidota frāze aizņēma vairāk nekā 3 s, tāpēc boti saka pakas frāzes un pārējo raksta."
+      }
+    },
+    "more": "Minimālās un ieteicamās prasības, lēnāki datori",
+    "min": "Minimālās:",
+    "rec": "Ieteicamās:",
+    "weaker": "Lēnākā datorā:",
+    "measured": "Izmērīts uz:",
+    "estimated": "(aprēķināts pēc mērījumiem)",
+    "feature": {
+      "orders_small": {
+        "name": "Pavēļu saprašana (mazais)",
+        "short": "Darbojas lielākajā daļā datoru. Videokarte to paātrina, bet nav vajadzīga.",
+        "min": "Procesors ar AVX2 (Intel no 2013. gada, AMD no 2015. gada), 2 brīvi pavedieni un 4 GB atmiņas; 0,4 GB diskā. Videokarte nav vajadzīga.",
+        "rec": "4 pavedieni un 8 GB vai jebkura videokarte ar 1 GB brīvas atmiņas: pavēles tiek saprastas krietni ātrāk par pussekundi.",
+        "weaker": "Pavēle, kas nav saprasta 1,5 s laikā, nonāk pie spēles pašas frāžu atpazinēja, tāpēc vienkāršas pavēles, piemēram, „turi B” vai „rašs A”, joprojām darbojas. Bez AVX2 visas pavēles lasa frāžu atpazinējs."
+      },
+      "orders_big": {
+        "name": "Pavēļu saprašana (lielais)",
+        "short": "Saprot vairāk. Vislabāk ar videokarti ar 2 GB brīvas atmiņas vai Apple čipu ar 16 GB.",
+        "minDisk": "Procesors ar AVX2, 4 pavedieni un 8 GB atmiņas; diskā {{disk}}.",
+        "rec": "Videokarte ar 2 GB brīvas atmiņas (ap 40 ms uz pavēli) vai Apple čips ar 16 GB. Tikai uz procesora tas aizņem 0,6 līdz 1,3 s.",
+        "weaker": "To izvēlas tikai tur, kur tas atbild apmēram sekundē; citur lieto mazo, un pavēle, kas nav saprasta 1,5 s laikā, nonāk pie frāžu atpazinēja."
+      },
+      "ai_light": {
+        "name": "MI sarunas (Vieglais)",
+        "short": "Darbojas lielākajā daļā pēdējo desmit gadu datoru: 4 pavedieni un 8 GB atmiņas.",
+        "min": "4 procesora pavedieni un 8 GB atmiņas (darbojoties tas izmanto ap 1,2 līdz 1,6 GB); 0,55 GB diskā. Videokarte nav vajadzīga: tas darbojas uz jebkura 64 bitu procesora un izvēlas tam ātrāko būvējumu.",
+        "rec": "8 pavedieni: atbilde apmēram 1 līdz 2,5 s. Uz videokartes, kurā tam pietiek vietas (Vulkan: NVIDIA, AMD vai Intel; ap 1 GB blakus dzīvajām balss frāzēm un pavēļu modelim), ap 0,2 s. Apple čips atbild apmēram desmitdaļsekundē.",
+        "weaker": "Atbilde, kas nav gatava laikā, kļūst par uzrakstītu frāzi, tāpēc boti vienmēr atbild; lēnākā datorā vairāk no tām ir uzrakstītas frāzes."
+      },
+      "ai_full": {
+        "name": "MI sarunas (Pilnais)",
+        "short": "Vajag jaudīgu procesoru (12 pavedieni un 16 GB atmiņas, ieteicami 16 pavedieni) vai videokarti ar ap 2 GB brīvas atmiņas.",
+        "min": "6 kodoli / 12 pavedieni un 16 GB atmiņas (darbojoties tas izmanto ap 2,7 GB); 1,3 GB diskā. Videokarte nav vajadzīga.",
+        "rec": "Videokarte ar ap 2 GB brīvas atmiņas blakus dzīvajām balss frāzēm un pavēļu modelim: atbilde ap 0,25 s. Uz procesora 8 kodoli / 16 pavedieni un 16 GB vai vairāk: ap 1,5 līdz 3 s. Apple čips atbild apmēram 0,2 s laikā.",
+        "weaker": "Ar mazāk nekā 12 pavedieniem vai 16 GB tas joprojām darbojas, bet atbildes nāk lēnāk un vairāk no tām kļūst par uzrakstītām frāzēm: tur labāka izvēle ir „Vieglais”."
+      },
+      "voices_pack": {
+        "name": "Botu balsis (balss paka)",
+        "short": "Darbojas jebkurā datorā: frāzes ir sagatavotas iepriekš.",
+        "minDisk": "Jebkurš dators; diskā {{disk}}.",
+        "rec": "Jebkurš dators.",
+        "weaker": "Nekas nav jādarbina: frāzes tiek atskaņotas, kā ir."
+      },
+      "voices_live": {
+        "name": "Dzīvās balss frāzes",
+        "short": "Vajag videokarti ar 4 GB (ieteicami 6 GB) vai Apple čipu ar 16 GB.",
+        "min": "Videokarte ar 4 GB savas atmiņas (NVIDIA, AMD vai Intel, caur Vulkan) vai Apple M čips ar 16 GB; 2,3 GB diskā.",
+        "rec": "Videokarte ar 6 GB vai vairāk: frāze apmēram pussekundē (0,7 s mačā uz RTX 2080 Ti). Apple M čips ar 16 GB vai vairāk: ap 0,5 s.",
+        "weaker": "Uz procesora frāze aizņem ap 5 s – par lēnu dzīvai runai: boti saka to, kas ir balss pakā, un pārējo raksta. Ja frāze šeit aizņem vairāk nekā 3 s, dzīvās frāzes pašas izslēdzas."
+      },
+      "speech_base": {
+        "name": "Runāt ar botiem (Base)",
+        "short": "Darbojas lielākajā daļā datoru: procesors no 2015. gada (ar AVX2).",
+        "min": "Procesors ar AVX2 (Intel no 2013. gada, AMD no 2015. gada) un 4 pavedieni; 0,15 GB diskā. Videokarte nav vajadzīga.",
+        "rec": "8 pavedieni vai vairāk: īsa frāze tiek sadzirdēta apmēram 0,25 līdz 0,4 s laikā. Ar videokarti (Vulkan: NVIDIA, AMD vai Intel) apmēram desmitdaļsekundē.",
+        "weaker": "Ar mazāk pavedieniem teiktais parādās lēnāk (ap 0,7 s ar 2). Bez AVX2 tas nevar darboties: raksti pavēles tā vietā."
+      },
+      "speech_small": {
+        "name": "Runāt ar botiem (Small)",
+        "short": "Pareizi sadzird vairāk vārdu. Vajag 16 pavedienus (ieteicami 24) vai videokarti.",
+        "min": "16 procesora pavedieni ar AVX2; 0,2 GB diskā.",
+        "rec": "Videokarte (Vulkan: NVIDIA, AMD vai Intel): īsa frāze apmēram 0,1 s laikā (0,3 s mačā, ieskaitot frāzes beigas). Uz procesora 24 pavedieni vai vairāk: ap 0,7 s.",
+        "weaker": "Ar mazāk nekā 16 pavedieniem frāzes sadzirdēšana aizņem ap 2 s: tur labāka izvēle ir „Base”."
+      }
+    }
+  }
+}

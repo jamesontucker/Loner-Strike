@@ -12,21 +12,25 @@
   "facing": "{{xyz}} · richting {{degrees}}°",
   "getMap": "Map ophalen",
   "groups": {
-    "create": {
-      "label": "Maken",
-      "blurb": "Bouw je eigen maps, spelmodi, wezens en plugins."
+    "studios": {
+      "label": "Studio's",
+      "blurb": "Maak je eigen maps, spelmodi, wapens, klassen, wezens en plugins."
     },
-    "mapTools": {
-      "label": "Maptools",
-      "blurb": "Maak elke map klaar voor bots en spelers: vul aan wat ontbreekt, leer de bots de map, geef plekken een naam, maak de radar."
+    "testFix": {
+      "label": "Testen & repareren",
+      "blurb": "Laat bots een map of modus uitproberen, en repareer wat ontbreekt of waar ze vastlopen."
     },
-    "personalize": {
-      "label": "Personaliseren",
+    "mapExtras": {
+      "label": "Mapextra's",
+      "blurb": "Geef plekken op een map een naam, maak plannen voor de bots, maak de radar, kijk rond in de map en blader door textures en models."
+    },
+    "watching": {
+      "label": "Kijken",
+      "blurb": "Bekijk opgenomen botmatches en je demo's."
+    },
+    "customize": {
+      "label": "Aanpassen",
       "blurb": "Maak het spel van jou: je crosshair en toetsen, wie de bots zijn, je spray."
-    },
-    "watch": {
-      "label": "Bekijken & inspecteren",
-      "blurb": "Kijk rond in maps, bekijk botmatches en demo's, blader door textures en models."
     },
     "share": {
       "label": "Delen",
@@ -70,6 +74,18 @@
       "label": "Spelmodusstudio",
       "blurb": "Maak een spelmodus van nodes en verbindingen, playtest hem met bots en zie hem draaien."
     },
+    "weapons": {
+      "label": "Wapenstudio",
+      "blurb": "Maak wapens, items en power-ups, en probeer ze uit op een 3D-schietbaan."
+    },
+    "skins": {
+      "label": "Skinstudio",
+      "blurb": "Je eigen look voor wapens, spelermodels en handen: afbeeldingen, kleuren en stickers, live te zien in 3D."
+    },
+    "classes": {
+      "label": "Klassenstudio",
+      "blurb": "Maak je eigen soorten spelers, zoals een Scout of een Tank, voor elke spelmodus."
+    },
     "creatures": {
       "label": "Wezenstudio",
       "blurb": "Maak de wezens die modi op je afsturen: zombies, aliens, turrets en bosses, met hun golven."
@@ -84,7 +100,7 @@
     },
     "health": {
       "label": "Mapsimulator",
-      "blurb": "Bots spelen een paar minuten een match op een map; een rapport toont waar ze vechten, vallen, vastlopen of nooit komen."
+      "blurb": "Bots spelen buiten beeld een hele match, en een rapport toont waar ze vechten, vallen, vastlopen of nooit komen. Bij een playtest speel je zelf."
     },
     "navfix": {
       "label": "Navreparatie",
@@ -94,9 +110,13 @@
       "label": "Callouts",
       "blurb": "Geef plekken op een map een naam, zodat bots zeggen waar ze zijn en begrijpen welke plek je bedoelt."
     },
+    "tactics": {
+      "label": "Tactieken",
+      "blurb": "Maak plannen voor een map: wie waar heen gaat, wanneer ze wachten, wat ze gooien. Bots voeren ze uit."
+    },
     "radar": {
       "label": "Radarmaker",
-      "blurb": "Maak de overview van een map: het bovenaanzicht dat toeschouwers en HLTV-kijkers zien, getekend uit de map."
+      "blurb": "Maak de radar van een map (de overview): het bovenaanzicht dat toeschouwers en HLTV-kijkers zien, getekend uit de map."
     },
     "playercfg": {
       "label": "Crosshair & config",
@@ -133,6 +153,10 @@
     "balance": {
       "label": "Modusbalans",
       "blurb": "Bots spelen een modus een paar keer op elk niveau; zie welke kant vaker wint, en met hoeveel."
+    },
+    "botchat": {
+      "label": "Botchat",
+      "blurb": "Wat bots zeggen: blader door elke zin, zet zinnen uit en schrijf je eigen, met wie ze zegt en wanneer."
     }
   },
   "replaysComeMapSimulator": "Replays komen uit de Mapsimulator: bots spelen een map en jij ziet waar ze heen gingen.",

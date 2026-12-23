@@ -34,6 +34,7 @@
     "acceptedAnInvite": "Урилгыг хүлээн авсан",
     "madeAnInviteForA": "Модераторт урилга үүсгэсэн",
     "typedInTheConsole": "Консолд бичсэн: {{command}}",
+    "changedTheChatCommands": "Чатын командуудыг өөрчилсөн",
     "changedTheModesInThe": "Горимын санал хураалтын горимуудыг өөрчилсөн",
     "changedA5v5Match": "5v5 тоглолтыг өөрчилсөн",
     "sent": "Илгээсэн: {{cmd}}",
@@ -48,7 +49,8 @@
     "mutedAPlayer": "Тоглогчийг мут хийсэн",
     "setFor": "{{mode}} горимд {{cvar}} = {{value}} болгосон",
     "setTo": "{{cvar}} = {{value}} болгосон",
-    "changedAModeSetting": "Горимын тохиргоог өөрчилсөн"
+    "changedAModeSetting": "Горимын тохиргоог өөрчилсөн",
+    "madeAChange": "Өөрчлөлт хийсэн"
   },
   "controlRoute": {
     "serviceUrl": "Service URL",

@@ -1,0 +1,54 @@
+{
+  "controls": {
+    "title": "Steam Deck boshqaruvi",
+    "summary": "Orqa tugmalarni Loner-Strike menyulari, ovozli chat va xarid uchun sozlang.",
+    "where": "Game Mode’da kutubxonangizda Counter-Strike’ni oching, geympad belgisini tanlang, keyin Edit Layout. Agar sxemangizda hali klaviatura tugmalari bo‘lmasa, Steam’ning Keyboard (WASD) and Mouse shablonidan boshlang. Keyin shu tugmalarni sozlang, qolganini o‘zgartirmang:",
+    "button": "Tugma",
+    "key": "Klavisha",
+    "does": "Nima qiladi",
+    "rows": {
+      "l4": {
+        "button": "L4 (orqada, yuqori chap)",
+        "key": "F3",
+        "does": "Loner-Strike menyusi: rejimlar, kartalar, botlar, match"
+      },
+      "r4": {
+        "button": "R4 (orqada, yuqori o‘ng)",
+        "key": "F4",
+        "does": "Tezkor amallar menyusi"
+      },
+      "l5": {
+        "button": "L5 (orqada, pastki chap)",
+        "key": "K",
+        "does": "Ovozli chatda gapirish uchun bosib turing"
+      },
+      "r5": {
+        "button": "R5 (orqada, pastki o‘ng)",
+        "key": "B",
+        "does": "Xarid menyusi"
+      },
+      "dpad": {
+        "button": "D-pad yuqoriga, o‘ngga, pastga, chapga",
+        "key": "1 2 3 4",
+        "does": "Qurollar va menyuning birinchi variantlari"
+      },
+      "lpad": {
+        "button": "Chap trekpad Radial Menu sifatida",
+        "key": "5 6 7 8 9 0 Y",
+        "does": "Menyuning boshqa variantlari (8 orqaga, 9 yana, 0 yopish) va chat"
+      },
+      "view": {
+        "button": "View tugmasi (ekranning chap tomonida)",
+        "key": "Tab",
+        "does": "Hisob jadvali"
+      }
+    },
+    "chat": "Chat va /buyruqlar: chat uchun Y tugmasini, keyin klaviatura uchun Steam + X tugmalarini bosing. Yozing, keyin klaviaturadagi Enter tugmasini bosing.",
+    "rest": "Xarid menyusi trekpadni bosish bilan ham ochiladi. Batafsil hujjatlarda."
+  },
+  "keyboard": {
+    "title": "Matn maydoniga tegilganda Steam klaviaturasini ochish",
+    "note": "Sensorli ekranda. Steam + X uni istalgan payt ochadi.",
+    "noteGameMode": "Game Mode’da trekpad bilan bosganda ham. Steam + X uni istalgan payt ochadi."
+  }
+}

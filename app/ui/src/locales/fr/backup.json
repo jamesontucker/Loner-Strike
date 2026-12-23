@@ -5,8 +5,19 @@
     "bans": "Joueurs et IP bannis, et mutes",
     "rotation": "Le cycle de maps, la rotation de chaque mode et les maps favorites",
     "plugins": "Les plugins que tu as ajoutés toi-même dans la page « Mods »",
+    "creations": "Armes, classes, créatures et vagues des studios, avec les modèles et les sons qu'elles utilisent, les graphes et les paramètres de mode du Studio de modes, le code source du Studio de plugins et les skins du Studio de skins",
     "content": "Les maps, modèles et sons que tu as ajoutés, la musique de round et les skins, et les téléchargements GameBanana. Pour ton jeu, les maps que tu as copiées toi-même ne se distinguent de celles de Valve que si un serveur ici a les fichiers de Valve pour comparer",
     "mods": "Les modes et add-ons installés"
+  },
+  "toBuild": {
+    "title": "Modes à recompiler",
+    "build": "Compiler",
+    "building": "Compilation…",
+    "built": "Mode compilé : {{name}}. Tu peux y jouer maintenant.",
+    "done": "Compilé",
+    "failed": "Le mode {{name}} a des problèmes à corriger d'abord. Ouvre-le dans le Studio de modes.",
+    "studio": "Ouvrir dans le Studio de modes",
+    "community": "Ouvrir la Communauté"
   },
   "prefsNote": "La recherche de mises à jour au démarrage de l'app, garder les serveurs actifs à la fermeture de l'app, et les notifications d'arrivée et d'assistants. Pas l'accès depuis le téléphone, le jeu choisi ni les dossiers : ils appartiennent à cet ordinateur.",
   "passwordsNote": "Le mot de passe console (RCON), le mot de passe pour rejoindre, le mot de passe spectateur HLTV, les webhooks Discord, le jeton du tunnel du statut du site, et les mots de passe dans les fichiers de paramètres (rcon_password et sv_password dans server.cfg, mots de passe des admins dans users.ini). Ils sont verrouillés avec le mot de passe que tu choisis ici, et demandés à la restauration.",

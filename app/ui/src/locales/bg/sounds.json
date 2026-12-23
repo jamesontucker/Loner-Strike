@@ -116,6 +116,8 @@
   "moved": "Преместено",
   "nameOn": "{{name}} вкл.",
   "nameOff": "{{name}} изкл.",
+  "turningOn": "Включване: {{name}}…",
+  "turningOff": "Изключване: {{name}}…",
   "byAuthor": "от {{author}}",
   "nextMapNote": "Промените в звуците започват от следващата карта.",
   "turning": {

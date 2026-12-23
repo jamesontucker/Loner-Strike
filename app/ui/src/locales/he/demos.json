@@ -101,5 +101,8 @@
   "clipStopping": "עצירה…",
   "clipSaved": "נשמר: {{file}} ({{size}} MB)",
   "clipTooBig": "מעל מגבלת 10 MB של Discord: כדאי לבחור קטע קצר יותר.",
-  "clipNoFfmpeg": "קליפים צריכים ffmpeg, והוא לא נמצא כאן. צריך להתקין מחדש את האפליקציה."
+  "clipDownloading": "הורדת ffmpeg… {{got}} מתוך {{total}} MB",
+  "clipFirstTime": "אם ffmpeg לא מותקן, הקליפ הראשון מוריד אותו (בערך 30 MB).",
+  "clipRetry": "לנסות שוב",
+  "clipUsingInstalled": "משתמשים ב־ffmpeg שמותקן אצלך."
 }

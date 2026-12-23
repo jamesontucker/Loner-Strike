@@ -34,6 +34,7 @@
     "acceptedAnInvite": "Шақыруды қабылдады",
     "madeAnInviteForA": "Модераторға шақыру жасады",
     "typedInTheConsole": "Консольге жазды: {{command}}",
+    "changedTheChatCommands": "Чат командаларын өзгертті",
     "changedTheModesInThe": "Режимге дауыс берудегі режимдерді өзгертті",
     "changedA5v5Match": "5v5 матчты өзгертті",
     "sent": "Жіберді: {{cmd}}",
@@ -48,7 +49,8 @@
     "mutedAPlayer": "Ойыншыға мут салды",
     "setFor": "{{cvar}} мәнін {{value}} етті, режим: {{mode}}",
     "setTo": "{{cvar}} мәнін {{value}} етті",
-    "changedAModeSetting": "Режим баптауын өзгертті"
+    "changedAModeSetting": "Режим баптауын өзгертті",
+    "madeAChange": "Өзгеріс енгізді"
   },
   "controlRoute": {
     "serviceUrl": "Service URL",

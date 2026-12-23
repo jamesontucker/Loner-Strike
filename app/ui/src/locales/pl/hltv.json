@@ -71,7 +71,7 @@
     "restartingHltv": "Restartowanie HLTV: {{name}}…",
     "startingHltvOn": "Uruchamianie HLTV: {{name}}…",
     "startingBusy": "Uruchamianie…",
-    "followingNoDelay": "Śledzi mecz bez opóźnienia"
+    "followingNoDelay": "Śledzi mecz na żywo, bez opóźnienia"
   },
   "addresses": {
     "copied": "Skopiowano",

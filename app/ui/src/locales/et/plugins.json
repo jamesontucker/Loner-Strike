@@ -121,7 +121,6 @@
   "documentCouldntLoaded": "Seda dokumenti ei õnnestunud laadida.",
   "fileReadSaveCopy": "See fail on ainult lugemiseks: salvesta esmalt koopia kausta „Minu pluginad“ ja proovi siis",
   "tryGameSeeRun": "Proovi {{name}} oma mängus, et näha seda siin töötamas. Näidatakse ka varasemaid ridu selle kohta.",
-  "tryMyGame": "Proovi minu mängus",
   "typeName": "Kirjuta nimi.",
   "useLettersNumbers": "Kasuta tähti, numbreid, - ja _.",
   "useLettersNumbersName": "Kasuta nimes ainult tähti, numbreid, - ja _ (tühikuteta).",
@@ -159,6 +158,8 @@
   "menuPlayersOpenGuns": "Menüü, mille mängijad avavad käsuga /guns ja kust valivad.",
   "timer": "Taimer",
   "somethingEveryMinuteOnce": "Midagi iga minut ja korra 5 sekundit pärast mängija liitumist.",
+  "weaponTemplate": "Omatehtud relv",
+  "weaponTemplateBlurb": "Reageerib Relvastuudio omatehtud relvadele: tabamus, tapp ning üles korjatud või kasutatud ese.",
   "nameWord": "nimi",
   "fromIncludeFilesCount_one": "Sinu mängu {{count}} include-failist, loner.inc-ist ja ls_components.inc-ist. {{nothing}}",
   "fromIncludeFilesCount_other": "Sinu mängu {{count}} include-failist, loner.inc-ist ja ls_components.inc-ist. {{nothing}}",
@@ -176,9 +177,8 @@
     "game": "Mängu pluginad",
     "include": "Include-failid"
   },
-  "barInfo": "Salvestamine hoiab eelmise versiooni alles (Ajalugu). „Kompileeri“ kontrollib seda; „Proovi minu mängus“ paneb selle sinu mängu ja taaskäivitab kaardi. {{save}} salvestab, {{compile}} kompileerib.",
+  "barInfo": "Salvestamine hoiab eelmise versiooni alles (Ajalugu). „Kompileeri“ kontrollib seda; „Testi“ paneb selle sinu mängu ja taaskäivitab kaardi. {{save}} salvestab, {{compile}} kompileerib.",
   "noHistory": "Varasemaid versioone veel pole: neid hoitakse alates faili esimesest siin salvestamisest.",
-  "communityShareNote": "Kogukond pluginaid vastu ei võta. Ühe jagamiseks postita selle .sma ise GameBananasse või AlliedModdersisse ({{show}} menüüs „Veel“). Režiimi siin jagamiseks tee see <studio>Mängurežiimide stuudios</studio>.",
   "wholePlugin": "terve plugin",
   "fromTemplate": "mallist",
   "guideWhat": {
@@ -255,5 +255,8 @@
     "definedOnLine": "Defineeritud selle faili real {{line}}."
   },
   "draftFiles_one": "{{count}} pluginafail",
-  "draftFiles_other": "{{count}} pluginafaili"
+  "draftFiles_other": "{{count}} pluginafaili",
+  "publishNo": "Kogukond pluginaid vastu ei võta: sinna ei jagata midagi, mis koodi käivitab. Postita .sma ise GameBananasse või AlliedModdersisse (menüüs „Veel“: „Näita kaustas“, Macis „Näita Finderis“, Windowsis „Näita Exploreris“) või tee režiim Mängurežiimide stuudios, et seda avaldada.",
+  "sendNo": "Pluginad ei lähe siit serveritesse: „Ekspordi…“ teeb faili, mille saad ise serverisse panna.",
+  "exportMenuNote": "Fail pluginaga, et see kellelegi saata või serverisse panna"
 }

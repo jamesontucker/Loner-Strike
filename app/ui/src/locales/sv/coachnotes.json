@@ -1,0 +1,30 @@
+{
+  "map": {
+    "title": "Var det hände",
+    "yourDeaths": "Era dödsfall",
+    "theirDeaths": "Deras dödsfall",
+    "noMap": "Coachens översikt behöver banan {{map}} i ditt spel.",
+    "loading": "Hämtar coachens översikt…",
+    "death": "Rond {{round}}, {{t}} s: {{of}} dödad av {{by}}",
+    "pin": "Anteckning {{n}}",
+    "label": "Coachens översikt av {{map}}: era dödsfall, deras, och vart coachens anteckningar pekar",
+    "drawing": "Ritar översikten…",
+    "noPicture": "Bilden av banan kunde inte ritas; dödsfallen och anteckningarna visas ändå."
+  },
+  "words": {
+    "writing": "Coachen skriver ihop det…",
+    "written": "Skriven anteckning"
+  },
+  "half": {
+    "title": "Halvtid: coachen",
+    "score": "{{us}} : {{them}} efter {{round}} ronder",
+    "kind": {
+      "keep": "Funkar",
+      "cost": "Kostar er",
+      "try": "Nästa halvlek",
+      "later": "När ni är {{side}} igen"
+    },
+    "none": "Inget stack ut i första halvleken.",
+    "what": "Utifrån vad som hände i första halvleken: pengarna, dödsfallen, trades, deras bombplatser och era planer."
+  }
+}

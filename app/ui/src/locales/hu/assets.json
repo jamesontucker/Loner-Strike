@@ -134,5 +134,9 @@
   "textureCountMatchingMaps_one": "{{count}} textúra felel meg ennek: „{{query}}”, a pályákban",
   "textureCountMatchingMaps_other": "{{count}} textúra felel meg ennek: „{{query}}”, a pályákban",
   "mapsScopeSuffix": " · a pályákba épített textúrák",
-  "andMore": "és még {{count}}"
+  "andMore": "és még {{count}}",
+  "no3d": "Ez a gép itt nem tud 3D-t megjeleníteni.",
+  "view3dStopped": "A 3D nézet ezen a gépen folyton leáll. A munkád biztonságban van.",
+  "tryAgain": "Újra",
+  "resetView": "Nézet visszaállítása"
 }

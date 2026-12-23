@@ -16,7 +16,19 @@
     "restartAndJoin": "重新啟動並加入"
   },
   "stateTag": {
-    "cantReach": "無法連線"
+    "cantReach": "無法連線",
+    "notAnswering": "執行中 · 沒有回應",
+    "notAnsweringWhy": "它的處理程序還在執行，但主控台已經一段時間沒有回應了。"
+  },
+  "serverUpdates": {
+    "waiting": "這個伺服器有待安裝的更新（{{what}}）。",
+    "whatsInThem": "更新內容",
+    "hide": "隱藏到有新更新為止",
+    "title": "{{name}} 有待安裝的更新",
+    "madeHere": "在你這台電腦上製作，如果伺服器在另一台主機上就再上傳過去。它的設定、管理員和地圖都會保留。",
+    "settingsOnHealth": "「運作狀態」裡有這個設定。",
+    "openHealth": "開啟運作狀態",
+    "close": "關閉"
   },
   "updateNote": {
     "updatesWaitingTheirTurnAnother": "更新排隊中：正在套用另一個伺服器的更新。",
@@ -99,7 +111,14 @@
     "settingUpALinuxServer": "架設 Linux 伺服器",
     "stepByStepFromRenting": "一步步教你，從租主機到第一場遊戲",
     "settingUpALinuxServer2": "架設 Linux 伺服器",
-    "joiningBusy": "加入中…"
+    "joiningBusy": "加入中…",
+    "noGameTitle": "架設需要遊戲本體",
+    "needsGame": "伺服器是用你自己的 Counter-Strike 1.6 或 Condition Zero 做出來的：請先取得遊戲。",
+    "needsGameLong": "伺服器是用你自己的 Counter-Strike 1.6 或 Condition Zero 做出來的，你也要用那個遊戲加入，所以 Loner-Strike 需要這台電腦上先有遊戲。這裡找不到任何一個。",
+    "needsSetup": "請先把 Loner-Strike 安裝到你的遊戲裡：伺服器是從它做出來的。",
+    "notSetUpTitle": "請先安裝 Loner-Strike",
+    "notSetUpText": "Loner-Strike 找到了 {{game}}，但還沒安裝在裡面。伺服器是用裝了 Loner-Strike（它的模式、插件和地圖）的遊戲做出來的，所以請先安裝，再到這裡建立伺服器。",
+    "setItUp": "安裝"
   },
   "lockedFor": {
     "adminsOnly": "限管理員",
@@ -161,6 +180,10 @@
     "thisNeedsTheServerRunning": "這需要伺服器正在執行，但 {{host}} 沒有回應。",
     "thisNeedsTheServerRunning2": "這需要伺服器正在執行。由服主或管理員啟動它。",
     "thisNeedsTheServerRunning3": "這需要伺服器正在執行。",
+    "stoppedModes": "在這裡或上方的「啟動模式」選擇它啟動時的模式，然後啟動伺服器。伺服器執行後，這個頁面會即時切換模式。",
+    "stoppedSettings": "這些設定是從執行中的伺服器讀取的。啟動它才能查看和變更。",
+    "stoppedBots": "這些設定是從執行中的伺服器讀取的。啟動它才能查看和變更。它會帶著上次的機器人啟動（新伺服器預設 9 個）。",
+    "startsInMode": "啟動時的模式",
     "connectingToTheServer": "正在連線到伺服器…",
     "theServerIsntAnsweringYet": "伺服器還沒有回應。",
     "openTheConsole": "開啟主控台",
@@ -171,7 +194,7 @@
     "getMaps": "取得地圖",
     "backToMaps": "回到地圖",
     "rules": "規則",
-    "funEffects": "娛樂與特效",
+    "funEffects": "特效",
     "modsCopiedTo": "已將模組複製到 {{name}}",
     "startingIn": "正在以 {{mode}} 啟動 {{name}}…",
     "itsOwnersLonerStrike": "服主的 Loner-Strike",
@@ -234,7 +257,16 @@
     "unsavedChanges": "有未儲存的變更",
     "giveTheServerAName": "請為伺服器命名。",
     "visibilityChange": "{{visibility}}。可在<TabLink>誰能加入</TabLink>中變更它、密碼和位址。",
-    "visibilityPasswordChange": "{{visibility}}，有加入密碼。可在<TabLink>誰能加入</TabLink>中變更它、密碼和位址。"
+    "visibilityPasswordChange": "{{visibility}}，有加入密碼。可在<TabLink>誰能加入</TabLink>中變更它、密碼和位址。",
+    "otherFolders": "遊戲可讀取的其他資料夾",
+    "otherFoldersInfo": "伺服器主機上的資料夾，一行一個，讓遊戲除了自己的資料夾之外也能讀取：例如你放在別處的地圖或其他內容，像 /mnt/maps。遊戲無法修改它們。在伺服器資料夾裡放一個指向別處的連結已經不夠了：遊戲被限制在自己的資料夾和這些資料夾裡。",
+    "foundLinked": "這些資料夾是從這個伺服器的資料夾連結過去的。這些連結可能是遊戲自己建立的。",
+    "allowFolder": "允許",
+    "foundLinkedHow": "只允許你自己為這個伺服器建立的資料夾，例如放在另一顆磁碟上的地圖。允許的資料夾會加到上方清單；儲存後才會生效。",
+    "notThese": "不要這些",
+    "blockedLinks": "遊戲無法再跟隨伺服器資料夾裡的這些連結：它們指向家目錄、系統資料夾或另一個伺服器的資料夾，而遊戲的隔離會擋住這些地方。它們指向的地圖或模型會打不開。",
+    "blockedLinksHow": "把它們指向的東西複製或移到伺服器的資料夾裡，或移到家目錄以外你自己的資料夾（像 /mnt/maps），再在上方允許那個資料夾。",
+    "gotIt": "知道了"
   },
   "joinSettings": {
     "savedButIsntOnThe": "已儲存，但 {{server}} 還沒列在伺服器清單上：{{error}}",
@@ -385,7 +417,7 @@
     "closeWithoutMakingIt": "不建立就關閉",
     "couldntCheckTheServer": "無法檢查伺服器。",
     "connectingTo": "正在連線到 {{host}}…",
-    "sameModesSettingsAdminsAnd": "和你自己的遊戲相同的模式、設定、管理員和地圖",
+    "sameModesSettingsAdminsAnd": "和你自己的遊戲相同的模式、設定、管理員、插件和地圖",
     "copyThisServersSetup": "複製這個伺服器的設定",
     "theBasicsClassicDeathmatchKnife": "基本款：經典、死鬥、刀戰、衝浪和其他內建模式",
     "settingUpOnItTakes": "正在 {{host}} 上設定，需要 5 到 15 分鐘。完成前請讓 Loner-Strike 開著。",
@@ -448,7 +480,8 @@
     "myGame": "我的遊戲",
     "startFresh": "從頭開始",
     "portUsedBy": "{{port}} 被「{{server}}」使用",
-    "portUsedByHltv": "{{port}} 被「{{server}}」的 HLTV 使用"
+    "portUsedByHltv": "{{port}} 被「{{server}}」的 HLTV 使用",
+    "makingTheServer": "正在建立伺服器…"
   },
   "importServer": {
     "closeWithoutAddingTheServer": "不加入伺服器就關閉嗎？",
@@ -479,7 +512,7 @@
     "letTheRightPeopleIn": "讓對的人進來",
     "thisNetworkOnlyYourWi": "本網路：只有你的 Wi-Fi 或區域網路。知道位址的任何人：你傳位址給他們的朋友。在 Steam 上列出：任何人，而且會公開伺服器的位址（如果伺服器在你的電腦上，那就是你家的位址）。",
     "friendsOutsideYourNetworkNeed": "網路外的朋友需要連進來的方法：在路由器上轉送伺服器的 UDP 連接埠，或大家都透過虛擬區域網路（ZeroTier、Radmin VPN、Tailscale）連線。請看伺服器的「誰能加入」分頁。",
-    "onWindowsAllowLonerStrike": "在 Windows 上，防火牆詢問時請允許 Loner-Strike 和伺服器，否則別人無法連線。按了取消？到「Windows 安全性 > 允許應用程式通過防火牆 > hlds.exe」：勾選「私人」和「公用」。",
+    "onWindowsAllowLonerStrike": "在 Windows 上，防火牆詢問時請允許 Loner-Strike 和伺服器，否則別人無法連線。按了取消？到「Windows 安全性 › 允許應用程式通過防火牆 › Loner-Strike game server」：勾選「私人」和「公用」。",
     "shareTheWorkSharedControl": "分擔工作（共享控制）",
     "inviteOnlyPeopleYouTrust": "只邀請你信任的人，並先給協管：踢人、禁言、短期封鎖和換地圖就足以應付大部分的夜晚。",
     "makeSomeoneAnAdminWhen": "需要變更設定、模式、地圖和重新啟動時，再讓對方當管理員。誰能加入、密碼、主機和刪除仍由你掌握。",
@@ -641,7 +674,7 @@
     "mods": "模組",
     "skinsModels": "造型與模型",
     "sounds": "音效",
-    "getMore": "取得更多",
+    "getMore": "取得地圖與更多",
     "communityContent": "社群內容",
     "server": "伺服器",
     "game": "遊戲",
@@ -706,6 +739,10 @@
       "label": "遊戲在沙箱中執行",
       "why": "遊戲的服務來自舊版 Loner-Strike。伺服器下次啟動時會更新。"
     },
+    "applimits": {
+      "label": "Loner-Strike 自己的修改也在沙箱中執行",
+      "why": "這台主機無法在遊戲的限制下執行 Loner-Strike 在伺服器資料夾裡做的事（上傳、設定、編輯），所以那些會不受限制地執行。需要 systemd 245 以上（Ubuntu 20.04、Debian 11 及更新版本），且 Loner-Strike 登入的使用者要能免密碼使用 sudo。"
+    },
     "memory": {
       "why": "記憶體快用完了，主機可能變慢或停止伺服器。減少這台主機上的機器人或伺服器會有幫助，或改用記憶體更大的方案。"
     },
@@ -716,5 +753,111 @@
       "label": "記錄大小受控",
       "why": "沒有東西在修剪伺服器的記錄，它們會一直變大直到磁碟滿了。Loner-Strike 可以每天修剪一次。"
     }
+  },
+  "ownCopies": {
+    "allowPlayersWithTheirOwn": "允許用自己遊戲版本的玩家加入<span>每個人會拿到一個專屬 ID，不會和其他人重複。下次啟動時生效</span>",
+    "allowPlayersWithTheirOwn2": "允許用自己遊戲版本的玩家加入",
+    "onFromTheNextStart": "從下次啟動起，用自己遊戲版本的玩家可以加入",
+    "offFromTheNextStart": "從下次啟動起，用自己遊戲版本的玩家無法加入",
+    "ownReunionSafe": "這個伺服器載入的是你自己設定的 Reunion，它的 reunion.cfg 是安全的。用自己遊戲版本的玩家可以加入",
+    "ownReunionUnsafe": "這個伺服器載入的是你自己設定的 Reunion，它的 reunion.cfg 不安全：玩家可能冒用別人的 ID。Loner-Strike 不會更動它，伺服器照樣會啟動。要讓它安全，請在 reunion.cfg 裡設定這些，然後重新啟動伺服器：",
+    "ownReunionSalt": "（32 個字母和數字，不能以 0 開頭）",
+    "ownReunionUnknown": "這個伺服器載入的是你自己設定的 Reunion，但無法檢查它的 reunion.cfg",
+    "claimWaiting": "等待你的遊戲加入並認領這個伺服器（剩 {{secs}} 秒）",
+    "claimDone": "你的遊戲已認領這個伺服器：從這台電腦加入時你就是服主",
+    "claimRefused": "伺服器拒絕了你遊戲的認領。請再按一次「加入」",
+    "claimOtherId": "之前已經有另一份遊戲認領過這個伺服器。要用這份認領，請先在它的「管理員」頁面移除舊的服主，再按一次「加入」",
+    "claimExpired": "你的遊戲沒有及時認領伺服器。請再按一次「加入」"
+  },
+  "sections": {
+    "overview": "概覽",
+    "game": "遊戲",
+    "players": "玩家",
+    "library": "資源庫",
+    "advanced": "進階",
+    "why": {
+      "overview": "有沒有在跑、大家進不進得來",
+      "game": "玩什麼、怎麼玩",
+      "players": "誰在線上、誰管理、做了什麼",
+      "library": "伺服器上有什麼、會傳什麼給玩家",
+      "advanced": "設定一次，很少再改"
+    },
+    "attn": {
+      "reports_other": "{{count}} 個檢舉待處理",
+      "updates_other": "{{count}} 個 Loner-Strike 更新待安裝"
+    },
+    "needsLook": "需要看一下"
+  },
+  "nextSteps": {
+    "title": "新伺服器的下一步",
+    "left_other": "還剩 {{count}} 項（共 {{total}} 項）",
+    "doneWord": "完成",
+    "mode": "選擇模式",
+    "modeNote": "「遊戲 › 模式」，或「啟動伺服器」旁邊的模式。",
+    "maps": "設定地圖輪替",
+    "mapsNote": "「遊戲 › 地圖輪替與其他」：要玩的地圖和順序。",
+    "join": "決定誰能加入",
+    "joinNote": "密碼，以及要不要列在伺服器清單上。",
+    "admin": "新增管理員",
+    "adminNote": "「玩家 › 管理員」：誰能在上面下指令，先從你自己開始。"
+  },
+  "sendBack": {
+    "what": "這個伺服器的更新沒有在它的主機上裝好，而之前的版本也還沒還原回去。Loner-Strike 會每隔幾分鐘自動重試。在還原之前伺服器會保持停止，所以絕不會在只更新一半的狀態下執行。",
+    "putBack": "把這個伺服器還原到上一個正常版本",
+    "puttingBack": "還原中…",
+    "reinstall": "重新安裝這個伺服器的檔案",
+    "reinstalling": "重新安裝中…",
+    "how": "「還原」會把更新前的檔案再傳一次到它的主機。如果一直失敗（原因在上方），「重新安裝」會依這個版本的 Loner-Strike 重新傳送所有東西：先檢查 Valve 的伺服器，再傳機器人大腦和每個檔案。它的設定、統計和封鎖都會保留。不管用哪一個，之後都會再提供更新。",
+    "putBackDone": "已還原到上一個正常版本。",
+    "reinstallGoing": "正在重新安裝它的檔案。完成後再啟動伺服器。",
+    "short": "有個更新沒有在它的主機上裝好，上一個正常版本也還沒還原，所以它保持停止。開啟伺服器把它還原。"
+  },
+  "status": {
+    "headUp": "運作中，地圖 {{map}} · {{who}}/{{max}}",
+    "headConnecting": "執行中 · 連線中…",
+    "headQuiet": "執行中，但沒有回應",
+    "headStopped": "已停止",
+    "headCrashed": "當機後停止",
+    "noteUp": "好友現在就能加入。",
+    "noteConnecting": "正在啟動，需要幾秒鐘。",
+    "noteQuiet": "它的處理程序在執行，但主控台沒有回應，所以這裡無法得知它在玩什麼。重新啟動它；如果一直發生，請看",
+    "noteCrashed": "它自己停止了。發生了什麼事、該怎麼處理，請看",
+    "noteStopped": "啟動它，然後把位址傳給好友。",
+    "toHealth": "運作狀態 ›",
+    "friendsJoin": "好友連線位址",
+    "reachMachine": "在網際網路上用它主機的位址連線。",
+    "reachDirect": "可從網際網路連線（已開啟直連）。在你的 Wi-Fi 上：{{lan}}。",
+    "reachPlayit": "Loner-Strike 開著時，可透過 playit.gg 從網際網路連線。在你的 Wi-Fi 上：{{lan}}。",
+    "reachLan": "目前設為「本網路」：只有在你的 Wi-Fi 或區域網路上的人能加入。",
+    "reachLanOnly": "目前只能在你的 Wi-Fi 或區域網路上使用。",
+    "lanUnknown": "查不到這台電腦在你網路上的位址（它沒有連上網路，或只連了 VPN 或虛擬網卡）。請在網路設定裡找它的 IPv4 位址；好友用那個位址加上 :{{port}} 加入。",
+    "lanUnknownShort": "位址不明（請看你的網路設定）",
+    "letThemIn": "讓其他地方的好友加入 ›",
+    "copyInvite": "複製邀請",
+    "copyAddress": "複製位址",
+    "copiedInvite": "邀請已複製，貼給你的好友吧。",
+    "copiedAddress": "位址已複製",
+    "copyFailed": "無法複製",
+    "whoFinds": "誰找得到",
+    "withPassword": " · 密碼 {{pw}}",
+    "noPassword": " · 無密碼",
+    "listedNote": "任何人都能在遊戲的「網際網路」分頁找到它。",
+    "unlistedNote": "陌生人找不到；好友需要位址。",
+    "lanNote": "只有你網路上的人看得到。",
+    "lsListed": "它也列在 Loner-Strike 伺服器清單上。",
+    "change": "變更 ›"
+  },
+  "startsWith": {
+    "note": "{{name}} 已停止：你在這裡設定的就是它啟動時的狀態。"
+  },
+  "scope": {
+    "own": "這是 {{name}} 自己的設定。你遊戲的設定在「{{where}}」。"
+  },
+  "firewall": {
+    "ask": "要讓其他電腦加入 {{name}} 嗎？Windows 防火牆會擋住新的伺服器，直到你允許為止。Loner-Strike 可以為它加一條規則，名為「{{rule}}」：Windows 會請你確認（來自 Windows PowerShell 的系統管理員提示）。不加的話，Windows 可能會自己詢問，伺服器程式的名稱會顯示為「Loner-Strike game server」。",
+    "allow": "允許並啟動",
+    "waiting": "等待 Windows…",
+    "without": "不加規則直接啟動",
+    "failed": "Windows 沒有加入防火牆規則。伺服器照樣會啟動。"
   }
 }

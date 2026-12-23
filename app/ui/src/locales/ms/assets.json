@@ -126,5 +126,9 @@
   "textureCountMatchingAll_other": "{{count}} texture sepadan dengan “{{query}}” dalam semua fail texture",
   "textureCountMatchingMaps_other": "{{count}} texture sepadan dengan “{{query}}” dalam map",
   "mapsScopeSuffix": " · texture yang dibawa di dalam map",
-  "andMore": "dan {{count}} lagi"
+  "andMore": "dan {{count}} lagi",
+  "no3d": "Komputer ini tidak dapat memaparkan 3D di sini.",
+  "view3dStopped": "Paparan 3D asyik terhenti pada komputer ini. Kerja anda selamat.",
+  "tryAgain": "Cuba lagi",
+  "resetView": "Set semula paparan"
 }

@@ -39,7 +39,9 @@
     "latency": "Ping",
     "peopleOfSlots_one": "{{count}} inimene, kohti {{slots}}",
     "peopleOfSlots_other": "{{count}} inimest, kohti {{slots}}",
-    "joiningBusy": "Liitumine: {{server}}…"
+    "joiningBusy": "Liitumine: {{server}}…",
+    "restartToJoin": "Counter-Strike on avatud, aga seda ei käivitatud Steamist, nii et see ei saa serverit vahetada. Kas sulgeda see ja käivitada uuesti serveris {{server}}? Mängus salvestamata asjad lähevad kaduma ja kõigi sinu hostitud mängus olijate ühendus katkeb.",
+    "restartAndJoin": "Taaskäivita ja liitu"
   },
   "filterBar": {
     "game": "Mäng",
@@ -94,7 +96,7 @@
     "conditionZero": "Condition Zero"
   },
   "empty": {
-    "noServersAreOnThe": "Loendis pole praegu ühtegi serverit. Hosti üks lehel „Serverid“ ja lülita selle vahekaardil „Kes saab liituda“ sisse „Loner-Strike'i serverite loendis“.",
+    "noServersAreOnThe": "Loendis pole praegu ühtegi serverit. Tee üks jaotises „Hosti › Uus server“ ja lülita selle vahekaardil „Kes saab liituda“ sisse „Loner-Strike'i serverinimekirjas“.",
     "noFavoritesYetAddA": "Lemmikuid veel pole. Lisa server aadressi järgi või vali see teisel vahekaardil ja vajuta „Lisa lemmikutesse“.",
     "serversYouJoinFromHere": "Siit liitutud serverid ilmuvad siia.",
     "noGamesFoundOnYour": "Sinu võrgust ei leitud mänge. Kontrolli, et mäng töötaks teises arvutis ja et olete samas WiFi-võrgus, siis klõpsa „Värskenda kõik“."

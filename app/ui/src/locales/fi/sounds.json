@@ -116,6 +116,8 @@
   "moved": "Siirretty",
   "nameOn": "{{name}} päällä",
   "nameOff": "{{name}} pois",
+  "turningOn": "Kytketään päälle: {{name}}…",
+  "turningOff": "Kytketään pois: {{name}}…",
   "byAuthor": "tekijä: {{author}}",
   "nextMapNote": "Äänimuutokset alkavat seuraavalla kartalla.",
   "turning": {

@@ -1,0 +1,430 @@
+{
+  "pickMap": "Válassz pályát, amihez terveket készítesz",
+  "pickMapNote": "Pályák, amelyeken a botok kiismerik magukat.",
+  "makePlans": "Tervek készítése",
+  "noNavMaps": "A botok még egyik pályádon sem ismerik ki magukat. A Pályadoktor megtaníthat nekik egyet.",
+  "otherMap": "Másik pálya",
+  "couldntOpen": "Nem sikerült megnyitni: {{map}}",
+  "couldntLoad": "Nem sikerült betölteni a pálya terveit.",
+  "reading": "Beolvasás: {{map}}…",
+  "noNav": "A botok még nem ismerik ezt a pályát",
+  "noNavOne": "A botoknak navra van szükségük, hogy kiismerjék magukat egy pályán, mielőtt terveket követhetnének rajta. A Pályadoktor tud készíteni egyet.",
+  "openDoctor": "Pályadoktor megnyitása",
+  "somewhere": "Névtelen hely",
+  "near": {
+    "site": "a(z) {{site}} bombahely mellett",
+    "t": "T spawn mellett",
+    "ct": "CT spawn mellett"
+  },
+  "noPlaces": "Ennek a pályának a navjában nincsenek helynevek, ezért az állomások arról kapják a nevüket, ami közel van hozzájuk.",
+  "addPlaces": "Helyek elnevezése a „Callout-ok” eszközben",
+  "groupN": "{{n}}. csoport",
+  "unnamed": "Névtelen terv",
+  "newPlan": "Új terv",
+  "newPlanButton": "Új terv…",
+  "plansFull": "Egy pályán legfeljebb {{count}} terv lehet.",
+  "modePlans_one": "+{{count}} terv egy másik játékmódhoz",
+  "modePlans_other": "+{{count}} terv más játékmódokhoz",
+  "modePlansInfo": "Egy mód saját oldalaihoz készült tervek (például a Bújócska keresőihez) változatlanul megmaradnak.",
+  "everyone": "Mindenki",
+  "parts": "Rész",
+  "tabs": {
+    "plans": "Tervek",
+    "book": "Playbook",
+    "throws": "Mentett dobások"
+  },
+  "team": "Csapat",
+  "undo": "Visszavonás",
+  "redo": "Mégis",
+  "skipped_one": "A pálya terveinek {{count}} sorát nem sikerült beolvasni. Mentéskor kimarad.",
+  "skipped_other": "A pálya terveinek {{count}} sorát nem sikerült beolvasni. Mentéskor kimaradnak.",
+  "newer": "Ezek a tervek egy újabb Loner-Strike-kal készültek. Az ebben a verzióban ismeretlen beállítások változatlanul megmaradnak.",
+  "bots_one": "{{count}} bot",
+  "bots_other": "{{count}} bot",
+  "whenShort": {
+    "any": "Bármelyik kör",
+    "pistol": "Pisztolykör",
+    "broke": "Pénz nélkül"
+  },
+  "start": {
+    "t": "Még nincs T-terv",
+    "ct": "Még nincs CT-terv",
+    "text": "Indulj egy kész tervből, például egy splitből vagy egy rushból, aztán húzd az állomásait oda, ahová szeretnéd."
+  },
+  "newTitle": {
+    "t": "Új T-terv",
+    "ct": "Új CT-terv"
+  },
+  "whichSite": "Melyik bombahely?",
+  "placing": "Kattints oda, ahová a következő lépésben megy ez a csoport: {{group}}. Esc: mégse.",
+  "mapHint": "Húzz egy állomást az áthelyezéséhez. Húzd a pályát a körülnézéshez, görgess a nagyításhoz.",
+  "madeToo": "Ezek is elkészültek: {{plans}}. Ez az egyikükkel zárul.",
+  "removeAsk": "Eltávolítod: „{{plan}}”?",
+  "saving": "Mentés…",
+  "saved": "Mentve. A botok a következő körtől használják.",
+  "couldntSave": "Nem sikerült menteni a terveket.",
+  "savedWhere": "A pályával együtt mentve",
+  "saveInfo": "A tervek a pályával együtt tárolódnak, így benne vannak a mentésekben, és mennek vele, amikor a pályát szerverre másolod.",
+  "test": "Tesztelés…",
+  "testNote": "A botok lejátsszák a terveidet a Pályaszimulátorban, és látod, milyen gyakran nyernek",
+  "testSaves": "Ment, aztán a botok lejátsszák a terveidet a Pályaszimulátorban",
+  "setting": "Milyen gyakran használják a botok a terveket…",
+  "settingNote": "„A botok taktikát használnak” a „Botok” oldalon",
+  "toServers": "Másolás a szervereidre…",
+  "toServersNote": "A „Pályák” oldalon: válaszd ki a pályát, aztán „Másolás szerverre”",
+  "record_one": "Eddig {{won}}/{{count}} kör megnyerve.",
+  "record_other": "Eddig {{won}}/{{count}} kör megnyerve.",
+  "shared": {
+    "found_one": "Ehhez a pályához {{count}} terv is jött: {{names}}. A botok csak akkor használják, ha hozzáadod.",
+    "found_other": "Ehhez a pályához {{count}} terv is jött: {{names}}. A botok csak akkor használják őket, ha hozzáadod őket.",
+    "add": "Hozzáadás a terveimhez",
+    "addMenu_one": "A pályához jött terv hozzáadása",
+    "addMenu_other": "A pályához jött {{count}} terv hozzáadása",
+    "adding": "Hozzáadás…",
+    "added_one": "Hozzáadva. A botok a következő körtől használják.",
+    "added_other": "Hozzáadva. A botok a következő körtől használják őket.",
+    "full_one": "{{count}} terv nem került be: egy pályán legfeljebb {{max}} lehet.",
+    "full_other": "{{count}} terv nem került be: egy pályán legfeljebb {{max}} lehet."
+  },
+  "planSettings": "A terv beállításai",
+  "planName": "A terv neve",
+  "sayIt": "Írd be a nevét a játékban, és a csapatod lefuttatja.",
+  "useIt": "Használat",
+  "when": {
+    "any": "Bármelyik kör",
+    "pistol": "Pisztolykörök",
+    "broke": "Pénz nélkül"
+  },
+  "howOften": "Milyen gyakran",
+  "often": {
+    "rarely": "Ritkán",
+    "normal": "Normál",
+    "often": "Gyakran",
+    "never": "Csak ha kérik"
+  },
+  "more": "Továbbiak",
+  "moreSet": "Itt be van állítva valami",
+  "duplicate": "Duplikálás",
+  "removePlan": "Terv eltávolítása",
+  "remove": "Eltávolítás",
+  "buy": "Vásárlás",
+  "buys": {
+    "any": "Ahogy szokták",
+    "save": "Spórolás",
+    "force": "Force buy"
+  },
+  "extras": "Extra botok",
+  "extrasInfo": "Hová mennek a botok, ha a csapat nagyobb, mint a terv.",
+  "extrasBy": {
+    "auto": "Ők döntenek",
+    "big": "A legnagyobb csoporthoz",
+    "even": "Elosztva",
+    "free": "Önállóan játszanak"
+  },
+  "min": "Legkisebb csapat",
+  "minInfo": "A tervet nem használják, ha ennél kevesebb játékos van a csapatban.",
+  "limit": "Félidőnként legfeljebb",
+  "limitInfo": "Legfeljebb hányszor használják, mielőtt oldalt cserélnek.",
+  "noLimit": "Nincs korlát",
+  "deadline": "Feladás ennyi után",
+  "deadlineInfo": "Ha a csapat eddig az időig nem indult el befelé, a következő tervet játssza, vagy önállóan játszik.",
+  "none": "Soha",
+  "secs": "mp",
+  "otherwise": "Utána ezt játsszák",
+  "otherwiseNone": "Önállóan",
+  "finish": "Ezzel zárul",
+  "finishInfo": "A terv csak a kör eleje. A végén a botok ezek közül választanak egyet aszerint, amit láttak.",
+  "modes": "Játékmódok",
+  "modesInfo": "Ha egy sincs kiválasztva: bármelyik normál mód. Egy saját szabályokkal játszó módban a T és a CT a mód oldalai: Bújócska – bújók (T) és keresők (CT), Jailbreak – rabok (T) és őrök (CT), Base Builder – építők (CT, az utolsó állomás az, ahol építenek), Last Stand – védők (CT), Zombie Plague – emberek (CT). Battle Royale: bármelyik oldal; minden csoport egy osztag ugrása, aztán a loot-útvonala.",
+  "addGroup": "Csoport hozzáadása",
+  "groupsFull": "Legfeljebb {{count}} csoport",
+  "groupName": "A csoport neve",
+  "howMany": "Hányan vannak: {{group}}",
+  "fewer": "Kevesebb: {{group}}",
+  "moreIn": "Több: {{group}}",
+  "removeGroup": "Csoport eltávolítása",
+  "addStop": "Állomás hozzáadása",
+  "stopsFull": "Legfeljebb {{count}}",
+  "clickMap": "Kattints a pályára…",
+  "removeStop": "{{n}}. állomás eltávolítása",
+  "doAt": "Itt: {{place}}",
+  "throwAt": "Dobás ide: {{place}}",
+  "acts": {
+    "go": "Tovább",
+    "wait": "Mindenkit megvár",
+    "hold": "Tartja a pozíciót",
+    "end": "Bemegy"
+  },
+  "noThrow": "Nincs dobás",
+  "nades": {
+    "flash": "Flash",
+    "smoke": "Smoke",
+    "he": "HE gránát"
+  },
+  "goneThrow": "Egy eltávolított dobás",
+  "savedThrows": "Mentett dobások",
+  "who": "Kinek való",
+  "whoInfo": "Az a bot kapja a feladatot, amelyik a legjobb benne.",
+  "kinds": {
+    "any": "Bárki",
+    "awp": "AWP-s",
+    "entry": "Entry fragger",
+    "support": "Support",
+    "lurk": "Lurker",
+    "bomb": "Bombás",
+    "caller": "Caller",
+    "anchor": "Anchor",
+    "rotator": "Rotator"
+  },
+  "job": "Feladat",
+  "jobs": {
+    "any": "Nincs",
+    "entry": "Elsőként megy be",
+    "trade": "Trade-el",
+    "flank": "Flankol",
+    "bait": "Magára vonja a figyelmet",
+    "alive": "Életben marad"
+  },
+  "gun": "Fegyver",
+  "gunInfo": "Mit próbálnak venni, ha van rá pénzük.",
+  "guns": {
+    "any": "Ők döntenek",
+    "awp": "AWP",
+    "rifle": "Puska",
+    "smg": "SMG",
+    "cheap": "Olcsó fegyver",
+    "save": "Spórolás"
+  },
+  "bot": "A bot neve",
+  "botInfo": "A megnevezett bot kapja ezt a feladatot, ha a csapatban van.",
+  "anyone": "Bárki",
+  "pri": "Ha kevesen vannak",
+  "priInfo": "Mely csoportok telnek fel először, ha a csapat kisebb, mint a terv.",
+  "pris": {
+    "1": "Először",
+    "5": "Normál",
+    "9": "Utoljára"
+  },
+  "need": "Sosem marad üresen",
+  "needInfo": "Ha a botja meghal, egy másik veszi át",
+  "quiet": "Csendben sétálnak",
+  "knife": "Késsel futnak",
+  "knifeInfo": "Amíg nem találkoznak valakivel",
+  "stay": "Sosem rotálnak",
+  "stayInfo": "Maradnak, ha a bombát máshol plantolják",
+  "post": "Plant után",
+  "postInfoT": "Pozíciók, amelyeket tartanak, miután a bomba lent van.",
+  "postInfoCt": "Ahol találkoznak, miután a bomba lent van, mielőtt együtt bemennek.",
+  "addSpot": "Pozíció hozzáadása",
+  "removeSpot": "{{n}}. pozíció eltávolítása",
+  "postSpotOf": "Plant után, {{n}}. pozíció · {{group}}",
+  "stopOf": "{{n}}. állomás · {{group}}",
+  "startOf": "Kezdőhely · {{group}}",
+  "onContact": "Dobás, ha feltűnik az ellenség",
+  "waitFor": "Várakozás",
+  "waits": {
+    "all": "Mindenkire",
+    "group": "Egy csoportra",
+    "for": "Egy ideig",
+    "until": "Egy időpontig"
+  },
+  "theGroup": "Csoport",
+  "howLong": "Meddig",
+  "leaveBy": "Indulás legkésőbb",
+  "leaveByInfo": "Az az időpont a körben, amikor továbbmennek, még ha tovább is tartanák.",
+  "intoRound": "Idő a körben",
+  "goEarly": "Korábban indulnak, ha",
+  "ends": {
+    "contact": "Ellenséget látnak",
+    "kill": "Kill történik",
+    "smoke": "Leér egy smoke"
+  },
+  "facing": "Nézés",
+  "faces": {
+    "auto": "Ahonnan az ellenség jön",
+    "0": "Jobbra (kelet)",
+    "45": "Fel és jobbra",
+    "90": "Fel (észak)",
+    "135": "Fel és balra",
+    "180": "Balra (nyugat)",
+    "225": "Le és balra",
+    "270": "Le (dél)",
+    "315": "Le és jobbra"
+  },
+  "floor": "Szint",
+  "floors": {
+    "low": "Alsó",
+    "mid": "Középső",
+    "top": "Felső"
+  },
+  "problem": {
+    "noName": "A tervnek kell egy név betűkkel vagy számokkal.",
+    "sameName": "A csapat egy másik terve már ezt a nevet viseli.",
+    "noWay": "A botok nem jutnak el ide az előző állomásról. A legközelebbi elérhető helyet használják, vagy kihagyják."
+  },
+  "playPlan": "Terv lejátszása",
+  "playAgain": "Újra lejátszás",
+  "keepPlaying": "Folytatás",
+  "pause": "Szünet",
+  "timeline": "Idő a körben",
+  "log": {
+    "running": "Fut: {{plan}}.",
+    "ready": "Mindenki kész. Megyünk be.",
+    "flash": "{{group}}: flash megy",
+    "smoke": "{{group}}: smoke megy",
+    "he": "{{group}}: gránát megy",
+    "hold": "{{group}}: tartjuk a pozíciót"
+  },
+  "templates": {
+    "blank": {
+      "name": "Üres terv",
+      "text": "Egy csoport és egy állomás"
+    },
+    "rush": {
+      "name": "Rush",
+      "text": "Mindenki egyszerre be, egy flash mögött"
+    },
+    "execute": {
+      "name": "Execute",
+      "text": "Smoke, flash, aztán be, mögötte valaki a trade-re"
+    },
+    "split": {
+      "name": "Split",
+      "text": "Két csoport két irányból támadja a bombahelyet"
+    },
+    "default": {
+      "name": "Default",
+      "text": "Szétszóródnak, aztán eldöntik, merre zárnak"
+    },
+    "fake": {
+      "name": "Fake",
+      "text": "Zaj az egyik bombahelyen, a támadás a másikon"
+    },
+    "contact": {
+      "name": "Contact",
+      "text": "Csendben felosonnak, és mennek, ha meglátják őket"
+    },
+    "pick": {
+      "name": "Pick, aztán be",
+      "text": "Az AWP-s leszed valakit, aztán mindenki megy"
+    },
+    "eco": {
+      "name": "Eco rush",
+      "text": "Olcsó rush, ha nincs pénz"
+    },
+    "antieco": {
+      "name": "Anti-eco",
+      "text": "Párok, amelyek trade-elnek, egy pénztelen csapat ellen"
+    },
+    "postplant": {
+      "name": "Plant és tartás",
+      "text": "Elfoglalják a bombahelyet, aztán messziről tartják"
+    },
+    "212": {
+      "name": "2-1-2",
+      "text": "Ketten mindkét bombahelyen, egy midben"
+    },
+    "32": {
+      "name": "3-2",
+      "text": "Hárman az egyik bombahelyen, ketten a másikon"
+    },
+    "stack": {
+      "name": "Stack",
+      "text": "Majdnem mindenki egy bombahelyen"
+    },
+    "push": {
+      "name": "Push, aztán vissza",
+      "text": "Korán eléjük mennek, aztán tartják a bombahelyet"
+    },
+    "retake": {
+      "name": "Tartás és retake",
+      "text": "Tartanak, aztán összeállnak, és együtt retake-elnek"
+    },
+    "ecostack": {
+      "name": "Eco stack",
+      "text": "Mindenki egy bombahelyen, ha nincs pénz"
+    }
+  },
+  "book": {
+    "title": {
+      "t": "T-playbook",
+      "ct": "CT-playbook"
+    },
+    "intro": "Melyik kör melyik tervvel menjen. Ha egy részt üresen hagysz, a botok döntenek.",
+    "none": "Előbb készíts néhány tervet, aztán itt add meg, melyik körökre szólnak.",
+    "slot": {
+      "pistol": "Pisztolykör",
+      "won": "Megnyert pisztolykör után",
+      "lost": "Elvesztett pisztolykör után",
+      "gun": "Fegyveres körök",
+      "slump": "Néhány vereség után",
+      "last": "A félidő utolsó köre"
+    },
+    "info": {
+      "pistol": "Minden félidő első köre.",
+      "won": "A megnyert pisztolykör utáni kör.",
+      "lost": "Az elvesztett pisztolykör utáni kör.",
+      "gun": "Minden más kör, amikor van pénz vásárolni.",
+      "slump": "Amikor a csapat sorozatban veszít.",
+      "last": "Az utolsó kör az oldalcsere előtt."
+    },
+    "auto": "A botok döntenek.",
+    "normal": "Normál kör, terv nélkül",
+    "gone": "{{plan}} (eltávolítva)",
+    "add": "Terv kiválasztása",
+    "another": "Még egy hozzáadása",
+    "how": "Hogyan mennek a fegyveres körök",
+    "order": "Sorrendben",
+    "mix": "Vegyesen",
+    "planN": "{{n}}. terv",
+    "up": "{{n}}. terv feljebb",
+    "down": "{{n}}. terv lejjebb",
+    "remove": "{{n}}. terv kivétele",
+    "full": "Legfeljebb {{count}} sor"
+  },
+  "throws": {
+    "none": "Ezen a pályán még nincs mentett dobás.",
+    "fromTo": "{{from}} → {{to}}",
+    "how": {
+      "duck": "guggolva",
+      "jump": "ugrásból",
+      "run": "futásból"
+    },
+    "used_one": "{{count}} tervben",
+    "used_other": "{{count}} tervben",
+    "removeOne": "{{name}} eltávolítása",
+    "rename": "Átnevezés",
+    "renameOne": "{{name}} átnevezése",
+    "newName": "Új név",
+    "badName": "Adj neki egy nevet betűkkel vagy számokkal.",
+    "sameName": "Egy másik mentett dobás már ezt a nevet viseli.",
+    "removeAsk_one": "{{count}} terv használja ezt: „{{name}}”. Onnan is eltávolítod?",
+    "removeAsk_other": "{{count}} terv használja ezt: „{{name}}”. Azokból is eltávolítod?",
+    "howTo": "Hogyan ments el egy dobást",
+    "step1": "Játssz a(z) {{map}} pályán, és dobj egy gránátot oda, ahová szeretnéd.",
+    "step2": "Rögtön utána írd be: /savethrow és egy nevet, például /savethrow mid smoke.",
+    "step3": "Itt megjelenik, és minden terv dobáslistájában is."
+  },
+  "groups": {
+    "Rush": "Rush",
+    "Entry": "Entry",
+    "Support": "Support",
+    "Bomb": "Bomba",
+    "First way": "Első út",
+    "Second way": "Második út",
+    "Mid": "Mid",
+    "Lurker": "Lurker",
+    "Fake": "Fake",
+    "Hit": "Támadás",
+    "Everyone": "Mindenki",
+    "AWP": "AWP",
+    "Others": "Többiek",
+    "First": "Elöl",
+    "Behind": "Hátul",
+    "First site": "Egyik bombahely",
+    "Other site": "Másik bombahely",
+    "Stack": "Stack",
+    "Anchor": "Anchor",
+    "Push": "Push"
+  }
+}

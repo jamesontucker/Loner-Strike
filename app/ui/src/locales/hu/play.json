@@ -5,7 +5,11 @@
     "note": "Minden mód megjegyzi a saját beállításait. Minden kártyán látod, mennyire jól <nowrap>játsszák a botok.</nowrap>",
     "getMore": "További módok",
     "pick": "Válassz módot",
-    "community": "További módok a Közösségből →"
+    "community": "További módok a Közösségből →",
+    "search": "Módok keresése",
+    "recent": "Nemrég játszott",
+    "all": "Minden mód",
+    "noMatch": "Nincs mód, ami illene erre: „{{q}}”."
   },
   "launch": {
     "opening": "{{game}} megnyitása…",
@@ -17,8 +21,7 @@
     "restarting": "{{game}} újraindítása…",
     "restartingOn": "{{game}} újraindítása, pálya: {{map}}…",
     "startAgain": "Még mindig nem nyílt meg? Indítsd újra",
-    "restartPlayMode": "{{game}} újraindítása – {{mode}}, pálya: {{map}}",
-    "restartPlay": "{{game}} újraindítása – pálya: {{map}}",
+    "restartAndPlay": "Újraindítás és játék",
     "playMode": "Játék: {{mode}}, {{map}}",
     "play": "Játék: {{map}}",
     "restartingShort": "Újraindítás…",
@@ -43,14 +46,10 @@
   "start": {
     "title": "Játék indítása",
     "openOnComputer": "A(z) {{game}} nyitva van a gépen. Indíts játékot ott a „New Game” menüből, vagy zárd be, és indíts egyet itt.",
-    "openNotHosting": "A(z) {{game}} nyitva van, de nem hostol játékot. Állíts be mindent itt, és a Loner-Strike újraindítja a te játékodba, vagy indíts egyet a „New Game” menüjéből.",
-    "intro": "Válassz módot, pályát és botokat. A Loner-Strike elindítja a játékot, és magától csatlakozik.",
     "openMods": "Modok megnyitása",
     "stuck": "Még mindig nem csatlakozik? Javítsd meg a „Modok” oldalon.",
-    "fineTune": "Finomhangold a <bots>Botok</bots>, a <rules>Szabályok</rules> vagy a <addons>Kiegészítők</addons> oldalon, és később bármit módosíthatsz, itt vagy játék közben az F3-mal.",
-    "or": "Vagy",
-    "openingLower": "{{game}} megnyitása…",
-    "openMenu": "nyisd meg a(z) {{game}} főmenüjét"
+    "more": "Továbbiak: <bots>Botok</bots>, <rules>Szabályok</rules>, <addons>Kiegészítők</addons>",
+    "openMainMenu": "Főmenü megnyitása"
   },
   "field": {
     "mode": "Mód",
@@ -58,21 +57,16 @@
     "modesFailed": "Nem sikerült betölteni a módokat",
     "retry": "Újra",
     "loadingModes": "Módok betöltése…",
-    "modeInfo": "Az a mód, amelyben a játék indul. Minden mód megjegyzi a saját beállításait, és bent is válthatsz.",
     "map": "Pálya",
-    "mapInfo": "Elöl a nemrég játszott és a kedvenc pályák, utánuk az ehhez a módhoz készült pályák. Nyisd le a listát, és gépelj a kereséshez.",
     "timeLimit": "Időkorlát",
-    "timeLimitInfo": "Mennyi ideig tart egy pálya a következőig. „Nincs” esetén addig megy, amíg át nem váltod.",
     "asMode": "Ahogy a mód állítja",
     "none": "Nincs",
     "noBots": "Nincs",
     "minutes": "{{n}} perc",
     "friendlyFire": "Friendly fire",
-    "friendlyFireInfo": "Be: a golyók és a gránátok a saját csapatodat is sebzik.",
     "off": "Ki",
     "on": "Be",
     "bots": "Botok",
-    "botsInfo": "Hány bot játszik. Mindegyik elfoglal egy slotot, úgyhogy hagyj helyet a haveroknak.",
     "difficulty": "Botnehézség",
     "difficultyInfo": "Mennyire okosak a botok: mennyire figyelnek, milyen taktikát használnak, hogyan mozognak csapatként. A célzásuk és a reakcióik a botstílusból jönnek. A legtöbb botstílushoz a „Nehéz” illik.",
     "level": {
@@ -82,11 +76,25 @@
       "expert": "Szakértő"
     },
     "style": "Botstílus",
-    "styleInfo": "Hogyan céloznak, reagálnak és viselkednek a botok: a kezdőktől a gyanúsan jókig. A „Vegyes lobbi” minden botnak saját szintet ad, mint egy igazi szerveren."
+    "styleGroup": {
+      "1": "Lazán",
+      "2": "Mint egy igazi szerver",
+      "3": "Jó játékosok",
+      "4": "Nagyon nehéz"
+    },
+    "botsSame": "Ugyanaz, mint a <bots>Botok</bots> oldalon · a módosítások játékindításkor érvényesek"
+  },
+  "rules": {
+    "line": "Szabályok: {{time}}, {{fire}}",
+    "asMode": "a mód időkorlátja",
+    "noLimit": "nincs időkorlát",
+    "fireOn": "friendly fire be",
+    "fireOff": "friendly fire ki"
   },
   "jump": {
     "title": "Ugorj be azonnal",
-    "note": "Rögtön indul a fenti beállításokkal."
+    "note": "Rögtön indul a fenti beállításokkal.",
+    "noneForMode": "Még nincs pálya ehhez a módhoz: {{mode}}. <link>Szerezz be</link> hozzá készült pályákat."
   },
   "live": {
     "changingMap": "Pályaváltás erre: {{map}}…",
@@ -98,9 +106,14 @@
     "playIt": "Mehet",
     "loadingPreset": "A(z) „{{name}}” preset betöltése…",
     "gameMode": "Játékmód",
+    "switchMode": "Módváltás…",
     "reloads": "A váltás újratölti a pályát.",
     "changeMapAsk": "Pályát váltasz erre: {{map}}? Mindenki, aki játszik, átkerül oda.",
-    "changeMap": "Pályaváltás"
+    "changeMap": "Pályaváltás",
+    "keyOverlay": "Játék közben a(z) {{key}} megnyitja az átfedést: botok, parancsok, a kör és a pályák, kilépés nélkül. <link>Beállítások › Átfedés</link>",
+    "keyMenu": "Játék közben a(z) {{key}} megnyitja a Loner-Strike játékon belüli menüjét. <link>Beállítások › Átfedés</link>",
+    "keyTaken": "A(z) {{key}} már ezt csinálja a játékodban: „{{cmd}}”, ezért az átfedésnek még nincs billentyűje: <link>válassz másikat itt: Beállítások › Átfedés</link>.",
+    "keyOff": "Az átfedésbillentyű ki van kapcsolva: írd be a játékban, hogy /overlay, vagy <link>kapcsold be a billentyűt itt: Beállítások › Átfedés</link>."
   },
   "maps": {
     "recent": "Nemrég játszott",
@@ -110,14 +123,20 @@
     "forThisMode": "Pályák ehhez a módhoz",
     "search": "Pályák keresése",
     "label": "Pályák",
-    "noMatchGetMore": "Nincs találat. Találsz még a <link>Továbbiak</link> oldalon.",
+    "noMatchGetMore": "Nincs találat. Keress többet: <link>Pályák beszerzése</link>.",
     "favorite": "kedvenc",
-    "recentShort": "Legutóbbi"
+    "recentShort": "Legutóbbi",
+    "otherMaps": "Más pályák",
+    "showAll": "Minden pálya mutatása",
+    "includeZm": "Régi zm_ escape pályákkal együtt",
+    "zmEscapeTag": "zm_ escape",
+    "notForModeTry": "A(z) {{map}} nem ehhez a módhoz készült: {{mode}}, így lehet, hogy nem jó rajta játszani. Próbáld ezt: <pick>{{other}}</pick>.",
+    "notForModeGet": "A(z) {{map}} nem ehhez a módhoz készült: {{mode}}, így lehet, hogy nem jó rajta játszani. <link>Szerezz be</link> hozzá készült pályákat."
   },
   "switch": {
     "noFavorites": "Még nincsenek kedvenc pályák. Csillagozz pályákat a <link>Pályák oldalon</link>.",
     "noRecent": "Még nem játszottál pályát.",
-    "noMaps": "Még nincsenek pályák. Szerezz néhányat a <link>Továbbiak</link> oldalon.",
+    "noMaps": "Még nincsenek pályák. Szerezz be néhányat: <link>Pályák beszerzése</link>.",
     "label": "Játék: {{mode}}",
     "same": "Most is ezt a módot játszod. Válassz pályát a váltáshoz.",
     "pick": "Válaszd ki, melyik pályán játszanád. A mód megjegyzi a saját beállításait.",

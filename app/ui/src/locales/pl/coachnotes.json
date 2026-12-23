@@ -1,0 +1,30 @@
+{
+  "map": {
+    "title": "Gdzie to się stało",
+    "yourDeaths": "Wasze zgony",
+    "theirDeaths": "Ich zgony",
+    "noMap": "Mapa trenera potrzebuje mapy {{map}} w twojej grze.",
+    "loading": "Wczytywanie mapy trenera…",
+    "death": "Runda {{round}}, {{t}} s: {{of}} ginie od {{by}}",
+    "pin": "Notatka {{n}}",
+    "label": "Mapa trenera ({{map}}): wasze zgony, ich zgony i miejsca, które wskazują notatki trenera",
+    "drawing": "Rysowanie mapy…",
+    "noPicture": "Nie udało się narysować obrazka mapy; zgony i notatki i tak są widoczne."
+  },
+  "words": {
+    "writing": "Trener to spisuje…",
+    "written": "Spisana notatka"
+  },
+  "half": {
+    "title": "Połowa: trener",
+    "score": "{{us}} : {{them}} po {{round}} rundach",
+    "kind": {
+      "keep": "Działa",
+      "cost": "Kosztuje was",
+      "try": "Następna połowa",
+      "later": "Gdy znowu grasz jako {{side}}"
+    },
+    "none": "W pierwszej połowie nic się nie wyróżniało.",
+    "what": "Na podstawie pierwszej połowy: kasa, zgony, trade'y, ich bombsite'y i twoje plany."
+  }
+}

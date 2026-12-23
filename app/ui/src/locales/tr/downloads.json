@@ -1,0 +1,191 @@
+{
+  "title": "İndirmeler",
+  "button": "İndirmeler",
+  "buttonLabel_other": "İndirmeler: {{count}} devam ediyor, %{{pct}}",
+  "buttonWaiting": "İndirmeler: tekrar denemek için bekleniyor",
+  "close": "Kapat",
+  "pause": "Duraklat",
+  "resume": "Devam et",
+  "pausing": "Duraklatılıyor…",
+  "resuming": "Devam ediliyor…",
+  "pauseAll": "Hepsini duraklat",
+  "resumeAll": "Hepsini sürdür",
+  "cancel": "İndirmeyi iptal et",
+  "cancelling": "İptal ediliyor…",
+  "cancelAsk": "{{name}}: indirme iptal edilsin mi? Şimdiye kadar inen kısım ({{got}} / {{size}}) silinir ve kapanır. Baştan indirmek için yeniden aç.",
+  "pausedAt": "%{{pct}} noktasında duraklatıldı",
+  "of": "%{{pct}} / {{size}}",
+  "starting": "Başlatılıyor…",
+  "paused": "Duraklatıldı",
+  "retrying": "Bağlantı koptu. Tekrar deneniyor…",
+  "lowSpace": "Duraklatıldı: yer az. Bunun için {{place}} üzerinde {{need}} boş yer lazım, şu an {{free}} var. Biraz yer aç, kendiliğinden devam eder.",
+  "lowSpaceShort": "Duraklatıldı: yer az",
+  "waitingRetry": "Tekrar denemek için bekleniyor: {{list}}",
+  "note": "İndirmeler Loner-Strike açıkken kendiliğinden devam eder ve bir sonraki açışında kaldığı yerden sürer.",
+  "manage": "İndirmeler ve özellikler",
+  "nothing": "İnen bir şey yok.",
+  "failed": "İndirmeler değiştirilemedi.",
+  "what": {
+    "ai": "AI sohbeti",
+    "speech": "konuşma tanıma modeli",
+    "orders": "emir modeli",
+    "live": "canlı replik ses modeli"
+  },
+  "page": {
+    "title": "İndirmeler ve özellikler",
+    "note": "Loner-Strike'ın bu bilgisayar için indirdiği her şey tek yerde. Buradaki oyunun ve sunucuların bunu ortak kullanır.",
+    "machine": "Bu bilgisayar: {{cores}} iş parçacığı · {{ram}} bellek",
+    "machineGpu": "Bu bilgisayar: {{cores}} iş parçacığı · {{ram}} bellek · {{gpu}}",
+    "noCard": "kullanabileceği bir ekran kartı yok",
+    "loadFailed": "İndirmeler yüklenemedi. Birazdan tekrar dene.",
+    "runFull": "Tam kurulumu çalıştır",
+    "autoOn": "İndirmesi bitince özellikleri aç",
+    "autoOnNote": "Bu kapalıyken iner ve \"Oyna › Botlar › AI ve ses\" bölümünde senin açmanı bekler.",
+    "switchesIn": "Onları <bots>Oyna › Botlar › AI ve ses</bots> bölümünde aç, kapat ve ayarlarını değiştir.",
+    "downloaded": "İndirildi",
+    "notDownloaded": "İndirilmedi",
+    "downloading": "İndiriliyor… %{{pct}}",
+    "unpacking": "Açılıyor…",
+    "download": "İndir",
+    "downloadSize": "İndir ({{size}})",
+    "remove": "Kaldır",
+    "removing": "Kaldırılıyor…",
+    "starting": "Başlatılıyor…",
+    "switching": "Değiştiriliyor…",
+    "saving": "Kaydediliyor…",
+    "ai": "AI sohbeti",
+    "aiNote": "AI destekli sohbet: botlar gerçek oyuncular gibi karşılık verir ve onlardan istediğini anlar.",
+    "aiRemoveAsk": "{{name}} ({{size}}) bu bilgisayardan kaldırılsın mı? Yeniden indirene kadar AI sohbeti kapanır.",
+    "speech": "Konuşma tanıma modeli",
+    "speechNote": "\"Botlarla konuş\" ve buradaki sunucularında sesli komutlar için.",
+    "speechRemoveAsk": "Konuşma tanıma modeli kaldırılsın mı? Buradaki her sunucuda sesli komutlar kapanır, \"Botlarla konuş\" da.",
+    "orders": "Emir modeli",
+    "ordersNote": "AI sohbeti ya da konuşma tanıma modeliyle gelir: botlar emirleri nasıl söylenirse söylensin anlar.",
+    "ordersRemoveAsk": "Emir modeli ({{size}}) kaldırılsın mı? Botlar bildikleri emirlere yine uyar.",
+    "pack": "Bot konuşma paketi",
+    "packNote": "Botların sesleri. İlk kez oyun açtığında da kendiliğinden gelir.",
+    "packNotYet": "Henüz yok",
+    "live": "Canlı replik ses modeli",
+    "liveNote": "Konuşma paketinde olmayan replikleri botun kendi sesiyle üretir. Sadece burada bir oyun açıkken çalışır.",
+    "liveRemoveAsk": "Ses modeli ({{size}}) kaldırılsın mı? Canlı replikler kapanır. Konuşma paketi kalır.",
+    "kept": "Yeniden kurulum için saklanan modlar ve haritalar",
+    "keptNote": "Yeniden kurarken tekrar indirilmesinler diye.",
+    "light": "Hafif",
+    "full": "Tam",
+    "base": "Temel",
+    "small": "Küçük",
+    "big": "Büyük",
+    "size": "{{name}} {{size}}"
+  },
+  "fit": {
+    "rec": "Bu bilgisayar için önerilen",
+    "ok": "Bu bilgisayarda çalışır",
+    "slow": "Bu bilgisayarda yavaş"
+  },
+  "fitWhy": {
+    "card": "En iyisi ekran kartıyla",
+    "apple": "Çipin grafik biriminde çalışır",
+    "measured": "Bu bilgisayarda ölçüldüğü gibi",
+    "memory": "Mac'te 16 GB bellek ister",
+    "small-card": "Ekran kartı bunun için fazla küçük",
+    "no-card": "Kullanabileceği bir ekran kartı ister"
+  },
+  "linkGetMore": "AI özellikleri ve diğer indirmeler: İndirmeler ve özellikler",
+  "linkBots": "İndirmeler, boyutlar ve kaldırma: Ayarlar › İndirmeler ve özellikler",
+  "specs": {
+    "needs": "Neye ihtiyacı var:",
+    "here": {
+      "rec": "Bu bilgisayarda iyi çalışır:",
+      "ok": "Bu bilgisayarda çalışır:",
+      "slow": "Bu bilgisayarda yavaş:",
+      "no": "Bu bilgisayarda çalışamaz:"
+    },
+    "why": {
+      "measured": "burada bir emir {{ms}} ms sürdü.",
+      "card": "ekran kartında çalışıyor ({{gpu}}).",
+      "cpu": "işlemcide çalışıyor ({{cores}} iş parçacığı).",
+      "few-threads": "{{cores}} iş parçacığı, o yüzden biraz daha yavaş.",
+      "apple": "16 GB'lık bir Apple çipi bunu hızlı çalıştırır.",
+      "not-measured": "küçük olan burada çalışıp yeterince hızlı olduğunu gösterince seçilir.",
+      "fits": "{{cores}} iş parçacığı ve {{ram}} bellek.",
+      "full-fits": "\"Tam\" sürümünü de çalıştırır, o daha iyi konuşur.",
+      "below-min": "{{cores}} iş parçacığı ve {{ram}} bellek, ihtiyacının altında.",
+      "near-min": "{{cores}} iş parçacığı ve {{ram}}: yeterli, önerilenin biraz altında.",
+      "any": "hiçbir şey çalışmaz, replikler önceden hazırlanmış.",
+      "no-avx2": "işlemcide AVX2 yok (2013 öncesi Intel, 2015 öncesi AMD).",
+      "live": {
+        "measured": "burada üretilen bir replik zamanında geldi.",
+        "apple": "16 GB'lık bir Apple çipi bir repliği yaklaşık yarım saniyede üretir.",
+        "memory": "bunun için Mac'te 16 GB bellek gerekir.",
+        "card": "{{gpu}} üzerinde bunun için yeterli yer var.",
+        "small-card": "{{gpu}}: kendi belleği bunun için yetersiz; işlemcide bir replik yaklaşık 5 sn sürer.",
+        "no-card": "kullanabileceği bir ekran kartı yok; işlemcide bir replik yaklaşık 5 sn sürer.",
+        "measuredSlow": "burada üretilen bir replik 3 sn'den uzun sürdü, o yüzden botlar paketteki replikleri söyler, gerisini yazar."
+      }
+    },
+    "more": "Minimum, önerilen ve daha yavaş bilgisayarlar",
+    "min": "Minimum:",
+    "rec": "Önerilen:",
+    "weaker": "Daha yavaş bir bilgisayarda:",
+    "measured": "Ölçüldüğü yer:",
+    "estimated": "(ölçümlerden tahmin edildi)",
+    "feature": {
+      "orders_small": {
+        "name": "Emir anlama (küçük)",
+        "short": "Çoğu PC'de çalışır. Ekran kartı hızlandırır ama şart değil.",
+        "min": "AVX2'li bir işlemci (2013'ten itibaren Intel, 2015'ten itibaren AMD), 2 boş iş parçacığı ve 4 GB bellek; 0,4 GB disk alanı. Ekran kartı gerekmez.",
+        "rec": "4 iş parçacığı ve 8 GB ya da 1 GB boş yeri olan herhangi bir ekran kartı: emirler yarım saniyenin çok altında anlaşılır.",
+        "weaker": "1,5 sn içinde anlaşılmayan bir emir oyunun kendi ifade eşleştiricisine gider, böylece \"b'yi tut\" ya da \"a rush\" gibi basit emirler yine çalışır. AVX2 yoksa her emri ifade eşleştirici okur."
+      },
+      "orders_big": {
+        "name": "Emir anlama (büyük)",
+        "short": "Daha çok şey anlar. En iyisi 2 GB boş yeri olan bir ekran kartı ya da 16 GB'lık bir Apple çipiyle.",
+        "minDisk": "AVX2'li bir işlemci, 4 iş parçacığı ve 8 GB bellek; {{disk}} disk alanı.",
+        "rec": "2 GB boş yeri olan bir ekran kartı (emir başına yaklaşık 40 ms) ya da 16 GB'lık bir Apple çipi. Sadece işlemcide 0,6 ile 1,3 sn sürer.",
+        "weaker": "Sadece yaklaşık bir saniyede cevap verdiği yerde seçilir; başka yerlerde küçük olan kullanılır ve 1,5 sn içinde anlaşılmayan bir emir ifade eşleştiriciye gider."
+      },
+      "ai_light": {
+        "name": "AI sohbeti (Hafif)",
+        "short": "Son on yılın çoğu PC'sinde çalışır: 4 iş parçacığı ve 8 GB bellek.",
+        "min": "4 işlemci iş parçacığı ve 8 GB bellek (çalışırken yaklaşık 1,2 ile 1,6 GB kullanır); 0,55 GB disk alanı. Ekran kartı gerekmez: her 64 bit işlemcide çalışır ve onun için en hızlı sürümü seçer.",
+        "rec": "8 iş parçacığı: yaklaşık 1 ile 2,5 sn'de bir cevap. Yeri olan bir ekran kartında (Vulkan: NVIDIA, AMD ya da Intel; canlı ses replikleri ve emir modelinin yanında yaklaşık 1 GB) yaklaşık 0,2 sn. Bir Apple çipi yaklaşık saniyenin onda birinde cevap verir.",
+        "weaker": "Zamanında hazır olmayan bir cevap hazır satır olur, böylece botlar her zaman cevap verir; daha yavaş bir bilgisayarda bunların daha çoğu hazır satır olur."
+      },
+      "ai_full": {
+        "name": "AI sohbeti (Tam)",
+        "short": "Güçlü bir işlemci (12 iş parçacığı ve 16 GB bellek, önerilen 16 iş parçacığı) ya da yaklaşık 2 GB boş yeri olan bir ekran kartı ister.",
+        "min": "6 çekirdek / 12 iş parçacığı ve 16 GB bellek (çalışırken yaklaşık 2,7 GB kullanır); 1,3 GB disk alanı. Ekran kartı gerekmez.",
+        "rec": "Canlı ses replikleri ve emir modelinin yanında yaklaşık 2 GB boş yeri olan bir ekran kartı: yaklaşık 0,25 sn'de bir cevap. İşlemcide, 8 çekirdek / 16 iş parçacığı ve 16 GB ya da daha fazlası: yaklaşık 1,5 ile 3 sn. Bir Apple çipi yaklaşık 0,2 sn'de cevap verir.",
+        "weaker": "12 iş parçacığı ya da 16 GB'ın altında yine çalışır, ama cevaplar daha yavaş gelir ve daha çoğu hazır satır olur: orada Hafif daha iyi bir seçim."
+      },
+      "voices_pack": {
+        "name": "Bot sesleri (konuşma paketi)",
+        "short": "Her bilgisayarda çalışır: replikler önceden hazırlanmış.",
+        "minDisk": "Her bilgisayar; {{disk}} disk alanı.",
+        "rec": "Her bilgisayar.",
+        "weaker": "Çalışacak bir şey yok: replikler olduğu gibi çalınır."
+      },
+      "voices_live": {
+        "name": "Canlı ses replikleri",
+        "short": "4 GB'lık bir ekran kartı (6 GB önerilir) ya da 16 GB'lık bir Apple çipi ister.",
+        "min": "Kendi belleği 4 GB olan bir ekran kartı (Vulkan üzerinden NVIDIA, AMD ya da Intel) ya da 16 GB'lık bir Apple M çipi; 2,3 GB disk alanı.",
+        "rec": "6 GB ya da daha fazlası olan bir ekran kartı: yaklaşık yarım saniyede bir replik (RTX 2080 Ti'de maç sırasında 0,7 sn). 16 GB ya da daha fazlası olan bir Apple M çipi: yaklaşık 0,5 sn.",
+        "weaker": "İşlemcide bir replik yaklaşık 5 sn sürer, canlı söylemek için fazla yavaş: botlar konuşma paketinde olanı söyler, gerisini yazar. Burada bir replik 3 sn'den uzun sürerse canlı replikler kendiliğinden kapanır."
+      },
+      "speech_base": {
+        "name": "Botlarla konuş (Temel)",
+        "short": "Çoğu PC'de çalışır: 2015 ve sonrası bir işlemci (AVX2'li).",
+        "min": "AVX2'li bir işlemci (2013'ten itibaren Intel, 2015'ten itibaren AMD) ve 4 iş parçacığı; 0,15 GB disk alanı. Ekran kartı gerekmez.",
+        "rec": "8 ya da daha fazla iş parçacığı: kısa bir cümle yaklaşık 0,25 ile 0,4 sn'de duyulur. Ekran kartıyla (Vulkan: NVIDIA, AMD ya da Intel) yaklaşık saniyenin onda biri.",
+        "weaker": "Daha az iş parçacığıyla söylediğinin görünmesi daha uzun sürer (2 iş parçacığında yaklaşık 0,7 sn). AVX2 olmadan çalışamaz: emirlerini yazarak ver."
+      },
+      "speech_small": {
+        "name": "Botlarla konuş (Küçük)",
+        "short": "Daha çok kelimeyi doğru duyar. 16 iş parçacığı (24 önerilir) ya da bir ekran kartı ister.",
+        "min": "AVX2'li 16 işlemci iş parçacığı; 0,2 GB disk alanı.",
+        "rec": "Ekran kartı (Vulkan: NVIDIA, AMD veya Intel): kısa bir satır yaklaşık 0,1 sn sürer (maçta 0,3 sn, satırın sonu dahil). İşlemcide, 24 iş parçacığı veya fazlasıyla: yaklaşık 0,7 sn.",
+        "weaker": "16 iş parçacığının altında bir satırın algılanması yaklaşık 2 sn sürer: orada \"Temel\" daha iyi bir seçim."
+      }
+    }
+  }
+}

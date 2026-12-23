@@ -100,12 +100,14 @@
     "appUnreachableRetry": "Không kết nối được với app. Thử lại nhé.",
     "addFailed": "Không thêm được file này.",
     "added": "Đã thêm",
-    "stillAdding": "Vẫn đang thêm. Xem tiến trình ở “Tải thêm”.",
+    "stillAdding": "Vẫn đang thêm. Xem tiến trình ở “Tải map & thêm”.",
     "lostComputer": "Mất kết nối với Loner-Strike. Nếu cứ bị như vậy, hãy khởi động lại app.",
     "lostPhone": "Không kết nối được với máy tính. Kiểm tra máy đang bật và dùng chung Wi-Fi với điện thoại này.",
     "leaveAsk": "Rời đi mà không lưu thay đổi?",
     "leave": "Rời đi",
-    "sending": "Đang gửi…"
+    "sending": "Đang gửi…",
+    "saveLeave": "Lưu và rời đi",
+    "saveLeaveFailed": "Không lưu được hết. Thay đổi của bạn vẫn còn đây."
   },
   "showAllMaps": "Hiện tất cả map",
   "size": "Kích thước",
@@ -206,7 +208,55 @@
       "studio": "Studio chế độ chơi",
       "plugins": "Studio plugin",
       "creatures": "Studio sinh vật",
+      "weapons": "Studio vũ khí",
+      "classes": "Studio class",
       "other": "một trang khác"
     }
+  },
+  "noGameHelp": {
+    "title": "Không tìm thấy game",
+    "needs": "Loner-Strike chạy với bản Counter-Strike 1.6 hoặc Condition Zero của chính bạn, và không tìm thấy bản nào trên máy tính này.",
+    "store": "Tải trên Steam: <cs>Counter-Strike 1.6</cs> hoặc <cz>Condition Zero</cz>. Cài xong thì bấm “Tìm lại”.",
+    "mac": "Trên Mac thì dùng bản Windows, trong CrossOver (<how>cách làm</how>).",
+    "lookAgain": "Tìm lại",
+    "looking": "Đang tìm…",
+    "choose": "Chọn thư mục game",
+    "choosing": "Đang chọn…",
+    "pickerFailed": "Không mở được hộp chọn thư mục.",
+    "unreachable": "Không kết nối được với app.",
+    "found": "Tìm thấy rồi. Đang tìm lại…",
+    "hint": "Cài ở chỗ lạ, như một thư viện Steam hay ổ đĩa khác? Chọn thư mục Half-Life: thư mục có cstrike hoặc czero bên trong.",
+    "onComputer": "Thiết lập game trên máy tính đang chạy Loner-Strike.",
+    "getIt": "Tải game",
+    "stillNone": "Vẫn chưa tìm thấy Counter-Strike 1.6 hay Condition Zero. Nếu game nằm trong thư viện Steam khác hoặc ổ đĩa khác, chọn thư mục Half-Life của nó."
+  },
+  "sexPick": {
+    "label": "Nam hay nữ",
+    "auto": "Tự động",
+    "man": "Nam",
+    "woman": "Nữ",
+    "helpBots": "Tự động theo tên và thanh trượt “Nam và nữ” ở trang “Bot”. Giọng nói, chat và Trò chuyện AI làm theo.",
+    "helpFriend": "Tự động theo tên và thanh trượt “Nam và nữ”, hoặc theo tỉ lệ của Career khi trong Career. Giọng nói, chat và Trò chuyện AI làm theo.",
+    "helpCareer": "Tự động theo tỉ lệ nam nữ của Career. Giọng nói, chat, Trò chuyện AI và các đoạn văn (anh ấy hay cô ấy) làm theo."
+  },
+  "modeGroups": {
+    "classic": "Cổ điển",
+    "dm": "Deathmatch",
+    "weapon": "Một loại vũ khí",
+    "zombies": "Zombie",
+    "survival": "Sinh tồn",
+    "movement": "Di chuyển",
+    "party": "Giải trí",
+    "rpg": "RPG",
+    "more": "Chế độ khác",
+    "moveTo": "Chuyển đến",
+    "moveLabel": "Chuyển {{mode}} đến…",
+    "putBack": "Đưa về chỗ cũ",
+    "onlyHere": "Chỉ trên máy tính này",
+    "movedTo": "{{mode}} được xếp vào nhóm {{group}} trên máy tính này.",
+    "putBackDone": "{{mode}} đã về lại nhóm của nó.",
+    "yours": "Của bạn",
+    "community": "Cộng đồng",
+    "added": "Đã thêm"
   }
 }

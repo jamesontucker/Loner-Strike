@@ -11,7 +11,7 @@
     "ban": "Ban",
     "isBanned": "{{player}} di-ban",
     "banning": "Mem-ban {{player}}…",
-    "aTimedBanAlsoEnds": "Ban berwaktu juga berakhir kalau server di-restart.",
+    "timedBanKept": "Tetap berlaku setelah restart dan update: Loner-Strike memasangnya lagi selama app terbuka.",
     "banWeek": "Ban {{player}} selama seminggu? Dia di-kick kalau sedang main. {{note}}",
     "banGood": "Ban {{player}} permanen? Dia di-kick kalau sedang main. {{note}}"
   },

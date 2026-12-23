@@ -1,0 +1,73 @@
+{
+  "button": "Išvaizda",
+  "title": "{{name}}: išvaizda",
+  "you": "Tu",
+  "close": "Uždaryti",
+  "opening": "Atidaroma…",
+  "saving": "Saugoma…",
+  "unreachable": "Nepavyko pasiekti Loner-Strike. Bandyk dar kartą po akimirkos.",
+  "photo": {
+    "title": "Nuotrauka",
+    "note": "Paveikslėlis, kuris šiam žmogui rodomas visur režime Career. Dabar rodomas modelio paveikslėlis.",
+    "noteOwn": "Tavo įkelta nuotrauka, šiam žmogui rodoma visur režime Career.",
+    "change": "Keisti nuotrauką",
+    "default": "Naudoti numatytąją",
+    "save": "Išsaugoti nuotrauką",
+    "cancel": "Atšaukti",
+    "saved": "Nuotrauka išsaugota.",
+    "cleared": "Grąžintas numatytasis paveikslėlis.",
+    "cropNote": "Vilk paveikslėlį, kad jis atsidurtų kvadrate, ir, jei nori, priartink. Išsaugomas 256 x 256 dydžio.",
+    "cropLabel": "Išsaugoma kvadrato dalis",
+    "zoom": "Mastelis",
+    "tooBig": "Paveikslėlis per didelis. Pasirink mažesnį nei 20 MB.",
+    "notPicture": "Šis failas nėra PNG, JPG ar WebP paveikslėlis.",
+    "tooManyPixels": "Paveikslėlio kraštinė ilgesnė nei 8192 pikseliai. Pasirink mažesnį.",
+    "tooSmall": "Paveikslėlis per mažas. Pasirink tokį, kurio kraštinė bent 16 pikselių.",
+    "unreadable": "Nepavyko perskaityti paveikslėlio. Gali būti, kad jis sugadintas."
+  },
+  "model": {
+    "title": "Modelis",
+    "note": "Žaidėjo modelis, kurį šis žmogus dėvi Career vakarais, kiekvienai pusei atskirai. Jį mato visi, kurie prisijungia prie vakaro.",
+    "noteYou": "Žaidėjo modelis, kurį tu dėvi Career vakarais, kiekvienai pusei atskirai. Žaidimas jį tau uždeda, kai atsispawnini (co-op vakarą – hosto žaidime). Jį mato visi, kurie prisijungia.",
+    "ct": "CT pusė",
+    "t": "T pusė",
+    "ctLabel": "Modelis CT pusėje",
+    "tLabel": "Modelis T pusėje",
+    "auto": "Automatiškai",
+    "autoNote": "Automatiškai: klano modelis šiai pusei, su klano logotipu, jei jis turi logotipą.",
+    "stock": "Žaidimo modeliai",
+    "skins": "Skinų studija",
+    "custom": "Papildomi modeliai",
+    "skinNote": "Skinų studijos skinas modeliui {{base}}. Jis dėvimas savo pavadinimu, todėl paties žaidimo {{base}} lieka nepakeistas.",
+    "customNote": "Papildomas modelis iš tavo žaidimo aplanko models. Co-op vakaro serveris gauna jo kopiją.",
+    "missing": "Modelis {{pick}} nebeįdiegtas, todėl kol kas naudojama „Automatiškai“. Pasirink kitą arba grąžink jį.",
+    "preview": "Modelio peržiūra",
+    "previewAuto": "„Automatiškai“ peržiūros neturi: tai, ką klanas dėvės tą vakarą.",
+    "opening": "Atidaromas modelis…"
+  },
+  "voice": {
+    "title": "Balsas",
+    "you": "Tavo balsas – tavo mikrofonas.",
+    "noPack": "Botų balsų paketo šiame kompiuteryje nėra. Gauk jį puslapyje „Botai“, kad galėtum pasirinkti balsą.",
+    "noteM": "Balsai vyrui, kuris čate rašo kalba: {{lang}}. „Automatiškai“: žaidimas parenka balsą, kuris tinka prie vardo.",
+    "noteF": "Balsai moteriai, kuri čate rašo kalba: {{lang}}. „Automatiškai“: žaidimas parenka balsą, kuris tinka prie vardo."
+  },
+  "named": {
+    "voiceNeedsSex": "Kad pasirinktum balsą, pirma pasirink „Vyras“ arba „Moteris“.",
+    "voiceReset": "Balsas grąžintas į „Automatiškai“: jis nebetiko pasirinkimui „Vyras“ ar „Moteris“.",
+    "voiceNote": "Balsai tam, kas čate rašo kalba: {{lang}}, pagal dabartinius puslapio „Botai“ nustatymus.",
+    "voiceResetKind_one": "Konkrečių botų balsai grąžinti į „Automatiškai“ (botų: {{count}}): nebetiko tipo amžiui.",
+    "voiceResetKind_few": "Konkrečių botų balsai grąžinti į „Automatiškai“ (botų: {{count}}): nebetiko tipo amžiui.",
+    "voiceResetKind_other": "Konkrečių botų balsai grąžinti į „Automatiškai“ (botų: {{count}}): nebetiko tipo amžiui.",
+    "voiceResetAge": "Balsas grąžintas į „Automatiškai“: nebetiko naujam amžiui."
+  },
+  "micspam": {
+    "title": "Mikrofono spamas",
+    "note": "Ar šis žmogus per mikrofoną groja muziką ar spamina garsais, kai įjungti mikrofono spameriai („Botai › Mikrofono spameriai“). Mačo gyvuose raunduose tai nutinka daug rečiau.",
+    "auto": "Pagal charakterį",
+    "never": "Niekada",
+    "music": "Muzika",
+    "sound": "Garsai",
+    "saving": "Saugoma…"
+  }
+}

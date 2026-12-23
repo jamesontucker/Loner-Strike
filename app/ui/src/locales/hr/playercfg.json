@@ -194,5 +194,10 @@
     "saving": "Spremanje…"
   },
   "saved": "Spremljeno.",
+  "onDisk": {
+    "text": "Postavke ({{label}}) promijenile su se otkad ih je ova stranica pročitala (igra sprema config kad se zatvori). Krenuti ispočetka od novih postavki ili zadržati tvoje odabire? Spremanje tvojih odabira zamjenjuje ono što se promijenilo.",
+    "reload": "Koristi nove postavke",
+    "keep": "Zadrži moje odabire"
+  },
   "seeThrough": "Proziran"
 }

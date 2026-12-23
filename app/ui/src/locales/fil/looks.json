@@ -1,0 +1,72 @@
+{
+  "button": "Itsura",
+  "title": "{{name}}: itsura",
+  "you": "Ikaw",
+  "close": "Isara",
+  "opening": "Binubuksan…",
+  "saving": "Sine-save…",
+  "unreachable": "Hindi makakonekta sa Loner-Strike. Subukan ulit maya-maya.",
+  "photo": {
+    "title": "Litrato",
+    "note": "Ang larawang ipinapakita para sa taong ito sa buong Career. Sa ngayon, ang larawan ng model niya ang gamit.",
+    "noteOwn": "Sarili mong litrato, ipinapakita para sa taong ito sa buong Career.",
+    "change": "Palitan ang litrato",
+    "default": "Gamitin ang default",
+    "save": "I-save ang litrato",
+    "cancel": "Kanselahin",
+    "saved": "Na-save ang litrato.",
+    "cleared": "Ibinalik sa default na larawan.",
+    "cropNote": "I-drag ang larawan para ilagay ito sa square, at mag-zoom in kung gusto mo. 256 x 256 ang itatabi.",
+    "cropLabel": "Ang square na itatabi",
+    "zoom": "Zoom",
+    "tooBig": "Masyadong malaki ang larawang iyan. Pumili ng mas mababa sa 20 MB.",
+    "notPicture": "Hindi PNG, JPG o WebP na larawan ang file na iyan.",
+    "tooManyPixels": "Mas malaki sa 8192 pixel bawat gilid ang larawang iyan. Pumili ng mas maliit.",
+    "tooSmall": "Masyadong maliit ang larawang iyan. Pumili ng hindi bababa sa 16 pixel bawat gilid.",
+    "unreadable": "Hindi mabasa ang larawang iyan. Baka sira ito."
+  },
+  "model": {
+    "title": "Model",
+    "note": "Ang player model na suot niya sa mga gabi ng Career, para sa bawat side. Nakikita ito ng lahat ng sumasali sa gabi.",
+    "noteYou": "Ang player model na suot mo sa mga gabi ng Career, para sa bawat side. Isinusuot ito ng game sa iyo pag-spawn mo (sa co-op na gabi, sa host). Nakikita ito ng lahat ng sumasali.",
+    "ct": "Side ng CT",
+    "t": "Side ng T",
+    "ctLabel": "Model sa side ng CT",
+    "tLabel": "Model sa side ng T",
+    "auto": "Automatic",
+    "autoNote": "Automatic: ang model ng clan para sa side na ito, kasama ang logo ng clan kapag meron.",
+    "stock": "Mga model ng game",
+    "skins": "Skin Studio",
+    "custom": "Mga custom model",
+    "skinNote": "Skin ng {{base}} mula sa Skin Studio. Suot ito sa sarili nitong pangalan, kaya hindi nagbabago ang sariling {{base}} ng game.",
+    "customNote": "Custom model mula sa models folder ng game mo. May kopya nito ang server ng co-op na gabi.",
+    "missing": "Hindi na naka-install ang {{pick}}, kaya Automatic muna. Pumili ng iba, o ibalik ito.",
+    "preview": "Preview ng model",
+    "previewAuto": "Walang preview ang Automatic: kung ano ang suot ng clan sa gabing iyon.",
+    "opening": "Binubuksan ang model…"
+  },
+  "voice": {
+    "title": "Boses",
+    "you": "Sarili mo ang boses mo: ang mikropono mo.",
+    "noPack": "Wala sa computer na ito ang voice pack ng bot. Kunin ito sa page na “Mga bot” para makapili ng boses.",
+    "noteM": "Mga boses para sa lalaking nagcha-chat sa {{lang}}. Automatic: pipili ang game ng boses na bagay sa pangalan.",
+    "noteF": "Mga boses para sa babaeng nagcha-chat sa {{lang}}. Automatic: pipili ang game ng boses na bagay sa pangalan."
+  },
+  "named": {
+    "voiceNeedsSex": "Pumili muna ng Lalaki o Babae para makapili ng boses.",
+    "voiceReset": "Bumalik sa Automatic ang boses: hindi na ito bagay sa Lalaki o Babae.",
+    "voiceNote": "Mga boses para sa nagcha-chat sa {{lang}} ayon sa kasalukuyang settings ng page na “Mga bot”.",
+    "voiceResetKind_one": "Bumalik sa Automatic ang boses ng mga named bot ({{count}}): hindi na ito bagay sa edad ng uri nila.",
+    "voiceResetKind_other": "Bumalik sa Automatic ang boses ng mga named bot ({{count}}): hindi na ito bagay sa edad ng uri nila.",
+    "voiceResetAge": "Bumalik sa Automatic ang boses: hindi na ito bagay sa bagong edad."
+  },
+  "micspam": {
+    "title": "Mic spam",
+    "note": "Kung nagpapatugtog siya ng music o nag-i-spam ng sound clip sa mic kapag naka-on ang mga mic spammer (Mga bot › Mga mic spammer). Mas bihira ito sa mga live na round ng match.",
+    "auto": "Ayon sa personalidad",
+    "never": "Hindi kailanman",
+    "music": "Music",
+    "sound": "Mga sound clip",
+    "saving": "Sine-save…"
+  }
+}

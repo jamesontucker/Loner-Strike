@@ -72,5 +72,29 @@
   },
   "busy": {
     "copyingMap": "A copiar {{map}}…"
+  },
+  "rotation": {
+    "notOnServer_one": "{{count}} mapa desta rotação não está neste servidor.",
+    "notOnServer_other": "{{count}} mapas desta rotação não estão neste servidor.",
+    "yourGameHas": "O teu jogo tem {{maps}}.",
+    "copyThem": "Copiá-los",
+    "notInYourGame_one": "Também não está no teu jogo:",
+    "notInYourGame_other": "Também não estão no teu jogo:",
+    "gameBananaPage": "Página no GameBanana",
+    "getMaps": "Obter mapas",
+    "getMapsNote": "encontra-os para este servidor.",
+    "added": "Adicionados do teu jogo para esta rotação:",
+    "remove": "Remover",
+    "removing": "A remover…",
+    "removed": "Removidos: {{maps}}."
+  },
+  "modeMaps": {
+    "notOnServer_one": "O modo {{mode}} está a correr, e {{count}} dos seus mapas não está neste servidor.",
+    "notOnServer_other": "O modo {{mode}} está a correr, e {{count}} dos seus mapas não estão neste servidor.",
+    "notOnServerBefore_one": "{{count}} dos mapas do modo {{mode}} não está neste servidor.",
+    "notOnServerBefore_other": "{{count}} dos mapas do modo {{mode}} não estão neste servidor.",
+    "copiedWhenSwitching": "São copiados para o servidor durante a mudança.",
+    "copyAfter": "Copia-os a partir da página «Modos» depois da mudança.",
+    "rotation": "A sua rotação está em Rotação e extras ›"
   }
 }

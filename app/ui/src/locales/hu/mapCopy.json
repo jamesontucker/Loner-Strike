@@ -72,5 +72,29 @@
   },
   "busy": {
     "copyingMap": "{{map}} másolása…"
+  },
+  "rotation": {
+    "notOnServer_one": "A rotáció {{count}} pályája nincs fent ezen a szerveren.",
+    "notOnServer_other": "A rotáció {{count}} pályája nincs fent ezen a szerveren.",
+    "yourGameHas": "A játékodban megvan: {{maps}}.",
+    "copyThem": "Másolás",
+    "notInYourGame_one": "A játékodban sincs meg:",
+    "notInYourGame_other": "A játékodban sincsenek meg:",
+    "gameBananaPage": "GameBanana-oldal",
+    "getMaps": "Pályák beszerzése",
+    "getMapsNote": "megkeresi őket ehhez a szerverhez.",
+    "added": "Hozzáadva a játékodból ehhez a rotációhoz:",
+    "remove": "Eltávolítás",
+    "removing": "Eltávolítás…",
+    "removed": "Eltávolítva: {{maps}}."
+  },
+  "modeMaps": {
+    "notOnServer_one": "Fut a(z) {{mode}} mód, és {{count}} pályája nincs fent ezen a szerveren.",
+    "notOnServer_other": "Fut a(z) {{mode}} mód, és {{count}} pályája nincs fent ezen a szerveren.",
+    "notOnServerBefore_one": "A(z) {{mode}} mód {{count}} pályája nincs fent ezen a szerveren.",
+    "notOnServerBefore_other": "A(z) {{mode}} mód {{count}} pályája nincs fent ezen a szerveren.",
+    "copiedWhenSwitching": "Váltáskor felmásolódnak a szerverre.",
+    "copyAfter": "A váltás után másold fel őket a „Módok” oldalról.",
+    "rotation": "A rotációja itt van: Rotáció és extrák ›"
   }
 }

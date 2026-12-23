@@ -5,8 +5,19 @@
     "bans": "Ban qilingan o‘yinchilar va IP’lar, mutlar",
     "rotation": "Kartalar sikli, har bir rejim rotatsiyasi va sevimli kartalar",
     "plugins": "«Modlar» sahifasida o‘zingiz qo‘shgan plaginlar",
+    "creations": "Studiyalardagi qurollar, klasslar, maxluqlar va to‘lqinlar (ular ishlatadigan modellar va ovozlar bilan), Rejimlar studiyasining graflari va rejim sozlamalari, Plaginlar studiyasining manba kodi va Skinlar studiyasining skinlari",
     "content": "Siz qo‘shgan kartalar, modellar va ovozlar, raund musiqasi va skinlar, GameBanana yuklanmalari. O‘yiningiz uchun o‘zingiz nusxalagan kartalar Valve’nikidan faqat shu yerdagi serverda solishtirish uchun Valve fayllari bo‘lsagina ajratiladi",
     "mods": "O‘rnatilgan rejimlar va qo‘shimchalar"
+  },
+  "toBuild": {
+    "title": "Qayta yig‘ilishi kerak bo‘lgan rejimlar",
+    "build": "Yig‘ish",
+    "building": "Yig‘ilmoqda…",
+    "built": "{{name}} rejimi yig‘ildi. Endi uni o‘ynash mumkin.",
+    "done": "Yig‘ildi",
+    "failed": "{{name}} rejimida avval tuzatilishi kerak bo‘lgan muammolar bor. Uni Rejimlar studiyasida oching.",
+    "studio": "Rejimlar studiyasida ochish",
+    "community": "Hamjamiyatni ochish"
   },
   "prefsNote": "Ilova ishga tushganda yangilanishlarni tekshirish, ilova yopilganda serverlarni ishlashda qoldirish, kirish va yordamchi bildirishnomalari. Telefondan kirish, qaysi o‘yin tanlangani yoki jildlar emas: ular shu kompyuterga tegishli.",
   "passwordsNote": "Konsol (RCON) paroli, kirish paroli, HLTV tomoshabin paroli, Discord webhooklari, sayt holati tunnel tokeni va sozlama fayllaridagi parollar (server.cfg faylidagi rcon_password va sv_password, users.ini faylidagi admin parollari). Ular shu yerda tanlagan parolingiz bilan qulflanadi va tiklashda so‘raladi.",

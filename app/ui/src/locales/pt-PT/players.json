@@ -35,7 +35,7 @@
   "banNote": {
     "lift": "Um admin ou o dono pode tirar o ban em «Moderação > Bans».",
     "liftYou": "Podes tirar o ban em «Moderação > Bans».",
-    "timed": "Um ban temporário também acaba se o jogo ou o servidor reiniciar."
+    "timedKept": "Mantém-se depois de reinícios e atualizações: o Loner-Strike volta a aplicá-lo enquanto estiver aberto."
   },
   "banning": "A dar ban…",
   "bringing": "A trazer…",

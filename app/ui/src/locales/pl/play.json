@@ -5,7 +5,11 @@
     "note": "Każdy tryb pamięta własne ustawienia. Na każdej karcie widać, jak dobrze <nowrap>grają w niego boty.</nowrap>",
     "getMore": "Pobierz więcej trybów",
     "pick": "Wybierz tryb",
-    "community": "Więcej trybów w Społeczności →"
+    "community": "Więcej trybów w Społeczności →",
+    "search": "Szukaj trybów",
+    "recent": "Ostatnio grane",
+    "all": "Wszystkie tryby",
+    "noMatch": "Żaden tryb nie pasuje do „{{q}}”."
   },
   "launch": {
     "opening": "Otwieranie {{game}}…",
@@ -17,8 +21,7 @@
     "restarting": "Ponowne uruchamianie {{game}}…",
     "restartingOn": "Ponowne uruchamianie {{game}} na {{map}}…",
     "startAgain": "Wciąż się nie otworzył? Uruchom ponownie",
-    "restartPlayMode": "Uruchom ponownie {{game}} i graj: {{mode}} na {{map}}",
-    "restartPlay": "Uruchom ponownie {{game}} i graj na {{map}}",
+    "restartAndPlay": "Restartuj i graj",
     "playMode": "Graj: {{mode}} na {{map}}",
     "play": "Graj na {{map}}",
     "restartingShort": "Restartowanie…",
@@ -43,14 +46,10 @@
   "start": {
     "title": "Zacznij grę",
     "openOnComputer": "{{game}} jest otwarty na komputerze. Zacznij tam grę z menu Nowa gra albo zamknij go i zacznij tutaj.",
-    "openNotHosting": "{{game}} jest otwarty, ale nie hostuje gry. Wybierz wszystko tutaj, a Loner-Strike uruchomi go ponownie w twojej grze, albo zacznij z menu Nowa gra.",
-    "intro": "Wybierz tryb, mapę i boty. Loner-Strike sam uruchomi grę i się połączy.",
     "openMods": "Otwórz Mody",
     "stuck": "Wciąż się nie łączy? Napraw to w Modach.",
-    "fineTune": "Dopracuj szczegóły w <bots>Botach</bots>, <rules>Zasadach</rules> albo <addons>Dodatkach</addons> i zmieniaj wszystko później, tutaj albo pod F3 w grze.",
-    "or": "Albo",
-    "openingLower": "otwieranie {{game}}…",
-    "openMenu": "otwórz {{game}} w menu głównym"
+    "more": "Więcej: <bots>Boty</bots>, <rules>Zasady</rules>, <addons>Dodatki</addons>",
+    "openMainMenu": "Otwórz menu główne"
   },
   "field": {
     "mode": "Tryb",
@@ -58,21 +57,16 @@
     "modesFailed": "Nie udało się wczytać trybów",
     "retry": "Ponów",
     "loadingModes": "Wczytywanie trybów…",
-    "modeInfo": "Tryb, w którym startuje gra. Każdy tryb pamięta własne ustawienia, a po wejściu możesz go zmienić.",
     "map": "Mapa",
-    "mapInfo": "Najpierw ostatnio grane i ulubione mapy, potem mapy zrobione pod ten tryb. Otwórz listę i pisz, żeby szukać.",
     "timeLimit": "Limit czasu",
-    "timeLimitInfo": "Ile trwa mapa przed następną. „Brak”: mapa trwa, dopóki jej nie zmienisz.",
     "asMode": "Jak w trybie",
     "none": "Brak",
     "noBots": "Brak",
     "minutes": "{{n}} min",
     "friendlyFire": "Friendly fire",
-    "friendlyFireInfo": "Włączony: kule i granaty ranią twoją drużynę.",
     "off": "Wył.",
     "on": "Wł.",
     "bots": "Boty",
-    "botsInfo": "Ile botów gra. Każdy zajmuje slot, więc zostaw miejsce dla znajomych.",
     "difficulty": "Poziom trudności botów",
     "difficultyInfo": "Jak mądre są boty: jak dużo widzą, jaką mają taktykę, jak ruszają się drużynowo. Aim i refleks zależą od stylu botów. Trudny pasuje do większości stylów.",
     "level": {
@@ -82,11 +76,25 @@
       "expert": "Ekspert"
     },
     "style": "Styl botów",
-    "styleInfo": "Jak boty celują, reagują i się zachowują: od nowicjuszy po podejrzanie dobrych. Mieszane lobby daje każdemu botowi własny poziom, jak na prawdziwym serwerze."
+    "styleGroup": {
+      "1": "Na luzie",
+      "2": "Jak na prawdziwym serwerze",
+      "3": "Dobrzy gracze",
+      "4": "Bardzo trudne"
+    },
+    "botsSame": "Tak samo jak na stronie <bots>Boty</bots> · zmiany zadziałają, gdy zaczniesz grę"
+  },
+  "rules": {
+    "line": "Zasady: {{time}}, {{fire}}",
+    "asMode": "limit czasu trybu",
+    "noLimit": "bez limitu czasu",
+    "fireOn": "friendly fire wł.",
+    "fireOff": "friendly fire wył."
   },
   "jump": {
     "title": "Wskakuj od razu",
-    "note": "Startuje od razu z ustawieniami powyżej."
+    "note": "Startuje od razu z ustawieniami powyżej.",
+    "noneForMode": "Brak jeszcze map dla trybu {{mode}}. <link>Pobierz mapy</link> zrobione pod niego."
   },
   "live": {
     "changingMap": "Zmiana mapy na {{map}}…",
@@ -98,9 +106,14 @@
     "playIt": "Graj",
     "loadingPreset": "Wczytywanie presetu „{{name}}”…",
     "gameMode": "Tryb gry",
+    "switchMode": "Zmień tryb…",
     "reloads": "Przełączenie wczytuje mapę od nowa.",
     "changeMapAsk": "Zmienić mapę na {{map}}? Wszyscy grający zostaną na nią przeniesieni.",
-    "changeMap": "Zmień mapę"
+    "changeMap": "Zmień mapę",
+    "keyOverlay": "W grze {{key}} otwiera nakładkę: boty, rozkazy, runda i mapy bez wychodzenia z gry. <link>Ustawienia › Nakładka</link>",
+    "keyMenu": "W grze {{key}} otwiera menu Loner-Strike w grze. <link>Ustawienia › Nakładka</link>",
+    "keyTaken": "{{key}} już robi „{{cmd}}” w twojej grze, więc nakładka nie ma jeszcze klawisza: <link>wybierz inny w „Ustawienia › Nakładka”</link>.",
+    "keyOff": "Klawisz nakładki jest wyłączony: wpisz /overlay w grze albo <link>włącz klawisz w „Ustawienia › Nakładka”</link>."
   },
   "maps": {
     "recent": "Ostatnio grane",
@@ -110,14 +123,20 @@
     "forThisMode": "Mapy do tego trybu",
     "search": "Szukaj map",
     "label": "Mapy",
-    "noMatchGetMore": "Żadna mapa nie pasuje. Znajdź więcej w <link>Pobierz więcej</link>.",
+    "noMatchGetMore": "Żadna mapa nie pasuje. Znajdź więcej w <link>„Pobierz mapy”</link>.",
     "favorite": "ulubiona",
-    "recentShort": "Ostatnie"
+    "recentShort": "Ostatnie",
+    "otherMaps": "Inne mapy",
+    "showAll": "Pokaż wszystkie mapy",
+    "includeZm": "Pokaż też stare mapy zm_ escape",
+    "zmEscapeTag": "zm_ escape",
+    "notForModeTry": "Mapa {{map}} nie jest zrobiona pod tryb {{mode}}, więc może się na niej słabo grać. Spróbuj mapy <pick>{{other}}</pick>.",
+    "notForModeGet": "Mapa {{map}} nie jest zrobiona pod tryb {{mode}}, więc może się na niej słabo grać. <link>Pobierz mapy</link> zrobione pod niego."
   },
   "switch": {
     "noFavorites": "Nie masz jeszcze ulubionych map. Oznacz je gwiazdką na <link>stronie Mapy</link>.",
     "noRecent": "Nie grano jeszcze na żadnej mapie.",
-    "noMaps": "Nie masz jeszcze map. Pobierz je w <link>Pobierz więcej</link>.",
+    "noMaps": "Nie masz jeszcze map. Pobierz je w <link>„Pobierz mapy”</link>.",
     "label": "Graj: {{mode}}",
     "same": "Grasz już w ten tryb. Wybierz mapę, na którą chcesz zmienić.",
     "pick": "Wybierz mapę, na której zagrasz. Tryb pamięta własne ustawienia.",

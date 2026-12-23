@@ -1,0 +1,328 @@
+{
+  "title": "Co-op",
+  "kicker": "Co-op · bạn bè trong clan này",
+  "sub": "Bạn bè chơi trong clan của bạn bằng chính họ, từ Loner-Strike của họ. App của bạn giữ Career và lo phần quản lý; app của họ kết nối thẳng tới app của bạn, không qua server của ai cả.",
+  "friendsCount_other": "{{count}} người bạn, còn {{seats}} chỗ",
+  "loading": "Đang tải…",
+  "saving": "Đang lưu…",
+  "unreachable": "Loner-Strike không phản hồi. Thử lại.",
+  "tryAgain": "Thử lại",
+  "trying": "Đang thử…",
+  "turnOn": "Bật co-op",
+  "turnOff": "Tắt co-op",
+  "offAsk_other": "Tắt co-op? Cả {{count}} người bạn mất quyền truy cập ngay lập tức. Người chơi của họ vẫn ở trong đội hình dưới dạng bot.",
+  "th": {
+    "friend": "Bạn bè",
+    "playsAs": "Chơi trong vai",
+    "role": "Vai trò",
+    "status": "Trạng thái"
+  },
+  "joinedWhen": "đã vào {{when}}",
+  "makingPlayer": "(tạo người chơi khi vào)",
+  "bench": "dự bị",
+  "officer": {
+    "kicker": "Phó clan",
+    "sub": "Khi {{host}} vắng mặt, bạn có thể bắt đầu kiểm tra sẵn sàng và xếp năm người. App của {{host}} vẫn phải đang bật.",
+    "in5": "Một trong năm người",
+    "other": "Đổi với",
+    "swap": "Đổi",
+    "hostSub": "Phó clan có thể bắt đầu kiểm tra sẵn sàng và đổi người trong năm người khi bạn vắng mặt. App của bạn vẫn phải đang bật."
+  },
+  "online": "Online",
+  "seen": "thấy lần cuối {{when}}",
+  "app": "app {{version}}",
+  "noSteam": "không có SteamID: chơi dưới dạng bot",
+  "never": "chưa bao giờ",
+  "justNow": "vừa xong",
+  "minutesAgo_other": "{{count}} phút trước",
+  "hoursAgo_other": "{{count}} giờ trước",
+  "noFriends": "Chưa có ai. Tạo một lời mời cho mỗi người bạn.",
+  "removeNote": "“Gỡ” lấy lại khóa của họ ngay lập tức: app của họ không còn thấy Career này nữa. Bạn chọn giữ người chơi của họ thành bot của bạn, hay cho đi luôn.",
+  "remove": {
+    "btn": "Gỡ…",
+    "ask": "Gỡ {{name}} khỏi clan? Quyền truy cập của họ chấm dứt ngay. Giữ người chơi của họ trong đội hình dưới dạng bot?",
+    "keepBot": "Gỡ, giữ thành bot",
+    "goneAsk": "Gỡ {{name}} và cho người chơi của họ đi luôn?",
+    "gone": "Gỡ, cho người chơi đi"
+  },
+  "invite": {
+    "title": "Mời một người bạn",
+    "sub": "Mỗi người bạn một mã: dùng được một lần, trong một ngày. Mã chứa địa chỉ app của bạn, dấu vân tay chứng chỉ của nó và một mã bí mật dùng một lần.",
+    "make": "Tạo lời mời",
+    "making": "Đang tạo lời mời…",
+    "copyMessage": "Sao chép tin nhắn",
+    "copyCode": "Sao chép mã",
+    "copied": "Đã sao chép.",
+    "copyFailed": "Không sao chép được. Tự chọn mã và sao chép.",
+    "done": "Xong",
+    "howTheyUse": "Họ dán mã vào Loner-Strike của họ: Career, Clan bạn đang chơi, Vào clan của bạn bè. Họ chỉ thấy Career này: không bao giờ thấy file, cài đặt, các Career khác hay server của bạn.",
+    "pending": "Lời mời chưa dùng",
+    "expires_other": "hết hạn sau {{count}} giờ",
+    "notUsed": "Đang chờ bạn của bạn dán mã.",
+    "cancel": "Hủy lời mời",
+    "full": "Một clan co-op có tối đa năm người: bạn và bốn người bạn."
+  },
+  "inviteMessage": "Vào clan {{clan}} trong Career Loner-Strike của tôi nhé! Trong Loner-Strike: Career, Clan bạn đang chơi, Vào clan của bạn bè, rồi dán mã này (dùng được một lần, trong một ngày):\n{{code}}",
+  "reach": {
+    "title": "Bạn bè kết nối tới bạn thế nào",
+    "sub": "Giống các cách trong “Chơi với bạn bè”: mạng này, Trực tiếp (router của bạn mở cổng), tunnel playit.gg, hoặc mạng LAN ảo (Tailscale, ZeroTier, Radmin, Hamachi).",
+    "addresses": "Các địa chỉ bạn bè dùng để kết nối tới máy tính này (cách nhau bằng dấu phẩy)",
+    "save": "Lưu địa chỉ",
+    "openPorts": "Mở cổng trên router của tôi",
+    "opening": "Đang hỏi router…",
+    "opened": "Router của bạn đã mở cổng. Bạn bè kết nối tới bạn qua {{address}}.",
+    "check": "Kiểm tra kết nối",
+    "checking": "Đang kiểm tra…",
+    "reachable": "Kết nối được",
+    "notReachable": "không kết nối được từ đây (router có thể không hỗ trợ loopback: nhờ một người bạn thử)",
+    "none": "Thêm một địa chỉ trước.",
+    "ports": "Cổng: kết nối co-op TCP {{link}}, game của đêm đấu UDP {{game}}.",
+    "allGood": "Bạn bè kết nối tới bạn được qua {{address}}.",
+    "details": "Chi tiết mạng",
+    "help": "Họ chưa kết nối tới bạn được: cách sửa"
+  },
+  "set": {
+    "title": "Đêm co-op",
+    "botTag": "Hiện “BOT” trên bảng điểm cho bot (tắt: ping trông như thật)",
+    "balance": "Đường sức mạnh đối thủ tính cả người thật",
+    "binding": "Vote chọn chiến thuật có tính quyết định (không bao giờ với tiền, đội hình hay kick)",
+    "spectators": "Người khác được xem các đêm co-op",
+    "wait": "Thời gian chờ kiểm tra sẵn sàng (phút)",
+    "port": "Cổng server đêm đấu (UDP)",
+    "gameAddress": "Địa chỉ game cho bạn bè (khi không phải địa chỉ của bạn với cổng đó)",
+    "gameAddressHint": "VD: một tunnel UDP playit: 147.185.221.10:41234",
+    "cap": "Giới hạn đội hình khi co-op: {{count}} (tối đa năm người thật và đủ năm bot)."
+  },
+  "bal": {
+    "title": "Cân bằng",
+    "why": "Vì sao giải này khó hơn: đội hình của bạn có {{people}} người thật, nên các clan mới vào mạnh hơn {{shift}} điểm. Chỉ thay đổi giữa các mùa giải, không bao giờ trong mùa.",
+    "none": "Đội hình của bạn có {{people}} người thật. Đường sức mạnh đối thủ sẽ tính đến họ từ mùa sau (không bao giờ trong mùa).",
+    "measured": "Đo được {{level}} (khoảng {{lo}}-{{hi}}).",
+    "startUp": "Bắt đầu cao hơn một hạng",
+    "startUpAsk": "Bắt đầu ở Main thay vì Open? Các đêm chưa đánh của mùa Open sẽ được thay bằng của Main. Chỉ trước trận giải đầu tiên.",
+    "startedUp": "Clan này đã bắt đầu cao hơn một hạng."
+  },
+  "s2": {
+    "title": "Vote và góp ý",
+    "about": "Vote về",
+    "aboutHint": "Mở màn bên T trên de_dust2",
+    "options": "Lựa chọn (cách nhau bằng dấu phẩy)",
+    "optionsHint": "Long, chia mid, rush B",
+    "open": "Mở vote",
+    "pick": "Chọn {{option}}",
+    "picked": "Đã chọn: {{option}}",
+    "suggestions": "Góp ý",
+    "take": "Nhận",
+    "not": "Để sau",
+    "why": "Lý do (họ sẽ thấy)",
+    "taken": "đã nhận",
+    "notTaken": "không nhận",
+    "offnights": "Đêm tập của bạn bè",
+    "offAim": "{{name}}: {{minutes}} phút luyện aim (tuần {{week}})",
+    "offPickup": "{{name}}: một trận pickup {{minutes}} phút (tuần {{week}})",
+    "kind": {
+      "sign": "tuyển ai đó",
+      "rest": "một đêm nghỉ",
+      "scrim": "dời một trận scrim",
+      "other": "khác"
+    }
+  },
+  "tonight": {
+    "title": "Co-op đêm nay",
+    "noneInFive": "Co-op: không người bạn nào có trong năm người đêm nay. Nếu người chơi của họ được xếp vào, họ chơi dưới dạng bot.",
+    "startSub_other": "{{count}} người bạn có trong năm người đêm nay. Bắt đầu kiểm tra sẵn sàng: app của họ sẽ báo cho họ.",
+    "startReady": "Bắt đầu kiểm tra sẵn sàng",
+    "host": "bạn, chủ phòng",
+    "ready": "Sẵn sàng",
+    "cant": "Tối nay không được",
+    "noAnswer": "Chưa trả lời",
+    "offline": "app offline từ {{when}}",
+    "missing_other": "{{name}} và những người khác chưa tới. Đổi người vào?",
+    "missingSub": "Mở phần đổi người bình thường ở trang “Đội”. Hoặc chờ họ.",
+    "swap": "Đổi…",
+    "wait": "Chờ thêm 5 phút",
+    "cancel": "Hủy đêm này",
+    "start": "Bắt đầu đêm co-op ({{ready}}/{{count}} sẵn sàng)",
+    "starting": "Đang khởi động server đêm đấu…",
+    "startNote": "Đêm đấu chạy trên server ẩn; game của bạn vào đó, cùng với những người bạn đã trả lời “Sẵn sàng”. Ai chưa sẵn sàng sẽ chơi dưới dạng bot.",
+    "running": "Đêm co-op đang diễn ra. Game của bạn vào server đêm đấu; bạn bè vào từ app của họ.",
+    "rejoin": "Vào đêm đấu",
+    "rejoinNote": "Game của bạn bị crash hoặc chưa vào được? Vào lại đêm đấu. Một bot chơi thay chỗ bạn cho đến khi bạn quay lại.",
+    "said": "{{name}} trả lời: {{answer}}"
+  },
+  "you": "Bạn",
+  "pos": {
+    "entry": "Entry",
+    "awp": "AWPer",
+    "support": "Support",
+    "lurk": "Lurker",
+    "anchor": "Anchor"
+  },
+  "games": {
+    "cstrike": "Counter-Strike 1.6",
+    "czero": "Condition Zero"
+  },
+  "joined": {
+    "kicker": "Co-op",
+    "title": "Clan bạn đang chơi",
+    "none": "Chưa có. Khi một người bạn gửi lời mời co-op, dán nó vào bên dưới.",
+    "hosted": "Career của {{host}}",
+    "next": "tiếp theo: gặp {{vs}}",
+    "open": "Mở"
+  },
+  "join": {
+    "paste": "Vào clan của bạn bè: dán lời mời của họ",
+    "peek": "{{clan}}, Career của {{host}} ({{game}}).",
+    "name": "Tên của bạn trong clan của họ",
+    "nameHint": "lấy từ tên Steam của bạn",
+    "btn": "Vào clan",
+    "joining": "Đang vào…",
+    "done": "Bạn đã vào {{clan}}. Tiếp theo, tạo người chơi của bạn.",
+    "note": "Tên và SteamID của bạn được gửi tới app của bạn bè (để server đêm đấu của họ nhận ra bạn), ngoài ra không gì khác."
+  },
+  "back": "‹ Các Career",
+  "head": {
+    "when": "Career của {{host}} · {{season}} {{year}}, tuần {{week}}",
+    "hosted": "Career của {{host}}",
+    "connected": "Đã kết nối với app của {{host}}",
+    "offline": "Chủ phòng offline"
+  },
+  "offline": {
+    "title": "Chủ phòng offline: không kết nối được tới Loner-Strike của {{host}}",
+    "refused": "App của chủ phòng đã từ chối",
+    "asOf": "Kết nối lần cuối: {{when}}. Không có chủ phòng thì không gì chạy được; tạm giữ ở đây: giờ của đêm tới (để nhắc) và thẻ của chính bạn.",
+    "next": "Tiếp theo: gặp {{vs}} trên map {{map}}"
+  },
+  "tabs": {
+    "team": "Đội",
+    "league": "Giải đấu",
+    "locker": "Phòng thay đồ",
+    "me": "Người chơi của tôi",
+    "scrapbook": "Bảng điểm"
+  },
+  "person": "Người thật",
+  "bot": "Bot",
+  "captain": "Đội trưởng",
+  "coachHost": "Huấn luyện viên, xem từ bên ngoài",
+  "thatsYou": "Là bạn đấy",
+  "benchTitle": "Dự bị",
+  "teamNote": "Bạn thấy đội, giải đấu và Phòng thay đồ. Đội hình, thử việc, tiền và cài đặt là của {{host}}.",
+  "league": {
+    "clan": "Clan",
+    "played": "Tr",
+    "won": "T",
+    "lost": "B",
+    "diff": "+/-",
+    "none": "Chưa có mùa giải nào.",
+    "next": "Tiếp theo: gặp {{vs}} trên map {{map}}",
+    "results": "Các đêm gần đây",
+    "result": "gặp {{vs}} trên map {{map}}: {{us}}-{{them}}",
+    "mine": "bạn {{k}}-{{d}}"
+  },
+  "mvp": "MVP",
+  "locker": {
+    "say": "Nói gì đó trong {{chan}}…",
+    "send": "Gửi",
+    "makeFirst": "Tạo người chơi của bạn trước để nói chuyện trong #clan.",
+    "note": "Các quyết định của clan vẫn do {{host}}, đội trưởng, đưa ra."
+  },
+  "me": {
+    "kicker": "Người chơi của tôi",
+    "nights_other": "{{count}} đêm bạn tự chơi: {{k}} kill, {{d}} lần chết.",
+    "whenBots": "Khi bot chơi một đêm thay bạn",
+    "drift": "Từ điểm lúc tạo, nhích dần theo những gì bạn thật sự làm trong các đêm (▲ lối chơi của bạn kéo nó lên). Trong các đêm bạn chơi, chỉ số của bạn đến từ những gì bạn làm."
+  },
+  "make": {
+    "kicker": "Người chơi của bạn",
+    "title": "Tạo người chơi của bạn",
+    "editKicker": "Ngoại hình người chơi của bạn",
+    "editTitle": "Tên, vị trí và ngoại hình",
+    "name": "Tên",
+    "country": "Quốc gia",
+    "age": "Tuổi",
+    "pos": "Vị trí",
+    "gun": "Súng",
+    "bio": "Tiểu sử",
+    "points": "Điểm còn lại: {{left}} (tối đa {{cap}})",
+    "note": "Những điểm này chỉ dùng khi bot chơi một đêm thay bạn. Trong các đêm bạn chơi, chỉ số là của chính bạn.",
+    "btn": "Tạo người chơi của tôi",
+    "save": "Lưu",
+    "full": "Đội hình của clan đã đầy. Nhờ chủ phòng dọn chỗ."
+  },
+  "ready": {
+    "title": "Kiểm tra sẵn sàng: gặp {{vs}} trên map {{map}}",
+    "inFive": "Bạn chơi {{pos}}",
+    "bench": "Tối nay bạn ngồi dự bị",
+    "count": "{{ready}}/{{count}} đã trả lời sẵn sàng",
+    "ready": "Sẵn sàng",
+    "cant": "Tối nay không được",
+    "serverUp": "Đêm đấu đang diễn ra: gặp {{vs}}. Vào ngay.",
+    "join": "Vào đêm đấu"
+  },
+  "avail": {
+    "ask": "gặp {{vs}}, {{when}}: bạn tới được không?",
+    "yes": "Được",
+    "maybe": "Có thể",
+    "no": "Không"
+  },
+  "steam": {
+    "note": "App của chủ phòng không biết SteamID của bạn, nên người chơi của bạn là bot trong các đêm co-op. Gửi nó từ Steam trên máy tính này (Steam phải đang chạy). Có hiệu lực từ đêm tới.",
+    "send": "Gửi SteamID của tôi",
+    "sent": "Đã gửi. Từ đêm tới, bạn tự chơi người chơi của mình."
+  },
+  "play": {
+    "joining": "Đang mở game và vào server…",
+    "restartAsk": "Game của bạn đang mở và không thể bảo nó vào server này. Đóng nó rồi vào?",
+    "restart": "Đóng và vào"
+  },
+  "leave": {
+    "btn": "Rời clan…",
+    "ask": "Rời {{clan}}? Người chơi của bạn ở lại với họ dưới dạng bot; bạn giữ một bản sao người chơi của mình và mục trong Đại sảnh danh vọng.",
+    "done": "Bạn đã rời clan."
+  },
+  "s2f": {
+    "kicker": "Vote, góp ý, đêm tập",
+    "binding": "có tính quyết định",
+    "suggest": "Góp ý với đội trưởng",
+    "suggestHint": "VD: tuyển tay AWPer bên #pickup",
+    "send": "Gửi",
+    "waiting": "đang chờ trả lời",
+    "offnight": "Đêm tập (còn {{left}} trong tuần này)",
+    "aim": "Luyện aim",
+    "pickup": "Trận pickup",
+    "minutes": "Phút",
+    "hits": "% trúng",
+    "kills": "Kill",
+    "deaths": "Chết",
+    "sendOff": "Gửi"
+  },
+  "hall": {
+    "title": "Đại sảnh danh vọng: clan co-op",
+    "people_other": "{{count}} người",
+    "record": "{{w}}-{{l}} trong các trận giải",
+    "playedIn": "đã chơi trong (Career của {{host}})"
+  },
+  "ov": {
+    "vs": "gặp {{vs}}",
+    "score": "Round {{round}}/{{max}}: {{us}} - {{them}}"
+  },
+  "scrap": {
+    "none": "Chưa có đêm co-op nào có thẻ bảng điểm.",
+    "alt": "Bảng điểm cuối trận gặp {{vs}} trên map {{map}}",
+    "mine": "bạn {{k}}-{{d}}, {{adr}} sát thương mỗi round, rating {{rating}}"
+  },
+  "setWhy": {
+    "botTag": "Bật: bot hiện chữ BOT. Tắt (khuyên dùng): bot có ping trông như thật, như một bảng điểm thật.",
+    "balance": "Khuyên dùng. Có thêm người thật trong năm người thì clan mạnh hơn, nên các clan mới trong giải vào mạnh hơn một chút. Chỉ thay đổi giữa các mùa.",
+    "binding": "Tắt (khuyên dùng): vote chiến thuật chỉ là gợi ý và bạn chọn. Bật: vote quyết định. Không bao giờ áp dụng với tiền, đội hình hay kick.",
+    "spectators": "Cho những người không chơi xem đêm co-op trên server của nó."
+  },
+  "joinLink": "Vào clan của bạn bè ›",
+  "talked": {
+    "kicker": "Bot nhớ gì từ những điều bạn nói",
+    "text": "Lời hứa, chiến thuật, lời nhờ và những lần cãi nhau ở #clan. Bot nhắc lại chúng trong trận. Chúng chỉ của riêng bạn và nằm trên máy tính của chủ phòng.",
+    "forgetOne": "Quên",
+    "forgetAll": "Quên hết",
+    "forgetting": "Đang quên…"
+  }
+}

@@ -34,7 +34,7 @@
   "banNote": {
     "lift": "Bir Admin ya da sunucu sahibi bunu \"Moderasyon > Banlar\" altından kaldırabilir.",
     "liftYou": "Bunu \"Moderasyon > Banlar\" altından kaldırabilirsin.",
-    "timed": "Süreli ban, oyun ya da sunucu yeniden başlarsa da biter."
+    "timedKept": "Yeniden başlatmalarda ve güncellemelerde de sürer: Loner-Strike açık olduğu sürece onu geri koyar."
   },
   "banning": "Banlanıyor…",
   "bringing": "Getiriliyor…",

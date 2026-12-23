@@ -109,24 +109,30 @@
   },
   "botCommands": {
     "title": "Botlara neler söyleyebilirsin",
-    "note": "\"Botlar sohbette cevap verir\" ayarı açıkken takım sohbetinde bunlara yakın her ifade işe yarar. Sadece bir bota sormak için mesaja onun adıyla başla. Her bot kişiliğine göre karar verir: bir lurker çağrıyı duymazdan gelebilir, parası bol olan sana o AWP'yi alabilir ve çoğu zaman biri cevap verir.",
+    "note": "\"Botlar sohbette cevap verir\" ayarı açıkken takım sohbetinde bunlara yakın her ifade işe yarar. Sadece bir bota sormak için mesaja onun adıyla başla. Birkaç kişi varken adı geçen bot en son sorana kulak verir, geri kalan botlar herkese eşit paylaştırılır. Her bot kişiliğine göre karar verir: bir lurker çağrıyı duymazdan gelebilir, parası bol olan sana o AWP'yi alabilir ve çoğu zaman biri cevap verir.",
     "group": {
       "moving": "Hareket",
+      "time": "Ne kadar süre",
+      "teamwork": "Takım oyunu",
       "buying": "Satın alma",
       "grenades": "El bombaları",
       "callouts": "Callout'lar",
       "bomb": "Bomba",
       "questions": "Sorular",
+      "games": "Oyunlar",
       "fun": "Sırf eğlence"
     },
     "lines": {
-      "moving": "b'ye gidin, a rush, a'ya bölün, herkes orta, b yavaş, b fake, geri çekilin, arkayı kollayın, beni takip et, beni trade'le, buraya gel, burada bekle, boşver",
-      "buying": "eko, force, full buy, biri bana awp alsın, ak at bana, bombayı bana ver",
-      "grenades": "bana flaş at, long'a flaş, ortaya sis, bombala onları",
+      "moving": "beni takip et, b'ye git, a rush, rotate, b yavaş, b fake, geri çekil, arkayı kolla, buraya gel, burada bekle, ben deyince gir, sessiz ol, dağılın, önce sen gir, yolumdan çekil, boşver",
+      "time": "2 dakika b'yi tut, bomba kurulana kadar, raunt bitene kadar, dur diyene kadar",
+      "teamwork": "beni trade'le, beni boostla, kurarken beni koru, peek atma beni bekle, şu kapıyı kolla, ateş etme, adamın canı az, Nap'i koru, clutch'ı bana bırak",
+      "buying": "eko, force, full buy, biri bana awp alsın, ak at bana, yelek al, şu silahı al, tabancana geç, silahını sakla",
+      "grenades": "bana flaş at, bölgeye flaş atar mısınız, ortaya sis, flaş alın, tünele gelince b'ye flaş",
       "callouts": "long'da iki, ortada awp, hepsi b'de, bomba b'de, short'ta bir, canı az",
-      "bomb": "b'ye kur, buraya kur, git çöz, bomba nerede",
+      "bomb": "b'ye kur, daha kurma, bombayı bana ver, bombayı koru, git çöz, bomba nerede",
       "questions": "para?, ne silah?, can?, kaç leş?, zırh var mı?, kaç kişi kaldı?, neredeler?, neredesin?, awp kimde?, eko mu yapıyorlar?",
-      "fun": "zıpla, eğil kalk, duvara spray at"
+      "games": "strat ruleti, kırmızı ışık yeşil ışık, simon diyor ki zıpla, benle bıçak kapışması, b'ye yarışalım, saklambaç, sonraki raunt sadece tabanca",
+      "fun": "beni taklit et, çılgın bi şey yap, conga dansı, korumam olun, havaya sık, silahını at, disko, dans et, bana laf sok, duvara spray at"
     }
   },
   "docs": {
@@ -266,6 +272,7 @@
     "notWorking": "Çalışmıyor: {{reason}}",
     "silentMac": "Mikrofondan ses gelmiyor. Sistem Ayarları > Gizlilik ve Güvenlik > Mikrofon'da Loner-Strike'a izin ver, sonra bunu kapatıp yeniden aç.",
     "silentWindows": "Mikrofondan ses gelmiyor. Sessizde olmadığını ve Windows'un uygulamaların kullanmasına izin verdiğini kontrol et (Ayarlar > Gizlilik > Mikrofon).",
+    "noMic": "Bu bilgisayarda mikrofon bulunamadı. Bir mikrofon (ya da kulaklık) tak, sonra bunu kapatıp yeniden aç. O zamana kadar emirlerini botlara yazarak ver.",
     "unsupported": "Mikrofonla sesli komutlar Windows ve Mac uygulamalarında çalışır.",
     "noProgram": "Bu Loner-Strike kopyasında ses programı yok. Uygulamayı yeniden kurmak bunu düzeltmeli.",
     "key": "Bas konuş tuşu",
@@ -287,7 +294,8 @@
     "askFirst": "Bot sesli komutları açılsın mı? \"Oyna\" sayfasından bir oyun host ederken Loner-Strike mikrofonunu dinler ve söylediklerini bu bilgisayarda yazıya çevirir. Hiçbir ses saklanmaz ya da bir yere gönderilmez ve sadece senin sesin anlaşılır.",
     "askFirstPtt": "Bas konuş, userconfig.cfg dosyana bir tuş ataması ekler.",
     "askInstall": "Önce konuşma modelleri gerekiyor ({{size}}); bu bilgisayara bir kez kurulur ve sunucularının sesli komutlarıyla paylaşılır.",
-    "turnOn": "Aç"
+    "turnOn": "Aç",
+    "languageAndModel": "Dil ve konuşma tanıma modeli"
   },
   "voiceChoice": {
     "language": "Konuştuğun dil",
@@ -300,9 +308,11 @@
     "baseInfo": "Hızlı: çoğu bilgisayarda kısa bir cümleyi bir saniyeden çok daha kısa sürede anlar ve indirmesi daha küçüktür. Çoğu oyuncu için doğru seçim.",
     "smallInfo": "Daha isabetli, özellikle arkada oyun sesi varken ve Base'in sık yanıldığı dillerde, ama yaklaşık üç kat daha yavaş ve indirmesi daha büyük. Güçlü bilgisayarlar için.",
     "smallSlow": "Bu bilgisayarda Small her cümleyi anlamak için birkaç saniye harcayabilir. Base daha hızlı.",
-    "recommended": "Bu PC için önerilen",
+    "recommended": "Bu bilgisayar için önerilen",
     "downloaded": "İndirildi",
-    "notDownloaded": "Seçince iner"
+    "notDownloaded": "Seçince iner",
+    "baseShort": "Hızlı, çoğu oyuncuya uygun",
+    "smallShort": "Daha isabetli, yaklaşık üç kat yavaş"
   },
   "files": {
     "parts_other": "{{count}} parça",
@@ -397,6 +407,7 @@
     "stopRecPlain": "Kaydı durdur",
     "record": "Demo kaydet",
     "more2": "Daha fazla",
+    "controls": "Oyun kontrolleri",
     "chooseMap": "Bir harita seç",
     "changeMapBtn": "Harita değiştir",
     "cancel": "İptal",
@@ -420,6 +431,8 @@
       "8": "Video oyunu müzikleri, 2003'ten beri yayında",
       "9": "2000'lerin hitleri",
       "10": "Korn'dan Linkin Park'a nu metal",
+      "11": "Paris'in hip-hop radyosu Generations'tan 2000'ler rap ve R&B",
+      "12": "90'lar ve 2000'lerden nostaljik R&B",
       "13": "Ambient ve downtempo",
       "14": "Ritimsiz ambient dokular",
       "15": "Enstrümantal hip-hop ve future soul",

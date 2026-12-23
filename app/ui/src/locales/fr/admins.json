@@ -96,7 +96,7 @@
     "couldntLoadTheBans": "Impossible de charger les bans."
   },
   "useBanAsk": {
-    "aTimedBanAlsoEnds": " Un ban temporaire prend aussi fin si le serveur redémarre.",
+    "timedBanKept": " Il tient malgré les redémarrages et les mises à jour : Loner-Strike le remet en place tant qu'il est ouvert.",
     "ban": "Bannir",
     "banned": "Banni",
     "banForMinutes_one": "Bannir {{player}} pendant {{count}} minute ? Kick immédiat si la personne est en jeu.",
@@ -124,13 +124,22 @@
     "unban": "Débannir",
     "unbanning": "Débannissement…",
     "unban2": "Débannir {{player}} ?",
-    "nobodyIsBannedForGood": "Personne n'est banni définitivement.",
-    "bansForASetTime": "Les bans temporaires durent jusqu'à leur expiration ou jusqu'au redémarrage du serveur, ils ne sont donc pas listés ici. Pour en lever un plus tôt, redémarre le jeu ou le serveur.",
+    "nobodyIsBanned": "Personne n'est banni.",
+    "timedBansListed": "Les bans temporaires affichent le temps restant. Un redémarrage, une mise à jour ou un crash n'y met pas fin : Loner-Strike les remet en place tant qu'il est ouvert.",
+    "leftMinutes_one": "{{count}} min restante",
+    "leftMinutes_other": "{{count}} min restantes",
+    "leftHours_one": "{{count}} h restante",
+    "leftHours_other": "{{count}} h restantes",
+    "leftDays_one": "{{count}} jour restant",
+    "leftDays_other": "{{count}} jours restants",
+    "byName": " · par {{name}}",
     "moderatorsBanForUpTo": " Les modérateurs bannissent jusqu'à une semaine ; un admin ou le propriétaire lève les bans définitifs.",
     "unbanned": "Débanni"
   },
   "playerHistory": {
     "playerHistory": "Historique des joueurs",
+    "bannedLeft": "Banni · {{left}}",
+    "unbanFirst": "Débannis d'abord ce joueur pour lui donner un rôle.",
     "everyoneWhosJoinedNewestFirst": "Tous ceux qui ont rejoint, les plus récents d'abord.",
     "everyoneWhosJoinedNewestFirst2": "Tous ceux qui ont rejoint, les plus récents d'abord. Donne un rôle à quelqu'un, ou bannis-le, en un clic.",
     "makeAnOwnerOwnersCan": "Nommer {{name}} propriétaire ? Les propriétaires peuvent changer les paramètres du serveur et exécuter des commandes console.",

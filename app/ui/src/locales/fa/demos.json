@@ -100,5 +100,8 @@
   "clipStopping": "در حال توقف…",
   "clipSaved": "ذخیره شد: {{file}} ({{size}} MB)",
   "clipTooBig": "بیشتر از سقف 10 MB در Discord: تکهٔ کوتاه‌تری انتخاب کن.",
-  "clipNoFfmpeg": "کلیپ‌ها ffmpeg لازم دارند که اینجا نیست. برنامه را دوباره نصب کن."
+  "clipDownloading": "در حال دانلود ffmpeg… {{got}} از {{total}} MB",
+  "clipFirstTime": "اگر ffmpeg نصب نباشد، اولین کلیپ آن را دانلود می‌کند (حدود 30 MB).",
+  "clipRetry": "دوباره امتحان کن",
+  "clipUsingInstalled": "از ffmpeg نصب‌شدهٔ تو استفاده می‌شود."
 }

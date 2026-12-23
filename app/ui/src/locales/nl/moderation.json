@@ -11,7 +11,7 @@
     "ban": "Bannen",
     "isBanned": "{{player}} is gebannen",
     "banning": "{{player}} wordt gebannen…",
-    "aTimedBanAlsoEnds": "Een tijdelijke ban eindigt ook als de server herstart.",
+    "timedBanKept": "De ban blijft gelden na herstarts en updates: Loner-Strike zet hem terug zolang de app openstaat.",
     "banWeek": "{{player}} een week bannen? De speler wordt gekickt als die aan het spelen is. {{note}}",
     "banGood": "{{player}} permanent bannen? De speler wordt gekickt als die aan het spelen is. {{note}}"
   },

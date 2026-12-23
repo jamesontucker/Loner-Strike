@@ -100,5 +100,8 @@
   "clipStopping": "रोका जा रहा है…",
   "clipSaved": "{{file}} सेव हुआ ({{size}} MB)",
   "clipTooBig": "Discord की 10 MB सीमा से ज़्यादा: छोटा हिस्सा चुनें।",
-  "clipNoFfmpeg": "क्लिप के लिए ffmpeg चाहिए, जो यहाँ नहीं है। ऐप दोबारा इंस्टॉल करें।"
+  "clipDownloading": "ffmpeg डाउनलोड हो रहा है… {{total}} MB में से {{got}}",
+  "clipFirstTime": "अगर ffmpeg इंस्टॉल नहीं है, तो पहली क्लिप उसे डाउनलोड करती है (करीब 30 MB)।",
+  "clipRetry": "फिर से कोशिश करें",
+  "clipUsingInstalled": "आपका इंस्टॉल किया हुआ ffmpeg इस्तेमाल हो रहा है।"
 }

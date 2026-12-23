@@ -114,24 +114,30 @@
   },
   "botCommands": {
     "title": "ما يمكنك قوله للبوتات",
-    "note": "أي صياغة قريبة من هذه تعمل، في دردشة الفريق، مع تفعيل «البوتات ترد على دردشتك». ابدأ باسم بوت لتسأله وحده. كل بوت يقرر حسب شخصيته: قد يتجاهل المتسلّل النداء، وقد يشتري لك الغني تلك الـ AWP، وفي معظم الأحيان يرد أحدهم.",
+    "note": "أي صياغة قريبة من هذه (بالإنجليزية) تعمل، في دردشة الفريق، مع تفعيل «البوتات ترد على دردشتك». ابدأ باسم بوت لتسأله وحده. مع وجود عدة أشخاص، يستمع البوت الذي ذُكر اسمه إلى آخر من طلب منه، ويتوزع الباقون بالتساوي. كل بوت يقرر حسب شخصيته: قد يتجاهل المتسلّل النداء، وقد يشتري لك الغني تلك الـ AWP، وفي معظم الأحيان يرد أحدهم.",
     "group": {
       "moving": "الحركة",
+      "time": "المدة",
+      "teamwork": "العمل الجماعي",
       "buying": "الشراء",
       "grenades": "القنابل",
       "callouts": "النداءات",
       "bomb": "القنبلة",
       "questions": "الأسئلة",
+      "games": "الألعاب",
       "fun": "للمرح فقط"
     },
     "lines": {
-      "moving": "go b, rush a, split a, everyone mid, go b slow, fake b, fall back, watch flank, follow me, trade me, come here, wait here, nvm",
-      "buying": "eco, force, full buy, someone buy me an awp, drop me an ak, give me the bomb",
-      "grenades": "flash for me, flash long, smoke mid, nade them",
+      "moving": "follow me, go b, rush a, rotate, go b slow, fake b, fall back, watch flank, come here, wait here, wait for my go, be quiet, spread out, you go first, get out of my way, nvm",
+      "time": "hold b for 2 minutes, till the plant, rest of the round, till i say stop",
+      "teamwork": "trade me, boost me, cover me while i plant, don't peek wait for me, watch that door, hold your fire, he's low, protect Nap, let me clutch",
+      "buying": "eco, force, full buy, someone buy me an awp, drop me an ak, buy armor, pick up that gun, switch to your pistol, save your gun",
+      "grenades": "flash for me, can you guys flash the bomb site, smoke mid, buy flashes, flash b when we get to the tunnel",
       "callouts": "two long, awp mid, they're all b, bomb b, one short he's low",
-      "bomb": "plant b, plant here, go defuse, where's the bomb",
+      "bomb": "plant b, don't plant yet, give me the bomb, guard the bomb, go defuse, where's the bomb",
       "questions": "money?, what gun?, hp?, how many kills?, got armor?, how many left?, where are they?, where are you?, who has awp?, are they eco?",
-      "fun": "jump, crouch spam, spray that wall"
+      "games": "strat roulette, red light green light, simon says jump, knife fight me, race me to b, hide and seek, pistols only next round",
+      "fun": "copy me, do something crazy, conga line, be my bodyguards, shoot at the sky, throw your gun, disco, dance, roast me, spray that wall"
     }
   },
   "docs": {
@@ -276,6 +282,7 @@
     "notWorking": "لا يعمل: {{reason}}",
     "silentMac": "لا يوجد صوت من الميكروفون. اسمح لـ Loner-Strike في «إعدادات النظام > الخصوصية والأمان > الميكروفون»، ثم أوقف هذا وفعّله مجددًا.",
     "silentWindows": "لا يوجد صوت من الميكروفون. تأكد من أنه غير مكتوم، وأن Windows يسمح للتطبيقات باستخدامه («الإعدادات > الخصوصية > الميكروفون»).",
+    "noMic": "لا يوجد ميكروفون على هذا الكمبيوتر. يمكنك توصيل ميكروفون (أو سماعة رأس)، ثم إيقاف هذا الخيار وتشغيله من جديد. وحتى ذلك الحين، يمكنك كتابة أوامرك للبوتات.",
     "unsupported": "الأوامر الصوتية من الميكروفون تعمل في تطبيقي Windows وMac.",
     "noProgram": "نسخة Loner-Strike هذه لا تتضمن برنامج الصوت. إعادة تثبيت التطبيق يجب أن تحل المشكلة.",
     "key": "زر الضغط للتحدث",
@@ -297,7 +304,8 @@
     "askFirst": "هل تريد تفعيل أوامر البوتات الصوتية؟ أثناء استضافتك لعبة من «اللعب»، يستمع Loner-Strike إلى الميكروفون ويحوّل ما تقوله إلى نص على هذا الكمبيوتر. لا يُحتفظ بأي صوت ولا يُرسل إلى أي مكان، وصوتك وحدك هو ما يُفهم.",
     "askFirstPtt": "«اضغط للتحدث» يضع ربط زر في userconfig.cfg.",
     "askInstall": "يحتاج إلى نماذج الكلام أولًا ({{size}})، تُثبَّت مرة واحدة لهذا الكمبيوتر وتتشاركها مع صوت خوادمك.",
-    "turnOn": "تفعيل"
+    "turnOn": "تفعيل",
+    "languageAndModel": "اللغة ونموذج الكلام"
   },
   "voiceChoice": {
     "language": "اللغة التي تتحدث بها",
@@ -312,7 +320,9 @@
     "smallSlow": "على هذا الكمبيوتر قد يستغرق Small بضع ثوانٍ لسماع كل سطر. Base أسرع.",
     "recommended": "موصى به لهذا الكمبيوتر",
     "downloaded": "منزّل",
-    "notDownloaded": "يُنزَّل عند اختياره"
+    "notDownloaded": "يُنزَّل عند اختياره",
+    "baseShort": "سريع، مناسب لمعظم اللاعبين",
+    "smallShort": "أدق، وأبطأ بثلاث مرات تقريبًا"
   },
   "files": {
     "parts_zero": "لا أجزاء",
@@ -422,6 +432,7 @@
     "stopRecPlain": "إيقاف التسجيل",
     "record": "تسجيل ديمو",
     "more2": "المزيد",
+    "controls": "التحكم في اللعبة",
     "chooseMap": "اختر خريطة",
     "changeMapBtn": "تغيير الخريطة",
     "cancel": "إلغاء",
@@ -465,6 +476,8 @@
       "8": "موسيقى ألعاب الفيديو، على الهواء منذ 2003",
       "9": "أغاني الألفينات الشهيرة",
       "10": "نو ميتال، من Korn إلى Linkin Park",
+      "11": "راب وR&B من الألفينات، من محطة الهيب هوب الباريسية Generations",
+      "12": "R&B كلاسيكي من التسعينيات والألفينات",
       "13": "أمبينت وداون تمبو",
       "14": "أجواء أمبينت بلا إيقاع",
       "15": "هيب هوب بلا غناء وفيوتشر سول",

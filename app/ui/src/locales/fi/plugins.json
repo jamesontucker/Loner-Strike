@@ -121,7 +121,6 @@
   "documentCouldntLoaded": "Tätä dokumenttia ei voitu ladata.",
   "fileReadSaveCopy": "Tämä tiedosto on vain luku: tallenna ensin kopio kansioon ”Omat pluginit” ja yritä sitten",
   "tryGameSeeRun": "Kokeile pluginia {{name}} pelissäsi nähdäksesi sen toiminnan täällä. Myös vanhemmat sitä koskevat rivit näkyvät.",
-  "tryMyGame": "Kokeile pelissäni",
   "typeName": "Kirjoita nimi.",
   "useLettersNumbers": "Käytä kirjaimia, numeroita, - ja _.",
   "useLettersNumbersName": "Käytä nimessä vain kirjaimia, numeroita, - ja _ (ei välilyöntejä).",
@@ -159,6 +158,8 @@
   "menuPlayersOpenGuns": "Valikko, jonka pelaajat avaavat komennolla /guns ja josta he valitsevat.",
   "timer": "Ajastin",
   "somethingEveryMinuteOnce": "Jotain joka minuutti ja kerran 5 sekuntia pelaajan liittymisen jälkeen.",
+  "weaponTemplate": "Oma ase",
+  "weaponTemplateBlurb": "Reagoi Asestudion omiin aseisiin: osumaan, tappoon sekä poimittuun tai käytettyyn esineeseen.",
   "nameWord": "nimi",
   "fromIncludeFilesCount_one": "Pelisi {{count}} include-tiedostosta, loner.inc- ja ls_components.inc-tiedostoista. {{nothing}}",
   "fromIncludeFilesCount_other": "Pelisi {{count}} include-tiedostosta, loner.inc- ja ls_components.inc-tiedostoista. {{nothing}}",
@@ -176,9 +177,8 @@
     "game": "Pelin pluginit",
     "include": "Include-tiedostot"
   },
-  "barInfo": "Tallennus säilyttää edellisen version (Historia). ”Käännä” tarkistaa sen; ”Kokeile pelissäni” lisää sen peliisi ja aloittaa kartan alusta. {{save}} tallentaa, {{compile}} kääntää.",
+  "barInfo": "Tallennus säilyttää edellisen version (Historia). ”Käännä” tarkistaa sen; ”Testipelaa” lisää sen peliisi ja aloittaa kartan alusta. {{save}} tallentaa, {{compile}} kääntää.",
   "noHistory": "Ei vielä aiempia versioita: niitä säilytetään siitä lähtien, kun tiedosto tallennetaan täällä ensimmäisen kerran.",
-  "communityShareNote": "Yhteisö ei ota vastaan plugineja. Jos haluat jakaa pluginin, julkaise sen .sma itse GameBananassa tai AlliedModdersissa ({{show}} valikossa ”Muuta”). Jos haluat jakaa tilan täällä, tee se <studio>Pelitilastudiossa</studio>.",
   "wholePlugin": "koko plugin",
   "fromTemplate": "mallipohjasta",
   "guideWhat": {
@@ -255,5 +255,8 @@
     "definedOnLine": "Määritelty tämän tiedoston rivillä {{line}}."
   },
   "draftFiles_one": "{{count}} plugin-tiedosto",
-  "draftFiles_other": "{{count}} plugin-tiedostoa"
+  "draftFiles_other": "{{count}} plugin-tiedostoa",
+  "publishNo": "Yhteisö ei ota vastaan plugineja: sinne ei jaeta mitään, mikä ajaa koodia. Julkaise .sma itse GameBananassa tai AlliedModdersissa (”Näytä kansiossa” kohdassa Muuta), tai tee tila Pelitilastudiossa, niin voit julkaista sen.",
+  "sendNo": "Pluginit eivät mene palvelimille täältä: ”Vie…” tekee tiedoston, jonka voit itse laittaa palvelimelle.",
+  "exportMenuNote": "Tiedosto, jossa on plugin, lähetettäväksi jollekulle tai laitettavaksi palvelimelle"
 }

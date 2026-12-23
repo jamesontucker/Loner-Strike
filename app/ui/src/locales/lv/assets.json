@@ -142,5 +142,9 @@
   "textureCountMatchingMaps_one": "{{count}} tekstūra, kas atbilst „{{query}}” (kartes)",
   "textureCountMatchingMaps_other": "{{count}} tekstūras, kas atbilst „{{query}}” (kartes)",
   "mapsScopeSuffix": " · tekstūras, ko kartes nes sevī",
-  "andMore": "un vēl {{count}}"
+  "andMore": "un vēl {{count}}",
+  "no3d": "Šis dators te nevar attēlot 3D.",
+  "view3dStopped": "3D skats šajā datorā arvien apstājas. Tavs darbs ir drošībā.",
+  "tryAgain": "Mēģināt vēlreiz",
+  "resetView": "Atiestatīt skatu"
 }

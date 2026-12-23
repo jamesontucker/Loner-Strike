@@ -468,3 +468,121 @@ Half-Life track names stay English. Bot command examples (go b, rush a) stay Eng
 - **gen.what plurals**: modelsAndSprites / sounds are plural nouns used in parentheses („{{count}} ფაილს ({{what}})“).
 - **Waves**: „მე-{{from}} ტალღა“, ranges „ტალღები {{from}}–{{to}}“; lines „ხაზი {{line}}“, rows „მწკრივი {{row}}“.
 - **Hyphen endings**: fine after numbers and key names („{{max}}-მდე“, „{{times}}-ჯერ“, „{{mod}}-ით“); never after names/quoted text: put a helper noun before it („ცვლადში „{{name}}““).
+
+
+## 2.0 terms
+
+- Career | Career (never inflected; helper noun before it: „Career რეჟიმი“, „ახალი Career“, „შენი Career“); Careers (list) „ყველა Career“
+- Home / Week / The week (tabs) | მთავარი / კვირა / კვირის ხედი
+- Locker room | გასახდელი (the clan's IRC); Locker room memory „გასახდელის მეხსიერება“ (one fixed form)
+- Team / League / Web / Clan (career tabs) | გუნდი / ლიგა / ვები / კლანი
+- Career settings | Career პარამეტრები
+- Living world | ცოცხალი სამყარო; presets Focused / Lively / Full „ფოკუსირებული / აქტიური / სრული“; Custom world „საკუთარი სამყარო“
+- clan / clan tag / clan fund | კლანი / კლანის ტეგი / კლანის სალარო (chip in „ფულის ჩაგდება“)
+- night (career unit) | საღამო: match night „მატჩის საღამო“, rest night „დასვენების საღამო“, off-night (practice that counts) „სავარჯიშო საღამო“, tryout night „შერჩევის საღამო“; free day „თავისუფალი დღე“
+- scrim | ქლანვარი (glossary); match (league) მატჩი; cup თასი
+- Play / Play it / Watch / Let bots play | თამაში / თამაში / ყურება / ბოტებმა ითამაშონ (one exact label everywhere)
+- hidden server | დამალული სერვერი
+- Match simulation | მატჩების სიმულაცია: სწრაფი / მსუბუქი / დაბალანსებული / სრული
+- Tryouts (page) | შერჩევა („შერჩევაზე“ = at tryouts; candidate კანდიდატი)
+- Transfers | ტრანსფერები; roster შემადგენლობა; roster lock „შემადგენლობის ჩაკეტვა“
+- ringer | შემცვლელი (one-night stand-in); bench / sixth player „სათადარიგო“
+- the five / Tonight's five | ხუთეული / დღევანდელი ხუთეული (the team's five, never a grenade lineup)
+- Captain / Coach | კაპიტანი / მწვრთნელი; caller „ქოლერი“, IGL „IGL (თამაშის ლიდერი)“
+- positions Entry / AWPer / Lurker / Support / Anchor | ენთრი / AWPer / ლარკერი / საპორტი / ანკორი
+- stats Aim / Reflexes / Nerve / Teamwork / Utility / Aggression | აიმი / რეაქცია / ნერვები / გუნდურობა / ყუმბარები / აგრესია
+- morale / form / nerve / tired | მორალი / ფორმა / ნერვები / დაღლილი
+- Played together | ერთად ნათამაშები; Scrim reputation „ქლანვარების რეპუტაცია“
+- rival / Rival skill | მეტოქე / მეტოქეების დონე: რბილი / ჩვეულებრივი / რთული
+- Consequences | წაგების ფასი: მსუბუქი / სტანდარტული / ჰარდკორი
+- Pace | ტემპი: შენი ტემპი / რეალური დრო
+- Open / Main / Premier / Invite | kept English (division names)
+- playoffs / semifinal / final / table | პლეიოფი / ნახევარფინალი / ფინალი / ცხრილი; promotion / relegation „დაწინაურება / ჩამოქვეითება“
+- Weekend cup / Regional cups | შაბათ-კვირის თასი / რეგიონული თასები
+- Hall of Fame / Legacy / finale | დიდების დარბაზი / მემკვიდრეობა / ფინალური სეზონი
+- Trophy cabinet / Scoreboards | თასების კარადა / ქულების ცხრილები
+- Gear / Away | აღჭურვილობა / არყოფნა
+- Make a player | მოთამაშის შექმნა
+- Co-op / officer | კოოპი / ოფიცერი
+- Practice / Drills / Dry run | ვარჯიში / სავარჯიშოები / რეპეტიცია
+- Practice match / sparring clan | სავარჯიშო მატჩი / სპარინგ-კლანი
+- grenade lineup / Saved throws / Jump throw key | ტყორცნა (a throw, never the team's five) / შენახული ტყორცნები / ნახტომით ტყორცნის კლავიში
+- Tactics / plan / Playbook / Plan trail | ტაქტიკა / გეგმა / პლეიბუქი / გეგმის კვალი
+- Quick play | სწრაფი თამაში
+- Match reviews / the coach (reviewer) | მატჩების მიმოხილვები / მწვრთნელი
+- Weapon / Class / Skin Studio | იარაღის სტუდია / კლასების სტუდია / სკინების სტუდია
+- Bot voices / voice pack / Talk vs type / Mic spammers | ბოტების ხმები / ხმოვანი პაკი / ლაპარაკი თუ წერა / მიკის სპამერები
+- Men and women | კაცები და ქალები
+- Memory / Bots remember you | მეხსიერება / ბოტებს ახსოვხარ; forget / forget me / clear all „დავიწყება / დამივიწყოს / ყველაფრის წაშლა“
+- Bot friends | მეგობარი ბოტები (one friend „მეგობარი“); bring „მოყვანა“, Always bring „ყოველთვის მოყვანა“
+- looks (Photo, Model, Voice) | გარეგნობა (ფოტო, მოდელი, ხმა)
+- AI & voice (server tab) | „AI და ხმა“ (as shipped)
+- Overlay / In-game menu | ოვერლეი / თამაშის შიდა მენიუ
+- knockback / recoil | უკუგდება / უკუცემა (different words)
+- IRC system lines, exact formats (replaces the line above; full letters, leading "*" only where English has it): nick change „* {{name}} ახლა ცნობილია როგორც {{name}}|bench“; quit „* {{name}} გავიდა (Ping timeout)“; part „* {{name}} გავიდა არხიდან #findclan (…)“; topic change „თემა შეიცვალა: „…““; away „{{name}} გასულია“ / „* გასულია: …“
+- [league] admin lines | formal Georgian, full letters, თქვენ only when addressing a whole clan
+- IRC join / channel lines | join „Sable შემოვიდა“ / „{{name}} კლანს შემოუერთდა“; „ახლა საუბრობ არხზე #{{chan}}“; topic shown „თემა: „…““; channel names never take endings: „არხზე #findclan“
+- Grudge / Derby (tag, label, HLTV reason) | შურისძიება / დერბი (Grudge never „რევანში“; rematch = რევანში)
+- sign (a candidate) / Recruit / Scouting | აყვანა / აყვანა / დაზვერვა; scouting report „დაზვერვის ანგარიში“
+- forfeit / no-show | ტექნიკური წაგება / „არ გამოცხადდნენ“
+- wild card / reputation / crowd (HLTV) | უაილდ-ქარდი / რეპუტაცია / მაყურებელი
+- Career settings › Storage (path) | „Career პარამეტრები › დისკის ადგილი“ (app-01 guess, match the real label)
+- one career (when a case ending is needed) / Your careers | „Career თამაში“ (Career itself never inflects) / „შენი Career თამაშები“
+- league editor tier / Practice partner | დონე („დონე {{tier}}“, „დონეზე: {{tier}}“) / სავარჯიშო პარტნიორი
+- off-season | „სეზონებს შორის შესვენება“
+- World code / World seed | სამყაროს კოდი / სამყაროს სიდი
+- Graveyard / memorial / In memory of | სასაფლაო / მემორიალი / ხსოვნად
+- earned looks / earned skins (badge "Earned") | მოპოვებული გარეგნობები / მოპოვებული სკინები (ნიშანი „მოპოვებული“)
+- engraved gun / MVP trim / clutch decal | ამოტვიფრული იარაღი / MVP მორთულობა / კლაჩის სტიკერი
+- poaching (a player) | გადაბირება
+- pickup game (#pickup) / PUG | პაგი / PUG
+- Highlights / Milestones | საუკეთესო მომენტები / ეტაპები
+- scoreboard screenshot | ქულების ცხრილის სქრინშოტი (saved there: „გვერდზე „ქულების ცხრილები““; quoted labels keep the base form, helper noun before)
+- cheating claim / League admins | ჩიტერობის ბრალდება / ლიგის ადმინები
+- Game feel in matches | მატჩების შეგრძნება
+- crash / froze (night stops) | ქრაშით გაითიშა / გაიყინა; "counted as leaving" „დატოვებად ჩაითვალა“
+- Past seasons / This season | წარსული სეზონები / ეს სეზონი
+- Career settings › Storage (path, correction by app-01 validator 1) | „Career პარამეტრები › დისკის ადგილი“ (= career:menu.storage „ადგილი დისკზე“; replaces the „დისკის ადგილი“ guess above). Career helper nouns: the mode „Career რეჟიმი“, one save/run „Career თამაში“ („ამ Career თამაშის წაშლა“), never Career-ის/-ში
+- Bot chat (tool) / line / section / condition / flag / thread (t_*) | ბოტების ჩატი / ხაზი / სექცია / პირობა / დროშა / საუბარი; "It" = the bot (impersonal verb), "a person" ადამიანი, "someone" ვიღაც
+- Jailbreak roles (chat sections, classes) | ზედამხედველი (warden) / მცველი / პატიმარი / მეამბოხე / ფრიდეი / ბოლო სურვილი (LR) / ფრიქილი; „Simon says“ stays English; games: დამალობანა, დაჭერობანა (tag), „წითელი შუქი, მწვანე შუქი“
+- power (Class/Weapon Studio, what an ability does) / ability / trigger | ძალა / უნარი / ტრიგერი; stock player „ჩვეულებრივი მოთამაშე“; ability menu „უნარების მენიუ“
+- Build a drill (practice:modes.build.name, as app-05 settles it) / drill | „სავარჯიშოს შექმნა“ / სავარჯიშო
+- Set Class (studio node, app-03 guess) | „კლასის დაყენება“
+- Downloads & features (page) / threads / graphics card | ჩამოტვირთვები და ფუნქციები / ნაკადი / ვიდეობარათი; Light / Full „მსუბუქი / სრული“ (as bots:smartChat), Base / Small / Big English
+- creature drops / resistances | ნადავლი / მდგრადობა
+- Loner-Strike menu (F3) / Quick menu (F4) | Loner-Strike-ის მენიუ / სწრაფი მენიუ; Steam Deck UI names (Game Mode, Edit Layout, Radial Menu…) stay English (Steam has no Georgian)
+- Get maps & more / Create (nav, app-03 guess until app-05 settles) | „რუკები და მეტი“ / „შექმნა“
+- Career settings › Storage (lead 15:11, final): „Career პარამეტრები › დისკის ადგილი“ = shipped settings:storage.title and career:menu.storage; the „ადგილი დისკზე“ correction above was wrong
+- invalid solid / valid brushes / Triangulate (editor, app-04) | არავალიდური სოლიდი / ვალიდური ბრაშები / ტრიანგულაცია („არავალიდური სოლიდების ტრიანგულაცია“, busy „ტრიანგულირდება…“)
+- Terrain tool (app-04; rust terrain words follow these) | რელიეფი; Create / Sculpt / Paint „შექმნა / ძერწვა / შეღებვა“; Raise / Lower / Flatten / Smooth / Noise / Walkable „აწევა / დაწევა / გასწორება / მოგლუვება / ხორკლები / სავალი“; sculpt/paint brush „ფუნჯი“ (map brush stays ბრაში); Radius / Strength / Falloff „რადიუსი / ძალა / კიდის სირბილე“; cell „უჯრა“, bottom „ძირი“, Resample „ბადის შეცვლა“, heightmap „სიმაღლეების რუკა“, By slope „დახრილობით“
+- Surf ramp tool (app-04) | სერფის რამპა / რამპა; Path ტრაექტორია, Bank° გადახრა°, Flat top „ბრტყელი თხემი“, End caps „დაბოლოებები“, joint შეერთება
+- sky box / decal / texture lights / path corner / compile profile / switch (editorParity) | სქაიბოქსი / დეკალი / ტექსტურის სინათლეები / ტრაექტორიის წერტილი / კომპილაციის პროფილი / პარამეტრი; func_detail „დეტალი“ (Make detail „დეტალად ქცევა“)
+- Quick bot test / Timings (insights) | „ბოტებით სწრაფი ტესტი“ / „ტაიმინგები“; Mode balance (tool) „რეჟიმის ბალანსი“
+- Weapon test (Map simulator) / Time to kill / Win share | იარაღის ტესტი / მოკვლის დრო / მოგების წილი
+- Host (nav hub, quoted in editor next.hostTitle, app-04 guess until app-05 settles) | „ჰოსტინგი“ („ჰოსტინგი › ახალი სერვერი“)
+- IRC mode line (app-04) | „* {{name}} აყენებს რეჟიმს +m“; away with reason „* {{name}} გასულია (…)“
+- nav hubs (app-05, settled) | „რუკები და მეტი“ (Get maps & more) / „შექმნა“ (Create) / „ჰოსტინგი“ (Host) / „ბიბლიოთეკა“ (My library hub) / „საზოგადოება“ (Community); Jump to „გადასვლა…“; Playtest „ფლეითესტი“; Effects (fun section) „ეფექტები“
+- IRC sets topic / sets away (app-05) | „* {{name}} ცვლის თემას: „…““ / „* {{name}} გასულია: …“
+- Named bots / named bot / hobbies (people, app-05) | სახელიანი ბოტები / სახელიანი ბოტი / ჰობები; Mic spam (per bot) „მიკის სპამი“, By personality „ხასიათის მიხედვით“; BotProfile.db fields (Skill, ReactionTime, Aggression, Teamwork, Default) stay English
+- radar / overview key (app-05) | რადარი (Make radar „რადარის შექმნა“) / ოვერვიუს კლავიში
+- Practice words (app-05) | lineup library „ტყორცნების ბიბლიოთეკა“; Rethrow „ხელახლა სროლა“; Path preview „ტრაექტორია“; Flash check „ფლეშის შემოწმება“; prefire / retake / execute „პრეფაიერი / რითეიქი / ექსეკუტი“; Era demos „ეპოქის დემოები“; off-night „სავარჯიშო საღამო“ (Count as an off-night „სავარჯიშო საღამოდ ჩათვლა“); landed „ზუსტად დაეცა“
+- Test range (app-05) | სასროლი პოლიგონი; spread „გაფანტვა“; bounce „ასხლეტა“; blast „აფეთქება“; health „სიცოცხლე“; stock player „სტანდარტული მოთამაშე“; ammo packs (ZP) „ტყვია-წამლის პაკები“
+- stock player (range, correction to the app-05 line above) | „ჩვეულებრივი მოთამაშე“ as settled earlier, not „სტანდარტული“
+- custom weapon (Weapon Studio) / stock weapon (game-01, nodes-01) | საკუთარი იარაღი / სტანდარტული იარაღი; alt fire (right button) „მეორადი სროლა“ (weapons:trg.secondary, range:alt should match)
+- Studio wpn~ node titles (nodes-01; app-06 studio:inspector.weaponLogicNote quotes them) | family prefix „საკუთარი იარაღი: …“: On Weapon Fire „…: ისროლეს“, On Alt Fire „…: მეორადი სროლა“, On Weapon Hit „…: მოხვდა“, On Projectile Land „…: ჭურვი ამოქმედდა“, On Projectile Touch „…: ჭურვი შეეხო“, On Projectile Bounce „…: ჭურვი აისხლიტა“, On Weapon Reload „…: გადატენვა დაიწყო“, On Weapon Equip „…: ხელში აიღეს“, On Weapon Kill „…: მოკლა“, On Custom Weapon Bought „…: იყიდეს“, Get Held Custom Weapon „…: რა უჭირავს“, Is Holding „…: უჭირავს?“, Has „…: აქვს?“, Take „…: წართმევა“, Open Weapons Menu „…: მენიუს გახსნა“; On Item Used „იარაღის სტუდიის ნივთი გამოიყენეს“
+- Class/power node titles (nodes-01) | On Class Chosen „კლასი მიენიჭა“, On Ability Used „უნარი გამოიყენეს“, Set Class „კლასის დაყენება“, Get Class „მოთამაშის კლასი“, Class Is „ამ კლასისაა?“, Use Ability „უნარის გამოყენება“, Reset Ability Cooldown „უნარის ქულდაუნის მოხსნა“, Open Class Menu „კლასების მენიუს გახსნა“, Apply Power „ძალის მინიჭება“, Clear Powers „ძალების მოხსნა“, Has Power „აქვს ძალა?“; power Strength „სიძლიერე“
+- power names (nodes-01; weapons:bh.* and classes should match) | Slow შენელება, Freeze გაყინვა, Burn დამწვრობა, Poison შხამი, Mark (red glow) „მონიშვნა (წითელი ნათება)“, Knockback უკუგდება, Heal მოშუშება, Speed სიჩქარე, Shield ფარი, Damage boost „დაზიანების გაძლიერება“, Invisible უხილავობა, Gravity გრავიტაცია, Double jump „ორმაგი ნახტომი“, Wall climb „კედელზე ცოცვა“, Jetpack ჯეტპაკი
+- hint kinds (nodes-01, = toolsCommon) | კემპის ადგილი / სნაიპერის ადგილი / დასაჭერი წერტილი / ღილაკი / ბაზის ადგილი (Base spot, toolsCommon:baseSpot) / ხტომა / ჩაჯდომა / ასარიდებელი ზონა; hint spot „მინიშნების წერტილი“
+- Jailbreak/Race/ZE node titles (nodes-01) | ზედამხედველი დაინიშნა, ბრძანება გაიცა, პატიმარი მეამბოხე გახდა, ფრიქილი მოხდა, ბოლო სურვილი დაიწყო/დასრულდა, საკნები გაიღო, მოქმედი ზედამხედველი, მეამბოხეა?, ბრძანების გაცემა; რბოლა დაიწყო/დასრულდა, მრბოლელმა საკონტროლო წერტილი გაიარა / წრე დაასრულა / ფინიში გადაკვეთა, ადგილი რბოლაში; პირველი ზომბი აირჩიეს, ადამიანი დაინფიცირდა, ადამიანმა რუკის ღილაკს დააჭირა, გაქცევის გზა გაიხსნა, ადამიანი გაიქცა, გაქცევის რაუნდის შედეგი, ზომბია?; Bot Say „ბოტი: ჩატში თქმა“. Studio order choices are menu picks, translated (Simon Says stays); typed orders stay English
+- Death Race (mode) / death crates | „Death Race“ (name kept); Death Race crates that kill „სასიკვდილო ყუთები“; BR/Last Stand crate with a dead player's gear (GMS_LS_DEATH_CRATES) „მკვდრების ყუთები“; Tour of Duty kept English
+- GMS labels/values the app quotes (game-01, for app-05 rules:notes) | Talk vs type „ლაპარაკი თუ წერა“: სულ წერენ|უმეტესად წერენ|ცოტას ლაპარაკობენ|როგორც პაბლიკზე|უმეტესად ლაპარაკობენ|სულ ლაპარაკობენ; Mic spammers „მიკის სპამერები“, How many bots „რამდენი ბოტი“: ცოტა|რამდენიმე|ბევრი, How often they play „რამდენად ხშირად უკრავენ“: დროდადრო|ხშირად|სულ, Music on the mic „მუსიკა მიკში“, Sound spam „ხმების სპამი“; Show what voice heard „ჩანს, რა გაიგეს ბოტებმა“; Bots use tactics „ბოტები ტაქტიკას იყენებენ“: არასდროს|ზოგჯერ|ყოველთვის; Men and women: ყველა კაცი|უმეტესად კაცები|რამდენიმე ქალი|ნახევარ-ნახევარი|ყველა ქალი; Shop prices „მაღაზიის ფასები“: ნახევარი|ჩვეულებრივი|1,5x|ორმაგი; Enemies at once „მტრები ერთდროულად“: ავტომატური|24|48|96; Extra lives (Deathrun): გამორთული|ქილებით|ქილებით და T-ს მოგებებით; Ammo „ტყვიები“: მწირი|ჩვეულებრივი; Start „სტარტი“: ციდან ჩამოხტომა|მიწაზე; Bots-only stands/games „დაცვა / თამაშები მხოლოდ ბოტებით“: ადამიანს ელოდებიან|ბოტები მაინც თამაშობენ; Humans can buy armor: გამორთული (კლასიკური ZE)|ჩართული; All talk „საერთო ხმოვანი ჩატი (alltalk)“; Hostage AI „მძევლების AI“: Condition Zero|კლასიკური 1.6; full lists: work/ka/game-01.out.1.json
+- CORRECTION to the game-01/nodes-01 lines above (match app-05/app-06 outs) | alt fire „ალტერნატიული სროლა“ (= range:alt), not „მეორადი სროლა“; wpn~ event titles follow app-06 weaponLogicNote's „-ისას“ form: On Weapon Fire „იარაღის გასროლისას“, On Alt Fire „ალტერნატიული სროლისას“, On Weapon Hit „იარაღის მოხვედრისას“, On Projectile Land „ჭურვის დაცემისას“, On Projectile Touch „ჭურვის შეხებისას“, On Projectile Bounce „ჭურვის ასხლეტისას“, On Weapon Reload „იარაღის გადატენვისას“, On Weapon Equip „იარაღის ხელში აღებისას“, On Weapon Kill „იარაღით მოკვლისას“, On Item Used „ნივთის გამოყენებისას“, On Custom Weapon Bought „საკუთარი იარაღის ყიდვისას“ (non-event wpn~ nodes keep „საკუთარი იარაღი: …“); Mic spammers How many bots: იშვიათად|ზოგი|ბევრი, How often: დროდადრო|ხშირად|გაუჩერებლად; Deathrun extra lives: გამორთული|ქილებით|ქილებით და T-ის მოგებებით
+- Skin Studio words (app-06) | recolor modes Tint / Hue / Color „შეფერილობა / ტონი / ფერი“ (recolor „გადაღებვა“); sticker სტიკერი, Mirror „არეკვლა“; slots First person / In hands / On the ground / Player model „პირველი პირი / ხელში / მიწაზე / მოთამაშის მოდელი“; Put in my game „თამაშში ჩასმა“, Take out „ამოღება“, Send to my server „ჩემს სერვერზე გაგზავნა…“; see-through parts „გამჭვირვალე ნაწილები“; dithering „დიზერინგი“
+- Share cards (app-06) | card ბარათი, caption წარწერა, Story „სთორი“, Wide / Square „განიერი / კვადრატი“, Whole page „მთელი გვერდი“; Discord menu names (Edit Channel, Integrations, Webhooks, Copy Webhook URL) English
+- Chat commands (serverExtras, app-06) | „ჩატის ბრძანებები“; Your words „შენი სიტყვები“; Accessibility / Color vision (settings) „წვდომადობა / ფერთა აღქმა“; Overlay key „ოვერლეის კლავიში“
+- Tactics (app-06) | group / stop / spot „ჯგუფი / გაჩერება / ადგილი“; site „პლენტი“; Saved throws „შენახული ტყორცნები“; template plan names (templates.*.name) and tactics:newPlan stay English (plan names are typed in chat, the game can't draw Georgian); group default names (groups.*) app-only, in Georgian script (რაში, ენთრი, მიდი…); roles ენთრი ფრაგერი / ბომბის მატარებელი / როტატორი / ქოლერი
+- Weapon Studio (app-06) | logic graph „ლოგიკის გრაფი“, Weapon logic „იარაღის ლოგიკა“, button „თამაშის რეჟიმების სტუდიაში რედაქტირება“ (weapons:logic.open; logic.graphName stays English „{{name}} logic“, it becomes a plugin title); base „საბაზო იარაღი“, Automatic „ავტომატურად“; recoil უკუცემა, spread გაფანტვა, pellets საფანტი, clip მჭიდი, spare ammo „სათადარიგო ტყვიები“; projectile split / child „დაყოფა / შვილობილი“, Part only „მხოლოდ ნაწილი“; power-up „ბონუსი“; Export for any server „ექსპორტი ნებისმიერი სერვერისთვის“; default names translated („ჩემი იარაღი“, „ჩემი {{name}}“, lead ruling)
+- Game Mode Studio Translations panel (app-06) | „თარგმანები“, Translate… „თარგმნა…“
+- transfer file (Hardcore Career) / Export | გადატანის ფაილი / ექსპორტი (as career:header/fate in app-01); era „ეპოქა“; Live lines (bot voice) „ლაივ ფრაზები“ (= setup:choose.live)
+- fence (gamelimits, rust) | სენდბოქსი (= shipped servers:security.sandbox); home folder „მთავარი საქაღალდე“
+- model sequence (Weapon/Class Studio, rust) / prefab library / portal file (.prt) | სექვენსი / პრეფაბების ბიბლიოთეკა / პორტალების ფაილი; soundboard „საუნდბორდი“ (= bots:micspam.board)

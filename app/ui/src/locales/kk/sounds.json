@@ -116,6 +116,8 @@
   "moved": "Жылжытылды",
   "nameOn": "{{name}} қосулы",
   "nameOff": "{{name}} өшірулі",
+  "turningOn": "Қосылуда: {{name}}…",
+  "turningOff": "Өшірілуде: {{name}}…",
   "byAuthor": "авторы: {{author}}",
   "nextMapNote": "Дыбыс өзгерістері келесі картадан басталады.",
   "turning": {

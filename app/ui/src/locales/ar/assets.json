@@ -166,5 +166,9 @@
   "textureCountMatchingMaps_many": "{{count}} خامة تطابق «{{query}}» في الخرائط",
   "textureCountMatchingMaps_other": "{{count}} خامة تطابق «{{query}}» في الخرائط",
   "mapsScopeSuffix": " · خامات تحملها الخرائط بداخلها",
-  "andMore": "و{{count}} أخرى"
+  "andMore": "و{{count}} أخرى",
+  "no3d": "يتعذّر على هذا الكمبيوتر عرض الرسوم ثلاثية الأبعاد هنا.",
+  "view3dStopped": "العرض ثلاثي الأبعاد يتوقف مرارًا على هذا الكمبيوتر. عملك محفوظ.",
+  "tryAgain": "إعادة المحاولة",
+  "resetView": "إعادة ضبط العرض"
 }

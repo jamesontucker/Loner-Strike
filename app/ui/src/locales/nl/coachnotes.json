@@ -1,0 +1,30 @@
+{
+  "map": {
+    "title": "Waar het gebeurde",
+    "yourDeaths": "Jullie deaths",
+    "theirDeaths": "Hun deaths",
+    "noMap": "De map van de coach heeft {{map}} nodig in je spel.",
+    "loading": "Map van de coach wordt opgehaald…",
+    "death": "Ronde {{round}}, {{t}} s: {{of}} gekild door {{by}}",
+    "pin": "Notitie {{n}}",
+    "label": "De map van de coach van {{map}}: jullie deaths, die van hen, en waar de notities van de coach naar wijzen",
+    "drawing": "Map wordt getekend…",
+    "noPicture": "De mapafbeelding kon niet getekend worden; de deaths en notities worden nog wel getoond."
+  },
+  "words": {
+    "writing": "De coach schrijft het op…",
+    "written": "Geschreven notitie"
+  },
+  "half": {
+    "title": "Rust: de coach",
+    "score": "{{us}} : {{them}} na {{round}} rondes",
+    "kind": {
+      "keep": "Werkt",
+      "cost": "Kost rondes",
+      "try": "Volgende helft",
+      "later": "Als jullie weer {{side}} zijn"
+    },
+    "none": "Niets opvallends in de eerste helft.",
+    "what": "Gebaseerd op wat er in de eerste helft gebeurde: het geld, de deaths, trades, hun sites en jullie plannen."
+  }
+}

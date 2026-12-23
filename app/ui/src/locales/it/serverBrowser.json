@@ -39,7 +39,9 @@
     "latency": "Latenza",
     "peopleOfSlots_one": "{{count}} persona su {{slots}} slot",
     "peopleOfSlots_other": "{{count}} persone su {{slots}} slot",
-    "joiningBusy": "Connessione a {{server}}…"
+    "joiningBusy": "Connessione a {{server}}…",
+    "restartToJoin": "Counter-Strike è aperto ma non è stato avviato da Steam, quindi non può cambiare server. Chiuderlo e riavviarlo su {{server}}? Quello che non è salvato nel gioco va perso, e chi è in una partita che hosti viene disconnesso.",
+    "restartAndJoin": "Riavvia ed entra"
   },
   "filterBar": {
     "game": "Gioco",
@@ -94,7 +96,7 @@
     "conditionZero": "Condition Zero"
   },
   "empty": {
-    "noServersAreOnThe": "Al momento non ci sono server nell'elenco. Hostane uno in «Server» e attiva «Nella lista server di Loner-Strike» nella sua scheda «Chi può entrare».",
+    "noServersAreOnThe": "Al momento non ci sono server nella lista. Creane uno in «Hosting › Nuovo server» e attiva «Nella lista server di Loner-Strike» nella sua scheda «Chi può entrare».",
     "noFavoritesYetAddA": "Ancora nessun preferito. Aggiungi un server con il suo indirizzo, o scegline uno in un'altra scheda e premi «Aggiungi ai preferiti».",
     "serversYouJoinFromHere": "I server in cui entri da qui compaiono qui.",
     "noGamesFoundOnYour": "Nessuna partita trovata sulla tua rete. Controlla che il gioco sia in esecuzione sull'altro computer e che siate sulla stessa rete Wi-Fi, poi fai clic su «Ricarica tutto»."

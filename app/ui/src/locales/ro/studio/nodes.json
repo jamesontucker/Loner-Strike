@@ -1131,8 +1131,8 @@
     },
     "player~give_weapon": {
       "title": "Dă armă",
-      "help": "Îi dă unui jucător în viață o armă și gloanțe de rezervă. Nu face nimic pentru un jucător mort sau pentru unul care are deja arma (debuggerul marchează asta). Numele armei poate fi legat (dintr-un tabel de date, de exemplu): ak47, deagle, knife...",
-      "more": "Dă arma cu muniție de rezervă. Un jucător care are deja una în slotul ăla o primește și pe asta; folosește întâi „Ia armele” pentru un echipament curat.",
+      "help": "Îi dă unui jucător în viață o armă și gloanțe de rezervă: una originală sau una custom din Studioul de arme (lsw:nume). Nu face nimic pentru un jucător mort sau pentru unul care are deja arma originală respectivă (debuggerul le marchează pe amândouă). Numele armei poate fi legat (dintr-un tabel de date, de exemplu): ak47, deagle, knife, lsw:plasma_rifle...",
+      "more": "O armă originală vine cu atâtea gloanțe în rezervă cât spune „Gloanțe de rezervă”. Una pe care o are deja nu i se mai dă: jocul doar îi adaugă un încărcător la gloanțele de rezervă, dacă e loc, ca atunci când ridică o copie. O altă armă pentru același slot i se dă și ea, așa că le cară pe amândouă: folosește întâi „Ia armele” pentru un echipament curat. Unui bot nu i se dă o armă pe care setările boților nu i-o permit. O armă custom (lsw:nume, care are nevoie de pluginul Studioului de arme pe server) își ia slotul: ce era acolo e aruncat, iar ea vine cu încărcătorul și gloanțele de rezervă din Studioul de arme („Gloanțe de rezervă” nu se folosește); una pe care o are deja e înlocuită cu una nouă.",
       "example": "Când un jucător dă spawn, rulează „Dă armă”.",
       "in": {
         "exec": {
@@ -9072,7 +9072,7 @@
     },
     "bots~goal": {
       "title": "Boți: obiectiv",
-      "help": "Le dă boților ceva de făcut la o entitate: s-o apere sau s-o captureze, s-o folosească (ține apăsat USE), să ia loot sau să meargă și să țină acolo, cu o prioritate (0-100), câteva secunde, pe o rază. Influența personalității: 0 – ascultă exact; 50 – ca de obicei; 100 – decid personalitatea și skillul fiecărui bot (unul atent poate refuza o treabă riscantă, unul lent pornește mai târziu).",
+      "help": "Le dă boților ceva de făcut la o entitate: s-o apere sau s-o captureze, s-o folosească (ține apăsat USE), să ia loot sau să meargă și să țină acolo, cu o prioritate (0-100), câteva secunde, pe o rază. Sau să vâneze un jucător: leagă jucătorul la „La” și boții se țin după el oriunde merge (cel vânat, dacă e bot, nu se vânează singur). Influența personalității: 0 – ascultă exact; 50 – ca de obicei; 100 – decid personalitatea și skillul fiecărui bot (unul atent poate refuza o treabă riscantă, unul lent pornește mai târziu).",
       "example": "Când începe o rundă, rulează „Boți: obiectiv”.",
       "in": {
         "exec": {
@@ -9122,14 +9122,14 @@
         },
         "kind": {
           "label": "Obiectiv",
-          "help": "Alege una: Apără-l, Capturează-l, Folosește-l, Ia loot de acolo, Mergi și ține acolo, Vânează-l (un jucător sau o creatură, oriunde merge).",
+          "help": "Alege una: Apără-l, Capturează-l, Folosește-l, Ia loot de acolo, Mergi și ține acolo, Vânează-l (un jucător, oriunde merge).",
           "choices": {
             "defend": "Apără-l",
             "capture": "Capturează-l",
             "use": "Folosește-l",
             "loot": "Ia loot de acolo",
             "go_hold": "Mergi și ține acolo",
-            "hunt": "Vânează-l (un jucător sau o creatură, oriunde merge)"
+            "hunt": "Vânează-l (un jucător, oriunde merge)"
           }
         },
         "prio": {
@@ -9186,21 +9186,22 @@
         },
         "kind": {
           "label": "Obiective",
-          "help": "Alege una: Toate, Apără, Capturează, Folosește, Loot, Mergi și ține.",
+          "help": "Alege una: Toate, Apără, Capturează, Folosește, Loot, Mergi și ține, Vânează.",
           "choices": {
             "0": "Toate",
             "defend": "Apără",
             "capture": "Capturează",
             "use": "Folosește",
             "loot": "Loot",
-            "go_hold": "Mergi și ține"
+            "go_hold": "Mergi și ține",
+            "hunt": "Vânează"
           }
         }
       }
     },
     "bots~offer": {
       "title": "Boți: ofertă",
-      "help": "Le spune boților că aici ceva se poate cumpăra sau folosi pe un preț (un perk, un banc de upgrade, o cutie misterioasă, o capcană, un loc de turetă); îl iau cum ar face un om, când își permit și e liniște. Influența personalității: 0 – ascultă exact; 50 – ca de obicei; 100 – decid personalitatea și skillul fiecărui bot (unul atent poate refuza o treabă riscantă, unul lent pornește mai târziu).",
+      "help": "Le spune boților că aici ceva se poate cumpăra sau folosi pe un preț (un perk, un banc de upgrade, o cutie misterioasă, o capcană, un loc de turetă); îl iau cum ar face un om, când își permit și e liniște. Sau ceva pe care se apasă E, ori un pickup peste care trec (fără preț: viață când sunt răniți, o armă când n-au armă principală, orice altceva după greutatea lui). Influența personalității: 0 – ascultă exact; 50 – ca de obicei; 100 – decid personalitatea și skillul fiecărui bot (unul atent poate refuza o treabă riscantă, unul lent pornește mai târziu).",
       "example": "Când începe o rundă, rulează „Boți: ofertă”.",
       "in": {
         "exec": {
@@ -9467,6 +9468,53 @@
             "greedy": "Lacom",
             "skilled": "Priceput",
             "novice": "Începător"
+          }
+        }
+      }
+    },
+    "bot~say": {
+      "title": "Bot: spune",
+      "help": "Un bot scrie o replică pe chat, pentru toată lumea sau doar pentru echipa lui. Leagă „Text” de la „Formatează textul” sau dintr-o variabilă ca s-o construiești; o „Valoare” legată se pune după text. Nu face nimic pentru un om. „Spus” e nu când n-a scris-o (chatul boților e oprit sau sunt prea multe replici deodată).",
+      "more": "Replica pleacă împreună cu restul chatului botului, deci apare o clipă mai târziu, iar un bot mort vorbește cum vorbesc morții. Până la 120 de caractere; comenzile de chat și codurile de culoare nu trec niciodată. Contează setarea hostului pentru chatul boților: dacă e oprită, boții nu spun nimic.",
+      "cost": "Un bot spune cel mult o replică la 1,5 secunde, iar toți boții împreună 5 deodată și apoi una pe secundă. Ce trece de asta nu se mai spune. După „Mesaj pe chat”, verifică dacă jucătorul nu e bot, altfel boții își răspund unii altora.",
+      "example": "Când un jucător dă spawn, rulează „Bot: spune” și se afișează rezultatul.",
+      "in": {
+        "exec": {
+          "help": "Rulează acest nod."
+        },
+        "bot": {
+          "label": "Bot",
+          "help": "Bot: un jucător. Are nevoie de un fir."
+        },
+        "text": {
+          "label": "Text",
+          "help": "Replica de spus. Lasă gol ca să folosești setarea."
+        },
+        "value": {
+          "label": "Valoare",
+          "help": "Valoarea. Opțional."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Continuă când termină."
+        },
+        "said": {
+          "label": "Spus",
+          "help": "Da când replica e pe drum."
+        }
+      },
+      "params": {
+        "text": {
+          "label": "Text",
+          "help": "Text: litere, cifre, spații și punctuație simplă. Dacă pinul cu același nume are un fir, se folosește acela."
+        },
+        "chat": {
+          "label": "Chat",
+          "help": "Alege una: Toată lumea, Echipa lui.",
+          "choices": {
+            "all": "Toată lumea",
+            "team": "Echipa lui"
           }
         }
       }
@@ -19146,7 +19194,7 @@
         },
         "start": {
           "label": "Index de start",
-          "help": "Un număr de la 0 la 7."
+          "help": "Un număr de la 0 la 31."
         }
       }
     },
@@ -19899,6 +19947,1436 @@
             "break": "Sticlă spartă",
             "lambda": "Lambda"
           }
+        }
+      }
+    },
+    "wpn~on_fire": {
+      "title": "Arma trage",
+      "help": "Rulează când o armă custom (Studioul de arme) trage: trăgătorul, numele armei și de unde pleacă și încotro merge focul. Lasă numele armei gol pentru orice armă.",
+      "example": "„Arma trage” afișează în consola serverului ce dă.",
+      "out": {
+        "then": {
+          "help": "Continuă când termină."
+        },
+        "player": {
+          "label": "Trăgător",
+          "help": "Trăgător: un jucător."
+        },
+        "weapon": {
+          "label": "Armă",
+          "help": "Armă: text."
+        },
+        "pos": {
+          "label": "Țeavă",
+          "help": "Țeavă: o poziție sau o direcție (X, Y, Z)."
+        },
+        "dir": {
+          "label": "Țintire",
+          "help": "Țintire: o poziție sau o direcție (X, Y, Z)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Numele armei",
+          "help": "Un nume, așa cum îl știe harta sau jocul (litere, cifre, _ . -)."
+        }
+      }
+    },
+    "wpn~on_alt_fire": {
+      "title": "Arma folosește focul secundar",
+      "help": "Rulează când se folosește focul secundar al unei arme custom (click dreapta): unde țintește cel care o ține și cine e acolo.",
+      "example": "„Arma folosește focul secundar” afișează în consola serverului ce dă.",
+      "out": {
+        "then": {
+          "help": "Continuă când termină."
+        },
+        "player": {
+          "label": "Jucător",
+          "help": "Jucătorul."
+        },
+        "weapon": {
+          "label": "Armă",
+          "help": "Armă: text."
+        },
+        "pos": {
+          "label": "Poziția țintită",
+          "help": "Poziția țintită: o poziție sau o direcție (X, Y, Z)."
+        },
+        "target": {
+          "label": "Țintit",
+          "help": "Țintit: o entitate (ceva din hartă)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Numele armei",
+          "help": "Un nume, așa cum îl știe harta sau jocul (litere, cifre, _ . -)."
+        }
+      }
+    },
+    "wpn~on_hit": {
+      "title": "Arma lovește",
+      "help": "Rulează când glonțul, proiectilul sau lanțul unei arme custom lovește un jucător sau orice primește daune.",
+      "example": "„Arma lovește” afișează în consola serverului ce dă.",
+      "out": {
+        "then": {
+          "help": "Continuă când termină."
+        },
+        "player": {
+          "label": "Trăgător",
+          "help": "Trăgător: un jucător."
+        },
+        "weapon": {
+          "label": "Armă",
+          "help": "Armă: text."
+        },
+        "victim": {
+          "label": "Lovit",
+          "help": "Lovit: o entitate (ceva din hartă)."
+        },
+        "pos": {
+          "label": "Poziția loviturii",
+          "help": "Poziția loviturii: o poziție sau o direcție (X, Y, Z)."
+        },
+        "damage": {
+          "label": "Daune",
+          "help": "Daune: un număr."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Numele armei",
+          "help": "Un nume, așa cum îl știe harta sau jocul (litere, cifre, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_land": {
+      "title": "Proiectilul aterizează",
+      "help": "Rulează când proiectilul unei arme custom se declanșează (la impact, cu fitil sau de la distanță): unde, normala suprafeței și ce a lovit.",
+      "example": "„Proiectilul aterizează” afișează în consola serverului ce dă.",
+      "out": {
+        "then": {
+          "help": "Continuă când termină."
+        },
+        "player": {
+          "label": "Proprietar",
+          "help": "Proprietar: un jucător."
+        },
+        "weapon": {
+          "label": "Armă",
+          "help": "Armă: text."
+        },
+        "proj": {
+          "label": "Proiectil",
+          "help": "Proiectil: o entitate (ceva din hartă)."
+        },
+        "pos": {
+          "label": "Poziție",
+          "help": "Poziția."
+        },
+        "normal": {
+          "label": "Normală",
+          "help": "Normală: o poziție sau o direcție (X, Y, Z)."
+        },
+        "hit": {
+          "label": "Lovit",
+          "help": "Lovit: o entitate (ceva din hartă)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Numele armei",
+          "help": "Un nume, așa cum îl știe harta sau jocul (litere, cifre, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_touch": {
+      "title": "Proiectilul atinge un jucător",
+      "help": "Rulează când proiectilul unei arme custom atinge un jucător (înainte să se declanșeze, să se lipească sau să treacă prin el).",
+      "example": "„Proiectilul atinge un jucător” afișează în consola serverului ce dă.",
+      "out": {
+        "then": {
+          "help": "Continuă când termină."
+        },
+        "player": {
+          "label": "Proprietar",
+          "help": "Proprietar: un jucător."
+        },
+        "weapon": {
+          "label": "Armă",
+          "help": "Armă: text."
+        },
+        "proj": {
+          "label": "Proiectil",
+          "help": "Proiectil: o entitate (ceva din hartă)."
+        },
+        "victim": {
+          "label": "Atins",
+          "help": "Atins: o entitate (ceva din hartă)."
+        },
+        "pos": {
+          "label": "Poziție",
+          "help": "Poziția."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Numele armei",
+          "help": "Un nume, așa cum îl știe harta sau jocul (litere, cifre, _ . -)."
+        }
+      }
+    },
+    "wpn~on_proj_bounce": {
+      "title": "Proiectilul ricoșează",
+      "help": "Rulează de fiecare dată când proiectilul unei arme custom ricoșează (sau un glonț ricoșează).",
+      "example": "„Proiectilul ricoșează” afișează în consola serverului ce dă.",
+      "out": {
+        "then": {
+          "help": "Continuă când termină."
+        },
+        "player": {
+          "label": "Proprietar",
+          "help": "Proprietar: un jucător."
+        },
+        "weapon": {
+          "label": "Armă",
+          "help": "Armă: text."
+        },
+        "proj": {
+          "label": "Proiectil",
+          "help": "Proiectil: o entitate (ceva din hartă)."
+        },
+        "pos": {
+          "label": "Poziție",
+          "help": "Poziția."
+        },
+        "normal": {
+          "label": "Normală",
+          "help": "Normală: o poziție sau o direcție (X, Y, Z)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Numele armei",
+          "help": "Un nume, așa cum îl știe harta sau jocul (litere, cifre, _ . -)."
+        }
+      }
+    },
+    "wpn~on_reload": {
+      "title": "Arma se reîncarcă",
+      "help": "Rulează când o armă custom începe reîncărcarea sau când se apasă tasta ei de reload (cu comportamente de reload).",
+      "example": "„Arma se reîncarcă” afișează în consola serverului ce dă.",
+      "out": {
+        "then": {
+          "help": "Continuă când termină."
+        },
+        "player": {
+          "label": "Jucător",
+          "help": "Jucătorul."
+        },
+        "weapon": {
+          "label": "Armă",
+          "help": "Armă: text."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Numele armei",
+          "help": "Un nume, așa cum îl știe harta sau jocul (litere, cifre, _ . -)."
+        }
+      }
+    },
+    "wpn~on_equip": {
+      "title": "Arma e scoasă în mână",
+      "help": "Rulează când un jucător scoate în mână o armă custom.",
+      "example": "„Arma e scoasă în mână” afișează în consola serverului ce dă.",
+      "out": {
+        "then": {
+          "help": "Continuă când termină."
+        },
+        "player": {
+          "label": "Jucător",
+          "help": "Jucătorul."
+        },
+        "weapon": {
+          "label": "Armă",
+          "help": "Armă: text."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Numele armei",
+          "help": "Un nume, așa cum îl știe harta sau jocul (litere, cifre, _ . -)."
+        }
+      }
+    },
+    "wpn~on_kill": {
+      "title": "Arma omoară",
+      "help": "Rulează când o armă custom omoară: ucigașul, victima și unde a căzut.",
+      "example": "„Arma omoară” afișează în consola serverului ce dă.",
+      "out": {
+        "then": {
+          "help": "Continuă când termină."
+        },
+        "player": {
+          "label": "Ucigaș",
+          "help": "Ucigaș: un jucător."
+        },
+        "weapon": {
+          "label": "Armă",
+          "help": "Armă: text."
+        },
+        "victim": {
+          "label": "Victimă",
+          "help": "Victimă: un jucător."
+        },
+        "pos": {
+          "label": "Poziție",
+          "help": "Poziția."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Numele armei",
+          "help": "Un nume, așa cum îl știe harta sau jocul (litere, cifre, _ . -)."
+        }
+      }
+    },
+    "wpn~on_item": {
+      "title": "Obiectul e folosit",
+      "help": "Rulează când un obiect din Studioul de arme e luat (obiecte de atins) sau folosit din buzunar (obiecte purtate).",
+      "example": "„Obiectul e folosit” afișează în consola serverului ce dă.",
+      "out": {
+        "then": {
+          "help": "Continuă când termină."
+        },
+        "player": {
+          "label": "Jucător",
+          "help": "Jucătorul."
+        },
+        "weapon": {
+          "label": "Obiect",
+          "help": "Obiect: text."
+        },
+        "used": {
+          "label": "Folosit din buzunar",
+          "help": "Folosit din buzunar: da sau nu."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Numele armei",
+          "help": "Un nume, așa cum îl știe harta sau jocul (litere, cifre, _ . -)."
+        }
+      }
+    },
+    "wpn~on_bought": {
+      "title": "Arma custom e cumpărată",
+      "help": "Rulează când un jucător sau un bot cumpără o armă sau un obiect custom (Studioul de arme): din meniul de arme, din consolă sau la cumpărăturile botului. Nu și muniția, nici una primită sau găsită. Lasă numele armei gol pentru orice armă.",
+      "example": "„Arma custom e cumpărată” afișează în consola serverului ce dă.",
+      "out": {
+        "then": {
+          "help": "Continuă când termină."
+        },
+        "player": {
+          "label": "Jucător",
+          "help": "Jucătorul."
+        },
+        "weapon": {
+          "label": "Armă",
+          "help": "Numele ei din Studioul de arme, de exemplu plasma_rifle."
+        },
+        "price": {
+          "label": "Preț",
+          "help": "Cât a plătit (0 într-un mod în care armele sunt gratis)."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Numele armei",
+          "help": "Un nume, așa cum îl știe harta sau jocul (litere, cifre, _ . -)."
+        }
+      }
+    },
+    "wpn~held": {
+      "title": "Arma custom din mână",
+      "help": "Arma custom (Studioul de arme) din mâna unui jucător: numele ei, de exemplu plasma_rifle. Text gol pentru o armă originală a jocului sau pentru un jucător mort.",
+      "example": "Când un jucător dă spawn, se citește „Arma custom din mână” și se afișează în consola serverului.",
+      "in": {
+        "player": {
+          "label": "Jucător",
+          "help": "Jucătorul. Are nevoie de un fir."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Armă",
+          "help": "Numele ei din Studioul de arme; gol dacă nu e niciuna."
+        }
+      }
+    },
+    "wpn~is_holding": {
+      "title": "Ține arma custom?",
+      "help": "Are jucătorul arma custom asta (Studioul de arme) în mână? Lasă arma goală pentru orice armă custom.",
+      "example": "Când un jucător dă spawn, se citește „Ține arma custom?” și se afișează în consola serverului.",
+      "in": {
+        "player": {
+          "label": "Jucător",
+          "help": "Jucătorul. Are nevoie de un fir."
+        },
+        "weapon": {
+          "label": "Armă",
+          "help": "Armă: text. Lasă gol ca să folosești setarea."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "O ține",
+          "help": "O ține: da sau nu."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Armă",
+          "help": "Text: litere, cifre, spații și punctuație simplă. Dacă pinul cu același nume are un fir, se folosește acela."
+        }
+      }
+    },
+    "wpn~has": {
+      "title": "Are arma custom?",
+      "help": "Are jucătorul la el arma custom asta (în mână sau nu) sau are obiectul ăsta în buzunar? Nu pentru un jucător mort.",
+      "example": "Când un jucător dă spawn, se citește „Are arma custom?” și se afișează în consola serverului.",
+      "in": {
+        "player": {
+          "label": "Jucător",
+          "help": "Jucătorul. Are nevoie de un fir."
+        },
+        "weapon": {
+          "label": "Armă",
+          "help": "Armă: text. Lasă gol ca să folosești setarea."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "O are",
+          "help": "O are: da sau nu."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Armă",
+          "help": "Text: litere, cifre, spații și punctuație simplă. Dacă pinul cu același nume are un fir, se folosește acela."
+        }
+      }
+    },
+    "wpn~take": {
+      "title": "Ia arma custom",
+      "help": "Îi ia unui jucător o armă custom (sau tot ce are dintr-un obiect); celelalte arme îi rămân. „Luată” e nu când n-o avea, e mort sau armele custom nu rulează.",
+      "more": "Leagă „Arma custom din mână” la „Armă” ca să-i iei ce are în mână. Ca să dai una, folosește „Dă armă”.",
+      "example": "Când un jucător dă spawn, rulează „Ia arma custom” și se afișează rezultatul.",
+      "in": {
+        "exec": {
+          "help": "Rulează acest nod."
+        },
+        "player": {
+          "label": "Jucător",
+          "help": "Jucătorul. Are nevoie de un fir."
+        },
+        "weapon": {
+          "label": "Armă",
+          "help": "Armă: text. Lasă gol ca să folosești setarea."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Continuă când termină."
+        },
+        "done": {
+          "label": "Luată",
+          "help": "Da când o avea și acum nu o mai are."
+        }
+      },
+      "params": {
+        "weapon": {
+          "label": "Armă",
+          "help": "Text: litere, cifre, spații și punctuație simplă. Dacă pinul cu același nume are un fir, se folosește acela."
+        }
+      }
+    },
+    "wpn~menu": {
+      "title": "Deschide meniul de arme custom",
+      "help": "Îi deschide unui jucător meniul de arme custom, ca atunci când scrie /weapons: cele pe care modul le oferă echipei lui. Cumpărarea respectă în continuare regulile modului (zona de cumpărare, timpul de cumpărare, banii). „Deschis” e nu pentru boți sau acolo unde modul nu oferă niciuna.",
+      "more": "Ce arme sunt în el decide lista „Arme custom” a modului (panoul modului sau fila „Moduri” din Studioul de arme).",
+      "example": "Dacă scrii /guns sau !guns se deschide meniul de arme custom: cuvântul modului tău pentru el, în setarea nodului „Comandă de chat”.",
+      "in": {
+        "exec": {
+          "help": "Rulează acest nod."
+        },
+        "player": {
+          "label": "Jucător",
+          "help": "Jucătorul. Are nevoie de un fir."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Continuă când termină."
+        },
+        "opened": {
+          "label": "Deschis",
+          "help": "Da când meniul s-a deschis."
+        }
+      }
+    },
+    "cls~on_chosen": {
+      "title": "Clasă aplicată",
+      "help": "Rulează când i se aplică unui jucător clasa (Studioul de clase): la fiecare spawn cu o clasă (aleasă din meniu sau dată de mod), la o alegere sau un schimbător de clasă care se aplică imediat și la „Setează clasa” (imediat pentru un jucător în viață, la următorul spawn pentru unul mort). Un „Setează clasa” din fluxul ăsta îl rulează din nou. Lasă numele clasei gol pentru orice clasă.",
+      "example": "„Clasă aplicată” afișează în consola serverului ce dă.",
+      "out": {
+        "then": {
+          "help": "Continuă când termină."
+        },
+        "player": {
+          "label": "Jucător",
+          "help": "Jucătorul."
+        },
+        "class": {
+          "label": "Clasă",
+          "help": "Clasă: text."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Numele clasei",
+          "help": "Un nume, așa cum îl știe harta sau jocul (litere, cifre, _ . -)."
+        }
+      }
+    },
+    "cls~on_ability": {
+      "title": "Abilitate folosită",
+      "help": "Rulează după ce un jucător folosește una dintre abilitățile clasei lui (slotul 1-16): din tasta ei, singur dacă e bot, sau prin „Folosește abilitatea”. Lasă numele clasei gol pentru orice clasă.",
+      "example": "„Abilitate folosită” afișează în consola serverului ce dă.",
+      "out": {
+        "then": {
+          "help": "Continuă când termină."
+        },
+        "player": {
+          "label": "Jucător",
+          "help": "Jucătorul."
+        },
+        "class": {
+          "label": "Clasă",
+          "help": "Clasă: text."
+        },
+        "slot": {
+          "label": "Slot",
+          "help": "Slot: un număr."
+        }
+      },
+      "params": {
+        "name": {
+          "label": "Numele clasei",
+          "help": "Un nume, așa cum îl știe harta sau jocul (litere, cifre, _ . -)."
+        }
+      }
+    },
+    "cls~set": {
+      "title": "Setează clasa",
+      "help": "Îi dă unui jucător clasa asta acum (numele din Studioul de clase, de exemplu medic): viața, viteza, modelul, armele și abilitățile ei. O clasă goală îi ia clasa. „Gata” e nu când gm_classes nu rulează sau nu există clasa.",
+      "example": "Când un jucător dă spawn, rulează „Setează clasa” și se afișează rezultatul.",
+      "in": {
+        "exec": {
+          "help": "Rulează acest nod."
+        },
+        "player": {
+          "label": "Jucător",
+          "help": "Jucătorul. Are nevoie de un fir."
+        },
+        "class": {
+          "label": "Clasă",
+          "help": "Clasă: text. Lasă gol ca să folosești setarea."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Continuă când termină."
+        },
+        "done": {
+          "label": "Gata",
+          "help": "Gata: da sau nu."
+        }
+      },
+      "params": {
+        "class": {
+          "label": "Clasă",
+          "help": "Text: litere, cifre, spații și punctuație simplă. Dacă pinul cu același nume are un fir, se folosește acela."
+        }
+      }
+    },
+    "cls~get": {
+      "title": "Clasa jucătorului",
+      "help": "Clasa pe care o are acum un jucător (numele ei, de exemplu medic) sau text gol dacă n-are niciuna.",
+      "example": "Când un jucător dă spawn, se citește „Clasa jucătorului” și se afișează în consola serverului.",
+      "in": {
+        "player": {
+          "label": "Jucător",
+          "help": "Jucătorul. Are nevoie de un fir."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Clasă",
+          "help": "Clasă: text."
+        }
+      }
+    },
+    "cls~is": {
+      "title": "E din clasa?",
+      "help": "Clasa jucătorului e asta? Mai multe nume cu spații între ele: oricare dintre ele.",
+      "example": "Când un jucător dă spawn, se citește „E din clasa?” și se afișează în consola serverului.",
+      "in": {
+        "player": {
+          "label": "Jucător",
+          "help": "Jucătorul. Are nevoie de un fir."
+        },
+        "class": {
+          "label": "Clasă",
+          "help": "Clasă: text. Lasă gol ca să folosești setarea."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Este",
+          "help": "Este: da sau nu."
+        }
+      },
+      "params": {
+        "class": {
+          "label": "Clasă",
+          "help": "Text: litere, cifre, spații și punctuație simplă. Dacă pinul cu același nume are un fir, se folosește acela."
+        }
+      }
+    },
+    "cls~use_ability": {
+      "title": "Folosește abilitatea",
+      "help": "Folosește una dintre abilitățile clasei jucătorului ca și cum ar fi apăsat tasta ei (cooldownul și folosirile se aplică). „A rulat” e nu când e în cooldown, nu mai are folosiri sau jucătorul nu are abilitatea.",
+      "example": "Când un jucător dă spawn, rulează „Folosește abilitatea” și se afișează rezultatul.",
+      "in": {
+        "exec": {
+          "help": "Rulează acest nod."
+        },
+        "player": {
+          "label": "Jucător",
+          "help": "Jucătorul. Are nevoie de un fir."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Continuă când termină."
+        },
+        "ran": {
+          "label": "A rulat",
+          "help": "A rulat: da sau nu."
+        }
+      },
+      "params": {
+        "slot": {
+          "label": "Abilitate",
+          "help": "Alege una: Abilitatea 1, Abilitatea 2, Abilitatea 3, Abilitatea 4, Abilitatea 5, Abilitatea 6, Abilitatea 7, Abilitatea 8, Abilitatea 9, Abilitatea 10, Abilitatea 11, Abilitatea 12 și încă 4.",
+          "choices": {
+            "1": "Abilitatea 1",
+            "2": "Abilitatea 2",
+            "3": "Abilitatea 3",
+            "4": "Abilitatea 4",
+            "5": "Abilitatea 5",
+            "6": "Abilitatea 6",
+            "7": "Abilitatea 7",
+            "8": "Abilitatea 8",
+            "9": "Abilitatea 9",
+            "10": "Abilitatea 10",
+            "11": "Abilitatea 11",
+            "12": "Abilitatea 12",
+            "13": "Abilitatea 13",
+            "14": "Abilitatea 14",
+            "15": "Abilitatea 15",
+            "16": "Abilitatea 16"
+          }
+        }
+      }
+    },
+    "cls~reset_cooldown": {
+      "title": "Resetează cooldownul abilității",
+      "help": "Termină acum cooldownul unei abilități din clasa jucătorului (sau al tuturor): e gata din nou.",
+      "example": "Când un jucător dă spawn, rulează „Resetează cooldownul abilității”.",
+      "in": {
+        "exec": {
+          "help": "Rulează acest nod."
+        },
+        "player": {
+          "label": "Jucător",
+          "help": "Jucătorul. Are nevoie de un fir."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Continuă când termină."
+        }
+      },
+      "params": {
+        "slot": {
+          "label": "Abilitate",
+          "help": "Alege una: Toate, Abilitatea 1, Abilitatea 2, Abilitatea 3, Abilitatea 4, Abilitatea 5, Abilitatea 6, Abilitatea 7, Abilitatea 8, Abilitatea 9, Abilitatea 10, Abilitatea 11 și încă 5.",
+          "choices": {
+            "0": "Toate",
+            "1": "Abilitatea 1",
+            "2": "Abilitatea 2",
+            "3": "Abilitatea 3",
+            "4": "Abilitatea 4",
+            "5": "Abilitatea 5",
+            "6": "Abilitatea 6",
+            "7": "Abilitatea 7",
+            "8": "Abilitatea 8",
+            "9": "Abilitatea 9",
+            "10": "Abilitatea 10",
+            "11": "Abilitatea 11",
+            "12": "Abilitatea 12",
+            "13": "Abilitatea 13",
+            "14": "Abilitatea 14",
+            "15": "Abilitatea 15",
+            "16": "Abilitatea 16"
+          }
+        }
+      }
+    },
+    "cls~menu": {
+      "title": "Deschide meniul de clase",
+      "help": "Îi deschide unui jucător meniul de clase, ca atunci când scrie /class: clasele modului, alese după regulile lui. „Deschis” e nu pentru boți sau acolo unde jucătorii nu aleg (nu sunt clase sau le împarte modul).",
+      "more": "Ce clase sunt în el și dacă o alegere se aplică imediat sau la următorul spawn decide lista „Clase” a modului. „Cum primesc jucătorii o clasă” trebuie să fie meniul.",
+      "example": "Dacă scrii /hero sau !hero se deschide meniul de clase: cuvântul modului tău pentru el, în setarea nodului „Comandă de chat”.",
+      "in": {
+        "exec": {
+          "help": "Rulează acest nod."
+        },
+        "player": {
+          "label": "Jucător",
+          "help": "Jucătorul. Are nevoie de un fir."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Continuă când termină."
+        },
+        "opened": {
+          "label": "Deschis",
+          "help": "Da când meniul s-a deschis."
+        }
+      }
+    },
+    "power~apply": {
+      "title": "Aplică puterea",
+      "help": "Pune pe un jucător în viață una dintre puterile din Studioul de clase, pentru câteva secunde: încetinire, înghețare, ardere, scut, viteză, invizibilitate și altele. Intensitatea 0 e valoarea obișnuită. „De la” primește kill-ul pentru ardere și otrăvire, iar knockbackul îl împinge pe jucător în direcția opusă lui. Se termină la moarte și la următorul spawn.",
+      "more": "Ce înseamnă „Intensitate”: la Încetinire, Viteză și Gravitație e de câte ori normalul (0.5 e jumătate); la Ardere, Otrăvire și Vindecare e viață pe secundă; la Scut e partea dintr-o lovitură din față pe care o oprește (0 la 1); la Daune sporite e de câte ori daunele; la Invizibilitate e de la 1 (nevăzut) la 255 (văzut); la Săritură dublă e numărul de sărituri în plus; la Knockback, Cățărare pe pereți și Jetpack e cât de tare. Knockback-ul se întâmplă imediat, orice ar zice „Secunde”. Într-un mod cu clase, clasa unui jucător vine la 0,2 secunde după spawn și șterge puterile: acolo pornește de la „Clasă aplicată”, nu de la „Jucător spawnat”.",
+      "example": "Când un jucător dă spawn, rulează „Aplică puterea” și se afișează rezultatul.",
+      "in": {
+        "exec": {
+          "help": "Rulează acest nod."
+        },
+        "player": {
+          "label": "Jucător",
+          "help": "Jucătorul. Are nevoie de un fir."
+        },
+        "secs": {
+          "label": "Secunde",
+          "help": "Secunde: un număr. Lasă gol ca să folosești setarea."
+        },
+        "strength": {
+          "label": "Intensitate",
+          "help": "Intensitate: un număr. Lasă gol ca să folosești setarea."
+        },
+        "by": {
+          "label": "De la",
+          "help": "De la: un jucător. Opțional."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Continuă când termină."
+        },
+        "done": {
+          "label": "Aplicată",
+          "help": "Aplicată: da sau nu."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Putere",
+          "help": "Alege una: Încetinire, Înghețare, Ardere, Otrăvire, Marcaj (strălucire roșie), Knockback, Vindecare, Viteză, Scut, Daune sporite, Invizibilitate, Gravitație și încă 3.",
+          "choices": {
+            "slow": "Încetinire",
+            "freeze": "Înghețare",
+            "burn": "Ardere",
+            "poison": "Otrăvire",
+            "mark": "Marcaj (strălucire roșie)",
+            "knockback": "Knockback",
+            "heal": "Vindecare",
+            "speed": "Viteză",
+            "shield": "Scut",
+            "power": "Daune sporite",
+            "invisible": "Invizibilitate",
+            "gravity": "Gravitație",
+            "double_jump": "Săritură dublă",
+            "wall_climb": "Cățărare pe pereți",
+            "jetpack": "Jetpack"
+          }
+        },
+        "secs": {
+          "label": "Secunde",
+          "help": "Un număr de la 0.1 la 600. Dacă pinul cu același nume are un fir, se folosește acela."
+        },
+        "strength": {
+          "label": "Intensitate",
+          "help": "Un număr de la 0 la 3000. Dacă pinul cu același nume are un fir, se folosește acela."
+        }
+      }
+    },
+    "power~clear": {
+      "title": "Șterge puterile",
+      "help": "Termină o putere a unui jucător sau pe toate: de la „Aplică puterea”, de la abilitatea unei clase sau de la o armă custom. Puterea unei clase care ține până la moarte rămâne.",
+      "example": "Când un jucător dă spawn, rulează „Șterge puterile”.",
+      "in": {
+        "exec": {
+          "help": "Rulează acest nod."
+        },
+        "player": {
+          "label": "Jucător",
+          "help": "Jucătorul. Are nevoie de un fir."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Continuă când termină."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Putere",
+          "help": "Alege una: Toate, Încetinire, Înghețare, Ardere, Otrăvire, Marcaj (strălucire roșie), Vindecare, Viteză, Scut, Daune sporite, Invizibilitate, Gravitație și încă 3.",
+          "choices": {
+            "all": "Toate",
+            "slow": "Încetinire",
+            "freeze": "Înghețare",
+            "burn": "Ardere",
+            "poison": "Otrăvire",
+            "mark": "Marcaj (strălucire roșie)",
+            "heal": "Vindecare",
+            "speed": "Viteză",
+            "shield": "Scut",
+            "power": "Daune sporite",
+            "invisible": "Invizibilitate",
+            "gravity": "Gravitație",
+            "double_jump": "Săritură dublă",
+            "wall_climb": "Cățărare pe pereți",
+            "jetpack": "Jetpack"
+          }
+        }
+      }
+    },
+    "power~has": {
+      "title": "Are puterea?",
+      "help": "Are jucătorul acum puterea asta? De la „Aplică puterea”, de la abilitatea unei clase sau de la o armă custom.",
+      "example": "Când un jucător dă spawn, se citește „Are puterea?” și se afișează în consola serverului.",
+      "in": {
+        "player": {
+          "label": "Jucător",
+          "help": "Jucătorul. Are nevoie de un fir."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "O are",
+          "help": "O are: da sau nu."
+        }
+      },
+      "params": {
+        "power": {
+          "label": "Putere",
+          "help": "Alege una: Încetinire, Înghețare, Ardere, Otrăvire, Marcaj (strălucire roșie), Vindecare, Viteză, Scut, Daune sporite, Invizibilitate, Gravitație, Săritură dublă și încă 2.",
+          "choices": {
+            "slow": "Încetinire",
+            "freeze": "Înghețare",
+            "burn": "Ardere",
+            "poison": "Otrăvire",
+            "mark": "Marcaj (strălucire roșie)",
+            "heal": "Vindecare",
+            "speed": "Viteză",
+            "shield": "Scut",
+            "power": "Daune sporite",
+            "invisible": "Invizibilitate",
+            "gravity": "Gravitație",
+            "double_jump": "Săritură dublă",
+            "wall_climb": "Cățărare pe pereți",
+            "jetpack": "Jetpack"
+          }
+        }
+      }
+    },
+    "hint~nearest": {
+      "title": "Cel mai apropiat punct de hint",
+      "help": "Hintul de hartă de tipul ăsta cel mai apropiat de o poziție și direcția în care e orientat. Punctele sunt hinturile hărții (Editor de hărți sau Reparator nav, Hinturi); pe o hartă fără hinturi nu găsește nimic.",
+      "more": "Un punct e la nivelul podelei: adaugă 36 la Z ca să pui un jucător acolo. Un hint pentru o singură echipă contează doar pentru echipa aia; unul fără echipă contează pentru amândouă.",
+      "example": "Când începe o rundă, se citește „Cel mai apropiat punct de hint” și se afișează în consola serverului.",
+      "in": {
+        "pos": {
+          "label": "Poziție",
+          "help": "Poziția. Are nevoie de un fir."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Punct",
+          "help": "Punct: o poziție sau o direcție (X, Y, Z)."
+        },
+        "yaw": {
+          "label": "Orientare",
+          "help": "Direcția în care e orientat, în grade (0 când hintul nu spune)."
+        },
+        "found": {
+          "label": "Găsit",
+          "help": "Găsit: da sau nu."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Tip",
+          "help": "Alege una: Punct de campat, Punct de sniper, Punct de apărare, Buton, Punct de bază, Săritură, Ghemuire, Zonă de evitat.",
+          "choices": {
+            "camp": "Punct de campat",
+            "sniper": "Punct de sniper",
+            "hold": "Punct de apărare",
+            "use": "Buton",
+            "base": "Punct de bază",
+            "jump": "Săritură",
+            "duck": "Ghemuire",
+            "avoid": "Zonă de evitat"
+          }
+        },
+        "team": {
+          "label": "Echipă",
+          "help": "Alege una: Orice echipă, Teroriști, Antiteroriști.",
+          "choices": {
+            "any": "Orice echipă",
+            "t": "Teroriști",
+            "ct": "Antiteroriști"
+          }
+        }
+      }
+    },
+    "hint~random": {
+      "title": "Punct de hint aleatoriu",
+      "help": "Unul dintre hinturile hărții de tipul ăsta, altul la fiecare citire. Punctele sunt hinturile hărții (Editor de hărți sau Reparator nav, Hinturi); pe o hartă fără hinturi nu găsește nimic.",
+      "more": "Păstrează punctul într-o variabilă când ai nevoie de același de două ori. Un punct e la nivelul podelei: adaugă 36 la Z ca să pui un jucător acolo.",
+      "example": "Când începe o rundă, se citește „Punct de hint aleatoriu” și se afișează în consola serverului.",
+      "out": {
+        "out": {
+          "label": "Punct",
+          "help": "Punct: o poziție sau o direcție (X, Y, Z)."
+        },
+        "found": {
+          "label": "Găsit",
+          "help": "Găsit: da sau nu."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Tip",
+          "help": "Alege una: Punct de campat, Punct de sniper, Punct de apărare, Buton, Punct de bază, Săritură, Ghemuire, Zonă de evitat.",
+          "choices": {
+            "camp": "Punct de campat",
+            "sniper": "Punct de sniper",
+            "hold": "Punct de apărare",
+            "use": "Buton",
+            "base": "Punct de bază",
+            "jump": "Săritură",
+            "duck": "Ghemuire",
+            "avoid": "Zonă de evitat"
+          }
+        },
+        "team": {
+          "label": "Echipă",
+          "help": "Alege una: Orice echipă, Teroriști, Antiteroriști.",
+          "choices": {
+            "any": "Orice echipă",
+            "t": "Teroriști",
+            "ct": "Antiteroriști"
+          }
+        }
+      }
+    },
+    "hint~all": {
+      "title": "Toate punctele de hint",
+      "help": "Toate hinturile hărții de tipul ăsta, ca array de poziții (gol când nu e niciunul). Punctele sunt hinturile hărții (Editor de hărți sau Reparator nav, Hinturi); pe o hartă fără hinturi nu găsește nimic.",
+      "out": {
+        "out": {
+          "label": "Puncte",
+          "help": "Puncte: o listă de poziții sau direcții (X, Y, Z)."
+        }
+      },
+      "params": {
+        "kind": {
+          "label": "Tip",
+          "help": "Alege una: Punct de campat, Punct de sniper, Punct de apărare, Buton, Punct de bază, Săritură, Ghemuire, Zonă de evitat.",
+          "choices": {
+            "camp": "Punct de campat",
+            "sniper": "Punct de sniper",
+            "hold": "Punct de apărare",
+            "use": "Buton",
+            "base": "Punct de bază",
+            "jump": "Săritură",
+            "duck": "Ghemuire",
+            "avoid": "Zonă de evitat"
+          }
+        },
+        "team": {
+          "label": "Echipă",
+          "help": "Alege una: Orice echipă, Teroriști, Antiteroriști.",
+          "choices": {
+            "any": "Orice echipă",
+            "t": "Teroriști",
+            "ct": "Antiteroriști"
+          }
+        }
+      }
+    },
+    "jail~on_warden": {
+      "title": "Simon desemnat",
+      "help": "Rulează când un gardian devine Simon: ales, prin revendicare sau prin preluare.",
+      "example": "„Simon desemnat” afișează în consola serverului ce dă.",
+      "out": {
+        "then": {
+          "help": "Continuă când termină."
+        },
+        "player": {
+          "label": "Simon",
+          "help": "Simon: un jucător."
+        }
+      }
+    },
+    "jail~on_order": {
+      "title": "Ordin dat",
+      "help": "Rulează când deținuții primesc un ordin. „Simon” e nimeni când ordinul l-a dat închisoarea.",
+      "example": "„Ordin dat” afișează în consola serverului ce dă.",
+      "out": {
+        "then": {
+          "help": "Continuă când termină."
+        },
+        "player": {
+          "label": "Simon",
+          "help": "Simon: un jucător."
+        },
+        "order": {
+          "label": "Ordin",
+          "help": "freeday, stay, follow, goto, race, box, simon, redlight, react, hide sau none."
+        }
+      }
+    },
+    "jail~on_rebel": {
+      "title": "Rebel declarat",
+      "help": "Rulează când un deținut ajunge KOS (kill on sight): pentru revoltă sau pentru că a ieșit dintr-unul dintre jocurile lui Simon.",
+      "example": "„Rebel declarat” afișează în consola serverului ce dă.",
+      "out": {
+        "then": {
+          "help": "Continuă când termină."
+        },
+        "player": {
+          "label": "Deținut",
+          "help": "Deținut: un jucător."
+        },
+        "why": {
+          "label": "Motiv",
+          "help": "Motiv: text."
+        },
+        "game": {
+          "label": "A pierdut un joc",
+          "help": "A pierdut un joc: da sau nu."
+        }
+      }
+    },
+    "jail~on_freekill": {
+      "title": "Freekill comis",
+      "help": "Rulează când un gardian omoară un deținut care nu era KOS.",
+      "example": "„Freekill comis” afișează în consola serverului ce dă.",
+      "out": {
+        "then": {
+          "help": "Continuă când termină."
+        },
+        "guard": {
+          "label": "Gardian",
+          "help": "Gardian: un jucător."
+        },
+        "victim": {
+          "label": "Deținut",
+          "help": "Deținut: un jucător."
+        }
+      }
+    },
+    "jail~on_lr_start": {
+      "title": "Ultima dorință începută",
+      "help": "Rulează când începe duelul ultimului deținut.",
+      "example": "„Ultima dorință începută” afișează în consola serverului ce dă.",
+      "out": {
+        "then": {
+          "help": "Continuă când termină."
+        },
+        "prisoner": {
+          "label": "Deținut",
+          "help": "Deținut: un jucător."
+        },
+        "guard": {
+          "label": "Gardian",
+          "help": "Gardian: un jucător."
+        },
+        "kind": {
+          "label": "Duel",
+          "help": "knife, deagle, scout, shotgun, s4s, guntoss, noscope, he, roulette sau race."
+        }
+      }
+    },
+    "jail~on_lr_end": {
+      "title": "Ultima dorință terminată",
+      "help": "Rulează când se termină duelul de ultimă dorință. „Câștigător” e nimeni când n-a câștigat niciunul.",
+      "example": "„Ultima dorință terminată” afișează în consola serverului ce dă.",
+      "out": {
+        "then": {
+          "help": "Continuă când termină."
+        },
+        "winner": {
+          "label": "Câștigător",
+          "help": "Câștigător: un jucător."
+        },
+        "loser": {
+          "label": "Învins",
+          "help": "Învins: un jucător."
+        },
+        "kind": {
+          "label": "Duel",
+          "help": "Duel: text."
+        }
+      }
+    },
+    "jail~on_cells": {
+      "title": "Celule deschise",
+      "help": "Rulează când se deschid celulele. „Jucător” e cel care le-a deschis sau nimeni.",
+      "example": "„Celule deschise” afișează în consola serverului ce dă.",
+      "out": {
+        "then": {
+          "help": "Continuă când termină."
+        },
+        "player": {
+          "label": "Jucător",
+          "help": "Jucătorul."
+        },
+        "how": {
+          "label": "Cum",
+          "help": "bot_press, human_press, menu, auto sau freeday."
+        }
+      }
+    },
+    "jail~warden": {
+      "title": "Simon actual",
+      "help": "Simon în viață sau nimeni.",
+      "example": "Când începe o rundă, se citește „Simon actual” și se afișează în consola serverului.",
+      "out": {
+        "out": {
+          "label": "Simon",
+          "help": "Simon: un jucător."
+        }
+      }
+    },
+    "jail~is_rebel": {
+      "title": "E rebel?",
+      "help": "E deținutul ăsta KOS? Nu pentru gardieni și pentru morți.",
+      "example": "Când un jucător dă spawn, se citește „E rebel?” și se afișează în consola serverului.",
+      "in": {
+        "player": {
+          "label": "Jucător",
+          "help": "Jucătorul. Are nevoie de un fir."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Rebel",
+          "help": "Rebel: da sau nu."
+        }
+      }
+    },
+    "jail~order": {
+      "title": "Dă ordin",
+      "help": "Le dă deținuților un ordin în numele lui Simon, deschizând întâi celulele când e nevoie. „Poziție” e locul pentru „Mergeți la”, „Cursă” și „Roșu, verde” (fără fir: unde se uită Simon). „Dat” e nu când nu e rundă în curs, în timpul unei ultime dorințe sau fără Simon („Deschide celulele” și „Freeday” merg și fără el).",
+      "cost": "Cel mult un ordin pe secundă.",
+      "example": "Când începe o rundă, rulează „Dă ordin” și se afișează rezultatul.",
+      "in": {
+        "exec": {
+          "help": "Rulează acest nod."
+        },
+        "pos": {
+          "label": "Poziție",
+          "help": "Poziția. Opțional."
+        }
+      },
+      "out": {
+        "then": {
+          "help": "Continuă când termină."
+        },
+        "done": {
+          "label": "Dat",
+          "help": "Dat: da sau nu."
+        }
+      },
+      "params": {
+        "order": {
+          "label": "Ordin",
+          "help": "Alege una: Deschide celulele, Freeday, Stați pe loc, Urmați-l pe Simon, Mergeți la, Cursă, Box, Simon spune, Roșu, verde, Ultimul care reacționează, De-a v-ați ascunselea, Anulează ordinul.",
+          "choices": {
+            "open": "Deschide celulele",
+            "freeday": "Freeday",
+            "stay": "Stați pe loc",
+            "follow": "Urmați-l pe Simon",
+            "goto": "Mergeți la",
+            "race": "Cursă",
+            "box": "Box",
+            "simon": "Simon spune",
+            "redlight": "Roșu, verde",
+            "react": "Ultimul care reacționează",
+            "hide": "De-a v-ați ascunselea",
+            "none": "Anulează ordinul"
+          }
+        }
+      }
+    },
+    "race~on_start": {
+      "title": "Cursă: start",
+      "help": "Rulează când începe cursa.",
+      "example": "„Cursă: start” afișează în consola serverului ce dă.",
+      "out": {
+        "then": {
+          "help": "Continuă când termină."
+        },
+        "laps": {
+          "label": "Ture",
+          "help": "Ture: un număr."
+        },
+        "checkpoints": {
+          "label": "Checkpointuri",
+          "help": "Checkpointuri: un număr."
+        }
+      }
+    },
+    "race~on_checkpoint": {
+      "title": "Cursă: checkpoint trecut",
+      "help": "Rulează când un concurent trece prin următorul lui checkpoint.",
+      "example": "„Cursă: checkpoint trecut” afișează în consola serverului ce dă.",
+      "out": {
+        "then": {
+          "help": "Continuă când termină."
+        },
+        "player": {
+          "label": "Jucător",
+          "help": "Jucătorul."
+        },
+        "number": {
+          "label": "Checkpoint",
+          "help": "Checkpoint: un număr."
+        }
+      }
+    },
+    "race~on_lap": {
+      "title": "Cursă: tură terminată",
+      "help": "Rulează când un concurent termină o tură (și pe ultima).",
+      "example": "„Cursă: tură terminată” afișează în consola serverului ce dă.",
+      "out": {
+        "then": {
+          "help": "Continuă când termină."
+        },
+        "player": {
+          "label": "Jucător",
+          "help": "Jucătorul."
+        },
+        "lap": {
+          "label": "Tură",
+          "help": "Tură: un număr."
+        }
+      }
+    },
+    "race~on_finish": {
+      "title": "Cursă: sosire",
+      "help": "Rulează când un concurent trece linia de sosire.",
+      "example": "„Cursă: sosire” afișează în consola serverului ce dă.",
+      "out": {
+        "then": {
+          "help": "Continuă când termină."
+        },
+        "player": {
+          "label": "Jucător",
+          "help": "Jucătorul."
+        },
+        "place": {
+          "label": "Loc",
+          "help": "Loc: un număr."
+        },
+        "secs": {
+          "label": "Secunde",
+          "help": "Secunde: un număr."
+        }
+      }
+    },
+    "race~on_end": {
+      "title": "Cursă: final",
+      "help": "Rulează când se termină cursa. „Câștigător” e nimeni când n-a terminat nimeni.",
+      "example": "„Cursă: final” afișează în consola serverului ce dă.",
+      "out": {
+        "then": {
+          "help": "Continuă când termină."
+        },
+        "player": {
+          "label": "Câștigător",
+          "help": "Câștigător: un jucător."
+        }
+      }
+    },
+    "race~place": {
+      "title": "Locul în cursă",
+      "help": "Locul unui concurent, tura pe care e și checkpointurile trecute pe ea. 0 când nu e în cursă.",
+      "example": "Când un jucător dă spawn, se citește „Locul în cursă” și se afișează în consola serverului.",
+      "in": {
+        "player": {
+          "label": "Jucător",
+          "help": "Jucătorul. Are nevoie de un fir."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Loc",
+          "help": "Loc: un număr."
+        },
+        "lap": {
+          "label": "Tură",
+          "help": "Tură: un număr."
+        },
+        "checkpoint": {
+          "label": "Checkpointuri",
+          "help": "Checkpointuri: un număr."
+        }
+      }
+    },
+    "ze~on_first": {
+      "title": "Primul zombi ales",
+      "help": "Rulează pentru fiecare dintre primii zombi, când începe infecția.",
+      "example": "„Primul zombi ales” afișează în consola serverului ce dă.",
+      "out": {
+        "then": {
+          "help": "Continuă când termină."
+        },
+        "player": {
+          "label": "Zombi",
+          "help": "Zombi: un jucător."
+        }
+      }
+    },
+    "ze~on_infected": {
+      "title": "Om infectat",
+      "help": "Rulează când un zombi infectează un om. Nu și pentru primii zombi sau pentru cei care revin.",
+      "example": "„Om infectat” afișează în consola serverului ce dă.",
+      "out": {
+        "then": {
+          "help": "Continuă când termină."
+        },
+        "player": {
+          "label": "Jucător",
+          "help": "Jucătorul."
+        },
+        "attacker": {
+          "label": "Infectat de",
+          "help": "Infectat de: un jucător."
+        }
+      }
+    },
+    "ze~on_button": {
+      "title": "Buton apăsat de un om",
+      "help": "Rulează când un om apasă unul dintre butoanele hărții: chemarea transportului, deschiderea unei uși.",
+      "example": "„Buton apăsat de un om” afișează în consola serverului ce dă.",
+      "out": {
+        "then": {
+          "help": "Continuă când termină."
+        },
+        "player": {
+          "label": "Jucător",
+          "help": "Jucătorul."
+        },
+        "button": {
+          "label": "Buton",
+          "help": "Buton: o entitate (ceva din hartă)."
+        }
+      }
+    },
+    "ze~on_escape": {
+      "title": "Scăpare deschisă",
+      "help": "Rulează când se declanșează finalul hărții și nimeni nu mai revine. „Jucător” e cel care l-a declanșat sau nimeni.",
+      "example": "„Scăpare deschisă” afișează în consola serverului ce dă.",
+      "out": {
+        "then": {
+          "help": "Continuă când termină."
+        },
+        "player": {
+          "label": "Jucător",
+          "help": "Jucătorul."
+        }
+      }
+    },
+    "ze~on_escaped": {
+      "title": "Om scăpat",
+      "help": "Rulează pentru fiecare om care a scăpat, când runda e câștigată prin scăpare.",
+      "example": "„Om scăpat” afișează în consola serverului ce dă.",
+      "out": {
+        "then": {
+          "help": "Continuă când termină."
+        },
+        "player": {
+          "label": "Jucător",
+          "help": "Jucătorul."
+        }
+      }
+    },
+    "ze~on_end": {
+      "title": "Rundă de escape terminată",
+      "help": "Rulează când se termină o rundă de Zombie Escape: cine a câștigat și de ce.",
+      "example": "„Rundă de escape terminată” afișează în consola serverului ce dă.",
+      "out": {
+        "then": {
+          "help": "Continuă când termină."
+        },
+        "humans": {
+          "label": "Au câștigat oamenii",
+          "help": "Au câștigat oamenii: da sau nu."
+        },
+        "why": {
+          "label": "Motiv",
+          "help": "Motiv: text."
+        }
+      }
+    },
+    "ze~is_zombie": {
+      "title": "E zombi?",
+      "help": "E jucătorul ăsta un zombi în viață?",
+      "example": "Când un jucător dă spawn, se citește „E zombi?” și se afișează în consola serverului.",
+      "in": {
+        "player": {
+          "label": "Jucător",
+          "help": "Jucătorul. Are nevoie de un fir."
+        }
+      },
+      "out": {
+        "out": {
+          "label": "Zombi",
+          "help": "Zombi: da sau nu."
         }
       }
     }

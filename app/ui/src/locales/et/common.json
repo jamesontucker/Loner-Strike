@@ -100,12 +100,14 @@
     "appUnreachableRetry": "Rakendusega ei saanud ühendust. Proovi uuesti.",
     "addFailed": "Seda faili ei õnnestunud lisada.",
     "added": "Lisatud",
-    "stillAdding": "Lisamine käib. Edenemist näed lehel „Hangi juurde“.",
+    "stillAdding": "Lisamine käib. Edenemist näed lehel „Hangi kaarte ja muud“.",
     "lostComputer": "Ühendus Loner-Strike'iga kadus. Kui see kordub, taaskäivita rakendus.",
     "lostPhone": "Arvutiga ei saa ühendust. Kontrolli, et see oleks sees ja samas WiFi-võrgus kui see telefon.",
     "leaveAsk": "Lahkuda muudatusi salvestamata?",
     "leave": "Lahku",
-    "sending": "Saatmine…"
+    "sending": "Saatmine…",
+    "saveLeave": "Salvesta ja lahku",
+    "saveLeaveFailed": "Kõike ei õnnestunud salvestada. Sinu muudatused on alles."
   },
   "showAllMaps": "Näita kõiki kaarte",
   "size": "Suurus",
@@ -207,7 +209,55 @@
       "studio": "Mängurežiimide stuudio",
       "plugins": "Pluginastuudio",
       "creatures": "Olendistuudio",
+      "weapons": "Relvastuudio",
+      "classes": "Klassistuudio",
       "other": "teine leht"
     }
+  },
+  "noGameHelp": {
+    "title": "Mängu ei leitud",
+    "needs": "Loner-Strike töötab sinu enda Counter-Strike 1.6 või Condition Zeroga, aga kumbagi ei leitud sellest arvutist.",
+    "store": "Hangi see Steamist: <cs>Counter-Strike 1.6</cs> või <cz>Condition Zero</cz>. Kui see on installitud, klõpsa „Otsi uuesti“.",
+    "mac": "Macis on see Windowsi versioon, CrossOveris (<how>kuidas</how>).",
+    "lookAgain": "Otsi uuesti",
+    "looking": "Otsimine…",
+    "choose": "Vali mängu kaust",
+    "choosing": "Valimine…",
+    "pickerFailed": "Kausta valijat ei õnnestunud avada.",
+    "unreachable": "Rakendusega ei saanud ühendust.",
+    "found": "Leitud. Otsin uuesti…",
+    "hint": "Installitud kuhugi ebatavalisse kohta, näiteks teise Steami kogusse või kettale? Vali Half-Life'i kaust: see, milles on cstrike või czero.",
+    "onComputer": "Seadista mäng arvutis, kus Loner-Strike töötab.",
+    "getIt": "Hangi mäng",
+    "stillNone": "Ikka ei leitud Counter-Strike 1.6 ega Condition Zerot. Kui see on teises Steami kogus või teisel kettal, vali selle Half-Life'i kaust."
+  },
+  "sexPick": {
+    "label": "Mees või naine",
+    "auto": "Automaatne",
+    "man": "Mees",
+    "woman": "Naine",
+    "helpBots": "Automaatne lähtub nimest ja bottide lehe liugurist „Mehed ja naised“. Hääl, chat ja TI-vestlus järgivad seda.",
+    "helpFriend": "Automaatne lähtub nimest ja liugurist „Mehed ja naised“ või Career-režiimis Career-mängu meeste ja naiste vahekorrast. Hääl, chat ja TI-vestlus järgivad seda.",
+    "helpCareer": "Automaatne lähtub Career-mängu meeste ja naiste vahekorrast. Hääl, chat, TI-vestlus ja tekstid järgivad seda."
+  },
+  "modeGroups": {
+    "classic": "Klassikaline",
+    "dm": "Deathmatch",
+    "weapon": "Ainult üks relv",
+    "zombies": "Zombid",
+    "survival": "Ellujäämine",
+    "movement": "Liikumine",
+    "party": "Pidu",
+    "rpg": "RPG",
+    "more": "Veel režiime",
+    "moveTo": "Teisalda",
+    "moveLabel": "Teisalda {{mode}}…",
+    "putBack": "Pane tagasi oma kohale",
+    "onlyHere": "Ainult selles arvutis",
+    "movedTo": "{{mode}} on selles arvutis rühmas {{group}}.",
+    "putBackDone": "{{mode}} on tagasi oma rühmas.",
+    "yours": "Sinu omad",
+    "community": "Kogukond",
+    "added": "Lisatud"
   }
 }

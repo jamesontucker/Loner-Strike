@@ -194,5 +194,10 @@
     "saving": "Sine-save…"
   },
   "saved": "Na-save.",
+  "onDisk": {
+    "text": "Nagbago ang settings ng {{label}} mula nang basahin ito ng page na ito (sine-save ng game ang config nito pagsara). Magsimula ulit mula sa bagong settings, o panatilihin ang mga pinili mo? Kapag in-save mo ang mga pinili mo, papalitan nito ang nagbago.",
+    "reload": "Gamitin ang bagong settings",
+    "keep": "Panatilihin ang mga pinili ko"
+  },
   "seeThrough": "Transparent"
 }

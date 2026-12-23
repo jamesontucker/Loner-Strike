@@ -118,7 +118,6 @@
   "documentCouldntLoaded": "Không tải được tài liệu này.",
   "fileReadSaveCopy": "File này chỉ đọc: hãy lưu bản sao vào “Plugin của tôi” trước, rồi thử lại",
   "tryGameSeeRun": "Thử {{name}} trong game để xem nó chạy ở đây. Các dòng cũ về nó cũng hiện.",
-  "tryMyGame": "Thử trong game",
   "typeName": "Nhập tên.",
   "useLettersNumbers": "Dùng chữ cái, chữ số, - và _.",
   "useLettersNumbersName": "Tên chỉ dùng chữ cái, chữ số, - và _ (không dấu cách).",
@@ -156,6 +155,8 @@
   "menuPlayersOpenGuns": "Một menu người chơi mở bằng /guns để chọn.",
   "timer": "Hẹn giờ",
   "somethingEveryMinuteOnce": "Làm gì đó mỗi phút, và một lần 5 giây sau khi người chơi vào.",
+  "weaponTemplate": "Vũ khí tùy chỉnh",
+  "weaponTemplateBlurb": "Phản ứng với vũ khí tùy chỉnh từ Studio vũ khí: trúng đòn, kill, và vật phẩm được nhặt hoặc dùng.",
   "nameWord": "tên",
   "fromIncludeFilesCount_other": "Từ {{count}} file include trong game của bạn, loner.inc và ls_components.inc. {{nothing}}",
   "fromYourIncludeFiles": "Từ các file include trong game của bạn, loner.inc và ls_components.inc. {{nothing}}",
@@ -172,9 +173,8 @@
     "game": "Plugin của game",
     "include": "File include"
   },
-  "barInfo": "Lưu sẽ giữ lại phiên bản trước (Lịch sử). “Biên dịch” kiểm tra nó; “Thử trong game” đưa nó vào game và chơi lại map. {{save}} để lưu, {{compile}} để biên dịch.",
+  "barInfo": "Lưu sẽ giữ lại phiên bản trước (Lịch sử). “Biên dịch” kiểm tra nó; “Chơi thử” đưa nó vào game của bạn và chơi lại map. {{save}} để lưu, {{compile}} để biên dịch.",
   "noHistory": "Chưa có phiên bản cũ: chúng được giữ từ lần đầu file được lưu ở đây.",
-  "communityShareNote": "Cộng đồng không nhận plugin. Để chia sẻ, hãy tự đăng file .sma lên GameBanana hoặc AlliedModders ({{show}} trong “Thêm”). Để chia sẻ một chế độ ở đây, hãy làm nó trong <studio>Studio chế độ chơi</studio>.",
   "wholePlugin": "cả plugin",
   "fromTemplate": "từ mẫu",
   "guideWhat": {
@@ -250,5 +250,8 @@
     "searchEveryFunction": "tìm mọi hàm",
     "definedOnLine": "Được định nghĩa ở dòng {{line}} của file này."
   },
-  "draftFiles_other": "{{count}} file plugin"
+  "draftFiles_other": "{{count}} file plugin",
+  "publishNo": "“Cộng đồng” không nhận plugin: không có gì chạy code được chia sẻ ở đó. Tự đăng file .sma lên GameBanana hoặc AlliedModders (“Hiện trong…” ở mục “Thêm”), hoặc làm chế độ trong Studio chế độ chơi để đăng.",
+  "sendNo": "Plugin không được gửi tới server từ đây: “Xuất…” tạo file để bạn tự đặt lên server.",
+  "exportMenuNote": "Một file chứa plugin, để gửi cho ai đó hoặc đặt lên server"
 }

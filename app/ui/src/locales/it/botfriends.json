@@ -1,0 +1,143 @@
+{
+  "title": "Bot amici",
+  "row": {
+    "label": "Bot amici",
+    "change": "Cambia",
+    "hide": "Nascondi",
+    "info": "Bot che ti piacciono o che hai creato (le persone vere sono in «Gioca con gli amici»). Spunta chi viene a questa partita.",
+    "none": "Ancora nessun bot amico. Aggiungine uno dopo una partita, o creane uno nella pagina «Persone».",
+    "count": "In arrivo: {{count}} (max {{max}})",
+    "countNote": "I bot amici contano nel numero di bot. Su {{bots}} bot: amici {{friends}}, altri {{rest}}.",
+    "countOver": "In questa partita ci sono solo {{bots}} bot: vengono gli amici in cima alla lista, fino a {{bots}} (prima quelli con «Porta sempre»).",
+    "max": "Possono venire 8 amici alla volta. Togli la spunta a uno per portarne un altro.",
+    "invite": "Porta {{name}}",
+    "always": "Porta sempre",
+    "alwaysInfo": "Ha la precedenza quando i bot non bastano.",
+    "team": "Squadra per {{name}}",
+    "teams": {
+      "with": "Con te",
+      "against": "Contro di te",
+      "random": "Casuale"
+    },
+    "manage": "Gestisci amici",
+    "saving": "Salvataggio…"
+  },
+  "kinds": {
+    "bot": "Da una partita",
+    "made": "Creato da te",
+    "real": "Ispirato a un giocatore vero"
+  },
+  "last": {
+    "title": "Chi c'era nella tua ultima partita",
+    "note": "{{map}}, {{when}}. Aggiungi un bot per tenerlo tra gli amici.",
+    "kd": "Kill: {{kills}}, morti: {{deaths}}",
+    "add": "Aggiungi amico",
+    "adding": "Aggiunta…",
+    "isFriend": "Amico",
+    "full": "La tua lista è piena (32). Rimuovi un amico per aggiungerne un altro.",
+    "added": "{{name}} ora è tra i tuoi bot amici.",
+    "likes": {
+      "high": "Ti apprezza",
+      "mid": "Neutrale",
+      "low": "Non è un tuo fan"
+    }
+  },
+  "unfriend": {
+    "tk": "{{name}} ti ha tolto dagli amici dopo troppi teamkill.",
+    "insult": "{{name}} ti ha tolto dagli amici dopo troppi insulti.",
+    "dismiss": "OK"
+  },
+  "people": {
+    "tab": "Bot amici",
+    "loading": "Lettura dei tuoi bot amici…",
+    "title": "I tuoi bot amici",
+    "note": "Amici: {{count}} su {{max}}. Gli amici giocano al loro livello: non meglio di chiunque altro con gli stessi numeri.",
+    "empty": "Ancora nessun bot amico. Aggiungi dei bot dopo una partita in «Gioca», scrivi /friend <nome> in partita, o creane uno qui.",
+    "remove": "Rimuovi",
+    "removing": "Rimozione…",
+    "removeAsk": "Togliere {{name}} dai tuoi bot amici? Se ne va anche la vostra storia insieme. Il bot potrebbe comunque tornare come habitué.",
+    "removed": "{{name}} non è più tra i tuoi amici.",
+    "export": "Esporta",
+    "import": "Importa un amico",
+    "importing": "Importazione…",
+    "imported": "{{name}} ora è tra i tuoi bot amici.",
+    "history": "Partite insieme: {{games}}, l'ultima {{when}}",
+    "historyNone": "Ancora nessuna partita insieme",
+    "make": "Crea un amico",
+    "full": "La tua lista è piena (32 amici).",
+    "mic": "Microfono:",
+    "mics": {
+      "loves": "adora parlare",
+      "sometimes": "a volte",
+      "rarely": "raramente",
+      "never": "mai (scrive)"
+    },
+    "micAuto": "Automatico ({{habit}})",
+    "micAutoPlain": "Automatico",
+    "micInfo": "Quanto parla questo amico in chat vocale nelle tue partite invece di scrivere. «Parlare o scrivere» nella pagina «Bot» imposta il livello generale; un amico che adora il microfono parla molto più di così, chi ha poca voglia di parlare scrive quasi sempre. «Automatico» va in base al carattere: quanto ama chiacchierare, l'età, quanto gli piace fare lo sbruffone."
+  },
+  "make": {
+    "title": "Crea un amico",
+    "note": "Una scheda giocatore come quella della Career: {{budget}} punti da distribuire tra mira, riflessi, sangue freddo, gioco di squadra e utility. L'aggressività è gratis.",
+    "name": "Nome",
+    "kind": "Tipo",
+    "kindMade": "Inventato",
+    "kindReal": "Ispirato a un giocatore vero",
+    "realRule": "Ispirato a un giocatore vero: la chat riflette solo la personalità e non afferma mai nulla sulla persona reale. Se lo condividi, ne sei responsabile.",
+    "arch": "Carattere",
+    "archNone": "Estratto dal nome",
+    "traits": "Tratti",
+    "traitAny": "Qualsiasi",
+    "pos": "Ruolo",
+    "gun": "Arma",
+    "left": "Punti rimasti: {{count}}",
+    "over": "Punti oltre il budget: {{count}}",
+    "add": "Aggiungi amico",
+    "adding": "Salvataggio…",
+    "cancel": "Annulla",
+    "added": "{{name}} ora è tra i tuoi bot amici."
+  },
+  "pos": {
+    "entry": "Entry",
+    "awp": "AWPer",
+    "support": "Support",
+    "lurk": "Lurker",
+    "anchor": "Anchor"
+  },
+  "stats": {
+    "aim": "Mira",
+    "reflexes": "Riflessi",
+    "nerve": "Sangue freddo",
+    "teamwork": "Gioco di squadra",
+    "utility": "Utility",
+    "aggression": "Aggressività"
+  },
+  "career": {
+    "recruitTitle": "Bot amici ai provini",
+    "recruitNote": "Anche i tuoi amici possono fare il provino. Li conosci, quindi i loro numeri si vedono.",
+    "recruit": "Porta ai provini",
+    "recruiting": "Salvataggio…",
+    "recruited": "{{name}} è ai provini.",
+    "there": "In questa Career",
+    "mark": "Amico",
+    "none": "Ancora nessun bot amico. Creane qualcuno nella pagina «Persone».",
+    "ringerTitle": "Merc",
+    "ringerNote": "Un bot amico fa da merc solo per la prossima serata, poi torna a casa.",
+    "ringerShort": "Ti mancano titolari: un merc copre il buco.",
+    "friend": "Amico",
+    "sitout": "Resta fuori",
+    "pickFriend": "Scegli un amico",
+    "pickSitout": "Scegli chi resta fuori",
+    "bring": "Prendi un merc",
+    "bringing": "Salvataggio…",
+    "brought": "{{name}} gioca la prossima serata come merc.",
+    "playing": "{{name}} è il tuo merc per la prossima serata.",
+    "satOut": "{{name}} resta fuori.",
+    "sendHome": "Rimanda a casa",
+    "sending": "Salvataggio…",
+    "notNow": "Il merc si prende per la prossima scrim o partita, prima che inizi."
+  },
+  "errors": {
+    "unreachable": "Impossibile raggiungere l'app."
+  }
+}

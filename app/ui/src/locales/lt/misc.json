@@ -111,24 +111,30 @@
   },
   "botCommands": {
     "title": "Ką gali pasakyti botams",
-    "note": "Tinka bet kokia panaši formuluotė komandos čate, kai įjungta „Botai tau atsako“. Pradėk boto vardu, kad paklaustum tik jo. Kiekvienas botas sprendžia pagal savo charakterį: lurkeris gali ignoruoti komandą, turtingas gali tau nupirkti tą AWP, o dažniausiai kas nors atsako.",
+    "note": "Tinka bet kokia panaši formuluotė komandos čate, kai įjungta „Botai tau atsako“. Pradėk boto vardu, kad paklaustum tik jo. Kai žaidžia keli žmonės, vardu pašauktas botas klauso to, kas paklausė vėliausiai, o kiti botai paskirstomi po lygiai. Kiekvienas botas sprendžia pagal savo charakterį: lurkeris gali ignoruoti įsakymą, botas su pinigais gali tau nupirkti tą AWP, o dažniausiai kas nors atsako.",
     "group": {
       "moving": "Judėjimas",
+      "time": "Kiek laiko",
+      "teamwork": "Komandinis žaidimas",
       "buying": "Pirkimas",
       "grenades": "Granatos",
       "callouts": "Callout'ai",
       "bomb": "Bomba",
       "questions": "Klausimai",
+      "games": "Žaidimai",
       "fun": "Šiaip dėl juoko"
     },
     "lines": {
-      "moving": "eik b, rushinam a, skirstomės a, visi mid, eik b lėtai, feikas b, atgal, saugok flangą, sek paskui mane, treidink mane, ateik čia, lauk čia, nesvarbu",
-      "buying": "eco, forsinam, full buy, kas nors nupirkit man awp, dropink man aką, duok bombą",
-      "grenades": "flashink man, flash long, smoke mid, mesk granatą į juos",
+      "moving": "sek paskui mane, eik b, rushinam a, rotate, einam b lėtai, feikas b, atgal, saugok flangą, ateik čia, lauk čia, wait for my go, be quiet, spread out, you go first, get out of my way, nesvarbu",
+      "time": "laikyk b dvi minutes, iki planto, iki raundo galo, kol pasakysiu stop",
+      "teamwork": "treidink mane, užkelk mane, pridenk kol plantuoju, nekyšok lauk manęs, watch that door, nešaudykit, he's low, protect Nap, let me clutch",
+      "buying": "eko, forsinam, perkam viską, kas nors nupirkit man awp, numesk man ak, buy armor, pick up that gun, switch to your pistol, save your gun",
+      "grenades": "flešink man, can you guys flash the bomb site, dūmink mid, buy flashes, flash b when we get to the tunnel",
       "callouts": "du long, awp mid, visi b, bomba b, vienas short, mažai hp",
-      "bomb": "dėk b, dėk čia, eik defuzint, kur bomba",
+      "bomb": "plantuok b, don't plant yet, duok bombą, guard the bomb, eik defuzint, kur bomba",
       "questions": "pinigai?, koks ginklas?, hp?, kiek killų?, turi šarvus?, kiek liko?, kur jie?, kur tu?, kas turi awp?, jie eco?",
-      "fun": "šokinėk, tupinėk, nuspreikink tą sieną"
+      "games": "strat roulette, red light green light, simon says jump, eik ant peilių, lenktynės iki b, slėpynės, kitas raundas tik pistoletai",
+      "fun": "copy me, padaryk ką nors beprotiško, traukinukas, be my bodyguards, shoot at the sky, išmeskit ginklus, disco, šokit, roast me, nuspreikink tą sieną"
     }
   },
   "docs": {
@@ -270,6 +276,7 @@
     "notWorking": "Neveikia: {{reason}}",
     "silentMac": "Iš mikrofono negaunama garso. Leisk Loner-Strike: „System Settings“ > „Privacy & Security“ > „Microphone“, tada išjunk ir vėl įjunk šią funkciją.",
     "silentWindows": "Iš mikrofono negaunama garso. Patikrink, ar jis neužtildytas ir ar Windows leidžia programoms jį naudoti („Parametrai“, „Privatumas“, „Mikrofonas“).",
+    "noMic": "Šiame kompiuteryje nerasta mikrofono. Prijunk jį (arba ausines su mikrofonu), tada išjunk ir vėl įjunk šią funkciją. Iki tol įsakymus botams rašyk čate.",
     "unsupported": "Balso komandos iš mikrofono veikia Windows ir Mac programose.",
     "noProgram": "Šioje Loner-Strike kopijoje nėra balso programos. Turėtų padėti programos perdiegimas.",
     "key": "Kalbėjimo klavišas",
@@ -291,7 +298,8 @@
     "askFirst": "Įjungti botų balso komandas? Kol hostini žaidimą iš skilties „Žaisti“, Loner-Strike klausosi tavo mikrofono ir šiame kompiuteryje paverčia tai, ką sakai, tekstu. Joks garsas nesaugomas ir niekur nesiunčiamas, ir suprantamas tik tavo balsas.",
     "askFirstPtt": "„Spausk ir kalbėk“ įrašo klavišo priskyrimą į tavo userconfig.cfg.",
     "askInstall": "Pirmiausia reikia kalbos modelių ({{size}}), įdiegiamų vieną kartą šiam kompiuteriui ir bendrų su tavo serverių balsu.",
-    "turnOn": "Įjungti"
+    "turnOn": "Įjungti",
+    "languageAndModel": "Kalba ir kalbos modelis"
   },
   "voiceChoice": {
     "language": "Kalba, kuria kalbi",
@@ -306,7 +314,9 @@
     "smallSlow": "Šiame kompiuteryje Small kiekvienai eilutei išgirsti gali užtrukti kelias sekundes. Base greitesnis.",
     "recommended": "Rekomenduojama šiam kompiuteriui",
     "downloaded": "Atsisiųsta",
-    "notDownloaded": "Atsisiunčiama pasirinkus"
+    "notDownloaded": "Atsisiunčiama pasirinkus",
+    "baseShort": "Greitas, tinka daugumai žaidėjų",
+    "smallShort": "Tikslesnis, maždaug tris kartus lėtesnis"
   },
   "files": {
     "parts_one": "{{count}} dalis",
@@ -407,6 +417,7 @@
     "stopRecPlain": "Baigti įrašymą",
     "record": "Įrašyti demo",
     "more2": "Daugiau",
+    "controls": "Žaidimo valdymas",
     "chooseMap": "Pasirink žemėlapį",
     "changeMapBtn": "Keisti žemėlapį",
     "cancel": "Atšaukti",
@@ -438,6 +449,8 @@
       "8": "Vaizdo žaidimų muzika, eteryje nuo 2003-iųjų",
       "9": "2000-ųjų hitai",
       "10": "Nu metal – nuo Korn iki Linkin Park",
+      "11": "2000-ųjų repas ir R&B iš Paryžiaus hiphopo stoties Generations",
+      "12": "Nostalgiškas 90-ųjų ir 2000-ųjų R&B",
       "13": "Ambient ir downtempo",
       "14": "Ambient tekstūros be ritmo",
       "15": "Instrumentinis hiphopas ir future soul",

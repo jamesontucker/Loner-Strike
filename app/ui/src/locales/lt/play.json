@@ -5,7 +5,11 @@
     "note": "Kiekvienas režimas prisimena savo nustatymus. Kiekvienoje kortelėje parašyta, kaip gerai botai <nowrap>jį žaidžia.</nowrap>",
     "getMore": "Gauti daugiau režimų",
     "pick": "Pasirink režimą",
-    "community": "Daugiau režimų iš skilties „Bendruomenė“ →"
+    "community": "Daugiau režimų iš skilties „Bendruomenė“ →",
+    "search": "Ieškoti režimų",
+    "recent": "Neseniai žaistieji",
+    "all": "Visi režimai",
+    "noMatch": "Joks režimas neatitinka „{{q}}“."
   },
   "launch": {
     "opening": "Atidaromas žaidimas {{game}}…",
@@ -17,8 +21,7 @@
     "restarting": "Iš naujo paleidžiamas žaidimas {{game}}…",
     "restartingOn": "Iš naujo paleidžiamas žaidimas {{game}} žemėlapyje {{map}}…",
     "startAgain": "Vis dar neatsidarė? Paleisk dar kartą",
-    "restartPlayMode": "Paleisti {{game}} iš naujo ir žaisti režimą {{mode}} žemėlapyje {{map}}",
-    "restartPlay": "Paleisti {{game}} iš naujo ir žaisti žemėlapyje {{map}}",
+    "restartAndPlay": "Paleisti iš naujo ir žaisti",
     "playMode": "Žaisti: {{mode}}, {{map}}",
     "play": "Žaisti žemėlapyje {{map}}",
     "restartingShort": "Paleidžiama iš naujo…",
@@ -43,14 +46,10 @@
   "start": {
     "title": "Pradėti žaidimą",
     "openOnComputer": "Žaidimas {{game}} atidarytas kompiuteryje. Pradėk žaidimą jo meniu „New Game“ arba uždaryk jį ir pradėk žaidimą čia.",
-    "openNotHosting": "Žaidimas {{game}} atidarytas, bet žaidimo nehostina. Pasirink viską čia, ir Loner-Strike jį paleis iš naujo jau su tavo žaidimu, arba pradėk žaidimą jo meniu „New Game“.",
-    "intro": "Pasirink režimą, žemėlapį ir botus. Loner-Strike paleis žaidimą ir savaime prisijungs.",
     "openMods": "Atidaryti skiltį „Modai“",
     "stuck": "Vis dar neprisijungia? Pataisyk skiltyje „Modai“.",
-    "fineTune": "Patobulink skiltyse „<bots>Botai</bots>“, „<rules>Taisyklės</rules>“ arba „<addons>Priedai</addons>“ ir keisk bet ką vėliau čia arba žaidime su F3.",
-    "or": "Arba",
-    "openingLower": "atidaromas žaidimas {{game}}…",
-    "openMenu": "atidaryti {{game}} pagrindinį meniu"
+    "more": "Daugiau: „<bots>Botai</bots>“, „<rules>Taisyklės</rules>“, „<addons>Priedai</addons>“",
+    "openMainMenu": "Atidaryti pagrindinį meniu"
   },
   "field": {
     "mode": "Režimas",
@@ -58,21 +57,16 @@
     "modesFailed": "Nepavyko įkelti režimų",
     "retry": "Bandyti dar kartą",
     "loadingModes": "Įkeliami režimai…",
-    "modeInfo": "Režimas, kuriuo prasideda žaidimas. Kiekvienas režimas prisimena savo nustatymus, o įėjus į žaidimą jį galima pakeisti.",
     "map": "Žemėlapis",
-    "mapInfo": "Pirmiausia rodomi neseniai žaisti ir mėgstamiausi žemėlapiai, tada šiam režimui skirti žemėlapiai. Atidaryk sąrašą ir rašyk, kad ieškotum.",
     "timeLimit": "Laiko limitas",
-    "timeLimitInfo": "Kiek trunka žemėlapis iki kito. „Nėra“ – žaidžiama, kol pakeisi.",
     "asMode": "Kaip numato režimas",
     "none": "Nėra",
     "noBots": "Nėra",
     "minutes": "{{n}} min",
     "friendlyFire": "Šaudymas į savus",
-    "friendlyFireInfo": "Įjungta: kulkos ir granatos žeidžia tavo komandos narius.",
     "off": "Išjungta",
     "on": "Įjungta",
     "bots": "Botai",
-    "botsInfo": "Kiek botų žaidžia. Kiekvienas užima žaidėjo vietą, tad palik vietos draugams.",
     "difficulty": "Botų sunkumas",
     "difficultyInfo": "Kokie protingi botai: kiek jie pastabūs, kokia jų taktika, kaip juda komanda. Taiklumą ir reakciją lemia botų stilius. Daugumai botų stilių tinka „Sunkus“.",
     "level": {
@@ -82,11 +76,25 @@
       "expert": "Ekspertas"
     },
     "style": "Botų stilius",
-    "styleInfo": "Kaip botai taiko, reaguoja ir elgiasi: nuo naujokų iki įtartinai gerų. „Mišrus lobis“ kiekvienam botui duoda savo lygį, kaip tikrame serveryje."
+    "styleGroup": {
+      "1": "Be streso",
+      "2": "Kaip tikrame serveryje",
+      "3": "Geri žaidėjai",
+      "4": "Labai sunku"
+    },
+    "botsSame": "Tas pat kaip „<bots>Botai</bots>“ · pakeitimai įsigalioja pradėjus žaidimą"
+  },
+  "rules": {
+    "line": "Taisyklės: {{time}}, {{fire}}",
+    "asMode": "režimo laiko limitas",
+    "noLimit": "be laiko limito",
+    "fireOn": "šaudymas į savus įjungtas",
+    "fireOff": "šaudymas į savus išjungtas"
   },
   "jump": {
     "title": "Iškart į žaidimą",
-    "note": "Pradeda iškart su aukščiau nurodytais nustatymais."
+    "note": "Pradeda iškart su aukščiau nurodytais nustatymais.",
+    "noneForMode": "Režimui {{mode}} žemėlapių dar nėra. <link>Gauk žemėlapių</link>, sukurtų jam."
   },
   "live": {
     "changingMap": "Žemėlapis keičiamas į {{map}}…",
@@ -98,9 +106,14 @@
     "playIt": "Žaisti",
     "loadingPreset": "Įkeliamas šablonas „{{name}}“…",
     "gameMode": "Žaidimo režimas",
+    "switchMode": "Keisti režimą…",
     "reloads": "Perjungus žemėlapis įkeliamas iš naujo.",
     "changeMapAsk": "Pakeisti žemėlapį į {{map}}? Visi žaidžiantieji persikels į jį.",
-    "changeMap": "Keisti žemėlapį"
+    "changeMap": "Keisti žemėlapį",
+    "keyOverlay": "Žaidime {{key}} atidaro perdangą: botai, įsakymai, raundas ir žemėlapiai neišeinant iš žaidimo. <link>Nustatymai › Perdanga</link>",
+    "keyMenu": "Žaidime {{key}} atidaro Loner-Strike meniu žaidime. <link>Nustatymai › Perdanga</link>",
+    "keyTaken": "{{key}} tavo žaidime jau atlieka „{{cmd}}“, todėl perdanga dar neturi klavišo: <link>pasirink kitą skiltyje „Nustatymai › Perdanga“</link>.",
+    "keyOff": "Perdangos klavišas išjungtas: žaidime parašyk /overlay arba <link>įjunk klavišą skiltyje „Nustatymai › Perdanga“</link>."
   },
   "maps": {
     "recent": "Neseniai žaistieji",
@@ -110,14 +123,20 @@
     "forThisMode": "Žemėlapiai šiam režimui",
     "search": "Ieškoti žemėlapių",
     "label": "Žemėlapiai",
-    "noMatchGetMore": "Tinkamo žemėlapio nėra. Daugiau rasi skiltyje „<link>Gauti daugiau</link>“.",
+    "noMatchGetMore": "Tinkamo žemėlapio nėra. Daugiau rasi mygtuku „<link>Gauti žemėlapių</link>“.",
     "favorite": "mėgstamas",
-    "recentShort": "Neseniai"
+    "recentShort": "Neseniai",
+    "otherMaps": "Kiti žemėlapiai",
+    "showAll": "Rodyti visus žemėlapius",
+    "includeZm": "Įtraukti senus zm_ escape žemėlapius",
+    "zmEscapeTag": "zm_ escape",
+    "notForModeTry": "Žemėlapis {{map}} nesukurtas režimui {{mode}}, todėl žaisti gali būti nesmagu. Pabandyk <pick>{{other}}</pick>.",
+    "notForModeGet": "Žemėlapis {{map}} nesukurtas režimui {{mode}}, todėl žaisti gali būti nesmagu. <link>Gauk žemėlapių</link>, sukurtų jam."
   },
   "switch": {
     "noFavorites": "Mėgstamų žemėlapių dar nėra. Pažymėk juos žvaigždute puslapyje „<link>Žemėlapiai</link>“.",
     "noRecent": "Dar nežaistas nė vienas žemėlapis.",
-    "noMaps": "Žemėlapių dar nėra. Gauk jų skiltyje „<link>Gauti daugiau</link>“.",
+    "noMaps": "Žemėlapių dar nėra. Gauk jų mygtuku „<link>Gauti žemėlapių</link>“.",
     "label": "Žaisti režimą {{mode}}",
     "same": "Šį režimą jau žaidi. Pasirink žemėlapį, į kurį pereiti.",
     "pick": "Pasirink žemėlapį, kuriame žaisti. Režimas prisimena savo nustatymus.",

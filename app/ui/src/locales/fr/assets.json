@@ -134,5 +134,9 @@
   "textureCountMatchingMaps_one": "{{count}} texture correspondant à « {{query}} » dans les maps",
   "textureCountMatchingMaps_other": "{{count}} textures correspondant à « {{query}} » dans les maps",
   "mapsScopeSuffix": " · textures que les maps contiennent",
-  "andMore": "et {{count}} autres"
+  "andMore": "et {{count}} autres",
+  "no3d": "Cet ordinateur ne peut pas afficher la 3D ici.",
+  "view3dStopped": "La vue 3D s'arrête sans cesse sur cet ordinateur. Ton travail est en sécurité.",
+  "tryAgain": "Réessayer",
+  "resetView": "Réinitialiser la vue"
 }

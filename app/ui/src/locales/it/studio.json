@@ -398,7 +398,64 @@
     },
     "on": "Attivo",
     "playersTo": "a",
-    "detailsKind": "Dettagli · {{kind}}"
+    "detailsKind": "Dettagli · {{kind}}",
+    "weapons": {
+      "title": "Armi personalizzate",
+      "help": "Cosa offre questa modalità dallo Studio delle armi: da comprare (con /weapons: il menu d'acquisto del gioco non può elencare armi nuove), data a ogni spawn, o disattivata; un prezzo o un lato vuoto lascia quello dell'arma.",
+      "how": "Come la modalità offre {{name}}",
+      "buy": "Da comprare",
+      "spawn": "A ogni spawn",
+      "off": "Disattivata",
+      "ownPrice": "prezzo dell'arma",
+      "price": "Prezzo di {{name}}",
+      "side": "Chi può avere {{name}}",
+      "ownSide": "Come l'arma",
+      "both": "Entrambi",
+      "t": "Terroristi",
+      "ct": "Antiterroristi",
+      "add": "Aggiungi un'arma…",
+      "makeFirst": "Prima crea delle armi nello Studio delle armi.",
+      "noneOn": "Nessuna arma personalizzata in questa modalità. Aggiungi quelle create nello Studio delle armi."
+    },
+    "classes": {
+      "title": "Classi",
+      "none": "Aggiungi le classi create nello Studio delle classi che questa modalità deve offrire. Se qui non ce n'è nessuna, la modalità non ha classi.",
+      "pick": "Come la ottengono i giocatori",
+      "when": "Quando",
+      "change": "Una nuova scelta vale",
+      "pickWord": {
+        "menu": "Scelta da un menu",
+        "team": "In base alla squadra",
+        "random": "A caso",
+        "forced": "La decide la modalità"
+      },
+      "pickNote": {
+        "menu": "Ogni giocatore sceglie da un menu (scrivere /class lo riapre).",
+        "team": "Ogni giocatore riceve la prima classe della lista per la sua squadra.",
+        "random": "Ogni giocatore ne riceve una di queste a caso.",
+        "forced": "Nessuno sceglie: le assegnano i nodi «Imposta classe» della modalità."
+      },
+      "whenWord": {
+        "spawn": "A ogni spawn",
+        "round": "Una volta per round"
+      },
+      "changeWord": {
+        "next": "Dal prossimo spawn",
+        "now": "Subito"
+      },
+      "whoMay": "Chi può scegliere {{name}}",
+      "whoGets": "Chi riceve {{name}}",
+      "missing": "(non in questo gioco)",
+      "add": "Aggiungi una classe…",
+      "makeFirst": "Prima crea delle classi nello Studio delle classi."
+    },
+    "detailsWeapon": "Dettagli · Arma",
+    "thisWeapon": "La logica di quest'arma",
+    "weaponLogicTitle": "Logica dell'arma",
+    "weaponLogicNote": "La logica di {{weapon}} (Studio delle armi). Non è una modalità: una volta compilata si carica in ogni modalità e reagisce solo agli eventi di {{weapon}}, quindi parte solo da eventi dell'arma («Sparo dell'arma», «Colpo a segno dell'arma», «Proiettile atterrato»...). Va insieme all'arma quando la condividi o la mandi a un server.",
+    "category": "Categoria",
+    "categoryNone": "Nessuna (elencata in «Altre modalità»)",
+    "categoryNote": "Dove compare la modalità nelle liste delle modalità e nel Menu delle modalità. Viene salvata con la modalità, quindi la segue quando viene condivisa."
   },
   "modelPointPicker": {
     "bone": "Osso",
@@ -703,7 +760,10 @@
       "starterLibrary": "Libreria iniziale",
       "myLibrary": "La mia libreria",
       "values": "Valori",
-      "actions": "Azioni"
+      "actions": "Azioni",
+      "jailbreak": "Jailbreak",
+      "racing": "Corse",
+      "zombieEscape": "Zombie Escape"
     },
     "itsFields": "I campi di {{name}}.",
     "favorites": "Preferiti"
@@ -937,7 +997,14 @@
     "runTheRealCompiler": "Esegui il vero compilatore su questa modalità, senza installarla né avviare il gioco ({{mod}}B o F7)",
     "graphHasChanges": "Questo grafo ha modifiche non salvate. Iniziarne uno nuovo comunque?",
     "thisGraphHasChangesThatArent": "Questo grafo ha modifiche non salvate. Aprire l'esempio comunque?",
-    "crumb": "{{kind}}: {{name}}"
+    "crumb": "{{kind}}: {{name}}",
+    "weaponLogicRun": "Logica dell'arma: «Compila» la installa; prova l'arma in gioco",
+    "myWeaponLogic": "Logica dell'arma",
+    "backToWeapon": "Torna allo Studio delle armi",
+    "logicFor": "Logica di {{name}}",
+    "publishWeaponLogic": "La logica di un'arma si pubblica insieme all'arma: usa «Pubblica…» nello Studio delle armi.",
+    "publishFixFirst": "Prima correggi i problemi: «Pubblica» controlla la modalità, poi la condivide.",
+    "sendNo": "Lo Studio delle modalità non manda ancora le modalità ai server. «Installa» la mette nel tuo gioco."
   },
   "tabBar": {
     "graphs": "Grafi",
@@ -1182,7 +1249,11 @@
     "nodes_other": "{{count}} nodi",
     "countAll_one": "{{count}} modalità",
     "countAll_other": "{{count}} modalità",
-    "countShown": "{{shown}} su {{count}}"
+    "countShown": "{{shown}} su {{count}}",
+    "weaponLogic": "Logica delle armi",
+    "weaponLogicNote": "Queste appartengono ad armi create nello Studio delle armi. Non sono modalità di gioco: ognuna gira ogni volta che la sua arma viene usata.",
+    "forWeapon": "Arma: {{name}}",
+    "openWeapon": "Apri nello Studio delle armi"
   },
   "count": {
     "warnings_one": "{{count}} avviso",
@@ -1331,7 +1402,7 @@
     },
     "quest": {
       "name": "Il committente",
-      "blurb": "Un NPC ti chiede di trovare il suo biglietto; riportaglielo e ti paga. Flag per giocatore, un dialogo e un oggetto interattivo."
+      "blurb": "Un NPC ti chiede di ritrovare un biglietto perduto; riportaglielo e ti paga. Flag per giocatore, un dialogo e un oggetto interattivo."
     },
     "exampleName": "{{name}} (esempio)",
     "tourName": "{{name}} (tour)"
@@ -1444,5 +1515,29 @@
       "color": "Colore {{number}}",
       "event": "Evento {{number}}"
     }
+  },
+  "translations": {
+    "title": "Traduzioni",
+    "noTexts": "Ancora nessun messaggio, menu o testo nell'HUD.",
+    "none_one": "{{count}} testo che i giocatori leggono. Aggiungi delle lingue così ogni giocatore lo legge nella lingua del suo gioco.",
+    "none_other": "{{count}} testi che i giocatori leggono. Aggiungi delle lingue così ogni giocatore li legge nella lingua del suo gioco.",
+    "help": "I giocatori leggono la modalità nella lingua del loro gioco. Tutto ciò che non è tradotto appare in inglese.",
+    "count": "{{done}} su {{count}}",
+    "open": "Traduci…",
+    "intro": "Scrivi i messaggi, i testi dell'HUD e i menu della modalità in altre lingue. Ogni giocatore li legge nella lingua del suo gioco; quello che resta vuoto appare in inglese. Il testo costruito dai valori («Formatta testo», variabili) resta com'è.",
+    "language": "Lingua",
+    "add": "Aggiungi una lingua…",
+    "remove": "Rimuovi {{lang}}",
+    "pickFirst": "Aggiungi una lingua per iniziare.",
+    "english": "Inglese",
+    "in": "{{text}} in {{lang}}",
+    "unused_one": "{{count}} traduzione è per un testo che la modalità non ha più.",
+    "unused_other": "{{count}} traduzioni sono per testi che la modalità non ha più.",
+    "dropUnused": "Rimuovile",
+    "tooLong": "Troppo lungo perché il gioco lo mostri: {{bytes}} byte su {{max}} (le lettere di alcune lingue ne occupano 2 o 3). Accorcialo.",
+    "note": "Installando la modalità, queste finiscono nel suo dizionario in gioco. «Esporta per qualsiasi server» se lo porta dietro.",
+    "done": "Fatto",
+    "exportSaveFirst": "Prima salva la modalità.",
+    "exportButton": "Esporta…"
   }
 }

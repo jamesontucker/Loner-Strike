@@ -1,0 +1,430 @@
+{
+  "pickMap": "Valitse kartta, jolle teet kuvioita",
+  "pickMapNote": "Kartat, joilla botit osaavat liikkua.",
+  "makePlans": "Tee kuvioita",
+  "noNavMaps": "Botit eivät vielä osaa liikkua millään kartoistasi. Karttalääkäri voi opettaa niille kartan.",
+  "otherMap": "Muu kartta",
+  "couldntOpen": "Karttaa {{map}} ei voitu avata",
+  "couldntLoad": "Kartan kuvioita ei voitu ladata.",
+  "reading": "Luetaan karttaa {{map}}…",
+  "noNav": "Botit eivät vielä tunne tätä karttaa",
+  "noNavOne": "Botit tarvitsevat nav-tiedoston löytääkseen tiensä kartalla, ennen kuin ne voivat seurata sillä kuvioita. Karttalääkäri voi tehdä sellaisen.",
+  "openDoctor": "Avaa Karttalääkäri",
+  "somewhere": "Nimetön paikka",
+  "near": {
+    "site": "Lähellä pommipaikkaa {{site}}",
+    "t": "Lähellä T-spawnia",
+    "ct": "Lähellä CT-spawnia"
+  },
+  "noPlaces": "Tämän kartan nav-tiedostossa ei ole paikkojen nimiä, joten pysähdyspaikat nimetään sen mukaan, mitä lähellä on.",
+  "addPlaces": "Nimeä paikat Callouteissa",
+  "groupN": "Ryhmä {{n}}",
+  "unnamed": "Nimetön kuvio",
+  "newPlan": "Uusi kuvio",
+  "newPlanButton": "Uusi kuvio…",
+  "plansFull": "Kuvioita voi olla kartalla enintään {{count}}.",
+  "modePlans_one": "+{{count}} kuvio toiselle pelitilalle",
+  "modePlans_other": "+{{count}} kuviota muille pelitiloille",
+  "modePlansInfo": "Kuviot tilan omille puolille (kuten Piilosta-tilan etsijöille) säilytetään sellaisinaan.",
+  "everyone": "Kaikki",
+  "parts": "Osa",
+  "tabs": {
+    "plans": "Kuviot",
+    "book": "Pelikirja",
+    "throws": "Tallennetut heitot"
+  },
+  "team": "Joukkue",
+  "undo": "Kumoa",
+  "redo": "Tee uudelleen",
+  "skipped_one": "{{count}} rivi tämän kartan kuvioista ei ollut luettavissa. Tallennus jättää sen pois.",
+  "skipped_other": "{{count}} riviä tämän kartan kuvioista ei ollut luettavissa. Tallennus jättää ne pois.",
+  "newer": "Nämä kuviot on tehty uudemmalla Loner-Strikella. Asetukset, joita tämä versio ei tunne, säilytetään sellaisinaan.",
+  "bots_one": "{{count}} botti",
+  "bots_other": "{{count}} bottia",
+  "whenShort": {
+    "any": "Mikä tahansa kierros",
+    "pistol": "Pistoolikierros",
+    "broke": "Rahattomana"
+  },
+  "start": {
+    "t": "Ei vielä T-kuvioita",
+    "ct": "Ei vielä CT-kuvioita",
+    "text": "Aloita valmiista, kuten splitistä tai rushista, ja vedä sen pysähdyspaikat sinne, minne haluat."
+  },
+  "newTitle": {
+    "t": "Uusi T-kuvio",
+    "ct": "Uusi CT-kuvio"
+  },
+  "whichSite": "Mikä pommipaikka?",
+  "placing": "Napsauta, minne ryhmä {{group}} menee seuraavaksi. Esc peruu.",
+  "mapHint": "Siirrä pysähdyspaikkaa vetämällä. Katsele ympärillesi vetämällä karttaa, zoomaa rullalla.",
+  "madeToo": "Tehtiin myös: {{plans}}. Kuvio päättyy johonkin niistä.",
+  "removeAsk": "Poistetaanko ”{{plan}}”?",
+  "saving": "Tallennetaan…",
+  "saved": "Tallennettu. Botit käyttävät sitä seuraavasta kierroksesta alkaen.",
+  "couldntSave": "Kuvioita ei voitu tallentaa.",
+  "savedWhere": "Tallennettu kartan mukana",
+  "saveInfo": "Kuviot säilytetään kartan mukana, joten ne ovat varmuuskopioissa ja kulkevat mukana, kun kopioit kartan palvelimelle.",
+  "test": "Testaa…",
+  "testNote": "Botit pelaavat kuvioitasi Karttasimulaattorissa, ja näet, kuinka usein ne voittavat",
+  "testSaves": "Tallentaa, ja sitten botit pelaavat kuvioitasi Karttasimulaattorissa",
+  "setting": "Kuinka usein botit käyttävät kuvioita…",
+  "settingNote": "”Botit käyttävät taktiikoita” Botit-sivulla",
+  "toServers": "Kopioi palvelimillesi…",
+  "toServersNote": "Kartat-sivulla: valitse kartta ja sitten ”Kopioi palvelimelle”",
+  "record_one": "Kierroksia voitettu tähän mennessä: {{won}}/{{count}}.",
+  "record_other": "Kierroksia voitettu tähän mennessä: {{won}}/{{count}}.",
+  "shared": {
+    "found_one": "Tämän kartan mukana tuli {{count}} kuvio: {{names}}. Botit käyttävät sitä vain, jos lisäät sen.",
+    "found_other": "Tämän kartan mukana tuli {{count}} kuviota: {{names}}. Botit käyttävät niitä vain, jos lisäät ne.",
+    "add": "Lisää kuvioihini",
+    "addMenu_one": "Lisää kartan mukana tullut kuvio",
+    "addMenu_other": "Lisää kartan mukana tulleet {{count}} kuviota",
+    "adding": "Lisätään…",
+    "added_one": "Lisätty. Botit käyttävät sitä seuraavasta kierroksesta alkaen.",
+    "added_other": "Lisätty. Botit käyttävät niitä seuraavasta kierroksesta alkaen.",
+    "full_one": "{{count}} kuvio jäi lisäämättä: kartalla voi olla niitä enintään {{max}}.",
+    "full_other": "{{count}} kuviota jäi lisäämättä: kartalla voi olla niitä enintään {{max}}."
+  },
+  "planSettings": "Kuvion asetukset",
+  "planName": "Kuvion nimi",
+  "sayIt": "Sano nimi pelissä, niin joukkueesi pelaa sen.",
+  "useIt": "Käytä",
+  "when": {
+    "any": "Mikä tahansa kierros",
+    "pistol": "Pistoolikierrokset",
+    "broke": "Rahattomana"
+  },
+  "howOften": "Kuinka usein",
+  "often": {
+    "rarely": "Harvoin",
+    "normal": "Normaalisti",
+    "often": "Usein",
+    "never": "Vain pyydettäessä"
+  },
+  "more": "Muuta",
+  "moreSet": "Täällä on jotain asetettuna",
+  "duplicate": "Monista",
+  "removePlan": "Poista kuvio",
+  "remove": "Poista",
+  "buy": "Ostot",
+  "buys": {
+    "any": "Kuten yleensä",
+    "save": "Säästö",
+    "force": "Force-osto"
+  },
+  "extras": "Ylimääräiset botit",
+  "extrasInfo": "Minne botit menevät, kun joukkue on suurempi kuin kuvio.",
+  "extrasBy": {
+    "auto": "Bottien valinta",
+    "big": "Suurimpaan ryhmään",
+    "even": "Tasaisesti",
+    "free": "Pelaavat omin päin"
+  },
+  "min": "Pienin joukkue",
+  "minInfo": "Kuviota ei käytetä, jos joukkueessa on vähemmän pelaajia kuin tämä.",
+  "limit": "Kertaa per puoliaika",
+  "limitInfo": "Kuinka monta kertaa sitä enintään käytetään ennen puolten vaihtoa.",
+  "noLimit": "Ei rajaa",
+  "deadline": "Aikaraja",
+  "deadlineInfo": "Jos joukkue ei ole tähän aikaan mennessä matkalla sisään, se pelaa seuraavan kuvion tai omin päin.",
+  "none": "Ei koskaan",
+  "secs": "s",
+  "otherwise": "Sitten pelaa",
+  "otherwiseNone": "Omin päin",
+  "finish": "Päättyy",
+  "finishInfo": "Kuvio on vain kierroksen alku. Sen lopussa botit valitsevat yhden näistä sen perusteella, mitä ovat nähneet.",
+  "modes": "Pelitilat",
+  "modesInfo": "Mitään ei valittu: mikä tahansa tavallinen tila. Tilassa, jota pelataan omalla tavallaan, T ja CT ovat sen puolet: Piilosta-tilan piiloutujat (T) ja etsijät (CT), Jailbreakin vangit (T) ja vartijat (CT), Base Builderin rakentajat (CT, viimeinen pysähdyspaikka on se, missä he rakentavat), Viimeisen puolustuksen puolustajat (CT), Zombie Plaguen ihmiset (CT). Battle Royale: kumpi tahansa puoli; kukin kuvion ryhmä on yhden BR-ryhmän pudotuspaikka ja sen jälkeen lootausreitti.",
+  "addGroup": "Lisää ryhmä",
+  "groupsFull": "Enintään {{count}} ryhmää",
+  "groupName": "Ryhmän nimi",
+  "howMany": "Montako ryhmässä {{group}}",
+  "fewer": "Vähemmän ryhmään {{group}}",
+  "moreIn": "Lisää ryhmään {{group}}",
+  "removeGroup": "Poista ryhmä",
+  "addStop": "Lisää pysähdyspaikka",
+  "stopsFull": "Enintään {{count}}",
+  "clickMap": "Napsauta karttaa…",
+  "removeStop": "Poista pysähdyspaikka {{n}}",
+  "doAt": "Kohdassa {{place}}",
+  "throwAt": "Heitä kohtaan {{place}}",
+  "acts": {
+    "go": "Jatka",
+    "wait": "Odota kaikkia",
+    "hold": "Pidä tässä",
+    "end": "Mene sisään"
+  },
+  "noThrow": "Ei heittoa",
+  "nades": {
+    "flash": "Flash",
+    "smoke": "Savu",
+    "he": "HE-kranaatti"
+  },
+  "goneThrow": "Poistettu heitto",
+  "savedThrows": "Tallennetut heitot",
+  "who": "Paras tähän",
+  "whoInfo": "Tehtävän saa botti, joka on siinä paras.",
+  "kinds": {
+    "any": "Kuka tahansa",
+    "awp": "Awppari",
+    "entry": "Entry",
+    "support": "Support",
+    "lurk": "Lurkkaaja",
+    "bomb": "Pommin kantaja",
+    "caller": "Calleri",
+    "anchor": "Ankkuri",
+    "rotator": "Rotaattori"
+  },
+  "job": "Tehtävä",
+  "jobs": {
+    "any": "Ei mitään",
+    "entry": "Mene ensimmäisenä sisään",
+    "trade": "Hoida tradet",
+    "flank": "Flankkaa",
+    "bait": "Vedä huomio",
+    "alive": "Pysy hengissä"
+  },
+  "gun": "Ase",
+  "gunInfo": "Mitä ne yrittävät ostaa, jos rahat riittävät.",
+  "guns": {
+    "any": "Oma valinta",
+    "awp": "AWP",
+    "rifle": "Kivääri",
+    "smg": "SMG",
+    "cheap": "Halpa ase",
+    "save": "Säästä rahaa"
+  },
+  "bot": "Botin nimi",
+  "botInfo": "Nimetty botti saa tämän tehtävän, kun se on joukkueessa.",
+  "anyone": "Kuka tahansa",
+  "pri": "Vajaalla joukkueella",
+  "priInfo": "Mitkä ryhmät täytetään ensin, kun joukkue on pienempi kuin kuvio.",
+  "pris": {
+    "1": "Täytä ensin",
+    "5": "Normaali",
+    "9": "Täytä viimeisenä"
+  },
+  "need": "Ei koskaan tyhjä",
+  "needInfo": "Jos sen botti kuolee, toinen ottaa paikan",
+  "quiet": "Kävele hiljaa",
+  "knife": "Juokse puukko kädessä",
+  "knifeInfo": "Kunnes kohtaavat jonkun",
+  "stay": "Älä koskaan rotaa",
+  "stayInfo": "Pysyvät paikallaan, kun pommi asetetaan muualle",
+  "post": "Kun pommi on asetettu",
+  "postInfoT": "Paikat, joita he pitävät, kun pommi on asetettu.",
+  "postInfoCt": "Missä he kokoontuvat, kun pommi on asetettu, ennen kuin menevät yhdessä sisään.",
+  "addSpot": "Lisää paikka",
+  "removeSpot": "Poista paikka {{n}}",
+  "postSpotOf": "Pommin asettamisen jälkeen, ryhmän {{group}} paikka {{n}}",
+  "stopOf": "Ryhmän {{group}} pysähdyspaikka {{n}}",
+  "startOf": "Mistä ryhmä {{group}} aloittaa",
+  "onContact": "Heitä, kun vihollisia näkyy",
+  "waitFor": "Odota",
+  "waits": {
+    "all": "Kaikkia",
+    "group": "Yhtä ryhmää",
+    "for": "Jonkin aikaa",
+    "until": "Tiettyyn aikaan asti"
+  },
+  "theGroup": "Ryhmä",
+  "howLong": "Kuinka kauan",
+  "leaveBy": "Lähde viimeistään",
+  "leaveByInfo": "Kierroksen aika, jolloin he jatkavat eteenpäin, vaikka muuten pitäisivät pidempään.",
+  "intoRound": "Aika kierroksessa",
+  "goEarly": "Lähde aiemmin",
+  "ends": {
+    "contact": "Vihollinen nähty",
+    "kill": "Tappo",
+    "smoke": "Savu laskeutunut"
+  },
+  "facing": "Katse",
+  "faces": {
+    "auto": "Sinne, mistä viholliset tulevat",
+    "0": "Oikealle (itä)",
+    "45": "Ylös oikealle",
+    "90": "Ylös (pohjoinen)",
+    "135": "Ylös vasemmalle",
+    "180": "Vasemmalle (länsi)",
+    "225": "Alas vasemmalle",
+    "270": "Alas (etelä)",
+    "315": "Alas oikealle"
+  },
+  "floor": "Kerros",
+  "floors": {
+    "low": "Alin",
+    "mid": "Keskimmäinen",
+    "top": "Ylin"
+  },
+  "problem": {
+    "noName": "Kuvio tarvitsee nimen, jossa on kirjaimia tai numeroita.",
+    "sameName": "Toisella tämän joukkueen kuviolla on jo se nimi.",
+    "noWay": "Botit eivät pääse tänne edelliseltä pysähdyspaikalta. Ne käyttävät lähintä paikkaa, johon pääsevät, tai ohittavat sen."
+  },
+  "playPlan": "Toista kuvio",
+  "playAgain": "Toista uudelleen",
+  "keepPlaying": "Jatka toistoa",
+  "pause": "Tauko",
+  "timeline": "Aika kierroksessa",
+  "log": {
+    "running": "Pelataan kuviota {{plan}}.",
+    "ready": "Kaikki valmiina. Mennään sisään.",
+    "flash": "{{group}}: flash lähtee",
+    "smoke": "{{group}}: savu lähtee",
+    "he": "{{group}}: kranu lähtee",
+    "hold": "{{group}}: pidetään tässä"
+  },
+  "templates": {
+    "blank": {
+      "name": "Tyhjä kuvio",
+      "text": "Yksi ryhmä ja yksi pysähdyspaikka"
+    },
+    "rush": {
+      "name": "Rush",
+      "text": "Kaikki sisään kerralla flashin takana"
+    },
+    "execute": {
+      "name": "Execute",
+      "text": "Savu, flash ja sitten sisään trade perässä"
+    },
+    "split": {
+      "name": "Split",
+      "text": "Kaksi ryhmää iskee pommipaikalle kahdesta suunnasta"
+    },
+    "default": {
+      "name": "Default",
+      "text": "Levittäydytään ja valitaan sitten, miten lopetetaan"
+    },
+    "fake": {
+      "name": "Fake",
+      "text": "Meteliä yhdellä pommipaikalla, isku toiselle"
+    },
+    "contact": {
+      "name": "Contact",
+      "text": "Hiivitään hiljaa, mennään, kun meidät nähdään"
+    },
+    "pick": {
+      "name": "Pickki ja meno",
+      "text": "AWP hakee tapon, sitten kaikki menevät"
+    },
+    "eco": {
+      "name": "Eco-rush",
+      "text": "Halpa rushi, kun rahat on loppu"
+    },
+    "antieco": {
+      "name": "Anti-eco",
+      "text": "Pareja, jotka tradeavat, rahatonta joukkuetta vastaan"
+    },
+    "postplant": {
+      "name": "Planttaa ja pidä",
+      "text": "Vallataan pommipaikka ja pidetään sitä kaukaa"
+    },
+    "212": {
+      "name": "2-1-2",
+      "text": "Kaksi kummallakin pommipaikalla, yksi midissä"
+    },
+    "32": {
+      "name": "3-2",
+      "text": "Kolme yhdellä pommipaikalla, kaksi toisella"
+    },
+    "stack": {
+      "name": "Stack",
+      "text": "Lähes kaikki yhdellä pommipaikalla"
+    },
+    "push": {
+      "name": "Pushi ja paluu",
+      "text": "Mennään vastaan aikaisin, sitten pidetään pommipaikkaa"
+    },
+    "retake": {
+      "name": "Pito ja retake",
+      "text": "Pidetään, sitten kokoonnutaan ja retaketaan yhdessä"
+    },
+    "ecostack": {
+      "name": "Eco-stack",
+      "text": "Kaikki yhdellä pommipaikalla, kun rahat on loppu"
+    }
+  },
+  "book": {
+    "title": {
+      "t": "T-pelikirja",
+      "ct": "CT-pelikirja"
+    },
+    "intro": "Mikä kuvio pelataan millä kierroksella. Jätä kohta tyhjäksi, niin botit valitsevat.",
+    "none": "Tee ensin kuvioita ja kerro sitten täällä, mille kierroksille ne ovat.",
+    "slot": {
+      "pistol": "Pistoolikierros",
+      "won": "Voitetun pistoolikierroksen jälkeen",
+      "lost": "Hävityn pistoolikierroksen jälkeen",
+      "gun": "Asekierrokset",
+      "slump": "Muutaman tappion jälkeen",
+      "last": "Puoliajan viimeinen kierros"
+    },
+    "info": {
+      "pistol": "Kunkin puoliajan ensimmäinen kierros.",
+      "won": "Kierros voitetun pistoolikierroksen jälkeen.",
+      "lost": "Kierros hävityn pistoolikierroksen jälkeen.",
+      "gun": "Kaikki muut kierrokset, kun rahat riittävät ostoihin.",
+      "slump": "Kun joukkue häviää kierroksen toisensa perään.",
+      "last": "Viimeinen kierros ennen puolten vaihtoa."
+    },
+    "auto": "Botit valitsevat.",
+    "normal": "Tavallinen kierros, ei kuviota",
+    "gone": "{{plan}} (poistettu)",
+    "add": "Valitse kuvio",
+    "another": "Lisää toinen",
+    "how": "Miten asekierrokset menevät",
+    "order": "Järjestyksessä",
+    "mix": "Sekaisin",
+    "planN": "Kuvio {{n}}",
+    "up": "Siirrä kuvio {{n}} ylös",
+    "down": "Siirrä kuvio {{n}} alas",
+    "remove": "Poista kuvio {{n}}",
+    "full": "Enintään {{count}} riviä"
+  },
+  "throws": {
+    "none": "Tällä kartalla ei ole vielä tallennettuja heittoja.",
+    "fromTo": "{{from}} → {{to}}",
+    "how": {
+      "duck": "kyykyssä",
+      "jump": "hypäten",
+      "run": "juosten"
+    },
+    "used_one": "{{count}} kuviossa",
+    "used_other": "{{count}} kuviossa",
+    "removeOne": "Poista: {{name}}",
+    "rename": "Nimeä uudelleen",
+    "renameOne": "Nimeä uudelleen: {{name}}",
+    "newName": "Uusi nimi",
+    "badName": "Anna sille nimi, jossa on kirjaimia tai numeroita.",
+    "sameName": "Toisella tallennetulla heitolla on jo se nimi.",
+    "removeAsk_one": "{{count}} kuvio käyttää heittoa ”{{name}}”. Poistetaanko se sieltäkin?",
+    "removeAsk_other": "{{count}} kuviota käyttää heittoa ”{{name}}”. Poistetaanko se niistäkin?",
+    "howTo": "Näin tallennat heiton",
+    "step1": "Pelaa karttaa {{map}} ja heitä kranaatti sinne, minne haluat.",
+    "step2": "Sano heti perään /savethrow ja nimi, esimerkiksi /savethrow midi savu.",
+    "step3": "Se näkyy täällä ja jokaisen kuvion heittolistassa."
+  },
+  "groups": {
+    "Rush": "Rush",
+    "Entry": "Entry",
+    "Support": "Support",
+    "Bomb": "Pommi",
+    "First way": "Eka reitti",
+    "Second way": "Toka reitti",
+    "Mid": "Mid",
+    "Lurker": "Lurkkaaja",
+    "Fake": "Fake",
+    "Hit": "Isku",
+    "Everyone": "Kaikki",
+    "AWP": "AWP",
+    "Others": "Muut",
+    "First": "Ekat",
+    "Behind": "Perässä",
+    "First site": "Eka paikka",
+    "Other site": "Toinen paikka",
+    "Stack": "Stack",
+    "Anchor": "Ankkuri",
+    "Push": "Pushi"
+  }
+}

@@ -110,24 +110,30 @@
   },
   "botCommands": {
     "title": "O que podes dizer aos bots",
-    "note": "Qualquer frase parecida com estas funciona, no chat de equipa, com «Os bots respondem-te» ligado. Começa pelo nome de um bot para pedir só a esse. Cada bot decide conforme a personalidade: um lurker pode ignorar uma call, um rico pode comprar-te aquela AWP, e quase sempre alguém responde. Os bots percebem estes pedidos em português (e também em inglês).",
+    "note": "Qualquer frase parecida com estas funciona, no chat de equipa, com «Os bots respondem-te» ligado. Começa pelo nome de um bot para pedir só a esse. Com várias pessoas, um bot chamado pelo nome ouve quem lhe pediu por último, e os restantes são divididos por igual. Cada bot decide conforme a personalidade: um lurker pode ignorar uma call, um rico pode comprar-te aquela AWP, e quase sempre alguém responde. Os bots percebem estes pedidos em português e em inglês.",
     "group": {
       "moving": "Movimento",
+      "time": "Por quanto tempo",
+      "teamwork": "Trabalho de equipa",
       "buying": "Compras",
       "grenades": "Granadas",
       "callouts": "Callouts",
       "bomb": "A bomba",
       "questions": "Perguntas",
+      "games": "Jogos",
       "fun": "Só por diversão"
     },
     "lines": {
-      "moving": "vamos b, rush a, dividam no a, todos ao meio, b devagar, fake b, recuem, vigiem o flanco, segue-me, faz trade por mim, anda cá, espera aqui, deixa lá",
-      "buying": "eco, force, full buy, alguém me compra uma awp, dropa-me uma ak, dá-me a bomba",
-      "grenades": "flash por mim, flash no long, smoke no meio, granada neles",
+      "moving": "segue-me, vai ao b, rusha o a, rotate, b devagar, faz fake ao b, recuem, vê o flanco, anda cá, espera aqui, wait for my go, be quiet, spread out, you go first, get out of my way, deixa",
+      "time": "segura o b durante 2 minutos, até ao plant, o resto da ronda, até eu dizer para parar",
+      "teamwork": "faz-me trade, dá-me boost, cobre-me enquanto planto, não dês peek espera por mim, watch that door, guarda os tiros, ele está fraco, protect Nap, let me clutch",
+      "buying": "bora eco, forcem, compra tudo, alguém me compra uma awp, dropa-me uma ak, compra colete, pick up that gun, switch to your pistol, save your gun",
+      "grenades": "flash para mim, can you guys flash the bomb site, smoke no meio, buy flashes, flash b when we get to the tunnel",
       "callouts": "dois no long, awp no meio, tão todos no b, bomba no b, um no short tá fraco",
-      "bomb": "planta no b, planta aqui, vai desarmar, onde tá a bomba",
+      "bomb": "planta no b, don't plant yet, dá-me a bomba, guard the bomb, vai desarmar, onde está a bomba",
       "questions": "guito?, que arma tens?, hp?, quantas kills?, tens colete?, quantos faltam?, onde estão eles?, onde estás?, quem tem a awp?, estão em eco?",
-      "fun": "saltem, agachem sem parar, sprayem aquela parede"
+      "games": "strat roulette, red light green light, simon says jump, anda à faca, corrida comigo até ao b, escondidas, só pistolas na próxima ronda",
+      "fun": "copy me, faz uma loucura, façam um comboio, sê o meu guarda-costas, shoot at the sky, atirem as armas, disco, dança, roast me, spraya aquela parede"
     }
   },
   "docs": {
@@ -268,6 +274,7 @@
     "notWorking": "Não está a funcionar: {{reason}}",
     "silentMac": "Não chega som do microfone. Permite o Loner-Strike em «Definições do Sistema > Privacidade e segurança > Microfone» e depois desliga e volta a ligar isto.",
     "silentWindows": "Não chega som do microfone. Confirma que não está em silêncio e que o Windows deixa as apps usá-lo («Definições > Privacidade > Microfone»).",
+    "noMic": "Não foi encontrado nenhum microfone neste computador. Liga um (ou um headset) e depois desliga e volta a ligar isto. Até lá, escreve as ordens aos bots.",
     "unsupported": "Os comandos de voz pelo microfone funcionam nas apps para Windows e Mac.",
     "noProgram": "Esta cópia do Loner-Strike não inclui o programa de voz. Reinstalar a app deve resolver.",
     "key": "Tecla para falar",
@@ -289,7 +296,8 @@
     "askFirst": "Ligar os comandos de voz para os bots? Enquanto alojas um jogo a partir de «Jogar», o Loner-Strike ouve o teu microfone e converte o que dizes em texto neste computador. Nenhum som é guardado nem enviado para lado nenhum, e só se percebe a tua própria voz.",
     "askFirstPtt": "«Carregar para falar» põe um bind de tecla no teu userconfig.cfg.",
     "askInstall": "Primeiro precisa dos modelos de fala ({{size}}), instalados uma vez para este computador e partilhados com a voz dos teus servidores.",
-    "turnOn": "Ligar"
+    "turnOn": "Ligar",
+    "languageAndModel": "Língua e modelo de fala"
   },
   "voiceChoice": {
     "language": "Língua em que falas",
@@ -302,9 +310,11 @@
     "baseInfo": "Rápido: percebe uma frase curta em bem menos de um segundo na maioria dos computadores, e a transferência é mais pequena. A escolha certa para a maioria dos jogadores.",
     "smallInfo": "Mais preciso, sobretudo com barulho do jogo em fundo e em línguas que o Base erra muitas vezes, mas cerca de três vezes mais lento e com uma transferência maior. Para computadores potentes.",
     "smallSlow": "Neste computador o Small pode demorar uns segundos a perceber cada frase. O Base é mais rápido.",
-    "recommended": "Recomendado para este PC",
+    "recommended": "Recomendado para este computador",
     "downloaded": "Transferido",
-    "notDownloaded": "Transfere-se ao escolher"
+    "notDownloaded": "Transfere-se ao escolher",
+    "baseShort": "Rápido, o certo para a maioria dos jogadores",
+    "smallShort": "Mais preciso, cerca de três vezes mais lento"
   },
   "files": {
     "parts_one": "{{count}} parte",
@@ -402,6 +412,7 @@
     "stopRecPlain": "Parar gravação",
     "record": "Gravar demo",
     "more2": "Mais",
+    "controls": "Controlos do jogo",
     "chooseMap": "Escolhe um mapa",
     "changeMapBtn": "Mudar de mapa",
     "cancel": "Cancelar",
@@ -429,6 +440,8 @@
       "8": "Música de videojogos, no ar desde 2003",
       "9": "Êxitos dos anos 2000",
       "10": "Nu metal, dos Korn aos Linkin Park",
+      "11": "Rap e R&B dos anos 2000, pela estação hip-hop parisiense Generations",
+      "12": "R&B nostálgico dos anos 90 e 2000",
       "13": "Ambient e downtempo",
       "14": "Texturas ambient sem batida",
       "15": "Hip-hop instrumental e future soul",

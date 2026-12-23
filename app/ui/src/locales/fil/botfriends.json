@@ -1,0 +1,143 @@
+{
+  "title": "Mga kaibigang bot",
+  "row": {
+    "label": "Mga kaibigang bot",
+    "change": "Palitan",
+    "hide": "Itago",
+    "info": "Mga bot na gusto mo o ginawa mo (nasa “Maglaro kasama ang barkada” ang mga totoong tao). I-check kung sino ang sasama sa game na ito.",
+    "none": "Wala ka pang kaibigang bot. Magdagdag pagkatapos ng game, o gumawa ng isa sa page na “Bot people”.",
+    "count": "Sasama: {{count}} (hanggang {{max}})",
+    "countNote": "Kasama sa bilang ng bot ang mga kaibigang bot: ang {{bots}} bot ay {{friends}} kaibigan at {{rest}} iba pa.",
+    "countOver": "{{bots}} bot lang sa game na ito: ang unang {{bots}} kaibigan ang sasama (una ang naka-“Laging isama”).",
+    "max": "Hanggang 8 kaibigan ang pwedeng sumama nang sabay. Alisin ang check sa isa para makapagsama ng iba.",
+    "invite": "Isama si {{name}}",
+    "always": "Laging isama",
+    "alwaysInfo": "Unang sasama kapag kulang ang bilang ng bot.",
+    "team": "Team ni {{name}}",
+    "teams": {
+      "with": "Kakampi mo",
+      "against": "Kalaban mo",
+      "random": "Random"
+    },
+    "manage": "Ayusin ang mga kaibigan",
+    "saving": "Sine-save…"
+  },
+  "kinds": {
+    "bot": "Nakilala sa game",
+    "made": "Ginawa",
+    "real": "Batay sa totoong player"
+  },
+  "last": {
+    "title": "Sino ang kasama mo sa huling game",
+    "note": "{{map}}, {{when}}. Magdagdag ng bot para gawin itong kaibigan.",
+    "kd": "{{kills}} kill, {{deaths}} death",
+    "add": "Gawing kaibigan",
+    "adding": "Idinadagdag…",
+    "isFriend": "Kaibigan",
+    "full": "Puno na ang listahan mo (32). Mag-alis ng kaibigan para makapagdagdag ng iba.",
+    "added": "Kaibigan mo na si {{name}}.",
+    "likes": {
+      "high": "Gusto ka",
+      "mid": "Neutral",
+      "low": "Hindi fan"
+    }
+  },
+  "unfriend": {
+    "tk": "In-unfriend ka ni {{name}} dahil sa sobrang daming teamkill.",
+    "insult": "In-unfriend ka ni {{name}} dahil sa sobrang daming insulto.",
+    "dismiss": "OK"
+  },
+  "people": {
+    "tab": "Mga kaibigang bot",
+    "loading": "Binabasa ang mga kaibigang bot mo…",
+    "title": "Mga kaibigang bot mo",
+    "note": "Kaibigan: {{count}} sa {{max}}. Sa sarili nilang level naglalaro ang mga kaibigan: hindi sila mas magaling kaysa sa ibang may parehong numero.",
+    "empty": "Wala ka pang kaibigang bot. Magdagdag ng bot pagkatapos ng game sa “Maglaro”, i-type ang /friend <pangalan> sa game, o gumawa ng isa dito.",
+    "remove": "Alisin",
+    "removing": "Inaalis…",
+    "removeAsk": "Alisin si {{name}} sa mga kaibigang bot mo? Mawawala rin ang history ninyong dalawa. Baka lumabas pa rin ang bot bilang suki.",
+    "removed": "Hindi mo na kaibigan si {{name}}.",
+    "export": "I-export",
+    "import": "Mag-import ng kaibigan",
+    "importing": "Iniimport…",
+    "imported": "Kaibigan mo na si {{name}}.",
+    "history": "{{games}} game nang magkasama, huli: {{when}}",
+    "historyNone": "Wala pang game na magkasama",
+    "make": "Gumawa ng kaibigan",
+    "full": "Puno na ang listahan mo (32 kaibigan).",
+    "mic": "Mic:",
+    "mics": {
+      "loves": "mahilig magsalita",
+      "sometimes": "minsan",
+      "rarely": "bihira",
+      "never": "hindi kailanman (nagta-type)"
+    },
+    "micAuto": "Automatic ({{habit}})",
+    "micAutoPlain": "Automatic",
+    "micInfo": "Gaano kadalas magsalita ang kaibigang ito sa voice chat sa mga game mo, imbes na mag-type. Ang “Salita vs type” sa page na “Mga bot” ang nagtatakda ng pangkalahatang level; mas madalas magsalita ang kaibigang mahilig sa mic, at halos puro type ang mahiyain. Ang Automatic ay depende sa kung sino sila: gaano kadaldal, gaano katanda, gaano kayabang."
+  },
+  "make": {
+    "title": "Gumawa ng kaibigan",
+    "note": "Player card na gaya ng sa Career: {{budget}} puntos para sa aim, reflexes, tibay ng loob, teamwork at utility. Libre ang aggression.",
+    "name": "Pangalan",
+    "kind": "Uri",
+    "kindMade": "Gawa-gawa",
+    "kindReal": "Batay sa totoong player",
+    "realRule": "Batay sa totoong player: personalidad lang ang nasa chat, at hindi ito nagsasabi ng kahit ano tungkol sa totoong tao. Ikaw ang responsable dito kapag ini-share mo ito.",
+    "arch": "Uri ng tao",
+    "archNone": "Random mula sa pangalan",
+    "traits": "Mga trait",
+    "traitAny": "Kahit ano",
+    "pos": "Posisyon",
+    "gun": "Baril",
+    "left": "Natitirang puntos: {{count}}",
+    "over": "Lampas sa budget: {{count}} puntos",
+    "add": "Idagdag ang kaibigan",
+    "adding": "Sine-save…",
+    "cancel": "Kanselahin",
+    "added": "Kaibigan mo na si {{name}}."
+  },
+  "pos": {
+    "entry": "Entry",
+    "awp": "AWPer",
+    "support": "Support",
+    "lurk": "Lurker",
+    "anchor": "Anchor"
+  },
+  "stats": {
+    "aim": "Aim",
+    "reflexes": "Reflexes",
+    "nerve": "Tibay ng loob",
+    "teamwork": "Teamwork",
+    "utility": "Utility",
+    "aggression": "Aggression"
+  },
+  "career": {
+    "recruitTitle": "Mga kaibigang bot sa tryouts",
+    "recruitNote": "Pwede ring mag-tryout ang mga kaibigan mo. Kilala mo sila, kaya kita ang mga numero nila.",
+    "recruit": "Dalhin sa tryouts",
+    "recruiting": "Sine-save…",
+    "recruited": "Nasa tryouts na si {{name}}.",
+    "there": "Nasa Career na ito",
+    "mark": "Kaibigan",
+    "none": "Wala ka pang kaibigang bot. Gumawa ng ilan sa page na “Bot people”.",
+    "ringerTitle": "Ringer",
+    "ringerNote": "Papalit ang isang kaibigang bot para sa susunod na gabi lang, tapos uuwi na.",
+    "ringerShort": "Kulang ka ng starter: pupunan ng ringer ang puwang.",
+    "friend": "Kaibigan",
+    "sitout": "Uupo muna",
+    "pickFriend": "Pumili ng kaibigan",
+    "pickSitout": "Piliin kung sino ang uupo muna",
+    "bring": "Magdala ng ringer",
+    "bringing": "Sine-save…",
+    "brought": "Maglalaro si {{name}} sa susunod na gabi bilang ringer.",
+    "playing": "Si {{name}} ang ringer mo sa susunod na gabi.",
+    "satOut": "Uupo muna si {{name}}.",
+    "sendHome": "Pauwiin",
+    "sending": "Sine-save…",
+    "notNow": "Para sa susunod na scrim o match ang ringer, bago ito magsimula."
+  },
+  "errors": {
+    "unreachable": "Hindi makakonekta sa app."
+  }
+}

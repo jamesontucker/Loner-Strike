@@ -1,0 +1,54 @@
+{
+  "controls": {
+    "title": "Kawalan Steam Deck",
+    "summary": "Tetapkan butang belakang untuk menu Loner-Strike, suara dan membeli.",
+    "where": "Dalam Game Mode, buka Counter-Strike dalam library anda, pilih ikon controller, kemudian Edit Layout. Jika layout anda belum ada kekunci papan kekunci, mula dari templat Keyboard (WASD) and Mouse milik Steam. Kemudian tetapkan butang ini dan biarkan yang lain:",
+    "button": "Butang",
+    "key": "Kekunci",
+    "does": "Fungsinya",
+    "rows": {
+      "l4": {
+        "button": "L4 (belakang, atas kiri)",
+        "key": "F3",
+        "does": "Menu mode: mode, map, bot, perlawanan"
+      },
+      "r4": {
+        "button": "R4 (belakang, atas kanan)",
+        "key": "F4",
+        "does": "Menu pantas"
+      },
+      "l5": {
+        "button": "L5 (belakang, bawah kiri)",
+        "key": "K",
+        "does": "Tahan untuk bercakap di chat suara"
+      },
+      "r5": {
+        "button": "R5 (belakang, bawah kanan)",
+        "key": "B",
+        "does": "Menu beli"
+      },
+      "dpad": {
+        "button": "D-pad atas, kanan, bawah, kiri",
+        "key": "1 2 3 4",
+        "does": "Senjata, dan pilihan menu yang pertama"
+      },
+      "lpad": {
+        "button": "Trackpad kiri sebagai Radial Menu",
+        "key": "5 6 7 8 9 0 Y",
+        "does": "Pilihan menu yang lain (8 kembali, 9 lagi, 0 tutup) dan chat"
+      },
+      "view": {
+        "button": "Butang View (kiri skrin)",
+        "key": "Tab",
+        "does": "Skor"
+      }
+    },
+    "chat": "Chat dan /arahan: tekan Y untuk chat, kemudian Steam + X untuk papan kekunci. Taip, kemudian tekan Enter padanya.",
+    "rest": "Menu beli juga boleh guna klik trackpad. Lebih lanjut dalam dokumentasi."
+  },
+  "keyboard": {
+    "title": "Buka papan kekunci Steam bila anda ketik kotak teks",
+    "note": "Pada skrin sentuh. Steam + X membukanya bila-bila masa.",
+    "noteGameMode": "Dalam Game Mode, juga bila anda klik satu dengan trackpad. Steam + X membukanya bila-bila masa."
+  }
+}
