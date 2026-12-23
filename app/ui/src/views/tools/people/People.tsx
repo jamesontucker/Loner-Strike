@@ -753,7 +753,7 @@ export default function People() {
 
       {tab === "named" && <NamedBots people={people} catalog={catalog} names={names} problems={problems} onChange={setPeople} onNames={takeNames} />}
 
-      {tab === "played" && <Played people={people} catalog={catalog} problems={problems} want={wantEdit} onChange={setPeople} onFriends={() => setTab("friends")} />}
+      {tab === "played" && <Played people={people} saved={loaded?.fixed ?? []} catalog={catalog} problems={problems} want={wantEdit} onChange={setPeople} onFriends={() => setTab("friends")} onSave={() => void save()} saving={working === tx("busy.saving")} />}
 
       {tab === "friends" && <PeopleFriends archetypes={people.archetypes.map((a) => a.name)} catalog={catalog} />}
       </SideNav>

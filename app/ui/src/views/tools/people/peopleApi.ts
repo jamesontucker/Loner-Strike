@@ -96,8 +96,9 @@ export type BpPreview = {
 export const previewBotProfile = (people: People, names: string[], text?: string) => post<BpPreview>("/api/tools/people/botprofile/preview", { people, names, text });
 
 // ---- Played with (people/played.rs): the bot regulars you've played with ----
-/** A bot regular you've played with, and who they are now. from: "game" (as your last game played
- *  them), "named" (their named bot) or "name" (worked out from the name with people.ini now) */
+/** A bot regular you've played with, and who they are now. from: "named" (their named bot), "played"
+ *  (people_played.txt: as the game last played them), "game" (your last game, from before that file) or
+ *  "name" (worked out from the name with people.ini now). sure: "played" (exact, at playedAt) or "name" */
 export type PlayedRow = {
   name: string;
   arch: string;
@@ -107,11 +108,14 @@ export type PlayedRow = {
   reflexes: number;
   aggression: number;
   teamwork: number;
-  from: "game" | "named" | "name";
+  from: "named" | "played" | "game" | "name";
+  sure: "played" | "name";
+  /** when you last played them as that (unix seconds; 0 for "name") */
+  playedAt: number;
   /** unix seconds (0: not known) */
   lastSeen: number;
   days: number;
-  /** games together: bot friends only */
+  /** games together: a bot friend's, else the maps together the game counted */
   games: number | null;
   killedYou: number;
   youKilled: number;
@@ -125,6 +129,8 @@ export type PlayedRow = {
   career: string[];
   /** the named bot they become (or are), exactly as they are now */
   fixed: Fixed;
+  /** the named bot they'd be as played (or as worked out): what Reset to as played puts back */
+  asPlayed: Fixed;
 };
 export type PlayedView = { ok?: boolean; error?: string; game: boolean; memoryOn: boolean; lastGame: { map: string; mode: string; when: number } | null; room: number; bots: PlayedRow[] };
 export const playedList = (signal?: AbortSignal) => get<PlayedView>("/api/tools/people/played", signal);
