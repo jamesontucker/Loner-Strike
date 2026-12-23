@@ -3,14 +3,14 @@
 // autoplay only when asked, never while the game runs, the live lo-fi effect), the customizer and
 // a rival's site. Every request is faked; states a short season doesn't reach are built in `edit`.
 import { careerTab } from "./app-fakes";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import { moreCareer, noSideScroll, openMore, phone, shot } from "./more-fakes";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
 /** the Full world, week 5, with what a longer season brings: shouts (a vandal), recordings, a
  *  local sponsor, a forum thread, a hot rival, the radio on with a file */
-function full(edit?: (v: any) => void) {
+function full(edit?: (v: any) => void, answer: Parameters<typeof moreCareer>[2] = {}) {
   return moreCareer("more-full", (v) => {
     const s = v.more.site;
     s.shouts = [
@@ -35,7 +35,7 @@ function full(edit?: (v: any) => void) {
     const ns = v.more.rivalry.rivals.find((r: any) => r.clan === "ns");
     Object.assign(ns, { heat: 72, label: "grudge", active: true, w: 1, l: 3 });
     edit?.(v);
-  });
+  }, answer);
 }
 
 /** a second of a quiet tone as a WAV (the fake "MP3": the browser plays it all the same) */
@@ -244,6 +244,163 @@ test("the customizer: theme, colors, blocks, radio options; save sends the whole
   expect(Object.keys(sent).sort()).toEqual(["blocks", "colors", "counter", "fromLogo", "image", "logoAvatars", "music", "poses", "slogan", "theme", "title", "welcome"]);
   expect(sent.blocks).toHaveLength(7);
   expect(errors).toEqual([]);
+});
+
+/** the sidebar blocks a site (or the preview) shows, column by column, top to bottom */
+const SIDE = ["nextMatch", "shoutbox", "server", "poll", "sponsors", "online", "music"];
+const blocksOf = async (web: Locator) => ({
+  left: (await web.locator(".lcol [data-block]").evaluateAll((els) => els.map((e) => e.getAttribute("data-block")))).filter((id) => SIDE.includes(id!)),
+  right: (await web.locator(".rcol [data-block]").evaluateAll((els) => els.map((e) => e.getAttribute("data-block")))).filter((id) => SIDE.includes(id!)),
+});
+
+test("the customizer's live preview follows every setting before saving; the saved site matches it", async ({ page }) => {
+  // (Who's online off, to add it)
+  const c = full((v) => (v.more.site.custom.blocks.find((b: any) => b.id === "online").on = false));
+  const { errors } = await openMore(page, c, "m-custom");
+  const cz = page.locator('[data-more="SiteCustomizer"]');
+  const pv = cz.locator("[data-preview]");
+  const saves = () => c.morePosts().filter((b) => b.do === "site").length;
+  await expect(pv.locator(".ms-plate")).toContainText("ASCENSION");
+  expect(await blocksOf(pv)).toEqual({ left: ["nextMatch", "server", "poll"], right: ["music", "shoutbox", "sponsors"] });
+
+  // sidebar blocks: add, remove, toggle back, reorder (each column keeps the list's order)
+  await cz.locator('[data-block-row="online"] input').check();
+  await expect(pv.locator('[data-block="online"]')).toBeVisible();
+  await cz.locator('[data-block-row="server"] input').uncheck();
+  await expect(pv.locator('[data-block="server"]')).toHaveCount(0);
+  await cz.locator('[data-block-row="poll"] input').uncheck();
+  await expect(pv.locator('[data-block="poll"]')).toHaveCount(0);
+  await cz.locator('[data-block-row="poll"] input').check();
+  await expect(pv.locator('[data-block="poll"]')).toBeVisible();
+  await cz.locator('[data-block-row="server"] input').check();
+  await cz.getByRole("button", { name: "Move Poll up" }).click();
+  await expect.poll(() => blocksOf(pv).then((b) => b.left)).toEqual(["nextMatch", "poll", "server", "online"]);
+  for (let i = 0; i < 3; i++) await cz.getByRole("button", { name: "Move Sponsors up" }).click();
+  await expect.poll(() => blocksOf(pv).then((b) => b.right)).toEqual(["music", "sponsors", "shoutbox"]);
+  await cz.locator('[data-block-row="sponsors"] input').uncheck();
+  await expect(pv.locator('[data-block="sponsors"]')).toHaveCount(0);
+  // (no Shoutbox: the forum's latest posts still show on the right)
+  await cz.locator('[data-block-row="shoutbox"] input').uncheck();
+  await expect(pv.locator('[data-block="shoutbox"]')).toHaveCount(0);
+  await expect(pv.locator('.rcol [data-block="forum"]')).toBeVisible();
+  await cz.locator('[data-block-row="shoutbox"] input').check();
+  await cz.locator('[data-block-row="sponsors"] input').check();
+
+  // the radio: its block, the lo-fi tag, the volume, autoplay; the preview's player never plays
+  await cz.locator('[data-opt="radio"] input').uncheck();
+  await expect(pv.locator('[data-block="music"]')).toHaveCount(0);
+  await cz.locator('[data-opt="radio"] input').check();
+  const amp = pv.locator(".ms-amp");
+  await expect(amp).toContainText("Dust2 Anthem");
+  await expect(amp).toContainText("LO-FI WEB RADIO");
+  await cz.locator('[data-opt="lofi"] input').uncheck();
+  await expect(amp).toContainText("HI-FI");
+  // (a range input: set as a person's drag would, through React's input event)
+  await cz.locator(".ms-volrow input").evaluate((el) => {
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(el, "70");
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  await expect(amp.locator("input.vol")).toHaveValue("70");
+  await expect(amp).not.toHaveAttribute("data-autoplay", "1");
+  await cz.locator('[data-opt="autoplay"] input').check();
+  await expect(amp).toHaveAttribute("data-autoplay", "1");
+  await expect(amp).toHaveAttribute("data-state", "stopped");
+  await expect(amp.locator('button[aria-label="Play"]')).toBeDisabled();
+
+  // theme, colors, title, slogan, welcome post, hit counter, header art
+  await cz.locator('[data-theme-pick="inferno"]').click();
+  await expect(pv).toHaveAttribute("data-theme", "inferno");
+  await cz.getByRole("button", { name: "Custom", exact: true }).click();
+  const swatch = cz.locator(".ms-sw button").last();
+  const col = (await swatch.getAttribute("aria-label"))!;
+  await swatch.click();
+  await expect.poll(() => pv.evaluate((el) => (el as HTMLElement).style.getPropertyValue("--c2"))).toBe(col);
+  await cz.getByRole("button", { name: "From the clan logo" }).click();
+  await expect.poll(() => pv.evaluate((el) => (el as HTMLElement).style.getPropertyValue("--c2"))).toBe("");
+  await cz.getByLabel("Site title").fill("Ascension 2004");
+  await expect(pv.locator(".ms-plate b")).toHaveText("ASCENSION 2004");
+  await cz.getByLabel("Slogan").fill("we don't camp. much.");
+  await expect(pv.locator(".ms-plate small")).toHaveText("we don't camp. much.");
+  await expect(pv.locator('[data-post="welcome"]')).toHaveCount(0);
+  await cz.locator("textarea.ms-ta").fill("Scrims most nights, all welcome.");
+  await expect(pv.locator('[data-post="welcome"]')).toContainText("Scrims most nights, all welcome.");
+  await cz.locator('[data-counter-pick="odometer"]').click();
+  await expect(pv.locator('[data-counter="odometer"]')).toBeVisible();
+  await cz.locator('[data-counter-pick="hidden"]').click();
+  await expect(pv.locator(".ms-hits")).toHaveCount(0);
+  await cz.locator('[data-counter-pick="flames"]').click();
+  await expect(pv.locator('[data-counter="flames"]')).toBeVisible();
+  // (who poses: the first four who play; the pictures are drawn in 3D, where this engine can)
+  await page.waitForTimeout(800);
+  const drawn = await pv.locator('.ms-ban [data-figure="leek"]').count();
+  await cz.locator('[data-pose="leek"]').click();
+  if (drawn) await expect(pv.locator('.ms-ban [data-figure="leek"]')).toHaveCount(0);
+  await expect(cz.locator('[data-pose="leek"]')).toHaveAttribute("aria-pressed", "false");
+
+  // nothing was saved for any of it
+  expect(saves()).toBe(0);
+  const shown = await blocksOf(pv);
+  expect(shown).toEqual({ left: ["nextMatch", "poll", "server", "online"], right: ["music", "sponsors", "shoutbox"] });
+
+  // save: the career gets the draft, the site shows what the preview showed
+  await cz.getByRole("button", { name: "Save" }).click();
+  await expect.poll(saves).toBe(1);
+  await expect(cz.getByRole("button", { name: "Save" })).toBeDisabled();
+  const sent = c.morePosts().find((b) => b.do === "site").custom;
+  expect(sent).toMatchObject({ theme: "inferno", fromLogo: true, title: "Ascension 2004", slogan: "we don't camp. much.", welcome: "Scrims most nights, all welcome.", counter: "flames" });
+  expect(sent.music).toMatchObject({ on: true, lofi: false, volume: 70, autoplay: true });
+  expect(sent.poses).not.toContain("leek");
+  await cz.getByRole("button", { name: "Back to the site" }).click();
+  const site = page.locator('[data-more="ClanSite"]');
+  const web = site.locator(".ms-web");
+  await expect(web).toHaveAttribute("data-theme", "inferno");
+  await expect(web.locator(".ms-plate b")).toHaveText("ASCENSION 2004");
+  await expect(web.locator(".ms-plate small")).toHaveText("we don't camp. much.");
+  await expect(web.locator('[data-post="welcome"]')).toContainText("Scrims most nights, all welcome.");
+  await expect(web.locator('[data-counter="flames"]')).toBeVisible();
+  await expect(web.locator(".ms-amp")).toContainText("HI-FI");
+  expect(await blocksOf(web)).toEqual(shown);
+
+  // reopening: the saved settings; a change and Undo goes back to them
+  await page.getByRole("button", { name: "Customize the site" }).click();
+  const cz2 = page.locator('[data-more="SiteCustomizer"]');
+  const pv2 = cz2.locator("[data-preview]");
+  await expect(pv2).toHaveAttribute("data-theme", "inferno");
+  expect(await blocksOf(pv2)).toEqual(shown);
+  await cz2.locator('[data-theme-pick="desert"]').click();
+  await cz2.locator('[data-block-row="poll"] input').uncheck();
+  await expect(pv2).toHaveAttribute("data-theme", "desert");
+  await cz2.getByRole("button", { name: "Undo changes" }).click();
+  await expect(pv2).toHaveAttribute("data-theme", "inferno");
+  expect(await blocksOf(pv2)).toEqual(shown);
+  await expect(cz2.getByRole("button", { name: "Save" })).toBeDisabled();
+  expect(saves()).toBe(1);
+  expect(errors).toEqual([]);
+});
+
+test("the customizer: a new banner picture of the same type shows at once, in the preview and on the site", async ({ page }) => {
+  const c = full(undefined, {
+    siteFile: (v, body) => {
+      if (body.kind === "image") v.more.site.custom.image = "banner.png";
+      return { ...structuredClone(v), did: {} };
+    },
+  });
+  await openMore(page, c, "m-custom");
+  const cz = page.locator('[data-more="SiteCustomizer"]');
+  const ban = cz.locator("[data-preview] .ms-ban");
+  const picOf = (l: Locator) => l.evaluate((el) => (el as HTMLElement).style.backgroundImage);
+  const png = (n: number) => ({ name: `b${n}.png`, mimeType: "image/png", buffer: Buffer.from([0x89, 0x50, 0x4e, 0x47, n]) });
+  await cz.locator('[data-upload="image"]').setInputFiles(png(1));
+  await expect(ban).toHaveClass(/\bpic\b/);
+  const first = await picOf(ban);
+  expect(first).toContain("site-file/banner.png");
+  await cz.locator('[data-upload="image"]').setInputFiles(png(2));
+  await expect.poll(() => c.morePosts().filter((b) => b.do === "siteFile").length).toBe(2);
+  // (the same file name: the address changes, so the picture is fetched again)
+  await expect.poll(() => picOf(ban)).not.toBe(first);
+  const second = await picOf(ban);
+  await cz.getByRole("button", { name: "Back to the site" }).click();
+  await expect.poll(() => picOf(page.locator('[data-more="ClanSite"] .ms-ban'))).toBe(second);
 });
 
 test("the customizer: Try it plays through the lo-fi graph, Lo-fi and Mono switch it live, Mono is saved", async ({ page }) => {

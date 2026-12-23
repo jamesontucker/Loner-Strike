@@ -3,7 +3,8 @@
 // with the career's real data: Home (the posts the site writes after nights, your welcome post),
 // Forums (the league forum), Roster (player cards), Matches (played nights, to Replay or the
 // result), Demos (Career recordings, to Replay), Sponsors (the real sponsor and the fund) and
-// Join us (Tryouts, or Scouting). The sidebar blocks follow the customizer's order.
+// Join us (Tryouts, or Scouting). The sidebar blocks follow the customizer's order. SiteWeb draws
+// it for both this page and the customizer's live preview (the draft there), so the two match.
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { getJson, ON_THIS_COMPUTER, postJson, useActions } from "../../../api";
@@ -17,6 +18,7 @@ import { failed, type Career as CareerData, type Fail, type Message, type Night,
 import { seasonName } from "../earlier";
 import { clanName, goTo, useReplay } from "../weekKit";
 import { featureOn } from "./Links";
+import { siteFileUrl } from "./api";
 import { moreArg, openMore } from "./pages";
 import FragAmp from "./FragAmp";
 import { Banner, Blk, Bolts, Counter, Figure, LEFT_BLOCKS, longDate, nightDate, normCustom, slugOf, shortDate, themeStyle, timeText, weekDate, whenDate, type Pose } from "./siteKit";
@@ -53,7 +55,11 @@ export function siteSlogan(view: View, cu: SiteCustom, t: T) {
   const div = divName(t, c, c.league?.division);
   return cu.slogan || t("moreSite.slogan", { tag: c.clan.tag, year: since, division: div });
 }
-export const bannerImage = (view: View, cu: SiteCustom) => (cu.image ? `/api/career/${encodeURIComponent(view.career.id)}/site-file/${encodeURIComponent(cu.image)}?v=${view.more?.site.visits ?? 0}` : undefined);
+export function bannerImage(view: View, cu: SiteCustom) {
+  if (!cu.image) return undefined;
+  const url = siteFileUrl(view.career.id, cu.image);
+  return `${url}${url.includes("?") ? "&" : "?"}v=${view.more?.site.visits ?? 0}`;
+}
 
 /** the next match night (or LAN night) */
 export const nextMatch = (c: CareerData) => c.nights.find((n) => n.state !== "done" && (n.kind === "match" || n.kind === "lan"));
@@ -70,19 +76,13 @@ const rating = (p: Player) => (p.form?.length ? (p.form.reduce((a, b) => a + b, 
 
 // ---- the blocks ----------------------------------------------------------------------------------
 
-export function NextMatchBlock({ view, openTab, t, short }: Pick<TabProps, "view" | "openTab"> & { t: T; short?: boolean }) {
+function NextMatchBlock({ view, openTab, t }: Pick<TabProps, "view" | "openTab"> & { t: T }) {
   const c = view.career;
   const n = nextMatch(c);
   if (!n) return <Blk id="nextMatch" title={t("moreSite.block.nextMatch")}><p>{t("moreSite.next.none")}</p></Blk>;
   const vs = c.others.find((o) => o.id === n.vs);
   const d = nightWhen(view, n);
   const label = rivalOf(view, n.vs)?.label;
-  if (short)
-    return (
-      <Blk id="nextMatch" title={t("moreSite.block.nextMatch")}>
-        <p>{t("moreSite.next.vs")} <b className="lk">{clanName(c, n.vs)}</b>, {fmtShort(d)}</p>
-      </Blk>
-    );
   return (
     <Blk id="nextMatch" title={t("moreSite.block.nextMatch")}>
       <p style={{ display: "flex", gap: 6, alignItems: "center" }}>
@@ -111,7 +111,6 @@ export function NextMatchBlock({ view, openTab, t, short }: Pick<TabProps, "view
     </Blk>
   );
 }
-const fmtShort = (d: Date) => `${fmtDate(d, { weekday: "short" })} ${timeText(d)}`;
 
 function ServerBlock({ view, t }: { view: View; t: T }) {
   const c = view.career;
@@ -227,10 +226,10 @@ export function shoutsOf(view: View, t: T, limit = 7): ShoutItem[] {
   return out;
 }
 
-export function ShoutBlock({ view, setView, t, preview }: Pick<TabProps, "view" | "setView"> & { t: T; preview?: boolean }) {
+function ShoutBlock({ view, setView, t }: Pick<TabProps, "view" | "setView"> & { t: T }) {
   const toast = useToast();
   const { run, busy } = useActions();
-  const items = shoutsOf(view, t, preview ? 1 : 7);
+  const items = shoutsOf(view, t, 7);
   const vandals = (view.more?.site.shouts ?? []).map((s, i) => (s.vandal ? i : -1)).filter((i) => i >= 0);
   const clear = () =>
     run(
@@ -267,7 +266,7 @@ export function ShoutBlock({ view, setView, t, preview }: Pick<TabProps, "view" 
             </div>
           ),
         )}
-        {!preview && vandals.length > 0 && (
+        {vandals.length > 0 && (
           <div className="acts">
             <BusyButton className="ms-wbtn" busy={busy("more:siteDelete")} label={t("moreSite.shout.clear")} busyLabel={t("moreSite.shout.clearing")} onClick={clear} />
           </div>
@@ -583,26 +582,12 @@ export function SiteFoot({ view, cu, t, short }: { view: View; cu: SiteCustom; t
   );
 }
 
-export default function ClanSite({ view, setView, openTab, siteNav }: TabProps & { /** in the Browser: its sub-pages go through the window's history */ siteNav?: (p: string) => void }) {
-  const { t } = useT("career");
-  const more = view.more;
+/** The site in its window: banner, nav, the page, the foot. The site page and the customizer's
+ *  live preview both draw it, with `cu` the saved settings or the draft. `preview`: the home page,
+ *  nothing to click, the radio shown but never playing. */
+export function SiteWeb({ view, setView, openTab, cu, page, go, t, preview }: TabProps & { cu: SiteCustom; page: SubPage; go: (p: SubPage) => void; t: T; preview?: boolean }) {
   const c = view.career;
-  const cu = useMemo(() => normCustom(more?.site.custom), [more?.site.custom]);
-  const [page, setPage] = useState<SubPage>(() => {
-    const a = moreArg();
-    return (SUBPAGES as readonly string[]).includes(a) ? (a as SubPage) : "home";
-  });
-  if (!more) return <section className="panel more-page" data-more="ClanSite" />;
-  const site = more.site;
-  const go = (p: SubPage) => {
-    if (siteNav && p !== "join") return siteNav(p);
-    if (p === "forums") return openMore(openTab as never, "m-forum");
-    if (p === "join") return openTab(view.tryouts ? "tryouts" : "scouting");
-    setPage(p);
-  };
-  const poses = posesOf(c, cu);
-  const title = siteTitle(c, cu);
-  const div = divName(t, c, c.league?.division);
+  const site = view.more!.site;
   const today = weekDate(c.season, c.year, c.week, view.clock, 6);
   const posts: { p: SiteLine; welcome?: boolean }[] = [...(site.posts ?? [])].reverse().map((p) => ({ p }));
   if (cu.welcome) posts.unshift({ p: { key: cu.welcome, args: {}, by: "you", when: { season: c.season, week: c.week, year: c.year } }, welcome: true });
@@ -617,7 +602,7 @@ export default function ClanSite({ view, setView, openTab, siteNav }: TabProps &
       case "online":
         return <OnlineBlock key={id} view={view} t={t} />;
       case "music":
-        return cu.music.on ? <Blk key={id} id="music" title={t("moreSite.block.music")}><FragAmp view={view} cu={cu} /></Blk> : null;
+        return cu.music.on ? <Blk key={id} id="music" title={t("moreSite.block.music")}><FragAmp view={view} cu={cu} preview={preview} /></Blk> : null;
       case "shoutbox":
         return (
           <div key={id}>
@@ -636,6 +621,80 @@ export default function ClanSite({ view, setView, openTab, siteNav }: TabProps &
   const right = on.filter((b) => !LEFT_BLOCKS.includes(b.id)).map((b) => blockOf(b.id));
   if (!on.some((b) => b.id === "shoutbox")) right.push(<ForumBlock key="forum" view={view} openTab={openTab} t={t} />);
   return (
+    <div className="ms-web" data-theme={cu.theme} style={themeStyle(cu, c.clan)} data-preview={preview || undefined} aria-label={preview ? t("moreSite.custom.preview") : undefined}>
+      <div className={`ms-wrap${preview ? " ms-noact" : ""}`} aria-hidden={preview || undefined}>
+        <Bolts />
+        <Banner clan={c.clan} game={c.game} title={siteTitle(c, cu)} slogan={page === "home" ? siteSlogan(view, cu, t) : t(`moreSite.nav.${page}`)} poses={posesOf(c, cu)} image={bannerImage(view, cu)} short={page !== "home"} />
+        <SiteNav page={page} go={go} t={t} />
+        {page === "home" && (
+          <>
+            <div className="ms-sub">
+              <span>{t("moreSite.guest")}</span>
+              <span>{t("moreSite.online", { date: longDate(today), count: onlineMembers(c).length + 1 })}</span>
+            </div>
+            <div className="ms-cols">
+              <div className="lcol">
+                <TitlesBlock view={view} clan={c.clan.id} />
+                {left}
+              </div>
+              <div className="ccol">
+                {posts.length === 0 && <div className="ms-empty">{t("moreSite.post.none")}</div>}
+                {posts.map(({ p, welcome }, i) => (
+                  <Post key={i} view={view} openTab={openTab} post={p} t={t} welcome={welcome} />
+                ))}
+              </div>
+              <div className="rcol">{right}</div>
+            </div>
+          </>
+        )}
+        {page === "roster" && (
+          <div className="ms-page">
+            <RosterCards view={view} t={t} />
+            <div className="ms-g2">
+              <MatchesTable view={view} openTab={openTab} t={t} limit={5} />
+              <DemosTable view={view} t={t} limit={5} />
+            </div>
+          </div>
+        )}
+        {page === "matches" && (
+          <div className="ms-page">
+            <MatchesTable view={view} openTab={openTab} t={t} />
+          </div>
+        )}
+        {page === "demos" && (
+          <div className="ms-page">
+            <DemosTable view={view} t={t} />
+          </div>
+        )}
+        {page === "sponsors" && (
+          <div className="ms-page">
+            <SponsorsPage view={view} t={t} />
+          </div>
+        )}
+        <SiteFoot view={view} cu={cu} t={t} short={page !== "home"} />
+      </div>
+    </div>
+  );
+}
+
+export default function ClanSite({ view, setView, openTab, siteNav }: TabProps & { /** in the Browser: its sub-pages go through the window's history */ siteNav?: (p: string) => void }) {
+  const { t } = useT("career");
+  const more = view.more;
+  const c = view.career;
+  const cu = useMemo(() => normCustom(more?.site.custom), [more?.site.custom]);
+  const [page, setPage] = useState<SubPage>(() => {
+    const a = moreArg();
+    return (SUBPAGES as readonly string[]).includes(a) ? (a as SubPage) : "home";
+  });
+  if (!more) return <section className="panel more-page" data-more="ClanSite" />;
+  const go = (p: SubPage) => {
+    if (siteNav && p !== "join") return siteNav(p);
+    if (p === "forums") return openMore(openTab as never, "m-forum");
+    if (p === "join") return openTab(view.tryouts ? "tryouts" : "scouting");
+    setPage(p);
+  };
+  const div = divName(t, c, c.league?.division);
+  return (
     <section className="ms more-page" data-more="ClanSite" data-page={page}>
       <header className="ms-hdr">
         <div>
@@ -651,59 +710,7 @@ export default function ClanSite({ view, setView, openTab, siteNav }: TabProps &
         <button type="button" className="tab" onClick={() => openMore(openTab as never, "m-forum")}>{t("moreSite.ieForum", { division: div })}</button>
         <span className="addr">http://www.{slugOf(c.clan.name)}.cjb.net/{FILES[page]}</span>
       </div>
-      <div className="ms-web" data-theme={cu.theme} style={themeStyle(cu, c.clan)}>
-        <div className="ms-wrap">
-          <Bolts />
-          <Banner clan={c.clan} game={c.game} title={title} slogan={page === "home" ? siteSlogan(view, cu, t) : t(`moreSite.nav.${page}`)} poses={poses} image={bannerImage(view, cu)} short={page !== "home"} />
-          <SiteNav page={page} go={go} t={t} />
-          {page === "home" && (
-            <>
-              <div className="ms-sub">
-                <span>{t("moreSite.guest")}</span>
-                <span>{t("moreSite.online", { date: longDate(today), count: onlineMembers(c).length + 1 })}</span>
-              </div>
-              <div className="ms-cols">
-                <div className="lcol">
-                  <TitlesBlock view={view} clan={c.clan.id} />
-                  {left}
-                </div>
-                <div className="ccol">
-                  {posts.length === 0 && <div className="ms-empty">{t("moreSite.post.none")}</div>}
-                  {posts.map(({ p, welcome }, i) => (
-                    <Post key={i} view={view} openTab={openTab} post={p} t={t} welcome={welcome} />
-                  ))}
-                </div>
-                <div className="rcol">{right}</div>
-              </div>
-            </>
-          )}
-          {page === "roster" && (
-            <div className="ms-page">
-              <RosterCards view={view} t={t} />
-              <div className="ms-g2">
-                <MatchesTable view={view} openTab={openTab} t={t} limit={5} />
-                <DemosTable view={view} t={t} limit={5} />
-              </div>
-            </div>
-          )}
-          {page === "matches" && (
-            <div className="ms-page">
-              <MatchesTable view={view} openTab={openTab} t={t} />
-            </div>
-          )}
-          {page === "demos" && (
-            <div className="ms-page">
-              <DemosTable view={view} t={t} />
-            </div>
-          )}
-          {page === "sponsors" && (
-            <div className="ms-page">
-              <SponsorsPage view={view} t={t} />
-            </div>
-          )}
-          <SiteFoot view={view} cu={cu} t={t} short={page !== "home"} />
-        </div>
-      </div>
+      <SiteWeb view={view} setView={setView} openTab={openTab} cu={cu} page={page} go={go} t={t} />
     </section>
   );
 }

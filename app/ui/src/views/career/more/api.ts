@@ -31,5 +31,19 @@ export function useMoreAct(view: View, setView: (v: View) => void) {
   return { act, busy };
 }
 
+// (an upload keeps its fixed name, banner.png or music.mp3: a new picture of the same type has the
+// same address, so the page would keep showing the old one. Each upload or removal this session
+// counts up its kind, and the address carries the count)
+const fileRevs = new Map<string, number>();
+const revKey = (careerId: string, name: string) => `${careerId}/${name.startsWith("music") ? "music" : "image"}`;
+/** a new site file of this kind was uploaded or removed: its address changes */
+export function bumpSiteFile(careerId: string, kind: "image" | "music") {
+  const k = revKey(careerId, kind);
+  fileRevs.set(k, (fileRevs.get(k) ?? 0) + 1);
+}
+
 /** A site file's address (the MP3, the banner picture): byte ranges work, so audio can seek */
-export const siteFileUrl = (careerId: string, name: string) => `/api/career/${encodeURIComponent(careerId)}/site-file/${encodeURIComponent(name)}`;
+export function siteFileUrl(careerId: string, name: string) {
+  const rev = fileRevs.get(revKey(careerId, name)) ?? 0;
+  return `/api/career/${encodeURIComponent(careerId)}/site-file/${encodeURIComponent(name)}${rev ? `?r=${rev}` : ""}`;
+}
