@@ -599,3 +599,4 @@ GameBanana UI labels, programming keywords in node titles (For, While, Switch, L
 - (lead 14:00) Jailbreak line up = «эгнэ» (orders/mn.ini maps эгнэ, not жагс). Career Save order = «Буугаа авч үлд» (keep your gun), not «Мөнгөө хэмнэ».
 
 - (top-up) Add existing servers: nav Add one you already run → **Байгаа сервер нэмэх**; Remove from this computer only → **Зөвхөн энэ компьютерээс хасах**; Look for servers → **Сервер хайх**
+- Career league forum (everyday threads): ringer in a forum accusation → **гадны тоглогч** («гадны тоглогч ашигласан»; UI keeps «орлогч»); smurf → **смурф**; pub star → **паблик од**; bump → **ап**; PM → **пм**; sponsor → **ивээн тэтгэгч**; map pool → **мап пул**; trash talk → **трэш ток**; LAN café → **интернэт кафе**; a placeholder never takes a hyphen suffix: «{{map}} мап», «{{league}} лигт», «[{{tag}}] клан» (forum translator)
