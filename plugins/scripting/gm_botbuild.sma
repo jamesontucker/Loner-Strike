@@ -86,8 +86,13 @@
 	    hard door one at a time); one that came in after the build gets a base the way the build gives one
 	    (the fewest builders, or the nearest at the cap) and walks into it
 	  - in, it waits there for the fight, as people do: where it stands once it's off the way in (else a spot
-	    it walks to straight), held still - not a spot the brain only reaches round by the outside, which
-	    walked builders back out over a hard door
+	    it walks to straight and gm_botnav's way to stays inside, clear of the others), held still - not a spot
+	    the brain only reaches round by the outside, which walked builders back out over a hard door. Routes
+	    cross a base's floor freely once on it (botnav_wall 2), so a way from one spot inside to another
+	    doesn't go out round the walls
+	  - builders standing in each other (a small base, the way in's foot) stay not solid between moves: the
+	    brain sets one that's in another player 36-108 aside ("out of a stack") - out of the base through its
+	    door, every round on aztec
 	  - one that's out again (led out, knocked out, never sent) walks back in, as often as it takes
 	  - only a builder still out at the prep's last seconds is put in (a last resort, every one in the log
 	    with where it was and how its way in went)
