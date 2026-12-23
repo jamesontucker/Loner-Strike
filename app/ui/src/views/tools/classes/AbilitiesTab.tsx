@@ -15,7 +15,7 @@ import { PowerIcon, PowerSliders } from "./powers";
 import { ABILITIES, emptyAbility, freeKey, presetFor, resolveKeys } from "./presets";
 import { Chart } from "./StatsTab";
 import type { TabProps } from "./Editor";
-import { hasText, tr, type Vars } from "../../../i18n";
+import { gameNameText, hasText, tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "classes");
 
 const word = (a: Ability) => entries(a.behaviors)[0]?.word ?? "";
@@ -32,7 +32,7 @@ function PowerGallery({ c, i, limits, schema, onPick, onClose }: { c: Class; i: 
   return (
     <Gallery title={tx("pickPower")} onClose={onClose}>
       <div className="cl-powers">
-        {ABILITIES.filter((x) => schema.behaviors.some((b) => b.behavior === x.ability.behaviors.split(" ")[0])).map((x) => card(x.id, () => onPick(presetFor(x.id, tx(`preset.${x.id}`), c, i, limits.abilityKeys), false)))}
+        {ABILITIES.filter((x) => schema.behaviors.some((b) => b.behavior === x.ability.behaviors.split(" ")[0])).map((x) => card(x.id, () => onPick(presetFor(x.id, gameNameText(`classes:preset.${x.id}`), c, i, limits.abilityKeys), false)))}
         {card("own", () => onPick({ ...emptyAbility(freeKey(c, i, limits.abilityKeys)), ...c.abilities[i], key: freeKey(c, i, limits.abilityKeys), name: tx("myAbility"), behaviors: "knockback" }, true))}
       </div>
     </Gallery>

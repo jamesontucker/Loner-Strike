@@ -275,6 +275,15 @@ export function tr(full: string, vars?: Vars, ns = "common"): string {
   return fill(lookup(useLang.getState().lang, k.ns, k.key, vars), vars);
 }
 
+/** A name the game will show (a class's ability, its default names): English for a language
+ *  the game can't draw at all (LangMeta.gameText "none": Arabic, Hebrew, Persian...), so the
+ *  in-game menus don't show boxes; otherwise the current language's text. */
+export function gameNameText(full: string, vars?: Vars, ns = "common"): string {
+  if (LANGUAGES[useLang.getState().lang]?.gameText !== "none") return tr(full, vars, ns);
+  const en = englishText(full, ns);
+  return en === undefined ? tr(full, vars, ns) : fill(en, vars);
+}
+
 /** A disk's place as the app sends it (downloads.rs place_of): a drive ("C:") as is, and
  *  "this computer" (Mac and Linux) in the current language. */
 export const placeText = (place: string): string => (place === "this computer" ? tr("common:place.thisComputer") : place);
