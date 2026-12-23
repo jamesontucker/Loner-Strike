@@ -176,7 +176,7 @@ The full list:
 
 ### Voice
 - Talk to your bots with your microphone in Play (Windows and Mac), always on or push to talk. Your voice stays on your computer.
-- Ten languages, and a choice of speech model: Base is fast, Small hears better over noise.
+- Fourteen languages, and a choice of speech model: Base is fast, Small hears better over noise.
 - Voice no longer turns small talk into orders. "Guys", "everyone" and "you two" reach the whole group.
 - Push to talk hears you over game sound and on a quiet microphone.
 - A line is heard as soon as you let go of the talk key, and much faster on Windows.
