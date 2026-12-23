@@ -115,6 +115,8 @@ pub fn start_with(c: &mut Career, others: Vec<String>, name: &str, division: &st
     season.extra.insert("rr".into(), json!(rr));
     c.league = Some(season);
     add_my_nights(c);
+    // (the league forum: the admins' schedule thread and the first week's, scene.rs)
+    super::scene::season_start(c);
 }
 
 /// A season's draw: the order the clans go into the round robin (who meets whom which week),

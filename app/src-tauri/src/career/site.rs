@@ -10,7 +10,8 @@
 //!   option, off by default, and the app-wide "Mute all site music" overrides it). The clan logo is
 //!   always used (banner, tab icon, 88x31 button, avatars when on).
 //! - **Rival sites**: generated from their colors and history, no state.
-//! - **League forum**: threads from what happened (claims, feuds, derbies, cups), replies by name.
+//! - **League forum**: threads from what happened (claims, rumors), replies by name; the
+//!   everyday threads (scrims, LF posts, results, roster news...) are scene.rs's.
 //! - **News feed** (fragwire.net): your results, the week's upsets and streaks, transfers, cups.
 //!
 //! State: career extra "site" {posts, shouts, custom, visits}, "forum" [threads], "news" [items].
@@ -27,7 +28,8 @@ pub const FILES: &[&str] = &["music.mp3", "banner.png", "banner.jpg", "banner.gi
 pub const COUNTERS: &[&str] = &["lcd", "odometer", "flames", "hidden"];
 const MAX_POSTS: usize = 20;
 const MAX_SHOUTS: usize = 12;
-const MAX_THREADS: usize = 10;
+/// (the forum has a few new threads a week since scene.rs: about two months of them)
+const MAX_THREADS: usize = 24;
 const MAX_NEWS: usize = 20;
 
 fn when(c: &Career) -> Value {
@@ -70,6 +72,13 @@ pub fn news(c: &mut Career, key: &str, args: Value) {
 
 /// A forum thread (or a reply to one with the same id)
 pub fn forum(c: &mut Career, id: &str, by: &str, key: &str, args: Value) {
+    thread(c, id, &format!("{key}.title"), by, key, args);
+}
+
+/// A forum thread with its own title key (scene.rs), or a reply to one with the same id. Past
+/// `MAX_THREADS` the oldest everyday thread goes first (scene.rs ids start "sc"), so a claim or
+/// a rumor stays a while.
+pub fn thread(c: &mut Career, id: &str, title: &str, by: &str, key: &str, args: Value) {
     let w = when(c);
     let threads = c.extra.entry("forum").or_insert_with(|| json!([]));
     if !threads.is_array() {
@@ -82,10 +91,10 @@ pub fn forum(c: &mut Career, id: &str, by: &str, key: &str, args: Value) {
         }
         return;
     }
-    a.push(json!({"id": id, "title": format!("{key}.title"), "args": args.clone(), "posts": [{"who": by, "key": key, "args": args, "when": w}]}));
-    let n = a.len();
-    if n > MAX_THREADS {
-        a.drain(..n - MAX_THREADS);
+    a.push(json!({"id": id, "title": title, "args": args.clone(), "posts": [{"who": by, "key": key, "args": args, "when": w}]}));
+    while a.len() > MAX_THREADS {
+        let i = a.iter().position(|t| t["id"].as_str().is_some_and(|s| s.starts_with("sc"))).unwrap_or(0);
+        a.remove(i);
     }
 }
 
@@ -372,7 +381,10 @@ mod tests {
         assert_eq!(v["news"][0]["key"], json!("more.news.derby"));
         forum(&mut c, "claim1", "x", "more.forum.claim.0", json!({}));
         forum(&mut c, "claim1", "y", "more.forum.claim.1", json!({}));
-        assert_eq!(view(&c)["forum"][0]["posts"].as_array().unwrap().len(), 2);
+        // (the season's own threads are there too since scene.rs: the claim's by its id)
+        let claim = view(&c)["forum"].as_array().unwrap().iter().find(|t| t["id"] == json!("claim1")).cloned().unwrap();
+        assert_eq!(claim["posts"].as_array().unwrap().len(), 2);
+        assert_eq!(claim["title"], json!("more.forum.claim.0.title"));
         delete(&mut c, "shout", 0).unwrap();
         assert!(delete(&mut c, "shout", 5).is_err());
         // customizer: junk dropped, blocks completed, texts capped
