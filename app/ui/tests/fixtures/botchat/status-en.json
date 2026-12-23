@@ -293,6 +293,16 @@
     },
     {
       "group": "moment",
+      "key": "play",
+      "type": "words",
+      "values": [
+        "buy",
+        "obj",
+        "call"
+      ]
+    },
+    {
+      "group": "moment",
       "key": "team",
       "type": "words",
       "values": [
@@ -2938,25 +2948,25 @@
           "text": "@sorry"
         },
         {
-          "cond": "*",
+          "cond": "play=call",
           "file": "botchat.ini",
           "n": 547,
           "text": "@1 long"
         },
         {
-          "cond": "*",
+          "cond": "play=call",
           "file": "botchat.ini",
           "n": 548,
           "text": "@one b"
         },
         {
-          "cond": "*",
+          "cond": "play=call",
           "file": "botchat.ini",
           "n": 549,
           "text": "@two a"
         },
         {
-          "cond": "*",
+          "cond": "play=call",
           "file": "botchat.ini",
           "n": 550,
           "text": "@watch mid"
@@ -3016,7 +3026,7 @@
           "text": "camper >camping"
         },
         {
-          "cond": "t",
+          "cond": "play=call t",
           "file": "botchat.ini",
           "n": 560,
           "text": "@1 at b"
@@ -3166,7 +3176,7 @@
           "text": "nt me"
         },
         {
-          "cond": "8",
+          "cond": "play=obj 8",
           "file": "botchat.ini",
           "n": 1994,
           "text": "someone get the bomb"
@@ -5280,55 +5290,55 @@
           "text": "anyone else lagging"
         },
         {
-          "cond": "*",
+          "cond": "play=obj",
           "file": "botchat.ini",
           "n": 149,
           "text": "b rush"
         },
         {
-          "cond": "*",
+          "cond": "play=obj",
           "file": "botchat.ini",
           "n": 150,
           "text": "@go b go b"
         },
         {
-          "cond": "*",
+          "cond": "play=obj",
           "file": "botchat.ini",
           "n": 151,
           "text": "@go a"
         },
         {
-          "cond": "*",
+          "cond": "play=obj",
           "file": "botchat.ini",
           "n": 152,
           "text": "@b?"
         },
         {
-          "cond": "*",
+          "cond": "play=obj",
           "file": "botchat.ini",
           "n": 153,
           "text": "@a?"
         },
         {
-          "cond": "*",
+          "cond": "play=buy",
           "file": "botchat.ini",
           "n": 154,
           "text": "@eco"
         },
         {
-          "cond": "*",
+          "cond": "play=buy",
           "file": "botchat.ini",
           "n": 155,
           "text": "@save"
         },
         {
-          "cond": "*",
+          "cond": "play=buy",
           "file": "botchat.ini",
           "n": 156,
           "text": "@buy"
         },
         {
-          "cond": "*",
+          "cond": "play=obj",
           "file": "botchat.ini",
           "n": 157,
           "text": "@lets go b"
@@ -5340,25 +5350,25 @@
           "text": "@stick together"
         },
         {
-          "cond": "*",
+          "cond": "play=obj",
           "file": "botchat.ini",
           "n": 159,
           "text": "@who has the bomb"
         },
         {
-          "cond": "*",
+          "cond": "play=buy",
           "file": "botchat.ini",
           "n": 160,
           "text": "@someone drop me"
         },
         {
-          "cond": "*",
+          "cond": "play=buy",
           "file": "botchat.ini",
           "n": 161,
           "text": "@drop pls"
         },
         {
-          "cond": "*",
+          "cond": "play=buy",
           "file": "botchat.ini",
           "n": 162,
           "text": "@need money"
@@ -5496,13 +5506,13 @@
           "text": "ok"
         },
         {
-          "cond": "n",
+          "cond": "play=buy n",
           "file": "botchat.ini",
           "n": 185,
           "text": "how do i buy armor"
         },
         {
-          "cond": "n",
+          "cond": "play=buy n",
           "file": "botchat.ini",
           "n": 186,
           "text": "whats the buy key"
@@ -5550,13 +5560,13 @@
           "text": "@dont rush alone"
         },
         {
-          "cond": "i",
+          "cond": "play=obj i",
           "file": "botchat.ini",
           "n": 194,
           "text": "@2 a 3 b >plan_ack"
         },
         {
-          "cond": "i",
+          "cond": "play=obj i",
           "file": "botchat.ini",
           "n": 195,
           "text": "@go b fast >plan_ack"
@@ -5568,7 +5578,7 @@
           "text": "@slow this round >plan_ack"
         },
         {
-          "cond": "t",
+          "cond": "play=obj t",
           "file": "botchat.ini",
           "n": 197,
           "text": "@b rush, no stopping >plan_ack"
@@ -5616,25 +5626,25 @@
           "text": "that guy is hacking for sure"
         },
         {
-          "cond": "a",
+          "cond": "play=buy a",
           "file": "botchat.ini",
           "n": 1875,
           "text": "drop awp"
         },
         {
-          "cond": "a",
+          "cond": "play=buy a",
           "file": "botchat.ini",
           "n": 1876,
           "text": "@anyone got awp money"
         },
         {
-          "cond": "a",
+          "cond": "play=call a",
           "file": "botchat.ini",
           "n": 1877,
           "text": "@ill awp mid"
         },
         {
-          "cond": "a",
+          "cond": "play=call a",
           "file": "botchat.ini",
           "n": 1878,
           "text": "@dont peek mid im awping"
@@ -5646,13 +5656,13 @@
           "text": "@go go go"
         },
         {
-          "cond": "e",
+          "cond": "play=obj e",
           "file": "botchat.ini",
           "n": 1880,
           "text": "@b rush"
         },
         {
-          "cond": "e",
+          "cond": "play=obj e",
           "file": "botchat.ini",
           "n": 1881,
           "text": "@rush a, follow me"
@@ -5676,13 +5686,13 @@
           "text": "@why do we always wait"
         },
         {
-          "cond": "4",
+          "cond": "play=obj 4",
           "file": "botchat.ini",
           "n": 1885,
           "text": "@im holding a"
         },
         {
-          "cond": "4",
+          "cond": "play=obj 4",
           "file": "botchat.ini",
           "n": 1886,
           "text": "@ill watch b"
@@ -5730,7 +5740,7 @@
           "text": "@flashing"
         },
         {
-          "cond": "g",
+          "cond": "play=obj g",
           "file": "botchat.ini",
           "n": 1894,
           "text": "@smoke mid"
@@ -5892,31 +5902,31 @@
           "text": "we have vent if anyone wants"
         },
         {
-          "cond": "8",
+          "cond": "play=obj 8",
           "file": "botchat.ini",
           "n": 1921,
           "text": "@who has c4"
         },
         {
-          "cond": "8",
+          "cond": "play=obj 8",
           "file": "botchat.ini",
           "n": 1922,
           "text": "@pick up the bomb"
         },
         {
-          "cond": "8",
+          "cond": "play=obj 8",
           "file": "botchat.ini",
           "n": 1923,
           "text": "@plant the bomb guys"
         },
         {
-          "cond": "8",
+          "cond": "play=obj 8",
           "file": "botchat.ini",
           "n": 1924,
           "text": "@go plant"
         },
         {
-          "cond": "8",
+          "cond": "play=obj 8",
           "file": "botchat.ini",
           "n": 1925,
           "text": "@someone get the hostages"
@@ -9534,7 +9544,7 @@
           "text": "@where is everyone"
         },
         {
-          "cond": "*",
+          "cond": "play=buy",
           "file": "botchat.ini",
           "n": 492,
           "text": "@ill save"
@@ -9600,7 +9610,7 @@
           "text": "@holding"
         },
         {
-          "cond": "8",
+          "cond": "play=obj 8",
           "file": "botchat.ini",
           "n": 2019,
           "text": "@ill go for the bomb"
@@ -10986,13 +10996,13 @@
           "text": "@play together"
         },
         {
-          "cond": "*",
+          "cond": "play=buy",
           "file": "botchat.ini",
           "n": 508,
           "text": "@eco this round"
         },
         {
-          "cond": "*",
+          "cond": "play=buy",
           "file": "botchat.ini",
           "n": 509,
           "text": "@save"
@@ -11004,13 +11014,13 @@
           "text": "@this team lol"
         },
         {
-          "cond": "*",
+          "cond": "play=obj",
           "file": "botchat.ini",
           "n": 511,
           "text": "@stack b"
         },
         {
-          "cond": "*",
+          "cond": "play=obj",
           "file": "botchat.ini",
           "n": 512,
           "text": "@lets go a for once"
@@ -17052,13 +17062,13 @@
           "text": "@next"
         },
         {
-          "cond": "*",
+          "cond": "play=buy",
           "file": "botchat.ini",
           "n": 461,
           "text": "@eco?"
         },
         {
-          "cond": "*",
+          "cond": "play=buy",
           "file": "botchat.ini",
           "n": 462,
           "text": "@save"
@@ -17088,13 +17098,13 @@
           "text": "this team"
         },
         {
-          "cond": "s",
+          "cond": "play=obj s",
           "file": "botchat.ini",
           "n": 467,
           "text": "@why does nobody go b"
         },
         {
-          "cond": "t",
+          "cond": "play=buy t",
           "file": "botchat.ini",
           "n": 468,
           "text": "@buy"
@@ -17106,7 +17116,7 @@
           "text": "@guys come on"
         },
         {
-          "cond": "b",
+          "cond": "play=obj b",
           "file": "botchat.ini",
           "n": 470,
           "text": "@told u to go b"
@@ -17148,7 +17158,7 @@
           "text": "we should camp more"
         },
         {
-          "cond": "8",
+          "cond": "play=obj 8",
           "file": "botchat.ini",
           "n": 2053,
           "text": "we didnt even plant"
@@ -17368,7 +17378,7 @@
           "text": "@behind u"
         },
         {
-          "cond": "b",
+          "cond": "play=call b",
           "file": "botchat.ini",
           "n": 428,
           "text": "@1 on b"
@@ -17380,7 +17390,7 @@
           "text": "@watch left {other}"
         },
         {
-          "cond": "i",
+          "cond": "play=call i",
           "file": "botchat.ini",
           "n": 430,
           "text": "@one long"
@@ -17662,7 +17672,7 @@
           "text": "@take it slow {other}"
         },
         {
-          "cond": "b",
+          "cond": "play=call b",
           "file": "botchat.ini",
           "n": 702,
           "text": "@{other} stop peeking mid"
