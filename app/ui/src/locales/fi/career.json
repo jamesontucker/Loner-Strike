@@ -1731,6 +1731,9 @@
     "relegated": "{{clan}} putoaa liigaan {{league}}. Kukaan ei puhu siitä. Kaikki puhuvat siitä.",
     "stayed": "{{clan}} pysyy liigassa {{league}} vielä kauden.",
     "cantEnter": "{{clan}} ei pystynyt maksamaan {{league}}-sarjan {{entry}} $:n osallistumismaksua (kassassa oli {{fund}} $) ja aloittaa kauden {{instead}}-sarjassa.",
+    "comeback_pixelCorner": "Pixel Corner LAN Cafe tukee {{clan}}-klaania kauden loppuun.",
+    "comeback_byteBarn": "Byte Barn Hardware tukee {{clan}}-klaania kauden loppuun.",
+    "comeback_cornerCafe": "The Corner Cafe tukee {{clan}}-klaania kauden loppuun.",
     "mapsChanged": "{{year}}: liigojen karttapooli muuttuu. Sisään: {{came}}. Ulos: {{went}}.",
     "lastYear": "{{year}}: kaikki sanovat, että tämä on viimeinen iso vuosi. Ota siitä kaikki irti.",
     "past": {
@@ -2274,8 +2277,9 @@
       "hardware": "Sponsori: tietokonemerkki"
     },
     "sponsorText": "Maksaa nyt {{pays}} $ viikossa: {{pct}} % sen {{base}} $:sta, viimeisten neljän liigaottelusi ({{wins}}-{{losses}}) ja maineesi mukaan.",
-    "sponsorRisk": "Liigatappioita putkeen: {{run}}. Vielä yksi, ja sponsori vetäytyy kauden loppuun, ellei maineesi ole Arvostettu tai parempi.",
-    "sponsorGoneText": "Sponsorisi vetäytyi liigatappioputken jälkeen: ei sponsorirahaa ennen ensi kautta, jolloin divisioonan sponsori allekirjoittaa taas.",
+    "sponsorRisk": "Liigatappioita putkeen: {{run}}. Vielä yksi, ja sponsori vetäytyy kauden loppuun (parempi maine antaa ennen sitä enemmän tappioita).",
+    "sponsorGoneText": "Sponsorisi vetäytyi liigatappioputken jälkeen. Voita {{need}} liigaottelua putkeen (tähän mennessä {{run}}), niin paikallinen sponsori tukee teitä kauden loppuun puolella summalla; divisioonan sponsori allekirjoittaa taas ensi kaudella.",
+    "comebackText": "tukee teitä paluun jälkeen kauden loppuun: {{pays}} $ viikossa, puolet divisioonan sponsorin maksusta.",
     "lastWeek": "Viime viikko",
     "chipIn": "Kassaan maksaneita jäseniä: {{count}}",
     "drift": "Pikkurahaa ja pieniä lahjoituksia",

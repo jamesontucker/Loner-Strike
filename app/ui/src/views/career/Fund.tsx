@@ -122,7 +122,13 @@ export default function Fund({ view, setView, onClose, intro }: { view: View; se
         </p>
       )}
       {m.sponsor?.atRisk && <p className="rooms-small rooms-warn" data-sponsor-risk>{t("money.sponsorRisk", { run: m.sponsor.run ?? 0 })}</p>}
-      {m.sponsorGone && <p className="rooms-small rooms-warn" data-sponsor-gone>{t("money.sponsorGoneText")}</p>}
+      {/* (pulled out; three league wins in a row bring a local one for the rest of the season: money.rs comeback) */}
+      {m.sponsorGone && !m.sponsorGone.comeback && <p className="rooms-small rooms-warn" data-sponsor-gone>{t("money.sponsorGoneText", { need: m.sponsorGone.winsNeeded ?? 3, run: m.sponsorGone.winRun ?? 0 })}</p>}
+      {m.sponsorGone?.comeback && (
+        <p className="rooms-small" data-sponsor-comeback>
+          <b>{sponsorName(m.sponsorGone.comeback.who)}</b> {t("money.comebackText", { pays: m.sponsorGone.comeback.pays })}
+        </p>
+      )}
       <p className="rooms-small rooms-warn">{t("rooms.fund.zero")}</p>
       {/* (staying in Premier or Invite costs an entry fee at the season's turn: short of it, a division lower; ladder.rs entering) */}
       {(view.ladder?.stayEntry ?? 0) > c.fund && !c.league?.ended && <p className="rooms-small rooms-warn" data-entry-ahead>{t("rooms.fund.entryAhead", { entry: view.ladder!.stayEntry!, fund: c.fund })}</p>}

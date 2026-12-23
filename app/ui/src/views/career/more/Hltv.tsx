@@ -117,7 +117,7 @@ export default function Hltv({ view, openTab }: TabProps) {
             ) : (
               <>{t("moreLeague.hltv.avgNone")} </>
             )}
-            {view.money?.sponsor ? t("moreLeague.hltv.realSponsor") : view.money?.sponsorGone ? t("money.sponsorGoneText") : t("moreLeague.hltv.sponsorText", { division })}
+            {view.money?.sponsor ? t("moreLeague.hltv.realSponsor") : view.money?.sponsorGone ? t("money.sponsorGoneText", { need: view.money.sponsorGone.winsNeeded ?? 3, run: view.money.sponsorGone.winRun ?? 0 }) : t("moreLeague.hltv.sponsorText", { division })}
           </p>
           {!view.money?.sponsor && !view.money?.sponsorGone && (
             <div className="lg-offer lg-mt8">

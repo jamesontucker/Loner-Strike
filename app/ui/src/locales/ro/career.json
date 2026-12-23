@@ -1744,6 +1744,9 @@
     "relegated": "{{clan}} retrogradează în {{league}}. Nimeni nu vorbește despre asta. Toată lumea vorbește despre asta.",
     "stayed": "{{clan}} rămâne în {{league}} încă un sezon.",
     "cantEnter": "{{clan}} n-au putut plăti taxa de înscriere de ${{entry}} pentru {{league}} (în fond erau ${{fund}}) și încep sezonul în {{instead}}.",
+    "comeback_pixelCorner": "Pixel Corner LAN Cafe îi susține pe {{clan}} tot restul sezonului.",
+    "comeback_byteBarn": "Byte Barn Hardware îi susține pe {{clan}} tot restul sezonului.",
+    "comeback_cornerCafe": "The Corner Cafe îi susține pe {{clan}} tot restul sezonului.",
     "mapsChanged": "{{year}}: se schimbă hărțile din ligi. Intră: {{came}}. Ies: {{went}}.",
     "lastYear": "{{year}}: toată lumea zice că e ultimul an mare. Fă-l să conteze.",
     "past": {
@@ -2292,8 +2295,9 @@
       "hardware": "Sponsor: o firmă de hardware"
     },
     "sponsorText": "Acum plătește ${{pays}} pe săptămână: {{pct}}% din cei ${{base}} ai lui, după ultimele tale patru meciuri de ligă ({{wins}}-{{losses}}) și reputația ta.",
-    "sponsorRisk": "Înfrângeri în ligă la rând: {{run}}. Încă una și sponsorul se retrage pentru restul sezonului, dacă reputația ta nu e Respectată sau mai bună.",
-    "sponsorGoneText": "Sponsorul tău s-a retras după o serie de înfrângeri în ligă: fără bani de la sponsor până sezonul viitor, când sponsorul diviziei semnează din nou.",
+    "sponsorRisk": "Înfrângeri în ligă la rând: {{run}}. Încă una și sponsorul se retrage pentru restul sezonului (o reputație mai bună îți dă mai multe înfrângeri înainte).",
+    "sponsorGoneText": "Sponsorul tău s-a retras după o serie de înfrângeri în ligă. Câștigă {{need}} meciuri de ligă la rând ({{run}} până acum) și un sponsor local te susține tot restul sezonului pe jumătate; sponsorul diviziei semnează din nou sezonul viitor.",
+    "comebackText": "te susține tot restul sezonului după revenire: ${{pays}} pe săptămână, jumătate din cât plătea sponsorul diviziei.",
     "lastWeek": "Săptămâna trecută",
     "chipIn": "Membri care au contribuit: {{count}}",
     "drift": "Mărunțiș și donații mici",

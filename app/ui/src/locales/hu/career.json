@@ -1732,6 +1732,9 @@
     "relegated": "A(z) {{clan}} kiesik a(z) {{league}} ligába. Senki nem beszél róla. Mindenki erről beszél.",
     "stayed": "A(z) {{clan}} még egy szezont a(z) {{league}} ligában marad.",
     "cantEnter": "A(z) {{clan}} nem tudta kifizetni a {{league}} ${{entry}} nevezési díját (a kasszában ${{fund}} volt), ezért a {{instead}} osztályban kezdi a szezont.",
+    "comeback_pixelCorner": "A(z) Pixel Corner LAN Cafe a szezon végéig támogatja a(z) {{clan}} klánt.",
+    "comeback_byteBarn": "A(z) Byte Barn Hardware a szezon végéig támogatja a(z) {{clan}} klánt.",
+    "comeback_cornerCafe": "A(z) The Corner Cafe a szezon végéig támogatja a(z) {{clan}} klánt.",
     "mapsChanged": "{{year}}: változik a ligák pályapoolja. Be: {{came}}. Ki: {{went}}.",
     "lastYear": "{{year}}: mindenki szerint ez az utolsó nagy év. Hozd ki belőle a maximumot.",
     "past": {
@@ -2275,8 +2278,9 @@
       "hardware": "Szponzor: egy hardvermárka"
     },
     "sponsorText": "Most hetente ${{pays}} összeget fizet: a ${{base}} {{pct}}%-át, az utolsó négy ligameccsed ({{wins}}-{{losses}}) és a hírneved alapján.",
-    "sponsorRisk": "Ligavereségek sorozatban: {{run}}. Még egy, és a szponzor a szezon hátralevő részére kiszáll, hacsak a hírneved nem Tisztelt vagy jobb.",
-    "sponsorGoneText": "A szponzorod egy ligás vereségsorozat után kiszállt: a következő szezonig nincs szponzori pénz, akkor az osztály szponzora újra aláír.",
+    "sponsorRisk": "Ligavereségek sorozatban: {{run}}. Még egy, és a szponzor a szezon végéig kiszáll (jobb hírnévvel több vereség fér bele előtte).",
+    "sponsorGoneText": "A szponzorod egy ligás vereségsorozat után kiszállt. Nyerj sorozatban {{need}} ligameccset (eddig {{run}}), és egy helyi szponzor a szezon végéig fele összeggel támogat; az osztály szponzora a következő szezonban újra aláír.",
+    "comebackText": "a visszatérésed után a szezon végéig támogat: hetente ${{pays}}, fele annak, amit az osztály szponzora fizetett.",
     "lastWeek": "Múlt hét",
     "chipIn": "{{count}} tag dobott be",
     "drift": "Aprópénz és kisebb adományok",

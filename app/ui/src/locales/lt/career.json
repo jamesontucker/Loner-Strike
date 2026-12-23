@@ -1743,6 +1743,9 @@
     "relegated": "{{clan}} krenta į lygą {{league}}. Niekas apie tai nekalba. Visi apie tai kalba.",
     "stayed": "{{clan}} dar vienam sezonui lieka lygoje {{league}}.",
     "cantEnter": "{{clan}} nesumokėjo ${{entry}} dalyvio mokesčio už {{league}} (fonde buvo ${{fund}}) ir sezoną pradeda {{instead}}.",
+    "comeback_pixelCorner": "Pixel Corner LAN Cafe remia {{clan}} iki sezono pabaigos.",
+    "comeback_byteBarn": "Byte Barn Hardware remia {{clan}} iki sezono pabaigos.",
+    "comeback_cornerCafe": "The Corner Cafe remia {{clan}} iki sezono pabaigos.",
     "mapsChanged": "{{year}}: keičiasi lygų žemėlapių rinkinys. Įtraukti: {{came}}. Išbraukti: {{went}}.",
     "lastYear": "{{year}}: visi sako, kad tai paskutiniai dideli metai. Išnaudok juos.",
     "past": {
@@ -2291,8 +2294,9 @@
       "hardware": "Rėmėjas: kompiuterių dalių gamintojas"
     },
     "sponsorText": "Dabar moka ${{pays}} per savaitę: {{pct}} % savo ${{base}}, pagal tavo paskutines keturias lygos rungtynes ({{wins}}-{{losses}}) ir reputaciją.",
-    "sponsorRisk": "Lygos pralaimėjimai iš eilės: {{run}}. Dar vienas, ir rėmėjas pasitrauks iki sezono pabaigos, nebent tavo reputacija Gerbiama ar geresnė.",
-    "sponsorGoneText": "Tavo rėmėjas pasitraukė po lygos pralaimėjimų serijos: rėmėjo pinigų nebus iki kito sezono, kai diviziono rėmėjas vėl pasirašys.",
+    "sponsorRisk": "Lygos pralaimėjimai iš eilės: {{run}}. Dar vienas, ir rėmėjas pasitrauks iki sezono pabaigos (geresnė reputacija iki tol leidžia daugiau pralaimėjimų).",
+    "sponsorGoneText": "Tavo rėmėjas pasitraukė po lygos pralaimėjimų serijos. Laimėk {{need}} lygos rungtynes iš eilės (kol kas {{run}}), ir vietinis rėmėjas iki sezono pabaigos rems tave už pusę sumos; diviziono rėmėjas vėl pasirašys kitą sezoną.",
+    "comebackText": "po sugrįžimo remia tave iki sezono pabaigos: ${{pays}} per savaitę, pusė to, ką mokėjo diviziono rėmėjas.",
     "lastWeek": "Praėjusi savaitė",
     "chipIn": "Susimetė narių: {{count}}",
     "drift": "Smulkūs pinigai ir nedideli aukojimai",

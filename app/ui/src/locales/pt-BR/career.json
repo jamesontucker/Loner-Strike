@@ -1743,6 +1743,9 @@
     "relegated": "{{clan}} cai para a {{league}}. Ninguém está falando disso. Todo mundo está falando disso.",
     "stayed": "{{clan}} fica na {{league}} por mais uma temporada.",
     "cantEnter": "{{clan}} não conseguiram pagar a inscrição de ${{entry}} da {{league}} (o caixa tinha ${{fund}}) e começam a temporada na {{instead}}.",
+    "comeback_pixelCorner": "Pixel Corner LAN Cafe apoia {{clan}} pelo resto da temporada.",
+    "comeback_byteBarn": "Byte Barn Hardware apoia {{clan}} pelo resto da temporada.",
+    "comeback_cornerCafe": "The Corner Cafe apoia {{clan}} pelo resto da temporada.",
     "mapsChanged": "{{year}}: o map pool das ligas muda. Entram: {{came}}. Saem: {{went}}.",
     "lastYear": "{{year}}: todo mundo diz que este é o último grande ano. Faça valer.",
     "past": {
@@ -2291,8 +2294,9 @@
       "hardware": "Patrocinador: uma marca de hardware"
     },
     "sponsorText": "Agora paga ${{pays}} por semana: {{pct}}% dos ${{base}} dele, pelas suas últimas quatro partidas da liga ({{wins}}-{{losses}}) e pela sua reputação.",
-    "sponsorRisk": "Derrotas seguidas na liga: {{run}}. Mais uma e o patrocinador sai pelo resto da temporada, a não ser que sua reputação seja Respeitado ou melhor.",
-    "sponsorGoneText": "Seu patrocinador saiu depois de uma sequência de derrotas na liga: nada de dinheiro de patrocínio até a próxima temporada, quando o patrocinador da divisão assina de novo.",
+    "sponsorRisk": "Derrotas seguidas na liga: {{run}}. Mais uma e o patrocinador sai pelo resto da temporada (reputação melhor te dá mais derrotas antes disso).",
+    "sponsorGoneText": "Seu patrocinador saiu depois de uma sequência de derrotas na liga. Vença {{need}} partidas da liga seguidas ({{run}} até agora) e um patrocinador local apoia vocês pelo resto da temporada pela metade; o patrocinador da divisão assina de novo na próxima temporada.",
+    "comebackText": "apoia vocês pelo resto da temporada depois da virada: ${{pays}} por semana, metade do que o patrocinador da divisão pagava.",
     "lastWeek": "Semana passada",
     "chipIn": "Membros que contribuíram: {{count}}",
     "drift": "Trocados e pequenas doações",

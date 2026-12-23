@@ -1720,6 +1720,9 @@
     "relegated": "{{clan}} turun ke {{league}}. Tiada siapa bercakap pasalnya. Semua orang bercakap pasalnya.",
     "stayed": "{{clan}} kekal dalam {{league}} untuk satu musim lagi.",
     "cantEnter": "{{clan}} tak mampu bayar yuran penyertaan ${{entry}} untuk {{league}} (tabung ada ${{fund}}) dan mula musim dalam {{instead}}.",
+    "comeback_pixelCorner": "Pixel Corner LAN Cafe menyokong {{clan}} sepanjang baki musim.",
+    "comeback_byteBarn": "Byte Barn Hardware menyokong {{clan}} sepanjang baki musim.",
+    "comeback_cornerCafe": "The Corner Cafe menyokong {{clan}} sepanjang baki musim.",
     "mapsChanged": "{{year}}: koleksi map liga berubah. Masuk: {{came}}. Keluar: {{went}}.",
     "lastYear": "{{year}}: semua orang kata ini tahun besar yang terakhir. Pastikan ia bermakna.",
     "past": {
@@ -2258,8 +2261,9 @@
       "hardware": "Penaja: jenama hardware"
     },
     "sponsorText": "Kini bayar ${{pays}} seminggu: {{pct}}% daripada ${{base}}nya, ikut empat perlawanan liga terakhir anda ({{wins}}-{{losses}}) dan reputasi anda.",
-    "sponsorRisk": "Kalah liga berturut-turut: {{run}}. Satu lagi dan penaja menarik diri sepanjang baki musim, melainkan reputasi anda Dihormati atau lebih baik.",
-    "sponsorGoneText": "Penaja anda menarik diri selepas beberapa kekalahan liga berturut-turut: tiada wang penaja sehingga musim depan, bila penaja divisyen menandatangani semula.",
+    "sponsorRisk": "Kalah liga berturut-turut: {{run}}. Satu lagi dan penaja menarik diri sepanjang baki musim (reputasi lebih baik memberi lebih banyak kekalahan sebelum itu).",
+    "sponsorGoneText": "Penaja anda menarik diri selepas beberapa kekalahan liga berturut-turut. Menang {{need}} perlawanan liga berturut-turut ({{run}} setakat ini) dan penaja tempatan akan menyokong anda sepanjang baki musim dengan separuh bayaran; penaja divisyen menandatangani semula musim depan.",
+    "comebackText": "menyokong anda sepanjang baki musim selepas kebangkitan anda: ${{pays}} seminggu, separuh bayaran penaja divisyen.",
     "lastWeek": "Minggu lepas",
     "chipIn": "{{count}} ahli menyumbang",
     "drift": "Duit kecil dan derma sikit-sikit",

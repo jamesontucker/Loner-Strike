@@ -1731,6 +1731,9 @@
     "relegated": "{{clan}} {{league}} ligasiga tushib ketdi. Hech kim bu haqda gapirmayapti. Hamma bu haqda gapiryapti.",
     "stayed": "{{clan}} yana bir mavsum {{league}} ligasida qoladi.",
     "cantEnter": "{{clan}} {{league}} uchun ${{entry}} kirish badalini to‘lay olmadi (fondda ${{fund}} bor edi) va mavsumni {{instead}}da boshlaydi.",
+    "comeback_pixelCorner": "Pixel Corner LAN Cafe mavsum oxirigacha {{clan}}ni qo‘llab-quvvatlaydi.",
+    "comeback_byteBarn": "Byte Barn Hardware mavsum oxirigacha {{clan}}ni qo‘llab-quvvatlaydi.",
+    "comeback_cornerCafe": "The Corner Cafe mavsum oxirigacha {{clan}}ni qo‘llab-quvvatlaydi.",
     "mapsChanged": "{{year}}: ligalarning kartalar to‘plami o‘zgaradi. Qo‘shildi: {{came}}. Chiqdi: {{went}}.",
     "lastYear": "{{year}}: hamma buni so‘nggi katta yil deyapti. Uni unutilmas qiling.",
     "past": {
@@ -2274,8 +2277,9 @@
       "hardware": "Homiy: kompyuter jihozlari brendi"
     },
     "sponsorText": "Hozir haftasiga ${{pays}} to‘laydi: o‘z ${{base}} summasining {{pct}}%, oxirgi to‘rtta liga o‘yiningiz ({{wins}}-{{losses}}) va obro‘ingizga qarab.",
-    "sponsorRisk": "Ketma-ket liga mag‘lubiyatlari: {{run}}. Yana bittasi bo‘lsa, obro‘ingiz Hurmatli yoki undan yuqori bo‘lmasa, homiy mavsum oxirigacha chiqib ketadi.",
-    "sponsorGoneText": "Homiyingiz ketma-ket liga mag‘lubiyatlaridan keyin chiqib ketdi: keyingi mavsumgacha homiy puli yo‘q, o‘shanda divizion homiysi yana imzo chekadi.",
+    "sponsorRisk": "Ketma-ket liga mag‘lubiyatlari: {{run}}. Yana bittasi bo‘lsa, homiy mavsum oxirigacha chiqib ketadi (yaxshiroq obro‘ undan oldin ko‘proq mag‘lubiyatga vaqt beradi).",
+    "sponsorGoneText": "Homiyingiz ketma-ket liga mag‘lubiyatlaridan keyin chiqib ketdi. Ketma-ket {{need}} ta liga o‘yinida g‘alaba qozoning (hozircha {{run}}) va mahalliy homiy mavsum oxirigacha yarim to‘lov bilan qo‘llab-quvvatlaydi; divizion homiysi keyingi mavsumda yana imzo chekadi.",
+    "comebackText": "qaytishingizdan keyin mavsum oxirigacha qo‘llab-quvvatlaydi: haftasiga ${{pays}}, divizion homiysi to‘lovining yarmi.",
     "lastWeek": "O‘tgan hafta",
     "chipIn": "{{count}} ta a’zo pul qo‘shdi",
     "drift": "Mayda pullar va kichik xayriyalar",

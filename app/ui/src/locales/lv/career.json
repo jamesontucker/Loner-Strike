@@ -1743,6 +1743,9 @@
     "relegated": "{{clan}} izkrīt uz līgu {{league}}. Neviens par to nerunā. Visi par to runā.",
     "stayed": "{{clan}} vēl vienu sezonu paliek līgā {{league}}.",
     "cantEnter": "{{clan}} nespēja samaksāt ${{entry}} dalības maksu par {{league}} (fondā bija ${{fund}}) un sāk sezonu {{instead}}.",
+    "comeback_pixelCorner": "Pixel Corner LAN Cafe atbalsta {{clan}} līdz sezonas beigām.",
+    "comeback_byteBarn": "Byte Barn Hardware atbalsta {{clan}} līdz sezonas beigām.",
+    "comeback_cornerCafe": "The Corner Cafe atbalsta {{clan}} līdz sezonas beigām.",
     "mapsChanged": "{{year}}: līgu karšu kopa mainās. Klāt: {{came}}. Prom: {{went}}.",
     "lastYear": "{{year}}: visi saka, ka šis ir pēdējais lielais gads. Izmanto to.",
     "past": {
@@ -2291,8 +2294,9 @@
       "hardware": "Sponsors: datortehnikas zīmols"
     },
     "sponsorText": "Tagad maksā ${{pays}} nedēļā: {{pct}}% no saviem ${{base}}, pēc tavām pēdējām četrām līgas spēlēm ({{wins}}-{{losses}}) un reputācijas.",
-    "sponsorRisk": "Līgas zaudējumi pēc kārtas: {{run}}. Vēl viens, un sponsors aiziet līdz sezonas beigām, ja vien tava reputācija nav Cienīta vai labāka.",
-    "sponsorGoneText": "Tavs sponsors aizgāja pēc līgas zaudējumu sērijas: sponsora naudas nav līdz nākamajai sezonai, kad divīzijas sponsors parakstās no jauna.",
+    "sponsorRisk": "Līgas zaudējumi pēc kārtas: {{run}}. Vēl viens, un sponsors aiziet līdz sezonas beigām (labāka reputācija pirms tam ļauj vairāk zaudējumu).",
+    "sponsorGoneText": "Tavs sponsors aizgāja pēc līgas zaudējumu sērijas. Uzvari {{need}} līgas spēles pēc kārtas (pagaidām {{run}}), un vietējais sponsors atbalstīs tevi līdz sezonas beigām par pusi summas; divīzijas sponsors nākamajā sezonā parakstīsies atkal.",
+    "comebackText": "pēc atgriešanās atbalsta tevi līdz sezonas beigām: ${{pays}} nedēļā, puse no divīzijas sponsora maksājuma.",
     "lastWeek": "Pagājušajā nedēļā",
     "chipIn": "Naudu iemeta biedri: {{count}}",
     "drift": "Sīknauda un nelieli ziedojumi",

@@ -1719,6 +1719,9 @@
     "relegated": "{{clan}}が{{league}}に降格。誰もその話をしない。全員その話をしている。",
     "stayed": "{{clan}}は来シーズンも{{league}}に残留。",
     "cantEnter": "{{clan}}は{{league}}の参加費${{entry}}を払えず（資金は${{fund}}）、{{instead}}でシーズンを始めます。",
+    "comeback_pixelCorner": "Pixel Corner LAN Cafeがシーズン終了まで{{clan}}を支援。",
+    "comeback_byteBarn": "Byte Barn Hardwareがシーズン終了まで{{clan}}を支援。",
+    "comeback_cornerCafe": "The Corner Cafeがシーズン終了まで{{clan}}を支援。",
     "mapsChanged": "{{year}}年：リーグのマッププールが変更。追加：{{came}}。除外：{{went}}。",
     "lastYear": "{{year}}年：みんな、これが最後の大きな年だと言っています。悔いのないように。",
     "past": {
@@ -2257,8 +2260,9 @@
       "hardware": "スポンサー：PCパーツメーカー"
     },
     "sponsorText": "いまは週${{pays}}：${{base}}の{{pct}}%。直近のリーグ戦4試合（{{wins}}勝{{losses}}敗）と評判で決まります。",
-    "sponsorRisk": "リーグ戦の連敗：{{run}}。あと1敗でスポンサーはシーズン終了まで撤退します（評判が一目置かれる以上なら残ります）。",
-    "sponsorGoneText": "リーグ戦の連敗でスポンサーが撤退しました：来シーズンまでスポンサー収入はありません。来シーズンにはディビジョンのスポンサーがまた契約します。",
+    "sponsorRisk": "リーグ戦の連敗：{{run}}。あと1敗でスポンサーはシーズン終了まで撤退します（評判が良いほど、撤退までの負けに余裕があります）。",
+    "sponsorGoneText": "リーグ戦の連敗でスポンサーが撤退しました。リーグ戦で{{need}}連勝すれば（いま{{run}}連勝）、地元のスポンサーが半額でシーズン終了まで支援してくれます。来シーズンにはディビジョンのスポンサーがまた契約します。",
+    "comebackText": "が巻き返しを見てシーズン終了まで支援：週${{pays}}、ディビジョンのスポンサーの半額です。",
     "lastWeek": "先週",
     "chipIn": "{{count}}人が資金を出しました",
     "drift": "小銭と少額の寄付",

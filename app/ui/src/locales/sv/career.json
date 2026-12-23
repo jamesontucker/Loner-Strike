@@ -1732,6 +1732,9 @@
     "relegated": "{{clan}} åker ner till {{league}}. Ingen pratar om det. Alla pratar om det.",
     "stayed": "{{clan}} stannar i {{league}} en säsong till.",
     "cantEnter": "{{clan}} kunde inte betala anmälningsavgiften på ${{entry}} för {{league}} (kassan hade ${{fund}}) och börjar säsongen i {{instead}}.",
+    "comeback_pixelCorner": "Pixel Corner LAN Cafe backar {{clan}} resten av säsongen.",
+    "comeback_byteBarn": "Byte Barn Hardware backar {{clan}} resten av säsongen.",
+    "comeback_cornerCafe": "The Corner Cafe backar {{clan}} resten av säsongen.",
     "mapsChanged": "{{year}}: ligornas banpool ändras. In: {{came}}. Ut: {{went}}.",
     "lastYear": "{{year}}: alla säger att det här är det sista stora året. Se till att det blir värt det.",
     "past": {
@@ -2275,8 +2278,9 @@
       "hardware": "Sponsor: ett hårdvarumärke"
     },
     "sponsorText": "Betalar nu ${{pays}} i veckan: {{pct}} % av sina ${{base}}, efter era fyra senaste ligamatcher ({{wins}}-{{losses}}) och ert rykte.",
-    "sponsorRisk": "Ligaförluster i rad: {{run}}. En till och sponsorn hoppar av resten av säsongen, om inte ert rykte är Respekterat eller bättre.",
-    "sponsorGoneText": "Er sponsor hoppade av efter en rad ligaförluster: inga sponsorpengar förrän nästa säsong, då divisionens sponsor skriver på igen.",
+    "sponsorRisk": "Ligaförluster i rad: {{run}}. En till och sponsorn hoppar av resten av säsongen (ett bättre rykte ger er fler förluster innan dess).",
+    "sponsorGoneText": "Er sponsor hoppade av efter en rad ligaförluster. Vinn {{need}} ligamatcher i rad ({{run}} hittills) så backar en lokal sponsor er resten av säsongen för halva summan; divisionens sponsor skriver på igen nästa säsong.",
+    "comebackText": "backar er resten av säsongen efter comebacken: ${{pays}} i veckan, hälften av vad divisionens sponsor betalade.",
     "lastWeek": "Förra veckan",
     "chipIn": "Medlemmar som lade in pengar: {{count}}",
     "drift": "Växel och små donationer",

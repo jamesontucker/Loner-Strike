@@ -1734,6 +1734,9 @@
     "relegated": "{{clan}} {{league}} liqasına düşür. Heç kim bu barədə danışmır. Hamı bu barədə danışır.",
     "stayed": "{{clan}} daha bir mövsüm {{league}} liqasında qalır.",
     "cantEnter": "{{clan}} {{league}} üçün ${{entry}} giriş haqqını ödəyə bilmədi (fondda ${{fund}} var idi) və mövsümə {{instead}} ilə başlayır.",
+    "comeback_pixelCorner": "Pixel Corner LAN Cafe mövsümün qalanında {{clan}} klanını dəstəkləyir.",
+    "comeback_byteBarn": "Byte Barn Hardware mövsümün qalanında {{clan}} klanını dəstəkləyir.",
+    "comeback_cornerCafe": "The Corner Cafe mövsümün qalanında {{clan}} klanını dəstəkləyir.",
     "mapsChanged": "{{year}}: liqaların xəritə hovuzu dəyişir. Gələnlər: {{came}}. Gedənlər: {{went}}.",
     "lastYear": "{{year}}: hamı deyir bu, son böyük ildir. Fürsəti qaçırmayın.",
     "past": {
@@ -2277,8 +2280,9 @@
       "hardware": "Sponsor: kompüter avadanlığı brendi"
     },
     "sponsorText": "İndi həftədə ${{pays}} ödəyir: ${{base}} məbləğinin {{pct}}%-i, son dörd liqa matçınıza ({{wins}}-{{losses}}) və nüfuzunuza görə.",
-    "sponsorRisk": "Ardıcıl liqa məğlubiyyətləri: {{run}}. Daha biri olsa, nüfuzunuz Hörmətli və ya daha yüksək deyilsə, sponsor mövsümün qalanı üçün çəkilir.",
-    "sponsorGoneText": "Sponsorunuz bir sıra liqa məğlubiyyətindən sonra çəkildi: gələn mövsümə qədər sponsor pulu yoxdur, sonra divizionun sponsoru yenidən imzalayır.",
+    "sponsorRisk": "Ardıcıl liqa məğlubiyyətləri: {{run}}. Daha biri olsa, sponsor mövsümün qalanı üçün çəkilir (yaxşı nüfuz bundan əvvəl daha çox məğlubiyyətə vaxt verir).",
+    "sponsorGoneText": "Sponsorunuz bir sıra liqa məğlubiyyətindən sonra çəkildi. Ardıcıl {{need}} liqa matçı qazanın (indiyədək {{run}}) və yerli sponsor yarı ödənişlə mövsümün qalanında sizi dəstəkləyəcək; divizionun sponsoru gələn mövsüm yenidən imzalayır.",
+    "comebackText": "qayıdışınızdan sonra mövsümün qalanında sizi dəstəkləyir: həftədə ${{pays}}, divizion sponsorunun ödənişinin yarısı.",
     "lastWeek": "Keçən həftə",
     "chipIn": "{{count}} üzv pul qoydu",
     "drift": "Xırda pul və kiçik ianələr",

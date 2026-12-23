@@ -1731,6 +1731,9 @@
     "relegated": "{{clan}} degradeert naar {{league}}. Niemand heeft het erover. Iedereen heeft het erover.",
     "stayed": "{{clan}} blijft nog een seizoen in {{league}}.",
     "cantEnter": "{{clan}} konden het inschrijfgeld van ${{entry}} voor de {{league}} niet betalen (de kas had ${{fund}}) en beginnen het seizoen in de {{instead}}.",
+    "comeback_pixelCorner": "Pixel Corner LAN Cafe steunt {{clan}} de rest van het seizoen.",
+    "comeback_byteBarn": "Byte Barn Hardware steunt {{clan}} de rest van het seizoen.",
+    "comeback_cornerCafe": "The Corner Cafe steunt {{clan}} de rest van het seizoen.",
     "mapsChanged": "{{year}}: de mappool van de competities verandert. Erin: {{came}}. Eruit: {{went}}.",
     "lastYear": "{{year}}: iedereen zegt dat dit het laatste grote jaar is. Maak er wat van.",
     "past": {
@@ -2274,8 +2277,9 @@
       "hardware": "Sponsor: een hardwaremerk"
     },
     "sponsorText": "Betaalt nu ${{pays}} per week: {{pct}}% van zijn ${{base}}, naar je laatste vier competitieduels ({{wins}}-{{losses}}) en je reputatie.",
-    "sponsorRisk": "Competitienederlagen op rij: {{run}}. Nog één en de sponsor stapt voor de rest van het seizoen uit, tenzij je reputatie Gerespecteerd of beter is.",
-    "sponsorGoneText": "Je sponsor is na een reeks competitienederlagen uitgestapt: geen sponsorgeld tot volgend seizoen, als de sponsor van de divisie opnieuw tekent.",
+    "sponsorRisk": "Competitienederlagen op rij: {{run}}. Nog één en de sponsor stapt voor de rest van het seizoen uit (een betere reputatie geeft je eerst meer nederlagen).",
+    "sponsorGoneText": "Je sponsor is na een reeks competitienederlagen uitgestapt. Win {{need}} competitieduels op rij (tot nu toe {{run}}) en een lokale sponsor steunt je de rest van het seizoen voor de helft; de sponsor van de divisie tekent volgend seizoen opnieuw.",
+    "comebackText": "steunt je na je comeback de rest van het seizoen: ${{pays}} per week, de helft van wat de divisiesponsor betaalde.",
     "lastWeek": "Vorige week",
     "chipIn": "Leden die bijlegden: {{count}}",
     "drift": "Kleingeld en kleine donaties",

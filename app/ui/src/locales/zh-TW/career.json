@@ -1719,6 +1719,9 @@
     "relegated": "{{clan}} 降到 {{league}}。沒人在討論這件事。所有人都在討論這件事。",
     "stayed": "{{clan}} 下一季繼續留在 {{league}}。",
     "cantEnter": "{{clan}} 付不出 {{league}} 的 ${{entry}} 報名費（基金只有 ${{fund}}），新賽季從 {{instead}} 開始。",
+    "comeback_pixelCorner": "Pixel Corner LAN Cafe 支持 {{clan}} 到賽季結束。",
+    "comeback_byteBarn": "Byte Barn Hardware 支持 {{clan}} 到賽季結束。",
+    "comeback_cornerCafe": "The Corner Cafe 支持 {{clan}} 到賽季結束。",
     "mapsChanged": "{{year}}：聯賽地圖池調整。加入：{{came}}。移除：{{went}}。",
     "lastYear": "{{year}}：大家都說這是最後一個輝煌的年頭。好好把握。",
     "past": {
@@ -2257,8 +2260,9 @@
       "hardware": "贊助商：一個硬體品牌"
     },
     "sponsorText": "現在每週付 ${{pays}}：${{base}} 的 {{pct}}%，看你最近四場聯賽（{{wins}} 勝 {{losses}} 敗）和你的口碑。",
-    "sponsorRisk": "聯賽連敗：{{run}}。再輸一場，贊助商就會撤到賽季結束，除非你的口碑是受人尊敬或更好。",
-    "sponsorGoneText": "聯賽連敗後你的贊助商撤了：下一季之前沒有贊助費，到時該級別的贊助商會重新簽約。",
+    "sponsorRisk": "聯賽連敗：{{run}}。再輸一場，贊助商就會撤到賽季結束（口碑越好，撤之前能輸的場次越多）。",
+    "sponsorGoneText": "聯賽連敗後你的贊助商撤了。聯賽連勝 {{need}} 場（目前 {{run}} 場），在地贊助商就會用一半的錢支持你到賽季結束；該級別的贊助商下一季會重新簽約。",
+    "comebackText": "看到你們翻身，支持你們到賽季結束：每週 ${{pays}}，是級別贊助商的一半。",
     "lastWeek": "上週",
     "chipIn": "{{count}} 名隊員出了錢",
     "drift": "零錢和小額捐款",

@@ -1743,6 +1743,9 @@
     "relegated": "{{clan}} ispada u ligu {{league}}. Niko o tome ne priča. Svi o tome pričaju.",
     "stayed": "{{clan}} ostaje u ligi {{league}} još jednu sezonu.",
     "cantEnter": "{{clan}} nisu mogli da plate kotizaciju od ${{entry}} za {{league}} (u fondu je bilo ${{fund}}) i sezonu počinju u {{instead}}.",
+    "comeback_pixelCorner": "Pixel Corner LAN Cafe podržava {{clan}} do kraja sezone.",
+    "comeback_byteBarn": "Byte Barn Hardware podržava {{clan}} do kraja sezone.",
+    "comeback_cornerCafe": "The Corner Cafe podržava {{clan}} do kraja sezone.",
     "mapsChanged": "{{year}}: menja se pul mapa u ligama. Ulaze: {{came}}. Izlaze: {{went}}.",
     "lastYear": "{{year}}: svi kažu da je ovo poslednja velika godina. Iskoristi je.",
     "past": {
@@ -2291,8 +2294,9 @@
       "hardware": "Sponzor: brend kompjuterske opreme"
     },
     "sponsorText": "Sada plaća ${{pays}} sedmično: {{pct}}% od svojih ${{base}}, prema tvoje poslednje četiri ligaške utakmice ({{wins}}-{{losses}}) i tvojoj reputaciji.",
-    "sponsorRisk": "Ligaški porazi zaredom: {{run}}. Još jedan i sponzor odlazi do kraja sezone, osim ako ti je reputacija Poštovana ili bolja.",
-    "sponsorGoneText": "Tvoj sponzor je otišao posle niza ligaških poraza: nema sponzorskog novca do sledeće sezone, kad sponzor divizije ponovo potpisuje.",
+    "sponsorRisk": "Ligaški porazi zaredom: {{run}}. Još jedan i sponzor odlazi do kraja sezone (bolja reputacija ti daje više poraza pre toga).",
+    "sponsorGoneText": "Tvoj sponzor je otišao posle niza ligaških poraza. Pobedi {{need}} ligaške utakmice zaredom (zasad {{run}}) i lokalni sponzor će te podržati do kraja sezone za pola iznosa; sponzor divizije ponovo potpisuje sledeće sezone.",
+    "comebackText": "te posle povratka podržava do kraja sezone: ${{pays}} nedeljno, pola onoga što je plaćao sponzor divizije.",
     "lastWeek": "Prošle sedmice",
     "chipIn": "Članovi koji su ubacili pare: {{count}}",
     "drift": "Sitniš i male donacije",

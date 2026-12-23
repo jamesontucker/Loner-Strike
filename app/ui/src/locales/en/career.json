@@ -1734,6 +1734,9 @@
     "relegated": "{{clan}} drop down to the {{league}}. Nobody's talking about it. Everybody's talking about it.",
     "stayed": "{{clan}} stay in the {{league}} for another season.",
     "cantEnter": "{{clan}} couldn't pay the ${{entry}} entry fee for the {{league}} (the fund had ${{fund}}) and start the season in the {{instead}}.",
+    "comeback_pixelCorner": "Pixel Corner LAN Cafe backs {{clan}} for the rest of the season.",
+    "comeback_byteBarn": "Byte Barn Hardware backs {{clan}} for the rest of the season.",
+    "comeback_cornerCafe": "The Corner Cafe backs {{clan}} for the rest of the season.",
     "mapsChanged": "{{year}}: the leagues' map pool changes. In: {{came}}. Out: {{went}}.",
     "lastYear": "{{year}}: everyone says this is the last big year. Make it count.",
     "past": {
@@ -2262,8 +2265,9 @@
       "hardware": "Sponsor: a hardware brand"
     },
     "sponsorText": "Pays ${{pays}} a week now: {{pct}}% of its ${{base}}, by your last four league matches ({{wins}}-{{losses}}) and your reputation.",
-    "sponsorRisk": "League losses in a row: {{run}}. One more and the sponsor pulls out for the rest of the season, unless your reputation is Respected or better.",
-    "sponsorGoneText": "Your sponsor pulled out after a run of league losses: no sponsor money until next season, when the division's sponsor signs again.",
+    "sponsorRisk": "League losses in a row: {{run}}. One more and the sponsor pulls out for the rest of the season (a better reputation buys more losses first).",
+    "sponsorGoneText": "Your sponsor pulled out after a run of league losses. Win {{need}} league matches in a row ({{run}} so far) and a local sponsor backs you for the rest of the season at half the pay; the division's sponsor signs again next season.",
+    "comebackText": "backs you for the rest of the season after your comeback: ${{pays}} a week, half the division sponsor's pay.",
     "lastWeek": "Last week",
     "chipIn": "{{count}} members chipped in",
     "drift": "Spare change and small donations",

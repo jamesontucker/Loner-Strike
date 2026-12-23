@@ -1719,6 +1719,9 @@
     "relegated": "{{clan}} turun ke {{league}}. Tidak ada yang membicarakannya. Semua orang membicarakannya.",
     "stayed": "{{clan}} bertahan di {{league}} untuk satu musim lagi.",
     "cantEnter": "{{clan}} tidak sanggup bayar biaya pendaftaran ${{entry}} untuk {{league}} (kas berisi ${{fund}}) dan memulai musim di {{instead}}.",
+    "comeback_pixelCorner": "Pixel Corner LAN Cafe mendukung {{clan}} sampai akhir musim.",
+    "comeback_byteBarn": "Byte Barn Hardware mendukung {{clan}} sampai akhir musim.",
+    "comeback_cornerCafe": "The Corner Cafe mendukung {{clan}} sampai akhir musim.",
     "mapsChanged": "{{year}}: map pool liga berubah. Masuk: {{came}}. Keluar: {{went}}.",
     "lastYear": "{{year}}: semua bilang ini tahun besar terakhir. Manfaatkan sebaik-baiknya.",
     "past": {
@@ -2257,8 +2260,9 @@
       "hardware": "Sponsor: merek hardware"
     },
     "sponsorText": "Sekarang bayar ${{pays}} per pekan: {{pct}}% dari ${{base}}-nya, menurut empat match liga terakhirmu ({{wins}}-{{losses}}) dan reputasimu.",
-    "sponsorRisk": "Kalah liga beruntun: {{run}}. Satu lagi dan sponsor mundur sampai akhir musim, kecuali reputasimu Disegani atau lebih baik.",
-    "sponsorGoneText": "Sponsormu mundur setelah rentetan kekalahan di liga: tidak ada uang sponsor sampai musim depan, saat sponsor divisi tanda tangan lagi.",
+    "sponsorRisk": "Kalah liga beruntun: {{run}}. Satu lagi dan sponsor mundur sampai akhir musim (reputasi lebih baik memberi lebih banyak kekalahan sebelum itu).",
+    "sponsorGoneText": "Sponsormu mundur setelah rentetan kekalahan di liga. Menangkan {{need}} match liga beruntun (sejauh ini {{run}}) dan sponsor lokal akan mendukungmu sampai akhir musim dengan setengah bayaran; sponsor divisi tanda tangan lagi musim depan.",
+    "comebackText": "mendukungmu sampai akhir musim setelah comeback: ${{pays}} per pekan, setengah bayaran sponsor divisi.",
     "lastWeek": "Pekan lalu",
     "chipIn": "{{count}} member patungan",
     "drift": "Uang receh dan donasi kecil",

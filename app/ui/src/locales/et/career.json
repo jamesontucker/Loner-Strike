@@ -1731,6 +1731,9 @@
     "relegated": "{{clan}} langeb liigasse {{league}}. Keegi sellest ei räägi. Kõik räägivad sellest.",
     "stayed": "{{clan}} jääb veel üheks hooajaks liigasse {{league}}.",
     "cantEnter": "{{clan}} ei suutnud maksta {{league}} ${{entry}} osavõtutasu (fondis oli ${{fund}}) ja alustavad hooaega {{instead}} divisjonis.",
+    "comeback_pixelCorner": "Pixel Corner LAN Cafe toetab {{clan}} hooaja lõpuni.",
+    "comeback_byteBarn": "Byte Barn Hardware toetab {{clan}} hooaja lõpuni.",
+    "comeback_cornerCafe": "The Corner Cafe toetab {{clan}} hooaja lõpuni.",
     "mapsChanged": "{{year}}: liigade kaardivalik muutub. Sisse: {{came}}. Välja: {{went}}.",
     "lastYear": "{{year}}: kõik ütlevad, et see on viimane suur aasta. Võta sellest kõik.",
     "past": {
@@ -2274,8 +2277,9 @@
       "hardware": "Sponsor: riistvarabränd"
     },
     "sponsorText": "Maksab nüüd ${{pays}} nädalas: {{pct}}% oma ${{base}} summast, sinu viimase nelja liigamängu ({{wins}}-{{losses}}) ja maine järgi.",
-    "sponsorRisk": "Liigakaotusi järjest: {{run}}. Veel üks ja sponsor lahkub hooaja lõpuni, kui su maine pole Lugupeetud või parem.",
-    "sponsorGoneText": "Sinu sponsor lahkus pärast liigakaotuste seeriat: sponsoriraha pole järgmise hooajani, mil divisjoni sponsor taas allkirjastab.",
+    "sponsorRisk": "Liigakaotusi järjest: {{run}}. Veel üks ja sponsor lahkub hooaja lõpuni (parem maine annab enne seda rohkem kaotusi).",
+    "sponsorGoneText": "Sinu sponsor lahkus pärast liigakaotuste seeriat. Võida {{need}} liigamängu järjest (seni {{run}}) ja kohalik sponsor toetab sind hooaja lõpuni poole summaga; divisjoni sponsor allkirjastab järgmisel hooajal uuesti.",
+    "comebackText": "toetab sind pärast tagasitulekut hooaja lõpuni: ${{pays}} nädalas, pool divisjoni sponsori summast.",
     "lastWeek": "Eelmine nädal",
     "chipIn": "Raha panid kokku liikmed ({{count}})",
     "drift": "Peenraha ja väikesed annetused",

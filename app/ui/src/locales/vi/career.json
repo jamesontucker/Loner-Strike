@@ -1720,6 +1720,9 @@
     "relegated": "{{clan}} rớt xuống {{league}}. Chẳng ai nhắc chuyện đó. Ai cũng nhắc chuyện đó.",
     "stayed": "{{clan}} ở lại {{league}} thêm một mùa.",
     "cantEnter": "{{clan}} không trả nổi lệ phí ${{entry}} để vào {{league}} (quỹ có ${{fund}}) và bắt đầu mùa ở {{instead}}.",
+    "comeback_pixelCorner": "Pixel Corner LAN Cafe hỗ trợ {{clan}} đến hết mùa.",
+    "comeback_byteBarn": "Byte Barn Hardware hỗ trợ {{clan}} đến hết mùa.",
+    "comeback_cornerCafe": "The Corner Cafe hỗ trợ {{clan}} đến hết mùa.",
     "mapsChanged": "{{year}}: map pool của các giải thay đổi. Vào: {{came}}. Ra: {{went}}.",
     "lastYear": "{{year}}: ai cũng bảo đây là năm lớn cuối cùng. Hãy làm cho đáng.",
     "past": {
@@ -2258,8 +2261,9 @@
       "hardware": "Nhà tài trợ: một hãng phần cứng"
     },
     "sponsorText": "Hiện trả ${{pays}} mỗi tuần: {{pct}}% của ${{base}}, theo bốn trận liga gần nhất của bạn ({{wins}}-{{losses}}) và uy tín của bạn.",
-    "sponsorRisk": "Thua liga liên tiếp: {{run}}. Thua thêm một trận nữa thì nhà tài trợ rút lui đến hết mùa, trừ khi uy tín của bạn từ Được nể trở lên.",
-    "sponsorGoneText": "Nhà tài trợ của bạn đã rút lui sau chuỗi thua ở giải: không có tiền tài trợ cho đến mùa sau, khi nhà tài trợ của hạng đấu ký lại.",
+    "sponsorRisk": "Thua liga liên tiếp: {{run}}. Thua thêm một trận nữa thì nhà tài trợ rút lui đến hết mùa (uy tín tốt hơn cho bạn thua được nhiều trận hơn trước đó).",
+    "sponsorGoneText": "Nhà tài trợ của bạn đã rút lui sau chuỗi thua ở giải. Thắng {{need}} trận giải liên tiếp (hiện {{run}}) thì một nhà tài trợ địa phương sẽ hỗ trợ bạn đến hết mùa với nửa khoản tiền; nhà tài trợ của hạng đấu sẽ ký lại vào mùa sau.",
+    "comebackText": "hỗ trợ bạn đến hết mùa sau màn lội ngược dòng: ${{pays}} mỗi tuần, một nửa khoản nhà tài trợ hạng đấu từng trả.",
     "lastWeek": "Tuần trước",
     "chipIn": "{{count}} thành viên đã góp tiền",
     "drift": "Tiền lẻ và các khoản ủng hộ nhỏ",

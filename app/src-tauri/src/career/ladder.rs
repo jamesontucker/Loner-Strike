@@ -301,6 +301,7 @@ pub fn next_season(c: &mut Career, map_for: &dyn Fn(&str) -> String) -> Result<(
     super::consequences::new_season(c);
     // (a sponsor that pulled out is gone for the season it left in: the division's signs again; money.rs)
     c.extra.remove("sponsorGone");
+    c.extra.remove("comebackSponsor");
     // (a cheating verdict's ban is for the rest of the season: accuse.rs)
     super::accuse::new_season(c);
     // co-op: the rival curve counts people, set between seasons only (coop/mod.rs)

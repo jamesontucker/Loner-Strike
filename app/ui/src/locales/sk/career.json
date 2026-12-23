@@ -1743,6 +1743,9 @@
     "relegated": "{{clan}} padajú do ligy {{league}}. Nikto o tom nehovorí. Všetci o tom hovoria.",
     "stayed": "{{clan}} zostávajú v lige {{league}} aj ďalšiu sezónu.",
     "cantEnter": "{{clan}} nezaplatili vstupný poplatok ${{entry}} do {{league}} (vo fonde bolo ${{fund}}) a začínajú sezónu v {{instead}}.",
+    "comeback_pixelCorner": "Pixel Corner LAN Cafe podporuje {{clan}} do konca sezóny.",
+    "comeback_byteBarn": "Byte Barn Hardware podporuje {{clan}} do konca sezóny.",
+    "comeback_cornerCafe": "The Corner Cafe podporuje {{clan}} do konca sezóny.",
     "mapsChanged": "{{year}}: mapový pool líg sa mení. Pribudli: {{came}}. Vypadli: {{went}}.",
     "lastYear": "{{year}}: všetci hovoria, že je to posledný veľký rok. Nech stojí za to.",
     "past": {
@@ -2291,8 +2294,9 @@
       "hardware": "Sponzor: značka hardvéru"
     },
     "sponsorText": "Teraz platí ${{pays}} týždenne: {{pct}} % zo svojich ${{base}}, podľa tvojich posledných štyroch ligových zápasov ({{wins}}-{{losses}}) a reputácie.",
-    "sponsorRisk": "Ligové prehry za sebou: {{run}}. Ešte jedna a sponzor do konca sezóny odstúpi, ak nemáš reputáciu Rešpektovaná alebo lepšiu.",
-    "sponsorGoneText": "Tvoj sponzor odstúpil po sérii ligových prehier: do ďalšej sezóny žiadne peniaze od sponzora, potom sponzor divízie podpíše znova.",
+    "sponsorRisk": "Ligové prehry za sebou: {{run}}. Ešte jedna a sponzor do konca sezóny odstúpi (lepšia reputácia ti dá predtým viac prehier).",
+    "sponsorGoneText": "Tvoj sponzor odstúpil po sérii ligových prehier. Vyhraj {{need}} ligové zápasy za sebou (zatiaľ {{run}}) a miestny sponzor ťa podporí do konca sezóny za polovicu; sponzor divízie podpíše znova budúcu sezónu.",
+    "comebackText": "ťa po návrate podporuje do konca sezóny: ${{pays}} týždenne, polovica toho, čo platil sponzor divízie.",
     "lastWeek": "Minulý týždeň",
     "chipIn": "Prispeli členovia: {{count}}",
     "drift": "Drobné a malé dary",

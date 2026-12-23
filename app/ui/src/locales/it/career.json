@@ -1732,6 +1732,9 @@
     "relegated": "{{clan}} scende nel campionato {{league}}. Nessuno ne parla. Tutti ne parlano.",
     "stayed": "{{clan}} resta nel campionato {{league}} per un'altra stagione.",
     "cantEnter": "{{clan}} non sono riusciti a pagare i ${{entry}} d'iscrizione alla {{league}} (la cassa aveva ${{fund}}) e iniziano la stagione in {{instead}}.",
+    "comeback_pixelCorner": "Pixel Corner LAN Cafe sostiene i {{clan}} per il resto della stagione.",
+    "comeback_byteBarn": "Byte Barn Hardware sostiene i {{clan}} per il resto della stagione.",
+    "comeback_cornerCafe": "The Corner Cafe sostiene i {{clan}} per il resto della stagione.",
     "mapsChanged": "{{year}}: cambia il map pool dei campionati. Dentro: {{came}}. Fuori: {{went}}.",
     "lastYear": "{{year}}: tutti dicono che è l'ultimo grande anno. Fallo valere.",
     "past": {
@@ -2275,8 +2278,9 @@
       "hardware": "Sponsor: una marca di hardware"
     },
     "sponsorText": "Ora paga ${{pays}} a settimana: il {{pct}}% dei suoi ${{base}}, in base alle tue ultime quattro partite di campionato ({{wins}}-{{losses}}) e alla tua reputazione.",
-    "sponsorRisk": "Sconfitte di campionato di fila: {{run}}. Un'altra e lo sponsor si ritira per il resto della stagione, a meno che la tua reputazione non sia Rispettata o meglio.",
-    "sponsorGoneText": "Il tuo sponsor si è ritirato dopo una serie di sconfitte in campionato: niente soldi dallo sponsor fino alla prossima stagione, quando lo sponsor della divisione firma di nuovo.",
+    "sponsorRisk": "Sconfitte di campionato di fila: {{run}}. Un'altra e lo sponsor si ritira per il resto della stagione (una reputazione migliore ti concede più sconfitte prima).",
+    "sponsorGoneText": "Il tuo sponsor si è ritirato dopo una serie di sconfitte in campionato. Vinci {{need}} partite di campionato di fila ({{run}} finora) e uno sponsor locale ti sostiene per il resto della stagione a metà prezzo; lo sponsor della divisione firma di nuovo la prossima stagione.",
+    "comebackText": "ti sostiene per il resto della stagione dopo la rimonta: ${{pays}} a settimana, metà di quanto pagava lo sponsor della divisione.",
     "lastWeek": "Settimana scorsa",
     "chipIn": "Membri che hanno contribuito: {{count}}",
     "drift": "Spiccioli e piccole donazioni",

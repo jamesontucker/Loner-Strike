@@ -1755,6 +1755,9 @@
     "relegated": "{{clan}} spada do {{league}}. Nikt o tym nie mówi. Wszyscy o tym mówią.",
     "stayed": "{{clan}} zostaje w {{league}} na kolejny sezon.",
     "cantEnter": "{{clan}} nie byli w stanie zapłacić ${{entry}} wpisowego do {{league}} (w funduszu było ${{fund}}) i zaczynają sezon w {{instead}}.",
+    "comeback_pixelCorner": "Pixel Corner LAN Cafe wspiera {{clan}} do końca sezonu.",
+    "comeback_byteBarn": "Byte Barn Hardware wspiera {{clan}} do końca sezonu.",
+    "comeback_cornerCafe": "The Corner Cafe wspiera {{clan}} do końca sezonu.",
     "mapsChanged": "{{year}}: zmienia się pula map w ligach. Wchodzą: {{came}}. Wypadają: {{went}}.",
     "lastYear": "{{year}}: wszyscy mówią, że to ostatni wielki rok. Wykorzystaj go.",
     "past": {
@@ -2308,8 +2311,9 @@
       "hardware": "Sponsor: marka sprzętu komputerowego"
     },
     "sponsorText": "Teraz płaci ${{pays}} tygodniowo: {{pct}}% ze swoich ${{base}}, zależnie od twoich ostatnich czterech meczów ligowych ({{wins}}-{{losses}}) i reputacji.",
-    "sponsorRisk": "Porażki ligowe z rzędu: {{run}}. Jeszcze jedna i sponsor wycofa się do końca sezonu, chyba że twoja reputacja to Szanowana lub lepsza.",
-    "sponsorGoneText": "Twój sponsor wycofał się po serii porażek w lidze: nie ma pieniędzy od sponsora do następnego sezonu, gdy sponsor dywizji znów podpisze umowę.",
+    "sponsorRisk": "Porażki ligowe z rzędu: {{run}}. Jeszcze jedna i sponsor wycofa się do końca sezonu (lepsza reputacja daje ci wcześniej więcej porażek).",
+    "sponsorGoneText": "Twój sponsor wycofał się po serii porażek w lidze. Wygraj {{need}} mecze ligowe z rzędu (na razie {{run}}), a lokalny sponsor wesprze cię do końca sezonu za połowę stawki; sponsor dywizji znów podpisze umowę w następnym sezonie.",
+    "comebackText": "wspiera cię do końca sezonu po twoim powrocie: ${{pays}} tygodniowo, połowa tego, co płacił sponsor dywizji.",
     "lastWeek": "Zeszły tydzień",
     "chipIn": "Zrzutka członków: {{count}}",
     "drift": "Drobne i małe datki",

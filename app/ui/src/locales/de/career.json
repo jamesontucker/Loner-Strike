@@ -1731,6 +1731,9 @@
     "relegated": "{{clan}} steigt in die {{league}} ab. Niemand redet darüber. Alle reden darüber.",
     "stayed": "{{clan}} bleibt eine weitere Saison in der {{league}}.",
     "cantEnter": "{{clan}} konnten das Startgeld von ${{entry}} für die {{league}} nicht zahlen (in der Kasse waren ${{fund}}) und starten in der {{instead}}.",
+    "comeback_pixelCorner": "Pixel Corner LAN Cafe unterstützt {{clan}} für den Rest der Saison.",
+    "comeback_byteBarn": "Byte Barn Hardware unterstützt {{clan}} für den Rest der Saison.",
+    "comeback_cornerCafe": "The Corner Cafe unterstützt {{clan}} für den Rest der Saison.",
     "mapsChanged": "{{year}}: Der Map-Pool der Ligen ändert sich. Neu: {{came}}. Raus: {{went}}.",
     "lastYear": "{{year}}: Alle sagen, das ist das letzte große Jahr. Mach was draus.",
     "past": {
@@ -2274,8 +2277,9 @@
       "hardware": "Sponsor: eine Hardware-Marke"
     },
     "sponsorText": "Zahlt jetzt ${{pays}} pro Woche: {{pct}} % von ${{base}}, nach euren letzten vier Ligaspielen ({{wins}}-{{losses}}) und eurem Ruf.",
-    "sponsorRisk": "Ligapleiten in Folge: {{run}}. Noch eine, und der Sponsor steigt für den Rest der Saison aus, außer euer Ruf ist Respektiert oder besser.",
-    "sponsorGoneText": "Euer Sponsor ist nach einer Pleitenserie in der Liga ausgestiegen: kein Sponsorgeld bis zur nächsten Saison, dann unterschreibt der Sponsor der Division wieder.",
+    "sponsorRisk": "Ligapleiten in Folge: {{run}}. Noch eine, und der Sponsor steigt für den Rest der Saison aus (ein besserer Ruf verschafft euch vorher mehr Pleiten).",
+    "sponsorGoneText": "Euer Sponsor ist nach einer Pleitenserie in der Liga ausgestiegen. Gewinnt {{need}} Ligaspiele in Folge (bisher {{run}}), und ein lokaler Sponsor steigt für den Rest der Saison zum halben Betrag ein; der Sponsor der Division unterschreibt nächste Saison wieder.",
+    "comebackText": "unterstützt euch nach dem Comeback für den Rest der Saison: ${{pays}} pro Woche, die Hälfte dessen, was der Divisionssponsor zahlte.",
     "lastWeek": "Letzte Woche",
     "chipIn": "{{count}} Mitglieder haben eingezahlt",
     "drift": "Kleingeld und kleine Spenden",

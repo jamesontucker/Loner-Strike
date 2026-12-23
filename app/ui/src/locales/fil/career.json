@@ -1732,6 +1732,9 @@
     "relegated": "Bababa ang {{clan}} sa {{league}}. Walang nag-uusap tungkol dito. Lahat nag-uusap tungkol dito.",
     "stayed": "Mananatili ang {{clan}} sa {{league}} nang isa pang season.",
     "cantEnter": "Hindi nabayaran ng {{clan}} ang ${{entry}} na entry fee para sa {{league}} (${{fund}} ang laman ng fund) kaya sa {{instead}} sila magsisimula ng season.",
+    "comeback_pixelCorner": "Sinusuportahan ng Pixel Corner LAN Cafe ang {{clan}} sa natitirang season.",
+    "comeback_byteBarn": "Sinusuportahan ng Byte Barn Hardware ang {{clan}} sa natitirang season.",
+    "comeback_cornerCafe": "Sinusuportahan ng The Corner Cafe ang {{clan}} sa natitirang season.",
     "mapsChanged": "{{year}}: nagbabago ang map pool ng mga liga. Pasok: {{came}}. Labas: {{went}}.",
     "lastYear": "{{year}}: sabi ng lahat, ito na ang huling malaking taon. Sulitin mo.",
     "past": {
@@ -2275,8 +2278,9 @@
       "hardware": "Sponsor: isang brand ng PC hardware"
     },
     "sponsorText": "Nagbabayad na ngayon ng ${{pays}} bawat linggo: {{pct}}% ng ${{base}} nito, ayon sa huling apat na laban mo sa liga ({{wins}}-{{losses}}) at sa reputasyon mo.",
-    "sponsorRisk": "Sunod-sunod na talo sa liga: {{run}}. Isa pa at aalis ang sponsor sa natitirang season, maliban kung Nirerespeto o mas mataas ang reputasyon mo.",
-    "sponsorGoneText": "Umalis ang sponsor mo pagkatapos ng sunod-sunod na talo sa liga: walang pera mula sa sponsor hanggang sa susunod na season, kung kailan pipirma ulit ang sponsor ng division.",
+    "sponsorRisk": "Sunod-sunod na talo sa liga: {{run}}. Isa pa at aalis ang sponsor sa natitirang season (mas maraming talo ang kaya bago iyon kapag mas maganda ang reputasyon).",
+    "sponsorGoneText": "Umalis ang sponsor mo pagkatapos ng sunod-sunod na talo sa liga. Manalo ng {{need}} sunod-sunod na laban sa liga ({{run}} pa lang) at susuportahan ka ng isang lokal na sponsor sa natitirang season sa kalahating bayad; pipirma ulit ang sponsor ng division sa susunod na season.",
+    "comebackText": "sumusuporta sa iyo sa natitirang season pagkatapos ng comeback mo: ${{pays}} bawat linggo, kalahati ng bayad ng sponsor ng division.",
     "lastWeek": "Noong nakaraang linggo",
     "chipIn": "{{count}} member ang nag-ambag",
     "drift": "Barya at maliliit na donasyon",

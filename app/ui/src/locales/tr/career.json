@@ -1719,6 +1719,9 @@
     "relegated": "{{clan}}, {{league}} ligine düştü. Kimse bundan bahsetmiyor. Herkes bundan bahsediyor.",
     "stayed": "{{clan}} bir sezon daha {{league}} liginde kalıyor.",
     "cantEnter": "{{clan}}, {{league}} için ${{entry}} giriş ücretini ödeyemedi (fonda ${{fund}} vardı) ve sezona {{instead}} ile başlıyor.",
+    "comeback_pixelCorner": "Pixel Corner LAN Cafe, sezonun geri kalanında {{clan}} klanını destekliyor.",
+    "comeback_byteBarn": "Byte Barn Hardware, sezonun geri kalanında {{clan}} klanını destekliyor.",
+    "comeback_cornerCafe": "The Corner Cafe, sezonun geri kalanında {{clan}} klanını destekliyor.",
     "mapsChanged": "{{year}}: liglerin harita havuzu değişiyor. Girenler: {{came}}. Çıkanlar: {{went}}.",
     "lastYear": "{{year}}: herkes bunun son büyük yıl olduğunu söylüyor. Hakkını ver.",
     "past": {
@@ -2257,8 +2260,9 @@
       "hardware": "Sponsor: bir donanım markası"
     },
     "sponsorText": "Şu an haftada ${{pays}} ödüyor: ${{base}} tutarının %{{pct}}'i, son dört lig maçına ({{wins}}-{{losses}}) ve itibarına göre.",
-    "sponsorRisk": "Üst üste lig yenilgisi: {{run}}. Bir tane daha olursa, itibarın Saygın ya da daha iyi değilse sponsor sezonun geri kalanı için çekilir.",
-    "sponsorGoneText": "Sponsorun üst üste lig yenilgilerinden sonra çekildi: gelecek sezona kadar sponsor parası yok, o zaman ligin sponsoru yeniden imza atar.",
+    "sponsorRisk": "Üst üste lig yenilgisi: {{run}}. Bir tane daha olursa sponsor sezonun geri kalanı için çekilir (daha iyi itibar, ondan önce daha fazla yenilgiye izin verir).",
+    "sponsorGoneText": "Sponsorun üst üste lig yenilgilerinden sonra çekildi. Üst üste {{need}} lig maçı kazan (şimdilik {{run}}), yerel bir sponsor sezonun geri kalanında yarı ücretle seni destekler; ligin sponsoru gelecek sezon yeniden imza atar.",
+    "comebackText": "geri dönüşünden sonra sezonun geri kalanında seni destekliyor: haftada ${{pays}}, lig sponsorunun ödediğinin yarısı.",
     "lastWeek": "Geçen hafta",
     "chipIn": "{{count}} üye kasaya para koydu",
     "drift": "Bozukluklar ve küçük bağışlar",
