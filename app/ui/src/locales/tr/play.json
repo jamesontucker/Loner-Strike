@@ -107,6 +107,7 @@
     "loadingPreset": "\"{{name}}\" hazır ayarı yükleniyor…",
     "gameMode": "Oyun modu",
     "switchMode": "Mod değiştir…",
+    "switchMap": "Harita değiştir…",
     "reloads": "Mod değiştirmek haritayı yeniden yükler.",
     "changeMapAsk": "Harita {{map}} olarak değiştirilsin mi? Oynayan herkes oraya geçer.",
     "changeMap": "Harita değiştir",

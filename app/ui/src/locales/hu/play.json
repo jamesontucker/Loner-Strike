@@ -107,6 +107,7 @@
     "loadingPreset": "A(z) „{{name}}” preset betöltése…",
     "gameMode": "Játékmód",
     "switchMode": "Módváltás…",
+    "switchMap": "Pályaváltás…",
     "reloads": "A váltás újratölti a pályát.",
     "changeMapAsk": "Pályát váltasz erre: {{map}}? Mindenki, aki játszik, átkerül oda.",
     "changeMap": "Pályaváltás",

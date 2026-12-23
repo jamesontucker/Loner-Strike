@@ -557,6 +557,8 @@ export function PlayLive({ data, maps, refresh, openMaps }: { data: Online; maps
   const modeBusy = active.find(([k]) => k.startsWith(`play:${tk}:mode:`))?.[0].slice(`play:${tk}:mode:`.length) ?? null;
   const goingTo = data.modes.find((m) => m.id === modeBusy);
   const presetBusy = active.find(([k]) => k.startsWith(`play:${tk}:preset:`))?.[0].slice(`play:${tk}:preset:`.length) ?? null;
+  // (a map change in progress, here or on the Maps page: what the top bar says while it runs)
+  const mapBusy = active.find(([k]) => k === `maps:${tk}:change`)?.[1] ?? null;
   const changeMap = (map: string) => once(`maps:${tk}:change`, () => run("gm_map", [map]), tr("play:live.changingMap", { map }));
   const switchMode = (m: Mode, map: string | null) => {
     if (modeBusy) return;
@@ -581,7 +583,11 @@ export function PlayLive({ data, maps, refresh, openMaps }: { data: Online; maps
                 {now?.desc && <p className="muted"><bdi>{modeDesc(now)}</bdi></p>}
               </div>
             </div>
-            <BusyButton className="btn" busy={!!modeBusy} label={t("live.switchMode")} busyLabel={tr("play:live.switching", { mode: goingTo ? modeName(goingTo) : "" })} onClick={() => setPicking(true)} />
+            <div className="row now-mode-actions">
+              {/* (the mode's own map search: a map picked there plays in this mode) */}
+              {now && <BusyButton className="btn" busy={mapBusy !== null} disabled={!!modeBusy} label={t("live.switchMap")} busyLabel={mapBusy || t("live.switchMap")} onClick={() => setSwitching(now)} />}
+              <BusyButton className="btn" busy={!!modeBusy} label={t("live.switchMode")} busyLabel={tr("play:live.switching", { mode: goingTo ? modeName(goingTo) : "" })} onClick={() => setPicking(true)} />
+            </div>
           </div>
         </section>
       )}

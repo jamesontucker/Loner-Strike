@@ -107,6 +107,7 @@
     "loadingPreset": "Memuat preset “{{name}}”…",
     "gameMode": "Mode game",
     "switchMode": "Ganti mode…",
+    "switchMap": "Ganti map…",
     "reloads": "Ganti mode akan memuat ulang map.",
     "changeMapAsk": "Ganti map ke {{map}}? Semua yang sedang main ikut pindah.",
     "changeMap": "Ganti map",

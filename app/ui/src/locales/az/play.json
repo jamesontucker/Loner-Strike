@@ -107,6 +107,7 @@
     "loadingPreset": "Hazır ayar yüklənir: «{{name}}»…",
     "gameMode": "Oyun rejimi",
     "switchMode": "Rejimi dəyiş…",
+    "switchMap": "Xəritəni dəyiş…",
     "reloads": "Keçid xəritəni yenidən yükləyir.",
     "changeMapAsk": "Xəritə dəyişdirilsin: {{map}}? Oynayan hər kəs ora keçəcək.",
     "changeMap": "Xəritəni dəyiş",

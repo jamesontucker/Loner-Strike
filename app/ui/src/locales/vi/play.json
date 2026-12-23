@@ -107,6 +107,7 @@
     "loadingPreset": "Đang tải preset “{{name}}”…",
     "gameMode": "Chế độ chơi",
     "switchMode": "Đổi chế độ…",
+    "switchMap": "Đổi map…",
     "reloads": "Chuyển chế độ sẽ tải lại map.",
     "changeMapAsk": "Đổi sang map {{map}}? Mọi người đang chơi sẽ chuyển theo.",
     "changeMap": "Đổi map",

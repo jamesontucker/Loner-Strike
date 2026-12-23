@@ -107,6 +107,7 @@
     "loadingPreset": "טעינת הפריסט \"{{name}}\"…",
     "gameMode": "מצב משחק",
     "switchMode": "החלפת מצב…",
+    "switchMap": "החלפת מפה…",
     "reloads": "מעבר טוען את המפה מחדש.",
     "changeMapAsk": "להחליף את המפה ל־{{map}}? כל מי שמשחק עובר אליה.",
     "changeMap": "החלפת מפה",

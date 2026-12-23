@@ -107,6 +107,7 @@
     "loadingPreset": "Načítání předvolby „{{name}}“…",
     "gameMode": "Herní režim",
     "switchMode": "Přepnout režim…",
+    "switchMap": "Změnit mapu…",
     "reloads": "Přepnutí znovu načte mapu.",
     "changeMapAsk": "Změnit mapu na mapu {{map}}? Všichni hráči se přesunou na ni.",
     "changeMap": "Změnit mapu",

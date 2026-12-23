@@ -107,6 +107,7 @@
     "loadingPreset": "Preset „{{name}}“ wird geladen…",
     "gameMode": "Spielmodus",
     "switchMode": "Modus wechseln…",
+    "switchMap": "Map wechseln…",
     "reloads": "Ein Wechsel lädt die Map neu.",
     "changeMapAsk": "Map zu {{map}} wechseln? Alle Spieler wechseln mit.",
     "changeMap": "Map wechseln",

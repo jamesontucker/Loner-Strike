@@ -107,6 +107,7 @@
     "loadingPreset": "Preset “{{name}}” wordt geladen…",
     "gameMode": "Spelmodus",
     "switchMode": "Modus wisselen…",
+    "switchMap": "Map wisselen…",
     "reloads": "Wisselen laadt de map opnieuw.",
     "changeMapAsk": "Map wisselen naar {{map}}? Iedereen die speelt gaat mee.",
     "changeMap": "Map wisselen",

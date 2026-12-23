@@ -107,6 +107,7 @@
     "loadingPreset": "正在加载预设“{{name}}”…",
     "gameMode": "游戏模式",
     "switchMode": "切换模式…",
+    "switchMap": "换图…",
     "reloads": "切换会重新加载地图。",
     "changeMapAsk": "换图到 {{map}}？所有正在玩的人都会一起过去。",
     "changeMap": "换图",

@@ -107,6 +107,7 @@
     "loadingPreset": "Eelseade „{{name}}“ laadimine…",
     "gameMode": "Mängurežiim",
     "switchMode": "Vaheta režiimi…",
+    "switchMap": "Vaheta kaart…",
     "reloads": "Vahetamine laadib kaardi uuesti.",
     "changeMapAsk": "Vahetada kaardiks {{map}}? Kõik mängijad liiguvad sinna.",
     "changeMap": "Vaheta kaart",

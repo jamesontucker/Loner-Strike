@@ -107,6 +107,7 @@
     "loadingPreset": "Ielādē sagatavi „{{name}}”…",
     "gameMode": "Spēles režīms",
     "switchMode": "Pārslēgt režīmu…",
+    "switchMap": "Mainīt karti…",
     "reloads": "Pārslēgšana pārlādē karti.",
     "changeMapAsk": "Mainīt karti uz {{map}}? Visi spēlētāji pārvietosies uz to.",
     "changeMap": "Mainīt karti",

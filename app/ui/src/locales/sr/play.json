@@ -107,6 +107,7 @@
     "loadingPreset": "Učitavanje preseta „{{name}}“…",
     "gameMode": "Mod igre",
     "switchMode": "Promeni mod…",
+    "switchMap": "Promeni mapu…",
     "reloads": "Prebacivanje ponovo učitava mapu.",
     "changeMapAsk": "Promeniti mapu na {{map}}? Svi koji igraju prelaze na nju.",
     "changeMap": "Promeni mapu",

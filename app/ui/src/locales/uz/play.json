@@ -107,6 +107,7 @@
     "loadingPreset": "«{{name}}» preseti yuklanmoqda…",
     "gameMode": "O‘yin rejimi",
     "switchMode": "Rejimni almashtirish…",
+    "switchMap": "Kartani almashtirish…",
     "reloads": "Almashtirish kartani qayta yuklaydi.",
     "changeMapAsk": "{{map}} kartasiga o‘tasizmi? O‘ynayotganlarning hammasi unga o‘tadi.",
     "changeMap": "Kartani almashtirish",

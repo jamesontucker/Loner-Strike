@@ -107,6 +107,7 @@
     "loadingPreset": "Wczytywanie presetu „{{name}}”…",
     "gameMode": "Tryb gry",
     "switchMode": "Zmień tryb…",
+    "switchMap": "Zmień mapę…",
     "reloads": "Przełączenie wczytuje mapę od nowa.",
     "changeMapAsk": "Zmienić mapę na {{map}}? Wszyscy grający zostaną na nią przeniesieni.",
     "changeMap": "Zmień mapę",
