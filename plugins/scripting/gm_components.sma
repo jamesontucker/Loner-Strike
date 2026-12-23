@@ -11123,6 +11123,11 @@ new g_downGave[33];
 new Float:g_downFadeAt[33];
 new Float:g_downSwitchAt[33];
 new Float:g_reviveSendAt[33];
+/* creatures sent off a downed player at someone standing, and when to let them pick again */
+#define SHOO_MAX 32
+new g_shooEnt[SHOO_MAX];
+new Float:g_shooUntil[SHOO_MAX];
+new g_nshoo;
 new bool:g_down[33];
 new bool:g_bledOut[33];
 new Float:g_downAt[33];
@@ -12711,8 +12716,76 @@ stock get_up(d, by)
 	}
 }
 
+/* Creatures leave the downed alone (QA: Last Stand's creatures kept swinging at a downed player). The
+   game DLL's creatures don't look at FL_NOTARGET, so one whose enemy is a downed player (not with
+   ls_down_finish: then enemies may finish them) is sent at the nearest of that player's team still
+   standing; 3 s later it's let go to pick on its own again. Nobody standing: it stays (nothing hurts
+   the downed anyway). */
+stock down_shoo()
+{
+	new Float:now = get_gametime();
+	for (new i = g_nshoo - 1; i >= 0; i--)
+	{
+		if (now < g_shooUntil[i])
+			continue;
+		new e = g_shooEnt[i];
+		if (pev_valid(e) && pev(e, pev_deadflag) == DEAD_NO)
+			server_cmd("ls_creature target %d 0", e);
+		g_nshoo--;
+		g_shooEnt[i] = g_shooEnt[g_nshoo];
+		g_shooUntil[i] = g_shooUntil[g_nshoo];
+	}
+	if (get_pcvar_num(g_cDownFinish))
+		return;
+	new bool:any = false;
+	for (new p = 1; p <= MaxClients && !any; p++)
+		if (g_down[p])
+			any = true;
+	if (!any)
+		return;
+	new e = -1;
+	while ((e = engfunc(EngFunc_FindEntityByString, e, "classname", "ls_creature")) > 0)
+	{
+		if (pev(e, pev_deadflag) != DEAD_NO || pev(e, pev_team) == 1)
+			continue;
+		new d = pev(e, pev_enemy);
+		if (!(1 <= d <= MaxClients) || !g_down[d] || !is_user_alive(d))
+			continue;
+		new Float:o[3], who = 0, Float:bd = 999999.0, t = get_user_team(d);
+		pev(e, pev_origin, o);
+		for (new p = 1; p <= MaxClients; p++)
+		{
+			if (p == d || !is_user_alive(p) || g_down[p] || get_user_team(p) != t)
+				continue;
+			new Float:po[3];
+			pev(p, pev_origin, po);
+			new Float:dist = get_distance_f(o, po);
+			if (dist < bd)
+			{
+				bd = dist;
+				who = p;
+			}
+		}
+		if (!who)
+			continue;
+		server_cmd("ls_creature target %d %d", e, who);
+		new k = 0;
+		while (k < g_nshoo && g_shooEnt[k] != e)
+			k++;
+		if (k == g_nshoo)
+		{
+			if (g_nshoo >= SHOO_MAX)
+				continue;
+			g_nshoo++;
+		}
+		g_shooEnt[k] = e;
+		g_shooUntil[k] = now + 3.0;
+	}
+}
+
 stock down_tick()
 {
+	down_shoo();
 	new Float:now = get_gametime();
 	for (new d = 1; d <= MaxClients; d++)
 	{
@@ -12839,9 +12912,19 @@ stock down_look_on(id)
 	engclient_cmd(id, g_downPistol[id]);
 	g_downSwitchAt[id] = 0.0;
 	g_downFadeAt[id] = 0.0;
-	set_pev(id, pev_view_ofs, Float:{0.0, 0.0, 14.0});
+	down_view(id);
 	/* the bleed-out bar */
 	bar_time2(id, floatround(g_dnBleed), 0);
+}
+
+/* the eyes 14 units off the floor, as if lying there. view_ofs counts from the origin, the hull's
+   middle: 36 above the floor standing (eyes at +17), 18 ducking (+12) - the old +14 was a standing
+   person's view 3 units lower (QA: a downed person still saw the game from standing height) */
+stock down_view(id)
+{
+	new Float:vo[3];
+	vo[2] = (pev(id, pev_flags) & FL_DUCKING) ? -4.0 : -22.0;
+	set_pev(id, pev_view_ofs, vo);
 }
 
 stock down_look_off(id)
@@ -12921,7 +13004,7 @@ public up_postthink(id)
 		set_pev(id, pev_frame, 255.0);
 		set_pev(id, pev_framerate, 0.0);
 	}
-	set_pev(id, pev_view_ofs, Float:{0.0, 0.0, 14.0});
+	down_view(id);
 	new Float:now = get_gametime();
 	new cur = get_user_weapon(id);
 	if (g_downPistol[id][0] && !((1 << cur) & SECONDARY_BITS) && now >= g_downSwitchAt[id])

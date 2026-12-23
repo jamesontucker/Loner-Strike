@@ -2063,7 +2063,7 @@ stock attack_barricades()
 		if (g_creatures)
 		{
 			while ((e = find_ent_by_class(e, "ls_creature")) > 0 && hits < 6)
-				if (pev(e, pev_deadflag) == DEAD_NO && pev(e, pev_team) != 1 && near_box(e, mn, mx, 56.0) && outside(e, mn, mx))
+				if (pev(e, pev_deadflag) == DEAD_NO && pev(e, pev_team) != 1 && near_box(e, mn, mx, 56.0) && outside(e, mn, mx) && at_gate(e, b, mn, mx))
 				{
 					ExecuteHamB(Ham_TakeDamage, b, e, e, dmg, DMG_SLASH);
 					hits++;
@@ -2072,13 +2072,37 @@ stock attack_barricades()
 		else
 		{
 			for (new p = 1; p <= MaxClients && hits < 6; p++)
-				if (is_user_alive(p) && cs_get_user_team(p) == CS_TEAM_T && near_box(p, mn, mx, 48.0) && outside(p, mn, mx))
+				if (is_user_alive(p) && cs_get_user_team(p) == CS_TEAM_T && near_box(p, mn, mx, 48.0) && outside(p, mn, mx) && at_gate(p, b, mn, mx))
 				{
 					ExecuteHamB(Ham_TakeDamage, b, p, p, dmg, DMG_SLASH);
 					hits++;
 				}
 		}
 	}
+}
+
+/* at the gate itself, in the open: nothing of the world between its middle and the barricade (the
+   nearest point of it, or its middle). near_box is a flat reach with 80 units of height either way, so
+   one round a corner, behind the wall beside the gate or on a stair past it hit the gate too (QA,
+   ls_lab: a door losing health with no enemy seen at it). A see-through barricade the traces pass
+   (gm_components) still ends at or in it: the trace comes back clear. */
+stock bool:at_gate(e, b, const Float:mn[3], const Float:mx[3])
+{
+	new Float:a[3], Float:amn[3], Float:amx[3], Float:t[3], Float:frac;
+	pev(e, pev_absmin, amn);
+	pev(e, pev_absmax, amx);
+	for (new i = 0; i < 3; i++)
+		a[i] = (amn[i] + amx[i]) * 0.5;
+	for (new k = 0; k < 2; k++)
+	{
+		for (new i = 0; i < 3; i++)
+			t[i] = k ? (mn[i] + mx[i]) * 0.5 : floatclamp(a[i], mn[i], mx[i]);
+		engfunc(EngFunc_TraceLine, a, t, IGNORE_MONSTERS, e, 0);
+		get_tr2(0, TR_flFraction, frac);
+		if (frac >= 0.99 || get_tr2(0, TR_pHit) == b)
+			return true;
+	}
+	return false;
 }
 
 /* on the far side of a barricade from the base: only enemies still outside hit it */
