@@ -4,6 +4,21 @@
     "worldLanOld": "World Finals",
     "parody": "Οι ομάδες και οι παίκτες του World Cyber Gathering είναι τρυφερές παρωδίες της σκηνής των 2000s."
   },
+  "irc": {
+    "sayIn": "Μήνυμα στο {{chan}}",
+    "nicks": "Nicks",
+    "nickTip": "Κλικ σε ένα nick για να δεις ποιος είναι. Διπλό κλικ για ιδιωτικό μήνυμα.",
+    "query": "Ιδιωτικό μήνυμα",
+    "close": "Κλείσιμο {{name}}",
+    "away": "{{name}} έβαλε away: {{msg}}",
+    "noSuchNick": "{{nick}}: Δεν υπάρχει τέτοιο nick/κανάλι",
+    "notOn": "{{nick}} δεν είναι στο {{chan}}",
+    "unknownCommand": "{{cmd}} Άγνωστη εντολή",
+    "cantClose": "Το {{chan}} μένει ανοιχτό: κλείνει μόνο παράθυρο ιδιωτικών μηνυμάτων",
+    "params": "{{cmd}}: δεν αρκούν οι παράμετροι",
+    "help": "Εντολές: /me <ενέργεια> · /msg <nick> <κείμενο> · /query <nick> · /close · /whois <nick> · @nick ή nick: στην αρχή λέει σε ποιον απευθύνεσαι · Το Tab συμπληρώνει το nick",
+    "whois": "{{nick}} · {{clan}} · {{pos}}"
+  },
   "title": "Career",
   "moreSite": {
     "title": "Το site του clan σου",
@@ -2333,6 +2348,7 @@
   },
   "talk": {
     "raw": "{{text}}",
+    "me": "{{text}}",
     "orType": "Ή γράψε τη δική σου απάντηση",
     "sayTo": "Μήνυμα προς: {{name}}",
     "send": "Αποστολή",

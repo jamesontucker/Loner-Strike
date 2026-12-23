@@ -4,6 +4,21 @@
     "worldLanOld": "World Finals",
     "parody": "Echipele și jucătorii de la World Cyber Gathering sunt parodii afectuoase ale scenei din anii 2000."
   },
+  "irc": {
+    "sayIn": "Mesaj pe {{chan}}",
+    "nicks": "Nickuri",
+    "nickTip": "Dă clic pe un nick ca să vezi cine e. Dublu clic ca să-i scrii în privat.",
+    "query": "Mesaj privat",
+    "close": "Închide {{name}}",
+    "away": "{{name}} e away: {{msg}}",
+    "noSuchNick": "{{nick}}: Nu există acest nick/canal",
+    "notOn": "{{nick}} nu e pe {{chan}}",
+    "unknownCommand": "{{cmd}} Comandă necunoscută",
+    "cantClose": "{{chan}} rămâne deschis: se închide doar o fereastră de mesaj privat",
+    "params": "{{cmd}}: parametri insuficienți",
+    "help": "Comenzi: /me <acțiune> · /msg <nick> <text> · /query <nick> · /close · /whois <nick> · @nick sau nick: la început spune cui îi e adresat rândul · Tab completează un nick",
+    "whois": "{{nick}} · {{clan}} · {{pos}}"
+  },
   "title": "Career",
   "moreSite": {
     "title": "Site-ul clanului tău",
@@ -2351,6 +2366,7 @@
   },
   "talk": {
     "raw": "{{text}}",
+    "me": "{{text}}",
     "orType": "Sau scrie-ți propriul răspuns",
     "sayTo": "Mesaj pentru {{name}}",
     "send": "Trimite",

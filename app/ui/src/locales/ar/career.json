@@ -4,6 +4,21 @@
     "worldLanOld": "World Finals",
     "parody": "الفرق واللاعبون في World Cyber Gathering محاكاة ساخرة محبّة لمشهد العقد الأول من الألفية."
   },
+  "irc": {
+    "sayIn": "رسالة في {{chan}}",
+    "nicks": "الأسماء",
+    "nickTip": "انقر على اسم لترى من هو. انقر مرتين لمراسلته على الخاص.",
+    "query": "رسالة خاصة",
+    "close": "إغلاق {{name}}",
+    "away": "{{name}} غائب: {{msg}}",
+    "noSuchNick": "{{nick}}: لا يوجد اسم أو قناة بهذا الاسم",
+    "notOn": "{{nick}} ليس في {{chan}}",
+    "unknownCommand": "{{cmd}} أمر غير معروف",
+    "cantClose": "{{chan}} تبقى مفتوحة: فقط نافذة الرسائل الخاصة تُغلق",
+    "params": "{{cmd}}: المعطيات غير كافية",
+    "help": "الأوامر: /me <فعل> · /msg <اسم> <نص> · /query <اسم> · /close · /whois <اسم> · ‎@اسم أو اسم: في بداية السطر يحدد لمن الكلام · Tab يكمل الاسم",
+    "whois": "{{nick}} · {{clan}} · {{pos}}"
+  },
   "title": "Career",
   "moreSite": {
     "title": "موقع كلانك",
@@ -2401,6 +2416,7 @@
   },
   "talk": {
     "raw": "{{text}}",
+    "me": "{{text}}",
     "orType": "أو اكتب ردك بنفسك",
     "sayTo": "رسالة إلى {{name}}",
     "send": "إرسال",

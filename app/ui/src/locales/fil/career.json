@@ -4,6 +4,21 @@
     "worldLanOld": "World Finals",
     "parody": "Parody na may pagmamahal sa CS scene noong 2000s ang mga team at player sa World Cyber Gathering."
   },
+  "irc": {
+    "sayIn": "Mag-message sa {{chan}}",
+    "nicks": "Mga nick",
+    "nickTip": "I-click ang nick para makita kung sino siya. I-double-click para i-PM siya.",
+    "query": "Private message",
+    "close": "Isara ang {{name}}",
+    "away": "{{name}} ay AFK: {{msg}}",
+    "noSuchNick": "{{nick}}: Walang ganyang nick/channel",
+    "notOn": "Wala si {{nick}} sa {{chan}}",
+    "unknownCommand": "{{cmd}} Hindi kilalang command",
+    "cantClose": "Bukas pa rin ang {{chan}}: private message window lang ang naisasara",
+    "params": "{{cmd}}: kulang ang parameters",
+    "help": "Mga command: /me <aksyon> · /msg <nick> <text> · /query <nick> · /close · /whois <nick> · @nick, o nick: sa simula, ang nagsasabi kung para kanino ang linya · Tab para kumpletuhin ang nick",
+    "whois": "{{nick}} · {{clan}} · {{pos}}"
+  },
   "title": "Career",
   "moreSite": {
     "title": "Website ng clan mo",
@@ -2334,6 +2349,7 @@
   },
   "talk": {
     "raw": "{{text}}",
+    "me": "{{text}}",
     "orType": "O i-type ang sarili mong sagot",
     "sayTo": "Magsabi ng kahit ano kay {{name}}",
     "send": "Ipadala",

@@ -4,6 +4,21 @@
     "worldLanOld": "World Finals",
     "parody": "Teams and players at the World Cyber Gathering are affectionate parodies of the 2000s scene."
   },
+  "irc": {
+    "sayIn": "Message {{chan}}",
+    "nicks": "Nicks",
+    "nickTip": "Click a nick to see who they are. Double-click to message them privately.",
+    "query": "Private message",
+    "close": "Close {{name}}",
+    "away": "{{name}} is away: {{msg}}",
+    "noSuchNick": "{{nick}}: No such nick/channel",
+    "notOn": "{{nick}} isn't on {{chan}}",
+    "unknownCommand": "{{cmd}} Unknown command",
+    "cantClose": "{{chan}} stays open: only a private message window closes",
+    "params": "{{cmd}}: not enough parameters",
+    "help": "Commands: /me <action> · /msg <nick> <text> · /query <nick> · /close · /whois <nick> · @nick, or nick: at the start, says who a line is to · Tab completes a nick",
+    "whois": "{{nick}} · {{clan}} · {{pos}}"
+  },
   "title": "Career",
   "moreSite": {
     "title": "Your clan's website",
@@ -2321,6 +2336,7 @@
   },
   "talk": {
     "raw": "{{text}}",
+    "me": "{{text}}",
     "orType": "Or type your own answer",
     "sayTo": "Say something to {{name}}",
     "send": "Send",

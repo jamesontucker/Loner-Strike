@@ -4,6 +4,21 @@
     "worldLanOld": "World Finals",
     "parody": "As equipas e os jogadores do World Cyber Gathering são paródias carinhosas da cena dos anos 2000."
   },
+  "irc": {
+    "sayIn": "Mensagem em {{chan}}",
+    "nicks": "Nicks",
+    "nickTip": "Clica num nick para veres quem é. Duplo clique para lhe mandares mensagem privada.",
+    "query": "Mensagem privada",
+    "close": "Fechar {{name}}",
+    "away": "{{name}} está ausente: {{msg}}",
+    "noSuchNick": "{{nick}}: Nick/canal inexistente",
+    "notOn": "{{nick}} não está em {{chan}}",
+    "unknownCommand": "{{cmd}} Comando desconhecido",
+    "cantClose": "{{chan}} continua aberto: só uma janela de mensagem privada fecha",
+    "params": "{{cmd}}: parâmetros insuficientes",
+    "help": "Comandos: /me <ação> · /msg <nick> <texto> · /query <nick> · /close · /whois <nick> · @nick, ou nick: no início, diz para quem é a linha · Tab completa um nick",
+    "whois": "{{nick}} · {{clan}} · {{pos}}"
+  },
   "title": "Career",
   "moreSite": {
     "title": "O site do teu clã",
@@ -2333,6 +2348,7 @@
   },
   "talk": {
     "raw": "{{text}}",
+    "me": "{{text}}",
     "orType": "Ou escreve a tua própria resposta",
     "sayTo": "Diz alguma coisa a {{name}}",
     "send": "Enviar",

@@ -4,6 +4,21 @@
     "worldLanOld": "World Finals",
     "parody": "Pasukan dan pemain di World Cyber Gathering ialah parodi mesra tentang scene CS tahun 2000-an."
   },
+  "irc": {
+    "sayIn": "Mesej dalam {{chan}}",
+    "nicks": "Nick",
+    "nickTip": "Klik nick untuk lihat siapa mereka. Klik dua kali untuk hantar mesej peribadi.",
+    "query": "Mesej peribadi",
+    "close": "Tutup {{name}}",
+    "away": "{{name}} kini away: {{msg}}",
+    "noSuchNick": "{{nick}}: Tiada nick/saluran begitu",
+    "notOn": "{{nick}} tiada dalam {{chan}}",
+    "unknownCommand": "{{cmd}} Arahan tidak dikenali",
+    "cantClose": "{{chan}} kekal terbuka: hanya tetingkap mesej peribadi boleh ditutup",
+    "params": "{{cmd}}: parameter tidak cukup",
+    "help": "Arahan: /me <aksi> · /msg <nick> <teks> · /query <nick> · /close · /whois <nick> · @nick, atau nick: di awal, tunjuk baris itu untuk siapa · Tab melengkapkan nick",
+    "whois": "{{nick}} · {{clan}} · {{pos}}"
+  },
   "title": "Career",
   "moreSite": {
     "title": "Laman web klan anda",
@@ -2317,6 +2332,7 @@
   },
   "talk": {
     "raw": "{{text}}",
+    "me": "{{text}}",
     "orType": "Atau taip jawapan anda sendiri",
     "sayTo": "Cakap sesuatu kepada {{name}}",
     "send": "Hantar",

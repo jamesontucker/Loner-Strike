@@ -4,6 +4,21 @@
     "worldLanOld": "World Finals",
     "parody": "World Cyber Gathering'deki takımlar ve oyuncular, 2000'lerin sahnesine sevgiyle yapılmış parodilerdir."
   },
+  "irc": {
+    "sayIn": "{{chan}} kanalına yaz",
+    "nicks": "Nickler",
+    "nickTip": "Kim olduğunu görmek için bir nicke tıkla. Özelden yazmak için çift tıkla.",
+    "query": "Özel mesaj",
+    "close": "{{name}} penceresini kapat",
+    "away": "{{name}} away: {{msg}}",
+    "noSuchNick": "{{nick}}: Böyle bir nick/kanal yok",
+    "notOn": "{{nick}} {{chan}} kanalında değil",
+    "unknownCommand": "{{cmd}} Bilinmeyen komut",
+    "cantClose": "{{chan}} açık kalır: yalnızca özel mesaj penceresi kapanır",
+    "params": "{{cmd}}: parametre eksik",
+    "help": "Komutlar: /me <eylem> · /msg <nick> <metin> · /query <nick> · /close · /whois <nick> · @nick ya da satır başında nick: satırın kime olduğunu söyler · Tab nicki tamamlar",
+    "whois": "{{nick}} · {{clan}} · {{pos}}"
+  },
   "title": "Career",
   "moreSite": {
     "title": "Klanının sitesi",
@@ -2316,6 +2331,7 @@
   },
   "talk": {
     "raw": "{{text}}",
+    "me": "{{text}}",
     "orType": "Ya da kendi cevabını yaz",
     "sayTo": "{{name}} için bir şey yaz",
     "send": "Gönder",

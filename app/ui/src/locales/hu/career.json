@@ -4,6 +4,21 @@
     "worldLanOld": "World Finals",
     "parody": "A World Cyber Gathering csapatai és játékosai a 2000-es évek szcénájának szeretetteljes paródiái."
   },
+  "irc": {
+    "sayIn": "Üzenet ide: {{chan}}",
+    "nicks": "Nickek",
+    "nickTip": "Kattints egy nickre, hogy lásd, ki az. Dupla kattintással privátban írhatsz neki.",
+    "query": "Privát üzenet",
+    "close": "{{name}} bezárása",
+    "away": "{{name}} nincs itt: {{msg}}",
+    "noSuchNick": "{{nick}}: Nincs ilyen nick/csatorna",
+    "notOn": "{{nick}} nincs a {{chan}} csatornán",
+    "unknownCommand": "{{cmd}} Ismeretlen parancs",
+    "cantClose": "{{chan}} nyitva marad: csak privát üzenet ablaka zárható be",
+    "params": "{{cmd}}: kevés a paraméter",
+    "help": "Parancsok: /me <cselekvés> · /msg <nick> <szöveg> · /query <nick> · /close · /whois <nick> · @nick, vagy a sor elején nick:, mondja meg, kinek szól · A Tab kiegészíti a nicket",
+    "whois": "{{nick}} · {{clan}} · {{pos}}"
+  },
   "title": "Career",
   "moreSite": {
     "title": "A klánod weboldala",
@@ -2334,6 +2349,7 @@
   },
   "talk": {
     "raw": "{{text}}",
+    "me": "{{text}}",
     "orType": "Vagy írd meg a saját válaszodat",
     "sayTo": "Írj valamit neki: {{name}}",
     "send": "Küldés",

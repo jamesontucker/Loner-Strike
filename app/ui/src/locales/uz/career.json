@@ -4,6 +4,21 @@
     "worldLanOld": "World Finals",
     "parody": "World Cyber Gathering’dagi jamoalar va o‘yinchilar 2000-yillar sahnasiga mehr bilan qilingan parodiya."
   },
+  "irc": {
+    "sayIn": "{{chan}} kanaliga yozish",
+    "nicks": "Niklar",
+    "nickTip": "Kimligini ko‘rish uchun nikni bosing. Shaxsiy yozish uchun ikki marta bosing.",
+    "query": "Shaxsiy xabar",
+    "close": "{{name}} oynasini yopish",
+    "away": "{{name}} hozir yo‘q: {{msg}}",
+    "noSuchNick": "{{nick}}: Bunday nik/kanal yo‘q",
+    "notOn": "{{nick}} {{chan}} kanalida yo‘q",
+    "unknownCommand": "{{cmd}} Noma’lum buyruq",
+    "cantClose": "{{chan}} ochiq qoladi: faqat shaxsiy xabar oynasi yopiladi",
+    "params": "{{cmd}}: parametrlar yetarli emas",
+    "help": "Buyruqlar: /me <harakat> · /msg <nik> <matn> · /query <nik> · /close · /whois <nik> · @nik yoki qator boshida nik: kimga ekanini bildiradi · Tab nikni to‘ldiradi",
+    "whois": "{{nick}} · {{clan}} · {{pos}}"
+  },
   "title": "Career",
   "moreSite": {
     "title": "Klaningiz sayti",
@@ -2333,6 +2348,7 @@
   },
   "talk": {
     "raw": "{{text}}",
+    "me": "{{text}}",
     "orType": "Yoki o‘z javobingizni yozing",
     "sayTo": "{{name}} bilan gaplashish",
     "send": "Yuborish",

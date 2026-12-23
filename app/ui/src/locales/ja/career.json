@@ -4,6 +4,21 @@
     "worldLanOld": "World Finals",
     "parody": "World Cyber Gatheringのチームとプレイヤーは、2000年代のシーンへの愛を込めたパロディです。"
   },
+  "irc": {
+    "sayIn": "{{chan}}に発言",
+    "nicks": "ニック",
+    "nickTip": "ニックをクリックするとどんな人かがわかります。ダブルクリックで個別メッセージ。",
+    "query": "個別メッセージ",
+    "close": "{{name}}を閉じる",
+    "away": "{{name}}は不在です：{{msg}}",
+    "noSuchNick": "{{nick}}: そのニック/チャンネルはありません",
+    "notOn": "{{nick}}は{{chan}}にいません",
+    "unknownCommand": "{{cmd}} 不明なコマンド",
+    "cantClose": "{{chan}}は閉じられません。閉じられるのは個別メッセージの窓だけです",
+    "params": "{{cmd}}: パラメータが足りません",
+    "help": "コマンド: /me <動作> · /msg <ニック> <本文> · /query <ニック> · /close · /whois <ニック> · @ニック、または行頭のニック: で誰宛てかを示します · Tabでニックを補完",
+    "whois": "{{nick}} · {{clan}} · {{pos}}"
+  },
   "title": "Career",
   "moreSite": {
     "title": "クランのWebサイト",
@@ -2316,6 +2331,7 @@
   },
   "talk": {
     "raw": "{{text}}",
+    "me": "{{text}}",
     "orType": "または自分で返事を入力",
     "sayTo": "{{name}}に何か言う",
     "send": "送信",

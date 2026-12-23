@@ -4,6 +4,21 @@
     "worldLanOld": "World Finals",
     "parody": "LAN-turniiri World Cyber Gathering tiimid ja mängijad on hellad paroodiad 2000. aastate skeenest."
   },
+  "irc": {
+    "sayIn": "Sõnum kanalisse {{chan}}",
+    "nicks": "Nickid",
+    "nickTip": "Klõpsa nickil, et näha, kes see on. Topeltklõps saadab privaatsõnumi.",
+    "query": "Privaatsõnum",
+    "close": "Sulge {{name}}",
+    "away": "{{name}} on eemal: {{msg}}",
+    "noSuchNick": "{{nick}}: Sellist nicki/kanalit pole",
+    "notOn": "{{nick}} pole kanalis {{chan}}",
+    "unknownCommand": "{{cmd}} Tundmatu käsk",
+    "cantClose": "{{chan}} jääb lahti: sulgub ainult privaatsõnumi aken",
+    "params": "{{cmd}}: parameetreid on vähe",
+    "help": "Käsud: /me <tegevus> · /msg <nick> <tekst> · /query <nick> · /close · /whois <nick> · @nick või rea alguses nick: ütleb, kellele rida on · Tab lõpetab nicki",
+    "whois": "{{nick}} · {{clan}} · {{pos}}"
+  },
   "title": "Career",
   "moreSite": {
     "title": "Sinu klanni koduleht",
@@ -2333,6 +2348,7 @@
   },
   "talk": {
     "raw": "{{text}}",
+    "me": "{{text}}",
     "orType": "Või kirjuta oma vastus",
     "sayTo": "Kirjuta mängijale {{name}}",
     "send": "Saada",

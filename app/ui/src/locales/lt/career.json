@@ -4,6 +4,21 @@
     "worldLanOld": "World Finals",
     "parody": "World Cyber Gathering komandos ir žaidėjai – su meile sukurtos 2000-ųjų scenos parodijos."
   },
+  "irc": {
+    "sayIn": "Žinutė į {{chan}}",
+    "nicks": "Nikai",
+    "nickTip": "Spustelk niką ir pamatysi, kas tai. Dukart spustelk, kad parašytum privačiai.",
+    "query": "Privati žinutė",
+    "close": "Uždaryti {{name}}",
+    "away": "{{name}} dabar away: {{msg}}",
+    "noSuchNick": "{{nick}}: Tokio niko/kanalo nėra",
+    "notOn": "{{nick}} nėra {{chan}}",
+    "unknownCommand": "{{cmd}} Nežinoma komanda",
+    "cantClose": "{{chan}} lieka atidarytas: užsidaro tik privačios žinutės langas",
+    "params": "{{cmd}}: per mažai parametrų",
+    "help": "Komandos: /me <veiksmas> · /msg <nikas> <tekstas> · /query <nikas> · /close · /whois <nikas> · @nikas arba eilutės pradžioje nikas: parodo, kam skirta · Tab užbaigia niką",
+    "whois": "{{nick}} · {{clan}} · {{pos}}"
+  },
   "title": "Career",
   "moreSite": {
     "title": "Tavo klano svetainė",
@@ -2350,6 +2365,7 @@
   },
   "talk": {
     "raw": "{{text}}",
+    "me": "{{text}}",
     "orType": "Arba parašyk savo atsakymą",
     "sayTo": "Žinutė: {{name}}",
     "send": "Siųsti",
