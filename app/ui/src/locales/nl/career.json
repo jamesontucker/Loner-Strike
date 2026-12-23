@@ -1888,7 +1888,7 @@
       "by": "door",
       "admin": "admin_Grumpf",
       "anon": "een vogeltje",
-      "none": "Nog geen topics. Ze beginnen zodra er iets gebeurt in de competitie: een cheatbeschuldiging, een transfergerucht.",
+      "none": "Nog geen topics. Het forum vult zich in de loop van het seizoen: scrimverzoeken, uitslagen, rosternieuws, LF-posts.",
       "foot": "Powered by vBoard 3.0.1 · Online: {{online}} (leden: {{members}}, gasten: {{guests}})",
       "titles": {
         "claim": "[{{tag}}] zijn cheaters",
@@ -1917,14 +1917,33 @@
         "claim": "Forumdrama door de beschuldiging na je overwinning. Niemand hoeft te posten: de admins hebben het laatste woord.",
         "rumor": "Transfergeroddel. Het halve forum kent iemand die iemand kent.",
         "yours": "Jouw beschuldiging tegen hen, en wat de admins zeiden.",
-        "other": "Uit het competitieforum."
+        "other": "Uit het competitieforum.",
+        "lfClan": "Iemand zoekt een clan.",
+        "recruit": "Een clan zoekt spelers.",
+        "scrim": "Scrimverzoeken: clans zoeken een oefenmatch.",
+        "poll": "Favoriete hobby van het forum: iedereen rangschikken.",
+        "config": "Instellingen: sens, rates, crosshairs, monitors.",
+        "newbie": "Een nieuwe speler vraagt iets. De vaste bezoekers antwoorden, meestal.",
+        "server": "Een serveradvertentie.",
+        "mix": "Een mix- of PUG-avond: wie komt opdagen, speelt.",
+        "mapPool": "Klachten over de mappool.",
+        "lan": "LAN-praat.",
+        "site": "De nieuwe website van een clan.",
+        "sponsor": "Sponsorgeruchten rond de top van de stand.",
+        "promo": "Promotiepraat: wie gaat er dit seizoen omhoog?",
+        "trash": "Trash talk voor een match.",
+        "ringer": "Een beschuldiging van een illegale invaller: iemand speelde voor een team zonder op het roster te staan.",
+        "otherResult": "Een andere competitiematch, nabesproken.",
+        "result": "Jouw match, nabesproken door beide clans en de vaste bezoekers.",
+        "roster": "Rosternieuws.",
+        "signups": "De competitieadmins bij de start van het seizoen."
       },
       "admin": "Competitieadmin",
       "guest": "Gast",
       "joined": "Lid sinds: {{when}}",
       "posts": "Posts: {{n}}",
       "goneTitle": "Topic verdwenen",
-      "gone": "Het forum bewaart de laatste tien topics. Deze is eraf gevallen.",
+      "gone": "Oude topics vallen van het forum af. Deze is weg.",
       "back": "Terug naar het forum"
     },
     "rivals": {
@@ -4289,6 +4308,543 @@
       },
       "yourClaim": {
         "0": "[{{tag}}] hier: we denken dat {{them}} cheaten. Admins, kijken jullie er alsjeblieft naar."
+      },
+      "scene": {
+        "lfClan": {
+          "0": {
+            "title": "zoek clan (rifler)",
+            "post": "zoek een clan. rifler, speel sinds 1.3, heb een mic en vent. meeste avonden online na 8 uur. pm me of zoek me op irc"
+          },
+          "1": {
+            "title": "free agent, zoek een team",
+            "post": "mijn oude clan is dood (leader kreeg huisarrest lol). zoek iets half serieus. kan awp of entry, ping 30-40"
+          },
+          "2": {
+            "title": "zoek serieuze clan, 16+",
+            "post": "zoek een clan die ook echt komt opdagen bij matches. geen pubstar, ik call strats en drop voor de awper. xfire staat in mijn profiel"
+          },
+          "3": {
+            "title": "heeft een clan nog een 6e nodig?",
+            "post": "kan doordeweeks invallen, ken de smokes op dust2, nuke en train. slecht op inferno, eerlijk is eerlijk"
+          },
+          "re": {
+            "0": "pm gestuurd",
+            "1": "eerst een demo posten lol",
+            "2": "wat is je ping op onze server",
+            "3": "we hebben misschien een invaller nodig, kom vanavond naar ons kanaal",
+            "4": "sinds 1.3 en nog steeds geen clan? zegt genoeg",
+            "5": "bump, heb een mix met deze gespeeld, prima aim"
+          }
+        },
+        "recruit": {
+          "0": {
+            "title": "[{{tag}}] zoekt leden",
+            "post": "{{clan}} zoekt een awper. 16+, mic verplicht, moet 3 avonden per week kunnen. tryouts op onze server, pm me"
+          },
+          "1": {
+            "title": "[{{tag}}] zoekt een 5e voor het seizoen",
+            "post": "zijn er eentje kwijtgeraakt aan zijn vriendin, dus we zoeken asap iemand. rifler, fatsoenlijke aim, geen drama. we scrimmen bijna elke avond"
+          },
+          "2": {
+            "title": "{{clan}} tryouts dit weekend",
+            "post": "open tryouts za en zo. eigen cfg mee, op tijd zijn. kom je niet opdagen bij de tryout, dan hoef je het ook niet meer te proberen"
+          },
+          "3": {
+            "title": "[{{tag}}] zoekt entry fragger",
+            "post": "we zoeken iemand die echt als eerste naar binnen gaat. lurkers hebben we genoeg lol. post je leeftijd, ping en welke avonden je kan"
+          },
+          "re": {
+            "0": "pm gestuurd",
+            "1": "wat is de leeftijdsgrens nou echt, ik ben 15 maar wel volwassen",
+            "2": "hoeveel avonden is 3 avonden",
+            "3": "kwijtgeraakt aan zijn vriendin, klassieker",
+            "4": "heb je een mic nodig of is snel typen genoeg",
+            "5": "bump voor een goeie clan, die komen tenminste opdagen"
+          }
+        },
+        "scrim": {
+          "0": {
+            "title": "scrim vanavond 5v5 {{map}}",
+            "post": "[{{tag}}] zoekt scrim vanavond om 21:00, 5v5 {{map}}, onze server, hltv draait. wie het eerst reageert"
+          },
+          "1": {
+            "title": "[{{tag}}] zoekt scrims deze week",
+            "post": "zoeken scrims, elke avond deze week. we spelen {{map}} en {{map2}}, andere kan ook. add ons op irc"
+          },
+          "2": {
+            "title": "NU een scrim nodig",
+            "post": "5 man online, server klaar, {{map}}. iemand? een mix mag ook, we hebben gewoon 5 man nodig"
+          },
+          "3": {
+            "title": "[{{tag}}] scrimschema",
+            "post": "we plannen scrims voor de komende twee weken. ma, wo en do vrij. liefst {{map2}}, mes om de kant"
+          },
+          "re": {
+            "0": "we doen mee, komen naar jullie kanaal",
+            "1": "wat is het ip",
+            "2": "22:00 kan, 21:00 niet",
+            "3": "ff aan of uit?",
+            "4": "we spelen, maar niet {{map}}. alles behalve {{map}}",
+            "5": "vorige week tegen ze gescrimd, prima gasten, server lagt wel een beetje"
+          }
+        },
+        "poll": {
+          "0": {
+            "title": "wie is nu het beste team in {{league}}?",
+            "post": "alleen eerlijke antwoorden, niet op je eigen clan stemmen"
+          },
+          "1": {
+            "title": "power rankings, go",
+            "post": "post je top 3 voor {{league}} dit seizoen. ik begin: {{top}} eerste, de rest vecht om plek twee"
+          },
+          "2": {
+            "title": "poll: wie wint {{league}} dit seizoen",
+            "post": "stemmen in het topic, ik tel ze vrijdag. geen dubbele accounts [{{topTag}}] lol"
+          },
+          "re": {
+            "0": "{{pick}}, niet eens close",
+            "1": "{{pick}} op lan, online iemand anders",
+            "2": "{{pick}}, als hun awper komt opdagen",
+            "3": "iedereen zegt {{top}}, maar ze hebben nog tegen niemand goeds gespeeld",
+            "4": "{{pick}}. dit topic is zinloos, er bestaat een stand",
+            "5": "outsider: {{pick}}"
+          }
+        },
+        "config": {
+          "0": {
+            "title": "post je sens",
+            "post": "{{sens}} @ {{dpi}}dpi, mx300, steelpad. low sens of ga naar huis"
+          },
+          "1": {
+            "title": "rates-topic (eerst lezen voor je vraagt waarom je lagt)",
+            "post": "rate 25000, cl_updaterate 101, cl_cmdrate 101, ex_interp 0.01. zit je op 56k: rate 4500 en bidden"
+          },
+          "2": {
+            "title": "beste crosshairkleur?",
+            "post": "gebruik al 2 jaar de groene standaard. denk aan cyaan. maakt het uit of zit het tussen mijn oren"
+          },
+          "3": {
+            "title": "CRT of LCD voor cs?",
+            "post": "mijn vader wil een LCD kopen. is 100hz op een CRT echt zo'n groot verschil of is dat een fabeltje"
+          },
+          "re": {
+            "0": "{{sens}} @ {{dpi}}, intellimouse 3.0. verander ik nooit",
+            "1": "cl_updaterate 101 op 56k lol succes",
+            "2": "CRT. LCD's ghosten als een gek, op afstand zie je niks",
+            "3": "high sens spelers zijn allemaal pubstars, bewijs maar dat ik ongelijk heb",
+            "4": "{{sens}}, m_filter 0, geen accel. graag gedaan",
+            "5": "crosshairkleur maakt niks uit, je handen wel"
+          }
+        },
+        "newbie": {
+          "0": {
+            "title": "hoe word ik beter in aimen??",
+            "post": "ik ga dood tegen iedereen in {{league}}, zelfs op pubs. tips? ik oefen op fy_iceworld"
+          },
+          "1": {
+            "title": "noobvraag: wat is 'lo3'",
+            "post": "iedereen typt lo3 voor een match en de server herstart 3 keer. waarom"
+          },
+          "2": {
+            "title": "hoe krijgen jullie zo'n lage ping",
+            "post": "ik heb 80-120 op elke server. ligt het aan mijn adsl of mijn pc. heb 56k als backup lol"
+          },
+          "3": {
+            "title": "is crouchjumpen gebugd?",
+            "post": "soms haal ik de box op dust2 mid en soms niet. ligt het aan de server of aan mij"
+          },
+          "re": {
+            "0": "deathmatchservers + aim maps, elke dag. er bestaat geen shortcut",
+            "1": "lo3 = live on 3. hij herstart zodat iedereen klaar is. welkom :)",
+            "2": "aan jou",
+            "3": "er bestaat een zoekknop",
+            "4": "zet kazaa uit als je speelt",
+            "5": "doe aardig tegen de nieuwe, we waren allemaal ooit slecht. behalve ik"
+          }
+        },
+        "server": {
+          "0": {
+            "title": "goedkope {{slots}}-slot servers voor clans",
+            "post": "{{slots}} slots, 100 tick, hltv-slot inbegrepen. {{price}} per maand. pm me voor een gratis proefweek"
+          },
+          "1": {
+            "title": "[{{tag}}] pubserver staat online",
+            "post": "kom spelen op onze {{slots}}-slot pub, 24/7 {{map}}, bijna elke avond admins online, geen awp-hoeren"
+          },
+          "2": {
+            "title": "server te huur, vraag naar admin",
+            "post": "we verhuren onze {{slots}}-slot bak doordeweeks 's avonds, {{price}} per maand, ftp-toegang, hltv. staat in een echt datacenter, niet op mijn zolder"
+          },
+          "re": {
+            "0": "gepingd, 35 vanaf hier. nice",
+            "1": "{{price}} is afzetterij, ik betaal de helft",
+            "2": "heeft hij hltv voor matches",
+            "3": "krijg ik admin als ik doneer",
+            "4": "gisteravond gespeeld, rond 23:00 was de choke erg"
+          }
+        },
+        "mix": {
+          "0": {
+            "title": "mix vanavond 21:00",
+            "post": "mix op onze server vanavond, nog 6 nodig. {{map}} en wat de vote wint. geen mercs, geen pubstars"
+          },
+          "1": {
+            "title": "PUG-avond donderdag",
+            "post": "wekelijkse pug, captains kiezen, teams staan om 21:00. schrijf je in in het topic"
+          },
+          "2": {
+            "title": "late night mix iemand",
+            "post": "kan niet slapen, server staat aan, {{map}}. kom"
+          },
+          "re": {
+            "0": "+1",
+            "1": "+1 als het geen {{map}} is",
+            "2": "+1, neem mijn broertje mee",
+            "3": "kan niet, morgen school",
+            "4": "vorige mix was een uur lang 4v6, organiseer het beter pls"
+          }
+        },
+        "mapPool": {
+          "0": {
+            "title": "waarom zit {{map}} nog in de pool",
+            "post": "meest ct-sided map ooit gemaakt. haal hem eruit, zet {{map2}} terug"
+          },
+          "1": {
+            "title": "mappool voor volgend seizoen",
+            "post": "admins alsjeblieft, meer {{map2}}, minder {{map}}. we weten allemaal dat dust2 toch elke vote wint"
+          },
+          "2": {
+            "title": "{{map}} is kapot en iedereen weet het",
+            "post": "overal boostspots, één smoke houdt een heel team tegen. wie pickt dit"
+          },
+          "re": {
+            "0": "{{map}} is prima, jullie team kan gewoon niet executen",
+            "1": "{{map2}} is erger en dat weet je",
+            "2": "het hele seizoen dust2, probleem opgelost",
+            "3": "dat veranderen ze nooit, de admins hebben het te druk",
+            "4": "+1 {{map}} eruit",
+            "5": "leer de smokes"
+          }
+        },
+        "lan": {
+          "0": {
+            "title": "LAN-party deze zaterdag",
+            "post": "bij mij op zolder, 12 plekken, neem je eigen pc en een stekkerdoos mee. mama bakt saucijzenbroodjes"
+          },
+          "1": {
+            "title": "gaat er iemand naar de grote LAN volgende maand?",
+            "post": "denk erover om met de clan te gaan. wie sjouwt de CRT's, ik doe het niet nog een keer"
+          },
+          "2": {
+            "title": "toernooi in het gamecafé",
+            "post": "het gamecafé in de stad houdt een 5v5 toernooi, $10 inschrijfgeld, winnaar krijgt een videokaart. wie doet mee"
+          },
+          "re": {
+            "0": "ik neem mijn 19 inch CRT mee, heb twee man nodig om hem te tillen",
+            "1": "saucijzenbroodjes = ik ben erbij",
+            "2": "vorige LAN struikelde iemand in de finale over de switch",
+            "3": "ouders zeiden misschien, dus nee",
+            "4": "op een lan zie je wie er echt goed is"
+          }
+        },
+        "site": {
+          "0": {
+            "title": "[{{tag}}] nieuwe site staat online!",
+            "post": "{{clan}} heeft eindelijk een echte site. nieuws, roster, demo's. teken het gastenboek, flames worden verwijderd"
+          },
+          "1": {
+            "title": "check onze nieuwe layout",
+            "post": "heel het weekend aan de [{{tag}}] site gezeten. flash intro komt binnenkort. laat weten wat je ervan vindt (wees lief)"
+          },
+          "2": {
+            "title": "[{{tag}}] site verhuisd",
+            "post": "andere host, de oude is dood. update je bookmarks en zet ons op je linkspagina"
+          },
+          "re": {
+            "0": "flash intro lol",
+            "1": "site is mooi, maar de muziek begint vanzelf",
+            "2": "gastenboek getekend",
+            "3": "geocities belde",
+            "4": "link ons terug, dan zetten wij jullie erop"
+          }
+        },
+        "sponsor": {
+          "0": {
+            "title": "[{{sTag}}] een sponsor?",
+            "post": "hoorde dat {{sClan}} praat met een pc-winkel hier in de buurt. op z'n minst gratis muismatjes en shirts. lekker hoor"
+          },
+          "1": {
+            "title": "sponsorgerucht",
+            "post": "schijnbaar heeft [{{sTag}}] een hardwaresponsor klaarstaan als ze dit seizoen promoveren. weet iemand meer"
+          },
+          "2": {
+            "title": "hoe kom je eigenlijk aan een sponsor",
+            "post": "[{{sTag}}] heeft er nu zogenaamd een. mail je gewoon bedrijven of hoe werkt dat"
+          },
+          "re": {
+            "0": "het is een kortingsbon van 10%, rustig maar",
+            "1": "gratis headsets telt als sponsor in deze competitie lol",
+            "2": "gun ik ze, hebben ze verdiend",
+            "3": "let op, nu verliezen ze volgende week",
+            "4": "mijn oom heeft een computerwinkel, willen jullie gesponsord worden door een vent die Henk heet"
+          }
+        },
+        "promo": {
+          "0": {
+            "title": "kan [{{usTag}}] promoveren?",
+            "post": "{{us}} ziet er goed uit dit seizoen. halen ze {{up}} of verslikken ze zich in de play-offs?"
+          },
+          "1": {
+            "title": "wie gaat er dit seizoen naar {{up}}",
+            "post": "[{{usTag}}] en {{other}} lijken de favorieten. maakt iemand anders nog kans?"
+          },
+          "2": {
+            "title": "[{{usTag}}] volgend seizoen in {{up}}?",
+            "post": "als ze zo doorgaan zijn ze hier weg. tot in {{up}}"
+          },
+          "re": {
+            "0": "choke. elke keer",
+            "1": "in {{up}} worden ze opgerold, het verschil is enorm",
+            "2": "die zijn echt goed, hun laatste match op hltv gezien",
+            "3": "play-offs zijn een ander verhaal",
+            "4": "promoveer nou maar, dan maakt de rest ook eens kans"
+          }
+        },
+        "trash": {
+          "0": {
+            "title": "[{{usTag}}] volgende week",
+            "post": "gratis winst. zie je op de server, neem zakdoekjes mee"
+          },
+          "1": {
+            "title": "[{{tag}}] vs [{{usTag}}] voorspelling",
+            "post": "{{win}}-3. en die 3 zijn eco rounds die we voor de lol weggeven"
+          },
+          "2": {
+            "title": "{{us}} is overrated",
+            "post": "ze hebben niemand verslagen. eens kijken wat er gebeurt als ze tegen een echt team spelen"
+          },
+          "3": {
+            "title": "zeg het iemand tegen [{{usTag}}]",
+            "post": "jullie serverping is een grap en jullie awper ook. tot volgende week"
+          },
+          "re": {
+            "0": "grote woorden voor een team dat vorige week van een mix verloor",
+            "1": "screenshot dit topic",
+            "2": "en daarom post je niet voor de match",
+            "3": "lol daar gaan we",
+            "4": "[{{usTag}}] leest dit forum niet eens",
+            "5": "popcorn.gif"
+          }
+        },
+        "ringer": {
+          "0": {
+            "title": "[{{fwTag}}] speelde met een illegale invaller",
+            "post": "hun 5e gisteravond stond niet op hun roster. speelt in een hogere divisie, weet iedereen. admins?"
+          },
+          "1": {
+            "title": "illegale invallers in {{league}}?",
+            "post": "[{{fwTag}}] kwam aanzetten met een gast die niemand ooit gezien had en die 30 kills tegen ons maakte. tuurlijk."
+          },
+          "2": {
+            "title": "{{fw}} rostercheck pls",
+            "post": "admins, kunnen jullie checken wie er voor [{{fwTag}}] tegen ons speelde? nieuwe naam, belachelijke aim, “gewoon een vriend”. ok"
+          },
+          "re": {
+            "0": "of jullie hebben gewoon verloren lol",
+            "1": "dat was zijn neef, die is nieuw",
+            "2": "post de demo of hou op met janken",
+            "3": "admins checken toch nooit",
+            "4": "elk team dat jullie verslaat heeft blijkbaar een merc"
+          }
+        },
+        "otherResult": {
+          "0": {
+            "title": "[{{fwTag}}] {{fws}}-{{fls}} [{{flTag}}]",
+            "post": "gg [{{flTag}}] op {{fmap}}. goeie games, bedankt dat jullie op tijd waren"
+          },
+          "1": {
+            "title": "{{fw}} vs {{fl}} op {{fmap}}",
+            "post": "{{fws}}-{{fls}}. onze awper was on fire, demo's komen later op onze site"
+          },
+          "2": {
+            "title": "demo: [{{fwTag}}] vs [{{flTag}}]",
+            "post": "demo staat online, {{fmap}}. een paar van jullie vroegen hoe we onze B-executes doen, alsjeblieft"
+          },
+          "re": {
+            "0": "gg",
+            "1": "gg wp, rematch?",
+            "2": "{{fmap}} is toch kop of munt",
+            "3": "nice, op hltv gezien",
+            "4": "hun eco rounds waren een grap"
+          }
+        },
+        "result": {
+          "title": {
+            "0": "[{{wTag}}] {{ws}}-{{ls}} [{{lTag}}] ({{map}})",
+            "1": "{{w}} vs {{l}}: {{ws}}-{{ls}} op {{map}}",
+            "2": "gg [{{lTag}}] ({{map}})"
+          },
+          "titleNoshow": "[{{lTag}}] niet komen opdagen tegen [{{wTag}}]",
+          "titleForfeit": "[{{lTag}}] geeft op tegen [{{wTag}}]",
+          "win": {
+            "0": "gg [{{lTag}}]. {{star}} was on fire op {{map}}, bedankt voor de games",
+            "1": "{{ws}}-{{ls}}, goeie match. bedankt aan iedereen die keek",
+            "2": "gg wp. {{map}} is nu onze map, sorry not sorry",
+            "3": "goeie games [{{lTag}}], closer dan de score zegt. demo op onze site",
+            "4": "{{star}} carryde, de rest van ons keek alleen. gg"
+          },
+          "draw": {
+            "0": "{{ws}}-{{ls}}, gelijkspel. niemand blij, toch gg",
+            "1": "gelijk op {{map}}. rematch als scrim, wanneer je wil"
+          },
+          "noshow": {
+            "0": "Admin: [{{lTag}}] is niet komen opdagen. Reglementaire winst voor [{{wTag}}]. Regels zijn regels.",
+            "1": "Admin: [{{lTag}}] na 15 minuten niet komen opdagen. [{{wTag}}] krijgt de winst."
+          },
+          "forfeit": {
+            "0": "Admin: [{{lTag}}] heeft de match halverwege verlaten. Dat telt als opgeven, [{{wTag}}] wint.",
+            "1": "Admin: [{{lTag}}] heeft de match niet uitgespeeld. Reglementaire winst voor [{{wTag}}]."
+          },
+          "re": {
+            "winner": {
+              "0": "gg [{{lTag}}]",
+              "1": "ez",
+              "2": "zei toch dat {{map}} van ons was",
+              "3": "{{star}} MVP",
+              "4": "goeie match, jullie entry was irritant lol",
+              "5": "volgende."
+            },
+            "gg": {
+              "0": "gg wp, jullie verdienden het",
+              "1": "gg, in de rematch pakken we jullie",
+              "2": "gg. onze eco rounds kostten ons deze",
+              "3": "gg, {{star}} was niet normaal"
+            },
+            "salty": {
+              "0": "lag. jullie server staat op zolder",
+              "1": "gg denk ik. we speelden met 2 invallers",
+              "2": "de helft van ons zat op 56k, zegt niks",
+              "3": "mooi gecampt",
+              "4": "{{map}} is een grapmap, rematch op een echte map"
+            },
+            "crowd": {
+              "0": "op hltv gekeken, die pistolronde was ziek",
+              "1": "spannend, gg allebei",
+              "2": "lol die score",
+              "3": "demo? wil die clutch zien",
+              "4": "[{{wTag}}] ziet er sterk uit dit seizoen",
+              "5": "waar was deze inzet vorig seizoen"
+            },
+            "streakWon": {
+              "0": "dat is {{streak}} keer op rij winst voor [{{sTag}}]. iemand moet ze stoppen",
+              "1": "[{{sTag}}] wint {{streak}} keer op rij, wie is de volgende",
+              "2": "{{streak}} op rij. zijn ze nu echt goed?"
+            },
+            "streakLost": {
+              "0": "{{streak}} keer op rij verloren voor [{{sTag}}], zwaar seizoen",
+              "1": "[{{sTag}}] kan de laatste tijd geen potje winnen"
+            },
+            "ringer": {
+              "0": "wie is {{star}}? nooit die naam gezien in {{league}}. merc much",
+              "1": "mooie merc",
+              "2": "{{star}} is echt geen smurf uit een hogere divisie hoor, tuurlijk"
+            },
+            "free": {
+              "0": "we stonden om 21:00 stipt op de server. gratis winst dan maar",
+              "1": "20 min gewacht voor niks",
+              "2": "gg no show"
+            },
+            "dispute": {
+              "0": "onze server crashte en we vroegen om een nieuwe datum. check je pm's, admin",
+              "1": "de helft van ons team had stroomuitval, hebben we voor de match gepost",
+              "2": "ze wilden geen 5 minuten wachten. stijlvol"
+            },
+            "sorry": {
+              "0": "sorry jongens, kregen geen 5 man bij elkaar. rematch als scrim?",
+              "1": "onze fout. gebeurt niet meer",
+              "2": "real life zat in de weg, sorry [{{wTag}}]"
+            },
+            "admin": {
+              "0": "Admin: De reglementaire uitslag blijft staan. Verzoeken om te verplaatsen moeten 24 uur van tevoren binnen zijn, dat staat in de regels.",
+              "1": "Admin: Gesloten. Ga verder via PM."
+            }
+          }
+        },
+        "roster": {
+          "join": {
+            "0": {
+              "title": "[{{usTag}}] verwelkomt {{name}}",
+              "post": "heet {{name}} welkom bij {{us}}. tryouts gingen goed, eerste match volgende week"
+            },
+            "1": {
+              "title": "rosterupdate: {{name}} komt bij [{{usTag}}]",
+              "post": "{{name}} is binnen. we zochten iemand die praat op vent, nu hebben we iemand die nooit stopt"
+            },
+            "2": {
+              "title": "nieuw lid",
+              "post": "[{{usTag}}] heeft {{name}} binnengehaald. scrims welkom"
+            }
+          },
+          "leave": {
+            "0": {
+              "title": "{{name}} verlaat [{{usTag}}]",
+              "post": "{{name}} is niet meer bij ons. geen drama, succes daarbuiten"
+            },
+            "1": {
+              "title": "rosterwijziging",
+              "post": "{{name}} en [{{usTag}}] gaan elk hun eigen weg. we kijken naar een vervanger"
+            }
+          },
+          "newClan": {
+            "0": {
+              "title": "nieuwe clan: {{us}} [{{usTag}}]",
+              "post": "hoi allemaal, we zijn nieuw in {{league}}: {{names}}. we scrimmen bijna elke avond, add ons op irc"
+            },
+            "1": {
+              "title": "[{{usTag}}] is er",
+              "post": "{{us}} is net opgericht. roster: {{names}}. doe rustig aan met ons (niet doen)"
+            }
+          },
+          "re": {
+            "join": {
+              "0": "welkom",
+              "1": "goeie aanwinst",
+              "2": "gl dit seizoen",
+              "3": "wie? nooit van gehoord"
+            },
+            "leave": {
+              "0": "rip",
+              "1": "waar ga je heen?",
+              "2": "zag het aankomen"
+            },
+            "newClan": {
+              "0": "welkom in {{league}}",
+              "1": "scrim ons eens",
+              "2": "weer een nieuwe clan, cool. zie jullie op de server"
+            }
+          }
+        },
+        "signups": {
+          "0": {
+            "title": "{{league}}: nieuw seizoensschema staat online",
+            "post": "Het schema staat online. MR{{mr}}, 5v5, wie na 15 minuten niet is komen opdagen verliest reglementair, demo's op aanvraag. glhf allemaal"
+          },
+          "1": {
+            "title": "{{league}}: het seizoen begint nu",
+            "post": "Het programma staat online. Matchservers moeten een HLTV-slot hebben. Lees eerst het regeltopic voordat je vragen stelt, alsjeblieft."
+          },
+          "2": {
+            "title": "seizoensregels + schema",
+            "post": "Zelfde regels als vorig seizoen: MR{{mr}}, mes om de kant, ff aan, geen scripts. Meld uitslagen in dit forum."
+          },
+          "re": {
+            "0": "glhf allemaal",
+            "1": "mogen we midden in het seizoen onze tag veranderen?",
+            "2": "wanneer beginnen de play-offs",
+            "3": "{{map}} in week 1, nice",
+            "4": "wie runt er nog een clan van vorig seizoen lol"
+          }
+        }
       }
     },
     "news": {
