@@ -12,6 +12,16 @@
  "description": "Paintball Elimination: paint-ball guns, one hit and you're out until your killer is; sprint with right-click",
  "installable": true,
  "vendor": "mods/paintball",
+ "maps": [
+  {
+   "mod": 97085,
+   "file": 397160,
+   "maps": [
+    "cspaintball1",
+    "cspaintball2"
+   ]
+  }
+ ],
  "compile": [
   {
    "src": "paintball/pb_gameplay.sma",
