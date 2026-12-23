@@ -450,6 +450,10 @@
       "22": "Muzică liniștită din jocuri video"
     },
     "failed": "Postul ăsta nu răspunde. Încearcă altul.",
+    "failedCodecLinux": "Postul ăsta nu merge: radioul MP3 și AAC are nevoie de pluginurile GStreamer. Instalează-le (pe Ubuntu sau Debian: gstreamer1.0-plugins-good și gstreamer1.0-libav), apoi repornește Loner-Strike.",
+    "failedCodec": "Calculatorul ăsta nu poate reda streamul acestui post. Încearcă altul.",
+    "failedWindows": "Postul ăsta nu s-a conectat. Pe Windows radioul trece prin Microsoft Edge WebView2 (msedgewebview2.exe), nu prin Loner-Strike însuși: dacă firewallul tău permite doar Loner-Strike, permite și msedgewebview2.exe.",
+    "failedNetwork": "Postul ăsta nu s-a conectat. Verifică conexiunea la internet și firewallul sau încearcă alt post.",
     "title": "Radio",
     "playing": "Se ascultă {{name}}",
     "heading": "Radio Loner-Strike",

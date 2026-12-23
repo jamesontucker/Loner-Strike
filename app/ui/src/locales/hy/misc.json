@@ -441,6 +441,10 @@
       "22": "Հանգիստ տեսախաղային երաժշտություն"
     },
     "failed": "Այս կայանը չի պատասխանում։ Փորձիր մեկ ուրիշը։",
+    "failedCodecLinux": "Այս կայանը չի նվագում․ MP3 և AAC ռադիոյի համար պետք են GStreamer-ի պլագինները։ Տեղադրիր դրանք (Ubuntu-ում կամ Debian-ում՝ gstreamer1.0-plugins-good և gstreamer1.0-libav), հետո վերագործարկիր Loner-Strike-ը։",
+    "failedCodec": "Այս համակարգիչը չի կարող նվագել այս կայանի հոսքը։ Փորձիր մեկ ուրիշը։",
+    "failedWindows": "Այս կայանը չմիացավ։ Windows-ում ռադիոն անցնում է Microsoft Edge WebView2-ով (msedgewebview2.exe), ոչ թե բուն Loner-Strike-ով․ եթե քո firewall-ը թույլ է տալիս միայն Loner-Strike-ը, թույլատրիր նաև msedgewebview2.exe-ն։",
+    "failedNetwork": "Այս կայանը չմիացավ։ Ստուգիր ինտերնետ կապը և firewall-ը, կամ փորձիր այլ կայան։",
     "title": "Ռադիո",
     "playing": "Հնչում է՝ {{name}}",
     "heading": "Loner-Strike ռադիո",

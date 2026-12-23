@@ -441,6 +441,10 @@
       "22": "Lugn spelmusik"
     },
     "failed": "Den här kanalen svarar inte. Prova en annan.",
+    "failedCodecLinux": "Den här kanalen spelar inte: MP3- och AAC-radio behöver GStreamers plugins. Installera dem (på Ubuntu eller Debian: gstreamer1.0-plugins-good och gstreamer1.0-libav) och starta sedan om Loner-Strike.",
+    "failedCodec": "Den här datorn kan inte spela den här kanalens ström. Prova en annan.",
+    "failedWindows": "Den här kanalen anslöt inte. På Windows går radion genom Microsoft Edge WebView2 (msedgewebview2.exe), inte genom Loner-Strike självt: om din brandvägg bara tillåter Loner-Strike, tillåt msedgewebview2.exe också.",
+    "failedNetwork": "Den här kanalen anslöt inte. Kolla din internetanslutning och brandvägg, eller prova en annan kanal.",
     "title": "Radio",
     "playing": "Spelar {{name}}",
     "heading": "Loner-Strike-radio",

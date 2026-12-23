@@ -441,6 +441,10 @@
       "22": "Nyugodt videojáték-zene"
     },
     "failed": "Ez az adó nem válaszol. Próbálj másikat.",
+    "failedCodecLinux": "Ez az adó nem szól: az MP3- és AAC-rádióhoz a GStreamer bővítményei kellenek. Telepítsd őket (Ubuntun vagy Debianon: gstreamer1.0-plugins-good és gstreamer1.0-libav), aztán indítsd újra a Loner-Strike-ot.",
+    "failedCodec": "Ez a számítógép nem tudja lejátszani ennek az adónak a streamjét. Próbálj másikat.",
+    "failedWindows": "Ez az adó nem kapcsolódott. Windowson a rádió a Microsoft Edge WebView2-n (msedgewebview2.exe) keresztül megy, nem magán a Loner-Strike-on: ha a tűzfalad csak a Loner-Strike-ot engedi, engedd az msedgewebview2.exe-t is.",
+    "failedNetwork": "Ez az adó nem kapcsolódott. Nézd meg az internetkapcsolatot és a tűzfalat, vagy próbálj másik adót.",
     "title": "Rádió",
     "playing": "Most szól: {{name}}",
     "heading": "Loner-Strike rádió",

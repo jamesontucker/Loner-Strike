@@ -441,6 +441,10 @@
       "22": "Rauhallista pelimusiikkia"
     },
     "failed": "Tämä kanava ei vastaa. Kokeile toista.",
+    "failedCodecLinux": "Tämä kanava ei soi: MP3- ja AAC-radio tarvitsee GStreamerin lisäosat. Asenna ne (Ubuntussa tai Debianissa: gstreamer1.0-plugins-good ja gstreamer1.0-libav) ja käynnistä sitten Loner-Strike uudelleen.",
+    "failedCodec": "Tämä tietokone ei pysty toistamaan tämän kanavan lähetystä. Kokeile toista.",
+    "failedWindows": "Tämä kanava ei yhdistänyt. Windowsissa radio kulkee Microsoft Edge WebView2:n (msedgewebview2.exe) kautta, ei Loner-Striken itsensä: jos palomuurisi sallii vain Loner-Striken, salli myös msedgewebview2.exe.",
+    "failedNetwork": "Tämä kanava ei yhdistänyt. Tarkista internetyhteys ja palomuuri tai kokeile toista kanavaa.",
     "title": "Radio",
     "playing": "Soi: {{name}}",
     "heading": "Loner-Strike-radio",

@@ -450,6 +450,10 @@
       "22": "Pokojná hudba z videohier"
     },
     "failed": "Táto stanica neodpovedá. Skús inú.",
+    "failedCodecLinux": "Táto stanica nehrá: rádio v MP3 a AAC potrebuje pluginy GStreamera. Nainštaluj ich (na Ubuntu alebo Debiane: gstreamer1.0-plugins-good a gstreamer1.0-libav) a potom Loner-Strike reštartuj.",
+    "failedCodec": "Tento počítač nevie prehrať stream tejto stanice. Skús inú.",
+    "failedWindows": "Táto stanica sa nepripojila. Vo Windows ide rádio cez Microsoft Edge WebView2 (msedgewebview2.exe), nie cez samotný Loner-Strike: ak tvoj firewall povoľuje len Loner-Strike, povoľ aj msedgewebview2.exe.",
+    "failedNetwork": "Táto stanica sa nepripojila. Skontroluj pripojenie na internet a firewall, alebo skús inú stanicu.",
     "title": "Rádio",
     "playing": "Hrá: {{name}}",
     "heading": "Rádio Loner-Strike",

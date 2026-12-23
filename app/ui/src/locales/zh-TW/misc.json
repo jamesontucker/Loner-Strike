@@ -432,6 +432,10 @@
       "22": "平靜的遊戲音樂"
     },
     "failed": "這個電台沒有回應，換一個試試。",
+    "failedCodecLinux": "這個電台放不出來：MP3 和 AAC 電台需要 GStreamer 的外掛。請先安裝（Ubuntu 或 Debian 上是 gstreamer1.0-plugins-good 和 gstreamer1.0-libav），再重新啟動 Loner-Strike。",
+    "failedCodec": "這台電腦無法播放這個電台的串流，換一個試試。",
+    "failedWindows": "這個電台沒有連上。在 Windows 上，電台是透過 Microsoft Edge WebView2（msedgewebview2.exe）播放的，不是 Loner-Strike 本身：如果你的防火牆只允許 Loner-Strike，也要允許 msedgewebview2.exe。",
+    "failedNetwork": "這個電台沒有連上。檢查一下網路連線和防火牆，或換一個電台。",
     "title": "電台",
     "playing": "正在播放 {{name}}",
     "heading": "Loner-Strike 電台",

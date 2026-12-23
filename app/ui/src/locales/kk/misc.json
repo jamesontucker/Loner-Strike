@@ -441,6 +441,10 @@
       "22": "Тыныш ойын музыкасы"
     },
     "failed": "Бұл станция жауап бермей тұр. Басқасын таңда.",
+    "failedCodecLinux": "Бұл станция ойнамайды: MP3 және AAC радиосына GStreamer плагиндері керек. Оларды орнат (Ubuntu не Debian-да: gstreamer1.0-plugins-good және gstreamer1.0-libav), содан соң Loner-Strike-ты қайта іске қос.",
+    "failedCodec": "Бұл компьютер бұл станцияның ағынын ойната алмайды. Басқасын таңда.",
+    "failedWindows": "Бұл станция қосылмады. Windows-та радио Loner-Strike-тың өзі арқылы емес, Microsoft Edge WebView2 (msedgewebview2.exe) арқылы келеді: брандмауэрің тек Loner-Strike-қа рұқсат берсе, msedgewebview2.exe-ге де рұқсат бер.",
+    "failedNetwork": "Бұл станция қосылмады. Интернет байланысың мен брандмауэрді тексер немесе басқа станцияны таңда.",
     "title": "Радио",
     "playing": "Ойнап тұр: {{name}}",
     "heading": "Loner-Strike радиосы",

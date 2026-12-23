@@ -432,6 +432,10 @@
       "22": "Musik video game yang tenang"
     },
     "failed": "Stasiun ini tidak merespons. Coba yang lain.",
+    "failedCodecLinux": "Stasiun ini tidak bisa diputar: radio MP3 dan AAC butuh plugin GStreamer. Pasang dulu (di Ubuntu atau Debian: gstreamer1.0-plugins-good dan gstreamer1.0-libav), lalu mulai ulang Loner-Strike.",
+    "failedCodec": "Komputer ini tidak bisa memutar siaran stasiun ini. Coba yang lain.",
+    "failedWindows": "Stasiun ini tidak tersambung. Di Windows, radio berjalan lewat Microsoft Edge WebView2 (msedgewebview2.exe), bukan lewat Loner-Strike sendiri: kalau firewall kamu hanya mengizinkan Loner-Strike, izinkan juga msedgewebview2.exe.",
+    "failedNetwork": "Stasiun ini tidak tersambung. Cek koneksi internet dan firewall, atau coba stasiun lain.",
     "title": "Radio",
     "playing": "Memutar {{name}}",
     "heading": "Radio Loner-Strike",

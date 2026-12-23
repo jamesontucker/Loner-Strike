@@ -450,6 +450,10 @@
       "22": "Mirna glazba iz videoigara"
     },
     "failed": "Ova stanica ne odgovara. Probaj drugu.",
+    "failedCodecLinux": "Ova stanica ne svira: radiju u MP3 i AAC formatu trebaju GStreamerovi dodaci. Instaliraj ih (na Ubuntuu ili Debianu: gstreamer1.0-plugins-good i gstreamer1.0-libav), pa ponovno pokreni Loner-Strike.",
+    "failedCodec": "Ovo računalo ne može pustiti stream ove stanice. Probaj drugu.",
+    "failedWindows": "Ova stanica se nije spojila. Na Windowsima radio ide preko Microsoft Edge WebView2 (msedgewebview2.exe), a ne preko samog Loner-Strikea: ako tvoj vatrozid dopušta samo Loner-Strike, dopusti i msedgewebview2.exe.",
+    "failedNetwork": "Ova stanica se nije spojila. Provjeri internetsku vezu i vatrozid ili probaj drugu stanicu.",
     "title": "Radio",
     "playing": "Svira: {{name}}",
     "heading": "Loner-Strike radio",

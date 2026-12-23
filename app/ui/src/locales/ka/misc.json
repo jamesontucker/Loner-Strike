@@ -441,6 +441,10 @@
       "22": "მშვიდი ვიდეოთამაშების მუსიკა"
     },
     "failed": "ეს სადგური არ პასუხობს. სცადე სხვა.",
+    "failedCodecLinux": "ეს სადგური არ უკრავს: MP3 და AAC რადიოს GStreamer-ის პლაგინები სჭირდება. დააყენე ისინი (Ubuntu-ზე ან Debian-ზე: gstreamer1.0-plugins-good და gstreamer1.0-libav), მერე Loner-Strike ხელახლა გაუშვი.",
+    "failedCodec": "ეს კომპიუტერი ამ სადგურის ნაკადს ვერ უკრავს. სცადე სხვა.",
+    "failedWindows": "ეს სადგური ვერ დაუკავშირდა. Windows-ზე რადიო Microsoft Edge WebView2-ით (msedgewebview2.exe) მოდის და არა თვითონ Loner-Strike-ით: თუ შენი firewall მხოლოდ Loner-Strike-ს უშვებს, msedgewebview2.exe-საც მიეცი ნება.",
+    "failedNetwork": "ეს სადგური ვერ დაუკავშირდა. შეამოწმე ინტერნეტ კავშირი და firewall, ან სცადე სხვა სადგური.",
     "title": "რადიო",
     "playing": "უკრავს: {{name}}",
     "heading": "Loner-Strike რადიო",

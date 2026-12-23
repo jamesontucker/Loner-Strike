@@ -105,7 +105,19 @@ async function nowPlaying(s: Station, signal: AbortSignal): Promise<string> {
   const main = sources.find((x: { listenurl?: string }) => x.listenurl?.endsWith(s.mount ?? "/stream")) ?? sources[0];
   return String(main?.title ?? "").trim();
 }
-const failed = () => tr("misc:radio.failed");
+/** Why a station didn't play, from the audio element's MediaError code. 4 (no source it can play):
+ *  on Linux the WebKitGTK player has no MP3/AAC decoder without GStreamer's plugins; on Windows
+ *  WebView2 plays both, so there it's a stream that never arrived (as 2, the network). On
+ *  Windows the stream is fetched by the WebView2 process (msedgewebview2.exe), which a firewall
+ *  rule for Loner-Strike alone doesn't cover. Anything else: the plain message. */
+const failed = (code = 0) => {
+  const ua = typeof navigator === "undefined" ? "" : navigator.userAgent;
+  const linux = /Linux/.test(ua) && !/Android/.test(ua);
+  if (/Windows/.test(ua) && (code === 2 || code === 4)) return tr("misc:radio.failedWindows");
+  if (code === 4) return tr(linux ? "misc:radio.failedCodecLinux" : "misc:radio.failedCodec");
+  if (code === 2) return tr("misc:radio.failedNetwork");
+  return tr("misc:radio.failed");
+};
 /** A station's description in the current language (by its place in the list). */
 const desc = (i: number) => tr(`misc:radio.desc.${i}`);
 
@@ -162,6 +174,8 @@ export function RadioButton() {
 export function Radio() {
   const [at, setAt] = useState(savedStation);
   const [state, setState] = useState<State>("stopped");
+  // (the last failure's MediaError code, for failed())
+  const [errCode, setErrCode] = useState(0);
   const [seconds, setSeconds] = useState(0);
   const [vol, setVol] = useState(() => {
     const v = Number(keep.get("ls-radio-volume") ?? "70");
@@ -212,7 +226,9 @@ export function Radio() {
     a.removeAttribute("src");
     a.load();
   }, []);
-  const fail = useCallback(() => {
+  const fail = useCallback((code = 0) => {
+    // (read before disconnect: dropping the source clears the element's error)
+    setErrCode(code);
     disconnect();
     set("error");
   }, [disconnect]);
@@ -225,7 +241,7 @@ export function Radio() {
     let last = 0;
     let stuck = 0;
     a.src = STATIONS[index].stream;
-    a.play().catch((e: DOMException) => { if (e.name !== "AbortError" && stateRef.current === "connecting") fail(); });
+    a.play().catch((e: DOMException) => { if (e.name !== "AbortError" && stateRef.current === "connecting") fail(a.error?.code ?? (e.name === "NotSupportedError" ? 4 : 0)); });
     // once a second: the clock, and give up if the stream hasn't moved for 15 s
     tick.current = window.setInterval(() => {
       if (a.currentTime > last) { last = a.currentTime; stuck = 0; } else stuck++;
@@ -267,7 +283,7 @@ export function Radio() {
     if (!a) return;
     const onPlaying = () => { if (stateRef.current === "connecting") set("playing"); };
     const onWaiting = () => { if (stateRef.current === "playing") set("connecting"); };
-    const onError = () => { if (stateRef.current === "playing" || stateRef.current === "connecting") fail(); };
+    const onError = () => { if (stateRef.current === "playing" || stateRef.current === "connecting") fail(a.error?.code ?? 0); };
     a.addEventListener("playing", onPlaying);
     a.addEventListener("waiting", onWaiting);
     a.addEventListener("error", onError);
@@ -339,7 +355,7 @@ export function Radio() {
   }, [state, station]);
 
   // Title marquee: scrolls only when it doesn't fit, and never with reduced motion
-  const title = state === "error" ? failed() : track ? `${at + 1}. ${station.name} · ${track}` : `${at + 1}. ${station.name} · ${desc(at)}`;
+  const title = state === "error" ? failed(errCode) : track ? `${at + 1}. ${station.name} · ${track}` : `${at + 1}. ${station.name} · ${desc(at)}`;
   const [scroll, setScroll] = useState(false);
   useEffect(() => {
     const box = titleRef.current;

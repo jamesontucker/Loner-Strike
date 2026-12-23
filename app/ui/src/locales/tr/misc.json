@@ -432,6 +432,10 @@
       "22": "Sakin video oyunu müzikleri"
     },
     "failed": "Bu istasyon cevap vermiyor. Başka birini dene.",
+    "failedCodecLinux": "Bu istasyon çalmıyor: MP3 ve AAC radyo için GStreamer eklentileri gerekiyor. Onları kur (Ubuntu veya Debian'da: gstreamer1.0-plugins-good ve gstreamer1.0-libav), sonra Loner-Strike'ı yeniden başlat.",
+    "failedCodec": "Bu bilgisayar bu istasyonun yayınını çalamıyor. Başka birini dene.",
+    "failedWindows": "Bu istasyon bağlanmadı. Windows'ta radyo Loner-Strike'ın kendisinden değil, Microsoft Edge WebView2 (msedgewebview2.exe) üzerinden gelir: güvenlik duvarın yalnızca Loner-Strike'a izin veriyorsa msedgewebview2.exe'ye de izin ver.",
+    "failedNetwork": "Bu istasyon bağlanmadı. İnternet bağlantını ve güvenlik duvarını kontrol et ya da başka bir istasyon dene.",
     "title": "Radyo",
     "playing": "Çalıyor: {{name}}",
     "heading": "Loner-Strike radyosu",

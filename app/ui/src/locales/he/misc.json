@@ -450,6 +450,10 @@
       "22": "מוזיקת משחקי וידאו רגועה"
     },
     "failed": "התחנה הזאת לא עונה. אפשר לנסות אחרת.",
+    "failedCodecLinux": "התחנה הזאת לא מתנגנת: רדיו MP3 ו-AAC צריך את התוספים של GStreamer. אפשר להתקין אותם (ב-Ubuntu או ב-Debian: gstreamer1.0-plugins-good ו-gstreamer1.0-libav) ואז להפעיל מחדש את Loner-Strike.",
+    "failedCodec": "המחשב הזה לא יכול לנגן את השידור של התחנה הזאת. אפשר לנסות אחרת.",
+    "failedWindows": "התחנה הזאת לא התחברה. ב-Windows הרדיו עובר דרך Microsoft Edge WebView2 (msedgewebview2.exe) ולא דרך Loner-Strike עצמו: אם חומת האש מאפשרת רק את Loner-Strike, צריך לאפשר גם את msedgewebview2.exe.",
+    "failedNetwork": "התחנה הזאת לא התחברה. כדאי לבדוק את החיבור לאינטרנט ואת חומת האש, או לנסות תחנה אחרת.",
     "title": "רדיו",
     "playing": "מתנגן: {{name}}",
     "heading": "הרדיו של Loner-Strike",

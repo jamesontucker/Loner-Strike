@@ -441,6 +441,10 @@
       "22": "Kalmadong video game music"
     },
     "failed": "Hindi sumasagot ang istasyong ito. Subukan ang iba.",
+    "failedCodecLinux": "Hindi tumutugtog ang istasyong ito: kailangan ng MP3 at AAC na radyo ang mga plugin ng GStreamer. I-install ang mga ito (sa Ubuntu o Debian: gstreamer1.0-plugins-good at gstreamer1.0-libav), saka i-restart ang Loner-Strike.",
+    "failedCodec": "Hindi kayang patugtugin ng computer na ito ang stream ng istasyong ito. Subukan ang iba.",
+    "failedWindows": "Hindi kumonekta ang istasyong ito. Sa Windows, dumadaan ang radyo sa Microsoft Edge WebView2 (msedgewebview2.exe), hindi sa Loner-Strike mismo: kung Loner-Strike lang ang pinapayagan ng firewall mo, payagan din ang msedgewebview2.exe.",
+    "failedNetwork": "Hindi kumonekta ang istasyong ito. Tingnan ang internet connection at firewall mo, o subukan ang ibang istasyon.",
     "title": "Radyo",
     "playing": "Pinapatugtog ang {{name}}",
     "heading": "Radyo ng Loner-Strike",

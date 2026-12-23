@@ -450,6 +450,10 @@
       "22": "Mierīga videospēļu mūzika"
     },
     "failed": "Šī stacija neatbild. Pamēģini citu.",
+    "failedCodecLinux": "Šī stacija neskan: MP3 un AAC radio vajag GStreamer spraudņus. Uzstādi tos (Ubuntu vai Debian: gstreamer1.0-plugins-good un gstreamer1.0-libav) un pēc tam restartē Loner-Strike.",
+    "failedCodec": "Šis dators nevar atskaņot šīs stacijas straumi. Pamēģini citu.",
+    "failedWindows": "Šī stacija nepieslēdzās. Windows radio iet caur Microsoft Edge WebView2 (msedgewebview2.exe), nevis caur pašu Loner-Strike: ja tavs ugunsmūris atļauj tikai Loner-Strike, atļauj arī msedgewebview2.exe.",
+    "failedNetwork": "Šī stacija nepieslēdzās. Pārbaudi interneta savienojumu un ugunsmūri vai pamēģini citu staciju.",
     "title": "Radio",
     "playing": "Skan {{name}}",
     "heading": "Loner-Strike radio",

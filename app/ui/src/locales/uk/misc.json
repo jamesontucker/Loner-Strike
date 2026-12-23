@@ -459,6 +459,10 @@
       "22": "Спокійна музика з відеоігор"
     },
     "failed": "Ця станція не відповідає. Спробуй іншу.",
+    "failedCodecLinux": "Ця станція не грає: для радіо в MP3 і AAC потрібні плагіни GStreamer. Встанови їх (в Ubuntu чи Debian: gstreamer1.0-plugins-good і gstreamer1.0-libav), потім перезапусти Loner-Strike.",
+    "failedCodec": "Цей комп'ютер не може відтворити потік цієї станції. Спробуй іншу.",
+    "failedWindows": "Ця станція не під'єдналася. У Windows радіо йде через Microsoft Edge WebView2 (msedgewebview2.exe), а не через сам Loner-Strike: якщо твій брандмауер пропускає лише Loner-Strike, дозволь і msedgewebview2.exe.",
+    "failedNetwork": "Ця станція не під'єдналася. Перевір з'єднання з інтернетом і брандмауер або спробуй іншу станцію.",
     "title": "Радіо",
     "playing": "Грає {{name}}",
     "heading": "Радіо Loner-Strike",

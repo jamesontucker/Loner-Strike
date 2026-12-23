@@ -450,6 +450,10 @@
       "22": "Rami vaizdo žaidimų muzika"
     },
     "failed": "Ši stotis neatsako. Pabandyk kitą.",
+    "failedCodecLinux": "Ši stotis negroja: MP3 ir AAC radijui reikia GStreamer papildinių. Įdiek juos (Ubuntu ar Debian: gstreamer1.0-plugins-good ir gstreamer1.0-libav), tada iš naujo paleisk Loner-Strike.",
+    "failedCodec": "Šis kompiuteris negali groti šios stoties srauto. Pabandyk kitą.",
+    "failedWindows": "Ši stotis neprisijungė. Windows sistemoje radijas eina per Microsoft Edge WebView2 (msedgewebview2.exe), o ne per patį Loner-Strike: jei tavo ugniasienė leidžia tik Loner-Strike, leisk ir msedgewebview2.exe.",
+    "failedNetwork": "Ši stotis neprisijungė. Patikrink interneto ryšį ir ugniasienę arba pabandyk kitą stotį.",
     "title": "Radijas",
     "playing": "Groja: {{name}}",
     "heading": "Loner-Strike radijas",

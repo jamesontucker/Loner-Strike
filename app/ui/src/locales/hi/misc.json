@@ -441,6 +441,10 @@
       "22": "शांत वीडियो गेम म्यूज़िक"
     },
     "failed": "यह स्टेशन जवाब नहीं दे रहा। कोई दूसरा आज़माएँ।",
+    "failedCodecLinux": "यह स्टेशन नहीं चल रहा: MP3 और AAC रेडियो के लिए GStreamer के प्लगइन चाहिए। उन्हें इंस्टॉल करें (Ubuntu या Debian पर: gstreamer1.0-plugins-good और gstreamer1.0-libav), फिर Loner-Strike को रीस्टार्ट करें।",
+    "failedCodec": "यह कंप्यूटर इस स्टेशन की स्ट्रीम नहीं चला सकता। कोई दूसरा आज़माएँ।",
+    "failedWindows": "यह स्टेशन कनेक्ट नहीं हुआ। Windows पर रेडियो Loner-Strike से नहीं, बल्कि Microsoft Edge WebView2 (msedgewebview2.exe) से चलता है: अगर आपका फ़ायरवॉल सिर्फ़ Loner-Strike को अनुमति देता है, तो msedgewebview2.exe को भी अनुमति दें।",
+    "failedNetwork": "यह स्टेशन कनेक्ट नहीं हुआ। अपना इंटरनेट कनेक्शन और फ़ायरवॉल जाँचें, या कोई दूसरा स्टेशन आज़माएँ।",
     "title": "रेडियो",
     "playing": "चल रहा है: {{name}}",
     "heading": "Loner-Strike रेडियो",

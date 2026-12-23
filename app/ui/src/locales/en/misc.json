@@ -454,6 +454,10 @@
       "22": "Calm video game music"
     },
     "failed": "This station isn't answering. Try another.",
+    "failedCodecLinux": "This station won't play: MP3 and AAC radio needs GStreamer's plugins. Install them (on Ubuntu or Debian: gstreamer1.0-plugins-good and gstreamer1.0-libav), then restart Loner-Strike.",
+    "failedCodec": "This computer can't play this station's stream. Try another.",
+    "failedWindows": "This station didn't connect. On Windows the radio streams through Microsoft Edge WebView2 (msedgewebview2.exe), not Loner-Strike itself: if your firewall only allows Loner-Strike, allow msedgewebview2.exe too.",
+    "failedNetwork": "This station didn't connect. Check your internet connection and firewall, or try another station.",
     "title": "Radio",
     "playing": "Playing {{name}}",
     "heading": "Loner-Strike radio",
