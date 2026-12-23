@@ -1571,7 +1571,7 @@ async fn tools_new_in_1_2_0() {
     let kinds: std::collections::HashMap<&str, catalog::Kind> = catalog::specs().iter().map(|s| (s.name, s.kind)).collect();
     use catalog::Kind::*;
     for (n, k) in [
-        ("hints_read", Read), ("hints_save", Risky), ("hints_import", Risky), ("tactics_read", Read), ("tactics_save", Risky), ("balance_start", Risky), ("balance_reports", Read),
+        ("hints_read", Read), ("hints_save", Risky), ("hints_import", Risky), ("tactics_read", Read), ("tactics_save", Risky), ("tactics_builtin", Read), ("balance_start", Risky), ("balance_reports", Read),
         ("demo_clip", Risky), ("demo_clip_status", Read), ("settings_list", Read), ("settings_set", Change),
     ] {
         assert_eq!(kinds.get(n), Some(&k), "{n}");
@@ -2966,6 +2966,23 @@ fn bot_style_note_says_which_styles_run_the_era_playbooks() {
     }
     let pub_note = n.split("; ").find(|p| p.starts_with("1 Pub")).unwrap();
     assert!(!pub_note.contains("era playbooks") && !pub_note.contains("era plays"), "{pub_note}");
+}
+
+/// The built-in playbooks (tacbuiltin-200): a read through the Tactics route, an app_call read too, and the
+/// rule said exactly (both sides off once the person's file has plans)
+#[tokio::test]
+async fn tactics_builtin_reads_the_built_in_playbook() {
+    let off = t(false, true, false, 0);
+    let _ = call_tool(&off, "tactics_builtin", json!({"map": "de_dust2", "version": "main"})).await;
+    assert!(off.calls.lock().unwrap().iter().any(|c| c.starts_with("GET /api/tools/tactics/de_dust2/builtin?version=main")), "{:?}", off.calls.lock().unwrap());
+    let r = call_tool(&off, "tactics_builtin", json!({"map": "de_dust2", "version": "all of them"})).await;
+    assert_eq!(r["isError"], true);
+    assert!(matches!(routes::policy("GET", "/api/tools/tactics/de_dust2/builtin", &json!({})), routes::Policy::Read));
+    let d = crate::mcp::tactics_tools::specs().into_iter().find(|s| s.name == "tactics_builtin").unwrap().description;
+    for w in ["BOTH sides", "Locked in (5)", "Gods (7)", "Matchmaking (2)", "LAN party (9)", "plain bots", "Career", "follow-ups"] {
+        assert!(d.contains(w), "tactics_builtin should say {w}");
+    }
+    assert!(routes::area_of("/api/tools/tactics").contains(":map/builtin"));
 }
 
 #[test]

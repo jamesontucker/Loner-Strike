@@ -70,7 +70,7 @@ together, as shipped (2026-12-12, PC, c10 brain, 10 bots, timescale 2, 40-minute
 beside the map as `maps/<map>.mode.lsp` (core-configs, in the core's hash, so updates bring new versions); gm_tactics
 sets `bot_ls_plans_fallback mode` on a map that has one, and the brain plays it only when there's no `maps/<map>.lsp`:
 a person's own Tactics for the map always win (making plans for the map in Tactics replaces the book; deleting them
-brings it back). As with the era playbooks, the Tactics page doesn't show the book itself.
+brings it back). The Tactics page shows the built-in book read-only (Built in, below).
 
 A plan with no `modes` is for normal rounds (Classic, Match, War3, SuperHero, Pistols, Deagle, AWP, Scoutz, and
 Studio modes) with a bomb or hostages to play for. A mode that plays its own way uses only plans that name it, as posts: the mode's own
@@ -409,6 +409,16 @@ you're at the new spot), or you're dead. `gm_trail_until` (0 by default) caps it
   plan `{name, side, opts{}, groups[], finish[], otherwise, lines[]}`, group `{name, count, opts{}, who, stops[], post[], lines[]}`,
   stop `{at:[x,y,z], opts{}}`, book `{side, order, lines:[{slot, plan}]}`, throw `{name, opts{id,kind,...}}`. `opts` holds the
   settings above as text; send back ones you don't know, and `lines`, as they came.
+- GET `.../builtin[?version=pro|main]` (read-only; MCP `tactics_builtin`): the map's built-in book. `{kind: era|mode|none,
+  sides:{t,ct} (shipped: era.rs PROVEN), versions:{pro,main:{plans,books}}, installed, of (a CZ map's 1.6 map), mode:{plans,books},
+  style (gm_botstyle the next game starts with), playing: pro (5 Locked in, 7 Gods) | main (2 Matchmaking, 9 LAN party) | none
+  (any other style) | mode, plansOff (bot_ls_plans 0), own}`. `own`: maps/<map>.lsp has a `plan` or `book` line (the brain's
+  HasPlans), of EITHER side: the brain then reads only that file and the book is off for both sides on that map (a side with
+  none of the person's plans plays as plain bots); a file with only saved throws keeps the book on. Career is per side instead
+  (career/mod.rs plan_files_why: your clan plays your plans for a side that has some, else its era book at its division).
+  The page's Built in list (Plans tab, per side, by round type) shows them read-only; "Copy to my plans" adds a plan with
+  its follow-ups (finish, else, `if` names) and, when the side's playbook is in use or the side has no plans yet, its book
+  lines; "Copy all" the side's whole book. Nothing is saved until Save.
 - POST `.../save` `{plans, books, delete_throws:["3"], rename_throws:{"1":"New name"}}`: the throws on disk are kept but for those
   (plans use a throw by its id, so a renamed one stays in them; an id that's gone is passed over).
 - templates (tactics/templates.json): stops name a place for the editor to fill in: `spawn`, `site`, `othersite`, `near` (a way
