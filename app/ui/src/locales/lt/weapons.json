@@ -627,7 +627,7 @@
     "secondary": "dešinysis mygtukas (vietoj priartinimo)",
     "reload": "vietoj užtaisymo, kai apkaba ne tuščia",
     "held": "dešimt kartų per sekundę, kol laikomas šūvio mygtukas",
-    "timer": "kas kelias sekundes, kol jis rankose (laikmatis nustatomas ties „Rūšis“ ir „Vaidmuo“)",
+    "timer": "kas kelias sekundes, kol jis rankose („Laikmatis kas“, skiltyje „Ginklas ar daiktas, ypatingos taisyklės“)",
     "hit": "kulka, sviedinys ar grandinė į ką nors pataiko",
     "kill": "jo turėtojas juo nužudo",
     "bounce": "sviedinys atšoka arba kulka rikošetu atšoka",

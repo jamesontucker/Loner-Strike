@@ -22,6 +22,17 @@
   "choosePictures": "Vali pildid…",
   "close": "Sulge",
   "compare": "Võrdle",
+  "cvdColor": {
+    "blue": "sinine",
+    "orange": "oranž",
+    "yellow": "kollane",
+    "purple": "lilla",
+    "teal": "türkiissinine",
+    "red": "punane",
+    "pale": "kahvatu",
+    "violet": "violetne",
+    "white": "valge"
+  },
   "deleteDel": "Kustuta (Del)",
   "differences": "Erinevused",
   "downloaded": "Alla laaditud",

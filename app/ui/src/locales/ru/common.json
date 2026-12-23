@@ -22,6 +22,17 @@
   "choosePictures": "Выбрать картинки…",
   "close": "Закрыть",
   "compare": "Сравнить",
+  "cvdColor": {
+    "blue": "синий",
+    "orange": "оранжевый",
+    "yellow": "жёлтый",
+    "purple": "фиолетовый",
+    "teal": "бирюзовый",
+    "red": "красный",
+    "pale": "бледный",
+    "violet": "сиреневый",
+    "white": "белый"
+  },
   "deleteDel": "Удалить (Del)",
   "differences": "Различия",
   "downloaded": "Скачано",

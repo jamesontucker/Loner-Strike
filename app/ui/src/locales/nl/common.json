@@ -22,6 +22,17 @@
   "choosePictures": "Afbeeldingen kiezen…",
   "close": "Sluiten",
   "compare": "Vergelijken",
+  "cvdColor": {
+    "blue": "blauw",
+    "orange": "oranje",
+    "yellow": "geel",
+    "purple": "paars",
+    "teal": "blauwgroen",
+    "red": "rood",
+    "pale": "bleek",
+    "violet": "violet",
+    "white": "wit"
+  },
   "deleteDel": "Wissen (Delete)",
   "differences": "Verschillen",
   "downloaded": "Gedownload",

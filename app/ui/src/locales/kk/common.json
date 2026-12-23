@@ -22,6 +22,17 @@
   "choosePictures": "Сурет таңдау…",
   "close": "Жабу",
   "compare": "Салыстыру",
+  "cvdColor": {
+    "blue": "көк",
+    "orange": "қызғылт сары",
+    "yellow": "сары",
+    "purple": "күлгін",
+    "teal": "көкшіл жасыл",
+    "red": "қызыл",
+    "pale": "бозғылт",
+    "violet": "ашық күлгін",
+    "white": "ақ"
+  },
   "deleteDel": "Жою (Del)",
   "differences": "Айырмашылықтар",
   "downloaded": "Жүктеп алынды",

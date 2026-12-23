@@ -22,6 +22,17 @@
   "choosePictures": "Rasmlarni tanlash…",
   "close": "Yopish",
   "compare": "Solishtirish",
+  "cvdColor": {
+    "blue": "ko‘k",
+    "orange": "to‘q sariq",
+    "yellow": "sariq",
+    "purple": "binafsha",
+    "teal": "firuza",
+    "red": "qizil",
+    "pale": "oqish",
+    "violet": "och binafsha",
+    "white": "oq"
+  },
   "deleteDel": "O‘chirish (Del)",
   "differences": "Farqlar",
   "downloaded": "Yuklab olingan",

@@ -627,7 +627,7 @@
     "secondary": "pravé tlačítko (místo zoomu)",
     "reload": "místo přebití, když zásobník není prázdný",
     "held": "desetkrát za sekundu, dokud držíš střelbu",
-    "timer": "každých pár sekund, dokud ji máš v ruce („Časovač“ v části „Druh a role“)",
+    "timer": "každých pár sekund, dokud ji máš v ruce („Časovač každých“ v části „Zbraň nebo předmět, zvláštní pravidla“)",
     "hit": "kulka, projektil nebo řetěz někoho zasáhne",
     "kill": "její držitel s ní zabije",
     "bounce": "projektil se odrazí, nebo kulka rikošetuje",

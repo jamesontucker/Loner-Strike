@@ -22,6 +22,17 @@
   "choosePictures": "选择图片…",
   "close": "关闭",
   "compare": "对比",
+  "cvdColor": {
+    "blue": "蓝色",
+    "orange": "橙色",
+    "yellow": "黄色",
+    "purple": "紫色",
+    "teal": "青色",
+    "red": "红色",
+    "pale": "浅色",
+    "violet": "紫罗兰色",
+    "white": "白色"
+  },
   "deleteDel": "删除（Del）",
   "differences": "差异",
   "downloaded": "已下载",

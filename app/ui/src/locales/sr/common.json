@@ -22,6 +22,17 @@
   "choosePictures": "Izaberi slike…",
   "close": "Zatvori",
   "compare": "Uporedi",
+  "cvdColor": {
+    "blue": "plava",
+    "orange": "narandžasta",
+    "yellow": "žuta",
+    "purple": "ljubičasta",
+    "teal": "tirkizna",
+    "red": "crvena",
+    "pale": "bleda",
+    "violet": "svetloljubičasta",
+    "white": "bela"
+  },
   "deleteDel": "Obriši (Del)",
   "differences": "Razlike",
   "downloaded": "Preuzeto",

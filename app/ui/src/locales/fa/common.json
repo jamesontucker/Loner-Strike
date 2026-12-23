@@ -22,6 +22,17 @@
   "choosePictures": "انتخاب تصویر…",
   "close": "بستن",
   "compare": "مقایسه",
+  "cvdColor": {
+    "blue": "آبی",
+    "orange": "نارنجی",
+    "yellow": "زرد",
+    "purple": "ارغوانی",
+    "teal": "فیروزه‌ای",
+    "red": "قرمز",
+    "pale": "کم‌رنگ",
+    "violet": "بنفش",
+    "white": "سفید"
+  },
   "deleteDel": "حذف (Del)",
   "differences": "تفاوت‌ها",
   "downloaded": "دانلودشده",

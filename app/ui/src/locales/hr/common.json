@@ -22,6 +22,17 @@
   "choosePictures": "Odaberi slike…",
   "close": "Zatvori",
   "compare": "Usporedi",
+  "cvdColor": {
+    "blue": "plavo",
+    "orange": "narančasto",
+    "yellow": "žuto",
+    "purple": "purpurno",
+    "teal": "tirkizno",
+    "red": "crveno",
+    "pale": "blijedo",
+    "violet": "ljubičasto",
+    "white": "bijelo"
+  },
   "deleteDel": "Izbriši (Del)",
   "differences": "Razlike",
   "downloaded": "Preuzeto",

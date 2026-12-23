@@ -630,7 +630,7 @@
     "secondary": "prawy przycisk (zamiast zoomu)",
     "reload": "zamiast przeładowania, gdy magazynek nie jest pusty",
     "held": "dziesięć razy na sekundę, dopóki trzymasz spust",
-    "timer": "co kilka sekund, gdy jest w ręku (Timer, przy polach „Rodzaj” i „Rola”)",
+    "timer": "co kilka sekund, gdy jest w ręku („Timer co”, w sekcji „Broń czy przedmiot, specjalne zasady”)",
     "hit": "kula, pocisk albo łańcuch kogoś trafia",
     "kill": "trzymający zabija nią kogoś",
     "bounce": "pocisk się odbija albo kula robi rykoszet",

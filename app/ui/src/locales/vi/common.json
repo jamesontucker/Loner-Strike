@@ -22,6 +22,17 @@
   "choosePictures": "Chọn hình…",
   "close": "Đóng",
   "compare": "So sánh",
+  "cvdColor": {
+    "blue": "xanh dương",
+    "orange": "cam",
+    "yellow": "vàng",
+    "purple": "tím",
+    "teal": "xanh mòng két",
+    "red": "đỏ",
+    "pale": "nhạt",
+    "violet": "tím nhạt",
+    "white": "trắng"
+  },
   "deleteDel": "Xóa (Del)",
   "differences": "Khác biệt",
   "downloaded": "Đã tải về",

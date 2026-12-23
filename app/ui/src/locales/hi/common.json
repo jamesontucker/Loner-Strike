@@ -22,6 +22,17 @@
   "choosePictures": "तस्वीरें चुनें…",
   "close": "बंद करें",
   "compare": "तुलना करें",
+  "cvdColor": {
+    "blue": "नीला",
+    "orange": "नारंगी",
+    "yellow": "पीला",
+    "purple": "बैंगनी",
+    "teal": "टील",
+    "red": "लाल",
+    "pale": "फीका",
+    "violet": "जामुनी",
+    "white": "सफ़ेद"
+  },
   "deleteDel": "डिलीट करें (Del)",
   "differences": "अंतर",
   "downloaded": "डाउनलोड हो चुका",

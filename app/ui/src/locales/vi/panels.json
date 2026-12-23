@@ -100,7 +100,7 @@
   "readingBotsLearned": "Đang đọc những gì bot đã học…",
   "recentNotes": "Ghi chú gần đây",
   "redMarksKillsPink": "Dấu đỏ là kill, dấu hồng là lần rơi. Phím Space để phát và tạm dừng.",
-  "redMarksKillsPink_cvd": "Dấu chéo ({{Kill}}) là kill; dấu chéo ({{fall}}) kèm đường kẻ từ chỗ người chơi đứng là lần rơi. Phím Space để phát và tạm dừng.",
+  "redMarksKillsPink_cvd": "{{Kill}}: dấu chéo là kill; {{fall}}: dấu chéo kèm đường kẻ từ chỗ người chơi đứng là lần rơi. Phím Space để phát và tạm dừng.",
   "replay": "Replay",
   "rotatingButtons": "Nút xoay",
   "rotatingDoors": "Cửa xoay",

@@ -22,6 +22,17 @@
   "choosePictures": "เลือกรูป…",
   "close": "ปิด",
   "compare": "เปรียบเทียบ",
+  "cvdColor": {
+    "blue": "น้ำเงิน",
+    "orange": "ส้ม",
+    "yellow": "เหลือง",
+    "purple": "ม่วง",
+    "teal": "เขียวอมฟ้า",
+    "red": "แดง",
+    "pale": "ซีด",
+    "violet": "ม่วงอ่อน",
+    "white": "ขาว"
+  },
   "deleteDel": "ลบ (Del)",
   "differences": "ความต่าง",
   "downloaded": "ดาวน์โหลดแล้ว",

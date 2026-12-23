@@ -22,6 +22,17 @@
   "choosePictures": "画像を選択…",
   "close": "閉じる",
   "compare": "比較",
+  "cvdColor": {
+    "blue": "青",
+    "orange": "オレンジ",
+    "yellow": "黄色",
+    "purple": "紫",
+    "teal": "青緑",
+    "red": "赤",
+    "pale": "淡い色",
+    "violet": "すみれ色",
+    "white": "白"
+  },
   "deleteDel": "削除（Del）",
   "differences": "差分",
   "downloaded": "ダウンロード済み",

@@ -22,6 +22,17 @@
   "choosePictures": "Resim seç…",
   "close": "Kapat",
   "compare": "Karşılaştır",
+  "cvdColor": {
+    "blue": "mavi",
+    "orange": "turuncu",
+    "yellow": "sarı",
+    "purple": "mor",
+    "teal": "camgöbeği",
+    "red": "kırmızı",
+    "pale": "soluk",
+    "violet": "eflatun",
+    "white": "beyaz"
+  },
   "deleteDel": "Sil (Del)",
   "differences": "Farklar",
   "downloaded": "İndirildi",

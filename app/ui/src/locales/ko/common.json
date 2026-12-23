@@ -22,6 +22,17 @@
   "choosePictures": "이미지 선택…",
   "close": "닫기",
   "compare": "비교",
+  "cvdColor": {
+    "blue": "파랑",
+    "orange": "주황",
+    "yellow": "노랑",
+    "purple": "보라",
+    "teal": "청록",
+    "red": "빨강",
+    "pale": "연한 색",
+    "violet": "연보라",
+    "white": "흰색"
+  },
   "deleteDel": "삭제 (Del)",
   "differences": "차이점",
   "downloaded": "다운로드됨",

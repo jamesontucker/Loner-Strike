@@ -22,6 +22,17 @@
   "choosePictures": "Επιλογή εικόνων…",
   "close": "Κλείσιμο",
   "compare": "Σύγκριση",
+  "cvdColor": {
+    "blue": "μπλε",
+    "orange": "πορτοκαλί",
+    "yellow": "κίτρινο",
+    "purple": "μωβ",
+    "teal": "τιρκουάζ",
+    "red": "κόκκινο",
+    "pale": "χλωμό",
+    "violet": "βιολετί",
+    "white": "λευκό"
+  },
   "deleteDel": "Διαγραφή (Del)",
   "differences": "Διαφορές",
   "downloaded": "Κατέβηκε",

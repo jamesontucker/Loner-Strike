@@ -196,7 +196,7 @@
   "secs": "{{sec}} s",
   "perfTitle": "Našumas",
   "perfHelp": "Kaip greitai veikė serveris, pagal paties botų smegenų matavimus kas 10 sekundžių. Stulpeliai: lėčiausias 1 % kadrų (žalia) ir lėčiausias kadras (pilka, virš 33 ms raudona). Pluginai nematuojami po vieną.",
-  "perfHelp_cvd": "Kaip greitai veikė serveris, pagal paties botų smegenų laiko matavimą kas 10 sekundžių. Stulpeliai: lėčiausias 1 % kadrų ({{good}}) ir lėčiausias kadras (pilkas; {{bad}} ir dryžuotas virš 33 ms). Pluginų laikas po vieną nematuojamas.",
+  "perfHelp_cvd": "Kaip greitai veikė serveris, pagal paties botų smegenų laiko matavimą kas 10 sekundžių. Stulpeliai: lėčiausias 1 % kadrų (spalva: {{good}}) ir lėčiausias kadras (pilkas; virš 33 ms dryžuotas, spalva: {{bad}}). Pluginų laikas po vieną nematuojamas.",
   "perfSmooth": "Sklandu: 99 % kadrų greičiau nei {{p99}}, lėčiausias {{max}}.",
   "perfSomeSpikes": "Daugiausia sklandu, su keliais šuoliais: 99 % kadrų greičiau nei {{p99}}, lėčiausias {{max}}.",
   "perfHitches": "Trikdžiai, kuriuos justų žaidėjai: 99 % kadrų greičiau nei {{p99}}, lėčiausias {{max}}.",

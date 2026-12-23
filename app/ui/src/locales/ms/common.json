@@ -22,6 +22,17 @@
   "choosePictures": "Pilih gambar…",
   "close": "Tutup",
   "compare": "Banding",
+  "cvdColor": {
+    "blue": "biru",
+    "orange": "jingga",
+    "yellow": "kuning",
+    "purple": "ungu",
+    "teal": "biru kehijauan",
+    "red": "merah",
+    "pale": "pucat",
+    "violet": "ungu muda",
+    "white": "putih"
+  },
   "deleteDel": "Padam (Del)",
   "differences": "Perbezaan",
   "downloaded": "Dimuat turun",

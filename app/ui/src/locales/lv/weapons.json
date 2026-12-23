@@ -745,7 +745,7 @@
     "opening": "Atver…",
     "saveFirst": "Vispirms saglabā ieroci.",
     "graphName": "{{name}} loģika",
-    "madeWith": "Ierocim {{name}} līdzi nāk loģikas grafs: atver to ar „Rediģēt Spēles režīmu studijā” un nokompilē Spēles režīmu studijā.",
+    "madeWith": "Ierocim {{name}} līdzi nāk loģikas grafs: atver to ar „Rediģēt Spēles režīmu studijā” un nokompilē turpat.",
     "unreadable": "Neizdevās nolasīt šī ieroča loģiku. Nekas netika mainīts.",
     "damaged": "Šī ieroča loģikas fails ({{id}}) ir bojāts. Nekas netika mainīts: izlabo vai izdzēs to Spēles režīmu studijā.",
     "others": "Ieroča {{other}} loģikai jau ir šis nosaukums: abu ieroču nosaukumi sākas ar tiem pašiem 20 burtiem. Pārdēvē vienu no tiem.",

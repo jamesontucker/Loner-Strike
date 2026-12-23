@@ -22,6 +22,17 @@
   "choosePictures": "Elegir imágenes…",
   "close": "Cerrar",
   "compare": "Comparar",
+  "cvdColor": {
+    "blue": "azul",
+    "orange": "naranja",
+    "yellow": "amarillo",
+    "purple": "morado",
+    "teal": "verde azulado",
+    "red": "rojo",
+    "pale": "pálido",
+    "violet": "violeta",
+    "white": "blanco"
+  },
   "deleteDel": "Borrar (Supr)",
   "differences": "Diferencias",
   "downloaded": "Descargado",

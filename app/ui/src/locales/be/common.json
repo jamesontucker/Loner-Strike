@@ -22,6 +22,17 @@
   "choosePictures": "Выбраць выявы…",
   "close": "Закрыць",
   "compare": "Параўнаць",
+  "cvdColor": {
+    "blue": "сіні",
+    "orange": "аранжавы",
+    "yellow": "жоўты",
+    "purple": "пурпурны",
+    "teal": "бірузовы",
+    "red": "чырвоны",
+    "pale": "бледны",
+    "violet": "фіялетавы",
+    "white": "белы"
+  },
   "deleteDel": "Выдаліць (Del)",
   "differences": "Адрозненні",
   "downloaded": "Спампавана",

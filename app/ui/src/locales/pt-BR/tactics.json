@@ -74,7 +74,7 @@
   "setting": "Com que frequência os bots usam planos…",
   "settingNote": "\"Bots usam táticas\" na página Bots",
   "toServers": "Copiar para os seus servidores…",
-  "toServersNote": "Na página Mapas: escolha o mapa e depois Copiar para servidores",
+  "toServersNote": "Na página Mapas: escolha o mapa e depois Copiar para um servidor",
   "record_one": "Ganhou {{won}} de {{count}} round até agora.",
   "record_many": "Ganhou {{won}} de {{count}} rounds até agora.",
   "record_other": "Ganhou {{won}} de {{count}} rounds até agora.",

@@ -183,7 +183,7 @@
   "corners": "Kulmat",
   "pickAreaAnglesBots": "Valitse alue nähdäksesi kulmat, joita botit vahtivat sieltä; kirkkaampi = tärkeämpi.",
   "mapWalkableAreasBots": "Kartta käveltävistä alueista, joita botit käyttävät liikkumiseen. Alueet, joille mikään muu alue ei johda (saaret), näkyvät punaisina; yksisuuntaiset yhteydet oransseina.",
-  "mapWalkableAreasBots_cvd": "Kartta käveltävistä alueista, joita botit käyttävät liikkumiseen. Alueet, joille mikään muu alue ei johda (saaret), näkyvät värillä {{bad}}; yksisuuntaiset yhteydet värillä {{trap}}.",
+  "mapWalkableAreasBots_cvd": "Kartta käveltävistä alueista, joita botit käyttävät liikkumiseen. Alueet, joille mikään muu alue ei johda (saaret): väri {{bad}}; yksisuuntaiset yhteydet: väri {{trap}}.",
   "yellowLineHeadingYellow": "Keltainen viiva näyttää, minne se on menossa; keltainen tolppa on ääni, jonka se kuuli.",
   "world": "maailma",
   "cutOffRest_one": ", {{count}} erillään muusta",

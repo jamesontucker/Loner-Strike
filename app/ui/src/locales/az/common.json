@@ -22,6 +22,17 @@
   "choosePictures": "Şəkilləri seç…",
   "close": "Bağla",
   "compare": "Müqayisə et",
+  "cvdColor": {
+    "blue": "mavi",
+    "orange": "narıncı",
+    "yellow": "sarı",
+    "purple": "purpur",
+    "teal": "firuzəyi",
+    "red": "qırmızı",
+    "pale": "solğun",
+    "violet": "bənövşəyi",
+    "white": "ağ"
+  },
   "deleteDel": "Sil (Del)",
   "differences": "Fərqlər",
   "downloaded": "Endirilib",

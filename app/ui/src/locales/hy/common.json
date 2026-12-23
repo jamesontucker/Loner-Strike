@@ -22,6 +22,17 @@
   "choosePictures": "Ընտրել նկարներ…",
   "close": "Փակել",
   "compare": "Համեմատել",
+  "cvdColor": {
+    "blue": "կապույտ",
+    "orange": "նարնջագույն",
+    "yellow": "դեղին",
+    "purple": "ծիրանի",
+    "teal": "փիրուզագույն",
+    "red": "կարմիր",
+    "pale": "գունատ",
+    "violet": "մանուշակագույն",
+    "white": "սպիտակ"
+  },
   "deleteDel": "Ջնջել (Del)",
   "differences": "Տարբերություններ",
   "downloaded": "Ներբեռնված",

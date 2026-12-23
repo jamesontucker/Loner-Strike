@@ -22,6 +22,17 @@
   "choosePictures": "בחירת תמונות…",
   "close": "סגירה",
   "compare": "השוואה",
+  "cvdColor": {
+    "blue": "כחול",
+    "orange": "כתום",
+    "yellow": "צהוב",
+    "purple": "סגול",
+    "teal": "טורקיז",
+    "red": "אדום",
+    "pale": "חיוור",
+    "violet": "ויולט",
+    "white": "לבן"
+  },
   "deleteDel": "מחיקה (Del)",
   "differences": "הבדלים",
   "downloaded": "הורד",

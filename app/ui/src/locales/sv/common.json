@@ -22,6 +22,17 @@
   "choosePictures": "Välj bilder…",
   "close": "Stäng",
   "compare": "Jämför",
+  "cvdColor": {
+    "blue": "blå",
+    "orange": "orange",
+    "yellow": "gul",
+    "purple": "lila",
+    "teal": "blågrön",
+    "red": "röd",
+    "pale": "blek",
+    "violet": "violett",
+    "white": "vit"
+  },
   "deleteDel": "Radera (Del)",
   "differences": "Skillnader",
   "downloaded": "Nedladdad",

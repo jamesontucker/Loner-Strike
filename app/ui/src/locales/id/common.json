@@ -22,6 +22,17 @@
   "choosePictures": "Pilih gambar…",
   "close": "Tutup",
   "compare": "Bandingkan",
+  "cvdColor": {
+    "blue": "biru",
+    "orange": "oranye",
+    "yellow": "kuning",
+    "purple": "ungu",
+    "teal": "toska",
+    "red": "merah",
+    "pale": "pucat",
+    "violet": "lembayung",
+    "white": "putih"
+  },
   "deleteDel": "Hapus (Del)",
   "differences": "Perbedaan",
   "downloaded": "Diunduh",

@@ -22,6 +22,17 @@
   "choosePictures": "Обрати зображення…",
   "close": "Закрити",
   "compare": "Порівняти",
+  "cvdColor": {
+    "blue": "синій",
+    "orange": "помаранчевий",
+    "yellow": "жовтий",
+    "purple": "фіолетовий",
+    "teal": "бірюзовий",
+    "red": "червоний",
+    "pale": "блідий",
+    "violet": "бузковий",
+    "white": "білий"
+  },
   "deleteDel": "Видалити (Del)",
   "differences": "Відмінності",
   "downloaded": "Завантажено",

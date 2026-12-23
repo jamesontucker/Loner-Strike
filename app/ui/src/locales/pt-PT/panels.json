@@ -100,7 +100,7 @@
   "readingBotsLearned": "A ler o que os bots aprenderam…",
   "recentNotes": "Notas recentes",
   "redMarksKillsPink": "As marcas vermelhas são kills, as rosa são quedas. Espaço reproduz e pausa.",
-  "redMarksKillsPink_cvd": "Cor {{Kill}}: cruzes de kills; cor {{fall}}: cruzes de quedas, com uma linha desde onde o jogador estava. O Espaço reproduz e pausa.",
+  "redMarksKillsPink_cvd": "{{Kill}}: cruzes de kills; {{fall}}: cruzes de quedas, com uma linha desde onde o jogador estava. O Espaço reproduz e pausa.",
   "replay": "Replay",
   "rotatingButtons": "Botões rotativos",
   "rotatingDoors": "Portas rotativas",

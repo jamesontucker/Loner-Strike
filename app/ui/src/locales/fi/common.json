@@ -22,6 +22,17 @@
   "choosePictures": "Valitse kuvat…",
   "close": "Sulje",
   "compare": "Vertaa",
+  "cvdColor": {
+    "blue": "sininen",
+    "orange": "oranssi",
+    "yellow": "keltainen",
+    "purple": "purppura",
+    "teal": "turkoosi",
+    "red": "punainen",
+    "pale": "haalea",
+    "violet": "violetti",
+    "white": "valkoinen"
+  },
   "deleteDel": "Poista (Del)",
   "differences": "Erot",
   "downloaded": "Ladattu",

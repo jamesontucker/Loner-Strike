@@ -22,6 +22,17 @@
   "choosePictures": "Képek kiválasztása…",
   "close": "Bezárás",
   "compare": "Összehasonlítás",
+  "cvdColor": {
+    "blue": "kék",
+    "orange": "narancs",
+    "yellow": "sárga",
+    "purple": "lila",
+    "teal": "kékeszöld",
+    "red": "piros",
+    "pale": "halvány",
+    "violet": "ibolya",
+    "white": "fehér"
+  },
   "deleteDel": "Törlés (Del)",
   "differences": "Eltérések",
   "downloaded": "Letöltve",

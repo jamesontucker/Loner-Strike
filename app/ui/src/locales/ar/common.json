@@ -22,6 +22,17 @@
   "choosePictures": "اختيار صور…",
   "close": "إغلاق",
   "compare": "مقارنة",
+  "cvdColor": {
+    "blue": "أزرق",
+    "orange": "برتقالي",
+    "yellow": "أصفر",
+    "purple": "أرجواني",
+    "teal": "فيروزي",
+    "red": "أحمر",
+    "pale": "باهت",
+    "violet": "بنفسجي",
+    "white": "أبيض"
+  },
   "deleteDel": "حذف (Del)",
   "differences": "الاختلافات",
   "downloaded": "تم التنزيل",

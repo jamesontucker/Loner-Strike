@@ -22,6 +22,17 @@
   "choosePictures": "სურათების არჩევა…",
   "close": "დახურვა",
   "compare": "შედარება",
+  "cvdColor": {
+    "blue": "ლურჯი",
+    "orange": "ნარინჯისფერი",
+    "yellow": "ყვითელი",
+    "purple": "მეწამული",
+    "teal": "ფირუზისფერი",
+    "red": "წითელი",
+    "pale": "მკრთალი",
+    "violet": "იისფერი",
+    "white": "თეთრი"
+  },
   "deleteDel": "წაშლა (Del)",
   "differences": "განსხვავებები",
   "downloaded": "ჩამოტვირთული",

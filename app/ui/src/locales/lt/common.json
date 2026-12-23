@@ -22,6 +22,17 @@
   "choosePictures": "Pasirinkti paveikslėlius…",
   "close": "Uždaryti",
   "compare": "Palyginti",
+  "cvdColor": {
+    "blue": "mėlyna",
+    "orange": "oranžinė",
+    "yellow": "geltona",
+    "purple": "violetinė",
+    "teal": "žalsvai mėlyna",
+    "red": "raudona",
+    "pale": "blyški",
+    "violet": "šviesiai violetinė",
+    "white": "balta"
+  },
   "deleteDel": "Ištrinti (Del)",
   "differences": "Skirtumai",
   "downloaded": "Atsisiųsta",

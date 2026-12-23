@@ -624,7 +624,7 @@
     "secondary": "parem hiirenupp (asendab suumi)",
     "reload": "laadimise asemel, kui salv pole tühi",
     "held": "kümme korda sekundis, kuni tulistamisnupp on all",
-    "timer": "iga paari sekundi järel, kui see on käes („Taimer iga“, tüübi ja rolli juures)",
+    "timer": "iga paari sekundi järel, kui see on käes („Taimer iga“, jaotises „Relv või ese, erireeglid“)",
     "hit": "kuul, mürsk või ahel tabab kedagi",
     "kill": "selle kandja tapab sellega",
     "bounce": "mürsk põrkab või kuul rikošetib",

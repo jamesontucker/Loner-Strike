@@ -22,6 +22,17 @@
   "choosePictures": "Зураг сонгох…",
   "close": "Хаах",
   "compare": "Харьцуулах",
+  "cvdColor": {
+    "blue": "цэнхэр",
+    "orange": "улбар шар",
+    "yellow": "шар",
+    "purple": "нил ягаан",
+    "teal": "оюу",
+    "red": "улаан",
+    "pale": "цайвар",
+    "violet": "цайвар нил ягаан",
+    "white": "цагаан"
+  },
   "deleteDel": "Устгах (Del)",
   "differences": "Ялгаа",
   "downloaded": "Татсан",

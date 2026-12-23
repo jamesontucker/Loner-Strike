@@ -624,7 +624,7 @@
     "secondary": "a jobb gomb (a zoom helyett)",
     "reload": "újratöltés helyett, amíg a tár nem üres",
     "held": "másodpercenként tízszer, amíg nyomva tartod a tűzgombot",
-    "timer": "néhány másodpercenként, amíg kézben van (Időzítő, a „Fajta” és a „Szerep” alatt)",
+    "timer": "néhány másodpercenként, amíg kézben van („Időzítő ennyi időnként”, a „Fegyver vagy tárgy, különleges szabályok” alatt)",
     "hit": "golyó, lövedék vagy lánc eltalál valakit",
     "kill": "a viselője megöl vele valakit",
     "bounce": "egy lövedék pattan, vagy egy golyó gellert kap",

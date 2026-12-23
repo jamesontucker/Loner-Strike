@@ -22,6 +22,17 @@
   "choosePictures": "Vybrat obrázky…",
   "close": "Zavřít",
   "compare": "Porovnat",
+  "cvdColor": {
+    "blue": "modrá",
+    "orange": "oranžová",
+    "yellow": "žlutá",
+    "purple": "purpurová",
+    "teal": "tyrkysová",
+    "red": "červená",
+    "pale": "bledá",
+    "violet": "fialová",
+    "white": "bílá"
+  },
   "deleteDel": "Smazat (Del)",
   "differences": "Rozdíly",
   "downloaded": "Staženo",

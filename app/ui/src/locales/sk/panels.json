@@ -100,7 +100,7 @@
   "readingBotsLearned": "Čítanie toho, čo sa boti naučili…",
   "recentNotes": "Nedávne poznámky",
   "redMarksKillsPink": "Červené značky sú fragy, ružové pády. Medzerník spúšťa a pozastavuje.",
-  "redMarksKillsPink_cvd": "Fragy: krížiky ({{Kill}}); pády: krížiky ({{fall}}) s čiarou od miesta, kde hráč stál. Medzerník spúšťa a pozastavuje.",
+  "redMarksKillsPink_cvd": "{{Kill}}: krížiky fragov; {{fall}}: krížiky pádov, s čiarou od miesta, kde hráč stál. Medzerník spúšťa a pozastavuje.",
   "replay": "Prehrávanie",
   "rotatingButtons": "Otočné tlačidlá",
   "rotatingDoors": "Otočné dvere",

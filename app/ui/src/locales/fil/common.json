@@ -22,6 +22,17 @@
   "choosePictures": "Pumili ng mga larawan…",
   "close": "Isara",
   "compare": "Ikumpara",
+  "cvdColor": {
+    "blue": "asul",
+    "orange": "orange",
+    "yellow": "dilaw",
+    "purple": "lila",
+    "teal": "teal",
+    "red": "pula",
+    "pale": "maputla",
+    "violet": "biyoleta",
+    "white": "puti"
+  },
   "deleteDel": "I-delete (Del)",
   "differences": "Mga pagkakaiba",
   "downloaded": "Na-download",

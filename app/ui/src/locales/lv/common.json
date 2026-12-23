@@ -22,6 +22,17 @@
   "choosePictures": "Izvēlēties attēlus…",
   "close": "Aizvērt",
   "compare": "Salīdzināt",
+  "cvdColor": {
+    "blue": "zils",
+    "orange": "oranžs",
+    "yellow": "dzeltens",
+    "purple": "violets",
+    "teal": "zilganzaļš",
+    "red": "sarkans",
+    "pale": "bāls",
+    "violet": "gaiši violets",
+    "white": "balts"
+  },
   "deleteDel": "Dzēst (Del)",
   "differences": "Atšķirības",
   "downloaded": "Lejupielādēts",

@@ -22,6 +22,17 @@
   "choosePictures": "Wybierz obrazki…",
   "close": "Zamknij",
   "compare": "Porównaj",
+  "cvdColor": {
+    "blue": "niebieski",
+    "orange": "pomarańczowy",
+    "yellow": "żółty",
+    "purple": "fioletowy",
+    "teal": "morski",
+    "red": "czerwony",
+    "pale": "blady",
+    "violet": "jasnofioletowy",
+    "white": "biały"
+  },
   "deleteDel": "Usuń (Del)",
   "differences": "Różnice",
   "downloaded": "Pobrane",

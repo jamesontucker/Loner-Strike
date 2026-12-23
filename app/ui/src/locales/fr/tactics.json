@@ -71,7 +71,7 @@
   "setting": "Fréquence d'utilisation des plans…",
   "settingNote": "« Bots utilisent des tactiques » sur la page Bots",
   "toServers": "Copier vers tes serveurs…",
-  "toServersNote": "Sur la page Maps : choisis la map, puis « Copier vers un serveur »",
+  "toServersNote": "Sur la page Maps : choisis la map, puis « Copier vers un serveur »",
   "record_one": "Rounds gagnés : {{won}} sur {{count}} pour l'instant.",
   "record_other": "Rounds gagnés : {{won}} sur {{count}} pour l'instant.",
   "shared": {

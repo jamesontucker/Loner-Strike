@@ -22,6 +22,17 @@
   "choosePictures": "Alege imagini…",
   "close": "Închide",
   "compare": "Compară",
+  "cvdColor": {
+    "blue": "albastru",
+    "orange": "portocaliu",
+    "yellow": "galben",
+    "purple": "mov",
+    "teal": "turcoaz",
+    "red": "roșu",
+    "pale": "pal",
+    "violet": "violet",
+    "white": "alb"
+  },
   "deleteDel": "Șterge (Del)",
   "differences": "Diferențe",
   "downloaded": "Descărcat",
