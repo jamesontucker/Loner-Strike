@@ -108,7 +108,7 @@ def commands_in(text, esc_newline):
             yield words
 
 
-def check_command(path, n, text, esc_newline, placeholder, problems, prose_too=False):
+def check_command(path, n, text, esc_newline, placeholder, problems, prose_too=False, consts=None):
     for words in commands_in(text, esc_newline):
         verb = words[0].lstrip("+").lower()
         if verb not in FILE_VERBS:
@@ -120,7 +120,14 @@ def check_command(path, n, text, esc_newline, placeholder, problems, prose_too=F
             # only a word that looks like a file name or is filled in is taken as one)
             if prose_too and not (placeholder.search(a) or re.search(r"[./\\]|^[A-Za-z]:", a)):
                 continue
-            if placeholder.search(a):
+            # (a name filled in from the file's own constant string, `const NAME: &str = "..."`, is
+            # checked as the name it is: the constant, put in)
+            known = consts or {}
+            if placeholder.search(a) and all(m.group(0)[1:-1] in known for m in placeholder.finditer(a)):
+                a = placeholder.sub(lambda m: known[m.group(0)[1:-1]], a)
+                if ABSOLUTE.search(a) or ".." in a:
+                    problems.append(f"{path}:{n}: `{verb} {a}`: a file name with ':', '..' or from the root stops a listen server (filesystem_stdio !strchr(pFileName, ':')); use a game-relative name")
+            elif placeholder.search(a):
                 if (path, verb) not in ALLOW:
                     problems.append(f"{path}:{n}: `{verb}` names a file filled in at run time ({a}): add it to ALLOW with where the name comes from (game-relative), or use a game-relative name")
             elif ABSOLUTE.search(a):
@@ -152,7 +159,12 @@ def pawn(problems):
 RUST_STR = re.compile(r'"((?:[^"\\]|\\.)*)"')
 
 
+RUST_CONST = re.compile(r'^\s*(?:pub(?:\([^)]*\))?\s+)?const\s+([A-Z][A-Z0-9_]*)\s*:\s*&(?:\'static\s+)?str\s*=\s*"([^"\\]*)"\s*;')
+
+
 def rust_lines(path, lines, problems):
+    # (the file's own constant strings, for a name filled in from one: {NO_MOTD})
+    consts = {m.group(1): m.group(2) for m in (RUST_CONST.match(l) for l in lines) if m}
     for n, raw in enumerate(lines, 1):
         if raw.strip() == "#[cfg(test)]":
             break
@@ -164,7 +176,7 @@ def rust_lines(path, lines, problems):
                 words = line.split()
                 if not words or words[0].lstrip("+").lower() not in FILE_VERBS or len(words) < 2:
                     continue
-                check_command(path, n, line, r"\\n", re.compile(r"\{[^}]*\}"), problems, prose_too=True)
+                check_command(path, n, line, r"\\n", re.compile(r"\{[^}]*\}"), problems, prose_too=True, consts=consts)
 
 
 def rust(problems):
@@ -211,6 +223,14 @@ def selftest():
         found = []
         rust_lines("app/src-tauri/src/selftest.rs", [line], found)
         assert found, f"selftest: not found in {line!r}"
+    # (a name from the file's own constant: checked as the constant's text)
+    found = []
+    rust_lines("app/src-tauri/src/selftest.rs", ['const NO_MOTD: &str = "addons/amxmodx/data/gamemodes/no_motd.txt";', '    format!("motdfile \\"{NO_MOTD}\\"")'], found)
+    assert not found, f"selftest: a game-relative constant wrongly found: {found}"
+    for bad in ["C:/x/motd.txt", "/tmp/motd.txt", "../motd.txt"]:
+        found = []
+        rust_lines("app/src-tauri/src/selftest.rs", [f'const NO_MOTD: &str = "{bad}";', '    format!("motdfile \\"{NO_MOTD}\\"")'], found)
+        assert found, f"selftest: a constant {bad!r} not found"
     for line in ['        let s = "map editor: {}";', '        let t = "play voice: {e}";', '        rcon.send("gm_ai_model \\"127.0.0.1:1\\"");']:
         found = []
         rust_lines("app/src-tauri/src/selftest.rs", [line], found)
