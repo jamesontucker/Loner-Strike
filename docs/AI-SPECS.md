@@ -37,6 +37,10 @@ Typing to your players in the Locker room uses AI Conversation (written lines wi
 
 - **Order understanding**: on the graphics card when there's one it can use (Vulkan on Windows and
   Linux, Metal on a Mac), else on two processor threads.
+  Languages: the small one reads orders in English, German, Spanish, Latvian, Polish, Portuguese
+  (Brazil and Portugal), Russian, Turkish, Ukrainian, Chinese (Simplified and Traditional), French,
+  Italian, Japanese and Korean; the big one in English. A line in any other language goes to the
+  phrase matcher, as it does without the model.
 - **AI Conversation**: on the graphics card on Windows when the card has room for it beside the game,
   live voice lines and the order model (llama.cpp's Vulkan build: NVIDIA, AMD and Intel cards), else on
   the processor; on the processor on Linux; on an Apple chip's graphics on a Mac.
