@@ -116,7 +116,9 @@
 	    (This Base Builder's blocks don't break, so there's nothing for anyone to repair)
 	  - each zombie bot goes for an opening: mostly the weakest (a gap, the door, a low wall),
 	    some the nearest, and packs up at it; at a wall it can't get through it hacks at it
-	    and jumps now and then. Zombies carry the brain's zombie role (ls_mode role zombie)
+	    and jumps now and then. Where there's a way in it walks to just inside it, and once
+	    through (or in a base any other way) goes after the builders there, the nearest mostly
+	    (the brain's hunt). Zombies carry the brain's zombie role (ls_mode role zombie)
 	  - crawling in (anyone's base, a person's most of all): the mesh knows nothing of what's built
 	    out of blocks, so the ground round the humans is felt out with a crouching player's box
 	    (a few steps a tick, from a human outwards): that finds the low tunnel, its turns and its
@@ -301,6 +303,7 @@ new Float:g_HSpawn[3]
 new Float:g_Goal[33][3], Float:g_Step[33][3]           // a builder on its way (a plot's: the next point of the way round)
 new bool:g_WalkIn[33]                                  // prep: being walked into its plot
 new Float:g_ZOut[33][3], Float:g_ZIn[33][3], bool:g_ZPlot[33], g_ZSlot[33], Float:g_ZStep[33]
+new bool:g_ZWay[33], bool:g_ZChase[33], Float:g_ZLook[33]  // a zombie's opening has a way in; after the builders now; next look
 
 // a pocket being grown (planning)
 new g_TmpN, g_Tmp[MAX_REG]
@@ -568,6 +571,8 @@ reset_bot(id)
 	g_ZTarget[id] = -1
 	g_ZUntil[id] = 0.0
 	g_ZBash[id] = false
+	g_ZChase[id] = false
+	g_ZLook[id] = 0.0
 	g_Told[id] = false
 	g_DoorHold[id] = false
 	g_WalkIn[id] = false
@@ -4081,7 +4086,9 @@ tell_walls()
 	{
 		if (!is_block(ent) || !pev(ent, pev_iuser1))
 			continue
-		server_cmd("ls_mode wall %d 0", ent)
+		// (an until past any fight's end - 0 is "gone" to the brain, so it never had a wall: paths went
+		// through the blocks beside a door's gap, and zombies stood pressed to them; wall_clear at the build)
+		server_cmd("ls_mode wall %d 3600", ent)
 		told++
 	}
 	dbg("%d walls told", told)
@@ -7601,6 +7608,8 @@ zombie_spawned(id)
 	g_ZTarget[id] = -1
 	g_ZUntil[id] = 0.0
 	g_ZBash[id] = false
+	g_ZChase[id] = false
+	g_ZLook[id] = 0.0
 	// (back down the tunnel it was in last life? the stubborn nearly always, the rest now and then, the
 	// calm never - they leave it as before. A moment first, as people look about after they respawn)
 	g_TunGo[id] = TG_NONE
@@ -7739,14 +7748,29 @@ zombie_tick(id, Float:now)
 {
 	if (g_ZPlot[id] && now >= g_ZStep[id] && now < g_ZUntil[id])
 		zombie_step(id, now)
+	// (through the way in it went for: after the builders at once. It used to hold a spot by the opening
+	// until its next pick 6-12 s on - the hold's spots, any within 96 of one just inside, were as often
+	// outside: a pack stood about a doorway it could walk through, builders out of its sight)
+	if (g_ZTarget[id] >= 0 && !g_ZChase[id] && !g_COn[id] && now >= g_ZLook[id] && now < g_ZUntil[id])
+	{
+		g_ZLook[id] = now + 0.4
+		new Float:at[3]
+		pev(id, pev_origin, at)
+		if (zombie_through(id, at) && chase_in(id, at, now))
+			return
+	}
 	if (now < g_ZUntil[id])
 		return
 	g_ZUntil[id] = now + random_float(6.0, 12.0)
+	g_ZChase[id] = false
 	new Float:me[3]
 	pev(id, pev_origin, me)
 	if (cross_over(id, me, now))
 		return
 	if (tunnel_return(id, me, now))
+		return
+	// (in a base already - got through, a breach: after its builders, not back out to an opening)
+	if (!g_COn[id] && base_at(me) >= 0 && chase_in(id, me, now))
 		return
 	// (as many of them as there are humans elsewhere - a person's own base - go for those)
 	if (hunt_others(id, me, now))
@@ -7810,19 +7834,81 @@ zombie_tick(id, Float:now)
 	server_cmd("ls_mode goal_clear %d hunt", id)
 	g_ZTarget[id] = best
 	g_ZBash[id] = !bestWay
+	g_ZWay[id] = bestWay
+	g_ZSlot[id] = bestS
 	op_point(best, bestAlong, -24.0, g_ZAt[id])
+	op_point(best, bestAlong, bestWay ? 56.0 : -72.0, g_ZIn[id])
 	if (sb_zombie(id, bestS, now))
 		return
 	g_ZPlot[id] = g_Plot[g_Act[bestS]]
 	if (g_ZPlot[id])
 	{
 		op_point(best, bestAlong, -72.0, g_ZOut[id])
-		op_point(best, bestAlong, bestWay ? 56.0 : -72.0, g_ZIn[id])
-		g_ZSlot[id] = bestS
 		zombie_step(id, now)
 		return
 	}
-	server_cmd("ls_mode goal %d go_hold %.0f %.0f %.0f 0 72 %.0f 96", id, spot[0], spot[1], spot[2], g_ZUntil[id] - now + 2.0)
+	// (a way in: that spot just inside itself, a post (48) - not a hold's pick of spots round it, which
+	// stood them about outside; none: packed up outside it, as before)
+	server_cmd("ls_mode goal %d go_hold %.0f %.0f %.0f 0 72 %.0f %d", id, spot[0], spot[1], spot[2], g_ZUntil[id] - now + 2.0, bestWay ? 48 : 96)
+}
+
+// The bases' slot a spot is in (-1: none)
+base_at(const Float:at[3])
+{
+	for (new s = 0; s < g_ActN; s++)
+		if (g_Act[s] >= 0 && base_in(g_Act[s], at))
+			return s
+	return -1
+}
+
+// A zombie through the way in it went for: in that base, or at the spot just inside it
+bool:zombie_through(id, const Float:at[3])
+{
+	new s = g_ZSlot[id]
+	if (s < 0 || s >= g_ActN || g_Act[s] < 0)
+		return false
+	return base_in(g_Act[s], at) || (g_ZWay[id] && get_distance_f(at, g_ZIn[id]) < 64.0)
+}
+
+// A zombie in a base (or just through its way in) after the builders there - the nearest mostly - as the
+// brain's hunt: its path follows them where they go, the way they are walled in (true: it's going)
+bool:chase_in(id, const Float:me[3], Float:now)
+{
+	new s = base_at(me)
+	if (s < 0)
+		s = g_ZSlot[id]
+	if (s < 0 || s >= g_ActN || g_Act[s] < 0)
+		return false
+	new k = g_Act[s], list[32], n, near, Float:nearD = 999999.0, Float:p[3]
+	for (new h = 1; h <= MaxClients; h++)
+	{
+		if (!is_user_alive(h) || get_user_team(h) != USER_HUMAN)
+			continue
+		pev(h, pev_origin, p)
+		// (theirs: in it, or about it - up on a wall, the door's sill)
+		if (!base_in(k, p) && get_distance_f(p, g_Center[k]) > 500.0)
+			continue
+		list[n++] = h
+		new Float:d = get_distance_f(me, p)
+		if (d < nearD)
+		{
+			nearD = d
+			near = h
+		}
+	}
+	if (!n)
+		return false
+	new h = random_num(1, 100) <= 75 ? near : list[random(n)]
+	pev(h, pev_origin, p)
+	g_ZChase[id] = true
+	g_ZBash[id] = false
+	g_ZPlot[id] = false
+	g_ZUntil[id] = now + random_float(4.0, 7.0)
+	server_cmd("ls_mode goal_clear %d go_hold", id)
+	// (influence 0: the hunt as told - right up to them, the quickest way; the knife is the stock brain's)
+	server_cmd("ls_mode goal %d hunt %.0f %.0f %.0f %d 85 %.0f 0 0", id, p[0], p[1], p[2], h, g_ZUntil[id] - now + 2.0)
+	dbg("%d: in base %d, after builder %d (%.0f off, %d there)", id, k, h, get_distance_f(me, p), n)
+	return true
 }
 
 // Whether an area is on the zombies' own piece of the mesh, cut off from the builders'
