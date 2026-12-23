@@ -12,7 +12,8 @@ for step in sys.argv[2:]:
     while True:
         if datetime.datetime.now() > dl or stop_asked():
             log('deadline or STOP: chain ends before', step); sys.exit(0)
-        why = game() or foreign_lock() or integration_gpu() or gpu_wanted() or others_busy() or (card_free_mb()[1] > int(os.environ.get('V4_BASE_MB', '3200')) and 'card in use')
+        why = (game() or foreign_lock() or integration_gpu() or gpu_wanted() or others_busy() or (card_free_mb()[1] > int(os.environ.get('V4_BASE_MB', '3200')) and 'card in use')
+               or (commit_gb() > float(os.environ.get('V4_COMMIT_GB', '55')) and 'memory: %.0f GB committed' % commit_gb()))
         if why:
             log('waiting for the card:', why); time.sleep(60); continue
         log('step', step)

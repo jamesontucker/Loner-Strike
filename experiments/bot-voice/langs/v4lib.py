@@ -74,6 +74,8 @@ def wait_clear(deadline_min=90):
             why = 'gpu-lock: ' + foreign_lock()
         elif others_busy():
             why = others_busy()
+        elif commit_gb() > float(os.environ.get('V4_COMMIT_GB', '55')):
+            why = 'memory: %.0f GB committed' % commit_gb()
         elif card_free_mb()[1] > int(os.environ.get('V4_BASE_MB', '3200')):
             why = 'the card is in use (%d MB taken)' % card_free_mb()[1]
         elif os.path.exists('F:/gpu-want') and ME not in open('F:/gpu-want', encoding='utf-8', errors='replace').read():
@@ -114,6 +116,16 @@ def note_mine():
 def card_grew():
     """someone else put something on the card since note_mine() (2.5 GB more than ours and the desktop's)"""
     return _mine[0] is not None and card_free_mb()[1] > _mine[0] + 2500 and 'the card filled up (someone else)'
+
+def commit_gb():
+    """the PC's committed memory (GB): the order model's training stalls near the ~73 GB limit (2026-12-23)"""
+    class _PI(ctypes.Structure):
+        _fields_ = [("cb", ctypes.c_ulong), ("CommitTotal", ctypes.c_size_t), ("CommitLimit", ctypes.c_size_t), ("CommitPeak", ctypes.c_size_t),
+                    ("PhysicalTotal", ctypes.c_size_t), ("PhysicalAvailable", ctypes.c_size_t), ("SystemCache", ctypes.c_size_t), ("KernelTotal", ctypes.c_size_t),
+                    ("KernelPaged", ctypes.c_size_t), ("KernelNonpaged", ctypes.c_size_t), ("PageSize", ctypes.c_size_t), ("HandleCount", ctypes.c_ulong),
+                    ("ProcessCount", ctypes.c_ulong), ("ThreadCount", ctypes.c_ulong)]
+    p = _PI(); p.cb = ctypes.sizeof(p); ctypes.windll.psapi.GetPerformanceInfo(ctypes.byref(p), p.cb)
+    return p.CommitTotal * p.PageSize / 2**30
 
 def card_free_mb():
     try:
