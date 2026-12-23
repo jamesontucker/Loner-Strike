@@ -1889,7 +1889,7 @@
       "by": "av",
       "admin": "admin_Grumpf",
       "anon": "en liten fågel",
-      "none": "Inga trådar än. De startar när något händer i ligan: en fuskanklagelse, ett övergångsrykte.",
+      "none": "Inga trådar än. Forumet fylls på under säsongen: scrimförfrågningar, resultat, truppnyheter, LF-inlägg.",
       "foot": "Drivs med vBoard 3.0.1 · Online: {{online}} (medlemmar: {{members}}, gäster: {{guests}})",
       "titles": {
         "claim": "[{{tag}}] fuskar",
@@ -1918,14 +1918,33 @@
         "claim": "Forumdrama från anklagelsen efter er vinst. Ingen behöver posta: admins har sista ordet.",
         "rumor": "Övergångssnack. Halva forumet känner någon som känner någon.",
         "yours": "Er anklagelse mot dem, och vad admins sa.",
-        "other": "Från ligans forum."
+        "other": "Från ligans forum.",
+        "lfClan": "Någon söker en klan.",
+        "recruit": "En klan söker spelare.",
+        "scrim": "Scrimförfrågningar: klaner som söker en träningsmatch.",
+        "poll": "Forumets favoritsysselsättning: att ranka alla.",
+        "config": "Inställningssnack: sens, rates, crosshairs, skärmar.",
+        "newbie": "En ny spelare frågar. Stamgästerna svarar, för det mesta.",
+        "server": "En serverannons.",
+        "mix": "En mix- eller PUG-kväll: den som dyker upp får spela.",
+        "mapPool": "Klagomål på banpoolen.",
+        "lan": "LAN-snack.",
+        "site": "En klans nya webbplats.",
+        "sponsor": "Sponsorrykten kring toppen av tabellen.",
+        "promo": "Uppflyttningssnack: vem går upp den här säsongen?",
+        "trash": "Trash talk före en match.",
+        "ringer": "Anklagelse om inhoppare: någon spelade för ett lag utan att stå i truppen.",
+        "otherResult": "En annan ligamatch, genomsnackad.",
+        "result": "Din match, genomsnackad av båda klanerna och stamgästerna.",
+        "roster": "Truppnyheter.",
+        "signups": "Ligans admins när säsongen börjar."
       },
       "admin": "Ligaadmin",
       "guest": "Gäst",
       "joined": "Medlem sedan: {{when}}",
       "posts": "Inlägg: {{n}}",
       "goneTitle": "Tråden är borta",
-      "gone": "Forumet sparar de tio senaste trådarna. Den här har försvunnit.",
+      "gone": "Gamla trådar försvinner från forumet. Den här är borta.",
       "back": "Tillbaka till forumet"
     },
     "rivals": {
@@ -4290,6 +4309,543 @@
       },
       "yourClaim": {
         "0": "[{{tag}}] här: vi tror att {{them}} fuskar. Admins, kolla gärna på det."
+      },
+      "scene": {
+        "lfClan": {
+          "0": {
+            "title": "söker klan (rifler)",
+            "post": "söker klan. rifler, kört sen 1.3, har mic och vent. on de flesta kvällar efter 8. pm:a mig eller hitta mig på irc"
+          },
+          "1": {
+            "title": "free agent, behöver ett lag",
+            "post": "min gamla klan dog (ledaren fick utegångsförbud lol). söker nåt halvseriöst. kan awpa eller köra entry, ping 30-40"
+          },
+          "2": {
+            "title": "söker seriös klan, 16+",
+            "post": "söker en klan som faktiskt dyker upp på matcherna. ingen pubhjälte, jag callar strats och droppar åt awpern. xfire i profilen"
+          },
+          "3": {
+            "title": "nån klan som behöver en 6:e?",
+            "post": "kan hoppa in på vardagar, kan smokesen på dust2, nuke och train. dålig på inferno, ska inte ljuga"
+          },
+          "re": {
+            "0": "pm:at",
+            "1": "posta en demo först lol",
+            "2": "vad har du för ping på våra servrar",
+            "3": "vi kanske behöver en avbytare, kom in i vår kanal ikväll",
+            "4": "sen 1.3 och fortfarande klanlös? misstänkt",
+            "5": "bump, körde en mix med den här, helt okej aim"
+          }
+        },
+        "recruit": {
+          "0": {
+            "title": "[{{tag}}] rekryterar",
+            "post": "{{clan}} söker en awper. 16+, mic ett krav, måste kunna 3 kvällar i veckan. provspel på vår server, pm:a mig"
+          },
+          "1": {
+            "title": "[{{tag}}] behöver en 5:e inför säsongen",
+            "post": "förlorade en till hans flickvän så vi behöver nån asap. rifler, hyfsad aim, inget drama. vi scrimmar de flesta kvällar"
+          },
+          "2": {
+            "title": "{{clan}} provspel i helgen",
+            "post": "öppna provspel lör och sön. ta med egen cfg, kom i tid. dyker du inte upp på provspelet kan du skita i det"
+          },
+          "3": {
+            "title": "[{{tag}}] söker entry fragger",
+            "post": "behöver nån som faktiskt går in först. lurkers har vi nog av lol. posta ålder, ping och vilka kvällar du kan"
+          },
+          "re": {
+            "0": "pm:at",
+            "1": "vad är åldersgränsen på riktigt, jag är 15 men mogen",
+            "2": "hur många kvällar är 3 kvällar",
+            "3": "förlorade en till flickvännen, klassiker",
+            "4": "måste man ha mic eller räcker det att skriva snabbt",
+            "5": "bump för en bra klan, de dyker faktiskt upp"
+          }
+        },
+        "scrim": {
+          "0": {
+            "title": "scrim ikväll 5v5 {{map}}",
+            "post": "[{{tag}}] söker scrim ikväll kl 21, 5v5 {{map}}, vår server, hltv är uppe. först att svara får den"
+          },
+          "1": {
+            "title": "[{{tag}}] söker scrims den här veckan",
+            "post": "söker scrims vilken kväll som helst den här veckan. vi kör {{map}} och {{map2}}, kan köra andra. adda oss på irc"
+          },
+          "2": {
+            "title": "behöver scrim NU",
+            "post": "5 on, servern redo, {{map}}. nån? även en mix duger, behöver bara 5 kroppar"
+          },
+          "3": {
+            "title": "[{{tag}}] scrimschema",
+            "post": "bokar scrims för de kommande två veckorna. mån, ons och tor lediga. helst {{map2}}, kniv om sidorna"
+          },
+          "re": {
+            "0": "vi är på, joinar er kanal",
+            "1": "vad är ipn",
+            "2": "kan kl 22, inte 21",
+            "3": "ff på eller av?",
+            "4": "vi kör men inte {{map}}. allt utom {{map}}",
+            "5": "scrimmade dem förra veckan, schyssta snubbar, servern laggar lite dock"
+          }
+        },
+        "poll": {
+          "0": {
+            "title": "vilket är bästa laget i {{league}} just nu?",
+            "post": "bara ärliga svar, ingen röstar på sin egen klan"
+          },
+          "1": {
+            "title": "power rankings, kör",
+            "post": "posta er topp 3 i {{league}} den här säsongen. jag börjar: {{top}} etta, alla andra slåss om andraplatsen"
+          },
+          "2": {
+            "title": "omröstning: vem vinner {{league}} den här säsongen",
+            "post": "rösta i tråden, jag räknar på fredag. inga alt-konton [{{topTag}}] lol"
+          },
+          "re": {
+            "0": "{{pick}}, inte ens nära",
+            "1": "{{pick}} på lan, online nån annan",
+            "2": "{{pick}} om deras awper dyker upp",
+            "3": "alla säger {{top}} men de har inte mött nån bra än",
+            "4": "{{pick}}. tråden är meningslös, tabellen finns",
+            "5": "skrällen: {{pick}}"
+          }
+        },
+        "config": {
+          "0": {
+            "title": "posta er sens",
+            "post": "{{sens}} @ {{dpi}}dpi, mx300, steelpad. låg sens eller gå hem"
+          },
+          "1": {
+            "title": "rates-tråd (läs innan du frågar varför du laggar)",
+            "post": "rate 25000, cl_updaterate 101, cl_cmdrate 101, ex_interp 0.01. sitter du på 56k: rate 4500 och be"
+          },
+          "2": {
+            "title": "bästa färgen på crosshairen?",
+            "post": "kört den gröna standarden i 2 år. funderar på cyan. spelar det nån roll eller sitter allt i huvudet"
+          },
+          "3": {
+            "title": "CRT eller LCD för cs?",
+            "post": "farsan vill köpa en LCD. är 100hz på en CRT verkligen så stor grej eller är det en myt"
+          },
+          "re": {
+            "0": "{{sens}} @ {{dpi}}, intellimouse 3.0. byter aldrig",
+            "1": "cl_updaterate 101 på 56k lol lycka till",
+            "2": "CRT. LCD:er ghostar som fan, man ser inget på långt håll",
+            "3": "high sens-spelare är pubhjältar allihop, motbevisa mig",
+            "4": "{{sens}}, m_filter 0, ingen accel. varsågod",
+            "5": "färgen på crosshairen spelar ingen roll, händerna gör det"
+          }
+        },
+        "newbie": {
+          "0": {
+            "title": "hur blir jag bättre på att sikta??",
+            "post": "jag dör mot alla i {{league}}, även på pubbar. några tips? jag tränar på fy_iceworld"
+          },
+          "1": {
+            "title": "noobfråga: vad är 'lo3'",
+            "post": "alla skriver lo3 innan matcher och servern startar om 3 gånger. varför"
+          },
+          "2": {
+            "title": "hur får ni så låg ping",
+            "post": "jag har 80-120 på alla servrar. är det mitt adsl eller min dator. har 56k som backup lol"
+          },
+          "3": {
+            "title": "är duckhopp buggat?",
+            "post": "ibland tar jag lådan på dust2 mid och ibland inte. är det servern eller jag"
+          },
+          "re": {
+            "0": "deathmatchservrar + aimbanor varje dag. det finns ingen genväg",
+            "1": "lo3 = live on 3. den startar om så att alla är redo. välkommen :)",
+            "2": "det är du",
+            "3": "sökfunktionen finns",
+            "4": "stäng kazaa när du lirar",
+            "5": "var snälla mot den nya, vi var alla dåliga en gång. utom jag"
+          }
+        },
+        "server": {
+          "0": {
+            "title": "billiga {{slots}}-slotsservrar för klaner",
+            "post": "{{slots}} slots, 100 tick, hltv-slot ingår. {{price}} i månaden. pm:a mig för en gratis provvecka"
+          },
+          "1": {
+            "title": "[{{tag}}] pubserver är uppe",
+            "post": "kom och lira på vår {{slots}}-slots pub, 24/7 {{map}}, admins on de flesta kvällar, inga awphoror"
+          },
+          "2": {
+            "title": "server att hyra, fråga om admin",
+            "post": "hyr ut vår {{slots}}-slotslåda på vardagskvällar, {{price}} i månaden, ftp-access, hltv. står i en riktig serverhall, inte i min källare"
+          },
+          "re": {
+            "0": "pingade den, 35 härifrån. nice",
+            "1": "{{price}} är rena rånet, jag betalar hälften",
+            "2": "har den hltv för matcher",
+            "3": "får jag admin om jag donerar",
+            "4": "körde på den igår kväll, chokade rejält runt 23"
+          }
+        },
+        "mix": {
+          "0": {
+            "title": "mix ikväll kl 21",
+            "post": "mix på vår server ikväll, behöver 6 till. {{map}} och det som vinner omröstningen. inga inhyrda proffs, inga pubhjältar"
+          },
+          "1": {
+            "title": "PUG-kväll torsdag",
+            "post": "veckans pug, kaptener väljer, lagen klara till 21. skriv upp dig i tråden"
+          },
+          "2": {
+            "title": "sen mix nån?",
+            "post": "kan inte sova, servern är uppe, {{map}}. kom"
+          },
+          "re": {
+            "0": "+1",
+            "1": "+1 om inte {{map}}",
+            "2": "+1, tar med brorsan",
+            "3": "kan inte, skola imorgon",
+            "4": "förra mixen var 4v6 i en timme, organisera bättre pls"
+          }
+        },
+        "mapPool": {
+          "0": {
+            "title": "varför är {{map}} fortfarande med i poolen",
+            "post": "den mest ct-sidiga banan som nånsin gjorts. ta bort den, sätt tillbaka {{map2}}"
+          },
+          "1": {
+            "title": "banpoolen nästa säsong",
+            "post": "snälla admins, mer {{map2}}, mindre {{map}}. vi vet alla att dust2 ändå skulle vinna en omröstning"
+          },
+          "2": {
+            "title": "{{map}} är trasig och alla vet det",
+            "post": "boostställen överallt, en smoke stoppar ett helt lag. vem pickar den här"
+          },
+          "re": {
+            "0": "{{map}} är okej, ert lag kan bara inte köra executes",
+            "1": "{{map2}} är värre och det vet du",
+            "2": "dust2 hela säsongen, problemet löst",
+            "3": "de kommer aldrig ändra det, admins har för mycket att göra",
+            "4": "+1 ta bort {{map}}",
+            "5": "lär dig smokesen"
+          }
+        },
+        "lan": {
+          "0": {
+            "title": "LAN-party på lördag",
+            "post": "min källare, 12 platser, ta med egen dator och en grenkontakt. morsan gör piroger"
+          },
+          "1": {
+            "title": "nån som ska på det stora LANet nästa månad?",
+            "post": "funderar på att köra upp med klanen. vem bär CRT:erna, jag gör det inte igen"
+          },
+          "2": {
+            "title": "turnering på nätcaféet",
+            "post": "nätcaféet på stan kör en 5v5-turnering, $10 i anmälningsavgift, vinnaren får ett grafikkort. vem är med"
+          },
+          "re": {
+            "0": "tar med min 19 tums CRT, behöver två pers som bär",
+            "1": "piroger = jag är med",
+            "2": "förra LANet snubblade nån på switchen i finalen",
+            "3": "föräldrarna sa kanske, alltså nej",
+            "4": "på lan märks det vem som faktiskt är bra"
+          }
+        },
+        "site": {
+          "0": {
+            "title": "[{{tag}}] nya sajten är uppe!",
+            "post": "{{clan}} har äntligen en riktig sajt. nyheter, trupp, demos. skriv i gästboken, flames raderas"
+          },
+          "1": {
+            "title": "kolla vår nya layout",
+            "post": "la hela helgen på [{{tag}}]-sajten. flashintro kommer snart. säg vad ni tycker (var snälla)"
+          },
+          "2": {
+            "title": "[{{tag}}]-sajten har flyttat",
+            "post": "vi har bytt webbhotell, det gamla dog. uppdatera bokmärkena och lägg in oss på er länksida"
+          },
+          "re": {
+            "0": "flashintro lol",
+            "1": "snygg sajt, men musiken startar av sig själv",
+            "2": "skrev i gästboken",
+            "3": "geocities ringde",
+            "4": "länka tillbaka så lägger vi in er"
+          }
+        },
+        "sponsor": {
+          "0": {
+            "title": "[{{sTag}}] har fått sponsor?",
+            "post": "hörde att {{sClan}} snackar med en datorbutik här i stan. gratis musmattor och tröjor iallafall. skönt för dem"
+          },
+          "1": {
+            "title": "sponsorrykte",
+            "post": "sägs att [{{sTag}}] har en hårdvarusponsor på gång om de går upp den här säsongen. nån som vet mer"
+          },
+          "2": {
+            "title": "hur får man ens en sponsor",
+            "post": "[{{sTag}}] ska tydligen ha en nu. mailar man bara företag eller vadå"
+          },
+          "re": {
+            "0": "det är en rabattkupong på 10%, lugna ner er",
+            "1": "gratis headset räknas som sponsor i den här ligan lol",
+            "2": "kul för dem, de har förtjänat det",
+            "3": "nu förlorar de nästa vecka, ni ska se",
+            "4": "min farbror har en datorbutik, vill ni sponsras av en snubbe som heter Bosse"
+          }
+        },
+        "promo": {
+          "0": {
+            "title": "kan [{{usTag}}] gå upp?",
+            "post": "{{us}} ser bra ut den här säsongen. tar de sig till {{up}} eller chokar de i slutspelet?"
+          },
+          "1": {
+            "title": "vem går upp till {{up}} den här säsongen",
+            "post": "[{{usTag}}] och {{other}} ser ut som favoriter. har nån annan en chans?"
+          },
+          "2": {
+            "title": "[{{usTag}}] i {{up}} nästa säsong?",
+            "post": "fortsätter de så här är de borta härifrån. ses i {{up}}"
+          },
+          "re": {
+            "0": "chokar. varje gång",
+            "1": "de kommer bli krossade i {{up}}, hoppet är enormt",
+            "2": "de är på riktigt, såg deras senaste match på hltv",
+            "3": "slutspel är en helt annan sak",
+            "4": "gå upp nu så vi andra får en chans"
+          }
+        },
+        "trash": {
+          "0": {
+            "title": "[{{usTag}}] nästa vecka",
+            "post": "gratis vinst. ses på servern, ta med näsdukar"
+          },
+          "1": {
+            "title": "[{{tag}}] vs [{{usTag}}] tips",
+            "post": "{{win}}-3. och de 3 är ecorundor vi slänger för skojs skull"
+          },
+          "2": {
+            "title": "{{us}} är överskattade",
+            "post": "de har inte slagit nån. vi får se vad som händer när de möter ett riktigt lag"
+          },
+          "3": {
+            "title": "nån som kan säga till [{{usTag}}]",
+            "post": "er servers ping är ett skämt och det är er awper också. ses nästa vecka"
+          },
+          "re": {
+            "0": "stora ord från ett lag som förlorade mot en mix förra veckan",
+            "1": "screenshotta tråden",
+            "2": "och det är därför man inte postar före matchen",
+            "3": "lol nu kör vi",
+            "4": "[{{usTag}}] läser inte ens det här forumet",
+            "5": "popcorn.gif"
+          }
+        },
+        "ringer": {
+          "0": {
+            "title": "[{{fwTag}}] körde med inhoppare",
+            "post": "deras 5:e igår kväll stod inte i truppen. spelar i en högre division, alla vet. admins?"
+          },
+          "1": {
+            "title": "inhoppare i {{league}}?",
+            "post": "[{{fwTag}}] dök upp med en snubbe som ingen nånsin sett och som drog 30 frags på oss. jaha."
+          },
+          "2": {
+            "title": "{{fw}} truppkoll tack",
+            "post": "admins, kan ni kolla vem som spelade för [{{fwTag}}] mot oss? nytt namn, sjuk aim, ”bara en kompis”. okej"
+          },
+          "re": {
+            "0": "eller så förlorade ni bara lol",
+            "1": "det var hans kusin, han är ny",
+            "2": "posta demon eller sluta gnälla",
+            "3": "admins kollar ändå aldrig",
+            "4": "varje lag som slår er har tydligen en inhoppare"
+          }
+        },
+        "otherResult": {
+          "0": {
+            "title": "[{{fwTag}}] {{fws}}-{{fls}} [{{flTag}}]",
+            "post": "gg [{{flTag}}] på {{fmap}}. bra matcher, tack för att ni kom i tid"
+          },
+          "1": {
+            "title": "{{fw}} vs {{fl}} på {{fmap}}",
+            "post": "{{fws}}-{{fls}}. vår awper gick varm, demos upp på sajten senare"
+          },
+          "2": {
+            "title": "demo: [{{fwTag}}] vs [{{flTag}}]",
+            "post": "demon är uppe, {{fmap}}. några av er frågade hur vi kör våra B-executes, varsågoda"
+          },
+          "re": {
+            "0": "gg",
+            "1": "gg wp, rematch?",
+            "2": "{{fmap}} är ändå slantsingling",
+            "3": "nice, såg den på hltv",
+            "4": "deras ecorundor var ett skämt"
+          }
+        },
+        "result": {
+          "title": {
+            "0": "[{{wTag}}] {{ws}}-{{ls}} [{{lTag}}] ({{map}})",
+            "1": "{{w}} vs {{l}}: {{ws}}-{{ls}} på {{map}}",
+            "2": "gg [{{lTag}}] ({{map}})"
+          },
+          "titleNoshow": "[{{lTag}}] uteblev mot [{{wTag}}]",
+          "titleForfeit": "[{{lTag}}] lämnar walkover mot [{{wTag}}]",
+          "win": {
+            "0": "gg [{{lTag}}]. {{star}} gick varm på {{map}}, tack för matcherna",
+            "1": "{{ws}}-{{ls}}, bra match. tack till alla som tittade",
+            "2": "gg wp. {{map}} är vår bana nu, sorry not sorry",
+            "3": "bra matcher [{{lTag}}], jämnare än siffrorna. demo på vår sajt",
+            "4": "{{star}} bar laget, vi andra bara tittade på. gg"
+          },
+          "draw": {
+            "0": "{{ws}}-{{ls}}, oavgjort. ingen är nöjd, gg ändå",
+            "1": "lika på {{map}}. rematch som scrim när ni vill"
+          },
+          "noshow": {
+            "0": "Admin: [{{lTag}}] dök inte upp. Walkover-vinst till [{{wTag}}]. Regler är regler.",
+            "1": "Admin: [{{lTag}}] uteblev efter 15 minuter. [{{wTag}}] får vinsten."
+          },
+          "forfeit": {
+            "0": "Admin: [{{lTag}}] lämnade mitt i matchen. Det räknas som walkover, [{{wTag}}] vinner.",
+            "1": "Admin: [{{lTag}}] spelade inte klart matchen. Walkover-vinst till [{{wTag}}]."
+          },
+          "re": {
+            "winner": {
+              "0": "gg [{{lTag}}]",
+              "1": "ez",
+              "2": "sa ju att {{map}} var vår",
+              "3": "{{star}} MVP",
+              "4": "bra match, er entry var irriterande lol",
+              "5": "nästa."
+            },
+            "gg": {
+              "0": "gg wp, ni förtjänade det",
+              "1": "gg, vi tar er i returen",
+              "2": "gg. våra ecorundor kostade oss den",
+              "3": "gg, {{star}} var helt sjuk"
+            },
+            "salty": {
+              "0": "lagg. er server står i källaren",
+              "1": "gg antar jag. vi körde med 2 avbytare",
+              "2": "hälften av oss satt på 56k, betyder inget",
+              "3": "snyggt campat",
+              "4": "{{map}} är en skämtbana, rematch på en riktig bana"
+            },
+            "crowd": {
+              "0": "såg den på hltv, pistolrundan var sjuk",
+              "1": "jämn match, gg båda",
+              "2": "lol vilka siffror",
+              "3": "demo? vill se den clutchen",
+              "4": "[{{wTag}}] ser starka ut den här säsongen",
+              "5": "var fanns den här insatsen förra säsongen"
+            },
+            "streakWon": {
+              "0": "det är {{streak}} raka vinster för [{{sTag}}]. nån måste stoppa dem",
+              "1": "[{{sTag}}] har vunnit {{streak}} raka, vem står på tur",
+              "2": "{{streak}} raka. är de faktiskt bra nu?"
+            },
+            "streakLost": {
+              "0": "{{streak}} raka förluster för [{{sTag}}], tuff säsong",
+              "1": "[{{sTag}}] kan inte vinna en match på sistone"
+            },
+            "ringer": {
+              "0": "vem är {{star}}? aldrig sett det namnet i {{league}}. inhoppare much",
+              "1": "snygg inhoppare",
+              "2": "{{star}} är absolut ingen smurf från en högre division, visst"
+            },
+            "free": {
+              "0": "vi var på servern prick 21. gratis vinst antar jag",
+              "1": "väntade 20 min för ingenting",
+              "2": "gg no show"
+            },
+            "dispute": {
+              "0": "vår server kraschade och vi bad om ny tid. kolla dina pm, admin",
+              "1": "halva laget hade strömavbrott, vi postade det innan matchen",
+              "2": "de kunde inte vänta 5 minuter. stilfullt"
+            },
+            "sorry": {
+              "0": "sorry gubbar, fick inte ihop 5. rematch som scrim?",
+              "1": "vårt fel. händer inte igen",
+              "2": "verkliga livet kom emellan, sorry [{{wTag}}]"
+            },
+            "admin": {
+              "0": "Admin: Walkovern står kvar. Begäran om ny tid ska in 24 timmar innan, det står i reglerna.",
+              "1": "Admin: Låst. Ta det i PM."
+            }
+          }
+        },
+        "roster": {
+          "join": {
+            "0": {
+              "title": "[{{usTag}}] välkomnar {{name}}",
+              "post": "välkomna {{name}} till {{us}}. provspelet gick bra, första matchen nästa vecka"
+            },
+            "1": {
+              "title": "truppuppdatering: {{name}} går till [{{usTag}}]",
+              "post": "{{name}} är med. vi behövde nån som pratar på vent, nu har vi nån som aldrig slutar"
+            },
+            "2": {
+              "title": "ny medlem",
+              "post": "[{{usTag}}] har värvat {{name}}. scrims välkomna"
+            }
+          },
+          "leave": {
+            "0": {
+              "title": "{{name}} lämnar [{{usTag}}]",
+              "post": "{{name}} är inte längre med oss. inget drama, lycka till där ute"
+            },
+            "1": {
+              "title": "truppändring",
+              "post": "{{name}} och [{{usTag}}] har gått skilda vägar. vi kollar efter en ersättare"
+            }
+          },
+          "newClan": {
+            "0": {
+              "title": "ny klan: {{us}} [{{usTag}}]",
+              "post": "hej allihop, vi är nya i {{league}}: {{names}}. vi scrimmar de flesta kvällar, adda oss på irc"
+            },
+            "1": {
+              "title": "[{{usTag}}] är här",
+              "post": "{{us}} har precis bildats. trupp: {{names}}. ta det lugnt med oss (gör det inte)"
+            }
+          },
+          "re": {
+            "join": {
+              "0": "välkommen",
+              "1": "bra värvning",
+              "2": "gl den här säsongen",
+              "3": "vem? aldrig hört talas om"
+            },
+            "leave": {
+              "0": "rip",
+              "1": "vart nu?",
+              "2": "såg det komma"
+            },
+            "newClan": {
+              "0": "välkomna till {{league}}",
+              "1": "scrimma oss nån gång",
+              "2": "ännu en ny klan, coolt. ses på servern"
+            }
+          }
+        },
+        "signups": {
+          "0": {
+            "title": "{{league}}: nya säsongsschemat är uppe",
+            "post": "Schemat är uppe. MR{{mr}}, 5v5, den som inte dykt upp efter 15 minuter förlorar på walkover, demos på begäran. glhf allihop"
+          },
+          "1": {
+            "title": "{{league}}: säsongen drar igång nu",
+            "post": "Spelschemat är publicerat. Matchservrar måste ha en HLTV-slot. Läs regeltråden innan ni ställer frågor, tack."
+          },
+          "2": {
+            "title": "säsongsregler + schema",
+            "post": "Samma regler som förra säsongen: MR{{mr}}, kniv om sidorna, ff på, inga scripts. Rapportera resultat i det här forumet."
+          },
+          "re": {
+            "0": "glhf allihop",
+            "1": "får vi byta tagg mitt i säsongen?",
+            "2": "när börjar slutspelet",
+            "3": "{{map}} vecka 1, nice",
+            "4": "vem har fortfarande en klan kvar från förra säsongen lol"
+          }
+        }
       }
     },
     "news": {
