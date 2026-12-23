@@ -438,7 +438,12 @@
       "19": "Mahe rock, folk ja maailmamuusika, käsitsi miksitud",
       "20": "Fännide videomängumuusika remiksid",
       "21": "Chiptune'id vanadelt konsoolidelt ja arvutitelt",
-      "22": "Rahulik videomängumuusika"
+      "22": "Rahulik videomängumuusika",
+      "23": "90ndate eurodance ja europop, tantsupõranda suurimad hitid",
+      "24": "Eurobeat, Super Eurobeati ja Initial D kõla",
+      "25": "Igasugune metal, thrashist ja doomist black metalini",
+      "26": "Heavy metal, klassika ja uus",
+      "27": "2000ndate rock, post-grunge ja alternatiivrock"
     },
     "failed": "See jaam ei vasta. Proovi mõnda teist.",
     "failedCodecLinux": "See jaam ei mängi: MP3- ja AAC-raadio vajab GStreameri pluginaid. Paigalda need (Ubuntus või Debianis: gstreamer1.0-plugins-good ja gstreamer1.0-libav) ja käivita siis Loner-Strike uuesti.",
@@ -465,6 +470,28 @@
     "chill": "Rahulik",
     "support": "Toeta SomaFM-i",
     "live": "Eetris",
-    "button": "Raadio"
+    "button": "Raadio",
+    "mine": "Sinu",
+    "add": {
+      "open": "Lisa jaam",
+      "name": "Nimi",
+      "link": "Voo link",
+      "hint": "Otse MP3- või AAC-voog või .pls- või .m3u-esitusloendi link. Salvestatakse sellesse arvutisse.",
+      "save": "Lisa",
+      "checking": "Kontrollin…",
+      "cancel": "Loobu",
+      "remove": "Eemalda {{name}}",
+      "removed": "{{name}} eemaldatud",
+      "err": {
+        "noName": "Anna jaamale nimi.",
+        "taken": "Jaam nimega {{name}} on juba olemas.",
+        "full": "Saad lisada kuni {{max}} jaama. Eemalda enne üks.",
+        "badUrl": "See pole voo link. Kleebi link, mis algab http:// või https://.",
+        "hls": "See on HLS-voog (.m3u8), mida raadio mängida ei saa. Otsi jaama MP3- või AAC-linki.",
+        "playlistBlocked": "Esitusloendit ei õnnestunud lugeda. Ava see tekstiredaktoris ja kleebi sealt voo link.",
+        "playlistEmpty": "Selles esitusloendis pole voo linki.",
+        "noPlay": "See link ei mänginud. Kontrolli, et see on otse MP3- või AAC-voog, mitte jaama veebileht, ja et jaam on eetris."
+      }
+    }
   }
 }

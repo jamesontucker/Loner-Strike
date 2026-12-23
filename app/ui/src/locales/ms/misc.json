@@ -429,7 +429,12 @@
       "19": "Rock lembut, folk dan muzik dunia, dipilih sendiri oleh DJ",
       "20": "Remix peminat muzik video game",
       "21": "Chiptune dari konsol dan komputer lama",
-      "22": "Muzik video game yang tenang"
+      "22": "Muzik video game yang tenang",
+      "23": "Eurodance dan europop era 90-an, lagu hit besar lantai tarian",
+      "24": "Eurobeat, bunyi Super Eurobeat dan Initial D",
+      "25": "Metal pelbagai jenis, daripada thrash dan doom hingga black metal",
+      "26": "Heavy metal, yang klasik dan yang baharu",
+      "27": "Rock era 2000-an, post-grunge dan rock alternatif"
     },
     "failed": "Stesen ini tidak menjawab. Cuba yang lain.",
     "failedCodecLinux": "Stesen ini tidak dapat dimainkan: radio MP3 dan AAC perlukan plugin GStreamer. Pasang dahulu (di Ubuntu atau Debian: gstreamer1.0-plugins-good dan gstreamer1.0-libav), kemudian mulakan semula Loner-Strike.",
@@ -456,6 +461,28 @@
     "chill": "Santai",
     "support": "Sokong SomaFM",
     "live": "Live",
-    "button": "Radio"
+    "button": "Radio",
+    "mine": "Milik anda",
+    "add": {
+      "open": "Tambah stesen",
+      "name": "Nama",
+      "link": "Pautan strim",
+      "hint": "Strim MP3 atau AAC terus, atau pautan senarai main .pls atau .m3u. Disimpan pada komputer ini.",
+      "save": "Tambah",
+      "checking": "Menyemak…",
+      "cancel": "Batal",
+      "remove": "Buang {{name}}",
+      "removed": "{{name}} dibuang",
+      "err": {
+        "noName": "Beri stesen itu nama.",
+        "taken": "Sudah ada stesen bernama {{name}}.",
+        "full": "Anda boleh tambah sehingga {{max}} stesen. Buang satu dahulu.",
+        "badUrl": "Itu bukan pautan strim. Tampal pautan yang bermula dengan http:// atau https://.",
+        "hls": "Itu strim HLS (.m3u8), yang tidak dapat dimainkan oleh radio. Cari pautan MP3 atau AAC stesen itu.",
+        "playlistBlocked": "Senarai main itu tidak dapat dibaca. Buka dalam editor teks dan tampal pautan strim di dalamnya.",
+        "playlistEmpty": "Senarai main itu tiada pautan strim.",
+        "noPlay": "Pautan itu tidak berbunyi. Semak sama ada ia strim MP3 atau AAC terus, bukan laman web stesen, dan stesen itu sedang bersiaran."
+      }
+    }
   }
 }

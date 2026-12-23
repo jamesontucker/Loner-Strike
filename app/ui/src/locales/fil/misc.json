@@ -438,7 +438,12 @@
       "19": "Malumanay na rock, folk at world music, mano-manong mix",
       "20": "Fan remix ng video game music",
       "21": "Chiptune mula sa mga lumang console at computer",
-      "22": "Kalmadong video game music"
+      "22": "Kalmadong video game music",
+      "23": "Eurodance at Europop ng 90s, ang malalaking hit sa dance floor",
+      "24": "Eurobeat, ang tunog ng Super Eurobeat at Initial D",
+      "25": "Metal ng bawat uri, mula thrash at doom hanggang black metal",
+      "26": "Heavy metal, ang mga klasiko at ang bago",
+      "27": "Rock ng 2000s, post-grunge at alt rock"
     },
     "failed": "Hindi sumasagot ang istasyong ito. Subukan ang iba.",
     "failedCodecLinux": "Hindi tumutugtog ang istasyong ito: kailangan ng MP3 at AAC na radyo ang mga plugin ng GStreamer. I-install ang mga ito (sa Ubuntu o Debian: gstreamer1.0-plugins-good at gstreamer1.0-libav), saka i-restart ang Loner-Strike.",
@@ -465,6 +470,28 @@
     "chill": "Chill",
     "support": "Suportahan ang SomaFM",
     "live": "Live",
-    "button": "Radyo"
+    "button": "Radyo",
+    "mine": "Iyo",
+    "add": {
+      "open": "Magdagdag ng istasyon",
+      "name": "Pangalan",
+      "link": "Link ng stream",
+      "hint": "Direktang MP3 o AAC stream, o link ng .pls o .m3u na playlist. Naka-save sa computer na ito.",
+      "save": "Idagdag",
+      "checking": "Sinusuri…",
+      "cancel": "Kanselahin",
+      "remove": "Alisin ang {{name}}",
+      "removed": "Inalis ang {{name}}",
+      "err": {
+        "noName": "Bigyan ng pangalan ang istasyon.",
+        "taken": "May istasyon nang nagngangalang {{name}}.",
+        "full": "Hanggang {{max}} istasyon ang puwede mong idagdag. Mag-alis muna ng isa.",
+        "badUrl": "Hindi iyan link ng stream. Mag-paste ng link na nagsisimula sa http:// o https://.",
+        "hls": "HLS stream (.m3u8) iyan, na hindi kayang i-play ng radyo. Hanapin ang MP3 o AAC na link ng istasyon.",
+        "playlistBlocked": "Hindi mabasa ang playlist na iyan. Buksan ito sa text editor at i-paste ang link ng stream na nasa loob nito.",
+        "playlistEmpty": "Walang link ng stream sa playlist na iyan.",
+        "noPlay": "Hindi tumugtog ang link na iyan. Tingnan kung direktang MP3 o AAC stream ito, hindi ang web page ng istasyon, at kung nasa ere ang istasyon."
+      }
+    }
   }
 }

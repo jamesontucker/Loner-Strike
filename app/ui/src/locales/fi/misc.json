@@ -438,7 +438,12 @@
       "19": "Pehmeää rockia, folkia ja maailmanmusiikkia käsin miksattuna",
       "20": "Fanien remiksejä pelimusiikista",
       "21": "Chiptunea vanhoilta konsoleilta ja tietokoneilta",
-      "22": "Rauhallista pelimusiikkia"
+      "22": "Rauhallista pelimusiikkia",
+      "23": "90-luvun eurodancea ja europopia, tanssilattioiden suurimmat hitit",
+      "24": "Eurobeatia, Super Eurobeatin ja Initial D:n soundi",
+      "25": "Metallia joka lähtöön, thrashista ja doomista black metaliin",
+      "26": "Heavy metalia, klassikoita ja uutta",
+      "27": "2000-luvun rockia, post-grungea ja vaihtoehtorockia"
     },
     "failed": "Tämä kanava ei vastaa. Kokeile toista.",
     "failedCodecLinux": "Tämä kanava ei soi: MP3- ja AAC-radio tarvitsee GStreamerin lisäosat. Asenna ne (Ubuntussa tai Debianissa: gstreamer1.0-plugins-good ja gstreamer1.0-libav) ja käynnistä sitten Loner-Strike uudelleen.",
@@ -465,6 +470,28 @@
     "chill": "Rento",
     "support": "Tue SomaFM:ää",
     "live": "Live",
-    "button": "Radio"
+    "button": "Radio",
+    "mine": "Oma",
+    "add": {
+      "open": "Lisää kanava",
+      "name": "Nimi",
+      "link": "Striimin linkki",
+      "hint": "Suora MP3- tai AAC-striimi tai .pls- tai .m3u-soittolistan linkki. Tallennetaan tälle tietokoneelle.",
+      "save": "Lisää",
+      "checking": "Tarkistetaan…",
+      "cancel": "Peruuta",
+      "remove": "Poista {{name}}",
+      "removed": "{{name}} poistettu",
+      "err": {
+        "noName": "Anna kanavalle nimi.",
+        "taken": "Kanava nimeltä {{name}} on jo olemassa.",
+        "full": "Voit lisätä enintään {{max}} kanavaa. Poista ensin jokin.",
+        "badUrl": "Tämä ei ole striimin linkki. Liitä linkki, joka alkaa http:// tai https://.",
+        "hls": "Tämä on HLS-striimi (.m3u8), jota radio ei osaa soittaa. Etsi kanavan MP3- tai AAC-linkki.",
+        "playlistBlocked": "Soittolistaa ei voitu lukea. Avaa se tekstieditorissa ja liitä sen sisältämä striimin linkki.",
+        "playlistEmpty": "Soittolistassa ei ole striimin linkkiä.",
+        "noPlay": "Linkki ei soinut. Tarkista, että se on suora MP3- tai AAC-striimi eikä kanavan verkkosivu ja että kanava on lähetyksessä."
+      }
+    }
   }
 }

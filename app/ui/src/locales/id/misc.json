@@ -429,7 +429,12 @@
       "19": "Rock lembut, folk dan world music, dimix manual",
       "20": "Remix musik video game buatan fans",
       "21": "Chiptune dari konsol dan komputer jadul",
-      "22": "Musik video game yang tenang"
+      "22": "Musik video game yang tenang",
+      "23": "Eurodance dan europop era 90-an, hit-hit besar lantai dansa",
+      "24": "Eurobeat, suara Super Eurobeat dan Initial D",
+      "25": "Metal segala jenis, dari thrash dan doom sampai black metal",
+      "26": "Heavy metal, yang klasik dan yang baru",
+      "27": "Rock tahun 2000-an, post-grunge dan rock alternatif"
     },
     "failed": "Stasiun ini tidak merespons. Coba yang lain.",
     "failedCodecLinux": "Stasiun ini tidak bisa diputar: radio MP3 dan AAC butuh plugin GStreamer. Pasang dulu (di Ubuntu atau Debian: gstreamer1.0-plugins-good dan gstreamer1.0-libav), lalu mulai ulang Loner-Strike.",
@@ -456,6 +461,28 @@
     "chill": "Santai",
     "support": "Dukung SomaFM",
     "live": "Live",
-    "button": "Radio"
+    "button": "Radio",
+    "mine": "Milikmu",
+    "add": {
+      "open": "Tambah stasiun",
+      "name": "Nama",
+      "link": "Tautan stream",
+      "hint": "Stream MP3 atau AAC langsung, atau tautan playlist .pls atau .m3u. Disimpan di komputer ini.",
+      "save": "Tambah",
+      "checking": "Memeriksa…",
+      "cancel": "Batal",
+      "remove": "Hapus {{name}}",
+      "removed": "{{name}} dihapus",
+      "err": {
+        "noName": "Beri nama stasiunnya.",
+        "taken": "Sudah ada stasiun bernama {{name}}.",
+        "full": "Kamu bisa menambah hingga {{max}} stasiun. Hapus satu dulu.",
+        "badUrl": "Itu bukan tautan stream. Tempel tautan yang diawali http:// atau https://.",
+        "hls": "Itu stream HLS (.m3u8), yang tidak bisa diputar radio. Cari tautan MP3 atau AAC stasiunnya.",
+        "playlistBlocked": "Playlist itu tidak bisa dibaca. Buka di editor teks lalu tempel tautan stream yang ada di dalamnya.",
+        "playlistEmpty": "Playlist itu tidak berisi tautan stream.",
+        "noPlay": "Tautan itu tidak berbunyi. Pastikan itu stream MP3 atau AAC langsung, bukan halaman web stasiun, dan stasiunnya sedang mengudara."
+      }
+    }
   }
 }

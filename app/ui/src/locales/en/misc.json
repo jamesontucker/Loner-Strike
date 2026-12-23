@@ -451,7 +451,12 @@
       "19": "Mellow rock, folk and world music, mixed by hand",
       "20": "Fan remixes of video game music",
       "21": "Chiptunes from old consoles and computers",
-      "22": "Calm video game music"
+      "22": "Calm video game music",
+      "23": "90s eurodance and Europop, the big dancefloor hits",
+      "24": "Eurobeat, the Super Eurobeat and Initial D sound",
+      "25": "Metal of every kind, from thrash and doom to black metal",
+      "26": "Heavy metal, the classics and the new",
+      "27": "2000s rock, post-grunge and alt rock"
     },
     "failed": "This station isn't answering. Try another.",
     "failedCodecLinux": "This station won't play: MP3 and AAC radio needs GStreamer's plugins. Install them (on Ubuntu or Debian: gstreamer1.0-plugins-good and gstreamer1.0-libav), then restart Loner-Strike.",
@@ -478,6 +483,28 @@
     "chill": "Chill",
     "support": "Support SomaFM",
     "live": "Live",
-    "button": "Radio"
+    "button": "Radio",
+    "mine": "Yours",
+    "add": {
+      "open": "Add a station",
+      "name": "Name",
+      "link": "Stream link",
+      "hint": "A direct MP3 or AAC stream, or a .pls or .m3u playlist link. Saved on this computer.",
+      "save": "Add",
+      "checking": "Checking…",
+      "cancel": "Cancel",
+      "remove": "Remove {{name}}",
+      "removed": "Removed {{name}}",
+      "err": {
+        "noName": "Give the station a name.",
+        "taken": "There's already a station called {{name}}.",
+        "full": "You can add up to {{max}} stations. Remove one first.",
+        "badUrl": "That isn't a stream link. Paste one that starts with http:// or https://.",
+        "hls": "That's an HLS stream (.m3u8), which the radio can't play. Look for the station's MP3 or AAC link.",
+        "playlistBlocked": "Couldn't read that playlist. Open it in a text editor and paste the stream link from inside it.",
+        "playlistEmpty": "That playlist has no stream link in it.",
+        "noPlay": "That link didn't play. Check that it's a direct MP3 or AAC stream, not the station's web page, and that the station is on air."
+      }
+    }
   }
 }

@@ -438,7 +438,12 @@
       "19": "Lugn rock, folk och världsmusik, handmixad",
       "20": "Fanremixar av spelmusik",
       "21": "Chiptunes från gamla konsoler och datorer",
-      "22": "Lugn spelmusik"
+      "22": "Lugn spelmusik",
+      "23": "Eurodance och europop från 90-talet, de stora dansgolvshitsen",
+      "24": "Eurobeat, ljudet från Super Eurobeat och Initial D",
+      "25": "Metal av alla sorter, från thrash och doom till black metal",
+      "26": "Heavy metal, klassikerna och det nya",
+      "27": "Rock från 2000-talet, postgrunge och alternativ rock"
     },
     "failed": "Den här kanalen svarar inte. Prova en annan.",
     "failedCodecLinux": "Den här kanalen spelar inte: MP3- och AAC-radio behöver GStreamers plugins. Installera dem (på Ubuntu eller Debian: gstreamer1.0-plugins-good och gstreamer1.0-libav) och starta sedan om Loner-Strike.",
@@ -465,6 +470,28 @@
     "chill": "Chill",
     "support": "Stöd SomaFM",
     "live": "Live",
-    "button": "Radio"
+    "button": "Radio",
+    "mine": "Din",
+    "add": {
+      "open": "Lägg till en kanal",
+      "name": "Namn",
+      "link": "Strömlänk",
+      "hint": "En direkt MP3- eller AAC-ström, eller en länk till en .pls- eller .m3u-spellista. Sparas på den här datorn.",
+      "save": "Lägg till",
+      "checking": "Kontrollerar…",
+      "cancel": "Avbryt",
+      "remove": "Ta bort {{name}}",
+      "removed": "{{name}} borttagen",
+      "err": {
+        "noName": "Ge kanalen ett namn.",
+        "taken": "Det finns redan en kanal som heter {{name}}.",
+        "full": "Du kan lägga till upp till {{max}} kanaler. Ta bort en först.",
+        "badUrl": "Det där är ingen strömlänk. Klistra in en som börjar med http:// eller https://.",
+        "hls": "Det är en HLS-ström (.m3u8), som radion inte kan spela. Leta efter kanalens MP3- eller AAC-länk.",
+        "playlistBlocked": "Det gick inte att läsa spellistan. Öppna den i en textredigerare och klistra in strömlänken som står i den.",
+        "playlistEmpty": "Det finns ingen strömlänk i spellistan.",
+        "noPlay": "Länken spelade inte. Kontrollera att det är en direkt MP3- eller AAC-ström, inte kanalens webbsida, och att kanalen sänder."
+      }
+    }
   }
 }

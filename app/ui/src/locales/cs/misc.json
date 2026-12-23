@@ -447,7 +447,12 @@
       "19": "Klidný rock, folk a world music, mixované ručně",
       "20": "Fanouškovské remixy herní hudby",
       "21": "Chiptuny ze starých konzolí a počítačů",
-      "22": "Klidná herní hudba"
+      "22": "Klidná herní hudba",
+      "23": "Eurodance a europop z 90. let, velké taneční hity",
+      "24": "Eurobeat, zvuk Super Eurobeat a Initial D",
+      "25": "Metal všeho druhu, od thrashe a doomu po black metal",
+      "26": "Heavy metal, klasika i novinky",
+      "27": "Rock z nultých let, post-grunge a alternativní rock"
     },
     "failed": "Tahle stanice neodpovídá. Zkus jinou.",
     "failedCodecLinux": "Tahle stanice nehraje: rádio v MP3 a AAC potřebuje pluginy GStreameru. Nainstaluj je (na Ubuntu nebo Debianu: gstreamer1.0-plugins-good a gstreamer1.0-libav) a pak Loner-Strike restartuj.",
@@ -474,6 +479,28 @@
     "chill": "Pohoda",
     "support": "Podpořit SomaFM",
     "live": "Živě",
-    "button": "Rádio"
+    "button": "Rádio",
+    "mine": "Tvoje",
+    "add": {
+      "open": "Přidat stanici",
+      "name": "Název",
+      "link": "Odkaz na stream",
+      "hint": "Přímý stream MP3 nebo AAC, nebo odkaz na playlist .pls či .m3u. Uloží se v tomhle počítači.",
+      "save": "Přidat",
+      "checking": "Kontroluji…",
+      "cancel": "Zrušit",
+      "remove": "Odebrat {{name}}",
+      "removed": "{{name}} odebrána",
+      "err": {
+        "noName": "Dej stanici název.",
+        "taken": "Stanice s názvem {{name}} už existuje.",
+        "full": "Můžeš přidat až {{max}} stanic. Nejdřív jednu odeber.",
+        "badUrl": "Tohle není odkaz na stream. Vlož odkaz, který začíná http:// nebo https://.",
+        "hls": "Tohle je stream HLS (.m3u8), který rádio neumí přehrát. Najdi odkaz stanice na MP3 nebo AAC.",
+        "playlistBlocked": "Playlist se nepodařilo přečíst. Otevři ho v textovém editoru a vlož odkaz na stream, který v něm je.",
+        "playlistEmpty": "V tomhle playlistu není žádný odkaz na stream.",
+        "noPlay": "Odkaz nehrál. Zkontroluj, že jde o přímý stream MP3 nebo AAC, ne o web stanice, a že stanice právě vysílá."
+      }
+    }
   }
 }

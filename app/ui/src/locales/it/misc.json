@@ -438,7 +438,12 @@
       "19": "Rock tranquillo, folk e world music, mixati a mano",
       "20": "Remix dei fan di musiche dei videogiochi",
       "21": "Chiptune da vecchie console e computer",
-      "22": "Musica dei videogiochi rilassante"
+      "22": "Musica dei videogiochi rilassante",
+      "23": "Eurodance ed europop anni '90, le grandi hit da discoteca",
+      "24": "Eurobeat, il suono di Super Eurobeat e Initial D",
+      "25": "Metal di ogni tipo, dal thrash e dal doom al black metal",
+      "26": "Heavy metal, i classici e le novità",
+      "27": "Rock degli anni 2000, post-grunge e alternative rock"
     },
     "failed": "Questa stazione non risponde. Provane un'altra.",
     "failedCodecLinux": "Questa stazione non parte: la radio MP3 e AAC ha bisogno dei plugin di GStreamer. Installali (su Ubuntu o Debian: gstreamer1.0-plugins-good e gstreamer1.0-libav), poi riavvia Loner-Strike.",
@@ -465,6 +470,28 @@
     "chill": "Chill",
     "support": "Sostieni SomaFM",
     "live": "Live",
-    "button": "Radio"
+    "button": "Radio",
+    "mine": "Tua",
+    "add": {
+      "open": "Aggiungi una stazione",
+      "name": "Nome",
+      "link": "Link dello stream",
+      "hint": "Uno stream MP3 o AAC diretto, o il link di una playlist .pls o .m3u. Salvata su questo computer.",
+      "save": "Aggiungi",
+      "checking": "Controllo…",
+      "cancel": "Annulla",
+      "remove": "Rimuovi {{name}}",
+      "removed": "{{name}} rimossa",
+      "err": {
+        "noName": "Dai un nome alla stazione.",
+        "taken": "C'è già una stazione chiamata {{name}}.",
+        "full": "Puoi aggiungere fino a {{max}} stazioni. Rimuovine prima una.",
+        "badUrl": "Questo non è un link di stream. Incollane uno che inizi con http:// o https://.",
+        "hls": "È uno stream HLS (.m3u8), che la radio non può riprodurre. Cerca il link MP3 o AAC della stazione.",
+        "playlistBlocked": "Impossibile leggere la playlist. Aprila in un editor di testo e incolla il link dello stream che contiene.",
+        "playlistEmpty": "La playlist non contiene nessun link di stream.",
+        "noPlay": "Il link non è partito. Controlla che sia uno stream MP3 o AAC diretto, non la pagina web della stazione, e che la stazione sia in onda."
+      }
+    }
   }
 }

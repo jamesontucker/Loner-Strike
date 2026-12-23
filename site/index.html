@@ -2109,6 +2109,11 @@ footer { padding-bottom: calc(48px + var(--radio-clear, 0px)); }
       { name: "Radio Bob Nu Metal", desc: "Nu metal, from Korn to Linkin Park", stream: "https://streams.radiobob.de/numetal/mp3-192/", site: "https://www.radiobob.de/", credit: "Radio Bob" },
       { name: "Generations 2000s", desc: "2000s rap and R&B, by Paris hip-hop station Generations", stream: "https://generations-2000.ice.infomaniak.ch/generations-2000.mp3", site: "https://generations.fr/radio/webradio/53/generations-2000-s", credit: "Generations: 2000s" },
       { name: "Generations R&B Classic", desc: "Throwback R&B from the 90s and 2000s", stream: "https://generations-rnb-gold.ice.infomaniak.ch/generations-rnb-gold.mp3", site: "https://generations.fr/radio/webradio/20/generations-r-b-classic", credit: "Generations: R&B Classic" },
+      { name: "90s90s Eurodance", desc: "90s eurodance and Europop, the big dancefloor hits", stream: "https://streams.90s90s.de/eurodance/mp3-192/", site: "https://www.90s90s.de/", credit: "90s90s: Eurodance" },
+      { name: "laut.fm Eurobeat", desc: "Eurobeat, the Super Eurobeat and Initial D sound", stream: "https://eurobeat.stream.laut.fm/eurobeat", site: "https://laut.fm/eurobeat", credit: "laut.fm: Eurobeat", lautfm: true, now: "https://api.laut.fm/station/eurobeat/current_song" },
+      { name: "SomaFM Metal Detector", desc: "Metal of every kind, from thrash and doom to black metal", stream: "https://ice1.somafm.com/metal-128-mp3", site: "https://somafm.com/metal/", credit: "SomaFM: Metal Detector", soma: true, now: "https://somafm.com/songs/metal.json" },
+      { name: "Radio Bob Metal", desc: "Heavy metal, the classics and the new", stream: "https://streams.radiobob.de/bob-metal/mp3-192/", site: "https://www.radiobob.de/", credit: "Radio Bob: Metal" },
+      { name: "Radio Bob 2000s Rock", desc: "2000s rock, post-grunge and alt rock", stream: "https://streams.radiobob.de/2000er/mp3-192/", site: "https://www.radiobob.de/", credit: "Radio Bob: 2000s Rock" },
       { name: "SomaFM Groove Salad", desc: "Ambient and downtempo", stream: "https://ice1.somafm.com/groovesalad-128-mp3", site: "https://somafm.com/groovesalad/", credit: "SomaFM: Groove Salad", soma: true, chill: true, now: "https://somafm.com/songs/groovesalad.json" },
       { name: "SomaFM Drone Zone", desc: "Ambient textures with no beat", stream: "https://ice1.somafm.com/dronezone-128-mp3", site: "https://somafm.com/dronezone/", credit: "SomaFM: Drone Zone", soma: true, chill: true, now: "https://somafm.com/songs/dronezone.json" },
       { name: "SomaFM Fluid", desc: "Instrumental hip-hop and future soul", stream: "https://ice1.somafm.com/fluid-128-mp3", site: "https://somafm.com/fluid/", credit: "SomaFM: Fluid", soma: true, chill: true, now: "https://somafm.com/songs/fluid.json" },
@@ -2126,12 +2131,12 @@ footer { padding-bottom: calc(48px + var(--radio-clear, 0px)); }
       drop(k) { try { localStorage.removeItem(k); } catch {} },
     };
     // The station picked last time, kept by name so new stations don't move anyone's pick. Older
-    // versions kept its place in the list instead: two stations went in at 11 since, before the chill ones.
+    // versions kept its place in the list instead: seven stations went in at 11 since, before the chill ones.
     const savedStation = () => {
       const byName = STATIONS.findIndex((s) => s.name === keep.get("ls-radio-name"));
       if (byName >= 0) return byName;
       const old = Number(keep.get("ls-radio-station")) || 0;
-      return Math.min(STATIONS.length - 1, Math.max(0, old >= 11 ? old + 2 : old));
+      return Math.min(STATIONS.length - 1, Math.max(0, old >= 11 ? old + 7 : old));
     };
     const $ = (id) => document.getElementById(`radio-${id}`);
     const box = document.getElementById("radio");
@@ -2208,6 +2213,8 @@ footer { padding-bottom: calc(48px + var(--radio-clear, 0px)); }
         } else if (s.azuracast) {
           const song = j?.now_playing?.song;
           t = song ? [song.artist, song.title].filter(Boolean).join(" - ") : "";
+        } else if (s.lautfm) {
+          t = j?.type === "song" ? [j?.artist?.name, j?.title].filter(Boolean).join(" - ") : "";
         } else {
           const src = [j?.icestats?.source].flat().filter(Boolean);
           t = String((src.find((x) => x.listenurl?.endsWith(s.mount ?? "/stream")) ?? src[0])?.title ?? "").trim();
