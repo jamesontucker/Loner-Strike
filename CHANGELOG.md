@@ -107,6 +107,7 @@ The full list:
 - Bot sprays: add your own pictures on the Bots page (Habits & quirks) and bots spray them on walls, each bot its own, like players did. Until you add some, bots spray the Loner-Strike logo. <!-- confirm after bench -->
 - Mic spammers (off unless you turn them on): now and then a bot plays music or spams a sound clip on the voice chat, like HLDJ and HLSS users on old pubs. They stop when told ("stop the music", a votekick), other bots react, and the scoreboard mute works on them. Bots > Mic spammers: how many bots and how often they play, music or sounds, and the soundboard: add your own MP3, WAV, Ogg or FLAC files or a whole sound pack (zip, rar, 7z or a folder), or the Sounds page's packs in one click. Bot people: set a named bot to Never, Music or Sound clips. <!-- confirm after bench -->
 - Condition Zero has its own hostages again: they follow closely, crouch and flee from gunfire, and talk. Rules > Hostage AI switches back to the classic 1.6 hostages. <!-- confirm after bench -->
+- The bot brain is now ls31zq, for Windows and Linux: Zombie Escape zombies get past each other on a ladder and at its foot.
 
 ### Base Builder
 - Menus, messages and commands in English, like /guns, /shop and /commands. The old Polish commands still work.
@@ -151,6 +152,12 @@ The full list:
 - Settings › Accessibility: color vision modes (red-green and blue-yellow) change the colors and add shapes where color was the only clue. Text size moved there too.
 - The live voice model's download can be paused, resumed or canceled (Downloads, Settings and the Bots page).
 - The radio, in the app and on the website, adds two stations from Generations, the Paris hip-hop station: 2000s rap and R&B, and throwback R&B.
+- Five more radio stations, in the app and on the website: 90s90s Eurodance, laut.fm Eurobeat, SomaFM Metal Detector, Radio Bob Metal and Radio Bob 2000s Rock. That makes 28.
+- Your own radio stations: Add a station takes a name and a stream link (MP3 or AAC, or a .pls or .m3u playlist), checks that it plays, and keeps it on this computer under Yours.
+- When a station doesn't play, the radio says why: on Linux, the GStreamer plugins to install for MP3 and AAC; on Windows, a firewall that lets Loner-Strike through but not Microsoft Edge WebView2 (msedgewebview2.exe), which the radio streams through.
+- Lost your owner rights in your own game (users.ini lost its owner line, or plugins.ini no longer loads the admin plugin)? Play and Mods say so, and Put back my owner rights adds only what's missing, after a backup. Lines you switched off or changed by hand are left alone.
+- Play and Mods warn when another mod or bot pack replaced the bot brain or, in CS 1.6, the bot files (BotProfile.db, BotChatter.db), so the bots aren't Loner-Strike's. One click puts Loner-Strike's back; the other pack's files are backed up, and removing Loner-Strike puts them back.
+- The overlay at its narrowest wraps its buttons and tabs onto a second line instead of scrolling sideways.
 
 ### Safer updates and saves
 - Updates to servers on your computer are prepared first, then go in whole or not at all.
@@ -160,6 +167,7 @@ The full list:
 
 ### Fixes
 - After Zombie Plague, bots no longer play the next mode as if it were zombies.
+- Condition Zero's Tour of Duty missions play as made: custom weapons, classes, tactics, bot fun and bot voice lines stay out of them, and CZ's own bot chatter is back.
 - Fun maps that take your guns at spawn take the bots' too. <!-- confirm after bench -->
 - Servers get every plugin file again, so bot chat stays up to date.
 - A new server's first start no longer stops at "Unable to initialize Steam" (Windows and Mac).
