@@ -101,6 +101,43 @@
   "tag": "Throwback R&B"
  },
  {
+  "name": "90s90s Eurodance",
+  "desc": "90s eurodance and Europop, the big dancefloor hits",
+  "site": "https://www.90s90s.de/",
+  "chill": false,
+  "tag": "90s eurodance"
+ },
+ {
+  "name": "laut.fm Eurobeat",
+  "desc": "Eurobeat, the Super Eurobeat and Initial D sound",
+  "site": "https://laut.fm/eurobeat",
+  "chill": false,
+  "kind": "lautfm",
+  "now": "https://api.laut.fm/station/eurobeat/current_song"
+ },
+ {
+  "name": "SomaFM Metal Detector",
+  "desc": "Metal of every kind, from thrash and doom to black metal",
+  "site": "https://somafm.com/metal/",
+  "chill": false,
+  "kind": "soma",
+  "now": "https://somafm.com/songs/metal.json"
+ },
+ {
+  "name": "Radio Bob Metal",
+  "desc": "Heavy metal, the classics and the new",
+  "site": "https://www.radiobob.de/",
+  "chill": false,
+  "tag": "Heavy metal"
+ },
+ {
+  "name": "Radio Bob 2000s Rock",
+  "desc": "2000s rock, post-grunge and alt rock",
+  "site": "https://www.radiobob.de/",
+  "chill": false,
+  "tag": "2000s rock"
+ },
+ {
   "name": "SomaFM Groove Salad",
   "desc": "Ambient and downtempo",
   "site": "https://somafm.com/groovesalad/",

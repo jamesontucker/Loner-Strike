@@ -451,7 +451,12 @@
       "19": "Rustige rock, folk en wereldmuziek, met de hand gemixt",
       "20": "Fanremixen van gamemuziek",
       "21": "Chiptunes van oude consoles en computers",
-      "22": "Rustige gamemuziek"
+      "22": "Rustige gamemuziek",
+      "23": "Eurodance en europop uit de jaren 90, de grote dansvloerhits",
+      "24": "Eurobeat, het geluid van Super Eurobeat en Initial D",
+      "25": "Metal van elke soort, van thrash en doom tot black metal",
+      "26": "Heavy metal, de klassiekers en het nieuwe werk",
+      "27": "Rock uit de jaren 2000, postgrunge en alternatieve rock"
     },
     "failed": "Deze zender reageert niet. Probeer een andere.",
     "title": "Radio",
@@ -474,6 +479,28 @@
     "chill": "Chill",
     "support": "SomaFM steunen",
     "live": "Live",
-    "button": "Radio"
+    "button": "Radio",
+    "mine": "Van jou",
+    "add": {
+      "open": "Zender toevoegen",
+      "name": "Naam",
+      "link": "Streamlink",
+      "hint": "Een directe MP3- of AAC-stream, of een link naar een .pls- of .m3u-playlist. Wordt op deze computer bewaard.",
+      "save": "Toevoegen",
+      "checking": "Controleren…",
+      "cancel": "Annuleren",
+      "remove": "{{name}} verwijderen",
+      "removed": "{{name}} verwijderd",
+      "err": {
+        "noName": "Geef de zender een naam.",
+        "taken": "Er is al een zender met de naam {{name}}.",
+        "full": "Je kunt tot {{max}} zenders toevoegen. Verwijder er eerst een.",
+        "badUrl": "Dat is geen streamlink. Plak er een die begint met http:// of https://.",
+        "hls": "Dat is een HLS-stream (.m3u8), die de radio niet kan afspelen. Zoek de MP3- of AAC-link van de zender.",
+        "playlistBlocked": "Die playlist kon niet worden gelezen. Open hem in een teksteditor en plak de streamlink die erin staat.",
+        "playlistEmpty": "Er staat geen streamlink in die playlist.",
+        "noPlay": "Die link speelde niet af. Controleer of het een directe MP3- of AAC-stream is (niet de website van de zender) en of de zender in de lucht is."
+      }
+    }
   }
 }

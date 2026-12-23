@@ -451,7 +451,12 @@
       "19": "Lágy rock, folk és világzene, kézzel keverve",
       "20": "Rajongói remixek videojáték-zenékből",
       "21": "Chiptune-ok régi konzolokról és számítógépekről",
-      "22": "Nyugodt videojáték-zene"
+      "22": "Nyugodt videojáték-zene",
+      "23": "90-es évekbeli eurodance és europop, a nagy táncparkett-slágerek",
+      "24": "Eurobeat, a Super Eurobeat és az Initial D hangzása",
+      "25": "Mindenféle metal, a thrashtől és a doomtól a black metalig",
+      "26": "Heavy metal, klasszikusok és újdonságok",
+      "27": "2000-es évekbeli rock, posztgrunge és alternatív rock"
     },
     "failed": "Ez az adó nem válaszol. Próbálj másikat.",
     "title": "Rádió",
@@ -474,6 +479,28 @@
     "chill": "Chill",
     "support": "A SomaFM támogatása",
     "live": "Élő",
-    "button": "Rádió"
+    "button": "Rádió",
+    "mine": "Saját",
+    "add": {
+      "open": "Adó hozzáadása",
+      "name": "Név",
+      "link": "Stream linkje",
+      "hint": "Közvetlen MP3 vagy AAC stream, vagy egy .pls vagy .m3u lejátszási lista linkje. Ezen a gépen tárolódik.",
+      "save": "Hozzáadás",
+      "checking": "Ellenőrzés…",
+      "cancel": "Mégse",
+      "remove": "{{name}} eltávolítása",
+      "removed": "{{name}} eltávolítva",
+      "err": {
+        "noName": "Adj nevet az adónak.",
+        "taken": "Már van {{name}} nevű adó.",
+        "full": "Legfeljebb {{max}} adót adhatsz hozzá. Előbb távolíts el egyet.",
+        "badUrl": "Ez nem stream link. Illessz be egyet, ami http:// vagy https:// kezdetű.",
+        "hls": "Ez egy HLS stream (.m3u8), amit a rádió nem tud lejátszani. Keresd meg az adó MP3 vagy AAC linkjét.",
+        "playlistBlocked": "A lejátszási listát nem sikerült beolvasni. Nyisd meg egy szövegszerkesztőben, és illeszd be a benne lévő stream linket.",
+        "playlistEmpty": "Ebben a lejátszási listában nincs stream link.",
+        "noPlay": "Ez a link nem szólalt meg. Ellenőrizd, hogy közvetlen MP3 vagy AAC stream-e, nem az adó weboldala, és hogy az adó éppen sugároz-e."
+      }
+    }
   }
 }

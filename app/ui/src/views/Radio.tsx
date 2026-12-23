@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { create } from "zustand";
 import { tr } from "../i18n";
 
@@ -7,6 +7,9 @@ import { tr } from "../i18n";
  *  remembered in localStorage when it's there. */
 type Station = {
   name: string;
+  /** its description's key in misc:radio.desc, kept for good: a new station takes the next free
+   *  number wherever it goes in the list, so no other station's text moves */
+  key: number;
   desc: string;
   stream: string;
   site: string;
@@ -25,34 +28,43 @@ type Station = {
   mount?: string;
   /** Nightride FM: the station's key in its /meta event stream */
   nightride?: string;
+  /** laut.fm: its current_song API */
+  lautfm?: boolean;
   /** a calm one, tagged Chill in the list */
   chill?: boolean;
+  /** one the player added (kept on this computer, tagged Yours, with a remove button) */
+  mine?: boolean;
 };
 
 const STATIONS: Station[] = [
-  { name: "Bassdrive", desc: "Worldwide drum and bass", stream: "https://ice.bassdrive.net/stream", site: "https://www.bassdrive.com/", credit: "Bassdrive", now: "https://ice.bassdrive.net/status-json.xsl" },
-  { name: "Kniteforce Radio", desc: "Old-school hardcore, jungle and breakbeat", stream: "https://kniteforce.out.airtime.pro/kniteforce_a", site: "https://kniteforce-radio.com/", credit: "Kniteforce Radio", airtime: true, now: "https://kniteforce.airtime.pro/api/live-info" },
-  { name: "SomaFM The Trip", desc: "Progressive house and trance", stream: "https://ice1.somafm.com/thetrip-128-mp3", site: "https://somafm.com/thetrip/", credit: "SomaFM: The Trip", soma: true, now: "https://somafm.com/songs/thetrip.json" },
-  { name: "PsyStream", desc: "Psytrance, from Goa to forest, by PsyMusic UK", stream: "https://radio.psymusic.co.uk/listen/psystream/lofi.mp3", site: "https://www.psymusic.co.uk/", credit: "PsyMusic UK: PsyStream", azuracast: true, now: "https://radio.psymusic.co.uk/api/nowplaying/psystream" },
-  { name: "TechnoBase.FM", desc: "Hands up, dance and techno, a German webradio classic", stream: "https://listener3.mp3.tb-group.fm/tb.mp3", site: "https://www.technobase.fm/", credit: "TechnoBase.FM" },
-  { name: "HardBase.FM", desc: "Hardstyle and jumpstyle", stream: "https://listener3.mp3.tb-group.fm/hb.mp3", site: "https://www.hardbase.fm/", credit: "HardBase.FM" },
-  { name: "SomaFM DEF CON Radio", desc: "Music for hacking, from the DEF CON hacker conference", stream: "https://ice1.somafm.com/defcon-128-mp3", site: "https://somafm.com/defcon/", credit: "SomaFM: DEF CON Radio", soma: true, now: "https://somafm.com/songs/defcon.json" },
-  { name: "SceneSat", desc: "Demoscene and computer music", stream: "https://streams.scenesat.com/main/hq.mp3", site: "https://scenesat.com/", credit: "SceneSat Radio", now: "https://streams.scenesat.com/status-json.xsl", mount: "/main/hq.mp3" },
-  { name: "Rainwave", desc: "Video game music, on air since 2003", stream: "https://relay.rainwave.cc/game.mp3", site: "https://rainwave.cc/", credit: "Rainwave", rainwave: true, now: "https://rainwave.cc/api4/info?sid=1" },
-  { name: "0N 2000s", desc: "Hits from the 2000s", stream: "https://0n-2000s.radionetz.de/0n-2000s.mp3", site: "https://www.0nlineradio.com/", credit: "0nlineradio: 2000s", now: "https://0n-2000s.radionetz.de/status-json.xsl", mount: "/0n-2000s.mp3" },
-  { name: "Radio Bob Nu Metal", desc: "Nu metal, from Korn to Linkin Park", stream: "https://streams.radiobob.de/numetal/mp3-192/", site: "https://www.radiobob.de/", credit: "Radio Bob" },
-  { name: "Generations 2000s", desc: "2000s rap and R&B, by Paris hip-hop station Generations", stream: "https://generations-2000.ice.infomaniak.ch/generations-2000.mp3", site: "https://generations.fr/radio/webradio/53/generations-2000-s", credit: "Generations: 2000s" },
-  { name: "Generations R&B Classic", desc: "Throwback R&B from the 90s and 2000s", stream: "https://generations-rnb-gold.ice.infomaniak.ch/generations-rnb-gold.mp3", site: "https://generations.fr/radio/webradio/20/generations-r-b-classic", credit: "Generations: R&B Classic" },
-  { name: "SomaFM Groove Salad", desc: "Ambient and downtempo", stream: "https://ice1.somafm.com/groovesalad-128-mp3", site: "https://somafm.com/groovesalad/", credit: "SomaFM: Groove Salad", soma: true, chill: true, now: "https://somafm.com/songs/groovesalad.json" },
-  { name: "SomaFM Drone Zone", desc: "Ambient textures with no beat", stream: "https://ice1.somafm.com/dronezone-128-mp3", site: "https://somafm.com/dronezone/", credit: "SomaFM: Drone Zone", soma: true, chill: true, now: "https://somafm.com/songs/dronezone.json" },
-  { name: "SomaFM Fluid", desc: "Instrumental hip-hop and future soul", stream: "https://ice1.somafm.com/fluid-128-mp3", site: "https://somafm.com/fluid/", credit: "SomaFM: Fluid", soma: true, chill: true, now: "https://somafm.com/songs/fluid.json" },
-  { name: "SomaFM Deep Space One", desc: "Deep ambient and space music", stream: "https://ice1.somafm.com/deepspaceone-128-mp3", site: "https://somafm.com/deepspaceone/", credit: "SomaFM: Deep Space One", soma: true, chill: true, now: "https://somafm.com/songs/deepspaceone.json" },
-  { name: "SomaFM Vaporwaves", desc: "Vaporwave, slowed and dreamy", stream: "https://ice1.somafm.com/vaporwaves-128-mp3", site: "https://somafm.com/vaporwaves/", credit: "SomaFM: Vaporwaves", soma: true, chill: true, now: "https://somafm.com/songs/vaporwaves.json" },
-  { name: "Nightride FM Chillsynth", desc: "Chill synthwave", stream: "https://stream.nightride.fm/chillsynth.mp3", site: "https://nightride.fm/", credit: "Nightride FM: Chillsynth", chill: true, nightride: "chillsynth", now: "https://nightride.fm/meta" },
-  { name: "Radio Paradise Mellow Mix", desc: "Mellow rock, folk and world music, mixed by hand", stream: "https://stream.radioparadise.com/mellow-192", site: "https://radioparadise.com/", credit: "Radio Paradise: Mellow Mix", chill: true },
-  { name: "Rainwave OC ReMix", desc: "Fan remixes of video game music", stream: "https://relay.rainwave.cc/ocremix.mp3", site: "https://rainwave.cc/ocremix/", credit: "Rainwave: OC ReMix", rainwave: true, chill: true, now: "https://rainwave.cc/api4/info?sid=2" },
-  { name: "Rainwave Chiptune", desc: "Chiptunes from old consoles and computers", stream: "https://relay.rainwave.cc/chiptune.mp3", site: "https://rainwave.cc/chiptune/", credit: "Rainwave: Chiptune", rainwave: true, chill: true, now: "https://rainwave.cc/api4/info?sid=4" },
-  { name: "Rainwave Chill", desc: "Calm video game music", stream: "https://relay.rainwave.cc/chill.mp3", site: "https://rainwave.cc/chill/", credit: "Rainwave: Chill", rainwave: true, chill: true, now: "https://rainwave.cc/api4/info?sid=6" },
+  { name: "Bassdrive", key: 0, desc: "Worldwide drum and bass", stream: "https://ice.bassdrive.net/stream", site: "https://www.bassdrive.com/", credit: "Bassdrive", now: "https://ice.bassdrive.net/status-json.xsl" },
+  { name: "Kniteforce Radio", key: 1, desc: "Old-school hardcore, jungle and breakbeat", stream: "https://kniteforce.out.airtime.pro/kniteforce_a", site: "https://kniteforce-radio.com/", credit: "Kniteforce Radio", airtime: true, now: "https://kniteforce.airtime.pro/api/live-info" },
+  { name: "SomaFM The Trip", key: 2, desc: "Progressive house and trance", stream: "https://ice1.somafm.com/thetrip-128-mp3", site: "https://somafm.com/thetrip/", credit: "SomaFM: The Trip", soma: true, now: "https://somafm.com/songs/thetrip.json" },
+  { name: "PsyStream", key: 3, desc: "Psytrance, from Goa to forest, by PsyMusic UK", stream: "https://radio.psymusic.co.uk/listen/psystream/lofi.mp3", site: "https://www.psymusic.co.uk/", credit: "PsyMusic UK: PsyStream", azuracast: true, now: "https://radio.psymusic.co.uk/api/nowplaying/psystream" },
+  { name: "TechnoBase.FM", key: 4, desc: "Hands up, dance and techno, a German webradio classic", stream: "https://listener3.mp3.tb-group.fm/tb.mp3", site: "https://www.technobase.fm/", credit: "TechnoBase.FM" },
+  { name: "HardBase.FM", key: 5, desc: "Hardstyle and jumpstyle", stream: "https://listener3.mp3.tb-group.fm/hb.mp3", site: "https://www.hardbase.fm/", credit: "HardBase.FM" },
+  { name: "SomaFM DEF CON Radio", key: 6, desc: "Music for hacking, from the DEF CON hacker conference", stream: "https://ice1.somafm.com/defcon-128-mp3", site: "https://somafm.com/defcon/", credit: "SomaFM: DEF CON Radio", soma: true, now: "https://somafm.com/songs/defcon.json" },
+  { name: "SceneSat", key: 7, desc: "Demoscene and computer music", stream: "https://streams.scenesat.com/main/hq.mp3", site: "https://scenesat.com/", credit: "SceneSat Radio", now: "https://streams.scenesat.com/status-json.xsl", mount: "/main/hq.mp3" },
+  { name: "Rainwave", key: 8, desc: "Video game music, on air since 2003", stream: "https://relay.rainwave.cc/game.mp3", site: "https://rainwave.cc/", credit: "Rainwave", rainwave: true, now: "https://rainwave.cc/api4/info?sid=1" },
+  { name: "0N 2000s", key: 9, desc: "Hits from the 2000s", stream: "https://0n-2000s.radionetz.de/0n-2000s.mp3", site: "https://www.0nlineradio.com/", credit: "0nlineradio: 2000s", now: "https://0n-2000s.radionetz.de/status-json.xsl", mount: "/0n-2000s.mp3" },
+  { name: "Radio Bob Nu Metal", key: 10, desc: "Nu metal, from Korn to Linkin Park", stream: "https://streams.radiobob.de/numetal/mp3-192/", site: "https://www.radiobob.de/", credit: "Radio Bob" },
+  { name: "Generations 2000s", key: 11, desc: "2000s rap and R&B, by Paris hip-hop station Generations", stream: "https://generations-2000.ice.infomaniak.ch/generations-2000.mp3", site: "https://generations.fr/radio/webradio/53/generations-2000-s", credit: "Generations: 2000s" },
+  { name: "Generations R&B Classic", key: 12, desc: "Throwback R&B from the 90s and 2000s", stream: "https://generations-rnb-gold.ice.infomaniak.ch/generations-rnb-gold.mp3", site: "https://generations.fr/radio/webradio/20/generations-r-b-classic", credit: "Generations: R&B Classic" },
+  { name: "90s90s Eurodance", key: 23, desc: "90s eurodance and Europop, the big dancefloor hits", stream: "https://streams.90s90s.de/eurodance/mp3-192/", site: "https://www.90s90s.de/", credit: "90s90s: Eurodance" },
+  { name: "laut.fm Eurobeat", key: 24, desc: "Eurobeat, the Super Eurobeat and Initial D sound", stream: "https://eurobeat.stream.laut.fm/eurobeat", site: "https://laut.fm/eurobeat", credit: "laut.fm: Eurobeat", lautfm: true, now: "https://api.laut.fm/station/eurobeat/current_song" },
+  { name: "SomaFM Metal Detector", key: 25, desc: "Metal of every kind, from thrash and doom to black metal", stream: "https://ice1.somafm.com/metal-128-mp3", site: "https://somafm.com/metal/", credit: "SomaFM: Metal Detector", soma: true, now: "https://somafm.com/songs/metal.json" },
+  { name: "Radio Bob Metal", key: 26, desc: "Heavy metal, the classics and the new", stream: "https://streams.radiobob.de/bob-metal/mp3-192/", site: "https://www.radiobob.de/", credit: "Radio Bob: Metal" },
+  { name: "Radio Bob 2000s Rock", key: 27, desc: "2000s rock, post-grunge and alt rock", stream: "https://streams.radiobob.de/2000er/mp3-192/", site: "https://www.radiobob.de/", credit: "Radio Bob: 2000s Rock" },
+  { name: "SomaFM Groove Salad", key: 13, desc: "Ambient and downtempo", stream: "https://ice1.somafm.com/groovesalad-128-mp3", site: "https://somafm.com/groovesalad/", credit: "SomaFM: Groove Salad", soma: true, chill: true, now: "https://somafm.com/songs/groovesalad.json" },
+  { name: "SomaFM Drone Zone", key: 14, desc: "Ambient textures with no beat", stream: "https://ice1.somafm.com/dronezone-128-mp3", site: "https://somafm.com/dronezone/", credit: "SomaFM: Drone Zone", soma: true, chill: true, now: "https://somafm.com/songs/dronezone.json" },
+  { name: "SomaFM Fluid", key: 15, desc: "Instrumental hip-hop and future soul", stream: "https://ice1.somafm.com/fluid-128-mp3", site: "https://somafm.com/fluid/", credit: "SomaFM: Fluid", soma: true, chill: true, now: "https://somafm.com/songs/fluid.json" },
+  { name: "SomaFM Deep Space One", key: 16, desc: "Deep ambient and space music", stream: "https://ice1.somafm.com/deepspaceone-128-mp3", site: "https://somafm.com/deepspaceone/", credit: "SomaFM: Deep Space One", soma: true, chill: true, now: "https://somafm.com/songs/deepspaceone.json" },
+  { name: "SomaFM Vaporwaves", key: 17, desc: "Vaporwave, slowed and dreamy", stream: "https://ice1.somafm.com/vaporwaves-128-mp3", site: "https://somafm.com/vaporwaves/", credit: "SomaFM: Vaporwaves", soma: true, chill: true, now: "https://somafm.com/songs/vaporwaves.json" },
+  { name: "Nightride FM Chillsynth", key: 18, desc: "Chill synthwave", stream: "https://stream.nightride.fm/chillsynth.mp3", site: "https://nightride.fm/", credit: "Nightride FM: Chillsynth", chill: true, nightride: "chillsynth", now: "https://nightride.fm/meta" },
+  { name: "Radio Paradise Mellow Mix", key: 19, desc: "Mellow rock, folk and world music, mixed by hand", stream: "https://stream.radioparadise.com/mellow-192", site: "https://radioparadise.com/", credit: "Radio Paradise: Mellow Mix", chill: true },
+  { name: "Rainwave OC ReMix", key: 20, desc: "Fan remixes of video game music", stream: "https://relay.rainwave.cc/ocremix.mp3", site: "https://rainwave.cc/ocremix/", credit: "Rainwave: OC ReMix", rainwave: true, chill: true, now: "https://rainwave.cc/api4/info?sid=2" },
+  { name: "Rainwave Chiptune", key: 21, desc: "Chiptunes from old consoles and computers", stream: "https://relay.rainwave.cc/chiptune.mp3", site: "https://rainwave.cc/chiptune/", credit: "Rainwave: Chiptune", rainwave: true, chill: true, now: "https://rainwave.cc/api4/info?sid=4" },
+  { name: "Rainwave Chill", key: 22, desc: "Calm video game music", stream: "https://relay.rainwave.cc/chill.mp3", site: "https://rainwave.cc/chill/", credit: "Rainwave: Chill", rainwave: true, chill: true, now: "https://rainwave.cc/api4/info?sid=6" },
 ];
 
 /** Nightride FM: its /meta is a live event stream that opens with what's on every station. Read
@@ -101,13 +113,15 @@ async function nowPlaying(s: Station, signal: AbortSignal): Promise<string> {
     const song = j?.now_playing?.song;
     return song ? [song.artist, song.title].filter(Boolean).join(" - ") : "";
   }
+  if (s.lautfm) return j?.type === "song" ? [j?.artist?.name, j?.title].filter(Boolean).join(" - ") : "";
   const sources = [j?.icestats?.source].flat().filter(Boolean);
   const main = sources.find((x: { listenurl?: string }) => x.listenurl?.endsWith(s.mount ?? "/stream")) ?? sources[0];
   return String(main?.title ?? "").trim();
 }
 const failed = () => tr("misc:radio.failed");
-/** A station's description in the current language (by its place in the list). */
-const desc = (i: number) => tr(`misc:radio.desc.${i}`);
+/** A station's description in the current language (by its key); the player's own show where they stream from. */
+const desc = (s: Station) => (s.mine ? host(s.stream) : tr(`misc:radio.desc.${s.key}`));
+const host = (url: string) => { try { return new URL(url).host; } catch { return url; } };
 
 const keep = {
   get(k: string) { try { return localStorage.getItem(k); } catch { return null; } },
@@ -115,12 +129,103 @@ const keep = {
   drop(k: string) { try { localStorage.removeItem(k); } catch { /* private window */ } },
 };
 /** The station picked last time, kept by name so new stations don't move anyone's pick. Older
- *  versions kept its place in the list instead: two stations went in at 11 since, before the chill ones. */
-function savedStation(): number {
-  const byName = STATIONS.findIndex((s) => s.name === keep.get("ls-radio-name"));
+ *  versions kept its place in the list instead, from before the two Generations stations went in
+ *  at 11: those places are the keys now, with the two skipped. */
+function savedStation(all: Station[]): number {
+  const byName = all.findIndex((s) => s.name === keep.get("ls-radio-name"));
   if (byName >= 0) return byName;
-  const old = Number(keep.get("ls-radio-station")) || 0;
-  return Math.min(STATIONS.length - 1, Math.max(0, old >= 11 ? old + 2 : old));
+  const old = Math.max(0, Number(keep.get("ls-radio-station")) || 0);
+  return Math.max(0, all.findIndex((s) => !s.mine && s.key === (old >= 11 ? old + 2 : old)));
+}
+
+/** The player's own stations: a name and a stream link each, kept in this computer's app storage. */
+const MINE_KEY = "ls-radio-custom";
+const MINE_MAX = 30;
+const NAME_MAX = 40;
+function loadMine(): Station[] {
+  let raw: unknown;
+  try { raw = JSON.parse(keep.get(MINE_KEY) ?? "[]"); } catch { return []; }
+  if (!Array.isArray(raw)) return [];
+  const out: Station[] = [];
+  for (const x of raw) {
+    const name = typeof x?.name === "string" ? x.name.trim().slice(0, NAME_MAX) : "";
+    const stream = typeof x?.stream === "string" ? x.stream : "";
+    if (!name || !/^https?:\/\//i.test(stream) || out.length >= MINE_MAX) continue;
+    if (STATIONS.some((s) => same(s.name, name)) || out.some((s) => same(s.name, name))) continue;
+    out.push(mineStation(name, stream));
+  }
+  return out;
+}
+const mineStation = (name: string, stream: string): Station => ({ name, key: -1, desc: "", stream, site: "", credit: name, mine: true });
+const saveMine = (mine: Station[]) => keep.set(MINE_KEY, JSON.stringify(mine.map((s) => ({ name: s.name, stream: s.stream }))));
+const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
+
+/** Why a link can't be added, said plainly (a misc:radio.add.err key). */
+class AddError extends Error {}
+const PLAYLIST = /\.(pls|m3u)$/i;
+const HLS = /\.m3u8$/i;
+
+/** A .pls or .m3u playlist: the first stream link in it. Only works when the playlist's host lets
+ *  web pages read it (SomaFM's do); otherwise the player is asked to paste the link inside. */
+async function fromPlaylist(url: URL): Promise<string> {
+  let text: string;
+  try {
+    const ctl = new AbortController();
+    const timer = window.setTimeout(() => ctl.abort(), 8000);
+    try {
+      const r = await fetch(url.href, { cache: "no-store", signal: ctl.signal });
+      if (!r.ok) throw new Error(String(r.status));
+      text = (await r.text()).slice(0, 64 * 1024);
+    } finally {
+      clearTimeout(timer);
+    }
+  } catch {
+    throw new AddError("playlistBlocked");
+  }
+  const pls = /^\s*File\d+\s*=\s*(https?:\/\/\S+)/im.exec(text)?.[1];
+  const m3u = text.split(/\r?\n/).map((l) => l.trim()).find((l) => /^https?:\/\//i.test(l));
+  const link = pls ?? m3u;
+  if (!link) throw new AddError("playlistEmpty");
+  return link;
+}
+
+/** Plays a link for a moment, muted, to see that it really is audio that answers. */
+function tryStream(src: string, ms = 12000): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const a = new Audio();
+    a.muted = true;
+    a.preload = "auto";
+    let done = false;
+    const end = (ok: boolean) => {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      a.pause();
+      a.removeAttribute("src");
+      a.load();
+      if (ok) resolve(); else reject(new AddError("noPlay"));
+    };
+    const timer = window.setTimeout(() => end(false), ms);
+    a.addEventListener("playing", () => end(true));
+    a.addEventListener("error", () => end(false));
+    a.src = src;
+    a.play().catch((e: DOMException) => { if (e.name !== "AbortError") end(false); });
+  });
+}
+
+/** A link as typed, made into the stream to keep: checked, a playlist opened, and heard once. */
+async function checkLink(raw: string): Promise<string> {
+  let url: URL;
+  try { url = new URL(raw.trim()); } catch { throw new AddError("badUrl"); }
+  if (url.protocol !== "http:" && url.protocol !== "https:") throw new AddError("badUrl");
+  if (HLS.test(url.pathname)) throw new AddError("hls");
+  let stream = url.href;
+  if (PLAYLIST.test(url.pathname)) {
+    stream = await fromPlaylist(url);
+    if (HLS.test(new URL(stream).pathname)) throw new AddError("hls");
+  }
+  await tryStream(stream);
+  return stream;
 }
 const reduce = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -160,7 +265,12 @@ export function RadioButton() {
 }
 
 export function Radio() {
-  const [at, setAt] = useState(savedStation);
+  const [mine, setMine] = useState(loadMine);
+  const all = useMemo(() => [...STATIONS, ...mine], [mine]);
+  // (the callbacks below read the list as it is now)
+  const allRef = useRef(all);
+  allRef.current = all;
+  const [at, setAt] = useState(() => savedStation(all));
   const [state, setState] = useState<State>("stopped");
   const [seconds, setSeconds] = useState(0);
   const [vol, setVol] = useState(() => {
@@ -191,7 +301,7 @@ export function Radio() {
   const titleRef = useRef<HTMLDivElement>(null);
   const playRef = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLElement>(null);
-  const station = STATIONS[at];
+  const station = all[Math.min(at, all.length - 1)];
 
   const set = (s: State) => {
     stateRef.current = s;
@@ -224,7 +334,7 @@ export function Radio() {
     setSeconds(0);
     let last = 0;
     let stuck = 0;
-    a.src = STATIONS[index].stream;
+    a.src = allRef.current[index].stream;
     a.play().catch((e: DOMException) => { if (e.name !== "AbortError" && stateRef.current === "connecting") fail(); });
     // once a second: the clock, and give up if the stream hasn't moved for 15 s
     tick.current = window.setInterval(() => {
@@ -245,11 +355,12 @@ export function Radio() {
     const wasOn = stateRef.current === "playing" || stateRef.current === "connecting";
     if (wasOn) disconnect();
     setAt(next);
-    keep.set("ls-radio-name", STATIONS[next].name);
+    const s = allRef.current[next];
+    keep.set("ls-radio-name", s.name);
     keep.drop("ls-radio-station");
     set("stopped");
     setSeconds(0);
-    setAnnounce(`${STATIONS[next].name}, ${desc(next).toLowerCase()}`);
+    setAnnounce(`${s.name}, ${desc(s).toLowerCase()}`);
     if (wasOn) play(next);
   };
   // picking one from the list plays it, even when the radio was stopped
@@ -258,9 +369,67 @@ export function Radio() {
     tuneTo(next);
     if (!wasOn) play(next);
   };
-  const tune = (step: number) => tuneTo((at + step + STATIONS.length) % STATIONS.length);
+  const tune = (step: number) => tuneTo((at + step + all.length) % all.length);
   // any station but this one
-  const shuffle = () => tuneTo((at + 1 + Math.floor(Math.random() * (STATIONS.length - 1))) % STATIONS.length);
+  const shuffle = () => tuneTo((at + 1 + Math.floor(Math.random() * (all.length - 1))) % all.length);
+
+  // Adding your own station: a name and a stream link, checked (and heard, muted) before it's kept
+  const [adding, setAdding] = useState(false);
+  const [newName, setNewName] = useState("");
+  const [newLink, setNewLink] = useState("");
+  const [addErr, setAddErr] = useState("");
+  const [checking, setChecking] = useState(false);
+  const nameRef = useRef<HTMLInputElement>(null);
+  const addOpenRef = useRef<HTMLButtonElement>(null);
+  const closeAdd = () => {
+    setAdding(false);
+    setAddErr("");
+    requestAnimationFrame(() => addOpenRef.current?.focus());
+  };
+  const add = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (checking) return;
+    const name = newName.trim();
+    const err = (k: string, o?: Record<string, string | number>) => setAddErr(tr(`misc:radio.add.err.${k}`, o));
+    if (!name) return err("noName");
+    if (allRef.current.some((s) => same(s.name, name))) return err("taken", { name });
+    if (mine.length >= MINE_MAX) return err("full", { max: MINE_MAX });
+    if (!newLink.trim()) return err("badUrl");
+    setAddErr("");
+    setChecking(true);
+    try {
+      const stream = await checkLink(newLink);
+      const next = [...allRef.current.filter((s) => s.mine), mineStation(name, stream)];
+      saveMine(next);
+      setMine(next);
+      allRef.current = [...STATIONS, ...next];
+      setNewName("");
+      setNewLink("");
+      setAdding(false);
+      pick(allRef.current.length - 1);
+    } catch (x) {
+      err(x instanceof AddError ? x.message : "noPlay");
+    } finally {
+      setChecking(false);
+    }
+  };
+  // removing one: the list closes up around it (removing the one that is on stops it)
+  const remove = (i: number) => {
+    const gone = all[i];
+    if (!gone?.mine) return;
+    const next = mine.filter((s) => s !== gone);
+    saveMine(next);
+    if (i === at) {
+      disconnect();
+      set("stopped");
+      setSeconds(0);
+      setAt(0);
+      keep.set("ls-radio-name", STATIONS[0].name);
+    } else if (i < at) setAt(at - 1);
+    allRef.current = [...STATIONS, ...next];
+    setMine(next);
+    setAnnounce(tr("misc:radio.add.removed", { name: gone.name }));
+  };
 
   useEffect(() => {
     const a = audio.current;
@@ -339,7 +508,7 @@ export function Radio() {
   }, [state, station]);
 
   // Title marquee: scrolls only when it doesn't fit, and never with reduced motion
-  const title = state === "error" ? failed() : track ? `${at + 1}. ${station.name} · ${track}` : `${at + 1}. ${station.name} · ${desc(at)}`;
+  const title = state === "error" ? failed() : track ? `${at + 1}. ${station.name} · ${track}` : `${at + 1}. ${station.name} · ${desc(station)}`;
   const [scroll, setScroll] = useState(false);
   useEffect(() => {
     const box = titleRef.current;
@@ -423,18 +592,46 @@ export function Radio() {
       </div>
       {list && (
         <ol id="radio-list" className="radio-list">
-          {STATIONS.map((s, i) => (
-            <li key={s.name}>
+          {all.map((s, i) => (
+            <li key={s.name} className={s.mine ? "radio-mine" : undefined}>
               <button type="button" aria-current={i === at ? "true" : undefined} onClick={() => pick(i)}>
-                <span>{i + 1}. {s.name}{s.chill && <em className="radio-tag">{tr("misc:radio.chill")}</em>}</span>
-                <small>{desc(i)}</small>
+                <span>{i + 1}. {s.name}{s.chill && <em className="radio-tag">{tr("misc:radio.chill")}</em>}{s.mine && <em className="radio-tag mine">{tr("misc:radio.mine")}</em>}</span>
+                <small>{desc(s)}</small>
               </button>
+              {s.mine && (
+                <button type="button" className="radio-remove" onClick={() => remove(i)} aria-label={tr("misc:radio.add.remove", { name: s.name })} title={tr("misc:radio.add.remove", { name: s.name })}>
+                  <svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true"><path d="M1 0l3 3 3-3 1 1-3 3 3 3-1 1-3-3-3 3-1-1 3-3-3-3z" /></svg>
+                </button>
+              )}
             </li>
           ))}
         </ol>
       )}
+      {list && !adding && (
+        <button ref={addOpenRef} type="button" className="radio-add-open" onClick={() => { setAdding(true); requestAnimationFrame(() => nameRef.current?.focus()); }}>
+          + {tr("misc:radio.add.open")}
+        </button>
+      )}
+      {list && adding && (
+        <form className="radio-add" onSubmit={add} aria-busy={checking} noValidate>
+          <label>
+            <span>{tr("misc:radio.add.name")}</span>
+            <input ref={nameRef} value={newName} maxLength={NAME_MAX} onChange={(e) => setNewName(e.target.value)} disabled={checking} />
+          </label>
+          <label>
+            <span>{tr("misc:radio.add.link")}</span>
+            <input type="url" inputMode="url" spellCheck={false} value={newLink} placeholder="https://" onChange={(e) => setNewLink(e.target.value)} disabled={checking} />
+          </label>
+          <p className="radio-add-hint">{tr("misc:radio.add.hint")}</p>
+          {addErr && <p className="radio-add-err" role="alert">{addErr}</p>}
+          <div className="radio-add-row">
+            <button type="submit" disabled={checking}>{checking ? <><span className="spinner" aria-hidden="true" />{tr("misc:radio.add.checking")}</> : tr("misc:radio.add.save")}</button>
+            <button type="button" onClick={closeAdd} disabled={checking}>{tr("misc:radio.add.cancel")}</button>
+          </div>
+        </form>
+      )}
       <p className="radio-credit">
-        <a href={station.site} target="_blank" rel="noreferrer">{station.credit}</a>
+        {station.mine ? <span>{host(station.stream)}</span> : <a href={station.site} target="_blank" rel="noreferrer">{station.credit}</a>}
         {station.soma && <a href="https://somafm.com/support/" target="_blank" rel="noreferrer">{tr("misc:radio.support")}</a>}
       </p>
       <p className="sr-only" aria-live="polite">{announce}</p>

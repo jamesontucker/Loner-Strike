@@ -460,7 +460,12 @@
       "19": "Blagi rok, folk i world music, ručno miksovano",
       "20": "Fan remiksi muzike iz video igara",
       "21": "Čiptjunovi sa starih konzola i računara",
-      "22": "Mirna muzika iz video igara"
+      "22": "Mirna muzika iz video igara",
+      "23": "Eurodens i evropop iz 90-ih, veliki hitovi sa podijuma",
+      "24": "Eurobeat, zvuk Super Eurobeat-a i Initial D-a",
+      "25": "Metal svih vrsta, od thrash-a i doom-a do black metala",
+      "26": "Hevi metal, klasici i novo",
+      "27": "Rok iz 2000-ih, post-grunge i alternativni rok"
     },
     "failed": "Ova stanica ne odgovara. Probaj drugu.",
     "title": "Radio",
@@ -483,6 +488,28 @@
     "chill": "Opušteno",
     "support": "Podrži SomaFM",
     "live": "Uživo",
-    "button": "Radio"
+    "button": "Radio",
+    "mine": "Tvoja",
+    "add": {
+      "open": "Dodaj stanicu",
+      "name": "Naziv",
+      "link": "Link ka strimu",
+      "hint": "Direktan MP3 ili AAC strim, ili link ka .pls ili .m3u plejlisti. Čuva se na ovom računaru.",
+      "save": "Dodaj",
+      "checking": "Proveravam…",
+      "cancel": "Otkaži",
+      "remove": "Ukloni {{name}}",
+      "removed": "{{name}} je uklonjena",
+      "err": {
+        "noName": "Daj stanici naziv.",
+        "taken": "Već postoji stanica pod nazivom {{name}}.",
+        "full": "Možeš da dodaš najviše {{max}} stanica. Prvo ukloni jednu.",
+        "badUrl": "To nije link ka strimu. Nalepi link koji počinje sa http:// ili https://.",
+        "hls": "To je HLS strim (.m3u8), koji radio ne može da pusti. Potraži MP3 ili AAC link stanice.",
+        "playlistBlocked": "Plejlistu nije moguće pročitati. Otvori je u uređivaču teksta i nalepi link ka strimu iz nje.",
+        "playlistEmpty": "U toj plejlisti nema linka ka strimu.",
+        "noPlay": "Link nije zasvirao. Proveri da li je to direktan MP3 ili AAC strim, a ne veb-stranica stanice, i da li stanica emituje."
+      }
+    }
   }
 }

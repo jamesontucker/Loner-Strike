@@ -5,5 +5,13 @@
 	<!-- Play voice (playvoice.rs): macOS asks before the app hears the microphone, with this reason -->
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Loner-Strike listens to your microphone only while voice commands to bots are on and you host a game from Play. Speech is turned into text on this Mac; no sound is kept or sent anywhere.</string>
+	<!-- Radio (views/Radio.tsx): a station the player adds may stream over plain http://, which
+	     App Transport Security would refuse in the app's web view. The app's own connections
+	     (Rust) are not affected by this key. -->
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoadsInWebContent</key>
+		<true/>
+	</dict>
 </dict>
 </plist>
