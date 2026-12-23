@@ -68,7 +68,6 @@ The full list:
 - Talk to the bot you just heard and it answers and keeps the conversation going, typed or on the mic, with several bots talking too; "what did you say" or "huh" gets its line again. <!-- confirm after bench -->
 - Bots have real back-and-forths of their own now and then, two or three of them, each line answering the last; jump in and they talk to you. <!-- confirm after bench -->
 - The same line doesn't keep coming back ("stormtrooper aim"), and missed-spray talk is rarer in deathmatch.
-- In deathmatch a bot's voice line waits until it's back from respawning, so its speaker icon shows when you hear it. <!-- confirm after bench -->
 - Bots understand what you ask however you word it, typed or spoken, with bot voice commands or AI Conversation on. <!-- confirm after bench; the model has to be on the mirror -->
 - Bots glance at whoever talks to them.
 - Bots answer much faster: a question you say out loud gets a spoken answer in about 2 seconds (was about 10), and a spoken order gets its answer in under 2.
