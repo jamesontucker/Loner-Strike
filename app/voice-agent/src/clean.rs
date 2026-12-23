@@ -24,8 +24,11 @@ fn fixes(lang: &str) -> &'static Fixes {
         crate::lang::ALL
             .iter()
             .map(|&l| {
-                // (Chinese has no spaces between words: no word edges to look for)
-                let (b, sep) = if l == "zh" { ("", r"[\s,，、]") } else { (r"\b", r"[\s,]") };
+                // (Chinese and Japanese have no spaces between words: no word edges to look for. In Japanese a
+                // word a line starts with goes only as a clause of its own or before a space: "おい" isn't cut
+                // from "おいで")
+                let (b, sep) = if no_spaces(l) { ("", r"[\s,，、]") } else { (r"\b", r"[\s,]") };
+                let lead_end = if l == "ja" { format!("(?:{sep}+|$)") } else { format!("{sep}*") };
                 let fixes = Fixes {
                     rules: if l == "en" {
                         vec![
@@ -43,7 +46,7 @@ fn fixes(lang: &str) -> &'static Fixes {
                     } else {
                         r(&format!(r"(?i){b}(?:{}){b}[,，]?\s*", crate::lang::fillers(l)))
                     },
-                    lead: r(&format!(r"(?i)^(?:(?:{}){b}{sep}*)+", crate::lang::lead_words(l))),
+                    lead: r(&format!(r"(?i)^(?:(?:{}){b}{lead_end})+", crate::lang::lead_words(l))),
                     // (a clause that's only one of them goes too: "..., né.")
                     tail: r(&format!(r"(?i)(?:(?:^|{sep}+)(?:{}){b})+$", crate::lang::tail_words(l))),
                 };
@@ -54,10 +57,29 @@ fn fixes(lang: &str) -> &'static Fixes {
     all.iter().find(|(l, _)| *l == lang).or_else(|| all.first()).map(|(_, f)| f).unwrap()
 }
 
+/// Languages written without spaces between words (lang.rs's prompts for them are in their script).
+fn no_spaces(lang: &str) -> bool {
+    matches!(lang, "zh" | "ja")
+}
+
+/// Full-width letters, digits and signs as plain ones ("ＡＷＰ", "Ｂ" -> "AWP", "B"), and the
+/// ideographic space as a space: Whisper writes them in Japanese, Chinese and Korean lines, and the
+/// bot chat's phrases (orders/<lang>.ini) have the plain ones.
+fn narrow(text: &str) -> String {
+    text.chars()
+        .map(|c| match c {
+            '\u{FF01}'..='\u{FF5E}' => char::from_u32(c as u32 - 0xFEE0).unwrap_or(c),
+            '\u{3000}' => ' ',
+            _ => c,
+        })
+        .collect()
+}
+
 /// Whisper's empty or made-up lines on silence and noise: dropped.
 pub fn junk(text: &str, lang: &str) -> bool {
     // (Turkish's İ lowercases with a dot over it: dropped, so "izlediğiniz" matches)
-    let t = text.trim().trim_matches(|c: char| ".!?,¡¿。！？，…".contains(c)).to_lowercase().replace('\u{307}', "");
+    // (French puts a space before ! and ?, and Whisper writes ’ for ')
+    let t = text.trim().trim_matches(|c: char| ".!?,¡¿。！？，… ".contains(c)).to_lowercase().replace('\u{307}', "").replace('’', "'");
     if crate::lang::made_up(lang).contains(&t.as_str()) || crate::lang::CREDITS.iter().any(|c| t.contains(c)) {
         return true;
     }
@@ -71,6 +93,16 @@ pub fn junk(text: &str, lang: &str) -> bool {
         || t.starts_with('(')
         || t.starts_with('*')
         || ["you", "thank you", "thanks for watching", "bye", "blank_audio", "silence", "music"].contains(&t.as_str())
+        || prompt_back(&t)
+}
+
+/// Whisper writing its prompt back on noise (lang.rs's list of places in English, in any language's
+/// prompt): "A, B, long, short, mid, catwalk, tunnels, CT spawn, T spawn". Three of the places in a
+/// row is the prompt, not a call: a player names one or two.
+fn prompt_back(t: &str) -> bool {
+    ["long, short, mid", "short, mid, catwalk", "mid, catwalk, tunnels", "catwalk, tunnels, ct spawn", "tunnels, ct spawn, t spawn", "ct spawn, t spawn, ramp", "ramp, banana, apartments"]
+        .iter()
+        .any(|p| t.contains(p))
 }
 
 fn callouts(text: &str, lang: &str) -> String {
@@ -189,13 +221,45 @@ fn key(c: &str) -> String {
     c.chars().filter(|c| c.is_alphanumeric()).collect::<String>().to_lowercase()
 }
 
+/// A word said over and over with nothing between (Whisper loops on a short call in Chinese and
+/// Japanese, which have no spaces or commas there): "行け行け行け行け行け行け" -> "行け行け行け".
+/// Runs of a 1-6 letter piece said 4 or more times keep 3.
+fn unloop(text: &str) -> String {
+    let c: Vec<char> = text.chars().collect();
+    let mut out: Vec<char> = Vec::with_capacity(c.len());
+    let mut i = 0;
+    'next: while i < c.len() {
+        for n in 1..=6 {
+            let mut k = 1;
+            while i + (k + 1) * n <= c.len() && c[i..i + n] == c[i + k * n..i + (k + 1) * n] {
+                k += 1;
+            }
+            if k >= 4 && c[i..i + n].iter().any(|ch| ch.is_alphanumeric()) {
+                for _ in 0..3 {
+                    out.extend_from_slice(&c[i..i + n]);
+                }
+                i += k * n;
+                continue 'next;
+            }
+        }
+        out.push(c[i]);
+        i += 1;
+    }
+    out.into_iter().collect()
+}
+
 /// Fillers out, repeats said once: "Uh, rush be, rush be, rush be, guys." -> "Rush B."
 fn tidy(text: &str, lang: &str) -> String {
     let f = fixes(lang);
     let text = f.filler.replace_all(text, "").into_owned();
+    let text = if no_spaces(lang) { unloop(&text) } else { text };
     const ENDS: [char; 6] = ['.', '!', '?', '。', '！', '？'];
-    // (Chinese: its own commas, and no space after them)
-    let (commas, join): (&[char], &str) = if lang == "zh" { (&[',', '，', '、'], "，") } else { (&[','], ", ") };
+    // (Chinese and Japanese: their own commas, and no space after them)
+    let (commas, join): (&[char], &str) = match lang {
+        "zh" => (&[',', '，', '、'], "，"),
+        "ja" => (&[',', '，', '、'], "、"),
+        _ => (&[','], ", "),
+    };
     let mut sentences: Vec<String> = Vec::new();
     let mut rest = text.trim();
     while !rest.is_empty() {
@@ -220,7 +284,7 @@ fn tidy(text: &str, lang: &str) -> String {
             sentences.push(sent);
         }
     }
-    let t = sentences.join(if lang == "zh" { "" } else { " " });
+    let t = sentences.join(if no_spaces(lang) { "" } else { " " });
     let mut c = t.chars();
     match c.next() {
         // (not in Turkish, whose capital i is İ)
@@ -232,7 +296,7 @@ fn tidy(text: &str, lang: &str) -> String {
 /// The whole tidy-up, and safe to put in quotes on a console line: at most 120 letters and 190
 /// bytes (about what chat shows: 85 Cyrillic letters, 60 Chinese).
 pub fn clean(text: &str, name_parts: &[String], lang: &str) -> String {
-    let t = tidy(&fix_names(&callouts(text.trim(), lang), name_parts), lang);
+    let t = tidy(&fix_names(&callouts(narrow(text).trim(), lang), name_parts), lang);
     let mut out = String::new();
     for c in t.replace('"', "'").replace(';', ",").chars().filter(|c| !c.is_control()).take(120) {
         if out.len() + c.len_utf8() > 190 {
@@ -297,6 +361,17 @@ mod tests {
             ("tr", "Kanka, buraya gel, buraya gel.", "buraya gel."),
             ("uk", "Ну, Гілл, всі за мною.", "Gill, всі за мною."),
             ("zh", "嗯，大家跟我走，大家跟我走。", "大家跟我走。"),
+            ("fr", "Euh, Gil, suis-moi, mec.", "Gill, suis-moi."),
+            ("fr", "Wesh, rush B, rush B.", "Rush B."),
+            ("it", "Ehm, Derrick, seguimi, raga.", "Derek, seguimi."),
+            ("ja", "えっと、みんなついてきて、みんなついてきて。", "みんなついてきて。"),
+            ("ja", "おい、ＡＷＰ落として。", "AWP落として。"),
+            ("ja", "おいでよ。", "おいでよ。"),
+            ("ja", "行け行け行け行け行け行け行け行け行け行け", "行け行け行け"),
+            ("ja", "ラッシュラッシュ", "ラッシュラッシュ"),
+            ("zh", "冲冲冲冲冲冲冲冲B", "冲冲冲B"),
+            ("ko", "어, 다들 따라와, 다들 따라와.", "다들 따라와."),
+            ("ko", "야, Ｂ 러쉬, 형.", "B 러쉬."),
         ] {
             assert_eq!(clean(heard, &n, lang), want, "{lang}: {heard}");
         }
@@ -323,10 +398,21 @@ mod tests {
             ("zh", "字幕由Amara.org社区提供"),
             ("zh", "谢谢观看。"),
             ("lv", "Paldies par uzmanību!"),
+            ("fr", "Sous-titres réalisés par la communauté d'Amara.org"),
+            ("fr", "Merci d'avoir regardé !"),
+            ("it", "Sottotitoli a cura di QTSS"),
+            ("ja", "ご視聴ありがとうございました。"),
+            ("ko", "시청해주셔서 감사합니다."),
+            ("ko", "MBC 뉴스 이덕영입니다."),
+            ("ko", "A, B, long, short, mid, catwalk, tunnels, CT spawn, T spawn, T"),
+            ("ja", "Aサイト、Bサイト、ミッド、long, short, mid, catwalk, tunnels"),
         ] {
             assert!(junk(line, lang), "{lang}: {line}");
         }
-        for (lang, line) in [("de", "Folgt mir"), ("ru", "Иди сюда"), ("zh", "过来"), ("tr", "Buraya gel"), ("es", "Ven aquí")] {
+        for (lang, line) in [
+            ("de", "Folgt mir"), ("ru", "Иди сюда"), ("zh", "过来"), ("tr", "Buraya gel"), ("es", "Ven aquí"), ("fr", "Viens là"),
+            ("it", "Vieni qui"), ("ja", "こっち来て"), ("ko", "이리 와"),
+        ] {
             assert!(!junk(line, lang), "{lang}: {line}");
         }
     }
