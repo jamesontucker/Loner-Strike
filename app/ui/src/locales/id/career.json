@@ -2002,7 +2002,7 @@
       "dontSend": "Jangan kirim apa-apa",
       "waitSent": "Demo sudah di tangan admin. Tidak ada lagi yang perlu dilakukan.",
       "waitNotSent": "Tidak ada demo yang dikirim. Admin memutuskan tanpa demo.",
-      "nobodyCheats": "{{name}} bot seperti semua orang di clan kamu: tidak ada yang cheat di Career. Keputusan admin bergantung pada bukti yang kamu berikan dan reputasimu.",
+      "nobodyCheats": "{{name}} bot seperti semua orang di clan kamu: tidak ada yang cheat di Career. Keputusan admin bergantung pada bukti yang kamu berikan, dan sedikit pada reputasi dan sponsormu.",
       "pm": "pesan pribadi",
       "locker": "Ruang ganti",
       "toThread": "Baca thread forumnya",
@@ -2010,7 +2010,7 @@
       "can": {
         "cleared": "Dengan demo. Tuduhannya berbalik: {{by}} dapat peringatan, dan reputasimu naik.",
         "notProven": "Tidak ada demo yang dikirim. Tuduhan palsu tetap menguntungkanmu: orang-orang memihakmu.",
-        "guilty": "Cuma kalau pemain buatan jauh di atas level liga dan tidak ada bukti yang dikirim. Pemain itu di-ban."
+        "guilty": "Cuma kalau pemain buatan jauh di atas level liga dan tidak ada bukti yang dikirim, itu pun tidak selalu: sekarang {{pct}} dari 100 untukmu. Reputasi bagus dan sponsor menurunkannya. Pemain itu di-ban."
       },
       "delta": {
         "cleared": "Kalau bersih: reputasi +8. Sponsor dan partner scrim memperhatikan.",
@@ -2253,11 +2253,14 @@
       "headsets": "Sponsor: merek headset",
       "hardware": "Sponsor: merek hardware"
     },
-    "sponsorText": "Bayar ${{pays}} per pekan. Mau lihat hasil.",
+    "sponsorText": "Sekarang bayar ${{pays}} per pekan: {{pct}}% dari ${{base}}-nya, menurut empat match liga terakhirmu ({{wins}}-{{losses}}) dan reputasimu.",
+    "sponsorRisk": "Kalah liga beruntun: {{run}}. Satu lagi dan sponsor mundur sampai akhir musim, kecuali reputasimu Disegani atau lebih baik.",
+    "sponsorGoneText": "Sponsormu mundur setelah rentetan kekalahan di liga: tidak ada uang sponsor sampai musim depan, saat sponsor divisi tanda tangan lagi.",
     "lastWeek": "Pekan lalu",
     "chipIn": "{{count}} member patungan",
     "drift": "Uang receh dan donasi kecil",
     "sponsor": "{{who}}",
+    "sponsorGone": "{{who}} (mundur)",
     "server": "Server",
     "vent": "Vent",
     "no_server": "Tidak ada server pekan ini",
@@ -3726,7 +3729,7 @@
       "lan": "<0>Perjalanan LAN</0>: tiket pesawat dan biaya masuk {{worldLan}} (sekitar ${{cost}}). Tidak bisa bayar, tidak bisa berangkat.",
       "keep": "Pertahankan",
       "moreFrom": "Dari mana tambahannya",
-      "moreText": "Hadiah uang dari playoff dan LAN, dan sponsor begitu kalian naik (pertama warnet, lalu merek headset). Sponsor mau hasil.",
+      "moreText": "Hadiah uang dari playoff dan LAN, dan sponsor begitu kalian naik (pertama warnet, lalu merek headset, lalu merek hardware). Sponsor mau hasil: kemenangan dan reputasi bagus menaikkan bayaran mingguan, kekalahan menurunkannya, dan rentetan kekalahan panjang bisa membuatmu kehilangan sponsor (tidak di Relaxed).",
       "brokeFix": "Jalan keluar: menang (lebih banyak anggota mau patungan kalau mereka senang), kurangi pengeluaran, atau lepas Vent atau server di bawah, yang menurunkan moral.",
       "zero": "Kalau kas tidak sanggup bayar server atau Vent yang kamu pakai, pekan itu jalan tanpa keduanya. Di Hardcore tagihan dibayar duluan, dari isi kas, sebelum ada yang patungan, dan terlalu banyak pekan tidak terbayar dalam satu musim akan membubarkan clan: peringatannya menghitung jumlahnya.",
       "close": "Tutup"

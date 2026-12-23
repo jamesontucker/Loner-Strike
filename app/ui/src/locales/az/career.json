@@ -2021,7 +2021,7 @@
       "dontSend": "Heç nə göndərmə",
       "waitSent": "Demo adminlərdədir. Başqa heç nə etmək lazım deyil.",
       "waitNotSent": "Demo göndərilmədi. Adminlər onsuz qərar verir.",
-      "nobodyCheats": "{{name}} klanınızdakı hamı kimi botdur: Career rejimində heç kim çit işlətmir. Adminlərin qərarı verdiyiniz sübutdan və nüfuzunuzdan asılıdır.",
+      "nobodyCheats": "{{name}} klanınızdakı hamı kimi botdur: Career rejimində heç kim çit işlətmir. Adminlərin qərarı verdiyiniz sübutdan, bir az da nüfuzunuzdan və sponsorunuzdan asılıdır.",
       "pm": "şəxsi mesaj",
       "locker": "Soyunma otağı",
       "toThread": "Forumdakı mövzunu oxu",
@@ -2029,7 +2029,7 @@
       "can": {
         "cleared": "Demo ilə. İddia onların öz əleyhinə dönür: {{by}} xəbərdarlıq alır, siz isə nüfuz qazanırsınız.",
         "notProven": "Demo göndərilmədi. Yalan iddia yenə sizə kömək edir: insanlar sizin tərəfinizi tutur.",
-        "guilty": "Yalnız yaradılmış oyunçu liqadan çox yuxarıdadırsa və sübut göndərilməyibsə. O oyunçuya ban."
+        "guilty": "Yalnız yaradılmış oyunçu liqadan çox yuxarıdadırsa və sübut göndərilməyibsə, həm də həmişə yox: indi sizin üçün 100-dən {{pct}}. Yaxşı nüfuz və sponsor bunu azaldır. O oyunçuya ban."
       },
       "delta": {
         "cleared": "Təmizə çıxsa: +8 nüfuz. Sponsorlar və scrim partnyorları bunu görür.",
@@ -2273,11 +2273,14 @@
       "headsets": "Sponsor: qulaqlıq brendi",
       "hardware": "Sponsor: kompüter avadanlığı brendi"
     },
-    "sponsorText": "Həftədə ${{pays}} ödəyir. Nəticə istəyir.",
+    "sponsorText": "İndi həftədə ${{pays}} ödəyir: ${{base}} məbləğinin {{pct}}%-i, son dörd liqa matçınıza ({{wins}}-{{losses}}) və nüfuzunuza görə.",
+    "sponsorRisk": "Ardıcıl liqa məğlubiyyətləri: {{run}}. Daha biri olsa, nüfuzunuz Hörmətli və ya daha yüksək deyilsə, sponsor mövsümün qalanı üçün çəkilir.",
+    "sponsorGoneText": "Sponsorunuz bir sıra liqa məğlubiyyətindən sonra çəkildi: gələn mövsümə qədər sponsor pulu yoxdur, sonra divizionun sponsoru yenidən imzalayır.",
     "lastWeek": "Keçən həftə",
     "chipIn": "{{count}} üzv pul qoydu",
     "drift": "Xırda pul və kiçik ianələr",
     "sponsor": "{{who}}",
+    "sponsorGone": "{{who}} (çəkildi)",
     "server": "Server",
     "vent": "Vent",
     "no_server": "Bu həftə server yoxdur",
@@ -3776,7 +3779,7 @@
       "lan": "<0>LAN səfərləri</0>: {{worldLan}} uçuşu və iştirak haqqı (təxminən ${{cost}}). Ödəyə bilmirsinizsə, gedə bilmirsiniz.",
       "keep": "Saxla",
       "moreFrom": "Daha çox pul haradan gəlir",
-      "moreText": "Pley-off və LAN-lardan mükafat pulu, yuxarı qalxanda isə sponsor (əvvəl LAN kafe, sonra qulaqlıq brendi). Sponsorlar nəticə istəyir.",
+      "moreText": "Pley-off və LAN-lardan mükafat pulu, yuxarı qalxanda isə sponsor (əvvəl LAN kafe, sonra qulaqlıq brendi, sonra avadanlıq brendi). Sponsorlar nəticə istəyir: qələbələr və yaxşı nüfuz həftəlik ödənişi artırır, məğlubiyyətlər azaldır, uzun məğlubiyyət seriyası isə sponsoru itirə bilər (Relaxed-də yox).",
       "brokeFix": "Çıxış yolları: qalib gəlin (klan razı olanda daha çox adam pul qoyur), az xərcləyin, ya da aşağıda Vent-dən və ya serverdən imtina edin, bu da morala zərbədir.",
       "zero": "Kassa saxladığınız server və ya Vent-i ödəyə bilməyəndə həmin həftə onlarsız keçir. Hardcore-da hesablar kimsə pul qoymazdan əvvəl kassadakı puldan ödənir, bir mövsümdə həddən artıq çox ödənməmiş həftə isə klanı bitirir: xəbərdarlıq onları sayır.",
       "close": "Bağla"

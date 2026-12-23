@@ -2019,7 +2019,7 @@
       "dontSend": "Huwag magpadala ng kahit ano",
       "waitSent": "Nasa mga admin na ang demo. Wala ka nang ibang gagawin.",
       "waitNotSent": "Walang naipadalang demo. Magpapasya ang mga admin nang wala ito.",
-      "nobodyCheats": "Bot si {{name}} gaya ng lahat sa clan mo: walang nagche-cheat sa Career. Nakadepende ang pasya ng mga admin sa ebidensyang ibibigay mo at sa reputasyon mo.",
+      "nobodyCheats": "Bot si {{name}} gaya ng lahat sa clan mo: walang nagche-cheat sa Career. Nakadepende ang pasya ng mga admin sa ebidensyang ibibigay mo, at kaunti sa reputasyon at sponsor mo.",
       "pm": "private message",
       "locker": "Locker room",
       "toThread": "Basahin ang thread sa forum",
@@ -2027,7 +2027,7 @@
       "can": {
         "cleared": "May demo. Babalik sa kanila ang akusasyon: mabibigyan ng warning ang {{by}}, at tataas ang reputasyon mo.",
         "notProven": "Walang naipadalang demo. Nakakatulong pa rin sa iyo ang maling akusasyon: kakampihan ka ng mga tao.",
-        "guilty": "Kapag lang may custom player na sobrang taas sa liga at walang naipadalang ebidensya. Ban para sa player na iyon."
+        "guilty": "Kapag lang may custom player na sobrang taas sa liga at walang naipadalang ebidensya, at hindi pa rin palagi: {{pct}} sa 100 para sa iyo ngayon. Pinabababa ito ng magandang reputasyon at ng sponsor. Ban para sa player na iyon."
       },
       "delta": {
         "cleared": "Kapag malinis: +8 reputasyon. Mapapansin ng mga sponsor at scrim partner.",
@@ -2271,11 +2271,14 @@
       "headsets": "Sponsor: isang brand ng headset",
       "hardware": "Sponsor: isang brand ng PC hardware"
     },
-    "sponsorText": "Nagbabayad ng ${{pays}} bawat linggo. Gusto ng resulta.",
+    "sponsorText": "Nagbabayad na ngayon ng ${{pays}} bawat linggo: {{pct}}% ng ${{base}} nito, ayon sa huling apat na laban mo sa liga ({{wins}}-{{losses}}) at sa reputasyon mo.",
+    "sponsorRisk": "Sunod-sunod na talo sa liga: {{run}}. Isa pa at aalis ang sponsor sa natitirang season, maliban kung Nirerespeto o mas mataas ang reputasyon mo.",
+    "sponsorGoneText": "Umalis ang sponsor mo pagkatapos ng sunod-sunod na talo sa liga: walang pera mula sa sponsor hanggang sa susunod na season, kung kailan pipirma ulit ang sponsor ng division.",
     "lastWeek": "Noong nakaraang linggo",
     "chipIn": "{{count}} member ang nag-ambag",
     "drift": "Barya at maliliit na donasyon",
     "sponsor": "{{who}}",
+    "sponsorGone": "{{who}} (umalis)",
     "server": "Ang server",
     "vent": "Vent",
     "no_server": "Walang server ngayong linggo",
@@ -3774,7 +3777,7 @@
       "lan": "<0>Biyahe sa LAN</0>: flight at entry sa {{worldLan}} (mga ${{cost}}). Walang pambayad, walang punta.",
       "keep": "Panatilihin",
       "moreFrom": "Saan pa nanggagaling ang pera",
-      "moreText": "Premyo mula sa playoffs at mga LAN, at sponsor kapag umakyat ka (una ang isang LAN café, tapos isang brand ng headset). Resulta ang gusto ng mga sponsor.",
+      "moreText": "Premyo mula sa playoffs at mga LAN, at sponsor kapag umakyat ka (una ang isang LAN café, tapos isang brand ng headset, tapos isang brand ng hardware). Resulta ang gusto ng mga sponsor: tumataas ang lingguhang bayad sa panalo at magandang reputasyon, bumababa sa talo, at puwedeng mawala ang sponsor sa mahabang sunod-sunod na talo (hindi sa Relaxed).",
       "brokeFix": "Mga paraan palabas: manalo (mas maraming nag-aambag sa clan kapag masaya sila), gumastos nang mas kaunti, o tanggalin ang Vent o ang server sa ibaba, na nakakasira sa morale.",
       "zero": "Kapag hindi kayang bayaran ng pondo ang server o Vent na hawak mo, wala kayo nito sa linggong iyon. Sa Hardcore, bills muna ang binabayaran mula sa laman ng pondo bago mag-ambag ang kahit sino, at kapag sobrang dami ng linggong hindi bayad sa iisang season, tapos ang clan: binibilang ito ng babala.",
       "close": "Isara"

@@ -2006,7 +2006,7 @@
       "dontSend": "Don't send anything",
       "waitSent": "The demo is with the admins. Nothing else to do.",
       "waitNotSent": "No demo sent. The admins decide without one.",
-      "nobodyCheats": "{{name}} is a bot like everyone in your clan: nobody in Career cheats. What the admins decide depends on the proof you give and on your reputation.",
+      "nobodyCheats": "{{name}} is a bot like everyone in your clan: nobody in Career cheats. What the admins decide depends on the proof you give, and a little on your reputation and your sponsor.",
       "pm": "private message",
       "locker": "Locker room",
       "toThread": "Read the forum thread",
@@ -2014,7 +2014,7 @@
       "can": {
         "cleared": "With a demo. The claim backfires: {{by}} get a warning, and you gain reputation.",
         "notProven": "No demo sent. A false claim still helps you: people take your side.",
-        "guilty": "Only if a custom player is far above the league with no proof sent. A ban for that player."
+        "guilty": "Only if a custom player is far above the league with no proof sent, and not always: {{pct}} in 100 for you now. A good reputation and a sponsor lower it. A ban for that player."
       },
       "delta": {
         "cleared": "If cleared: +8 reputation. Sponsors and scrim partners notice.",
@@ -2258,11 +2258,14 @@
       "headsets": "Sponsor: a headset brand",
       "hardware": "Sponsor: a hardware brand"
     },
-    "sponsorText": "Pays ${{pays}} a week. Wants results.",
+    "sponsorText": "Pays ${{pays}} a week now: {{pct}}% of its ${{base}}, by your last four league matches ({{wins}}-{{losses}}) and your reputation.",
+    "sponsorRisk": "League losses in a row: {{run}}. One more and the sponsor pulls out for the rest of the season, unless your reputation is Respected or better.",
+    "sponsorGoneText": "Your sponsor pulled out after a run of league losses: no sponsor money until next season, when the division's sponsor signs again.",
     "lastWeek": "Last week",
     "chipIn": "{{count}} members chipped in",
     "drift": "Spare change and small donations",
     "sponsor": "{{who}}",
+    "sponsorGone": "{{who}} (pulled out)",
     "server": "The server",
     "vent": "Vent",
     "no_server": "No server this week",
@@ -3753,7 +3756,7 @@
       "lan": "<0>LAN trips</0>: the {{worldLan}} flight and entry (about ${{cost}}). Can't pay, can't go.",
       "keep": "Keep it",
       "moreFrom": "Where more comes from",
-      "moreText": "Prize money from playoffs and LANs, and a sponsor once you climb (a LAN café first, then a headset brand). Sponsors want results.",
+      "moreText": "Prize money from playoffs and LANs, and a sponsor once you climb (a LAN café first, then a headset brand, then a hardware brand). Sponsors want results: wins and a good reputation raise the weekly pay, losses lower it, and a long losing run can lose you the sponsor (not on Relaxed).",
       "brokeFix": "Ways out: win (more of the clan chips in when they're happy), spend less, or drop Vent or the server below, which hurts morale.",
       "zero": "When the fund can't pay the server or Vent you keep, that week goes without them. On Hardcore the bills are paid first, from what's in the fund, before anyone chips in, and too many unpaid weeks in one season end the clan: the warning counts them.",
       "close": "Close"

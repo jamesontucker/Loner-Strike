@@ -2018,7 +2018,7 @@
       "dontSend": "Älä lähetä mitään",
       "waitSent": "Demo on adminien käsissä. Muuta ei tarvitse tehdä.",
       "waitNotSent": "Demoa ei lähetetty. Adminit päättävät ilman sitä.",
-      "nobodyCheats": "{{name}} on botti kuten kaikki klaanissasi: Career-tilassa kukaan ei cheattaa. Adminien päätös riippuu antamistasi todisteista ja maineestasi.",
+      "nobodyCheats": "{{name}} on botti kuten kaikki klaanissasi: Career-tilassa kukaan ei cheattaa. Adminien päätös riippuu antamistasi todisteista ja vähän maineestasi ja sponsoristasi.",
       "pm": "yksityisviesti",
       "locker": "Pukukoppi",
       "toThread": "Lue foorumiketju",
@@ -2026,7 +2026,7 @@
       "can": {
         "cleared": "Demon kanssa. Syytös kääntyy syyttäjää vastaan: {{by}} saa varoituksen, ja maineesi kasvaa.",
         "notProven": "Demoa ei lähetetty. Väärä syytös auttaa silti sinua: ihmiset asettuvat puolellesi.",
-        "guilty": "Vain jos oma pelaaja on selvästi liigan tason yläpuolella eikä todisteita lähetetty. Bänni sille pelaajalle."
+        "guilty": "Vain jos oma pelaaja on selvästi liigan tason yläpuolella eikä todisteita lähetetty, eikä silloinkaan aina: sinulla nyt {{pct}}/100. Hyvä maine ja sponsori pienentävät sitä. Bänni sille pelaajalle."
       },
       "delta": {
         "cleared": "Jos vapautetaan: maine +8. Sponsorit ja scrimikumppanit huomaavat.",
@@ -2270,11 +2270,14 @@
       "headsets": "Sponsori: kuulokemerkki",
       "hardware": "Sponsori: tietokonemerkki"
     },
-    "sponsorText": "Maksaa {{pays}} $ viikossa. Haluaa tuloksia.",
+    "sponsorText": "Maksaa nyt {{pays}} $ viikossa: {{pct}} % sen {{base}} $:sta, viimeisten neljän liigaottelusi ({{wins}}-{{losses}}) ja maineesi mukaan.",
+    "sponsorRisk": "Liigatappioita putkeen: {{run}}. Vielä yksi, ja sponsori vetäytyy kauden loppuun, ellei maineesi ole Arvostettu tai parempi.",
+    "sponsorGoneText": "Sponsorisi vetäytyi liigatappioputken jälkeen: ei sponsorirahaa ennen ensi kautta, jolloin divisioonan sponsori allekirjoittaa taas.",
     "lastWeek": "Viime viikko",
     "chipIn": "Kassaan maksaneita jäseniä: {{count}}",
     "drift": "Pikkurahaa ja pieniä lahjoituksia",
     "sponsor": "{{who}}",
+    "sponsorGone": "{{who}} (vetäytyi)",
     "server": "Palvelin",
     "vent": "Vent",
     "no_server": "Ei palvelinta tällä viikolla",
@@ -3773,7 +3776,7 @@
       "lan": "<0>LAN-matkat</0>: LAN-turnauksen {{worldLan}} lento ja osallistumismaksu (noin ${{cost}}). Ei rahaa, ei matkaa.",
       "keep": "Pidä",
       "moreFrom": "Mistä tulee lisää",
-      "moreText": "Palkintorahat pudotuspeleistä ja LANeista sekä sponsori, kun nouset ylemmäs (ensin LAN-kahvila, sitten kuulokemerkki). Sponsorit haluavat tuloksia.",
+      "moreText": "Palkintorahat pudotuspeleistä ja LANeista sekä sponsori, kun nouset ylemmäs (ensin LAN-kahvila, sitten kuulokemerkki, sitten laitemerkki). Sponsorit haluavat tuloksia: voitot ja hyvä maine nostavat viikkomaksua, tappiot laskevat sitä, ja pitkä tappioputki voi viedä sponsorin (ei Relaxed-tasolla).",
       "brokeFix": "Keinot ulos: voita (tyytyväisinä useampi laittaa rahaa kassaan), kuluta vähemmän tai luovu alempana Ventistä tai palvelimesta, mikä laskee moraalia.",
       "zero": "Kun kassa ei riitä pitämäsi palvelimen tai Ventin maksamiseen, sinä viikkona ollaan ilman niitä. Hardcoressa laskut maksetaan ensin kassassa olevista rahoista, ennen kuin kukaan laittaa rahaa kassaan, ja liian monta maksamatonta viikkoa samalla kaudella lopettaa klaanin: varoitus laskee ne.",
       "close": "Sulje"

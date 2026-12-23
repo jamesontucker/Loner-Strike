@@ -2050,7 +2050,7 @@
       "dontSend": "Nie wysyłaj niczego",
       "waitSent": "Demo jest u adminów. Nic więcej do zrobienia.",
       "waitNotSent": "Nie wysłano dema. Admini zdecydują bez niego.",
-      "nobodyCheats": "{{name}} to bot, jak wszyscy w twoim klanie: w Career nikt nie cziteruje. Decyzja adminów zależy od dowodów, które dasz, i od twojej reputacji.",
+      "nobodyCheats": "{{name}} to bot, jak wszyscy w twoim klanie: w Career nikt nie cziteruje. Decyzja adminów zależy od dowodów, które dasz, i trochę od twojej reputacji i sponsora.",
       "pm": "prywatna wiadomość",
       "locker": "Szatnia",
       "toThread": "Przeczytaj wątek na forum",
@@ -2058,7 +2058,7 @@
       "can": {
         "cleared": "Z demem. Oskarżenie obraca się przeciwko nim: {{by}} dostają ostrzeżenie, a ty zyskujesz reputację.",
         "notProven": "Bez dema. Fałszywe oskarżenie i tak ci pomaga: ludzie stają po twojej stronie.",
-        "guilty": "Tylko gdy własny gracz jest daleko ponad poziomem ligi, a nie wysłano dowodu. Ban dla tego gracza."
+        "guilty": "Tylko gdy własny gracz jest daleko ponad poziomem ligi, a nie wysłano dowodu, i nawet wtedy nie zawsze: teraz u ciebie {{pct}} na 100. Dobra reputacja i sponsor to obniżają. Ban dla tego gracza."
       },
       "delta": {
         "cleared": "Przy uniewinnieniu: +8 reputacji. Sponsorzy i partnerzy do scrimów to zauważą.",
@@ -2304,11 +2304,14 @@
       "headsets": "Sponsor: marka słuchawek",
       "hardware": "Sponsor: marka sprzętu komputerowego"
     },
-    "sponsorText": "Płaci ${{pays}} tygodniowo. Chce wyników.",
+    "sponsorText": "Teraz płaci ${{pays}} tygodniowo: {{pct}}% ze swoich ${{base}}, zależnie od twoich ostatnich czterech meczów ligowych ({{wins}}-{{losses}}) i reputacji.",
+    "sponsorRisk": "Porażki ligowe z rzędu: {{run}}. Jeszcze jedna i sponsor wycofa się do końca sezonu, chyba że twoja reputacja to Szanowana lub lepsza.",
+    "sponsorGoneText": "Twój sponsor wycofał się po serii porażek w lidze: nie ma pieniędzy od sponsora do następnego sezonu, gdy sponsor dywizji znów podpisze umowę.",
     "lastWeek": "Zeszły tydzień",
     "chipIn": "Zrzutka członków: {{count}}",
     "drift": "Drobne i małe datki",
     "sponsor": "{{who}}",
+    "sponsorGone": "{{who}} (wycofał się)",
     "server": "Serwer",
     "vent": "Vent",
     "no_server": "W tym tygodniu bez serwera",
@@ -3867,7 +3870,7 @@
       "lan": "<0>Wyjazdy na LAN</0>: lot i wpisowe na {{worldLan}} (ok. ${{cost}}). Nie stać cię, nie jedziesz.",
       "keep": "Utrzymuj",
       "moreFrom": "Skąd więcej kasy",
-      "moreText": "Nagrody za play-offy i LAN-y oraz sponsor, gdy się wespniesz (najpierw kafejka, potem marka słuchawek). Sponsorzy chcą wyników.",
+      "moreText": "Nagrody za play-offy i LAN-y oraz sponsor, gdy się wespniesz (najpierw kafejka, potem marka słuchawek, potem marka sprzętu). Sponsorzy chcą wyników: wygrane i dobra reputacja podnoszą tygodniową wypłatę, porażki ją obniżają, a długa seria porażek może kosztować cię sponsora (nie na Relaxed).",
       "brokeFix": "Wyjścia: wygrywaj (więcej osób w klanie się zrzuca, gdy są zadowoleni), wydawaj mniej albo zrezygnuj poniżej z Venta lub serwera, co boli morale.",
       "zero": "Gdy kasa klanu nie może opłacić serwera albo Venta, które utrzymujesz, ten tydzień mija bez nich. Na Hardcore rachunki są płacone najpierw, z tego, co jest w kasie, zanim ktokolwiek się zrzuci, a zbyt wiele nieopłaconych tygodni w jednym sezonie kończy klan: ostrzeżenie je liczy.",
       "close": "Zamknij"

@@ -2,6 +2,13 @@
 //!
 //! - **In**: members chip in each match week ($2 each who's at least content), and from Main up a
 //!   sponsor (a LAN café, then a headset brand, then a hardware brand) who pays each week.
+//! - **The sponsor wants results** (`share`): its $10 / $20 / $40 (Main / Premier / Invite) is the
+//!   pay at an even record. Each win of your last four league matches adds 10%, each loss takes
+//!   10%, and your reputation moves it a step (Shady -20%, Respected +10%, Famous +20%), between a
+//!   floor and 150% (`SponsorRule`: Relaxed 75%, Standard and Hardcore 50%). A losing run of
+//!   league matches (Standard four, Hardcore three; never on Relaxed) makes it pull out for the
+//!   rest of the season, unless your reputation is Respected or better; the division's sponsor
+//!   signs again at the season's turn (ladder.rs). The page shows the share and the risk.
 //! - **Out**: your server ($8 a week) and Vent ($2). Off, or when the fund can't pay, they're gone
 //!   for the week: no server and someone complains about the ping (morale -1); no Vent and the
 //!   clan types its calls (everyone's morale -1, so nerve and a little aim, people.rs).
@@ -41,6 +48,100 @@ pub fn sponsor(division: &str) -> Option<(&'static str, i32)> {
         "invite" => Some(("hardware", 40)),
         _ => None,
     }
+}
+
+/// How a division sponsor reacts to results, by Consequences level (review item 4)
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct SponsorRule {
+    /// the least it pays, in percent of its pay at an even record
+    pub floor: i32,
+    /// the most it pays, in percent
+    pub cap: i32,
+    /// league losses in a row that make it pull out (None: it never does)
+    pub drop_after: Option<usize>,
+}
+
+/// League matches the sponsor looks at (the last ones of this season)
+pub const SPONSOR_FORM: usize = 4;
+/// What each win (or loss) of those moves the pay, in percent
+pub const SPONSOR_STEP: i32 = 10;
+/// The reputation that keeps a sponsor through a losing run (Respected: rep.rs word)
+pub const SPONSOR_LOYAL_REP: i64 = 45;
+
+pub fn sponsor_rule(c: &Career) -> SponsorRule {
+    match super::consequences::level(c) {
+        "relaxed" => SponsorRule { floor: 75, cap: 150, drop_after: None },
+        "hardcore" => SponsorRule { floor: 50, cap: 150, drop_after: Some(3) },
+        _ => SponsorRule { floor: 50, cap: 150, drop_after: Some(4) },
+    }
+}
+
+/// This season's league matches of yours with a result, in order: 1 a win, -1 a loss, 0 a tie
+fn league_results(c: &Career) -> Vec<i8> {
+    c.nights.iter().filter(|n| n.kind == "match" && n.state == "done").filter_map(|n| n.result.as_ref()).map(|o| (o.score[0] as i64 - o.score[1] as i64).signum() as i8).collect()
+}
+
+/// The last four league matches: (wins, losses)
+pub fn sponsor_form(c: &Career) -> (i32, i32) {
+    let r = league_results(c);
+    let last = &r[r.len().saturating_sub(SPONSOR_FORM)..];
+    (last.iter().filter(|x| **x > 0).count() as i32, last.iter().filter(|x| **x < 0).count() as i32)
+}
+
+/// League matches lost in a row, the latest last
+pub fn losing_run(c: &Career) -> usize {
+    league_results(c).iter().rev().take_while(|x| **x < 0).count()
+}
+
+/// The reputation's step in the sponsor's pay, in percent
+pub fn rep_step(c: &Career) -> i32 {
+    match super::rep::word(c) {
+        "shady" => -20,
+        "respected" => 10,
+        "famous" => 20,
+        _ => 0,
+    }
+}
+
+/// What the sponsor pays now, in percent of its pay at an even record
+pub fn share(c: &Career) -> i32 {
+    let (w, l) = sponsor_form(c);
+    let r = sponsor_rule(c);
+    (100 + SPONSOR_STEP * (w - l) + rep_step(c)).clamp(r.floor, r.cap)
+}
+
+/// The division's sponsor pulled out this season (career extra "sponsorGone" {who, season, year})
+pub fn sponsor_gone(c: &Career) -> bool {
+    c.extra.get("sponsorGone").is_some_and(|g| g["season"].as_str() == Some(c.season.as_str()) && g["year"].as_u64() == Some(c.year as u64))
+}
+
+/// The division's sponsor paying you now (who, its pay at an even record): none in Open, none
+/// after it pulled out this season
+pub fn current_sponsor(c: &Career) -> Option<(&'static str, i32)> {
+    let div = c.league.as_ref().map(|s| s.division.clone()).filter(|d| !d.is_empty()).unwrap_or_else(|| "open".into());
+    sponsor(&div).filter(|_| !sponsor_gone(c))
+}
+
+/// A losing run this long, and the reputation under Respected: the sponsor pulls out
+pub fn pulls_out(c: &Career) -> bool {
+    sponsor_rule(c).drop_after.is_some_and(|n| losing_run(c) >= n) && super::rep::rep(c) < SPONSOR_LOYAL_REP
+}
+
+/// The sponsor for the page: who, what it pays a week now and why, how close it is to pulling out
+/// (None in Open and after it pulled out: `gone_view`)
+pub fn sponsor_view(c: &Career) -> Option<Value> {
+    let (who, base) = current_sponsor(c)?;
+    let r = sponsor_rule(c);
+    let (w, l) = sponsor_form(c);
+    let pct = share(c);
+    let at_risk = r.drop_after.is_some_and(|n| losing_run(c) + 1 >= n) && super::rep::rep(c) < SPONSOR_LOYAL_REP;
+    Some(json!({"who": who, "pays": super::length::per_week(c, (base * pct + 50) / 100), "base": super::length::per_week(c, base), "pct": pct, "floor": r.floor, "cap": r.cap,
+        "wins": w, "losses": l, "repStep": rep_step(c), "run": losing_run(c), "dropAfter": r.drop_after, "atRisk": at_risk}))
+}
+
+/// The sponsor that pulled out this season, for the page: {who, run} (None while one pays)
+pub fn gone_view(c: &Career) -> Option<Value> {
+    sponsor_gone(c).then(|| c.extra.get("sponsorGone").cloned()).flatten()
 }
 
 /// Whether the clan keeps its server and Vent (both on unless turned off)
@@ -92,10 +193,19 @@ fn income(c: &mut Career, lines: &mut Vec<Value>) {
         c.fund += payers * each;
         lines.push(json!({"key": "money.chipIn", "amount": payers * each, "count": payers}));
     }
-    if let Some((who, pay)) = sponsor(&div) {
-        let pay = super::length::per_week(c, pay);
-        c.fund += pay;
-        lines.push(json!({"key": "money.sponsor", "amount": pay, "who": who}));
+    // (the division's sponsor: its pay moved by your results and reputation; a losing run can make
+    // it pull out for the rest of the season, said in the ledger the week it does)
+    if let Some((who, base)) = sponsor(&div).filter(|_| !sponsor_gone(c)) {
+        if pulls_out(c) {
+            let run = losing_run(c);
+            c.extra.insert("sponsorGone".into(), json!({"who": who, "season": c.season, "year": c.year, "run": run}));
+            lines.push(json!({"key": "money.sponsorGone", "amount": 0, "who": who, "count": run}));
+            super::looks::sync_sponsor(c);
+        } else {
+            let pay = super::length::per_week(c, (base * share(c) + 50) / 100);
+            c.fund += pay;
+            lines.push(json!({"key": "money.sponsor", "amount": pay, "who": who}));
+        }
     }
     // (a local sponsor drawn by your crowds, below Main: rep.rs)
     if let Some((who, pay)) = super::rep::local_pay(c) {
@@ -208,6 +318,96 @@ mod tests {
         let lines = week(&mut c, "w5");
         assert!(lines.iter().any(|l| l["key"] == "money.sponsor" && l["amount"] == 10));
         assert_eq!(c.extra["ledger"].as_array().unwrap().len(), 5);
+    }
+
+    /// The first `n` league matches of the season played at a score (the sponsor reads them)
+    fn played(c: &mut Career, scores: &[[u32; 2]]) {
+        let ids: Vec<String> = c.nights.iter().filter(|n| n.kind == "match").map(|n| n.id.clone()).collect();
+        for (id, sc) in ids.iter().zip(scores) {
+            let n = c.night_mut(id).unwrap();
+            n.state = "done".into();
+            n.result = Some(super::super::save::Outcome { score: *sc, ..Default::default() });
+        }
+    }
+
+    /// Review item 4: the sponsor's pay follows the last four league matches and the reputation,
+    /// within the level's floor and 150%; before this it was the division's flat $10 / $20 / $40
+    #[test]
+    fn the_sponsor_pays_by_results_and_reputation() {
+        let mut c = super::super::new_career("c-sponsor", "cstrike", 1);
+        c.league.as_mut().unwrap().division = "main".into();
+        assert_eq!((share(&c), super::super::rep::word(&c)), (100, "unknown"), "an even start");
+        played(&mut c, &[[13, 5], [13, 7], [13, 11], [13, 2], [5, 13]]);
+        // the last four: three wins and a loss
+        assert_eq!(sponsor_form(&c), (3, 1));
+        assert_eq!(share(&c), 120);
+        let lines = week(&mut c, "w5");
+        assert!(lines.iter().any(|l| l["key"] == "money.sponsor" && l["amount"] == 12), "{lines:?}");
+        // a good name on top, up to 150%
+        c.extra.insert("rep".into(), json!(75));
+        assert_eq!(share(&c), 140);
+        played(&mut c, &[[13, 5], [13, 5], [13, 5], [13, 5], [13, 5]]);
+        assert_eq!(share(&c), 150, "capped");
+        // a bad run and a shady name: the floor (Standard 50%, Relaxed 75%)
+        c.extra.insert("rep".into(), json!(10));
+        played(&mut c, &[[2, 13], [2, 13], [2, 13], [2, 13], [2, 13]]);
+        assert_eq!(share(&c), 50);
+        c.consequences = "relaxed".into();
+        assert_eq!(share(&c), 75);
+        // the page: what it pays now, from what
+        c.consequences = "standard".into();
+        c.extra.insert("rep".into(), json!(30));
+        played(&mut c, &[[2, 13], [13, 5], [13, 5], [13, 5], [13, 5]]);
+        let v = sponsor_view(&c).unwrap();
+        assert_eq!((v["pct"].as_i64(), v["pays"].as_i64(), v["base"].as_i64()), (Some(140), Some(14), Some(10)));
+        // Invite's at an even record is still $40
+        c.league.as_mut().unwrap().division = "invite".into();
+        played(&mut c, &[[13, 5], [2, 13], [13, 5], [2, 13], [13, 5], [2, 13]]);
+        assert_eq!(sponsor_view(&c).unwrap()["pays"], 40);
+    }
+
+    /// Review item 4: a losing run makes the sponsor pull out for the rest of the season (Standard
+    /// four, Hardcore three, never on Relaxed; a Respected name keeps it), and it signs again next
+    /// season
+    #[test]
+    fn a_losing_run_loses_the_sponsor() {
+        let base = {
+            let mut c = super::super::new_career("c-sponsorgone", "cstrike", 1);
+            c.league.as_mut().unwrap().division = "premier".into();
+            c
+        };
+        let mut s = base.clone();
+        played(&mut s, &[[13, 5], [2, 13], [2, 13], [2, 13]]);
+        assert!(sponsor_view(&s).unwrap()["atRisk"] == true, "three down: one more and it goes");
+        let lines = week(&mut s, "w4");
+        assert!(lines.iter().any(|l| l["key"] == "money.sponsor"), "Standard: three isn't four");
+        played(&mut s, &[[13, 5], [2, 13], [2, 13], [2, 13], [2, 13]]);
+        let lines = week(&mut s, "w5");
+        assert!(lines.iter().any(|l| l["key"] == "money.sponsorGone" && l["amount"] == 0), "{lines:?}");
+        assert!(!lines.iter().any(|l| l["key"] == "money.sponsor"));
+        assert!(sponsor_gone(&s) && current_sponsor(&s).is_none() && sponsor_view(&s).is_none());
+        assert_eq!(gone_view(&s).unwrap()["who"], "headsets");
+        // gone for the season, wins or not
+        played(&mut s, &[[13, 5], [2, 13], [2, 13], [2, 13], [2, 13], [13, 2]]);
+        let lines = week(&mut s, "w6");
+        assert!(!lines.iter().any(|l| l["key"].as_str().unwrap_or("").starts_with("money.sponsor")));
+        // the next season it's back (a sponsorGone kept from another season doesn't count)
+        s.season = "summer".into();
+        assert!(!sponsor_gone(&s) && current_sponsor(&s).is_some());
+        // Hardcore: three
+        let mut h = base.clone();
+        h.consequences = "hardcore".into();
+        played(&mut h, &[[13, 5], [2, 13], [2, 13], [2, 13]]);
+        assert!(pulls_out(&h));
+        // a Respected clan keeps it; Relaxed never loses it
+        let mut r = base.clone();
+        r.extra.insert("rep".into(), json!(50));
+        played(&mut r, &[[2, 13], [2, 13], [2, 13], [2, 13], [2, 13], [2, 13]]);
+        assert!(!pulls_out(&r));
+        let mut x = base.clone();
+        x.consequences = "relaxed".into();
+        played(&mut x, &[[2, 13], [2, 13], [2, 13], [2, 13], [2, 13], [2, 13]]);
+        assert!(!pulls_out(&x) && sponsor_view(&x).unwrap()["atRisk"] == false);
     }
 
     /// S-06: Hardcore pays the server and Vent from the fund first, the chip-ins after; Standard

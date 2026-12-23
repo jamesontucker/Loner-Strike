@@ -264,6 +264,8 @@ pub fn next_season(c: &mut Career, map_for: &dyn Fn(&str) -> String) -> Result<(
     }
     c.week = 1;
     super::consequences::new_season(c);
+    // (a sponsor that pulled out is gone for the season it left in: the division's signs again; money.rs)
+    c.extra.remove("sponsorGone");
     // co-op: the rival curve counts people, set between seasons only (coop/mod.rs)
     let (lo, hi) = level(&div);
     super::coop::season_shift(c, (lo + hi) as f32 / 2.0);

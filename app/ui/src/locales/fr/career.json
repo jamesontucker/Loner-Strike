@@ -2019,7 +2019,7 @@
       "dontSend": "Ne rien envoyer",
       "waitSent": "La démo est entre les mains des admins. Plus rien à faire.",
       "waitNotSent": "Aucune démo envoyée. Les admins décident sans.",
-      "nobodyCheats": "{{name}} est un bot comme tout le monde dans ton clan : personne ne cheate dans Career. La décision des admins dépend des preuves que tu fournis et de ta réputation.",
+      "nobodyCheats": "{{name}} est un bot comme tout le monde dans ton clan : personne ne cheate dans Career. La décision des admins dépend des preuves que tu fournis, et un peu de ta réputation et de ton sponsor.",
       "pm": "message privé",
       "locker": "Vestiaire",
       "toThread": "Lire le sujet du forum",
@@ -2027,7 +2027,7 @@
       "can": {
         "cleared": "Avec une démo. L'accusation se retourne contre eux : {{by}} reçoit un avertissement, et tu gagnes de la réputation.",
         "notProven": "Aucune démo envoyée. Une fausse accusation t'aide quand même : les gens prennent ton parti.",
-        "guilty": "Seulement si un joueur créé est bien au-dessus du niveau de la ligue et qu'aucune preuve n'est envoyée. Un ban pour ce joueur."
+        "guilty": "Seulement si un joueur créé est bien au-dessus du niveau de la ligue et qu'aucune preuve n'est envoyée, et pas toujours : {{pct}} sur 100 pour toi en ce moment. Une bonne réputation et un sponsor font baisser ce chiffre. Un ban pour ce joueur."
       },
       "delta": {
         "cleared": "Si blanchi : +8 de réputation. Les sponsors et les partenaires de scrim le remarquent.",
@@ -2271,11 +2271,14 @@
       "headsets": "Sponsor : une marque de casques",
       "hardware": "Sponsor : une marque d'informatique"
     },
-    "sponsorText": "Paie ${{pays}} par semaine. Veut des résultats.",
+    "sponsorText": "Paie ${{pays}} par semaine en ce moment : {{pct}} % de ses ${{base}}, selon tes quatre derniers matchs de ligue ({{wins}}-{{losses}}) et ta réputation.",
+    "sponsorRisk": "Défaites de ligue d'affilée : {{run}}. Encore une et le sponsor se retire pour le reste de la saison, sauf si ta réputation est Respecté ou mieux.",
+    "sponsorGoneText": "Ton sponsor s'est retiré après une série de défaites en ligue : plus d'argent de sponsor jusqu'à la saison prochaine, quand le sponsor de la division signe à nouveau.",
     "lastWeek": "Semaine dernière",
     "chipIn": "Membres qui ont cotisé : {{count}}",
     "drift": "Petite monnaie et petits dons",
     "sponsor": "{{who}}",
+    "sponsorGone": "{{who}} (retiré)",
     "server": "Le serveur",
     "vent": "Vent",
     "no_server": "Pas de serveur cette semaine",
@@ -3774,7 +3777,7 @@
       "lan": "<0>Déplacements en LAN</0> : le vol et l'inscription pour la LAN {{worldLan}} (environ ${{cost}}). Pas d'argent, pas de voyage.",
       "keep": "Garder",
       "moreFrom": "Où trouver plus d'argent",
-      "moreText": "Les primes des playoffs et des LAN, et un sponsor une fois que tu montes (d'abord un cybercafé, puis une marque de casques). Les sponsors veulent des résultats.",
+      "moreText": "Les primes des playoffs et des LAN, et un sponsor une fois que tu montes (d'abord un cybercafé, puis une marque de casques, puis une marque de matériel). Les sponsors veulent des résultats : les victoires et une bonne réputation augmentent le paiement de la semaine, les défaites le baissent, et une longue série de défaites peut te faire perdre le sponsor (pas en Relaxed).",
       "brokeFix": "Solutions : gagner (plus de membres cotisent quand ils sont contents), dépenser moins, ou laisser tomber Vent ou le serveur ci-dessous, ce qui fait baisser le moral.",
       "zero": "Quand la caisse ne peut pas payer le serveur ou Vent que tu gardes, la semaine se passe sans eux. En Hardcore, les factures sont payées d'abord, avec ce qu'il y a dans la caisse, avant que quiconque cotise, et trop de semaines impayées sur une saison mettent fin au clan : l'avertissement les compte.",
       "close": "Fermer"

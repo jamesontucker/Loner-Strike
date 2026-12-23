@@ -830,9 +830,8 @@ pub fn bomb_sites(g: &crate::game::Game, map: &str) -> Vec<(String, [f32; 3])> {
 
 /// The career's sponsors as banner names (invented ones: the sponsor list's words)
 pub fn sponsor_names(c: &Career) -> Vec<String> {
-    let div = c.league.as_ref().map(|s| s.division.clone()).unwrap_or_default();
     let mut out = Vec::new();
-    if let Some((who, _)) = super::money::sponsor(&div) {
+    if let Some((who, _)) = super::money::current_sponsor(c) {
         out.push(match who {
             "lanCafe" => "Frag Shack LAN Cafe",
             "headsets" => "Pingless Headsets",

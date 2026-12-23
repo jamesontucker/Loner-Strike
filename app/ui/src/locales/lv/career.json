@@ -2034,7 +2034,7 @@
       "dontSend": "Neko nesūtīt",
       "waitSent": "Demo ir pie adminiem. Vairāk nekas nav jādara.",
       "waitNotSent": "Demo nav nosūtīts. Admini izlems bez tā.",
-      "nobodyCheats": "{{name}} ir bots kā visi tavā klanā: režīmā Career neviens nečīto. Adminu lēmums ir atkarīgs no tevis sniegtajiem pierādījumiem un tavas reputācijas.",
+      "nobodyCheats": "{{name}} ir bots kā visi tavā klanā: režīmā Career neviens nečīto. Adminu lēmums ir atkarīgs no tevis sniegtajiem pierādījumiem un mazliet no tavas reputācijas un sponsora.",
       "pm": "privāta ziņa",
       "locker": "Ģērbtuve",
       "toThread": "Lasīt foruma tēmu",
@@ -2042,7 +2042,7 @@
       "can": {
         "cleared": "Ar demo. Apsūdzība atsitas pret pašiem apsūdzētājiem: {{by}} saņem brīdinājumu, un tu iegūsti reputāciju.",
         "notProven": "Demo nav nosūtīts. Nepatiesa apsūdzība tev tik un tā palīdz: cilvēki nostājas tavā pusē.",
-        "guilty": "Tikai tad, ja pielāgots spēlētājs ir krietni pārāks par līgu un pierādījumi nav nosūtīti. Bans šim spēlētājam."
+        "guilty": "Tikai tad, ja pielāgots spēlētājs ir krietni pārāks par līgu un pierādījumi nav nosūtīti, un arī tad ne vienmēr: tev tagad {{pct}} no 100. Laba reputācija un sponsors to samazina. Bans šim spēlētājam."
       },
       "delta": {
         "cleared": "Ja attaisno: +8 reputācija. Sponsori un skrimu partneri to pamana.",
@@ -2287,11 +2287,14 @@
       "headsets": "Sponsors: austiņu zīmols",
       "hardware": "Sponsors: datortehnikas zīmols"
     },
-    "sponsorText": "Maksā ${{pays}} nedēļā. Grib rezultātus.",
+    "sponsorText": "Tagad maksā ${{pays}} nedēļā: {{pct}}% no saviem ${{base}}, pēc tavām pēdējām četrām līgas spēlēm ({{wins}}-{{losses}}) un reputācijas.",
+    "sponsorRisk": "Līgas zaudējumi pēc kārtas: {{run}}. Vēl viens, un sponsors aiziet līdz sezonas beigām, ja vien tava reputācija nav Cienīta vai labāka.",
+    "sponsorGoneText": "Tavs sponsors aizgāja pēc līgas zaudējumu sērijas: sponsora naudas nav līdz nākamajai sezonai, kad divīzijas sponsors parakstās no jauna.",
     "lastWeek": "Pagājušajā nedēļā",
     "chipIn": "Naudu iemeta biedri: {{count}}",
     "drift": "Sīknauda un nelieli ziedojumi",
     "sponsor": "{{who}}",
+    "sponsorGone": "{{who}} (aizgāja)",
     "server": "Serveris",
     "vent": "Vent",
     "no_server": "Šonedēļ bez servera",
@@ -3820,7 +3823,7 @@
       "lan": "<0>LAN braucieni</0>: lidojums uz {{worldLan}} un dalības maksa (apmēram ${{cost}}). Nevari samaksāt – nevari braukt.",
       "keep": "Paturēt",
       "moreFrom": "No kurienes var nākt vairāk",
-      "moreText": "Naudas balvas no izslēgšanas spēlēm un LAN, un sponsors, kad tiec augstāk (vispirms LAN kafejnīca, tad austiņu zīmols). Sponsori grib rezultātus.",
+      "moreText": "Naudas balvas no izslēgšanas spēlēm un LAN, un sponsors, kad tiec augstāk (vispirms LAN kafejnīca, tad austiņu zīmols, tad datortehnikas zīmols). Sponsori grib rezultātus: uzvaras un laba reputācija ceļ nedēļas maksājumu, zaudējumi to samazina, un gara zaudējumu sērija var maksāt sponsoru (ne Relaxed līmenī).",
       "brokeFix": "Izejas: uzvarēt (kad klans ir apmierināts, naudu iemet vairāk biedru), tērēt mazāk vai atteikties no Vent vai servera zemāk, kas sit pa morāli.",
       "zero": "Kad kase nevar samaksāt par serveri vai Vent, ko tu uzturi, tā nedēļa paiet bez tiem. Hardcore līmenī rēķini tiek samaksāti pirmie, no tā, kas ir kasē, pirms kāds iemet naudu, un pārāk daudz neapmaksātu nedēļu vienā sezonā klanam nozīmē beigas: brīdinājums tās skaita.",
       "close": "Aizvērt"

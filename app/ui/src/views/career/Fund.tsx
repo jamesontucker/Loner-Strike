@@ -115,7 +115,14 @@ export default function Fund({ view, setView, onClose, intro }: { view: View; se
 
       <h3>{t("rooms.fund.moreFrom")}</h3>
       <p className="rooms-small">{t("rooms.fund.moreText")}</p>
-      {m.sponsor && <p className="rooms-small"><b>{sponsorName(m.sponsor.who)}</b> {t("money.sponsorText", { pays: m.sponsor.pays })}</p>}
+      {/* (the sponsor wants results: what it pays now and why, and how close a losing run is to losing it; money.rs) */}
+      {m.sponsor && (
+        <p className="rooms-small" data-sponsor-pct={m.sponsor.pct}>
+          <b>{sponsorName(m.sponsor.who)}</b> {t("money.sponsorText", { pays: m.sponsor.pays, pct: m.sponsor.pct ?? 100, base: m.sponsor.base ?? m.sponsor.pays, wins: m.sponsor.wins ?? 0, losses: m.sponsor.losses ?? 0 })}
+        </p>
+      )}
+      {m.sponsor?.atRisk && <p className="rooms-small rooms-warn" data-sponsor-risk>{t("money.sponsorRisk", { run: m.sponsor.run ?? 0 })}</p>}
+      {m.sponsorGone && <p className="rooms-small rooms-warn" data-sponsor-gone>{t("money.sponsorGoneText")}</p>}
       <p className="rooms-small rooms-warn">{t("rooms.fund.zero")}</p>
     </section>
   );

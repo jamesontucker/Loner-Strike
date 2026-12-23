@@ -2018,7 +2018,7 @@
       "dontSend": "Nichts schicken",
       "waitSent": "Die Demo liegt bei den Admins. Mehr ist nicht zu tun.",
       "waitNotSent": "Keine Demo geschickt. Die Admins entscheiden ohne.",
-      "nobodyCheats": "{{name}} ist ein Bot wie alle in deinem Clan: In Career cheatet niemand. Was die Admins entscheiden, hängt von deinem Beweis und deinem Ruf ab.",
+      "nobodyCheats": "{{name}} ist ein Bot wie alle in deinem Clan: In Career cheatet niemand. Was die Admins entscheiden, hängt von deinem Beweis ab, und ein bisschen von deinem Ruf und deinem Sponsor.",
       "pm": "Private Nachricht",
       "locker": "Kabine",
       "toThread": "Forenthread lesen",
@@ -2026,7 +2026,7 @@
       "can": {
         "cleared": "Mit Demo. Der Vorwurf geht nach hinten los: {{by}} bekommt eine Verwarnung, und du gewinnst Ruf dazu.",
         "notProven": "Keine Demo geschickt. Ein falscher Vorwurf hilft dir trotzdem: Die Leute stellen sich auf deine Seite.",
-        "guilty": "Nur wenn ein eigener Spieler weit über dem Liganiveau liegt und kein Beweis geschickt wurde. Ein Bann für diesen Spieler."
+        "guilty": "Nur wenn ein eigener Spieler weit über dem Liganiveau liegt und kein Beweis geschickt wurde, und auch dann nicht immer: bei euch gerade {{pct}} von 100. Ein guter Ruf und ein Sponsor senken das. Ein Bann für diesen Spieler."
       },
       "delta": {
         "cleared": "Bei Entlastung: +8 Ruf. Sponsoren und Scrim-Partner merken das.",
@@ -2270,11 +2270,14 @@
       "headsets": "Sponsor: eine Headset-Marke",
       "hardware": "Sponsor: eine Hardware-Marke"
     },
-    "sponsorText": "Zahlt ${{pays}} pro Woche. Will Ergebnisse sehen.",
+    "sponsorText": "Zahlt jetzt ${{pays}} pro Woche: {{pct}} % von ${{base}}, nach euren letzten vier Ligaspielen ({{wins}}-{{losses}}) und eurem Ruf.",
+    "sponsorRisk": "Ligapleiten in Folge: {{run}}. Noch eine, und der Sponsor steigt für den Rest der Saison aus, außer euer Ruf ist Respektiert oder besser.",
+    "sponsorGoneText": "Euer Sponsor ist nach einer Pleitenserie in der Liga ausgestiegen: kein Sponsorgeld bis zur nächsten Saison, dann unterschreibt der Sponsor der Division wieder.",
     "lastWeek": "Letzte Woche",
     "chipIn": "{{count}} Mitglieder haben eingezahlt",
     "drift": "Kleingeld und kleine Spenden",
     "sponsor": "{{who}}",
+    "sponsorGone": "{{who}} (ausgestiegen)",
     "server": "Der Server",
     "vent": "Vent",
     "no_server": "Diese Woche kein Server",
@@ -3773,7 +3776,7 @@
       "lan": "<0>LAN-Reisen</0>: Flug und Startgebühr fürs {{worldLan}} (etwa ${{cost}}). Kein Geld, keine Reise.",
       "keep": "Behalten",
       "moreFrom": "Woher mehr kommt",
-      "moreText": "Preisgeld aus Playoffs und LANs, und ein Sponsor, sobald ihr aufsteigt (erst ein LAN-Café, dann eine Headset-Marke). Sponsoren wollen Ergebnisse.",
+      "moreText": "Preisgeld aus Playoffs und LANs, und ein Sponsor, sobald ihr aufsteigt (erst ein LAN-Café, dann eine Headset-Marke, dann eine Hardware-Marke). Sponsoren wollen Ergebnisse: Siege und ein guter Ruf erhöhen die Wochenzahlung, Niederlagen senken sie, und eine lange Pleitenserie kann euch den Sponsor kosten (nicht auf Relaxed).",
       "brokeFix": "Auswege: gewinnen (wenn sie zufrieden sind, zahlen mehr Leute aus dem Clan ein), weniger ausgeben oder unten Vent oder den Server streichen, was der Moral schadet.",
       "zero": "Kann die Clankasse den Server oder Vent, die ihr habt, nicht bezahlen, muss der Clan diese Woche ohne sie auskommen. Auf Hardcore werden die Rechnungen zuerst bezahlt, aus dem, was in der Kasse ist, bevor jemand einzahlt, und zu viele unbezahlte Wochen in einer Saison beenden den Clan: Die Warnung zählt sie mit.",
       "close": "Schließen"

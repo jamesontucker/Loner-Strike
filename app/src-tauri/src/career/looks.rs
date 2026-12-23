@@ -122,7 +122,8 @@ pub fn buy(c: &mut Career, what: &str) -> Result<(), String> {
 /// The sponsor patch follows the sponsor: on while one pays (size by division), gone when not
 pub fn sync_sponsor(c: &mut Career) {
     let div = c.league.as_ref().map(|s| s.division.clone()).filter(|d| !d.is_empty()).unwrap_or_else(|| "open".into());
-    let who = super::money::sponsor(&div).map(|(w, _)| w.to_string()).or_else(|| super::rep::local_sponsor(c));
+    // (the division's sponsor while it pays: one that pulled out takes its patch with it, money.rs)
+    let who = super::money::current_sponsor(c).map(|(w, _)| w.to_string()).or_else(|| super::rep::local_sponsor(c));
     for l in list(c).iter().filter(|l| l["kind"] == json!("sponsor_patch") && !l["gone"].as_bool().unwrap_or(false)) {
         if Some(l["args"]["who"].as_str().unwrap_or("")) != who.as_deref() || l["args"]["div"] != json!(div) {
             lose(c, l["id"].as_str().unwrap_or(""));

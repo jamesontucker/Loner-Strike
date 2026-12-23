@@ -2019,7 +2019,7 @@
       "dontSend": "Nem küldök semmit",
       "waitSent": "A demó az adminoknál van. Más teendőd nincs.",
       "waitNotSent": "Nem küldtél demót. Az adminok nélküle döntenek.",
-      "nobodyCheats": "{{name}} bot, mint mindenki a klánodban: a Career módban senki nem csal. Hogy az adminok mit döntenek, az az általad adott bizonyítéktól és a hírnevedtől függ.",
+      "nobodyCheats": "{{name}} bot, mint mindenki a klánodban: a Career módban senki nem csal. Hogy az adminok mit döntenek, az az általad adott bizonyítéktól függ, és egy kicsit a hírnevedtől és a szponzorodtól.",
       "pm": "privát üzenet",
       "locker": "Öltöző",
       "toThread": "A fórumtéma elolvasása",
@@ -2027,7 +2027,7 @@
       "can": {
         "cleared": "Demóval. Az óvás visszaüt: a(z) {{by}} figyelmeztetést kap, te pedig hírnevet nyersz.",
         "notProven": "Nem küldtél demót. A megalapozatlan óvás így is neked segít: az emberek melléd állnak.",
-        "guilty": "Csak ha egy általad készített játékos messze a liga szintje felett van, és nem küldtél bizonyítékot. Ban annak a játékosnak."
+        "guilty": "Csak ha egy általad készített játékos messze a liga szintje felett van, és nem küldtél bizonyítékot, és akkor sem mindig: nálad most 100-ból {{pct}}. A jó hírnév és egy szponzor csökkenti. Ban annak a játékosnak."
       },
       "delta": {
         "cleared": "Ha tisztázzák: +8 hírnév. A szponzorok és a scrimpartnerek észreveszik.",
@@ -2271,11 +2271,14 @@
       "headsets": "Szponzor: egy headsetmárka",
       "hardware": "Szponzor: egy hardvermárka"
     },
-    "sponsorText": "Hetente ${{pays}} összeget fizet. Eredményeket vár.",
+    "sponsorText": "Most hetente ${{pays}} összeget fizet: a ${{base}} {{pct}}%-át, az utolsó négy ligameccsed ({{wins}}-{{losses}}) és a hírneved alapján.",
+    "sponsorRisk": "Ligavereségek sorozatban: {{run}}. Még egy, és a szponzor a szezon hátralevő részére kiszáll, hacsak a hírneved nem Tisztelt vagy jobb.",
+    "sponsorGoneText": "A szponzorod egy ligás vereségsorozat után kiszállt: a következő szezonig nincs szponzori pénz, akkor az osztály szponzora újra aláír.",
     "lastWeek": "Múlt hét",
     "chipIn": "{{count}} tag dobott be",
     "drift": "Aprópénz és kisebb adományok",
     "sponsor": "{{who}}",
+    "sponsorGone": "{{who}} (kiszállt)",
     "server": "A szerver",
     "vent": "Vent",
     "no_server": "Ezen a héten nincs szerver",
@@ -3774,7 +3777,7 @@
       "lan": "<0>LAN-utak</0>: a(z) {{worldLan}} repülőjegye és nevezési díja (kb. ${{cost}}). Ha nem tudod kifizetni, nem mehetsz.",
       "keep": "Megtartás",
       "moreFrom": "Honnan jön még",
-      "moreText": "Pénzdíjak a rájátszásból és a LAN-okról, és egy szponzor, ha feljebb jutsz (előbb egy netkávézó, aztán egy headsetmárka). A szponzorok eredményt akarnak.",
+      "moreText": "Pénzdíjak a rájátszásból és a LAN-okról, és egy szponzor, ha feljebb jutsz (előbb egy netkávézó, aztán egy headsetmárka, aztán egy hardvermárka). A szponzorok eredményt akarnak: a győzelmek és a jó hírnév növelik a heti fizetést, a vereségek csökkentik, egy hosszú vereségsorozat pedig a szponzorodba is kerülhet (Relaxed szinten nem).",
       "brokeFix": "Kiutak: nyerjetek (ha jó a hangulat, többen dobnak be), költs kevesebbet, vagy mondj le lent a Ventről vagy a szerverről, ami rontja a morált.",
       "zero": "Ha a klánkassza nem tudja kifizetni a fenntartott szervert vagy Ventet, az a hét nélkülük telik. Hardcore szinten előbb a számlák mennek ki a kasszából, mielőtt bárki bedobna, és ha egy szezonban túl sok hét marad kifizetetlen, a klánnak vége: a figyelmeztetés számolja őket.",
       "close": "Bezárás"

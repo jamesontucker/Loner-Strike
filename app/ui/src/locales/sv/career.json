@@ -2019,7 +2019,7 @@
       "dontSend": "Skicka ingenting",
       "waitSent": "Demon ligger hos admins. Inget mer att göra.",
       "waitNotSent": "Ingen demo skickad. Admins avgör utan en.",
-      "nobodyCheats": "{{name}} är en bot som alla i din klan: ingen i Career fuskar. Vad admins avgör beror på bevisen du ger och på ert rykte.",
+      "nobodyCheats": "{{name}} är en bot som alla i din klan: ingen i Career fuskar. Vad admins avgör beror på bevisen du ger, och lite på ert rykte och er sponsor.",
       "pm": "privat meddelande",
       "locker": "Omklädningsrummet",
       "toThread": "Läs forumtråden",
@@ -2027,7 +2027,7 @@
       "can": {
         "cleared": "Med en demo. Anklagelsen slår tillbaka: {{by}} får en varning, och ert rykte stiger.",
         "notProven": "Ingen demo skickad. En falsk anklagelse hjälper er ändå: folk tar er sida.",
-        "guilty": "Bara om en egen spelare ligger långt över ligan och inga bevis skickas. Ban för den spelaren."
+        "guilty": "Bara om en egen spelare ligger långt över ligan och inga bevis skickas, och inte ens då alltid: för er nu {{pct}} av 100. Ett gott rykte och en sponsor sänker det. Ban för den spelaren."
       },
       "delta": {
         "cleared": "Om friad: +8 rykte. Sponsorer och scrimpartners märker det.",
@@ -2271,11 +2271,14 @@
       "headsets": "Sponsor: ett headsetmärke",
       "hardware": "Sponsor: ett hårdvarumärke"
     },
-    "sponsorText": "Betalar ${{pays}} i veckan. Vill se resultat.",
+    "sponsorText": "Betalar nu ${{pays}} i veckan: {{pct}} % av sina ${{base}}, efter era fyra senaste ligamatcher ({{wins}}-{{losses}}) och ert rykte.",
+    "sponsorRisk": "Ligaförluster i rad: {{run}}. En till och sponsorn hoppar av resten av säsongen, om inte ert rykte är Respekterat eller bättre.",
+    "sponsorGoneText": "Er sponsor hoppade av efter en rad ligaförluster: inga sponsorpengar förrän nästa säsong, då divisionens sponsor skriver på igen.",
     "lastWeek": "Förra veckan",
     "chipIn": "Medlemmar som lade in pengar: {{count}}",
     "drift": "Växel och små donationer",
     "sponsor": "{{who}}",
+    "sponsorGone": "{{who}} (hoppade av)",
     "server": "Servern",
     "vent": "Vent",
     "no_server": "Ingen server den här veckan",
@@ -3774,7 +3777,7 @@
       "lan": "<0>LAN-resor</0>: flyg och avgift till {{worldLan}} (ungefär ${{cost}}). Kan ni inte betala, kan ni inte åka.",
       "keep": "Behåll",
       "moreFrom": "Var mer pengar kommer ifrån",
-      "moreText": "Prispengar från slutspel och LAN, och en sponsor när ni klättrar (först ett LAN-café, sedan ett headsetmärke). Sponsorer vill se resultat.",
+      "moreText": "Prispengar från slutspel och LAN, och en sponsor när ni klättrar (först ett LAN-café, sedan ett headsetmärke, sedan ett hårdvarumärke). Sponsorer vill se resultat: vinster och ett gott rykte höjer veckans betalning, förluster sänker den, och en lång förlustsvit kan kosta er sponsorn (inte på Relaxed).",
       "brokeFix": "Vägar ut: vinn (fler i klanen skjuter till när de är nöjda), gör av med mindre, eller säg upp Vent eller servern nedan, vilket sänker moralen.",
       "zero": "När kassan inte kan betala servern eller Vent som ni har, blir ni utan dem den veckan. På Hardcore betalas räkningarna först, med det som finns i kassan, innan någon skjuter till, och för många obetalda veckor under en säsong är slutet för klanen: varningen räknar dem.",
       "close": "Stäng"

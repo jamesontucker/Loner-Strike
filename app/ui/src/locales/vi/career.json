@@ -2003,7 +2003,7 @@
       "dontSend": "Không gửi gì",
       "waitSent": "Demo đã tới tay admin. Không cần làm gì thêm.",
       "waitNotSent": "Không gửi demo. Admin sẽ quyết định mà không có nó.",
-      "nobodyCheats": "{{name}} là bot như mọi người trong clan bạn: không ai trong Career hack cả. Admin quyết định thế nào tùy vào bằng chứng bạn đưa ra và uy tín của bạn.",
+      "nobodyCheats": "{{name}} là bot như mọi người trong clan bạn: không ai trong Career hack cả. Admin quyết định thế nào tùy vào bằng chứng bạn đưa ra, và một chút vào uy tín và nhà tài trợ của bạn.",
       "pm": "tin nhắn riêng",
       "locker": "Phòng thay đồ",
       "toThread": "Đọc chủ đề trên forum",
@@ -2011,7 +2011,7 @@
       "can": {
         "cleared": "Có demo. Vụ tố cáo phản tác dụng: {{by}} bị cảnh cáo, còn bạn được thêm uy tín.",
         "notProven": "Không gửi demo. Tố sai vẫn có lợi cho bạn: mọi người đứng về phía bạn.",
-        "guilty": "Chỉ khi một người chơi tự tạo vượt xa mặt bằng giải mà không gửi bằng chứng. Người chơi đó bị ban."
+        "guilty": "Chỉ khi một người chơi tự tạo vượt xa mặt bằng giải mà không gửi bằng chứng, và cũng không phải lúc nào cũng vậy: hiện tại {{pct}} trên 100 với bạn. Uy tín tốt và nhà tài trợ làm giảm con số này. Người chơi đó bị ban."
       },
       "delta": {
         "cleared": "Nếu trong sạch: +8 uy tín. Nhà tài trợ và bạn scrim sẽ để ý.",
@@ -2254,11 +2254,14 @@
       "headsets": "Nhà tài trợ: một hãng tai nghe",
       "hardware": "Nhà tài trợ: một hãng phần cứng"
     },
-    "sponsorText": "Trả ${{pays}} mỗi tuần. Muốn thấy kết quả.",
+    "sponsorText": "Hiện trả ${{pays}} mỗi tuần: {{pct}}% của ${{base}}, theo bốn trận liga gần nhất của bạn ({{wins}}-{{losses}}) và uy tín của bạn.",
+    "sponsorRisk": "Thua liga liên tiếp: {{run}}. Thua thêm một trận nữa thì nhà tài trợ rút lui đến hết mùa, trừ khi uy tín của bạn từ Được nể trở lên.",
+    "sponsorGoneText": "Nhà tài trợ của bạn đã rút lui sau chuỗi thua ở giải: không có tiền tài trợ cho đến mùa sau, khi nhà tài trợ của hạng đấu ký lại.",
     "lastWeek": "Tuần trước",
     "chipIn": "{{count}} thành viên đã góp tiền",
     "drift": "Tiền lẻ và các khoản ủng hộ nhỏ",
     "sponsor": "{{who}}",
+    "sponsorGone": "{{who}} (rút lui)",
     "server": "Server",
     "vent": "Vent",
     "no_server": "Tuần này không có server",
@@ -3727,7 +3730,7 @@
       "lan": "<0>Chuyến đi LAN</0>: vé máy bay và phí tham dự {{worldLan}} (khoảng ${{cost}}). Không trả được thì không đi được.",
       "keep": "Giữ",
       "moreFrom": "Tiền thêm từ đâu",
-      "moreText": "Tiền thưởng từ playoff và các giải LAN, và một nhà tài trợ khi bạn leo hạng (trước là một quán net, sau là một hãng tai nghe). Nhà tài trợ muốn thấy kết quả.",
+      "moreText": "Tiền thưởng từ playoff và các giải LAN, và một nhà tài trợ khi bạn leo hạng (trước là một quán net, sau là một hãng tai nghe, rồi một hãng phần cứng). Nhà tài trợ muốn thấy kết quả: thắng và uy tín tốt làm tăng khoản trả hằng tuần, thua làm giảm, và một chuỗi thua dài có thể khiến bạn mất nhà tài trợ (không áp dụng ở Relaxed).",
       "brokeFix": "Cách thoát: thắng (cả clan vui thì nhiều người góp hơn), tiêu ít lại, hoặc bỏ Vent hay server bên dưới, việc này làm tụt tinh thần.",
       "zero": "Khi quỹ không trả nổi server hay Vent bạn đang giữ, tuần đó sẽ không có chúng. Ở mức Hardcore, hóa đơn được trả trước từ tiền trong quỹ, trước khi ai góp, và quá nhiều tuần nợ trong một mùa sẽ khiến clan tan rã: cảnh báo sẽ đếm số tuần đó.",
       "close": "Đóng"

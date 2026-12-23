@@ -2034,7 +2034,7 @@
       "dontSend": "Ne šalji ništa",
       "waitSent": "Demo je kod admina. Nemaš više što raditi.",
       "waitNotSent": "Demo nije poslan. Admini odlučuju bez njega.",
-      "nobodyCheats": "{{name}} je bot kao i svi u tvom klanu: u načinu Career nitko ne vara. Odluka admina ovisi o dokazima koje daš i o tvom ugledu.",
+      "nobodyCheats": "{{name}} je bot kao i svi u tvom klanu: u načinu Career nitko ne vara. Odluka admina ovisi o dokazima koje daš, i malo o tvom ugledu i sponzoru.",
       "pm": "privatna poruka",
       "locker": "Svlačionica",
       "toThread": "Pročitaj temu na forumu",
@@ -2042,7 +2042,7 @@
       "can": {
         "cleared": "S demom. Optužba se vraća tužitelju: {{by}} dobivaju upozorenje, a ti dobivaš ugled.",
         "notProven": "Demo nije poslan. Lažna optužba ti i dalje pomaže: ljudi staju na tvoju stranu.",
-        "guilty": "Samo ako je vlastiti igrač daleko iznad lige, a dokaz nije poslan. Ban za tog igrača."
+        "guilty": "Samo ako je vlastiti igrač daleko iznad lige, a dokaz nije poslan, a ni tada ne uvijek: sad kod tebe {{pct}} od 100. Dobar ugled i sponzor to smanjuju. Ban za tog igrača."
       },
       "delta": {
         "cleared": "Ako je čisto: +8 ugleda. Sponzori i partneri za scrim to primijete.",
@@ -2287,11 +2287,14 @@
       "headsets": "Sponzor: marka slušalica",
       "hardware": "Sponzor: marka hardvera"
     },
-    "sponsorText": "Plaća ${{pays}} tjedno. Želi rezultate.",
+    "sponsorText": "Sad plaća ${{pays}} tjedno: {{pct}} % od svojih ${{base}}, prema tvojim zadnjim četirima ligaškim utakmicama ({{wins}}-{{losses}}) i tvom ugledu.",
+    "sponsorRisk": "Ligaški porazi zaredom: {{run}}. Još jedan i sponzor odustaje do kraja sezone, osim ako ti je ugled Poštovan ili bolji.",
+    "sponsorGoneText": "Tvoj sponzor je odustao nakon niza ligaških poraza: nema sponzorskog novca do sljedeće sezone, kad sponzor divizije ponovno potpisuje.",
     "lastWeek": "Prošli tjedan",
     "chipIn": "Uplate članova: {{count}}",
     "drift": "Sitniš i male donacije",
     "sponsor": "{{who}}",
+    "sponsorGone": "{{who}} (odustao)",
     "server": "Server",
     "vent": "Vent",
     "no_server": "Ovaj tjedan bez servera",
@@ -3820,7 +3823,7 @@
       "lan": "<0>Putovanja na LAN</0>: let i kotizacija za {{worldLan}} (otprilike ${{cost}}). Nema love, nema puta.",
       "keep": "Zadrži",
       "moreFrom": "Odakle dolazi više",
-      "moreText": "Nagradni novac iz doigravanja i s LAN-ova te sponzor kad se popneš (prvo igraonica, zatim brand slušalica). Sponzori žele rezultate.",
+      "moreText": "Nagradni novac iz doigravanja i s LAN-ova te sponzor kad se popneš (prvo igraonica, zatim brand slušalica, zatim brand hardvera). Sponzori žele rezultate: pobjede i dobar ugled dižu tjednu isplatu, porazi je spuštaju, a dug niz poraza može te stajati sponzora (ne na Relaxed).",
       "brokeFix": "Izlazi: pobjeđuj (više članova klana ubacuje lovu kad su zadovoljni), troši manje ili ukini Vent ili server ispod, što ruši moral.",
       "zero": "Kad kasa ne može platiti server ili Vent koje držiš, taj tjedan prolazi bez njih. Na Hardcoreu se računi plaćaju prvi, iz onoga što je u kasi, prije nego što itko ubaci lovu, a previše neplaćenih tjedana u jednoj sezoni gasi klan: upozorenje ih broji.",
       "close": "Zatvori"

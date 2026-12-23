@@ -2035,7 +2035,7 @@
       "dontSend": "Nu trimite nimic",
       "waitSent": "Demo-ul e la admini. Nu mai ai nimic de făcut.",
       "waitNotSent": "Niciun demo trimis. Adminii decid fără el.",
-      "nobodyCheats": "{{name}} e un bot, ca toți cei din clanul tău: în Career nu trișează nimeni. Ce decid adminii depinde de dovada pe care o dai și de reputația ta.",
+      "nobodyCheats": "{{name}} e un bot, ca toți cei din clanul tău: în Career nu trișează nimeni. Ce decid adminii depinde de dovada pe care o dai, și puțin de reputația ta și de sponsor.",
       "pm": "mesaj privat",
       "locker": "Vestiar",
       "toThread": "Citește topicul de pe forum",
@@ -2043,7 +2043,7 @@
       "can": {
         "cleared": "Cu demo. Acuzația se întoarce împotriva lor: {{by}} primesc un avertisment, iar tu câștigi reputație.",
         "notProven": "Fără demo trimis. O acuzație falsă tot te ajută: lumea îți ia partea.",
-        "guilty": "Doar dacă un jucător creat de tine e mult peste nivelul ligii și nu trimiți nicio dovadă. Ban pentru jucătorul ăla."
+        "guilty": "Doar dacă un jucător creat de tine e mult peste nivelul ligii și nu trimiți nicio dovadă, și nici atunci mereu: acum, la tine {{pct}} din 100. O reputație bună și un sponsor scad asta. Ban pentru jucătorul ăla."
       },
       "delta": {
         "cleared": "Dacă verdictul e „Fără vină”: +8 reputație. Sponsorii și partenerii de scrim observă.",
@@ -2288,11 +2288,14 @@
       "headsets": "Sponsor: o firmă de căști",
       "hardware": "Sponsor: o firmă de hardware"
     },
-    "sponsorText": "Plătește ${{pays}} pe săptămână. Vrea rezultate.",
+    "sponsorText": "Acum plătește ${{pays}} pe săptămână: {{pct}}% din cei ${{base}} ai lui, după ultimele tale patru meciuri de ligă ({{wins}}-{{losses}}) și reputația ta.",
+    "sponsorRisk": "Înfrângeri în ligă la rând: {{run}}. Încă una și sponsorul se retrage pentru restul sezonului, dacă reputația ta nu e Respectată sau mai bună.",
+    "sponsorGoneText": "Sponsorul tău s-a retras după o serie de înfrângeri în ligă: fără bani de la sponsor până sezonul viitor, când sponsorul diviziei semnează din nou.",
     "lastWeek": "Săptămâna trecută",
     "chipIn": "Membri care au contribuit: {{count}}",
     "drift": "Mărunțiș și donații mici",
     "sponsor": "{{who}}",
+    "sponsorGone": "{{who}} (s-a retras)",
     "server": "Serverul",
     "vent": "Vent",
     "no_server": "Fără server săptămâna asta",
@@ -3821,7 +3824,7 @@
       "lan": "<0>Drumuri la LAN</0>: zborul și taxa pentru {{worldLan}} (cam ${{cost}}). Nu poți plăti, nu poți merge.",
       "keep": "Păstrează",
       "moreFrom": "De unde mai vin bani",
-      "moreText": "Premii din playoff și de la LAN-uri și un sponsor după ce urci (întâi o sală de net, apoi o firmă de căști). Sponsorii vor rezultate.",
+      "moreText": "Premii din playoff și de la LAN-uri și un sponsor după ce urci (întâi o sală de net, apoi o firmă de căști, apoi o firmă de hardware). Sponsorii vor rezultate: victoriile și o reputație bună cresc plata săptămânală, înfrângerile o scad, iar o serie lungă de înfrângeri te poate costa sponsorul (nu pe Relaxed).",
       "brokeFix": "Ieșiri din criză: câștigă (contribuie mai mulți din clan când sunt mulțumiți), cheltuie mai puțin sau renunță mai jos la Vent ori la server, ceea ce lovește moralul.",
       "zero": "Când fondul nu poate plăti serverul sau Vent-ul pe care le ții, săptămâna aia trece fără ele. Pe Hardcore se plătesc întâi facturile, din ce e în fond, înainte să contribuie cineva, iar prea multe săptămâni neplătite într-un sezon termină clanul: avertismentul le numără.",
       "close": "Închide"

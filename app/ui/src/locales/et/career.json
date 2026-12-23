@@ -2018,7 +2018,7 @@
       "dontSend": "Ära saada midagi",
       "waitSent": "Demo on adminide käes. Muud pole vaja teha.",
       "waitNotSent": "Demot ei saadetud. Adminid otsustavad ilma selleta.",
-      "nobodyCheats": "{{name}} on bot nagu kõik sinu klannis: Career-režiimis ei cheati keegi. Adminide otsus sõltub sinu antud tõenditest ja sinu mainest.",
+      "nobodyCheats": "{{name}} on bot nagu kõik sinu klannis: Career-režiimis ei cheati keegi. Adminide otsus sõltub sinu antud tõenditest ja natuke ka su mainest ja sponsorist.",
       "pm": "privaatsõnum",
       "locker": "Riietusruum",
       "toThread": "Loe foorumiteemat",
@@ -2026,7 +2026,7 @@
       "can": {
         "cleared": "Demoga. Süüdistus pöördub süüdistaja vastu: {{by}} saab hoiatuse ja sinu maine tõuseb.",
         "notProven": "Demot ei saadetud. Vale süüdistus aitab ikkagi sind: inimesed on sinu poolel.",
-        "guilty": "Ainult siis, kui oma loodud mängija on liigast kaugelt üle ja tõendeid pole saadetud. Sellele mängijale bänn."
+        "guilty": "Ainult siis, kui oma loodud mängija on liigast kaugelt üle ja tõendeid pole saadetud, ning siiski mitte alati: praegu sinu puhul {{pct}} sajast. Hea maine ja sponsor vähendavad seda. Sellele mängijale bänn."
       },
       "delta": {
         "cleared": "Õigeks mõistmisel: +8 mainet. Sponsorid ja scrimipartnerid märkavad.",
@@ -2270,11 +2270,14 @@
       "headsets": "Sponsor: kõrvaklappide bränd",
       "hardware": "Sponsor: riistvarabränd"
     },
-    "sponsorText": "Maksab ${{pays}} nädalas. Tahab tulemusi.",
+    "sponsorText": "Maksab nüüd ${{pays}} nädalas: {{pct}}% oma ${{base}} summast, sinu viimase nelja liigamängu ({{wins}}-{{losses}}) ja maine järgi.",
+    "sponsorRisk": "Liigakaotusi järjest: {{run}}. Veel üks ja sponsor lahkub hooaja lõpuni, kui su maine pole Lugupeetud või parem.",
+    "sponsorGoneText": "Sinu sponsor lahkus pärast liigakaotuste seeriat: sponsoriraha pole järgmise hooajani, mil divisjoni sponsor taas allkirjastab.",
     "lastWeek": "Eelmine nädal",
     "chipIn": "Raha panid kokku liikmed ({{count}})",
     "drift": "Peenraha ja väikesed annetused",
     "sponsor": "{{who}}",
+    "sponsorGone": "{{who}} (lahkus)",
     "server": "Server",
     "vent": "Vent",
     "no_server": "Sel nädalal serverit pole",
@@ -3773,7 +3776,7 @@
       "lan": "<0>LAN-reisid</0>: LAN-turniiri {{worldLan}} lend ja osalustasu (umbes ${{cost}}). Ei saa maksta, ei saa minna.",
       "keep": "Hoia alles",
       "moreFrom": "Kust tuleb juurde",
-      "moreText": "Auhinnaraha play-off'idest ja LAN-idelt ning sponsor, kui kõrgemale tõused (kõigepealt LAN-kohvik, siis kõrvaklappide bränd). Sponsorid tahavad tulemusi.",
+      "moreText": "Auhinnaraha play-off'idest ja LAN-idelt ning sponsor, kui kõrgemale tõused (kõigepealt LAN-kohvik, siis kõrvaklappide bränd, siis riistvarabränd). Sponsorid tahavad tulemusi: võidud ja hea maine tõstavad nädalamakset, kaotused langetavad seda ning pikk kaotuste seeria võib sponsori ära viia (Relaxed-tasemel mitte).",
       "brokeFix": "Väljapääsud: võida (kui klann on rahul, panevad rohkemad raha juurde), kuluta vähem või loobu allpool Ventist või serverist, mis lööb moraali.",
       "zero": "Kui kassast ei jätku raha serverile või Ventile, mida pead, jääb see nädal ilma nendeta. Tasemel Hardcore makstakse arved esimesena, kassas olevast rahast, enne kui keegi juurde paneb, ja liiga palju maksmata nädalaid ühel hooajal lõpetab klanni: hoiatus loeb need kokku.",
       "close": "Sulge"

@@ -2034,7 +2034,7 @@
       "dontSend": "Nieko nesiųsti",
       "waitSent": "Demo jau pas adminus. Daugiau nieko daryti nereikia.",
       "waitNotSent": "Demo nenusiųstas. Adminai spręs be jo.",
-      "nobodyCheats": "{{name}} – botas, kaip ir visi tavo klane: Career niekas nečitina. Adminų sprendimas priklauso nuo tavo pateiktų įrodymų ir tavo reputacijos.",
+      "nobodyCheats": "{{name}} – botas, kaip ir visi tavo klane: Career niekas nečitina. Adminų sprendimas priklauso nuo tavo pateiktų įrodymų, o šiek tiek – ir nuo tavo reputacijos bei rėmėjo.",
       "pm": "asmeninė žinutė",
       "locker": "Rūbinė",
       "toThread": "Skaityti forumo temą",
@@ -2042,7 +2042,7 @@
       "can": {
         "cleared": "Su demo. Kaltinimas atsisuka prieš kaltintojus: {{by}} gauna įspėjimą, o tavo reputacija auga.",
         "notProven": "Demo nenusiųstas. Melagingas kaltinimas vis tiek padeda: žmonės stoja tavo pusėn.",
-        "guilty": "Tik jei sukurtas žaidėjas gerokai lenkia lygą, o įrodymų nenusiųsta. Tam žaidėjui – banas."
+        "guilty": "Tik jei sukurtas žaidėjas gerokai lenkia lygą, o įrodymų nenusiųsta, ir net tada ne visada: dabar tau {{pct}} iš 100. Gera reputacija ir rėmėjas tai mažina. Tam žaidėjui – banas."
       },
       "delta": {
         "cleared": "Išteisinus: +8 reputacijos. Pastebi rėmėjai ir scrimų partneriai.",
@@ -2287,11 +2287,14 @@
       "headsets": "Rėmėjas: ausinių gamintojas",
       "hardware": "Rėmėjas: kompiuterių dalių gamintojas"
     },
-    "sponsorText": "Moka ${{pays}} per savaitę. Nori rezultatų.",
+    "sponsorText": "Dabar moka ${{pays}} per savaitę: {{pct}} % savo ${{base}}, pagal tavo paskutines keturias lygos rungtynes ({{wins}}-{{losses}}) ir reputaciją.",
+    "sponsorRisk": "Lygos pralaimėjimai iš eilės: {{run}}. Dar vienas, ir rėmėjas pasitrauks iki sezono pabaigos, nebent tavo reputacija Gerbiama ar geresnė.",
+    "sponsorGoneText": "Tavo rėmėjas pasitraukė po lygos pralaimėjimų serijos: rėmėjo pinigų nebus iki kito sezono, kai diviziono rėmėjas vėl pasirašys.",
     "lastWeek": "Praėjusi savaitė",
     "chipIn": "Susimetė narių: {{count}}",
     "drift": "Smulkūs pinigai ir nedideli aukojimai",
     "sponsor": "{{who}}",
+    "sponsorGone": "{{who}} (pasitraukė)",
     "server": "Serveris",
     "vent": "Vent",
     "no_server": "Šią savaitę be serverio",
@@ -3820,7 +3823,7 @@
       "lan": "<0>LAN kelionės</0>: skrydis į {{worldLan}} ir dalyvio mokestis (apie ${{cost}}). Negali sumokėti – negali važiuoti.",
       "keep": "Palikti",
       "moreFrom": "Iš kur daugiau",
-      "moreText": "Prizai iš atkrintamųjų ir LAN'ų, o pakilus aukščiau – rėmėjas (pirma LAN kavinė, paskui ausinių gamintojas). Rėmėjai nori rezultatų.",
+      "moreText": "Prizai iš atkrintamųjų ir LAN'ų, o pakilus aukščiau – rėmėjas (pirma LAN kavinė, paskui ausinių gamintojas, paskui aparatūros gamintojas). Rėmėjai nori rezultatų: pergalės ir gera reputacija kelia savaitinę išmoką, pralaimėjimai ją mažina, o ilga pralaimėjimų serija gali kainuoti rėmėją (ne Relaxed lygyje).",
       "brokeFix": "Išeitys: laimėk (kai klanas laimingas, susimeta daugiau narių), išleisk mažiau arba atsisakyk žemiau esančio Vent ar serverio – tai smukdo nuotaiką.",
       "zero": "Kai kasa negali apmokėti tavo laikomo serverio ar Vent, tą savaitę apsieinama be jų. Hardcore lygyje sąskaitos apmokamos pirmiausia, iš to, kas kasoje, dar prieš kam nors susimetant, o per daug neapmokėtų savaičių per vieną sezoną klaną pražudo: įspėjimas jas skaičiuoja.",
       "close": "Uždaryti"

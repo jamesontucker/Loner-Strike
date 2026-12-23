@@ -2018,7 +2018,7 @@
       "dontSend": "Hech narsa yubormaslik",
       "waitSent": "Demo adminlarda. Boshqa hech narsa qilish shart emas.",
       "waitNotSent": "Demo yuborilmadi. Adminlar usiz qaror qiladi.",
-      "nobodyCheats": "{{name}} ham klaningizdagi hamma kabi bot: Career rejimida hech kim chit ishlatmaydi. Adminlarning qarori siz bergan dalil va obro‘ingizga bog‘liq.",
+      "nobodyCheats": "{{name}} ham klaningizdagi hamma kabi bot: Career rejimida hech kim chit ishlatmaydi. Adminlarning qarori siz bergan dalilga, biroz obro‘ingiz va homiyingizga ham bog‘liq.",
       "pm": "shaxsiy xabar",
       "locker": "Kiyinish xonasi",
       "toThread": "Forumdagi mavzuni o‘qish",
@@ -2026,7 +2026,7 @@
       "can": {
         "cleared": "Demo bilan. Ayblov teskari ta’sir qiladi: {{by}} ogohlantirish oladi, siz esa obro‘ qozonasiz.",
         "notProven": "Demo yuborilmadi. Yolg‘on ayblov baribir sizga foyda: odamlar sizning tomoningizni oladi.",
-        "guilty": "Faqat yasalgan o‘yinchi liga darajasidan ancha yuqori bo‘lsa va dalil yuborilmasa. O‘sha o‘yinchiga ban."
+        "guilty": "Faqat yasalgan o‘yinchi liga darajasidan ancha yuqori bo‘lsa va dalil yuborilmasa, shunda ham har doim emas: hozir siz uchun 100 dan {{pct}}. Yaxshi obro‘ va homiy buni kamaytiradi. O‘sha o‘yinchiga ban."
       },
       "delta": {
         "cleared": "Oqlansa: obro‘ +8. Homiylar va klanvar sheriklari buni sezadi.",
@@ -2270,11 +2270,14 @@
       "headsets": "Homiy: quloqchinlar brendi",
       "hardware": "Homiy: kompyuter jihozlari brendi"
     },
-    "sponsorText": "Haftasiga ${{pays}} to‘laydi. Natija kutadi.",
+    "sponsorText": "Hozir haftasiga ${{pays}} to‘laydi: o‘z ${{base}} summasining {{pct}}%, oxirgi to‘rtta liga o‘yiningiz ({{wins}}-{{losses}}) va obro‘ingizga qarab.",
+    "sponsorRisk": "Ketma-ket liga mag‘lubiyatlari: {{run}}. Yana bittasi bo‘lsa, obro‘ingiz Hurmatli yoki undan yuqori bo‘lmasa, homiy mavsum oxirigacha chiqib ketadi.",
+    "sponsorGoneText": "Homiyingiz ketma-ket liga mag‘lubiyatlaridan keyin chiqib ketdi: keyingi mavsumgacha homiy puli yo‘q, o‘shanda divizion homiysi yana imzo chekadi.",
     "lastWeek": "O‘tgan hafta",
     "chipIn": "{{count}} ta a’zo pul qo‘shdi",
     "drift": "Mayda pullar va kichik xayriyalar",
     "sponsor": "{{who}}",
+    "sponsorGone": "{{who}} (chiqib ketdi)",
     "server": "Server",
     "vent": "Vent",
     "no_server": "Bu hafta server yo‘q",
@@ -3773,7 +3776,7 @@
       "lan": "<0>LAN safarlari</0>: {{worldLan}} uchun parvoz va kirish (taxminan ${{cost}}). Pul bo‘lmasa, borolmaysiz.",
       "keep": "Saqlab qolish",
       "moreFrom": "Ko‘proq pul qayerdan keladi",
-      "moreText": "Pley-off va LAN’lardan sovrin pullari, yuqoriga chiqqach esa homiy (avval LAN kafe, keyin quloqchin brendi). Homiylar natija xohlaydi.",
+      "moreText": "Pley-off va LAN’lardan sovrin pullari, yuqoriga chiqqach esa homiy (avval LAN kafe, keyin quloqchin brendi, keyin jihozlar brendi). Homiylar natija xohlaydi: g‘alabalar va yaxshi obro‘ haftalik to‘lovni oshiradi, mag‘lubiyatlar kamaytiradi, uzoq mag‘lubiyatlar seriyasi esa homiydan ayirishi mumkin (Relaxed’da emas).",
       "brokeFix": "Chiqish yo‘llari: yuting (kayfiyati yaxshi bo‘lsa, klandan ko‘proq odam pul qo‘shadi), kamroq sarflang yoki pastdagi Vent yoki serverdan voz keching, bu ruhga zarar qiladi.",
       "zero": "Kassa saqlab turgan serveringiz yoki Vent uchun to‘lay olmasa, o‘sha hafta ularsiz o‘tadi. Hardcore’da to‘lovlar hech kim pul qo‘shishidan oldin kassadagi puldan to‘lanadi, bir mavsumda to‘lanmagan haftalar ko‘payib ketsa, klan tugaydi: ogohlantirish ularni sanab boradi.",
       "close": "Yopish"

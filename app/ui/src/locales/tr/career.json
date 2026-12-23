@@ -2002,7 +2002,7 @@
       "dontSend": "Hiçbir şey gönderme",
       "waitSent": "Demo adminlerde. Yapacak başka bir şey yok.",
       "waitNotSent": "Demo gönderilmedi. Adminler demosuz karar verir.",
-      "nobodyCheats": "{{name}}, klanındaki herkes gibi bir bot: Career'de kimse hile yapmaz. Adminlerin kararı verdiğin kanıta ve itibarına bağlı.",
+      "nobodyCheats": "{{name}}, klanındaki herkes gibi bir bot: Career'de kimse hile yapmaz. Adminlerin kararı verdiğin kanıta, biraz da itibarına ve sponsoruna bağlı.",
       "pm": "özel mesaj",
       "locker": "Soyunma odası",
       "toThread": "Forum konusunu oku",
@@ -2010,7 +2010,7 @@
       "can": {
         "cleared": "Demoyla. İddia geri teper: {{by}} uyarı alır, sen itibar kazanırsın.",
         "notProven": "Demo gönderilmedi. Asılsız bir iddia yine de işine yarar: insanlar senin tarafını tutar.",
-        "guilty": "Sadece özel yapım bir oyuncu ligin çok üstündeyse ve kanıt gönderilmediyse. O oyuncuya ban."
+        "guilty": "Sadece özel yapım bir oyuncu ligin çok üstündeyse ve kanıt gönderilmediyse, o zaman da her zaman değil: şu an senin için 100'de {{pct}}. İyi itibar ve sponsor bunu düşürür. O oyuncuya ban."
       },
       "delta": {
         "cleared": "Temize çıkarsa: +8 itibar. Sponsorlar ve scrim partnerleri fark eder.",
@@ -2253,11 +2253,14 @@
       "headsets": "Sponsor: bir kulaklık markası",
       "hardware": "Sponsor: bir donanım markası"
     },
-    "sponsorText": "Haftada ${{pays}} öder. Sonuç ister.",
+    "sponsorText": "Şu an haftada ${{pays}} ödüyor: ${{base}} tutarının %{{pct}}'i, son dört lig maçına ({{wins}}-{{losses}}) ve itibarına göre.",
+    "sponsorRisk": "Üst üste lig yenilgisi: {{run}}. Bir tane daha olursa, itibarın Saygın ya da daha iyi değilse sponsor sezonun geri kalanı için çekilir.",
+    "sponsorGoneText": "Sponsorun üst üste lig yenilgilerinden sonra çekildi: gelecek sezona kadar sponsor parası yok, o zaman ligin sponsoru yeniden imza atar.",
     "lastWeek": "Geçen hafta",
     "chipIn": "{{count}} üye kasaya para koydu",
     "drift": "Bozukluklar ve küçük bağışlar",
     "sponsor": "{{who}}",
+    "sponsorGone": "{{who}} (çekildi)",
     "server": "Sunucu",
     "vent": "Vent",
     "no_server": "Bu hafta sunucu yok",
@@ -3726,7 +3729,7 @@
       "lan": "<0>LAN yolculukları</0>: {{worldLan}} uçuşu ve giriş ücreti (yaklaşık ${{cost}}). Ödeyemezsen gidemezsin.",
       "keep": "Tut",
       "moreFrom": "Daha fazlası nereden gelir",
-      "moreText": "Playoff'lardan ve LAN'lardan ödül parası, yükseldikçe de bir sponsor (önce bir net kafe, sonra bir kulaklık markası). Sponsorlar sonuç ister.",
+      "moreText": "Playoff'lardan ve LAN'lardan ödül parası, yükseldikçe de bir sponsor (önce bir net kafe, sonra bir kulaklık markası, sonra bir donanım markası). Sponsorlar sonuç ister: galibiyetler ve iyi itibar haftalık ödemeyi artırır, yenilgiler düşürür, uzun bir yenilgi serisi de sponsoru kaybettirebilir (Relaxed'da değil).",
       "brokeFix": "Çıkış yolları: kazan (klan mutluyken daha çok kişi kasaya para koyar), daha az harca ya da aşağıdan Vent'i veya sunucuyu bırak; bu morali düşürür.",
       "zero": "Kasa tuttuğun sunucuyu ya da Vent'i ödeyemezse o hafta onlarsız geçer. Hardcore'da faturalar, kimse kasaya para koymadan önce kasadakinden ödenir ve bir sezonda çok fazla ödenmemiş hafta klanın sonu olur: uyarı bunları sayar.",
       "close": "Kapat"

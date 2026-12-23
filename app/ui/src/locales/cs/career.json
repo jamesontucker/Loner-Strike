@@ -2034,7 +2034,7 @@
       "dontSend": "Nic neposílat",
       "waitSent": "Demo mají admini. Víc není co dělat.",
       "waitNotSent": "Žádné demo neodešlo. Admini rozhodnou bez něj.",
-      "nobodyCheats": "{{name}} je bot jako všichni v tvém klanu: v Career nikdo necheatuje. Rozhodnutí adminů závisí na důkazu, který dodáš, a na tvé pověsti.",
+      "nobodyCheats": "{{name}} je bot jako všichni v tvém klanu: v Career nikdo necheatuje. Rozhodnutí adminů závisí na důkazu, který dodáš, a trochu na tvé pověsti a sponzorovi.",
       "pm": "soukromá zpráva",
       "locker": "Šatna",
       "toThread": "Přečíst vlákno na fóru",
@@ -2042,7 +2042,7 @@
       "can": {
         "cleared": "S demem. Obvinění se obrátí proti nim: {{by}} dostane varování a ty získáš pověst.",
         "notProven": "Žádné demo neodešlo. Falešné obvinění ti stejně pomůže: lidé se postaví na tvou stranu.",
-        "guilty": "Jen když je vlastní hráč vysoko nad úrovní ligy a nepošleš žádný důkaz. Ban pro toho hráče."
+        "guilty": "Jen když je vlastní hráč vysoko nad úrovní ligy a nepošleš žádný důkaz, a ani pak ne vždy: teď u tebe {{pct}} ze 100. Dobrá pověst a sponzor to snižují. Ban pro toho hráče."
       },
       "delta": {
         "cleared": "Při „bez viny“: +8 pověsti. Sponzoři a partneři na scrimy si toho všimnou.",
@@ -2287,11 +2287,14 @@
       "headsets": "Sponzor: značka headsetů",
       "hardware": "Sponzor: značka hardwaru"
     },
-    "sponsorText": "Platí ${{pays}} týdně. Chce výsledky.",
+    "sponsorText": "Teď platí ${{pays}} týdně: {{pct}} % z ${{base}}, podle tvých posledních čtyř ligových zápasů ({{wins}}-{{losses}}) a tvé pověsti.",
+    "sponsorRisk": "Ligové prohry v řadě: {{run}}. Ještě jedna a sponzor do konce sezóny odstoupí, pokud nemáš pověst Uznávaná nebo lepší.",
+    "sponsorGoneText": "Tvůj sponzor odstoupil po sérii ligových proher: do příští sezóny žádné peníze od sponzora, pak sponzor divize podepíše znovu.",
     "lastWeek": "Minulý týden",
     "chipIn": "Složili se členové: {{count}}",
     "drift": "Drobné a malé dary",
     "sponsor": "{{who}}",
+    "sponsorGone": "{{who}} (odstoupil)",
     "server": "Server",
     "vent": "Vent",
     "no_server": "Tento týden bez serveru",
@@ -3820,7 +3823,7 @@
       "lan": "<0>Výjezdy na LAN</0>: let a startovné na {{worldLan}} (asi ${{cost}}). Kdo nezaplatí, nejede.",
       "keep": "Nechat",
       "moreFrom": "Odkud přijde víc",
-      "moreText": "Peněžní ceny z play-off a z LAN a sponzor, jakmile se vyšplháte (nejdřív herna, pak značka headsetů). Sponzoři chtějí výsledky.",
+      "moreText": "Peněžní ceny z play-off a z LAN a sponzor, jakmile se vyšplháte (nejdřív herna, pak značka headsetů, pak značka hardwaru). Sponzoři chtějí výsledky: výhry a dobrá pověst zvyšují týdenní platbu, prohry ji snižují a dlouhá série proher tě může stát sponzora (ne na Relaxed).",
       "brokeFix": "Cesty ven: vyhrávat (když jsou spokojení, skládá se víc lidí z klanu), utrácet míň, nebo níže zrušit Vent či server, což srazí morálku.",
       "zero": "Když kasa nemá na server nebo Vent, které držíš, je ten týden bez nich. Na Hardcore se účty platí jako první, z toho, co v kase je, ještě než se kdokoli složí, a příliš mnoho nezaplacených týdnů v jedné sezóně znamená konec klanu: varování je počítá.",
       "close": "Zavřít"
