@@ -585,7 +585,7 @@ export function PlayLive({ data, maps, refresh, openMaps }: { data: Online; maps
             </div>
             <div className="row now-mode-actions">
               {/* (the mode's own map search: a map picked there plays in this mode) */}
-              {now && <BusyButton className="btn" busy={mapBusy !== null} disabled={!!modeBusy} label={t("live.switchMap")} busyLabel={mapBusy || t("live.switchMap")} onClick={() => setSwitching(now)} />}
+              {now && <BusyButton className="btn" busy={mapBusy !== null} disabled={!!modeBusy} label={t("live.switchMap")} busyLabel={mapBusy || t("live.switchMap")} onClick={() => { if (now) setSwitching(now); }} />}
               <BusyButton className="btn" busy={!!modeBusy} label={t("live.switchMode")} busyLabel={tr("play:live.switching", { mode: goingTo ? modeName(goingTo) : "" })} onClick={() => setPicking(true)} />
             </div>
           </div>
