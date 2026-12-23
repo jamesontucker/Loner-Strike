@@ -43,18 +43,23 @@ pub struct Size {
     pub veto: &'static str,
     /// how long the game waits for its answer before a line goes on as it was said (seconds)
     pub wait: &'static str,
+    /// the bot chat languages it passed its tests in (the plugin's codes, gm_orders_langs): a line in
+    /// any other goes to the phrase matching alone
+    pub langs: &'static str,
 }
 
-/// Qwen3 0.6B: quick on any computer. The one Linux servers get.
+/// Qwen3 0.6B: quick on any computer. The one Linux servers get. small-3 (2.0): small-2 (run 6) taught the bot chat
+/// languages too, each tested in the game on its own unseen lines (docs/notes/VOICE-LANGUAGES.md)
 pub const SMALL: Size = Size {
     key: "small",
-    file: "loner-orders-small-2-Q4_K_M.gguf",
-    url: "https://dl.lonerstrike.com/models/loner-orders-small-2-Q4_K_M.gguf",
-    sha: "99dd0851901ffb420056588473dd806029fba21876ed872e91d75fbae03a596a",
+    file: "loner-orders-small-3-Q4_K_M.gguf",
+    url: "https://dl.lonerstrike.com/models/loner-orders-small-3-Q4_K_M.gguf",
+    sha: "889fe12c0097b0347c7b0b4c04b5f64927ddbfe1f62d511942e3b14a564d1e20",
     bytes: 396_704_608,
     gate: "0.8",
     veto: "0.95",
     wait: "1.5",
+    langs: "en de es lv pl pt-BR pt-PT ru tr uk zh-CN zh-TW fr it ja ko",
 };
 /// Qwen3 1.7B: understands more, about three times slower.
 pub const BIG: Size = Size {
@@ -66,6 +71,7 @@ pub const BIG: Size = Size {
     gate: "0.88",
     veto: "0.95",
     wait: "1.5",
+    langs: "en",
 };
 static SIZES: [&Size; 2] = [&SMALL, &BIG];
 /// The longest a line should usually wait for an answer (a moment's delay is normal), and how much slower the big one is (51 and 15 words
@@ -88,6 +94,18 @@ impl Size {
 
 /// The one before it (1.0 to 1.1): deleted
 pub(crate) const OLD_FILE: &str = "gemma3-270m-ls-intent-1-Q4_K_M.gguf";
+/// The small one's earlier files (test builds before 2.0): deleted once a newer one is pinned
+const SUPERSEDED: [&str; 2] = ["loner-orders-small-1-Q4_K_M.gguf", "loner-orders-small-2-Q4_K_M.gguf"];
+
+/// Deletes the earlier small files (and what a download of one had so far), never the pinned ones
+fn delete_superseded() {
+    let dir = crate::localdata::dir("order-model");
+    for f in SUPERSEDED.iter().filter(|f| SIZES.iter().all(|s| s.file != **f)) {
+        let p = dir.join(f);
+        let _ = std::fs::remove_file(crate::downloads::part_path(&p));
+        let _ = std::fs::remove_file(p);
+    }
+}
 
 struct Running {
     child: Child,
@@ -213,7 +231,39 @@ pub(crate) fn spec_facts() -> (Option<u32>, &'static str, Option<u64>, bool) {
 fn recommended() -> &'static Size {
     let m = crate::smartchat::machine();
     let fits = big_fits(small_ms_now(), cfg!(all(target_os = "macos", target_arch = "aarch64")), m.ram);
-    if BIG.offered() && fits { &BIG } else { &SMALL }
+    if BIG.offered() && fits && !small_for_langs(&spoken()) { &BIG } else { &SMALL }
+}
+
+/// The languages this computer's person likely speaks to the bots: the app's, and the voice commands' when set
+fn spoken() -> Vec<&'static str> {
+    let v = load_settings().voice;
+    let mut out: Vec<&'static str> = crate::smartchat::lang::code(&crate::smartchat::reply::app_lang()).into_iter().collect();
+    if !v.lang.is_empty() && v.lang != "auto" {
+        out.extend(crate::smartchat::lang::code(&v.lang));
+    }
+    out
+}
+
+/// Whether `l` is one of a size's languages (gm_orders_langs' codes or the app's: "pt-BR" or "bp")
+fn has_lang(s: &Size, l: &str) -> bool {
+    l == "en" || s.langs.split_whitespace().any(|x| crate::smartchat::lang::code(x).is_some_and(|c| c == l))
+}
+
+/// The big one reads fewer languages than the small one: someone speaking one only the small one passed in
+/// is better served by it (the big one would leave their lines to the phrase matching)
+fn small_for_langs(spoken: &[&str]) -> bool {
+    spoken.iter().any(|l| has_lang(&SMALL, l) && !has_lang(&BIG, l))
+}
+
+/// What the games are told it reads (gm_orders_langs): the size running's languages. A local test file
+/// (LONER_STRIKE_ORDERS_MODEL) reads LONER_STRIKE_ORDERS_LANGS when that's set.
+fn langs_told() -> String {
+    if local_file().is_some() {
+        if let Some(l) = std::env::var("LONER_STRIKE_ORDERS_LANGS").ok().filter(|l| !l.trim().is_empty()) {
+            return l.split_whitespace().collect::<Vec<_>>().join(" ");
+        }
+    }
+    in_use().map_or("en", |s| s.langs).to_string()
 }
 
 /// The size picked, or the one for this computer. A size that's here already is kept to when the big
@@ -605,6 +655,7 @@ fn tick(st: &Shared) {
             if let Some(s) = in_use().filter(|_| !addr.is_empty()) {
                 let _ = g.rcon.send(&format!("gm_orders_veto {}", s.veto));
                 let _ = g.rcon.send(&format!("gm_orders_wait {}", s.wait));
+                let _ = g.rcon.send(&format!("gm_orders_langs \"{}\"", langs_told()));
             }
             if !addr.is_empty() {
                 crate::hostwatch::mark("the order model's address told to the game");
@@ -625,6 +676,7 @@ fn tick(st: &Shared) {
 pub fn watch(st: Shared) {
     std::thread::spawn(move || {
         let _ = std::fs::remove_file(crate::localdata::dir("voice").join(OLD_FILE));
+        delete_superseded();
         // (AI Conversation or voice commands on without it, as for someone who had them before the order
         // model came: fetched once in the background, tried again an hour later if that failed)
         let mut fetch_tried: Option<std::time::Instant> = None;
@@ -991,6 +1043,22 @@ mod tests {
         }
     }
 
+    /// An earlier small file goes once a newer one is pinned; a pinned file stays
+    #[test]
+    fn earlier_small_files_are_deleted() {
+        let dir = crate::localdata::dir("order-model");
+        std::fs::create_dir_all(&dir).unwrap();
+        for f in SUPERSEDED {
+            std::fs::write(dir.join(f), b"old").unwrap();
+        }
+        delete_superseded();
+        for f in SUPERSEDED {
+            // (a pinned one is never among them: the filter keeps it)
+            assert_eq!(dir.join(f).exists(), SIZES.iter().any(|s| s.file == f), "{f}");
+            let _ = std::fs::remove_file(dir.join(f));
+        }
+    }
+
     #[test]
     fn the_size_shown_is_never_zero() {
         // (nothing downloaded in a test build: what a download would be)
@@ -1004,6 +1072,36 @@ mod tests {
             assert!(s.sha.len() == 64 && s.sha.chars().all(|c| c.is_ascii_hexdigit() && !c.is_ascii_uppercase()), "{}", s.key);
             assert!(s.url.starts_with("https://dl.lonerstrike.com/models/") && s.url.ends_with(s.file), "{}", s.key);
             assert!(s.gate.parse::<f32>().is_ok_and(|g| (0.5..1.0).contains(&g)) && s.veto.parse::<f32>().is_ok_and(|g| (0.9..=1.0).contains(&g)), "{}", s.key);
+            // (its languages: English first, each once, each written as the plugin's folder code, so gm_orders_langs
+            // matches it whole: "pt-BR", "zh-CN", not "pt" or "bp")
+            let l: Vec<&str> = s.langs.split_whitespace().collect();
+            assert_eq!(l.first(), Some(&"en"), "{}", s.key);
+            for (i, x) in l.iter().enumerate() {
+                assert_eq!(crate::smartchat::lang::code(x), Some(*x), "{} {x}", s.key);
+                assert!(!l[..i].contains(x), "{} {x} twice", s.key);
+            }
         }
+    }
+
+    /// The languages each size passed in: the games are told them, and someone who speaks one only the small one
+    /// passed in gets the small one recommended (the big one would leave their lines to the phrase matching)
+    #[test]
+    fn languages_go_with_the_size() {
+        assert!(has_lang(&SMALL, "en") && has_lang(&BIG, "en"));
+        assert!(!small_for_langs(&[]) && !small_for_langs(&["en"]));
+        assert!(!has_lang(&SMALL, "xx") && !small_for_langs(&["xx"]));
+        let only_small: Vec<&str> = SMALL.langs.split_whitespace().filter(|l| !has_lang(&BIG, l)).collect();
+        for l in &only_small {
+            assert!(small_for_langs(&[*l]) && small_for_langs(&["en", *l]), "{l}");
+        }
+        for l in BIG.langs.split_whitespace() {
+            assert!(!small_for_langs(&[l]), "{l}");
+        }
+        // (the app's own codes read the same: "bp" is pt-BR)
+        if has_lang(&SMALL, "pt-BR") {
+            assert!(SMALL.langs.split_whitespace().any(|x| crate::smartchat::lang::code(x) == crate::smartchat::lang::code("bp")));
+        }
+        // (no test file named: the running size's own list)
+        assert_eq!(langs_told(), in_use().map_or("en", |s| s.langs));
     }
 }

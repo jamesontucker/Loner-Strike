@@ -530,7 +530,7 @@ EOF
 sudo systemctl daemon-reload
 sudo systemctl enable {u} >/dev/null 2>&1
 @IN
-echo 'gm_orders_model "127.0.0.1:{port}"' > "$HOME/{cfg}"
+printf 'gm_orders_langs "{langs}"\ngm_orders_model "127.0.0.1:{port}"\n' > "$HOME/{cfg}"
 @OUT
 if systemctl is-active --quiet {server}; then sudo systemctl restart {u}; fi
 else
@@ -542,6 +542,7 @@ else
         url = crate::orders::SMALL.url,
         bytes = crate::orders::SMALL.bytes,
         gate = crate::orders::SMALL.gate,
+        langs = crate::orders::SMALL.langs,
         id = e.id,
         bin = INTENT_BIN,
         port = e.port.saturating_add(ORDERS_OFFSET),
@@ -1737,6 +1738,8 @@ mod tests {
         assert!(on.contains(base_en.sha) && on.contains(crate::orders::SMALL.sha) && on.contains("# loner-strike voice unit 6") && on.contains("ExecStart=/usr/local/bin/lsjail --rw $HOME/loner-strike/servers/") && on.contains("\n$LSF\n") && on.contains(remote::FENCE_PROBE_SH) && on.contains("ReadWritePaths=$HOME/loner-strike/servers/") && on.contains("/lsvoice"));
         assert!(on.contains("--language en\n") && on.contains("lonerstrike-a-orders.service") && on.contains("/ls-intent --model $I --port 27817 "), "{on}");
         assert!(on.contains("gm_orders_model \"127.0.0.1:27817\"") && on.contains("data/gamemodes/orders-model.cfg"));
+        // (and the languages the small one passed in: the rest stay with the phrase matching)
+        assert!(on.contains(&format!("printf 'gm_orders_langs \"{}\"\\ngm_orders_model", crate::orders::SMALL.langs)), "{on}");
         assert!(on.contains("loner-strike/voice/ggml-base.en.bin"));
         // both downloads say how far they got, for the AI & voice tab
         assert!(on.contains(&format!("* 100 / {} ))", base_en.bytes)) && on.contains(&format!("* 100 / {} ))", crate::orders::SMALL.bytes)), "{on}");
