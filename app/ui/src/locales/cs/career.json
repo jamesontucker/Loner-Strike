@@ -4,6 +4,21 @@
     "worldLanOld": "World Finals",
     "parody": "Týmy a hráči na World Cyber Gathering jsou láskyplné parodie scény nultých let."
   },
+  "irc": {
+    "sayIn": "Zpráva do {{chan}}",
+    "nicks": "Nicky",
+    "nickTip": "Klikni na nick a uvidíš, kdo to je. Dvojklikem mu napíšeš soukromě.",
+    "query": "Soukromá zpráva",
+    "close": "Zavřít {{name}}",
+    "away": "{{name}} je pryč: {{msg}}",
+    "noSuchNick": "{{nick}}: Takový nick/kanál neexistuje",
+    "notOn": "{{nick}} není v {{chan}}",
+    "unknownCommand": "{{cmd}} Neznámý příkaz",
+    "cantClose": "{{chan}} zůstává otevřený: zavírá se jen okno soukromých zpráv",
+    "params": "{{cmd}}: málo parametrů",
+    "help": "Příkazy: /me <akce> · /msg <nick> <text> · /query <nick> · /close · /whois <nick> · @nick nebo nick: na začátku řádku říká, komu je určen · Tab doplní nick",
+    "whois": "{{nick}} · {{clan}} · {{pos}}"
+  },
   "title": "Career",
   "moreSite": {
     "title": "Web tvého klanu",
@@ -2350,6 +2365,7 @@
   },
   "talk": {
     "raw": "{{text}}",
+    "me": "{{text}}",
     "orType": "Nebo napiš vlastní odpověď",
     "sayTo": "Zpráva pro {{name}}",
     "send": "Odeslat",

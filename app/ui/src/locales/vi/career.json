@@ -4,6 +4,21 @@
     "worldLanOld": "World Finals",
     "parody": "Các đội và người chơi ở World Cyber Gathering là những bản nhại đầy trìu mến của làng CS thập niên 2000."
   },
+  "irc": {
+    "sayIn": "Nhắn trong {{chan}}",
+    "nicks": "Nick",
+    "nickTip": "Bấm vào nick để xem đó là ai. Bấm đúp để nhắn riêng.",
+    "query": "Tin nhắn riêng",
+    "close": "Đóng {{name}}",
+    "away": "{{name}} đặt away: {{msg}}",
+    "noSuchNick": "{{nick}}: Không có nick/kênh này",
+    "notOn": "{{nick}} không có trong {{chan}}",
+    "unknownCommand": "{{cmd}} Lệnh không xác định",
+    "cantClose": "{{chan}} vẫn mở: chỉ cửa sổ tin nhắn riêng mới đóng được",
+    "params": "{{cmd}}: thiếu tham số",
+    "help": "Lệnh: /me <hành động> · /msg <nick> <nội dung> · /query <nick> · /close · /whois <nick> · @nick, hoặc nick: ở đầu dòng, cho biết dòng đó gửi ai · Tab để điền nick",
+    "whois": "{{nick}} · {{clan}} · {{pos}}"
+  },
   "title": "Career",
   "moreSite": {
     "title": "Website của clan",
@@ -2317,6 +2332,7 @@
   },
   "talk": {
     "raw": "{{text}}",
+    "me": "{{text}}",
     "orType": "Hoặc tự gõ câu trả lời",
     "sayTo": "Nói gì đó với {{name}}",
     "send": "Gửi",

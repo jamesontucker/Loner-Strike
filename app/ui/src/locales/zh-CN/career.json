@@ -4,6 +4,21 @@
     "worldLanOld": "World Finals",
     "parody": "World Cyber Gathering 上的战队和选手，都是对 2000 年代电竞圈的善意恶搞。"
   },
+  "irc": {
+    "sayIn": "在 {{chan}} 发言",
+    "nicks": "昵称",
+    "nickTip": "点昵称看看是谁，双击可以私聊。",
+    "query": "私聊",
+    "close": "关闭 {{name}}",
+    "away": "{{name}} 不在：{{msg}}",
+    "noSuchNick": "{{nick}}: 没有这个昵称/频道",
+    "notOn": "{{nick}} 不在 {{chan}}",
+    "unknownCommand": "{{cmd}} 未知命令",
+    "cantClose": "{{chan}} 不能关闭：只有私聊窗口可以关",
+    "params": "{{cmd}}: 参数不够",
+    "help": "命令：/me <动作> · /msg <昵称> <内容> · /query <昵称> · /close · /whois <昵称> · 用 @昵称，或行首写 昵称:，表示对谁说 · 按 Tab 补全昵称",
+    "whois": "{{nick}} · {{clan}} · {{pos}}"
+  },
   "title": "Career",
   "moreSite": {
     "title": "你的战队网站",
@@ -2316,6 +2331,7 @@
   },
   "talk": {
     "raw": "{{text}}",
+    "me": "{{text}}",
     "orType": "或者自己打字回答",
     "sayTo": "对 {{name}} 说点什么",
     "send": "发送",

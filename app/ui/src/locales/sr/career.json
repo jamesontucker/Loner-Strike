@@ -4,6 +4,21 @@
     "worldLanOld": "World Finals",
     "parody": "Timovi i igrači na LAN-u World Cyber Gathering su od milja napravljene parodije scene iz 2000-ih."
   },
+  "irc": {
+    "sayIn": "Poruka u {{chan}}",
+    "nicks": "Nikovi",
+    "nickTip": "Klikni nik da vidiš ko je. Duplim klikom mu pišeš privatno.",
+    "query": "Privatna poruka",
+    "close": "Zatvori {{name}}",
+    "away": "{{name}} trenutno nije tu: {{msg}}",
+    "noSuchNick": "{{nick}}: Nema takvog nika/kanala",
+    "notOn": "{{nick}} nije na {{chan}}",
+    "unknownCommand": "{{cmd}} Nepoznata komanda",
+    "cantClose": "{{chan}} ostaje otvoren: zatvara se samo prozor privatne poruke",
+    "params": "{{cmd}}: premalo parametara",
+    "help": "Komande: /me <radnja> · /msg <nik> <tekst> · /query <nik> · /close · /whois <nik> · @nik ili nik: na početku kaže kome je red · Tab dovršava nik",
+    "whois": "{{nick}} · {{clan}} · {{pos}}"
+  },
   "title": "Career",
   "moreSite": {
     "title": "Sajt tvog klana",
@@ -2350,6 +2365,7 @@
   },
   "talk": {
     "raw": "{{text}}",
+    "me": "{{text}}",
     "orType": "Ili ukucaj svoj odgovor",
     "sayTo": "Reci nešto igraču {{name}}",
     "send": "Pošalji",

@@ -1300,8 +1300,9 @@ pub fn friend_action(path: &str, m: &Mate, b: &Value) -> Result<Value, String> {
             // the career's lock: the model takes a moment); otherwise the line just stands. What
             // the friend said to him is remembered as theirs (a promise, a plan, an ask...:
             // lockermem.rs; the model reads a line the rules can't place, when it's up)
-            let low = text.to_lowercase();
-            let bot = c.players.iter().find(|p| p.clan == c.clan.id && !is_human(p) && p.name.len() >= 3 && low.contains(&p.name.to_lowercase())).map(|p| (p.id.clone(), p.name.clone()));
+            // (named the way the Locker room reads names: @nick, nick:, a name anywhere, a short form
+            // or a close typo: irc.rs)
+            let bot = super::irc::read(&c, "#clan", &text).all().into_iter().filter_map(|id| c.player(&id)).find(|p| p.clan == c.clan.id && !is_human(p)).map(|p| (p.id.clone(), p.name.clone()));
             if let Some((bot, name)) = bot {
                 let up = crate::smartchat::ready_for_talk();
                 let pid = player_of(&c, &m.id).map(|p| p.id.clone()).unwrap_or_default();

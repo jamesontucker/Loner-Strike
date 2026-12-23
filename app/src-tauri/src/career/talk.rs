@@ -85,7 +85,23 @@ pub fn request(c: &Career, who: &str, text: &str, history: &[String], memories: 
 /// Locker room before (promises, plans, how they went: lockermem.rs) is theirs alone. Never a game's request:
 /// "kill yourself" talk is dropped whatever `rude` is (ReplyReq::self_harm_ok)
 pub fn request_for(c: &Career, who: &str, person: &str, text: &str, history: &[String], memories: &[String], rude: bool) -> Option<crate::smartchat::reply::ReplyReq> {
+    request_in(c, who, person, "#clan", text, history, memories, rude)
+}
+
+/// request_for in a channel: #clan, another channel, or a query (a private message: just the two
+/// of them, where they say what they really think)
+#[allow(clippy::too_many_arguments)]
+pub fn request_in(c: &Career, who: &str, person: &str, chan: &str, text: &str, history: &[String], memories: &[String], rude: bool) -> Option<crate::smartchat::reply::ReplyReq> {
     let p = c.player(who)?;
+    let place = if super::irc::is_query(chan) {
+        "a private message on IRC, just the two of you: more candid than in the channel".to_string()
+    } else if chan == "#clan" {
+        "the clan's IRC channel".to_string()
+    } else {
+        format!("the IRC channel {chan}")
+    };
+    let text = super::irc::spoken(text);
+    let text = text.as_str();
     let feel = match p.feel {
         f if f >= 3 => "likes you a lot",
         f if f >= 1 => "likes you",
@@ -112,7 +128,7 @@ pub fn request_for(c: &Career, who: &str, person: &str, text: &str, history: &[S
             message: plain_any(text, 160),
             human: "you".into(),
             history: history.iter().rev().take(6).rev().map(|h| plain_any(h, 120)).collect(),
-            context: json!({"place": "the clan's IRC channel", "clan": c.clan.name, "week": c.week}).as_object().cloned().unwrap_or_default(),
+            context: json!({"place": place, "clan": c.clan.name, "week": c.week}).as_object().cloned().unwrap_or_default(),
             // (whose clan it is first, so it's never cut off: the person runs it, a teammate or a recruit only
             // plays in it and never welcomes anyone to "my clan")
             traits: plain(&format!("{}; {} {}, {}, {} years old, plays {}", whose_clan(c, p, person), p.traits, p.region, if super::people::gender(p) == "f" { "a woman" } else { "a man" }, p.age, p.pos), 160),
@@ -225,8 +241,14 @@ pub fn written_key(c: &Career, who: &str, text: &str, seed: usize) -> String {
 
 /// Their written reply in the channel
 pub fn written(c: &mut Career, chan: &str, who: &str, text: &str, night: &str) {
-    let k = written_key(c, who, text, c.messages.len());
-    story::say(c, chan, who, &k, json!({}), night);
+    written_with(c, chan, who, text, night, json!({}));
+}
+
+/// written, with the line's own args (`to: ["you"]`: a reply to a line that named them, irc.rs)
+pub fn written_with(c: &mut Career, chan: &str, who: &str, text: &str, night: &str, args: serde_json::Value) {
+    let text = super::irc::spoken(text);
+    let k = written_key(c, who, &text, c.messages.len());
+    story::say(c, chan, who, &k, args, night);
 }
 
 /// What was said in the Locker room before that he remembers (lockermem.rs): the 2 that matter
@@ -250,9 +272,17 @@ pub const LINE_MAX: usize = 200;
 /// Your line in a channel (kept as you typed it: it isn't translated). Whether there was a line
 /// to keep.
 pub fn say_raw(c: &mut Career, chan: &str, who: &str, text: &str, night: &str) -> bool {
+    say_with(c, chan, who, text, night, false, serde_json::Map::new())
+}
+
+/// say_raw, as an action (/me: "talk.me", shown "* nick waves") or not, with the line's own args
+/// (who it names: irc.rs args_of; `to: ["you"]` on a reply to a line that named them)
+pub fn say_with(c: &mut Career, chan: &str, who: &str, text: &str, night: &str, me: bool, extra: serde_json::Map<String, serde_json::Value>) -> bool {
     let t = line_text(text);
     if !t.is_empty() {
-        story::say(c, chan, who, "talk.raw", json!({"text": t}), night);
+        let mut a = extra;
+        a.insert("text".into(), json!(t));
+        story::say(c, chan, who, if me { "talk.me" } else { "talk.raw" }, serde_json::Value::Object(a), night);
     }
     !t.is_empty()
 }

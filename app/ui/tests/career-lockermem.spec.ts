@@ -48,7 +48,7 @@ function career() {
         const b = body as { chan: string; text: string };
         v.career.messages.push({ n: 999, chan: b.chan, who: "you", key: "talk.raw", args: { text: b.text }, night: "" });
         v.career.talked!.push({ ...base, id: 7, who: "celery", kind: "promise", act: "hold", what: "a", map: "", week: 2 });
-        return { ...structuredClone(v), counted: null, remembered: 1 };
+        return { ...structuredClone(v), counted: null, remembered: 1, rememberedBy: ["celery"], replies: [] };
       }
       return structuredClone(v);
     },
@@ -104,10 +104,10 @@ test("typing in the Locker room: a remembered line says so", async ({ page }) =>
   const c = career();
   await open(page, { section: "career", handle: c.handle });
   await careerTab(page, "Locker room");
+  // (picking her nick only shows who she is; the line says who it's to, IRC style)
   await page.locator(".career-irc-nick").filter({ hasText: "Mara" }).click();
-  // (a private message to her: no event waiting there)
   const input = page.locator(".career-irc-type input");
-  await input.fill("ill hold a tonight, promise");
+  await input.fill("Mara: ill hold a tonight, promise");
   await page.locator(".career-irc-type").getByRole("button", { name: "Send" }).click();
   await expect(page.locator(".toast, [role=status]").filter({ hasText: /will remember that/ }).first()).toBeVisible();
   await expect(page.locator(".career-talked li").first()).toContainText("You promised to hold A");

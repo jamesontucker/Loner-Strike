@@ -4,6 +4,21 @@
     "worldLanOld": "World Finals",
     "parody": "Teams en spelers op de World Cyber Gathering zijn liefdevolle parodieën op de scene van de jaren 2000."
   },
+  "irc": {
+    "sayIn": "Bericht in {{chan}}",
+    "nicks": "Nicks",
+    "nickTip": "Klik op een nick om te zien wie het is. Dubbelklik om privé te berichten.",
+    "query": "Privébericht",
+    "close": "{{name}} sluiten",
+    "away": "{{name}} is afwezig: {{msg}}",
+    "noSuchNick": "{{nick}}: Geen nick/kanaal met die naam",
+    "notOn": "{{nick}} zit niet in {{chan}}",
+    "unknownCommand": "{{cmd}} Onbekend commando",
+    "cantClose": "{{chan}} blijft open: alleen een privéberichtvenster gaat dicht",
+    "params": "{{cmd}}: te weinig parameters",
+    "help": "Commando's: /me <actie> · /msg <nick> <tekst> · /query <nick> · /close · /whois <nick> · @nick, of nick: aan het begin, zegt voor wie een regel is · Tab vult een nick aan",
+    "whois": "{{nick}} · {{clan}} · {{pos}}"
+  },
   "title": "Career",
   "moreSite": {
     "title": "De website van je clan",
@@ -2333,6 +2348,7 @@
   },
   "talk": {
     "raw": "{{text}}",
+    "me": "{{text}}",
     "orType": "Of typ je eigen antwoord",
     "sayTo": "Zeg iets tegen {{name}}",
     "send": "Versturen",

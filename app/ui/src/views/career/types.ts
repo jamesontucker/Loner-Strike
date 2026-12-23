@@ -88,6 +88,8 @@ export type Career = {
   role?: { kind?: string; pos?: string; caller?: string };
   /** what the bots remember from the Locker room (lockermem.rs) */
   talked?: Talked[];
+  /** the Locker room's private message windows (irc.rs): opened ones, and when each was closed (the last message n then) */
+  queries?: { open?: string[]; closed?: Record<string, number> };
 };
 export type Live = { id: string; phase: string; round: number; maxrounds: number; half: number; score: [number, number]; /** (newer gm_scrim, for the overlay) your side now, your timeouts left, your side's plan ("!" first: one a person called) */ overtime?: number; side?: string; pauses?: number; plan?: string; /** (newer gm_scrim) your part of the plan now, the plan line's "you: ..." */ you?: string };
 /** The hidden server playing a skipped night (tools/health.rs progress) */

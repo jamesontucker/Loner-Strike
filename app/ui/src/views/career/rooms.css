@@ -310,6 +310,21 @@
 .career .career-irc-type { background: var(--side); border: 0; }
 .career .career-irc-hint { background: var(--side); margin: 0; padding: 0 12px 8px; font-size: 12px; }
 .career .career-irc-typing { display: flex; align-items: center; gap: 6px; }
+/* IRC (irc.rs): the nick highlight on a line to you, names in a line, /me actions, the client's own lines */
+.career .career-irc-line.hl { color: #f6c1ae; background: rgba(246, 193, 174, .08); box-shadow: inset 3px 0 0 #e0785a; padding-left: 4px; }
+.career .career-irc-mention { font-weight: 700; }
+.career .career-irc-line.career-irc-me { color: #d3b8e0; }
+.career .career-irc-line.career-irc-me .career-irc-who { font-weight: 400; }
+.career .career-irc-note { color: #93a783; font-style: italic; }
+.career .career-irc-type { position: relative; }
+.career .career-irc-comp { position: absolute; left: 10px; bottom: 100%; margin: 0 0 2px; padding: 2px 0; list-style: none; background: var(--deep); box-shadow: 0 0 0 1px var(--line), 0 4px 10px rgba(0, 0, 0, .4); min-width: 160px; max-height: 180px; overflow: auto; z-index: 5; font: 14px var(--mono); }
+.career .career-irc-comp li { padding: 3px 10px; cursor: pointer; white-space: nowrap; }
+.career .career-irc-comp li[aria-selected="true"], .career .career-irc-comp li:hover { background: var(--panel); }
+.career .career-irc-win { display: flex; align-items: center; }
+.career .career-irc-win .career-irc-chan { flex: 1; min-width: 0; }
+.career .career-irc-x { background: none; box-shadow: none; border-radius: 0; padding: 2px 7px; font: 14px var(--mono); color: #93a088; min-height: 0; }
+.career .career-irc-x:hover { color: #fff; background: var(--side); }
+.career .career-irc-query { font: 13px var(--mono); }
 /* the seasons before this one, read on demand (earlier.tsx) */
 .career .career-irc-earlier { margin: 0 0 6px; text-align: center; font-size: 13px; }
 .career .career-irc-earlier .link { display: inline-flex; align-items: center; gap: 6px; }

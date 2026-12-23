@@ -4,6 +4,21 @@
     "worldLanOld": "World Finals",
     "parody": "World Cyber Gathering -turnauksen joukkueet ja pelaajat ovat lämminhenkisiä parodioita 2000-luvun skenestä."
   },
+  "irc": {
+    "sayIn": "Viesti kanavalle {{chan}}",
+    "nicks": "Nickit",
+    "nickTip": "Napsauta nickiä nähdäksesi, kuka hän on. Tuplanapsautus avaa yksityisviestin.",
+    "query": "Yksityisviesti",
+    "close": "Sulje {{name}}",
+    "away": "{{name}} on poissa: {{msg}}",
+    "noSuchNick": "{{nick}}: Ei tällaista nickiä/kanavaa",
+    "notOn": "{{nick}} ei ole kanavalla {{chan}}",
+    "unknownCommand": "{{cmd}} Tuntematon komento",
+    "cantClose": "{{chan}} pysyy auki: vain yksityisviestin ikkunan voi sulkea",
+    "params": "{{cmd}}: liian vähän parametreja",
+    "help": "Komennot: /me <toiminto> · /msg <nick> <teksti> · /query <nick> · /close · /whois <nick> · @nick tai rivin alussa nick: kertoo, kenelle rivi on · Tab täydentää nickin",
+    "whois": "{{nick}} · {{clan}} · {{pos}}"
+  },
   "title": "Career",
   "moreSite": {
     "title": "Klaanisi sivusto",
@@ -2333,6 +2348,7 @@
   },
   "talk": {
     "raw": "{{text}}",
+    "me": "{{text}}",
     "orType": "Tai kirjoita oma vastauksesi",
     "sayTo": "Sano jotain: {{name}}",
     "send": "Lähetä",

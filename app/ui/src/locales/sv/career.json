@@ -4,6 +4,21 @@
     "worldLanOld": "World Finals",
     "parody": "Lagen och spelarna på World Cyber Gathering är kärleksfulla parodier på 2000-talets scen."
   },
+  "irc": {
+    "sayIn": "Meddelande i {{chan}}",
+    "nicks": "Nicks",
+    "nickTip": "Klicka på en nick för att se vem det är. Dubbelklicka för att skriva privat.",
+    "query": "Privat meddelande",
+    "close": "Stäng {{name}}",
+    "away": "{{name}} är borta: {{msg}}",
+    "noSuchNick": "{{nick}}: Ingen sådan nick/kanal",
+    "notOn": "{{nick}} är inte i {{chan}}",
+    "unknownCommand": "{{cmd}} Okänt kommando",
+    "cantClose": "{{chan}} är kvar: bara ett fönster för privata meddelanden stängs",
+    "params": "{{cmd}}: för få parametrar",
+    "help": "Kommandon: /me <handling> · /msg <nick> <text> · /query <nick> · /close · /whois <nick> · @nick, eller nick: först, säger vem raden är till · Tab fyller i en nick",
+    "whois": "{{nick}} · {{clan}} · {{pos}}"
+  },
   "title": "Career",
   "moreSite": {
     "title": "Din klans webbplats",
@@ -2334,6 +2349,7 @@
   },
   "talk": {
     "raw": "{{text}}",
+    "me": "{{text}}",
     "orType": "Eller skriv ett eget svar",
     "sayTo": "Säg något till {{name}}",
     "send": "Skicka",
