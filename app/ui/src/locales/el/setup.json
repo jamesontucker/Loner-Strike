@@ -1,6 +1,6 @@
 {
   "language": "Γλώσσα",
-  "basics": "Κλασικό, Deathmatch, Free for all, modes μαχαιριού/πιστολιών/deagle/AWP/scout/χειροβομβίδων, Διασκέδαση, Αγώνες ταχύτητας, Jailbreak, Surf, Match (5v5), Τελευταία άμυνα και Battle Royale",
+  "basics": "Κλασικό, Deathmatch, Free for all, modes μαχαιριού/πιστολιών/deagle/AWP/scout/χειροβομβίδων, Διασκέδαση, Αγώνες ταχύτητας, Jailbreak, Surf, Match (5v5), Προπόνηση, Τελευταία άμυνα και Battle Royale",
   "startFailed": "Το στήσιμο δεν μπόρεσε να ξεκινήσει.",
   "starting": "Ξεκινά το στήσιμο…",
   "opening": "Άνοιγμα του Loner-Strike…",
@@ -16,7 +16,7 @@
   },
   "welcome": {
     "tagline": "Παίξε Counter-Strike σαν να 'ναι 2004,<br/>solo ή με τους φίλους που δεν έχεις.",
-    "intro": "Το στήσιμο προσθέτει bots που παίζουν σαν άνθρωποι, 22 κλασικά community modes, Τελευταία άμυνα και Battle Royale. Αυτή η εφαρμογή φτιάχνει επίσης maps και modes. Ό,τι αλλάζει έχει backup και μπορεί να αφαιρεθεί ξανά.",
+    "intro": "Το στήσιμο προσθέτει bots που παίζουν σαν άνθρωποι και 34 modes, από τα κλασικά της community μέχρι την Τελευταία άμυνα και το Battle Royale. Αυτή η εφαρμογή φτιάχνει επίσης maps, modes, όπλα και κλάσεις. Ό,τι αλλάζει έχει backup και μπορεί να αφαιρεθεί ξανά.",
     "closeGame": "Κλείσε το Counter-Strike πριν ξεκινήσεις.",
     "start": "Στήσ' το",
     "close": "Κλείσιμο",

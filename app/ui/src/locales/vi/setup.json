@@ -1,6 +1,6 @@
 {
   "language": "Ngôn ngữ",
-  "basics": "Cổ điển, Deathmatch, Hỗn chiến, các chế độ dao/súng lục/Deagle/AWP/Scout/lựu đạn, Vui nhộn, Đua, Jailbreak, Surf, Thi đấu (5v5), Tử thủ và Battle Royale",
+  "basics": "Cổ điển, Deathmatch, Hỗn chiến, các chế độ dao/súng lục/Deagle/AWP/Scout/lựu đạn, Vui nhộn, Đua, Jailbreak, Surf, Thi đấu (5v5), Luyện tập, Tử thủ và Battle Royale",
   "startFailed": "Không khởi động được thiết lập.",
   "starting": "Đang bắt đầu thiết lập…",
   "opening": "Đang mở Loner-Strike…",
@@ -16,7 +16,7 @@
   },
   "welcome": {
     "tagline": "Chơi Counter-Strike như năm 2004,<br/>một mình hoặc với đám bạn mà bạn chẳng có.",
-    "intro": "Thiết lập sẽ thêm bot chơi như người thật, 22 chế độ cộng đồng kinh điển, Tử thủ và Battle Royale. App này còn làm được map và chế độ chơi. Mọi thứ nó thay đổi đều được sao lưu và có thể gỡ lại.",
+    "intro": "Thiết lập sẽ thêm bot chơi như người thật và 34 chế độ chơi, từ các chế độ cộng đồng kinh điển đến Tử thủ và Battle Royale. App này còn làm được map, chế độ chơi, vũ khí và class. Mọi thứ nó thay đổi đều được sao lưu và có thể gỡ lại.",
     "closeGame": "Đóng Counter-Strike trước khi bắt đầu.",
     "start": "Thiết lập",
     "close": "Đóng",

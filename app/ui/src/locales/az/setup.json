@@ -1,6 +1,6 @@
 {
   "language": "Dil",
-  "basics": "Klassik, Deathmatch, Hamı hamıya qarşı, bıçaq/tapança/deagle/AWP/scout/qumbara rejimləri, Əyləncə, Yarış, Jailbreak, Surf, Matç (5v5), Son müdafiə və Battle Royale",
+  "basics": "Klassik, Deathmatch, Hamı hamıya qarşı, bıçaq/tapança/deagle/AWP/scout/qumbara rejimləri, Əyləncə, Yarış, Jailbreak, Surf, Matç (5v5), Məşq, Son müdafiə və Battle Royale",
   "startFailed": "Quraşdırma başlamadı.",
   "starting": "Quraşdırma başladılır…",
   "opening": "Loner-Strike açılır…",
@@ -16,7 +16,7 @@
   },
   "welcome": {
     "tagline": "Counter-Strike-ı 2004-cü ildəki kimi oynayın,<br/>tək və ya olmayan dostlarınızla.",
-    "intro": "Quraşdırma insan kimi oynayan botlar, 22 klassik icma rejimi, Son müdafiə və Battle Royale əlavə edir. Bu tətbiq həm də xəritələr və oyun rejimləri hazırlayır. Dəyişdirdiyi hər şeyin ehtiyat nüsxəsi saxlanılır və yenidən silinə bilər.",
+    "intro": "Quraşdırma insan kimi oynayan botlar və icma klassiklərindən Son müdafiə və Battle Royale-a qədər 34 oyun rejimi əlavə edir. Bu tətbiq həm də xəritələr, oyun rejimləri, silahlar və siniflər hazırlayır. Dəyişdirdiyi hər şeyin ehtiyat nüsxəsi saxlanılır və yenidən silinə bilər.",
     "closeGame": "Başlamazdan əvvəl Counter-Strike-ı bağlayın.",
     "start": "Qur",
     "close": "Bağla",

@@ -1,6 +1,6 @@
 {
   "language": "Til",
-  "basics": "Klassika, Deathmatch, Hamma hammaga qarshi, pichoq/to‘pponcha/deagle/AWP/scout/granata rejimlari, Fan, Poyga, Jailbreak, Surf, Match (5v5), So‘nggi marra va Battle Royale",
+  "basics": "Klassika, Deathmatch, Hamma hammaga qarshi, pichoq/to‘pponcha/deagle/AWP/scout/granata rejimlari, Fan, Poyga, Jailbreak, Surf, Match (5v5), Mashq, So‘nggi marra va Battle Royale",
   "startFailed": "O‘rnatishni boshlab bo‘lmadi.",
   "starting": "O‘rnatish boshlanmoqda…",
   "opening": "Loner-Strike ochilmoqda…",
@@ -16,7 +16,7 @@
   },
   "welcome": {
     "tagline": "Counter-Strike’ni 2004-yildagidek o‘ynang,<br/>yolg‘iz yoki yo‘q do‘stlaringiz bilan.",
-    "intro": "O‘rnatish odamlardek o‘ynaydigan botlar, 22 ta klassik hamjamiyat rejimi, So‘nggi marra va Battle Royale qo‘shadi. Bu ilova kartalar va o‘yin rejimlarini ham yasaydi. U o‘zgartirgan hamma narsaning zaxira nusxasi olinadi va yana olib tashlash mumkin.",
+    "intro": "O‘rnatish odamlardek o‘ynaydigan botlar va hamjamiyat klassikasidan So‘nggi marra va Battle Royale’gacha 34 ta o‘yin rejimini qo‘shadi. Bu ilova kartalar, o‘yin rejimlari, qurollar va klasslarni ham yasaydi. U o‘zgartirgan hamma narsaning zaxira nusxasi olinadi va yana olib tashlash mumkin.",
     "closeGame": "Boshlashdan oldin Counter-Strike o‘yinini yoping.",
     "start": "O‘rnatish",
     "close": "Yopish",

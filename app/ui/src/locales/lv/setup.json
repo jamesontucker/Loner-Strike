@@ -1,6 +1,6 @@
 {
   "language": "Valoda",
-  "basics": "Klasiskais, Deathmatch, Visi pret visiem, nažu/pistoļu/deagle/AWP/scout/granātu režīmi, Izklaide, Sacīkstes, Jailbreak, Surf, Mačs (5v5), Pēdējā aizstāvība un Battle Royale",
+  "basics": "Klasiskais, Deathmatch, Visi pret visiem, nažu/pistoļu/deagle/AWP/scout/granātu režīmi, Izklaide, Sacīkstes, Jailbreak, Surf, Mačs (5v5), Treniņš, Pēdējā aizstāvība un Battle Royale",
   "startFailed": "Uzstādīšanu neizdevās sākt.",
   "starting": "Sāk uzstādīšanu…",
   "opening": "Atver Loner-Strike…",
@@ -16,7 +16,7 @@
   },
   "welcome": {
     "tagline": "Spēlē Counter-Strike kā 2004. gadā –<br/>vienatnē vai ar draugiem, kuru tev nav.",
-    "intro": "Uzstādīšana pievieno botus, kas spēlē kā cilvēki, 22 klasiskus kopienas režīmus, „Pēdējo aizstāvību” un Battle Royale. Šī lietotne arī veido kartes un spēles režīmus. Viss, ko tā maina, tiek saglabāts rezerves kopijā un ir atkal noņemams.",
+    "intro": "Uzstādīšana pievieno botus, kas spēlē kā cilvēki, un 34 spēles režīmus: no kopienas klasikas līdz „Pēdējai aizstāvībai” un Battle Royale. Šī lietotne arī veido kartes, spēles režīmus, ieročus un klases. Viss, ko tā maina, tiek saglabāts rezerves kopijā un ir atkal noņemams.",
     "closeGame": "Pirms sāc, aizver Counter-Strike.",
     "start": "Uzstādīt",
     "close": "Aizvērt",

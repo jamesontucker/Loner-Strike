@@ -1,6 +1,6 @@
 {
   "language": "Nyelv",
-  "basics": "Klasszikus, Deathmatch, Mindenki mindenki ellen, kés/pisztoly/deagle/AWP/scout/gránát módok, Fun, Verseny, Jailbreak, Surf, Meccs (5v5), Last Stand és Battle Royale",
+  "basics": "Klasszikus, Deathmatch, Mindenki mindenki ellen, kés/pisztoly/deagle/AWP/scout/gránát módok, Fun, Verseny, Jailbreak, Surf, Meccs (5v5), Gyakorlás, Last Stand és Battle Royale",
   "startFailed": "A telepítő nem tudott elindulni.",
   "starting": "A telepítő indítása…",
   "opening": "A Loner-Strike megnyitása…",
@@ -16,7 +16,7 @@
   },
   "welcome": {
     "tagline": "Játssz Counter-Strike-ot, mintha 2004 lenne,<br/>egyedül vagy a nem létező haverjaiddal.",
-    "intro": "A telepítő emberként játszó botokat, 22 klasszikus közösségi módot, Last Standet és Battle Royale-t ad hozzá. Az app pályákat és játékmódokat is készít. Mindenről, amit módosít, mentés készül, és újra eltávolítható.",
+    "intro": "A telepítő emberként játszó botokat és 34 játékmódot ad hozzá, a közösségi klasszikusoktól a Last Standig és a Battle Royale-ig. Az app pályákat, játékmódokat, fegyvereket és kasztokat is készít. Mindenről, amit módosít, mentés készül, és újra eltávolítható.",
     "closeGame": "Kezdés előtt zárd be a Counter-Strike-ot.",
     "start": "Beállítás",
     "close": "Bezárás",

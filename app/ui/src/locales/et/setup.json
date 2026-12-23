@@ -1,6 +1,6 @@
 {
   "language": "Keel",
-  "basics": "Klassikaline, Deathmatch, Kõik kõigi vastu, noa-/püstoli-/deagle'i-/AWP-/scout'i-/granaadirežiimid, Lõbu, Võidusõit, Jailbreak, Surf, Matš (5v5), Viimane kaitse ja Battle Royale",
+  "basics": "Klassikaline, Deathmatch, Kõik kõigi vastu, noa-/püstoli-/deagle'i-/AWP-/scout'i-/granaadirežiimid, Lõbu, Võidusõit, Jailbreak, Surf, Matš (5v5), Treening, Viimane kaitse ja Battle Royale",
   "startFailed": "Seadistus ei käivitunud.",
   "starting": "Seadistuse käivitamine…",
   "opening": "Loner-Strike'i avamine…",
@@ -16,7 +16,7 @@
   },
   "welcome": {
     "tagline": "Mängi Counter-Strike'i nagu 2004. aastal,<br/>üksi või sõpradega, keda sul pole.",
-    "intro": "Seadistus lisab botid, kes mängivad nagu inimesed, 22 klassikalist kogukonnarežiimi, Viimase kaitse ja Battle Royale'i. See rakendus teeb ka kaarte ja mängurežiime. Kõigest, mida see muudab, tehakse varukoopia ja selle saab uuesti eemaldada.",
+    "intro": "Seadistus lisab botid, kes mängivad nagu inimesed, ja 34 mängurežiimi kogukonna klassikast Viimase kaitse ja Battle Royale'ini. See rakendus teeb ka kaarte, mängurežiime, relvi ja klasse. Kõigest, mida see muudab, tehakse varukoopia ja selle saab uuesti eemaldada.",
     "closeGame": "Sulge Counter-Strike enne alustamist.",
     "start": "Seadista",
     "close": "Sulge",

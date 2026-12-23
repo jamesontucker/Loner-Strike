@@ -1,6 +1,6 @@
 {
   "language": "Jazyk",
-  "basics": "Klasický, Deathmatch, Každý sám za sebe, režimy s noži/pistolemi/Deaglem/AWP/Scoutem/granáty, Zábava, Závody, Jailbreak, Surf, Zápas (5v5), Poslední vzdor a Battle Royale",
+  "basics": "Klasický, Deathmatch, Každý sám za sebe, režimy s noži/pistolemi/Deaglem/AWP/Scoutem/granáty, Zábava, Závody, Jailbreak, Surf, Zápas (5v5), Trénink, Poslední vzdor a Battle Royale",
   "startFailed": "Instalace se nemohla spustit.",
   "starting": "Spouštění instalace…",
   "opening": "Otevírání Loner-Strike…",
@@ -16,7 +16,7 @@
   },
   "welcome": {
     "tagline": "Hraj Counter-Strike jako v roce 2004,<br/>sólo nebo s kamarády, které nemáš.",
-    "intro": "Instalace přidá boty, kteří hrají jako lidé, 22 klasických komunitních režimů, Poslední vzdor a Battle Royale. Tahle aplikace taky vytváří mapy a herní režimy. Všechno, co změní, se zálohuje a dá se zase odebrat.",
+    "intro": "Instalace přidá boty, kteří hrají jako lidé, a 34 herních režimů: od komunitní klasiky po Poslední vzdor a Battle Royale. Tahle aplikace taky vytváří mapy, herní režimy, zbraně a třídy. Všechno, co změní, se zálohuje a dá se zase odebrat.",
     "closeGame": "Než začneš, zavři Counter-Strike.",
     "start": "Nastavit",
     "close": "Zavřít",

@@ -1,6 +1,6 @@
 {
   "language": "Idioma",
-  "basics": "Clássico, Deathmatch, Todos contra todos, modos de faca/pistola/Deagle/AWP/Scout/granadas, Diversão, Corridas, Jailbreak, Surf, Partida (5v5), Última resistência e Battle Royale",
+  "basics": "Clássico, Deathmatch, Todos contra todos, modos de faca/pistola/Deagle/AWP/Scout/granadas, Diversão, Corridas, Jailbreak, Surf, Partida (5v5), Treino, Última resistência e Battle Royale",
   "startFailed": "Não foi possível iniciar a instalação.",
   "starting": "A iniciar a instalação…",
   "opening": "A abrir o Loner-Strike…",
@@ -16,7 +16,7 @@
   },
   "welcome": {
     "tagline": "Joga Counter-Strike como se fosse 2004,<br/>a sós ou com os amigos que não tens.",
-    "intro": "A instalação adiciona bots que jogam como pessoas, 22 modos clássicos da comunidade, Última resistência e Battle Royale. Esta app também cria mapas e modos de jogo. Tudo o que muda fica com backup e pode ser removido outra vez.",
+    "intro": "A instalação adiciona bots que jogam como pessoas e 34 modos de jogo, dos clássicos da comunidade até à Última resistência e ao Battle Royale. Esta app também cria mapas, modos de jogo, armas e classes. Tudo o que muda fica com backup e pode ser removido outra vez.",
     "closeGame": "Fecha o Counter-Strike antes de começar.",
     "start": "Configurar",
     "close": "Fechar",

@@ -1,6 +1,6 @@
 {
   "language": "Wika",
-  "basics": "Klasiko, Deathmatch, Free for all, mga mode na knife/pistol/deagle/AWP/scout/granada, Katuwaan, Karera, Jailbreak, Surf, Competitive (5v5), Huling laban at Battle Royale",
+  "basics": "Klasiko, Deathmatch, Free for all, mga mode na knife/pistol/deagle/AWP/scout/granada, Katuwaan, Karera, Jailbreak, Surf, Competitive (5v5), Practice, Huling laban at Battle Royale",
   "startFailed": "Hindi makapagsimula ang setup.",
   "starting": "Sinisimulan ang setup…",
   "opening": "Binubuksan ang Loner-Strike…",
@@ -16,7 +16,7 @@
   },
   "welcome": {
     "tagline": "Laruin ang Counter-Strike na parang 2004 pa,<br/>mag-isa o kasama ang barkadang wala ka naman.",
-    "intro": "Nagdadagdag ang setup ng mga bot na naglalaro na parang tao, 22 classic na community mode, Huling laban at Battle Royale. Gumagawa rin ang app na ito ng mga map at game mode. Naka-backup ang lahat ng binabago nito at pwedeng alisin ulit.",
+    "intro": "Nagdadagdag ang setup ng mga bot na naglalaro na parang tao at 34 na game mode, mula sa mga classic ng community hanggang sa Huling laban at Battle Royale. Gumagawa rin ang app na ito ng mga map, game mode, weapon at class. Naka-backup ang lahat ng binabago nito at pwedeng alisin ulit.",
     "closeGame": "Isara ang Counter-Strike bago ka magsimula.",
     "start": "I-set up",
     "close": "Isara",

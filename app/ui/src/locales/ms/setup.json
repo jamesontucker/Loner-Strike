@@ -1,6 +1,6 @@
 {
   "language": "Bahasa",
-  "basics": "Klasik, Deathmatch, Semua lawan semua, mode pisau/pistol/deagle/AWP/scout/grenade, Suka-suka, Lumba, Jailbreak, Surf, Kompetitif (5v5), Pertahanan terakhir dan Battle Royale",
+  "basics": "Klasik, Deathmatch, Semua lawan semua, mode pisau/pistol/deagle/AWP/scout/grenade, Suka-suka, Lumba, Jailbreak, Surf, Kompetitif (5v5), Latihan, Pertahanan terakhir dan Battle Royale",
   "startFailed": "Persediaan gagal bermula.",
   "starting": "Memulakan persediaan…",
   "opening": "Membuka Loner-Strike…",
@@ -16,7 +16,7 @@
   },
   "welcome": {
     "tagline": "Main Counter-Strike macam tahun 2004,<br/>sorang-sorang atau dengan kawan yang anda tak ada.",
-    "intro": "Persediaan menambah bot yang main macam manusia, 22 mode komuniti klasik, Pertahanan terakhir dan Battle Royale. Aplikasi ini juga membuat map dan mode game. Semua yang diubahnya disandarkan dan boleh dibuang semula.",
+    "intro": "Persediaan menambah bot yang main macam manusia dan 34 mode game, daripada mode komuniti klasik hingga Pertahanan terakhir dan Battle Royale. Aplikasi ini juga membuat map, mode game, senjata dan kelas. Semua yang diubahnya disandarkan dan boleh dibuang semula.",
     "closeGame": "Tutup Counter-Strike sebelum anda mula.",
     "start": "Sediakan",
     "close": "Tutup",

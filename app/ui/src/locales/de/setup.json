@@ -1,6 +1,6 @@
 {
   "language": "Sprache",
-  "basics": "Classic, Deathmatch, Free for all, Messer-/Pistolen-/Deagle-/AWP-/Scout-/Granaten-Modi, Fun, Racing, Jailbreak, Surf, Match (5v5), Last Stand und Battle Royale",
+  "basics": "Classic, Deathmatch, Free for all, Messer-/Pistolen-/Deagle-/AWP-/Scout-/Granaten-Modi, Fun, Racing, Jailbreak, Surf, Match (5v5), Training, Last Stand und Battle Royale",
   "startFailed": "Setup konnte nicht starten.",
   "starting": "Setup startet…",
   "opening": "Loner-Strike wird geöffnet…",
@@ -16,7 +16,7 @@
   },
   "welcome": {
     "tagline": "Spiel Counter-Strike wie 2004,<br/>allein oder mit den Freunden, die du nicht hast.",
-    "intro": "Das Setup bringt Bots, die wie Menschen spielen, 22 klassische Community-Modi, Last Stand und Battle Royale. Mit der App baust du außerdem eigene Maps und Spielmodi. Alles, was sie ändert, wird gesichert und lässt sich wieder entfernen.",
+    "intro": "Das Setup bringt Bots, die wie Menschen spielen, und 34 Spielmodi, von Community-Klassikern bis Last Stand und Battle Royale. Mit der App baust du außerdem eigene Maps, Spielmodi, Waffen und Klassen. Alles, was sie ändert, wird gesichert und lässt sich wieder entfernen.",
     "closeGame": "Schließ Counter-Strike, bevor du anfängst.",
     "start": "Einrichten",
     "close": "Schließen",

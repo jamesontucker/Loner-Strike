@@ -1,6 +1,6 @@
 {
   "language": "Limbă",
-  "basics": "Clasic, Deathmatch, Toți contra toți, modurile cu cuțit/pistol/deagle/AWP/scout/grenade, Distracție, Curse, Jailbreak, Surf, Meci (5v5), Ultima rezistență și Battle Royale",
+  "basics": "Clasic, Deathmatch, Toți contra toți, modurile cu cuțit/pistol/deagle/AWP/scout/grenade, Distracție, Curse, Jailbreak, Surf, Meci (5v5), Antrenament, Ultima rezistență și Battle Royale",
   "startFailed": "Instalarea nu a putut porni.",
   "starting": "Se pornește instalarea…",
   "opening": "Se deschide Loner-Strike…",
@@ -16,7 +16,7 @@
   },
   "welcome": {
     "tagline": "Joacă Counter-Strike ca în 2004,<br/>singur sau cu prietenii pe care nu-i ai.",
-    "intro": "Instalarea adaugă boți care joacă precum oamenii, 22 de moduri clasice din comunitate, Ultima rezistență și Battle Royale. Aplicația face și hărți și moduri de joc. Tot ce schimbă are backup și poate fi eliminat din nou.",
+    "intro": "Instalarea adaugă boți care joacă precum oamenii și 34 de moduri de joc, de la clasicele comunității până la Ultima rezistență și Battle Royale. Aplicația face și hărți, moduri de joc, arme și clase. Tot ce schimbă are backup și poate fi eliminat din nou.",
     "closeGame": "Închide Counter-Strike înainte să începi.",
     "start": "Instalează-l",
     "close": "Închide",

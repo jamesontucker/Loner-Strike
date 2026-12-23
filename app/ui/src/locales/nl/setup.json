@@ -1,6 +1,6 @@
 {
   "language": "Taal",
-  "basics": "Klassiek, Deathmatch, Free for all, mes-, pistool-, Deagle-, AWP-, Scout- en granaatmodi, Fun, Racen, Jailbreak, Surf, Match (5v5), Last Stand en Battle Royale",
+  "basics": "Klassiek, Deathmatch, Free for all, mes-, pistool-, Deagle-, AWP-, Scout- en granaatmodi, Fun, Racen, Jailbreak, Surf, Match (5v5), Oefenen, Last Stand en Battle Royale",
   "startFailed": "De installatie kon niet starten.",
   "starting": "Installatie start…",
   "opening": "Loner-Strike wordt geopend…",
@@ -16,7 +16,7 @@
   },
   "welcome": {
     "tagline": "Speel Counter-Strike alsof het 2004 is,<br/>alleen of met de vrienden die je niet hebt.",
-    "intro": "De installatie voegt bots toe die spelen als mensen, 22 klassieke communitymodi, Last Stand en Battle Royale. Met deze app maak je ook maps en spelmodi. Van alles wat er verandert wordt een back-up gemaakt, en alles kan weer worden verwijderd.",
+    "intro": "De installatie voegt bots toe die spelen als mensen, en 34 spelmodi, van communityklassiekers tot Last Stand en Battle Royale. Met deze app maak je ook maps, spelmodi, wapens en klassen. Van alles wat er verandert wordt een back-up gemaakt, en alles kan weer worden verwijderd.",
     "closeGame": "Sluit Counter-Strike voordat je begint.",
     "start": "Instellen",
     "close": "Sluiten",

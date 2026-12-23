@@ -1,6 +1,6 @@
 {
   "language": "Kieli",
-  "basics": "Klassinen, Deathmatch, Kaikki vastaan kaikki, puukko-, pistooli-, deagle-, AWP-, scout- ja kranaattitilat, Hauskanpito, Kilpa-ajo, Jailbreak, Surf, Ottelu (5v5), Viimeinen puolustus ja Battle Royale",
+  "basics": "Klassinen, Deathmatch, Kaikki vastaan kaikki, puukko-, pistooli-, deagle-, AWP-, scout- ja kranaattitilat, Hauskanpito, Kilpa-ajo, Jailbreak, Surf, Ottelu (5v5), Harjoittelu, Viimeinen puolustus ja Battle Royale",
   "startFailed": "Käyttöönotto ei käynnistynyt.",
   "starting": "Käynnistetään käyttöönottoa…",
   "opening": "Avataan Loner-Strikea…",
@@ -16,7 +16,7 @@
   },
   "welcome": {
     "tagline": "Pelaa Counter-Strikeä kuin olisi vuosi 2004,<br/>yksin tai niiden kavereiden kanssa, joita sinulla ei ole.",
-    "intro": "Käyttöönotto lisää botit, jotka pelaavat kuin ihmiset, 22 klassista yhteisön pelitilaa, Viimeisen puolustuksen ja Battle Royalen. Tällä sovelluksella voi myös tehdä karttoja ja pelitiloja. Kaikesta, mitä se muuttaa, tehdään varmuuskopio, ja kaiken voi poistaa taas.",
+    "intro": "Käyttöönotto lisää botit, jotka pelaavat kuin ihmiset, ja 34 pelitilaa yhteisön klassikoista Viimeiseen puolustukseen ja Battle Royaleen. Tällä sovelluksella voi myös tehdä karttoja, pelitiloja, aseita ja luokkia. Kaikesta, mitä se muuttaa, tehdään varmuuskopio, ja kaiken voi poistaa taas.",
     "closeGame": "Sulje Counter-Strike ennen kuin aloitat.",
     "start": "Ota käyttöön",
     "close": "Sulje",

@@ -1,6 +1,6 @@
 {
   "language": "Språk",
-  "basics": "Klassiskt, Deathmatch, Alla mot alla, kniv-, pistol-, deagle-, AWP-, scout- och granatlägen, Kul, Racing, Jailbreak, Surf, Match (5v5), Sista striden och Battle Royale",
+  "basics": "Klassiskt, Deathmatch, Alla mot alla, kniv-, pistol-, deagle-, AWP-, scout- och granatlägen, Kul, Racing, Jailbreak, Surf, Match (5v5), Träning, Sista striden och Battle Royale",
   "startFailed": "Installationen kunde inte starta.",
   "starting": "Startar installationen…",
   "opening": "Öppnar Loner-Strike…",
@@ -16,7 +16,7 @@
   },
   "welcome": {
     "tagline": "Spela Counter-Strike som om det vore 2004,<br/>ensam eller med vännerna du inte har.",
-    "intro": "Installationen lägger till bottar som spelar som människor, 22 klassiska communitylägen, Sista striden och Battle Royale. Med appen kan du också bygga banor och spellägen. Allt den ändrar säkerhetskopieras och kan tas bort igen.",
+    "intro": "Installationen lägger till bottar som spelar som människor och 34 spellägen, från communityklassiker till Sista striden och Battle Royale. Med appen kan du också bygga banor, spellägen, vapen och klasser. Allt den ändrar säkerhetskopieras och kan tas bort igen.",
     "closeGame": "Stäng Counter-Strike innan du börjar.",
     "start": "Installera",
     "close": "Stäng",

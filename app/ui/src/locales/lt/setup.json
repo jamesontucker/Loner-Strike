@@ -1,6 +1,6 @@
 {
   "language": "Kalba",
-  "basics": "Klasikinis, Deathmatch, Visi prieš visus, peilių / pistoletų / Deagle / AWP / Scout / granatų režimai, Pramogos, Lenktynės, Jailbreak, Surf, Mačas (5v5), Paskutinė gynyba ir Battle Royale",
+  "basics": "Klasikinis, Deathmatch, Visi prieš visus, peilių / pistoletų / Deagle / AWP / Scout / granatų režimai, Pramogos, Lenktynės, Jailbreak, Surf, Mačas (5v5), Treniruotės, Paskutinė gynyba ir Battle Royale",
   "startFailed": "Sąranka nepasileido.",
   "starting": "Paleidžiama sąranka…",
   "opening": "Atidaroma Loner-Strike…",
@@ -16,7 +16,7 @@
   },
   "welcome": {
     "tagline": "Žaisk Counter-Strike kaip 2004-aisiais,<br/>be kompanijos arba su draugais, kurių neturi.",
-    "intro": "Sąranka prideda botus, kurie žaidžia kaip žmonės, 22 klasikinius bendruomenės režimus, „Paskutinę gynybą“ ir Battle Royale. Ši programa taip pat kuria žemėlapius ir žaidimo režimus. Viskam, ką ji pakeičia, daroma atsarginė kopija, ir viską galima vėl pašalinti.",
+    "intro": "Sąranka prideda botus, kurie žaidžia kaip žmonės, ir 34 žaidimo režimus: nuo bendruomenės klasikos iki „Paskutinės gynybos“ ir Battle Royale. Ši programa taip pat kuria žemėlapius, žaidimo režimus, ginklus ir klases. Viskam, ką ji pakeičia, daroma atsarginė kopija, ir viską galima vėl pašalinti.",
     "closeGame": "Prieš pradedant uždaryk Counter-Strike.",
     "start": "Nustatyti",
     "close": "Uždaryti",

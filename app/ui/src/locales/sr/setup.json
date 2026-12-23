@@ -1,6 +1,6 @@
 {
   "language": "Jezik",
-  "basics": "Klasični, Deathmatch, Svako protiv svakog, modovi sa nožem/pištoljem/deagle-om/AWP-om/scoutom/granatama, Zabava, Trke, Jailbreak, Surf, Meč (5v5), Poslednji otpor i Battle Royale",
+  "basics": "Klasični, Deathmatch, Svako protiv svakog, modovi sa nožem/pištoljem/deagle-om/AWP-om/scoutom/granatama, Zabava, Trke, Jailbreak, Surf, Meč (5v5), Trening, Poslednji otpor i Battle Royale",
   "startFailed": "Instalacija nije mogla da se pokrene.",
   "starting": "Pokretanje instalacije…",
   "opening": "Otvaranje Loner-Strike-a…",
@@ -16,7 +16,7 @@
   },
   "welcome": {
     "tagline": "Igraj Counter-Strike kao da je 2004,<br/>solo ili sa drugarima koje nemaš.",
-    "intro": "Instalacija dodaje botove koji igraju kao ljudi, 22 klasična moda zajednice, Poslednji otpor i Battle Royale. Ova aplikacija pravi i mape i modove igre. Za sve što menja pravi se kopija i sve može ponovo da se ukloni.",
+    "intro": "Instalacija dodaje botove koji igraju kao ljudi i 34 moda igre, od klasika zajednice do Poslednjeg otpora i Battle Royale. Ova aplikacija pravi i mape, modove igre, oružje i klase. Za sve što menja pravi se kopija i sve može ponovo da se ukloni.",
     "closeGame": "Zatvori Counter-Strike pre nego što počneš.",
     "start": "Podesi",
     "close": "Zatvori",
