@@ -1072,7 +1072,7 @@
     "unknownServer": "Ismeretlen szerver."
   },
   "features": {
-    "setupNeedsSpace": "A telepítéshez kb. {{need}} szabad hely kell itt a játék fájljainak: {{place}}, és {{free}} van. Szabadíts fel helyet, aztán próbáld újra."
+    "setupNeedsSpace": "A telepítéshez kb. {{need}} szabad hely kell a játék fájljainak ({{place}}), és {{free}} van. Szabadíts fel helyet, aztán próbáld újra."
   },
   "firewall": {
     "addFailed": "A Windows nem adta hozzá a tűzfalszabályt. A szerver így is elindul; ha a Windows rákérdez a „Loner-Strike game server” programra, az ez a szerver: kattints az „Engedélyezés” gombra.",
@@ -2278,8 +2278,8 @@
       "plain": "Ez a kaszt úgy játszik, mint egy sima játékos: adj neki valami sajátot.",
       "refused": "Ebben olyan karakterek vannak, amiket a játék konzolja nem fogad el.",
       "remoteServer": "Ez a szerver egy másik gépen fut: inkább küldd el neki a kasztjaidat.",
-      "removeUsed": "Nincs eltávolítva: {{name}} még használatban van (itt: {{users}}{{s}}). Előbb vedd ki onnan.",
-      "removeUsedMany": "Nincs mentve: {{names}} még használatban van (itt: {{users}}{{s}}). Előbb vedd ki onnan, vagy tartsd meg a kasztot.",
+      "removeUsed": "Nincs eltávolítva: {{name}} még használatban van (itt: {{users}}). Előbb vedd ki onnan.",
+      "removeUsedMany": "Nincs mentve: {{names}} még használatban vannak (itt: {{users}}). Előbb vedd ki őket onnan, vagy tartsd meg a kasztot.",
       "removed": "Eltávolítva: {{name}}.",
       "saved": "Mentve. Az új kasztok és modellek a következő pályával töltődnek be.",
       "savedOne": "Mentve: {{name}}. A következő pályával töltődik be.",
@@ -2320,7 +2320,7 @@
         "notTheirs": "A(z) {{name}} neve nem a megosztójára utal: nem lett telepítve.",
         "remixFull": "Nincs hely a másolatnak: a játék {{max}} kasztot fogad el. Előbb távolíts el egyet.",
         "remixed": "Elkészült: {{name}}, a saját másolatod ebből: {{from}}. Oszd meg, ha már a magadévá tetted.",
-        "stillUsed": "Nincs eltávolítva: a kasztjait még használja (itt: {{users}}{{s}}). Előbb távolítsd el vagy módosítsd ({{that}}).",
+        "stillUsed": "Nincs eltávolítva: a kasztjai még használatban vannak (itt: {{users}}). Előbb távolítsd el vagy módosítsd azt, ami használja őket.",
         "tooMany": "Nincs telepítve: ezzel a játékban több mint {{max}} kaszt lenne (most {{have}} van). Előbb távolíts el néhányat."
       },
       "sharedPrefix": "Nincs mentve: az olyan nevek, mint a(z) {{name}} (gb, egy szám és _), a közösségi kasztoké. Válassz másik nevet.",

@@ -67,6 +67,9 @@
     "text": "Lehet, hogy a Loner-Strike frissült, mióta megnyitottad ezt az oldalt, vagy megszakadt a kapcsolat."
   },
   "pickedHint": "Kijelölt jelölés",
+  "place": {
+    "thisComputer": "ez a gép"
+  },
   "playedLately": "Nemrég játszott",
   "preview": "Előnézet",
   "reading": "Olvasás…",

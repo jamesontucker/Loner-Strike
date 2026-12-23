@@ -67,6 +67,9 @@
     "text": "Loner-Strike'i võidi pärast selle lehe avamist uuendada või katkes ühendus."
   },
   "pickedHint": "Valitud vihje",
+  "place": {
+    "thisComputer": "see arvuti"
+  },
   "playedLately": "Hiljuti mängitud",
   "preview": "Eelvaade",
   "reading": "Lugemine…",

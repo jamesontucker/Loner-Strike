@@ -19,7 +19,7 @@
   "starting": "Käivitamine…",
   "paused": "Peatatud",
   "retrying": "Ühendus katkes. Uus katse…",
-  "lowSpace": "Peatatud: ruumi on vähe. Selleks on vaja {{need}} vaba ruumi asukohas {{place}}, praegu on {{free}}. Vabasta ruumi ja see jätkab ise.",
+  "lowSpace": "Peatatud: ruumi on vähe. Selleks on vaja {{need}} vaba ruumi ({{place}}), praegu on {{free}}. Vabasta ruumi ja see jätkab ise.",
   "lowSpaceShort": "Peatatud: ruumi on vähe",
   "waitingRetry": "Ootab uut katset: {{list}}",
   "note": "Allalaadimised jätkuvad iseenesest, kuni Loner-Strike on avatud, ja jätkavad järgmisel avamisel sealt, kus pooleli jäid.",

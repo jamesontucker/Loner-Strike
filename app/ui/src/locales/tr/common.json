@@ -67,6 +67,9 @@
     "text": "Bu sayfa açıldıktan sonra Loner-Strike güncellenmiş ya da bağlantı kopmuş olabilir."
   },
   "pickedHint": "Seçili ipucu",
+  "place": {
+    "thisComputer": "bu bilgisayar"
+  },
   "playedLately": "Son oynananlar",
   "preview": "Önizleme",
   "reading": "Okunuyor…",

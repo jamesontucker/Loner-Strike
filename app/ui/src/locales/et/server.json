@@ -750,7 +750,7 @@
   "downloads": {
     "cantCancel": "Seda allalaadimist ei saa siin tühistada.",
     "couldntDownload": "Allalaadimine ebaõnnestus: {{what}} ({{reason}}). See proovib ise uuesti, kuni Loner-Strike on lahti.",
-    "lowOnSpace": "Ruumi on vähe: see vajab kohas {{place}} vaba ruumi {{need}}, vaba on {{free}}. Vabasta ruumi ja see jätkab ise.",
+    "lowOnSpace": "Ruumi on vähe: see vajab {{need}} vaba ruumi ({{place}}), vaba on {{free}}. Vabasta ruumi ja see jätkab ise.",
     "stillStopping": "Allalaadimine ({{what}}) alles peatub. Proovi minuti pärast uuesti."
   },
   "editor": {
@@ -1072,7 +1072,7 @@
     "unknownServer": "Tundmatu server."
   },
   "features": {
-    "setupNeedsSpace": "Seadistus vajab mängu failide jaoks kohas {{place}} umbes {{need}} vaba ruumi, vaba on {{free}}. Vabasta ruumi, siis proovi uuesti."
+    "setupNeedsSpace": "Seadistus vajab mängu failide jaoks umbes {{need}} vaba ruumi ({{place}}), vaba on {{free}}. Vabasta ruumi, siis proovi uuesti."
   },
   "firewall": {
     "addFailed": "Windows ei lisanud tulemüüri reeglit. Server käivitub ikkagi; kui Windows küsib programmi „Loner-Strike game server“ kohta, on see see server: klõpsa „Luba juurdepääs“.",
@@ -2278,8 +2278,8 @@
       "plain": "See klass mängib nagu tavaline mängija: anna sellele midagi omapärast.",
       "refused": "Selles on märke, mida mängu konsool ei võta.",
       "remoteServer": "See server on teises arvutis: saada oma klassid hoopis sinna.",
-      "removeUsed": "Eemaldamata: {{name}} on veel kasutusel ({{users}}{{s}}). Võta see enne sealt välja.",
-      "removeUsedMany": "Salvestamata: {{names}} on veel kasutusel ({{users}}{{s}}). Võta see enne sealt välja või jäta klass alles.",
+      "removeUsed": "Eemaldamata: {{name}} on veel kasutusel ({{users}}). Võta see enne sealt välja.",
+      "removeUsedMany": "Salvestamata: {{names}} on veel kasutusel ({{users}}). Võta need enne sealt välja või jäta klass alles.",
       "removed": "Eemaldatud: {{name}}.",
       "saved": "Salvestatud. Uued klassid ja mudelid laaditakse järgmise kaardiga.",
       "savedOne": "Salvestatud: {{name}}. See laaditakse järgmise kaardiga.",
@@ -2320,7 +2320,7 @@
         "notTheirs": "{{name}} pole nimetatud jagaja järgi: seda ei installitud.",
         "remixFull": "Koopia jaoks pole ruumi: mäng võtab {{max}} klassi. Eemalda enne üks.",
         "remixed": "Loodud {{name}}, sinu enda koopia klassist {{from}}. Jaga seda, kui oled selle enda omaks teinud.",
-        "stillUsed": "Eemaldamata: selle klassid on veel kasutusel ({{users}}{{s}}). Eemalda või muuda enne: {{that}}.",
+        "stillUsed": "Eemaldamata: selle klassid on veel kasutusel ({{users}}). Eemalda või muuda enne see, mis neid kasutab.",
         "tooMany": "Installimata: sellega oleks mängus üle {{max}} klassi (praegu {{have}}). Eemalda enne mõni."
       },
       "sharedPrefix": "Salvestamata: nimed nagu {{name}} (gb, number ja _) on kogukonna klassidele. Vali teine nimi.",

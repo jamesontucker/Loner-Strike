@@ -67,6 +67,9 @@
     "text": "可能是開啟這個頁面後 Loner-Strike 更新了，或是連線中斷了。"
   },
   "pickedHint": "選取的提示",
+  "place": {
+    "thisComputer": "這台電腦"
+  },
   "playedLately": "最近玩過",
   "preview": "預覽",
   "reading": "讀取中…",

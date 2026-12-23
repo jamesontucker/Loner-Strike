@@ -67,6 +67,9 @@
     "text": "Iespējams, Loner-Strike ir atjaunināts kopš šīs lapas atvēršanas, vai arī pārtrūka savienojums."
   },
   "pickedHint": "Izvēlētā norāde",
+  "place": {
+    "thisComputer": "šis dators"
+  },
   "playedLately": "Nesen spēlētās",
   "preview": "Priekšskatījums",
   "reading": "Nolasa…",

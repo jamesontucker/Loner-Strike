@@ -67,6 +67,9 @@
     "text": "ייתכן ש־Loner-Strike התעדכנה מאז שהדף נפתח, או שהחיבור נותק."
   },
   "pickedHint": "הרמז שנבחר",
+  "place": {
+    "thisComputer": "מחשב זה"
+  },
   "playedLately": "שיחקת לאחרונה",
   "preview": "תצוגה מקדימה",
   "reading": "קריאה…",

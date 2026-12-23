@@ -67,6 +67,9 @@
     "text": "Loner-Strike se možda ažurirao otkad je ova stranica otvorena ili je veza prekinuta."
   },
   "pickedHint": "Odabrani hint",
+  "place": {
+    "thisComputer": "ovo računalo"
+  },
   "playedLately": "Nedavno igrano",
   "preview": "Pregled",
   "reading": "Čitanje…",

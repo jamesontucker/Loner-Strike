@@ -761,7 +761,7 @@
   "downloads": {
     "cantCancel": "Esse download não pode ser cancelado aqui.",
     "couldntDownload": "Não foi possível baixar {{what}} ({{reason}}). O Loner-Strike tenta de novo sozinho enquanto estiver aberto.",
-    "lowOnSpace": "Pouco espaço: isto precisa de {{need}} livres em {{place}}, e há {{free}}. Libere espaço e o download continua sozinho.",
+    "lowOnSpace": "Pouco espaço: isto precisa de {{need}} livres ({{place}}), e há {{free}}. Libere espaço e o download continua sozinho.",
     "stillStopping": "O download de {{what}} ainda está parando. Tente de novo daqui a um minuto."
   },
   "editor": {
@@ -1097,7 +1097,7 @@
     "unknownServer": "Servidor desconhecido."
   },
   "features": {
-    "setupNeedsSpace": "A instalação precisa de uns {{need}} livres em {{place}} para os arquivos do jogo, e há {{free}}. Libere espaço e tente de novo."
+    "setupNeedsSpace": "A instalação precisa de uns {{need}} livres ({{place}}) para os arquivos do jogo, e há {{free}}. Libere espaço e tente de novo."
   },
   "firewall": {
     "addFailed": "O Windows não adicionou a regra do firewall. O servidor inicia mesmo assim; se o Windows perguntar sobre \"Loner-Strike game server\", é este servidor: clique em Permitir.",
@@ -2316,8 +2316,8 @@
       "plain": "Esta classe joga igual a um jogador comum: dê a ela algo só dela.",
       "refused": "Isso tem caracteres que o console do jogo não aceita.",
       "remoteServer": "Este servidor está em outro computador: envie suas classes para ele.",
-      "removeUsed": "Não removida: ainda há uso{{s}} de {{name}} em {{users}}. Tire-a de lá primeiro.",
-      "removeUsedMany": "Não salvo: ainda há uso{{s}} de {{names}} em {{users}}. Tire de lá primeiro, ou mantenha a classe.",
+      "removeUsed": "Não removida: {{name}} ainda está em uso ({{users}}). Tire-a de lá primeiro.",
+      "removeUsedMany": "Não salvo: {{names}} ainda estão em uso ({{users}}). Tire-as de lá primeiro, ou mantenha a classe.",
       "removed": "{{name}} removida.",
       "saved": "Salvo. Classes e modelos novos carregam no próximo mapa.",
       "savedOne": "{{name}} salva. Ela carrega no próximo mapa.",
@@ -2358,7 +2358,7 @@
         "notTheirs": "O nome de {{name}} não corresponde a quem compartilhou: não foi instalado.",
         "remixFull": "Não há espaço para uma cópia: o jogo aceita {{max}} classes. Remova uma primeiro.",
         "remixed": "{{name}} criada, sua própria cópia de {{from}}. Compartilhe quando ela estiver do seu jeito.",
-        "stillUsed": "Não removido: ainda há uso{{s}} das classes dele em {{users}}. Remova ou altere {{that}} primeiro.",
+        "stillUsed": "Não removido: as classes dele ainda estão em uso ({{users}}). Remova ou altere primeiro o que as usa.",
         "tooMany": "Não instalado: com isso o jogo teria mais de {{max}} classes (agora tem {{have}}). Remova algumas primeiro."
       },
       "sharedPrefix": "Não salvo: nomes como {{name}} (gb, um número e _) são para classes da comunidade. Escolha outro nome.",

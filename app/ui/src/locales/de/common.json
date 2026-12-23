@@ -67,6 +67,9 @@
     "text": "Loner-Strike wurde vielleicht aktualisiert, seit diese Seite geöffnet wurde, oder die Verbindung ist abgebrochen."
   },
   "pickedHint": "Gewählter Hinweis",
+  "place": {
+    "thisComputer": "diesem Computer"
+  },
   "playedLately": "Zuletzt gespielt",
   "preview": "Vorschau",
   "reading": "Liest…",

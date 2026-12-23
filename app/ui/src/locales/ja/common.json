@@ -67,6 +67,9 @@
     "text": "ページを開いた後にLoner-Strikeが更新されたか、接続が切れた可能性があります。"
   },
   "pickedHint": "選択中のヒント",
+  "place": {
+    "thisComputer": "このコンピューター"
+  },
   "playedLately": "最近プレイ",
   "preview": "プレビュー",
   "reading": "読み込み中…",

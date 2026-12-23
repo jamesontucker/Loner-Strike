@@ -67,6 +67,9 @@
     "text": "Baka na-update ang Loner-Strike mula nang buksan ang page na ito, o naputol ang koneksyon."
   },
   "pickedHint": "Napiling hint",
+  "place": {
+    "thisComputer": "computer na ito"
+  },
   "playedLately": "Nilaro kamakailan",
   "preview": "Preview",
   "reading": "Binabasa…",

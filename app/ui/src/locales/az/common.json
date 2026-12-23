@@ -67,6 +67,9 @@
     "text": "Bu səhifə açılandan sonra Loner-Strike yenilənmiş ola bilər, ya da əlaqə kəsilib."
   },
   "pickedHint": "Seçilmiş işarə",
+  "place": {
+    "thisComputer": "bu kompüter"
+  },
   "playedLately": "Son oynanılanlar",
   "preview": "Önizləmə",
   "reading": "Oxunur…",

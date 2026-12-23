@@ -67,6 +67,9 @@
     "text": "Sahifa ochilgandan beri Loner-Strike yangilangan bo‘lishi yoki aloqa uzilgan bo‘lishi mumkin."
   },
   "pickedHint": "Tanlangan ishora",
+  "place": {
+    "thisComputer": "bu kompyuter"
+  },
   "playedLately": "Yaqinda o‘ynalgan",
   "preview": "Oldindan ko‘rish",
   "reading": "O‘qilmoqda…",

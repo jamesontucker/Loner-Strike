@@ -192,7 +192,7 @@
     "free": "<b>{{free}} szabad</b> itt: {{place}}",
     "freeGame": "A játék: {{free}} szabad itt: {{place}}",
     "spare": "1 GB-ot szabadon hagy.",
-    "short": "<b>Nincs elég hely.</b> A letöltésekhez {{need}} kell 1 GB tartalékkal, és itt: {{place}} csak {{free}} szabad. Szabadíts fel helyet, vagy vegyél ki valamit.",
+    "short": "<b>Nincs elég hely.</b> A letöltésekhez {{need}} kell 1 GB tartalékkal, és csak {{free}} szabad ({{place}}). Szabadíts fel helyet, vagy vegyél ki valamit.",
     "fit": "A legnagyobbak kivétele, hogy elférjen",
     "autoOn": "A funkciók bekapcsolása, ha letöltődtek",
     "time": "A játék általában 4–8 perc. Az MI-modellek utána is töltődnek; a fenti letöltés ikon mutatja, hol tartanak.",

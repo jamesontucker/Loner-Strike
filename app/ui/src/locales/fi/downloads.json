@@ -19,7 +19,7 @@
   "starting": "Aloitetaan…",
   "paused": "Keskeytetty",
   "retrying": "Yhteys katkesi. Yritetään uudelleen…",
-  "lowSpace": "Keskeytetty: tila vähissä. Tämä tarvitsee {{need}} vapaata tilaa sijainnissa {{place}}, vapaana on {{free}}. Vapauta tilaa, niin lataus jatkuu itsestään.",
+  "lowSpace": "Keskeytetty: tila vähissä. Tämä tarvitsee {{need}} vapaata tilaa ({{place}}), vapaana on {{free}}. Vapauta tilaa, niin lataus jatkuu itsestään.",
   "lowSpaceShort": "Keskeytetty: tila vähissä",
   "waitingRetry": "Odotetaan uutta yritystä: {{list}}",
   "note": "Lataukset jatkuvat itsestään, kun Loner-Strike on auki, ja jatkavat siitä, mihin jäivät, kun avaat sen seuraavan kerran.",

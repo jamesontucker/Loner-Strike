@@ -772,7 +772,7 @@
   "downloads": {
     "cantCancel": "Tego pobierania nie da się tu anulować.",
     "couldntDownload": "Nie udało się pobrać: {{what}} ({{reason}}). Loner-Strike samo ponawia próbę, dopóki jest otwarte.",
-    "lowOnSpace": "Mało miejsca: potrzeba {{need}} wolnego miejsca ({{place}}), a jest {{free}}. Zwolnij trochę miejsca, a pobieranie samo ruszy dalej.",
+    "lowOnSpace": "Mało miejsca: potrzeba {{need}} wolnego miejsca na {{place}}, a jest {{free}}. Zwolnij trochę miejsca, a pobieranie samo ruszy dalej.",
     "stillStopping": "Zatrzymywanie pobierania ({{what}}) jeszcze trwa. Spróbuj ponownie za minutę."
   },
   "editor": {
@@ -1122,7 +1122,7 @@
     "unknownServer": "Nieznany serwer."
   },
   "features": {
-    "setupNeedsSpace": "Instalacja potrzebuje ok. {{need}} wolnego miejsca na pliki gry ({{place}}), a jest {{free}}. Zwolnij trochę miejsca i spróbuj ponownie."
+    "setupNeedsSpace": "Instalacja potrzebuje na {{place}} ok. {{need}} wolnego miejsca na pliki gry, a jest {{free}}. Zwolnij trochę miejsca i spróbuj ponownie."
   },
   "firewall": {
     "addFailed": "Windows nie dodał reguły zapory. Serwer i tak się uruchamia; jeśli Windows zapyta o „Loner-Strike game server”, to jest ten serwer: kliknij „Zezwól na dostęp”.",
@@ -2354,8 +2354,8 @@
       "plain": "Ta klasa gra jak zwykły gracz: daj jej coś własnego.",
       "refused": "Są tu znaki, których konsola gry nie przyjmie.",
       "remoteServer": "Ten serwer jest na innym komputerze: zamiast tego wyślij na niego swoje klasy.",
-      "removeUsed": "Nie usunięto: {{users}} nadal używa{{s}} klasy {{name}}. Najpierw ją tam wyjmij.",
-      "removeUsedMany": "Nie zapisano: {{users}} nadal używa{{s}} klas {{names}}. Najpierw je tam wyjmij albo zostaw klasę.",
+      "removeUsed": "Nie usunięto: klasa {{name}} jest nadal w użyciu ({{users}}). Najpierw ją stamtąd usuń.",
+      "removeUsedMany": "Nie zapisano: klasy {{names}} są nadal w użyciu ({{users}}). Najpierw je stamtąd usuń albo zostaw klasę.",
       "removed": "Usunięto klasę {{name}}.",
       "saved": "Zapisano. Nowe klasy i modele wczytają się z następną mapą.",
       "savedOne": "Zapisano klasę {{name}}. Wczyta się z następną mapą.",
@@ -2396,7 +2396,7 @@
         "notTheirs": "Nazwa {{name}} nie pasuje do osoby, która to udostępniła: nie zainstalowano.",
         "remixFull": "Brak miejsca na kopię: gra przyjmuje maks. tyle klas: {{max}}. Najpierw usuń którąś.",
         "remixed": "Utworzono {{name}}, twoją kopię klasy {{from}}. Udostępnij ją, gdy już ją przerobisz po swojemu.",
-        "stillUsed": "Nie usunięto: {{users}} nadal używa{{s}} jej klas. Najpierw usuń albo zmień {{that}}.",
+        "stillUsed": "Nie usunięto: jej klasy są nadal w użyciu ({{users}}). Najpierw usuń albo zmień to, co ich używa.",
         "tooMany": "Nie zainstalowano: z tym gra miałaby więcej klas niż limit ({{max}}; teraz: {{have}}). Najpierw usuń kilka."
       },
       "sharedPrefix": "Nie zapisano: nazwy takie jak {{name}} (gb, liczba i _) są dla klas ze Społeczności. Wybierz inną nazwę.",

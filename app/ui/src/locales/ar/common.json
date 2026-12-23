@@ -67,6 +67,9 @@
     "text": "ربما تم تحديث Loner-Strike منذ فتح هذه الصفحة، أو انقطع الاتصال."
   },
   "pickedHint": "التلميح المحدد",
+  "place": {
+    "thisComputer": "هذا الكمبيوتر"
+  },
   "playedLately": "لُعبت مؤخرًا",
   "preview": "معاينة",
   "reading": "جارٍ القراءة…",

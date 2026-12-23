@@ -67,6 +67,9 @@
     "text": "Poate Loner-Strike s-a actualizat de când ai deschis pagina sau s-a întrerupt conexiunea."
   },
   "pickedHint": "Hintul selectat",
+  "place": {
+    "thisComputer": "calculatorul ăsta"
+  },
   "playedLately": "Jucate recent",
   "preview": "Previzualizare",
   "reading": "Se citește…",

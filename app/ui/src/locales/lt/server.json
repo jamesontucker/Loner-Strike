@@ -761,7 +761,7 @@
   "downloads": {
     "cantCancel": "Šio atsisiuntimo čia atšaukti negalima.",
     "couldntDownload": "Nepavyko atsisiųsti: {{what}} ({{reason}}). Kol Loner-Strike atidaryta, bandoma dar kartą automatiškai.",
-    "lowOnSpace": "Trūksta vietos: diske {{place}} reikia {{need}} laisvos vietos, o yra {{free}}. Atlaisvink vietos, ir atsisiuntimas tęsis savaime.",
+    "lowOnSpace": "Trūksta vietos: reikia {{need}} laisvos vietos ({{place}}), o yra {{free}}. Atlaisvink vietos, ir atsisiuntimas tęsis savaime.",
     "stillStopping": "Atsisiuntimas ({{what}}) dar stabdomas. Bandyk dar kartą po minutės."
   },
   "editor": {
@@ -1097,7 +1097,7 @@
     "unknownServer": "Nežinomas serveris."
   },
   "features": {
-    "setupNeedsSpace": "Sąrankai žaidimo failams diske {{place}} reikia apie {{need}} laisvos vietos, o yra {{free}}. Atlaisvink vietos ir bandyk dar kartą."
+    "setupNeedsSpace": "Sąrankai žaidimo failams reikia apie {{need}} laisvos vietos ({{place}}), o yra {{free}}. Atlaisvink vietos ir bandyk dar kartą."
   },
   "firewall": {
     "addFailed": "Windows nepridėjo užkardos taisyklės. Serveris vis tiek pasileidžia; jei Windows paklaus apie „Loner-Strike game server“, tai šis serveris: spausk „Leisti prieigą“.",
@@ -2316,8 +2316,8 @@
       "plain": "Ši klasė žaidžia kaip įprastas žaidėjas: duok jai kažko savito.",
       "refused": "Čia yra simbolių, kurių žaidimo konsolė negali priimti.",
       "remoteServer": "Šis serveris yra kitame kompiuteryje: vietoj to nusiųsk į jį savo klases.",
-      "removeUsed": "Nepašalinta: {{name}} vis dar naudojama ({{users}}{{s}}). Pirma išimk ją ten.",
-      "removeUsedMany": "Neišsaugota: {{names}} vis dar naudojama ({{users}}{{s}}). Pirma išimk tai ten arba palik klasę.",
+      "removeUsed": "Nepašalinta: klasė {{name}} vis dar naudojama ({{users}}). Pirma išimk ją iš ten.",
+      "removeUsedMany": "Neišsaugota: {{names}} vis dar naudojamos ({{users}}). Pirma išimk jas ten arba palik klasę.",
       "removed": "Pašalinta: {{name}}.",
       "saved": "Išsaugota. Naujos klasės ir modeliai įkeliami su kitu žemėlapiu.",
       "savedOne": "Išsaugota: {{name}}. Įkeliama su kitu žemėlapiu.",
@@ -2358,7 +2358,7 @@
         "notTheirs": "Pavadinimas {{name}} neatitinka dalintojo: neįdiegta.",
         "remixFull": "Kopijai nėra vietos: pasiekta žaidimo klasių riba ({{max}}). Pirma pašalink vieną.",
         "remixed": "Sukurta tavo kopija: {{name}} (iš {{from}}). Pasidalink ja, kai padarysi ją savo.",
-        "stillUsed": "Nepašalinta: jos klases vis dar naudoja ({{users}}{{s}}). Pirma pašalink arba pakeisk: {{that}}.",
+        "stillUsed": "Nepašalinta: jos klasės vis dar naudojamos ({{users}}). Pirma pašalink arba pakeisk tai, kas jas naudoja.",
         "tooMany": "Neįdiegta: su ja žaidime būtų daugiau klasių, nei leidžia riba ({{max}}; dabar yra {{have}}). Pirma pašalink kelias."
       },
       "sharedPrefix": "Neišsaugota: tokie pavadinimai kaip {{name}} (gb, skaičius ir _) skirti bendruomenės klasėms. Pasirink kitą pavadinimą.",

@@ -750,7 +750,7 @@
   "downloads": {
     "cantCancel": "Tätä latausta ei voi perua täällä.",
     "couldntDownload": "Lataus epäonnistui: {{what}} ({{reason}}). Se yrittää itse uudelleen, kun Loner-Strike on auki.",
-    "lowOnSpace": "Tila vähissä: tämä tarvitsee {{need}} vapaata tilaa sijainnissa {{place}}, vapaana on {{free}}. Vapauta tilaa, niin lataus jatkuu itsestään.",
+    "lowOnSpace": "Tila vähissä: tämä tarvitsee {{need}} vapaata tilaa ({{place}}), vapaana on {{free}}. Vapauta tilaa, niin lataus jatkuu itsestään.",
     "stillStopping": "Latausta ({{what}}) pysäytetään vielä. Yritä uudelleen hetken päästä."
   },
   "editor": {
@@ -1072,7 +1072,7 @@
     "unknownServer": "Tuntematon palvelin."
   },
   "features": {
-    "setupNeedsSpace": "Käyttöönotto tarvitsee pelin tiedostoille noin {{need}} vapaata tilaa sijainnissa {{place}}, ja vapaana on {{free}}. Vapauta tilaa ja yritä sitten uudelleen."
+    "setupNeedsSpace": "Käyttöönotto tarvitsee pelin tiedostoille noin {{need}} vapaata tilaa ({{place}}), ja vapaana on {{free}}. Vapauta tilaa ja yritä sitten uudelleen."
   },
   "firewall": {
     "addFailed": "Windows ei lisännyt palomuurisääntöä. Palvelin käynnistyy silti; jos Windows kysyy ”Loner-Strike game server” -ohjelmasta, se on tämä palvelin: valitse ”Salli”.",
@@ -2278,8 +2278,8 @@
       "plain": "Tämä luokka pelaa kuin tavallinen pelaaja: anna sille jotain omaa.",
       "refused": "Siinä on merkkejä, joita pelin konsoli ei hyväksy.",
       "remoteServer": "Tämä palvelin on toisella tietokoneella: lähetä luokkasi sille sen sijaan.",
-      "removeUsed": "Ei poistettu: {{name}} on yhä käytössä ({{users}}{{s}}). Poista se sieltä ensin.",
-      "removeUsedMany": "Ei tallennettu: {{names}} on yhä käytössä ({{users}}{{s}}). Poista ne sieltä ensin tai pidä luokka.",
+      "removeUsed": "Ei poistettu: {{name}} on yhä käytössä ({{users}}). Poista se sieltä ensin.",
+      "removeUsedMany": "Ei tallennettu: {{names}} ovat yhä käytössä ({{users}}). Poista ne sieltä ensin tai pidä luokka.",
       "removed": "Poistettu: {{name}}.",
       "saved": "Tallennettu. Uudet luokat ja mallit latautuvat seuraavan kartan mukana.",
       "savedOne": "Tallennettu: {{name}}. Se latautuu seuraavan kartan mukana.",
@@ -2320,7 +2320,7 @@
         "notTheirs": "{{name}} ei ole nimetty jakajansa mukaan: sitä ei asennettu.",
         "remixFull": "Kopiolle ei ole tilaa: peliin mahtuu {{max}} luokkaa. Poista ensin yksi.",
         "remixed": "Tehty: {{name}}, oma kopiosi luokasta {{from}}. Jaa se, kun olet tehnyt siitä omasi.",
-        "stillUsed": "Ei poistettu: sen luokat ovat yhä käytössä ({{users}}{{s}}). Poista tai muuta ensin: {{that}}.",
+        "stillUsed": "Ei poistettu: sen luokat ovat yhä käytössä ({{users}}). Poista tai muuta ensin se, mikä niitä käyttää.",
         "tooMany": "Ei asennettu: tämän kanssa pelissä olisi yli {{max}} luokkaa (nyt {{have}}). Poista ensin joitakin."
       },
       "sharedPrefix": "Ei tallennettu: nimet kuten {{name}} (gb, numero ja _) on varattu yhteisön luokille. Valitse toinen nimi.",

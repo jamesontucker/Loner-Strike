@@ -19,7 +19,7 @@
   "starting": "A iniciar…",
   "paused": "Em pausa",
   "retrying": "A ligação caiu. A tentar outra vez…",
-  "lowSpace": "Em pausa: pouco espaço. Precisa de {{need}} livres em {{place}} e há {{free}}. Liberta algum espaço e continua sozinha.",
+  "lowSpace": "Em pausa: pouco espaço. Precisa de {{need}} livres ({{place}}) e há {{free}}. Liberta algum espaço e continua sozinha.",
   "lowSpaceShort": "Em pausa: pouco espaço",
   "waitingRetry": "À espera de tentar outra vez: {{list}}",
   "note": "As transferências continuam sozinhas enquanto o Loner-Strike está aberto e retomam onde ficaram da próxima vez que o abrires.",

@@ -20,7 +20,7 @@
   "starting": "Pokretanje…",
   "paused": "Pauzirano",
   "retrying": "Veza je prekinuta. Ponovni pokušaj…",
-  "lowSpace": "Pauzirano: malo prostora. Treba {{need}} slobodno na {{place}}, a ima {{free}}. Oslobodi malo prostora i nastavit će se samo.",
+  "lowSpace": "Pauzirano: malo prostora. Treba {{need}} slobodno ({{place}}), a ima {{free}}. Oslobodi malo prostora i nastavit će se samo.",
   "lowSpaceShort": "Pauzirano: malo prostora",
   "waitingRetry": "Čeka se ponovni pokušaj: {{list}}",
   "note": "Preuzimanja se sama nastavljaju dok je Loner-Strike otvoren, a sljedeći put kad ga otvoriš nastavljaju gdje su stala.",

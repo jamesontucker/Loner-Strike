@@ -67,6 +67,9 @@
     "text": "Loner-Strike mógł zostać zaktualizowany od otwarcia tej strony albo połączenie zostało zerwane."
   },
   "pickedHint": "Wybrana wskazówka",
+  "place": {
+    "thisComputer": "tym komputerze"
+  },
   "playedLately": "Ostatnio grane",
   "preview": "Podgląd",
   "reading": "Wczytywanie…",

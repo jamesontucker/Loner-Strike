@@ -67,6 +67,9 @@
     "text": "打开这个页面之后 Loner-Strike 可能已经更新了，或者连接断开了。"
   },
   "pickedHint": "选中的提示点",
+  "place": {
+    "thisComputer": "这台电脑"
+  },
   "playedLately": "最近玩过",
   "preview": "预览",
   "reading": "读取中…",
