@@ -631,7 +631,9 @@ public plugin_init()
 	RegisterHam(Ham_Spawn, "player", "ham_PlayerSpawn_Post", 1, true)
 	RegisterHam(Ham_TakeDamage, "player", "ham_TakeDamage_Pre", 0, true)
 	// CZ patch: bots never get CurWeapon, re-apply hero speeds whenever the game resets their speed
-	RegisterHam(Ham_CS_Player_ResetMaxSpeed, "player", "ham_ResetMaxSpeed_Post", 1, true)
+	// [LS patch] Ham_Item_PreFrame, not Ham_CS_Player_ResetMaxSpeed: the same vtable slot (69), under the one id every
+	// plugin Loner-Strike ships uses for it (two ids stack two hooks there and crash the next map; scripts/check-ham-slots.py)
+	RegisterHam(Ham_Item_PreFrame, "player", "ham_ResetMaxSpeed_Post", 1, true)
 
 	// Events to catch shield buying
 	// Old Style Menus

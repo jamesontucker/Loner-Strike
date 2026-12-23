@@ -167,7 +167,8 @@ A new plugin, `gm_classes.sma`, natives and forwards in `include/ls_classes.inc`
 - **Applying** at spawn (post, after the mode's own spawn code, a frame later): model
   (`cs_set_user_model`, precached), health and max health, armor/helmet, gravity, weapons (strip,
   then give: stock by `give_item`, custom by `gm_customweapons`' `api_give`).
-- **Speed**: `Ham_CS_Player_ResetMaxSpeed` (post) scales `pev_maxspeed` by `speed` (and
+- **Speed**: the player's ResetMaxSpeed (post, hooked as `Ham_Item_PreFrame`, its vtable slot under the one
+  id every shipped plugin uses: scripts/check-ham-slots.py) scales `pev_maxspeed` by `speed` (and
   `lsab_speed` for slows/freezes it causes).
 - **Jump**: on a jump from the ground, the vertical speed is set for the height asked
   (`sqrt(jump)` times the stock 268 u/s, gravity accounted).

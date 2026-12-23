@@ -511,8 +511,8 @@
 +	register_event("CurWeapon", "OnWeaponChange", "be", "1=1")	
 +	RegisterHam(Ham_TakeDamage, "player", "OnTakeDamage", 0, true)
 +	RegisterHam(Ham_TakeDamage, "player", "OnTakeDamagePost", 1, true)
-+	// Loner-Strike: bots never get CurWeapon; weapon switches reset max speed, which fires for bots
-+	RegisterHam(Ham_CS_Player_ResetMaxSpeed, "player", "OnResetMaxSpeed", 1, true)
++	// Loner-Strike: bots never get CurWeapon; weapon switches reset max speed, which fires for bots - [LS patch] hooked as Ham_Item_PreFrame, the same slot under the one id every plugin we ship uses (scripts/check-ham-slots.py)
++	RegisterHam(Ham_Item_PreFrame, "player", "OnResetMaxSpeed", 1, true)
 +	register_clcmd("drop", "OnWeaponDrop")
 +	GetSpawnPoints()
 +	AddItems()

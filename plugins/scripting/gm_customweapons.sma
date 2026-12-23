@@ -395,7 +395,8 @@ stock hook_game()
 	RegisterHamPlayer(Ham_Spawn, "ham_spawn_post", 1);
 	RegisterHamPlayer(Ham_RemovePlayerItem, "ham_remove_item_post", 1);
 	RegisterHamPlayer(Ham_TakeDamage, "ham_takedamage");
-	RegisterHamPlayer(Ham_CS_Player_ResetMaxSpeed, "ham_resetspeed_post", 1);
+	/* (Ham_Item_PreFrame: ResetMaxSpeed's slot 69 under the one id every plugin we ship uses for it - scripts/check-ham-slots.py) */
+	RegisterHamPlayer(Ham_Item_PreFrame, "ham_resetspeed_post", 1);
 
 	register_forward(FM_UpdateClientData, "fm_clientdata_post", 1);
 	register_forward(FM_PlaybackEvent, "fm_playback");

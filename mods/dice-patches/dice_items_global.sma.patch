@@ -1095,8 +1095,8 @@
 +	register_dictionary("DICE.txt")
 +	get_plugin(-1, g_szPlugin, charsmax(g_szPlugin))	
 +	register_event("CurWeapon", "OnWeaponChange", "be", "1=1")	
-+	// Loner-Strike: bots never get CurWeapon; the game resets speed on every weapon switch
-+	RegisterHam(Ham_CS_Player_ResetMaxSpeed, "player", "OnResetMaxSpeed", 1, true)
++	// Loner-Strike: bots never get CurWeapon; the game resets speed on every weapon switch - [LS patch] hooked as Ham_Item_PreFrame, the same slot under the one id every plugin we ship uses (scripts/check-ham-slots.py)
++	RegisterHam(Ham_Item_PreFrame, "player", "OnResetMaxSpeed", 1, true)
 +	g_blCstrike = cstrike_running() == 1 ? true : false
 +	g_msgScreenFade = get_user_msgid("ScreenFade")
 +	AddItems()
