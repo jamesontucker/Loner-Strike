@@ -284,7 +284,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
 <section class="topic" id="getting-started" data-group="Get started">
   <p class="crumb">Get started</p>
   <h1>Getting started</h1>
-  <p class="lead">Install in a few minutes, then <a href="#playing">play with bots</a>, start a <a href="#career">Career</a>, <a href="#practice">practice</a>, <a href="#friends">play with friends</a>, <a href="#servers">run a server</a>, <a href="#first-weapon">make a weapon</a> or <a href="#tools">build something bigger</a>.</p>
+  <p class="lead">Install in a few minutes, then <a href="#playing">play with bots</a>, start a <a href="#career">Career</a> (<a href="#career-guide">how to play</a>), <a href="#practice">practice</a>, <a href="#friends">play with friends</a>, <a href="#servers">run a server</a>, <a href="#first-weapon">make a weapon</a> or <a href="#tools">build something bigger</a>.</p>
   <p>Coming from 1.1? See <a href="#whats-new">what's new</a>. Something not working? See <a href="#something-wrong">Something's wrong?</a></p>
   <h2 id="requirements">What you need</h2>
   <ul>
@@ -1173,10 +1173,517 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
 
 <!-- ============ Career ============ -->
 
+<section class="topic" id="career-guide" data-group="Career" data-keywords="how to play career guide tutorial walkthrough beginner first season new player step by step tips faq help start learn">
+  <p class="crumb">Career</p>
+  <h1>How to play Career</h1>
+  <p class="lead">A full walkthrough: your first season step by step, then each part of Career in the order you'll meet it. The other Career topics are the quick reference; this one explains how it all fits together.</p>
+  <p>In the app, <b>How to play</b> (in Career's menu, under Help) opens this page.</p>
+  <div class="table guide-toc"><table>
+    <thead><tr><th>Part</th><th>What's in it</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#guide-what">What Career is</a></td><td>The idea, and what you need</td></tr>
+      <tr><td><a href="#guide-first-season">Your first season</a></td><td>Picking a start, tryouts, the first week, the first match night, the end of the season</td></tr>
+      <tr><td><a href="#guide-week">The week</a></td><td>Each night in order, and what to do between them</td></tr>
+      <tr><td><a href="#guide-three-ways">Captain, coach or caller</a></td><td>How you take part, and when each fits</td></tr>
+      <tr><td><a href="#guide-roster">Your roster</a></td><td>Recruiting, roles, chemistry, mood, callers, the Locker room</td></tr>
+      <tr><td><a href="#guide-tactics">Tactics and practice</a></td><td>Plans, practice, scouting, and what they change</td></tr>
+      <tr><td><a href="#guide-match-night">Match nights</a></td><td>Get ready, the overlay, calls, half-time, the result</td></tr>
+      <tr><td><a href="#guide-money">Money</a></td><td>The clan fund, sponsors, the server and Vent, running dry</td></tr>
+      <tr><td><a href="#guide-league">The league</a></td><td>Divisions, promotion, cups, the LAN, reputation, crowds, rivals, cheating claims</td></tr>
+      <tr><td><a href="#guide-web">The web</a></td><td>Your clan site, the forums, fragwire.net, HLTV, the admins' page</td></tr>
+      <tr><td><a href="#guide-irc">IRC</a></td><td>Channels, @mentions and private messages</td></tr>
+      <tr><td><a href="#guide-notifications">Notifications</a></td><td>What Career tells you, and when</td></tr>
+      <tr><td><a href="#guide-files">Move or back up</a></td><td>Career files and where saves live</td></tr>
+      <tr><td><a href="#guide-tips">Tips and common mistakes</a></td><td></td></tr>
+      <tr><td><a href="#guide-faq">FAQ</a></td><td></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="guide-what" data-short="What Career is" data-keywords="what is career idea clan manager 2000s">What Career is</h2>
+  <p>Career puts you in charge of a small clan in a made-up 2000s Counter-Strike scene. Each week has a few evenings: a scrim, a league match, sometimes a cup. The matches are real games in your own 1.6 or Condition Zero, played by you and your bots (or just your bots, if you'd rather watch or skip).</p>
+  <p>Between nights you run the clan. You answer your players in the Locker room, sign new ones, plan and practice, pay the server bill, and read what the scene says about you. Your players remember what you tell them, and it shows on match nights.</p>
+  <p>A career starts in Spring 2003 to 2007 and runs to the 2007 finale (four seasons a year). You can keep going after that.</p>
+  <ul>
+    <li><b>What you need</b>: your own game on this computer. No AI downloads are needed. With <a href="#ai-conversation">AI Conversation</a> on, your players answer what you type in their own words; without it they use written lines.</li>
+    <li><b>How long it takes</b>: New career shows an estimate. From Spring 2004 it's about 16 seasons to the finale, roughly 70 hours at a typical mix of played and skipped nights.</li>
+  </ul>
+  <figure class="shot">
+    <img src="img/2.0/career-new.webp" alt="New career's Quick start: Ascension the story clan, Captain and Anchor with a bot teammate calling, Standard consequences, your own pace, a Lively world, Normal rival skill and Spring 2004, with Start career and Set it up yourself" width="1440" height="900" loading="lazy">
+    <figcaption>New career: Quick start shows every pick before you start</figcaption>
+  </figure>
+
+  <h2 id="guide-first-season" data-short="Your first season" data-keywords="first season start quick start tryouts first week first match night end of season walkthrough">Your first season, step by step</h2>
+  <h3>1. Pick a start</h3>
+  <p>Open <b>Career</b> in the sidebar and click <b>Start your first career</b> (or <b>New career</b>). <b>Quick start</b> is marked "Best for your first career": it lists every pick with a <b>Change</b> link, and <b>Start career</b> goes. The picks it starts with:</p>
+  <div class="table"><table>
+    <thead><tr><th>Pick</th><th>Quick start</th><th>Can you change it later?</th></tr></thead>
+    <tbody>
+      <tr><td><b>Clan</b></td><td>Ascension, the story clan</td><td>No</td></tr>
+      <tr><td><b>You</b></td><td>Captain, Anchor, a bot teammate calls the plays</td><td>Your position and the caller, yes</td></tr>
+      <tr><td><b>Consequences</b></td><td>Standard</td><td>Easier only</td></tr>
+      <tr><td><b>Pace</b></td><td>Your own pace</td><td>Real time can switch to your own pace once, never back</td></tr>
+      <tr><td><b>Living world</b></td><td>Lively</td><td>Yes, feature by feature</td></tr>
+      <tr><td><b>Rival skill</b></td><td>Normal</td><td>Yes</td></tr>
+      <tr><td><b>Season</b></td><td>Spring 2004, normal seasons, Match simulation Balanced</td><td>The year, no. Short seasons can become normal ones. Match simulation, any time.</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>Set it up yourself</b> walks the same picks in four steps (Your clan, You, How it plays, More options). The summary on the side shows what you'll get, and Start works from any step.</p>
+  <ul>
+    <li><b>Take over a clan</b>: pick one from your region's league. Ascension, the story clan, is first: four regulars, one on the bench, and you, with an expectation to make the playoffs and beat Rampage Gaming once. Other clans come with their own expectations ("Top team", "Middle of the table", "Regional underdog", "Struggling"), judged at the end of the season.</li>
+    <li><b>Build your own</b>: a name, a tag of up to 5 letters, three colors and a home country (which picks your region's league). You start in Open with $60 and an empty roster, and fill it at tryouts.</li>
+    <li><b>Bring a roster</b>: a <code>.lsroster</code> file; its players are signed from the start.</li>
+  </ul>
+  <p>The other picks, in short:</p>
+  <ul>
+    <li><b>Consequences</b>: how much a loss costs you. <b>Relaxed</b> lets you replay a lost or tied night. <b>Standard</b>: every result counts; your clan can sink, but never dies. <b>Hardcore</b>: one save, and the clan can die (<a href="#guide-hardcore">below</a>).</li>
+    <li><b>Pace</b>: <b>Your own pace</b> means nothing happens until you start the next night; stop for a month and nothing moved. <b>Real time</b> puts 1 to 3 nights a week on your real calendar (Sunday and Wednesday at 7:30 pm unless you pick others).</li>
+    <li><b>Living world</b>: <b>Focused</b> is the core only. <b>Lively</b> adds the news, HLTV crowds, weekend cups and tiredness. <b>Full</b> adds forum drama, cheating claims, real life (players away), gear, poaching and pickup games.</li>
+    <li><b>Rival skill</b>: <b>Gentle</b> is softer at the bottom, <b>Steep</b> means they practice. For scale, stock bots on Hard are about 50; Open's clans are about 50 to 66 and Invite's 70 to 82 on Normal.</li>
+    <li><b>Match simulation</b>: how the league's other matches are played out, from <b>Quick</b> (instant, no CPU) to <b>Every match</b> (about 30 minutes of CPU an evening). It doesn't change your own nights.</li>
+    <li><b>Starts in</b>: 2003 and 2004 play MR12; from winter 2004 it's MR15, with new maps over the years. A later start comes with past seasons already played.</li>
+  </ul>
+  <p>If this is your first career, Quick start as it is works well. Change the clan to <b>Build your own</b> if you'd rather start from nothing.</p>
+
+  <h3>2. Tryouts (when you need players)</h3>
+  <p>A clan needs five on a night: you and four others as Captain, or five players as Coach. No night starts until it has them, and Home says how many more to sign.</p>
+  <ul>
+    <li>Eight people answer in <b>#findclan</b>. Their numbers show as ranges until you see them play; a tryout narrows them.</li>
+    <li>Some come with a condition: only if they start, only as the AWPer, or a $15 fee.</li>
+    <li>A tryout night is a 2v2 against a sparring clan, 10 rounds, on the next night's map. Play it, watch it or skip it.</li>
+    <li>The first four you sign start; the next sits on the bench. A roster holds 8 at most, you included.</li>
+  </ul>
+  <p>The story clan already has its players, so it skips this step.</p>
+
+  <h3>3. Your first week</h3>
+  <p>The first-week guide walks you through it, one step on every Career page until your first match night (Help › <b>Show the first-week guide again</b> brings it back):</p>
+  <ol>
+    <li><b>Meet your clan</b> on Team: click a card to see who's who and what they think of you.</li>
+    <li><b>Answer the Locker room</b>: someone is waiting. Pick one of the numbered answers; there's no wrong one.</li>
+    <li><b>Get ready for your first scrim</b>: Lineup, Scout them, Plan &amp; practice, Play. Skip any step you like.</li>
+    <li><b>Play it, watch it, or let bots play</b>.</li>
+    <li><b>Read the result</b>, and answer whoever has something to say about it.</li>
+    <li><b>Your first match night</b>.</li>
+  </ol>
+  <p>Week 1 is a preseason scrim (against Hiisi in the story clan's league), then the first league match. After that, things explain themselves the first time they show up: watch for the <b>New</b> notes on Home.</p>
+  <figure class="shot">
+    <picture><source srcset="img/2.0/career-home.webp" type="image/webp"><img src="img/2.0/career-home.png" alt="Career's Home in week 6: the next night, what needs you, the league place, form, clan fund and roster, and the week's days" width="1440" height="900" loading="lazy"></picture>
+    <figcaption>Home: the next night, what needs you, and the week</figcaption>
+  </figure>
+
+  <h3>4. Your first match night</h3>
+  <p>A league match counts for the table. Open it from Home and go through <b>Get ready</b> (<a href="#guide-match-night">Match nights</a> has each step). If you're not sure what to do: keep the lineup, read the scouting, practice one plan, then <b>Play it</b>. The coach's half-time notes tell you what's working, and the result page tells you why you won or lost.</p>
+
+  <h3>5. The end of the season</h3>
+  <ul>
+    <li>A normal season has 8 clans: 7 weeks where everyone plays everyone, a week 8 where 1st plays 2nd and 3rd plays 4th, then semifinals (1st v 4th, 2nd v 3rd) and a final. A short season has 6 clans and 6 weeks.</li>
+    <li><b>Only the playoff champion goes up</b> a division, even if you topped the table. Last in the table goes down from Main and above. Open can't drop you.</li>
+    <li>Prize money: in Open, $100 for the champions, $50 for the final, $20 for a semifinal. It doubles each division up.</li>
+    <li>In the off-season, a taken-over clan's expectations are judged, unhappy players may leave, tryouts reopen if you're short, and a new calendar is drawn.</li>
+    <li>Each new year, players age (from 30 they may retire) and the map pool changes.</li>
+    <li>After winter 2007 comes <b>the finale</b>: your legacy goes into the Hall of Fame. Then <b>Keep going</b> (endless years after 2007), or start a <b>New career with carry-overs</b>: the same world, your best player as a veteran, $40 more, and rivals who remember you.</li>
+  </ul>
+
+  <h2 id="guide-week" data-short="The week" data-keywords="week days nights rest night scrim league match cup between nights needs you pace real time own pace reschedule vacation">The week, night by night</h2>
+  <p>Each league week from week 2 runs in this order:</p>
+  <ol>
+    <li><b>Rest night</b> (when tiredness is on: Lively and Full). It takes tiredness down. On your own pace it passes when you start the next night.</li>
+    <li><b>Scrim</b>: 12 rounds against a clan that isn't this week's opponent. It doesn't count for the table, but your players' form, mood and plans come out of it.</li>
+    <li><b>League match</b>: the one that counts, with a knife round and overtime.</li>
+  </ol>
+  <p>Some weeks add a <b>weekend cup</b> offer, a <b>tryout</b> night, or a practice night (a dry run or a 12-round practice match). Home shows the week as a Monday-to-Sunday strip.</p>
+  <h3>Between nights</h3>
+  <p>Home's <b>Needs you</b> box lists what's waiting, most urgent first. When it says "Nothing needs you right now", start the next night. What can show up there:</p>
+  <ul>
+    <li>Locker room answers (a question waiting for you holds the next night)</li>
+    <li>Tryouts, when you're short of players</li>
+    <li>A weekend cup offer, the LAN trip, and the semifinal's map veto</li>
+    <li>A transfer offer for one of your players, and the transfer window closing (in the last two weeks before the roster lock)</li>
+    <li>Tired players, players away, and no scrim booked (your own pace)</li>
+    <li>A fund that can't pay its bills, and Hardcore's warnings</li>
+    <li>The co-op ready check, when <a href="#career-coop">friends</a> play with you</li>
+  </ul>
+  <p>Besides those, the usual round between nights is: answer the Locker room, check Team for anyone tired or cold, practice a plan for the next opponent, and glance at the Fund.</p>
+  <h3>Real time</h3>
+  <ul>
+    <li>A night opens 15 minutes early and has to start within 15 minutes of its time, or it's a no-show forfeit. You can say ahead of time that your bots play it.</li>
+    <li>You get a reminder 30 minutes before.</li>
+    <li>Each season you can reschedule 3 nights (asked 3 or more days ahead) and take 14 vacation days (announced 2 days ahead). A short season has 2 and 11.</li>
+  </ul>
+
+  <h2 id="guide-three-ways" data-short="Captain, coach or caller" data-keywords="captain coach caller in-game leader igl play watch let bots play suggest overrule call which role">Captain, coach or caller</h2>
+  <p>Two choices decide how you take part: your <b>role</b> (Captain or Coach) and <b>who calls</b> (you, or a bot from your five). Both can change between nights, on Team › <b>Your role</b>.</p>
+  <div class="table"><table>
+    <thead><tr><th>Way</th><th>What you do on a night</th><th>Fits when</th></tr></thead>
+    <tbody>
+      <tr><td><b>Captain, a bot calls</b> (Quick start)</td><td>You play one of the five. Your caller picks the plans and tells you where to go; <code>how about rush b</code> suggests, <code>lets do rush b</code> overrules.</td><td>You want to play and learn the clan's game first</td></tr>
+      <tr><td><b>Captain, you call</b></td><td>You play and call: type or say <code>lets do split A</code> and your bots run it.</td><td>You know the maps and like to lead</td></tr>
+      <tr><td><b>Coach</b></td><td>You run the clan from the bench: watch the night, suggest or overrule the caller (or call yourself) in freeze time and at timeouts, from the overlay, your phone or the game's chat.</td><td>You'd rather manage than aim, or want to watch your five play</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li>A Coach needs five signed players and can't use <b>Play it</b>; a Captain needs four plus himself.</li>
+    <li>On any night, whatever your role, you can also <b>Watch</b> (you spectate; the first player on the bench takes your spot) or <b>Let bots play</b> (it's played on a hidden server, and the result comes in).</li>
+  </ul>
+  <h3>Working with a bot caller</h3>
+  <p>Your caller is the best of your five by teamwork and nerve, unless you pick another (the bench can't call). His panel on Team shows how well he <b>reads the game</b> (sharp, average or raw: his skill, calling experience and teamwork) and his <b>style</b> (aggressive, careful or creative). Experience grows with every round he calls.</p>
+  <ul>
+    <li>Whether he takes your suggestion depends on how he feels about you and his teamwork. Overruling always works, but he remembers.</li>
+    <li>After the night he's happier with you if you followed his calls (at least 70% of the rounds judged), and less happy if you ignored his spot three times or more, or overruled him twice or more. A round only counts as ignored if you were alive and had 20 seconds to go.</li>
+    <li>Calls work even with your bots' chat replies turned off. Saying them out loud needs <a href="#voice">Talk to the bots</a>.</li>
+  </ul>
+
+  <h2 id="guide-roster" data-short="Your roster" data-keywords="roster recruit tryouts transfers make a player ringer friends kick bench positions roles entry awp lurk support anchor chemistry played together mood morale form tired rest away aging retire locker room memory">Your roster</h2>
+  <p>Five play each night; up to three more sit on the bench (8 members in all, you included).</p>
+  <h3>Recruiting</h3>
+  <ul>
+    <li><b>Tryouts</b> (Team › Recruit): eight candidates from #findclan, aged 15 to 35, each with a position. At first you only know rough ranges; <b>Read the report</b> (free) narrows them and shows his best and worst stat; a <b>tryout night</b> shows his real numbers. <b>Sign him</b>: a new signing starts out a little happy. Candidates you don't sign move on when tryouts reopen.</li>
+    <li><b>Make a player</b>: 340 points over aim, reflexes, nerve, teamwork and utility (20 to 95 each; aggression is free). He joins Tryouts as a candidate. You can also import a <code>.lsplayer</code> or <code>.lsroster</code> file there.</li>
+    <li><b>Transfers</b> (Full): one approach a week to another clan's player. A quiet ask is free; an offer costs $10 and makes him likelier to listen, but also likelier to get you found out (that clan then turns down your scrims for two weeks). An unhappy player, or a weaker clan than yours, helps. If he's interested he shows up in Tryouts. Transfers close at the roster lock (after week 6, or week 4 in a short season) until the off-season.</li>
+    <li><b>Your bot friends</b> (<a href="#bot-memory">Bot friends</a>) can come to tryouts with their numbers known, or play one night as a <b>Ringer</b>: he fills a gap, or one starter sits out, then he goes home.</li>
+  </ul>
+  <h3>When other clans want your players</h3>
+  <p>In Full, a bigger clan can go after your best player, but only while he's unhappy (with the clan or with you). First you hear a rumor; a week later, if he's still unhappy, an offer comes. Then: talk to him (he stays if his loyalty beats their pull), pay him $20 from the fund to stay (he always does), or let him go for a $25 fee. Keeping your star happy is the best defense.</p>
+  <h3>Kicking a player</h3>
+  <p><b>Kick</b> asks how he finds out: <b>Tell him first</b>, or not. His two closest mates take it badly (worse if you didn't tell him); if he was dragging the team, the rest are relieved. A proud, hot-headed player you dropped without a word may join a league clan for revenge, play you with extra nerve, and tell them where your T rounds go. That knowledge fades over the following match nights, faster if you change where you hit.</p>
+  <h3>Positions</h3>
+  <p>Entry, AWPer, Lurker, Support and Anchor. The slot sets how the bot in it plays (an Entry rushes, a Support throws the grenades, an Anchor holds) and which stats a young player grows into. There's no penalty for putting a player in another slot: he just plays that slot's way, with his own favorite guns. Only one AWPer at a time.</p>
+  <p>Swap on Team: a bench player coming in takes the slot's position; two starters trade. Lineups lock once a night starts.</p>
+  <figure class="shot">
+    <img src="img/2.0/career-team.webp" alt="Team: your five in 3D, and how they get along" width="1192" height="745" loading="lazy">
+    <figcaption>Team: your five, and how they get along</figcaption>
+  </figure>
+  <h3>Form, mood, tiredness</h3>
+  <div class="table"><table>
+    <thead><tr><th>On a player's card</th><th>What moves it</th><th>What it changes</th></tr></thead>
+    <tbody>
+      <tr><td><b>Form</b>: Hot, Steady or Cold</td><td>His rating over the last three nights</td><td>His aim, a few percent either way</td></tr>
+      <tr><td><b>Morale</b>: from Done with you to Family</td><td>Wins and losses, big and bad nights, the bench, bills, your answers</td><td>Aim and nerve a little; an unhappy player stops chipping in, can be poached, and may leave in the off-season</td></tr>
+      <tr><td><b>About you</b></td><td>Your answers, promises and calls</td><td>Whether he takes your suggestions as caller, and whether he stays</td></tr>
+      <tr><td><b>Tired</b>, then <b>worn</b> (Lively and Full)</td><td>Every night played (scrims the most)</td><td>Aim and nerve; a rest night clears most of it, a night on the bench some</td></tr>
+    </tbody>
+  </table></div>
+  <ul>
+    <li>A player left on the bench for several matches in a row gets unhappy.</li>
+    <li><b>Away</b> (Full): now and then a player misses a week or two for real-life reasons, with a week's warning. You can let him go (he feels better about you) or ask him to play the matches (he's a bit unhappy). With fewer than five, the bench plays; with nobody on the bench, you play four against five.</li>
+    <li><b>Aging</b>: young players grow with every 50 rounds they play, up to a ceiling that shrinks with age. From 28 they gain game sense; from 30 they lose a little reaction time each year, and may retire.</li>
+  </ul>
+  <h3>Chemistry</h3>
+  <p><b>Played together</b> (on a player's Team card) grows each season two players share: about a third of the way in the first, then more slowly. Teammates who have played together longer trade and cover each other better and follow the call faster. It fades when they're apart. A new player starts with none, so swap players thoughtfully, but a clearly better player is still worth bringing in.</p>
+  <h3>The Locker room</h3>
+  <p>Players bring you questions between nights, each with two to four answers. <b>Show what each answer does</b> tells you what each one changes. You can also type your own: it counts as the nearest answer ("Counted as..."), with the same effect.</p>
+  <ul>
+    <li>A question that's waiting for you holds the next night until you answer. Smaller ones take their default answer when the next night starts.</li>
+    <li>Players remember promises, plans, asks, arguments, praise, jokes and nicknames, and bring them up on match nights. Good memories last about six weeks, bad ones about three.</li>
+    <li>An ask he agreed to changes how he plays: calm down, push more, play for the team.</li>
+    <li>It stays on this computer. You can make them forget one memory, one player's, or everything (Career settings).</li>
+  </ul>
+
+  <h2 id="guide-tactics" data-short="Tactics and practice" data-keywords="tactics plans playbook practice dry run practice match drill knows it scouting scrim leak rival skill">Tactics and practice</h2>
+  <p>Your clan plays your own <a href="#tactics">Tactics</a> plans for the map. A side with no plans of yours plays a plain default book.</p>
+  <h3>Knows it</h3>
+  <p>Each player has a <b>Knows it</b> number for each plan, 0 to 100. A new plan starts at 35 (the other clans know theirs at about 70). It rises every round the plan is run: most in a dry run, then a scrim, least in a match. A plan you haven't run since the last match slips a little after it, never below 20.</p>
+  <p>A well-known plan is run tighter: grenades land where they should, players wait for each other at the meetup, and the timing holds. A plan nobody knows falls apart.</p>
+  <h3>Practice</h3>
+  <p><b>Plan &amp; practice</b> (in Get ready) books one practice night at a time, always on the next match's map:</p>
+  <ul>
+    <li><b>Dry run</b>: 8 rounds, the other side stands still. The fastest way to learn a plan.</li>
+    <li><b>Practice match</b>: 12 rounds against the sparring clan in a style you pick: Rushers, AWP-heavy, Slow defaults, Fake-happy, By the book, or Your rival (or like the clan you scouted).</li>
+    <li><b>Plans to drill</b>: pick up to 8, or none to run the whole book. A booked scrim always plays your usual plans.</li>
+    <li><b>Call it off</b> drops a practice night for free. Turning down a booked scrim costs scrim reputation, and your keenest player is a little disappointed.</li>
+  </ul>
+  <h3>Scouting</h3>
+  <p><b>Scout them</b> shows what the other clan ran on T and CT (from your nights against them and their league matches), with a line from your coach, like where to stack when you're CT. It's information: it changes the result only through what you do with it.</p>
+  <p>It works both ways: if your T rounds keep hitting the same site in a scrim, that clan learns it, and their CTs lean that way the next time you meet. Mix your T sides against clans you'll play again.</p>
+  <figure class="shot">
+    <img src="img/2.0/career-scout.webp" alt="Scouting the other clan: what their five ran on T and CT, and the coach's read" width="1440" height="900" loading="lazy">
+    <figcaption>Scout them: the other clan's habits, and the coach's read</figcaption>
+  </figure>
+  <h3>Rival skill</h3>
+  <p>The other clans get better too. After each of your match nights, every rival starter may gain a point (more often on Steep, less on Gentle). Practicing keeps you level with them.</p>
+
+  <h2 id="guide-match-night" data-short="Match nights" data-keywords="match night get ready lineup scout play watch let bots play warmup ready knife round live half time overlay calls timeout result why you lost how you won coach recording crash quit stopped night">Match nights</h2>
+  <h3>Get ready</h3>
+  <ol>
+    <li><b>Lineup</b>: who plays where, your spot, and who calls.</li>
+    <li><b>Scout them</b>: their habits and the coach's read.</li>
+    <li><b>Plan &amp; practice</b>: pick plans and book practice.</li>
+    <li><b>Play</b>: <b>Play it</b>, <b>Watch</b> or <b>Let bots play</b>.</li>
+  </ol>
+  <p>Skip any step. If the Locker room has someone waiting, it comes first.</p>
+  <h3>The night</h3>
+  <p>The night page follows it: the game starts, everyone joins the warmup (type <code>/ready</code>), a knife round picks sides (matches only), then it goes live. A scrim plays all its rounds; a match is first to 13 of 24 rounds (MR12) or 16 of 30 (MR15), with overtime on a tie.</p>
+  <p><b>Let bots play</b> runs it on a hidden server at triple speed while you do something else (the first time, it downloads Valve's server). With Match simulation set to Quick, no server runs: the result comes at once, with no recording.</p>
+  <figure class="shot">
+    <img src="img/2.0/career-night.webp" alt="A league match, live: everyone on the map from above, the kill feed and the score" width="1440" height="900" loading="lazy">
+    <figcaption>A league match, live</figcaption>
+  </figure>
+  <h3>The overlay and calls</h3>
+  <p>During a league match, <a href="#overlay">the overlay</a> (<span class="kbd">F9</span>, or <code>/overlay</code>) has a <b>Career</b> tab: the score, the caller's plan, the other matches' scores and the Locker room. Your phone's page has the same call box.</p>
+  <ul>
+    <li><b>Suggest it to</b> your caller, <b>Overrule: run it</b>, or <b>Call it</b> when you call.</li>
+    <li><b>Timeout</b>: two per match, 60 seconds each, starting at the next freeze time.</li>
+    <li>If your caller is dead, your suggestion gets an answer when the next round starts.</li>
+  </ul>
+  <!-- shot: the overlay's Career tab over a league match (the score, the caller's plan and the call box) -->
+  <h3>Half-time</h3>
+  <p>Once the first half is in, the coach writes his notes: what's working, what's hurting you, the next half, and for when you're on the other side again. They're on the overlay, your phone and the match page. With AI Conversation on, he says them in his own words.</p>
+  <h3>The result</h3>
+  <ul>
+    <li><b>Why you lost</b> or <b>How you won</b>: the coach's three notes (keep doing, cost you, try next time), a map of where it happened, and <b>Ask the coach about</b> any round.</li>
+    <li>Player of the match, the scoreboard, round by round, and <b>What it changed</b>.</li>
+    <li>Recordings of the last 10 nights are kept (up to 500 MB), and finals and semifinals always. Open one in <a href="#replay">Replay</a>. Career settings › Storage changes how many.</li>
+  </ul>
+  <h3>If you quit or the game crashes</h3>
+  <ul>
+    <li>Before the match goes live, it just starts again from the warmup.</li>
+    <li>After that, a stopped night goes on from its last finished round, with everyone at $4,500 (<b>Go on: play</b> or <b>Go on: watch</b>).</li>
+    <li>Relaxed can <b>Start it over</b>. On Hardcore, leaving the same night twice is a forfeit; a real crash never counts.</li>
+  </ul>
+
+  <h2 id="guide-money" data-short="Money" data-keywords="money fund clan fund chip in dues sponsor server vent bills broke running dry prize entry fee gear">Money</h2>
+  <p>The <b>clan fund</b> is the clan's shared money, like a PayPal jar. Clan › <b>Fund</b> shows every dollar in and out. Everything happens once per match week.</p>
+  <div class="table"><table>
+    <thead><tr><th>Each match week</th><th>Amount</th></tr></thead>
+    <tbody>
+      <tr><td><b>Chip-ins</b>: each member whose morale is Neutral or better</td><td>+$2 each</td></tr>
+      <tr><td><b>Spare change and small donations</b></td><td>+$2 to $5</td></tr>
+      <tr><td><b>Division sponsor</b>: a LAN café in Main, a headset brand in Premier, a hardware brand in Invite</td><td>+$10 / $20 / $40</td></tr>
+      <tr><td><b>Local sponsor</b> (below Main, when your crowds are big enough: <a href="#guide-crowds">crowds</a>)</td><td>+$6</td></tr>
+      <tr><td><b>Your server</b></td><td>−$8</td></tr>
+      <tr><td><b>Vent</b></td><td>−$2</td></tr>
+    </tbody>
+  </table></div>
+  <p>In Open, the chip-ins of a happy roster only about cover the server and Vent, so prize money is what lets you grow. In a short season each weekly amount is a third bigger, so a season pays about the same.</p>
+  <h3>Other money</h3>
+  <ul>
+    <li><b>Season prizes</b>: Open pays $100 to the champions, $50 to the finalist, $20 to a semifinalist, and it doubles each division up (Invite's champions get $800).</li>
+    <li><b>League entry</b> at the season's turn: $40 for Premier, $80 for Invite.</li>
+    <li><b>Weekend cups</b>: $5 to enter, $30 to the winner and $10 to the finalist. <b>Regional cups</b>: free, $300 to the winner. <b>The World Cyber Gathering</b>: $160 to go, up to $1,000 for the champions.</li>
+    <li><b>Gear</b> (Full): a CRT ($35), mouse ($9) or headset ($14) per player lifts mood and feel a little; a CRT also slows tiredness. A spare parts box ($18) and PC repairs ($15).</li>
+    <li><b>Looks</b>: jerseys ($20) and a server pack ($25).</li>
+    <li><b>Transfers and tryouts</b>: a tryout fee ($15) for some candidates, $10 to approach another clan's player, $20 to keep a poached star, and $25 in when a star leaves.</li>
+    <li><b>The Locker room</b>: some answers cost money (dues, a LAN trip, a bootcamp) or bring some in. An answer the fund can't pay is grayed out.</li>
+  </ul>
+  <p>There are no wages.</p>
+  <h3>Running dry</h3>
+  <p>A bill the fund can't pay isn't paid: you lose that thing for the week, and the Fund says "the fund couldn't pay".</p>
+  <ul>
+    <li><b>No server</b>: you play on theirs, and one player (the most aggressive starter) gets a little unhappier about the ping.</li>
+    <li><b>No Vent</b>: every starter gets a little unhappier.</li>
+    <li>You can drop either one yourself on the Fund page, to save money.</li>
+  </ul>
+  <p>The ways out: win (prizes and cups), spend less, or drop Vent or the server for a while. On Hardcore the bills are paid before the chip-ins come in, and a season of unpaid weeks can end the clan.</p>
+  <h3 id="guide-hardcore">Consequences: Relaxed, Standard, Hardcore</h3>
+  <div class="table"><table>
+    <thead><tr><th>Level</th><th>What it means</th></tr></thead>
+    <tbody>
+      <tr><td><b>Relaxed</b></td><td>Replay a lost or tied night until the next one is played. A stopped night can start over. Living-world surprises come half as often.</td></tr>
+      <tr><td><b>Standard</b></td><td>Every result counts. A stopped night resumes where it stopped. Your clan can sink, but never dies.</td></tr>
+      <tr><td><b>Hardcore</b></td><td>One save, no copies. Leaving the same played night twice is a forfeit (a crash never counts). Bills are paid first. The clan dies at the end of a season if it's last in Open two seasons running, if 5 match weeks went unpaid and it's still broke, or if 3 of the four who play with you walk out in one off-season.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Home warns you before a Hardcore clan dies. If it does, you get a memorial and choose: the end, or go on as Standard. You can make a career easier later, never harder; a Hardcore career that's made easier shows "Was Hardcore". A custom world can't be Hardcore.</p>
+
+  <h2 id="guide-league" data-short="The league" data-keywords="league divisions open main premier invite promotion relegation playoffs table tiebreak cups regional cup weekend cup lan world cyber gathering reputation hltv crowd rivals derby grudge feud cheating claim">The league</h2>
+  <h3>Divisions</h3>
+  <p>Each region's league has four divisions: <b>Open</b>, <b>Main</b>, <b>Premier</b> and <b>Invite</b>, with 8 clans each (6 in a short season). The table ranks clans by wins, then round difference, rounds won, and head to head.</p>
+  <ul>
+    <li><b>Promotion</b>: only the playoff champion goes up. Topping the table gets you the best seed, not promotion.</li>
+    <li><b>Relegation</b>: last in the table drops one division, from Main and above. Champions never drop.</li>
+    <li>Each division has its own clans, and they stay there: only your clan moves.</li>
+    <li>Each division up has stronger rivals, a bigger sponsor, bigger prizes and bigger crowds. Premier and Invite charge an entry fee.</li>
+  </ul>
+  <figure class="shot">
+    <img src="img/2.0/career-league.webp" alt="League: this season's table and the road through the season" width="1440" height="900" loading="lazy">
+    <figcaption>League: the table and the road through the season</figcaption>
+  </figure>
+  <h3>Cups</h3>
+  <ul>
+    <li><b>Weekend cups</b> (Lively and Full): offered about every three weeks. One day, 8 clans, 3 rounds, MR12. $5 to enter (<b>Sign up</b> or <b>Let it go</b>); the winner gets $30, a trophy and reputation. Never required, and the offer runs out after the next match.</li>
+    <li><b>Your regional cup</b>: four clans, drawn after week 4, semifinals in week 5, then a final and a third-place game. If you're in the top division, it's the top four at the cut; one division below, your division's leader gets in as a wild card; otherwise it's the region's four best. No entry fee; the winner gets $300.</li>
+  </ul>
+  <figure class="shot">
+    <img src="img/2.0/career-cups.webp" alt="A weekend cup's bracket: one day, eight clans, prize money" width="1440" height="900" loading="lazy">
+    <figcaption>A weekend cup: one day, eight clans, prize money</figcaption>
+  </figure>
+  <h3>The World Cyber Gathering</h3>
+  <p>The LAN at the end of the season: 8 clans. From your region go the top division's champion and the regional cup's winner; if you're below the top division, your regional cup's two finalists go instead. Each other region sends its cup winner.</p>
+  <ul>
+    <li>The trip costs $120 plus $40 entry, paid up front. If the fund can't pay, you can't go, and another clan goes in your place. You can also choose to stay home.</li>
+    <li>Two groups of four (best of one); the top two of each reach the semifinals. Semifinals and the final are best of three, with a map veto.</li>
+    <li>Prizes: $1,000 for the champions, $500 for the final, $250 for a semifinal.</li>
+    <li>The season can't turn until you've decided whether to go, and the LAN is over.</li>
+  </ul>
+  <figure class="shot">
+    <img src="img/2.0/career-wcg.webp" alt="The World Cyber Gathering: the LAN at the end of the season" width="1440" height="900" loading="lazy">
+    <figcaption>The World Cyber Gathering</figcaption>
+  </figure>
+  <h3>Reputation</h3>
+  <p>From 0 to 100, starting at 30: <b>Shady</b> (under 20), <b>Unknown</b>, <b>Respected</b> (45 and up), <b>Famous</b> (70 and up). It's mostly about whether clans can count on you.</p>
+  <ul>
+    <li><b>Up</b>: each win (+1), big crowds (+3, or +5 with a win), cups, being cleared of a cheating claim (+8), some Locker room answers.</li>
+    <li><b>Down</b>: giving a night away (−2), claiming another clan cheats (−6), being found guilty (−10).</li>
+    <li><b>What it changes</b>: the size of your crowds, and your scrim partners (Shady gets weaker ones, Respected and up stronger ones).</li>
+  </ul>
+  <h3 id="guide-crowds">HLTV crowds</h3>
+  <p>Match, cup and LAN nights get HLTV viewers (Lively and Full). Your division sets the base (about 120 in Open, 1,500 in Invite), and a night draws more for a derby or a grudge match, the top two meeting, a cheating-claim thread, your reputation (from Respected up), a LAN final and a close game. Web › <b>HLTV</b> shows the next big night's expected crowd and why.</p>
+  <ul>
+    <li>A big crowd (1,000 viewers, or less in the lower divisions: 480 in Open) raises your reputation.</li>
+    <li>Below Main, a season of big enough crowds (an average of 360 in Open, over two nights or more) brings a <b>local sponsor</b> offer: $6 a week and a patch on your jerseys, until you reach Main.</li>
+  </ul>
+  <h3>Rivals</h3>
+  <p>A clan you keep meeting becomes a rival. Close games, upsets, playoff and cup meetings, poaching and cheating claims heat it up; weeks apart cool it down. As it heats, a rivalry becomes a <b>Derby</b>, then a <b>Grudge</b>. Up to three are active at once.</p>
+  <ul>
+    <li>On a rivalry night both sides play with a little more nerve and aggression, and the crowd is bigger.</li>
+    <li>Your first win over a rival, and five wins in a row, each earn a trophy.</li>
+    <li>A rivalry that cools right down turns friendly: they become scrim partners.</li>
+    <li>League › <b>Rivals</b> shows the head to head. Rivals talk trash in #find-a-scrim and on their sites.</li>
+  </ul>
+  <h3>Cheating claims</h3>
+  <p>With <b>Cheating claims</b> on (Full), a clan your player just crushed may say he cheats: after a won match where one of your players had a huge night (a 1.6 rating and 22 kills or more), about one time in four. It can happen in any division. The claim goes to the league admins' page (Web).</p>
+  <ul>
+    <li><b>Send a demo to the admins</b> (the default when the night was recorded): you're <b>cleared</b> the next match week, +8 reputation.</li>
+    <li>Ignore it: <b>not proven</b>, +1.</li>
+    <li><b>Guilty</b> only happens to an overpowered custom player with no demo: −10, and he's benched.</li>
+    <li>You can claim too, once a season, against a clan that beat you. Nothing is ever found: it costs you 6 reputation and heats up the rivalry.</li>
+  </ul>
+  <p>Keep recordings on so you always have a demo to send.</p>
+
+  <h2 id="guide-web" data-short="The web" data-keywords="web browser internet explorer clan site customizer theme sidebar blocks radio fragwire hltv forum forums admins claims rival sites 2004">The web</h2>
+  <p><b>Web</b> opens a 2004 Internet Explorer window with the scene's websites. Links stay inside the window; things outside the web (a result, tryouts, the Locker room) open on top, with <b>Back to the page</b>.</p>
+  <div class="table"><table>
+    <thead><tr><th>Site</th><th>What's on it</th><th>Does it change the game?</th></tr></thead>
+    <tbody>
+      <tr><td><b>Our site</b></td><td>Your clan's homepage, the way other clans see it: home, forums, roster, matches, demos, sponsors, join us. A clanmate posts after every match, cup and LAN night.</td><td>No: it's yours to style</td></tr>
+      <tr><td><b>Forums</b></td><td>The league forums: transfer rumors, cheating claims and trash talk. Threads start when something happens.</td><td>No (read only)</td></tr>
+      <tr><td><b>fragwire.net</b></td><td>The scene's news site: every league result, and the big stories (Lively and Full).</td><td>No</td></tr>
+      <tr><td><b>HLTV</b></td><td>The next big night's expected crowd and why, the season's crowds, reputation and the local sponsor (Lively and Full).</td><td>Crowds do (<a href="#guide-crowds">above</a>)</td></tr>
+      <tr><td><b>Rival sites</b></td><td>Your rivals' homepages, with the head to head and what they say about you.</td><td>No</td></tr>
+      <tr><td><b>The league admins' page</b></td><td>Cheating claims, demo reviews and rulings: answer a claim or file one.</td><td>Yes (<a href="#guide-league">claims</a>)</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Your site and its customizer</h3>
+  <p>On Our site, <b>Customize your site</b> changes:</p>
+  <ul>
+    <li><b>Theme</b> (camo, chrome, inferno, plasma, desert, carbon) and <b>Colors</b> (from the clan logo, or your own three).</li>
+    <li><b>Header art</b>: who poses in the banner, or your own picture (PNG, JPEG or GIF, up to 2 MB).</li>
+    <li><b>Site title</b>, <b>Slogan</b> and <b>Your welcome post</b>.</li>
+    <li><b>Sidebar blocks</b>: Next match, Shoutbox, Server status, Poll, Sponsors, Who's online and Clan radio. Turn each on or off and move it up or down.</li>
+    <li><b>Clan radio</b>: a Winamp-style player for your own MP3 (up to 15 MB), with autoplay, a lo-fi web radio sound, mono and volume.</li>
+    <li>The <b>Hit counter</b>'s style, and the clan logo as members' avatars.</li>
+  </ul>
+  <p><b>Save</b> keeps it, <b>Undo changes</b> drops it. The logo itself comes from Clan › <b>Crest &amp; tag</b>. After you beat a rival (with forum drama on), a vandal may sign your shoutbox: <b>Clear spam</b> removes it.</p>
+  <figure class="shot">
+    <picture><source srcset="img/2.0/career-site.webp" type="image/webp"><img src="img/2.0/career-site.png" alt="Web › Our site: a clan homepage in an old Internet Explorer window, with its banner, the next match, server status, match reports and the shoutbox" width="1440" height="900" loading="lazy"></picture>
+    <figcaption>Our site: it writes itself after big nights</figcaption>
+  </figure>
+  <!-- shot: the site customizer open beside its live preview (theme, sidebar blocks, clan radio) -->
+
+  <h2 id="guide-irc" data-short="IRC" data-keywords="irc channel channels mention @ nick private message dm query /msg /me /query /close findclan find-a-scrim pickup league">IRC</h2>
+  <p>The Locker room is your clan on IRC (irc.lonernet). Your players talk there after every night, ask you things, and answer you.</p>
+  <ul>
+    <li><b>Your clan's channel</b>: questions for you, and everyday talk.</li>
+    <li><b>#find-a-scrim</b>: clans looking for scrims, and rivals (and players you kicked) talking trash.</li>
+    <li><b>#pickup</b>: pickup games, when they're on (Full).</li>
+    <li><b>#league</b>: the league's admins, server notices and news, once there's some.</li>
+    <li><b>#findclan</b>: players looking for a clan, when you have tryouts.</li>
+  </ul>
+  <!-- careerirc-200 -->
+  <h3>Talking to someone</h3>
+  <p>Who you're talking to is in the line itself:</p>
+  <ul>
+    <li>Write <code>@nick</code> anywhere, or start with <code>nick:</code> or <code>nick,</code>. Several names work, and so does just using a name: without the clan tag, in any case, or with a small typo.</li>
+    <li>The people you named answer, in order (three at most). A line to nobody gets an answer from whoever fits the topic: the caller for plans, the AWPer about the AWP. A hello gets two or three.</li>
+    <li>Lines that name you are highlighted.</li>
+    <li>When a player is waiting on an answer, what you type counts as your answer, unless you address someone else.</li>
+  </ul>
+  <!-- careerirc-200 -->
+  <h3>Private messages</h3>
+  <ul>
+    <li>Double-click a nick, press <b>Query</b>, or type <code>/query nick</code> to open a private window. <code>/msg nick text</code> sends one line.</li>
+    <li>Players are a little more candid in private than in the channel.</li>
+    <li>Close it with × or <code>/close</code>; it opens again when they write to you. Channels stay open.</li>
+    <li><code>/me</code> works as it should.</li>
+  </ul>
+  <figure class="shot">
+    <picture><source srcset="img/2.0/career-locker.webp" type="image/webp"><img src="img/2.0/career-locker.png" alt="The Locker room: a player waiting for an answer after a rough scrim, with three answers and what each one does to his mood and to what he remembers" width="1440" height="900" loading="lazy"></picture>
+    <figcaption>The Locker room on IRC</figcaption>
+  </figure>
+  <!-- shot: the Locker room with a private message window open and an @mention highlighted (after careerirc-200) -->
+
+  <h2 id="guide-notifications" data-short="Notifications" data-keywords="notifications reminders tray quiet hours real time match night nudge">Notifications</h2>
+  <p>Career can tell you on your desktop when something happens. Pick which in Settings › Notifications › <b>Career</b> (<a href="#career-notifications">the full list and defaults</a>).</p>
+  <ul>
+    <li>Ten kinds: match nights, simulated nights finished, Locker room messages (private messages too), scrim requests, poaching and transfer offers, league results, rival trash talk, cup invites, LAN qualification, and trophies.</li>
+    <li>The defaults follow your Living world: Focused sends the fewest, Full all ten. Anything you switch yourself stays as you set it.</li>
+    <li>By default they only come when Loner-Strike is in the background, grouped, and never while you're in the game. Quiet hours hold them until morning.</li>
+    <li>On your own pace you can ask for a nudge when your next night has waited three days.</li>
+    <li>For Real time, <b>Keep Loner-Strike running in the tray</b> keeps the reminders coming with the window closed. It never starts at login.</li>
+  </ul>
+
+  <h2 id="guide-files" data-short="Move or back up" data-keywords="export import lscareer lsroster backup move computer save folder hardcore transfer">Move or back up a career</h2>
+  <ul>
+    <li><b>Export the whole career</b> (<code>.lscareer</code>, from the career's menu on the Careers page): past seasons, photos, recordings, scoreboards, and your site's banner and music. Skin Studio skins and co-op links stay behind.</li>
+    <li><b>Import a career file</b> on the Careers page. It comes in as a new career; a night that was on comes back stopped.</li>
+    <li><b>Save the roster only</b> (<code>.lsroster</code>): start a new career with it, bring it in as a rival clan (Career settings), or import a player at tryouts.</li>
+    <li><b>Hardcore</b> has no copies: <b>Move to another computer</b> makes a one-way transfer file and stops the career on this one.</li>
+    <li>Saves live in your user folder: <code>Loner-Strike\careers</code> under AppData\Roaming on Windows, Application Support on a Mac and <code>~/.config</code> on Linux. The app keeps the last three good copies and uses one by itself if a save is damaged.</li>
+    <li>The other computer needs its own game, maps and AI downloads.</li>
+  </ul>
+
+  <h2 id="guide-tips" data-short="Tips and mistakes" data-keywords="tips advice common mistakes help stuck promotion money broke">Tips and common mistakes</h2>
+  <h3>Tips</h3>
+  <ul>
+    <li><b>Dry-run your plans before a match.</b> A plan the five know well is run tighter, and a new plan starts at only 35.</li>
+    <li><b>Read the scouting and the half-time notes.</b> They're the quickest way to see what to change.</li>
+    <li><b>Answer the Locker room yourself.</b> If you don't, a default is picked, but your answers are how players come to like you, and a player who likes you takes your suggestions and stays.</li>
+    <li><b>Use rest nights.</b> A worn player aims worse; rest clears most of it.</li>
+    <li><b>Keep the same five when you can.</b> Played together builds slowly and pays off on match nights.</li>
+    <li><b>Mix your T sides</b> against clans you'll meet again: they learn where you go.</li>
+    <li><b>Watch the fund before the season's turn.</b> Premier and Invite charge entry, and the LAN costs $160 up front.</li>
+    <li><b>Keep recordings on</b> so you can answer a cheating claim with a demo.</li>
+    <li>Not having fun with the numbers? <b>Let bots play</b> the scrims and play the league matches yourself.</li>
+  </ul>
+  <h3>Common mistakes</h3>
+  <ul>
+    <li><b>Thinking first place goes up.</b> Only the playoff champion is promoted. Finish in the top four, then win the playoffs.</li>
+    <li><b>Overruling the caller every round.</b> It works, but he takes it personally. Suggest first.</li>
+    <li><b>Ignoring where the caller sends you.</b> Three times in a night and he notices.</li>
+    <li><b>Leaving the bench to rot.</b> A player who sits out match after match gets unhappy, and an unhappy player stops chipping in.</li>
+    <li><b>Kicking without a word.</b> Tell him first: it's kinder on his mates, and less likely to come back at you.</li>
+    <li><b>Turning down booked scrims.</b> It costs scrim reputation. Call off a practice night instead; that's free.</li>
+    <li><b>Claiming the other clan cheats.</b> Nothing is ever found, and it costs you.</li>
+    <li><b>Picking Hardcore for a first career.</b> It can end the clan, and you can never make a career harder later. Start on Standard; you can still make it easier.</li>
+  </ul>
+
+  <h2 id="guide-faq" data-short="FAQ" data-keywords="faq questions">FAQ</h2>
+  <h3>Do I have to play every night myself?</h3>
+  <p>No. Any night can be <b>Watch</b>ed or left to your bots with <b>Let bots play</b>. As Coach you never play.</p>
+  <h3>Can I pause a career?</h3>
+  <p>On your own pace, nothing happens until you start the next night, so just stop. On Real time, nights come on the calendar: use reschedules and vacation days, or switch to your own pace (once, for good).</p>
+  <h3>We topped the table but didn't go up. Why?</h3>
+  <p>Only the playoff champion is promoted. The table decides who makes the playoffs, and the seeds.</p>
+  <h3>The next night won't start.</h3>
+  <p>Look at Home's <b>Needs you</b>: usually someone in the Locker room is waiting for an answer, or the clan is short of five (sign players at Tryouts). Only one tryout night or practice night can be on at a time.</p>
+  <h3>Can I change difficulty later?</h3>
+  <p>Consequences can be made easier, never harder. Rival skill, the Living world, Match simulation, your position and your caller can all change. The start year can't.</p>
+  <h3>Does playing out of position hurt?</h3>
+  <p>No: a player in another slot plays that slot's way. It's about the style you want from each slot.</p>
+  <h3>Do I need AI Conversation?</h3>
+  <p>No. Without it players answer with written lines, and typed answers still count. With it they answer in their own words, and the coach speaks his notes.</p>
+  <h3>Can friends play in my clan?</h3>
+  <p>Yes: see <a href="#career-coop">Friends in your clan</a>.</p>
+  <h3>Can I make my own league?</h3>
+  <p>Yes, with the league editor: see <a href="#career-league">The league and your history</a>. A custom world stays out of the Hall of Fame and can't be Hardcore.</p>
+  <h3>What happens after 2007?</h3>
+  <p>The finale puts your legacy in the Hall of Fame. Then keep going with endless years, or start a new career with carry-overs.</p>
+</section>
+
 <section class="topic" id="career" data-group="Career" data-keywords="career season clan league cxl world cyber gathering scene 2003 2004 2005 2006 2007 manager coach captain hall of fame">
   <p class="crumb">Career</p>
   <h1>Career</h1>
   <p class="lead">Run a clan through the 2000s scene: leagues, cups, a Locker room where your players talk to you, and match nights you play, call or coach in your own 1.6 or Condition Zero.</p>
+  <p><b>New to Career?</b> Read <a href="#career-guide">How to play Career</a>, the full guide: your first season step by step, then every part of it. These topics are the quick reference.</p>
   <!-- SCREENSHOT: career-home (shot list C1) -->
   <figure class="shot">
     <picture><source srcset="img/2.0/career-home.webp" type="image/webp"><img src="img/2.0/career-home.png" alt="Career's Home for Ascension, a Quick start career in week 6: the next night (a rest night), what needs you (two Locker room answers and a weekend cup offer), the league place, form, clan fund and roster, and the week's days" width="1440" height="900" loading="lazy"></picture>

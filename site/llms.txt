@@ -18,6 +18,7 @@ Key facts:
 - [Docs](https://lonerstrike.com/docs): setup, playing, the bots and talking to them, Career, the modes, Practice, every tool and studio, hosting, Community, specs, AI agents, in-game commands and troubleshooting
 - [What's new in 2.0](https://lonerstrike.com/docs#whats-new): Career, talking to the bots, the 2.0 bot brain, Practice, the overlay, the studios, new modes and 45 languages
 - [Career](https://lonerstrike.com/docs#career): leagues, match nights, the three ways to play, the Locker room and co-op
+- [How to play Career](https://lonerstrike.com/docs#career-guide): the full guide: a first season step by step, the week, money, the roster, tactics and practice, match nights, the league, the web, IRC, notifications, tips and an FAQ
 - [Practice](https://lonerstrike.com/docs#practice) and [the overlay](https://lonerstrike.com/docs#overlay)
 - [What your computer needs](https://lonerstrike.com/docs#specs): minimum and recommended specs for the AI features, measured and estimated
 - [Weapon Studio](https://lonerstrike.com/docs#weapon-studio): your first custom weapon in 5 minutes, then [every section](https://lonerstrike.com/docs#weapon-sections)
