@@ -172,6 +172,7 @@ test("a station of your own: checked, kept on this computer, tagged and removed"
   await expect(radio.locator(".radio-credit")).toContainText("radio.example.test");
   await expect(radio.locator(".radio-info")).toContainText("Playing", { timeout: 15_000 });
   expect(JSON.parse(await page.evaluate(() => localStorage.getItem("ls-radio-custom") ?? "[]"))).toEqual([{ name: "My Eurodance", stream: "https://radio.example.test/live" }]);
+  await mine.scrollIntoViewIfNeeded();
   await radio.screenshot({ path: test.info().outputPath("radio-own-station.png") });
 
   // kept across a restart, and still the pick; removing it goes back to the first station

@@ -29,7 +29,23 @@ async function stationList(page: Page, url = "/") {
   return radio;
 }
 
-test("the new stations are listed and play starts their streams", async ({ page }) => {
+/** What the page asks the browser to play (the radio's Audio isn't in the page to look at). */
+const watchPlays = (page: Page) =>
+  page.addInitScript(() => {
+    const w = window as unknown as { __played: string[] };
+    w.__played = [];
+    const play = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function (this: HTMLMediaElement) {
+      w.__played.push(this.src || this.currentSrc);
+      return play.call(this);
+    };
+  });
+/** Playwright's WebKit on Windows never asks for media (an Audio's play() makes no request at all):
+ *  there the stream is seen in what the page plays. */
+const mediaRequests = (browser: string) => browser !== "webkit" || process.platform !== "win32";
+
+test("the new stations are listed and play starts their streams", async ({ page, browserName }) => {
+  await watchPlays(page);
   const errors: string[] = [];
   // (WebKit reports the site's own lonerstrike.com calls, refused from 127.0.0.1, as page errors)
   page.on("pageerror", (e) => { if (!/access control checks/.test(e.message)) errors.push(e.message); });
@@ -47,9 +63,10 @@ test("the new stations are listed and play starts their streams", async ({ page 
     await expect(page.locator("#radio-site")).toHaveText(s.credit);
     if (s.soma) await expect(page.locator("#radio-support")).toBeVisible();
     else await expect(page.locator("#radio-support")).toBeHidden();
-    const asked = page.waitForRequest((r) => new URL(r.url()).host === s.host);
+    const asked = mediaRequests(browserName) ? page.waitForRequest((r) => new URL(r.url()).host === s.host) : null;
     await page.locator("#radio-play").click();
     await asked;
+    await expect.poll(() => page.evaluate(() => (window as unknown as { __played: string[] }).__played.at(-1) ?? "").then((u) => (u ? new URL(u).host : ""))).toBe(s.host);
     if (live) await expect(page.locator("#radio-state")).toHaveText("Playing", { timeout: 20_000 });
     await page.locator("#radio-stop").click();
   }

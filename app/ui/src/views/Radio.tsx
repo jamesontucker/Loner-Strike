@@ -390,7 +390,7 @@ export function Radio() {
     e.preventDefault();
     if (checking) return;
     const name = newName.trim();
-    const err = (k: string, o?: Record<string, unknown>) => setAddErr(tr(`misc:radio.add.err.${k}`, o));
+    const err = (k: string, o?: Record<string, string | number>) => setAddErr(tr(`misc:radio.add.err.${k}`, o));
     if (!name) return err("noName");
     if (allRef.current.some((s) => same(s.name, name))) return err("taken", { name });
     if (mine.length >= MINE_MAX) return err("full", { max: MINE_MAX });
