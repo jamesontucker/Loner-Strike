@@ -2,6 +2,7 @@
 // LS_SHOTS=<folder>: also takes a picture of each state.
 import { expect, test, type Page } from "@playwright/test";
 import { ai, AI_ON, botsTab, botsTabOpen, ON, open, PLAYING, shot as picture, voice, type Fake } from "./app-fakes";
+import ZH_BOTS from "../src/locales/zh-CN/bots.json" with { type: "json" };
 
 const tab = (page: Page, name: string) => botsTab(page, name);
 const block = (page: Page, name: string) => page.getByRole("region", { name, exact: true });
@@ -233,7 +234,8 @@ test.describe("on Linux", () => {
     const { errors } = await open(page, { section: "bots", ai: ai(true, AI_ON("ready")) });
     await page.locator('.bots-nav .settings-nav [data-part="ai:chat"]').click();
     await expect(page.locator(".sc-langs")).toHaveCount(2);
-    await expect(page.locator(".sc-langs").last()).toHaveText("The Linux game can't show Chinese, Japanese or Korean chat.");
+    // (in the app's language: Chinese since the 2.0 translations)
+    await expect(page.locator(".sc-langs").last()).toHaveText(ZH_BOTS.smartChat.linuxNoCjk);
     await shot(page, "ai-langs-linux-zh");
     expect(errors).toEqual([]);
   });
