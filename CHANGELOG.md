@@ -63,6 +63,7 @@ The full list:
 - On Always, bots don't ignore or turn down a teammate's order. <!-- confirm after bench -->
 - A new order ends the one before it, so a bot that was following you goes where you send it. <!-- confirm after bench -->
 - Bots tell where enemies are in team chat only, and only in modes where places matter. <!-- confirm after bench -->
+- Round and team talk fits the mode: "eco", "save" and drop requests only with buy rounds, "b rush", "who has the bomb" and "rotate" only where a mode plays for the bomb sites or hostages, and no round-start radio calls in deathmatch, Gun Game, the zombie or party modes. <!-- confirm after bench -->
 - Bots understand what you ask however you word it, typed or spoken, with bot voice commands or AI Conversation on. <!-- confirm after bench; the model has to be on the mirror -->
 - Bots glance at whoever talks to them.
 - Bots answer much faster: a question you say out loud gets a spoken answer in about 2 seconds (was about 10), and a spoken order gets its answer in under 2.
