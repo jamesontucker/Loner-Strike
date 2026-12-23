@@ -23,6 +23,14 @@ public plugin_init()
 	formatex(g_ModName, charsmax(g_ModName), "Zombie Plague %s", ZP_VERSION_STR_LONG)
 }
 
+// Loner-Strike: Zombie Escape (gm_ze) runs on this core and is listed by its own name
+// (its library is registered by now: every plugin's natives come before any plugin_init)
+public plugin_cfg()
+{
+	if (LibraryExists("gm_ze", LibType_Library))
+		formatex(g_ModName, charsmax(g_ModName), "Zombie Escape")
+}
+
 // Forward Get Game Description
 public fw_GetGameDescription()
 {

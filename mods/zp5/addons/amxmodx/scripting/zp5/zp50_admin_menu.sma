@@ -155,14 +155,14 @@ show_menu_admin(id)
 	else
 		len += formatex(menu[len], charsmax(menu) - len, "\d1. %L^n", id, "MENU_ADMIN1")
 	
-	// 2. Nemesis command
-	if (LibraryExists(LIBRARY_NEMESIS, LibType_Library) && (userflags & read_flags(g_access_make_nemesis)))
+	// 2. Nemesis command (Loner-Strike: not in Zombie Escape, which has no Nemesis or Survivor rounds)
+	if (LibraryExists(LIBRARY_NEMESIS, LibType_Library) && !zp_ze_on() && (userflags & read_flags(g_access_make_nemesis)))
 		len += formatex(menu[len], charsmax(menu) - len, "\r2.\w %L^n", id, "MENU_ADMIN2")
 	else
 		len += formatex(menu[len], charsmax(menu) - len, "\d2. %L^n", id, "MENU_ADMIN2")
 	
 	// 3. Survivor command
-	if (LibraryExists(LIBRARY_SURVIVOR, LibType_Library) && (userflags & read_flags(g_access_make_survivor)))
+	if (LibraryExists(LIBRARY_SURVIVOR, LibType_Library) && !zp_ze_on() && (userflags & read_flags(g_access_make_survivor)))
 		len += formatex(menu[len], charsmax(menu) - len, "\r3.\w %L^n", id, "MENU_ADMIN3")
 	else
 		len += formatex(menu[len], charsmax(menu) - len, "\d3. %L^n", id, "MENU_ADMIN3")
@@ -235,7 +235,7 @@ show_menu_player_list(id)
 			}
 			case ACTION_MAKE_NEMESIS: // Nemesis command
 			{
-				if (LibraryExists(LIBRARY_NEMESIS, LibType_Library) && (userflags & read_flags(g_access_make_nemesis)) && is_user_alive(player) && !zp_class_nemesis_get(player))
+				if (LibraryExists(LIBRARY_NEMESIS, LibType_Library) && !zp_ze_on() && (userflags & read_flags(g_access_make_nemesis)) && is_user_alive(player) && !zp_class_nemesis_get(player))
 				{
 					if (zp_core_is_zombie(player))
 						formatex(menu, charsmax(menu), "%s \r[%L]", player_name, id, (LibraryExists(LIBRARY_NEMESIS, LibType_Library) && zp_class_nemesis_get(player)) ? "CLASS_NEMESIS" : "CLASS_ZOMBIE")
@@ -247,7 +247,7 @@ show_menu_player_list(id)
 			}
 			case ACTION_MAKE_SURVIVOR: // Survivor command
 			{
-				if (LibraryExists(LIBRARY_SURVIVOR, LibType_Library) && (userflags & read_flags(g_access_make_survivor)) && is_user_alive(player) && !zp_class_survivor_get(player))
+				if (LibraryExists(LIBRARY_SURVIVOR, LibType_Library) && !zp_ze_on() && (userflags & read_flags(g_access_make_survivor)) && is_user_alive(player) && !zp_class_survivor_get(player))
 				{
 					if (zp_core_is_zombie(player))
 						formatex(menu, charsmax(menu), "%s \r[%L]", player_name, id, (LibraryExists(LIBRARY_NEMESIS, LibType_Library) && zp_class_nemesis_get(player)) ? "CLASS_NEMESIS" : "CLASS_ZOMBIE")
@@ -363,7 +363,7 @@ public menu_admin(id, key)
 		}
 		case ACTION_MAKE_NEMESIS: // Nemesis command
 		{
-			if (LibraryExists(LIBRARY_NEMESIS, LibType_Library) && (userflags & read_flags(g_access_make_nemesis)))
+			if (LibraryExists(LIBRARY_NEMESIS, LibType_Library) && !zp_ze_on() && (userflags & read_flags(g_access_make_nemesis)))
 			{
 				// Show player list for admin to pick a target
 				PL_ACTION = ACTION_MAKE_NEMESIS
@@ -377,7 +377,7 @@ public menu_admin(id, key)
 		}
 		case ACTION_MAKE_SURVIVOR: // Survivor command
 		{
-			if (LibraryExists(LIBRARY_SURVIVOR, LibType_Library) && (userflags & read_flags(g_access_make_survivor)))
+			if (LibraryExists(LIBRARY_SURVIVOR, LibType_Library) && !zp_ze_on() && (userflags & read_flags(g_access_make_survivor)))
 			{
 				// Show player list for admin to pick a target
 				PL_ACTION = ACTION_MAKE_SURVIVOR
@@ -468,14 +468,14 @@ public menu_player_list(id, menuid, item)
 			}
 			case ACTION_MAKE_NEMESIS: // Nemesis command
 			{
-				if (LibraryExists(LIBRARY_NEMESIS, LibType_Library) && (userflags & read_flags(g_access_make_nemesis)) && is_user_alive(player) && !zp_class_nemesis_get(player))
+				if (LibraryExists(LIBRARY_NEMESIS, LibType_Library) && !zp_ze_on() && (userflags & read_flags(g_access_make_nemesis)) && is_user_alive(player) && !zp_class_nemesis_get(player))
 					zp_admin_commands_nemesis(id, player)
 				else
 					zp_colored_print(id, "%L", id, "CMD_NOT")
 			}
 			case ACTION_MAKE_SURVIVOR: // Survivor command
 			{
-				if (LibraryExists(LIBRARY_SURVIVOR, LibType_Library) && (userflags & read_flags(g_access_make_survivor)) && is_user_alive(player) && !zp_class_survivor_get(player))
+				if (LibraryExists(LIBRARY_SURVIVOR, LibType_Library) && !zp_ze_on() && (userflags & read_flags(g_access_make_survivor)) && is_user_alive(player) && !zp_class_survivor_get(player))
 					zp_admin_commands_survivor(id, player)
 				else
 					zp_colored_print(id, "%L", id, "CMD_NOT")

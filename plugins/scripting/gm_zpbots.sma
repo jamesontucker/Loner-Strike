@@ -499,10 +499,12 @@ public sync_all()
 // every bot (a human bot turns where it's bitten): ZP 5.0 asks when it picks (zp_fw_class_zombie_select_pre: every
 // other class not available to that bot), ZP 4.3 is told the next class (zp_set_user_zombie_class). gm_zpbots_class 0:
 // ZP's own random pick
+// (gm_ze loaded, not only its cvar: a plugin's cvar outlives it, so after Zombie Escape a Zombie Plague
+// map would still read gm_ze 1 and its bots would pick classes as in Zombie Escape)
 bool:ze_on()
 {
 	new p = get_cvar_pointer("gm_ze")
-	return g_zp == ZP_50 && p && get_pcvar_num(p) != 0
+	return g_zp == ZP_50 && p && get_pcvar_num(p) != 0 && LibraryExists("gm_ze", LibType_Library)
 }
 
 ze_class_ids()
