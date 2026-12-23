@@ -146,7 +146,7 @@ The full list:
 - Talk to the bot you just heard and it answers and keeps the conversation going, typed or on the mic, with several bots talking too. "What did you say" or "huh" gets its line again.
 - Bots have real back-and-forths of their own now and then, two or three of them, each line answering the last; jump in and they talk to you.
 - The same line doesn't keep coming back ("stormtrooper aim"), and missed-spray talk is rarer in deathmatch.
-- Bots understand what you ask however you word it, typed or spoken, with an order model on your computer (small, or big for more understanding). An order it can't place in 1.5 seconds goes to the phrase matcher, so "hold B" always works. <!-- 66: language TBD -->
+- Bots understand what you ask however you word it, typed or spoken, with an order model on your computer (small, or big for more understanding). An order it can't place in 1.5 seconds goes to the phrase matcher, so "hold B" always works.
 - Bots glance at whoever talks to them.
 - Bots answer much faster: a question you say out loud gets a spoken answer in about 2 seconds (was about 10), and a spoken order is acted on in about half a second with a graphics card.
 - Ask "where's Pickle", "is Pickle alive" or "what is Pickle doing" and a teammate says, from the game.
@@ -210,7 +210,6 @@ The full list:
 - Bot people › Played with: the regulars you've played with, exactly as you last played them (each one's real traits are saved as you play), and any of them can be made a named bot and edited from who they are now.
 - Base Builder: bots build bases, hold the door and pick classes. Zombie bots crawl into tunnels people build.
 - Base Builder bots build neater bases, faster, and don't crowd the barrier before the round.
-<!-- bb-200 TBD -->
 - Zombie Plague: bots know who's a zombie, and spend their ammo packs well.
 - Zombie Plague: zombie bots climb up to you. They jump and crouch-jump onto crates and ledges, crawl into holes and vents, take ladders and teleporters, where they used to wait on the floor below. The zombie maps' bot navigation now covers the crates, beams, ledges and walkways people climb to.
 - Zombie Escape: the first zombies go back to their spawn, bots and people alike.

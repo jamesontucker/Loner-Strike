@@ -5,6 +5,7 @@
 import { expect, test } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { open } from "./app-fakes";
+import { withoutComments } from "../src/views/notesText";
 
 const VERSION: string = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")).version;
 const app = { version: VERSION, update: null, game: { id: "cstrike", dir: "/fake/cstrike", hl: "/fake", installed: ["core", "foundation"] }, bots: 9, lastmap: "de_dust2" };
@@ -15,6 +16,14 @@ test("the app is 2.0.0 and CHANGELOG.md has its section", () => {
   expect(conf.version).toBe(VERSION);
   const changelog = readFileSync(new URL("../../../CHANGELOG.md", import.meta.url), "utf8");
   expect(changelog.split(/\r?\n/).some((l) => l.trim() === `## ${VERSION}`)).toBe(true);
+});
+
+test("HTML comments in the notes are never shown", () => {
+  const notes = "### Bots\n- One <!-- 66: TBD -->\n<!-- bb TBD -->\n- Two\n<!--\nmore lines\n-->\n- Three";
+  expect(withoutComments(notes)).toBe("### Bots\n- One\n- Two\n- Three");
+  expect(withoutComments("- a <!-- x --> b")).toBe("- a  b");
+  expect(withoutComments("- no comment")).toBe("- no comment");
+  expect(withoutComments("- open <!-- never closed")).toBe("- open <!-- never closed");
 });
 
 for (const from of ["1.1.0", "1.2.0"]) {
@@ -32,6 +41,7 @@ for (const from of ["1.1.0", "1.2.0"]) {
     const box = page.locator(".whats-new");
     await expect(box.getByRole("heading", { name: `What's new in ${VERSION}` })).toBeVisible();
     await expect(box.locator(".release-notes li").first()).toBeVisible();
+    expect(await box.locator(".release-notes").innerText()).not.toContain("<!--");
     await box.getByRole("button", { name: "Got it" }).click();
     await expect(box).toHaveCount(0);
     expect(await page.evaluate(() => localStorage.getItem("ls-seen-version"))).toBe(VERSION);

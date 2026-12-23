@@ -2,6 +2,7 @@ import { tr } from "../i18n";
 import { useEffect, useState } from "react";
 // the changelog, bundled with the app: what's new in this version, without asking the internet
 import changelog from "../../../../CHANGELOG.md?raw";
+import { withoutComments } from "./notesText";
 
 /** A version's section of CHANGELOG.md ("## 1.0.0" up to the next "## "), or "". */
 export function changelogFor(version: string): string {
@@ -13,13 +14,14 @@ export function changelogFor(version: string): string {
     if (l.startsWith("## ")) break;
     out.push(l);
   }
-  return out.join("\n").trim();
+  return withoutComments(out.join("\n")).trim();
 }
 
 /** Release notes as the changelog writes them: "### " headings, "- " points, plain lines.
- * (A release's notes end with download help after a "---" line, which isn't shown here.) */
+ * (A release's notes end with download help after a "---" line, which isn't shown here; HTML
+ * comments, notes to the changelog's writers, never are.) */
 export function ReleaseNotes({ text }: { text: string }) {
-  const body = text.split(/\n---\s*\n/)[0].trim();
+  const body = withoutComments(text).split(/\n---\s*\n/)[0].trim();
   const blocks: JSX.Element[] = [];
   let points: string[] = [];
   const flush = () => {
