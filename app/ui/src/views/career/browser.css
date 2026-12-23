@@ -73,6 +73,18 @@
 .ls-browser[data-page="m-hltv"] .ie-view .lg-mcard * { color: #fff; }
 .ls-browser[data-page="m-hltv"] .ie-view .lg-mcard .lg-sc { color: #ffcc33 !important; }
 .ls-browser[data-page="m-hltv"] .ie-view .lg-mvs b { font-weight: bold !important; font-size: 20px !important; overflow-wrap: normal; }
+/* The match card in the 2004 look: its two halves kept the app's dark green (--lg-deep, --panel)
+   over the card's HLTV blue, and the page's grey small print sat on that unreadable ("No match...",
+   "Why so many"). Both halves show the card's blue, its small print is light */
+.ls-browser[data-page="m-hltv"] .ie-view .lg-mcard .ms, .ls-browser[data-page="m-hltv"] .ie-view .lg-mcard .lg-side2 { background: transparent !important; }
+.ls-browser[data-page="m-hltv"] .ie-view .lg-mcard .lg-side2 { border-left: 1px solid #0d1426; }
+.ls-browser[data-page="m-hltv"] .ie-view .lg-mcard .wk-dim { color: #b9c3d8 !important; }
+.ls-browser[data-page="m-hltv"] .ie-view .lg-mcard .lg-why2 li { border-bottom-color: #34476b; }
+.ls-browser[data-page="m-hltv"] .ie-view .lg-mcard .lg-why2 li b { color: #ffcc33; }
+/* (the "After the match" tag on the light box: the box makes all its text dark, the tag's own was dark too) */
+.ls-browser[data-page="m-hltv"] .ie-view .lg-offer .lg-tag { background: #23386a !important; color: #fff !important; }
+/* the reputation scale's words: the app's light grey on the page's white */
+.ls-browser[data-page="m-hltv"] .ie-view .lg-meterl, .ls-browser[data-page="m-claim"] .ie-view .lg-meterl { color: #555 !important; }
 .ls-browser[data-page="m-hltv"] .ie-view .lg-tv { background: #0d1426 !important; color: #fff !important; }
 .ls-browser[data-page="m-hltv"] .ie-view .lg-note, .ls-browser[data-page="m-hltv"] .ie-view .lg-offer, .ls-browser[data-page="m-hltv"] .ie-view .lg-dayc { background: #f4f6fa !important; color: #111 !important; box-shadow: none !important; border: 1px solid #c4cbd8; }
 .ls-browser[data-page="m-hltv"] .ie-view .lg-note *, .ls-browser[data-page="m-hltv"] .ie-view .lg-offer *, .ls-browser[data-page="m-hltv"] .ie-view .lg-dayc * { color: #111 !important; }
