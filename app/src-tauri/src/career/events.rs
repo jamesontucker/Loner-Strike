@@ -3,8 +3,9 @@
 //! - **Frequency**: Few / Normal / Lots (default Normal, leaning light). Relaxed careers halve it.
 //! - **Kinds**, each can be turned off: drama, life, accuse, gear, transfer.
 //! - **One decision a week at most**: anything that asks you something goes through `may_ask`;
-//!   most weeks nothing does. Questions never block a night: unanswered ones take their default
-//!   when you start the next night (more.rs).
+//!   most weeks nothing does. These questions never block a night: unanswered ones take their
+//!   default when you start the next night (more.rs). (The story's own Locker room questions do
+//!   hold the next night until answered: story::holding.)
 //! - **Bad luck is never stacked**: after a broken PC, a real-life absence or a cheating claim,
 //!   no other bad thing for `COOLDOWN` weeks.
 //! - **Short seasons** (length.rs): each week's chance is raised by 8/6 and the quiet after a bad

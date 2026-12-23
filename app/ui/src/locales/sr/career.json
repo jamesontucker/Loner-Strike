@@ -428,6 +428,8 @@
     "waitingAnswers_one": "{{count}} osoba u svlačionici prvo čeka odgovor.",
     "waitingAnswers_few": "{{count}} osobe u svlačionici prvo čekaju odgovor.",
     "waitingAnswers_other": "{{count}} osoba u svlačionici prvo čeka odgovor.",
+    "holdsWho": "Pitanje od {{name}} u Svlačionici zadržava veče: prvo odgovori na njega.",
+    "defaultsNote": "Pitanja bez odgovora u Svlačionici uzimaju podrazumevani izbor kad veče počne.",
     "toLocker": "Otvori svlačionicu",
     "playing": "Upravo se igra",
     "liveScore": "Runda {{round}} od {{max}}: {{us}} - {{them}}",
@@ -1755,6 +1757,8 @@
     "promoted": "{{clan}} ide gore u ligu {{league}}, uz ${{prize}} nagrade.",
     "relegated": "{{clan}} ispada u ligu {{league}}. Niko o tome ne priča. Svi o tome pričaju.",
     "stayed": "{{clan}} ostaje u ligi {{league}} još jednu sezonu.",
+    "cantEnter": "{{clan}} nisu mogli da plate kotizaciju od ${{entry}} za {{league}} (u fondu je bilo ${{fund}}) i sezonu počinju u {{instead}}.",
+    "comebackLocal": "{{sponsor}} podržava {{clan}} do kraja sezone.",
     "mapsChanged": "{{year}}: menja se pul mapa u ligama. Ulaze: {{came}}. Izlaze: {{went}}.",
     "lastYear": "{{year}}: svi kažu da je ovo poslednja velika godina. Iskoristi je.",
     "past": {
@@ -2066,7 +2070,7 @@
       "dontSend": "Ne šalji ništa",
       "waitSent": "Demo je kod admina. Nema više šta da se radi.",
       "waitNotSent": "Demo nije poslat. Admini odlučuju bez njega.",
-      "nobodyCheats": "{{name}} je bot kao svi u tvom klanu: u modu Career niko ne čituje. Šta admini odluče zavisi od dokaza koji daš i od tvoje reputacije.",
+      "nobodyCheats": "{{name}} je bot kao svi u tvom klanu: u modu Career niko ne čituje. Šta admini odluče zavisi od dokaza koji daš, i malo od tvoje reputacije i sponzora.",
       "pm": "privatna poruka",
       "locker": "Svlačionica",
       "toThread": "Pročitaj temu na forumu",
@@ -2074,7 +2078,7 @@
       "can": {
         "cleared": "Sa demoom. Optužba se vraća njima: {{by}} dobijaju opomenu, a ti dobijaš reputaciju.",
         "notProven": "Demo nije poslat. Lažna optužba ti i dalje pomaže: ljudi staju na tvoju stranu.",
-        "guilty": "Samo ako je igrač iz „Napravi igrača“ daleko iznad lige, a dokaz nije poslat. Ban za tog igrača."
+        "guilty": "Samo ako je igrač iz „Napravi igrača“ daleko iznad lige, a dokaz nije poslat, a ni tada ne uvek: kod tebe sada {{pct}} od 100. Dobra reputacija i sponzor to smanjuju. Ban za tog igrača."
       },
       "delta": {
         "cleared": "Ako je čisto: +8 reputacije. Sponzori i partneri za scrim to primećuju.",
@@ -2142,6 +2146,7 @@
         "claim": "Tema o optužbi za čitovanje",
         "rep": "Tvoja reputacija: {{word}}",
         "final": "Finale",
+        "lan": "LAN: ljudi su došli da gledaju",
         "close": "Tesan meč"
       },
       "after": "Posle meča",
@@ -2289,6 +2294,7 @@
     },
     "start": "Započni sledeću sezonu",
     "starting": "Pokretanje sezone…",
+    "cantEnter": "Ulaz u {{league}} košta ${{entry}}, a fond će na prelazu sezone sa nagradom imati ${{fund}}: nije dovoljno, pa sledeće sezone igraš u {{division}}.",
     "started": "Nova sezona. Isti klan, novi kalendar.",
     "history": "Odigrane sezone",
     "line": "{{season}} {{year}}, {{league}}: {{place}}. mesto od 8, {{won}}-{{lost}}, {{ended}}.",
@@ -2319,11 +2325,15 @@
       "headsets": "Sponzor: brend slušalica",
       "hardware": "Sponzor: brend kompjuterske opreme"
     },
-    "sponsorText": "Plaća ${{pays}} sedmično. Hoće rezultate.",
+    "sponsorText": "Sada plaća ${{pays}} sedmično: {{pct}}% od svojih ${{base}}, prema tvoje poslednje četiri ligaške utakmice ({{wins}}-{{losses}}) i tvojoj reputaciji.",
+    "sponsorRisk": "Ligaški porazi zaredom: {{run}}. Još jedan i sponzor odlazi do kraja sezone (bolja reputacija ti daje više poraza pre toga).",
+    "sponsorGoneText": "Tvoj sponzor je otišao posle niza ligaških poraza. Pobedi {{need}} ligaške utakmice zaredom (zasad {{run}}) i lokalni sponzor će te podržati do kraja sezone za pola iznosa; sponzor divizije ponovo potpisuje sledeće sezone.",
+    "comebackText": "te posle povratka podržava do kraja sezone: ${{pays}} nedeljno, pola onoga što je plaćao sponzor divizije.",
     "lastWeek": "Prošle sedmice",
     "chipIn": "Članovi koji su ubacili pare: {{count}}",
     "drift": "Sitniš i male donacije",
     "sponsor": "{{who}}",
+    "sponsorGone": "{{who}} (otišao)",
     "server": "Server",
     "vent": "Vent",
     "no_server": "Ove sedmice nema servera",
@@ -2731,7 +2741,7 @@
     "goals": {
       "win": {
         "label": "Top tim.",
-        "text": "Očekivanja: osvoji ligu."
+        "text": "Očekivanja: osvoji plej-of."
       },
       "playoffs": {
         "label": "Sredina tabele.",
@@ -3471,7 +3481,7 @@
     },
     "open": {
       "word": "Open",
-      "text": "Open je najniža liga. Osvoji svoju diviziju da ideš gore: Open, Main, Premier, Invite."
+      "text": "Open je najniža liga. Osvoji plej-of svoje lige da ideš gore (prvo mesto na tabeli nije dovoljno): Open, Main, Premier, Invite."
     },
     "roster": {
       "word": "zaključavanje sastava",
@@ -3847,13 +3857,14 @@
       "lasts_other": "Ovim tempom traje još oko {{count}} sedmica.",
       "grows": "Ovim tempom raste svake sedmice.",
       "paysFor": "Šta plaća",
-      "server": "<0>Tvoj server</0> (${{cost}} sedmično): domaći mečevi i <1>scrimovi</1> na tvom serveru, nizak ping. Bez njega igraš na njihovom.",
-      "vent": "<0>Vent</0> (${{cost}} sedmično): bez njega se callovi kucaju i timska igra malo pada.",
-      "entry": "<0>Kotizacija lige</0> od Premier divizije naviše (taksa za sezonu).",
+      "server": "<0>Tvoj server</0> (${{cost}} sedmično): klanov server za domaće mečeve i <1>scrimove</1>. Bez njega igraš na njihovom, a tvoj najagresivniji igrač iz prve postave je malo nezadovoljniji zbog pinga (moral −1 svake sedmice).",
+      "vent": "<0>Vent</0> (${{cost}} sedmično): bez njega klan kuca callove i svaki igrač iz prve postave je malo nezadovoljniji (moral −1 svake sedmice).",
+      "entry": "<0>Kotizacija lige</0> od Premiera naviše (naknada po sezoni, plaća se na prelazu sezone; fond koji ne može da je plati igra diviziju niže).",
+      "entryAhead": "Ostanak u ovoj diviziji košta ${{entry}} kotizacije sledeće sezone, plaća se na prelazu sezone (nagradni novac se računa). Fond ima ${{fund}}: ako tada ne bude dovoljno, igraš diviziju niže.",
       "lan": "<0>Putovanja na LAN</0>: let i kotizacija za {{worldLan}} (oko ${{cost}}). Nema para, nema puta.",
       "keep": "Zadrži",
       "moreFrom": "Odakle dolazi još",
-      "moreText": "Nagrade iz plej-ofa i sa LAN-ova, i sponzor kad se popneš (prvo LAN kafe, pa brend slušalica). Sponzori žele rezultate.",
+      "moreText": "Nagrade iz plej-ofa i sa LAN-ova, i sponzor kad se popneš (prvo LAN kafe, pa brend slušalica, pa brend hardvera). Sponzori žele rezultate: pobede i dobra reputacija podižu nedeljnu isplatu, porazi je spuštaju, a dug niz poraza može da te košta sponzora (ne na Relaxed).",
       "brokeFix": "Izlazi: pobeđuj (više članova ubacuje pare kad su zadovoljni), troši manje, ili ukini Vent ili server ispod, što obara moral.",
       "zero": "Kad kasa ne može da plati server ili Vent koje držiš, ta sedmica prolazi bez njih. Na Hardcore nivou računi se plaćaju prvi, iz onoga što je u kasi, pre nego što iko ubaci pare, a previše neplaćenih sedmica u jednoj sezoni gasi klan: upozorenje ih broji.",
       "close": "Zatvori"
@@ -3949,6 +3960,8 @@
     "bench": "Klupa",
     "benchEmpty": "Prazna. Niko se ne zagreva.",
     "benchLine": "{{pos}}, {{form}}",
+    "benchRule": "Klupa iscrpljuje igrača: svaka druga utakmica zaredom na klupi košta 1 morala. Ako je sam tražio, odsutan je ili ima ban, ne računa se, a igranje vraća brojanje na početak.",
+    "banned": "Ban do kraja sezone {{season}} (optužba za varanje)",
     "form": {
       "hot": "u naletu",
       "steady": "stabilno",
@@ -6117,7 +6130,9 @@
     "needsLocker_one": "{{count}} čeka tvoj odgovor u Svlačionici",
     "needsLocker_few": "{{count}} čekaju tvoj odgovor u Svlačionici",
     "needsLocker_other": "{{count}} čeka tvoj odgovor u Svlačionici",
-    "needsLockerWhy": "{{names}}. Sledeće veče kreće tek kad dobiju odgovor.",
+    "needsLockerWhy": "{{names}}. Ako ostane bez odgovora, svako uzima podrazumevani izbor kad počne sledeće veče.",
+    "needsHold": "Pitanje od {{name}} zadržava sledeće veče",
+    "needsHoldWhy": "Nijedno veče ne kreće dok ne odgovoriš. Ostala pitanja uzimaju podrazumevani izbor.",
     "answerGo": "Odgovori",
     "needsTryouts_one": "Potpiši još {{count}} igrača u kartici „Probe“",
     "needsTryouts_few": "Potpiši još {{count}} igrača u kartici „Probe“",
@@ -6277,7 +6292,7 @@
   },
   "help": {
     "sub": "Vodič za prvu sedmicu, šta šta znači i gde se šta nalazi.",
-    "guideText": "Šest kratkih koraka koje ionako radiš: upoznaj klan, odgovori u Svlačionici, pripremi se, igraj, pročitaj rezultat, tvoje prvo veče meča.",
+    "guideText": "Sedam kratkih koraka koje ionako radiš: upoznaj klan, odgovori u Svlačionici, pripremi se, igraj, pročitaj rezultat, opet odgovori u Svlačionici, tvoje prvo veče meča.",
     "guideAgain": "Ponovo prikaži vodič za prvu sedmicu",
     "guideBack": "Vodič je vraćen, na svakoj stranici moda Career do tvoje prve večeri meča.",
     "whereTitle": "Gde je šta",

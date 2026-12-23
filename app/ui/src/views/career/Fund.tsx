@@ -17,6 +17,13 @@ export function sponsorName(who: string): string {
   return hasText(`career:money.sponsors.${who}`) ? tr(`career:money.sponsors.${who}`) : hasText(`career:moreSite.sponsor.${who}`) ? tr(`career:moreSite.sponsor.${who}`) : who;
 }
 
+/** A local sponsor's name in one of the page's styles (`group`: moreSite.b88, moreLeague.hltv.sponsors,
+ *  morePeople.cab.sponsors ...): an older key (rep.rs LOCAL_SPONSORS) by its text there, else the
+ *  regional name as written (rep.rs local_names, a proper name; `caps` for the banner style) */
+export function localName(group: string, who: string, caps = false): string {
+  return hasText(`career:${group}.${who}`) ? tr(`career:${group}.${who}`) : caps ? who.toLocaleUpperCase() : who;
+}
+
 export default function Fund({ view, setView, onClose, intro }: { view: View; setView: (v: View) => void; onClose?: () => void; /** as a page: a line under the title */ intro?: string }) {
   const { t } = useT("career");
   const toast = useToast();
@@ -115,8 +122,23 @@ export default function Fund({ view, setView, onClose, intro }: { view: View; se
 
       <h3>{t("rooms.fund.moreFrom")}</h3>
       <p className="rooms-small">{t("rooms.fund.moreText")}</p>
-      {m.sponsor && <p className="rooms-small"><b>{sponsorName(m.sponsor.who)}</b> {t("money.sponsorText", { pays: m.sponsor.pays })}</p>}
+      {/* (the sponsor wants results: what it pays now and why, and how close a losing run is to losing it; money.rs) */}
+      {m.sponsor && (
+        <p className="rooms-small" data-sponsor-pct={m.sponsor.pct}>
+          <b>{sponsorName(m.sponsor.who)}</b> {t("money.sponsorText", { pays: m.sponsor.pays, pct: m.sponsor.pct ?? 100, base: m.sponsor.base ?? m.sponsor.pays, wins: m.sponsor.wins ?? 0, losses: m.sponsor.losses ?? 0 })}
+        </p>
+      )}
+      {m.sponsor?.atRisk && <p className="rooms-small rooms-warn" data-sponsor-risk>{t("money.sponsorRisk", { run: m.sponsor.run ?? 0 })}</p>}
+      {/* (pulled out; three league wins in a row bring a local one for the rest of the season: money.rs comeback) */}
+      {m.sponsorGone && !m.sponsorGone.comeback && <p className="rooms-small rooms-warn" data-sponsor-gone>{t("money.sponsorGoneText", { need: m.sponsorGone.winsNeeded ?? 3, run: m.sponsorGone.winRun ?? 0 })}</p>}
+      {m.sponsorGone?.comeback && (
+        <p className="rooms-small" data-sponsor-comeback>
+          <b>{sponsorName(m.sponsorGone.comeback.who)}</b> {t("money.comebackText", { pays: m.sponsorGone.comeback.pays })}
+        </p>
+      )}
       <p className="rooms-small rooms-warn">{t("rooms.fund.zero")}</p>
+      {/* (staying in Premier or Invite costs an entry fee at the season's turn: short of it, a division lower; ladder.rs entering) */}
+      {(view.ladder?.stayEntry ?? 0) > c.fund && !c.league?.ended && <p className="rooms-small rooms-warn" data-entry-ahead>{t("rooms.fund.entryAhead", { entry: view.ladder!.stayEntry!, fund: c.fund })}</p>}
     </section>
   );
 }

@@ -422,6 +422,8 @@
     "playNoteCoach": "Olet valmentaja: ”Katso” vie sinut pelin sivustalle callaamaan; ”Anna bottien pelata” pelauttaa sen piilopalvelimella.",
     "waitingAnswers_one": "Pukukopissa {{count}} ihminen odottaa ensin vastausta.",
     "waitingAnswers_other": "Pukukopissa {{count}} ihmistä odottaa ensin vastausta.",
+    "holdsWho": "Pelaajan {{name}} kysymys Pukukopissa pidättää illan: vastaa siihen ensin.",
+    "defaultsNote": "Pukukopin vastaamattomat kysymykset saavat oletusvastauksen, kun ilta alkaa.",
     "toLocker": "Avaa Pukukoppi",
     "playing": "Pelataan nyt",
     "liveScore": "Kierros {{round}}/{{max}}: {{us}} - {{them}}",
@@ -1743,6 +1745,8 @@
     "promoted": "{{clan}} nousee liigaan {{league}}, palkintorahaa {{prize}} $.",
     "relegated": "{{clan}} putoaa liigaan {{league}}. Kukaan ei puhu siitä. Kaikki puhuvat siitä.",
     "stayed": "{{clan}} pysyy liigassa {{league}} vielä kauden.",
+    "cantEnter": "{{clan}} ei pystynyt maksamaan {{league}}-sarjan {{entry}} $:n osallistumismaksua (kassassa oli {{fund}} $) ja aloittaa kauden {{instead}}-sarjassa.",
+    "comebackLocal": "{{sponsor}} tukee {{clan}}-klaania kauden loppuun.",
     "mapsChanged": "{{year}}: liigojen karttapooli muuttuu. Sisään: {{came}}. Ulos: {{went}}.",
     "lastYear": "{{year}}: kaikki sanovat, että tämä on viimeinen iso vuosi. Ota siitä kaikki irti.",
     "past": {
@@ -2050,7 +2054,7 @@
       "dontSend": "Älä lähetä mitään",
       "waitSent": "Demo on adminien käsissä. Muuta ei tarvitse tehdä.",
       "waitNotSent": "Demoa ei lähetetty. Adminit päättävät ilman sitä.",
-      "nobodyCheats": "{{name}} on botti kuten kaikki klaanissasi: Career-tilassa kukaan ei cheattaa. Adminien päätös riippuu antamistasi todisteista ja maineestasi.",
+      "nobodyCheats": "{{name}} on botti kuten kaikki klaanissasi: Career-tilassa kukaan ei cheattaa. Adminien päätös riippuu antamistasi todisteista ja vähän maineestasi ja sponsoristasi.",
       "pm": "yksityisviesti",
       "locker": "Pukukoppi",
       "toThread": "Lue foorumiketju",
@@ -2058,7 +2062,7 @@
       "can": {
         "cleared": "Demon kanssa. Syytös kääntyy syyttäjää vastaan: {{by}} saa varoituksen, ja maineesi kasvaa.",
         "notProven": "Demoa ei lähetetty. Väärä syytös auttaa silti sinua: ihmiset asettuvat puolellesi.",
-        "guilty": "Vain jos oma pelaaja on selvästi liigan tason yläpuolella eikä todisteita lähetetty. Bänni sille pelaajalle."
+        "guilty": "Vain jos oma pelaaja on selvästi liigan tason yläpuolella eikä todisteita lähetetty, eikä silloinkaan aina: sinulla nyt {{pct}}/100. Hyvä maine ja sponsori pienentävät sitä. Bänni sille pelaajalle."
       },
       "delta": {
         "cleared": "Jos vapautetaan: maine +8. Sponsorit ja scrimikumppanit huomaavat.",
@@ -2126,6 +2130,7 @@
         "claim": "Cheattisyytösketju",
         "rep": "Maineesi: {{word}}",
         "final": "Finaali",
+        "lan": "LAN: väki tuli katsomaan",
         "close": "Tiukka peli"
       },
       "after": "Ottelun jälkeen",
@@ -2272,6 +2277,7 @@
     },
     "start": "Aloita seuraava kausi",
     "starting": "Aloitetaan kautta…",
+    "cantEnter": "{{league}} maksaa {{entry}} $ osallistua, ja kassassa on kauden vaihtuessa palkinnon kanssa {{fund}} $: se ei riitä, joten ensi kaudella pelaat {{division}}-sarjassa.",
     "started": "Uusi kausi. Sama klaani, uusi kalenteri.",
     "history": "Pelatut kaudet",
     "line": "{{season}} {{year}}, {{league}}: {{place}}. sija kahdeksasta, {{won}}-{{lost}}, {{ended}}.",
@@ -2302,11 +2308,15 @@
       "headsets": "Sponsori: kuulokemerkki",
       "hardware": "Sponsori: tietokonemerkki"
     },
-    "sponsorText": "Maksaa {{pays}} $ viikossa. Haluaa tuloksia.",
+    "sponsorText": "Maksaa nyt {{pays}} $ viikossa: {{pct}} % sen {{base}} $:sta, viimeisten neljän liigaottelusi ({{wins}}-{{losses}}) ja maineesi mukaan.",
+    "sponsorRisk": "Liigatappioita putkeen: {{run}}. Vielä yksi, ja sponsori vetäytyy kauden loppuun (parempi maine antaa ennen sitä enemmän tappioita).",
+    "sponsorGoneText": "Sponsorisi vetäytyi liigatappioputken jälkeen. Voita {{need}} liigaottelua putkeen (tähän mennessä {{run}}), niin paikallinen sponsori tukee teitä kauden loppuun puolella summalla; divisioonan sponsori allekirjoittaa taas ensi kaudella.",
+    "comebackText": "tukee teitä paluun jälkeen kauden loppuun: {{pays}} $ viikossa, puolet divisioonan sponsorin maksusta.",
     "lastWeek": "Viime viikko",
     "chipIn": "Kassaan maksaneita jäseniä: {{count}}",
     "drift": "Pikkurahaa ja pieniä lahjoituksia",
     "sponsor": "{{who}}",
+    "sponsorGone": "{{who}} (vetäytyi)",
     "server": "Palvelin",
     "vent": "Vent",
     "no_server": "Ei palvelinta tällä viikolla",
@@ -2708,7 +2718,7 @@
     "goals": {
       "win": {
         "label": "Kärkijoukkue.",
-        "text": "Odotukset: voita liiga."
+        "text": "Odotukset: voita pudotuspelit."
       },
       "playoffs": {
         "label": "Sarjataulukon keskikastia.",
@@ -3432,7 +3442,7 @@
     },
     "open": {
       "word": "Open",
-      "text": "Open on alin liiga. Voita divisioonasi, niin nouset ylöspäin: Open, Main, Premier, Invite."
+      "text": "Open on alin liiga. Voita liigasi pudotuspelit, niin nouset ylöspäin (sarjataulukon kärki ei riitä): Open, Main, Premier, Invite."
     },
     "roster": {
       "word": "kokoonpanolukko",
@@ -3800,13 +3810,14 @@
       "lasts_other": "Tällä tahdilla rahat riittävät noin {{count}} viikkoa.",
       "grows": "Tällä tahdilla kassa kasvaa joka viikko.",
       "paysFor": "Mihin sillä maksetaan",
-      "server": "<0>Oma palvelin</0> (${{cost}} viikossa): kotiottelut ja <1>scrimit</1> omalla palvelimella, matala ping. Ilman sitä pelaatte heidän palvelimellaan.",
-      "vent": "<0>Vent</0> (${{cost}} viikossa): ilman sitä callit kirjoitetaan ja tiimipeli heikkenee hieman.",
-      "entry": "<0>Liigamaksu</0> Premier-divisioonasta ylöspäin (kausimaksu).",
+      "server": "<0>Oma palvelin</0> (${{cost}} viikossa): klaanin oma palvelin kotiotteluihin ja <1>scrimeihin</1>. Ilman sitä pelaatte heidän palvelimellaan, ja aggressiivisin avauspelaajasi on pingin takia vähän tyytymättömämpi (moraali −1 joka viikko).",
+      "vent": "<0>Vent</0> (${{cost}} viikossa): ilman sitä klaani kirjoittaa callinsa, ja jokainen avauspelaaja on vähän tyytymättömämpi (moraali −1 joka viikko).",
+      "entry": "<0>Liigan osallistumismaksu</0> Premieristä ylöspäin (kauden maksu, maksetaan kauden vaihtuessa; kassa, joka ei pysty sitä maksamaan, pelaa divisioonaa alempana).",
+      "entryAhead": "Tässä divisioonassa pysyminen maksaa ensi kaudella {{entry}} $ osallistumismaksun, joka maksetaan kauden vaihtuessa (palkintorahat lasketaan). Kassassa on {{fund}} $: jos se ei silloin riitä, pelaat divisioonaa alempana.",
       "lan": "<0>LAN-matkat</0>: LAN-turnauksen {{worldLan}} lento ja osallistumismaksu (noin ${{cost}}). Ei rahaa, ei matkaa.",
       "keep": "Pidä",
       "moreFrom": "Mistä tulee lisää",
-      "moreText": "Palkintorahat pudotuspeleistä ja LANeista sekä sponsori, kun nouset ylemmäs (ensin LAN-kahvila, sitten kuulokemerkki). Sponsorit haluavat tuloksia.",
+      "moreText": "Palkintorahat pudotuspeleistä ja LANeista sekä sponsori, kun nouset ylemmäs (ensin LAN-kahvila, sitten kuulokemerkki, sitten laitemerkki). Sponsorit haluavat tuloksia: voitot ja hyvä maine nostavat viikkomaksua, tappiot laskevat sitä, ja pitkä tappioputki voi viedä sponsorin (ei Relaxed-tasolla).",
       "brokeFix": "Keinot ulos: voita (tyytyväisinä useampi laittaa rahaa kassaan), kuluta vähemmän tai luovu alempana Ventistä tai palvelimesta, mikä laskee moraalia.",
       "zero": "Kun kassa ei riitä pitämäsi palvelimen tai Ventin maksamiseen, sinä viikkona ollaan ilman niitä. Hardcoressa laskut maksetaan ensin kassassa olevista rahoista, ennen kuin kukaan laittaa rahaa kassaan, ja liian monta maksamatonta viikkoa samalla kaudella lopettaa klaanin: varoitus laskee ne.",
       "close": "Sulje"
@@ -3900,6 +3911,8 @@
     "bench": "Vaihtopenkki",
     "benchEmpty": "Tyhjä. Kukaan ei lämmittele.",
     "benchLine": "{{pos}}, {{form}}",
+    "benchRule": "Penkillä istuminen kuluttaa: joka toinen peräkkäinen ottelu penkillä vie 1 moraalia. Jos hän itse pyysi, on poissa tai bännissä, se ei lasketa, ja pelaaminen aloittaa laskun alusta.",
+    "banned": "Bännissä {{season}} loppuun (huijaussyytös)",
     "form": {
       "hot": "liekeissä",
       "steady": "tasainen",
@@ -6046,7 +6059,9 @@
     "needsNone": "Juuri nyt ei ole mitään hoidettavaa.",
     "needsLocker_one": "{{count}} odottaa vastaustasi pukukopissa",
     "needsLocker_other": "{{count}} odottaa vastaustasi pukukopissa",
-    "needsLockerWhy": "{{names}}. Seuraava ilta alkaa, kun he ovat saaneet vastauksen.",
+    "needsLockerWhy": "{{names}}. Vastaamatta jäänyt kysymys saa oletusvastauksen, kun seuraava ilta alkaa.",
+    "needsHold": "Pelaajan {{name}} kysymys pidättää seuraavan illan",
+    "needsHoldWhy": "Mikään ilta ei ala ennen kuin vastaat. Muut kysymykset saavat oletusvastauksen.",
     "answerGo": "Vastaa",
     "needsTryouts_one": "Värvää vielä {{count}} pelaaja Tryouteissa",
     "needsTryouts_other": "Värvää vielä {{count}} pelaajaa Tryouteissa",
@@ -6198,7 +6213,7 @@
   },
   "help": {
     "sub": "Ensimmäisen viikon opas, mitä mikin tarkoittaa ja mistä löydät mitäkin.",
-    "guideText": "Kuusi lyhyttä vaihetta, jotka teet joka tapauksessa: tapaa klaani, vastaa pukukopissa, valmistaudu, pelaa, lue tulos ja ensimmäinen otteluiltasi.",
+    "guideText": "Seitsemän lyhyttä vaihetta, jotka teet joka tapauksessa: tapaa klaani, vastaa pukukopissa, valmistaudu, pelaa, lue tulos, vastaa taas pukukopissa ja ensimmäinen otteluiltasi.",
     "guideAgain": "Näytä ensimmäisen viikon opas uudelleen",
     "guideBack": "Opas on taas näkyvissä jokaisella Career-sivulla ensimmäiseen otteluiltaasi asti.",
     "whereTitle": "Mistä löydät mitäkin",

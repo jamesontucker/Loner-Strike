@@ -4,13 +4,14 @@
 //!   demo nudge it up; a claim left unanswered or a false claim of yours nudges it down. Words:
 //!   shady, unknown, respected, famous.
 //! - **Viewers** for a match, cup or LAN night: the division's base crowd plus what makes it big
-//!   (a derby or grudge, the top two meeting, a claim thread, your reputation, a final, a Sunday),
+//!   (a derby or grudge, the top two meeting, a claim thread, your reputation, a final: the
+//!   league's, a cup's or the LAN's, `is_final`; a LAN night),
 //!   each part shown on the page; a close game adds a little. Kept on the night (extra "viewers").
 //! - **Crowds build reputation** (1,000+: +3, +5 with a win) **and draw sponsors**: a local
 //!   sponsor offers its patch and a few dollars a week to a clan below Main once its season's
 //!   crowds average 800+ (a one-click offer, accepted by default).
 //!
-//! State: career extra "rep", "localSponsor" {who, pays}.
+//! State: career extra "rep", "localSponsor" {who: a regional name (local_name), pays}.
 
 use super::save::{Career, Night, Outcome};
 use serde_json::{json, Value};
@@ -20,6 +21,90 @@ pub const BIG_CROWD: u32 = 1000;
 pub const SPONSOR_AVG: u32 = 800;
 pub const LOCAL_PAYS: i32 = 6;
 pub const LOCAL_SPONSORS: &[&str] = &["pixelCorner", "byteBarn", "cornerCafe"];
+
+/// Local sponsors by the clan's home country (a crowd's offer below Main, a comeback after the
+/// division's pulled out: money.rs): small 2004 businesses in the country's own words, fictional.
+/// Proper names: every locale shows them as written (docs/i18n-context/career-names.md)
+pub fn local_names(country: &str) -> &'static [&'static str] {
+    match country {
+        "us" => &["Frag Zone LAN Center", "Byte Shack Computers", "Main Street Pizza", "Joe's Game Exchange", "NetRunner Internet Cafe", "Pixel Pit LAN Arena", "Midwest Dial-Up & DSL", "Gamer's Den Arcade", "Ace PC Repair", "Tony's Pizzeria"],
+        "ca" => &["Maple Leaf LAN", "Northern Byte Computers", "Le Cyber Café Montréal", "Polar Pizza", "Great Lakes Netcom", "Frost Zone LAN Centre", "Timberline PC Repair", "Loonie Game Exchange"],
+        "uk" => &["The Byte Café Leeds", "Frag Hut LAN Centre", "Dave's PC Bits", "Northern Dial Broadband", "Pixel Palace Arcade", "Mancunian Net Café", "Gamers Corner Croydon", "Chip Shop Computers", "Tony's Kebab House"],
+        "de" => &["Netzwerk Café Kiel", "LAN-Höhle Dortmund", "Pixelwerk Computer", "Bit & Byte Elektronik", "Pizzeria Da Mario Köln", "Spieleladen Kroll", "DSL Nord Online", "Zockerbude Leipzig", "PC-Doktor Hoffmann"],
+        "fr" => &["Cyber Café Le Pixel", "La Taverne du Geek", "Micro Boutique Lyon", "Pizza Napoli Marseille", "Réseau Ouest ADSL", "Salle LAN Le Bunker", "Le Comptoir du Jeu", "Info Plus Lille"],
+        "nl" => &["Netcafé De Pixel", "LAN-Kelder Utrecht", "Computerwinkel Bakker", "Pizzeria Bella Rotterdam", "Kabelnet Oost", "Spellenhuis Groningen", "Bitshop Eindhoven", "Gamecafé De Bunker"],
+        "se" => &["Nätcafé Pixeln", "LAN-Källaren Göteborg", "Datorbutiken i Umeå", "Pizzeria Bella Malmö", "Bredband Norr", "Spelhörnan Uppsala", "Bit & Byte Data", "Spelhallen Kungen"],
+        "fi" => &["Nettikahvila Pikseli", "LAN-Kellari Tampere", "Tietokoneliike Virtanen", "Pizzeria Napoli Oulu", "Kaapelinetti Itä", "Pelikauppa Lahti", "Bittiboksi", "Pelisali Turku"],
+        "dk" => &["Netcafé Pixlen", "LAN-Kælderen Aarhus", "Computerbutikken Odense", "Pizzeria Bella Aalborg", "Bredbånd Nord", "Spilhjørnet København", "Bit & Byte Data", "Spillehal Vesterbro"],
+        "es" => &["Cibercafé El Píxel", "Sala LAN La Cueva", "Informática Martínez", "Pizzería Napoli Valencia", "ADSL Norte", "Tienda de Juegos Bilbao", "Bits y Bytes Sevilla", "Ciber Zona Madrid"],
+        "br" => &["Lan House Pixel", "Lan House do Zé", "Info Center Campinas", "Pizzaria Bella Napoli", "Discada Sul Internet", "Games & Cia Curitiba", "Micro Byte Informática", "Cyber Point Recife"],
+        "ar" => &["Cyber El Rincón", "Ciber Zona Rosario", "Computación Pérez", "Pizzería La Esquina", "Locutorio y Cyber Ramos", "Videojuegos El Palacio", "Banda Ancha del Plata", "Cyber Mate Palermo"],
+        "cl" => &["Cíber Valparaíso", "Cyber La Picada", "Computación Muñoz", "Pizzería Los Andes", "Banda Ancha Andina", "Juegos El Portal", "Cyber Zona Ñuñoa", "Servicio Técnico Rojas"],
+        "pl" => &["Kafejka Piksel", "Klub LAN Piwnica", "Sklep Komputerowy Bajt", "Pizzeria Napoli Kraków", "Osiedlowa Sieć Net", "Gry i Konsole Łódź", "Serwis PC Kowalski", "Kafejka Internetowa Orbita"],
+        "ru" => &["Компьютерный клуб «Орбита»", "Клуб «Бункер»", "Компьютерный салон «Байт»", "Пиццерия «Неаполь»", "Домашняя сеть «Квартал»", "Магазин «Мир игр»", "Интернет-кафе «Пиксель»", "Ремонт ПК «Мастер»"],
+        "ua" => &["Комп'ютерний клуб «Орбіта»", "Клуб «Підвал»", "Комп'ютерний салон «Байт»", "Піцерія «Неаполь»", "Домашня мережа «Квартал»", "Магазин «Світ ігор»", "Інтернет-кафе «Піксель»", "Сервіс ПК «Майстер»"],
+        "kr" => &["PC방 별빛", "PC방 은하수", "PC방 번개", "용산 대박컴퓨터", "치킨나라", "하나 게임랜드", "피자 마을", "PC방 스타존"],
+        "cn" => &["星光网吧", "极速网吧", "飞龙网吧", "大鹏电脑城", "老王拉面", "天天游戏城", "蓝天宽带", "小李装机"],
+        "jp" => &["ネットカフェ ピクセル", "まんが喫茶 ひまわり", "PCショップ ビット堂", "パーツ館 ぴこ", "ゲームショップ 星屋", "ピザハウス ナポリ", "サクラ回線", "ネットルーム 北斗"],
+        "za" => &["Joburg LAN Lounge", "Braai & Byte Cafe", "Cape Cyber Corner", "Durban PC Warehouse", "Highveld Dial-Up", "Gamers Kraal", "Mzansi Net Café", "Pretoria Pizza Palace"],
+        "tr" => &["Pixel İnternet Kafe", "Kral Net Cafe", "Bilgisayar Dünyası Ankara", "Pizza Napoli Kadıköy", "Anadolu ADSL", "Oyun Evi İzmir", "Bit Bilgisayar", "Şimşek Net Cafe"],
+        "eg" => &["Cairo Cyber Corner", "سايبر الفراعنة", "Alexandria PC Center", "Pizza Roma Heliopolis", "Nile Dial-Up", "Game Zone Mohandessin", "Delta Computer Shop", "مقهى النيل للإنترنت"],
+        "au" => &["Bondi LAN Bunker", "Outback Bytes", "Brissy Net Cafe", "Dial-Up Down Under", "Fair Dinkum PCs", "Gamers HQ Parramatta", "Southern Cross Pizza", "Perth Cyber Lounge"],
+        "nz" => &["Kiwi LAN Den", "Aotearoa Net Cafe", "Wellington PC Shack", "Pavlova Pizza", "Southern Alps Broadband", "Gamezone Christchurch", "Kea Computers", "Auckland Cyber Lounge"],
+        _ => &[],
+    }
+}
+
+/// A local sponsor's name for this career and clan: from the clan's country, else its region's
+/// first country, else LOCAL_SPONSORS (older names, shown through the page's sponsor texts). The
+/// same career, clan and `key` always give the same one.
+pub fn local_name(c: &Career, key: &str) -> String {
+    let region = super::regions::home(c);
+    let pool = Some(local_names(&c.clan.region))
+        .filter(|p| !p.is_empty())
+        .or_else(|| super::regions::REGIONS.iter().find(|r| r.id == region).and_then(|r| r.countries.first()).map(|cc| local_names(cc)).filter(|p| !p.is_empty()))
+        .unwrap_or(LOCAL_SPONSORS);
+    let mut h: u32 = 2166136261;
+    for b in c.id.bytes().chain(c.clan.id.bytes()).chain(key.bytes()) {
+        h = (h ^ b as u32).wrapping_mul(16777619);
+    }
+    pool[h as usize % pool.len()].to_string()
+}
+
+/// The Latin-letter form of a regional name, for what's drawn with the bundled Latin fonts (the
+/// in-game LAN banners, feel/art.rs): same order as local_names; None where it's already Latin
+fn local_latin(country: &str) -> Option<&'static [&'static str]> {
+    Some(match country {
+        "ru" => &["Orbita Computer Club", "Bunker Club", "Bait Computer Salon", "Neapol Pizzeria", "Kvartal Home Network", "Mir Igr Games", "Piksel Internet Cafe", "Master PC Repair"],
+        "ua" => &["Orbita Computer Club", "Pidval Club", "Bait Computer Salon", "Neapol Pizzeria", "Kvartal Home Network", "Svit Igor Games", "Piksel Internet Cafe", "Maister PC Service"],
+        "kr" => &["Byeolbit PC Bang", "Eunhasu PC Bang", "Beongae PC Bang", "Yongsan Daebak Computer", "Chicken Nara", "Hana Game Land", "Pizza Maeul", "Star Zone PC Bang"],
+        "cn" => &["Xingguang Net Bar", "Jisu Net Bar", "Feilong Net Bar", "Dapeng Computer City", "Lao Wang Lamian", "Tiantian Game City", "Lantian Broadband", "Xiao Li PC Builds"],
+        "jp" => &["Net Cafe Pixel", "Manga Kissa Himawari", "PC Shop Bitto-do", "Parts-kan Piko", "Game Shop Hoshiya", "Pizza House Napoli", "Sakura Kaisen", "Net Room Hokuto"],
+        "eg" => &["Cairo Cyber Corner", "Cyber El Faraena", "Alexandria PC Center", "Pizza Roma Heliopolis", "Nile Dial-Up", "Game Zone Mohandessin", "Delta Computer Shop", "Nile Internet Cafe"],
+        _ => return None,
+    })
+}
+
+/// A local sponsor's name for an in-game banner: in Latin letters (the bundled fonts have no
+/// Cyrillic, Hangul, Han, kana or Arabic), else as local_display gives it
+pub fn banner_name(who: &str) -> String {
+    for cc in ["ru", "ua", "kr", "cn", "jp", "eg"] {
+        if let (Some(i), Some(latin)) = (local_names(cc).iter().position(|n| *n == who), local_latin(cc)) {
+            return latin[i].to_string();
+        }
+    }
+    local_display(who)
+}
+
+/// A local sponsor's name to write in a line: the older LOCAL_SPONSORS keys by their English name
+pub fn local_display(who: &str) -> String {
+    match who {
+        "pixelCorner" => "Pixel Corner LAN Cafe".into(),
+        "byteBarn" => "Byte Barn Hardware".into(),
+        "cornerCafe" => "The Corner Cafe".into(),
+        w => w.into(),
+    }
+}
 
 pub fn rep(c: &Career) -> i64 {
     c.extra.get("rep").and_then(|v| v.as_i64()).unwrap_or(START).clamp(0, 100)
@@ -60,6 +145,17 @@ fn base(div: &str) -> u32 {
     }
 }
 
+/// A final (review item 8: before, only a LAN night ever got the final's crowd, as nothing set
+/// extra "final"): the league's playoff final (night "final"), a weekend or regional cup's final
+/// (stage "final"), the World Cyber Gathering's final games ("lan_final_<game>"). Read from the
+/// night itself, so an older save's finals count too; extra "final" still marks one.
+pub fn is_final(n: &Night) -> bool {
+    n.extra.get("final").and_then(|v| v.as_bool()).unwrap_or(false)
+        || (n.kind == "match" && n.id == "final")
+        || (n.kind == super::cups::KIND && n.extra.get("stage").and_then(|v| v.as_str()) == Some("final"))
+        || (n.kind == "lan" && n.id.starts_with("lan_final_"))
+}
+
 /// Who'd watch a night, and why (parts as page keys and amounts). `o` adds the closeness bonus
 /// once the score is known.
 pub fn viewers(c: &Career, n: &Night, o: Option<&Outcome>) -> (u32, Vec<(String, u32)>) {
@@ -88,8 +184,12 @@ pub fn viewers(c: &Career, n: &Night, o: Option<&Outcome>) -> (u32, Vec<(String,
     if r >= 45 {
         parts.push(("rep".into(), (r as u32 - 30) * b / 60));
     }
-    if n.kind == "lan" || n.extra.get("final").and_then(|v| v.as_bool()).unwrap_or(false) {
+    // (a final draws the crowd: the league's, a cup's, the World Cyber Gathering's; any LAN night
+    // draws the same, as its own part)
+    if is_final(n) {
         parts.push(("final".into(), b * 2));
+    } else if n.kind == "lan" {
+        parts.push(("lan".into(), b * 2));
     }
     if n.kind == "cup" {
         parts[0].1 = b / 3;
@@ -142,7 +242,7 @@ pub fn local_sponsor(c: &Career) -> Option<String> {
 pub fn sponsor_answered(c: &mut Career, choice: usize) {
     c.extra.insert("sponsorAsked".into(), json!(c.week));
     if choice == 0 {
-        let who = LOCAL_SPONSORS[super::events::roll(c, "localSponsor") as usize % LOCAL_SPONSORS.len()];
+        let who = local_name(c, "localSponsor");
         c.extra.insert("localSponsor".into(), json!({"who": who, "pays": LOCAL_PAYS}));
         super::looks::sync_sponsor(c);
     }
@@ -172,6 +272,40 @@ pub fn view(c: &Career) -> Value {
 mod tests {
     use super::*;
 
+    /// Review item 8: the final's crowd for the league's and the cups' finals too (before: only LAN
+    /// nights, as nothing set extra "final"); a LAN night keeps its crowd as its own part
+    #[test]
+    fn a_final_draws_the_crowd() {
+        let mut c = crate::career::new_career("rep-final", "cstrike", 1);
+        c.league.as_mut().unwrap().level = "quick".into();
+        // the season played to its playoff final, as the calendar makes it
+        for _ in 0..12 {
+            let Some(n) = c.nights.iter().find(|n| n.state != "done" && n.kind == "match").cloned() else { break };
+            if n.id == "final" {
+                break;
+            }
+            let o = Outcome { score: [16, 5], how: "play".into(), ..Default::default() };
+            c.night_mut(&n.id).unwrap().state = "done".into();
+            super::super::season::after_my_night(&mut c, &n, &o);
+        }
+        let fin = c.night("final").expect("the league final's night").clone();
+        let b = base("open");
+        let has = |n: &Night, k: &str| viewers(&c, n, None).1.iter().any(|p| p.0 == k && p.1 == b * 2);
+        assert!(is_final(&fin) && has(&fin, "final"), "the league final");
+        let week = c.nights.iter().find(|n| n.id == "w1").unwrap().clone();
+        assert!(!is_final(&week) && !has(&week, "final"), "a league week isn't");
+        // a cup's final (regional or weekend: stage final), not its semi
+        let mut cup = Night { id: super::super::regions::NIGHT_FINAL.into(), kind: super::super::cups::KIND.into(), vs: fin.vs.clone(), ..Default::default() };
+        cup.extra.insert("stage".into(), json!("final"));
+        assert!(viewers(&c, &cup, None).1.iter().any(|p| p.0 == "final"));
+        cup.extra.insert("stage".into(), json!("semi"));
+        assert!(!viewers(&c, &cup, None).1.iter().any(|p| p.0 == "final"));
+        // the LAN: every night its crowd ("lan"), the final as a final
+        let lan = |id: &str| Night { id: id.into(), kind: "lan".into(), vs: fin.vs.clone(), ..Default::default() };
+        assert!(has(&lan("lan_g1"), "lan") && !has(&lan("lan_g1"), "final"));
+        assert!(has(&lan("lan_final_1"), "final") && !has(&lan("lan_final_1"), "lan"));
+    }
+
     #[test]
     fn crowds_grow_with_rivalry_and_build_reputation() {
         let mut c = crate::career::new_career("rep1", "cstrike", 1);
@@ -200,5 +334,59 @@ mod tests {
         assert_eq!(local_pay(&mut c).map(|x| x.1), Some(LOCAL_PAYS));
         assert_eq!(c.fund, f + LOCAL_PAYS);
         assert!(c.extra["looks"].to_string().contains("sponsor_patch"));
+    }
+
+    /// The owner's regional names: a local sponsor comes from the clan's country (Korea: a PC방,
+    /// Germany: a German shop), the same one every time for the same career and clan, the region's
+    /// first country when the clan's has none, the older three when nothing's known
+    #[test]
+    fn local_sponsors_are_regional_and_stable() {
+        let mut c = super::super::new_career("c-local", "cstrike", 1);
+        for cc in ["us", "ca", "uk", "de", "fr", "nl", "se", "fi", "dk", "es", "br", "ar", "cl", "pl", "ru", "ua", "kr", "cn", "jp", "za", "tr", "eg", "au", "nz"] {
+            let pool = local_names(cc);
+            assert!((8..=12).contains(&pool.len()), "{cc}: {}", pool.len());
+            c.clan.region = cc.into();
+            let who = local_name(&c, "localSponsor");
+            assert!(pool.contains(&who.as_str()), "{cc}: {who}");
+            assert_eq!(local_name(&c, "localSponsor"), who, "stable");
+            // (the week doesn't change it; the Career id and clan pick it)
+            c.week += 3;
+            assert_eq!(local_name(&c, "localSponsor"), who);
+        }
+        c.clan.region = "kr".into();
+        let kr = local_name(&c, "localSponsor");
+        assert!(local_names("kr").contains(&kr.as_str()));
+        // every region's own countries have names
+        for r in super::super::regions::REGIONS {
+            for cc in r.countries {
+                assert!(!local_names(cc).is_empty(), "{cc}");
+            }
+        }
+        // another career can draw another name; the same id the same one
+        let picks: std::collections::BTreeSet<String> = (0..20).map(|i| {
+            let mut o = super::super::new_career(&format!("c-local-{i}"), "cstrike", 1);
+            o.clan.region = "de".into();
+            local_name(&o, "localSponsor")
+        }).collect();
+        assert!(picks.len() > 1, "{picks:?}");
+        // a country with no list: the home region's first country, else the older three
+        c.clan.region = "zz".into();
+        super::super::regions::set_home(&mut c, "as");
+        assert!(local_names("kr").contains(&local_name(&c, "x").as_str()));
+        // the accepted offer stores the regional name; the patch and the banner show it
+        c.clan.region = "se".into();
+        sponsor_answered(&mut c, 0);
+        let who = local_sponsor(&c).unwrap();
+        assert!(local_names("se").contains(&who.as_str()), "{who}");
+        assert_eq!(local_display(&who), who);
+        assert_eq!(local_display("pixelCorner"), "Pixel Corner LAN Cafe");
+        // (the in-game banner: Latin letters, one for each name)
+        for cc in ["ru", "ua", "kr", "cn", "jp", "eg"] {
+            assert_eq!(local_latin(cc).map(|l| l.len()), Some(local_names(cc).len()), "{cc}");
+        }
+        assert_eq!(banner_name("PC방 별빛"), "Byeolbit PC Bang");
+        assert_eq!(banner_name("Netzwerk Café Kiel"), "Netzwerk Café Kiel");
+        assert!(local_names("de").iter().chain(local_names("tr")).chain(local_names("pl")).all(|n| n.chars().all(|ch| (ch as u32) < 0x250 || "«»".contains(ch))));
+        assert!(c.extra["looks"].to_string().contains(&who), "the patch names it");
     }
 }

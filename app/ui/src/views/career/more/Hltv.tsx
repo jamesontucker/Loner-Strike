@@ -2,6 +2,7 @@
 // crowd and why it's that big, the season's crowds, reputation and the local sponsor. The Week's
 // day card shows the same expected crowd (HltvLine).
 import { fmtDate, useT } from "../../../i18n";
+import { localName } from "../Fund";
 import { Crest } from "../art";
 import type { TabProps } from "../tabProps";
 import type { Night, View } from "../types";
@@ -117,11 +118,11 @@ export default function Hltv({ view, openTab }: TabProps) {
             ) : (
               <>{t("moreLeague.hltv.avgNone")} </>
             )}
-            {view.money?.sponsor ? t("moreLeague.hltv.realSponsor") : t("moreLeague.hltv.sponsorText", { division })}
+            {view.money?.sponsor ? t("moreLeague.hltv.realSponsor") : view.money?.sponsorGone ? t("money.sponsorGoneText", { need: view.money.sponsorGone.winsNeeded ?? 3, run: view.money.sponsorGone.winRun ?? 0 }) : t("moreLeague.hltv.sponsorText", { division })}
           </p>
-          {!view.money?.sponsor && (
+          {!view.money?.sponsor && !view.money?.sponsorGone && (
             <div className="lg-offer lg-mt8">
-              <b>{rep?.localSponsor ? t(`moreLeague.hltv.sponsors.${rep.localSponsor.who}`) : t("moreLeague.hltv.localName")}</b>
+              <b>{rep?.localSponsor ? localName("moreLeague.hltv.sponsors", rep.localSponsor.who) : t("moreLeague.hltv.localName")}</b>
               <span className="wk-sm">{rep?.localSponsor ? t("moreLeague.hltv.localHas", { pays: rep.localSponsor.pays }) : t("moreLeague.hltv.localWants", { pays: 6, n: num(rep?.sponsorAvg ?? 360) })}</span>
             </div>
           )}

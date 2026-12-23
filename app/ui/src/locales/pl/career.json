@@ -434,6 +434,8 @@
     "waitingAnswers_few": "{{count}} osoby w szatni czekają najpierw na odpowiedź.",
     "waitingAnswers_many": "{{count}} osób w szatni czeka najpierw na odpowiedź.",
     "waitingAnswers_other": "{{count}} osoby w szatni czeka najpierw na odpowiedź.",
+    "holdsWho": "Pytanie od {{name}} w Szatni wstrzymuje wieczór: najpierw na nie odpowiedz.",
+    "defaultsNote": "Pytania w Szatni bez odpowiedzi przyjmą odpowiedź domyślną, gdy zacznie się wieczór.",
     "toLocker": "Otwórz szatnię",
     "playing": "Trwa teraz",
     "liveScore": "Runda {{round}} z {{max}}: {{us}} - {{them}}",
@@ -1767,6 +1769,8 @@
     "promoted": "{{clan}} awansuje do {{league}} z nagrodą ${{prize}}.",
     "relegated": "{{clan}} spada do {{league}}. Nikt o tym nie mówi. Wszyscy o tym mówią.",
     "stayed": "{{clan}} zostaje w {{league}} na kolejny sezon.",
+    "cantEnter": "{{clan}} nie byli w stanie zapłacić ${{entry}} wpisowego do {{league}} (w funduszu było ${{fund}}) i zaczynają sezon w {{instead}}.",
+    "comebackLocal": "{{sponsor}} wspiera {{clan}} do końca sezonu.",
     "mapsChanged": "{{year}}: zmienia się pula map w ligach. Wchodzą: {{came}}. Wypadają: {{went}}.",
     "lastYear": "{{year}}: wszyscy mówią, że to ostatni wielki rok. Wykorzystaj go.",
     "past": {
@@ -2082,7 +2086,7 @@
       "dontSend": "Nie wysyłaj niczego",
       "waitSent": "Demo jest u adminów. Nic więcej do zrobienia.",
       "waitNotSent": "Nie wysłano dema. Admini zdecydują bez niego.",
-      "nobodyCheats": "{{name}} to bot, jak wszyscy w twoim klanie: w Career nikt nie cziteruje. Decyzja adminów zależy od dowodów, które dasz, i od twojej reputacji.",
+      "nobodyCheats": "{{name}} to bot, jak wszyscy w twoim klanie: w Career nikt nie cziteruje. Decyzja adminów zależy od dowodów, które dasz, i trochę od twojej reputacji i sponsora.",
       "pm": "prywatna wiadomość",
       "locker": "Szatnia",
       "toThread": "Przeczytaj wątek na forum",
@@ -2090,7 +2094,7 @@
       "can": {
         "cleared": "Z demem. Oskarżenie obraca się przeciwko nim: {{by}} dostają ostrzeżenie, a ty zyskujesz reputację.",
         "notProven": "Bez dema. Fałszywe oskarżenie i tak ci pomaga: ludzie stają po twojej stronie.",
-        "guilty": "Tylko gdy własny gracz jest daleko ponad poziomem ligi, a nie wysłano dowodu. Ban dla tego gracza."
+        "guilty": "Tylko gdy własny gracz jest daleko ponad poziomem ligi, a nie wysłano dowodu, i nawet wtedy nie zawsze: teraz u ciebie {{pct}} na 100. Dobra reputacja i sponsor to obniżają. Ban dla tego gracza."
       },
       "delta": {
         "cleared": "Przy uniewinnieniu: +8 reputacji. Sponsorzy i partnerzy do scrimów to zauważą.",
@@ -2158,6 +2162,7 @@
         "claim": "Wątek o oskarżeniu o cheaty",
         "rep": "Twoja reputacja: {{word}}",
         "final": "Finał",
+        "lan": "LAN: ludzie przyszli popatrzeć",
         "close": "Wyrównany mecz"
       },
       "after": "Po meczu",
@@ -2306,6 +2311,7 @@
     },
     "start": "Zacznij następny sezon",
     "starting": "Uruchamianie sezonu…",
+    "cantEnter": "Wpisowe do {{league}} to ${{entry}}, a fundusz na przełomie sezonów będzie miał ${{fund}} razem z nagrodą: za mało, więc w następnym sezonie grasz w {{division}}.",
     "started": "Nowy sezon. Ten sam klan, nowy kalendarz.",
     "history": "Rozegrane sezony",
     "line": "{{season}} {{year}}, {{league}}: {{place}}. miejsce na 8, {{won}}-{{lost}}, {{ended}}.",
@@ -2336,11 +2342,15 @@
       "headsets": "Sponsor: marka słuchawek",
       "hardware": "Sponsor: marka sprzętu komputerowego"
     },
-    "sponsorText": "Płaci ${{pays}} tygodniowo. Chce wyników.",
+    "sponsorText": "Teraz płaci ${{pays}} tygodniowo: {{pct}}% ze swoich ${{base}}, zależnie od twoich ostatnich czterech meczów ligowych ({{wins}}-{{losses}}) i reputacji.",
+    "sponsorRisk": "Porażki ligowe z rzędu: {{run}}. Jeszcze jedna i sponsor wycofa się do końca sezonu (lepsza reputacja daje ci wcześniej więcej porażek).",
+    "sponsorGoneText": "Twój sponsor wycofał się po serii porażek w lidze. Wygraj {{need}} mecze ligowe z rzędu (na razie {{run}}), a lokalny sponsor wesprze cię do końca sezonu za połowę stawki; sponsor dywizji znów podpisze umowę w następnym sezonie.",
+    "comebackText": "wspiera cię do końca sezonu po twoim powrocie: ${{pays}} tygodniowo, połowa tego, co płacił sponsor dywizji.",
     "lastWeek": "Zeszły tydzień",
     "chipIn": "Zrzutka członków: {{count}}",
     "drift": "Drobne i małe datki",
     "sponsor": "{{who}}",
+    "sponsorGone": "{{who}} (wycofał się)",
     "server": "Serwer",
     "vent": "Vent",
     "no_server": "W tym tygodniu bez serwera",
@@ -2754,7 +2764,7 @@
     "goals": {
       "win": {
         "label": "Czołówka.",
-        "text": "Oczekiwania: wygrać ligę."
+        "text": "Oczekiwania: wygrać play-offy."
       },
       "playoffs": {
         "label": "Środek tabeli.",
@@ -3510,7 +3520,7 @@
     },
     "open": {
       "word": "Open",
-      "text": "Open to najniższa liga. Wygraj swoją dywizję, żeby awansować: Open, Main, Premier, Invite."
+      "text": "Open to najniższa liga. Wygraj play-offy swojej ligi, żeby awansować (pierwsze miejsce w tabeli nie wystarczy): Open, Main, Premier, Invite."
     },
     "roster": {
       "word": "zamknięcie składów",
@@ -3894,13 +3904,14 @@
       "lasts_other": "W tym tempie starczy jeszcze na ok. {{count}} tygodnia.",
       "grows": "W tym tempie rośnie co tydzień.",
       "paysFor": "Na co idzie",
-      "server": "<0>Twój serwer</0> (${{cost}} tygodniowo): mecze domowe i <1>scrimy</1> na własnym serwerze, niski ping. Bez niego grasz na ich serwerze.",
-      "vent": "<0>Vent</0> (${{cost}} tygodniowo): bez niego calle się wpisuje, a gra zespołowa trochę spada.",
-      "entry": "<0>Wpisowe do ligi</0> od Premier w górę (opłata za sezon).",
+      "server": "<0>Twój serwer</0> (${{cost}} tygodniowo): własny serwer klanu na mecze domowe i <1>scrimy</1>. Bez niego grasz na ich serwerze, a twój najbardziej agresywny gracz podstawowy jest trochę bardziej niezadowolony z pingu (morale −1 co tydzień).",
+      "vent": "<0>Vent</0> (${{cost}} tygodniowo): bez niego klan wpisuje calle, a każdy gracz podstawowy jest trochę bardziej niezadowolony (morale −1 co tydzień).",
+      "entry": "<0>Wpisowe do ligi</0> od Premier w górę (opłata za sezon, płatna na przełomie sezonów; fundusz, który jej nie zapłaci, gra dywizję niżej).",
+      "entryAhead": "Pozostanie w tej dywizji kosztuje w następnym sezonie ${{entry}} wpisowego, płatnego na przełomie sezonów (nagrody się liczą). W funduszu jest ${{fund}}: jeśli wtedy zabraknie, grasz dywizję niżej.",
       "lan": "<0>Wyjazdy na LAN</0>: lot i wpisowe na {{worldLan}} (ok. ${{cost}}). Nie stać cię, nie jedziesz.",
       "keep": "Utrzymuj",
       "moreFrom": "Skąd więcej kasy",
-      "moreText": "Nagrody za play-offy i LAN-y oraz sponsor, gdy się wespniesz (najpierw kafejka, potem marka słuchawek). Sponsorzy chcą wyników.",
+      "moreText": "Nagrody za play-offy i LAN-y oraz sponsor, gdy się wespniesz (najpierw kafejka, potem marka słuchawek, potem marka sprzętu). Sponsorzy chcą wyników: wygrane i dobra reputacja podnoszą tygodniową wypłatę, porażki ją obniżają, a długa seria porażek może kosztować cię sponsora (nie na Relaxed).",
       "brokeFix": "Wyjścia: wygrywaj (więcej osób w klanie się zrzuca, gdy są zadowoleni), wydawaj mniej albo zrezygnuj poniżej z Venta lub serwera, co boli morale.",
       "zero": "Gdy kasa klanu nie może opłacić serwera albo Venta, które utrzymujesz, ten tydzień mija bez nich. Na Hardcore rachunki są płacone najpierw, z tego, co jest w kasie, zanim ktokolwiek się zrzuci, a zbyt wiele nieopłaconych tygodni w jednym sezonie kończy klan: ostrzeżenie je liczy.",
       "close": "Zamknij"
@@ -3998,6 +4009,8 @@
     "bench": "Ławka",
     "benchEmpty": "Pusto. Nikt się nie rozgrzewa.",
     "benchLine": "{{pos}}, {{form}}",
+    "benchRule": "Ławka męczy gracza: co drugi mecz z rzędu na ławce kosztuje 1 morale. Jeśli sam poprosił, jest nieobecny albo ma bana, to się nie liczy, a gra zaczyna liczenie od nowa.",
+    "banned": "Ban do końca sezonu {{season}} (oskarżenie o cheaty)",
     "form": {
       "hot": "na fali",
       "steady": "stabilnie",
@@ -6188,7 +6201,9 @@
     "needsLocker_few": "Czeka na twoją odpowiedź w szatni: {{count}}",
     "needsLocker_many": "Czeka na twoją odpowiedź w szatni: {{count}}",
     "needsLocker_other": "Czeka na twoją odpowiedź w szatni: {{count}}",
-    "needsLockerWhy": "{{names}}. Następny wieczór zacznie się, gdy dostaną odpowiedź.",
+    "needsLockerWhy": "{{names}}. Bez odpowiedzi każde przyjmie odpowiedź domyślną, gdy zacznie się następny wieczór.",
+    "needsHold": "Pytanie od {{name}} wstrzymuje następny wieczór",
+    "needsHoldWhy": "Żaden wieczór się nie zacznie, dopóki nie odpowiesz. Pozostałe pytania przyjmą odpowiedź domyślną.",
     "answerGo": "Odpowiedz",
     "needsTryouts_one": "Przyjmij jeszcze {{count}} gracza na Testach",
     "needsTryouts_few": "Przyjmij jeszcze {{count}} graczy na Testach",
@@ -6356,7 +6371,7 @@
   },
   "help": {
     "sub": "Poradnik pierwszego tygodnia, co znaczy każda rzecz i gdzie co jest.",
-    "guideText": "Sześć krótkich kroków, które i tak robisz: poznaj klan, odpowiedz w szatni, przygotuj się, zagraj, przeczytaj wynik, twój pierwszy wieczór meczowy.",
+    "guideText": "Siedem krótkich kroków, które i tak robisz: poznaj klan, odpowiedz w szatni, przygotuj się, zagraj, przeczytaj wynik, znowu odpowiedz w szatni, twój pierwszy wieczór meczowy.",
     "guideAgain": "Pokaż znowu poradnik pierwszego tygodnia",
     "guideBack": "Poradnik wrócił: jest na każdej stronie Career aż do twojego pierwszego wieczoru meczowego.",
     "whereTitle": "Gdzie co jest",

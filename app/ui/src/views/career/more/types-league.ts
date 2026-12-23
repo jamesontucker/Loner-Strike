@@ -24,7 +24,7 @@ export type RepView = {
 
 /** career extra "claim" (accuse.rs): open until the admins decide the next match week */
 export type Claim = { who: string; name: string; by: string; night: string; week: number; sent: boolean; state: "open" | "decided" | string; verdict?: "cleared" | "notProven" | "guilty" | string };
-export type AccuseView = { claim: Claim | null; hasDemo: boolean; past: Claim[] };
+export type AccuseView = { claim: Claim | null; hasDemo: boolean; /** without a demo, the chance in 100 that a player far over the league is found guilty (accuse.rs guilty_pct) */ guiltyPct?: number; past: Claim[] };
 
 export type CupGame = { r: number; a: string; b: string; sa: number; sb: number };
 export type Cup = { id: string; name: string; offered: number; entry: number; prize: number; state: "offer" | "on" | "done" | "skipped" | string; slots?: string[]; alive?: string[]; round?: number; games?: CupGame[]; place?: "won" | "final" | "semi" | "quarter" | string; winner?: string };

@@ -417,6 +417,8 @@
     "playNote": "Anda salah seorang daripada lima pemain. Game bermula dalam mode Kompetitif dengan nama kedua-dua klan; taip /ready bila anda sudah masuk.",
     "playNoteCoach": "Anda jurulatih: “Tengok” meletakkan anda di tepi game untuk memberi arahan; “Biar bot main” menjalankannya di server tersembunyi.",
     "waitingAnswers_other": "{{count}} orang di Bilik persalinan sedang menunggu jawapan dahulu.",
+    "holdsWho": "Soalan {{name}} dalam Bilik persalinan menahan malam ini: jawab dahulu.",
+    "defaultsNote": "Soalan dalam Bilik persalinan yang tak dijawab mengambil jawapan lalai bila malam bermula.",
     "toLocker": "Buka Bilik persalinan",
     "playing": "Sedang dimainkan",
     "liveScore": "Round {{round}} daripada {{max}}: {{us}} - {{them}}",
@@ -1732,6 +1734,8 @@
     "promoted": "{{clan}} naik ke {{league}}, dengan wang hadiah ${{prize}}.",
     "relegated": "{{clan}} turun ke {{league}}. Tiada siapa bercakap pasalnya. Semua orang bercakap pasalnya.",
     "stayed": "{{clan}} kekal dalam {{league}} untuk satu musim lagi.",
+    "cantEnter": "{{clan}} tak mampu bayar yuran penyertaan ${{entry}} untuk {{league}} (tabung ada ${{fund}}) dan mula musim dalam {{instead}}.",
+    "comebackLocal": "{{sponsor}} menyokong {{clan}} sepanjang baki musim.",
     "mapsChanged": "{{year}}: koleksi map liga berubah. Masuk: {{came}}. Keluar: {{went}}.",
     "lastYear": "{{year}}: semua orang kata ini tahun besar yang terakhir. Pastikan ia bermakna.",
     "past": {
@@ -2035,7 +2039,7 @@
       "dontSend": "Jangan hantar apa-apa",
       "waitSent": "Demo ada pada admin. Tiada apa lagi perlu dibuat.",
       "waitNotSent": "Tiada demo dihantar. Admin buat keputusan tanpanya.",
-      "nobodyCheats": "{{name}} ialah bot macam semua orang dalam klan anda: tiada sesiapa dalam Career main cheat. Keputusan admin bergantung pada bukti yang anda beri dan reputasi anda.",
+      "nobodyCheats": "{{name}} ialah bot macam semua orang dalam klan anda: tiada sesiapa dalam Career main cheat. Keputusan admin bergantung pada bukti yang anda beri, dan sedikit pada reputasi dan penaja anda.",
       "pm": "mesej peribadi",
       "locker": "Bilik persalinan",
       "toThread": "Baca thread forum",
@@ -2043,7 +2047,7 @@
       "can": {
         "cleared": "Dengan demo. Tuduhan itu memakan diri: {{by}} dapat amaran, dan reputasi anda naik.",
         "notProven": "Tiada demo dihantar. Tuduhan palsu tetap membantu anda: orang ramai menyebelahi anda.",
-        "guilty": "Hanya jika pemain tersuai jauh lebih hebat daripada liga dan tiada bukti dihantar. Ban untuk pemain itu."
+        "guilty": "Hanya jika pemain tersuai jauh lebih hebat daripada liga dan tiada bukti dihantar, itu pun bukan selalu: kini {{pct}} daripada 100 untuk anda. Reputasi baik dan penaja menurunkannya. Ban untuk pemain itu."
       },
       "delta": {
         "cleared": "Jika bersih: +8 reputasi. Penaja dan rakan scrim perasan.",
@@ -2111,6 +2115,7 @@
         "claim": "Thread tuduhan cheat",
         "rep": "Reputasi anda, {{word}}",
         "final": "Final",
+        "lan": "LAN: orang datang untuk menonton",
         "close": "Perlawanan ketat"
       },
       "after": "Selepas perlawanan",
@@ -2256,6 +2261,7 @@
     },
     "start": "Mula musim seterusnya",
     "starting": "Memulakan musim…",
+    "cantEnter": "Masuk {{league}} berharga ${{entry}}, dan tabung akan ada ${{fund}} semasa pertukaran musim, termasuk hadiah: tak cukup, jadi musim depan anda main dalam {{division}}.",
     "started": "Musim baharu. Klan sama, kalendar baharu.",
     "history": "Musim dimainkan",
     "line": "{{season}} {{year}}, {{league}}: tamat di tempat ke-{{place}} daripada 8, {{won}}-{{lost}}, {{ended}}.",
@@ -2286,11 +2292,15 @@
       "headsets": "Penaja: jenama headset",
       "hardware": "Penaja: jenama hardware"
     },
-    "sponsorText": "Bayar ${{pays}} seminggu. Mahukan keputusan.",
+    "sponsorText": "Kini bayar ${{pays}} seminggu: {{pct}}% daripada ${{base}}nya, ikut empat perlawanan liga terakhir anda ({{wins}}-{{losses}}) dan reputasi anda.",
+    "sponsorRisk": "Kalah liga berturut-turut: {{run}}. Satu lagi dan penaja menarik diri sepanjang baki musim (reputasi lebih baik memberi lebih banyak kekalahan sebelum itu).",
+    "sponsorGoneText": "Penaja anda menarik diri selepas beberapa kekalahan liga berturut-turut. Menang {{need}} perlawanan liga berturut-turut ({{run}} setakat ini) dan penaja tempatan akan menyokong anda sepanjang baki musim dengan separuh bayaran; penaja divisyen menandatangani semula musim depan.",
+    "comebackText": "menyokong anda sepanjang baki musim selepas kebangkitan anda: ${{pays}} seminggu, separuh bayaran penaja divisyen.",
     "lastWeek": "Minggu lepas",
     "chipIn": "{{count}} ahli menyumbang",
     "drift": "Duit kecil dan derma sikit-sikit",
     "sponsor": "{{who}}",
+    "sponsorGone": "{{who}} (menarik diri)",
     "server": "Server",
     "vent": "Vent",
     "no_server": "Tiada server minggu ini",
@@ -2686,7 +2696,7 @@
     "goals": {
       "win": {
         "label": "Pasukan teratas.",
-        "text": "Harapan: juara liga."
+        "text": "Harapan: menang playoff."
       },
       "playoffs": {
         "label": "Pertengahan jadual.",
@@ -3394,7 +3404,7 @@
     },
     "open": {
       "word": "Open",
-      "text": "Open ialah liga paling bawah. Jadi juara divisyen anda untuk naik: Open, Main, Premier, Invite."
+      "text": "Open ialah liga paling bawah. Menangi playoff liga anda untuk naik (mendahului jadual tidak cukup): Open, Main, Premier, Invite."
     },
     "roster": {
       "word": "kunci roster",
@@ -3754,13 +3764,14 @@
       "lasts_other": "Pada kadar ini ia tahan lebih kurang {{count}} minggu lagi.",
       "grows": "Pada kadar ini ia bertambah setiap minggu.",
       "paysFor": "Apa yang ia bayar",
-      "server": "<0>Server anda</0> (${{cost}} seminggu): perlawanan di rumah dan <1>scrim</1> di server sendiri, ping rendah. Tanpanya anda main di server mereka.",
-      "vent": "<0>Vent</0> (${{cost}} seminggu): tanpanya, call ditaip dan kerjasama turun sedikit.",
-      "entry": "<0>Yuran liga</0> dari Premier ke atas (bayaran satu musim).",
+      "server": "<0>Server anda</0> (${{cost}} seminggu): server klan sendiri untuk perlawanan di rumah dan <1>scrim</1>. Tanpanya anda main di server mereka, dan pemain utama anda yang paling agresif jadi kurang senang sedikit pasal ping (semangat −1 setiap minggu).",
+      "vent": "<0>Vent</0> (${{cost}} seminggu): tanpanya klan menaip call, dan setiap pemain utama jadi kurang senang sedikit (semangat −1 setiap minggu).",
+      "entry": "<0>Yuran penyertaan liga</0> dari Premier ke atas (yuran semusim, dibayar semasa pertukaran musim; tabung yang tak mampu membayarnya main satu divisyen lebih rendah).",
+      "entryAhead": "Kekal dalam divisyen ini berharga ${{entry}} yuran penyertaan musim depan, dibayar semasa pertukaran musim (duit hadiah dikira). Tabung ada ${{fund}}: jika tak cukup ketika itu, anda main satu divisyen lebih rendah.",
       "lan": "<0>Trip LAN</0>: tiket kapal terbang dan yuran {{worldLan}} (lebih kurang ${{cost}}). Tak mampu bayar, tak boleh pergi.",
       "keep": "Kekalkan",
       "moreFrom": "Dari mana datang lebih banyak",
-      "moreText": "Duit hadiah dari playoff dan LAN, dan penaja bila anda naik (kafe LAN dahulu, kemudian jenama headset). Penaja mahukan keputusan.",
+      "moreText": "Duit hadiah dari playoff dan LAN, dan penaja bila anda naik (kafe LAN dahulu, kemudian jenama headset, kemudian jenama perkakasan). Penaja mahukan keputusan: kemenangan dan reputasi baik menaikkan bayaran mingguan, kekalahan menurunkannya, dan kekalahan berturut-turut yang panjang boleh membuatkan anda hilang penaja (bukan dalam Relaxed).",
       "brokeFix": "Jalan keluar: menang (lebih ramai ahli menyumbang bila mereka gembira), kurangkan belanja, atau lepaskan Vent atau server di bawah, yang menjejaskan semangat.",
       "zero": "Bila tabung tak mampu bayar server atau Vent yang anda simpan, minggu itu berjalan tanpanya. Dalam Hardcore bil dibayar dahulu, daripada apa yang ada dalam tabung, sebelum sesiapa menyumbang, dan terlalu banyak minggu tak berbayar dalam satu musim menamatkan klan: amaran mengiranya.",
       "close": "Tutup"
@@ -3852,6 +3863,8 @@
     "bench": "Simpanan",
     "benchEmpty": "Kosong. Tiada siapa panaskan bangku.",
     "benchLine": "{{pos}}, {{form}}",
+    "benchRule": "Duduk di bangku simpanan memenatkan pemain: setiap perlawanan kedua berturut-turut di bangku simpanan memotong 1 semangat. Minta berehat sendiri, tiada atau kena ban tidak dikira, dan bermain memulakan kiraan semula.",
+    "banned": "Ban sehingga habis {{season}} (tuduhan cheat)",
     "form": {
       "hot": "panas",
       "steady": "stabil",
@@ -5976,7 +5989,9 @@
     "signFirstNoteCoach": "Anda melatih dari tepi, jadi klan perlukan lima pemain. Ambil mereka di Uji bakat sebelum {{day}}.",
     "needsNone": "Tiada apa yang perlukan anda sekarang.",
     "needsLocker_other": "{{count}} menunggu jawapan anda di Bilik persalinan",
-    "needsLockerWhy": "{{names}}. Malam seterusnya bermula selepas mereka dapat jawapan.",
+    "needsLockerWhy": "{{names}}. Jika tak dijawab, setiap satu mengambil jawapan lalai bila malam seterusnya bermula.",
+    "needsHold": "Soalan {{name}} menahan malam seterusnya",
+    "needsHoldWhy": "Tiada malam bermula sehingga anda menjawabnya. Soalan lain mengambil jawapan lalai.",
     "answerGo": "Jawab",
     "needsTryouts_other": "Ambil {{count}} pemain lagi di Uji bakat",
     "needsTryoutsWhy": "Tiada malam akan bermula selagi klan belum cukup lima.",
@@ -6120,7 +6135,7 @@
   },
   "help": {
     "sub": "Panduan minggu pertama, maksud setiap perkara, dan di mana semuanya.",
-    "guideText": "Enam langkah pendek yang anda buat juga: kenali klan, jawab di Bilik persalinan, bersedia, main, baca keputusan, malam perlawanan pertama anda.",
+    "guideText": "Tujuh langkah pendek yang anda buat juga: kenali klan, jawab di Bilik persalinan, bersedia, main, baca keputusan, jawab lagi di Bilik persalinan, malam perlawanan pertama anda.",
     "guideAgain": "Tunjuk panduan minggu pertama semula",
     "guideBack": "Panduan kembali, di setiap halaman Career sehingga malam perlawanan pertama anda.",
     "whereTitle": "Di mana semuanya",

@@ -312,7 +312,7 @@ fn view(c: &Career, live: Option<Value>) -> Value {
     clock["discord"] = json!(save::dir(&c.id).join(pace_hook_file()).exists());
     let c = &tryouts::masked(c);
     let tryouts = tryouts::open(c).then(|| json!({"need": tryouts::need(c), "max": tryouts::max(c), "fee": tryouts::FEE, "signed": tryouts::signed(c), "ready": tryouts::ready(c), "tag": tryouts::styled_tag(&c.clan.tag, c.clan.extra.get("tagStyle").and_then(|v| v.as_str()).unwrap_or("[tag]"))}));
-    let mut out = json!({"career": c, "more": more::view(c), "consequences": fate, "clock": clock, "takeover": takeover_v, "rivals": curve::setting(c), "tryouts": tryouts, "tagStyles": tryouts::TAG_STYLES, "crests": clan::crests(&save::dir(&c.id)), "regions": tryouts::REGIONS, "waiting": story::waiting(c), "reputation": reputation::view(c), "next": next, "live": live, "sim": sim, "game": game, "you_pos": role::pos(c), "role": role::view(c), "era": {"finale": era::finale_due(c) && c.extra.get("continued").is_none(), "legacy": c.extra.get("legacy").cloned(), "rounds": era::maxrounds_now(c), "lastYear": era::FINALE_YEAR}, "seed": c.seed(), "knows": knows::view(c), "styles": knows::STYLES, "speed": SPEED, "table": table, "league_sim": league_sim, "levels": season::LEVELS, "quick_model": quick::CALIBRATED, "scout": scout, "money": {"keep": {"server": money::wants(c, "server"), "vent": money::wants(c, "vent")}, "costs": {"server": length::per_week(c, money::SERVER), "vent": length::per_week(c, money::VENT), "chipIn": length::per_week(c, money::CHIP_IN)}, "sponsor": c.league.as_ref().and_then(|s| money::sponsor(if s.division.is_empty() { "open" } else { &s.division })).map(|(w, p)| json!({"who": w, "pays": length::per_week(c, p)})), "ledger": c.extra.get("ledger").cloned().unwrap_or(json!([]))}, "talk": crate::smartchat::ready_for_talk(), "recordings": recs, "worlds": {"qualified": worlds::qualified(c), "cost": worlds::TRAVEL + worlds::ENTRY, "pool": worlds::POOL, "lan": worlds::get(c).map(|w| json!({"w": w, "tables": [worlds::table(&w, 0), worlds::table(&w, 1)], "veto": worlds::veto_open(&w, &c.clan.id)}))}, "ladder": {"next": c.league.as_ref().filter(|s| !s.ended.is_empty()).map(|_| ladder::next_division(c)), "history": ladder::history(c), "divisions": ladder::DIVISIONS}, "length": length::view(c), "past": past::view(c)});
+    let mut out = json!({"career": c, "more": more::view(c), "consequences": fate, "clock": clock, "takeover": takeover_v, "rivals": curve::setting(c), "tryouts": tryouts, "tagStyles": tryouts::TAG_STYLES, "crests": clan::crests(&save::dir(&c.id)), "regions": tryouts::REGIONS, "waiting": story::waiting(c), "holds": story::holding(c), "reputation": reputation::view(c), "next": next, "live": live, "sim": sim, "game": game, "you_pos": role::pos(c), "role": role::view(c), "era": {"finale": era::finale_due(c) && c.extra.get("continued").is_none(), "legacy": c.extra.get("legacy").cloned(), "rounds": era::maxrounds_now(c), "lastYear": era::FINALE_YEAR}, "seed": c.seed(), "knows": knows::view(c), "styles": knows::STYLES, "speed": SPEED, "table": table, "league_sim": league_sim, "levels": season::LEVELS, "quick_model": quick::CALIBRATED, "scout": scout, "money": {"keep": {"server": money::wants(c, "server"), "vent": money::wants(c, "vent")}, "costs": {"server": length::per_week(c, money::SERVER), "vent": length::per_week(c, money::VENT), "chipIn": length::per_week(c, money::CHIP_IN)}, "sponsor": c.league.as_ref().and_then(|_| money::sponsor_view(c)), "sponsorGone": money::gone_view(c), "ledger": c.extra.get("ledger").cloned().unwrap_or(json!([]))}, "talk": crate::smartchat::ready_for_talk(), "recordings": recs, "worlds": {"qualified": worlds::qualified(c), "cost": worlds::TRAVEL + worlds::ENTRY, "pool": worlds::POOL, "lan": worlds::get(c).map(|w| json!({"w": w, "tables": [worlds::table(&w, 0), worlds::table(&w, 1)], "veto": worlds::veto_open(&w, &c.clan.id)}))}, "ladder": ladder::view(c), "length": length::view(c), "past": past::view(c)});
     // (which names the page's text uses, {{worldLan}}: 1 in a save from before 2.0's names, world.rs)
     if !world::new_names(c) {
         out["career"][world::NAMES_KEY] = json!(1);
@@ -4400,7 +4400,8 @@ fn finish_night_core(c: &mut Career, n: &Night, o: Outcome) {
 }
 
 fn ready_to_start<'a>(c: &'a mut Career, night: &str, how: &str, resume: bool) -> Result<&'a mut Night, String> {
-    // (our questions take their defaults and rest nights before it pass: neither ever blocks)
+    // (the deck's and the additions' questions take their defaults and rest nights before it
+    // pass: neither ever blocks; the story's own questions do, story::holding)
     if c.night(night).is_some_and(|n| n.state != "done") {
         more::before_start(c, night);
     }
@@ -4410,6 +4411,13 @@ fn ready_to_start<'a>(c: &'a mut Career, night: &str, how: &str, resume: bool) -
     let next = c.next_night().map(|n| n.id.clone());
     if next.as_deref() != Some(night) {
         return Err(crate::i18n::Msg::new("career.notTonight", "That night isn't the next one.").en());
+    }
+    // (what's still waiting now is a question that holds the night: story::holding; it says whose)
+    if let Some(&i) = story::holding(c).first() {
+        let who = c.events[i].who.clone();
+        if let Some(name) = c.player(&who).map(|p| p.name.clone()) {
+            return Err(crate::i18n::Msg::new("career.answerFirstWho", "{{name}}'s question in the Locker room holds this night: answer it first.").arg("name", name).en());
+        }
     }
     if story::waiting(c) > 0 {
         return Err(crate::i18n::Msg::new("career.answerFirst", "Someone in the Locker room is waiting for an answer first.").en());
@@ -4903,6 +4911,29 @@ mod tests {
         c.week = 10;
         let fin = Night { id: "final".into(), ..semi };
         assert_eq!(week_after(&c, &fin, &Outcome { score: [13, 10], ..Default::default() }), 10);
+    }
+
+    /// A story question waiting for you holds the next night, and the refusal says whose; a deck
+    /// question takes its default when the night starts and never holds it (review item 1)
+    #[test]
+    fn a_story_question_holds_the_night_and_says_whose() {
+        let mut c = new_career("c-holds", "cstrike", 1);
+        c.events.clear();
+        let next = c.next_night().unwrap().id.clone();
+        let who = c.players.iter().find(|p| p.clan == c.clan.id).unwrap().clone();
+        // a deck question: it takes its default, the night starts
+        c.events.push(save::Event { id: "music".into(), who: who.id.clone(), chan: "#clan".into(), night: next.clone(), ..Default::default() });
+        assert!(story::holding(&c).is_empty(), "the deck's never hold");
+        // the story's own: it holds, and the refusal names him
+        c.events.push(save::Event { id: "afterLoss".into(), who: who.id.clone(), chan: "#clan".into(), night: next.clone(), ..Default::default() });
+        assert_eq!(story::holding(&c), vec![1]);
+        assert_eq!(view(&c, None)["holds"], json!([1]));
+        let e = ready_to_start(&mut c, &next, "skip", false).unwrap_err();
+        assert!(e.contains(&who.name) && e.contains("holds this night"), "{e}");
+        assert!(c.events[0].answer.is_some(), "the deck's took its default");
+        story::answer(&mut c, 1, 0).unwrap();
+        assert!(story::holding(&c).is_empty());
+        assert!(ready_to_start(&mut c, &next, "skip", false).is_ok());
     }
 
     /// The Locker room never leaves you talking to nobody: with AI Conversation off (a test build's

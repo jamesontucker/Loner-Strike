@@ -113,9 +113,7 @@ pub fn after_night(c: &mut Career, n: &Night, o: &Outcome) {
             super::cups::after_my_night(c, n, o);
         }
         if n.kind == "match" {
-            if !given {
-                restless_bench(c, n, o);
-            }
+            // (the bench's morale: people.rs bench_after_match, the one rule)
             match_week(c, n, o, sponsor_due);
         }
     }
@@ -145,37 +143,6 @@ fn grow_into_potential(c: &mut Career, n: &Night, o: &Outcome) {
     let played: Vec<String> = o.teams[0].iter().map(|l| l.id.clone()).collect();
     for p in c.players.iter_mut().filter(|p| played.contains(&p.id) && p.extra.contains_key("potential")) {
         super::budget::grow(p, steps);
-    }
-}
-
-/// Only five play a match: a benchwarmer who hasn't played three matches running loses a little
-/// morale (a big roster has a cost); one who plays starts counting again. Player extra
-/// "benchRun".
-pub const RESTLESS_AFTER: u64 = 3;
-
-fn restless_bench(c: &mut Career, n: &Night, o: &Outcome) {
-    let me = c.clan.id.clone();
-    let played: Vec<String> = o.teams[0].iter().map(|l| l.id.clone()).collect();
-    let away: Vec<String> = c.players.iter().filter(|p| p.clan == me && super::life::away(c, p, "match")).map(|p| p.id.clone()).collect();
-    let mut restless = Vec::new();
-    // (benchwarmer morale is for bots only: co-op)
-    for p in c.players.iter_mut().filter(|p| p.clan == me && !super::coop::is_human(p)) {
-        if played.contains(&p.id) || away.contains(&p.id) {
-            p.extra.remove("benchRun");
-            continue;
-        }
-        let run = p.extra.get("benchRun").and_then(|v| v.as_u64()).unwrap_or(0) + 1;
-        if run >= RESTLESS_AFTER {
-            p.morale = (p.morale - 1).clamp(-5, 5);
-            p.extra.insert("benchRun".into(), json!(1));
-            restless.push(p.id.clone());
-        } else {
-            p.extra.insert("benchRun".into(), json!(run));
-        }
-    }
-    // (one line at most, not one per player)
-    if let Some(id) = restless.first() {
-        super::story::say(c, "#clan", id, "more.irc.benchRestless", json!({}), &n.id);
     }
 }
 

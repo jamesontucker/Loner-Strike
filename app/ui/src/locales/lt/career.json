@@ -428,6 +428,8 @@
     "waitingAnswers_one": "Rūbinėje {{count}} žmogus pirmiausia laukia atsakymo.",
     "waitingAnswers_few": "Rūbinėje {{count}} žmonės pirmiausia laukia atsakymo.",
     "waitingAnswers_other": "Rūbinėje {{count}} žmonių pirmiausia laukia atsakymo.",
+    "holdsWho": "{{name}} klausimas Rūbinėje sulaiko vakarą: pirmiausia į jį atsakyk.",
+    "defaultsNote": "Neatsakytiems Rūbinės klausimams prasidėjus vakarui pasirenkamas numatytasis atsakymas.",
     "toLocker": "Atidaryti rūbinę",
     "playing": "Žaidžiama dabar",
     "liveScore": "Raundas {{round}} iš {{max}}: {{us}} - {{them}}",
@@ -1755,6 +1757,8 @@
     "promoted": "{{clan}} kyla į lygą {{league}} su ${{prize}} prizinių pinigų.",
     "relegated": "{{clan}} krenta į lygą {{league}}. Niekas apie tai nekalba. Visi apie tai kalba.",
     "stayed": "{{clan}} dar vienam sezonui lieka lygoje {{league}}.",
+    "cantEnter": "{{clan}} nesumokėjo ${{entry}} dalyvio mokesčio už {{league}} (fonde buvo ${{fund}}) ir sezoną pradeda {{instead}}.",
+    "comebackLocal": "{{sponsor}} remia {{clan}} iki sezono pabaigos.",
     "mapsChanged": "{{year}}: keičiasi lygų žemėlapių rinkinys. Įtraukti: {{came}}. Išbraukti: {{went}}.",
     "lastYear": "{{year}}: visi sako, kad tai paskutiniai dideli metai. Išnaudok juos.",
     "past": {
@@ -2066,7 +2070,7 @@
       "dontSend": "Nieko nesiųsti",
       "waitSent": "Demo jau pas adminus. Daugiau nieko daryti nereikia.",
       "waitNotSent": "Demo nenusiųstas. Adminai spręs be jo.",
-      "nobodyCheats": "{{name}} – botas, kaip ir visi tavo klane: Career niekas nečitina. Adminų sprendimas priklauso nuo tavo pateiktų įrodymų ir tavo reputacijos.",
+      "nobodyCheats": "{{name}} – botas, kaip ir visi tavo klane: Career niekas nečitina. Adminų sprendimas priklauso nuo tavo pateiktų įrodymų, o šiek tiek – ir nuo tavo reputacijos bei rėmėjo.",
       "pm": "asmeninė žinutė",
       "locker": "Rūbinė",
       "toThread": "Skaityti forumo temą",
@@ -2074,7 +2078,7 @@
       "can": {
         "cleared": "Su demo. Kaltinimas atsisuka prieš kaltintojus: {{by}} gauna įspėjimą, o tavo reputacija auga.",
         "notProven": "Demo nenusiųstas. Melagingas kaltinimas vis tiek padeda: žmonės stoja tavo pusėn.",
-        "guilty": "Tik jei sukurtas žaidėjas gerokai lenkia lygą, o įrodymų nenusiųsta. Tam žaidėjui – banas."
+        "guilty": "Tik jei sukurtas žaidėjas gerokai lenkia lygą, o įrodymų nenusiųsta, ir net tada ne visada: dabar tau {{pct}} iš 100. Gera reputacija ir rėmėjas tai mažina. Tam žaidėjui – banas."
       },
       "delta": {
         "cleared": "Išteisinus: +8 reputacijos. Pastebi rėmėjai ir scrimų partneriai.",
@@ -2142,6 +2146,7 @@
         "claim": "Kaltinimo čitinimu tema",
         "rep": "Tavo reputacija: {{word}}",
         "final": "Finalas",
+        "lan": "LAN: žmonės atėjo pažiūrėti",
         "close": "Lygus mačas"
       },
       "after": "Po mačo",
@@ -2289,6 +2294,7 @@
     },
     "start": "Pradėti kitą sezoną",
     "starting": "Pradedamas sezonas…",
+    "cantEnter": "Įėjimas į {{league}} kainuoja ${{entry}}, o fonde sezonų sandūroje su prizu bus ${{fund}}: neužtenka, tad kitą sezoną žaidi {{division}}.",
     "started": "Naujas sezonas. Tas pats klanas, naujas kalendorius.",
     "history": "Sužaisti sezonai",
     "line": "{{season}} {{year}}, {{league}}: {{place}} vieta iš 8, {{won}}-{{lost}}, {{ended}}.",
@@ -2319,11 +2325,15 @@
       "headsets": "Rėmėjas: ausinių gamintojas",
       "hardware": "Rėmėjas: kompiuterių dalių gamintojas"
     },
-    "sponsorText": "Moka ${{pays}} per savaitę. Nori rezultatų.",
+    "sponsorText": "Dabar moka ${{pays}} per savaitę: {{pct}} % savo ${{base}}, pagal tavo paskutines keturias lygos rungtynes ({{wins}}-{{losses}}) ir reputaciją.",
+    "sponsorRisk": "Lygos pralaimėjimai iš eilės: {{run}}. Dar vienas, ir rėmėjas pasitrauks iki sezono pabaigos (geresnė reputacija iki tol leidžia daugiau pralaimėjimų).",
+    "sponsorGoneText": "Tavo rėmėjas pasitraukė po lygos pralaimėjimų serijos. Laimėk {{need}} lygos rungtynes iš eilės (kol kas {{run}}), ir vietinis rėmėjas iki sezono pabaigos rems tave už pusę sumos; diviziono rėmėjas vėl pasirašys kitą sezoną.",
+    "comebackText": "po sugrįžimo remia tave iki sezono pabaigos: ${{pays}} per savaitę, pusė to, ką mokėjo diviziono rėmėjas.",
     "lastWeek": "Praėjusi savaitė",
     "chipIn": "Susimetė narių: {{count}}",
     "drift": "Smulkūs pinigai ir nedideli aukojimai",
     "sponsor": "{{who}}",
+    "sponsorGone": "{{who}} (pasitraukė)",
     "server": "Serveris",
     "vent": "Vent",
     "no_server": "Šią savaitę be serverio",
@@ -2731,7 +2741,7 @@
     "goals": {
       "win": {
         "label": "Lyderiai.",
-        "text": "Lūkesčiai: laimėti lygą."
+        "text": "Lūkesčiai: laimėti atkrintamąsias."
       },
       "playoffs": {
         "label": "Lentelės vidurys.",
@@ -3471,7 +3481,7 @@
     },
     "open": {
       "word": "Open",
-      "text": "Open – žemiausia lyga. Laimėk savo divizioną ir kilk aukštyn: Open, Main, Premier, Invite."
+      "text": "Open – žemiausia lyga. Laimėk savo lygos atkrintamąsias ir kilk aukštyn (pirmos vietos lentelėje neužtenka): Open, Main, Premier, Invite."
     },
     "roster": {
       "word": "sudėčių užrakinimas",
@@ -3847,13 +3857,14 @@
       "lasts_other": "Tokiu tempu užteks maždaug dar {{count}} savaičių.",
       "grows": "Tokiu tempu kasa auga kas savaitę.",
       "paysFor": "Už ką ji moka",
-      "server": "<0>Tavo serveris</0> (${{cost}} per savaitę): namų mačai ir <1>scrimai</1> savame serveryje, mažas pingas. Be jo žaidžiate jų serveryje.",
-      "vent": "<0>Vent</0> (${{cost}} per savaitę): be jo callai rašomi čate, ir komandinis žaidimas truputį nukenčia.",
-      "entry": "<0>Lygos mokestis</0> nuo Premier ir aukščiau (mokama už sezoną).",
+      "server": "<0>Tavo serveris</0> (${{cost}} per savaitę): klano serveris namų mačams ir <1>scrimams</1>. Be jo žaidžiate jų serveryje, o agresyviausias tavo pagrindinis žaidėjas dėl pingo truputį labiau nepatenkintas (nuotaika −1 kas savaitę).",
+      "vent": "<0>Vent</0> (${{cost}} per savaitę): be jo klanas callus rašo, ir kiekvienas pagrindinis žaidėjas truputį labiau nepatenkintas (nuotaika −1 kas savaitę).",
+      "entry": "<0>Lygos dalyvio mokestis</0> nuo Premier ir aukščiau (sezono mokestis, mokamas sezonų sandūroje; fondas, kuris jo nesumoka, žaidžia divizionu žemiau).",
+      "entryAhead": "Likti šiame divizione kitą sezoną kainuoja ${{entry}} dalyvio mokestį, mokamą sezonų sandūroje (prizai skaičiuojami). Fonde ${{fund}}: jei tada neužteks, žaisi divizionu žemiau.",
       "lan": "<0>LAN kelionės</0>: skrydis į {{worldLan}} ir dalyvio mokestis (apie ${{cost}}). Negali sumokėti – negali važiuoti.",
       "keep": "Palikti",
       "moreFrom": "Iš kur daugiau",
-      "moreText": "Prizai iš atkrintamųjų ir LAN'ų, o pakilus aukščiau – rėmėjas (pirma LAN kavinė, paskui ausinių gamintojas). Rėmėjai nori rezultatų.",
+      "moreText": "Prizai iš atkrintamųjų ir LAN'ų, o pakilus aukščiau – rėmėjas (pirma LAN kavinė, paskui ausinių gamintojas, paskui aparatūros gamintojas). Rėmėjai nori rezultatų: pergalės ir gera reputacija kelia savaitinę išmoką, pralaimėjimai ją mažina, o ilga pralaimėjimų serija gali kainuoti rėmėją (ne Relaxed lygyje).",
       "brokeFix": "Išeitys: laimėk (kai klanas laimingas, susimeta daugiau narių), išleisk mažiau arba atsisakyk žemiau esančio Vent ar serverio – tai smukdo nuotaiką.",
       "zero": "Kai kasa negali apmokėti tavo laikomo serverio ar Vent, tą savaitę apsieinama be jų. Hardcore lygyje sąskaitos apmokamos pirmiausia, iš to, kas kasoje, dar prieš kam nors susimetant, o per daug neapmokėtų savaičių per vieną sezoną klaną pražudo: įspėjimas jas skaičiuoja.",
       "close": "Uždaryti"
@@ -3949,6 +3960,8 @@
     "bench": "Atsarginiai",
     "benchEmpty": "Tuščia. Niekas nesišildo.",
     "benchLine": "{{pos}}, {{form}}",
+    "benchRule": "Suolelis vargina žaidėją: kas antros rungtynės iš eilės ant suolelio kainuoja 1 nuotaikos. Jei pats paprašė, išvykęs ar turi baną, neskaičiuojama, o sužaidus skaičiuojama iš naujo.",
+    "banned": "Banas iki {{season}} pabaigos (kaltinimas čitinimu)",
     "form": {
       "hot": "pagavo ritmą",
       "steady": "stabiliai",
@@ -6117,7 +6130,9 @@
     "needsLocker_one": "Rūbinėje tavo atsakymo laukia {{count}} žmogus",
     "needsLocker_few": "Rūbinėje tavo atsakymo laukia {{count}} žmonės",
     "needsLocker_other": "Rūbinėje tavo atsakymo laukia {{count}} žmonių",
-    "needsLockerWhy": "{{names}}. Kitas vakaras prasidės, kai jie sulauks atsakymo.",
+    "needsLockerWhy": "{{names}}. Jei liks neatsakyta, prasidėjus kitam vakarui kiekvienam bus pasirinktas numatytasis atsakymas.",
+    "needsHold": "{{name}} klausimas sulaiko kitą vakarą",
+    "needsHoldWhy": "Joks vakaras neprasidės, kol neatsakysi. Kitiems klausimams bus pasirinktas numatytasis atsakymas.",
     "answerGo": "Atsakyti",
     "needsTryouts_one": "Atrankoje pasirašyk dar {{count}} žaidėją",
     "needsTryouts_few": "Atrankoje pasirašyk dar {{count}} žaidėjus",
@@ -6277,7 +6292,7 @@
   },
   "help": {
     "sub": "Pirmos savaitės gidas, ką kas reiškia ir kur kas yra.",
-    "guideText": "Šeši trumpi žingsniai, kuriuos vis tiek darytum: susipažink su klanu, atsakyk rūbinėje, pasiruošk, žaisk, perskaityk rezultatą, tavo pirmas mačo vakaras.",
+    "guideText": "Septyni trumpi žingsniai, kuriuos vis tiek darytum: susipažink su klanu, atsakyk rūbinėje, pasiruošk, žaisk, perskaityk rezultatą, vėl atsakyk rūbinėje, tavo pirmas mačo vakaras.",
     "guideAgain": "Vėl rodyti pirmos savaitės gidą",
     "guideBack": "Gidas grįžo: jis bus kiekviename Career puslapyje iki tavo pirmo mačo vakaro.",
     "whereTitle": "Kur kas yra",

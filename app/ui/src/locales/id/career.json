@@ -416,6 +416,8 @@
     "playNote": "Kamu salah satu dari lima pemain. Game dimulai di mode Kompetitif dengan nama kedua clan; ketik /ready setelah kamu masuk.",
     "playNoteCoach": "Kamu coach-nya: “Tonton” menaruhmu di pinggir game untuk memberi call; “Biar bot yang main” memainkannya di server tersembunyi.",
     "waitingAnswers_other": "{{count}} orang di Ruang ganti menunggu jawabanmu dulu.",
+    "holdsWho": "Pertanyaan {{name}} di Ruang ganti menahan malam ini: jawab dulu.",
+    "defaultsNote": "Pertanyaan di Ruang ganti yang tidak dijawab memakai pilihan bawaannya saat malam dimulai.",
     "toLocker": "Buka Ruang ganti",
     "playing": "Sedang dimainkan",
     "liveScore": "Round {{round}} dari {{max}}: {{us}} - {{them}}",
@@ -1731,6 +1733,8 @@
     "promoted": "{{clan}} naik ke {{league}}, dengan hadiah ${{prize}}.",
     "relegated": "{{clan}} turun ke {{league}}. Tidak ada yang membicarakannya. Semua orang membicarakannya.",
     "stayed": "{{clan}} bertahan di {{league}} untuk satu musim lagi.",
+    "cantEnter": "{{clan}} tidak sanggup bayar biaya pendaftaran ${{entry}} untuk {{league}} (kas berisi ${{fund}}) dan memulai musim di {{instead}}.",
+    "comebackLocal": "{{sponsor}} mendukung {{clan}} sampai akhir musim.",
     "mapsChanged": "{{year}}: map pool liga berubah. Masuk: {{came}}. Keluar: {{went}}.",
     "lastYear": "{{year}}: semua bilang ini tahun besar terakhir. Manfaatkan sebaik-baiknya.",
     "past": {
@@ -2034,7 +2038,7 @@
       "dontSend": "Jangan kirim apa-apa",
       "waitSent": "Demo sudah di tangan admin. Tidak ada lagi yang perlu dilakukan.",
       "waitNotSent": "Tidak ada demo yang dikirim. Admin memutuskan tanpa demo.",
-      "nobodyCheats": "{{name}} bot seperti semua orang di clan kamu: tidak ada yang cheat di Career. Keputusan admin bergantung pada bukti yang kamu berikan dan reputasimu.",
+      "nobodyCheats": "{{name}} bot seperti semua orang di clan kamu: tidak ada yang cheat di Career. Keputusan admin bergantung pada bukti yang kamu berikan, dan sedikit pada reputasi dan sponsormu.",
       "pm": "pesan pribadi",
       "locker": "Ruang ganti",
       "toThread": "Baca thread forumnya",
@@ -2042,7 +2046,7 @@
       "can": {
         "cleared": "Dengan demo. Tuduhannya berbalik: {{by}} dapat peringatan, dan reputasimu naik.",
         "notProven": "Tidak ada demo yang dikirim. Tuduhan palsu tetap menguntungkanmu: orang-orang memihakmu.",
-        "guilty": "Cuma kalau pemain buatan jauh di atas level liga dan tidak ada bukti yang dikirim. Pemain itu di-ban."
+        "guilty": "Cuma kalau pemain buatan jauh di atas level liga dan tidak ada bukti yang dikirim, itu pun tidak selalu: sekarang {{pct}} dari 100 untukmu. Reputasi bagus dan sponsor menurunkannya. Pemain itu di-ban."
       },
       "delta": {
         "cleared": "Kalau bersih: reputasi +8. Sponsor dan partner scrim memperhatikan.",
@@ -2110,6 +2114,7 @@
         "claim": "Thread tuduhan cheat",
         "rep": "Reputasimu, {{word}}",
         "final": "Sebuah final",
+        "lan": "LAN: orang datang untuk menonton",
         "close": "Game yang ketat"
       },
       "after": "Setelah match",
@@ -2255,6 +2260,7 @@
     },
     "start": "Mulai musim berikutnya",
     "starting": "Memulai musim…",
+    "cantEnter": "Masuk {{league}} biayanya ${{entry}}, dan kas akan berisi ${{fund}} saat pergantian musim, sudah termasuk hadiah: tidak cukup, jadi musim depan kamu main di {{division}}.",
     "started": "Musim baru. Clan yang sama, kalender baru.",
     "history": "Musim yang sudah dimainkan",
     "line": "{{season}} {{year}}, {{league}}: selesai di peringkat {{place}} dari 8, {{won}}-{{lost}}, {{ended}}.",
@@ -2285,11 +2291,15 @@
       "headsets": "Sponsor: merek headset",
       "hardware": "Sponsor: merek hardware"
     },
-    "sponsorText": "Bayar ${{pays}} per pekan. Mau lihat hasil.",
+    "sponsorText": "Sekarang bayar ${{pays}} per pekan: {{pct}}% dari ${{base}}-nya, menurut empat match liga terakhirmu ({{wins}}-{{losses}}) dan reputasimu.",
+    "sponsorRisk": "Kalah liga beruntun: {{run}}. Satu lagi dan sponsor mundur sampai akhir musim (reputasi lebih baik memberi lebih banyak kekalahan sebelum itu).",
+    "sponsorGoneText": "Sponsormu mundur setelah rentetan kekalahan di liga. Menangkan {{need}} match liga beruntun (sejauh ini {{run}}) dan sponsor lokal akan mendukungmu sampai akhir musim dengan setengah bayaran; sponsor divisi tanda tangan lagi musim depan.",
+    "comebackText": "mendukungmu sampai akhir musim setelah comeback: ${{pays}} per pekan, setengah bayaran sponsor divisi.",
     "lastWeek": "Pekan lalu",
     "chipIn": "{{count}} member patungan",
     "drift": "Uang receh dan donasi kecil",
     "sponsor": "{{who}}",
+    "sponsorGone": "{{who}} (mundur)",
     "server": "Server",
     "vent": "Vent",
     "no_server": "Tidak ada server pekan ini",
@@ -2685,7 +2695,7 @@
     "goals": {
       "win": {
         "label": "Tim papan atas.",
-        "text": "Target: juara liga."
+        "text": "Target: juara playoff."
       },
       "playoffs": {
         "label": "Tengah klasemen.",
@@ -3393,7 +3403,7 @@
     },
     "open": {
       "word": "Open",
-      "text": "Open adalah liga paling bawah. Juarai divisimu untuk naik: Open, Main, Premier, Invite."
+      "text": "Open adalah liga paling bawah. Juarai playoff ligamu untuk naik (puncak klasemen saja tidak cukup): Open, Main, Premier, Invite."
     },
     "roster": {
       "word": "kunci roster",
@@ -3753,13 +3763,14 @@
       "lasts_other": "Dengan laju ini, kas bertahan sekitar {{count}} pekan lagi.",
       "grows": "Dengan laju ini, kas bertambah tiap pekan.",
       "paysFor": "Dipakai untuk apa",
-      "server": "<0>Server kamu</0> (${{cost}} per pekan): match kandang dan <1>scrim</1> di server sendiri, ping rendah. Tanpa itu kalian main di server mereka.",
-      "vent": "<0>Vent</0> (${{cost}} per pekan): tanpa itu, call harus diketik dan kerja sama tim sedikit turun.",
-      "entry": "<0>Biaya liga</0> mulai dari Premier ke atas (biaya per musim).",
+      "server": "<0>Server kamu</0> (${{cost}} per pekan): server clan sendiri untuk match kandang dan <1>scrim</1>. Tanpa itu kalian main di server mereka, dan starter kamu yang paling agresif jadi sedikit kesal soal ping (moral −1 tiap pekan).",
+      "vent": "<0>Vent</0> (${{cost}} per pekan): tanpa itu clan mengetik call-nya, dan setiap starter jadi sedikit kesal (moral −1 tiap pekan).",
+      "entry": "<0>Biaya pendaftaran liga</0> dari Premier ke atas (biaya per musim, dibayar saat pergantian musim; kas yang tidak sanggup membayar main satu divisi di bawah).",
+      "entryAhead": "Bertahan di divisi ini butuh biaya pendaftaran ${{entry}} musim depan, dibayar saat pergantian musim (hadiah uang dihitung). Kas berisi ${{fund}}: kalau saat itu kurang, kamu main satu divisi di bawah.",
       "lan": "<0>Perjalanan LAN</0>: tiket pesawat dan biaya masuk {{worldLan}} (sekitar ${{cost}}). Tidak bisa bayar, tidak bisa berangkat.",
       "keep": "Pertahankan",
       "moreFrom": "Dari mana tambahannya",
-      "moreText": "Hadiah uang dari playoff dan LAN, dan sponsor begitu kalian naik (pertama warnet, lalu merek headset). Sponsor mau hasil.",
+      "moreText": "Hadiah uang dari playoff dan LAN, dan sponsor begitu kalian naik (pertama warnet, lalu merek headset, lalu merek hardware). Sponsor mau hasil: kemenangan dan reputasi bagus menaikkan bayaran mingguan, kekalahan menurunkannya, dan rentetan kekalahan panjang bisa membuatmu kehilangan sponsor (tidak di Relaxed).",
       "brokeFix": "Jalan keluar: menang (lebih banyak anggota mau patungan kalau mereka senang), kurangi pengeluaran, atau lepas Vent atau server di bawah, yang menurunkan moral.",
       "zero": "Kalau kas tidak sanggup bayar server atau Vent yang kamu pakai, pekan itu jalan tanpa keduanya. Di Hardcore tagihan dibayar duluan, dari isi kas, sebelum ada yang patungan, dan terlalu banyak pekan tidak terbayar dalam satu musim akan membubarkan clan: peringatannya menghitung jumlahnya.",
       "close": "Tutup"
@@ -3851,6 +3862,8 @@
     "bench": "Cadangan",
     "benchEmpty": "Kosong. Tidak ada yang lagi pemanasan.",
     "benchLine": "{{pos}}, {{form}}",
+    "benchRule": "Duduk di bangku cadangan bikin pemain jenuh: setiap pertandingan kedua berturut-turut di bangku cadangan memotong 1 moral. Minta istirahat sendiri, sedang pergi, atau di-ban tidak dihitung, dan bermain mengulang hitungannya.",
+    "banned": "Di-ban sampai akhir {{season}} (tuduhan cheat)",
     "form": {
       "hot": "lagi panas",
       "steady": "stabil",
@@ -5975,7 +5988,9 @@
     "signFirstNoteCoach": "Kamu jadi coach dari pinggir lapangan, jadi clan butuh lima pemain. Rekrut mereka di Tryout sebelum {{day}}.",
     "needsNone": "Tidak ada yang perlu kamu urus sekarang.",
     "needsLocker_other": "{{count}} orang menunggu jawabanmu di Ruang ganti",
-    "needsLockerWhy": "{{names}}. Malam berikutnya baru mulai setelah mereka dapat jawaban.",
+    "needsLockerWhy": "{{names}}. Kalau tidak dijawab, masing-masing memakai pilihan bawaannya saat malam berikutnya dimulai.",
+    "needsHold": "Pertanyaan {{name}} menahan malam berikutnya",
+    "needsHoldWhy": "Tidak ada malam yang mulai sampai kamu menjawabnya. Pertanyaan lain memakai pilihan bawaannya.",
     "answerGo": "Jawab",
     "needsTryouts_other": "Rekrut {{count}} pemain lagi di Tryout",
     "needsTryoutsWhy": "Tidak ada malam yang dimulai sebelum clan punya lima pemain.",
@@ -6119,7 +6134,7 @@
   },
   "help": {
     "sub": "Panduan pekan pertama, arti tiap hal, dan letak semuanya.",
-    "guideText": "Enam langkah singkat yang memang akan kamu lakukan: kenalan dengan clan, jawab di Ruang ganti, siap-siap, main, baca hasil, malam match pertamamu.",
+    "guideText": "Tujuh langkah singkat yang memang akan kamu lakukan: kenalan dengan clan, jawab di Ruang ganti, siap-siap, main, baca hasil, jawab lagi di Ruang ganti, malam match pertamamu.",
     "guideAgain": "Tampilkan lagi panduan pekan pertama",
     "guideBack": "Panduannya muncul lagi di setiap halaman Career sampai malam match pertamamu.",
     "whereTitle": "Letak semuanya",

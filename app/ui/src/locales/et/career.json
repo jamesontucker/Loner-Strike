@@ -422,6 +422,8 @@
     "playNoteCoach": "Sa oled treener: „Vaata“ paneb sind mängu kõrvale seda juhtima; „Lase bottidel mängida“ mängib selle peidetud serveris.",
     "waitingAnswers_one": "Riietusruumis ootab enne {{count}} inimene vastust.",
     "waitingAnswers_other": "Riietusruumis ootab enne {{count}} inimest vastust.",
+    "holdsWho": "{{name}} küsimus riietusruumis peab õhtu kinni: vasta sellele enne.",
+    "defaultsNote": "Riietusruumi vastamata küsimustele läheb õhtu alguses kehtima vaikevastus.",
     "toLocker": "Ava riietusruum",
     "playing": "Praegu mängitakse",
     "liveScore": "Raund {{round}}/{{max}}: {{us}} - {{them}}",
@@ -1743,6 +1745,8 @@
     "promoted": "{{clan}} tõuseb liigasse {{league}}, auhinnarahaga ${{prize}}.",
     "relegated": "{{clan}} langeb liigasse {{league}}. Keegi sellest ei räägi. Kõik räägivad sellest.",
     "stayed": "{{clan}} jääb veel üheks hooajaks liigasse {{league}}.",
+    "cantEnter": "{{clan}} ei suutnud maksta {{league}} ${{entry}} osavõtutasu (fondis oli ${{fund}}) ja alustavad hooaega {{instead}} divisjonis.",
+    "comebackLocal": "{{sponsor}} toetab {{clan}} hooaja lõpuni.",
     "mapsChanged": "{{year}}: liigade kaardivalik muutub. Sisse: {{came}}. Välja: {{went}}.",
     "lastYear": "{{year}}: kõik ütlevad, et see on viimane suur aasta. Võta sellest kõik.",
     "past": {
@@ -2050,7 +2054,7 @@
       "dontSend": "Ära saada midagi",
       "waitSent": "Demo on adminide käes. Muud pole vaja teha.",
       "waitNotSent": "Demot ei saadetud. Adminid otsustavad ilma selleta.",
-      "nobodyCheats": "{{name}} on bot nagu kõik sinu klannis: Career-režiimis ei cheati keegi. Adminide otsus sõltub sinu antud tõenditest ja sinu mainest.",
+      "nobodyCheats": "{{name}} on bot nagu kõik sinu klannis: Career-režiimis ei cheati keegi. Adminide otsus sõltub sinu antud tõenditest ja natuke ka su mainest ja sponsorist.",
       "pm": "privaatsõnum",
       "locker": "Riietusruum",
       "toThread": "Loe foorumiteemat",
@@ -2058,7 +2062,7 @@
       "can": {
         "cleared": "Demoga. Süüdistus pöördub süüdistaja vastu: {{by}} saab hoiatuse ja sinu maine tõuseb.",
         "notProven": "Demot ei saadetud. Vale süüdistus aitab ikkagi sind: inimesed on sinu poolel.",
-        "guilty": "Ainult siis, kui oma loodud mängija on liigast kaugelt üle ja tõendeid pole saadetud. Sellele mängijale bänn."
+        "guilty": "Ainult siis, kui oma loodud mängija on liigast kaugelt üle ja tõendeid pole saadetud, ning siiski mitte alati: praegu sinu puhul {{pct}} sajast. Hea maine ja sponsor vähendavad seda. Sellele mängijale bänn."
       },
       "delta": {
         "cleared": "Õigeks mõistmisel: +8 mainet. Sponsorid ja scrimipartnerid märkavad.",
@@ -2126,6 +2130,7 @@
         "claim": "Cheatimissüüdistuse teema",
         "rep": "Sinu maine: {{word}}",
         "final": "Finaal",
+        "lan": "LAN: inimesed tulid vaatama",
         "close": "Tasavägine mäng"
       },
       "after": "Pärast matši",
@@ -2272,6 +2277,7 @@
     },
     "start": "Alusta järgmist hooaega",
     "starting": "Hooaja alustamine…",
+    "cantEnter": "{{league}} sissepääs maksab ${{entry}} ja fondis on hooaja vahetusel koos auhinnaga ${{fund}}: sellest ei piisa, nii et järgmisel hooajal mängid {{division}} divisjonis.",
     "started": "Uus hooaeg. Sama klann, uus kalender.",
     "history": "Mängitud hooajad",
     "line": "{{season}} {{year}}, {{league}}: {{place}}. koht 8-st, {{won}}-{{lost}}, {{ended}}.",
@@ -2302,11 +2308,15 @@
       "headsets": "Sponsor: kõrvaklappide bränd",
       "hardware": "Sponsor: riistvarabränd"
     },
-    "sponsorText": "Maksab ${{pays}} nädalas. Tahab tulemusi.",
+    "sponsorText": "Maksab nüüd ${{pays}} nädalas: {{pct}}% oma ${{base}} summast, sinu viimase nelja liigamängu ({{wins}}-{{losses}}) ja maine järgi.",
+    "sponsorRisk": "Liigakaotusi järjest: {{run}}. Veel üks ja sponsor lahkub hooaja lõpuni (parem maine annab enne seda rohkem kaotusi).",
+    "sponsorGoneText": "Sinu sponsor lahkus pärast liigakaotuste seeriat. Võida {{need}} liigamängu järjest (seni {{run}}) ja kohalik sponsor toetab sind hooaja lõpuni poole summaga; divisjoni sponsor allkirjastab järgmisel hooajal uuesti.",
+    "comebackText": "toetab sind pärast tagasitulekut hooaja lõpuni: ${{pays}} nädalas, pool divisjoni sponsori summast.",
     "lastWeek": "Eelmine nädal",
     "chipIn": "Raha panid kokku liikmed ({{count}})",
     "drift": "Peenraha ja väikesed annetused",
     "sponsor": "{{who}}",
+    "sponsorGone": "{{who}} (lahkus)",
     "server": "Server",
     "vent": "Vent",
     "no_server": "Sel nädalal serverit pole",
@@ -2708,7 +2718,7 @@
     "goals": {
       "win": {
         "label": "Tipptiim.",
-        "text": "Ootused: võida liiga."
+        "text": "Ootused: võida play-off."
       },
       "playoffs": {
         "label": "Tabeli keskel.",
@@ -3432,7 +3442,7 @@
     },
     "open": {
       "word": "Open",
-      "text": "Open on kõige madalam liiga. Võida oma divisjon, et üles tõusta: Open, Main, Premier, Invite."
+      "text": "Open on kõige madalam liiga. Võida oma liiga play-off, et üles tõusta (tabeli esikohast ei piisa): Open, Main, Premier, Invite."
     },
     "roster": {
       "word": "koosseisu lukustus",
@@ -3800,13 +3810,14 @@
       "lasts_other": "Selle tempoga jätkub seda veel umbes {{count}} nädalaks.",
       "grows": "Selle tempoga kasvab see iga nädalaga.",
       "paysFor": "Mille eest see maksab",
-      "server": "<0>Sinu server</0> (${{cost}} nädalas): kodumatšid ja <1>scrimid</1> sinu enda serveris, madal ping. Ilma selleta mängid nende serveris.",
-      "vent": "<0>Vent</0> (${{cost}} nädalas): ilma selleta kirjutatakse callid chatti ja tiimitöö kannatab veidi.",
-      "entry": "<0>Liiga osalustasu</0> alates divisjonist Premier (hooaja tasu).",
+      "server": "<0>Sinu server</0> (${{cost}} nädalas): klanni oma server kodumatšideks ja <1>scrimideks</1>. Ilma selleta mängid nende serveris ja su kõige agressiivsem põhimängija on pingi pärast veidi rahulolematum (moraal −1 igal nädalal).",
+      "vent": "<0>Vent</0> (${{cost}} nädalas): ilma selleta kirjutab klann oma callid ja iga põhimängija on veidi rahulolematum (moraal −1 igal nädalal).",
+      "entry": "<0>Liiga osavõtutasu</0> alates Premierist (hooaja tasu, makstakse hooaja vahetusel; fond, mis seda maksta ei suuda, mängib divisjoni võrra madalamal).",
+      "entryAhead": "Selles divisjonis jäämine maksab järgmisel hooajal ${{entry}} osavõtutasu, mis makstakse hooaja vahetusel (auhinnaraha loeb). Fondis on ${{fund}}: kui siis ei piisa, mängid divisjoni võrra madalamal.",
       "lan": "<0>LAN-reisid</0>: LAN-turniiri {{worldLan}} lend ja osalustasu (umbes ${{cost}}). Ei saa maksta, ei saa minna.",
       "keep": "Hoia alles",
       "moreFrom": "Kust tuleb juurde",
-      "moreText": "Auhinnaraha play-off'idest ja LAN-idelt ning sponsor, kui kõrgemale tõused (kõigepealt LAN-kohvik, siis kõrvaklappide bränd). Sponsorid tahavad tulemusi.",
+      "moreText": "Auhinnaraha play-off'idest ja LAN-idelt ning sponsor, kui kõrgemale tõused (kõigepealt LAN-kohvik, siis kõrvaklappide bränd, siis riistvarabränd). Sponsorid tahavad tulemusi: võidud ja hea maine tõstavad nädalamakset, kaotused langetavad seda ning pikk kaotuste seeria võib sponsori ära viia (Relaxed-tasemel mitte).",
       "brokeFix": "Väljapääsud: võida (kui klann on rahul, panevad rohkemad raha juurde), kuluta vähem või loobu allpool Ventist või serverist, mis lööb moraali.",
       "zero": "Kui kassast ei jätku raha serverile või Ventile, mida pead, jääb see nädal ilma nendeta. Tasemel Hardcore makstakse arved esimesena, kassas olevast rahast, enne kui keegi juurde paneb, ja liiga palju maksmata nädalaid ühel hooajal lõpetab klanni: hoiatus loeb need kokku.",
       "close": "Sulge"
@@ -3900,6 +3911,8 @@
     "bench": "Pink",
     "benchEmpty": "Tühi. Keegi pole soojas.",
     "benchLine": "{{pos}}, {{form}}",
+    "benchRule": "Pingil istumine kurnab: iga teine järjestikune mäng pingil maksab 1 moraali. Kui ta ise palus, on ära või bännitud, see ei loe, ja mängimine alustab lugemist otsast.",
+    "banned": "Bännitud {{season}} lõpuni (cheatimissüüdistus)",
     "form": {
       "hot": "tulises hoos",
       "steady": "stabiilne",
@@ -6046,7 +6059,9 @@
     "needsNone": "Praegu ei oota sinult midagi.",
     "needsLocker_one": "{{count}} inimene ootab riietusruumis sinu vastust",
     "needsLocker_other": "{{count}} inimest ootab riietusruumis sinu vastust",
-    "needsLockerWhy": "{{names}}. Järgmine õhtu algab, kui nad on vastuse saanud.",
+    "needsLockerWhy": "{{names}}. Kui jätad vastamata, läheb igaühele järgmise õhtu alguses kehtima vaikevastus.",
+    "needsHold": "{{name}} küsimus peab järgmise õhtu kinni",
+    "needsHoldWhy": "Ükski õhtu ei alga enne, kui sa vastad. Teistele küsimustele läheb kehtima vaikevastus.",
     "answerGo": "Vasta",
     "needsTryouts_one": "Võta proovimängudelt klanni veel {{count}} mängija",
     "needsTryouts_other": "Võta proovimängudelt klanni veel {{count}} mängijat",
@@ -6198,7 +6213,7 @@
   },
   "help": {
     "sub": "Esimese nädala juhend, mida mis tähendab ja kus mis asub.",
-    "guideText": "Kuus lühikest sammu, mida teed niikuinii: tutvu klanniga, vasta riietusruumis, valmistu, mängi, loe tulemust, sinu esimene matšiõhtu.",
+    "guideText": "Seitse lühikest sammu, mida teed niikuinii: tutvu klanniga, vasta riietusruumis, valmistu, mängi, loe tulemust, vasta uuesti riietusruumis, sinu esimene matšiõhtu.",
     "guideAgain": "Näita esimese nädala juhendit uuesti",
     "guideBack": "Juhend on tagasi, igal Career-lehel kuni sinu esimese matšiõhtuni.",
     "whereTitle": "Kus mis on",

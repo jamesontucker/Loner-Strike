@@ -177,7 +177,8 @@ function Case({ claim, view, setView, openTab }: { claim: ClaimData; view: View;
             {(["cleared", "notProven", "guilty"] as const).map((v) => (
               <div key={v} className={`${v === "cleared" ? "ok" : v === "guilty" ? "bad" : ""}${verdict === v ? " is" : ""}`}>
                 <b>{t(`moreLeague.claim.verdict.${v}`)}</b>
-                {t(`moreLeague.claim.can.${v}`, { by })}
+                {/* (without a demo, how likely guilty is for a player far over the league: your name and a sponsor weigh in; accuse.rs guilty_pct) */}
+                {t(`moreLeague.claim.can.${v}`, { by, pct: String(ac.guiltyPct ?? 80) })}
               </div>
             ))}
           </div>

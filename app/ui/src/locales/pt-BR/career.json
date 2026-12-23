@@ -428,6 +428,8 @@
     "waitingAnswers_one": "{{count}} pessoa no Vestiário está esperando uma resposta antes.",
     "waitingAnswers_many": "{{count}} pessoas no Vestiário estão esperando uma resposta antes.",
     "waitingAnswers_other": "{{count}} pessoas no Vestiário estão esperando uma resposta antes.",
+    "holdsWho": "A pergunta de {{name}} no Vestiário segura a noite: responda primeiro.",
+    "defaultsNote": "As perguntas sem resposta no Vestiário ficam com a opção padrão quando a noite começa.",
     "toLocker": "Abrir o Vestiário",
     "playing": "Sendo jogada agora",
     "liveScore": "Round {{round}} de {{max}}: {{us}} - {{them}}",
@@ -1755,6 +1757,8 @@
     "promoted": "{{clan}} sobe para a {{league}}, com ${{prize}} de premiação.",
     "relegated": "{{clan}} cai para a {{league}}. Ninguém está falando disso. Todo mundo está falando disso.",
     "stayed": "{{clan}} fica na {{league}} por mais uma temporada.",
+    "cantEnter": "{{clan}} não conseguiram pagar a inscrição de ${{entry}} da {{league}} (o caixa tinha ${{fund}}) e começam a temporada na {{instead}}.",
+    "comebackLocal": "{{sponsor}} apoia {{clan}} pelo resto da temporada.",
     "mapsChanged": "{{year}}: o map pool das ligas muda. Entram: {{came}}. Saem: {{went}}.",
     "lastYear": "{{year}}: todo mundo diz que este é o último grande ano. Faça valer.",
     "past": {
@@ -2066,7 +2070,7 @@
       "dontSend": "Não mandar nada",
       "waitSent": "A demo está com os admins. Não há mais nada a fazer.",
       "waitNotSent": "Nenhuma demo enviada. Os admins decidem sem ela.",
-      "nobodyCheats": "{{name}} é um bot como todos no seu clã: ninguém no Career usa cheat. O que os admins decidem depende da prova que você dá e da sua reputação.",
+      "nobodyCheats": "{{name}} é um bot como todos no seu clã: ninguém no Career usa cheat. O que os admins decidem depende da prova que você dá, e um pouco da sua reputação e do seu patrocinador.",
       "pm": "mensagem privada",
       "locker": "Vestiário",
       "toThread": "Ler o tópico do fórum",
@@ -2074,7 +2078,7 @@
       "can": {
         "cleared": "Com demo. A acusação sai pela culatra: o {{by}} leva uma advertência, e você ganha reputação.",
         "notProven": "Nenhuma demo enviada. Uma acusação falsa ainda te ajuda: o pessoal fica do seu lado.",
-        "guilty": "Só se um jogador personalizado estiver muito acima da liga e nenhuma prova for enviada. Ban para esse jogador."
+        "guilty": "Só se um jogador personalizado estiver muito acima da liga e nenhuma prova for enviada, e nem sempre: agora, {{pct}} em 100 para você. Boa reputação e um patrocinador diminuem isso. Ban para esse jogador."
       },
       "delta": {
         "cleared": "Se inocentado: +8 de reputação. Patrocinadores e parceiros de scrim percebem.",
@@ -2142,6 +2146,7 @@
         "claim": "O tópico da acusação de cheat",
         "rep": "Sua reputação, {{word}}",
         "final": "Uma final",
+        "lan": "Uma LAN: a galera veio assistir",
         "close": "Um jogo apertado"
       },
       "after": "Depois da partida",
@@ -2289,6 +2294,7 @@
     },
     "start": "Começar a próxima temporada",
     "starting": "Começando a temporada…",
+    "cantEnter": "Entrar em {{league}} custa ${{entry}}, e o caixa vai ter ${{fund}} na virada da temporada, prêmio incluído: não dá, então na próxima temporada você joga em {{division}}.",
     "started": "Uma temporada nova. Mesmo clã, calendário novo.",
     "history": "Temporadas jogadas",
     "line": "{{season}} {{year}}, {{league}}: terminou em {{place}} de 8, {{won}}-{{lost}}, {{ended}}.",
@@ -2319,11 +2325,15 @@
       "headsets": "Patrocinador: uma marca de headset",
       "hardware": "Patrocinador: uma marca de hardware"
     },
-    "sponsorText": "Paga ${{pays}} por semana. Quer resultado.",
+    "sponsorText": "Agora paga ${{pays}} por semana: {{pct}}% dos ${{base}} dele, pelas suas últimas quatro partidas da liga ({{wins}}-{{losses}}) e pela sua reputação.",
+    "sponsorRisk": "Derrotas seguidas na liga: {{run}}. Mais uma e o patrocinador sai pelo resto da temporada (reputação melhor te dá mais derrotas antes disso).",
+    "sponsorGoneText": "Seu patrocinador saiu depois de uma sequência de derrotas na liga. Vença {{need}} partidas da liga seguidas ({{run}} até agora) e um patrocinador local apoia vocês pelo resto da temporada pela metade; o patrocinador da divisão assina de novo na próxima temporada.",
+    "comebackText": "apoia vocês pelo resto da temporada depois da virada: ${{pays}} por semana, metade do que o patrocinador da divisão pagava.",
     "lastWeek": "Semana passada",
     "chipIn": "Membros que contribuíram: {{count}}",
     "drift": "Trocados e pequenas doações",
     "sponsor": "{{who}}",
+    "sponsorGone": "{{who}} (saiu)",
     "server": "O servidor",
     "vent": "Vent",
     "no_server": "Sem servidor nesta semana",
@@ -2731,7 +2741,7 @@
     "goals": {
       "win": {
         "label": "Time de ponta.",
-        "text": "Expectativa: ganhar a liga."
+        "text": "Expectativa: ganhar os playoffs."
       },
       "playoffs": {
         "label": "Meio de tabela.",
@@ -3471,7 +3481,7 @@
     },
     "open": {
       "word": "Open",
-      "text": "Open é a liga mais baixa. Ganhe a sua divisão para subir: Open, Main, Premier, Invite."
+      "text": "Open é a liga mais baixa. Ganhe os playoffs da sua liga para subir (o primeiro lugar na tabela não basta): Open, Main, Premier, Invite."
     },
     "roster": {
       "word": "trava de elenco",
@@ -3847,13 +3857,14 @@
       "lasts_other": "Nesse ritmo ele dura mais {{count}} semanas, mais ou menos.",
       "grows": "Nesse ritmo ele cresce toda semana.",
       "paysFor": "O que ele paga",
-      "server": "<0>Seu servidor</0> (${{cost}} por semana): partidas em casa e <1>scrims</1> no seu próprio servidor, ping baixo. Sem ele, vocês jogam no servidor deles.",
-      "vent": "<0>Vent</0> (${{cost}} por semana): sem ele, as calls são digitadas e o trabalho em equipe cai um pouco.",
-      "entry": "<0>Inscrição na liga</0> do Premier para cima (uma taxa por temporada).",
+      "server": "<0>Seu servidor</0> (${{cost}} por semana): o servidor do próprio clã para as partidas em casa e os <1>scrims</1>. Sem ele, vocês jogam no servidor deles, e seu titular mais agressivo fica um pouco mais insatisfeito com o ping (moral −1 por semana).",
+      "vent": "<0>Vent</0> (${{cost}} por semana): sem ele o clã digita as calls, e cada titular fica um pouco mais insatisfeito (moral −1 por semana).",
+      "entry": "<0>Inscrição na liga</0> do Premier para cima (uma taxa por temporada, paga na virada da temporada; um caixa que não consegue pagar joga uma divisão abaixo).",
+      "entryAhead": "Continuar nesta divisão custa ${{entry}} de inscrição na próxima temporada, pagos na virada da temporada (premiação conta). O caixa tem ${{fund}}: se faltar na hora, você joga uma divisão abaixo.",
       "lan": "<0>Viagens para LAN</0>: o voo e a inscrição do {{worldLan}} (uns ${{cost}}). Sem dinheiro, sem viagem.",
       "keep": "Manter",
       "moreFrom": "De onde vem mais",
-      "moreText": "Premiação dos playoffs e das LANs, e um patrocinador quando vocês sobem (primeiro uma lan house, depois uma marca de headset). Patrocinador quer resultado.",
+      "moreText": "Premiação dos playoffs e das LANs, e um patrocinador quando vocês sobem (primeiro uma lan house, depois uma marca de headset, depois uma marca de hardware). Patrocinador quer resultado: vitórias e boa reputação aumentam o pagamento semanal, derrotas diminuem, e uma sequência longa de derrotas pode custar o patrocinador (não no Relaxed).",
       "brokeFix": "Saídas: ganhar (mais gente do clã contribui quando está feliz), gastar menos, ou cortar o Vent ou o servidor aqui embaixo, o que derruba o moral.",
       "zero": "Quando o caixa não consegue pagar o servidor ou o Vent que vocês mantêm, aquela semana fica sem eles. No Hardcore as contas são pagas primeiro, com o que tem no caixa, antes de qualquer contribuição, e semanas demais sem pagar numa temporada acabam com o clã: o aviso vai contando.",
       "close": "Fechar"
@@ -3949,6 +3960,8 @@
     "bench": "Banco",
     "benchEmpty": "Vazio. Ninguém aquecendo.",
     "benchLine": "{{pos}}, {{form}}",
+    "benchRule": "Ficar de fora desgasta: a cada segunda partida seguida no banco, −1 de moral. Pedir pra sair, estar ausente ou banido não conta, e jogar zera a contagem.",
+    "banned": "Banido pelo resto de {{season}} (acusação de cheat)",
     "form": {
       "hot": "pegando fogo",
       "steady": "estável",
@@ -6117,7 +6130,9 @@
     "needsLocker_one": "{{count}} esperando sua resposta no Vestiário",
     "needsLocker_many": "{{count}} esperando sua resposta no Vestiário",
     "needsLocker_other": "{{count}} esperando sua resposta no Vestiário",
-    "needsLockerWhy": "{{names}}. A próxima noite só começa depois que tiverem uma resposta.",
+    "needsLockerWhy": "{{names}}. Se ficarem sem resposta, cada uma fica com a opção padrão quando a próxima noite começar.",
+    "needsHold": "A pergunta de {{name}} segura a próxima noite",
+    "needsHoldWhy": "Nenhuma noite começa até você responder. As outras perguntas ficam com a opção padrão.",
     "answerGo": "Responder",
     "needsTryouts_one": "Contrate mais {{count}} jogador na Peneira",
     "needsTryouts_many": "Contrate mais {{count}} jogadores na Peneira",
@@ -6277,7 +6292,7 @@
   },
   "help": {
     "sub": "O guia da primeira semana, o que cada coisa significa e onde as coisas ficam.",
-    "guideText": "Seis passos curtos que você faria de qualquer jeito: conhecer o clã, responder no Vestiário, se preparar, jogar, ler o resultado e a sua primeira noite de partida.",
+    "guideText": "Sete passos curtos que você faria de qualquer jeito: conhecer o clã, responder no Vestiário, se preparar, jogar, ler o resultado, responder de novo no Vestiário e a sua primeira noite de partida.",
     "guideAgain": "Mostrar o guia da primeira semana de novo",
     "guideBack": "O guia voltou, em todas as páginas do Career até a sua primeira noite de partida.",
     "whereTitle": "Onde as coisas ficam",

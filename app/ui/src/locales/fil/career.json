@@ -423,6 +423,8 @@
     "playNoteCoach": "Ikaw ang coach: sa “Panoorin”, nasa gilid ka ng game para mag-call; sa “Ipalaro sa mga bot”, sa nakatagong server ito lalaruin.",
     "waitingAnswers_one": "{{count}} tao sa Locker room ang naghihintay muna ng sagot.",
     "waitingAnswers_other": "{{count}} tao sa Locker room ang naghihintay muna ng sagot.",
+    "holdsWho": "Pinipigil ng tanong ni {{name}} sa Locker room ang gabing ito: sagutin mo muna.",
+    "defaultsNote": "Ang mga tanong sa Locker room na hindi nasagot ay mapupunta sa default pagsimula ng gabi.",
     "toLocker": "Buksan ang Locker room",
     "playing": "Nilalaro ngayon",
     "liveScore": "Round {{round}} sa {{max}}: {{us}} - {{them}}",
@@ -1744,6 +1746,8 @@
     "promoted": "Aakyat ang {{clan}} sa {{league}}, may ${{prize}} na premyo.",
     "relegated": "Bababa ang {{clan}} sa {{league}}. Walang nag-uusap tungkol dito. Lahat nag-uusap tungkol dito.",
     "stayed": "Mananatili ang {{clan}} sa {{league}} nang isa pang season.",
+    "cantEnter": "Hindi nabayaran ng {{clan}} ang ${{entry}} na entry fee para sa {{league}} (${{fund}} ang laman ng fund) kaya sa {{instead}} sila magsisimula ng season.",
+    "comebackLocal": "Sinusuportahan ng {{sponsor}} ang {{clan}} sa natitirang season.",
     "mapsChanged": "{{year}}: nagbabago ang map pool ng mga liga. Pasok: {{came}}. Labas: {{went}}.",
     "lastYear": "{{year}}: sabi ng lahat, ito na ang huling malaking taon. Sulitin mo.",
     "past": {
@@ -2051,7 +2055,7 @@
       "dontSend": "Huwag magpadala ng kahit ano",
       "waitSent": "Nasa mga admin na ang demo. Wala ka nang ibang gagawin.",
       "waitNotSent": "Walang naipadalang demo. Magpapasya ang mga admin nang wala ito.",
-      "nobodyCheats": "Bot si {{name}} gaya ng lahat sa clan mo: walang nagche-cheat sa Career. Nakadepende ang pasya ng mga admin sa ebidensyang ibibigay mo at sa reputasyon mo.",
+      "nobodyCheats": "Bot si {{name}} gaya ng lahat sa clan mo: walang nagche-cheat sa Career. Nakadepende ang pasya ng mga admin sa ebidensyang ibibigay mo, at kaunti sa reputasyon at sponsor mo.",
       "pm": "private message",
       "locker": "Locker room",
       "toThread": "Basahin ang thread sa forum",
@@ -2059,7 +2063,7 @@
       "can": {
         "cleared": "May demo. Babalik sa kanila ang akusasyon: mabibigyan ng warning ang {{by}}, at tataas ang reputasyon mo.",
         "notProven": "Walang naipadalang demo. Nakakatulong pa rin sa iyo ang maling akusasyon: kakampihan ka ng mga tao.",
-        "guilty": "Kapag lang may custom player na sobrang taas sa liga at walang naipadalang ebidensya. Ban para sa player na iyon."
+        "guilty": "Kapag lang may custom player na sobrang taas sa liga at walang naipadalang ebidensya, at hindi pa rin palagi: {{pct}} sa 100 para sa iyo ngayon. Pinabababa ito ng magandang reputasyon at ng sponsor. Ban para sa player na iyon."
       },
       "delta": {
         "cleared": "Kapag malinis: +8 reputasyon. Mapapansin ng mga sponsor at scrim partner.",
@@ -2127,6 +2131,7 @@
         "claim": "Ang thread ng akusasyon ng cheat",
         "rep": "Ang reputasyon mo, {{word}}",
         "final": "Isang final",
+        "lan": "LAN: dumayo ang mga tao para manood",
         "close": "Dikit na laro"
       },
       "after": "Pagkatapos ng match",
@@ -2273,6 +2278,7 @@
     },
     "start": "Simulan ang susunod na season",
     "starting": "Sinisimulan ang season…",
+    "cantEnter": "Nagkakahalaga ng ${{entry}} ang pagpasok sa {{league}}, at ${{fund}} ang laman ng fund pagpalit ng season, kasama ang premyo: kulang, kaya sa susunod na season sa {{division}} ka maglalaro.",
     "started": "Bagong season. Parehong clan, bagong kalendaryo.",
     "history": "Mga nalarong season",
     "line": "{{season}} {{year}}, {{league}}: natapos sa ika-{{place}} sa 8, {{won}}-{{lost}}, {{ended}}.",
@@ -2303,11 +2309,15 @@
       "headsets": "Sponsor: isang brand ng headset",
       "hardware": "Sponsor: isang brand ng PC hardware"
     },
-    "sponsorText": "Nagbabayad ng ${{pays}} bawat linggo. Gusto ng resulta.",
+    "sponsorText": "Nagbabayad na ngayon ng ${{pays}} bawat linggo: {{pct}}% ng ${{base}} nito, ayon sa huling apat na laban mo sa liga ({{wins}}-{{losses}}) at sa reputasyon mo.",
+    "sponsorRisk": "Sunod-sunod na talo sa liga: {{run}}. Isa pa at aalis ang sponsor sa natitirang season (mas maraming talo ang kaya bago iyon kapag mas maganda ang reputasyon).",
+    "sponsorGoneText": "Umalis ang sponsor mo pagkatapos ng sunod-sunod na talo sa liga. Manalo ng {{need}} sunod-sunod na laban sa liga ({{run}} pa lang) at susuportahan ka ng isang lokal na sponsor sa natitirang season sa kalahating bayad; pipirma ulit ang sponsor ng division sa susunod na season.",
+    "comebackText": "sumusuporta sa iyo sa natitirang season pagkatapos ng comeback mo: ${{pays}} bawat linggo, kalahati ng bayad ng sponsor ng division.",
     "lastWeek": "Noong nakaraang linggo",
     "chipIn": "{{count}} member ang nag-ambag",
     "drift": "Barya at maliliit na donasyon",
     "sponsor": "{{who}}",
+    "sponsorGone": "{{who}} (umalis)",
     "server": "Ang server",
     "vent": "Vent",
     "no_server": "Walang server ngayong linggo",
@@ -2709,7 +2719,7 @@
     "goals": {
       "win": {
         "label": "Top team.",
-        "text": "Inaasahan: manalo sa liga."
+        "text": "Inaasahan: manalo sa playoffs."
       },
       "playoffs": {
         "label": "Gitna ng standings.",
@@ -3433,7 +3443,7 @@
     },
     "open": {
       "word": "Open",
-      "text": "Open ang pinakamababang liga. Manalo sa division mo para umakyat: Open, Main, Premier, Invite."
+      "text": "Open ang pinakamababang liga. Manalo sa playoffs ng liga mo para umakyat (hindi sapat ang manguna sa table): Open, Main, Premier, Invite."
     },
     "roster": {
       "word": "roster lock",
@@ -3801,13 +3811,14 @@
       "lasts_other": "Sa ganitong takbo, tatagal pa ito nang mga {{count}} linggo.",
       "grows": "Sa ganitong takbo, lumalaki ito bawat linggo.",
       "paysFor": "Ano ang binabayaran nito",
-      "server": "<0>Server mo</0> (${{cost}} bawat linggo): mga home match at <1>scrim</1> sa sarili mong server, mababang ping. Kapag wala nito, sa server nila kayo maglalaro.",
-      "vent": "<0>Vent</0> (${{cost}} bawat linggo): kapag wala nito, tina-type ang mga call at bumababa nang kaunti ang teamwork.",
-      "entry": "<0>Entry sa liga</0> mula Premier pataas (bayad bawat season).",
+      "server": "<0>Server mo</0> (${{cost}} bawat linggo): sariling server ng clan para sa mga home match at <1>scrim</1>. Kapag wala nito, sa server nila kayo maglalaro, at medyo maiinis sa ping ang pinaka-agresibo mong starter (morale −1 bawat linggo).",
+      "vent": "<0>Vent</0> (${{cost}} bawat linggo): kapag wala nito, tina-type ng clan ang mga call, at medyo maiinis ang bawat starter (morale −1 bawat linggo).",
+      "entry": "<0>Entry fee ng liga</0> mula Premier pataas (bayad kada season, binabayaran pagpalit ng season; ang fund na hindi makabayad ay maglalaro sa isang division na mas mababa).",
+      "entryAhead": "Ang pananatili sa division na ito ay may ${{entry}} na entry fee sa susunod na season, binabayaran pagpalit ng season (kasama ang premyo). ${{fund}} ang laman ng fund: kapag kulang pa rin noon, isang division na mas mababa ka maglalaro.",
       "lan": "<0>Biyahe sa LAN</0>: flight at entry sa {{worldLan}} (mga ${{cost}}). Walang pambayad, walang punta.",
       "keep": "Panatilihin",
       "moreFrom": "Saan pa nanggagaling ang pera",
-      "moreText": "Premyo mula sa playoffs at mga LAN, at sponsor kapag umakyat ka (una ang isang LAN café, tapos isang brand ng headset). Resulta ang gusto ng mga sponsor.",
+      "moreText": "Premyo mula sa playoffs at mga LAN, at sponsor kapag umakyat ka (una ang isang LAN café, tapos isang brand ng headset, tapos isang brand ng hardware). Resulta ang gusto ng mga sponsor: tumataas ang lingguhang bayad sa panalo at magandang reputasyon, bumababa sa talo, at puwedeng mawala ang sponsor sa mahabang sunod-sunod na talo (hindi sa Relaxed).",
       "brokeFix": "Mga paraan palabas: manalo (mas maraming nag-aambag sa clan kapag masaya sila), gumastos nang mas kaunti, o tanggalin ang Vent o ang server sa ibaba, na nakakasira sa morale.",
       "zero": "Kapag hindi kayang bayaran ng pondo ang server o Vent na hawak mo, wala kayo nito sa linggong iyon. Sa Hardcore, bills muna ang binabayaran mula sa laman ng pondo bago mag-ambag ang kahit sino, at kapag sobrang dami ng linggong hindi bayad sa iisang season, tapos ang clan: binibilang ito ng babala.",
       "close": "Isara"
@@ -3901,6 +3912,8 @@
     "bench": "Bench",
     "benchEmpty": "Walang laman. Walang nakahanda.",
     "benchLine": "{{pos}}, {{form}}",
+    "benchRule": "Nakakapagod sa player ang laging nasa bench: bawat ikalawang sunod-sunod na laban sa bench ay −1 morale. Hindi bilang kapag siya mismo ang humiling, wala siya, o naka-ban, at nagsisimula ulit ang bilang kapag naglaro siya.",
+    "banned": "Ban hanggang matapos ang {{season}} (paratang ng pandaraya)",
     "form": {
       "hot": "mainit",
       "steady": "steady",
@@ -6047,7 +6060,9 @@
     "needsNone": "Walang kailangan sa iyo ngayon.",
     "needsLocker_one": "{{count}} ang naghihintay ng sagot mo sa Locker room",
     "needsLocker_other": "{{count}} ang naghihintay ng sagot mo sa Locker room",
-    "needsLockerWhy": "{{names}}. Magsisimula ang susunod na gabi kapag nasagot mo na sila.",
+    "needsLockerWhy": "{{names}}. Kapag hindi sinagot, mapupunta ang bawat isa sa default nito pagsimula ng susunod na gabi.",
+    "needsHold": "Pinipigil ng tanong ni {{name}} ang susunod na gabi",
+    "needsHoldWhy": "Walang gabing magsisimula hangga't hindi mo ito sinasagot. Ang ibang tanong ay mapupunta sa default.",
     "answerGo": "Sagutin",
     "needsTryouts_one": "Mag-sign ng {{count}} pang player sa Tryouts",
     "needsTryouts_other": "Mag-sign ng {{count}} pang player sa Tryouts",
@@ -6199,7 +6214,7 @@
   },
   "help": {
     "sub": "Ang guide sa unang linggo, ang ibig sabihin ng bawat bagay, at kung nasaan ang mga ito.",
-    "guideText": "Anim na maiikling hakbang na gagawin mo rin naman: kilalanin ang clan, sagutin ang Locker room, maghanda, maglaro, basahin ang resulta, ang unang match night mo.",
+    "guideText": "Pitong maiikling hakbang na gagawin mo rin naman: kilalanin ang clan, sagutin ang Locker room, maghanda, maglaro, basahin ang resulta, sagutin ulit ang Locker room, ang unang match night mo.",
     "guideAgain": "Ipakita ulit ang guide sa unang linggo",
     "guideBack": "Bumalik na ang guide, sa bawat page ng Career hanggang sa unang match night mo.",
     "whereTitle": "Nasaan ang mga bagay",

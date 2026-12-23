@@ -17,6 +17,7 @@ import { formWord, gk, memoryText, RolePanel } from "./parts";
 import type { TabProps } from "./tabProps";
 import { CARD_STATS, failed, type Career, type Fail, type Player, type View } from "./types";
 import { Ringer } from "./CareerFriends";
+import { seasonName } from "./earlier";
 import "../botfriends/botfriends.css";
 import type { Heads, StagePerson } from "./Lineup3D";
 import "./team.css";
@@ -213,7 +214,9 @@ export default function Team({ view, setView, openTab }: TabProps) {
   const saving = busy(lineupKey);
   const swappable = (id: string) => id === YOU || members.some((p) => p.id === id);
   const benchFlag = (id: string) => id !== YOU && !!by(id)?.bench;
-  const canSwap = (a: string, b: string) => a !== b && swappable(a) && swappable(b) && !(benchFlag(a) && benchFlag(b)) && !(a === YOU && benchFlag(b)) && !(b === YOU && benchFlag(a));
+  // (a player banned by a cheating verdict can't come in from the bench till the season's turn: accuse.rs)
+  const bannedIn = (id: string) => benchFlag(id) && !!c.players.find((p) => p.id === id)?.banned;
+  const canSwap = (a: string, b: string) => a !== b && swappable(a) && swappable(b) && !(benchFlag(a) && benchFlag(b)) && !(a === YOU && benchFlag(b)) && !(b === YOU && benchFlag(a)) && !bannedIn(a) && !bannedIn(b);
   const [mode, setMode] = useState<{ from: string; only?: "five" | "bench" } | null>(null);
   const [drag, setDrag] = useState<{ from: string; over: string | null } | null>(null);
   const [moved, setMoved] = useState<string[]>([]);
@@ -499,6 +502,8 @@ export default function Team({ view, setView, openTab }: TabProps) {
       <section className="team-under">
         <div className="team-bench">
           <h2>{t("team2.bench")}</h2>
+          {/* (the bench's one rule: people.rs bench_after_match) */}
+          {bench.length > 0 && <p className="sm muted" data-bench-rule>{t("team2.benchRule")}</p>}
           <div className="row" role="group" aria-label={t("team2.bench")} onKeyDown={arrows}>
             {bench.length ? (
               bench.map((p) => {
@@ -524,6 +529,7 @@ export default function Team({ view, setView, openTab }: TabProps) {
                       <span>
                         <b>{p.name}</b>
                         <span className="sm">{t("team2.benchLine", { pos: t(`lineup.pos.${p.pos}`), form: t(`team2.form.${formWord(p)}`) })}</span>
+                        {p.banned && <span className="sm rooms-warn" data-banned>{t("team2.banned", { season: seasonName(t, typeof p.banned === "object" ? p.banned : { season: c.season, year: c.year }) })}</span>}
                         <Mood v={p.feel} />
                       </span>
                       {pk.chip && <span className="team-chip" aria-hidden="true">{pk.chip}</span>}

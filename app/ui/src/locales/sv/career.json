@@ -423,6 +423,8 @@
     "playNoteCoach": "Du är coach: ”Titta” sätter dig vid sidan av matchen för att calla den; ”Låt bottarna spela” kör den på den dolda servern.",
     "waitingAnswers_one": "{{count}} person i Omklädningsrummet väntar på svar först.",
     "waitingAnswers_other": "{{count}} personer i Omklädningsrummet väntar på svar först.",
+    "holdsWho": "Frågan från {{name}} i Omklädningsrummet håller kvar kvällen: svara på den först.",
+    "defaultsNote": "Obesvarade frågor i Omklädningsrummet får sitt standardval när kvällen börjar.",
     "toLocker": "Öppna Omklädningsrummet",
     "playing": "Spelas nu",
     "liveScore": "Rond {{round}} av {{max}}: {{us}} - {{them}}",
@@ -1744,6 +1746,8 @@
     "promoted": "{{clan}} går upp till {{league}}, med ${{prize}} i prispengar.",
     "relegated": "{{clan}} åker ner till {{league}}. Ingen pratar om det. Alla pratar om det.",
     "stayed": "{{clan}} stannar i {{league}} en säsong till.",
+    "cantEnter": "{{clan}} kunde inte betala anmälningsavgiften på ${{entry}} för {{league}} (kassan hade ${{fund}}) och börjar säsongen i {{instead}}.",
+    "comebackLocal": "{{sponsor}} backar {{clan}} resten av säsongen.",
     "mapsChanged": "{{year}}: ligornas banpool ändras. In: {{came}}. Ut: {{went}}.",
     "lastYear": "{{year}}: alla säger att det här är det sista stora året. Se till att det blir värt det.",
     "past": {
@@ -2051,7 +2055,7 @@
       "dontSend": "Skicka ingenting",
       "waitSent": "Demon ligger hos admins. Inget mer att göra.",
       "waitNotSent": "Ingen demo skickad. Admins avgör utan en.",
-      "nobodyCheats": "{{name}} är en bot som alla i din klan: ingen i Career fuskar. Vad admins avgör beror på bevisen du ger och på ert rykte.",
+      "nobodyCheats": "{{name}} är en bot som alla i din klan: ingen i Career fuskar. Vad admins avgör beror på bevisen du ger, och lite på ert rykte och er sponsor.",
       "pm": "privat meddelande",
       "locker": "Omklädningsrummet",
       "toThread": "Läs forumtråden",
@@ -2059,7 +2063,7 @@
       "can": {
         "cleared": "Med en demo. Anklagelsen slår tillbaka: {{by}} får en varning, och ert rykte stiger.",
         "notProven": "Ingen demo skickad. En falsk anklagelse hjälper er ändå: folk tar er sida.",
-        "guilty": "Bara om en egen spelare ligger långt över ligan och inga bevis skickas. Ban för den spelaren."
+        "guilty": "Bara om en egen spelare ligger långt över ligan och inga bevis skickas, och inte ens då alltid: för er nu {{pct}} av 100. Ett gott rykte och en sponsor sänker det. Ban för den spelaren."
       },
       "delta": {
         "cleared": "Om friad: +8 rykte. Sponsorer och scrimpartners märker det.",
@@ -2127,6 +2131,7 @@
         "claim": "Tråden om fuskanklagelsen",
         "rep": "Ert rykte: {{word}}",
         "final": "En final",
+        "lan": "Ett LAN: folk kom för att titta",
         "close": "En jämn match"
       },
       "after": "Efter matchen",
@@ -2273,6 +2278,7 @@
     },
     "start": "Starta nästa säsong",
     "starting": "Startar säsongen…",
+    "cantEnter": "{{league}} kostar ${{entry}} i anmälningsavgift, och kassan har ${{fund}} vid säsongsskiftet, prispengar inräknade: det räcker inte, så nästa säsong spelar ni i {{division}}.",
     "started": "En ny säsong. Samma klan, ny kalender.",
     "history": "Spelade säsonger",
     "line": "{{season}} {{year}}, {{league}}: slutade på plats {{place}} av 8, {{won}}-{{lost}}, {{ended}}.",
@@ -2303,11 +2309,15 @@
       "headsets": "Sponsor: ett headsetmärke",
       "hardware": "Sponsor: ett hårdvarumärke"
     },
-    "sponsorText": "Betalar ${{pays}} i veckan. Vill se resultat.",
+    "sponsorText": "Betalar nu ${{pays}} i veckan: {{pct}} % av sina ${{base}}, efter era fyra senaste ligamatcher ({{wins}}-{{losses}}) och ert rykte.",
+    "sponsorRisk": "Ligaförluster i rad: {{run}}. En till och sponsorn hoppar av resten av säsongen (ett bättre rykte ger er fler förluster innan dess).",
+    "sponsorGoneText": "Er sponsor hoppade av efter en rad ligaförluster. Vinn {{need}} ligamatcher i rad ({{run}} hittills) så backar en lokal sponsor er resten av säsongen för halva summan; divisionens sponsor skriver på igen nästa säsong.",
+    "comebackText": "backar er resten av säsongen efter comebacken: ${{pays}} i veckan, hälften av vad divisionens sponsor betalade.",
     "lastWeek": "Förra veckan",
     "chipIn": "Medlemmar som lade in pengar: {{count}}",
     "drift": "Växel och små donationer",
     "sponsor": "{{who}}",
+    "sponsorGone": "{{who}} (hoppade av)",
     "server": "Servern",
     "vent": "Vent",
     "no_server": "Ingen server den här veckan",
@@ -2709,7 +2719,7 @@
     "goals": {
       "win": {
         "label": "Topplag.",
-        "text": "Förväntningar: vinn ligan."
+        "text": "Förväntningar: vinn slutspelet."
       },
       "playoffs": {
         "label": "Mitten av tabellen.",
@@ -3433,7 +3443,7 @@
     },
     "open": {
       "word": "Open",
-      "text": "Open är den lägsta ligan. Vinn din division för att gå upp: Open, Main, Premier, Invite."
+      "text": "Open är den lägsta ligan. Vinn din ligas slutspel för att gå upp (förstaplatsen i tabellen räcker inte): Open, Main, Premier, Invite."
     },
     "roster": {
       "word": "trupplåsning",
@@ -3801,13 +3811,14 @@
       "lasts_other": "I den här takten räcker den ungefär {{count}} veckor till.",
       "grows": "I den här takten växer den varje vecka.",
       "paysFor": "Vad den betalar",
-      "server": "<0>Er server</0> (${{cost}} i veckan): hemmamatcher och <1>scrims</1> på er egen server, låg ping. Utan den spelar ni på deras.",
-      "vent": "<0>Vent</0> (${{cost}} i veckan): utan den skrivs alla calls, och lagspelet blir lite sämre.",
-      "entry": "<0>Ligaavgift</0> från Premier och uppåt (en avgift per säsong).",
+      "server": "<0>Er server</0> (${{cost}} i veckan): klanens egen server för hemmamatcher och <1>scrims</1>. Utan den spelar ni på deras, och er mest aggressiva startspelare blir lite missnöjdare med pingen (moral −1 varje vecka).",
+      "vent": "<0>Vent</0> (${{cost}} i veckan): utan den skriver klanen sina calls, och varje startspelare blir lite missnöjdare (moral −1 varje vecka).",
+      "entry": "<0>Anmälningsavgift</0> från Premier och uppåt (en avgift per säsong, betalas vid säsongsskiftet; en kassa som inte kan betala den spelar en division lägre).",
+      "entryAhead": "Att stanna i den här divisionen kostar ${{entry}} i anmälningsavgift nästa säsong, betalas vid säsongsskiftet (prispengar räknas). Kassan har ${{fund}}: räcker det inte då, spelar ni en division lägre.",
       "lan": "<0>LAN-resor</0>: flyg och avgift till {{worldLan}} (ungefär ${{cost}}). Kan ni inte betala, kan ni inte åka.",
       "keep": "Behåll",
       "moreFrom": "Var mer pengar kommer ifrån",
-      "moreText": "Prispengar från slutspel och LAN, och en sponsor när ni klättrar (först ett LAN-café, sedan ett headsetmärke). Sponsorer vill se resultat.",
+      "moreText": "Prispengar från slutspel och LAN, och en sponsor när ni klättrar (först ett LAN-café, sedan ett headsetmärke, sedan ett hårdvarumärke). Sponsorer vill se resultat: vinster och ett gott rykte höjer veckans betalning, förluster sänker den, och en lång förlustsvit kan kosta er sponsorn (inte på Relaxed).",
       "brokeFix": "Vägar ut: vinn (fler i klanen skjuter till när de är nöjda), gör av med mindre, eller säg upp Vent eller servern nedan, vilket sänker moralen.",
       "zero": "När kassan inte kan betala servern eller Vent som ni har, blir ni utan dem den veckan. På Hardcore betalas räkningarna först, med det som finns i kassan, innan någon skjuter till, och för många obetalda veckor under en säsong är slutet för klanen: varningen räknar dem.",
       "close": "Stäng"
@@ -3901,6 +3912,8 @@
     "bench": "Bänken",
     "benchEmpty": "Tom. Ingen värmer upp.",
     "benchLine": "{{pos}}, {{form}}",
+    "benchRule": "Bänken tär på en spelare: varannan match i rad på bänken kostar 1 moral. Att själv be om vila, vara borta eller bannad räknas inte, och att spela börjar räkningen om.",
+    "banned": "Bannad resten av {{season}} (fuskanklagelse)",
     "form": {
       "hot": "het",
       "steady": "stabil",
@@ -6047,7 +6060,9 @@
     "needsNone": "Inget väntar på dig just nu.",
     "needsLocker_one": "{{count}} väntar på ditt svar i Omklädningsrummet",
     "needsLocker_other": "{{count}} väntar på ditt svar i Omklädningsrummet",
-    "needsLockerWhy": "{{names}}. Nästa kväll börjar när de har fått svar.",
+    "needsLockerWhy": "{{names}}. Får en fråga inget svar gäller dess standardval när nästa kväll börjar.",
+    "needsHold": "Frågan från {{name}} håller kvar nästa kväll",
+    "needsHoldWhy": "Ingen kväll börjar förrän du svarar. För de andra frågorna gäller standardvalet.",
     "answerGo": "Svara",
     "needsTryouts_one": "Värva {{count}} spelare till på Provspel",
     "needsTryouts_other": "Värva {{count}} spelare till på Provspel",
@@ -6199,7 +6214,7 @@
   },
   "help": {
     "sub": "Första veckans guide, vad allt betyder och var saker finns.",
-    "guideText": "Sex korta steg som du gör ändå: möt klanen, svara i Omklädningsrummet, gör dig redo, spela, läs resultatet, din första matchkväll.",
+    "guideText": "Sju korta steg som du gör ändå: möt klanen, svara i Omklädningsrummet, gör dig redo, spela, läs resultatet, svara i Omklädningsrummet igen, din första matchkväll.",
     "guideAgain": "Visa första veckans guide igen",
     "guideBack": "Guiden är tillbaka, på varje Career-sida fram till din första matchkväll.",
     "whereTitle": "Var saker finns",

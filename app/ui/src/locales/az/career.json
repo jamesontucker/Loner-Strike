@@ -425,6 +425,8 @@
     "playNoteCoach": "Siz məşqçisiniz: «İzlə» sizi oyunun kənarına qoyur ki, oyunu idarə edəsiniz; «Botlar oynasın» onu gizli serverdə oynadır.",
     "waitingAnswers_one": "Soyunma otağında {{count}} nəfər əvvəlcə cavab gözləyir.",
     "waitingAnswers_other": "Soyunma otağında {{count}} nəfər əvvəlcə cavab gözləyir.",
+    "holdsWho": "{{name}} adlı oyunçunun Soyunma otağındakı sualı bu gecəni saxlayır: əvvəlcə ona cavab verin.",
+    "defaultsNote": "Soyunma otağında cavabsız qalan suallarda gecə başlayanda standart cavab seçilir.",
     "toLocker": "Soyunma otağını aç",
     "playing": "İndi oynanır",
     "liveScore": "Raund {{round}}/{{max}}: {{us}} - {{them}}",
@@ -1746,6 +1748,8 @@
     "promoted": "{{clan}} {{league}} liqasına yüksəlir, ${{prize}} mükafat pulu ilə.",
     "relegated": "{{clan}} {{league}} liqasına düşür. Heç kim bu barədə danışmır. Hamı bu barədə danışır.",
     "stayed": "{{clan}} daha bir mövsüm {{league}} liqasında qalır.",
+    "cantEnter": "{{clan}} {{league}} üçün ${{entry}} giriş haqqını ödəyə bilmədi (fondda ${{fund}} var idi) və mövsümə {{instead}} ilə başlayır.",
+    "comebackLocal": "{{sponsor}} mövsümün qalanında {{clan}} klanını dəstəkləyir.",
     "mapsChanged": "{{year}}: liqaların xəritə hovuzu dəyişir. Gələnlər: {{came}}. Gedənlər: {{went}}.",
     "lastYear": "{{year}}: hamı deyir bu, son böyük ildir. Fürsəti qaçırmayın.",
     "past": {
@@ -2053,7 +2057,7 @@
       "dontSend": "Heç nə göndərmə",
       "waitSent": "Demo adminlərdədir. Başqa heç nə etmək lazım deyil.",
       "waitNotSent": "Demo göndərilmədi. Adminlər onsuz qərar verir.",
-      "nobodyCheats": "{{name}} klanınızdakı hamı kimi botdur: Career rejimində heç kim çit işlətmir. Adminlərin qərarı verdiyiniz sübutdan və nüfuzunuzdan asılıdır.",
+      "nobodyCheats": "{{name}} klanınızdakı hamı kimi botdur: Career rejimində heç kim çit işlətmir. Adminlərin qərarı verdiyiniz sübutdan, bir az da nüfuzunuzdan və sponsorunuzdan asılıdır.",
       "pm": "şəxsi mesaj",
       "locker": "Soyunma otağı",
       "toThread": "Forumdakı mövzunu oxu",
@@ -2061,7 +2065,7 @@
       "can": {
         "cleared": "Demo ilə. İddia onların öz əleyhinə dönür: {{by}} xəbərdarlıq alır, siz isə nüfuz qazanırsınız.",
         "notProven": "Demo göndərilmədi. Yalan iddia yenə sizə kömək edir: insanlar sizin tərəfinizi tutur.",
-        "guilty": "Yalnız yaradılmış oyunçu liqadan çox yuxarıdadırsa və sübut göndərilməyibsə. O oyunçuya ban."
+        "guilty": "Yalnız yaradılmış oyunçu liqadan çox yuxarıdadırsa və sübut göndərilməyibsə, həm də həmişə yox: indi sizin üçün 100-dən {{pct}}. Yaxşı nüfuz və sponsor bunu azaldır. O oyunçuya ban."
       },
       "delta": {
         "cleared": "Təmizə çıxsa: +8 nüfuz. Sponsorlar və scrim partnyorları bunu görür.",
@@ -2129,6 +2133,7 @@
         "claim": "Çit iddiası mövzusu",
         "rep": "Nüfuzunuz: {{word}}",
         "final": "Final",
+        "lan": "LAN: insanlar baxmağa gəlib",
         "close": "Gərgin oyun"
       },
       "after": "Matçdan sonra",
@@ -2275,6 +2280,7 @@
     },
     "start": "Növbəti mövsümü başlat",
     "starting": "Mövsüm başladılır…",
+    "cantEnter": "{{league}} girişi ${{entry}} tutur, mövsüm dönəndə fondda mükafatla birlikdə ${{fund}} olacaq: bəs etmir, ona görə gələn mövsüm {{division}} divizionunda oynayırsınız.",
     "started": "Yeni mövsüm. Eyni klan, yeni təqvim.",
     "history": "Oynanmış mövsümlər",
     "line": "{{season}} {{year}}, {{league}}: yer {{place}}/8, {{won}}-{{lost}}, {{ended}}.",
@@ -2305,11 +2311,15 @@
       "headsets": "Sponsor: qulaqlıq brendi",
       "hardware": "Sponsor: kompüter avadanlığı brendi"
     },
-    "sponsorText": "Həftədə ${{pays}} ödəyir. Nəticə istəyir.",
+    "sponsorText": "İndi həftədə ${{pays}} ödəyir: ${{base}} məbləğinin {{pct}}%-i, son dörd liqa matçınıza ({{wins}}-{{losses}}) və nüfuzunuza görə.",
+    "sponsorRisk": "Ardıcıl liqa məğlubiyyətləri: {{run}}. Daha biri olsa, sponsor mövsümün qalanı üçün çəkilir (yaxşı nüfuz bundan əvvəl daha çox məğlubiyyətə vaxt verir).",
+    "sponsorGoneText": "Sponsorunuz bir sıra liqa məğlubiyyətindən sonra çəkildi. Ardıcıl {{need}} liqa matçı qazanın (indiyədək {{run}}) və yerli sponsor yarı ödənişlə mövsümün qalanında sizi dəstəkləyəcək; divizionun sponsoru gələn mövsüm yenidən imzalayır.",
+    "comebackText": "qayıdışınızdan sonra mövsümün qalanında sizi dəstəkləyir: həftədə ${{pays}}, divizion sponsorunun ödənişinin yarısı.",
     "lastWeek": "Keçən həftə",
     "chipIn": "{{count}} üzv pul qoydu",
     "drift": "Xırda pul və kiçik ianələr",
     "sponsor": "{{who}}",
+    "sponsorGone": "{{who}} (çəkildi)",
     "server": "Server",
     "vent": "Vent",
     "no_server": "Bu həftə server yoxdur",
@@ -2711,7 +2721,7 @@
     "goals": {
       "win": {
         "label": "Lider komanda.",
-        "text": "Gözlənti: liqanı udmaq."
+        "text": "Gözlənti: pley-offu udmaq."
       },
       "playoffs": {
         "label": "Cədvəlin ortası.",
@@ -3435,7 +3445,7 @@
     },
     "open": {
       "word": "Open",
-      "text": "Open ən aşağı liqadır. Yuxarı qalxmaq üçün divizionunuzu udun: Open, Main, Premier, Invite."
+      "text": "Open ən aşağı liqadır. Yuxarı qalxmaq üçün liqanızın pley-offunu udun (cədvəlin başında olmaq kifayət deyil): Open, Main, Premier, Invite."
     },
     "roster": {
       "word": "heyətin bağlanması",
@@ -3803,13 +3813,14 @@
       "lasts_other": "Bu sürətlə təxminən daha {{count}} həftəyə çatar.",
       "grows": "Bu sürətlə hər həftə artır.",
       "paysFor": "Nəyə gedir",
-      "server": "<0>Serveriniz</0> (həftədə ${{cost}}): ev matçları və <1>scrim-lər</1> öz serverinizdə, aşağı pinglə. Onsuz onların serverində oynayırsınız.",
-      "vent": "<0>Vent</0> (həftədə ${{cost}}): onsuz planlar yazılır və komanda oyunu bir az zəifləyir.",
-      "entry": "<0>Liqa haqqı</0> Premier-dən yuxarıda (mövsümlük ödəniş).",
+      "server": "<0>Serveriniz</0> (həftədə ${{cost}}): ev matçları və <1>scrim-lər</1> üçün klanın öz serveri. Onsuz onların serverində oynayırsınız və ən aqressiv əsas oyunçunuz ping üzündən bir az narazı olur (hər həftə moral −1).",
+      "vent": "<0>Vent</0> (həftədə ${{cost}}): onsuz klan planlarını yazır və hər əsas oyunçu bir az narazı olur (hər həftə moral −1).",
+      "entry": "<0>Liqa girişi</0> Premier və yuxarıda (mövsümlük haqq, mövsüm dönəndə ödənir; ödəyə bilməyən fond bir divizion aşağıda oynayır).",
+      "entryAhead": "Bu divizionda qalmaq gələn mövsüm ${{entry}} giriş haqqıdır, mövsüm dönəndə ödənir (mükafat pulu sayılır). Fondda ${{fund}} var: o vaxt çatmasa, bir divizion aşağıda oynayırsınız.",
       "lan": "<0>LAN səfərləri</0>: {{worldLan}} uçuşu və iştirak haqqı (təxminən ${{cost}}). Ödəyə bilmirsinizsə, gedə bilmirsiniz.",
       "keep": "Saxla",
       "moreFrom": "Daha çox pul haradan gəlir",
-      "moreText": "Pley-off və LAN-lardan mükafat pulu, yuxarı qalxanda isə sponsor (əvvəl LAN kafe, sonra qulaqlıq brendi). Sponsorlar nəticə istəyir.",
+      "moreText": "Pley-off və LAN-lardan mükafat pulu, yuxarı qalxanda isə sponsor (əvvəl LAN kafe, sonra qulaqlıq brendi, sonra avadanlıq brendi). Sponsorlar nəticə istəyir: qələbələr və yaxşı nüfuz həftəlik ödənişi artırır, məğlubiyyətlər azaldır, uzun məğlubiyyət seriyası isə sponsoru itirə bilər (Relaxed-də yox).",
       "brokeFix": "Çıxış yolları: qalib gəlin (klan razı olanda daha çox adam pul qoyur), az xərcləyin, ya da aşağıda Vent-dən və ya serverdən imtina edin, bu da morala zərbədir.",
       "zero": "Kassa saxladığınız server və ya Vent-i ödəyə bilməyəndə həmin həftə onlarsız keçir. Hardcore-da hesablar kimsə pul qoymazdan əvvəl kassadakı puldan ödənir, bir mövsümdə həddən artıq çox ödənməmiş həftə isə klanı bitirir: xəbərdarlıq onları sayır.",
       "close": "Bağla"
@@ -3903,6 +3914,8 @@
     "bench": "Ehtiyat",
     "benchEmpty": "Boşdur. Heç kim isinmir.",
     "benchLine": "{{pos}}, {{form}}",
+    "benchRule": "Matçlarda oturmaq oyunçunu yorur: ehtiyatda ardıcıl hər ikinci matç 1 moral aparır. Oturmağı xahiş etmək, olmamaq və ya banda olmaq sayılmır, oynamaq isə sayı yenidən başladır.",
+    "banned": "{{season}} sonunadək banda (çit iddiası)",
     "form": {
       "hot": "qızğın",
       "steady": "sabit",
@@ -6049,7 +6062,9 @@
     "needsNone": "Hazırda sizi gözləyən heç nə yoxdur.",
     "needsLocker_one": "Soyunma otağında {{count}} nəfər cavabınızı gözləyir",
     "needsLocker_other": "Soyunma otağında {{count}} nəfər cavabınızı gözləyir",
-    "needsLockerWhy": "{{names}}. Növbəti gecə onlar cavab alandan sonra başlayır.",
+    "needsLockerWhy": "{{names}}. Cavabsız qalsa, növbəti gecə başlayanda hər birində standart cavab seçilir.",
+    "needsHold": "{{name}} adlı oyunçunun sualı növbəti gecəni saxlayır",
+    "needsHoldWhy": "Siz cavab verməyincə heç bir gecə başlamır. Digər suallarda standart cavab seçilir.",
     "answerGo": "Cavab ver",
     "needsTryouts_one": "Seçmədə daha {{count}} oyunçu götürün",
     "needsTryouts_other": "Seçmədə daha {{count}} oyunçu götürün",
@@ -6201,7 +6216,7 @@
   },
   "help": {
     "sub": "İlk həftə bələdçisi, hər şeyin mənası və harada nə olduğu.",
-    "guideText": "Onsuz da edəcəyiniz altı qısa addım: klanla tanış olun, Soyunma otağına cavab verin, hazırlaşın, oynayın, nəticəni oxuyun, ilk matç gecəniz.",
+    "guideText": "Onsuz da edəcəyiniz yeddi qısa addım: klanla tanış olun, Soyunma otağına cavab verin, hazırlaşın, oynayın, nəticəni oxuyun, Soyunma otağına yenidən cavab verin, ilk matç gecəniz.",
     "guideAgain": "İlk həftə bələdçisini yenə göstər",
     "guideBack": "Bələdçi geri qayıtdı: ilk matç gecənizə qədər hər Career səhifəsində olacaq.",
     "whereTitle": "Harada nə var",

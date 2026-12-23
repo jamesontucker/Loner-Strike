@@ -182,6 +182,8 @@ function Ended({ view, setView }: { view: View; setView: (v: View) => void }) {
         {canGo && (
           <>
             <p className="career-next-div">{t(`ladder.next.${nextWay(s.division || "open", view.ladder!.next!)}`, { division: divName(t, c, view.ladder!.next!) })}</p>
+            {/* (the fund can't pay where the ladder put you: you start lower, said before the turn; ladder.rs entering) */}
+            {view.ladder?.wanted && <p className="career-next-div rooms-warn" role="status" data-cant-enter>{t("ladder.cantEnter", { league: divName(t, c, view.ladder.wanted), entry: view.ladder.wantedEntry ?? 0, fund: view.ladder.fundAtTurn ?? c.fund, division: divName(t, c, view.ladder.next!) })}</p>}
             <BusyButton className="lg-go" busy={busy(`career:next:${c.id}`)} label={t("ladder.start")} busyLabel={t("ladder.starting")} onClick={nextSeason} />
           </>
         )}

@@ -428,6 +428,8 @@
     "waitingAnswers_zero": "Ģērbtuvē vispirms gaida atbildi {{count}} cilvēki.",
     "waitingAnswers_one": "Ģērbtuvē vispirms gaida atbildi {{count}} cilvēks.",
     "waitingAnswers_other": "Ģērbtuvē vispirms gaida atbildi {{count}} cilvēki.",
+    "holdsWho": "{{name}} jautājums Ģērbtuvē aiztur vakaru: vispirms atbildi uz to.",
+    "defaultsNote": "Neatbildētiem Ģērbtuves jautājumiem, vakaram sākoties, tiek izvēlēta noklusējuma atbilde.",
     "toLocker": "Atvērt Ģērbtuvi",
     "playing": "Notiek tagad",
     "liveScore": "{{round}}. raunds no {{max}}: {{us}} - {{them}}",
@@ -1755,6 +1757,8 @@
     "promoted": "{{clan}} paceļas uz līgu {{league}} ar ${{prize}} naudas balvu.",
     "relegated": "{{clan}} izkrīt uz līgu {{league}}. Neviens par to nerunā. Visi par to runā.",
     "stayed": "{{clan}} vēl vienu sezonu paliek līgā {{league}}.",
+    "cantEnter": "{{clan}} nespēja samaksāt ${{entry}} dalības maksu par {{league}} (fondā bija ${{fund}}) un sāk sezonu {{instead}}.",
+    "comebackLocal": "{{sponsor}} atbalsta {{clan}} līdz sezonas beigām.",
     "mapsChanged": "{{year}}: līgu karšu kopa mainās. Klāt: {{came}}. Prom: {{went}}.",
     "lastYear": "{{year}}: visi saka, ka šis ir pēdējais lielais gads. Izmanto to.",
     "past": {
@@ -2066,7 +2070,7 @@
       "dontSend": "Neko nesūtīt",
       "waitSent": "Demo ir pie adminiem. Vairāk nekas nav jādara.",
       "waitNotSent": "Demo nav nosūtīts. Admini izlems bez tā.",
-      "nobodyCheats": "{{name}} ir bots kā visi tavā klanā: režīmā Career neviens nečīto. Adminu lēmums ir atkarīgs no tevis sniegtajiem pierādījumiem un tavas reputācijas.",
+      "nobodyCheats": "{{name}} ir bots kā visi tavā klanā: režīmā Career neviens nečīto. Adminu lēmums ir atkarīgs no tevis sniegtajiem pierādījumiem un mazliet no tavas reputācijas un sponsora.",
       "pm": "privāta ziņa",
       "locker": "Ģērbtuve",
       "toThread": "Lasīt foruma tēmu",
@@ -2074,7 +2078,7 @@
       "can": {
         "cleared": "Ar demo. Apsūdzība atsitas pret pašiem apsūdzētājiem: {{by}} saņem brīdinājumu, un tu iegūsti reputāciju.",
         "notProven": "Demo nav nosūtīts. Nepatiesa apsūdzība tev tik un tā palīdz: cilvēki nostājas tavā pusē.",
-        "guilty": "Tikai tad, ja pielāgots spēlētājs ir krietni pārāks par līgu un pierādījumi nav nosūtīti. Bans šim spēlētājam."
+        "guilty": "Tikai tad, ja pielāgots spēlētājs ir krietni pārāks par līgu un pierādījumi nav nosūtīti, un arī tad ne vienmēr: tev tagad {{pct}} no 100. Laba reputācija un sponsors to samazina. Bans šim spēlētājam."
       },
       "delta": {
         "cleared": "Ja attaisno: +8 reputācija. Sponsori un skrimu partneri to pamana.",
@@ -2142,6 +2146,7 @@
         "claim": "Apsūdzības krāpšanā tēma",
         "rep": "Tava reputācija: {{word}}",
         "final": "Fināls",
+        "lan": "LAN: cilvēki atnāca skatīties",
         "close": "Cieša spēle"
       },
       "after": "Pēc mača",
@@ -2289,6 +2294,7 @@
     },
     "start": "Sākt nākamo sezonu",
     "starting": "Sāk sezonu…",
+    "cantEnter": "Ieeja {{league}} maksā ${{entry}}, un fondā sezonu mijā kopā ar balvu būs ${{fund}}: nepietiek, tāpēc nākamajā sezonā spēlē {{division}}.",
     "started": "Jauna sezona. Tas pats klans, jauns kalendārs.",
     "history": "Nospēlētās sezonas",
     "line": "{{season}} {{year}}, {{league}}: {{place}}. vieta no 8, {{won}}-{{lost}}, {{ended}}.",
@@ -2319,11 +2325,15 @@
       "headsets": "Sponsors: austiņu zīmols",
       "hardware": "Sponsors: datortehnikas zīmols"
     },
-    "sponsorText": "Maksā ${{pays}} nedēļā. Grib rezultātus.",
+    "sponsorText": "Tagad maksā ${{pays}} nedēļā: {{pct}}% no saviem ${{base}}, pēc tavām pēdējām četrām līgas spēlēm ({{wins}}-{{losses}}) un reputācijas.",
+    "sponsorRisk": "Līgas zaudējumi pēc kārtas: {{run}}. Vēl viens, un sponsors aiziet līdz sezonas beigām (labāka reputācija pirms tam ļauj vairāk zaudējumu).",
+    "sponsorGoneText": "Tavs sponsors aizgāja pēc līgas zaudējumu sērijas. Uzvari {{need}} līgas spēles pēc kārtas (pagaidām {{run}}), un vietējais sponsors atbalstīs tevi līdz sezonas beigām par pusi summas; divīzijas sponsors nākamajā sezonā parakstīsies atkal.",
+    "comebackText": "pēc atgriešanās atbalsta tevi līdz sezonas beigām: ${{pays}} nedēļā, puse no divīzijas sponsora maksājuma.",
     "lastWeek": "Pagājušajā nedēļā",
     "chipIn": "Naudu iemeta biedri: {{count}}",
     "drift": "Sīknauda un nelieli ziedojumi",
     "sponsor": "{{who}}",
+    "sponsorGone": "{{who}} (aizgāja)",
     "server": "Serveris",
     "vent": "Vent",
     "no_server": "Šonedēļ bez servera",
@@ -2731,7 +2741,7 @@
     "goals": {
       "win": {
         "label": "Spēcīgākā komanda.",
-        "text": "Gaidas: uzvarēt līgā."
+        "text": "Gaidas: uzvarēt izslēgšanas spēlēs."
       },
       "playoffs": {
         "label": "Tabulas vidusdaļa.",
@@ -3471,7 +3481,7 @@
     },
     "open": {
       "word": "Open",
-      "text": "Open ir zemākā līga. Uzvari savā divīzijā, lai tiktu augstāk: Open, Main, Premier, Invite."
+      "text": "Open ir zemākā līga. Uzvari savas līgas izslēgšanas spēlēs, lai tiktu augstāk (ar pirmo vietu tabulā nepietiek): Open, Main, Premier, Invite."
     },
     "roster": {
       "word": "sastāva slēgšana",
@@ -3847,13 +3857,14 @@
       "lasts_other": "Šādā tempā tās pietiks vēl apmēram {{count}} nedēļām.",
       "grows": "Šādā tempā tā katru nedēļu aug.",
       "paysFor": "Par ko tā maksā",
-      "server": "<0>Tavs serveris</0> (${{cost}} nedēļā): mājas mači un <1>skrimi</1> tavā serverī, zems pings. Bez tā spēlē viņu serverī.",
-      "vent": "<0>Vent</0> (${{cost}} nedēļā): bez tā koli tiek rakstīti, un komandas darbs nedaudz pasliktinās.",
-      "entry": "<0>Līgas dalības maksa</0> no Premier divīzijas uz augšu (maksa par sezonu).",
+      "server": "<0>Tavs serveris</0> (${{cost}} nedēļā): klana paša serveris mājas mačiem un <1>skrimiem</1>. Bez tā spēlē viņu serverī, un tavs agresīvākais pamatsastāva spēlētājs pinga dēļ ir mazliet neapmierinātāks (morāle −1 katru nedēļu).",
+      "vent": "<0>Vent</0> (${{cost}} nedēļā): bez tā klans kolus raksta, un katrs pamatsastāva spēlētājs ir mazliet neapmierinātāks (morāle −1 katru nedēļu).",
+      "entry": "<0>Līgas dalības maksa</0> no Premier uz augšu (sezonas maksa, maksājama sezonu mijā; fonds, kas to nevar samaksāt, spēlē divīziju zemāk).",
+      "entryAhead": "Palikt šajā divīzijā nākamajā sezonā maksā ${{entry}} dalības maksu, ko maksā sezonu mijā (naudas balvas skaitās). Fondā ir ${{fund}}: ja tad nepietiks, spēlēsi divīziju zemāk.",
       "lan": "<0>LAN braucieni</0>: lidojums uz {{worldLan}} un dalības maksa (apmēram ${{cost}}). Nevari samaksāt – nevari braukt.",
       "keep": "Paturēt",
       "moreFrom": "No kurienes var nākt vairāk",
-      "moreText": "Naudas balvas no izslēgšanas spēlēm un LAN, un sponsors, kad tiec augstāk (vispirms LAN kafejnīca, tad austiņu zīmols). Sponsori grib rezultātus.",
+      "moreText": "Naudas balvas no izslēgšanas spēlēm un LAN, un sponsors, kad tiec augstāk (vispirms LAN kafejnīca, tad austiņu zīmols, tad datortehnikas zīmols). Sponsori grib rezultātus: uzvaras un laba reputācija ceļ nedēļas maksājumu, zaudējumi to samazina, un gara zaudējumu sērija var maksāt sponsoru (ne Relaxed līmenī).",
       "brokeFix": "Izejas: uzvarēt (kad klans ir apmierināts, naudu iemet vairāk biedru), tērēt mazāk vai atteikties no Vent vai servera zemāk, kas sit pa morāli.",
       "zero": "Kad kase nevar samaksāt par serveri vai Vent, ko tu uzturi, tā nedēļa paiet bez tiem. Hardcore līmenī rēķini tiek samaksāti pirmie, no tā, kas ir kasē, pirms kāds iemet naudu, un pārāk daudz neapmaksātu nedēļu vienā sezonā klanam nozīmē beigas: brīdinājums tās skaita.",
       "close": "Aizvērt"
@@ -3949,6 +3960,8 @@
     "bench": "Rezerve",
     "benchEmpty": "Tukša. Neviens neiesildās.",
     "benchLine": "{{pos}}, {{form}}",
+    "benchRule": "Rezervistu sols nogurdina spēlētāju: katra otrā spēle pēc kārtas uz soliņa maksā 1 morāli. Ja pats palūdza, nav klāt vai ir bans, netiek skaitīts, un spēlēšana sāk skaitīt no jauna.",
+    "banned": "Bans līdz {{season}} beigām (apsūdzība krāpšanā)",
     "form": {
       "hot": "karstā formā",
       "steady": "stabilā formā",
@@ -6117,7 +6130,9 @@
     "needsLocker_zero": "Ģērbtuvē gaida tavu atbildi: {{count}}",
     "needsLocker_one": "Ģērbtuvē gaida tavu atbildi: {{count}}",
     "needsLocker_other": "Ģērbtuvē gaida tavu atbildi: {{count}}",
-    "needsLockerWhy": "{{names}}. Nākamais vakars sāksies pēc tavas atbildes.",
+    "needsLockerWhy": "{{names}}. Ja paliek neatbildēti, sākoties nākamajam vakaram, katram tiek izvēlēta noklusējuma atbilde.",
+    "needsHold": "{{name}} jautājums aiztur nākamo vakaru",
+    "needsHoldWhy": "Neviens vakars nesāksies, kamēr neatbildēsi. Citiem jautājumiem tiek izvēlēta noklusējuma atbilde.",
     "answerGo": "Atbildēt",
     "needsTryouts_zero": "Pieņem atlasē vēl {{count}} spēlētājus",
     "needsTryouts_one": "Pieņem atlasē vēl {{count}} spēlētāju",
@@ -6277,7 +6292,7 @@
   },
   "help": {
     "sub": "Pirmās nedēļas ceļvedis, ko kas nozīmē un kur kas atrodas.",
-    "guideText": "Seši īsi soļi, ko tu tāpat dari: iepazīt klanu, atbildēt Ģērbtuvē, gatavoties, spēlēt, izlasīt rezultātu un aizvadīt pirmo mača vakaru.",
+    "guideText": "Septiņi īsi soļi, ko tu tāpat dari: iepazīt klanu, atbildēt Ģērbtuvē, gatavoties, spēlēt, izlasīt rezultātu, atkal atbildēt Ģērbtuvē un aizvadīt pirmo mača vakaru.",
     "guideAgain": "Vēlreiz rādīt pirmās nedēļas ceļvedi",
     "guideBack": "Ceļvedis ir atpakaļ – katrā Career lapā līdz tavam pirmajam mača vakaram.",
     "whereTitle": "Kur kas ir",

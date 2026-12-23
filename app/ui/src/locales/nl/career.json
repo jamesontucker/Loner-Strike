@@ -422,6 +422,8 @@
     "playNoteCoach": "Jij bent de coach: “Meekijken” zet je aan de zijlijn van het spel om het te leiden; “Bots laten spelen” speelt het op de verborgen server.",
     "waitingAnswers_one": "{{count}} persoon in de kleedkamer wacht eerst op een antwoord.",
     "waitingAnswers_other": "{{count}} mensen in de kleedkamer wachten eerst op een antwoord.",
+    "holdsWho": "De vraag van {{name}} in de kleedkamer houdt de avond tegen: beantwoord die eerst.",
+    "defaultsNote": "Voor onbeantwoorde vragen in de kleedkamer geldt de standaardkeuze zodra de avond begint.",
     "toLocker": "Kleedkamer openen",
     "playing": "Wordt nu gespeeld",
     "liveScore": "Ronde {{round}} van {{max}}: {{us}} - {{them}}",
@@ -1743,6 +1745,8 @@
     "promoted": "{{clan}} promoveert naar {{league}}, met ${{prize}} aan prijzengeld.",
     "relegated": "{{clan}} degradeert naar {{league}}. Niemand heeft het erover. Iedereen heeft het erover.",
     "stayed": "{{clan}} blijft nog een seizoen in {{league}}.",
+    "cantEnter": "{{clan}} konden het inschrijfgeld van ${{entry}} voor de {{league}} niet betalen (de kas had ${{fund}}) en beginnen het seizoen in de {{instead}}.",
+    "comebackLocal": "{{sponsor}} steunt {{clan}} de rest van het seizoen.",
     "mapsChanged": "{{year}}: de mappool van de competities verandert. Erin: {{came}}. Eruit: {{went}}.",
     "lastYear": "{{year}}: iedereen zegt dat dit het laatste grote jaar is. Maak er wat van.",
     "past": {
@@ -2050,7 +2054,7 @@
       "dontSend": "Niets opsturen",
       "waitSent": "De demo ligt bij de admins. Je hoeft verder niets te doen.",
       "waitNotSent": "Geen demo opgestuurd. De admins beslissen zonder.",
-      "nobodyCheats": "{{name}} is een bot, net als iedereen in je clan: niemand in Career cheat. Wat de admins beslissen, hangt af van het bewijs dat je geeft en van je reputatie.",
+      "nobodyCheats": "{{name}} is een bot, net als iedereen in je clan: niemand in Career cheat. Wat de admins beslissen, hangt af van het bewijs dat je geeft, en een beetje van je reputatie en je sponsor.",
       "pm": "privébericht",
       "locker": "Kleedkamer",
       "toThread": "Forumtopic lezen",
@@ -2058,7 +2062,7 @@
       "can": {
         "cleared": "Met een demo. De beschuldiging keert zich tegen hen: {{by}} krijgt een waarschuwing, en jij wint reputatie.",
         "notProven": "Geen demo opgestuurd. Een valse beschuldiging helpt je toch: mensen kiezen jouw kant.",
-        "guilty": "Alleen als een zelfgemaakte speler ver boven de competitie uitsteekt en er geen bewijs is opgestuurd. Een ban voor die speler."
+        "guilty": "Alleen als een zelfgemaakte speler ver boven de competitie uitsteekt en er geen bewijs is opgestuurd, en ook dan niet altijd: bij jou nu {{pct}} op 100. Een goede reputatie en een sponsor verlagen dat. Een ban voor die speler."
       },
       "delta": {
         "cleared": "Bij vrijspraak: +8 reputatie. Sponsors en scrimpartners merken het.",
@@ -2126,6 +2130,7 @@
         "claim": "Het topic over de cheatbeschuldiging",
         "rep": "Je reputatie: {{word}}",
         "final": "Een finale",
+        "lan": "Een LAN: de mensen kwamen kijken",
         "close": "Een spannende game"
       },
       "after": "Na de match",
@@ -2272,6 +2277,7 @@
     },
     "start": "Volgend seizoen starten",
     "starting": "Seizoen wordt gestart…",
+    "cantEnter": "{{league}} kost ${{entry}} inschrijfgeld, en de kas heeft bij de seizoenswissel ${{fund}}, prijzengeld meegeteld: te weinig, dus volgend seizoen speel je in {{division}}.",
     "started": "Een nieuw seizoen. Zelfde clan, nieuwe kalender.",
     "history": "Gespeelde seizoenen",
     "line": "{{season}} {{year}}, {{league}}: {{place}}e van 8, {{won}}-{{lost}}, {{ended}}.",
@@ -2302,11 +2308,15 @@
       "headsets": "Sponsor: een headsetmerk",
       "hardware": "Sponsor: een hardwaremerk"
     },
-    "sponsorText": "Betaalt ${{pays}} per week. Wil resultaten zien.",
+    "sponsorText": "Betaalt nu ${{pays}} per week: {{pct}}% van zijn ${{base}}, naar je laatste vier competitieduels ({{wins}}-{{losses}}) en je reputatie.",
+    "sponsorRisk": "Competitienederlagen op rij: {{run}}. Nog één en de sponsor stapt voor de rest van het seizoen uit (een betere reputatie geeft je eerst meer nederlagen).",
+    "sponsorGoneText": "Je sponsor is na een reeks competitienederlagen uitgestapt. Win {{need}} competitieduels op rij (tot nu toe {{run}}) en een lokale sponsor steunt je de rest van het seizoen voor de helft; de sponsor van de divisie tekent volgend seizoen opnieuw.",
+    "comebackText": "steunt je na je comeback de rest van het seizoen: ${{pays}} per week, de helft van wat de divisiesponsor betaalde.",
     "lastWeek": "Vorige week",
     "chipIn": "Leden die bijlegden: {{count}}",
     "drift": "Kleingeld en kleine donaties",
     "sponsor": "{{who}}",
+    "sponsorGone": "{{who}} (uitgestapt)",
     "server": "De server",
     "vent": "Vent",
     "no_server": "Deze week geen server",
@@ -2708,7 +2718,7 @@
     "goals": {
       "win": {
         "label": "Topteam.",
-        "text": "Verwachting: de competitie winnen."
+        "text": "Verwachting: de play-offs winnen."
       },
       "playoffs": {
         "label": "Middenmoter.",
@@ -3432,7 +3442,7 @@
     },
     "open": {
       "word": "Open",
-      "text": "Open is de laagste competitie. Win je divisie om te promoveren: Open, Main, Premier, Invite."
+      "text": "Open is de laagste competitie. Win de play-offs van je competitie om te promoveren (bovenaan de stand is niet genoeg): Open, Main, Premier, Invite."
     },
     "roster": {
       "word": "transferstop",
@@ -3800,13 +3810,14 @@
       "lasts_other": "In dit tempo is de kas over ongeveer {{count}} weken leeg.",
       "grows": "In dit tempo groeit de kas elke week.",
       "paysFor": "Waar de kas voor betaalt",
-      "server": "<0>Je server</0> (${{cost}} per week): thuismatches en <1>scrims</1> op je eigen server, lage ping. Zonder speel je op die van hen.",
-      "vent": "<0>Vent</0> (${{cost}} per week): zonder Vent worden calls getypt en daalt het teamwork een beetje.",
-      "entry": "<0>Inschrijfgeld competitie</0> vanaf Premier (per seizoen).",
+      "server": "<0>Je server</0> (${{cost}} per week): de eigen server van de clan voor thuismatches en <1>scrims</1>. Zonder speel je op die van hen, en je agressiefste basisspeler wordt een beetje ontevredener over de ping (moraal −1 per week).",
+      "vent": "<0>Vent</0> (${{cost}} per week): zonder Vent typt de clan de calls en wordt elke basisspeler een beetje ontevredener (moraal −1 per week).",
+      "entry": "<0>Inschrijfgeld competitie</0> vanaf Premier (per seizoen, te betalen bij de seizoenswissel; een kas die het niet kan betalen speelt een divisie lager).",
+      "entryAhead": "In deze divisie blijven kost volgend seizoen ${{entry}} inschrijfgeld, te betalen bij de seizoenswissel (prijzengeld telt mee). De kas heeft ${{fund}}: is het dan te weinig, dan speel je een divisie lager.",
       "lan": "<0>LAN-reizen</0>: vlucht en inschrijving voor de {{worldLan}} (ongeveer ${{cost}}). Kun je niet betalen, dan kun je niet gaan.",
       "keep": "Houden",
       "moreFrom": "Waar meer vandaan komt",
-      "moreText": "Prijzengeld uit play-offs en LAN's, en een sponsor zodra je stijgt (eerst een LAN-café, dan een headsetmerk). Sponsors willen resultaten.",
+      "moreText": "Prijzengeld uit play-offs en LAN's, en een sponsor zodra je stijgt (eerst een LAN-café, dan een headsetmerk, dan een hardwaremerk). Sponsors willen resultaten: winst en een goede reputatie verhogen de weekbetaling, verlies verlaagt die, en een lange reeks nederlagen kan je de sponsor kosten (niet op Relaxed).",
       "brokeFix": "Uitwegen: winnen (meer clanleden leggen bij als ze blij zijn), minder uitgeven, of hieronder Vent of de server opzeggen, wat de moraal schaadt.",
       "zero": "Kan de kas de server of Vent die je houdt niet betalen, dan gaat die week zonder. Op Hardcore worden de rekeningen eerst betaald uit wat er in de kas zit, voordat iemand bijlegt, en te veel onbetaalde weken in één seizoen betekenen het einde van de clan: de waarschuwing houdt ze bij.",
       "close": "Sluiten"
@@ -3900,6 +3911,8 @@
     "bench": "Bank",
     "benchEmpty": "Leeg. Niemand loopt warm.",
     "benchLine": "{{pos}}, {{form}}",
+    "benchRule": "De bank slijt een speler: elke tweede wedstrijd op rij op de bank kost 1 moraal. Zelf om rust vragen, afwezig of verbannen telt niet, en spelen begint de telling opnieuw.",
+    "banned": "Verbannen voor de rest van {{season}} (cheatbeschuldiging)",
     "form": {
       "hot": "on fire",
       "steady": "stabiel",
@@ -6046,7 +6059,9 @@
     "needsNone": "Er wacht nu niets op je.",
     "needsLocker_one": "{{count}} wacht in de kleedkamer op je antwoord",
     "needsLocker_other": "{{count}} wachten in de kleedkamer op je antwoord",
-    "needsLockerWhy": "{{names}}. De volgende avond begint pas als ze antwoord hebben gekregen.",
+    "needsLockerWhy": "{{names}}. Blijft er een onbeantwoord, dan geldt de standaardkeuze zodra de volgende avond begint.",
+    "needsHold": "De vraag van {{name}} houdt de volgende avond tegen",
+    "needsHoldWhy": "Geen avond begint voordat je hem beantwoordt. Voor de andere vragen geldt de standaardkeuze.",
     "answerGo": "Antwoorden",
     "needsTryouts_one": "Leg nog {{count}} speler vast bij Tryouts",
     "needsTryouts_other": "Leg nog {{count}} spelers vast bij Tryouts",
@@ -6198,7 +6213,7 @@
   },
   "help": {
     "sub": "De gids voor de eerste week, wat alles betekent en waar alles staat.",
-    "guideText": "Zes korte stappen die je toch al doet: de clan leren kennen, antwoorden in de kleedkamer, je klaarmaken, spelen, de uitslag lezen, je eerste matchavond.",
+    "guideText": "Zeven korte stappen die je toch al doet: de clan leren kennen, antwoorden in de kleedkamer, je klaarmaken, spelen, de uitslag lezen, weer antwoorden in de kleedkamer, je eerste matchavond.",
     "guideAgain": "Gids voor de eerste week opnieuw tonen",
     "guideBack": "De gids is terug, op elke Career-pagina tot je eerste matchavond.",
     "whereTitle": "Waar alles staat",

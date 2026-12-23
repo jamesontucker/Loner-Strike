@@ -425,6 +425,8 @@
     "playNoteCoach": "You're the coach: Watch puts you on the side of the game to call it; Let bots play runs it on the hidden server.",
     "waitingAnswers_one": "{{count}} person in the Locker room is waiting for an answer first.",
     "waitingAnswers_other": "{{count}} people in the Locker room are waiting for an answer first.",
+    "holdsWho": "{{name}}'s question in the Locker room holds tonight: answer it first.",
+    "defaultsNote": "Unanswered questions in the Locker room take their default when the night starts.",
     "toLocker": "Open the Locker room",
     "playing": "Being played now",
     "liveScore": "Round {{round}} of {{max}}: {{us}} - {{them}}",
@@ -1746,6 +1748,8 @@
     "promoted": "{{clan}} move up to the {{league}}, with ${{prize}} in prize money.",
     "relegated": "{{clan}} drop down to the {{league}}. Nobody's talking about it. Everybody's talking about it.",
     "stayed": "{{clan}} stay in the {{league}} for another season.",
+    "cantEnter": "{{clan}} couldn't pay the ${{entry}} entry fee for the {{league}} (the fund had ${{fund}}) and start the season in the {{instead}}.",
+    "comebackLocal": "{{sponsor}} backs {{clan}} for the rest of the season.",
     "mapsChanged": "{{year}}: the leagues' map pool changes. In: {{came}}. Out: {{went}}.",
     "lastYear": "{{year}}: everyone says this is the last big year. Make it count.",
     "past": {
@@ -2038,7 +2042,7 @@
       "dontSend": "Don't send anything",
       "waitSent": "The demo is with the admins. Nothing else to do.",
       "waitNotSent": "No demo sent. The admins decide without one.",
-      "nobodyCheats": "{{name}} is a bot like everyone in your clan: nobody in Career cheats. What the admins decide depends on the proof you give and on your reputation.",
+      "nobodyCheats": "{{name}} is a bot like everyone in your clan: nobody in Career cheats. What the admins decide depends on the proof you give, and a little on your reputation and your sponsor.",
       "pm": "private message",
       "locker": "Locker room",
       "toThread": "Read the forum thread",
@@ -2046,7 +2050,7 @@
       "can": {
         "cleared": "With a demo. The claim backfires: {{by}} get a warning, and you gain reputation.",
         "notProven": "No demo sent. A false claim still helps you: people take your side.",
-        "guilty": "Only if a custom player is far above the league with no proof sent. A ban for that player."
+        "guilty": "Only if a custom player is far above the league with no proof sent, and not always: {{pct}} in 100 for you now. A good reputation and a sponsor lower it. A ban for that player."
       },
       "delta": {
         "cleared": "If cleared: +8 reputation. Sponsors and scrim partners notice.",
@@ -2114,6 +2118,7 @@
         "claim": "The cheating claim thread",
         "rep": "Your reputation, {{word}}",
         "final": "A final",
+        "lan": "A LAN: people came to watch",
         "close": "A close game"
       },
       "after": "After the match",
@@ -2260,6 +2265,7 @@
     },
     "start": "Start next season",
     "starting": "Starting the season…",
+    "cantEnter": "{{league}} costs ${{entry}} to enter, and the fund will have ${{fund}} at the turn, prize included: not enough, so next season you play in {{division}}.",
     "started": "A new season. Same clan, new calendar.",
     "history": "Seasons played",
     "line": "{{season}} {{year}}, {{league}}: finished {{place}} of 8, {{won}}-{{lost}}, {{ended}}.",
@@ -2290,11 +2296,15 @@
       "headsets": "Sponsor: a headset brand",
       "hardware": "Sponsor: a hardware brand"
     },
-    "sponsorText": "Pays ${{pays}} a week. Wants results.",
+    "sponsorText": "Pays ${{pays}} a week now: {{pct}}% of its ${{base}}, by your last four league matches ({{wins}}-{{losses}}) and your reputation.",
+    "sponsorRisk": "League losses in a row: {{run}}. One more and the sponsor pulls out for the rest of the season (a better reputation buys more losses first).",
+    "sponsorGoneText": "Your sponsor pulled out after a run of league losses. Win {{need}} league matches in a row ({{run}} so far) and a local sponsor backs you for the rest of the season at half the pay; the division's sponsor signs again next season.",
+    "comebackText": "backs you for the rest of the season after your comeback: ${{pays}} a week, half the division sponsor's pay.",
     "lastWeek": "Last week",
     "chipIn": "{{count}} members chipped in",
     "drift": "Spare change and small donations",
     "sponsor": "{{who}}",
+    "sponsorGone": "{{who}} (pulled out)",
     "server": "The server",
     "vent": "Vent",
     "no_server": "No server this week",
@@ -2696,7 +2706,7 @@
     "goals": {
       "win": {
         "label": "Top team.",
-        "text": "Expectations: win the league."
+        "text": "Expectations: win the playoffs."
       },
       "playoffs": {
         "label": "Middle of the table.",
@@ -3412,7 +3422,7 @@
     },
     "open": {
       "word": "Open",
-      "text": "Open is the bottom league. Win your division to go up: Open, Main, Premier, Invite."
+      "text": "Open is the bottom league. Win your league's playoffs to go up (first in the table isn't enough): Open, Main, Premier, Invite."
     },
     "roster": {
       "word": "roster lock",
@@ -3780,13 +3790,14 @@
       "lasts_other": "At this rate it lasts about {{count}} more weeks.",
       "grows": "At this rate it grows every week.",
       "paysFor": "What it pays for",
-      "server": "<0>Your server</0> (${{cost}} a week): home matches and <1>scrims</1> on your own server, low ping. Without it you play on theirs.",
-      "vent": "<0>Vent</0> (${{cost}} a week): without it, calls are typed and teamwork drops a little.",
-      "entry": "<0>League entry</0> from Premier up (a season's fee).",
+      "server": "<0>Your server</0> (${{cost}} a week): the clan's own server for home matches and <1>scrims</1>. Without it you play on theirs, and your most aggressive starter gets a little unhappier about the ping (morale −1 each week).",
+      "vent": "<0>Vent</0> (${{cost}} a week): without it the clan types its calls, and every starter gets a little unhappier (morale −1 each week).",
+      "entry": "<0>League entry</0> from Premier up (a season's fee, paid at the season's turn; a fund that can't pay it plays a division lower).",
+      "entryAhead": "Staying in this division costs ${{entry}} to enter next season, paid at the season's turn (prize money counts). The fund has ${{fund}}: short of it then, you play a division lower.",
       "lan": "<0>LAN trips</0>: the {{worldLan}} flight and entry (about ${{cost}}). Can't pay, can't go.",
       "keep": "Keep it",
       "moreFrom": "Where more comes from",
-      "moreText": "Prize money from playoffs and LANs, and a sponsor once you climb (a LAN café first, then a headset brand). Sponsors want results.",
+      "moreText": "Prize money from playoffs and LANs, and a sponsor once you climb (a LAN café first, then a headset brand, then a hardware brand). Sponsors want results: wins and a good reputation raise the weekly pay, losses lower it, and a long losing run can lose you the sponsor (not on Relaxed).",
       "brokeFix": "Ways out: win (more of the clan chips in when they're happy), spend less, or drop Vent or the server below, which hurts morale.",
       "zero": "When the fund can't pay the server or Vent you keep, that week goes without them. On Hardcore the bills are paid first, from what's in the fund, before anyone chips in, and too many unpaid weeks in one season end the clan: the warning counts them.",
       "close": "Close"
@@ -3880,6 +3891,8 @@
     "bench": "Bench",
     "benchEmpty": "Empty. Nobody is warm.",
     "benchLine": "{{pos}}, {{form}}",
+    "benchRule": "Sitting out matches wears on a player: every second match in a row on the bench costs 1 morale. Asking to sit, being away or banned doesn't count, and playing starts the count again.",
+    "banned": "Banned for the rest of {{season}} (cheating claim)",
     "form": {
       "hot": "on fire",
       "steady": "steady",
@@ -6026,7 +6039,9 @@
     "needsNone": "Nothing needs you right now.",
     "needsLocker_one": "{{count}} waiting for your answer in the Locker room",
     "needsLocker_other": "{{count}} waiting for your answer in the Locker room",
-    "needsLockerWhy": "{{names}}. The next night starts after they hear back.",
+    "needsLockerWhy": "{{names}}. Unanswered, each takes its default when the next night starts.",
+    "needsHold": "{{name}}'s question holds the next night",
+    "needsHoldWhy": "No night starts until you answer it. The other questions take their default.",
     "answerGo": "Answer",
     "needsTryouts_one": "Sign {{count}} more player at Tryouts",
     "needsTryouts_other": "Sign {{count}} more players at Tryouts",
@@ -6178,7 +6193,7 @@
   },
   "help": {
     "sub": "The first-week guide, what each thing means, and where things are.",
-    "guideText": "Six short steps you do anyway: meet the clan, answer the Locker room, get ready, play, read the result, your first match night.",
+    "guideText": "Seven short steps you do anyway: meet the clan, answer the Locker room, get ready, play, read the result, answer the Locker room again, your first match night.",
     "guideAgain": "Show the first-week guide again",
     "guideBack": "The guide is back, on every Career page until your first match night.",
     "whereTitle": "Where things are",

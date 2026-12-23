@@ -42,8 +42,9 @@ pub fn lineup<'a>(c: &'a Career, n: &Night) -> [Vec<&'a Player>; 2] {
     if n.kind == "tryout" {
         return super::tryouts::lineup(c, n, you_play(n));
     }
-    // (someone away for real life sits out and the bench plays; nobody on the bench: a man short)
-    let here = |p: &&Player| !super::life::away(c, p, &n.kind);
+    // (someone away for real life sits out and the bench plays; nobody on the bench: a man short.
+    // A player banned by a cheating verdict doesn't play either, for any clan: accuse.rs)
+    let here = |p: &&Player| !super::life::away(c, p, &n.kind) && !super::accuse::banned(p);
     let mut home: Vec<&Player> = c.players.iter().filter(|p| p.clan == c.clan.id && !p.bench).filter(here).collect();
     let missing = c.players.iter().filter(|p| p.clan == c.clan.id && !p.bench).count() - home.len();
     let mut bench = c.players.iter().filter(|p| p.clan == c.clan.id && p.bench).filter(here);

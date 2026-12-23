@@ -422,6 +422,8 @@
     "playNoteCoach": "Siz murabbiysiz: «Tomosha qilish» sizni o‘yinni boshqarish uchun chetga qo‘yadi; «Botlar o‘ynasin» uni yashirin serverda o‘tkazadi.",
     "waitingAnswers_one": "Avval «Kiyinish xonasi» bo‘limida {{count}} kishi javob kutyapti.",
     "waitingAnswers_other": "Avval «Kiyinish xonasi» bo‘limida {{count}} kishi javob kutyapti.",
+    "holdsWho": "{{name}}ning Kiyinish xonasidagi savoli kechani to‘xtatib turibdi: avval unga javob bering.",
+    "defaultsNote": "Kiyinish xonasidagi javobsiz savollarda kecha boshlanganda standart javob tanlanadi.",
     "toLocker": "«Kiyinish xonasi» bo‘limini ochish",
     "playing": "Hozir o‘ynalmoqda",
     "liveScore": "{{round}}-raund ({{max}} tadan): {{us}} - {{them}}",
@@ -1743,6 +1745,8 @@
     "promoted": "{{clan}} ${{prize}} mukofot puli bilan {{league}} ligasiga ko‘tarildi.",
     "relegated": "{{clan}} {{league}} ligasiga tushib ketdi. Hech kim bu haqda gapirmayapti. Hamma bu haqda gapiryapti.",
     "stayed": "{{clan}} yana bir mavsum {{league}} ligasida qoladi.",
+    "cantEnter": "{{clan}} {{league}} uchun ${{entry}} kirish badalini to‘lay olmadi (fondda ${{fund}} bor edi) va mavsumni {{instead}}da boshlaydi.",
+    "comebackLocal": "{{sponsor}} mavsum oxirigacha {{clan}}ni qo‘llab-quvvatlaydi.",
     "mapsChanged": "{{year}}: ligalarning kartalar to‘plami o‘zgaradi. Qo‘shildi: {{came}}. Chiqdi: {{went}}.",
     "lastYear": "{{year}}: hamma buni so‘nggi katta yil deyapti. Uni unutilmas qiling.",
     "past": {
@@ -2050,7 +2054,7 @@
       "dontSend": "Hech narsa yubormaslik",
       "waitSent": "Demo adminlarda. Boshqa hech narsa qilish shart emas.",
       "waitNotSent": "Demo yuborilmadi. Adminlar usiz qaror qiladi.",
-      "nobodyCheats": "{{name}} ham klaningizdagi hamma kabi bot: Career rejimida hech kim chit ishlatmaydi. Adminlarning qarori siz bergan dalil va obro‘ingizga bog‘liq.",
+      "nobodyCheats": "{{name}} ham klaningizdagi hamma kabi bot: Career rejimida hech kim chit ishlatmaydi. Adminlarning qarori siz bergan dalilga, biroz obro‘ingiz va homiyingizga ham bog‘liq.",
       "pm": "shaxsiy xabar",
       "locker": "Kiyinish xonasi",
       "toThread": "Forumdagi mavzuni o‘qish",
@@ -2058,7 +2062,7 @@
       "can": {
         "cleared": "Demo bilan. Ayblov teskari ta’sir qiladi: {{by}} ogohlantirish oladi, siz esa obro‘ qozonasiz.",
         "notProven": "Demo yuborilmadi. Yolg‘on ayblov baribir sizga foyda: odamlar sizning tomoningizni oladi.",
-        "guilty": "Faqat yasalgan o‘yinchi liga darajasidan ancha yuqori bo‘lsa va dalil yuborilmasa. O‘sha o‘yinchiga ban."
+        "guilty": "Faqat yasalgan o‘yinchi liga darajasidan ancha yuqori bo‘lsa va dalil yuborilmasa, shunda ham har doim emas: hozir siz uchun 100 dan {{pct}}. Yaxshi obro‘ va homiy buni kamaytiradi. O‘sha o‘yinchiga ban."
       },
       "delta": {
         "cleared": "Oqlansa: obro‘ +8. Homiylar va klanvar sheriklari buni sezadi.",
@@ -2126,6 +2130,7 @@
         "claim": "Chit ayblovi mavzusi",
         "rep": "Obro‘ingiz: {{word}}",
         "final": "Final",
+        "lan": "LAN: odamlar tomosha qilgani kelgan",
         "close": "Tig‘iz o‘yin"
       },
       "after": "Matchdan keyin",
@@ -2272,6 +2277,7 @@
     },
     "start": "Keyingi mavsumni boshlash",
     "starting": "Mavsum boshlanmoqda…",
+    "cantEnter": "{{league}}ga kirish ${{entry}} turadi, mavsum almashganda fondda sovrin bilan ${{fund}} bo‘ladi: yetmaydi, shuning uchun keyingi mavsumda {{division}}da o‘ynaysiz.",
     "started": "Yangi mavsum. O‘sha klan, yangi kalendar.",
     "history": "O‘ynalgan mavsumlar",
     "line": "{{season}} {{year}}, {{league}}: 8 tadan {{place}}-o‘rin, {{won}}-{{lost}}, {{ended}}.",
@@ -2302,11 +2308,15 @@
       "headsets": "Homiy: quloqchinlar brendi",
       "hardware": "Homiy: kompyuter jihozlari brendi"
     },
-    "sponsorText": "Haftasiga ${{pays}} to‘laydi. Natija kutadi.",
+    "sponsorText": "Hozir haftasiga ${{pays}} to‘laydi: o‘z ${{base}} summasining {{pct}}%, oxirgi to‘rtta liga o‘yiningiz ({{wins}}-{{losses}}) va obro‘ingizga qarab.",
+    "sponsorRisk": "Ketma-ket liga mag‘lubiyatlari: {{run}}. Yana bittasi bo‘lsa, homiy mavsum oxirigacha chiqib ketadi (yaxshiroq obro‘ undan oldin ko‘proq mag‘lubiyatga vaqt beradi).",
+    "sponsorGoneText": "Homiyingiz ketma-ket liga mag‘lubiyatlaridan keyin chiqib ketdi. Ketma-ket {{need}} ta liga o‘yinida g‘alaba qozoning (hozircha {{run}}) va mahalliy homiy mavsum oxirigacha yarim to‘lov bilan qo‘llab-quvvatlaydi; divizion homiysi keyingi mavsumda yana imzo chekadi.",
+    "comebackText": "qaytishingizdan keyin mavsum oxirigacha qo‘llab-quvvatlaydi: haftasiga ${{pays}}, divizion homiysi to‘lovining yarmi.",
     "lastWeek": "O‘tgan hafta",
     "chipIn": "{{count}} ta a’zo pul qo‘shdi",
     "drift": "Mayda pullar va kichik xayriyalar",
     "sponsor": "{{who}}",
+    "sponsorGone": "{{who}} (chiqib ketdi)",
     "server": "Server",
     "vent": "Vent",
     "no_server": "Bu hafta server yo‘q",
@@ -2708,7 +2718,7 @@
     "goals": {
       "win": {
         "label": "Yetakchi jamoa.",
-        "text": "Kutilgani: ligani yutish."
+        "text": "Kutilgani: pley-offni yutish."
       },
       "playoffs": {
         "label": "Jadval o‘rtasi.",
@@ -3432,7 +3442,7 @@
     },
     "open": {
       "word": "Open",
-      "text": "Open eng quyi liga. Yuqoriga chiqish uchun divizioningizni yuting: Open, Main, Premier, Invite."
+      "text": "Open eng quyi liga. Yuqoriga chiqish uchun ligangiz pley-offini yuting (jadvalda birinchi bo‘lish yetmaydi): Open, Main, Premier, Invite."
     },
     "roster": {
       "word": "tarkib yopilishi",
@@ -3800,13 +3810,14 @@
       "lasts_other": "Shu sur’atda yana taxminan {{count}} haftaga yetadi.",
       "grows": "Shu sur’atda har hafta ko‘payadi.",
       "paysFor": "Nimaga to‘laydi",
-      "server": "<0>Serveringiz</0> (haftasiga ${{cost}}): uy matchlari va <1>klanvarlar</1> o‘z serveringizda, past ping bilan. Usiz ularning serverida o‘ynaysiz.",
-      "vent": "<0>Vent</0> (haftasiga ${{cost}}): usiz kollar chatda yoziladi va jamoaviy o‘yin biroz tushadi.",
-      "entry": "Premier’dan boshlab <0>liga badali</0> (mavsumlik to‘lov).",
+      "server": "<0>Serveringiz</0> (haftasiga ${{cost}}): uy matchlari va <1>klanvarlar</1> uchun klanning o‘z serveri. Usiz ularning serverida o‘ynaysiz va eng tajovuzkor asosiy o‘yinchingiz ping tufayli biroz norozi bo‘ladi (har hafta ruh −1).",
+      "vent": "<0>Vent</0> (haftasiga ${{cost}}): usiz klan kollarini yozadi va har bir asosiy o‘yinchi biroz norozi bo‘ladi (har hafta ruh −1).",
+      "entry": "<0>Liga kirish badali</0> Premier va undan yuqorida (mavsumlik badal, mavsum almashganda to‘lanadi; to‘lay olmagan fond bir divizion pastda o‘ynaydi).",
+      "entryAhead": "Bu divizionda qolish keyingi mavsum ${{entry}} kirish badali, u mavsum almashganda to‘lanadi (sovrin pullari hisoblanadi). Fondda ${{fund}} bor: o‘shanda yetmasa, bir divizion pastda o‘ynaysiz.",
       "lan": "<0>LAN safarlari</0>: {{worldLan}} uchun parvoz va kirish (taxminan ${{cost}}). Pul bo‘lmasa, borolmaysiz.",
       "keep": "Saqlab qolish",
       "moreFrom": "Ko‘proq pul qayerdan keladi",
-      "moreText": "Pley-off va LAN’lardan sovrin pullari, yuqoriga chiqqach esa homiy (avval LAN kafe, keyin quloqchin brendi). Homiylar natija xohlaydi.",
+      "moreText": "Pley-off va LAN’lardan sovrin pullari, yuqoriga chiqqach esa homiy (avval LAN kafe, keyin quloqchin brendi, keyin jihozlar brendi). Homiylar natija xohlaydi: g‘alabalar va yaxshi obro‘ haftalik to‘lovni oshiradi, mag‘lubiyatlar kamaytiradi, uzoq mag‘lubiyatlar seriyasi esa homiydan ayirishi mumkin (Relaxed’da emas).",
       "brokeFix": "Chiqish yo‘llari: yuting (kayfiyati yaxshi bo‘lsa, klandan ko‘proq odam pul qo‘shadi), kamroq sarflang yoki pastdagi Vent yoki serverdan voz keching, bu ruhga zarar qiladi.",
       "zero": "Kassa saqlab turgan serveringiz yoki Vent uchun to‘lay olmasa, o‘sha hafta ularsiz o‘tadi. Hardcore’da to‘lovlar hech kim pul qo‘shishidan oldin kassadagi puldan to‘lanadi, bir mavsumda to‘lanmagan haftalar ko‘payib ketsa, klan tugaydi: ogohlantirish ularni sanab boradi.",
       "close": "Yopish"
@@ -3900,6 +3911,8 @@
     "bench": "Zaxira",
     "benchEmpty": "Bo‘sh. Hech kim isinmayapti.",
     "benchLine": "{{pos}}, {{form}}",
+    "benchRule": "Zaxirada o‘tirish o‘yinchini toliqtiradi: zaxirada ketma-ket har ikkinchi match 1 ruhni oladi. O‘zi so‘ragan, yo‘q yoki banda bo‘lsa hisoblanmaydi, o‘ynash esa sanoqni qaytadan boshlaydi.",
+    "banned": "{{season}} oxirigacha ban (chit ayblovi)",
     "form": {
       "hot": "zo‘r formada",
       "steady": "barqaror",
@@ -6046,7 +6059,9 @@
     "needsNone": "Hozircha sizni hech narsa kutmayapti.",
     "needsLocker_one": "Kiyinish xonasida javobingizni kutayotganlar: {{count}}",
     "needsLocker_other": "Kiyinish xonasida javobingizni kutayotganlar: {{count}}",
-    "needsLockerWhy": "{{names}}. Keyingi kecha ular javob olgandan keyin boshlanadi.",
+    "needsLockerWhy": "{{names}}. Javobsiz qolsa, keyingi kecha boshlanganda har birida standart javob tanlanadi.",
+    "needsHold": "{{name}}ning savoli keyingi kechani to‘xtatib turibdi",
+    "needsHoldWhy": "Javob bermaguningizcha hech bir kecha boshlanmaydi. Qolgan savollarda standart javob tanlanadi.",
     "answerGo": "Javob berish",
     "needsTryouts_one": "Saralashda yana {{count}} ta o‘yinchi oling",
     "needsTryouts_other": "Saralashda yana {{count}} ta o‘yinchi oling",
@@ -6198,7 +6213,7 @@
   },
   "help": {
     "sub": "Birinchi hafta qo‘llanmasi, har bir narsa nimani anglatishi va nima qayerdaligi.",
-    "guideText": "Baribir qiladigan oltita qisqa qadam: klan bilan tanishish, Kiyinish xonasida javob berish, tayyorlanish, o‘ynash, natijani o‘qish, birinchi match kechangiz.",
+    "guideText": "Baribir qiladigan yettita qisqa qadam: klan bilan tanishish, Kiyinish xonasida javob berish, tayyorlanish, o‘ynash, natijani o‘qish, Kiyinish xonasida yana javob berish, birinchi match kechangiz.",
     "guideAgain": "Birinchi hafta qo‘llanmasini yana ko‘rsatish",
     "guideBack": "Qo‘llanma qaytdi: birinchi match kechangizgacha Career rejimining har bir sahifasida chiqadi.",
     "whereTitle": "Nima qayerda",

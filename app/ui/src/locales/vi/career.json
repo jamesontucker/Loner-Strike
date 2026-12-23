@@ -417,6 +417,8 @@
     "playNote": "Bạn là một trong năm người. Game bắt đầu ở chế độ thi đấu với tên của cả hai clan; gõ /ready khi bạn đã vào.",
     "playNoteCoach": "Bạn là huấn luyện viên: “Xem” đưa bạn ra bên lề trận để chỉ đạo; “Để bot chơi” cho trận chạy trên server ẩn.",
     "waitingAnswers_other": "{{count}} người trong Phòng thay đồ đang chờ bạn trả lời trước.",
+    "holdsWho": "Câu hỏi của {{name}} trong Phòng thay đồ đang giữ đêm này lại: hãy trả lời trước.",
+    "defaultsNote": "Các câu hỏi chưa trả lời trong Phòng thay đồ sẽ lấy câu trả lời mặc định khi đêm bắt đầu.",
     "toLocker": "Mở Phòng thay đồ",
     "playing": "Đang diễn ra",
     "liveScore": "Round {{round}}/{{max}}: {{us}} - {{them}}",
@@ -1732,6 +1734,8 @@
     "promoted": "{{clan}} lên {{league}}, kèm ${{prize}} tiền thưởng.",
     "relegated": "{{clan}} rớt xuống {{league}}. Chẳng ai nhắc chuyện đó. Ai cũng nhắc chuyện đó.",
     "stayed": "{{clan}} ở lại {{league}} thêm một mùa.",
+    "cantEnter": "{{clan}} không trả nổi lệ phí ${{entry}} để vào {{league}} (quỹ có ${{fund}}) và bắt đầu mùa ở {{instead}}.",
+    "comebackLocal": "{{sponsor}} hỗ trợ {{clan}} đến hết mùa.",
     "mapsChanged": "{{year}}: map pool của các giải thay đổi. Vào: {{came}}. Ra: {{went}}.",
     "lastYear": "{{year}}: ai cũng bảo đây là năm lớn cuối cùng. Hãy làm cho đáng.",
     "past": {
@@ -2035,7 +2039,7 @@
       "dontSend": "Không gửi gì",
       "waitSent": "Demo đã tới tay admin. Không cần làm gì thêm.",
       "waitNotSent": "Không gửi demo. Admin sẽ quyết định mà không có nó.",
-      "nobodyCheats": "{{name}} là bot như mọi người trong clan bạn: không ai trong Career hack cả. Admin quyết định thế nào tùy vào bằng chứng bạn đưa ra và uy tín của bạn.",
+      "nobodyCheats": "{{name}} là bot như mọi người trong clan bạn: không ai trong Career hack cả. Admin quyết định thế nào tùy vào bằng chứng bạn đưa ra, và một chút vào uy tín và nhà tài trợ của bạn.",
       "pm": "tin nhắn riêng",
       "locker": "Phòng thay đồ",
       "toThread": "Đọc chủ đề trên forum",
@@ -2043,7 +2047,7 @@
       "can": {
         "cleared": "Có demo. Vụ tố cáo phản tác dụng: {{by}} bị cảnh cáo, còn bạn được thêm uy tín.",
         "notProven": "Không gửi demo. Tố sai vẫn có lợi cho bạn: mọi người đứng về phía bạn.",
-        "guilty": "Chỉ khi một người chơi tự tạo vượt xa mặt bằng giải mà không gửi bằng chứng. Người chơi đó bị ban."
+        "guilty": "Chỉ khi một người chơi tự tạo vượt xa mặt bằng giải mà không gửi bằng chứng, và cũng không phải lúc nào cũng vậy: hiện tại {{pct}} trên 100 với bạn. Uy tín tốt và nhà tài trợ làm giảm con số này. Người chơi đó bị ban."
       },
       "delta": {
         "cleared": "Nếu trong sạch: +8 uy tín. Nhà tài trợ và bạn scrim sẽ để ý.",
@@ -2111,6 +2115,7 @@
         "claim": "Chủ đề tố hack",
         "rep": "Uy tín của bạn: {{word}}",
         "final": "Một trận chung kết",
+        "lan": "LAN: mọi người đến xem",
         "close": "Một trận sát nút"
       },
       "after": "Sau trận đấu",
@@ -2256,6 +2261,7 @@
     },
     "start": "Bắt đầu mùa sau",
     "starting": "Đang bắt đầu mùa giải…",
+    "cantEnter": "Vào {{league}} tốn ${{entry}}, và lúc chuyển mùa quỹ sẽ có ${{fund}}, đã tính tiền thưởng: không đủ, nên mùa sau bạn đá ở {{division}}.",
     "started": "Mùa giải mới. Vẫn clan cũ, lịch mới.",
     "history": "Các mùa đã chơi",
     "line": "{{season}} {{year}}, {{league}}: xếp thứ {{place}}/8, {{won}}-{{lost}}, {{ended}}.",
@@ -2286,11 +2292,15 @@
       "headsets": "Nhà tài trợ: một hãng tai nghe",
       "hardware": "Nhà tài trợ: một hãng phần cứng"
     },
-    "sponsorText": "Trả ${{pays}} mỗi tuần. Muốn thấy kết quả.",
+    "sponsorText": "Hiện trả ${{pays}} mỗi tuần: {{pct}}% của ${{base}}, theo bốn trận liga gần nhất của bạn ({{wins}}-{{losses}}) và uy tín của bạn.",
+    "sponsorRisk": "Thua liga liên tiếp: {{run}}. Thua thêm một trận nữa thì nhà tài trợ rút lui đến hết mùa (uy tín tốt hơn cho bạn thua được nhiều trận hơn trước đó).",
+    "sponsorGoneText": "Nhà tài trợ của bạn đã rút lui sau chuỗi thua ở giải. Thắng {{need}} trận giải liên tiếp (hiện {{run}}) thì một nhà tài trợ địa phương sẽ hỗ trợ bạn đến hết mùa với nửa khoản tiền; nhà tài trợ của hạng đấu sẽ ký lại vào mùa sau.",
+    "comebackText": "hỗ trợ bạn đến hết mùa sau màn lội ngược dòng: ${{pays}} mỗi tuần, một nửa khoản nhà tài trợ hạng đấu từng trả.",
     "lastWeek": "Tuần trước",
     "chipIn": "{{count}} thành viên đã góp tiền",
     "drift": "Tiền lẻ và các khoản ủng hộ nhỏ",
     "sponsor": "{{who}}",
+    "sponsorGone": "{{who}} (rút lui)",
     "server": "Server",
     "vent": "Vent",
     "no_server": "Tuần này không có server",
@@ -2686,7 +2696,7 @@
     "goals": {
       "win": {
         "label": "Đội top đầu.",
-        "text": "Kỳ vọng: vô địch giải."
+        "text": "Kỳ vọng: vô địch vòng playoff."
       },
       "playoffs": {
         "label": "Giữa bảng xếp hạng.",
@@ -3394,7 +3404,7 @@
     },
     "open": {
       "word": "Open",
-      "text": "Open là hạng thấp nhất. Đứng đầu hạng đấu của bạn để lên hạng: Open, Main, Premier, Invite."
+      "text": "Open là hạng thấp nhất. Vô địch vòng playoff của giải để lên hạng (đứng đầu bảng xếp hạng là chưa đủ): Open, Main, Premier, Invite."
     },
     "roster": {
       "word": "khóa đội hình",
@@ -3754,13 +3764,14 @@
       "lasts_other": "Cứ đà này, quỹ trụ được thêm khoảng {{count}} tuần.",
       "grows": "Cứ đà này, quỹ tăng lên mỗi tuần.",
       "paysFor": "Quỹ trả cho những gì",
-      "server": "<0>Server của bạn</0> (${{cost}} một tuần): trận sân nhà và <1>scrim</1> trên server riêng, ping thấp. Không có thì phải đánh trên server của họ.",
-      "vent": "<0>Vent</0> (${{cost}} một tuần): không có thì phải gõ lệnh, và phối hợp kém đi một chút.",
-      "entry": "<0>Phí tham gia giải</0> từ Premier trở lên (phí cho một mùa).",
+      "server": "<0>Server của bạn</0> (${{cost}} một tuần): server riêng của clan cho trận sân nhà và <1>scrim</1>. Không có thì phải đánh trên server của họ, và người đá chính hung hăng nhất của bạn sẽ bực hơn một chút vì ping (tinh thần −1 mỗi tuần).",
+      "vent": "<0>Vent</0> (${{cost}} một tuần): không có thì cả clan phải gõ lệnh, và mỗi người đá chính sẽ bực hơn một chút (tinh thần −1 mỗi tuần).",
+      "entry": "<0>Lệ phí giải</0> từ Premier trở lên (phí mỗi mùa, trả lúc chuyển mùa; quỹ không trả nổi thì đá thấp hơn một hạng).",
+      "entryAhead": "Ở lại hạng này mùa sau tốn ${{entry}} lệ phí, trả lúc chuyển mùa (tính cả tiền thưởng). Quỹ đang có ${{fund}}: nếu lúc đó thiếu, bạn đá thấp hơn một hạng.",
       "lan": "<0>Chuyến đi LAN</0>: vé máy bay và phí tham dự {{worldLan}} (khoảng ${{cost}}). Không trả được thì không đi được.",
       "keep": "Giữ",
       "moreFrom": "Tiền thêm từ đâu",
-      "moreText": "Tiền thưởng từ playoff và các giải LAN, và một nhà tài trợ khi bạn leo hạng (trước là một quán net, sau là một hãng tai nghe). Nhà tài trợ muốn thấy kết quả.",
+      "moreText": "Tiền thưởng từ playoff và các giải LAN, và một nhà tài trợ khi bạn leo hạng (trước là một quán net, sau là một hãng tai nghe, rồi một hãng phần cứng). Nhà tài trợ muốn thấy kết quả: thắng và uy tín tốt làm tăng khoản trả hằng tuần, thua làm giảm, và một chuỗi thua dài có thể khiến bạn mất nhà tài trợ (không áp dụng ở Relaxed).",
       "brokeFix": "Cách thoát: thắng (cả clan vui thì nhiều người góp hơn), tiêu ít lại, hoặc bỏ Vent hay server bên dưới, việc này làm tụt tinh thần.",
       "zero": "Khi quỹ không trả nổi server hay Vent bạn đang giữ, tuần đó sẽ không có chúng. Ở mức Hardcore, hóa đơn được trả trước từ tiền trong quỹ, trước khi ai góp, và quá nhiều tuần nợ trong một mùa sẽ khiến clan tan rã: cảnh báo sẽ đếm số tuần đó.",
       "close": "Đóng"
@@ -3852,6 +3863,8 @@
     "bench": "Dự bị",
     "benchEmpty": "Trống. Chưa ai khởi động.",
     "benchLine": "{{pos}}, {{form}}",
+    "benchRule": "Ngồi dự bị mãi khiến người chơi chán: cứ trận thứ hai liên tiếp trên ghế dự bị là tinh thần −1. Tự xin nghỉ, vắng mặt hay bị ban thì không tính, và ra sân thì đếm lại từ đầu.",
+    "banned": "Bị ban đến hết {{season}} (cáo buộc gian lận)",
     "form": {
       "hot": "đang nóng tay",
       "steady": "ổn định",
@@ -5976,7 +5989,9 @@
     "signFirstNoteCoach": "Bạn chỉ đạo từ bên ngoài, nên clan cần đủ năm người chơi. Tuyển họ ở trang “Thử việc” trước {{day}}.",
     "needsNone": "Hiện chưa có gì cần bạn.",
     "needsLocker_other": "{{count}} người đang chờ bạn trả lời trong Phòng thay đồ",
-    "needsLockerWhy": "{{names}}. Đêm tới chỉ bắt đầu khi họ nhận được câu trả lời.",
+    "needsLockerWhy": "{{names}}. Nếu bỏ trống, mỗi câu sẽ lấy câu trả lời mặc định khi đêm tiếp theo bắt đầu.",
+    "needsHold": "Câu hỏi của {{name}} đang giữ đêm tiếp theo lại",
+    "needsHoldWhy": "Chưa trả lời thì không đêm nào bắt đầu. Các câu hỏi khác sẽ lấy câu trả lời mặc định.",
     "answerGo": "Trả lời",
     "needsTryouts_other": "Tuyển thêm {{count}} người chơi ở Thử việc",
     "needsTryoutsWhy": "Chưa đủ năm người thì không đêm nào bắt đầu được.",
@@ -6120,7 +6135,7 @@
   },
   "help": {
     "sub": "Hướng dẫn tuần đầu, ý nghĩa của từng thứ, và mọi thứ nằm ở đâu.",
-    "guideText": "Sáu bước ngắn mà đằng nào bạn cũng làm: gặp clan, trả lời Phòng thay đồ, chuẩn bị, chơi, đọc kết quả, đêm thi đấu đầu tiên.",
+    "guideText": "Bảy bước ngắn mà đằng nào bạn cũng làm: gặp clan, trả lời Phòng thay đồ, chuẩn bị, chơi, đọc kết quả, trả lời Phòng thay đồ lần nữa, đêm thi đấu đầu tiên.",
     "guideAgain": "Hiện lại hướng dẫn tuần đầu",
     "guideBack": "Hướng dẫn đã quay lại, trên mọi trang Career cho đến đêm thi đấu đầu tiên của bạn.",
     "whereTitle": "Mọi thứ ở đâu",

@@ -423,6 +423,8 @@
     "playNoteCoach": "Tu coaches : « Regarder » te met en spec pour faire les calls ; « Laisser jouer les bots » fait tourner la soirée sur le serveur caché.",
     "waitingAnswers_one": "{{count}} personne du vestiaire attend d'abord une réponse.",
     "waitingAnswers_other": "{{count}} personnes du vestiaire attendent d'abord une réponse.",
+    "holdsWho": "La question de {{name}} dans le Vestiaire bloque la soirée : réponds-y d'abord.",
+    "defaultsNote": "Les questions sans réponse du Vestiaire prennent leur réponse par défaut au début de la soirée.",
     "toLocker": "Ouvrir le vestiaire",
     "playing": "En cours",
     "liveScore": "Round {{round}} sur {{max}} : {{us}} - {{them}}",
@@ -1744,6 +1746,8 @@
     "promoted": "{{clan}} monte en {{league}}, avec ${{prize}} de primes.",
     "relegated": "{{clan}} descend en {{league}}. Personne n'en parle. Tout le monde en parle.",
     "stayed": "{{clan}} reste en {{league}} pour une saison de plus.",
+    "cantEnter": "{{clan}} n'ont pas pu payer les ${{entry}} d'inscription à la {{league}} (la caisse avait ${{fund}}) et commencent la saison en {{instead}}.",
+    "comebackLocal": "{{sponsor}} soutient {{clan}} jusqu'à la fin de la saison.",
     "mapsChanged": "{{year}} : le map pool des ligues change. Entrent : {{came}}. Sortent : {{went}}.",
     "lastYear": "{{year}} : tout le monde dit que c'est la dernière grande année. Fais qu'elle compte.",
     "past": {
@@ -2051,7 +2055,7 @@
       "dontSend": "Ne rien envoyer",
       "waitSent": "La démo est entre les mains des admins. Plus rien à faire.",
       "waitNotSent": "Aucune démo envoyée. Les admins décident sans.",
-      "nobodyCheats": "{{name}} est un bot comme tout le monde dans ton clan : personne ne cheate dans Career. La décision des admins dépend des preuves que tu fournis et de ta réputation.",
+      "nobodyCheats": "{{name}} est un bot comme tout le monde dans ton clan : personne ne cheate dans Career. La décision des admins dépend des preuves que tu fournis, et un peu de ta réputation et de ton sponsor.",
       "pm": "message privé",
       "locker": "Vestiaire",
       "toThread": "Lire le sujet du forum",
@@ -2059,7 +2063,7 @@
       "can": {
         "cleared": "Avec une démo. L'accusation se retourne contre eux : {{by}} reçoit un avertissement, et tu gagnes de la réputation.",
         "notProven": "Aucune démo envoyée. Une fausse accusation t'aide quand même : les gens prennent ton parti.",
-        "guilty": "Seulement si un joueur créé est bien au-dessus du niveau de la ligue et qu'aucune preuve n'est envoyée. Un ban pour ce joueur."
+        "guilty": "Seulement si un joueur créé est bien au-dessus du niveau de la ligue et qu'aucune preuve n'est envoyée, et pas toujours : {{pct}} sur 100 pour toi en ce moment. Une bonne réputation et un sponsor font baisser ce chiffre. Un ban pour ce joueur."
       },
       "delta": {
         "cleared": "Si blanchi : +8 de réputation. Les sponsors et les partenaires de scrim le remarquent.",
@@ -2127,6 +2131,7 @@
         "claim": "Le sujet de l'accusation de cheat",
         "rep": "Ta réputation : {{word}}",
         "final": "Une finale",
+        "lan": "Une LAN : les gens sont venus regarder",
         "close": "Un match serré"
       },
       "after": "Après le match",
@@ -2273,6 +2278,7 @@
     },
     "start": "Commencer la saison suivante",
     "starting": "Lancement de la saison…",
+    "cantEnter": "Entrer en {{league}} coûte ${{entry}}, et la caisse aura ${{fund}} au changement de saison, prime comprise : pas assez, donc la saison prochaine tu joues en {{division}}.",
     "started": "Une nouvelle saison. Même clan, nouveau calendrier.",
     "history": "Saisons jouées",
     "line": "{{season}} {{year}}, {{league}} : place {{place}} sur 8, {{won}}-{{lost}}, {{ended}}.",
@@ -2303,11 +2309,15 @@
       "headsets": "Sponsor : une marque de casques",
       "hardware": "Sponsor : une marque d'informatique"
     },
-    "sponsorText": "Paie ${{pays}} par semaine. Veut des résultats.",
+    "sponsorText": "Paie ${{pays}} par semaine en ce moment : {{pct}} % de ses ${{base}}, selon tes quatre derniers matchs de ligue ({{wins}}-{{losses}}) et ta réputation.",
+    "sponsorRisk": "Défaites de ligue d'affilée : {{run}}. Encore une et le sponsor se retire pour le reste de la saison (une meilleure réputation te laisse plus de défaites avant ça).",
+    "sponsorGoneText": "Ton sponsor s'est retiré après une série de défaites en ligue. Gagne {{need}} matchs de ligue d'affilée ({{run}} pour l'instant) et un sponsor local te soutient jusqu'à la fin de la saison pour la moitié ; le sponsor de la division signe à nouveau la saison prochaine.",
+    "comebackText": "te soutient jusqu'à la fin de la saison après ton retour : ${{pays}} par semaine, la moitié de ce que payait le sponsor de la division.",
     "lastWeek": "Semaine dernière",
     "chipIn": "Membres qui ont cotisé : {{count}}",
     "drift": "Petite monnaie et petits dons",
     "sponsor": "{{who}}",
+    "sponsorGone": "{{who}} (retiré)",
     "server": "Le serveur",
     "vent": "Vent",
     "no_server": "Pas de serveur cette semaine",
@@ -2709,7 +2719,7 @@
     "goals": {
       "win": {
         "label": "Équipe de tête.",
-        "text": "Objectif : gagner la ligue."
+        "text": "Objectif : gagner les playoffs."
       },
       "playoffs": {
         "label": "Milieu de classement.",
@@ -3433,7 +3443,7 @@
     },
     "open": {
       "word": "Open",
-      "text": "L'Open, c'est la ligue du bas. Gagne ta division pour monter : Open, Main, Premier, Invite."
+      "text": "L'Open, c'est la ligue du bas. Gagne les playoffs de ta ligue pour monter (finir premier du classement ne suffit pas) : Open, Main, Premier, Invite."
     },
     "roster": {
       "word": "gel du roster",
@@ -3801,13 +3811,14 @@
       "lasts_other": "À ce rythme, ça tient encore environ {{count}} semaines.",
       "grows": "À ce rythme, elle grossit chaque semaine.",
       "paysFor": "Ce qu'elle paye",
-      "server": "<0>Ton serveur</0> (${{cost}} par semaine) : matchs à domicile et <1>scrims</1> sur ton propre serveur, ping bas. Sans lui, tu joues chez eux.",
-      "vent": "<0>Vent</0> (${{cost}} par semaine) : sans lui, les calls sont tapés et le jeu d'équipe baisse un peu.",
-      "entry": "<0>Inscription à la ligue</0> à partir de Premier (frais par saison).",
+      "server": "<0>Ton serveur</0> (${{cost}} par semaine) : le serveur du clan pour les matchs à domicile et les <1>scrims</1>. Sans lui, tu joues chez eux, et ton titulaire le plus agressif est un peu moins content à cause du ping (moral −1 chaque semaine).",
+      "vent": "<0>Vent</0> (${{cost}} par semaine) : sans lui, le clan tape ses calls et chaque titulaire est un peu moins content (moral −1 chaque semaine).",
+      "entry": "<0>Inscription en ligue</0> à partir de la Premier (un droit par saison, payé au changement de saison ; une caisse qui ne peut pas le payer joue une division plus bas).",
+      "entryAhead": "Rester dans cette division coûte ${{entry}} d'inscription la saison prochaine, payés au changement de saison (les primes comptent). La caisse a ${{fund}} : s'il manque de l'argent à ce moment-là, tu joues une division plus bas.",
       "lan": "<0>Déplacements en LAN</0> : le vol et l'inscription pour la LAN {{worldLan}} (environ ${{cost}}). Pas d'argent, pas de voyage.",
       "keep": "Garder",
       "moreFrom": "Où trouver plus d'argent",
-      "moreText": "Les primes des playoffs et des LAN, et un sponsor une fois que tu montes (d'abord un cybercafé, puis une marque de casques). Les sponsors veulent des résultats.",
+      "moreText": "Les primes des playoffs et des LAN, et un sponsor une fois que tu montes (d'abord un cybercafé, puis une marque de casques, puis une marque de matériel). Les sponsors veulent des résultats : les victoires et une bonne réputation augmentent le paiement de la semaine, les défaites le baissent, et une longue série de défaites peut te faire perdre le sponsor (pas en Relaxed).",
       "brokeFix": "Solutions : gagner (plus de membres cotisent quand ils sont contents), dépenser moins, ou laisser tomber Vent ou le serveur ci-dessous, ce qui fait baisser le moral.",
       "zero": "Quand la caisse ne peut pas payer le serveur ou Vent que tu gardes, la semaine se passe sans eux. En Hardcore, les factures sont payées d'abord, avec ce qu'il y a dans la caisse, avant que quiconque cotise, et trop de semaines impayées sur une saison mettent fin au clan : l'avertissement les compte.",
       "close": "Fermer"
@@ -3901,6 +3912,8 @@
     "bench": "Banc",
     "benchEmpty": "Vide. Personne ne s'échauffe.",
     "benchLine": "{{pos}}, {{form}}",
+    "benchRule": "Regarder depuis le banc use un joueur : chaque deuxième match d'affilée sur le banc coûte 1 de moral. Demander à sortir, être absent ou banni ne compte pas, et jouer remet le compte à zéro.",
+    "banned": "Banni pour le reste de {{season}} (accusation de triche)",
     "form": {
       "hot": "en feu",
       "steady": "régulier",
@@ -6047,7 +6060,9 @@
     "needsNone": "Rien ne t'attend pour l'instant.",
     "needsLocker_one": "{{count}} attend ta réponse au Vestiaire",
     "needsLocker_other": "{{count}} attendent ta réponse au Vestiaire",
-    "needsLockerWhy": "{{names}}. La prochaine soirée commence quand tu as répondu.",
+    "needsLockerWhy": "{{names}}. Sans réponse, chacune prend sa réponse par défaut au début de la prochaine soirée.",
+    "needsHold": "La question de {{name}} bloque la prochaine soirée",
+    "needsHoldWhy": "Aucune soirée ne commence tant que tu n'as pas répondu. Les autres questions prennent leur réponse par défaut.",
     "answerGo": "Répondre",
     "needsTryouts_one": "Recrute encore {{count}} joueur dans « Recrutement »",
     "needsTryouts_other": "Recrute encore {{count}} joueurs dans « Recrutement »",
@@ -6199,7 +6214,7 @@
   },
   "help": {
     "sub": "Le guide de la première semaine, ce que veut dire chaque chose, et où tout se trouve.",
-    "guideText": "Six petites étapes que tu fais de toute façon : rencontrer le clan, répondre au Vestiaire, te préparer, jouer, lire le résultat, ta première soirée de match.",
+    "guideText": "Sept petites étapes que tu fais de toute façon : rencontrer le clan, répondre au Vestiaire, te préparer, jouer, lire le résultat, répondre de nouveau au Vestiaire, ta première soirée de match.",
     "guideAgain": "Réafficher le guide de la première semaine",
     "guideBack": "Le guide est de retour, sur chaque page Career jusqu'à ta première soirée de match.",
     "whereTitle": "Où trouver quoi",

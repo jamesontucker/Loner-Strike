@@ -122,7 +122,8 @@ pub fn buy(c: &mut Career, what: &str) -> Result<(), String> {
 /// The sponsor patch follows the sponsor: on while one pays (size by division), gone when not
 pub fn sync_sponsor(c: &mut Career) {
     let div = c.league.as_ref().map(|s| s.division.clone()).filter(|d| !d.is_empty()).unwrap_or_else(|| "open".into());
-    let who = super::money::sponsor(&div).map(|(w, _)| w.to_string()).or_else(|| super::rep::local_sponsor(c));
+    // (the division's sponsor while it pays: one that pulled out takes its patch with it, money.rs)
+    let who = super::money::current_sponsor(c).map(|(w, _)| w.to_string()).or_else(|| super::money::comeback(c).map(|(w, _)| w)).or_else(|| super::rep::local_sponsor(c));
     for l in list(c).iter().filter(|l| l["kind"] == json!("sponsor_patch") && !l["gone"].as_bool().unwrap_or(false)) {
         if Some(l["args"]["who"].as_str().unwrap_or("")) != who.as_deref() || l["args"]["div"] != json!(div) {
             lose(c, l["id"].as_str().unwrap_or(""));
@@ -134,7 +135,9 @@ pub fn sync_sponsor(c: &mut Career) {
             "premier" | "main" => "medium",
             _ => "small",
         };
-        earn(c, &format!("sponsor_{w}_{div}"), "sponsor_patch", "", json!({"who": w, "div": div, "size": size}));
+        // (a regional name has spaces and any script: its id by a hash, rep.rs local_names)
+        let slug = if w.bytes().all(|b| b.is_ascii_alphanumeric()) { w.clone() } else { format!("l{:08x}", w.bytes().fold(2166136261u32, |h, b| (h ^ b as u32).wrapping_mul(16777619))) };
+        earn(c, &format!("sponsor_{slug}_{div}"), "sponsor_patch", "", json!({"who": w, "div": div, "size": size}));
     }
 }
 
@@ -203,7 +206,7 @@ pub fn skin_plan(c: &Career) -> Vec<Value> {
             // the gun's trim in gold (tools/skintrim.rs) when Loner-Strike knows its trim; else (a
             // Weapon Studio weapon, a model it doesn't know) an MVP sticker, the picture the page draws
             "mvp_trim" => (gun.clone(), "side", 1.0, json!({"text": "MVP", "style": "gold", "trim": crate::tools::skintrim::has_trim(&gun)})),
-            "sponsor_patch" => ("player:clan".to_string(), "arm", if c.league.as_ref().is_some_and(|s| s.division != "open") { 1.0 } else { 0.7 }, json!({"text": l["args"]["who"].clone(), "style": "sponsor"})),
+            "sponsor_patch" => ("player:clan".to_string(), "arm", if c.league.as_ref().is_some_and(|s| s.division != "open") { 1.0 } else { 0.7 }, json!({"text": super::rep::local_display(l["args"]["who"].as_str().unwrap_or("")), "style": "sponsor"})),
             "lan_gold" | "lan_silver" => ("player:clan".to_string(), "back", 0.6, json!({"crest": true, "star": l["kind"] == json!("lan_gold") , "style": "star"})),
             _ => continue,
         };

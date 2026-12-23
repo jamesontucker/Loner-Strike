@@ -159,6 +159,8 @@ pub fn grew(c: &mut Career, changes: &[(String, &'static str, i32)], night: &str
         let g = super::people::gender(p).to_string();
         match *what {
             "satOut" => say(c, "#clan", id, "irc.satOut", json!({}), night),
+            // (a long run on the bench: people.rs bench_after_match)
+            "benchRestless" => say(c, "#clan", id, "more.irc.benchRestless", json!({}), night),
             "slower" => say(c, "#clan", "*", "irc.grew.slower", json!({"name": name, "g": g}), night),
             "aim" | "reflexes" | "nerve" | "teamwork" | "utility" => say(c, "#clan", "*", &format!("irc.grew.{what}"), json!({"name": name, "g": g}), night),
             _ => {}
@@ -530,8 +532,8 @@ pub fn answer(c: &mut Career, index: usize, choice: usize) -> Result<(), String>
         }
     }
     c.fund += ch.fund;
-    if ch.start {
-        // the asker starts; the starter in the coldest form sits
+    if ch.start && !c.player(&e.who).is_some_and(super::accuse::banned) {
+        // the asker starts; the starter in the coldest form sits (not a banned asker: accuse.rs)
         let me = c.clan.id.clone();
         let out = c.players.iter().filter(|p| p.clan == me && !p.bench && p.id != e.who).min_by(|a, b| super::people::form(a).total_cmp(&super::people::form(b))).map(|p| p.id.clone());
         if let Some(o) = out {
@@ -546,7 +548,7 @@ pub fn answer(c: &mut Career, index: usize, choice: usize) -> Result<(), String>
     }
     if ch.sit_out {
         // the asker sits the match out and the bench plays
-        let bench: Vec<String> = c.players.iter().filter(|p| p.clan == c.clan.id && p.bench).map(|p| p.id.clone()).collect();
+        let bench: Vec<String> = c.players.iter().filter(|p| p.clan == c.clan.id && p.bench && !super::accuse::banned(p)).map(|p| p.id.clone()).collect();
         if let Some(b) = bench.first() {
             if let Some(p) = c.player_mut(b) {
                 p.bench = false;
@@ -572,6 +574,13 @@ pub fn answer(c: &mut Career, index: usize, choice: usize) -> Result<(), String>
 /// Events still waiting for an answer
 pub fn waiting(c: &Career) -> usize {
     c.events.iter().filter(|e| e.answer.is_none()).count()
+}
+
+/// The questions still waiting that hold the next night (their index in `c.events`): the story's
+/// own. The Locker room deck's (deck.rs) and the Career additions' (more.rs) take their default
+/// when the next night starts, so they never hold one.
+pub fn holding(c: &Career) -> Vec<usize> {
+    c.events.iter().enumerate().filter(|(_, e)| e.answer.is_none() && super::deck::get(&e.id).is_none() && !super::more::ours(&e.id)).map(|(i, _)| i).collect()
 }
 
 /// The opening lines that name clans or a player (irc.start.N: {{scrim}}, {{match}}, {{late}}, {{name}})

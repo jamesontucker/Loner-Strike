@@ -212,6 +212,39 @@ pub fn next_division(c: &Career) -> String {
     div.into()
 }
 
+/// What the fund will have at the season's turn: what's in it now and the season's prize
+pub fn fund_at_turn(c: &Career) -> i32 {
+    c.fund + c.league.as_ref().map_or(0, |s| prize(if s.division.is_empty() { "open" } else { s.division.as_str() }, &s.ended))
+}
+
+/// The division you start the next season in (review item 6): where the ladder puts you, or, when
+/// the fund can't pay that division's entry fee at the turn (the prize counts), the highest one
+/// below it that it can (Main and Open cost nothing). Like a bill the fund can't pay, you go
+/// without: the fund never goes under $0, and the league page says so before you start it.
+pub fn entering(c: &Career) -> String {
+    let want = next_division(c);
+    let have = fund_at_turn(c);
+    let mut i = DIVISIONS.iter().position(|d| *d == want).unwrap_or(0);
+    while i > 0 && entry(DIVISIONS[i]) > have {
+        i -= 1;
+    }
+    DIVISIONS[i].into()
+}
+
+/// The ladder on the league page: where you go next season and why (`next` is where you really
+/// start; `wanted` where the ladder put you, when the entry fee kept you out of it)
+pub fn view(c: &Career) -> Value {
+    let ended = c.league.as_ref().is_some_and(|s| !s.ended.is_empty());
+    let next = ended.then(|| entering(c));
+    let wanted = ended.then(|| next_division(c)).filter(|w| Some(w) != next.as_ref());
+    let fee = |d: &Option<String>| d.as_deref().map_or(0, entry);
+    // (during the season, the fee for staying where you are: the Fund room warns when the fund is
+    // short of it. Going up never is: a champion's prize is more than the next fee, $200 for
+    // Premier's $40 and $400 for Invite's $80)
+    let div = c.league.as_ref().map(|s| if s.division.is_empty() { "open".to_string() } else { s.division.clone() }).unwrap_or_else(|| "open".into());
+    json!({"next": next, "entry": fee(&next), "wanted": wanted, "wantedEntry": fee(&wanted), "fundAtTurn": fund_at_turn(c), "stayEntry": entry(&div), "history": history(c), "divisions": DIVISIONS})
+}
+
 /// The next season: the old one into the history, prize money, the season and year on, the
 /// division by the ladder (with its clans), a fresh calendar with a preseason scrim, the entry fee
 pub fn next_season(c: &mut Career, map_for: &dyn Fn(&str) -> String) -> Result<(), String> {
@@ -227,7 +260,9 @@ pub fn next_season(c: &mut Career, map_for: &dyn Fn(&str) -> String) -> Result<(
     super::regions::close_season(c);
     let lan = super::worlds::get(c).and_then(|w| if w.extra.get("stayed").is_some() { Some("stayed".to_string()) } else if w.extra.get("away").is_some() { None } else { Some(w.ended) });
     let div = if s.division.is_empty() { "open".to_string() } else { s.division.clone() };
-    let next = next_division(c);
+    let wanted = next_division(c);
+    let have = fund_at_turn(c);
+    let next = entering(c);
     let table = league::standings(&s.clans, &s.fixtures);
     let place = table.iter().position(|r| r.clan == c.clan.id).map_or(0, |p| p + 1);
     let me = table.iter().find(|r| r.clan == c.clan.id).cloned().unwrap_or_default();
@@ -264,6 +299,11 @@ pub fn next_season(c: &mut Career, map_for: &dyn Fn(&str) -> String) -> Result<(
     }
     c.week = 1;
     super::consequences::new_season(c);
+    // (a sponsor that pulled out is gone for the season it left in: the division's signs again; money.rs)
+    c.extra.remove("sponsorGone");
+    c.extra.remove("comebackSponsor");
+    // (a cheating verdict's ban is for the rest of the season: accuse.rs)
+    super::accuse::new_season(c);
     // co-op: the rival curve counts people, set between seasons only (coop/mod.rs)
     let (lo, hi) = level(&div);
     super::coop::season_shift(c, (lo + hi) as f32 / 2.0);
@@ -306,7 +346,9 @@ pub fn next_season(c: &mut Career, map_for: &dyn Fn(&str) -> String) -> Result<(
         _ => (map_for(&super::custom::maps(c).map(|m| m[0].clone()).unwrap_or_else(|| scrim.map.to_string())), scrim.vs.to_string()),
     };
     c.nights.insert(0, super::save::Night { id: scrim.id.into(), kind: scrim.kind.into(), vs: scrim_vs, map: scrim_map, maxrounds: scrim.maxrounds, playall: scrim.playall, state: "next".into(), ..Default::default() });
+    // (the fee only for a division the fund can pay: entering)
     c.fund -= entry(&next);
+    debug_assert!(entry(&next) == 0 || c.fund >= 0, "the entry fee never takes the fund under $0");
     // (the turn's money in the ledger, both on the new season's first page: C-024 left them out; K-14)
     let next_league = c.league.as_ref().map(|s| s.name.clone()).unwrap_or_default();
     let mut lines = vec![];
@@ -327,6 +369,12 @@ pub fn next_season(c: &mut Career, map_for: &dyn Fn(&str) -> String) -> Result<(
     let name = c.clan.name.clone();
     if let Some(s) = c.league.as_mut() {
         s.news.push(super::season::News { week: 0, key: key.into(), args: json!({"clan": name, "league": next_name, "prize": won, "entry": entry(&next)}).as_object().cloned().unwrap_or_default() });
+    }
+    if next != wanted {
+        let league = league_name_in(c, &wanted);
+        if let Some(s) = c.league.as_mut() {
+            s.news.push(super::season::News { week: 0, key: "news.cantEnter".into(), args: json!({"clan": name, "league": league, "entry": entry(&wanted), "fund": have, "instead": next_name}).as_object().cloned().unwrap_or_default() });
+        }
     }
     Ok(())
 }
@@ -403,6 +451,61 @@ mod tests {
         let n = names.len();
         names.dedup();
         assert_eq!(names.len(), n);
+    }
+
+    /// Only the playoff champion goes up: first in the table and out in the final stays down
+    /// (the glossary's "Open" and the takeover goal say so: review item 3)
+    #[test]
+    fn topping_the_table_is_not_promotion() {
+        let mut c = super::super::new_career("c-topnotup", "cstrike", 1);
+        c.league.as_mut().unwrap().level = "quick".into();
+        finish(&mut c, 16, 5);
+        let s = c.league.as_ref().unwrap();
+        let table = league::standings(&s.clans, &s.fixtures);
+        assert_eq!(table[0].clan, c.clan.id, "first in the table");
+        for ended in ["final", "semi"] {
+            c.league.as_mut().unwrap().ended = ended.into();
+            assert_eq!(next_division(&c), "open", "{ended}: not promoted");
+        }
+        c.league.as_mut().unwrap().ended = "champions".into();
+        assert_eq!(next_division(&c), "main");
+    }
+
+    /// Review item 6: a fund that can't pay the next division's entry fee at the turn doesn't go
+    /// under $0 (before: Premier's $40 from $10 left -$30); the clan starts in the highest division
+    /// it can pay, the league page says so before the turn, and the news after
+    #[test]
+    fn an_entry_fee_the_fund_cant_pay_keeps_you_out() {
+        let mut c = super::super::new_career("c-entry", "cstrike", 1);
+        for _ in 0..2 {
+            c.league.as_mut().unwrap().level = "quick".into();
+            finish(&mut c, 16, 5);
+            next_season(&mut c, &|m| m.to_string()).unwrap();
+        }
+        assert_eq!(c.league.as_ref().unwrap().division, "premier");
+        c.league.as_mut().unwrap().level = "quick".into();
+        finish(&mut c, 16, 5);
+        // a season out of the playoffs (no prize), first in the table: Premier again, $40 to enter
+        c.league.as_mut().unwrap().ended = "missed".into();
+        assert_eq!(next_division(&c), "premier");
+        // the fund has $50: it pays
+        c.fund = 50;
+        assert_eq!((entering(&c).as_str(), view(&c)["wanted"].is_null()), ("premier", true));
+        // $10: it can't, and the page says so before the turn
+        c.fund = 10;
+        assert_eq!(entering(&c), "main");
+        let v = view(&c);
+        assert_eq!((v["next"].as_str(), v["wanted"].as_str(), v["wantedEntry"].as_i64(), v["fundAtTurn"].as_i64()), (Some("main"), Some("premier"), Some(40), Some(10)));
+        next_season(&mut c, &|m| m.to_string()).unwrap();
+        assert_eq!(c.league.as_ref().unwrap().division, "main");
+        assert_eq!(c.fund, 10, "no fee for Main, never under $0");
+        assert!(c.league.as_ref().unwrap().news.iter().any(|n| n.key == "news.cantEnter" && n.args["entry"] == 40 && n.args["fund"] == 10));
+        // the fee ahead, during the next season: Main costs nothing; a champion's prize always pays
+        // the next one up
+        assert_eq!(view(&c)["stayEntry"], 0);
+        for (d, up) in [("main", "premier"), ("premier", "invite")] {
+            assert!(prize(d, "champions") >= entry(up), "{d}");
+        }
     }
 
     #[test]
