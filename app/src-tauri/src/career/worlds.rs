@@ -1,5 +1,9 @@
-//! The World Cyber Gathering LAN (CAREER-PLAN.md 2.5 and 2.10, Slice 6): the Invite division's two
-//! finalists fly to it, with six clans from the other regions. Two groups of four play each other
+//! The World Cyber Gathering LAN (CAREER-PLAN.md 2.5 and 2.10, Slice 6): eight clans fly to it,
+//! qualified through the regions (regions.rs `home_slots`, `field_now`): two from your region, its
+//! top division's champion and its regional cup's winner (the top division's runner-up when the
+//! champion won the cup too; while your clan is below the top division, the cup's two finalists),
+//! and each other region's cup winner (an older save without the regions: the Invite final's two
+//! clans, `qualified`). Two groups of four play each other
 //! once (Bo1), the top two of each go to the semifinals, then a final: both best of three, the maps
 //! by thumbs-down veto (each side strikes one of the five, you first; the three left are played in
 //! a drawn order, era-true to WCG). The trip costs the fund flights and the entry; prize money at
@@ -368,6 +372,10 @@ fn advance(c: &mut Career) {
                 c.fund += prize;
                 if prize > 0 {
                     super::money::ledger(c, json!({"key": "money.worldsPrize", "amount": prize}));
+                    // (a LAN result: the semifinals or better at the LAN you went to raises the made
+                    // players' cap, +15 each; budget.rs. Review item 9: nothing wrote it before)
+                    let n = c.extra.get("lanResults").and_then(|v| v.as_u64()).unwrap_or(0);
+                    c.extra.insert("lanResults".into(), json!(n + 1));
                 }
                 w.extra.insert("paid".into(), json!(prize));
                 let name = c.clan_name(&win);
@@ -518,6 +526,9 @@ mod tests {
         assert_eq!(w.ended, "champions");
         assert_eq!(w.extra["paid"], 1000);
         assert_eq!(c.fund, 500 - TRAVEL - ENTRY + 1000);
+        // review item 9: a LAN result, written where it's decided: the made players' cap +15
+        assert_eq!(c.extra["lanResults"], 1);
+        assert_eq!(super::super::budget::cap(&c), super::super::budget::OPEN_CAP + 60 + 15, "Invite's +60, the LAN's +15");
     }
 
     #[test]
@@ -532,6 +543,8 @@ mod tests {
         // the rest of the LAN was played without you, to a champion
         assert!(w.series.iter().all(|s| s.winner().is_some()));
         assert!(w.extra.get("champion").is_some());
+        // out in the group isn't a LAN result (review item 9)
+        assert!(c.extra.get("lanResults").is_none());
     }
 
     #[test]

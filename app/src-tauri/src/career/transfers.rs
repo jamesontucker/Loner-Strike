@@ -21,8 +21,6 @@ use super::events;
 use super::save::{Career, Player};
 use serde_json::{json, Value};
 
-/// The roster lock in a normal season (a short one's: `length::lock_week`)
-pub const LOCK_WEEK: u32 = 6;
 pub const PAY: i32 = 20;
 pub const APPROACH: i32 = 10;
 pub const FEE: i32 = 25;
@@ -344,7 +342,7 @@ mod tests {
         for _ in 0..4 {
             assert!(after_week(&mut c).is_none());
             c.week += 1;
-            if c.week > LOCK_WEEK {
+            if c.week > super::super::length::lock_week(&c) {
                 c.week = 3;
             }
         }
@@ -401,7 +399,7 @@ mod tests {
         let mut h = career();
         st_mut(&mut h)["offer"] = json!({"who": star, "from": from});
         st_mut(&mut h)["held"] = json!(true);
-        h.week = LOCK_WEEK + 1;
+        h.week = super::super::length::lock_week(&h) + 1;
         assert!(after_week(&mut h).is_none());
         assert!(st(&h)["offer"].is_null());
     }
@@ -413,7 +411,7 @@ mod tests {
         let a = approach(&mut c, &target, true).unwrap();
         assert!(["yes", "no", "foundOut"].contains(&a.as_str()));
         assert!(approach(&mut c, &target, true).is_err(), "one a week");
-        c.week = LOCK_WEEK + 1;
+        c.week = super::super::length::lock_week(&c) + 1;
         assert!(approach(&mut c, &target, false).is_err(), "rosters locked");
     }
 
