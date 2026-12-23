@@ -61,7 +61,7 @@ const fits = (page: Page) => page.evaluate(() => document.documentElement.scroll
 test("welcome keeps its words, and Skip for now is one click to the app", async ({ page }) => {
   const { errors } = await firstRun(page);
   await expect(page.getByRole("heading", { name: /^Loner-.?Strike$/, level: 1 })).toBeVisible();
-  await expect(page.getByText("Setup adds bots that play like people, 22 classic community modes, Last Stand and Battle Royale. This app also makes maps and game modes. Everything it changes is backed up and can be removed again.")).toBeVisible();
+  await expect(page.getByText("Setup adds bots that play like people and 34 game modes, from community classics to Last Stand and Battle Royale. This app also makes maps, game modes, weapons and classes. Everything it changes is backed up and can be removed again.")).toBeVisible();
   await expect(page.locator(".setup-pane").getByText(/\bnew\b/i)).toHaveCount(0);
   expect(await fits(page)).toBe(true);
   await shot(page, "onboarding-welcome");
