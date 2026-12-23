@@ -17,9 +17,11 @@
 //!                                         two seasons
 //!   GET  /api/career/:id                  one career; brings in a finished night's result
 //!   POST /api/career/:id/answer           {event, choice}: a Locker room answer
-//!   POST /api/career/:id/say              {chan, to, text, event?, labels}: your typed line (an
-//!                                         event's answer counts as its nearest choice); {reply}
-//!                                         says the page asks /reply next
+//!   POST /api/career/:id/say              {chan, to?, text, event?, labels}: your typed line, IRC
+//!                                         style (irc.rs: @nick, nick:, a name anywhere; /me, /msg,
+//!                                         /query, /close; an event's answer counts as its nearest
+//!                                         choice); {replies} who the page asks /reply for next
+//!   POST /api/career/:id/query            {do: open|close, who}: a private message window
 //!   POST /api/career/:id/reply            {chan, to, text, event?, history, memories}: their
 //!                                         answer, the model's (waited for while it starts) or a
 //!                                         written one; {how: ai|written|none}
@@ -97,6 +99,7 @@ pub mod deck; // the Locker room deck as data (deck.json): events, chatter, what
 pub mod takeover;
 pub mod together; // calling experience and team chemistry: grown in Career, told to the bot brain
 pub mod talk;
+pub mod irc; // the Locker room as an IRC client: who a line is said to, who answers, queries
 pub mod world;
 pub mod oldworld; // the world's names before 2.0's (an old save keeps them)
 pub mod live; // the live match page: the map, the kill feed, K/D (2.0 Career phase B)
@@ -2970,10 +2973,15 @@ async fn api_import(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req):
 
 #[derive(Deserialize)]
 struct SayReq {
-    /// the channel ("#clan", a person's id for a private message)
+    /// the channel ("#clan", "#find-a-scrim"...), or a person's id: a private message (a query)
     chan: String,
-    /// who you're talking to (a person's id)
+    /// who it's said to, for a caller that doesn't write it in the line (irc.rs: in a channel it's
+    /// written into the line as "Nick: ...", so who it goes to is always in the line); the page
+    /// leaves it empty. A query is its person's; an event's answer goes to the event's person
+    #[serde(default)]
     to: String,
+    /// as typed: IRC addressing ("@nick", "nick: ...", a name anywhere) and /me, /msg nick text,
+    /// /query nick [text], /close
     text: String,
     /// an event you're answering (its index), with its choices as the page showed them
     event: Option<usize>,
@@ -2986,10 +2994,12 @@ struct SayReq {
     memories: Vec<String>,
 }
 
-/// Typing in the Locker room (talk.rs): your line, at once; an event's answer counts as its nearest
-/// written choice (whose written reply comes with it). Their own reply is /reply's (`reply`: the
-/// page asks for it next, showing them typing): the model may need a while, and the career isn't
-/// held meanwhile.
+/// Typing in the Locker room (talk.rs, irc.rs): your line, at once; an event's answer counts as its
+/// nearest written choice (whose written reply comes with it), unless the line is said to someone
+/// else. Who answers is in `replies` (irc.rs repliers: the ones the line names, else whoever fits
+/// it; a query's person): the page asks /reply for each in turn, showing them typing; the model may
+/// need a while, and the career isn't held meanwhile. `chan`: where the line went (/msg, /query
+/// open a query); `unknown` / `absent`: an @nick nobody goes by, someone not in the channel.
 async fn api_say(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Json<SayReq>) -> Reply {
     if !from_panel(&headers) {
         return forbidden();
@@ -3003,38 +3013,193 @@ async fn api_say(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Js
             Ok(c) => c,
             Err(e) => return err(e),
         };
-        let night = c.events.get(req.event.unwrap_or(usize::MAX)).map(|e| e.night.clone()).unwrap_or_default();
+        // the IRC commands: /me, /msg, /query, /close (the page's own /help and /whois never come here)
+        let mut chan = req.chan.clone();
+        let mut me = false;
+        let mut text = match irc::command(&req.text) {
+            irc::Cmd::Say(t) => t,
+            irc::Cmd::Me(t) => {
+                me = true;
+                t
+            }
+            irc::Cmd::Msg(nick, t) | irc::Cmd::Query(nick, t) => {
+                if nick.is_empty() {
+                    return err(crate::i18n::Msg::new("career.ircParams", "{{cmd}}: not enough parameters").arg("cmd", req.text.split_whitespace().next().unwrap_or("/msg")).en());
+                }
+                let Some(who) = irc::nick_of(&c, &nick) else {
+                    return err(crate::i18n::Msg::new("career.noSuchNick", "{{nick}}: No such nick/channel").arg("nick", &nick).en());
+                };
+                irc::open_query(&mut c, &who);
+                chan = who;
+                if let Some(a) = t.strip_prefix("/me ") {
+                    me = true;
+                    a.to_string()
+                } else {
+                    t
+                }
+            }
+            irc::Cmd::Close => {
+                if !irc::is_query(&chan) {
+                    return err(crate::i18n::Msg::new("career.cantClose", "{{chan}} stays open: only a private message window closes.").arg("chan", &chan).en());
+                }
+                irc::close_query(&mut c, &chan);
+                save::journal(&save::dir(&c.id), json!({"at": now(), "what": "close", "chan": chan}));
+                return match save::save_to(&save::dir(&c.id), &c) {
+                    Ok(()) => {
+                        let mut v = view(&c, None);
+                        v["chan"] = json!("#clan");
+                        v["replies"] = json!([]);
+                        ok(v)
+                    }
+                    Err(e) => err(e),
+                };
+            }
+            irc::Cmd::Unknown(cmd) => return err(crate::i18n::Msg::new("career.unknownCommand", "{{cmd}} Unknown command").arg("cmd", cmd.to_uppercase()).en()),
+        };
+        // (/query nick with no text: the window opens, nothing is said)
+        if text.trim().is_empty() {
+            if chan == req.chan {
+                return err(crate::i18n::Msg::new("career.typeSomething", "Type something first.").en());
+            }
+            return match save::save_to(&save::dir(&c.id), &c) {
+                Ok(()) => {
+                    let mut v = view(&c, None);
+                    v["chan"] = json!(chan);
+                    v["replies"] = json!([]);
+                    ok(v)
+                }
+                Err(e) => err(e),
+            };
+        }
+        // a query stays open while you talk in it (and opens again if it was closed)
+        if irc::is_query(&chan) {
+            if c.player(&chan).is_none() {
+                return err(crate::i18n::Msg::new("career.noSuchPerson", "They aren't in this career anymore.").en());
+            }
+            irc::open_query(&mut c, &chan);
+        }
+        // a caller's `to` in a channel goes into the line, IRC style, when the line doesn't name them
+        let ev_who = c.events.get(req.event.unwrap_or(usize::MAX)).map(|e| e.who.clone());
+        if !irc::is_query(&chan) && !req.to.is_empty() && ev_who.as_deref() != Some(req.to.as_str()) && !me {
+            if let Some(p) = c.player(&req.to) {
+                if !irc::read(&c, &chan, &talk::line_text(&text)).all().contains(&p.id) {
+                    text = format!("{}: {text}", p.name);
+                }
+            }
+        }
+        let line = talk::line_text(&text);
+        let said = irc::read(&c, &chan, &line);
+        // an event's answer, unless the line is said to someone else ("@Vex lol" while Mara waits)
+        let event = req.event.filter(|_| chan == req.chan && !me).filter(|_| said.to.is_empty() || ev_who.as_ref().is_some_and(|w| said.to.contains(w)));
+        let night = c.events.get(event.unwrap_or(usize::MAX)).map(|e| e.night.clone()).unwrap_or_default();
         // (a line that came out empty, only control characters, isn't said and gets no reply)
-        if !talk::say_raw(&mut c, &req.chan, "you", &req.text, &night) {
+        if !talk::say_with(&mut c, &chan, "you", &line, &night, me, irc::args_of(&said)) {
             return err(crate::i18n::Msg::new("career.typeSomething", "Type something first.").en());
         }
         let mut counted = None;
-        if let Some(i) = req.event {
+        if let Some(i) = event {
             let Some(e) = c.events.get(i).cloned() else { return err(crate::i18n::Msg::new("career.noSuchEvent", "That message isn't there anymore.").en()) };
             let (labels, feels) = talk::choices_of(&e.id, &req.labels);
-            let choice = talk::classify(&req.text, &labels, &feels);
+            let choice = talk::classify(&line, &labels, &feels);
             if let Err(x) = story::answer(&mut c, i, choice) {
                 return err(x);
             }
             counted = Some(choice);
         }
-        // (talk always gets an answer; an event's answer has its written reply, and the model's
-        // words after it when AI Conversation is on)
-        let reply = !req.to.is_empty() && c.player(&req.to).is_some() && (req.event.is_none() || crate::smartchat::ready_for_talk());
-        // (a promise, a plan, an ask, an argument...: he remembers it in the game, lockermem.rs;
-        // the local model reads a line the rules can't place, when it's up. His reply comes from
-        // /reply: that one settles an ask he turns down and a joke he laughs at, after_reply)
+        // who answers (talk always gets an answer; an event's answer has its written reply, and the
+        // model's words after it when AI Conversation is on; others it names answer too)
+        let replies: Vec<String> = match (event, ev_who.as_ref()) {
+            (Some(_), Some(w)) => {
+                let mut v: Vec<String> = if crate::smartchat::ready_for_talk() { vec![w.clone()] } else { vec![] };
+                v.extend(said.all().into_iter().filter(|x| x != w && c.player(x).is_some_and(|p| !coop::is_human(p))));
+                v.truncate(irc::MAX_REPLIES);
+                v
+            }
+            _ => irc::repliers(&c, &chan, &line, &said),
+        };
+        // (a promise, a plan, an ask, an argument...: each one it's said to remembers it in the game,
+        // lockermem.rs; the local model reads a line the rules can't place, when it's up. Their reply
+        // comes from /reply: that one settles an ask they turn down and a joke they laugh at, after_reply)
         let up = crate::smartchat::ready_for_talk();
         let ask = |p: &str| crate::smartchat::complete_now(p, 16);
         let model: Option<&dyn Fn(&str) -> Option<String>> = if up { Some(&ask) } else { None };
-        let remembered = lockermem::from_typed(&mut c, &req.to, "you", &req.text, None, model);
-        save::journal(&save::dir(&c.id), json!({"at": now(), "what": "say", "chan": req.chan, "event": req.event, "counted": counted, "remembered": remembered.len()}));
+        // (who it's said to: the query's person, the event's, the ones it names; a line to nobody in
+        // #clan, whoever answers it first. A post in another channel isn't said to anyone's face)
+        let mut about: Vec<String> = said.all();
+        if irc::is_query(&chan) {
+            about = vec![chan.clone()];
+        } else if let (Some(_), Some(w)) = (event, ev_who.as_ref()) {
+            if !about.contains(w) {
+                about.insert(0, w.clone());
+            }
+        } else if about.is_empty() && chan == "#clan" {
+            about = replies.iter().take(1).cloned().collect();
+        }
+        let spoken = irc::spoken(&if me { format!("/me {line}") } else { line.clone() });
+        let about: Vec<String> = about.into_iter().filter(|w| c.player(w).is_some_and(|p| !coop::is_human(p))).take(irc::MAX_REPLIES).collect();
+        let mut remembered = 0;
+        let mut remembered_by: Vec<String> = Vec::new();
+        for who in &about {
+            let n = lockermem::from_typed(&mut c, who, "you", &spoken, None, model).len();
+            if n > 0 {
+                remembered += n;
+                remembered_by.push(who.clone());
+            }
+        }
+        save::journal(&save::dir(&c.id), json!({"at": now(), "what": "say", "chan": chan, "event": event, "counted": counted, "to": said.all(), "replies": replies, "remembered": remembered}));
         match save::save_to(&save::dir(&c.id), &c) {
             Ok(()) => {
                 let mut v = view(&c, None);
                 v["counted"] = json!(counted);
-                v["reply"] = json!(reply);
-                v["remembered"] = json!(remembered.len());
+                v["reply"] = json!(!replies.is_empty());
+                v["replies"] = json!(replies);
+                v["chan"] = json!(chan);
+                v["unknown"] = json!(said.unknown);
+                v["absent"] = json!(said.absent);
+                v["remembered"] = json!(remembered);
+                v["rememberedBy"] = json!(remembered_by);
+                ok(v)
+            }
+            Err(e) => err(e),
+        }
+    })
+    .await
+}
+
+#[derive(Deserialize)]
+struct QueryReq {
+    /// open | close
+    #[serde(rename = "do")]
+    what: String,
+    /// the person's id
+    who: String,
+}
+
+/// A query window (irc.rs): open one with someone (double-click their nick, "Query", /query), or
+/// close it (×, /close; a new line from them opens it again). Kept in the career
+async fn api_query(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(req): Json<QueryReq>) -> Reply {
+    if !from_panel(&headers) {
+        return forbidden();
+    }
+    blocking(move || {
+        let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        let mut c = match load_open(&id) {
+            Ok(c) => c,
+            Err(e) => return err(e),
+        };
+        if c.player(&req.who).is_none() {
+            return err(crate::i18n::Msg::new("career.noSuchPerson", "They aren't in this career anymore.").en());
+        }
+        match req.what.as_str() {
+            "open" => irc::open_query(&mut c, &req.who),
+            "close" => irc::close_query(&mut c, &req.who),
+            _ => return err(crate::i18n::Msg::new("career.badQuery", "Open or close.").en()),
+        }
+        save::journal(&save::dir(&c.id), json!({"at": now(), "what": "query", "do": req.what, "who": req.who}));
+        match save::save_to(&save::dir(&c.id), &c) {
+            Ok(()) => {
+                let mut v = view(&c, None);
+                v["queries"] = json!(irc::queries(&c));
                 ok(v)
             }
             Err(e) => err(e),
@@ -3082,7 +3247,7 @@ async fn api_talk_reply(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(r
                 return err(crate::i18n::Msg::new("career.noSuchPerson", "They aren't in this career anymore.").en());
             }
             let night = c.events.get(req.event.unwrap_or(usize::MAX)).map(|e| e.night.clone()).unwrap_or_default();
-            let ask = crate::smartchat::ready_for_talk().then(|| talk::request(&c, &req.to, &req.text, &req.history, &req.memories, talk::rude_now())).flatten();
+            let ask = crate::smartchat::ready_for_talk().then(|| talk::request_in(&c, &req.to, "you", &req.chan, &req.text, &req.history, &req.memories, talk::rude_now())).flatten();
             (ask, night)
         };
         let ai = match &ask {
@@ -3097,16 +3262,22 @@ async fn api_talk_reply(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(r
             Ok(c) => c,
             Err(e) => return err(e),
         };
+        // (a reply to your line that named them is to you: the nick highlight, irc.rs; in a query
+        // every line is)
+        let mut to_you = serde_json::Map::new();
+        if !irc::is_query(&req.chan) && irc::named_by_you(&c, &req.chan, &req.to) {
+            to_you.insert("to".into(), json!(["you"]));
+        }
         let how = match ai {
             Ok(text) => {
                 let text = talk::own_words(&c, &req.to, &text);
-                let _ = talk::say_raw(&mut c, &req.chan, &req.to, &text, &night);
-                lockermem::after_reply(&mut c, &req.to, "you", &req.text, &text);
+                let _ = talk::say_with(&mut c, &req.chan, &req.to, &text, &night, false, to_you);
+                lockermem::after_reply(&mut c, &req.to, "you", &irc::spoken(&req.text), &text);
                 "ai"
             }
-            Err(_) if req.event.is_some() => "none",
+            Err(_) if req.event.is_some_and(|i| c.events.get(i).is_some_and(|e| e.who == req.to)) => "none",
             Err(_) => {
-                talk::written(&mut c, &req.chan, &req.to, &req.text, &night);
+                talk::written_with(&mut c, &req.chan, &req.to, &req.text, &night, serde_json::Value::Object(to_you));
                 "written"
             }
         };
@@ -4507,6 +4678,7 @@ pub fn routes() -> Router<Shared> {
         .route("/api/career/:id/regions", get(api_regions).post(api_regions_do))
         .route("/api/career/:id/say", post(api_say))
         .route("/api/career/:id/reply", post(api_talk_reply))
+        .route("/api/career/:id/query", post(api_query))
         .route("/api/career/:id/roster", get(api_roster))
         .route("/api/career/:id/export", get(api_export))
         .route("/api/career/:id/export/size", get(api_export_size))
