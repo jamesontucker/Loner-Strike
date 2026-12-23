@@ -107,6 +107,7 @@
     "loadingPreset": "Se încarcă presetarea „{{name}}”…",
     "gameMode": "Mod de joc",
     "switchMode": "Schimbă modul…",
+    "switchMap": "Schimbă harta…",
     "reloads": "Schimbarea reîncarcă harta.",
     "changeMapAsk": "Schimbi harta pe {{map}}? Toți cei care joacă trec pe ea.",
     "changeMap": "Schimbă harta",

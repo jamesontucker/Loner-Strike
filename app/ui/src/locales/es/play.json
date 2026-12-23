@@ -107,6 +107,7 @@
     "loadingPreset": "Cargando el preajuste \"{{name}}\"…",
     "gameMode": "Modo de juego",
     "switchMode": "Cambiar de modo…",
+    "switchMap": "Cambiar mapa…",
     "reloads": "Cambiar de modo recarga el mapa.",
     "changeMapAsk": "¿Cambiar el mapa a {{map}}? Todos los que están jugando pasan a ese mapa.",
     "changeMap": "Cambiar mapa",

@@ -107,6 +107,7 @@
     "loadingPreset": "プリセット「{{name}}」を読み込み中…",
     "gameMode": "ゲームモード",
     "switchMode": "モードを切り替え…",
+    "switchMap": "マップを変更…",
     "reloads": "切り替えるとマップが再読み込みされます。",
     "changeMapAsk": "マップを{{map}}に変更しますか？プレイ中の全員が移動します。",
     "changeMap": "マップを変更",

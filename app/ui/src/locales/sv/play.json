@@ -107,6 +107,7 @@
     "loadingPreset": "Laddar förinställningen ”{{name}}”…",
     "gameMode": "Spelläge",
     "switchMode": "Byt läge…",
+    "switchMap": "Byt bana…",
     "reloads": "Ett byte laddar om banan.",
     "changeMapAsk": "Byta bana till {{map}}? Alla som spelar flyttas dit.",
     "changeMap": "Byt bana",

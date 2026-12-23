@@ -107,6 +107,7 @@
     "loadingPreset": "正在載入預設集「{{name}}」…",
     "gameMode": "遊戲模式",
     "switchMode": "切換模式…",
+    "switchMap": "換圖…",
     "reloads": "切換會重新載入地圖。",
     "changeMapAsk": "要換圖到 {{map}} 嗎？所有正在玩的人都會跟著過去。",
     "changeMap": "換圖",

@@ -107,6 +107,7 @@
     "loadingPreset": "Φόρτωση της προρρύθμισης «{{name}}»…",
     "gameMode": "Mode παιχνιδιού",
     "switchMode": "Αλλαγή mode…",
+    "switchMap": "Αλλαγή map…",
     "reloads": "Η αλλαγή ξαναφορτώνει το map.",
     "changeMapAsk": "Αλλαγή map σε {{map}}; Όλοι όσοι παίζουν θα μεταφερθούν εκεί.",
     "changeMap": "Αλλαγή map",

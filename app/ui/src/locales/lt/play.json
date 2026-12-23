@@ -107,6 +107,7 @@
     "loadingPreset": "Įkeliamas šablonas „{{name}}“…",
     "gameMode": "Žaidimo režimas",
     "switchMode": "Keisti režimą…",
+    "switchMap": "Keisti žemėlapį…",
     "reloads": "Perjungus žemėlapis įkeliamas iš naujo.",
     "changeMapAsk": "Pakeisti žemėlapį į {{map}}? Visi žaidžiantieji persikels į jį.",
     "changeMap": "Keisti žemėlapį",

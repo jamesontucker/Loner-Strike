@@ -2595,6 +2595,7 @@ details.talk-fold > summary { font-size: 17px; font-weight: 700; color: var(--bo
 .now-mode-what { display: flex; align-items: center; gap: 14px; min-width: 0; }
 .now-mode-what .mode-icon { margin: 0; }
 .now-mode-what p { margin: 2px 0 0; font-size: 14px; }
+.now-mode-actions { flex-shrink: 0; justify-content: flex-end; }
 section > .bot-talk.quiet + .section-head { margin-top: 16px; }
 @media (max-width: 640px) { .start-grid, .start-rules-fields { grid-template-columns: minmax(0, 1fr); } .start h1 { font-size: 28px; } }
 /* Bot style: a panel under the field (or over it, with more room there), as wide as the form, over

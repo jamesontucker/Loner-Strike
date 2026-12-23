@@ -107,6 +107,7 @@
     "loadingPreset": "Memuatkan preset “{{name}}”…",
     "gameMode": "Mode game",
     "switchMode": "Tukar mode…",
+    "switchMap": "Tukar map…",
     "reloads": "Menukar akan memuatkan semula map.",
     "changeMapAsk": "Tukar map ke {{map}}? Semua yang sedang bermain akan berpindah ke situ.",
     "changeMap": "Tukar map",

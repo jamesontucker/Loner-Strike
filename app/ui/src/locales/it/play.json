@@ -107,6 +107,7 @@
     "loadingPreset": "Caricamento del preset «{{name}}»…",
     "gameMode": "Modalità di gioco",
     "switchMode": "Cambia modalità…",
+    "switchMap": "Cambia mappa…",
     "reloads": "Il cambio ricarica la mappa.",
     "changeMapAsk": "Cambiare la mappa in {{map}}? Tutti i giocatori ci vengono spostati.",
     "changeMap": "Cambia mappa",

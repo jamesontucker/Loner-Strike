@@ -107,6 +107,7 @@
     "loadingPreset": "Chargement du préréglage « {{name}} »…",
     "gameMode": "Mode de jeu",
     "switchMode": "Changer de mode…",
+    "switchMap": "Changer de map…",
     "reloads": "Changer de mode recharge la map.",
     "changeMapAsk": "Passer sur la map {{map}} ? Tous les joueurs y seront déplacés.",
     "changeMap": "Changer de map",

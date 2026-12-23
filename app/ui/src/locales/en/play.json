@@ -107,6 +107,7 @@
     "loadingPreset": "Loading the \"{{name}}\" preset…",
     "gameMode": "Game mode",
     "switchMode": "Switch mode…",
+    "switchMap": "Switch map…",
     "reloads": "Switching reloads the map.",
     "changeMapAsk": "Change the map to {{map}}? Everyone playing moves to it.",
     "changeMap": "Change map",

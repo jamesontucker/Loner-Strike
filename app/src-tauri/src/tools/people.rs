@@ -1755,6 +1755,10 @@ impl Files {
     fn people(&self) -> PathBuf {
         self.cfg.join("people.ini")
     }
+    /// the people.ini an update put beside the person's own (setup core.rs configs)
+    fn people_new(&self) -> PathBuf {
+        self.cfg.join("people.ini.new")
+    }
     fn names(&self) -> PathBuf {
         self.cfg.join("regular_names.ini")
     }
@@ -1870,7 +1874,7 @@ pub fn status(f: &Files) -> Result<Value, String> {
         "problems": check(&doc.people),
         "names": names(&names_text),
         "regulars": regulars(&regs).into_iter().map(|(p, n)| json!({"profile": p, "name": n})).collect::<Vec<_>>(),
-        "newBeside": f.cfg.join("people.ini.new").is_file(),
+        "newBeside": f.people_new().is_file(),
         "canRestore": !backups(&f.app, "people.ini").is_empty(),
         "catalog": catalog(&doc.people),
         // (what they call hobbies in English chat: their botchat-user.ini [_hobby])
@@ -1891,6 +1895,9 @@ pub struct SaveReq {
     pub renamed_hobbies: Vec<(String, String)>,
     /// hobbies taken out: their words go
     pub removed_hobbies: Vec<String>,
+    /// the people came from Loner-Strike's own ("Start from Loner-Strike's" over the people.ini.new an
+    /// update put beside the person's): written in the new file's layout, and the .new goes
+    pub take_new: bool,
 }
 
 #[derive(Debug, Deserialize, Default, Clone)]
@@ -1928,7 +1935,10 @@ pub fn save(f: &Files, req: &SaveReq) -> Result<Vec<&'static str>, String> {
                 return Err(if problems.len() == 1 { format!("Not saved: {first}") } else { format!("Not saved: {first} (and {} more to fix)", problems.len() - 1) });
             }
             let Some(old) = read_text(&f.people())? else { return Err(NOT_SET_UP.into()) };
-            let new = parse(&old).write(p);
+            // (taking the update's people.ini: written over its layout, so untouched it is that file
+            // as shipped and the next setup doesn't put it beside again)
+            let base = if req.take_new { read_text(&f.people_new())?.unwrap_or_else(|| old.clone()) } else { old.clone() };
+            let new = parse(&base).write(p);
             (new != old).then_some((old, new))
         }
         None => None,
@@ -2023,6 +2033,11 @@ pub fn save(f: &Files, req: &SaveReq) -> Result<Vec<&'static str>, String> {
         if let Ok(t) = serde_json::to_string_pretty(&u) {
             let _ = crate::sys::write_atomic(&undo_path(&f.app, kept), t.as_bytes());
         }
+    }
+    // the update's people.ini is taken: it isn't offered any more (setup puts it beside again only
+    // when a later update ships one the saved file isn't)
+    if req.take_new && req.people.is_some() {
+        let _ = std::fs::remove_file(f.people_new());
     }
     Ok(wrote)
 }
@@ -2791,6 +2806,38 @@ mod tests {
         restore(&f).unwrap();
         assert_eq!(std::fs::read_to_string(f.people()).unwrap(), text);
         assert!(restore(&f).is_err());
+        std::fs::remove_dir_all(&root).ok();
+    }
+
+    /// "Start from Loner-Strike's" over the people.ini.new an update put beside: saving it writes
+    /// that file as it is and takes the .new away, so the note about it goes
+    #[test]
+    fn taking_the_new_people_ini_takes_it_away() {
+        let root = std::env::temp_dir().join(format!("ls-people-new-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&root);
+        let f = Files { cfg: root.join("cfg"), data: root.join("data"), app: root.join("app"), label: "test".into() };
+        std::fs::create_dir_all(&f.cfg).unwrap();
+        std::fs::create_dir_all(&f.data).unwrap();
+        let text = real("people.ini");
+        std::fs::write(f.people(), &text).unwrap();
+        std::fs::write(f.names(), "; names\nAlpha\n").unwrap();
+        std::fs::write(f.regulars(), "Bot1 = Alpha\n").unwrap();
+        // the person's own: one kind changed
+        let mut mine: People = serde_json::from_value(status(&f).unwrap()["people"].clone()).unwrap();
+        mine.archetypes[0].letter = "f".into();
+        save(&f, &SaveReq { people: Some(mine), ..Default::default() }).unwrap();
+        std::fs::write(f.people_new(), &text).unwrap();
+        let v = status(&f).unwrap();
+        assert_eq!(v["newBeside"], json!(true));
+        let shipped = parse(&text).people;
+        // a save without taking it leaves it
+        save(&f, &SaveReq { names: NameEdits { added: vec!["Bravo".into()], ..Default::default() }, ..Default::default() }).unwrap();
+        assert!(f.people_new().is_file());
+        let wrote = save(&f, &SaveReq { people: Some(shipped), take_new: true, ..Default::default() }).unwrap();
+        assert_eq!(wrote, vec!["people"]);
+        assert_eq!(std::fs::read_to_string(f.people()).unwrap(), text);
+        assert!(!f.people_new().exists());
+        assert_eq!(status(&f).unwrap()["newBeside"], json!(false));
         std::fs::remove_dir_all(&root).ok();
     }
 

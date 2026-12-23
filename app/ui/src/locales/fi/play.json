@@ -107,6 +107,7 @@
     "loadingPreset": "Ladataan esiasetusta ”{{name}}”…",
     "gameMode": "Pelitila",
     "switchMode": "Vaihda tila…",
+    "switchMap": "Vaihda kartta…",
     "reloads": "Vaihto lataa kartan uudelleen.",
     "changeMapAsk": "Vaihdetaanko kartaksi {{map}}? Kaikki pelaajat siirtyvät sinne.",
     "changeMap": "Vaihda kartta",

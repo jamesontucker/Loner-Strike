@@ -107,6 +107,7 @@
     "loadingPreset": "‘{{name}}’ 프리셋 불러오는 중…",
     "gameMode": "게임 모드",
     "switchMode": "모드 전환…",
+    "switchMap": "맵 변경…",
     "reloads": "전환하면 맵을 다시 불러와요.",
     "changeMapAsk": "{{map}} 맵으로 바꿀까요? 플레이 중인 모두가 그 맵으로 이동해요.",
     "changeMap": "맵 변경",

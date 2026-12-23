@@ -319,6 +319,9 @@ export default function People() {
   const take = useRef(false);
   /** the files changed while there were edits here: shown, not loaded over them */
   const [onDisk, setOnDisk] = useState<Status | null>(null);
+  /** the kinds here are Loner-Strike's, taken over the people.ini.new an update put beside the
+   *  person's: saving writes them in that file's layout and takes the .new away (its note goes) */
+  const [takingNew, setTakingNew] = useState(false);
 
   const reset = (s: Status) => {
     base.current = s;
@@ -330,11 +333,12 @@ export default function People() {
     setHobbyEdits(NO_HOBBY_EDITS);
     setProblems(s.problems);
     setOnDisk(null);
+    setTakingNew(false);
   };
   const peopleDirty = !!people && !!loaded && JSON.stringify(people) !== JSON.stringify(loaded);
   const namesDirty = edits.added.length + edits.removed.length + edits.renamed.length > 0;
   const hobbiesDirty = hobbyEdits.words.length + hobbyEdits.renamedHobbies.length + hobbyEdits.removedHobbies.length > 0;
-  const dirty = peopleDirty || namesDirty || forget.length > 0 || hobbiesDirty;
+  const dirty = peopleDirty || namesDirty || forget.length > 0 || hobbiesDirty || takingNew;
   // a fresh start when the game changes or nothing here is unsaved; otherwise the edits stay and a
   // note offers the new files
   useEffect(() => {
@@ -498,18 +502,20 @@ export default function People() {
     toast(r.message ? serverText(r, "message") : fallback);
     return true;
   };
-  const save = async () => (await run(tx("busy.saving"), async () => after(await savePeople(peopleDirty ? people : null, edits, forget, hobbyEdits), tx("saved")))) === true;
+  const save = async () => (await run(tx("busy.saving"), async () => after(await savePeople(peopleDirty || takingNew ? people : null, edits, forget, hobbyEdits, takingNew), tx("saved")))) === true;
   saveRef.current = save;
-  const loadInto = (r: { error?: string; people?: PeopleModel; cancelled?: boolean }, words: string) => {
+  const loadInto = (r: { error?: string; people?: PeopleModel; cancelled?: boolean }, words: string, shipped = false) => {
     if (r.cancelled) return;
     if (r.error || !r.people) return toast(r.error ? serverText(r) : tx("couldntRead"), true);
     setPeople(r.people);
     setSel(0);
+    // (Loner-Strike's over an update's people.ini.new: saving takes the .new; anything else loaded doesn't)
+    setTakingNew(shipped && !!status.data?.newBeside);
     toast(words);
   };
   const fromShipped = async () => {
     if (peopleDirty && !(await ask(tx("startOverLonerStrikes"), { ok: tx("startOver") }))) return;
-    await run(tx("loading"), async () => loadInto(await shippedPeople(), tx("lonerStrikesOwnKinds")));
+    await run(tx("loading"), async () => loadInto(await shippedPeople(), tx("lonerStrikesOwnKinds"), true));
   };
   const doImport = () => run(tx("opening"), async () => loadInto(await importPeople(), tx("readFileLookOver")));
   const doExport = () =>
@@ -561,7 +567,7 @@ export default function People() {
 
   return (
     <div className="pp tl-page">
-      {st.newBeside && (
+      {st.newBeside && !takingNew && (
         <Banner action={<BusyButton className="btn" busy={working === tx("loading")} disabled={!!working} label={tx("startLonerStrikes")} busyLabel={tx("loading")} onClick={fromShipped} />}>{tx("updatePutNewerPeople")}</Banner>
       )}
       {onDisk && (

@@ -107,6 +107,7 @@
     "loadingPreset": "Nilo-load ang preset na “{{name}}”…",
     "gameMode": "Game mode",
     "switchMode": "Lumipat ng mode…",
+    "switchMap": "Palitan ang map…",
     "reloads": "Magre-reload ang map kapag lumipat.",
     "changeMapAsk": "Palitan ang map papuntang {{map}}? Lilipat dito ang lahat ng naglalaro.",
     "changeMap": "Palitan ang map",
