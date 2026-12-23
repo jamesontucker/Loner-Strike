@@ -2652,7 +2652,7 @@ html.overlay body { background: var(--bg); }
 .overlay-bar .overlay-pin.on { color: var(--signal); }
 @media (max-width: 480px) { .overlay-bar .overlay-back kbd { display: none; } }
 /* the narrow overlay (320 wide) in longer languages: tighter bar, the title gives way before the buttons */
-.overlay-bar > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.overlay-bar > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: ltr; }
 .overlay-bar .overlay-bar-btns { flex-shrink: 0; }
 @media (max-width: 360px) {
   .overlay-bar { gap: 4px; padding: 0 4px 0 8px; }
