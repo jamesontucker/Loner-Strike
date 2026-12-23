@@ -531,9 +531,16 @@ prelive_name(team, const said[], out[], olen)
 	copy(out, olen, said)
 	new map[64], path[128]
 	get_mapname(map, charsmax(map))
-	formatex(path, charsmax(path), "maps/%s.%s.lsp", map, team == 1 ? "career_a" : "career_b")
-	if (read_side_plans(path, team))
-		resolve_in(said, out, olen)
+	// (the person's side first; before live he may not be on his clan's yet - the stand-in joins T in the warmup
+	// of a night his clan starts on CT - so the other side's plays are tried too)
+	for (new k = 0; k < 2; k++)
+	{
+		new t = k ? 3 - team : team
+		formatex(path, charsmax(path), "maps/%s.%s.lsp", map, t == 1 ? "career_a" : "career_b")
+		if (read_side_plans(path, t) && resolve_in(said, out, olen))
+			return
+	}
+	copy(out, olen, said)
 }
 
 // resolve_plan over the plans in g_SidePlans
