@@ -129,7 +129,7 @@ The full list:
 - On Always, bots don't ignore or turn down a teammate's order.
 - A new order ends the one before it, so a bot that was following you goes where you send it.
 - Bots tell where enemies are in team chat only, and only in modes where places matter.
-- Bots understand what you ask however you word it, typed or spoken, with an order model on your computer (small, or big for more understanding). An order it can't place in 1.5 seconds goes to the phrase matcher, so "hold B" always works.
+- Bots understand what you ask however you word it, typed or spoken, with an order model on your computer (small, or big for more understanding). An order it can't place in 1.5 seconds goes to the phrase matcher, so "hold B" always works. <!-- 66: language TBD -->
 - Bots glance at whoever talks to them.
 - Bots answer much faster: a question you say out loud gets a spoken answer in about 2 seconds (was about 10), and a spoken order is acted on in about half a second with a graphics card.
 - Ask "where's Pickle", "is Pickle alive" or "what is Pickle doing" and a teammate says, from the game.
@@ -153,7 +153,7 @@ The full list:
 - Every voice is invented from a written description, never copied from a real person. Each bot keeps its voice, picked by its name, man or woman, the age it says in chat, and where it's from.
 - Live lines: with a graphics card, the rest of a bot's lines are made on your computer while you play, in its own voice (Qwen3-TTS 1.7B, a 2.3 GB download). The app tests the speed first and keeps them off where they'd be too slow.
 - Talk vs type: how much bots say instead of typing (60% is like a 1.6 pub), and Men and women.
-- Mic spammers (off unless you turn them on): now and then a bot plays music or spams a sound clip on the voice chat, like HLDJ and HLSS users on old pubs. They stop when told ("stop the music", a votekick), other bots react, and the scoreboard mute works on them. Bots > Mic spammers: how many bots and how often they play, music or sounds, and the soundboard: add your own MP3, WAV, Ogg or FLAC files or a whole sound pack (zip, rar, 7z or a folder), or the Sounds page's packs in one click. Bot people: set a named bot to Never, Music or Sound clips.
+- Mic spammers (off unless you turn them on): now and then a bot plays music or spams a sound clip on the voice chat, like HLDJ and HLSS users on old pubs. They stop when you turn them off, and the scoreboard mute works on them. Bots > Mic spammers: how many bots and how often they play, music or sounds, and the soundboard: add your own MP3, WAV, Ogg or FLAC files or a whole sound pack (zip, rar, 7z or a folder), or the Sounds page's packs in one click. Bot people: set a named bot to Never, Music or Sound clips.
 - Callers say their calls out loud, and the core callouts are voiced in every voice (still typed too). About half the bots say "gl hf" when a Career match starts.
 - Pick a voice for named bots, bot friends and Career players, and man or woman for every person you make.
 
@@ -191,7 +191,7 @@ The full list:
 - What bots remember (Bots > Memory): the moments you shared, the nickname a bot gave you and how it feels about you. Forget one, have a bot forget you, or clear it all; it stays on your computer.
 - Bot friends: add bots you like, bring up to 8 to a game (with you, against you or at random), or make one in Bot people.
 - Base Builder: bots build bases, hold the door and pick classes. Zombie bots crawl into tunnels people build.
-- Base Builder bots build neater, stronger bases, faster, and don't crowd the barrier before the round.
+- Base Builder bots build neater bases, faster, and don't crowd the barrier before the round.
 - Zombie Plague: bots know who's a zombie, and spend their ammo packs well.
 - Zombie Plague: zombie bots climb up to you. They jump and crouch-jump onto crates and ledges, crawl into holes and vents, take ladders and teleporters, where they used to wait on the floor below. The zombie maps' bot navigation now covers the crates, beams, ledges and walkways people climb to.
 - Zombie Escape: the first zombies go back to their spawn, bots and people alike.
@@ -265,7 +265,7 @@ The full list:
 - Map downloads leave out files named like Half-Life's own, which changed that sound or sprite on every map.
 - Mac: RAR map downloads unpack.
 - Surf comes with its maps: setup brings surf_ski_2 and surf_water-run, the two most popular surf maps on GameBanana (their authors credited, a backup copy in case GameBanana is down). Picking Surf in Play offers them.
-- Surf bots ride from the first second: the bot navigation download brings each surf map's lines, worked out ahead of time, so bots don't spend the first minute learning the map.
+- Surf bots ride sooner: the bot navigation download brings each surf map's lines, worked out ahead of time, so bots don't spend the first minute learning the map.
 - Mode downloads and the era maps have a backup copy on our download server, for when GameBanana is down.
 
 ### Studios
