@@ -2641,9 +2641,13 @@ section > .bot-talk.quiet + .section-head { margin-top: 16px; }
 html.overlay body { background: var(--bg); }
 .overlay-bar {
   position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  height: 30px; padding: 0 6px 0 12px; background: var(--panel-2); box-shadow: var(--raised); user-select: none; cursor: grab;
+  min-height: 30px; padding: 3px 6px 3px 12px; background: var(--panel-2); box-shadow: var(--raised); user-select: none; cursor: grab;
   font-family: var(--stencil); font-size: 14px; color: var(--bone);
+  /* (a narrow overlay window in a long-worded language: the buttons go to a second line, whole,
+     instead of pushing the window wider than it is; an in-game overlay's labels stay readable) */
+  flex-wrap: wrap; row-gap: 3px;
 }
+.overlay-bar > * { min-width: 0; }
 /* the bar's buttons: the small size in the app's text font (the bar's title keeps the stencil) */
 .overlay-bar .btn { min-height: 0; height: 24px; padding: 0 10px; font: 600 13px/24px var(--text); white-space: nowrap; }
 .overlay-bar .overlay-back { display: inline-flex; align-items: center; gap: 6px; }
@@ -2651,13 +2655,6 @@ html.overlay body { background: var(--bg); }
 .overlay-bar .overlay-pin { display: inline-flex; align-items: center; padding: 0 6px; }
 .overlay-bar .overlay-pin.on { color: var(--signal); }
 @media (max-width: 480px) { .overlay-bar .overlay-back kbd { display: none; } }
-/* the narrow overlay (320 wide) in longer languages: tighter bar, the title gives way before the buttons */
-.overlay-bar > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; direction: ltr; }
-.overlay-bar .overlay-bar-btns { flex-shrink: 0; }
-@media (max-width: 360px) {
-  .overlay-bar { gap: 4px; padding: 0 4px 0 8px; }
-  .overlay-bar .btn { padding: 0 6px; font-size: 12px; }
-}
 .overlay-bar .overlay-back kbd { font: 600 11px/1.4 ui-monospace, Menlo, Consolas, monospace; color: var(--bone-dim); background: var(--panel); border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; }
 .overlay-fullscreen { margin: 8px; padding: 10px 12px; background: var(--panel); box-shadow: var(--raised); border-inline-start: 3px solid var(--signal); font-size: 13px; }
 .overlay-fullscreen p { margin: 4px 0 8px; color: var(--bone-dim); line-height: 1.35; }
