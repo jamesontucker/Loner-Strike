@@ -2028,6 +2028,7 @@ LSC_AB_NEXT = Daha fazla
 LSC_AB_CLOSE = Kapat
 LSC_NO_ABILITIES = Şu an kullanabileceğin yetenek yok.
 LSC_ZP_OWNS = Burada sınıfını Zombie Plague seçer: kendi sınıf menüsünden.
+LSC_ZE_OWNS = Burada sınıfını Zombie Escape seçer: kendi sınıf menüsünden.
 CP_CLASS_ONLY = Sadece şunlar için: %s
 CP_CLASS_NONE = Bu sunucuda sınıflar açık değil.
 CP_CLASS_CHANGER_HINT = Sınıf değiştirici: sınıfını değiştirmek için USE tuşuna bas

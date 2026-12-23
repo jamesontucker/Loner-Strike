@@ -2066,6 +2066,7 @@ LSC_AB_NEXT = Viac
 LSC_AB_CLOSE = Zavrieť
 LSC_NO_ABILITIES = Teraz nemáš žiadne schopnosti na použitie.
 LSC_ZP_OWNS = Triedu tu vyberá Zombie Plague: má vlastné menu tried.
+LSC_ZE_OWNS = Triedu tu vyberá Zombie Escape: má vlastné menu tried.
 CP_CLASS_ONLY = Len pre: %s
 CP_CLASS_NONE = Triedy nie sú na tomto serveri zapnuté.
 CP_CLASS_CHANGER_HINT = Menič tried: stlač USE a zmeň si triedu

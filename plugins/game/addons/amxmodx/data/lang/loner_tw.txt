@@ -1990,6 +1990,7 @@ LSC_AB_NEXT = 更多
 LSC_AB_CLOSE = 關閉
 LSC_NO_ABILITIES = 你現在沒有可用的技能。
 LSC_ZP_OWNS = 這裡由 Zombie Plague 決定你的職業：用它自己的職業選單。
+LSC_ZE_OWNS = 這裡由 Zombie Escape 決定你的職業：用它自己的職業選單。
 CP_CLASS_ONLY = 限定：%s
 CP_CLASS_NONE = 這個伺服器沒有開啟職業。
 CP_CLASS_CHANGER_HINT = 職業更換站：按 USE 更換職業

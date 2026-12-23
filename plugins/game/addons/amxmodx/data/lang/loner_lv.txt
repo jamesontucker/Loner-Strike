@@ -2066,6 +2066,7 @@ LSC_AB_NEXT = Vēl
 LSC_AB_CLOSE = Aizvērt
 LSC_NO_ABILITIES = Tev pašlaik nav spēju, ko lietot.
 LSC_ZP_OWNS = Šeit klasi izvēlas Zombie Plague: tam ir sava klašu izvēlne.
+LSC_ZE_OWNS = Šeit klasi izvēlas Zombie Escape: tam ir sava klašu izvēlne.
 CP_CLASS_ONLY = Tikai: %s
 CP_CLASS_NONE = Šajā serverī klases nav ieslēgtas.
 CP_CLASS_CHANGER_HINT = Klases maiņa: spied USE, lai mainītu klasi

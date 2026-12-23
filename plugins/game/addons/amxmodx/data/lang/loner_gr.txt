@@ -2028,6 +2028,7 @@ LSC_AB_NEXT = Περισσότερα
 LSC_AB_CLOSE = Κλείσιμο
 LSC_NO_ABILITIES = Δεν έχεις ικανότητες για χρήση τώρα.
 LSC_ZP_OWNS = Εδώ την κλάση σου τη διαλέγει το Zombie Plague, με το δικό του μενού κλάσεων.
+LSC_ZE_OWNS = Εδώ την κλάση σου τη διαλέγει το Zombie Escape, με το δικό του μενού κλάσεων.
 CP_CLASS_ONLY = Μόνο για: %s
 CP_CLASS_NONE = Οι κλάσεις δεν είναι ενεργές σε αυτόν τον server.
 CP_CLASS_CHANGER_HINT = Αλλαγή κλάσης: πάτα USE για να αλλάξεις κλάση

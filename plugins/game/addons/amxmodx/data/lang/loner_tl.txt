@@ -2028,6 +2028,7 @@ LSC_AB_NEXT = Iba pa
 LSC_AB_CLOSE = Isara
 LSC_NO_ABILITIES = Wala kang ability na magagamit ngayon.
 LSC_ZP_OWNS = Ang Zombie Plague ang pumipili ng class mo dito: sarili nitong class menu.
+LSC_ZE_OWNS = Ang Zombie Escape ang pumipili ng class mo dito: sarili nitong class menu.
 CP_CLASS_ONLY = Para lang sa: %s
 CP_CLASS_NONE = Naka-off ang mga class sa server na ito.
 CP_CLASS_CHANGER_HINT = Class changer: pindutin ang USE para palitan ang class mo

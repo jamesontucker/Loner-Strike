@@ -2066,6 +2066,7 @@ LSC_AB_NEXT = Još
 LSC_AB_CLOSE = Zatvori
 LSC_NO_ABILITIES = Trenutno nemaš sposobnosti za upotrebu.
 LSC_ZP_OWNS = Ovde klasu bira Zombie Plague: preko svog menija klasa.
+LSC_ZE_OWNS = Ovde klasu bira Zombie Escape: preko svog menija klasa.
 CP_CLASS_ONLY = Samo za: %s
 CP_CLASS_NONE = Klase nisu uključene na ovom serveru.
 CP_CLASS_CHANGER_HINT = Promena klase: pritisni USE da promeniš klasu

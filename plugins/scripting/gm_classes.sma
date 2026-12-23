@@ -2504,7 +2504,8 @@ stock show_class_menu(id)
 		return;
 	if (zp_owned(id))
 	{
-		client_print(id, print_chat, "%L", id, "LSC_ZP_OWNS");
+		/* (Zombie Escape runs on Zombie Plague 5.0's core: it says Zombie Escape there) */
+		client_print(id, print_chat, "%L", id, LibraryExists("gm_ze", LibType_Library) ? "LSC_ZE_OWNS" : "LSC_ZP_OWNS");
 		return;
 	}
 	new list[MAX_C], n = menu_list(id, list);

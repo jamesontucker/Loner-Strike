@@ -2028,6 +2028,7 @@ LSC_AB_NEXT = Veel
 LSC_AB_CLOSE = Sulge
 LSC_NO_ABILITIES = Sul pole praegu ühtegi võimet kasutada.
 LSC_ZP_OWNS = Siin valib klassi Zombie Plague: oma klassimenüüga.
+LSC_ZE_OWNS = Siin valib klassi Zombie Escape: oma klassimenüüga.
 CP_CLASS_ONLY = Ainult klassile: %s
 CP_CLASS_NONE = Selles serveris pole klassid sees.
 CP_CLASS_CHANGER_HINT = Klassivahetaja: klassi vahetamiseks vajuta USE

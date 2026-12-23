@@ -2028,6 +2028,7 @@ LSC_AB_NEXT = Továbbiak
 LSC_AB_CLOSE = Bezárás
 LSC_NO_ABILITIES = Most nincs használható képességed.
 LSC_ZP_OWNS = Itt a Zombie Plague választja a kasztodat, a saját kasztmenüjével.
+LSC_ZE_OWNS = Itt a Zombie Escape választja a kasztodat, a saját kasztmenüjével.
 CP_CLASS_ONLY = Csak ezeknek: %s
 CP_CLASS_NONE = Ezen a szerveren nincsenek bekapcsolva a kasztok.
 CP_CLASS_CHANGER_HINT = Kasztváltó: nyomd meg a USE-t a kasztváltáshoz

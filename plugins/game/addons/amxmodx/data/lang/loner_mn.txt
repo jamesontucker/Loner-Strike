@@ -2028,6 +2028,7 @@ LSC_AB_NEXT = Цааш
 LSC_AB_CLOSE = Хаах
 LSC_NO_ABILITIES = Одоогоор ашиглах скилл алга.
 LSC_ZP_OWNS = Энд классыг чинь Zombie Plague өөрийн классын цэсээр сонгоно.
+LSC_ZE_OWNS = Энд классыг чинь Zombie Escape өөрийн классын цэсээр сонгоно.
 CP_CLASS_ONLY = Зөвхөн: %s
 CP_CLASS_NONE = Энэ серверт классууд асаалттай биш.
 CP_CLASS_CHANGER_HINT = Класс солигч: классаа солихын тулд USE дар

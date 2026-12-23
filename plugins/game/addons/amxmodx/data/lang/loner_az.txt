@@ -2028,6 +2028,7 @@ LSC_AB_NEXT = Daha çox
 LSC_AB_CLOSE = Bağla
 LSC_NO_ABILITIES = İndi işlədə biləcəyiniz bacarıq yoxdur.
 LSC_ZP_OWNS = Burada sinfinizi Zombie Plague seçir: onun öz sinif menyusu var.
+LSC_ZE_OWNS = Burada sinfinizi Zombie Escape seçir: onun öz sinif menyusu var.
 CP_CLASS_ONLY = Yalnız bunlar üçün: %s
 CP_CLASS_NONE = Bu serverdə siniflər aktiv deyil.
 CP_CLASS_CHANGER_HINT = Sinif dəyişdirici: sinfinizi dəyişmək üçün USE basın
