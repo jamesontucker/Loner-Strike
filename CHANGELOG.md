@@ -166,7 +166,8 @@ The full list:
 - On Windows, and on Linux servers, speech to text runs on the graphics card when there's room on it.
 
 ### The bot brain
-- The 2.0 brain is ReGameDLL ls31, for Windows and Linux.
+- The 2.0 brain is ReGameDLL ls31zq, for Windows and Linux.
+- Zombie Escape: zombies get past each other on a ladder and at its foot.
 - Snipers play like snipers: spots of their own on long lanes, waiting for the shot, stepping out of sight on the bolt. A long way off with only an edge of someone showing, a sniper waits for the body or head (blind long shots fell by about two-thirds in our tests, with the same AWP accuracy). The CTs' opening hold moves off the Ts' AWP once it's seen or has hit them.
 - Enemy AWPs: one that's seen, or has killed a teammate, is called out with its place.
 - Callers and plans: a caller reads the other side by skill, experience and teamwork. CTs on a plan rotate on information but leave one player on the other site, fall back toward help when a site is hit, and meet up to retake together.
@@ -228,6 +229,7 @@ The full list:
 - Play windowed or borderless. Where the overlay can't show (true fullscreen, the Steam Deck's Game Mode), /overlay opens the same in the game's menu, and your phone has it too.
 - Change the key in Settings > Overlay. It's its own window: nothing is injected into the game.
 - Pin keeps the overlay on screen, its Game tab shows the round, and it follows the game into your own server. On Linux it works on X11 and Wayland.
+- At its narrowest, the overlay wraps its buttons and tabs onto a second line instead of scrolling sideways.
 
 ### Modes
 - Jailbreak (jail_ and jb_ maps): the warden gives orders and runs games, prisoners rebel, and the last one gets a last request. Bots play every role. The warden's orders work in plain words, by voice or chat, and "warden, ..." gets you the warden's answer.
@@ -327,6 +329,11 @@ The full list:
 - Linux and the Steam Deck are fully supported.
 - The live voice model's download can be paused, resumed or canceled.
 - The radio, in the app and on the website, adds two stations from Generations, the Paris hip-hop station: 2000s rap and R&B, and throwback R&B.
+- Five more radio stations, in the app and on the website: 90s90s Eurodance, laut.fm Eurobeat, SomaFM Metal Detector, Radio Bob Metal and Radio Bob 2000s Rock. That makes 28.
+- Your own radio stations: Add a station takes a name and a stream link (MP3 or AAC, or a .pls or .m3u playlist), checks that it plays, and keeps it on this computer under Yours.
+- When a station doesn't play, the radio says why: on Linux, the GStreamer plugins to install for MP3 and AAC; on Windows, a firewall that lets Loner-Strike through but not Microsoft Edge WebView2 (msedgewebview2.exe), which the radio streams through.
+- Lost your owner rights in your own game (users.ini lost its owner line, or plugins.ini no longer loads the admin plugin)? Play and Mods say so, and Put back my owner rights adds only what's missing, after a backup. Lines you switched off or changed by hand are left alone.
+- Play and Mods warn when another mod or bot pack replaced the bot brain or, in CS 1.6, the bot files (BotProfile.db, BotChatter.db), so the bots aren't Loner-Strike's. One click puts Loner-Strike's back; the other pack's files are backed up, and removing Loner-Strike puts them back.
 - Linux starts the game borderless by default, like Windows.
 - Setup's chooser shows what it will install, modes and AI features included, with their sizes.
 - Quick play: the mode picker has search, and Jump straight in offers only maps that fit.
@@ -341,6 +348,7 @@ The full list:
 
 ### Fixes
 - After Zombie Plague, bots no longer play the next mode as if it were zombies.
+- Condition Zero's Tour of Duty missions play as made: custom weapons, classes, tactics, bot fun and bot voice lines stay out of them, and CZ's own bot chatter is back.
 - Fun maps that take your guns at spawn take the bots' too.
 - Servers get every plugin file again, so bot chat stays up to date.
 - A new server's first start no longer stops at "Unable to initialize Steam" (Windows and Mac).
