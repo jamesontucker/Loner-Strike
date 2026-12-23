@@ -212,6 +212,7 @@ native bb_bot_team(id, mate)                            // (Loner-Strike's Base 
 native botnav_has_mesh()
 native botnav_path_to(id, Float:target[3], flags = 0)
 native botnav_stop(id)
+native botnav_hold(id, duck)
 native botnav_status(id)
 native botnav_area_count()
 native botnav_area(index, Float:center[3])
@@ -225,6 +226,7 @@ native botnav_wall(area, on)
 #define BN_MOVING  2
 #define BN_ARRIVED 3
 #define BN_FAILED  4
+#define BN_HOLD    5
 
 new g_pOn, g_pDebug, g_pBuildTime, g_pSplit, g_pCrawl, g_pAdapt, g_pCorners, g_pWalls, g_pPerBase
 new bool:g_Brain, bool:g_Walls, bool:g_Shop
@@ -378,6 +380,8 @@ new g_Retry[33], g_Placed[33]                          // ways tried with the bl
 new bool:g_FellBack[33]
 new Float:g_Post[33][3]                                // where it holds (prep and the fight)
 new Float:g_NextPower[33], Float:g_ReleaseAt, Float:g_PrepAt, g_LastResort, bool:g_PutIn[33]
+new bool:g_WasIn[33], Float:g_ReWalk[33], g_OutAgain   // prep: got in once; when it's next sent in; how often one was out again
+new Float:g_JoinAt[33]                                 // when it came on the server (the log's last resort line)
 
 #include <gm_botbuild_bases>
 #include <gm_botbuild_safe>
@@ -516,6 +520,7 @@ public plugin_end()
 
 public client_putinserver(id)
 {
+	g_JoinAt[id] = get_gametime()
 	g_Style[id] = -1
 	g_Grit[id] = -1
 	g_Class[id] = -1
@@ -642,6 +647,19 @@ bool:in_base(id)
 	new Float:p[3]
 	pev(id, pev_origin, p)
 	return base_has(g_Act[g_S], p)
+}
+
+// In its base (slot g_S) as the prep and the release see it: in it, or kept in it and over its floor (up on a wall's
+// or the hard door's sill, or a jump off the floor - keep_in had it in)
+bool:inside(id)
+{
+	if (in_base(id))
+		return true
+	new k = g_Act[g_S], Float:p[3]
+	if (k < 0 || !g_Kept[id])
+		return false
+	pev(id, pev_origin, p)
+	return on_floor(k, p, 40.0)
 }
 
 // Whether a spot is inside candidate base k
@@ -3205,6 +3223,22 @@ bool:act_has(k)
 	return false
 }
 
+// A builder that came in after the build started: the base with the fewest builders - all at the cap a base: the
+// nearest. Every base keeps its way in open (the door, a hard door's way over), so it walks into whichever
+join_base(id)
+{
+	new at[MAX_ACT], fewest
+	for (new p = 1; p <= MaxClients; p++)
+		if (p != id && human_bot(p) && g_BotBase[p] < g_ActN)
+			at[g_BotBase[p]]++
+	for (new s = 1; s < g_ActN; s++)
+		if (at[s] < at[fewest])
+			fewest = s
+	new per = get_pcvar_num(g_pPerBase)
+	g_BotBase[id] = per > 0 && at[fewest] >= per ? nearest_slot(id) : fewest
+	set_builder(id)
+}
+
 // The base nearest a bot (its slot)
 nearest_slot(id)
 {
@@ -3507,6 +3541,9 @@ public bb_start_prep()
 	arrayset(g_RpWho, 0, MAX_ACT)
 	arrayset(g_RpFails, 0, 33)
 	arrayset(g_PutIn, false, 33)
+	arrayset(g_WasIn, false, 33)
+	arrayset(g_ReWalk, 0.0, 33)
+	g_OutAgain = 0
 	g_PrepAt = get_gametime()
 	for (g_S = 0; g_S < g_ActN; g_S++)
 	{
@@ -3557,11 +3594,13 @@ public bb_start_release()
 	for (new i = 0; i < nb; i++)
 	{
 		g_S = g_BotBase[bots[i]] < g_ActN ? g_BotBase[bots[i]] : 0
-		if (g_ActN && in_base(bots[i]))
+		if (g_ActN && inside(bots[i]))
 			in++
 	}
-	log_amx("[botbuild] release: %d human bots, %d in their base (%d put there), %d of %d looks by the barrier in build and prep, %d base(s)", nb, in, g_LastResort, g_NearN, g_NearOf, g_ActN)
+	log_amx("[botbuild] release: %d human bots, %d in their base (%d put there), %d of %d looks by the barrier in build and prep, %d base(s); %d time(s) out again in the prep and walked back in",
+		nb, in, g_LastResort, g_NearN, g_NearOf, g_ActN, g_OutAgain)
 	g_LastResort = 0
+	g_OutAgain = 0
 	if (g_XState == 0 && g_AN > 0)
 	{
 		g_XState = 1
@@ -3581,7 +3620,12 @@ public bb_start_release()
 		if (get_user_team(id) == USER_ZOMBIE)
 			zombie_spawned(id)
 		else
+		{
+			// (waited in its base, held still: the brain has it now)
+			if (botnav_status(id) == BN_HOLD)
+				botnav_stop(id)
 			task_defend(id)
+		}
 		// (the shop opens with the fight: what each would get, a moment apart)
 		remove_task(id + TASK_SHOP)
 		set_task(random_float(1.0, 6.0), "task_shop", id + TASK_SHOP)
@@ -3602,6 +3646,7 @@ public bb_spawned(id, first)
 		give_up(id, false)
 	g_Task[id] = T_NONE
 	g_DoorHold[id] = false
+	g_WasIn[id] = false
 	// (what it had bought died with it)
 	g_Bought[id] = 0
 	if (!g_Brain)
@@ -4111,21 +4156,9 @@ public task_tick()
 			lost_look(id, now)
 		if (g_Building && get_user_team(id) == USER_HUMAN)
 		{
-			// (one that came in after the build started: at the base with the fewest builders - all at the
-			// cap a base: the nearest)
+			// (one that came in after the build started: a base of its own to help with)
 			if (g_Style[id] < 0)
-			{
-				new at[MAX_ACT], fewest
-				for (new p = 1; p <= MaxClients; p++)
-					if (p != id && human_bot(p) && g_BotBase[p] < g_ActN)
-						at[g_BotBase[p]]++
-				for (new s = 1; s < g_ActN; s++)
-					if (at[s] < at[fewest])
-						fewest = s
-				new per = get_pcvar_num(g_pPerBase)
-				g_BotBase[id] = per > 0 && at[fewest] >= per ? nearest_slot(id) : fewest
-				set_builder(id)
-			}
+				join_base(id)
 			if (g_BotBase[id] >= g_ActN)
 				g_BotBase[id] = 0
 			g_S = g_BotBase[id]
@@ -4137,22 +4170,51 @@ public task_tick()
 			power_tick(id, now)
 		if (g_ActN && bb_prep() && human_bot(id))
 		{
+			// (one that came in after the build: a base as well, and in it walks)
+			if (g_Style[id] < 0)
+			{
+				join_base(id)
+				task_defend(id)
+			}
 			g_S = g_BotBase[id] < g_ActN ? g_BotBase[id] : 0
-			// (one that's in, on top of a wall of it say, is in)
 			new Float:at[3]
 			pev(id, pev_origin, at)
-			if (!in_base(id) && !(g_Kept[id] && on_floor(g_Act[g_S], at, 40.0)))
+			// (one that's in, on top of a wall of it say, is in; one that isn't and isn't on its way in - led out
+			// again, knocked out, or never sent - walks in again: the prep is the time to get in, as people do)
+			if (!inside(id))
+			{
+				if (!g_WalkIn[id] && g_RpBase[id] < 0 && now >= g_ReWalk[id])
+				{
+					g_ReWalk[id] = now + 1.0
+					if (g_WasIn[id])
+					{
+						g_OutAgain++
+						dbg("%d: out of base %d again at %.0f %.0f %.0f in the prep: walked back in", id, g_Act[g_S], at[0], at[1], at[2])
+					}
+					task_defend(id)
+				}
 				last_resort(id)
+			}
+			else
+				g_WasIn[id] = true
+			// (gm_botbuild_debug 2: each builder's way in, twice a second)
+			static Float:trace[33]
+			if (get_pcvar_num(g_pDebug) >= 2 && now >= trace[id])
+			{
+				trace[id] = now + 0.5
+				log_amx("[botbuild] prep %.1f: %d at %.0f %.0f %.0f in %d kept %d walk %d replay %d nav %d task %d post %.0f %.0f %.0f", now - g_PrepAt, id, at[0], at[1], at[2],
+					in_base(id), g_Kept[id], g_WalkIn[id], g_RpBase[id] >= 0, botnav_status(id), g_Task[id], g_Post[id][0], g_Post[id][1], g_Post[id][2])
+			}
 		}
 		if (g_WalkIn[id])
 		{
 			g_S = g_BotBase[id] < g_ActN ? g_BotBase[id] : 0
-			if (g_ActN && walk_in_time(id) && human_bot(id) && !in_base(id))
+			if (g_ActN && walk_in_time(id) && human_bot(id) && !inside(id))
 			{
 				if (!sb_enter(id) && !detour(id, now) && go_status(id) == BN_FAILED)
 					go_to(id, g_Goal[id])
 			}
-			else if (g_ActN && human_bot(id) && in_base(id) && now < g_Aside[id] && botnav_status(id) != BN_FAILED && botnav_status(id) != BN_ARRIVED)
+			else if (g_ActN && human_bot(id) && inside(id) && now < g_Aside[id] && botnav_status(id) != BN_FAILED && botnav_status(id) != BN_ARRIVED)
 			{
 				// (in, and on its way out of the next one's)
 			}
@@ -6438,6 +6500,31 @@ hd_clear(k, Float:spot[3])
 	}
 }
 
+// Where a builder that's in waits for the fight (base k, slot g_S): where it stands when that's on the ground and off
+// the way in (a hard door's landing, the doorway's mouth: the next ones come in there), else a spot inside it walks
+// to straight (room_spot), else where it stands all the same
+wait_spot(id, k, Float:spot[3])
+{
+	new Float:me[3], Float:land[3], bool:way
+	pev(id, pev_origin, me)
+	if (sb_shown(k))
+	{
+		new i = sb_idx(g_S)
+		vec_copy(g_SbP[i][g_SbPN[i] - 1], land)
+		way = true
+	}
+	else if (g_DoorOp[g_S] >= 0 && !sb_is(k))
+	{
+		op_point(g_DoorOp[g_S], door_mid(), 40.0, land)
+		way = true
+	}
+	if (!(pev(id, pev_flags) & FL_ONGROUND) || (way && dist2d(me, land) < 72.0))
+		if (!g_Plot[k] && room_spot(id, k, spot))
+			return
+	vec_copy(me, spot)
+	spot[2] = feet_of(id) + 8.0
+}
+
 public task_defend(id)
 {
 	if (!human_bot(id) || !g_ActN || !g_Brain)
@@ -6521,11 +6608,14 @@ public task_defend(id)
 			for (new i = 0; i < 2; i++)
 				spot[i] += random_float(-0.5, 0.5) * (g_PlotHi[k][i] - g_PlotLo[k][i] - 96.0)
 	}
-	// (till the fight starts, where the rest can get in past it)
-	if (bb_prep() && in_base(id) && !g_Plot[k] && room_spot(id, k, spot))
+	// (till the fight starts: in, it stays in - where it stands once it's off the way in, else a spot inside it walks to
+	// straight, where the rest get in past it. A spot the brain only got to round by the outside walked builders out
+	// over a hard door again on aztec and left them at its foot)
+	if (bb_prep() && inside(id))
 	{
+		wait_spot(id, k, spot)
 		prio = 95
-		radius = 24.0
+		radius = 32.0
 		infl = 0
 	}
 	// (nobody within a knife's reach of a hard door's slot, not only its holders: on castle zombies outside
@@ -6534,7 +6624,7 @@ public task_defend(id)
 		hd_clear(k, spot)
 	vec_copy(spot, g_Post[id])
 	// (into a plot by its door: walked there first, the brain takes over inside)
-	if (walk_in_time(id) && !in_base(id))
+	if (walk_in_time(id) && !inside(id))
 	{
 		g_WalkIn[id] = true
 		go_to(id, spot)
@@ -6545,6 +6635,22 @@ public task_defend(id)
 	else
 		server_cmd("ls_mode goal %d defend %.0f %.0f %.0f 0 %d 0 %.0f", id, spot[0], spot[1], spot[2], prio, radius)
 	g_Told[id] = true
+	// (in, in the prep: it waits there for the fight, as people do - kept still by gm_botnav, not left to the brain,
+	// which wandered builders out through a gap of a wall that wasn't up; a spot a step away walked to first. The
+	// release lets go of it)
+	if (bb_prep() && inside(id))
+	{
+		new Float:me[3]
+		pev(id, pev_origin, me)
+		if (dist2d(me, spot) < 24.0)
+			botnav_hold(id, 0)
+		else
+		{
+			botnav_path_to(id, spot)
+			g_WalkIn[id] = true
+			g_Aside[id] = get_gametime() + 3.0
+		}
+	}
 }
 
 // A builder on its way in that's got nowhere for a moment (run into blocks: the mesh doesn't know of
@@ -6668,12 +6774,18 @@ last_resort(id)
 		if (!sf_hull(p, p, f, HULL_HUMAN) || box_taken(lo, hi))
 			continue
 		sb_replay_off(id)
+		new Float:was[3]
+		pev(id, pev_origin, was)
 		engfunc(EngFunc_SetOrigin, id, p)
 		set_pev(id, pev_velocity, Float:{ 0.0, 0.0, 0.0 })
+		// (a last resort, never the way in: said every time, with where it was and how its way in went)
 		if (!g_PutIn[id])
+		{
 			g_LastResort++
+			log_amx("[botbuild] last resort: builder %d put in base %d at the prep's end, from %.0f %.0f %.0f (walking in %d, nav %d, its turn at the way in %d, got in before %d, joined %.0f s into the prep)",
+				id, k, was[0], was[1], was[2], g_WalkIn[id], botnav_status(id), g_RpWho[g_S] == id, g_WasIn[id], g_JoinAt[id] > g_PrepAt ? g_JoinAt[id] - g_PrepAt : -1.0)
+		}
 		g_PutIn[id] = true
-		dbg("%d: put in base %d at %.0f %.0f %.0f", id, k, p[0], p[1], p[2])
 		return
 	}
 }

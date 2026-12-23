@@ -3072,7 +3072,9 @@ sb_replay_frame(id)
 // and of the rest (false: nowhere better than here)
 bool:room_spot(id, k, Float:spot[3])
 {
-	new s = g_BotBase[id], Float:land[3], Float:p[3], Float:q[3], Float:best = -1.0, Float:f
+	new s = g_BotBase[id], Float:land[3], Float:p[3], Float:q[3], Float:best = -1.0, Float:f, Float:me[3]
+	pev(id, pev_origin, me)
+	new bool:there = base_in(k, me) || (g_Kept[id] && on_floor(k, me, 40.0))
 	if (sb_shown(k))
 		vec_copy(g_SbP[sb_idx(s)][g_SbPN[sb_idx(s)] - 1], land)
 	else
@@ -3096,6 +3098,10 @@ bool:room_spot(id, k, Float:spot[3])
 		q[2] += 34.0
 		if (!sf_hull(q, q, f, HULL_HUMAN))
 			continue
+		// (one it walks to straight from where it is, inside: the mesh's way to a spot in a base it's in can go out
+		// round the walls and in again - over a hard door that's out for good)
+		if (there && !walk_straight(me, q))
+			continue
 		new Float:v = floatmin(140.0, dist2d(p, land))
 		for (new o = 1; o <= MaxClients; o++)
 			if (o != id && human_bot(o) && g_BotBase[o] == s && g_Kept[o])
@@ -3107,6 +3113,24 @@ bool:room_spot(id, k, Float:spot[3])
 		}
 	}
 	return best > 0.0
+}
+
+// A player's box walks from a straight to b (origins), on the level or up a step on the way
+bool:walk_straight(const Float:a[3], const Float:b[3])
+{
+	new Float:x[3], Float:y[3], Float:f
+	// (on the same floor: a spot up on a sill or a wall's top isn't walked to)
+	if (floatabs(a[2] - b[2]) > 24.0)
+		return false
+	for (new up = 0; up < 2; up++)
+	{
+		vec_copy(a, x)
+		vec_copy(b, y)
+		x[2] = y[2] = floatmax(a[2], b[2]) + (up ? 18.0 : 1.0)
+		if (sf_hull(x, y, f, HULL_HUMAN) && f >= 0.99)
+			return true
+	}
+	return false
 }
 
 // In: off the landing at once
