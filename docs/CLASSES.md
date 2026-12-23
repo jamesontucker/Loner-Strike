@@ -254,7 +254,7 @@ As data (`classviz.rs`, the same numbers the UI and MCP show):
 ## 7. Phases
 
 1. This note. Shared behaviors added to `ls_abilities.inc` (double_jump, wall_climb, aura, scream).
-2. Plugin runtime: one class with an ability working in game (testbench_ubuntu, `~/sim/C1`).
+2. Plugin runtime: one class with an ability working in game (a Linux test machine, `~/sim/C1`).
 3. Rust: classes.ini parse/check/write, per-mode files, model check, viz, routes; tests.
 4. Studio UI with preview, comparison and timeline; Playwright at 1440 and 1024.
 5. Game Mode Studio, ZP, Jailbreak, editor, Creature Studio links.
@@ -288,7 +288,7 @@ ls_bots.inc/gm_botapi have no aggression or skill natives. Bots only fire a rang
 aura) with an enemy inside its reach and an aimed one (freeze, slow, knockback...) with an enemy
 in their sights; an ability with nothing to do isn't spent and the bot waits 3 s.
 
-Tested on testbench_ubuntu `~/sim/C1` (a copy of W1: `~/sim/base` holds only CSVs; port 27081,
+Tested on a Linux test machine `~/sim/C1` (a copy of W1: `~/sim/base` holds only CSVs; port 27081,
 aim_map and de_dust2, 4 bots, five runs of 3-4 minutes, each stopped and checked with ps), driven
 by rcon and a bench plugin (`lsc_bench`, not shipped): scout (`speed 1.2`, `health 90`, `jump 1.3`,
 dash on flashlight cd 5 uses 3, passive `double_jump up=300`, scream on nightvision) and tank

@@ -249,7 +249,7 @@ Inventory (P1: in this branch; Later: after review). See §5.1 for each.
 - **MCP.** Weapon Studio's read routes and the reviewed saves are listed; send stays app-only.
 - **Bots** (brain `ls-weapons`, `cs_bot_ls_weapons.cpp`): see §4.
 
-### 5.2 Measured on the bench (testbench_ubuntu, W1/W2)
+### 5.2 Measured on the bench (a Linux test machine, W1/W2)
 
 Held trigger (bots frozen, `ls_bot fire`), 2 runs of 3 s each:
 | weapon | set | measured |
@@ -427,7 +427,7 @@ compiles to a plugin listed in `configs/plugins-lsw-logic.ini` (`<plugin>.amxx ;
 its weapon: packed (renamed, its files relocated), built on install, kept in the library, remixed
 with the copy, carried to servers, removed with the weapon.
 
-**Tested in game** (testbench_ubuntu W1, aim_map, bots driven by a bench plugin): translocator
+**Tested in game** (a Linux test machine W1, aim_map, bots driven by a bench plugin): translocator
 (bounce, rest, teleport), chain lightning (30, then 21 on the second), flamethrower cone and burn,
 ricochet, disc, cluster grenade (fuse, 5 bomblets, each explodes), sticky mine (arms, 100 to 30),
 medkit, quad damage (a 4x shot kills), homing, boomerang with pierce, remote charge, mode switch,
@@ -515,7 +515,7 @@ page's weapons and the ask, Get them too / Install without them, a refused unins
 uses it, the mode publish page, Creature Studio drops and resistance, the editor's 2D icons, the
 weapon balance test's setup and report), with weapons-layer, weapons-logic-canvas,
 community-needs and community-creature-kind still passing. amxxpc: gm_customweapons,
-gm_components, gm_botchat compile clean. In game (testbench_ubuntu W1, aim_map, 2 short runs): a
+gm_components, gm_botchat compile clean. In game (a Linux test machine W1, aim_map, 2 short runs): a
 creature's drops (`ak47 100 lsw:medkit 100`: both left), its resistance (`rifle 0.25`: the chain
 gun's 29.9 became 7.4, 400 hp to 385 after two hits), `lsw_balance "chain ak47"` (round 3: the
 Terrorists got chain, the CTs ak47; a missing stock weapon logged once a minute).

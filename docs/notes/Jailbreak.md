@@ -235,7 +235,7 @@ has a cvar to turn it off (jailbreak.cfg lists them).
 - Tests: `gm_jb_test_game <order>` (6 race .. 11 hide), `gm_jb_test_lr <duel+1>`,
   `gm_jb_test_special 1|2`, `jb_lastone`, `jb_killwarden` (server commands).
 
-### Round 3 numbers (testbench_ubuntu, ~/sim/JB port 27240, 12 bots, first freeday off)
+### Round 3 numbers (a Linux test machine, ~/sim/JB port 27240, 12 bots, first freeday off)
 Before = main's gm_jail (round 2), 1 run x 1500 s a map (26 days); after = jailbreak3, 2 runs x 1200 s a
 map (41 days; the second and third passes - the first pass was the build being tuned; jail_rehab's
 third run predates the vent fix). Both on the same brain (cs-j2c.so = ls24's Jailbreak work).

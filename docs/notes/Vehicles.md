@@ -101,7 +101,7 @@ win counts before and after, what each map still runs into and the relearned nav
 
 ## Round 4: vehicle combat and mounted guns (1.1.1)
 Brain branch `veh-combat` (worktree ~/regamedll-vc, off ls24), app branch `veh-combat` (worktree ~/loner-strike-vc, off main).
-Sims on jameson_pc, WSL `ls-train`, in a private copy of the soak server (~/vc/srv, run.sh / rungdb.sh, port 27125).
+Sims on the dev PC, WSL `ls-train`, in a private copy of the soak server (~/vc/srv, run.sh / rungdb.sh, port 27125).
 
 ### What "Crazy Tank" is
 NIPPER's Crazy Vehicle Pack maps (crazytank, crazytank_x, supercrazytank, as_crazytank*, de_crazytank, xmas_crazytank,
@@ -141,7 +141,7 @@ the cannon; crazytank and supercrazytank only machine guns. crazy*/supercrazy*/m
 - Modes: Fun turns both on; Racing has bot_ls_vcombat 1 and gm_race sets mp_ls_vehicles from gm_race_pvp (a plain race
   keeps bumps harmless and karts whole); base.cfg sets both 0, so classic and every other mode play as before.
 
-### Sim numbers (jameson_pc WSL, Fun rules, 12 bots, 10 min a run; `ls_ride drive 4` and `ls_ride gun 2` sent every
+### Sim numbers (the dev PC WSL, Fun rules, 12 bots, 10 min a run; `ls_ride drive 4` and `ls_ride gun 2` sent every
 minute so there's driving to measure; logs in ~/loner-strike-sim/vc/runs.tgz)
 | | crazytank (t9) | de_crazytank (t10) |
 |---|---|---|
@@ -260,5 +260,5 @@ Logs: ~/loner-strike-sim/vc/runs-round3.tgz.
   give-ups were the walk being long (bots sent from the far side, 3000-4000 u, timed out), fights dropping the path
   (fixed in round 3) and the test re-sending guns to other bots ("taken").
 - Not run: the comparison relearns of other maps (nothing in the learner changed) and a long Fun sim - the user started
-  the tester and the game on jameson_pc during this round, so I stopped at the one short low-priority check.
+  the tester and the game on the dev PC during this round, so I stopped at the one short low-priority check.
 - Logs: ~/loner-strike-sim/vc/runs-round4.tgz.

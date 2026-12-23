@@ -270,9 +270,9 @@ cstrike, like things from HL". Regenerated with build_map.py (not hand-edited ye
 - **Render budget** (our renderer: world faces in the PVS and the view frustum, what the engine draws): worst of 102
   cameras 795 (v1 508 on the same cameras), median 92 (v1 75); the PVS is as wide as v1's (the props add faces to it,
   not leaves). Model triangles in view at most 1,882.
-- **Screenshots:** S:\ls-agents\lslab2\render on the PC (render.py: BSP + WAD textures + lightmaps + studio models; no
+- **Screenshots:** the dev PC on the PC (render.py: BSP + WAD textures + lightmaps + studio models; no
   game client needed); before/after sheets in ~/loner-strike-bench/maps-pass2/ls_lab/.
-- **The real game, c10:** the bench server (~/lslab2/srv on testbench_ubuntu, a copy of int120-c10q) with the c10
+- **The real game, c10:** the bench server (~/lslab2/srv on a Linux test machine, a copy of int120-c10q) with the c10
   brain (cs.so sha256 95d52a11, = ~/int120-c10b's build of ls-120cut10) and all 35 plugins compiled from cut10-120 as
   setup does; each run starts in Classic and gamemodes.amxx's map preset reloads ls_lab in Last Stand. Measurement
   plugin only logs. -nomaster +sv_lan 1 +ip 127.0.0.1, nice 10; 3-4 other agents' servers on the bench throughout.
@@ -334,7 +334,7 @@ merged in (ls_lab pass 2 and the keep-up; the only conflict, LONER_MAPS, keeps l
 - **Second "down":** the bled-out kill went through the kill command, which refuses a player the game doesn't count as
   joined yet (the stand-in client sends no moves): it stood back up on 1 HP and went down again. Now killed through the
   game when the kill command refuses; gm_laststand doesn't log a player killed while down as down again.
-- **Gate runs** (final builds: brain bb3245e5, app 7e73ea23f; run in jameson_pc's WSL, six servers at once, load < 0.7 -
+- **Gate runs** (final builds: brain bb3245e5, app 7e73ea23f; run in the dev PC's WSL, six servers at once, load < 0.7 -
   against the rules, see the note at the end of this section; c10 rows:
   the pass-2 runs above, bench). waves held (end) | hold-spot time | upper-floor shots | fall-backs | truck yard + G1
   time | bench | stuck cuts / ladder crowdings / still-30 s lines | frame p50/95/99:
@@ -361,10 +361,10 @@ merged in (ls_lab pass 2 and the keep-up; the only conflict, LONER_MAPS, keeps l
   a third crossed again and restored) are mostly at the walkway edges along its walls (x +-512, z 112-148), capped at 3
   a spot; the stands there held as well as or better than c10. Truck yard + G1 time is down (c10 0-51 %, avg ~21 %;
   now 5-12 %): what's left is bots going out by the balcony ladder and queueing at it on the way back.
-- Harness: ~/lstand on testbench_ubuntu (run.sh, apply.sh, tab.py, quick.py; out/round1-6, base, round4); the runs made in
+- Harness: ~/lstand on a Linux test machine (run.sh, apply.sh, tab.py, quick.py; out/round1-6, base, round4); the runs made in
   the PC's WSL are kept as logs only in ~/lstand/out_pc_wsl on the bench.
-- **Not a test path: the PC's WSL.** Game servers don't run in jameson_pc's WSL (ls-train included): WSL is for AI training
-  jobs only. Sims go on testbench_ubuntu, or as native Windows hlds on the PC (F:\ / S:\ls-agents). The 24-bot A/B in the
+- **Not a test path: the PC's WSL.** Game servers don't run in the dev PC's WSL (ls-train included): WSL is for AI training
+  jobs only. Sims go on a Linux test machine, or as native Windows hlds on the dev PC. The 24-bot A/B in the
   pass-2 section above and most of this section's gate runs were made there anyway; the harness and server copies have
   been removed from ls-train. Rerun on the bench (or native Windows hlds) before relying on their frame times.
 

@@ -82,7 +82,7 @@ Sources (read 2026-12-05):
 
 ## A bot's line through the game's say (bench, 2026-12-16)
 
-What the server sends a real client (testbench_ubuntu, ReHLDS + the c13 brain, AMX Mod X 1.10, standin.py
+What the server sends a real client (a Linux test machine, ReHLDS + the c13 brain, AMX Mod X 1.10, standin.py
 as the player; the SayText messages it was sent, read with register_message):
 
 - A bot's chat goes through Host_Say -> SendSayMessage, which puts it in a 128-byte buffer after its format
