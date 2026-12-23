@@ -32,6 +32,11 @@ const allowCache = {
 
 export default defineConfig({
   plugins: [react(), allowCache],
+  // Each JSON module as JSON.parse("..."), not an object literal: the 45 languages' catalogs
+  // (~3,300 files, 139 MB) made the build peak at 7.2 GB of memory, more than a macOS release
+  // runner has; with this it peaks at ~4.2 GB and builds twice as fast. (No JSON file is imported
+  // by name: every catalog is its default export.)
+  json: { stringify: true },
   server: { port: Number(process.env.LS_VITE_PORT) || 5173, fs: { allow: ["../..", real("node_modules")] }, proxy: { "/api": API, "/thumb": API } },
   build: {
     outDir: "dist",
