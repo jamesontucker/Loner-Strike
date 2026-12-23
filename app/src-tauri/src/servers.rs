@@ -4307,8 +4307,11 @@ async fn api_list(State(st): State<Shared>, on: Option<axum::Extension<crate::se
                 // (why its last try didn't work)
                 v["update_error"] = json!(crate::setup_api::update_error(&e.id).map(|why| json!({"error": why})));
                 // (its machine is owed its last good version: the server's page offers the ways out)
-                v["send_back_owed"] = json!(crate::setup_api::owes(&e));
-                if crate::setup_api::owes(&e) {
+                // (not while an update is going in: its machine part is noted as owed first, before
+                // the files go over, so it would read as failed while they're still being unpacked)
+                let owed = updating.is_none() && crate::setup_api::owes(&e);
+                v["send_back_owed"] = json!(owed);
+                if owed {
                     v["send_back_why"] = json!(crate::setup_api::owed_why(&e));
                     v["reinstalling"] = json!(crate::setup_api::reinstalling(&e.id));
                 }
