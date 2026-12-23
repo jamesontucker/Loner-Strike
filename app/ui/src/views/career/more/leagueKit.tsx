@@ -1,13 +1,13 @@
 // The league pages' shared bits (mockups v6 05-09, 11, 12): words for "when", names on the
 // forum, clan names that open their sites, and the Career additions' night kinds.
 import { Fragment, type ReactNode } from "react";
-import { fmtNumber, tr, type T } from "../../../i18n";
+import { fmtNumber, hasText, tr, type T } from "../../../i18n";
 import { nickOf } from "../parts";
 import type { TabProps } from "../tabProps";
 import type { Career as CareerData, Night } from "../types";
 import { openMore } from "./pages";
 import type { When } from "./types";
-import type { ForumThread, NewsItem, NightMore } from "./types-league";
+import type { ForumPost, ForumThread, NewsItem, NightMore } from "./types-league";
 
 /** a small stable number from a text (flavor counts on the forum: views, comments) */
 export function hash(s: string) {
@@ -54,18 +54,26 @@ export function posterClan(c: CareerData, who: string) {
 }
 
 /** a thread's title: the logic keeps the starting post's key ("more.forum.claim.0"); the forum's
- *  own titles are ours (claim, rumor, your claim) */
+ *  own titles are ours (claim, rumor, your claim). The everyday threads (scene.rs: scrims, LF
+ *  posts, results...) carry their own title key ("more.forum.scene.scrim.2.title"). */
 export function threadTitle(t: T, th: ForumThread) {
+  if (th.title?.startsWith("more.forum.scene.") && hasText(th.title, "career")) return t(th.title, th.args as Record<string, string>);
   const kind = threadKind(th);
   return t(`moreLeague.forum.titles.${kind}`, th.args as Record<string, string>);
 }
+/** claim, rumor, yours, a scene.rs kind (scrim, lfClan, result...), or other */
 export function threadKind(th: ForumThread) {
   const k = th.posts[0]?.key ?? "";
   if (k.startsWith("more.forum.claim")) return "claim";
   if (k.startsWith("more.forum.rumor")) return "rumor";
   if (k.startsWith("more.forum.yourClaim")) return "yours";
+  if (k.startsWith("more.forum.scene.")) return k.split(".")[3] || "other";
   return "other";
 }
+/** a post's words: its own arguments over the thread's (scene.rs replies keep only their own) */
+export const threadPostText = (th: ForumThread, p: ForumPost) => postText(p.key, { ...th.args, ...p.args });
+/** a When as one number, for the forum's last-post order */
+export const whenOrder = (w: When | undefined) => (w ? w.year * 1000 + Math.max(0, ["spring", "summer", "fall", "winter"].indexOf((w.season || "spring").toLowerCase())) * 100 + w.week : 0);
 
 export const newsText = (n: NewsItem) => tr(`career:${n.key}`, n.args as Record<string, string>);
 export const postText = (key: string, args: Record<string, unknown>) => tr(`career:${key}`, args as Record<string, string>);
