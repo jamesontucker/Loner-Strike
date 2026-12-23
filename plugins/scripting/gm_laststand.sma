@@ -61,6 +61,7 @@ new g_wave;
 new Float:g_phaseEnd;
 new bool:g_creatures;
 new bool:g_hasCreatureDll;
+new bool:g_hasSwing;	/* the game DLL's ls_creature swing (ls_creature_ver 6): creatures at a gate visibly hit it */
 new Float:g_base[3];
 new g_gatePct[2048];
 new Float:g_gateUpAt[2048];
@@ -197,6 +198,7 @@ public plugin_precache()
 	precache_sound("buttons/spark5.wav");
 	/* creature types can only spawn mid-map if they were precached as the map loaded */
 	g_hasCreatureDll = get_cvar_pointer("ls_creature_ver") != 0;
+	g_hasSwing = g_hasCreatureDll && get_cvar_num("ls_creature_ver") >= 6;
 	g_cCreatures = register_cvar("lst_creatures", "1");
 	g_cFliers = register_cvar("lst_fliers", "1");
 	keeper_precache();
@@ -2065,6 +2067,13 @@ stock attack_barricades()
 			while ((e = find_ent_by_class(e, "ls_creature")) > 0 && hits < 6)
 				if (pev(e, pev_deadflag) == DEAD_NO && pev(e, pev_team) != 1 && near_box(e, mn, mx, 56.0) && outside(e, mn, mx) && at_gate(e, b, mn, mx))
 				{
+					/* seen hitting it: facing the gate, its attack played (no damage of its own) */
+					if (g_hasSwing)
+					{
+						new Float:o[3];
+						pev(e, pev_origin, o);
+						server_cmd("ls_creature swing %d %.0f %.0f %.0f", e, floatclamp(o[0], mn[0], mx[0]), floatclamp(o[1], mn[1], mx[1]), o[2]);
+					}
 					ExecuteHamB(Ham_TakeDamage, b, e, e, dmg, DMG_SLASH);
 					hits++;
 				}
@@ -2074,11 +2083,40 @@ stock attack_barricades()
 			for (new p = 1; p <= MaxClients && hits < 6; p++)
 				if (is_user_alive(p) && cs_get_user_team(p) == CS_TEAM_T && near_box(p, mn, mx, 48.0) && outside(p, mn, mx) && at_gate(p, b, mn, mx))
 				{
+					if (is_user_bot(p))
+						bot_swing_at(p, b, mn, mx);
 					ExecuteHamB(Ham_TakeDamage, b, p, p, dmg, DMG_SLASH);
 					hits++;
 				}
 		}
 	}
+}
+
+/* a zombie bot at a gate is seen hitting it: turned to it, a knife swing (the gate's damage is still
+   the one above: the barricade takes none from the swing itself) */
+stock bot_swing_at(p, b, const Float:mn[3], const Float:mx[3])
+{
+	if (get_user_weapon(p) != CSW_KNIFE)
+		return;
+	new knife = get_pdata_cbase(p, 373, 5);
+	if (knife <= 0 || !pev_valid(knife))
+		return;
+	new Float:o[3], Float:ang[3];
+	pev(p, pev_origin, o);
+	new Float:dx = floatclamp(o[0], mn[0], mx[0]) - o[0], Float:dy = floatclamp(o[1], mn[1], mx[1]) - o[1];
+	if (dx * dx + dy * dy > 1.0)
+	{
+		pev(p, pev_v_angle, ang);
+		ang[0] = 0.0;
+		ang[1] = floatatan2(dy, dx, degrees);
+		set_pev(p, pev_v_angle, ang);
+		set_pev(p, pev_angles, ang);
+	}
+	new Float:take;
+	pev(b, pev_takedamage, take);
+	set_pev(b, pev_takedamage, DAMAGE_NO);
+	ExecuteHamB(Ham_Weapon_PrimaryAttack, knife);
+	set_pev(b, pev_takedamage, take);
 }
 
 /* at the gate itself, in the open: nothing of the world between its middle and the barricade (the
