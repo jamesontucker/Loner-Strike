@@ -401,6 +401,7 @@ new bool:g_WasIn[33], Float:g_ReWalk[33], g_OutAgain   // prep: got in once; whe
 new Float:g_JoinAt[33]                                 // when it came on the server (the log's last resort line)
 new g_ThinkOf                                          // (debug: whose think it is - 0 between them)
 new g_GhostN, Float:g_GhostAt                          // (debug: stack_ghost's last)
+new Float:g_PushTo[33][3], Float:g_PushUntil[33]        // straight in through a plain door from right in front (straight_in)
 new g_RsWhy[4]                                         // (room_spot's tries left out: no room, not straight, not in, its route out)
 
 #include <gm_botbuild_bases>
@@ -814,8 +815,16 @@ way_step(const Float:from[3], const Float:to[3], Float:out[3])
 	}
 	if (toIn)
 	{
+		// (in front of it: into the gap first, then on in - the mesh doesn't know the plot's walls, and its way to a
+		// spot inside from out in front went in over the walls to one side: on aztec builders went back and forth in
+		// front of a plain door till the prep was over)
 		if (off < 26.0 && across > -130.0)
-			vec_copy(doorIn, out)
+		{
+			if (across < -8.0)
+				op_point(o, mid, 0.0, out)
+			else
+				vec_copy(doorIn, out)
+		}
 		else
 			way_round(k, from, doorOut, out)
 		return
@@ -3585,6 +3594,7 @@ public bb_start_prep()
 	arrayset(g_PutIn, false, 33)
 	arrayset(g_WasIn, false, 33)
 	arrayset(g_ReWalk, 0.0, 33)
+	arrayset(g_PushUntil, 0.0, 33)
 	g_OutAgain = 0
 	g_PrepAt = get_gametime()
 	for (g_S = 0; g_S < g_ActN; g_S++)
@@ -4258,7 +4268,7 @@ public task_tick()
 			g_S = g_BotBase[id] < g_ActN ? g_BotBase[id] : 0
 			if (g_ActN && walk_in_time(id) && human_bot(id) && !inside(id))
 			{
-				if (!sb_enter(id) && !detour(id, now) && go_status(id) == BN_FAILED)
+				if (!straight_in(id, now) && !sb_enter(id) && !detour(id, now) && go_status(id) == BN_FAILED)
 					go_to(id, g_Goal[id])
 			}
 			else if (g_ActN && human_bot(id) && inside(id) && now < g_Aside[id] && botnav_status(id) != BN_FAILED && botnav_status(id) != BN_ARRIVED)
@@ -6642,6 +6652,46 @@ wait_spot(id, k, Float:spot[3])
 	}
 	vec_copy(me, spot)
 	spot[2] = feet_of(id) + 8.0
+}
+
+// Right in front of a plain door in the prep, with nothing between it and inside: straight in, held by gm_botnav
+// (no keys) and walked by its speed (sb_prethink). The mesh doesn't know the walls built round a plot, and its way
+// in from out in front could start back out round them: on aztec all 8 went back and forth in front of an open door
+// till the prep was over
+bool:straight_in(id, Float:now)
+{
+	new k = g_Act[g_S], o = g_DoorOp[g_S]
+	if (o < 0 || sb_is(k) || sb_shown(k) || !bb_prep())
+		return false
+	new Float:me[3], Float:to[3], Float:mid = door_mid()
+	pev(id, pev_origin, me)
+	new axis = g_OpAxis[k][o]
+	new Float:off = floatabs((axis == 0 ? me[0] : me[1]) - mid)
+	new Float:across = ((axis == 0 ? me[1] : me[0]) - g_OpLine[k][o]) * g_OpIn[k][o]
+	if (off > 24.0 || across < -140.0 || across > 40.0 || (now >= g_PushUntil[id] && !(pev(id, pev_flags) & FL_ONGROUND)))
+		return false
+	op_point(o, mid, 56.0, to)
+	to[2] = me[2]
+	if (!walk_straight(me, to))
+	{
+		static Float:said[33]
+		if (now > said[id] + 2.0)
+		{
+			said[id] = now
+			new Float:f, Float:x[3]
+			vec_copy(me, x)
+			sf_hull(x, to, f, HULL_HUMAN)
+			dbg("%d: in front of base %d's door (%.0f out, %.0f to the side) but no straight walk in (%.2f of the way clear, %.0f %.0f %.0f to %.0f %.0f %.0f)", id, k, -across, off, f, me[0], me[1], me[2], to[0], to[1], to[2])
+		}
+		return false
+	}
+	if (now >= g_PushUntil[id] + 1.0)
+		dbg("%d: in front of base %d's door (%.0f out, %.0f to the side): straight in", id, k, -across, off)
+	vec_copy(to, g_PushTo[id])
+	g_PushUntil[id] = now + 0.4
+	if (botnav_status(id) != BN_HOLD)
+		botnav_hold(id, 0)
+	return true
 }
 
 // (gm_botbuild_debug 2: a builder bot moved far in one go in the prep, by anything)

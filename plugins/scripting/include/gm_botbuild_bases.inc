@@ -2907,6 +2907,20 @@ public sb_prethink(id)
 	g_ThinkOf = id
 	if (g_Semi)
 		semi_off()
+	// (straight in through a plain door from right in front: at a walk's speed, whatever its keys - gm_botnav holds them)
+	if (g_PushUntil[id] > get_gametime() && bb_prep() && is_user_alive(id))
+	{
+		new Float:me[3], Float:v[3]
+		pev(id, pev_origin, me)
+		pev(id, pev_velocity, v)
+		new Float:dx = g_PushTo[id][0] - me[0], Float:dy = g_PushTo[id][1] - me[1], Float:l = floatsqroot(dx * dx + dy * dy)
+		if (l > 8.0)
+		{
+			v[0] = dx / l * 240.0
+			v[1] = dy / l * 240.0
+			set_pev(id, pev_velocity, v)
+		}
+	}
 	if (g_ActN && human_bot(id) && (bb_prep() || (bb_game() && overlaps(id))))
 		semi_on(id)
 	if (g_RecWho == id)
