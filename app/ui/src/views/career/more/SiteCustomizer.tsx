@@ -2,17 +2,20 @@
 // colors from the logo or your own, who poses in the banner or your own picture, title, slogan,
 // the sidebar blocks and their order, your welcome post, logo avatars, the hit counter) and the
 // Clan radio: your own MP3 (uploaded into the career's folder), autoplay (off by default), the
-// volume and the "Lo-fi (2004 web radio)" effect (on by default), with a live preview.
+// volume and the "Lo-fi (2004 web radio)" effect (on by default), with a live preview: the site's own
+// SiteWeb drawing the draft, so every change shows at once and the saved site looks the same.
+// The draft is null until something changes (the saved settings show, also when they arrive
+// late); Undo drops it, a save drops it once the career answers.
 import { useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
 import { useT } from "../../../i18n";
 import { BusyButton, useToast } from "../../../ui";
 import type { TabProps } from "../tabProps";
-import { siteFileUrl, useMoreAct } from "./api";
-import { bannerImage, membersOf, NextMatchBlock, posesOf, ShoutBlock, SiteFoot, SiteNav, siteSlogan, siteTitle, type T } from "./ClanSite";
+import { bumpSiteFile, siteFileUrl, useMoreAct } from "./api";
+import { bannerImage, membersOf, posesOf, siteSlogan, SiteWeb, type T } from "./ClanSite";
 import { useGameBusy } from "./FragAmp";
 import { openMore } from "./pages";
 import { useSitePlayer } from "./sitePlayer";
-import { Banner, Bolts, COUNTERS, Figure, logoColors, normCustom, THEME_COLORS, THEMES, themeStyle } from "./siteKit";
+import { COUNTERS, Figure, logoColors, normCustom, THEME_COLORS, THEMES } from "./siteKit";
 import type { SiteCustom } from "./types-site";
 import "./site.css";
 
@@ -42,9 +45,13 @@ export default function SiteCustomizer({ view, setView, openTab }: TabProps) {
   const { act, busy } = useMoreAct(view, setView);
   const site = view.more?.site;
   const saved = useMemo(() => normCustom(site?.custom), [site?.custom]);
-  const [d, setD] = useState<SiteCustom>(saved);
+  const [edit, setEdit] = useState<SiteCustom | null>(null);
+  const d = edit ?? saved;
+  /** a change to the draft (the saved settings when nothing was changed yet) */
+  const setD = (f: (x: SiteCustom) => SiteCustom) => setEdit((x) => f(x ?? saved));
   // (an upload changes the saved file names: the draft takes them, the rest stays as edited)
-  useEffect(() => setD((p) => ({ ...p, image: saved.image, music: { ...p.music, file: saved.music.file, title: saved.music.title } })), [saved.image, saved.music.file, saved.music.title]);
+  useEffect(() => setEdit((p) => p && { ...p, image: saved.image, music: { ...p.music, file: saved.music.file, title: saved.music.title } }), [saved.image, saved.music.file, saved.music.title]);
+  const [, setRev] = useState(0);
   const img = useRef<HTMLInputElement>(null);
   const mp3 = useRef<HTMLInputElement>(null);
   const busyGame = useGameBusy(view);
@@ -57,10 +64,17 @@ export default function SiteCustomizer({ view, setView, openTab }: TabProps) {
   }, [busyGame, tryStop]);
   if (!site) return <section className="panel more-page" data-more="SiteCustomizer" />;
   const c = view.career;
-  const dirty = JSON.stringify(d) !== JSON.stringify(saved);
+  const dirty = edit !== null && JSON.stringify(edit) !== JSON.stringify(saved);
   const set = (p: Partial<SiteCustom>) => setD((x) => ({ ...x, ...p }));
   const setMusic = (p: Partial<SiteCustom["music"]>) => setD((x) => ({ ...x, music: { ...x.music, ...p } }));
-  const save = () => act({ do: "site", custom: d }, "more:site", t("moreSite.custom.saving"), () => toast(t("moreSite.custom.saved")));
+  const save = () => {
+    const sent = edit;
+    // (saved: the page shows what the career kept, unless something changed meanwhile)
+    act({ do: "site", custom: d }, "more:site", t("moreSite.custom.saving"), () => {
+      setEdit((x) => (x === sent ? null : x));
+      toast(t("moreSite.custom.saved"));
+    });
+  };
   const maxMb = site.music.maxMb || 15;
 
   const upload = async (kind: "image" | "music", e: ChangeEvent<HTMLInputElement>) => {
@@ -71,7 +85,11 @@ export default function SiteCustomizer({ view, setView, openTab }: TabProps) {
     if (kind === "music" && f.size > maxMb << 20) return toast(t("moreSite.custom.mp3TooBig", { mb: maxMb }));
     const data = await base64Of(f).catch(() => null);
     if (data === null) return toast(t("moreSite.custom.readFailed"));
-    act({ do: "siteFile", kind, name: f.name, data }, `more:siteFile:${kind}`, t("moreSite.custom.uploading"));
+    act({ do: "siteFile", kind, name: f.name, data }, `more:siteFile:${kind}`, t("moreSite.custom.uploading"), () => {
+      // (same fixed name as the old file: a new address, so the preview and the site show the new one)
+      bumpSiteFile(c.id, kind);
+      setRev((n) => n + 1);
+    });
   };
   const remove = (kind: "image" | "music") => act({ do: "siteFileRemove", kind }, `more:siteFileRemove:${kind}`, t("moreSite.custom.removing"));
 
@@ -116,7 +134,7 @@ export default function SiteCustomizer({ view, setView, openTab }: TabProps) {
         </div>
         <div className="ms-row">
           <button type="button" className="btn" onClick={() => openMore(openTab as never, "m-site")}>{t("moreSite.custom.back")}</button>
-          <button type="button" className="btn" disabled={!dirty} onClick={() => setD(saved)}>{t("moreSite.custom.undo")}</button>
+          <button type="button" className="btn" disabled={!dirty} onClick={() => setEdit(null)}>{t("moreSite.custom.undo")}</button>
           <BusyButton className="btn ms-go" busy={busy("more:site")} disabled={!dirty} label={t("moreSite.custom.save")} busyLabel={t("moreSite.custom.saving")} onClick={save} />
         </div>
       </header>
@@ -268,32 +286,7 @@ export default function SiteCustomizer({ view, setView, openTab }: TabProps) {
   );
 }
 
+/** the site's own home page, drawing the draft (nothing to click; the radio never plays here) */
 function Preview({ view, setView, openTab, d, t }: TabProps & { d: SiteCustom; t: T }) {
-  const c = view.career;
-  return (
-    <div className="ms-web" data-theme={d.theme} style={themeStyle(d, c.clan)} aria-label={t("moreSite.custom.preview")} data-preview>
-      <div className="ms-wrap">
-        <Bolts />
-        <Banner clan={c.clan} game={c.game} title={siteTitle(c, d)} slogan={siteSlogan(view, d, t)} poses={posesOf(c, d)} image={bannerImage(view, d)} cable={false} />
-        <div className="ms-noact" aria-hidden="true">
-          <SiteNav page="home" go={() => undefined} t={t} items={["home", "forums", "roster", "matches", "demos"]} />
-        </div>
-        <div className="ms-cols two">
-          <div className="ccol">
-            <article className="ms-post">
-              <h4>{t("moreSite.post.welcomeTitle", { tag: c.clan.tag })}</h4>
-              <div className="meta">{t("moreSite.post.postedBy")} <a>{t("lineup.you")}</a></div>
-              <div className="bd"><p>{d.welcome || t("moreSite.custom.welcomePh", { tag: c.clan.tag })}</p></div>
-            </article>
-          </div>
-          <div className="rcol ms-noact" aria-hidden="true">
-            {d.blocks.find((b) => b.id === "nextMatch")?.on && <NextMatchBlock view={view} openTab={openTab} t={t} short />}
-            {d.blocks.find((b) => b.id === "shoutbox")?.on && <ShoutBlock view={view} setView={setView} t={t} preview />}
-          </div>
-        </div>
-        <SiteFoot view={view} cu={d} t={t} short />
-      </div>
-    </div>
-  );
+  return <SiteWeb view={view} setView={setView} openTab={openTab} cu={d} page="home" go={() => undefined} t={t} preview />;
 }
-
