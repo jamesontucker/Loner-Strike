@@ -1471,7 +1471,8 @@ test("in the overlay window: its own bar, the compact app, Career's next night",
   expect(await noSideScroll(page)).toBe(true);
   await shot(page, "overlay");
   await bar.getByRole("button", { name: "Back to game" }).click();
-  await expect.poll(() => posts.find(([p]) => p === "/api/app/overlay")?.[1]).toEqual({ on: false });
+  // (the page also tells the window its size: {fit, bar}, App.tsx useOverlayFit)
+  await expect.poll(() => posts.find(([p, b]) => p === "/api/app/overlay" && b && "on" in b)?.[1]).toEqual({ on: false });
 });
 
 test("in the overlay over a game: the plan trail's switch in its bar changes the game's", async ({ page }) => {

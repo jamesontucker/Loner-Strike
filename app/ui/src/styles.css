@@ -2659,7 +2659,16 @@ html.overlay body { background: var(--bg); }
 .overlay-fullscreen { margin: 8px; padding: 10px 12px; background: var(--panel); box-shadow: var(--raised); border-inline-start: 3px solid var(--signal); font-size: 13px; }
 .overlay-fullscreen p { margin: 4px 0 8px; color: var(--bone-dim); line-height: 1.35; }
 .overlay-fullscreen .row { gap: 6px; flex-wrap: wrap; }
-/* the overlay's corner: drag to size it */
+/* its ×: hidden, pinned or not */
+.overlay-bar .overlay-x { display: inline-flex; align-items: center; justify-content: center; padding: 0 7px; }
+/* pinned over the game: the bar alone takes clicks (overlay.rs bar_hover); it says how to use it */
+.overlay-bar-pinned { cursor: default; flex-wrap: nowrap; padding-inline-start: 6px; }
+.overlay-bar-pinned .overlay-use { flex: 1 1 auto; display: inline-flex; align-items: center; gap: 6px; justify-content: flex-start; height: auto; min-height: 24px; white-space: normal; text-align: start; line-height: 1.25; padding: 3px 8px; color: var(--signal); }
+.overlay-bar-pinned .overlay-use svg { flex: none; }
+/* what it shows: the window's height fits it (App.tsx useOverlayFit), margins inside */
+.ovroot { display: flow-root; }
+/* the overlay's corner: drag to size it (the panel: its width only) */
+.overlay-grip.wide-only { cursor: ew-resize; }
 .overlay-grip { position: fixed; right: 0; bottom: 0; z-index: 60; width: 16px; height: 16px; padding: 0; border: 0; border-radius: 0; cursor: nwse-resize; background: linear-gradient(135deg, transparent 50%, var(--line) 50%, var(--line) 60%, transparent 60%, transparent 70%, var(--line) 70%, var(--line) 80%, transparent 80%); box-shadow: none; min-height: 0; }
 .overlay-key-pick { display: flex; flex-direction: row; flex-wrap: nowrap; gap: 8px; align-items: center; flex-shrink: 0; }
 
