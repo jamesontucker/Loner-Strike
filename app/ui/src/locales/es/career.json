@@ -3922,6 +3922,7 @@
     "bench": "Banco",
     "benchEmpty": "Vacío. Nadie está calentando.",
     "benchLine": "{{pos}}, {{form}}",
+    "banned": "Ban el resto de {{season}} (acusación de trampa)",
     "form": {
       "hot": "en racha",
       "steady": "estable",

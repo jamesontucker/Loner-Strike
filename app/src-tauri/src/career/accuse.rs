@@ -19,7 +19,7 @@
 //!
 //! State: career extra "claim" {who, name, by, night, week, sent, state, verdict}, "claims" [past].
 
-use super::save::{Career, Night, Outcome};
+use super::save::{Career, Night, Outcome, Player};
 use serde_json::{json, Value};
 
 pub const PCT: u32 = 25;
@@ -31,6 +31,21 @@ pub const GUILTY_RANGE: (i32, i32) = (50, 95);
 /// The chance in 100 that the admins find a suspicious player guilty when no demo was sent: the
 /// clan's name weighs in (Shady +15, Respected -15, Famous -25) and so does a division sponsor
 /// standing behind it (-5), never past 50 or 95
+/// Banned for the rest of the season by a guilty verdict (review item 7): extra "banned" {season,
+/// year} (an older save's `true` counts the same, till the season's turn). Nobody picks him for a
+/// night, yours or his clan's if he moves (night.rs lineup, season.rs five), he can't be swapped
+/// or asked in, and the ban clears at the season's turn (`new_season`, from ladder.rs)
+pub fn banned(p: &Player) -> bool {
+    p.extra.get("banned").is_some_and(|v| v.is_object() || v.as_bool() == Some(true))
+}
+
+/// The season's bans end with it
+pub fn new_season(c: &mut Career) {
+    for p in c.players.iter_mut() {
+        p.extra.remove("banned");
+    }
+}
+
 pub fn guilty_pct(c: &Career) -> u32 {
     let rep = match super::rep::word(c) {
         "shady" => 15,
@@ -119,10 +134,15 @@ pub fn after_week(c: &mut Career) {
         }
         "guilty" => {
             super::rep::add(c, -10);
+            let (season, year) = (c.season.clone(), c.year);
             if let Some(p) = c.player_mut(&who) {
                 p.bench = true;
-                p.extra.insert("banned".into(), json!(true));
+                p.extra.insert("banned".into(), json!({"season": season, "year": year}));
             }
+            // (his place in the five: the best of the bench who isn't banned, and a caller if he
+            // called; tryouts.rs, role.rs)
+            super::tryouts::fill_starters(c);
+            super::role::mend_caller(c);
         }
         _ => super::rep::add(c, 1),
     }
@@ -207,6 +227,63 @@ mod tests {
         }
         assert!(seen.contains("guilty") && seen.contains("notProven"), "{seen:?}");
         assert!(!seen.contains("cleared"), "no demo, never cleared");
+    }
+
+    /// Review item 7: a guilty verdict's ban holds (before: the flag was written and never read,
+    /// and a swap or the next night's fill put him straight back): nobody picks him, he can't be
+    /// swapped in, the five is full again, and the season's turn clears it; an older save's `true`
+    /// counts the same
+    #[test]
+    fn a_ban_keeps_him_out_till_the_season_turns() {
+        let mut c = crate::career::new_career("acc3", "cstrike", 1);
+        let me = c.clan.id.clone();
+        let id = c.players.iter().find(|p| p.clan == me && !p.bench).unwrap().id.clone();
+        {
+            let p = c.player_mut(&id).unwrap();
+            p.stats.aim = 95;
+            p.stats.reflexes = 95;
+            p.stats.nerve = 90;
+            p.stats.teamwork = 90;
+            p.stats.utility = 90;
+            p.extra.insert("custom".into(), json!(true));
+        }
+        let vs = c.others.first().unwrap().id.clone();
+        for i in 0..60 {
+            c.extra.insert("rep".into(), json!(10));
+            c.extra.insert("claim".into(), json!({"who": id, "name": "him", "by": vs, "night": format!("n{i}"), "week": 0, "sent": false, "state": "open"}));
+            after_week(&mut c);
+            if claim(&c).unwrap()["verdict"] == "guilty" {
+                break;
+            }
+        }
+        assert_eq!(claim(&c).unwrap()["verdict"], "guilty");
+        let p = c.player(&id).unwrap();
+        assert!(banned(p) && p.bench);
+        assert_eq!(p.extra["banned"], json!({"season": c.season, "year": c.year}));
+        // the five is five again, without him
+        assert_eq!(c.players.iter().filter(|p| p.clan == me && !p.bench).count(), super::super::tryouts::NEED);
+        // no night picks him, not even a man short
+        let night = c.nights.iter().find(|n| n.kind == "match" && n.state != "done").unwrap().clone();
+        let lineup = super::super::night::lineup(&c, &night);
+        assert!(!lineup[0].iter().any(|p| p.id == id), "not in the night's lineup");
+        assert!(!super::super::season::five(&c, &me).iter().any(|p| p.id == id), "not in the quick model's five");
+        for p in c.players.iter_mut().filter(|p| p.clan == me && p.id != id) {
+            p.bench = true;
+        }
+        assert!(super::super::night::lineup(&c, &night)[0].iter().all(|p| p.id != id), "a man short rather than him");
+        super::super::tryouts::fill_starters(&mut c);
+        assert!(c.player(&id).unwrap().bench, "the bench fill skips him");
+        let starter = c.players.iter().find(|p| p.clan == me && !p.bench).unwrap().id.clone();
+        let err = super::super::lineup::swap(&mut c, &starter, &id).unwrap_err();
+        assert!(err.contains("banned"), "{err}");
+        assert!(c.player(&id).unwrap().bench);
+        // an older save's flag
+        c.player_mut(&id).unwrap().extra.insert("banned".into(), json!(true));
+        assert!(banned(c.player(&id).unwrap()));
+        // the season's turn: free again
+        new_season(&mut c);
+        assert!(!banned(c.player(&id).unwrap()));
+        assert!(super::super::lineup::swap(&mut c, &starter, &id).is_ok());
     }
 
     #[test]

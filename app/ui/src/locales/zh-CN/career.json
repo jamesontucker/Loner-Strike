@@ -3824,6 +3824,7 @@
     "bench": "替补",
     "benchEmpty": "空的。没人在热身。",
     "benchLine": "{{pos}}，{{form}}",
+    "banned": "禁赛到 {{season}} 结束（作弊指控）",
     "form": {
       "hot": "手感火热",
       "steady": "稳定",

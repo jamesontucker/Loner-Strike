@@ -3873,6 +3873,7 @@
     "bench": "نیمکت",
     "benchEmpty": "خالی. کسی نیمکت را گرم نمی‌کند.",
     "benchLine": "{{pos}}، {{form}}",
+    "banned": "بن تا آخر {{season}} (ادعای چیت)",
     "form": {
       "hot": "داغ",
       "steady": "ثابت",

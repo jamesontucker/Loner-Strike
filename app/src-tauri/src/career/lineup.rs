@@ -39,6 +39,10 @@ pub fn swap(c: &mut Career, a: &str, b: &str) -> Result<(), String> {
     if ab && bb {
         return Err(crate::i18n::Msg::new("career.swapBench", "Both are on the bench. Pick one of the five.").en());
     }
+    // (a player banned by a cheating verdict can't come in until the season's turn: accuse.rs)
+    if let Some(p) = [(a, ab), (b, bb)].iter().find(|(_, bench)| *bench).and_then(|(id, _)| c.player(id)).filter(|p| super::accuse::banned(p)) {
+        return Err(crate::i18n::Msg::new("career.swapBanned", "{{name}} is banned for the rest of the season after the cheating claim, and can play again next season.").arg("name", &p.name).en());
+    }
     let pa = c.player_mut(a).expect("member");
     pa.bench = bb;
     pa.pos = bpos;

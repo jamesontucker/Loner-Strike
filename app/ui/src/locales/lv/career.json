@@ -3922,6 +3922,7 @@
     "bench": "Rezerve",
     "benchEmpty": "Tukša. Neviens neiesildās.",
     "benchLine": "{{pos}}, {{form}}",
+    "banned": "Bans līdz {{season}} beigām (apsūdzība krāpšanā)",
     "form": {
       "hot": "karstā formā",
       "steady": "stabilā formā",

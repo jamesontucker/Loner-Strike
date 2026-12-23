@@ -459,6 +459,7 @@
     "seasonOn": "The season isn't over yet.",
     "simBusy": "Bots are playing a night right now. Stop them first, or wait for the result.",
     "simNoFiles": "The match's lineups couldn't be put together.",
+    "swapBanned": "{{name}} is banned for the rest of the season after the cheating claim, and can play again next season.",
     "swapBench": "Both are on the bench. Pick one of the five.",
     "swapCoach": "You coach this clan: you don't have a position to swap.",
     "swapSame": "Pick two different people to swap.",

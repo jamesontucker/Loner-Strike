@@ -3824,6 +3824,7 @@
     "bench": "控え",
     "benchEmpty": "空き。誰もアップしていません。",
     "benchLine": "{{pos}}、{{form}}",
+    "banned": "{{season}}終了まで出場停止（チート疑惑）",
     "form": {
       "hot": "絶好調",
       "steady": "安定",

@@ -3873,6 +3873,7 @@
     "bench": "Vaihtopenkki",
     "benchEmpty": "Tyhjä. Kukaan ei lämmittele.",
     "benchLine": "{{pos}}, {{form}}",
+    "banned": "Bännissä {{season}} loppuun (huijaussyytös)",
     "form": {
       "hot": "liekeissä",
       "steady": "tasainen",

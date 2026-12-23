@@ -3825,6 +3825,7 @@
     "bench": "Dự bị",
     "benchEmpty": "Trống. Chưa ai khởi động.",
     "benchLine": "{{pos}}, {{form}}",
+    "banned": "Bị ban đến hết {{season}} (cáo buộc gian lận)",
     "form": {
       "hot": "đang nóng tay",
       "steady": "ổn định",

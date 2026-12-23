@@ -3922,6 +3922,7 @@
     "bench": "Lavička",
     "benchEmpty": "Prázdna. Nikto sa nerozcvičuje.",
     "benchLine": "{{pos}}, {{form}}",
+    "banned": "Ban do konca sezóny {{season}} (obvinenie z cheatovania)",
     "form": {
       "hot": "v ráži",
       "steady": "stabilne",

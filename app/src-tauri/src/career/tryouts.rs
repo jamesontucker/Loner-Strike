@@ -274,7 +274,7 @@ pub fn open(c: &Career) -> bool {
 pub fn fill_starters(c: &mut Career) {
     let me = c.clan.id.clone();
     while c.players.iter().filter(|p| p.clan == me && !p.bench).count() < NEED {
-        let Some(p) = c.players.iter_mut().filter(|p| p.clan == me && p.bench).max_by_key(|p| p.stats.aim) else { break };
+        let Some(p) = c.players.iter_mut().filter(|p| p.clan == me && p.bench && !super::accuse::banned(p)).max_by_key(|p| p.stats.aim) else { break };
         p.bench = false;
     }
 }
@@ -399,7 +399,8 @@ pub fn lineup<'a>(c: &'a Career, n: &Night, you_play: bool) -> [Vec<&'a Player>;
     let who = n.extra.get("who").and_then(|v| v.as_str()).unwrap_or("");
     let mut home: Vec<&Player> = c.players.iter().filter(|p| p.id == who).collect();
     if !you_play {
-        let mate = c.players.iter().filter(|p| p.clan == c.clan.id).max_by_key(|p| p.stats.aim).or_else(|| c.players.iter().filter(|p| p.clan == TRIAL && p.id != who).max_by_key(|p| p.stats.teamwork));
+        // (not a banned one: accuse.rs)
+        let mate = c.players.iter().filter(|p| p.clan == c.clan.id && !super::accuse::banned(p)).max_by_key(|p| p.stats.aim).or_else(|| c.players.iter().filter(|p| p.clan == TRIAL && p.id != who).max_by_key(|p| p.stats.teamwork));
         home.extend(mate);
     }
     [home, c.players.iter().filter(|p| p.clan == n.vs).take(2).collect()]

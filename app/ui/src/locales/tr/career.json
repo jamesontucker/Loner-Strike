@@ -3824,6 +3824,7 @@
     "bench": "Yedek",
     "benchEmpty": "Boş. Isınan kimse yok.",
     "benchLine": "{{pos}}, {{form}}",
+    "banned": "{{season}} sonuna kadar banlı (hile iddiası)",
     "form": {
       "hot": "alev alev",
       "steady": "istikrarlı",

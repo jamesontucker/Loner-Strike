@@ -530,8 +530,8 @@ pub fn answer(c: &mut Career, index: usize, choice: usize) -> Result<(), String>
         }
     }
     c.fund += ch.fund;
-    if ch.start {
-        // the asker starts; the starter in the coldest form sits
+    if ch.start && !c.player(&e.who).is_some_and(super::accuse::banned) {
+        // the asker starts; the starter in the coldest form sits (not a banned asker: accuse.rs)
         let me = c.clan.id.clone();
         let out = c.players.iter().filter(|p| p.clan == me && !p.bench && p.id != e.who).min_by(|a, b| super::people::form(a).total_cmp(&super::people::form(b))).map(|p| p.id.clone());
         if let Some(o) = out {
@@ -546,7 +546,7 @@ pub fn answer(c: &mut Career, index: usize, choice: usize) -> Result<(), String>
     }
     if ch.sit_out {
         // the asker sits the match out and the bench plays
-        let bench: Vec<String> = c.players.iter().filter(|p| p.clan == c.clan.id && p.bench).map(|p| p.id.clone()).collect();
+        let bench: Vec<String> = c.players.iter().filter(|p| p.clan == c.clan.id && p.bench && !super::accuse::banned(p)).map(|p| p.id.clone()).collect();
         if let Some(b) = bench.first() {
             if let Some(p) = c.player_mut(b) {
                 p.bench = false;

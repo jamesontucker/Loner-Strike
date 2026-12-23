@@ -3874,6 +3874,7 @@
     "bench": "Bench",
     "benchEmpty": "Walang laman. Walang nakahanda.",
     "benchLine": "{{pos}}, {{form}}",
+    "banned": "Ban hanggang matapos ang {{season}} (paratang ng pandaraya)",
     "form": {
       "hot": "mainit",
       "steady": "steady",

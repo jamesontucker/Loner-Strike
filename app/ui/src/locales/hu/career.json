@@ -3874,6 +3874,7 @@
     "bench": "Kispad",
     "benchEmpty": "Üres. Senki nem melegít.",
     "benchLine": "{{pos}}, {{form}}",
+    "banned": "Bannolva {{season}} végéig (csalási vád)",
     "form": {
       "hot": "lángol",
       "steady": "stabil",

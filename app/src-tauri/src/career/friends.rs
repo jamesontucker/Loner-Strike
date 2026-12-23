@@ -109,7 +109,7 @@ pub fn unring(c: &mut Career) -> bool {
     for (id, out) in &gone {
         c.players.retain(|p| &p.id != id);
         if let Some(o) = out {
-            if let Some(p) = c.players.iter_mut().find(|p| &p.id == o) {
+            if let Some(p) = c.players.iter_mut().find(|p| &p.id == o && !super::accuse::banned(p)) {
                 p.bench = false;
             }
         }

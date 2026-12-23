@@ -3922,6 +3922,7 @@
     "bench": "Klupa",
     "benchEmpty": "Prazno. Nitko se ne zagrijava.",
     "benchLine": "{{pos}}, {{form}}",
+    "banned": "Ban do kraja sezone {{season}} (optužba za varanje)",
     "form": {
       "hot": "u naletu",
       "steady": "stabilno",

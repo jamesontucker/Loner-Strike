@@ -459,6 +459,7 @@
     "seasonOn": "Säsongen är inte slut än.",
     "simBusy": "Bottar spelar en kväll just nu. Stoppa dem först, eller vänta på resultatet.",
     "simNoFiles": "Matchens laguppställningar kunde inte sättas ihop.",
+    "swapBanned": "{{name}} är bannad resten av säsongen efter fuskanklagelsen och får spela igen nästa säsong.",
     "swapBench": "Båda sitter på bänken. Välj en av de fem.",
     "swapCoach": "Du är coach för den här klanen: du har ingen position att byta.",
     "swapSame": "Välj två olika personer att byta.",

@@ -3873,6 +3873,7 @@
     "bench": "Banco",
     "benchEmpty": "Vazio. Ninguém a aquecer.",
     "benchLine": "{{pos}}, {{form}}",
+    "banned": "Banido até ao fim de {{season}} (acusação de batota)",
     "form": {
       "hot": "em brasa",
       "steady": "estável",

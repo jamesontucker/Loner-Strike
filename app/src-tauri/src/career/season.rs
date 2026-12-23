@@ -286,7 +286,8 @@ pub fn bench_extra(c: &mut Career, clan: &str, keep: &str) {
 }
 
 pub fn five<'a>(c: &'a Career, clan: &str) -> Vec<&'a super::save::Player> {
-    let of = |bench: bool| c.players.iter().filter(move |p| p.clan == clan && p.bench == bench);
+    // (a banned player sits the season out, in whatever clan he's in: accuse.rs)
+    let of = |bench: bool| c.players.iter().filter(move |p| p.clan == clan && p.bench == bench && !super::accuse::banned(p));
     of(false).chain(of(true)).take(5).collect()
 }
 

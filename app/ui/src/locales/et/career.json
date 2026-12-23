@@ -3873,6 +3873,7 @@
     "bench": "Pink",
     "benchEmpty": "Tühi. Keegi pole soojas.",
     "benchLine": "{{pos}}, {{form}}",
+    "banned": "Bännitud {{season}} lõpuni (cheatimissüüdistus)",
     "form": {
       "hot": "tulises hoos",
       "steady": "stabiilne",

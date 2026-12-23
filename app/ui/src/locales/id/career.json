@@ -3824,6 +3824,7 @@
     "bench": "Cadangan",
     "benchEmpty": "Kosong. Tidak ada yang lagi pemanasan.",
     "benchLine": "{{pos}}, {{form}}",
+    "banned": "Di-ban sampai akhir {{season}} (tuduhan cheat)",
     "form": {
       "hot": "lagi panas",
       "steady": "stabil",

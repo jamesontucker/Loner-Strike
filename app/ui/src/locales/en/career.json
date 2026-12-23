@@ -3853,6 +3853,7 @@
     "bench": "Bench",
     "benchEmpty": "Empty. Nobody is warm.",
     "benchLine": "{{pos}}, {{form}}",
+    "banned": "Banned for the rest of {{season}} (cheating claim)",
     "form": {
       "hot": "on fire",
       "steady": "steady",

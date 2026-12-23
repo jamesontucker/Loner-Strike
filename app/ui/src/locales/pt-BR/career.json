@@ -3922,6 +3922,7 @@
     "bench": "Banco",
     "benchEmpty": "Vazio. Ninguém aquecendo.",
     "benchLine": "{{pos}}, {{form}}",
+    "banned": "Banido pelo resto de {{season}} (acusação de cheat)",
     "form": {
       "hot": "pegando fogo",
       "steady": "estável",

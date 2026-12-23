@@ -3874,6 +3874,7 @@
     "bench": "Bänken",
     "benchEmpty": "Tom. Ingen värmer upp.",
     "benchLine": "{{pos}}, {{form}}",
+    "banned": "Bannad resten av {{season}} (fuskanklagelse)",
     "form": {
       "hot": "het",
       "steady": "stabil",

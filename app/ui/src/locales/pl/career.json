@@ -3971,6 +3971,7 @@
     "bench": "Ławka",
     "benchEmpty": "Pusto. Nikt się nie rozgrzewa.",
     "benchLine": "{{pos}}, {{form}}",
+    "banned": "Ban do końca sezonu {{season}} (oskarżenie o cheaty)",
     "form": {
       "hot": "na fali",
       "steady": "stabilnie",

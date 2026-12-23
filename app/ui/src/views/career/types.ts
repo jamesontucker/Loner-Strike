@@ -33,6 +33,8 @@ export type Player = {
   g?: "f" | "m";
   /** left your clan (people.rs, kick.rs), or back for revenge in another clan (kick.rs) */
   left?: { season: string; year: number; why: string };
+  /** banned by a cheating claim's guilty verdict for the rest of that season (accuse.rs; an older save's true: this season) */
+  banned?: { season: string; year: number } | boolean;
   grudge?: { clan: string; site: number | null; season: string; year: number };
   /** how much he talks on the voice chat on Career nights (night.rs player_mic): set on his card (micSet) or worked out from him */
   micHabit?: "loves" | "sometimes" | "rarely" | "never";

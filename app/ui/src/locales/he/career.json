@@ -3922,6 +3922,7 @@
     "bench": "ספסל",
     "benchEmpty": "ריק. אף אחד לא מתחמם.",
     "benchLine": "{{pos}}, {{form}}",
+    "banned": "באן עד סוף {{season}} (טענה לצ'יטים)",
     "form": {
       "hot": "בפורמה",
       "steady": "יציב",

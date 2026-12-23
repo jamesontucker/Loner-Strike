@@ -3873,6 +3873,7 @@
     "bench": "Bank",
     "benchEmpty": "Leer. Keiner wärmt sich auf.",
     "benchLine": "{{pos}}, {{form}}",
+    "banned": "Gebannt für den Rest von {{season}} (Cheat-Vorwurf)",
     "form": {
       "hot": "läuft heiß",
       "steady": "stabil",

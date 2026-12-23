@@ -3825,6 +3825,7 @@
     "bench": "Simpanan",
     "benchEmpty": "Kosong. Tiada siapa panaskan bangku.",
     "benchLine": "{{pos}}, {{form}}",
+    "banned": "Ban sehingga habis {{season}} (tuduhan cheat)",
     "form": {
       "hot": "panas",
       "steady": "stabil",

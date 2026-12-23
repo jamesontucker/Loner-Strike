@@ -459,6 +459,7 @@
     "seasonOn": "La saison n'est pas encore finie.",
     "simBusy": "Les bots jouent une soirée en ce moment. Arrête-les d'abord, ou attends le résultat.",
     "simNoFiles": "Impossible de constituer les compositions du match.",
+    "swapBanned": "{{name}} est banni pour le reste de la saison après l'accusation de triche, et pourra rejouer la saison prochaine.",
     "swapBench": "Les deux sont sur le banc. Choisis un des cinq.",
     "swapCoach": "Tu coaches ce clan : tu n'as pas de poste à échanger.",
     "swapSame": "Choisis deux personnes différentes à échanger.",

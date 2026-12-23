@@ -459,6 +459,7 @@
     "seasonOn": "Kausi ei ole vielä ohi.",
     "simBusy": "Botit pelaavat iltaa juuri nyt. Pysäytä ne ensin tai odota tulosta.",
     "simNoFiles": "Ottelun kokoonpanoja ei saatu koottua.",
+    "swapBanned": "{{name}} on huijaussyytöksen jälkeen bännissä kauden loppuun ja voi pelata taas ensi kaudella.",
     "swapBench": "Molemmat ovat vaihtopenkillä. Valitse joku viisikosta.",
     "swapCoach": "Valmennat tätä klaania: sinulla ei ole pelipaikkaa vaihdettavaksi.",
     "swapSame": "Valitse kaksi eri henkilöä, jotka vaihtavat paikkaa.",

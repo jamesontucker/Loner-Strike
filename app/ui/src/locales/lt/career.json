@@ -3922,6 +3922,7 @@
     "bench": "Atsarginiai",
     "benchEmpty": "Tuščia. Niekas nesišildo.",
     "benchLine": "{{pos}}, {{form}}",
+    "banned": "Banas iki {{season}} pabaigos (kaltinimas čitinimu)",
     "form": {
       "hot": "pagavo ritmą",
       "steady": "stabiliai",

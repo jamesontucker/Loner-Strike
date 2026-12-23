@@ -3923,6 +3923,7 @@
     "bench": "Rezervă",
     "benchEmpty": "Goală. Nu se încălzește nimeni.",
     "benchLine": "{{pos}}, {{form}}",
+    "banned": "Ban până la sfârșitul {{season}} (acuzație de trișat)",
     "form": {
       "hot": "în formă",
       "steady": "constant",

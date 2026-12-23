@@ -3874,6 +3874,7 @@
     "bench": "Panchina",
     "benchEmpty": "Vuota. Nessuno si sta scaldando.",
     "benchLine": "{{pos}}, {{form}}",
+    "banned": "Bannato per il resto di {{season}} (accusa di cheat)",
     "form": {
       "hot": "on fire",
       "steady": "costante",

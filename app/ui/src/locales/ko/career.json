@@ -3824,6 +3824,7 @@
     "bench": "후보",
     "benchEmpty": "비어 있어요. 몸 푸는 사람이 없어요.",
     "benchLine": "{{pos}}, {{form}}",
+    "banned": "{{season}} 끝까지 출전 정지(핵 의혹)",
     "form": {
       "hot": "절정",
       "steady": "안정",

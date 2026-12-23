@@ -3873,6 +3873,7 @@
     "bench": "Bank",
     "benchEmpty": "Leeg. Niemand loopt warm.",
     "benchLine": "{{pos}}, {{form}}",
+    "banned": "Verbannen voor de rest van {{season}} (cheatbeschuldiging)",
     "form": {
       "hot": "on fire",
       "steady": "stabiel",

@@ -3874,6 +3874,7 @@
     "bench": "Banc",
     "benchEmpty": "Vide. Personne ne s'échauffe.",
     "benchLine": "{{pos}}, {{form}}",
+    "banned": "Banni pour le reste de {{season}} (accusation de triche)",
     "form": {
       "hot": "en feu",
       "steady": "régulier",
