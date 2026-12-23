@@ -49,3 +49,7 @@ build/linux-vk/
 build/linux-tts/
 # ls-tts's own build (qwentts.cpp is fetched into its target folder)
 app/tts-agent/target/
+
+# Agent work notes stay local, never in the public repo
+HANDOVER-*.md
+UX4-*.md
