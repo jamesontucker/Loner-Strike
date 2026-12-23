@@ -1216,11 +1216,11 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   </ul>
   <h2 id="bot-friends">Bot friends</h2>
   <ul>
-    <li>Add a bot from <b>Who was in your last game</b> on Play, make one in <a href="#bot-people">Bot people</a> › <b>Bot friends</b>, or say <code>/friend name</code> in a game. Up to 32 friends.</li>
-    <li>Play's <b>Bot friends</b> row brings up to 8 of them to a game: with you, against you, or at random. <b>Always bring</b> keeps one coming.</li>
-    <li>Friends play at their own level, no better than anyone else with the same skill.</li>
+    <li>Add one from <b>Who was in your last game</b> on Play, in <a href="#bot-people">Bot people</a> › <b>Bot friends</b>, or with <code>/friend name</code> in a game. Up to 32.</li>
+    <li>Play's <b>Bot friends</b> row brings up to 8 to a game: with you, against you, or at random. <b>Always bring</b> keeps one coming.</li>
+    <li>Friends play no better than other bots of the same skill.</li>
     <li>Too many teamkills or insults, and a bot unfriends you.</li>
-    <li>In <a href="#career-recruit">Career</a>, bot friends can come to tryouts, or stand in for a night as a ringer.</li>
+    <li>In <a href="#career-recruit">Career</a> they can come to tryouts, or stand in for a night as a ringer.</li>
   </ul>
 </section>
 
@@ -2700,7 +2700,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   </ol>
   <p>Camp, sniper, button, jump and crouch marks come over. The paths don't: Loner-Strike's bots find their own way with the nav.</p>
   <h2 id="hints-servers" data-short="On your servers">On your servers</h2>
-  <p>Hints are saved beside the map (<code>maps/&lt;map&gt;.lsh</code>). <b>Send to my servers</b> takes them along, and so does a map you <a href="#publishing">publish</a>.</p>
+  <p>Hints live beside the map (<code>maps/&lt;map&gt;.lsh</code>) and go along with <b>Send to my servers</b> and with a map you <a href="#publishing">publish</a>.</p>
 </section>
 
 <section class="topic" id="nav-fixer" data-group="Create: maps">
@@ -2820,10 +2820,10 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   </ul>
   <h2 id="tactics-where">Where plans live</h2>
   <ul>
-    <li>Plans are kept with the map: they're in backups and go along when you copy the map to a server.</li>
-    <li>When you publish a map, you can include your plans. Plans that came with someone else's map wait until you add them.</li>
-    <li>Bots need the map's nav to follow plans (the <a href="#map-doctor">Map doctor</a> makes one). A stop they can't reach is moved to the nearest spot they can, or skipped, and the page marks it.</li>
-    <li>Stops are named by the nav's places; on a map without them, name places in <a href="#callouts">Callouts</a>.</li>
+    <li>Plans are kept with the map: in backups, and copied with it to a server.</li>
+    <li>A map you publish can include them. Plans that came with someone else's map wait until you add them.</li>
+    <li>Bots need the map's nav to follow plans (the <a href="#map-doctor">Map doctor</a> makes one). An unreachable stop moves to the nearest spot they can reach, or is skipped; the page marks it.</li>
+    <li>Stops take the nav's place names; on a map without them, name places in <a href="#callouts">Callouts</a>.</li>
   </ul>
 </section>
 
@@ -4591,24 +4591,24 @@ lsctl logs        the last 100 console lines</code></pre>
 
   <h2 id="specs-where" data-short="Where each one runs">Graphics cards, and where each feature runs</h2>
   <ul>
-    <li><b>NVIDIA</b> cards (Vulkan): measured, on an RTX 2080 Ti.</li>
-    <li><b>AMD and Intel</b> graphics cards (Vulkan): they use the same builds, so they should work the same way, but their speed isn't measured yet. Graphics built into the processor aren't used for AI Conversation or speech; the processor builds run instead.</li>
-    <li><b>Apple</b> M chips: order understanding, AI Conversation and live voice lines use the chip's graphics (Metal); speech to text runs on its processor.</li>
-    <li><b>On Linux</b>: AI Conversation isn't in the app yet (bots use their written lines), but a Linux server runs it on its processor. Order understanding and speech use a graphics card where they can. Talking to the bots in your own game needs the Windows or Mac app; on Linux, use a dedicated server.</li>
-    <li>Graphics card memory is shared. Live voice lines come first (they can't run on the processor), then order understanding, then speech, then AI Conversation. Whatever doesn't fit runs on the processor.</li>
+    <li><b>NVIDIA</b> (Vulkan): measured on an RTX 2080 Ti.</li>
+    <li><b>AMD and Intel</b> cards (Vulkan): same builds, so they should work the same; speed not measured yet. Graphics built into the processor aren't used for AI Conversation or speech: the processor builds run instead.</li>
+    <li><b>Apple</b> M chips: order understanding, AI Conversation and live voice lines use the chip's graphics (Metal); speech to text uses its processor.</li>
+    <li><b>Linux</b>: AI Conversation isn't in the app yet (bots use written lines), but a Linux server runs it on its processor. Order understanding and speech use a graphics card where they can. Talking to the bots in your own game needs the Windows or Mac app; on Linux, use a dedicated server.</li>
+    <li>Graphics memory is shared, in this order: live voice lines (they can't run on the processor), order understanding, speech, AI Conversation. What doesn't fit runs on the processor.</li>
   </ul>
-  <p>Measured times, for the curious:</p>
+  <p>Measured times:</p>
   <div class="table"><table>
     <thead><tr><th>Feature</th><th>Graphics</th><th>Processor</th></tr></thead>
     <tbody>
-      <tr><td>Order understanding</td><td>35 ms (small), 40 ms (big) on the RTX 2080 Ti</td><td>0.3 to 0.5 s (small) or 0.6 to 1.3 s (big) on two threads</td></tr>
+      <tr><td>Order understanding</td><td>35 ms small, 40 ms big (RTX 2080 Ti)</td><td>0.3 to 0.5 s small, 0.6 to 1.3 s big (two threads)</td></tr>
       <tr><td>AI Conversation Light</td><td>About 0.1 s on an M3 Max</td><td>About 1.1 s on the 3950X</td></tr>
-      <tr><td>Live voice lines</td><td>0.5 s a line on the RTX 2080 Ti or an M3 Max</td><td>About 5 s a line on the 3950X</td></tr>
+      <tr><td>Live voice lines</td><td>0.5 s a line (RTX 2080 Ti or M3 Max)</td><td>About 5 s a line on the 3950X</td></tr>
       <tr><td>Speech, Base</td><td>–</td><td>0.25 / 0.4 / 0.7 s a line on 8 / 4 / 2 threads</td></tr>
       <tr><td>Speech, Small</td><td>–</td><td>0.7 / 1.2 / 2.1 s a line on 8 / 4 / 2 threads</td></tr>
     </tbody>
   </table></div>
-  <p>On Windows, the app puts the Visual C++ runtime that the AI needs next to it, so an older one on your PC doesn't stop it from starting.</p>
+  <p>On Windows, the app ships the Visual C++ runtime the AI needs next to itself, so an older one on your PC can't stop it starting.</p>
 </section>
 
 <!-- ============ Reference ============ -->
