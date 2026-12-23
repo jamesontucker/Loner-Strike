@@ -840,6 +840,30 @@ whole files 10x with logging + the play set with traces running.
   - Left to watch: Cpu q_cool decided reply "cool as ever" but the stand-in recorded no answer; Mg s_q_tips "no line" with the team alive (gm_botchat's random no-line choice; r23 threaded it). Both in the morning list, not blocking.
 - Install: track A R25AEND 07:49, track B green (career-hint fix 8629dba92), winfix green, game closed, install-c13-v15 -Check "ready: tester running=True outdated=[]". do-install-r65b started 08:08 (task install-r65b).
 
+## 2026-12-22 evening: 2.0 FINAL build (owner: "start the final build now, keep everything in"), rolling pin final-r66
+- Pinned on feat14 (local branch final-r66, nothing pushed to the app repo):
+  - merges: linuxesc 81caddd64 (03f538c9b), vpslinux 3e0362f1a (8318a326d), careerfix e4189d11b (148306797), i18n-200 ec512d5ef (875552f23), radio-200 a5248f708 (99ba7b175).
+  - 55c49d961: the send-back note waits until an update has ended. put_in writes OWED before the files go over, so the note showed during the live adopt's unpack.
+  - 81b2582a7: brain pin ls31zq.
+- Brain ls31zq = ReGameDLL a2c16547 (ls31 a27b751b + bot_ls_ze_zombie_ladder_pass), 5.30.0.2660-dev.
+  - mp.dll f820a5e0...: MSBuild Rebuild in F:\ls-dev\rg120n3, 0 errors.
+  - cs.so 38e83591...: bench ~/int120-c13/bldso31zq.sh, glibc_test rc 0, no new undefined symbols vs ls31.
+  - Zip regamedll-bin-5.30.0.814-ls31zq.zip e9675737...: the local copy, the GitHub release asset and dl.lonerstrike.com match.
+  - Owner OK'd the tag + release. Only the tag 5.30.0.814-ls31zq was pushed; the release is not marked latest. Files: ~/loner-strike-bench/brain-ls31zq/.
+- Jurassic nav 10498d7d / lsv cca645c1 is live in the nav pack (list 81904f8fea52).
+  - The owner ran r2-navs.sh himself, because auto mode blocked mine. Dry run: 3 up, 302 unchanged, 0 deletes. All three files checked back over HTTPS.
+  - replaces += 235439fd (old live) and 37421df9 (the owner's hand-installed copy). Upload folder: ~/loner-strike-sim/navpack-jurassic-upload-20261222.
+- PC trees (wt-120lf, wt-r65b LF; inst-c13/src, rel21/src CRLF) were synced by blob check: 3290 + 60 files, 0 differ.
+- Runs, all from F:\ls-dev\c13:
+  - inst26.cmd: package to pkg26.
+  - rel21n -Pin 99ba7b175: NSIS.
+  - r26a: track A, brain F:\ls-dev\r16brain\brain-ls31zq.dll.
+  - r26g: cargo via gn26 (any slot) + BRAINPIN + sugdead + regzez.
+  - r26b: track B; tgt66 in tg66, ports 5598/8598.
+  - person26 / personh26 / personcc26: any of the 4 slots.
+  - Bench .deb: ~/int-final/build.sh.
+- Known red, for the translations agent: i18n-check placeholders, 8 keys x 44 languages. The fix is coming as one i18n-200 merge.
+
 ## 2026-12-22 morning: r65b installed
 - install-r65b 5b141ebd4 is on the owner's PC (08:08-08:20). v15 stopped at its tester-update wait: 17 updates took about 8 min against its 2x2 min wait. They finished cleanly at 08:16, and install-c13-v15-finish.ps1 (v15's steps after the update) ended INSTALLED / FINISHEND 0.
 - Install checks: app 5D909BA170A1; brain D45BEF5ACE6E in the tester, game and czero; Play and tester have nothing outdated.
