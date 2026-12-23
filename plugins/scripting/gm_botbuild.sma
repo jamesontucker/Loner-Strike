@@ -6365,22 +6365,64 @@ bool:fit_door()
 // The build's over and the door's shut: the blocks bots left in it out of it again
 clear_door()
 {
-	if (g_DoorOp[g_S] < 0 || sb_is(g_Act[g_S]) || sb_shown(g_Act[g_S]) || door_open())
+	if (g_DoorOp[g_S] < 0 || sb_is(g_Act[g_S]) || sb_shown(g_Act[g_S]) || door_walk())
 		return
+	// (walked through standing, as the builders walk in - "open" (door_open) has a crouched jump over a sill in it, and a
+	// hard door's sill that didn't get to its spot, left in the gap with no way over it shown, kept all 8 of aztec's
+	// builders out (2 rounds of 10). The bots' blocks and nobody's: a person's stays where they put it)
 	new out
-	for (new b = 0; b < g_BN && !door_open(); b++)
+	for (new b = 0; b < g_BN && !door_walk(); b++)
 	{
-		if (g_BState[b] != B_PLACED || !in_doorway(b))
+		if (!pev_valid(g_BEnt[b]) || !in_doorway(b))
 			continue
 		new who = pev(g_BEnt[b], pev_iuser1)
-		if (who < 1 || who > MaxClients || !is_user_connected(who) || !is_user_bot(who))
+		if (who >= 1 && who <= MaxClients && is_user_connected(who) && !is_user_bot(who))
 			continue
 		engfunc(EngFunc_SetOrigin, g_BEnt[b], g_BHome[b])
 		set_pev(g_BEnt[b], pev_iuser1, 0)
 		g_BState[b] = B_BAD
 		out++
 	}
-	log_amx("[botbuild] base %d's door was shut: %d block(s) taken out of it, %s", g_Act[g_S], out, door_open() ? "open now" : "still shut")
+	log_amx("[botbuild] base %d's door was shut: %d block(s) taken out of it, %s", g_Act[g_S], out, door_walk() ? "open now" : door_open() ? "a crouched jump still" : "still shut")
+}
+
+// Whether the door's gap is walked through standing, a step up at most (door_open: crouched, a jump too)
+bool:door_walk()
+{
+	new o = g_DoorOp[g_S]
+	if (o < 0)
+		return false
+	new Float:p[3], Float:q[3], Float:a[3], Float:b[3], Float:mid = door_mid(), Float:f
+	op_point(o, mid, -48.0, p)
+	p[2] += 40.0
+	vec_copy(p, q)
+	q[2] -= 100.0
+	if (!sf_hull(p, q, f, HULL_HUMAN))
+		return false
+	p[2] -= 100.0 * f
+	for (new Float:across = -32.0; across <= 48.0; across += 16.0)
+	{
+		op_point(o, mid, across, q)
+		vec_copy(p, a)
+		vec_copy(p, b)
+		b[2] += 18.0
+		if (!sf_hull(a, b, f, HULL_HUMAN))
+			return false
+		a[2] += 18.0 * f
+		b[0] = q[0]
+		b[1] = q[1]
+		b[2] = a[2]
+		if (!sf_hull(a, b, f, HULL_HUMAN) || f < 1.0)
+			return false
+		vec_copy(b, a)
+		b[2] -= 60.0
+		if (!sf_hull(a, b, f, HULL_HUMAN) || f >= 1.0)
+			return false
+		p[0] = q[0]
+		p[1] = q[1]
+		p[2] = a[2] - 60.0 * f
+	}
+	return true
 }
 
 // What the build came to, in the server log: the blocks fetched and where they went, and each
