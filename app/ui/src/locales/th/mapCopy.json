@@ -69,5 +69,25 @@
   },
   "busy": {
     "copyingMap": "กำลังคัดลอกแมพ {{map}}…"
+  },
+  "rotation": {
+    "notOnServer_other": "{{count}} แมพในรายการวนแมพนี้ไม่มีในเซิร์ฟนี้",
+    "yourGameHas": "เกมของคุณมี {{maps}}",
+    "copyThem": "คัดลอกไป",
+    "notInYourGame_other": "ไม่มีในเกมของคุณด้วย:",
+    "gameBananaPage": "หน้า GameBanana",
+    "getMaps": "โหลดแมพ",
+    "getMapsNote": "หาแมพเหล่านี้ให้เซิร์ฟนี้",
+    "added": "เพิ่มจากเกมของคุณสำหรับรายการวนแมพนี้:",
+    "remove": "เอาออก",
+    "removing": "กำลังเอาออก…",
+    "removed": "เอาออกแล้ว: {{maps}}"
+  },
+  "modeMaps": {
+    "notOnServer_other": "กำลังเล่นโหมด {{mode}} อยู่ และ {{count}} แมพของโหมดนี้ไม่มีในเซิร์ฟนี้",
+    "notOnServerBefore_other": "{{count}} แมพของโหมด {{mode}} ไม่มีในเซิร์ฟนี้",
+    "copiedWhenSwitching": "แมพจะถูกคัดลอกไปที่เซิร์ฟตอนสลับโหมด",
+    "copyAfter": "คัดลอกจากหน้า “โหมด” หลังสลับเสร็จ",
+    "rotation": "รายการวนแมพอยู่ใน “วนแมพและอื่นๆ” ›"
   }
 }

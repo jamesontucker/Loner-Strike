@@ -112,6 +112,8 @@
   "moved": "ย้ายแล้ว",
   "nameOn": "เปิด {{name}}",
   "nameOff": "ปิด {{name}}",
+  "turningOn": "กำลังเปิด {{name}}…",
+  "turningOff": "กำลังปิด {{name}}…",
   "byAuthor": "โดย {{author}}",
   "nextMapNote": "เสียงที่เปลี่ยนเริ่มในแมพถัดไป",
   "turning": {
