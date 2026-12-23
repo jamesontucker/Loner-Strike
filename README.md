@@ -17,7 +17,7 @@ One app for everything 1.6 + CZ: bots you can talk to, a clan to run through the
 ## New in 2.0
 
 - **Career:** run a clan through the 2000s scene, 2003 to 2007: seven regional leagues, weekend cups and the World Cyber Gathering. Call the shots, play under a bot caller, or coach. Up to four friends can join your clan.
-- **Talk to your bots:** orders in chat or on your mic, replies they write themselves with AI Conversation, and 545 voices of their own, from kids to grandpas, in 10 languages. It all runs on your computer.
+- **Talk to your bots:** orders in chat or on your mic, replies they write themselves with AI Conversation, and 622 voices of their own, from kids to grandpas, in 14 languages. It all runs on your computer.
 - **A smarter bot brain:** bots trade and pair up, throw grenades like real teams, buy, save and retake the way 1.6 teams did, and run era playbooks from real matches on 18 classic maps.
 - **Practice:** grenade lineups, prefires, retakes, aim and executes, your own drills, and Match reviews from a coach.
 - **The overlay:** press F9 in the game for modes, maps, bots and orders.

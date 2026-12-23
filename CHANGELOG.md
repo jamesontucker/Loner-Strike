@@ -28,7 +28,7 @@ Career, bots you can talk to out loud, a much smarter bot brain, Practice, three
 - Say orders out loud in Play (Windows and Mac), in plain words
 - Orders with a time, teamwork and games: "hold B for 2 minutes", "race me" (what you can say)
 - AI Conversation: bots write their own replies, on your computer
-- Bot voices: 545 voices of every age, kids to grandpas, in 10 languages
+- Bot voices: 622 voices of every age, kids to grandpas, in 14 languages
 - Spoken answers in about 2 seconds, and live lines so a bot can say anything
 - Bots remember you, and bot friends come along to any game
 - Talk back to a bot and it keeps the conversation going, and bots talk about the mode you're playing
@@ -166,7 +166,7 @@ The full list:
 - Bots never ask for pictures, where you live, contact details, or to meet.
 
 ### Bot voices
-- Bots say some of their chat on the voice chat, each in a voice of its own: 545 invented voices of every age (99 of them kids and very old people), kids, teens, adults and the odd grandpa or grandma gamer, with native casts for German, Spanish, French, Italian, Japanese, Korean, Portuguese, Russian and Chinese. The pack comes by itself the first time you host.
+- Bots say some of their chat on the voice chat, each in a voice of its own: 622 invented voices of every age (124 of them kids and very old people), kids, teens, adults and the odd grandpa or grandma gamer, with native casts for German, Spanish, French, Italian, Japanese, Korean, Portuguese, Russian, Chinese, Latvian, Polish, Turkish and Ukrainian. Bots that chat in Latvian, Polish, Turkish or Ukrainian say their most common lines aloud and type the rest. The pack comes by itself the first time you host.
 - Every voice is invented from a written description, never copied from a real person. Each bot keeps its voice, picked by its name, man or woman, the age it says in chat, and where it's from.
 - Live lines: with a graphics card, the rest of a bot's lines are made on your computer while you play, in its own voice (Qwen3-TTS 1.7B, a 2.3 GB download). The app tests the speed first and keeps them off where they'd be too slow.
 - Talk vs type: how much bots say instead of typing (60% is like a 1.6 pub), and Men and women.
