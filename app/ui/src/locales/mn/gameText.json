@@ -27,11 +27,13 @@
     "zp5": "Sniper, Assassin, Nemesis, Survivor гэх мэт",
     "ze": "Хүмүүс зугтахаар гүйнэ, зомбинууд агнана",
     "race": "Карт, уралдааны мапууд: барианд хүрэх эсвэл тойрог, байр HUD дээр",
+    "deathrace": "deathrace_ мапуудаар уралд: хайрцаг, үхлийн хайрцаг, барианы товчинд түрүүлж хүр",
     "shero": "Түвшин ахиулж супер баатар сонго; XP хадгалагдана",
     "laststand": "Амьтдын долгионоос баазаа хамгаал",
     "br": "Лут цуглуул, хумигдах бүсэд тэсч, сүүлд үлдсэн нь бол",
     "br_duo": "Хосоор Battle Royale: унавал хамтрагч чинь босгоно",
-    "br_squads": "Дөрвөөр Battle Royale: лоббид баг бүрдүүл"
+    "br_squads": "Дөрвөөр Battle Royale: лоббид баг бүрдүүл",
+    "practice": "Дриллүүд: гранат, онилгоо, префайр, ритейк, экзекьют"
   },
   "modeNames": {
     "classic": "Сонгодог",
@@ -61,11 +63,13 @@
     "zp5": "Zombie Plague Advanced",
     "ze": "Zombie Escape",
     "race": "Уралдаан",
+    "deathrace": "Death Race",
     "shero": "SuperHero",
     "laststand": "Сүүлчийн хамгаалалт",
     "br": "Battle Royale",
     "br_duo": "Battle Royale: Хосууд",
-    "br_squads": "Battle Royale: Багууд"
+    "br_squads": "Battle Royale: Багууд",
+    "practice": "Дасгал"
   },
   "addons": {
     "hook": {

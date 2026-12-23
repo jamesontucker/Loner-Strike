@@ -27,11 +27,13 @@
     "zp5": "Sniper, Assassin, Nemesis, Survivor at iba pa",
     "ze": "Tumatakbo ang tao papunta sa escape, hinahabol sila ng zombie",
     "race": "Kart at race map: hanggang finish o lap, nasa HUD ang ayos ng pagtapos",
+    "deathrace": "Karera sa mga deathrace_ map: crate, death crate, unahan sa finish button",
     "shero": "Mag-level up at pumili ng superhero; naka-save ang XP",
     "laststand": "Ipagtanggol ang base laban sa mga wave ng creature",
     "br": "Mag-loot, takasan ang sumisikip na zone, maging huling buhay",
     "br_duo": "Battle Royale na dalawahan: pag bagsak ka, itatayo ka ng partner",
-    "br_squads": "Battle Royale na squad ng apat: magbuo ng team sa lobby"
+    "br_squads": "Battle Royale na squad ng apat: magbuo ng team sa lobby",
+    "practice": "Mga drill: granada, aim, prefire, retake, execute"
   },
   "modeNames": {
     "classic": "Klasiko",
@@ -61,11 +63,13 @@
     "zp5": "Zombie Plague Advanced",
     "ze": "Zombie Escape",
     "race": "Karera",
+    "deathrace": "Death Race",
     "shero": "SuperHero",
     "laststand": "Huling laban",
     "br": "Battle Royale",
     "br_duo": "Battle Royale: Duo",
-    "br_squads": "Battle Royale: Squad"
+    "br_squads": "Battle Royale: Squad",
+    "practice": "Practice"
   },
   "addons": {
     "hook": {

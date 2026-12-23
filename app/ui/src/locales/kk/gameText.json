@@ -27,11 +27,13 @@
     "zp5": "Sniper, Assassin, Nemesis, Survivor және т.б.",
     "ze": "Адамдар қашуға жүгіреді, зомбилер оларды аулайды",
     "race": "Карт және жарыс карталары: мәреге не айналымдар, мәре реті HUD-та",
+    "deathrace": "deathrace_ карталарында жарыс: жәшіктер, өлім жәшіктері, мәре батырмасына бірінші жет",
     "shero": "Деңгей көтеріп, суперқаһармандар таңда; XP сақталады",
     "laststand": "Базаны тіршілік иелерінің толқындарынан қорға",
     "br": "Лут жина, тарылатын аймақтан аман шық, соңғы тірі қал",
     "br_duo": "Жұптасқан Battle Royale: құласаң, серігің тұрғызады",
-    "br_squads": "Төрт адамдық жасақтармен Battle Royale: лоббиде бірік"
+    "br_squads": "Төрт адамдық жасақтармен Battle Royale: лоббиде бірік",
+    "practice": "Жаттығулар: гранаталар, аим, префайр, ретейк, экзекьют"
   },
   "modeNames": {
     "classic": "Классика",
@@ -61,11 +63,13 @@
     "zp5": "Zombie Plague Advanced",
     "ze": "Zombie Escape",
     "race": "Жарыс",
+    "deathrace": "Death Race",
     "shero": "SuperHero",
     "laststand": "Соңғы шеп",
     "br": "Battle Royale",
     "br_duo": "Battle Royale: Дуо",
-    "br_squads": "Battle Royale: Жасақтар"
+    "br_squads": "Battle Royale: Жасақтар",
+    "practice": "Жаттығу"
   },
   "addons": {
     "hook": {

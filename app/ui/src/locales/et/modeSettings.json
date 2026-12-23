@@ -191,6 +191,16 @@
       "4": "Liialdatud"
     }
   },
+  "gm_women": {
+    "name": "Mehed ja naised",
+    "options": {
+      "0": "Ainult mehed",
+      "1": "Enamasti mehed",
+      "2": "Mõned naised",
+      "3": "Pooleks",
+      "4": "Ainult naised"
+    }
+  },
   "gm_hb_hold": {
     "name": "Botid hoiavad nurki",
     "options": {
@@ -224,6 +234,68 @@
     "options": {
       "0": "Püsimängijad ja klannisildid",
       "1": "Klassikalised CZ nimed"
+    }
+  },
+  "gm_memory": {
+    "name": "Botid mäletavad sind",
+    "options": {
+      "0": "Sees",
+      "1": "Väljas"
+    }
+  },
+  "gm_trail": {
+    "name": "Plaani rada",
+    "options": {
+      "0": "Väljas",
+      "1": "Sees"
+    }
+  },
+  "gm_botvoice_talk": {
+    "name": "Räägib või kirjutab",
+    "options": {
+      "0": "Alati kirjutab",
+      "1": "Enamasti kirjutab",
+      "2": "Vahel räägib",
+      "3": "Nagu pubis",
+      "4": "Enamasti räägib",
+      "5": "Alati räägib"
+    }
+  },
+  "gm_micspam": {
+    "name": "Mikrispämmijad",
+    "options": {
+      "0": "Väljas",
+      "1": "Sees"
+    }
+  },
+  "gm_micspam_bots": {
+    "name": "Mitu botti",
+    "options": {
+      "0": "Vähesed",
+      "1": "Mõned",
+      "2": "Paljud"
+    }
+  },
+  "gm_micspam_rate": {
+    "name": "Kui tihti nad lasevad",
+    "options": {
+      "0": "Aeg-ajalt",
+      "1": "Tihti",
+      "2": "Kogu aeg"
+    }
+  },
+  "gm_micspam_music": {
+    "name": "Muusika mikris",
+    "options": {
+      "0": "Sees",
+      "1": "Väljas"
+    }
+  },
+  "gm_micspam_sounds": {
+    "name": "Helispämm",
+    "options": {
+      "0": "Sees",
+      "1": "Väljas"
     }
   },
   "gm_churn": {
@@ -383,6 +455,13 @@
       "1": "Väljas"
     }
   },
+  "gm_voice_heard": {
+    "name": "Näita, mida hääl kuulis",
+    "options": {
+      "0": "Väljas",
+      "1": "Sees"
+    }
+  },
   "gm_botchat_obey": {
     "name": "Botid täidavad käske",
     "options": {
@@ -390,6 +469,14 @@
       "1": "Omamoodi",
       "2": "Enamasti",
       "3": "Alati"
+    }
+  },
+  "bot_ls_plans": {
+    "name": "Botid kasutavad taktikat",
+    "options": {
+      "0": "Mitte kunagi",
+      "1": "Mõnikord",
+      "2": "Alati"
     }
   },
   "gm_botlang": {
@@ -611,6 +698,36 @@
       "2": "Pikk"
     }
   },
+  "wc3_ult_delay": {
+    "name": "Ultimate'id lukus",
+    "options": {
+      "0": "Puudub",
+      "1": "5 s",
+      "2": "15 s",
+      "3": "30 s"
+    }
+  },
+  "wc3_buy_dead": {
+    "name": "Ostmine surnuna",
+    "options": {
+      "0": "Jah",
+      "1": "Ei"
+    }
+  },
+  "wc3_buy_zone": {
+    "name": "Kus esemeid osta",
+    "options": {
+      "0": "Kõikjal",
+      "1": "Ainult ostutsoonis"
+    }
+  },
+  "wc3_grenade_protection": {
+    "name": "HE-granaatide piirang",
+    "options": {
+      "0": "Väljas",
+      "1": "Üks HE raundis"
+    }
+  },
   "wc3_bot_buy_item": {
     "name": "Botid ostavad esemeid",
     "options": {
@@ -660,12 +777,91 @@
       "2": "Kaks"
     }
   },
+  "hns_hiders_grenades": {
+    "name": "Peitujate HE-granaadid",
+    "options": {
+      "0": "Puudub",
+      "1": "Üks",
+      "2": "Kaks"
+    }
+  },
+  "hns_hiders_smokegren": {
+    "name": "Peitujate suitsugranaadid",
+    "options": {
+      "0": "Puudub",
+      "1": "Üks",
+      "2": "Kaks"
+    }
+  },
+  "hns_footsteps": {
+    "name": "Hääletud sammud",
+    "options": {
+      "0": "Mitte kellelgi",
+      "1": "Peitujatel",
+      "2": "Otsijatel",
+      "3": "Kõigil"
+    }
+  },
+  "hns_noslowdown": {
+    "name": "Maandumisel ei aeglustu",
+    "options": {
+      "0": "Väljas",
+      "1": "Sees"
+    }
+  },
   "hns_semiclip": {
     "name": "Mängijatest läbikõndimine",
     "options": {
       "0": "Väljas",
       "1": "Tiimikaaslased",
       "2": "Kõik"
+    }
+  },
+  "hns_noboosting": {
+    "name": "Boostimine",
+    "options": {
+      "0": "Lubatud",
+      "1": "Mitte tiimikaaslastel",
+      "2": "Mitte kellelgi"
+    }
+  },
+  "hns_nubslash": {
+    "name": "Otsijate lõikamine",
+    "options": {
+      "0": "Pärast 3 kaotatud raundi",
+      "1": "Pärast 5 kaotatud raundi",
+      "2": "Mitte kunagi"
+    }
+  },
+  "hns_teamchange": {
+    "name": "Tiimide vahetus",
+    "options": {
+      "0": "Kui otsijad võidavad",
+      "1": "Iga 3 raundi järel",
+      "2": "Iga 5 raundi järel",
+      "3": "Iga 10 raundi järel"
+    }
+  },
+  "hns_removedoors": {
+    "name": "Kaardi uksed",
+    "options": {
+      "0": "Eemaldatud",
+      "1": "Alles"
+    }
+  },
+  "hns_removebreakables": {
+    "name": "Klaas ja ventilatsioon",
+    "options": {
+      "0": "Eemaldatud",
+      "1": "Alles"
+    }
+  },
+  "hns_lights": {
+    "name": "Kaardi valgustus",
+    "options": {
+      "0": "Tavaline",
+      "1": "Hämar",
+      "2": "Pime"
     }
   },
   "pbr_deathmatch": {
@@ -682,6 +878,58 @@
       "1": "Väljas"
     }
   },
+  "pbr_gunmode": {
+    "name": "Põhirelv",
+    "options": {
+      "0": "Vali menüüst",
+      "1": "Tappudega teenitud",
+      "2": "Juhuslik"
+    }
+  },
+  "pbr_spawnprotect": {
+    "name": "Spawnikaitse",
+    "options": {
+      "0": "Väljas",
+      "1": "3 s",
+      "2": "5 s"
+    }
+  },
+  "pbr_hegrenade": {
+    "name": "Värvigranaat",
+    "options": {
+      "0": "Jah",
+      "1": "Ei"
+    }
+  },
+  "pbr_smokegrenade": {
+    "name": "Suitsugranaat",
+    "options": {
+      "0": "Jah",
+      "1": "Ei"
+    }
+  },
+  "pbr_vendetta_enable": {
+    "name": "Vendetta",
+    "options": {
+      "0": "Sees",
+      "1": "Väljas"
+    }
+  },
+  "pbr_superlauncher_enable": {
+    "name": "Super Launcher",
+    "options": {
+      "0": "Sees",
+      "1": "Väljas"
+    }
+  },
+  "pbmoves_maxstamina": {
+    "name": "Sprindi vastupidavus",
+    "options": {
+      "0": "Lühike",
+      "1": "Tavaline",
+      "2": "Pikk"
+    }
+  },
   "kz_hook_prize": {
     "name": "Hook pärast finišit",
     "options": {
@@ -689,8 +937,71 @@
       "1": "Väljas"
     }
   },
+  "kz_checkpoints": {
+    "name": "Checkpointid",
+    "options": {
+      "0": "Lubatud",
+      "1": "Väljas (ainult pro-jooksud)"
+    }
+  },
+  "kz_pause": {
+    "name": "Paus jooksu ajal",
+    "options": {
+      "0": "Lubatud",
+      "1": "Väljas"
+    }
+  },
+  "kz_noclip_pause": {
+    "name": "Noclip pausi ajal",
+    "options": {
+      "0": "Sees",
+      "1": "Väljas"
+    }
+  },
+  "kz_hook_speed": {
+    "name": "Hooki kiirus",
+    "options": {
+      "0": "Aeglane (klassikaline)",
+      "1": "Tavaline",
+      "2": "Kiire"
+    }
+  },
+  "kz_semiclip": {
+    "name": "Ronijatest läbikõndimine",
+    "options": {
+      "0": "Sees",
+      "1": "Väljas"
+    }
+  },
+  "kz_spawn_mainmenu": {
+    "name": "Menüü spawnimisel",
+    "options": {
+      "0": "Sees",
+      "1": "Väljas"
+    }
+  },
+  "kz_other_weapons": {
+    "name": "Muud relvad",
+    "options": {
+      "0": "Lubatud",
+      "1": "Väljas"
+    }
+  },
+  "kz_show_timer": {
+    "name": "Taimeri kuva",
+    "options": {
+      "0": "Raundi taimer",
+      "1": "HUD",
+      "2": "Väljas"
+    }
+  },
   "deathrun_lifesystem": {
-    "name": "Lisaelud"
+    "name": "Lisaelud",
+    "options": {
+      "0": "Väljas",
+      "1": "Tappudega teenitud",
+      "2": "Tapud ja T võidud"
+    }
   },
   "lst_waves": {
     "name": "Lained",
@@ -710,6 +1021,14 @@
       "3": "Luupainaja"
     }
   },
+  "lst_fliers": {
+    "name": "Lendavad olendid",
+    "options": {
+      "0": "Väljas",
+      "1": "Lainetabeli järgi",
+      "2": "Varem"
+    }
+  },
   "lst_revive": {
     "name": "Elustamise aeg",
     "options": {
@@ -717,6 +1036,91 @@
       "1": "15 s",
       "2": "30 s",
       "3": "60 s"
+    }
+  },
+  "lst_prepare": {
+    "name": "Ettevalmistusaeg",
+    "options": {
+      "0": "30 s",
+      "1": "45 s",
+      "2": "60 s",
+      "3": "90 s"
+    }
+  },
+  "lst_break": {
+    "name": "Paus lainete vahel",
+    "options": {
+      "0": "10 s",
+      "1": "20 s",
+      "2": "30 s",
+      "3": "45 s"
+    }
+  },
+  "lst_wave_money": {
+    "name": "Raha laine kohta",
+    "options": {
+      "0": "$400",
+      "1": "$800",
+      "2": "$1500",
+      "3": "$2500"
+    }
+  },
+  "lst_drops": {
+    "name": "Varustuspakid",
+    "options": {
+      "0": "Väljas",
+      "1": "Iga laine",
+      "2": "Iga 2 laine järel",
+      "3": "Iga 3 laine järel"
+    }
+  },
+  "lst_shop_scale": {
+    "name": "Poe hinnad",
+    "options": {
+      "0": "Pool",
+      "1": "Tavaline",
+      "2": "1,5x",
+      "3": "Topelt"
+    }
+  },
+  "lst_alive_max": {
+    "name": "Vaenlasi korraga",
+    "options": {
+      "0": "Automaatne",
+      "1": "24",
+      "2": "48",
+      "3": "96"
+    }
+  },
+  "lst_wait_human": {
+    "name": "Ainult bottidega kaitse",
+    "options": {
+      "0": "Oota inimest",
+      "1": "Botid mängivad ikkagi"
+    }
+  },
+  "lst_he_carry": {
+    "name": "HE-granaate kaasas",
+    "options": {
+      "0": "1 (mängu oma)",
+      "1": "3",
+      "2": "5"
+    }
+  },
+  "lst_flash_carry": {
+    "name": "Pimestusgranaate kaasas",
+    "options": {
+      "0": "2 (mängu oma)",
+      "1": "3",
+      "2": "4"
+    }
+  },
+  "lst_smoke_carry": {
+    "name": "Suitsugranaate kaasas",
+    "options": {
+      "0": "1 (mängu oma)",
+      "1": "2",
+      "2": "3"
     }
   },
   "br_squad": {
@@ -750,6 +1154,77 @@
       "1": "30 s",
       "2": "40 s",
       "3": "90 s"
+    }
+  },
+  "br_zone_first_wait": {
+    "name": "Tsooni esimene ahenemine",
+    "options": {
+      "0": "30 s",
+      "1": "45 s",
+      "2": "60 s",
+      "3": "90 s"
+    }
+  },
+  "br_drops": {
+    "name": "Varustuspakid",
+    "options": {
+      "0": "Puudub",
+      "1": "1",
+      "2": "3",
+      "3": "5"
+    }
+  },
+  "br_dropin": {
+    "name": "Algus",
+    "options": {
+      "0": "Langemine taevast",
+      "1": "Maapinnal"
+    }
+  },
+  "ls_ammo_scarce": {
+    "name": "Moon",
+    "options": {
+      "0": "Napp",
+      "1": "Tavaline"
+    }
+  },
+  "ls_death_crates": {
+    "name": "Surmakastid",
+    "options": {
+      "0": "Sees",
+      "1": "Väljas"
+    }
+  },
+  "br_wait_human": {
+    "name": "Ainult bottidega mängud",
+    "options": {
+      "0": "Oota inimest",
+      "1": "Botid mängivad ikkagi"
+    }
+  },
+  "br_lobby": {
+    "name": "Salga lobby",
+    "options": {
+      "0": "Puudub",
+      "1": "15 s",
+      "2": "30 s",
+      "3": "60 s"
+    }
+  },
+  "br_bleed": {
+    "name": "Veritsemise aeg",
+    "options": {
+      "0": "Maha löömist pole",
+      "1": "30 s",
+      "2": "45 s",
+      "3": "60 s"
+    }
+  },
+  "ls_squad_ff": {
+    "name": "Salga friendly fire",
+    "options": {
+      "0": "Väljas",
+      "1": "Sees"
     }
   },
   "lst_overrun": {
@@ -807,6 +1282,27 @@
       "1": "Jah"
     }
   },
+  "deathrun_terrnfd": {
+    "name": "T ei saa kukkumiskahju",
+    "options": {
+      "0": "Sees",
+      "1": "Väljas"
+    }
+  },
+  "deathrun_blockkill": {
+    "name": "Käsk kill",
+    "options": {
+      "0": "Keelatud",
+      "1": "Lubatud"
+    }
+  },
+  "deathrun_semiclip": {
+    "name": "Jooksjatest läbikõndimine",
+    "options": {
+      "0": "Sees",
+      "1": "Väljas"
+    }
+  },
   "dr_bot_traps": {
     "name": "Bot käivitab lõkse",
     "options": {
@@ -830,6 +1326,24 @@
       "2": "145 s"
     }
   },
+  "bb_prep_time": {
+    "name": "Ettevalmistusaeg",
+    "options": {
+      "0": "20 s",
+      "1": "30 s",
+      "2": "40 s",
+      "3": "60 s"
+    }
+  },
+  "bb_move_max_block": {
+    "name": "Klotse ehitaja kohta",
+    "options": {
+      "0": "15",
+      "1": "25",
+      "2": "40",
+      "3": "Piiranguta"
+    }
+  },
   "bb_bot_zombie_classes": {
     "name": "Bottide zombiklassid",
     "options": {
@@ -837,6 +1351,55 @@
       "1": "3",
       "2": "6",
       "3": "Kõik"
+    }
+  },
+  "bb_bot_damage": {
+    "name": "Bottidest ehitajate kahju",
+    "options": {
+      "0": "1x",
+      "1": "1,5x",
+      "2": "2,5x",
+      "3": "4x"
+    }
+  },
+  "gm_botbuild_per_base": {
+    "name": "Botte baasi kohta",
+    "options": {
+      "0": "Piiranguta",
+      "1": "2",
+      "2": "3",
+      "3": "4"
+    }
+  },
+  "gm_botbuild": {
+    "name": "Botid ehitavad baase",
+    "options": {
+      "0": "Sees",
+      "1": "Väljas"
+    }
+  },
+  "gm_botbuild_split": {
+    "name": "Botid jagunevad alates",
+    "options": {
+      "0": "4 botist",
+      "1": "6 botist",
+      "2": "8 botist",
+      "3": "Mitte kunagi"
+    }
+  },
+  "gm_botbuild_saved": {
+    "name": "Botid kasutavad salvestatud baase",
+    "options": {
+      "0": "Sees",
+      "1": "Väljas"
+    }
+  },
+  "bb_unlocks": {
+    "name": "Relvade ja klasside avamine",
+    "options": {
+      "0": "Klassikaline",
+      "1": "Kiirem",
+      "2": "Kõik avatud"
     }
   },
   "sj_score": {
@@ -853,6 +1416,32 @@
     "options": {
       "0": "Ei",
       "1": "Jah"
+    }
+  },
+  "sj_kick": {
+    "name": "Löögi tugevus",
+    "options": {
+      "0": "Pehme",
+      "1": "Tavaline",
+      "2": "Kõva",
+      "3": "Väga kõva"
+    }
+  },
+  "sj_reset": {
+    "name": "Lahtine pall lähtestub pärast",
+    "options": {
+      "0": "15 s",
+      "1": "30 s",
+      "2": "60 s"
+    }
+  },
+  "sj_goalsafety": {
+    "name": "Väravakaitse raadius",
+    "options": {
+      "0": "Väljas",
+      "1": "Väike",
+      "2": "Tavaline",
+      "3": "Suur"
     }
   },
   "sj_bots": {
@@ -888,11 +1477,65 @@
       "2": "3"
     }
   },
+  "sh_savexp": {
+    "name": "XP salvestamine",
+    "options": {
+      "0": "Salvestatud",
+      "1": "Ainult see kaart"
+    }
+  },
+  "sh_lvllimit": {
+    "name": "Tipptaseme kangelaste piirang",
+    "options": {
+      "0": "Väljas",
+      "1": "1 sinu tipptasemel",
+      "2": "2 sinu tipptasemel"
+    }
+  },
+  "sh_alivedrop": {
+    "name": "Kangelaste äraviskamine elusana",
+    "options": {
+      "0": "Lubatud",
+      "1": "Ainult surnuna"
+    }
+  },
+  "sh_mercyxpmode": {
+    "name": "Järelejõudmise XP",
+    "options": {
+      "0": "Ainult madalad tasemed",
+      "1": "Väljas"
+    }
+  },
+  "sh_objectivexp": {
+    "name": "Eesmärkide XP",
+    "options": {
+      "0": "Väljas",
+      "1": "8",
+      "2": "16",
+      "3": "32"
+    }
+  },
+  "sh_hsmult": {
+    "name": "Headshoti XP boonus",
+    "options": {
+      "0": "Puudub",
+      "1": "1,5x",
+      "2": "2x"
+    }
+  },
   "sh_bot_powers": {
     "name": "Botid kasutavad võimeid",
     "options": {
       "0": "Sees",
       "1": "Väljas"
+    }
+  },
+  "sh_bot_powerdelay": {
+    "name": "Bottide võimeklahvi viivitus",
+    "options": {
+      "0": "1 s",
+      "1": "3 s",
+      "2": "6 s"
     }
   },
   "gm_jb_ratio": {
@@ -1084,12 +1727,49 @@
       "2": "60 s"
     }
   },
+  "deathrace_touch_breaktype": {
+    "name": "Kastid purunevad",
+    "options": {
+      "0": "Puudutusest (kastid)",
+      "1": "Puudutusest (kõik purunevad)",
+      "2": "Ainult lasust"
+    }
+  },
+  "deathrace_reincarnation_status": {
+    "name": "Respawn surmakohas",
+    "options": {
+      "0": "Väljas",
+      "1": "Sees"
+    }
+  },
+  "deathrace_slipstream": {
+    "name": "Tuulevari",
+    "options": {
+      "0": "Väljas",
+      "1": "Sees"
+    }
+  },
+  "fn_freeze_duration": {
+    "name": "Külmutuse kestus",
+    "options": {
+      "0": "2 s",
+      "1": "4 s",
+      "2": "6 s"
+    }
+  },
+  "fn_hitself": {
+    "name": "Külmutus tabab viskajat",
+    "options": {
+      "0": "Jah",
+      "1": "Ei"
+    }
+  },
   "gm_ze_zombie_health": {
     "name": "Zombide elud",
     "options": {
       "0": "2500",
       "1": "5000",
-      "2": "10000"
+      "2": "10000 (klassikaline ZE)"
     }
   },
   "gm_ze_knockback": {
@@ -1106,6 +1786,85 @@
       "0": "1 iga 6 mängija kohta",
       "1": "1 iga 8 mängija kohta",
       "2": "1 iga 12 mängija kohta"
+    }
+  },
+  "gm_ze_zombie_speed": {
+    "name": "Zombide kiirus",
+    "options": {
+      "0": "250 (noa oma)",
+      "1": "280",
+      "2": "320 (klassikaline ZE)",
+      "3": "350"
+    }
+  },
+  "gm_ze_human_speed_bonus": {
+    "name": "Inimeste kiiruse boonus",
+    "options": {
+      "0": "Puudub",
+      "1": "+10",
+      "2": "+20 (klassikaline ZE)",
+      "3": "+30"
+    }
+  },
+  "gm_ze_first_health": {
+    "name": "Esimeste zombide elud",
+    "options": {
+      "0": "Kaks korda zombide omad",
+      "1": "15000 (klassikaline ZE)",
+      "2": "20000"
+    }
+  },
+  "gm_ze_release": {
+    "name": "Esimesed zombid paigal",
+    "options": {
+      "0": "Väljas",
+      "1": "3 s",
+      "2": "5 s",
+      "3": "10 s"
+    }
+  },
+  "gm_ze_late_zombie": {
+    "name": "Hilinejad zombideks",
+    "options": {
+      "0": "Väljas",
+      "1": "Sees"
+    }
+  },
+  "gm_ze_knockback_duck": {
+    "name": "Tõuge kükitades",
+    "options": {
+      "0": "Täielik",
+      "1": "0,5x",
+      "2": "0,25x"
+    }
+  },
+  "gm_ze_zombie_gravity": {
+    "name": "Zombide gravitatsioon",
+    "options": {
+      "0": "Tavaline",
+      "1": "0,8 (klassikaline ZE)"
+    }
+  },
+  "gm_ze_human_health": {
+    "name": "Inimeste elud",
+    "options": {
+      "0": "100",
+      "1": "200",
+      "2": "300 (klassikaline ZE)"
+    }
+  },
+  "gm_ze_buy_armor": {
+    "name": "Inimesed saavad soomust osta",
+    "options": {
+      "0": "Väljas (klassikaline ZE)",
+      "1": "Sees"
+    }
+  },
+  "ls_heal_slot": {
+    "name": "Ravivahendid pesas 5",
+    "options": {
+      "0": "Sees",
+      "1": "Väljas (ainult F ja menüü)"
     }
   },
   "amx_language": {
@@ -1236,6 +1995,14 @@
       "1": "Sees (ei liigu ega tulista)"
     }
   },
+  "bot_ls_drive": {
+    "name": "Botid juhivad sõidukeid",
+    "options": {
+      "0": "Mitte kunagi",
+      "1": "Mõnikord",
+      "2": "Alati, kui saavad"
+    }
+  },
   "mp_roundtime": {
     "name": "Raundi aeg",
     "options": {
@@ -1298,6 +2065,20 @@
       "3": "Piiranguta"
     }
   },
+  "mp_tkpunish": {
+    "name": "Teamkillide karistus",
+    "options": {
+      "0": "Väljas",
+      "1": "Sees"
+    }
+  },
+  "mp_autokick": {
+    "name": "Kicki jõudeolijad ja TK-jad",
+    "options": {
+      "0": "Sees",
+      "1": "Väljas"
+    }
+  },
   "mp_forcerespawn": {
     "name": "Respawn",
     "options": {
@@ -1314,6 +2095,28 @@
       "1": "2 s",
       "2": "3 s",
       "3": "5 s"
+    }
+  },
+  "mp_forcecamera": {
+    "name": "Surnud saavad vaadata",
+    "options": {
+      "0": "Kõiki",
+      "1": "Oma tiimi",
+      "2": "Oma tiimi, esimeses isikus"
+    }
+  },
+  "sv_alltalk": {
+    "name": "All talk",
+    "options": {
+      "0": "Väljas",
+      "1": "Sees"
+    }
+  },
+  "mp_flashlight": {
+    "name": "Taskulambid",
+    "options": {
+      "0": "Väljas",
+      "1": "Sees"
     }
   },
   "mp_timelimit": {
@@ -1334,6 +2137,14 @@
       "1": "10",
       "2": "16",
       "3": "30"
+    }
+  },
+  "mp_winlimit": {
+    "name": "Võitude limiit",
+    "options": {
+      "0": "Puudub",
+      "1": "8 võitu",
+      "2": "16 võitu"
     }
   },
   "mp_buy_anywhere": {
@@ -1407,6 +2218,20 @@
       "1": "Väljas"
     }
   },
+  "mp_ls_vehicles": {
+    "name": "Sõidukilahingud",
+    "options": {
+      "0": "Sees",
+      "1": "Väljas"
+    }
+  },
+  "gm_hostage_ai": {
+    "name": "Pantvangide käitumine",
+    "options": {
+      "0": "Condition Zero",
+      "1": "Klassikaline 1.6"
+    }
+  },
   "gg_block_objectives": {
     "name": "Pomm ja pantvangid",
     "options": {
@@ -1461,6 +2286,28 @@
     "options": {
       "0": "Jah",
       "1": "Ei"
+    }
+  },
+  "gmdm_armor": {
+    "name": "Soomus",
+    "options": {
+      "0": "Puudub",
+      "1": "Kevlar",
+      "2": "Kevlar + kiiver"
+    }
+  },
+  "gmdm_flash": {
+    "name": "Tasuta pimestusgranaat",
+    "options": {
+      "0": "Ei",
+      "1": "Jah"
+    }
+  },
+  "gmdm_smoke": {
+    "name": "Tasuta suitsugranaat",
+    "options": {
+      "0": "Ei",
+      "1": "Jah"
     }
   },
   "gg_dm": {
@@ -1519,6 +2366,13 @@
       "1": "Ei"
     }
   },
+  "gg_bots_skipnade": {
+    "name": "Botid jätavad granaaditaseme vahele",
+    "options": {
+      "0": "Ei",
+      "1": "Jah"
+    }
+  },
   "gg_kills_per_lvl": {
     "name": "Tappe relva kohta",
     "options": {
@@ -1554,6 +2408,75 @@
     "options": {
       "0": "Jah",
       "1": "Ei"
+    }
+  },
+  "gg_handicap_on": {
+    "name": "Hilinejad alustavad",
+    "options": {
+      "0": "Tasemelt 1",
+      "1": "Keskmiselt tasemelt",
+      "2": "Madalaimalt tasemelt"
+    }
+  },
+  "gg_nade_refresh": {
+    "name": "Uus granaat pärast",
+    "options": {
+      "0": "Väljas",
+      "1": "3 s",
+      "2": "5 s",
+      "3": "10 s"
+    }
+  },
+  "gg_give_armor": {
+    "name": "Soomus",
+    "options": {
+      "0": "Puudub",
+      "1": "Kevlar + kiiver"
+    }
+  },
+  "gg_awp_oneshot": {
+    "name": "AWP-l üks kuul",
+    "options": {
+      "0": "Sees",
+      "1": "Väljas"
+    }
+  },
+  "gg_triple_on": {
+    "name": "Kolmikboonus",
+    "options": {
+      "0": "Väljas",
+      "1": "Sees"
+    }
+  },
+  "gg_suicide_penalty": {
+    "name": "Enesetapp võtab taseme",
+    "options": {
+      "0": "Jah",
+      "1": "Ei"
+    }
+  },
+  "gg_map_iterations": {
+    "name": "Mänge kaardi kohta",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "3"
+    }
+  },
+  "gg_teamplay_knife_mod": {
+    "name": "Noataseme tapud",
+    "options": {
+      "0": "Kolmandik",
+      "1": "Pool",
+      "2": "Kõik"
+    }
+  },
+  "gg_teamplay_nade_mod": {
+    "name": "Granaaditaseme tapud",
+    "options": {
+      "0": "Kolmandik",
+      "1": "Pool",
+      "2": "Kõik"
     }
   },
   "zp_deathmatch": {
@@ -1646,6 +2569,171 @@
       "1": "Väljas"
     }
   },
+  "zp_knockback": {
+    "name": "Tõuge",
+    "options": {
+      "0": "Väljas",
+      "1": "Sees"
+    }
+  },
+  "zp_leap_zombies": {
+    "name": "Zombide pikk hüpe",
+    "options": {
+      "0": "Väljas",
+      "1": "Kõik zombid",
+      "2": "Esimene zombi",
+      "3": "Viimane zombi"
+    }
+  },
+  "zp_delay": {
+    "name": "Nakkus algab pärast",
+    "options": {
+      "0": "5 s",
+      "1": "10 s",
+      "2": "15 s",
+      "3": "20 s"
+    }
+  },
+  "zp_extra_items": {
+    "name": "Lisaesemed",
+    "options": {
+      "0": "Sees",
+      "1": "Väljas"
+    }
+  },
+  "zp_zombie_classes": {
+    "name": "Zombiklassid",
+    "options": {
+      "0": "Sees",
+      "1": "Väljas"
+    }
+  },
+  "zp_human_last_extrahp": {
+    "name": "Viimase inimese lisa-HP",
+    "options": {
+      "0": "Puudub",
+      "1": "+100",
+      "2": "+250",
+      "3": "+500"
+    }
+  },
+  "zp_zombie_armor": {
+    "name": "Kahju, mida zombid saavad",
+    "options": {
+      "0": "Pool",
+      "1": "75% (tavaline)",
+      "2": "Täielik"
+    }
+  },
+  "zp_human_damage_reward": {
+    "name": "Kahju moonapaki kohta",
+    "options": {
+      "0": "250",
+      "1": "500",
+      "2": "1000",
+      "3": "Väljas"
+    }
+  },
+  "zp_human_unlimited_ammo": {
+    "name": "Inimeste lõputu moon",
+    "options": {
+      "0": "Väljas",
+      "1": "Varumoon",
+      "2": "Laadimiseta"
+    }
+  },
+  "zp_remove_doors": {
+    "name": "Uste eemaldamine",
+    "options": {
+      "0": "Alles",
+      "1": "Pöörlevad uksed",
+      "2": "Kõik"
+    }
+  },
+  "zp_gamemode_delay": {
+    "name": "Nakkus algab pärast",
+    "options": {
+      "0": "10 s",
+      "1": "15 s",
+      "2": "20 s",
+      "3": "30 s"
+    }
+  },
+  "zp_respawn_delay": {
+    "name": "Respawni viivitus",
+    "options": {
+      "0": "2 s",
+      "1": "3 s",
+      "2": "5 s",
+      "3": "10 s"
+    }
+  },
+  "zp_zombie_first_hp_multiplier": {
+    "name": "Esimese zombi elud",
+    "options": {
+      "0": "Tavaline",
+      "1": "Topelt",
+      "2": "Kolmekordne"
+    }
+  },
+  "zp_leap_zombie": {
+    "name": "Zombide pikk hüpe",
+    "options": {
+      "0": "Väljas",
+      "1": "Kõik zombid",
+      "2": "Esimene zombi",
+      "3": "Viimane zombi"
+    }
+  },
+  "zp_ammop_winner": {
+    "name": "Moonapakid võidu eest",
+    "options": {
+      "0": "1",
+      "1": "3",
+      "2": "5",
+      "3": "10"
+    }
+  },
+  "zp_ammop_zombie_damaged_hp": {
+    "name": "Kahju moonapaki kohta",
+    "options": {
+      "0": "250",
+      "1": "500",
+      "2": "1000"
+    }
+  },
+  "zp_buy_custom_time": {
+    "name": "Relvamenüü aeg",
+    "options": {
+      "0": "15 s",
+      "1": "25 s",
+      "2": "60 s"
+    }
+  },
+  "zp_nvision_zombie": {
+    "name": "Zombide öönägemine",
+    "options": {
+      "0": "Ise sees",
+      "1": "Inventaris",
+      "2": "Puudub"
+    }
+  },
+  "zp_human_armor_default": {
+    "name": "Inimeste soomus",
+    "options": {
+      "0": "Puudub",
+      "1": "100",
+      "2": "200"
+    }
+  },
+  "zp_grenade_frost_duration": {
+    "name": "Külmutusgranaadi kestus",
+    "options": {
+      "0": "2 s",
+      "1": "3 s",
+      "2": "5 s"
+    }
+  },
   "gm_weapons": {
     "name": "Relvad",
     "options": {
@@ -1672,6 +2760,13 @@
     "options": {
       "0": "Tavaline",
       "1": "Surf / bhop"
+    }
+  },
+  "sv_maxvelocity": {
+    "name": "Tippkiirus",
+    "options": {
+      "0": "Tavaline",
+      "1": "Surf (3500)"
     }
   },
   "gm_infammo": {

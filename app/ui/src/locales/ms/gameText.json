@@ -27,11 +27,13 @@
     "zp5": "Sniper, Assassin, Nemesis, Survivor & banyak lagi",
     "ze": "Manusia lari ke zon escape, zombie memburu mereka",
     "race": "Map kart dan lumba: ke garisan penamat atau lap, kedudukan di HUD",
+    "deathrace": "Lumba di map deathrace_: peti, peti maut, siapa dulu tekan butang penamat",
     "shero": "Naik level dan pilih superhero; XP disimpan",
     "laststand": "Pertahankan base dari gelombang makhluk",
     "br": "Loot, bertahan dari zon yang mengecil, jadi yang terakhir hidup",
     "br_duo": "Battle Royale berdua: bila tumbang, rakan bangunkan anda",
-    "br_squads": "Battle Royale skuad berempat: bentuk pasukan di lobi"
+    "br_squads": "Battle Royale skuad berempat: bentuk pasukan di lobi",
+    "practice": "Latihan grenade, aim, prefire, retake dan execute"
   },
   "modeNames": {
     "classic": "Klasik",
@@ -61,11 +63,13 @@
     "zp5": "Zombie Plague Advanced",
     "ze": "Zombie Escape",
     "race": "Lumba",
+    "deathrace": "Death Race",
     "shero": "SuperHero",
     "laststand": "Pertahanan terakhir",
     "br": "Battle Royale",
     "br_duo": "Battle Royale: Duo",
-    "br_squads": "Battle Royale: Skuad"
+    "br_squads": "Battle Royale: Skuad",
+    "practice": "Latihan"
   },
   "addons": {
     "hook": {

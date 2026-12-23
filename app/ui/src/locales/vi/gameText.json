@@ -27,11 +27,13 @@
     "zp5": "Sniper, Assassin, Nemesis, Survivor và nhiều nữa",
     "ze": "Người chạy tới lối thoát, zombie săn đuổi",
     "race": "Map kart và map đua: về đích hoặc chạy vòng, thứ tự về đích hiện trên HUD",
+    "deathrace": "Đua trên các map deathrace_: thùng đồ, thùng tử thần, ai bấm nút đích trước thì thắng",
     "shero": "Lên cấp và chọn siêu anh hùng; lưu XP",
     "laststand": "Giữ căn cứ trước các đợt sinh vật",
     "br": "Nhặt đồ, sống sót qua vùng thu hẹp, trụ lại cuối cùng",
     "br_duo": "Battle Royale theo cặp: bị đánh gục thì đồng đội cứu dậy",
-    "br_squads": "Battle Royale tổ đội bốn người: lập đội ở phòng chờ"
+    "br_squads": "Battle Royale tổ đội bốn người: lập đội ở phòng chờ",
+    "practice": "Bài tập: lựu đạn, aim, prefire, retake, execute"
   },
   "modeNames": {
     "classic": "Cổ điển",
@@ -61,11 +63,13 @@
     "zp5": "Zombie Plague Advanced",
     "ze": "Zombie Escape",
     "race": "Đua",
+    "deathrace": "Death Race",
     "shero": "SuperHero",
     "laststand": "Tử thủ",
     "br": "Battle Royale",
     "br_duo": "Battle Royale: Đôi",
-    "br_squads": "Battle Royale: Tổ đội"
+    "br_squads": "Battle Royale: Tổ đội",
+    "practice": "Luyện tập"
   },
   "addons": {
     "hook": {

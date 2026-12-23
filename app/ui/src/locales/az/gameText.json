@@ -27,11 +27,13 @@
     "zp5": "Sniper, Assassin, Nemesis, Survivor və daha çoxu",
     "ze": "İnsanlar xilas olmağa qaçır, zombilər onları ovlayır",
     "race": "Kart və yarış xəritələri: finişə qədər və ya dövrələr, finiş sırası HUD-da",
+    "deathrace": "deathrace_ xəritələrində yarış: yeşiklər, ölüm yeşikləri, finiş düyməsinə ilk çatan qalibdir",
     "shero": "Səviyyə qaldırın, superqəhrəman seçin; XP saxlanılır",
     "laststand": "Bazanı məxluq dalğalarına qarşı qoruyun",
     "br": "Qənimət yığın, daralan zonadan sağ çıxın, axırıncı sağ qalan olun",
     "br_duo": "Cütlərlə Battle Royale: yıxılsanız, partnyorunuz qaldırır",
-    "br_squads": "Dörd nəfərlik dəstələrlə Battle Royale: lobbidə birləşin"
+    "br_squads": "Dörd nəfərlik dəstələrlə Battle Royale: lobbidə birləşin",
+    "practice": "Tapşırıqlar: qumbaralar, aim, prefire, retake, execute"
   },
   "modeNames": {
     "classic": "Klassik",
@@ -61,11 +63,13 @@
     "zp5": "Zombie Plague Advanced",
     "ze": "Zombie Escape",
     "race": "Yarış",
+    "deathrace": "Death Race",
     "shero": "SuperHero",
     "laststand": "Son müdafiə",
     "br": "Battle Royale",
     "br_duo": "Battle Royale: Cütlər",
-    "br_squads": "Battle Royale: Dəstələr"
+    "br_squads": "Battle Royale: Dəstələr",
+    "practice": "Məşq"
   },
   "addons": {
     "hook": {

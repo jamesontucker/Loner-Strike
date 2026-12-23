@@ -27,11 +27,13 @@
     "zp5": "Sniper, Assassin, Nemesis, Survivor a ďalšie",
     "ze": "Ľudia utekajú k úniku, zombie ich lovia",
     "race": "Motokárové a pretekárske mapy: do cieľa alebo na kolá, poradie v HUD",
+    "deathrace": "Preteky na mapách deathrace_: debny, smrtiace debny, kto prvý stlačí tlačidlo v cieli",
     "shero": "Leveluj a vyber si superhrdinov; XP sa ukladá",
     "laststand": "Ubráň základňu proti vlnám tvorov",
     "br": "Lootuj, preži zmenšujúcu sa zónu, buď posledný na nohách",
     "br_duo": "Battle Royale vo dvojiciach: keď ťa zrazia, parťák ťa zdvihne",
-    "br_squads": "Battle Royale v štvorčlenných squadoch: spojte sa v lobby"
+    "br_squads": "Battle Royale v štvorčlenných squadoch: spojte sa v lobby",
+    "practice": "Cvičenia: granáty, aim, prefire, retaky, execy"
   },
   "modeNames": {
     "classic": "Klasický",
@@ -61,11 +63,13 @@
     "zp5": "Zombie Plague Advanced",
     "ze": "Zombie Escape",
     "race": "Preteky",
+    "deathrace": "Death Race",
     "shero": "SuperHero",
     "laststand": "Posledný odpor",
     "br": "Battle Royale",
     "br_duo": "Battle Royale: Dvojice",
-    "br_squads": "Battle Royale: Squady"
+    "br_squads": "Battle Royale: Squady",
+    "practice": "Tréning"
   },
   "addons": {
     "hook": {

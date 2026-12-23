@@ -27,11 +27,13 @@
     "zp5": "Sniper, Assassin, Nemesis, Survivor ve dahası",
     "ze": "İnsanlar kaçışa koşar, zombiler onları avlar",
     "race": "Kart ve yarış haritaları: bitişe ya da turlarla, varış sırası HUD'da",
+    "deathrace": "deathrace_ haritalarında yarış: sandıklar, ölüm sandıkları, bitiş düğmesine ilk basan kazanır",
     "shero": "Seviye atla, süper kahraman seç; XP kaydedilir",
     "laststand": "Üssü yaratık dalgalarına karşı savun",
     "br": "Loot topla, daralan bölgeye dayan, ayakta kalan son kişi ol",
     "br_duo": "İkili Battle Royale: yere düşünce partnerin seni kaldırır",
-    "br_squads": "4 kişilik takımlarla Battle Royale: lobide takım kurun"
+    "br_squads": "4 kişilik takımlarla Battle Royale: lobide takım kurun",
+    "practice": "Alıştırmalar: el bombaları, aim, prefire, retake, execute"
   },
   "modeNames": {
     "classic": "Klasik",
@@ -61,11 +63,13 @@
     "zp5": "Zombie Plague Advanced",
     "ze": "Zombie Escape",
     "race": "Yarış",
+    "deathrace": "Death Race",
     "shero": "SuperHero",
     "laststand": "Son Direniş",
     "br": "Battle Royale",
     "br_duo": "Battle Royale: İkili",
-    "br_squads": "Battle Royale: Takımlar"
+    "br_squads": "Battle Royale: Takımlar",
+    "practice": "Antrenman"
   },
   "addons": {
     "hook": {

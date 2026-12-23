@@ -191,6 +191,16 @@
       "4": "Melampau"
     }
   },
+  "gm_women": {
+    "name": "Lelaki dan perempuan",
+    "options": {
+      "0": "Semua lelaki",
+      "1": "Kebanyakan lelaki",
+      "2": "Sebilangan perempuan",
+      "3": "Sama banyak",
+      "4": "Semua perempuan"
+    }
+  },
   "gm_hb_hold": {
     "name": "Bot hold angle",
     "options": {
@@ -224,6 +234,68 @@
     "options": {
       "0": "Pemain tetap & tag clan",
       "1": "Nama CZ klasik"
+    }
+  },
+  "gm_memory": {
+    "name": "Bot ingat anda",
+    "options": {
+      "0": "Hidup",
+      "1": "Mati"
+    }
+  },
+  "gm_trail": {
+    "name": "Jejak pelan",
+    "options": {
+      "0": "Mati",
+      "1": "Hidup"
+    }
+  },
+  "gm_botvoice_talk": {
+    "name": "Cakap atau taip",
+    "options": {
+      "0": "Sentiasa taip",
+      "1": "Kebanyakan taip",
+      "2": "Sesekali cakap",
+      "3": "Macam pub",
+      "4": "Kebanyakan cakap",
+      "5": "Sentiasa cakap"
+    }
+  },
+  "gm_micspam": {
+    "name": "Spammer mic",
+    "options": {
+      "0": "Mati",
+      "1": "Hidup"
+    }
+  },
+  "gm_micspam_bots": {
+    "name": "Berapa ramai bot",
+    "options": {
+      "0": "Jarang",
+      "1": "Sebilangan",
+      "2": "Ramai"
+    }
+  },
+  "gm_micspam_rate": {
+    "name": "Berapa kerap mereka main",
+    "options": {
+      "0": "Sekali-sekala",
+      "1": "Kerap",
+      "2": "Tanpa henti"
+    }
+  },
+  "gm_micspam_music": {
+    "name": "Muzik di mic",
+    "options": {
+      "0": "Hidup",
+      "1": "Mati"
+    }
+  },
+  "gm_micspam_sounds": {
+    "name": "Spam bunyi",
+    "options": {
+      "0": "Hidup",
+      "1": "Mati"
     }
   },
   "gm_churn": {
@@ -383,6 +455,13 @@
       "1": "Mati"
     }
   },
+  "gm_voice_heard": {
+    "name": "Tunjuk apa yang bot dengar",
+    "options": {
+      "0": "Mati",
+      "1": "Hidup"
+    }
+  },
   "gm_botchat_obey": {
     "name": "Bot ikut arahan",
     "options": {
@@ -390,6 +469,14 @@
       "1": "Ikut cara masing-masing",
       "2": "Kebanyakan masa",
       "3": "Sentiasa"
+    }
+  },
+  "bot_ls_plans": {
+    "name": "Bot guna taktik",
+    "options": {
+      "0": "Tidak pernah",
+      "1": "Kadang-kadang",
+      "2": "Sentiasa"
     }
   },
   "gm_botlang": {
@@ -611,6 +698,36 @@
       "2": "Panjang"
     }
   },
+  "wc3_ult_delay": {
+    "name": "Ultimate dikunci selama",
+    "options": {
+      "0": "Tiada",
+      "1": "5 s",
+      "2": "15 s",
+      "3": "30 s"
+    }
+  },
+  "wc3_buy_dead": {
+    "name": "Beli semasa mati",
+    "options": {
+      "0": "Ya",
+      "1": "Tidak"
+    }
+  },
+  "wc3_buy_zone": {
+    "name": "Tempat beli item",
+    "options": {
+      "0": "Di mana-mana",
+      "1": "Buy zone sahaja"
+    }
+  },
+  "wc3_grenade_protection": {
+    "name": "Had grenade HE",
+    "options": {
+      "0": "Mati",
+      "1": "Satu HE setiap round"
+    }
+  },
   "wc3_bot_buy_item": {
     "name": "Bot beli item",
     "options": {
@@ -660,12 +777,91 @@
       "2": "Dua"
     }
   },
+  "hns_hiders_grenades": {
+    "name": "Grenade HE penyorok",
+    "options": {
+      "0": "Tiada",
+      "1": "Satu",
+      "2": "Dua"
+    }
+  },
+  "hns_hiders_smokegren": {
+    "name": "Grenade smoke penyorok",
+    "options": {
+      "0": "Tiada",
+      "1": "Satu",
+      "2": "Dua"
+    }
+  },
+  "hns_footsteps": {
+    "name": "Tapak kaki senyap",
+    "options": {
+      "0": "Tiada siapa",
+      "1": "Penyorok",
+      "2": "Pencari",
+      "3": "Semua"
+    }
+  },
+  "hns_noslowdown": {
+    "name": "Tak perlahan bila mendarat",
+    "options": {
+      "0": "Mati",
+      "1": "Hidup"
+    }
+  },
   "hns_semiclip": {
     "name": "Tembus pemain",
     "options": {
       "0": "Mati",
       "1": "Rakan pasukan",
       "2": "Semua"
+    }
+  },
+  "hns_noboosting": {
+    "name": "Boosting",
+    "options": {
+      "0": "Dibenarkan",
+      "1": "Tidak atas rakan sepasukan",
+      "2": "Tidak atas sesiapa"
+    }
+  },
+  "hns_nubslash": {
+    "name": "Slash pencari",
+    "options": {
+      "0": "Selepas kalah 3 round",
+      "1": "Selepas kalah 5 round",
+      "2": "Tidak pernah"
+    }
+  },
+  "hns_teamchange": {
+    "name": "Tukar belah",
+    "options": {
+      "0": "Bila pencari menang",
+      "1": "Setiap 3 round",
+      "2": "Setiap 5 round",
+      "3": "Setiap 10 round"
+    }
+  },
+  "hns_removedoors": {
+    "name": "Pintu map",
+    "options": {
+      "0": "Dibuang",
+      "1": "Dikekalkan"
+    }
+  },
+  "hns_removebreakables": {
+    "name": "Kaca dan lubang udara",
+    "options": {
+      "0": "Dibuang",
+      "1": "Dikekalkan"
+    }
+  },
+  "hns_lights": {
+    "name": "Pencahayaan map",
+    "options": {
+      "0": "Biasa",
+      "1": "Malap",
+      "2": "Gelap"
     }
   },
   "pbr_deathmatch": {
@@ -682,6 +878,58 @@
       "1": "Mati"
     }
   },
+  "pbr_gunmode": {
+    "name": "Senjata utama",
+    "options": {
+      "0": "Pilih dari menu",
+      "1": "Dapat dengan kill",
+      "2": "Rawak"
+    }
+  },
+  "pbr_spawnprotect": {
+    "name": "Perlindungan spawn",
+    "options": {
+      "0": "Mati",
+      "1": "3 s",
+      "2": "5 s"
+    }
+  },
+  "pbr_hegrenade": {
+    "name": "Grenade cat",
+    "options": {
+      "0": "Ya",
+      "1": "Tidak"
+    }
+  },
+  "pbr_smokegrenade": {
+    "name": "Grenade smoke",
+    "options": {
+      "0": "Ya",
+      "1": "Tidak"
+    }
+  },
+  "pbr_vendetta_enable": {
+    "name": "Vendetta",
+    "options": {
+      "0": "Hidup",
+      "1": "Mati"
+    }
+  },
+  "pbr_superlauncher_enable": {
+    "name": "Super Launcher",
+    "options": {
+      "0": "Hidup",
+      "1": "Mati"
+    }
+  },
+  "pbmoves_maxstamina": {
+    "name": "Stamina pecut",
+    "options": {
+      "0": "Pendek",
+      "1": "Biasa",
+      "2": "Panjang"
+    }
+  },
   "kz_hook_prize": {
     "name": "Hook selepas tamat",
     "options": {
@@ -689,8 +937,71 @@
       "1": "Mati"
     }
   },
+  "kz_checkpoints": {
+    "name": "Checkpoint",
+    "options": {
+      "0": "Dibenarkan",
+      "1": "Mati (run pro sahaja)"
+    }
+  },
+  "kz_pause": {
+    "name": "Jeda semasa run",
+    "options": {
+      "0": "Dibenarkan",
+      "1": "Mati"
+    }
+  },
+  "kz_noclip_pause": {
+    "name": "Noclip semasa jeda",
+    "options": {
+      "0": "Hidup",
+      "1": "Mati"
+    }
+  },
+  "kz_hook_speed": {
+    "name": "Kelajuan hook",
+    "options": {
+      "0": "Perlahan (klasik)",
+      "1": "Biasa",
+      "2": "Laju"
+    }
+  },
+  "kz_semiclip": {
+    "name": "Tembus pemanjat",
+    "options": {
+      "0": "Hidup",
+      "1": "Mati"
+    }
+  },
+  "kz_spawn_mainmenu": {
+    "name": "Menu semasa spawn",
+    "options": {
+      "0": "Hidup",
+      "1": "Mati"
+    }
+  },
+  "kz_other_weapons": {
+    "name": "Senjata lain",
+    "options": {
+      "0": "Dibenarkan",
+      "1": "Mati"
+    }
+  },
+  "kz_show_timer": {
+    "name": "Paparan pemasa",
+    "options": {
+      "0": "Pemasa round",
+      "1": "HUD",
+      "2": "Mati"
+    }
+  },
   "deathrun_lifesystem": {
-    "name": "Nyawa tambahan"
+    "name": "Nyawa tambahan",
+    "options": {
+      "0": "Mati",
+      "1": "Dapat dengan kill",
+      "2": "Kill dan kemenangan T"
+    }
   },
   "lst_waves": {
     "name": "Gelombang",
@@ -710,6 +1021,14 @@
       "3": "Ngeri"
     }
   },
+  "lst_fliers": {
+    "name": "Makhluk terbang",
+    "options": {
+      "0": "Mati",
+      "1": "Ikut jadual round",
+      "2": "Lebih awal"
+    }
+  },
   "lst_revive": {
     "name": "Masa hidupkan semula",
     "options": {
@@ -717,6 +1036,91 @@
       "1": "15 s",
       "2": "30 s",
       "3": "60 s"
+    }
+  },
+  "lst_prepare": {
+    "name": "Masa persediaan",
+    "options": {
+      "0": "30 s",
+      "1": "45 s",
+      "2": "60 s",
+      "3": "90 s"
+    }
+  },
+  "lst_break": {
+    "name": "Rehat antara gelombang",
+    "options": {
+      "0": "10 s",
+      "1": "20 s",
+      "2": "30 s",
+      "3": "45 s"
+    }
+  },
+  "lst_wave_money": {
+    "name": "Duit setiap gelombang",
+    "options": {
+      "0": "$400",
+      "1": "$800",
+      "2": "$1500",
+      "3": "$2500"
+    }
+  },
+  "lst_drops": {
+    "name": "Bekalan udara",
+    "options": {
+      "0": "Mati",
+      "1": "Setiap gelombang",
+      "2": "Setiap 2 gelombang",
+      "3": "Setiap 3 gelombang"
+    }
+  },
+  "lst_shop_scale": {
+    "name": "Harga kedai",
+    "options": {
+      "0": "Separuh",
+      "1": "Biasa",
+      "2": "1.5x",
+      "3": "Ganda dua"
+    }
+  },
+  "lst_alive_max": {
+    "name": "Musuh serentak",
+    "options": {
+      "0": "Auto",
+      "1": "24",
+      "2": "48",
+      "3": "96"
+    }
+  },
+  "lst_wait_human": {
+    "name": "Bila bot sahaja",
+    "options": {
+      "0": "Tunggu pemain manusia",
+      "1": "Bot tetap main"
+    }
+  },
+  "lst_he_carry": {
+    "name": "Grenade HE dibawa",
+    "options": {
+      "0": "1 (asal game)",
+      "1": "3",
+      "2": "5"
+    }
+  },
+  "lst_flash_carry": {
+    "name": "Flashbang dibawa",
+    "options": {
+      "0": "2 (asal game)",
+      "1": "3",
+      "2": "4"
+    }
+  },
+  "lst_smoke_carry": {
+    "name": "Grenade smoke dibawa",
+    "options": {
+      "0": "1 (asal game)",
+      "1": "2",
+      "2": "3"
     }
   },
   "br_squad": {
@@ -750,6 +1154,77 @@
       "1": "30 s",
       "2": "40 s",
       "3": "90 s"
+    }
+  },
+  "br_zone_first_wait": {
+    "name": "Zon mula mengecil",
+    "options": {
+      "0": "30 s",
+      "1": "45 s",
+      "2": "60 s",
+      "3": "90 s"
+    }
+  },
+  "br_drops": {
+    "name": "Bekalan udara",
+    "options": {
+      "0": "Tiada",
+      "1": "1",
+      "2": "3",
+      "3": "5"
+    }
+  },
+  "br_dropin": {
+    "name": "Mula",
+    "options": {
+      "0": "Terjun dari langit",
+      "1": "Di tanah"
+    }
+  },
+  "ls_ammo_scarce": {
+    "name": "Peluru",
+    "options": {
+      "0": "Terhad",
+      "1": "Biasa"
+    }
+  },
+  "ls_death_crates": {
+    "name": "Peti kematian",
+    "options": {
+      "0": "Hidup",
+      "1": "Mati"
+    }
+  },
+  "br_wait_human": {
+    "name": "Game bot sahaja",
+    "options": {
+      "0": "Tunggu pemain manusia",
+      "1": "Bot tetap main"
+    }
+  },
+  "br_lobby": {
+    "name": "Lobi skuad",
+    "options": {
+      "0": "Tiada",
+      "1": "15 s",
+      "2": "30 s",
+      "3": "60 s"
+    }
+  },
+  "br_bleed": {
+    "name": "Masa sebelum mati (tumbang)",
+    "options": {
+      "0": "Tiada tumbang",
+      "1": "30 s",
+      "2": "45 s",
+      "3": "60 s"
+    }
+  },
+  "ls_squad_ff": {
+    "name": "Friendly fire skuad",
+    "options": {
+      "0": "Mati",
+      "1": "Hidup"
     }
   },
   "lst_overrun": {
@@ -807,6 +1282,27 @@
       "1": "Ya"
     }
   },
+  "deathrun_terrnfd": {
+    "name": "T tiada kerosakan jatuh",
+    "options": {
+      "0": "Hidup",
+      "1": "Mati"
+    }
+  },
+  "deathrun_blockkill": {
+    "name": "Arahan kill",
+    "options": {
+      "0": "Disekat",
+      "1": "Dibenarkan"
+    }
+  },
+  "deathrun_semiclip": {
+    "name": "Tembus pelari",
+    "options": {
+      "0": "Hidup",
+      "1": "Mati"
+    }
+  },
   "dr_bot_traps": {
     "name": "Bot cetus perangkap",
     "options": {
@@ -830,6 +1326,24 @@
       "2": "145 s"
     }
   },
+  "bb_prep_time": {
+    "name": "Masa persediaan",
+    "options": {
+      "0": "20 s",
+      "1": "30 s",
+      "2": "40 s",
+      "3": "60 s"
+    }
+  },
+  "bb_move_max_block": {
+    "name": "Blok setiap builder",
+    "options": {
+      "0": "15",
+      "1": "25",
+      "2": "40",
+      "3": "Tiada had"
+    }
+  },
   "bb_bot_zombie_classes": {
     "name": "Kelas zombie bot",
     "options": {
@@ -837,6 +1351,55 @@
       "1": "3",
       "2": "6",
       "3": "Semua"
+    }
+  },
+  "bb_bot_damage": {
+    "name": "Kerosakan bot builder",
+    "options": {
+      "0": "1x",
+      "1": "1.5x",
+      "2": "2.5x",
+      "3": "4x"
+    }
+  },
+  "gm_botbuild_per_base": {
+    "name": "Bot setiap base",
+    "options": {
+      "0": "Tiada had",
+      "1": "2",
+      "2": "3",
+      "3": "4"
+    }
+  },
+  "gm_botbuild": {
+    "name": "Bot bina base",
+    "options": {
+      "0": "Hidup",
+      "1": "Mati"
+    }
+  },
+  "gm_botbuild_split": {
+    "name": "Bot berpecah pada",
+    "options": {
+      "0": "4 bot",
+      "1": "6 bot",
+      "2": "8 bot",
+      "3": "Tidak pernah"
+    }
+  },
+  "gm_botbuild_saved": {
+    "name": "Bot guna base disimpan",
+    "options": {
+      "0": "Hidup",
+      "1": "Mati"
+    }
+  },
+  "bb_unlocks": {
+    "name": "Buka senjata & kelas",
+    "options": {
+      "0": "Klasik",
+      "1": "Lebih pantas",
+      "2": "Semua terbuka"
     }
   },
   "sj_score": {
@@ -853,6 +1416,32 @@
     "options": {
       "0": "Tidak",
       "1": "Ya"
+    }
+  },
+  "sj_kick": {
+    "name": "Kuasa tendangan",
+    "options": {
+      "0": "Lembut",
+      "1": "Biasa",
+      "2": "Kuat",
+      "3": "Sangat kuat"
+    }
+  },
+  "sj_reset": {
+    "name": "Bola terbiar diset semula selepas",
+    "options": {
+      "0": "15 s",
+      "1": "30 s",
+      "2": "60 s"
+    }
+  },
+  "sj_goalsafety": {
+    "name": "Jejari kawalan gol",
+    "options": {
+      "0": "Mati",
+      "1": "Kecil",
+      "2": "Biasa",
+      "3": "Besar"
     }
   },
   "sj_bots": {
@@ -888,11 +1477,65 @@
       "2": "3"
     }
   },
+  "sh_savexp": {
+    "name": "Simpan XP",
+    "options": {
+      "0": "Disimpan",
+      "1": "Map ini sahaja"
+    }
+  },
+  "sh_lvllimit": {
+    "name": "Had hero level tertinggi",
+    "options": {
+      "0": "Mati",
+      "1": "1 pada level tertinggi anda",
+      "2": "2 pada level tertinggi anda"
+    }
+  },
+  "sh_alivedrop": {
+    "name": "Buang hero semasa hidup",
+    "options": {
+      "0": "Dibenarkan",
+      "1": "Hanya bila mati"
+    }
+  },
+  "sh_mercyxpmode": {
+    "name": "XP bantuan",
+    "options": {
+      "0": "Level rendah sahaja",
+      "1": "Mati"
+    }
+  },
+  "sh_objectivexp": {
+    "name": "XP objektif",
+    "options": {
+      "0": "Mati",
+      "1": "8",
+      "2": "16",
+      "3": "32"
+    }
+  },
+  "sh_hsmult": {
+    "name": "Bonus XP headshot",
+    "options": {
+      "0": "Tiada",
+      "1": "1.5x",
+      "2": "2x"
+    }
+  },
   "sh_bot_powers": {
     "name": "Bot guna kuasa",
     "options": {
       "0": "Hidup",
       "1": "Mati"
+    }
+  },
+  "sh_bot_powerdelay": {
+    "name": "Jeda kekunci kuasa bot",
+    "options": {
+      "0": "1 s",
+      "1": "3 s",
+      "2": "6 s"
     }
   },
   "gm_jb_ratio": {
@@ -1084,12 +1727,49 @@
       "2": "60 s"
     }
   },
+  "deathrace_touch_breaktype": {
+    "name": "Peti pecah bila",
+    "options": {
+      "0": "Disentuh (peti)",
+      "1": "Disentuh (semua yang boleh pecah)",
+      "2": "Ditembak sahaja"
+    }
+  },
+  "deathrace_reincarnation_status": {
+    "name": "Respawn di tempat mati",
+    "options": {
+      "0": "Mati",
+      "1": "Hidup"
+    }
+  },
+  "deathrace_slipstream": {
+    "name": "Slipstream",
+    "options": {
+      "0": "Mati",
+      "1": "Hidup"
+    }
+  },
+  "fn_freeze_duration": {
+    "name": "Masa beku frost",
+    "options": {
+      "0": "2 s",
+      "1": "4 s",
+      "2": "6 s"
+    }
+  },
+  "fn_hitself": {
+    "name": "Frost kena pembaling",
+    "options": {
+      "0": "Ya",
+      "1": "Tidak"
+    }
+  },
   "gm_ze_zombie_health": {
     "name": "Darah zombie",
     "options": {
       "0": "2500",
       "1": "5000",
-      "2": "10000"
+      "2": "10000 (ZE klasik)"
     }
   },
   "gm_ze_knockback": {
@@ -1106,6 +1786,85 @@
       "0": "1 setiap 6 pemain",
       "1": "1 setiap 8 pemain",
       "2": "1 setiap 12 pemain"
+    }
+  },
+  "gm_ze_zombie_speed": {
+    "name": "Kelajuan zombie",
+    "options": {
+      "0": "250 (laju pisau)",
+      "1": "280",
+      "2": "320 (ZE klasik)",
+      "3": "350"
+    }
+  },
+  "gm_ze_human_speed_bonus": {
+    "name": "Bonus kelajuan manusia",
+    "options": {
+      "0": "Tiada",
+      "1": "+10",
+      "2": "+20 (ZE klasik)",
+      "3": "+30"
+    }
+  },
+  "gm_ze_first_health": {
+    "name": "Darah zombie pertama",
+    "options": {
+      "0": "Dua kali darah zombie",
+      "1": "15000 (ZE klasik)",
+      "2": "20000"
+    }
+  },
+  "gm_ze_release": {
+    "name": "Zombie pertama ditahan",
+    "options": {
+      "0": "Mati",
+      "1": "3 s",
+      "2": "5 s",
+      "3": "10 s"
+    }
+  },
+  "gm_ze_late_zombie": {
+    "name": "Masuk lewat jadi zombie",
+    "options": {
+      "0": "Mati",
+      "1": "Hidup"
+    }
+  },
+  "gm_ze_knockback_duck": {
+    "name": "Tolakan semasa cangkung",
+    "options": {
+      "0": "Penuh",
+      "1": "0.5x",
+      "2": "0.25x"
+    }
+  },
+  "gm_ze_zombie_gravity": {
+    "name": "Graviti zombie",
+    "options": {
+      "0": "Biasa",
+      "1": "0.8 (ZE klasik)"
+    }
+  },
+  "gm_ze_human_health": {
+    "name": "Darah manusia",
+    "options": {
+      "0": "100",
+      "1": "200",
+      "2": "300 (ZE klasik)"
+    }
+  },
+  "gm_ze_buy_armor": {
+    "name": "Manusia boleh beli armor",
+    "options": {
+      "0": "Mati (ZE klasik)",
+      "1": "Hidup"
+    }
+  },
+  "ls_heal_slot": {
+    "name": "Item pulih di slot 5",
+    "options": {
+      "0": "Hidup",
+      "1": "Mati (F dan menu sahaja)"
     }
   },
   "amx_language": {
@@ -1236,6 +1995,14 @@
       "1": "Hidup (tak bergerak atau menembak)"
     }
   },
+  "bot_ls_drive": {
+    "name": "Bot pandu kenderaan",
+    "options": {
+      "0": "Tidak pernah",
+      "1": "Kadang-kadang",
+      "2": "Bila boleh"
+    }
+  },
   "mp_roundtime": {
     "name": "Masa round",
     "options": {
@@ -1298,6 +2065,20 @@
       "3": "Tiada had"
     }
   },
+  "mp_tkpunish": {
+    "name": "Hukum team kill",
+    "options": {
+      "0": "Mati",
+      "1": "Hidup"
+    }
+  },
+  "mp_autokick": {
+    "name": "Kick AFK & TK",
+    "options": {
+      "0": "Hidup",
+      "1": "Mati"
+    }
+  },
   "mp_forcerespawn": {
     "name": "Respawn",
     "options": {
@@ -1314,6 +2095,28 @@
       "1": "2 s",
       "2": "3 s",
       "3": "5 s"
+    }
+  },
+  "mp_forcecamera": {
+    "name": "Yang mati boleh tengok",
+    "options": {
+      "0": "Sesiapa",
+      "1": "Pasukan sendiri",
+      "2": "Pasukan sendiri, pandangan pertama"
+    }
+  },
+  "sv_alltalk": {
+    "name": "All talk",
+    "options": {
+      "0": "Mati",
+      "1": "Hidup"
+    }
+  },
+  "mp_flashlight": {
+    "name": "Lampu suluh",
+    "options": {
+      "0": "Mati",
+      "1": "Hidup"
     }
   },
   "mp_timelimit": {
@@ -1334,6 +2137,14 @@
       "1": "10",
       "2": "16",
       "3": "30"
+    }
+  },
+  "mp_winlimit": {
+    "name": "Had menang",
+    "options": {
+      "0": "Tiada",
+      "1": "8 menang",
+      "2": "16 menang"
     }
   },
   "mp_buy_anywhere": {
@@ -1407,6 +2218,20 @@
       "1": "Mati"
     }
   },
+  "mp_ls_vehicles": {
+    "name": "Pertarungan kenderaan",
+    "options": {
+      "0": "Hidup",
+      "1": "Mati"
+    }
+  },
+  "gm_hostage_ai": {
+    "name": "AI tebusan",
+    "options": {
+      "0": "Condition Zero",
+      "1": "Klasik 1.6"
+    }
+  },
   "gg_block_objectives": {
     "name": "Bom & tebusan",
     "options": {
@@ -1461,6 +2286,28 @@
     "options": {
       "0": "Ya",
       "1": "Tidak"
+    }
+  },
+  "gmdm_armor": {
+    "name": "Armor",
+    "options": {
+      "0": "Tiada",
+      "1": "Kevlar",
+      "2": "Kevlar + helmet"
+    }
+  },
+  "gmdm_flash": {
+    "name": "Flashbang percuma",
+    "options": {
+      "0": "Tidak",
+      "1": "Ya"
+    }
+  },
+  "gmdm_smoke": {
+    "name": "Grenade smoke percuma",
+    "options": {
+      "0": "Tidak",
+      "1": "Ya"
     }
   },
   "gg_dm": {
@@ -1519,6 +2366,13 @@
       "1": "Tidak"
     }
   },
+  "gg_bots_skipnade": {
+    "name": "Bot langkau level grenade",
+    "options": {
+      "0": "Tidak",
+      "1": "Ya"
+    }
+  },
   "gg_kills_per_lvl": {
     "name": "Kill setiap senjata",
     "options": {
@@ -1554,6 +2408,75 @@
     "options": {
       "0": "Ya",
       "1": "Tidak"
+    }
+  },
+  "gg_handicap_on": {
+    "name": "Pemain lewat mula pada",
+    "options": {
+      "0": "Level 1",
+      "1": "Level purata",
+      "2": "Level terendah"
+    }
+  },
+  "gg_nade_refresh": {
+    "name": "Grenade baharu selepas",
+    "options": {
+      "0": "Mati",
+      "1": "3 s",
+      "2": "5 s",
+      "3": "10 s"
+    }
+  },
+  "gg_give_armor": {
+    "name": "Armor",
+    "options": {
+      "0": "Tiada",
+      "1": "Kevlar + helmet"
+    }
+  },
+  "gg_awp_oneshot": {
+    "name": "AWP satu peluru",
+    "options": {
+      "0": "Hidup",
+      "1": "Mati"
+    }
+  },
+  "gg_triple_on": {
+    "name": "Bonus triple",
+    "options": {
+      "0": "Mati",
+      "1": "Hidup"
+    }
+  },
+  "gg_suicide_penalty": {
+    "name": "Bunuh diri hilang level",
+    "options": {
+      "0": "Ya",
+      "1": "Tidak"
+    }
+  },
+  "gg_map_iterations": {
+    "name": "Game setiap map",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "3"
+    }
+  },
+  "gg_teamplay_knife_mod": {
+    "name": "Kill untuk level pisau",
+    "options": {
+      "0": "Satu pertiga",
+      "1": "Separuh",
+      "2": "Semua"
+    }
+  },
+  "gg_teamplay_nade_mod": {
+    "name": "Kill untuk level grenade",
+    "options": {
+      "0": "Satu pertiga",
+      "1": "Separuh",
+      "2": "Semua"
     }
   },
   "zp_deathmatch": {
@@ -1646,6 +2569,171 @@
       "1": "Mati"
     }
   },
+  "zp_knockback": {
+    "name": "Tolakan",
+    "options": {
+      "0": "Mati",
+      "1": "Hidup"
+    }
+  },
+  "zp_leap_zombies": {
+    "name": "Lompatan zombie",
+    "options": {
+      "0": "Mati",
+      "1": "Semua zombie",
+      "2": "Zombie pertama",
+      "3": "Zombie terakhir"
+    }
+  },
+  "zp_delay": {
+    "name": "Jangkitan bermula selepas",
+    "options": {
+      "0": "5 s",
+      "1": "10 s",
+      "2": "15 s",
+      "3": "20 s"
+    }
+  },
+  "zp_extra_items": {
+    "name": "Item tambahan",
+    "options": {
+      "0": "Hidup",
+      "1": "Mati"
+    }
+  },
+  "zp_zombie_classes": {
+    "name": "Kelas zombie",
+    "options": {
+      "0": "Hidup",
+      "1": "Mati"
+    }
+  },
+  "zp_human_last_extrahp": {
+    "name": "Bonus darah manusia terakhir",
+    "options": {
+      "0": "Tiada",
+      "1": "+100",
+      "2": "+250",
+      "3": "+500"
+    }
+  },
+  "zp_zombie_armor": {
+    "name": "Kerosakan diterima zombie",
+    "options": {
+      "0": "Separuh",
+      "1": "75% (biasa)",
+      "2": "Penuh"
+    }
+  },
+  "zp_human_damage_reward": {
+    "name": "Kerosakan setiap ammo pack",
+    "options": {
+      "0": "250",
+      "1": "500",
+      "2": "1000",
+      "3": "Mati"
+    }
+  },
+  "zp_human_unlimited_ammo": {
+    "name": "Peluru tanpa had untuk manusia",
+    "options": {
+      "0": "Mati",
+      "1": "Peluru simpanan",
+      "2": "Tanpa reload"
+    }
+  },
+  "zp_remove_doors": {
+    "name": "Buang pintu",
+    "options": {
+      "0": "Kekalkan",
+      "1": "Pintu berputar",
+      "2": "Semua"
+    }
+  },
+  "zp_gamemode_delay": {
+    "name": "Jangkitan bermula selepas",
+    "options": {
+      "0": "10 s",
+      "1": "15 s",
+      "2": "20 s",
+      "3": "30 s"
+    }
+  },
+  "zp_respawn_delay": {
+    "name": "Masa tunggu respawn",
+    "options": {
+      "0": "2 s",
+      "1": "3 s",
+      "2": "5 s",
+      "3": "10 s"
+    }
+  },
+  "zp_zombie_first_hp_multiplier": {
+    "name": "Darah zombie pertama",
+    "options": {
+      "0": "Biasa",
+      "1": "Ganda dua",
+      "2": "Ganda tiga"
+    }
+  },
+  "zp_leap_zombie": {
+    "name": "Lompatan zombie",
+    "options": {
+      "0": "Mati",
+      "1": "Semua zombie",
+      "2": "Zombie pertama",
+      "3": "Zombie terakhir"
+    }
+  },
+  "zp_ammop_winner": {
+    "name": "Ammo pack untuk menang",
+    "options": {
+      "0": "1",
+      "1": "3",
+      "2": "5",
+      "3": "10"
+    }
+  },
+  "zp_ammop_zombie_damaged_hp": {
+    "name": "Kerosakan setiap ammo pack",
+    "options": {
+      "0": "250",
+      "1": "500",
+      "2": "1000"
+    }
+  },
+  "zp_buy_custom_time": {
+    "name": "Masa menu senjata",
+    "options": {
+      "0": "15 s",
+      "1": "25 s",
+      "2": "60 s"
+    }
+  },
+  "zp_nvision_zombie": {
+    "name": "Night vision zombie",
+    "options": {
+      "0": "Hidup sendiri",
+      "1": "Dalam inventori",
+      "2": "Tiada"
+    }
+  },
+  "zp_human_armor_default": {
+    "name": "Armor manusia",
+    "options": {
+      "0": "Tiada",
+      "1": "100",
+      "2": "200"
+    }
+  },
+  "zp_grenade_frost_duration": {
+    "name": "Beku grenade frost",
+    "options": {
+      "0": "2 s",
+      "1": "3 s",
+      "2": "5 s"
+    }
+  },
   "gm_weapons": {
     "name": "Senjata",
     "options": {
@@ -1672,6 +2760,13 @@
     "options": {
       "0": "Biasa",
       "1": "Surf / bhop"
+    }
+  },
+  "sv_maxvelocity": {
+    "name": "Kelajuan maksimum",
+    "options": {
+      "0": "Biasa",
+      "1": "Surf (3500)"
     }
   },
   "gm_infammo": {

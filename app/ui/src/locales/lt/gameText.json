@@ -27,11 +27,13 @@
     "zp5": "Sniper, Assassin, Nemesis, Survivor ir daugiau",
     "ze": "Žmonės bėga į išsigelbėjimą, zombiai juos medžioja",
     "race": "Kartingų ir lenktynių žemėlapiai: iki finišo arba ratai, finišo tvarka HUD",
+    "deathrace": "Lenktynės deathrace_ žemėlapiuose: dėžės, mirties dėžės, kas pirmas paspaus finišo mygtuką",
     "shero": "Kelk lygį ir rinkis superherojus; XP išsaugomas",
     "laststand": "Gink bazę nuo būtybių bangų",
     "br": "Rink lootą, išgyvenk besitraukiančią zoną, išlik iki galo",
     "br_duo": "Battle Royale poromis: partneris pakelia parmuštą",
-    "br_squads": "Battle Royale keturių būriais: susiburk lobyje"
+    "br_squads": "Battle Royale keturių būriais: susiburk lobyje",
+    "practice": "Pratimai: granatos, taiklumas, prefire, retake'ai, execute'ai"
   },
   "modeNames": {
     "classic": "Klasikinis",
@@ -61,11 +63,13 @@
     "zp5": "Zombie Plague Advanced",
     "ze": "Zombie Escape",
     "race": "Lenktynės",
+    "deathrace": "Death Race",
     "shero": "SuperHero",
     "laststand": "Paskutinė gynyba",
     "br": "Battle Royale",
     "br_duo": "Battle Royale: poros",
-    "br_squads": "Battle Royale: būriai"
+    "br_squads": "Battle Royale: būriai",
+    "practice": "Treniruotės"
   },
   "addons": {
     "hook": {

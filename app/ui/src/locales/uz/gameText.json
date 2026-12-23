@@ -27,11 +27,13 @@
     "zp5": "Sniper, Assassin, Nemesis, Survivor va boshqalar",
     "ze": "Odamlar qochishga yuguradi, zombilar ularni ovlaydi",
     "race": "Kart va poyga kartalari: marragacha yoki aylanalar, marra tartibi HUD’da",
+    "deathrace": "deathrace_ kartalarida poyga: yashiklar, o‘lim yashiklari, marra tugmasiga birinchi bo‘lib yeting",
     "shero": "Level oshiring va superqahramonlarni tanlang; XP saqlanadi",
     "laststand": "Bazani maxluqlar to‘lqinlaridan himoya qiling",
     "br": "Lut yig‘ing, torayayotgan zonadan omon qoling, oxirgi bo‘lib qoling",
     "br_duo": "Juftlikda Battle Royale: yiqilsangiz, sherigingiz turg‘izadi",
-    "br_squads": "To‘rt kishilik otryadlarda Battle Royale: lobbida jamoa tuzing"
+    "br_squads": "To‘rt kishilik otryadlarda Battle Royale: lobbida jamoa tuzing",
+    "practice": "Mashg‘ulotlar: granatalar, aim, prefire, retake, execute"
   },
   "modeNames": {
     "classic": "Klassika",
@@ -61,11 +63,13 @@
     "zp5": "Zombie Plague Advanced",
     "ze": "Zombie Escape",
     "race": "Poyga",
+    "deathrace": "Death Race",
     "shero": "SuperHero",
     "laststand": "So‘nggi marra",
     "br": "Battle Royale",
     "br_duo": "Battle Royale: Juftliklar",
-    "br_squads": "Battle Royale: Otryadlar"
+    "br_squads": "Battle Royale: Otryadlar",
+    "practice": "Mashq"
   },
   "addons": {
     "hook": {

@@ -27,11 +27,13 @@
     "zp5": "Sniper, Assassin, Nemesis, Survivor и другие",
     "ze": "Люди бегут к спасению, зомби охотятся",
     "race": "Картинг и гонки: до финиша или по кругам, места на HUD",
+    "deathrace": "Гонка по картам deathrace_: ящики, смертельные ящики, кто первым нажмёт кнопку финиша",
     "shero": "Качай уровень, бери супергероев; XP сохраняется",
     "laststand": "Держи базу против волн существ",
     "br": "Лутайся, переживи сужение зоны, останься последним",
     "br_duo": "Battle Royale парами: сбили с ног — напарник поднимет",
-    "br_squads": "Battle Royale отрядами по четыре: собирайтесь в лобби"
+    "br_squads": "Battle Royale отрядами по четыре: собирайтесь в лобби",
+    "practice": "Упражнения: гранаты, аим, префайр, ретейки, заходы"
   },
   "modeNames": {
     "classic": "Классика",
@@ -61,11 +63,13 @@
     "zp5": "Zombie Plague Advanced",
     "ze": "Zombie Escape",
     "race": "Гонки",
+    "deathrace": "Death Race",
     "shero": "SuperHero",
     "laststand": "Последний рубеж",
     "br": "Battle Royale",
     "br_duo": "Battle Royale: дуо",
-    "br_squads": "Battle Royale: отряды"
+    "br_squads": "Battle Royale: отряды",
+    "practice": "Тренировка"
   },
   "addons": {
     "hook": {

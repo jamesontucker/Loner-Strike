@@ -191,6 +191,16 @@
       "4": "Overdreven"
     }
   },
+  "gm_women": {
+    "name": "Mannen en vrouwen",
+    "options": {
+      "0": "Alleen mannen",
+      "1": "Vooral mannen",
+      "2": "Een paar vrouwen",
+      "3": "Half om half",
+      "4": "Alleen vrouwen"
+    }
+  },
   "gm_hb_hold": {
     "name": "Bots houden hoeken vast",
     "options": {
@@ -224,6 +234,68 @@
     "options": {
       "0": "Vaste spelers & clantags",
       "1": "Klassieke CZ-namen"
+    }
+  },
+  "gm_memory": {
+    "name": "Bots onthouden je",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_trail": {
+    "name": "Planspoor",
+    "options": {
+      "0": "Uit",
+      "1": "Aan"
+    }
+  },
+  "gm_botvoice_talk": {
+    "name": "Praten of typen",
+    "options": {
+      "0": "Altijd typen",
+      "1": "Vooral typen",
+      "2": "Soms praten",
+      "3": "Zoals op een pub",
+      "4": "Vooral praten",
+      "5": "Altijd praten"
+    }
+  },
+  "gm_micspam": {
+    "name": "Micspammers",
+    "options": {
+      "0": "Uit",
+      "1": "Aan"
+    }
+  },
+  "gm_micspam_bots": {
+    "name": "Hoeveel bots",
+    "options": {
+      "0": "Weinig",
+      "1": "Een paar",
+      "2": "Veel"
+    }
+  },
+  "gm_micspam_rate": {
+    "name": "Hoe vaak ze iets afspelen",
+    "options": {
+      "0": "Af en toe",
+      "1": "Vaak",
+      "2": "De hele tijd"
+    }
+  },
+  "gm_micspam_music": {
+    "name": "Muziek over de mic",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_micspam_sounds": {
+    "name": "Geluidsspam",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
     }
   },
   "gm_churn": {
@@ -383,6 +455,13 @@
       "1": "Uit"
     }
   },
+  "gm_voice_heard": {
+    "name": "Tonen wat voice hoorde",
+    "options": {
+      "0": "Uit",
+      "1": "Aan"
+    }
+  },
   "gm_botchat_obey": {
     "name": "Bots volgen bevelen",
     "options": {
@@ -390,6 +469,14 @@
       "1": "Op hun eigen manier",
       "2": "Meestal",
       "3": "Altijd"
+    }
+  },
+  "bot_ls_plans": {
+    "name": "Bots gebruiken tactieken",
+    "options": {
+      "0": "Nooit",
+      "1": "Soms",
+      "2": "Altijd"
     }
   },
   "gm_botlang": {
@@ -611,6 +698,36 @@
       "2": "Lang"
     }
   },
+  "wc3_ult_delay": {
+    "name": "Ultimates op slot voor",
+    "options": {
+      "0": "Geen",
+      "1": "5 s",
+      "2": "15 s",
+      "3": "30 s"
+    }
+  },
+  "wc3_buy_dead": {
+    "name": "Kopen als je dood bent",
+    "options": {
+      "0": "Ja",
+      "1": "Nee"
+    }
+  },
+  "wc3_buy_zone": {
+    "name": "Waar items kopen",
+    "options": {
+      "0": "Overal",
+      "1": "Alleen in de koopzone"
+    }
+  },
+  "wc3_grenade_protection": {
+    "name": "HE-granaten beperken",
+    "options": {
+      "0": "Uit",
+      "1": "Eén HE per ronde"
+    }
+  },
   "wc3_bot_buy_item": {
     "name": "Bots kopen items",
     "options": {
@@ -660,12 +777,91 @@
       "2": "Twee"
     }
   },
+  "hns_hiders_grenades": {
+    "name": "HE-granaten voor verstoppers",
+    "options": {
+      "0": "Geen",
+      "1": "Eén",
+      "2": "Twee"
+    }
+  },
+  "hns_hiders_smokegren": {
+    "name": "Smokes voor verstoppers",
+    "options": {
+      "0": "Geen",
+      "1": "Eén",
+      "2": "Twee"
+    }
+  },
+  "hns_footsteps": {
+    "name": "Stille voetstappen",
+    "options": {
+      "0": "Niemand",
+      "1": "Verstoppers",
+      "2": "Zoekers",
+      "3": "Iedereen"
+    }
+  },
+  "hns_noslowdown": {
+    "name": "Geen vertraging bij landen",
+    "options": {
+      "0": "Uit",
+      "1": "Aan"
+    }
+  },
   "hns_semiclip": {
     "name": "Door spelers lopen",
     "options": {
       "0": "Uit",
       "1": "Teamgenoten",
       "2": "Iedereen"
+    }
+  },
+  "hns_noboosting": {
+    "name": "Boosten",
+    "options": {
+      "0": "Toegestaan",
+      "1": "Niet op teamgenoten",
+      "2": "Op niemand"
+    }
+  },
+  "hns_nubslash": {
+    "name": "Messlash van zoekers",
+    "options": {
+      "0": "Na 3 verloren rondes",
+      "1": "Na 5 verloren rondes",
+      "2": "Nooit"
+    }
+  },
+  "hns_teamchange": {
+    "name": "Teams wisselen",
+    "options": {
+      "0": "Als zoekers winnen",
+      "1": "Elke 3 rondes",
+      "2": "Elke 5 rondes",
+      "3": "Elke 10 rondes"
+    }
+  },
+  "hns_removedoors": {
+    "name": "Deuren van de map",
+    "options": {
+      "0": "Verwijderd",
+      "1": "Behouden"
+    }
+  },
+  "hns_removebreakables": {
+    "name": "Glas en vents",
+    "options": {
+      "0": "Verwijderd",
+      "1": "Behouden"
+    }
+  },
+  "hns_lights": {
+    "name": "Verlichting van de map",
+    "options": {
+      "0": "Normaal",
+      "1": "Gedimd",
+      "2": "Donker"
     }
   },
   "pbr_deathmatch": {
@@ -682,6 +878,58 @@
       "1": "Uit"
     }
   },
+  "pbr_gunmode": {
+    "name": "Hoofdwapen",
+    "options": {
+      "0": "Kiezen uit een menu",
+      "1": "Verdiend met kills",
+      "2": "Willekeurig"
+    }
+  },
+  "pbr_spawnprotect": {
+    "name": "Spawnbescherming",
+    "options": {
+      "0": "Uit",
+      "1": "3 s",
+      "2": "5 s"
+    }
+  },
+  "pbr_hegrenade": {
+    "name": "Verfgranaat",
+    "options": {
+      "0": "Ja",
+      "1": "Nee"
+    }
+  },
+  "pbr_smokegrenade": {
+    "name": "Smokegranaat",
+    "options": {
+      "0": "Ja",
+      "1": "Nee"
+    }
+  },
+  "pbr_vendetta_enable": {
+    "name": "Vendetta",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "pbr_superlauncher_enable": {
+    "name": "Super Launcher",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "pbmoves_maxstamina": {
+    "name": "Sprintstamina",
+    "options": {
+      "0": "Kort",
+      "1": "Normaal",
+      "2": "Lang"
+    }
+  },
   "kz_hook_prize": {
     "name": "Hook na de finish",
     "options": {
@@ -689,8 +937,71 @@
       "1": "Uit"
     }
   },
+  "kz_checkpoints": {
+    "name": "Checkpoints",
+    "options": {
+      "0": "Toegestaan",
+      "1": "Uit (alleen pro-runs)"
+    }
+  },
+  "kz_pause": {
+    "name": "Pauze tijdens een run",
+    "options": {
+      "0": "Toegestaan",
+      "1": "Uit"
+    }
+  },
+  "kz_noclip_pause": {
+    "name": "Noclip tijdens pauze",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "kz_hook_speed": {
+    "name": "Hooksnelheid",
+    "options": {
+      "0": "Langzaam (klassiek)",
+      "1": "Normaal",
+      "2": "Snel"
+    }
+  },
+  "kz_semiclip": {
+    "name": "Door klimmers lopen",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "kz_spawn_mainmenu": {
+    "name": "Menu bij spawn",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "kz_other_weapons": {
+    "name": "Andere wapens",
+    "options": {
+      "0": "Toegestaan",
+      "1": "Uit"
+    }
+  },
+  "kz_show_timer": {
+    "name": "Timerweergave",
+    "options": {
+      "0": "Rondetimer",
+      "1": "HUD",
+      "2": "Uit"
+    }
+  },
   "deathrun_lifesystem": {
-    "name": "Extra levens"
+    "name": "Extra levens",
+    "options": {
+      "0": "Uit",
+      "1": "Verdiend met kills",
+      "2": "Kills en winst als T"
+    }
   },
   "lst_waves": {
     "name": "Golven",
@@ -710,6 +1021,14 @@
       "3": "Nachtmerrie"
     }
   },
+  "lst_fliers": {
+    "name": "Vliegende wezens",
+    "options": {
+      "0": "Uit",
+      "1": "Volgens schema",
+      "2": "Eerder"
+    }
+  },
   "lst_revive": {
     "name": "Revivetijd",
     "options": {
@@ -717,6 +1036,91 @@
       "1": "15 s",
       "2": "30 s",
       "3": "60 s"
+    }
+  },
+  "lst_prepare": {
+    "name": "Voorbereidingstijd",
+    "options": {
+      "0": "30 s",
+      "1": "45 s",
+      "2": "60 s",
+      "3": "90 s"
+    }
+  },
+  "lst_break": {
+    "name": "Pauze tussen golven",
+    "options": {
+      "0": "10 s",
+      "1": "20 s",
+      "2": "30 s",
+      "3": "45 s"
+    }
+  },
+  "lst_wave_money": {
+    "name": "Geld per golf",
+    "options": {
+      "0": "$400",
+      "1": "$800",
+      "2": "$1500",
+      "3": "$2500"
+    }
+  },
+  "lst_drops": {
+    "name": "Supply drops",
+    "options": {
+      "0": "Uit",
+      "1": "Elke golf",
+      "2": "Elke 2 golven",
+      "3": "Elke 3 golven"
+    }
+  },
+  "lst_shop_scale": {
+    "name": "Winkelprijzen",
+    "options": {
+      "0": "Half",
+      "1": "Normaal",
+      "2": "1,5x",
+      "3": "Dubbel"
+    }
+  },
+  "lst_alive_max": {
+    "name": "Vijanden tegelijk",
+    "options": {
+      "0": "Auto",
+      "1": "24",
+      "2": "48",
+      "3": "96"
+    }
+  },
+  "lst_wait_human": {
+    "name": "Spel met alleen bots",
+    "options": {
+      "0": "Wachten op een mens",
+      "1": "Bots spelen toch"
+    }
+  },
+  "lst_he_carry": {
+    "name": "Max. HE-granaten",
+    "options": {
+      "0": "1 (standaard)",
+      "1": "3",
+      "2": "5"
+    }
+  },
+  "lst_flash_carry": {
+    "name": "Max. flashbangs",
+    "options": {
+      "0": "2 (standaard)",
+      "1": "3",
+      "2": "4"
+    }
+  },
+  "lst_smoke_carry": {
+    "name": "Max. smokes",
+    "options": {
+      "0": "1 (standaard)",
+      "1": "2",
+      "2": "3"
     }
   },
   "br_squad": {
@@ -750,6 +1154,77 @@
       "1": "30 s",
       "2": "40 s",
       "3": "90 s"
+    }
+  },
+  "br_zone_first_wait": {
+    "name": "Zone krimpt voor het eerst na",
+    "options": {
+      "0": "30 s",
+      "1": "45 s",
+      "2": "60 s",
+      "3": "90 s"
+    }
+  },
+  "br_drops": {
+    "name": "Supply drops",
+    "options": {
+      "0": "Geen",
+      "1": "1",
+      "2": "3",
+      "3": "5"
+    }
+  },
+  "br_dropin": {
+    "name": "Start",
+    "options": {
+      "0": "Uit de lucht droppen",
+      "1": "Op de grond"
+    }
+  },
+  "ls_ammo_scarce": {
+    "name": "Munitie",
+    "options": {
+      "0": "Schaars",
+      "1": "Normaal"
+    }
+  },
+  "ls_death_crates": {
+    "name": "Kisten van doden",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "br_wait_human": {
+    "name": "Spel met alleen bots",
+    "options": {
+      "0": "Wachten op een mens",
+      "1": "Bots spelen toch"
+    }
+  },
+  "br_lobby": {
+    "name": "Squadlobby",
+    "options": {
+      "0": "Geen",
+      "1": "15 s",
+      "2": "30 s",
+      "3": "60 s"
+    }
+  },
+  "br_bleed": {
+    "name": "Tijd tot doodbloeden",
+    "options": {
+      "0": "Geen downs",
+      "1": "30 s",
+      "2": "45 s",
+      "3": "60 s"
+    }
+  },
+  "ls_squad_ff": {
+    "name": "Friendly fire in de squad",
+    "options": {
+      "0": "Uit",
+      "1": "Aan"
     }
   },
   "lst_overrun": {
@@ -807,6 +1282,27 @@
       "1": "Ja"
     }
   },
+  "deathrun_terrnfd": {
+    "name": "Geen valschade voor T",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "deathrun_blockkill": {
+    "name": "Kill-commando",
+    "options": {
+      "0": "Geblokkeerd",
+      "1": "Toegestaan"
+    }
+  },
+  "deathrun_semiclip": {
+    "name": "Door lopers lopen",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
   "dr_bot_traps": {
     "name": "Bot activeert vallen",
     "options": {
@@ -830,6 +1326,24 @@
       "2": "145 s"
     }
   },
+  "bb_prep_time": {
+    "name": "Voorbereidingstijd",
+    "options": {
+      "0": "20 s",
+      "1": "30 s",
+      "2": "40 s",
+      "3": "60 s"
+    }
+  },
+  "bb_move_max_block": {
+    "name": "Blokken per bouwer",
+    "options": {
+      "0": "15",
+      "1": "25",
+      "2": "40",
+      "3": "Geen limiet"
+    }
+  },
   "bb_bot_zombie_classes": {
     "name": "Zombieklassen van bots",
     "options": {
@@ -837,6 +1351,55 @@
       "1": "3",
       "2": "6",
       "3": "Alle"
+    }
+  },
+  "bb_bot_damage": {
+    "name": "Schade van botbouwers",
+    "options": {
+      "0": "1x",
+      "1": "1,5x",
+      "2": "2,5x",
+      "3": "4x"
+    }
+  },
+  "gm_botbuild_per_base": {
+    "name": "Bots per basis",
+    "options": {
+      "0": "Geen limiet",
+      "1": "2",
+      "2": "3",
+      "3": "4"
+    }
+  },
+  "gm_botbuild": {
+    "name": "Bots bouwen bases",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_botbuild_split": {
+    "name": "Bots splitsen vanaf",
+    "options": {
+      "0": "4 bots",
+      "1": "6 bots",
+      "2": "8 bots",
+      "3": "Nooit"
+    }
+  },
+  "gm_botbuild_saved": {
+    "name": "Bots gebruiken opgeslagen bases",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "bb_unlocks": {
+    "name": "Wapens & klassen vrijspelen",
+    "options": {
+      "0": "Klassiek",
+      "1": "Sneller",
+      "2": "Alles open"
     }
   },
   "sj_score": {
@@ -853,6 +1416,32 @@
     "options": {
       "0": "Nee",
       "1": "Ja"
+    }
+  },
+  "sj_kick": {
+    "name": "Trapkracht",
+    "options": {
+      "0": "Zacht",
+      "1": "Normaal",
+      "2": "Hard",
+      "3": "Heel hard"
+    }
+  },
+  "sj_reset": {
+    "name": "Losse bal reset na",
+    "options": {
+      "0": "15 s",
+      "1": "30 s",
+      "2": "60 s"
+    }
+  },
+  "sj_goalsafety": {
+    "name": "Beschermde zone bij goal",
+    "options": {
+      "0": "Uit",
+      "1": "Klein",
+      "2": "Normaal",
+      "3": "Groot"
     }
   },
   "sj_bots": {
@@ -888,11 +1477,65 @@
       "2": "3"
     }
   },
+  "sh_savexp": {
+    "name": "XP bewaren",
+    "options": {
+      "0": "Bewaard",
+      "1": "Alleen deze map"
+    }
+  },
+  "sh_lvllimit": {
+    "name": "Limiet helden op topniveau",
+    "options": {
+      "0": "Uit",
+      "1": "1 op je topniveau",
+      "2": "2 op je topniveau"
+    }
+  },
+  "sh_alivedrop": {
+    "name": "Helden droppen als je leeft",
+    "options": {
+      "0": "Toegestaan",
+      "1": "Alleen als je dood bent"
+    }
+  },
+  "sh_mercyxpmode": {
+    "name": "Inhaal-XP",
+    "options": {
+      "0": "Alleen lage levels",
+      "1": "Uit"
+    }
+  },
+  "sh_objectivexp": {
+    "name": "Objective-XP",
+    "options": {
+      "0": "Uit",
+      "1": "8",
+      "2": "16",
+      "3": "32"
+    }
+  },
+  "sh_hsmult": {
+    "name": "XP-bonus voor headshots",
+    "options": {
+      "0": "Geen",
+      "1": "1,5x",
+      "2": "2x"
+    }
+  },
   "sh_bot_powers": {
     "name": "Bots gebruiken krachten",
     "options": {
       "0": "Aan",
       "1": "Uit"
+    }
+  },
+  "sh_bot_powerdelay": {
+    "name": "Vertraging krachttoets bots",
+    "options": {
+      "0": "1 s",
+      "1": "3 s",
+      "2": "6 s"
     }
   },
   "gm_jb_ratio": {
@@ -1084,12 +1727,49 @@
       "2": "60 s"
     }
   },
+  "deathrace_touch_breaktype": {
+    "name": "Kisten breken bij",
+    "options": {
+      "0": "Aanraken (kisten)",
+      "1": "Aanraken (alles breekbaars)",
+      "2": "Alleen schoten"
+    }
+  },
+  "deathrace_reincarnation_status": {
+    "name": "Respawnen waar je stierf",
+    "options": {
+      "0": "Uit",
+      "1": "Aan"
+    }
+  },
+  "deathrace_slipstream": {
+    "name": "Slipstream",
+    "options": {
+      "0": "Uit",
+      "1": "Aan"
+    }
+  },
+  "fn_freeze_duration": {
+    "name": "Bevriestijd frostnade",
+    "options": {
+      "0": "2 s",
+      "1": "4 s",
+      "2": "6 s"
+    }
+  },
+  "fn_hitself": {
+    "name": "Frostnade raakt de gooier",
+    "options": {
+      "0": "Ja",
+      "1": "Nee"
+    }
+  },
   "gm_ze_zombie_health": {
     "name": "Health van zombies",
     "options": {
       "0": "2500",
       "1": "5000",
-      "2": "10000"
+      "2": "10000 (klassieke ZE)"
     }
   },
   "gm_ze_knockback": {
@@ -1106,6 +1786,85 @@
       "0": "1 per 6 spelers",
       "1": "1 per 8 spelers",
       "2": "1 per 12 spelers"
+    }
+  },
+  "gm_ze_zombie_speed": {
+    "name": "Snelheid van zombies",
+    "options": {
+      "0": "250 (van een mes)",
+      "1": "280",
+      "2": "320 (klassieke ZE)",
+      "3": "350"
+    }
+  },
+  "gm_ze_human_speed_bonus": {
+    "name": "Snelheidsbonus voor mensen",
+    "options": {
+      "0": "Geen",
+      "1": "+10",
+      "2": "+20 (klassieke ZE)",
+      "3": "+30"
+    }
+  },
+  "gm_ze_first_health": {
+    "name": "Health eerste zombies",
+    "options": {
+      "0": "Dubbel zoveel als zombies",
+      "1": "15000 (klassieke ZE)",
+      "2": "20000"
+    }
+  },
+  "gm_ze_release": {
+    "name": "Eerste zombies vastgehouden",
+    "options": {
+      "0": "Uit",
+      "1": "3 s",
+      "2": "5 s",
+      "3": "10 s"
+    }
+  },
+  "gm_ze_late_zombie": {
+    "name": "Late joiners als zombie",
+    "options": {
+      "0": "Uit",
+      "1": "Aan"
+    }
+  },
+  "gm_ze_knockback_duck": {
+    "name": "Knockback bij bukken",
+    "options": {
+      "0": "Volledig",
+      "1": "0,5x",
+      "2": "0,25x"
+    }
+  },
+  "gm_ze_zombie_gravity": {
+    "name": "Zwaartekracht van zombies",
+    "options": {
+      "0": "Normaal",
+      "1": "0,8 (klassieke ZE)"
+    }
+  },
+  "gm_ze_human_health": {
+    "name": "Health van mensen",
+    "options": {
+      "0": "100",
+      "1": "200",
+      "2": "300 (klassieke ZE)"
+    }
+  },
+  "gm_ze_buy_armor": {
+    "name": "Mensen kunnen armor kopen",
+    "options": {
+      "0": "Uit (klassieke ZE)",
+      "1": "Aan"
+    }
+  },
+  "ls_heal_slot": {
+    "name": "Heelitems in slot 5",
+    "options": {
+      "0": "Aan",
+      "1": "Uit (alleen F en het menu)"
     }
   },
   "amx_language": {
@@ -1236,6 +1995,14 @@
       "1": "Aan (ze bewegen en schieten niet)"
     }
   },
+  "bot_ls_drive": {
+    "name": "Bots besturen voertuigen",
+    "options": {
+      "0": "Nooit",
+      "1": "Soms",
+      "2": "Wanneer het kan"
+    }
+  },
   "mp_roundtime": {
     "name": "Rondetijd",
     "options": {
@@ -1298,6 +2065,20 @@
       "3": "Geen limiet"
     }
   },
+  "mp_tkpunish": {
+    "name": "Teamkills bestraffen",
+    "options": {
+      "0": "Uit",
+      "1": "Aan"
+    }
+  },
+  "mp_autokick": {
+    "name": "Idlers & teamkillers kicken",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
   "mp_forcerespawn": {
     "name": "Respawn",
     "options": {
@@ -1314,6 +2095,28 @@
       "1": "2 s",
       "2": "3 s",
       "3": "5 s"
+    }
+  },
+  "mp_forcecamera": {
+    "name": "Doden kijken mee bij",
+    "options": {
+      "0": "Iedereen",
+      "1": "Eigen team",
+      "2": "Eigen team, first person"
+    }
+  },
+  "sv_alltalk": {
+    "name": "Alltalk",
+    "options": {
+      "0": "Uit",
+      "1": "Aan"
+    }
+  },
+  "mp_flashlight": {
+    "name": "Zaklampen",
+    "options": {
+      "0": "Uit",
+      "1": "Aan"
     }
   },
   "mp_timelimit": {
@@ -1334,6 +2137,14 @@
       "1": "10",
       "2": "16",
       "3": "30"
+    }
+  },
+  "mp_winlimit": {
+    "name": "Winstlimiet",
+    "options": {
+      "0": "Geen",
+      "1": "8 rondes gewonnen",
+      "2": "16 rondes gewonnen"
     }
   },
   "mp_buy_anywhere": {
@@ -1407,6 +2218,20 @@
       "1": "Uit"
     }
   },
+  "mp_ls_vehicles": {
+    "name": "Gevechten met voertuigen",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gm_hostage_ai": {
+    "name": "AI van gijzelaars",
+    "options": {
+      "0": "Condition Zero",
+      "1": "Klassiek 1.6"
+    }
+  },
   "gg_block_objectives": {
     "name": "Bom & gijzelaars",
     "options": {
@@ -1461,6 +2286,28 @@
     "options": {
       "0": "Ja",
       "1": "Nee"
+    }
+  },
+  "gmdm_armor": {
+    "name": "Armor",
+    "options": {
+      "0": "Geen",
+      "1": "Kevlar",
+      "2": "Kevlar + helm"
+    }
+  },
+  "gmdm_flash": {
+    "name": "Gratis flashbang",
+    "options": {
+      "0": "Nee",
+      "1": "Ja"
+    }
+  },
+  "gmdm_smoke": {
+    "name": "Gratis smoke",
+    "options": {
+      "0": "Nee",
+      "1": "Ja"
     }
   },
   "gg_dm": {
@@ -1519,6 +2366,13 @@
       "1": "Nee"
     }
   },
+  "gg_bots_skipnade": {
+    "name": "Bots slaan granaatlevel over",
+    "options": {
+      "0": "Nee",
+      "1": "Ja"
+    }
+  },
   "gg_kills_per_lvl": {
     "name": "Kills per wapen",
     "options": {
@@ -1554,6 +2408,75 @@
     "options": {
       "0": "Ja",
       "1": "Nee"
+    }
+  },
+  "gg_handicap_on": {
+    "name": "Late joiners beginnen op",
+    "options": {
+      "0": "Level 1",
+      "1": "Gemiddeld level",
+      "2": "Laagste level"
+    }
+  },
+  "gg_nade_refresh": {
+    "name": "Nieuwe granaat na",
+    "options": {
+      "0": "Uit",
+      "1": "3 s",
+      "2": "5 s",
+      "3": "10 s"
+    }
+  },
+  "gg_give_armor": {
+    "name": "Armor",
+    "options": {
+      "0": "Geen",
+      "1": "Kevlar + helm"
+    }
+  },
+  "gg_awp_oneshot": {
+    "name": "AWP one-shot",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "gg_triple_on": {
+    "name": "Triple-bonus",
+    "options": {
+      "0": "Uit",
+      "1": "Aan"
+    }
+  },
+  "gg_suicide_penalty": {
+    "name": "Zelfmoord kost een level",
+    "options": {
+      "0": "Ja",
+      "1": "Nee"
+    }
+  },
+  "gg_map_iterations": {
+    "name": "Potjes per map",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "3"
+    }
+  },
+  "gg_teamplay_knife_mod": {
+    "name": "Kills voor meslevel",
+    "options": {
+      "0": "Een derde",
+      "1": "De helft",
+      "2": "Alle"
+    }
+  },
+  "gg_teamplay_nade_mod": {
+    "name": "Kills voor granaatlevel",
+    "options": {
+      "0": "Een derde",
+      "1": "De helft",
+      "2": "Alle"
     }
   },
   "zp_deathmatch": {
@@ -1646,6 +2569,171 @@
       "1": "Uit"
     }
   },
+  "zp_knockback": {
+    "name": "Knockback",
+    "options": {
+      "0": "Uit",
+      "1": "Aan"
+    }
+  },
+  "zp_leap_zombies": {
+    "name": "Zombiesprong",
+    "options": {
+      "0": "Uit",
+      "1": "Alle zombies",
+      "2": "Eerste zombie",
+      "3": "Laatste zombie"
+    }
+  },
+  "zp_delay": {
+    "name": "Infectie begint na",
+    "options": {
+      "0": "5 s",
+      "1": "10 s",
+      "2": "15 s",
+      "3": "20 s"
+    }
+  },
+  "zp_extra_items": {
+    "name": "Extra items",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "zp_zombie_classes": {
+    "name": "Zombieklassen",
+    "options": {
+      "0": "Aan",
+      "1": "Uit"
+    }
+  },
+  "zp_human_last_extrahp": {
+    "name": "Bonus-HP laatste mens",
+    "options": {
+      "0": "Geen",
+      "1": "+100",
+      "2": "+250",
+      "3": "+500"
+    }
+  },
+  "zp_zombie_armor": {
+    "name": "Schade die zombies krijgen",
+    "options": {
+      "0": "Half",
+      "1": "75% (normaal)",
+      "2": "Volledig"
+    }
+  },
+  "zp_human_damage_reward": {
+    "name": "Schade per ammo pack",
+    "options": {
+      "0": "250",
+      "1": "500",
+      "2": "1000",
+      "3": "Uit"
+    }
+  },
+  "zp_human_unlimited_ammo": {
+    "name": "Onbeperkte munitie mensen",
+    "options": {
+      "0": "Uit",
+      "1": "Reservemunitie",
+      "2": "Niet herladen"
+    }
+  },
+  "zp_remove_doors": {
+    "name": "Deuren verwijderen",
+    "options": {
+      "0": "Geen",
+      "1": "Draaideuren",
+      "2": "Alle"
+    }
+  },
+  "zp_gamemode_delay": {
+    "name": "Infectie begint na",
+    "options": {
+      "0": "10 s",
+      "1": "15 s",
+      "2": "20 s",
+      "3": "30 s"
+    }
+  },
+  "zp_respawn_delay": {
+    "name": "Respawnvertraging",
+    "options": {
+      "0": "2 s",
+      "1": "3 s",
+      "2": "5 s",
+      "3": "10 s"
+    }
+  },
+  "zp_zombie_first_hp_multiplier": {
+    "name": "Health eerste zombie",
+    "options": {
+      "0": "Normaal",
+      "1": "Dubbel",
+      "2": "Driedubbel"
+    }
+  },
+  "zp_leap_zombie": {
+    "name": "Zombiesprong",
+    "options": {
+      "0": "Uit",
+      "1": "Alle zombies",
+      "2": "Eerste zombie",
+      "3": "Laatste zombie"
+    }
+  },
+  "zp_ammop_winner": {
+    "name": "Ammo packs voor een overwinning",
+    "options": {
+      "0": "1",
+      "1": "3",
+      "2": "5",
+      "3": "10"
+    }
+  },
+  "zp_ammop_zombie_damaged_hp": {
+    "name": "Schade per ammo pack",
+    "options": {
+      "0": "250",
+      "1": "500",
+      "2": "1000"
+    }
+  },
+  "zp_buy_custom_time": {
+    "name": "Tijd voor het wapenmenu",
+    "options": {
+      "0": "15 s",
+      "1": "25 s",
+      "2": "60 s"
+    }
+  },
+  "zp_nvision_zombie": {
+    "name": "Nachtzicht van zombies",
+    "options": {
+      "0": "Automatisch aan",
+      "1": "In inventaris",
+      "2": "Geen"
+    }
+  },
+  "zp_human_armor_default": {
+    "name": "Armor van mensen",
+    "options": {
+      "0": "Geen",
+      "1": "100",
+      "2": "200"
+    }
+  },
+  "zp_grenade_frost_duration": {
+    "name": "Bevriestijd frostgranaat",
+    "options": {
+      "0": "2 s",
+      "1": "3 s",
+      "2": "5 s"
+    }
+  },
   "gm_weapons": {
     "name": "Wapens",
     "options": {
@@ -1672,6 +2760,13 @@
     "options": {
       "0": "Normaal",
       "1": "Surf / bhop"
+    }
+  },
+  "sv_maxvelocity": {
+    "name": "Topsnelheid",
+    "options": {
+      "0": "Normaal",
+      "1": "Surf (3500)"
     }
   },
   "gm_infammo": {

@@ -27,11 +27,13 @@
     "zp5": "Sniper, Assassin, Nemesis, Survivor i drugi",
     "ze": "Ljudi bježe prema izlazu, zombiji ih love",
     "race": "Kart i trkaće mape: do cilja ili krugovi, poredak na HUD-u",
+    "deathrace": "Utrka na deathrace_ mapama: sanduci, smrtonosni sanduci, prvi do gumba na cilju",
     "shero": "Napreduj i biraj superheroje; XP se sprema",
     "laststand": "Brani bazu od valova stvorenja",
     "br": "Skupljaj loot, preživi zonu koja se sužava, ostani zadnji",
     "br_duo": "Battle Royale u parovima: kad padneš, partner te podiže",
-    "br_squads": "Battle Royale u ekipama od četiri: složi ekipu u lobbyju"
+    "br_squads": "Battle Royale u ekipama od četiri: složi ekipu u lobbyju",
+    "practice": "Vježbe: granate, aim, prefire, retakeovi, executeovi"
   },
   "modeNames": {
     "classic": "Klasični",
@@ -61,11 +63,13 @@
     "zp5": "Zombie Plague Advanced",
     "ze": "Zombie Escape",
     "race": "Utrke",
+    "deathrace": "Death Race",
     "shero": "SuperHero",
     "laststand": "Posljednji otpor",
     "br": "Battle Royale",
     "br_duo": "Battle Royale: Duo",
-    "br_squads": "Battle Royale: Ekipe"
+    "br_squads": "Battle Royale: Ekipe",
+    "practice": "Trening"
   },
   "addons": {
     "hook": {

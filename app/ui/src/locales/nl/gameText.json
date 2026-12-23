@@ -27,11 +27,13 @@
     "zp5": "Sniper, Assassin, Nemesis, Survivor & meer",
     "ze": "Mensen rennen naar de uitgang, zombies jagen op ze",
     "race": "Kart- en racemaps: naar de finish of rondjes, de finishvolgorde op de HUD",
+    "deathrace": "Race over deathrace_-maps: kisten, dodelijke kisten, als eerste bij de finishknop",
     "shero": "Level omhoog en kies superhelden; XP blijft bewaard",
     "laststand": "Verdedig de basis tegen golven wezens",
     "br": "Loot, overleef de krimpende zone, blijf als laatste over",
     "br_duo": "Battle Royale in duo's: ga je neer, dan helpt je partner je overeind",
-    "br_squads": "Battle Royale in squads van vier: vorm een team in de lobby"
+    "br_squads": "Battle Royale in squads van vier: vorm een team in de lobby",
+    "practice": "Oefeningen: granaten, aim, prefire, retakes, executes"
   },
   "modeNames": {
     "classic": "Klassiek",
@@ -61,11 +63,13 @@
     "zp5": "Zombie Plague Advanced",
     "ze": "Zombie Escape",
     "race": "Racen",
+    "deathrace": "Death Race",
     "shero": "SuperHero",
     "laststand": "Last Stand",
     "br": "Battle Royale",
     "br_duo": "Battle Royale: Duo's",
-    "br_squads": "Battle Royale: Squads"
+    "br_squads": "Battle Royale: Squads",
+    "practice": "Oefenen"
   },
   "addons": {
     "hook": {

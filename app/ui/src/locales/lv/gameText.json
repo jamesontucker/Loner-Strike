@@ -27,11 +27,13 @@
     "zp5": "Sniper, Assassin, Nemesis, Survivor un citi",
     "ze": "Cilvēki bēg uz izeju, zombiji viņus medī",
     "race": "Kartingu un sacīkšu kartes: līdz finišam vai apļi, secība HUD",
+    "deathrace": "Sacīkstes deathrace_ kartēs: kastes, nāves kastes, pirmais līdz finiša pogai",
     "shero": "Kāp līmeņos un izvēlies supervaroņus; XP saglabājas",
     "laststand": "Noturi bāzi pret radību viļņiem",
     "br": "Lūto, izturi sarūkošo zonu, paliec pēdējais",
     "br_duo": "Battle Royale pāros: kad tevi nokautē, partneris pieceļ",
-    "br_squads": "Battle Royale vienībās pa 4: sastādiet komandu lobijā"
+    "br_squads": "Battle Royale vienībās pa 4: sastādiet komandu lobijā",
+    "practice": "Vingrinājumi: granātas, tēmēšana, prefire, retake, execute"
   },
   "modeNames": {
     "classic": "Klasiskais",
@@ -61,11 +63,13 @@
     "zp5": "Zombie Plague Advanced",
     "ze": "Zombie Escape",
     "race": "Sacīkstes",
+    "deathrace": "Death Race",
     "shero": "SuperHero",
     "laststand": "Pēdējā aizstāvība",
     "br": "Battle Royale",
     "br_duo": "Battle Royale: pa divi",
-    "br_squads": "Battle Royale: vienības"
+    "br_squads": "Battle Royale: vienības",
+    "practice": "Treniņš"
   },
   "addons": {
     "hook": {

@@ -27,11 +27,13 @@
     "zp5": "Sniper、Assassin、Nemesis、Survivorなど",
     "ze": "人間は脱出へ走り、ゾンビが追う",
     "race": "カート＆レースマップ：ゴールか周回、順位はHUDに表示",
+    "deathrace": "deathrace_マップでレース：箱、即死箱、ゴールボタンに一番乗り",
     "shero": "レベルを上げてヒーローを選ぶ。XPは保存",
     "laststand": "押し寄せるクリーチャーから基地を守り抜け",
     "br": "物資を集め、縮む安全地帯を生き延び、最後の1人になれ",
     "br_duo": "2人1組のバトルロイヤル：ダウンしても相棒が起こせる",
-    "br_squads": "4人スクワッドのバトルロイヤル：ロビーでチームを組む"
+    "br_squads": "4人スクワッドのバトルロイヤル：ロビーでチームを組む",
+    "practice": "練習メニュー：投げ物、エイム、プリファイア、リテイク、エクスキュート"
   },
   "modeNames": {
     "classic": "クラシック",
@@ -61,11 +63,13 @@
     "zp5": "Zombie Plague Advanced",
     "ze": "Zombie Escape",
     "race": "レース",
+    "deathrace": "Death Race",
     "shero": "SuperHero",
     "laststand": "ラストスタンド",
     "br": "バトルロイヤル",
     "br_duo": "バトルロイヤル：デュオ",
-    "br_squads": "バトルロイヤル：スクワッド"
+    "br_squads": "バトルロイヤル：スクワッド",
+    "practice": "練習"
   },
   "addons": {
     "hook": {

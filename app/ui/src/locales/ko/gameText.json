@@ -27,11 +27,13 @@
     "zp5": "Sniper, Assassin, Nemesis, Survivor 등",
     "ze": "인간은 탈출하고, 좀비는 쫓아가요",
     "race": "카트·레이스 맵: 결승선 또는 바퀴 수, 순위는 HUD에",
+    "deathrace": "deathrace_ 맵 레이스: 상자, 죽음의 상자, 결승 버튼을 먼저 누르면 승리",
     "shero": "레벨 업해서 슈퍼히어로 선택; XP 저장",
     "laststand": "크리처 웨이브에 맞서 기지 사수",
     "br": "파밍하고, 자기장을 버티고, 최후의 1인이 되기",
     "br_duo": "2인 배틀로얄: 기절하면 파트너가 일으켜요",
-    "br_squads": "4인 스쿼드 배틀로얄: 로비에서 팀 구성"
+    "br_squads": "4인 스쿼드 배틀로얄: 로비에서 팀 구성",
+    "practice": "훈련: 투척물, 에임, 프리파이어, 리테이크, 엑시큐트"
   },
   "modeNames": {
     "classic": "클래식",
@@ -61,11 +63,13 @@
     "zp5": "Zombie Plague Advanced",
     "ze": "Zombie Escape",
     "race": "레이싱",
+    "deathrace": "Death Race",
     "shero": "SuperHero",
     "laststand": "최후의 저항",
     "br": "배틀로얄",
     "br_duo": "배틀로얄: 듀오",
-    "br_squads": "배틀로얄: 스쿼드"
+    "br_squads": "배틀로얄: 스쿼드",
+    "practice": "연습"
   },
   "addons": {
     "hook": {

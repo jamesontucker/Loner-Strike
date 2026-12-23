@@ -191,6 +191,16 @@
       "4": "Exagerada"
     }
   },
+  "gm_women": {
+    "name": "Homens e mulheres",
+    "options": {
+      "0": "Só homens",
+      "1": "Quase só homens",
+      "2": "Algumas mulheres",
+      "3": "Meio a meio",
+      "4": "Só mulheres"
+    }
+  },
   "gm_hb_hold": {
     "name": "Bots seguram ângulos",
     "options": {
@@ -224,6 +234,68 @@
     "options": {
       "0": "Habituais e tags de clã",
       "1": "Nomes clássicos do CZ"
+    }
+  },
+  "gm_memory": {
+    "name": "Os bots lembram-se de ti",
+    "options": {
+      "0": "Ligado",
+      "1": "Desligado"
+    }
+  },
+  "gm_trail": {
+    "name": "Rasto do plano",
+    "options": {
+      "0": "Desligado",
+      "1": "Ligado"
+    }
+  },
+  "gm_botvoice_talk": {
+    "name": "Falar ou escrever",
+    "options": {
+      "0": "Escrevem sempre",
+      "1": "Escrevem mais",
+      "2": "Alguns falam",
+      "3": "Como num pub",
+      "4": "Falam mais",
+      "5": "Falam sempre"
+    }
+  },
+  "gm_micspam": {
+    "name": "Spammers de micro",
+    "options": {
+      "0": "Desligado",
+      "1": "Ligado"
+    }
+  },
+  "gm_micspam_bots": {
+    "name": "Quantos bots",
+    "options": {
+      "0": "Poucos",
+      "1": "Alguns",
+      "2": "Muitos"
+    }
+  },
+  "gm_micspam_rate": {
+    "name": "Com que frequência tocam",
+    "options": {
+      "0": "De vez em quando",
+      "1": "Muitas vezes",
+      "2": "Sem parar"
+    }
+  },
+  "gm_micspam_music": {
+    "name": "Música no micro",
+    "options": {
+      "0": "Ligado",
+      "1": "Desligado"
+    }
+  },
+  "gm_micspam_sounds": {
+    "name": "Spam de sons",
+    "options": {
+      "0": "Ligado",
+      "1": "Desligado"
     }
   },
   "gm_churn": {
@@ -383,6 +455,13 @@
       "1": "Desligado"
     }
   },
+  "gm_voice_heard": {
+    "name": "Mostrar o que a voz ouviu",
+    "options": {
+      "0": "Desligado",
+      "1": "Ligado"
+    }
+  },
   "gm_botchat_obey": {
     "name": "Bots seguem ordens",
     "options": {
@@ -390,6 +469,14 @@
       "1": "À maneira deles",
       "2": "Quase sempre",
       "3": "Sempre"
+    }
+  },
+  "bot_ls_plans": {
+    "name": "Os bots usam táticas",
+    "options": {
+      "0": "Nunca",
+      "1": "Às vezes",
+      "2": "Sempre"
     }
   },
   "gm_botlang": {
@@ -611,6 +698,36 @@
       "2": "Longa"
     }
   },
+  "wc3_ult_delay": {
+    "name": "Bloqueio dos ultimates",
+    "options": {
+      "0": "Sem bloqueio",
+      "1": "5 s",
+      "2": "15 s",
+      "3": "30 s"
+    }
+  },
+  "wc3_buy_dead": {
+    "name": "Comprar depois de morrer",
+    "options": {
+      "0": "Sim",
+      "1": "Não"
+    }
+  },
+  "wc3_buy_zone": {
+    "name": "Onde comprar itens",
+    "options": {
+      "0": "Em qualquer lado",
+      "1": "Só na zona de compra"
+    }
+  },
+  "wc3_grenade_protection": {
+    "name": "Limitar granadas HE",
+    "options": {
+      "0": "Desligado",
+      "1": "Uma HE por ronda"
+    }
+  },
   "wc3_bot_buy_item": {
     "name": "Bots compram itens",
     "options": {
@@ -660,12 +777,91 @@
       "2": "Duas"
     }
   },
+  "hns_hiders_grenades": {
+    "name": "Granadas HE de quem se esconde",
+    "options": {
+      "0": "Nenhuma",
+      "1": "Uma",
+      "2": "Duas"
+    }
+  },
+  "hns_hiders_smokegren": {
+    "name": "Smokes de quem se esconde",
+    "options": {
+      "0": "Nenhuma",
+      "1": "Uma",
+      "2": "Duas"
+    }
+  },
+  "hns_footsteps": {
+    "name": "Passos silenciosos",
+    "options": {
+      "0": "Ninguém",
+      "1": "Quem se esconde",
+      "2": "Quem procura",
+      "3": "Todos"
+    }
+  },
+  "hns_noslowdown": {
+    "name": "Sem abrandar ao aterrar",
+    "options": {
+      "0": "Desligado",
+      "1": "Ligado"
+    }
+  },
   "hns_semiclip": {
     "name": "Atravessar jogadores",
     "options": {
       "0": "Desligado",
       "1": "Colegas de equipa",
       "2": "Todos"
+    }
+  },
+  "hns_noboosting": {
+    "name": "Boost",
+    "options": {
+      "0": "Permitido",
+      "1": "Não em colegas",
+      "2": "Proibido"
+    }
+  },
+  "hns_nubslash": {
+    "name": "Facada de quem procura",
+    "options": {
+      "0": "Após 3 rondas perdidas",
+      "1": "Após 5 rondas perdidas",
+      "2": "Nunca"
+    }
+  },
+  "hns_teamchange": {
+    "name": "Troca de equipas",
+    "options": {
+      "0": "Quando quem procura ganha",
+      "1": "A cada 3 rondas",
+      "2": "A cada 5 rondas",
+      "3": "A cada 10 rondas"
+    }
+  },
+  "hns_removedoors": {
+    "name": "Portas do mapa",
+    "options": {
+      "0": "Removidas",
+      "1": "Mantidas"
+    }
+  },
+  "hns_removebreakables": {
+    "name": "Vidros e condutas",
+    "options": {
+      "0": "Removidos",
+      "1": "Mantidos"
+    }
+  },
+  "hns_lights": {
+    "name": "Iluminação do mapa",
+    "options": {
+      "0": "Normal",
+      "1": "Fraca",
+      "2": "Às escuras"
     }
   },
   "pbr_deathmatch": {
@@ -682,6 +878,58 @@
       "1": "Desligado"
     }
   },
+  "pbr_gunmode": {
+    "name": "Arma principal",
+    "options": {
+      "0": "Escolhida num menu",
+      "1": "Ganha com kills",
+      "2": "Aleatória"
+    }
+  },
+  "pbr_spawnprotect": {
+    "name": "Proteção de spawn",
+    "options": {
+      "0": "Desligada",
+      "1": "3 s",
+      "2": "5 s"
+    }
+  },
+  "pbr_hegrenade": {
+    "name": "Granada de tinta",
+    "options": {
+      "0": "Sim",
+      "1": "Não"
+    }
+  },
+  "pbr_smokegrenade": {
+    "name": "Smoke",
+    "options": {
+      "0": "Sim",
+      "1": "Não"
+    }
+  },
+  "pbr_vendetta_enable": {
+    "name": "Vendetta",
+    "options": {
+      "0": "Ligada",
+      "1": "Desligada"
+    }
+  },
+  "pbr_superlauncher_enable": {
+    "name": "Super Launcher",
+    "options": {
+      "0": "Ligado",
+      "1": "Desligado"
+    }
+  },
+  "pbmoves_maxstamina": {
+    "name": "Fôlego do sprint",
+    "options": {
+      "0": "Curto",
+      "1": "Normal",
+      "2": "Longo"
+    }
+  },
   "kz_hook_prize": {
     "name": "Gancho ao terminar",
     "options": {
@@ -689,8 +937,71 @@
       "1": "Desligado"
     }
   },
+  "kz_checkpoints": {
+    "name": "Checkpoints",
+    "options": {
+      "0": "Permitidos",
+      "1": "Desligados (só pro runs)"
+    }
+  },
+  "kz_pause": {
+    "name": "Pausa durante uma run",
+    "options": {
+      "0": "Permitida",
+      "1": "Desligada"
+    }
+  },
+  "kz_noclip_pause": {
+    "name": "Noclip em pausa",
+    "options": {
+      "0": "Ligado",
+      "1": "Desligado"
+    }
+  },
+  "kz_hook_speed": {
+    "name": "Velocidade do gancho",
+    "options": {
+      "0": "Lento (clássico)",
+      "1": "Normal",
+      "2": "Rápido"
+    }
+  },
+  "kz_semiclip": {
+    "name": "Atravessar quem escala",
+    "options": {
+      "0": "Ligado",
+      "1": "Desligado"
+    }
+  },
+  "kz_spawn_mainmenu": {
+    "name": "Menu ao fazer spawn",
+    "options": {
+      "0": "Ligado",
+      "1": "Desligado"
+    }
+  },
+  "kz_other_weapons": {
+    "name": "Outras armas",
+    "options": {
+      "0": "Permitidas",
+      "1": "Desligadas"
+    }
+  },
+  "kz_show_timer": {
+    "name": "Cronómetro",
+    "options": {
+      "0": "Tempo da ronda",
+      "1": "HUD",
+      "2": "Desligado"
+    }
+  },
   "deathrun_lifesystem": {
-    "name": "Vidas extra"
+    "name": "Vidas extra",
+    "options": {
+      "0": "Desligado",
+      "1": "Ganhas com kills",
+      "2": "Kills e vitórias dos T"
+    }
   },
   "lst_waves": {
     "name": "Vagas",
@@ -710,6 +1021,14 @@
       "3": "Pesadelo"
     }
   },
+  "lst_fliers": {
+    "name": "Criaturas voadoras",
+    "options": {
+      "0": "Desligado",
+      "1": "Tabela de rondas",
+      "2": "Mais cedo"
+    }
+  },
   "lst_revive": {
     "name": "Tempo para reanimar",
     "options": {
@@ -717,6 +1036,91 @@
       "1": "15 s",
       "2": "30 s",
       "3": "60 s"
+    }
+  },
+  "lst_prepare": {
+    "name": "Tempo de preparação",
+    "options": {
+      "0": "30 s",
+      "1": "45 s",
+      "2": "60 s",
+      "3": "90 s"
+    }
+  },
+  "lst_break": {
+    "name": "Pausa entre vagas",
+    "options": {
+      "0": "10 s",
+      "1": "20 s",
+      "2": "30 s",
+      "3": "45 s"
+    }
+  },
+  "lst_wave_money": {
+    "name": "Dinheiro por vaga",
+    "options": {
+      "0": "$400",
+      "1": "$800",
+      "2": "$1500",
+      "3": "$2500"
+    }
+  },
+  "lst_drops": {
+    "name": "Drops de abastecimentos",
+    "options": {
+      "0": "Desligado",
+      "1": "Todas as vagas",
+      "2": "A cada 2 vagas",
+      "3": "A cada 3 vagas"
+    }
+  },
+  "lst_shop_scale": {
+    "name": "Preços da loja",
+    "options": {
+      "0": "Metade",
+      "1": "Normal",
+      "2": "1,5x",
+      "3": "Dobro"
+    }
+  },
+  "lst_alive_max": {
+    "name": "Inimigos ao mesmo tempo",
+    "options": {
+      "0": "Auto",
+      "1": "24",
+      "2": "48",
+      "3": "96"
+    }
+  },
+  "lst_wait_human": {
+    "name": "Jogos só com bots",
+    "options": {
+      "0": "Esperar por uma pessoa",
+      "1": "Bots jogam na mesma"
+    }
+  },
+  "lst_he_carry": {
+    "name": "Granadas HE (máx.)",
+    "options": {
+      "0": "1 (de origem)",
+      "1": "3",
+      "2": "5"
+    }
+  },
+  "lst_flash_carry": {
+    "name": "Flashes (máx.)",
+    "options": {
+      "0": "2 (de origem)",
+      "1": "3",
+      "2": "4"
+    }
+  },
+  "lst_smoke_carry": {
+    "name": "Smokes (máx.)",
+    "options": {
+      "0": "1 (de origem)",
+      "1": "2",
+      "2": "3"
     }
   },
   "br_squad": {
@@ -750,6 +1154,77 @@
       "1": "30 s",
       "2": "40 s",
       "3": "90 s"
+    }
+  },
+  "br_zone_first_wait": {
+    "name": "Primeiro fecho da zona",
+    "options": {
+      "0": "30 s",
+      "1": "45 s",
+      "2": "60 s",
+      "3": "90 s"
+    }
+  },
+  "br_drops": {
+    "name": "Drops de abastecimentos",
+    "options": {
+      "0": "Nenhum",
+      "1": "1",
+      "2": "3",
+      "3": "5"
+    }
+  },
+  "br_dropin": {
+    "name": "Início",
+    "options": {
+      "0": "Cair do céu",
+      "1": "No chão"
+    }
+  },
+  "ls_ammo_scarce": {
+    "name": "Munições",
+    "options": {
+      "0": "Escassas",
+      "1": "Normais"
+    }
+  },
+  "ls_death_crates": {
+    "name": "Caixas dos mortos",
+    "options": {
+      "0": "Ligado",
+      "1": "Desligado"
+    }
+  },
+  "br_wait_human": {
+    "name": "Jogos só com bots",
+    "options": {
+      "0": "Esperar por uma pessoa",
+      "1": "Bots jogam na mesma"
+    }
+  },
+  "br_lobby": {
+    "name": "Lobby de squads",
+    "options": {
+      "0": "Nenhum",
+      "1": "15 s",
+      "2": "30 s",
+      "3": "60 s"
+    }
+  },
+  "br_bleed": {
+    "name": "Tempo a sangrar",
+    "options": {
+      "0": "Morte direta",
+      "1": "30 s",
+      "2": "45 s",
+      "3": "60 s"
+    }
+  },
+  "ls_squad_ff": {
+    "name": "Fogo amigo na squad",
+    "options": {
+      "0": "Desligado",
+      "1": "Ligado"
     }
   },
   "lst_overrun": {
@@ -807,6 +1282,27 @@
       "1": "Sim"
     }
   },
+  "deathrun_terrnfd": {
+    "name": "T sem dano de queda",
+    "options": {
+      "0": "Ligado",
+      "1": "Desligado"
+    }
+  },
+  "deathrun_blockkill": {
+    "name": "Comando kill",
+    "options": {
+      "0": "Bloqueado",
+      "1": "Permitido"
+    }
+  },
+  "deathrun_semiclip": {
+    "name": "Atravessar quem corre",
+    "options": {
+      "0": "Ligado",
+      "1": "Desligado"
+    }
+  },
   "dr_bot_traps": {
     "name": "Bot ativa armadilhas",
     "options": {
@@ -830,6 +1326,24 @@
       "2": "145 s"
     }
   },
+  "bb_prep_time": {
+    "name": "Tempo de preparação",
+    "options": {
+      "0": "20 s",
+      "1": "30 s",
+      "2": "40 s",
+      "3": "60 s"
+    }
+  },
+  "bb_move_max_block": {
+    "name": "Blocos por construtor",
+    "options": {
+      "0": "15",
+      "1": "25",
+      "2": "40",
+      "3": "Sem limite"
+    }
+  },
   "bb_bot_zombie_classes": {
     "name": "Classes de zombie dos bots",
     "options": {
@@ -837,6 +1351,55 @@
       "1": "3",
       "2": "6",
       "3": "Todas"
+    }
+  },
+  "bb_bot_damage": {
+    "name": "Dano dos bots construtores",
+    "options": {
+      "0": "1x",
+      "1": "1,5x",
+      "2": "2,5x",
+      "3": "4x"
+    }
+  },
+  "gm_botbuild_per_base": {
+    "name": "Bots por base",
+    "options": {
+      "0": "Sem limite",
+      "1": "2",
+      "2": "3",
+      "3": "4"
+    }
+  },
+  "gm_botbuild": {
+    "name": "Bots constroem bases",
+    "options": {
+      "0": "Ligado",
+      "1": "Desligado"
+    }
+  },
+  "gm_botbuild_split": {
+    "name": "Bots dividem-se a partir de",
+    "options": {
+      "0": "4 bots",
+      "1": "6 bots",
+      "2": "8 bots",
+      "3": "Nunca"
+    }
+  },
+  "gm_botbuild_saved": {
+    "name": "Bots usam bases guardadas",
+    "options": {
+      "0": "Ligado",
+      "1": "Desligado"
+    }
+  },
+  "bb_unlocks": {
+    "name": "Desbloqueio de armas e classes",
+    "options": {
+      "0": "Clássico",
+      "1": "Mais rápido",
+      "2": "Tudo aberto"
     }
   },
   "sj_score": {
@@ -853,6 +1416,32 @@
     "options": {
       "0": "Não",
       "1": "Sim"
+    }
+  },
+  "sj_kick": {
+    "name": "Força do chuto",
+    "options": {
+      "0": "Suave",
+      "1": "Normal",
+      "2": "Forte",
+      "3": "Muito forte"
+    }
+  },
+  "sj_reset": {
+    "name": "Bola solta reposta após",
+    "options": {
+      "0": "15 s",
+      "1": "30 s",
+      "2": "60 s"
+    }
+  },
+  "sj_goalsafety": {
+    "name": "Raio de proteção da baliza",
+    "options": {
+      "0": "Desligado",
+      "1": "Pequeno",
+      "2": "Normal",
+      "3": "Grande"
     }
   },
   "sj_bots": {
@@ -888,11 +1477,65 @@
       "2": "3"
     }
   },
+  "sh_savexp": {
+    "name": "Guardar XP",
+    "options": {
+      "0": "Guardado",
+      "1": "Só neste mapa"
+    }
+  },
+  "sh_lvllimit": {
+    "name": "Limite de heróis de nível máximo",
+    "options": {
+      "0": "Desligado",
+      "1": "1 no teu nível máx.",
+      "2": "2 no teu nível máx."
+    }
+  },
+  "sh_alivedrop": {
+    "name": "Largar heróis em vida",
+    "options": {
+      "0": "Permitido",
+      "1": "Só depois de morrer"
+    }
+  },
+  "sh_mercyxpmode": {
+    "name": "XP de recuperação",
+    "options": {
+      "0": "Só níveis baixos",
+      "1": "Desligado"
+    }
+  },
+  "sh_objectivexp": {
+    "name": "XP de objetivos",
+    "options": {
+      "0": "Desligado",
+      "1": "8",
+      "2": "16",
+      "3": "32"
+    }
+  },
+  "sh_hsmult": {
+    "name": "Bónus de XP por headshot",
+    "options": {
+      "0": "Nenhum",
+      "1": "1,5x",
+      "2": "2x"
+    }
+  },
   "sh_bot_powers": {
     "name": "Bots usam poderes",
     "options": {
       "0": "Ligado",
       "1": "Desligado"
+    }
+  },
+  "sh_bot_powerdelay": {
+    "name": "Atraso dos poderes dos bots",
+    "options": {
+      "0": "1 s",
+      "1": "3 s",
+      "2": "6 s"
     }
   },
   "gm_jb_ratio": {
@@ -1084,12 +1727,49 @@
       "2": "60 s"
     }
   },
+  "deathrace_touch_breaktype": {
+    "name": "Caixas partem com",
+    "options": {
+      "0": "Toque (caixas)",
+      "1": "Toque (tudo o que parte)",
+      "2": "Só tiros"
+    }
+  },
+  "deathrace_reincarnation_status": {
+    "name": "Respawn onde morreste",
+    "options": {
+      "0": "Desligado",
+      "1": "Ligado"
+    }
+  },
+  "deathrace_slipstream": {
+    "name": "Cone de aspiração",
+    "options": {
+      "0": "Desligado",
+      "1": "Ligado"
+    }
+  },
+  "fn_freeze_duration": {
+    "name": "Congelamento da granada de gelo",
+    "options": {
+      "0": "2 s",
+      "1": "4 s",
+      "2": "6 s"
+    }
+  },
+  "fn_hitself": {
+    "name": "Gelo atinge quem lança",
+    "options": {
+      "0": "Sim",
+      "1": "Não"
+    }
+  },
   "gm_ze_zombie_health": {
     "name": "Vida dos zombies",
     "options": {
       "0": "2500",
       "1": "5000",
-      "2": "10000"
+      "2": "10000 (ZE clássico)"
     }
   },
   "gm_ze_knockback": {
@@ -1106,6 +1786,85 @@
       "0": "1 por 6 jogadores",
       "1": "1 por 8 jogadores",
       "2": "1 por 12 jogadores"
+    }
+  },
+  "gm_ze_zombie_speed": {
+    "name": "Velocidade dos zombies",
+    "options": {
+      "0": "250 (com faca)",
+      "1": "280",
+      "2": "320 (ZE clássico)",
+      "3": "350"
+    }
+  },
+  "gm_ze_human_speed_bonus": {
+    "name": "Bónus de velocidade dos humanos",
+    "options": {
+      "0": "Nenhum",
+      "1": "+10",
+      "2": "+20 (ZE clássico)",
+      "3": "+30"
+    }
+  },
+  "gm_ze_first_health": {
+    "name": "Vida dos primeiros zombies",
+    "options": {
+      "0": "O dobro dos zombies",
+      "1": "15000 (ZE clássico)",
+      "2": "20000"
+    }
+  },
+  "gm_ze_release": {
+    "name": "Primeiros zombies presos",
+    "options": {
+      "0": "Desligado",
+      "1": "3 s",
+      "2": "5 s",
+      "3": "10 s"
+    }
+  },
+  "gm_ze_late_zombie": {
+    "name": "Quem entra tarde é zombie",
+    "options": {
+      "0": "Desligado",
+      "1": "Ligado"
+    }
+  },
+  "gm_ze_knockback_duck": {
+    "name": "Knockback agachado",
+    "options": {
+      "0": "Total",
+      "1": "0,5x",
+      "2": "0,25x"
+    }
+  },
+  "gm_ze_zombie_gravity": {
+    "name": "Gravidade dos zombies",
+    "options": {
+      "0": "Normal",
+      "1": "0,8 (ZE clássico)"
+    }
+  },
+  "gm_ze_human_health": {
+    "name": "Vida dos humanos",
+    "options": {
+      "0": "100",
+      "1": "200",
+      "2": "300 (ZE clássico)"
+    }
+  },
+  "gm_ze_buy_armor": {
+    "name": "Humanos compram colete",
+    "options": {
+      "0": "Desligado (ZE clássico)",
+      "1": "Ligado"
+    }
+  },
+  "ls_heal_slot": {
+    "name": "Curas no slot 5",
+    "options": {
+      "0": "Ligado",
+      "1": "Desligado (só F e o menu)"
     }
   },
   "amx_language": {
@@ -1236,6 +1995,14 @@
       "1": "Ligado (não se mexem nem disparam)"
     }
   },
+  "bot_ls_drive": {
+    "name": "Bots conduzem veículos",
+    "options": {
+      "0": "Nunca",
+      "1": "Às vezes",
+      "2": "Sempre que podem"
+    }
+  },
   "mp_roundtime": {
     "name": "Tempo da ronda",
     "options": {
@@ -1298,6 +2065,20 @@
       "3": "Sem limite"
     }
   },
+  "mp_tkpunish": {
+    "name": "Castigar teamkills",
+    "options": {
+      "0": "Desligado",
+      "1": "Ligado"
+    }
+  },
+  "mp_autokick": {
+    "name": "Kickar AFK e teamkillers",
+    "options": {
+      "0": "Ligado",
+      "1": "Desligado"
+    }
+  },
   "mp_forcerespawn": {
     "name": "Respawn",
     "options": {
@@ -1314,6 +2095,28 @@
       "1": "2 s",
       "2": "3 s",
       "3": "5 s"
+    }
+  },
+  "mp_forcecamera": {
+    "name": "Mortos podem ver",
+    "options": {
+      "0": "Todos",
+      "1": "A própria equipa",
+      "2": "A própria equipa, 1.ª pessoa"
+    }
+  },
+  "sv_alltalk": {
+    "name": "All talk",
+    "options": {
+      "0": "Desligado",
+      "1": "Ligado"
+    }
+  },
+  "mp_flashlight": {
+    "name": "Lanternas",
+    "options": {
+      "0": "Desligado",
+      "1": "Ligado"
     }
   },
   "mp_timelimit": {
@@ -1334,6 +2137,14 @@
       "1": "10",
       "2": "16",
       "3": "30"
+    }
+  },
+  "mp_winlimit": {
+    "name": "Limite de vitórias",
+    "options": {
+      "0": "Nenhum",
+      "1": "8 vitórias",
+      "2": "16 vitórias"
     }
   },
   "mp_buy_anywhere": {
@@ -1407,6 +2218,20 @@
       "1": "Desligado"
     }
   },
+  "mp_ls_vehicles": {
+    "name": "Combates de veículos",
+    "options": {
+      "0": "Ligado",
+      "1": "Desligado"
+    }
+  },
+  "gm_hostage_ai": {
+    "name": "IA dos reféns",
+    "options": {
+      "0": "Condition Zero",
+      "1": "Clássica 1.6"
+    }
+  },
   "gg_block_objectives": {
     "name": "Bomba e reféns",
     "options": {
@@ -1461,6 +2286,28 @@
     "options": {
       "0": "Sim",
       "1": "Não"
+    }
+  },
+  "gmdm_armor": {
+    "name": "Colete",
+    "options": {
+      "0": "Nenhum",
+      "1": "Kevlar",
+      "2": "Kevlar + capacete"
+    }
+  },
+  "gmdm_flash": {
+    "name": "Flash grátis",
+    "options": {
+      "0": "Não",
+      "1": "Sim"
+    }
+  },
+  "gmdm_smoke": {
+    "name": "Smoke grátis",
+    "options": {
+      "0": "Não",
+      "1": "Sim"
     }
   },
   "gg_dm": {
@@ -1519,6 +2366,13 @@
       "1": "Não"
     }
   },
+  "gg_bots_skipnade": {
+    "name": "Bots saltam o nível da granada",
+    "options": {
+      "0": "Não",
+      "1": "Sim"
+    }
+  },
   "gg_kills_per_lvl": {
     "name": "Kills por arma",
     "options": {
@@ -1554,6 +2408,75 @@
     "options": {
       "0": "Sim",
       "1": "Não"
+    }
+  },
+  "gg_handicap_on": {
+    "name": "Quem entra tarde começa no",
+    "options": {
+      "0": "Nível 1",
+      "1": "Nível médio",
+      "2": "Nível mais baixo"
+    }
+  },
+  "gg_nade_refresh": {
+    "name": "Nova granada após",
+    "options": {
+      "0": "Desligado",
+      "1": "3 s",
+      "2": "5 s",
+      "3": "10 s"
+    }
+  },
+  "gg_give_armor": {
+    "name": "Colete",
+    "options": {
+      "0": "Nenhum",
+      "1": "Kevlar + capacete"
+    }
+  },
+  "gg_awp_oneshot": {
+    "name": "AWP mata com um tiro",
+    "options": {
+      "0": "Ligado",
+      "1": "Desligado"
+    }
+  },
+  "gg_triple_on": {
+    "name": "Bónus triplo",
+    "options": {
+      "0": "Desligado",
+      "1": "Ligado"
+    }
+  },
+  "gg_suicide_penalty": {
+    "name": "Suicídio tira um nível",
+    "options": {
+      "0": "Sim",
+      "1": "Não"
+    }
+  },
+  "gg_map_iterations": {
+    "name": "Jogos por mapa",
+    "options": {
+      "0": "1",
+      "1": "2",
+      "2": "3"
+    }
+  },
+  "gg_teamplay_knife_mod": {
+    "name": "Kills no nível da faca",
+    "options": {
+      "0": "Um terço",
+      "1": "Metade",
+      "2": "Todas"
+    }
+  },
+  "gg_teamplay_nade_mod": {
+    "name": "Kills no nível da granada",
+    "options": {
+      "0": "Um terço",
+      "1": "Metade",
+      "2": "Todas"
     }
   },
   "zp_deathmatch": {
@@ -1646,6 +2569,171 @@
       "1": "Desligado"
     }
   },
+  "zp_knockback": {
+    "name": "Knockback",
+    "options": {
+      "0": "Desligado",
+      "1": "Ligado"
+    }
+  },
+  "zp_leap_zombies": {
+    "name": "Salto dos zombies",
+    "options": {
+      "0": "Desligado",
+      "1": "Todos os zombies",
+      "2": "Primeiro zombie",
+      "3": "Último zombie"
+    }
+  },
+  "zp_delay": {
+    "name": "Infeção começa após",
+    "options": {
+      "0": "5 s",
+      "1": "10 s",
+      "2": "15 s",
+      "3": "20 s"
+    }
+  },
+  "zp_extra_items": {
+    "name": "Itens extra",
+    "options": {
+      "0": "Ligado",
+      "1": "Desligado"
+    }
+  },
+  "zp_zombie_classes": {
+    "name": "Classes de zombie",
+    "options": {
+      "0": "Ligado",
+      "1": "Desligado"
+    }
+  },
+  "zp_human_last_extrahp": {
+    "name": "HP extra do último humano",
+    "options": {
+      "0": "Nenhum",
+      "1": "+100",
+      "2": "+250",
+      "3": "+500"
+    }
+  },
+  "zp_zombie_armor": {
+    "name": "Dano que os zombies levam",
+    "options": {
+      "0": "Metade",
+      "1": "75% (normal)",
+      "2": "Total"
+    }
+  },
+  "zp_human_damage_reward": {
+    "name": "Dano por ammo pack",
+    "options": {
+      "0": "250",
+      "1": "500",
+      "2": "1000",
+      "3": "Desligado"
+    }
+  },
+  "zp_human_unlimited_ammo": {
+    "name": "Munições infinitas dos humanos",
+    "options": {
+      "0": "Desligado",
+      "1": "Munições de reserva",
+      "2": "Sem recarregar"
+    }
+  },
+  "zp_remove_doors": {
+    "name": "Remover portas",
+    "options": {
+      "0": "Manter",
+      "1": "As giratórias",
+      "2": "Todas"
+    }
+  },
+  "zp_gamemode_delay": {
+    "name": "Infeção começa após",
+    "options": {
+      "0": "10 s",
+      "1": "15 s",
+      "2": "20 s",
+      "3": "30 s"
+    }
+  },
+  "zp_respawn_delay": {
+    "name": "Atraso do respawn",
+    "options": {
+      "0": "2 s",
+      "1": "3 s",
+      "2": "5 s",
+      "3": "10 s"
+    }
+  },
+  "zp_zombie_first_hp_multiplier": {
+    "name": "Vida do primeiro zombie",
+    "options": {
+      "0": "Normal",
+      "1": "Dobro",
+      "2": "Triplo"
+    }
+  },
+  "zp_leap_zombie": {
+    "name": "Salto dos zombies",
+    "options": {
+      "0": "Desligado",
+      "1": "Todos os zombies",
+      "2": "Primeiro zombie",
+      "3": "Último zombie"
+    }
+  },
+  "zp_ammop_winner": {
+    "name": "Ammo packs por vitória",
+    "options": {
+      "0": "1",
+      "1": "3",
+      "2": "5",
+      "3": "10"
+    }
+  },
+  "zp_ammop_zombie_damaged_hp": {
+    "name": "Dano por ammo pack",
+    "options": {
+      "0": "250",
+      "1": "500",
+      "2": "1000"
+    }
+  },
+  "zp_buy_custom_time": {
+    "name": "Tempo do menu de armas",
+    "options": {
+      "0": "15 s",
+      "1": "25 s",
+      "2": "60 s"
+    }
+  },
+  "zp_nvision_zombie": {
+    "name": "Visão noturna dos zombies",
+    "options": {
+      "0": "Ligada logo",
+      "1": "No inventário",
+      "2": "Nenhuma"
+    }
+  },
+  "zp_human_armor_default": {
+    "name": "Colete dos humanos",
+    "options": {
+      "0": "Nenhum",
+      "1": "100",
+      "2": "200"
+    }
+  },
+  "zp_grenade_frost_duration": {
+    "name": "Congelamento da granada de gelo",
+    "options": {
+      "0": "2 s",
+      "1": "3 s",
+      "2": "5 s"
+    }
+  },
   "gm_weapons": {
     "name": "Armas",
     "options": {
@@ -1672,6 +2760,13 @@
     "options": {
       "0": "Normal",
       "1": "Surf / bhop"
+    }
+  },
+  "sv_maxvelocity": {
+    "name": "Velocidade máxima",
+    "options": {
+      "0": "Normal",
+      "1": "Surf (3500)"
     }
   },
   "gm_infammo": {
