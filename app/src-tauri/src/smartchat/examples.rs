@@ -16,6 +16,14 @@ const FILES: &[(&str, &str, &str)] = &[
     ("uk", include_str!("../../../../plugins/configs/gamemodes/botchat/uk/botchat.ini"), include_str!("../../../../plugins/configs/gamemodes/botchat/uk/botchat-replies.ini")),
     ("pl", include_str!("../../../../plugins/configs/gamemodes/botchat/pl/botchat.ini"), include_str!("../../../../plugins/configs/gamemodes/botchat/pl/botchat-replies.ini")),
     ("zh-CN", include_str!("../../../../plugins/configs/gamemodes/botchat/zh-CN/botchat.ini"), include_str!("../../../../plugins/configs/gamemodes/botchat/zh-CN/botchat-replies.ini")),
+    ("fr", include_str!("../../../../plugins/configs/gamemodes/botchat/fr/botchat.ini"), include_str!("../../../../plugins/configs/gamemodes/botchat/fr/botchat-replies.ini")),
+    ("it", include_str!("../../../../plugins/configs/gamemodes/botchat/it/botchat.ini"), include_str!("../../../../plugins/configs/gamemodes/botchat/it/botchat-replies.ini")),
+    ("ja", include_str!("../../../../plugins/configs/gamemodes/botchat/ja/botchat.ini"), include_str!("../../../../plugins/configs/gamemodes/botchat/ja/botchat-replies.ini")),
+    ("ko", include_str!("../../../../plugins/configs/gamemodes/botchat/ko/botchat.ini"), include_str!("../../../../plugins/configs/gamemodes/botchat/ko/botchat-replies.ini")),
+    ("lv", include_str!("../../../../plugins/configs/gamemodes/botchat/lv/botchat.ini"), include_str!("../../../../plugins/configs/gamemodes/botchat/lv/botchat-replies.ini")),
+    ("tr", include_str!("../../../../plugins/configs/gamemodes/botchat/tr/botchat.ini"), include_str!("../../../../plugins/configs/gamemodes/botchat/tr/botchat-replies.ini")),
+    ("pt-PT", include_str!("../../../../plugins/configs/gamemodes/botchat/pt-PT/botchat.ini"), include_str!("../../../../plugins/configs/gamemodes/botchat/pt-PT/botchat-replies.ini")),
+    ("zh-TW", include_str!("../../../../plugins/configs/gamemodes/botchat/zh-TW/botchat.ini"), include_str!("../../../../plugins/configs/gamemodes/botchat/zh-TW/botchat-replies.ini")),
 ];
 
 /// The sections whose lines are everyday chat: idle talk, a round won or lost, thanks, how are you, a death
@@ -137,7 +145,7 @@ mod tests {
         assert_eq!(a, examples("ru", "Gordon|привет", 3, true));
         assert!(a.iter().all(|l| l.contains(">all: ")), "{a:?}");
         assert!(a.iter().all(|l| crate::smartchat::lang::written_in(l.split_once(": ").unwrap().1, "ru")), "{a:?}");
-        assert!(examples("en", "x", 3, true).is_empty() && examples("ja", "x", 3, false).is_empty());
+        assert!(examples("en", "x", 3, true).is_empty() && examples("nl", "x", 3, false).is_empty());
         assert_eq!(examples("ua", "x", 2, false).len(), 2);
     }
 

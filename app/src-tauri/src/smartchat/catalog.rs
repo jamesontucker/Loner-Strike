@@ -123,6 +123,27 @@ pub const MODELS: &[Model] = &[
         langs: &["en", "zh-CN", "de", "es", "pt-BR", "uk", "pl", "ru"],
         local_env: Some("LONER_STRIKE_AI_FULL_DIR"),
     },
+    // AI Conversation Full v7 (2026-12-24, ~/loner-strike-sim/chatty/v7): v6's own weights plus a new LoRA for the six
+    // languages v6 didn't have (fr it ja ko pt-PT zh-TW) and better Latvian and Turkish, trained on native-written items in the
+    // game's full and small-talk shapes and the app's; English and v6's languages replayed. Not on the mirror yet: offered only
+    // when LONER_STRIKE_AI_FULL_DIR points at the file (then it's the Full pick, being the newer one).
+    Model {
+        id: "loner-chatty-full-v7",
+        name: "AI Conversation Full",
+        size: 1_322_976_224,
+        speed: "Medium",
+        good_at: "Better stories and conversation, needs a strong PC.",
+        credit: "Loner-Strike's fine-tune (AI Conversation v7) of Qwen3.5 2B by Alibaba Cloud, Apache 2.0.",
+        page: "https://huggingface.co/Qwen/Qwen3.5-2B",
+        url: NOT_UPLOADED,
+        sha256: "0000000000000000000000000000000000000000000000000000000000000000",
+        mode: PromptMode::Trained,
+        tier: Tier::Full,
+        fmt: 10,
+        order_p: 0.8,
+        langs: &["en", "zh-CN", "de", "es", "pt-BR", "uk", "pl", "ru", "fr", "it", "ja", "ko", "lv", "tr", "pt-PT", "zh-TW"],
+        local_env: Some("LONER_STRIKE_AI_FULL_DIR"),
+    },
 ];
 
 pub fn model(id: &str) -> Option<&'static Model> {
@@ -356,7 +377,7 @@ mod tests {
                 // English always; the others the plugin knows (ls_botlang.inc's codes as the app writes them)
                 assert!(m.langs.first() == Some(&"en"), "{}", m.id);
                 for l in m.langs {
-                    assert!(["en", "de", "es", "lv", "pl", "pt-BR", "ru", "tr", "uk", "zh-CN"].contains(l), "{} {l}", m.id);
+                    assert!(["en", "de", "es", "lv", "pl", "pt-BR", "ru", "tr", "uk", "zh-CN", "fr", "it", "pt-PT", "zh-TW", "ja", "ko"].contains(l), "{} {l}", m.id);
                 }
                 assert!(m.page.starts_with("https://huggingface.co/"), "{}", m.page);
                 assert!(["Fast", "Medium", "Slower"].contains(&m.speed));

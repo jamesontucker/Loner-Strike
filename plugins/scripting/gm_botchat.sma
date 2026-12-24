@@ -21342,7 +21342,7 @@ json_field(out[], len, const key[], const value[], bool:comma = true)
 bool:ai_lang_ok(bot, human)
 {
 	new l = speak_lang(bot, human)
-	new list[64]
+	new list[160]
 	get_pcvar_string(g_pAiLangs, list, charsmax(list))
 	if (!word_in(list, LS_LANG_CODE[l]) && !word_in(list, LS_LANG_DIR[l]))
 		return false
