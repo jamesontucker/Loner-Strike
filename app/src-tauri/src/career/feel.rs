@@ -407,7 +407,7 @@ pub fn contracts(c: &Career, n: &Night, count: usize) -> Vec<Contract> {
                 }
                 "coach.keepSide" => {
                     if s("side").contains("CT") {
-                        push(mk("defuse", 1, "", String::new(), Msg::new("career.feel.goal.defuseOnce", "defuse the bomb once"), Msg::new("career.feel.goal.aDefuse", "a defuse"), "site", Msg::new("career.feel.reward.defuseScrapbook", "a defuse in your scrapbook"), &note.key, Msg::new("career.feel.why.wonCt", "You won {{won}} of {{of}} CT rounds last time: finish them.").arg("won", s("won")).arg("of", s("of"))));
+                        push(mk("defuse", 1, "", String::new(), Msg::new("career.feel.goal.defuseOnce", "defuse the bomb once"), Msg::new("career.feel.goal.aDefuse", "a defuse"), "site", Msg::new("career.feel.reward.defuseScrapbook", "a defuse in your scrapbook"), &note.key, Msg::new("career.feel.why.wonCt", "You won {{won}} of {{of}} CT rounds last time: close them out.").arg("won", s("won")).arg("of", s("of"))));
                     } else {
                         let t = scale(6);
                         push(mk("plant", t, "", String::new(), Msg::plural("career.feel.goal.plantBombs", "plant {{count}} bomb", "plant {{count}} bombs").count(t), Msg::plural("career.feel.goal.plants", "{{count}} plant", "{{count}} plants").count(t), "trust", caller_trust(), &note.key, Msg::new("career.feel.why.wonT", "You won {{won}} of {{of}} T rounds last time: get the bomb down.").arg("won", s("won")).arg("of", s("of"))));

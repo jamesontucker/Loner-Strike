@@ -144,7 +144,7 @@ const RAD: &[Switch] = &[
     sw("-scale", Num(0.0, 64.0), crate::i18n::Msg::new("tools.compileProfiles.help.rad.scale", "All light times this.")),
     sw("-gamma", Num(0.1, 4.0), crate::i18n::Msg::new("tools.compileProfiles.help.rad.gamma", "Lighting gamma (default 0.55).")),
     sw("-sky", Num(0.0, 1.0), crate::i18n::Msg::new("tools.compileProfiles.help.rad.sky", "How much sunlight reaches the shade outside.")),
-    sw("-noskyfix", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.rad.noskyfix", "light_environment isn't everywhere.")),
+    sw("-noskyfix", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.rad.noskyfix", "light_environment doesn't light the whole map from the sky (the old way).")),
     sw("-incremental", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.rad.incremental", "Keep the light transfers in a file to reuse next time.")),
     sw("-colourgamma", Rgb(0.1, 4.0), crate::i18n::Msg::new("tools.compileProfiles.help.rad.colourgamma", "Gamma for red, green and blue.")),
     sw("-colourscale", Rgb(0.0, 64.0), crate::i18n::Msg::new("tools.compileProfiles.help.rad.colourscale", "Light scale for red, green and blue.")),

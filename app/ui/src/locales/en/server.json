@@ -490,7 +490,7 @@
         "untraded_one": "{{count}} of your deaths weren't traded last time.",
         "untraded_other": "{{count}} of your deaths weren't traded last time.",
         "wentKd": "{{name}} went {{k}}-{{d}} last time.",
-        "wonCt": "You won {{won}} of {{of}} CT rounds last time: finish them.",
+        "wonCt": "You won {{won}} of {{of}} CT rounds last time: close them out.",
         "wonOpenings": "{{name}} won {{won}} opening duels last time: keep it.",
         "wonT": "You won {{won}} of {{of}} T rounds last time: get the bomb down."
       }
@@ -4022,7 +4022,7 @@
           "noemitterrange": "Don't fix pointy texture lights.",
           "nolerp": "Nearest bounce light instead of blending.",
           "nopaque": "Brush entities set to cast shadows don't, this time.",
-          "noskyfix": "light_environment isn't everywhere.",
+          "noskyfix": "light_environment doesn't light the whole map from the sky (the old way).",
           "nospread": "No spread on the sun's light.",
           "nostudioshadow": "Models don't cast shadows, this time.",
           "notexscale": "Light samples don't follow the texture's scale.",
