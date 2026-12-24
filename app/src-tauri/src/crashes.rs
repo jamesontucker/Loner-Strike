@@ -549,11 +549,11 @@ fn alerts_for(id: &str) -> bool {
 fn set_alerts(e: &Entry, on: bool) -> Result<(), String> {
     if on && crate::webstatus::read_hook("live", &e.id).is_none() {
         return Err(if e.remote.is_some() {
-            "Link the server's Discord status channel first (Website, downloads & Discord), then turn this on."
+            crate::i18n::Msg::new("crashes.linkDiscordStatusChannelFirst", "Link the server's Discord status channel first (Website, downloads & Discord), then turn this on.")
         } else {
-            "Paste the Discord channel's webhook link first, then turn this on."
+            crate::i18n::Msg::new("crashes.pasteDiscordWebhookFirst", "Paste the Discord channel's webhook link first, then turn this on.")
         }
-        .into());
+        .en());
     }
     let _g = alerts_lock().lock().unwrap_or_else(|x| x.into_inner());
     let mut a = load_alerts();

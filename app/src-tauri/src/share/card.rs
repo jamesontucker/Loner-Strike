@@ -99,28 +99,28 @@ pub fn decode_images(imgs: &BTreeMap<String, String>) -> Result<BTreeMap<String,
     let mut total = 0;
     for (k, v) in imgs {
         if !k.chars().all(|c| c.is_ascii_alphanumeric() || c == '_') || k.len() > 32 {
-            return Err("A picture's name is letters, digits and _ only.".into());
+            return Err(crate::i18n::Msg::new("share.card.picturesNameLettersDigits", "A picture's name is letters, digits and _ only.").en().into());
         }
         let v = v.trim();
         let v = v.split_once("base64,").map(|(_, b)| b).unwrap_or(v);
         if v.len() > MAX_IMAGE / 3 * 4 + 4 {
-            return Err("That picture is too big.".into());
+            return Err(crate::i18n::Msg::new("share.card.pictureTooBig", "That picture is too big.").en().into());
         }
-        let bytes = base64::engine::general_purpose::STANDARD.decode(v).map_err(|_| "That isn't a picture.".to_string())?;
+        let bytes = base64::engine::general_purpose::STANDARD.decode(v).map_err(|_| crate::i18n::Msg::new("share.card.isntPicture", "That isn't a picture.").en())?;
         total += bytes.len();
         if total > MAX_IMAGES_TOTAL {
-            return Err("Those pictures are too big together.".into());
+            return Err(crate::i18n::Msg::new("share.card.thosePicturesAreToo", "Those pictures are too big together.").en().into());
         }
         let mime = if bytes.starts_with(b"\x89PNG\r\n\x1a\n") {
             "image/png"
         } else if bytes.starts_with(&[0xff, 0xd8, 0xff]) {
             "image/jpeg"
         } else {
-            return Err("Pictures on a card are PNG or JPEG.".into());
+            return Err(crate::i18n::Msg::new("share.card.picturesCardArePng", "Pictures on a card are PNG or JPEG.").en().into());
         };
-        let (w, h) = image::ImageReader::new(std::io::Cursor::new(&bytes)).with_guessed_format().ok().and_then(|r| r.into_dimensions().ok()).ok_or("That picture couldn't be read.")?;
+        let (w, h) = image::ImageReader::new(std::io::Cursor::new(&bytes)).with_guessed_format().ok().and_then(|r| r.into_dimensions().ok()).ok_or_else(|| crate::i18n::Msg::new("caps.thatPictureCouldntBeRead", "That picture couldn't be read.").en())?;
         if w == 0 || h == 0 || w > 16384 || h > 16384 {
-            return Err("That picture's size is out of range.".into());
+            return Err(crate::i18n::Msg::new("share.card.picturesSizeOutRange", "That picture's size is out of range.").en().into());
         }
         out.insert(k.clone(), Img { mime, b64: base64::engine::general_purpose::STANDARD.encode(&bytes), w, h });
     }
@@ -154,7 +154,7 @@ pub fn render(req: &CardReq) -> Result<(Vec<u8>, u32, u32), String> {
 /// The SVG for a card.
 pub fn svg(req: &CardReq, imgs: &BTreeMap<String, Img>, w: u32, h: u32) -> Result<String, String> {
     if !TEMPLATES.iter().any(|(t, _)| *t == req.template) {
-        return Err(format!("There's no card called \"{}\".", req.template.chars().take(40).collect::<String>()));
+        return Err(crate::i18n::Msg::new("share.card.theresNoCardCalled", "There's no card called \"{{name}}\".").arg("name", req.template.chars().take(40).collect::<String>()).en());
     }
     let empty = Value::Object(Default::default());
     let d = if req.data.is_object() { &req.data } else { &empty };
@@ -200,10 +200,10 @@ pub fn rasterize(svg: &str, w: u32, h: u32) -> Result<(Vec<u8>, u32, u32), Strin
         }),
         resolve_string: Box::new(|_, _| None),
     };
-    let tree = usvg::Tree::from_str(svg, &opt).map_err(|e| format!("The card couldn't be drawn ({e})."))?;
-    let mut pix = tiny_skia::Pixmap::new(w, h).ok_or("The card's size is out of range.")?;
+    let tree = usvg::Tree::from_str(svg, &opt).map_err(|e| crate::i18n::Msg::new("share.card.cardCouldntDrawn", "The card couldn't be drawn ({{reason}}).").arg("reason", &e).en())?;
+    let mut pix = tiny_skia::Pixmap::new(w, h).ok_or_else(|| crate::i18n::Msg::new("share.card.cardsSizeOutRange", "The card's size is out of range.").en())?;
     resvg::render(&tree, tiny_skia::Transform::default(), &mut pix.as_mut());
-    let png = pix.encode_png().map_err(|e| format!("The card couldn't be saved as a picture ({e})."))?;
+    let png = pix.encode_png().map_err(|e| crate::i18n::Msg::new("share.card.cardCouldntSavedPicture", "The card couldn't be saved as a picture ({{reason}}).").arg("reason", &e).en())?;
     Ok((png, w, h))
 }
 

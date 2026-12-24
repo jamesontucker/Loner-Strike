@@ -124,7 +124,7 @@ pub fn playback_times<R: Read + Seek>(r: &mut R, h: &Header) -> Option<(f32, f32
 /// just before the first frame at `t` seconds or later (t from the part's first frame), or
 /// before its end. The directory and the header's pointer to it are rewritten to match.
 pub fn with_commands<R: Read + Seek, W: Write + Seek>(r: &mut R, h: &Header, out: &mut W, cmds: &[(f32, String)]) -> Result<(), String> {
-    let bad = || "This demo is damaged, so a clip can't be made from it.".to_string();
+    let bad = || crate::i18n::Msg::new("tools.clip.demoDamagedClipCant", "This demo is damaged, so a clip can't be made from it.").en();
     let io = |e: std::io::Error| e.to_string();
     let pi = playback_index(h).ok_or_else(bad)?;
     // (parts one after another, never the same bytes twice: the copy can't outgrow the demo)
@@ -717,7 +717,7 @@ fn start(st: &Shared, places: &[Place], req: StartReq) -> Result<Value, String> 
         return Err(crate::i18n::Msg::new("tools.demos.demoRecordedIsntGame", "This demo was recorded on {{map}}, which isn't in your game. Get that map first (Maps or Get more), then watch it.").arg("map", &header.map).en());
     }
     let mut f = std::fs::File::open(&path).map_err(|_| demos::GONE.to_string())?;
-    let (t0, t1) = playback_times(&mut f, &header).ok_or("This demo is damaged, so a clip can't be made from it.")?;
+    let (t0, t1) = playback_times(&mut f, &header).ok_or_else(|| crate::i18n::Msg::new("tools.clip.demoDamagedClipCant", "This demo is damaged, so a clip can't be made from it.").en())?;
     let length = (t1 - t0).max(0.0);
     let to = req.to.unwrap_or(length).clamp(0.0, length);
     let from = req.from.unwrap_or(to - DEFAULT_CLIP).clamp(0.0, to);
@@ -745,7 +745,7 @@ fn start(st: &Shared, places: &[Place], req: StartReq) -> Result<Value, String> 
     });
     STOP.store(false, Ordering::SeqCst);
     std::thread::spawn(move || {
-        let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| job(&plan))).unwrap_or_else(|_| Err("Loner-Strike hit an internal error making the clip.".into()));
+        let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| job(&plan))).unwrap_or_else(|_| Err(crate::i18n::Msg::new("tools.clip.lonerStrikeHitInternal", "Loner-Strike hit an internal error making the clip.").en().into()));
         tidy(&plan.hl, &plan.dir);
         tidy_left(&left_dir(), None);
         update(|c| match r {

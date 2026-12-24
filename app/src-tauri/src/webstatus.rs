@@ -118,7 +118,7 @@ pub fn tunnel_unit(id: &str) -> String {
     format!("lonerstrike-{id}-tunnel")
 }
 
-const DOMAIN_HELP: &str = "Enter a name like status.example.com.";
+const DOMAIN_HELP: crate::i18n::Msg = crate::i18n::Msg::new("webstatus.enterNameLikeStatus", "Enter a name like status.example.com.");
 
 /// A host name for the status page: at least two labels, letters, digits and dashes,
 /// not an IP address. Comes back lowercase.
@@ -126,12 +126,12 @@ pub fn clean_domain(text: &str) -> Result<String, String> {
     let t = text.trim().trim_end_matches('.').to_ascii_lowercase();
     let t = t.strip_prefix("https://").or_else(|| t.strip_prefix("http://")).unwrap_or(&t).trim_end_matches('/').to_string();
     if t.is_empty() || t.len() > 253 || !t.chars().all(|c| c.is_ascii_alphanumeric() || c == '.' || c == '-') {
-        return Err(DOMAIN_HELP.into());
+        return Err(DOMAIN_HELP.en());
     }
     let labels: Vec<&str> = t.split('.').collect();
     let label_ok = |l: &&str| !l.is_empty() && l.len() <= 63 && !l.starts_with('-') && !l.ends_with('-');
     if labels.len() < 2 || !labels.iter().all(label_ok) || labels.last().unwrap().chars().all(|c| c.is_ascii_digit()) {
-        return Err(DOMAIN_HELP.into());
+        return Err(DOMAIN_HELP.en());
     }
     Ok(t)
 }
@@ -140,7 +140,7 @@ pub fn clean_domain(text: &str) -> Result<String, String> {
 /// of it, like Cloudflare Pages' previews), or http://localhost[:port] for trying a site on
 /// your own computer. No path. Comes back lowercase, without a final /.
 pub fn clean_origin(text: &str) -> Result<String, String> {
-    let bad = || format!("\"{}\" isn't a site address. Enter one like https://example.com.", text.trim());
+    let bad = || crate::i18n::Msg::new("webstatus.notASiteAddress", "\"{{site}}\" isn't a site address. Enter one like https://example.com.").arg("site", text.trim()).en();
     let t = text.trim().trim_end_matches('/').to_ascii_lowercase();
     let (scheme, rest) = t.split_once("://").ok_or_else(bad)?;
     let (host, port) = match rest.rsplit_once(':') {
@@ -289,7 +289,7 @@ pub fn validate(mut s: Settings, me: &Entry, all: &[Entry]) -> Result<Settings, 
             return Err(crate::i18n::Msg::new("webstatus.theVisitCounterCountsVisits", "The visit counter counts visits to your website. Enter your site under Sites that may show it, like https://example.com.").en().into());
         }
         if let Some(o) = all.iter().find(|o| o.id != me.id && o.web_status.enabled && o.web_status.domain == s.domain) {
-            return Err(format!("\"{}\" already uses {}. Pick another address.", o.name, s.domain));
+            return Err(crate::i18n::Msg::new("webstatus.addressAlreadyUsed", "\"{{name}}\" already uses {{host}}. Pick another address.").arg("name", &o.name).arg("host", &s.domain).en());
         }
     }
     // picked once and kept, so a tunnel's hostname in Cloudflare stays right
@@ -385,19 +385,19 @@ pub fn saved_hooks(id: &str) -> Vec<String> {
 /// URL): https://discord.com/api/webhooks/<id>/<token>, without anything after it.
 pub fn clean_hook(text: &str) -> Result<String, String> {
     // (the same steps as the app's pages: WebStatus.tsx HOOK_HOWTO)
-    const HELP: &str = "That isn't a Discord webhook link. In Discord, open the channel's settings (Edit Channel), then Integrations, then Webhooks. Make a new webhook and press Copy Webhook URL.";
+    const HELP: crate::i18n::Msg = crate::i18n::Msg::new("webstatus.notADiscordWebhookLink", "That isn't a Discord webhook link. In Discord, open the channel's settings (Edit Channel), then Integrations, then Webhooks. Make a new webhook and press Copy Webhook URL.");
     let t = text.trim();
     let rest = ["https://discord.com/api/webhooks/", "https://discordapp.com/api/webhooks/", "https://ptb.discord.com/api/webhooks/", "https://canary.discord.com/api/webhooks/"]
         .iter()
         .find_map(|p| t.strip_prefix(p))
-        .ok_or(HELP)?;
+        .ok_or_else(|| HELP.en())?;
     let rest = rest.split(['?', '#']).next().unwrap_or("");
     let mut parts = rest.split('/');
-    let (Some(hid), Some(token)) = (parts.next(), parts.next()) else { return Err(HELP.into()) };
+    let (Some(hid), Some(token)) = (parts.next(), parts.next()) else { return Err(HELP.en()) };
     let ok_id = !hid.is_empty() && hid.len() <= 25 && hid.chars().all(|c| c.is_ascii_digit());
     let ok_token = (20..=100).contains(&token.len()) && token.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_');
     if !ok_id || !ok_token || parts.next().is_some_and(|x| !x.is_empty()) {
-        return Err(HELP.into());
+        return Err(HELP.en());
     }
     Ok(format!("https://discord.com/api/webhooks/{hid}/{token}"))
 }

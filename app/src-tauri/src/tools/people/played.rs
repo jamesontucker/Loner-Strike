@@ -601,7 +601,7 @@ fn put_named(p: &mut People, f: Fixed) -> Result<(), String> {
         return Ok(());
     }
     if p.fixed.len() >= MAX_PEOPLE {
-        return Err(format!("There's room for {MAX_PEOPLE} named bots and that's reached: take one out first."));
+        return Err(crate::i18n::Msg::new("tools.people.played.theresRoomNamedBots", "There's room for {{max}} named bots and that's reached: take one out first.").arg("max", MAX_PEOPLE).en());
     }
     p.fixed.push(f);
     Ok(())

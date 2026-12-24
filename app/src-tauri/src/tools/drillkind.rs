@@ -100,7 +100,7 @@ fn keys<T: Serialize + Default>(also: &[&str]) -> Vec<String> {
 fn only_known(o: &Map<String, Value>, known: &[String], part: &str) -> Result<(), String> {
     if let Some(k) = o.keys().find(|k| !known.contains(k)) {
         let k: String = k.chars().filter(|c| !c.is_control()).take(40).collect();
-        return Err(format!("The drill file has something a drill doesn't ({part}\"{k}\"), so it wasn't added."));
+        return Err(crate::i18n::Msg::new("tools.drillShare.drillFileHasSomething", "The drill file has something a drill doesn't ({{part}}\"{{key}}\"), so it wasn't added.").arg("part", &part).arg("key", &k).en());
     }
     Ok(())
 }
@@ -110,13 +110,13 @@ fn only_known(o: &Map<String, Value>, known: &[String], part: &str) -> Result<()
 /// one of yours (builtin off, id as it came).
 pub fn check_shared(bytes: &[u8]) -> Result<Drill, String> {
     if bytes.len() > MAX_FILE {
-        return Err("The drill file is too big to be a drill, so it wasn't added.".into());
+        return Err(crate::i18n::Msg::new("tools.drillShare.drillFileTooBig", "The drill file is too big to be a drill, so it wasn't added.").en().into());
     }
     let bad = || "The download's drill file can't be read, so it wasn't added.".to_string();
     let v: Value = serde_json::from_slice(bytes).map_err(|_| bad())?;
     let o = v.as_object().ok_or_else(bad)?;
     if o.get("schema").and_then(Value::as_str) != Some(drill::SCHEMA) {
-        return Err("The download's file isn't a Loner-Strike drill, so it wasn't added.".into());
+        return Err(crate::i18n::Msg::new("tools.drillShare.downloadsFileIsntLoner", "The download's file isn't a Loner-Strike drill, so it wasn't added.").en().into());
     }
     only_known(o, &keys::<Drill>(&["uid"]), "")?;
     for (part, known) in [("loadout", keys::<Loadout>(&[])), ("rules", keys::<Rules>(&[])), ("plan", keys::<PlanPick>(&[]))] {
@@ -130,7 +130,7 @@ pub fn check_shared(bytes: &[u8]) -> Result<Drill, String> {
         let list = x.as_array().ok_or_else(bad)?;
         spots += list.len();
         if spots > MAX_SPOTS {
-            return Err(format!("The drill has more than {MAX_SPOTS} spots, so it wasn't added."));
+            return Err(crate::i18n::Msg::new("tools.drillShare.drillHasMoreThan", "The drill has more than {{max}} spots, so it wasn't added.").arg("max", MAX_SPOTS).en());
         }
         for s in list {
             only_known(s.as_object().ok_or_else(bad)?, &known, &format!("{part} "))?;
@@ -143,7 +143,7 @@ pub fn check_shared(bytes: &[u8]) -> Result<Drill, String> {
     }
     let mut d: Drill = serde_json::from_value(v).map_err(|_| bad())?;
     d.builtin = false;
-    d.check().map_err(|e| format!("The download's drill doesn't check out ({e}), so it wasn't added."))?;
+    d.check().map_err(|e| crate::i18n::Msg::new("tools.drillShare.downloadsDrillDoesntCheck", "The download's drill doesn't check out ({{reason}}), so it wasn't added.").arg("reason", &e).en())?;
     Ok(d)
 }
 
@@ -270,7 +270,7 @@ pub fn build_package(id: &str, req: &PublishReq, out_dir: &Path) -> Result<Packa
     if let Some(why) = package_refusal(&item, &contents) {
         return Err(why);
     }
-    std::fs::create_dir_all(out_dir).map_err(|e| format!("Couldn't make the packages folder ({e})."))?;
+    std::fs::create_dir_all(out_dir).map_err(|e| crate::i18n::Msg::new("tools.classes.share.noFolder", "Couldn't make the packages folder ({{reason}}).").arg("reason", &e).en())?;
     let stem = stem_of(&title);
     let mut buf = std::io::Cursor::new(Vec::new());
     {
@@ -284,17 +284,17 @@ pub fn build_package(id: &str, req: &PublishReq, out_dir: &Path) -> Result<Packa
     }
     let bytes = buf.into_inner();
     if bytes.len() as u64 > MAX_ZIP {
-        return Err("The drill is too big to share.".into());
+        return Err(crate::i18n::Msg::new("tools.drillShare.drillTooBigShare", "The drill is too big to share.").en().into());
     }
-    crate::sys::write_atomic(&out_dir.join(format!("{stem}.zip")), &bytes).map_err(|e| format!("Couldn't save the package ({e})."))?;
+    crate::sys::write_atomic(&out_dir.join(format!("{stem}.zip")), &bytes).map_err(|e| crate::i18n::Msg::new("tools.classes.share.cantSave", "Couldn't save the package ({{reason}}).").arg("reason", &e).en())?;
     let shot_dir = out_dir.join(format!("{stem}-screenshots"));
     let _ = std::fs::remove_dir_all(&shot_dir);
     let mut names = Vec::new();
     if !shots.is_empty() {
-        std::fs::create_dir_all(&shot_dir).map_err(|e| format!("Couldn't save the screenshots ({e})."))?;
+        std::fs::create_dir_all(&shot_dir).map_err(|e| crate::i18n::Msg::new("tools.community.couldntSaveTheScreenshots", "Couldn't save the screenshots ({{reason}}).").arg("reason", &e).en())?;
         for (i, (pic, ext)) in shots.iter().enumerate() {
             let n = format!("{stem}-{}.{ext}", i + 1);
-            std::fs::write(shot_dir.join(&n), pic).map_err(|e| format!("Couldn't save the screenshots ({e})."))?;
+            std::fs::write(shot_dir.join(&n), pic).map_err(|e| crate::i18n::Msg::new("tools.community.couldntSaveTheScreenshots", "Couldn't save the screenshots ({{reason}}).").arg("reason", &e).en())?;
             names.push(n);
         }
     }
@@ -354,11 +354,11 @@ pub fn package_files_ok(names: &[String]) -> Result<(), String> {
     for n in names {
         if !PACKAGE_FILES.contains(&n.to_ascii_lowercase().as_str()) {
             let n: String = n.chars().filter(|c| !c.is_control()).take(80).collect();
-            return Err(format!("The drill's download has a file a drill doesn't (\"{n}\"), so it wasn't added."));
+            return Err(crate::i18n::Msg::new("tools.drillShare.drillsDownloadHasFile", "The drill's download has a file a drill doesn't (\"{{name}}\"), so it wasn't added.").arg("name", &n).en());
         }
     }
     if !names.iter().any(|n| n.eq_ignore_ascii_case(PKG_DRILL)) {
-        return Err("The download has no drill in it.".into());
+        return Err(crate::i18n::Msg::new("tools.drillShare.downloadHasNoDrill", "The download has no drill in it.").en().into());
     }
     Ok(())
 }
@@ -372,16 +372,16 @@ fn path_of(key: &str) -> PathBuf {
 pub fn install_shared(src: &Path, mut note: super::communitylib::Installed, item: Option<&Item>, have_map: &dyn Fn(&str) -> bool) -> Result<Value, String> {
     let names: Vec<String> = crate::archive::walk(src).iter().filter_map(|p| p.strip_prefix(src).ok().map(|r| r.to_string_lossy().replace('\\', "/"))).collect();
     package_files_ok(&names)?;
-    let rel = names.iter().find(|n| n.eq_ignore_ascii_case(PKG_DRILL)).ok_or("The download has no drill in it.")?;
+    let rel = names.iter().find(|n| n.eq_ignore_ascii_case(PKG_DRILL)).ok_or_else(|| crate::i18n::Msg::new("tools.drillShare.downloadHasNoDrill", "The download has no drill in it.").en())?;
     let path = src.join(rel);
     if std::fs::metadata(&path).map(|m| m.len()).unwrap_or(u64::MAX) > MAX_FILE as u64 {
-        return Err("The drill file is too big to be a drill, so it wasn't added.".into());
+        return Err(crate::i18n::Msg::new("tools.drillShare.drillFileTooBig", "The drill file is too big to be a drill, so it wasn't added.").en().into());
     }
     let mut d = check_shared(&std::fs::read(&path).map_err(|e| e.to_string())?)?;
     // the list's entry and the file agree on what it is
     if let Some(k) = item.and_then(|i| i.drill.as_ref()) {
         if k.kind != d.kind || !k.map.eq_ignore_ascii_case(&d.map) {
-            return Err("The drill in the download isn't the one its Community page says (another map or kind), so it wasn't added.".into());
+            return Err(crate::i18n::Msg::new("tools.drillShare.drillDownloadIsntOne", "The drill in the download isn't the one its Community page says (another map or kind), so it wasn't added.").en().into());
         }
     }
     let key = note.key();
@@ -421,7 +421,7 @@ pub fn uninstall_shared(key: &str) -> Result<(), String> {
 pub fn keep(key: &str, prev: &Path) -> Result<(), String> {
     let p = path_of(key);
     if p.is_file() {
-        std::fs::copy(&p, prev.join("drill.lsdrill")).map_err(|e| format!("Couldn't keep the version you have ({e})."))?;
+        std::fs::copy(&p, prev.join("drill.lsdrill")).map_err(|e| crate::i18n::Msg::new("tools.communitylib.couldntKeepVersionWhy", "Couldn't keep the version you have ({{reason}}).").arg("reason", &e).en())?;
     }
     Ok(())
 }
@@ -431,7 +431,7 @@ pub fn restore_kept(key: &str, prev: &Path) -> Result<(), String> {
     let kept = prev.join("drill.lsdrill");
     if kept.is_file() {
         let _ = std::fs::create_dir_all(drill::drills_dir());
-        std::fs::copy(&kept, path_of(key)).map_err(|e| format!("Couldn't put the earlier version back ({e})."))?;
+        std::fs::copy(&kept, path_of(key)).map_err(|e| crate::i18n::Msg::new("tools.communitylib.couldntPutTheEarlierVersion", "Couldn't put the earlier version back ({{reason}}).").arg("reason", &e).en())?;
     }
     Ok(())
 }
@@ -486,7 +486,7 @@ fn packages_dir() -> PathBuf {
 }
 
 async fn blocking(f: impl FnOnce() -> Result<Value, String> + Send + 'static) -> Response {
-    let r = tokio::task::spawn_blocking(f).await.unwrap_or_else(|_| Err("That didn't work.".into()));
+    let r = tokio::task::spawn_blocking(f).await.unwrap_or_else(|_| Err(crate::i18n::Msg::new("practice.failed", "That didn't work.").en().into()));
     match r {
         Ok(v) => Json(v).into_response(),
         Err(e) => Json(json!({"error": e})).into_response(),

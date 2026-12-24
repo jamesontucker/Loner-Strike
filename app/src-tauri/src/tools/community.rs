@@ -1725,10 +1725,13 @@ fn fetch_creatures(st: &Shared, entry: &Item, idx: &Index, game_dir: &Path, dept
     let mut added: Vec<String> = Vec::new();
     for (n, it) in creature_deps(entry, idx, game_dir) {
         let Some(it) = it.filter(|_| missing(&n)) else { continue };
-        let v = start_try_with(st, it.model, it.gb, None, true, &[], Some(true), depth + 1).map_err(|e| format!("Couldn't get the creature {n} from Community ({e})."))?;
+        let v = start_try_with(st, it.model, it.gb, None, true, &[], Some(true), depth + 1).map_err(|e| crate::i18n::Msg::new("tools.community.couldntGetCreatureCommunity", "Couldn't get the creature {{name}} from Community ({{reason}}).").arg("name", &n).arg("reason", &e).en())?;
         if v["ok"] != json!(true) {
-            let why = v["needsConfirm"].as_str().map(|q| format!(" It asks first: {q} Open {} on Community to install it.", it.name)).unwrap_or_default();
-            return Err(format!("Couldn't get the creature {n} from Community.{why}"));
+            let m = match v["needsConfirm"].as_str() {
+                Some(q) => crate::i18n::Msg::new("tools.community.couldntGetCreatureAsks", "Couldn't get the creature {{name}} from Community. It asks first: {{question}} Open {{item}} on Community to install it.").arg("question", q).arg("item", &it.name),
+                None => crate::i18n::Msg::new("tools.community.couldntGetCreaturePlain", "Couldn't get the creature {{name}} from Community."),
+            };
+            return Err(m.arg("name", &n).en());
         }
         // (what it brought must really be the creature that was needed)
         if missing(&n) {
@@ -1751,10 +1754,13 @@ fn fetch_classes(st: &Shared, needs: &[String], idx: &Index, game_dir: &Path, de
             continue;
         }
         done.push((it.model, it.gb));
-        let v = start_try_with(st, it.model, it.gb, None, true, &[], Some(true), depth + 1).map_err(|e| format!("Couldn't get the class {n} from Community ({e})."))?;
+        let v = start_try_with(st, it.model, it.gb, None, true, &[], Some(true), depth + 1).map_err(|e| crate::i18n::Msg::new("tools.community.couldntGetClassCommunity", "Couldn't get the class {{name}} from Community ({{reason}}).").arg("name", &n).arg("reason", &e).en())?;
         if v["ok"] != json!(true) {
-            let why = v["needsConfirm"].as_str().map(|q| format!(" It asks first: {q} Open {} on Community to install it.", it.name)).unwrap_or_default();
-            return Err(format!("Couldn't get the class {n} from Community.{why}"));
+            let m = match v["needsConfirm"].as_str() {
+                Some(q) => crate::i18n::Msg::new("tools.community.couldntGetClassAsks", "Couldn't get the class {{name}} from Community. It asks first: {{question}} Open {{item}} on Community to install it.").arg("question", q).arg("item", &it.name),
+                None => crate::i18n::Msg::new("tools.community.couldntGetClassPlain", "Couldn't get the class {{name}} from Community."),
+            };
+            return Err(m.arg("name", &n).en());
         }
         // (what it brought must really be the class that was needed)
         if !super::classkind::classes_missing(game_dir, std::slice::from_ref(&n)).is_empty() {
@@ -1778,10 +1784,13 @@ fn fetch_weapons(st: &Shared, needs: &[String], idx: &Index, game_dir: &Path, de
         done.push((it.model, it.gb));
         // (a dependency whose logic does more than its own game isn't fetched silently: its
         // question comes back and the install stops, so the player sees it on its own page)
-        let v = start_try_with(st, it.model, it.gb, None, true, &[], Some(true), depth + 1).map_err(|e| format!("Couldn't get the weapon {n} from Community ({e})."))?;
+        let v = start_try_with(st, it.model, it.gb, None, true, &[], Some(true), depth + 1).map_err(|e| crate::i18n::Msg::new("tools.community.couldntGetWeaponCommunity", "Couldn't get the weapon {{name}} from Community ({{reason}}).").arg("name", &n).arg("reason", &e).en())?;
         if v["ok"] != json!(true) {
-            let why = v["needsConfirm"].as_str().map(|q| format!(" It asks first: {q} Open {} on Community to install it.", it.name)).unwrap_or_default();
-            return Err(format!("Couldn't get the weapon {n} from Community.{why}"));
+            let m = match v["needsConfirm"].as_str() {
+                Some(q) => crate::i18n::Msg::new("tools.community.couldntGetWeaponAsks", "Couldn't get the weapon {{name}} from Community. It asks first: {{question}} Open {{item}} on Community to install it.").arg("question", q).arg("item", &it.name),
+                None => crate::i18n::Msg::new("tools.community.couldntGetWeaponPlain", "Couldn't get the weapon {{name}} from Community."),
+            };
+            return Err(m.arg("name", &n).en());
         }
         // (what it brought must really be the weapon that was needed)
         if !super::weaponkind::weapons_missing(game_dir, std::slice::from_ref(&n)).is_empty() {
@@ -1796,7 +1805,7 @@ fn fetch_weapons(st: &Shared, needs: &[String], idx: &Index, game_dir: &Path, de
 /// (each its own Community weapon, noted in the library), false skips them, None asks.
 pub fn start_try_with(st: &Shared, model: Model, id: i64, asked: Option<i64>, confirmed: bool, said_yes_to: &[String], with_weapons: Option<bool>, depth: u8) -> Result<Value, String> {
     if depth > MAX_DEPTH {
-        return Err("Its custom weapons need each other in a loop, so they weren't installed.".into());
+        return Err(crate::i18n::Msg::new("tools.community.customWeaponsNeedEach", "Its custom weapons need each other in a loop, so they weren't installed.").en().into());
     }
     let game = st.local_game().ok_or(NO_GAME)?;
     let (idx, _) = index(false);

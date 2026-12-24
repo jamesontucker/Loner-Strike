@@ -403,7 +403,7 @@ impl Ledger {
         // (never makes the game's record folder: a game without one has no Loner-Strike to note
         // the file for, and a removal that just took the folder away would leave it untracked)
         if !self.path.parent().is_some_and(Path::is_dir) {
-            return Err("Loner-Strike isn't set up in this game".into());
+            return Err(crate::i18n::Msg::new("navs.lonerStrikeIsntSet", "Loner-Strike isn't set up in this game").en().into());
         }
         let mut aside = None;
         if dest.is_file() && crate::setup::record::was_there_before(game_dir, &rel) {

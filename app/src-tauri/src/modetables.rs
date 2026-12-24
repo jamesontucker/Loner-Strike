@@ -690,7 +690,7 @@ async fn api_get(State(st): State<Shared>, Query(q): Query<GetQuery>) -> Json<Va
     let Some(g) = st.game() else { return Json(json!({"error": crate::i18n::Msg::new("saved.couldntFindTheGame", "Couldn't find the game.").en()})) };
     let v = tokio::task::spawn_blocking(move || -> Result<Value, String> {
         if !crate::maps::safe_arg(&q.mode) {
-            return Err("That isn't a mode.".into());
+            return Err(crate::i18n::Msg::new("modetables.isntMode", "That isn't a mode.").en().into());
         }
         let mut files = Files::new();
         for f in files_for(&q.mode) {
@@ -739,14 +739,14 @@ struct LootItem {
 fn save(g: &crate::game::Game, req: SetReq) -> Result<usize, String> {
     let _held = LOCK.lock().unwrap_or_else(|e| e.into_inner());
     if req.table == "loot" {
-        let key = loot_mode(&req.mode).ok_or("That mode has no loot tables.")?;
-        let name = req.name.as_deref().filter(|n| !n.is_empty() && n.len() <= 31 && n.chars().all(|c| c.is_ascii_alphanumeric() || c == '_')).ok_or("That isn't a loot table.")?;
+        let key = loot_mode(&req.mode).ok_or_else(|| crate::i18n::Msg::new("modetables.modeHasNoLoot", "That mode has no loot tables.").en())?;
+        let name = req.name.as_deref().filter(|n| !n.is_empty() && n.len() <= 31 && n.chars().all(|c| c.is_ascii_alphanumeric() || c == '_')).ok_or_else(|| crate::i18n::Msg::new("modetables.isntLootTable", "That isn't a loot table.").en())?;
         let rel = format!("{DATA}/{key}.loot.ini");
         let mut tables = loot_tables(&read(g, &rel)?.unwrap_or_default());
         tables.retain(|(n, _)| n != name);
         if let Some(items) = req.items {
             if items.is_empty() || items.len() > 64 {
-                return Err("A loot table needs 1 to 64 items.".into());
+                return Err(crate::i18n::Msg::new("modetables.lootTableNeedsItems", "A loot table needs 1 to 64 items.").en().into());
             }
             let mut out = Vec::new();
             for i in items {
@@ -770,7 +770,7 @@ fn save(g: &crate::game::Game, req: SetReq) -> Result<usize, String> {
         }
     }
     let all = tables(&req.mode, &files);
-    let table = all.iter().find(|t| t.id == req.table).ok_or("That table isn't one of this mode's.")?;
+    let table = all.iter().find(|t| t.id == req.table).ok_or_else(|| crate::i18n::Msg::new("modetables.tableIsntOneModes", "That table isn't one of this mode's.").en())?;
     let mut changes: Vec<(Loc, String)> = Vec::new();
     for e in &req.rows {
         let row = table.rows.iter().find(|r| r.id == e.id).ok_or_else(|| format!("\"{}\" isn't in that table.", e.id))?;

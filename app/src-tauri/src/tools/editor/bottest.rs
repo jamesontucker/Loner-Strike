@@ -372,7 +372,7 @@ fn wait<T>(limit: Duration, stop: impl Fn(), mut done: impl FnMut() -> Option<T>
         }
         if began.elapsed() > limit {
             stop();
-            return Err("It took too long, so it was stopped.".into());
+            return Err(crate::i18n::Msg::new("tools.botTest.tookTooLongWas", "It took too long, so it was stopped.").en().into());
         }
         std::thread::sleep(Duration::from_millis(500));
     }
@@ -390,7 +390,7 @@ fn compile_step(st: &Shared) -> Result<Value, String> {
         || {
             let (id, running, label, fraction, result, error, stopped) = crate::tools::compile::job_now()?;
             if id != job {
-                return Some(Err("The compiler was started by something else.".to_string()));
+                return Some(Err(crate::i18n::Msg::new("tools.botTest.compilerWasStartedSomething", "The compiler was started by something else.").en()));
             }
             if running {
                 update(|r| {
@@ -403,14 +403,14 @@ fn compile_step(st: &Shared) -> Result<Value, String> {
                 _ if stopped => Err("stopped".into()),
                 (_, Some(e)) => Err(e),
                 (Some(v), None) => Ok(v),
-                (None, None) => Err("The compile didn't finish.".into()),
+                (None, None) => Err(crate::i18n::Msg::new("tools.botTest.compileDidntFinish", "The compile didn't finish.").en().into()),
             })
         },
     )?
 }
 
 fn teach_step(st: &Shared, map: &str) -> Result<(), String> {
-    let client = crate::servers::client(st).ok_or("Set up the game on this computer first.")?;
+    let client = crate::servers::client(st).ok_or_else(|| crate::i18n::Msg::new("tools.studio.settings.setGameComputerFirst", "Set up the game on this computer first.").en())?;
     crate::navs::start_learning(client, vec![map.to_string()], true)?;
     let mut seen = false;
     let mut idle = 0;
@@ -418,7 +418,7 @@ fn teach_step(st: &Shared, map: &str) -> Result<(), String> {
     wait(Duration::from_secs(50 * 60), crate::navs::stop_learning, || {
         let j = crate::setup::current();
         if j.kind != crate::navs::JOB_KIND && j.state == "running" {
-            return Some(Err("Setup started something else while bots were learning the map.".to_string()));
+            return Some(Err(crate::i18n::Msg::new("tools.botTest.setupStartedSomethingElse", "Setup started something else while bots were learning the map.").en()));
         }
         match j.state.as_str() {
             "running" => {
@@ -440,7 +440,7 @@ fn teach_step(st: &Shared, map: &str) -> Result<(), String> {
             }
             _ => {
                 idle += 1;
-                (idle > 20).then(|| if seen { Ok(()) } else { Err("Teaching bots didn't start.".to_string()) })
+                (idle > 20).then(|| if seen { Ok(()) } else { Err(crate::i18n::Msg::new("tools.botTest.teachingBotsDidntStart", "Teaching bots didn't start.").en()) })
             }
         }
     })?
@@ -470,7 +470,7 @@ fn sim_step(st: &Shared, p: &Plan) -> Result<String, String> {
         let v = crate::tools::health::run_now();
         let run = &v["run"];
         if run["id"].as_str() != Some(id.as_str()) {
-            return Some(Err("The map simulator was started by something else.".to_string()));
+            return Some(Err(crate::i18n::Msg::new("tools.botTest.mapSimulatorWasStarted", "The map simulator was started by something else.").en()));
         }
         if v["active"] == true {
             let d = run["detail"].as_str().unwrap_or("").to_string();
@@ -484,7 +484,7 @@ fn sim_step(st: &Shared, p: &Plan) -> Result<String, String> {
             return None;
         }
         Some(match run["phase"].as_str() {
-            Some("done") => run["report"].as_str().map(String::from).ok_or_else(|| "The simulation made no report.".to_string()),
+            Some("done") => run["report"].as_str().map(String::from).ok_or_else(|| crate::i18n::Msg::new("tools.botTest.simulationMadeNoReport", "The simulation made no report.").en()),
             Some("stopped") => Err(run["error"].as_str().map(String::from).unwrap_or_else(|| "stopped".into())),
             _ => Err(run["error"].as_str().map(String::from).unwrap_or_else(|| "The simulation didn't finish.".into())),
         })
@@ -492,9 +492,9 @@ fn sim_step(st: &Shared, p: &Plan) -> Result<String, String> {
 }
 
 fn save(dir: &Path, key: &str, v: &Value) -> Result<(), String> {
-    let f = file_of(dir, key).ok_or("That map can't keep a result.")?;
-    std::fs::create_dir_all(dir).map_err(|e| format!("Couldn't keep the result ({e})."))?;
-    crate::sys::write_atomic(&f, serde_json::to_vec(v).unwrap_or_default().as_slice()).map_err(|e| format!("Couldn't keep the result ({e})."))?;
+    let f = file_of(dir, key).ok_or_else(|| crate::i18n::Msg::new("tools.botTest.mapCantKeepResult", "That map can't keep a result.").en())?;
+    std::fs::create_dir_all(dir).map_err(|e| crate::i18n::Msg::new("tools.botTest.couldntKeepResult", "Couldn't keep the result ({{reason}}).").arg("reason", &e).en())?;
+    crate::sys::write_atomic(&f, serde_json::to_vec(v).unwrap_or_default().as_slice()).map_err(|e| crate::i18n::Msg::new("tools.botTest.couldntKeepResult", "Couldn't keep the result ({{reason}}).").arg("reason", &e).en())?;
     // the newest few maps' results stay
     let mut all: Vec<(std::time::SystemTime, PathBuf)> = std::fs::read_dir(dir)
         .into_iter()
@@ -546,7 +546,7 @@ fn run(st: Shared, p: Plan) -> Result<(), String> {
         r.detail = "Drawing the results".into();
         r.fraction = 0.97;
     });
-    let report = crate::tools::health::report_by_id(&id).ok_or("The simulation's report couldn't be read.")?;
+    let report = crate::tools::health::report_by_id(&id).ok_or_else(|| crate::i18n::Msg::new("tools.botTest.simulationsReportCouldntRead", "The simulation's report couldn't be read.").en())?;
     let rec = report.recording.as_deref().and_then(crate::tools::health::kept_recording);
     let mut v = layers(&report, rec.as_ref());
     v["map"] = json!(map);
@@ -571,7 +571,7 @@ fn start(st: &Shared, ed: &Ed, req: BotTestReq) -> Result<Value, String> {
         (s.doc.clone(), s.name.clone())
     };
     if doc.brushes.is_empty() {
-        return Err("The map has no brushes yet. Draw a room first.".into());
+        return Err(crate::i18n::Msg::new("tools.compile.mapHasNoBrushes", "The map has no brushes yet. Draw a room first.").en().into());
     }
     if let Some(why) = crate::tools::health::busy_now() {
         return Err(why);
@@ -581,18 +581,18 @@ fn start(st: &Shared, ed: &Ed, req: BotTestReq) -> Result<Value, String> {
         return Err(crate::tools::compile::NO_GAME.into());
     }
     if !crate::tools::compile::is_installed(&crate::tools::compile::install_dir()) {
-        return Err("Trying the map with bots compiles it first, and compiling needs SDHLT, a free GoldSrc map compiler. Download it in the Compile panel first.".into());
+        return Err(crate::i18n::Msg::new("tools.botTest.tryingMapBotsCompiles", "Trying the map with bots compiles it first, and compiling needs SDHLT, a free GoldSrc map compiler. Download it in the Compile panel first.").en().into());
     }
     let has = |c: &str| doc.entities.values().any(|e| e.classname().eq_ignore_ascii_case(c));
     if !has("info_player_start") && !has("info_player_deathmatch") {
-        return Err("Add spawn points first: bots need somewhere to start (a Terrorist spawn, info_player_start, and a CT spawn, info_player_deathmatch).".into());
+        return Err(crate::i18n::Msg::new("tools.botTest.addSpawnPointsFirst", "Add spawn points first: bots need somewhere to start (a Terrorist spawn, info_player_start, and a CT spawn, info_player_deathmatch).").en().into());
     }
     let map = crate::tools::compile::project_map_name(&doc, &name);
     let minutes = req.minutes.unwrap_or(MINUTES.1).clamp(MINUTES.0, MINUTES.2);
     let bots = req.bots.unwrap_or(BOTS.1).clamp(BOTS.0, BOTS.2);
     let mode = req.mode.map(|m| m.trim().to_string()).filter(|m| !m.is_empty());
     if mode.as_deref().is_some_and(|m| !mode_ok(m)) {
-        return Err("That isn't a game mode's id (letters, digits, _ and -, 32 at most).".into());
+        return Err(crate::i18n::Msg::new("tools.botTest.isntGameModesId", "That isn't a game mode's id (letters, digits, _ and -, 32 at most).").en().into());
     }
     let key = key_of(&doc, &map);
     let plan = Plan { map: map.clone(), key: key.clone(), fingerprint: fingerprint(&doc), minutes, bots, mode: mode.clone(), made_for: super::kits::made_for(&doc).into_iter().map(|m| m.id).collect(), dir: dir_of(ed) };
@@ -605,7 +605,7 @@ fn start(st: &Shared, ed: &Ed, req: BotTestReq) -> Result<Value, String> {
     claim(Run { map: map.clone(), key, minutes, bots, mode: mode.unwrap_or_default(), state: "running", detail: "Getting ready".into(), fraction: 0.01, steps, error: None, started: now_secs(), began: Some(Instant::now()) })?;
     let st = st.clone();
     std::thread::spawn(move || {
-        let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| run(st, plan))).unwrap_or_else(|_| Err("Loner-Strike hit an internal error while bots tried the map. Try again, and copy the diagnostics from Settings if it keeps happening.".into()));
+        let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| run(st, plan))).unwrap_or_else(|_| Err(crate::i18n::Msg::new("tools.botTest.lonerStrikeHitInternal", "Loner-Strike hit an internal error while bots tried the map. Try again, and copy the diagnostics from Settings if it keeps happening.").en().into()));
         update(|run| {
             match r {
                 Ok(()) => {
@@ -685,7 +685,7 @@ async fn api_cancel(h: HeaderMap) -> Response {
     }
     blocking(move || {
         if !running() {
-            return Err("Bots aren't trying the map right now.".into());
+            return Err(crate::i18n::Msg::new("tools.botTest.botsArentTryingMap", "Bots aren't trying the map right now.").en().into());
         }
         STOP.store(true, Ordering::SeqCst);
         update(|r| r.detail = "Stopping".into());

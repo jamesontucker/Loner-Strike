@@ -167,7 +167,7 @@ impl Duel {
     pub fn asked(custom: &str, against: &[String]) -> Result<Duel, String> {
         let custom = custom.trim().to_ascii_lowercase();
         if !super::super::weapons::valid_name(&custom) {
-            return Err("Pick one of this game's custom weapons to test.".into());
+            return Err(crate::i18n::Msg::new("tools.health.pickOneGamesCustom", "Pick one of this game's custom weapons to test.").en().into());
         }
         let mut list: Vec<String> = Vec::new();
         for a in against {
@@ -178,7 +178,7 @@ impl Duel {
         }
         list.truncate(4);
         if list.is_empty() {
-            return Err("Pick at least one stock weapon to test it against.".into());
+            return Err(crate::i18n::Msg::new("tools.health.pickLeastOneStock", "Pick at least one stock weapon to test it against.").en().into());
         }
         Ok(Duel { custom, against: list })
     }

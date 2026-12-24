@@ -198,9 +198,9 @@ fn read_file(p: &Path, lang: &str) -> Result<Option<String>, String> {
         Ok(m) if m.len() > MAX_FILE => Err(format!("{} is too big to be a bot chat file.", p.display())),
         Ok(_) => {
             if lang == "en" {
-                crate::sys::read_latin1(p).map(Some).map_err(|e| format!("Couldn't read {}: {e}", p.display()))
+                crate::sys::read_latin1(p).map(Some).map_err(|e| crate::i18n::Msg::new("tools.creatures.couldntRead", "Couldn't read {{path}}: {{reason}}").arg("path", p.display()).arg("reason", &e).en())
             } else {
-                std::fs::read(p).map(|b| Some(String::from_utf8_lossy(&b).into_owned())).map_err(|e| format!("Couldn't read {}: {e}", p.display()))
+                std::fs::read(p).map(|b| Some(String::from_utf8_lossy(&b).into_owned())).map_err(|e| crate::i18n::Msg::new("tools.creatures.couldntRead", "Couldn't read {{path}}: {{reason}}").arg("path", p.display()).arg("reason", &e).en())
             }
         }
     }
@@ -1355,7 +1355,7 @@ fn kind_values(k: Kind, key: &str) -> Vec<&'static str> {
 /// A language code the page sends ("en", "pt-BR"): one bots type in
 fn norm_lang(lang: &str) -> Result<String, String> {
     let l = if lang.is_empty() { "en" } else { lang };
-    crate::smartchat::lang::LANGS.iter().find(|x| x.eq_ignore_ascii_case(l)).map(|x| x.to_string()).ok_or_else(|| format!("Bots don't type in \"{l}\"."))
+    crate::smartchat::lang::LANGS.iter().find(|x| x.eq_ignore_ascii_case(l)).map(|x| x.to_string()).ok_or_else(|| crate::i18n::Msg::new("tools.botchat.botsDontType", "Bots don't type in \"{{lang}}\".").arg("lang", &l).en())
 }
 
 /// The regulars the preview goes by: the named bots, then the regulars' names (60 in all)
@@ -1405,7 +1405,7 @@ fn put(f: &Files, lang: &str, text: &str, backup: bool) -> Result<Option<PathBuf
     let mut kept = None;
     if backup && path.is_file() {
         let b = backup_dir(&f.app);
-        std::fs::create_dir_all(&b).map_err(|e| format!("Couldn't keep a copy of {USER_FILE}: {e}"))?;
+        std::fs::create_dir_all(&b).map_err(|e| crate::i18n::Msg::new("tools.people.couldntKeepCopyWhy", "Couldn't keep a copy of {{file}}: {{reason}}").arg("file", USER_FILE).arg("reason", &e).en())?;
         let ms = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_millis()).unwrap_or(0);
         let name = backup_name(lang);
         // (two saves in the same millisecond, Bot people's languages one after another: never the same name)
@@ -1415,14 +1415,14 @@ fn put(f: &Files, lang: &str, text: &str, backup: bool) -> Result<Option<PathBuf
             at = b.join(format!("{name}-{ms:015}-{n}"));
             n += 1;
         }
-        std::fs::copy(&path, &at).map_err(|e| format!("Couldn't keep a copy of {USER_FILE}: {e}"))?;
+        std::fs::copy(&path, &at).map_err(|e| crate::i18n::Msg::new("tools.people.couldntKeepCopyWhy", "Couldn't keep a copy of {{file}}: {{reason}}").arg("file", USER_FILE).arg("reason", &e).en())?;
         for old in backups(&f.app, &name).into_iter().skip(KEEP) {
             let _ = std::fs::remove_file(old);
         }
         kept = Some(at);
     }
     if let Some(d) = path.parent() {
-        std::fs::create_dir_all(d).map_err(|e| format!("Couldn't save {USER_FILE}: {e}"))?;
+        std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("tools.creatures.couldntSave", "Couldn't save {{file}}: {{reason}}").arg("file", USER_FILE).arg("reason", &e).en())?;
     }
     crate::sys::make_writable(&path);
     crate::sys::write_atomic(&path, &file_bytes(text, lang)).map_err(|e| match e.kind() {
@@ -1559,7 +1559,7 @@ pub fn undo_written(f: &Files, w: &Written) -> Result<bool, String> {
         }
         None => {
             crate::safety::before("Bot chat", &format!("Put back your previous {lang} bot chat lines"), &path);
-            std::fs::remove_file(&path).map_err(|e| format!("Couldn't put back {USER_FILE}: {e}"))?;
+            std::fs::remove_file(&path).map_err(|e| crate::i18n::Msg::new("tools.botchat.couldntPutBack", "Couldn't put back {{file}}: {{reason}}").arg("file", USER_FILE).arg("reason", &e).en())?;
         }
     }
     Ok(true)
@@ -1634,8 +1634,8 @@ pub fn set_words(f: &Files, changes: &[(String, String, String)]) -> Result<Vec<
 
 pub fn restore(f: &Files, lang: &str) -> Result<(), String> {
     let lang = norm_lang(lang)?;
-    let Some(newest) = backups(&f.app, &backup_name(&lang)).into_iter().next() else { return Err(format!("There's no earlier copy of your {lang} lines kept.")) };
-    let bytes = std::fs::read(&newest).map_err(|e| format!("Couldn't read the kept copy: {e}"))?;
+    let Some(newest) = backups(&f.app, &backup_name(&lang)).into_iter().next() else { return Err(crate::i18n::Msg::new("tools.botchat.theresNoEarlierCopy", "There's no earlier copy of your {{lang}} lines kept.").arg("lang", &lang).en()) };
+    let bytes = std::fs::read(&newest).map_err(|e| crate::i18n::Msg::new("tools.people.couldntReadTheKeptCopy", "Couldn't read the kept copy: {{reason}}").arg("reason", &e).en())?;
     let text = if lang == "en" { bytes.iter().map(|&b| b as char).collect() } else { String::from_utf8_lossy(&bytes).into_owned() };
     put(f, &lang, &text, false)?;
     let _ = std::fs::remove_file(&newest);
@@ -1683,7 +1683,7 @@ async fn blocking(f: impl FnOnce() -> Result<Value, String> + Send + 'static) ->
 pub fn target(st: &Shared) -> Result<(std::sync::Arc<crate::game::Game>, Files), String> {
     let g = st.local_game().ok_or(NO_GAME)?;
     if g.remote.is_some() {
-        return Err("This server is on another computer: edit its bot chat there.".into());
+        return Err(crate::i18n::Msg::new("tools.botchat.serverAnotherComputerEdit", "This server is on another computer: edit its bot chat there.").en().into());
     }
     let label = if g.dedicated { format!("the server on port {}", g.port) } else if g.name == "czero" { "Condition Zero".into() } else { "Counter-Strike 1.6".into() };
     let f = Files { cfg: g.dir.join("addons/amxmodx/configs/gamemodes"), app: g.app.clone(), label };

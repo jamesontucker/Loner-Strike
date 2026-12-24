@@ -1954,17 +1954,17 @@ pub fn save(f: &Files, req: &SaveReq) -> Result<Vec<&'static str>, String> {
     for w in &req.words {
         if let Some(why) = super::botchat::word_problem(&w.lang, &w.hobby, &w.word) {
             let lang = crate::smartchat::lang::english_name(&w.lang);
-            return Err(format!("Not saved: what bots call {} in {lang} (\"{}\"): {why}.", hobby_name_for(f, req, &w.hobby), w.word.trim()));
+            return Err(crate::i18n::Msg::new("tools.people.notSavedWhatBots", "Not saved: what bots call {{name}} in {{lang}} (\"{{word}}\"): {{text}}.").arg("name", hobby_name_for(f, req, &w.hobby)).arg("lang", &lang).arg("word", w.word.trim()).arg("text", &why).en());
         }
     }
     for (_, to) in &req.renamed_hobbies {
         if !hobby_id_ok(to) {
-            return Err(format!("Not saved: \"{to}\" isn't a hobby id."));
+            return Err(crate::i18n::Msg::new("tools.people.notSavedIsntHobby", "Not saved: \"{{id}}\" isn't a hobby id.").arg("id", &to).en());
         }
     }
     let chat = f.chat();
     let changes: Vec<(String, String, String)> = req.words.iter().map(|w| (w.lang.clone(), w.hobby.clone(), w.word.clone())).collect();
-    let plan = super::botchat::plan_hobby_edits(&chat, &req.renamed_hobbies, &req.removed_hobbies, &changes).map_err(|e| format!("Not saved: {e}"))?;
+    let plan = super::botchat::plan_hobby_edits(&chat, &req.renamed_hobbies, &req.removed_hobbies, &changes).map_err(|e| crate::i18n::Msg::new("tools.people.notSaved", "Not saved: {{text}}").arg("text", &e).en())?;
     let regulars = if req.forget.is_empty() {
         None
     } else {
@@ -2380,7 +2380,7 @@ pub fn bp_apply(people: &mut People, names: &[String], req: &BpImportReq, friend
         match bp_status(&b.name, people, friends) {
             ("new", _) => {
                 if people.fixed.len() >= MAX_PEOPLE {
-                    return Err(format!("There's room for {MAX_PEOPLE} named bots and that's reached: bring in fewer, or take some out first."));
+                    return Err(crate::i18n::Msg::new("tools.people.theresRoomNamedBots", "There's room for {{max}} named bots and that's reached: bring in fewer, or take some out first.").arg("max", MAX_PEOPLE).en());
                 }
                 people.fixed.push(entry);
                 added.push(b.name.clone());
@@ -2432,7 +2432,7 @@ async fn api_bp_preview(State(st): State<Shared>, h: HeaderMap, Json(r): Json<Bp
     let app = st.app.get().cloned();
     blocking(move || {
         let (text, file) = match r.text {
-            Some(t) if t.len() > super::botprofile_db::MAX_TEXT => return Err("That's over 1 MB: not a bot profile.".into()),
+            Some(t) if t.len() > super::botprofile_db::MAX_TEXT => return Err(crate::i18n::Msg::new("tools.people.thatsOverMbNot", "That's over 1 MB: not a bot profile.").en().into()),
             Some(t) => (t, String::new()),
             None => {
                 let Some(app) = app else { return Err(INTERNAL.into()) };
@@ -2507,7 +2507,7 @@ struct LangQ {
 /// What bots call each hobby in a language: Loner-Strike's words and the person's own
 pub fn hobby_words_answer(f: &Files, lang: &str) -> Result<Value, String> {
     let lang = if lang.is_empty() { "en" } else { lang };
-    let Some(lang) = crate::smartchat::lang::LANGS.iter().find(|l| l.eq_ignore_ascii_case(lang)) else { return Err(format!("Bots don't type in \"{lang}\".")) };
+    let Some(lang) = crate::smartchat::lang::LANGS.iter().find(|l| l.eq_ignore_ascii_case(lang)) else { return Err(crate::i18n::Msg::new("tools.people.botsDontType", "Bots don't type in \"{{lang}}\".").arg("lang", &lang).en()) };
     let chat = f.chat();
     let (shipped, mine) = super::botchat::hobby_words(&chat, lang)?;
     let langs: Vec<Value> = crate::smartchat::lang::LANGS.iter().map(|l| json!({"code": l, "shipped": *l == "en" || chat.lang_dir(l).is_dir()})).collect();

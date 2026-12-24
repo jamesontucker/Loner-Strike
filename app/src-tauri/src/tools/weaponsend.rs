@@ -517,8 +517,8 @@ fn carry_logic(local_game: &Path, server_game: &Path, weapon: &str) -> Result<Op
     super::studio::check_weapon_logic(&server_game.join("addons/amxmodx/configs"), weapon, uid, &id, &plugin)?;
     crate::safety::before(TOOL, "put a weapon's logic on a server", &dest);
     // (in one piece over the one there, read-only or not: a server reads plugins at map start)
-    let body = std::fs::read(&src).map_err(|e| format!("Couldn't copy {name} to the server ({e})."))?;
-    crate::sys::write_atomic(&dest, &body).map_err(|e| format!("Couldn't copy {name} to the server ({e})."))?;
+    let body = std::fs::read(&src).map_err(|e| crate::i18n::Msg::new("tools.communitylib.couldntCopyToTheServer", "Couldn't copy {{name}} to the server ({{reason}}).").arg("name", &name).arg("reason", &e).en())?;
+    crate::sys::write_atomic(&dest, &body).map_err(|e| crate::i18n::Msg::new("tools.communitylib.couldntCopyToTheServer", "Couldn't copy {{name}} to the server ({{reason}}).").arg("name", &name).arg("reason", &e).en())?;
     super::studio::register_weapon_logic(&server_game.join("addons/amxmodx/configs"), weapon, uid, &id, &plugin)?;
     Ok(Some(plugin))
 }
@@ -526,12 +526,12 @@ fn carry_logic(local_game: &Path, server_game: &Path, weapon: &str) -> Result<Op
 pub fn write_ini(p: &Path, text: &str, why: &str) -> Result<(), String> {
     crate::safety::before(TOOL, why, p);
     if let Some(d) = p.parent() {
-        std::fs::create_dir_all(d).map_err(|e| format!("Couldn't save weapons.ini ({e})."))?;
+        std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("tools.weaponSend.couldntSaveWeaponsIni", "Couldn't save weapons.ini ({{reason}}).").arg("reason", &e).en())?;
     }
     crate::sys::make_writable(p);
     // (the block's note names what it is)
     let text = text.replace("(shared creatures: Loner-Strike", "(shared weapons: Loner-Strike");
-    crate::sys::write_game_text_atomic(p, &text).map_err(|e| format!("Couldn't save weapons.ini ({e})."))
+    crate::sys::write_game_text_atomic(p, &text).map_err(|e| crate::i18n::Msg::new("tools.weaponSend.couldntSaveWeaponsIni", "Couldn't save weapons.ini ({{reason}}).").arg("reason", &e).en())
 }
 
 /// Puts the weapons `want` names on a server as the block `id`, in place of the one it had:
@@ -603,7 +603,7 @@ fn carry_picked(local_game: &Path, server_game: &Path, id: &str, want: &BTreeSet
 /// Nothing to put: the block just goes. Returns {"types": [...], "kept": [...], "skipped": [...]}.
 pub fn carry_used(local_game: &Path, server_game: &Path, id: &str, used: &BTreeSet<String>) -> Result<Value, String> {
     if !cp::valid_id(id) {
-        return Err("That can't be named in weapons.ini.".into());
+        return Err(crate::i18n::Msg::new("tools.weaponSend.cantNamedWeaponsIni", "That can't be named in weapons.ini.").en().into());
     }
     let (local_user, local_blocks) = cp::split_blocks(&read_latin1(&local_game.join(FILE_REL)));
     let own = sections(&local_user);

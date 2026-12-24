@@ -354,7 +354,7 @@ pub fn ready(g: Option<&crate::game::Game>, c: &Career, pick: &str, side: &str, 
                     continue;
                 }
                 let r = dest.parent().map_or(Ok(()), std::fs::create_dir_all).and_then(|_| std::fs::copy(f, &dest).map(|_| ()));
-                r.map_err(|e| format!("Couldn't copy {rel}: {e}"))?;
+                r.map_err(|e| crate::i18n::Msg::new("tools.doctor.couldntCopy", "Couldn't copy {{path}}: {{reason}}").arg("path", &rel).arg("reason", &e).en())?;
             }
         }
         return Ok(n.to_string());

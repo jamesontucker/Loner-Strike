@@ -36,6 +36,11 @@ use std::sync::Mutex;
 use std::time::{Duration, Instant};
 
 const UNCLAIMED: &str = "This server's claim ended (it was unclaimed, or claimed again). Claim it again to use community roles.";
+
+/// UNCLAIMED as the panel gets it, translated (the same English, so it's still told apart by its text)
+fn unclaimed() -> String {
+    crate::i18n::Msg::new("roles.claimEnded", "This server's claim ended (it was unclaimed, or claimed again). Claim it again to use community roles.").en()
+}
 /// how often the supporters on a server are checked
 const VIP_EVERY: Duration = Duration::from_secs(300);
 
@@ -110,7 +115,7 @@ fn base() -> String {
 /// Err(UNCLAIMED) when the token isn't one it knows (the token is forgotten then).
 fn call(server: Option<&str>, method: &str, path: &str, body: Option<&Value>) -> Result<Value, String> {
     let token = match server {
-        Some(id) => Some(read_token(id).ok_or(UNCLAIMED)?),
+        Some(id) => Some(read_token(id).ok_or_else(unclaimed)?),
         None => None,
     };
     let url = format!("{}/roles/{path}", base());
@@ -137,10 +142,10 @@ fn call(server: Option<&str>, method: &str, path: &str, body: Option<&Value>) ->
         if let Some(id) = server {
             forget(id);
         }
-        return Err(UNCLAIMED.into());
+        return Err(unclaimed());
     }
     if !(200..300).contains(&status) {
-        return Err(v["error"].as_str().map(str::to_string).unwrap_or_else(|| format!("The list service said no (status {status}).")));
+        return Err(v["error"].as_str().map(str::to_string).unwrap_or_else(|| crate::i18n::Msg::new("roles.listServiceSaidNo", "The list service said no (status {{status}}).").arg("status", status).en()));
     }
     Ok(v)
 }
@@ -712,6 +717,7 @@ mod tests {
         assert_eq!(fail_word("You don't seem to be on this server right now"), "away");
         assert_eq!(fail_word("Too many link codes from this server."), "limit");
         assert_eq!(fail_word(UNCLAIMED), "unclaimed");
+        assert_eq!(unclaimed(), UNCLAIMED);
         assert_eq!(fail_word("anything"), "error");
         let st = "# userid name uniqueid connected ping loss state\n#  2 \"Zoë\" 12 STEAM_0:1:123 01:02 30 0 active\n#  3 \"Bot\" 13 BOT 00:10 0 0 active\n# 4 \"x\" 14 STEAM_1:0:7 1:00 1 0 active";
         assert_eq!(status_steamids(st), vec!["STEAM_0:1:123".to_string(), "STEAM_1:0:7".to_string()]);

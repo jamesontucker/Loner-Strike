@@ -195,7 +195,7 @@ fn install_is_crossover(ctx: &Ctx) -> bool {
 pub fn includes(rec: &mut Record, ctx: &Ctx) -> Result<(), String> {
     let src = ctx.res.join("plugins").join("scripting");
     let mut incs: Vec<String> = std::fs::read_dir(src.join("include"))
-        .map_err(|e| format!("Couldn't read Loner-Strike's plugin includes ({e})."))?
+        .map_err(|e| crate::i18n::Msg::new("setup.couldntReadLonerStrikes", "Couldn't read Loner-Strike's plugin includes ({{reason}}).").arg("reason", &e).en())?
         .flatten()
         .filter_map(|e| e.file_name().to_str().map(String::from))
         .filter(|n| n.ends_with(".inc"))

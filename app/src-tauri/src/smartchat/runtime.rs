@@ -158,7 +158,7 @@ pub fn download(url: &str, sha: &str, dest: &Path, what: &str, progress: &dyn Fn
 /// Downloads and unpacks llama-server for this computer (the card's build where it's wanted), if it
 /// isn't there yet.
 pub fn ensure_server(progress: &dyn Fn(u64)) -> Result<PathBuf, String> {
-    let rt = catalog::runtime().ok_or(if cfg!(target_os = "linux") { "AI Conversation isn't in the Linux app yet: the program that runs its model has no Linux version here so far." } else { "AI Conversation doesn't run on this kind of computer yet." })?;
+    let rt = catalog::runtime().ok_or_else(|| if cfg!(target_os = "linux") { crate::i18n::Msg::new("smartchat.notInTheLinuxAppYet", "AI Conversation isn't in the Linux app yet: the program that runs its model has no Linux version here so far.").en() } else { crate::i18n::Msg::new("smartchat.smarterChatDoesntRun", "AI Conversation doesn't run on this kind of computer yet.").en() })?;
     if let Some(p) = exe_in(&runtime_dir(rt.card)) {
         return Ok(p);
     }

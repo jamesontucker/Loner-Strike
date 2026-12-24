@@ -743,7 +743,7 @@ fn remove_model() -> Result<(), String> {
     if failed.is_empty() {
         Ok(())
     } else {
-        Err(format!("Couldn't delete the voice model ({}).", failed.join("; ")))
+        Err(crate::i18n::Msg::new("botvoice.couldntDeleteVoiceModel", "Couldn't delete the voice model ({{reason}}).").arg("reason", failed.join("; ")).en())
     }
 }
 

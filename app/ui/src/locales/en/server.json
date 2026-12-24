@@ -197,6 +197,8 @@
     "tooMany": "That's {{max}} sprays of your own already. Remove one first."
   },
   "botvoice": {
+    "copyLonerStrikeDoesnt": "This copy of Loner-Strike doesn't include the live lines program for Linux servers. Reinstalling the app should fix it.",
+    "couldntDeleteVoiceModel": "Couldn't delete the voice model ({{reason}}).",
     "linuxBusy": "It's still being set up on the server. Wait for that to finish.",
     "linuxDidntStart": "The live lines program didn't start. Live lines stay off.",
     "linuxDidntStartWhy": "The live lines program didn't start ({{reason}}). Live lines stay off.",
@@ -463,6 +465,10 @@
     "seasonOn": "The season isn't over yet.",
     "simBusy": "Bots are playing a night right now. Stop them first, or wait for the result.",
     "simNoFiles": "The match's lineups couldn't be put together.",
+    "statsExport": {
+      "couldntFindFreeFolder": "Couldn't find a free folder name there.",
+      "couldntSaveAboutFile": "Couldn't save the about file: {{reason}}"
+    },
     "swapBanned": "{{name}} is banned for the rest of the season after the cheating claim, and can play again next season.",
     "swapBench": "Both are on the bench. Pick one of the five.",
     "swapCoach": "You coach this clan: you don't have a position to swap.",
@@ -693,7 +699,9 @@
     "couldntReadTheServersCrash": "Couldn't read the server's crash files ({{details}}).",
     "couldntSaveSettingWhy": "Couldn't save the setting ({{reason}}).",
     "couldntSaveTheSetting": "Couldn't save the setting.",
+    "linkDiscordStatusChannelFirst": "Link the server's Discord status channel first (Website, downloads & Discord), then turn this on.",
     "linkThisServersDiscordChannel": "Link this server's Discord channel in Website, downloads & Discord.",
+    "pasteDiscordWebhookFirst": "Paste the Discord channel's webhook link first, then turn this on.",
     "serverIsntMore": "That server isn't there any more.",
     "thatDidntFinish": "That didn't finish.",
     "theCheckDidntFinish": "The check didn't finish.",
@@ -1222,6 +1230,13 @@
     "unreadable": "{{file}} couldn't be read as {{kind}} ({{reason}}). It may be damaged, or not really {{kind}}.",
     "unsupported": "{{file}} isn't a sound file the soundboard takes. Use MP3, WAV, Ogg or FLAC."
   },
+  "modetables": {
+    "isntLootTable": "That isn't a loot table.",
+    "isntMode": "That isn't a mode.",
+    "lootTableNeedsItems": "A loot table needs 1 to 64 items.",
+    "modeHasNoLoot": "That mode has no loot tables.",
+    "tableIsntOneModes": "That table isn't one of this mode's."
+  },
   "modevote": {
     "couldntReadTheList": "Couldn't read the list.",
     "couldntResetTheList": "Couldn't reset the list ({{reason}}).",
@@ -1254,6 +1269,7 @@
     "crossoverIsntInstalledInApplications": "CrossOver isn't installed in Applications. The hidden server runs through it, like the game.",
     "hiddenServerInsideGames": "The hidden server has to be inside the game's CrossOver bottle.",
     "hiddenServersFilesMissing": "The hidden server's files are missing.",
+    "lonerStrikeIsntSet": "Loner-Strike isn't set up in this game",
     "noFreePortHidden": "No free port for the hidden server.",
     "noServers": "You have no servers yet.",
     "setUpTheGameFirst": "Set up the game first.",
@@ -1505,12 +1521,14 @@
   },
   "roles": {
     "applicationIsntServerAny": "That application isn't for this server any more.",
+    "claimEnded": "This server's claim ended (it was unclaimed, or claimed again). Claim it again to use community roles.",
     "claimServerFirstShared": "Claim this server first (Shared control › Loner-Strike roles), then supporters can be honored here.",
     "couldntReachLonerStrikes": "Couldn't reach Loner-Strike's list service. Check the internet connection.",
     "couldntSaveTheClaim": "Couldn't save the claim ({{reason}}).",
     "helpersReachLinuxServer": "Helpers reach a Linux server through its status service. Set it up first in the server's Website, downloads & Discord tab.",
     "isntApplication": "That isn't an application.",
     "isntOneYourServers": "That isn't one of your servers.",
+    "listServiceSaidNo": "The list service said no (status {{status}}).",
     "listServiceSentSomething": "The list service sent something unexpected. Try again.",
     "serverDidntAnswerConsole": "The server didn't answer on its console. Is it running?",
     "serverIsntSetUp": "That server isn't set up.",
@@ -1709,6 +1727,7 @@
       "yourChangesToWereReplaced": "Your changes to {{path}} were replaced by this version's; yours is kept under Settings, Backups & defaults."
     },
     "couldntMakeWorkFolder": "Couldn't make a work folder ({{reason}}).",
+    "couldntReadLonerStrikes": "Couldn't read Loner-Strike's plugin includes ({{reason}}).",
     "didntStart": "It didn't start.",
     "fetch": {
       "couldntMakeTheDownloadFolder": "Couldn't make the download folder {{cache}} ({{reason}}).",
@@ -1753,7 +1772,44 @@
     "updateSentBack": "The update didn't go in on the server's machine, so the version it had before was sent to it again, and this copy is as it was too. It's offered again. {{reason}}",
     "updateSentBackNoBrain": "The update didn't go in on the server's machine. Its files were sent to it again as they were, but not its bot brain: this version of the app doesn't have the one it had, so the server may run with parts of the new one until the update goes in. It's offered again. {{reason}}"
   },
+  "share": {
+    "card": {
+      "cardCouldntDrawn": "The card couldn't be drawn ({{reason}}).",
+      "cardCouldntSavedPicture": "The card couldn't be saved as a picture ({{reason}}).",
+      "cardsSizeOutRange": "The card's size is out of range.",
+      "isntPicture": "That isn't a picture.",
+      "pictureTooBig": "That picture is too big.",
+      "picturesCardArePng": "Pictures on a card are PNG or JPEG.",
+      "picturesNameLettersDigits": "A picture's name is letters, digits and _ only.",
+      "picturesSizeOutRange": "That picture's size is out of range.",
+      "theresNoCardCalled": "There's no card called \"{{name}}\".",
+      "thosePicturesAreToo": "Those pictures are too big together."
+    },
+    "native": {
+      "couldntCopyPictureSave": "Couldn't copy the picture ({{reason}}). Save it instead.",
+      "couldntHandPictureWindows": "Couldn't hand the picture to Windows ({{reason}}).",
+      "couldntReachClipboardSave": "Couldn't reach the clipboard ({{reason}}). Save the picture instead.",
+      "lonerStrikeWindowIsnt": "The Loner-Strike window isn't open.",
+      "shareSheetDidntOpen": "The share sheet didn't open.",
+      "shareWindowDidntOpen": "The Share window didn't open ({{reason}}).",
+      "shareWindowDidntOpenPlain": "The Share window didn't open.",
+      "systemHasNoShare": "This system has no share sheet. Save or copy the picture instead."
+    }
+  },
   "sharing": {
+    "couldntReachPlayit": "Couldn't reach playit.gg. Check your internet connection.",
+    "playitAgentNotFound": "playit.gg doesn't know this computer any more. Disconnect and set it up again.",
+    "playitAgentTooOld": "playit.gg says this copy of playit is too old. Update Loner-Strike to update it.",
+    "playitCodeExpired": "The setup link expired. Start again.",
+    "playitComputerOff": "This computer is turned off on playit.gg. Turn it back on there.",
+    "playitPickingAddress": "playit.gg is still picking an address. This can take a minute.",
+    "playitSaid": "playit.gg said: {{reason}}",
+    "playitSaysRestart": "playit.gg says: {{reason}}. Stop sharing and start it again.",
+    "playitTooManyComputers": "Your playit.gg account has too many computers connected. Remove an old one on playit.gg.",
+    "playitTunnelOff": "Sharing for this game is turned off on playit.gg. Turn it back on there.",
+    "playitUserRejected": "Setup was canceled on playit.gg.",
+    "playitVerifyEmail": "Verify your email on playit.gg (check your inbox), then press Start sharing again.",
+    "playitWantsPremium": "playit.gg wants a paid Premium account for this. Use Direct or a virtual LAN instead.",
     "setUpPlayitGg": "Set up playit.gg first.",
     "theSetupLinkExpiredStart": "The setup link expired. Start again."
   },
@@ -1784,6 +1840,7 @@
     "modelIsntReady": "The model isn't ready yet.",
     "noAnswerFromTheModel": "No answer from the model.",
     "noSuchServer": "No such server.",
+    "notInTheLinuxAppYet": "AI Conversation isn't in the Linux app yet: the program that runs its model has no Linux version here so far.",
     "notItsLanguage": "This model doesn't write that language, so a written line would be used.",
     "retrySoon": "It starts again in {{secs}} s (try {{n}} of {{max}}).",
     "runtime": {
@@ -2236,6 +2293,29 @@
       "thisModelKeepsItsTextures": "This model keeps its textures in {{file}}T.mdl, which isn't next to it. Put both files in the same folder and try again.",
       "wadNamesAreLetters": "WAD names are letters, digits, - and _ (and not one of the game's own)."
     },
+    "botTest": {
+      "addSpawnPointsFirst": "Add spawn points first: bots need somewhere to start (a Terrorist spawn, info_player_start, and a CT spawn, info_player_deathmatch).",
+      "botsArentTryingMap": "Bots aren't trying the map right now.",
+      "compileDidntFinish": "The compile didn't finish.",
+      "compilerWasStartedSomething": "The compiler was started by something else.",
+      "couldntKeepResult": "Couldn't keep the result ({{reason}}).",
+      "isntGameModesId": "That isn't a game mode's id (letters, digits, _ and -, 32 at most).",
+      "lonerStrikeHitInternal": "Loner-Strike hit an internal error while bots tried the map. Try again, and copy the diagnostics from Settings if it keeps happening.",
+      "mapCantKeepResult": "That map can't keep a result.",
+      "mapSimulatorWasStarted": "The map simulator was started by something else.",
+      "setupStartedSomethingElse": "Setup started something else while bots were learning the map.",
+      "simulationMadeNoReport": "The simulation made no report.",
+      "simulationsReportCouldntRead": "The simulation's report couldn't be read.",
+      "teachingBotsDidntStart": "Teaching bots didn't start.",
+      "tookTooLongWas": "It took too long, so it was stopped.",
+      "tryingMapBotsCompiles": "Trying the map with bots compiles it first, and compiling needs SDHLT, a free GoldSrc map compiler. Download it in the Compile panel first."
+    },
+    "botchat": {
+      "botsDontType": "Bots don't type in \"{{lang}}\".",
+      "couldntPutBack": "Couldn't put back {{file}}: {{reason}}",
+      "serverAnotherComputerEdit": "This server is on another computer: edit its bot chat there.",
+      "theresNoEarlierCopy": "There's no earlier copy of your {{lang}} lines kept."
+    },
     "buildlog": {
       "couldntKeepTheLog": "Couldn't keep the log ({{reason}}).",
       "unknownLog": "Unknown log."
@@ -2378,10 +2458,12 @@
     "clip": {
       "badRange": "Pick a part between 1 second and a minute long.",
       "closeTheGame": "Close the game first: the clip is recorded by the game playing the demo.",
+      "demoDamagedClipCant": "This demo is damaged, so a clip can't be made from it.",
       "ffmpegUnpack": "ffmpeg downloaded but couldn't be unpacked ({{reason}}). Try again.",
       "ffmpegWontRun": "ffmpeg downloaded but doesn't run on this computer, so clips can't be made.",
       "gameDidntStart": "The game didn't start. Start it once from Steam (it may want an update), then try again.",
       "gone": "That clip isn't there any more.",
+      "lonerStrikeHitInternal": "Loner-Strike hit an internal error making the clip.",
       "noFfmpegHere": "Clips can't be made on this kind of computer yet.",
       "noRoom": "There isn't room for the clip's pictures on the game's drive (it needs about {{gb}} GB free for a while).",
       "nothingRecorded": "The game closed without recording the clip. Watch the demo once to check it plays, then try again.",
@@ -2393,6 +2475,15 @@
       "communityListCouldntRead": "The community list couldn't be read.",
       "confirmFirst": "Confirm first.",
       "couldntFinishThePackage": "Couldn't finish the package ({{reason}}).",
+      "couldntGetClassAsks": "Couldn't get the class {{name}} from Community. It asks first: {{question}} Open {{item}} on Community to install it.",
+      "couldntGetClassCommunity": "Couldn't get the class {{name}} from Community ({{reason}}).",
+      "couldntGetClassPlain": "Couldn't get the class {{name}} from Community.",
+      "couldntGetCreatureAsks": "Couldn't get the creature {{name}} from Community. It asks first: {{question}} Open {{item}} on Community to install it.",
+      "couldntGetCreatureCommunity": "Couldn't get the creature {{name}} from Community ({{reason}}).",
+      "couldntGetCreaturePlain": "Couldn't get the creature {{name}} from Community.",
+      "couldntGetWeaponAsks": "Couldn't get the weapon {{name}} from Community. It asks first: {{question}} Open {{item}} on Community to install it.",
+      "couldntGetWeaponCommunity": "Couldn't get the weapon {{name}} from Community ({{reason}}).",
+      "couldntGetWeaponPlain": "Couldn't get the weapon {{name}} from Community.",
       "couldntMakeThePackagesFolder": "Couldn't make the packages folder ({{reason}}).",
       "couldntReachGamebananaCheck": "Couldn't reach GameBanana. Check your internet connection.",
       "couldntReachTheLonerStrike": "Couldn't reach the Loner-Strike list. Check your internet connection, or tell us in the Discord.",
@@ -2402,6 +2493,7 @@
       "couldntSaveTheScreenshots": "Couldn't save the screenshots ({{reason}}).",
       "couldntWrite": "Couldn't write {{name}} ({{reason}}).",
       "couldntWriteThePackage": "Couldn't write the package ({{reason}}).",
+      "customWeaponsNeedEach": "Its custom weapons need each other in a loop, so they weren't installed.",
       "downloadDoesntMatchFile": "The download doesn't match the file GameBanana lists. Try again.",
       "editableSourceUsesTexturesAren_one": "The editable source uses {{count}} texture that isn't in any texture file here ({{textures}}): a remix shows it as a checkerboard.",
       "editableSourceUsesTexturesAren_other": "The editable source uses {{count}} textures that aren't in any texture file here ({{textures}}): a remix shows them as a checkerboard.",
@@ -2475,7 +2567,11 @@
       "modeIsWeaponLogic": "This graph is a weapon's logic, not a mode: it can only come with its weapon.",
       "modesGraphCouldntRead": "This mode's graph couldn't be read.",
       "newVersionCouldntInstalled": "The new version couldn't be installed ({{reason}}); you still have the one you had.",
+      "newVersionDropsUsedMany": "The new version doesn't bring {{names}} any more, which {{users}} still use; you still have the one you had.",
+      "newVersionDropsUsedOne": "The new version doesn't bring {{names}} any more, which {{users}} still uses; you still have the one you had.",
       "noEarlierVersionGo": "There's no earlier version to go back to.",
+      "notRemovedStillSpawnMany": "Not removed: {{names}} still spawn its creatures. Remove or change those first.",
+      "notRemovedStillSpawnsOne": "Not removed: {{names}} still spawns its creatures. Remove or change that first.",
       "onlyGameModeStudioModes": "Only Game Mode Studio modes can be remixed.",
       "serverIsntSetMore": "That server isn't set up (any more).",
       "thatIsntInstalledFromCommunity": "That isn't installed from Community (any more).",
@@ -2670,6 +2766,17 @@
       "couldntMakeFolder": "Couldn't make the folder for recovery copies ({{reason}}).",
       "couldntWrite": "Couldn't write the recovery copy ({{reason}}).",
       "unknownTool": "That tool doesn't keep drafts."
+    },
+    "drillShare": {
+      "downloadHasNoDrill": "The download has no drill in it.",
+      "downloadsDrillDoesntCheck": "The download's drill doesn't check out ({{reason}}), so it wasn't added.",
+      "downloadsFileIsntLoner": "The download's file isn't a Loner-Strike drill, so it wasn't added.",
+      "drillDownloadIsntOne": "The drill in the download isn't the one its Community page says (another map or kind), so it wasn't added.",
+      "drillFileHasSomething": "The drill file has something a drill doesn't ({{part}}\"{{key}}\"), so it wasn't added.",
+      "drillFileTooBig": "The drill file is too big to be a drill, so it wasn't added.",
+      "drillHasMoreThan": "The drill has more than {{max}} spots, so it wasn't added.",
+      "drillTooBigShare": "The drill is too big to share.",
+      "drillsDownloadHasFile": "The drill's download has a file a drill doesn't (\"{{name}}\"), so it wasn't added."
     },
     "editor": {
       "assets": {
@@ -2972,7 +3079,10 @@
       "hiddenServerCouldntSet": "The hidden server couldn't be set up: {{stopped}}",
       "hiddenServersSetupReplaced": "The hidden server's setup was replaced by another setup job. Try again.",
       "lonerStrikesOwnFilesCouldnt": "Loner-Strike's own files couldn't be found, so a hidden server can't be set up. Reinstall the app.",
+      "mapHasNoPlan": "This map has no {{side}} plan called \"{{name}}\". Save it in Tactics first.",
       "mapsNavCouldntCopied": "The map's nav couldn't be copied ({{reason}}).",
+      "pickLeastOneStock": "Pick at least one stock weapon to test it against.",
+      "pickOneGamesCustom": "Pick one of this game's custom weapons to test.",
       "pickOneServersGame": "Pick one of the server's game modes.",
       "recorderCouldntBuiltCompiler": "The recorder couldn't be built: the compiler didn't run.",
       "recorderNoReason": "The recorder couldn't be built: the compiler gave no reason.",
@@ -3015,6 +3125,9 @@
       "thereAreTooManyRemixes": "There are too many remixes of this map already.",
       "thisMapsEditableSourceCant": "This map's editable source can't be used: {{reason}}"
     },
+    "modelists": {
+      "couldntRead": "Couldn't read {{path}}."
+    },
     "navfix": {
       "areaBiggerMap": "That area is bigger than any map.",
       "areasAndArentLinked": "Areas {{first}} and {{second}} aren't linked.",
@@ -3047,6 +3160,7 @@
       "putTheOldOverviewBack": "Put the old overview back."
     },
     "people": {
+      "botsDontType": "Bots don't type in \"{{lang}}\".",
       "bpBroughtInLive_one": "Brought in {{count}} named bot. The game knows it now; its name shows from the next map.",
       "bpBroughtInLive_other": "Brought in {{count}} named bots. The game knows them now; their names show from the next map.",
       "bpBroughtIn_one": "Brought in {{count}} named bot. It's used from the next game.",
@@ -3064,11 +3178,37 @@
       "nameQuote": "The name {{name}} has a quote in it (the game couldn't kick that bot).",
       "nameSpace": "The name {{name}} starts or ends with a space.",
       "nameYear": "The name {{name}} has a year in it (1950 to 2039), which the game skips.",
+      "notSaved": "Not saved: {{text}}",
+      "notSavedIsntHobby": "Not saved: \"{{id}}\" isn't a hobby id.",
+      "notSavedWhatBots": "Not saved: what bots call {{name}} in {{lang}} (\"{{word}}\"): {{text}}.",
       "nothingChanged": "Nothing changed.",
+      "played": {
+        "theresRoomNamedBots": "There's room for {{max}} named bots and that's reached: take one out first."
+      },
       "saved": "Saved as {{file}}.",
       "thatFileHasNoKinds": "That file has no kinds of people in it (an [archetypes] section). Is it a people.ini?",
+      "thatsOverMbNot": "That's over 1 MB: not a bot profile.",
       "theresNoEarlierPeopleIni": "There's no earlier people.ini kept.",
+      "theresRoomNamedBots": "There's room for {{max}} named bots and that's reached: bring in fewer, or take some out first.",
       "thisServerIsOnAnother": "This server is on another computer: edit its bots' people there."
+    },
+    "playerSkins": {
+      "clanTagModelIsnt": "That clan tag or model isn't usable.",
+      "couldntFindPlaceModel": "Couldn't find that place on the model.",
+      "couldntSaveSkin": "Couldn't save the skin.",
+      "couldntWrite": "Couldn't write {{path}}: {{reason}}",
+      "isntStockPlayerModel": "That isn't a stock player model.",
+      "isntWeaponPlayerModel": "That isn't a weapon or player model Skin Studio knows.",
+      "logoDidntLandModel": "The logo didn't land on the model.",
+      "logoEmpty": "That logo is empty.",
+      "logoIsntReadablePng": "That logo isn't a readable PNG.",
+      "noneThosePlacesModel": "None of those places is on that model.",
+      "playerModelIsntYour": "That player model isn't in your game.",
+      "skinIsntPlayerSkin": "That skin isn't a player skin.",
+      "skinsModelIsntYour": "That skin's model isn't in your game.",
+      "stickersDontGoHands": "Stickers don't go on the hands.",
+      "vipsSkinCantWorn": "The VIP's skin can't be worn on a team.",
+      "weaponIsntYourGame": "That weapon isn't in your game."
     },
     "playercfg": {
       "couldntKeepCopyOld": "Couldn't keep a copy of your old {{file}}: {{reason}}",
@@ -3139,6 +3279,71 @@
       "noGraphId": "There's no graph with that id.",
       "thatsTooManyLinks": "That's too many links."
     },
+    "skinParts": {
+      "amount": "The amount is 0 to 100.",
+      "hueTurnDegrees": "The hue turn is -360 to 360 degrees.",
+      "isntColorRrggbb": "That isn't a color (#rrggbb).",
+      "isntSomethingSkinStudio": "That isn't something Skin Studio can skin.",
+      "isntYourGame": "That isn't in your game.",
+      "nameNewSkin": "Name the new skin.",
+      "recolorModeTintHue": "The recolor mode is tint, hue or color.",
+      "sayColorRrggbb": "Say the color (#rrggbb).",
+      "sayHowFarTurn": "Say how far to turn the hue (-180 to 180 degrees).",
+      "sayWeaponAkDeagle": "Say the weapon (ak47, deagle, player:gign, hands...) or the skin's id.",
+      "sayWhichPartId": "Say which part (its id or name: grip, barrel, slide...).",
+      "skinDamaged": "That skin is damaged.",
+      "skinNot": "That skin is for {{skin}}, not {{weapon}}."
+    },
+    "skinTrim": {
+      "couldntSaveSkin": "Couldn't save the skin.",
+      "isntColor": "That isn't a color.",
+      "noneWeaponsModelsYour": "None of that weapon's models in your game has the trim Loner-Strike knows.",
+      "weaponHasNoTrim": "That weapon has no trim to recolor.",
+      "weaponIsntYourGame": "That weapon isn't in your game."
+    },
+    "skins": {
+      "addYourGamebananaProfile": "Add your GameBanana profile link: Community lists what you share under your GameBanana account.",
+      "changedDidntReadBack": "The changed {{path}} didn't read back: {{reason}}",
+      "couldntFindPlaceModel": "Couldn't find that place on this model.",
+      "couldntSaveSkin": "Couldn't save the skin: {{reason}}",
+      "downloadHasNoSkin": "The download has no skin in it.",
+      "giveYourSkinName": "Give your skin a name.",
+      "handsGoServerInside": "Hands go to a server inside each weapon's view model: send a weapon skin.",
+      "handsSkinCanOnly": "A hands skin can only change hand textures.",
+      "isntLonerStrikeSkin": "That isn't a Loner-Strike skin file (or it's from a newer version).",
+      "isntSavedSkin": "That isn't a saved skin.",
+      "isntWeaponModel": "That isn't a weapon model.",
+      "lonerStrikeHitInternal": "Loner-Strike hit an internal error in Weapon skins. Try again.",
+      "modelCanHaveMost": "A model can have at most {{max}} stickers.",
+      "modelIsntGameFolder": "That model isn't in the game folder.",
+      "modelKeepsTexturesAnother": "That model keeps its textures in another file.",
+      "nobodyPlaysServerCondition": "Nobody plays {{name}} on that server: it's a Condition Zero class, and the server runs Counter-Strike 1.6.",
+      "noneYourGamesView": "None of your game's view models has those hand textures.",
+      "nothingSkinFitsYour": "Nothing of that skin fits your game's models. {{details}}",
+      "pictureEmpty": "That picture is empty.",
+      "pictureIsntReadable": "That picture isn't readable.",
+      "pictureIsntReadablePng": "That picture isn't a readable PNG (at most 1024×1024).",
+      "pictureIsntReadablePngPlain": "That picture isn't a readable PNG.",
+      "pictureTexture": "The picture is {{width}}×{{height}}, the texture {{w}}×{{h}}.",
+      "pictureTooBig": "That picture is too big.",
+      "skinDoesntChangeAny": "That skin doesn't change any texture.",
+      "skinDownloadAnotherWeapon": "The skin in the download is for another weapon than its Community page says, so it wasn't added.",
+      "skinFileDamaged": "That skin file is damaged.",
+      "skinHasModelUnknown": "That skin has a model in an unknown place.",
+      "skinHasNoModels": "That skin has no models.",
+      "skinHasTextureImpossible": "That skin has a texture of an impossible size.",
+      "skinHasTextureWithout": "That skin has a texture without its picture.",
+      "skinHasTooMany": "That skin has too many textures.",
+      "skinIsnt": "That skin isn't on.",
+      "skinNamesFileIsnt": "That skin names a file that isn't a weapon model.",
+      "skinTooBigShare": "The skin is too big to share.",
+      "skinWeaponLonerStrike": "That skin is for a weapon Loner-Strike doesn't know.",
+      "skinsDownloadHasFile": "The skin's download has a file a skin doesn't (\"{{name}}\"), so it wasn't added.",
+      "skinsWeaponIsntYour": "That skin's weapon isn't in your game (a Weapon Studio weapon that was removed?).",
+      "stickersLandMoreTexture": "The stickers land on more texture than Skin Studio bakes at once (this model's textures are unusually big).",
+      "vipsModelCantGo": "The VIP's model can't go to a server on its own.",
+      "weaponStudioWeaponsSkin": "A Weapon Studio weapon's skin goes to a server with the weapon (Send my weapons in Weapon Studio)."
+    },
     "spray": {
       "couldntFindCounterStrike": "Couldn't find Counter-Strike 1.6 or Condition Zero on this computer.",
       "couldntKeepCopyOld": "Couldn't keep a copy of your old spray: {{reason}}",
@@ -3177,6 +3382,12 @@
       "spriteCameOutWrong": "The sprite came out wrong.",
       "theSpriteCameOutWrong": "The sprite came out wrong ({{reason}}).",
       "theSpriteCouldntBeMade": "The sprite couldn't be made."
+    },
+    "standalone": {
+      "couldntCopyAmxx": "Couldn't copy {{plugin}}.amxx ({{reason}}).",
+      "couldntMakeExportsFolder": "Couldn't make the exports folder ({{reason}}).",
+      "couldntMakeExportsWork": "Couldn't make the export's work folder ({{reason}}).",
+      "couldntSaveExport": "Couldn't save the export ({{reason}})."
     },
     "studio": {
       "couldntDeleteGraph": "Couldn't delete the graph ({{reason}}).",
@@ -3334,6 +3545,21 @@
       "theWaypointFileIsCut": "The waypoint file is cut short.",
       "theYapbGraphIsDamaged": "The YaPB graph is damaged or from a version this doesn't read."
     },
+    "weaponSend": {
+      "cantNamedWeaponsIni": "That can't be named in weapons.ini.",
+      "couldntSaveWeaponsIni": "Couldn't save weapons.ini ({{reason}})."
+    },
+    "weaponShare": {
+      "addYourGamebananaProfile": "Add your GameBanana profile link: shared weapons are named for your GameBanana account.",
+      "downloadHasNoWeapon": "This download has no weapon in it (weapons/weapons.ini).",
+      "packageCantNamedWeapons": "That package can't be named in weapons.ini.",
+      "theresNoWeaponCalled": "There's no weapon called {{name}} in your weapons. Save it in Weapon Studio first.",
+      "usesMoreThanYour": "It uses more than {{max}} of your own weapons: share fewer at once.",
+      "weaponNeedsMoreThan": "That weapon needs more than 8 others: share fewer at once.",
+      "weaponsArentNamedWho": "Its weapons aren't named for who shared them: it wasn't installed.",
+      "weaponsDownloadCantRead": "The weapons in this download can't be read (weapons/weapons.ini).",
+      "weaponsFilesAreToo": "The weapon's files are too big to share (64 MB at most)."
+    },
     "weapons": {
       "badModeId": "That isn't a mode's id.",
       "badName": "That isn't a weapon's name.",
@@ -3387,6 +3613,7 @@
         "valueLong": "Too long for the game: it reads {{max}} characters of a value."
       },
       "communityName": "Not saved: {{name}} is a community weapon's name. Remix it to change it, or pick another name.",
+      "couldntRemove": "Couldn't remove {{path}}: {{reason}}",
       "displayChars": "The shown name can't have \" ; % [ ] = | or line breaks.",
       "file": {
         "bigModel": "It's {{size}} MB; a weapon's model can be {{max}} MB at most (players download it).",
@@ -3405,6 +3632,7 @@
         "seqShort": "This model's sequence table is cut short.",
         "spriteVersion": "This sprite's version isn't one Counter-Strike 1.6 reads (2)."
       },
+      "fileTooBigSettings": "That file is too big to be a settings file.",
       "given": "{{name}} is in your hands in the game.",
       "liveBadPassword": "The game didn't let Loner-Strike in (the console password changed). Restart the map and try again.",
       "liveNoPlugin": "The running game doesn't have custom weapons yet: restart the map.",
@@ -3450,6 +3678,7 @@
     "installBotVoiceCommandsFirst": "Install bot voice commands first, from this tab.",
     "itsBeingInstalledAlready": "It's being installed already.",
     "portComputerUseAnother": "Port {{port}} on this computer is in use by another program, so voice couldn't start.",
+    "processorTooOldForVoice": "This computer's processor is too old for voice commands: they need AVX2, which Intel processors have from 2013 and AMD from 2015.",
     "serverDidntComeVoice": "The server didn't come up, so voice wasn't started.",
     "setUpFailed": "Couldn't set up voice on the server ({{reason}}). Try again; if it keeps failing, check the server's Security and health panel.",
     "somethingWentWrongInstalling": "Something went wrong installing it. Try again.",
@@ -3458,17 +3687,22 @@
     "turnOffFailed": "Couldn't turn off voice on the server ({{reason}}). Try again; if it keeps failing, check the server's Security and health panel.",
     "unknownLanguage": "Voice commands don't know that language.",
     "voiceDidntStartTryTurning": "Voice didn't start ({{reason}}). Try turning it off and on again, or Remove and install it again.",
-    "voiceOnALinuxServer": "Voice on a Linux server is set up from its page."
+    "voiceOnALinuxServer": "Voice on a Linux server is set up from its page.",
+    "voiceProgramMissingApp": "The voice program is missing from the app. An antivirus may have removed it: allow Loner-Strike's folder in it, then reinstall Loner-Strike."
   },
   "webstatus": {
+    "addressAlreadyUsed": "\"{{name}}\" already uses {{host}}. Pick another address.",
     "couldntSaveTheDiscordLink": "Couldn't save the Discord link ({{reason}}).",
     "couldntSaveTheToken": "Couldn't save the token ({{reason}}).",
     "couldntTurnTheStatusPage": "Couldn't turn the status page off on the server.",
     "discordAnsweredHttpDiscordMay": "Discord answered HTTP {{status}}. Discord may be having trouble: check again in a few minutes.",
     "discordSaysWebhookDeleted": "Discord says this webhook was deleted. Make a new one and paste it here.",
     "enterAtMostSites": "Enter at most {{max}} sites.",
+    "enterNameLikeStatus": "Enter a name like status.example.com.",
     "everyPortStatusService": "Every port the status service can use on this machine is taken.",
     "fastDownloadsNeedAnAddress": "Fast downloads need an address, like files.example.com. Players' games download from it.",
+    "notADiscordWebhookLink": "That isn't a Discord webhook link. In Discord, open the channel's settings (Edit Channel), then Integrations, then Webhooks. Make a new webhook and press Copy Webhook URL.",
+    "notASiteAddress": "\"{{site}}\" isn't a site address. Enter one like https://example.com.",
     "nothingSetPasteDiscord": "There's nothing to set up yet. Paste a Discord webhook, or enter an address for fast downloads or your website.",
     "pasteTunnelsTokenFirst": "Paste the tunnel's token first.",
     "setUpFailed": "Couldn't set up the status page on the server.",

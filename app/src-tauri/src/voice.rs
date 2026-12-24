@@ -956,10 +956,10 @@ pub fn server_started(e: &Entry) {
 
 /// Speech-to-text needs AVX2 and FMA (Intel from 2013, AMD from 2015): an older processor
 /// would crash it, so it's said plainly instead.
-pub fn cpu_too_old() -> Option<&'static str> {
+pub fn cpu_too_old() -> Option<String> {
     #[cfg(target_arch = "x86_64")]
     if !(std::arch::is_x86_feature_detected!("avx2") && std::arch::is_x86_feature_detected!("fma")) {
-        return Some("This computer's processor is too old for voice commands: they need AVX2, which Intel processors have from 2013 and AMD from 2015.");
+        return Some(crate::i18n::Msg::new("voice.processorTooOldForVoice", "This computer's processor is too old for voice commands: they need AVX2, which Intel processors have from 2013 and AMD from 2015.").en());
     }
     None
 }
@@ -972,8 +972,7 @@ pub fn start(e: &Entry) -> Result<(), String> {
     if !installed() {
         return Err(crate::i18n::Msg::new("voice.installBotVoiceCommandsFirst", "Install bot voice commands first, from this tab.").en().into());
     }
-    let (exe, card) = hearing_program().ok_or(
-        "The voice program is missing from the app. An antivirus may have removed it: allow Loner-Strike's folder in it, then reinstall Loner-Strike.",
+    let (exe, card) = hearing_program().ok_or_else(|| crate::i18n::Msg::new("voice.voiceProgramMissingApp", "The voice program is missing from the app. An antivirus may have removed it: allow Loner-Strike's folder in it, then reinstall Loner-Strike.").en(),
     )?;
     if let Some(why) = cpu_too_old() {
         return Err(why.into());
@@ -1127,7 +1126,7 @@ fn log_tail(e: &Entry) -> Vec<String> {
 fn status(e: &Entry) -> Value {
     let (mut running, mut error) = with_runs(|r| (alive(r, &e.id), r.errors.get(&e.id).cloned()));
     if e.remote.is_none() && error.is_none() {
-        error = cpu_too_old().map(String::from);
+        error = cpu_too_old();
     }
     // (a failed install, until the next try)
     if e.remote.is_none() && error.is_none() && !installed() {

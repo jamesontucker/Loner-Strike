@@ -388,7 +388,7 @@ fn remove_files_as(game: Option<&crate::game::Game>, it: &Installed, updating: b
             let types: Vec<String> = super::creaturepack::split_blocks(&b).1.into_iter().flat_map(|b| b.types).collect();
             let users = super::weaponkind::creature_users(&g.dir, &types, &it.key());
             if !users.is_empty() {
-                return Err(format!("Not removed: {} still spawn{} its creatures. Remove or change {} first.", users.join(", "), if users.len() == 1 { "s" } else { "" }, if users.len() == 1 { "that" } else { "those" }));
+                return Err(if users.len() == 1 { crate::i18n::Msg::new("tools.communitylib.notRemovedStillSpawnsOne", "Not removed: {{names}} still spawns its creatures. Remove or change that first.") } else { crate::i18n::Msg::new("tools.communitylib.notRemovedStillSpawnMany", "Not removed: {{names}} still spawn its creatures. Remove or change those first.") }.arg("names", users.join(", ")).en());
             }
         }
     }
@@ -1273,7 +1273,7 @@ pub fn apply_update(st: &Shared, it: &Installed, file: i64) -> Result<Value, Str
                     let new = load(&dir, it.model, it.gb).unwrap_or_else(|| it.clone());
                     let _ = remove_files_as(Some(&**g), &new, true);
                     let _ = restore_previous(Some(&**g), Some(st), &dir, &it.key());
-                    return Err(format!("The new version doesn't bring {} any more, which {} still use{}; you still have the one you had.", names.join(", "), users.join(", "), if users.len() == 1 { "s" } else { "" }));
+                    return Err(if users.len() == 1 { crate::i18n::Msg::new("tools.communitylib.newVersionDropsUsedOne", "The new version doesn't bring {{names}} any more, which {{users}} still uses; you still have the one you had.") } else { crate::i18n::Msg::new("tools.communitylib.newVersionDropsUsedMany", "The new version doesn't bring {{names}} any more, which {{users}} still use; you still have the one you had.") }.arg("names", names.join(", ")).arg("users", users.join(", ")).en());
                 }
             }
             // (the new entry is noted by the installer; it keeps where it came from)

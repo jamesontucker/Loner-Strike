@@ -115,7 +115,7 @@ fn own_weapon(ini: &str, name: &str) -> Result<Weapon, String> {
         return Err(format!("{n} came from Community. Remix it to make your own copy, then share that."));
     }
     let (user, _) = cp::split_blocks(ini);
-    weapons::parse(&user).into_iter().find(|w| w.name == n).ok_or_else(|| format!("There's no weapon called {n} in your weapons. Save it in Weapon Studio first."))
+    weapons::parse(&user).into_iter().find(|w| w.name == n).ok_or_else(|| crate::i18n::Msg::new("tools.weaponShare.theresNoWeaponCalled", "There's no weapon called {{name}} in your weapons. Save it in Weapon Studio first.").arg("name", &n).en())
 }
 
 /// A file the weapon names that isn't the game's own (doctor's stock lists): it goes with it.
@@ -199,7 +199,7 @@ pub fn with_needs_declared(ini: &str, name: &str) -> Result<(Vec<Weapon>, Vec<St
     let first = own_weapon(ini, name)?;
     let (own, declared) = closure(ini, std::slice::from_ref(&first.name), 9)?;
     if own.len() > 9 {
-        return Err("That weapon needs more than 8 others: share fewer at once.".into());
+        return Err(crate::i18n::Msg::new("tools.weaponShare.weaponNeedsMoreThan", "That weapon needs more than 8 others: share fewer at once.").en().into());
     }
     Ok((own, declared))
 }
@@ -224,7 +224,7 @@ fn closure(ini: &str, roots: &[String], cap: usize) -> Result<(Vec<Weapon>, Vec<
             queue.extend(super::weaponlayer::needs(&w.more));
             out.push(w.clone());
             if out.len() > cap {
-                return Err(format!("It uses more than {cap} of your own weapons: share fewer at once."));
+                return Err(crate::i18n::Msg::new("tools.weaponShare.usesMoreThanYour", "It uses more than {{max}} of your own weapons: share fewer at once.").arg("max", &cap).en());
             }
         } else if installed.contains(&n) {
             declared.push(n);
@@ -300,10 +300,10 @@ pub fn build_package(dir: &Path, game: &str, lib: &Path, name: &str, req: &Weapo
     let title = one_line(&req.publish.title, 80);
     let author = one_line(&req.publish.author, 40);
     if title.is_empty() || author.is_empty() {
-        return Err("Give it a name and say who made it (your GameBanana name).".into());
+        return Err(crate::i18n::Msg::new("tools.community.giveNameSayMade", "Give it a name and say who made it (your GameBanana name).").en().into());
     }
     let member = if req.publish.member > 0 { req.publish.member } else { super::community::known_member() };
-    let ns = cp::namespace_of(member).ok_or("Add your GameBanana profile link: shared weapons are named for your GameBanana account.")?;
+    let ns = cp::namespace_of(member).ok_or_else(|| crate::i18n::Msg::new("tools.weaponShare.addYourGamebananaProfile", "Add your GameBanana profile link: shared weapons are named for your GameBanana account.").en())?;
     // the weapon and what it needs (split children, mode switches), all under the namespace
     let mut shared_list: Vec<Weapon> = Vec::new();
     let mut files: Vec<(String, String)> = Vec::new();
@@ -354,7 +354,7 @@ pub fn build_package(dir: &Path, game: &str, lib: &Path, name: &str, req: &Weapo
             logic.push((format!("logic/{}.graph.json", lg.mode.id), serde_json::to_vec_pretty(&v).map_err(|e| e.to_string())?));
         }
     }
-    let (pic, ext) = if req.preview.data.is_empty() { return Err("Add a preview picture (the 3D view).".into()) } else { decode_shot(&req.preview)? };
+    let (pic, ext) = if req.preview.data.is_empty() { return Err(crate::i18n::Msg::new("tools.creaturekind.addPreviewPictureD", "Add a preview picture (the 3D view).").en().into()) } else { decode_shot(&req.preview)? };
     let remix_of: Option<Credit> = super::communitylib::credits(lib).get(&credit_key(&w.name)).cloned();
     let item = Item {
         kind: Kind::Weapon,
@@ -397,11 +397,11 @@ pub fn build_package(dir: &Path, game: &str, lib: &Path, name: &str, req: &Weapo
     super::weaponsend::with_companion_pairs(dir, &mut files);
     let mut size: u64 = 0;
     for (from, to) in &files {
-        let p = weapons::inside(dir, from).filter(|p| p.is_file()).ok_or_else(|| format!("The game doesn't have {from}."))?;
-        let body = std::fs::read(&p).map_err(|e| format!("Couldn't read {from} ({e})."))?;
+        let p = weapons::inside(dir, from).filter(|p| p.is_file()).ok_or_else(|| crate::i18n::Msg::new("tools.classes.share.noFile", "The game doesn't have {{path}}.").arg("path", &from).en())?;
+        let body = std::fs::read(&p).map_err(|e| crate::i18n::Msg::new("fastdl.couldntRead", "Couldn't read {{path}} ({{reason}}).").arg("path", &from).arg("reason", &e).en())?;
         size += body.len() as u64;
         if size > MAX_ZIP {
-            return Err("The weapon's files are too big to share (64 MB at most).".into());
+            return Err(crate::i18n::Msg::new("tools.weaponShare.weaponsFilesAreToo", "The weapon's files are too big to share (64 MB at most).").en().into());
         }
         entries.push((to.clone(), body));
     }
@@ -417,7 +417,7 @@ pub fn build_package(dir: &Path, game: &str, lib: &Path, name: &str, req: &Weapo
     if let Some(why) = package_refusal(&item, &contents) {
         return Err(why);
     }
-    std::fs::create_dir_all(out_dir).map_err(|e| format!("Couldn't make the packages folder ({e})."))?;
+    std::fs::create_dir_all(out_dir).map_err(|e| crate::i18n::Msg::new("tools.classes.share.noFolder", "Couldn't make the packages folder ({{reason}}).").arg("reason", &e).en())?;
     let stem = format!("{}-weapon-loner-strike", shared.name);
     let mut buf = std::io::Cursor::new(Vec::new());
     {
@@ -430,12 +430,12 @@ pub fn build_package(dir: &Path, game: &str, lib: &Path, name: &str, req: &Weapo
         z.finish().map_err(|e| e.to_string())?;
     }
     let bytes = buf.into_inner();
-    crate::sys::write_atomic(&out_dir.join(format!("{stem}.zip")), &bytes).map_err(|e| format!("Couldn't save the package ({e})."))?;
+    crate::sys::write_atomic(&out_dir.join(format!("{stem}.zip")), &bytes).map_err(|e| crate::i18n::Msg::new("tools.classes.share.cantSave", "Couldn't save the package ({{reason}}).").arg("reason", &e).en())?;
     let shot_dir = out_dir.join(format!("{stem}-screenshots"));
     let _ = std::fs::remove_dir_all(&shot_dir);
-    std::fs::create_dir_all(&shot_dir).map_err(|e| format!("Couldn't save the preview ({e})."))?;
+    std::fs::create_dir_all(&shot_dir).map_err(|e| crate::i18n::Msg::new("tools.classes.share.cantSavePreview", "Couldn't save the preview ({{reason}}).").arg("reason", &e).en())?;
     let shot = format!("{stem}-1.{ext}");
-    std::fs::write(shot_dir.join(&shot), &pic).map_err(|e| format!("Couldn't save the preview ({e})."))?;
+    std::fs::write(shot_dir.join(&shot), &pic).map_err(|e| crate::i18n::Msg::new("tools.classes.share.cantSavePreview", "Couldn't save the preview ({{reason}}).").arg("reason", &e).en())?;
     let pkg = Package {
         file: format!("{stem}.zip"),
         size: bytes.len() as u64,
@@ -520,15 +520,15 @@ pub fn read_pack(src: &Path, namespace: &str) -> Result<Option<Vec<Weapon>>, Str
     let p = src.join(PACK_INI);
     let Ok(meta) = std::fs::symlink_metadata(&p) else { return Ok(None) };
     if !meta.is_file() || meta.len() > 256 << 10 {
-        return Err("The weapons in this download can't be read (weapons/weapons.ini).".into());
+        return Err(crate::i18n::Msg::new("tools.weaponShare.weaponsDownloadCantRead", "The weapons in this download can't be read (weapons/weapons.ini).").en().into());
     }
-    let text = std::fs::read(&p).map(|b| crate::sys::game_text(&b)).map_err(|_| "The weapons in this download can't be read (weapons/weapons.ini).".to_string())?;
+    let text = std::fs::read(&p).map(|b| crate::sys::game_text(&b)).map_err(|_| crate::i18n::Msg::new("tools.weaponShare.weaponsDownloadCantRead", "The weapons in this download can't be read (weapons/weapons.ini).").en())?;
     let list = weapons::parse(&text);
     if list.is_empty() {
-        return Err("This download has no weapon in it (weapons/weapons.ini).".into());
+        return Err(crate::i18n::Msg::new("tools.weaponShare.downloadHasNoWeapon", "This download has no weapon in it (weapons/weapons.ini).").en().into());
     }
     if namespace.is_empty() || !cp::valid_id(namespace) {
-        return Err("Its weapons aren't named for who shared them: it wasn't installed.".into());
+        return Err(crate::i18n::Msg::new("tools.weaponShare.weaponsArentNamedWho", "Its weapons aren't named for who shared them: it wasn't installed.").en().into());
     }
     let prefix = format!("{namespace}_");
     if let Some(w) = list.iter().find(|w| !w.name.starts_with(&prefix)) {
@@ -542,7 +542,7 @@ pub fn read_pack(src: &Path, namespace: &str) -> Result<Option<Vec<Weapon>>, Str
     // every file it brings is in its sharer's own folders, never the game's or another maker's
     let names: Vec<String> = list.iter().map(|w| w.name.clone()).collect();
     if let Some(f) = list.iter().flat_map(|w| super::weaponsend::files_in(w, src)).chain(package_logic_files(src, &names)).find(|f| !at_home(f, namespace) && src.join(f).exists()) {
-        return Err(format!("The download brings {f}, which isn't in its sharer's own folder: it wasn't installed."));
+        return Err(crate::i18n::Msg::new("tools.classes.share.fileNotTheirs", "The download brings {{file}}, which isn't in its sharer's own folder: it wasn't installed.").arg("file", &f).en());
     }
     Ok(Some(list))
 }
@@ -555,9 +555,9 @@ pub fn read_pack(src: &Path, namespace: &str) -> Result<Option<Vec<Weapon>>, Str
 /// (names, kept files).
 pub fn install_block(game_dir: &Path, src: &Path, id: &str, namespace: &str) -> Result<(Vec<String>, Vec<String>), String> {
     if !cp::valid_id(id) {
-        return Err("That package can't be named in weapons.ini.".into());
+        return Err(crate::i18n::Msg::new("tools.weaponShare.packageCantNamedWeapons", "That package can't be named in weapons.ini.").en().into());
     }
-    let mut list = read_pack(src, namespace)?.ok_or_else(|| "This download has no weapon in it (weapons/weapons.ini).".to_string())?;
+    let mut list = read_pack(src, namespace)?.ok_or_else(|| crate::i18n::Msg::new("tools.weaponShare.downloadHasNoWeapon", "This download has no weapon in it (weapons/weapons.ini).").en())?;
     // (the block's previous version first: an update replaces it)
     super::weaponsend::drop_block(game_dir, id)?;
     let (_, others) = cp::split_blocks(&read_ini(game_dir));
@@ -585,7 +585,7 @@ pub fn install_block(game_dir: &Path, src: &Path, id: &str, namespace: &str) -> 
     // a file of its maker's folder that another of their packages brought here with other contents:
     // this package's gets a name of its own (its texts follow it), and its weapons are read again
     if !super::weaponsend::fit_names(src, game_dir, &mut files, &home)?.is_empty() {
-        list = read_pack(src, namespace)?.ok_or_else(|| "This download has no weapon in it (weapons/weapons.ini).".to_string())?;
+        list = read_pack(src, namespace)?.ok_or_else(|| crate::i18n::Msg::new("tools.weaponShare.downloadHasNoWeapon", "This download has no weapon in it (weapons/weapons.ini).").en())?;
         list.retain(|w| !elsewhere.contains(&w.name));
     }
     let (wrote, kept) = super::weaponsend::copy_new(src, game_dir, &files, Some(&home))?;

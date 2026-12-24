@@ -76,8 +76,8 @@ impl Kind {
 fn read(p: &Path) -> Result<Option<String>, String> {
     match std::fs::symlink_metadata(p) {
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(None),
-        Err(e) => Err(format!("Couldn't read {}: {e}", p.display())),
-        Ok(_) => weapons::read_text(p)?.map(Some).ok_or_else(|| format!("Couldn't read {}.", p.display())),
+        Err(e) => Err(crate::i18n::Msg::new("tools.creatures.couldntRead", "Couldn't read {{path}}: {{reason}}").arg("path", p.display()).arg("reason", &e).en()),
+        Ok(_) => weapons::read_text(p)?.map(Some).ok_or_else(|| crate::i18n::Msg::new("tools.modelists.couldntRead", "Couldn't read {{path}}.").arg("path", p.display()).en()),
     }
 }
 

@@ -1060,8 +1060,8 @@ impl Files {
 pub fn read_text(p: &Path) -> Result<Option<String>, String> {
     match std::fs::metadata(p) {
         Err(_) => Ok(None),
-        Ok(m) if m.len() > MAX_FILE => Err("That file is too big to be a settings file.".into()),
-        Ok(_) => crate::sys::read_game_text(p).map(Some).map_err(|e| format!("Couldn't read {}: {e}", p.display())),
+        Ok(m) if m.len() > MAX_FILE => Err(crate::i18n::Msg::new("tools.weapons.fileTooBigSettings", "That file is too big to be a settings file.").en().into()),
+        Ok(_) => crate::sys::read_game_text(p).map(Some).map_err(|e| crate::i18n::Msg::new("tools.creatures.couldntRead", "Couldn't read {{path}}: {{reason}}").arg("path", p.display()).arg("reason", &e).en()),
     }
 }
 
@@ -1069,7 +1069,7 @@ fn put(path: &Path, text: &str, reason: &str) -> Result<(), String> {
     let file = path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
     crate::safety::before(TOOL, reason, path);
     if let Some(d) = path.parent() {
-        std::fs::create_dir_all(d).map_err(|e| format!("Couldn't save {file}: {e}"))?;
+        std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("tools.creatures.couldntSave", "Couldn't save {{file}}: {{reason}}").arg("file", &file).arg("reason", &e).en())?;
     }
     crate::sys::make_writable(path);
     crate::sys::write_game_text_atomic(path, text).map_err(|e| match e.kind() {
@@ -1501,7 +1501,7 @@ pub fn save_offers(f: &Files, r: &OffersReq) -> Result<bool, String> {
     if r.reset {
         if p.is_file() {
             crate::safety::before(TOOL, "Take a mode's custom weapons away", &p);
-            std::fs::remove_file(&p).map_err(|e| format!("Couldn't remove {}: {e}", p.display()))?;
+            std::fs::remove_file(&p).map_err(|e| crate::i18n::Msg::new("tools.weapons.couldntRemove", "Couldn't remove {{path}}: {{reason}}").arg("path", p.display()).arg("reason", &e).en())?;
             return Ok(true);
         }
         return Ok(false);

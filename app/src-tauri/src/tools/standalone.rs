@@ -160,9 +160,9 @@ fn helper_name(name: &str) -> String {
 
 fn write(p: &Path, bytes: &[u8]) -> Result<(), String> {
     if let Some(d) = p.parent() {
-        std::fs::create_dir_all(d).map_err(|e| format!("Couldn't write {} ({e}).", p.display()))?;
+        std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("backup.couldntWrite", "Couldn't write {{path}} ({{reason}}).").arg("path", p.display()).arg("reason", &e).en())?;
     }
-    std::fs::write(p, bytes).map_err(|e| format!("Couldn't write {} ({e}).", p.display()))
+    std::fs::write(p, bytes).map_err(|e| crate::i18n::Msg::new("backup.couldntWrite", "Couldn't write {{path}} ({{reason}}).").arg("path", p.display()).arg("reason", &e).en())
 }
 
 /// A plain relative game path (`/`, no `..`, no drive or root, printable) joined under `base`, when
@@ -188,9 +188,9 @@ fn copy_rel(src_game: &Path, stage: &Path, rel: &str) -> Result<bool, String> {
         return Ok(false);
     }
     if let Some(d) = dest.parent() {
-        std::fs::create_dir_all(d).map_err(|e| format!("Couldn't copy {rel} ({e})."))?;
+        std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("extras.couldntCopy", "Couldn't copy {{path}} ({{reason}}).").arg("path", &rel).arg("reason", &e).en())?;
     }
-    std::fs::copy(&src, &dest).map_err(|e| format!("Couldn't copy {rel} ({e})."))?;
+    std::fs::copy(&src, &dest).map_err(|e| crate::i18n::Msg::new("extras.couldntCopy", "Couldn't copy {{path}} ({{reason}}).").arg("path", &rel).arg("reason", &e).en())?;
     Ok(true)
 }
 
@@ -280,7 +280,7 @@ fn new_stage(work: &Path, game_name: &str, kind: &str, name: &str) -> Result<Sta
     let nanos = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_nanos()).unwrap_or(0);
     let root = work.join(format!("{kind}-{name}-{}-{nanos}", std::process::id()));
     let game = root.join(game_name);
-    std::fs::create_dir_all(&game).map_err(|e| format!("Couldn't make the export's work folder ({e})."))?;
+    std::fs::create_dir_all(&game).map_err(|e| crate::i18n::Msg::new("tools.standalone.couldntMakeExportsWork", "Couldn't make the export's work folder ({{reason}}).").arg("reason", &e).en())?;
     Ok(Stage { root, game })
 }
 
@@ -584,7 +584,7 @@ fn stage(src: &Source, kind: &str, name: &str) -> Result<(Stage, Plan), String> 
         let work = scripting.join("studio").join("export");
         let inc = work.join("include");
         let _one = super::studio::COMPILING.lock().unwrap_or_else(|e| e.into_inner());
-        super::studio::write_includes(&inc).map_err(|e| format!("Couldn't write the plugin ({e})."))?;
+        super::studio::write_includes(&inc).map_err(|e| crate::i18n::Msg::new("studio.testrun.couldntWritePlugin", "Couldn't write the plugin ({{reason}}).").arg("reason", &e).en())?;
         let mut sources: Vec<(String, String)> = vec![(helper.clone(), helper_source(&plan, brain_required, brain_bots))];
         if let Some(m) = &mode_plugin {
             sources.insert(0, m.clone());
@@ -592,7 +592,7 @@ fn stage(src: &Source, kind: &str, name: &str) -> Result<(Stage, Plan), String> 
         for (p, source) in sources {
             let s = work.join(format!("{p}.sma"));
             let out = work.join(format!("{p}.amxx"));
-            crate::sys::write_atomic(&s, source.as_bytes()).map_err(|e| format!("Couldn't write the plugin ({e})."))?;
+            crate::sys::write_atomic(&s, source.as_bytes()).map_err(|e| crate::i18n::Msg::new("studio.testrun.couldntWritePlugin", "Couldn't write the plugin ({{reason}}).").arg("reason", &e).en())?;
             let (ok, output) = super::studio::run_amxxpc(install, &scripting, &s, &inc, &out)?;
             if !ok {
                 crate::diagnostics::log_error("export: compile", &output.chars().rev().take(3000).collect::<String>().chars().rev().collect::<String>());
@@ -600,7 +600,7 @@ fn stage(src: &Source, kind: &str, name: &str) -> Result<(Stage, Plan), String> 
                 return Err(format!("{p} didn't compile. Copy diagnostics in Settings has the compiler's output."));
             }
             let _ = std::fs::create_dir_all(sg.join("addons/amxmodx/plugins"));
-            std::fs::copy(&out, sg.join(format!("addons/amxmodx/plugins/{p}.amxx"))).map_err(|e| format!("Couldn't copy {p}.amxx ({e})."))?;
+            std::fs::copy(&out, sg.join(format!("addons/amxmodx/plugins/{p}.amxx"))).map_err(|e| crate::i18n::Msg::new("tools.standalone.couldntCopyAmxx", "Couldn't copy {{plugin}}.amxx ({{reason}}).").arg("plugin", &p).arg("reason", &e).en())?;
             let _ = std::fs::remove_file(&s);
             let _ = std::fs::remove_file(&out);
         }
@@ -682,7 +682,7 @@ fn write_zip(st: &Stage, plan: &Plan, game_name: &str, out_dir: &Path) -> Result
     walk(&st.game, &mut all);
     for p in &all {
         let rel = rel_of(&st.game, p);
-        let body = std::fs::read(p).map_err(|e| format!("Couldn't read {rel} ({e})."))?;
+        let body = std::fs::read(p).map_err(|e| crate::i18n::Msg::new("fastdl.couldntRead", "Couldn't read {{path}} ({{reason}}).").arg("path", &rel).arg("reason", &e).en())?;
         let folder = if MERGED.contains(&rel.as_str()) { format!("merge/{src_game_name}") } else { src_game_name.to_string() };
         entries.push((format!("{top}/{folder}/{rel}"), body));
     }
@@ -712,8 +712,8 @@ fn write_zip(st: &Stage, plan: &Plan, game_name: &str, out_dir: &Path) -> Result
         }
         z.finish().map_err(|e| e.to_string())?;
     }
-    std::fs::create_dir_all(out_dir).map_err(|e| format!("Couldn't make the exports folder ({e})."))?;
-    crate::sys::write_atomic(&out_dir.join(&plan.file), &buf.into_inner()).map_err(|e| format!("Couldn't save the export ({e})."))
+    std::fs::create_dir_all(out_dir).map_err(|e| crate::i18n::Msg::new("tools.standalone.couldntMakeExportsFolder", "Couldn't make the exports folder ({{reason}}).").arg("reason", &e).en())?;
+    crate::sys::write_atomic(&out_dir.join(&plan.file), &buf.into_inner()).map_err(|e| crate::i18n::Msg::new("tools.standalone.couldntSaveExport", "Couldn't save the export ({{reason}}).").arg("reason", &e).en())
 }
 
 /// The files players download, as a map's .res lists them.
