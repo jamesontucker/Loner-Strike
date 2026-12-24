@@ -602,8 +602,8 @@ pub fn apply(doc: &Doc, op: &Op, ground: Option<&dyn Ground>) -> Result<Edited, 
             match (name.trim(), one) {
                 ("", true) => said(crate::i18n::Msg::new("tools.navfix.label.clearPlaceArea", "Clear the place of area {{id}}").arg("id", id)),
                 ("", false) => said(crate::i18n::Msg::plural("tools.navfix.label.clearPlaceAreas", "Clear the place of {{count}} area", "Clear the place of {{count}} areas").count(n)),
-                (place, true) => said(crate::i18n::Msg::new("tools.navfix.label.nameArea", "Name area {{id}} {{place}}").arg("id", id).arg("place", place)),
-                (place, false) => said(crate::i18n::Msg::plural("tools.navfix.label.nameAreas", "Name {{count}} area {{place}}", "Name {{count}} areas {{place}}").count(n).arg("place", place)),
+                (place, true) => said(crate::i18n::Msg::new("tools.navfix.label.nameArea", "Name area {{id}}: {{place}}").arg("id", id).arg("place", place)),
+                (place, false) => said(crate::i18n::Msg::plural("tools.navfix.label.nameAreas", "Name {{count}} area: {{place}}", "Name {{count}} areas: {{place}}").count(n).arg("place", place)),
             }
         }
     };
