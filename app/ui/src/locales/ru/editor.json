@@ -376,7 +376,15 @@
     "compilingName": "Компиляция {{name}}",
     "joining": "Подключение…",
     "noGameTitle": "Для компиляции нужна игра",
-    "noGameNeed": "Компилятор собирает карту с текстурами самой игры, а плейтест открывает карту в игре, поэтому обоим нужен Counter-Strike 1.6 или Condition Zero на этом компьютере. А строить и сохранять карту можно и сейчас."
+    "noGameNeed": "Компилятор собирает карту с текстурами самой игры, а плейтест открывает карту в игре, поэтому обоим нужен Counter-Strike 1.6 или Condition Zero на этом компьютере. А строить и сохранять карту можно и сейчас.",
+    "problemCount_one": "{{count}} проблема",
+    "problemCount_few": "{{count}} проблемы",
+    "problemCount_many": "{{count}} проблем",
+    "problemCount_other": "{{count}} проблемы",
+    "warningCount_one": "{{count}} предупреждение",
+    "warningCount_few": "{{count}} предупреждения",
+    "warningCount_many": "{{count}} предупреждений",
+    "warningCount_other": "{{count}} предупреждения"
   },
   "componentPanel": {
     "searchComponents": "Поиск компонентов",
@@ -1077,7 +1085,12 @@
       "path": "Путь",
       "area": "Область",
       "spot": "Точка"
-    }
+    },
+    "needsTag_one": "нужно {{count}}",
+    "needsTag_few": "нужно {{count}}",
+    "needsTag_many": "нужно {{count}}",
+    "needsTag_other": "нужно {{count}}",
+    "readyTag": "готово"
   },
   "layout": {
     "whatTheColorsMean": "Что значат цвета",
