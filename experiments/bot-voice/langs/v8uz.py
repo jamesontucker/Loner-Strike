@@ -29,7 +29,7 @@ def card_wanted():
 def load():
     if not wait_clear(int(os.environ.get('V4_WAIT_MIN', '5'))):
         sys.exit(75)
-    sys.path.insert(0, W + '/models/toolkit')
+    sys.path.append(W + '/models/toolkit')   # (last: the toolkit's code never shadows an installed package)
     from src.chatterbox_.tts import ChatterboxTTS
     from src.chatterbox_.models.t3.t3 import T3
     from src.model import resize_and_load_t3_weights

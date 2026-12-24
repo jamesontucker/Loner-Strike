@@ -415,7 +415,6 @@ mod tests {
             ("hr", "Ovaj, Kale, dođi ovamo, stari.", "Kale, dođi ovamo."),
             ("lt", "Nu, Gil, ateik čia, bro.", "Gill, ateik čia."),
             ("kk", "Енді, Дерек, мұнда кел, братан.", "Derek, мұнда кел."),
-            ("uz", "Xullas, Derek, bu yoqqa kel, aka.", "Derek, bu yoqqa kel."),
         ] {
             assert_eq!(clean(heard, &n, lang), want, "{lang}: {heard}");
         }
@@ -458,7 +457,6 @@ mod tests {
             ("hr", "Hvala na gledanju!"),
             ("lt", "Ačiū už dėmesį."),
             ("kk", "Көргеніңіз үшін рахмет!"),
-            ("uz", "E'tiboringiz uchun rahmat!"),
             ("ja", "Aサイト、Bサイト、ミッド、long, short, mid, catwalk, tunnels"),
         ] {
             assert!(junk(line, lang), "{lang}: {line}");
@@ -467,7 +465,7 @@ mod tests {
             ("de", "Folgt mir"), ("ru", "Иди сюда"), ("zh", "过来"), ("tr", "Buraya gel"), ("es", "Ven aquí"), ("fr", "Viens là"),
             ("it", "Vieni qui"), ("ja", "こっち来て"), ("ko", "이리 와"),
             ("ro", "Vino aici"), ("bg", "Ела тук"), ("cs", "Pojď sem"), ("sr", "Dođi ovamo"), ("hr", "Dođi ovamo"), ("lt", "Ateik čia"),
-            ("kk", "Мұнда кел"), ("uz", "Bu yoqqa kel"),
+            ("kk", "Мұнда кел"),
         ] {
             assert!(!junk(line, lang), "{lang}: {line}");
         }

@@ -6,8 +6,10 @@
 //! (gm_botchat) understands it in that language.
 
 /// The languages the app ships, by the app's code ("pt-BR", "zh-CN") or Whisper's ("pt", "zh").
-/// (2.0.1: Romanian, Bulgarian, Czech, Serbian, Croatian, Lithuanian, Kazakh and Uzbek too: docs/notes/VOICE-LANGUAGES.md)
-pub const ALL: &[&str] = &["en", "de", "es", "fr", "it", "ja", "ko", "lv", "pl", "pt", "ru", "tr", "uk", "zh", "ro", "bg", "cs", "sr", "hr", "lt", "kk", "uz"];
+/// (2.0.1: Romanian, Bulgarian, Czech, Serbian, Croatian, Lithuanian and Kazakh too: docs/notes/VOICE-LANGUAGES.md.
+/// Uzbek was measured and isn't shipped, Whisper hears it too badly; its prompt and cleanup below stay for `--files`,
+/// which measures any language Whisper knows)
+pub const ALL: &[&str] = &["en", "de", "es", "fr", "it", "ja", "ko", "lv", "pl", "pt", "ru", "tr", "uk", "zh", "ro", "bg", "cs", "sr", "hr", "lt", "kk"];
 
 /// Whisper's code for a language the app names ("pt-BR" -> "pt", "zh-CN" -> "zh"); English
 /// for anything it doesn't know (and for "auto": Whisper guessing on short lines misfires).
@@ -258,6 +260,7 @@ mod tests {
         assert_eq!(whisper("cz"), "cs");
         assert_eq!(whisper("sr"), "sr");
         assert_eq!(whisper("mn"), "en");
+        assert_eq!(whisper("uz"), "en");
         assert_eq!(whisper(""), "en");
     }
 
