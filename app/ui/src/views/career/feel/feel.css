@@ -58,7 +58,7 @@
 .feel-polaroid { background: #f4f1e4; padding: 12px 12px 34px; box-shadow: 0 4px 14px rgba(0, 0, 0, .45); transform: rotate(-1.2deg); position: relative; max-width: 640px; }
 .feel-polaroid img { width: 100%; display: block; }
 .feel-polaroid figcaption { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; color: #2b2a22; font-family: "Comic Sans MS", "Bradley Hand", cursive; font-size: 17px; font-style: italic; }
-.feel-scrap-side h2 { margin: 0 0 4px; }
+.feel-scrap-side h2 { margin: 0 0 4px; white-space: normal; } /* ("Match night · vs <clan>" wraps in the narrow side column) */
 .feel-thumbs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .feel-thumbs button { padding: 0; border: 0; background: none; cursor: pointer; box-shadow: var(--raised); }
 .feel-thumbs button[aria-pressed="true"] { outline: 2px solid var(--signal); }
