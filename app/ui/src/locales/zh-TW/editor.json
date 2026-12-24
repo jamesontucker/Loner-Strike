@@ -343,7 +343,9 @@
     "compilingName": "正在編譯 {{name}}",
     "joining": "加入中…",
     "noGameTitle": "編譯需要遊戲",
-    "noGameNeed": "地圖編譯器要用遊戲本身的材質來建置，試玩也會在遊戲裡開啟你的地圖，所以兩者都需要這台電腦上有 Counter-Strike 1.6 或 Condition Zero。在那之前你還是可以繼續做地圖並儲存。"
+    "noGameNeed": "地圖編譯器要用遊戲本身的材質來建置，試玩也會在遊戲裡開啟你的地圖，所以兩者都需要這台電腦上有 Counter-Strike 1.6 或 Condition Zero。在那之前你還是可以繼續做地圖並儲存。",
+    "problemCount_other": "{{count}} 個問題",
+    "warningCount_other": "{{count}} 個警告"
   },
   "componentPanel": {
     "searchComponents": "搜尋元件",
@@ -969,7 +971,9 @@
       "path": "路徑",
       "area": "區域",
       "spot": "位置"
-    }
+    },
+    "needsTag_other": "還需要 {{count}} 個",
+    "readyTag": "已就緒"
   },
   "layout": {
     "whatTheColorsMean": "顏色代表的意思",
