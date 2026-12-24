@@ -374,7 +374,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
 <section class="topic" id="whats-new" data-group="Get started" data-keywords="new 2.0 what's new changes release">
   <p class="crumb">Get started</p>
   <h1>What's new in 2.0</h1>
-  <p class="lead">Career, bots you can talk to out loud, a much smarter bot brain, Practice, the overlay, three new studios, eight new modes and 45 languages. Coming from 1.1? Everything you had is still here.</p>
+  <p class="lead">Career, bots you can talk to out loud, a much smarter bot brain, Practice, the overlay, three new studios, eight new modes and 45 languages. Coming from 1.1? Everything you had is still here, and the update refreshes it. Death Race and the Parachute add-on are new optional mods: add them in <b>Library</b> › <b>Mods</b>.</p>
   <h2 id="new-20-brain">Bots: how they play</h2>
   <p>The 2.0 brain (ReGameDLL ls31) plays more like people.</p>
   <ul>
@@ -401,7 +401,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   <ul>
     <li><a href="#voice-play">Say orders out loud</a> in Play (Windows and Mac), in plain words</li>
     <li>Orders with a time, teamwork and games: "hold B for 2 minutes", "race me" (<a href="#talking-to-bots">what you can say</a>)</li>
-    <li><a href="#ai-conversation">AI Conversation</a>: bots write their own replies, on your computer</li>
+    <li><a href="#ai-conversation">AI Conversation</a>: bots write their own replies, on your computer (Windows and Mac apps, and Linux servers)</li>
     <li><a href="#bot-voices">Bot voices</a>: 622 voices of every age, kids to grandpas, in 14 languages</li>
     <li>Spoken answers in about 2 seconds, and live lines so a bot can say anything</li>
     <li><a href="#bot-memory">Bots remember you</a>, and bot friends come along to any game</li>
@@ -557,6 +557,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
       <tr><td>The app</td><td>All 45</td></tr>
       <tr><td>In-game menus and messages</td><td>38: all but Arabic, Persian, Hebrew, Hindi, Thai, Georgian and Armenian, which get English in the game. Chinese, Japanese and Korean show English on the Linux game client</td></tr>
       <tr><td><a href="#bot-chat">Bot text chat</a></td><td>The same 38</td></tr>
+      <tr><td><a href="#ai-conversation">AI Conversation</a> (bots write their own replies)</td><td>Light: English. Full: 8: English, German, Spanish, Portuguese (Brazil), Polish, Russian, Ukrainian, Chinese (Simplified). In the rest, bots use their written lines</td></tr>
       <tr><td><a href="#how-they-listen">Orders by set phrases</a></td><td>The same 38</td></tr>
       <tr><td><a href="#commands">Orders in any wording</a></td><td>14: English, German, Spanish, French, Italian, Japanese, Korean, Latvian, Polish, Portuguese, Russian, Turkish, Ukrainian, Chinese</td></tr>
       <tr><td><a href="#bot-voices">Bots speak out loud</a></td><td>14: English, German, Spanish, French, Italian, Japanese, Korean, Latvian, Polish, Portuguese, Russian, Turkish, Ukrainian, Chinese (Latvian, Polish, Turkish and Ukrainian: common lines)</td></tr>
@@ -564,58 +565,59 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
     </tbody>
   </table></div>
   <p>We plan to bring more languages to each of these over time.</p>
+  <p><b>Linux app:</b> voice to text in your own game and AI Conversation aren't in the Linux app yet; an update is bringing them. Linux dedicated servers have both now.</p>
   <p>Arabic, Persian, Hebrew, Hindi, Thai, Georgian and Armenian may not get in-game text or bot chat even later, because Counter-Strike itself can't draw their letters. The app works fully in them, and the game shows English.</p>
   <h2 id="find-your-language">Find your language</h2>
-  <p><b>Yes</b>: in that language. <b>English</b>: it works, but in English. <b>No</b>: not in that language (bots type instead of speaking).</p>
+  <p><b>Yes</b>: in that language. <b>English</b>: it works, but in English. <b>No</b>: not in that language (bots type instead of speaking, or use their written lines instead of AI Conversation).</p>
   <div class="table langs">
   <table id="language-table">
-    <thead><tr><th>Language</th><th>App</th><th>In-game menus and messages</th><th><a href="#bot-chat">Bot text chat</a></th><th><a href="#how-they-listen">Orders by phrase</a></th><th><a href="#commands">Orders in any wording</a></th><th><a href="#bot-voices">Bots speak out loud</a></th><th><a href="#voice">Voice to text</a> (your mic)</th></tr></thead>
+    <thead><tr><th>Language</th><th>App</th><th>In-game menus and messages</th><th><a href="#bot-chat">Bot text chat</a></th><th><a href="#ai-conversation">AI Conversation</a></th><th><a href="#how-they-listen">Orders by phrase</a></th><th><a href="#commands">Orders in any wording</a></th><th><a href="#bot-voices">Bots speak out loud</a></th><th><a href="#voice">Voice to text</a> (your mic)</th></tr></thead>
     <tbody>
-      <tr id="lang-ar"><td><b>Arabic</b> <span class="native" lang="ar" dir="rtl">العربية</span></td><td>Yes</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td></tr>
-      <tr id="lang-hy"><td><b>Armenian</b> <span class="native" lang="hy">Հայերեն</span></td><td>Yes</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td></tr>
-      <tr id="lang-az"><td><b>Azerbaijani</b> <span class="native" lang="az">Azərbaycanca</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
-      <tr id="lang-be"><td><b>Belarusian</b> <span class="native" lang="be">Беларуская</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
-      <tr id="lang-bg"><td><b>Bulgarian</b> <span class="native" lang="bg">Български</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
-      <tr id="lang-zh-cn"><td><b>Chinese (Simplified)</b> <span class="native" lang="zh-CN">简体中文</span></td><td>Yes</td><td>Yes (English on Linux)</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-      <tr id="lang-zh-tw"><td><b>Chinese (Traditional)</b> <span class="native" lang="zh-TW">繁體中文</span></td><td>Yes</td><td>Yes (English on Linux)</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-      <tr id="lang-hr"><td><b>Croatian</b> <span class="native" lang="hr">Hrvatski</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
-      <tr id="lang-cs"><td><b>Czech</b> <span class="native" lang="cs">Čeština</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
-      <tr id="lang-nl"><td><b>Dutch</b> <span class="native" lang="nl">Nederlands</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
-      <tr id="lang-en"><td><b>English (US)</b></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-      <tr id="lang-et"><td><b>Estonian</b> <span class="native" lang="et">Eesti</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
-      <tr id="lang-fil"><td><b>Filipino</b></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
-      <tr id="lang-fi"><td><b>Finnish</b> <span class="native" lang="fi">Suomi</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
-      <tr id="lang-fr"><td><b>French</b> <span class="native" lang="fr">Français</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-      <tr id="lang-ka"><td><b>Georgian</b> <span class="native" lang="ka">ქართული</span></td><td>Yes</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td></tr>
-      <tr id="lang-de"><td><b>German</b> <span class="native" lang="de">Deutsch</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-      <tr id="lang-el"><td><b>Greek</b> <span class="native" lang="el">Ελληνικά</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
-      <tr id="lang-he"><td><b>Hebrew</b> <span class="native" lang="he" dir="rtl">עברית</span></td><td>Yes</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td></tr>
-      <tr id="lang-hi"><td><b>Hindi</b> <span class="native" lang="hi">हिन्दी</span></td><td>Yes</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td></tr>
-      <tr id="lang-hu"><td><b>Hungarian</b> <span class="native" lang="hu">Magyar</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
-      <tr id="lang-id"><td><b>Indonesian</b> <span class="native" lang="id">Bahasa Indonesia</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
-      <tr id="lang-it"><td><b>Italian</b> <span class="native" lang="it">Italiano</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-      <tr id="lang-ja"><td><b>Japanese</b> <span class="native" lang="ja">日本語</span></td><td>Yes</td><td>Yes (English on Linux)</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-      <tr id="lang-kk"><td><b>Kazakh</b> <span class="native" lang="kk">Қазақша</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
-      <tr id="lang-ko"><td><b>Korean</b> <span class="native" lang="ko">한국어</span></td><td>Yes</td><td>Yes (English on Linux)</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-      <tr id="lang-lv"><td><b>Latvian</b> <span class="native" lang="lv">Latviešu</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes (common lines)</td><td>Yes, weak</td></tr>
-      <tr id="lang-lt"><td><b>Lithuanian</b> <span class="native" lang="lt">Lietuvių</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
-      <tr id="lang-ms"><td><b>Malay</b> <span class="native" lang="ms">Bahasa Melayu</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
-      <tr id="lang-mn"><td><b>Mongolian</b> <span class="native" lang="mn">Монгол</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
-      <tr id="lang-fa"><td><b>Persian</b> <span class="native" lang="fa" dir="rtl">فارسی</span></td><td>Yes</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td></tr>
-      <tr id="lang-pl"><td><b>Polish</b> <span class="native" lang="pl">Polski</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes (common lines)</td><td>Yes</td></tr>
-      <tr id="lang-pt-br"><td><b>Portuguese (Brazil)</b> <span class="native" lang="pt-BR">Português (Brasil)</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-      <tr id="lang-pt-pt"><td><b>Portuguese (Portugal)</b> <span class="native" lang="pt-PT">Português (Portugal)</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-      <tr id="lang-ro"><td><b>Romanian</b> <span class="native" lang="ro">Română</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
-      <tr id="lang-ru"><td><b>Russian</b> <span class="native" lang="ru">Русский</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-      <tr id="lang-sr"><td><b>Serbian (Latin)</b> <span class="native" lang="sr">Srpski</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
-      <tr id="lang-sk"><td><b>Slovak</b> <span class="native" lang="sk">Slovenčina</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
-      <tr id="lang-es"><td><b>Spanish</b> <span class="native" lang="es">Español</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
-      <tr id="lang-sv"><td><b>Swedish</b> <span class="native" lang="sv">Svenska</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
-      <tr id="lang-th"><td><b>Thai</b> <span class="native" lang="th">ไทย</span></td><td>Yes</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td></tr>
-      <tr id="lang-tr"><td><b>Turkish</b> <span class="native" lang="tr">Türkçe</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes (common lines)</td><td>Yes</td></tr>
-      <tr id="lang-uk"><td><b>Ukrainian</b> <span class="native" lang="uk">Українська</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes (common lines)</td><td>Yes</td></tr>
-      <tr id="lang-uz"><td><b>Uzbek</b> <span class="native" lang="uz">O‘zbekcha</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
-      <tr id="lang-vi"><td><b>Vietnamese</b> <span class="native" lang="vi">Tiếng Việt</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
+      <tr id="lang-ar"><td><b>Arabic</b> <span class="native" lang="ar" dir="rtl">العربية</span></td><td>Yes</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td></tr>
+      <tr id="lang-hy"><td><b>Armenian</b> <span class="native" lang="hy">Հայերեն</span></td><td>Yes</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td></tr>
+      <tr id="lang-az"><td><b>Azerbaijani</b> <span class="native" lang="az">Azərbaycanca</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
+      <tr id="lang-be"><td><b>Belarusian</b> <span class="native" lang="be">Беларуская</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
+      <tr id="lang-bg"><td><b>Bulgarian</b> <span class="native" lang="bg">Български</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
+      <tr id="lang-zh-cn"><td><b>Chinese (Simplified)</b> <span class="native" lang="zh-CN">简体中文</span></td><td>Yes</td><td>Yes (English on Linux)</td><td>Yes</td><td>Full only</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+      <tr id="lang-zh-tw"><td><b>Chinese (Traditional)</b> <span class="native" lang="zh-TW">繁體中文</span></td><td>Yes</td><td>Yes (English on Linux)</td><td>Yes</td><td>No</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+      <tr id="lang-hr"><td><b>Croatian</b> <span class="native" lang="hr">Hrvatski</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
+      <tr id="lang-cs"><td><b>Czech</b> <span class="native" lang="cs">Čeština</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
+      <tr id="lang-nl"><td><b>Dutch</b> <span class="native" lang="nl">Nederlands</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
+      <tr id="lang-en"><td><b>English (US)</b></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+      <tr id="lang-et"><td><b>Estonian</b> <span class="native" lang="et">Eesti</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
+      <tr id="lang-fil"><td><b>Filipino</b></td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
+      <tr id="lang-fi"><td><b>Finnish</b> <span class="native" lang="fi">Suomi</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
+      <tr id="lang-fr"><td><b>French</b> <span class="native" lang="fr">Français</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+      <tr id="lang-ka"><td><b>Georgian</b> <span class="native" lang="ka">ქართული</span></td><td>Yes</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td></tr>
+      <tr id="lang-de"><td><b>German</b> <span class="native" lang="de">Deutsch</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Full only</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+      <tr id="lang-el"><td><b>Greek</b> <span class="native" lang="el">Ελληνικά</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
+      <tr id="lang-he"><td><b>Hebrew</b> <span class="native" lang="he" dir="rtl">עברית</span></td><td>Yes</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td></tr>
+      <tr id="lang-hi"><td><b>Hindi</b> <span class="native" lang="hi">हिन्दी</span></td><td>Yes</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td></tr>
+      <tr id="lang-hu"><td><b>Hungarian</b> <span class="native" lang="hu">Magyar</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
+      <tr id="lang-id"><td><b>Indonesian</b> <span class="native" lang="id">Bahasa Indonesia</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
+      <tr id="lang-it"><td><b>Italian</b> <span class="native" lang="it">Italiano</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+      <tr id="lang-ja"><td><b>Japanese</b> <span class="native" lang="ja">日本語</span></td><td>Yes</td><td>Yes (English on Linux)</td><td>Yes</td><td>No</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+      <tr id="lang-kk"><td><b>Kazakh</b> <span class="native" lang="kk">Қазақша</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
+      <tr id="lang-ko"><td><b>Korean</b> <span class="native" lang="ko">한국어</span></td><td>Yes</td><td>Yes (English on Linux)</td><td>Yes</td><td>No</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+      <tr id="lang-lv"><td><b>Latvian</b> <span class="native" lang="lv">Latviešu</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes</td><td>Yes</td><td>Yes (common lines)</td><td>Yes, weak</td></tr>
+      <tr id="lang-lt"><td><b>Lithuanian</b> <span class="native" lang="lt">Lietuvių</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
+      <tr id="lang-ms"><td><b>Malay</b> <span class="native" lang="ms">Bahasa Melayu</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
+      <tr id="lang-mn"><td><b>Mongolian</b> <span class="native" lang="mn">Монгол</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
+      <tr id="lang-fa"><td><b>Persian</b> <span class="native" lang="fa" dir="rtl">فارسی</span></td><td>Yes</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td></tr>
+      <tr id="lang-pl"><td><b>Polish</b> <span class="native" lang="pl">Polski</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Full only</td><td>Yes</td><td>Yes</td><td>Yes (common lines)</td><td>Yes</td></tr>
+      <tr id="lang-pt-br"><td><b>Portuguese (Brazil)</b> <span class="native" lang="pt-BR">Português (Brasil)</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Full only</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+      <tr id="lang-pt-pt"><td><b>Portuguese (Portugal)</b> <span class="native" lang="pt-PT">Português (Portugal)</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+      <tr id="lang-ro"><td><b>Romanian</b> <span class="native" lang="ro">Română</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
+      <tr id="lang-ru"><td><b>Russian</b> <span class="native" lang="ru">Русский</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Full only</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+      <tr id="lang-sr"><td><b>Serbian (Latin)</b> <span class="native" lang="sr">Srpski</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
+      <tr id="lang-sk"><td><b>Slovak</b> <span class="native" lang="sk">Slovenčina</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
+      <tr id="lang-es"><td><b>Spanish</b> <span class="native" lang="es">Español</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Full only</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+      <tr id="lang-sv"><td><b>Swedish</b> <span class="native" lang="sv">Svenska</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
+      <tr id="lang-th"><td><b>Thai</b> <span class="native" lang="th">ไทย</span></td><td>Yes</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td><td>English</td></tr>
+      <tr id="lang-tr"><td><b>Turkish</b> <span class="native" lang="tr">Türkçe</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes</td><td>Yes</td><td>Yes (common lines)</td><td>Yes</td></tr>
+      <tr id="lang-uk"><td><b>Ukrainian</b> <span class="native" lang="uk">Українська</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>Full only</td><td>Yes</td><td>Yes</td><td>Yes (common lines)</td><td>Yes</td></tr>
+      <tr id="lang-uz"><td><b>Uzbek</b> <span class="native" lang="uz">O‘zbekcha</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
+      <tr id="lang-vi"><td><b>Vietnamese</b> <span class="native" lang="vi">Tiếng Việt</span></td><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td><td>Yes</td><td>English</td><td>No</td><td>English</td></tr>
     </tbody>
   </table>
   </div>
@@ -4497,11 +4499,12 @@ lsctl logs        the last 100 console lines</code></pre>
     <li><b>In your own game</b>: <b>Bots</b> › <b>AI &amp; voice</b> › <b>Talk to the bots</b>. Pick <b>Push to talk</b> or <b>Always on</b>, pick your microphone and press <b>Test</b> (<a href="#voice-play">more</a>). It listens only while you host a game from Play.</li>
     <li><b>On a server</b>: its <b>AI &amp; voice</b> tab, then turn on <b>Bots understand voice chat</b> (<a href="#voice-setup">more</a>).</li>
     <li><b>On a Mac</b>, allow Loner-Strike under System Settings › Privacy &amp; Security › Microphone.</li>
+    <li><b>On the Linux app</b> it isn't available yet (an update is bringing it); a Linux dedicated server hears everyone's voice now.</li>
   </ul>
   <h2 id="bots-silent">Why don't the bots talk out loud? <a class="anchor" href="#bots-silent" aria-label="Link to this">#</a></h2>
   <p>Turn on <b>Bots talk on the mic</b> under <b>Bot voices</b> (<b>Bots</b> › <b>AI &amp; voice</b>). The voice pack (195 MB) downloads the first time you host a game; until then bots type. <b>Talk vs type</b> sets how much they say. For bots to say anything out loud, not just the pack's lines, turn on <a href="#live-lines">Live lines</a> (<a href="#bot-voices">more</a>).</p>
   <h2 id="bots-canned">Why do the bots' replies sound canned? <a class="anchor" href="#bots-canned" aria-label="Link to this">#</a></h2>
-  <p>Without <b>AI Conversation</b>, bots answer from written lines. Turn on <b>Use AI Conversation</b> under <b>Bots</b> › <b>AI &amp; voice</b>; the first time it downloads the model (<a href="#ai-conversation">more</a>).</p>
+  <p>Without <b>AI Conversation</b>, bots answer from written lines. Turn on <b>Use AI Conversation</b> under <b>Bots</b> › <b>AI &amp; voice</b>; the first time it downloads the model (<a href="#ai-conversation">more</a>). The Linux app doesn't have it yet (an update is bringing it); Linux dedicated servers do.</p>
   <h2 id="diagnostics">Still stuck? Send diagnostics <a class="anchor" href="#diagnostics" aria-label="Link to this">#</a></h2>
   <p>In <b>Settings</b> › <b>Help</b>, click <b>Copy</b> next to <b>Copy diagnostics</b>: a short report (version, game folders, what's installed, recent errors) with no passwords. Paste it in a <a href="https://github.com/jamesontucker/Loner-Strike/issues">GitHub issue</a>; <b>Report a problem</b> opens one.</p>
 </section>

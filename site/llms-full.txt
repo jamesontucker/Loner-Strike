@@ -146,7 +146,7 @@ Does it work on a Mac?
 Through CrossOver (Windows Steam inside it), or with Parallels by running the Windows version in the virtual machine. Not with the Mac version of Counter-Strike.
 
 Does it work on Linux or the Steam Deck?
-Yes, since 1.1: the AppImage, .deb or .rpm, with Steam's native Counter-Strike or Proton. On the Deck, run setup in Desktop Mode and play in Game Mode, with the controller layout from the docs. The app runs in Game Mode too; the map editor and the studios work best in Desktop Mode with a mouse and keyboard.
+Yes, since 1.1: the AppImage, .deb or .rpm, with Steam's native Counter-Strike or Proton. On the Deck, run setup in Desktop Mode and play in Game Mode, with the controller layout from the docs. The app runs in Game Mode too; the map editor and the studios work best in Desktop Mode with a mouse and keyboard. Not yet in the Linux app: AI Conversation and talking to the bots on your mic (an update is bringing them; Linux dedicated servers have both).
 
 Windows says it protected my PC.
 That's SmartScreen, which warns about apps that aren't widely downloaded yet. Click More info, then Run anyway.
