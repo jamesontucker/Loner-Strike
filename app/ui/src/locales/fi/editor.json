@@ -354,7 +354,11 @@
     "compilingName": "Käännetään: {{name}}",
     "joining": "Liitytään…",
     "noGameTitle": "Kääntäminen vaatii pelin",
-    "noGameNeed": "Karttakääntäjä käyttää pelin omia tekstuureja ja ”Testipelaa” avaa karttasi pelissä, joten molemmat tarvitsevat tälle tietokoneelle Counter-Strike 1.6:n tai Condition Zeron. Voit silti rakentaa ja tallentaa karttaasi sillä välin."
+    "noGameNeed": "Karttakääntäjä käyttää pelin omia tekstuureja ja ”Testipelaa” avaa karttasi pelissä, joten molemmat tarvitsevat tälle tietokoneelle Counter-Strike 1.6:n tai Condition Zeron. Voit silti rakentaa ja tallentaa karttaasi sillä välin.",
+    "problemCount_one": "{{count}} ongelma",
+    "problemCount_other": "{{count}} ongelmaa",
+    "warningCount_one": "{{count}} varoitus",
+    "warningCount_other": "{{count}} varoitusta"
   },
   "componentPanel": {
     "searchComponents": "Hae komponentteja",
@@ -1005,7 +1009,10 @@
       "path": "Reitti",
       "area": "Alue",
       "spot": "Kohta"
-    }
+    },
+    "needsTag_one": "tarvitsee {{count}}",
+    "needsTag_other": "tarvitsee {{count}}",
+    "readyTag": "valmis"
   },
   "layout": {
     "whatTheColorsMean": "Mitä värit tarkoittavat",
