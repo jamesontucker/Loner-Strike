@@ -256,7 +256,7 @@ struct Cand {
 }
 
 fn cand(kind: &str, topic: &'static str, weight: f32, key: &str, a: Value, rounds: Vec<u32>, replay: Option<(String, f32)>, at: Option<[i32; 3]>, plain: String) -> Cand {
-    Cand { note: Note { kind: kind.into(), key: key.into(), args: args(a), rounds, replay, at, plain, said: None }, topic, weight }
+    Cand { note: Note { kind: kind.into(), key: key.into(), args: args(a), rounds, replay, at, plain, said: None, said_lang: String::new() }, topic, weight }
 }
 
 /// The middle of some points (a pin on the coach's map)
