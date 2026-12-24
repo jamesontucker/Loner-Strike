@@ -23961,8 +23961,15 @@ bool:model_coherent(bot, const said[], const body[])
 	}
 	else if (equal(code, "es"))
 		need = -1.3
-	else if (equal(code, "de") || equal(code, "ru"))
+	else if (equal(code, "de"))
 		need = -1.2
+	else if (equal(code, "ru"))
+	{
+		// (Full v7: stricter, no more broken Russian than v6 let through)
+		need = -1.1
+		most = 0.1
+		maxw = 15
+	}
 	else if (equal(code, "pt-PT"))
 	{
 		// (Full v7, 2026-12-24: the app's reply.rs sure(), the same values)

@@ -617,7 +617,8 @@ pub fn sure(lang: &str) -> Sure {
         "it" => s(-1.4, 0.05, 10),
         "ja" => s(-1.6, 0.2, 8),
         "ko" => s(-1.7, 0.1, 30),
-        "ru" => s(-1.2, 0.15, 30),
+        // (Full v7: stricter, so it lets through no more broken Russian than v6 did on the same path: 11 vs 13 of the judged ones)
+        "ru" => s(-1.1, 0.1, 15),
         // (Ukrainian and Polish: much better in v6, but its longer replies there still break, so still short ones only:
         // 8 words let as many broken ones through as good)
         "uk" => s(-1.1, 0.1, 6),
