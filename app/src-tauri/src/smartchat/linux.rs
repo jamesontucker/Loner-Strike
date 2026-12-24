@@ -340,6 +340,18 @@ fn apply(e: &Entry, on: bool) -> Result<(), String> {
             crate::i18n::Msg::new("smartchat.linuxTurnOffFailed", "Couldn't turn off AI Conversation on the server ({{reason}}). Try again.").arg("reason", &last).en()
         });
     }
+    // the order model comes with AI Conversation as it does on this computer (orders.rs), not only with
+    // voice commands: typed orders reach it too. Without it orders go to the phrase matching, so a
+    // failure here is logged and AI Conversation stays on.
+    with_setup(|m| {
+        if let Some(s) = m.get_mut(&id) {
+            s.step = "orders".into();
+            s.percent = None;
+        }
+    });
+    if let Err(why) = crate::voice::orders_apply(e, on) {
+        crate::diagnostics::log_error("orders", &why);
+    }
     Ok(())
 }
 

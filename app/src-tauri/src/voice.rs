@@ -553,6 +553,76 @@ else
     )
 }
 
+/// The order model alone on a Linux server, for AI Conversation there without voice commands (matching
+/// this computer, where either brings it: orders.rs): its program sent, its file, its service and
+/// orders-model.cfg (`on`), or all of it off. Voice's own setup does the same when voice is on, so this
+/// leaves the order model alone while voice is on. Its failures are said, and AI Conversation goes on
+/// without it (orders go to the phrase matching).
+pub(crate) fn orders_apply(e: &Entry, on: bool) -> Result<(), String> {
+    let r = e.remote.as_ref().ok_or_else(|| crate::i18n::Msg::new("servers.serverComputer", "That server is on this computer.").en())?;
+    if e.voice.enabled || (on && !crate::orders::offered()) {
+        return Ok(());
+    }
+    if on {
+        let (sha, bytes) = shipped(&crate::botvoice::pack::res().unwrap_or_default(), INTENT_RES)?;
+        send_program(r, INTENT_BIN, &sha, &bytes)?;
+    }
+    let mut last = String::new();
+    let code = remote::exec_script(r, &e.id, &orders_alone_sh(e, on), |l| {
+        if let Some(why) = l.strip_prefix("@@FAIL ") {
+            last = why.to_string();
+        } else if !l.starts_with("@@") && !l.trim().is_empty() {
+            last = l.trim().to_string();
+        }
+    })?;
+    if code != 0 {
+        return Err(format!("the order model on {}: {last}", e.id));
+    }
+    Ok(())
+}
+
+/// orders_apply's script: the sudo check, orders_sh, and the order model's file gone once no unit names it
+fn orders_alone_sh(e: &Entry, on: bool) -> String {
+    format!(
+        "set -u\nfail() {{ echo \"@@FAIL $*\"; exit 3; }}\n[ \"$(id -u)\" = 0 ] && ! command -v sudo >/dev/null && sudo() {{ [ \"$1\" = -n ] && shift; \"$@\"; }}\n\
+         sudo -n true 2>/dev/null || fail \"The user $(whoami) can't use sudo without a password, which this needs. Give it passwordless sudo, or connect as root.\"\n\
+         mkdir -p \"$HOME/{REMOTE_DIR}\"\n{orders}sudo -n systemctl daemon-reload || true\n{prune}echo \"@@STEP orders\"\n",
+        orders = orders_sh(e, on),
+        prune = prune_sh(),
+    )
+}
+
+/// After an app update, a server with AI Conversation on and voice off gets the order model when it
+/// hasn't got this one (one whose AI Conversation was turned on before AI Conversation brought it there
+/// never had it, and a new ls-intent or model reaches it here). In the background; voice's after_update
+/// covers voice.
+pub fn chatty_orders_after_update(id: &str) {
+    let Some(e) = servers::get(id).filter(|e| e.remote.is_some() && e.chatty.enabled && !e.voice.enabled) else { return };
+    if !crate::orders::offered() {
+        return;
+    }
+    let Ok((sha, _)) = shipped(&crate::botvoice::pack::res().unwrap_or_default(), INTENT_RES) else { return };
+    let check = orders_current_sh(&e, &sha);
+    std::thread::spawn(move || {
+        let Some(r) = e.remote.as_ref() else { return };
+        if remote::exec_quick(r, &check).is_ok_and(|(_, o)| o.trim() == "current") {
+            return;
+        }
+        if let Err(why) = orders_apply(&e, true) {
+            crate::diagnostics::log_error("orders", &format!("{}: set up with AI Conversation after the update: {why}", e.id));
+        }
+    });
+}
+
+/// Says "current" when a server's order model unit names this model and ls-intent is this one
+fn orders_current_sh(e: &Entry, intent_sha: &str) -> String {
+    let u = orders_unit(&e.id);
+    format!(
+        "grep -qsF '{file}' /etc/systemd/system/{u}.service && [ \"$(sha256sum \"$HOME/{INTENT_BIN}\" 2>/dev/null | cut -c1-64)\" = '{intent_sha}' ] && echo current || echo stale",
+        file = crate::orders::SMALL.file
+    )
+}
+
 /// A Linux program as the app ships it, checked against its sha256 (sha256, bytes).
 pub(crate) fn shipped(res: &std::path::Path, rel: &str) -> Result<(String, Vec<u8>), String> {
     let mut places = vec![res.join(rel)];
@@ -599,8 +669,10 @@ fn remote_sh(e: &Entry, on: bool, p: &Prefs, orders: bool) -> String {
              sudo -n systemctl disable --now {u} >/dev/null 2>&1; sudo -n rm -f /etc/systemd/system/{u}.service; sudo -n systemctl daemon-reload\n\
              [ -e /etc/systemd/system/{u}.service ] && fail \"Its service couldn't be removed.\"\n\
              # (the models go when no server on the machine uses them)\n\
-             ls /etc/systemd/system/lonerstrike-*-voice.service >/dev/null 2>&1 || rm -f \"$HOME/{REMOTE_DIR}/\"ggml-*.bin \"$HOME/{REMOTE_DIR}/\"*.gguf\n{orders_off}sudo -n systemctl daemon-reload || true\n{prune}echo \"@@STEP off\"\n",
-            orders_off = orders_sh(e, false),
+             ls /etc/systemd/system/lonerstrike-*-voice.service >/dev/null 2>&1 || rm -f \"$HOME/{REMOTE_DIR}/\"ggml-*.bin\n{orders_off}sudo -n systemctl daemon-reload || true\n{prune}echo \"@@STEP off\"\n",
+            // (the order model stays while AI Conversation is on there: it reads typed orders too; the
+            // order model's file goes by prune once no unit names it)
+            orders_off = if e.chatty.enabled { String::new() } else { orders_sh(e, false) },
             prune = prune_sh(),
         );
     }
@@ -1758,6 +1830,20 @@ mod tests {
         assert!(prune.starts_with("rm -f \"$HOME/loner-strike/voice/gemma3-270m-ls-intent-1-Q4_K_M.gguf\"\n") && prune.contains("\"$HOME/loner-strike/voice\"/ggml-*.bin \"$HOME/loner-strike/voice\"/*.gguf; do"), "{prune}");
         assert!(off.contains(&prune) && on.contains(&format!("{prune}echo \"@@STEP ready\"")), "{on}");
         assert!(on.find("lonerstrike-a-orders.service").unwrap() < on.find(&prune).unwrap());
+        // voice off: the order model goes too, unless AI Conversation is on there (it reads typed orders)
+        assert!(off.contains("disable --now lonerstrike-a-orders") && off.contains("gm_orders_model \"\""), "{off}");
+        let mut chatty = e.clone();
+        chatty.chatty.enabled = true;
+        let off_kept = remote_sh(&chatty, false, &en, true);
+        assert!(off_kept.contains("disable --now lonerstrike-a-voice") && !off_kept.contains("lonerstrike-a-orders") && !off_kept.contains("gm_orders_model"), "{off_kept}");
+        // AI Conversation alone: the order model's own script (the sudo check, its unit, the cfg, prune)
+        let alone = orders_alone_sh(&chatty, true);
+        assert!(alone.contains("sudo -n true") && alone.contains("lonerstrike-a-orders.service >/dev/null <<EOF") && alone.contains(crate::orders::SMALL.sha), "{alone}");
+        assert!(alone.contains("gm_orders_model \"127.0.0.1:27817\"") && alone.contains(&prune), "{alone}");
+        let alone_off = orders_alone_sh(&chatty, false);
+        assert!(alone_off.contains("disable --now lonerstrike-a-orders") && !alone_off.contains("<<EOF"), "{alone_off}");
+        let cur = orders_current_sh(&chatty, "abc");
+        assert!(cur.contains("/etc/systemd/system/lonerstrike-a-orders.service") && cur.contains(crate::orders::SMALL.file) && cur.contains("'abc'"), "{cur}");
         // another language: the multilingual model, told the language, no understanding model
         let de = Prefs { lang: "de".into(), ..Default::default() };
         let on = remote_sh(&e, true, &de, false);
