@@ -354,7 +354,11 @@
     "compilingName": "در حال کامپایل {{name}}",
     "joining": "در حال اتصال…",
     "noGameTitle": "کامپایل به بازی نیاز دارد",
-    "noGameNeed": "کامپایلر نقشه با تکسچرهای خودِ بازی کار می‌کند و «تست بازی» نقشه‌ات را در بازی باز می‌کند، پس هر دو به Counter-Strike 1.6 یا Condition Zero روی این کامپیوتر نیاز دارند. تا آن موقع می‌توانی نقشه‌ات را بسازی و ذخیره کنی."
+    "noGameNeed": "کامپایلر نقشه با تکسچرهای خودِ بازی کار می‌کند و «تست بازی» نقشه‌ات را در بازی باز می‌کند، پس هر دو به Counter-Strike 1.6 یا Condition Zero روی این کامپیوتر نیاز دارند. تا آن موقع می‌توانی نقشه‌ات را بسازی و ذخیره کنی.",
+    "problemCount_one": "{{count}} مشکل",
+    "problemCount_other": "{{count}} مشکل",
+    "warningCount_one": "{{count}} هشدار",
+    "warningCount_other": "{{count}} هشدار"
   },
   "componentPanel": {
     "searchComponents": "جستجوی کامپوننت‌ها",
@@ -1005,7 +1009,10 @@
       "path": "مسیر",
       "area": "ناحیه",
       "spot": "نقطه"
-    }
+    },
+    "needsTag_one": "{{count}} تا لازم است",
+    "needsTag_other": "{{count}} تا لازم است",
+    "readyTag": "آماده"
   },
   "layout": {
     "whatTheColorsMean": "معنی رنگ‌ها",
