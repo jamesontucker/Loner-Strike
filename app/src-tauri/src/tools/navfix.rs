@@ -579,8 +579,8 @@ pub fn apply(doc: &Doc, op: &Op, ground: Option<&dyn Ground>) -> Result<Edited, 
             let one = ids.len() == 1;
             let (id, n) = (ids[0], ids.len());
             match (set & ATTR_MASK, clear & ATTR_MASK) {
-                (s, 0) if s != 0 && one => with_flags(crate::i18n::Msg::new("tools.navfix.label.markArea", "Mark area {{id}} {{what}}").arg("id", id), s),
-                (s, 0) if s != 0 => with_flags(crate::i18n::Msg::plural("tools.navfix.label.markAreas", "Mark {{count}} area {{what}}", "Mark {{count}} areas {{what}}").count(n), s),
+                (s, 0) if s != 0 && one => with_flags(crate::i18n::Msg::new("tools.navfix.label.markArea", "Mark area {{id}}: {{what}}").arg("id", id), s),
+                (s, 0) if s != 0 => with_flags(crate::i18n::Msg::plural("tools.navfix.label.markAreas", "Mark {{count}} area: {{what}}", "Mark {{count}} areas: {{what}}").count(n), s),
                 (0, c) if c != 0 && one => with_flags(crate::i18n::Msg::new("tools.navfix.label.unmarkArea", "Unmark {{what}} on area {{id}}").arg("id", id), c),
                 (0, c) if c != 0 => with_flags(crate::i18n::Msg::plural("tools.navfix.label.unmarkAreas", "Unmark {{what}} on {{count}} area", "Unmark {{what}} on {{count}} areas").count(n), c),
                 _ if one => said(crate::i18n::Msg::new("tools.navfix.label.changeArea", "Change how bots move on area {{id}}").arg("id", id)),
@@ -1938,7 +1938,7 @@ fn study(job: &crate::setup::Job, client: &crate::steam::Install, dir: &std::pat
         let dest = sibling_lsv(nav_path).unwrap_or_else(|| nav_path.with_extension("lsv"));
         let name = dest.file_name().map(|f| f.to_string_lossy().to_string()).unwrap_or_default();
         let part = dest.with_file_name(format!("{name}.part"));
-        crate::safety::before("Nav fixer", &crate::i18n::Msg::new("tools.navfix.learnedInto", "Learned the map into {{name}}").arg("name", &name).en(), &dest);
+        crate::safety::before("Nav fixer", &crate::i18n::Msg::new("tools.navfix.learnedInto", "Wrote the bots' map knowledge to {{name}}").arg("name", &name).en(), &dest);
         std::fs::write(&part, &b).and_then(|_| std::fs::rename(&part, &dest)).map_err(|e| {
             let _ = std::fs::remove_file(&part);
             crate::i18n::Msg::new("tools.navfix.knowledgeNotSaved", "The knowledge couldn't be saved in the maps folder ({{reason}}).").arg("reason", e).en()

@@ -1070,7 +1070,7 @@ impl WordWhy {
     pub fn sentence(&self, hobby: &str) -> String {
         use crate::i18n::Msg;
         let m = match self {
-            WordWhy::Lang(l) => Msg::new("tools.botchat.word.langOf", "{{hobby}}: Bots don't type in \"{{lang}}\".").arg("lang", l),
+            WordWhy::Lang(l) => Msg::new("tools.botchat.word.langOf", "{{hobby}}: bots don't type in \"{{lang}}\".").arg("lang", l),
             WordWhy::Id => Msg::new("tools.botchat.check.notHobbyId", "\"{{hobby}}\" isn't a hobby id."),
             WordWhy::Control => Msg::new("tools.botchat.word.controlOf", "{{hobby}}: no line breaks or other control characters."),
             WordWhy::Chars => Msg::new("tools.botchat.word.charsOf", "{{hobby}}: no | { } or >."),

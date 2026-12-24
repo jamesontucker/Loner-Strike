@@ -173,7 +173,7 @@ const RAD: &[Switch] = &[
 const NOT_ALLOWED: &[(&str, crate::i18n::Msg)] = &[
     ("-low", crate::i18n::Msg::new("tools.compileProfiles.why.low", "Loner-Strike already runs the compiler at low priority.")),
     ("-high", crate::i18n::Msg::new("tools.compileProfiles.why.high", "Loner-Strike runs the compiler at low priority so the computer stays usable.")),
-    ("-threads", crate::i18n::Msg::new("tools.compileProfiles.why.threads", "Set how many cores it uses with All cores in the Compile panel.")),
+    ("-threads", crate::i18n::Msg::new("tools.compileProfiles.why.threads", "Set how many cores it uses with Use all cores in the Compile panel.")),
     ("-console", crate::i18n::Msg::new("tools.compileProfiles.why.console", "The compiler's output already shows in the Compile panel.")),
     ("-lang", crate::i18n::Msg::new("tools.compileProfiles.why.lang", "The compiler's messages stay in English, so Loner-Strike can read them.")),
     ("-nolog", crate::i18n::Msg::new("tools.compileProfiles.why.nolog", "Loner-Strike reads the compile log to show problems.")),

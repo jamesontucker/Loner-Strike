@@ -615,7 +615,7 @@ pub fn install(game_dir: &Path, src: &Path, namespace: &str, mut note: Installed
     let mut msg = if types.is_empty() {
         crate::i18n::Msg::new("tools.weaponShare.alreadyHere", "Its weapons were already here (another installed item brings them).").en()
     } else {
-        crate::i18n::Msg::new("tools.weaponShare.added", "Added {{names}}. Modes offer it from the next map (Weapon Studio > Modes).").arg("names", types.join(", ")).en()
+        crate::i18n::Msg::plural("tools.weaponShare.added", "Added {{names}}. Modes offer it from the next map (Weapon Studio > Modes).", "Added {{names}}. Modes offer them from the next map (Weapon Studio > Modes).").count(types.len()).arg("names", types.join(", ")).en()
     };
     if !kept.is_empty() {
         msg = crate::i18n::Msg::new("tools.community.keptOwnAfter", "{{text}} Kept your own {{files}} (a different file of that name).").arg("text", &msg).arg("files", kept.join(", ")).en();

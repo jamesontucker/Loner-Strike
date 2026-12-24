@@ -874,7 +874,7 @@ pub fn findings(r: &Report) -> Vec<Finding> {
             say(&mut warn, "warn", at_spot(m, s).arg("time", duration(s.seconds)).count(s.count).en(), Some(s.clone()));
         }
         if r.bot_rounds >= 6 && r.spawn_sitters as f32 / r.bot_rounds as f32 > 0.25 {
-            say(&mut warn, "warn", Msg::new("tools.health.spawnSitters", "Bots often never leave their spawn: {{sat}} of {{all}} times in a round.").arg("sat", r.spawn_sitters).arg("all", r.bot_rounds).en(), None);
+            say(&mut warn, "warn", Msg::new("tools.health.spawnSitters", "Bots often never leave their spawn: {{sat}} of {{all}} times a bot played a round.").arg("sat", r.spawn_sitters).arg("all", r.bot_rounds).en(), None);
         }
     }
     let fights = !NO_FIGHT.contains(&mode);

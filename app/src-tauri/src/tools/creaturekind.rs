@@ -226,7 +226,7 @@ pub fn install(game_dir: &Path, src: &Path, namespace: &str, mut note: Installed
     note.installed = now();
     note.pending = 0;
     super::communitylib::save(&super::communitylib::lib_dir(), &note)?;
-    let mut msg = crate::i18n::Msg::new("tools.creaturekind.added", "Added {{names}}. Modes and maps can spawn it from the next map.").arg("names", done.types.join(", ")).en();
+    let mut msg = crate::i18n::Msg::plural("tools.creaturekind.added", "Added {{names}}. Modes and maps can spawn it from the next map.", "Added {{names}}. Modes and maps can spawn them from the next map.").count(done.types.len()).arg("names", done.types.join(", ")).en();
     if !done.kept.is_empty() {
         msg = crate::i18n::Msg::new("tools.community.keptOwnAfter", "{{text}} Kept your own {{files}} (a different file of that name).").arg("text", &msg).arg("files", done.kept.join(", ")).en();
     }

@@ -419,7 +419,7 @@ async fn api_send(State(st): State<Shared>, h: HeaderMap, Json(r): Json<SendReq>
             let message = match (good, results.len()) {
                 (0, _) => if removing { crate::i18n::Msg::new("tools.studioSend.nothingRemoved", "Nothing was removed.") } else { crate::i18n::Msg::new("tools.studioSend.nothingSent", "Nothing was sent.") }.en(),
                 (n, t) if n == t && removing => crate::i18n::Msg::plural("tools.studioSend.removedAll", "Removed from {{count}} server. It goes from its next map.", "Removed from {{count}} servers. It goes from their next map.").count(n).en(),
-                (n, t) if n == t => crate::i18n::Msg::plural("tools.studioSend.sentAll", "Sent to {{count}} server. They load it from its next map.", "Sent to {{count}} servers. They load it from their next map.").count(n).en(),
+                (n, t) if n == t => crate::i18n::Msg::plural("tools.studioSend.sentAll", "Sent to {{count}} server. The server loads it from its next map.", "Sent to {{count}} servers. They load it from their next map.").count(n).en(),
                 (n, t) => if removing { crate::i18n::Msg::new("tools.studioSend.removedSome", "Removed from {{done}} of {{total}} servers.") } else { crate::i18n::Msg::new("tools.studioSend.sentSome", "Sent to {{done}} of {{total}} servers.") }.arg("done", n).arg("total", t).en(),
             };
             Ok(json!({"ok": good > 0, "message": message, "results": results}))

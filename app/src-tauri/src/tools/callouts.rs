@@ -502,7 +502,7 @@ fn teach_game(m: &MapFile, places: &[String]) -> Option<String> {
                     }
                 }
             }
-            Err(e) => return Some(Msg::new("tools.callouts.gameWontKnow", "{{text}} The game won't know the new names until it can be.").arg("text", e).en()),
+            Err(e) => return Some(Msg::new("tools.callouts.gameWontKnow", "{{text}} The game won't know the new names until this works.").arg("text", e).en()),
         }
     }
     if !found {

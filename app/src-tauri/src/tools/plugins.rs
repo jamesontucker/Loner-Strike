@@ -601,7 +601,7 @@ pub fn import_problem(name: &str, bytes: &[u8]) -> Option<String> {
         return Some(crate::i18n::Msg::new("tools.plugins.importReservedName", "{{name}}: Windows keeps that name for a device (like CON or NUL). Pick another name.").arg("name", name).en());
     }
     if !safe_file(name) {
-        return Some(crate::i18n::Msg::new("tools.plugins.importBadName", "{{name}}: Use a file name with only letters, numbers, - and _, ending in .sma (or .inc).").arg("name", name).en());
+        return Some(crate::i18n::Msg::new("tools.plugins.importBadName", "{{name}}: use a file name with only letters, numbers, - and _, ending in .sma (or .inc).").arg("name", name).en());
     }
     if bytes.len() > MAX_SOURCE {
         return Some(crate::i18n::Msg::new("tools.plugins.importTooBig", "{{name}} is too big (over 2 MB).").arg("name", name).en());

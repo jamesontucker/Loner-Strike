@@ -446,7 +446,7 @@ pub fn read_rmf(bytes: &[u8]) -> Res<Imported> {
             r.skip(3)?;
             b.add_vis(id, &name);
             if !visible {
-                notes.push(crate::i18n::Msg::new("editor.rmf.hiddenInHammer", "Visgroup “{{name}}” was hidden in Hammer; it's shown here (hide it in Outline > visibility sets).").arg("name", &name).en());
+                notes.push(crate::i18n::Msg::new("editor.rmf.hiddenInHammer", "Visgroup “{{name}}” was hidden in Hammer; it's shown here (hide it in Outline > Visgroups).").arg("name", &name).en());
             }
         }
     }
