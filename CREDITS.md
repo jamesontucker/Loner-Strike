@@ -201,7 +201,7 @@ The app is built with these, among many smaller ones. Every Rust crate and npm p
 | [Vite](https://vite.dev), [TypeScript](https://www.typescriptlang.org) (build only) | MIT; Apache-2.0 |
 
 ## Bot voices
-The voice pack's 545 voices are invented: each was designed from a written description with Qwen3-TTS, never copied from a real person. Live lines (opt in) download the voice model and run it on your computer, or on your server if you turn them on there.
+The voice pack's voices are invented: each was designed from a written description, never copied from a real person. Most were designed with Qwen3-TTS. The native casts for languages Qwen3-TTS doesn't speak are different: Latvian, Polish, Turkish and Ukrainian (pack 2f), and Romanian, Bulgarian, Czech, Serbian, Croatian, Lithuanian, Kazakh and Uzbek (pack 2g). Their voices were designed with VoxCPM2. Their words come from the free voices and models below, turned into the invented voice with Chatterbox's voice conversion; the Uzbek cast is cloned from the invented voice by a Chatterbox fine-tune. None of these is shipped or run by the app: they were used to make the pack. Live lines (opt in) download the voice model and run it on your computer, or on your server if you turn them on there.
 
 | Project | Authors | License |
 |---|---|---|
@@ -210,6 +210,14 @@ The voice pack's 545 voices are invented: each was designed from a written descr
 | [qwentts.cpp](https://github.com/ServeurpersoCom/qwentts.cpp) (built into ls-tts at a pinned commit, with one small change: a voice may be given as a speaker fingerprint) | The omnivoice.cpp authors | MIT |
 | [ggml](https://github.com/ServeurpersoCom/ggml) (qwentts.cpp's fork, with the codec's two extra ops) | The ggml authors | MIT |
 | [Opus](https://opus-codec.org) (ls-tts's voice chat audio) | Xiph.Org and contributors; the [opus](https://github.com/SpaceManiac/opus-rs) crate | BSD-3-Clause; MIT/Apache-2.0 |
+| [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2) (voice design for the pack 2f and 2g casts, not shipped) | OpenBMB | Apache-2.0 |
+| [Chatterbox](https://github.com/resemble-ai/chatterbox) (voice conversion for the pack 2f and 2g casts, and the base of the Uzbek model; not shipped) | Resemble AI | MIT |
+| [Piper](https://github.com/rhasspy/piper) voices (the words of the pack's Latvian, Ukrainian, Romanian, Bulgarian, Czech and Kazakh lines; not shipped): lv_LV-aivars-medium, uk_UA-ukrainian_tts-medium, ro_RO-mihai-medium, bg_BG-dimitar-medium, cs_CZ-jirka-medium | Their datasets' authors (CC0); jirka is fine-tuned from Hi-Fi TTS reader 92 ([Hi-Fi TTS](https://www.openslr.org/109/), CC BY 4.0) | CC0 data |
+| Piper voice [cs_CZ-kasandra-medium](https://huggingface.co/ondrazarici/Cassandra-Kasandra-piper-cz) (Czech women's lines; not shipped) | Ondřej Šimek | CC BY 4.0 |
+| Piper voice kk_KZ-issai-high (Kazakh lines; not shipped), trained on [KazakhTTS](https://github.com/IS2AI/Kazakh_TTS) | ISSAI (Institute of Smart Systems and Artificial Intelligence, Nazarbayev University) | CC BY 4.0 |
+| NeonGecko's Common Voice VITS voices [tts-vits-cv-hr](https://huggingface.co/neongeckocom/tts-vits-cv-hr) and [tts-vits-cv-lt](https://huggingface.co/neongeckocom/tts-vits-cv-lt) (the words of the Croatian, Serbian and Lithuanian lines; not shipped), run with [Coqui TTS](https://github.com/idiap/coqui-ai-TTS) | Neongecko; voice data [Mozilla Common Voice](https://commonvoice.mozilla.org) (CC0) | BSD-3-Clause; Coqui TTS MPL-2.0 |
+| [Uzbek-tts-chatterbox](https://huggingface.co/UAzimov/Uzbek-tts-chatterbox) (the Uzbek lines; not shipped), loaded with [chatterbox-finetuning](https://github.com/gokhaneraslan/chatterbox-finetuning) (Apache-2.0) | Utkirbek Azimov. Trained on ISSAI's [Uzbek Speech Corpus](https://huggingface.co/datasets/murodbek/uzbek-speech-corpus) (CC BY 4.0), Mozilla Common Voice Uzbek (CC0) and YouTube-derived collections published as Apache-2.0 | MIT |
+| [Whisper](https://github.com/openai/whisper) small and large-v3-turbo (checking that every made-ahead line is heard right; not shipped) | OpenAI | MIT |
 
 ## AI Conversation
 AI Conversation (a local model writing bots' replies) downloads these only when you turn it on. It runs on the graphics card when there's one it can use, otherwise on the processor, which is slower.
