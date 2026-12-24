@@ -1534,6 +1534,13 @@ a.btn.primary { color: var(--signal-ink); }
 .track-info small.warn { color: var(--warn); }
 .track-actions { display: flex; align-items: center; gap: 10px; }
 .track-actions select { font: inherit; font-size: 14px; color: var(--bone); background: var(--panel); box-shadow: var(--raised); border: 0; border-radius: 2px; padding: 5px 8px; max-width: 190px; }
+/* a narrow pool (beside the side nav at ~1000-1100): Move to, the switch and Remove go under the
+   track's name, which was left ~100px and broke a letter or two a line */
+.track-list { container: tracks / inline-size; }
+@container tracks (max-width: 600px) {
+  .track-list li { grid-template-columns: auto minmax(0, 1fr); row-gap: 6px; }
+  .track-actions { grid-column: 2 / -1; flex-wrap: wrap; }
+}
 .sound-downloads { margin-top: 32px; }
 .sound-packs { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
 .sound-pack { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
