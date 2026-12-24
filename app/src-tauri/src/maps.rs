@@ -30,7 +30,8 @@ pub const STOCK_CS: &[&str] = &[
 /// with the folder).
 /// (Our own maps, and the three Death Race maps shipped unchanged with their authors' credit:
 /// deathrace_seaside, deathrace_simple, deathrace_toronto; CREDITS.md)
-pub const LONER_MAPS: &[&str] = &["br_port", "br_valley", "deathrace_seaside", "deathrace_simple", "deathrace_toronto", "ls_aim_range", "ls_lab", "ls_outpost"];
+// (br_port and ls_lab are held back for a later update: their sources are in maps-src - owner 2026-12-23)
+pub const LONER_MAPS: &[&str] = &["br_valley", "deathrace_seaside", "deathrace_simple", "deathrace_toronto", "ls_aim_range", "ls_outpost"];
 
 /// Is this one of the maps Loner-Strike ships?
 pub fn ships_with_app(name: &str) -> bool {

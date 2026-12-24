@@ -53,7 +53,7 @@ Career, bots you can talk to out loud, a much smarter bot brain, Practice, three
 - Eight new: Jailbreak, Racing, Death Race, Zombie Escape, Fun, Grenade War, Gun Game (Solo) and Practice
 - Every list of modes in groups: Classic, Deathmatch, Zombies, Movement and more
 - About 130 new mode settings, with tables for guns, shops and classes
-- New maps: br_port (Battle Royale), ls_lab (Last Stand) and two surf maps
+- Two new surf maps
 
 ### Studios and the editor
 - Weapon Studio: guns, launchers, gadgets and power-ups, tried on a 3D range
@@ -235,7 +235,7 @@ The full list:
 - Battle Royale: squads land together on their drop and follow loot routes.
 - Racing and Fun: karts follow the line, take jumps and leave stuck karts. In Fun and Race PvP bots ram, use mounted guns, and hop into vehicles to chase or escape.
 - Base Builder: save a base with /bases and bots rebuild it; bots move their base when a person builds on it.
-- Tactics plans work in Hide and Seek, Jailbreak, Base Builder and Battle Royale squads, with ready-made plans for br_port squads and two Hide and Seek maps.
+- Tactics plans work in Hide and Seek, Jailbreak, Base Builder and Battle Royale squads, with ready-made plans for two Hide and Seek maps.
 - Last Stand: hosts set the wave hunters' style mix (milder on easier difficulties); bots throw HEs into packs safely.
 - Grenade War: throws lead runners and bank off walls. Scoutzknivez: bots strafe-jump and fly in low gravity.
 - Bot hobbies: 123 from the 1.6 era, weighted by region and age. Bring in a BotProfile.db to add its named bots.
@@ -278,7 +278,6 @@ The full list:
 - Zombie Escape plays as classic ZE: no armor, tougher zombies, ZE speed rules. It lists the old zm_ escape maps too, and every mode has Show all maps.
 - Base Builder: unlock speed, Bots per base, and a round time that follows the phases. Jailbreak last requests can be duels with custom weapons.
 - Gun Game maps run 45 minutes by default; Death Race rounds are 9 minutes.
-- New maps made with Loner-Strike: br_port (Battle Royale) and ls_lab (Last Stand).
 
 ### Base Builder
 - Menus, messages and commands in English, like /guns, /shop and /commands. The old Polish commands still work.
