@@ -497,7 +497,7 @@ mod linux {
     pub fn parse_sources(out: &str) -> Vec<(String, String)> {
         let mut v = Vec::new();
         let mut cur: Option<(String, String, bool)> = None;
-        let mut done = |c: Option<(String, String, bool)>, v: &mut Vec<(String, String)>| {
+        let done = |c: Option<(String, String, bool)>, v: &mut Vec<(String, String)>| {
             if let Some((n, d, monitor)) = c {
                 if !n.is_empty() && !monitor && !n.ends_with(".monitor") {
                     v.push((n.clone(), if d.is_empty() { n } else { d }));
