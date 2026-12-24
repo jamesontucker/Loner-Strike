@@ -63,6 +63,12 @@
           "docs": "#editor-save"
         },
         {
+          "id": "export-hammer",
+          "name": "Export for Hammer or J.A.C.K.",
+          "what": "Saves the map for Hammer 3.4/3.5 (.rmf, which J.A.C.K. opens too) or for J.A.C.K. (.jmf): brushes, entities, groups and visgroups.",
+          "commands": ["file.exportRmf", "file.exportJmf"]
+        },
+        {
           "id": "project-files",
           "name": "Project files",
           "what": "Lists every file the map uses (models, sprites, sounds and texture files) and where each one is. Copy them into the game or next to the project, or let Find missing files… search a folder you pick.",
@@ -86,6 +92,18 @@
           "where": ["Inspect panel, with nothing picked › Map properties…"],
           "good": "With nothing picked, Inspect shows the sky and the texture files too.",
           "entities": ["worldspawn"]
+        },
+        {
+          "id": "sky",
+          "name": "Sky",
+          "what": "Pick the map's sky from the game's skies and the map's own, with a preview. The sky box can also be drawn in the 3D view, behind everything and on sky faces, as in the game.",
+          "commands": ["map.sky", "view.skyBox"]
+        },
+        {
+          "id": "texture-lights",
+          "name": "Texture lights",
+          "what": "Textures that give off light in this map when it's compiled.",
+          "commands": ["map.texlights"]
         },
         {
           "id": "entity-definitions",
@@ -219,11 +237,24 @@
           "where": ["Inspect panel › Merge"]
         },
         {
+          "id": "func-detail",
+          "name": "Make detail",
+          "what": "Ties the picked brushes to func_detail: the compiler leaves them out of visibility, so the map compiles faster and draws less. Never seal the map with detail.",
+          "commands": ["edit.tieDetail"],
+          "entities": ["func_detail"]
+        },
+        {
+          "id": "triangulate",
+          "name": "Triangulate invalid solids",
+          "what": "Splits the picked invalid solids (or every one in the map) into valid brushes.",
+          "commands": ["edit.triangulate"]
+        },
+        {
           "id": "snap-to-grid",
           "name": "Snap to grid",
           "what": "Rounds every corner of the picked brushes to the grid and rebuilds them, to fix small gaps and corners just off the grid.",
           "commands": ["edit.snap"],
-          "where": ["Inspect panel › Snap"]
+          "where": ["Inspect panel › Snap to grid"]
         },
         {
           "id": "flip",
@@ -360,7 +391,7 @@
           "name": "Tie to entity",
           "what": "Makes the picked brushes one brush entity: a func_wall at first, then pick what it should be (a door, a breakable, a trigger…) in Inspect.",
           "commands": ["edit.tie"],
-          "where": ["Inspect panel › Tie"],
+          "where": ["Inspect panel › Tie to entity"],
           "entities": ["func_wall", "func_door", "func_breakable"]
         },
         {
@@ -492,8 +523,8 @@
           "id": "decal-tool",
           "name": "Decals",
           "what": "Puts decals from the game's decals.wad (scorch marks, blood, signs) on walls and floors: pick one in the Decal tool's options, then click a face. They're infodecal entities, drawn on the face in the views.",
-          "commands": ["tool.decal"],
-          "where": ["Tool rail", "Map › Decals…"]
+          "commands": ["tool.decal", "map.decals"],
+          "where": ["Tool rail"]
         },
         {
           "id": "texture-tool",
@@ -515,6 +546,12 @@
           "what": "Keeps textures in place on the brushes as you move or turn them. Scale lock, beside it, decides what stretching a brush does: on, the textures stretch with it; off, they keep their size and repeat.",
           "commands": ["view.texLock"],
           "where": ["Tool options (above the views) › Texture lock, Scale lock"]
+        },
+        {
+          "id": "texture-animation",
+          "name": "Animated and toggled textures",
+          "what": "Textures named +0name, +1name… play in the views as in the game, and Show toggled textures shows what buttons, doors and walls look like once used (+aname textures).",
+          "commands": ["view.animate", "view.toggled"]
         }
       ]
     },
@@ -545,6 +582,13 @@
           "what": "Lists every link between entities (targets, multi_managers, masters and kill targets) and draws them as arrows in the views. Show all of them, only broken ones, or the chain of what's picked.",
           "commands": ["view.io", "panel.io"],
           "entities": ["multi_manager", "trigger_multiple"]
+        },
+        {
+          "id": "path-corners",
+          "name": "Path corners",
+          "what": "For a picked path_corner or path_track: Add next corner puts a new one a step further and links it in, Insert corner after puts one halfway to the next, and Reverse path runs the whole chain the other way (a loop stays a loop).",
+          "commands": ["path.addNext", "path.insert", "path.reverse"],
+          "entities": ["path_corner", "path_track"]
         },
         {
           "id": "gameplay",
@@ -603,6 +647,7 @@
           "where": ["Content browser › Prefabs"],
           "actions": [
             { "name": "Save what's picked…", "what": "Makes your own prefab." },
+            { "name": "Add from a file…", "what": "Takes a prefab package (.zip), a .map, a Hammer .ol or J.A.C.K. .jol library, or an .rmf or .jmf." },
             { "name": "Share as a package…", "what": "Saves a prefab as a file to give to someone." },
             { "name": "Community prefabs…", "what": "Finds more that others shared." }
           ],
@@ -612,7 +657,7 @@
           "id": "gamebanana",
           "name": "GameBanana",
           "what": "Finds models, sprites and sounds to download from GameBanana, with their terms first. Downloads land under Downloaded.",
-          "where": ["Content browser › GameBanana"]
+          "where": ["Content browser › From GameBanana"]
         }
       ]
     },
@@ -641,6 +686,12 @@
           "docs": "#compile-leak"
         },
         {
+          "id": "portals",
+          "name": "Portals",
+          "what": "Shows the last compile's portals, the openings VIS works with (many small ones mean slow VIS), or a .prt file from a compile done somewhere else.",
+          "commands": ["map.portals", "map.loadPortals", "map.clearPortals"]
+        },
+        {
           "id": "budget",
           "name": "Budget",
           "what": "Shows how close the map is to the engine's limits (models, sounds, entities, textures and, after a compile, the map's own numbers). Click a bar for what uses the most.",
@@ -665,7 +716,7 @@
         {
           "id": "compile-panel",
           "name": "Compile",
-          "what": "Compiles the map with SDHLT into a .bsp: give it a name, pick Fast, Normal or Final, and press Compile to watch the steps.",
+          "what": "Compiles the map with SDHLT into a .bsp: give it a name, pick Fast, Normal, Final or a profile of your own, and press Compile to watch the steps. Your own profiles add each stage's switches (checked against the compiler's list as you type) and can leave VIS or RAD out; Playtest uses the profile picked.",
           "commands": ["map.compile", "panel.compile"],
           "good": "The first time, the panel offers Download SDHLT (about 3 MB). On a Mac it runs through CrossOver.",
           "docs": "#compile"
@@ -809,6 +860,12 @@
             { "name": "Grid and snapping…", "what": "Grid size, turn steps and snapping in one place.", "command": "view.gridSettings" }
           ],
           "where": ["Tool options (above the views) › Grid"]
+        },
+        {
+          "id": "backgrounds",
+          "name": "Background pictures",
+          "what": "A picture behind the Top, Front or Side view to build over.",
+          "commands": ["view.backgrounds"]
         },
         {
           "id": "snapping",

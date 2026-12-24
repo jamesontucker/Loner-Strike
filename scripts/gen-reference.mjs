@@ -205,6 +205,25 @@ export function editorCommands() {
     const menu = /menu: "([A-Za-z]+)"/.exec(body)?.[1];
     if (label && menu) cmds[m[1]] = { label, menu, hidden: /hidden: true/.test(body.split("run:")[0]) };
   });
+  // 2.0's editor parity and extras commands, written out in their own files (ParityPanels.tsx's
+  // parityCommands() with T("…") = editorParity:…, extrasCommands.ts with tr("editor:extras.…"))
+  for (const [file, ns] of [["ParityPanels.tsx", "editorParity"], ["extrasCommands.ts", "editor"]]) {
+    const t = read(join(dir, file)).replace(/get (label|hint)\(\) \{[^}]*?\b(?:tr|T)\("([^"]+)"[^}]*\}/g, (all, k, key) => {
+      const e = english(key.includes(":") ? key : `${ns}:${key}`);
+      return e ? `${k}: ${JSON.stringify(e)}` : all;
+    });
+    const found = [...t.matchAll(/\bid: "([a-z]+\.[A-Za-z0-9.]+)"/g)];
+    found.forEach((m, i) => {
+      if (cmds[m[1]]) return;
+      const body = t.slice(m.index, found[i + 1]?.index ?? m.index + 600);
+      const label = /label: "([^"]+)"/.exec(body)?.[1];
+      const menu = /menu: "([A-Za-z]+)"/.exec(body)?.[1];
+      if (label && menu) cmds[m[1]] = { label, menu };
+    });
+  }
+  // (its label names the loaded file while one is; the menu's plain words otherwise)
+  if (cmds["map.clearPortals"]) cmds["map.clearPortals"].label = english("editor:extras.cmd.clearPortals") ?? cmds["map.clearPortals"].label;
+  else if (english("editor:extras.cmd.clearPortals")) cmds["map.clearPortals"] = { label: english("editor:extras.cmd.clearPortals"), menu: "Map" };
   const list = (file, name) => {
     const t = source(file);
     const block = t.slice(t.indexOf(name), t.indexOf("];", t.indexOf(name)));
@@ -405,7 +424,7 @@ function page({ title, lead, side, main, toc = "", file, up = "../", kinds = tru
 <body data-root="${up}" data-iv="${indexVer}">
 <a class="sr-only skip" href="#content">Skip to the reference</a>
 <header class="top"><div class="wrap"><div class="brand"><a class="wordmark" href="/">Loner-Strike</a><span class="here">Reference</span></div>
-<nav aria-label="Site"><a href="/">Home</a><a href="${up}docs.html#whats-new">What's new</a><a href="${up}docs.html#tools">Tools</a><a href="${up}docs.html#vps">Run a server</a><a href="${up}reference/" aria-current="page">Reference</a><a class="btn" href="/#get">Get it</a></nav></div></header>
+<nav aria-label="Site"><a href="/">Home</a><a href="${up}docs.html#whats-new">What's new</a><a href="${up}docs.html#career">Career</a><a href="${up}docs.html#tools">Create</a><a href="${up}docs.html#servers">Host</a><a href="${up}reference/" aria-current="page">Reference</a><a class="btn" href="/#get">Get it</a></nav></div></header>
 <div class="ref-searchbar" role="search"><div class="wrap">
   <label class="sr-only" for="ref-q">Search the reference</label>
   <input id="ref-q" class="ref-q" type="search" placeholder="Search nodes, entities and editor tools (press /)" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ref-results">

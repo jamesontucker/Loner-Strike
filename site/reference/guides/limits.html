@@ -8,14 +8,14 @@
 <link rel="icon" href="../../favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../reference/base.css?v=81582d9f">
+<link rel="stylesheet" href="../../reference/base.css?v=76c816d4">
 <link rel="stylesheet" href="../../reference/ref.css?v=0adeb583">
 <link rel="stylesheet" href="guides.css?v=9b4fdd2d">
 </head>
-<body data-root="../../" data-iv="d261010b">
+<body data-root="../../" data-iv="ad30d4c0">
 <a class="sr-only skip" href="#content">Skip to the reference</a>
 <header class="top"><div class="wrap"><div class="brand"><a class="wordmark" href="/">Loner-Strike</a><span class="here">Reference</span></div>
-<nav aria-label="Site"><a href="/">Home</a><a href="../../docs.html#whats-new">What's new</a><a href="../../docs.html#tools">Tools</a><a href="../../docs.html#vps">Run a server</a><a href="../../reference/" aria-current="page">Reference</a><a class="btn" href="/#get">Get it</a></nav></div></header>
+<nav aria-label="Site"><a href="/">Home</a><a href="../../docs.html#whats-new">What's new</a><a href="../../docs.html#career">Career</a><a href="../../docs.html#tools">Create</a><a href="../../docs.html#servers">Host</a><a href="../../reference/" aria-current="page">Reference</a><a class="btn" href="/#get">Get it</a></nav></div></header>
 <div class="ref-searchbar" role="search"><div class="wrap">
   <label class="sr-only" for="ref-q">Search the reference</label>
   <input id="ref-q" class="ref-q" type="search" placeholder="Search nodes, entities and editor tools (press /)" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ref-results">
@@ -80,7 +80,7 @@
 <tbody>
 <tr><td><b>Entity slots</b> (every prop, sprite, projectile, volume is one)</td><td>Crashes with "no free edicts"</td><td>Keeps 128 slots (or an eighth of them, if more) free for the game. A spawn that would eat into them is skipped, and a spawn node runs Failed (Out of entity slots).</td></tr>
 <tr><td><b>Things in sight</b> (older games take 256 entities a packet, players and the map included)</td><td>Players' games overflow and stutter</td><td>The mode keeps at most Visible things at once (128 to start) of its own out. Trigger volumes and loop sounds aren't sent, so they don't count.</td></tr>
-<tr><td><b>Files loaded with the map</b> (512 models and 512 sounds for the map, every plugin and the game together)</td><td>The map fails to load</td><td>A mode loads at most 160 files of its own. Problems warns past 64 models and sprites or 96 sounds, and shows an error past 160 in all; the plugin stops loading at 160 too. A file that isn't on the server is skipped, and what uses it does without.</td></tr>
+<tr><td><b>Files loaded with the map</b> (512 models and 512 sounds for the map, every plugin and the game together)</td><td>The map fails to load</td><td>A mode loads at most 160 files of its own. Problems warns past 64 of them (models, sounds and sprites together) and shows an error past 160; the plugin stops loading at 160 too. A file that isn't on the server is skipped, and what uses it does without.</td></tr>
 <tr><td><b>Messages</b> (effects, HUD text, chat)</td><td>The reliable channel overflows and players are kicked, or a datagram overflows and stutters</td><td>At most Effect messages a frame (never above 64), and effects only use a quarter of each player's rate. Past that, an effect is skipped. Lasting things (a score, a scoreboard tag, an icon, weather) are never dropped: they wait and go out over the next frames.</td></tr>
 <tr><td><b>Time in one frame</b></td><td>A long loop freezes the server</td><td>A loop in an event graph that runs past Loop steps a frame stops where it is and goes on next frame from the same place; Completed still runs at the real end. A Function can't wait, so its loops stop at Loop steps in a Function and it returns what it has.</td></tr>
 </tbody></table></div>

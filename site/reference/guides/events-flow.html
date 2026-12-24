@@ -8,14 +8,14 @@
 <link rel="icon" href="../../favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../reference/base.css?v=81582d9f">
+<link rel="stylesheet" href="../../reference/base.css?v=76c816d4">
 <link rel="stylesheet" href="../../reference/ref.css?v=0adeb583">
 <link rel="stylesheet" href="guides.css?v=9b4fdd2d">
 </head>
-<body data-root="../../" data-iv="d261010b">
+<body data-root="../../" data-iv="ad30d4c0">
 <a class="sr-only skip" href="#content">Skip to the reference</a>
 <header class="top"><div class="wrap"><div class="brand"><a class="wordmark" href="/">Loner-Strike</a><span class="here">Reference</span></div>
-<nav aria-label="Site"><a href="/">Home</a><a href="../../docs.html#whats-new">What's new</a><a href="../../docs.html#tools">Tools</a><a href="../../docs.html#vps">Run a server</a><a href="../../reference/" aria-current="page">Reference</a><a class="btn" href="/#get">Get it</a></nav></div></header>
+<nav aria-label="Site"><a href="/">Home</a><a href="../../docs.html#whats-new">What's new</a><a href="../../docs.html#career">Career</a><a href="../../docs.html#tools">Create</a><a href="../../docs.html#servers">Host</a><a href="../../reference/" aria-current="page">Reference</a><a class="btn" href="/#get">Get it</a></nav></div></header>
 <div class="ref-searchbar" role="search"><div class="wrap">
   <label class="sr-only" for="ref-q">Search the reference</label>
   <input id="ref-q" class="ref-q" type="search" placeholder="Search nodes, entities and editor tools (press /)" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="ref-results">
@@ -64,7 +64,7 @@
 <h2 id="branch">Branch and other choices</h2>
 <p><a class="node" data-node="flow.branch" href="../nodes/conditions.html#n-flow-branch">Branch</a> goes to True or False. Feed it a yes/no: <a class="node" data-node="math.compare" href="../nodes/conditions.html#n-math-compare">Compare</a>, <a class="node" data-node="cond.is_team" href="../nodes/conditions.html#n-cond-is-team">Is Team</a>, <a class="node" data-node="logic.and_or" href="../nodes/conditions.html#n-logic-and-or">And / Or</a>, <a class="node" data-node="logic.not" href="../nodes/conditions.html#n-logic-not">Not</a>.</p>
 <p>To pay a bounty only for real kills (a fall has no attacker):</p>
-<p class="chain"><a class="node" data-node="event.player_killed" href="../nodes/events.html#n-event-player-killed">Player Killed</a> <span class="to">→</span> <a class="node" data-node="flow.if_valid" href="../nodes/conditions.html#n-flow-if-valid">Is Valid?</a> (Attacker) <span class="to">→</span> Is Valid <span class="to">→</span> <a class="node" data-node="player.add_money" href="../nodes/players.html#n-player-add-money">Give Money</a> (Attacker, 300)</p>
+<p class="chain"><a class="node" data-node="event.player_killed" href="../nodes/events.html#n-event-player-killed">Player Killed</a> <span class="to">→</span> <a class="node" data-node="flow.if_valid" href="../nodes/conditions.html#n-flow-if-valid">If Valid</a> (Attacker) <span class="to">→</span> Is Valid <span class="to">→</span> <a class="node" data-node="player.add_money" href="../nodes/players.html#n-player-add-money">Give Money</a> (Attacker, 300)</p>
 <p>For more than two ways:</p>
 <ul>
   <li><a class="node" data-node="flow.switch_num" href="../nodes/flow.html#n-flow-switch-num">Switch on Number</a>, <a class="node" data-node="flow.switch_text" href="../nodes/flow.html#n-flow-switch-text">Switch on Text</a> and <a class="node" data-node="flow.switch_enum" href="../nodes/enums.html#n-flow-switch-enum">Switch on Enum</a> go to the output that matches, or Default.</li>

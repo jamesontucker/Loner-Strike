@@ -25,13 +25,13 @@ People who still play CS 1.6 or Condition Zero, mostly against bots, and want th
 - Each bot has a personality and plays and types to match: it chats, replies to other bots and to people, rages after a run of deaths, and cheers up a teammate.
 - A cast of regular bot names with clan tags, and believable pings on the scoreboard instead of "BOT".
 - Bots get tilted, panic, make radio calls, spray their logo, and learn new maps by themselves; the included maps and almost every stock map come with ready-made navigation and map knowledge.
-- Bot styles: Newbie lobby, Pub server (the default), Mixed lobby, LAN party, Matchmaking, Old-timers, Veterans, Locked In, Gods and Hackers (a hacking server where every bot cheats). Or Original, the game's stock bots, unchanged (robotic and predictable).
+- Bot styles: Newbie lobby, Pub server (the default), Mixed lobby, LAN party, Matchmaking, Old-timers, Veterans, Locked in, Gods and Hackers (a hacking server where every bot cheats). Or Original, the game's stock bots, unchanged (robotic and predictable).
 - Bot settings: difficulty, style, personality strength, lobby mood, how much they chat (Normal to start with), whether they answer people, and players coming and going. Reset bot and fun settings puts them back to the defaults.
-- Talk to them in team chat, or by voice: "rush b", "flash for me", "money?". The Bots page's AI & voice tab lists what they understand under What you can tell the bots.
+- Talk to them in team chat, or by voice: "rush b", "flash for me", "money?". The Bots page's AI & voice tab lists what they understand under What you can tell the bots. With AI Conversation they write their own replies, and with bot voices they say them out loud.
 
 ## Modes and content
 
-- 32 game modes: Classic, Match (5v5), Deathmatch, Free for all, Gun Game (free for all, teams, and Solo: two teams where everyone levels alone), Zombie Plague (two versions), Zombie Escape, Warcraft 3, SuperHero, Hide and Seek, Paintball, Deathrun, Base Builder, SoccerJam, Surf, Kreedz, Fun (fun_ maps as they're built), Grenade War, plus knife, pistol, deagle, AWP and scout modes; Loner-Strike's own Jailbreak and Racing; and Last Stand and Battle Royale (solo, duos, squads), made here.
+- 34 game modes, in groups: Classic, Match (5v5), Practice, Deathmatch, Free for all, Gun Game (free for all, teams, and Solo: two teams where everyone levels alone), Zombie Plague (two versions), Base Builder, Zombie Escape, Warcraft 3, SuperHero, Hide and Seek, Paintball, Deathrun, Death Race, SoccerJam, Surf, Kreedz, Fun (fun_ maps as they're built), Grenade War, plus knife, pistol, deagle, AWP and scout modes; Loner-Strike's own Jailbreak and Racing; and Last Stand and Battle Royale (solo, duos, squads), made here.
 - The mods are community classics, patched so they notice CZ bots. Some got bot logic they never had: SuperHero bots pick heroes, SoccerJam bots chase the ball, Roll the Dice bots roll.
 - Thousands of maps from GameBanana with screenshots, favorites and search; weapon skins, player models, sprays, effects and HUD; round-end music, Quake sounds (off on a new setup) and classic sound packs. Every Get button opens the GameBanana browser (Get more) on that kind.
 - Maps for the game you play: Counter-Strike 1.6 leaves Condition Zero only maps out of its lists, rotations and votes; Condition Zero shows everything.
@@ -49,8 +49,8 @@ People who still play CS 1.6 or Condition Zero, mostly against bots, and want th
 
 A Tools section in the app for making things:
 - Map editor: brushes, entities and textures in one 3D view (or four, like Hammer), with Unreal, Blender or Hammer camera controls, live checks, prefabs, Hammer .rmf / J.A.C.K. .jmf / .map import (TrenchBroom's too, with its groups and layers) and .map export. Compiles with SDHLT (downloaded on first use; through CrossOver on a Mac) and playtests with bots in one click.
-- Game Mode Studio: game modes from Blueprint-style node graphs (over 450 nodes, functions, macros, variables, structs, enums, snippets), compiled to an AMX Mod X plugin; playtest with bots while nodes light up, with breakpoints and live values. NPCs, dialog (Say, Say and Choose, Run Dialog from a table) and interactables for story and RPG modes; the example The Quest Giver shows how. HUD nodes: Status Icon, Objective Marker, Kill Feed Line.
-- Plugin Studio: an AMX Mod X editor with suggestions, docs, plain-language compile errors, "Try it in my game", and Export and Import of plugins; loner.inc gives short natives for modes, HUD, players, timers and bots.
+- Game Mode Studio: game modes from Blueprint-style node graphs (over 700 nodes, functions, macros, variables, structs, enums, snippets), compiled to an AMX Mod X plugin; playtest with bots while nodes light up, with breakpoints and live values. NPCs, dialog (Say, Say and Choose, Run Dialog from a table) and interactables for story and RPG modes; the example The Quest Giver shows how. HUD nodes: Status Icon, Objective Marker, Kill Feed Line.
+- Plugin Studio: an AMX Mod X editor with suggestions, docs, plain-language compile errors, Playtest, and Export and Import of plugins; loner.inc gives short natives for modes, HUD, players, timers and bots.
 - Creature Studio: creature types (zombies, aliens, animals, turrets, bosses) and the waves they come in. Custom creatures go with the maps, modes and prefabs that use them, and can be shared on their own.
 - Test & fix: Map simulator (bots play a match on a map and a report says where they fight, fall or get stuck), Mode balance, Map doctor, Nav fixer.
 - Map extras: Callouts, Radar maker, Map viewer (with the bots' nav and what they learned), Textures & models.
@@ -59,20 +59,36 @@ A Tools section in the app for making things:
 
 ## New in 1.0: Community and AI agents
 
-- Community browser (Tools, Share): maps, Game Mode Studio modes, prefabs, sprays and textures made with Loner-Strike, hosted on GameBanana (on GameBanana's Technical tab, under Tags, a Custom Tag with the value "LonerStrike"; the title can stay empty; press + and save) and moderated. Try one in a click. Only content and Studio modes can be shared; nothing that runs code is downloaded. Publishing is done from the app, which checks and packages a map with its nav, knowledge and overview, fills in the GameBanana credits and asks whether AI helped make it. Remix a creation with credit to the original; a shared map can carry its editable source. Docs: https://lonerstrike.com/docs#community
+- Community browser: maps, Game Mode Studio modes, prefabs, sprays, textures, creatures, weapons, classes, skins and Practice drills made with Loner-Strike, hosted on GameBanana (on GameBanana's Technical tab, under Tags, a Custom Tag with the value "LonerStrike"; the title can stay empty; press + and save) and moderated. Try one in a click. Only content and Studio modes can be shared; nothing that runs code is downloaded. Publishing is done from the app, which checks and packages a map with its nav, knowledge and overview, fills in the GameBanana credits and asks whether AI helped make it. Remix a creation with credit to the original; a shared map can carry its editable source. Docs: https://lonerstrike.com/docs#community
 - AI agents (Settings): an MCP connector so coding agents such as Claude Code, Codex, OpenCode, Cursor, Claude Desktop and VS Code can use the tools. Off by default, local only, read-only until "Allow changes", and it asks before anything destructive. Setup: https://lonerstrike.com/docs#mcp
 
-## New in 1.2
+## New in 2.0
 
-- Weapon Studio: custom guns, launchers, gadgets, items and power-ups built on a stock gun. Make one, try it on the 3D range, Add to modes, Save, change the map, then say /weapons in a buy zone. A weapon is off in every mode until it's added. A player carries one primary and one pistol, as in the game. How-to: https://lonerstrike.com/docs#first-weapon
-- Class Studio: player classes with a look, stats, weapons and up to 16 abilities (on the game's keys; hold E opens a menu with the rest). Off in every mode until added; players say /class. How-to: https://lonerstrike.com/docs#first-class
-- Tactics (Tools, Map extras): plans for a map's bots: groups, stops where they go, wait or hold, grenades (saved throws from /savethrow in a game), and a playbook of which plan for which round. Say a plan's name in a game and your team runs it. Bots need the map's nav (the Map doctor makes one); a stop they can't reach is moved to the nearest spot they can, or skipped. Stops are named by the nav's places; on a map without them, name places in Callouts. Plans are kept with the map (maps/<map>.lsp). How-to: https://lonerstrike.com/docs#tactics
-- Modes: Jailbreak, Racing, Zombie Escape (bots escape with you on its rotation: ze_glacial_facility_dp, ze_glacial_facility_1_dp, ze_jurassicpark4, and ze_dustwood_lb if you have it), Fun, Grenade War, Gun Game (Solo). Base Builder is in English, and its bots build.
-- Talking to bots: timed orders, teamwork and games in team chat; a microphone in Play (Windows and Mac) or voice on a dedicated server; AI Conversation (Light or Full model, run locally).
+- Career: run a clan through a made-up 2000s scene, 2003 to 2007. Seven regional leagues (the CXL, ClanHub EuroLeague, Eastern Cyber League, Liga Latina de Clanes, PC Bang Pro League, NetWeb Gaming League, CyberFragger League) with four divisions and a regional cup each, weekend cups, and the World Cyber Gathering, an 8-clan LAN. The top teams are affectionate parodies of the era's scene, not connected to or endorsed by any real league, team or event. Match nights are real games in your own Counter-Strike: play them, watch them, or let your five play them on a hidden server. Three ways to play: call the shots yourself ("lets do split A"), play under a bot caller (suggest with "how about...", overrule with "lets do..."), or coach from the side. Callers read the round by skill, calling experience and teamwork; teammates who stay together trade and cover better (chemistry). A Locker room (IRC style) with about 150 questions from your players, tryouts and transfers, scouting, half-time notes, a live match page, past seasons, a league editor, CSV/JSON stats and career files. Co-op: up to four friends join your clan from their own Loner-Strike. Docs: https://lonerstrike.com/docs#career (the full guide: https://lonerstrike.com/docs#career-guide)
+- Talking to the bots: timed orders, teamwork, games and fun in team chat or on your microphone (in Play on Windows and Mac, or on a dedicated server); an order model on your computer understands any wording, with the game's phrase matcher as the fallback. Say a Tactics plan's name and your team runs it. Docs: https://lonerstrike.com/docs#talking-to-bots
+- AI Conversation: bots write their own replies with Loner-Strike's own model, run on your computer or server. Light (550 MB, English) or Full (1.3 GB, eight languages). In the Windows and Mac apps and on Linux servers (not yet in the Linux app). Docs: https://lonerstrike.com/docs#ai-conversation
+- Bot voices: bots say part of their chat on the voice chat in 622 invented voices of every age, kids to grandpas (a 195 MB pack; native casts for German, Spanish, French, Italian, Japanese, Korean, Portuguese, Russian, Chinese, Latvian, Polish, Turkish and Ukrainian), and live lines made on your computer with a graphics card (Qwen3-TTS 1.7B). Mic spammers (off by default). Docs: https://lonerstrike.com/docs#bot-voices
+- Bot memory and bot friends: what bots remember about you (Bots > Memory), and up to 8 bot friends brought to a game.
+- The 2.0 bot brain (ReGameDLL ls31): snipers wait for the shot (about two-thirds fewer blind long shots in tests), enemy AWPs are called out with their place, bots trade and pair up, throw about three times the grenades, CT plans rotate on information and retake together, era playbooks on 18 classic maps for the LAN party, Matchmaking, Locked in and Gods styles, and broken navigation files are refused instead of crashing the server.
+- Practice: Grenades (lineups, path preview, rethrow, flash check, a lineup library), Prefire, Retakes, Aim & DM warmup, Executes against a sparring side, Review, and Build a drill. Match reviews: a coach explains your Classic Quick play games (no AI). Docs: https://lonerstrike.com/docs#practice
+- The overlay: F9 (or /overlay) in the game for modes, maps, bots, orders and Career calls, in a window over a windowed or borderless game; the in-game menu and the phone page do the same elsewhere. Docs: https://lonerstrike.com/docs#overlay
+- Studios: Weapon Studio (guns, launchers, gadgets, power-ups; players say /weapons), Class Studio (kinds of player with up to 16 abilities; /class), Skin Studio (weapon, player model and hands skins in 3D), Creature Studio (now with fliers), Game Mode Studio (mode text in up to 37 other languages, a Category for mode groups). Export for any server: a mode, weapon, class or creature as one zip for a plain ReHLDS/HLDS server with Metamod and AMX Mod X. Docs: https://lonerstrike.com/docs#first-weapon
+- Map editor: Terrain (K), surf Ramp tool (J), Timings, Try it with bots (a heat map), and Hammer/J.A.C.K. tools (decals, skies, compile profiles, texture lights, func_detail, paths, Triangulate, .rmf/.jmf export).
+- Modes: Jailbreak, Racing, Death Race (comes with deathrace_simple, deathrace_toronto, deathrace_seaside), Zombie Escape (bots escape on ze_glacial_facility_dp, ze_glacial_facility_1_dp, ze_jurassicpark4, and ze_dustwood_lb if you have it), Fun, Grenade War, Gun Game (Solo) and Practice. Every list of modes is in groups: Classic, Deathmatch, Weapon only, Zombies, Survival, Movement, Party, RPG, More modes.
+- Hosting: Linux servers put a failed update back; unlisted and LAN Linux servers no longer restart every few minutes; servers on Ubuntu 22.04 and Debian 12 start again; a tighter sandbox; bots stay when a person rejoins; a Windows firewall rule named "Loner-Strike game server".
 - Languages: the app in 45, bots' chat and orders in 38, voice commands in 10, AI Conversation in English (Light) or 8 (Full).
-- Map hints show bots where to camp, snipe, press, jump or build (Base spots); YaPB, PODBot, SyPB and E-Bot waypoints import as hints. Callouts name places.
-- Plugin packs, Mode balance, Clip for Discord, safer updates for servers on your computer, recovery copies in the studios.
-- The map editor, Game Mode Studio, Creature Studio and Plugin Studio are finished. Linux and the Steam Deck are fully supported: a controller layout for the game, Steam's keyboard for text boxes, and the app in Game Mode.
+- Base Builder stored and logged passwords in plain text before 2.0: hosts should delete addons/amxmodx/bbLogs and addons/amxmodx/data/sqlite3/basebuilder.sq3.before-hashing.bak and change admin passwords.
+- What's new in full: https://lonerstrike.com/docs#whats-new
+
+## What your computer needs
+
+Playing needs nothing more than the game does. The AI features are optional downloads that run on your own computer, each with a fallback:
+- Order understanding (small): AVX2 processor, 2 threads, 4 GB (estimate); better with any graphics card with 1 GB free.
+- AI Conversation Light: 4 threads, 8 GB; a graphics card with about 1 GB free replies in 0.2 s. Full: 12 threads, 16 GB (estimate), or a graphics card with about 2 GB free.
+- Talk to the bots (speech): Base on 4 threads with AVX2 (estimate), Small on 16 threads or a graphics card.
+- Live voice lines: a graphics card with 4 GB (estimate; 6 GB+ recommended) or an Apple chip with 16 GB.
+- Everything at once: 8 cores / 16 threads, 16 GB and a 6 GB graphics card (minimum), 8 GB card recommended. Measured on a Ryzen 9 3950X with an RTX 2080 Ti: a spoken order acted on in 0.43-0.5 s, a spoken question answered out loud in 1.8 s.
+- Full table, with which numbers are measured and which are estimates: https://lonerstrike.com/docs#specs
 
 ## Playing with friends
 
@@ -107,8 +123,9 @@ A Tools section in the app for making things:
 
 ## The app
 
-- Guided setup that finds your game, on Windows or a Mac with CrossOver.
-- The sidebar for your own game is grouped like a server's tabs: Game (Play, Bots, Rules, Fun, Add-ons, Rotation & extras), People (Players, Moderation, Stats, Admins, Welcome page), Online (Play with friends, Find servers), My library (Maps, Mods, Skins & models, Sounds, Get more) and Hosting (Servers), plus Tools. A bar on every page says whether you're changing your own game or a server, with Back to my game.
+- Guided setup that finds your game, on Windows, a Mac with CrossOver, or Linux, in 45 languages.
+- The sidebar has six hubs: Career; Play (Quick play, Practice, Match reviews, Bots, Bot people, Bot chat, Rules, Effects, Add-ons, Rotation & extras, Players, Play with friends, Find servers); Host (your servers and your own game's Moderation, Stats, Admins and Welcome page); Create (the map editor, the studios and the other tools); Library (Maps, Mods, Skins & models, Sounds, Get maps & more, Crosshair & config, Spray maker, Demos); and Community. Jump to (Ctrl+K) finds any page or setting. A bar on every page says whether you're changing your own game or a server, with Back to my game.
+- Settings, Accessibility: color vision modes and text size.
 - Bots, Rules, Fun and Add-ons can be changed before a game starts; changes apply when you start one.
 - An in-game menu on F3, and quick actions in the app while you play: pause, round (including Start a mode vote), map, bot count with difficulty and style, god mode, noclip, announce and more.
 - Control it from your phone by scanning a QR code on the same Wi-Fi. Actions that delete or reinstall stay on the computer.
@@ -129,7 +146,7 @@ Does it work on a Mac?
 Through CrossOver (Windows Steam inside it), or with Parallels by running the Windows version in the virtual machine. Not with the Mac version of Counter-Strike.
 
 Does it work on Linux or the Steam Deck?
-Yes, since 1.1: the AppImage, .deb or .rpm, with Steam's native Counter-Strike or Proton. On the Deck, run setup in Desktop Mode and play in Game Mode, with the controller layout from the docs. The app runs in Game Mode too; the map editor and the studios work best in Desktop Mode with a mouse and keyboard.
+Yes, since 1.1: the AppImage, .deb or .rpm, with Steam's native Counter-Strike or Proton. On the Deck, run setup in Desktop Mode and play in Game Mode, with the controller layout from the docs. The app runs in Game Mode too; the map editor and the studios work best in Desktop Mode with a mouse and keyboard. Not yet in the Linux app: AI Conversation and talking to the bots on your mic (an update is bringing them; Linux dedicated servers have both).
 
 Windows says it protected my PC.
 That's SmartScreen, which warns about apps that aren't widely downloaded yet. Click More info, then Run anyway.
@@ -148,6 +165,12 @@ No. Your own game hosts them while you play. A dedicated server is for one that 
 
 Who made the mods?
 Their original authors: the AMX Mod X, Metamod and ReGameDLL teams and the community modders behind Zombie Plague, Warcraft 3, SuperHero and the rest. Loner-Strike sets them up and patches them for bots. Everyone is credited in CREDITS.md on GitHub.
+
+Is Career based on a real league?
+No. Its world, clans and players are made up; the top teams are affectionate parodies of the 2000s scene, not connected to or endorsed by any real league, team or event.
+
+Do the AI features send anything online?
+No. AI Conversation, speech and the bots' voices run on your own computer or your own server.
 
 Is it affiliated with Valve?
 No. Counter-Strike and Condition Zero are Valve's trademarks. No game files are included.
