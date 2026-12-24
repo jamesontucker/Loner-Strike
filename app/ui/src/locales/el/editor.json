@@ -354,7 +354,11 @@
     "compilingName": "Μεταγλώττιση: {{name}}",
     "joining": "Γίνεται σύνδεση…",
     "noGameTitle": "Η μεταγλώττιση θέλει το παιχνίδι",
-    "noGameNeed": "Ο μεταγλωττιστής maps χτίζει με τις υφές του ίδιου του παιχνιδιού και η «Δοκιμή» ανοίγει το map σου μέσα στο παιχνίδι, οπότε και τα δύο χρειάζονται το Counter-Strike 1.6 ή το Condition Zero σε αυτόν τον υπολογιστή. Στο μεταξύ μπορείς να φτιάχνεις και να αποθηκεύεις το map σου."
+    "noGameNeed": "Ο μεταγλωττιστής maps χτίζει με τις υφές του ίδιου του παιχνιδιού και η «Δοκιμή» ανοίγει το map σου μέσα στο παιχνίδι, οπότε και τα δύο χρειάζονται το Counter-Strike 1.6 ή το Condition Zero σε αυτόν τον υπολογιστή. Στο μεταξύ μπορείς να φτιάχνεις και να αποθηκεύεις το map σου.",
+    "problemCount_one": "{{count}} πρόβλημα",
+    "problemCount_other": "{{count}} προβλήματα",
+    "warningCount_one": "{{count}} προειδοποίηση",
+    "warningCount_other": "{{count}} προειδοποιήσεις"
   },
   "componentPanel": {
     "searchComponents": "Αναζήτηση components",
@@ -1005,7 +1009,10 @@
       "path": "Διαδρομή",
       "area": "Περιοχή",
       "spot": "Σημείο"
-    }
+    },
+    "needsTag_one": "θέλει {{count}}",
+    "needsTag_other": "θέλει {{count}}",
+    "readyTag": "έτοιμο"
   },
   "layout": {
     "whatTheColorsMean": "Τι σημαίνουν τα χρώματα",
