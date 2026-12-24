@@ -110,7 +110,7 @@ native botchat_age(id)
 #define LEAD 0.12         // sent this early, so a slow frame doesn't make a gap
 #define PER_FRAME 3       // at most this many packets a frame, when catching up
 #define MAX_VOICES 1024
-#define MAX_LINES 1024      // (pack 2e: 2d's ~255, the callers' calls and core lines, every native cast's core lines: ~600)
+#define MAX_LINES 2048      // (pack 2e: ~600 lines; 2f: 755; 2g: 2f plus eight more native casts' own and core lines, ~1300)
 #define MAX_PHRASES 4096
 // a live line's answer, "OK<tab>" and the clip in base64: decoded into the clip's file as it comes, so a line is
 // never cut by a buffer here (a 16000-byte one cut every live line past ~2.9 s mid-word). "ERR<tab>why" is kept
@@ -124,10 +124,10 @@ native botchat_age(id)
 #define LIVE_REQ 400
 
 // the voices' languages (voices.ini's 4th field): the voice model's ten (L_EN..L_ZH: live lines), then the native casts
-// the pack has for speech-to-text languages the model doesn't speak (pack 2f: L_LV..L_UK, pack lines only)
-enum { L_EN, L_DE, L_RU, L_PT, L_FR, L_ES, L_IT, L_JA, L_KO, L_ZH, L_LV, L_PL, L_TR, L_UK }
+// the pack has for speech-to-text languages the model doesn't speak (pack 2f: L_LV..L_UK; pack 2g: L_RO..L_UZ; pack lines only)
+enum { L_EN, L_DE, L_RU, L_PT, L_FR, L_ES, L_IT, L_JA, L_KO, L_ZH, L_LV, L_PL, L_TR, L_UK, L_RO, L_BG, L_CS, L_SR, L_HR, L_LT, L_KK, L_UZ }
 new const LANG_NAME[][] = { "English", "German", "Russian", "Portuguese", "French", "Spanish", "Italian", "Japanese", "Korean", "Chinese",
-	"Latvian", "Polish", "Turkish", "Ukrainian" }
+	"Latvian", "Polish", "Turkish", "Ukrainian", "Romanian", "Bulgarian", "Czech", "Serbian", "Croatian", "Lithuanian", "Kazakh", "Uzbek" }
 // gm_people's regions (people.ini order) -> the language a bot from there speaks with friends
 new const REGIONS[][] = { "us","uk","de","se","pl","ru","br","fr","nl","es","au","fi","dk","lv","tr","ua","cn","ro","bg","rs","hr","cz","sk","hu","lt","it","pt","kz","az","uz","vn","id","mn","gr","ee","by","ph","my","tw","jp","kr" }
 // gm_people's ages: kid teen adult old -> the voices' ages that fit (2.0: the kid voices are 12-15 and the very old
@@ -638,7 +638,9 @@ chat_code(const name[], code[], len)
 }
 
 // The voices' language for a bot chat language: the model's (model_lang), or one of the pack's own casts for a language the
-// model doesn't speak (pack 2f: Latvian, Polish, Turkish, Ukrainian; their lines are only ever the pack's clips); -1: none
+// model doesn't speak (pack 2f: Latvian, Polish, Turkish, Ukrainian; pack 2g: Romanian, Bulgarian, Czech, Serbian, Croatian,
+// Lithuanian, Kazakh, Uzbek; their lines are only ever the pack's clips); -1: none. (LS_LANG_DIR's codes, "cs" and "kk", and
+// AMX Mod X's, "cz" and "kz", both)
 voice_lang(const code[])
 {
 	new l = model_lang(code)
@@ -652,6 +654,22 @@ voice_lang(const code[])
 		return L_TR
 	if (equali(code, "uk"))
 		return L_UK
+	if (equali(code, "ro"))
+		return L_RO
+	if (equali(code, "bg"))
+		return L_BG
+	if (equali(code, "cs") || equali(code, "cz"))
+		return L_CS
+	if (equali(code, "sr"))
+		return L_SR
+	if (equali(code, "hr"))
+		return L_HR
+	if (equali(code, "lt"))
+		return L_LT
+	if (equali(code, "kk") || equali(code, "kz"))
+		return L_KK
+	if (equali(code, "uz"))
+		return L_UZ
 	return -1
 }
 
@@ -3362,11 +3380,14 @@ public cmd_selftest()
 	return PLUGIN_HANDLED
 }
 
-// pack 2f's part of gm_botvoice_selftest: the Latvian, Polish, Turkish and Ukrainian casts (pack lines, never live)
+// pack 2f's and 2g's part of gm_botvoice_selftest: the casts of the languages the model doesn't speak (pack lines, never live)
 selftest_langs()
 {
 	new pass, fail
-	new const CODE[][] = { "lv", "pl", "tr", "uk" }, NAME[][] = { "Latvian", "Polish", "Turkish", "Ukrainian" }, L[] = { L_LV, L_PL, L_TR, L_UK }
+	new const CODE[][] = { "lv", "pl", "tr", "uk", "ro", "bg", "cs", "sr", "hr", "lt", "kk", "uz", "cz", "kz" }
+	new const NAME[][] = { "Latvian", "Polish", "Turkish", "Ukrainian", "Romanian", "Bulgarian", "Czech", "Serbian", "Croatian", "Lithuanian",
+		"Kazakh", "Uzbek", "Czech", "Kazakh" }
+	new const L[] = { L_LV, L_PL, L_TR, L_UK, L_RO, L_BG, L_CS, L_SR, L_HR, L_LT, L_KK, L_UZ, L_CS, L_KK }
 	for (new i; i < sizeof CODE; i++)
 	{
 		new bool:ok = voice_lang(CODE[i]) == L[i] && model_lang(CODE[i]) < 0 && lang_index(NAME[i]) == L[i] && equal(LANG_NAME[L[i]], NAME[i])
@@ -3374,10 +3395,10 @@ selftest_langs()
 		else fail++
 		server_print("[selftest] %s %s: its own cast (%s in voices.ini), no live lines", ok ? "PASS" : "FAIL", CODE[i], NAME[i])
 	}
-	new bool:ok = voice_lang("de") == L_DE && voice_lang("cs") < 0 && voice_lang("") == L_EN && model_lang("de") == L_DE
+	new bool:ok = voice_lang("de") == L_DE && voice_lang("sk") < 0 && voice_lang("mn") < 0 && voice_lang("") == L_EN && model_lang("de") == L_DE
 	if (ok) pass++
 	else fail++
-	server_print("[selftest] %s the model's languages as before; Czech has no cast", ok ? "PASS" : "FAIL")
+	server_print("[selftest] %s the model's languages as before; Slovak and Mongolian have no cast", ok ? "PASS" : "FAIL")
 	// a made-up pack with a Polish and a Turkish cast: their chatters get them, by age
 	g_TestPick = true
 	st_pack(true)

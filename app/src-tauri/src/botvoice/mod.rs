@@ -18,9 +18,23 @@
 /// model_lang): ISO codes. Bot chat in any other language is typed: the model can't say it.
 pub const SPOKEN: [&str; 10] = ["en", "zh", "fr", "de", "it", "ja", "ko", "pt", "ru", "es"];
 
-/// The languages only the pack speaks (pack 2f: native casts for speech-to-text languages the model can't say): a bot
-/// that chats in one gets a voice of its cast and says the pack's lines in it, and types the rest (gm_botvoice voice_lang)
-pub const PACK_SPOKEN: [(&str, &str); 4] = [("lv", "Latvian"), ("pl", "Polish"), ("tr", "Turkish"), ("uk", "Ukrainian")];
+/// The languages only the pack speaks (pack 2f, then 2g: native casts for speech-to-text languages the model can't say): a
+/// bot that chats in one gets a voice of its cast and says the pack's lines in it, and types the rest (gm_botvoice
+/// voice_lang). The codes are the bot chat's (LS_LANG_DIR: "cs", "kk"); gm_botvoice takes AMX Mod X's "cz" and "kz" too.
+pub const PACK_SPOKEN: [(&str, &str); 12] = [
+    ("lv", "Latvian"),
+    ("pl", "Polish"),
+    ("tr", "Turkish"),
+    ("uk", "Ukrainian"),
+    ("ro", "Romanian"),
+    ("bg", "Bulgarian"),
+    ("cs", "Czech"),
+    ("sr", "Serbian"),
+    ("hr", "Croatian"),
+    ("lt", "Lithuanian"),
+    ("kk", "Kazakh"),
+    ("uz", "Uzbek"),
+];
 
 /// The languages bots speak aloud on this computer: the model's, and the ones the installed pack has a native cast of
 pub fn spoken_here(natives: &std::collections::HashSet<String>, cast: &[Voice]) -> Vec<&'static str> {
@@ -181,7 +195,14 @@ pub fn age_band(traits: &str, years: Option<u8>) -> Option<usize> {
 
 /// voices.ini's language for a bot chat language: the model's (spoken_name) or a pack-only cast's (PACK_SPOKEN)
 pub fn cast_name(code: &str) -> Option<&'static str> {
-    spoken_name(code).or_else(|| PACK_SPOKEN.iter().find(|(c, _)| code.eq_ignore_ascii_case(c)).map(|(_, n)| *n))
+    // (AMX Mod X's own codes for the pack-only ones: "ua", "cz", "kz")
+    let pack = match code.to_ascii_lowercase().as_str() {
+        "ua" => "uk",
+        "cz" => "cs",
+        "kz" => "kk",
+        _ => code,
+    };
+    spoken_name(code).or_else(|| PACK_SPOKEN.iter().find(|(c, _)| pack.eq_ignore_ascii_case(c)).map(|(_, n)| *n))
 }
 
 /// The voices that fit someone (gm_botvoice pick's rule): of their sex ("m" or "f"), of the native cast of the
@@ -534,6 +555,18 @@ mod tests {
             assert!(plugin.contains(&format!("equali(code, \"{code}\"")) && plugin.contains(&format!("\"{name}\"")), "gm_botvoice has no {code}");
             assert!(!a.contains(&code), "ls-tts speaks {code}: not a pack-only language");
         }
+    }
+
+    #[test]
+    fn pack_only_casts_by_either_code() {
+        assert_eq!(cast_name("cs"), Some("Czech"));
+        assert_eq!(cast_name("cz"), Some("Czech"));
+        assert_eq!(cast_name("kz"), Some("Kazakh"));
+        assert_eq!(cast_name("sr"), Some("Serbian"));
+        assert_eq!(cast_name("uz"), Some("Uzbek"));
+        assert_eq!(cast_name("ua"), Some("Ukrainian"));
+        assert_eq!(cast_name("de"), Some("German"));
+        assert_eq!(cast_name("sk"), None);
     }
 
     #[test]

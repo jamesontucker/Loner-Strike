@@ -71,22 +71,31 @@ pub fn speech_for(lang: &str, size: &str) -> &'static Speech {
 
 /// The languages voice understands (Whisper's codes): the ones measured good enough in
 /// docs/notes/VOICE-LANGUAGES.md, the same as the bots' spoken voices and orders in any wording.
-pub const LANGS: &[&str] = &["en", "de", "es", "fr", "it", "ja", "ko", "lv", "pl", "pt", "ru", "tr", "uk", "zh"];
+/// (2.0.1: Romanian, Bulgarian, Czech, Serbian, Croatian, Lithuanian, Kazakh and Uzbek too; app/voice-agent lang.rs ALL)
+pub const LANGS: &[&str] = &["en", "de", "es", "fr", "it", "ja", "ko", "lv", "pl", "pt", "ru", "tr", "uk", "zh", "ro", "bg", "cs", "sr", "hr", "lt", "kk", "uz"];
+
+/// A code's base as Whisper has it: "pt-BR" -> "pt", and AMX Mod X's own codes ("ua", "cz", "kz") as ISO ones
+fn base_code(code: &str) -> String {
+    let c = code.trim().to_ascii_lowercase();
+    let base = c.split(['-', '_']).next().unwrap_or("").to_string();
+    match base.as_str() {
+        "ua" => "uk".into(),
+        "cz" => "cs".into(),
+        "kz" => "kk".into(),
+        _ => base,
+    }
+}
 
 /// Whisper's code for one of the app's ("pt-BR" -> "pt", "zh-CN" -> "zh"); English for
 /// anything else.
 pub fn whisper_lang(code: &str) -> &'static str {
-    let c = code.trim().to_ascii_lowercase();
-    let base = c.split(['-', '_']).next().unwrap_or("");
-    let base = if base == "ua" { "uk" } else { base };
+    let base = base_code(code);
     LANGS.iter().find(|l| **l == base).copied().unwrap_or("en")
 }
 
 /// One of the languages voice understands, by the app's code or Whisper's.
 pub fn known_lang(code: &str) -> bool {
-    let c = code.trim().to_ascii_lowercase();
-    let base = c.split(['-', '_']).next().unwrap_or("");
-    base == "ua" || LANGS.contains(&base)
+    LANGS.contains(&base_code(code).as_str())
 }
 
 /// Languages where Base often gets short lines wrong in our tests and Small is clearly better
@@ -1786,7 +1795,11 @@ mod tests {
         assert_eq!(Prefs { size: "small".into(), ..Default::default() }.speech().file, "ggml-small-q5_1.bin");
         assert_eq!(Prefs { size: "huge".into(), ..Default::default() }.size(), "base");
         assert_ne!(Prefs { lang: "de".into(), ..Default::default() }.key(), Prefs::default().key());
-        assert!(known_lang("pt-BR") && known_lang("zh-CN") && known_lang("en") && known_lang("fr") && known_lang("ja-JP") && !known_lang("kk") && !known_lang("auto"));
+        assert!(known_lang("pt-BR") && known_lang("zh-CN") && known_lang("en") && known_lang("fr") && known_lang("ja-JP") && !known_lang("mn") && !known_lang("auto"));
+        assert!(known_lang("kk") && known_lang("kz") && known_lang("cz") && known_lang("ro") && known_lang("sr") && known_lang("uz") && known_lang("ua"));
+        assert_eq!(whisper_lang("cz"), "cs");
+        assert_eq!(whisper_lang("kz"), "kk");
+        assert_eq!(whisper_lang("bg"), "bg");
         assert_eq!(whisper_lang("ko"), "ko");
         assert_eq!(whisper_lang("it-IT"), "it");
         assert_eq!(whisper_lang("ar"), "en");
