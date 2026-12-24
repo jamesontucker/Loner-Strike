@@ -111,8 +111,10 @@ fn script(text: &str, lang: &str) -> String {
 pub fn junk(text: &str, lang: &str) -> bool {
     // (Turkish's İ lowercases with a dot over it: dropped, so "izlediğiniz" matches)
     // (French puts a space before ! and ?, and Whisper writes ’ for ')
-    // (Romanian: Whisper writes ş and ţ with a cedilla or ș and ț with a comma: the comma ones, as lang.rs has them)
-    let t = text.trim().trim_matches(|c: char| ".!?,¡¿。！？，… ".contains(c)).to_lowercase().replace('\u{307}', "").replace('’', "'").replace('ş', "ș").replace('ţ', "ț");
+    let t = text.trim().trim_matches(|c: char| ".!?,¡¿。！？，… ".contains(c)).to_lowercase().replace('\u{307}', "").replace('’', "'");
+    // (Romanian: Whisper writes ş and ţ with a cedilla or ș and ț with a comma: the comma ones, as lang.rs has them.
+    // Turkish's ş stays)
+    let t = if lang == "ro" { t.replace('ş', "ș").replace('ţ', "ț") } else { t };
     if crate::lang::made_up(lang).contains(&t.as_str()) || crate::lang::CREDITS.iter().any(|c| t.contains(c)) {
         return true;
     }

@@ -136,6 +136,24 @@ EN = {os.path.basename(f): sections_of(f) for f in glob.glob(BC + '/botchat*.ini
 CORE_POS = [(fn, sec, k, core_phr[norm(t)]) for fn, S in EN.items() for sec, L in S.items() for k, t in enumerate(L)
             if '{' not in t and norm(t) in core_phr]
 
+# the bomb sites as these languages write them: Latin, Cyrillic ("заложена на б"), Kazakh's case endings ("бде тұр")
+SITE = {'a', 'b', 'а', 'б', 'бе', 'бде', 'бке', 'ада', 'аға'}
+# (a core line's phrases mean what its clip says: a typed "over there" doesn't play "I'm here", "nice spray" doesn't play
+# "good round". Reviewed by hand per language)
+OFF_PHRASE = {'gata', 'fain spray', 'хубав спрей', 'pekny spray', 'lep spray', 'tamo', 'tamo tamo', 'dobar sprej', 'geras spray',
+              'ten', 'ten ten', 'жақсы спрей', 'ана жақта', 'АНА ЖАҚТА', 'ана ана', "zo'r sprey", 'anavi', 'u yerda', 'ana ana', 'ana'}
+
+def aligned(en, tr):
+    """a translated section that lines up with the English one line for line (the files are translated whole, not line
+    for line: the same count can still be in another order, as ro and sr [smalltalk] are). Its anchors, the lines kept
+    in English ("gl hf", "1 shot", "lol"), sit where the English has them. A section without any is taken as it is:
+    spoken8's review (OFF_PLACE) takes out what doesn't belong"""
+    en_n = [norm(t) for t in en]; tr_n = [norm(t) for t in tr]
+    anchors = [i for i, t in enumerate(tr_n) if t and t in en_n]
+    if any(tr_n[i] != en_n[i] and en_n.count(tr_n[i]) == 1 for i in anchors):
+        return False
+    return True
+
 # (a translation that sits at a core line's place but isn't that line: botchat-context.ini's sections line up with the
 # English one by count, not line for line, in ro and sr: "glhf" there is a hobby line)
 OFF_PLACE = {'parcarea laterala e imposibila', 'paralelno parkiranje je nemoguce'}
@@ -148,7 +166,7 @@ def core_lines(v):
         if not os.path.exists(p):
             continue
         S = cache.setdefault(fn, sections_of(p))
-        if len(S.get(sec, [])) != len(EN[fn][sec]):
+        if len(S.get(sec, [])) != len(EN[fn][sec]) or not aligned(EN[fn][sec], S[sec]):
             continue
         t = S[sec][k]
         if t and '{' not in t and any(ch.isalnum() for ch in t) and norm(t) not in OFF_PLACE:
@@ -229,7 +247,7 @@ for code, variants in VARIANTS.items():
                     if phr[n] not in said:
                         said[phr[n]] = (v, spoken(v, t))
                     continue
-                if n in own_norms or n in taken or n in seen or len(n.encode('utf-8')) > 39:
+                if n in own_norms or n in taken or n in seen or len(n.encode('utf-8')) > 39 or n in OFF_PHRASE:
                     continue
                 phrases.append(n); seen.add(n)
                 # (and as the plugin's norm() has it, when that differs: "爆弾、設置！" keeps its punctuation there)
@@ -247,12 +265,12 @@ for code, variants in VARIANTS.items():
                 changes.append(f'{v} core line {lid} ({cid}): new {phrases[:3]}')
             # (its words: the most typed translation; one naming no site when the line has some that don't, so a
             # typed "plantada b" never plays "plantada a")
-            site = lambda t: any(w in ('a', 'b') for w in norm(t).split())
+            site = lambda t: any(w in SITE for w in norm(t).split())
             cands = [t for t, c in cnt.most_common() if norm(t) in phrases]
             best = next((t for t in cands if not site(t)), cands[0]) if any(not site(t) for t in cands) else cands[0]
-            if site(best) and len({w for t in cands for w in norm(t).split() if w in ('a', 'b')}) > 1:
+            if site(best) and len({w for t in cands for w in norm(t).split() if w in SITE}) > 1:
                 # (every translation names a site and they differ: one line a site)
-                phrases = [p for p in phrases if set(p.split()) & {'a', 'b'} == set(norm(best).split()) & {'a', 'b'}]
+                phrases = [p for p in phrases if set(p.split()) & SITE == set(norm(best).split()) & SITE]
             # (a lines.ini row fits gm_botvoice's 255-byte line: the most typed phrases first, the rest left out)
             while len(f"{lid} = {'|'.join(phrases)}".encode('utf-8')) > 250 and len(phrases) > 1:
                 phrases = phrases[:-1]

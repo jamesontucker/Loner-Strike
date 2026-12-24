@@ -17,7 +17,7 @@ import { LANGUAGES, isPseudo, serverText, tr, useLang } from "../i18n";
 import { size } from "./SmarterChat";
 
 export type VoiceSize = { size: "base" | "small"; bytes: number; downloaded: boolean; recommended: boolean; slow: boolean };
-export type VoiceChoiceInfo = { lang: string; app_lang: string; effective: string; size: "base" | "small"; sizes: VoiceSize[]; cores: number; langs?: string[] };
+export type VoiceChoiceInfo = { lang: string; app_lang: string; effective: string; size: "base" | "small"; sizes: VoiceSize[]; cores: number; langs?: string[]; weak?: boolean };
 type Reply = Partial<VoiceChoiceInfo> & { error?: string };
 
 const tv = (k: string, v?: Record<string, string | number>) => tr(`misc:voiceChoice.${k}`, v);
@@ -81,6 +81,7 @@ export function VoiceChoice({ choice, onChange, disabled, specs = true }: { choi
         </label>
       </div>
       {choice.effective !== "en" && <p className="muted small-note">{tv("asSaid")}</p>}
+      {choice.weak && <p className="muted small-note">{tv("weakLang")}</p>}
 
       <div className="sc-choice">
         <div className="sc-choice-head">
