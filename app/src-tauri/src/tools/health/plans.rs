@@ -44,7 +44,7 @@ impl Test {
             }
             // (the server's console takes the name byte for byte)
             if !want.is_ascii() {
-                return Err(format!("\"{want}\" can't be tested by that name: give it one in plain letters and numbers (A to Z)."));
+                return Err(crate::i18n::Msg::new("tools.health.plans.notAscii", "\"{{name}}\" can't be tested by that name: give it one in plain letters and numbers (A to Z).").arg("name", want).en());
             }
             // (the file's own name, checked again: it goes into a console command)
             name_of(&list, side, want)

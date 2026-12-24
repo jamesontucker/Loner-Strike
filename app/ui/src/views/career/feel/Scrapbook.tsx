@@ -11,7 +11,7 @@ import { moreArg } from "../more/pages";
 import type { TabProps } from "../tabProps";
 import { failed, type Fail, type View } from "../types";
 import { clanName } from "../weekKit";
-import { scrapUrl } from "./types";
+import { goalText, scrapUrl } from "./types";
 import "./feel.css";
 
 const K = (s: string) => `gameFeel.scrap.${s}`;
@@ -69,7 +69,7 @@ export default function Scrapbook({ view, setView, openTab }: TabProps) {
           <ul className="feel-list">
             <li>{t(K("fromStats"))}</li>
             {s.pictures.length > 1 && <li>{t(K("shots"), { count: s.pictures.length - 1 })}</li>}
-            {s.lines.map((l, i) => <li key={i} className="done"><b>{l.done}</b><small>{l.rewardText}</small></li>)}
+            {s.lines.map((l, i) => <li key={i} className="done"><b>{goalText(l, "done")}</b><small>{goalText(l, "rewardText")}</small></li>)}
           </ul>
           {s.pictures.length > 1 && (
             <div className="feel-thumbs" role="group" aria-label={t(K("pictures"))}>

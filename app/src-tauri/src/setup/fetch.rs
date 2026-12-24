@@ -107,7 +107,7 @@ pub fn download_original(url: &str, sha: Option<&str>, what: &str, p: &dyn Progr
 
 /// A download's backup copy, kept in the cache as `url`'s file: only the copy with its own SHA-256.
 pub fn download_backup(url: &str, b: &Backup, what: &str, p: &dyn Progress) -> Result<PathBuf, String> {
-    p.detail(&format!("Downloading {what} from Loner-Strike's backup copy"));
+    p.detail(&crate::i18n::Msg::new("setup.fetch.fromBackup", "Downloading {{what}} from Loner-Strike's backup copy").arg("what", &what).en());
     download_from(&b.url, url, Some(&b.sha256), what, p, true)
 }
 
@@ -142,9 +142,9 @@ fn download_from(from: &str, url: &str, sha: Option<&str>, what: &str, p: &dyn P
     let tmp = cache.join(format!("{name}.part"));
     let fail = |e: String| {
         if e == DISK_FULL {
-            format!("Couldn't download {what}: the disk is full. Free some space and try again.")
+            crate::i18n::Msg::new("setup.fetch.diskFull", "Couldn't download {{what}}: the disk is full. Free some space and try again.").arg("what", &what).en()
         } else {
-            format!("Couldn't download {what} ({e}). Check your internet connection and try again.")
+            crate::i18n::Msg::new("setup.fetch.failed", "Couldn't download {{what}} ({{reason}}). Check your internet connection and try again.").arg("what", &what).arg("reason", &e).en()
         }
     };
     // the download servers (GitHub's above all) now and then answer 502/503/504 or drop the
@@ -273,7 +273,7 @@ pub fn unpack(archive_path: &Path, dest: &Path) -> Result<PathBuf, String> {
     let mut magic = [0u8; 6];
     let n = std::fs::File::open(archive_path).and_then(|mut f| f.read(&mut magic)).map_err(|e| e.to_string())?;
     let magic = &magic[..n];
-    let bad = |e: String| format!("Couldn't unpack a download ({e}). Try again. If it keeps happening, clear Downloads under Settings, Storage.");
+    let bad = |e: String| crate::i18n::Msg::new("setup.fetch.unpackFailed", "Couldn't unpack a download ({{reason}}). Try again. If it keeps happening, clear Downloads under Settings, Storage.").arg("reason", &e).en();
     let open = || std::fs::File::open(archive_path).map(std::io::BufReader::new).map_err(|e| bad(e.to_string()));
     if magic.starts_with(b"PK\x03\x04") || magic.starts_with(b"PK\x05\x06") {
         unzip(archive_path, dest).map_err(bad)?;

@@ -3,7 +3,7 @@
 // (asked first), or open X / Reddit / Bluesky with the caption filled in (the picture copied to
 // paste in, since those links can't carry one). Nothing is posted without a click.
 import { useEffect, useMemo, useRef, useState } from "react";
-import { tr } from "../i18n";
+import { serverText, tr } from "../i18n";
 import { BusyButton, Segmented, Sheet, Switch, useAskText, useConfirm, useToast } from "../ui";
 import { cardsInfo, copyCard, openLink, postLink, postToDiscord, renderCard, saveCard, setDiscordHook, shareSheet, type Card, type CardSize, type CardsInfo, type Rendered, type Site } from "./cards";
 import "./share.css";
@@ -77,7 +77,7 @@ export function ShareDialog({ make, onClose, title }: { make: () => Card | Promi
       renderCard(current)
         .then((r) => {
           if (n !== seq.current) return;
-          if (r.error || !r.png) setError(S("failed", { reason: r.error ?? "?" }));
+          if (r.error || !r.png) setError(S("failed", { reason: r.error ? serverText(r) : "?" }));
           else {
             setError("");
             setShown(r);
@@ -125,18 +125,19 @@ export function ShareDialog({ make, onClose, title }: { make: () => Card | Promi
     run("save", async () => {
       const r = await saveCard(current!);
       if (r.cancelled) return;
-      if (r.error && /window/i.test(r.error)) return download();
-      if (r.error) throw new Error(r.error);
-      toast(r.message ?? "");
+      // (the browser dev server has no save dialog: share.saveNeedsWindow)
+      if (r.error && (r as { error_key?: string }).error_key === "share.saveNeedsWindow") return download();
+      if (r.error) throw new Error(serverText(r));
+      toast(r.message ? serverText(r, "message") : "");
     });
 
   const copy = async (quiet = false) => {
     const r = await copyCard(current!);
     if (r.error) {
-      if (!quiet) toast(r.error, true);
+      if (!quiet) toast(serverText(r), true);
       return false;
     }
-    if (!quiet) toast(r.message ?? S("copied"));
+    if (!quiet) toast(r.message ? serverText(r, "message") : S("copied"));
     return true;
   };
 
@@ -144,7 +145,7 @@ export function ShareDialog({ make, onClose, title }: { make: () => Card | Promi
     const b = (e.currentTarget as HTMLElement).getBoundingClientRect();
     return run("sheet", async () => {
       const r = await shareSheet(current!, b.left + b.width / 2, b.top);
-      if (r.error) throw new Error(r.error);
+      if (r.error) throw new Error(serverText(r));
     });
   };
 
@@ -155,8 +156,8 @@ export function ShareDialog({ make, onClose, title }: { make: () => Card | Promi
     if (message === null) return;
     await run("discord", async () => {
       const r = await postToDiscord(current, message);
-      if (r.error) throw new Error(r.error);
-      toast(r.message ?? S("posted"));
+      if (r.error) throw new Error(serverText(r));
+      toast(r.message ? serverText(r, "message") : S("posted"));
     });
   };
 
@@ -165,13 +166,13 @@ export function ShareDialog({ make, onClose, title }: { make: () => Card | Promi
       setHookError("");
       const r = await setDiscordHook(url);
       if (r.error) {
-        setHookError(r.error);
+        setHookError(serverText(r));
         return;
       }
       setInfo((i) => (i ? { ...i, discord: !!r.discord } : i));
       setHookOpen(false);
       setHook("");
-      toast(r.message ?? "");
+      toast(r.message ? serverText(r, "message") : "");
     });
 
   const removeHook = async () => {

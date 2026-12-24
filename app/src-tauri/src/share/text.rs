@@ -89,6 +89,14 @@ fn faces(f: F) -> &'static Faces {
     }]
 }
 
+/// Whether the cards' text fonts (Barlow: Latin letters only, no Cyrillic, Greek, Chinese,
+/// Japanese, Korean, Arabic, Hebrew, Thai...) have every letter of `t`, so a translated word can
+/// go on a card (card.rs lab) without boxes for the letters
+pub fn drawable(t: &str) -> bool {
+    let f = faces(F::Body);
+    t.chars().all(|ch| ch.is_whitespace() || f.0.iter().any(|face| face.glyph_index(ch).is_some()))
+}
+
 /// How wide `text` is at `size` px.
 pub fn width(text: &str, f: F, size: f32) -> f32 {
     let fs = faces(f);

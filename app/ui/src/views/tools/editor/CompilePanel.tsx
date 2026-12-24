@@ -20,7 +20,10 @@ import "./compile.css";
 import { useNav } from "../../../store";
 import { CordonPanel } from "./CordonPanel";
 import { cameraPos, cordonOf } from "./extras";
-import { fmtDate, fmtNumber, hasText, serverText, tr, Trans } from "../../../i18n";
+import { fmtDate, fmtList, fmtNumber, hasText, serverList, serverText, tr, Trans } from "../../../i18n";
+
+/** A job result's words: its sentences (`lines`, each translated) when it has them, else its message. */
+const resultText = (r: { message?: string; lines?: string[] } | null | undefined): string => (r?.lines?.length ? serverList(r, "lines").join(" ") : serverText(r, "message"));
 import { madeForOf } from "./kits"; // P5: the modes the map is made for come first
 import { useP5 } from "./p5store"; // P5: Playtest from anywhere
 import { budgetWarnings } from "./BudgetPanel"; // P5
@@ -393,7 +396,7 @@ export function CompilePanel() {
         if (j.state === "done") return { state: "done", get note() { return tr("editor:compilePanel.botsLearnedTheMap"); } };
         const said = await api.learnResult();
         // P5: say why (the run's own summary, else the job's error), never a bare "couldn't"
-        return { state: "failed", note: tr("editor:compilePanel.botsDidntLearn", { map, reason: said.result?.message || j.error || tr("editor:compilePanel.theHiddenServerStoppedWithout") }) };
+        return { state: "failed", note: tr("editor:compilePanel.botsDidntLearn", { map, reason: resultText(said.result) || (j.error ? serverText(j) : "") || tr("editor:compilePanel.theHiddenServerStoppedWithout") }) };
       }
       if (j.state === "idle" && (seen || ++idle > 10)) {
         if (want) return early(want);
@@ -631,12 +634,12 @@ export function CompilePanel() {
       if (stopped()) return void said.push(tr("editor:compilePanel.stoppedBeforeTeachingBots"));
       setOutStep(tr("editor:compilePanel.teachingBots"));
       const lr = await api.learnNav(map);
-      if (lr.error) said.push(tr("editor:compilePanel.botsWerentTaught", { map, error: lr.error }));
+      if (lr.error) said.push(tr("editor:compilePanel.botsWerentTaught", { map, error: serverText(lr) }));
       else {
         const end = await followJob();
         const r = await api.learnResult();
         if (stopped()) said.push(tr("editor:compilePanel.teachingBotsWasStopped"));
-        else if (!end || end.state === "error") said.push(tr("editor:compilePanel.botsNotTaught", { map, reason: r.result?.message || end?.error || tr("editor:compilePanel.theHiddenServerStoppedWithout") }));
+        else if (!end || end.state === "error") said.push(tr("editor:compilePanel.botsNotTaught", { map, reason: resultText(r.result) || (end?.error ? serverText(end) : "") || tr("editor:compilePanel.theHiddenServerStoppedWithout") }));
         else said.push(tr("editor:compilePanel.botsLearned", { map }));
       }
       said.push(tr("editor:compilePanel.mapKnowledgeTheBotsBuild"));
@@ -744,7 +747,7 @@ export function CompilePanel() {
         <p>
           <Trans t={tr} k="editor:compilePanel.needsSdhlt" vars={{ size: mb(status.bytes) }} components={{ b: <strong /> }} />
         </p>
-        <p className="small-note muted">{status.licence}</p>
+        <p className="small-note muted">{serverText(status, "licence")}</p>
         {settingUp ? (
           <SteamProgress value={job!.fraction} title={tr("editor:compilePanel.gettingTheMapCompiler")} text={serverText(job!, "label")} foot={tr("editor:compilePanel.onlyThisOnce")} />
         ) : (
@@ -1030,17 +1033,15 @@ export function CompilePanel() {
       {problems.length > 0 && (
         <div className="editor-checks compile-problems">
           <strong className="small-note">
-            {errors.length ? `${errors.length} problem${errors.length === 1 ? "" : "s"}` : ""}
-            {errors.length && warnings.length ? ", " : ""}
-            {warnings.length ? `${warnings.length} warning${warnings.length === 1 ? "" : "s"}` : ""}
+            {fmtList([errors.length ? tr("editor:compilePanel.problemCount", { count: errors.length }) : "", warnings.length ? tr("editor:compilePanel.warningCount", { count: warnings.length }) : ""].filter(Boolean), "unit")}
           </strong>
           <ul>
             {[...errors, ...warnings].map((p, i) => (
               <li key={i} className={`editor-issue ${p.level}`}>
                 <button type="button" className="linklike" disabled={p.brush == null && p.entity == null && !p.at} title={p.detail} onClick={() => goTo(p)}>
-                  {p.message}
+                  {serverText(p, "message")}
                 </button>
-                {p.help && <div className="small-note muted">{p.help}</div>}
+                {p.help && <div className="small-note muted">{serverText(p, "help")}</div>}
                 {p.kind === "leak" && leak.points && (
                   <div className="editor-row wrap compile-leak">
                     <button type="button" className="btn small primary" title={tr("editor:compilePanel.flyAlongTheLine")} onClick={() => goToLeak()}>
@@ -1080,13 +1081,13 @@ export function CompilePanel() {
           )}
           {last.compile && !(job?.kind === "compile") && (last.compile.error || (last.compile.problems ?? []).some((p) => p.level === "error")) && (
             <ul className="compile-last-errors small-note">
-              {last.compile.error && !(last.compile.problems ?? []).some((p) => p.message === last.compile!.error) && <li className="compile-bad">{last.compile.error}</li>}
+              {last.compile.error && !(last.compile.problems ?? []).some((p) => p.message === last.compile!.error) && <li className="compile-bad">{serverText(last.compile, "error")}</li>}
               {(last.compile.problems ?? [])
                 .filter((p) => p.level === "error")
                 .slice(0, 5)
                 .map((p, i) => (
                   <li key={i} className="compile-bad">
-                    {p.message}
+                    {serverText(p, "message")}
                   </li>
                 ))}
             </ul>

@@ -36,6 +36,70 @@ pub const MIN_NAV: u64 = 1024;
 
 /// A learn that saved a nav with no walkable areas
 pub const EMPTY_NAV: &str = "the bot couldn't find any floor to walk on from its spawn. Check the spawns stand on a floor (not in it or above a gap), with room around them, and try again.";
+/// Why a map wasn't learned, as templates the reply middleware recognizes inside "Couldn't
+/// learn {{map}}: {{text}}" (i18n::annotate): EMPTY_NAV, stopped_answering's and closed_why's
+#[allow(dead_code)]
+const WHY_TEXTS: [crate::i18n::Msg; 4] = [
+    crate::i18n::Msg::new("navs.why.emptyNav", "the bot couldn't find any floor to walk on from its spawn. Check the spawns stand on a floor (not in it or above a gap), with room around them, and try again."),
+    crate::i18n::Msg::new("navs.why.neverAnswered", "the hidden server never answered (it may have stopped with an error)."),
+    crate::i18n::Msg::new("navs.why.stoppedAnswering", "the hidden server stopped answering."),
+    crate::i18n::Msg::new("navs.why.closedLoading", "the hidden server closed while loading it."),
+];
+
+/// Messages as a list in a reply: `field` (the English, one sentence each), `field_keys` and
+/// `field_args` (each message's key and values, with a message inside {{text}} given its own
+/// key too), so the panel shows each one translated. 2.0.1
+pub(crate) fn put_list(reply: &mut Value, field: &str, msgs: &[crate::i18n::Msg]) {
+    put_said(reply, field, &msgs.iter().cloned().map(Said::new).collect::<Vec<_>>());
+}
+
+/// A sentence for put_list with lists of names in it: each list's join ("a and b", "a, b and
+/// 3 more") is a message of its own beside the value (`<name>_key` / `<name>_args`), so the
+/// panel joins them in its language too. 2.0.1
+pub(crate) struct Said {
+    pub msg: crate::i18n::Msg,
+    lists: Vec<(&'static str, Vec<String>)>,
+}
+
+impl Said {
+    pub fn new(msg: crate::i18n::Msg) -> Said {
+        Said { msg, lists: Vec::new() }
+    }
+    /// {{name}}: these names joined (names())
+    pub fn names(mut self, name: &'static str, list: &[String]) -> Said {
+        self.msg = self.msg.arg(name, names(list));
+        self.lists.push((name, list.to_vec()));
+        self
+    }
+}
+
+/// put_list for sentences with lists of names
+pub(crate) fn put_said(reply: &mut Value, field: &str, said: &[Said]) {
+    let (mut en, mut keys, mut args) = (Vec::new(), Vec::new(), Vec::new());
+    for s in said {
+        let mut o = json!({});
+        s.msg.put(&mut o, "m");
+        let mut a = o["m_args"].take();
+        if let Some((k, ta)) = a["text"].as_str().and_then(crate::i18n::key_of) {
+            a["text_key"] = json!(k);
+            a["text_args"] = ta;
+        }
+        for (name, list) in &s.lists {
+            if let Some(m) = names_msg(list) {
+                let mut l = json!({});
+                m.put(&mut l, "m");
+                a[format!("{name}_key")] = l["m_key"].take();
+                a[format!("{name}_args")] = l["m_args"].take();
+            }
+        }
+        en.push(o["m"].take());
+        keys.push(o["m_key"].take());
+        args.push(a);
+    }
+    reply[field] = json!(en);
+    reply[format!("{field}_keys")] = json!(keys);
+    reply[format!("{field}_args")] = json!(args);
+}
 /// A nav changed this recently may still be being written by the game: left for later
 pub const SETTLE: Duration = Duration::from_secs(60);
 const GAMES: [&str; 2] = ["cstrike", "czero"];
@@ -495,11 +559,19 @@ fn parse_machine_navs(out: &str) -> HashMap<String, f64> {
 
 /// "de_a", "de_a and de_b", "de_a, de_b and 3 more"
 pub(crate) fn names(list: &[String]) -> String {
+    match names_msg(list) {
+        Some(m) => m.en(),
+        None => list.first().cloned().unwrap_or_default(),
+    }
+}
+
+/// names() as a message for two or more ("{{first}} and {{last}}", "{{first}} and {{count}}
+/// more"), so the panel joins them in its language (put_said)
+pub(crate) fn names_msg(list: &[String]) -> Option<crate::i18n::Msg> {
     match list.len() {
-        0 => String::new(),
-        1 => list[0].clone(),
-        2..=3 => format!("{} and {}", list[..list.len() - 1].join(", "), list[list.len() - 1]),
-        n => format!("{} and {} more", list[..2].join(", "), n - 2),
+        0 | 1 => None,
+        n @ 2..=3 => Some(crate::i18n::Msg::new("navs.list.and", "{{first}} and {{last}}").arg("first", list[..n - 1].join(", ")).arg("last", &list[n - 1])),
+        n => Some(crate::i18n::Msg::plural("navs.list.more", "{{first}} and {{count}} more", "{{first}} and {{count}} more").count(n - 2).arg("first", list[..2].join(", "))),
     }
 }
 
@@ -509,9 +581,9 @@ fn send_map(hl: &Path, map: &str) -> Result<Value, String> {
     let stem = map.to_lowercase();
     if !local.usable.contains_key(&stem) {
         return Err(if local.fresh.contains(&stem) {
-            format!("The bots saved what they know about {map} less than a minute ago. Send it again in a minute.")
+            crate::i18n::Msg::new("navs.sendTooFresh", "The bots saved what they know about {{map}} less than a minute ago. Send it again in a minute.").arg("map", map).en()
         } else {
-            format!("Bots haven't learned {map} on this computer yet.")
+            crate::i18n::Msg::new("navs.sendNotLearned", "Bots haven't learned {{map}} on this computer yet.").arg("map", map).en()
         });
     }
     let list: Vec<Entry> = servers::load().into_iter().filter(|e| e.ready).collect();
@@ -540,23 +612,27 @@ fn send_map(hl: &Path, map: &str) -> Result<Value, String> {
             other.push(e.name);
         }
     }
+    // one whole sentence each (by how many servers), in `lines` for the panel; `message` has
+    // them joined in English (MCP)
     let mut parts = Vec::new();
     if !sent.is_empty() {
-        parts.push(format!("Sent the bots' file for {map} to {}.", names(&sent)));
+        parts.push(Said::new(crate::i18n::Msg::plural("navs.sentTo", "Sent the bots' file for {{map}} to {{names}}.", "Sent the bots' file for {{map}} to {{names}}.").count(sent.len()).arg("map", map)).names("names", &sent));
     }
     if !had.is_empty() {
-        parts.push(format!("{} already {} it or a newer one.", names(&had), if had.len() == 1 { "has" } else { "have" }));
+        parts.push(Said::new(crate::i18n::Msg::plural("navs.serversHadIt", "{{names}} already has it or a newer one.", "{{names}} already have it or a newer one.").count(had.len())).names("names", &had));
     }
     if !other.is_empty() {
-        parts.push(format!("{} {} a different version of the map, so {} left as it was.", names(&other), if other.len() == 1 { "has" } else { "have" }, if other.len() == 1 { "it was" } else { "they were" }));
+        parts.push(Said::new(crate::i18n::Msg::plural("navs.serversOtherMap", "{{names}} has a different version of the map, so it was left as it was.", "{{names}} have a different version of the map, so they were left as it was.").count(other.len())).names("names", &other));
     }
     if !failed.is_empty() {
-        parts.push(format!("Couldn't reach {}. It goes up with the next sync.", names(&failed)));
+        parts.push(Said::new(crate::i18n::Msg::plural("navs.serversUnreachable", "Couldn't reach {{names}}. It goes up with the next sync.", "Couldn't reach {{names}}. It goes up with the next sync.").count(failed.len())).names("names", &failed));
     }
     if !waiting.is_empty() {
-        parts.push(format!("{} {} playing {map} right now, so {} it at the next map change.", names(&waiting), if waiting.len() == 1 { "is" } else { "are" }, if waiting.len() == 1 { "it gets" } else { "they get" }));
+        parts.push(Said::new(crate::i18n::Msg::plural("navs.serversPlaying", "{{names}} is playing {{map}} right now, so it gets it at the next map change.", "{{names}} are playing {{map}} right now, so they get it at the next map change.").count(waiting.len()).arg("map", map)).names("names", &waiting));
     }
-    Ok(json!({"ok": true, "sent": sent.len(), "message": parts.join(" ")}))
+    let mut v = json!({"ok": true, "sent": sent.len(), "message": parts.iter().map(|s| s.msg.en()).collect::<Vec<_>>().join(" ")});
+    put_said(&mut v, "lines", &parts);
+    Ok(v)
 }
 
 // ---- teaching bots maps -------------------------------------------------------------------
@@ -611,23 +687,28 @@ fn has_nav(hl: &Path, name: &str) -> bool {
 
 /// What a run did, in a sentence or two.
 pub fn summary(learned: &[String], failed: &[(String, String)], skipped: &[(String, String)], stopped: bool, asked: usize) -> String {
+    summary_lines(learned, failed, skipped, stopped, asked).iter().map(|s| s.msg.en()).collect::<Vec<_>>().join(" ")
+}
+
+/// summary's sentences, each a whole message (the panel shows them translated: put_list)
+pub(crate) fn summary_lines(learned: &[String], failed: &[(String, String)], skipped: &[(String, String)], stopped: bool, asked: usize) -> Vec<Said> {
     let mut parts = Vec::new();
     if stopped {
-        parts.push(crate::i18n::Msg::plural("navs.stoppedBotsLearnedMaps", "Stopped. Bots learned {{learned}} of {{count}} map.", "Stopped. Bots learned {{learned}} of {{count}} maps.").count(asked).arg("learned", &learned.len()).en());
+        parts.push(Said::new(crate::i18n::Msg::plural("navs.stoppedBotsLearnedMaps", "Stopped. Bots learned {{learned}} of {{count}} map.", "Stopped. Bots learned {{learned}} of {{count}} maps.").count(asked).arg("learned", &learned.len())));
     } else if !learned.is_empty() {
-        parts.push(format!("Bots learned {}. Servers get {} with the next sync.", names(learned), if learned.len() == 1 { "it" } else { "them" }));
+        parts.push(Said::new(crate::i18n::Msg::plural("navs.learned", "Bots learned {{names}}. Servers get it with the next sync.", "Bots learned {{names}}. Servers get them with the next sync.").count(learned.len())).names("names", learned));
     }
     for (m, why) in failed.iter().take(3) {
-        parts.push(format!("Couldn't learn {m}: {why}"));
+        parts.push(Said::new(crate::i18n::Msg::new("navs.couldntLearn", "Couldn't learn {{map}}: {{text}}").arg("map", m).arg("text", why)));
     }
     if failed.len() > 3 {
-        parts.push(format!("{} more couldn't be learned.", failed.len() - 3));
+        parts.push(Said::new(crate::i18n::Msg::plural("navs.moreNotLearned", "{{count}} more couldn't be learned.", "{{count}} more couldn't be learned.").count(failed.len() - 3)));
     }
     let known: Vec<String> = skipped.iter().filter(|(_, w)| w == KNOWN).map(|(m, _)| m.clone()).collect();
     if !known.is_empty() {
-        parts.push(format!("Skipped {}: bots know {} already.", names(&known), if known.len() == 1 { "it" } else { "them" }));
+        parts.push(Said::new(crate::i18n::Msg::plural("navs.skippedKnown", "Skipped {{names}}: bots know it already.", "Skipped {{names}}: bots know them already.").count(known.len())).names("names", &known));
     }
-    parts.join(" ")
+    parts
 }
 
 const KNOWN: &str = "known";
@@ -654,15 +735,15 @@ pub fn start_learning(client: Install, maps: Vec<String>, relearn: bool) -> Resu
     }
     if todo.is_empty() {
         return Err(if skipped.iter().any(|(_, w)| w == KNOWN) {
-            "Bots know these maps already. Turn on Re-learn to teach them again.".into()
+            crate::i18n::Msg::new("navs.allKnown", "Bots know these maps already. Turn on Re-learn to teach them again.").en()
         } else {
-            "Pick maps that are on this computer.".into()
+            crate::i18n::Msg::new("navs.pickLocalMaps", "Pick maps that are on this computer.").en()
         });
     }
     let n = todo.len();
-    let mut steps = vec![setup::server_step(&todo[0].game, "nav-prep", "Getting a hidden server ready", 1.0)];
+    let mut steps = vec![setup::server_step(&todo[0].game, "nav-prep", crate::i18n::Msg::new("navs.step.prep", "Getting a hidden server ready").en(), 1.0)];
     for (i, m) in todo.iter().enumerate() {
-        steps.push(setup::server_step(&m.game, &format!("nav-{i}"), format!("Learning {} ({} of {n})", m.name, i + 1), 4.0));
+        steps.push(setup::server_step(&m.game, &format!("nav-{i}"), crate::i18n::Msg::new("navs.step.learning", "Learning {{map}} ({{n}} of {{total}})").arg("map", &m.name).arg("n", i + 1).arg("total", n).en(), 4.0));
     }
     let mut learner = LocalLearner::new(client)?;
     STOP.store(false, Ordering::SeqCst);
@@ -707,8 +788,11 @@ pub fn start_learning(client: Install, maps: Vec<String>, relearn: bool) -> Resu
             }
         }
         learner.finish();
-        let text = summary(&learned, &failed, &skipped, stopped, n);
-        *RESULT.lock().unwrap_or_else(|e| e.into_inner()) = Some(json!({"learned": learned, "failed": failed.len(), "stopped": stopped, "message": text}));
+        let lines = summary_lines(&learned, &failed, &skipped, stopped, n);
+        let text = lines.iter().map(|s| s.msg.en()).collect::<Vec<_>>().join(" ");
+        let mut result = json!({"learned": learned, "failed": failed.len(), "stopped": stopped, "message": text});
+        put_said(&mut result, "lines", &lines);
+        *RESULT.lock().unwrap_or_else(|e| e.into_inner()) = Some(result);
         if !learned.is_empty() {
             // servers on other machines look for the new files soon (once they've settled)
             for e in servers::load().into_iter().filter(|e| e.remote.is_some()) {
@@ -738,7 +822,7 @@ pub fn learn_result() -> Option<Value> {
 /// the other game folder too when that one is being learned again (the game would find
 /// that one first otherwise). Nothing is deleted.
 pub(crate) fn install_nav(hl: &Path, m: &LocalMap, nav: &Path, relearn: bool) -> Result<(), String> {
-    let modified = std::fs::metadata(nav).and_then(|x| x.modified()).map_err(|e| format!("the saved file couldn't be read ({e})."))?;
+    let modified = std::fs::metadata(nav).and_then(|x| x.modified()).map_err(|e| crate::i18n::Msg::new("navs.why.savedUnreadable", "the saved file couldn't be read ({{reason}}).").arg("reason", &e).en())?;
     let mut dests = vec![m.bsp.with_file_name(format!("{}.nav", m.name))];
     if relearn {
         for g in GAMES.iter().filter(|g| **g != m.game) {
@@ -757,7 +841,7 @@ pub(crate) fn install_nav(hl: &Path, m: &LocalMap, nav: &Path, relearn: bool) ->
         if let (Some(game_dir), Some(name)) = (d.parent().and_then(Path::parent), d.file_name()) {
             crate::setup::record::note_original(game_dir, &format!("maps/{}", name.to_string_lossy()));
         }
-        place(nav, &d, modified).map_err(|e| format!("the file couldn't be saved in the game's maps folder ({e})."))?;
+        place(nav, &d, modified).map_err(|e| crate::i18n::Msg::new("navs.why.notSaved", "the file couldn't be saved in the game's maps folder ({{reason}}).").arg("reason", &e).en())?;
     }
     Ok(())
 }
@@ -779,15 +863,15 @@ pub fn read_log(text: &str, map: &str) -> LogSays {
         return LogSays::Saved;
     }
     if lower.contains("start position invalid") {
-        return LogSays::Failed("bots couldn't find a place to start on it.".into());
+        return LogSays::Failed(crate::i18n::Msg::new("navs.why.noStart", "bots couldn't find a place to start on it.").en());
     }
     // Parity A (QA4-F F8): a fatal error ("FATAL ERROR (shutting down): Unable to initialize
     // Steam."): under CrossOver the server then sits there with its error and never ends
     if let Some(l) = text.lines().find(|l| l.contains("FATAL ERROR")) {
-        return LogSays::Failed(format!("the hidden server stopped with an error ({}).", l.trim().chars().take(120).collect::<String>()));
+        return LogSays::Failed(crate::i18n::Msg::new("navs.why.fatal", "the hidden server stopped with an error ({{line}}).").arg("line", l.trim().chars().take(120).collect::<String>()).en());
     }
     if let Some(l) = text.lines().find(|l| l.contains("Host_Error") || l.to_lowercase().contains("couldn't spawn server")) {
-        return LogSays::Failed(format!("the server couldn't load it ({}).", l.trim().chars().take(120).collect::<String>()));
+        return LogSays::Failed(crate::i18n::Msg::new("navs.why.hostError", "the server couldn't load it ({{line}}).").arg("line", l.trim().chars().take(120).collect::<String>()).en());
     }
     LogSays::Nothing
 }
@@ -990,9 +1074,9 @@ pub(crate) fn bring_bots(game: &Path, gdir: &Path) -> Result<(), String> {
     let found = std::iter::once(game.to_path_buf()).chain(siblings).find(|d| has_brain(d));
     let Some(src_game) = found else {
         return Err(if game.join(dll_rel).is_file() {
-            "Your game has a different server DLL than Loner-Strike's bot brain, so bots can't learn maps with it. Open Mods and click Repair, then try again.".into()
+            crate::i18n::Msg::new("navs.otherBrain", "Your game has a different server DLL than Loner-Strike's bot brain, so bots can't learn maps with it. Open Mods and click Repair, then try again.").en()
         } else {
-            "Your game's bot brain isn't installed. Open Mods and click Repair, then try again.".into()
+            crate::i18n::Msg::new("navs.noBrain", "Your game's bot brain isn't installed. Open Mods and click Repair, then try again.").en()
         });
     };
     let bytes = std::fs::read(src_game.join(dll_rel)).map_err(|e| crate::i18n::Msg::new("navs.botBrainCouldntRead", "The bot brain couldn't be read ({{reason}}).").arg("reason", &e).en())?;
@@ -1058,12 +1142,12 @@ impl Learner for LocalLearner {
     fn prepare(&mut self, job: &Job, games: &[String]) -> Result<(), String> {
         for g in games {
             if !(servers::hlds_in(&self.base).is_file() && self.base.join(g).join("liblist.gam").is_file()) {
-                job.detail("Downloading the server from Valve (the first time only, about 1 GB)");
+                job.detail(&crate::i18n::Msg::new("navs.detail.download", "Downloading the server from Valve (the first time only, about 1 GB)").en());
                 servers::ensure_steamcmd(job)?;
                 servers::download_hlds(job, &self.base, g)?;
             }
         }
-        job.detail("Copying the server's files");
+        job.detail(&crate::i18n::Msg::new("navs.detail.copying", "Copying the server's files").en());
         std::fs::create_dir_all(&self.dir).map_err(|e| crate::i18n::Msg::new("navs.couldntMakeTheHiddenServers", "Couldn't make the hidden server's folder ({{reason}}).").arg("reason", &e).en())?;
         let _ = std::fs::write(self.dir.join(".loner-strike-learner"), "bots learn maps here");
         servers::copy_tree(&self.base, &self.dir, false, &|rel: &Path| rel.components().next().is_some_and(|c| c.as_os_str() != "steamapps"))?;
@@ -1073,7 +1157,7 @@ impl Learner for LocalLearner {
             // the bots learn with Loner-Strike's brain on both (its ReGameDLL and bot files), so
             // what they learn is what our bots use (Parity A: CZ was learned by Valve's bots)
             if !has_brain(&gdir) {
-                job.detail("Bringing the bots in from your game");
+                job.detail(&crate::i18n::Msg::new("navs.detail.bots", "Bringing the bots in from your game").en());
                 bring_bots(&self.client.hl.join(g), &gdir)?;
             }
             if !has_bot_profile(&gdir) {
@@ -1092,17 +1176,17 @@ impl Learner for LocalLearner {
         let fail = |e: String| Missed::Failed(e);
         let maps = self.dir.join(&m.game).join("maps");
         std::fs::create_dir_all(&maps).map_err(|e| fail(e.to_string()))?;
-        job.detail("Loading the map");
+        job.detail(&crate::i18n::Msg::new("navs.detail.loading", "Loading the map").en());
         let bsp = maps.join(format!("{}.bsp", m.name));
         let stock = self.base.join(&m.game).join("maps").join(format!("{}.bsp", m.name)).is_file();
         // this computer's own version, so the nav matches the map players have
-        std::fs::copy(&m.bsp, &bsp).map_err(|e| fail(format!("the map couldn't be copied ({e}).")))?;
+        std::fs::copy(&m.bsp, &bsp).map_err(|e| fail(crate::i18n::Msg::new("navs.why.mapNotCopied", "the map couldn't be copied ({{reason}}).").arg("reason", &e).en()))?;
         self.copy_resources(m);
         // the hidden server's own folder: an old nav there (Condition Zero ships some) goes
         let nav = maps.join(format!("{}.nav", m.name));
         while let Some(p) = find_file(&maps, &m.name, "nav") {
             if std::fs::remove_file(&p).is_err() {
-                return Err(fail("an old file in the hidden server's folder couldn't be cleared.".into()));
+                return Err(fail(crate::i18n::Msg::new("navs.why.oldFile", "an old file in the hidden server's folder couldn't be cleared.").en()));
             }
         }
         let port = free_port().map_err(fail)?;
@@ -1191,10 +1275,10 @@ impl Learner for LocalLearner {
             // (the walk has its limit; an analysis that keeps moving is never cut off - it only shows how far it is)
             match analysis {
                 Some((_, moved)) if moved.elapsed() > ANALYSIS_QUIET_AT_MOST => {
-                    break Err(fail("the nav analysis stopped moving (no progress in an hour).".into()));
+                    break Err(fail(crate::i18n::Msg::new("navs.why.analysisStuck", "the nav analysis stopped moving (no progress in an hour).").en()));
                 }
                 None if started.elapsed() > LEARN_LIMIT => {
-                    break Err(fail("it took longer than 45 minutes.".into()));
+                    break Err(fail(crate::i18n::Msg::new("navs.why.tooLong", "it took longer than 45 minutes.").en()));
                 }
                 _ => {}
             }
@@ -1211,9 +1295,9 @@ impl Learner for LocalLearner {
             }
             let mins = started.elapsed().as_secs() / 60;
             job.detail(&match analysis {
-                Some(((step, pct), _)) => format!("Analyzing the nav: step {step} of 2, {pct}% ({mins} min so far)"),
-                None if mins == 0 => "A bot is walking the map".to_string(),
-                None => format!("A bot is walking the map ({mins} min so far)"),
+                Some(((step, pct), _)) => crate::i18n::Msg::new("navs.detail.analyzing", "Analyzing the nav: step {{step}} of 2, {{pct}}% ({{mins}} min so far)").arg("step", step).arg("pct", pct).arg("mins", mins).en(),
+                None if mins == 0 => crate::i18n::Msg::new("navs.detail.walking", "A bot is walking the map").en(),
+                None => crate::i18n::Msg::new("navs.detail.walkingFor", "A bot is walking the map ({{mins}} min so far)").arg("mins", mins).en(),
             });
         };
         // asked to quit, then ended if it hasn't

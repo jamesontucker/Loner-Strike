@@ -15,11 +15,35 @@ pub fn clean_version(v: Option<&str>) -> Option<&str> {
 /// The message for a file a newer Loner-Strike made: what it is, and the version to update to (the
 /// one that saved it, when the file says).
 pub fn newer(what: &str, saved_by: Option<&str>) -> String {
-    match clean_version(saved_by) {
-        Some(v) => format!("This {what} was made by Loner-Strike {v}, which is newer than this app ({APP_VERSION}). Update Loner-Strike to {v} or newer to open it."),
-        None => format!("This {what} was made by a newer Loner-Strike than this one ({APP_VERSION}). Update Loner-Strike to the newest version to open it."),
-    }
+    use crate::i18n::Msg;
+    let v = clean_version(saved_by);
+    // (each kind of file a whole message)
+    let m = match (what, v) {
+        ("community list", Some(_)) => Msg::new("compat.newer.communityList", "This community list was made by Loner-Strike {{version}}, which is newer than this app ({{app}}). Update Loner-Strike to {{version}} or newer to open it."),
+        ("community list", None) => Msg::new("compat.newerUnknown.communityList", "This community list was made by a newer Loner-Strike than this one ({{app}}). Update Loner-Strike to the newest version to open it."),
+        ("creature pack", Some(_)) => Msg::new("compat.newer.creaturePack", "This creature pack was made by Loner-Strike {{version}}, which is newer than this app ({{app}}). Update Loner-Strike to {{version}} or newer to open it."),
+        ("creature pack", None) => Msg::new("compat.newerUnknown.creaturePack", "This creature pack was made by a newer Loner-Strike than this one ({{app}}). Update Loner-Strike to the newest version to open it."),
+        ("map kit", Some(_)) => Msg::new("compat.newer.mapKit", "This map kit was made by Loner-Strike {{version}}, which is newer than this app ({{app}}). Update Loner-Strike to {{version}} or newer to open it."),
+        ("map kit", None) => Msg::new("compat.newerUnknown.mapKit", "This map kit was made by a newer Loner-Strike than this one ({{app}}). Update Loner-Strike to the newest version to open it."),
+        ("map project", Some(_)) => Msg::new("compat.newer.mapProject", "This map project was made by Loner-Strike {{version}}, which is newer than this app ({{app}}). Update Loner-Strike to {{version}} or newer to open it."),
+        ("map project", None) => Msg::new("compat.newerUnknown.mapProject", "This map project was made by a newer Loner-Strike than this one ({{app}}). Update Loner-Strike to the newest version to open it."),
+        ("mode map kit", Some(_)) => Msg::new("compat.newer.modeMapKit", "This mode map kit was made by Loner-Strike {{version}}, which is newer than this app ({{app}}). Update Loner-Strike to {{version}} or newer to open it."),
+        ("mode map kit", None) => Msg::new("compat.newerUnknown.modeMapKit", "This mode map kit was made by a newer Loner-Strike than this one ({{app}}). Update Loner-Strike to the newest version to open it."),
+        ("prefab", Some(_)) => Msg::new("compat.newer.prefab", "This prefab was made by Loner-Strike {{version}}, which is newer than this app ({{app}}). Update Loner-Strike to {{version}} or newer to open it."),
+        ("prefab", None) => Msg::new("compat.newerUnknown.prefab", "This prefab was made by a newer Loner-Strike than this one ({{app}}). Update Loner-Strike to the newest version to open it."),
+        (_, Some(v)) => return format!("This {what} was made by Loner-Strike {v}, which is newer than this app ({APP_VERSION}). Update Loner-Strike to {v} or newer to open it."),
+        (_, None) => return format!("This {what} was made by a newer Loner-Strike than this one ({APP_VERSION}). Update Loner-Strike to the newest version to open it."),
+    };
+    m.arg("version", v.unwrap_or_default()).arg("app", APP_VERSION).en()
 }
+
+/// The community list's, as Community says them ("to see it": tools/community.rs), as templates
+/// the reply middleware recognizes (i18n::annotate)
+#[allow(dead_code)]
+const SEE_TEXTS: [crate::i18n::Msg; 2] = [
+    crate::i18n::Msg::new("compat.newerSee.communityList", "This community list was made by Loner-Strike {{version}}, which is newer than this app ({{app}}). Update Loner-Strike to {{version}} or newer to see it."),
+    crate::i18n::Msg::new("compat.newerUnknownSee.communityList", "This community list was made by a newer Loner-Strike than this one ({{app}}). Update Loner-Strike to the newest version to see it."),
+];
 
 #[cfg(test)]
 mod tests {

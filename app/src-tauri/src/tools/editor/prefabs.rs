@@ -35,11 +35,17 @@ fn now_secs() -> u64 {
 }
 
 fn card(id: &str, m: &PrefabMeta, builtin: bool) -> Value {
-    json!({
+    let mut v = json!({
         "id": id, "uid": m.uid, "name": m.name, "tags": m.tags, "author": m.author, "description": m.description, "builtin": builtin,
         "brushes": m.brushes, "entities": m.entities, "size": m.size, "textures": m.textures, "wads": m.wads, "created": m.created,
         "thumb": format!("/api/tools/editor/prefab/{}/thumb.png", id.replace(':', "~")),
-    })
+    });
+    // a built-in one's name and description with their keys (the panel shows them translated)
+    if let Some((n, d)) = id.strip_prefix(BUILTIN).and_then(prefab::builtin_text) {
+        n.put(&mut v, "name");
+        d.put(&mut v, "description");
+    }
+    v
 }
 
 /// The player's own prefabs: (id without the "mine:" prefix, details), newest first.
@@ -118,7 +124,7 @@ fn write_file(path: &Path, bytes: &[u8]) -> Result<(), String> {
     let tmp = path.with_extension("part");
     std::fs::write(&tmp, bytes).and_then(|_| std::fs::rename(&tmp, path)).map_err(|e| {
         let _ = std::fs::remove_file(&tmp);
-        format!("Couldn't save the prefab ({e}).")
+        crate::i18n::Msg::new("tools.editor.prefabs.couldntSave", "Couldn't save the prefab ({{reason}}).").arg("reason", e).en()
     })
 }
 
@@ -211,7 +217,7 @@ fn pending_target(lib: &Path, uid: &str) -> Result<(String, PrefabMeta), String>
     let origin: prefab::Origin = serde_json::from_value(t["origin"].clone()).map_err(|_| crate::i18n::Msg::new("tools.editor.prefabs.thatUpdateCantBeChecked", "That update can't be checked.").en())?;
     let (own, old) = mine(lib).into_iter().find(|(_, m)| m.uid == uid).ok_or_else(|| crate::i18n::Msg::new("tools.editor.prefabs.prefabUpdatesIsntYour", "The prefab it updates isn't in your library any more.").en())?;
     if own != id || !prefab::same_source(&old, &origin) {
-        return Err(format!("“{}” isn't the prefab this update was for any more, so it wasn't changed.", old.name));
+        return Err(crate::i18n::Msg::new("tools.editor.prefabs.notThatPrefab", "“{{name}}” isn't the prefab this update was for any more, so it wasn't changed.").arg("name", &old.name).en());
     }
     Ok((own, old))
 }
@@ -368,7 +374,7 @@ pub fn install_dir(lib: &Path, src: &Path, author_hint: &str, origin: &prefab::O
                         continue;
                     }
                     meta.uid = crate::editor::doc::new_uid();
-                    got.copies.push(format!("“{}” was added as a copy: it has the same id as your “{}” but comes from somewhere else, so yours wasn't changed.", meta.name, old.name));
+                    got.copies.push(crate::i18n::Msg::new("tools.editor.prefabs.addedAsCopy", "“{{name}}” was added as a copy: it has the same id as your “{{yours}}” but comes from somewhere else, so yours wasn't changed.").arg("name", &meta.name).arg("yours", &old.name).en());
                 }
                 let id = save(lib, &frag, &meta, png.as_deref())?;
                 got.prefabs.push(meta.name.clone());
@@ -430,10 +436,10 @@ fn install_other(lib: &Path, p: &Path, author_hint: &str, origin: &prefab::Origi
                 let (fixed, dropped) = (bent.fixed, bent.dropped - bent.cut_short);
                 cut_short += bent.cut_short;
                 if fixed > 0 {
-                    got.notes.push(format!("{}: {fixed} invalid solid{} triangulated into valid brushes.", meta.name, if fixed == 1 { "" } else { "s" }));
+                    got.notes.push(crate::i18n::Msg::plural("tools.editor.prefabs.solidsTriangulated", "{{name}}: {{count}} invalid solid triangulated into valid brushes.", "{{name}}: {{count}} invalid solids triangulated into valid brushes.").count(fixed).arg("name", &meta.name).en());
                 }
                 if dropped > 0 {
-                    got.notes.push(format!("{}: {dropped} invalid solid{} couldn't be split into valid brushes and {} left out.", meta.name, if dropped == 1 { "" } else { "s" }, if dropped == 1 { "was" } else { "were" }));
+                    got.notes.push(crate::i18n::Msg::plural("tools.editor.prefabs.solidsDropped", "{{name}}: {{count}} invalid solid couldn't be split into valid brushes and was left out.", "{{name}}: {{count}} invalid solids couldn't be split into valid brushes and were left out.").count(dropped).arg("name", &meta.name).en());
                 }
                 if !tag.is_empty() {
                     meta.tags = prefab::clean_tags(&[tag.clone()]);
@@ -614,7 +620,7 @@ fn install_file(lib: &Path, work: &Path, file: &Path, game_dir: Option<&Path>) -
         }
         let got = install_dir(lib, &src, "", &prefab::Origin::file(file))?;
         let wads = game_dir.map(|g| install_wads(&got.wads, g)).unwrap_or_default();
-        Ok(json!({"ok": true, "prefabs": got.prefabs, "ids": got.ids, "wads": wads, "skipped": got.skipped, "waiting": got.waiting, "copies": got.copies, "notes": got.notes, "pending": pending(lib)}))
+        Ok(with_copy_keys(json!({"ok": true, "prefabs": got.prefabs, "ids": got.ids, "wads": wads, "skipped": got.skipped, "waiting": got.waiting, "copies": got.copies, "notes": got.notes, "pending": pending(lib)})))
     })();
     let _ = std::fs::remove_dir_all(&tmp);
     res
@@ -845,7 +851,19 @@ pub fn install_download(src: &Path, author: &str, game_dir: Option<&Path>, origi
     let lib = lib_dir(&crate::sys::app_dir().join("editor"));
     let got = install_dir(&lib, src, author, origin)?;
     let wads = game_dir.map(|g| install_wads(&got.wads, g)).unwrap_or_default();
-    Ok(json!({"prefabs": got.prefabs, "ids": got.ids, "wads": wads, "skipped": got.skipped, "waiting": got.waiting, "copies": got.copies}))
+    Ok(with_copy_keys(json!({"prefabs": got.prefabs, "ids": got.ids, "wads": wads, "skipped": got.skipped, "waiting": got.waiting, "copies": got.copies})))
+}
+
+/// `copies` with their messages' keys beside them (copies_keys / copies_args, as i18n::annotate
+/// adds them to `notes`), so the panel shows them translated.
+fn with_copy_keys(mut v: Value) -> Value {
+    let found: Vec<(Value, Value)> = v["copies"]
+        .as_array()
+        .map(|a| a.iter().map(|x| x.as_str().and_then(crate::i18n::key_of).map_or((Value::Null, Value::Null), |(k, args)| (json!(k), args))).collect())
+        .unwrap_or_default();
+    v["copies_keys"] = Value::Array(found.iter().map(|f| f.0.clone()).collect());
+    v["copies_args"] = Value::Array(found.into_iter().map(|f| f.1).collect());
+    v
 }
 
 #[cfg(test)]

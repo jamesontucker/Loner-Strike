@@ -598,17 +598,17 @@ pub fn mode_clash(game_dir: &Path, graphs: &Path, lib: &[Installed], id: &str, m
         return None;
     }
     if lib.iter().any(|i| i.kind == Kind::Mode && i.mode == id) {
-        return Some(format!("Another community mode already uses the id \"{id}\". Remove it first."));
+        return Some(crate::i18n::Msg::new("tools.communitylib.idTakenCommunity", "Another community mode already uses the id \"{{id}}\". Remove it first.").arg("id", id).en());
     }
     if graphs.join(format!("{id}.graph.json")).is_file() {
-        return Some(format!("One of your own Game Mode Studio modes is called \"{id}\". Rename yours (or remove it) first."));
+        return Some(crate::i18n::Msg::new("tools.communitylib.idTakenStudio", "One of your own Game Mode Studio modes is called \"{{id}}\". Rename yours (or remove it) first.").arg("id", id).en());
     }
     let modes = crate::extras::parse_modes(&crate::sys::read_game_text(&game_dir.join("addons/amxmodx/configs/gamemodes/modes.ini")).unwrap_or_default());
     if modes.iter().any(|(m, _)| m == id) {
-        return Some(format!("Your game already has a mode called \"{id}\"."));
+        return Some(crate::i18n::Msg::new("tools.communitylib.idTakenGame", "Your game already has a mode called \"{{id}}\".").arg("id", id).en());
     }
     if super::studio::weapon_logic_line(game_dir, &super::studio::gen::plugin_name(id)).is_some() {
-        return Some(format!("A custom weapon's logic already uses the id \"{id}\"."));
+        return Some(crate::i18n::Msg::new("tools.communitylib.idTakenLogic", "A custom weapon's logic already uses the id \"{{id}}\".").arg("id", id).en());
     }
     None
 }
@@ -620,7 +620,7 @@ pub fn uid_clash(game_dir: &Path, lib: &[Installed], g: &super::studio::graph::G
     if at == g.mode.id || lib.iter().any(|i| i.kind == Kind::Mode && i.mode == at && i.model == model && i.gb == gb) {
         return None;
     }
-    Some(format!("It says it's the same mode as \"{at}\", which your game already has from somewhere else. Remove that one first if you want this one."))
+    Some(crate::i18n::Msg::new("tools.communitylib.uidClash", "It says it's the same mode as \"{{id}}\", which your game already has from somewhere else. Remove that one first if you want this one.").arg("id", &at).en())
 }
 
 /// Everything a mode's package brings, in order, as block `key`: its creatures, its custom weapons
@@ -714,22 +714,32 @@ pub fn install_mode(st: &Shared, src: &Path, mut it: Installed) -> Result<Value,
     let mut v = json!({"ok": true, "kind": "mode", "mode": g.mode.id, "name": g.mode.name});
     if !weapons.is_empty() {
         v["weapons"] = json!(weapons);
-        v["message"] = json!(format!("Installed, with its custom weapons {}.", weapons.join(", ")));
+        v["message"] = json!(crate::i18n::Msg::new("tools.communitylib.installedWeapons", "Installed, with its custom weapons {{names}}.").arg("names", weapons.join(", ")).en());
     }
     if !missing.is_empty() {
         v["missingWeapons"] = json!(missing);
-        v["message"] = json!(format!("Installed. It uses custom weapons this game doesn't have: {}. Get them from Community (Weapon Studio's kind) for the mode to offer them.", missing.join(", ")));
+        v["message"] = json!(crate::i18n::Msg::new("tools.communitylib.installedMissingWeapons", "Installed. It uses custom weapons this game doesn't have: {{names}}. Get them from Community (Weapon Studio's kind) for the mode to offer them.").arg("names", missing.join(", ")).en());
     }
     // its classes: the ones it brought, and the ones this game still doesn't have (said, not hidden)
     if !classes.is_empty() {
         v["classes"] = json!(classes);
-        let m = format!("{} Brings the classes {}.", v["message"].as_str().unwrap_or("Installed."), classes.join(", "));
+        let m = match v["message"].as_str() {
+            Some(t) => crate::i18n::Msg::new("tools.communitylib.bringsClasses", "{{text}} Brings the classes {{names}}.").arg("text", t),
+            None => crate::i18n::Msg::new("tools.communitylib.installedClasses", "Installed. Brings the classes {{names}}."),
+        }
+        .arg("names", classes.join(", "))
+        .en();
         v["message"] = json!(m);
     }
     let cmissing = super::classkind::classes_missing(&game.dir, &super::classkind::classes_used(&g).into_iter().collect::<Vec<_>>());
     if !cmissing.is_empty() {
         v["missingClasses"] = json!(cmissing);
-        let m = format!("{} It uses classes this game doesn't have: {}. Get them from Community (Class Studio's kind) for the mode to offer them.", v["message"].as_str().unwrap_or("Installed."), cmissing.join(", "));
+        let m = match v["message"].as_str() {
+            Some(t) => crate::i18n::Msg::new("tools.communitylib.missingClasses", "{{text}} It uses classes this game doesn't have: {{names}}. Get them from Community (Class Studio's kind) for the mode to offer them.").arg("text", t),
+            None => crate::i18n::Msg::new("tools.communitylib.installedMissingClasses", "Installed. It uses classes this game doesn't have: {{names}}. Get them from Community (Class Studio's kind) for the mode to offer them."),
+        }
+        .arg("names", cmissing.join(", "))
+        .en();
         v["message"] = json!(m);
     }
     Ok(v)
@@ -768,7 +778,7 @@ pub fn remix(dir: &Path, graphs: &Path, game_dir: Option<&Path>, it: &Installed)
     }
     let src = dir.join(it.key()).join(format!("{}.graph.json", it.mode));
     // [Caps] the same 2 MB a graph may be when it's installed
-    let text = crate::caps::read_text(&src, "mode's graph", 2 << 20).map_err(|e| if e.contains("too big") { e } else { "This mode's graph isn't in the library any more. Install it again.".to_string() })?;
+    let text = crate::caps::read_text(&src, "mode's graph", 2 << 20).map_err(|e| if e.contains("too big") { e } else { crate::i18n::Msg::new("tools.communitylib.graphGone", "This mode's graph isn't in the library any more. Install it again.").en() })?;
     let mut raw: Value = serde_json::from_str(&text).map_err(|_| crate::i18n::Msg::new("tools.communitylib.modesGraphCouldntRead", "This mode's graph couldn't be read.").en())?;
     let g0 = super::studio::graph::parse(&text)?;
     let modes = game_dir.map(|d| crate::extras::parse_modes(&crate::sys::read_game_text(&d.join("addons/amxmodx/configs/gamemodes/modes.ini")).unwrap_or_default())).unwrap_or_default();
@@ -836,13 +846,13 @@ fn others_id(key: &str) -> String {
 /// plugins.ini/cfg and its modes.ini line in the server's folder.
 fn mode_to_server(st: &Shared, it: &Installed, server_game: &Path) -> Result<(), String> {
     let gp = lib_dir().join(it.key()).join(format!("{}.graph.json", it.mode));
-    let g = super::studio::graph::parse(&crate::caps::read_text(&gp, "mode's graph", 2 << 20).map_err(|e| if e.contains("too big") { e } else { format!("{}'s graph isn't in the library any more. Install it again.", it.name) })?)?; // [Caps]
+    let g = super::studio::graph::parse(&crate::caps::read_text(&gp, "mode's graph", 2 << 20).map_err(|e| if e.contains("too big") { e } else { crate::i18n::Msg::new("tools.communitylib.graphGoneNamed", "{{name}}'s graph isn't in the library any more. Install it again.").arg("name", &it.name).en() })?)?; // [Caps]
     if !g.mode.weapon.is_empty() {
         return Err(crate::i18n::Msg::new("tools.communitylib.modeIsWeaponLogic", "This graph is a weapon's logic, not a mode: it can only come with its weapon.").en());
     }
     let r = super::studio::compile(st, g.clone(), false)?;
     if r["ok"] != json!(true) {
-        return Err(format!("{} couldn't be built on this computer.", it.name));
+        return Err(crate::i18n::Msg::new("tools.communitylib.cantBuild", "{{name}} couldn't be built on this computer.").arg("name", &it.name).en());
     }
     let local = st.local_game().ok_or_else(|| crate::i18n::Msg::new("tools.studio.settings.setGameComputerFirst", "Set up the game on this computer first.").en())?;
     let plugin = super::studio::gen::plugin_name(&g.mode.id);
@@ -1233,7 +1243,7 @@ pub fn apply_update(st: &Shared, it: &Installed, file: i64) -> Result<Value, Str
             let mut w = it.clone();
             w.pending = file;
             save(&dir, &w)?;
-            return Ok(json!({"ok": true, "state": "waiting", "message": format!("{} is in use right now: the new version goes in at the next map change.", it.name)}));
+            return Ok(json!({"ok": true, "state": "waiting", "message": crate::i18n::Msg::new("tools.communitylib.inUseNextMap", "{{name}} is in use right now: the new version goes in at the next map change.").arg("name", &it.name).en()}));
         }
     }
     let records = game.as_ref().map(|g| g.store.records()).unwrap_or_default();
@@ -1298,7 +1308,7 @@ pub fn go_back(st: &Shared, it: &Installed) -> Result<Value, String> {
     let dir = lib_dir();
     let game = st.local_game();
     if game.as_ref().is_some_and(|g| in_use_here(g, it)) {
-        return Err(format!("{} is in use right now. Change the map (or mode) first.", it.name));
+        return Err(crate::i18n::Msg::new("tools.communitylib.inUse", "{{name}} is in use right now. Change the map (or mode) first.").arg("name", &it.name).en());
     }
     if prev_dir(&dir, &it.key()).join("meta.json").is_file() {
         remove_files(game.as_deref(), it)?;

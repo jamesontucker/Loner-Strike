@@ -170,14 +170,13 @@ pub fn all(c: &Class, others: &[Class]) -> Value {
     let mut compare = vec![stats(&stock)];
     compare.extend(others.iter().filter(|o| o.name != c.name).take(31).map(stats));
     let ehp_ratio = mine["ehp"].as_f64().unwrap_or(100.0) / 100.0;
-    let line = format!(
-        "{} runs {} with a knife (stock 250), takes {} damage from a rifle to go down (stock 100, {}×), jumps {} units (stock 45).",
-        if c.display.is_empty() { c.name.as_str() } else { c.display.as_str() },
-        fmt_num(mine["speedKnife"].as_f64().unwrap_or(0.0) as f32),
-        fmt_num(mine["ehp"].as_f64().unwrap_or(0.0) as f32),
-        fmt_num((ehp_ratio * 100.0).round() as f32 / 100.0),
-        fmt_num(mine["jumpHeight"].as_f64().unwrap_or(0.0) as f32),
-    );
+    let line = crate::i18n::Msg::new("tools.classes.viz.summary", "{{name}} runs {{speed}} with a knife (stock 250), takes {{damage}} damage from a rifle to go down (stock 100, {{ratio}}×), jumps {{jump}} units (stock 45).")
+        .arg("name", if c.display.is_empty() { c.name.as_str() } else { c.display.as_str() })
+        .arg("speed", fmt_num(mine["speedKnife"].as_f64().unwrap_or(0.0) as f32))
+        .arg("damage", fmt_num(mine["ehp"].as_f64().unwrap_or(0.0) as f32))
+        .arg("ratio", fmt_num((ehp_ratio * 100.0).round() as f32 / 100.0))
+        .arg("jump", fmt_num(mine["jumpHeight"].as_f64().unwrap_or(0.0) as f32))
+        .en();
     json!({"stats": mine, "compare": compare, "timeline": timeline(c, 60.0), "summary": line})
 }
 

@@ -5,7 +5,7 @@
 // Art: original CSS/SVG. Earned looks become Skin Studio skins (FLAGS.skinStudio: "Make the
 // skins", earnedSkins.ts), and the cabinet has a share card (FLAGS.share: trophy_cabinet).
 import { useState, type ReactNode } from "react";
-import { tr, useT } from "../../../i18n";
+import { serverText, tr, useT } from "../../../i18n";
 import { ShareButton } from "../../../share/ShareButton";
 import { card } from "../../../share/cards";
 import { crossGo } from "../../../hubs";
@@ -205,7 +205,7 @@ export default function Cabinet({ view, setView }: TabProps) {
     setDrawing(false);
     act({ do: "skins", made }, "more:skins", t(P("cab.making")), (r) => {
       const d = (r.did ?? {}) as { made?: number; deleted?: number; failed?: { error?: string }[] };
-      if (d.failed?.length) toast(t(P("cab.skinsSome"), { n: d.failed.length, why: String(d.failed[0].error ?? "") }), true);
+      if (d.failed?.length) toast(t(P("cab.skinsSome"), { n: d.failed.length, why: serverText(d.failed[0]) }), true);
       else toast(t(P("cab.skinsDone"), { n: d.made ?? 0 }));
     });
   };

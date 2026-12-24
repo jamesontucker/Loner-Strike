@@ -352,7 +352,7 @@ pub(crate) fn problems(g: &Graph, v: &View, p: &mut Vec<Problem>) {
                 class_text(s) == s.to_ascii_lowercase()
             };
             if !fine {
-                p.push(problem("error", &n.id, "A class's name is small letters, digits and _ (24 at most), as Class Studio names it (like medic)."));
+                p.push(problem("error", &n.id, &crate::i18n::Msg::new("studio.gen.className", "A class's name is small letters, digits and _ (24 at most), as Class Studio names it (like medic).").en()));
             }
         }
         if n.kind == "cls.set"
@@ -362,7 +362,7 @@ pub(crate) fn problems(g: &Graph, v: &View, p: &mut Vec<Problem>) {
                 .and_then(Value::as_str)
                 .is_none_or(|s| s.trim().is_empty())
         {
-            p.push(problem("warning", &n.id, "No class named: Set Class takes the player's class away. Name one (like medic) to give it."));
+            p.push(problem("warning", &n.id, &crate::i18n::Msg::new("studio.gen.noClassNamed", "No class named: Set Class takes the player's class away. Name one (like medic) to give it.").en()));
         }
     }
 }

@@ -62,6 +62,12 @@ pub mod extras; // 2.0: background pictures, portals (.prt), texture animation, 
 const INTERNAL: &str = "Loner-Strike hit an internal error in the map editor. Try again, and copy the diagnostics from Settings if it keeps happening.";
 const NO_DOC: &str = "No map is open in the editor. Start a new map or open one.";
 const NOT_UNDERSTOOD: &str = "That edit wasn't understood.";
+/// INTERNAL and NO_DOC as messages: an error reply with one gets its key (i18n::annotate).
+#[allow(dead_code)]
+const TEXTS: [crate::i18n::Msg; 2] = [
+    crate::i18n::Msg::new("tools.editor.internal", "Loner-Strike hit an internal error in the map editor. Try again, and copy the diagnostics from Settings if it keeps happening."),
+    crate::i18n::Msg::new("tools.editor.noDoc", "No map is open in the editor. Start a new map or open one."),
+];
 const MAX_FILE: u64 = 64 * 1024 * 1024;
 /// Removed-brush notes kept for `meshes?since`; older asks get everything again.
 const MAX_REMOVED: usize = 20_000;
@@ -228,7 +234,7 @@ impl Session {
     }
 
     fn state(&self) -> Value {
-        json!({
+        let mut v = json!({
             "docId": self.id,
             "revision": self.doc.revision,
             "name": self.name,
@@ -238,7 +244,11 @@ impl Session {
             "redo": self.history.redo_label(),
             // 2.0: view settings agents can change too (the page follows its seq)
             "view": {"animate": extras::view().animate, "toggled": extras::view().toggled, "portals": extras::view().portals, "seq": extras::view().seq},
-        })
+        });
+        // the steps' names translated (undo_key / undo_args, redo_key / redo_args)
+        history::put_label(&mut v, "undo", self.history.undo_label());
+        history::put_label(&mut v, "redo", self.history.redo_label());
+        v
     }
 }
 
@@ -604,7 +614,10 @@ fn checks_json(c: &CheckSnap, places: Option<&assets::Places>, opts: &checks::Op
     }
     // NPCs and interactables: a name, something to see (NPC-editor)
     issues.extend(npcs::issues(&c.doc));
-    json!({"docId": c.id, "revision": c.revision, "issues": issues, "stats": checks::stats(&c.doc), "texturesChecked": known.is_some()})
+    let mut v = json!({"docId": c.id, "revision": c.revision, "issues": issues, "stats": checks::stats(&c.doc), "texturesChecked": known.is_some()});
+    // the messages' keys (message, hint): a big map's list is more than the panel's middleware reads (i18n.rs)
+    crate::i18n::annotate(&mut v);
+    v
 }
 
 // ---- commands -------------------------------------------------------------------------
@@ -1344,7 +1357,7 @@ fn run_cmd(s: &mut Session, cmd: Cmd) -> Result<Value, String> {
             let ts = bids(&targets);
             need_brushes(d, &[BrushId(cutter)])?;
             let n = history::cmd_carve(d, h, BrushId(cutter), &ts)?;
-            note = Some(if n == 0 { "Nothing to carve: the brush doesn't overlap any others.".into() } else { crate::i18n::Msg::plural("tools.editor.carvedBrushes", "Carved {{count}} brush.", "Carved {{count}} brushes.").count(n).en() });
+            note = Some(if n == 0 { crate::i18n::Msg::new("tools.editor.nothingToCarve", "Nothing to carve: the brush doesn't overlap any others.").en() } else { crate::i18n::Msg::plural("tools.editor.carvedBrushes", "Carved {{count}} brush.", "Carved {{count}} brushes.").count(n).en() });
         }
         Cmd::Merge { brushes } => {
             let bs = bids(&brushes);
@@ -1354,7 +1367,7 @@ fn run_cmd(s: &mut Session, cmd: Cmd) -> Result<Value, String> {
             }
             let (_, exact) = history::cmd_merge(d, h, &bs)?;
             if !exact {
-                note = Some("These didn't form one convex shape: the result fills the gaps.".into());
+                note = Some(crate::i18n::Msg::new("tools.editor.mergeNotConvex", "These didn't form one convex shape: the result fills the gaps.").en());
             }
         }
         Cmd::Snap { brushes, grid } => {
@@ -1637,6 +1650,11 @@ fn run_cmd(s: &mut Session, cmd: Cmd) -> Result<Value, String> {
         }
     }
     let mut out = json!({"created": {"brushes": created.0, "entities": created.1}, "note": note});
+    // the note's key: with the changed brushes the reply can be more than the panel's middleware reads
+    if let Some((k, a)) = out["note"].as_str().and_then(crate::i18n::key_of) {
+        out["note_key"] = json!(k);
+        out["note_args"] = a;
+    }
     if let Some(t) = terrain_out {
         out["terrain"] = t;
     }
@@ -1787,7 +1805,7 @@ pub(crate) fn sprite_render_defaults(e: &mut crate::editor::doc::Entity) {
 pub fn code_page_note(cp: mapfile::CodePage, lost: &[char]) -> Option<String> {
     (!lost.is_empty()).then(|| {
         let shown: String = lost.iter().take(12).collect();
-        format!("Some text in the map has characters the game can't show ({shown}); they were written as ? ({}).", cp.name())
+        crate::i18n::Msg::new("tools.editor.codePageLost", "Some text in the map has characters the game can't show ({{chars}}); they were written as ? ({{codePage}}).").arg("chars", &shown).arg("codePage", cp.name()).en()
     })
 }
 
@@ -2149,7 +2167,10 @@ async fn undo_redo(ed: Ed, h: HeaderMap, redo: bool) -> Response {
         let label = if redo { s.history.redo(&mut s.doc) } else { s.history.undo(&mut s.doc) };
         s.track();
         let changes = if label.is_some() { changes_json(s, from).unwrap_or(Value::Null) } else { Value::Null };
-        Ok(json!({"label": label, "changed": label.is_some(), "docChanged": label.is_some(), "state": s.state(), "changes": changes}))
+        let mut out = json!({"changed": label.is_some(), "docChanged": label.is_some(), "state": s.state(), "changes": changes});
+        // (the step's name with its key: the page says "Undid <it>" translated)
+        history::put_label(&mut out, "label", label.as_deref());
+        Ok(out)
     })
     .await
 }
@@ -2190,7 +2211,7 @@ async fn open_with(st: Shared, ed: Ed, h: HeaderMap, kind: Pick) -> Response {
         if !project {
             let g = ed.lock();
             if let Some(n) = g.as_ref().and_then(|s| assets::note_for(&st, s)) {
-                state["notes"] = json!([n]);
+                state["notes"] = json!(n);
             }
         }
         Ok(state)

@@ -342,6 +342,18 @@ fn view(c: &Career, live: Option<Value>) -> Value {
         o.remove(archive::INDEX);
         o.remove(archive::TAIL);
     }
+    // (a night's note is one of the app's messages: its key beside it, so the page shows it
+    // translated; the reply is too big for the middleware's i18n::annotate)
+    // (get_mut, not [..]: indexing a null league would make one)
+    for path in ["/career/nights", "/career/league/fixtures"] {
+        let Some(ns) = out.pointer_mut(path).and_then(Value::as_array_mut) else { continue };
+        for n in ns.iter_mut() {
+            if let Some((k, a)) = n["note"].as_str().and_then(crate::i18n::key_of) {
+                n["note_key"] = json!(k);
+                n["note_args"] = a;
+            }
+        }
+    }
     // (the coach's words only in the language he speaks now: halftime.rs)
     halftime::hide_other_words(&mut out["career"]);
     out["archive"] = json!(archive::index(c));
@@ -3632,6 +3644,10 @@ async fn api_more(State(st): State<Shared>, UrlPath(id): UrlPath<String>, header
         match save::save_to(&save::dir(&c.id), &c) {
             Ok(()) => {
                 let mut v = view(&c, None);
+                // (what it did can carry messages, a look that couldn't be made: translated, as the
+                // whole reply is too big for the middleware)
+                let mut r = r;
+                crate::i18n::annotate(&mut r);
                 v["did"] = r;
                 ok(v)
             }

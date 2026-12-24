@@ -305,7 +305,7 @@ export function SprayMaker() {
       await imagesReady(doc);
       await fontsReady(doc);
       const u = await sendDrawn(design.name, toPng(doc));
-      if (u.error) return toast(u.error, true);
+      if (u.error) return toast(serverText(u), true);
       const r = await installSpray(choice, targets, lock);
       if (r.error || !r.ok) return toast(serverText(r) || tx("couldntInstallSpray"), true);
       const msg = r.message || tx("sprayInstalledPressT");

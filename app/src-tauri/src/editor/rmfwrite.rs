@@ -124,10 +124,10 @@ impl Text {
     fn notes(&self, out: &mut Vec<String>) {
         if !self.lost.is_empty() {
             let shown: String = self.lost.iter().take(12).collect();
-            out.push(format!("Some text has characters the {} code page can't hold ({shown}); they were written as ?.", self.cp.name()));
+            out.push(crate::i18n::Msg::new("editor.rmfwrite.codePageLost", "Some text has characters the {{codePage}} code page can't hold ({{chars}}); they were written as ?.").arg("codePage", self.cp.name()).arg("chars", &shown).en());
         }
         if self.cut > 0 {
-            out.push(format!("{} key{} or value{} longer than Hammer's 254 characters {} cut there.", self.cut, if self.cut == 1 { "" } else { "s" }, if self.cut == 1 { "" } else { "s" }, if self.cut == 1 { "was" } else { "were" }));
+            out.push(crate::i18n::Msg::plural("editor.rmfwrite.cut", "{{count}} key or value longer than Hammer's 254 characters was cut there.", "{{count}} keys or values longer than Hammer's 254 characters were cut there.").count(self.cut).en());
         }
     }
 }
@@ -348,7 +348,7 @@ pub fn write_rmf(doc: &MapDocument) -> Exported {
     w.i32(0);
     w.i32(0);
     if several > 0 {
-        notes.push(format!("Hammer keeps one visgroup per object: {several} thing{} in several {} in the first of them only.", if several == 1 { "" } else { "s" }, if several == 1 { "is" } else { "are" }));
+        notes.push(crate::i18n::Msg::plural("editor.rmfwrite.oneVisgroup", "Hammer keeps one visgroup per object: {{count}} thing in several is in the first of them only.", "Hammer keeps one visgroup per object: {{count}} things in several are in the first of them only.").count(several).en());
     }
     tx.notes(&mut notes);
     Exported { bytes: w.b, notes }

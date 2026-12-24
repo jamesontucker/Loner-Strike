@@ -321,7 +321,7 @@ function Row({ d, map, on, gameOpen, acts, onPick, onKey }: { d: Demo; map?: Map
               <Badge d={d} />
               {d.error ? <span className="dm-bad">{tx("cantRead")}</span> : <span className="dm-map">{d.map}</span>}
               {d.problem && !d.error && (
-                <span className="dm-bad" title={d.problem}>
+                <span className="dm-bad" title={serverText(d, "problem")}>
                   {tx("cutShort")}
                 </span>
               )}
@@ -337,7 +337,7 @@ function Row({ d, map, on, gameOpen, acts, onPick, onKey }: { d: Demo; map?: Map
       <td className="dm-c-size">{mb(d.size)}</td>
       <td className="dm-c-act">
         <span className="dm-row-acts">
-          <button type="button" className="dm-act" disabled={off || !!d.error || !!d.problem || !d.playable} aria-label={tx("watch", { name: d.name })} title={d.problem ? d.problem : !d.playable ? tx("renamePlainNameFirst") : gameOpen ? tx("watchGameOpen") : tx("watchAlt")} onClick={stop(() => acts.play(d))}>
+          <button type="button" className="dm-act" disabled={off || !!d.error || !!d.problem || !d.playable} aria-label={tx("watch", { name: d.name })} title={d.problem ? serverText(d, "problem") : !d.playable ? tx("renamePlainNameFirst") : gameOpen ? tx("watchGameOpen") : tx("watchAlt")} onClick={stop(() => acts.play(d))}>
             {mine === "play" ? <span className="spinner" /> : <Icon d={PLAY} />}
           </button>
           {!d.hltv && !d.byHltv && !d.error && (
@@ -444,7 +444,7 @@ function Details({ demo, map, gameOpen, acts, command, onClose }: { demo: Demo; 
         {(demo.error || demo.problem) && (
           <>
             <dt>{tx("problem")}</dt>
-            <dd className="dm-bad">{serverText(demo) || demo.problem}</dd>
+            <dd className="dm-bad">{serverText(demo) || serverText(demo, "problem")}</dd>
           </>
         )}
       </dl>
@@ -462,7 +462,7 @@ function Details({ demo, map, gameOpen, acts, command, onClose }: { demo: Demo; 
           </ul>
         </div>
       )}
-      {d?.problem && d.problem !== demo.problem && <p className="muted small-note">{d.problem}</p>}
+      {d?.problem && d.problem !== demo.problem && <p className="muted small-note">{serverText(d, "problem")}</p>}
 
       {!demo.error && !demo.problem && !d?.cutShort && <ClipBox demo={demo} gameOpen={gameOpen} folder={folder()} />}
 

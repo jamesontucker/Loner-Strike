@@ -250,16 +250,21 @@ pub fn tracks(game: &Path, owners: &HashMap<String, (String, String)>) -> Value 
                 }
                 let pack = owners.get(&pool_rel(id, false, &name).to_lowercase()).or_else(|| owners.get(&pool_rel(id, true, &name).to_lowercase()));
                 let problem = if name.contains(' ') {
-                    Some("The name has a space, so the game skips it. Remove it and add it again.")
+                    Some(crate::i18n::Msg::new("sounds.trackNameSpace", "The name has a space, so the game skips it. Remove it and add it again."))
                 } else if name.len() > MAX_NAME {
-                    Some("The name is too long for the game. Remove it and add it again.")
+                    Some(crate::i18n::Msg::new("sounds.trackNameLong", "The name is too long for the game. Remove it and add it again."))
                 } else {
                     None
                 };
-                list.push(json!({
+                let mut t = json!({
                     "name": name, "size": size, "on": !off, "kind": sound_kind(&name),
-                    "pack": pack.map(|p| p.1.clone()), "problem": problem,
-                }));
+                    "pack": pack.map(|p| p.1.clone()), "problem": null,
+                });
+                // (with its key: problem_key / problem_args)
+                if let Some(m) = &problem {
+                    m.put(&mut t, "problem");
+                }
+                list.push(t);
             }
         }
         pools.push(json!({"id": id, "label": label, "tracks": list, "on": on_count, "over": on_count > PER_FOLDER}));
@@ -300,7 +305,7 @@ pub fn add_tracks(game: &Path, pool: &str, files: &[PathBuf]) -> Result<(Vec<Str
     for f in files {
         let shown = f.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
         let Some(kind) = sound_kind(&shown) else {
-            notes.push(format!("{shown} isn't an mp3 or wav file."));
+            notes.push(crate::i18n::Msg::new("sounds.notSound", "{{file}} isn't an mp3 or wav file.").arg("file", &shown).en());
             continue;
         };
         let meta = match std::fs::metadata(f) {
@@ -311,15 +316,32 @@ pub fn add_tracks(game: &Path, pool: &str, files: &[PathBuf]) -> Result<(Vec<Str
             }
         };
         if meta.len() > MAX_TRACK {
-            notes.push(format!("{shown} is {}; tracks over {} aren't added (everyone downloads them when they join).", mb(meta.len()), mb(MAX_TRACK)));
+            notes.push(crate::i18n::Msg::new("sounds.trackTooBig", "{{file}} is {{size}}; tracks over {{max}} aren't added (everyone downloads them when they join).").arg("file", &shown).arg("size", mb(meta.len())).arg("max", mb(MAX_TRACK)).en());
             continue;
         }
         match check_sound(kind, &read_head(f)) {
+            // (each a whole sentence with the file's name)
             Err(why) => {
-                notes.push(format!("{shown} {why}."));
+                let m = match why.as_str() {
+                    "isn't an mp3 file" => crate::i18n::Msg::new("sounds.notMp3", "{{file}} isn't an mp3 file."),
+                    "isn't a wav file" => crate::i18n::Msg::new("sounds.notWav", "{{file}} isn't a wav file."),
+                    "isn't a wav file the game can read" => crate::i18n::Msg::new("sounds.wavUnreadable", "{{file}} isn't a wav file the game can read."),
+                    "is a compressed wav; the game only plays plain 8 or 16-bit wav (or use mp3)" => crate::i18n::Msg::new("sounds.wavCompressed", "{{file}} is a compressed wav; the game only plays plain 8 or 16-bit wav (or use mp3)."),
+                    _ => crate::i18n::Msg::new("sounds.notSound", "{{file}} isn't an mp3 or wav file."),
+                };
+                notes.push(m.arg("file", &shown).en());
                 continue;
             }
-            Ok(Some(warn)) => notes.push(format!("{shown} {warn}")),
+            // ("is a mono|stereo wav at N Hz; ...": check_sound's words)
+            Ok(Some(warn)) => {
+                let rate = warn.split(' ').nth(5).unwrap_or_default().to_string();
+                let m = if warn.starts_with("is a mono ") {
+                    crate::i18n::Msg::new("sounds.wavMonoRate", "{{file}} is a mono wav at {{rate}} Hz; the game plays mono 11025 or 22050 Hz wav best, so it may not play. mp3 is safer.")
+                } else {
+                    crate::i18n::Msg::new("sounds.wavStereo", "{{file}} is a stereo wav at {{rate}} Hz; the game plays mono 11025 or 22050 Hz wav best, so it may not play. mp3 is safer.")
+                };
+                notes.push(m.arg("file", &shown).arg("rate", rate).en())
+            }
             Ok(None) => {}
         }
         let stem = shown.rsplit_once('.').map(|(s, _)| s).unwrap_or(&shown);
@@ -327,7 +349,7 @@ pub fn add_tracks(game: &Path, pool: &str, files: &[PathBuf]) -> Result<(Vec<Str
         std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
         crate::content::replace_with(f, &dir.join(&name)).map_err(|e| crate::i18n::Msg::new("sounds.couldntCopy", "Couldn't copy {{file}} ({{reason}}).").arg("file", &shown).arg("reason", &e).en())?;
         if meta.len() > GOOD_TRACK {
-            notes.push(format!("{name} is {}. Under 1 MB a track keeps joining quick for friends.", mb(meta.len())));
+            notes.push(crate::i18n::Msg::new("sounds.trackBig", "{{file}} is {{size}}. Under 1 MB a track keeps joining quick for friends.").arg("file", &name).arg("size", mb(meta.len())).en());
         }
         added.push(name);
     }
@@ -655,7 +677,7 @@ fn job_update(f: impl FnOnce(&mut MusicJob)) {
 
 fn download(url: &str, out: &Path) -> Result<(), String> {
     use std::io::{Read, Write};
-    let net = || "Couldn't reach GameBanana. Check your internet connection.".to_string();
+    let net = || crate::i18n::Msg::new("tools.community.couldntReachGamebananaCheck", "Couldn't reach GameBanana. Check your internet connection.").en();
     let mut r = crate::sys::http().get(url).header("User-Agent", USER_AGENT).timeout(Duration::from_secs(600)).send().map_err(|_| net())?;
     let host = r.url().host_str().unwrap_or("").to_lowercase();
     if !DOWNLOAD_HOSTS.iter().any(|h| host == *h || host.ends_with(&format!(".{h}"))) {
@@ -706,7 +728,7 @@ fn install_music(g: &Game, p: &Pack) -> Result<String, String> {
         if plan.is_empty() {
             return Err(crate::i18n::Msg::new("sounds.noTracksGamePlay", "There were no tracks the game can play in that download.").en().into());
         }
-        job_update(|j| j.message = "Copying tracks".into());
+        job_update(|j| j.message = crate::i18n::Msg::new("sounds.copyingTracks", "Copying tracks").en());
         let _g = crate::gamebanana::RECORDS.lock().unwrap_or_else(|e| e.into_inner());
         let (entries, _) = g.store.content.install(&g.dir, &key, &plan)?;
         let mut rec = g.store.content.load();
@@ -723,7 +745,7 @@ fn install_music(g: &Game, p: &Pack) -> Result<String, String> {
             let _ = g.store.content.uninstall_entry(&g.dir, &rec[&key]);
             return Err(e.to_string());
         }
-        Ok(format!("Added {count} tracks from {}. They play from the next map.", p.name))
+        Ok(crate::i18n::Msg::plural("sounds.addedTracks", "Added {{count}} track from {{pack}}. They play from the next map.", "Added {{count}} tracks from {{pack}}. They play from the next map.").count(count).arg("pack", p.name).en())
     })();
     let _ = std::fs::remove_dir_all(&tmp);
     res

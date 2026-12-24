@@ -87,6 +87,23 @@ pub struct Header {
 
 /// What the page says about a demo with no list of parts at its end.
 pub const CUT_SHORT: &str = "This demo looks cut short (still being recorded, or damaged).";
+/// CUT_SHORT, GONE and rename_problem's words as templates the reply middleware recognizes
+/// (i18n::annotate)
+#[allow(dead_code)]
+const TEXTS: [crate::i18n::Msg; 4] = [
+    crate::i18n::Msg::new("tools.demos.cutShort", "This demo looks cut short (still being recorded, or damaged)."),
+    crate::i18n::Msg::new("tools.demos.cutShortUnplayable", "This demo looks cut short (still being recorded, or damaged). The game can't play it."),
+    crate::i18n::Msg::new("tools.plugins.reservedName", "Windows keeps that name for a device (like CON or NUL). Pick another name."),
+    crate::i18n::Msg::new("tools.demos.badName", "That name can't be used. Use letters, numbers, spaces and - _ . ( ) [ ]."),
+];
+
+/// A demo's `problem` with its key beside it (problem_key, problem_args): the lists can be big
+fn problem_key(v: &mut Value) {
+    if let Some((k, a)) = v["problem"].as_str().and_then(crate::i18n::key_of) {
+        v["problem_key"] = json!(k);
+        v["problem_args"] = a;
+    }
+}
 
 impl Header {
     /// No list of parts at the end: the game writes it last, so the demo is still being
@@ -240,7 +257,7 @@ pub fn scan<R: Read + Seek>(r: &mut R, h: &Header) -> Details {
     let mut last_bucket = i64::MIN;
     for (si, seg) in h.segments.iter().enumerate() {
         if r.seek(SeekFrom::Start(seg.offset as u64)).is_err() {
-            d.problem = Some("Part of the demo is missing.".into());
+            d.problem = Some(crate::i18n::Msg::new("tools.demos.partMissing", "Part of the demo is missing.").en());
             break;
         }
         let playback = seg.title.eq_ignore_ascii_case("playback") || (si > 0 && h.segments.len() == 2);
@@ -253,7 +270,7 @@ pub fn scan<R: Read + Seek>(r: &mut R, h: &Header) -> Details {
             }
             let mut fh = [0u8; 9];
             if br.read_exact(&mut fh).is_err() {
-                fail(&mut d, "The demo ends early: it may not have finished recording.");
+                fail(&mut d, &crate::i18n::Msg::new("tools.demos.endsEarly", "The demo ends early: it may not have finished recording.").en());
                 break;
             }
             left -= 9;
@@ -334,7 +351,7 @@ pub fn scan<R: Read + Seek>(r: &mut R, h: &Header) -> Details {
                 _ => false,
             };
             if !ok {
-                fail(&mut d, "Part of the demo is damaged; what's shown is from the part before it.");
+                fail(&mut d, &crate::i18n::Msg::new("tools.demos.partDamaged", "Part of the demo is damaged; what's shown is from the part before it.").en());
                 break;
             }
         }
@@ -522,6 +539,7 @@ fn list(places: &[Place]) -> Value {
                         v["demoGame"] = json!(h.game);
                         if h.cut_short() {
                             v["problem"] = json!(CUT_SHORT);
+                            problem_key(&mut v);
                         }
                     }
                     Err(e) => v["error"] = json!(e),
@@ -545,11 +563,11 @@ fn detail(path: &Path) -> Result<Value, String> {
     } else if len <= MAX_SCAN {
         scan(&mut f, &h)
     } else {
-        Details { problem: Some("This demo is too big to look inside.".into()), ..Default::default() }
+        Details { problem: Some(crate::i18n::Msg::new("tools.demos.thisDemoIsTooBig", "This demo is too big to look inside.").en()), ..Default::default() }
     };
     let pov = d.path.iter().filter(|s| !s.spectator).count();
     let by_hltv = by_hltv(path);
-    Ok(json!({
+    let mut v = json!({
         "map": h.map, "game": h.game, "protocol": h.net_protocol, "demoProtocol": h.demo_protocol,
         "seconds": h.seconds(),
         "parts": h.segments.iter().map(|s| json!({"title": s.title, "seconds": s.seconds, "frames": s.frames})).collect::<Vec<_>>(),
@@ -559,7 +577,9 @@ fn detail(path: &Path) -> Result<Value, String> {
         // (HLTV's recording: the recorder watched, it didn't play)
         "canReplay": pov >= 10 && !by_hltv,
         "byHltv": by_hltv,
-    }))
+    });
+    problem_key(&mut v);
+    Ok(v)
 }
 
 // ---- changing things ----------------------------------------------------------------------

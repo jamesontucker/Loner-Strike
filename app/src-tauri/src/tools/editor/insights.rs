@@ -67,7 +67,8 @@ pub fn scheme_of(doc: &MapDocument, map: &str) -> Scheme {
 /// One side that runs the routes: who, from where, and its rifle.
 struct Side {
     id: &'static str,
-    label: &'static str,
+    /// (the page gets its key: side_list)
+    label: crate::i18n::Msg,
     /// "the CT spawns": where its routes start, in a sentence
     from_words: &'static str,
     starts: Vec<usize>,
@@ -186,7 +187,7 @@ fn team_targets(doc: &MapDocument, g: &WalkGraph) -> Vec<Target> {
                 // (the game names them in the map's order: the first is A)
                 let letter = SITE_LETTERS.get(site).copied().unwrap_or("?");
                 site += 1;
-                let label = format!("Bomb site {letter}");
+                let label = crate::i18n::Msg::new("tools.editor.insights.bombSite", "Bomb site {{letter}}").arg("letter", letter).en();
                 let t = if class == "func_bomb_target" {
                     zone("site", label)
                 } else {
@@ -195,10 +196,10 @@ fn team_targets(doc: &MapDocument, g: &WalkGraph) -> Vec<Target> {
                 out.extend(t);
             }
             "hostage_entity" | "monster_scientist" => hostages.extend(e.origin().map(f3)),
-            "func_hostage_rescue" => out.extend(zone("rescue", "Hostage rescue zone".into())),
-            "info_hostage_rescue" => out.extend(e.origin().map(|o| Target { id: format!("rescue-{}", id.0), label: "Hostage rescue zone".into(), kind: "rescue", at: f3(o), nodes: around(g, f3(o), 128.0), from: both.clone(), note: None })),
-            "func_vip_safetyzone" => out.extend(zone("vip", "VIP escape zone".into())),
-            "func_escapezone" => out.extend(zone("escape", "Escape zone".into())),
+            "func_hostage_rescue" => out.extend(zone("rescue", crate::i18n::Msg::new("tools.editor.insights.rescueZone", "Hostage rescue zone").en())),
+            "info_hostage_rescue" => out.extend(e.origin().map(|o| Target { id: format!("rescue-{}", id.0), label: crate::i18n::Msg::new("tools.editor.insights.rescueZone", "Hostage rescue zone").en(), kind: "rescue", at: f3(o), nodes: around(g, f3(o), 128.0), from: both.clone(), note: None })),
+            "func_vip_safetyzone" => out.extend(zone("vip", crate::i18n::Msg::new("tools.editor.insights.vipZone", "VIP escape zone").en())),
+            "func_escapezone" => out.extend(zone("escape", crate::i18n::Msg::new("tools.editor.insights.escapeZone", "Escape zone").en())),
             _ => {}
         }
     }
@@ -271,17 +272,17 @@ pub fn timings(doc: &MapDocument, map: &str, g: Option<&WalkGraph>, at: Option<[
     let speeds = json!({"knife": KNIFE_SPEED, "ak47": AK47_SPEED, "m4a1": M4A1_SPEED});
     let base = |why: String| cant(doc, map, &why);
     if scheme == Scheme::Surf {
-        return base("Surf maps are ridden, not walked, so there are no run times to show.".into());
+        return base(crate::i18n::Msg::new("tools.editor.insights.surf", "Surf maps are ridden, not walked, so there are no run times to show.").en());
     }
-    let Some(g) = g else { return base("Draw some floors first: there's nothing to walk on yet.".into()) };
+    let Some(g) = g else { return base(crate::i18n::Msg::new("tools.editor.insights.noFloors", "Draw some floors first: there's nothing to walk on yet.").en()) };
     if g.nodes.is_empty() {
-        return base("There's no floor a player fits on yet: floors need 72 units of headroom (36 to crouch).".into());
+        return base(crate::i18n::Msg::new("tools.editor.insights.noRoomyFloor", "There's no floor a player fits on yet: floors need 72 units of headroom (36 to crouch).").en());
     }
     let (t, t_off) = spawns(doc, g, &["info_player_start"]);
     let (ct, ct_off) = spawns(doc, g, &["info_player_deathmatch", "info_vip_start"]);
     let mut notes: Vec<String> = Vec::new();
     if t_off + ct_off > 0 {
-        notes.push(format!("{} spawn point{} {} on a floor a player fits on, so {} timed.", t_off + ct_off, if t_off + ct_off == 1 { "" } else { "s" }, if t_off + ct_off == 1 { "isn't" } else { "aren't" }, if t_off + ct_off == 1 { "it isn't" } else { "they aren't" }));
+        notes.push(crate::i18n::Msg::plural("tools.editor.insights.spawnsOffFloor", "{{count}} spawn point isn't on a floor a player fits on, so it isn't timed.", "{{count}} spawn points aren't on a floor a player fits on, so they aren't timed.").count(t_off + ct_off).en());
     }
     let all: Vec<usize> = t.iter().chain(&ct).copied().collect();
     let mut sides: Vec<Side> = Vec::new();
@@ -289,24 +290,25 @@ pub fn timings(doc: &MapDocument, map: &str, g: Option<&WalkGraph>, at: Option<[
     match scheme {
         Scheme::Teams => {
             if t.is_empty() && ct.is_empty() {
-                return base("Add spawn points to time routes: a Terrorist spawn (info_player_start) and a CT spawn (info_player_deathmatch).".into());
+                return base(crate::i18n::Msg::new("tools.editor.insights.addSpawns", "Add spawn points to time routes: a Terrorist spawn (info_player_start) and a CT spawn (info_player_deathmatch).").en());
             }
             if t.is_empty() {
-                notes.push("There's no Terrorist spawn (info_player_start) on a floor yet, so only CT times show.".into());
+                notes.push(crate::i18n::Msg::new("tools.editor.insights.noTSpawn", "There's no Terrorist spawn (info_player_start) on a floor yet, so only CT times show.").en());
             }
             if ct.is_empty() {
-                notes.push("There's no CT spawn (info_player_deathmatch) on a floor yet, so only Terrorist times show.".into());
+                notes.push(crate::i18n::Msg::new("tools.editor.insights.noCtSpawn", "There's no CT spawn (info_player_deathmatch) on a floor yet, so only Terrorist times show.").en());
             }
-            sides.push(Side { id: "t", label: "Terrorists", from_words: "the Terrorist spawns", starts: t.clone(), off: t_off, rifle: Some(("AK-47", AK47_SPEED)) });
-            sides.push(Side { id: "ct", label: "CTs", from_words: "the CT spawns", starts: ct.clone(), off: ct_off, rifle: Some(("M4A1", M4A1_SPEED)) });
+            sides.push(Side { id: "t", label: crate::i18n::Msg::new("tools.editor.insights.side.t", "Terrorists"), from_words: "the Terrorist spawns", starts: t.clone(), off: t_off, rifle: Some(("AK-47", AK47_SPEED)) });
+            sides.push(Side { id: "ct", label: crate::i18n::Msg::new("tools.editor.insights.side.ct", "CTs"), from_words: "the CT spawns", starts: ct.clone(), off: ct_off, rifle: Some(("M4A1", M4A1_SPEED)) });
             targets = team_targets(doc, g);
         }
         Scheme::Escape | Scheme::Deathrun | Scheme::Builder | Scheme::Climb => {
-            let (label, starts): (&'static str, Vec<usize>) = match scheme {
-                Scheme::Escape => ("Humans", all.clone()),
-                Scheme::Deathrun => ("Runners", if ct.is_empty() { all.clone() } else { ct.clone() }),
-                Scheme::Builder => ("Zombies", t.clone()),
-                _ => ("Climbers", all.clone()),
+            use crate::i18n::Msg;
+            let (label, starts): (Msg, Vec<usize>) = match scheme {
+                Scheme::Escape => (Msg::new("tools.editor.insights.side.humans", "Humans"), all.clone()),
+                Scheme::Deathrun => (Msg::new("tools.editor.insights.side.runners", "Runners"), if ct.is_empty() { all.clone() } else { ct.clone() }),
+                Scheme::Builder => (Msg::new("tools.editor.insights.side.zombies", "Zombies"), t.clone()),
+                _ => (Msg::new("tools.editor.insights.side.climbers", "Climbers"), all.clone()),
             };
             // a climb map's start and end buttons (the timer's), when it has them
             let button = |words: &[&str]| -> Option<(EntityId, [f32; 3])> {
@@ -329,15 +331,18 @@ pub fn timings(doc: &MapDocument, map: &str, g: Option<&WalkGraph>, at: Option<[
                 }
             }
             if starts.is_empty() {
-                let who = if scheme == Scheme::Builder { "a zombie (Terrorist) spawn, info_player_start" } else { "spawn points" };
-                return base(format!("Add {who} to time the route."));
+                return base(if scheme == Scheme::Builder {
+                    Msg::new("tools.editor.insights.addZombieSpawn", "Add a zombie (Terrorist) spawn, info_player_start to time the route.").en()
+                } else {
+                    Msg::new("tools.editor.insights.addSpawnsRoute", "Add spawn points to time the route.").en()
+                });
             }
             sides.push(Side { id: "start", label, from_words: if scheme == Scheme::Climb { "the start" } else { "the spawns" }, starts: starts.clone(), off: 0, rifle: if matches!(scheme, Scheme::Escape) { Some(("M4A1", M4A1_SPEED)) } else { None } });
             let fwd = g.field(&starts, false);
             let far = |why: &str| -> Option<Target> {
                 farthest(&fwd).map(|n| {
                     let p = g.nodes[n];
-                    Target { id: "end".into(), label: "The farthest point".into(), kind: "end", at: [p.x, p.y, p.z], nodes: vec![n], from: vec!["start"], note: Some(why.to_string()) }
+                    Target { id: "end".into(), label: Msg::new("tools.editor.insights.farthest", "The farthest point").en(), kind: "end", at: [p.x, p.y, p.z], nodes: vec![n], from: vec!["start"], note: Some(why.to_string()) }
                 })
             };
             let end: Option<Target> = match scheme {
@@ -350,29 +355,29 @@ pub fn timings(doc: &MapDocument, map: &str, g: Option<&WalkGraph>, at: Option<[
                             Some(o) => (around(g, f3(o), e.get("radius").and_then(|r| r.parse::<f32>().ok()).unwrap_or(128.0).clamp(32.0, 1024.0)), Some(f3(o))),
                             None => volume_nodes(doc, g, *id),
                         };
-                        at.map(|at| Target { id: "escape".into(), label: "The escape".into(), kind: "escape", at, nodes, from: vec!["start"], note: None })
+                        at.map(|at| Target { id: "escape".into(), label: Msg::new("tools.editor.insights.theEscape", "The escape").en(), kind: "escape", at, nodes, from: vec!["start"], note: None })
                     })
-                    .or_else(|| far("No escape is marked (an Extraction zone from Gameplay), so this is the farthest point people can walk to.")),
+                    .or_else(|| far(Msg::new("tools.editor.insights.noEscapeMarked", "No escape is marked (an Extraction zone from Gameplay), so this is the farthest point people can walk to.").en().as_str())),
                 Scheme::Deathrun => {
                     let reach: Vec<usize> = t.iter().copied().filter(|&n| fwd.time[n].is_finite() && !starts.contains(&n)).collect();
                     if reach.is_empty() {
-                        far("The activator's room (the Terrorist spawn) can't be walked to, so this is the farthest point runners can walk to.")
+                        far(Msg::new("tools.editor.insights.activatorUnreachable", "The activator's room (the Terrorist spawn) can't be walked to, so this is the farthest point runners can walk to.").en().as_str())
                     } else {
                         let p = g.nodes[reach[0]];
-                        Some(Target { id: "end".into(), label: "The end (the activator's room)".into(), kind: "end", at: [p.x, p.y, p.z], nodes: reach, from: vec!["start"], note: None })
+                        Some(Target { id: "end".into(), label: Msg::new("tools.editor.insights.activatorRoom", "The end (the activator's room)").en(), kind: "end", at: [p.x, p.y, p.z], nodes: reach, from: vec!["start"], note: None })
                     }
                 }
                 Scheme::Builder => {
                     if ct.is_empty() {
-                        far("There's no builders' spawn (CT, info_player_deathmatch), so this is the farthest point zombies can walk to.")
+                        far(Msg::new("tools.editor.insights.noBuilderSpawn", "There's no builders' spawn (CT, info_player_deathmatch), so this is the farthest point zombies can walk to.").en().as_str())
                     } else {
                         let p = g.nodes[ct[0]];
-                        Some(Target { id: "builders".into(), label: "The builders' area (CT spawns)".into(), kind: "builders", at: [p.x, p.y, p.z], nodes: ct.clone(), from: vec!["start"], note: None })
+                        Some(Target { id: "builders".into(), label: Msg::new("tools.editor.insights.buildersArea", "The builders' area (CT spawns)").en(), kind: "builders", at: [p.x, p.y, p.z], nodes: ct.clone(), from: vec!["start"], note: None })
                     }
                 }
                 _ => match button(&["counter_off", "clockstopbutton", "timer_stop", "climb_end", "stop_timer"]) {
-                    Some((id, at)) => Some(Target { id: "end".into(), label: "The end button".into(), kind: "end", at, nodes: volume_nodes(doc, g, id).0, from: vec!["start"], note: None }),
-                    None => far("No end button (one that stops the climb timer) was found, so this is the farthest point climbers can walk to."),
+                    Some((id, at)) => Some(Target { id: "end".into(), label: Msg::new("tools.editor.insights.endButton", "The end button").en(), kind: "end", at, nodes: volume_nodes(doc, g, id).0, from: vec!["start"], note: None }),
+                    None => far(Msg::new("tools.editor.insights.noEndButton", "No end button (one that stops the climb timer) was found, so this is the farthest point climbers can walk to.").en().as_str()),
                 },
             };
             targets.extend(end);
@@ -385,14 +390,14 @@ pub fn timings(doc: &MapDocument, map: &str, g: Option<&WalkGraph>, at: Option<[
         let (ft, fct) = (g.field(&t, false), g.field(&ct, false));
         let near_t = t.iter().copied().filter(|&n| fct.time[n].is_finite()).min_by(|&a, &b| fct.time[a].total_cmp(&fct.time[b]));
         match near_t {
-            None => notes.push("The Terrorist and CT spawns aren't joined by any walkable way.".into()),
+            None => notes.push(crate::i18n::Msg::new("tools.editor.insights.spawnsNotJoined", "The Terrorist and CT spawns aren't joined by any walkable way.").en()),
             Some(s) => {
                 let path = g.path_from_source(&fct, s);
                 let mut along: Vec<usize> = g.start_of(&path).into_iter().collect();
                 along.extend(path.iter().map(|&e| g.edges[e].to as usize));
                 if let Some(&m) = along.iter().filter(|&&n| ft.time[n].is_finite()).min_by(|&&a, &&b| (ft.time[a] - fct.time[a]).abs().total_cmp(&(ft.time[b] - fct.time[b]).abs())) {
                     let p = g.nodes[m];
-                    targets.push(Target { id: "mid".into(), label: "Mid: where the teams first meet".into(), kind: "mid", at: [p.x, p.y, p.z], nodes: vec![m], from: vec!["t", "ct"], note: None });
+                    targets.push(Target { id: "mid".into(), label: crate::i18n::Msg::new("tools.editor.insights.mid", "Mid: where the teams first meet").en(), kind: "mid", at: [p.x, p.y, p.z], nodes: vec![m], from: vec!["t", "ct"], note: None });
                 }
             }
         }
@@ -403,19 +408,23 @@ pub fn timings(doc: &MapDocument, map: &str, g: Option<&WalkGraph>, at: Option<[
             Some(n) => {
                 let q = g.nodes[n];
                 let from = sides.iter().map(|s| s.id).collect();
-                targets.push(Target { id: "selection".into(), label: "What's picked".into(), kind: "selection", at: [q.x, q.y, q.z], nodes: vec![n], from, note: None });
+                targets.push(Target { id: "selection".into(), label: crate::i18n::Msg::new("tools.editor.insights.picked", "What's picked").en(), kind: "selection", at: [q.x, q.y, q.z], nodes: vec![n], from, note: None });
             }
-            None => notes.push("What's picked isn't over a floor a player can stand on, so it isn't timed.".into()),
+            None => notes.push(crate::i18n::Msg::new("tools.editor.insights.pickedNoFloor", "What's picked isn't over a floor a player can stand on, so it isn't timed.").en()),
         }
     }
     if targets.is_empty() && scheme == Scheme::Teams {
-        notes.push("Nothing to time yet: add bomb sites (func_bomb_target) or hostages, or spawns for both teams.".into());
+        notes.push(crate::i18n::Msg::new("tools.editor.insights.nothingToTime", "Nothing to time yet: add bomb sites (func_bomb_target) or hostages, or spawns for both teams.").en());
     }
     let mut rows = Vec::new();
     for tg in &targets {
         let mut row = json!({"id": tg.id, "label": tg.label, "kind": tg.kind, "at": pt(tg.at), "routes": {}, "note": tg.note});
+        // (the row's notes, each one message with the target's label as its {{text}}: `notes` for
+        // the page, joined in `note` as before)
+        let mut row_notes: Vec<String> = tg.note.iter().cloned().collect();
         if tg.nodes.is_empty() {
-            row["note"] = json!(format!("{} has no floor a player fits on, so it can't be reached.", tg.label));
+            row["note"] = json!(crate::i18n::Msg::new("tools.editor.insights.noFloorUnder", "{{text}} has no floor a player fits on, so it can't be reached.").arg("text", &tg.label).en());
+            row["notes"] = json!([row["note"].clone()]);
             rows.push(row);
             continue;
         }
@@ -430,10 +439,22 @@ pub fn timings(doc: &MapDocument, map: &str, g: Option<&WalkGraph>, at: Option<[
                 }
                 None => {
                     row[s.id] = Value::Null;
-                    let n = format!("{} can't be reached on foot from {}.", tg.label, s.from_words);
-                    row["note"] = json!(row["note"].as_str().map(|o| format!("{o} {n}")).unwrap_or(n));
+                    use crate::i18n::Msg;
+                    let n = match s.from_words {
+                        "the Terrorist spawns" => Msg::new("tools.editor.insights.unreachableFromT", "{{text}} can't be reached on foot from the Terrorist spawns."),
+                        "the CT spawns" => Msg::new("tools.editor.insights.unreachableFromCt", "{{text}} can't be reached on foot from the CT spawns."),
+                        "the start" => Msg::new("tools.editor.insights.unreachableFromStart", "{{text}} can't be reached on foot from the start."),
+                        _ => Msg::new("tools.editor.insights.unreachableFromSpawns", "{{text}} can't be reached on foot from the spawns."),
+                    }
+                    .arg("text", &tg.label)
+                    .en();
+                    row["note"] = json!(row["note"].as_str().map(|o| format!("{o} {n}")).unwrap_or(n.clone()));
+                    row_notes.push(n);
                 }
             }
+        }
+        if !row_notes.is_empty() {
+            row["notes"] = json!(row_notes);
         }
         if let (Some(a), Some(b)) = (row["t"]["knife"].as_f64(), row["ct"]["knife"].as_f64()) {
             row["diff"] = json!(((a - b) * 10.0).round() / 10.0);
@@ -449,7 +470,14 @@ pub fn timings(doc: &MapDocument, map: &str, g: Option<&WalkGraph>, at: Option<[
         }
         rows.push(row);
     }
-    let side_list: Vec<Value> = sides.iter().map(|s| json!({"id": s.id, "label": s.label, "spawns": s.starts.len(), "offFloor": s.off, "rifle": s.rifle.map(|r| json!({"name": r.0, "speed": r.1}))})).collect();
+    let side_list: Vec<Value> = sides
+        .iter()
+        .map(|s| {
+            let mut v = json!({"id": s.id, "spawns": s.starts.len(), "offFloor": s.off, "rifle": s.rifle.map(|r| json!({"name": r.0, "speed": r.1}))});
+            s.label.put(&mut v, "label");
+            v
+        })
+        .collect();
     json!({
         "ok": true, "why": null, "scheme": format!("{scheme:?}").to_lowercase(), "speeds": speeds, "sides": side_list, "rows": rows, "notes": notes,
         "grid": g.cell, "places": g.nodes.len(), "ms": g.millis,
@@ -491,6 +519,8 @@ async fn api_timings(Extension(ed): Extension<Ed>, Query(q): Query<TimingsQuery>
         v["docId"] = json!(key.0);
         v["map"] = json!(map);
         v["took"] = json!(started.elapsed().as_millis() as u64);
+        // the labels' and notes' keys: the routes can make this more than the panel's middleware reads
+        crate::i18n::annotate(&mut v);
         Ok(v)
     })
     .await

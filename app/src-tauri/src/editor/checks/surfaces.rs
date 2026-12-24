@@ -147,7 +147,7 @@ pub fn hidden_issue(scan: &Scan, h: &Hidden) -> Option<Issue> {
         brush: Some(b.id.0),
         face: Some(f),
         at: Some(at(polygon_center(&b.polys[f]))),
-        hint: Some("NULL isn't drawn or lit, so faces against walls, floors or the void cost nothing.".into()),
+        hint: Some(crate::i18n::Msg::new("editor.checks.surfaces.hiddenHint", "NULL isn't drawn or lit, so faces against walls, floors or the void cost nothing.").en()),
         ..issue(Level::Info, "hidden-faces", msg.count(n).arg("void", h.against_void).arg("kb", (h.lightmap_bytes + 1023) / 1024).arg("kept", h.kept).en())
     })
 }
@@ -197,13 +197,21 @@ pub fn pair_checks(scan: &Scan, hidden: &Hidden, out: &mut Vec<Issue>) {
     let mut gaps: Vec<Issue> = Vec::new();
     let mut seams: Vec<Issue> = Vec::new();
     let (mut zf_n, mut gap_n, mut seam_n) = (0usize, 0usize, 0usize);
-    let names = |i: usize| -> String {
+    // (a world brush, or the entity's class)
+    let names = |i: usize| -> Option<String> {
         let b = &scan.brushes[i];
-        if b.owner().is_none() {
-            "a world brush".into()
-        } else {
-            format!("a {}", b.class)
-        }
+        b.owner().map(|_| b.class.to_string())
+    };
+    // one message for each pair, so a language can say "a world brush" its own way
+    let zfight = |a: Option<String>, b: Option<String>, area: f64| -> String {
+        use crate::i18n::Msg;
+        let m = match (a, b) {
+            (None, None) => Msg::new("editor.checks.surfaces.zFightWorldWorld", "Z-fighting: a world brush and a world brush have faces on the same spot ({{area}} sq units); they flicker in the game."),
+            (None, Some(c)) => Msg::new("editor.checks.surfaces.zFightWorldEntity", "Z-fighting: a world brush and a {{classname}} have faces on the same spot ({{area}} sq units); they flicker in the game.").arg("classname", c),
+            (Some(c), None) => Msg::new("editor.checks.surfaces.zFightEntityWorld", "Z-fighting: a {{classname}} and a world brush have faces on the same spot ({{area}} sq units); they flicker in the game.").arg("classname", c),
+            (Some(c), Some(d)) => Msg::new("editor.checks.surfaces.zFightEntities", "Z-fighting: a {{classname}} and a {{other}} have faces on the same spot ({{area}} sq units); they flicker in the game.").arg("classname", c).arg("other", d),
+        };
+        m.arg("area", area).en()
     };
     for (i, j) in pairs(scan, 1.01) {
         let (a, b) = (&scan.brushes[i], &scan.brushes[j]);
@@ -261,10 +269,10 @@ pub fn pair_checks(scan: &Scan, hidden: &Hidden, out: &mut Vec<Issue>) {
                             entity: eb.entity.map(|x| x.0),
                             face: Some(fe),
                             at: Some(at(polygon_center(&poly))),
-                            hint: Some("Move one of them 1 unit, NULL the face that should be hidden, or make the entity part of the world so the compiler merges them.".into()),
+                            hint: Some(crate::i18n::Msg::new("editor.checks.surfaces.zFightHint", "Move one of them 1 unit, NULL the face that should be hidden, or make the entity part of the world so the compiler merges them.").en()),
                             fix_data: Some(FixData { face: Some(fe), dist: Some(1.0), ..Default::default() }),
                             more_fixes: more,
-                            ..issue(Level::Warning, "z-fighting", format!("Z-fighting: {} and {} have faces on the same spot ({} sq units); they flicker in the game.", names(e), names(other), area.round()))
+                            ..issue(Level::Warning, "z-fighting", zfight(names(e), names(other), area.round()))
                         });
                     } else if (pa.dist - pb.dist).abs() < 0.01 && a.b.faces[fa].texture.eq_ignore_ascii_case(&b.b.faces[fb].texture) {
                         let (fa_al, fb_al) = (&a.b.faces[fa].align, &b.b.faces[fb].align);
@@ -293,9 +301,17 @@ pub fn pair_checks(scan: &Scan, hidden: &Hidden, out: &mut Vec<Issue>) {
                             face: Some(fb),
                             texture: Some(tex.clone()),
                             at: Some(at(p)),
-                            hint: Some("Align with neighbor copies the neighbor's shift and scale, so the texture runs on across the edge.".into()),
+                            hint: Some(crate::i18n::Msg::new("editor.checks.surfaces.seamHint", "Align with neighbor copies the neighbor's shift and scale, so the texture runs on across the edge.").en()),
                             fix_data: Some(FixData { face: Some(fb), other_brush: Some(a.id.0), other_face: Some(fa), ..Default::default() }),
-                            ..issue(Level::Info, "texture-seam", format!("Texture seam: {tex} doesn't line up across the edge ({}).", if scale { "different scale" } else { "different shift" }))
+                            ..issue(
+                                Level::Info,
+                                "texture-seam",
+                                if scale {
+                                    crate::i18n::Msg::new("editor.checks.surfaces.seamScale", "Texture seam: {{texture}} doesn't line up across the edge (different scale).").arg("texture", &tex).en()
+                                } else {
+                                    crate::i18n::Msg::new("editor.checks.surfaces.seamShift", "Texture seam: {{texture}} doesn't line up across the edge (different shift).").arg("texture", &tex).en()
+                                },
+                            )
                         });
                     }
                 } else if dot < -0.9999 && !gap_done {
@@ -327,18 +343,23 @@ pub fn pair_checks(scan: &Scan, hidden: &Hidden, out: &mut Vec<Issue>) {
                         brush: Some(scan.brushes[mv].id.0),
                         face: Some(fm),
                         at: Some(at(polygon_center(&poly))),
-                        hint: Some("Close the gap moves the face onto its neighbor. Gaps under a unit let light bleed and can leak.".into()),
+                        hint: Some(crate::i18n::Msg::new("editor.checks.surfaces.gapHint", "Close the gap moves the face onto its neighbor. Gaps under a unit let light bleed and can leak.").en()),
                         fix_data: Some(FixData { face: Some(fm), dist: Some(gap), ..Default::default() }),
-                        ..issue(Level::Warning, "micro-gap", format!("Micro-gap: two brushes are {:.2} units apart; they look touching but aren't.", gap))
+                        ..issue(Level::Warning, "micro-gap", crate::i18n::Msg::new("editor.checks.surfaces.microGap", "Micro-gap: two brushes are {{gap}} units apart; they look touching but aren't.").arg("gap", format!("{gap:.2}")).en())
                     });
                 }
             }
         }
     }
-    for (mut list, n, code, what) in [(zf, zf_n, "z-fighting", "z-fighting spots"), (gaps, gap_n, "micro-gap", "micro-gaps"), (seams, seam_n, "texture-seam", "texture seams")] {
+    use crate::i18n::Msg;
+    for (mut list, n, code, more) in [
+        (zf, zf_n, "z-fighting", Msg::plural("editor.checks.surfaces.moreZFighting", "{{count}} more z-fighting spot (fix the ones above first).", "{{count}} more z-fighting spots (fix the ones above first).")),
+        (gaps, gap_n, "micro-gap", Msg::plural("editor.checks.surfaces.moreGaps", "{{count}} more micro-gap (fix the ones above first).", "{{count}} more micro-gaps (fix the ones above first).")),
+        (seams, seam_n, "texture-seam", Msg::plural("editor.checks.surfaces.moreSeams", "{{count}} more texture seam (fix the ones above first).", "{{count}} more texture seams (fix the ones above first).")),
+    ] {
         out.append(&mut list);
         if n > LIST_MAX {
-            out.push(Issue { fix: None, ..issue(Level::Info, code, format!("{} more {what} (fix the ones above first).", n - LIST_MAX)) });
+            out.push(Issue { fix: None, ..issue(Level::Info, code, more.count(n - LIST_MAX).en()) });
         }
     }
 }
@@ -359,12 +380,12 @@ pub fn off_grid(scan: &Scan, out: &mut Vec<Issue>) {
         out.push(Issue {
             brush: Some(b.id.0),
             at: Some(at(b.bounds.center())),
-            hint: Some("Snap rounds the corners to whole units. Brushes off the grid make tiny cracks and odd lighting seams.".into()),
-            ..issue(Level::Info, "off-grid", format!("A brush side sits at {:.3}, between whole units.", p.dist.abs()))
+            hint: Some(crate::i18n::Msg::new("editor.checks.surfaces.offGridHint", "Snap rounds the corners to whole units. Brushes off the grid make tiny cracks and odd lighting seams.").en()),
+            ..issue(Level::Info, "off-grid", crate::i18n::Msg::new("editor.checks.surfaces.offGrid", "A brush side sits at {{at}}, between whole units.").arg("at", format!("{:.3}", p.dist.abs())).en())
         });
     }
     if n > LIST_MAX {
-        out.push(Issue { fix: None, ..issue(Level::Info, "off-grid", format!("{} more brushes off the whole-unit grid.", n - LIST_MAX)) });
+        out.push(Issue { fix: None, ..issue(Level::Info, "off-grid", crate::i18n::Msg::plural("editor.checks.surfaces.moreOffGrid", "{{count}} more brush off the whole-unit grid.", "{{count}} more brushes off the whole-unit grid.").count(n - LIST_MAX).en()) });
     }
 }
 
@@ -395,18 +416,17 @@ pub fn stretched(scan: &Scan, opts: &Options, out: &mut Vec<Issue>) {
                 texture: Some(face.texture.clone()),
                 at: Some(at(polygon_center(&b.polys[f]))),
                 hint: Some(if small {
-                    "Tiny scales repeat the texture into noise and make the face's lighting huge (\"bad surface extents\")."
+                    crate::i18n::Msg::new("editor.checks.surfaces.tinyScaleHint", "Tiny scales repeat the texture into noise and make the face's lighting huge (\"bad surface extents\").").en()
                 } else {
-                    "Big scales blur the texture and coarsen its lighting."
-                }
-                .into()),
+                    crate::i18n::Msg::new("editor.checks.surfaces.bigScaleHint", "Big scales blur the texture and coarsen its lighting.").en()
+                }),
                 fix_data: Some(FixData { face: Some(f), ..Default::default() }),
-                ..issue(Level::Warning, "stretched-texture", format!("{} is scaled {}×{} (outside {}–{}).", face.texture, fmt(face.align.scale_u), fmt(face.align.scale_v), fmt(opts.min_scale), fmt(opts.max_scale)))
+                ..issue(Level::Warning, "stretched-texture", crate::i18n::Msg::new("editor.checks.surfaces.stretched", "{{texture}} is scaled {{u}}×{{v}} (outside {{min}}–{{max}}).").arg("texture", &face.texture).arg("u", fmt(face.align.scale_u)).arg("v", fmt(face.align.scale_v)).arg("min", fmt(opts.min_scale)).arg("max", fmt(opts.max_scale)).en())
             });
         }
     }
     if n > LIST_MAX {
-        out.push(Issue { fix: None, ..issue(Level::Warning, "stretched-texture", format!("{} more stretched faces.", n - LIST_MAX)) });
+        out.push(Issue { fix: None, ..issue(Level::Warning, "stretched-texture", crate::i18n::Msg::plural("editor.checks.surfaces.moreStretched", "{{count}} more stretched face.", "{{count}} more stretched faces.").count(n - LIST_MAX).en()) });
     }
 }
 

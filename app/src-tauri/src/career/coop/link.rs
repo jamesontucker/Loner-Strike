@@ -390,7 +390,7 @@ pub async fn guard(mut parts: axum::http::request::Parts, body: Body, next: Next
     }
     if parts.method == Method::POST && path == "/api/coop/redeem" {
         if peer.is_some_and(|ip| !ip.is_loopback() && crate::control::too_many_tries(ip)) {
-            return refuse(StatusCode::TOO_MANY_REQUESTS, "Too many tries. Wait a few minutes.");
+            return refuse(StatusCode::TOO_MANY_REQUESTS, &crate::i18n::Msg::new("coop.link.tooManyTries", "Too many tries. Wait a few minutes.").en());
         }
         parts.headers.remove("authorization");
         parts.uri = "/api/coop/redeem".parse().unwrap_or(parts.uri);
@@ -398,27 +398,27 @@ pub async fn guard(mut parts: axum::http::request::Parts, body: Body, next: Next
     }
     let method = parts.method.as_str().to_string();
     if !FRIEND_PATHS.iter().any(|(m, p)| *m == method && *p == path) || parts.uri.query().is_some_and(|q| !q.is_empty()) {
-        return refuse(StatusCode::FORBIDDEN, "That isn't something a clanmate's Loner-Strike can ask for.");
+        return refuse(StatusCode::FORBIDDEN, &crate::i18n::Msg::new("coop.link.notForMates", "That isn't something a clanmate's Loner-Strike can ask for.").en());
     }
     let key = parts.headers.get("authorization").and_then(|v| v.to_str().ok()).and_then(|v| v.strip_prefix("Bearer ")).unwrap_or("").to_string();
     let m = match tokio::task::spawn_blocking(move || mate_for(&key)).await {
         Ok(Ok(Some(m))) => m,
-        Ok(Ok(None)) => return refuse(StatusCode::UNAUTHORIZED, "The host took you out of the clan, or this never worked. Ask them for a new invite."),
-        _ => return refuse(StatusCode::SERVICE_UNAVAILABLE, "The host's Loner-Strike is busy. Try again in a moment."),
+        Ok(Ok(None)) => return refuse(StatusCode::UNAUTHORIZED, &crate::i18n::Msg::new("coop.link.takenOut", "The host took you out of the clan, or this never worked. Ask them for a new invite.").en()),
+        _ => return refuse(StatusCode::SERVICE_UNAVAILABLE, &crate::i18n::Msg::new("coop.link.hostBusy", "The host's Loner-Strike is busy. Try again in a moment.").en()),
     };
     if !may_send(&m.id, &method) {
-        return refuse(StatusCode::TOO_MANY_REQUESTS, "Slow down a little. Try again in a moment.");
+        return refuse(StatusCode::TOO_MANY_REQUESTS, &crate::i18n::Msg::new("coop.link.slowDown", "Slow down a little. Try again in a moment.").en());
     }
     let theirs = parts.headers.get("x-ls-version").and_then(|v| v.to_str().ok()).unwrap_or("").to_string();
     if !crate::control::same_series(&theirs, crate::control::VERSION) {
-        return (StatusCode::UPGRADE_REQUIRED, Json(json!({"error": format!("{} has {}, you have {}: update to play together.", "The host", crate::control::VERSION, if theirs.is_empty() { "an older one" } else { theirs.as_str() }), "version": crate::control::VERSION}))).into_response();
+        return (StatusCode::UPGRADE_REQUIRED, Json(json!({"error": if theirs.is_empty() { crate::i18n::Msg::new("coop.link.hostNewerOld", "The host has {{host}}, you have an older one: update to play together.").arg("host", crate::control::VERSION).en() } else { crate::i18n::Msg::new("coop.link.hostNewer", "The host has {{host}}, you have {{yours}}: update to play together.").arg("host", crate::control::VERSION).arg("yours", &theirs).en() }, "version": crate::control::VERSION}))).into_response();
     }
     let bytes = match axum::body::to_bytes(body, MAX_BODY).await {
         Ok(b) => b,
-        Err(_) => return refuse(StatusCode::PAYLOAD_TOO_LARGE, "That's too big."),
+        Err(_) => return refuse(StatusCode::PAYLOAD_TOO_LARGE, &crate::i18n::Msg::new("coop.link.tooBig", "That's too big.").en()),
     };
     if method == "POST" && !bytes.is_empty() && serde_json::from_slice::<Value>(&bytes).map_or(true, |v| !v.is_object()) {
-        return refuse(StatusCode::BAD_REQUEST, "That isn't something Loner-Strike sends.");
+        return refuse(StatusCode::BAD_REQUEST, &crate::i18n::Msg::new("coop.link.notOurs", "That isn't something Loner-Strike sends.").en());
     }
     parts.headers.remove("authorization");
     parts.headers.insert("x-panel", HeaderValue::from_static("1"));

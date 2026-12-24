@@ -23,8 +23,11 @@
 //! the panel's replies go through it (diagnostics::log_errors), and each message field whose
 //! text matches one of the templates in the English server.json (compiled in) gets
 //! `<field>_key` and `<field>_args` beside it. Fields: error, message, note, warning,
-//! detail, label, reason (strings, at any depth) and notes, warnings, errors (lists of
-//! strings: `<field>_keys` / `<field>_args`, one entry per item, null where none matched).
+//! detail, label, reason, hint, why, summary, title, help, text, tip, about, fix, how, desc,
+//! headline, caption, line (strings, at any depth) and notes, warnings, errors, hints, tips,
+//! reasons, problems, lines, insights (lists of strings: `<field>_keys` / `<field>_args`, one
+//! entry per item, null where none matched). The middleware only reads small replies (64 KB):
+//! a route with a bigger reply calls `annotate` on it itself.
 use regex::Regex;
 use serde_json::{json, Map, Value};
 use std::fmt;
@@ -114,8 +117,13 @@ fn arg_value(name: &str, v: &str) -> Value {
 // ---- keys back from English text -----------------------------------------------------
 
 const CATALOG: &str = include_str!("../../ui/src/locales/en/server.json");
-const FIELDS: [&str; 7] = ["error", "message", "note", "warning", "detail", "label", "reason"];
-const LISTS: [&str; 3] = ["notes", "warnings", "errors"];
+const FIELDS: [&str; 21] = [
+    "error", "message", "note", "warning", "detail", "label", "reason", "hint", "why", "summary", "title", "help", "text", "tip", "about", "fix", "how", "desc",
+    "headline", "caption", "line",
+];
+const LISTS: [&str; 9] = ["notes", "warnings", "errors", "hints", "tips", "reasons", "problems", "lines", "insights"];
+/// longer text than any message (a file's contents, a whole log) isn't looked at
+const MAX_TEXT: usize = 4000;
 
 struct Template {
     key: String,
@@ -215,7 +223,7 @@ pub fn put_text<M: serde::ser::SerializeMap>(m: &mut M, field: &'static str, tex
 
 /// The key and values of a message in English, when it's one of the templates.
 fn recognize(text: &str) -> Option<(&'static str, Value)> {
-    if !text.contains(' ') {
+    if !text.contains(' ') || text.len() > MAX_TEXT {
         return None;
     }
     let Some(t) = templates().iter().find(|t| text.contains(t.hint.as_str()) && t.re.is_match(text)) else {
@@ -234,6 +242,21 @@ fn recognize(text: &str) -> Option<(&'static str, Value)> {
                     args.insert("text_args".into(), a);
                 }
             }
+            // a list of what uses something ("the mode zm, your class Tank"): each item's key
+            // beside it in users_list, which the panel translates and joins its own way
+            if n == "users" {
+                let items: Vec<Value> = m
+                    .as_str()
+                    .split(", ")
+                    .map(|it| match user_item(it) {
+                        Some((k, a)) => json!({"text": it, "key": k, "args": a}),
+                        None => json!({"text": it}),
+                    })
+                    .collect();
+                if items.iter().any(|i| i.get("key").is_some()) {
+                    args.insert("users_list".into(), Value::Array(items));
+                }
+            }
         }
     }
     if let Some(k) = args.get("what").and_then(|w| w.as_str()).and_then(|w| words().get(w)) {
@@ -242,6 +265,43 @@ fn recognize(text: &str) -> Option<(&'static str, Value)> {
         args.insert("what_args".into(), json!({}));
     }
     Some((t.key.as_str(), Value::Object(args)))
+}
+
+/// The key and values of one item of a `{{users}}` list ("the mode {{name}}"): the
+/// `tools.users.*` templates, short enough that `templates()` leaves them out.
+fn user_item(text: &str) -> Option<(String, Value)> {
+    static T: OnceLock<Vec<(String, Regex, Vec<String>)>> = OnceLock::new();
+    let t = T.get_or_init(|| {
+        let cat: Value = serde_json::from_str(CATALOG).unwrap_or(Value::Null);
+        let ph = Regex::new(r"\{\{(\w+)\}\}").unwrap();
+        let mut out = vec![];
+        if let Some(o) = cat.pointer("/tools/users").and_then(|v| v.as_object()) {
+            for (k, v) in o {
+                let Some(en) = v.as_str() else { continue };
+                let (mut pat, mut names, mut last) = (String::from("^"), vec![], 0);
+                for c in ph.captures_iter(en) {
+                    let m = c.get(0).unwrap();
+                    pat += &regex::escape(&en[last..m.start()]);
+                    pat += "(.+?)";
+                    names.push(c[1].to_string());
+                    last = m.end();
+                }
+                pat += &regex::escape(&en[last..]);
+                pat += "$";
+                if let Ok(re) = Regex::new(&pat) {
+                    out.push((format!("tools.users.{k}"), re, names));
+                }
+            }
+        }
+        // the most specific first: "your class {{name}}" before a looser one
+        out.sort_by_key(|(_, re, _)| std::cmp::Reverse(re.as_str().len()));
+        out
+    });
+    t.iter().find_map(|(k, re, names)| {
+        let c = re.captures(text)?;
+        let args: Map<String, Value> = names.iter().enumerate().filter_map(|(i, n)| Some((n.clone(), json!(c.get(i + 1)?.as_str())))).collect();
+        Some((k.clone(), Value::Object(args)))
+    })
 }
 
 /// Setup's notes start with the game they're about ("Condition Zero: Kept your changes
@@ -340,6 +400,13 @@ mod tests {
             assert_eq!(r["message_args"]["count"], n);
             assert_eq!(r["message_args"]["game"], "cstrike");
         }
+    }
+
+    #[test]
+    fn users_lists() {
+        assert_eq!(user_item("the mode zm").map(|(k, a)| (k, a["name"].clone())), Some(("tools.users.mode".into(), json!("zm"))));
+        assert_eq!(user_item("your class Tank Man").map(|(k, _)| k).as_deref(), Some("tools.users.yourClass"));
+        assert!(user_item("something else").is_none());
     }
 
     #[test]

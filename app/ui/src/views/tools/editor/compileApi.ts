@@ -113,7 +113,7 @@ export type Mode = { id: string; name: string };
 export const getModes = () => get<{ modes?: Mode[]; mode?: string; error?: string }>("/api/app/start-options");
 export const writeRes = (map: string) => post<{ ok?: boolean; error?: string }>(`/api/tools/doctor/${encodeURIComponent(map)}/res`);
 export const learnNav = (map: string) => post<{ ok?: boolean; error?: string }>("/api/navs/learn", { maps: [map], relearn: true });
-export const learnResult = () => get<{ result?: { message?: string; learned?: string[] } | null }>("/api/navs/learn");
+export const learnResult = () => get<{ result?: { message?: string; lines?: string[]; learned?: string[] } | null }>("/api/navs/learn");
 export const learnStop = () => post<{ ok?: boolean; error?: string }>("/api/navs/learn/stop");
 export type ServerChoice = { id: string; name: string; game: string; has?: boolean; missing?: boolean; czOnly?: boolean };
 export const copyServers = (map: string) => get<{ servers?: ServerChoice[]; error?: string }>(`/api/mapcopy/servers?map=${encodeURIComponent(map)}`);

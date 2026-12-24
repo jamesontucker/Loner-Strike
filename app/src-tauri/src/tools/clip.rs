@@ -250,7 +250,7 @@ pub fn video_kbps(secs: f32, scale: f32) -> u32 {
 fn run_ffmpeg(exe: &Path, args: &[String], cwd: &Path) -> Result<(), String> {
     let mut c = crate::sys::command(exe);
     c.args(args).current_dir(cwd);
-    let (ok, _, err) = crate::sys::run_output(c, Duration::from_secs(900)).ok_or("ffmpeg didn't run.")?;
+    let (ok, _, err) = crate::sys::run_output(c, Duration::from_secs(900)).ok_or_else(|| crate::i18n::Msg::new("tools.clip.ffmpegDidntRun", "ffmpeg didn't run.").en())?;
     if !ok {
         crate::diagnostics::log_error("demo clip: ffmpeg", &err.chars().rev().take(3000).collect::<String>().chars().rev().collect::<String>());
         let line = err.lines().rev().find(|l| !l.trim().is_empty()).unwrap_or("").trim().to_string();
@@ -711,7 +711,7 @@ fn start(st: &Shared, places: &[Place], req: StartReq) -> Result<Value, String> 
     let (place, path) = demos::find(places, &req.at, &req.name).ok_or(demos::GONE)?;
     let header = demos::header_of(&path)?;
     if header.cut_short() {
-        return Err(format!("{} The game can't play it.", demos::CUT_SHORT));
+        return Err(crate::i18n::Msg::new("tools.clip.cutShort", "{{text}} The game can't play it.").arg("text", demos::CUT_SHORT).en());
     }
     if !header.map.is_empty() && crate::maps::safe_arg(&header.map) && super::mapinfo::locate(&game, &header.map).is_none() {
         return Err(crate::i18n::Msg::new("tools.demos.demoRecordedIsntGame", "This demo was recorded on {{map}}, which isn't in your game. Get that map first (Maps or Get more), then watch it.").arg("map", &header.map).en());

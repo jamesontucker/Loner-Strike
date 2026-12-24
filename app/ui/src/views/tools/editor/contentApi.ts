@@ -43,7 +43,7 @@ export function assetList(kind: AssetKind, fresh = false): Promise<AssetList> {
 export const spriteUrl = (a: { folder: string; path: string }, frame = 0) => `${E}/sprite.png?${q(a)}&frame=${frame}`;
 export type SpriteInfo = { frames: number; width: number; height: number; format: string; orientation: string; size: number; error?: string };
 export const spriteInfo = (a: { folder: string; path: string }) => fetch(`${E}/sprite/info?${q(a)}`, { headers: { "X-Panel": "1" } }).then((r) => r.json() as Promise<SpriteInfo>);
-export type SoundInfo = { format: string; rate?: number; bits?: number; channels?: number; seconds?: number; loops?: boolean; warn?: string | null; note?: string; size?: number; error?: string };
+export type SoundInfo = { format: string; rate?: number; bits?: number; channels?: number; seconds?: number; loops?: boolean; warn?: string | null; warnings?: string[]; note?: string; size?: number; error?: string };
 export const soundInfo = (a: { folder: string; path: string }) => fetch(`${E}/sound/info?${q(a)}`, { headers: { "X-Panel": "1" } }).then((r) => r.json() as Promise<SoundInfo>);
 /** The editor's sound route plays the first one the game would find (the list's own). */
 export const soundPlayUrl = (path: string) => `/api/tools/editor/sound?path=${encodeURIComponent(path)}`;
@@ -56,6 +56,8 @@ export type ImportSummary = {
   taken?: { name: string; path: string; suggest: string }[];
   refused?: { name: string; why: string }[];
   message?: string;
+  /** the message's sentences, each with its key (notes_keys): shown translated */
+  notes?: string[];
   needProject?: boolean;
   error?: string;
 };

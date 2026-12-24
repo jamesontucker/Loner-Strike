@@ -369,9 +369,16 @@ pub fn fmt_num(x: f64) -> String {
     }
 }
 
-fn check_text(what: &str, s: &str) -> Result<(), String> {
+/// `key`: it's a key (else a value); one message each, so a language says it whole.
+fn check_text(key: bool, s: &str) -> Result<(), String> {
     if s.contains('"') || s.contains('\n') || s.contains('\r') {
-        Err(format!("{what} \"{s}\" can't contain quotes or line breaks in a .map file."))
+        Err(if key {
+            crate::i18n::Msg::new("editor.mapfile.keyHasQuotes", "The key \"{{text}}\" can't contain quotes or line breaks in a .map file.")
+        } else {
+            crate::i18n::Msg::new("editor.mapfile.valueHasQuotes", "The value \"{{text}}\" can't contain quotes or line breaks in a .map file.")
+        }
+        .arg("text", s)
+        .en())
     } else {
         Ok(())
     }
@@ -379,8 +386,8 @@ fn check_text(what: &str, s: &str) -> Result<(), String> {
 
 fn write_keys(out: &mut String, keys: &[(String, String)]) -> Result<(), String> {
     for (k, v) in keys {
-        check_text("The key", k)?;
-        check_text("The value", v)?;
+        check_text(true, k)?;
+        check_text(false, v)?;
         let _ = writeln!(out, "\"{k}\" \"{v}\"");
     }
     Ok(())

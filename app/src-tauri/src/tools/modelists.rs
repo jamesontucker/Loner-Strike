@@ -185,7 +185,7 @@ fn apply(local_game: &Path, server_game: &Path, kind: Kind, c: &Change) -> Resul
     if text == was {
         return Ok(());
     }
-    kind.save(&p, &text, "Changed a mode's list with a send")
+    kind.save(&p, &text, &crate::i18n::Msg::new("tools.modelists.history.changedList", "Changed a mode's list with a send").en())
 }
 
 /// The lists' part of a send, into its result `v`: `modes` and `modesOff` (the modes changed), `noFit`
@@ -196,7 +196,7 @@ pub fn finish(v: &mut Value, local_game: &Path, server_game: &Path, kind: Kind, 
     let mut done: Vec<Change> = vec![];
     match list {
         Err(e) => errors.push(e),
-        Ok(_) if word != planned => errors.push("The modes' lists changed while it was being sent, so they were left as they are.".into()),
+        Ok(_) if word != planned => errors.push(crate::i18n::Msg::new("tools.modelists.listsChanged", "The modes' lists changed while it was being sent, so they were left as they are.").en()),
         Ok(list) => {
             for c in list {
                 // (one that can't be read is left alone)
@@ -228,6 +228,10 @@ pub fn finish(v: &mut Value, local_game: &Path, server_game: &Path, kind: Kind, 
 
 /// What a send refused because of `plan` says.
 pub const MOVED_ON: &str = "That server's modes changed since you were asked, so nothing was sent to it. Look again.";
+/// MOVED_ON as the panel gets it (the same English, with its key)
+pub fn moved_on() -> String {
+    crate::i18n::Msg::new("tools.modelists.movedOn", "That server's modes changed since you were asked, so nothing was sent to it. Look again.").en()
+}
 
 // ---- the question, before a send ---------------------------------------------------------------
 

@@ -464,7 +464,7 @@ export default function Classes() {
       />
       {st.server && (
         <p className="cs-target" role="note">
-          <Trans t={tx} k="editingServer" vars={{ game: st.game }} components={{ b: <strong /> }} />
+          <Trans t={tx} k="editingServer" vars={{ game: serverText(st, "game") }} components={{ b: <strong /> }} />
         </p>
       )}
       {checkError && <p className="cs-error">{checkError}</p>}
@@ -587,7 +587,7 @@ export default function Classes() {
               {serverText(errors[0], "text")}
             </button>
           ) : (
-            tx("fileFor", { game: st.game })
+            tx("fileFor", { game: serverText(st, "game") })
           )
         }
         save={{ onClick: save, busyLabel: tx("busy.saving") }}

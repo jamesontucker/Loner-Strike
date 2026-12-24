@@ -110,6 +110,11 @@ async fn running() -> Response {
 }
 
 const CLOSE_GAME: &str = "Counter-Strike is open. Close it, then try again: setup can't change the game's files while it's running.";
+/// CLOSE_GAME as templates the reply middleware recognizes (i18n::annotate)
+#[allow(dead_code)]
+const CLOSE_GAME_TEXTS: [crate::i18n::Msg; 1] = [
+    crate::i18n::Msg::new("setupApi.closeGame", "Counter-Strike is open. Close it, then try again: setup can't change the game's files while it's running."),
+];
 
 async fn job() -> Response {
     reply(StatusCode::OK, serde_json::to_value(setup::current()).unwrap_or(Value::Null))

@@ -38,6 +38,14 @@ const BAD_NAME: &str = "That isn't a file the browser can open.";
 const NO_FILE: &str = "That file isn't in the game folder any more.";
 const NO_PICTURE: &str = "Choose a picture first.";
 const INTERNAL: &str = "Loner-Strike hit an internal error in the texture and model browser. Try again, and copy the diagnostics from Settings if it keeps happening.";
+/// The consts above as messages: an error reply with one gets its key (i18n::annotate).
+#[allow(dead_code)]
+const TEXTS: [crate::i18n::Msg; 4] = [
+    crate::i18n::Msg::new("tools.assets.badName", "That isn't a file the browser can open."),
+    crate::i18n::Msg::new("tools.assets.noFile", "That file isn't in the game folder any more."),
+    crate::i18n::Msg::new("tools.assets.noPicture", "Choose a picture first."),
+    crate::i18n::Msg::new("tools.assets.internal", "Loner-Strike hit an internal error in the texture and model browser. Try again, and copy the diagnostics from Settings if it keeps happening."),
+];
 
 /// The game folders the browser looks in.
 const FOLDERS: [&str; 5] = ["cstrike", "czero", "valve", "cstrike_downloads", "czero_downloads"];
@@ -289,7 +297,7 @@ fn open_wad(path: &Path) -> Done<Arc<wad::Wad>> {
 
 fn wad_texture(path: &Path, name: &str) -> Done<wad::Rgba> {
     let w = open_wad(path)?;
-    let rec = w.read_miptex(name)?.ok_or_else(|| Fail::new(StatusCode::NOT_FOUND, "That WAD doesn't have that texture."))?;
+    let rec = w.read_miptex(name)?.ok_or_else(|| Fail::new(StatusCode::NOT_FOUND, crate::i18n::Msg::new("tools.assets.noSuchWadTexture", "That WAD doesn't have that texture.")))?;
     Ok(wad::decode_miptex(&rec, name)?)
 }
 
@@ -504,7 +512,7 @@ fn load_model(path: &Path) -> Done<Arc<Loaded>> {
 /// sequence lives in one (`<name>01.mdl`).
 fn sequence_frames(l: &Loaded, seq: usize) -> Done<(Vec<f32>, usize)> {
     let m = &l.model;
-    let s = m.sequences.get(seq).ok_or_else(|| Fail::new(StatusCode::NOT_FOUND, "That model has no such animation."))?;
+    let s = m.sequences.get(seq).ok_or_else(|| Fail::new(StatusCode::NOT_FOUND, crate::i18n::Msg::new("tools.assets.noSuchAnimation", "That model has no such animation.")))?;
     let frames = (s.frames.max(1) as usize).min(mdl::MAX_FRAMES);
     let group_data = if s.group > 0 {
         let stem = l.path.file_stem().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
@@ -512,7 +520,7 @@ fn sequence_frames(l: &Loaded, seq: usize) -> Done<(Vec<f32>, usize)> {
         let gp = crate::mapcopy::Finder::default().find(dir, &format!("{stem}{:02}.mdl", s.group));
         match gp.and_then(|p| goldsrc::read_capped(&p, "model file", mdl::MAX_MDL).ok()) {
             Some(b) if b.starts_with(b"IDSQ") => Some(b),
-            _ => return Err(Fail::new(StatusCode::NOT_FOUND, "That animation is in a file that isn't here.")),
+            _ => return Err(Fail::new(StatusCode::NOT_FOUND, crate::i18n::Msg::new("tools.assets.animationFileMissing", "That animation is in a file that isn't here."))),
         }
     } else {
         None
@@ -650,7 +658,7 @@ fn model_answer(game: &Game, q: &ModelQuery, want: u8, seen: Option<&str>) -> Do
     match want {
         0 => Ok(Some(Bin { bytes: model_bundle(&l.model), kind: "application/octet-stream", etag: tag })),
         1 => {
-            let t = l.model.textures.get(q.i.unwrap_or(0)).ok_or_else(|| Fail::new(StatusCode::NOT_FOUND, "That model has no such texture."))?;
+            let t = l.model.textures.get(q.i.unwrap_or(0)).ok_or_else(|| Fail::new(StatusCode::NOT_FOUND, crate::i18n::Msg::new("tools.assets.noSuchModelTexture", "That model has no such texture.")))?;
             png_bin(&mdl::texture_rgba(t), tag)
         }
         _ => {
@@ -805,7 +813,7 @@ fn make_from_picked(c: &TextureChoice) -> Result<wadwrite::MipTexture, String> {
     let guard = PICKED.lock().unwrap_or_else(|e| e.into_inner());
     let p = guard.as_ref().ok_or(NO_PICTURE)?;
     wadwrite::make_texture(&p.img, &c.name, c.size).map_err(|e| match e {
-        goldsrc::Error::NotFormat { .. } => "Texture names are 1-15 letters, digits or _ - (a { first makes the blue parts see-through).".to_string(),
+        goldsrc::Error::NotFormat { .. } => crate::i18n::Msg::new("tools.assets.badTextureName", "Texture names are 1-15 letters, digits or _ - (a { first makes the blue parts see-through).").en(),
         e => e.to_string(),
     })
 }
@@ -820,7 +828,7 @@ fn save_texture(game_dir: &Path, folder_name: &str, app: &Path, wad: &str, t: &w
     let mut lumps = Vec::new();
     if exists {
         if !custom_wads(app).contains(&key) {
-            return Err(format!("{real} wasn't made here, so it's left as it is. Pick another name for your WAD."));
+            return Err(crate::i18n::Msg::new("tools.assets.wadNotMadeHere", "{{wad}} wasn't made here, so it's left as it is. Pick another name for your WAD.").arg("wad", &real).en());
         }
         let bytes = goldsrc::read_capped(&path, "texture file", MAX_CUSTOM_WAD).map_err(|e| e.to_string())?;
         lumps = wadwrite::read_lumps(&bytes).map_err(|e| e.to_string())?;
@@ -997,7 +1005,7 @@ fn export_pixels(g: &Game, r: &ExportReq) -> Done<(wad::Rgba, String)> {
                 Some(rec) if rec.len() > 40 => rec,
                 _ => {
                     let wads = m.wads(&crate::mapcopy::Finder::default(), &entities::wad_list(&lite.entities));
-                    wads.read(&tex)?.ok_or_else(|| Fail::new(StatusCode::NOT_FOUND, "That texture's file isn't on this computer."))?
+                    wads.read(&tex)?.ok_or_else(|| Fail::new(StatusCode::NOT_FOUND, crate::i18n::Msg::new("tools.assets.textureFileMissing", "That texture's file isn't on this computer.")))?
                 }
             };
             Ok((wad::decode_miptex(&rec, &tex)?, tex))
@@ -1006,7 +1014,7 @@ fn export_pixels(g: &Game, r: &ExportReq) -> Done<(wad::Rgba, String)> {
             let q = ModelQuery { folder: r.folder.clone(), path: r.path.clone(), i: Some(r.i), seq: None };
             let (path, _) = find_model(g, &q)?;
             let l = load_model(&path)?;
-            let t = l.model.textures.get(r.i).ok_or_else(|| Fail::new(StatusCode::NOT_FOUND, "That model has no such texture."))?;
+            let t = l.model.textures.get(r.i).ok_or_else(|| Fail::new(StatusCode::NOT_FOUND, crate::i18n::Msg::new("tools.assets.noSuchModelTexture", "That model has no such texture.")))?;
             let name = t.name.rsplit_once('.').map(|x| x.0.to_string()).unwrap_or_else(|| t.name.clone());
             Ok((mdl::texture_rgba(t), name))
         }
@@ -1032,7 +1040,7 @@ async fn api_export(State(st): State<Shared>, h: HeaderMap, Json(req): Json<Expo
             blocking(move || {
                 let (t, name) = export_pixels(&g, &req)?;
                 let png = goldsrc::png(t.width, t.height, &t.pixels, true)?;
-                let Some(dest) = app.dialog().file().set_title("Save the texture as a picture").set_file_name(export_file_name(&name)).add_filter("PNG picture", &["png"]).blocking_save_file() else {
+                let Some(dest) = app.dialog().file().set_title(crate::i18n::Msg::new("tools.assets.dialog.saveAsPicture", "Save the texture as a picture").en()).set_file_name(export_file_name(&name)).add_filter(crate::i18n::Msg::new("tools.assets.dialog.pngPicture", "PNG picture").en(), &["png"]).blocking_save_file() else {
                     return Ok(json!({"cancelled": true}));
                 };
                 let dest = dest.into_path().map_err(|e| e.to_string())?;
@@ -1053,7 +1061,7 @@ async fn api_pick_picture(State(st): State<Shared>, h: HeaderMap) -> Response {
     let Some(app) = st.app.get().cloned() else { return json_answer(Err(Fail::new(StatusCode::INTERNAL_SERVER_ERROR, INTERNAL))) };
     json_answer(
         blocking(move || {
-            let Some(path) = app.dialog().file().set_title("Choose a picture for your texture").add_filter("Pictures", &["png", "jpg", "jpeg", "bmp", "tga", "webp"]).blocking_pick_file() else {
+            let Some(path) = app.dialog().file().set_title(crate::i18n::Msg::new("tools.assets.dialog.choosePicture", "Choose a picture for your texture").en()).add_filter(crate::i18n::Msg::new("tools.assets.dialog.pictures", "Pictures").en(), &["png", "jpg", "jpeg", "bmp", "tga", "webp"]).blocking_pick_file() else {
                 return Ok(json!({"cancelled": true}));
             };
             let path = path.into_path().map_err(|e| e.to_string())?;
@@ -1095,8 +1103,12 @@ async fn api_texture_save(State(st): State<Shared>, h: HeaderMap, Json(c): Json<
                 let folder_name = "cstrike";
                 let dir = folder(&g.hl, folder_name)?;
                 let (wad, replaced) = save_texture(&dir, folder_name, &g.app, &c.wad, &t)?;
-                let what = if replaced { "replaced in" } else { "added to" };
-                Ok(json!({"ok": true, "folder": folder_name, "wad": wad, "texture": t.name, "message": format!("{} {what} {wad}. Maps that list {wad} can use it.", t.name)}))
+                let msg = if replaced {
+                    crate::i18n::Msg::new("tools.assets.textureReplaced", "{{texture}} replaced in {{wad}}. Maps that list {{wad}} can use it.")
+                } else {
+                    crate::i18n::Msg::new("tools.assets.textureAdded", "{{texture}} added to {{wad}}. Maps that list {{wad}} can use it.")
+                };
+                Ok(json!({"ok": true, "folder": folder_name, "wad": wad, "texture": t.name, "message": msg.arg("texture", &t.name).arg("wad", &wad).en()}))
             })
             .await
         }
@@ -1123,8 +1135,8 @@ async fn api_add_file(State(st): State<Shared>, h: HeaderMap, Json(req): Json<Ad
         (Ok(g), Some(app)) => {
             blocking(move || {
                 let (title, filter, ext) = match req.kind.as_str() {
-                    "wad" => ("Add a texture file (WAD)", "Texture files", "wad"),
-                    "model" => ("Add a model", "Models", "mdl"),
+                    "wad" => (crate::i18n::Msg::new("tools.assets.dialog.addWad", "Add a texture file (WAD)").en(), crate::i18n::Msg::new("tools.assets.dialog.textureFiles", "Texture files").en(), "wad"),
+                    "model" => (crate::i18n::Msg::new("tools.assets.dialog.addModel", "Add a model").en(), crate::i18n::Msg::new("tools.assets.dialog.models", "Models").en(), "mdl"),
                     _ => return Err(Fail::bad()),
                 };
                 let Some(path) = app.dialog().file().set_title(title).add_filter(filter, &[ext]).blocking_pick_file() else {
@@ -1152,7 +1164,7 @@ fn add_own_file(g: &Game, path: &Path, ext: &str) -> Done<Value> {
             return Err(crate::i18n::Msg::new("tools.assets.thatWadHasNoTextures", "That WAD has no textures in it.").en().into());
         }
         if STOCK_WADS.contains(&file.to_lowercase().as_str()) {
-            return Err(format!("{file} is one of the game's own files, so it can't be replaced here.").into());
+            return Err(crate::i18n::Msg::new("tools.assets.stockWad", "{{file}} is one of the game's own files, so it can't be replaced here.").arg("file", &file).en().into());
         }
         let job = g.store.start_local_install("textures", path).map_err(|e| e.message())?;
         return Ok(json!({"ok": true, "job": job, "message": crate::i18n::Msg::new("tools.assets.addingTextures", "Adding {{file}} ({{textures}} textures).").arg("file", &file).arg("textures", &textures).en()}));

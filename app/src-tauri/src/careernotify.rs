@@ -172,7 +172,88 @@ fn modified(id: &str) -> Option<SystemTime> {
 
 static NEXT_ID: std::sync::atomic::AtomicI32 = std::sync::atomic::AtomicI32::new(7000);
 
+// ---- the notifications' words in the app's language ----------------------------------------
+//
+// The system shows a notification, not the page, so its words can't be translated there. The
+// app window sends the notification messages in its language (POST /api/app/notifications/words,
+// NotifySettings.tsx useNotifyWords: each key's text, a plural key's forms, and which form each
+// count 0-199 takes); a notification's English title and body are its key and values again
+// (i18n::key_of), put into those words. Kept on disk too, for notifications before the window
+// has loaded. No words (or a key they don't have): the English.
+
+/// The words the window sent: {"lang", "cats": [form of 0, of 1, ...], "texts": {key: text},
+/// "plurals": {key: {form: text}}}
+static WORDS: Mutex<Option<Value>> = Mutex::new(None);
+
+fn words_path() -> PathBuf {
+    crate::sys::app_dir().join("career-notify-words.json")
+}
+
+fn words() -> Option<Value> {
+    let mut w = WORDS.lock().unwrap_or_else(|e| e.into_inner());
+    if w.is_none() {
+        *w = std::fs::read(words_path()).ok().and_then(|b| serde_json::from_slice(&b).ok());
+    }
+    w.clone()
+}
+
+/// `text` (one of the notification messages, in English) in the window's language
+fn in_app_language(text: &str, w: &Value) -> String {
+    let Some((key, args)) = crate::i18n::key_of(text) else { return text.to_string() };
+    let template = match args.get("count").and_then(Value::as_i64) {
+        Some(n) => {
+            let forms = &w["plurals"][key];
+            let cat = w["cats"].get(n.max(0) as usize).and_then(Value::as_str).unwrap_or("other");
+            let zero = if n == 0 { forms["zero"].as_str() } else { None };
+            zero.or_else(|| forms[cat].as_str()).or_else(|| forms["other"].as_str()).or_else(|| w["texts"][key].as_str())
+        }
+        None => w["texts"][key].as_str(),
+    };
+    let Some(mut out) = template.map(str::to_string) else { return text.to_string() };
+    if let Some(o) = args.as_object() {
+        for (k, v) in o {
+            if k.ends_with("_key") || k.ends_with("_args") {
+                continue;
+            }
+            // (a value that's a message itself, {{what}}: its words too)
+            let value = match o.get(&format!("{k}_key")).and_then(Value::as_str) {
+                Some(wk) => w["texts"][wk].as_str().map(str::to_string),
+                None => None,
+            }
+            .unwrap_or_else(|| v.as_str().map(str::to_string).unwrap_or_else(|| v.to_string()));
+            out = out.replace(&format!("{{{{{k}}}}}"), &value);
+        }
+    }
+    out
+}
+
+/// A notification in the window's language (as it is when there are no words)
+fn translated(n: &Notice) -> Notice {
+    match words() {
+        Some(w) => Notice { title: in_app_language(&n.title, &w), body: in_app_language(&n.body, &w), open: n.open.clone(), ids: n.ids.clone() },
+        None => n.clone(),
+    }
+}
+
+/// POST /api/app/notifications/words: the window's language and its notification words
+async fn api_words(headers: HeaderMap, on: Option<axum::Extension<crate::server::OnComputer>>, Json(mut v): Json<Value>) -> (StatusCode, Json<Value>) {
+    // (this computer's own window only: a phone in another language doesn't change them)
+    if !crate::panel_api::from_panel(&headers) || on.is_none() {
+        return forbidden();
+    }
+    if !v.is_object() || v.to_string().len() > 256 * 1024 {
+        return (StatusCode::BAD_REQUEST, Json(json!({"error": "bad words"})));
+    }
+    if let Some(c) = v.get_mut("cats").and_then(Value::as_array_mut) {
+        c.truncate(200);
+    }
+    let _ = crate::sys::write_atomic(&words_path(), v.to_string().as_bytes());
+    *WORDS.lock().unwrap_or_else(|e| e.into_inner()) = Some(v);
+    (StatusCode::OK, Json(json!({"ok": true})))
+}
+
 fn show(app: &tauri::AppHandle, n: &Notice) {
+    let n = &translated(n);
     // Windows: our own toast, launching the page's loner-strike:// link when clicked, from the
     // banner or later from the notification center (the plugin only hears clicks on screen)
     #[cfg(windows)]
@@ -361,7 +442,16 @@ fn view() -> Value {
     let s = load();
     let mut v = alerts::view(&s, current_preset());
     v["permission"] = json!(crate::notifyperm::state());
-    v["recent"] = json!(FEED.lock().unwrap_or_else(|e| e.into_inner()).clone());
+    // (a moment's body is one of alerts.rs's messages: its key beside it, so the panel shows it
+    // translated; the notification itself was shown in English)
+    let mut recent = FEED.lock().unwrap_or_else(|e| e.into_inner()).clone();
+    for x in recent.iter_mut() {
+        if let Some((k, a)) = x["body"].as_str().and_then(crate::i18n::key_of) {
+            x["body_key"] = json!(k);
+            x["body_args"] = a;
+        }
+    }
+    v["recent"] = json!(recent);
     v["next"] = json!(next_nights());
     v["realtime"] = json!(realtime_active());
     v["trayAvailable"] = json!(crate::tray::available());
@@ -521,6 +611,7 @@ pub fn routes() -> Router<Shared> {
         .route("/api/app/notifications", get(api_get).post(api_set))
         .route("/api/app/notifications/permission", post(api_permission))
         .route("/api/app/notifications/test", post(api_test))
+        .route("/api/app/notifications/words", post(api_words))
         .route("/api/app/notifications/system-settings", post(api_system_settings))
 }
 

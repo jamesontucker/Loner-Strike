@@ -23,7 +23,7 @@ import { errorText, post } from "../common/api";
 import { PreviewBoundary } from "../common/StudioKit";
 import { ActionBar } from "../common/ActionBar";
 import { DraftBanner, discardDraft, draftText, useDraft } from "../common/drafts";
-import { gameLanguage, hasText, serverText, tr, type Vars } from "../../../i18n";
+import { gameLanguage, hasText, serverList, serverText, tr, type Vars } from "../../../i18n";
 import { decodeParts, fitPicture, glow, isPlain, plainLook, render, START_COLOR, TINTS, type Fill, type Look, type RecolorMode } from "./paint";
 import {
   applySkin, decals, deleteSkin, exportSkin, exportTexture, getSkin, importSkin, listSkins, modelTextures, quantize, revertSkin, saveSkin, sendSkin, skinBundle, skinServers, skinWeapons, spot,
@@ -294,7 +294,7 @@ export default function SkinStudio() {
     try {
       const rgba = await render(t.png, t.width, t.height, l, labelsOf(t));
       const q = await quantize({ png: rgba, width: t.width, height: t.height, masked: t.masked, dither });
-      if (q.error) return toast(q.error, true);
+      if (q.error) return toast(serverText(q), true);
       setEdits((e) => (e[k] && e[k].look === l ? { ...e, [k]: { look: l, png: q.png, colors: q.colors } } : e));
     } catch (e) {
       if (n === pending.current) toast(errorText(e, tx("couldntMake")), true);
@@ -380,7 +380,7 @@ export default function SkinStudio() {
         }
         const r = await decals({ path: L.path, current: L.current, layers: L.layers });
         if (r.error) {
-          toast(r.error, true);
+          toast(serverText(r), true);
           continue;
         }
         const urls: Record<number, string> = {};
@@ -695,15 +695,15 @@ export default function SkinStudio() {
       const f = await toFile();
       if (!f) return (toast(tx("nothingChanged"), true), false);
       const r = await saveSkin(f);
-      if (r.error || !r.id) return (toast(r.error ?? tx("couldntSave"), true), false);
+      if (r.error || !r.id) return (toast(r.error ? serverText(r) : tx("couldntSave"), true), false);
       setSkinId(r.id);
       savedId.current = r.id;
       setDirty(false);
       if (andApply) {
         const a = await applySkin(r.id);
         gameChanged();
-        if (a.error) return (toast(a.error, true), false);
-        toast(a.skipped?.length ? tx("appliedSome", { skipped: a.skipped.join("; ") }) : tx("applied", { name: f.name }));
+        if (a.error) return (toast(serverText(a), true), false);
+        toast(a.skipped?.length ? tx("appliedSome", { skipped: serverList(a, "skipped").join("; ") }) : tx("applied", { name: f.name }));
       } else toast(r.reapplied ? tx("savedReapplied", { name: f.name }) : tx("saved", { name: f.name }));
       void qc.invalidateQueries({ queryKey: ["skins", "list"] });
       return true;
@@ -749,7 +749,7 @@ export default function SkinStudio() {
       try {
         const a = await applySkin(skinId);
         gameChanged();
-        if (a.error) return toast(a.error, true);
+        if (a.error) return toast(serverText(a), true);
       } catch (e) {
         return toast(errorText(e), true);
       } finally {
@@ -838,7 +838,7 @@ export default function SkinStudio() {
     setBusy(what);
     try {
       const r = await f();
-      if (r.error) toast(r.error, true);
+      if (r.error) toast(serverText(r), true);
       else if (!r.cancelled && done) toast(done);
       void qc.invalidateQueries({ queryKey: ["skins", "list"] });
       gameChanged();
@@ -1373,8 +1373,8 @@ function ServerList({ id }: { id: string }) {
     setBusy(server);
     try {
       const r = await sendSkin({ id, server, remove });
-      if (r.error) return toast(r.error, true);
-      toast(r.warning ?? tx(remove ? "servers.removed" : "servers.sent", { server: name }), !!r.warning);
+      if (r.error) return toast(serverText(r), true);
+      toast(r.warning ? serverText(r, "warning") : tx(remove ? "servers.removed" : "servers.sent", { server: name }), !!r.warning);
       void list.refetch();
     } finally {
       setBusy(null);

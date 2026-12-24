@@ -41,7 +41,10 @@ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 const NO_GAME: &str = "Set up the game on this computer first.";
 const BAD_NAME: &str = "That isn't a map name.";
-const INTERNAL: &str = "Loner-Strike hit an internal error with the map simulator. Try again, and copy the diagnostics from Settings if it keeps happening.";
+/// Loner-Strike's own failure, translated
+fn internal() -> String {
+    crate::i18n::Msg::new("tools.health.internal", "Loner-Strike hit an internal error with the map simulator. Try again, and copy the diagnostics from Settings if it keeps happening.").en()
+}
 
 /// Seconds between recorded samples (gm_simrec's SAMPLE).
 const SAMPLE: f32 = 0.1;
@@ -259,12 +262,12 @@ fn bad_line() -> &'static regex::Regex {
 pub fn engine_finding(line: &str, windows: bool) -> String {
     if line.contains("Unable to initialize Steam") {
         return if windows {
-            "The hidden server couldn't reach Steam as it started. On Windows that's usually the firewall asking about it the first time: choose Allow access in the Windows Firewall prompt, and the next run works.".into()
+            crate::i18n::Msg::new("tools.health.steamFirewall", "The hidden server couldn't reach Steam as it started. On Windows that's usually the firewall asking about it the first time: choose Allow access in the Windows Firewall prompt, and the next run works.").en()
         } else {
-            "The hidden server couldn't reach Steam's library as it started. Run it again; it usually works the second time.".into()
+            crate::i18n::Msg::new("tools.health.steamLibrary", "The hidden server couldn't reach Steam's library as it started. Run it again; it usually works the second time.").en()
         };
     }
-    format!("The server crashed or hit an engine error: \u{201c}{line}\u{201d}")
+    crate::i18n::Msg::new("tools.health.engineError", "The server crashed or hit an engine error: \u{201c}{{line}}\u{201d}").arg("line", line).en()
 }
 
 /// Written into the hidden server's console log before a retry: the report reads only what comes
@@ -362,9 +365,9 @@ pub fn restart_hidden(child: &mut std::process::Child, hidden: &Path, log: &Path
 /// What the progress line says while a hidden server is started again.
 pub fn retry_detail(why: &str) -> String {
     match why {
-        "steam" if cfg!(windows) => "Steam didn't answer the hidden server: if Windows Firewall asks about it, choose Allow access. Trying again…".into(),
-        "steam" => "Steam didn't answer the hidden server: trying again…".into(),
-        _ => "The hidden server got stuck starting: starting it again…".into(),
+        "steam" if cfg!(windows) => crate::i18n::Msg::new("tools.health.retrySteamFirewall", "Steam didn't answer the hidden server: if Windows Firewall asks about it, choose Allow access. Trying again…").en(),
+        "steam" => crate::i18n::Msg::new("tools.health.retrySteam", "Steam didn't answer the hidden server: trying again…").en(),
+        _ => crate::i18n::Msg::new("tools.health.retryHang", "The hidden server got stuck starting: starting it again…").en(),
     }
 }
 
@@ -764,10 +767,6 @@ fn verdict(f: &[Finding]) -> String {
     .into()
 }
 
-fn plural(n: usize, one: &str, many: &str) -> String {
-    format!("{n} {}", if n == 1 { one } else { many })
-}
-
 /// "1 min 20 s", "45 s"
 pub fn duration(secs: f32) -> String {
     let s = secs.round() as u64;
@@ -780,6 +779,7 @@ pub fn duration(secs: f32) -> String {
     }
 }
 
+#[allow(dead_code)]
 fn near(s: &Spot) -> String {
     if s.place.is_empty() {
         format!("the spot at {:.0} {:.0} {:.0}", s.at[0], s.at[1], s.at[2])
@@ -788,86 +788,132 @@ fn near(s: &Spot) -> String {
     }
 }
 
-fn minutes_text(secs: f32) -> String {
-    let m = (secs / 60.0).round().max(1.0) as usize;
-    plural(m, "minute", "minutes")
-}
-
 /// The share of the map (%) under which bots "only used" it: 20 % from 40 bot-minutes on,
 /// less for shorter runs.
 fn coverage_floor(bot_minutes: f32) -> f32 {
     20.0 * (bot_minutes / 40.0).clamp(0.0, 1.0).sqrt()
 }
 
+/// A spot's finding: its place's name, or where it is when the nav names none
+fn at_spot(m: crate::i18n::Msg, s: &Spot) -> crate::i18n::Msg {
+    if s.place.is_empty() {
+        m.arg("x", format!("{:.0}", s.at[0])).arg("y", format!("{:.0}", s.at[1])).arg("z", format!("{:.0}", s.at[2]))
+    } else {
+        m.arg("place", &s.place)
+    }
+}
+
+/// "The check ended early: …" with why (one of the run's own reasons, translated inside it)
+fn ended_early(why: &str) -> String {
+    crate::i18n::Msg::new("tools.health.endedEarly", "The check ended early: {{text}}").arg("text", why).en()
+}
+
+/// The run's reasons for ending early (inside endedEarly; `failure` tells them apart by their English)
+fn closed_early() -> String {
+    crate::i18n::Msg::new("tools.health.closedEarly", "the server closed by itself before the time was up.").en()
+}
+
+fn never_up() -> String {
+    crate::i18n::Msg::new("tools.health.neverUp", "the hidden server didn't come up within 4 minutes.").en()
+}
+
 /// The sentences at the top: what broke first, then what's worth a look, else that it's fine.
 pub fn findings(r: &Report) -> Vec<Finding> {
+    use crate::i18n::Msg;
     let mode = r.mode.as_str();
     let mut bad = Vec::new();
     let mut warn = Vec::new();
     let say = |v: &mut Vec<Finding>, level: &str, text: String, spot: Option<Spot>| v.push(Finding { level: level.into(), text, spot, kind: None });
     if let Some(why) = &r.ended_early {
-        bad.push(Finding { level: "bad".into(), text: format!("The check ended early: {why}"), spot: None, kind: Some("ended".into()) });
+        bad.push(Finding { level: "bad".into(), text: ended_early(why), spot: None, kind: Some("ended".into()) });
     }
     if let Some(l) = r.fatal.first() {
         bad.push(Finding { level: "bad".into(), text: engine_finding(l, cfg!(windows)), spot: None, kind: Some("engine".into()) });
     }
     for p in r.plugin_error_list.iter().take(2) {
-        say(&mut bad, "bad", format!("{} had {} in the console. The first: \u{201c}{}\u{201d}", p.plugin, plural(p.count, "error", "errors"), p.first), None);
+        say(&mut bad, "bad", Msg::plural("tools.health.pluginErrors", "{{plugin}} had {{count}} error in the console. The first: \u{201c}{{first}}\u{201d}", "{{plugin}} had {{count}} errors in the console. The first: \u{201c}{{first}}\u{201d}").arg("plugin", &p.plugin).arg("first", &p.first).count(p.count).en(), None);
     }
     let few_wanted = (r.bots_wanted as usize / 2).max(2);
     if r.bots_seen < few_wanted && mode != "kreedz" {
-        say(&mut bad, "bad", format!("Only {} of {} bots joined the game.", r.bots_seen, r.bots_wanted), None);
+        say(&mut bad, "bad", Msg::new("tools.health.fewBots", "Only {{seen}} of {{wanted}} bots joined the game.").arg("seen", r.bots_seen).arg("wanted", r.bots_wanted).en(), None);
     }
     let little = (0.15 * r.bots_wanted as f32 * r.minutes as f32).max(2.0);
     if r.bot_minutes < little && mode != "kreedz" {
-        say(&mut bad, "bad", "Bots hardly played: there's little or no recording. The map may not have loaded, or bots couldn't spawn.".into(), None);
+        say(&mut bad, "bad", Msg::new("tools.health.hardlyPlayed", "Bots hardly played: there's little or no recording. The map may not have loaded, or bots couldn't spawn.").en(), None);
     }
-    let mins = minutes_text(r.seconds);
+    // ("in 3 minutes": the minutes are the plural's count, the spot's times a number)
+    let mins = ((r.seconds / 60.0).round().max(1.0)) as usize;
     if !WORLD_DEATHS_OK.contains(&mode) {
         for s in r.fall_spots.iter().filter(|s| s.count >= 3).take(3) {
-            say(&mut warn, "warn", format!("Bots fall a lot near {} \u{2014} {} times in {mins}.", near(s), s.count), Some(s.clone()));
+            let m = if s.place.is_empty() {
+                Msg::plural("tools.health.fallsAt", "Bots fall a lot near the spot at {{x}} {{y}} {{z}} \u{2014} {{times}} times in {{count}} minute.", "Bots fall a lot near the spot at {{x}} {{y}} {{z}} \u{2014} {{times}} times in {{count}} minutes.")
+            } else {
+                Msg::plural("tools.health.fallsNear", "Bots fall a lot near {{place}} \u{2014} {{times}} times in {{count}} minute.", "Bots fall a lot near {{place}} \u{2014} {{times}} times in {{count}} minutes.")
+            };
+            say(&mut warn, "warn", at_spot(m, s).arg("times", s.count).count(mins).en(), Some(s.clone()));
         }
         for s in r.hurt_spots.iter().filter(|s| s.count >= 3).take(2) {
-            say(&mut warn, "warn", format!("The map kills bots near {} \u{2014} {} times in {mins}.", near(s), s.count), Some(s.clone()));
+            let m = if s.place.is_empty() {
+                Msg::plural("tools.health.hurtsAt", "The map kills bots near the spot at {{x}} {{y}} {{z}} \u{2014} {{times}} times in {{count}} minute.", "The map kills bots near the spot at {{x}} {{y}} {{z}} \u{2014} {{times}} times in {{count}} minutes.")
+            } else {
+                Msg::plural("tools.health.hurtsNear", "The map kills bots near {{place}} \u{2014} {{times}} times in {{count}} minute.", "The map kills bots near {{place}} \u{2014} {{times}} times in {{count}} minutes.")
+            };
+            say(&mut warn, "warn", at_spot(m, s).arg("times", s.count).count(mins).en(), Some(s.clone()));
         }
         if r.deaths >= 6 && r.world_deaths as f32 / r.deaths as f32 > 0.2 {
-            say(&mut warn, "warn", format!("{} of {} deaths were falls or the map itself, not other players.", r.world_deaths, r.deaths), None);
+            say(&mut warn, "warn", Msg::new("tools.health.worldDeaths", "{{world}} of {{all}} deaths were falls or the map itself, not other players.").arg("world", r.world_deaths).arg("all", r.deaths).en(), None);
         }
     }
     if !STILL_OK.contains(&mode) {
         for s in r.stuck_spots.iter().filter(|s| s.seconds >= 45.0).take(3) {
-            say(&mut warn, "warn", format!("Bots get stuck near {}: {} in all, {}.", near(s), duration(s.seconds), plural(s.count, "time", "times")), Some(s.clone()));
+            let m = if s.place.is_empty() {
+                Msg::plural("tools.health.stuckAt", "Bots get stuck near the spot at {{x}} {{y}} {{z}}: {{time}} in all, {{count}} time.", "Bots get stuck near the spot at {{x}} {{y}} {{z}}: {{time}} in all, {{count}} times.")
+            } else {
+                Msg::plural("tools.health.stuckNear", "Bots get stuck near {{place}}: {{time}} in all, {{count}} time.", "Bots get stuck near {{place}}: {{time}} in all, {{count}} times.")
+            };
+            say(&mut warn, "warn", at_spot(m, s).arg("time", duration(s.seconds)).count(s.count).en(), Some(s.clone()));
         }
         if r.bot_rounds >= 6 && r.spawn_sitters as f32 / r.bot_rounds as f32 > 0.25 {
-            say(&mut warn, "warn", format!("Bots often never leave their spawn: {} of {} times in a round.", r.spawn_sitters, r.bot_rounds), None);
+            say(&mut warn, "warn", Msg::new("tools.health.spawnSitters", "Bots often never leave their spawn: {{sat}} of {{all}} times in a round.").arg("sat", r.spawn_sitters).arg("all", r.bot_rounds).en(), None);
         }
     }
     let fights = !NO_FIGHT.contains(&mode);
     if r.knowledge == "rebuilt" {
-        say(&mut warn, "warn", "The bots' map knowledge didn't fit this map, so they worked it out again. Re-teach the map so the saved file matches.".into(), None);
+        say(&mut warn, "warn", Msg::new("tools.health.knowledgeRebuilt", "The bots' map knowledge didn't fit this map, so they worked it out again. Re-teach the map so the saved file matches.").en(), None);
     } else if r.knowledge == "none" && fights && r.bot_minutes >= little {
-        say(&mut warn, "warn", "The bots' map knowledge for this map never loaded, so they played it without knowing its cover and angles.".into(), None);
+        say(&mut warn, "warn", Msg::new("tools.health.knowledgeNone", "The bots' map knowledge for this map never loaded, so they played it without knowing its cover and angles.").en(), None);
     }
     // how much of the map bots cover grows with play: judge it only on a run long enough (3+
     // minutes, 20+ bot-minutes), and expect less from shorter ones (QA4 T1-5)
     if let Some(c) = r.coverage_pct.filter(|_| r.bot_minutes >= little.max(20.0) && r.seconds >= 180.0 && !STILL_OK.contains(&mode)) {
         if c < coverage_floor(r.bot_minutes) {
-            say(&mut warn, "warn", format!("Bots only used {c:.0}% of the map. Parts of it may be hard to reach, or not in the nav."), None);
+            say(&mut warn, "warn", Msg::new("tools.health.coverage", "Bots only used {{pct}}% of the map. Parts of it may be hard to reach, or not in the nav.").arg("pct", format!("{c:.0}")).en(), None);
         }
     }
     let (t_wins, ct_wins) = (r.rounds.iter().filter(|x| x.winner == 1).count(), r.rounds.iter().filter(|x| x.winner == 2).count());
     let decided = t_wins + ct_wins;
     if decided >= 8 && fights {
-        let (side, won) = if t_wins >= ct_wins { ("Terrorists", t_wins) } else { ("CTs", ct_wins) };
+        let (t_side, won) = if t_wins >= ct_wins { (true, t_wins) } else { (false, ct_wins) };
         if won as f32 / decided as f32 >= 0.75 {
-            say(&mut warn, "warn", format!("The {side} won {won} of {decided} rounds. With bots on both sides, that points at the map favouring them (how far each side runs, a choke one side can't take)."), None);
+            let m = if t_side {
+                Msg::new("tools.health.sideT", "The Terrorists won {{won}} of {{decided}} rounds. With bots on both sides, that points at the map favoring them (how far each side runs, a choke one side can't take).")
+            } else {
+                Msg::new("tools.health.sideCt", "The CTs won {{won}} of {{decided}} rounds. With bots on both sides, that points at the map favoring them (how far each side runs, a choke one side can't take).")
+            };
+            say(&mut warn, "warn", m.arg("won", won).arg("decided", decided).en(), None);
         }
     }
     if !r.unvisited_places.is_empty() && r.seconds >= 240.0 && r.bot_minutes >= little && !STILL_OK.contains(&mode) {
         let n = r.unvisited_places.len();
         let shown: Vec<&str> = r.unvisited_places.iter().take(5).map(|s| s.as_str()).collect();
-        let more = if n > 5 { format!(" and {} more", n - 5) } else { String::new() };
-        say(&mut warn, "warn", format!("Bots never went to {}{more}. {} may be hard to reach, cut off in the nav, or not worth going to.", shown.join(", "), if n == 1 { "It" } else { "They" }), None);
+        let m = if n == 1 {
+            Msg::new("tools.health.neverWentOne", "Bots never went to {{places}}. It may be hard to reach, cut off in the nav, or not worth going to.")
+        } else if n <= 5 {
+            Msg::new("tools.health.neverWent", "Bots never went to {{places}}. They may be hard to reach, cut off in the nav, or not worth going to.")
+        } else {
+            Msg::new("tools.health.neverWentMore", "Bots never went to {{places}} and {{more}} more. They may be hard to reach, cut off in the nav, or not worth going to.").arg("more", n - 5)
+        };
+        say(&mut warn, "warn", m.arg("places", shown.join(", ")).en(), None);
     }
     for c in &r.compared {
         say(&mut warn, "warn", c.clone(), None);
@@ -875,9 +921,14 @@ pub fn findings(r: &Report) -> Vec<Finding> {
     let mut out = bad;
     out.extend(warn);
     if out.is_empty() {
-        let used = r.coverage_pct.map(|c| format!(", used {c:.0}% of the map")).unwrap_or_default();
-        let fought = if FEW_KILLS.contains(&mode) { String::new() } else { format!(" ({:.2} kills a bot-minute)", r.kills_per_bot_min) };
-        out.push(Finding { level: "good".into(), text: format!("No problems found. Bots played{fought}{used} and rarely got stuck or fell."), spot: None, kind: None });
+        let kills = format!("{:.2}", r.kills_per_bot_min);
+        let text = match (FEW_KILLS.contains(&mode), r.coverage_pct) {
+            (false, Some(c)) => Msg::new("tools.health.fineKillsUsed", "No problems found. Bots played ({{kills}} kills a bot-minute), used {{pct}}% of the map and rarely got stuck or fell.").arg("kills", &kills).arg("pct", format!("{c:.0}")),
+            (false, None) => Msg::new("tools.health.fineKills", "No problems found. Bots played ({{kills}} kills a bot-minute) and rarely got stuck or fell.").arg("kills", &kills),
+            (true, Some(c)) => Msg::new("tools.health.fineUsed", "No problems found. Bots played, used {{pct}}% of the map and rarely got stuck or fell.").arg("pct", format!("{c:.0}")),
+            (true, None) => Msg::new("tools.health.fine", "No problems found. Bots played and rarely got stuck or fell."),
+        };
+        out.push(Finding { level: "good".into(), text: text.en(), spot: None, kind: None });
     }
     out
 }
@@ -921,6 +972,8 @@ fn shown(mut r: Report) -> Value {
     }
     let fail = failure(&r);
     let mut v = serde_json::to_value(&r).unwrap_or_default();
+    // (the findings' keys: a report can be more than the middleware's i18n::annotate reads)
+    crate::i18n::annotate(&mut v);
     if let Some(m) = fail {
         m.put(&mut v, "failed");
     }
@@ -943,21 +996,24 @@ pub fn compare(r: &Report, others: &[Report]) -> Vec<String> {
     }
     let pool: Vec<&Report> = latest.into_values().collect();
     type Get = fn(&Report) -> Option<f32>;
-    let checks: [(Get, f32, f32, &str); 4] = [
-        (|x| Some(x.stuck_pct), 1.0, 4.0, "Bots get stuck far more than on other {g} maps"),
-        (|x| Some(x.still_pct), 1.0, 15.0, "Bots stand still far more than on other {g} maps"),
-        (|x| Some(x.kills_per_bot_min), -1.0, 0.1, "Far fewer kills than on other {g} maps"),
-        (|x| x.coverage_pct, -1.0, 15.0, "Bots use far less of the map than on other {g} maps"),
+    use crate::i18n::Msg;
+    // (each against this mode's maps, {{mode}}, or all fighting modes'): the same English as
+    // "{label} ({v} here, {med} usually)."
+    let checks: [(Get, f32, f32, [Msg; 2]); 4] = [
+        (|x| Some(x.stuck_pct), 1.0, 4.0, [Msg::new("tools.health.cmpStuck", "Bots get stuck far more than on other {{mode}} maps ({{here}} here, {{usual}} usually)."), Msg::new("tools.health.cmpStuckAll", "Bots get stuck far more than on other fighting maps ({{here}} here, {{usual}} usually).")]),
+        (|x| Some(x.still_pct), 1.0, 15.0, [Msg::new("tools.health.cmpStill", "Bots stand still far more than on other {{mode}} maps ({{here}} here, {{usual}} usually)."), Msg::new("tools.health.cmpStillAll", "Bots stand still far more than on other fighting maps ({{here}} here, {{usual}} usually).")]),
+        (|x| Some(x.kills_per_bot_min), -1.0, 0.1, [Msg::new("tools.health.cmpKills", "Far fewer kills than on other {{mode}} maps ({{here}} here, {{usual}} usually)."), Msg::new("tools.health.cmpKillsAll", "Far fewer kills than on other fighting maps ({{here}} here, {{usual}} usually).")]),
+        (|x| x.coverage_pct, -1.0, 15.0, [Msg::new("tools.health.cmpUsed", "Bots use far less of the map than on other {{mode}} maps ({{here}} here, {{usual}} usually)."), Msg::new("tools.health.cmpUsedAll", "Bots use far less of the map than on other fighting maps ({{here}} here, {{usual}} usually).")]),
     ];
     for (i, (get, worse, margin, label)) in checks.iter().enumerate() {
         let Some(v) = get(r) else { continue };
         if i == 2 && FEW_KILLS.contains(&mode) || i == 1 && STILL_OK.contains(&mode) {
             continue;
         }
-        let mut group = mode.to_string();
+        let mut all = false;
         let mut vals: Vec<f32> = pool.iter().filter(|o| o.mode == mode).filter_map(|o| get(o)).collect();
         if vals.len() < 4 {
-            group = "fighting".into();
+            all = true;
             vals = pool.iter().filter(|o| !FEW_KILLS.contains(&o.mode.as_str()) && !STILL_OK.contains(&o.mode.as_str())).filter_map(|o| get(o)).collect();
         }
         if vals.len() < 4 {
@@ -967,7 +1023,8 @@ pub fn compare(r: &Report, others: &[Report]) -> Vec<String> {
         let mut dev: Vec<f32> = vals.iter().map(|x| (x - med).abs()).collect();
         let mad = median(&mut dev);
         if (v - med) * worse > (3.0 * mad).max(*margin) {
-            out.push(format!("{} ({v:.2} here, {med:.2} usually).", label.replace("{g}", &group)));
+            let m = if all { label[1].clone() } else { label[0].clone().arg("mode", mode) };
+            out.push(m.arg("here", format!("{v:.2}")).arg("usual", format!("{med:.2}")).en());
         }
     }
     out
@@ -1119,8 +1176,8 @@ fn busy_kind(game_ok: bool) -> Option<Busy> {
 
 fn busy_words(b: &Busy, w: Words) -> String {
     match (b, w) {
-        (Busy::Game, Words::Tools) => "Close the game first. The map simulator runs bots on a hidden server, and doesn't while you play.".into(),
-        (Busy::Server(name), Words::Tools) => format!("Stop your server \u{201c}{name}\u{201d} first. The map simulator doesn't run while one of your servers is running on this computer."),
+        (Busy::Game, Words::Tools) => crate::i18n::Msg::new("tools.health.busyGame", "Close the game first. The map simulator runs bots on a hidden server, and doesn't while you play.").en(),
+        (Busy::Server(name), Words::Tools) => crate::i18n::Msg::new("tools.health.busyServer", "Stop your server \u{201c}{{name}}\u{201d} first. The map simulator doesn't run while one of your servers is running on this computer.").arg("name", name).en(),
         (Busy::Game, Words::Career) => crate::i18n::Msg::new("tools.health.careerBusyGame", "Counter-Strike is open, and bots don't play on the hidden server while it is. Close it to go on.").en(),
         (Busy::Server(name), Words::Career) => crate::i18n::Msg::new("tools.health.careerBusyServer", "Your server “{{name}}” is running, and bots don't play on the hidden server while it is. Stop it to go on.").arg("name", name).en(),
         (Busy::Game, Words::YourNight) => crate::i18n::Msg::new("tools.health.yourNightBusyGame", "Counter-Strike is open. Close it, then press Let bots play.").en(),
@@ -1129,7 +1186,7 @@ fn busy_words(b: &Busy, w: Words) -> String {
 }
 
 fn setup_busy() -> Option<String> {
-    (crate::setup::current().state == "running").then(|| "Setup is busy right now (installing, or teaching bots a map). Try again when it's done.".to_string())
+    (crate::setup::current().state == "running").then(|| crate::i18n::Msg::new("studio.testrun.setupBusy", "Setup is busy right now (installing, or teaching bots a map). Try again when it's done.").en())
 }
 
 /// The player's servers on this computer a hidden copy can be made of, for a game.
@@ -1184,6 +1241,9 @@ struct Source {
 const FROM_GAME: &str = "game";
 /// How the page says it, when there's no server to copy.
 const FROM_GAME_NOTE: &str = "There's no server on this computer, so the simulator makes a hidden temporary one from your game's files and removes it afterward (the first time it downloads Valve's server, about 1 GB).";
+/// FROM_GAME_NOTE as a template (options sends its key as fromGame_key)
+#[allow(dead_code)]
+const FROM_GAME_TEXT: crate::i18n::Msg = crate::i18n::Msg::new("tools.health.fromGame", "There's no server on this computer, so the simulator makes a hidden temporary one from your game's files and removes it afterward (the first time it downloads Valve's server, about 1 GB).");
 
 /// Co-op Career (career/coop/nights.rs): the night on the hidden server is for people too: (match id,
 /// the UDP port friends reach it at, its join password). Set while one is being started or runs.
@@ -1275,11 +1335,11 @@ fn start_coop_password_ok(p: &str) -> bool {
 
 pub(crate) fn start_coop(st: &Shared, map: &str, minutes: u32, career: CareerRun, port: u16, password: String, files: Vec<(String, Vec<u8>)>, plugins: Vec<String>) -> Result<Value, String> {
     if !start_coop_password_ok(&password) {
-        return Err(INTERNAL.into());
+        return Err(internal());
     }
     // (paths inside the game folder only)
     if files.iter().any(|(rel, _)| rel.contains("..") || rel.starts_with('/') || rel.starts_with('\\') || rel.contains(':')) || plugins.iter().any(|p| !p.ends_with(".amxx") || !p.chars().all(|c| c.is_ascii_alphanumeric() || "_.-".contains(c))) {
-        return Err(INTERNAL.into());
+        return Err(internal());
     }
     *COOP_EXTRA.lock().unwrap_or_else(|e| e.into_inner()) = Some((career.match_id.clone(), files, plugins));
     *COOP.lock().unwrap_or_else(|e| e.into_inner()) = Some((career.match_id.clone(), port, password));
@@ -1383,7 +1443,7 @@ pub(crate) fn test_career_run(map: &str, career: CareerRun) -> Result<Option<Str
 
 /// A console command on the running Career night's server (co-op: kicking someone removed)
 pub(crate) fn career_cmd(cmd: &str) -> Result<String, String> {
-    let (pw, port) = CAREER_RCON.lock().unwrap_or_else(|e| e.into_inner()).clone().ok_or_else(|| INTERNAL.to_string())?;
+    let (pw, port) = CAREER_RCON.lock().unwrap_or_else(|e| e.into_inner()).clone().ok_or_else(internal)?;
     crate::rcon::Rcon::at(pw, "127.0.0.1", port).send(cmd).map_err(|e| format!("{e:?}"))
 }
 
@@ -1845,7 +1905,7 @@ fn play(p: &Plan, gdir: &Path) -> Result<(Ended, Vec<PathBuf>, String), String> 
     let out = std::fs::File::create(&logs[2]).map_err(|e| e.to_string())?;
     update(|r| {
         r.phase = "starting";
-        r.detail = format!("Starting the hidden server on {}", p.asked.map);
+        r.detail = crate::i18n::Msg::new("tools.health.step.starting", "Starting the hidden server on {{map}}").arg("map", &p.asked.map).en();
     });
     let game = p.src.game.clone();
     let args = || {
@@ -1904,7 +1964,7 @@ fn play(p: &Plan, gdir: &Path) -> Result<(Ended, Vec<PathBuf>, String), String> 
                 // (it closed at the SDL3 line under CrossOver: once more)
                 hang_retries += 1;
                 update(|r| r.detail = retry_detail("hang"));
-                restart(&mut child, format!("Starting the hidden server on {} again", p.asked.map))?;
+                restart(&mut child, crate::i18n::Msg::new("tools.health.step.again", "Starting the hidden server on {{map}} again").arg("map", &p.asked.map).en())?;
                 started = Instant::now();
                 continue;
             }
@@ -1914,13 +1974,13 @@ fn play(p: &Plan, gdir: &Path) -> Result<(Ended, Vec<PathBuf>, String), String> 
                 let wait = if cfg!(windows) { 15 } else { 3 };
                 update(|r| {
                     r.detail = if cfg!(windows) {
-                        "Steam didn't answer the hidden server: if Windows Firewall asks about it, choose Allow access. Trying again…".into()
+                        retry_detail("steam")
                     } else {
-                        format!("Starting the hidden server on {} again (Steam didn't answer)", p.asked.map)
+                        crate::i18n::Msg::new("tools.health.step.againSteam", "Starting the hidden server on {{map}} again (Steam didn't answer)").arg("map", &p.asked.map).en()
                     }
                 });
                 std::thread::sleep(Duration::from_secs(wait));
-                restart(&mut child, format!("Starting the hidden server on {} again", p.asked.map))?;
+                restart(&mut child, crate::i18n::Msg::new("tools.health.step.again", "Starting the hidden server on {{map}} again").arg("map", &p.asked.map).en())?;
                 started = Instant::now();
                 continue;
             }
@@ -2042,9 +2102,9 @@ fn play(p: &Plan, gdir: &Path) -> Result<(Ended, Vec<PathBuf>, String), String> 
                     }
                 }
                 let (r, m) = (v["round"].as_u64().unwrap_or(0), v["maxrounds"].as_u64().unwrap_or(0));
-                update(|run| run.detail = format!("Round {} of {m}: {} - {}", r + 1, v["score"][0], v["score"][1]));
+                update(|run| run.detail = crate::i18n::Msg::new("tools.health.step.roundScore", "Round {{round}} of {{of}}: {{a}} - {{b}}").arg("round", r + 1).arg("of", m).arg("a", &v["score"][0]).arg("b", &v["score"][1]).en());
             } else {
-                update(|run| run.detail = "Warming up".into());
+                update(|run| run.detail = crate::i18n::Msg::new("tools.health.step.warmingUp", "Warming up").en());
             }
             if playing.is_some_and(|t| t.elapsed() >= total + slow_extra) {
                 break Ended::Done;
@@ -2068,11 +2128,11 @@ fn play(p: &Plan, gdir: &Path) -> Result<(Ended, Vec<PathBuf>, String), String> 
             Some(_) if p.test.is_some() => {
                 let rounds = p.test.as_ref().map_or(0, |t| t.rounds);
                 let now = if let plans::Seen::Going(n) = tested { (n + 1).min(rounds) } else { 1 };
-                update(|r| r.detail = format!("Round {now} of {rounds}"));
+                update(|r| r.detail = crate::i18n::Msg::new("tools.health.step.round", "Round {{round}} of {{of}}").arg("round", now).arg("of", rounds).en());
             }
             Some(t) => {
                 let left = total.saturating_sub(t.elapsed()).as_secs();
-                update(|r| r.detail = format!("{} bots playing {} \u{00b7} {} left", p.asked.bots, p.asked.map, duration(left as f32)));
+                update(|r| r.detail = crate::i18n::Msg::new("tools.health.step.playing", "{{count}} bots playing {{map}} \u{00b7} {{time}} left").arg("count", p.asked.bots).arg("map", &p.asked.map).arg("time", duration(left as f32)).en());
             }
         }
     };
@@ -2176,13 +2236,13 @@ fn prepare(p: &Plan) -> Result<PathBuf, String> {
     // a copy of another server goes, so nothing of it carries over
     let mark = p.hidden.join(MARK);
     if p.hidden.exists() && std::fs::read_to_string(&mark).map(|s| s.trim() != p.src.id).unwrap_or(true) && p.hidden.file_name().is_some_and(|n| n == HIDDEN) {
-        update(|r| r.detail = "Clearing the old hidden server".into());
+        update(|r| r.detail = crate::i18n::Msg::new("studio.testrun.clearingOldServer", "Clearing the old hidden server").en());
         std::fs::remove_dir_all(&p.hidden).map_err(|e| crate::i18n::Msg::new("tools.health.couldntClearTheOldHidden", "Couldn't clear the old hidden server ({{reason}}).").arg("reason", &e).en())?;
     }
     let first = !crate::servers::hlds_in(&p.hidden).is_file();
     match &p.src.dir {
         Some(dir) => {
-            update(|r| r.detail = if first { format!("Making a hidden copy of \u{201c}{}\u{201d} (the first time takes a while)", p.src.name) } else { format!("Bringing the hidden copy of \u{201c}{}\u{201d} up to date", p.src.name) });
+            update(|r| r.detail = if first { crate::i18n::Msg::new("studio.testrun.makingHiddenCopy", "Making a hidden copy of \u{201c}{{name}}\u{201d} (the first time takes a while)").arg("name", &p.src.name).en() } else { crate::i18n::Msg::new("studio.testrun.bringingHiddenCopy", "Bringing the hidden copy of \u{201c}{{name}}\u{201d} up to date").arg("name", &p.src.name).en() });
             std::fs::create_dir_all(&p.hidden).map_err(|e| crate::i18n::Msg::new("navs.couldntMakeTheHiddenServers", "Couldn't make the hidden server's folder ({{reason}}).").arg("reason", &e).en())?;
             let _ = std::fs::write(&mark, &p.src.id);
             sync_copy(dir, &p.hidden, &STOP)?;
@@ -2193,7 +2253,7 @@ fn prepare(p: &Plan) -> Result<PathBuf, String> {
         }
         None => {}
     }
-    update(|r| r.detail = format!("Copying {} and its nav", p.map.name));
+    update(|r| r.detail = crate::i18n::Msg::new("tools.health.step.copyMap", "Copying {{map}} and its nav").arg("map", &p.map.name).en());
     copy_map(p, &gdir)?;
     // (the copy leaves out logs; AMX Mod X doesn't make its folder and says so as an error)
     let _ = std::fs::create_dir_all(gdir.join("addons/amxmodx/logs"));
@@ -2216,7 +2276,7 @@ fn prepare(p: &Plan) -> Result<PathBuf, String> {
         }
     }
     let install = crate::steam::Install { hl: p.hidden.clone(), kind: p.client.kind.clone(), bottle: p.client.bottle.clone(), games: vec![p.src.game.clone()], dedicated: true };
-    update(|r| r.detail = "Getting the recorder ready".into());
+    update(|r| r.detail = crate::i18n::Msg::new("tools.health.step.recorder", "Getting the recorder ready").en());
     // the marker that keeps gm_simrec to Career nights belongs to the player's own game: in the
     // hidden server (copied with your game's mode settings, or from a server made from your game
     // before servers::settings_filter left it out) the recorder recorded nothing, and the run
@@ -2226,7 +2286,7 @@ fn prepare(p: &Plan) -> Result<PathBuf, String> {
     // the weapon balance test: the custom weapon (and what it needs, its files and logic) from
     // this computer's game, as the hidden server's own block
     if let Some(d) = &p.duel {
-        update(|r| r.detail = format!("Bringing {} to the hidden server", d.custom));
+        update(|r| r.detail = crate::i18n::Msg::new("tools.health.step.bringing", "Bringing {{name}} to the hidden server").arg("name", &d.custom).en());
         let local = p.client.hl.join(&p.src.game);
         let mut used = std::collections::BTreeSet::new();
         used.insert(d.custom.clone());
@@ -2251,20 +2311,22 @@ fn run(p: Plan) -> Result<Option<String>, String> {
         Ended::Stopped => return Err(STOPPED.into()),
         Ended::Busy(why) => return Err(why.clone()),
         Ended::Done => {}
-        Ended::Closed => early = Some("the server closed by itself before the time was up.".to_string()),
-        Ended::NoStart => early = Some("the hidden server didn't come up within 4 minutes.".to_string()),
+        Ended::Closed => early = Some(closed_early()),
+        Ended::NoStart => early = Some(never_up()),
     }
     update(|r| {
         r.phase = "reading";
-        r.detail = "Reading the recording".into();
+        r.detail = crate::i18n::Msg::new("tools.health.step.reading", "Reading the recording").en();
     });
     let parsed: Vec<(PathBuf, Recording)> = recs.iter().filter_map(|f| Some((f.clone(), read_recording(f)?))).collect();
     if parsed.is_empty() {
         let con = read_console(&console);
-        let why = con.fatal.first().map(|l| format!(" The server said: \u{201c}{l}\u{201d}")).unwrap_or_default();
-        return Err(match ended {
-            Ended::Done => format!("Nothing was recorded. The recorder may not have loaded on the hidden server.{why}"),
-            _ => format!("The check ended early: {}{why}", early.unwrap_or_default()),
+        let said = con.fatal.first();
+        return Err(match (ended, said) {
+            (Ended::Done, None) => crate::i18n::Msg::new("tools.health.nothingRecorded", "Nothing was recorded. The recorder may not have loaded on the hidden server.").en(),
+            (Ended::Done, Some(l)) => crate::i18n::Msg::new("tools.health.nothingRecordedSaid", "Nothing was recorded. The recorder may not have loaded on the hidden server. The server said: \u{201c}{{line}}\u{201d}").arg("line", l).en(),
+            (_, None) => ended_early(&early.unwrap_or_default()),
+            (_, Some(l)) => crate::i18n::Msg::new("tools.health.endedEarlySaid", "The check ended early: {{text}} The server said: \u{201c}{{line}}\u{201d}").arg("text", early.unwrap_or_default()).arg("line", l).en(),
         });
     }
     let nav = crate::caps::read_file(&p.nav, "nav", crate::goldsrc::nav::MAX_NAV).ok().and_then(|b| Nav::parse(&b).ok()); // [Caps]
@@ -2401,8 +2463,8 @@ fn run_balance(mut p: Plan, skills: Vec<u8>, runs: u32) -> Result<Option<String>
 /// A hidden temporary server from the game's own files (servers::start_hidden_server, the
 /// setup job), waited for here with its progress shown as the run's.
 fn build_from_game(p: &Plan) -> Result<(), String> {
-    let res = p.res.clone().ok_or(INTERNAL)?;
-    update(|r| r.detail = "Setting up a hidden temporary server from your game's files".into());
+    let res = p.res.clone().ok_or_else(internal)?;
+    update(|r| r.detail = crate::i18n::Msg::new("studio.testrun.settingUpTemporaryServer", "Setting up a hidden temporary server from your game's files").en());
     let job = crate::servers::start_hidden_server(p.client.clone(), p.hidden.clone(), p.src.game.clone(), res)?;
     loop {
         std::thread::sleep(Duration::from_millis(500));
@@ -2414,11 +2476,11 @@ fn build_from_game(p: &Plan) -> Result<(), String> {
         let stopping = STOP.load(Ordering::SeqCst);
         update(|r| {
             r.detail = if stopping {
-                "Stopping when the server setup step in progress finishes".into()
+                crate::i18n::Msg::new("tools.health.step.stopAfterSetup", "Stopping when the server setup step in progress finishes").en()
             } else if step.is_empty() {
-                "Setting up a hidden temporary server from your game's files".into()
+                crate::i18n::Msg::new("studio.testrun.settingUpTemporaryServer", "Setting up a hidden temporary server from your game's files").en()
             } else {
-                format!("Hidden server: {step} ({:.0}%)", v.progress * 100.0)
+                crate::i18n::Msg::new("tools.health.step.setup", "Hidden server: {{text}} ({{pct}}%)").arg("text", &step).arg("pct", format!("{:.0}", v.progress * 100.0)).en()
             }
         });
         match v.state.as_str() {
@@ -2501,12 +2563,12 @@ struct StartReq {
 /// goes to the recordings folder (career-<match id>_...csv) for Replay; its name is in
 /// `out/recording.txt`.
 fn run_career(p: Plan) -> Result<Option<String>, String> {
-    let Some(c) = p.career.as_ref() else { return Err(INTERNAL.into()) };
+    let Some(c) = p.career.as_ref() else { return Err(internal()) };
     let gdir = prepare(&p)?;
     let (ended, recs, console) = play(&p, &gdir)?;
     update(|r| {
         r.phase = "reading";
-        r.detail = "Bringing the result in".into();
+        r.detail = crate::i18n::Msg::new("tools.health.step.result", "Bringing the result in").en();
     });
     std::fs::create_dir_all(&c.out).map_err(|e| e.to_string())?;
     let data = gdir.join("addons/amxmodx/data/gamemodes");
@@ -2528,7 +2590,7 @@ fn run_career(p: Plan) -> Result<Option<String>, String> {
     match ended {
         Ended::Stopped => Err(STOPPED.into()),
         Ended::Busy(why) => Err(why),
-        Ended::NoStart => Err("the hidden server didn't come up within 4 minutes.".into()),
+        Ended::NoStart => Err(never_up()),
         Ended::Closed | Ended::Done => Ok(None),
     }
 }
@@ -2583,7 +2645,7 @@ pub(crate) fn start_career(st: &Shared, map: &str, minutes: u32, career: CareerR
     let id = p.id.clone();
     std::thread::spawn(move || {
         let (hidden, game, temporary) = (p.hidden.clone(), p.src.game.clone(), p.src.dir.is_none());
-        let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| run_career(p))).unwrap_or_else(|_| Err(INTERNAL.into()));
+        let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| run_career(p))).unwrap_or_else(|_| Err(internal()));
         pkill_hidden(&hidden);
         // (a co-op night's console and password are gone with it)
         *CAREER_RCON.lock().unwrap_or_else(|e| e.into_inner()) = None;
@@ -2599,11 +2661,11 @@ pub(crate) fn start_career(st: &Shared, map: &str, minutes: u32, career: CareerR
         update(|run| match r {
             Ok(_) => {
                 run.phase = "done";
-                run.detail = "Done".into();
+                run.detail = crate::i18n::Msg::new("tools.health.step.done", "Done").en();
             }
             Err(e) if e == STOPPED => {
                 run.phase = "stopped";
-                run.detail = "Stopped".into();
+                run.detail = crate::i18n::Msg::new("tools.health.step.stopped", "Stopped").en();
             }
             Err(e) => {
                 run.phase = if run.busy.is_some() || e.starts_with("Close the game") || e.starts_with("Stop your server") { "stopped" } else { "failed" };
@@ -2649,7 +2711,7 @@ pub(crate) fn stop_career() -> bool {
     let career = RUN.lock().unwrap_or_else(|e| e.into_inner()).as_ref().is_some_and(|r| r.active() && r.kind == "career");
     if career {
         STOP.store(true, Ordering::SeqCst);
-        update(|r| r.detail = "Stopping".into());
+        update(|r| r.detail = crate::i18n::Msg::new("tools.health.step.stopping", "Stopping").en());
     }
     career
 }
@@ -2775,11 +2837,11 @@ fn start_with(st: &Shared, req: StartReq, balance: bool, quick: Option<u8>) -> R
     let id = p.id.clone();
     std::thread::spawn(move || {
         let (hidden, game, temporary) = (p.hidden.clone(), p.src.game.clone(), p.src.dir.is_none());
-        let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| if balance { run_balance(p, skills, runs) } else { run(p) })).unwrap_or_else(|_| Err(INTERNAL.into()));
+        let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| if balance { run_balance(p, skills, runs) } else { run(p) })).unwrap_or_else(|_| Err(internal()));
         pkill_hidden(&hidden);
         if temporary {
             // made from the game for this run: it goes (Valve's download in .base stays)
-            update(|run| run.detail = "Removing the hidden server".into());
+            update(|run| run.detail = crate::i18n::Msg::new("tools.health.step.removing", "Removing the hidden server").en());
             // (LS_KEEP_SIM_SERVER: kept, to look into a failed run)
             if hidden.file_name().is_some_and(|n| n == HIDDEN) && std::env::var_os("LS_KEEP_SIM_SERVER").is_none() {
                 let _ = std::fs::remove_dir_all(&hidden);
@@ -2790,12 +2852,12 @@ fn start_with(st: &Shared, req: StartReq, balance: bool, quick: Option<u8>) -> R
         update(|run| match r {
             Ok(rep) => {
                 run.phase = "done";
-                run.detail = "Done".into();
+                run.detail = crate::i18n::Msg::new("tools.health.step.done", "Done").en();
                 run.report = rep;
             }
             Err(e) if e == STOPPED => {
                 run.phase = "stopped";
-                run.detail = "Stopped".into();
+                run.detail = crate::i18n::Msg::new("tools.health.step.stopped", "Stopped").en();
             }
             Err(e) => {
                 run.phase = if e.starts_with("Close the game") || e.starts_with("Stop your server") { "stopped" } else { "failed" };
@@ -2852,15 +2914,23 @@ fn options(st: &Shared, map: &str) -> Result<Value, String> {
     let modes: Vec<Value> = modes_from(&src, &game.hl).into_iter().map(|(id, name)| json!({"id": id, "name": name})).collect();
     let presets = crate::sys::read_latin1(&gdir.join("addons/amxmodx/configs/gamemodes/mappresets.ini")).unwrap_or_default();
     let mode = preset_mode(&presets, &m.name).filter(|x| modes.iter().any(|v| v["id"] == json!(x))).unwrap_or_else(|| "classic".into());
-    let why = nav.is_none().then(|| format!("Bots don't know {} yet: it has no nav. Teach them the map first (Maps, then Teach bots), then check it.", m.name));
-    Ok(json!({
+    let why = nav.is_none().then(|| crate::i18n::Msg::new("tools.health.botsDontKnowNo", "Bots don't know {{name}} yet: it has no nav. Teach them the map first (Maps, then Teach bots), then check it.").arg("name", &m.name).en());
+    let mut v = json!({
         "map": m.name, "game": gf, "hasNav": nav.is_some(), "hasKnowledge": lsv.is_some(),
         "servers": list.iter().map(|e| json!({"id": e.id, "name": e.name})).collect::<Vec<_>>(),
         "server": first.map(|e| e.id.clone()), "modes": modes, "mode": mode, "duelModes": balance::DUEL_MODES,
         "fromGame": first.is_none().then_some(FROM_GAME_NOTE),
         "bots": 12, "minutes": 5, "limits": {"minutes": [MINUTES.0, MINUTES.1], "bots": [BOTS.0, BOTS.1]},
         "why": why, "busy": setup_busy().or_else(user_busy), "running": running_now(),
-    }))
+    });
+    // (busy and fromGame aren't fields the middleware looks at: their keys here)
+    for field in ["busy", "fromGame"] {
+        if let Some((k, a)) = v[field].as_str().and_then(crate::i18n::key_of) {
+            v[format!("{field}_key")] = json!(k);
+            v[format!("{field}_args")] = a;
+        }
+    }
+    Ok(v)
 }
 
 fn summary(r: &Report) -> Value {
@@ -2871,6 +2941,7 @@ fn summary(r: &Report) -> Value {
         "bots": r.bots_wanted, "verdict": r.verdict, "headline": r.findings.first().map(|f| f.text.clone()).unwrap_or_default(),
         "problems": r.findings.iter().filter(|f| f.level != "good").count(),
     });
+    crate::i18n::annotate(&mut v);
     // (a run that didn't finish says so in the list, not as one more problem with the map)
     if let Some(m) = failure(&r) {
         m.put(&mut v, "failed");
@@ -2938,7 +3009,7 @@ pub(crate) fn run_now() -> Value {
 pub(crate) fn stop_run() {
     if running_now() {
         STOP.store(true, Ordering::SeqCst);
-        update(|r| r.detail = "Stopping".into());
+        update(|r| r.detail = crate::i18n::Msg::new("tools.health.step.stopping", "Stopping").en());
     }
 }
 
@@ -2974,7 +3045,7 @@ pub(crate) fn kept_recording(name: &str) -> Option<Recording> {
 // ---- routes ---------------------------------------------------------------------------------
 
 async fn blocking(f: impl FnOnce() -> Result<Value, String> + Send + 'static) -> Response {
-    let r = tokio::task::spawn_blocking(f).await.unwrap_or_else(|_| Err(INTERNAL.into()));
+    let r = tokio::task::spawn_blocking(f).await.unwrap_or_else(|_| Err(internal()));
     match r {
         Ok(v) => Json(v).into_response(),
         Err(e) => Json(json!({"error": e})).into_response(),
@@ -3024,7 +3095,7 @@ async fn api_cancel(h: HeaderMap) -> Response {
         return Json(json!({"error": crate::i18n::Msg::new("tools.health.theresNoSimulationRunning", "There's no simulation running.").en()})).into_response();
     }
     STOP.store(true, Ordering::SeqCst);
-    update(|r| r.detail = "Stopping".into());
+    update(|r| r.detail = crate::i18n::Msg::new("tools.health.step.stopping", "Stopping").en());
     Json(json!({"ok": true})).into_response()
 }
 

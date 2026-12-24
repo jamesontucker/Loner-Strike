@@ -250,8 +250,8 @@ pub fn dark_rooms(scan: &Scan, f: &Field, out: &mut Vec<Issue>) {
         let best = cells.iter().min_by(|a, b| (f.center(**a) - mid).len().total_cmp(&(f.center(**b) - mid).len())).copied().unwrap_or(first[id]);
         out.push(Issue {
             at: Some(at(f.center(best))),
-            hint: Some("Place a light (or use a light texture); without one the room is pitch black.".into()),
-            ..issue(Level::Warning, "dark-room", format!("An enclosed space (about {} units across) has no light in it.", ((*size as f64) * f.s.powi(3)).cbrt().round()))
+            hint: Some(crate::i18n::Msg::new("editor.checks.views.darkRoomHint", "Place a light (or use a light texture); without one the room is pitch black.").en()),
+            ..issue(Level::Warning, "dark-room", crate::i18n::Msg::new("editor.checks.views.darkRoom", "An enclosed space (about {{size}} units across) has no light in it.").arg("size", ((*size as f64) * f.s.powi(3)).cbrt().round()).en())
         });
     }
 }
@@ -407,7 +407,8 @@ pub fn pvs_counts(b: &[u8]) -> Result<Vec<(Vec3, usize)>, String> {
     Ok(out)
 }
 
-/// The heaviest views, a few spots far apart, over `limit` faces.
+/// The heaviest views, a few spots far apart, over `limit` faces. `source`: where the numbers
+/// come from, a message of its own (it goes in as the message's {{text}}: the panel translates both).
 pub fn heavy_views(points: &[(Vec3, usize)], limit: usize, source: &str, out: &mut Vec<Issue>) {
     let mut v: Vec<&(Vec3, usize)> = points.iter().filter(|(_, n)| *n > limit).collect();
     v.sort_by(|a, b| b.1.cmp(&a.1));
@@ -419,8 +420,8 @@ pub fn heavy_views(points: &[(Vec3, usize)], limit: usize, source: &str, out: &m
         if let Some((p, n)) = v.first() {
             out.push(Issue {
                 at: Some(at(*p)),
-                hint: Some("Most places see most of the map, so VIS can't cut it down. Block long sight lines (walls, hills, buildings), add HINT brushes at the openings, make small detail func_detail and NULL faces nobody sees.".into()),
-                ..issue(Level::Info, "heavy-view", format!("The whole map is heavy to draw: half of it sees {median}+ faces, up to {n} ({source})."))
+                hint: Some(crate::i18n::Msg::new("editor.checks.views.openMapHint", "Most places see most of the map, so VIS can't cut it down. Block long sight lines (walls, hills, buildings), add HINT brushes at the openings, make small detail func_detail and NULL faces nobody sees.").en()),
+                ..issue(Level::Info, "heavy-view", crate::i18n::Msg::new("editor.checks.views.openMap", "The whole map is heavy to draw: half of it sees {{median}}+ faces, up to {{most}} ({{text}}).").arg("median", median).arg("most", n).arg("text", source).en())
             });
         }
         return;
@@ -436,8 +437,8 @@ pub fn heavy_views(points: &[(Vec3, usize)], limit: usize, source: &str, out: &m
         picked.push(*p);
         out.push(Issue {
             at: Some(at(*p)),
-            hint: Some("Split long views with HINT brushes, turn small detail into func_detail so it doesn't cut the world, and NULL faces nobody sees.".into()),
-            ..issue(Level::Info, "heavy-view", format!("Heavy view: about {n} faces can be in sight here ({source})."))
+            hint: Some(crate::i18n::Msg::new("editor.checks.views.heavyHint", "Split long views with HINT brushes, turn small detail into func_detail so it doesn't cut the world, and NULL faces nobody sees.").en()),
+            ..issue(Level::Info, "heavy-view", crate::i18n::Msg::new("editor.checks.views.heavy", "Heavy view: about {{faces}} faces can be in sight here ({{text}}).").arg("faces", n).arg("text", source).en())
         });
     }
 }

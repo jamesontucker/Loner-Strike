@@ -1,6 +1,6 @@
 // A night's stops (career/crash.rs): why the game stopped (crash, leaving, or not known), whether it
 // counted as leaving, and where the night went on from. The words follow crash.rs words().
-import { useT, type T } from "../../i18n";
+import { serverText, useT, type T } from "../../i18n";
 import type { Night, Stop } from "./types";
 
 const WHAT: Record<string, string> = { power: "power", hang: "hang", restart: "restart", engine_error: "engineError", killed: "killed", app_crashed: "appCrashed" };
@@ -26,11 +26,23 @@ export function stopText(t: T, s: Stop, hard: boolean) {
   return [what, count, next].filter(Boolean).join(" ");
 }
 
+/** A night's note in the page's language: the one its last stop wrote (crash.rs stopNote) in the
+ *  stop's own words (and the hidden server's own words after them), else the app's message */
+export function noteText(t: T, n: Night, hard: boolean): string {
+  const last = n.stoplog?.[n.stoplog.length - 1];
+  if (last && n.stopNote && n.stopNote === n.note) {
+    const err = last.evidence?.error;
+    const why = last.server && typeof err === "string" && err && !last.evidence?.busy ? ` (${err})` : "";
+    return stopText(t, last, hard) + why;
+  }
+  return serverText(n, "note");
+}
+
 /** The last stop of a night that's stopped now, in plain words (else the night's note) */
 export function StopNote({ n, hard, className }: { n: Night; hard: boolean; className?: string }) {
   const { t } = useT("career");
   const last = n.stoplog?.[n.stoplog.length - 1];
-  if (!last) return n.note ? <p className={className ?? "wk-sm wk-dim"}>{n.note}</p> : null;
+  if (!last) return n.note ? <p className={className ?? "wk-sm wk-dim"}>{serverText(n, "note")}</p> : null;
   return <p className={`${className ?? "wk-sm"} ${last.kind === "crash" || !last.counts ? "wk-dim" : "career-warn"}`}>{stopText(t, last, hard)}</p>;
 }
 

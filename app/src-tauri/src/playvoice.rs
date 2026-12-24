@@ -257,7 +257,7 @@ pub fn sync_userconfig(dir: &Path) -> Result<Vec<String>, String> {
     let (lines, keep) = plan_block(&keys, &all, &cfg.binds, &bound);
     let new = with_block(&old, &lines);
     if new != old && !(old.is_empty() && lines.is_empty()) {
-        crate::safety::before("Play voice", "Changed userconfig.cfg", &path);
+        crate::safety::before("Play voice", &crate::i18n::Msg::new("tools.playercfg.history.changed", "Changed userconfig.cfg").en(), &path);
         crate::sys::make_writable(&path);
         crate::sys::write_latin1_atomic(&path, &new).map_err(|e| crate::i18n::Msg::new("playvoice.couldntSaveKey", "Couldn't save the push-to-talk key in userconfig.cfg ({{reason}}).").arg("reason", &e).en())?;
     }

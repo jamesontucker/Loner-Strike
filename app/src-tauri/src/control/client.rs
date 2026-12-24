@@ -212,7 +212,7 @@ pub fn accept(invite: &str, name: &str) -> Result<Shared, String> {
     // the list it goes into can be read and saved, before the invite (which works once) is used
     read_all()?;
     let _ = std::fs::create_dir_all(crate::sys::app_dir());
-    let mut last = String::from("Couldn't reach the owner's Loner-Strike.");
+    let mut last = crate::i18n::Msg::new("control.client.ownerUnreachable", "Couldn't reach the owner's Loner-Strike.").en();
     for a in &t.a {
         let Ok((base, c)) = endpoint(a, t.p, &t.f) else { continue };
         let r = c.post(format!("{base}/api/control/redeem")).json(&json!({"invite": t.c, "name": name, "version": VERSION})).send();
@@ -221,11 +221,11 @@ pub fn accept(invite: &str, name: &str) -> Result<Shared, String> {
             Ok(r) => crate::caps::read_up_to(r, "answer", 1 << 20).ok().and_then(|b| serde_json::from_slice(&b).ok()).ok_or_else(|| crate::i18n::Msg::new("control.client.theOwnersLonerStrikeAnswered", "The owner's Loner-Strike answered strangely. Try again.").en())?,
             // only when it never got there is the next address tried: an invite works once
             Err(e) if not_owner(&e) => {
-                last = format!("Something answered at {a}, but it isn't the Loner-Strike that made this invite. Ask the owner for a new invite.");
+                last = crate::i18n::Msg::new("control.client.notTheOwner", "Something answered at {{address}}, but it isn't the Loner-Strike that made this invite. Ask the owner for a new invite.").arg("address", a).en();
                 continue;
             }
             Err(e) if e.is_connect() => {
-                last = format!("Couldn't reach the owner's Loner-Strike at {a}. It has to be open, and reachable from here.");
+                last = crate::i18n::Msg::new("control.client.ownerUnreachableAt", "Couldn't reach the owner's Loner-Strike at {{address}}. It has to be open, and reachable from here.").arg("address", a).en();
                 continue;
             }
             Err(_) => return Err(crate::i18n::Msg::new("control.client.ownersLonerStrikeDidnt", "The owner's Loner-Strike at {{address}} didn't answer in time. Check with them whether you're in their list; if not, ask for a new invite.").arg("address", &a).en()),
@@ -274,7 +274,7 @@ pub fn leave(id: &str) -> Result<(), String> {
 /// One request to the owner's app for this shared server, trying its addresses in order.
 /// Returns (status, content type, body).
 pub fn call(s: &Shared, method: &str, path_and_query: &str, content_type: Option<&str>, body: Bytes) -> Result<(u16, String, Bytes), String> {
-    let mut last = format!("Couldn't reach the owner's Loner-Strike for {}. It has to be open, and reachable from here.", s.name);
+    let mut last = crate::i18n::Msg::new("control.client.ownerUnreachableFor", "Couldn't reach the owner's Loner-Strike for {{name}}. It has to be open, and reachable from here.").arg("name", &s.name).en();
     for a in &s.addresses {
         let Ok((base, c)) = endpoint(a, super::DEFAULT_PORT, &s.fingerprint) else { continue };
         let url = format!("{base}{path_and_query}");
@@ -301,7 +301,7 @@ pub fn call(s: &Shared, method: &str, path_and_query: &str, content_type: Option
             // the next address only when this one was never reached: a change that may have
             // got there isn't sent twice
             Err(e) if not_owner(&e) => {
-                last = format!("The owner's Loner-Strike for {} has a new security certificate since you joined (it was set up again, or the address is someone else's now). Ask them for a new invite.", s.name);
+                last = crate::i18n::Msg::new("control.client.newCertificate", "The owner's Loner-Strike for {{name}} has a new security certificate since you joined (it was set up again, or the address is someone else's now). Ask them for a new invite.").arg("name", &s.name).en();
                 continue;
             }
             Err(e) if e.is_connect() => continue,

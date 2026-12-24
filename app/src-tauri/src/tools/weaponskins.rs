@@ -641,7 +641,7 @@ fn color_of(v: &Value) -> Option<String> {
 /// A sticker checked and tidied: its picture (any size up to 1024 a side), place, size, turn,
 /// mirror, opacity, and how it was made (picture, text or shape, with those settings).
 pub fn check_layer(l: &Value) -> Result<Value, String> {
-    let bad = || "That skin has a sticker that isn't readable.".to_string();
+    let bad = || crate::i18n::Msg::new("tools.skins.stickerUnreadable", "That skin has a sticker that isn't readable.").en();
     let kind = l["kind"].as_str().filter(|k| ["image", "text", "shape"].contains(k)).ok_or_else(bad)?;
     let png = l["png"].as_str().ok_or_else(bad)?;
     decode_any_png(png)?;
@@ -682,7 +682,7 @@ pub fn check_look(l: &Value, w: u32, h: u32) -> Result<Option<Value>, String> {
     if l.is_null() {
         return Ok(None);
     }
-    let bad = || "That skin has a texture look that isn't readable.".to_string();
+    let bad = || crate::i18n::Msg::new("tools.skins.lookUnreadable", "That skin has a texture look that isn't readable.").en();
     if !l.is_object() {
         return Err(bad());
     }
@@ -982,7 +982,7 @@ fn build_loaded(l: Loaded, base: &Path, rel: &str, textures: &[&Value], stickers
             l.model.textures.iter().position(|x| x.name.eq_ignore_ascii_case(name) && x.width == w && x.height == h)
         };
         let Some(at) = at else {
-            skipped.push(format!("{name} in {rel} (your game's model has no texture like it)"));
+            skipped.push(crate::i18n::Msg::new("tools.skins.skippedTexture", "{{name}} in {{path}} (your game's model has no texture like it)").arg("name", name).arg("path", &rel).en());
             continue;
         };
         look.entry(at).or_insert(decode_png(t["png"].as_str().unwrap_or(""), w, h)?);
@@ -1060,11 +1060,11 @@ fn build(g: &crate::game::Game, s: &Value, tmp: &Path, only: Option<&str>) -> Re
     for (k, m) in models.iter().enumerate() {
         let rel = m["path"].as_str().unwrap_or("").to_string();
         if !allowed.iter().any(|a| a.eq_ignore_ascii_case(&rel)) {
-            skipped.push(format!("{rel} (not one of this weapon's models)"));
+            skipped.push(crate::i18n::Msg::new("tools.skins.skippedNotWeapons", "{{path}} (not one of this weapon's models)").arg("path", &rel).en());
             continue;
         }
         let Some(base) = base_file(g, &rel, false) else {
-            skipped.push(format!("{rel} (not in your game)"));
+            skipped.push(crate::i18n::Msg::new("tools.skins.skippedNotInGame", "{{path}} (not in your game)").arg("path", &rel).en());
             continue;
         };
         let mut textures: Vec<&Value> = m["textures"].as_array().into_iter().flatten().collect();
@@ -1132,7 +1132,9 @@ pub fn apply(g: &crate::game::Game, id: &str) -> Result<Value, String> {
         }
         let _lock = crate::gamebanana::RECORDS.lock().unwrap_or_else(|e| e.into_inner());
         install(g, id, &s["name"], &weapon, id, &files)?;
-        Ok(json!({"ok": true, "files": files.len(), "skipped": skipped}))
+        let mut v = json!({"ok": true, "files": files.len(), "skipped": skipped});
+        super::community::list_keys(&mut v, &["skipped"]);
+        Ok(v)
     })();
     let _ = std::fs::remove_dir_all(&tmp);
     r
@@ -1224,7 +1226,9 @@ fn apply_hands(g: &crate::game::Game, id: &str) -> Result<Value, String> {
         set_hands_applied(g, None)?;
         return Err(crate::i18n::Msg::new("tools.skins.noneYourGamesView", "None of your game's view models has those hand textures.").en().into());
     }
-    Ok(json!({"ok": true, "files": n, "skipped": skipped}))
+    let mut v = json!({"ok": true, "files": n, "skipped": skipped});
+    super::community::list_keys(&mut v, &["skipped"]);
+    Ok(v)
 }
 
 fn revert_hands(g: &crate::game::Game) -> Result<usize, String> {
@@ -1289,7 +1293,7 @@ async fn api_save(State(st): State<Shared>, h: HeaderMap, body: Bytes) -> Respon
         return forbidden();
     }
     if body.len() as u64 > MAX_SKIN {
-        return fail("That skin is too big.");
+        return fail(crate::i18n::Msg::new("tools.skins.skinTooBig", "That skin is too big.").en());
     }
     let Ok(v) = serde_json::from_slice::<Value>(&body) else { return fail("bad request") };
     match game(&st) {
@@ -1494,7 +1498,7 @@ fn skin_blockers(s: &Value) -> (Vec<String>, Vec<String>) {
         if super::weaponkind::is_shared_name(n) {
             needs.push(n.to_string());
         } else {
-            blockers.push(format!("It's a skin of {n}, your own Weapon Studio weapon: others don't have that weapon. Share the weapon in Weapon Studio first, or share skins of game weapons and of weapons from Community."));
+            blockers.push(crate::i18n::Msg::new("tools.skins.ownWeaponSkin", "It's a skin of {{name}}, your own Weapon Studio weapon: others don't have that weapon. Share the weapon in Weapon Studio first, or share skins of game weapons and of weapons from Community.").arg("name", n).en());
         }
     }
     (blockers, needs)
@@ -1506,7 +1510,10 @@ pub fn readiness(g: &crate::game::Game, id: &str) -> Result<Value, String> {
     let paths: Vec<String> = s["models"].as_array().into_iter().flatten().filter_map(|m| m["path"].as_str().map(str::to_string)).collect();
     let w = s["weapon"].as_str().unwrap_or("");
     let label = target_label(w);
-    Ok(json!({"id": id, "name": s["name"], "weapon": s["weapon"], "label": label, "textures": tex_count(&s), "models": paths, "needs": needs, "blockers": blockers, "member": super::community::known_member()}))
+    let mut v = json!({"id": id, "name": s["name"], "weapon": s["weapon"], "label": label, "textures": tex_count(&s), "models": paths, "needs": needs, "blockers": blockers, "member": super::community::known_member()});
+    // (each blocker's key, for Publish to show it translated)
+    super::community::list_keys(&mut v, &["blockers"]);
+    Ok(v)
 }
 
 pub fn build_package(g: &crate::game::Game, id: &str, req: &SkinPublishReq, out_dir: &Path) -> Result<super::community::Package, String> {
@@ -1659,7 +1666,7 @@ pub fn install_shared(g: &crate::game::Game, src: &Path, mut note: super::commun
         let _ = std::fs::remove_file(skin_path(g, &id)?);
         return Err(e);
     }
-    let msg = if r["reapplied"] == json!(true) { "Updated the skin, and in your game too.".to_string() } else { "Added the skin to Skin Studio. Apply it there to see it in your game.".to_string() };
+    let msg = if r["reapplied"] == json!(true) { crate::i18n::Msg::new("tools.skins.installedUpdated", "Updated the skin, and in your game too.") } else { crate::i18n::Msg::new("tools.skins.installedAdded", "Added the skin to Skin Studio. Apply it there to see it in your game.") }.en();
     Ok(json!({"ok": true, "kind": "skin", "skin": id, "message": msg}))
 }
 
@@ -1779,7 +1786,7 @@ async fn api_spot(State(st): State<Shared>, Query(q): Query<SpotQ>) -> Response 
             let rel = model_rel(&q.path).ok_or_else(|| crate::i18n::Msg::new("tools.skins.isntWeaponModel", "That isn't a weapon model.").en())?;
             let path = base_file(&g, &rel, q.current).ok_or_else(|| crate::i18n::Msg::new("tools.skins.modelIsntGameFolder", "That model isn't in the game folder.").en())?;
             let m = model_cached(&path)?;
-            let spot = super::playerskins::Spot::parse(&q.spot).ok_or("Unknown place.")?;
+            let spot = super::playerskins::Spot::parse(&q.spot).ok_or_else(|| crate::i18n::Msg::new("tools.skins.unknownPlace", "Unknown place.").en())?;
             let p = super::playerskins::preset(&m, spot).ok_or_else(|| crate::i18n::Msg::new("tools.skins.couldntFindPlaceModel", "Couldn't find that place on this model.").en())?;
             Ok(json!({"point": p.point, "normal": p.normal, "width": p.width, "height": p.height, "angle": p.angle}))
         })
@@ -1860,7 +1867,9 @@ pub fn send_to_server(g: &crate::game::Game, id: &str, game_dir: &Path, remove: 
             }
             crate::servercontent::save(game_dir, &items)?;
         }
-        Ok(json!({"ok": true, "files": placed, "skipped": skipped}))
+        let mut v = json!({"ok": true, "files": placed, "skipped": skipped});
+        super::community::list_keys(&mut v, &["skipped"]);
+        Ok(v)
     })();
     let _ = std::fs::remove_dir_all(&tmp);
     r
@@ -1914,7 +1923,7 @@ async fn api_send(State(st): State<Shared>, h: HeaderMap, Json(q): Json<SendReq>
             crate::servers::mark_changed(&e.id);
             if e.remote.is_some() {
                 if let Err(err) = crate::servers::sync(&e, false) {
-                    v["warning"] = json!(format!("Saved in its copy here, but the upload failed ({err}). It goes up with the next upload."));
+                    v["warning"] = json!(crate::i18n::Msg::new("tools.classes.send.uploadFailed", "Saved in its copy here, but the upload failed ({{reason}}). It goes up with the next upload.").arg("reason", err).en());
                 }
             }
             Ok(v)

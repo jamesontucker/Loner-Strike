@@ -66,6 +66,19 @@ pub fn try_refusal(s: Status) -> Option<&'static str> {
 /// What Get says for a creation whose page or file is gone.
 pub const WITHDRAWN: &str = "This creation was withdrawn from GameBanana (its page or file is gone), so it can't be downloaded any more.";
 
+/// The fixed texts above and in Kind::no_installer as messages, the same English, so a reply
+/// that carries one gets its key (i18n::annotate) and the page shows it translated
+#[allow(dead_code)]
+const FIXED_TEXTS: [crate::i18n::Msg; 7] = [
+    crate::i18n::Msg::new("tools.community.unlisted", "The author unlisted this creation, so it isn't installed from Community any more."),
+    crate::i18n::Msg::new("tools.community.withdrawn", "This creation was withdrawn from GameBanana (its page or file is gone), so it can't be downloaded any more."),
+    crate::i18n::Msg::new("tools.community.pluginRefusal", "Plugin modes can't be shared yet. Make it in Game Mode Studio, which builds a mode's code on each player's computer."),
+    crate::i18n::Msg::new("tools.community.noInstallerMode", "Game modes install with the Game Mode Studio, which is still coming. Open the page to read about it."),
+    crate::i18n::Msg::new("tools.community.noInstallerPrefab", "Prefabs go into the map editor's prefab library."),
+    crate::i18n::Msg::new("tools.community.noInstaller", "The app can't install this kind of file. Open the page to get it."),
+    crate::i18n::Msg::new("tools.community.untagged", "This page doesn't carry the Loner-Strike tag any more."),
+];
+
 /// Unlisting and listing again (the author, with the page's proof: docs/COMMUNITY.md "Unlisting").
 pub const UNLIST_URL: &str = "https://list.lonerstrike.com/community/unlist";
 /// What a report can say is wrong (the list service takes exactly these).
@@ -1124,7 +1137,7 @@ pub fn trust(kind: Kind, item: Option<&Item>, revoked: bool) -> Trust {
         if kind == Kind::Weapon || kind == Kind::Class {
             if let Some(i) = item.filter(|i| !i.creatures.is_empty()) {
                 let names: Vec<&str> = i.creatures.iter().map(|c| c.name.as_str()).collect();
-                return t("contentCreatures", "content", "Content", true, Some(format!("It brings the creature types it spawns: {}. They go into your creatures.ini as its own block (removed with it). Install it?", names.join(", "))), "Only content is installed (a weapon, its creatures, models and sounds); nothing that runs code.");
+                return t("contentCreatures", "content", "Content", true, Some(crate::i18n::Msg::new("tools.community.bringsCreatures", "It brings the creature types it spawns: {{names}}. They go into your creatures.ini as its own block (removed with it). Install it?").arg("names", names.join(", ")).en()), "Only content is installed (a weapon, its creatures, models and sounds); nothing that runs code.");
             }
         }
         return t("content", "content", "Content", true, None, "Only map content is installed (maps, textures, models, sounds); nothing that runs code.");
@@ -1199,7 +1212,7 @@ pub(crate) fn other_game_note(it: Option<&Item>, game: &str) -> Option<String> {
         return None;
     }
     let made_for = games.iter().map(|g| game_name(g)).collect::<Vec<_>>().join(" and ");
-    Some(format!("This was made for {made_for}, and you're playing {}. It may not work here. Install it anyway?", game_name(game)))
+    Some(crate::i18n::Msg::new("tools.community.otherGame", "This was made for {{madeFor}}, and you're playing {{game}}. It may not work here. Install it anyway?").arg("madeFor", made_for).arg("game", game_name(game)).en())
 }
 
 /// One row of the list: GameBanana's facts, the index's extras, the trust rules' answer.
@@ -1315,7 +1328,7 @@ pub fn skin_weapons(items: &[Value]) -> Vec<Value> {
     let mut counts: Vec<(String, String, u32)> = Vec::new();
     for v in items.iter().filter(|v| v["kind"] == json!("skin")) {
         let Some(w) = v["skin"]["weapon"].as_str() else { continue };
-        let (key, label) = if w.starts_with("custom:") { ("custom".to_string(), "Weapon Studio weapons".to_string()) } else { (w.to_string(), super::weaponskins::target_label(w)) };
+        let (key, label) = if w.starts_with("custom:") { ("custom".to_string(), crate::i18n::Msg::new("tools.community.customWeapons", "Weapon Studio weapons").en()) } else { (w.to_string(), super::weaponskins::target_label(w)) };
         match counts.iter_mut().find(|c| c.0 == key) {
             Some(c) => c.2 += 1,
             None => counts.push((key, label, 1)),
@@ -1688,8 +1701,11 @@ pub fn creatures_gate(src: &Path, listed: &[super::creaturepack::ItemCreature], 
     }
     let mut codes = said_yes_to.to_vec();
     codes.extend(new.iter().map(|t| format!("creature:{t}")));
-    let q = format!("It brings creature types its listing doesn't name: {}. They go into your creatures.ini as its own block (removed with it). Install it?", new.iter().map(|t| t.as_str()).collect::<Vec<_>>().join(", "));
-    Ok(Some(json!({"ok": false, "needsConfirm": q, "riskCodes": codes, "creatures": new})))
+    let q = crate::i18n::Msg::new("tools.community.unlistedCreatures", "It brings creature types its listing doesn't name: {{names}}. They go into your creatures.ini as its own block (removed with it). Install it?").arg("names", new.iter().map(|t| t.as_str()).collect::<Vec<_>>().join(", "));
+    // (needsConfirm with its key beside it, for the page)
+    let mut v = json!({"ok": false, "riskCodes": codes, "creatures": new});
+    q.put(&mut v, "needsConfirm");
+    Ok(Some(v))
 }
 
 /// How deep what's shared may use what's shared.
@@ -1714,7 +1730,20 @@ pub fn weapons_question(it: &Item, idx: &Index, game_dir: &Path) -> Option<Value
     let names = needed_words(it, idx, game_dir);
     let words: Vec<&str> = [(Kind::Creature, "creatures"), (Kind::Weapon, "custom weapons"), (Kind::Class, "classes")].into_iter().filter(|(k, _)| can.iter().any(|d| d.0 == *k)).map(|(_, w)| w).collect();
     let what = words.join(" and ");
-    Some(json!({"ok": false, "askWeapons": list, "question": format!("It uses {what} this game doesn't have: {}. Get them from Community too?", names.join(", "))}))
+    // (one message per mix of kinds: the words are part of it, not a value)
+    let q = match what.as_str() {
+        "creatures" => crate::i18n::Msg::new("tools.community.usesCreatures", "It uses creatures this game doesn't have: {{names}}. Get them from Community too?"),
+        "custom weapons" => crate::i18n::Msg::new("tools.community.usesWeapons", "It uses custom weapons this game doesn't have: {{names}}. Get them from Community too?"),
+        "classes" => crate::i18n::Msg::new("tools.community.usesClasses", "It uses classes this game doesn't have: {{names}}. Get them from Community too?"),
+        "creatures and custom weapons" => crate::i18n::Msg::new("tools.community.usesCreaturesWeapons", "It uses creatures and custom weapons this game doesn't have: {{names}}. Get them from Community too?"),
+        "creatures and classes" => crate::i18n::Msg::new("tools.community.usesCreaturesClasses", "It uses creatures and classes this game doesn't have: {{names}}. Get them from Community too?"),
+        "custom weapons and classes" => crate::i18n::Msg::new("tools.community.usesWeaponsClasses", "It uses custom weapons and classes this game doesn't have: {{names}}. Get them from Community too?"),
+        _ => crate::i18n::Msg::new("tools.community.usesAll", "It uses creatures and custom weapons and classes this game doesn't have: {{names}}. Get them from Community too?"),
+    };
+    // ("question" with its key beside it: not a field the middleware looks at)
+    let mut v = json!({"ok": false, "askWeapons": list});
+    q.arg("names", names.join(", ")).put(&mut v, "question");
+    Some(v)
 }
 
 /// Gets the shared creature types of other makers an entry uses that this game doesn't have, each
@@ -1735,7 +1764,7 @@ fn fetch_creatures(st: &Shared, entry: &Item, idx: &Index, game_dir: &Path, dept
         }
         // (what it brought must really be the creature that was needed)
         if missing(&n) {
-            return Err(format!("{} from Community didn't bring the creature {n} it's listed with, so the rest wasn't installed.", it.name));
+            return Err(crate::i18n::Msg::new("tools.community.didntBringCreature", "{{name}} from Community didn't bring the creature {{what}} it's listed with, so the rest wasn't installed.").arg("name", &it.name).arg("what", &n).en());
         }
         added.extend(v["types"].as_array().into_iter().flatten().filter_map(|x| x.as_str().map(String::from)));
     }
@@ -1764,7 +1793,7 @@ fn fetch_classes(st: &Shared, needs: &[String], idx: &Index, game_dir: &Path, de
         }
         // (what it brought must really be the class that was needed)
         if !super::classkind::classes_missing(game_dir, std::slice::from_ref(&n)).is_empty() {
-            return Err(format!("{} from Community didn't bring the class {n} it's listed with, so the rest wasn't installed.", it.name));
+            return Err(crate::i18n::Msg::new("tools.community.didntBringClass", "{{name}} from Community didn't bring the class {{what}} it's listed with, so the rest wasn't installed.").arg("name", &it.name).arg("what", &n).en());
         }
         added.extend(v["types"].as_array().into_iter().flatten().filter_map(|x| x.as_str().map(String::from)));
     }
@@ -1794,7 +1823,7 @@ fn fetch_weapons(st: &Shared, needs: &[String], idx: &Index, game_dir: &Path, de
         }
         // (what it brought must really be the weapon that was needed)
         if !super::weaponkind::weapons_missing(game_dir, std::slice::from_ref(&n)).is_empty() {
-            return Err(format!("{} from Community didn't bring the weapon {n} it's listed with, so the rest wasn't installed.", it.name));
+            return Err(crate::i18n::Msg::new("tools.community.didntBringWeapon", "{{name}} from Community didn't bring the weapon {{what}} it's listed with, so the rest wasn't installed.").arg("name", &it.name).arg("what", &n).en());
         }
         added.extend(v["types"].as_array().into_iter().flatten().filter_map(|x| x.as_str().map(String::from)));
     }
@@ -1858,13 +1887,13 @@ pub fn start_try_with(st: &Shared, model: Model, id: i64, asked: Option<i64>, co
         }
         if !weapons_added.is_empty() {
             v["weaponsAdded"] = json!(weapons_added);
-            let m = format!("{} Also added from Community: {}.", v["message"].as_str().unwrap_or(""), weapons_added.join(", "));
-            v["message"] = json!(m.trim());
+            let m = after(&v, crate::i18n::Msg::new("tools.community.alsoAddedAfter", "{{text}} Also added from Community: {{names}}."), crate::i18n::Msg::new("tools.community.alsoAdded", "Also added from Community: {{names}}.")).arg("names", weapons_added.join(", ")).en();
+            v["message"] = json!(m);
         }
         let missing = super::weaponkind::weapons_missing(&game.dir, &needs);
         if !missing.is_empty() && v.get("missingWeapons").is_none() {
-            let m = format!("{} It uses custom weapons this game doesn't have: {}. Get them from Community (Weapon Studio's kind) to play it as made.", v["message"].as_str().unwrap_or(""), missing.join(", "));
-            v["message"] = json!(m.trim());
+            let m = after(&v, crate::i18n::Msg::new("tools.community.missingWeaponsAfter", "{{text}} It uses custom weapons this game doesn't have: {{names}}. Get them from Community (Weapon Studio's kind) to play it as made."), crate::i18n::Msg::new("tools.community.missingWeapons", "It uses custom weapons this game doesn't have: {{names}}. Get them from Community (Weapon Studio's kind) to play it as made.")).arg("names", missing.join(", ")).en();
+            v["message"] = json!(m);
             v["missingWeapons"] = json!(missing);
         }
         v
@@ -1931,7 +1960,7 @@ fn start_try_kind(st: &Shared, game: &crate::game::Game, idx: &Index, it: Option
             }
             r.map(|mut v| {
                 if !names.is_empty() {
-                    let m = format!("{} Brings the custom weapons {}.", v["message"].as_str().unwrap_or(""), names.join(", "));
+                    let m = after(&v, crate::i18n::Msg::new("tools.community.bringsWeaponsAfter", "{{text}} Brings the custom weapons {{names}}."), crate::i18n::Msg::new("tools.classes.share.bringsWeapons", "Brings the custom weapons {{names}}.")).arg("names", names.join(", ")).en();
                     v["message"] = json!(m);
                     v["weapons"] = json!(names);
                 }
@@ -2008,7 +2037,7 @@ fn start_try_kind(st: &Shared, game: &crate::game::Game, idx: &Index, it: Option
             r.map(|mut v| {
                 if pack.is_some() {
                     if !types.is_empty() {
-                        let m = format!("{} Brings the creatures it spawns: {}.", v["message"].as_str().unwrap_or(""), types.join(", "));
+                        let m = after(&v, crate::i18n::Msg::new("tools.community.bringsCreaturesAfter", "{{text}} Brings the creatures it spawns: {{names}}."), crate::i18n::Msg::new("tools.community.bringsSpawned", "Brings the creatures it spawns: {{names}}.")).arg("names", types.join(", ")).en();
                         v["message"] = json!(m);
                         v["creatures"] = json!(types);
                     }
@@ -2023,7 +2052,7 @@ fn start_try_kind(st: &Shared, game: &crate::game::Game, idx: &Index, it: Option
             match super::weaponkind::install_logic(st, &src, &names, &note.key()) {
                 Ok(logic) => {
                     if !logic.is_empty() {
-                        let m = format!("{} Includes custom logic ({}), built on this computer.", v["message"].as_str().unwrap_or(""), logic.join(", "));
+                        let m = after(&v, crate::i18n::Msg::new("tools.community.logicAfter", "{{text}} Includes custom logic ({{names}}), built on this computer."), crate::i18n::Msg::new("tools.community.logic", "Includes custom logic ({{names}}), built on this computer.")).arg("names", logic.join(", ")).en();
                         v["message"] = json!(m);
                         v["logic"] = json!(logic);
                     }
@@ -2356,14 +2385,13 @@ pub fn made_for_refs(bsp: &Path) -> Vec<ModeRef> {
 /// "N files the map uses aren't where the game looks", naming them (P5, QA4-G F2).
 pub(crate) fn missing_files_warning(missing: &[String]) -> String {
     const SHOWN: usize = 8;
-    let mut names = missing.iter().take(SHOWN).cloned().collect::<Vec<_>>().join(", ");
-    if missing.len() > SHOWN {
-        names.push_str(&format!(" and {} more", missing.len() - SHOWN));
-    }
+    let names = missing.iter().take(SHOWN).cloned().collect::<Vec<_>>().join(", ");
     if missing.len() == 1 {
-        format!("1 file the map uses isn't where the game looks ({names}); it'd be missing for players. The map doctor can copy or find it.")
+        crate::i18n::Msg::new("tools.community.missingFile", "1 file the map uses isn't where the game looks ({{names}}); it'd be missing for players. The map doctor can copy or find it.").arg("names", names).en()
+    } else if missing.len() > SHOWN {
+        crate::i18n::Msg::new("tools.community.missingFilesMore", "{{count}} files the map uses aren't where the game looks ({{names}} and {{more}} more); they'd be missing for players. The map doctor can copy or find them.").arg("count", missing.len()).arg("names", names).arg("more", missing.len() - SHOWN).en()
     } else {
-        format!("{} files the map uses aren't where the game looks ({names}); they'd be missing for players. The map doctor can copy or find them.", missing.len())
+        crate::i18n::Msg::new("tools.community.missingFiles", "{{count}} files the map uses aren't where the game looks ({{names}}); they'd be missing for players. The map doctor can copy or find them.").arg("count", missing.len()).arg("names", names).en()
     }
 }
 
@@ -2373,14 +2401,17 @@ pub fn readiness(m: &MapFile, reports: &Path) -> Readiness {
     let doc = super::doctor::diagnose(m);
     r.title = doc["title"].as_str().filter(|t| !t.is_empty()).unwrap_or(&m.name).to_string();
     if super::doctor::stock_map(&m.name, &m.game) {
-        r.blockers.push("This is one of the game's own maps. Only maps you made (or have the right to share) can be published.".into());
+        r.blockers.push(crate::i18n::Msg::new("tools.community.gamesOwnMap", "This is one of the game's own maps. Only maps you made (or have the right to share) can be published.").en());
     }
     if doc["bsp"]["ok"] != json!(true) {
-        r.blockers.push(format!("The map file is damaged: {}", doc["bsp"]["error"].as_str().unwrap_or("it can't be read")));
+        r.blockers.push(match doc["bsp"]["error"].as_str() {
+            Some(e) => crate::i18n::Msg::new("tools.community.mapDamaged", "The map file is damaged: {{text}}").arg("text", e).en(),
+            None => crate::i18n::Msg::new("tools.community.mapUnreadable", "The map file is damaged: it can't be read").en(),
+        });
     }
     let missing_tex = doc["textures"]["missing"].as_array().map(|a| a.len()).unwrap_or(0);
     if missing_tex > 0 {
-        r.file_warnings.push(if missing_tex == 1 { "1 texture isn't in any texture file here; players would see a checkerboard. Fix it in the map doctor first.".to_string() } else { format!("{missing_tex} textures aren't in any texture file here; players would see a checkerboard. Fix it in the map doctor first.") });
+        r.file_warnings.push(crate::i18n::Msg::plural("tools.community.missingTextures", "{{count}} texture isn't in any texture file here; players would see a checkerboard. Fix it in the map doctor first.", "{{count}} textures aren't in any texture file here; players would see a checkerboard. Fix it in the map doctor first.").count(missing_tex).en());
     }
     // the files that go with it: where the game looks and not something every player has
     let f = crate::mapcopy::Finder::default();
@@ -2449,7 +2480,7 @@ pub fn readiness(m: &MapFile, reports: &Path) -> Readiness {
                 r.weapons = b.summary();
                 r.needs_weapons = b.declared.clone();
                 for f in b.missing(&gd) {
-                    r.blockers.push(format!("A custom weapon it uses names {f}, which the game doesn't have: put it back or pick another file in Weapon Studio."));
+                    r.blockers.push(crate::i18n::Msg::new("tools.community.weaponFileMissing", "A custom weapon it uses names {{file}}, which the game doesn't have: put it back or pick another file in Weapon Studio.").arg("file", &f).en());
                 }
                 if !b.weapons.is_empty() {
                     r.member = known_member();
@@ -2545,11 +2576,7 @@ pub const PUBLISH_BODY: usize = MAX_SHOTS * (MAX_SHOT * 4 / 3 + 64) + (64 << 10)
 
 /// [Caps]
 pub(crate) fn package_too_big(zipped: u64) -> String {
-    format!(
-        "The package is {} — the most is {} (the community list checks every file in packages up to that size). Leave some files out, or share it on GameBanana only.",
-        crate::caps::size(zipped),
-        crate::caps::size(MAX_PACKAGE_ZIP)
-    )
+    crate::i18n::Msg::new("tools.community.packageTooBig", "The package is {{size}} \u{2014} the most is {{max}} (the community list checks every file in packages up to that size). Leave some files out, or share it on GameBanana only.").arg("size", crate::caps::size(zipped)).arg("max", crate::caps::size(MAX_PACKAGE_ZIP)).en()
 }
 
 /// A screenshot's name for a message, with a space before it (` "desert.png"`; short, plain), or "".
@@ -2581,6 +2608,15 @@ pub fn decode_shot(s: &Shot) -> Result<(Vec<u8>, &'static str), String> {
     // a picture that says it's one but isn't is refused too; [Caps] by pixels as well
     crate::caps::decode_picture(&b, None, crate::caps::MAX_PICTURE_SIDE).map_err(|e| if e.contains("too big") { e.replacen("That picture", &format!("The screenshot{which}"), 1) } else { say(Msg::new("tools.community.shotDamagedNamed", "The screenshot \"{{name}}\" is damaged."), Msg::new("tools.community.shotDamaged", "The screenshot is damaged.")) })?;
     Ok((b, ext))
+}
+
+/// An install reply's message with one more sentence after it: `with` takes the message so far
+/// as {{text}} (so both are translated), `alone` when there's none yet
+fn after(v: &Value, with: crate::i18n::Msg, alone: crate::i18n::Msg) -> crate::i18n::Msg {
+    match v["message"].as_str().map(str::trim).filter(|m| !m.is_empty()) {
+        Some(m) => with.arg("text", m),
+        None => alone,
+    }
 }
 
 fn readme(item: &Item, r: &Readiness) -> String {
@@ -2764,7 +2800,7 @@ pub fn build_package(m: &MapFile, r: &Readiness, req: &PublishReq, out_dir: &Pat
             // nothing from outside the game folders (a link pointing elsewhere)
             let real = std::fs::canonicalize(p).map_err(|e| crate::i18n::Msg::new("tools.community.couldntRead", "Couldn't read {{name}} ({{reason}}).").arg("name", &name).arg("reason", &e).en())?;
             if !real.starts_with(std::fs::canonicalize(&m.hl).unwrap_or_else(|_| m.hl.clone())) {
-                return Err(format!("{name} isn't inside the game folder."));
+                return Err(crate::i18n::Msg::new("tools.community.outsideGame", "{{name}} isn't inside the game folder.").arg("name", &name).en());
             }
             total += std::fs::metadata(&real).map(|x| x.len()).unwrap_or(0);
             if total > MAX_PACKAGE {
@@ -3303,7 +3339,7 @@ pub fn prefab_readiness(game: Option<&crate::game::Game>, id: &str) -> Result<Va
                 Ok(b) => {
                     weapons = b.summary();
                     needs_weapons = b.declared.clone();
-                    blockers.extend(b.missing(&g.dir).into_iter().map(|f| json!(format!("A custom weapon it places names {f}, which the game doesn't have: put it back or pick another file in Weapon Studio."))));
+                    blockers.extend(b.missing(&g.dir).into_iter().map(|f| json!(crate::i18n::Msg::new("tools.community.placedWeaponFileMissing", "A custom weapon it places names {{file}}, which the game doesn't have: put it back or pick another file in Weapon Studio.").arg("file", &f).en())));
                 }
                 Err(e) => blockers.push(json!(e)),
             }
@@ -3591,7 +3627,7 @@ pub fn sent_from(status: u16, body: &[u8]) -> Sent {
             _ => "listed".into(),
         }),
         429 => Sent::Waiting,
-        400..=499 => Sent::Refused(v["error"].as_str().map(|e| one_line(e, 300)).filter(|e| !e.is_empty()).unwrap_or_else(|| "The Loner-Strike list turned it down.".into())),
+        400..=499 => Sent::Refused(v["error"].as_str().map(|e| one_line(e, 300)).filter(|e| !e.is_empty()).unwrap_or_else(|| crate::i18n::Msg::new("tools.community.turnedDown", "The Loner-Strike list turned it down.").en())),
         _ => Sent::Waiting,
     }
 }
@@ -3747,12 +3783,25 @@ async fn api_ready(State(st): State<Shared>, UrlPath(name): UrlPath<String>) -> 
                 let editor = projects.iter().any(|p| p["match"] == json!(true));
                 let downloaded = game.store.authors().get(&m.name.to_lowercase()).cloned();
                 let origin = map_origin(editor, downloaded, &r.title);
-                Ok(json!({"ready": r, "suggestedModes": suggested, "modeChoices": choices, "tag": format!("{TAG_TITLE}: {TAG_VALUE}"), "projects": projects, "origin": origin}))
+                let mut ready = json!(r);
+                list_keys(&mut ready, &["blockers", "fileWarnings"]);
+                Ok(json!({"ready": ready, "suggestedModes": suggested, "modeChoices": choices, "tag": format!("{TAG_TITLE}: {TAG_VALUE}"), "projects": projects, "origin": origin}))
             })
             .await
         }
     };
     json_answer(r)
+}
+
+/// Lists of messages in fields the middleware doesn't look at: `<field>_keys` / `<field>_args`
+/// beside each (serverList on the page), null where an item isn't a message
+pub(crate) fn list_keys(v: &mut Value, fields: &[&str]) {
+    for f in fields {
+        let Some(items) = v[*f].as_array() else { continue };
+        let (keys, args): (Vec<Value>, Vec<Value>) = items.iter().map(|x| x.as_str().and_then(crate::i18n::key_of).map_or((Value::Null, Value::Null), |(k, a)| (json!(k), a))).unzip();
+        v[format!("{f}_keys")] = json!(keys);
+        v[format!("{f}_args")] = json!(args);
+    }
 }
 
 /// Who made a map, as far as the app can tell, so Publish can ask before someone shares a map
@@ -3883,7 +3932,7 @@ async fn api_publish(State(st): State<Shared>, h: HeaderMap, UrlPath(name): UrlP
                 // P5: the project has to be one of the editor's own recent ones (never any file a
                 // request names: nothing else on the computer goes into a package)
                 if !req.project.trim().is_empty() && !super::editor::recent_projects().iter().any(|p| p.to_string_lossy() == req.project.trim()) {
-                    return Err(Fail::new(StatusCode::OK, "Pick the map's project from the list (open it in the map editor once if it isn't there)."));
+                    return Err(Fail::new(StatusCode::OK, crate::i18n::Msg::new("tools.community.pickProject", "Pick the map's project from the list (open it in the map editor once if it isn't there).").en()));
                 }
                 let r = readiness(&m, &crate::sys::app_dir().join("tools").join("health"));
                 let pkg = build_package(&m, &r, &req, &packages_dir()).map_err(|e| Fail::new(StatusCode::OK, e))?;
@@ -3922,7 +3971,7 @@ async fn api_mode_ready(State(st): State<Shared>, UrlPath(id): UrlPath<String>) 
             if let Ok(r) = super::requirements::report(&st, &id) {
                 if let Some(b) = v["blockers"].as_array_mut() {
                     for p in r["missing"].as_array().into_iter().flatten().filter_map(Value::as_str) {
-                        b.push(json!(format!("{p} isn't on this computer and isn't linked to an item that has it. Link it in My mode › Details › Requirements, or remove what uses it.")));
+                        b.push(json!(crate::i18n::Msg::new("tools.community.requirementMissing", "{{file}} isn't on this computer and isn't linked to an item that has it. Link it in My mode › Details › Requirements, or remove what uses it.").arg("file", p).en()));
                     }
                 }
                 v["requirementWarnings"] = r["warnings"].clone();
@@ -3963,6 +4012,7 @@ async fn api_mode_ready(State(st): State<Shared>, UrlPath(id): UrlPath<String>) 
                 w.extend(l["notes"].as_array().cloned().unwrap_or_default());
                 v["requirementWarnings"] = json!(w);
             }
+            list_keys(&mut v, &["blockers"]);
             Ok(v)
         })
         .await,
@@ -3978,7 +4028,7 @@ async fn api_mode_publish(State(st): State<Shared>, h: HeaderMap, UrlPath(id): U
             let needs = super::requirements::report(&st, &id).ok();
             if let Some(missing) = needs.as_ref().and_then(|r| r["missing"].as_array()).filter(|m| !m.is_empty()) {
                 let list: Vec<&str> = missing.iter().filter_map(Value::as_str).collect();
-                return Err(Fail::new(StatusCode::OK, format!("Not on this computer and not linked to an item that has them: {}. Link them in My mode › Details › Requirements first.", list.join(", "))));
+                return Err(Fail::new(StatusCode::OK, crate::i18n::Msg::new("tools.community.requirementsMissing", "Not on this computer and not linked to an item that has them: {{files}}. Link them in My mode › Details › Requirements first.").arg("files", list.join(", ")).en()));
             }
             let game = st.local_game();
             let at = game.as_ref().map(|g| (g.hl.clone(), g.name.clone()));
@@ -4001,7 +4051,7 @@ async fn api_reveal(h: HeaderMap, Json(req): Json<RevealReq>) -> Response {
     let ok_name = !req.file.is_empty() && req.file.len() < 80 && req.file.ends_with(".zip") && req.file.bytes().all(|c| c.is_ascii_alphanumeric() || b"_.-$".contains(&c)) && !req.file.contains("..");
     let p = packages_dir().join(&req.file);
     if !ok_name || !p.is_file() {
-        return json_answer(Err(Fail::new(StatusCode::OK, "That package isn't there any more.")));
+        return json_answer(Err(Fail::new(StatusCode::OK, crate::i18n::Msg::new("tools.community.packageGone", "That package isn't there any more.").en())));
     }
     #[cfg(target_os = "macos")]
     let r = crate::sys::host_command("open").arg("-R").arg(&p).spawn().map(crate::sys::reap);
@@ -4057,7 +4107,7 @@ async fn api_report(h: HeaderMap, Json(req): Json<ReportReq>) -> Response {
                 return Ok(json!({"ok": true}));
             }
             let v: Value = serde_json::from_slice(&out).unwrap_or(Value::Null);
-            Err(fail(v["error"].as_str().map(|e| one_line(e, 300)).unwrap_or_else(|| "The Loner-Strike list couldn't take the report right now. Try again later.".into())))
+            Err(fail(v["error"].as_str().map(|e| one_line(e, 300)).unwrap_or_else(|| crate::i18n::Msg::new("tools.community.reportLater", "The Loner-Strike list couldn't take the report right now. Try again later.").en())))
         })
         .await,
     )
@@ -4099,7 +4149,7 @@ async fn api_unlist(h: HeaderMap, Json(req): Json<UnlistReq>) -> Response {
                 // (only the fields the page needs, each a short line)
                 return Ok(json!({"state": v["state"].as_str().map(|x| one_line(x, 20)), "code": v["code"].as_str().map(|x| one_line(x, 40)), "how": v["how"].as_str().map(|x| one_line(x, 400)), "note": v["note"].as_str().map(|x| one_line(x, 300))}));
             }
-            Err(fail(v["error"].as_str().map(|e| one_line(e, 300)).unwrap_or_else(|| "The Loner-Strike list couldn't do that right now. Try again later.".into())))
+            Err(fail(v["error"].as_str().map(|e| one_line(e, 300)).unwrap_or_else(|| crate::i18n::Msg::new("tools.community.listLater", "The Loner-Strike list couldn't do that right now. Try again later.").en())))
         })
         .await,
     )

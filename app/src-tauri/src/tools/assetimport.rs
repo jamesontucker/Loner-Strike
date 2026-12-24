@@ -48,6 +48,17 @@ fn kind_words(kind: &str) -> &'static str {
     }
 }
 
+/// The editor's import_into reasons (tools/editor/importexport.rs), as the sentences
+/// "Couldn't add {{file}}: {{text}}" carries them (with the period import_into leaves off):
+/// templates the reply middleware recognizes inside {{text}} (i18n::annotate)
+#[allow(dead_code)]
+const REFUSED_TEXTS: [crate::i18n::Msg; 4] = [
+    crate::i18n::Msg::new("tools.assetimport.refused.tooBig", "it's empty or bigger than {{max}} MB."),
+    crate::i18n::Msg::new("tools.assetimport.refused.notReally", "it isn't really a .{{ext}} file (its first bytes say otherwise)."),
+    crate::i18n::Msg::new("tools.assetimport.refused.gameHasIt", "the game has its own file by that name: rename yours first."),
+    crate::i18n::Msg::new("tools.assetimport.refused.notSaved", "it couldn't be saved ({{reason}})."),
+];
+
 /// Where a file of this kind goes in the game folder (`models/custom/x.mdl`...), or why it can't:
 /// the Content Browser's name rules, then the kind's own folder.
 pub fn game_place(kind: &str, name: &str) -> Result<(String, &'static str), String> {
@@ -118,10 +129,10 @@ pub fn import_to_game(hl: &Path, game: &str, kind: &str, mut files: Vec<(String,
     for (n, (_, bytes)) in names.iter().zip(&files) {
         let (rel, e) = game_place(kind, n)?;
         if bytes.is_empty() || bytes.len() > cap(e) {
-            return Err(format!("{n} is empty or bigger than {} MB.", cap(e) >> 20));
+            return Err(crate::i18n::Msg::new("tools.assetimport.emptyOrBig", "{{file}} is empty or bigger than {{max}} MB.").arg("file", n).arg("max", cap(e) >> 20).en());
         }
         if !real_type(bytes, e) {
-            return Err(format!("{n} isn't really a .{e} file (its first bytes say otherwise)."));
+            return Err(crate::i18n::Msg::new("tools.assetimport.notReally", "{{file}} isn't really a .{{ext}} file (its first bytes say otherwise).").arg("file", n).arg("ext", e).en());
         }
         if stock(&rel, e, game) || stock(&format!("{}/{n}", rel.split('/').next().unwrap_or("")), e, game) {
             return Err(crate::i18n::Msg::new("tools.assetimport.theGameHasItsOwn", "The game has its own file called {{file}}. Pick another name.").arg("file", &n).en());
@@ -150,7 +161,10 @@ pub fn import_to_game(hl: &Path, game: &str, kind: &str, mut files: Vec<(String,
     let place = |n: &str| game_place(kind, n);
     let r = import_into(&game_dir, game, incoming, &place, &exists);
     if let Some(why) = r["refused"][0]["why"].as_str() {
-        return Err(format!("{}: {why}.", r["refused"][0]["name"].as_str().unwrap_or("That file")));
+        // one whole message, with the reason (import_into's, as a sentence) a message of its own
+        // inside {{text}} (REFUSED_TEXTS), so the panel shows both translated
+        let text = if why.ends_with('.') { why.to_string() } else { format!("{why}.") };
+        return Err(crate::i18n::Msg::new("tools.assetimport.notAdded", "Couldn't add {{file}}: {{text}}").arg("file", r["refused"][0]["name"].as_str().unwrap_or("")).arg("text", text).en());
     }
     if r["taken"].as_array().is_some_and(|t| !t.is_empty()) {
         return Ok(json!({"taken": {"name": format!("{stem}.{ext}"), "suggestion": r["taken"][0]["suggest"].as_str().unwrap_or("").rsplit('/').next().unwrap_or("")}}));
@@ -243,7 +257,7 @@ pub fn adopt(hl: &Path, game: &str, projects: &[PathBuf], kind: &str, project: &
         let n = f.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
         let len = std::fs::metadata(&f).map(|m| m.len() as usize).unwrap_or(usize::MAX);
         if len > MAX_TOTAL {
-            return Err(format!("{n} is too big to copy."));
+            return Err(crate::i18n::Msg::new("tools.assetimport.tooBigToCopy", "{{file}} is too big to copy.").arg("file", n).en());
         }
         files.push((n, std::fs::read(&f).map_err(|e| crate::i18n::Msg::new("tools.assetimport.couldntReadTheFile", "Couldn't read the file ({{reason}}).").arg("reason", &e).en())?));
     }
@@ -316,7 +330,7 @@ fn rename_of(r: &Option<Value>, offered: Option<&str>) -> Option<String> {
 }
 
 fn decode(name: &str, data: &str) -> Result<Vec<u8>, String> {
-    base64::engine::general_purpose::STANDARD.decode(data.as_bytes()).map_err(|_| format!("{name} couldn't be read."))
+    base64::engine::general_purpose::STANDARD.decode(data.as_bytes()).map_err(|_| crate::i18n::Msg::new("tools.assetimport.unreadable", "{{file}} couldn't be read.").arg("file", name).en())
 }
 
 /// An import that takes the offered name when asked to (rename: true). A sound is converted

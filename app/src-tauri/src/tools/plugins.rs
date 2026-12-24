@@ -40,6 +40,22 @@ const NO_GAME: &str = "Set up the game on this computer first.";
 const INTERNAL: &str = "Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.";
 const BAD_NAME: &str = "Use a file name with only letters, numbers, - and _, ending in .sma (or .inc).";
 const RESERVED_NAME: &str = "Windows keeps that name for a device (like CON or NUL). Pick another name.";
+/// BAD_NAME and RESERVED_NAME as templates the reply middleware recognizes (i18n::annotate)
+#[allow(dead_code)]
+const NAME_TEXTS: [crate::i18n::Msg; 2] = [
+    crate::i18n::Msg::new("tools.plugins.badName", "Use a file name with only letters, numbers, - and _, ending in .sma (or .inc)."),
+    crate::i18n::Msg::new("tools.plugins.reservedName", "Windows keeps that name for a device (like CON or NUL). Pick another name."),
+];
+
+/// `v[field]`'s key and values beside it (`<field>_key`, `<field>_args`) when it's one of the
+/// app's messages: for fields the reply middleware doesn't look at, in replies that can be big
+fn with_key(mut v: Value, field: &str) -> Value {
+    if let Some((k, a)) = v[field].as_str().and_then(crate::i18n::key_of) {
+        v[format!("{field}_key")] = json!(k);
+        v[format!("{field}_args")] = a;
+    }
+    v
+}
 const MAX_SOURCE: usize = 2 << 20;
 const STUDIO_INI: &str = "plugins-studio.ini";
 const CROSSOVER_WINE: &str = "/Applications/CrossOver.app/Contents/SharedSupport/CrossOver/bin/wine";
@@ -236,12 +252,12 @@ fn installed_by_someone_else(g: &Game, stem: &str) -> bool {
     amxx_dir(g).join("plugins").join(format!("{stem}.amxx")).exists() && !trying(g).iter().any(|n| n.eq_ignore_ascii_case(stem)) && !crate::plugins::load(g).iter().any(|n| n.eq_ignore_ascii_case(stem))
 }
 
-fn owner_words(o: Owner) -> &'static str {
+fn owner_words(o: Owner) -> String {
     match o {
-        Owner::Ours => "This is one of Loner-Strike's own plugins, so it's read only here (setup builds it from Loner-Strike's copy). Save a copy in My plugins to make your own version.",
-        Owner::GameModeStudio => "Made by the Game Mode Studio from a graph: change the graph and compile it again. Save a copy in My plugins to make it a plugin of your own.",
-        Owner::AmxModX => "This plugin comes with AMX Mod X, so it's read only here. Save a copy in My plugins to make your own version.",
-        Owner::Mod => "This plugin is part of a mode or add-on Loner-Strike installs, so it's read only here. Save a copy in My plugins to make your own version.",
+        Owner::Ours => crate::i18n::Msg::new("tools.plugins.readOnlyOurs", "This is one of Loner-Strike's own plugins, so it's read only here (setup builds it from Loner-Strike's copy). Save a copy in My plugins to make your own version.").en(),
+        Owner::GameModeStudio => crate::i18n::Msg::new("tools.plugins.readOnlyStudio", "Made by the Game Mode Studio from a graph: change the graph and compile it again. Save a copy in My plugins to make it a plugin of your own.").en(),
+        Owner::AmxModX => crate::i18n::Msg::new("tools.plugins.readOnlyAmxx", "This plugin comes with AMX Mod X, so it's read only here. Save a copy in My plugins to make your own version.").en(),
+        Owner::Mod => crate::i18n::Msg::new("tools.plugins.readOnlyMod", "This plugin is part of a mode or add-on Loner-Strike installs, so it's read only here. Save a copy in My plugins to make your own version.").en(),
     }
 }
 
@@ -249,12 +265,12 @@ fn owner_words(o: Owner) -> &'static str {
 pub fn protection(g: &Game, f: Folder, name: &str) -> Option<String> {
     match f {
         Folder::Mine => None,
-        Folder::Include if APP_INCS.iter().any(|(n, _)| *n == name) => Some("This include comes with Loner-Strike, so it's read only. Save a copy in My plugins to experiment with it.".into()),
-        Folder::Include => Some("Include files are the game's own, so they're read only. Save a copy in My plugins to change one.".into()),
-        Folder::Game if name.to_ascii_lowercase().ends_with(".inc") => Some("Save include files in My plugins.".into()),
+        Folder::Include if APP_INCS.iter().any(|(n, _)| *n == name) => Some(crate::i18n::Msg::new("tools.plugins.readOnlyOurInclude", "This include comes with Loner-Strike, so it's read only. Save a copy in My plugins to experiment with it.").en()),
+        Folder::Include => Some(crate::i18n::Msg::new("tools.plugins.readOnlyInclude", "Include files are the game's own, so they're read only. Save a copy in My plugins to change one.").en()),
+        Folder::Game if name.to_ascii_lowercase().ends_with(".inc") => Some(crate::i18n::Msg::new("tools.plugins.includesInMine", "Save include files in My plugins.").en()),
         Folder::Game => match owner_of(stem(name)) {
-            Some(o) => Some(owner_words(o).into()),
-            None if installed_by_someone_else(g, stem(name)) => Some("A plugin with this name is installed in your game, and neither the Plugin Studio nor the Mods page put it there, so it's read only here. Save a copy in My plugins to make your own version.".into()),
+            Some(o) => Some(owner_words(o)),
+            None if installed_by_someone_else(g, stem(name)) => Some(crate::i18n::Msg::new("tools.plugins.readOnlyOthers", "A plugin with this name is installed in your game, and neither the Plugin Studio nor the Mods page put it there, so it's read only here. Save a copy in My plugins to make your own version.").en()),
             None => None,
         },
     }
@@ -296,10 +312,10 @@ pub fn reset(g: &Game, f: Folder, name: &str) -> Result<Value, String> {
     if !path.is_file() {
         return Err(crate::i18n::Msg::new("tools.plugins.fileIsntGameNothing", "That file isn't in your game, so there's nothing to reset: Loner-Strike's own copy is used.").en().into());
     }
-    crate::safety::before("Plugin Studio", &format!("Reset {name} to Loner-Strike's version"), &path);
+    crate::safety::before("Plugin Studio", &crate::i18n::Msg::new("tools.plugins.history.reset", "Reset {{name}} to Loner-Strike's version").arg("name", name).en(), &path);
     write_quiet(&path, &want)?;
     if f != Folder::Game {
-        return Ok(json!({"ok": true, "message": format!("{name} is back to Loner-Strike's version.")}));
+        return Ok(json!({"ok": true, "message": crate::i18n::Msg::new("tools.plugins.resetDone", "{{name}} is back to Loner-Strike's version.").arg("name", name).en()}));
     }
     // rebuild the compiled plugin from it
     let built = compiler(g).and_then(|(exe, install)| {
@@ -311,12 +327,12 @@ pub fn reset(g: &Game, f: Folder, name: &str) -> Result<Value, String> {
         Ok(c) if c.ok => {
             let dest = amxx_dir(g).join("plugins").join(format!("{}.amxx", stem(name)));
             let bytes = std::fs::read(&c.amxx).map_err(|e| crate::i18n::Msg::new("tools.plugins.couldntReadTheCompiledPlugin", "Couldn't read the compiled plugin ({{reason}}).").arg("reason", &e).en())?;
-            crate::safety::before("Plugin Studio", &format!("Rebuilt {} from Loner-Strike's version", stem(name)), &dest);
+            crate::safety::before("Plugin Studio", &crate::i18n::Msg::new("tools.plugins.history.rebuilt", "Rebuilt {{name}} from Loner-Strike's version").arg("name", stem(name)).en(), &dest);
             write_quiet(&dest, &bytes)?;
-            format!("{name} is back to Loner-Strike's version, and {}.amxx was rebuilt from it. It loads with the next map.", stem(name))
+            crate::i18n::Msg::new("tools.plugins.resetRebuilt", "{{name}} is back to Loner-Strike's version, and {{plugin}}.amxx was rebuilt from it. It loads with the next map.").arg("name", name).arg("plugin", stem(name)).en()
         }
-        Ok(_) => format!("{name} is back to Loner-Strike's version, but it didn't compile here, so the plugin in your game wasn't rebuilt. Repair on the Mods page builds it."),
-        Err(e) => format!("{name} is back to Loner-Strike's version. The plugin in your game wasn't rebuilt ({e}) Repair on the Mods page builds it."),
+        Ok(_) => crate::i18n::Msg::new("tools.plugins.resetNotCompiled", "{{name}} is back to Loner-Strike's version, but it didn't compile here, so the plugin in your game wasn't rebuilt. Repair on the Mods page builds it.").arg("name", name).en(),
+        Err(e) => crate::i18n::Msg::new("tools.plugins.resetNotRebuilt", "{{name}} is back to Loner-Strike's version. The plugin in your game wasn't rebuilt ({{reason}}) Repair on the Mods page builds it.").arg("name", name).arg("reason", &e).en(),
     };
     Ok(json!({"ok": true, "message": message}))
 }
@@ -438,11 +454,12 @@ fn facts(g: &Game, f: Folder, name: &str) -> Value {
         Folder::Include => format!("addons/amxmodx/scripting/include/{name}"),
     };
     let hint = match (f, owner_of(stem(name))) {
-        (Folder::Game, Some(Owner::Mod)) | (Folder::Game, Some(Owner::AmxModX)) => Some("To put it back as it came, use Repair on the Mods page."),
-        (Folder::Game, Some(Owner::GameModeStudio)) => Some("To rebuild it, open its graph in the Game Mode Studio and compile it."),
+        (Folder::Game, Some(Owner::Mod)) | (Folder::Game, Some(Owner::AmxModX)) => Some(crate::i18n::Msg::new("tools.plugins.resetHintRepair", "To put it back as it came, use Repair on the Mods page.").en()),
+        (Folder::Game, Some(Owner::GameModeStudio)) => Some(crate::i18n::Msg::new("tools.plugins.resetHintStudio", "To rebuild it, open its graph in the Game Mode Studio and compile it.").en()),
         _ => None,
     };
-    json!({"readOnly": protection(g, f, name), "reset": differs.map(|d| json!({"differs": d})), "resetHint": hint, "history": history})
+    // (the file's text makes the reply big: the panel gets these two messages' keys here)
+    with_key(with_key(json!({"readOnly": protection(g, f, name), "reset": differs.map(|d| json!({"differs": d})), "resetHint": hint, "history": history}), "readOnly"), "resetHint")
 }
 
 pub fn read(g: &Game, f: Folder, name: &str) -> Result<Value, String> {
@@ -457,7 +474,7 @@ pub fn read(g: &Game, f: Folder, name: &str) -> Result<Value, String> {
         },
         Some(path) => {
             // [Caps] size checked before reading
-            let bytes = crate::caps::read_file(&path, "file", MAX_SOURCE as u64).map_err(|e| if e.contains("too big") { format!("{e} Open it in another editor.") } else { e })?;
+            let bytes = crate::caps::read_file(&path, "file", MAX_SOURCE as u64).map_err(|e| if e.contains("too big") { crate::i18n::Msg::new("tools.plugins.tooBigOtherEditor", "{{text}} Open it in another editor.").arg("text", &e).en() } else { e })?;
             let (text, encoding) = decode(&bytes);
             json!({"name": name, "folder": f.id(), "text": text, "encoding": encoding})
         }
@@ -565,7 +582,11 @@ pub fn export_to(dir: &Path, name: &str, dest: &Path) -> Result<Value, String> {
         std::fs::write(&d, &b).map_err(|e| crate::i18n::Msg::new("tools.plugins.includeNotSaved", "Couldn't save {{inc}} there ({{reason}}).").arg("inc", &inc).arg("reason", &e).en())?;
         saved.push(inc);
     }
-    let msg = if kept.is_empty() { format!("Saved {}.", saved.join(", ")) } else { format!("Saved {}. Left {} as it was there (a different file of that name).", saved.join(", "), kept.join(", ")) };
+    let msg = if kept.is_empty() {
+        crate::i18n::Msg::new("tools.plugins.exported", "Saved {{files}}.").arg("files", saved.join(", ")).en()
+    } else {
+        crate::i18n::Msg::new("tools.plugins.exportedKept", "Saved {{files}}. Left {{kept}} as it was there (a different file of that name).").arg("files", saved.join(", ")).arg("kept", kept.join(", ")).en()
+    };
     Ok(json!({"ok": true, "saved": saved, "kept": kept, "message": msg}))
 }
 
@@ -574,21 +595,21 @@ pub fn export_to(dir: &Path, name: &str, dest: &Path) -> Result<Value, String> {
 pub fn import_problem(name: &str, bytes: &[u8]) -> Option<String> {
     let lower = name.to_ascii_lowercase();
     if !(lower.ends_with(".sma") || lower.ends_with(".inc")) {
-        return Some(format!("{name}: only .sma and .inc files."));
+        return Some(crate::i18n::Msg::new("tools.plugins.importOnlySource", "{{name}}: only .sma and .inc files.").arg("name", name).en());
     }
     if crate::setup::record::windows_unsafe(name) {
-        return Some(format!("{name}: {RESERVED_NAME}"));
+        return Some(crate::i18n::Msg::new("tools.plugins.importReservedName", "{{name}}: Windows keeps that name for a device (like CON or NUL). Pick another name.").arg("name", name).en());
     }
     if !safe_file(name) {
-        return Some(format!("{name}: {BAD_NAME}"));
+        return Some(crate::i18n::Msg::new("tools.plugins.importBadName", "{{name}}: Use a file name with only letters, numbers, - and _, ending in .sma (or .inc).").arg("name", name).en());
     }
     if bytes.len() > MAX_SOURCE {
-        return Some(format!("{name} is too big (over 2 MB)."));
+        return Some(crate::i18n::Msg::new("tools.plugins.importTooBig", "{{name}} is too big (over 2 MB).").arg("name", name).en());
     }
     // text: no NUL bytes, and nearly all printable (a binary renamed .sma isn't)
     let odd = bytes.iter().filter(|&&b| b == 0 || (b < 0x20 && !b"\t\r\n\x0c".contains(&b))).count();
     if bytes.contains(&0) || odd * 100 > bytes.len().max(1) {
-        return Some(format!("{name} isn't a text file."));
+        return Some(crate::i18n::Msg::new("tools.plugins.importNotText", "{{name}} isn't a text file.").arg("name", name).en());
     }
     None
 }
@@ -605,11 +626,11 @@ pub fn import_plan(dir: &Path, files: &[PathBuf]) -> Vec<Value> {
             let name = p.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
             let problem = match std::fs::symlink_metadata(p) {
                 Ok(m) if m.is_file() && m.len() <= MAX_SOURCE as u64 => std::fs::read(p).ok().and_then(|b| import_problem(&name, &b)),
-                Ok(m) if m.is_file() => Some(format!("{name} is too big (over 2 MB).")),
-                _ => Some(format!("{name} isn't a file Import can read.")),
+                Ok(m) if m.is_file() => Some(crate::i18n::Msg::new("tools.plugins.importTooBig", "{{name}} is too big (over 2 MB).").arg("name", &name).en()),
+                _ => Some(crate::i18n::Msg::new("tools.plugins.importUnreadable", "{{name}} isn't a file Import can read.").arg("name", &name).en()),
             };
             let taken = problem.is_none() && dir.join(&name).exists();
-            json!({"name": name, "problem": problem, "taken": taken})
+            with_key(json!({"name": name, "problem": problem, "taken": taken}), "problem")
         })
         .collect()
 }
@@ -632,7 +653,7 @@ pub fn import_into(dir: &Path, files: &[PathBuf], renames: &std::collections::Ha
                 return Err(why);
             }
             if !to.to_ascii_lowercase().ends_with(&name.to_ascii_lowercase()[name.len() - 4..]) {
-                return Err(format!("{to}: keep the {} ending.", &name[name.len() - 4..]));
+                return Err(crate::i18n::Msg::new("tools.plugins.keepEnding", "{{name}}: keep the {{ending}} ending.").arg("name", &to).arg("ending", &name[name.len() - 4..]).en());
             }
         }
         if dir.join(&to).exists() || plan.iter().any(|(_, n)| n.eq_ignore_ascii_case(&to)) {
@@ -651,14 +672,16 @@ pub fn import_into(dir: &Path, files: &[PathBuf], renames: &std::collections::Ha
         done.push(to.clone());
     }
     let first = done.iter().find(|n| n.to_ascii_lowercase().ends_with(".sma")).or(done.first()).cloned();
-    let mut msg = match done.len() {
-        0 => "Nothing was imported.".to_string(),
-        1 => format!("Imported {}.", done[0]),
-        n => format!("Imported {n} files."),
+    // (one whole message for each case; what was left out is its own message(s) inside)
+    let left = refused.join(" ");
+    let msg = match (done.len(), refused.is_empty()) {
+        (0, true) => crate::i18n::Msg::new("tools.plugins.nothingImported", "Nothing was imported.").en(),
+        (0, false) => crate::i18n::Msg::new("tools.plugins.nothingImportedLeftOut", "Nothing was imported. Left out: {{text}}").arg("text", &left).en(),
+        (1, true) => crate::i18n::Msg::new("tools.plugins.importedOne", "Imported {{name}}.").arg("name", &done[0]).en(),
+        (1, false) => crate::i18n::Msg::new("tools.plugins.importedOneLeftOut", "Imported {{name}}. Left out: {{text}}").arg("name", &done[0]).arg("text", &left).en(),
+        (n, true) => crate::i18n::Msg::plural("tools.plugins.importedFiles", "Imported {{count}} file.", "Imported {{count}} files.").count(n).en(),
+        (n, false) => crate::i18n::Msg::plural("tools.plugins.importedFilesLeftOut", "Imported {{count}} file. Left out: {{text}}", "Imported {{count}} files. Left out: {{text}}").count(n).arg("text", &left).en(),
     };
-    if !refused.is_empty() {
-        msg.push_str(&format!(" Left out: {}", refused.join(" ")));
-    }
     Ok(json!({"ok": !done.is_empty(), "imported": done, "refused": refused, "first": first, "message": msg}))
 }
 
@@ -806,7 +829,7 @@ impl Compiled {
         let warnings = self.diagnostics.len() - errors;
         let size = std::fs::metadata(&self.amxx).map(|m| m.len()).unwrap_or(0);
         let message = if self.ok {
-            if warnings == 0 { "Compiled with no problems.".to_string() } else { crate::i18n::Msg::plural("tools.plugins.compiledWarnings", "Compiled, with {{count}} warning.", "Compiled, with {{count}} warnings.").count(warnings).en() }
+            if warnings == 0 { crate::i18n::Msg::new("tools.plugins.compiledClean", "Compiled with no problems.").en() } else { crate::i18n::Msg::plural("tools.plugins.compiledWarnings", "Compiled, with {{count}} warning.", "Compiled, with {{count}} warnings.").count(warnings).en() }
         } else if errors > 0 {
             crate::i18n::Msg::plural("tools.plugins.didntCompileErrorsFix", "It didn't compile: {{count}} error to fix.", "It didn't compile: {{count}} errors to fix.").count(errors).en()
         } else {
@@ -906,7 +929,7 @@ fn set_trying(g: &Game, names: &[String]) -> Result<(), String> {
     crate::sys::write_atomic(&trying_path(g), serde_json::to_string_pretty(names).unwrap_or_default().as_bytes()).map_err(|e| crate::i18n::Msg::new("modevote.couldntSaveTheList", "Couldn't save the list ({{reason}}).").arg("reason", &e).en())?;
     let ini = am.join("configs").join(STUDIO_INI);
     if names.is_empty() {
-        crate::safety::before("Plugin Studio", "Stopped trying plugins", &ini);
+        crate::safety::before("Plugin Studio", &crate::i18n::Msg::new("tools.plugins.history.stoppedAll", "Stopped trying plugins").en(), &ini);
         let _ = std::fs::remove_file(&ini);
         return Ok(());
     }
@@ -958,13 +981,13 @@ pub fn install_trial(g: &Game, name: &str, amxx: &Path) -> Result<(), String> {
 pub fn trial_allowed(g: &Game, stem: &str) -> Result<(), String> {
     let dest = amxx_dir(g).join("plugins").join(format!("{stem}.amxx"));
     if let Some(o) = owner_of(stem) {
-        let whose = match o {
-            Owner::Ours => "one of Loner-Strike's own plugins",
-            Owner::GameModeStudio => "a name the Game Mode Studio uses",
-            Owner::AmxModX => "one of AMX Mod X's own plugins",
-            Owner::Mod => "a plugin of a mode or add-on Loner-Strike installs",
+        let m = match o {
+            Owner::Ours => crate::i18n::Msg::new("tools.plugins.trialOurs", "{{name}} is one of Loner-Strike's own plugins, so the Plugin Studio won't put a plugin by that name in your game. Save yours under another name to try it."),
+            Owner::GameModeStudio => crate::i18n::Msg::new("tools.plugins.trialStudio", "{{name}} is a name the Game Mode Studio uses, so the Plugin Studio won't put a plugin by that name in your game. Save yours under another name to try it."),
+            Owner::AmxModX => crate::i18n::Msg::new("tools.plugins.trialAmxx", "{{name}} is one of AMX Mod X's own plugins, so the Plugin Studio won't put a plugin by that name in your game. Save yours under another name to try it."),
+            Owner::Mod => crate::i18n::Msg::new("tools.plugins.trialMod", "{{name}} is a plugin of a mode or add-on Loner-Strike installs, so the Plugin Studio won't put a plugin by that name in your game. Save yours under another name to try it."),
         };
-        return Err(format!("{stem} is {whose}, so the Plugin Studio won't put a plugin by that name in your game. Save yours under another name to try it."));
+        return Err(m.arg("name", stem).en());
     }
     if dest.exists() && !trying(g).iter().any(|n| n.eq_ignore_ascii_case(stem)) {
         return Err(crate::i18n::Msg::new("tools.plugins.gameAlreadyPluginCalled", "Your game already has a plugin called {{name}}.amxx that the Plugin Studio didn't put there. Save yours under another name to try it.").arg("name", &stem).en());
@@ -980,7 +1003,7 @@ pub fn remove_trial(g: &Game, stem: &str) -> Result<(), String> {
     names.retain(|n| n != stem);
     set_trying(g, &names)?;
     let amxx = amxx_dir(g).join("plugins").join(format!("{stem}.amxx"));
-    crate::safety::before("Plugin Studio", &format!("Stopped trying {stem}"), &amxx);
+    crate::safety::before("Plugin Studio", &crate::i18n::Msg::new("tools.plugins.history.stopped", "Stopped trying {{name}}").arg("name", stem).en(), &amxx);
     let _ = std::fs::remove_file(amxx);
     Ok(())
 }
@@ -1103,7 +1126,8 @@ async fn api_overview(State(st): State<Shared>) -> Response {
     let Ok(g) = own_game(&st) else { return answer(Err(NO_GAME.into())) };
     blocking(move || {
         let ready = compiler(&g);
-        Ok(json!({
+        // (the file lists can make the reply big: the compiler's problem gets its key here)
+        Ok(with_key(json!({
             "game": g.name,
             "compiler": ready.is_ok(),
             "compilerProblem": ready.err(),
@@ -1114,7 +1138,7 @@ async fn api_overview(State(st): State<Shared>) -> Response {
                 {"id": "game", "label": "Game's plugins", "path": folder_dir(&g, Folder::Game), "files": list(&g, Folder::Game), "hidden": hidden(&g, Folder::Game)},
                 {"id": "include", "label": "Include files", "path": folder_dir(&g, Folder::Include), "files": list(&g, Folder::Include), "hidden": hidden(&g, Folder::Include)},
             ],
-        }))
+        }), "compilerProblem"))
     })
     .await
 }
@@ -1331,9 +1355,9 @@ async fn api_try(State(st): State<Shared>, h: HeaderMap, Json(r): Json<FileReq>)
         install_trial(&g, &r.name, &built.amxx)?;
         let stem = stem(&r.name);
         let (reloaded, message) = match restart_map(&g) {
-            Ok(true) => (true, format!("{stem} is in your game. The map is restarting to load it.")),
-            Ok(false) => (false, format!("{stem} is in your game. It loads when you start a map (Play).")),
-            Err(e) => (false, format!("{stem} is in your game, but the map couldn't be restarted: {e} It loads with the next map.")),
+            Ok(true) => (true, crate::i18n::Msg::new("tools.plugins.inGameRestarting", "{{name}} is in your game. The map is restarting to load it.").arg("name", stem).en()),
+            Ok(false) => (false, crate::i18n::Msg::new("tools.plugins.inGameNextStart", "{{name}} is in your game. It loads when you start a map (Play).").arg("name", stem).en()),
+            Err(e) => (false, crate::i18n::Msg::new("tools.plugins.inGameNoRestart", "{{name}} is in your game, but the map couldn't be restarted: {{reason}} It loads with the next map.").arg("name", stem).arg("reason", &e).en()),
         };
         v["tried"] = json!(true);
         v["reloaded"] = json!(reloaded);
@@ -1364,10 +1388,10 @@ async fn api_untry(State(st): State<Shared>, h: HeaderMap, Json(r): Json<StopReq
         remove_trial(&g, &stem)?;
         // the map restarts the same way Try it does (QA4-T1 L13)
         let (reloaded, message) = match if r.restart { restart_map(&g) } else { Ok(false) } {
-            Ok(true) => (true, format!("{stem} is out of your game. The map is restarting without it.")),
-            Ok(false) if g.state()["online"] != json!(true) => (false, format!("{stem} is out of your game.")),
-            Ok(false) => (false, format!("{stem} is out of your game. It stops with the next map.")),
-            Err(e) => (false, format!("{stem} is out of your game, but the map couldn't be restarted: {e} It stops with the next map.")),
+            Ok(true) => (true, crate::i18n::Msg::new("tools.plugins.outRestarting", "{{name}} is out of your game. The map is restarting without it.").arg("name", stem).en()),
+            Ok(false) if g.state()["online"] != json!(true) => (false, crate::i18n::Msg::new("tools.plugins.out", "{{name}} is out of your game.").arg("name", stem).en()),
+            Ok(false) => (false, crate::i18n::Msg::new("tools.plugins.outNextMap", "{{name}} is out of your game. It stops with the next map.").arg("name", stem).en()),
+            Err(e) => (false, crate::i18n::Msg::new("tools.plugins.outNoRestart", "{{name}} is out of your game, but the map couldn't be restarted: {{reason}} It stops with the next map.").arg("name", stem).arg("reason", &e).en()),
         };
         Ok(json!({"ok": true, "message": message, "reloaded": reloaded, "trying": trying(&g)}))
     })

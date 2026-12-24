@@ -540,7 +540,7 @@ pub fn tick(st: &Shared) {
                     if x.server.on_card {
                         r.card_failed.insert(x.server.model.id.into());
                     } else {
-                        r.failed.insert(x.server.model.id.into(), "The model took too long to load.".into());
+                        r.failed.insert(x.server.model.id.into(), crate::i18n::Msg::new("smartchat.loadTookTooLong", "The model took too long to load.").en());
                     }
                     gone.push(i);
                 }
@@ -563,7 +563,7 @@ pub fn tick(st: &Shared) {
                 Some(cpu) => (cpu, false),
                 None => (e.clone(), *vk),
             });
-            match build.ok_or_else(|| "llama.cpp isn't downloaded. Download the model again.".to_string()).and_then(|(e, vk)| runtime::Server::start(&e, m, slots, vk, card_ok)) {
+            match build.ok_or_else(|| crate::i18n::Msg::new("smartchat.llamaNotDownloaded", "llama.cpp isn't downloaded. Download the model again.").en()).and_then(|(e, vk)| runtime::Server::start(&e, m, slots, vk, card_ok)) {
                 Ok(server) => {
                     crate::hostwatch::mark(&format!("llama-server started ({}, {})", m.id, if server.on_card { "on the graphics card" } else { "on the processor" }));
                     r.running.push(Running { server, started: Instant::now(), ready: false })
@@ -829,12 +829,16 @@ pub fn shutdown(st: &Shared) {
 pub(crate) fn status_for(m: &'static Model, wanted: bool) -> Value {
     with_run(|r| {
         let x = r.get(m.id);
+        // (the panel shows a failure as "{model_name}: {why}" and the retry line, each translated:
+        // `reason` joined is the English for agents and older panels)
+        let mut parts = None;
         let (state, reason) = if let Some(why) = r.failed.get(m.id) {
             // (a crash whose retry is still to come says when)
             let retry = r.crashed.get(m.id).filter(|(n, _, pending)| *pending && *n <= CRASH_RETRIES).map(|(n, at, _)| (*n, CRASH_RETRY.saturating_sub(at.elapsed()).as_secs().max(1)));
             let when = retry.map(|(n, secs)| {
                 crate::i18n::Msg::new("smartchat.retrySoon", "It starts again in {{secs}} s (try {{n}} of {{max}}).").arg("secs", &secs).arg("n", &n).arg("max", &CRASH_RETRIES).en()
             });
+            parts = Some((why.clone(), when.clone()));
             ("failed", Some(format!("{}: {why}{}", m.name, when.map(|w| format!(" {w}")).unwrap_or_default())))
         } else if x.is_some_and(|x| x.ready) {
             ("ready", None)
@@ -848,7 +852,13 @@ pub(crate) fn status_for(m: &'static Model, wanted: bool) -> Value {
         } else {
             ("off", None)
         };
-        json!({"state": state, "reason": reason, "running": x.map(|x| x.server.model.id), "trial": r.trial.is_some_and(|(t, _)| t.id == m.id)})
+        let mut v = json!({"state": state, "reason": reason, "running": x.map(|x| x.server.model.id), "trial": r.trial.is_some_and(|(t, _)| t.id == m.id)});
+        if let Some((why, when)) = parts {
+            v["model_name"] = json!(m.name);
+            v["why"] = json!(why);
+            v["retry"] = json!({"text": when});
+        }
+        v
     })
 }
 

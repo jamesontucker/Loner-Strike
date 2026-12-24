@@ -19,6 +19,11 @@ const MAX_FILE: u64 = 32 << 20;
 const MAX_WIDTH: u32 = 1920;
 
 pub const HINT: &str = "While you playtest, press F5 (the game's own screenshot key) to take a shot. They show up here, newest first.";
+/// HINT as templates the reply middleware recognizes (i18n::annotate)
+#[allow(dead_code)]
+const HINT_TEXTS: [crate::i18n::Msg; 1] = [
+    crate::i18n::Msg::new("tools.playshots.hint", "While you playtest, press F5 (the game's own screenshot key) to take a shot. They show up here, newest first."),
+];
 
 /// A snapshot's name: `<map>NNNN.bmp` / `.tga` (the map's name and four digits).
 pub fn snapshot_map(name: &str) -> Option<String> {

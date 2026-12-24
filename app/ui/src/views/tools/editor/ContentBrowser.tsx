@@ -55,7 +55,7 @@ import { useNav } from "../../../store";
 import type { Vec3 } from "../viewer/coords";
 import { MakeSpriteButton } from "../common/SpriteMaker"; // T1fix
 import "./p5.css";
-import { fmtNumber, serverText, tr, useLang } from "../../../i18n";
+import { fmtNumber, serverList, serverText, tr, useLang } from "../../../i18n";
 
 const GetMore = lazy(() => import("../../GetMore").then((m) => ({ default: m.GetMore })));
 const ModelPreview = lazy(() => import("./ModelPreview"));
@@ -438,7 +438,7 @@ function ContentBrowserView({ drawer }: { drawer?: boolean }) {
       {summary && (
         <div className="p5-cb-import" role="status" aria-live="polite">
           <div className="row">
-            <strong className="small-note">{summary.error ?? summary.message}</strong>
+            <strong className="small-note">{summary.error ?? (summary.notes ? serverList(summary, "notes").join(" ") : summary.message)}</strong>
             <span className="push" />
             <button type="button" className="btn small icon" aria-label={tr("editor:contentBrowser.close")} onClick={() => setSummary(null)}>×</button>
           </div>
@@ -880,8 +880,8 @@ function Details({ a, onUses }: { a: AssetItem | null; onUses: (a: AssetItem) =>
           )}
         </dd>
       </dl>
-      {snd?.warn && <p className="small-note p5-cb-warn">{snd.warn}</p>}
-      {snd?.note && <p className="small-note muted">{snd.note}</p>}
+      {snd?.warn && <p className="small-note p5-cb-warn">{snd.warnings ? serverList(snd, "warnings").join(" ") : snd.warn}</p>}
+      {snd?.note && <p className="small-note muted">{serverText(snd, "note")}</p>}
       <div className="p5-cb-rights">
         <span className="small-note muted">{tr("editor:contentBrowser.sharingItInAMap")}</span> <Badge c={credits} loading={checking} />
         {credits?.authors?.length ? (
@@ -902,7 +902,7 @@ function Details({ a, onUses }: { a: AssetItem | null; onUses: (a: AssetItem) =>
           </ul>
         ) : null}
         {credits?.ported && <p className="small-note">{tr("editor:contentBrowser.portedFromAnotherGameCredit")}</p>}
-        {credits?.why && <p className="small-note muted">{credits.why}</p>}
+        {credits?.why && <p className="small-note muted">{serverText(credits, "why")}</p>}
       </div>
     </aside>
   );

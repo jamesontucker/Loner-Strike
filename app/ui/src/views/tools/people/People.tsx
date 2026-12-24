@@ -54,7 +54,7 @@ function ProblemList({ list }: { list: Problem[] }) {
     <ul className="pp-problems">
       {list.map((p, i) => (
         <li key={i} className={p.error ? "pp-error" : "pp-warning"}>
-          {tx(p.error ? "problemFix" : "problemNote", { text: p.text })}
+          {tx(p.error ? "problemFix" : "problemNote", { text: serverText(p, "text") })}
         </li>
       ))}
     </ul>
@@ -588,7 +588,7 @@ export default function People() {
       )}
       <div className="tl-head">
 
-        <span className="muted"><Trans t={tx} k="for" vars={{ game: st.game }} /></span>
+        <span className="muted"><Trans t={tx} k="for" vars={{ game: serverText(st, "game") }} /></span>
       </div>
       {/* its parts down the left: who the bots are, then their names and friends */}
       <SideNav className="people-nav" label={tx("part")} current={tab} onPick={(v) => setTab(v as Tab)} groups={[
@@ -768,7 +768,7 @@ export default function People() {
         dirty={dirty}
         errors={errors.length}
         working={working}
-        where={tx("fileFor", { game: st.game })}
+        where={tx("fileFor", { game: serverText(st, "game") })}
         info={tx("savedInfo")}
         save={{ onClick: save }}
         undo={() => reset(st)}

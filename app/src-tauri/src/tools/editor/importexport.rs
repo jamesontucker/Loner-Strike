@@ -197,15 +197,16 @@ pub fn import_into(root: &Path, game: &str, files: Vec<Incoming>, place: &dyn Fn
     let n = imported.len();
     let mut msg = vec![crate::i18n::Msg::plural("tools.editor.importexport.importedFiles", "Imported {{count}} file.", "Imported {{count}} files.").count(n).en()];
     if !renamed.is_empty() {
-        msg.push(format!("{} under a new name.", renamed.len()));
+        msg.push(crate::i18n::Msg::plural("tools.editor.importexport.renamed", "{{count}} under a new name.", "{{count}} under a new name.").count(renamed.len()).en());
     }
     if !taken.is_empty() {
-        msg.push(format!("{} already there.", taken.len()));
+        msg.push(crate::i18n::Msg::plural("tools.editor.importexport.taken", "{{count}} already there.", "{{count}} already there.").count(taken.len()).en());
     }
     if !refused.is_empty() {
-        msg.push(format!("{} refused.", refused.len()));
+        msg.push(crate::i18n::Msg::plural("tools.editor.importexport.refused", "{{count}} refused.", "{{count}} refused.").count(refused.len()).en());
     }
-    json!({"imported": imported, "renamed": renamed, "taken": taken, "refused": refused, "message": msg.join(" ")})
+    // (each sentence its own message in `notes`, so the panel shows them translated; `message` joined)
+    json!({"imported": imported, "renamed": renamed, "taken": taken, "refused": refused, "message": msg.join(" "), "notes": msg})
 }
 
 /// An import's answer with what each sound's conversion did (`converted` on the file, and in the
@@ -225,14 +226,20 @@ pub fn with_conversions(mut r: Value, converted: &[(String, String)], refused: V
         list.extend(refused);
     }
     let mut msg = r["message"].as_str().unwrap_or("").to_string();
+    let mut notes: Vec<Value> = r["notes"].as_array().cloned().unwrap_or_default();
     if n_refused > 0 {
-        msg.push_str(&format!(" {n_refused} sound{} couldn't be converted.", if n_refused == 1 { "" } else { "s" }));
+        let n = crate::i18n::Msg::plural("tools.editor.importexport.soundsNotConverted", "{{count}} sound couldn't be converted.", "{{count}} sounds couldn't be converted.").count(n_refused).en();
+        msg.push(' ');
+        msg.push_str(&n);
+        notes.push(json!(n));
     }
     for s in said {
         msg.push(' ');
         msg.push_str(&s);
+        notes.push(json!(s));
     }
     r["message"] = json!(msg);
+    r["notes"] = json!(notes);
     r
 }
 
@@ -273,13 +280,13 @@ pub fn export(file: &Path, dest: &Path) -> Result<Vec<String>, String> {
     for f in &files {
         let name = f.file_name().ok_or_else(|| crate::i18n::Msg::new("tools.editor.importexport.fileCantCopied", "That file can't be copied.").en())?;
         if dest.join(name).exists() {
-            return Err(format!("{} is in that folder already. Pick another folder.", name.to_string_lossy()));
+            return Err(crate::i18n::Msg::new("tools.editor.importexport.alreadyInFolder", "{{file}} is in that folder already. Pick another folder.").arg("file", name.to_string_lossy()).en());
         }
     }
     let mut out = Vec::new();
     for f in &files {
         let name = f.file_name().unwrap();
-        std::fs::copy(f, dest.join(name)).map_err(|e| format!("{} couldn't be copied ({e}).", name.to_string_lossy()))?;
+        std::fs::copy(f, dest.join(name)).map_err(|e| crate::i18n::Msg::new("tools.editor.importexport.couldntCopy", "{{file}} couldn't be copied ({{reason}}).").arg("file", name.to_string_lossy()).arg("reason", e).en())?;
         out.push(name.to_string_lossy().to_string());
     }
     Ok(out)
@@ -325,7 +332,7 @@ async fn api_import(State(st): State<Shared>, Extension(ed): Extension<Ed>, h: H
         let mut converted: Vec<(String, String)> = Vec::new();
         let mut refused: Vec<Value> = Vec::new();
         for f in req.files {
-            let bytes = base64::engine::general_purpose::STANDARD.decode(f.data.as_bytes()).map_err(|_| format!("{} couldn't be read.", f.name))?;
+            let bytes = base64::engine::general_purpose::STANDARD.decode(f.data.as_bytes()).map_err(|_| crate::i18n::Msg::new("tools.editor.importexport.couldntRead", "{{file}} couldn't be read.").arg("file", &f.name).en())?;
             total += bytes.len();
             if total > MAX_TOTAL {
                 return Err(crate::i18n::Msg::new("tools.editor.importexport.thatsMoreMbOne", "That's more than {{maxMb}} MB in one go. Import fewer files at once.").arg("maxMb", &(MAX_TOTAL >> 20)).en());

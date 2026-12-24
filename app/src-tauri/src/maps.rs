@@ -62,6 +62,12 @@ pub fn broken(name: &str) -> bool {
 
 /// Starting or changing to a map only Condition Zero has, in Counter-Strike 1.6.
 pub const CZ_ONLY_MAP: &str = "That map is for Condition Zero, so Counter-Strike 1.6 can't load it.";
+/// BROKEN_MAP and CZ_ONLY_MAP as templates the reply middleware recognizes (i18n::annotate)
+#[allow(dead_code)]
+const TEXTS: [crate::i18n::Msg; 2] = [
+    crate::i18n::Msg::new("maps.brokenMap", "That map crashes the game while it loads, so Loner-Strike doesn't play it."),
+    crate::i18n::Msg::new("maps.czOnlyMap", "That map is for Condition Zero, so Counter-Strike 1.6 can't load it."),
+];
 
 const FUN_PREFIXES: &[&str] = &[
     "fy_", "aim_", "awp_", "ka_", "35hp", "scout", "he_", "gg_", "zm_", "dm_", "mg_", "fun_", "knife", "arena",

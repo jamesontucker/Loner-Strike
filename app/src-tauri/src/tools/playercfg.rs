@@ -36,6 +36,9 @@ use std::path::{Path, PathBuf};
 
 const NO_GAME: &str = "Set up the game on this computer first.";
 const INTERNAL: &str = "Loner-Strike hit an internal error with your settings. Try again, and copy the diagnostics from Settings if it keeps happening.";
+/// INTERNAL as a template the reply middleware recognizes (i18n::annotate)
+#[allow(dead_code)]
+const INTERNAL_MSG: crate::i18n::Msg = crate::i18n::Msg::new("tools.playercfg.internal", "Loner-Strike hit an internal error with your settings. Try again, and copy the diagnostics from Settings if it keeps happening.");
 pub const FILE: &str = "userconfig.cfg";
 pub const START: &str = "// >>> Loner-Strike: Crosshair & config builder (start)";
 pub const END: &str = "// <<< Loner-Strike: Crosshair & config builder (end)";
@@ -97,9 +100,9 @@ fn cvar(name: &str) -> Option<&'static (&'static str, Kind, &'static str)> {
 
 /// A value as the game would write it, or why it isn't one.
 pub fn check_value(name: &str, v: &str) -> Result<String, String> {
-    let Some((n, kind, _)) = cvar(name) else { return Err(format!("{name} isn't a setting the builder knows.")) };
+    let Some((n, kind, _)) = cvar(name) else { return Err(crate::i18n::Msg::new("tools.playercfg.unknownSetting", "{{name}} isn't a setting the builder knows.").arg("name", name).en()) };
     let v = v.trim();
-    let bad = || format!("{v:?} isn't a value for {n}.");
+    let bad = || crate::i18n::Msg::new("tools.playercfg.badValue", "{{value}} isn't a value for {{name}}.").arg("value", format!("{v:?}")).arg("name", n).en();
     match kind {
         Kind::Bool => match v {
             "0" | "1" => Ok(v.to_string()),
@@ -108,7 +111,7 @@ pub fn check_value(name: &str, v: &str) -> Result<String, String> {
         Kind::Num { min, max, int } => {
             let f: f64 = v.parse().map_err(|_| bad())?;
             if !f.is_finite() || f < *min - 1e-9 || f > *max + 1e-9 {
-                return Err(format!("{n} goes from {min} to {max}."));
+                return Err(crate::i18n::Msg::new("tools.playercfg.range", "{{name}} goes from {{min}} to {{max}}.").arg("name", n).arg("min", min).arg("max", max).en());
             }
             Ok(if *int { format!("{}", f.round() as i64) } else { trim_num(f) })
         }
@@ -386,14 +389,19 @@ pub fn block_for(choice: &Choice, base: &Sets) -> Result<Vec<String>, String> {
     let mut binds = Vec::new();
     let mut seen = std::collections::BTreeSet::new();
     for b in &choice.binds {
-        let key = key_name(&b.key).ok_or_else(|| format!("{:?} isn't a key the game knows.", b.key))?;
-        if let Some((_, what)) = RESERVED.iter().find(|(k, _)| *k == key) {
-            return Err(format!("{} opens {what}. Pick another key.", key.to_uppercase()));
+        let key = key_name(&b.key).ok_or_else(|| crate::i18n::Msg::new("tools.playercfg.unknownKey", "{{key}} isn't a key the game knows.").arg("key", format!("{:?}", b.key)).en())?;
+        if RESERVED.iter().any(|(k, _)| *k == key) {
+            let m = if key == "f3" {
+                crate::i18n::Msg::new("tools.playercfg.keyOpensMenu", "{{key}} opens the Game Mode Menu. Pick another key.")
+            } else {
+                crate::i18n::Msg::new("tools.playercfg.keyOpensQuick", "{{key}} opens the quick menu. Pick another key.")
+            };
+            return Err(m.arg("key", key.to_uppercase()).en());
         }
         if !seen.insert(key.clone()) {
-            return Err(format!("{} is used twice. Give each key one job.", key.to_uppercase()));
+            return Err(crate::i18n::Msg::new("tools.playercfg.keyTwice", "{{key}} is used twice. Give each key one job.").arg("key", key.to_uppercase()).en());
         }
-        let (_, cmd, needs) = action(&b.action).ok_or_else(|| format!("{:?} isn't something a key can do here.", b.action))?;
+        let (_, cmd, needs) = action(&b.action).ok_or_else(|| crate::i18n::Msg::new("tools.playercfg.unknownAction", "{{action}} isn't something a key can do here.").arg("action", format!("{:?}", b.action)).en())?;
         for a in needs.iter() {
             if !aliases.contains(a) {
                 aliases.push(a);
@@ -482,7 +490,7 @@ fn game_dir(hl: &Path, game: &str) -> Result<(&'static str, PathBuf), String> {
 /// Writes userconfig.cfg (the old one backed up first when `backup`).
 fn put(app: &Path, game: &str, dir: &Path, text: &str, backup: bool) -> Result<(), String> {
     let target = dir.join(FILE);
-    crate::safety::before("Crosshair & config", if backup { "Saved userconfig.cfg" } else { "Changed userconfig.cfg" }, &target);
+    crate::safety::before("Crosshair & config", &if backup { crate::i18n::Msg::new("tools.playercfg.history.saved", "Saved userconfig.cfg").en() } else { crate::i18n::Msg::new("tools.playercfg.history.changed", "Changed userconfig.cfg").en() }, &target);
     if backup && target.is_file() {
         let b = backup_dir(app);
         std::fs::create_dir_all(&b).map_err(|e| crate::i18n::Msg::new("tools.playercfg.couldntKeepCopyOld", "Couldn't keep a copy of your old {{file}}: {{reason}}").arg("file", &FILE).arg("reason", &e).en())?;
@@ -494,8 +502,8 @@ fn put(app: &Path, game: &str, dir: &Path, text: &str, backup: bool) -> Result<(
     }
     crate::sys::make_writable(&target);
     crate::sys::write_latin1_atomic(&target, text).map_err(|e| match e.kind() {
-        std::io::ErrorKind::PermissionDenied => format!("Loner-Strike isn't allowed to change files in the {game} folder."),
-        _ => format!("Couldn't save {FILE}: {e}"),
+        std::io::ErrorKind::PermissionDenied => crate::i18n::Msg::new("tools.playercfg.notAllowed", "Loner-Strike isn't allowed to change files in the {{game}} folder.").arg("game", game).en(),
+        _ => crate::i18n::Msg::new("tools.playercfg.couldntSave", "Couldn't save {{file}}: {{reason}}").arg("file", FILE).arg("reason", &e).en(),
     })
 }
 
@@ -534,9 +542,9 @@ pub fn status(hl: &Path, app: &Path) -> Value {
 
 fn after_save(label: &str) -> String {
     if crate::game::game_open() {
-        format!("Saved for {label}. The game is open: restart it to use them (or type exec userconfig.cfg in its console).")
+        crate::i18n::Msg::new("tools.playercfg.savedOpen", "Saved for {{game}}. The game is open: restart it to use them (or type exec userconfig.cfg in its console).").arg("game", label).en()
     } else {
-        format!("Saved for {label}. They're used from the next time you start the game.")
+        crate::i18n::Msg::new("tools.playercfg.savedNextStart", "Saved for {{game}}. They're used from the next time you start the game.").arg("game", label).en()
     }
 }
 

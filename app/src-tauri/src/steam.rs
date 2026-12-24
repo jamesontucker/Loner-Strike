@@ -51,6 +51,9 @@ pub fn find_ci(dir: &Path, name: &str) -> Option<PathBuf> {
 }
 
 pub const TOO_OLD: &str = "This copy of the game is older than Loner-Strike supports (from before Valve's 2013 update), so its mods can't load on it. Use an up-to-date copy of Counter-Strike 1.6 or Condition Zero.";
+/// TOO_OLD as a template the reply middleware recognizes (i18n::annotate)
+#[allow(dead_code)]
+const TOO_OLD_MSG: crate::i18n::Msg = crate::i18n::Msg::new("steam.tooOld", "This copy of the game is older than Loner-Strike supports (from before Valve's 2013 update), so its mods can't load on it. Use an up-to-date copy of Counter-Strike 1.6 or Condition Zero.");
 
 /// Whether this copy is started through Steam: one Steam installed, in a Steam library
 /// (.../steamapps/common/Half-Life) whose steamapps folder has Steam's record of Half-Life,

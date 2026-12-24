@@ -221,10 +221,7 @@ pub fn check_spec(s: &RampSpec) -> R<()> {
         return Err(Msg::new("editor.ramp.radiusRange", "A corner's radius can't be below 0.").en());
     }
     if !(MIN_ANGLE..=MAX_ANGLE).contains(&s.angle) {
-        return Err(Msg::new(
-            "editor.ramp.angleRange",
-            "The surf angle is between {{min}} and {{max}} degrees: at 45.6 degrees or flatter players can stand on it, so they stop instead of surfing.",
-        )
+        return Err(Msg::new("editor.ramp.angleRange", "The surf angle is between {{min}} and {{max}} degrees: at 45.6 degrees or flatter players can stand on it, so they stop instead of surfing.")
         .arg("min", &MIN_ANGLE)
         .arg("max", &MAX_ANGLE)
         .en());
@@ -290,10 +287,7 @@ pub fn section(s: &RampSpec) -> R<Section> {
         return Err(Msg::new("editor.ramp.lipTooWide", "The lip leaves no room for the surf faces: make the ramp wider or the lip narrower.").en());
     }
     if drop > s.height + 0.5 {
-        return Err(Msg::new(
-            "editor.ramp.tooShort",
-            "At this width and angle the surf faces drop {{drop}} units: make the ramp at least that tall, narrower, or flatter.",
-        )
+        return Err(Msg::new("editor.ramp.tooShort", "At this width and angle the surf faces drop {{drop}} units: make the ramp at least that tall, narrower, or flatter.")
         .arg("drop", &(drop.ceil() as i64))
         .en());
     }

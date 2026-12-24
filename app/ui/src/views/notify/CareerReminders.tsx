@@ -2,7 +2,7 @@
 // (careernotify.rs's recent list) and the next match night, each a tap away from its page.
 // Shown on the phone (on the computer the notifications themselves do this job).
 
-import { fmtDate, useT, type T } from "../../i18n";
+import { fmtDate, serverText, useT, type T } from "../../i18n";
 import { useNav } from "../../store";
 import { useNotify, type NextNight } from "./NotifySettings";
 import "./notify.css";
@@ -39,7 +39,7 @@ export default function CareerReminders({ career }: { /** only this career's (th
           {recent.map((m) => (
             <li key={m.id}>
               <button type="button" className="reminder" onClick={() => openMoment(m.open)}>
-                <span className="reminder-body">{m.body}</span>
+                <span className="reminder-body">{serverText(m, "body")}</span>
                 <span className="reminder-when muted">{fmtDate(m.at * 1000, new Date(m.at * 1000).toDateString() === new Date().toDateString() ? { hour: "numeric", minute: "2-digit" } : { weekday: "short", hour: "numeric", minute: "2-digit" })}</span>
               </button>
             </li>

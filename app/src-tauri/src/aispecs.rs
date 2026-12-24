@@ -146,6 +146,33 @@ pub const SPECS: [Spec; 8] = [
     },
 ];
 
+/// The `measured` lines (SPECS), the same English, as the panel shows them translated: json_for
+/// sends each one's key in `measured_keys` (Settings, what an AI feature needs)
+#[allow(dead_code)]
+const MEASURED_TEXTS: [crate::i18n::Msg; 21] = [
+    crate::i18n::Msg::new("aispecs.measured.ordersSmall1", "RTX 2080 Ti: 35 ms (median), 73 ms (p95), 0.6 GB of the card's memory"),
+    crate::i18n::Msg::new("aispecs.measured.ordersSmall2", "Ryzen 9 3950X, 2 threads: 0.3-0.5 s"),
+    crate::i18n::Msg::new("aispecs.measured.ordersSmall3", "In a match: 333 ms median from your line to the bots acting; with everything on, 0.06 s an answer and 0.4 s from letting go of the voice key to the order understood"),
+    crate::i18n::Msg::new("aispecs.measured.ordersBig1", "RTX 2080 Ti: 40 ms (median), 80 ms (p95), 1.3 GB of the card's memory"),
+    crate::i18n::Msg::new("aispecs.measured.ordersBig2", "Ryzen 9 3950X, 2 threads: 0.6-1.3 s"),
+    crate::i18n::Msg::new("aispecs.measured.aiLight1", "RTX 2080 Ti (Vulkan), everything on in a match: 0.2 s a reply, +0.9 GB of the card's memory"),
+    crate::i18n::Msg::new("aispecs.measured.aiLight2", "Ryzen 9 3950X (2-4 threads), everything on in a match: 1.0 s a reply"),
+    crate::i18n::Msg::new("aispecs.measured.aiLight3", "M3 Max (Metal): about 0.1 s"),
+    crate::i18n::Msg::new("aispecs.measured.aiLight4", "Memory while it runs: about 1.6 GB"),
+    crate::i18n::Msg::new("aispecs.measured.aiFull1", "RTX 2080 Ti (Vulkan), everything on in a match: 0.25 s a reply, +1.7 GB of the card's memory"),
+    crate::i18n::Msg::new("aispecs.measured.aiFull2", "Ryzen 9 3950X (4-8 threads), everything on in a match: 1.5 s a reply; on 2 threads two in three asks timed out"),
+    crate::i18n::Msg::new("aispecs.measured.aiFull3", "M3 Max (Metal): about 0.2 s"),
+    crate::i18n::Msg::new("aispecs.measured.aiFull4", "Memory while it runs: about 2.7 GB"),
+    crate::i18n::Msg::new("aispecs.measured.voicesLive1", "RTX 2080 Ti (Vulkan): 0.5 s a line, 0.75 s in a match with everything on"),
+    crate::i18n::Msg::new("aispecs.measured.voicesLive2", "M3 Max (Metal): about 0.5 s"),
+    crate::i18n::Msg::new("aispecs.measured.voicesLive3", "Ryzen 9 3950X, processor only: about 5 s"),
+    crate::i18n::Msg::new("aispecs.measured.voicesLive4", "Not measured yet: AMD and Intel graphics cards"),
+    crate::i18n::Msg::new("aispecs.measured.speechBase1", "Ryzen 9 3950X: 0.25 s (8 threads), 0.4 s (4), 0.7 s (2) for a short line"),
+    crate::i18n::Msg::new("aispecs.measured.speechBase2", "RTX 2080 Ti (Vulkan): about 0.04 s a short line"),
+    crate::i18n::Msg::new("aispecs.measured.speechSmall1", "RTX 2080 Ti (Vulkan): about 0.1 s a short line, +0.45 GB of the card's memory; 0.3 s in a match from letting go of the key to the bots having it"),
+    crate::i18n::Msg::new("aispecs.measured.speechSmall2", "Ryzen 9 3950X: 0.7 s (8 threads), 1.2 s (4), 2.1 s (2) for a short line; 1.5 s in a match from letting go of the key"),
+];
+
 /// What this computer is, for the verdicts
 pub struct Facts {
     pub cores: usize,
@@ -252,6 +279,7 @@ pub fn json_for(f: &Facts) -> Value {
             json!({
                 "key": s.key, "feature": s.feature, "model": s.model, "disk": s.disk,
                 "min": need(&s.min), "rec": need(&s.rec), "weaker": s.weaker, "measured": s.measured,
+                "measured_keys": s.measured.iter().map(|m| crate::i18n::key_of(m).map(|(k, _)| k)).collect::<Vec<_>>(),
                 "here": here.map(|(_, verdict, why)| json!({"verdict": verdict, "why": why})),
             })
         })
@@ -376,5 +404,12 @@ mod tests {
         let j = json_for(&pc());
         assert_eq!(j["list"].as_array().unwrap().len(), SPECS.len());
         assert_eq!(j["list"][0]["here"]["verdict"], "rec");
+        // every measured line is one of MEASURED_TEXTS, so the panel gets it translated
+        let all: Vec<&str> = SPECS.iter().flat_map(|s| s.measured.iter().copied()).collect();
+        assert_eq!(all.len(), MEASURED_TEXTS.len());
+        for (m, t) in all.iter().zip(MEASURED_TEXTS.iter()) {
+            assert_eq!(*m, t.en());
+            assert!(crate::i18n::key_of(m).is_some(), "{m}");
+        }
     }
 }

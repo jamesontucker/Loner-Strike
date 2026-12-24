@@ -433,11 +433,11 @@ pub fn plan(f: &Finder, hl: &Path, map: &str, t: &Target) -> Result<Plan, Skip> 
 /// older ones (Parity A: "Teach bots and send to my servers" after a compile). Nothing else is.
 pub fn plan_with(f: &Finder, hl: &Path, map: &str, t: &Target, replace: bool) -> Result<Plan, Skip> {
     if crate::maps::broken(map) {
-        return Err(Skip::Why("it crashes the game while it loads".into()));
+        return Err(Skip::Why(crate::i18n::Msg::new("mapcopy.why.crashes", "it crashes the game while it loads").en()));
     }
-    let m = find_local(f, hl, map, &t.game).ok_or_else(|| Skip::Why("it isn't in your game any more".into()))?;
+    let m = find_local(f, hl, map, &t.game).ok_or_else(|| Skip::Why(crate::i18n::Msg::new("mapcopy.why.gone", "it isn't in your game any more").en()))?;
     if bsp_version(&m.bsp) != Some(BSP_VERSION) {
-        return Err(Skip::Why("its map file isn't one Counter-Strike servers can load".into()));
+        return Err(Skip::Why(crate::i18n::Msg::new("mapcopy.why.badBsp", "its map file isn't one Counter-Strike servers can load").en()));
     }
     let (files, missing) = needed_files(f, hl, &m);
     let mut p = Plan { map: m.name.clone(), missing, cz_only: m.cz_only, ..Plan::default() };
@@ -452,7 +452,7 @@ pub fn plan_with(f: &Finder, hl: &Path, map: &str, t: &Target, replace: bool) ->
         // ours goes with it (its nav and textures belong to our version)
         if i == 0 {
             match there {
-                There::Different => return Err(Skip::Why("the server has a different map by that name".into())),
+                There::Different => return Err(Skip::Why(crate::i18n::Msg::new("mapcopy.why.different", "the server has a different map by that name").en())),
                 There::Own => return Err(Skip::There),
                 _ => {}
             }
@@ -486,7 +486,7 @@ pub fn apply(p: &Plan, t: &Target) -> Result<(), String> {
             }
             // (an older copy of your own map's file going: the safety net keeps it first)
             if dest.is_file() {
-                crate::safety::before("Maps", &format!("Replace {rel} with your newer one"), &dest);
+                crate::safety::before("Maps", &crate::i18n::Msg::new("mapcopy.history.replace", "Replace {{file}} with your newer one").arg("file", rel).en(), &dest);
             }
             crate::content::replace_with(src, &dest)
         })();
@@ -494,7 +494,7 @@ pub fn apply(p: &Plan, t: &Target) -> Result<(), String> {
             for d in done {
                 let _ = std::fs::remove_file(d);
             }
-            return Err(format!("{rel} couldn't be copied ({e})"));
+            return Err(crate::i18n::Msg::new("mapcopy.why.notCopied", "{{file}} couldn't be copied ({{reason}})").arg("file", rel).arg("reason", &e).en());
         }
         done.push(dest);
     }
@@ -574,82 +574,105 @@ fn uniq(v: impl IntoIterator<Item = String>) -> Vec<String> {
     out
 }
 
-fn plural(n: usize, one: &str, many: &str) -> String {
-    format!("{n} {}", if n == 1 { one } else { many })
-}
-
 /// What a run did, in a few sentences.
 pub fn summary(o: &Outcome, servers: usize) -> String {
+    summary_lines(o, servers).iter().map(|s| s.msg.en()).collect::<Vec<_>>().join(" ")
+}
+
+/// summary's sentences, each a whole message (by how many maps or servers), with the lists of
+/// names as messages of their own, for the panel to show translated (navs::put_said)
+pub(crate) fn summary_lines(o: &Outcome, servers: usize) -> Vec<crate::navs::Said> {
+    use crate::i18n::Msg;
+    use crate::navs::Said;
     let mut parts = Vec::new();
     if o.stopped {
-        parts.push("Stopped.".to_string());
+        parts.push(Said::new(Msg::new("mapcopy.stopped", "Stopped.")));
     }
     let maps = |v: &[(String, String)]| uniq(v.iter().map(|(m, _)| m.clone()));
     let on = |v: &[(String, String)]| uniq(v.iter().map(|(_, s)| s.clone()));
     if !o.copied.is_empty() {
         let (m, s) = (maps(&o.copied), on(&o.copied));
-        let what = if m.len() <= 3 { crate::navs::names(&m) } else { plural(m.len(), "map", "maps") };
-        parts.push(format!("Copied {what} to {}.", crate::navs::names(&s)));
+        parts.push(if m.len() <= 3 {
+            Said::new(Msg::plural("mapcopy.copiedNames", "Copied {{maps}} to {{servers}}.", "Copied {{maps}} to {{servers}}.").count(m.len())).names("maps", &m).names("servers", &s)
+        } else {
+            Said::new(Msg::plural("mapcopy.copiedCount", "Copied {{count}} map to {{servers}}.", "Copied {{count}} maps to {{servers}}.").count(m.len())).names("servers", &s)
+        });
     } else if !o.stopped && o.skipped.is_empty() && o.failed.is_empty() {
-        parts.push("Nothing to copy.".to_string());
+        parts.push(Said::new(Msg::new("mapcopy.nothingToCopy", "Nothing to copy.")));
     }
     if !o.already.is_empty() {
         let n = o.already.len();
         let m = maps(&o.already);
         parts.push(if servers == 1 && m.len() <= 3 {
-            format!("{} {} already there.", crate::navs::names(&m), if m.len() == 1 { "was" } else { "were" })
+            Said::new(Msg::plural("mapcopy.alreadyNames", "{{maps}} was already there.", "{{maps}} were already there.").count(m.len())).names("maps", &m)
         } else if servers == 1 {
-            format!("{} already there.", plural(n, "map was", "maps were"))
+            Said::new(Msg::plural("mapcopy.alreadyMaps", "{{count}} map was already there.", "{{count}} maps were already there.").count(n))
         } else {
-            format!("{} already there.", plural(n, "copy was", "copies were"))
+            Said::new(Msg::plural("mapcopy.alreadyCopies", "{{count}} copy was already there.", "{{count}} copies were already there.").count(n))
         });
     }
     for (m, s, why) in o.skipped.iter().take(3) {
-        parts.push(format!("Skipped {m}{}: {why}.", if servers > 1 { format!(" on {s}") } else { String::new() }));
+        parts.push(Said::new(if servers > 1 {
+            Msg::new("mapcopy.skippedOn", "Skipped {{map}} on {{server}}: {{text}}.").arg("map", m).arg("server", s).arg("text", why)
+        } else {
+            Msg::new("mapcopy.skipped", "Skipped {{map}}: {{text}}.").arg("map", m).arg("text", why)
+        }));
     }
     if o.skipped.len() > 3 {
-        parts.push(format!("Skipped {} more.", o.skipped.len() - 3));
+        parts.push(Said::new(Msg::plural("mapcopy.skippedMore", "Skipped {{count}} more.", "Skipped {{count}} more.").count(o.skipped.len() - 3)));
     }
     for (m, s, why) in o.failed.iter().take(3) {
-        parts.push(format!("Couldn't copy {m}{}: {why}.", if servers > 1 { format!(" to {s}") } else { String::new() }));
+        parts.push(Said::new(if servers > 1 {
+            Msg::new("mapcopy.failedTo", "Couldn't copy {{map}} to {{server}}: {{text}}.").arg("map", m).arg("server", s).arg("text", why)
+        } else {
+            Msg::new("mapcopy.failed", "Couldn't copy {{map}}: {{text}}.").arg("map", m).arg("text", why)
+        }));
     }
     if o.failed.len() > 3 {
-        parts.push(format!("{} more couldn't be copied.", o.failed.len() - 3));
+        parts.push(Said::new(Msg::plural("mapcopy.failedMore", "{{count}} more couldn't be copied.", "{{count}} more couldn't be copied.").count(o.failed.len() - 3)));
     }
     if !o.kept.is_empty() {
         let files = uniq(o.kept.iter().map(|(f, _)| f.rsplit('/').next().unwrap_or(f).to_string()));
-        parts.push(format!(
-            "Kept the server's version of {} (it differs from yours).",
-            if files.len() <= 3 { crate::navs::names(&files) } else { plural(files.len(), "file", "files") }
-        ));
+        parts.push(if files.len() <= 3 {
+            Said::new(Msg::plural("mapcopy.keptNames", "Kept the server's version of {{files}} (it differs from yours).", "Kept the server's version of {{files}} (it differs from yours).").count(files.len())).names("files", &files)
+        } else {
+            Said::new(Msg::plural("mapcopy.keptCount", "Kept the server's version of {{count}} file (it differs from yours).", "Kept the server's version of {{count}} files (it differs from yours).").count(files.len()))
+        });
     }
     if !o.cz.is_empty() {
         let cz = uniq(o.cz.iter().cloned());
-        parts.push(format!(
-            "{} {} from Condition Zero. {} usually {} on CS 1.6, but check {} on the server.",
-            crate::navs::names(&cz),
-            if cz.len() == 1 { "is a map" } else { "are maps" },
-            if cz.len() == 1 { "It" } else { "They" },
-            if cz.len() == 1 { "works" } else { "work" },
-            if cz.len() == 1 { "it loads" } else { "they load" }
-        ));
+        parts.push(
+            Said::new(
+                Msg::plural("mapcopy.czMaps", "{{maps}} is a map from Condition Zero. It usually works on CS 1.6, but check it loads on the server.", "{{maps}} are maps from Condition Zero. They usually work on CS 1.6, but check they load on the server.")
+                    .count(cz.len()),
+            )
+            .names("maps", &cz),
+        );
     }
     if !o.missing.is_empty() {
         let m = uniq(o.missing.iter().map(|(m, _)| m.clone()));
-        parts.push(format!(
-            "{} {} files your game doesn't have either, so players may see missing textures or hear nothing there.",
-            crate::navs::names(&m),
-            if m.len() == 1 { "names" } else { "name" }
-        ));
+        parts.push(
+            Said::new(
+                Msg::plural("mapcopy.missingFiles", "{{maps}} names files your game doesn't have either, so players may see missing textures or hear nothing there.", "{{maps}} name files your game doesn't have either, so players may see missing textures or hear nothing there.")
+                    .count(m.len()),
+            )
+            .names("maps", &m),
+        );
     }
     if !o.not_uploaded.is_empty() {
-        parts.push(format!("Couldn't reach {} to upload. The maps go up with the next sync.", crate::navs::names(&o.not_uploaded)));
+        parts.push(Said::new(Msg::plural("mapcopy.notUploaded", "Couldn't reach {{servers}} to upload. The maps go up with the next sync.", "Couldn't reach {{servers}} to upload. The maps go up with the next sync.").count(o.not_uploaded.len())).names("servers", &o.not_uploaded));
     }
-    parts.join(" ")
+    parts
 }
 
 impl Outcome {
     fn to_json(&self, servers: usize) -> Value {
+        let mut v = self.to_json_en(servers);
+        crate::navs::put_said(&mut v, "lines", &summary_lines(self, servers));
+        v
+    }
+
+    fn to_json_en(&self, servers: usize) -> Value {
         json!({
             "message": summary(self, servers),
             "copied": self.copied.len(), "already": self.already.len(),
@@ -718,7 +741,7 @@ fn copy_one(f: &Finder, hl: &Path, map: &str, t: &Target, store: &MapStore, loca
         for (rel, _) in &p.copy {
             let _ = std::fs::remove_file(t.dir.join(&t.game).join(rel));
         }
-        out.failed.push((p.map.clone(), t.name.clone(), format!("the server's map list couldn't be saved ({e})")));
+        out.failed.push((p.map.clone(), t.name.clone(), crate::i18n::Msg::new("mapcopy.why.listNotSaved", "the server's map list couldn't be saved ({{reason}})").arg("reason", &e).en()));
         return false;
     }
     out.copied.push((p.map.clone(), t.name.clone()));
@@ -764,7 +787,7 @@ fn start_titled(hl: PathBuf, local: Map<String, Value>, maps: Vec<String>, ids: 
     let steps: Vec<setup::Step> = list
         .iter()
         .enumerate()
-        .map(|(i, e)| setup::server_step(&e.game, &format!("copy-{i}"), title.clone().unwrap_or_else(|| format!("Copying maps to {}", e.name)), n as f64 + if e.remote.is_some() { (n as f64 / 4.0).max(2.0) } else { 0.0 }))
+        .map(|(i, e)| setup::server_step(&e.game, &format!("copy-{i}"), title.clone().unwrap_or_else(|| crate::i18n::Msg::new("mapcopy.step.copying", "Copying maps to {{server}}").arg("server", &e.name).en()), n as f64 + if e.remote.is_some() { (n as f64 / 4.0).max(2.0) } else { 0.0 }))
         .collect();
     // (with its one server, titled or not: only that server's pages show it, STAB UI-04)
     let server = (list.len() == 1).then(|| list[0].id.clone());
@@ -798,12 +821,12 @@ fn start_copy(hl: PathBuf, local: Map<String, Value>, maps: Vec<String>, list: V
             let _ = job.run(&id, || {
                 let mut t = Target::of(e);
                 if let Some(r) = &e.remote {
-                    job.relabel(&id, format!("Checking what {} has", e.name));
+                    job.relabel(&id, crate::i18n::Msg::new("mapcopy.step.checking", "Checking what {{server}} has").arg("server", &e.name).en());
                     match machine_files(r, &e.id) {
                         Ok(files) => t.machine = Some(files),
                         Err(_) => {
                             for m in &maps {
-                                out.failed.push((m.clone(), e.name.clone(), format!("couldn't reach {}", e.name)));
+                                out.failed.push((m.clone(), e.name.clone(), crate::i18n::Msg::new("mapcopy.why.unreachable", "couldn't reach {{server}}").arg("server", &e.name).en()));
                             }
                             return Ok(());
                         }
@@ -827,7 +850,7 @@ fn start_copy(hl: PathBuf, local: Map<String, Value>, maps: Vec<String>, list: V
                 if any {
                     servers::mark_changed(&e.id);
                     if e.remote.is_some() {
-                        job.relabel(&id, format!("Uploading maps to {}", e.name));
+                        job.relabel(&id, crate::i18n::Msg::new("mapcopy.step.uploading", "Uploading maps to {{server}}").arg("server", &e.name).en());
                         job.fraction(n as f64 / weight);
                         let started = std::time::Instant::now();
                         let last = std::cell::Cell::new(None::<std::time::Instant>);
@@ -853,7 +876,7 @@ fn start_copy(hl: PathBuf, local: Map<String, Value>, maps: Vec<String>, list: V
                 }
                 Ok::<(), String>(())
             });
-            job.relabel(&id, format!("Copied maps to {}", e.name));
+            job.relabel(&id, crate::i18n::Msg::new("mapcopy.step.copied", "Copied maps to {{server}}").arg("server", &e.name).en());
             if out.stopped {
                 break;
             }
@@ -996,8 +1019,11 @@ pub fn after_rotation_choice(g: &crate::game::Game, mode: &str, local: Option<&c
     let local = local?;
     let listed = crate::extras::rotation_in_use(g, mode);
     let title = |n: usize| {
-        let what = if mode.is_empty() { "the main rotation".to_string() } else { crate::extras::mode_name(g, mode) };
-        format!("Copying {} for {what}", plural(n, "map", "maps"))
+        if mode.is_empty() {
+            crate::i18n::Msg::plural("mapcopy.title.copyingMain", "Copying {{count}} map for the main rotation", "Copying {{count}} maps for the main rotation").count(n).en()
+        } else {
+            crate::i18n::Msg::plural("mapcopy.title.copyingMode", "Copying {{count}} map for {{mode}}", "Copying {{count}} maps for {{mode}}").count(n).arg("mode", crate::extras::mode_name(g, mode)).en()
+        }
     };
     let pages = HashMap::new();
     rotation_copy(&e, Some(local.hl.as_path()), &listed, &server_maps(&e), &pages, &title, &|maps, label| {
@@ -1626,7 +1652,7 @@ mod tests {
         away.remote = Some(serde_json::from_value(json!({"host": "203.0.113.7", "key": "/k"})).unwrap());
         let listed: Vec<String> = ["ze_glacial_facility_dp", "ze_jurassicpark4", "ze_dustwood_lb"].iter().map(|s| s.to_string()).collect();
         let has: HashSet<String> = ["ze_glacial_facility_dp".to_string()].into();
-        let title = |n: usize| format!("Copying {} for Zombie Escape", plural(n, "map", "maps"));
+        let title = |n: usize| format!("Copying {n} {} for Zombie Escape", if n == 1 { "map" } else { "maps" });
         let asked: RefCell<Vec<(Vec<String>, String)>> = RefCell::new(Vec::new());
         let start = |maps: Vec<String>, label: String| {
             asked.borrow_mut().push((maps, label));

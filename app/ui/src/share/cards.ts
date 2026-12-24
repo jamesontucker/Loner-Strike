@@ -6,6 +6,7 @@
 // picks what happens: nothing is ever posted by itself.
 import { toPng } from "html-to-image";
 import { getJson, postJson } from "../api";
+import { englishText, hasOwnText, tr } from "../i18n";
 
 export type CardSize = "wide" | "square" | "discord" | "story" | "tall";
 export type Pair = [string, string | number];
@@ -62,11 +63,37 @@ export type Rendered = { png: string; width: number; height: number; hidden: num
 type Reply = { ok?: boolean; error?: string; message?: string; cancelled?: boolean; discord?: boolean };
 
 export const cardsInfo = () => getJson<CardsInfo>("/api/cards");
-export const renderCard = (c: Card) => postJson<Rendered & { error?: string }>("/api/cards/render", c);
-export const saveCard = (c: Card) => postJson<Reply>("/api/cards/save", c);
-export const copyCard = (c: Card) => postJson<Reply>("/api/cards/copy", c);
-export const shareSheet = (c: Card, x: number, y: number) => postJson<Reply>("/api/cards/os-share", { card: c, x, y });
-export const postToDiscord = (c: Card, message: string) => postJson<Reply>("/api/cards/discord/post", { card: c, message });
+/** The cards' fixed words (card.rs lab: "Player of the match", "Kills"...) in the app's language,
+ *  by their English, as data.labels: the app draws one only when the card's fonts have its letters
+ *  (Latin; the rest stays English). Only words the language has its own text for. */
+const LABEL_KEYS = [
+  "team1", "team2", "playerOfTheMatch", "onTheServer", "matchResult", "match", "ace", "clutch", "bestRound", "multiKill", "highlight",
+  "myStats", "stats", "seasonFinal", "season", "division2", "division1", "promotion", "promoted", "roster", "lanTrophy", "lan", "vs",
+  "headToHead", "grudgeMatch", "rivalry", "hallOfFame", "legend", "trophyCabinet", "clan", "address", "noPictureOfThePage", "ourClanSite",
+  "generalDiscussion", "hotTopic", "thread", "leagueAdminDesk", "player", "reName", "clearedByAdmins", "banned", "guilty", "underReview",
+  "notProven", "poached", "leftTheClan", "signed", "fee", "transferShock", "transferNews", "transfer", "weekendCup", "cup", "seasonStory",
+  "ourSeason", "earned", "newLook", "noPictureYet", "byName", "untitled", "noPicture", "friends", "mySquad", "kills", "deaths", "assists",
+  "kD", "headshots", "adr", "mvps", "rating", "accusedBy", "charge", "evidence", "skinStudio", "weaponStudio", "creatureStudio",
+  "practiceDrill", "map",
+];
+function cardLabels(): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const k of LABEL_KEYS) {
+    const en = englishText(`share:cardLabels.${k}`);
+    if (en && hasOwnText(`share:cardLabels.${k}`)) {
+      const t = tr(`share:cardLabels.${k}`, Object.fromEntries([...en.matchAll(/\{\{(\w+)\}\}/g)].map((m) => [m[1], `{{${m[1]}}}`])));
+      if (t !== en) out[en] = t;
+    }
+  }
+  return out;
+}
+const withLabels = (c: Card): Card => ({ ...c, data: { ...c.data, labels: cardLabels() } as unknown as Card["data"] });
+
+export const renderCard = (c: Card) => postJson<Rendered & { error?: string }>("/api/cards/render", withLabels(c));
+export const saveCard = (c: Card) => postJson<Reply>("/api/cards/save", withLabels(c));
+export const copyCard = (c: Card) => postJson<Reply>("/api/cards/copy", withLabels(c));
+export const shareSheet = (c: Card, x: number, y: number) => postJson<Reply>("/api/cards/os-share", { card: withLabels(c), x, y });
+export const postToDiscord = (c: Card, message: string) => postJson<Reply>("/api/cards/discord/post", { card: withLabels(c), message });
 export const setDiscordHook = (url: string) => postJson<Reply>("/api/cards/discord/hook", { url });
 
 export type Site = "x" | "reddit" | "bluesky";

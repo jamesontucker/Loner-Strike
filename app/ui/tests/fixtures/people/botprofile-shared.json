@@ -295,37 +295,64 @@
     {
       "line": 48,
       "strict": true,
-      "text": "\"VoicePitch=99\" has no spaces around the =; read anyway (the game needs \"a = b\")."
+      "text": "\"VoicePitch=99\" has no spaces around the =; read anyway (the game needs \"a = b\").",
+      "text_args": {
+        "word": "VoicePitch=99"
+      },
+      "text_key": "tools.botprofile.equalsSpaces"
     },
     {
       "line": 50,
       "strict": true,
-      "text": "Lines starting with ; or # are read as notes here; the game would read them as words."
+      "text": "Lines starting with ; or # are read as notes here; the game would read them as words.",
+      "text_args": {},
+      "text_key": "tools.botprofile.comments"
     },
     {
       "line": 57,
       "strict": true,
-      "text": "AimFocusInitial and the other aim-focus and look-angle fields come from Counter-Strike: Global Offensive's bot profile; CS 1.6 and Condition Zero bots don't have them, so they aren't used."
+      "text": "AimFocusInitial and the other aim-focus and look-angle fields come from Counter-Strike: Global Offensive's bot profile; CS 1.6 and Condition Zero bots don't have them, so they aren't used.",
+      "text_args": {
+        "key": "AimFocusInitial"
+      },
+      "text_key": "tools.botprofile.csgoFields"
     },
     {
       "line": 55,
       "strict": true,
-      "text": "Ghost uses the template Nope, which isn't in the file (or comes after it); the game would stop reading here. Its own lines are used."
+      "text": "Ghost uses the template Nope, which isn't in the file (or comes after it); the game would stop reading here. Its own lines are used.",
+      "text_args": {
+        "name": "Ghost",
+        "template": "Nope"
+      },
+      "text_key": "tools.botprofile.missingTemplate"
     },
     {
       "line": 60,
       "strict": true,
-      "text": "Bob has no template in front of the name; the game would read Bob as a template and stop."
+      "text": "Bob has no template in front of the name; the game would read Bob as a template and stop.",
+      "text_args": {
+        "word": "Bob"
+      },
+      "text_key": "tools.botprofile.noTemplate"
     },
     {
       "line": 63,
       "strict": false,
-      "text": "Cliffe is in the file twice; the first one is used."
+      "text": "Cliffe is in the file twice; the first one is used.",
+      "text_args": {
+        "name": "Cliffe"
+      },
+      "text_key": "tools.botprofile.twice"
     },
     {
       "line": 65,
       "strict": true,
-      "text": "Last has no End at the end of the file."
+      "text": "Last has no End at the end of the file.",
+      "text_args": {
+        "name": "Last"
+      },
+      "text_key": "tools.botprofile.noEnd"
     }
   ],
   "room": 438,
@@ -351,39 +378,57 @@
   "unused": [
     {
       "field": "Difficulty",
-      "why": "Which bot_difficulty a bot joins at. Loner-Strike picks bots by the bot style (Pub, Veterans, Newbie...), so it isn't used: their Skill already says how good they are."
+      "why": "Which bot_difficulty a bot joins at. Loner-Strike picks bots by the bot style (Pub, Veterans, Newbie...), so it isn't used: their Skill already says how good they are.",
+      "why_args": {},
+      "why_key": "tools.botprofile.unused.difficulty"
     },
     {
       "field": "Cost",
-      "why": "How much a bot likes to spend. Buying follows the bot style and the round's money."
+      "why": "How much a bot likes to spend. Buying follows the bot style and the round's money.",
+      "why_args": {},
+      "why_key": "tools.botprofile.unused.cost"
     },
     {
       "field": "AttackDelay",
-      "why": "A pause before a bot's first shot. How quickly a named bot shoots comes from its reflexes (from ReactionTime)."
+      "why": "A pause before a bot's first shot. How quickly a named bot shoots comes from its reflexes (from ReactionTime).",
+      "why_args": {},
+      "why_key": "tools.botprofile.unused.attackDelay"
     },
     {
       "field": "WeaponPreference",
-      "why": "Only the first gun carries over, as a play style: a sniper rifle makes an AWPer, a shotgun, the M249 or the shield an odd-gun fan, the knife a knifer. Which other guns they buy follows the bot style's profile."
+      "why": "Only the first gun carries over, as a play style: a sniper rifle makes an AWPer, a shotgun, the M249 or the shield an odd-gun fan, the knife a knifer. Which other guns they buy follows the bot style's profile.",
+      "why_args": {},
+      "why_key": "tools.botprofile.unused.weaponPreference"
     },
     {
       "field": "VoicePitch",
-      "why": "Every Loner-Strike bot has its own voice, picked from who it is, so the pitch isn't used."
+      "why": "Every Loner-Strike bot has its own voice, picked from who it is, so the pitch isn't used.",
+      "why_args": {},
+      "why_key": "tools.botprofile.unused.voicePitch"
     },
     {
       "field": "Skin",
-      "why": "Player models come from Skins & models, not the bot profile."
+      "why": "Player models come from Skins & models, not the bot profile.",
+      "why_args": {},
+      "why_key": "tools.botprofile.unused.skin"
     },
     {
       "field": "Team",
-      "why": "Bots join whichever side needs a player."
+      "why": "Bots join whichever side needs a player.",
+      "why_args": {},
+      "why_key": "tools.botprofile.unused.team"
     },
     {
       "field": "VoiceBank",
-      "why": "Condition Zero's radio voices; Loner-Strike's bots talk in their own voices."
+      "why": "Condition Zero's radio voices; Loner-Strike's bots talk in their own voices.",
+      "why_args": {},
+      "why_key": "tools.botprofile.unused.voiceBank"
     },
     {
       "field": "Templates",
-      "why": "Building blocks the file's bots share (skill tiers, gun lists). Each bot gets its templates' values already folded in, so templates don't become kinds of people: kinds are about how someone talks and behaves, which a bot profile doesn't describe. That part is worked out from the name, as for any regular."
+      "why": "Building blocks the file's bots share (skill tiers, gun lists). Each bot gets its templates' values already folded in, so templates don't become kinds of people: kinds are about how someone talks and behaves, which a bot profile doesn't describe. That part is worked out from the name, as for any regular.",
+      "why_args": {},
+      "why_key": "tools.botprofile.unused.templates"
     }
   ]
 }

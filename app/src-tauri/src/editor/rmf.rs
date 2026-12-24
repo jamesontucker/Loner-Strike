@@ -57,7 +57,7 @@ impl<'a> R<'a> {
         R { b, at: 0, what }
     }
     fn short(&self) -> String {
-        format!("This {} file ends too soon (at byte {}). It may be damaged or from a newer editor.", self.what, self.at)
+        crate::i18n::Msg::new("editor.rmf.endsTooSoon", "This {{format}} file ends too soon (at byte {{at}}). It may be damaged or from a newer editor.").arg("format", self.what).arg("at", self.at).en()
     }
     fn take(&mut self, n: usize) -> Res<&'a [u8]> {
         if n > self.b.len() - self.at.min(self.b.len()) {
@@ -446,7 +446,7 @@ pub fn read_rmf(bytes: &[u8]) -> Res<Imported> {
             r.skip(3)?;
             b.add_vis(id, &name);
             if !visible {
-                notes.push(format!("Visgroup “{name}” was hidden in Hammer; it's shown here (hide it in Outline > visibility sets)."));
+                notes.push(crate::i18n::Msg::new("editor.rmf.hiddenInHammer", "Visgroup “{{name}}” was hidden in Hammer; it's shown here (hide it in Outline > visibility sets).").arg("name", &name).en());
             }
         }
     }
@@ -460,7 +460,7 @@ pub fn read_rmf(bytes: &[u8]) -> Res<Imported> {
     if !r.done() {
         // the DOCINFO block (cameras) follows; nothing in it we keep
         if r.b.len() - r.at >= 8 && &r.b[r.at..r.at + 7] == b"DOCINFO" {
-            notes.push("Hammer's saved cameras aren't brought over.".into());
+            notes.push(crate::i18n::Msg::new("editor.rmf.hammerCameras", "Hammer's saved cameras aren't brought over.").en());
         }
     }
     let _ = &mut paths;
@@ -813,14 +813,14 @@ pub fn read_jmf(bytes: &[u8]) -> Res<Imported> {
         let visible = r.u8()? != 0;
         b.add_vis(id, &name);
         if !visible {
-            notes.push(format!("Visgroup “{name}” was hidden in J.A.C.K.; it's shown here."));
+            notes.push(crate::i18n::Msg::new("editor.rmf.hiddenInJack", "Visgroup “{{name}}” was hidden in J.A.C.K.; it's shown here.").arg("name", &name).en());
         }
     }
     r.skip(24)?; // cordon box
     let nc = r.count("camera")?;
     r.skip(nc * (24 + 4 + 4))?;
     if nc > 0 {
-        notes.push("J.A.C.K.'s saved cameras aren't brought over.".into());
+        notes.push(crate::i18n::Msg::new("editor.rmf.jackCameras", "J.A.C.K.'s saved cameras aren't brought over.").en());
     }
     let np = r.count("path")?;
     for _ in 0..np {

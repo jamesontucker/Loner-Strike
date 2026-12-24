@@ -99,7 +99,7 @@ fn call(path: &str, body: Value, key: Option<&str>) -> Result<Value, String> {
     let text = r.text().map_err(|_| unreachable())?;
     let res: Value = match serde_json::from_str(if text.is_empty() { "{}" } else { &text }) {
         Ok(v) => v,
-        Err(_) if !code.is_success() => return Err(format!("playit.gg answered with an error ({}).", code.as_u16())),
+        Err(_) if !code.is_success() => return Err(crate::i18n::Msg::new("sharing.playitError", "playit.gg answered with an error ({{status}}).").arg("status", code.as_u16()).en()),
         Err(_) => return Err(unreachable()),
     };
     if res["status"] == "success" {
@@ -424,7 +424,7 @@ impl Sharing {
                 return Err(crate::i18n::Msg::new("sharing.theSetupLinkExpiredStart", "The setup link expired. Start again.").en().into());
             }
             match call("/claim/exchange", json!({"code": code}), None) {
-                Ok(d) => break d["secret_key"].as_str().map(String::from).ok_or("playit.gg sent no key.")?,
+                Ok(d) => break d["secret_key"].as_str().map(String::from).ok_or_else(|| crate::i18n::Msg::new("sharing.playitNoKey", "playit.gg sent no key.").en())?,
                 Err(e) if e.contains("NotAccepted") || e.contains("NotSetup") => std::thread::sleep(Duration::from_secs(2)),
                 Err(e) => return Err(e),
             }
@@ -493,7 +493,7 @@ impl Sharing {
     pub fn start(self: &Arc<Self>) -> Result<(), String> {
         let key = self.key().ok_or_else(|| crate::i18n::Msg::new("sharing.setUpPlayitGg", "Set up playit.gg first.").en())?;
         let Some(binary) = self.binary() else {
-            return Err("playit isn't installed with the app.".into());
+            return Err(crate::i18n::Msg::new("sharing.playitMissing", "playit isn't installed with the app.").en());
         };
         let gen = {
             let mut run = self.run.lock().unwrap();
@@ -589,7 +589,7 @@ impl Sharing {
                 }
                 Err(e) => {
                     drop(run);
-                    return self.fail(gen, format!("Couldn't start playit ({e})."));
+                    return self.fail(gen, crate::i18n::Msg::new("sharing.playitDidntStart", "Couldn't start playit ({{reason}}).").arg("reason", &e).en());
                 }
             }
         };
@@ -605,7 +605,7 @@ impl Sharing {
                 let exited = run.proc.as_mut().map(|p| !matches!(p.try_wait(), Ok(None))).unwrap_or(true);
                 if exited {
                     drop(run);
-                    return self.fail(gen, format!("playit stopped unexpectedly. Details are in {}.", self.log_file.display()));
+                    return self.fail(gen, crate::i18n::Msg::new("sharing.playitStopped", "playit stopped unexpectedly. Details are in {{path}}.").arg("path", self.log_file.display()).en());
                 }
             }
             match self.find_tunnel(key) {

@@ -511,14 +511,32 @@ fn point(f: &mut MapDocument, class: &str, at: [f64; 3], keys: &[(&str, &str)]) 
 
 /// Prefabs that come with the app, made here from boxes (so they're always valid), all with
 /// textures from halflife.wad: (id, name, tags, pieces).
+/// A built-in prefab's name and description as messages (the Prefabs panel shows them in the
+/// player's language: tools/editor/prefabs.rs card); the English is what the prefab keeps.
+pub fn builtin_text(id: &str) -> Option<(crate::i18n::Msg, crate::i18n::Msg)> {
+    use crate::i18n::Msg;
+    Some(match id {
+        "doorway" => (Msg::new("editor.prefab.builtin.doorway.name", "Doorway"), Msg::new("editor.prefab.builtin.doorway.desc", "A wall with a door that slides up when you walk into it.")),
+        "stairs" => (Msg::new("editor.prefab.builtin.stairs.name", "Stairs"), Msg::new("editor.prefab.builtin.stairs.desc", "Eight 16-unit steps, 64 wide: a player walks up them.")),
+        "crate_stack" => (Msg::new("editor.prefab.builtin.crateStack.name", "Crate stack"), Msg::new("editor.prefab.builtin.crateStack.desc", "Cover: three big crates and a small one to jump up on.")),
+        "ladder" => (Msg::new("editor.prefab.builtin.ladder.name", "Ladder"), Msg::new("editor.prefab.builtin.ladder.desc", "A 192-unit ladder: put its back against a wall.")),
+        "window" => (Msg::new("editor.prefab.builtin.window.name", "Window"), Msg::new("editor.prefab.builtin.window.desc", "A wall with a pane of glass that breaks when shot.")),
+        "bombsite" => (Msg::new("editor.prefab.builtin.bombsite.name", "Bombsite kit"), Msg::new("editor.prefab.builtin.bombsite.desc", "A bomb zone (Terrorists plant here) with crates for cover.")),
+        "light_fixture" => (Msg::new("editor.prefab.builtin.lightFixture.name", "Light fixture"), Msg::new("editor.prefab.builtin.lightFixture.desc", "A ceiling lamp with a light under it. Drop it on a ceiling.")),
+        "buyzone_ct" => (Msg::new("editor.prefab.builtin.buyzoneCt.name", "Buy zone + CT spawns"), Msg::new("editor.prefab.builtin.buyzoneCt.desc", "A Counter-Terrorist buy zone with seven spawns facing north. For Terrorists use info_player_deathmatch and team 1.")),
+        _ => return None,
+    })
+}
+
 pub fn builtins() -> Vec<(&'static str, PrefabMeta, MapDocument)> {
     let mut out = Vec::new();
-    let mut add = |id: &'static str, name: &str, tags: &[&str], desc: &str, f: MapDocument| {
+    let mut add = |id: &'static str, tags: &[&str], f: MapDocument| {
         let mut f = f;
         f.world.wads = vec!["halflife.wad".into()];
         let _ = centre(&mut f);
-        let mut m = describe(&f, name, &tags.iter().map(|t| t.to_string()).collect::<Vec<_>>(), "Loner-Strike", 0);
-        m.description = desc.into();
+        let (name, desc) = builtin_text(id).map(|(n, d)| (n.en(), d.en())).unwrap_or_default();
+        let mut m = describe(&f, &name, &tags.iter().map(|t| t.to_string()).collect::<Vec<_>>(), "Loner-Strike", 0);
+        m.description = desc;
         m.uid = crate::editor::doc::stable_uid(&format!("loner-strike builtin prefab {id}")); // P5: the same everywhere
         out.push((id, m, f));
     };
@@ -530,7 +548,7 @@ pub fn builtins() -> Vec<(&'static str, PrefabMeta, MapDocument)> {
     bx(&mut f, [-32.0, -8.0, 112.0], [32.0, 8.0, 128.0], "OUT_WALL5");
     let door = bx(&mut f, [-32.0, -2.0, 0.0], [32.0, 2.0, 112.0], "LAB1_DOOR1");
     tie(&mut f, &[door], "func_door", &[("angle", "-1"), ("speed", "100"), ("wait", "4"), ("lip", "8")]);
-    add("doorway", "Doorway", &["door", "wall"], "A wall with a door that slides up when you walk into it.", f);
+    add("doorway", &["door", "wall"], f);
 
     // stairs: 8 steps of 16 x 16, 64 wide (players walk up 18 units)
     let mut f = MapDocument::new();
@@ -538,7 +556,7 @@ pub fn builtins() -> Vec<(&'static str, PrefabMeta, MapDocument)> {
         let y = i as f64 * 16.0;
         bx(&mut f, [-32.0, y, 0.0], [32.0, y + 16.0, (i + 1) as f64 * 16.0], "CRETE3_FLR04");
     }
-    add("stairs", "Stairs", &["stairs", "floor"], "Eight 16-unit steps, 64 wide: a player walks up them.", f);
+    add("stairs", &["stairs", "floor"], f);
 
     // crate stack: two crates side by side, one on top, a small one beside them
     let mut f = MapDocument::new();
@@ -546,7 +564,7 @@ pub fn builtins() -> Vec<(&'static str, PrefabMeta, MapDocument)> {
     bx(&mut f, [0.0, -32.0, 0.0], [64.0, 32.0, 64.0], "CRATE02");
     bx(&mut f, [-32.0, -32.0, 64.0], [32.0, 32.0, 128.0], "CRATE01");
     bx(&mut f, [64.0, -16.0, 0.0], [96.0, 16.0, 32.0], "CRATE05");
-    add("crate_stack", "Crate stack", &["crate", "cover"], "Cover: three big crates and a small one to jump up on.", f);
+    add("crate_stack", &["crate", "cover"], f);
 
     // ladder: the climbable volume plus the rungs you see
     let mut f = MapDocument::new();
@@ -554,7 +572,7 @@ pub fn builtins() -> Vec<(&'static str, PrefabMeta, MapDocument)> {
     tie(&mut f, &[vol], "func_ladder", &[]);
     let rungs = bx(&mut f, [-16.0, 4.0, 0.0], [16.0, 6.0, 192.0], "{LADDER1");
     tie(&mut f, &[rungs], "func_illusionary", &[("rendermode", "4"), ("renderamt", "255")]);
-    add("ladder", "Ladder", &["ladder", "climb"], "A 192-unit ladder: put its back against a wall.", f);
+    add("ladder", &["ladder", "climb"], f);
 
     // window: a wall with an opening and breakable glass in it
     let mut f = MapDocument::new();
@@ -564,7 +582,7 @@ pub fn builtins() -> Vec<(&'static str, PrefabMeta, MapDocument)> {
     bx(&mut f, [48.0, -8.0, 48.0], [96.0, 8.0, 112.0], "OUT_WALL5");
     let glass = bx(&mut f, [-48.0, -1.0, 48.0], [48.0, 1.0, 112.0], "GLASS_MED");
     tie(&mut f, &[glass], "func_breakable", &[("material", "0"), ("health", "20"), ("rendermode", "2"), ("renderamt", "110")]);
-    add("window", "Window", &["window", "glass", "wall"], "A wall with a pane of glass that breaks when shot.", f);
+    add("window", &["window", "glass", "wall"], f);
 
     // bombsite kit: the bomb zone with cover crates
     let mut f = MapDocument::new();
@@ -573,7 +591,7 @@ pub fn builtins() -> Vec<(&'static str, PrefabMeta, MapDocument)> {
     bx(&mut f, [-96.0, 32.0, 0.0], [-32.0, 96.0, 64.0], "CRATE01");
     bx(&mut f, [32.0, -96.0, 0.0], [96.0, -32.0, 64.0], "CRATE02");
     bx(&mut f, [48.0, -80.0, 64.0], [80.0, -48.0, 96.0], "CRATE05");
-    add("bombsite", "Bombsite kit", &["bomb", "objective", "de_"], "A bomb zone (Terrorists plant here) with crates for cover.", f);
+    add("bombsite", &["bomb", "objective", "de_"], f);
 
     // buy zone with four Counter-Terrorist spawns
     let mut f = MapDocument::new();
@@ -585,20 +603,14 @@ pub fn builtins() -> Vec<(&'static str, PrefabMeta, MapDocument)> {
     for x in [-64.0, 0.0, 64.0] {
         point(&mut f, "info_player_start", [x, 32.0, 36.0], &[("angle", "90")]);
     }
-    add(
-        "buyzone_ct",
-        "Buy zone + CT spawns",
-        &["spawn", "buy", "ct"],
-        "A Counter-Terrorist buy zone with seven spawns facing north. For Terrorists use info_player_deathmatch and team 1.",
-        f,
-    );
+    add("buyzone_ct", &["spawn", "buy", "ct"], f);
 
     // light fixture: a lamp to hang from a ceiling, with the light under it
     let mut f = MapDocument::new();
     bx(&mut f, [-16.0, -16.0, 0.0], [16.0, 16.0, 4.0], "~LIGHT3A");
     bx(&mut f, [-20.0, -20.0, 4.0], [20.0, 20.0, 8.0], "METAL_BORD01");
     point(&mut f, "light", [0.0, 0.0, -24.0], &[("_light", "255 236 200 200")]);
-    add("light_fixture", "Light fixture", &["light", "ceiling"], "A ceiling lamp with a light under it. Drop it on a ceiling.", f);
+    add("light_fixture", &["light", "ceiling"], f);
 
     out
 }

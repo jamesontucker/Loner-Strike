@@ -389,6 +389,11 @@ fn pending_from<'de, D: serde::Deserializer<'de>>(d: D) -> Result<PendingRestart
 }
 
 const PUBLIC_ADDRESS_HELP: &str = "Enter an address like play.example.com or play.example.com:27016.";
+/// PUBLIC_ADDRESS_HELP as templates the reply middleware recognizes (i18n::annotate)
+#[allow(dead_code)]
+const PUBLIC_ADDRESS_TEXTS: [crate::i18n::Msg; 1] = [
+    crate::i18n::Msg::new("servers.publicAddressHelp", "Enter an address like play.example.com or play.example.com:27016."),
+];
 
 /// Checks a public address the host typed: a host name or IPv4 address, optionally with
 /// :port. Host names come back lowercase; empty clears it (None).
@@ -660,7 +665,7 @@ pub fn extra_args(text: &str) -> Result<Vec<String>, String> {
             return Err(format!("\"{w}\" can't be used: start options are letters, numbers and + - _ . : /"));
         }
         if OWN_ARGS.contains(&w.to_ascii_lowercase().as_str()) {
-            return Err(format!("{w} is set by the app. Change it with the settings above."));
+            return Err(crate::i18n::Msg::new("servers.optionSetByApp", "{{option}} is set by the app. Change it with the settings above.").arg("option", w).en());
         }
     }
     if words.first().is_some_and(|w| !w.starts_with(['-', '+'])) {

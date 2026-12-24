@@ -64,6 +64,27 @@ const LEFT_OUT: &str = "was here: it was left out of the backup, and comes back 
 const NOT_BACKUP: &str = "That isn't a Loner-Strike backup.";
 const DAMAGED: &str = "The backup is damaged, so it can't be used.";
 pub const WRONG_PASSWORD: &str = "That password isn't right. Try again, or restore without the passwords and webhooks.";
+/// The messages above and RESTORING_* below as templates the reply middleware recognizes
+/// (i18n::annotate), so the panel shows them translated; and the parts' names and "Your game"
+/// for the panel to look up by id (backup.partName.<id>, backup.yourGame)
+#[allow(dead_code)]
+const TEXTS: [crate::i18n::Msg; 15] = [
+    crate::i18n::Msg::new("backup.notBackup", "That isn't a Loner-Strike backup."),
+    crate::i18n::Msg::new("backup.damaged", "The backup is damaged, so it can't be used."),
+    crate::i18n::Msg::new("backup.wrongPassword", "That password isn't right. Try again, or restore without the passwords and webhooks."),
+    crate::i18n::Msg::new("backup.restoringServer", "This server is being restored from a backup. Start it when that's finished."),
+    crate::i18n::Msg::new("backup.restoringServerBusy", "This server is being restored from a backup. Wait for that to finish first."),
+    crate::i18n::Msg::new("backup.restoringGame", "The game is being restored from a backup. Play when that's finished."),
+    crate::i18n::Msg::new("backup.partName.settings", "Settings"),
+    crate::i18n::Msg::new("backup.partName.admins", "Admins & VIPs"),
+    crate::i18n::Msg::new("backup.partName.bans", "Bans"),
+    crate::i18n::Msg::new("backup.partName.rotation", "Map rotation"),
+    crate::i18n::Msg::new("backup.partName.plugins", "Your own plugins"),
+    crate::i18n::Msg::new("backup.partName.creations", "Custom weapons, classes, creatures and skins"),
+    crate::i18n::Msg::new("backup.partName.content", "Custom content and maps"),
+    crate::i18n::Msg::new("backup.partName.mods", "Mods"),
+    crate::i18n::Msg::new("backup.yourGame", "Your game ({{game}})"),
+];
 const INTERNAL: &str = "Loner-Strike hit an internal error. Try again, and copy the diagnostics from Settings if it keeps happening.";
 
 /// The parts a backup is made of, which can each be left out of a backup or a restore:
@@ -258,7 +279,7 @@ impl Saved {
         }
         match servers::extra_args(&self.extra_args) {
             Ok(_) => e.extra_args = self.extra_args.split_whitespace().collect::<Vec<_>>().join(" "),
-            Err(why) => notes.push(format!("The extra start options weren't used: {why}")),
+            Err(why) => notes.push(crate::i18n::Msg::new("backup.extraOptionsNotUsed", "The extra start options weren't used: {{text}}").arg("text", &why).en()),
         }
         e.tick_rate = self.tick_rate.filter(|t| servers::TICK_RATES.contains(t) && *t != 300);
         e.bots_when_empty = self.bots_when_empty;
@@ -277,7 +298,7 @@ impl Saved {
             e.web_status = self.web_status.clone();
             e.web_status.port = port;
         } else if self.web_status.enabled {
-            notes.push("Website, downloads & Discord is for servers on a Linux machine, so it's off here.".into());
+            notes.push(crate::i18n::Msg::new("backup.webStatusLinuxOnly", "Website, downloads & Discord is for servers on a Linux machine, so it's off here.").en());
         }
     }
 }
@@ -1221,8 +1242,8 @@ fn zip_options(path: &str, size: u64) -> zip::write::SimpleFileOptions {
 /// Returns the file's size and the notes.
 fn write_backup(path: &Path, planned: &mut [Planned], prefs: Option<&AppPrefs>) -> Result<(u64, Vec<String>), String> {
     let mut notes = Vec::new();
-    let zerr = |e: zip::result::ZipError| format!("Couldn't write the backup ({e}).");
-    let ioerr = |e: std::io::Error| format!("Couldn't write the backup ({e}).");
+    let zerr = |e: zip::result::ZipError| crate::i18n::Msg::new("backup.couldntWriteBackup", "Couldn't write the backup ({{reason}}).").arg("reason", &e).en();
+    let ioerr = |e: std::io::Error| crate::i18n::Msg::new("backup.couldntWriteBackup", "Couldn't write the backup ({{reason}}).").arg("reason", &e).en();
     let tmp = path.with_extension(format!("{EXT}.part"));
     let file = std::fs::File::create(&tmp).map_err(ioerr)?;
     let r = (|| -> Result<(), String> {
@@ -1250,7 +1271,7 @@ fn write_backup(path: &Path, planned: &mut [Planned], prefs: Option<&AppPrefs>) 
                     None => {
                         let full = p.game_dir.join(&it.path);
                         let Ok(mut f) = std::fs::File::open(&full) else {
-                            notes.push(format!("{}: {} was gone by the time it was saved, so it was left out.", p.manifest.name, it.path));
+                            notes.push(crate::i18n::Msg::new("backup.goneBeforeSaved", "{{name}}: {{path}} was gone by the time it was saved, so it was left out.").arg("name", &p.manifest.name).arg("path", &it.path).en());
                             continue;
                         };
                         let now = f.metadata().map(|m| m.len()).unwrap_or(it.size);
@@ -1276,7 +1297,7 @@ fn write_backup(path: &Path, planned: &mut [Planned], prefs: Option<&AppPrefs>) 
     }
     std::fs::rename(&tmp, path).map_err(|e| {
         let _ = std::fs::remove_file(&tmp);
-        format!("Couldn't save the backup ({e}).")
+        crate::i18n::Msg::new("backup.couldntSaveBackup", "Couldn't save the backup ({{reason}}).").arg("reason", &e).en()
     })?;
     Ok((std::fs::metadata(path).map(|m| m.len()).unwrap_or(0), notes))
 }
@@ -1649,7 +1670,7 @@ fn check_extras(e: &mut Entry, all: &[Entry], notes: &mut Vec<String>) {
             Ok(s) => e.hltv = s,
             Err(why) => {
                 e.hltv.enabled = false;
-                notes.push(format!("HLTV was turned off: {why}"));
+                notes.push(crate::i18n::Msg::new("backup.hltvTurnedOff", "HLTV was turned off: {{text}}").arg("text", &why).en());
             }
         }
     }
@@ -1660,7 +1681,7 @@ fn check_extras(e: &mut Entry, all: &[Entry], notes: &mut Vec<String>) {
             Ok(s) => e.web_status = s,
             Err(why) => {
                 e.web_status.enabled = false;
-                notes.push(format!("Website, downloads & Discord was turned off: {why}"));
+                notes.push(crate::i18n::Msg::new("backup.webStatusTurnedOff", "Website, downloads & Discord was turned off: {{text}}").arg("text", &why).en());
             }
         }
     }
@@ -1679,7 +1700,7 @@ fn new_entry(st: &Shared, m: &Manifest, saved: Option<&Saved>, name: &str, remot
         Some(r) => servers::REMOTE_PORTS
             .clone()
             .find(|p| !list.iter().any(|o| o.remote.as_ref().is_some_and(|x| x.host == r.host) && o.port == *p))
-            .ok_or_else(|| format!("{} already has a server on every port it can use (27015 to 27019). Delete one there first.", r.host))?,
+            .ok_or_else(|| crate::i18n::Msg::new("backup.machinePortsFull", "{{host}} already has a server on every port it can use (27015 to 27019). Delete one there first.").arg("host", &r.host).en())?,
         None => servers::free_port(&list),
     };
     let mut e = Entry {
@@ -1810,29 +1831,29 @@ impl Restore {
         let mut v = Vec::new();
         match &self.target {
             Target::NewLocal(_) => {
-                v.push(s("srv-steamcmd", "Getting SteamCMD (Valve's server downloader)".into(), 1.0));
-                v.push(s("srv-download", "Downloading the server from Valve".into(), 8.0));
-                v.push(s("srv-copy", "Making the server's folder".into(), 1.0));
+                v.push(s("srv-steamcmd", crate::i18n::Msg::new("backup.step.steamcmd", "Getting SteamCMD (Valve's server downloader)").en(), 1.0));
+                v.push(s("srv-download", crate::i18n::Msg::new("backup.step.download", "Downloading the server from Valve").en(), 8.0));
+                v.push(s("srv-copy", crate::i18n::Msg::new("backup.step.folder", "Making the server's folder").en(), 1.0));
             }
             Target::NewRemote(e) => {
                 let host = e.remote.as_ref().map(|r| r.host.clone()).unwrap_or_default();
-                v.push(s("srv-machine", format!("Setting up {host}: libraries, firewall, Valve's server"), 10.0));
+                v.push(s("srv-machine", crate::i18n::Msg::new("backup.step.machine", "Setting up {{host}}: libraries, firewall, Valve's server").arg("host", &host).en(), 10.0));
             }
-            _ => v.push(s("rs-safety", "Saving a copy of its settings and your files, so you can undo".into(), 0.5)),
+            _ => v.push(s("rs-safety", crate::i18n::Msg::new("backup.step.safety", "Saving a copy of its settings and your files, so you can undo").en(), 0.5)),
         }
         if self.full() && self.wants("mods") {
-            v.push(s("rs-mods", "Putting the mods back from the backup".into(), 2.0));
+            v.push(s("rs-mods", crate::i18n::Msg::new("backup.step.mods", "Putting the mods back from the backup").en(), 2.0));
         } else {
-            v.push(s("rs-mods", "Working out which mods to put back".into(), 0.1));
+            v.push(s("rs-mods", crate::i18n::Msg::new("backup.step.whichMods", "Working out which mods to put back").en(), 0.1));
         }
-        v.push(s("rs-files", "Restoring settings and files".into(), 1.0));
+        v.push(s("rs-files", crate::i18n::Msg::new("backup.step.files", "Restoring settings and files").en(), 1.0));
         if self.entry().is_some_and(|e| e.remote.is_some()) {
-            v.push(s("srv-upload", "Uploading to the server (this can take a few minutes)".into(), 1.5));
+            v.push(s("srv-upload", crate::i18n::Msg::new("backup.step.upload", "Uploading to the server (this can take a few minutes)").en(), 1.5));
         }
         if matches!(self.target, Target::NewRemote(_)) {
-            v.push(s("srv-service", "Starting it as a service".into(), 0.3));
+            v.push(s("srv-service", crate::i18n::Msg::new("backup.step.service", "Starting it as a service").en(), 0.3));
         }
-        v.push(s("rs-done", "Finishing up".into(), 0.3));
+        v.push(s("rs-done", crate::i18n::Msg::new("backup.step.done", "Finishing up").en(), 0.3));
         (if self.is_new() { "server" } else { "restore" }, v)
     }
 
@@ -1876,7 +1897,7 @@ impl Restore {
                 let (saved, local_only) = job.run(&step("rs-safety"), || self.save_first())?;
                 job.note(&crate::i18n::Msg::new("backup.copyBeforeUndoRestore", "A copy of what was there before is in {{saved}}. To undo, restore that file (Settings, Backup & restore; its passwords come back too).").arg("saved", &saved.display()).en());
                 if local_only {
-                    job.note("The server's machine couldn't be reached, so that copy has this computer's copy of its settings, which may be a little behind the machine's.");
+                    job.note(&crate::i18n::Msg::new("backup.safetyCopyLocal", "The server's machine couldn't be reached, so that copy has this computer's copy of its settings, which may be a little behind the machine's.").en());
                 }
                 kept = Some(saved);
             }
@@ -1973,7 +1994,7 @@ impl Restore {
         let want = self.wants("mods");
         if !want && !self.is_new() {
             job.detail("Left out");
-            job.note("Mods were left out as you chose, so none were installed or changed.");
+            job.note(&crate::i18n::Msg::new("backup.modsLeftOut", "Mods were left out as you chose, so none were installed or changed.").en());
             return Ok(None);
         }
         if want {
@@ -2031,7 +2052,7 @@ impl Restore {
         let have = setup::record::Record::open(gdir).component_ids();
         let todo: Vec<String> = if want { self.m.components.iter().filter(|c| can(c) && !have.contains(c)).cloned().collect() } else { vec![] };
         if !self.is_new() && todo.is_empty() && have.iter().any(|c| c == "core") {
-            job.detail("Every mod is already there");
+            job.detail(&crate::i18n::Msg::new("backup.everyModThere", "Every mod is already there").en());
             return Ok(None);
         }
         setup::plan_install(self.install(), &[g.clone()], &todo, &self.res, false).map(Some)
@@ -2222,9 +2243,9 @@ impl Restore {
                 }
             })?;
         } else if self.wants("settings") && self.m.server.is_none() && self.entry().is_some() {
-            notes.push("The backup is of a game, so the server keeps its own name, slots and start options.".into());
+            notes.push(crate::i18n::Msg::new("backup.gameBackupToServer", "The backup is of a game, so the server keeps its own name, slots and start options.").en());
         } else if self.wants("settings") && self.m.server.is_some() && self.entry().is_none() {
-            notes.push("The server's own settings (name, slots, start options, HLTV, website status) don't apply to your game, so they were left out.".into());
+            notes.push(crate::i18n::Msg::new("backup.serverBackupToGame", "The server's own settings (name, slots, start options, HLTV, website status) don't apply to your game, so they were left out.").en());
         }
         let entry = self.entry_now();
         let backup_name = self
@@ -2279,15 +2300,15 @@ impl Restore {
                     let name = backup_name.clone().unwrap_or_else(|| text(&now["name"]));
                     let pw = join_pw.clone().unwrap_or_else(|| text(&now["password"]));
                     if let Err(why) = g.sharing.set_server(&g.rcon, &g.data, &name, &pw) {
-                        notes.push(format!("The name and join password weren't set: {why}"));
+                        notes.push(crate::i18n::Msg::new("backup.nameJoinPasswordNotSet", "The name and join password weren't set: {{text}}").arg("text", &why).en());
                     }
                 }
                 if let Some(s) = secrets {
                     if !s.rcon.is_empty() {
-                        notes.push("Your game keeps its own console password (the app and the game share it).".into());
+                        notes.push(crate::i18n::Msg::new("backup.gameKeepsRcon", "Your game keeps its own console password (the app and the game share it).").en());
                     }
                     if !s.discord.is_empty() || !s.tunnel_token.is_empty() || !s.hltv_password.is_empty() {
-                        notes.push("Discord webhooks, the tunnel token and the HLTV password are for servers, so they were left out.".into());
+                        notes.push(crate::i18n::Msg::new("backup.serverSecretsLeftOut", "Discord webhooks, the tunnel token and the HLTV password are for servers, so they were left out.").en());
                     }
                 }
             }
@@ -2417,7 +2438,7 @@ impl Restore {
             crate::admins::sync(g);
         }
         if !self.m.shared_lists.is_empty() && (self.m.computer.is_empty() || self.m.computer != this_computer()) {
-            job.note("It shared some lists (admins, bans...) with other servers on the computer it was backed up on. Set up sharing again in Admins if you want.");
+            job.note(&crate::i18n::Msg::new("backup.sharedListsOtherComputer", "It shared some lists (admins, bans...) with other servers on the computer it was backed up on. Set up sharing again in Admins if you want.").en());
         } else if !self.m.shared_lists.is_empty() {
             let member = self.entry().map(|e| e.id.clone()).unwrap_or_else(|| format!("local:{}", self.game()));
             let r = crate::lists::rejoin(&self.m.old_id, &member, &self.m.shared_lists);
@@ -2437,7 +2458,7 @@ impl Restore {
             if e.web_status.enabled && e.web_status.own_tunnel && e.web_status.mode == "tunnel" && crate::webstatus::read_token(&e.id).is_none() {
                 e.web_status.enabled = false;
                 servers::edit(|l| l.iter_mut().filter(|x| x.id == e.id).for_each(|x| x.web_status.enabled = false))?;
-                job.note("Website, downloads & Discord was turned off: its tunnel token wasn't restored. Paste it in Website, downloads & Discord to turn it on again.");
+                job.note(&crate::i18n::Msg::new("backup.webStatusNoToken", "Website, downloads & Discord was turned off: its tunnel token wasn't restored. Paste it in Website, downloads & Discord to turn it on again.").en());
             }
             if e.hltv.enabled {
                 if let Err(why) = crate::hltv::remote_apply(&e, true) {
@@ -2453,7 +2474,7 @@ impl Restore {
         if self.wants("content") && !self.m.maps.is_empty() {
             match &game {
                 Some(g) => queue_downloads(job, g, &self.m.maps),
-                None => job.note("The maps and downloads couldn't be queued. Get them again in Maps and Get maps & more."),
+                None => job.note(&crate::i18n::Msg::new("backup.mapsNotQueued", "The maps and downloads couldn't be queued. Get them again in Maps and Get maps & more.").en()),
             }
         }
         Ok(())
@@ -2701,7 +2722,7 @@ async fn api_export(State(st): State<Shared>, headers: HeaderMap, Json(req): Jso
             let mut p = match plan(&st, src, req.content == "full", &parts, true) {
                 Ok(p) => p,
                 Err(why) if sources.len() > 1 => {
-                    skipped.push(format!("{} was left out: {why}", src.name));
+                    skipped.push(crate::i18n::Msg::new("backup.sourceLeftOut", "{{name}} was left out: {{text}}").arg("name", &src.name).arg("text", &why).en());
                     continue;
                 }
                 Err(why) => return Err(why),
@@ -2731,9 +2752,12 @@ async fn api_export(State(st): State<Shared>, headers: HeaderMap, Json(req): Jso
         skipped.extend(gone);
         let each: Vec<Value> = planned
             .iter()
-            .map(|p| json!({"name": p.manifest.name, "files": p.manifest.files.len(), "maps": p.manifest.maps.len(), "components": p.manifest.components.len(), "secrets": p.manifest.secrets.is_some(), "odd_names": p.odd_names, "passwords_left_out": p.stripped.len()}))
+            .map(|p| json!({"name": p.manifest.name, "source": p.manifest.source, "game": p.manifest.game, "files": p.manifest.files.len(), "maps": p.manifest.maps.len(), "components": p.manifest.components.len(), "secrets": p.manifest.secrets.is_some(), "odd_names": p.odd_names, "passwords_left_out": p.stripped.len()}))
             .collect();
-        Ok(json!({"ok": true, "bytes": bytes, "path": path.to_string_lossy(), "sources": each, "skipped": skipped, "app_prefs": prefs.is_some()}))
+        // what was left out, with each message's key (skipped_keys / skipped_args) for the panel
+        let mut left = json!({"notes": skipped});
+        crate::i18n::annotate(&mut left);
+        Ok(json!({"ok": true, "bytes": bytes, "path": path.to_string_lossy(), "sources": each, "skipped": left["notes"], "skipped_keys": left["notes_keys"], "skipped_args": left["notes_args"], "app_prefs": prefs.is_some()}))
     })
     .await
     .unwrap_or_else(|_| Err(INTERNAL.into()));
@@ -2922,7 +2946,7 @@ fn start_restore(st: &Shared, req: RestoreReq) -> Result<Value, String> {
             }
         }
         (Some(_), true) => {
-            notes.push("Passwords and webhooks were left out, as you chose.".to_string());
+            notes.push(crate::i18n::Msg::new("backup.secretsLeftOut", "Passwords and webhooks were left out, as you chose.").en());
             None
         }
         (None, _) => None,
@@ -2953,7 +2977,7 @@ fn start_restore(st: &Shared, req: RestoreReq) -> Result<Value, String> {
             if crate::sys::game_running() {
                 return Err(crate::i18n::Msg::new("backup.counterStrikeIsOpenClose", "Counter-Strike is open. Close it, then try again: the game's files can't change while it's running.").en().into());
             }
-            Target::Game(own_install(st, &m.game).ok_or_else(|| format!("{} isn't installed on this computer.", setup::game_name(&m.game)))?)
+            Target::Game(own_install(st, &m.game).ok_or_else(|| crate::i18n::Msg::new("backup.gameNotInstalled", "{{game}} isn't installed on this computer.").arg("game", setup::game_name(&m.game)).en())?)
         }
         _ => return Err(crate::i18n::Msg::new("backup.pickWhereRestore", "Pick where to restore it.").en().into()),
     };
@@ -2974,7 +2998,7 @@ fn start_restore(st: &Shared, req: RestoreReq) -> Result<Value, String> {
         let _starts = servers::STARTING.lock().unwrap_or_else(|e| e.into_inner());
         if let Target::Server(e) = &target {
             if servers::remote_starting(&e.id) {
-                return Err(format!("{} is starting. Stop it first, then restore.", e.name));
+                return Err(crate::i18n::Msg::new("backup.serverStarting", "{{name}} is starting. Stop it first, then restore.").arg("name", &e.name).en());
             }
         }
         Restoring::new(match &target {

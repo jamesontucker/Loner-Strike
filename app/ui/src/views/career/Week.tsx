@@ -14,7 +14,7 @@ import "./week.css";
 import MoreLinks from "./more/Links";
 import { kindOf, nightKind } from "./more/leagueKit";
 import { dayKind, MoreNightLine, RestNight, RestPanels, RestUpNext } from "./more/WeekMore";
-import { StopHistory, StopNote } from "./stops";
+import { noteText, StopHistory, StopNote } from "./stops";
 import CareerReminders from "../notify/CareerReminders";
 import { GuideHandoff, HARD_GO, NeedsYou, readyStart, stepKey, toHolding, useGuide, waiter } from "./home";
 import { Glance, NewNote, NewSeason } from "./homeStatus";
@@ -429,7 +429,7 @@ function Tonight({ n, view, setView, openTab }: { n: Night; view: View; setView:
             </>
           ) : (
             <>
-              {n.note && <p className="career-warn wk-sm">{n.note}</p>}
+              {n.note && <p className="career-warn wk-sm">{noteText(t, n, fate?.level === "hardcore")}</p>}
               {closed ? <p className="career-warn wk-sm">{t("clock.opensAt", { time: when(n.at! - clock!.openEarly) })}</p> : ways(false)}
               {/* (Match simulation Quick: Let bots play is the league report's numbers at once, no hidden server) */}
               <p className="wk-sm wk-dim career-ways-note">{t(coachRole && n.kind !== "tryout" ? `week2.waysNoteCoach${view.career.league?.level === "quick" ? "Quick" : ""}` : `week2.waysNote${view.career.league?.level === "quick" ? "Quick" : ""}${bench ? "" : "NoBench"}`, { speed, bench: bench?.name })}</p>

@@ -30,7 +30,12 @@
         "threads": 4,
         "vramGb": 1
       },
-      "weaker": "An order not understood within 1.5 s goes to the game's phrase matcher (simple orders like \"hold B\" still work)."
+      "weaker": "An order not understood within 1.5 s goes to the game's phrase matcher (simple orders like \"hold B\" still work).",
+      "measured_keys": [
+        "aispecs.measured.ordersSmall1",
+        "aispecs.measured.ordersSmall2",
+        "aispecs.measured.ordersSmall3"
+      ]
     },
     {
       "disk": 1107408736,
@@ -56,7 +61,11 @@
         "threads": 8,
         "vramGb": 2
       },
-      "weaker": "Picked only where it answers in about a second (worked out from the small one's time here); elsewhere the small one is used."
+      "weaker": "Picked only where it answers in about a second (worked out from the small one's time here); elsewhere the small one is used.",
+      "measured_keys": [
+        "aispecs.measured.ordersBig1",
+        "aispecs.measured.ordersBig2"
+      ]
     },
     {
       "disk": 547308512,
@@ -87,7 +96,13 @@
         "threads": 8,
         "vramGb": 1
       },
-      "weaker": "A reply that isn't ready in time is a written line instead, so bots always answer; on a slower computer more of them are written lines."
+      "weaker": "A reply that isn't ready in time is a written line instead, so bots always answer; on a slower computer more of them are written lines.",
+      "measured_keys": [
+        "aispecs.measured.aiLight1",
+        "aispecs.measured.aiLight2",
+        "aispecs.measured.aiLight3",
+        "aispecs.measured.aiLight4"
+      ]
     },
     {
       "disk": 1322976224,
@@ -118,7 +133,13 @@
         "threads": 16,
         "vramGb": 2
       },
-      "weaker": "Below 12 threads or 16 GB it still works, but replies come slower and more of them become written lines: Light is the better pick there."
+      "weaker": "Below 12 threads or 16 GB it still works, but replies come slower and more of them become written lines: Light is the better pick there.",
+      "measured_keys": [
+        "aispecs.measured.aiFull1",
+        "aispecs.measured.aiFull2",
+        "aispecs.measured.aiFull3",
+        "aispecs.measured.aiFull4"
+      ]
     },
     {
       "disk": 194952408,
@@ -144,7 +165,8 @@
         "threads": 1,
         "vramGb": 0
       },
-      "weaker": "Nothing to run: the lines are played as they are, on any computer."
+      "weaker": "Nothing to run: the lines are played as they are, on any computer.",
+      "measured_keys": []
     },
     {
       "disk": 2333984928,
@@ -175,7 +197,13 @@
         "threads": 8,
         "vramGb": 6
       },
-      "weaker": "On the processor a line takes about 5 s, too slow to say live: bots say what the voice pack has and type the rest. A line measured over 3 s here turns live lines back off by themselves."
+      "weaker": "On the processor a line takes about 5 s, too slow to say live: bots say what the voice pack has and type the rest. A line measured over 3 s here turns live lines back off by themselves.",
+      "measured_keys": [
+        "aispecs.measured.voicesLive1",
+        "aispecs.measured.voicesLive2",
+        "aispecs.measured.voicesLive3",
+        "aispecs.measured.voicesLive4"
+      ]
     },
     {
       "disk": 147964211,
@@ -204,7 +232,11 @@
         "threads": 8,
         "vramGb": 0
       },
-      "weaker": "It needs a processor with AVX2 (Intel from 2013, AMD from 2015). With fewer threads what you said takes longer to show up."
+      "weaker": "It needs a processor with AVX2 (Intel from 2013, AMD from 2015). With fewer threads what you said takes longer to show up.",
+      "measured_keys": [
+        "aispecs.measured.speechBase1",
+        "aispecs.measured.speechBase2"
+      ]
     },
     {
       "disk": 190085487,
@@ -233,7 +265,11 @@
         "threads": 24,
         "vramGb": 1
       },
-      "weaker": "Below 16 threads (and no graphics card it can use) a line takes about 2 s to be heard: Base is the better pick there."
+      "weaker": "Below 16 threads (and no graphics card it can use) a line takes about 2 s to be heard: Base is the better pick there.",
+      "measured_keys": [
+        "aispecs.measured.speechSmall1",
+        "aispecs.measured.speechSmall2"
+      ]
     }
   ],
   "ordersMs": 410,

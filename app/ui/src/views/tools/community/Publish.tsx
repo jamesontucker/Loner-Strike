@@ -347,8 +347,10 @@ function MemberField({ known, value, setValue }: { known: number; value: string;
 }
 
 /** The custom creatures a creation brings (packed with it, named for who made it). */
-function creatureCheck(list?: string[]): Check | null {
-  if (!list?.length) return null;
+function creatureCheck(r: { creatures?: string[] }): Check | null {
+  // (each line translated when the reply has its key: creaturepack.rs summary)
+  const list = serverList(r, "creatures");
+  if (!list.length) return null;
   return { state: "ok", title: tx("customCreatures"), why: tx("includesNamedNeverClash", { join: list.join(", ") }) };
 }
 
@@ -364,11 +366,11 @@ function weaponChecks(own?: string[], shared?: string[]): Check[] {
 
 /** The map's checks as a status list (from the server's readiness), each with its fix. */
 function mapChecks(map: string, r: Readiness, maker: string | null): Check[] {
-  const rows: Check[] = r.blockers.map((b) => ({ state: "bad" as const, title: tx("cantPublishYet"), why: b }));
+  const rows: Check[] = serverList(r, "blockers").map((b) => ({ state: "bad" as const, title: tx("cantPublishYet"), why: b }));
   const credit = (r.assets ?? []).filter((a) => (a.verdict === "ask" || a.verdict === "no") && !a.permission?.granted);
   const creditNo = credit.some((a) => a.verdict === "no");
   // (by kind, not wording: the bot nav warning also names the map doctor)
-  const files = r.fileWarnings ?? [];
+  const files = serverList(r, "fileWarnings");
   rows.push(
     files.length
       ? { state: "warn", title: tx("filesTextures"), why: files[0], fix: { label: tx("openMapDoctor"), to: `doctor:${map}` } }
@@ -396,7 +398,7 @@ function mapChecks(map: string, r: Readiness, maker: string | null): Check[] {
         ? { state: creditNo ? "bad" : "warn", title: tx("creditsPermissions"), why: tx(creditNo ? "creditFilesNotShareable" : "creditFilesAskFirst", { count: credit.length }), fix: { label: tx("seeCredits"), to: "#cm-credits" } }
         : { state: "ok", title: tx("creditsPermissions"), why: tx("everyoneWhoseFilesUses") },
   );
-  const cr = creatureCheck(r.creatures);
+  const cr = creatureCheck(r);
   if (cr) rows.push(cr);
   rows.push(...weaponChecks(r.weapons, r.needsWeapons));
   for (const w of r.warnings.filter((x) => /can be listed once|the full name is too long/.test(x))) rows.push({ state: "warn", title: tx("creatureNames"), why: w });
@@ -659,7 +661,7 @@ function PublishMode({ id, onBack, onDone }: { id: string; onBack: () => void; o
   const r = q.data;
   const blocked = r.blockers.length > 0;
   const checks: Check[] = blocked
-    ? r.blockers.map((b) => ({ state: "bad" as const, title: tx("graphProblems"), why: b, fix: { label: tx("openStudioAlt"), to: `studio:${id}` } }))
+    ? serverList(r, "blockers").map((b) => ({ state: "bad" as const, title: tx("graphProblems"), why: b, fix: { label: tx("openStudioAlt"), to: `studio:${id}` } }))
     : [{ state: "ok", title: tx("graph"), why: tx("passesStudiosChecksNodes", { count: r.nodes }) }];
   // (MCP: the mode's requirements: what players may not have)
   for (const w of r.requirementWarnings ?? []) checks.push({ state: "warn", title: tx("requirements"), why: w, fix: { label: tx("openStudioAlt"), to: `studio:${id}` } });
@@ -670,7 +672,7 @@ function PublishMode({ id, onBack, onDone }: { id: string; onBack: () => void; o
     const parts = [nd.componentsPlugin ? tx("lonerStrikesComponents") : "", nd.creatures.length ? tx("needsCreatures", { types: nd.creatures.includes("all") ? tx("waveSpawnersTypes") : nd.creatures.join(", ") }) : "", brain ? tx("needsBrain", { brain, features: nd.features.map((f) => f.name).join("; ") }) : ""].filter(Boolean);
     checks.push({ state: "ok", title: tx("playersNeed"), why: tx("needsPackageReadmePage", { parts: parts.join(", ") }) });
   }
-  const cr = creatureCheck(r.creatures);
+  const cr = creatureCheck(r);
   if (cr) checks.push(cr);
   checks.push(...weaponChecks(r.weapons, r.needsWeapons));
   if (r.remixOf) checks.push({ state: "ok", title: tx("remixCredit"), why: tx("remixPackagePageCredit", { name: r.remixOf.name, part: r.remixOf.author ? ` by ${r.remixOf.author}` : "" }) });
@@ -725,10 +727,10 @@ function PublishMode({ id, onBack, onDone }: { id: string; onBack: () => void; o
         {play.isPending ? (
           <p className="muted small-note"><span className="spinner" aria-hidden="true" />{tx("lookingPlaytestScreenshots")}</p>
         ) : (play.data?.shots ?? []).length === 0 ? (
-          <p className="muted small-note">{play.data?.error ?? play.data?.hint ?? tx("noPlaytestScreenshotsYet")}</p>
+          <p className="muted small-note">{play.data?.error ? serverText(play.data) : play.data?.hint ? serverText(play.data, "hint") : tx("noPlaytestScreenshotsYet")}</p>
         ) : (
           <>
-            <p className="muted small-note"><Trans t={tx} k="clickToPick" vars={{ hint: play.data?.hint ?? "" }} /></p>
+            <p className="muted small-note"><Trans t={tx} k="clickToPick" vars={{ hint: play.data?.hint ? serverText(play.data, "hint") : "" }} /></p>
             <div className="cm-shots">
               {(play.data?.shots ?? []).map((sh) => {
                 const on = picked.some((p) => p.name === sh.name);
@@ -793,7 +795,7 @@ function PublishPrefab({ id, onBack, onDone }: { id: string; onBack: () => void;
             ? { state: "ok", title: tx("credits"), why: tx("creditsSourceModelsTextures", { count: r.credits.length }) }
             : { state: "ok", title: tx("credits"), why: tx("usesGamesOwnFiles") },
           ...(r.blockers ?? []).map((b) => ({ state: "bad" as const, title: tx("cantPublishYet"), why: b })),
-          ...[creatureCheck(r.creatures)].filter((c): c is Check => !!c),
+          ...[creatureCheck(r)].filter((c): c is Check => !!c),
           ...weaponChecks(r.weapons, r.needsWeapons),
           ...serverList(r, "warnings").map((w) => ({ state: "warn" as const, title: tx("creatureNames"), why: w })),
         ]} />
@@ -872,8 +874,8 @@ function PublishCreature({ name, onBack, onDone }: { name: string; onBack: () =>
       {head}
       <Step n={1} title={tx("checks")}>
         <Checks rows={[
-          { state: "ok", title: tx("creatureAlt"), why: tx("sharedUnderGamebananaAccount", { names: r.includes.join(", ") || name }) },
-          ...r.blockers.map((b) => ({ state: "bad" as const, title: tx("cantPublishYet"), why: b })),
+          { state: "ok", title: tx("creatureAlt"), why: tx("sharedUnderGamebananaAccount", { names: serverList(r, "includes").join(", ") || name }) },
+          ...serverList(r, "blockers").map((b) => ({ state: "bad" as const, title: tx("cantPublishYet"), why: b })),
           ...weaponChecks(r.weapons, r.needsWeapons),
           ...(r.remixOf ? [{ state: "ok" as const, title: tx("remixCredit"), why: tx("remixPackagePageCredit", { name: r.remixOf.name, part: r.remixOf.author ? ` by ${r.remixOf.author}` : "" }) }] : []),
         ]} />
@@ -962,7 +964,7 @@ function PublishWeapon({ name, onBack, onDone }: { name: string; onBack: () => v
       <Step n={1} title={tx("checks")}>
         <Checks rows={[
           { state: "ok", title: tx("weaponAlt"), why: tx("weaponSharedUnder", { files: r.includes.join(", ") || tx("weaponNoOwnFiles") }) },
-          ...r.blockers.map((b) => ({ state: "bad" as const, title: tx("cantPublishYet"), why: b })),
+          ...serverList(r, "blockers").map((b) => ({ state: "bad" as const, title: tx("cantPublishYet"), why: b })),
           ...(r.remixOf ? [{ state: "ok" as const, title: tx("remixCredit"), why: tx("remixPackagePageCredit", { name: r.remixOf.name, part: r.remixOf.author ? ` by ${r.remixOf.author}` : "" }) }] : []),
         ]} />
       </Step>
@@ -1048,7 +1050,7 @@ function PublishClass({ name, onBack, onDone }: { name: string; onBack: () => vo
         <Checks rows={[
           { state: "ok", title: tx("classKind"), why: tx("classSharedUnder", { files: r.includes.join(", ") || tx("classNoOwnFiles") }) },
           ...weaponChecks(r.weapons, r.declared),
-          ...r.blockers.map((b) => ({ state: "bad" as const, title: tx("cantPublishYet"), why: b })),
+          ...serverList(r, "blockers").map((b) => ({ state: "bad" as const, title: tx("cantPublishYet"), why: b })),
           ...(r.remixOf ? [{ state: "ok" as const, title: tx("remixCredit"), why: tx("remixPackagePageCredit", { name: r.remixOf.name, part: r.remixOf.author ? ` by ${r.remixOf.author}` : "" }) }] : []),
         ]} />
       </Step>
@@ -1303,7 +1305,7 @@ function PublishSkin({ id, onBack, onDone }: { id: string; onBack: () => void; o
         <Checks rows={[
           { state: "ok", title: tx("skinKind"), why: tx("skinSharedAs", { textures: tr("skins:changedCount", { count: r.textures ?? 0 }).replace(/\.$/, ""), weapon }) },
           ...needs.map((n) => ({ state: "ok" as const, title: tx("skinKind"), why: tx("skinNeeds", { weapon: n }) })),
-          ...blockers.map((b) => ({ state: "bad" as const, title: tx("cantPublishYet"), why: b })),
+          ...serverList(r, "blockers").map((b) => ({ state: "bad" as const, title: tx("cantPublishYet"), why: b })),
         ]} />
       </Step>
       <Step n={2} title={tx("details")}>
@@ -1418,7 +1420,7 @@ function PublishDrill({ id, onBack, onDone }: { id: string; onBack: () => void; 
             ? { state: r.mapOnCommunity ? "ok" : "warn", title: tx("drillMap"), why: r.mapOnCommunity ? tx("drillNeedsMapListed", { map: r.needsMap }) : serverList(r, "warnings")[0] ?? tx("drillNeedsMapMissing", { map: r.needsMap }) }
             : { state: "ok", title: tx("drillMap"), why: facts.map === "*" ? tx("drillAnyMap") : tx("drillStockMap", { map: facts.map }) },
           ...(r.update ? [{ state: "tip" as const, title: tx("drillUpdate"), why: tx("drillUpdateOf", { name: r.update.name }) }] : []),
-          ...r.blockers.map((b) => ({ state: "bad" as const, title: tx("cantPublishYet"), why: b })),
+          ...serverList(r, "blockers").map((b) => ({ state: "bad" as const, title: tx("cantPublishYet"), why: b })),
         ]} />
       </Step>
       <Step n={2} title={tx("details")}>

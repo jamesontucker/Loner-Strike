@@ -123,7 +123,7 @@ fn tokens(text: &str, notes: &mut Vec<Note>) -> Vec<Tok> {
         let t = raw.trim_start();
         if (t.starts_with(';') || t.starts_with('#')) && !t.starts_with("//") {
             if !said_semi {
-                notes.push(Note { line, text: "Lines starting with ; or # are read as notes here; the game would read them as words.".into(), strict: true });
+                notes.push(Note { line, text: crate::i18n::Msg::new("tools.botprofile.comments", "Lines starting with ; or # are read as notes here; the game would read them as words.").en(), strict: true });
                 said_semi = true;
             }
             continue;
@@ -154,7 +154,7 @@ fn tokens(text: &str, notes: &mut Vec<Note>) -> Vec<Tok> {
             // Skill=50, Skill= 50, Skill =50
             if word.len() > 1 && word.contains('=') {
                 if !said_eq {
-                    notes.push(Note { line, text: format!("\"{word}\" has no spaces around the =; read anyway (the game needs \"a = b\")."), strict: true });
+                    notes.push(Note { line, text: crate::i18n::Msg::new("tools.botprofile.equalsSpaces", "\"{{word}}\" has no spaces around the =; read anyway (the game needs \"a = b\").").arg("word", &word).en(), strict: true });
                     said_eq = true;
                 }
                 let (a, v) = word.split_once('=').unwrap_or((word, ""));
@@ -182,7 +182,7 @@ fn num(s: &str) -> Option<f32> {
 
 fn set(a: &mut Attrs, key: &str, val: &str, first_weapon: &mut bool, line: usize, notes: &mut Vec<Note>) {
     let k = key.to_ascii_lowercase();
-    let bad = |notes: &mut Vec<Note>| notes.push(Note { line, text: format!("{key} = {val} isn't a number; left as it was."), strict: false });
+    let bad = |notes: &mut Vec<Note>| notes.push(Note { line, text: crate::i18n::Msg::new("tools.botprofile.notNumber", "{{key}} = {{value}} isn't a number; left as it was.").arg("key", &key).arg("value", &val).en(), strict: false });
     match k.as_str() {
         "skill" | "aggression" | "reactiontime" | "attackdelay" | "teamwork" => {
             let Some(v) = num(val) else { return bad(notes) };
@@ -223,7 +223,7 @@ fn set(a: &mut Attrs, key: &str, val: &str, first_weapon: &mut bool, line: usize
                             set.push(x.to_string())
                         }
                     }
-                    None => notes.push(Note { line, text: format!("\"{d}\" isn't a difficulty (EASY, NORMAL, HARD or EXPERT)."), strict: false }),
+                    None => notes.push(Note { line, text: crate::i18n::Msg::new("tools.botprofile.badDifficulty", "\"{{value}}\" isn't a difficulty (EASY, NORMAL, HARD or EXPERT).").arg("value", &d).en(), strict: false }),
                 }
             }
             a.difficulty = Some(set);
@@ -244,7 +244,7 @@ pub fn parse(text: &str) -> File {
     let mut f = File::default();
     let mut notes = Vec::new();
     if text.len() > MAX_TEXT {
-        f.notes.push(Note { line: 0, text: "The file is over 1 MB: that's not a bot profile.".into(), strict: false });
+        f.notes.push(Note { line: 0, text: crate::i18n::Msg::new("tools.botprofile.tooBig", "The file is over 1 MB: that's not a bot profile.").en(), strict: false });
         return f;
     }
     let toks = tokens(text, &mut notes);
@@ -280,7 +280,7 @@ pub fn parse(text: &str) -> File {
             (String::new(), vec![])
         } else if is_template {
             let Some(n) = toks.get(i) else {
-                notes.push(Note { line, text: "The file ends after \"Template\" with no name.".into(), strict: true });
+                notes.push(Note { line, text: crate::i18n::Msg::new("tools.botprofile.templateNoName", "The file ends after \"Template\" with no name.").en(), strict: true });
                 break;
             };
             i += 1;
@@ -289,7 +289,7 @@ pub fn parse(text: &str) -> File {
             // "<templates> <name>"; a bot with only a name ("Bob" then attributes) is read as such
             let next_is_attr = toks.get(i).is_some_and(|n| is_attr(&n.text)) && toks.get(i + 1).is_some_and(|n| n.text == "=");
             if next_is_attr || toks.get(i).is_none() {
-                notes.push(Note { line, text: format!("{word} has no template in front of the name; the game would read {word} as a template and stop."), strict: true });
+                notes.push(Note { line, text: crate::i18n::Msg::new("tools.botprofile.noTemplate", "{{word}} has no template in front of the name; the game would read {{word}} as a template and stop.").arg("word", &word).en(), strict: true });
                 (word.clone(), vec![])
             } else {
                 let n = toks[i].text.clone();
@@ -309,28 +309,28 @@ pub fn parse(text: &str) -> File {
             }
             // the next block started with no End before it
             if toks.get(i + 1).is_none_or(|n| n.text != "=") {
-                notes.push(Note { line: k.line, text: format!("{} has no End before line {}; read up to there.", if name.is_empty() { "Default" } else { &name }, k.line), strict: true });
+                notes.push(Note { line: k.line, text: crate::i18n::Msg::new("tools.botprofile.noEndBefore", "{{name}} has no End before line {{line}}; read up to there.").arg("name", if name.is_empty() { "Default" } else { &name }).arg("line", k.line).en(), strict: true });
                 break;
             }
             let key = k.text.clone();
             let val = toks.get(i + 2).map(|v| v.text.clone()).unwrap_or_default();
             if CSGO.iter().any(|c| c.eq_ignore_ascii_case(&key)) || key.starts_with("AimFocus") || key.starts_with("LookAngle") {
                 if !said_csgo {
-                    notes.push(Note { line: k.line, text: format!("{key} and the other aim-focus and look-angle fields come from Counter-Strike: Global Offensive's bot profile; CS 1.6 and Condition Zero bots don't have them, so they aren't used."), strict: true });
+                    notes.push(Note { line: k.line, text: crate::i18n::Msg::new("tools.botprofile.csgoFields", "{{key}} and the other aim-focus and look-angle fields come from Counter-Strike: Global Offensive's bot profile; CS 1.6 and Condition Zero bots don't have them, so they aren't used.").arg("key", &key).en(), strict: true });
                     said_csgo = true;
                 }
             } else {
                 let before = attrs.unknown.len();
                 set(&mut attrs, &key, &val, &mut first_weapon, k.line, &mut notes);
                 if attrs.unknown.len() > before && !unknown_said {
-                    notes.push(Note { line: k.line, text: format!("\"{key}\" isn't a bot profile field; it's left out."), strict: false });
+                    notes.push(Note { line: k.line, text: crate::i18n::Msg::new("tools.botprofile.unknownField", "\"{{key}}\" isn't a bot profile field; it's left out.").arg("key", &key).en(), strict: false });
                     unknown_said = true;
                 }
             }
             i += 3;
         }
         if !ended && i >= toks.len() {
-            notes.push(Note { line, text: format!("{} has no End at the end of the file.", if name.is_empty() { "Default" } else { &name }), strict: true });
+            notes.push(Note { line, text: crate::i18n::Msg::new("tools.botprofile.noEnd", "{{name}} has no End at the end of the file.").arg("name", if name.is_empty() { "Default" } else { &name }).en(), strict: true });
         }
         if is_default {
             f.default = attrs;
@@ -339,24 +339,24 @@ pub fn parse(text: &str) -> File {
         } else if f.bots.len() < MAX_BOTS {
             for tp in &templates {
                 if !f.templates.iter().any(|x| x.name.eq_ignore_ascii_case(tp)) {
-                    notes.push(Note { line, text: format!("{name} uses the template {tp}, which isn't in the file (or comes after it); the game would stop reading here. Its own lines are used."), strict: true });
+                    notes.push(Note { line, text: crate::i18n::Msg::new("tools.botprofile.missingTemplate", "{{name}} uses the template {{template}}, which isn't in the file (or comes after it); the game would stop reading here. Its own lines are used.").arg("name", &name).arg("template", &tp).en(), strict: true });
                 }
             }
             if f.bots.iter().any(|b| b.name.eq_ignore_ascii_case(&name)) {
-                notes.push(Note { line, text: format!("{name} is in the file twice; the first one is used."), strict: false });
+                notes.push(Note { line, text: crate::i18n::Msg::new("tools.botprofile.twice", "{{name}} is in the file twice; the first one is used.").arg("name", &name).en(), strict: false });
                 continue;
             }
             f.bots.push(Block { name, templates, line, attrs });
         }
     }
     if f.bots.is_empty() {
-        notes.push(Note { line: 0, text: "There are no bots in this file (only a Default block and templates, or nothing the game reads). Is it a BotProfile.db?".into(), strict: false });
+        notes.push(Note { line: 0, text: crate::i18n::Msg::new("tools.botprofile.noBots", "There are no bots in this file (only a Default block and templates, or nothing the game reads). Is it a BotProfile.db?").en(), strict: false });
     }
     // (a file of junk would say the same thing thousands of times)
     if notes.len() > 40 {
         let more = notes.len() - 40;
         notes.truncate(40);
-        notes.push(Note { line: 0, text: format!("And {more} more notes like these."), strict: false });
+        notes.push(Note { line: 0, text: crate::i18n::Msg::plural("tools.botprofile.more", "And {{count}} more note like these.", "And {{count}} more notes like these.").count(more).en(), strict: false });
     }
     f.notes = notes;
     f
@@ -525,6 +525,20 @@ pub const UNUSED: [(&str, &str); 9] = [
     ("Team", "Bots join whichever side needs a player."),
     ("VoiceBank", "Condition Zero's radio voices; Loner-Strike's bots talk in their own voices."),
     ("Templates", "Building blocks the file's bots share (skill tiers, gun lists). Each bot gets its templates' values already folded in, so templates don't become kinds of people: kinds are about how someone talks and behaves, which a bot profile doesn't describe. That part is worked out from the name, as for any regular."),
+];
+
+/// UNUSED's reasons as messages (the same English): the import's "why" gets its key
+#[allow(dead_code)]
+const UNUSED_TEXTS: [crate::i18n::Msg; 9] = [
+    crate::i18n::Msg::new("tools.botprofile.unused.difficulty", "Which bot_difficulty a bot joins at. Loner-Strike picks bots by the bot style (Pub, Veterans, Newbie...), so it isn't used: their Skill already says how good they are."),
+    crate::i18n::Msg::new("tools.botprofile.unused.cost", "How much a bot likes to spend. Buying follows the bot style and the round's money."),
+    crate::i18n::Msg::new("tools.botprofile.unused.attackDelay", "A pause before a bot's first shot. How quickly a named bot shoots comes from its reflexes (from ReactionTime)."),
+    crate::i18n::Msg::new("tools.botprofile.unused.weaponPreference", "Only the first gun carries over, as a play style: a sniper rifle makes an AWPer, a shotgun, the M249 or the shield an odd-gun fan, the knife a knifer. Which other guns they buy follows the bot style's profile."),
+    crate::i18n::Msg::new("tools.botprofile.unused.voicePitch", "Every Loner-Strike bot has its own voice, picked from who it is, so the pitch isn't used."),
+    crate::i18n::Msg::new("tools.botprofile.unused.skin", "Player models come from Skins & models, not the bot profile."),
+    crate::i18n::Msg::new("tools.botprofile.unused.team", "Bots join whichever side needs a player."),
+    crate::i18n::Msg::new("tools.botprofile.unused.voiceBank", "Condition Zero's radio voices; Loner-Strike's bots talk in their own voices."),
+    crate::i18n::Msg::new("tools.botprofile.unused.templates", "Building blocks the file's bots share (skill tiers, gun lists). Each bot gets its templates' values already folded in, so templates don't become kinds of people: kinds are about how someone talks and behaves, which a bot profile doesn't describe. That part is worked out from the name, as for any regular."),
 ];
 
 #[cfg(test)]

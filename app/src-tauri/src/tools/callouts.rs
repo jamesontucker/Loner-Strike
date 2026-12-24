@@ -29,6 +29,12 @@ use std::path::{Path, PathBuf};
 
 const NO_NAV: &str = "This map has no bot nav yet, so there's nothing to name. Use \"Teach bots this map\" in the map doctor first.";
 const CHANGED: &str = "The nav changed on disk since you opened it (bots may have learned the map again). Reload to see it, then make your changes again.";
+/// NO_NAV and CHANGED as messages: an error reply with one gets its key (i18n::annotate).
+#[allow(dead_code)]
+const TEXTS: [crate::i18n::Msg; 2] = [
+    crate::i18n::Msg::new("tools.callouts.noNav", "This map has no bot nav yet, so there's nothing to name. Use \"Teach bots this map\" in the map doctor first."),
+    crate::i18n::Msg::new("tools.callouts.changedOnDisk", "The nav changed on disk since you opened it (bots may have learned the map again). Reload to see it, then make your changes again."),
+];
 /// The most places a nav may have (the game reads a 16-bit count; real maps have 10 to 40).
 const MAX_PLACES: usize = 250;
 
@@ -105,7 +111,7 @@ pub fn apply_changes(n: &mut nav::Nav, changes: &[(u32, String)]) -> Result<usiz
     for (id, place) in changes {
         let Some(&i) = idx.get(id) else { return Err(crate::i18n::Msg::new("tools.callouts.noAreaNav", "There's no area {{id}} on this nav.").arg("id", &id).en()) };
         if !place.is_empty() && !valid_place(place) {
-            return Err(format!("\"{place}\" can't be a place name: use letters and numbers (and _), starting with a letter, up to 31."));
+            return Err(crate::i18n::Msg::new("tools.callouts.badPlaceName", "\"{{place}}\" can't be a place name: use letters and numbers (and _), starting with a letter, up to 31.").arg("place", place).en());
         }
         if names[i] != *place {
             names[i] = place.clone();
@@ -208,7 +214,7 @@ pub fn teach_places(game_dir: &Path, names: &[String], history: bool) -> Result<
     crate::sys::make_writable(&p);
     std::fs::write(&part, &out).and_then(|_| crate::sys::rename_over(&part, &p)).map_err(|e| {
         let _ = std::fs::remove_file(&part);
-        format!("{CHATTER} couldn't be saved ({e}).")
+        crate::i18n::Msg::new("tools.callouts.chatterNotSaved", "{{file}} couldn't be saved ({{reason}}).").arg("file", CHATTER).arg("reason", e).en()
     })?;
     Ok(added)
 }
@@ -478,7 +484,8 @@ fn changes_json(c: &[(u32, String)]) -> Value {
 
 /// The player's game learns the nav's names (CS 1.6 and Condition Zero each read their own
 /// BotChatter.db, and Condition Zero plays CS 1.6's maps too). Words for the save message.
-fn teach_game(m: &MapFile, places: &[String]) -> String {
+fn teach_game(m: &MapFile, places: &[String]) -> Option<String> {
+    use crate::i18n::Msg;
     let mut added: Vec<String> = Vec::new();
     let mut found = false;
     for g in ["cstrike", "czero"] {
@@ -495,20 +502,20 @@ fn teach_game(m: &MapFile, places: &[String]) -> String {
                     }
                 }
             }
-            Err(e) => return format!(" {e} The game won't know the new names until it can be."),
+            Err(e) => return Some(Msg::new("tools.callouts.gameWontKnow", "{{text}} The game won't know the new names until it can be.").arg("text", e).en()),
         }
     }
     if !found {
         let known = voice_places(&m.hl, &m.game);
         if places.iter().all(|p| known.iter().any(|v| v.eq_ignore_ascii_case(p))) {
-            return String::new();
+            return None;
         }
-        return format!(" This game has no {CHATTER}, so playing here it keeps only the standard place names (servers learn the new ones with the nav).");
+        return Some(Msg::new("tools.callouts.noChatter", "This game has no {{file}}, so playing here it keeps only the standard place names (servers learn the new ones with the nav).").arg("file", CHATTER).en());
     }
     match added.len() {
-        0 => String::new(),
-        1 => format!(" {} is new to the game, so it's added to its place list ({CHATTER}): the game reads it when it next starts.", added[0]),
-        _ => format!(" {} are new to the game, so they're added to its place list ({CHATTER}): the game reads them when it next starts.", crate::navs::names(&added)),
+        0 => None,
+        1 => Some(Msg::new("tools.callouts.newPlace", "{{name}} is new to the game, so it's added to its place list ({{file}}): the game reads it when it next starts.").arg("name", &added[0]).arg("file", CHATTER).en()),
+        _ => Some(Msg::new("tools.callouts.newPlaces", "{{names}} are new to the game, so they're added to its place list ({{file}}): the game reads them when it next starts.").arg("names", crate::navs::names(&added)).arg("file", CHATTER).en()),
     }
 }
 
@@ -528,21 +535,23 @@ pub fn save(m: &MapFile, seen: &str, changes: &[(u32, String)]) -> Result<Value,
     }
     let bytes = write_checked(&before, &after)?;
     let backed = save_file(&p, &bytes).map_err(|e| crate::i18n::Msg::new("tools.callouts.theNavCouldntBeSaved", "The nav couldn't be saved in the maps folder ({{reason}}).").arg("reason", &e).en())?;
-    let mut msg = crate::i18n::Msg::plural("tools.callouts.savedAreaNames", "Saved {{count}} area name.", "Saved {{count}} area names.").count(changed).en();
+    // (each sentence one message in `notes`, so the panel shows them translated; `message` joined)
+    use crate::i18n::Msg;
+    let mut notes = vec![Msg::plural("tools.callouts.savedAreaNames", "Saved {{count}} area name.", "Saved {{count}} area names.").count(changed).en()];
     if before.version < nav::NAV_VERSION {
-        msg.push_str(&format!(" The nav was an old version ({}); it's saved as version 5, which the game reads.", before.version));
+        notes.push(Msg::new("tools.callouts.oldNavVersion", "The nav was an old version ({{version}}); it's saved as version 5, which the game reads.").arg("version", before.version).en());
     }
-    msg.push_str(match fit_before {
-        Some(true) => " The bots' map knowledge still fits: it's tied to the areas, not their names.",
-        Some(false) => " The bots' map knowledge was made for a different nav already; they work it out again the next time the map is played with bots.",
-        None => "",
-    });
+    match fit_before {
+        Some(true) => notes.push(Msg::new("tools.callouts.knowledgeFits", "The bots' map knowledge still fits: it's tied to the areas, not their names.").en()),
+        Some(false) => notes.push(Msg::new("tools.callouts.knowledgeOld", "The bots' map knowledge was made for a different nav already; they work it out again the next time the map is played with bots.").en()),
+        None => {}
+    }
     if backed {
-        msg.push_str(" The old nav is kept next to it as .nav.bak.");
+        notes.push(Msg::new("tools.callouts.oldNavKept", "The old nav is kept next to it as .nav.bak.").en());
     }
-    msg.push_str(&teach_game(m, &after.places));
-    msg.push_str(" Servers get the new names with the next sync.");
-    Ok(json!({"ok": true, "changed": changed, "message": msg, "stamp": stamp(&p), "knowledge": knowledge_fits(m, &after)}))
+    notes.extend(teach_game(m, &after.places));
+    notes.push(Msg::new("tools.callouts.serversGetNames", "Servers get the new names with the next sync.").en());
+    Ok(json!({"ok": true, "changed": changed, "message": notes.join(" "), "notes": notes, "stamp": stamp(&p), "knowledge": knowledge_fits(m, &after)}))
 }
 
 // ---- routes -----------------------------------------------------------------------------
@@ -585,7 +594,7 @@ async fn api_suggest(State(st): State<Shared>, UrlPath(name): UrlPath<String>, q
                 let (changes, words) = match from.as_str() {
                     "usual" => (usual_callouts(&m.name, &n), "the usual callouts for this map"),
                     "other" => {
-                        let (g, p) = other_nav(&m).ok_or_else(|| Fail::new(StatusCode::OK, "There's no named nav for this map in the other game folder."))?;
+                        let (g, p) = other_nav(&m).ok_or_else(|| Fail::new(StatusCode::OK, crate::i18n::Msg::new("tools.callouts.noOtherNav", "There's no named nav for this map in the other game folder.")))?;
                         let src = load_nav(&p)?;
                         let words = if g == "czero" { "Condition Zero's nav of this map" } else { "CS 1.6's nav of this map" };
                         (names_from(&n, &src, 64.0), words)
@@ -598,12 +607,16 @@ async fn api_suggest(State(st): State<Shared>, UrlPath(name): UrlPath<String>, q
                     _ => return Err(Fail::new(StatusCode::BAD_REQUEST, "Ask for from=usual, from=other or from=marks.")),
                 };
                 let msg = if changes.is_empty() {
+                    // (one message per source, like the ones below)
+                    use crate::i18n::Msg;
                     if from == "marks" {
-                        format!("Nothing to add: no unnamed area is in {words}.")
+                        Msg::new("tools.callouts.nothingFromMarks", "Nothing to add: no unnamed area is in the map's bomb sites, spawns and zones.").en()
                     } else if from == "usual" {
-                        format!("Nothing to change: the names already match {words}.")
+                        Msg::new("tools.callouts.nothingFromUsual", "Nothing to change: the names already match the usual callouts for this map.").en()
+                    } else if words.starts_with("Condition Zero") {
+                        Msg::new("tools.callouts.nothingFromCzeroNav", "Nothing to add: the areas Condition Zero's nav of this map can name have names already.").en()
                     } else {
-                        format!("Nothing to add: the areas {words} can name have names already.")
+                        Msg::new("tools.callouts.nothingFromCstrikeNav", "Nothing to add: the areas CS 1.6's nav of this map can name have names already.").en()
                     }
                 } else {
                     // (one message per source: no English piece passed in)

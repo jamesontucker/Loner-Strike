@@ -53,9 +53,9 @@ pub fn move_vertices(b: &Brush, picks: &[Vec3], delta: Vec3) -> OpResult<Brush> 
     for (p, m) in pts.iter().zip(&moved) {
         if !kept(p) {
             return Err(if *m {
-                "That would dent the brush inwards. Brushes have to stay convex: move it less far, or clip the brush in two first.".into()
+                crate::i18n::Msg::new("editor.vertex.wouldDent", "That would dent the brush inwards. Brushes have to stay convex: move it less far, or clip the brush in two first.").en().into()
             } else {
-                "That would swallow another corner of the brush. Move it less far, or move that corner too.".into()
+                crate::i18n::Msg::new("editor.vertex.wouldSwallow", "That would swallow another corner of the brush. Move it less far, or move that corner too.").en().into()
             });
         }
     }
@@ -185,6 +185,15 @@ pub fn add_vertex(b: &Brush, at: Vec3, delta: Vec3) -> OpResult<Brush> {
     must.extend(verts.iter().map(|v| (*v, "That would swallow another corner of the brush. Drag it less far.")));
     rebuild(b, &pts, &must)
 }
+
+/// The `must` messages of add_vertex and merge_vertices (they're passed as &str): as messages, so
+/// an error reply with one gets its key (i18n::annotate).
+#[allow(dead_code)]
+const MUST_TEXTS: [crate::i18n::Msg; 3] = [
+    crate::i18n::Msg::new("editor.vertex.newCornerDents", "A new corner there would dent the brush inwards or lie flat on a face: drag it outwards. Brushes have to stay convex."),
+    crate::i18n::Msg::new("editor.vertex.swallowDragLess", "That would swallow another corner of the brush. Drag it less far."),
+    crate::i18n::Msg::new("editor.vertex.mergeLeavesInside", "Merging those would leave a corner inside the brush. Pick corners next to each other."),
+];
 
 /// Merge: the corners at `picks` become one corner at their middle (TrenchBroom: drop a corner
 /// on another). The other corners must stay corners.

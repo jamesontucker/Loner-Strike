@@ -67,10 +67,10 @@ pub fn shipped(res: &Path) -> Result<(String, Vec<u8>), String> {
     if cfg!(debug_assertions) {
         places.push(crate::setup::repo_root().join("app/src-tauri/resources").join(RES));
     }
-    let missing = "This copy of Loner-Strike doesn't include the server's shared control program (ls-control). Reinstalling the app should fix it; in a build from source, run scripts/build-server-agent.sh.";
-    let bin = places.into_iter().find(|p| crate::sys::shipped_here(p)).ok_or(missing)?;
-    let bytes = crate::sys::read_shipped(&bin).ok_or(missing)?;
-    let want = std::fs::read_to_string(PathBuf::from(format!("{}.sha256", bin.display()))).map_err(|_| missing.to_string())?;
+    let missing = || crate::i18n::Msg::new("control.agent.programMissing", "This copy of Loner-Strike doesn't include the server's shared control program (ls-control). Reinstalling the app should fix it; in a build from source, run scripts/build-server-agent.sh.").en();
+    let bin = places.into_iter().find(|p| crate::sys::shipped_here(p)).ok_or_else(missing)?;
+    let bytes = crate::sys::read_shipped(&bin).ok_or_else(missing)?;
+    let want = std::fs::read_to_string(PathBuf::from(format!("{}.sha256", bin.display()))).map_err(|_| missing())?;
     let want = want.split_whitespace().next().unwrap_or("").to_ascii_lowercase();
     let have: String = Sha256::digest(&bytes).iter().map(|b| format!("{b:02x}")).collect();
     if want.len() != 64 || want != have || !bytes.starts_with(b"\x7fELF\x02") {
@@ -265,7 +265,7 @@ fn send_program(r: &RemoteInfo, sha: &str, bytes: &[u8]) -> Result<(), String> {
     let n = shell_quote(&new);
     let (code, out) = remote::exec(r, &format!("cd \"$HOME\" && [ \"$(sha256sum {n} | cut -c1-64)\" = {} ] && chmod 755 {n} && mv -f {n} {q}", shell_quote(sha)))?;
     if code != 0 {
-        return Err(format!("ls-control didn't arrive whole on the server ({}). Try again.", out.trim()));
+        return Err(crate::i18n::Msg::new("control.agent.notWhole", "ls-control didn't arrive whole on the server ({{reason}}). Try again.").arg("reason", out.trim()).en());
     }
     Ok(())
 }
@@ -352,7 +352,11 @@ pub fn cli(e: &Entry, args: &[&str]) -> Result<Value, String> {
     let (_, out) = remote::exec_quick(r, &cmd)?;
     let v = out.lines().rev().map(str::trim).find(|l| l.starts_with('{')).and_then(|l| serde_json::from_str::<Value>(l).ok()).ok_or_else(|| {
         let said = out.trim().chars().take(200).collect::<String>();
-        format!("Shared control on the server didn't answer properly{}.", if said.is_empty() { String::new() } else { format!(" ({said})") })
+        if said.is_empty() {
+            crate::i18n::Msg::new("control.agent.oddAnswer", "Shared control on the server didn't answer properly.").en()
+        } else {
+            crate::i18n::Msg::new("control.agent.oddAnswerSaid", "Shared control on the server didn't answer properly ({{reason}}).").arg("reason", &said).en()
+        }
     })?;
     match v["error"].as_str() {
         Some(e) => Err(e.to_string()),

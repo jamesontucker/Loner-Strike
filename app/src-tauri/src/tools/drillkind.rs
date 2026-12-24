@@ -112,7 +112,7 @@ pub fn check_shared(bytes: &[u8]) -> Result<Drill, String> {
     if bytes.len() > MAX_FILE {
         return Err(crate::i18n::Msg::new("tools.drillShare.drillFileTooBig", "The drill file is too big to be a drill, so it wasn't added.").en().into());
     }
-    let bad = || "The download's drill file can't be read, so it wasn't added.".to_string();
+    let bad = || crate::i18n::Msg::new("tools.drillShare.unreadable", "The download's drill file can't be read, so it wasn't added.").en();
     let v: Value = serde_json::from_slice(bytes).map_err(|_| bad())?;
     let o = v.as_object().ok_or_else(bad)?;
     if o.get("schema").and_then(Value::as_str) != Some(drill::SCHEMA) {
@@ -162,14 +162,17 @@ pub struct DrillPublishReq {
 fn blockers(d: &Drill) -> Vec<String> {
     let mut b = Vec::new();
     if d.builtin {
-        b.push("Built-in drills come with the app, so everyone has them already. Publish one you built.".to_string());
+        b.push(crate::i18n::Msg::new("tools.drillShare.builtIn", "Built-in drills come with the app, so everyone has them already. Publish one you built.").en());
     }
     if drill::community_key(&d.id).is_some() || d.source == "community" {
-        let by = if d.author.trim().is_empty() { String::new() } else { format!(" ({} made it)", d.author.trim()) };
-        b.push(format!("{} is from Community{by}: only drills you built can be published.", d.name));
+        b.push(if d.author.trim().is_empty() {
+            crate::i18n::Msg::new("tools.drillShare.fromCommunity", "{{name}} is from Community: only drills you built can be published.").arg("name", &d.name).en()
+        } else {
+            crate::i18n::Msg::new("tools.drillShare.fromCommunityBy", "{{name}} is from Community ({{author}} made it): only drills you built can be published.").arg("name", &d.name).arg("author", d.author.trim()).en()
+        });
     }
     if spots_of(d) > MAX_SPOTS {
-        b.push(format!("A shared drill holds {MAX_SPOTS} spots at most."));
+        b.push(crate::i18n::Msg::new("tools.drillShare.tooManySpots", "A shared drill holds {{max}} spots at most.").arg("max", MAX_SPOTS).en());
     }
     b
 }
@@ -188,15 +191,18 @@ pub fn readiness(id: &str) -> Result<Value, String> {
     let listed = need.as_deref().is_some_and(map_on_community);
     let mut warnings = Vec::new();
     if let Some(m) = need.as_deref().filter(|_| !listed) {
-        warnings.push(format!("It plays on {m}, which isn't on Community: players need that map too. Publish the map as well, or say in the description where to get it."));
+        warnings.push(crate::i18n::Msg::new("tools.drillShare.mapNotListed", "It plays on {{map}}, which isn't on Community: players need that map too. Publish the map as well, or say in the description where to get it.").arg("map", m).en());
     }
     let update = super::community::published_uid(&d.uid).map(|m| json!({"url": m.url, "gb": m.item.gb, "model": m.item.model, "name": m.item.name}));
-    Ok(json!({
+    let mut v = json!({
         "id": d.id, "name": d.name, "description": d.description, "kind": d.kind, "map": d.map, "author": d.author,
         "bots": d.bots.len(), "spawns": d.spawns.len(), "plants": d.plants.len(), "spots": spots_of(&d),
         "needsMap": need, "mapOnCommunity": listed, "blockers": blockers(&d), "warnings": warnings,
         "member": super::community::known_member(), "update": update,
-    }))
+    });
+    // (each blocker's key, for Publish to show it translated)
+    super::community::list_keys(&mut v, &["blockers"]);
+    Ok(v)
 }
 
 fn one(t: &str, n: usize) -> String {
@@ -402,8 +408,8 @@ pub fn install_shared(src: &Path, mut note: super::communitylib::Installed, item
     }
     let missing = needs_map(&d.map).filter(|m| !have_map(m));
     let msg = match &missing {
-        Some(m) => format!("Added the drill to Practice (Build a drill). It plays on {m}, which this game doesn't have yet: get the map too (its Community page, or wherever its maker shares it)."),
-        None => "Added the drill to Practice: it's under Build a drill, ready to start.".to_string(),
+        Some(m) => crate::i18n::Msg::new("tools.drillShare.addedNeedsMap", "Added the drill to Practice (Build a drill). It plays on {{map}}, which this game doesn't have yet: get the map too (its Community page, or wherever its maker shares it).").arg("map", m).en(),
+        None => crate::i18n::Msg::new("tools.drillShare.added", "Added the drill to Practice: it's under Build a drill, ready to start.").en(),
     };
     Ok(json!({"ok": true, "kind": "drill", "drill": d.id, "map": d.map, "missingMap": missing, "message": msg}))
 }

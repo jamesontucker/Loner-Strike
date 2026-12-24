@@ -1050,6 +1050,20 @@ enum Aside {
 }
 
 /// The standard card: header, an aside, blocks.
+/// A fixed word on a card in the app's language. The page sends its words as data.labels (each
+/// card's English word -> the page's, with {{placeholders}} kept); a word is used only when the
+/// cards' fonts can draw it (text::drawable: Latin letters; Cyrillic, Greek, Chinese, Arabic and
+/// the like stay English, as the bundled fonts have none of them). Without labels (an agent, an
+/// older page): the English.
+fn lab(d: &Value, en: &str) -> String {
+    d["labels"][en].as_str().map(str::trim).filter(|t| !t.is_empty() && t.chars().count() <= 80 && text::drawable(t)).map(str::to_string).unwrap_or_else(|| en.to_string())
+}
+
+/// lab with one {{name}} filled in
+fn lab1(d: &Value, en: &str, name: &str, value: &str) -> String {
+    lab(d, en).replace(&format!("{{{{{name}}}}}"), value)
+}
+
 fn classic(c: &mut Ctx, kicker: &str, title: &str, sub: &str, aside: Aside, blocks: Vec<Block>) {
     let a = c.area();
     let u = c.u;
@@ -1100,12 +1114,12 @@ fn draw_aside(c: &mut Ctx, aside: &Aside, r: R) {
     }
 }
 
-fn you_tiles(you: &Value) -> Vec<(String, String)> {
+fn you_tiles(you: &Value, d: &Value) -> Vec<(String, String)> {
     let mut t = Vec::new();
     for (k, label) in [("kills", "Kills"), ("deaths", "Deaths"), ("assists", "Assists"), ("kd", "K/D"), ("hs_pct", "Headshots"), ("adr", "ADR"), ("mvps", "MVPs"), ("rating", "Rating")] {
         let v = s(you, k);
         if !v.is_empty() {
-            t.push((label.to_string(), if k == "hs_pct" && !v.ends_with('%') { format!("{v}%") } else { v }));
+            t.push((lab(d, label), if k == "hs_pct" && !v.ends_with('%') { format!("{v}%") } else { v }));
         }
     }
     t.extend(pairs(you, "extra"));
@@ -1123,21 +1137,21 @@ fn t_match(c: &mut Ctx) {
     let map = s(d, "map");
     let mode = s(d, "mode");
     let date = s(d, "date");
-    let mut blocks = vec![Block::Score { a: or(&s(&a, "name"), "Team 1"), sa: or(&s(&a, "score"), "0"), b: or(&s(&b, "name"), "Team 2"), sb: or(&s(&b, "score"), "0"), win }];
+    let mut blocks = vec![Block::Score { a: or(&s(&a, "name"), &lab(d, "Team 1")), sa: or(&s(&a, "score"), "0"), b: or(&s(&b, "name"), &lab(d, "Team 2")), sb: or(&s(&b, "score"), "0"), win }];
     if let Some(mvp) = d.get("mvp").filter(|m| !s(m, "name").is_empty()) {
-        blocks.push(Block::Rows { head: "Player of the match".into(), rows: vec![(s(mvp, "name"), s(mvp, "line"), true)] });
+        blocks.push(Block::Rows { head: lab(d, "Player of the match"), rows: vec![(s(mvp, "name"), s(mvp, "line"), true)] });
     }
-    let you = d.get("you").map(you_tiles).unwrap_or_default();
+    let you = d.get("you").map(|y| you_tiles(y, d)).unwrap_or_default();
     if !you.is_empty() {
         blocks.push(Block::Tiles(you));
     } else if blocks.len() == 1 {
         let ps: Vec<(String, String, bool)> = [&a, &b].iter().flat_map(|t| strings(t, "players").into_iter().take(5).map(|p| (p, s(t, "name"), false))).collect();
         if !ps.is_empty() {
-            blocks.push(Block::People { head: "On the server".into(), list: ps.into_iter().map(|(p, t, h)| (p, t, h)).collect() });
+            blocks.push(Block::People { head: lab(d, "On the server"), list: ps.into_iter().map(|(p, t, h)| (p, t, h)).collect() });
         }
     }
     let sub = [mode, date].into_iter().filter(|x| !x.is_empty()).collect::<Vec<_>>().join("  ·  ");
-    classic(c, &or(&s(d, "kicker"), "Match result"), &or(&map, "Match"), &sub, Aside::None, blocks);
+    classic(c, &or(&s(d, "kicker"), &lab(d, "Match result")), &or(&map, &lab(d, "Match")), &sub, Aside::None, blocks);
 }
 
 fn or(s: &str, d: &str) -> String {
@@ -1152,13 +1166,13 @@ fn t_highlight(c: &mut Ctx) {
     let d = c.d;
     let kind = s(d, "kind");
     let label = match kind.as_str() {
-        "ace" => "ACE",
-        "clutch" => "CLUTCH",
-        "best_round" => "BEST ROUND",
-        "multikill" => "MULTI-KILL",
-        _ => "",
+        "ace" => lab(d, "ACE"),
+        "clutch" => lab(d, "CLUTCH"),
+        "best_round" => lab(d, "BEST ROUND"),
+        "multikill" => lab(d, "MULTI-KILL"),
+        _ => String::new(),
     };
-    let title = or(&s(d, "title"), if label.is_empty() { "Highlight" } else { label });
+    let title = or(&s(d, "title"), &if label.is_empty() { lab(d, "Highlight") } else { label.clone() });
     let sub = [s(d, "map"), s(d, "round"), s(d, "detail")].into_iter().filter(|x| !x.is_empty()).collect::<Vec<_>>().join("  ·  ");
     let mut blocks = Vec::new();
     let big = s(d, "big");
@@ -1174,19 +1188,19 @@ fn t_highlight(c: &mut Ctx) {
         blocks.push(Block::Bullets(kills));
     }
     let aside = if c.has("main") { Aside::Picture { key: "main", slice: true, none: String::new() } } else { Aside::Trophy("star") };
-    classic(c, &or(&s(d, "kicker"), "Highlight"), &title, &sub, aside, blocks);
+    classic(c, &or(&s(d, "kicker"), &lab(d, "Highlight")), &title, &sub, aside, blocks);
 }
 
 fn t_stats(c: &mut Ctx) {
     let d = c.d;
-    let mut t = d.get("you").map(you_tiles).unwrap_or_default();
+    let mut t = d.get("you").map(|y| you_tiles(y, d)).unwrap_or_default();
     t.extend(pairs(d, "stats"));
     let rows: Vec<(String, String, bool)> = arr(d, "rows").iter().map(|r| (s(r, "label"), s(r, "value"), r.get("hi").and_then(Value::as_bool).unwrap_or(false))).collect();
     let mut blocks = vec![Block::Tiles(t)];
     if !rows.is_empty() {
         blocks.push(Block::Rows { head: s(d, "rows_title"), rows });
     }
-    classic(c, &or(&s(d, "kicker"), "My stats"), &or(&s(d, "title"), "Stats"), &s(d, "sub"), Aside::None, blocks);
+    classic(c, &or(&s(d, "kicker"), &lab(d, "My stats")), &or(&s(d, "title"), &lab(d, "Stats")), &s(d, "sub"), Aside::None, blocks);
 }
 
 fn t_season(c: &mut Ctx) {
@@ -1201,18 +1215,18 @@ fn t_season(c: &mut Ctx) {
     if !hl.is_empty() {
         blocks.push(Block::Bullets(hl));
     }
-    classic(c, &or(&s(d, "kicker"), &format!("{} final", or(&s(d, "season"), "Season"))), &or(&s(&clan, "name"), "Season"), &s(d, "sub"), Aside::Crest(clan), blocks);
+    classic(c, &or(&s(d, "kicker"), &lab1(d, "{{season}} final", "season", &or(&s(d, "season"), &lab(d, "Season")))), &or(&s(&clan, "name"), &lab(d, "Season")), &s(d, "sub"), Aside::Crest(clan), blocks);
 }
 
 fn t_promotion(c: &mut Ctx) {
     let d = c.d;
     let clan = c.clan("clan");
-    let mut blocks = vec![Block::Steps { from: or(&s(d, "from"), "Division 2"), to: or(&s(d, "to"), "Division 1") }];
+    let mut blocks = vec![Block::Steps { from: or(&s(d, "from"), &lab(d, "Division 2")), to: or(&s(d, "to"), &lab(d, "Division 1")) }];
     let note = s(d, "note");
     if !note.is_empty() {
         blocks.push(Block::Text(note));
     }
-    classic(c, &or(&s(d, "kicker"), "Promotion"), &or(&s(&clan, "name"), "Promoted"), &s(d, "sub"), Aside::Crest(clan), blocks);
+    classic(c, &or(&s(d, "kicker"), &lab(d, "Promotion")), &or(&s(&clan, "name"), &lab(d, "Promoted")), &s(d, "sub"), Aside::Crest(clan), blocks);
 }
 
 fn t_lan(c: &mut Ctx) {
@@ -1221,15 +1235,15 @@ fn t_lan(c: &mut Ctx) {
     let mut blocks = vec![Block::Big { value: or(&s(d, "place"), "1st"), label: [s(d, "event_place"), s(d, "prize")].into_iter().filter(|x| !x.is_empty()).collect::<Vec<_>>().join("  ·  "), col: GOLD }];
     let roster = strings(d, "roster");
     if !roster.is_empty() {
-        blocks.push(Block::People { head: or(&s(&clan, "name"), "Roster"), list: roster.into_iter().map(|p| (p, String::new(), false)).collect() });
+        blocks.push(Block::People { head: or(&s(&clan, "name"), &lab(d, "Roster")), list: roster.into_iter().map(|p| (p, String::new(), false)).collect() });
     }
-    classic(c, &or(&s(d, "kicker"), "LAN trophy"), &or(&s(d, "event"), "LAN"), &s(d, "sub"), Aside::Trophy("cup"), blocks);
+    classic(c, &or(&s(d, "kicker"), &lab(d, "LAN trophy")), &or(&s(d, "event"), &lab(d, "LAN")), &s(d, "sub"), Aside::Trophy("cup"), blocks);
 }
 
 fn t_rivalry(c: &mut Ctx) {
     let d = c.d;
     let (a, b) = (c.clan("clan"), c.clan("rival"));
-    let mut blocks = vec![Block::Versus { a, b, mid: or(&s(d, "head_to_head"), "VS"), sub: or(&s(d, "label"), "Head to head") }];
+    let mut blocks = vec![Block::Versus { a, b, mid: or(&s(d, "head_to_head"), &lab(d, "VS")), sub: or(&s(d, "label"), &lab(d, "Head to head")) }];
     if let Some(r) = d.get("result").filter(|r| r.is_object()) {
         let (sa, sb) = (s(r, "score_a"), s(r, "score_b"));
         let win = match (sa.parse::<i64>(), sb.parse::<i64>()) {
@@ -1244,9 +1258,9 @@ fn t_rivalry(c: &mut Ctx) {
     if !t.is_empty() {
         blocks.push(Block::Tiles(t));
     }
-    let title = or(&s(d, "title"), "Grudge match");
+    let title = or(&s(d, "title"), &lab(d, "Grudge match"));
     let sub = [s(d, "map"), s(d, "sub")].into_iter().filter(|x| !x.is_empty()).collect::<Vec<_>>().join("  ·  ");
-    classic(c, &or(&s(d, "kicker"), "Rivalry"), &title, &sub, Aside::None, blocks);
+    classic(c, &or(&s(d, "kicker"), &lab(d, "Rivalry")), &title, &sub, Aside::None, blocks);
 }
 
 fn t_hof(c: &mut Ctx) {
@@ -1271,12 +1285,12 @@ fn t_hof(c: &mut Ctx) {
     let cx = plate.x + plate.w / 2.0;
     let inner = plate.inset(46.0 * u);
     let mut y = inner.y + 30.0 * u;
-    c.text(cx, y, "HALL OF FAME", F::Bold, 26.0 * u, ink, Anchor::Middle, r#"letter-spacing="6""#);
+    c.text(cx, y, &lab(d, "HALL OF FAME"), F::Bold, 26.0 * u, ink, Anchor::Middle, r#"letter-spacing="6""#);
     y += 16.0 * u;
     c.rect(R::new(cx - inner.w * 0.3, y, inner.w * 0.6, 2.0 * u), ink, r#"fill-opacity="0.6""#);
     y += 18.0 * u;
     let big = (inner.h * 0.24).min(110.0 * u);
-    let ts = c.fit(cx, y + big * 0.88, &or(&s(d, "name"), "Legend"), F::Stencil, big, 30.0 * u, inner.w, ink, Anchor::Middle, "");
+    let ts = c.fit(cx, y + big * 0.88, &or(&s(d, "name"), &lab(d, "Legend")), F::Stencil, big, 30.0 * u, inner.w, ink, Anchor::Middle, "");
     y += ts + 16.0 * u;
     let years = s(d, "years");
     if !years.is_empty() {
@@ -1326,7 +1340,7 @@ fn t_cabinet(c: &mut Ctx) {
         blocks.push(Block::Tiles(t));
     }
     let sub = or(&s(d, "sub"), &format!("{n_t} trophies"));
-    classic(c, &or(&s(d, "kicker"), "Trophy cabinet"), &or(&s(&clan, "name"), "Trophy cabinet"), &sub, Aside::None, blocks);
+    classic(c, &or(&s(d, "kicker"), &lab(d, "Trophy cabinet")), &or(&s(&clan, "name"), &lab(d, "Trophy cabinet")), &sub, Aside::None, blocks);
 }
 
 fn t_roster(c: &mut Ctx) {
@@ -1340,12 +1354,13 @@ fn t_roster(c: &mut Ctx) {
     }
     let tag = s(&clan, "tag");
     let sub = [if tag.is_empty() { String::new() } else { format!("[{tag}]") }, s(d, "sub")].into_iter().filter(|x| !x.is_empty()).collect::<Vec<_>>().join("  ·  ");
-    classic(c, &or(&s(d, "kicker"), "Clan"), &or(&s(&clan, "name"), "Clan"), &sub, Aside::Crest(clan), blocks);
+    classic(c, &or(&s(d, "kicker"), &lab(d, "Clan")), &or(&s(&clan, "name"), &lab(d, "Clan")), &sub, Aside::Crest(clan), blocks);
 }
 
 /// A late-90s browser window around a picture of a page.
 fn browser(c: &mut Ctx, r: R, url: &str, key: &str, align: &str) {
     let u = c.u;
+    let d = c.d;
     let bar = 54.0 * u;
     c.bevel(r, "#c0c0c0", false);
     c.rect(R::new(r.x + 4.0 * u, r.y + 4.0 * u, r.w - 8.0 * u, 26.0 * u), "#000080", "");
@@ -1355,13 +1370,13 @@ fn browser(c: &mut Ctx, r: R, url: &str, key: &str, align: &str) {
         c.bevel(R::new(bx, r.y + 8.0 * u, 20.0 * u, 18.0 * u), "#c0c0c0", false);
     }
     let ub = R::new(r.x + 70.0 * u, r.y + 34.0 * u, r.w - 84.0 * u, 24.0 * u);
-    c.text(r.x + 12.0 * u, r.y + 52.0 * u, "Address", F::Semi, 17.0 * u, "#000000", Anchor::Start, "");
+    c.text(r.x + 12.0 * u, r.y + 52.0 * u, &lab(d, "Address"), F::Semi, 17.0 * u, "#000000", Anchor::Start, "");
     c.bevel(ub, "#ffffff", true);
     c.text(ub.x + 8.0 * u, ub.y + 18.0 * u, &text::ellipsize(&format!("http://{}", url.trim_start_matches("http://")), F::Body, 17.0 * u, ub.w - 16.0 * u), F::Body, 17.0 * u, "#000000", Anchor::Start, "");
     let page = R::new(r.x + 6.0 * u, r.y + bar + 8.0 * u, r.w - 12.0 * u, r.h - bar - 14.0 * u);
     c.rect(page, "#ffffff", "");
     if !c.image(key, page, true, align) {
-        c.fit(page.x + page.w / 2.0, page.y + page.h / 2.0, "No picture of the page", F::Semi, 28.0 * u, 14.0 * u, page.w, "#808080", Anchor::Middle, "");
+        c.fit(page.x + page.w / 2.0, page.y + page.h / 2.0, &lab(d, "No picture of the page"), F::Semi, 28.0 * u, 14.0 * u, page.w, "#808080", Anchor::Middle, "");
     }
 }
 
@@ -1374,7 +1389,7 @@ fn t_site(c: &mut Ctx) {
     let header = s(d, "mode") == "header";
     let title = or(&s(d, "title"), &s(&clan, "name"));
     let tall = c.h / c.w > 1.25;
-    let hh = if tall || !header { c.header(a, &or(&s(d, "kicker"), "Our clan site"), &title, "", 64.0 * u) } else { 0.0 };
+    let hh = if tall || !header { c.header(a, &or(&s(d, "kicker"), &lab(d, "Our clan site")), &title, "", 64.0 * u) } else { 0.0 };
     let r = a.below(hh);
     if header && !tall {
         // the top of the page, big, with the crest over its corner
@@ -1392,7 +1407,7 @@ fn t_forum(c: &mut Ctx) {
     let d = c.d;
     let u = c.u;
     let a = c.area();
-    let board = or(&s(d, "board"), "General Discussion");
+    let board = or(&s(d, "board"), &lab(d, "General Discussion"));
     let site = or(&s(d, "site"), "forums");
     // the classic bulletin-board look: navy title bars, grey-blue rows, red hot-topic flame
     let win = a;
@@ -1400,9 +1415,9 @@ fn t_forum(c: &mut Ctx) {
     let th = 40.0 * u;
     c.rect(R::new(win.x, win.y, win.w, th), "#2a3f63", "");
     c.text(win.x + 14.0 * u, win.y + 27.0 * u, &text::ellipsize(&format!("{site} » {board}"), F::Bold, 20.0 * u, win.w - 160.0 * u), F::Bold, 20.0 * u, "#ffffff", Anchor::Start, "");
-    c.text(win.right() - 14.0 * u, win.y + 27.0 * u, "HOT TOPIC", F::Bold, 18.0 * u, "#ffb347", Anchor::End, r#"letter-spacing="1""#);
+    c.text(win.right() - 14.0 * u, win.y + 27.0 * u, &lab(d, "HOT TOPIC"), F::Bold, 18.0 * u, "#ffb347", Anchor::End, r#"letter-spacing="1""#);
     let mut y = win.y + th + 14.0 * u;
-    let title = or(&s(d, "thread_title"), "Thread");
+    let title = or(&s(d, "thread_title"), &lab(d, "Thread"));
     let ts = c.fit(win.x + 18.0 * u, y + 40.0 * u, &title, F::Bold, 46.0 * u, 20.0 * u, win.w - 36.0 * u, "#b31b1b", Anchor::Start, "");
     y += ts + 14.0 * u;
     let meta = [s(d, "replies").and_then_nonempty(|r| format!("{r} replies")), s(d, "views").and_then_nonempty(|v| format!("{v} views"))].into_iter().flatten().collect::<Vec<_>>().join("  ·  ");
@@ -1522,14 +1537,15 @@ fn t_verdict(c: &mut Ctx) {
     let x = a.x + 34.0 * u;
     let w = a.w - 68.0 * u;
     let mut y = a.y + 46.0 * u;
-    c.text(x, y, &or(&s(d, "board"), "LEAGUE ADMIN DESK"), F::Bold, 22.0 * u, ink, Anchor::Start, r#"letter-spacing="3""#);
+    c.text(x, y, &or(&s(d, "board"), &lab(d, "LEAGUE ADMIN DESK")), F::Bold, 22.0 * u, ink, Anchor::Start, r#"letter-spacing="3""#);
     c.text(a.right() - 34.0 * u, y, &s(d, "case"), F::Head, 22.0 * u, ink, Anchor::End, "");
     y += 14.0 * u;
     c.rect(R::new(x, y, w, 2.0 * u), ink, "");
     y += 22.0 * u;
-    let accused = or(&s(d, "accused"), "Player");
-    y += c.fit(x, y + 56.0 * u, &format!("Re: {accused}"), F::Stencil, 64.0 * u, 26.0 * u, w, ink, Anchor::Start, "") + 10.0 * u;
+    let accused = or(&s(d, "accused"), &lab(d, "Player"));
+    y += c.fit(x, y + 56.0 * u, &lab1(d, "Re: {{name}}", "name", &accused), F::Stencil, 64.0 * u, 26.0 * u, w, ink, Anchor::Start, "") + 10.0 * u;
     for (label, key) in [("Accused by", "accuser"), ("Charge", "charge"), ("Evidence", "evidence")] {
+        let label = lab(d, label);
         let v = s(d, key);
         if v.is_empty() {
             continue;
@@ -1546,10 +1562,10 @@ fn t_verdict(c: &mut Ctx) {
     // the stamp
     let verdict = s(d, "verdict");
     let (words, col) = match verdict.to_ascii_lowercase().as_str() {
-        "cleared" | "" => ("CLEARED BY ADMINS".to_string(), "#2f7d3a"),
-        "banned" => ("BANNED".to_string(), "#b3201a"),
-        "guilty" => ("GUILTY".to_string(), "#b3201a"),
-        "pending" | "notproven" | "not_proven" => (if verdict.eq_ignore_ascii_case("pending") { "UNDER REVIEW" } else { "NOT PROVEN" }.to_string(), "#9a6b12"),
+        "cleared" | "" => (lab(d, "CLEARED BY ADMINS"), "#2f7d3a"),
+        "banned" => (lab(d, "BANNED"), "#b3201a"),
+        "guilty" => (lab(d, "GUILTY"), "#b3201a"),
+        "pending" | "notproven" | "not_proven" => (if verdict.eq_ignore_ascii_case("pending") { lab(d, "UNDER REVIEW") } else { lab(d, "NOT PROVEN") }, "#9a6b12"),
         _ => (verdict.to_uppercase(), "#b3201a"),
     };
     let sw = (a.w * 0.5).min(560.0 * u);
@@ -1582,17 +1598,16 @@ fn t_transfer(c: &mut Ctx) {
     let d = c.d;
     let kind = s(d, "kind");
     let label = match kind.as_str() {
-        "poached" => "Poached",
-        "left" => "Left the clan",
-        "signed" | "" => "Signed",
-        other => other,
-    }
-    .to_string();
+        "poached" => lab(d, "Poached"),
+        "left" => lab(d, "Left the clan"),
+        "signed" | "" => lab(d, "Signed"),
+        other => other.to_string(),
+    };
     let mut blocks = vec![Block::Move { from: c.clan("from"), to: c.clan("to"), label: label.clone() }];
     let fee = s(d, "fee");
     let mut t = Vec::new();
     if !fee.is_empty() {
-        t.push(("Fee".to_string(), fee));
+        t.push((lab(d, "Fee"), fee));
     }
     t.extend(pairs(d, "stats"));
     if !t.is_empty() {
@@ -1602,8 +1617,8 @@ fn t_transfer(c: &mut Ctx) {
     if !q.is_empty() {
         blocks.push(Block::Quote { text: q, by: s(d, "player") });
     }
-    let kicker = or(&s(d, "kicker"), if kind == "poached" { "Transfer shock" } else { "Transfer news" });
-    classic(c, &kicker, &or(&s(d, "player"), "Transfer"), &s(d, "sub"), Aside::None, blocks);
+    let kicker = or(&s(d, "kicker"), &if kind == "poached" { lab(d, "Transfer shock") } else { lab(d, "Transfer news") });
+    classic(c, &kicker, &or(&s(d, "player"), &lab(d, "Transfer")), &s(d, "sub"), Aside::None, blocks);
 }
 
 fn t_bracket(c: &mut Ctx) {
@@ -1615,7 +1630,7 @@ fn t_bracket(c: &mut Ctx) {
         .take(4)
         .collect();
     let champion = s(d, "champion");
-    classic(c, &or(&s(d, "kicker"), "Weekend cup"), &or(&s(d, "cup"), "Cup"), &s(d, "sub"), Aside::None, vec![Block::Bracket { rounds, champion }]);
+    classic(c, &or(&s(d, "kicker"), &lab(d, "Weekend cup")), &or(&s(d, "cup"), &lab(d, "Cup")), &s(d, "sub"), Aside::None, vec![Block::Bracket { rounds, champion }]);
 }
 
 fn t_story(c: &mut Ctx) {
@@ -1627,7 +1642,7 @@ fn t_story(c: &mut Ctx) {
     // crest beside the title, then the panels
     let cs = 120.0 * u;
     c.crest("crest", a.right() - cs / 2.0, a.y + cs / 2.0, cs, &clan);
-    let hh = c.header(R::new(a.x, a.y, a.w - cs - 20.0 * u, a.h), &or(&s(d, "kicker"), &format!("{} story", or(&s(d, "season"), "Season"))), &or(&s(&clan, "name"), "Our season"), &s(d, "sub"), 80.0 * u);
+    let hh = c.header(R::new(a.x, a.y, a.w - cs - 20.0 * u, a.h), &or(&s(d, "kicker"), &lab1(d, "{{season}} story", "season", &or(&s(d, "season"), &lab(d, "Season")))), &or(&s(&clan, "name"), &lab(d, "Our season")), &s(d, "sub"), 80.0 * u);
     let r = a.below(hh.max(cs) + 14.0 * u);
     stack(c, r, &[Block::Panels(panels)]);
 }
@@ -1637,7 +1652,7 @@ fn t_irc(c: &mut Ctx) {
     let u = c.u;
     let a = c.area();
     let chan = or(&s(d, "channel"), "#clan");
-    let net = or(&s(d, "network"), "QuakeNet");
+    let net = or(&s(d, "network"), &lab(d, "QuakeNet"));
     // an mIRC-style window: grey chrome, white text area, nick colors
     c.bevel(a, "#c0c0c0", false);
     c.rect(R::new(a.x + 4.0 * u, a.y + 4.0 * u, a.w - 8.0 * u, 28.0 * u), "#000080", "");
@@ -1726,20 +1741,23 @@ fn t_looks(c: &mut Ctx) {
         blocks.push(Block::Tiles(t));
     }
     let sub = [s(&clan, "name"), s(d, "sub")].into_iter().filter(|x| !x.is_empty()).collect::<Vec<_>>().join("  ·  ");
-    classic(c, &or(&s(d, "kicker"), "Earned"), &or(&s(d, "title"), "New look"), &sub, Aside::Picture { key: "main", slice: false, none: "No picture yet".into() }, blocks);
+    classic(c, &or(&s(d, "kicker"), &lab(d, "Earned")), &or(&s(d, "title"), &lab(d, "New look")), &sub, Aside::Picture { key: "main", slice: false, none: lab(d, "No picture yet") }, blocks);
 }
 
 fn t_creation(c: &mut Ctx, kind: &str) {
     let d = c.d;
-    let kicker = match kind {
-        "skin" => "Skin Studio",
-        "weapon" => "Weapon Studio",
-        "creature" => "Creature Studio",
-        "drill" => "Practice drill",
-        _ => "Map",
-    };
+    let kicker = lab(
+        d,
+        match kind {
+            "skin" => "Skin Studio",
+            "weapon" => "Weapon Studio",
+            "creature" => "Creature Studio",
+            "drill" => "Practice drill",
+            _ => "Map",
+        },
+    );
     let by = s(d, "author");
-    let sub = [s(d, "kind"), if by.is_empty() { String::new() } else { format!("by {by}") }].into_iter().filter(|x| !x.is_empty()).collect::<Vec<_>>().join("  ·  ");
+    let sub = [s(d, "kind"), if by.is_empty() { String::new() } else { lab1(d, "by {{name}}", "name", &by) }].into_iter().filter(|x| !x.is_empty()).collect::<Vec<_>>().join("  ·  ");
     let mut blocks = Vec::new();
     let t = pairs(d, "facts");
     if !t.is_empty() {
@@ -1750,7 +1768,7 @@ fn t_creation(c: &mut Ctx, kind: &str) {
         blocks.push(Block::Text(about));
     }
     let slice = kind == "map";
-    classic(c, &or(&s(d, "kicker"), kicker), &or(&s(d, "name"), "Untitled"), &sub, Aside::Picture { key: "main", slice, none: "No picture".into() }, blocks);
+    classic(c, &or(&s(d, "kicker"), &kicker), &or(&s(d, "name"), &lab(d, "Untitled")), &sub, Aside::Picture { key: "main", slice, none: lab(d, "No picture") }, blocks);
 }
 
 fn t_squad(c: &mut Ctx) {
@@ -1761,7 +1779,7 @@ fn t_squad(c: &mut Ctx) {
     if !t.is_empty() {
         blocks.push(Block::Tiles(t));
     }
-    classic(c, &or(&s(d, "kicker"), "Friends"), &or(&s(d, "title"), "My squad"), &s(d, "sub"), Aside::None, blocks);
+    classic(c, &or(&s(d, "kicker"), &lab(d, "Friends")), &or(&s(d, "title"), &lab(d, "My squad")), &s(d, "sub"), Aside::None, blocks);
 }
 
 fn t_screenshot(c: &mut Ctx) {

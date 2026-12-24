@@ -228,7 +228,11 @@ async fn api_history(Extension(ed): Extension<Ed>) -> Response {
         let g = ed.lock();
         let s = g.as_ref().ok_or(NO_DOC)?;
         let (undo, redo) = s.history.labels();
-        Ok(json!({"undo": undo, "redo": redo, "dirty": s.history.is_dirty()}))
+        let mut out = json!({"dirty": s.history.is_dirty()});
+        // (each step's name with its key: the history panel shows them translated)
+        crate::editor::history::put_labels(&mut out, "undo", &undo);
+        crate::editor::history::put_labels(&mut out, "redo", &redo);
+        Ok(out)
     })
     .await
 }
@@ -741,7 +745,7 @@ async fn api_import_other(State(st): State<Shared>, Extension(ed): Extension<Ed>
         let mut notes = im.notes;
         // the models, sprites and sounds its entities name that aren't on this computer
         if let Some(n) = ed.lock().as_ref().and_then(|s| super::assets::note_for(&st, s)) {
-            notes.push(n);
+            notes.extend(n);
         }
         state["notes"] = json!(notes);
         Ok(state)

@@ -366,7 +366,7 @@ fn list_in_res(m: &MapFile) -> Result<bool, String> {
             // record of the folder it's in, so a full removal puts it back (linuxfix2-120: the
             // Ubuntu bench's Remove everything left 30 maps' .res naming radars that were gone);
             // then two lines added)
-            crate::safety::before("Radar maker", &format!("Listed the overview in {}.res", m.name), &dest);
+            crate::safety::before("Radar maker", &crate::i18n::Msg::new("tools.autoradar.history.listed", "Listed the overview in {{map}}.res").arg("map", &m.name).en(), &dest);
             if let (Some(game_dir), Some(name)) = (dest.parent().and_then(Path::parent), dest.file_name()) {
                 crate::setup::record::note_original(game_dir, &format!("maps/{}", name.to_string_lossy()));
             }

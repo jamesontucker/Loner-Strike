@@ -108,7 +108,7 @@ export function NamedForm({ f, archetypes, kinds, catalog, problems, onChange, b
       {problems.length > 0 && (
         <ul className="pp-problems">
           {problems.map((p, i) => (
-            <li key={i} className={p.error ? "pp-error" : "pp-warning"}>{p.text}</li>
+            <li key={i} className={p.error ? "pp-error" : "pp-warning"}>{serverText(p, "text")}</li>
           ))}
         </ul>
       )}
@@ -259,7 +259,7 @@ function Preview({ p, onCancel, onBring, nameCount }: { p: BpPreview; onCancel: 
         <h4>{tx("notUsed")}</h4>
         <ul className="pp-bp-map">
           {p.unused.map((u) => (
-            <li key={u.field}><b>{u.field}</b>: {u.why}</li>
+            <li key={u.field}><b>{u.field}</b>: {serverText(u, "why")}</li>
           ))}
         </ul>
         {p.templates.length > 0 && (
@@ -280,7 +280,7 @@ function Preview({ p, onCancel, onBring, nameCount }: { p: BpPreview; onCancel: 
             {p.notes.map((n, i) => (
               <li key={i}>
                 {n.line > 0 && <span className="muted">{tx("line", { n: n.line })} </span>}
-                {n.text}
+                {serverText(n, "text")}
                 {n.strict && <span className="muted"> {tx("strict")}</span>}
               </li>
             ))}
@@ -420,7 +420,7 @@ export function NamedBots({ people, catalog, names, problems, onChange, onNames 
                       {f.aim != null && ` · ${tx("aimIs", { n: f.aim, level: tx(`level.${levelOf(f.aim)}`) })}`}
                       {f.aggression != null && ` · ${tx("aggr", { n: f.aggression })}`}
                       {style && ` · ${word(style)}`}
-                      {errs.some((p) => p.error) && <span className="pp-dot err" title={errs[0].text} />}
+                      {errs.some((p) => p.error) && <span className="pp-dot err" title={serverText(errs[0], "text")} />}
                     </span>
                     <span className="pp-name-actions">
                       <button type="button" className="btn small" aria-expanded={sel === i} onClick={() => setSel(sel === i ? null : i)}>{sel === i ? tx("close") : tx("edit")}</button>

@@ -751,10 +751,10 @@ fn save(g: &crate::game::Game, req: SetReq) -> Result<usize, String> {
             let mut out = Vec::new();
             for i in items {
                 if !loot_item_ok(&i.item) {
-                    return Err(format!("\"{}\" isn't an item a loot table can give.", i.item));
+                    return Err(crate::i18n::Msg::new("modetables.notLootItem", "\"{{item}}\" isn't an item a loot table can give.").arg("item", &i.item).en());
                 }
                 if !(1..=1000).contains(&i.weight) || !(1..=5).contains(&i.tier) {
-                    return Err(format!("{}: a weight from 1 to 1000 and a tier from 1 to 5.", i.item));
+                    return Err(crate::i18n::Msg::new("modetables.weightTier", "{{item}}: a weight from 1 to 1000 and a tier from 1 to 5.").arg("item", &i.item).en());
                 }
                 out.push((i.item, i.weight, i.tier));
             }
@@ -773,12 +773,12 @@ fn save(g: &crate::game::Game, req: SetReq) -> Result<usize, String> {
     let table = all.iter().find(|t| t.id == req.table).ok_or_else(|| crate::i18n::Msg::new("modetables.tableIsntOneModes", "That table isn't one of this mode's.").en())?;
     let mut changes: Vec<(Loc, String)> = Vec::new();
     for e in &req.rows {
-        let row = table.rows.iter().find(|r| r.id == e.id).ok_or_else(|| format!("\"{}\" isn't in that table.", e.id))?;
+        let row = table.rows.iter().find(|r| r.id == e.id).ok_or_else(|| crate::i18n::Msg::new("modetables.notInTable", "\"{{row}}\" isn't in that table.").arg("row", &e.id).en())?;
         for (k, v) in &e.values {
-            let (i, c) = table.cols.iter().enumerate().find(|(_, c)| c.key == k).ok_or_else(|| format!("\"{k}\" isn't one of its columns."))?;
+            let (i, c) = table.cols.iter().enumerate().find(|(_, c)| c.key == k).ok_or_else(|| crate::i18n::Msg::new("modetables.notColumn", "\"{{column}}\" isn't one of its columns.").arg("column", k).en())?;
             let Some(Some(cell)) = row.cells.get(i) else { continue };
             let num = |x: f64| if c.num == Num::Float { format!("{x}") } else { format!("{}", x as i64) };
-            let v = tidy(c, v).ok_or_else(|| format!("{} ({}): type a number from {} to {}.", row.label, c.key.to_lowercase(), num(c.min), num(c.max)))?;
+            let v = tidy(c, v).ok_or_else(|| crate::i18n::Msg::new("modetables.numberRange", "{{row}} ({{column}}): type a number from {{min}} to {{max}}.").arg("row", &row.label).arg("column", c.key.to_lowercase()).arg("min", num(c.min)).arg("max", num(c.max)).en())?;
             if v != cell.value {
                 changes.push((cell.loc.clone(), v));
             }
@@ -820,7 +820,7 @@ async fn api_set(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<S
     }
     let Some(g) = st.game() else { return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("saved.couldntFindTheGame", "Couldn't find the game.").en()}))) };
     if !crate::maps::safe_arg(&req.mode) {
-        return (StatusCode::OK, Json(json!({"error": "That isn't a mode."})));
+        return (StatusCode::OK, Json(json!({"error": crate::i18n::Msg::new("modetables.isntMode", "That isn't a mode.").en()})));
     }
     let r = tokio::task::spawn_blocking(move || save(&g, req)).await.unwrap_or_else(|e| Err(e.to_string()));
     match r {

@@ -112,7 +112,7 @@ fn claim(new: Run) -> Result<(), String> {
     Ok(())
 }
 
-const ALREADY: &str = "Bots are already trying the map. Wait for them, or stop them first.";
+const ALREADY: crate::i18n::Msg = crate::i18n::Msg::new("tools.botTest.already", "Bots are already trying the map. Wait for them, or stop them first.");
 
 fn step(id: &str, state: &'static str, note: Option<String>) {
     update(|r| {
@@ -298,17 +298,33 @@ pub fn layers(report: &Report, rec: Option<&Recording>) -> Value {
     // the places worth a look, busiest first: where fights end, where bots got stuck or fell
     let mut hot: Vec<Value> = Vec::new();
     for f in report.fight_spots.iter().take(6) {
-        let place = if f.place.is_empty() { String::new() } else { format!(" ({})", f.place) };
-        let side = |n: usize, one: &str| format!("{n} {one}{}", if n == 1 { "" } else { "s" });
-        hot.push(json!({"kind": "fight", "at": f.at, "text": format!("{} died here{place}: {}, {}", f.deaths, side(f.t_deaths, "Terrorist"), side(f.ct_deaths, "CT")), "count": f.deaths}));
+        use crate::i18n::Msg;
+        let m = if f.place.is_empty() {
+            Msg::plural("tools.botTest.diedHere", "{{count}} died here: Terrorists {{t}}, CTs {{ct}}", "{{count}} died here: Terrorists {{t}}, CTs {{ct}}")
+        } else {
+            Msg::plural("tools.botTest.diedHerePlace", "{{count}} died here ({{place}}): Terrorists {{t}}, CTs {{ct}}", "{{count}} died here ({{place}}): Terrorists {{t}}, CTs {{ct}}").arg("place", &f.place)
+        };
+        let text = m.count(f.deaths).arg("t", f.t_deaths).arg("ct", f.ct_deaths).en();
+        hot.push(json!({"kind": "fight", "at": f.at, "text": text, "count": f.deaths}));
     }
     for s in report.stuck_spots.iter().take(5) {
-        let place = if s.place.is_empty() { String::new() } else { format!(" ({})", s.place) };
-        hot.push(json!({"kind": "stuck", "at": s.at, "text": format!("Bots got stuck here{place}: {} time{}, {:.0} s in all", s.count, if s.count == 1 { "" } else { "s" }, s.seconds), "count": s.count}));
+        use crate::i18n::Msg;
+        let m = if s.place.is_empty() {
+            Msg::plural("tools.botTest.stuckHere", "Bots got stuck here: {{count}} time, {{seconds}} s in all", "Bots got stuck here: {{count}} times, {{seconds}} s in all")
+        } else {
+            Msg::plural("tools.botTest.stuckHerePlace", "Bots got stuck here ({{place}}): {{count}} time, {{seconds}} s in all", "Bots got stuck here ({{place}}): {{count}} times, {{seconds}} s in all").arg("place", &s.place)
+        };
+        let text = m.count(s.count).arg("seconds", format!("{:.0}", s.seconds)).en();
+        hot.push(json!({"kind": "stuck", "at": s.at, "text": text, "count": s.count}));
     }
     for s in report.fall_spots.iter().take(4) {
-        let place = if s.place.is_empty() { String::new() } else { format!(" ({})", s.place) };
-        hot.push(json!({"kind": "fall", "at": s.at, "text": format!("Bots fell to their death here{place}: {} time{}", s.count, if s.count == 1 { "" } else { "s" }), "count": s.count}));
+        use crate::i18n::Msg;
+        let m = if s.place.is_empty() {
+            Msg::plural("tools.botTest.fellHere", "Bots fell to their death here: {{count}} time", "Bots fell to their death here: {{count}} times")
+        } else {
+            Msg::plural("tools.botTest.fellHerePlace", "Bots fell to their death here ({{place}}): {{count}} time", "Bots fell to their death here ({{place}}): {{count}} times").arg("place", &s.place)
+        };
+        hot.push(json!({"kind": "fall", "at": s.at, "text": m.count(s.count).en(), "count": s.count}));
     }
     json!({
         "rounds": rounds, "tWins": t_wins, "ctWins": ct_wins, "otherRounds": other, "roundSeconds": (avg * 10.0).round() / 10.0,
@@ -436,7 +452,7 @@ fn teach_step(st: &Shared, map: &str) -> Result<(), String> {
             "done" if seen => Some(Ok(())),
             "error" if seen => {
                 let said = crate::navs::learn_result().and_then(|v| v["message"].as_str().map(String::from));
-                Some(Err(said.or(j.error.clone()).unwrap_or_else(|| "the hidden server stopped without saying why.".into())))
+                Some(Err(said.or(j.error.clone()).unwrap_or_else(|| crate::i18n::Msg::new("tools.botTest.stoppedNoReason", "the hidden server stopped without saying why.").en())))
             }
             _ => {
                 idle += 1;
@@ -486,7 +502,7 @@ fn sim_step(st: &Shared, p: &Plan) -> Result<String, String> {
         Some(match run["phase"].as_str() {
             Some("done") => run["report"].as_str().map(String::from).ok_or_else(|| crate::i18n::Msg::new("tools.botTest.simulationMadeNoReport", "The simulation made no report.").en()),
             Some("stopped") => Err(run["error"].as_str().map(String::from).unwrap_or_else(|| "stopped".into())),
-            _ => Err(run["error"].as_str().map(String::from).unwrap_or_else(|| "The simulation didn't finish.".into())),
+            _ => Err(run["error"].as_str().map(String::from).unwrap_or_else(|| crate::i18n::Msg::new("tools.botTest.simDidntFinish", "The simulation didn't finish.").en())),
         })
     })?
 }
@@ -513,19 +529,19 @@ fn save(dir: &Path, key: &str, v: &Value) -> Result<(), String> {
 /// The whole run, on its own thread.
 fn run(st: Shared, p: Plan) -> Result<(), String> {
     step("compile", "running", None);
-    update(|r| r.detail = "Compiling the map (fast)".into());
+    update(|r| r.detail = crate::i18n::Msg::new("tools.botTest.detail.compiling", "Compiling the map (fast)").en());
     let c = compile_step(&st).inspect_err(|e| step("compile", if e == "stopped" { "stopped" } else { "failed" }, Some(e.clone())))?;
     let map = c["map"].as_str().unwrap_or(&p.map).to_string();
-    step("compile", "done", Some(format!("{map} is in your game")));
+    step("compile", "done", Some(crate::i18n::Msg::new("tools.botTest.inYourGame", "{{map}} is in your game").arg("map", &map).en()));
     if stopped() {
         return Err("stopped".into());
     }
     // bots' nav: taught unless they know this layout already
     match c["nav"]["state"].as_str() {
-        Some("current") => step("teach", "skipped", Some("Bots already know this version of the map.".into())),
+        Some("current") => step("teach", "skipped", Some(crate::i18n::Msg::new("tools.botTest.alreadyKnow", "Bots already know this version of the map.").en())),
         _ => {
             step("teach", "running", None);
-            update(|r| r.detail = "Teaching bots the map".into());
+            update(|r| r.detail = crate::i18n::Msg::new("tools.botTest.detail.teaching", "Teaching bots the map").en());
             teach_step(&st, &map).inspect_err(|e| step("teach", if e == "stopped" { "stopped" } else { "failed" }, Some(e.clone())))?;
             step("teach", "done", None);
         }
@@ -535,7 +551,7 @@ fn run(st: Shared, p: Plan) -> Result<(), String> {
     }
     step("play", "running", None);
     update(|r| {
-        r.detail = "Starting the hidden server".into();
+        r.detail = crate::i18n::Msg::new("tools.botTest.detail.starting", "Starting the hidden server").en();
         r.fraction = 0.45;
     });
     let p = Plan { map: map.clone(), ..p };
@@ -543,7 +559,7 @@ fn run(st: Shared, p: Plan) -> Result<(), String> {
     step("play", "done", None);
     step("read", "running", None);
     update(|r| {
-        r.detail = "Drawing the results".into();
+        r.detail = crate::i18n::Msg::new("tools.botTest.detail.drawing", "Drawing the results").en();
         r.fraction = 0.97;
     });
     let report = crate::tools::health::report_by_id(&id).ok_or_else(|| crate::i18n::Msg::new("tools.botTest.simulationsReportCouldntRead", "The simulation's report couldn't be read.").en())?;
@@ -556,7 +572,7 @@ fn run(st: Shared, p: Plan) -> Result<(), String> {
     v["minutes"] = json!(p.minutes);
     v["botsAsked"] = json!(p.bots);
     save(&p.dir, &p.key, &v).inspect_err(|e| step("read", "failed", Some(e.clone())))?;
-    step("read", "done", Some(format!("{} rounds", v["rounds"])));
+    step("read", "done", Some(crate::i18n::Msg::plural("tools.botTest.rounds", "{{count}} round", "{{count}} rounds").count(v["rounds"].as_u64().unwrap_or(0)).en()));
     Ok(())
 }
 
@@ -602,7 +618,7 @@ fn start(st: &Shared, ed: &Ed, req: BotTestReq) -> Result<Value, String> {
         Step { id: "play", label: "Bots play quick rounds on a hidden server", state: "waiting", note: String::new(), seconds: None, began: None },
         Step { id: "read", label: "Draw what happened on the map", state: "waiting", note: String::new(), seconds: None, began: None },
     ];
-    claim(Run { map: map.clone(), key, minutes, bots, mode: mode.unwrap_or_default(), state: "running", detail: "Getting ready".into(), fraction: 0.01, steps, error: None, started: now_secs(), began: Some(Instant::now()) })?;
+    claim(Run { map: map.clone(), key, minutes, bots, mode: mode.unwrap_or_default(), state: "running", detail: crate::i18n::Msg::new("studio.testrun.gettingReady", "Getting ready").en(), fraction: 0.01, steps, error: None, started: now_secs(), began: Some(Instant::now()) })?;
     let st = st.clone();
     std::thread::spawn(move || {
         let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| run(st, plan))).unwrap_or_else(|_| Err(crate::i18n::Msg::new("tools.botTest.lonerStrikeHitInternal", "Loner-Strike hit an internal error while bots tried the map. Try again, and copy the diagnostics from Settings if it keeps happening.").en().into()));
@@ -660,12 +676,16 @@ fn status(ed: &Ed) -> Result<Value, String> {
             }
         }
     }
-    Ok(json!({
+    let mut v = json!({
         "map": map, "key": rkey, "result": result, "stale": stale, "run": run,
         "limits": {"minutes": [MINUTES.0, MINUTES.2], "bots": [BOTS.0, BOTS.2]}, "minutes": MINUTES.1, "bots": BOTS.1,
         "busy": if running() { None } else { crate::tools::health::busy_now() },
         "compiler": crate::tools::compile::is_installed(&crate::tools::compile::install_dir()),
-    }))
+    });
+    // the messages' keys (the hot spots' text, the steps' notes, the findings): the result's
+    // cells make this more than the panel's middleware reads (i18n.rs)
+    crate::i18n::annotate(&mut v);
+    Ok(v)
 }
 
 async fn api_status(Extension(ed): Extension<Ed>) -> Response {

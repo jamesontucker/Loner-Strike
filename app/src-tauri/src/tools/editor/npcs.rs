@@ -11,10 +11,10 @@ pub fn issues(doc: &MapDocument) -> Vec<Issue> {
         let empty = |k: &str| e.get(k).map(str::trim).unwrap_or("").is_empty();
         match e.classname() {
             "ls_npc" if empty("name") && empty("targetname") => {
-                out.push(Issue { entity: Some(id.0), ..issue(Level::Warning, "npc-no-name", "An NPC has no name: give it a Label (what players see) or a Name.".into()) });
+                out.push(Issue { entity: Some(id.0), ..issue(Level::Warning, "npc-no-name", crate::i18n::Msg::new("tools.editor.npcs.noName", "An NPC has no name: give it a Label (what players see) or a Name.").en()) });
             }
             "ls_interactable" if empty("model") => {
-                out.push(Issue { entity: Some(id.0), ..issue(Level::Info, "interactable-no-model", "An interactable has no model, so players see nothing to use there. Pick a model, or use a brush (ls_interactable_brush).".into()) });
+                out.push(Issue { entity: Some(id.0), ..issue(Level::Info, "interactable-no-model", crate::i18n::Msg::new("tools.editor.npcs.noModel", "An interactable has no model, so players see nothing to use there. Pick a model, or use a brush (ls_interactable_brush).").en()) });
             }
             _ => {}
         }

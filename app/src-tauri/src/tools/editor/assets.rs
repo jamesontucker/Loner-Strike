@@ -283,15 +283,43 @@ pub fn fatal(kind: &str) -> bool {
     kind == "model" || kind == "sprite"
 }
 
-/// What a missing file does, in words.
+/// Who uses a file, for the messages: the first entity (None: the map's sky) and how many more.
+fn users(n: &Named) -> (Option<String>, usize) {
+    let more = n.users.len().saturating_sub(1);
+    let first = if n.users.first() == Some(&0) { None } else { Some(format!("{} #{}", n.class, n.users[0])) };
+    (first, more)
+}
+
+/// What a missing file does, in words (a message for each kind and who uses it, so a language
+/// says it whole).
 fn missing_text(a: &Asset) -> String {
+    use crate::i18n::Msg;
     let n = &a.named;
     let folder = n.rel.split('/').next().unwrap_or("");
-    match n.kind {
-        "model" | "sprite" => format!("{} isn't on this computer ({}). The server stops loading the map at a missing {} (\"Mod_LoadModel: {} not found\"): find it (Project > Find missing files…), put it beside the project in its {folder}/ folder, or change the entity.", n.rel, who(n), n.kind, n.rel),
-        "sound" => format!("{} isn't on this computer ({}). The map loads, but nothing plays there: find it (Project > Find missing files…) or put it beside the project in its sound/ folder.", n.rel, who(n)),
-        _ => format!("The sky's pictures ({}…) aren't on this computer. The map loads with a black sky: find them (Project > Find missing files…) or pick another sky in Map properties.", n.rel.trim_end_matches(".tga")),
-    }
+    let (who, more) = users(n);
+    let who = who.unwrap_or_default();
+    let m = match (n.kind, more > 0) {
+        ("model", false) => Msg::new("tools.editor.assets.missingModel", "{{file}} isn't on this computer ({{user}}). The server stops loading the map at a missing model (\"Mod_LoadModel: {{file}} not found\"): find it (Project > Find missing files…), put it beside the project in its {{folder}}/ folder, or change the entity."),
+        ("model", true) => Msg::plural("tools.editor.assets.missingModelMore", "{{file}} isn't on this computer ({{user}} and {{count}} more). The server stops loading the map at a missing model (\"Mod_LoadModel: {{file}} not found\"): find it (Project > Find missing files…), put it beside the project in its {{folder}}/ folder, or change the entity.", "{{file}} isn't on this computer ({{user}} and {{count}} more). The server stops loading the map at a missing model (\"Mod_LoadModel: {{file}} not found\"): find it (Project > Find missing files…), put it beside the project in its {{folder}}/ folder, or change the entity.").count(more),
+        ("sprite", false) => Msg::new("tools.editor.assets.missingSprite", "{{file}} isn't on this computer ({{user}}). The server stops loading the map at a missing sprite (\"Mod_LoadModel: {{file}} not found\"): find it (Project > Find missing files…), put it beside the project in its {{folder}}/ folder, or change the entity."),
+        ("sprite", true) => Msg::plural("tools.editor.assets.missingSpriteMore", "{{file}} isn't on this computer ({{user}} and {{count}} more). The server stops loading the map at a missing sprite (\"Mod_LoadModel: {{file}} not found\"): find it (Project > Find missing files…), put it beside the project in its {{folder}}/ folder, or change the entity.", "{{file}} isn't on this computer ({{user}} and {{count}} more). The server stops loading the map at a missing sprite (\"Mod_LoadModel: {{file}} not found\"): find it (Project > Find missing files…), put it beside the project in its {{folder}}/ folder, or change the entity.").count(more),
+        ("sound", false) => Msg::new("tools.editor.assets.missingSound", "{{file}} isn't on this computer ({{user}}). The map loads, but nothing plays there: find it (Project > Find missing files…) or put it beside the project in its sound/ folder."),
+        ("sound", true) => Msg::plural("tools.editor.assets.missingSoundMore", "{{file}} isn't on this computer ({{user}} and {{count}} more). The map loads, but nothing plays there: find it (Project > Find missing files…) or put it beside the project in its sound/ folder.", "{{file}} isn't on this computer ({{user}} and {{count}} more). The map loads, but nothing plays there: find it (Project > Find missing files…) or put it beside the project in its sound/ folder.").count(more),
+        _ => return Msg::new("tools.editor.assets.missingSky", "The sky's pictures ({{file}}…) aren't on this computer. The map loads with a black sky: find them (Project > Find missing files…) or pick another sky in Map properties.").arg("file", n.rel.trim_end_matches(".tga")).en(),
+    };
+    m.arg("file", &n.rel).arg("user", &who).arg("folder", folder).en()
+}
+
+/// "isn't in the game yet" for a file Playtest copies, by who uses it.
+fn not_in_game_text(n: &Named) -> String {
+    use crate::i18n::Msg;
+    let m = match users(n) {
+        (Some(who), 0) => Msg::new("tools.editor.assets.notInGame", "{{file}} ({{user}}) isn't in the game yet; Playtest copies it there.").arg("user", who),
+        (Some(who), more) => Msg::plural("tools.editor.assets.notInGameMore", "{{file}} ({{user}} and {{count}} more) isn't in the game yet; Playtest copies it there.", "{{file}} ({{user}} and {{count}} more) isn't in the game yet; Playtest copies it there.").count(more).arg("user", who),
+        (None, 0) => Msg::new("tools.editor.assets.notInGameSky", "{{file}} (the map's sky) isn't in the game yet; Playtest copies it there."),
+        (None, more) => Msg::plural("tools.editor.assets.notInGameSkyMore", "{{file}} (the map's sky and {{count}} more) isn't in the game yet; Playtest copies it there.", "{{file}} (the map's sky and {{count}} more) isn't in the game yet; Playtest copies it there.").count(more),
+    };
+    m.arg("file", &n.rel).en()
 }
 
 pub fn issues(assets: &[Asset], game_set_up: bool) -> Vec<Issue> {
@@ -300,7 +328,7 @@ pub fn issues(assets: &[Asset], game_set_up: bool) -> Vec<Issue> {
         let entity = a.named.users.first().copied().filter(|u| *u != 0);
         let (level, code, message) = match &a.status {
             Status::Missing if game_set_up => (if fatal(a.named.kind) { Level::Error } else { Level::Warning }, "missing-file", missing_text(a)),
-            Status::Beside(_) | Status::Elsewhere(_) => (Level::Info, "file-not-in-game", format!("{} ({}) isn't in the game yet; Playtest copies it there.", a.named.rel, who(&a.named))),
+            Status::Beside(_) | Status::Elsewhere(_) => (Level::Info, "file-not-in-game", not_in_game_text(&a.named)),
             _ => continue,
         };
         // (the sky: one line for its sides)
@@ -346,9 +374,9 @@ pub fn assets_json(assets: &[Asset], places: &Places, project_dir: Option<&Path>
 fn copy_into(base: &Path, rel: &str, src: &Path) -> Result<bool, String> {
     let rel = clean_rel(rel).ok_or_else(|| crate::i18n::Msg::new("tools.editor.assets.filesNameIsntModel", "That file's name isn't a model, sprite, sound or sky path.").en())?;
     let ext = rel.rsplit_once('.').map(|x| x.1.to_ascii_lowercase()).unwrap_or_default();
-    let md = std::fs::symlink_metadata(src).map_err(|_| format!("{rel} isn't there any more."))?;
+    let md = std::fs::symlink_metadata(src).map_err(|_| crate::i18n::Msg::new("tools.editor.assets.fileGone", "{{file}} isn't there any more.").arg("file", &rel).en())?;
     if !md.file_type().is_file() || md.len() > size_cap(&ext) || !looks_right(src, &ext) {
-        return Err(format!("{rel} isn't a real {ext} file, so it wasn't copied."));
+        return Err(crate::i18n::Msg::new("tools.editor.assets.notRealFile", "{{file}} isn't a real {{ext}} file, so it wasn't copied.").arg("file", &rel).arg("ext", &ext).en());
     }
     let dest = base.join(&rel);
     if std::fs::symlink_metadata(&dest).is_ok() {
@@ -358,7 +386,7 @@ fn copy_into(base: &Path, rel: &str, src: &Path) -> Result<bool, String> {
     std::fs::create_dir_all(parent).map_err(|e| crate::i18n::Msg::new("tools.editor.assets.couldntMake", "Couldn't make {{parent}} ({{reason}}).").arg("parent", &parent.display()).arg("reason", &e).en())?;
     let (real_parent, real_base) = (std::fs::canonicalize(parent).map_err(|e| e.to_string())?, std::fs::canonicalize(base).map_err(|e| e.to_string())?);
     if !real_parent.starts_with(&real_base) {
-        return Err(format!("{} leads outside {}, so {rel} wasn't copied.", parent.display(), base.display()));
+        return Err(crate::i18n::Msg::new("tools.editor.assets.leadsOutside", "{{folder}} leads outside {{base}}, so {{file}} wasn't copied.").arg("folder", parent.display()).arg("base", base.display()).arg("file", &rel).en());
     }
     std::fs::copy(src, &dest).map_err(|e| crate::i18n::Msg::new("extras.couldntCopy", "Couldn't copy {{path}} ({{reason}}).").arg("path", &rel).arg("reason", &e).en())?;
     Ok(true)
@@ -422,6 +450,12 @@ pub fn copy_to_project(assets: &[Asset], places: &Places, project_dir: &Path) ->
 /// What an imported map's entities name that isn't on this computer, in one note (None when
 /// everything is found): said when the map is imported and when it's compiled.
 pub fn missing_note(assets: &[Asset]) -> Option<String> {
+    missing_notes(assets).map(|n| n.join(" "))
+}
+
+/// The same note as its sentences, each a message of its own (a reply's `notes`, translated).
+pub fn missing_notes(assets: &[Asset]) -> Option<Vec<String>> {
+    use crate::i18n::Msg;
     let miss: Vec<&Asset> = assets.iter().filter(|a| a.status == Status::Missing).collect();
     if miss.is_empty() {
         return None;
@@ -429,36 +463,35 @@ pub fn missing_note(assets: &[Asset]) -> Option<String> {
     let fatal_ones: Vec<&str> = miss.iter().filter(|a| fatal(a.named.kind)).map(|a| a.named.rel.as_str()).collect();
     let sounds = miss.iter().filter(|a| a.named.kind == "sound").count();
     let sky = miss.iter().any(|a| a.named.kind == "sky");
-    let mut t = String::new();
+    let mut t = Vec::new();
     if !fatal_ones.is_empty() {
-        t.push_str(&format!(
-            "The server will stop loading this map until these are found: {}{}.",
-            fatal_ones.iter().take(5).copied().collect::<Vec<_>>().join(", "),
-            if fatal_ones.len() > 5 { format!(" and {} more", fatal_ones.len() - 5) } else { String::new() }
-        ));
+        let files = fatal_ones.iter().take(5).copied().collect::<Vec<_>>().join(", ");
+        t.push(if fatal_ones.len() > 5 {
+            Msg::plural("tools.editor.assets.serverStopsMore", "The server will stop loading this map until these are found: {{files}} and {{count}} more.", "The server will stop loading this map until these are found: {{files}} and {{count}} more.").count(fatal_ones.len() - 5).arg("files", files).en()
+        } else {
+            Msg::new("tools.editor.assets.serverStops", "The server will stop loading this map until these are found: {{files}}.").arg("files", files).en()
+        });
     }
     if sounds > 0 {
-        if !t.is_empty() {
-            t.push(' ');
-        }
-        t.push_str(&crate::i18n::Msg::plural("tools.editor.assets.soundsMissing", "{{count}} sound it uses is missing (it won't play).", "{{count}} sounds it uses are missing (they won't play).").count(sounds).en());
+        t.push(Msg::plural("tools.editor.assets.soundsMissing", "{{count}} sound it uses is missing (it won't play).", "{{count}} sounds it uses are missing (they won't play).").count(sounds).en());
     }
     if sky {
-        t.push_str(if t.is_empty() { "Its sky's pictures are missing (the sky will be black)." } else { " Its sky's pictures are missing (black sky)." });
+        t.push(if t.is_empty() { Msg::new("tools.editor.assets.skyMissing", "Its sky's pictures are missing (the sky will be black).").en() } else { Msg::new("tools.editor.assets.skyMissingShort", "Its sky's pictures are missing (black sky).").en() });
     }
-    t.push_str(" Project > Find missing files… looks in a folder you pick.");
+    t.push(Msg::new("tools.editor.assets.findMissingTip", "Project > Find missing files… looks in a folder you pick.").en());
     Some(t)
 }
 
 /// The note for the open document (import, compile).
-pub(super) fn note_for(st: &Shared, s: &Session) -> Option<String> {
+pub(super) fn note_for(st: &Shared, s: &Session) -> Option<Vec<String>> {
     let places = Places::of(st, s);
     places.hl.as_ref()?;
-    missing_note(&locate(named_files(&s.doc), &places))
+    missing_notes(&locate(named_files(&s.doc), &places))
 }
 
-/// The compile's warning for the open map (the compile itself goes on; Playtest checks again).
-pub fn compile_note(st: &Shared) -> Option<String> {
+/// The compile's warning for the open map (the compile itself goes on; Playtest checks again),
+/// its sentences.
+pub fn compile_note(st: &Shared) -> Option<Vec<String>> {
     let g = global();
     let lock = g.lock();
     note_for(st, lock.as_ref()?)
@@ -504,13 +537,13 @@ pub fn find_in(assets: &[Asset], places: &Places, folder: &Path, project_dir: Op
         }
     }
     let msg = match (found.len(), still.len()) {
-        (0, _) => format!("None of the missing files are in {}.", folder.display()),
+        (0, _) => crate::i18n::Msg::new("tools.editor.assets.noneInFolder", "None of the missing files are in {{folder}}.").arg("folder", folder.display()).en(),
         (n, 0) => if places.hl.is_some() {
             crate::i18n::Msg::plural("tools.editor.assets.foundAllIntoGame", "Found the {{count}} missing file and copied it into the game.", "Found all {{count}} missing files and copied them into the game.").count(n).en()
         } else {
             crate::i18n::Msg::plural("tools.editor.assets.foundAllNextToProject", "Found the {{count}} missing file and copied it next to the project.", "Found all {{count}} missing files and copied them next to the project.").count(n).en()
         },
-        (n, m) => format!("Found {n} and copied them; {m} still missing: {}.", still.iter().take(5).cloned().collect::<Vec<_>>().join(", ")),
+        (n, m) => crate::i18n::Msg::new("tools.editor.assets.foundSome", "Found {{found}} and copied them; {{count}} still missing: {{files}}.").arg("found", n).arg("count", m).arg("files", still.iter().take(5).cloned().collect::<Vec<_>>().join(", ")).en(),
     };
     Ok(json!({"found": found.len(), "missing": still, "copied": copied, "message": msg}))
 }
@@ -582,14 +615,12 @@ fn check_playtest(doc: &MapDocument, places: Places) -> Result<ForPlaytest, Stri
             .map(|a| if a.named.kind == "sky" { "the sky's pictures (gfx/env/…)".to_string() } else { format!("{} ({})", a.named.rel, who(&a.named)) })
             .collect();
         let more = missing.len().saturating_sub(list.len());
-        return Err(format!(
-            "Playtest stopped: the server would stop loading this map (\"Mod_LoadModel: … not found\"), because it uses {} that {} on this computer: {}{}. Find {} with Project > Find missing files…, put them beside the project (in its models/ or sprites/ folder), or change those entities.",
-            if missing.len() == 1 { "a file" } else { "files" },
-            if missing.len() == 1 { "isn't" } else { "aren't" },
-            list.join(", "),
-            if more > 0 { format!(" and {more} more") } else { String::new() },
-            if missing.len() == 1 { "it" } else { "them" },
-        ));
+        let m = if more > 0 {
+            crate::i18n::Msg::plural("tools.editor.assets.playtestStoppedMore", "Playtest stopped: the server would stop loading this map (\"Mod_LoadModel: … not found\"), because it uses a file that isn't on this computer: {{files}} and {{more}} more. Find it with Project > Find missing files…, put them beside the project (in its models/ or sprites/ folder), or change those entities.", "Playtest stopped: the server would stop loading this map (\"Mod_LoadModel: … not found\"), because it uses files that aren't on this computer: {{files}} and {{more}} more. Find them with Project > Find missing files…, put them beside the project (in its models/ or sprites/ folder), or change those entities.").arg("more", more)
+        } else {
+            crate::i18n::Msg::plural("tools.editor.assets.playtestStopped", "Playtest stopped: the server would stop loading this map (\"Mod_LoadModel: … not found\"), because it uses a file that isn't on this computer: {{files}}. Find it with Project > Find missing files…, put them beside the project (in its models/ or sprites/ folder), or change those entities.", "Playtest stopped: the server would stop loading this map (\"Mod_LoadModel: … not found\"), because it uses files that aren't on this computer: {{files}}. Find them with Project > Find missing files…, put them beside the project (in its models/ or sprites/ folder), or change those entities.")
+        };
+        return Err(m.count(missing.len()).arg("files", list.join(", ")).en());
     }
     Ok(ForPlaytest { assets, places })
 }

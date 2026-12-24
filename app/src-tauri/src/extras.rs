@@ -408,16 +408,16 @@ pub fn check_rotation(maps: &[String], installed: &BTreeMap<String, String>, mai
     for m in maps {
         let m = m.trim();
         if !valid_map(m) {
-            return Err(format!("\"{}\" isn't a map name.", one_line(m, 40)));
+            return Err(crate::i18n::Msg::new("extras.notMapName", "\"{{name}}\" isn't a map name.").arg("name", one_line(m, 40)).en());
         }
         let Some(name) = installed.get(&m.to_lowercase()) else {
             return Err(format!("{m} isn't installed."));
         };
         if crate::maps::broken(m) {
-            return Err(format!("{m} crashes the game while it loads. Take it out of the list."));
+            return Err(crate::i18n::Msg::new("extras.mapCrashes", "{{map}} crashes the game while it loads. Take it out of the list.").arg("map", m).en());
         }
         if !seen.insert(m.to_lowercase()) {
-            return Err(format!("{m} is in the list twice."));
+            return Err(crate::i18n::Msg::new("extras.mapTwice", "{{map}} is in the list twice.").arg("map", m).en());
         }
         out.push(name.clone());
     }
@@ -603,11 +603,16 @@ fn listing(g: &Game) -> Value {
     // (unread: the page says so instead of showing an empty list, and doesn't offer to save one)
     let (file, main, main_error) = match main_rotation(g) {
         Ok((file, maps)) => (file, maps, None),
-        Err(why) => (cycle_name(&g.dir), vec![], Some(format!("Couldn't read the main rotation from the server's machine ({why})."))),
+        Err(why) => (cycle_name(&g.dir), vec![], Some(crate::i18n::Msg::new("extras.rotationUnreadable", "Couldn't read the main rotation from the server's machine ({{reason}}).").arg("reason", &why))),
     };
+    // (main_error with its key: main_error_key / main_error_args)
+    let mut rotation = json!({"file": file, "main": main, "main_error": null, "modes": lists});
+    if let Some(m) = &main_error {
+        m.put(&mut rotation, "main_error");
+    }
     json!({
         "settings": load(&g.data),
-        "rotation": {"file": file, "main": main, "main_error": main_error, "modes": lists},
+        "rotation": rotation,
         "modes": modes.iter().map(|(id, name)| json!({"id": id, "name": name})).collect::<Vec<_>>(),
         "current_mode": current,
         "plugin": g.dir.join("addons/amxmodx/plugins/gm_extras.amxx").exists(),

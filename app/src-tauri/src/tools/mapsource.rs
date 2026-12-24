@@ -193,46 +193,47 @@ fn readme(name: &str, textures: &[String], missing: &[String], wad_name: &str) -
 /// The source folder of an unpacked community package, checked: one project (plain JSON, within
 /// the limits), at most one texture WAD (only textures), the .map and a text file, nothing else.
 pub fn read_package(src: &Path) -> Result<(MapDocument, Option<(String, Vec<u8>)>), String> {
-    let refuse = |why: &str| Err(crate::i18n::Msg::new("tools.mapsource.thisMapsEditableSourceCant", "This map's editable source can't be used: {{reason}}").arg("reason", &why).en());
+    // (each reason one whole message, so a language says it its own way)
+    let refuse = |m: crate::i18n::Msg| Err(m.en());
     let dir = std::fs::read_dir(src).ok().and_then(|rd| rd.flatten().find(|e| e.file_name().to_string_lossy().eq_ignore_ascii_case("source")).map(|e| e.path()));
-    let Some(dir) = dir else { return refuse("the package has no source folder.") };
+    let Some(dir) = dir else { return refuse(crate::i18n::Msg::new("tools.mapsource.refuse.noSourceFolder", "This map's editable source can't be used: the package has no source folder.")) };
     let (mut project, mut texture) = (None, None);
     for e in std::fs::read_dir(&dir).map_err(|e| e.to_string())?.flatten() {
         let p = e.path();
         let meta = std::fs::symlink_metadata(&p).map_err(|e| e.to_string())?;
         let name = e.file_name().to_string_lossy().to_string();
         if !meta.is_file() {
-            return refuse(&format!("{name} isn't a plain file."));
+            return refuse(crate::i18n::Msg::new("tools.mapsource.refuse.notPlainFile", "This map's editable source can't be used: {{name}} isn't a plain file.").arg("name", &name));
         }
         let low = name.to_ascii_lowercase();
         if low.ends_with(".lsmap") {
             if project.is_some() {
-                return refuse("there's more than one project in it.");
+                return refuse(crate::i18n::Msg::new("tools.mapsource.refuse.twoProjects", "This map's editable source can't be used: there's more than one project in it."));
             }
             if meta.len() > MAX_PROJECT {
-                return refuse("its project is over 64 MB.");
+                return refuse(crate::i18n::Msg::new("tools.mapsource.refuse.projectTooBig", "This map's editable source can't be used: its project is over 64 MB."));
             }
             project = Some(p);
         } else if low.ends_with(".wad") {
             if texture.is_some() {
-                return refuse("there's more than one texture file in it.");
+                return refuse(crate::i18n::Msg::new("tools.mapsource.refuse.twoWads", "This map's editable source can't be used: there's more than one texture file in it."));
             }
             if meta.len() > MAX_SOURCE_WAD {
-                return refuse("its texture file is over 64 MB.");
+                return refuse(crate::i18n::Msg::new("tools.mapsource.refuse.wadTooBig", "This map's editable source can't be used: its texture file is over 64 MB."));
             }
             texture = Some((name, p));
         } else if !(low.ends_with(".map") || low.ends_with(".txt")) {
-            return refuse(&format!("{name} isn't a map source file."));
+            return refuse(crate::i18n::Msg::new("tools.mapsource.refuse.notSourceFile", "This map's editable source can't be used: {{name}} isn't a map source file.").arg("name", &name));
         }
     }
-    let Some(project) = project else { return refuse("it has no project (.lsmap).") };
+    let Some(project) = project else { return refuse(crate::i18n::Msg::new("tools.mapsource.refuse.noProject", "This map's editable source can't be used: it has no project (.lsmap).")) };
     let text = std::fs::read_to_string(&project).map_err(|_| crate::i18n::Msg::new("tools.mapsource.mapsEditableSourceCant", "This map's editable source can't be used: its project isn't text.").en())?;
     // (2.0: a package's background pictures are left out before anything decodes them)
     let mut doc = MapDocument::from_json_no_pictures(&text).map_err(|e| crate::i18n::Msg::new("tools.mapsource.thisMapsEditableSourceCant", "This map's editable source can't be used: {{reason}}").arg("reason", &e).en())?;
     // (nothing from the package may point outside: no FGD path, no WAD folder, no UNC share)
     sanitize(&mut doc);
     if doc.brushes.len() > MAX_BRUSHES || doc.entities.len() > MAX_ENTITIES {
-        return refuse("its project is bigger than any the editor makes.");
+        return refuse(crate::i18n::Msg::new("tools.mapsource.refuse.projectHuge", "This map's editable source can't be used: its project is bigger than any the editor makes."));
     }
     let wad = match texture {
         None => None,
@@ -240,10 +241,10 @@ pub fn read_package(src: &Path) -> Result<(MapDocument, Option<(String, Vec<u8>)
             let bytes = std::fs::read(&p).map_err(|e| e.to_string())?;
             let lumps = wadwrite::read_lumps(&bytes).map_err(|_| crate::i18n::Msg::new("tools.mapsource.mapsEditableSourceCantUsed", "This map's editable source can't be used: its texture file is damaged.").en())?;
             if lumps.iter().any(|l| l.kind != wadwrite::TYPE_MIPTEX) {
-                return refuse("its texture file holds something other than textures.");
+                return refuse(crate::i18n::Msg::new("tools.mapsource.refuse.wadNotTextures", "This map's editable source can't be used: its texture file holds something other than textures."));
             }
             if !safe_file_name(&name) {
-                return refuse("its texture file has an odd name.");
+                return refuse(crate::i18n::Msg::new("tools.mapsource.refuse.wadOddName", "This map's editable source can't be used: its texture file has an odd name."));
             }
             Some((name, bytes))
         }

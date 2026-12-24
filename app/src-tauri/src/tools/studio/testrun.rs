@@ -375,7 +375,7 @@ fn run(st: &Shared, g: Graph) -> Result<Value, String> {
     let mut problems: Vec<Value> = Vec::new();
     let quick = graph::validate(&g);
     if graph::has_errors(&quick) {
-        return Ok(json!({"verdict": "fail", "summary": ["The quick check has errors: fix those first."], "problems": quick, "log": ""}));
+        return Ok(json!({"verdict": "fail", "summary": [Msg::new("studio.testrun.quickCheckErrors", "The quick check has errors: fix those first.").en()], "problems": quick, "log": ""}));
     }
     let (h, game) = prepare(st)?;
     stopped()?;
@@ -401,7 +401,7 @@ fn run(st: &Shared, g: Graph) -> Result<Value, String> {
     let (ok, compiled) = super::run_amxxpc(&install, &scripting, &src, &inc, &built)?;
     if !ok {
         let diags = super::parse_compiler(&compiled, &format!("{plugin}.sma"));
-        return Ok(json!({"verdict": "fail", "summary": ["The compiler said no (Compile shows where)."], "problems": super::diag_problems(&diags, &out), "log": compiled}));
+        return Ok(json!({"verdict": "fail", "summary": [Msg::new("studio.testrun.compilerSaidNo", "The compiler said no (Compile shows where).").en()], "problems": super::diag_problems(&diags, &out), "log": compiled}));
     }
     super::register_mode(&am.join("configs"), &g, &plugin)?;
     // (the debug flag: AMXX's traces name the plugin's lines)
@@ -575,22 +575,42 @@ fn run(st: &Shared, g: Graph) -> Result<Value, String> {
     let per_sec = (per_sec * 100.0).round() / 100.0;
     let mut heaviest: Vec<(&String, &u64)> = ran.iter().collect();
     heaviest.sort_by(|a, b| b.1.cmp(a.1));
-    let mut heavy = Vec::new();
+    // what's heavy, "a; b; c": each part after the first wraps the ones before ({{text}}), so the
+    // whole is one message the panel translates part by part
+    let mut heavy: Option<String> = None;
+    let mut add = |first: Msg, after: Msg| {
+        heavy = Some(match heavy.take() {
+            None => first.en(),
+            Some(t) => after.arg("text", t).en(),
+        });
+    };
     if let (Some(b), Some(m)) = (b, m) {
         if m.0 > b.0 + 25.0 {
-            heavy.push(format!("CPU {:.0}% with the mode against {:.0}% without", m.0, b.0));
+            let (mode, base) = (format!("{:.0}", m.0), format!("{:.0}", b.0));
+            add(
+                Msg::new("studio.testrun.heavyCpu", "CPU {{mode}}% with the mode against {{base}}% without").arg("mode", &mode).arg("base", &base),
+                Msg::new("studio.testrun.heavyCpuAfter", "{{text}}; CPU {{mode}}% with the mode against {{base}}% without").arg("mode", &mode).arg("base", &base),
+            );
         }
         if b.1 > 0.0 && m.1 < b.1 * 0.7 {
-            heavy.push(format!("{:.0} frames a second with the mode against {:.0} without", m.1, b.1));
+            let (mode, base) = (format!("{:.0}", m.1), format!("{:.0}", b.1));
+            add(
+                Msg::new("studio.testrun.heavyFps", "{{mode}} frames a second with the mode against {{base}} without").arg("mode", &mode).arg("base", &base),
+                Msg::new("studio.testrun.heavyFpsAfter", "{{text}}; {{mode}} frames a second with the mode against {{base}} without").arg("mode", &mode).arg("base", &base),
+            );
         }
     }
     if per_sec > HEAVY_RUNS {
-        heavy.push(format!("{per_sec:.0} node runs a second"));
+        let runs = format!("{per_sec:.0}");
+        add(
+            Msg::new("studio.testrun.heavyRuns", "{{runs}} node runs a second").arg("runs", &runs),
+            Msg::new("studio.testrun.heavyRunsAfter", "{{text}}; {{runs}} node runs a second").arg("runs", &runs),
+        );
     }
-    if !heavy.is_empty() {
+    if let Some(heavy) = heavy {
         warn = true;
-        summary.push(Msg::new("studio.testrun.heavyForServer", "Heavy for a server: {{list}}.").arg("list", heavy.join("; ")).en());
-        problems.push(json!({"level": "warning", "node": heaviest.first().map(|(n, _)| n.to_string()), "message": Msg::new("studio.testrun.heavyForServerBusiest", "Heavy for a server: {{list}}. The busiest node is selected.").arg("list", heavy.join("; ")).en()}));
+        summary.push(Msg::new("studio.testrun.heavyForServerOf", "Heavy for a server: {{text}}.").arg("text", &heavy).en());
+        problems.push(json!({"level": "warning", "node": heaviest.first().map(|(n, _)| n.to_string()), "message": Msg::new("studio.testrun.heavyForServerBusiestOf", "Heavy for a server: {{text}}. The busiest node is selected.").arg("text", &heavy).en()}));
     }
     // which nodes ran (information, not a problem)
     let flow: Vec<&super::graph::Node> = g.nodes.iter().filter(|n| graph::registry().get(&n.kind).is_some_and(|d| !d.pure && !d.reroute)).collect();

@@ -168,7 +168,7 @@ pub fn add_to_mode(server_game: &Path, mode: &str, types: &[String]) -> Result<V
         let new: String = old.split_inclusive('\n').enumerate().map(|(i, l)| if Some(i) == at { format!("{line}{}", if l.ends_with("\r\n") { "\r\n" } else if l.ends_with('\n') { "\n" } else { "" }) } else { l.to_string() }).collect();
         (path, new)
     };
-    crate::safety::before("Creature Studio", &format!("Add your creatures to {}'s list on a server", m["name"].as_str().unwrap_or(mode)), &path);
+    crate::safety::before("Creature Studio", &crate::i18n::Msg::new("tools.creaturesend.history.addToModeList", "Add your creatures to {{mode}}'s list on a server").arg("mode", m["name"].as_str().unwrap_or(mode)).en(), &path);
     if let Some(d) = path.parent() {
         std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("browser.couldntSaveWhy", "Couldn't save it ({{reason}}).").arg("reason", &e).en())?;
     }
@@ -184,7 +184,7 @@ pub fn send(local_game: &Path, game: &str, server_game: &Path, add: &[String], r
     let mine = own_types(local_game);
     for n in add {
         if !mine.contains_key(&n.to_ascii_lowercase()) {
-            return Err(format!("{n} isn't one of your creature types."));
+            return Err(crate::i18n::Msg::new("tools.creaturesend.notYours", "{{name}} isn't one of your creature types.").arg("name", n).en());
         }
     }
     let (_, blocks) = cp::split_blocks(&read_ini(server_game));
@@ -226,7 +226,7 @@ fn forbidden() -> Response {
 fn source(st: &Shared) -> Result<std::sync::Arc<crate::game::Game>, Fail> {
     let g = st.local_game().ok_or_else(|| Fail::new(StatusCode::OK, "Set up the game on this computer first."))?;
     if g.remote.is_some() {
-        return Err(Fail::new(StatusCode::OK, "Pick your own game or a server on this computer in Creature Studio first."));
+        return Err(Fail::new(StatusCode::OK, crate::i18n::Msg::new("tools.creaturesend.pickOwn", "Pick your own game or a server on this computer in Creature Studio first.").en()));
     }
     Ok(g)
 }
@@ -270,7 +270,7 @@ async fn api_send(State(st): State<Shared>, h: HeaderMap, Json(r): Json<SendReq>
         blocking(move || {
             let g = source(&st)?;
             if r.servers.is_empty() || (r.types.is_empty() && r.remove.is_empty()) {
-                return Err(Fail::new(StatusCode::OK, "Pick a server and a creature type."));
+                return Err(Fail::new(StatusCode::OK, crate::i18n::Msg::new("tools.creaturesend.pick", "Pick a server and a creature type.").en()));
             }
             let all = targets(&g);
             let mut results: Vec<Value> = Vec::new();
@@ -302,7 +302,7 @@ async fn api_send(State(st): State<Shared>, h: HeaderMap, Json(r): Json<SendReq>
                     o.insert("name".into(), json!(e.name));
                     o.insert("ok".into(), json!(!matches!(uploaded, Some(Err(_)))));
                     if let Some(Err(err)) = &uploaded {
-                        o.insert("error".into(), json!(format!("Saved in its copy here, but the upload failed ({err}). It goes up with the next upload.")));
+                        o.insert("error".into(), json!(crate::i18n::Msg::new("tools.classes.send.uploadFailed", "Saved in its copy here, but the upload failed ({{reason}}). It goes up with the next upload.").arg("reason", err).en()));
                     }
                     o.insert("types".into(), json!(status(&g.dir, &game_dir)));
                 }
@@ -311,12 +311,11 @@ async fn api_send(State(st): State<Shared>, h: HeaderMap, Json(r): Json<SendReq>
             let good = results.iter().filter(|x| x["ok"] == true).count();
             // (only taking types off says so, not "Sent")
             let only_removing = r.types.is_empty();
-            let (done, none) = if only_removing { ("Removed from", "Nothing was removed.") } else { ("Sent to", "Nothing was sent.") };
             let message = match (good, results.len()) {
-                (0, _) => none.to_string(),
+                (0, _) => if only_removing { crate::i18n::Msg::new("tools.studioSend.nothingRemoved", "Nothing was removed.") } else { crate::i18n::Msg::new("tools.studioSend.nothingSent", "Nothing was sent.") }.en(),
                 (n, t) if n == t && only_removing => crate::i18n::Msg::plural("tools.creaturesend.removedFromServers", "Removed from {{count}} server. They use it from their next map.", "Removed from {{count}} servers. They use it from their next map.").count(n).en(),
                 (n, t) if n == t => crate::i18n::Msg::plural("tools.creaturesend.sentToServers", "Sent to {{count}} server. They use it from their next map.", "Sent to {{count}} servers. They use it from their next map.").count(n).en(),
-                (n, t) => format!("{done} {n} of {t} servers."),
+                (n, t) => if only_removing { crate::i18n::Msg::new("tools.studioSend.removedSome", "Removed from {{done}} of {{total}} servers.") } else { crate::i18n::Msg::new("tools.studioSend.sentSome", "Sent to {{done}} of {{total}} servers.") }.arg("done", n).arg("total", t).en(),
             };
             Ok(json!({"ok": good > 0, "message": message, "results": results}))
         })
@@ -343,7 +342,7 @@ async fn api_modes(State(st): State<Shared>, h: HeaderMap, Json(r): Json<ModesRe
             let g = source(&st)?;
             let mine = own_types(&g.dir);
             if r.types.is_empty() || r.types.iter().any(|t| !mine.contains_key(&t.to_ascii_lowercase())) {
-                return Err(Fail::new(StatusCode::OK, "Pick your own creature types."));
+                return Err(Fail::new(StatusCode::OK, crate::i18n::Msg::new("tools.creaturesend.pickOwnTypes", "Pick your own creature types.").en()));
             }
             let all = targets(&g);
             let mut results: Vec<Value> = Vec::new();
@@ -366,13 +365,13 @@ async fn api_modes(State(st): State<Shared>, h: HeaderMap, Json(r): Json<ModesRe
                     crate::servers::mark_changed(&e.id);
                     if e.remote.is_some() {
                         if let Err(err) = crate::servers::sync(e, false) {
-                            error = Some(format!("Saved in its copy here, but the upload failed ({err}). It goes up with the next upload."));
+                            error = Some(crate::i18n::Msg::new("tools.classes.send.uploadFailed", "Saved in its copy here, but the upload failed ({{reason}}). It goes up with the next upload.").arg("reason", err).en());
                         }
                     }
                 }
                 results.push(json!({"id": e.id, "name": e.name, "ok": error.is_none(), "error": error, "added": added, "limits": limiting_modes(&game_dir)}));
             }
-            let message = if added_any == 0 { "They're in those lists already.".to_string() } else { "Added. The modes load them from the next map.".to_string() };
+            let message = if added_any == 0 { crate::i18n::Msg::new("tools.creaturesend.alreadyListed", "They're in those lists already.") } else { crate::i18n::Msg::new("tools.creaturesend.addedToLists", "Added. The modes load them from the next map.") }.en();
             Ok(json!({"ok": results.iter().any(|x| x["ok"] == true), "message": message, "results": results}))
         })
         .await,
