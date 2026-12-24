@@ -1071,7 +1071,7 @@ impl WordWhy {
         use crate::i18n::Msg;
         let m = match self {
             WordWhy::Lang(l) => Msg::new("tools.botchat.word.langOf", "{{hobby}}: Bots don't type in \"{{lang}}\".").arg("lang", l),
-            WordWhy::Id => Msg::new("tools.botchat.word.idOf", "{{hobby}}: \"{{hobby}}\" isn't a hobby id."),
+            WordWhy::Id => Msg::new("tools.botchat.check.notHobbyId", "\"{{hobby}}\" isn't a hobby id."),
             WordWhy::Control => Msg::new("tools.botchat.word.controlOf", "{{hobby}}: no line breaks or other control characters."),
             WordWhy::Chars => Msg::new("tools.botchat.word.charsOf", "{{hobby}}: no | { } or >."),
             WordWhy::Plain => Msg::new("tools.botchat.word.plainOf", "{{hobby}}: English is plain letters only (no accents or other alphabets)."),

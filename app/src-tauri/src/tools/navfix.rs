@@ -401,9 +401,14 @@ static ATTR_WORDS: [(u8, crate::i18n::Msg); 4] = [
 fn with_flags(m: crate::i18n::Msg, bits: u8) -> (String, Value) {
     let words: Vec<&(u8, crate::i18n::Msg)> = ATTR_WORDS.iter().filter(|(b, _)| bits & b != 0).collect();
     let (en, mut v) = said(m.arg("what", words.iter().map(|(_, w)| w.en()).collect::<Vec<_>>().join(", ")));
-    if let (Some(a), [(_, w)]) = (v.get_mut("x_args").and_then(Value::as_object_mut), words.as_slice()) {
-        a.insert("what_key".into(), w.error_json()["error_key"].clone());
-        a.insert("what_args".into(), json!({}));
+    if let Some(a) = v.get_mut("x_args").and_then(Value::as_object_mut) {
+        if let [(_, w)] = words.as_slice() {
+            a.insert("what_key".into(), w.error_json()["error_key"].clone());
+            a.insert("what_args".into(), json!({}));
+        } else if words.len() > 1 {
+            // several flags: each word translated, joined the panel's way (serverText's <name>_list)
+            a.insert("what_list".into(), Value::Array(words.iter().map(|(_, w)| json!({"text": w.en(), "key": w.error_json()["error_key"], "args": {}})).collect()));
+        }
     }
     (en, v)
 }
