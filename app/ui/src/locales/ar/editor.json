@@ -398,7 +398,19 @@
     "compilingName": "جارٍ تجميع {{name}}",
     "joining": "جارٍ الانضمام…",
     "noGameTitle": "التجميع يحتاج إلى اللعبة",
-    "noGameNeed": "مجمّع الخرائط يبني بخامات اللعبة نفسها، و«تجربة اللعب» تفتح خريطتك في اللعبة، لذا يحتاج كلاهما إلى Counter-Strike 1.6 أو Condition Zero على هذا الكمبيوتر. يمكنك في الأثناء مواصلة بناء خريطتك وحفظها."
+    "noGameNeed": "مجمّع الخرائط يبني بخامات اللعبة نفسها، و«تجربة اللعب» تفتح خريطتك في اللعبة، لذا يحتاج كلاهما إلى Counter-Strike 1.6 أو Condition Zero على هذا الكمبيوتر. يمكنك في الأثناء مواصلة بناء خريطتك وحفظها.",
+    "problemCount_zero": "لا مشكلات",
+    "problemCount_one": "مشكلة واحدة",
+    "problemCount_two": "مشكلتان",
+    "problemCount_few": "{{count}} مشكلات",
+    "problemCount_many": "{{count}} مشكلة",
+    "problemCount_other": "{{count}} مشكلة",
+    "warningCount_zero": "لا تحذيرات",
+    "warningCount_one": "تحذير واحد",
+    "warningCount_two": "تحذيران",
+    "warningCount_few": "{{count}} تحذيرات",
+    "warningCount_many": "{{count}} تحذيرًا",
+    "warningCount_other": "{{count}} تحذير"
   },
   "componentPanel": {
     "searchComponents": "البحث في المكوّنات",
@@ -1149,7 +1161,14 @@
       "path": "مسار",
       "area": "منطقة",
       "spot": "موضع"
-    }
+    },
+    "needsTag_zero": "يحتاج إلى {{count}}",
+    "needsTag_one": "يحتاج إلى {{count}}",
+    "needsTag_two": "يحتاج إلى {{count}}",
+    "needsTag_few": "يحتاج إلى {{count}}",
+    "needsTag_many": "يحتاج إلى {{count}}",
+    "needsTag_other": "يحتاج إلى {{count}}",
+    "readyTag": "جاهز"
   },
   "layout": {
     "whatTheColorsMean": "معنى الألوان",
