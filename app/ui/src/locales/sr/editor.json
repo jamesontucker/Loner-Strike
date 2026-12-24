@@ -365,7 +365,13 @@
     "compilingName": "Kompajliranje: {{name}}",
     "joining": "Ulazak…",
     "noGameTitle": "Za kompajliranje treba igra",
-    "noGameNeed": "Kompajler mapa koristi teksture same igre, a Probna igra otvara tvoju mapu u igri, pa za oboje treba Counter-Strike 1.6 ili Condition Zero na ovom računaru. U međuvremenu možeš da praviš i čuvaš mapu."
+    "noGameNeed": "Kompajler mapa koristi teksture same igre, a Probna igra otvara tvoju mapu u igri, pa za oboje treba Counter-Strike 1.6 ili Condition Zero na ovom računaru. U međuvremenu možeš da praviš i čuvaš mapu.",
+    "problemCount_one": "{{count}} problem",
+    "problemCount_few": "{{count}} problema",
+    "problemCount_other": "{{count}} problema",
+    "warningCount_one": "{{count}} upozorenje",
+    "warningCount_few": "{{count}} upozorenja",
+    "warningCount_other": "{{count}} upozorenja"
   },
   "componentPanel": {
     "searchComponents": "Pretraži komponente",
@@ -1041,7 +1047,11 @@
       "path": "Putanja",
       "area": "Oblast",
       "spot": "Mesto"
-    }
+    },
+    "needsTag_one": "treba još {{count}}",
+    "needsTag_few": "treba još {{count}}",
+    "needsTag_other": "treba još {{count}}",
+    "readyTag": "spremno"
   },
   "layout": {
     "whatTheColorsMean": "Šta znače boje",
