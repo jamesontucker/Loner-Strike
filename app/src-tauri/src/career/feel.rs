@@ -403,7 +403,7 @@ pub fn contracts(c: &Career, n: &Night, count: usize) -> Vec<Contract> {
                     push(mk("pistol", 2, "", String::new(), both_pistols(), both_pistols_won(), "morale", five_morale(), &note.key, Msg::new("career.feel.why.lostPistol", "You lost a pistol round and the two after it last time.")));
                 }
                 "coach.tryForce" => {
-                    push(mk("pistol", 2, "", String::new(), both_pistols(), both_pistols_won(), "morale", five_morale(), &note.key, Msg::plural("career.feel.why.forceBuys", "{{count}} force buys didn't pay last time.", "{{count}} force buys didn't pay last time.").count(num("count"))));
+                    push(mk("pistol", 2, "", String::new(), both_pistols(), both_pistols_won(), "morale", five_morale(), &note.key, Msg::plural("career.feel.why.forceBuys", "{{count}} force buy didn't pay last time.", "{{count}} force buys didn't pay last time.").count(num("count"))));
                 }
                 "coach.keepSide" => {
                     if s("side").contains("CT") {
@@ -691,7 +691,7 @@ fn person_contracts(c: &Career, n: &Night, per: usize, out: &mut Vec<Contract>) 
                 _ => (scale(2), p("career.feel.goal.defusesBombs", "{{name}} defuses {{count}} bomb", "{{name}} defuses {{count}} bombs", scale(2)), p("career.feel.goal.defusedBombs", "{{name}} defused {{count}} bomb", "{{name}} defused {{count}} bombs", scale(2))),
             };
             let reward = Msg::new("career.feel.reward.playerMorale", "{{name}} +morale").arg("name", &short);
-            let why = Msg::new("career.feel.why.friendContract", "Tonight's contract for a friend in the five.");
+            let why = Msg::new("career.feel.why.friendContract", "Tonight's contract for a friend in your starting five.");
             let words = json!({"text": words_of(&text), "done": words_of(&done), "rewardText": words_of(&reward), "why": words_of(&why)});
             out.push(Contract { kind, target: t, who: id.clone(), who_name: name.clone(), text: text.en(), done: done.en(), reward: "morale", reward_text: reward.en(), from: "coop".into(), why: why.en(), after: String::new(), words });
             given += 1;

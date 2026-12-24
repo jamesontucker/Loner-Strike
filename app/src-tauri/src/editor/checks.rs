@@ -522,7 +522,7 @@ fn effects(doc: &MapDocument, out: &mut Vec<Issue>) {
                     if let Some(n) = val(e, k) {
                         if !named.contains(n.as_str()) {
                             warn(Level::Warning, "beam-end-missing", if k == "LightningStart" {
-                                crate::i18n::Msg::new("editor.checks.beamStartMissing", "{{classname}}'s start \"{{name}}\" names nothing, so the beam has no end there.").arg("classname", cls).arg("name", &n).en()
+                                crate::i18n::Msg::new("editor.checks.beamStartMissing", "{{classname}}'s start \"{{name}}\" names nothing, so the beam has no start there.").arg("classname", cls).arg("name", &n).en()
                             } else {
                                 crate::i18n::Msg::new("editor.checks.beamEndMissing", "{{classname}}'s end \"{{name}}\" names nothing, so the beam has no end there.").arg("classname", cls).arg("name", &n).en()
                             });

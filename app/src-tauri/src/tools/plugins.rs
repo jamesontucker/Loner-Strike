@@ -332,7 +332,7 @@ pub fn reset(g: &Game, f: Folder, name: &str) -> Result<Value, String> {
             crate::i18n::Msg::new("tools.plugins.resetRebuilt", "{{name}} is back to Loner-Strike's version, and {{plugin}}.amxx was rebuilt from it. It loads with the next map.").arg("name", name).arg("plugin", stem(name)).en()
         }
         Ok(_) => crate::i18n::Msg::new("tools.plugins.resetNotCompiled", "{{name}} is back to Loner-Strike's version, but it didn't compile here, so the plugin in your game wasn't rebuilt. Repair on the Mods page builds it.").arg("name", name).en(),
-        Err(e) => crate::i18n::Msg::new("tools.plugins.resetNotRebuilt", "{{name}} is back to Loner-Strike's version. The plugin in your game wasn't rebuilt ({{reason}}) Repair on the Mods page builds it.").arg("name", name).arg("reason", &e).en(),
+        Err(e) => crate::i18n::Msg::new("tools.plugins.resetNotRebuilt", "{{name}} is back to Loner-Strike's version. The plugin in your game wasn't rebuilt ({{reason}}). Repair on the Mods page builds it.").arg("name", name).arg("reason", &e).en(),
     };
     Ok(json!({"ok": true, "message": message}))
 }

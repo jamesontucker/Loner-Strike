@@ -278,8 +278,8 @@ pub fn timings(doc: &MapDocument, map: &str, g: Option<&WalkGraph>, at: Option<[
     if g.nodes.is_empty() {
         return base(crate::i18n::Msg::new("tools.editor.insights.noRoomyFloor", "There's no floor a player fits on yet: floors need 72 units of headroom (36 to crouch).").en());
     }
-    let (t, t_off) = spawns(doc, g, &["info_player_start"]);
-    let (ct, ct_off) = spawns(doc, g, &["info_player_deathmatch", "info_vip_start"]);
+    let (t, t_off) = spawns(doc, g, &["info_player_deathmatch"]);
+    let (ct, ct_off) = spawns(doc, g, &["info_player_start", "info_vip_start"]);
     let mut notes: Vec<String> = Vec::new();
     if t_off + ct_off > 0 {
         notes.push(crate::i18n::Msg::plural("tools.editor.insights.spawnsOffFloor", "{{count}} spawn point isn't on a floor a player fits on, so it isn't timed.", "{{count}} spawn points aren't on a floor a player fits on, so they aren't timed.").count(t_off + ct_off).en());
@@ -290,13 +290,13 @@ pub fn timings(doc: &MapDocument, map: &str, g: Option<&WalkGraph>, at: Option<[
     match scheme {
         Scheme::Teams => {
             if t.is_empty() && ct.is_empty() {
-                return base(crate::i18n::Msg::new("tools.editor.insights.addSpawns", "Add spawn points to time routes: a Terrorist spawn (info_player_start) and a CT spawn (info_player_deathmatch).").en());
+                return base(crate::i18n::Msg::new("tools.editor.insights.addSpawns", "Add spawn points to time routes: a Terrorist spawn (info_player_deathmatch) and a CT spawn (info_player_start).").en());
             }
             if t.is_empty() {
-                notes.push(crate::i18n::Msg::new("tools.editor.insights.noTSpawn", "There's no Terrorist spawn (info_player_start) on a floor yet, so only CT times show.").en());
+                notes.push(crate::i18n::Msg::new("tools.editor.insights.noTSpawn", "There's no Terrorist spawn (info_player_deathmatch) on a floor yet, so only CT times show.").en());
             }
             if ct.is_empty() {
-                notes.push(crate::i18n::Msg::new("tools.editor.insights.noCtSpawn", "There's no CT spawn (info_player_deathmatch) on a floor yet, so only Terrorist times show.").en());
+                notes.push(crate::i18n::Msg::new("tools.editor.insights.noCtSpawn", "There's no CT spawn (info_player_start) on a floor yet, so only Terrorist times show.").en());
             }
             sides.push(Side { id: "t", label: crate::i18n::Msg::new("tools.editor.insights.side.t", "Terrorists"), from_words: "the Terrorist spawns", starts: t.clone(), off: t_off, rifle: Some(("AK-47", AK47_SPEED)) });
             sides.push(Side { id: "ct", label: crate::i18n::Msg::new("tools.editor.insights.side.ct", "CTs"), from_words: "the CT spawns", starts: ct.clone(), off: ct_off, rifle: Some(("M4A1", M4A1_SPEED)) });
@@ -332,7 +332,7 @@ pub fn timings(doc: &MapDocument, map: &str, g: Option<&WalkGraph>, at: Option<[
             }
             if starts.is_empty() {
                 return base(if scheme == Scheme::Builder {
-                    Msg::new("tools.editor.insights.addZombieSpawn", "Add a zombie (Terrorist) spawn, info_player_start to time the route.").en()
+                    Msg::new("tools.editor.insights.addZombieSpawn", "Add a zombie (Terrorist) spawn, info_player_deathmatch, to time the route.").en()
                 } else {
                     Msg::new("tools.editor.insights.addSpawnsRoute", "Add spawn points to time the route.").en()
                 });
@@ -369,7 +369,7 @@ pub fn timings(doc: &MapDocument, map: &str, g: Option<&WalkGraph>, at: Option<[
                 }
                 Scheme::Builder => {
                     if ct.is_empty() {
-                        far(Msg::new("tools.editor.insights.noBuilderSpawn", "There's no builders' spawn (CT, info_player_deathmatch), so this is the farthest point zombies can walk to.").en().as_str())
+                        far(Msg::new("tools.editor.insights.noBuilderSpawn", "There's no builders' spawn (CT, info_player_start), so this is the farthest point zombies can walk to.").en().as_str())
                     } else {
                         let p = g.nodes[ct[0]];
                         Some(Target { id: "builders".into(), label: Msg::new("tools.editor.insights.buildersArea", "The builders' area (CT spawns)").en(), kind: "builders", at: [p.x, p.y, p.z], nodes: ct.clone(), from: vec!["start"], note: None })
@@ -566,9 +566,9 @@ mod tests {
         // the hall's north wall, with a 256-wide doorway at x 1400..1656 into the room
         add(&mut d, [0.0, 256.0, 0.0], [1400.0, 272.0, 256.0]);
         add(&mut d, [1656.0, 256.0, 0.0], [3072.0, 272.0, 256.0]);
-        point(&mut d, "info_player_start", [100.0, 128.0, 36.0]);
-        point(&mut d, "info_player_start", [100.0, 200.0, 36.0]);
-        point(&mut d, "info_player_deathmatch", [2600.0, 128.0, 36.0]);
+        point(&mut d, "info_player_deathmatch", [100.0, 128.0, 36.0]);
+        point(&mut d, "info_player_deathmatch", [100.0, 200.0, 36.0]);
+        point(&mut d, "info_player_start", [2600.0, 128.0, 36.0]);
         zone(&mut d, "func_bomb_target", [2900.0, 0.0, 0.0], [3072.0, 256.0, 128.0]);
         zone(&mut d, "func_bomb_target", [1300.0, 800.0, 0.0], [1700.0, 1024.0, 128.0]);
         d

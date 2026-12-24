@@ -133,6 +133,8 @@ struct Template {
     letters: usize,
     re: Regex,
     names: Vec<String>,
+    /// a plural's one form without {{count}} ("Saved: {{names}} is a named bot now"): count 1
+    one: bool,
 }
 
 fn templates() -> &'static [Template] {
@@ -171,10 +173,11 @@ fn templates() -> &'static [Template] {
                 pat += &regex::escape(lit);
                 pat += "$";
                 let letters = ph.replace_all(&en, "").chars().filter(|c| c.is_alphabetic()).count();
+                let one = key.ends_with("_one") && !names.iter().any(|n| n == "count");
                 // a plural message's forms (key_one, key_other) are one key to the panel
                 let key = plural.replace(&key, "").into_owned();
                 // a template that's mostly placeholders would match anything
-                (letters >= 8).then(|| Regex::new(&pat).ok().map(|re| Template { key, hint, letters, re, names })).flatten()
+                (letters >= 8).then(|| Regex::new(&pat).ok().map(|re| Template { key, hint, letters, re, names, one })).flatten()
             })
             .collect();
         out.sort_by(|a, b| b.letters.cmp(&a.letters));
@@ -258,6 +261,9 @@ fn recognize(text: &str) -> Option<(&'static str, Value)> {
                 }
             }
         }
+    }
+    if t.one {
+        args.entry("count").or_insert(json!(1));
     }
     if let Some(k) = args.get("what").and_then(|w| w.as_str()).and_then(|w| words().get(w)) {
         let k = k.clone();
@@ -393,6 +399,11 @@ mod tests {
         assert_eq!(v["error_key"], "t.copied");
         assert_eq!(v["error_args"]["count"], 3);
         // from English text: the base key (the forms are key_one / key_other), count a number
+        // a one form without {{count}} still tells the panel the count
+        let mut r = json!({"message": "Saved: Vex is a named bot now, exactly as you last played them. The game knows now."});
+        assert!(annotate(&mut r));
+        assert_eq!(r["message_key"], "tools.people.played.keepLive");
+        assert_eq!(r["message_args"]["count"], 1);
         for (n, text) in [(1, "Copied 1 file into cstrike."), (4, "Copied 4 files into cstrike.")] {
             let mut r = json!({"message": text});
             assert!(annotate(&mut r));

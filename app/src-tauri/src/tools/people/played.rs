@@ -737,16 +737,19 @@ async fn api_bulk(State(st): State<Shared>, h: HeaderMap, Json(r): Json<BulkReq>
         let live = wrote.contains(&"people") && reload(&g);
         use crate::i18n::Msg;
         let message = match (action.as_str(), live) {
-            ("keep", true) => Msg::new("tools.people.played.keepLive", "Saved: {{names}} named bots now, exactly as you last played them. The game knows now."),
-            ("keep", false) => Msg::new("tools.people.played.keepNext", "Saved: {{names}} named bots now, exactly as you last played them. Used from the next game."),
-            ("reset", true) => Msg::new("tools.people.played.resetLive", "Saved: {{names}} back as you last played them. The game knows now."),
-            ("reset", false) => Msg::new("tools.people.played.resetNext", "Saved: {{names}} back as you last played them. Used from the next game."),
-            (_, true) => Msg::new("tools.people.played.unnameLive", "Saved: {{names}} not named bots any more: the game works them out from their names again. The game knows now."),
-            (_, false) => Msg::new("tools.people.played.unnameNext", "Saved: {{names}} not named bots any more: the game works them out from their names again. Used from the next game."),
+            ("keep", true) => Msg::plural("tools.people.played.keepLive", "Saved: {{names}} is a named bot now, exactly as you last played them. The game knows now.", "Saved: {{names}} are named bots now, exactly as you last played them. The game knows now."),
+            ("keep", false) => Msg::plural("tools.people.played.keepNext", "Saved: {{names}} is a named bot now, exactly as you last played them. Used from the next game.", "Saved: {{names}} are named bots now, exactly as you last played them. Used from the next game."),
+            ("reset", true) => Msg::plural("tools.people.played.resetLive", "Saved: {{names}} is back as you last played them. The game knows now.", "Saved: {{names}} are back as you last played them. The game knows now."),
+            ("reset", false) => Msg::plural("tools.people.played.resetNext", "Saved: {{names}} is back as you last played them. Used from the next game.", "Saved: {{names}} are back as you last played them. Used from the next game."),
+            (_, true) => Msg::plural("tools.people.played.unnameLive", "Saved: {{names}} isn't a named bot any more: the game works them out from their name again. The game knows now.", "Saved: {{names}} aren't named bots any more: the game works them out from their names again. The game knows now."),
+            (_, false) => Msg::plural("tools.people.played.unnameNext", "Saved: {{names}} isn't a named bot any more: the game works them out from their name again. Used from the next game.", "Saved: {{names}} aren't named bots any more: the game works them out from their names again. Used from the next game."),
         }
-        .arg("names", done.join(", "))
-        .en();
-        Ok(super::keyed(json!({"ok": true, "message": message, "done": done, "skipped": skipped, "live": live, "status": status(&f)?}), "message"))
+        .count(done.len())
+        .arg("names", done.join(", "));
+        // put, not annotate: the one-bot form has no {{count}} for annotate to find
+        let mut v = json!({"ok": true, "done": done, "skipped": skipped, "live": live, "status": status(&f)?});
+        message.put(&mut v, "message");
+        Ok(v)
     })
     .await
 }

@@ -1080,7 +1080,7 @@ pub fn check(n: &Nav, spawns: &[[f32; 3]], ladders: &[LadderEnds], ground: Optio
         let text = if g.len() == 1 {
             nested(Msg::new("tools.navfix.trapOne", "Bots that get to {{text}} can't walk back out").arg("text", &wen), &w)
         } else {
-            nested(Msg::plural("tools.navfix.trap", "Bots that get to this {{count}} area can't walk back out: {{text}}", "Bots that get to these {{count}} areas can't walk back out: {{text}}").count(g.len()).arg("text", &wen), &w)
+            nested(Msg::plural("tools.navfix.trap", "Bots that get to this area can't walk back out: {{text}}", "Bots that get to these {{count}} areas can't walk back out: {{text}}").count(g.len()).arg("text", &wen), &w)
         };
         let hint = Msg::new("tools.navfix.trapHint", "Bots only get there by dropping down (a one-way link, or falling off an edge). Fine for a pit you really can't climb out of; otherwise link them back to where they lead.");
         problems.push(problem("trap", text, hint, ids(n, &g), mid(n, &g), None));
@@ -1090,7 +1090,7 @@ pub fn check(n: &Nav, spawns: &[[f32; 3]], ladders: &[LadderEnds], ground: Optio
         let text = if g.len() == 1 {
             nested(Msg::new("tools.navfix.fallsOne", "Bots only get to {{text}} by falling in").arg("text", &wen), &w)
         } else {
-            nested(Msg::plural("tools.navfix.falls", "Bots only get to this {{count}} area by falling in: {{text}}", "Bots only get to these {{count}} areas by falling in: {{text}}").count(g.len()).arg("text", &wen), &w)
+            nested(Msg::plural("tools.navfix.falls", "Bots only get to this area by falling in: {{text}}", "Bots only get to these {{count}} areas by falling in: {{text}}").count(g.len()).arg("text", &wen), &w)
         };
         // the link bots would need: from an area they plan to reach to where they fall or walk in
         let way_in = (0..count).filter(|&i| planned[i]).find_map(|i| loose[i].iter().find(|(j, _)| g.contains(j)).map(|&(j, drop)| (i, j, drop)));
@@ -1114,7 +1114,7 @@ pub fn check(n: &Nav, spawns: &[[f32; 3]], ladders: &[LadderEnds], ground: Optio
                 problems.push(problem(
                     "self",
                     said(Msg::new("tools.navfix.linksToItself", "Area {{id}} links to itself").arg("id", a.id)),
-                    Msg::new("tools.navfix.linksToItselfHint", "Harmless, but it makes the bots' paths odd. Remove it."),
+                    Msg::new("tools.navfix.linksToItselfHint", "Harmless, but it makes the bots' paths odd. Remove the link."),
                     vec![a.id],
                     a.center(),
                     Some((Msg::new("tools.navfix.fix.removeLink", "Remove the link"), json!({"op": "unlink", "a": a.id, "b": a.id, "both": false}))),

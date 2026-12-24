@@ -544,9 +544,9 @@ impl Pack {
                     (0, 0) => return t.from.clone(),
                     (1, 0) => crate::i18n::Msg::new("tools.creaturepack.withModel", "{{name}} (with its model)"),
                     (0, 1) => crate::i18n::Msg::new("tools.creaturepack.withSound", "{{name}} (with its sound)"),
-                    (0, n) => crate::i18n::Msg::plural("tools.creaturepack.withSounds", "{{name}} (with its {{count}} sound)", "{{name}} (with its {{count}} sounds)").count(n),
+                    (0, n) => crate::i18n::Msg::plural("tools.creaturepack.withSounds", "{{name}} (with its sound)", "{{name}} (with its {{count}} sounds)").count(n),
                     (1, n) => crate::i18n::Msg::plural("tools.creaturepack.withModelSounds", "{{name}} (with its model and {{count}} sound)", "{{name}} (with its model and {{count}} sounds)").count(n),
-                    (a, 0) => crate::i18n::Msg::plural("tools.creaturepack.withModels", "{{name}} (with its {{count}} model)", "{{name}} (with its {{count}} models)").count(a),
+                    (a, 0) => crate::i18n::Msg::plural("tools.creaturepack.withModels", "{{name}} (with its model)", "{{name}} (with its {{count}} models)").count(a),
                     (a, n) => crate::i18n::Msg::plural("tools.creaturepack.withModelsSounds", "{{name}} (with its {{models}} models and {{count}} sound)", "{{name}} (with its {{models}} models and {{count}} sounds)").count(n).arg("models", a),
                 };
                 with.arg("name", &t.from).en()

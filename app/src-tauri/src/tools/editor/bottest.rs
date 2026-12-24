@@ -892,7 +892,7 @@ mod tests {
         let started = Instant::now();
         let graph = crate::editor::walk::WalkGraph::build(&doc).unwrap();
         let flood_ms = started.elapsed().as_millis();
-        let ct_spawn = doc.entities.values().find(|e| e.classname() == "info_player_deathmatch").and_then(|e| e.origin()).map(|o| [o.x as f32, o.y as f32, o.z as f32 - 36.0]).unwrap();
+        let ct_spawn = doc.entities.values().find(|e| e.classname() == "info_player_start").and_then(|e| e.origin()).map(|o| [o.x as f32, o.y as f32, o.z as f32 - 36.0]).unwrap();
         let tm = super::super::insights::timings(&doc, &name, graph.as_ref(), Some(ct_spawn));
         std::fs::write(out.join("timings.json"), serde_json::to_vec_pretty(&tm).unwrap()).unwrap();
         println!("TIMINGS flood {flood_ms} ms, {} places, grid {}", tm["places"], tm["grid"]);
