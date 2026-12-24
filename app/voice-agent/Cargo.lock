@@ -384,6 +384,7 @@ version = "1.0.0"
 dependencies = [
  "alsa",
  "cpal",
+ "libc",
  "opus",
  "regex",
  "whisper-rs",

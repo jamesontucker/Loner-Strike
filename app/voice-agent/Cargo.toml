@@ -22,9 +22,10 @@ regex = "1"
 # Whisper on the graphics card (the ls-voice-vk build, scripts/build-voice-vk.ps1): LunarG's Vulkan SDK
 # to build; the card's driver gives the loader where it runs
 vulkan = ["whisper-rs/vulkan"]
-# the microphone on a Linux desktop: cpal through ALSA (libasound.so.2; PipeWire and PulseAudio desktops
-# and SteamOS reach their sound server through ALSA's "default"), and ALSA's own device list
-mic = ["dep:cpal", "dep:alsa"]
+# the microphone on a Linux desktop (mic.rs's linux module): the sound server's (PipeWire or PulseAudio)
+# through libpulse-simple, loaded when needed (libc's dlopen), else a sound card through cpal and ALSA
+# (libasound.so.2, linked) and ALSA's own device list
+mic = ["dep:cpal", "dep:alsa", "dep:libc"]
 
 [target.'cfg(any(windows, target_os = "macos"))'.dependencies]
 cpal = "0.15"
@@ -32,6 +33,7 @@ cpal = "0.15"
 [target.'cfg(target_os = "linux")'.dependencies]
 cpal = { version = "0.15", optional = true }
 alsa = { version = "0.9", optional = true }
+libc = { version = "0.2", optional = true }
 
 [profile.release]
 opt-level = 3

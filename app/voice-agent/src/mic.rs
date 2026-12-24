@@ -100,7 +100,8 @@ fn end_with_stdin() {
 /// Sound from somewhere, a piece at a time, mono at its own rate.
 enum Input {
     #[cfg(any(windows, target_os = "macos", feature = "mic"))]
-    Mic { _stream: cpal::Stream, rx: mpsc::Receiver<Vec<f32>> },
+    /// (no stream on Linux through the sound server: its reader thread feeds `rx`)
+    Mic { _stream: Option<cpal::Stream>, rx: mpsc::Receiver<Vec<f32>> },
     Wav { samples: Vec<f32>, at: usize, started: Instant },
 }
 
@@ -133,9 +134,20 @@ impl Input {
 fn open_mic(name: &str) -> Result<(Input, u32, String), String> {
     use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
     let host = cpal::default_host();
-    // (Linux: the list's names are the sound server's or ALSA's, each opened its own way: linux::pick)
+    // (Linux: the sound server's microphones through it, the sound cards' through ALSA: linux::choose)
     #[cfg(target_os = "linux")]
-    let (device, label) = linux::pick(&host, name);
+    let (device, label) = {
+        let c = linux::choose(name);
+        if let Some(source) = &c.pulse {
+            match linux::pulse::open(source.as_deref()) {
+                Ok(rx) => return Ok((Input::Mic { _stream: None, rx }, linux::pulse::RATE, c.label.unwrap_or_else(|| "microphone".into()))),
+                // (one of the server's microphones, picked by name: said, not swapped for another)
+                Err(e) if source.is_some() => return Err(format!("the microphone can't be opened ({e})")),
+                Err(e) => eprintln!("ls-voice: no sound server ({e}): ALSA's default"),
+            }
+        }
+        (c.alsa.and_then(|n| host.input_devices().ok().and_then(|mut l| l.find(|d| d.name().is_ok_and(|x| x == n)))), c.label)
+    };
     #[cfg(not(target_os = "linux"))]
     let (device, label) = if name.is_empty() {
         (None, None)
@@ -185,7 +197,7 @@ fn open_mic(name: &str) -> Result<(Input, u32, String), String> {
     }
     .map_err(|e| format!("the microphone can't be opened ({e}){}", open_hint()))?;
     stream.play().map_err(|e| format!("the microphone can't be started ({e})"))?;
-    Ok((Input::Mic { _stream: stream, rx }, rate, dev_name))
+    Ok((Input::Mic { _stream: Some(stream), rx }, rate, dev_name))
 }
 
 #[cfg(not(any(windows, target_os = "macos", feature = "mic")))]
@@ -422,12 +434,12 @@ pub fn run(v: &[String]) {
     }
 }
 
-/// The microphone on a Linux desktop (the `mic` feature: the Linux app's builds). cpal reaches it
-/// through ALSA, and a desktop's ALSA "default" goes to its sound server (PipeWire, or PulseAudio;
-/// SteamOS is PipeWire), which owns the sound cards. So with a sound server the list is the server's
-/// own microphones (`pactl`, which PipeWire's Pulse side answers too), each opened through "default"
-/// with the server told which one (PULSE_SOURCE for ALSA's pulse plugin, PIPEWIRE_NODE for PipeWire's);
-/// without one it's each sound card that can record, by ALSA's name for it.
+/// The microphone on a Linux desktop (the `mic` feature: the Linux app's builds). With a sound server
+/// (PipeWire through its Pulse side, or PulseAudio: every desktop and SteamOS) the list is the server's
+/// own microphones (`pactl`) and the sound comes from the server itself (libpulse-simple, loaded when
+/// it's needed, so nothing more is required to start): ALSA's "default" reaches the server only with
+/// its ALSA plugin installed (pipewire-alsa), which many PipeWire systems don't have. Without a sound
+/// server it's each sound card that can record, through ALSA (cpal).
 #[cfg(all(target_os = "linux", feature = "mic"))]
 mod linux {
     use std::process::{Command, Stdio};
@@ -435,7 +447,7 @@ mod linux {
 
     #[derive(Clone, Debug, PartialEq)]
     pub enum Via {
-        /// ALSA's "default": the sound server's default microphone, or the system's
+        /// the sound server's default microphone, or ALSA's "default" without one
         Default,
         /// a sound server's microphone, by its name there
         Source(String),
@@ -524,25 +536,32 @@ mod linux {
         v
     }
 
+    /// A sound server for this login (PulseAudio, or PipeWire's Pulse side, both make this socket)
+    fn server_here() -> bool {
+        if std::env::var_os("PULSE_SERVER").is_some() {
+            return true;
+        }
+        std::env::var_os("XDG_RUNTIME_DIR").is_some_and(|d| std::path::Path::new(&d).join("pulse/native").exists())
+    }
+
     /// The list: the sound server's microphones, or the sound cards that record, with the default
     /// marked. Labels are made unique (the app picks by label).
     pub fn mics() -> Vec<Mic> {
-        let hints = hints();
-        let server = hints.iter().find(|(n, _)| n == "pipewire" || n == "pulse").map(|(_, d)| d.clone());
+        let info = run("pactl", &["info"]);
         let mut out: Vec<Mic> = Vec::new();
-        if let Some(server) = server {
-            let sources = run("pactl", &["list", "sources"]).map(|o| parse_sources(&o)).unwrap_or_default();
-            let default = run("pactl", &["info"]).and_then(|o| o.lines().find_map(|l| l.strip_prefix("Default Source: ").map(|x| x.trim().to_string())));
+        if info.is_some() || server_here() {
+            let sources = info.as_ref().and_then(|_| run("pactl", &["list", "sources"])).map(|o| parse_sources(&o)).unwrap_or_default();
+            let default = info.as_deref().and_then(|o| o.lines().find_map(|l| l.strip_prefix("Default Source: ").map(|x| x.trim().to_string())));
             for (name, desc) in sources {
                 let d = default.as_deref() == Some(name.as_str());
                 out.push(Mic { label: desc, via: Via::Source(name), default: d });
             }
             if !out.iter().any(|m| m.default) {
-                // (no pactl, or the default is an output's monitor: the server's own default, by its name)
-                let label = if server.is_empty() { "Sound server".to_string() } else { server };
-                out.insert(0, Mic { label, via: Via::Default, default: true });
+                // (no pactl, or the default is an output's monitor: the server's own default)
+                out.insert(0, Mic { label: "Sound server".into(), via: Via::Default, default: true });
             }
         } else {
+            let hints = hints();
             let desc = hints.iter().find(|(n, _)| n == "default").map(|(_, d)| d.clone());
             out.push(Mic { label: desc.filter(|d| !d.is_empty()).unwrap_or_else(|| "Default".into()), via: Via::Default, default: true });
             for (name, desc) in hints.iter().filter(|(n, _)| n.starts_with("sysdefault:CARD=")) {
@@ -565,41 +584,134 @@ mod linux {
         out
     }
 
-    /// The device for a name from the list (or an ALSA name typed by hand), and its label for @mic.
-    /// No device: the default (a microphone that's gone too).
-    pub fn pick(host: &cpal::Host, name: &str) -> (Option<cpal::Device>, Option<String>) {
-        use cpal::traits::{DeviceTrait, HostTrait};
+    /// How to open a name from the list (or an ALSA name typed by hand)
+    pub struct Choice {
+        /// through the sound server first: Some(None) its default, Some(Some(name)) that microphone
+        pub pulse: Option<Option<String>>,
+        /// an ALSA device by name (none: ALSA's default)
+        pub alsa: Option<String>,
+        /// what @mic says
+        pub label: Option<String>,
+    }
+
+    /// No name, or one that's gone: the default (the server's, else ALSA's).
+    pub fn choose(name: &str) -> Choice {
         let list = mics();
         let found = list.iter().find(|m| !name.is_empty() && (m.label == name || matches!(&m.via, Via::Source(n) | Via::Alsa(n) if n == name)));
-        let via = match found {
-            Some(m) => m.via.clone(),
-            None if name.contains(':') || ["default", "pipewire", "pulse"].contains(&name) => Via::Alsa(name.to_string()),
-            None => Via::Default,
-        };
-        let label = found.or_else(|| list.iter().find(|m| m.default && via == Via::Default)).map(|m| m.label.clone());
-        match via {
-            Via::Default => (host.default_input_device(), label),
-            Via::Source(s) => {
-                // (before any sound is opened: read by the pulse or pipewire plugin under "default")
-                std::env::set_var("PULSE_SOURCE", &s);
-                std::env::set_var("PIPEWIRE_NODE", &s);
-                (host.default_input_device(), label)
-            }
-            Via::Alsa(n) => {
-                let d = host.input_devices().ok().and_then(|mut l| l.find(|d| d.name().is_ok_and(|x| x == n)));
-                (d, label.or(Some(n)))
-            }
+        let label = found.or_else(|| list.iter().find(|m| m.default)).map(|m| m.label.clone());
+        match found.map(|m| m.via.clone()) {
+            Some(Via::Source(s)) => Choice { pulse: Some(Some(s)), alsa: None, label },
+            Some(Via::Alsa(n)) => Choice { pulse: None, alsa: Some(n), label },
+            None if name.contains(':') => Choice { pulse: None, alsa: Some(name.to_string()), label: Some(name.to_string()) },
+            _ => Choice { pulse: Some(None), alsa: None, label },
         }
     }
 
-    /// A desktop whose sound server ALSA can't reach (its ALSA plugin isn't installed): said with the error
+    /// A desktop whose sound server couldn't be reached either way: said with the error
     pub fn open_hint() -> &'static str {
-        let run_dir = std::env::var_os("XDG_RUNTIME_DIR").map(std::path::PathBuf::from);
-        let server = run_dir.is_some_and(|d| d.join("pipewire-0").exists() || d.join("pulse/native").exists());
-        if server && !hints().iter().any(|(n, _)| n == "pipewire" || n == "pulse") {
-            "; the sound server's ALSA plugin isn't installed: pipewire-alsa on a PipeWire desktop, or the PulseAudio ALSA plugin"
+        if server_here() {
+            "; the sound server couldn't be reached: its client library (libpulse, which PipeWire's Pulse side answers too) or pipewire-alsa is needed"
         } else {
             ""
+        }
+    }
+
+    /// The sound server's recording, by libpulse-simple (dlopen: a desktop without it still starts,
+    /// and uses ALSA)
+    pub mod pulse {
+        use std::ffi::{c_char, c_int, c_void, CStr, CString};
+        use std::sync::mpsc;
+
+        /// 16 kHz mono floats, Whisper's own (the server converts)
+        pub const RATE: u32 = 16000;
+        const FRAME: usize = 320;
+
+        #[repr(C)]
+        struct SampleSpec {
+            format: c_int,
+            rate: u32,
+            channels: u8,
+        }
+        #[repr(C)]
+        struct BufferAttr {
+            maxlength: u32,
+            tlength: u32,
+            prebuf: u32,
+            minreq: u32,
+            fragsize: u32,
+        }
+        const PA_STREAM_RECORD: c_int = 2;
+        const PA_SAMPLE_FLOAT32LE: c_int = 5;
+        type New = unsafe extern "C" fn(*const c_char, *const c_char, c_int, *const c_char, *const c_char, *const SampleSpec, *const c_void, *const BufferAttr, *mut c_int) -> *mut c_void;
+        type Read = unsafe extern "C" fn(*mut c_void, *mut c_void, usize, *mut c_int) -> c_int;
+        type Free = unsafe extern "C" fn(*mut c_void);
+        type StrError = unsafe extern "C" fn(c_int) -> *const c_char;
+
+        struct Conn(*mut c_void);
+        // (used by the one reader thread only)
+        unsafe impl Send for Conn {}
+
+        /// Connected and recording (the default microphone, or `source`), pieces of 20 ms on the receiver
+        pub fn open(source: Option<&str>) -> Result<mpsc::Receiver<Vec<f32>>, String> {
+            unsafe {
+                let lib = libc::dlopen(c"libpulse-simple.so.0".as_ptr(), libc::RTLD_NOW | libc::RTLD_LOCAL);
+                if lib.is_null() {
+                    return Err("libpulse-simple.so.0 isn't installed".into());
+                }
+                let sym = |n: &CStr| {
+                    let p = libc::dlsym(lib, n.as_ptr());
+                    (!p.is_null()).then_some(p)
+                };
+                let (Some(new), Some(read), Some(free), Some(strerror)) = (sym(c"pa_simple_new"), sym(c"pa_simple_read"), sym(c"pa_simple_free"), sym(c"pa_strerror")) else {
+                    return Err("libpulse-simple.so.0 has no pa_simple_new".into());
+                };
+                let new: New = std::mem::transmute(new);
+                let read: Read = std::mem::transmute(read);
+                let free: Free = std::mem::transmute(free);
+                let strerror: StrError = std::mem::transmute(strerror);
+                let err_text = move |e: c_int| {
+                    let p = strerror(e);
+                    if p.is_null() { format!("error {e}") } else { CStr::from_ptr(p).to_string_lossy().into_owned() }
+                };
+                let spec = SampleSpec { format: PA_SAMPLE_FLOAT32LE, rate: RATE, channels: 1 };
+                // (20 ms pieces: without fragsize the server's default is up to two seconds of sound at a time)
+                let attr = BufferAttr { maxlength: u32::MAX, tlength: u32::MAX, prebuf: u32::MAX, minreq: u32::MAX, fragsize: (FRAME * 4) as u32 };
+                let dev = source.map(|s| CString::new(s).unwrap_or_default());
+                let mut err: c_int = 0;
+                let s = new(
+                    std::ptr::null(),
+                    c"Loner-Strike".as_ptr(),
+                    PA_STREAM_RECORD,
+                    dev.as_ref().map_or(std::ptr::null(), |d| d.as_ptr()),
+                    c"Play voice".as_ptr(),
+                    &spec,
+                    std::ptr::null(),
+                    &attr,
+                    &mut err,
+                );
+                if s.is_null() {
+                    return Err(err_text(err));
+                }
+                let conn = Conn(s);
+                let (tx, rx) = mpsc::sync_channel::<Vec<f32>>(256);
+                std::thread::spawn(move || {
+                    let conn = conn;
+                    let mut buf = vec![0f32; FRAME];
+                    loop {
+                        let mut e: c_int = 0;
+                        if read(conn.0, buf.as_mut_ptr() as *mut c_void, FRAME * 4, &mut e) < 0 {
+                            eprintln!("ls-voice: the sound server: {}", err_text(e));
+                            break;
+                        }
+                        // (a piece is dropped if the reader falls behind; the receiver gone: done)
+                        if let Err(mpsc::TrySendError::Disconnected(_)) = tx.try_send(buf.clone()) {
+                            break;
+                        }
+                    }
+                    free(conn.0);
+                });
+                Ok(rx)
+            }
         }
     }
 
