@@ -27,7 +27,7 @@ Career, bots you can talk to out loud, a much smarter bot brain, Practice, three
 ### Talk to your bots
 - Say orders out loud in Play (Windows and Mac), in plain words
 - Orders with a time, teamwork and games: "hold B for 2 minutes", "race me" (what you can say)
-- AI Conversation: bots write their own replies, on your computer
+- AI Conversation: bots write their own replies, on your computer (Windows and Mac apps, and Linux servers)
 - Bot voices: 622 voices of every age, kids to grandpas, in 14 languages
 - Spoken answers in about 2 seconds, and live lines so a bot can say anything
 - Bots remember you, and bot friends come along to any game
@@ -89,6 +89,8 @@ Career, bots you can talk to out loud, a much smarter bot brain, Practice, three
 
 
 ### Important
+- Linux app: AI Conversation and talking to the bots on your mic in your own game aren't in the Linux app yet; an update is bringing them. Linux dedicated servers have both now.
+- Updating from 1.1? The update refreshes everything you had. Death Race and the Parachute add-on are new optional mods: add them in Library › Mods.
 - Ran Base Builder before 2.0.0? It kept account and admin passwords in plain text and in its logs. Delete the server's addons/amxmodx/bbLogs folder and change your admin passwords. Once players can log in again, also delete addons/amxmodx/data/sqlite3/basebuilder.sq3.before-hashing.bak (the copy made while switching to hashed passwords).
 - Servers could crash right after a map change, when a plugin ran the server's command queue itself. Plugins never do that now.
 - Earlier bot brains could crash a server on a crafted map navigation file (.nav). The 2.0 brain refuses broken ones.
