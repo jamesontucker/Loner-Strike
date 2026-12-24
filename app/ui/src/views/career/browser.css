@@ -56,6 +56,8 @@
   background: linear-gradient(#3d5a99, #23386a); color: #fff !important; font-size: 12px !important; font-weight: bold !important; padding: 4px 8px; margin: 0 0 8px; text-transform: none;
 }
 .ls-browser[data-page="m-news"] .ie-view .wk-box > *:not(h2), .ls-browser[data-page="m-hltv"] .ie-view .wk-box > *:not(h2), .ls-browser[data-page="m-claim"] .ie-view .wk-box > *:not(h2) { margin-inline: 8px; }
+/* (a table in a box there: 100% wide plus those 8px each side ran 16px past the box, its last column cut off) */
+.ls-browser[data-page="m-news"] .ie-view .wk-box > table, .ls-browser[data-page="m-hltv"] .ie-view .wk-box > table, .ls-browser[data-page="m-claim"] .ie-view .wk-box > table { width: calc(100% - 16px); }
 .ls-browser[data-page="m-news"] .ie-view .wk-dim, .ls-browser[data-page="m-hltv"] .ie-view .wk-dim, .ls-browser[data-page="m-claim"] .ie-view .wk-dim,
 .ls-browser[data-page="m-news"] .ie-view small, .ls-browser[data-page="m-hltv"] .ie-view small, .ls-browser[data-page="m-claim"] .ie-view small, .ls-browser .ie-view .lg-dim { color: #555 !important; }
 .ls-browser[data-page="m-news"] .ie-view a, .ls-browser[data-page="m-news"] .ie-view button.link, .ls-browser[data-page="m-news"] .ie-view .lg-feed b,
