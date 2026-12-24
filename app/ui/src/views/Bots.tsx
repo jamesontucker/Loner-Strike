@@ -218,7 +218,7 @@ function OwnBots({ data, refresh, waiting }: { data: Online | null; refresh: () 
 }
 
 /** Your own game's respond settings: without "Show what voice heard" where this computer has no
- *  voice commands (Linux: playvoice.rs supported; B12 on the c12 Linux build) */
+ *  voice commands (playvoice.rs supported: every app now; the speech page's own check adds AVX2) */
 function useRespond(): string[] {
   const voice = usePlayVoice(60_000);
   return voice.data?.supported === false ? RESPOND.filter((c) => c !== "gm_voice_heard") : RESPOND;

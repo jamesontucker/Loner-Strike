@@ -92,14 +92,15 @@ test("nothing moves when a status changes", async ({ page }) => {
   }
 });
 
-test("a game not set up, and Linux, still make sense", async ({ page }) => {
+// (no voice commands here: a processor without AVX2, or a build without ls-voice's microphone)
+test("a game not set up, and a computer without voice commands, still make sense", async ({ page }) => {
   await open(page, { noCore: true, voice: voice(false, { supported: false }) });
   await expect(page.locator(".bot-talk")).toHaveCount(0);
   await tab(page, "AI & voice").click();
   await expect(page.getByText("Voice commands from your microphone work in the Windows and Mac apps.")).toBeVisible();
   await expect(page.getByRole("switch", { name: "Use AI Conversation" })).toBeVisible();
   await expect(page.locator(".bots-view").getByText("How bots respond")).toHaveCount(0);
-  await shot(page, "linux-no-game");
+  await shot(page, "no-voice-no-game");
 });
 
 test("a phone says voice is at the computer", async ({ page, baseURL }) => {

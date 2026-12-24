@@ -99,7 +99,7 @@ fn end_with_stdin() {
 
 /// Sound from somewhere, a piece at a time, mono at its own rate.
 enum Input {
-    #[cfg(any(windows, target_os = "macos"))]
+    #[cfg(any(windows, target_os = "macos", feature = "mic"))]
     Mic { _stream: cpal::Stream, rx: mpsc::Receiver<Vec<f32>> },
     Wav { samples: Vec<f32>, at: usize, started: Instant },
 }
@@ -108,7 +108,7 @@ impl Input {
     /// The next pieces (waits up to 20 ms for the microphone).
     fn next(&mut self, rate: u32) -> Result<Vec<f32>, String> {
         match self {
-            #[cfg(any(windows, target_os = "macos"))]
+            #[cfg(any(windows, target_os = "macos", feature = "mic"))]
             Input::Mic { rx, .. } => match rx.recv_timeout(Duration::from_millis(20)) {
                 Ok(v) => Ok(v),
                 Err(mpsc::RecvTimeoutError::Timeout) => Ok(Vec::new()),
@@ -129,19 +129,23 @@ impl Input {
     }
 }
 
-#[cfg(any(windows, target_os = "macos"))]
+#[cfg(any(windows, target_os = "macos", feature = "mic"))]
 fn open_mic(name: &str) -> Result<(Input, u32, String), String> {
     use cpal::traits::{DeviceTrait, HostTrait, StreamTrait};
     let host = cpal::default_host();
-    let device = if name.is_empty() {
-        None
+    // (Linux: the list's names are the sound server's or ALSA's, each opened its own way: linux::pick)
+    #[cfg(target_os = "linux")]
+    let (device, label) = linux::pick(&host, name);
+    #[cfg(not(target_os = "linux"))]
+    let (device, label) = if name.is_empty() {
+        (None, None)
     } else {
-        host.input_devices().ok().and_then(|mut l| l.find(|d| d.name().is_ok_and(|n| n == name)))
+        (host.input_devices().ok().and_then(|mut l| l.find(|d| d.name().is_ok_and(|n| n == name))), None::<String>)
     };
     // (a microphone that's gone: the default one, said in @mic)
     let device = device.or_else(|| host.default_input_device()).ok_or("no microphone found")?;
-    let dev_name = device.name().unwrap_or_else(|_| "microphone".into());
-    let config = device.default_input_config().map_err(|e| format!("the microphone can't be opened ({e})"))?;
+    let dev_name = label.unwrap_or_else(|| device.name().unwrap_or_else(|_| "microphone".into()));
+    let config = device.default_input_config().map_err(|e| format!("the microphone can't be opened ({e}){}", open_hint()))?;
     let rate = config.sample_rate().0;
     let channels = config.channels() as usize;
     let (tx, rx) = mpsc::sync_channel::<Vec<f32>>(256);
@@ -179,14 +183,14 @@ fn open_mic(name: &str) -> Result<(Input, u32, String), String> {
         ),
         other => return Err(format!("the microphone's format ({other:?}) isn't supported")),
     }
-    .map_err(|e| format!("the microphone can't be opened ({e})"))?;
+    .map_err(|e| format!("the microphone can't be opened ({e}){}", open_hint()))?;
     stream.play().map_err(|e| format!("the microphone can't be started ({e})"))?;
     Ok((Input::Mic { _stream: stream, rx }, rate, dev_name))
 }
 
-#[cfg(not(any(windows, target_os = "macos")))]
+#[cfg(not(any(windows, target_os = "macos", feature = "mic")))]
 fn open_mic(_: &str) -> Result<(Input, u32, String), String> {
-    Err("listening to a microphone isn't in this build (Windows and Mac only)".into())
+    Err("listening to a microphone isn't in this build (a server's build has none)".into())
 }
 
 fn open(a_device: &str, wav: &str) -> Result<(Input, u32, String), String> {
@@ -199,7 +203,22 @@ fn open(a_device: &str, wav: &str) -> Result<(Input, u32, String), String> {
     Ok((Input::Wav { samples, at: 0, started: Instant::now() }, rate, name))
 }
 
+/// What to add to "can't be opened" (Linux: a sound server ALSA can't reach)
+#[cfg(any(windows, target_os = "macos", feature = "mic"))]
+fn open_hint() -> &'static str {
+    #[cfg(target_os = "linux")]
+    return linux::open_hint();
+    #[cfg(not(target_os = "linux"))]
+    ""
+}
+
 pub fn list() {
+    // (Linux: the sound server's microphones by their names, or the sound cards', not ALSA's dozens of
+    // ways into each card)
+    #[cfg(all(target_os = "linux", feature = "mic"))]
+    for m in linux::mics() {
+        println!("{}{}", if m.default { "*" } else { " " }, m.label);
+    }
     #[cfg(any(windows, target_os = "macos"))]
     {
         use cpal::traits::{DeviceTrait, HostTrait};
@@ -399,6 +418,200 @@ pub fn run(v: &[String]) {
         if !warned_silent && a.wav.is_empty() && frames.silent() {
             warned_silent = true;
             println!("@error silent");
+        }
+    }
+}
+
+/// The microphone on a Linux desktop (the `mic` feature: the Linux app's builds). cpal reaches it
+/// through ALSA, and a desktop's ALSA "default" goes to its sound server (PipeWire, or PulseAudio;
+/// SteamOS is PipeWire), which owns the sound cards. So with a sound server the list is the server's
+/// own microphones (`pactl`, which PipeWire's Pulse side answers too), each opened through "default"
+/// with the server told which one (PULSE_SOURCE for ALSA's pulse plugin, PIPEWIRE_NODE for PipeWire's);
+/// without one it's each sound card that can record, by ALSA's name for it.
+#[cfg(all(target_os = "linux", feature = "mic"))]
+mod linux {
+    use std::process::{Command, Stdio};
+    use std::time::{Duration, Instant};
+
+    #[derive(Clone, Debug, PartialEq)]
+    pub enum Via {
+        /// ALSA's "default": the sound server's default microphone, or the system's
+        Default,
+        /// a sound server's microphone, by its name there
+        Source(String),
+        /// an ALSA device ("sysdefault:CARD=PCH")
+        Alsa(String),
+    }
+
+    #[derive(Clone, Debug, PartialEq)]
+    pub struct Mic {
+        pub label: String,
+        pub via: Via,
+        pub default: bool,
+    }
+
+    /// ALSA's PCM hints that can record: (name, the first line of its description)
+    fn hints() -> Vec<(String, String)> {
+        let Ok(it) = alsa::device_name::HintIter::new_str(None, "pcm") else { return Vec::new() };
+        it.filter(|h| h.direction != Some(alsa::Direction::Playback))
+            .filter_map(|h| {
+                let desc = h.desc.unwrap_or_default();
+                Some((h.name?, desc.lines().next().unwrap_or("").trim().to_string()))
+            })
+            .collect()
+    }
+
+    /// A short program's output (English, so its labels can be read), or None (not there, failed, or
+    /// slower than two seconds: a sound server that's stuck)
+    fn run(prog: &str, args: &[&str]) -> Option<String> {
+        let mut c = Command::new(prog)
+            .args(args)
+            .env("LC_ALL", "C")
+            .stdin(Stdio::null())
+            .stdout(Stdio::piped())
+            .stderr(Stdio::null())
+            .spawn()
+            .ok()?;
+        let mut out = c.stdout.take()?;
+        let reader = std::thread::spawn(move || {
+            let mut s = String::new();
+            let _ = std::io::Read::read_to_string(&mut out, &mut s);
+            s
+        });
+        let until = Instant::now() + Duration::from_secs(2);
+        loop {
+            match c.try_wait() {
+                Ok(Some(st)) if st.success() => return reader.join().ok(),
+                Ok(Some(_)) | Err(_) => return None,
+                Ok(None) if Instant::now() > until => {
+                    let _ = c.kill();
+                    let _ = c.wait();
+                    return None;
+                }
+                Ok(None) => std::thread::sleep(Duration::from_millis(20)),
+            }
+        }
+    }
+
+    /// `pactl list sources` as (name, description), monitors of outputs left out
+    pub fn parse_sources(out: &str) -> Vec<(String, String)> {
+        let mut v = Vec::new();
+        let mut cur: Option<(String, String, bool)> = None;
+        let mut done = |c: Option<(String, String, bool)>, v: &mut Vec<(String, String)>| {
+            if let Some((n, d, monitor)) = c {
+                if !n.is_empty() && !monitor && !n.ends_with(".monitor") {
+                    v.push((n.clone(), if d.is_empty() { n } else { d }));
+                }
+            }
+        };
+        for line in out.lines() {
+            if line.starts_with("Source #") {
+                done(cur.take(), &mut v);
+                cur = Some(Default::default());
+                continue;
+            }
+            let Some(c) = cur.as_mut() else { continue };
+            let t = line.trim();
+            if let Some(x) = t.strip_prefix("Name: ") {
+                c.0 = x.trim().to_string();
+            } else if let Some(x) = t.strip_prefix("Description: ") {
+                c.1 = x.trim().to_string();
+            } else if let Some(x) = t.strip_prefix("Monitor of Sink: ") {
+                c.2 = x.trim() != "n/a";
+            }
+        }
+        done(cur, &mut v);
+        v
+    }
+
+    /// The list: the sound server's microphones, or the sound cards that record, with the default
+    /// marked. Labels are made unique (the app picks by label).
+    pub fn mics() -> Vec<Mic> {
+        let hints = hints();
+        let server = hints.iter().find(|(n, _)| n == "pipewire" || n == "pulse").map(|(_, d)| d.clone());
+        let mut out: Vec<Mic> = Vec::new();
+        if let Some(server) = server {
+            let sources = run("pactl", &["list", "sources"]).map(|o| parse_sources(&o)).unwrap_or_default();
+            let default = run("pactl", &["info"]).and_then(|o| o.lines().find_map(|l| l.strip_prefix("Default Source: ").map(|x| x.trim().to_string())));
+            for (name, desc) in sources {
+                let d = default.as_deref() == Some(name.as_str());
+                out.push(Mic { label: desc, via: Via::Source(name), default: d });
+            }
+            if !out.iter().any(|m| m.default) {
+                // (no pactl, or the default is an output's monitor: the server's own default, by its name)
+                let label = if server.is_empty() { "Sound server".to_string() } else { server };
+                out.insert(0, Mic { label, via: Via::Default, default: true });
+            }
+        } else {
+            let desc = hints.iter().find(|(n, _)| n == "default").map(|(_, d)| d.clone());
+            out.push(Mic { label: desc.filter(|d| !d.is_empty()).unwrap_or_else(|| "Default".into()), via: Via::Default, default: true });
+            for (name, desc) in hints.iter().filter(|(n, _)| n.starts_with("sysdefault:CARD=")) {
+                // (a card that only plays, like a graphics card's HDMI, can't be opened to record)
+                if alsa::PCM::new(name, alsa::Direction::Capture, true).is_err() {
+                    continue;
+                }
+                let label = if desc.is_empty() { name.clone() } else { desc.clone() };
+                out.push(Mic { label, via: Via::Alsa(name.clone()), default: false });
+            }
+        }
+        let mut seen = std::collections::HashMap::<String, u32>::new();
+        for m in out.iter_mut() {
+            let n = seen.entry(m.label.clone()).or_insert(0);
+            *n += 1;
+            if *n > 1 {
+                m.label = format!("{} ({})", m.label, n);
+            }
+        }
+        out
+    }
+
+    /// The device for a name from the list (or an ALSA name typed by hand), and its label for @mic.
+    /// No device: the default (a microphone that's gone too).
+    pub fn pick(host: &cpal::Host, name: &str) -> (Option<cpal::Device>, Option<String>) {
+        use cpal::traits::{DeviceTrait, HostTrait};
+        let list = mics();
+        let found = list.iter().find(|m| !name.is_empty() && (m.label == name || matches!(&m.via, Via::Source(n) | Via::Alsa(n) if n == name)));
+        let via = match found {
+            Some(m) => m.via.clone(),
+            None if name.contains(':') || ["default", "pipewire", "pulse"].contains(&name) => Via::Alsa(name.to_string()),
+            None => Via::Default,
+        };
+        let label = found.or_else(|| list.iter().find(|m| m.default && via == Via::Default)).map(|m| m.label.clone());
+        match via {
+            Via::Default => (host.default_input_device(), label),
+            Via::Source(s) => {
+                // (before any sound is opened: read by the pulse or pipewire plugin under "default")
+                std::env::set_var("PULSE_SOURCE", &s);
+                std::env::set_var("PIPEWIRE_NODE", &s);
+                (host.default_input_device(), label)
+            }
+            Via::Alsa(n) => {
+                let d = host.input_devices().ok().and_then(|mut l| l.find(|d| d.name().is_ok_and(|x| x == n)));
+                (d, label.or(Some(n)))
+            }
+        }
+    }
+
+    /// A desktop whose sound server ALSA can't reach (its ALSA plugin isn't installed): said with the error
+    pub fn open_hint() -> &'static str {
+        let run_dir = std::env::var_os("XDG_RUNTIME_DIR").map(std::path::PathBuf::from);
+        let server = run_dir.is_some_and(|d| d.join("pipewire-0").exists() || d.join("pulse/native").exists());
+        if server && !hints().iter().any(|(n, _)| n == "pipewire" || n == "pulse") {
+            "; the sound server's ALSA plugin isn't installed: pipewire-alsa on a PipeWire desktop, or the PulseAudio ALSA plugin"
+        } else {
+            ""
+        }
+    }
+
+    #[cfg(test)]
+    mod tests {
+        #[test]
+        fn pactl_sources() {
+            let out = "Source #0\n\tState: SUSPENDED\n\tName: alsa_output.pci.analog-stereo.monitor\n\tDescription: Monitor of Built-in Audio\n\tMonitor of Sink: alsa_output.pci.analog-stereo\nSource #1\n\tState: RUNNING\n\tName: alsa_input.usb-HyperX.mono\n\tDescription: HyperX Cloud Mono\n\tMonitor of Sink: n/a\nSource #2\n\tName: ls_test_mic\n\tDescription: \n\tMonitor of Sink: n/a\n";
+            assert_eq!(
+                super::parse_sources(out),
+                vec![("alsa_input.usb-HyperX.mono".into(), "HyperX Cloud Mono".into()), ("ls_test_mic".into(), "ls_test_mic".into())]
+            );
         }
     }
 }
