@@ -346,9 +346,9 @@ pub fn cpu_runtime() -> Option<&'static Runtime> {
 
 /// The Vulkan build is worth having here: Windows or Linux with Vulkan's loader (the card's driver puts
 /// vulkan-1.dll or libvulkan.so.1 there) and a card with memory of its own for a model (2 GB or more, as
-/// the driver says: nvidia-smi, or AMD's mem_info_vram_total; a processor's graphics with a little
-/// borrowed memory isn't faster, the Steam Deck's 1 GB included). LONER_STRIKE_AI_CPU_BUILD=1 keeps the
-/// processor's build (measuring).
+/// features::gpu: nvidia-smi, AMD's mem_info_vram_total, or for an AMD APU like the Steam Deck its share
+/// of the system memory, features::amd_usable; a processor's graphics with a little borrowed memory isn't
+/// faster). LONER_STRIKE_AI_CPU_BUILD=1 keeps the processor's build (measuring).
 pub fn card_build_wanted() -> bool {
     (cfg!(windows) || cfg!(target_os = "linux"))
         && std::env::var_os("LONER_STRIKE_AI_CPU_BUILD").is_none()
