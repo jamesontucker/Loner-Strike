@@ -1,5 +1,6 @@
 //! Share cards: a template and its data drawn as an SVG, then rendered to a PNG with resvg
-//! and only the bundled fonts, so the same card comes out the same on every computer.
+//! and the bundled fonts (Latin, Cyrillic, Greek), so the same card comes out the same on every
+//! computer; letters of other scripts come from the computer's own fonts (text.rs).
 //!
 //! A card is `{template, size, caption, data, images}` (`CardReq`). The data has already been
 //! through the privacy filter (privacy.rs) when it gets here; pictures are PNG or JPEG only,
@@ -14,7 +15,7 @@
 //! in their own era style (a forum thread, a news site, an IRC window, a brass plaque, a case
 //! file with a stamp, a browser window) inside the same frame.
 
-use super::text::{self, esc, F};
+use super::text::{self, esc, Caps, F};
 use resvg::{tiny_skia, usvg};
 use base64::Engine;
 use serde::Deserialize;
@@ -158,6 +159,16 @@ pub fn svg(req: &CardReq, imgs: &BTreeMap<String, Img>, w: u32, h: u32) -> Resul
     }
     let empty = Value::Object(Default::default());
     let d = if req.data.is_object() { &req.data } else { &empty };
+    // Chinese characters are drawn in the card's language's style (Japanese, Korean, Simplified
+    // or Traditional Chinese): the page says its language as data.lang
+    let cjk = text::Cjk::pick(d["lang"].as_str().unwrap_or(""), &format!("{} {}", req.caption, d));
+    let before = text::prefer_cjk(cjk);
+    let out = draw(req, d, imgs, w, h);
+    text::prefer_cjk(before);
+    Ok(out.replacen("<svg ", &format!(r#"<svg data-ls-cjk="{}" "#, cjk.tag()), 1))
+}
+
+fn draw(req: &CardReq, d: &Value, imgs: &BTreeMap<String, Img>, w: u32, h: u32) -> String {
     let mut c = Ctx::new(w as f32, h as f32, d, imgs, &req.caption);
     c.background();
     match req.template.as_str() {
@@ -185,12 +196,15 @@ pub fn svg(req: &CardReq, imgs: &BTreeMap<String, Img>, w: u32, h: u32) -> Resul
         _ => t_screenshot(&mut c),
     }
     c.footer();
-    Ok(c.finish())
+    c.finish()
 }
 
-/// SVG to PNG with the bundled fonts only; pictures only from data: links (never files).
+/// SVG to PNG with the bundled fonts (and the system's for other scripts, text.rs); pictures
+/// only from data: links (never files).
 pub fn rasterize(svg: &str, w: u32, h: u32) -> Result<(Vec<u8>, u32, u32), String> {
+    let cjk = svg.split_once(r#"data-ls-cjk=""#).and_then(|(_, r)| r.split_once('"')).map(|(l, _)| l).map_or_else(|| text::Cjk::pick("", svg), |l| text::Cjk::pick(l, ""));
     let mut opt = usvg::Options { fontdb: text::fontdb(), ..Default::default() };
+    opt.font_resolver.select_fallback = text::fallback(cjk);
     opt.font_family = "Barlow Semi Condensed".into();
     opt.image_href_resolver = usvg::ImageHrefResolver {
         resolve_data: Box::new(|mime, data, _| match mime {
@@ -389,6 +403,15 @@ impl<'a> Ctx<'a> {
         } else {
             t
         };
+        // right-to-left text (Arabic, Hebrew...) as its own right-to-left paragraph, so words and
+        // numbers inside it come in its order (the renderer's paragraphs are left to right)
+        let rtl;
+        let t = if text::rtl(t) {
+            rtl = format!("\u{202B}{t}\u{202C}");
+            rtl.as_str()
+        } else {
+            t
+        };
         let _ = write!(self.out, r#"<text x="{}" y="{}" {} font-size="{}" fill="{fill}" text-anchor="{}" {extra}>{}</text>"#, n(x), n(y), f.attrs(), n(size), a.attr(), esc(t));
     }
 
@@ -533,7 +556,7 @@ impl<'a> Ctx<'a> {
         let u = self.u;
         let mut y = r.y;
         if !kicker.is_empty() {
-            let k = kicker.to_uppercase();
+            let k = kicker.caps();
             let ks = 20.0 * u;
             let kt = text::ellipsize(&k, F::Bold, ks, r.w - 22.0 * u - 1.5 * k.chars().count() as f32);
             let kw = (text::width(&kt, F::Bold, ks) + 1.5 * kt.chars().count() as f32).min(r.w) + 22.0 * u;
@@ -568,7 +591,7 @@ impl<'a> Ctx<'a> {
         let c3 = color(cols.get(2).copied().unwrap_or(&Value::Null), p.2);
         let mut tag = s(clan, "tag");
         if tag.is_empty() {
-            tag = name.split_whitespace().filter_map(|w| w.chars().next()).take(3).collect::<String>().to_uppercase();
+            tag = name.split_whitespace().filter_map(|w| w.chars().next()).take(3).collect::<String>().caps();
         }
         let clip = self.id("cc");
         let sh = "M50 4 91 16v37c0 23-17 35-41 44C26 88 9 76 9 53V16Z";
@@ -761,13 +784,13 @@ fn draw_block(c: &mut Ctx, b: &Block, r: R) {
                 c.bevel(tr, PANEL, false);
                 let vs = (th * 0.5).min(64.0 * u);
                 c.fit(tr.x + tw / 2.0, tr.y + th * 0.56, v, F::Head, vs, vs * 0.4, tw - 18.0 * u, BONE, Anchor::Middle, "");
-                c.fit(tr.x + tw / 2.0, tr.y + th * 0.84, &l.to_uppercase(), F::Bold, (th * 0.17).min(21.0 * u), 11.0 * u, tw - 14.0 * u, SIGNAL, Anchor::Middle, r#"letter-spacing="1""#);
+                c.fit(tr.x + tw / 2.0, tr.y + th * 0.84, &l.caps(), F::Bold, (th * 0.17).min(21.0 * u), 11.0 * u, tw - 14.0 * u, SIGNAL, Anchor::Middle, r#"letter-spacing="1""#);
             }
         }
         Block::Rows { head, rows } => {
             let mut y = r.y;
             if !head.is_empty() {
-                c.text(r.x, y + 26.0 * u * sc.min(1.0), &head.to_uppercase(), F::Bold, 22.0 * u * sc.min(1.0), SIGNAL, Anchor::Start, r#"letter-spacing="1.5""#);
+                c.text(r.x, y + 26.0 * u * sc.min(1.0), &head.caps(), F::Bold, 22.0 * u * sc.min(1.0), SIGNAL, Anchor::Start, r#"letter-spacing="1.5""#);
                 y += 40.0 * u * sc.min(1.0);
             }
             let rh = (42.0 * u * sc).min(56.0 * u);
@@ -807,7 +830,7 @@ fn draw_block(c: &mut Ctx, b: &Block, r: R) {
         Block::Big { value, label, col } => {
             let vs = (r.h * 0.66).min(150.0 * u);
             c.fit(r.x, r.y + vs * 0.86, value, F::Stencil, vs, vs * 0.35, r.w, col, Anchor::Start, "");
-            c.fit(r.x, r.bottom() - 6.0 * u, &label.to_uppercase(), F::Bold, (r.h * 0.16).min(26.0 * u), 12.0 * u, r.w, SIGNAL, Anchor::Start, r#"letter-spacing="2""#);
+            c.fit(r.x, r.bottom() - 6.0 * u, &label.caps(), F::Bold, (r.h * 0.16).min(26.0 * u), 12.0 * u, r.w, SIGNAL, Anchor::Start, r#"letter-spacing="2""#);
         }
         Block::Versus { a, b, mid, sub } => {
             let cs = (r.h * 0.62).min(r.w * 0.26);
@@ -823,7 +846,7 @@ fn draw_block(c: &mut Ctx, b: &Block, r: R) {
             let mx = r.x + r.w / 2.0;
             c.fit(mx, cy + 20.0 * u, mid, F::Head, 92.0 * u * sc.min(1.2), 30.0 * u, r.w * 0.24, BONE, Anchor::Middle, "");
             if !sub.is_empty() {
-                c.fit(mx, cy + 62.0 * u, &sub.to_uppercase(), F::Bold, 22.0 * u, 12.0 * u, r.w * 0.26, SIGNAL, Anchor::Middle, r#"letter-spacing="2""#);
+                c.fit(mx, cy + 62.0 * u, &sub.caps(), F::Bold, 22.0 * u, 12.0 * u, r.w * 0.26, SIGNAL, Anchor::Middle, r#"letter-spacing="2""#);
             }
         }
         Block::Move { from, to, label } => {
@@ -852,13 +875,13 @@ fn draw_block(c: &mut Ctx, b: &Block, r: R) {
                 db = n(10.0 * u)
             ));
             if !label.is_empty() {
-                c.fit((x0 + x1) / 2.0, cy - 26.0 * u, &label.to_uppercase(), F::Bold, 24.0 * u, 12.0 * u, x1 - x0, SIGNAL, Anchor::Middle, r#"letter-spacing="2""#);
+                c.fit((x0 + x1) / 2.0, cy - 26.0 * u, &label.caps(), F::Bold, 24.0 * u, 12.0 * u, x1 - x0, SIGNAL, Anchor::Middle, r#"letter-spacing="2""#);
             }
         }
         Block::People { head, list } => {
             let mut y = r.y;
             if !head.is_empty() {
-                c.text(r.x, y + 26.0 * u, &head.to_uppercase(), F::Bold, 22.0 * u, SIGNAL, Anchor::Start, r#"letter-spacing="1.5""#);
+                c.text(r.x, y + 26.0 * u, &head.caps(), F::Bold, 22.0 * u, SIGNAL, Anchor::Start, r#"letter-spacing="1.5""#);
                 y += 40.0 * u;
             }
             let cols = ((r.w / (250.0 * u)).floor() as usize).clamp(1, 4).min(list.len().max(1));
@@ -874,7 +897,7 @@ fn draw_block(c: &mut Ctx, b: &Block, r: R) {
                 let hues = ["#7c2a2a", "#24395c", "#2f6b4f", "#6b4a86", "#b5701f", "#4b93b8", "#8f3020", "#22513b"];
                 let hue = hues[(hash(name) as usize) % hues.len()];
                 c.raw(&format!(r#"<circle cx="{}" cy="{}" r="{}" fill="{hue}" stroke="{}" stroke-width="{}"/>"#, n(pr.x + 14.0 * u + rad), n(pr.y + ch / 2.0), n(rad), if *hi { GOLD } else { LINE }, n(2.0 * u)));
-                let ini: String = name.chars().find(|c| c.is_alphanumeric()).map(|c| c.to_uppercase().collect()).unwrap_or_else(|| "?".into());
+                let ini: String = name.chars().find(|c| c.is_alphanumeric()).map(|c| c.to_uppercase().collect::<String>().caps()).unwrap_or_else(|| "?".into());
                 c.text(pr.x + 14.0 * u + rad, pr.y + ch / 2.0 + rad * 0.36, &ini, F::Head, rad, BONE, Anchor::Middle, "");
                 let tx = pr.x + 26.0 * u + rad * 2.0;
                 let tw = pr.right() - tx - 10.0 * u;
@@ -901,7 +924,7 @@ fn draw_block(c: &mut Ctx, b: &Block, r: R) {
                 let inner = pr.inset(16.0 * u);
                 c.rect(R::new(pr.x, pr.y, pr.w, 6.0 * u), if i % 2 == 0 { GOLD } else { RED }, "");
                 c.text(inner.x, inner.y + 30.0 * u, &format!("{:02}", i + 1), F::Head, 30.0 * u, FAINT, Anchor::Start, "");
-                c.fit(inner.x + 48.0 * u, inner.y + 30.0 * u, &title.to_uppercase(), F::Stencil, 30.0 * u, 14.0 * u, inner.w - 48.0 * u, BONE, Anchor::Start, "");
+                c.fit(inner.x + 48.0 * u, inner.y + 30.0 * u, &title.caps(), F::Stencil, 30.0 * u, 14.0 * u, inner.w - 48.0 * u, BONE, Anchor::Start, "");
                 let stat_h = if stat.is_empty() { 0.0 } else { (inner.h * 0.3).min(96.0 * u) };
                 let body_r = R::new(inner.x, inner.y + 52.0 * u, inner.w, inner.h - 56.0 * u - stat_h);
                 c.para_fit(body_r, body, F::Body, (inner.h * 0.085).clamp(26.0 * u, 38.0 * u), 13.0 * u, 8, DIM, Anchor::Start);
@@ -918,8 +941,8 @@ fn draw_block(c: &mut Ctx, b: &Block, r: R) {
             c.bevel(low, PANEL, false);
             c.bevel(high, PANEL2, false);
             c.rect(R::new(high.x, high.y, high.w, 6.0 * u), GOLD, "");
-            c.fit(low.x + sw / 2.0, low.y + low.h * 0.5 + 12.0 * u, &from.to_uppercase(), F::Stencil, 38.0 * u, 14.0 * u, sw - 24.0 * u, DIM, Anchor::Middle, "");
-            c.fit(high.x + sw / 2.0, high.y + high.h * 0.5 + 16.0 * u, &to.to_uppercase(), F::Stencil, 48.0 * u, 16.0 * u, sw - 24.0 * u, GOLD, Anchor::Middle, "");
+            c.fit(low.x + sw / 2.0, low.y + low.h * 0.5 + 12.0 * u, &from.caps(), F::Stencil, 38.0 * u, 14.0 * u, sw - 24.0 * u, DIM, Anchor::Middle, "");
+            c.fit(high.x + sw / 2.0, high.y + high.h * 0.5 + 16.0 * u, &to.caps(), F::Stencil, 48.0 * u, 16.0 * u, sw - 24.0 * u, GOLD, Anchor::Middle, "");
             // the arrow up, between the steps
             let (mx, gw) = (r.x + r.w / 2.0, r.w - 2.0 * sw);
             let (top, bot) = (r.y + r.h * 0.12, r.bottom() - r.h * 0.18);
@@ -1051,12 +1074,11 @@ enum Aside {
 
 /// The standard card: header, an aside, blocks.
 /// A fixed word on a card in the app's language. The page sends its words as data.labels (each
-/// card's English word -> the page's, with {{placeholders}} kept); a word is used only when the
-/// cards' fonts can draw it (text::drawable: Latin letters; Cyrillic, Greek, Chinese, Arabic and
-/// the like stay English, as the bundled fonts have none of them). Without labels (an agent, an
-/// older page): the English.
+/// card's English word -> the page's, with {{placeholders}} kept), in any script (text.rs draws
+/// Latin, Cyrillic and Greek with the bundled fonts, the rest with the system's). Without labels
+/// (an agent, an older page): the English.
 fn lab(d: &Value, en: &str) -> String {
-    d["labels"][en].as_str().map(str::trim).filter(|t| !t.is_empty() && t.chars().count() <= 80 && text::drawable(t)).map(str::to_string).unwrap_or_else(|| en.to_string())
+    d["labels"][en].as_str().map(str::trim).filter(|t| !t.is_empty() && t.chars().count() <= 80).map(str::to_string).unwrap_or_else(|| en.to_string())
 }
 
 /// lab with one {{name}} filled in
@@ -1476,8 +1498,8 @@ fn t_news(c: &mut Ctx) {
     c.rect(R::new(a.x, a.y, a.w, mh), "#141414", "");
     c.rect(R::new(a.x, a.y + mh, a.w, 6.0 * u), "#d6261c", "");
     let (name, dot) = site.split_once('.').map(|(a, b)| (a.to_string(), format!(".{b}"))).unwrap_or((site.clone(), String::new()));
-    let ms = c.fit(a.x + 22.0 * u, a.y + 64.0 * u, &name.to_uppercase(), F::Stencil, 60.0 * u, 24.0 * u, a.w * 0.6, "#ffffff", Anchor::Start, r#"letter-spacing="1""#);
-    let nw = text::width(&name.to_uppercase(), F::Stencil, ms) + 1.0 * u * name.len() as f32;
+    let ms = c.fit(a.x + 22.0 * u, a.y + 64.0 * u, &name.caps(), F::Stencil, 60.0 * u, 24.0 * u, a.w * 0.6, "#ffffff", Anchor::Start, r#"letter-spacing="1""#);
+    let nw = text::width(&name.caps(), F::Stencil, ms) + 1.0 * u * name.len() as f32;
     c.text(a.x + 24.0 * u + nw, a.y + 64.0 * u, &dot, F::Stencil, ms * 0.6, "#d6261c", Anchor::Start, "");
     c.text(a.right() - 22.0 * u, a.y + 38.0 * u, &or(&s(d, "tagline"), "the scene, first"), F::Semi, 19.0 * u, "#bbbbbb", Anchor::End, "");
     c.text(a.right() - 22.0 * u, a.y + 66.0 * u, &s(d, "date"), F::Bold, 19.0 * u, "#ffffff", Anchor::End, "");
@@ -1515,9 +1537,9 @@ fn t_news(c: &mut Ctx) {
         }
         if !tag.is_empty() {
             let ts = (lh * 0.28).min(17.0 * u);
-            let tw = text::width(&tag.to_uppercase(), F::Bold, ts) + 14.0 * u;
+            let tw = text::width(&tag.caps(), F::Bold, ts) + 14.0 * u;
             c.rect(R::new(x, hy + lh * 0.6 - ts * 1.05, tw, ts * 1.45), "#141414", "");
-            c.text(x + 7.0 * u, hy + lh * 0.6 - ts * 0.05, &tag.to_uppercase(), F::Bold, ts, "#ffffff", Anchor::Start, "");
+            c.text(x + 7.0 * u, hy + lh * 0.6 - ts * 0.05, &tag.caps(), F::Bold, ts, "#ffffff", Anchor::Start, "");
             x += tw + 12.0 * u;
         }
         c.fit(x, hy + lh * 0.62, &s(hd, "title"), F::Bold, (lh * 0.46).min(30.0 * u), 12.0 * u, inner_x + iw - x, "#111111", Anchor::Start, "");
@@ -1550,7 +1572,7 @@ fn t_verdict(c: &mut Ctx) {
         if v.is_empty() {
             continue;
         }
-        c.text(x, y + 24.0 * u, &label.to_uppercase(), F::Bold, 18.0 * u, "#6b5d3a", Anchor::Start, r#"letter-spacing="1.5""#);
+        c.text(x, y + 24.0 * u, &label.caps(), F::Bold, 18.0 * u, "#6b5d3a", Anchor::Start, r#"letter-spacing="1.5""#);
         let h = c.para(x + 150.0 * u, y + 24.0 * u, &v, F::Semi, 25.0 * u, w - 150.0 * u, 2, ink, Anchor::Start);
         y += h.max(30.0 * u) + 10.0 * u;
     }
@@ -1566,7 +1588,7 @@ fn t_verdict(c: &mut Ctx) {
         "banned" => (lab(d, "BANNED"), "#b3201a"),
         "guilty" => (lab(d, "GUILTY"), "#b3201a"),
         "pending" | "notproven" | "not_proven" => (if verdict.eq_ignore_ascii_case("pending") { lab(d, "UNDER REVIEW") } else { lab(d, "NOT PROVEN") }, "#9a6b12"),
-        _ => (verdict.to_uppercase(), "#b3201a"),
+        _ => (verdict.caps(), "#b3201a"),
     };
     let sw = (a.w * 0.5).min(560.0 * u);
     let (cx, cy) = (a.right() - sw / 2.0 - 30.0 * u, a.bottom() - a.h * 0.28);

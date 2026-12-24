@@ -6,7 +6,7 @@
 // picks what happens: nothing is ever posted by itself.
 import { toPng } from "html-to-image";
 import { getJson, postJson } from "../api";
-import { englishText, hasOwnText, tr } from "../i18n";
+import { englishText, hasOwnText, tr, useLang } from "../i18n";
 
 export type CardSize = "wide" | "square" | "discord" | "story" | "tall";
 export type Pair = [string, string | number];
@@ -64,8 +64,9 @@ type Reply = { ok?: boolean; error?: string; message?: string; cancelled?: boole
 
 export const cardsInfo = () => getJson<CardsInfo>("/api/cards");
 /** The cards' fixed words (card.rs lab: "Player of the match", "Kills"...) in the app's language,
- *  by their English, as data.labels: the app draws one only when the card's fonts have its letters
- *  (Latin; the rest stays English). Only words the language has its own text for. */
+ *  by their English, as data.labels (any script: the card draws Latin, Cyrillic and Greek with its
+ *  own fonts, the rest with the computer's), and the language as data.lang (Chinese characters in
+ *  the Japanese, Korean or Chinese style). Only words the language has its own text for. */
 const LABEL_KEYS = [
   "team1", "team2", "playerOfTheMatch", "onTheServer", "matchResult", "match", "ace", "clutch", "bestRound", "multiKill", "highlight",
   "myStats", "stats", "seasonFinal", "season", "division2", "division1", "promotion", "promoted", "roster", "lanTrophy", "lan", "vs",
@@ -87,7 +88,7 @@ function cardLabels(): Record<string, string> {
   }
   return out;
 }
-const withLabels = (c: Card): Card => ({ ...c, data: { ...c.data, labels: cardLabels() } as unknown as Card["data"] });
+const withLabels = (c: Card): Card => ({ ...c, data: { ...c.data, labels: cardLabels(), lang: useLang.getState().lang } as unknown as Card["data"] });
 
 export const renderCard = (c: Card) => postJson<Rendered & { error?: string }>("/api/cards/render", withLabels(c));
 export const saveCard = (c: Card) => postJson<Reply>("/api/cards/save", withLabels(c));
