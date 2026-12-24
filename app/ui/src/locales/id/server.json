@@ -1050,7 +1050,7 @@
     "couldntReadTheServersCrash": "Gagal membaca file crash server ({{details}}).",
     "couldntSaveSettingWhy": "Gagal menyimpan setting ({{reason}}).",
     "couldntSaveTheSetting": "Gagal menyimpan setting.",
-    "hamFixLocal": "Mulai server: Loner-Strike mengembalikan versi perbaikannya sebelum setiap start. Atau kembalikan sekarang lewat Perbaiki, Instal ulang (Kesehatan).",
+    "hamFixLocal": "Mulai server: Loner-Strike mengembalikan versi perbaikannya sebelum setiap start. Atau kembalikan sekarang: tekan Instal ulang di bagian Perbaiki atau hapus, di tab Kesehatan server.",
     "hamFixRemote": "Restart server: server mengembalikan versi perbaikan Loner-Strike sebelum setiap start. Kalau masih begini, perbarui file Loner-Strike di server (Kesehatan).",
     "linkDiscordStatusChannelFirst": "Tautkan dulu channel status Discord server ini (Website, unduhan & Discord), lalu nyalakan ini.",
     "linkThisServersDiscordChannel": "Tautkan channel Discord server ini di Website, unduhan & Discord.",
@@ -1433,7 +1433,7 @@
         "lineUp": "Menjajarkan",
         "loadComponents": "Memuat komponen",
         "lockGroup": "Mengunci grup",
-        "mapSettings": "Mengubah setting map",
+        "mapSettings": "Mengubah properti map",
         "merge": "Menggabungkan",
         "mergeCorners": "Menggabungkan pojok",
         "mirror": "Mencerminkan",
@@ -3826,13 +3826,13 @@
         "rad": "Menghitung pencahayaan…",
         "vis": "Menghitung apa yang terlihat dari mana…"
       },
-      "textureNotFound": "Texture “{{name}}” tidak ada di file texture (WAD) mana pun milik map. Tambahkan WAD-nya di Setting map, atau pasang texture lain di face itu.",
+      "textureNotFound": "Texture “{{name}}” tidak ada di file texture (WAD) mana pun milik map. Tambahkan WAD-nya di Properti map, atau pasang texture lain di face itu.",
       "thatAreaIsTooSmall": "Area itu terlalu kecil atau terlalu jauh untuk di-compile.",
       "theMapCompilerNeedsA": "Compiler map butuh Linux yang lebih baru dari ini (butuh glibc 2.29; sistem ini punya {{version}}): Ubuntu 20.04, Debian 11, Linux Mint 20 atau lebih baru.",
       "theSdhltDownloadIsMissing": "Unduhan SDHLT kurang beberapa programnya, jadi tidak dipakai.",
       "theresNoFreeFloor": "Tidak ada lantai kosong di dalam cordon untuk tempat spawn pemain.",
       "wadNotFound": "File texture (WAD) yang dicantumkan map tidak ditemukan.",
-      "wadNotOpened": "File texture {{file}} tidak bisa dibuka. Cek apakah ada di folder game, atau hapus di Setting map."
+      "wadNotOpened": "File texture {{file}} tidak bisa dibuka. Cek apakah ada di folder game, atau hapus di Properti map."
     },
     "compileProfiles": {
       "badChoice": "{{switch}} menerima salah satu dari {{choices}}, bukan “{{value}}”.",
@@ -5860,7 +5860,7 @@
       "cloudflaredMissing": "cloudflared tidak ada di tempat seharusnya (/usr/bin/cloudflared).",
       "noCaddy": "Gagal menginstal Caddy, web server yang memberi HTTPS ke halaman status.",
       "noCloudflared": "Gagal menginstal cloudflared, program tunnel dari Cloudflare.",
-      "noPython": "Python 3 tidak ada di server. Tekan Perbarui di Ringkasan, di bagian Pemeliharaan, lalu coba lagi.",
+      "noPython": "Python 3 tidak ada di server. Perbarui file server Valve di tab Kesehatan server (itu juga menginstalnya), lalu coba lagi.",
       "noSudo": "User {{user}} tidak bisa memakai sudo tanpa password, padahal ini membutuhkannya.",
       "portsTaken": "Ada program lain yang sudah memakai port 80 atau 443 di server (web server?). Hentikan, atau pilih Cloudflare Tunnel.",
       "serviceDidntStart": "Layanan status gagal dijalankan ({{reason}}).",

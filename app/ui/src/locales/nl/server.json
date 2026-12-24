@@ -1084,7 +1084,7 @@
     "couldntReadTheServersCrash": "Kon de crashbestanden van de server niet lezen ({{details}}).",
     "couldntSaveSettingWhy": "Kon de instelling niet opslaan ({{reason}}).",
     "couldntSaveTheSetting": "Kon de instelling niet opslaan.",
-    "hamFixLocal": "Start de server: Loner-Strike zet vóór elke start zijn gerepareerde versie terug. Of zet hem nu terug met “Repareren, opnieuw installeren” (“Status”).",
+    "hamFixLocal": "Start de server: Loner-Strike zet vóór elke start zijn gerepareerde versie terug. Of zet hem nu terug: druk op “Opnieuw installeren” onder “Repareren of verwijderen” op het tabblad “Status” van de server.",
     "hamFixRemote": "Herstart de server: die zet vóór elke start de gerepareerde versie van Loner-Strike terug. Blijft dit gebeuren, werk dan de Loner-Strike-bestanden van de server bij (“Status”).",
     "linkDiscordStatusChannelFirst": "Koppel eerst het Discord-statuskanaal van de server (“Website, downloads & Discord”) en zet dit daarna aan.",
     "linkThisServersDiscordChannel": "Koppel het Discord-kanaal van deze server bij “Website, downloads & Discord”.",
@@ -1484,7 +1484,7 @@
         "lineUp": "Uitlijnen",
         "loadComponents": "Componenten laden",
         "lockGroup": "Groep vergrendelen",
-        "mapSettings": "Mapinstellingen",
+        "mapSettings": "Mapeigenschappen",
         "merge": "Samenvoegen",
         "mergeCorners": "Hoeken samenvoegen",
         "mirror": "Spiegelen",
@@ -3933,13 +3933,13 @@
         "rad": "Belichting wordt berekend…",
         "vis": "Bezig met uitrekenen wat waarvandaan te zien is…"
       },
-      "textureNotFound": "De texture “{{name}}” staat in geen van de texturebestanden (WAD's) van de map. Voeg de WAD toe in “Mapinstellingen”, of geef die faces een andere texture.",
+      "textureNotFound": "De texture “{{name}}” staat in geen van de texturebestanden (WAD's) van de map. Voeg de WAD toe in “Mapeigenschappen”, of geef die faces een andere texture.",
       "thatAreaIsTooSmall": "Dat gebied is te klein of ligt te ver buiten om te compileren.",
       "theMapCompilerNeedsA": "De mapcompiler heeft een nieuwere Linux nodig dan deze (glibc 2.29 vereist; dit systeem heeft {{version}}): Ubuntu 20.04, Debian 11, Linux Mint 20 of nieuwer.",
       "theSdhltDownloadIsMissing": "In de SDHLT-download ontbreken programma's, dus hij is niet gebruikt.",
       "theresNoFreeFloor": "Er is geen vrije vloer binnen de cordon waarop de speler kan spawnen.",
       "wadNotFound": "Een texturebestand (WAD) dat de map noemt, kon niet gevonden worden.",
-      "wadNotOpened": "Het texturebestand {{file}} kon niet geopend worden. Controleer of het in de gamefolder staat, of verwijder het in “Mapinstellingen”."
+      "wadNotOpened": "Het texturebestand {{file}} kon niet geopend worden. Controleer of het in de gamefolder staat, of verwijder het in “Mapeigenschappen”."
     },
     "compileProfiles": {
       "badChoice": "{{switch}} verwacht een van {{choices}}, niet “{{value}}”.",
@@ -6073,7 +6073,7 @@
       "cloudflaredMissing": "cloudflared staat niet waar het hoort (/usr/bin/cloudflared).",
       "noCaddy": "Kon Caddy niet installeren, de webserver die de statuspagina HTTPS geeft.",
       "noCloudflared": "Kon cloudflared niet installeren, het tunnelprogramma van Cloudflare.",
-      "noPython": "Python 3 staat niet op de server. Druk op “Bijwerken” in “Overzicht”, onder “Onderhoud”, en probeer het dan opnieuw.",
+      "noPython": "Python 3 staat niet op de server. Werk de serverbestanden van Valve bij op het tabblad “Status” van de server (dat installeert Python ook), en probeer het dan opnieuw.",
       "noSudo": "De gebruiker {{user}} kan sudo niet zonder wachtwoord gebruiken, en dat is hiervoor nodig.",
       "portsTaken": "Een ander programma gebruikt poort 80 of 443 al op de server (een webserver?). Stop het, of kies Cloudflare Tunnel.",
       "serviceDidntStart": "De statusservice is niet gestart ({{reason}}).",

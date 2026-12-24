@@ -1084,7 +1084,7 @@
     "couldntReadTheServersCrash": "Impossibile leggere i file di crash del server ({{details}}).",
     "couldntSaveSettingWhy": "Impossibile salvare l'impostazione ({{reason}}).",
     "couldntSaveTheSetting": "Impossibile salvare l'impostazione.",
-    "hamFixLocal": "Avvia il server: Loner-Strike rimette la sua versione corretta prima di ogni avvio. Oppure rimettila subito con «Ripara», «Reinstalla» (Stato).",
+    "hamFixLocal": "Avvia il server: Loner-Strike rimette la sua versione corretta prima di ogni avvio. Oppure rimettila subito: premi «Reinstalla» in «Ripara o rimuovi», nella scheda «Stato» del server.",
     "hamFixRemote": "Riavvia il server: rimette la versione corretta di Loner-Strike prima di ogni avvio. Se il problema resta, aggiorna i file di Loner-Strike sul server (Stato).",
     "linkDiscordStatusChannelFirst": "Prima collega il canale di stato Discord del server («Sito, download e Discord»), poi attiva questa opzione.",
     "linkThisServersDiscordChannel": "Collega il canale Discord di questo server in «Sito, download e Discord».",
@@ -1484,7 +1484,7 @@
         "lineUp": "Allinea",
         "loadComponents": "Carica componenti",
         "lockGroup": "Blocca gruppo",
-        "mapSettings": "Impostazioni della mappa",
+        "mapSettings": "Proprietà della mappa",
         "merge": "Unisci",
         "mergeCorners": "Unisci i vertici",
         "mirror": "Specchia",
@@ -3933,13 +3933,13 @@
         "rad": "Illuminazione…",
         "vis": "Calcolo di cosa si vede da dove…"
       },
-      "textureNotFound": "La texture «{{name}}» non è in nessuno dei file di texture della mappa (WAD). Aggiungi il suo WAD in «Impostazioni della mappa», o dipingi quelle facce con un'altra texture.",
+      "textureNotFound": "La texture «{{name}}» non è in nessuno dei file di texture della mappa (WAD). Aggiungi il suo WAD in «Proprietà della mappa», o dipingi quelle facce con un'altra texture.",
       "thatAreaIsTooSmall": "Quell'area è troppo piccola o troppo lontana per compilarla.",
       "theMapCompilerNeedsA": "Il compilatore di mappe richiede un Linux più recente di questo (serve glibc 2.29; questo sistema ha la {{version}}): Ubuntu 20.04, Debian 11, Linux Mint 20 o successivi.",
       "theSdhltDownloadIsMissing": "Al download di SDHLT mancano alcuni programmi, quindi non è stato usato.",
       "theresNoFreeFloor": "Nel cordon non c'è pavimento libero su cui far spawnare il giocatore.",
       "wadNotFound": "Impossibile trovare un file di texture (WAD) elencato dalla mappa.",
-      "wadNotOpened": "Impossibile aprire il file di texture {{file}}. Controlla che sia nella cartella del gioco, o rimuovilo in «Impostazioni della mappa»."
+      "wadNotOpened": "Impossibile aprire il file di texture {{file}}. Controlla che sia nella cartella del gioco, o rimuovilo in «Proprietà della mappa»."
     },
     "compileProfiles": {
       "badChoice": "{{switch}} accetta uno tra {{choices}}, non «{{value}}».",
@@ -6073,7 +6073,7 @@
       "cloudflaredMissing": "cloudflared non è dove dovrebbe essere (/usr/bin/cloudflared).",
       "noCaddy": "Impossibile installare Caddy, il server web che dà l'HTTPS alla pagina di stato.",
       "noCloudflared": "Impossibile installare cloudflared, il programma del tunnel di Cloudflare.",
-      "noPython": "Python 3 non è sul server. Premi «Aggiorna» in «Panoramica», sotto «Manutenzione», poi riprova.",
+      "noPython": "Python 3 non è sul server. Aggiorna i file server di Valve nella scheda «Stato» del server (così si installa anche Python), poi riprova.",
       "noSudo": "L'utente {{user}} non può usare sudo senza password, e questo ne ha bisogno.",
       "portsTaken": "Un altro programma usa già la porta 80 o 443 sul server (un server web?). Fermalo, o scegli Cloudflare Tunnel.",
       "serviceDidntStart": "Il servizio di stato non è partito ({{reason}}).",

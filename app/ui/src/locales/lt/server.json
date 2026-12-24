@@ -1118,7 +1118,7 @@
     "couldntReadTheServersCrash": "Nepavyko nuskaityti serverio lūžių failų ({{details}}).",
     "couldntSaveSettingWhy": "Nepavyko išsaugoti nustatymo ({{reason}}).",
     "couldntSaveTheSetting": "Nepavyko išsaugoti nustatymo.",
-    "hamFixLocal": "Paleisk serverį: Loner-Strike prieš kiekvieną paleidimą grąžina savo pataisytą versiją. Arba grąžink ją dabar skiltyje „Būsena“: „Pataisyti“ › „Įdiegti iš naujo“.",
+    "hamFixLocal": "Paleisk serverį: Loner-Strike prieš kiekvieną paleidimą grąžina savo pataisytą versiją. Arba grąžink ją dabar: serverio skirtuke „Būsena“, skiltyje „Pataisyti arba pašalinti“, spausk „Įdiegti iš naujo“.",
     "hamFixRemote": "Paleisk serverį iš naujo: prieš kiekvieną paleidimą jis grąžina Loner-Strike pataisytą versiją. Jei tai nepraeina, atnaujink serverio Loner-Strike failus (skiltis „Būsena“).",
     "linkDiscordStatusChannelFirst": "Pirmiausia susiek serverio Discord būsenos kanalą („Svetainė, atsisiuntimai ir Discord“), tada įjunk tai.",
     "linkThisServersDiscordChannel": "Susiek šio serverio Discord kanalą skiltyje „Svetainė, atsisiuntimai ir Discord“.",
@@ -1535,7 +1535,7 @@
         "lineUp": "Sulygiuoti",
         "loadComponents": "Įkelti komponentus",
         "lockGroup": "Užrakinti grupę",
-        "mapSettings": "Žemėlapio nustatymai",
+        "mapSettings": "Žemėlapio savybės",
         "merge": "Sujungti",
         "mergeCorners": "Sujungti kampus",
         "mirror": "Atspindėti",
@@ -4040,13 +4040,13 @@
         "rad": "Apšviečiama…",
         "vis": "Skaičiuojama, kas iš kur matosi…"
       },
-      "textureNotFound": "Tekstūros „{{name}}“ nėra jokiame žemėlapio tekstūrų faile (WAD). Pridėk jos WAD lange „Žemėlapio nustatymai“ arba tas plokštumas nudažyk kita tekstūra.",
+      "textureNotFound": "Tekstūros „{{name}}“ nėra jokiame žemėlapio tekstūrų faile (WAD). Pridėk jos WAD lange „Žemėlapio savybės“ arba tas plokštumas nudažyk kita tekstūra.",
       "thatAreaIsTooSmall": "Ši sritis per maža arba per toli, kad būtų kompiliuojama.",
       "theMapCompilerNeedsA": "Žemėlapių kompiliatoriui reikia naujesnio Linux nei šis (reikia glibc 2.29; šioje sistemoje {{version}}): Ubuntu 20.04, Debian 11, Linux Mint 20 ar naujesnio.",
       "theSdhltDownloadIsMissing": "SDHLT atsisiuntime trūksta kai kurių programų, todėl jis nenaudotas.",
       "theresNoFreeFloor": "Kordone nėra laisvų grindų, ant kurių žaidėjas galėtų atsispawninti.",
       "wadNotFound": "Nepavyko rasti žemėlapio sąraše esančio tekstūrų failo (WAD).",
-      "wadNotOpened": "Nepavyko atidaryti tekstūrų failo {{file}}. Patikrink, ar jis žaidimo aplanke, arba pašalink jį lange „Žemėlapio nustatymai“."
+      "wadNotOpened": "Nepavyko atidaryti tekstūrų failo {{file}}. Patikrink, ar jis žaidimo aplanke, arba pašalink jį lange „Žemėlapio savybės“."
     },
     "compileProfiles": {
       "badChoice": "{{switch}} priima vieną iš: {{choices}}, ne „{{value}}“.",
@@ -6286,7 +6286,7 @@
       "cloudflaredMissing": "cloudflared nėra ten, kur turėtų būti (/usr/bin/cloudflared).",
       "noCaddy": "Nepavyko įdiegti Caddy – žiniatinklio serverio, kuris būsenos puslapiui suteikia HTTPS.",
       "noCloudflared": "Nepavyko įdiegti cloudflared – Cloudflare tunelio programos.",
-      "noPython": "Serveryje nėra Python 3. Skirtuke „Apžvalga“, skiltyje „Priežiūra“, spausk „Atnaujinti“, tada bandyk dar kartą.",
+      "noPython": "Serveryje nėra Python 3. Atnaujink Valve serverio failus serverio skirtuke „Būsena“ (taip įdiegiamas ir jis), tada bandyk dar kartą.",
       "noSudo": "Naudotojas {{user}} negali naudoti sudo be slaptažodžio, o tam to reikia.",
       "portsTaken": "Kita programa serveryje jau naudoja prievadą 80 arba 443 (žiniatinklio serveris?). Sustabdyk ją arba pasirink Cloudflare Tunnel.",
       "serviceDidntStart": "Būsenos servisas nepasileido ({{reason}}).",

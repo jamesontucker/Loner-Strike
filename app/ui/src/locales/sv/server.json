@@ -1084,7 +1084,7 @@
     "couldntReadTheServersCrash": "Kunde inte läsa serverns kraschfiler ({{details}}).",
     "couldntSaveSettingWhy": "Kunde inte spara inställningen ({{reason}}).",
     "couldntSaveTheSetting": "Kunde inte spara inställningen.",
-    "hamFixLocal": "Starta servern: Loner-Strike lägger tillbaka sin fixade version före varje start. Eller lägg tillbaka den nu med ”Reparera, installera om” (Hälsa).",
+    "hamFixLocal": "Starta servern: Loner-Strike lägger tillbaka sin fixade version före varje start. Eller lägg tillbaka den nu: tryck på ”Installera om” under ”Reparera eller ta bort” på serverns flik ”Hälsa”.",
     "hamFixRemote": "Starta om servern: den lägger tillbaka Loner-Strikes fixade version före varje start. Kvarstår det uppdaterar du serverns Loner-Strike-filer (”Hälsa”).",
     "linkDiscordStatusChannelFirst": "Koppla först serverns Discord-statuskanal (”Webbplats, nedladdningar & Discord”) och slå sedan på det här.",
     "linkThisServersDiscordChannel": "Koppla serverns Discord-kanal under ”Webbplats, nedladdningar & Discord”.",
@@ -1484,7 +1484,7 @@
         "lineUp": "Linjera",
         "loadComponents": "Läs in komponenter",
         "lockGroup": "Lås grupp",
-        "mapSettings": "Baninställningar",
+        "mapSettings": "Banegenskaper",
         "merge": "Slå ihop",
         "mergeCorners": "Slå ihop hörn",
         "mirror": "Spegla",
@@ -3933,13 +3933,13 @@
         "rad": "Ljussätter…",
         "vis": "Räknar ut vad som syns varifrån…"
       },
-      "textureNotFound": "Texturen ”{{name}}” finns inte i någon av banans texturfiler (WAD). Lägg till dess WAD under ”Baninställningar”, eller måla de ytorna med en annan textur.",
+      "textureNotFound": "Texturen ”{{name}}” finns inte i någon av banans texturfiler (WAD). Lägg till dess WAD under ”Banegenskaper”, eller måla de ytorna med en annan textur.",
       "thatAreaIsTooSmall": "Det området är för litet eller ligger för långt ut för att kompileras.",
       "theMapCompilerNeedsA": "Bankompilatorn kräver en nyare Linux än den här (den kräver glibc 2.29; systemet har {{version}}): Ubuntu 20.04, Debian 11, Linux Mint 20 eller nyare.",
       "theSdhltDownloadIsMissing": "SDHLT-nedladdningen saknar några av sina program, så den användes inte.",
       "theresNoFreeFloor": "Det finns inget fritt golv inom cordon där spelaren kan spawna.",
       "wadNotFound": "En texturfil (WAD) som banan listar kunde inte hittas.",
-      "wadNotOpened": "Texturfilen {{file}} kunde inte öppnas. Kontrollera att den ligger i spelmappen, eller ta bort den under ”Baninställningar”."
+      "wadNotOpened": "Texturfilen {{file}} kunde inte öppnas. Kontrollera att den ligger i spelmappen, eller ta bort den under ”Banegenskaper”."
     },
     "compileProfiles": {
       "badChoice": "{{switch}} tar ett av {{choices}}, inte ”{{value}}”.",
@@ -6073,7 +6073,7 @@
       "cloudflaredMissing": "cloudflared ligger inte där det ska (/usr/bin/cloudflared).",
       "noCaddy": "Kunde inte installera Caddy, webbservern som ger statussidan HTTPS.",
       "noCloudflared": "Kunde inte installera cloudflared, Cloudflares tunnelprogram.",
-      "noPython": "Python 3 finns inte på servern. Tryck på ”Uppdatera” under ”Översikt > Underhåll” och försök sedan igen.",
+      "noPython": "Python 3 finns inte på servern. Uppdatera Valves serverfiler på serverns flik ”Hälsa” (då installeras Python också) och försök sedan igen.",
       "noSudo": "Användaren {{user}} kan inte använda sudo utan lösenord, och det behövs här.",
       "portsTaken": "Ett annat program använder redan port 80 eller 443 på servern (en webbserver?). Stoppa det, eller välj Cloudflare Tunnel.",
       "serviceDidntStart": "Statustjänsten startade inte ({{reason}}).",

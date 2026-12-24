@@ -1084,7 +1084,7 @@
     "couldntReadTheServersCrash": "Serveri krahhifailide lugemine ebaõnnestus ({{details}}).",
     "couldntSaveSettingWhy": "Seade salvestamine ebaõnnestus ({{reason}}).",
     "couldntSaveTheSetting": "Seade salvestamine ebaõnnestus.",
-    "hamFixLocal": "Käivita server: Loner-Strike paneb enne iga käivitust oma parandatud versiooni tagasi. Või pane see kohe tagasi nupuga „Paranda“, „Installi uuesti“ (Seisund).",
+    "hamFixLocal": "Käivita server: Loner-Strike paneb enne iga käivitust oma parandatud versiooni tagasi. Või pane see kohe tagasi: vajuta serveri vahekaardil „Seisund“ jaotises „Paranda või eemalda“ nuppu „Installi uuesti“.",
     "hamFixRemote": "Taaskäivita server: see paneb enne iga käivitust Loner-Strike'i parandatud versiooni tagasi. Kui probleem püsib, uuenda serveri Loner-Strike'i faile (Seisund).",
     "linkDiscordStatusChannelFirst": "Ühenda enne serveri Discordi olekukanal („Veebileht, allalaadimised ja Discord“), siis lülita see sisse.",
     "linkThisServersDiscordChannel": "Seo selle serveri Discordi kanal jaotises „Veebileht, allalaadimised ja Discord“.",
@@ -1484,7 +1484,7 @@
         "lineUp": "Joondamine",
         "loadComponents": "Komponentide laadimine",
         "lockGroup": "Rühma lukustamine",
-        "mapSettings": "Kaardi seaded",
+        "mapSettings": "Kaardi omadused",
         "merge": "Ühendamine",
         "mergeCorners": "Nurkade ühendamine",
         "mirror": "Peegeldamine",
@@ -3933,13 +3933,13 @@
         "rad": "Valgustamine…",
         "vis": "Arvutamine, mis kust paistab…"
       },
-      "textureNotFound": "Tekstuuri „{{name}}“ pole üheski kaardi tekstuurifailis (WAD). Lisa selle WAD jaotises „Kaardi seaded“ või värvi need tahud teise tekstuuriga.",
+      "textureNotFound": "Tekstuuri „{{name}}“ pole üheski kaardi tekstuurifailis (WAD). Lisa selle WAD jaotises „Kaardi omadused“ või värvi need tahud teise tekstuuriga.",
       "thatAreaIsTooSmall": "See ala on kompileerimiseks liiga väike või liiga kaugel.",
       "theMapCompilerNeedsA": "Kaardikompilaator vajab sellest uuemat Linuxit (vaja on glibc 2.29; selles süsteemis on {{version}}): Ubuntu 20.04, Debian 11, Linux Mint 20 või uuem.",
       "theSdhltDownloadIsMissing": "SDHLT allalaadimisest puuduvad mõned programmid, seega seda ei kasutatud.",
       "theresNoFreeFloor": "Kordonis pole vaba põrandat, millele mängija saaks spawnida.",
       "wadNotFound": "Ühte kaardi loetletud tekstuurifaili (WAD) ei leitud.",
-      "wadNotOpened": "Tekstuurifaili {{file}} ei õnnestunud avada. Kontrolli, et see on mängukaustas, või eemalda see jaotises „Kaardi seaded“."
+      "wadNotOpened": "Tekstuurifaili {{file}} ei õnnestunud avada. Kontrolli, et see on mängukaustas, või eemalda see jaotises „Kaardi omadused“."
     },
     "compileProfiles": {
       "badChoice": "{{switch}} võtab ühe järgmistest: {{choices}}, mitte „{{value}}“.",
@@ -6073,7 +6073,7 @@
       "cloudflaredMissing": "cloudflared pole seal, kus peaks (/usr/bin/cloudflared).",
       "noCaddy": "Caddy installimine ebaõnnestus (veebiserver, mis annab olekulehele HTTPS-i).",
       "noCloudflared": "cloudflared'i installimine ebaõnnestus (Cloudflare'i tunneliprogramm).",
-      "noPython": "Serveris pole Python 3-e. Vajuta vahekaardil „Ülevaade“ jaotises „Hooldus“ nuppu „Uuenda“, siis proovi uuesti.",
+      "noPython": "Serveris pole Python 3-e. Uuenda serveri vahekaardil „Seisund“ Valve'i serverifaile (see paigaldab ka Pythoni), siis proovi uuesti.",
       "noSudo": "Kasutaja {{user}} ei saa kasutada sudo't ilma paroolita, mida see vajab.",
       "portsTaken": "Mõni teine programm kasutab serveris juba porti 80 või 443 (veebiserver?). Peata see või vali Cloudflare Tunnel.",
       "serviceDidntStart": "Olekuteenus ei käivitunud ({{reason}}).",

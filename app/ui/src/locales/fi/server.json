@@ -1084,7 +1084,7 @@
     "couldntReadTheServersCrash": "Palvelimen kaatumistiedostoja ei voitu lukea ({{details}}).",
     "couldntSaveSettingWhy": "Asetuksen tallennus epäonnistui ({{reason}}).",
     "couldntSaveTheSetting": "Asetuksen tallennus epäonnistui.",
-    "hamFixLocal": "Käynnistä palvelin: Loner-Strike palauttaa korjatun version ennen jokaista käynnistystä. Tai palauta se nyt valinnalla ”Korjaa” tai ”Asenna uudelleen” (Kunto).",
+    "hamFixLocal": "Käynnistä palvelin: Loner-Strike palauttaa korjatun version ennen jokaista käynnistystä. Tai palauta se nyt: paina palvelimen ”Kunto”-välilehdellä kohdassa ”Korjaa tai poista” painiketta ”Asenna uudelleen”.",
     "hamFixRemote": "Käynnistä palvelin uudelleen: se palauttaa Loner-Striken korjatun version ennen jokaista käynnistystä. Jos tämä ei häviä, päivitä palvelimen Loner-Strike-tiedostot (Kunto).",
     "linkDiscordStatusChannelFirst": "Yhdistä ensin palvelimen Discord-tilakanava (Verkkosivu, lataukset ja Discord) ja ota tämä sitten käyttöön.",
     "linkThisServersDiscordChannel": "Yhdistä tämän palvelimen Discord-kanava kohdassa ”Verkkosivu, lataukset ja Discord”.",
@@ -1484,7 +1484,7 @@
         "lineUp": "Tasaus",
         "loadComponents": "Komponenttien lataus",
         "lockGroup": "Ryhmän lukitus",
-        "mapSettings": "Kartan asetukset",
+        "mapSettings": "Kartan ominaisuudet",
         "merge": "Yhdistäminen",
         "mergeCorners": "Kulmien yhdistäminen",
         "mirror": "Peilaus",
@@ -3933,13 +3933,13 @@
         "rad": "Valaistaan…",
         "vis": "Lasketaan, mitä mistäkin näkyy…"
       },
-      "textureNotFound": "Tekstuuri ”{{name}}” ei ole missään kartan tekstuuritiedostossa (WAD). Lisää sen WAD kohdassa ”Kartan asetukset” tai maalaa nuo pinnat toisella tekstuurilla.",
+      "textureNotFound": "Tekstuuri ”{{name}}” ei ole missään kartan tekstuuritiedostossa (WAD). Lisää sen WAD kohdassa ”Kartan ominaisuudet” tai maalaa nuo pinnat toisella tekstuurilla.",
       "thatAreaIsTooSmall": "Alue on liian pieni tai liian kaukana käännettäväksi.",
       "theMapCompilerNeedsA": "Karttakääntäjä tarvitsee tätä uudemman Linuxin (se tarvitsee glibc 2.29:n; tässä järjestelmässä on {{version}}): Ubuntu 20.04, Debian 11, Linux Mint 20 tai uudempi.",
       "theSdhltDownloadIsMissing": "SDHLT-latauksesta puuttuu osa sen ohjelmista, joten sitä ei käytetty.",
       "theresNoFreeFloor": "Rajauksen sisällä ei ole vapaata lattiaa, jolle pelaaja voisi spawnata.",
       "wadNotFound": "Kartan listaamaa tekstuuritiedostoa (WAD) ei löytynyt.",
-      "wadNotOpened": "Tekstuuritiedostoa {{file}} ei voitu avata. Tarkista, että se on pelikansiossa, tai poista se kohdassa ”Kartan asetukset”."
+      "wadNotOpened": "Tekstuuritiedostoa {{file}} ei voitu avata. Tarkista, että se on pelikansiossa, tai poista se kohdassa ”Kartan ominaisuudet”."
     },
     "compileProfiles": {
       "badChoice": "{{switch}} hyväksyy jonkin näistä: {{choices}}, ei ”{{value}}”.",
@@ -6073,7 +6073,7 @@
       "cloudflaredMissing": "cloudflared ei ole siellä, missä sen pitäisi olla (/usr/bin/cloudflared).",
       "noCaddy": "Caddya ei voitu asentaa. Se on verkkopalvelin, joka antaa tilasivulle HTTPS:n.",
       "noCloudflared": "cloudflaredia, Cloudflaren tunneliohjelmaa, ei voitu asentaa.",
-      "noPython": "Palvelimella ei ole Python 3:a. Paina ”Päivitä” kohdassa ”Yleiskatsaus > Huolto” ja yritä uudelleen.",
+      "noPython": "Palvelimella ei ole Python 3:a. Päivitä Valven palvelintiedostot palvelimen ”Kunto”-välilehdellä (se asentaa myös Pythonin) ja yritä uudelleen.",
       "noSudo": "Käyttäjä {{user}} ei voi käyttää sudoa ilman salasanaa, ja tämä tarvitsee sitä.",
       "portsTaken": "Jokin toinen ohjelma käyttää jo porttia 80 tai 443 palvelimella (verkkopalvelin?). Pysäytä se tai valitse Cloudflare Tunnel.",
       "serviceDidntStart": "Tilapalvelu ei käynnistynyt ({{reason}}).",

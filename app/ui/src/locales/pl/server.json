@@ -1152,7 +1152,7 @@
     "couldntReadTheServersCrash": "Nie udało się odczytać plików crashy serwera ({{details}}).",
     "couldntSaveSettingWhy": "Nie udało się zapisać ustawienia ({{reason}}).",
     "couldntSaveTheSetting": "Nie udało się zapisać ustawienia.",
-    "hamFixLocal": "Uruchom serwer: Loner-Strike przed każdym startem przywraca swoją poprawioną wersję. Albo przywróć ją od razu przyciskiem „Napraw > Zainstaluj ponownie” (zakładka Stan).",
+    "hamFixLocal": "Uruchom serwer: Loner-Strike przed każdym startem przywraca swoją poprawioną wersję. Albo przywróć ją od razu: w zakładce Stan serwera, w sekcji „Napraw lub usuń”, kliknij „Zainstaluj ponownie”.",
     "hamFixRemote": "Zrestartuj serwer: przed każdym startem przywraca poprawioną wersję od Loner-Strike. Jeśli to nie zniknie, zaktualizuj pliki Loner-Strike na serwerze (zakładka Stan).",
     "linkDiscordStatusChannelFirst": "Najpierw podłącz kanał statusu serwera na Discordzie (Strona, pobieranie i Discord), a potem to włącz.",
     "linkThisServersDiscordChannel": "Połącz kanał Discord tego serwera w zakładce „Strona, pobieranie i Discord”.",
@@ -1586,7 +1586,7 @@
         "lineUp": "Wyrównanie",
         "loadComponents": "Wczytanie komponentów",
         "lockGroup": "Zablokowanie grupy",
-        "mapSettings": "Ustawienia mapy",
+        "mapSettings": "Właściwości mapy",
         "merge": "Scalenie",
         "mergeCorners": "Scalenie wierzchołków",
         "mirror": "Odbicie",
@@ -4147,13 +4147,13 @@
         "rad": "Oświetlanie…",
         "vis": "Ustalanie, co skąd widać…"
       },
-      "textureNotFound": "Tekstury „{{name}}” nie ma w żadnym pliku tekstur mapy (WAD). Dodaj jej WAD w ustawieniach mapy albo pomaluj te ściany inną teksturą.",
+      "textureNotFound": "Tekstury „{{name}}” nie ma w żadnym pliku tekstur mapy (WAD). Dodaj jej WAD we właściwościach mapy albo pomaluj te ściany inną teksturą.",
       "thatAreaIsTooSmall": "Ten obszar jest za mały albo za daleko, żeby go skompilować.",
       "theMapCompilerNeedsA": "Kompilator map potrzebuje nowszego Linuksa niż ten (wymaga glibc 2.29; ten system ma {{version}}): Ubuntu 20.04, Debian 11, Linux Mint 20 lub nowszego.",
       "theSdhltDownloadIsMissing": "W pobranym SDHLT brakuje niektórych programów, więc go nie użyto.",
       "theresNoFreeFloor": "W kordonie nie ma wolnej podłogi, na której gracz mógłby się zespawnować.",
       "wadNotFound": "Nie znaleziono pliku tekstur (WAD), który mapa ma na liście.",
-      "wadNotOpened": "Nie udało się otworzyć pliku tekstur {{file}}. Sprawdź, czy jest w folderze gry, albo usuń go w ustawieniach mapy."
+      "wadNotOpened": "Nie udało się otworzyć pliku tekstur {{file}}. Sprawdź, czy jest w folderze gry, albo usuń go we właściwościach mapy."
     },
     "compileProfiles": {
       "badChoice": "{{switch}} przyjmuje jedno z: {{choices}}, a nie „{{value}}”.",
@@ -6499,7 +6499,7 @@
       "cloudflaredMissing": "Programu cloudflared nie ma tam, gdzie powinien być (/usr/bin/cloudflared).",
       "noCaddy": "Nie udało się zainstalować Caddy, serwera WWW, który daje stronie statusu HTTPS.",
       "noCloudflared": "Nie udało się zainstalować cloudflared, programu tunelu Cloudflare.",
-      "noPython": "Na serwerze nie ma Pythona 3. Kliknij „Zaktualizuj” w „Przegląd > Konserwacja” i spróbuj ponownie.",
+      "noPython": "Na serwerze nie ma Pythona 3. Zaktualizuj pliki serwera Valve w zakładce Stan serwera (to instaluje także Pythona) i spróbuj ponownie.",
       "noSudo": "Użytkownik {{user}} nie może używać sudo bez hasła, a to jest tu potrzebne.",
       "portsTaken": "Inny program używa już portu 80 albo 443 na serwerze (serwer WWW?). Zatrzymaj go albo wybierz Cloudflare Tunnel.",
       "serviceDidntStart": "Usługa statusu się nie uruchomiła ({{reason}}).",

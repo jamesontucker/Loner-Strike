@@ -1118,7 +1118,7 @@
     "couldntReadTheServersCrash": "Neizdevās nolasīt servera avāriju failus ({{details}}).",
     "couldntSaveSettingWhy": "Neizdevās saglabāt iestatījumu ({{reason}}).",
     "couldntSaveTheSetting": "Neizdevās saglabāt iestatījumu.",
-    "hamFixLocal": "Palaid serveri: Loner-Strike pirms katras palaišanas atliek atpakaļ savu salaboto versiju. Vai atliec to atpakaļ tagad ar „Salabot”, „Pārinstalēt” (cilnē „Stāvoklis”).",
+    "hamFixLocal": "Palaid serveri: Loner-Strike pirms katras palaišanas atliek atpakaļ savu salaboto versiju. Vai atliec to atpakaļ tagad: servera cilnē „Stāvoklis” sadaļā „Salabot vai noņemt” nospied „Pārinstalēt”.",
     "hamFixRemote": "Restartē serveri: pirms katras palaišanas tas atliek atpakaļ Loner-Strike salaboto versiju. Ja tas nepāriet, atjaunini servera Loner-Strike failus (cilnē „Stāvoklis”).",
     "linkDiscordStatusChannelFirst": "Vispirms piesaisti servera Discord statusa kanālu („Vietne, lejupielādes un Discord”), tad ieslēdz šo.",
     "linkThisServersDiscordChannel": "Piesaisti šī servera Discord kanālu sadaļā „Vietne, lejupielādes un Discord”.",
@@ -1535,7 +1535,7 @@
         "lineUp": "Nolīdzināt",
         "loadComponents": "Ielādēt komponentus",
         "lockGroup": "Bloķēt grupu",
-        "mapSettings": "Kartes iestatījumi",
+        "mapSettings": "Kartes īpašības",
         "merge": "Apvienot",
         "mergeCorners": "Apvienot stūrus",
         "mirror": "Spoguļot",
@@ -4040,13 +4040,13 @@
         "rad": "Apgaismo…",
         "vis": "Aprēķina, kas no kurienes redzams…"
       },
-      "textureNotFound": "Tekstūra „{{name}}” nav nevienā no kartes tekstūru failiem (WAD). Pievieno tās WAD sadaļā „Kartes iestatījumi” vai nokrāso šīs virsmas ar citu tekstūru.",
+      "textureNotFound": "Tekstūra „{{name}}” nav nevienā no kartes tekstūru failiem (WAD). Pievieno tās WAD sadaļā „Kartes īpašības” vai nokrāso šīs virsmas ar citu tekstūru.",
       "thatAreaIsTooSmall": "Šis apgabals ir par mazu vai par tālu, lai to kompilētu.",
       "theMapCompilerNeedsA": "Karšu kompilatoram vajag jaunāku Linux nekā šis (vajag glibc 2.29; šajā sistēmā ir {{version}}): Ubuntu 20.04, Debian 11, Linux Mint 20 vai jaunāku.",
       "theSdhltDownloadIsMissing": "Lejupielādētajam SDHLT trūkst dažu programmu, tāpēc tas netika izmantots.",
       "theresNoFreeFloor": "Kordonā nav brīvas grīdas, uz kuras spēlētājs varētu spawnoties.",
       "wadNotFound": "Neizdevās atrast tekstūru failu (WAD), kas norādīts kartē.",
-      "wadNotOpened": "Tekstūru failu {{file}} neizdevās atvērt. Pārbaudi, vai tas ir spēles mapē, vai noņem to sadaļā „Kartes iestatījumi”."
+      "wadNotOpened": "Tekstūru failu {{file}} neizdevās atvērt. Pārbaudi, vai tas ir spēles mapē, vai noņem to sadaļā „Kartes īpašības”."
     },
     "compileProfiles": {
       "badChoice": "{{switch}} pieņem vienu no: {{choices}}, nevis „{{value}}”.",
@@ -6286,7 +6286,7 @@
       "cloudflaredMissing": "cloudflared nav tur, kur tam jābūt (/usr/bin/cloudflared).",
       "noCaddy": "Neizdevās instalēt Caddy – tīmekļa serveri, kas statusa lapai dod HTTPS.",
       "noCloudflared": "Neizdevās instalēt cloudflared – Cloudflare tuneļa programmu.",
-      "noPython": "Serverī nav Python 3. Cilnē „Pārskats” sadaļā „Uzturēšana” nospied „Atjaunināt”, tad mēģini vēlreiz.",
+      "noPython": "Serverī nav Python 3. Atjaunini Valve servera failus servera cilnē „Stāvoklis” (tas uzinstalē arī to), tad mēģini vēlreiz.",
       "noSudo": "Lietotājs {{user}} nevar lietot sudo bez paroles, bet tas šeit vajadzīgs.",
       "portsTaken": "Cita programma serverī jau izmanto portu 80 vai 443 (tīmekļa serveris?). Aptur to vai izvēlies Cloudflare Tunnel.",
       "serviceDidntStart": "Statusa serviss nepalaidās ({{reason}}).",

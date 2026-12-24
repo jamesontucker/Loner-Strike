@@ -1084,7 +1084,7 @@
     "couldntReadTheServersCrash": "Nem sikerült beolvasni a szerver összeomlásfájljait ({{details}}).",
     "couldntSaveSettingWhy": "Nem sikerült menteni a beállítást ({{reason}}).",
     "couldntSaveTheSetting": "Nem sikerült menteni a beállítást.",
-    "hamFixLocal": "Indítsd el a szervert: a Loner-Strike minden indítás előtt visszarakja a saját javított változatát. Vagy rakd vissza most: „Javítás”, „Újratelepítés” (Állapot).",
+    "hamFixLocal": "Indítsd el a szervert: a Loner-Strike minden indítás előtt visszarakja a saját javított változatát. Vagy rakd vissza most: a szerver „Állapot” fülén, a „Javítás vagy eltávolítás” alatt nyomd meg az „Újratelepítés” gombot.",
     "hamFixRemote": "Indítsd újra a szervert: minden indítás előtt visszarakja a Loner-Strike javított változatát. Ha nem múlik el, frissítsd a szerver Loner-Strike-fájljait (Állapot).",
     "linkDiscordStatusChannelFirst": "Előbb kapcsold össze a szerver Discord-állapotcsatornáját (Weboldal, letöltések és Discord), aztán kapcsold be ezt.",
     "linkThisServersDiscordChannel": "Kapcsold össze a szerver Discord-csatornáját a „Weboldal, letöltések és Discord” fülön.",
@@ -1484,7 +1484,7 @@
         "lineUp": "Sorba igazítás",
         "loadComponents": "Komponensek betöltése",
         "lockGroup": "Csoport zárolása",
-        "mapSettings": "Pályabeállítások",
+        "mapSettings": "Pálya tulajdonságai",
         "merge": "Összevonás",
         "mergeCorners": "Csúcsok összevonása",
         "mirror": "Tükrözés",
@@ -3933,13 +3933,13 @@
         "rad": "Világítás…",
         "vis": "Annak kiszámítása, mi honnan látszik…"
       },
-      "textureNotFound": "A(z) „{{name}}” textúra nincs benne a pálya egyik textúrafájljában (WAD) sem. Add hozzá a WAD-ját a „Pályabeállítások” ablakban, vagy fesd be azokat a lapokat egy másik textúrával.",
+      "textureNotFound": "A(z) „{{name}}” textúra nincs benne a pálya egyik textúrafájljában (WAD) sem. Add hozzá a WAD-ját a „Pálya tulajdonságai” ablakban, vagy fesd be azokat a lapokat egy másik textúrával.",
       "thatAreaIsTooSmall": "Ez a terület túl kicsi vagy túl messze van a fordításhoz.",
       "theMapCompilerNeedsA": "A pályafordítónak ennél újabb Linux kell (glibc 2.29 kell hozzá; ezen a rendszeren ez van: {{version}}): Ubuntu 20.04, Debian 11, Linux Mint 20 vagy újabb.",
       "theSdhltDownloadIsMissing": "Az SDHLT letöltéséből hiányzik néhány program, ezért nem lett használva.",
       "theresNoFreeFloor": "A cordonban nincs szabad padló, ahol a játékos spawnolhatna.",
       "wadNotFound": "Nem található egy textúrafájl (WAD), amit a pálya felsorol.",
-      "wadNotOpened": "Nem sikerült megnyitni a(z) {{file}} textúrafájlt. Ellenőrizd, hogy a játék mappájában van-e, vagy távolítsd el a „Pályabeállítások” ablakban."
+      "wadNotOpened": "Nem sikerült megnyitni a(z) {{file}} textúrafájlt. Ellenőrizd, hogy a játék mappájában van-e, vagy távolítsd el a „Pálya tulajdonságai” ablakban."
     },
     "compileProfiles": {
       "badChoice": "{{switch}}: ezek egyike kell: {{choices}}, nem „{{value}}”.",
@@ -6073,7 +6073,7 @@
       "cloudflaredMissing": "A cloudflared nincs ott, ahol lennie kellene (/usr/bin/cloudflared).",
       "noCaddy": "Nem sikerült telepíteni a Caddyt, a webszervert, ami HTTPS-t ad az állapotoldalnak.",
       "noCloudflared": "Nem sikerült telepíteni a cloudflaredet, a Cloudflare alagútprogramját.",
-      "noPython": "A szerveren nincs Python 3. Nyomd meg a „Frissítés” gombot az „Áttekintés” fülön, a „Karbantartás” alatt, aztán próbáld újra.",
+      "noPython": "A szerveren nincs Python 3. Frissítsd a Valve szerverfájljait a szerver „Állapot” fülén (ez azt is feltelepíti), aztán próbáld újra.",
       "noSudo": "A(z) {{user}} felhasználó nem használhatja a sudót jelszó nélkül, pedig ehhez ez kell.",
       "portsTaken": "A szerveren egy másik program már használja a 80-as vagy a 443-as portot (egy webszerver?). Állítsd le, vagy válaszd a Cloudflare Tunnelt.",
       "serviceDidntStart": "Az állapotszolgáltatás nem indult el ({{reason}}).",

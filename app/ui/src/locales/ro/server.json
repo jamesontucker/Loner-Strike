@@ -1118,7 +1118,7 @@
     "couldntReadTheServersCrash": "Nu s-au putut citi fișierele de crash ale serverului ({{details}}).",
     "couldntSaveSettingWhy": "Nu s-a putut salva setarea ({{reason}}).",
     "couldntSaveTheSetting": "Nu s-a putut salva setarea.",
-    "hamFixLocal": "Pornește serverul: Loner-Strike pune la loc versiunea lui reparată înainte de fiecare pornire. Sau pune-o la loc acum cu „Repară”, „Reinstalează” (Stare).",
+    "hamFixLocal": "Pornește serverul: Loner-Strike pune la loc versiunea lui reparată înainte de fiecare pornire. Sau pune-o la loc acum: apasă „Reinstalează” la „Repară sau elimină”, în fila Stare a serverului.",
     "hamFixRemote": "Repornește serverul: pune la loc versiunea reparată de Loner-Strike înainte de fiecare pornire. Dacă problema rămâne, actualizează fișierele Loner-Strike de pe server (Stare).",
     "linkDiscordStatusChannelFirst": "Conectează întâi canalul de stare de Discord al serverului (Site, descărcări și Discord), apoi pornește asta.",
     "linkThisServersDiscordChannel": "Conectează canalul de Discord al serverului în „Site, descărcări și Discord”.",
@@ -1535,7 +1535,7 @@
         "lineUp": "Aliniere",
         "loadComponents": "Încărcare componente",
         "lockGroup": "Blocare grup",
-        "mapSettings": "Setările hărții",
+        "mapSettings": "Proprietățile hărții",
         "merge": "Unire",
         "mergeCorners": "Unire colțuri",
         "mirror": "Oglindire",
@@ -4040,13 +4040,13 @@
         "rad": "Se calculează lumina…",
         "vis": "Se calculează ce se vede de unde…"
       },
-      "textureNotFound": "Textura „{{name}}” nu e în niciunul dintre fișierele de texturi ale hărții (WAD-uri). Adaugă-i WAD-ul în „Setările hărții” sau vopsește fețele alea cu altă textură.",
+      "textureNotFound": "Textura „{{name}}” nu e în niciunul dintre fișierele de texturi ale hărții (WAD-uri). Adaugă-i WAD-ul în „Proprietățile hărții” sau vopsește fețele alea cu altă textură.",
       "thatAreaIsTooSmall": "Zona asta e prea mică sau prea departe ca să fie compilată.",
       "theMapCompilerNeedsA": "Compilatorul de hărți are nevoie de un Linux mai nou (are nevoie de glibc 2.29; sistemul ăsta are {{version}}): Ubuntu 20.04, Debian 11, Linux Mint 20 sau mai nou.",
       "theSdhltDownloadIsMissing": "Descărcării SDHLT îi lipsesc unele programe, așa că nu a fost folosită.",
       "theresNoFreeFloor": "În cordon nu e nicio podea liberă pe care să apară jucătorul.",
       "wadNotFound": "Un fișier de texturi (WAD) listat de hartă nu a fost găsit.",
-      "wadNotOpened": "Fișierul de texturi {{file}} nu a putut fi deschis. Verifică dacă e în folderul jocului sau elimină-l din „Setările hărții”."
+      "wadNotOpened": "Fișierul de texturi {{file}} nu a putut fi deschis. Verifică dacă e în folderul jocului sau elimină-l din „Proprietățile hărții”."
     },
     "compileProfiles": {
       "badChoice": "{{switch}} acceptă una dintre {{choices}}, nu „{{value}}”.",
@@ -6286,7 +6286,7 @@
       "cloudflaredMissing": "cloudflared nu e unde ar trebui (/usr/bin/cloudflared).",
       "noCaddy": "Nu s-a putut instala Caddy, serverul web care dă HTTPS paginii de stare.",
       "noCloudflared": "Nu s-a putut instala cloudflared, programul de tunel al Cloudflare.",
-      "noPython": "Python 3 nu e pe server. Apasă „Actualizează” în Prezentare, la Întreținere, apoi încearcă din nou.",
+      "noPython": "Python 3 nu e pe server. Actualizează fișierele serverului de la Valve din fila Stare a serverului (asta îl instalează și pe el), apoi încearcă din nou.",
       "noSudo": "Utilizatorul {{user}} trebuie să poată folosi sudo fără parolă pentru asta, iar acum nu poate.",
       "portsTaken": "Alt program folosește deja portul 80 sau 443 pe server (un server web?). Oprește-l sau alege Cloudflare Tunnel.",
       "serviceDidntStart": "Serviciul de stare nu a pornit ({{reason}}).",

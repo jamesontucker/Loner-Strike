@@ -1050,7 +1050,7 @@
     "couldntReadTheServersCrash": "Không đọc được file crash của server ({{details}}).",
     "couldntSaveSettingWhy": "Không lưu được cài đặt ({{reason}}).",
     "couldntSaveTheSetting": "Không lưu được cài đặt.",
-    "hamFixLocal": "Bật server: Loner-Strike đưa bản đã sửa của nó về lại trước mỗi lần bật. Hoặc đưa về ngay bằng “Sửa lỗi”, “Cài lại” (Tình trạng).",
+    "hamFixLocal": "Bật server: Loner-Strike đưa bản đã sửa của nó về lại trước mỗi lần bật. Hoặc đưa về ngay: nhấn “Cài lại” trong mục “Sửa lỗi hoặc gỡ” ở tab “Tình trạng” của server.",
     "hamFixRemote": "Khởi động lại server: nó đưa bản đã sửa của Loner-Strike về lại trước mỗi lần bật. Nếu vẫn còn, cập nhật file Loner-Strike của server (Tình trạng).",
     "linkDiscordStatusChannelFirst": "Liên kết kênh trạng thái Discord của server trước (“Website, tải về & Discord”), rồi bật mục này.",
     "linkThisServersDiscordChannel": "Liên kết kênh Discord của server này trong “Website, tải về & Discord”.",
@@ -1433,7 +1433,7 @@
         "lineUp": "Xếp hàng",
         "loadComponents": "Tải component",
         "lockGroup": "Khóa nhóm",
-        "mapSettings": "Cài đặt map",
+        "mapSettings": "Thuộc tính map",
         "merge": "Gộp",
         "mergeCorners": "Gộp đỉnh",
         "mirror": "Lật gương",
@@ -3826,13 +3826,13 @@
         "rad": "Đang tính ánh sáng…",
         "vis": "Đang tính chỗ nào nhìn thấy chỗ nào…"
       },
-      "textureNotFound": "Texture “{{name}}” không có trong file texture (WAD) nào của map. Thêm WAD của nó trong “Cài đặt map”, hoặc tô các mặt đó bằng texture khác.",
+      "textureNotFound": "Texture “{{name}}” không có trong file texture (WAD) nào của map. Thêm WAD của nó trong “Thuộc tính map”, hoặc tô các mặt đó bằng texture khác.",
       "thatAreaIsTooSmall": "Vùng đó quá nhỏ hoặc quá xa để biên dịch.",
       "theMapCompilerNeedsA": "Trình biên dịch map cần Linux mới hơn bản này (cần glibc 2.29; hệ thống này có {{version}}): Ubuntu 20.04, Debian 11, Linux Mint 20 hoặc mới hơn.",
       "theSdhltDownloadIsMissing": "Bản tải SDHLT thiếu một số chương trình, nên không được dùng.",
       "theresNoFreeFloor": "Trong vùng cordon không có sàn trống để người chơi spawn.",
       "wadNotFound": "Không tìm thấy một file texture (WAD) mà map liệt kê.",
-      "wadNotOpened": "Không mở được file texture {{file}}. Kiểm tra nó có trong thư mục game không, hoặc gỡ nó trong “Cài đặt map”."
+      "wadNotOpened": "Không mở được file texture {{file}}. Kiểm tra nó có trong thư mục game không, hoặc gỡ nó trong “Thuộc tính map”."
     },
     "compileProfiles": {
       "badChoice": "{{switch}} nhận một trong {{choices}}, không phải “{{value}}”.",
@@ -5860,7 +5860,7 @@
       "cloudflaredMissing": "cloudflared không nằm ở chỗ cần có (/usr/bin/cloudflared).",
       "noCaddy": "Không cài được Caddy, web server cung cấp HTTPS cho trang trạng thái.",
       "noCloudflared": "Không cài được cloudflared, chương trình tunnel của Cloudflare.",
-      "noPython": "Server không có Python 3. Nhấn “Cập nhật” trong “Tổng quan”, mục “Bảo trì”, rồi thử lại.",
+      "noPython": "Server không có Python 3. Hãy cập nhật file server của Valve trong tab “Tình trạng” của server (việc này cũng cài luôn Python), rồi thử lại.",
       "noSudo": "Người dùng {{user}} không dùng được sudo mà không cần mật khẩu, trong khi việc này cần điều đó.",
       "portsTaken": "Một chương trình khác đã dùng cổng 80 hoặc 443 trên server (một web server?). Dừng nó, hoặc chọn Cloudflare Tunnel.",
       "serviceDidntStart": "Service trạng thái không khởi động được ({{reason}}).",

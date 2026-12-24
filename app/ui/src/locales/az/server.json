@@ -1084,7 +1084,7 @@
     "couldntReadTheServersCrash": "Serverin çökmə fayllarını oxumaq alınmadı ({{details}}).",
     "couldntSaveSettingWhy": "Ayarı yadda saxlamaq alınmadı ({{reason}}).",
     "couldntSaveTheSetting": "Ayarı yadda saxlamaq alınmadı.",
-    "hamFixLocal": "Serveri başladın: Loner-Strike hər başlanğıcdan əvvəl öz düzəldilmiş versiyasını geri qoyur. Ya da onu indi «Təmir et», «Yenidən quraşdır» ilə geri qoyun («Sağlamlıq»).",
+    "hamFixLocal": "Serveri başladın: Loner-Strike hər başlanğıcdan əvvəl öz düzəldilmiş versiyasını geri qoyur. Ya da onu indi geri qoyun: serverin «Sağlamlıq» tabında «Təmir et və ya sil» altında «Yenidən quraşdır» düyməsini basın.",
     "hamFixRemote": "Serveri yenidən başladın: o, hər başlanğıcdan əvvəl Loner-Strike-ın düzəldilmiş versiyasını geri qoyur. Bu qalarsa, serverin Loner-Strike fayllarını yeniləyin («Sağlamlıq»).",
     "linkDiscordStatusChannelFirst": "Əvvəlcə serverin Discord status kanalını bağlayın («Sayt, endirmələr və Discord»), sonra bunu yandırın.",
     "linkThisServersDiscordChannel": "Bu serverin Discord kanalını «Sayt, endirmələr və Discord» bölməsində bağlayın.",
@@ -1484,7 +1484,7 @@
         "lineUp": "Düzləndir",
         "loadComponents": "Komponentləri yüklə",
         "lockGroup": "Qrupu kilidlə",
-        "mapSettings": "Xəritə ayarları",
+        "mapSettings": "Xəritənin xüsusiyyətləri",
         "merge": "Birləşdir",
         "mergeCorners": "Küncləri birləşdir",
         "mirror": "Güzgülə",
@@ -3933,13 +3933,13 @@
         "rad": "İşıqlandırılır…",
         "vis": "Haradan nəyin göründüyü hesablanır…"
       },
-      "textureNotFound": "«{{name}}» teksturu xəritənin heç bir tekstur faylında (WAD) yoxdur. Onun WAD-ını «Xəritə ayarları» bölməsində əlavə edin və ya həmin üzləri başqa tekstur ilə rəngləyin.",
+      "textureNotFound": "«{{name}}» teksturu xəritənin heç bir tekstur faylında (WAD) yoxdur. Onun WAD-ını «Xəritənin xüsusiyyətləri» bölməsində əlavə edin və ya həmin üzləri başqa tekstur ilə rəngləyin.",
       "thatAreaIsTooSmall": "Bu sahə kompilyasiya üçün çox kiçikdir və ya çox uzaqdadır.",
       "theMapCompilerNeedsA": "Xəritə kompilyatoruna bundan yeni Linux lazımdır (glibc 2.29 tələb edir; bu sistemdə {{version}} var): Ubuntu 20.04, Debian 11, Linux Mint 20 və ya daha yeni.",
       "theSdhltDownloadIsMissing": "SDHLT endirməsində bəzi proqramlar yoxdur, ona görə işlədilmədi.",
       "theresNoFreeFloor": "Kordonda oyunçunun spawn olması üçün boş döşəmə yoxdur.",
       "wadNotFound": "Xəritədə göstərilən tekstur faylı (WAD) tapılmadı.",
-      "wadNotOpened": "{{file}} tekstur faylını açmaq alınmadı. Onun oyun qovluğunda olduğunu yoxlayın və ya onu «Xəritə ayarları» bölməsində silin."
+      "wadNotOpened": "{{file}} tekstur faylını açmaq alınmadı. Onun oyun qovluğunda olduğunu yoxlayın və ya onu «Xəritənin xüsusiyyətləri» bölməsində silin."
     },
     "compileProfiles": {
       "badChoice": "{{switch}} bunlardan birini qəbul edir: {{choices}}, «{{value}}» yox.",
@@ -6073,7 +6073,7 @@
       "cloudflaredMissing": "cloudflared olmalı olduğu yerdə deyil (/usr/bin/cloudflared).",
       "noCaddy": "Status səhifəsinə HTTPS verən veb server olan Caddy quraşdırılmadı.",
       "noCloudflared": "Cloudflare-in tunel proqramı olan cloudflared quraşdırılmadı.",
-      "noPython": "Serverdə Python 3 yoxdur. «Ümumi baxış» tabında, «Texniki xidmət» altında «Yenilə» düyməsini basın, sonra yenidən cəhd edin.",
+      "noPython": "Serverdə Python 3 yoxdur. Serverin «Sağlamlıq» tabında Valve-in server fayllarını yeniləyin (bu, onu da quraşdırır), sonra yenidən cəhd edin.",
       "noSudo": "{{user}} istifadəçisi parolsuz sudo işlədə bilmir, bu isə burada lazımdır.",
       "portsTaken": "Serverdə başqa proqram artıq 80 və ya 443 portunu işlədir (veb server?). Onu dayandırın və ya Cloudflare Tunnel seçin.",
       "serviceDidntStart": "Status xidməti başlamadı ({{reason}}).",

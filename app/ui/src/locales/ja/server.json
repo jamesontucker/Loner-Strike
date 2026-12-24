@@ -1050,7 +1050,7 @@
     "couldntReadTheServersCrash": "サーバーのクラッシュファイルを読み込めませんでした（{{details}}）。",
     "couldntSaveSettingWhy": "設定を保存できませんでした（{{reason}}）。",
     "couldntSaveTheSetting": "設定を保存できませんでした。",
-    "hamFixLocal": "サーバーを起動してください：Loner-Strikeは起動のたびに修正版を戻します。または「状態」の「修復」、「再インストール」で今すぐ戻せます。",
+    "hamFixLocal": "サーバーを起動してください：Loner-Strikeは起動のたびに修正版を戻します。今すぐ戻すには、サーバーの「状態」タブの「修復または削除」で「再インストール」を押してください。",
     "hamFixRemote": "サーバーを再起動してください：起動のたびにLoner-Strikeの修正版が戻ります。直らない場合は、サーバーのLoner-Strikeファイルを更新してください（「状態」）。",
     "linkDiscordStatusChannelFirst": "先にサーバーのDiscordステータスチャンネルを連携してから（「ウェブサイト、ダウンロード＆Discord」）、これをオンにしてください。",
     "linkThisServersDiscordChannel": "「ウェブサイト、ダウンロード＆Discord」でこのサーバーのDiscordチャンネルを連携してください。",
@@ -1433,7 +1433,7 @@
         "lineUp": "整列",
         "loadComponents": "コンポーネントを読み込み",
         "lockGroup": "グループをロック",
-        "mapSettings": "マップの設定を変更",
+        "mapSettings": "マップのプロパティを変更",
         "merge": "結合",
         "mergeCorners": "頂点を結合",
         "mirror": "反転",
@@ -3826,13 +3826,13 @@
         "rad": "ライティング中…",
         "vis": "どこから何が見えるかを計算中…"
       },
-      "textureNotFound": "テクスチャ「{{name}}」がマップのどのテクスチャファイル（WAD）にもありません。「マップの設定」でそのWADを追加するか、それらの面を別のテクスチャで塗ってください。",
+      "textureNotFound": "テクスチャ「{{name}}」がマップのどのテクスチャファイル（WAD）にもありません。「マップのプロパティ」でそのWADを追加するか、それらの面を別のテクスチャで塗ってください。",
       "thatAreaIsTooSmall": "その範囲は小さすぎるか遠すぎて、コンパイルできません。",
       "theMapCompilerNeedsA": "マップコンパイラーにはこれより新しいLinuxが必要です（glibc 2.29が必要ですが、このシステムは{{version}}です）。Ubuntu 20.04、Debian 11、Linux Mint 20以降を使ってください。",
       "theSdhltDownloadIsMissing": "SDHLTのダウンロードに一部のプログラムがないため、使いませんでした。",
       "theresNoFreeFloor": "コードン内にプレイヤーがスポーンできる空いた床がありません。",
       "wadNotFound": "マップが指定しているテクスチャファイル（WAD）が見つかりませんでした。",
-      "wadNotOpened": "テクスチャファイル{{file}}を開けませんでした。ゲームフォルダーにあるか確認するか、「マップの設定」で外してください。"
+      "wadNotOpened": "テクスチャファイル{{file}}を開けませんでした。ゲームフォルダーにあるか確認するか、「マップのプロパティ」で外してください。"
     },
     "compileProfiles": {
       "badChoice": "{{switch}}に使えるのは{{choices}}のどれかで、「{{value}}」は使えません。",
@@ -5860,7 +5860,7 @@
       "cloudflaredMissing": "cloudflaredが本来の場所（/usr/bin/cloudflared）にありません。",
       "noCaddy": "ステータスページにHTTPSを提供するWebサーバー、Caddyをインストールできませんでした。",
       "noCloudflared": "Cloudflareのトンネルプログラム、cloudflaredをインストールできませんでした。",
-      "noPython": "サーバーにPython 3がありません。「概要」の「メンテナンス」にある「更新」を押してから、もう一度試してください。",
+      "noPython": "サーバーにPython 3がありません。サーバーの「状態」タブでValveのサーバーファイルを更新してから（これでPythonも入ります）、もう一度試してください。",
       "noSudo": "ユーザー{{user}}はパスワードなしでsudoを使えませんが、これには必要です。",
       "portsTaken": "サーバーで別のプログラムがすでにポート80か443を使っています（Webサーバー？）。それを止めるか、Cloudflare Tunnelを選んでください。",
       "serviceDidntStart": "ステータスサービスが起動しませんでした（{{reason}}）。",

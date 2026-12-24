@@ -1084,7 +1084,7 @@
     "couldntReadTheServersCrash": "Impossible de lire les fichiers de crash du serveur ({{details}}).",
     "couldntSaveSettingWhy": "Impossible d'enregistrer le paramètre ({{reason}}).",
     "couldntSaveTheSetting": "Impossible d'enregistrer le paramètre.",
-    "hamFixLocal": "Démarre le serveur : Loner-Strike remet sa version corrigée en place avant chaque démarrage. Ou remets-la en place maintenant avec « Réparer », « Réinstaller » (État).",
+    "hamFixLocal": "Démarre le serveur : Loner-Strike remet sa version corrigée en place avant chaque démarrage. Ou remets-la en place maintenant : appuie sur « Réinstaller » sous « Réparer ou retirer », dans l'onglet « État » du serveur.",
     "hamFixRemote": "Redémarre le serveur : il remet la version corrigée de Loner-Strike en place avant chaque démarrage. Si ça persiste, mets à jour les fichiers Loner-Strike du serveur (État).",
     "linkDiscordStatusChannelFirst": "Relie d'abord le salon de statut Discord du serveur (« Site web, téléchargements et Discord »), puis active cette option.",
     "linkThisServersDiscordChannel": "Lie le salon Discord de ce serveur dans « Site web, téléchargements et Discord ».",
@@ -1484,7 +1484,7 @@
         "lineUp": "Aligner",
         "loadComponents": "Charger les composants",
         "lockGroup": "Verrouiller le groupe",
-        "mapSettings": "Paramètres de la map",
+        "mapSettings": "Propriétés de la map",
         "merge": "Fusionner",
         "mergeCorners": "Fusionner les coins",
         "mirror": "Retourner",
@@ -3933,13 +3933,13 @@
         "rad": "Éclairage…",
         "vis": "Calcul de la visibilité…"
       },
-      "textureNotFound": "La texture « {{name}} » n'est dans aucun des fichiers de textures de la map (WAD). Ajoute son WAD dans « Paramètres de la map », ou peins ces faces avec une autre texture.",
+      "textureNotFound": "La texture « {{name}} » n'est dans aucun des fichiers de textures de la map (WAD). Ajoute son WAD dans « Propriétés de la map », ou peins ces faces avec une autre texture.",
       "thatAreaIsTooSmall": "Cette zone est trop petite ou trop éloignée pour être compilée.",
       "theMapCompilerNeedsA": "Le compilateur de maps a besoin d'un Linux plus récent (il faut glibc 2.29 ; ce système a {{version}}) : Ubuntu 20.04, Debian 11, Linux Mint 20 ou plus récent.",
       "theSdhltDownloadIsMissing": "Il manque des programmes dans le téléchargement de SDHLT, il n'a donc pas été utilisé.",
       "theresNoFreeFloor": "Aucun sol libre dans le cordon pour faire apparaître le joueur.",
       "wadNotFound": "Un fichier de textures (WAD) listé par la map est introuvable.",
-      "wadNotOpened": "Impossible d'ouvrir le fichier de textures {{file}}. Vérifie qu'il est dans le dossier du jeu, ou retire-le dans « Paramètres de la map »."
+      "wadNotOpened": "Impossible d'ouvrir le fichier de textures {{file}}. Vérifie qu'il est dans le dossier du jeu, ou retire-le dans « Propriétés de la map »."
     },
     "compileProfiles": {
       "badChoice": "{{switch}} prend une de ces valeurs : {{choices}}, pas « {{value}} ».",
@@ -6073,7 +6073,7 @@
       "cloudflaredMissing": "cloudflared n'est pas là où il devrait être (/usr/bin/cloudflared).",
       "noCaddy": "Impossible d'installer Caddy, le serveur web qui fournit le HTTPS à la page de statut.",
       "noCloudflared": "Impossible d'installer cloudflared, le programme de tunnel de Cloudflare.",
-      "noPython": "Python 3 n'est pas sur le serveur. Appuie sur « Mettre à jour » dans « Vue d'ensemble », sous « Maintenance », puis réessaie.",
+      "noPython": "Python 3 n'est pas sur le serveur. Mets à jour les fichiers serveur de Valve dans l'onglet « État » du serveur (ça l'installe aussi), puis réessaie.",
       "noSudo": "L'utilisateur {{user}} ne peut pas utiliser sudo sans mot de passe, ce dont ceci a besoin.",
       "portsTaken": "Un autre programme utilise déjà le port 80 ou 443 sur le serveur (un serveur web ?). Arrête-le, ou choisis Cloudflare Tunnel.",
       "serviceDidntStart": "Le service de statut n'a pas démarré ({{reason}}).",

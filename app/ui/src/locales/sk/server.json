@@ -1118,7 +1118,7 @@
     "couldntReadTheServersCrash": "Nepodarilo sa prečítať súbory pádov servera ({{details}}).",
     "couldntSaveSettingWhy": "Nepodarilo sa uložiť nastavenie ({{reason}}).",
     "couldntSaveTheSetting": "Nepodarilo sa uložiť nastavenie.",
-    "hamFixLocal": "Spusti server: Loner-Strike pred každým spustením vráti svoj opravený modul. Alebo ho vráť hneď cez „Opraviť“, „Preinštalovať“ (Stav).",
+    "hamFixLocal": "Spusti server: Loner-Strike pred každým spustením vráti svoj opravený modul. Alebo ho vráť hneď: na karte Stav servera v časti „Opraviť alebo odstrániť“ stlač „Preinštalovať“.",
     "hamFixRemote": "Reštartuj server: pred každým spustením vráti opravený modul od Loner-Strike. Ak to pretrváva, aktualizuj na serveri súbory Loner-Strike (Stav).",
     "linkDiscordStatusChannelFirst": "Najprv prepoj stavový Discord kanál servera (Web, sťahovanie a Discord) a potom toto zapni.",
     "linkThisServersDiscordChannel": "Prepoj Discord kanál tohto servera v sekcii „Web, sťahovanie a Discord“.",
@@ -1535,7 +1535,7 @@
         "lineUp": "Zarovnanie",
         "loadComponents": "Načítanie komponentov",
         "lockGroup": "Zamknutie skupiny",
-        "mapSettings": "Nastavenia mapy",
+        "mapSettings": "Vlastnosti mapy",
         "merge": "Zlúčenie",
         "mergeCorners": "Zlúčenie rohov",
         "mirror": "Zrkadlenie",
@@ -4040,13 +4040,13 @@
         "rad": "Osvetlenie…",
         "vis": "Výpočet, čo je odkiaľ vidieť…"
       },
-      "textureNotFound": "Textúra „{{name}}“ nie je v žiadnom súbore textúr mapy (WAD). Pridaj jej WAD v „Nastaveniach mapy“ alebo tie steny natri inou textúrou.",
+      "textureNotFound": "Textúra „{{name}}“ nie je v žiadnom súbore textúr mapy (WAD). Pridaj jej WAD vo „Vlastnostiach mapy“ alebo tie steny natri inou textúrou.",
       "thatAreaIsTooSmall": "Táto oblasť je na kompiláciu príliš malá alebo príliš ďaleko.",
       "theMapCompilerNeedsA": "Kompilátor máp potrebuje novší Linux (potrebuje glibc 2.29; tento systém má {{version}}): Ubuntu 20.04, Debian 11, Linux Mint 20 alebo novší.",
       "theSdhltDownloadIsMissing": "V stiahnutom SDHLT chýbajú niektoré programy, preto sa nepoužilo.",
       "theresNoFreeFloor": "V kordóne nie je voľná podlaha, na ktorej by sa hráč spawnol.",
       "wadNotFound": "Súbor textúr (WAD), ktorý mapa uvádza, sa nenašiel.",
-      "wadNotOpened": "Súbor textúr {{file}} sa nepodarilo otvoriť. Over, že je v priečinku hry, alebo ho odstráň v „Nastaveniach mapy“."
+      "wadNotOpened": "Súbor textúr {{file}} sa nepodarilo otvoriť. Over, že je v priečinku hry, alebo ho odstráň vo „Vlastnostiach mapy“."
     },
     "compileProfiles": {
       "badChoice": "{{switch}} berie jedno z: {{choices}}, nie „{{value}}“.",
@@ -6286,7 +6286,7 @@
       "cloudflaredMissing": "cloudflared nie je tam, kde by mal byť (/usr/bin/cloudflared).",
       "noCaddy": "Nepodarilo sa nainštalovať Caddy, webový server, ktorý dáva stavovej stránke HTTPS.",
       "noCloudflared": "Nepodarilo sa nainštalovať cloudflared, program tunela od Cloudflare.",
-      "noPython": "Na serveri nie je Python 3. Stlač „Aktualizovať“ na karte „Prehľad“ v časti „Údržba“ a skús to znova.",
+      "noPython": "Na serveri nie je Python 3. Aktualizuj serverové súbory Valve na karte Stav servera (tým sa nainštaluje aj Python) a skús to znova.",
       "noSudo": "Používateľ {{user}} nemôže použiť sudo bez hesla, čo toto potrebuje.",
       "portsTaken": "Port 80 alebo 443 na serveri už používa iný program (webový server?). Zastav ho alebo vyber Cloudflare Tunnel.",
       "serviceDidntStart": "Stavová služba sa nespustila ({{reason}}).",

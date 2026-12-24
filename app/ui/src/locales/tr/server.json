@@ -1050,7 +1050,7 @@
     "couldntReadTheServersCrash": "Sunucunun çökme dosyaları okunamadı ({{details}}).",
     "couldntSaveSettingWhy": "Ayar kaydedilemedi ({{reason}}).",
     "couldntSaveTheSetting": "Ayar kaydedilemedi.",
-    "hamFixLocal": "Sunucuyu başlat: Loner-Strike her başlatmadan önce kendi düzeltilmiş sürümünü geri koyar. Ya da şimdi \"Onar\", \"Yeniden kur\" ile geri koy (Sağlık).",
+    "hamFixLocal": "Sunucuyu başlat: Loner-Strike her başlatmadan önce kendi düzeltilmiş sürümünü geri koyar. Ya da şimdi geri koy: sunucunun Sağlık sekmesinde \"Onar ya da kaldır\" altındaki \"Yeniden kur\"a bas.",
     "hamFixRemote": "Sunucuyu yeniden başlat: her başlatmadan önce Loner-Strike'ın düzeltilmiş sürümünü geri koyar. Bu devam ederse sunucunun Loner-Strike dosyalarını güncelle (Sağlık).",
     "linkDiscordStatusChannelFirst": "Önce sunucunun Discord durum kanalını bağla (Site, indirmeler ve Discord), sonra bunu aç.",
     "linkThisServersDiscordChannel": "Bu sunucunun Discord kanalını Site, indirmeler ve Discord'da bağla.",
@@ -1433,7 +1433,7 @@
         "lineUp": "Hizala",
         "loadComponents": "Bileşenleri yükle",
         "lockGroup": "Grubu kilitle",
-        "mapSettings": "Harita ayarları",
+        "mapSettings": "Harita özellikleri",
         "merge": "Birleştir",
         "mergeCorners": "Köşeleri birleştir",
         "mirror": "Aynala",
@@ -3826,13 +3826,13 @@
         "rad": "Işıklandırılıyor…",
         "vis": "Nereden neyin görüldüğü hesaplanıyor…"
       },
-      "textureNotFound": "\"{{name}}\" texture'ı haritanın hiçbir texture dosyasında (WAD) yok. WAD'ını \"Harita ayarları\" bölümünde ekle ya da o yüzeyleri başka bir texture'la boya.",
+      "textureNotFound": "\"{{name}}\" texture'ı haritanın hiçbir texture dosyasında (WAD) yok. WAD'ını \"Harita özellikleri\" bölümünde ekle ya da o yüzeyleri başka bir texture'la boya.",
       "thatAreaIsTooSmall": "Bu alan derlemek için çok küçük ya da çok uzakta.",
       "theMapCompilerNeedsA": "Harita derleyicisi bundan daha yeni bir Linux istiyor (glibc 2.29 gerekiyor; bu sistemde {{version}} var): Ubuntu 20.04, Debian 11, Linux Mint 20 ya da daha yenisi.",
       "theSdhltDownloadIsMissing": "SDHLT indirmesinde bazı programlar eksik, bu yüzden kullanılmadı.",
       "theresNoFreeFloor": "Cordon içinde oyuncunun spawn olabileceği boş zemin yok.",
       "wadNotFound": "Haritanın listelediği bir texture dosyası (WAD) bulunamadı.",
-      "wadNotOpened": "{{file}} texture dosyası açılamadı. Oyun klasöründe olduğunu kontrol et ya da \"Harita ayarları\" bölümünden kaldır."
+      "wadNotOpened": "{{file}} texture dosyası açılamadı. Oyun klasöründe olduğunu kontrol et ya da \"Harita özellikleri\" bölümünden kaldır."
     },
     "compileProfiles": {
       "badChoice": "{{switch}} şunlardan birini alır: {{choices}}; \"{{value}}\" değil.",
@@ -5860,7 +5860,7 @@
       "cloudflaredMissing": "cloudflared olması gereken yerde değil (/usr/bin/cloudflared).",
       "noCaddy": "Durum sayfasına HTTPS veren web sunucusu Caddy kurulamadı.",
       "noCloudflared": "Cloudflare'in tünel programı cloudflared kurulamadı.",
-      "noPython": "Sunucuda Python 3 yok. \"Genel bakış\" sekmesinde, \"Bakım\" altında \"Güncelle\"ye bas, sonra tekrar dene.",
+      "noPython": "Sunucuda Python 3 yok. Sunucunun Sağlık sekmesinde Valve'ın sunucu dosyalarını güncelle (bu onu da kurar), sonra tekrar dene.",
       "noSudo": "{{user}} kullanıcısı şifresiz sudo kullanamıyor, bunun için gerekli.",
       "portsTaken": "Sunucuda başka bir program 80 ya da 443 portunu zaten kullanıyor (bir web sunucusu mu?). Onu durdur ya da Cloudflare Tunnel'ı seç.",
       "serviceDidntStart": "Durum servisi başlamadı ({{reason}}).",

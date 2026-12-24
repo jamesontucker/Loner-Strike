@@ -1050,7 +1050,7 @@
     "couldntReadTheServersCrash": "無法讀取伺服器的當機檔案（{{details}}）。",
     "couldntSaveSettingWhy": "無法儲存設定（{{reason}}）。",
     "couldntSaveTheSetting": "無法儲存設定。",
-    "hamFixLocal": "啟動伺服器：Loner-Strike 每次啟動前都會放回修正版。或現在就用「修復、重新安裝」（運作狀態）放回去。",
+    "hamFixLocal": "啟動伺服器：Loner-Strike 每次啟動前都會放回修正版。或現在就放回去：在伺服器的「運作狀態」分頁，按「修復或移除」下的「重新安裝」。",
     "hamFixRemote": "重新啟動伺服器：每次啟動前都會放回 Loner-Strike 的修正版。如果問題還在，請更新伺服器上的 Loner-Strike 檔案（運作狀態）。",
     "linkDiscordStatusChannelFirst": "請先連結伺服器的 Discord 狀態頻道（「網站、下載與 Discord」），再開啟這個選項。",
     "linkThisServersDiscordChannel": "請在「網站、下載與 Discord」中連結這個伺服器的 Discord 頻道。",
@@ -1433,7 +1433,7 @@
         "lineUp": "對齊",
         "loadComponents": "載入元件",
         "lockGroup": "鎖定群組",
-        "mapSettings": "地圖設定",
+        "mapSettings": "地圖屬性",
         "merge": "合併",
         "mergeCorners": "合併頂點",
         "mirror": "鏡像",
@@ -3826,13 +3826,13 @@
         "rad": "正在打光…",
         "vis": "正在計算從哪裡能看到哪裡…"
       },
-      "textureNotFound": "材質「{{name}}」不在地圖的任何材質檔（WAD）中。請在「地圖設定」中加入它的 WAD，或幫那些面換一個材質。",
+      "textureNotFound": "材質「{{name}}」不在地圖的任何材質檔（WAD）中。請在「地圖屬性」中加入它的 WAD，或幫那些面換一個材質。",
       "thatAreaIsTooSmall": "那個區域太小或太遠，無法編譯。",
       "theMapCompilerNeedsA": "地圖編譯器需要更新的 Linux（需要 glibc 2.29；這個系統是 {{version}}）：Ubuntu 20.04、Debian 11、Linux Mint 20 或更新版本。",
       "theSdhltDownloadIsMissing": "SDHLT 下載缺少部分程式，所以沒有使用。",
       "theresNoFreeFloor": "隔離區內沒有空的地面讓玩家出生。",
       "wadNotFound": "找不到地圖列出的一個材質檔（WAD）。",
-      "wadNotOpened": "無法開啟材質檔 {{file}}。請確認它在遊戲資料夾中，或在「地圖設定」中移除它。"
+      "wadNotOpened": "無法開啟材質檔 {{file}}。請確認它在遊戲資料夾中，或在「地圖屬性」中移除它。"
     },
     "compileProfiles": {
       "badChoice": "{{switch}} 要接 {{choices}} 其中之一，不是「{{value}}」。",
@@ -5860,7 +5860,7 @@
       "cloudflaredMissing": "cloudflared 不在應該在的位置（/usr/bin/cloudflared）。",
       "noCaddy": "無法安裝 Caddy，也就是讓狀態頁面使用 HTTPS 的網頁伺服器。",
       "noCloudflared": "無法安裝 cloudflared，也就是 Cloudflare 的通道程式。",
-      "noPython": "伺服器上沒有 Python 3。請在「概覽」的「維護」下按「更新」，然後再試一次。",
+      "noPython": "伺服器上沒有 Python 3。請在伺服器的「運作狀態」分頁更新 Valve 的伺服器檔案（這也會安裝它），然後再試一次。",
       "noSudo": "使用者 {{user}} 無法不輸入密碼就使用 sudo，但這個步驟需要這個權限。",
       "portsTaken": "伺服器上已經有其他程式在使用連接埠 80 或 443（網頁伺服器？）。請停止它，或改選 Cloudflare Tunnel。",
       "serviceDidntStart": "狀態服務沒有啟動（{{reason}}）。",

@@ -1118,7 +1118,7 @@
     "couldntReadTheServersCrash": "Čitanje datoteka rušenja servera nije uspjelo ({{details}}).",
     "couldntSaveSettingWhy": "Spremanje postavke nije uspjelo ({{reason}}).",
     "couldntSaveTheSetting": "Spremanje postavke nije uspjelo.",
-    "hamFixLocal": "Pokreni server: Loner-Strike prije svakog pokretanja vraća svoju popravljenu verziju. Ili je vrati odmah gumbom „Popravi, ponovno instaliraj“ (Stanje).",
+    "hamFixLocal": "Pokreni server: Loner-Strike prije svakog pokretanja vraća svoju popravljenu verziju. Ili je vrati odmah: na kartici Stanje servera, pod „Popravi ili ukloni“, pritisni „Ponovno instaliraj“.",
     "hamFixRemote": "Restartaj server: prije svakog pokretanja vraća popravljenu verziju Loner-Strikea. Ako problem ostane, ažuriraj datoteke Loner-Strikea na serveru (Stanje).",
     "linkDiscordStatusChannelFirst": "Prvo poveži Discord kanal za status servera (Web stranica, preuzimanja i Discord), zatim uključi ovo.",
     "linkThisServersDiscordChannel": "Poveži Discord kanal ovog servera na kartici Web stranica, preuzimanja i Discord.",
@@ -1535,7 +1535,7 @@
         "lineUp": "Poravnavanje",
         "loadComponents": "Učitavanje komponenti",
         "lockGroup": "Zaključavanje grupe",
-        "mapSettings": "Postavke mape",
+        "mapSettings": "Svojstva mape",
         "merge": "Spajanje",
         "mergeCorners": "Spajanje vrhova",
         "mirror": "Zrcaljenje",
@@ -4040,13 +4040,13 @@
         "rad": "Osvjetljavanje…",
         "vis": "Izračun što se odakle vidi…"
       },
-      "textureNotFound": "Tekstura „{{name}}“ nije ni u jednoj datoteci tekstura mape (WAD). Dodaj njezin WAD u „Postavke mape“ ili oboji te plohe drugom teksturom.",
+      "textureNotFound": "Tekstura „{{name}}“ nije ni u jednoj datoteci tekstura mape (WAD). Dodaj njezin WAD u „Svojstva mape“ ili oboji te plohe drugom teksturom.",
       "thatAreaIsTooSmall": "To područje je premalo ili predaleko za kompajliranje.",
       "theMapCompilerNeedsA": "Kompajler mapa treba noviji Linux od ovog (treba glibc 2.29; ovaj sustav ima {{version}}): Ubuntu 20.04, Debian 11, Linux Mint 20 ili noviji.",
       "theSdhltDownloadIsMissing": "Preuzimanju SDHLT-a nedostaju neki programi, pa nije korišteno.",
       "theresNoFreeFloor": "U cordonu nema slobodnog poda na kojem bi se igrač spawnao.",
       "wadNotFound": "Datoteka tekstura (WAD) koju mapa navodi nije pronađena.",
-      "wadNotOpened": "Datoteka tekstura {{file}} nije se mogla otvoriti. Provjeri je li u folderu igre ili je ukloni u „Postavke mape“."
+      "wadNotOpened": "Datoteka tekstura {{file}} nije se mogla otvoriti. Provjeri je li u folderu igre ili je ukloni u „Svojstva mape“."
     },
     "compileProfiles": {
       "badChoice": "{{switch}} prima jedno od: {{choices}}, ne „{{value}}“.",
@@ -6286,7 +6286,7 @@
       "cloudflaredMissing": "cloudflared nije ondje gdje bi trebao biti (/usr/bin/cloudflared).",
       "noCaddy": "Instalacija Caddyja, web servera koji stranici statusa daje HTTPS, nije uspjela.",
       "noCloudflared": "Instalacija cloudflareda, Cloudflareova programa za tunel, nije uspjela.",
-      "noPython": "Python 3 nije na serveru. Pritisni „Ažuriraj“ u „Pregled > Održavanje“, zatim pokušaj ponovno.",
+      "noPython": "Python 3 nije na serveru. Ažuriraj Valveove datoteke servera na kartici Stanje servera (time se instalira i on), zatim pokušaj ponovno.",
       "noSudo": "Korisnik {{user}} ne može koristiti sudo bez lozinke, a ovo to treba.",
       "portsTaken": "Drugi program već koristi port 80 ili 443 na serveru (web server?). Zaustavi ga ili odaberi Cloudflare Tunnel.",
       "serviceDidntStart": "Servis statusa nije se pokrenuo ({{reason}}).",

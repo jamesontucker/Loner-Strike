@@ -1084,7 +1084,7 @@
     "couldntReadTheServersCrash": "Serverning qulash fayllarini o‘qib bo‘lmadi ({{details}}).",
     "couldntSaveSettingWhy": "Sozlamani saqlab bo‘lmadi ({{reason}}).",
     "couldntSaveTheSetting": "Sozlamani saqlab bo‘lmadi.",
-    "hamFixLocal": "Serverni ishga tushiring: Loner-Strike har ishga tushishdan oldin o‘zining tuzatilgan modulini qaytarib qo‘yadi. Yoki uni hozir «Tuzatish», «Qayta o‘rnatish» orqali qaytaring («Holat»).",
+    "hamFixLocal": "Serverni ishga tushiring: Loner-Strike har ishga tushishdan oldin o‘zining tuzatilgan modulini qaytarib qo‘yadi. Yoki uni hozir qaytaring: serverning «Holat» varag‘ida «Tuzatish yoki olib tashlash» ostidagi «Qayta o‘rnatish» tugmasini bosing.",
     "hamFixRemote": "Serverni qayta ishga tushiring: u har ishga tushishdan oldin Loner-Strike’ning tuzatilgan modulini qaytarib qo‘yadi. Agar bu qolsa, serverdagi Loner-Strike fayllarini yangilang («Holat»).",
     "linkDiscordStatusChannelFirst": "Avval serverning Discord holat kanalini ulang («Sayt, yuklanmalar va Discord»), keyin buni yoqing.",
     "linkThisServersDiscordChannel": "Bu serverning Discord kanalini «Sayt, yuklanmalar va Discord» bo‘limida ulang.",
@@ -1484,7 +1484,7 @@
         "lineUp": "Tekislash",
         "loadComponents": "Komponentlarni yuklash",
         "lockGroup": "Guruhni qulflash",
-        "mapSettings": "Karta sozlamalari",
+        "mapSettings": "Karta xususiyatlari",
         "merge": "Birlashtirish",
         "mergeCorners": "Cho‘qqilarni birlashtirish",
         "mirror": "Ko‘zgu aksi",
@@ -3933,13 +3933,13 @@
         "rad": "Yoritilmoqda…",
         "vis": "Qayerdan nima ko‘rinishi hisoblanmoqda…"
       },
-      "textureNotFound": "«{{name}}» teksturasi kartaning hech bir tekstura faylida (WAD) yo‘q. Uning WAD faylini «Karta sozlamalari» panelida qo‘shing yoki bu yuzlarni boshqa tekstura bilan bo‘yang.",
+      "textureNotFound": "«{{name}}» teksturasi kartaning hech bir tekstura faylida (WAD) yo‘q. Uning WAD faylini «Karta xususiyatlari» panelida qo‘shing yoki bu yuzlarni boshqa tekstura bilan bo‘yang.",
       "thatAreaIsTooSmall": "Bu hudud kompilyatsiya uchun juda kichik yoki juda uzoqda.",
       "theMapCompilerNeedsA": "Karta kompilyatoriga bundan yangiroq Linux kerak (glibc 2.29 talab qilinadi; bu tizimda {{version}}): Ubuntu 20.04, Debian 11, Linux Mint 20 yoki yangirog‘i.",
       "theSdhltDownloadIsMissing": "SDHLT yuklanmasida ba’zi dasturlar yo‘q, shuning uchun ishlatilmadi.",
       "theresNoFreeFloor": "Kordon ichida o‘yinchi spawn bo‘ladigan bo‘sh pol yo‘q.",
       "wadNotFound": "Karta ko‘rsatgan tekstura fayli (WAD) topilmadi.",
-      "wadNotOpened": "{{file}} tekstura faylini ochib bo‘lmadi. U o‘yin jildida ekanini tekshiring yoki uni «Karta sozlamalari» panelida olib tashlang."
+      "wadNotOpened": "{{file}} tekstura faylini ochib bo‘lmadi. U o‘yin jildida ekanini tekshiring yoki uni «Karta xususiyatlari» panelida olib tashlang."
     },
     "compileProfiles": {
       "badChoice": "{{switch}} quyidagilardan birini qabul qiladi: {{choices}}, «{{value}}» emas.",
@@ -6073,7 +6073,7 @@
       "cloudflaredMissing": "cloudflared kerakli joyda emas (/usr/bin/cloudflared).",
       "noCaddy": "Holat sahifasiga HTTPS beradigan veb-server Caddy’ni o‘rnatib bo‘lmadi.",
       "noCloudflared": "Cloudflare’ning tunnel dasturi cloudflared’ni o‘rnatib bo‘lmadi.",
-      "noPython": "Serverda Python 3 yo‘q. «Umumiy ko‘rinish» › «Texnik xizmat» ostidagi «Yangilash» tugmasini bosing, keyin qayta urinib ko‘ring.",
+      "noPython": "Serverda Python 3 yo‘q. Serverning «Holat» varag‘ida Valve server fayllarini yangilang (bu uni ham o‘rnatadi), keyin qayta urinib ko‘ring.",
       "noSudo": "{{user}} foydalanuvchisi sudo’ni parolsiz ishlata olmaydi, bu amal uchun esa shu kerak.",
       "portsTaken": "Serverda 80 yoki 443-portni boshqa dastur allaqachon ishlatyapti (veb-server bo‘lishi mumkin). Uni to‘xtating yoki Cloudflare Tunnel’ni tanlang.",
       "serviceDidntStart": "Holat xizmati ishga tushmadi ({{reason}}).",

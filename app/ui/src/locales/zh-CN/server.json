@@ -1050,7 +1050,7 @@
     "couldntReadTheServersCrash": "无法读取服务器的崩溃文件（{{details}}）。",
     "couldntSaveSettingWhy": "无法保存设置（{{reason}}）。",
     "couldntSaveTheSetting": "无法保存设置。",
-    "hamFixLocal": "启动服务器即可：Loner-Strike 每次启动前都会放回修复过的版本。也可以现在用“修复”、“重新安装”（运行状况）放回去。",
+    "hamFixLocal": "启动服务器即可：Loner-Strike 每次启动前都会放回修复过的版本。也可以现在放回去：在服务器的“运行状况”标签里，点“修复或移除”下的“重新安装”。",
     "hamFixRemote": "重启服务器即可：每次启动前它都会放回 Loner-Strike 修复过的版本。如果问题一直在，请更新服务器上的 Loner-Strike 文件（运行状况）。",
     "linkDiscordStatusChannelFirst": "先关联服务器的 Discord 状态频道（“网站、下载和 Discord”），再打开这个选项。",
     "linkThisServersDiscordChannel": "请在“网站、下载和 Discord”里关联这个服务器的 Discord 频道。",
@@ -1433,7 +1433,7 @@
         "lineUp": "对齐",
         "loadComponents": "加载组件",
         "lockGroup": "锁定组",
-        "mapSettings": "地图设置",
+        "mapSettings": "地图属性",
         "merge": "合并",
         "mergeCorners": "合并顶点",
         "mirror": "镜像",
@@ -3826,13 +3826,13 @@
         "rad": "正在计算光照…",
         "vis": "正在计算各处的可见范围…"
       },
-      "textureNotFound": "纹理“{{name}}”不在地图的任何纹理文件（WAD）里。请在“地图设置”里加上它的 WAD，或者给那些面换一个纹理。",
+      "textureNotFound": "纹理“{{name}}”不在地图的任何纹理文件（WAD）里。请在“地图属性”里加上它的 WAD，或者给那些面换一个纹理。",
       "thatAreaIsTooSmall": "这个区域太小或者太远，无法编译。",
       "theMapCompilerNeedsA": "地图编译器需要更新的 Linux（需要 glibc 2.29；这个系统是 {{version}}）：Ubuntu 20.04、Debian 11、Linux Mint 20 或更新版本。",
       "theSdhltDownloadIsMissing": "下载的 SDHLT 缺少一些程序，所以没有使用。",
       "theresNoFreeFloor": "隔离区里没有空地可以让玩家出生。",
       "wadNotFound": "找不到地图列出的一个纹理文件（WAD）。",
-      "wadNotOpened": "无法打开纹理文件 {{file}}。请确认它在游戏文件夹里，或者在“地图设置”里移除它。"
+      "wadNotOpened": "无法打开纹理文件 {{file}}。请确认它在游戏文件夹里，或者在“地图属性”里移除它。"
     },
     "compileProfiles": {
       "badChoice": "{{switch}} 只能是 {{choices}} 之一，不能是“{{value}}”。",
@@ -5860,7 +5860,7 @@
       "cloudflaredMissing": "cloudflared 不在应该在的位置（/usr/bin/cloudflared）。",
       "noCaddy": "无法安装 Caddy（为状态页提供 HTTPS 的网页服务器）。",
       "noCloudflared": "无法安装 cloudflared（Cloudflare 的隧道程序）。",
-      "noPython": "服务器上没有 Python 3。请在“概览”的“维护”下点“更新”，然后再试。",
+      "noPython": "服务器上没有 Python 3。请在服务器的“运行状况”标签里更新 Valve 的服务器文件（这也会安装它），然后再试。",
       "noSudo": "用户 {{user}} 不能免密码使用 sudo，而这一步需要它。",
       "portsTaken": "服务器上已经有别的程序占用了端口 80 或 443（网页服务器？）。请停止它，或者选择 Cloudflare Tunnel。",
       "serviceDidntStart": "状态服务没有启动（{{reason}}）。",

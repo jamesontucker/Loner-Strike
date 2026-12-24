@@ -1084,7 +1084,7 @@
     "couldntReadTheServersCrash": "Hindi mabasa ang mga crash file ng server ({{details}}).",
     "couldntSaveSettingWhy": "Hindi ma-save ang setting ({{reason}}).",
     "couldntSaveTheSetting": "Hindi ma-save ang setting.",
-    "hamFixLocal": "Simulan ang server: ibinabalik ng Loner-Strike ang naayos nitong bersyon bago ang bawat start. O ibalik ito ngayon gamit ang Ayusin, I-reinstall (Health).",
+    "hamFixLocal": "Simulan ang server: ibinabalik ng Loner-Strike ang naayos nitong bersyon bago ang bawat start. O ibalik ito ngayon: pindutin ang “I-reinstall” sa ilalim ng “Ayusin o alisin” sa tab na “Health” ng server.",
     "hamFixRemote": "I-restart ang server: ibinabalik nito ang naayos na bersyon ng Loner-Strike bago ang bawat start. Kung nandiyan pa rin ito, i-update ang mga file ng Loner-Strike sa server (Health).",
     "linkDiscordStatusChannelFirst": "I-link muna ang Discord status channel ng server (Website, downloads at Discord), tapos i-on ito.",
     "linkThisServersDiscordChannel": "I-link ang Discord channel ng server na ito sa Website, downloads at Discord.",
@@ -1484,7 +1484,7 @@
         "lineUp": "I-align",
         "loadComponents": "I-load ang mga component",
         "lockGroup": "I-lock ang group",
-        "mapSettings": "Settings ng map",
+        "mapSettings": "Properties ng map",
         "merge": "Pagsamahin",
         "mergeCorners": "Pagsamahin ang mga kanto",
         "mirror": "I-mirror",
@@ -3933,13 +3933,13 @@
         "rad": "Nilalagyan ng ilaw…",
         "vis": "Inaalam kung ano ang nakikita mula saan…"
       },
-      "textureNotFound": "Wala ang texture na “{{name}}” sa alinmang texture file ng map (WAD). Idagdag ang WAD nito sa Settings ng map, o pintahan ang mga face na iyon ng ibang texture.",
+      "textureNotFound": "Wala ang texture na “{{name}}” sa alinmang texture file ng map (WAD). Idagdag ang WAD nito sa Properties ng map, o pintahan ang mga face na iyon ng ibang texture.",
       "thatAreaIsTooSmall": "Masyadong maliit o masyadong malayo ang area na iyan para i-compile.",
       "theMapCompilerNeedsA": "Kailangan ng map compiler ng mas bagong Linux kaysa dito (kailangan nito ng glibc 2.29; {{version}} ang nasa system na ito): Ubuntu 20.04, Debian 11, Linux Mint 20 o mas bago.",
       "theSdhltDownloadIsMissing": "Kulang ng ilang program ang download ng SDHLT, kaya hindi ito ginamit.",
       "theresNoFreeFloor": "Walang bakanteng sahig sa cordon na pwedeng pag-spawn-an ng player.",
       "wadNotFound": "Hindi mahanap ang isang texture file (WAD) na nakalista sa map.",
-      "wadNotOpened": "Hindi mabuksan ang texture file na {{file}}. Tingnan kung nasa folder ng game ito, o alisin ito sa Settings ng map."
+      "wadNotOpened": "Hindi mabuksan ang texture file na {{file}}. Tingnan kung nasa folder ng game ito, o alisin ito sa Properties ng map."
     },
     "compileProfiles": {
       "badChoice": "Isa sa {{choices}} ang tinatanggap ng {{switch}}, hindi “{{value}}”.",
@@ -6073,7 +6073,7 @@
       "cloudflaredMissing": "Wala ang cloudflared kung saan ito dapat naroon (/usr/bin/cloudflared).",
       "noCaddy": "Hindi ma-install ang Caddy, ang web server na nagbibigay ng HTTPS sa status page.",
       "noCloudflared": "Hindi ma-install ang cloudflared, ang tunnel program ng Cloudflare.",
-      "noPython": "Walang Python 3 sa server. Pindutin ang “I-update” sa Overview, sa ilalim ng Maintenance, tapos subukan ulit.",
+      "noPython": "Walang Python 3 sa server. I-update ang server files ng Valve sa tab na “Health” ng server (ini-install din nito ang Python), tapos subukan ulit.",
       "noSudo": "Hindi makagamit ng sudo nang walang password ang user na {{user}}, na kailangan nito.",
       "portsTaken": "May ibang program nang gumagamit ng port 80 o 443 sa server (web server ba?). Ihinto ito, o piliin ang Cloudflare Tunnel.",
       "serviceDidntStart": "Hindi nagsimula ang status service ({{reason}}).",
