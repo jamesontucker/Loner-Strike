@@ -742,7 +742,7 @@
     "opening": "Avamine…",
     "saveFirst": "Salvesta enne relv.",
     "graphName": "{{name}} loogika",
-    "madeWith": "{{name}} tuleb loogikagraafiga: ava see nupuga „Muuda Mängurežiimide stuudios“ ja kompileeri seal.",
+    "madeWith": "{{name}} juurde kuulub loogikagraaf: ava see nupuga „Muuda Mängurežiimide stuudios“ ja kompileeri seal.",
     "unreadable": "Selle relva loogikat ei õnnestunud lugeda. Midagi ei muudetud.",
     "damaged": "Selle relva loogikafail ({{id}}) on vigane. Midagi ei muudetud: paranda või kustuta see Mängurežiimide stuudios.",
     "others": "Relva {{other}} loogikal on juba see nimi: kahe relva nimed algavad samade 20 tähega. Nimeta üks neist ümber.",
