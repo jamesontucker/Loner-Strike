@@ -401,7 +401,13 @@ function mapChecks(map: string, r: Readiness, maker: string | null): Check[] {
   const cr = creatureCheck(r);
   if (cr) rows.push(cr);
   rows.push(...weaponChecks(r.weapons, r.needsWeapons));
-  for (const w of r.warnings.filter((x) => /can be listed once|the full name is too long/.test(x))) rows.push({ state: "warn", title: tx("creatureNames"), why: w });
+  // the creature-name warnings, by key (shown translated); the English test is for an older app
+  const wkeys = ((r as unknown as { warnings_keys?: (string | null)[] }).warnings_keys ?? []);
+  const shown = serverList(r, "warnings");
+  const NAME_KEYS = ["tools.creaturepack.carriedOf", "tools.creaturepack.carriedSomeone", "tools.creaturepack.sharedAsShort"];
+  r.warnings.forEach((x, i) => {
+    if (wkeys[i] ? NAME_KEYS.includes(wkeys[i]!) : /can be listed once|the full name is too long/.test(x)) rows.push({ state: "warn", title: tx("creatureNames"), why: shown[i] ?? x });
+  });
   return rows;
 }
 
