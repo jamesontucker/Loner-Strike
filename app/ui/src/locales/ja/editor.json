@@ -343,7 +343,9 @@
     "compilingName": "{{name}}をコンパイル中",
     "joining": "参加中…",
     "noGameTitle": "コンパイルにはゲームが必要です",
-    "noGameNeed": "マップコンパイラーはゲーム本体のテクスチャを使ってビルドし、テストプレイはゲームでマップを開くため、どちらもこのコンピューターにCounter-Strike 1.6かCondition Zeroが必要です。それまでもマップの作成と保存はできます。"
+    "noGameNeed": "マップコンパイラーはゲーム本体のテクスチャを使ってビルドし、テストプレイはゲームでマップを開くため、どちらもこのコンピューターにCounter-Strike 1.6かCondition Zeroが必要です。それまでもマップの作成と保存はできます。",
+    "problemCount_other": "問題{{count}}件",
+    "warningCount_other": "警告{{count}}件"
   },
   "componentPanel": {
     "searchComponents": "コンポーネントを検索",
@@ -969,7 +971,9 @@
       "path": "経路",
       "area": "エリア",
       "spot": "地点"
-    }
+    },
+    "needsTag_other": "あと{{count}}個",
+    "readyTag": "準備完了"
   },
   "layout": {
     "whatTheColorsMean": "色の意味",
