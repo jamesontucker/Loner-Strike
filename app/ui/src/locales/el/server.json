@@ -216,7 +216,9 @@
     "linuxPackUnpack": "Δεν ήταν δυνατή η αποσυμπίεση του πακέτου φωνών.",
     "linuxServiceStays": "Δεν ήταν δυνατή η αφαίρεση της υπηρεσίας του.",
     "linuxSetUpFailed": "Δεν ήταν δυνατό το στήσιμο των φωνών bots στον server ({{reason}}). Δοκίμασε ξανά.",
-    "modelStillStopping": "Η λήψη του μοντέλου φωνής σταματά ακόμα. Δοκίμασε ξανά σε ένα λεπτό."
+    "modelStillStopping": "Η λήψη του μοντέλου φωνής σταματά ακόμα. Δοκίμασε ξανά σε ένα λεπτό.",
+    "copyLonerStrikeDoesnt": "Αυτό το αντίγραφο του Loner-Strike δεν περιέχει το πρόγραμμα ζωντανών ατάκων για Linux servers. Μια επανεγκατάσταση της εφαρμογής θα το διορθώσει.",
+    "couldntDeleteVoiceModel": "Δεν ήταν δυνατή η διαγραφή του μοντέλου φωνής ({{reason}})."
   },
   "browser": {
     "couldntReachLonerStrike": "Δεν ήταν δυνατή η σύνδεση με τη λίστα servers του Loner-Strike.",
@@ -483,7 +485,11 @@
     "vacationAhead": "Οι διακοπές ανακοινώνονται τουλάχιστον δύο μέρες νωρίτερα.",
     "vacationLonger": "Αυτό ξεπερνά τις μέρες διακοπών μιας σεζόν (έως {{max}}, απομένουν {{left}}).",
     "wantsAwp": "{{name}}: έρχεται μόνο ως AWPer και έχεις ήδη έναν.",
-    "whoSitsOut": "Διάλεξε ποιο μέλος κάθεται έξω αυτή τη βραδιά."
+    "whoSitsOut": "Διάλεξε ποιο μέλος κάθεται έξω αυτή τη βραδιά.",
+    "statsExport": {
+      "couldntFindFreeFolder": "Δεν βρέθηκε ελεύθερο όνομα φακέλου εκεί.",
+      "couldntSaveAboutFile": "Δεν ήταν δυνατή η αποθήκευση του αρχείου πληροφοριών: {{reason}}"
+    }
   },
   "chatwords": {
     "couldntSave": "Δεν ήταν δυνατή η αποθήκευση των εντολών chat ({{reason}}).",
@@ -697,7 +703,9 @@
     "serverIsntMore": "Αυτός ο server δεν υπάρχει πια.",
     "thatDidntFinish": "Αυτό δεν ολοκληρώθηκε.",
     "theCheckDidntFinish": "Ο έλεγχος δεν ολοκληρώθηκε.",
-    "thisServerRunsAHam": "Ο server τρέχει module Ham Sandwich που δεν είναι το διορθωμένο του Loner-Strike. Το επίσημο module χρησιμοποιεί ελευθερωμένη μνήμη στην αλλαγή map και οι servers κάνουν crash."
+    "thisServerRunsAHam": "Ο server τρέχει module Ham Sandwich που δεν είναι το διορθωμένο του Loner-Strike. Το επίσημο module χρησιμοποιεί ελευθερωμένη μνήμη στην αλλαγή map και οι servers κάνουν crash.",
+    "linkDiscordStatusChannelFirst": "Σύνδεσε πρώτα το κανάλι κατάστασης Discord του server («Ιστότοπος, λήψεις και Discord») και μετά ενεργοποίησέ το.",
+    "pasteDiscordWebhookFirst": "Επικόλλησε πρώτα τον σύνδεσμο webhook του καναλιού Discord και μετά ενεργοποίησέ το."
   },
   "creatures": {
     "check": {
@@ -1261,7 +1269,8 @@
     "stoppedBotsLearnedMaps_other": "Διακόπηκε. Τα bots έμαθαν {{learned}} από {{count}} maps.",
     "theHiddenServerDidntStart": "Ο κρυφός server δεν ξεκίνησε ({{reason}}).",
     "theHiddenServersStartFile": "Δεν ήταν δυνατή η εγγραφή του αρχείου εκκίνησης του κρυφού server ({{reason}}).",
-    "valvesServerForCameWithout": "Ο server της Valve για το {{game}} ήρθε χωρίς bots και το παιχνίδι σου δεν έχει να του δανείσει. Άνοιξε τα «Mods», πάτα «Επισκευή» και δοκίμασε ξανά."
+    "valvesServerForCameWithout": "Ο server της Valve για το {{game}} ήρθε χωρίς bots και το παιχνίδι σου δεν έχει να του δανείσει. Άνοιξε τα «Mods», πάτα «Επισκευή» και δοκίμασε ξανά.",
+    "lonerStrikeIsntSet": "Το Loner-Strike δεν έχει στηθεί σε αυτό το παιχνίδι"
   },
   "notify": {
     "badKind": "Αυτή δεν είναι μία από τις ειδοποιήσεις του Career.",
@@ -1516,7 +1525,9 @@
     "serverIsntSetUp": "Αυτός ο server δεν έχει στηθεί.",
     "serversConsolePasswordIsnt": "Ο κωδικός κονσόλας του server δεν υπάρχει ακόμα. Ξεκίνα μία φορά τον server.",
     "sharedControlServerMade": "Ο κοινός έλεγχος στον server έφτιαξε πρόσκληση που δεν λειτουργεί. Δοκίμασε ξανά.",
-    "startServerFirstList": "Ξεκίνα πρώτα τον server: η υπηρεσία λίστας ελέγχει ότι είναι δικός σου ρωτώντας τον."
+    "startServerFirstList": "Ξεκίνα πρώτα τον server: η υπηρεσία λίστας ελέγχει ότι είναι δικός σου ρωτώντας τον.",
+    "claimEnded": "Η διεκδίκηση αυτού του server έληξε (ακυρώθηκε ή διεκδικήθηκε ξανά). Διεκδίκησέ τον ξανά για να χρησιμοποιήσεις ρόλους κοινότητας.",
+    "listServiceSaidNo": "Η υπηρεσία λίστας αρνήθηκε (κατάσταση {{status}})."
   },
   "safety": {
     "couldntKeepCopy": "Δεν ήταν δυνατό να κρατηθεί αντίγραφο ({{reason}}).",
@@ -1738,7 +1749,8 @@
     "verifyPutsBack_one": "Η «Επαλήθευση ακεραιότητας αρχείων παιχνιδιού» του Steam θα επαναφέρει {{count}} από τα αρχεία του ίδιου του παιχνιδιού ({{game}}).",
     "verifyPutsBack_other": "Η «Επαλήθευση ακεραιότητας αρχείων παιχνιδιού» του Steam θα επαναφέρει {{count}} από τα αρχεία του ίδιου του παιχνιδιού ({{game}}).",
     "botFilesBack": "Το {{game}} έχει ξανά τα αρχεία bots του Loner-Strike. Τα άλλα είναι σε backup: αν αφαιρέσεις το Loner-Strike επιστρέφουν.",
-    "botFilesNotSetUp": "Το Loner-Strike δεν έχει στηθεί ακόμα σε αυτό το παιχνίδι."
+    "botFilesNotSetUp": "Το Loner-Strike δεν έχει στηθεί ακόμα σε αυτό το παιχνίδι.",
+    "couldntReadLonerStrikes": "Δεν ήταν δυνατή η ανάγνωση των include αρχείων των plugins του Loner-Strike ({{reason}})."
   },
   "setupApi": {
     "couldntLookForTheGame": "Δεν ήταν δυνατή η αναζήτηση του παιχνιδιού.",
@@ -1755,7 +1767,20 @@
   },
   "sharing": {
     "setUpPlayitGg": "Στήσε πρώτα το playit.gg.",
-    "theSetupLinkExpiredStart": "Ο σύνδεσμος εγκατάστασης έληξε. Ξεκίνα από την αρχή."
+    "theSetupLinkExpiredStart": "Ο σύνδεσμος εγκατάστασης έληξε. Ξεκίνα από την αρχή.",
+    "couldntReachPlayit": "Δεν ήταν δυνατή η σύνδεση με το playit.gg. Έλεγξε τη σύνδεσή σου στο internet.",
+    "playitAgentNotFound": "Το playit.gg δεν αναγνωρίζει πια αυτόν τον υπολογιστή. Κάνε αποσύνδεση και στήσ' το ξανά.",
+    "playitAgentTooOld": "Το playit.gg λέει ότι αυτό το αντίγραφο του playit είναι πολύ παλιό. Ενημέρωσε το Loner-Strike για να ενημερωθεί κι αυτό.",
+    "playitCodeExpired": "Ο σύνδεσμος εγκατάστασης έληξε. Ξεκίνα από την αρχή.",
+    "playitComputerOff": "Αυτός ο υπολογιστής είναι απενεργοποιημένος στο playit.gg. Ενεργοποίησέ τον ξανά εκεί.",
+    "playitPickingAddress": "Το playit.gg διαλέγει ακόμα διεύθυνση. Μπορεί να πάρει ένα λεπτό.",
+    "playitSaid": "Το playit.gg απάντησε: {{reason}}",
+    "playitSaysRestart": "Το playit.gg λέει: {{reason}}. Σταμάτησε το μοίρασμα και ξεκίνα το ξανά.",
+    "playitTooManyComputers": "Ο λογαριασμός σου στο playit.gg έχει πάρα πολλούς συνδεδεμένους υπολογιστές. Αφαίρεσε έναν παλιό στο playit.gg.",
+    "playitTunnelOff": "Το μοίρασμα για αυτό το παιχνίδι είναι απενεργοποιημένο στο playit.gg. Ενεργοποίησέ το ξανά εκεί.",
+    "playitUserRejected": "Η εγκατάσταση ακυρώθηκε στο playit.gg.",
+    "playitVerifyEmail": "Επιβεβαίωσε το email σου στο playit.gg (δες τα εισερχόμενα) και μετά πάτα ξανά «Έναρξη μοιράσματος».",
+    "playitWantsPremium": "Το playit.gg θέλει πληρωμένο λογαριασμό Premium για αυτό. Χρησιμοποίησε καλύτερα «Απευθείας» ή ένα εικονικό LAN."
   },
   "smartchat": {
     "anotherDownloadIsStillGoing": "Τρέχει ακόμα άλλη λήψη. Δοκίμασε ξανά όταν τελειώσει.",
@@ -1801,7 +1826,8 @@
     },
     "smarterChatDoesntRun": "Η Συνομιλία AI δεν τρέχει ακόμα σε αυτό το είδος υπολογιστή.",
     "tooSlowSoAWritten": "Πολύ αργό, οπότε θα χρησιμοποιούνταν έτοιμη γραμμή.",
-    "typeSomethingFirst": "Γράψε πρώτα κάτι."
+    "typeSomethingFirst": "Γράψε πρώτα κάτι.",
+    "notInTheLinuxAppYet": "Η Συνομιλία AI δεν υπάρχει ακόμα στην εφαρμογή για Linux: το πρόγραμμα που τρέχει το μοντέλο της δεν έχει ακόμα έκδοση για Linux εδώ."
   },
   "sounds": {
     "alreadyTrackName": "Υπάρχει ήδη κομμάτι με αυτό το όνομα εκεί.",
@@ -2386,7 +2412,9 @@
       "noRoom": "Δεν υπάρχει χώρος για τις εικόνες του clip στον δίσκο του παιχνιδιού (χρειάζεται για λίγο περίπου {{gb}} GB ελεύθερα).",
       "nothingRecorded": "Το παιχνίδι έκλεισε χωρίς να εγγράψει το clip. Δες το demo μία φορά για να ελέγξεις ότι παίζει και δοκίμασε ξανά.",
       "oneAtATime": "Ένα clip φτιάχνεται ήδη. Περίμενέ το ή σταμάτα το.",
-      "tookTooLong": "Το παιχνίδι άργησε πολύ να παίξει το demo, γι' αυτό έκλεισε."
+      "tookTooLong": "Το παιχνίδι άργησε πολύ να παίξει το demo, γι' αυτό έκλεισε.",
+      "demoDamagedClipCant": "Αυτό το demo είναι χαλασμένο, οπότε δεν μπορεί να φτιαχτεί clip από αυτό.",
+      "lonerStrikeHitInternal": "Το Loner-Strike είχε εσωτερικό σφάλμα στη δημιουργία του clip."
     },
     "community": {
       "atMostScreenshots": "Έως {{max}} στιγμιότυπα.",
@@ -2450,7 +2478,17 @@
       "theGraphHasProblemsFix": "Ο γράφος έχει προβλήματα. Διόρθωσέ τα πρώτα στο Στούντιο modes.",
       "thePackageHasTheSame": "Το πακέτο έχει το ίδιο αρχείο πάνω από μία φορά ({{clashed}}). Ζήτα από τον δημιουργό να το πακετάρει ξανά.",
       "thePackageWouldBeOver": "Το πακέτο θα ξεπερνούσε το 1 GB.",
-      "thisMapWasSharedWithout": "Αυτό το map μοιράστηκε χωρίς την επεξεργάσιμη πηγή του, οπότε δεν γίνεται remix."
+      "thisMapWasSharedWithout": "Αυτό το map μοιράστηκε χωρίς την επεξεργάσιμη πηγή του, οπότε δεν γίνεται remix.",
+      "couldntGetClassAsks": "Δεν ήταν δυνατή η λήψη της κλάσης {{name}} από την «Κοινότητα». Ρωτάει πρώτα: {{question}} Άνοιξε το {{item}} στην «Κοινότητα» για να την εγκαταστήσεις.",
+      "couldntGetClassCommunity": "Δεν ήταν δυνατή η λήψη της κλάσης {{name}} από την «Κοινότητα» ({{reason}}).",
+      "couldntGetClassPlain": "Δεν ήταν δυνατή η λήψη της κλάσης {{name}} από την «Κοινότητα».",
+      "couldntGetCreatureAsks": "Δεν ήταν δυνατή η λήψη του πλάσματος {{name}} από την «Κοινότητα». Ρωτάει πρώτα: {{question}} Άνοιξε το {{item}} στην «Κοινότητα» για να το εγκαταστήσεις.",
+      "couldntGetCreatureCommunity": "Δεν ήταν δυνατή η λήψη του πλάσματος {{name}} από την «Κοινότητα» ({{reason}}).",
+      "couldntGetCreaturePlain": "Δεν ήταν δυνατή η λήψη του πλάσματος {{name}} από την «Κοινότητα».",
+      "couldntGetWeaponAsks": "Δεν ήταν δυνατή η λήψη του όπλου {{name}} από την «Κοινότητα». Ρωτάει πρώτα: {{question}} Άνοιξε το {{item}} στην «Κοινότητα» για να το εγκαταστήσεις.",
+      "couldntGetWeaponCommunity": "Δεν ήταν δυνατή η λήψη του όπλου {{name}} από την «Κοινότητα» ({{reason}}).",
+      "couldntGetWeaponPlain": "Δεν ήταν δυνατή η λήψη του όπλου {{name}} από την «Κοινότητα».",
+      "customWeaponsNeedEach": "Τα custom όπλα του χρειάζονται το ένα το άλλο σε κύκλο, οπότε δεν εγκαταστάθηκαν."
     },
     "communitylib": {
       "couldntCopyToTheServer": "Δεν ήταν δυνατή η αντιγραφή του {{name}} στον server ({{reason}}).",
@@ -2484,7 +2522,11 @@
       "theresNoEarlierVersion": "Δεν έχει κρατηθεί προηγούμενη έκδοση.",
       "theresNoGameModeStudio": "Δεν περιέχει γράφο του Στούντιο modes.",
       "theresNoNewerVersion": "Δεν υπάρχει νεότερη έκδοση στη λίστα.",
-      "thisServerHasNoGame": "Αυτός ο server δεν έχει ακόμα Μενού modes. Στήσ' το πρώτα («Mods»)."
+      "thisServerHasNoGame": "Αυτός ο server δεν έχει ακόμα Μενού modes. Στήσ' το πρώτα («Mods»).",
+      "newVersionDropsUsedMany": "Η νέα έκδοση δεν φέρνει πια {{names}}, που τα χρησιμοποιούν ακόμα {{users}}. Κρατάς αυτό που είχες.",
+      "newVersionDropsUsedOne": "Η νέα έκδοση δεν φέρνει πια {{names}}, που το χρησιμοποιεί ακόμα {{users}}. Κρατάς αυτό που είχες.",
+      "notRemovedStillSpawnMany": "Δεν αφαιρέθηκε: {{names}} κάνουν ακόμα spawn τα πλάσματά του. Αφαίρεσε ή άλλαξέ τα πρώτα.",
+      "notRemovedStillSpawnsOne": "Δεν αφαιρέθηκε: {{names}} κάνει ακόμα spawn τα πλάσματά του. Αφαίρεσε ή άλλαξέ το πρώτα."
     },
     "compile": {
       "addCordonBoxFirst": "Πρόσθεσε πρώτα ένα cordon box.",
@@ -2987,7 +3029,10 @@
       "theMapCouldntBeCopied": "Δεν ήταν δυνατή η αντιγραφή του map ({{reason}}).",
       "theresNoSimulationRunning": "Δεν τρέχει καμία προσομοίωση.",
       "yourNightBusyGame": "Το Counter-Strike είναι ανοιχτό. Κλείσ' το και μετά πάτα «Άσ' το στα bots».",
-      "yourNightBusyServer": "Ο server σου «{{name}}» τρέχει. Σταμάτησέ τον και μετά πάτα «Άσ' το στα bots»."
+      "yourNightBusyServer": "Ο server σου «{{name}}» τρέχει. Σταμάτησέ τον και μετά πάτα «Άσ' το στα bots».",
+      "mapHasNoPlan": "Αυτό το map δεν έχει πλάνο {{side}} με όνομα \"{{name}}\". Αποθήκευσέ το πρώτα στις «Τακτικές».",
+      "pickLeastOneStock": "Διάλεξε τουλάχιστον ένα κανονικό όπλο για σύγκριση στη δοκιμή.",
+      "pickOneGamesCustom": "Διάλεξε ένα από τα custom όπλα αυτού του παιχνιδιού για δοκιμή."
     },
     "hints": {
       "couldntMakeTheMapsFolder": "Δεν ήταν δυνατή η δημιουργία του φακέλου maps ({{reason}}).",
@@ -3068,7 +3113,16 @@
       "saved": "Αποθηκεύτηκε ως {{file}}.",
       "thatFileHasNoKinds": "Αυτό το αρχείο δεν έχει είδη ανθρώπων (ενότητα [archetypes]). Είναι people.ini;",
       "theresNoEarlierPeopleIni": "Δεν έχει κρατηθεί προηγούμενο people.ini.",
-      "thisServerIsOnAnother": "Αυτός ο server είναι σε άλλον υπολογιστή: άλλαξε τα «Άτομα bots» του από εκεί."
+      "thisServerIsOnAnother": "Αυτός ο server είναι σε άλλον υπολογιστή: άλλαξε τα «Άτομα bots» του από εκεί.",
+      "botsDontType": "Τα bots δεν γράφουν σε \"{{lang}}\".",
+      "notSaved": "Δεν αποθηκεύτηκε: {{text}}",
+      "notSavedIsntHobby": "Δεν αποθηκεύτηκε: το \"{{id}}\" δεν είναι id χόμπι.",
+      "notSavedWhatBots": "Δεν αποθηκεύτηκε: πώς λένε τα bots το {{name}} σε {{lang}} (\"{{word}}\"): {{text}}.",
+      "played": {
+        "theresRoomNamedBots": "Υπάρχει χώρος για {{max}} επώνυμα bots και γέμισε: βγάλε πρώτα ένα."
+      },
+      "thatsOverMbNot": "Είναι πάνω από 1 MB: δεν είναι προφίλ bot.",
+      "theresRoomNamedBots": "Υπάρχει χώρος για {{max}} επώνυμα bots και γέμισε: φέρε λιγότερα ή βγάλε πρώτα μερικά."
     },
     "playercfg": {
       "couldntKeepCopyOld": "Δεν ήταν δυνατό να κρατηθεί αντίγραφο του παλιού σου {{file}}: {{reason}}",
@@ -3427,7 +3481,150 @@
         "cantRename": "Δεν ήταν δυνατό να πάρει το {{path}} δικό του όνομα ({{reason}})."
       },
       "shownBytes": "Αυτό είναι πολύ μεγάλο για το παιχνίδι. Χωράει {{max}} απλά γράμματα (A έως Z), περίπου {{half}} με τόνους ή σε κυριλλικά ή ελληνικά, ή {{third}} σε κινέζικα, ιαπωνικά ή κορεατικά.",
-      "shownUndrawn": "Το παιχνίδι δεν μπορεί να σχεδιάσει κάποια από αυτά τα γράμματα: οι παίκτες βλέπουν κουτάκια ή τα γράμματα με λάθος σειρά. Δουλεύουν αγγλικά, γράμματα με τόνους, ελληνικά, κυριλλικά, κινέζικα, ιαπωνικά και κορεατικά."
+      "shownUndrawn": "Το παιχνίδι δεν μπορεί να σχεδιάσει κάποια από αυτά τα γράμματα: οι παίκτες βλέπουν κουτάκια ή τα γράμματα με λάθος σειρά. Δουλεύουν αγγλικά, γράμματα με τόνους, ελληνικά, κυριλλικά, κινέζικα, ιαπωνικά και κορεατικά.",
+      "couldntRemove": "Δεν ήταν δυνατή η αφαίρεση του {{path}}: {{reason}}",
+      "fileTooBigSettings": "Αυτό το αρχείο είναι πολύ μεγάλο για να είναι αρχείο ρυθμίσεων."
+    },
+    "botTest": {
+      "addSpawnPointsFirst": "Πρόσθεσε πρώτα σημεία spawn: τα bots χρειάζονται κάπου να ξεκινήσουν (ένα spawn Τρομοκρατών, info_player_deathmatch, και ένα spawn CT, info_player_start).",
+      "botsArentTryingMap": "Τα bots δεν δοκιμάζουν το map αυτή τη στιγμή.",
+      "compileDidntFinish": "Η μεταγλώττιση δεν ολοκληρώθηκε.",
+      "compilerWasStartedSomething": "Τον μεταγλωττιστή τον ξεκίνησε κάτι άλλο.",
+      "couldntKeepResult": "Δεν ήταν δυνατή η διατήρηση του αποτελέσματος ({{reason}}).",
+      "isntGameModesId": "Αυτό δεν είναι id game mode (γράμματα, ψηφία, _ και -, το πολύ 32).",
+      "lonerStrikeHitInternal": "Το Loner-Strike είχε εσωτερικό σφάλμα ενώ τα bots δοκίμαζαν το map. Δοκίμασε ξανά και, αν συνεχίζει, αντίγραψε τα διαγνωστικά από τις «Ρυθμίσεις».",
+      "mapCantKeepResult": "Αυτό το map δεν μπορεί να κρατήσει αποτέλεσμα.",
+      "mapSimulatorWasStarted": "Τον Προσομοιωτή maps τον ξεκίνησε κάτι άλλο.",
+      "setupStartedSomethingElse": "Η εγκατάσταση ξεκίνησε κάτι άλλο ενώ τα bots μάθαιναν το map.",
+      "simulationMadeNoReport": "Η προσομοίωση δεν έβγαλε αναφορά.",
+      "simulationsReportCouldntRead": "Δεν ήταν δυνατή η ανάγνωση της αναφοράς της προσομοίωσης.",
+      "teachingBotsDidntStart": "Η εκμάθηση των bots δεν ξεκίνησε.",
+      "tookTooLongWas": "Πήρε πάρα πολλή ώρα, οπότε διακόπηκε.",
+      "tryingMapBotsCompiles": "Η δοκιμή του map με bots το μεταγλωττίζει πρώτα, και η μεταγλώττιση θέλει το SDHLT, έναν δωρεάν μεταγλωττιστή maps για GoldSrc. Κατέβασέ το πρώτα από το πάνελ «Μεταγλώττιση»."
+    },
+    "botchat": {
+      "botsDontType": "Τα bots δεν γράφουν σε \"{{lang}}\".",
+      "couldntPutBack": "Δεν ήταν δυνατή η επαναφορά του {{file}}: {{reason}}",
+      "serverAnotherComputerEdit": "Αυτός ο server είναι σε άλλο υπολογιστή: επεξεργάσου εκεί το chat των bots του.",
+      "theresNoEarlierCopy": "Δεν έχει κρατηθεί προηγούμενο αντίγραφο των ατάκων σου σε {{lang}}."
+    },
+    "drillShare": {
+      "downloadHasNoDrill": "Η λήψη δεν περιέχει άσκηση.",
+      "downloadsDrillDoesntCheck": "Η άσκηση της λήψης δεν πέρασε τον έλεγχο ({{reason}}), οπότε δεν προστέθηκε.",
+      "downloadsFileIsntLoner": "Το αρχείο της λήψης δεν είναι άσκηση Loner-Strike, οπότε δεν προστέθηκε.",
+      "drillDownloadIsntOne": "Η άσκηση στη λήψη δεν είναι αυτή που λέει η σελίδα της στην «Κοινότητα» (άλλο map ή είδος), οπότε δεν προστέθηκε.",
+      "drillFileHasSomething": "Το αρχείο άσκησης έχει κάτι που μια άσκηση δεν έχει ({{part}}\"{{key}}\"), οπότε δεν προστέθηκε.",
+      "drillFileTooBig": "Το αρχείο άσκησης είναι πολύ μεγάλο για να είναι άσκηση, οπότε δεν προστέθηκε.",
+      "drillHasMoreThan": "Η άσκηση έχει πάνω από {{max}} σημεία, οπότε δεν προστέθηκε.",
+      "drillTooBigShare": "Η άσκηση είναι πολύ μεγάλη για κοινοποίηση.",
+      "drillsDownloadHasFile": "Η λήψη της άσκησης έχει αρχείο που μια άσκηση δεν έχει (\"{{name}}\"), οπότε δεν προστέθηκε."
+    },
+    "modelists": {
+      "couldntRead": "Δεν ήταν δυνατή η ανάγνωση του {{path}}."
+    },
+    "playerSkins": {
+      "clanTagModelIsnt": "Αυτό το tag clan ή μοντέλο δεν μπορεί να χρησιμοποιηθεί.",
+      "couldntFindPlaceModel": "Δεν βρέθηκε αυτό το σημείο στο μοντέλο.",
+      "couldntSaveSkin": "Δεν ήταν δυνατή η αποθήκευση του skin.",
+      "couldntWrite": "Δεν ήταν δυνατή η εγγραφή του {{path}}: {{reason}}",
+      "isntStockPlayerModel": "Αυτό δεν είναι κανονικό μοντέλο παίκτη.",
+      "isntWeaponPlayerModel": "Αυτό δεν είναι μοντέλο όπλου ή παίκτη που ξέρει το Στούντιο skins.",
+      "logoDidntLandModel": "Το logo δεν μπήκε πάνω στο μοντέλο.",
+      "logoEmpty": "Αυτό το logo είναι άδειο.",
+      "logoIsntReadablePng": "Αυτό το logo δεν είναι αναγνώσιμο PNG.",
+      "noneThosePlacesModel": "Κανένα από αυτά τα σημεία δεν υπάρχει σε αυτό το μοντέλο.",
+      "playerModelIsntYour": "Αυτό το μοντέλο παίκτη δεν υπάρχει στο παιχνίδι σου.",
+      "skinIsntPlayerSkin": "Αυτό το skin δεν είναι skin παίκτη.",
+      "skinsModelIsntYour": "Το μοντέλο αυτού του skin δεν υπάρχει στο παιχνίδι σου.",
+      "stickersDontGoHands": "Τα stickers δεν μπαίνουν στα χέρια.",
+      "vipsSkinCantWorn": "Το skin του VIP δεν μπορεί να το φορέσει μια ομάδα.",
+      "weaponIsntYourGame": "Αυτό το όπλο δεν υπάρχει στο παιχνίδι σου."
+    },
+    "skinParts": {
+      "amount": "Η ποσότητα είναι από 0 έως 100.",
+      "hueTurnDegrees": "Η περιστροφή απόχρωσης είναι από -360 έως 360 μοίρες.",
+      "isntColorRrggbb": "Αυτό δεν είναι χρώμα (#rrggbb).",
+      "isntSomethingSkinStudio": "Το Στούντιο skins δεν μπορεί να βάλει skin σε αυτό.",
+      "isntYourGame": "Αυτό δεν υπάρχει στο παιχνίδι σου.",
+      "nameNewSkin": "Δώσε όνομα στο νέο skin.",
+      "recolorModeTintHue": "Ο τρόπος αλλαγής χρώματος είναι tint, hue ή color.",
+      "sayColorRrggbb": "Πες το χρώμα (#rrggbb).",
+      "sayHowFarTurn": "Πες πόσο να περιστραφεί η απόχρωση (-180 έως 180 μοίρες).",
+      "sayWeaponAkDeagle": "Πες το όπλο (ak47, deagle, player:gign, hands...) ή το id του skin.",
+      "sayWhichPartId": "Πες ποιο μέρος (το id ή το όνομά του: grip, barrel, slide...).",
+      "skinDamaged": "Αυτό το skin είναι χαλασμένο.",
+      "skinNot": "Αυτό το skin είναι για {{skin}}, όχι για {{weapon}}."
+    },
+    "skinTrim": {
+      "couldntSaveSkin": "Δεν ήταν δυνατή η αποθήκευση του skin.",
+      "isntColor": "Αυτό δεν είναι χρώμα.",
+      "noneWeaponsModelsYour": "Κανένα μοντέλο αυτού του όπλου στο παιχνίδι σου δεν έχει τη μπορντούρα που ξέρει το Loner-Strike.",
+      "weaponHasNoTrim": "Αυτό το όπλο δεν έχει μπορντούρα για αλλαγή χρώματος.",
+      "weaponIsntYourGame": "Αυτό το όπλο δεν υπάρχει στο παιχνίδι σου."
+    },
+    "skins": {
+      "addYourGamebananaProfile": "Πρόσθεσε τον σύνδεσμο του προφίλ σου στο GameBanana: η «Κοινότητα» δείχνει ό,τι μοιράζεσαι κάτω από τον λογαριασμό σου στο GameBanana.",
+      "changedDidntReadBack": "Το αλλαγμένο {{path}} δεν διαβάστηκε ξανά: {{reason}}",
+      "couldntFindPlaceModel": "Δεν βρέθηκε αυτό το σημείο σε αυτό το μοντέλο.",
+      "couldntSaveSkin": "Δεν ήταν δυνατή η αποθήκευση του skin: {{reason}}",
+      "downloadHasNoSkin": "Η λήψη δεν περιέχει skin.",
+      "giveYourSkinName": "Δώσε ένα όνομα στο skin σου.",
+      "handsGoServerInside": "Τα χέρια πηγαίνουν σε server μέσα στο view model κάθε όπλου: στείλε ένα skin όπλου.",
+      "handsSkinCanOnly": "Ένα skin χεριών μπορεί να αλλάξει μόνο υφές χεριών.",
+      "isntLonerStrikeSkin": "Αυτό δεν είναι αρχείο skin του Loner-Strike (ή είναι από νεότερη έκδοση).",
+      "isntSavedSkin": "Αυτό δεν είναι αποθηκευμένο skin.",
+      "isntWeaponModel": "Αυτό δεν είναι μοντέλο όπλου.",
+      "lonerStrikeHitInternal": "Το Loner-Strike είχε εσωτερικό σφάλμα στα «Skins όπλων». Δοκίμασε ξανά.",
+      "modelCanHaveMost": "Ένα μοντέλο μπορεί να έχει το πολύ {{max}} stickers.",
+      "modelIsntGameFolder": "Αυτό το μοντέλο δεν είναι στον φάκελο του παιχνιδιού.",
+      "modelKeepsTexturesAnother": "Αυτό το μοντέλο κρατά τις υφές του σε άλλο αρχείο.",
+      "nobodyPlaysServerCondition": "Κανείς δεν παίζει ως {{name}} σε αυτόν τον server: είναι κλάση του Condition Zero, και ο server τρέχει Counter-Strike 1.6.",
+      "noneYourGamesView": "Κανένα view model του παιχνιδιού σου δεν έχει αυτές τις υφές χεριών.",
+      "nothingSkinFitsYour": "Τίποτα από αυτό το skin δεν ταιριάζει στα μοντέλα του παιχνιδιού σου. {{details}}",
+      "pictureEmpty": "Η εικόνα είναι άδεια.",
+      "pictureIsntReadable": "Η εικόνα δεν διαβάζεται.",
+      "pictureIsntReadablePng": "Η εικόνα δεν είναι αναγνώσιμο PNG (το πολύ 1024×1024).",
+      "pictureIsntReadablePngPlain": "Η εικόνα δεν είναι αναγνώσιμο PNG.",
+      "pictureTexture": "Η εικόνα είναι {{width}}×{{height}} και η υφή {{w}}×{{h}}.",
+      "pictureTooBig": "Η εικόνα είναι πολύ μεγάλη.",
+      "skinDoesntChangeAny": "Αυτό το skin δεν αλλάζει καμία υφή.",
+      "skinDownloadAnotherWeapon": "Το skin στη λήψη είναι για άλλο όπλο από αυτό που λέει η σελίδα του στην «Κοινότητα», οπότε δεν προστέθηκε.",
+      "skinFileDamaged": "Αυτό το αρχείο skin είναι χαλασμένο.",
+      "skinHasModelUnknown": "Αυτό το skin έχει μοντέλο σε άγνωστη θέση.",
+      "skinHasNoModels": "Αυτό το skin δεν έχει μοντέλα.",
+      "skinHasTextureImpossible": "Αυτό το skin έχει υφή με αδύνατο μέγεθος.",
+      "skinHasTextureWithout": "Αυτό το skin έχει υφή χωρίς την εικόνα της.",
+      "skinHasTooMany": "Αυτό το skin έχει πάρα πολλές υφές.",
+      "skinIsnt": "Αυτό το skin δεν είναι ενεργό.",
+      "skinNamesFileIsnt": "Αυτό το skin αναφέρει αρχείο που δεν είναι μοντέλο όπλου.",
+      "skinTooBigShare": "Το skin είναι πολύ μεγάλο για κοινοποίηση.",
+      "skinWeaponLonerStrike": "Αυτό το skin είναι για όπλο που δεν ξέρει το Loner-Strike.",
+      "skinsDownloadHasFile": "Η λήψη του skin έχει αρχείο που ένα skin δεν έχει (\"{{name}}\"), οπότε δεν προστέθηκε.",
+      "skinsWeaponIsntYour": "Το όπλο αυτού του skin δεν υπάρχει στο παιχνίδι σου (μήπως όπλο του Στούντιο όπλων που αφαιρέθηκε;).",
+      "stickersLandMoreTexture": "Τα stickers πέφτουν σε περισσότερη υφή από όση επεξεργάζεται το Στούντιο skins μονομιάς (οι υφές αυτού του μοντέλου είναι ασυνήθιστα μεγάλες).",
+      "vipsModelCantGo": "Το μοντέλο του VIP δεν μπορεί να πάει μόνο του σε server.",
+      "weaponStudioWeaponsSkin": "Το skin ενός όπλου του Στούντιο όπλων πηγαίνει σε server μαζί με το όπλο («Αποστολή των όπλων μου» στο Στούντιο όπλων)."
+    },
+    "standalone": {
+      "couldntCopyAmxx": "Δεν ήταν δυνατή η αντιγραφή του {{plugin}}.amxx ({{reason}}).",
+      "couldntMakeExportsFolder": "Δεν ήταν δυνατή η δημιουργία του φακέλου εξαγωγών ({{reason}}).",
+      "couldntMakeExportsWork": "Δεν ήταν δυνατή η δημιουργία του φακέλου εργασίας της εξαγωγής ({{reason}}).",
+      "couldntSaveExport": "Δεν ήταν δυνατή η αποθήκευση της εξαγωγής ({{reason}})."
+    },
+    "weaponSend": {
+      "cantNamedWeaponsIni": "Αυτό δεν μπορεί να γραφτεί στο weapons.ini.",
+      "couldntSaveWeaponsIni": "Δεν ήταν δυνατή η αποθήκευση του weapons.ini ({{reason}})."
+    },
+    "weaponShare": {
+      "addYourGamebananaProfile": "Πρόσθεσε τον σύνδεσμο του προφίλ σου στο GameBanana: τα κοινόχρηστα όπλα παίρνουν το όνομα του λογαριασμού σου στο GameBanana.",
+      "downloadHasNoWeapon": "Αυτή η λήψη δεν περιέχει όπλο (weapons/weapons.ini).",
+      "packageCantNamedWeapons": "Αυτό το πακέτο δεν μπορεί να γραφτεί στο weapons.ini.",
+      "theresNoWeaponCalled": "Δεν υπάρχει όπλο με όνομα {{name}} στα όπλα σου. Αποθήκευσέ το πρώτα στο Στούντιο όπλων.",
+      "usesMoreThanYour": "Χρησιμοποιεί πάνω από {{max}} δικά σου όπλα: μοιράσου λιγότερα με τη μία.",
+      "weaponNeedsMoreThan": "Αυτό το όπλο χρειάζεται πάνω από 8 άλλα: μοιράσου λιγότερα με τη μία.",
+      "weaponsArentNamedWho": "Τα όπλα του δεν έχουν το όνομα αυτού που τα μοιράστηκε: δεν εγκαταστάθηκε.",
+      "weaponsDownloadCantRead": "Τα όπλα σε αυτή τη λήψη δεν διαβάζονται (weapons/weapons.ini).",
+      "weaponsFilesAreToo": "Τα αρχεία του όπλου είναι πολύ μεγάλα για κοινοποίηση (το πολύ 64 MB)."
     }
   },
   "tray": {
@@ -3458,7 +3655,9 @@
     "turnOffFailed": "Δεν ήταν δυνατή η απενεργοποίηση της φωνής στον server ({{reason}}). Δοκίμασε ξανά. Αν συνεχίζει να αποτυγχάνει, δες το πάνελ «Ασφάλεια και υγεία» του server.",
     "unknownLanguage": "Οι φωνητικές εντολές δεν ξέρουν αυτή τη γλώσσα.",
     "voiceDidntStartTryTurning": "Η φωνή δεν ξεκίνησε ({{reason}}). Δοκίμασε να την απενεργοποιήσεις και να την ενεργοποιήσεις ξανά, ή «Αφαίρεση» και νέα εγκατάσταση.",
-    "voiceOnALinuxServer": "Η φωνή σε server Linux στήνεται από τη σελίδα του."
+    "voiceOnALinuxServer": "Η φωνή σε server Linux στήνεται από τη σελίδα του.",
+    "processorTooOldForVoice": "Ο επεξεργαστής αυτού του υπολογιστή είναι πολύ παλιός για φωνητικές εντολές: χρειάζονται AVX2, που το έχουν οι επεξεργαστές Intel από το 2013 και οι AMD από το 2015.",
+    "voiceProgramMissingApp": "Το πρόγραμμα φωνής λείπει από την εφαρμογή. Ίσως το αφαίρεσε κάποιο antivirus: επίτρεψε σε αυτό τον φάκελο του Loner-Strike και μετά εγκατάστησε ξανά το Loner-Strike."
   },
   "webstatus": {
     "couldntSaveTheDiscordLink": "Δεν ήταν δυνατή η αποθήκευση της σύνδεσης Discord ({{reason}}).",
@@ -3481,7 +3680,11 @@
     "useHttps": "Χρησιμοποίησε https:// για το {{host}}.",
     "useHttpsSiteOwn": "Χρησιμοποίησε https:// για το {{host}}. Μόνο ένα site στον δικό σου υπολογιστή (localhost) μπορεί να χρησιμοποιεί http://.",
     "waitForTheServersSetup": "Περίμενε πρώτα να ολοκληρωθεί το στήσιμο του server.",
-    "websiteDownloadsDiscordServers": "Το «Ιστότοπος, λήψεις και Discord» είναι για servers σε μηχάνημα Linux."
+    "websiteDownloadsDiscordServers": "Το «Ιστότοπος, λήψεις και Discord» είναι για servers σε μηχάνημα Linux.",
+    "addressAlreadyUsed": "Το \"{{name}}\" χρησιμοποιεί ήδη το {{host}}. Διάλεξε άλλη διεύθυνση.",
+    "enterNameLikeStatus": "Γράψε ένα όνομα όπως status.example.com.",
+    "notADiscordWebhookLink": "Αυτός δεν είναι σύνδεσμος webhook του Discord. Στο Discord, άνοιξε τις ρυθμίσεις του καναλιού (Επεξεργασία καναλιού), μετά Ενσωματώσεις και μετά Webhooks. Φτιάξε ένα νέο webhook και πάτα «Αντιγραφή URL webhook».",
+    "notASiteAddress": "Το \"{{site}}\" δεν είναι διεύθυνση ιστότοπου. Γράψε μία όπως https://example.com."
   },
   "welcome": {
     "enterWebAddressStarts": "Γράψε διεύθυνση web που ξεκινά με https://.",
@@ -3490,5 +3693,36 @@
     "thatWebAddressDoesntLook": "Αυτή η διεύθυνση web δεν φαίνεται σωστή.",
     "unknownStyle": "Άγνωστο στιλ.",
     "writePageFirstPick": "Γράψε πρώτα τη σελίδα ή διάλεξε την ενσωματωμένη."
+  },
+  "modetables": {
+    "isntLootTable": "Αυτός δεν είναι πίνακας loot.",
+    "isntMode": "Αυτό δεν είναι mode.",
+    "lootTableNeedsItems": "Ένας πίνακας loot χρειάζεται από 1 έως 64 αντικείμενα.",
+    "modeHasNoLoot": "Αυτό το mode δεν έχει πίνακες loot.",
+    "tableIsntOneModes": "Αυτός ο πίνακας δεν ανήκει σε αυτό το mode."
+  },
+  "share": {
+    "card": {
+      "cardCouldntDrawn": "Δεν ήταν δυνατή η σχεδίαση της κάρτας ({{reason}}).",
+      "cardCouldntSavedPicture": "Δεν ήταν δυνατή η αποθήκευση της κάρτας ως εικόνα ({{reason}}).",
+      "cardsSizeOutRange": "Το μέγεθος της κάρτας είναι εκτός ορίων.",
+      "isntPicture": "Αυτό δεν είναι εικόνα.",
+      "pictureTooBig": "Η εικόνα είναι πολύ μεγάλη.",
+      "picturesCardArePng": "Οι εικόνες σε μια κάρτα είναι PNG ή JPEG.",
+      "picturesNameLettersDigits": "Το όνομα μιας εικόνας έχει μόνο γράμματα, ψηφία και _.",
+      "picturesSizeOutRange": "Το μέγεθος της εικόνας είναι εκτός ορίων.",
+      "theresNoCardCalled": "Δεν υπάρχει κάρτα με όνομα \"{{name}}\".",
+      "thosePicturesAreToo": "Αυτές οι εικόνες μαζί είναι πολύ μεγάλες."
+    },
+    "native": {
+      "couldntCopyPictureSave": "Δεν ήταν δυνατή η αντιγραφή της εικόνας ({{reason}}). Αποθήκευσέ την καλύτερα.",
+      "couldntHandPictureWindows": "Δεν ήταν δυνατή η παράδοση της εικόνας στα Windows ({{reason}}).",
+      "couldntReachClipboardSave": "Δεν ήταν δυνατή η πρόσβαση στο πρόχειρο ({{reason}}). Αποθήκευσε καλύτερα την εικόνα.",
+      "lonerStrikeWindowIsnt": "Το παράθυρο του Loner-Strike δεν είναι ανοιχτό.",
+      "shareSheetDidntOpen": "Το μενού κοινοποίησης δεν άνοιξε.",
+      "shareWindowDidntOpen": "Το παράθυρο «Κοινοποίηση» δεν άνοιξε ({{reason}}).",
+      "shareWindowDidntOpenPlain": "Το παράθυρο «Κοινοποίηση» δεν άνοιξε.",
+      "systemHasNoShare": "Αυτό το σύστημα δεν έχει μενού κοινοποίησης. Αποθήκευσε ή αντίγραψε καλύτερα την εικόνα."
+    }
   }
 }

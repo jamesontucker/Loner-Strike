@@ -216,7 +216,9 @@
     "linuxPackUnpack": "Nem sikerült kicsomagolni a hangcsomagot.",
     "linuxServiceStays": "A szolgáltatását nem sikerült eltávolítani.",
     "linuxSetUpFailed": "Nem sikerült beállítani a bothangokat a szerveren ({{reason}}). Próbáld újra.",
-    "modelStillStopping": "A hangmodell letöltése még leáll. Próbáld újra egy perc múlva."
+    "modelStillStopping": "A hangmodell letöltése még leáll. Próbáld újra egy perc múlva.",
+    "copyLonerStrikeDoesnt": "A Loner-Strike ezen példányában nincs benne az élő mondatok programja Linux szerverekhez. Az alkalmazás újratelepítése valószínűleg megoldja.",
+    "couldntDeleteVoiceModel": "Nem sikerült törölni a hangmodellt ({{reason}})."
   },
   "browser": {
     "couldntReachLonerStrike": "Nem sikerült elérni a Loner-Strike szerverlistáját.",
@@ -483,7 +485,11 @@
     "vacationAhead": "A szabadságot legalább két nappal előre kell bejelenteni.",
     "vacationLonger": "Ez több, mint a szezononkénti {{max}} nap szabadság (még {{left}} maradt).",
     "wantsAwp": "{{name}} csak AWP-sként jönne, neked pedig már van egy.",
-    "whoSitsOut": "Válaszd ki, ki marad ki ezen az estén."
+    "whoSitsOut": "Válaszd ki, ki marad ki ezen az estén.",
+    "statsExport": {
+      "couldntFindFreeFolder": "Nem sikerült szabad mappanevet találni ott.",
+      "couldntSaveAboutFile": "Nem sikerült menteni a leírásfájlt: {{reason}}"
+    }
   },
   "chatwords": {
     "couldntSave": "Nem sikerült menteni a chatparancsokat ({{reason}}).",
@@ -697,7 +703,9 @@
     "serverIsntMore": "Ez a szerver már nincs meg.",
     "thatDidntFinish": "Ez nem fejeződött be.",
     "theCheckDidntFinish": "Az ellenőrzés nem fejeződött be.",
-    "thisServerRunsAHam": "Ezen a szerveren olyan Ham Sandwich modul fut, ami nem a Loner-Strike javított változata. A hivatalos modul pályaváltáskor felszabadított memóriát használ, és a szerverek összeomlanak tőle."
+    "thisServerRunsAHam": "Ezen a szerveren olyan Ham Sandwich modul fut, ami nem a Loner-Strike javított változata. A hivatalos modul pályaváltáskor felszabadított memóriát használ, és a szerverek összeomlanak tőle.",
+    "linkDiscordStatusChannelFirst": "Előbb kapcsold össze a szerver Discord-állapotcsatornáját (Weboldal, letöltések és Discord), aztán kapcsold be ezt.",
+    "pasteDiscordWebhookFirst": "Előbb illeszd be a Discord-csatorna webhook linkjét, aztán kapcsold be ezt."
   },
   "creatures": {
     "check": {
@@ -1261,7 +1269,8 @@
     "stoppedBotsLearnedMaps_other": "Leállítva. A botok {{count}} pályából {{learned}} pályát tanultak meg.",
     "theHiddenServerDidntStart": "A rejtett szerver nem indult el ({{reason}}).",
     "theHiddenServersStartFile": "A rejtett szerver indítófájlját nem sikerült megírni ({{reason}}).",
-    "valvesServerForCameWithout": "A Valve szervere ({{game}}) botok nélkül jött, és a játékodban sincs, amit kölcsönadhatna. Nyisd meg a „Modok” oldalt, kattints a „Javítás” gombra, aztán próbáld újra."
+    "valvesServerForCameWithout": "A Valve szervere ({{game}}) botok nélkül jött, és a játékodban sincs, amit kölcsönadhatna. Nyisd meg a „Modok” oldalt, kattints a „Javítás” gombra, aztán próbáld újra.",
+    "lonerStrikeIsntSet": "A Loner-Strike nincs beállítva ebben a játékban"
   },
   "notify": {
     "badKind": "Ez nem a Career egyik értesítése.",
@@ -1516,7 +1525,9 @@
     "serverIsntSetUp": "Ez a szerver nincs beállítva.",
     "serversConsolePasswordIsnt": "A szerver konzoljelszava még nincs meg. Indítsd el egyszer a szervert.",
     "sharedControlServerMade": "A szerveren futó közös irányítás nem működő meghívót készített. Próbáld újra.",
-    "startServerFirstList": "Előbb indítsd el a szervert: a listaszolgáltatás úgy ellenőrzi, hogy a tiéd-e, hogy megkérdezi."
+    "startServerFirstList": "Előbb indítsd el a szervert: a listaszolgáltatás úgy ellenőrzi, hogy a tiéd-e, hogy megkérdezi.",
+    "claimEnded": "A szerver igénylése megszűnt (lemondtak róla, vagy újra igényelték). Igényeld újra, hogy használhasd a közösségi szerepeket.",
+    "listServiceSaidNo": "A listaszolgáltatás elutasította (állapot: {{status}})."
   },
   "safety": {
     "couldntKeepCopy": "Nem sikerült másolatot megtartani ({{reason}}).",
@@ -1738,7 +1749,8 @@
     "verifyPutsBack_one": "A Steam „Játékfájlok sértetlenségének ellenőrzése” funkciója visszatesz {{count}} eredeti fájlt ebből: {{game}}.",
     "verifyPutsBack_other": "A Steam „Játékfájlok sértetlenségének ellenőrzése” funkciója visszatesz {{count}} eredeti fájlt ebből: {{game}}.",
     "botFilesBack": "A(z) {{game}} újra a Loner-Strike botfájljait használja. A többiről mentés van: a Loner-Strike eltávolítása visszahozza őket.",
-    "botFilesNotSetUp": "A Loner-Strike még nincs beállítva ebben a játékban."
+    "botFilesNotSetUp": "A Loner-Strike még nincs beállítva ebben a játékban.",
+    "couldntReadLonerStrikes": "Nem sikerült beolvasni a Loner-Strike plugin include fájljait ({{reason}})."
   },
   "setupApi": {
     "couldntLookForTheGame": "Nem sikerült megkeresni a játékot.",
@@ -1755,7 +1767,20 @@
   },
   "sharing": {
     "setUpPlayitGg": "Előbb állítsd be a playit.gg-t.",
-    "theSetupLinkExpiredStart": "A beállítási link lejárt. Kezdd újra."
+    "theSetupLinkExpiredStart": "A beállítási link lejárt. Kezdd újra.",
+    "couldntReachPlayit": "Nem sikerült elérni a playit.gg-t. Ellenőrizd az internetkapcsolatot.",
+    "playitAgentNotFound": "A playit.gg már nem ismeri ezt a számítógépet. Bontsd a kapcsolatot, és állítsd be újra.",
+    "playitAgentTooOld": "A playit.gg szerint a playit ezen példánya túl régi. Frissítsd a Loner-Strike-ot, az frissíti azt is.",
+    "playitCodeExpired": "A beállítási link lejárt. Kezdd újra.",
+    "playitComputerOff": "Ez a számítógép ki van kapcsolva a playit.gg-n. Kapcsold vissza ott.",
+    "playitPickingAddress": "A playit.gg még címet választ. Ez eltarthat egy percig.",
+    "playitSaid": "A playit.gg válasza: {{reason}}",
+    "playitSaysRestart": "A playit.gg üzenete: {{reason}}. Állítsd le a megosztást, és indítsd újra.",
+    "playitTooManyComputers": "A playit.gg fiókodhoz túl sok számítógép kapcsolódik. Távolíts el egy régit a playit.gg-n.",
+    "playitTunnelOff": "Ennek a játéknak a megosztása ki van kapcsolva a playit.gg-n. Kapcsold vissza ott.",
+    "playitUserRejected": "A beállítást megszakították a playit.gg-n.",
+    "playitVerifyEmail": "Erősítsd meg az e-mail-címedet a playit.gg-n (nézd meg a postafiókodat), aztán nyomd meg újra a Megosztás indítása gombot.",
+    "playitWantsPremium": "A playit.gg ehhez fizetős Premium fiókot kér. Használd inkább a Közvetlen módot vagy egy virtuális LAN-t."
   },
   "smartchat": {
     "anotherDownloadIsStillGoing": "Egy másik letöltés még tart. Próbáld újra, ha végzett.",
@@ -1801,7 +1826,8 @@
     },
     "smarterChatDoesntRun": "Az MI-beszélgetés még nem fut ilyen gépen.",
     "tooSlowSoAWritten": "Túl lassú, ezért egy megírt sor menne helyette.",
-    "typeSomethingFirst": "Előbb írj be valamit."
+    "typeSomethingFirst": "Előbb írj be valamit.",
+    "notInTheLinuxAppYet": "Az MI-beszélgetés még nincs benne a linuxos alkalmazásban: a modelljét futtató programnak egyelőre nincs itt linuxos verziója."
   },
   "sounds": {
     "alreadyTrackName": "Már van ott ilyen nevű szám.",
@@ -2386,7 +2412,9 @@
       "noRoom": "Nincs hely a klip képeinek a játék meghajtóján (egy ideig kb. {{gb}} GB szabad hely kell).",
       "nothingRecorded": "A játék felvétel nélkül bezárult. Nézd meg egyszer a demót, hogy lejátszódik-e, aztán próbáld újra.",
       "oneAtATime": "Már készül egy klip. Várd meg, vagy állítsd le.",
-      "tookTooLong": "A játék túl sokáig játszotta le a demót, ezért be lett zárva."
+      "tookTooLong": "A játék túl sokáig játszotta le a demót, ezért be lett zárva.",
+      "demoDamagedClipCant": "Ez a demó sérült, ezért nem lehet klipet készíteni belőle.",
+      "lonerStrikeHitInternal": "A Loner-Strike belső hibába futott a klip készítése közben."
     },
     "community": {
       "atMostScreenshots": "Legfeljebb {{max}} képernyőkép.",
@@ -2450,7 +2478,17 @@
       "theGraphHasProblemsFix": "A gráfban hibák vannak. Előbb javítsd őket a Játékmód-stúdióban.",
       "thePackageHasTheSame": "A csomagban ugyanaz a fájl többször is szerepel ({{clashed}}). Kérd meg a készítőjét, hogy csomagolja újra.",
       "thePackageWouldBeOver": "A csomag nagyobb lenne 1 GB-nál.",
-      "thisMapWasSharedWithout": "Ezt a pályát a szerkeszthető forrása nélkül osztották meg, így nem remixelhető."
+      "thisMapWasSharedWithout": "Ezt a pályát a szerkeszthető forrása nélkül osztották meg, így nem remixelhető.",
+      "couldntGetClassAsks": "Nem sikerült letölteni a(z) {{name}} kasztot a Közösségből. Előbb kérdez valamit: {{question}} Nyisd meg ezt a Közösségben a telepítéshez: {{item}}.",
+      "couldntGetClassCommunity": "Nem sikerült letölteni a(z) {{name}} kasztot a Közösségből ({{reason}}).",
+      "couldntGetClassPlain": "Nem sikerült letölteni a(z) {{name}} kasztot a Közösségből.",
+      "couldntGetCreatureAsks": "Nem sikerült letölteni a(z) {{name}} lényt a Közösségből. Előbb kérdez valamit: {{question}} Nyisd meg ezt a Közösségben a telepítéshez: {{item}}.",
+      "couldntGetCreatureCommunity": "Nem sikerült letölteni a(z) {{name}} lényt a Közösségből ({{reason}}).",
+      "couldntGetCreaturePlain": "Nem sikerült letölteni a(z) {{name}} lényt a Közösségből.",
+      "couldntGetWeaponAsks": "Nem sikerült letölteni a(z) {{name}} fegyvert a Közösségből. Előbb kérdez valamit: {{question}} Nyisd meg ezt a Közösségben a telepítéshez: {{item}}.",
+      "couldntGetWeaponCommunity": "Nem sikerült letölteni a(z) {{name}} fegyvert a Közösségből ({{reason}}).",
+      "couldntGetWeaponPlain": "Nem sikerült letölteni a(z) {{name}} fegyvert a Közösségből.",
+      "customWeaponsNeedEach": "Az egyéni fegyverei körbe-körbe egymásra épülnek, ezért nem lettek telepítve."
     },
     "communitylib": {
       "couldntCopyToTheServer": "Nem sikerült a szerverre másolni: {{name}} ({{reason}}).",
@@ -2484,7 +2522,11 @@
       "theresNoEarlierVersion": "Nincs megtartott korábbi verzió.",
       "theresNoGameModeStudio": "Nincs benne Játékmód-stúdiós gráf.",
       "theresNoNewerVersion": "Nincs listázva újabb verzió.",
-      "thisServerHasNoGame": "Ezen a szerveren még nincs Játékmód-menü. Előbb állítsd be (Modok)."
+      "thisServerHasNoGame": "Ezen a szerveren még nincs Játékmód-menü. Előbb állítsd be (Modok).",
+      "newVersionDropsUsedMany": "Az új verzió már nem hozza ezeket: {{names}}, pedig ezek még használják: {{users}}. A korábbi megmarad nálad.",
+      "newVersionDropsUsedOne": "Az új verzió már nem hozza ezeket: {{names}}, pedig ez még használja: {{users}}. A korábbi megmarad nálad.",
+      "notRemovedStillSpawnMany": "Nincs eltávolítva: ezek még spawnolják a lényeit: {{names}}. Előbb ezeket távolítsd el vagy módosítsd.",
+      "notRemovedStillSpawnsOne": "Nincs eltávolítva: ez még spawnolja a lényeit: {{names}}. Előbb ezt távolítsd el vagy módosítsd."
     },
     "compile": {
       "addCordonBoxFirst": "Előbb adj hozzá egy cordon dobozt.",
@@ -2987,7 +3029,10 @@
       "theMapCouldntBeCopied": "A pályát nem sikerült átmásolni ({{reason}}).",
       "theresNoSimulationRunning": "Nem fut szimuláció.",
       "yourNightBusyGame": "A Counter-Strike nyitva van. Zárd be, aztán nyomd meg az „A botok játsszák” gombot.",
-      "yourNightBusyServer": "Fut a(z) „{{name}}” szervered. Állítsd le, aztán nyomd meg az „A botok játsszák” gombot."
+      "yourNightBusyServer": "Fut a(z) „{{name}}” szervered. Állítsd le, aztán nyomd meg az „A botok játsszák” gombot.",
+      "mapHasNoPlan": "Ezen a pályán nincs \"{{name}}\" nevű {{side}} terv. Előbb mentsd el a Taktikákban.",
+      "pickLeastOneStock": "Válassz legalább egy beépített fegyvert, amivel szemben teszteled.",
+      "pickOneGamesCustom": "Válaszd ki a játék egyik egyéni fegyverét a teszthez."
     },
     "hints": {
       "couldntMakeTheMapsFolder": "Nem sikerült létrehozni a maps mappát ({{reason}}).",
@@ -3068,7 +3113,16 @@
       "saved": "Mentve ezen a néven: {{file}}.",
       "thatFileHasNoKinds": "Ebben a fájlban nincsenek embertípusok (nincs [archetypes] rész). Ez egy people.ini?",
       "theresNoEarlierPeopleIni": "Nincs megtartott korábbi people.ini.",
-      "thisServerIsOnAnother": "Ez a szerver egy másik gépen van: ott szerkeszd a botjai embereit."
+      "thisServerIsOnAnother": "Ez a szerver egy másik gépen van: ott szerkeszd a botjai embereit.",
+      "botsDontType": "A botok nem írnak ezen a nyelven: \"{{lang}}\".",
+      "notSaved": "Nincs mentve: {{text}}",
+      "notSavedIsntHobby": "Nincs mentve: \"{{id}}\" nem hobbiazonosító.",
+      "notSavedWhatBots": "Nincs mentve: amit a botok {{lang}} nyelven mondanak erre: {{name}} (\"{{word}}\"): {{text}}.",
+      "played": {
+        "theresRoomNamedBots": "{{max}} nevesített botnak van hely, és ez betelt: előbb vegyél ki egyet."
+      },
+      "thatsOverMbNot": "Ez több mint 1 MB: nem botprofil.",
+      "theresRoomNamedBots": "{{max}} nevesített botnak van hely, és ez betelt: hozz be kevesebbet, vagy előbb vegyél ki néhányat."
     },
     "playercfg": {
       "couldntKeepCopyOld": "Nem sikerült másolatot megtartani a régi fájlodról ({{file}}): {{reason}}",
@@ -3427,7 +3481,150 @@
         "cantRename": "Nem sikerült saját nevet adni neki: {{path}} ({{reason}})."
       },
       "shownBytes": "Ez túl hosszú a játéknak. {{max}} egyszerű betű (A–Z) fér el, ékezetes, cirill vagy görög betűből kb. {{half}}, kínai, japán vagy koreai írásjegyből {{third}}.",
-      "shownUndrawn": "Ezek közül néhány betűt a játék nem tud kirajzolni: a játékosok négyzeteket látnak, vagy rossz sorrendben a betűket. Angol, ékezetes, görög, cirill, kínai, japán és koreai betűk működnek."
+      "shownUndrawn": "Ezek közül néhány betűt a játék nem tud kirajzolni: a játékosok négyzeteket látnak, vagy rossz sorrendben a betűket. Angol, ékezetes, görög, cirill, kínai, japán és koreai betűk működnek.",
+      "couldntRemove": "Nem sikerült eltávolítani a(z) {{path}} fájlt: {{reason}}",
+      "fileTooBigSettings": "Ez a fájl túl nagy ahhoz, hogy beállításfájl legyen."
+    },
+    "botTest": {
+      "addSpawnPointsFirst": "Előbb adj hozzá spawnpontokat: a botoknak kell egy hely, ahol kezdenek (egy terrorista spawn, info_player_deathmatch, és egy CT spawn, info_player_start).",
+      "botsArentTryingMap": "A botok most nem próbálják a pályát.",
+      "compileDidntFinish": "A fordítás nem fejeződött be.",
+      "compilerWasStartedSomething": "A fordítót valami más indította el.",
+      "couldntKeepResult": "Nem sikerült megtartani az eredményt ({{reason}}).",
+      "isntGameModesId": "Ez nem játékmód-azonosító (betűk, számok, _ és -, legfeljebb 32).",
+      "lonerStrikeHitInternal": "A Loner-Strike belső hibába futott, miközben a botok a pályát próbálták. Próbáld újra, és ha továbbra is előfordul, másold ki a diagnosztikát a „Beállítások” oldalon.",
+      "mapCantKeepResult": "Ez a pálya nem tud eredményt megtartani.",
+      "mapSimulatorWasStarted": "A pályaszimulátort valami más indította el.",
+      "setupStartedSomethingElse": "A beállítás valami mást indított el, miközben a botok a pályát tanulták.",
+      "simulationMadeNoReport": "A szimuláció nem készített jelentést.",
+      "simulationsReportCouldntRead": "Nem sikerült beolvasni a szimuláció jelentését.",
+      "teachingBotsDidntStart": "A botok tanítása nem indult el.",
+      "tookTooLongWas": "Túl sokáig tartott, ezért le lett állítva.",
+      "tryingMapBotsCompiles": "A pálya kipróbálása botokkal előbb lefordítja a pályát, a fordításhoz pedig SDHLT kell, egy ingyenes GoldSrc pályafordító. Előbb töltsd le a „Fordítás” panelen."
+    },
+    "botchat": {
+      "botsDontType": "A botok nem írnak ezen a nyelven: \"{{lang}}\".",
+      "couldntPutBack": "Nem sikerült visszaállítani a(z) {{file}} fájlt: {{reason}}",
+      "serverAnotherComputerEdit": "Ez a szerver egy másik számítógépen van: ott szerkeszd a botchatjét.",
+      "theresNoEarlierCopy": "Nincs megőrzött korábbi másolat a(z) {{lang}} nyelvű mondataidról."
+    },
+    "drillShare": {
+      "downloadHasNoDrill": "A letöltésben nincs gyakorlat.",
+      "downloadsDrillDoesntCheck": "A letöltött gyakorlat nem ment át az ellenőrzésen ({{reason}}), ezért nem lett hozzáadva.",
+      "downloadsFileIsntLoner": "A letöltött fájl nem Loner-Strike gyakorlat, ezért nem lett hozzáadva.",
+      "drillDownloadIsntOne": "A letöltésben lévő gyakorlat nem az, amit a Közösség-oldala mond (más pálya vagy fajta), ezért nem lett hozzáadva.",
+      "drillFileHasSomething": "A gyakorlatfájlban olyasmi van, ami egy gyakorlatban nem lehet ({{part}}\"{{key}}\"), ezért nem lett hozzáadva.",
+      "drillFileTooBig": "A gyakorlatfájl túl nagy ahhoz, hogy gyakorlat legyen, ezért nem lett hozzáadva.",
+      "drillHasMoreThan": "A gyakorlatban több mint {{max}} pont van, ezért nem lett hozzáadva.",
+      "drillTooBigShare": "A gyakorlat túl nagy a megosztáshoz.",
+      "drillsDownloadHasFile": "A gyakorlat letöltésében olyan fájl van, ami egy gyakorlatban nem lehet (\"{{name}}\"), ezért nem lett hozzáadva."
+    },
+    "modelists": {
+      "couldntRead": "Nem sikerült beolvasni: {{path}}."
+    },
+    "playerSkins": {
+      "clanTagModelIsnt": "Ez a klánjelzés vagy modell nem használható.",
+      "couldntFindPlaceModel": "Nem található ez a hely a modellen.",
+      "couldntSaveSkin": "Nem sikerült menteni a skint.",
+      "couldntWrite": "Nem sikerült írni a(z) {{path}} fájlba: {{reason}}",
+      "isntStockPlayerModel": "Ez nem beépített játékosmodell.",
+      "isntWeaponPlayerModel": "Ez nem olyan fegyver- vagy játékosmodell, amit a Skinstúdió ismer.",
+      "logoDidntLandModel": "A logó nem került rá a modellre.",
+      "logoEmpty": "Ez a logó üres.",
+      "logoIsntReadablePng": "Ez a logó nem olvasható PNG.",
+      "noneThosePlacesModel": "Egyik hely sincs rajta azon a modellen.",
+      "playerModelIsntYour": "Ez a játékosmodell nincs meg a játékodban.",
+      "skinIsntPlayerSkin": "Ez a skin nem játékosskin.",
+      "skinsModelIsntYour": "Ennek a skinnek a modellje nincs meg a játékodban.",
+      "stickersDontGoHands": "A kezekre nem kerülhet matrica.",
+      "vipsSkinCantWorn": "A VIP skinjét nem viselheti egy csapat.",
+      "weaponIsntYourGame": "Ez a fegyver nincs meg a játékodban."
+    },
+    "skinParts": {
+      "amount": "Az erősség 0 és 100 között lehet.",
+      "hueTurnDegrees": "Az árnyalat elforgatása -360 és 360 fok között lehet.",
+      "isntColorRrggbb": "Ez nem szín (#rrggbb).",
+      "isntSomethingSkinStudio": "Erre a Skinstúdió nem tud skint készíteni.",
+      "isntYourGame": "Ez nincs meg a játékodban.",
+      "nameNewSkin": "Adj nevet az új skinnek.",
+      "recolorModeTintHue": "Az átszínezés módja tint, hue vagy color lehet.",
+      "sayColorRrggbb": "Add meg a színt (#rrggbb).",
+      "sayHowFarTurn": "Add meg, mennyivel forduljon el az árnyalat (-180 és 180 fok között).",
+      "sayWeaponAkDeagle": "Add meg a fegyvert (ak47, deagle, player:gign, hands...) vagy a skin azonosítóját.",
+      "sayWhichPartId": "Add meg, melyik részt (az azonosítóját vagy a nevét: grip, barrel, slide...).",
+      "skinDamaged": "Ez a skin sérült.",
+      "skinNot": "Ez a skin ehhez való: {{skin}}, nem ehhez: {{weapon}}."
+    },
+    "skinTrim": {
+      "couldntSaveSkin": "Nem sikerült menteni a skint.",
+      "isntColor": "Ez nem szín.",
+      "noneWeaponsModelsYour": "A fegyver egyik modelljén sincs a játékodban olyan díszítés, amit a Loner-Strike ismer.",
+      "weaponHasNoTrim": "Ezen a fegyveren nincs átszínezhető díszítés.",
+      "weaponIsntYourGame": "Ez a fegyver nincs meg a játékodban."
+    },
+    "skins": {
+      "addYourGamebananaProfile": "Add meg a GameBanana-profilod linkjét: a Közösség a GameBanana-fiókod alatt listázza, amit megosztasz.",
+      "changedDidntReadBack": "A módosított {{path}} fájlt nem sikerült visszaolvasni: {{reason}}",
+      "couldntFindPlaceModel": "Nem található ez a hely ezen a modellen.",
+      "couldntSaveSkin": "Nem sikerült menteni a skint: {{reason}}",
+      "downloadHasNoSkin": "A letöltésben nincs skin.",
+      "giveYourSkinName": "Adj nevet a skinednek.",
+      "handsGoServerInside": "A kezek minden fegyver belső nézetes modelljében kerülnek a szerverre: küldj fegyverskint.",
+      "handsSkinCanOnly": "Egy kézskin csak a kéztextúrákat módosíthatja.",
+      "isntLonerStrikeSkin": "Ez nem Loner-Strike skinfájl (vagy egy újabb verzióból való).",
+      "isntSavedSkin": "Ez nem mentett skin.",
+      "isntWeaponModel": "Ez nem fegyvermodell.",
+      "lonerStrikeHitInternal": "A Loner-Strike belső hibába futott a Fegyverskinekben. Próbáld újra.",
+      "modelCanHaveMost": "Egy modellen legfeljebb {{max}} matrica lehet.",
+      "modelIsntGameFolder": "Ez a modell nincs a játék mappájában.",
+      "modelKeepsTexturesAnother": "Ez a modell egy másik fájlban tartja a textúráit.",
+      "nobodyPlaysServerCondition": "Azon a szerveren senki sem játszik ezzel: {{name}}. Ez egy Condition Zero kaszt, a szerver pedig Counter-Strike 1.6-ot futtat.",
+      "noneYourGamesView": "A játékod egyik belső nézetes modelljén sincsenek ilyen kéztextúrák.",
+      "nothingSkinFitsYour": "A skinből semmi sem illik a játékod modelljeire. {{details}}",
+      "pictureEmpty": "Ez a kép üres.",
+      "pictureIsntReadable": "Ez a kép nem olvasható.",
+      "pictureIsntReadablePng": "Ez a kép nem olvasható PNG (legfeljebb 1024×1024).",
+      "pictureIsntReadablePngPlain": "Ez a kép nem olvasható PNG.",
+      "pictureTexture": "A kép {{width}}×{{height}}, a textúra {{w}}×{{h}}.",
+      "pictureTooBig": "Ez a kép túl nagy.",
+      "skinDoesntChangeAny": "Ez a skin egyetlen textúrát sem módosít.",
+      "skinDownloadAnotherWeapon": "A letöltésben lévő skin más fegyverhez való, mint amit a Közösség-oldala mond, ezért nem lett hozzáadva.",
+      "skinFileDamaged": "Ez a skinfájl sérült.",
+      "skinHasModelUnknown": "Ennek a skinnek ismeretlen helyen van egy modellje.",
+      "skinHasNoModels": "Ennek a skinnek nincsenek modelljei.",
+      "skinHasTextureImpossible": "Ennek a skinnek van egy lehetetlen méretű textúrája.",
+      "skinHasTextureWithout": "Ennek a skinnek van egy textúrája kép nélkül.",
+      "skinHasTooMany": "Ennek a skinnek túl sok textúrája van.",
+      "skinIsnt": "Ez a skin nincs bekapcsolva.",
+      "skinNamesFileIsnt": "Ez a skin olyan fájlt nevez meg, ami nem fegyvermodell.",
+      "skinTooBigShare": "A skin túl nagy a megosztáshoz.",
+      "skinWeaponLonerStrike": "Ez a skin olyan fegyverhez való, amit a Loner-Strike nem ismer.",
+      "skinsDownloadHasFile": "A skin letöltésében olyan fájl van, ami egy skinben nem lehet (\"{{name}}\"), ezért nem lett hozzáadva.",
+      "skinsWeaponIsntYour": "Ennek a skinnek a fegyvere nincs meg a játékodban (egy eltávolított Fegyverstúdió-fegyver?).",
+      "stickersLandMoreTexture": "A matricák több textúrára kerülnek, mint amennyit a Skinstúdió egyszerre be tud égetni (ennek a modellnek szokatlanul nagyok a textúrái).",
+      "vipsModelCantGo": "A VIP modellje nem kerülhet önmagában a szerverre.",
+      "weaponStudioWeaponsSkin": "Egy Fegyverstúdió-fegyver skinje a fegyverrel együtt kerül a szerverre (Fegyvereim küldése a Fegyverstúdióban)."
+    },
+    "standalone": {
+      "couldntCopyAmxx": "Nem sikerült másolni: {{plugin}}.amxx ({{reason}}).",
+      "couldntMakeExportsFolder": "Nem sikerült létrehozni az exportmappát ({{reason}}).",
+      "couldntMakeExportsWork": "Nem sikerült létrehozni az export munkamappáját ({{reason}}).",
+      "couldntSaveExport": "Nem sikerült menteni az exportot ({{reason}})."
+    },
+    "weaponSend": {
+      "cantNamedWeaponsIni": "Ezt nem lehet megnevezni a weapons.ini fájlban.",
+      "couldntSaveWeaponsIni": "Nem sikerült menteni a weapons.ini fájlt ({{reason}})."
+    },
+    "weaponShare": {
+      "addYourGamebananaProfile": "Add meg a GameBanana-profilod linkjét: a megosztott fegyverek a GameBanana-fiókodról kapják a nevüket.",
+      "downloadHasNoWeapon": "Ebben a letöltésben nincs fegyver (weapons/weapons.ini).",
+      "packageCantNamedWeapons": "Ezt a csomagot nem lehet megnevezni a weapons.ini fájlban.",
+      "theresNoWeaponCalled": "A fegyvereid között nincs {{name}} nevű. Előbb mentsd el a Fegyverstúdióban.",
+      "usesMoreThanYour": "Több mint {{max}} saját fegyveredet használja: egyszerre kevesebbet ossz meg.",
+      "weaponNeedsMoreThan": "Ennek a fegyvernek több mint 8 másikra van szüksége: egyszerre kevesebbet ossz meg.",
+      "weaponsArentNamedWho": "A fegyverei nem arról kapták a nevüket, aki megosztotta őket: nem lett telepítve.",
+      "weaponsDownloadCantRead": "Az ebben a letöltésben lévő fegyverek nem olvashatók (weapons/weapons.ini).",
+      "weaponsFilesAreToo": "A fegyver fájljai túl nagyok a megosztáshoz (legfeljebb 64 MB)."
     }
   },
   "tray": {
@@ -3458,7 +3655,9 @@
     "turnOffFailed": "Nem sikerült kikapcsolni a hangot a szerveren ({{reason}}). Próbáld újra; ha továbbra sem megy, nézd meg a szerver „Biztonság és állapot” panelét.",
     "unknownLanguage": "A hangparancsok nem ismerik ezt a nyelvet.",
     "voiceDidntStartTryTurning": "A hang nem indult el ({{reason}}). Próbáld ki- és bekapcsolni, vagy távolítsd el és telepítsd újra.",
-    "voiceOnALinuxServer": "Linux szerveren a hangot a szerver oldalán állíthatod be."
+    "voiceOnALinuxServer": "Linux szerveren a hangot a szerver oldalán állíthatod be.",
+    "processorTooOldForVoice": "Ennek a számítógépnek a processzora túl régi a hangparancsokhoz: AVX2 kell hozzájuk, ami az Intel processzorokban 2013 óta, az AMD-kben 2015 óta van meg.",
+    "voiceProgramMissingApp": "Hiányzik az alkalmazásból a hangprogram. Lehet, hogy egy vírusirtó eltávolította: engedélyezd benne a Loner-Strike mappáját, aztán telepítsd újra a Loner-Strike-ot."
   },
   "webstatus": {
     "couldntSaveTheDiscordLink": "Nem sikerült menteni a Discord-linket ({{reason}}).",
@@ -3481,7 +3680,11 @@
     "useHttps": "Használj https://-t ehhez: {{host}}.",
     "useHttpsSiteOwn": "Használj https://-t ehhez: {{host}}. Csak a saját gépeden lévő oldal (localhost) használhat http://-t.",
     "waitForTheServersSetup": "Előbb várd meg, amíg a szerver beállítása befejeződik.",
-    "websiteDownloadsDiscordServers": "A „Weboldal, letöltések és Discord” Linux gépen lévő szerverekhez való."
+    "websiteDownloadsDiscordServers": "A „Weboldal, letöltések és Discord” Linux gépen lévő szerverekhez való.",
+    "addressAlreadyUsed": "\"{{name}}\" már használja ezt: {{host}}. Válassz másik címet.",
+    "enterNameLikeStatus": "Adj meg egy nevet, például status.example.com.",
+    "notADiscordWebhookLink": "Ez nem Discord webhook link. Discordon nyisd meg a csatorna beállításait (Csatorna szerkesztése), aztán az Integrációkat, majd a Webhookokat. Hozz létre egy új webhookot, és nyomd meg a „Webhook URL másolása” gombot.",
+    "notASiteAddress": "\"{{site}}\" nem webcím. Adj meg egyet, például https://example.com."
   },
   "welcome": {
     "enterWebAddressStarts": "Adj meg egy https://-sel kezdődő webcímet.",
@@ -3490,5 +3693,36 @@
     "thatWebAddressDoesntLook": "Ez a webcím nem tűnik jónak.",
     "unknownStyle": "Ismeretlen stílus.",
     "writePageFirstPick": "Előbb írd meg az oldalt, vagy válaszd a beépítettet."
+  },
+  "modetables": {
+    "isntLootTable": "Ez nem loot tábla.",
+    "isntMode": "Ez nem mód.",
+    "lootTableNeedsItems": "Egy loot táblában 1–64 tárgynak kell lennie.",
+    "modeHasNoLoot": "Ennek a módnak nincs loot táblája.",
+    "tableIsntOneModes": "Ez a tábla nem ehhez a módhoz tartozik."
+  },
+  "share": {
+    "card": {
+      "cardCouldntDrawn": "Nem sikerült megrajzolni a kártyát ({{reason}}).",
+      "cardCouldntSavedPicture": "Nem sikerült képként menteni a kártyát ({{reason}}).",
+      "cardsSizeOutRange": "A kártya mérete kívül esik a megengedett tartományon.",
+      "isntPicture": "Ez nem kép.",
+      "pictureTooBig": "Ez a kép túl nagy.",
+      "picturesCardArePng": "A kártyán lévő képek PNG vagy JPEG formátumúak lehetnek.",
+      "picturesNameLettersDigits": "A kép neve csak betűkből, számokból és _ jelből állhat.",
+      "picturesSizeOutRange": "Ennek a képnek a mérete kívül esik a megengedett tartományon.",
+      "theresNoCardCalled": "Nincs \"{{name}}\" nevű kártya.",
+      "thosePicturesAreToo": "Ezek a képek együtt túl nagyok."
+    },
+    "native": {
+      "couldntCopyPictureSave": "Nem sikerült másolni a képet ({{reason}}). Mentsd el inkább.",
+      "couldntHandPictureWindows": "Nem sikerült átadni a képet a Windowsnak ({{reason}}).",
+      "couldntReachClipboardSave": "Nem érhető el a vágólap ({{reason}}). Mentsd el inkább a képet.",
+      "lonerStrikeWindowIsnt": "A Loner-Strike ablaka nincs megnyitva.",
+      "shareSheetDidntOpen": "A megosztási menü nem nyílt meg.",
+      "shareWindowDidntOpen": "A megosztási ablak nem nyílt meg ({{reason}}).",
+      "shareWindowDidntOpenPlain": "A megosztási ablak nem nyílt meg.",
+      "systemHasNoShare": "Ezen a rendszeren nincs megosztási menü. Inkább mentsd vagy másold a képet."
+    }
   }
 }

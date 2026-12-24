@@ -205,7 +205,9 @@
     "linuxPackUnpack": "無法解開語音包。",
     "linuxServiceStays": "無法移除它的服務。",
     "linuxSetUpFailed": "無法在伺服器上設定機器人語音（{{reason}}）。請再試一次。",
-    "modelStillStopping": "語音模型的下載還在停止中。請過一分鐘再試。"
+    "modelStillStopping": "語音模型的下載還在停止中。請過一分鐘再試。",
+    "copyLonerStrikeDoesnt": "這份 Loner-Strike 沒有包含 Linux 伺服器用的即時台詞程式。重新安裝 App 應可修正。",
+    "couldntDeleteVoiceModel": "無法刪除語音模型（{{reason}}）。"
   },
   "browser": {
     "couldntReachLonerStrike": "無法連上 Loner-Strike 伺服器清單。",
@@ -472,7 +474,11 @@
     "vacationAhead": "休假至少要提前兩天宣布。",
     "vacationLonger": "這超過了每個賽季 {{max}} 天的休假（還剩 {{left}} 天）。",
     "wantsAwp": "{{name}} 只願意以狙擊手身分加入，而你已經有一個了。",
-    "whoSitsOut": "請選這一晚誰坐板凳。"
+    "whoSitsOut": "請選這一晚誰坐板凳。",
+    "statsExport": {
+      "couldntFindFreeFolder": "在那裡找不到可用的資料夾名稱。",
+      "couldntSaveAboutFile": "無法儲存說明檔案：{{reason}}"
+    }
   },
   "chatwords": {
     "couldntSave": "無法儲存聊天指令（{{reason}}）。",
@@ -686,7 +692,9 @@
     "serverIsntMore": "那個伺服器已經不在了。",
     "thatDidntFinish": "沒有完成。",
     "theCheckDidntFinish": "檢查沒有完成。",
-    "thisServerRunsAHam": "這個伺服器執行的 Ham Sandwich 模組不是 Loner-Strike 修正過的版本。官方模組在換地圖時會使用已釋放的記憶體，伺服器因此當機。"
+    "thisServerRunsAHam": "這個伺服器執行的 Ham Sandwich 模組不是 Loner-Strike 修正過的版本。官方模組在換地圖時會使用已釋放的記憶體，伺服器因此當機。",
+    "linkDiscordStatusChannelFirst": "請先連結伺服器的 Discord 狀態頻道（「網站、下載與 Discord」），再開啟這個選項。",
+    "pasteDiscordWebhookFirst": "請先貼上 Discord 頻道的 webhook 連結，再開啟這個選項。"
   },
   "creatures": {
     "check": {
@@ -1232,7 +1240,8 @@
     "stoppedBotsLearnedMaps_other": "已停止。機器人學會了 {{learned}} / {{count}} 張地圖。",
     "theHiddenServerDidntStart": "隱藏伺服器沒有啟動（{{reason}}）。",
     "theHiddenServersStartFile": "無法寫入隱藏伺服器的啟動檔（{{reason}}）。",
-    "valvesServerForCameWithout": "Valve 的 {{game}} 伺服器沒有附帶機器人，你的遊戲也沒有可以借它的。請開啟「模組」並按「修復」，再試一次。"
+    "valvesServerForCameWithout": "Valve 的 {{game}} 伺服器沒有附帶機器人，你的遊戲也沒有可以借它的。請開啟「模組」並按「修復」，再試一次。",
+    "lonerStrikeIsntSet": "這個遊戲沒有設定好 Loner-Strike"
   },
   "notify": {
     "badKind": "這不是 Career 的通知之一。",
@@ -1487,7 +1496,9 @@
     "serverIsntSetUp": "那個伺服器還沒設定好。",
     "serversConsolePasswordIsnt": "伺服器的主控台密碼還沒產生。請先啟動伺服器一次。",
     "sharedControlServerMade": "伺服器上的共享控制產生了無效的邀請，請再試一次。",
-    "startServerFirstList": "請先啟動伺服器：清單服務會詢問伺服器來確認它是你的。"
+    "startServerFirstList": "請先啟動伺服器：清單服務會詢問伺服器來確認它是你的。",
+    "claimEnded": "這個伺服器的認領已結束（被取消認領，或被重新認領）。要使用社群角色，請再認領一次。",
+    "listServiceSaidNo": "清單服務拒絕了要求（狀態 {{status}}）。"
   },
   "safety": {
     "couldntKeepCopy": "無法保留副本（{{reason}}）。",
@@ -1706,7 +1717,8 @@
     "setupAlreadyWorkingSomething": "安裝程式正在處理其他事情。請等它完成。",
     "verifyPutsBack_other": "Steam 的「驗證遊戲檔案完整性」會把 {{game}} 自己的 {{count}} 個檔案放回去。",
     "botFilesBack": "{{game}} 又用回 Loner-Strike 的機器人檔案了。原本的已備份：移除 Loner-Strike 後會放回去。",
-    "botFilesNotSetUp": "這個遊戲還沒有設定好 Loner-Strike。"
+    "botFilesNotSetUp": "這個遊戲還沒有設定好 Loner-Strike。",
+    "couldntReadLonerStrikes": "無法讀取 Loner-Strike 插件引入的檔案（{{reason}}）。"
   },
   "setupApi": {
     "couldntLookForTheGame": "無法尋找遊戲。",
@@ -1723,7 +1735,20 @@
   },
   "sharing": {
     "setUpPlayitGg": "請先設定 playit.gg。",
-    "theSetupLinkExpiredStart": "設定連結已過期。請重新開始。"
+    "theSetupLinkExpiredStart": "設定連結已過期。請重新開始。",
+    "couldntReachPlayit": "無法連上 playit.gg。請檢查網路連線。",
+    "playitAgentNotFound": "playit.gg 已經不認得這台電腦了。請中斷連線後重新設定。",
+    "playitAgentTooOld": "playit.gg 表示這個 playit 版本太舊。更新 Loner-Strike 就會一起更新它。",
+    "playitCodeExpired": "設定連結已過期。請重新開始。",
+    "playitComputerOff": "這台電腦在 playit.gg 上已關閉。請到 playit.gg 重新開啟。",
+    "playitPickingAddress": "playit.gg 還在分配位址。可能要一分鐘左右。",
+    "playitSaid": "playit.gg 回應：{{reason}}",
+    "playitSaysRestart": "playit.gg 回應：{{reason}}。請停止分享後再重新開始。",
+    "playitTooManyComputers": "你的 playit.gg 帳號連接的電腦太多了。請到 playit.gg 移除一台舊的。",
+    "playitTunnelOff": "這個遊戲的分享在 playit.gg 上已關閉。請到 playit.gg 重新開啟。",
+    "playitUserRejected": "設定已在 playit.gg 上取消。",
+    "playitVerifyEmail": "請先到 playit.gg 驗證你的電子郵件（查看收件匣），再按一次「開始分享」。",
+    "playitWantsPremium": "這需要 playit.gg 的付費 Premium 帳號。請改用「直連」或虛擬區域網路。"
   },
   "smartchat": {
     "anotherDownloadIsStillGoing": "另一個下載還在進行中。完成後再試一次。",
@@ -1769,7 +1794,8 @@
     },
     "smarterChatDoesntRun": "AI 對話目前還不能在這種電腦上執行。",
     "tooSlowSoAWritten": "太慢了，所以會改用預先寫好的台詞。",
-    "typeSomethingFirst": "請先輸入一些內容。"
+    "typeSomethingFirst": "請先輸入一些內容。",
+    "notInTheLinuxAppYet": "Linux 版 App 還沒有 AI 對話：執行其模型的程式目前在這裡還沒有 Linux 版本。"
   },
   "sounds": {
     "alreadyTrackName": "那裡已經有同名的曲目了。",
@@ -2348,7 +2374,9 @@
       "noRoom": "遊戲所在的磁碟沒有空間存放短片的畫面（暫時需要約 {{gb}} GB 可用空間）。",
       "nothingRecorded": "遊戲關閉了，但沒有錄下短片。先看一次錄影，確認能正常播放，再試一次。",
       "oneAtATime": "已經在製作一段短片了。請等它完成，或停止它。",
-      "tookTooLong": "遊戲播放錄影花太久了，所以已將遊戲關閉。"
+      "tookTooLong": "遊戲播放錄影花太久了，所以已將遊戲關閉。",
+      "demoDamagedClipCant": "這個錄影已損毀，無法從中製作短片。",
+      "lonerStrikeHitInternal": "製作短片時 Loner-Strike 發生內部錯誤。"
     },
     "community": {
       "atMostScreenshots": "最多 {{max}} 張截圖。",
@@ -2411,7 +2439,17 @@
       "theGraphHasProblemsFix": "圖表有問題。請先在遊戲模式工作室中修正。",
       "thePackageHasTheSame": "資源包中有重複的檔案（{{clashed}}）。請作者重新打包。",
       "thePackageWouldBeOver": "資源包會超過 1 GB。",
-      "thisMapWasSharedWithout": "這張地圖分享時沒有附上可編輯原始檔，所以無法改編。"
+      "thisMapWasSharedWithout": "這張地圖分享時沒有附上可編輯原始檔，所以無法改編。",
+      "couldntGetClassAsks": "無法從社群取得職業 {{name}}。它需要先確認：{{question}} 請在社群開啟 {{item}} 來安裝。",
+      "couldntGetClassCommunity": "無法從社群取得職業 {{name}}（{{reason}}）。",
+      "couldntGetClassPlain": "無法從社群取得職業 {{name}}。",
+      "couldntGetCreatureAsks": "無法從社群取得生物 {{name}}。它需要先確認：{{question}} 請在社群開啟 {{item}} 來安裝。",
+      "couldntGetCreatureCommunity": "無法從社群取得生物 {{name}}（{{reason}}）。",
+      "couldntGetCreaturePlain": "無法從社群取得生物 {{name}}。",
+      "couldntGetWeaponAsks": "無法從社群取得武器 {{name}}。它需要先確認：{{question}} 請在社群開啟 {{item}} 來安裝。",
+      "couldntGetWeaponCommunity": "無法從社群取得武器 {{name}}（{{reason}}）。",
+      "couldntGetWeaponPlain": "無法從社群取得武器 {{name}}。",
+      "customWeaponsNeedEach": "它的自訂武器彼此循環依賴，所以沒有安裝。"
     },
     "communitylib": {
       "couldntCopyToTheServer": "無法把 {{name}} 複製到伺服器（{{reason}}）。",
@@ -2445,7 +2483,11 @@
       "theresNoEarlierVersion": "沒有保留先前的版本。",
       "theresNoGameModeStudio": "裡面沒有遊戲模式工作室圖表。",
       "theresNoNewerVersion": "沒有列出更新的版本。",
-      "thisServerHasNoGame": "這個伺服器還沒有模式選單。請先設定（「模組」）。"
+      "thisServerHasNoGame": "這個伺服器還沒有模式選單。請先設定（「模組」）。",
+      "newVersionDropsUsedMany": "新版本不再包含 {{names}}，但 {{users}} 還在使用；你原本的那個仍然保留著。",
+      "newVersionDropsUsedOne": "新版本不再包含 {{names}}，但 {{users}} 還在使用；你原本的那個仍然保留著。",
+      "notRemovedStillSpawnMany": "沒有移除：{{names}} 還在生成它的生物。請先移除或修改它們。",
+      "notRemovedStillSpawnsOne": "沒有移除：{{names}} 還在生成它的生物。請先移除或修改它。"
     },
     "compile": {
       "addCordonBoxFirst": "請先新增隔離區方框。",
@@ -2925,7 +2967,10 @@
       "theMapCouldntBeCopied": "無法複製地圖（{{reason}}）。",
       "theresNoSimulationRunning": "沒有正在執行的模擬。",
       "yourNightBusyGame": "Counter-Strike 開著。請關掉它，然後按「交給機器人」。",
-      "yourNightBusyServer": "你的伺服器「{{name}}」正在執行。請停止它，然後按「交給機器人」。"
+      "yourNightBusyServer": "你的伺服器「{{name}}」正在執行。請停止它，然後按「交給機器人」。",
+      "mapHasNoPlan": "這張地圖沒有名為 \"{{name}}\" 的 {{side}} 方案。請先在「戰術」儲存。",
+      "pickLeastOneStock": "請至少選一把用來對比測試的原版武器。",
+      "pickOneGamesCustom": "請選一把這個遊戲的自訂武器來測試。"
     },
     "hints": {
       "couldntMakeTheMapsFolder": "無法建立 maps 資料夾（{{reason}}）。",
@@ -3003,7 +3048,16 @@
       "saved": "已儲存為 {{file}}。",
       "thatFileHasNoKinds": "那個檔案中沒有玩家類型（[archetypes] 區段）。它是 people.ini 嗎？",
       "theresNoEarlierPeopleIni": "沒有保留先前的 people.ini。",
-      "thisServerIsOnAnother": "這個伺服器在另一台電腦上：請在那裡編輯它的機器人玩家。"
+      "thisServerIsOnAnother": "這個伺服器在另一台電腦上：請在那裡編輯它的機器人玩家。",
+      "botsDontType": "機器人不會用 \"{{lang}}\" 打字。",
+      "notSaved": "沒有儲存：{{text}}",
+      "notSavedIsntHobby": "沒有儲存：\"{{id}}\" 不是嗜好 id。",
+      "notSavedWhatBots": "沒有儲存：機器人用 {{lang}} 對 {{name}} 的稱呼（\"{{word}}\"）：{{text}}。",
+      "played": {
+        "theresRoomNamedBots": "有名字的機器人最多 {{max}} 個，已經滿了：請先移出一個。"
+      },
+      "thatsOverMbNot": "超過 1 MB 了：這不是機器人設定檔。",
+      "theresRoomNamedBots": "有名字的機器人最多 {{max}} 個，已經滿了：請少帶入一些，或先移出幾個。"
     },
     "playercfg": {
       "couldntKeepCopyOld": "無法保留你舊的 {{file}} 的副本：{{reason}}",
@@ -3356,7 +3410,150 @@
         "cantRename": "無法幫 {{path}} 取一個自己的名稱（{{reason}}）。"
       },
       "shownBytes": "對遊戲來說太長了。它的空間可以放 {{max}} 個一般字母（A 到 Z），帶重音符號或西里爾、希臘字母的話約 {{half}} 個，中文、日文或韓文則是 {{third}} 個。",
-      "shownUndrawn": "遊戲畫不出其中一些字：玩家會看到方框，或順序錯亂的字。英文、帶重音符號的字母、希臘字母、西里爾字母、中文、日文和韓文都可以。"
+      "shownUndrawn": "遊戲畫不出其中一些字：玩家會看到方框，或順序錯亂的字。英文、帶重音符號的字母、希臘字母、西里爾字母、中文、日文和韓文都可以。",
+      "couldntRemove": "無法移除 {{path}}：{{reason}}",
+      "fileTooBigSettings": "這個檔案太大，不可能是設定檔。"
+    },
+    "botTest": {
+      "addSpawnPointsFirst": "請先加入重生點：機器人需要起始位置（恐怖分子重生點 info_player_deathmatch，以及 CT 重生點 info_player_start）。",
+      "botsArentTryingMap": "機器人現在沒有在試玩地圖。",
+      "compileDidntFinish": "編譯沒有完成。",
+      "compilerWasStartedSomething": "編譯器是由其他程式啟動的。",
+      "couldntKeepResult": "無法保留結果（{{reason}}）。",
+      "isntGameModesId": "這不是遊戲模式的 id（字母、數字、_ 和 -，最多 32 個字元）。",
+      "lonerStrikeHitInternal": "機器人試玩地圖時 Loner-Strike 發生內部錯誤。請再試一次，如果一直發生，請從「設定」複製診斷資訊。",
+      "mapCantKeepResult": "這張地圖無法保留結果。",
+      "mapSimulatorWasStarted": "地圖模擬器是由其他程式啟動的。",
+      "setupStartedSomethingElse": "機器人學習地圖時，安裝程式啟動了別的東西。",
+      "simulationMadeNoReport": "模擬沒有產生報告。",
+      "simulationsReportCouldntRead": "無法讀取模擬報告。",
+      "teachingBotsDidntStart": "機器人學習地圖沒有啟動。",
+      "tookTooLongWas": "花了太久時間，已停止。",
+      "tryingMapBotsCompiles": "用機器人試玩地圖需要先編譯，而編譯需要免費的 GoldSrc 地圖編譯器 SDHLT。請先在「編譯」面板下載。"
+    },
+    "botchat": {
+      "botsDontType": "機器人不會用 \"{{lang}}\" 打字。",
+      "couldntPutBack": "無法還原 {{file}}：{{reason}}",
+      "serverAnotherComputerEdit": "這個伺服器在另一台電腦上：請在那台電腦編輯它的機器人聊天。",
+      "theresNoEarlierCopy": "沒有保留你的 {{lang}} 台詞的舊副本。"
+    },
+    "drillShare": {
+      "downloadHasNoDrill": "下載內容中沒有練習項目。",
+      "downloadsDrillDoesntCheck": "下載的練習項目沒有通過檢查（{{reason}}），所以沒有加入。",
+      "downloadsFileIsntLoner": "下載的檔案不是 Loner-Strike 練習項目，所以沒有加入。",
+      "drillDownloadIsntOne": "下載中的練習項目和它的社群頁面寫的不一樣（地圖或類型不同），所以沒有加入。",
+      "drillFileHasSomething": "練習檔案裡有練習項目不該有的內容（{{part}}\"{{key}}\"），所以沒有加入。",
+      "drillFileTooBig": "這個練習檔案太大，不可能是練習項目，所以沒有加入。",
+      "drillHasMoreThan": "這個練習項目的點位超過 {{max}} 個，所以沒有加入。",
+      "drillTooBigShare": "這個練習項目太大，無法分享。",
+      "drillsDownloadHasFile": "練習項目的下載中有練習項目不該有的檔案（\"{{name}}\"），所以沒有加入。"
+    },
+    "modelists": {
+      "couldntRead": "無法讀取 {{path}}。"
+    },
+    "playerSkins": {
+      "clanTagModelIsnt": "這個戰隊標籤或模型無法使用。",
+      "couldntFindPlaceModel": "在模型上找不到那個位置。",
+      "couldntSaveSkin": "無法儲存造型。",
+      "couldntWrite": "無法寫入 {{path}}：{{reason}}",
+      "isntStockPlayerModel": "這不是原版人物模型。",
+      "isntWeaponPlayerModel": "這不是造型工作室認得的武器或人物模型。",
+      "logoDidntLandModel": "標誌沒有貼到模型上。",
+      "logoEmpty": "這個標誌是空的。",
+      "logoIsntReadablePng": "這個標誌不是可讀取的 PNG。",
+      "noneThosePlacesModel": "這些位置都不在那個模型上。",
+      "playerModelIsntYour": "你的遊戲裡沒有這個人物模型。",
+      "skinIsntPlayerSkin": "這個造型不是人物造型。",
+      "skinsModelIsntYour": "你的遊戲裡沒有這個造型用的模型。",
+      "stickersDontGoHands": "貼紙不能貼在手上。",
+      "vipsSkinCantWorn": "VIP 的造型不能當作隊伍造型。",
+      "weaponIsntYourGame": "你的遊戲裡沒有這把武器。"
+    },
+    "skinParts": {
+      "amount": "數值為 0 到 100。",
+      "hueTurnDegrees": "色相旋轉為 -360 到 360 度。",
+      "isntColorRrggbb": "這不是顏色（#rrggbb）。",
+      "isntSomethingSkinStudio": "這不是造型工作室能做造型的東西。",
+      "isntYourGame": "你的遊戲裡沒有這個。",
+      "nameNewSkin": "請替新造型取個名字。",
+      "recolorModeTintHue": "改色模式為 tint、hue 或 color。",
+      "sayColorRrggbb": "請指定顏色（#rrggbb）。",
+      "sayHowFarTurn": "請指定色相要轉多少（-180 到 180 度）。",
+      "sayWeaponAkDeagle": "請指定武器（ak47、deagle、player:gign、hands...）或造型的 id。",
+      "sayWhichPartId": "請指定哪個部件（它的 id 或名稱：grip、barrel、slide...）。",
+      "skinDamaged": "這個造型已損毀。",
+      "skinNot": "這個造型是給 {{skin}} 用的，不是給 {{weapon}} 用的。"
+    },
+    "skinTrim": {
+      "couldntSaveSkin": "無法儲存造型。",
+      "isntColor": "這不是顏色。",
+      "noneWeaponsModelsYour": "你遊戲裡這把武器的模型都沒有 Loner-Strike 認得的飾條。",
+      "weaponHasNoTrim": "這把武器沒有可以改色的飾條。",
+      "weaponIsntYourGame": "你的遊戲裡沒有這把武器。"
+    },
+    "skins": {
+      "addYourGamebananaProfile": "請加入你的 GameBanana 個人檔案連結：社群會把你分享的內容列在你的 GameBanana 帳號下。",
+      "changedDidntReadBack": "修改後的 {{path}} 無法讀回：{{reason}}",
+      "couldntFindPlaceModel": "在這個模型上找不到那個位置。",
+      "couldntSaveSkin": "無法儲存造型：{{reason}}",
+      "downloadHasNoSkin": "下載內容中沒有造型。",
+      "giveYourSkinName": "請替你的造型取個名字。",
+      "handsGoServerInside": "手部會放在每把武器的第一人稱模型裡傳到伺服器：請傳送武器造型。",
+      "handsSkinCanOnly": "手部造型只能修改手部材質。",
+      "isntLonerStrikeSkin": "這不是 Loner-Strike 造型檔案（或是來自較新的版本）。",
+      "isntSavedSkin": "這不是已儲存的造型。",
+      "isntWeaponModel": "這不是武器模型。",
+      "lonerStrikeHitInternal": "武器造型中 Loner-Strike 發生內部錯誤。請再試一次。",
+      "modelCanHaveMost": "一個模型最多只能有 {{max}} 張貼紙。",
+      "modelIsntGameFolder": "這個模型不在遊戲資料夾裡。",
+      "modelKeepsTexturesAnother": "這個模型的材質放在另一個檔案裡。",
+      "nobodyPlaysServerCondition": "那個伺服器上沒有人會用 {{name}}：它是 Condition Zero 的角色，而伺服器執行的是 Counter-Strike 1.6。",
+      "noneYourGamesView": "你遊戲裡的第一人稱模型都沒有這些手部材質。",
+      "nothingSkinFitsYour": "這個造型沒有任何部分適用於你遊戲的模型。{{details}}",
+      "pictureEmpty": "這張圖片是空的。",
+      "pictureIsntReadable": "這張圖片無法讀取。",
+      "pictureIsntReadablePng": "這張圖片不是可讀取的 PNG（最大 1024×1024）。",
+      "pictureIsntReadablePngPlain": "這張圖片不是可讀取的 PNG。",
+      "pictureTexture": "圖片是 {{width}}×{{height}}，材質是 {{w}}×{{h}}。",
+      "pictureTooBig": "這張圖片太大了。",
+      "skinDoesntChangeAny": "這個造型沒有修改任何材質。",
+      "skinDownloadAnotherWeapon": "下載中的造型和它的社群頁面寫的不是同一把武器，所以沒有加入。",
+      "skinFileDamaged": "這個造型檔案已損毀。",
+      "skinHasModelUnknown": "這個造型裡有一個位置不明的模型。",
+      "skinHasNoModels": "這個造型沒有模型。",
+      "skinHasTextureImpossible": "這個造型裡有尺寸不可能的材質。",
+      "skinHasTextureWithout": "這個造型裡有一張沒有圖片的材質。",
+      "skinHasTooMany": "這個造型的材質太多了。",
+      "skinIsnt": "這個造型沒有啟用。",
+      "skinNamesFileIsnt": "這個造型指定的檔案不是武器模型。",
+      "skinTooBigShare": "這個造型太大，無法分享。",
+      "skinWeaponLonerStrike": "這個造型是給 Loner-Strike 不認得的武器用的。",
+      "skinsDownloadHasFile": "造型的下載中有造型不該有的檔案（\"{{name}}\"），所以沒有加入。",
+      "skinsWeaponIsntYour": "你的遊戲裡沒有這個造型對應的武器（可能是已移除的武器工作室武器？）。",
+      "stickersLandMoreTexture": "貼紙涵蓋的材質超過造型工作室一次能烘焙的量（這個模型的材質異常大）。",
+      "vipsModelCantGo": "VIP 的模型不能單獨傳到伺服器。",
+      "weaponStudioWeaponsSkin": "武器工作室武器的造型會和武器一起傳到伺服器（武器工作室中的「把我的武器傳到…」）。"
+    },
+    "standalone": {
+      "couldntCopyAmxx": "無法複製 {{plugin}}.amxx（{{reason}}）。",
+      "couldntMakeExportsFolder": "無法建立匯出資料夾（{{reason}}）。",
+      "couldntMakeExportsWork": "無法建立匯出的工作資料夾（{{reason}}）。",
+      "couldntSaveExport": "無法儲存匯出（{{reason}}）。"
+    },
+    "weaponSend": {
+      "cantNamedWeaponsIni": "這個名稱不能寫進 weapons.ini。",
+      "couldntSaveWeaponsIni": "無法儲存 weapons.ini（{{reason}}）。"
+    },
+    "weaponShare": {
+      "addYourGamebananaProfile": "請加入你的 GameBanana 個人檔案連結：分享的武器會以你的 GameBanana 帳號命名。",
+      "downloadHasNoWeapon": "這個下載中沒有武器（weapons/weapons.ini）。",
+      "packageCantNamedWeapons": "這個套件的名稱不能寫進 weapons.ini。",
+      "theresNoWeaponCalled": "你的武器中沒有名為 {{name}} 的武器。請先在武器工作室儲存。",
+      "usesMoreThanYour": "它用到超過 {{max}} 把你自己的武器：請一次少分享一些。",
+      "weaponNeedsMoreThan": "這把武器需要超過 8 把其他武器：請一次少分享一些。",
+      "weaponsArentNamedWho": "它的武器沒有以分享者命名，所以沒有安裝。",
+      "weaponsDownloadCantRead": "無法讀取這個下載中的武器（weapons/weapons.ini）。",
+      "weaponsFilesAreToo": "這把武器的檔案太大，無法分享（最多 64 MB）。"
     }
   },
   "tray": {
@@ -3387,7 +3584,9 @@
     "turnOffFailed": "無法在伺服器上關閉語音（{{reason}}）。請再試一次；如果一直失敗，請查看伺服器的「安全與運作狀態」面板。",
     "unknownLanguage": "語音指令不支援那個語言。",
     "voiceDidntStartTryTurning": "語音沒有啟動（{{reason}}）。請試著關掉再開啟，或移除後重新安裝。",
-    "voiceOnALinuxServer": "Linux 伺服器的語音要從它的頁面設定。"
+    "voiceOnALinuxServer": "Linux 伺服器的語音要從它的頁面設定。",
+    "processorTooOldForVoice": "這台電腦的處理器太舊，無法使用語音指令：語音指令需要 AVX2，Intel 處理器從 2013 年起、AMD 從 2015 年起才支援。",
+    "voiceProgramMissingApp": "App 中缺少語音程式。可能被防毒軟體刪除了：請在防毒軟體中允許 Loner-Strike 的資料夾，然後重新安裝 Loner-Strike。"
   },
   "webstatus": {
     "couldntSaveTheDiscordLink": "無法儲存 Discord 連結（{{reason}}）。",
@@ -3410,7 +3609,11 @@
     "useHttps": "{{host}} 請使用 https://。",
     "useHttpsSiteOwn": "{{host}} 請使用 https://。只有你自己電腦上的網站（localhost）能用 http://。",
     "waitForTheServersSetup": "請先等伺服器的設定完成。",
-    "websiteDownloadsDiscordServers": "「網站、下載與 Discord」適用於 Linux 主機上的伺服器。"
+    "websiteDownloadsDiscordServers": "「網站、下載與 Discord」適用於 Linux 主機上的伺服器。",
+    "addressAlreadyUsed": "\"{{name}}\" 已經在使用 {{host}}。請換一個位址。",
+    "enterNameLikeStatus": "請輸入像 status.example.com 這樣的名稱。",
+    "notADiscordWebhookLink": "這不是 Discord webhook 連結。在 Discord 中開啟頻道設定（Edit Channel），再依序進入 Integrations、Webhooks。建立新的 webhook，然後按 Copy Webhook URL。",
+    "notASiteAddress": "\"{{site}}\" 不是網站位址。請輸入像 https://example.com 這樣的位址。"
   },
   "welcome": {
     "enterWebAddressStarts": "請輸入以 https:// 開頭的網址。",
@@ -3419,5 +3622,36 @@
     "thatWebAddressDoesntLook": "這個網址看起來不對。",
     "unknownStyle": "未知的樣式。",
     "writePageFirstPick": "請先寫好頁面，或選擇內建的頁面。"
+  },
+  "modetables": {
+    "isntLootTable": "這不是戰利品表。",
+    "isntMode": "這不是模式。",
+    "lootTableNeedsItems": "戰利品表需要 1 到 64 件物品。",
+    "modeHasNoLoot": "這個模式沒有戰利品表。",
+    "tableIsntOneModes": "這個表不屬於這個模式。"
+  },
+  "share": {
+    "card": {
+      "cardCouldntDrawn": "無法繪製卡片（{{reason}}）。",
+      "cardCouldntSavedPicture": "無法把卡片存成圖片（{{reason}}）。",
+      "cardsSizeOutRange": "卡片尺寸超出範圍。",
+      "isntPicture": "這不是圖片。",
+      "pictureTooBig": "這張圖片太大了。",
+      "picturesCardArePng": "卡片上的圖片只能是 PNG 或 JPEG。",
+      "picturesNameLettersDigits": "圖片名稱只能用字母、數字和 _。",
+      "picturesSizeOutRange": "這張圖片的尺寸超出範圍。",
+      "theresNoCardCalled": "沒有名為 \"{{name}}\" 的卡片。",
+      "thosePicturesAreToo": "這些圖片加起來太大了。"
+    },
+    "native": {
+      "couldntCopyPictureSave": "無法複製圖片（{{reason}}）。請改為儲存。",
+      "couldntHandPictureWindows": "無法把圖片交給 Windows（{{reason}}）。",
+      "couldntReachClipboardSave": "無法存取剪貼簿（{{reason}}）。請改為儲存圖片。",
+      "lonerStrikeWindowIsnt": "Loner-Strike 視窗沒有開啟。",
+      "shareSheetDidntOpen": "分享面板沒有開啟。",
+      "shareWindowDidntOpen": "分享視窗沒有開啟（{{reason}}）。",
+      "shareWindowDidntOpenPlain": "分享視窗沒有開啟。",
+      "systemHasNoShare": "這個系統沒有分享面板。請改為儲存或複製圖片。"
+    }
   }
 }

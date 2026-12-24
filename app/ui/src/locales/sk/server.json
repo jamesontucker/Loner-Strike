@@ -227,7 +227,9 @@
     "linuxPackUnpack": "Hlasový balík sa nepodarilo rozbaliť.",
     "linuxServiceStays": "Jeho službu sa nepodarilo odstrániť.",
     "linuxSetUpFailed": "Na serveri sa nepodarilo nastaviť hlasy botov ({{reason}}). Skús to znova.",
-    "modelStillStopping": "Sťahovanie modelu hlasu sa ešte zastavuje. Skús to znova o minútu."
+    "modelStillStopping": "Sťahovanie modelu hlasu sa ešte zastavuje. Skús to znova o minútu.",
+    "copyLonerStrikeDoesnt": "Táto kópia Loner-Strike neobsahuje program živých hlášok pre linuxové servery. Preinštalovanie aplikácie by to malo opraviť.",
+    "couldntDeleteVoiceModel": "Nepodarilo sa odstrániť model hlasu ({{reason}})."
   },
   "browser": {
     "couldntReachLonerStrike": "Nepodarilo sa spojiť so zoznamom serverov Loner-Strike.",
@@ -494,7 +496,11 @@
     "vacationAhead": "Dovolenka sa oznamuje aspoň dva dni vopred.",
     "vacationLonger": "To je viac, než je limit dovolenky na sezónu (dni: {{max}}, zostáva: {{left}}).",
     "wantsAwp": "{{name}} sa pridá len ako AWPer a jedného už máš.",
-    "whoSitsOut": "Vyber, kto tento večer vynechá."
+    "whoSitsOut": "Vyber, kto tento večer vynechá.",
+    "statsExport": {
+      "couldntFindFreeFolder": "Nepodarilo sa tam nájsť voľný názov priečinka.",
+      "couldntSaveAboutFile": "Nepodarilo sa uložiť súbor s popisom: {{reason}}"
+    }
   },
   "chatwords": {
     "couldntSave": "Príkazy v chate sa nepodarilo uložiť ({{reason}}).",
@@ -708,7 +714,9 @@
     "serverIsntMore": "Tento server tam už nie je.",
     "thatDidntFinish": "To sa nedokončilo.",
     "theCheckDidntFinish": "Kontrola sa nedokončila.",
-    "thisServerRunsAHam": "Tento server používa modul Ham Sandwich, ktorý nie je opravenou verziou od Loner-Strike. Oficiálny modul pri zmene mapy používa uvoľnenú pamäť a servery na tom padajú."
+    "thisServerRunsAHam": "Tento server používa modul Ham Sandwich, ktorý nie je opravenou verziou od Loner-Strike. Oficiálny modul pri zmene mapy používa uvoľnenú pamäť a servery na tom padajú.",
+    "linkDiscordStatusChannelFirst": "Najprv prepoj stavový Discord kanál servera (Web, sťahovanie a Discord) a potom toto zapni.",
+    "pasteDiscordWebhookFirst": "Najprv vlož odkaz na webhook Discord kanála a potom toto zapni."
   },
   "creatures": {
     "check": {
@@ -1290,7 +1298,8 @@
     "stoppedBotsLearnedMaps_other": "Zastavené. Boti sa naučili {{learned}} z {{count}} máp.",
     "theHiddenServerDidntStart": "Skrytý server sa nespustil ({{reason}}).",
     "theHiddenServersStartFile": "Nepodarilo sa zapísať štartovací súbor skrytého servera ({{reason}}).",
-    "valvesServerForCameWithout": "Server od Valve pre hru {{game}} prišiel bez botov a tvoja hra mu žiadnych nepožičia. Otvor Módy, klikni na „Opraviť“ a skús to znova."
+    "valvesServerForCameWithout": "Server od Valve pre hru {{game}} prišiel bez botov a tvoja hra mu žiadnych nepožičia. Otvor Módy, klikni na „Opraviť“ a skús to znova.",
+    "lonerStrikeIsntSet": "Loner-Strike nie je v tejto hre nastavený"
   },
   "notify": {
     "badKind": "Toto nie je žiadne z upozornení Career.",
@@ -1545,7 +1554,9 @@
     "serverIsntSetUp": "Tento server nie je nastavený.",
     "serversConsolePasswordIsnt": "Heslo konzoly servera tam ešte nie je. Raz server spusti.",
     "sharedControlServerMade": "Spoločná správa na serveri vytvorila pozvánku, ktorá nefunguje. Skús to znova.",
-    "startServerFirstList": "Najprv spusti server: služba zoznamu overuje, že je tvoj, tak, že sa ho opýta."
+    "startServerFirstList": "Najprv spusti server: služba zoznamu overuje, že je tvoj, tak, že sa ho opýta.",
+    "claimEnded": "Prevzatie tohto servera skončilo (bolo zrušené alebo ho niekto prevzal znova). Ak chceš používať komunitné roly, prevezmi ho znova.",
+    "listServiceSaidNo": "Služba zoznamu odmietla (stav {{status}})."
   },
   "safety": {
     "couldntKeepCopy": "Nepodarilo sa ponechať kópiu ({{reason}}).",
@@ -1770,7 +1781,8 @@
     "verifyPutsBack_few": "Funkcia Steamu „Overiť integritu herných súborov“ vráti {{count}} pôvodné súbory hry {{game}}.",
     "verifyPutsBack_other": "Funkcia Steamu „Overiť integritu herných súborov“ vráti {{count}} pôvodných súborov hry {{game}}.",
     "botFilesBack": "{{game}} má znova súbory botov z Loner-Strike. Tie ostatné sú zálohované: odstránenie Loner-Strike ich vráti.",
-    "botFilesNotSetUp": "Loner-Strike v tejto hre ešte nie je nastavený."
+    "botFilesNotSetUp": "Loner-Strike v tejto hre ešte nie je nastavený.",
+    "couldntReadLonerStrikes": "Nepodarilo sa prečítať include súbory pluginov Loner-Strike ({{reason}})."
   },
   "setupApi": {
     "couldntLookForTheGame": "Nepodarilo sa vyhľadať hru.",
@@ -1787,7 +1799,20 @@
   },
   "sharing": {
     "setUpPlayitGg": "Najprv nastav playit.gg.",
-    "theSetupLinkExpiredStart": "Odkaz na nastavenie vypršal. Začni znova."
+    "theSetupLinkExpiredStart": "Odkaz na nastavenie vypršal. Začni znova.",
+    "couldntReachPlayit": "Nepodarilo sa spojiť s playit.gg. Skontroluj pripojenie na internet.",
+    "playitAgentNotFound": "playit.gg už tento počítač nepozná. Odpoj ho a nastav znova.",
+    "playitAgentTooOld": "Podľa playit.gg je táto kópia playit príliš stará. Aktualizuj Loner-Strike a aktualizuje sa aj ona.",
+    "playitCodeExpired": "Odkaz na nastavenie vypršal. Začni znova.",
+    "playitComputerOff": "Tento počítač je na playit.gg vypnutý. Zapni ho tam znova.",
+    "playitPickingAddress": "playit.gg ešte vyberá adresu. Môže to trvať minútu.",
+    "playitSaid": "playit.gg odpovedal: {{reason}}",
+    "playitSaysRestart": "playit.gg hlási: {{reason}}. Zastav zdieľanie a spusti ho znova.",
+    "playitTooManyComputers": "Tvoj účet playit.gg má pripojených priveľa počítačov. Nejaký starý na playit.gg odober.",
+    "playitTunnelOff": "Zdieľanie tejto hry je na playit.gg vypnuté. Zapni ho tam znova.",
+    "playitUserRejected": "Nastavenie bolo na playit.gg zrušené.",
+    "playitVerifyEmail": "Over svoj e-mail na playit.gg (pozri si schránku) a potom znova stlač Spustiť zdieľanie.",
+    "playitWantsPremium": "playit.gg na toto chce platený účet Premium. Použi radšej Priamo alebo virtuálnu LAN."
   },
   "smartchat": {
     "anotherDownloadIsStillGoing": "Ešte beží iné sťahovanie. Skús to znova, keď skončí.",
@@ -1833,7 +1858,8 @@
     },
     "smarterChatDoesntRun": "AI konverzácia na tomto type počítača zatiaľ nebeží.",
     "tooSlowSoAWritten": "Príliš pomalé, takže by sa použila napísaná veta.",
-    "typeSomethingFirst": "Najprv niečo napíš."
+    "typeSomethingFirst": "Najprv niečo napíš.",
+    "notInTheLinuxAppYet": "AI konverzácia v linuxovej aplikácii zatiaľ nie je: program, ktorý spúšťa jej model, tu zatiaľ nemá linuxovú verziu."
   },
   "sounds": {
     "alreadyTrackName": "Skladba s týmto názvom tam už je.",
@@ -2424,7 +2450,9 @@
       "noRoom": "Na disku hry nie je miesto pre snímky klipu (chvíľu potrebuje asi {{gb}} GB voľného miesta).",
       "nothingRecorded": "Hra sa zatvorila bez nahratia klipu. Pusti si demo raz, over, či sa prehráva, a skús to znova.",
       "oneAtATime": "Jeden klip sa už vytvára. Počkaj naň, alebo ho zastav.",
-      "tookTooLong": "Hre trvalo prehrávanie dema príliš dlho, tak bola zatvorená."
+      "tookTooLong": "Hre trvalo prehrávanie dema príliš dlho, tak bola zatvorená.",
+      "demoDamagedClipCant": "Toto demo je poškodené, takže sa z neho nedá urobiť klip.",
+      "lonerStrikeHitInternal": "Loner-Strike narazil pri tvorbe klipu na internú chybu."
     },
     "community": {
       "atMostScreenshots": "Najviac {{max}} snímok obrazovky.",
@@ -2489,7 +2517,17 @@
       "theGraphHasProblemsFix": "Graf má problémy. Najprv ich oprav v Štúdiu herných režimov.",
       "thePackageHasTheSame": "Balík obsahuje ten istý súbor viackrát ({{clashed}}). Požiadaj autora, nech ho zabalí znova.",
       "thePackageWouldBeOver": "Balík by mal viac ako 1 GB.",
-      "thisMapWasSharedWithout": "Táto mapa bola zdieľaná bez upraviteľného zdroja, takže sa nedá remixovať."
+      "thisMapWasSharedWithout": "Táto mapa bola zdieľaná bez upraviteľného zdroja, takže sa nedá remixovať.",
+      "couldntGetClassAsks": "Triedu {{name}} sa nepodarilo získať z Komunity. Najprv sa pýta: {{question}} Otvor {{item}} v Komunite a nainštaluj ju tam.",
+      "couldntGetClassCommunity": "Triedu {{name}} sa nepodarilo získať z Komunity ({{reason}}).",
+      "couldntGetClassPlain": "Triedu {{name}} sa nepodarilo získať z Komunity.",
+      "couldntGetCreatureAsks": "Tvora {{name}} sa nepodarilo získať z Komunity. Najprv sa pýta: {{question}} Otvor {{item}} v Komunite a nainštaluj ho tam.",
+      "couldntGetCreatureCommunity": "Tvora {{name}} sa nepodarilo získať z Komunity ({{reason}}).",
+      "couldntGetCreaturePlain": "Tvora {{name}} sa nepodarilo získať z Komunity.",
+      "couldntGetWeaponAsks": "Zbraň {{name}} sa nepodarilo získať z Komunity. Najprv sa pýta: {{question}} Otvor {{item}} v Komunite a nainštaluj ju tam.",
+      "couldntGetWeaponCommunity": "Zbraň {{name}} sa nepodarilo získať z Komunity ({{reason}}).",
+      "couldntGetWeaponPlain": "Zbraň {{name}} sa nepodarilo získať z Komunity.",
+      "customWeaponsNeedEach": "Jeho vlastné zbrane od seba navzájom závisia v slučke, takže sa nenainštalovali."
     },
     "communitylib": {
       "couldntCopyToTheServer": "Nepodarilo sa skopírovať {{name}} na server ({{reason}}).",
@@ -2523,7 +2561,11 @@
       "theresNoEarlierVersion": "Žiadna staršia verzia sa neuchováva.",
       "theresNoGameModeStudio": "Nie je v ňom žiadny graf zo Štúdia herných režimov.",
       "theresNoNewerVersion": "Nie je uvedená žiadna novšia verzia.",
-      "thisServerHasNoGame": "Tento server ešte nemá Menu režimov. Najprv ho nastav (Módy)."
+      "thisServerHasNoGame": "Tento server ešte nemá Menu režimov. Najprv ho nastav (Módy).",
+      "newVersionDropsUsedMany": "Nová verzia už neprináša {{names}}, ktoré stále používajú {{users}}; to, čo si mal, ti ostáva.",
+      "newVersionDropsUsedOne": "Nová verzia už neprináša {{names}}, ktoré stále používa {{users}}; to, čo si mal, ti ostáva.",
+      "notRemovedStillSpawnMany": "Neodstránené: {{names}} stále spawnujú jeho tvory. Najprv ich odstráň alebo zmeň.",
+      "notRemovedStillSpawnsOne": "Neodstránené: {{names}} stále spawnuje jeho tvory. Najprv to odstráň alebo zmeň."
     },
     "compile": {
       "addCordonBoxFirst": "Najprv pridaj rámček kordónu.",
@@ -3049,7 +3091,10 @@
       "theMapCouldntBeCopied": "Mapu sa nepodarilo skopírovať ({{reason}}).",
       "theresNoSimulationRunning": "Nebeží žiadna simulácia.",
       "yourNightBusyGame": "Counter-Strike je otvorený. Zavri ho a potom stlač „Nech hrajú boti“.",
-      "yourNightBusyServer": "Tvoj server „{{name}}“ beží. Zastav ho a potom stlač „Nech hrajú boti“."
+      "yourNightBusyServer": "Tvoj server „{{name}}“ beží. Zastav ho a potom stlač „Nech hrajú boti“.",
+      "mapHasNoPlan": "Táto mapa nemá plán {{side}} s názvom \"{{name}}\". Najprv ho ulož v Taktikách.",
+      "pickLeastOneStock": "Vyber aspoň jednu pôvodnú zbraň, s ktorou sa má porovnať.",
+      "pickOneGamesCustom": "Vyber na test jednu z vlastných zbraní tejto hry."
     },
     "hints": {
       "couldntMakeTheMapsFolder": "Nepodarilo sa vytvoriť priečinok máp ({{reason}}).",
@@ -3133,7 +3178,16 @@
       "saved": "Uložené ako {{file}}.",
       "thatFileHasNoKinds": "Tento súbor neobsahuje žiadne druhy ľudí (sekciu [archetypes]). Je to people.ini?",
       "theresNoEarlierPeopleIni": "Žiadny starší people.ini sa neuchováva.",
-      "thisServerIsOnAnother": "Tento server je na inom počítači: ľudí jeho botov uprav tam."
+      "thisServerIsOnAnother": "Tento server je na inom počítači: ľudí jeho botov uprav tam.",
+      "botsDontType": "Boti nepíšu v jazyku \"{{lang}}\".",
+      "notSaved": "Neuložené: {{text}}",
+      "notSavedIsntHobby": "Neuložené: \"{{id}}\" nie je id koníčka.",
+      "notSavedWhatBots": "Neuložené: ako boti volajú {{name}} v jazyku {{lang}} (\"{{word}}\"): {{text}}.",
+      "played": {
+        "theresRoomNamedBots": "Pomenovaných botov môže byť najviac {{max}} a tento počet je naplnený: najprv jedného odober."
+      },
+      "thatsOverMbNot": "Toto má viac ako 1 MB: nie je to profil bota.",
+      "theresRoomNamedBots": "Pomenovaných botov môže byť najviac {{max}} a tento počet je naplnený: pridaj ich menej alebo najprv nejakých odober."
     },
     "playercfg": {
       "couldntKeepCopyOld": "Nepodarilo sa ponechať kópiu tvojho starého {{file}}: {{reason}}",
@@ -3498,7 +3552,150 @@
         "cantRename": "Súboru {{path}} sa nepodarilo dať vlastný názov ({{reason}})."
       },
       "shownBytes": "Na hru je to príliš dlhé. Limit obyčajných písmen (A až Z): {{max}}; s diakritikou, v cyrilike alebo gréčtine asi {{half}}; v čínštine, japončine alebo kórejčine {{third}}.",
-      "shownUndrawn": "Niektoré z týchto písmen hra nevie vykresliť: hráči uvidia štvorčeky alebo písmená v zlom poradí. Fungujú anglické písmená, písmená s diakritikou, grécke písmená, cyrilika a čínske, japonské a kórejské znaky."
+      "shownUndrawn": "Niektoré z týchto písmen hra nevie vykresliť: hráči uvidia štvorčeky alebo písmená v zlom poradí. Fungujú anglické písmená, písmená s diakritikou, grécke písmená, cyrilika a čínske, japonské a kórejské znaky.",
+      "couldntRemove": "Nepodarilo sa odstrániť {{path}}: {{reason}}",
+      "fileTooBigSettings": "Ten súbor je príliš veľký na to, aby to bol súbor nastavení."
+    },
+    "botTest": {
+      "addSpawnPointsFirst": "Najprv pridaj spawny: boti musia niekde začínať (spawn teroristov, info_player_deathmatch, a spawn CT, info_player_start).",
+      "botsArentTryingMap": "Boti teraz mapu neskúšajú.",
+      "compileDidntFinish": "Kompilácia sa nedokončila.",
+      "compilerWasStartedSomething": "Kompilátor spustilo niečo iné.",
+      "couldntKeepResult": "Výsledok sa nepodarilo uchovať ({{reason}}).",
+      "isntGameModesId": "Toto nie je id herného režimu (písmená, číslice, _ a -, najviac 32).",
+      "lonerStrikeHitInternal": "Loner-Strike narazil na internú chybu, keď boti skúšali mapu. Skús to znova, a ak sa to opakuje, skopíruj diagnostiku z Nastavení.",
+      "mapCantKeepResult": "Táto mapa nemôže uchovať výsledok.",
+      "mapSimulatorWasStarted": "Simulátor máp spustilo niečo iné.",
+      "setupStartedSomethingElse": "Nastavenie spustilo niečo iné, kým sa boti učili mapu.",
+      "simulationMadeNoReport": "Simulácia nevytvorila žiadny report.",
+      "simulationsReportCouldntRead": "Report simulácie sa nepodarilo prečítať.",
+      "teachingBotsDidntStart": "Učenie botov sa nespustilo.",
+      "tookTooLongWas": "Trvalo to príliš dlho, preto to bolo zastavené.",
+      "tryingMapBotsCompiles": "Skúšanie mapy s botmi ju najprv skompiluje a kompilácia potrebuje SDHLT, bezplatný kompilátor máp pre GoldSrc. Najprv ho stiahni v paneli Kompilácia."
+    },
+    "botchat": {
+      "botsDontType": "Boti nepíšu v jazyku \"{{lang}}\".",
+      "couldntPutBack": "Nepodarilo sa vrátiť {{file}}: {{reason}}",
+      "serverAnotherComputerEdit": "Tento server je na inom počítači: uprav jeho chat botov tam.",
+      "theresNoEarlierCopy": "Žiadna staršia kópia tvojich hlášok v jazyku {{lang}} sa neuchovala."
+    },
+    "drillShare": {
+      "downloadHasNoDrill": "V stiahnutom balíku nie je žiadne cvičenie.",
+      "downloadsDrillDoesntCheck": "Cvičenie zo stiahnutého balíka neprešlo kontrolou ({{reason}}), preto sa nepridalo.",
+      "downloadsFileIsntLoner": "Súbor zo stiahnutého balíka nie je cvičenie Loner-Strike, preto sa nepridal.",
+      "drillDownloadIsntOne": "Cvičenie v stiahnutom balíku nie je to, ktoré uvádza jeho stránka v Komunite (iná mapa alebo druh), preto sa nepridalo.",
+      "drillFileHasSomething": "Súbor cvičenia obsahuje niečo, čo cvičenie nemá ({{part}}\"{{key}}\"), preto sa nepridalo.",
+      "drillFileTooBig": "Súbor cvičenia je na cvičenie príliš veľký, preto sa nepridalo.",
+      "drillHasMoreThan": "Cvičenie má viac ako {{max}} miest, preto sa nepridalo.",
+      "drillTooBigShare": "Cvičenie je príliš veľké na zdieľanie.",
+      "drillsDownloadHasFile": "Stiahnuté cvičenie obsahuje súbor, ktorý cvičenie nemá (\"{{name}}\"), preto sa nepridalo."
+    },
+    "modelists": {
+      "couldntRead": "Nepodarilo sa prečítať {{path}}."
+    },
+    "playerSkins": {
+      "clanTagModelIsnt": "Ten tag klanu alebo model sa nedá použiť.",
+      "couldntFindPlaceModel": "To miesto sa na modeli nepodarilo nájsť.",
+      "couldntSaveSkin": "Skin sa nepodarilo uložiť.",
+      "couldntWrite": "Nepodarilo sa zapísať {{path}}: {{reason}}",
+      "isntStockPlayerModel": "Toto nie je pôvodný model hráča.",
+      "isntWeaponPlayerModel": "Toto nie je model zbrane ani hráča, ktorý Štúdio skinov pozná.",
+      "logoDidntLandModel": "Logo sa na model nedostalo.",
+      "logoEmpty": "To logo je prázdne.",
+      "logoIsntReadablePng": "To logo nie je čitateľný PNG.",
+      "noneThosePlacesModel": "Žiadne z tých miest na tom modeli nie je.",
+      "playerModelIsntYour": "Ten model hráča v tvojej hre nie je.",
+      "skinIsntPlayerSkin": "Ten skin nie je skin hráča.",
+      "skinsModelIsntYour": "Model toho skinu v tvojej hre nie je.",
+      "stickersDontGoHands": "Nálepky sa na ruky nedávajú.",
+      "vipsSkinCantWorn": "Skin VIP sa nedá nosiť v tíme.",
+      "weaponIsntYourGame": "Tá zbraň v tvojej hre nie je."
+    },
+    "skinParts": {
+      "amount": "Sila je 0 až 100.",
+      "hueTurnDegrees": "Otočenie odtieňa je -360 až 360 stupňov.",
+      "isntColorRrggbb": "Toto nie je farba (#rrggbb).",
+      "isntSomethingSkinStudio": "Na toto Štúdio skinov skin urobiť nevie.",
+      "isntYourGame": "Toto v tvojej hre nie je.",
+      "nameNewSkin": "Pomenuj nový skin.",
+      "recolorModeTintHue": "Režim prefarbenia je tint, hue alebo color.",
+      "sayColorRrggbb": "Zadaj farbu (#rrggbb).",
+      "sayHowFarTurn": "Zadaj, o koľko otočiť odtieň (-180 až 180 stupňov).",
+      "sayWeaponAkDeagle": "Zadaj zbraň (ak47, deagle, player:gign, hands...) alebo id skinu.",
+      "sayWhichPartId": "Zadaj, ktorú časť (jej id alebo názov: grip, barrel, slide...).",
+      "skinDamaged": "Ten skin je poškodený.",
+      "skinNot": "Ten skin je pre {{skin}}, nie pre {{weapon}}."
+    },
+    "skinTrim": {
+      "couldntSaveSkin": "Skin sa nepodarilo uložiť.",
+      "isntColor": "Toto nie je farba.",
+      "noneWeaponsModelsYour": "Žiadny model tej zbrane v tvojej hre nemá lem, ktorý Loner-Strike pozná.",
+      "weaponHasNoTrim": "Tá zbraň nemá žiadny lem na prefarbenie.",
+      "weaponIsntYourGame": "Tá zbraň v tvojej hre nie je."
+    },
+    "skins": {
+      "addYourGamebananaProfile": "Pridaj odkaz na svoj profil GameBanana: Komunita ukazuje, čo zdieľaš, pod tvojím účtom GameBanana.",
+      "changedDidntReadBack": "Zmenený {{path}} sa nepodarilo spätne prečítať: {{reason}}",
+      "couldntFindPlaceModel": "To miesto sa na tomto modeli nepodarilo nájsť.",
+      "couldntSaveSkin": "Skin sa nepodarilo uložiť: {{reason}}",
+      "downloadHasNoSkin": "V stiahnutom balíku nie je žiadny skin.",
+      "giveYourSkinName": "Pomenuj svoj skin.",
+      "handsGoServerInside": "Ruky idú na server vnútri modelu z prvej osoby každej zbrane: pošli skin zbrane.",
+      "handsSkinCanOnly": "Skin rúk môže meniť len textúry rúk.",
+      "isntLonerStrikeSkin": "Toto nie je súbor skinu Loner-Strike (alebo je z novšej verzie).",
+      "isntSavedSkin": "Toto nie je uložený skin.",
+      "isntWeaponModel": "Toto nie je model zbrane.",
+      "lonerStrikeHitInternal": "Loner-Strike narazil v Skinoch zbraní na internú chybu. Skús to znova.",
+      "modelCanHaveMost": "Model môže mať najviac {{max}} nálepiek.",
+      "modelIsntGameFolder": "Ten model nie je v priečinku hry.",
+      "modelKeepsTexturesAnother": "Ten model má textúry v inom súbore.",
+      "nobodyPlaysServerCondition": "Za {{name}} na tom serveri nikto nehrá: je to trieda z Condition Zero a server beží na Counter-Strike 1.6.",
+      "noneYourGamesView": "Žiadny model z prvej osoby v tvojej hre nemá tie textúry rúk.",
+      "nothingSkinFitsYour": "Nič z toho skinu nesedí na modely tvojej hry. {{details}}",
+      "pictureEmpty": "Ten obrázok je prázdny.",
+      "pictureIsntReadable": "Ten obrázok sa nedá prečítať.",
+      "pictureIsntReadablePng": "Ten obrázok nie je čitateľný PNG (najviac 1024×1024).",
+      "pictureIsntReadablePngPlain": "Ten obrázok nie je čitateľný PNG.",
+      "pictureTexture": "Obrázok má {{width}}×{{height}}, textúra {{w}}×{{h}}.",
+      "pictureTooBig": "Ten obrázok je príliš veľký.",
+      "skinDoesntChangeAny": "Ten skin nemení žiadnu textúru.",
+      "skinDownloadAnotherWeapon": "Skin v stiahnutom balíku je pre inú zbraň, než uvádza jeho stránka v Komunite, preto sa nepridal.",
+      "skinFileDamaged": "Ten súbor skinu je poškodený.",
+      "skinHasModelUnknown": "Ten skin má model na neznámom mieste.",
+      "skinHasNoModels": "Ten skin nemá žiadne modely.",
+      "skinHasTextureImpossible": "Ten skin má textúru nemožnej veľkosti.",
+      "skinHasTextureWithout": "Ten skin má textúru bez obrázka.",
+      "skinHasTooMany": "Ten skin má priveľa textúr.",
+      "skinIsnt": "Ten skin nie je zapnutý.",
+      "skinNamesFileIsnt": "Ten skin odkazuje na súbor, ktorý nie je model zbrane.",
+      "skinTooBigShare": "Skin je príliš veľký na zdieľanie.",
+      "skinWeaponLonerStrike": "Ten skin je pre zbraň, ktorú Loner-Strike nepozná.",
+      "skinsDownloadHasFile": "Stiahnutý skin obsahuje súbor, ktorý skin nemá (\"{{name}}\"), preto sa nepridal.",
+      "skinsWeaponIsntYour": "Zbraň toho skinu v tvojej hre nie je (zbraň zo Štúdia zbraní, ktorá bola odstránená?).",
+      "stickersLandMoreTexture": "Nálepky zaberajú viac textúry, než Štúdio skinov zapečie naraz (tento model má nezvyčajne veľké textúry).",
+      "vipsModelCantGo": "Model VIP sa nedá poslať na server samostatne.",
+      "weaponStudioWeaponsSkin": "Skin zbrane zo Štúdia zbraní ide na server spolu so zbraňou (Poslať moje zbrane v Štúdiu zbraní)."
+    },
+    "standalone": {
+      "couldntCopyAmxx": "Nepodarilo sa skopírovať {{plugin}}.amxx ({{reason}}).",
+      "couldntMakeExportsFolder": "Nepodarilo sa vytvoriť priečinok exportov ({{reason}}).",
+      "couldntMakeExportsWork": "Nepodarilo sa vytvoriť pracovný priečinok exportu ({{reason}}).",
+      "couldntSaveExport": "Export sa nepodarilo uložiť ({{reason}})."
+    },
+    "weaponSend": {
+      "cantNamedWeaponsIni": "Toto sa nedá vo weapons.ini pomenovať.",
+      "couldntSaveWeaponsIni": "Nepodarilo sa uložiť weapons.ini ({{reason}})."
+    },
+    "weaponShare": {
+      "addYourGamebananaProfile": "Pridaj odkaz na svoj profil GameBanana: zdieľané zbrane sa pomenujú podľa tvojho účtu GameBanana.",
+      "downloadHasNoWeapon": "V tomto stiahnutom balíku nie je žiadna zbraň (weapons/weapons.ini).",
+      "packageCantNamedWeapons": "Ten balík sa nedá vo weapons.ini pomenovať.",
+      "theresNoWeaponCalled": "Medzi tvojimi zbraňami nie je žiadna s názvom {{name}}. Najprv ju ulož v Štúdiu zbraní.",
+      "usesMoreThanYour": "Používa viac ako {{max}} tvojich vlastných zbraní: zdieľaj ich naraz menej.",
+      "weaponNeedsMoreThan": "Tá zbraň potrebuje viac ako 8 ďalších: zdieľaj ich naraz menej.",
+      "weaponsArentNamedWho": "Jeho zbrane nie sú pomenované podľa toho, kto ich zdieľal: nenainštaloval sa.",
+      "weaponsDownloadCantRead": "Zbrane v tomto stiahnutom balíku sa nedajú prečítať (weapons/weapons.ini).",
+      "weaponsFilesAreToo": "Súbory zbrane sú príliš veľké na zdieľanie (najviac 64 MB)."
     }
   },
   "tray": {
@@ -3529,7 +3726,9 @@
     "turnOffFailed": "Na serveri sa nepodarilo vypnúť hlas ({{reason}}). Skús to znova; ak to stále zlyháva, pozri panel „Bezpečnosť a stav“ servera.",
     "unknownLanguage": "Hlasové príkazy tento jazyk nepoznajú.",
     "voiceDidntStartTryTurning": "Hlas sa nespustil ({{reason}}). Skús ho vypnúť a znova zapnúť alebo ho cez „Odstrániť“ odstráň a nainštaluj znova.",
-    "voiceOnALinuxServer": "Hlas na linuxovom serveri sa nastavuje na jeho stránke."
+    "voiceOnALinuxServer": "Hlas na linuxovom serveri sa nastavuje na jeho stránke.",
+    "processorTooOldForVoice": "Procesor tohto počítača je na hlasové príkazy príliš starý: potrebujú AVX2, ktoré majú procesory Intel od roku 2013 a AMD od roku 2015.",
+    "voiceProgramMissingApp": "V aplikácii chýba hlasový program. Mohol ho odstrániť antivírus: povoľ v ňom priečinok Loner-Strike a potom Loner-Strike preinštaluj."
   },
   "webstatus": {
     "couldntSaveTheDiscordLink": "Nepodarilo sa uložiť prepojenie s Discordom ({{reason}}).",
@@ -3552,7 +3751,11 @@
     "useHttps": "Pre {{host}} použi https://.",
     "useHttpsSiteOwn": "Pre {{host}} použi https://. Len stránka na tvojom vlastnom počítači (localhost) môže použiť http://.",
     "waitForTheServersSetup": "Najprv počkaj, kým sa dokončí inštalácia servera.",
-    "websiteDownloadsDiscordServers": "„Web, sťahovanie a Discord“ je pre servery na linuxovom stroji."
+    "websiteDownloadsDiscordServers": "„Web, sťahovanie a Discord“ je pre servery na linuxovom stroji.",
+    "addressAlreadyUsed": "\"{{name}}\" už používa {{host}}. Vyber inú adresu.",
+    "enterNameLikeStatus": "Zadaj názov ako status.example.com.",
+    "notADiscordWebhookLink": "Toto nie je odkaz na Discord webhook. V Discorde otvor nastavenia kanála (Edit Channel), potom Integrations a Webhooks. Vytvor nový webhook a stlač Copy Webhook URL.",
+    "notASiteAddress": "\"{{site}}\" nie je adresa webu. Zadaj adresu ako https://example.com."
   },
   "welcome": {
     "enterWebAddressStarts": "Zadaj webovú adresu začínajúcu na https://.",
@@ -3561,5 +3764,36 @@
     "thatWebAddressDoesntLook": "Táto webová adresa nevyzerá správne.",
     "unknownStyle": "Neznámy štýl.",
     "writePageFirstPick": "Najprv napíš stránku alebo vyber vstavanú."
+  },
+  "modetables": {
+    "isntLootTable": "Toto nie je loot tabuľka.",
+    "isntMode": "Toto nie je režim.",
+    "lootTableNeedsItems": "Loot tabuľka potrebuje 1 až 64 predmetov.",
+    "modeHasNoLoot": "Tento režim nemá žiadne loot tabuľky.",
+    "tableIsntOneModes": "Táto tabuľka nepatrí k tomuto režimu."
+  },
+  "share": {
+    "card": {
+      "cardCouldntDrawn": "Zdieľaný obrázok sa nepodarilo vykresliť ({{reason}}).",
+      "cardCouldntSavedPicture": "Zdieľaný obrázok sa nepodarilo uložiť ako obrázkový súbor ({{reason}}).",
+      "cardsSizeOutRange": "Veľkosť zdieľaného obrázka je mimo rozsahu.",
+      "isntPicture": "Toto nie je obrázok.",
+      "pictureTooBig": "Ten obrázok je príliš veľký.",
+      "picturesCardArePng": "Obrázky vložené do zdieľaného obrázka musia byť PNG alebo JPEG.",
+      "picturesNameLettersDigits": "Názov obrázka môže obsahovať len písmená, číslice a _.",
+      "picturesSizeOutRange": "Veľkosť toho obrázka je mimo rozsahu.",
+      "theresNoCardCalled": "Zdieľaný obrázok s názvom \"{{name}}\" neexistuje.",
+      "thosePicturesAreToo": "Tie obrázky sú spolu príliš veľké."
+    },
+    "native": {
+      "couldntCopyPictureSave": "Obrázok sa nepodarilo skopírovať ({{reason}}). Radšej ho ulož.",
+      "couldntHandPictureWindows": "Obrázok sa nepodarilo odovzdať systému Windows ({{reason}}).",
+      "couldntReachClipboardSave": "K schránke sa nepodarilo dostať ({{reason}}). Radšej obrázok ulož.",
+      "lonerStrikeWindowIsnt": "Okno Loner-Strike nie je otvorené.",
+      "shareSheetDidntOpen": "Ponuka zdieľania sa neotvorila.",
+      "shareWindowDidntOpen": "Okno zdieľania sa neotvorilo ({{reason}}).",
+      "shareWindowDidntOpenPlain": "Okno zdieľania sa neotvorilo.",
+      "systemHasNoShare": "Tento systém nemá ponuku zdieľania. Obrázok radšej ulož alebo skopíruj."
+    }
   }
 }

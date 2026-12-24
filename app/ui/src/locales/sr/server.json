@@ -227,7 +227,9 @@
     "linuxPackUnpack": "Paket glasova nije mogao da se raspakuje.",
     "linuxServiceStays": "Njegov servis nije mogao da se ukloni.",
     "linuxSetUpFailed": "Podešavanje glasova botova na serveru nije uspelo ({{reason}}). Pokušaj ponovo.",
-    "modelStillStopping": "Preuzimanje modela glasa se još zaustavlja. Pokušaj ponovo za minut."
+    "modelStillStopping": "Preuzimanje modela glasa se još zaustavlja. Pokušaj ponovo za minut.",
+    "copyLonerStrikeDoesnt": "Ova kopija Loner-Strike-a nema program za replike uživo za Linux servere. Ponovna instalacija aplikacije bi trebalo da to reši.",
+    "couldntDeleteVoiceModel": "Brisanje modela glasa nije uspelo ({{reason}})."
   },
   "browser": {
     "couldntReachLonerStrike": "Nema veze sa Loner-Strike listom servera.",
@@ -494,7 +496,11 @@
     "vacationAhead": "Odmor se najavljuje bar dva dana unapred.",
     "vacationLonger": "To je više odmora nego što sezona dozvoljava ({{max}} d; ostalo: {{left}} d).",
     "wantsAwp": "{{name}} ulazi samo kao AWPer, a tvoj klan ga već ima.",
-    "whoSitsOut": "Izaberi ko pauzira ovo veče."
+    "whoSitsOut": "Izaberi ko pauzira ovo veče.",
+    "statsExport": {
+      "couldntFindFreeFolder": "Tamo nije nađeno slobodno ime za folder.",
+      "couldntSaveAboutFile": "Čuvanje fajla sa opisom nije uspelo: {{reason}}"
+    }
   },
   "chatwords": {
     "couldntSave": "Čuvanje čet komandi nije uspelo ({{reason}}).",
@@ -708,7 +714,9 @@
     "serverIsntMore": "Tog servera više nema.",
     "thatDidntFinish": "To se nije završilo.",
     "theCheckDidntFinish": "Provera se nije završila.",
-    "thisServerRunsAHam": "Ovaj server koristi Ham Sandwich modul koji nije Loner-Strike-ov popravljeni. Zvanični modul koristi oslobođenu memoriju kad se mapa promeni i serveri zbog toga padaju."
+    "thisServerRunsAHam": "Ovaj server koristi Ham Sandwich modul koji nije Loner-Strike-ov popravljeni. Zvanični modul koristi oslobođenu memoriju kad se mapa promeni i serveri zbog toga padaju.",
+    "linkDiscordStatusChannelFirst": "Prvo poveži Discord kanal za status servera („Sajt, preuzimanja i Discord“), pa onda uključi ovo.",
+    "pasteDiscordWebhookFirst": "Prvo nalepi link webhooka Discord kanala, pa onda uključi ovo."
   },
   "creatures": {
     "check": {
@@ -1290,7 +1298,8 @@
     "stoppedBotsLearnedMaps_other": "Zaustavljeno. Botovi su naučili {{learned}} od {{count}} mapa.",
     "theHiddenServerDidntStart": "Skriveni server se nije pokrenuo ({{reason}}).",
     "theHiddenServersStartFile": "Fajl za pokretanje skrivenog servera nije mogao da se upiše ({{reason}}).",
-    "valvesServerForCameWithout": "Valve-ov server za {{game}} je stigao bez botova, a tvoja igra nema koje da mu pozajmi. Otvori „Modovi“ i klikni „Popravi“, pa pokušaj ponovo."
+    "valvesServerForCameWithout": "Valve-ov server za {{game}} je stigao bez botova, a tvoja igra nema koje da mu pozajmi. Otvori „Modovi“ i klikni „Popravi“, pa pokušaj ponovo.",
+    "lonerStrikeIsntSet": "Loner-Strike nije podešen u ovoj igri"
   },
   "notify": {
     "badKind": "To nije jedno od obaveštenja moda Career.",
@@ -1545,7 +1554,9 @@
     "serverIsntSetUp": "Taj server nije podešen.",
     "serversConsolePasswordIsnt": "Lozinka konzole servera još nije tu. Pokreni server jednom.",
     "sharedControlServerMade": "Zajedničko upravljanje na serveru je napravilo pozivnicu koja ne radi. Pokušaj ponovo.",
-    "startServerFirstList": "Prvo pokreni server: servis liste proverava da je tvoj tako što ga pita."
+    "startServerFirstList": "Prvo pokreni server: servis liste proverava da je tvoj tako što ga pita.",
+    "claimEnded": "Preuzimanje ovog servera je završeno (oslobođen je ili ponovo preuzet). Preuzmi ga opet da bi koristio uloge zajednice.",
+    "listServiceSaidNo": "Servis liste je odbio (status {{status}})."
   },
   "safety": {
     "couldntKeepCopy": "Čuvanje kopije nije uspelo ({{reason}}).",
@@ -1770,7 +1781,8 @@
     "verifyPutsBack_few": "Steamova opcija „Verify integrity of game files“ vratiće {{count}} originalna fajla igre {{game}}.",
     "verifyPutsBack_other": "Steamova opcija „Verify integrity of game files“ vratiće {{count}} originalnih fajlova igre {{game}}.",
     "botFilesBack": "{{game}} ponovo ima Loner-Strike-ove fajlove botova. Za ostale postoji kopija: uklanjanje Loner-Strike-a ih vraća.",
-    "botFilesNotSetUp": "Loner-Strike još nije podešen u ovoj igri."
+    "botFilesNotSetUp": "Loner-Strike još nije podešen u ovoj igri.",
+    "couldntReadLonerStrikes": "Čitanje Loner-Strike-ovih include fajlova za pluginove nije uspelo ({{reason}})."
   },
   "setupApi": {
     "couldntLookForTheGame": "Traženje igre nije uspelo.",
@@ -1787,7 +1799,20 @@
   },
   "sharing": {
     "setUpPlayitGg": "Prvo podesi playit.gg.",
-    "theSetupLinkExpiredStart": "Link za podešavanje je istekao. Počni ponovo."
+    "theSetupLinkExpiredStart": "Link za podešavanje je istekao. Počni ponovo.",
+    "couldntReachPlayit": "Nema veze sa playit.gg. Proveri internet vezu.",
+    "playitAgentNotFound": "playit.gg više ne poznaje ovaj računar. Prekini vezu i podesi ga ponovo.",
+    "playitAgentTooOld": "playit.gg kaže da je ova kopija playit-a prestara. Ažuriraj Loner-Strike da bi se i ona ažurirala.",
+    "playitCodeExpired": "Link za podešavanje je istekao. Počni ponovo.",
+    "playitComputerOff": "Ovaj računar je isključen na playit.gg. Tamo ga ponovo uključi.",
+    "playitPickingAddress": "playit.gg još bira adresu. To može da potraje minut.",
+    "playitSaid": "playit.gg kaže: {{reason}}",
+    "playitSaysRestart": "playit.gg kaže: {{reason}}. Prestani da deliš i počni ponovo.",
+    "playitTooManyComputers": "Tvoj playit.gg nalog ima previše povezanih računara. Ukloni neki stari na playit.gg.",
+    "playitTunnelOff": "Deljenje ove igre je isključeno na playit.gg. Tamo ga ponovo uključi.",
+    "playitUserRejected": "Podešavanje je otkazano na playit.gg.",
+    "playitVerifyEmail": "Potvrdi svoj email na playit.gg (proveri poštu), pa ponovo pritisni „Počni da deliš“.",
+    "playitWantsPremium": "playit.gg za ovo traži plaćeni Premium nalog. Umesto toga koristi „Direktno“ ili virtuelni LAN."
   },
   "smartchat": {
     "anotherDownloadIsStillGoing": "Drugo preuzimanje je još u toku. Pokušaj ponovo kad se završi.",
@@ -1833,7 +1858,8 @@
     },
     "smarterChatDoesntRun": "AI razgovori još ne rade na ovakvom računaru.",
     "tooSlowSoAWritten": "Presporo, pa bi se koristila napisana rečenica.",
-    "typeSomethingFirst": "Prvo nešto ukucaj."
+    "typeSomethingFirst": "Prvo nešto ukucaj.",
+    "notInTheLinuxAppYet": "AI razgovori još nisu u Linux aplikaciji: program koji pokreće njihov model ovde zasad nema Linux verziju."
   },
   "sounds": {
     "alreadyTrackName": "Tamo već postoji numera sa tim imenom.",
@@ -2424,7 +2450,9 @@
       "noRoom": "Na disku igre nema mesta za slike klipa (privremeno treba oko {{gb}} GB slobodnog).",
       "nothingRecorded": "Igra se zatvorila bez snimanja klipa. Pogledaj demo jednom da proveriš da li se pušta, pa probaj ponovo.",
       "oneAtATime": "Klip se već pravi. Sačekaj ga ili ga zaustavi.",
-      "tookTooLong": "Igra je predugo puštala demo, pa je zatvorena."
+      "tookTooLong": "Igra je predugo puštala demo, pa je zatvorena.",
+      "demoDamagedClipCant": "Ovaj demo je oštećen, pa od njega ne može da se napravi klip.",
+      "lonerStrikeHitInternal": "Loner-Strike je naleteo na internu grešku pri pravljenju klipa."
     },
     "community": {
       "atMostScreenshots": "Najviše {{max}} skrinšotova.",
@@ -2489,7 +2517,17 @@
       "theGraphHasProblemsFix": "Graf ima problema. Prvo ih popravi u Studiju modova.",
       "thePackageHasTheSame": "Paket ima isti fajl više puta ({{clashed}}). Zamoli autora da ga ponovo zapakuje.",
       "thePackageWouldBeOver": "Paket bi bio veći od 1 GB.",
-      "thisMapWasSharedWithout": "Ova mapa je podeljena bez izvora za uređivanje, pa ne može da se remiksuje."
+      "thisMapWasSharedWithout": "Ova mapa je podeljena bez izvora za uređivanje, pa ne može da se remiksuje.",
+      "couldntGetClassAsks": "Preuzimanje klase {{name}} iz Zajednice nije uspelo. Ona prvo pita: {{question}} Otvori {{item}} u Zajednici da je instaliraš.",
+      "couldntGetClassCommunity": "Preuzimanje klase {{name}} iz Zajednice nije uspelo ({{reason}}).",
+      "couldntGetClassPlain": "Preuzimanje klase {{name}} iz Zajednice nije uspelo.",
+      "couldntGetCreatureAsks": "Preuzimanje stvorenja {{name}} iz Zajednice nije uspelo. Ono prvo pita: {{question}} Otvori {{item}} u Zajednici da ga instaliraš.",
+      "couldntGetCreatureCommunity": "Preuzimanje stvorenja {{name}} iz Zajednice nije uspelo ({{reason}}).",
+      "couldntGetCreaturePlain": "Preuzimanje stvorenja {{name}} iz Zajednice nije uspelo.",
+      "couldntGetWeaponAsks": "Preuzimanje oružja {{name}} iz Zajednice nije uspelo. Ono prvo pita: {{question}} Otvori {{item}} u Zajednici da ga instaliraš.",
+      "couldntGetWeaponCommunity": "Preuzimanje oružja {{name}} iz Zajednice nije uspelo ({{reason}}).",
+      "couldntGetWeaponPlain": "Preuzimanje oružja {{name}} iz Zajednice nije uspelo.",
+      "customWeaponsNeedEach": "Njegova sopstvena oružja zavise jedno od drugog u krug, pa nisu instalirana."
     },
     "communitylib": {
       "couldntCopyToTheServer": "Kopiranje {{name}} na server nije uspelo ({{reason}}).",
@@ -2523,7 +2561,11 @@
       "theresNoEarlierVersion": "Nema sačuvane ranije verzije.",
       "theresNoGameModeStudio": "U njemu nema grafa iz Studija modova.",
       "theresNoNewerVersion": "Nema navedene novije verzije.",
-      "thisServerHasNoGame": "Ovaj server još nema Meni modova. Prvo ga podesi („Modovi“)."
+      "thisServerHasNoGame": "Ovaj server još nema Meni modova. Prvo ga podesi („Modovi“).",
+      "newVersionDropsUsedMany": "Nova verzija više ne donosi {{names}}, a {{users}} to još koriste; ti i dalje imaš ono što si imao.",
+      "newVersionDropsUsedOne": "Nova verzija više ne donosi {{names}}, a {{users}} to još koristi; ti i dalje imaš ono što si imao.",
+      "notRemovedStillSpawnMany": "Nije uklonjeno: {{names}} još spawnuju njegova stvorenja. Prvo njih ukloni ili izmeni.",
+      "notRemovedStillSpawnsOne": "Nije uklonjeno: {{names}} još spawnuje njegova stvorenja. Prvo to ukloni ili izmeni."
     },
     "compile": {
       "addCordonBoxFirst": "Prvo dodaj kordon okvir.",
@@ -3049,7 +3091,10 @@
       "theMapCouldntBeCopied": "Mapa nije mogla da se kopira ({{reason}}).",
       "theresNoSimulationRunning": "Nijedna simulacija ne radi.",
       "yourNightBusyGame": "Counter-Strike je otvoren. Zatvori ga, pa pritisni „Neka botovi odigraju“.",
-      "yourNightBusyServer": "Tvoj server „{{name}}“ radi. Zaustavi ga, pa pritisni „Neka botovi odigraju“."
+      "yourNightBusyServer": "Tvoj server „{{name}}“ radi. Zaustavi ga, pa pritisni „Neka botovi odigraju“.",
+      "mapHasNoPlan": "Ova mapa nema {{side}} plan pod imenom „{{name}}“. Prvo ga sačuvaj u Taktikama.",
+      "pickLeastOneStock": "Izaberi bar jedno oružje iz igre za poređenje.",
+      "pickOneGamesCustom": "Izaberi jedno od sopstvenih oružja ove igre za test."
     },
     "hints": {
       "couldntMakeTheMapsFolder": "Pravljenje foldera mapa nije uspelo ({{reason}}).",
@@ -3133,7 +3178,16 @@
       "saved": "Sačuvano kao {{file}}.",
       "thatFileHasNoKinds": "Taj fajl nema vrste ljudi (odeljak [archetypes]). Da li je to people.ini?",
       "theresNoEarlierPeopleIni": "Nema sačuvanog ranijeg people.ini.",
-      "thisServerIsOnAnother": "Ovaj server je na drugom računaru: tamo uređuj ljude njegovih botova."
+      "thisServerIsOnAnother": "Ovaj server je na drugom računaru: tamo uređuj ljude njegovih botova.",
+      "botsDontType": "Botovi ne pišu na jeziku „{{lang}}“.",
+      "notSaved": "Nije sačuvano: {{text}}",
+      "notSavedIsntHobby": "Nije sačuvano: „{{id}}“ nije ID hobija.",
+      "notSavedWhatBots": "Nije sačuvano: kako botovi zovu {{name}} na jeziku {{lang}} („{{word}}“): {{text}}.",
+      "played": {
+        "theresRoomNamedBots": "Ima mesta za {{max}} imenovanih botova i to je popunjeno: prvo izbaci jednog."
+      },
+      "thatsOverMbNot": "To je preko 1 MB: nije profil bota.",
+      "theresRoomNamedBots": "Ima mesta za {{max}} imenovanih botova i to je popunjeno: ubaci manje ili prvo izbaci neke."
     },
     "playercfg": {
       "couldntKeepCopyOld": "Čuvanje kopije tvog starog {{file}} nije uspelo: {{reason}}",
@@ -3498,7 +3552,150 @@
         "cantRename": "Davanje posebnog imena za {{path}} nije uspelo ({{reason}})."
       },
       "shownBytes": "To je predugačko za igru. Mesta ima za ovoliko običnih slova (A do Z): {{max}}; sa akcentima, na ćirilici ili grčkom oko {{half}}, a na kineskom, japanskom ili korejskom {{third}}.",
-      "shownUndrawn": "Igra ne može da nacrta neka od ovih slova: igrači vide kvadratiće ili slova pogrešnim redom. Rade engleska slova, slova sa akcentima, grčka, ćirilica, kineska, japanska i korejska slova."
+      "shownUndrawn": "Igra ne može da nacrta neka od ovih slova: igrači vide kvadratiće ili slova pogrešnim redom. Rade engleska slova, slova sa akcentima, grčka, ćirilica, kineska, japanska i korejska slova.",
+      "couldntRemove": "Uklanjanje {{path}} nije uspelo: {{reason}}",
+      "fileTooBigSettings": "Taj fajl je prevelik da bi bio fajl podešavanja."
+    },
+    "botTest": {
+      "addSpawnPointsFirst": "Prvo dodaj spawn tačke: botovi moraju negde da krenu (spawn za teroriste, info_player_deathmatch, i spawn za CT, info_player_start).",
+      "botsArentTryingMap": "Botovi trenutno ne isprobavaju mapu.",
+      "compileDidntFinish": "Kompajliranje se nije završilo.",
+      "compilerWasStartedSomething": "Kompajler je pokrenulo nešto drugo.",
+      "couldntKeepResult": "Čuvanje rezultata nije uspelo ({{reason}}).",
+      "isntGameModesId": "To nije ID moda igre (slova, cifre, _ i -, najviše 32).",
+      "lonerStrikeHitInternal": "Loner-Strike je naleteo na internu grešku dok su botovi isprobavali mapu. Pokušaj ponovo, a ako se ponavlja, kopiraj dijagnostiku iz Podešavanja.",
+      "mapCantKeepResult": "Ta mapa ne može da čuva rezultat.",
+      "mapSimulatorWasStarted": "Simulator mapa je pokrenulo nešto drugo.",
+      "setupStartedSomethingElse": "Instalacija je pokrenula nešto drugo dok su botovi učili mapu.",
+      "simulationMadeNoReport": "Simulacija nije napravila izveštaj.",
+      "simulationsReportCouldntRead": "Izveštaj simulacije nije mogao da se pročita.",
+      "teachingBotsDidntStart": "Učenje botova se nije pokrenulo.",
+      "tookTooLongWas": "Trajalo je predugo, pa je zaustavljeno.",
+      "tryingMapBotsCompiles": "Da bi botovi isprobali mapu, ona se prvo kompajlira, a za kompajliranje treba SDHLT, besplatan kompajler za GoldSrc mape. Prvo ga preuzmi u panelu „Kompajliranje“."
+    },
+    "botchat": {
+      "botsDontType": "Botovi ne pišu na jeziku „{{lang}}“.",
+      "couldntPutBack": "Vraćanje {{file}} nije uspelo: {{reason}}",
+      "serverAnotherComputerEdit": "Ovaj server je na drugom računaru: tamo izmeni njegov čet botova.",
+      "theresNoEarlierCopy": "Nije sačuvana ranija kopija tvojih replika na jeziku {{lang}}."
+    },
+    "drillShare": {
+      "downloadHasNoDrill": "U preuzimanju nema vežbe.",
+      "downloadsDrillDoesntCheck": "Vežba iz preuzimanja nije prošla proveru ({{reason}}), pa nije dodata.",
+      "downloadsFileIsntLoner": "Fajl iz preuzimanja nije Loner-Strike vežba, pa nije dodat.",
+      "drillDownloadIsntOne": "Vežba u preuzimanju nije ona koju navodi njena stranica u Zajednici (druga mapa ili vrsta), pa nije dodata.",
+      "drillFileHasSomething": "Fajl vežbe ima nešto što vežba nema ({{part}}„{{key}}“), pa nije dodata.",
+      "drillFileTooBig": "Fajl je prevelik da bi bio vežba, pa nije dodat.",
+      "drillHasMoreThan": "Vežba ima više od {{max}} tačaka, pa nije dodata.",
+      "drillTooBigShare": "Vežba je prevelika za deljenje.",
+      "drillsDownloadHasFile": "Preuzimanje vežbe ima fajl koji vežba nema („{{name}}“), pa nije dodata."
+    },
+    "modelists": {
+      "couldntRead": "Čitanje {{path}} nije uspelo."
+    },
+    "playerSkins": {
+      "clanTagModelIsnt": "Taj klanski tag ili model ne može da se koristi.",
+      "couldntFindPlaceModel": "To mesto nije nađeno na modelu.",
+      "couldntSaveSkin": "Čuvanje skina nije uspelo.",
+      "couldntWrite": "Upisivanje {{path}} nije uspelo: {{reason}}",
+      "isntStockPlayerModel": "To nije model igrača iz igre.",
+      "isntWeaponPlayerModel": "To nije model oružja ili igrača koji Studio skinova poznaje.",
+      "logoDidntLandModel": "Logo nije legao na model.",
+      "logoEmpty": "Taj logo je prazan.",
+      "logoIsntReadablePng": "Taj logo nije čitljiv PNG.",
+      "noneThosePlacesModel": "Nijedno od tih mesta nije na tom modelu.",
+      "playerModelIsntYour": "Taj model igrača nije u tvojoj igri.",
+      "skinIsntPlayerSkin": "Taj skin nije skin igrača.",
+      "skinsModelIsntYour": "Model tog skina nije u tvojoj igri.",
+      "stickersDontGoHands": "Stikeri ne idu na ruke.",
+      "vipsSkinCantWorn": "VIP-ov skin ne može da se nosi u timu.",
+      "weaponIsntYourGame": "To oružje nije u tvojoj igri."
+    },
+    "skinParts": {
+      "amount": "Jačina je od 0 do 100.",
+      "hueTurnDegrees": "Pomeranje nijanse je od -360 do 360 stepeni.",
+      "isntColorRrggbb": "To nije boja (#rrggbb).",
+      "isntSomethingSkinStudio": "Studio skinova ne može da napravi skin za to.",
+      "isntYourGame": "To nije u tvojoj igri.",
+      "nameNewSkin": "Daj ime novom skinu.",
+      "recolorModeTintHue": "Režim prebojavanja je tint, hue ili color.",
+      "sayColorRrggbb": "Reci boju (#rrggbb).",
+      "sayHowFarTurn": "Reci koliko da se pomeri nijansa (od -180 do 180 stepeni).",
+      "sayWeaponAkDeagle": "Reci oružje (ak47, deagle, player:gign, hands...) ili ID skina.",
+      "sayWhichPartId": "Reci koji deo (njegov ID ili ime: grip, barrel, slide...).",
+      "skinDamaged": "Taj skin je oštećen.",
+      "skinNot": "Taj skin je za {{skin}}, ne za {{weapon}}."
+    },
+    "skinTrim": {
+      "couldntSaveSkin": "Čuvanje skina nije uspelo.",
+      "isntColor": "To nije boja.",
+      "noneWeaponsModelsYour": "Nijedan model tog oružja u tvojoj igri nema ukras koji Loner-Strike poznaje.",
+      "weaponHasNoTrim": "To oružje nema ukras koji može da se preboji.",
+      "weaponIsntYourGame": "To oružje nije u tvojoj igri."
+    },
+    "skins": {
+      "addYourGamebananaProfile": "Dodaj link svog GameBanana profila: Zajednica prikazuje ono što deliš pod tvojim GameBanana nalogom.",
+      "changedDidntReadBack": "Izmenjeni {{path}} nije mogao ponovo da se pročita: {{reason}}",
+      "couldntFindPlaceModel": "To mesto nije nađeno na ovom modelu.",
+      "couldntSaveSkin": "Čuvanje skina nije uspelo: {{reason}}",
+      "downloadHasNoSkin": "U preuzimanju nema skina.",
+      "giveYourSkinName": "Daj ime svom skinu.",
+      "handsGoServerInside": "Ruke idu na server unutar modela u ruci svakog oružja: pošalji skin oružja.",
+      "handsSkinCanOnly": "Skin za ruke može da menja samo teksture ruku.",
+      "isntLonerStrikeSkin": "To nije Loner-Strike fajl skina (ili je iz novije verzije).",
+      "isntSavedSkin": "To nije sačuvan skin.",
+      "isntWeaponModel": "To nije model oružja.",
+      "lonerStrikeHitInternal": "Loner-Strike je naleteo na internu grešku u Skinovima oružja. Pokušaj ponovo.",
+      "modelCanHaveMost": "Model može da ima najviše {{max}} stikera.",
+      "modelIsntGameFolder": "Taj model nije u folderu igre.",
+      "modelKeepsTexturesAnother": "Taj model drži svoje teksture u drugom fajlu.",
+      "nobodyPlaysServerCondition": "Niko ne igra kao {{name}} na tom serveru: to je Condition Zero klasa, a server pokreće Counter-Strike 1.6.",
+      "noneYourGamesView": "Nijedan model u ruci u tvojoj igri nema te teksture ruku.",
+      "nothingSkinFitsYour": "Ništa iz tog skina ne odgovara modelima tvoje igre. {{details}}",
+      "pictureEmpty": "Ta slika je prazna.",
+      "pictureIsntReadable": "Ta slika nije čitljiva.",
+      "pictureIsntReadablePng": "Ta slika nije čitljiv PNG (najviše 1024×1024).",
+      "pictureIsntReadablePngPlain": "Ta slika nije čitljiv PNG.",
+      "pictureTexture": "Slika je {{width}}×{{height}}, a tekstura {{w}}×{{h}}.",
+      "pictureTooBig": "Ta slika je prevelika.",
+      "skinDoesntChangeAny": "Taj skin ne menja nijednu teksturu.",
+      "skinDownloadAnotherWeapon": "Skin u preuzimanju je za drugo oružje nego što piše na njegovoj stranici u Zajednici, pa nije dodat.",
+      "skinFileDamaged": "Taj fajl skina je oštećen.",
+      "skinHasModelUnknown": "Taj skin ima model na nepoznatom mestu.",
+      "skinHasNoModels": "Taj skin nema modele.",
+      "skinHasTextureImpossible": "Taj skin ima teksturu nemoguće veličine.",
+      "skinHasTextureWithout": "Taj skin ima teksturu bez slike.",
+      "skinHasTooMany": "Taj skin ima previše tekstura.",
+      "skinIsnt": "Taj skin nije uključen.",
+      "skinNamesFileIsnt": "Taj skin navodi fajl koji nije model oružja.",
+      "skinTooBigShare": "Skin je prevelik za deljenje.",
+      "skinWeaponLonerStrike": "Taj skin je za oružje koje Loner-Strike ne poznaje.",
+      "skinsDownloadHasFile": "Preuzimanje skina ima fajl koji skin nema („{{name}}“), pa nije dodat.",
+      "skinsWeaponIsntYour": "Oružje tog skina nije u tvojoj igri (možda uklonjeno oružje iz Studija oružja?).",
+      "stickersLandMoreTexture": "Stikeri pokrivaju više teksture nego što Studio skinova peče odjednom (teksture ovog modela su neobično velike).",
+      "vipsModelCantGo": "VIP-ov model ne može sam da ide na server.",
+      "weaponStudioWeaponsSkin": "Skin oružja iz Studija oružja ide na server zajedno sa oružjem („Pošalji moje oružje“ u Studiju oružja)."
+    },
+    "standalone": {
+      "couldntCopyAmxx": "Kopiranje {{plugin}}.amxx nije uspelo ({{reason}}).",
+      "couldntMakeExportsFolder": "Pravljenje foldera za izvoz nije uspelo ({{reason}}).",
+      "couldntMakeExportsWork": "Pravljenje radnog foldera za izvoz nije uspelo ({{reason}}).",
+      "couldntSaveExport": "Čuvanje izvoza nije uspelo ({{reason}})."
+    },
+    "weaponSend": {
+      "cantNamedWeaponsIni": "To ime ne može da se upiše u weapons.ini.",
+      "couldntSaveWeaponsIni": "Čuvanje weapons.ini nije uspelo ({{reason}})."
+    },
+    "weaponShare": {
+      "addYourGamebananaProfile": "Dodaj link svog GameBanana profila: deljena oružja dobijaju ime po tvom GameBanana nalogu.",
+      "downloadHasNoWeapon": "U ovom preuzimanju nema oružja (weapons/weapons.ini).",
+      "packageCantNamedWeapons": "Ime tog paketa ne može da se upiše u weapons.ini.",
+      "theresNoWeaponCalled": "Među tvojim oružjima nema {{name}}. Prvo ga sačuvaj u Studiju oružja.",
+      "usesMoreThanYour": "Koristi više od {{max}} tvojih sopstvenih oružja: deli manje odjednom.",
+      "weaponNeedsMoreThan": "Tom oružju treba više od 8 drugih: deli manje odjednom.",
+      "weaponsArentNamedWho": "Njegova oružja ne nose ime onoga ko ih je podelio: nije instalirano.",
+      "weaponsDownloadCantRead": "Oružja u ovom preuzimanju ne mogu da se pročitaju (weapons/weapons.ini).",
+      "weaponsFilesAreToo": "Fajlovi oružja su preveliki za deljenje (najviše 64 MB)."
     }
   },
   "tray": {
@@ -3529,7 +3726,9 @@
     "turnOffFailed": "Isključivanje glasa na serveru nije uspelo ({{reason}}). Pokušaj ponovo; ako i dalje ne uspeva, proveri panel „Bezbednost i stanje“ servera.",
     "unknownLanguage": "Glasovne komande ne znaju taj jezik.",
     "voiceDidntStartTryTurning": "Glas se nije pokrenuo ({{reason}}). Probaj da ga isključiš i ponovo uključiš, ili ga ukloni i ponovo instaliraj.",
-    "voiceOnALinuxServer": "Glas na Linux serveru se podešava sa njegove stranice."
+    "voiceOnALinuxServer": "Glas na Linux serveru se podešava sa njegove stranice.",
+    "processorTooOldForVoice": "Procesor ovog računara je prestar za glasovne komande: treba im AVX2, koji Intel procesori imaju od 2013, a AMD od 2015.",
+    "voiceProgramMissingApp": "Glasovni program nedostaje u aplikaciji. Možda ga je antivirus uklonio: dozvoli u njemu Loner-Strike-ov folder, pa ponovo instaliraj Loner-Strike."
   },
   "webstatus": {
     "couldntSaveTheDiscordLink": "Čuvanje Discord linka nije uspelo ({{reason}}).",
@@ -3552,7 +3751,11 @@
     "useHttps": "Koristi https:// za {{host}}.",
     "useHttpsSiteOwn": "Koristi https:// za {{host}}. Samo sajt na tvom računaru (localhost) može da koristi http://.",
     "waitForTheServersSetup": "Prvo sačekaj da se podešavanje servera završi.",
-    "websiteDownloadsDiscordServers": "„Sajt, preuzimanja i Discord“ je za servere na Linux mašini."
+    "websiteDownloadsDiscordServers": "„Sajt, preuzimanja i Discord“ je za servere na Linux mašini.",
+    "addressAlreadyUsed": "„{{name}}“ već koristi {{host}}. Izaberi drugu adresu.",
+    "enterNameLikeStatus": "Unesi ime kao status.example.com.",
+    "notADiscordWebhookLink": "To nije link Discord webhooka. U Discordu otvori podešavanja kanala (Edit Channel), pa Integrations, pa Webhooks. Napravi novi webhook i pritisni Copy Webhook URL.",
+    "notASiteAddress": "„{{site}}“ nije adresa sajta. Unesi adresu kao https://example.com."
   },
   "welcome": {
     "enterWebAddressStarts": "Unesi web adresu koja počinje sa https://.",
@@ -3561,5 +3764,36 @@
     "thatWebAddressDoesntLook": "Ta web adresa ne izgleda ispravno.",
     "unknownStyle": "Nepoznat stil.",
     "writePageFirstPick": "Prvo napiši stranicu ili izaberi ugrađenu."
+  },
+  "modetables": {
+    "isntLootTable": "To nije loot tabela.",
+    "isntMode": "To nije mod.",
+    "lootTableNeedsItems": "Loot tabela mora da ima od 1 do 64 predmeta.",
+    "modeHasNoLoot": "Taj mod nema loot tabele.",
+    "tableIsntOneModes": "Ta tabela nije iz ovog moda."
+  },
+  "share": {
+    "card": {
+      "cardCouldntDrawn": "Kartica nije mogla da se nacrta ({{reason}}).",
+      "cardCouldntSavedPicture": "Kartica nije mogla da se sačuva kao slika ({{reason}}).",
+      "cardsSizeOutRange": "Veličina kartice je van dozvoljenog opsega.",
+      "isntPicture": "To nije slika.",
+      "pictureTooBig": "Ta slika je prevelika.",
+      "picturesCardArePng": "Slike na kartici mogu biti samo PNG ili JPEG.",
+      "picturesNameLettersDigits": "Ime slike može da ima samo slova, cifre i _.",
+      "picturesSizeOutRange": "Veličina te slike je van dozvoljenog opsega.",
+      "theresNoCardCalled": "Ne postoji kartica „{{name}}“.",
+      "thosePicturesAreToo": "Te slike su zajedno prevelike."
+    },
+    "native": {
+      "couldntCopyPictureSave": "Kopiranje slike nije uspelo ({{reason}}). Umesto toga je sačuvaj.",
+      "couldntHandPictureWindows": "Predavanje slike Windowsu nije uspelo ({{reason}}).",
+      "couldntReachClipboardSave": "Nema pristupa klipbordu ({{reason}}). Umesto toga sačuvaj sliku.",
+      "lonerStrikeWindowIsnt": "Prozor Loner-Strike-a nije otvoren.",
+      "shareSheetDidntOpen": "Meni za deljenje se nije otvorio.",
+      "shareWindowDidntOpen": "Prozor „Podeli“ se nije otvorio ({{reason}}).",
+      "shareWindowDidntOpenPlain": "Prozor „Podeli“ se nije otvorio.",
+      "systemHasNoShare": "Ovaj sistem nema meni za deljenje. Umesto toga sačuvaj ili kopiraj sliku."
+    }
   }
 }

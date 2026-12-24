@@ -216,7 +216,9 @@
     "linuxPackUnpack": "Röstpaketet kunde inte packas upp.",
     "linuxServiceStays": "Dess tjänst kunde inte tas bort.",
     "linuxSetUpFailed": "Kunde inte installera botröster på servern ({{reason}}). Försök igen.",
-    "modelStillStopping": "Nedladdningen av röstmodellen håller fortfarande på att stoppas. Försök igen om en minut."
+    "modelStillStopping": "Nedladdningen av röstmodellen håller fortfarande på att stoppas. Försök igen om en minut.",
+    "copyLonerStrikeDoesnt": "Den här kopian av Loner-Strike saknar programmet för liverepliker på Linux-servrar. Det bör lösa sig om du installerar om appen.",
+    "couldntDeleteVoiceModel": "Kunde inte ta bort röstmodellen ({{reason}})."
   },
   "browser": {
     "couldntReachLonerStrike": "Kunde inte nå Loner-Strikes serverlista.",
@@ -483,7 +485,11 @@
     "vacationAhead": "En semester meddelas minst två dagar i förväg.",
     "vacationLonger": "Det är mer än de {{max}} semesterdagarna per säsong (kvar: {{left}}).",
     "wantsAwp": "{{name}} går bara med som AWPer, och du har redan en.",
-    "whoSitsOut": "Välj vem som sitter över den här kvällen."
+    "whoSitsOut": "Välj vem som sitter över den här kvällen.",
+    "statsExport": {
+      "couldntFindFreeFolder": "Kunde inte hitta något ledigt mappnamn där.",
+      "couldntSaveAboutFile": "Kunde inte spara informationsfilen: {{reason}}"
+    }
   },
   "chatwords": {
     "couldntSave": "Kunde inte spara chattkommandona ({{reason}}).",
@@ -697,7 +703,9 @@
     "serverIsntMore": "Den servern finns inte längre.",
     "thatDidntFinish": "Det blev inte klart.",
     "theCheckDidntFinish": "Kontrollen blev inte klar.",
-    "thisServerRunsAHam": "Den här servern kör en Ham Sandwich-modul som inte är Loner-Strikes fixade version. Den officiella modulen använder frigjort minne när banan byts, och servrar kraschar av det."
+    "thisServerRunsAHam": "Den här servern kör en Ham Sandwich-modul som inte är Loner-Strikes fixade version. Den officiella modulen använder frigjort minne när banan byts, och servrar kraschar av det.",
+    "linkDiscordStatusChannelFirst": "Koppla först serverns Discord-statuskanal (”Webbplats, nedladdningar & Discord”) och slå sedan på det här.",
+    "pasteDiscordWebhookFirst": "Klistra först in Discord-kanalens webhook-länk och slå sedan på det här."
   },
   "creatures": {
     "check": {
@@ -1261,7 +1269,8 @@
     "stoppedBotsLearnedMaps_other": "Stoppat. Bottarna lärde sig {{learned}} av {{count}} banor.",
     "theHiddenServerDidntStart": "Den dolda servern startade inte ({{reason}}).",
     "theHiddenServersStartFile": "Den dolda serverns startfil kunde inte skrivas ({{reason}}).",
-    "valvesServerForCameWithout": "Valves server för {{game}} kom utan bottar och ditt spel har inga att låna ut. Öppna ”Moddar” och klicka på ”Reparera”, och försök sedan igen."
+    "valvesServerForCameWithout": "Valves server för {{game}} kom utan bottar och ditt spel har inga att låna ut. Öppna ”Moddar” och klicka på ”Reparera”, och försök sedan igen.",
+    "lonerStrikeIsntSet": "Loner-Strike är inte installerat i det här spelet"
   },
   "notify": {
     "badKind": "Det är ingen av aviseringarna från Career.",
@@ -1516,7 +1525,9 @@
     "serverIsntSetUp": "Den servern är inte konfigurerad.",
     "serversConsolePasswordIsnt": "Serverns konsollösenord finns inte än. Starta servern en gång.",
     "sharedControlServerMade": "Delad kontroll på servern skapade en inbjudan som inte fungerar. Försök igen.",
-    "startServerFirstList": "Starta servern först: listtjänsten kontrollerar att den är din genom att fråga den."
+    "startServerFirstList": "Starta servern först: listtjänsten kontrollerar att den är din genom att fråga den.",
+    "claimEnded": "Anspråket på den här servern har upphört (det släpptes, eller så gjordes nytt anspråk). Gör anspråk på den igen för att använda communityroller.",
+    "listServiceSaidNo": "Listtjänsten sa nej (status {{status}})."
   },
   "safety": {
     "couldntKeepCopy": "Kunde inte behålla en kopia ({{reason}}).",
@@ -1738,7 +1749,8 @@
     "verifyPutsBack_one": "Steams ”Verifiera spelfilernas integritet” lägger tillbaka {{count}} av de egna filerna i {{game}}.",
     "verifyPutsBack_other": "Steams ”Verifiera spelfilernas integritet” lägger tillbaka {{count}} av de egna filerna i {{game}}.",
     "botFilesBack": "{{game}} har Loner-Strikes botfiler igen. De andra är säkerhetskopierade: tar du bort Loner-Strike kommer de tillbaka.",
-    "botFilesNotSetUp": "Loner-Strike är inte installerat i det här spelet än."
+    "botFilesNotSetUp": "Loner-Strike är inte installerat i det här spelet än.",
+    "couldntReadLonerStrikes": "Kunde inte läsa Loner-Strikes plugin-includes ({{reason}})."
   },
   "setupApi": {
     "couldntLookForTheGame": "Kunde inte leta efter spelet.",
@@ -1755,7 +1767,20 @@
   },
   "sharing": {
     "setUpPlayitGg": "Konfigurera playit.gg först.",
-    "theSetupLinkExpiredStart": "Konfigurationslänken har gått ut. Börja om."
+    "theSetupLinkExpiredStart": "Konfigurationslänken har gått ut. Börja om.",
+    "couldntReachPlayit": "Kunde inte nå playit.gg. Kontrollera din internetanslutning.",
+    "playitAgentNotFound": "playit.gg känner inte igen den här datorn längre. Koppla från och konfigurera det igen.",
+    "playitAgentTooOld": "playit.gg säger att den här kopian av playit är för gammal. Uppdatera Loner-Strike för att uppdatera den.",
+    "playitCodeExpired": "Konfigurationslänken har gått ut. Börja om.",
+    "playitComputerOff": "Den här datorn är avstängd på playit.gg. Slå på den igen där.",
+    "playitPickingAddress": "playit.gg väljer fortfarande en adress. Det kan ta en minut.",
+    "playitSaid": "playit.gg sa: {{reason}}",
+    "playitSaysRestart": "playit.gg säger: {{reason}}. Sluta dela och börja igen.",
+    "playitTooManyComputers": "Ditt playit.gg-konto har för många anslutna datorer. Ta bort en gammal på playit.gg.",
+    "playitTunnelOff": "Delning för det här spelet är avstängd på playit.gg. Slå på den igen där.",
+    "playitUserRejected": "Konfigurationen avbröts på playit.gg.",
+    "playitVerifyEmail": "Verifiera din e-post på playit.gg (kolla inkorgen) och tryck sedan på ”Börja dela” igen.",
+    "playitWantsPremium": "playit.gg kräver ett betalt Premium-konto för det här. Använd Direkt eller ett virtuellt LAN i stället."
   },
   "smartchat": {
     "anotherDownloadIsStillGoing": "En annan nedladdning pågår fortfarande. Försök igen när den är klar.",
@@ -1801,7 +1826,8 @@
     },
     "smarterChatDoesntRun": "AI-samtal körs inte på den här typen av dator än.",
     "tooSlowSoAWritten": "För långsamt, så en färdigskriven replik skulle användas.",
-    "typeSomethingFirst": "Skriv något först."
+    "typeSomethingFirst": "Skriv något först.",
+    "notInTheLinuxAppYet": "AI-samtal finns inte i Linux-appen än: programmet som kör modellen har ingen Linux-version här ännu."
   },
   "sounds": {
     "alreadyTrackName": "Det finns redan ett spår med det namnet där.",
@@ -2386,7 +2412,9 @@
       "noRoom": "Det finns inte plats för klippets bilder på spelets enhet (det behöver ungefär {{gb}} GB ledigt en stund).",
       "nothingRecorded": "Spelet stängdes utan att spela in klippet. Titta på demon en gång för att se att den spelas upp och försök igen.",
       "oneAtATime": "Ett klipp skapas redan. Vänta på det, eller stoppa det.",
-      "tookTooLong": "Spelet tog för lång tid på sig att spela upp demon, så det stängdes."
+      "tookTooLong": "Spelet tog för lång tid på sig att spela upp demon, så det stängdes.",
+      "demoDamagedClipCant": "Den här demon är skadad, så det går inte att göra ett klipp av den.",
+      "lonerStrikeHitInternal": "Loner-Strike stötte på ett internt fel när klippet skulle göras."
     },
     "community": {
       "atMostScreenshots": "Högst {{max}} skärmbilder.",
@@ -2450,7 +2478,17 @@
       "theGraphHasProblemsFix": "Grafen har problem. Åtgärda dem i Spellägesstudion först.",
       "thePackageHasTheSame": "Paketet innehåller samma fil mer än en gång ({{clashed}}). Be skaparen att paketera det igen.",
       "thePackageWouldBeOver": "Paketet skulle bli större än 1 GB.",
-      "thisMapWasSharedWithout": "Den här banan delades utan sin redigerbara källa, så den kan inte remixas."
+      "thisMapWasSharedWithout": "Den här banan delades utan sin redigerbara källa, så den kan inte remixas.",
+      "couldntGetClassAsks": "Kunde inte hämta klassen {{name}} från Community. Den frågar först: {{question}} Öppna {{item}} i Community för att installera den.",
+      "couldntGetClassCommunity": "Kunde inte hämta klassen {{name}} från Community ({{reason}}).",
+      "couldntGetClassPlain": "Kunde inte hämta klassen {{name}} från Community.",
+      "couldntGetCreatureAsks": "Kunde inte hämta varelsen {{name}} från Community. Den frågar först: {{question}} Öppna {{item}} i Community för att installera den.",
+      "couldntGetCreatureCommunity": "Kunde inte hämta varelsen {{name}} från Community ({{reason}}).",
+      "couldntGetCreaturePlain": "Kunde inte hämta varelsen {{name}} från Community.",
+      "couldntGetWeaponAsks": "Kunde inte hämta vapnet {{name}} från Community. Det frågar först: {{question}} Öppna {{item}} i Community för att installera det.",
+      "couldntGetWeaponCommunity": "Kunde inte hämta vapnet {{name}} från Community ({{reason}}).",
+      "couldntGetWeaponPlain": "Kunde inte hämta vapnet {{name}} från Community.",
+      "customWeaponsNeedEach": "Dess egna vapen är beroende av varandra i en cirkel, så de installerades inte."
     },
     "communitylib": {
       "couldntCopyToTheServer": "Kunde inte kopiera {{name}} till servern ({{reason}}).",
@@ -2484,7 +2522,11 @@
       "theresNoEarlierVersion": "Det finns ingen tidigare version sparad.",
       "theresNoGameModeStudio": "Den innehåller ingen graf från Spellägesstudion.",
       "theresNoNewerVersion": "Det finns ingen nyare version listad.",
-      "thisServerHasNoGame": "Den här servern har ingen lägesmeny än. Konfigurera den (”Moddar”) först."
+      "thisServerHasNoGame": "Den här servern har ingen lägesmeny än. Konfigurera den (”Moddar”) först.",
+      "newVersionDropsUsedMany": "Den nya versionen har inte längre med {{names}}, som {{users}} fortfarande använder; du har kvar den du hade.",
+      "newVersionDropsUsedOne": "Den nya versionen har inte längre med {{names}}, som {{users}} fortfarande använder; du har kvar den du hade.",
+      "notRemovedStillSpawnMany": "Inte borttaget: {{names}} spawnar fortfarande dess varelser. Ta bort eller ändra dem först.",
+      "notRemovedStillSpawnsOne": "Inte borttaget: {{names}} spawnar fortfarande dess varelser. Ta bort eller ändra det först."
     },
     "compile": {
       "addCordonBoxFirst": "Lägg till en cordon-låda först.",
@@ -2987,7 +3029,10 @@
       "theMapCouldntBeCopied": "Banan kunde inte kopieras ({{reason}}).",
       "theresNoSimulationRunning": "Ingen simulering körs.",
       "yourNightBusyGame": "Counter-Strike är öppet. Stäng det och tryck sedan på ”Låt bottarna spela”.",
-      "yourNightBusyServer": "Din server ”{{name}}” körs. Stoppa den och tryck sedan på ”Låt bottarna spela”."
+      "yourNightBusyServer": "Din server ”{{name}}” körs. Stoppa den och tryck sedan på ”Låt bottarna spela”.",
+      "mapHasNoPlan": "Den här banan har ingen {{side}}-plan som heter \"{{name}}\". Spara den i ”Taktik” först.",
+      "pickLeastOneStock": "Välj minst ett standardvapen att testa det mot.",
+      "pickOneGamesCustom": "Välj ett av spelets egna vapen att testa."
     },
     "hints": {
       "couldntMakeTheMapsFolder": "Kunde inte skapa mappen maps ({{reason}}).",
@@ -3068,7 +3113,16 @@
       "saved": "Sparat som {{file}}.",
       "thatFileHasNoKinds": "Den filen innehåller inga typer av folk (en sektion [archetypes]). Är det en people.ini?",
       "theresNoEarlierPeopleIni": "Det finns ingen tidigare people.ini sparad.",
-      "thisServerIsOnAnother": "Den här servern ligger på en annan dator: redigera dess botfolk där."
+      "thisServerIsOnAnother": "Den här servern ligger på en annan dator: redigera dess botfolk där.",
+      "botsDontType": "Bottar skriver inte på \"{{lang}}\".",
+      "notSaved": "Inte sparat: {{text}}",
+      "notSavedIsntHobby": "Inte sparat: \"{{id}}\" är inget hobby-id.",
+      "notSavedWhatBots": "Inte sparat: vad bottarna kallar {{name}} på {{lang}} (\"{{word}}\"): {{text}}.",
+      "played": {
+        "theresRoomNamedBots": "Det finns plats för {{max}} namngivna bottar och det är fullt: ta bort en först."
+      },
+      "thatsOverMbNot": "Det är över 1 MB: ingen botprofil.",
+      "theresRoomNamedBots": "Det finns plats för {{max}} namngivna bottar och det är fullt: ta in färre, eller ta bort några först."
     },
     "playercfg": {
       "couldntKeepCopyOld": "Kunde inte behålla en kopia av din gamla {{file}}: {{reason}}",
@@ -3427,7 +3481,150 @@
         "cantRename": "Kunde inte ge {{path}} ett eget namn ({{reason}})."
       },
       "shownBytes": "Det är för långt för spelet. Det finns plats för {{max}} vanliga bokstäver (A till Z), eller ungefär {{half}} med accenter eller på kyrilliska eller grekiska, eller {{third}} på kinesiska, japanska eller koreanska.",
-      "shownUndrawn": "Spelet kan inte rita några av de här bokstäverna: spelarna ser rutor, eller bokstäverna i fel ordning. Engelska bokstäver, bokstäver med accenter samt grekiska, kyrilliska, kinesiska, japanska och koreanska tecken fungerar."
+      "shownUndrawn": "Spelet kan inte rita några av de här bokstäverna: spelarna ser rutor, eller bokstäverna i fel ordning. Engelska bokstäver, bokstäver med accenter samt grekiska, kyrilliska, kinesiska, japanska och koreanska tecken fungerar.",
+      "couldntRemove": "Kunde inte ta bort {{path}}: {{reason}}",
+      "fileTooBigSettings": "Den filen är för stor för att vara en inställningsfil."
+    },
+    "botTest": {
+      "addSpawnPointsFirst": "Lägg till spawnpunkter först: bottarna behöver någonstans att starta (en terroristspawn, info_player_deathmatch, och en CT-spawn, info_player_start).",
+      "botsArentTryingMap": "Bottarna provar inte banan just nu.",
+      "compileDidntFinish": "Kompileringen blev inte klar.",
+      "compilerWasStartedSomething": "Kompilatorn startades av något annat.",
+      "couldntKeepResult": "Kunde inte behålla resultatet ({{reason}}).",
+      "isntGameModesId": "Det är inget id för ett spelläge (bokstäver, siffror, _ och -, högst 32).",
+      "lonerStrikeHitInternal": "Loner-Strike stötte på ett internt fel medan bottarna provade banan. Försök igen, och kopiera diagnostiken från ”Inställningar” om det fortsätter hända.",
+      "mapCantKeepResult": "Den banan kan inte behålla något resultat.",
+      "mapSimulatorWasStarted": "Bansimulatorn startades av något annat.",
+      "setupStartedSomethingElse": "Installationen startade något annat medan bottarna lärde sig banan.",
+      "simulationMadeNoReport": "Simuleringen gav ingen rapport.",
+      "simulationsReportCouldntRead": "Simuleringens rapport kunde inte läsas.",
+      "teachingBotsDidntStart": "Inlärningen för bottarna startade inte.",
+      "tookTooLongWas": "Det tog för lång tid, så det stoppades.",
+      "tryingMapBotsCompiles": "För att prova banan med bottar kompileras den först, och kompileringen kräver SDHLT, en gratis GoldSrc-bankompilator. Ladda ner den i panelen ”Kompilera” först."
+    },
+    "botchat": {
+      "botsDontType": "Bottar skriver inte på \"{{lang}}\".",
+      "couldntPutBack": "Kunde inte återställa {{file}}: {{reason}}",
+      "serverAnotherComputerEdit": "Den här servern finns på en annan dator: redigera dess botchatt där.",
+      "theresNoEarlierCopy": "Det finns ingen tidigare kopia av dina {{lang}}-rader sparad."
+    },
+    "drillShare": {
+      "downloadHasNoDrill": "Nedladdningen innehåller ingen övning.",
+      "downloadsDrillDoesntCheck": "Övningen i nedladdningen klarade inte kontrollen ({{reason}}), så den lades inte till.",
+      "downloadsFileIsntLoner": "Filen i nedladdningen är ingen Loner-Strike-övning, så den lades inte till.",
+      "drillDownloadIsntOne": "Övningen i nedladdningen är inte den som dess Community-sida anger (en annan bana eller sort), så den lades inte till.",
+      "drillFileHasSomething": "Övningsfilen innehåller något som en övning inte har ({{part}}\"{{key}}\"), så den lades inte till.",
+      "drillFileTooBig": "Övningsfilen är för stor för att vara en övning, så den lades inte till.",
+      "drillHasMoreThan": "Övningen har fler än {{max}} punkter, så den lades inte till.",
+      "drillTooBigShare": "Övningen är för stor för att delas.",
+      "drillsDownloadHasFile": "Övningens nedladdning innehåller en fil som en övning inte har (\"{{name}}\"), så den lades inte till."
+    },
+    "modelists": {
+      "couldntRead": "Kunde inte läsa {{path}}."
+    },
+    "playerSkins": {
+      "clanTagModelIsnt": "Den klantaggen eller modellen går inte att använda.",
+      "couldntFindPlaceModel": "Kunde inte hitta det stället på modellen.",
+      "couldntSaveSkin": "Kunde inte spara skinet.",
+      "couldntWrite": "Kunde inte skriva {{path}}: {{reason}}",
+      "isntStockPlayerModel": "Det är ingen standardspelarmodell.",
+      "isntWeaponPlayerModel": "Det är ingen vapen- eller spelarmodell som Skinstudion känner till.",
+      "logoDidntLandModel": "Loggan hamnade inte på modellen.",
+      "logoEmpty": "Den loggan är tom.",
+      "logoIsntReadablePng": "Den loggan är ingen läsbar PNG.",
+      "noneThosePlacesModel": "Inget av de ställena finns på den modellen.",
+      "playerModelIsntYour": "Den spelarmodellen finns inte i ditt spel.",
+      "skinIsntPlayerSkin": "Det skinet är inget spelarskin.",
+      "skinsModelIsntYour": "Det skinets modell finns inte i ditt spel.",
+      "stickersDontGoHands": "Klistermärken går inte att sätta på händerna.",
+      "vipsSkinCantWorn": "VIP:ns skin kan inte bäras av ett lag.",
+      "weaponIsntYourGame": "Det vapnet finns inte i ditt spel."
+    },
+    "skinParts": {
+      "amount": "Mängden är 0 till 100.",
+      "hueTurnDegrees": "Nyansvridningen är -360 till 360 grader.",
+      "isntColorRrggbb": "Det är ingen färg (#rrggbb).",
+      "isntSomethingSkinStudio": "Det är inget som Skinstudion kan skinna.",
+      "isntYourGame": "Det finns inte i ditt spel.",
+      "nameNewSkin": "Ge det nya skinet ett namn.",
+      "recolorModeTintHue": "Omfärgningsläget är tint, hue eller color.",
+      "sayColorRrggbb": "Ange färgen (#rrggbb).",
+      "sayHowFarTurn": "Ange hur långt nyansen ska vridas (-180 till 180 grader).",
+      "sayWeaponAkDeagle": "Ange vapnet (ak47, deagle, player:gign, hands...) eller skinets id.",
+      "sayWhichPartId": "Ange vilken del (dess id eller namn: grip, barrel, slide...).",
+      "skinDamaged": "Det skinet är skadat.",
+      "skinNot": "Det skinet är för {{skin}}, inte {{weapon}}."
+    },
+    "skinTrim": {
+      "couldntSaveSkin": "Kunde inte spara skinet.",
+      "isntColor": "Det är ingen färg.",
+      "noneWeaponsModelsYour": "Ingen av det vapnets modeller i ditt spel har den kant som Loner-Strike känner till.",
+      "weaponHasNoTrim": "Det vapnet har ingen kant att färga om.",
+      "weaponIsntYourGame": "Det vapnet finns inte i ditt spel."
+    },
+    "skins": {
+      "addYourGamebananaProfile": "Lägg till länken till din GameBanana-profil: Community listar det du delar under ditt GameBanana-konto.",
+      "changedDidntReadBack": "Den ändrade {{path}} gick inte att läsa tillbaka: {{reason}}",
+      "couldntFindPlaceModel": "Kunde inte hitta det stället på den här modellen.",
+      "couldntSaveSkin": "Kunde inte spara skinet: {{reason}}",
+      "downloadHasNoSkin": "Nedladdningen innehåller inget skin.",
+      "giveYourSkinName": "Ge ditt skin ett namn.",
+      "handsGoServerInside": "Händer kommer till en server inuti varje vapens vymodell: skicka ett vapenskin.",
+      "handsSkinCanOnly": "Ett handskin kan bara ändra handtexturer.",
+      "isntLonerStrikeSkin": "Det är ingen Loner-Strike-skinfil (eller så kommer den från en nyare version).",
+      "isntSavedSkin": "Det är inget sparat skin.",
+      "isntWeaponModel": "Det är ingen vapenmodell.",
+      "lonerStrikeHitInternal": "Loner-Strike stötte på ett internt fel i ”Vapenskins”. Försök igen.",
+      "modelCanHaveMost": "En modell kan ha högst {{max}} klistermärken.",
+      "modelIsntGameFolder": "Den modellen finns inte i spelmappen.",
+      "modelKeepsTexturesAnother": "Den modellen har sina texturer i en annan fil.",
+      "nobodyPlaysServerCondition": "Ingen spelar som {{name}} på den servern: det är en Condition Zero-klass, och servern kör Counter-Strike 1.6.",
+      "noneYourGamesView": "Ingen av ditt spels vymodeller har de handtexturerna.",
+      "nothingSkinFitsYour": "Inget av det skinet passar ditt spels modeller. {{details}}",
+      "pictureEmpty": "Den bilden är tom.",
+      "pictureIsntReadable": "Den bilden går inte att läsa.",
+      "pictureIsntReadablePng": "Den bilden är ingen läsbar PNG (högst 1024×1024).",
+      "pictureIsntReadablePngPlain": "Den bilden är ingen läsbar PNG.",
+      "pictureTexture": "Bilden är {{width}}×{{height}}, texturen {{w}}×{{h}}.",
+      "pictureTooBig": "Den bilden är för stor.",
+      "skinDoesntChangeAny": "Det skinet ändrar inte någon textur.",
+      "skinDownloadAnotherWeapon": "Skinet i nedladdningen är för ett annat vapen än dess Community-sida anger, så det lades inte till.",
+      "skinFileDamaged": "Den skinfilen är skadad.",
+      "skinHasModelUnknown": "Det skinet har en modell på ett okänt ställe.",
+      "skinHasNoModels": "Det skinet har inga modeller.",
+      "skinHasTextureImpossible": "Det skinet har en textur med omöjlig storlek.",
+      "skinHasTextureWithout": "Det skinet har en textur utan sin bild.",
+      "skinHasTooMany": "Det skinet har för många texturer.",
+      "skinIsnt": "Det skinet är inte på.",
+      "skinNamesFileIsnt": "Det skinet pekar ut en fil som inte är en vapenmodell.",
+      "skinTooBigShare": "Skinet är för stort för att delas.",
+      "skinWeaponLonerStrike": "Det skinet är för ett vapen som Loner-Strike inte känner till.",
+      "skinsDownloadHasFile": "Skinets nedladdning innehåller en fil som ett skin inte har (\"{{name}}\"), så det lades inte till.",
+      "skinsWeaponIsntYour": "Det skinets vapen finns inte i ditt spel (ett vapen från Vapenstudion som har tagits bort?).",
+      "stickersLandMoreTexture": "Klistermärkena hamnar på mer textur än Skinstudion bakar på en gång (den här modellens texturer är ovanligt stora).",
+      "vipsModelCantGo": "VIP:ns modell kan inte skickas till en server på egen hand.",
+      "weaponStudioWeaponsSkin": "Skinet för ett vapen från Vapenstudion skickas till en server tillsammans med vapnet (”Skicka mina vapen till…” i Vapenstudion)."
+    },
+    "standalone": {
+      "couldntCopyAmxx": "Kunde inte kopiera {{plugin}}.amxx ({{reason}}).",
+      "couldntMakeExportsFolder": "Kunde inte skapa exportmappen ({{reason}}).",
+      "couldntMakeExportsWork": "Kunde inte skapa exportens arbetsmapp ({{reason}}).",
+      "couldntSaveExport": "Kunde inte spara exporten ({{reason}})."
+    },
+    "weaponSend": {
+      "cantNamedWeaponsIni": "Det kan inte användas som namn i weapons.ini.",
+      "couldntSaveWeaponsIni": "Kunde inte spara weapons.ini ({{reason}})."
+    },
+    "weaponShare": {
+      "addYourGamebananaProfile": "Lägg till länken till din GameBanana-profil: delade vapen namnges efter ditt GameBanana-konto.",
+      "downloadHasNoWeapon": "Den här nedladdningen innehåller inget vapen (weapons/weapons.ini).",
+      "packageCantNamedWeapons": "Det paketet kan inte användas som namn i weapons.ini.",
+      "theresNoWeaponCalled": "Det finns inget vapen som heter {{name}} bland dina vapen. Spara det i Vapenstudion först.",
+      "usesMoreThanYour": "Det använder fler än {{max}} av dina egna vapen: dela färre åt gången.",
+      "weaponNeedsMoreThan": "Det vapnet behöver fler än 8 andra: dela färre åt gången.",
+      "weaponsArentNamedWho": "Vapnen är inte namngivna efter den som delade dem: det installerades inte.",
+      "weaponsDownloadCantRead": "Vapnen i den här nedladdningen går inte att läsa (weapons/weapons.ini).",
+      "weaponsFilesAreToo": "Vapnets filer är för stora för att delas (högst 64 MB)."
     }
   },
   "tray": {
@@ -3458,7 +3655,9 @@
     "turnOffFailed": "Kunde inte stänga av röst på servern ({{reason}}). Försök igen; om det fortsätter att misslyckas, kolla serverns panel ”Säkerhet och hälsa”.",
     "unknownLanguage": "Röstkommandona kan inte det språket.",
     "voiceDidntStartTryTurning": "Rösten startade inte ({{reason}}). Prova att stänga av och slå på den igen, eller ta bort och installera den på nytt.",
-    "voiceOnALinuxServer": "Röst på en Linux-server konfigureras från dess sida."
+    "voiceOnALinuxServer": "Röst på en Linux-server konfigureras från dess sida.",
+    "processorTooOldForVoice": "Den här datorns processor är för gammal för röstkommandon: de kräver AVX2, som Intel-processorer har sedan 2013 och AMD sedan 2015.",
+    "voiceProgramMissingApp": "Röstprogrammet saknas i appen. Ett antivirusprogram kan ha tagit bort det: tillåt Loner-Strikes mapp i det och installera sedan om Loner-Strike."
   },
   "webstatus": {
     "couldntSaveTheDiscordLink": "Kunde inte spara Discord-länken ({{reason}}).",
@@ -3481,7 +3680,11 @@
     "useHttps": "Använd https:// för {{host}}.",
     "useHttpsSiteOwn": "Använd https:// för {{host}}. Bara en webbplats på din egen dator (localhost) kan använda http://.",
     "waitForTheServersSetup": "Vänta tills serverns konfiguration är klar först.",
-    "websiteDownloadsDiscordServers": "”Webbplats, nedladdningar & Discord” är till för servrar på en Linux-maskin."
+    "websiteDownloadsDiscordServers": "”Webbplats, nedladdningar & Discord” är till för servrar på en Linux-maskin.",
+    "addressAlreadyUsed": "\"{{name}}\" använder redan {{host}}. Välj en annan adress.",
+    "enterNameLikeStatus": "Ange ett namn som status.example.com.",
+    "notADiscordWebhookLink": "Det är ingen Discord-webhook-länk. Öppna kanalens inställningar i Discord (Redigera kanal), sedan Integrationer och sedan Webhooks. Skapa en ny webhook och tryck på Kopiera webhook-URL.",
+    "notASiteAddress": "\"{{site}}\" är ingen webbadress. Ange en som https://example.com."
   },
   "welcome": {
     "enterWebAddressStarts": "Ange en webbadress som börjar med https://.",
@@ -3490,5 +3693,36 @@
     "thatWebAddressDoesntLook": "Den webbadressen ser inte rätt ut.",
     "unknownStyle": "Okänd stil.",
     "writePageFirstPick": "Skriv sidan först, eller välj den inbyggda."
+  },
+  "modetables": {
+    "isntLootTable": "Det är ingen loot-tabell.",
+    "isntMode": "Det är inget läge.",
+    "lootTableNeedsItems": "En loot-tabell behöver 1 till 64 föremål.",
+    "modeHasNoLoot": "Det läget har inga loot-tabeller.",
+    "tableIsntOneModes": "Den tabellen hör inte till det här läget."
+  },
+  "share": {
+    "card": {
+      "cardCouldntDrawn": "Kortet kunde inte ritas ({{reason}}).",
+      "cardCouldntSavedPicture": "Kortet kunde inte sparas som bild ({{reason}}).",
+      "cardsSizeOutRange": "Kortets storlek är utanför det tillåtna.",
+      "isntPicture": "Det är ingen bild.",
+      "pictureTooBig": "Den bilden är för stor.",
+      "picturesCardArePng": "Bilder på ett kort är PNG eller JPEG.",
+      "picturesNameLettersDigits": "En bilds namn får bara innehålla bokstäver, siffror och _.",
+      "picturesSizeOutRange": "Den bildens storlek är utanför det tillåtna.",
+      "theresNoCardCalled": "Det finns inget kort som heter \"{{name}}\".",
+      "thosePicturesAreToo": "De bilderna är för stora tillsammans."
+    },
+    "native": {
+      "couldntCopyPictureSave": "Kunde inte kopiera bilden ({{reason}}). Spara den i stället.",
+      "couldntHandPictureWindows": "Kunde inte lämna över bilden till Windows ({{reason}}).",
+      "couldntReachClipboardSave": "Kunde inte nå urklippet ({{reason}}). Spara bilden i stället.",
+      "lonerStrikeWindowIsnt": "Loner-Strike-fönstret är inte öppet.",
+      "shareSheetDidntOpen": "Delningsmenyn öppnades inte.",
+      "shareWindowDidntOpen": "Dela-fönstret öppnades inte ({{reason}}).",
+      "shareWindowDidntOpenPlain": "Dela-fönstret öppnades inte.",
+      "systemHasNoShare": "Det här systemet har ingen delningsmeny. Spara eller kopiera bilden i stället."
+    }
   }
 }

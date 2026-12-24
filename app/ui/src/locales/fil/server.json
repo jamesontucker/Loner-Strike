@@ -216,7 +216,9 @@
     "linuxPackUnpack": "Hindi ma-unpack ang voice pack.",
     "linuxServiceStays": "Hindi maalis ang service nito.",
     "linuxSetUpFailed": "Hindi ma-set up ang boses ng bot sa server ({{reason}}). Subukan ulit.",
-    "modelStillStopping": "Humihinto pa ang download ng voice model. Subukan ulit pagkalipas ng isang minuto."
+    "modelStillStopping": "Humihinto pa ang download ng voice model. Subukan ulit pagkalipas ng isang minuto.",
+    "copyLonerStrikeDoesnt": "Walang kasamang program para sa mga live na linya sa Linux server ang kopyang ito ng Loner-Strike. Maaayos ito kapag ni-reinstall ang app.",
+    "couldntDeleteVoiceModel": "Hindi ma-delete ang voice model ({{reason}})."
   },
   "browser": {
     "couldntReachLonerStrike": "Hindi maabot ang listahan ng server ng Loner-Strike.",
@@ -483,7 +485,11 @@
     "vacationAhead": "Inaanunsyo ang bakasyon nang hindi bababa sa dalawang araw bago nito.",
     "vacationLonger": "Lampas iyan sa {{max}} araw na bakasyon bawat season (natitira: {{left}}).",
     "wantsAwp": "Sasali lang si {{name}} bilang AWPer, at may AWPer ka na.",
-    "whoSitsOut": "Pumili kung sino ang hindi maglalaro ngayong gabi."
+    "whoSitsOut": "Pumili kung sino ang hindi maglalaro ngayong gabi.",
+    "statsExport": {
+      "couldntFindFreeFolder": "Walang mahanap na bakanteng pangalan ng folder doon.",
+      "couldntSaveAboutFile": "Hindi ma-save ang about file: {{reason}}"
+    }
   },
   "chatwords": {
     "couldntSave": "Hindi ma-save ang mga chat command ({{reason}}).",
@@ -697,7 +703,9 @@
     "serverIsntMore": "Wala na doon ang server na iyan.",
     "thatDidntFinish": "Hindi natapos iyan.",
     "theCheckDidntFinish": "Hindi natapos ang pag-check.",
-    "thisServerRunsAHam": "May Ham Sandwich module ang server na ito na hindi ang inayos na bersyon ng Loner-Strike. Gumagamit ang official module ng na-free na memory kapag nagpalit ng map, at nagka-crash ang mga server dahil dito."
+    "thisServerRunsAHam": "May Ham Sandwich module ang server na ito na hindi ang inayos na bersyon ng Loner-Strike. Gumagamit ang official module ng na-free na memory kapag nagpalit ng map, at nagka-crash ang mga server dahil dito.",
+    "linkDiscordStatusChannelFirst": "I-link muna ang Discord status channel ng server (Website, downloads at Discord), tapos i-on ito.",
+    "pasteDiscordWebhookFirst": "I-paste muna ang webhook link ng Discord channel, tapos i-on ito."
   },
   "creatures": {
     "check": {
@@ -1261,7 +1269,8 @@
     "stoppedBotsLearnedMaps_other": "Huminto. Natutunan ng mga bot ang {{learned}} sa {{count}} map.",
     "theHiddenServerDidntStart": "Hindi nagsimula ang nakatagong server ({{reason}}).",
     "theHiddenServersStartFile": "Hindi ma-write ang start file ng nakatagong server ({{reason}}).",
-    "valvesServerForCameWithout": "Walang kasamang bot ang server ng Valve para sa {{game}} at walang maipapahiram ang game mo. Buksan ang Mods at i-click ang “Ayusin”, tapos subukan ulit."
+    "valvesServerForCameWithout": "Walang kasamang bot ang server ng Valve para sa {{game}} at walang maipapahiram ang game mo. Buksan ang Mods at i-click ang “Ayusin”, tapos subukan ulit.",
+    "lonerStrikeIsntSet": "Hindi pa naka-set up ang Loner-Strike sa game na ito"
   },
   "notify": {
     "badKind": "Hindi iyan isa sa mga notification ng Career.",
@@ -1516,7 +1525,9 @@
     "serverIsntSetUp": "Hindi naka-set up ang server na iyan.",
     "serversConsolePasswordIsnt": "Wala pa ang password ng console ng server. Simulan muna ang server nang isang beses.",
     "sharedControlServerMade": "Gumawa ang shared control sa server ng imbitasyong hindi gumagana. Subukan ulit.",
-    "startServerFirstList": "Simulan muna ang server: tinatanong ito ng list service para matiyak na sa iyo ito."
+    "startServerFirstList": "Simulan muna ang server: tinatanong ito ng list service para matiyak na sa iyo ito.",
+    "claimEnded": "Tapos na ang claim sa server na ito (na-unclaim ito, o na-claim ulit). I-claim ulit ito para magamit ang community roles.",
+    "listServiceSaidNo": "Tumanggi ang list service (status {{status}})."
   },
   "safety": {
     "couldntKeepCopy": "Hindi maitabi ang kopya ({{reason}}).",
@@ -1738,7 +1749,8 @@
     "verifyPutsBack_one": "Ibabalik ng “Verify integrity of game files” ng Steam ang {{count}} sa sariling file ng {{game}}.",
     "verifyPutsBack_other": "Ibabalik ng “Verify integrity of game files” ng Steam ang {{count}} sa sariling file ng {{game}}.",
     "botFilesBack": "Bumalik sa {{game}} ang mga bot file ng Loner-Strike. Naka-backup ang mga dati: ibabalik ang mga ito kapag tinanggal ang Loner-Strike.",
-    "botFilesNotSetUp": "Hindi pa naka-set up ang Loner-Strike sa game na ito."
+    "botFilesNotSetUp": "Hindi pa naka-set up ang Loner-Strike sa game na ito.",
+    "couldntReadLonerStrikes": "Hindi mabasa ang mga plugin include ng Loner-Strike ({{reason}})."
   },
   "setupApi": {
     "couldntLookForTheGame": "Hindi mahanap ang game.",
@@ -1755,7 +1767,20 @@
   },
   "sharing": {
     "setUpPlayitGg": "I-set up muna ang playit.gg.",
-    "theSetupLinkExpiredStart": "Nag-expire na ang setup link. Magsimula ulit."
+    "theSetupLinkExpiredStart": "Nag-expire na ang setup link. Magsimula ulit.",
+    "couldntReachPlayit": "Hindi maabot ang playit.gg. Tingnan ang internet connection mo.",
+    "playitAgentNotFound": "Hindi na kilala ng playit.gg ang computer na ito. Mag-disconnect at i-set up ulit.",
+    "playitAgentTooOld": "Sabi ng playit.gg, masyadong luma ang kopyang ito ng playit. I-update ang Loner-Strike para ma-update ito.",
+    "playitCodeExpired": "Nag-expire na ang setup link. Magsimula ulit.",
+    "playitComputerOff": "Naka-off ang computer na ito sa playit.gg. I-on ulit ito roon.",
+    "playitPickingAddress": "Pumipili pa ang playit.gg ng address. Pwedeng umabot ito ng isang minuto.",
+    "playitSaid": "Sabi ng playit.gg: {{reason}}",
+    "playitSaysRestart": "Sabi ng playit.gg: {{reason}}. Ihinto ang sharing at simulan ulit.",
+    "playitTooManyComputers": "Masyadong maraming computer ang naka-connect sa playit.gg account mo. Mag-alis ng isang luma sa playit.gg.",
+    "playitTunnelOff": "Naka-off sa playit.gg ang sharing para sa game na ito. I-on ulit ito roon.",
+    "playitUserRejected": "Kinansela ang setup sa playit.gg.",
+    "playitVerifyEmail": "I-verify ang email mo sa playit.gg (tingnan ang inbox mo), tapos pindutin ulit ang “Simulan ang sharing”.",
+    "playitWantsPremium": "Kailangan ng playit.gg ng bayad na Premium account para dito. Gamitin na lang ang “Direkta” o isang virtual LAN."
   },
   "smartchat": {
     "anotherDownloadIsStillGoing": "May iba pang download na tumatakbo. Subukan ulit kapag tapos na ito.",
@@ -1801,7 +1826,8 @@
     },
     "smarterChatDoesntRun": "Hindi pa tumatakbo ang Usapang AI sa ganitong klase ng computer.",
     "tooSlowSoAWritten": "Masyadong mabagal, kaya nakasulat na linya ang gagamitin.",
-    "typeSomethingFirst": "Mag-type muna ng kahit ano."
+    "typeSomethingFirst": "Mag-type muna ng kahit ano.",
+    "notInTheLinuxAppYet": "Wala pa ang Usapang AI sa Linux app: wala pang Linux version dito ang program na nagpapatakbo ng model nito."
   },
   "sounds": {
     "alreadyTrackName": "May track nang ganyan ang pangalan doon.",
@@ -2386,7 +2412,9 @@
       "noRoom": "Walang sapat na espasyo para sa mga larawan ng clip sa drive ng laro (kailangan ng mga {{gb}} GB na libre sa ilang sandali).",
       "nothingRecorded": "Nagsara ang laro nang walang na-record na clip. Panoorin muna ang demo para matiyak na tumutugtog ito, tapos subukan ulit.",
       "oneAtATime": "May ginagawa nang clip. Hintayin itong matapos, o ihinto ito.",
-      "tookTooLong": "Masyadong natagalan ang laro sa pagpapatugtog ng demo, kaya isinara ito."
+      "tookTooLong": "Masyadong natagalan ang laro sa pagpapatugtog ng demo, kaya isinara ito.",
+      "demoDamagedClipCant": "Sira ang demo na ito, kaya hindi makakagawa ng clip mula rito.",
+      "lonerStrikeHitInternal": "Nagka-internal error ang Loner-Strike habang ginagawa ang clip."
     },
     "community": {
       "atMostScreenshots": "Hanggang {{max}} screenshot lang.",
@@ -2450,7 +2478,17 @@
       "theGraphHasProblemsFix": "May problema ang graph. Ayusin muna ang mga ito sa Game Mode Studio.",
       "thePackageHasTheSame": "Higit sa isang beses na nandoon ang parehong file sa package ({{clashed}}). Hilingin sa gumawa na i-package ulit ito.",
       "thePackageWouldBeOver": "Lalampas sa 1 GB ang package.",
-      "thisMapWasSharedWithout": "Ibinahagi ang map na ito nang walang editable source, kaya hindi ito mare-remix."
+      "thisMapWasSharedWithout": "Ibinahagi ang map na ito nang walang editable source, kaya hindi ito mare-remix.",
+      "couldntGetClassAsks": "Hindi makuha ang class na {{name}} mula sa Komunidad. May tanong muna ito: {{question}} Buksan ang {{item}} sa Komunidad para i-install ito.",
+      "couldntGetClassCommunity": "Hindi makuha ang class na {{name}} mula sa Komunidad ({{reason}}).",
+      "couldntGetClassPlain": "Hindi makuha ang class na {{name}} mula sa Komunidad.",
+      "couldntGetCreatureAsks": "Hindi makuha ang creature na {{name}} mula sa Komunidad. May tanong muna ito: {{question}} Buksan ang {{item}} sa Komunidad para i-install ito.",
+      "couldntGetCreatureCommunity": "Hindi makuha ang creature na {{name}} mula sa Komunidad ({{reason}}).",
+      "couldntGetCreaturePlain": "Hindi makuha ang creature na {{name}} mula sa Komunidad.",
+      "couldntGetWeaponAsks": "Hindi makuha ang weapon na {{name}} mula sa Komunidad. May tanong muna ito: {{question}} Buksan ang {{item}} sa Komunidad para i-install ito.",
+      "couldntGetWeaponCommunity": "Hindi makuha ang weapon na {{name}} mula sa Komunidad ({{reason}}).",
+      "couldntGetWeaponPlain": "Hindi makuha ang weapon na {{name}} mula sa Komunidad.",
+      "customWeaponsNeedEach": "Paikot na nagkakailangan ang mga custom weapon nito, kaya hindi na-install ang mga ito."
     },
     "communitylib": {
       "couldntCopyToTheServer": "Hindi makopya ang {{name}} sa server ({{reason}}).",
@@ -2484,7 +2522,11 @@
       "theresNoEarlierVersion": "Walang nakatabing naunang bersyon.",
       "theresNoGameModeStudio": "Walang Game Mode Studio graph dito.",
       "theresNoNewerVersion": "Walang nakalistang mas bagong bersyon.",
-      "thisServerHasNoGame": "Wala pang Menu ng mode ang server na ito. I-set up muna ito (Mods)."
+      "thisServerHasNoGame": "Wala pang Menu ng mode ang server na ito. I-set up muna ito (Mods).",
+      "newVersionDropsUsedMany": "Hindi na kasama sa bagong version ang {{names}}, na ginagamit pa ng {{users}}; nasa iyo pa rin ang dati mong kopya.",
+      "newVersionDropsUsedOne": "Hindi na kasama sa bagong version ang {{names}}, na ginagamit pa ng {{users}}; nasa iyo pa rin ang dati mong kopya.",
+      "notRemovedStillSpawnMany": "Hindi inalis: nag-i-spawn pa ng mga creature nito ang {{names}}. Alisin o baguhin muna ang mga iyon.",
+      "notRemovedStillSpawnsOne": "Hindi inalis: nag-i-spawn pa ng mga creature nito ang {{names}}. Alisin o baguhin muna iyon."
     },
     "compile": {
       "addCordonBoxFirst": "Magdagdag muna ng cordon box.",
@@ -2987,7 +3029,10 @@
       "theMapCouldntBeCopied": "Hindi makopya ang map ({{reason}}).",
       "theresNoSimulationRunning": "Walang tumatakbong simulation.",
       "yourNightBusyGame": "Bukas ang Counter-Strike. Isara ito, tapos pindutin ang “Ipalaro sa mga bot”.",
-      "yourNightBusyServer": "Tumatakbo ang server mo na “{{name}}”. Ihinto ito, tapos pindutin ang “Ipalaro sa mga bot”."
+      "yourNightBusyServer": "Tumatakbo ang server mo na “{{name}}”. Ihinto ito, tapos pindutin ang “Ipalaro sa mga bot”.",
+      "mapHasNoPlan": "Walang {{side}} plan na \"{{name}}\" ang pangalan sa map na ito. I-save muna ito sa Tactics.",
+      "pickLeastOneStock": "Pumili ng kahit isang stock weapon na ikukumpara rito.",
+      "pickOneGamesCustom": "Pumili ng isa sa mga custom weapon ng game na ito para i-test."
     },
     "hints": {
       "couldntMakeTheMapsFolder": "Hindi magawa ang maps folder ({{reason}}).",
@@ -3068,7 +3113,16 @@
       "saved": "Na-save bilang {{file}}.",
       "thatFileHasNoKinds": "Walang klase ng tao ang file na iyan (isang [archetypes] section). people.ini ba ito?",
       "theresNoEarlierPeopleIni": "Walang nakatabing naunang people.ini.",
-      "thisServerIsOnAnother": "Nasa ibang computer ang server na ito: doon i-edit ang mga klase ng tao ng mga bot nito."
+      "thisServerIsOnAnother": "Nasa ibang computer ang server na ito: doon i-edit ang mga klase ng tao ng mga bot nito.",
+      "botsDontType": "Hindi nagta-type ang mga bot sa \"{{lang}}\".",
+      "notSaved": "Hindi na-save: {{text}}",
+      "notSavedIsntHobby": "Hindi na-save: hindi hobby id ang \"{{id}}\".",
+      "notSavedWhatBots": "Hindi na-save: ang tawag ng mga bot sa {{name}} sa {{lang}} (\"{{word}}\"): {{text}}.",
+      "played": {
+        "theresRoomNamedBots": "May puwang para sa {{max}} na bot na may pangalan at puno na ito: mag-alis muna ng isa."
+      },
+      "thatsOverMbNot": "Lampas iyan sa 1 MB: hindi iyan bot profile.",
+      "theresRoomNamedBots": "May puwang para sa {{max}} na bot na may pangalan at puno na ito: magdala ng mas kaunti, o mag-alis muna ng ilan."
     },
     "playercfg": {
       "couldntKeepCopyOld": "Hindi maitabi ang kopya ng luma mong {{file}}: {{reason}}",
@@ -3427,7 +3481,150 @@
         "cantRename": "Hindi mabigyan ng sariling pangalan ang {{path}} ({{reason}})."
       },
       "shownBytes": "Masyadong mahaba iyan para sa game. May lugar ito para sa {{max}} simpleng letra (A hanggang Z), o mga {{half}} kung may accent o nasa Cyrillic o Greek, o {{third}} sa Chinese, Japanese o Korean.",
-      "shownUndrawn": "Hindi kayang iguhit ng game ang ilan sa mga letrang ito: kahon ang makikita ng mga player, o mali ang ayos ng mga letra. Gumagana ang English, may accent, Greek, Cyrillic, Chinese, Japanese at Korean na letra."
+      "shownUndrawn": "Hindi kayang iguhit ng game ang ilan sa mga letrang ito: kahon ang makikita ng mga player, o mali ang ayos ng mga letra. Gumagana ang English, may accent, Greek, Cyrillic, Chinese, Japanese at Korean na letra.",
+      "couldntRemove": "Hindi maalis ang {{path}}: {{reason}}",
+      "fileTooBigSettings": "Masyadong malaki ang file na iyan para maging settings file."
+    },
+    "botTest": {
+      "addSpawnPointsFirst": "Magdagdag muna ng mga spawn point: kailangan ng mga bot ng mapagsisimulan (isang Terrorist spawn, info_player_deathmatch, at isang CT spawn, info_player_start).",
+      "botsArentTryingMap": "Hindi sinusubukan ng mga bot ang map ngayon.",
+      "compileDidntFinish": "Hindi natapos ang compile.",
+      "compilerWasStartedSomething": "Iba ang nagpatakbo ng compiler.",
+      "couldntKeepResult": "Hindi maitabi ang resulta ({{reason}}).",
+      "isntGameModesId": "Hindi iyan id ng game mode (letra, numero, _ at -, hanggang 32).",
+      "lonerStrikeHitInternal": "Nagka-internal error ang Loner-Strike habang sinusubukan ng mga bot ang map. Subukan ulit, at kopyahin ang diagnostics mula sa Settings kung paulit-ulit itong nangyayari.",
+      "mapCantKeepResult": "Hindi makakapagtabi ng resulta ang map na iyan.",
+      "mapSimulatorWasStarted": "Iba ang nagpatakbo ng Map simulator.",
+      "setupStartedSomethingElse": "May ibang sinimulan ang setup habang inaaral ng mga bot ang map.",
+      "simulationMadeNoReport": "Walang nagawang report ang simulation.",
+      "simulationsReportCouldntRead": "Hindi mabasa ang report ng simulation.",
+      "teachingBotsDidntStart": "Hindi nagsimula ang pagtuturo sa mga bot.",
+      "tookTooLongWas": "Masyadong natagalan, kaya inihinto ito.",
+      "tryingMapBotsCompiles": "Kino-compile muna ang map bago ito subukan ng mga bot, at kailangan ng SDHLT sa pag-compile, isang libreng GoldSrc map compiler. I-download muna ito sa Compile panel."
+    },
+    "botchat": {
+      "botsDontType": "Hindi nagta-type ang mga bot sa \"{{lang}}\".",
+      "couldntPutBack": "Hindi maibalik ang {{file}}: {{reason}}",
+      "serverAnotherComputerEdit": "Nasa ibang computer ang server na ito: doon i-edit ang bot chat nito.",
+      "theresNoEarlierCopy": "Walang nakatabing naunang kopya ng mga {{lang}} na linya mo."
+    },
+    "drillShare": {
+      "downloadHasNoDrill": "Walang drill sa download na ito.",
+      "downloadsDrillDoesntCheck": "Hindi pumasa sa check ang drill sa download ({{reason}}), kaya hindi ito idinagdag.",
+      "downloadsFileIsntLoner": "Hindi Loner-Strike drill ang file sa download, kaya hindi ito idinagdag.",
+      "drillDownloadIsntOne": "Hindi tugma ang drill sa download sa sinasabi ng page nito sa Komunidad (ibang map o klase), kaya hindi ito idinagdag.",
+      "drillFileHasSomething": "May laman ang drill file na wala dapat sa drill ({{part}}\"{{key}}\"), kaya hindi ito idinagdag.",
+      "drillFileTooBig": "Masyadong malaki ang drill file para maging drill, kaya hindi ito idinagdag.",
+      "drillHasMoreThan": "Lampas sa {{max}} na pwesto ang drill, kaya hindi ito idinagdag.",
+      "drillTooBigShare": "Masyadong malaki ang drill para i-share.",
+      "drillsDownloadHasFile": "May file sa download ng drill na wala dapat sa drill (\"{{name}}\"), kaya hindi ito idinagdag."
+    },
+    "modelists": {
+      "couldntRead": "Hindi mabasa ang {{path}}."
+    },
+    "playerSkins": {
+      "clanTagModelIsnt": "Hindi magagamit ang clan tag o model na iyan.",
+      "couldntFindPlaceModel": "Hindi mahanap ang lugar na iyan sa model.",
+      "couldntSaveSkin": "Hindi ma-save ang skin.",
+      "couldntWrite": "Hindi ma-write ang {{path}}: {{reason}}",
+      "isntStockPlayerModel": "Hindi iyan stock player model.",
+      "isntWeaponPlayerModel": "Hindi iyan weapon o player model na kilala ng Skin Studio.",
+      "logoDidntLandModel": "Hindi lumapat ang logo sa model.",
+      "logoEmpty": "Walang laman ang logo na iyan.",
+      "logoIsntReadablePng": "Hindi PNG na nababasa ang logo na iyan.",
+      "noneThosePlacesModel": "Wala ni isa sa mga lugar na iyan ang nasa model na iyan.",
+      "playerModelIsntYour": "Wala sa game mo ang player model na iyan.",
+      "skinIsntPlayerSkin": "Hindi player skin ang skin na iyan.",
+      "skinsModelIsntYour": "Wala sa game mo ang model ng skin na iyan.",
+      "stickersDontGoHands": "Hindi pwedeng lagyan ng sticker ang mga kamay.",
+      "vipsSkinCantWorn": "Hindi pwedeng isuot ng isang team ang skin ng VIP.",
+      "weaponIsntYourGame": "Wala sa game mo ang weapon na iyan."
+    },
+    "skinParts": {
+      "amount": "0 hanggang 100 ang amount.",
+      "hueTurnDegrees": "-360 hanggang 360 degrees ang ikot ng hue.",
+      "isntColorRrggbb": "Hindi iyan kulay (#rrggbb).",
+      "isntSomethingSkinStudio": "Hindi iyan kayang i-skin ng Skin Studio.",
+      "isntYourGame": "Wala iyan sa game mo.",
+      "nameNewSkin": "Pangalanan ang bagong skin.",
+      "recolorModeTintHue": "tint, hue o color ang recolor mode.",
+      "sayColorRrggbb": "Sabihin ang kulay (#rrggbb).",
+      "sayHowFarTurn": "Sabihin kung gaano kalayo iikot ang hue (-180 hanggang 180 degrees).",
+      "sayWeaponAkDeagle": "Sabihin ang weapon (ak47, deagle, player:gign, hands...) o ang id ng skin.",
+      "sayWhichPartId": "Sabihin kung aling part (ang id o pangalan nito: grip, barrel, slide...).",
+      "skinDamaged": "Sira ang skin na iyan.",
+      "skinNot": "Para sa {{skin}} ang skin na iyan, hindi para sa {{weapon}}."
+    },
+    "skinTrim": {
+      "couldntSaveSkin": "Hindi ma-save ang skin.",
+      "isntColor": "Hindi iyan kulay.",
+      "noneWeaponsModelsYour": "Wala ni isa sa mga model ng weapon na iyan sa game mo ang may trim na kilala ng Loner-Strike.",
+      "weaponHasNoTrim": "Walang trim na mare-recolor ang weapon na iyan.",
+      "weaponIsntYourGame": "Wala sa game mo ang weapon na iyan."
+    },
+    "skins": {
+      "addYourGamebananaProfile": "Idagdag ang link ng GameBanana profile mo: inililista ng Komunidad ang mga shine-share mo sa ilalim ng GameBanana account mo.",
+      "changedDidntReadBack": "Hindi mabasa ulit ang binagong {{path}}: {{reason}}",
+      "couldntFindPlaceModel": "Hindi mahanap ang lugar na iyan sa model na ito.",
+      "couldntSaveSkin": "Hindi ma-save ang skin: {{reason}}",
+      "downloadHasNoSkin": "Walang skin sa download na ito.",
+      "giveYourSkinName": "Bigyan ng pangalan ang skin mo.",
+      "handsGoServerInside": "Napupunta sa server ang mga kamay sa loob ng view model ng bawat weapon: magpadala ng weapon skin.",
+      "handsSkinCanOnly": "Mga texture ng kamay lang ang kayang baguhin ng hands skin.",
+      "isntLonerStrikeSkin": "Hindi iyan Loner-Strike skin file (o galing ito sa mas bagong version).",
+      "isntSavedSkin": "Hindi iyan naka-save na skin.",
+      "isntWeaponModel": "Hindi iyan weapon model.",
+      "lonerStrikeHitInternal": "Nagka-internal error ang Loner-Strike sa “Mga weapon skin”. Subukan ulit.",
+      "modelCanHaveMost": "Hanggang {{max}} na sticker lang ang pwede sa isang model.",
+      "modelIsntGameFolder": "Wala sa game folder ang model na iyan.",
+      "modelKeepsTexturesAnother": "Nasa ibang file ang mga texture ng model na iyan.",
+      "nobodyPlaysServerCondition": "Walang naglalaro bilang {{name}} sa server na iyan: Condition Zero class ito, at Counter-Strike 1.6 ang tumatakbo sa server.",
+      "noneYourGamesView": "Wala ni isang view model sa game mo ang may mga texture ng kamay na iyan.",
+      "nothingSkinFitsYour": "Walang bahagi ng skin na iyan ang tugma sa mga model ng game mo. {{details}}",
+      "pictureEmpty": "Walang laman ang larawang iyan.",
+      "pictureIsntReadable": "Hindi mabasa ang larawang iyan.",
+      "pictureIsntReadablePng": "Hindi PNG na nababasa ang larawang iyan (hanggang 1024×1024).",
+      "pictureIsntReadablePngPlain": "Hindi PNG na nababasa ang larawang iyan.",
+      "pictureTexture": "{{width}}×{{height}} ang larawan, {{w}}×{{h}} ang texture.",
+      "pictureTooBig": "Masyadong malaki ang larawang iyan.",
+      "skinDoesntChangeAny": "Walang binabagong texture ang skin na iyan.",
+      "skinDownloadAnotherWeapon": "Para sa ibang weapon ang skin sa download kaysa sa sinasabi ng page nito sa Komunidad, kaya hindi ito idinagdag.",
+      "skinFileDamaged": "Sira ang skin file na iyan.",
+      "skinHasModelUnknown": "May model ang skin na iyan sa hindi kilalang lugar.",
+      "skinHasNoModels": "Walang model ang skin na iyan.",
+      "skinHasTextureImpossible": "May texture ang skin na iyan na imposible ang laki.",
+      "skinHasTextureWithout": "May texture ang skin na iyan na walang larawan.",
+      "skinHasTooMany": "Masyadong maraming texture ang skin na iyan.",
+      "skinIsnt": "Hindi naka-on ang skin na iyan.",
+      "skinNamesFileIsnt": "May binabanggit na file ang skin na iyan na hindi weapon model.",
+      "skinTooBigShare": "Masyadong malaki ang skin para i-share.",
+      "skinWeaponLonerStrike": "Para sa weapon na hindi kilala ng Loner-Strike ang skin na iyan.",
+      "skinsDownloadHasFile": "May file sa download ng skin na wala dapat sa skin (\"{{name}}\"), kaya hindi ito idinagdag.",
+      "skinsWeaponIsntYour": "Wala sa game mo ang weapon ng skin na iyan (isang Weapon Studio weapon na inalis na?).",
+      "stickersLandMoreTexture": "Mas maraming texture ang tinatamaan ng mga sticker kaysa kayang i-bake ng Skin Studio nang sabay (hindi pangkaraniwang malaki ang mga texture ng model na ito).",
+      "vipsModelCantGo": "Hindi pwedeng ipadala nang mag-isa sa server ang model ng VIP.",
+      "weaponStudioWeaponsSkin": "Kasama ng weapon napupunta sa server ang skin ng isang Weapon Studio weapon (“Ipadala ang mga weapon ko sa…” sa Weapon Studio)."
+    },
+    "standalone": {
+      "couldntCopyAmxx": "Hindi makopya ang {{plugin}}.amxx ({{reason}}).",
+      "couldntMakeExportsFolder": "Hindi magawa ang exports folder ({{reason}}).",
+      "couldntMakeExportsWork": "Hindi magawa ang work folder ng export ({{reason}}).",
+      "couldntSaveExport": "Hindi ma-save ang export ({{reason}})."
+    },
+    "weaponSend": {
+      "cantNamedWeaponsIni": "Hindi pwedeng ipangalan iyan sa weapons.ini.",
+      "couldntSaveWeaponsIni": "Hindi ma-save ang weapons.ini ({{reason}})."
+    },
+    "weaponShare": {
+      "addYourGamebananaProfile": "Idagdag ang link ng GameBanana profile mo: ipinapangalan sa GameBanana account mo ang mga shine-share na weapon.",
+      "downloadHasNoWeapon": "Walang weapon sa download na ito (weapons/weapons.ini).",
+      "packageCantNamedWeapons": "Hindi pwedeng ipangalan sa weapons.ini ang package na iyan.",
+      "theresNoWeaponCalled": "Walang weapon na {{name}} sa mga weapon mo. I-save muna ito sa Weapon Studio.",
+      "usesMoreThanYour": "Gumagamit ito ng higit sa {{max}} sa sarili mong mga weapon: mas kaunti ang i-share nang sabay.",
+      "weaponNeedsMoreThan": "Kailangan ng weapon na iyan ng higit sa 8 iba pa: mas kaunti ang i-share nang sabay.",
+      "weaponsArentNamedWho": "Hindi nakapangalan sa nag-share ang mga weapon nito: hindi ito na-install.",
+      "weaponsDownloadCantRead": "Hindi mabasa ang mga weapon sa download na ito (weapons/weapons.ini).",
+      "weaponsFilesAreToo": "Masyadong malaki ang mga file ng weapon para i-share (hanggang 64 MB)."
     }
   },
   "tray": {
@@ -3458,7 +3655,9 @@
     "turnOffFailed": "Hindi ma-off ang voice sa server ({{reason}}). Subukan ulit; kung paulit-ulit itong pumapalya, tingnan ang panel na “Security at health” ng server.",
     "unknownLanguage": "Hindi alam ng voice command ang wikang iyan.",
     "voiceDidntStartTryTurning": "Hindi nagsimula ang voice ({{reason}}). Subukang i-off at i-on ulit, o Alisin at i-install ulit.",
-    "voiceOnALinuxServer": "Sa page nito sine-set up ang voice sa Linux server."
+    "voiceOnALinuxServer": "Sa page nito sine-set up ang voice sa Linux server.",
+    "processorTooOldForVoice": "Masyadong luma ang processor ng computer na ito para sa voice commands: kailangan nila ng AVX2, na meron ang mga Intel processor mula 2013 at AMD mula 2015.",
+    "voiceProgramMissingApp": "Nawawala sa app ang voice program. Baka inalis ito ng antivirus: i-allow ang folder ng Loner-Strike doon, tapos i-reinstall ang Loner-Strike."
   },
   "webstatus": {
     "couldntSaveTheDiscordLink": "Hindi ma-save ang Discord link ({{reason}}).",
@@ -3481,7 +3680,11 @@
     "useHttps": "Gumamit ng https:// para sa {{host}}.",
     "useHttpsSiteOwn": "Gumamit ng https:// para sa {{host}}. Ang site lang sa sarili mong computer (localhost) ang pwedeng gumamit ng http://.",
     "waitForTheServersSetup": "Hintayin munang matapos ang setup ng server.",
-    "websiteDownloadsDiscordServers": "Para sa mga server sa Linux machine ang Website, downloads at Discord."
+    "websiteDownloadsDiscordServers": "Para sa mga server sa Linux machine ang Website, downloads at Discord.",
+    "addressAlreadyUsed": "Gamit na ng \"{{name}}\" ang {{host}}. Pumili ng ibang address.",
+    "enterNameLikeStatus": "Maglagay ng pangalan na tulad ng status.example.com.",
+    "notADiscordWebhookLink": "Hindi iyan Discord webhook link. Sa Discord, buksan ang settings ng channel (Edit Channel), tapos Integrations, tapos Webhooks. Gumawa ng bagong webhook at pindutin ang Copy Webhook URL.",
+    "notASiteAddress": "Hindi site address ang \"{{site}}\". Maglagay ng tulad ng https://example.com."
   },
   "welcome": {
     "enterWebAddressStarts": "Maglagay ng web address na nagsisimula sa https://.",
@@ -3490,5 +3693,36 @@
     "thatWebAddressDoesntLook": "Mukhang mali ang web address na iyan.",
     "unknownStyle": "Hindi kilalang style.",
     "writePageFirstPick": "Isulat muna ang page, o piliin ang built-in."
+  },
+  "modetables": {
+    "isntLootTable": "Hindi iyan loot table.",
+    "isntMode": "Hindi iyan mode.",
+    "lootTableNeedsItems": "Kailangan ng loot table ng 1 hanggang 64 na item.",
+    "modeHasNoLoot": "Walang loot table ang mode na iyan.",
+    "tableIsntOneModes": "Hindi kabilang sa mode na ito ang table na iyan."
+  },
+  "share": {
+    "card": {
+      "cardCouldntDrawn": "Hindi maiguhit ang card ({{reason}}).",
+      "cardCouldntSavedPicture": "Hindi ma-save ang card bilang larawan ({{reason}}).",
+      "cardsSizeOutRange": "Lampas sa pwedeng laki ang card.",
+      "isntPicture": "Hindi iyan larawan.",
+      "pictureTooBig": "Masyadong malaki ang larawang iyan.",
+      "picturesCardArePng": "PNG o JPEG lang ang mga larawan sa card.",
+      "picturesNameLettersDigits": "Letra, numero at _ lang ang pwede sa pangalan ng larawan.",
+      "picturesSizeOutRange": "Lampas sa pwedeng laki ang larawang iyan.",
+      "theresNoCardCalled": "Walang card na \"{{name}}\" ang pangalan.",
+      "thosePicturesAreToo": "Masyadong malaki ang mga larawang iyan kapag pinagsama."
+    },
+    "native": {
+      "couldntCopyPictureSave": "Hindi makopya ang larawan ({{reason}}). I-save na lang ito.",
+      "couldntHandPictureWindows": "Hindi maipasa ang larawan sa Windows ({{reason}}).",
+      "couldntReachClipboardSave": "Hindi ma-access ang clipboard ({{reason}}). I-save na lang ang larawan.",
+      "lonerStrikeWindowIsnt": "Hindi bukas ang window ng Loner-Strike.",
+      "shareSheetDidntOpen": "Hindi bumukas ang share sheet.",
+      "shareWindowDidntOpen": "Hindi bumukas ang Share window ({{reason}}).",
+      "shareWindowDidntOpenPlain": "Hindi bumukas ang Share window.",
+      "systemHasNoShare": "Walang share sheet ang system na ito. I-save o kopyahin na lang ang larawan."
+    }
   }
 }

@@ -205,7 +205,9 @@
     "linuxPackUnpack": "Không giải nén được gói giọng.",
     "linuxServiceStays": "Không gỡ được service của nó.",
     "linuxSetUpFailed": "Không cài được giọng bot trên server ({{reason}}). Thử lại.",
-    "modelStillStopping": "Việc tải model giọng vẫn đang được dừng lại. Thử lại sau một phút."
+    "modelStillStopping": "Việc tải model giọng vẫn đang được dừng lại. Thử lại sau một phút.",
+    "copyLonerStrikeDoesnt": "Bản Loner-Strike này không có chương trình câu nói trực tiếp cho server Linux. Cài lại app sẽ khắc phục được.",
+    "couldntDeleteVoiceModel": "Không xóa được model giọng nói ({{reason}})."
   },
   "browser": {
     "couldntReachLonerStrike": "Không kết nối được danh sách server Loner-Strike.",
@@ -472,7 +474,11 @@
     "vacationAhead": "Kỳ nghỉ phải được báo trước ít nhất hai ngày.",
     "vacationLonger": "Vượt quá {{max}} ngày nghỉ mỗi mùa (còn lại: {{left}}).",
     "wantsAwp": "{{name}} chỉ vào clan với vai AWPer, mà bạn đã có AWPer rồi.",
-    "whoSitsOut": "Chọn người ngồi ngoài đêm nay."
+    "whoSitsOut": "Chọn người ngồi ngoài đêm nay.",
+    "statsExport": {
+      "couldntFindFreeFolder": "Không tìm được tên thư mục nào còn trống ở đó.",
+      "couldntSaveAboutFile": "Không lưu được file giới thiệu: {{reason}}"
+    }
   },
   "chatwords": {
     "couldntSave": "Không lưu được lệnh chat ({{reason}}).",
@@ -686,7 +692,9 @@
     "serverIsntMore": "Server đó không còn nữa.",
     "thatDidntFinish": "Chưa chạy xong.",
     "theCheckDidntFinish": "Kiểm tra chưa chạy xong.",
-    "thisServerRunsAHam": "Server này chạy module Ham Sandwich không phải bản đã sửa của Loner-Strike. Module chính thức dùng vùng nhớ đã giải phóng khi đổi map, và server bị crash vì nó."
+    "thisServerRunsAHam": "Server này chạy module Ham Sandwich không phải bản đã sửa của Loner-Strike. Module chính thức dùng vùng nhớ đã giải phóng khi đổi map, và server bị crash vì nó.",
+    "linkDiscordStatusChannelFirst": "Liên kết kênh trạng thái Discord của server trước (“Website, tải về & Discord”), rồi bật mục này.",
+    "pasteDiscordWebhookFirst": "Dán link webhook của kênh Discord trước, rồi bật mục này."
   },
   "creatures": {
     "check": {
@@ -1232,7 +1240,8 @@
     "stoppedBotsLearnedMaps_other": "Đã dừng. Bot đã học {{learned}}/{{count}} map.",
     "theHiddenServerDidntStart": "Server ẩn không bật được ({{reason}}).",
     "theHiddenServersStartFile": "Không ghi được file khởi động của server ẩn ({{reason}}).",
-    "valvesServerForCameWithout": "Server của Valve cho {{game}} không kèm bot và game của bạn cũng không có bot để cho mượn. Mở “Mod” và nhấn “Sửa lỗi”, rồi thử lại."
+    "valvesServerForCameWithout": "Server của Valve cho {{game}} không kèm bot và game của bạn cũng không có bot để cho mượn. Mở “Mod” và nhấn “Sửa lỗi”, rồi thử lại.",
+    "lonerStrikeIsntSet": "Loner-Strike chưa được thiết lập trong game này"
   },
   "notify": {
     "badKind": "Đó không phải một loại thông báo của Career.",
@@ -1487,7 +1496,9 @@
     "serverIsntSetUp": "Server đó chưa được thiết lập.",
     "serversConsolePasswordIsnt": "Chưa có mật khẩu console của server. Bật server một lần.",
     "sharedControlServerMade": "“Cùng quản lý” trên server tạo ra lời mời không dùng được. Thử lại.",
-    "startServerFirstList": "Bật server trước: dịch vụ danh sách hỏi trực tiếp server để xác nhận nó là của bạn."
+    "startServerFirstList": "Bật server trước: dịch vụ danh sách hỏi trực tiếp server để xác nhận nó là của bạn.",
+    "claimEnded": "Quyền sở hữu server này đã hết (server đã bị bỏ nhận, hoặc được nhận lại). Nhận lại quyền sở hữu để dùng vai trò cộng đồng.",
+    "listServiceSaidNo": "Dịch vụ danh sách đã từ chối (mã {{status}})."
   },
   "safety": {
     "couldntKeepCopy": "Không giữ được bản sao ({{reason}}).",
@@ -1706,7 +1717,8 @@
     "setupAlreadyWorkingSomething": "Thiết lập đang bận việc khác. Chờ xong đã.",
     "verifyPutsBack_other": "“Xác minh tính toàn vẹn của tệp trò chơi” của Steam sẽ khôi phục lại {{count}} file gốc của {{game}}.",
     "botFilesBack": "{{game}} lại dùng tệp bot của Loner-Strike. Các tệp kia đã được sao lưu: gỡ Loner-Strike sẽ trả chúng lại.",
-    "botFilesNotSetUp": "Loner-Strike chưa được thiết lập trong game này."
+    "botFilesNotSetUp": "Loner-Strike chưa được thiết lập trong game này.",
+    "couldntReadLonerStrikes": "Không đọc được các file include plugin của Loner-Strike ({{reason}})."
   },
   "setupApi": {
     "couldntLookForTheGame": "Không dò tìm game được.",
@@ -1723,7 +1735,20 @@
   },
   "sharing": {
     "setUpPlayitGg": "Thiết lập playit.gg trước.",
-    "theSetupLinkExpiredStart": "Link thiết lập đã hết hạn. Bắt đầu lại."
+    "theSetupLinkExpiredStart": "Link thiết lập đã hết hạn. Bắt đầu lại.",
+    "couldntReachPlayit": "Không kết nối được playit.gg. Kiểm tra kết nối internet.",
+    "playitAgentNotFound": "playit.gg không còn nhận ra máy tính này. Ngắt kết nối rồi thiết lập lại.",
+    "playitAgentTooOld": "playit.gg báo bản playit này đã quá cũ. Cập nhật Loner-Strike để cập nhật nó.",
+    "playitCodeExpired": "Link thiết lập đã hết hạn. Bắt đầu lại.",
+    "playitComputerOff": "Máy tính này đang bị tắt trên playit.gg. Bật lại ở đó.",
+    "playitPickingAddress": "playit.gg vẫn đang chọn địa chỉ. Việc này có thể mất một phút.",
+    "playitSaid": "playit.gg báo: {{reason}}",
+    "playitSaysRestart": "playit.gg báo: {{reason}}. Dừng chia sẻ rồi bắt đầu lại.",
+    "playitTooManyComputers": "Tài khoản playit.gg của bạn đang kết nối quá nhiều máy tính. Gỡ một máy cũ trên playit.gg.",
+    "playitTunnelOff": "Chia sẻ cho game này đang bị tắt trên playit.gg. Bật lại ở đó.",
+    "playitUserRejected": "Việc thiết lập đã bị hủy trên playit.gg.",
+    "playitVerifyEmail": "Xác minh email trên playit.gg (kiểm tra hộp thư), rồi nhấn “Bắt đầu chia sẻ” lần nữa.",
+    "playitWantsPremium": "playit.gg yêu cầu tài khoản Premium trả phí cho việc này. Dùng “Trực tiếp” hoặc mạng LAN ảo thay vào đó."
   },
   "smartchat": {
     "anotherDownloadIsStillGoing": "Một bản tải khác vẫn đang chạy. Thử lại khi nó xong.",
@@ -1769,7 +1794,8 @@
     },
     "smarterChatDoesntRun": "Trò chuyện AI chưa chạy được trên loại máy tính này.",
     "tooSlowSoAWritten": "Quá chậm, nên sẽ dùng câu viết sẵn.",
-    "typeSomethingFirst": "Gõ gì đó trước."
+    "typeSomethingFirst": "Gõ gì đó trước.",
+    "notInTheLinuxAppYet": "“Trò chuyện AI” chưa có trong app Linux: chương trình chạy model của nó hiện chưa có bản Linux ở đây."
   },
   "sounds": {
     "alreadyTrackName": "Ở đó đã có bài nhạc cùng tên.",
@@ -2348,7 +2374,9 @@
       "noRoom": "Ổ đĩa của game không đủ chỗ cho các hình của clip (cần trống khoảng {{gb}} GB trong một lúc).",
       "nothingRecorded": "Game đã đóng mà không quay được clip. Hãy xem demo một lần để kiểm tra nó phát được, rồi thử lại.",
       "oneAtATime": "Đang có một clip được tạo. Hãy chờ nó xong, hoặc dừng nó.",
-      "tookTooLong": "Game mất quá lâu để phát demo nên đã bị đóng."
+      "tookTooLong": "Game mất quá lâu để phát demo nên đã bị đóng.",
+      "demoDamagedClipCant": "Demo này bị hỏng, nên không tạo được clip từ nó.",
+      "lonerStrikeHitInternal": "Loner-Strike gặp lỗi nội bộ khi tạo clip."
     },
     "community": {
       "atMostScreenshots": "Tối đa {{max}} ảnh chụp màn hình.",
@@ -2411,7 +2439,17 @@
       "theGraphHasProblemsFix": "Graph có lỗi. Sửa trong Studio chế độ chơi trước.",
       "thePackageHasTheSame": "Gói có cùng một file nhiều lần ({{clashed}}). Nhờ người làm đóng gói lại.",
       "thePackageWouldBeOver": "Gói sẽ vượt quá 1 GB.",
-      "thisMapWasSharedWithout": "Map này được chia sẻ không kèm nguồn chỉnh sửa được, nên không remix được."
+      "thisMapWasSharedWithout": "Map này được chia sẻ không kèm nguồn chỉnh sửa được, nên không remix được.",
+      "couldntGetClassAsks": "Không lấy được class {{name}} từ “Cộng đồng”. Nó cần hỏi trước: {{question}} Mở {{item}} trong “Cộng đồng” để cài.",
+      "couldntGetClassCommunity": "Không lấy được class {{name}} từ “Cộng đồng” ({{reason}}).",
+      "couldntGetClassPlain": "Không lấy được class {{name}} từ “Cộng đồng”.",
+      "couldntGetCreatureAsks": "Không lấy được sinh vật {{name}} từ “Cộng đồng”. Nó cần hỏi trước: {{question}} Mở {{item}} trong “Cộng đồng” để cài.",
+      "couldntGetCreatureCommunity": "Không lấy được sinh vật {{name}} từ “Cộng đồng” ({{reason}}).",
+      "couldntGetCreaturePlain": "Không lấy được sinh vật {{name}} từ “Cộng đồng”.",
+      "couldntGetWeaponAsks": "Không lấy được vũ khí {{name}} từ “Cộng đồng”. Nó cần hỏi trước: {{question}} Mở {{item}} trong “Cộng đồng” để cài.",
+      "couldntGetWeaponCommunity": "Không lấy được vũ khí {{name}} từ “Cộng đồng” ({{reason}}).",
+      "couldntGetWeaponPlain": "Không lấy được vũ khí {{name}} từ “Cộng đồng”.",
+      "customWeaponsNeedEach": "Các vũ khí tùy chỉnh của nó phụ thuộc lẫn nhau theo vòng tròn, nên chúng không được cài."
     },
     "communitylib": {
       "couldntCopyToTheServer": "Không sao chép được {{name}} lên server ({{reason}}).",
@@ -2445,7 +2483,11 @@
       "theresNoEarlierVersion": "Không có phiên bản trước nào được giữ lại.",
       "theresNoGameModeStudio": "Trong đó không có graph Studio chế độ chơi nào.",
       "theresNoNewerVersion": "Không có phiên bản mới hơn nào được liệt kê.",
-      "thisServerHasNoGame": "Server này chưa có Menu chế độ. Thiết lập trước trong “Mod”."
+      "thisServerHasNoGame": "Server này chưa có Menu chế độ. Thiết lập trước trong “Mod”.",
+      "newVersionDropsUsedMany": "Phiên bản mới không còn kèm {{names}}, thứ mà {{users}} vẫn đang dùng; bạn vẫn giữ bản bạn đã có.",
+      "newVersionDropsUsedOne": "Phiên bản mới không còn kèm {{names}}, thứ mà {{users}} vẫn đang dùng; bạn vẫn giữ bản bạn đã có.",
+      "notRemovedStillSpawnMany": "Chưa gỡ: {{names}} vẫn đang tạo sinh vật của nó. Gỡ hoặc sửa chúng trước.",
+      "notRemovedStillSpawnsOne": "Chưa gỡ: {{names}} vẫn đang tạo sinh vật của nó. Gỡ hoặc sửa nó trước."
     },
     "compile": {
       "addCordonBoxFirst": "Thêm hộp cordon trước.",
@@ -2925,7 +2967,10 @@
       "theMapCouldntBeCopied": "Không sao chép được map ({{reason}}).",
       "theresNoSimulationRunning": "Không có lần mô phỏng nào đang chạy.",
       "yourNightBusyGame": "Counter-Strike đang mở. Đóng nó lại, rồi nhấn “Để bot chơi”.",
-      "yourNightBusyServer": "Server “{{name}}” của bạn đang chạy. Dừng nó, rồi nhấn “Để bot chơi”."
+      "yourNightBusyServer": "Server “{{name}}” của bạn đang chạy. Dừng nó, rồi nhấn “Để bot chơi”.",
+      "mapHasNoPlan": "Map này không có kế hoạch {{side}} nào tên \"{{name}}\". Lưu nó trong “Chiến thuật” trước.",
+      "pickLeastOneStock": "Chọn ít nhất một vũ khí gốc để so với nó.",
+      "pickOneGamesCustom": "Chọn một trong các vũ khí tùy chỉnh của game này để thử."
     },
     "hints": {
       "couldntMakeTheMapsFolder": "Không tạo được thư mục maps ({{reason}}).",
@@ -3003,7 +3048,16 @@
       "saved": "Đã lưu thành {{file}}.",
       "thatFileHasNoKinds": "File đó không có kiểu người nào (mục [archetypes]). Đó có phải people.ini không?",
       "theresNoEarlierPeopleIni": "Không có people.ini cũ nào được giữ lại.",
-      "thisServerIsOnAnother": "Server này nằm trên máy tính khác: hãy sửa nhân vật bot của nó ở đó."
+      "thisServerIsOnAnother": "Server này nằm trên máy tính khác: hãy sửa nhân vật bot của nó ở đó.",
+      "botsDontType": "Bot không gõ chat bằng \"{{lang}}\".",
+      "notSaved": "Chưa lưu: {{text}}",
+      "notSavedIsntHobby": "Chưa lưu: \"{{id}}\" không phải id sở thích.",
+      "notSavedWhatBots": "Chưa lưu: cách bot gọi {{name}} bằng {{lang}} (\"{{word}}\"): {{text}}.",
+      "played": {
+        "theresRoomNamedBots": "Chỉ có chỗ cho {{max}} bot có tên và đã đầy: bỏ bớt một bot trước."
+      },
+      "thatsOverMbNot": "File đó lớn hơn 1 MB: không phải hồ sơ bot.",
+      "theresRoomNamedBots": "Chỉ có chỗ cho {{max}} bot có tên và đã đầy: thêm ít bot hơn, hoặc bỏ bớt vài bot trước."
     },
     "playercfg": {
       "couldntKeepCopyOld": "Không giữ được bản sao {{file}} cũ của bạn: {{reason}}",
@@ -3356,7 +3410,150 @@
         "cantRename": "Không đặt được tên riêng cho {{path}} ({{reason}})."
       },
       "shownBytes": "Quá dài cho game. Game chứa được {{max}} chữ cái thường (A đến Z), hoặc khoảng {{half}} chữ có dấu hay chữ Kirin, chữ Hy Lạp, hoặc {{third}} chữ Trung, Nhật hay Hàn.",
-      "shownUndrawn": "Game không vẽ được một số chữ trong này: người chơi sẽ thấy ô vuông, hoặc chữ bị sai thứ tự. Chữ tiếng Anh, chữ có dấu, chữ Hy Lạp, Kirin, Trung, Nhật và Hàn thì dùng được."
+      "shownUndrawn": "Game không vẽ được một số chữ trong này: người chơi sẽ thấy ô vuông, hoặc chữ bị sai thứ tự. Chữ tiếng Anh, chữ có dấu, chữ Hy Lạp, Kirin, Trung, Nhật và Hàn thì dùng được.",
+      "couldntRemove": "Không gỡ được {{path}}: {{reason}}",
+      "fileTooBigSettings": "File đó quá lớn để là file cài đặt."
+    },
+    "botTest": {
+      "addSpawnPointsFirst": "Thêm điểm spawn trước: bot cần chỗ để bắt đầu (một điểm spawn của Khủng bố, info_player_deathmatch, và một điểm spawn của CT, info_player_start).",
+      "botsArentTryingMap": "Hiện không có bot nào đang thử map.",
+      "compileDidntFinish": "Biên dịch không hoàn tất.",
+      "compilerWasStartedSomething": "Trình biên dịch đã bị một tiến trình khác khởi chạy.",
+      "couldntKeepResult": "Không giữ được kết quả ({{reason}}).",
+      "isntGameModesId": "Đó không phải id của chế độ chơi (chữ cái, chữ số, _ và -, tối đa 32).",
+      "lonerStrikeHitInternal": "Loner-Strike gặp lỗi nội bộ khi bot thử map. Thử lại, và sao chép thông tin chẩn đoán từ “Cài đặt” nếu lỗi cứ lặp lại.",
+      "mapCantKeepResult": "Map đó không giữ được kết quả.",
+      "mapSimulatorWasStarted": "“Mô phỏng map” đã bị một tiến trình khác khởi chạy.",
+      "setupStartedSomethingElse": "Thiết lập đã khởi chạy một tiến trình khác trong lúc bot đang học map.",
+      "simulationMadeNoReport": "Mô phỏng không tạo ra báo cáo nào.",
+      "simulationsReportCouldntRead": "Không đọc được báo cáo của mô phỏng.",
+      "teachingBotsDidntStart": "Việc dạy bot không bắt đầu được.",
+      "tookTooLongWas": "Chạy quá lâu nên đã bị dừng.",
+      "tryingMapBotsCompiles": "Thử map với bot sẽ biên dịch map trước, và việc biên dịch cần SDHLT, một trình biên dịch map GoldSrc miễn phí. Tải nó trong bảng “Biên dịch” trước."
+    },
+    "botchat": {
+      "botsDontType": "Bot không gõ chat bằng \"{{lang}}\".",
+      "couldntPutBack": "Không trả lại được {{file}}: {{reason}}",
+      "serverAnotherComputerEdit": "Server này nằm trên máy tính khác: sửa chat của bot ở đó.",
+      "theresNoEarlierCopy": "Không có bản cũ nào của các câu {{lang}} của bạn được giữ lại."
+    },
+    "drillShare": {
+      "downloadHasNoDrill": "Bản tải về không có bài tập nào.",
+      "downloadsDrillDoesntCheck": "Bài tập trong bản tải về không hợp lệ ({{reason}}), nên chưa được thêm.",
+      "downloadsFileIsntLoner": "File trong bản tải về không phải bài tập Loner-Strike, nên chưa được thêm.",
+      "drillDownloadIsntOne": "Bài tập trong bản tải về không khớp với trang “Cộng đồng” của nó (khác map hoặc khác loại), nên chưa được thêm.",
+      "drillFileHasSomething": "File bài tập có thứ mà bài tập không được có ({{part}}\"{{key}}\"), nên chưa được thêm.",
+      "drillFileTooBig": "File bài tập quá lớn để là một bài tập, nên chưa được thêm.",
+      "drillHasMoreThan": "Bài tập có hơn {{max}} vị trí, nên chưa được thêm.",
+      "drillTooBigShare": "Bài tập quá lớn để chia sẻ.",
+      "drillsDownloadHasFile": "Bản tải về của bài tập có một file mà bài tập không được có (\"{{name}}\"), nên chưa được thêm."
+    },
+    "modelists": {
+      "couldntRead": "Không đọc được {{path}}."
+    },
+    "playerSkins": {
+      "clanTagModelIsnt": "Tag clan hoặc model đó không dùng được.",
+      "couldntFindPlaceModel": "Không tìm thấy vị trí đó trên model.",
+      "couldntSaveSkin": "Không lưu được skin.",
+      "couldntWrite": "Không ghi được {{path}}: {{reason}}",
+      "isntStockPlayerModel": "Đó không phải model nhân vật gốc.",
+      "isntWeaponPlayerModel": "Đó không phải model vũ khí hay model nhân vật mà “Studio skin” biết.",
+      "logoDidntLandModel": "Logo không dán lên được model.",
+      "logoEmpty": "Logo đó trống.",
+      "logoIsntReadablePng": "Logo đó không phải file PNG đọc được.",
+      "noneThosePlacesModel": "Không vị trí nào trong số đó có trên model đó.",
+      "playerModelIsntYour": "Model nhân vật đó không có trong game của bạn.",
+      "skinIsntPlayerSkin": "Skin đó không phải skin nhân vật.",
+      "skinsModelIsntYour": "Model của skin đó không có trong game của bạn.",
+      "stickersDontGoHands": "Không dán sticker lên tay được.",
+      "vipsSkinCantWorn": "Không thể dùng skin của VIP cho cả một đội.",
+      "weaponIsntYourGame": "Vũ khí đó không có trong game của bạn."
+    },
+    "skinParts": {
+      "amount": "Mức độ từ 0 đến 100.",
+      "hueTurnDegrees": "Độ xoay sắc độ từ -360 đến 360 độ.",
+      "isntColorRrggbb": "Đó không phải màu (#rrggbb).",
+      "isntSomethingSkinStudio": "“Studio skin” không làm skin cho thứ đó được.",
+      "isntYourGame": "Thứ đó không có trong game của bạn.",
+      "nameNewSkin": "Đặt tên cho skin mới.",
+      "recolorModeTintHue": "Chế độ đổi màu là tint, hue hoặc color.",
+      "sayColorRrggbb": "Cho biết màu (#rrggbb).",
+      "sayHowFarTurn": "Cho biết xoay sắc độ bao nhiêu (-180 đến 180 độ).",
+      "sayWeaponAkDeagle": "Cho biết vũ khí (ak47, deagle, player:gign, hands...) hoặc id của skin.",
+      "sayWhichPartId": "Cho biết bộ phận nào (id hoặc tên của nó: grip, barrel, slide...).",
+      "skinDamaged": "Skin đó bị hỏng.",
+      "skinNot": "Skin đó dành cho {{skin}}, không phải {{weapon}}."
+    },
+    "skinTrim": {
+      "couldntSaveSkin": "Không lưu được skin.",
+      "isntColor": "Đó không phải màu.",
+      "noneWeaponsModelsYour": "Không model nào của vũ khí đó trong game của bạn có phần viền mà Loner-Strike biết.",
+      "weaponHasNoTrim": "Vũ khí đó không có phần viền để đổi màu.",
+      "weaponIsntYourGame": "Vũ khí đó không có trong game của bạn."
+    },
+    "skins": {
+      "addYourGamebananaProfile": "Thêm link hồ sơ GameBanana của bạn: “Cộng đồng” liệt kê những gì bạn chia sẻ theo tài khoản GameBanana của bạn.",
+      "changedDidntReadBack": "Không đọc lại được {{path}} sau khi thay đổi: {{reason}}",
+      "couldntFindPlaceModel": "Không tìm thấy vị trí đó trên model này.",
+      "couldntSaveSkin": "Không lưu được skin: {{reason}}",
+      "downloadHasNoSkin": "Bản tải về không có skin nào.",
+      "giveYourSkinName": "Đặt tên cho skin của bạn.",
+      "handsGoServerInside": "Tay được gửi lên server nằm trong view model của từng vũ khí: hãy gửi skin vũ khí.",
+      "handsSkinCanOnly": "Skin tay chỉ đổi được texture của tay.",
+      "isntLonerStrikeSkin": "Đó không phải file skin Loner-Strike (hoặc nó thuộc phiên bản mới hơn).",
+      "isntSavedSkin": "Đó không phải skin đã lưu.",
+      "isntWeaponModel": "Đó không phải model vũ khí.",
+      "lonerStrikeHitInternal": "Loner-Strike gặp lỗi nội bộ trong “Skin súng”. Thử lại.",
+      "modelCanHaveMost": "Một model có tối đa {{max}} sticker.",
+      "modelIsntGameFolder": "Model đó không có trong thư mục game.",
+      "modelKeepsTexturesAnother": "Model đó lưu texture trong một file khác.",
+      "nobodyPlaysServerCondition": "Không ai chơi {{name}} trên server đó: đó là class của Condition Zero, còn server chạy Counter-Strike 1.6.",
+      "noneYourGamesView": "Không view model nào trong game của bạn có các texture tay đó.",
+      "nothingSkinFitsYour": "Không phần nào của skin đó khớp với model trong game của bạn. {{details}}",
+      "pictureEmpty": "Ảnh đó trống.",
+      "pictureIsntReadable": "Ảnh đó không đọc được.",
+      "pictureIsntReadablePng": "Ảnh đó không phải file PNG đọc được (tối đa 1024×1024).",
+      "pictureIsntReadablePngPlain": "Ảnh đó không phải file PNG đọc được.",
+      "pictureTexture": "Ảnh có kích thước {{width}}×{{height}}, còn texture là {{w}}×{{h}}.",
+      "pictureTooBig": "Ảnh đó quá lớn.",
+      "skinDoesntChangeAny": "Skin đó không đổi texture nào.",
+      "skinDownloadAnotherWeapon": "Skin trong bản tải về dành cho vũ khí khác với trang “Cộng đồng” của nó ghi, nên chưa được thêm.",
+      "skinFileDamaged": "File skin đó bị hỏng.",
+      "skinHasModelUnknown": "Skin đó có model nằm ở vị trí không xác định.",
+      "skinHasNoModels": "Skin đó không có model nào.",
+      "skinHasTextureImpossible": "Skin đó có texture với kích thước không thể có.",
+      "skinHasTextureWithout": "Skin đó có texture thiếu ảnh.",
+      "skinHasTooMany": "Skin đó có quá nhiều texture.",
+      "skinIsnt": "Skin đó chưa được bật.",
+      "skinNamesFileIsnt": "Skin đó trỏ tới một file không phải model vũ khí.",
+      "skinTooBigShare": "Skin quá lớn để chia sẻ.",
+      "skinWeaponLonerStrike": "Skin đó dành cho vũ khí mà Loner-Strike không biết.",
+      "skinsDownloadHasFile": "Bản tải về của skin có một file mà skin không được có (\"{{name}}\"), nên chưa được thêm.",
+      "skinsWeaponIsntYour": "Vũ khí của skin đó không có trong game của bạn (vũ khí từ “Studio vũ khí” đã bị gỡ?).",
+      "stickersLandMoreTexture": "Sticker phủ lên nhiều texture hơn mức “Studio skin” xử lý được một lần (texture của model này lớn bất thường).",
+      "vipsModelCantGo": "Model của VIP không thể gửi riêng lên server.",
+      "weaponStudioWeaponsSkin": "Skin của vũ khí từ “Studio vũ khí” được gửi lên server cùng vũ khí đó (“Gửi vũ khí của tôi tới…” trong “Studio vũ khí”)."
+    },
+    "standalone": {
+      "couldntCopyAmxx": "Không sao chép được {{plugin}}.amxx ({{reason}}).",
+      "couldntMakeExportsFolder": "Không tạo được thư mục xuất ({{reason}}).",
+      "couldntMakeExportsWork": "Không tạo được thư mục làm việc cho bản xuất ({{reason}}).",
+      "couldntSaveExport": "Không lưu được bản xuất ({{reason}})."
+    },
+    "weaponSend": {
+      "cantNamedWeaponsIni": "Không đặt tên đó trong weapons.ini được.",
+      "couldntSaveWeaponsIni": "Không lưu được weapons.ini ({{reason}})."
+    },
+    "weaponShare": {
+      "addYourGamebananaProfile": "Thêm link hồ sơ GameBanana của bạn: vũ khí chia sẻ được đặt tên theo tài khoản GameBanana của bạn.",
+      "downloadHasNoWeapon": "Bản tải về này không có vũ khí nào (weapons/weapons.ini).",
+      "packageCantNamedWeapons": "Không đặt tên gói đó trong weapons.ini được.",
+      "theresNoWeaponCalled": "Không có vũ khí nào tên {{name}} trong vũ khí của bạn. Lưu nó trong “Studio vũ khí” trước.",
+      "usesMoreThanYour": "Nó dùng hơn {{max}} vũ khí của chính bạn: chia sẻ ít hơn mỗi lần.",
+      "weaponNeedsMoreThan": "Vũ khí đó cần hơn 8 vũ khí khác: chia sẻ ít hơn mỗi lần.",
+      "weaponsArentNamedWho": "Vũ khí của nó không được đặt tên theo người chia sẻ: chưa được cài.",
+      "weaponsDownloadCantRead": "Không đọc được vũ khí trong bản tải về này (weapons/weapons.ini).",
+      "weaponsFilesAreToo": "File của vũ khí quá lớn để chia sẻ (tối đa 64 MB)."
     }
   },
   "tray": {
@@ -3387,7 +3584,9 @@
     "turnOffFailed": "Không tắt được giọng nói trên server ({{reason}}). Thử lại; nếu vẫn lỗi, xem bảng “Bảo mật và tình trạng” của server.",
     "unknownLanguage": "Lệnh giọng nói chưa hỗ trợ ngôn ngữ đó.",
     "voiceDidntStartTryTurning": "Giọng nói không bật được ({{reason}}). Thử tắt rồi bật lại, hoặc gỡ rồi cài lại.",
-    "voiceOnALinuxServer": "Giọng nói trên server Linux được thiết lập từ trang của nó."
+    "voiceOnALinuxServer": "Giọng nói trên server Linux được thiết lập từ trang của nó.",
+    "processorTooOldForVoice": "CPU của máy tính này quá cũ cho lệnh giọng nói: cần AVX2, có trên CPU Intel từ 2013 và AMD từ 2015.",
+    "voiceProgramMissingApp": "Chương trình giọng nói bị thiếu trong app. Có thể phần mềm diệt virus đã xóa nó: cho phép thư mục của Loner-Strike trong đó, rồi cài lại Loner-Strike."
   },
   "webstatus": {
     "couldntSaveTheDiscordLink": "Không lưu được liên kết Discord ({{reason}}).",
@@ -3410,7 +3609,11 @@
     "useHttps": "Dùng https:// cho {{host}}.",
     "useHttpsSiteOwn": "Dùng https:// cho {{host}}. Chỉ trang trên chính máy tính của bạn (localhost) mới dùng http:// được.",
     "waitForTheServersSetup": "Chờ server thiết lập xong trước.",
-    "websiteDownloadsDiscordServers": "“Website, tải về & Discord” dành cho server trên máy Linux."
+    "websiteDownloadsDiscordServers": "“Website, tải về & Discord” dành cho server trên máy Linux.",
+    "addressAlreadyUsed": "\"{{name}}\" đã dùng {{host}}. Chọn địa chỉ khác.",
+    "enterNameLikeStatus": "Nhập tên kiểu status.example.com.",
+    "notADiscordWebhookLink": "Đó không phải link webhook Discord. Trong Discord, mở cài đặt của kênh (Chỉnh Sửa Kênh), rồi Tích Hợp, rồi Webhook. Tạo webhook mới và nhấn Sao Chép URL Webhook.",
+    "notASiteAddress": "\"{{site}}\" không phải địa chỉ trang web. Nhập địa chỉ kiểu https://example.com."
   },
   "welcome": {
     "enterWebAddressStarts": "Nhập địa chỉ web bắt đầu bằng https://.",
@@ -3419,5 +3622,36 @@
     "thatWebAddressDoesntLook": "Địa chỉ web đó có vẻ không đúng.",
     "unknownStyle": "Kiểu không xác định.",
     "writePageFirstPick": "Viết trang trước, hoặc chọn trang có sẵn."
+  },
+  "modetables": {
+    "isntLootTable": "Đó không phải bảng loot.",
+    "isntMode": "Đó không phải một chế độ chơi.",
+    "lootTableNeedsItems": "Một bảng loot cần từ 1 đến 64 vật phẩm.",
+    "modeHasNoLoot": "Chế độ đó không có bảng loot nào.",
+    "tableIsntOneModes": "Bảng đó không thuộc chế độ này."
+  },
+  "share": {
+    "card": {
+      "cardCouldntDrawn": "Không vẽ được thẻ ({{reason}}).",
+      "cardCouldntSavedPicture": "Không lưu được thẻ thành ảnh ({{reason}}).",
+      "cardsSizeOutRange": "Kích cỡ của thẻ nằm ngoài phạm vi cho phép.",
+      "isntPicture": "Đó không phải ảnh.",
+      "pictureTooBig": "Ảnh đó quá lớn.",
+      "picturesCardArePng": "Ảnh trên thẻ phải là PNG hoặc JPEG.",
+      "picturesNameLettersDigits": "Tên ảnh chỉ gồm chữ cái, chữ số và _.",
+      "picturesSizeOutRange": "Kích cỡ của ảnh đó nằm ngoài phạm vi cho phép.",
+      "theresNoCardCalled": "Không có thẻ nào tên \"{{name}}\".",
+      "thosePicturesAreToo": "Các ảnh đó gộp lại quá lớn."
+    },
+    "native": {
+      "couldntCopyPictureSave": "Không sao chép được ảnh ({{reason}}). Hãy lưu ảnh thay vào đó.",
+      "couldntHandPictureWindows": "Không chuyển được ảnh cho Windows ({{reason}}).",
+      "couldntReachClipboardSave": "Không truy cập được bộ nhớ tạm ({{reason}}). Hãy lưu ảnh thay vào đó.",
+      "lonerStrikeWindowIsnt": "Cửa sổ Loner-Strike chưa được mở.",
+      "shareSheetDidntOpen": "Bảng chia sẻ không mở ra.",
+      "shareWindowDidntOpen": "Cửa sổ Chia sẻ không mở ra ({{reason}}).",
+      "shareWindowDidntOpenPlain": "Cửa sổ Chia sẻ không mở ra.",
+      "systemHasNoShare": "Hệ thống này không có bảng chia sẻ. Hãy lưu hoặc sao chép ảnh thay vào đó."
+    }
   }
 }

@@ -227,7 +227,9 @@
     "linuxPackUnpack": "Balss paku neizdevās atarhivēt.",
     "linuxServiceStays": "Tās servisu neizdevās noņemt.",
     "linuxSetUpFailed": "Neizdevās uzstādīt botu balsis serverī ({{reason}}). Mēģini vēlreiz.",
-    "modelStillStopping": "Balss modeļa lejupielāde vēl tiek apturēta. Mēģini vēlreiz pēc minūtes."
+    "modelStillStopping": "Balss modeļa lejupielāde vēl tiek apturēta. Mēģini vēlreiz pēc minūtes.",
+    "copyLonerStrikeDoesnt": "Šajā Loner-Strike kopijā nav dzīvo frāžu programmas Linux serveriem. To vajadzētu salabot, pārinstalējot lietotni.",
+    "couldntDeleteVoiceModel": "Neizdevās izdzēst balss modeli ({{reason}})."
   },
   "browser": {
     "couldntReachLonerStrike": "Neizdevās sasniegt Loner-Strike serveru sarakstu.",
@@ -494,7 +496,11 @@
     "vacationAhead": "Atvaļinājumu piesaka vismaz divas dienas iepriekš.",
     "vacationLonger": "Tas pārsniedz sezonas atvaļinājuma dienu limitu: {{max}} (atlicis: {{left}}).",
     "wantsAwp": "{{name}} pievienosies tikai kā AWPer, bet tev tāds jau ir.",
-    "whoSitsOut": "Izvēlies, kas šovakar nespēlē."
+    "whoSitsOut": "Izvēlies, kas šovakar nespēlē.",
+    "statsExport": {
+      "couldntFindFreeFolder": "Neizdevās tur atrast brīvu mapes nosaukumu.",
+      "couldntSaveAboutFile": "Neizdevās saglabāt apraksta failu: {{reason}}"
+    }
   },
   "chatwords": {
     "couldntSave": "Neizdevās saglabāt čata komandas ({{reason}}).",
@@ -708,7 +714,9 @@
     "serverIsntMore": "Šī servera vairs nav.",
     "thatDidntFinish": "Tas netika pabeigts.",
     "theCheckDidntFinish": "Pārbaude netika pabeigta.",
-    "thisServerRunsAHam": "Šis serveris darbina Ham Sandwich moduli, kas nav Loner-Strike salabotais. Oficiālais modulis, mainoties kartei, izmanto atbrīvotu atmiņu, un serveri no tā avarē."
+    "thisServerRunsAHam": "Šis serveris darbina Ham Sandwich moduli, kas nav Loner-Strike salabotais. Oficiālais modulis, mainoties kartei, izmanto atbrīvotu atmiņu, un serveri no tā avarē.",
+    "linkDiscordStatusChannelFirst": "Vispirms piesaisti servera Discord statusa kanālu („Vietne, lejupielādes un Discord”), tad ieslēdz šo.",
+    "pasteDiscordWebhookFirst": "Vispirms ielīmē Discord kanāla webhook saiti, tad ieslēdz šo."
   },
   "creatures": {
     "check": {
@@ -1290,7 +1298,8 @@
     "stoppedBotsLearnedMaps_other": "Apturēts. Boti iemācījās {{learned}} no {{count}} kartēm.",
     "theHiddenServerDidntStart": "Slēptais serveris nepalaidās ({{reason}}).",
     "theHiddenServersStartFile": "Neizdevās ierakstīt slēptā servera palaišanas failu ({{reason}}).",
-    "valvesServerForCameWithout": "Valve serveris spēlei {{game}} atnāca bez botiem, un tavai spēlei nav ko tam aizdot. Atver „Modi” un nospied „Salabot”, tad mēģini vēlreiz."
+    "valvesServerForCameWithout": "Valve serveris spēlei {{game}} atnāca bez botiem, un tavai spēlei nav ko tam aizdot. Atver „Modi” un nospied „Salabot”, tad mēģini vēlreiz.",
+    "lonerStrikeIsntSet": "Loner-Strike šajā spēlē nav uzstādīts"
   },
   "notify": {
     "badKind": "Tas nav neviens no Career paziņojumiem.",
@@ -1545,7 +1554,9 @@
     "serverIsntSetUp": "Šis serveris nav uzstādīts.",
     "serversConsolePasswordIsnt": "Servera konsoles paroles vēl nav. Palaid serveri vienreiz.",
     "sharedControlServerMade": "Kopīgā vadība serverī izveidoja uzaicinājumu, kas nedarbojas. Mēģini vēlreiz.",
-    "startServerFirstList": "Vispirms palaid serveri: saraksta serviss pārbauda, ka tas ir tavs, to vaicājot."
+    "startServerFirstList": "Vispirms palaid serveri: saraksta serviss pārbauda, ka tas ir tavs, to vaicājot.",
+    "claimEnded": "Šī servera pieteikums beidzās (tas tika atsaukts vai serveris pieteikts vēlreiz). Piesaki to vēlreiz, lai lietotu kopienas lomas.",
+    "listServiceSaidNo": "Saraksta serviss atteica (statuss {{status}})."
   },
   "safety": {
     "couldntKeepCopy": "Neizdevās saglabāt kopiju ({{reason}}).",
@@ -1770,7 +1781,8 @@
     "verifyPutsBack_one": "Steam funkcija „Verify integrity of game files” atliks atpakaļ {{count}} spēles {{game}} oriģinālo failu.",
     "verifyPutsBack_other": "Steam funkcija „Verify integrity of game files” atliks atpakaļ {{count}} spēles {{game}} oriģinālos failus.",
     "botFilesBack": "{{game}} atkal ir Loner-Strike botu faili. Pārējie ir rezerves kopijā: noņemot Loner-Strike, tie atgriežas.",
-    "botFilesNotSetUp": "Loner-Strike šajā spēlē vēl nav uzstādīts."
+    "botFilesNotSetUp": "Loner-Strike šajā spēlē vēl nav uzstādīts.",
+    "couldntReadLonerStrikes": "Neizdevās nolasīt Loner-Strike spraudņu include failus ({{reason}})."
   },
   "setupApi": {
     "couldntLookForTheGame": "Neizdevās meklēt spēli.",
@@ -1787,7 +1799,20 @@
   },
   "sharing": {
     "setUpPlayitGg": "Vispirms uzstādi playit.gg.",
-    "theSetupLinkExpiredStart": "Uzstādīšanas saitei beidzās derīgums. Sāc no jauna."
+    "theSetupLinkExpiredStart": "Uzstādīšanas saitei beidzās derīgums. Sāc no jauna.",
+    "couldntReachPlayit": "Neizdevās sasniegt playit.gg. Pārbaudi interneta savienojumu.",
+    "playitAgentNotFound": "playit.gg vairs nezina šo datoru. Atvieno un uzstādi no jauna.",
+    "playitAgentTooOld": "playit.gg saka, ka šī playit kopija ir pārāk veca. Atjaunini Loner-Strike, lai atjauninātu arī to.",
+    "playitCodeExpired": "Uzstādīšanas saitei beidzās derīgums. Sāc no jauna.",
+    "playitComputerOff": "Šis dators playit.gg ir izslēgts. Ieslēdz to tur atpakaļ.",
+    "playitPickingAddress": "playit.gg vēl izvēlas adresi. Tas var aizņemt minūti.",
+    "playitSaid": "playit.gg atbildēja: {{reason}}",
+    "playitSaysRestart": "playit.gg saka: {{reason}}. Aptur koplietošanu un sāc to no jauna.",
+    "playitTooManyComputers": "Tavam playit.gg kontam pievienots pārāk daudz datoru. Noņem kādu veco playit.gg vietnē.",
+    "playitTunnelOff": "Šīs spēles koplietošana playit.gg ir izslēgta. Ieslēdz to tur atpakaļ.",
+    "playitUserRejected": "Uzstādīšana tika atcelta playit.gg.",
+    "playitVerifyEmail": "Apstiprini savu e-pastu playit.gg (pārbaudi iesūtni), tad vēlreiz spied „Sākt koplietošanu”.",
+    "playitWantsPremium": "playit.gg šim prasa maksas Premium kontu. Labāk izmanto „Tieši” vai virtuālu LAN."
   },
   "smartchat": {
     "anotherDownloadIsStillGoing": "Vēl notiek cita lejupielāde. Mēģini vēlreiz, kad tā beigsies.",
@@ -1833,7 +1858,8 @@
     },
     "smarterChatDoesntRun": "MI sarunas šāda veida datorā vēl nedarbojas.",
     "tooSlowSoAWritten": "Par lēnu, tāpēc tiktu izmantota uzrakstīta frāze.",
-    "typeSomethingFirst": "Vispirms ieraksti kaut ko."
+    "typeSomethingFirst": "Vispirms ieraksti kaut ko.",
+    "notInTheLinuxAppYet": "MI sarunu Linux lietotnē vēl nav: programmai, kas darbina modeli, šeit pagaidām nav Linux versijas."
   },
   "sounds": {
     "alreadyTrackName": "Tur jau ir treks ar tādu nosaukumu.",
@@ -2424,7 +2450,9 @@
       "noRoom": "Spēles diskā nav vietas klipa attēliem (uz laiku vajag ap {{gb}} GB brīvas vietas).",
       "nothingRecorded": "Spēle aizvērās, neierakstot klipu. Noskaties demo vienreiz, lai redzētu, vai tas atskaņojas, un mēģini vēlreiz.",
       "oneAtATime": "Klips jau tiek veidots. Pagaidi to vai aptur.",
-      "tookTooLong": "Spēle demo atskaņoja pārāk ilgi, tāpēc tā tika aizvērta."
+      "tookTooLong": "Spēle demo atskaņoja pārāk ilgi, tāpēc tā tika aizvērta.",
+      "demoDamagedClipCant": "Šis demo ir bojāts, tāpēc no tā nevar izveidot klipu.",
+      "lonerStrikeHitInternal": "Loner-Strike, veidojot klipu, saskārās ar iekšēju kļūdu."
     },
     "community": {
       "atMostScreenshots": "Ekrānuzņēmumi: ne vairāk kā {{max}}.",
@@ -2489,7 +2517,17 @@
       "theGraphHasProblemsFix": "Grafā ir problēmas. Vispirms salabo tās Spēles režīmu studijā.",
       "thePackageHasTheSame": "Pakotnē viens un tas pats fails ir vairāk nekā vienreiz ({{clashed}}). Palūdz tās veidotājam to iepakot vēlreiz.",
       "thePackageWouldBeOver": "Pakotne būtu lielāka par 1 GB.",
-      "thisMapWasSharedWithout": "Šī karte tika kopīgota bez tās rediģējamā avota, tāpēc to nevar remiksēt."
+      "thisMapWasSharedWithout": "Šī karte tika kopīgota bez tās rediģējamā avota, tāpēc to nevar remiksēt.",
+      "couldntGetClassAsks": "Neizdevās iegūt klasi {{name}} no sadaļas „Kopiena”. Tā vispirms jautā: {{question}} Atver {{item}} sadaļā „Kopiena”, lai to instalētu.",
+      "couldntGetClassCommunity": "Neizdevās iegūt klasi {{name}} no sadaļas „Kopiena” ({{reason}}).",
+      "couldntGetClassPlain": "Neizdevās iegūt klasi {{name}} no sadaļas „Kopiena”.",
+      "couldntGetCreatureAsks": "Neizdevās iegūt radību {{name}} no sadaļas „Kopiena”. Tā vispirms jautā: {{question}} Atver {{item}} sadaļā „Kopiena”, lai to instalētu.",
+      "couldntGetCreatureCommunity": "Neizdevās iegūt radību {{name}} no sadaļas „Kopiena” ({{reason}}).",
+      "couldntGetCreaturePlain": "Neizdevās iegūt radību {{name}} no sadaļas „Kopiena”.",
+      "couldntGetWeaponAsks": "Neizdevās iegūt ieroci {{name}} no sadaļas „Kopiena”. Tas vispirms jautā: {{question}} Atver {{item}} sadaļā „Kopiena”, lai to instalētu.",
+      "couldntGetWeaponCommunity": "Neizdevās iegūt ieroci {{name}} no sadaļas „Kopiena” ({{reason}}).",
+      "couldntGetWeaponPlain": "Neizdevās iegūt ieroci {{name}} no sadaļas „Kopiena”.",
+      "customWeaponsNeedEach": "Tā pielāgotie ieroči ir atkarīgi viens no otra pa apli, tāpēc tie netika instalēti."
     },
     "communitylib": {
       "couldntCopyToTheServer": "Neizdevās nokopēt {{name}} uz serveri ({{reason}}).",
@@ -2523,7 +2561,11 @@
       "theresNoEarlierVersion": "Agrāka versija nav saglabāta.",
       "theresNoGameModeStudio": "Tajā nav Spēles režīmu studijas grafa.",
       "theresNoNewerVersion": "Jaunāka versija nav norādīta.",
-      "thisServerHasNoGame": "Šajā serverī vēl nav Režīmu izvēlnes. Vispirms uzstādi to (Modi)."
+      "thisServerHasNoGame": "Šajā serverī vēl nav Režīmu izvēlnes. Vispirms uzstādi to (Modi).",
+      "newVersionDropsUsedMany": "Jaunajā versijā vairs nav {{names}}, ko vēl izmanto {{users}}; tev paliek tas, kas tev bija.",
+      "newVersionDropsUsedOne": "Jaunajā versijā vairs nav {{names}}, ko vēl izmanto {{users}}; tev paliek tas, kas tev bija.",
+      "notRemovedStillSpawnMany": "Nav noņemts: {{names}} vēl rada tā radības. Vispirms noņem vai maini tos.",
+      "notRemovedStillSpawnsOne": "Nav noņemts: {{names}} vēl rada tā radības. Vispirms noņem vai maini to."
     },
     "compile": {
       "addCordonBoxFirst": "Vispirms pievieno kordona kasti.",
@@ -3049,7 +3091,10 @@
       "theMapCouldntBeCopied": "Neizdevās nokopēt karti ({{reason}}).",
       "theresNoSimulationRunning": "Pašlaik nenotiek neviena simulācija.",
       "yourNightBusyGame": "Counter-Strike ir atvērts. Aizver to, tad spied „Ļaut spēlēt botiem”.",
-      "yourNightBusyServer": "Tavs serveris „{{name}}” darbojas. Aptur to, tad spied „Ļaut spēlēt botiem”."
+      "yourNightBusyServer": "Tavs serveris „{{name}}” darbojas. Aptur to, tad spied „Ļaut spēlēt botiem”.",
+      "mapHasNoPlan": "Šai kartei nav {{side}} plāna ar nosaukumu \"{{name}}\". Vispirms saglabā to sadaļā „Taktika”.",
+      "pickLeastOneStock": "Izvēlies vismaz vienu standarta ieroci, ar ko to salīdzināt testā.",
+      "pickOneGamesCustom": "Izvēlies vienu no šīs spēles pielāgotajiem ieročiem testam."
     },
     "hints": {
       "couldntMakeTheMapsFolder": "Neizdevās izveidot karšu mapi ({{reason}}).",
@@ -3133,7 +3178,16 @@
       "saved": "Saglabāts kā {{file}}.",
       "thatFileHasNoKinds": "Šajā failā nav cilvēku veidu (sadaļas [archetypes]). Vai tas ir people.ini?",
       "theresNoEarlierPeopleIni": "Nav saglabāts agrāks people.ini fails.",
-      "thisServerIsOnAnother": "Šis serveris ir citā datorā: rediģē tā botu cilvēku veidus tur."
+      "thisServerIsOnAnother": "Šis serveris ir citā datorā: rediģē tā botu cilvēku veidus tur.",
+      "botsDontType": "Boti neraksta valodā \"{{lang}}\".",
+      "notSaved": "Nav saglabāts: {{text}}",
+      "notSavedIsntHobby": "Nav saglabāts: \"{{id}}\" nav hobija ID.",
+      "notSavedWhatBots": "Nav saglabāts: kā boti sauc {{name}} valodā {{lang}} (\"{{word}}\"): {{text}}.",
+      "played": {
+        "theresRoomNamedBots": "Vietas ir {{max}} botiem ar vārdiem, un tās ir aizpildītas: vispirms izņem vienu."
+      },
+      "thatsOverMbNot": "Tas ir vairāk par 1 MB: tas nav bota profils.",
+      "theresRoomNamedBots": "Vietas ir {{max}} botiem ar vārdiem, un tās ir aizpildītas: ielādē mazāk vai vispirms izņem dažus."
     },
     "playercfg": {
       "couldntKeepCopyOld": "Neizdevās saglabāt tava vecā {{file}} kopiju: {{reason}}",
@@ -3498,7 +3552,150 @@
         "cantRename": "Neizdevās dot failam {{path}} savu nosaukumu ({{reason}})."
       },
       "shownBytes": "Spēlei tas ir par garu. Ietilpst: vienkārši burti (A–Z) – {{max}}; burti ar diakritiskajām zīmēm, kirilica vai grieķu burti – ap {{half}}; ķīniešu, japāņu vai korejiešu rakstzīmes – {{third}}.",
-      "shownUndrawn": "Spēle nevar uzzīmēt dažus no šiem burtiem: spēlētāji redz kvadrātiņus vai burtus nepareizā secībā. Der angļu burti, burti ar diakritiskajām zīmēm, grieķu, kirilicas, ķīniešu, japāņu un korejiešu rakstzīmes."
+      "shownUndrawn": "Spēle nevar uzzīmēt dažus no šiem burtiem: spēlētāji redz kvadrātiņus vai burtus nepareizā secībā. Der angļu burti, burti ar diakritiskajām zīmēm, grieķu, kirilicas, ķīniešu, japāņu un korejiešu rakstzīmes.",
+      "couldntRemove": "Neizdevās noņemt {{path}}: {{reason}}",
+      "fileTooBigSettings": "Šis fails ir pārāk liels, lai būtu iestatījumu fails."
+    },
+    "botTest": {
+      "addSpawnPointsFirst": "Vispirms pievieno spawna punktus: botiem vajag, kur sākt (teroristu spawnu, info_player_deathmatch, un CT spawnu, info_player_start).",
+      "botsArentTryingMap": "Boti pašlaik neizmēģina karti.",
+      "compileDidntFinish": "Kompilēšana nepabeidzās.",
+      "compilerWasStartedSomething": "Kompilatoru palaida kaut kas cits.",
+      "couldntKeepResult": "Neizdevās paturēt rezultātu ({{reason}}).",
+      "isntGameModesId": "Tas nav spēles režīma ID (burti, cipari, _ un -, ne vairāk kā 32).",
+      "lonerStrikeHitInternal": "Loner-Strike saskārās ar iekšēju kļūdu, kamēr boti izmēģināja karti. Mēģini vēlreiz; ja tā atkārtojas, nokopē diagnostiku no Iestatījumiem.",
+      "mapCantKeepResult": "Šī karte nevar paturēt rezultātu.",
+      "mapSimulatorWasStarted": "Karšu simulatoru palaida kaut kas cits.",
+      "setupStartedSomethingElse": "Kamēr boti mācījās karti, uzstādīšana palaida kaut ko citu.",
+      "simulationMadeNoReport": "Simulācija neizveidoja atskaiti.",
+      "simulationsReportCouldntRead": "Simulācijas atskaiti neizdevās nolasīt.",
+      "teachingBotsDidntStart": "Botu mācīšana nesākās.",
+      "tookTooLongWas": "Tas ilga pārāk ilgi, tāpēc tika apturēts.",
+      "tryingMapBotsCompiles": "Izmēģinot karti ar botiem, tā vispirms tiek kompilēta, un kompilēšanai vajag SDHLT, bezmaksas GoldSrc karšu kompilatoru. Vispirms lejupielādē to panelī „Kompilēt”."
+    },
+    "botchat": {
+      "botsDontType": "Boti neraksta valodā \"{{lang}}\".",
+      "couldntPutBack": "Neizdevās atjaunot {{file}}: {{reason}}",
+      "serverAnotherComputerEdit": "Šis serveris ir citā datorā: rediģē tā botu čatu tur.",
+      "theresNoEarlierCopy": "Agrāka tavu {{lang}} frāžu kopija nav saglabāta."
+    },
+    "drillShare": {
+      "downloadHasNoDrill": "Lejupielādē nav vingrinājuma.",
+      "downloadsDrillDoesntCheck": "Lejupielādes vingrinājums neizturēja pārbaudi ({{reason}}), tāpēc netika pievienots.",
+      "downloadsFileIsntLoner": "Lejupielādes fails nav Loner-Strike vingrinājums, tāpēc netika pievienots.",
+      "drillDownloadIsntOne": "Lejupielādē ir cits vingrinājums, nekā norādīts tā lapā sadaļā „Kopiena” (cita karte vai veids), tāpēc tas netika pievienots.",
+      "drillFileHasSomething": "Vingrinājuma failā ir kaut kas, kā vingrinājumā nav ({{part}}\"{{key}}\"), tāpēc tas netika pievienots.",
+      "drillFileTooBig": "Vingrinājuma fails ir pārāk liels, lai būtu vingrinājums, tāpēc netika pievienots.",
+      "drillHasMoreThan": "Vingrinājumā ir vairāk nekā {{max}} vietas, tāpēc tas netika pievienots.",
+      "drillTooBigShare": "Vingrinājums ir pārāk liels, lai to kopīgotu.",
+      "drillsDownloadHasFile": "Vingrinājuma lejupielādē ir fails, kāda vingrinājumā nav (\"{{name}}\"), tāpēc tas netika pievienots."
+    },
+    "modelists": {
+      "couldntRead": "Neizdevās nolasīt {{path}}."
+    },
+    "playerSkins": {
+      "clanTagModelIsnt": "Šo klana tagu vai modeli nevar izmantot.",
+      "couldntFindPlaceModel": "Neizdevās atrast šo vietu uz modeļa.",
+      "couldntSaveSkin": "Neizdevās saglabāt skinu.",
+      "couldntWrite": "Neizdevās ierakstīt {{path}}: {{reason}}",
+      "isntStockPlayerModel": "Tas nav standarta spēlētāja modelis.",
+      "isntWeaponPlayerModel": "Tas nav ieroča vai spēlētāja modelis, ko Skinu studija zina.",
+      "logoDidntLandModel": "Logo nenonāca uz modeļa.",
+      "logoEmpty": "Šis logo ir tukšs.",
+      "logoIsntReadablePng": "Šis logo nav nolasāms PNG.",
+      "noneThosePlacesModel": "Neviena no šīm vietām nav uz šī modeļa.",
+      "playerModelIsntYour": "Šī spēlētāja modeļa nav tavā spēlē.",
+      "skinIsntPlayerSkin": "Šis skins nav spēlētāja skins.",
+      "skinsModelIsntYour": "Šī skina modeļa nav tavā spēlē.",
+      "stickersDontGoHands": "Uzlīmes uz rokām neliek.",
+      "vipsSkinCantWorn": "VIP skinu nevar valkāt komanda.",
+      "weaponIsntYourGame": "Šī ieroča nav tavā spēlē."
+    },
+    "skinParts": {
+      "amount": "Daudzums ir no 0 līdz 100.",
+      "hueTurnDegrees": "Nokrāsas pagrieziens ir no -360 līdz 360 grādiem.",
+      "isntColorRrggbb": "Tā nav krāsa (#rrggbb).",
+      "isntSomethingSkinStudio": "Tam Skinu studija nevar izveidot skinu.",
+      "isntYourGame": "Tas nav tavā spēlē.",
+      "nameNewSkin": "Nosauc jauno skinu.",
+      "recolorModeTintHue": "Pārkrāsošanas režīms ir tint, hue vai color.",
+      "sayColorRrggbb": "Norādi krāsu (#rrggbb).",
+      "sayHowFarTurn": "Norādi, cik daudz pagriezt nokrāsu (no -180 līdz 180 grādiem).",
+      "sayWeaponAkDeagle": "Norādi ieroci (ak47, deagle, player:gign, hands...) vai skina ID.",
+      "sayWhichPartId": "Norādi, kuru daļu (tās ID vai nosaukumu: grip, barrel, slide...).",
+      "skinDamaged": "Šis skins ir bojāts.",
+      "skinNot": "Šis skins ir paredzēts {{skin}}, nevis {{weapon}}."
+    },
+    "skinTrim": {
+      "couldntSaveSkin": "Neizdevās saglabāt skinu.",
+      "isntColor": "Tā nav krāsa.",
+      "noneWeaponsModelsYour": "Nevienam šī ieroča modelim tavā spēlē nav apdares, ko Loner-Strike zina.",
+      "weaponHasNoTrim": "Šim ierocim nav apdares, ko pārkrāsot.",
+      "weaponIsntYourGame": "Šī ieroča nav tavā spēlē."
+    },
+    "skins": {
+      "addYourGamebananaProfile": "Pievieno savu GameBanana profila saiti: sadaļa „Kopiena” rāda to, ko tu kopīgo, zem tava GameBanana konta.",
+      "changedDidntReadBack": "Mainīto {{path}} neizdevās nolasīt atpakaļ: {{reason}}",
+      "couldntFindPlaceModel": "Neizdevās atrast šo vietu uz šī modeļa.",
+      "couldntSaveSkin": "Neizdevās saglabāt skinu: {{reason}}",
+      "downloadHasNoSkin": "Lejupielādē nav skina.",
+      "giveYourSkinName": "Dod savam skinam nosaukumu.",
+      "handsGoServerInside": "Rokas uz serveri nonāk katra ieroča skata modelī: sūti ieroča skinu.",
+      "handsSkinCanOnly": "Roku skins var mainīt tikai roku tekstūras.",
+      "isntLonerStrikeSkin": "Tas nav Loner-Strike skina fails (vai arī tas ir no jaunākas versijas).",
+      "isntSavedSkin": "Tas nav saglabāts skins.",
+      "isntWeaponModel": "Tas nav ieroča modelis.",
+      "lonerStrikeHitInternal": "Loner-Strike saskārās ar iekšēju kļūdu sadaļā „Ieroču skini”. Mēģini vēlreiz.",
+      "modelCanHaveMost": "Modelim var būt ne vairāk kā {{max}} uzlīmes.",
+      "modelIsntGameFolder": "Šī modeļa nav spēles mapē.",
+      "modelKeepsTexturesAnother": "Šis modelis glabā savas tekstūras citā failā.",
+      "nobodyPlaysServerCondition": "Uz šī servera neviens nespēlē kā {{name}}: tā ir Condition Zero klase, bet serverī darbojas Counter-Strike 1.6.",
+      "noneYourGamesView": "Nevienam tavas spēles skata modelim nav šo roku tekstūru.",
+      "nothingSkinFitsYour": "Nekas no šī skina neder tavas spēles modeļiem. {{details}}",
+      "pictureEmpty": "Šis attēls ir tukšs.",
+      "pictureIsntReadable": "Šo attēlu nevar nolasīt.",
+      "pictureIsntReadablePng": "Šis attēls nav nolasāms PNG (ne lielāks par 1024×1024).",
+      "pictureIsntReadablePngPlain": "Šis attēls nav nolasāms PNG.",
+      "pictureTexture": "Attēls ir {{width}}×{{height}}, tekstūra – {{w}}×{{h}}.",
+      "pictureTooBig": "Šis attēls ir pārāk liels.",
+      "skinDoesntChangeAny": "Šis skins nemaina nevienu tekstūru.",
+      "skinDownloadAnotherWeapon": "Lejupielādē esošais skins ir citam ierocim, nekā norādīts tā lapā sadaļā „Kopiena”, tāpēc tas netika pievienots.",
+      "skinFileDamaged": "Šis skina fails ir bojāts.",
+      "skinHasModelUnknown": "Šim skinam ir modelis nezināmā vietā.",
+      "skinHasNoModels": "Šim skinam nav modeļu.",
+      "skinHasTextureImpossible": "Šim skinam ir neiespējama izmēra tekstūra.",
+      "skinHasTextureWithout": "Šim skinam ir tekstūra bez attēla.",
+      "skinHasTooMany": "Šim skinam ir pārāk daudz tekstūru.",
+      "skinIsnt": "Šis skins nav ieslēgts.",
+      "skinNamesFileIsnt": "Šis skins norāda failu, kas nav ieroča modelis.",
+      "skinTooBigShare": "Skins ir pārāk liels, lai to kopīgotu.",
+      "skinWeaponLonerStrike": "Šis skins ir ierocim, ko Loner-Strike nezina.",
+      "skinsDownloadHasFile": "Skina lejupielādē ir fails, kāda skinā nav (\"{{name}}\"), tāpēc tas netika pievienots.",
+      "skinsWeaponIsntYour": "Šī skina ieroča nav tavā spēlē (varbūt noņemts Ieroču studijas ierocis?).",
+      "stickersLandMoreTexture": "Uzlīmes nosedz vairāk tekstūras, nekā Skinu studija apstrādā vienā reizē (šī modeļa tekstūras ir neparasti lielas).",
+      "vipsModelCantGo": "VIP modelis nevar nonākt uz servera viens pats.",
+      "weaponStudioWeaponsSkin": "Ieroču studijas ieroča skins nonāk uz servera kopā ar ieroci („Sūtīt manus ieročus” Ieroču studijā)."
+    },
+    "standalone": {
+      "couldntCopyAmxx": "Neizdevās nokopēt {{plugin}}.amxx ({{reason}}).",
+      "couldntMakeExportsFolder": "Neizdevās izveidot eksporta mapi ({{reason}}).",
+      "couldntMakeExportsWork": "Neizdevās izveidot eksporta darba mapi ({{reason}}).",
+      "couldntSaveExport": "Neizdevās saglabāt eksportu ({{reason}})."
+    },
+    "weaponSend": {
+      "cantNamedWeaponsIni": "To nevar norādīt weapons.ini.",
+      "couldntSaveWeaponsIni": "Neizdevās saglabāt weapons.ini ({{reason}})."
+    },
+    "weaponShare": {
+      "addYourGamebananaProfile": "Pievieno savu GameBanana profila saiti: kopīgotie ieroči tiek nosaukti tava GameBanana konta vārdā.",
+      "downloadHasNoWeapon": "Šajā lejupielādē nav ieroča (weapons/weapons.ini).",
+      "packageCantNamedWeapons": "Šo paku nevar norādīt weapons.ini.",
+      "theresNoWeaponCalled": "Starp taviem ieročiem nav ieroča {{name}}. Vispirms saglabā to Ieroču studijā.",
+      "usesMoreThanYour": "Tas izmanto vairāk nekā {{max}} tavus pašu ieročus: kopīgo mazāk vienā reizē.",
+      "weaponNeedsMoreThan": "Šim ierocim vajag vairāk nekā 8 citus: kopīgo mazāk vienā reizē.",
+      "weaponsArentNamedWho": "Tā ieroči nav nosaukti tā vārdā, kas tos kopīgoja: tas netika instalēts.",
+      "weaponsDownloadCantRead": "Šīs lejupielādes ieročus nevar nolasīt (weapons/weapons.ini).",
+      "weaponsFilesAreToo": "Ieroča faili ir pārāk lieli, lai tos kopīgotu (ne vairāk kā 64 MB)."
     }
   },
   "tray": {
@@ -3529,7 +3726,9 @@
     "turnOffFailed": "Neizdevās izslēgt balsi serverī ({{reason}}). Mēģini vēlreiz; ja tas atkārtojas, pārbaudi servera paneli „Drošība un stāvoklis”.",
     "unknownLanguage": "Balss komandas nepazīst šo valodu.",
     "voiceDidntStartTryTurning": "Balss nepalaidās ({{reason}}). Pamēģini to izslēgt un atkal ieslēgt vai noņemt un instalēt no jauna.",
-    "voiceOnALinuxServer": "Balss Linux serverī tiek uzstādīta tā lapā."
+    "voiceOnALinuxServer": "Balss Linux serverī tiek uzstādīta tā lapā.",
+    "processorTooOldForVoice": "Šī datora procesors ir pārāk vecs balss komandām: tām vajag AVX2, kas Intel procesoriem ir kopš 2013. gada un AMD – kopš 2015. gada.",
+    "voiceProgramMissingApp": "Lietotnē trūkst balss programmas. To varēja noņemt antivīruss: atļauj tajā Loner-Strike mapi, tad pārinstalē Loner-Strike."
   },
   "webstatus": {
     "couldntSaveTheDiscordLink": "Neizdevās saglabāt Discord saiti ({{reason}}).",
@@ -3552,7 +3751,11 @@
     "useHttps": "Izmanto https:// adresei {{host}}.",
     "useHttpsSiteOwn": "Izmanto https:// adresei {{host}}. Tikai vietne tavā datorā (localhost) drīkst izmantot http://.",
     "waitForTheServersSetup": "Vispirms pagaidi, līdz servera uzstādīšana beidzas.",
-    "websiteDownloadsDiscordServers": "Vietne, lejupielādes un Discord ir serveriem uz Linux mašīnas."
+    "websiteDownloadsDiscordServers": "Vietne, lejupielādes un Discord ir serveriem uz Linux mašīnas.",
+    "addressAlreadyUsed": "\"{{name}}\" jau izmanto {{host}}. Izvēlies citu adresi.",
+    "enterNameLikeStatus": "Ievadi nosaukumu, piemēram, status.example.com.",
+    "notADiscordWebhookLink": "Tā nav Discord webhook saite. Discord lietotnē atver kanāla iestatījumus (Edit Channel), tad Integrations, tad Webhooks. Izveido jaunu webhook un spied Copy Webhook URL.",
+    "notASiteAddress": "\"{{site}}\" nav vietnes adrese. Ievadi, piemēram, https://example.com."
   },
   "welcome": {
     "enterWebAddressStarts": "Ievadi tīmekļa adresi, kas sākas ar https://.",
@@ -3561,5 +3764,36 @@
     "thatWebAddressDoesntLook": "Šī tīmekļa adrese neizskatās pareiza.",
     "unknownStyle": "Nezināms stils.",
     "writePageFirstPick": "Vispirms uzraksti lapu vai izvēlies iebūvēto."
+  },
+  "modetables": {
+    "isntLootTable": "Tā nav lūta tabula.",
+    "isntMode": "Tas nav režīms.",
+    "lootTableNeedsItems": "Lūta tabulā vajag no 1 līdz 64 priekšmetiem.",
+    "modeHasNoLoot": "Šim režīmam nav lūta tabulu.",
+    "tableIsntOneModes": "Šī tabula nepieder šim režīmam."
+  },
+  "share": {
+    "card": {
+      "cardCouldntDrawn": "Kartīti neizdevās uzzīmēt ({{reason}}).",
+      "cardCouldntSavedPicture": "Kartīti neizdevās saglabāt kā attēlu ({{reason}}).",
+      "cardsSizeOutRange": "Kartītes izmērs ir ārpus pieļaujamām robežām.",
+      "isntPicture": "Tas nav attēls.",
+      "pictureTooBig": "Šis attēls ir pārāk liels.",
+      "picturesCardArePng": "Attēliem kartītē jābūt PNG vai JPEG.",
+      "picturesNameLettersDigits": "Attēla nosaukumā drīkst būt tikai burti, cipari un _.",
+      "picturesSizeOutRange": "Šī attēla izmērs ir ārpus pieļaujamām robežām.",
+      "theresNoCardCalled": "Kartītes \"{{name}}\" nav.",
+      "thosePicturesAreToo": "Šie attēli kopā ir pārāk lieli."
+    },
+    "native": {
+      "couldntCopyPictureSave": "Neizdevās nokopēt attēlu ({{reason}}). Labāk saglabā to.",
+      "couldntHandPictureWindows": "Neizdevās nodot attēlu sistēmai Windows ({{reason}}).",
+      "couldntReachClipboardSave": "Neizdevās piekļūt starpliktuvei ({{reason}}). Labāk saglabā attēlu.",
+      "lonerStrikeWindowIsnt": "Loner-Strike logs nav atvērts.",
+      "shareSheetDidntOpen": "Kopīgošanas izvēlne neatvērās.",
+      "shareWindowDidntOpen": "Logs „Kopīgot” neatvērās ({{reason}}).",
+      "shareWindowDidntOpenPlain": "Logs „Kopīgot” neatvērās.",
+      "systemHasNoShare": "Šai sistēmai nav kopīgošanas izvēlnes. Labāk saglabā vai nokopē attēlu."
+    }
   }
 }

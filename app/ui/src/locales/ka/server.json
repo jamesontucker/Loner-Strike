@@ -216,7 +216,9 @@
     "linuxPackUnpack": "ხმოვანი პაკის გახსნა ვერ მოხერხდა.",
     "linuxServiceStays": "მისი სერვისის წაშლა ვერ მოხერხდა.",
     "linuxSetUpFailed": "სერვერზე ბოტების ხმების დაყენება ვერ მოხერხდა ({{reason}}). სცადე თავიდან.",
-    "modelStillStopping": "ხმის მოდელის ჩამოტვირთვა ჯერ კიდევ ჩერდება. სცადე ერთ წუთში."
+    "modelStillStopping": "ხმის მოდელის ჩამოტვირთვა ჯერ კიდევ ჩერდება. სცადე ერთ წუთში.",
+    "copyLonerStrikeDoesnt": "Loner-Strike-ის ამ ასლში Linux სერვერებისთვის ლაივ ფრაზების პროგრამა არ არის. აპის ხელახლა დაყენებამ ეს უნდა გაასწოროს.",
+    "couldntDeleteVoiceModel": "ხმის მოდელის წაშლა ვერ მოხერხდა ({{reason}})."
   },
   "browser": {
     "couldntReachLonerStrike": "Loner-Strike-ის სერვერების სიასთან კავშირი ვერ მოხერხდა.",
@@ -483,7 +485,11 @@
     "vacationAhead": "შვებულება სულ მცირე ორი დღით ადრე ცხადდება.",
     "vacationLonger": "ეს სეზონში შვებულების {{max}} დღეზე მეტია (დარჩა: {{left}}).",
     "wantsAwp": "{{name}} მხოლოდ AWPer-ად შემოდის, შენ კი უკვე გყავს.",
-    "whoSitsOut": "აირჩიე, ვინ გამოტოვებს ამ საღამოს."
+    "whoSitsOut": "აირჩიე, ვინ გამოტოვებს ამ საღამოს.",
+    "statsExport": {
+      "couldntFindFreeFolder": "იქ თავისუფალი საქაღალდის სახელი ვერ მოიძებნა.",
+      "couldntSaveAboutFile": "აღწერის ფაილის შენახვა ვერ მოხერხდა: {{reason}}"
+    }
   },
   "chatwords": {
     "couldntSave": "ჩატის ბრძანებების შენახვა ვერ მოხერხდა ({{reason}}).",
@@ -697,7 +703,9 @@
     "serverIsntMore": "ეს სერვერი აღარ არსებობს.",
     "thatDidntFinish": "ეს ვერ დასრულდა.",
     "theCheckDidntFinish": "შემოწმება ვერ დასრულდა.",
-    "thisServerRunsAHam": "ამ სერვერზე Ham Sandwich-ის ისეთი მოდული მუშაობს, რომელიც Loner-Strike-ის გასწორებული არ არის. ოფიციალური მოდული რუკის შეცვლისას გათავისუფლებულ მეხსიერებას იყენებს და სერვერები ამაზე ქრაშავენ."
+    "thisServerRunsAHam": "ამ სერვერზე Ham Sandwich-ის ისეთი მოდული მუშაობს, რომელიც Loner-Strike-ის გასწორებული არ არის. ოფიციალური მოდული რუკის შეცვლისას გათავისუფლებულ მეხსიერებას იყენებს და სერვერები ამაზე ქრაშავენ.",
+    "linkDiscordStatusChannelFirst": "ჯერ სერვერის Discord-ის სტატუსის არხი დააკავშირე („ვებსაიტი, ჩამოტვირთვები და Discord“), მერე ეს ჩართე.",
+    "pasteDiscordWebhookFirst": "ჯერ Discord-ის არხის ვებჰუკის ბმული ჩასვი, მერე ეს ჩართე."
   },
   "creatures": {
     "check": {
@@ -1261,7 +1269,8 @@
     "stoppedBotsLearnedMaps_other": "შეჩერდა. ბოტებმა ისწავლეს რუკები: {{learned}}/{{count}}.",
     "theHiddenServerDidntStart": "დამალული სერვერი არ გაეშვა ({{reason}}).",
     "theHiddenServersStartFile": "დამალული სერვერის გაშვების ფაილის ჩაწერა ვერ მოხერხდა ({{reason}}).",
-    "valvesServerForCameWithout": "Valve-ის სერვერი თამაშისთვის {{game}} ბოტების გარეშე მოვიდა, შენს თამაშს კი სასესხებელი არ აქვს. გახსენი „მოდები“ და დააჭირე „შეკეთებას“, მერე ხელახლა სცადე."
+    "valvesServerForCameWithout": "Valve-ის სერვერი თამაშისთვის {{game}} ბოტების გარეშე მოვიდა, შენს თამაშს კი სასესხებელი არ აქვს. გახსენი „მოდები“ და დააჭირე „შეკეთებას“, მერე ხელახლა სცადე.",
+    "lonerStrikeIsntSet": "ამ თამაშში Loner-Strike არ არის დაყენებული"
   },
   "notify": {
     "badKind": "ეს Career რეჟიმის შეტყობინებებიდან არცერთი არ არის.",
@@ -1516,7 +1525,9 @@
     "serverIsntSetUp": "ეს სერვერი არ არის დაყენებული.",
     "serversConsolePasswordIsnt": "სერვერის კონსოლის პაროლი ჯერ არ არის. ერთხელ გაუშვი სერვერი.",
     "sharedControlServerMade": "სერვერის საერთო მართვამ ისეთი მოწვევა შექმნა, რომელიც არ მუშაობს. სცადე თავიდან.",
-    "startServerFirstList": "ჯერ სერვერი გაუშვი: სიის სერვისი მას ეკითხება, რომ დარწმუნდეს, რომ შენია."
+    "startServerFirstList": "ჯერ სერვერი გაუშვი: სიის სერვისი მას ეკითხება, რომ დარწმუნდეს, რომ შენია.",
+    "claimEnded": "ამ სერვერის რეგისტრაცია დასრულდა (რეგისტრაცია მოიხსნა ან ხელახლა გაკეთდა). საზოგადოების როლების გამოსაყენებლად ხელახლა დაარეგისტრირე.",
+    "listServiceSaidNo": "სიების სერვისმა უარი თქვა (სტატუსი {{status}})."
   },
   "safety": {
     "couldntKeepCopy": "ასლის შენახვა ვერ მოხერხდა ({{reason}}).",
@@ -1738,7 +1749,8 @@
     "verifyPutsBack_one": "Steam-ის „Verify integrity of game files“ თამაშის ({{game}}) საკუთარ ფაილებს დააბრუნებს: {{count}} ფაილი.",
     "verifyPutsBack_other": "Steam-ის „Verify integrity of game files“ თამაშის ({{game}}) საკუთარ ფაილებს დააბრუნებს: {{count}} ფაილი.",
     "botFilesBack": "{{game}}-ში ისევ Loner-Strike-ის ბოტების ფაილებია. დანარჩენებს ბექაპი აქვთ: Loner-Strike-ის წაშლისას ისინი ბრუნდებიან.",
-    "botFilesNotSetUp": "Loner-Strike ამ თამაშში ჯერ არ არის დაყენებული."
+    "botFilesNotSetUp": "Loner-Strike ამ თამაშში ჯერ არ არის დაყენებული.",
+    "couldntReadLonerStrikes": "Loner-Strike-ის პლაგინების include ფაილების წაკითხვა ვერ მოხერხდა ({{reason}})."
   },
   "setupApi": {
     "couldntLookForTheGame": "თამაშის ძებნა ვერ მოხერხდა.",
@@ -1755,7 +1767,20 @@
   },
   "sharing": {
     "setUpPlayitGg": "ჯერ playit.gg დააყენე.",
-    "theSetupLinkExpiredStart": "დაყენების ბმულს ვადა გაუვიდა. თავიდან დაიწყე."
+    "theSetupLinkExpiredStart": "დაყენების ბმულს ვადა გაუვიდა. თავიდან დაიწყე.",
+    "couldntReachPlayit": "playit.gg-სთან დაკავშირება ვერ მოხერხდა. შეამოწმე ინტერნეტ-კავშირი.",
+    "playitAgentNotFound": "playit.gg ამ კომპიუტერს აღარ იცნობს. გათიშე და თავიდან დააყენე.",
+    "playitAgentTooOld": "playit.gg ამბობს, რომ playit-ის ეს ასლი ზედმეტად ძველია. მის გასაახლებლად Loner-Strike განაახლე.",
+    "playitCodeExpired": "დაყენების ბმულს ვადა გაუვიდა. თავიდან დაიწყე.",
+    "playitComputerOff": "ეს კომპიუტერი playit.gg-ზე გამორთულია. იქვე ხელახლა ჩართე.",
+    "playitPickingAddress": "playit.gg ჯერ კიდევ ირჩევს მისამართს. ამას შეიძლება ერთი წუთი დასჭირდეს.",
+    "playitSaid": "playit.gg-ის პასუხი: {{reason}}",
+    "playitSaysRestart": "playit.gg-ის პასუხი: {{reason}}. შეწყვიტე გაზიარება და თავიდან დაიწყე.",
+    "playitTooManyComputers": "შენს playit.gg-ის ანგარიშზე ზედმეტად ბევრი კომპიუტერია დაკავშირებული. playit.gg-ზე ერთი ძველი წაშალე.",
+    "playitTunnelOff": "ამ თამაშის გაზიარება playit.gg-ზე გამორთულია. იქვე ხელახლა ჩართე.",
+    "playitUserRejected": "დაყენება playit.gg-ზე გაუქმდა.",
+    "playitVerifyEmail": "დაადასტურე შენი ელფოსტა playit.gg-ზე (შეამოწმე შემოსულები), მერე ისევ დააჭირე „გაზიარების დაწყებას“.",
+    "playitWantsPremium": "playit.gg ამისთვის ფასიან Premium ანგარიშს ითხოვს. სანაცვლოდ გამოიყენე „პირდაპირ“ ან ვირტუალური LAN."
   },
   "smartchat": {
     "anotherDownloadIsStillGoing": "სხვა ჩამოტვირთვა ჯერ კიდევ მიდის. სცადე, როცა დასრულდება.",
@@ -1801,7 +1826,8 @@
     },
     "smarterChatDoesntRun": "AI საუბარი ასეთ კომპიუტერზე ჯერ არ მუშაობს.",
     "tooSlowSoAWritten": "ძალიან ნელია, ამიტომ წინასწარ დაწერილი ფრაზა გამოიყენებოდა.",
-    "typeSomethingFirst": "ჯერ რამე ჩაწერე."
+    "typeSomethingFirst": "ჯერ რამე ჩაწერე.",
+    "notInTheLinuxAppYet": "AI საუბარი Linux-ის აპში ჯერ არ არის: პროგრამას, რომელიც მის მოდელს უშვებს, აქ ჯერჯერობით Linux-ის ვერსია არ აქვს."
   },
   "sounds": {
     "alreadyTrackName": "იქ უკვე არის ამ სახელის ტრეკი.",
@@ -2386,7 +2412,9 @@
       "noRoom": "თამაშის დისკზე კლიპის კადრებისთვის ადგილი არ არის (დროებით დაახლოებით {{gb}} GB თავისუფალი სივრცე სჭირდება).",
       "nothingRecorded": "თამაში დაიხურა და კლიპი არ ჩაიწერა. ერთხელ უყურე დემოს, რომ დარწმუნდე, რომ ირთვება, მერე ისევ სცადე.",
       "oneAtATime": "კლიპი უკვე მზადდება. დაელოდე ან გააჩერე.",
-      "tookTooLong": "თამაშს დემოს ჩართვას ძალიან დიდი დრო დასჭირდა, ამიტომ დაიხურა."
+      "tookTooLong": "თამაშს დემოს ჩართვას ძალიან დიდი დრო დასჭირდა, ამიტომ დაიხურა.",
+      "demoDamagedClipCant": "ეს დემო დაზიანებულია, ამიტომ მისგან კლიპს ვერ გააკეთებ.",
+      "lonerStrikeHitInternal": "კლიპის გაკეთებისას Loner-Strike-ს შიდა შეცდომა მოუვიდა."
     },
     "community": {
       "atMostScreenshots": "მაქსიმუმ {{max}} სქრინშოტი.",
@@ -2450,7 +2478,17 @@
       "theGraphHasProblemsFix": "გრაფს პრობლემები აქვს. ჯერ გაასწორე თამაშის რეჟიმების სტუდიაში.",
       "thePackageHasTheSame": "პაკეტში ერთი და იგივე ფაილი რამდენჯერმეა ({{clashed}}). სთხოვე ავტორს ხელახლა შეფუთოს.",
       "thePackageWouldBeOver": "პაკეტი 1 GB-ზე მეტი გამოვიდოდა.",
-      "thisMapWasSharedWithout": "ეს რუკა რედაქტირებადი წყაროს გარეშე გაზიარდა, ამიტომ რემიქსი შეუძლებელია."
+      "thisMapWasSharedWithout": "ეს რუკა რედაქტირებადი წყაროს გარეშე გაზიარდა, ამიტომ რემიქსი შეუძლებელია.",
+      "couldntGetClassAsks": "კლასის {{name}} მიღება საზოგადოებიდან ვერ მოხერხდა. ის ჯერ გეკითხება: {{question}} დასაყენებლად გახსენი {{item}} საზოგადოებაში.",
+      "couldntGetClassCommunity": "კლასის {{name}} მიღება საზოგადოებიდან ვერ მოხერხდა ({{reason}}).",
+      "couldntGetClassPlain": "კლასის {{name}} მიღება საზოგადოებიდან ვერ მოხერხდა.",
+      "couldntGetCreatureAsks": "არსების {{name}} მიღება საზოგადოებიდან ვერ მოხერხდა. ის ჯერ გეკითხება: {{question}} დასაყენებლად გახსენი {{item}} საზოგადოებაში.",
+      "couldntGetCreatureCommunity": "არსების {{name}} მიღება საზოგადოებიდან ვერ მოხერხდა ({{reason}}).",
+      "couldntGetCreaturePlain": "არსების {{name}} მიღება საზოგადოებიდან ვერ მოხერხდა.",
+      "couldntGetWeaponAsks": "იარაღის {{name}} მიღება საზოგადოებიდან ვერ მოხერხდა. ის ჯერ გეკითხება: {{question}} დასაყენებლად გახსენი {{item}} საზოგადოებაში.",
+      "couldntGetWeaponCommunity": "იარაღის {{name}} მიღება საზოგადოებიდან ვერ მოხერხდა ({{reason}}).",
+      "couldntGetWeaponPlain": "იარაღის {{name}} მიღება საზოგადოებიდან ვერ მოხერხდა.",
+      "customWeaponsNeedEach": "მისი საკუთარი იარაღები წრიულად ერთმანეთზეა დამოკიდებული, ამიტომ არ დაყენდა."
     },
     "communitylib": {
       "couldntCopyToTheServer": "სერვერზე კოპირება ვერ მოხერხდა: {{name}} ({{reason}}).",
@@ -2484,7 +2522,11 @@
       "theresNoEarlierVersion": "წინა ვერსია არ ინახება.",
       "theresNoGameModeStudio": "მასში სტუდიის გრაფი არ არის.",
       "theresNoNewerVersion": "უფრო ახალი ვერსია სიაში არ არის.",
-      "thisServerHasNoGame": "ამ სერვერს რეჟიმების მენიუ ჯერ არ აქვს. ჯერ დააყენე („მოდები“)."
+      "thisServerHasNoGame": "ამ სერვერს რეჟიმების მენიუ ჯერ არ აქვს. ჯერ დააყენე („მოდები“).",
+      "newVersionDropsUsedMany": "ახალ ვერსიას {{names}} აღარ მოაქვს, {{users}} კი მას ჯერ კიდევ იყენებენ; შენთან ძველი დარჩა.",
+      "newVersionDropsUsedOne": "ახალ ვერსიას {{names}} აღარ მოაქვს, {{users}} კი მას ჯერ კიდევ იყენებს; შენთან ძველი დარჩა.",
+      "notRemovedStillSpawnMany": "არ წაიშალა: {{names}} ჯერ კიდევ მის არსებებს აჩენენ. ჯერ ისინი წაშალე ან შეცვალე.",
+      "notRemovedStillSpawnsOne": "არ წაიშალა: {{names}} ჯერ კიდევ მის არსებებს აჩენს. ჯერ ის წაშალე ან შეცვალე."
     },
     "compile": {
       "addCordonBoxFirst": "ჯერ კორდონის ყუთი დაამატე.",
@@ -2987,7 +3029,10 @@
       "theMapCouldntBeCopied": "რუკის კოპირება ვერ მოხერხდა ({{reason}}).",
       "theresNoSimulationRunning": "სიმულაცია არ მიმდინარეობს.",
       "yourNightBusyGame": "Counter-Strike გახსნილია. დახურე და მერე დააჭირე „ბოტებმა ითამაშონ“.",
-      "yourNightBusyServer": "შენი სერვერი „{{name}}“ გაშვებულია. გააჩერე და მერე დააჭირე „ბოტებმა ითამაშონ“."
+      "yourNightBusyServer": "შენი სერვერი „{{name}}“ გაშვებულია. გააჩერე და მერე დააჭირე „ბოტებმა ითამაშონ“.",
+      "mapHasNoPlan": "ამ რუკას არ აქვს {{side}} გეგმა სახელით \"{{name}}\". ჯერ შეინახე ის „ტაქტიკაში“.",
+      "pickLeastOneStock": "შესადარებლად აირჩიე ერთი სტანდარტული იარაღი მაინც.",
+      "pickOneGamesCustom": "შესამოწმებლად აირჩიე ამ თამაშის ერთ-ერთი საკუთარი იარაღი."
     },
     "hints": {
       "couldntMakeTheMapsFolder": "რუკების საქაღალდის შექმნა ვერ მოხერხდა ({{reason}}).",
@@ -3068,7 +3113,16 @@
       "saved": "შენახულია სახელით {{file}}.",
       "thatFileHasNoKinds": "ამ ფაილში პერსონაჟების ტიპები არ არის ([archetypes] განყოფილება). people.ini-ია?",
       "theresNoEarlierPeopleIni": "ადრინდელი people.ini არ ინახება.",
-      "thisServerIsOnAnother": "ეს სერვერი სხვა კომპიუტერზეა: მისი ბოტების პერსონაჟები იქ შეცვალე."
+      "thisServerIsOnAnother": "ეს სერვერი სხვა კომპიუტერზეა: მისი ბოტების პერსონაჟები იქ შეცვალე.",
+      "botsDontType": "ბოტები \"{{lang}}\" ენაზე არ წერენ.",
+      "notSaved": "არ შეინახა: {{text}}",
+      "notSavedIsntHobby": "არ შეინახა: \"{{id}}\" ჰობის id არ არის.",
+      "notSavedWhatBots": "არ შეინახა: როგორ ეძახიან ბოტები {{name}}-ს {{lang}} ენაზე (\"{{word}}\"): {{text}}.",
+      "played": {
+        "theresRoomNamedBots": "სახელიანი ბოტებისთვის {{max}} ადგილია და ყველა დაკავებულია: ჯერ ერთი გაიყვანე."
+      },
+      "thatsOverMbNot": "ეს 1 MB-ზე მეტია: ბოტის პროფილი არ არის.",
+      "theresRoomNamedBots": "სახელიანი ბოტებისთვის {{max}} ადგილია და ყველა დაკავებულია: ნაკლები შემოიყვანე, ან ჯერ ზოგი გაიყვანე."
     },
     "playercfg": {
       "couldntKeepCopyOld": "შენი ძველი ფაილის ({{file}}) ასლის შენახვა ვერ მოხერხდა: {{reason}}",
@@ -3427,7 +3481,150 @@
         "cantRename": "ფაილისთვის {{path}} საკუთარი სახელის მიცემა ვერ მოხერხდა ({{reason}})."
       },
       "shownBytes": "თამაშისთვის ეს ძალიან გრძელია. მასში ეტევა {{max}} უბრალო ლათინური ასო (A-დან Z-მდე), ან დაახლოებით {{half}} აქცენტიანი, კირილიცის ან ბერძნული ასო, ან {{third}} ჩინური, იაპონური ან კორეული.",
-      "shownUndrawn": "ამ ასოებიდან ზოგს თამაში ვერ ხატავს: მოთამაშეები დაინახავენ კვადრატებს ან არეულ რიგში დალაგებულ ასოებს. მუშაობს ინგლისური, აქცენტიანი, ბერძნული, კირილიცის, ჩინური, იაპონური და კორეული ასოები."
+      "shownUndrawn": "ამ ასოებიდან ზოგს თამაში ვერ ხატავს: მოთამაშეები დაინახავენ კვადრატებს ან არეულ რიგში დალაგებულ ასოებს. მუშაობს ინგლისური, აქცენტიანი, ბერძნული, კირილიცის, ჩინური, იაპონური და კორეული ასოები.",
+      "couldntRemove": "{{path}}-ის წაშლა ვერ მოხერხდა: {{reason}}",
+      "fileTooBigSettings": "ეს ფაილი პარამეტრების ფაილისთვის ზედმეტად დიდია."
+    },
+    "botTest": {
+      "addSpawnPointsFirst": "ჯერ გაჩენის წერტილები დაამატე: ბოტებს დასაწყები ადგილი სჭირდებათ (ტერორისტების სპაუნი, info_player_deathmatch, და CT-ის სპაუნი, info_player_start).",
+      "botsArentTryingMap": "ბოტები ახლა რუკას არ ცდიან.",
+      "compileDidntFinish": "კომპილაცია არ დასრულდა.",
+      "compilerWasStartedSomething": "კომპილერი რაღაც სხვამ გაუშვა.",
+      "couldntKeepResult": "შედეგის შენახვა ვერ მოხერხდა ({{reason}}).",
+      "isntGameModesId": "ეს თამაშის რეჟიმის id არ არის (ასოები, ციფრები, _ და -, მაქსიმუმ 32).",
+      "lonerStrikeHitInternal": "სანამ ბოტები რუკას ცდიდნენ, Loner-Strike-ს შიდა შეცდომა მოუვიდა. სცადე თავიდან, და თუ განმეორდა, „პარამეტრებიდან“ დიაგნოსტიკა დააკოპირე.",
+      "mapCantKeepResult": "ამ რუკას შედეგის შენახვა არ შეუძლია.",
+      "mapSimulatorWasStarted": "რუკის სიმულატორი რაღაც სხვამ გაუშვა.",
+      "setupStartedSomethingElse": "სანამ ბოტები რუკას სწავლობდნენ, დაყენებამ რაღაც სხვა გაუშვა.",
+      "simulationMadeNoReport": "სიმულაციამ ანგარიში არ შექმნა.",
+      "simulationsReportCouldntRead": "სიმულაციის ანგარიშის წაკითხვა ვერ მოხერხდა.",
+      "teachingBotsDidntStart": "ბოტების სწავლება არ დაიწყო.",
+      "tookTooLongWas": "ზედმეტად დიდხანს გაგრძელდა, ამიტომ შეჩერდა.",
+      "tryingMapBotsCompiles": "რუკის ბოტებით ცდა ჯერ მას აკომპილირებს, კომპილაციას კი SDHLT სჭირდება, უფასო GoldSrc რუკების კომპილერი. ჯერ ჩამოტვირთე ის „კომპილაციის“ პანელში."
+    },
+    "botchat": {
+      "botsDontType": "ბოტები \"{{lang}}\" ენაზე არ წერენ.",
+      "couldntPutBack": "{{file}}-ის დაბრუნება ვერ მოხერხდა: {{reason}}",
+      "serverAnotherComputerEdit": "ეს სერვერი სხვა კომპიუტერზეა: მისი ბოტების ჩატი იქ შეცვალე.",
+      "theresNoEarlierCopy": "შენი {{lang}} ფრაზების წინა ასლი შენახული არ არის."
+    },
+    "drillShare": {
+      "downloadHasNoDrill": "ჩამოტვირთულში სავარჯიშო არ არის.",
+      "downloadsDrillDoesntCheck": "ჩამოტვირთულმა სავარჯიშომ შემოწმება ვერ გაიარა ({{reason}}), ამიტომ არ დაემატა.",
+      "downloadsFileIsntLoner": "ჩამოტვირთული ფაილი Loner-Strike-ის სავარჯიშო არ არის, ამიტომ არ დაემატა.",
+      "drillDownloadIsntOne": "ჩამოტვირთული სავარჯიშო ის არ არის, რასაც მისი საზოგადოების გვერდი ამბობს (სხვა რუკა ან ტიპი), ამიტომ არ დაემატა.",
+      "drillFileHasSomething": "სავარჯიშოს ფაილში ისეთი რამ არის, რაც სავარჯიშოს არ აქვს ({{part}}\"{{key}}\"), ამიტომ არ დაემატა.",
+      "drillFileTooBig": "სავარჯიშოს ფაილი სავარჯიშოსთვის ზედმეტად დიდია, ამიტომ არ დაემატა.",
+      "drillHasMoreThan": "სავარჯიშოს {{max}}-ზე მეტი წერტილი აქვს, ამიტომ არ დაემატა.",
+      "drillTooBigShare": "სავარჯიშო გასაზიარებლად ზედმეტად დიდია.",
+      "drillsDownloadHasFile": "სავარჯიშოს ჩამოტვირთულში ისეთი ფაილია, რაც სავარჯიშოს არ აქვს (\"{{name}}\"), ამიტომ არ დაემატა."
+    },
+    "modelists": {
+      "couldntRead": "{{path}}-ის წაკითხვა ვერ მოხერხდა."
+    },
+    "playerSkins": {
+      "clanTagModelIsnt": "ეს კლანის ტეგი ან მოდელი გამოუსადეგარია.",
+      "couldntFindPlaceModel": "მოდელზე ეს ადგილი ვერ მოიძებნა.",
+      "couldntSaveSkin": "სკინის შენახვა ვერ მოხერხდა.",
+      "couldntWrite": "{{path}}-ის ჩაწერა ვერ მოხერხდა: {{reason}}",
+      "isntStockPlayerModel": "ეს თამაშის სტანდარტული მოთამაშის მოდელი არ არის.",
+      "isntWeaponPlayerModel": "ეს არ არის იარაღის ან მოთამაშის მოდელი, რომელსაც სკინების სტუდია იცნობს.",
+      "logoDidntLandModel": "ლოგო მოდელზე არ დაჯდა.",
+      "logoEmpty": "ეს ლოგო ცარიელია.",
+      "logoIsntReadablePng": "ეს ლოგო წაკითხვადი PNG არ არის.",
+      "noneThosePlacesModel": "ამ ადგილებიდან არცერთი არ არის ამ მოდელზე.",
+      "playerModelIsntYour": "მოთამაშის ეს მოდელი შენს თამაშში არ არის.",
+      "skinIsntPlayerSkin": "ეს სკინი მოთამაშის სკინი არ არის.",
+      "skinsModelIsntYour": "ამ სკინის მოდელი შენს თამაშში არ არის.",
+      "stickersDontGoHands": "სტიკერები ხელებზე არ ეკვრის.",
+      "vipsSkinCantWorn": "VIP-ის სკინს გუნდში ვერ ჩაიცვამ.",
+      "weaponIsntYourGame": "ეს იარაღი შენს თამაშში არ არის."
+    },
+    "skinParts": {
+      "amount": "რაოდენობა 0-დან 100-მდეა.",
+      "hueTurnDegrees": "ტონის შემობრუნება -360-დან 360 გრადუსამდეა.",
+      "isntColorRrggbb": "ეს ფერი არ არის (#rrggbb).",
+      "isntSomethingSkinStudio": "ამას სკინების სტუდია სკინს ვერ გაუკეთებს.",
+      "isntYourGame": "ეს შენს თამაშში არ არის.",
+      "nameNewSkin": "ახალ სკინს სახელი დაარქვი.",
+      "recolorModeTintHue": "ხელახლა შეღებვის რეჟიმია tint, hue ან color.",
+      "sayColorRrggbb": "მიუთითე ფერი (#rrggbb).",
+      "sayHowFarTurn": "მიუთითე, რამდენად შემოვაბრუნოთ ტონი (-180-დან 180 გრადუსამდე).",
+      "sayWeaponAkDeagle": "მიუთითე იარაღი (ak47, deagle, player:gign, hands...) ან სკინის id.",
+      "sayWhichPartId": "მიუთითე, რომელი ნაწილი (მისი id ან სახელი: grip, barrel, slide...).",
+      "skinDamaged": "ეს სკინი დაზიანებულია.",
+      "skinNot": "ეს სკინი {{skin}}-ისთვისაა და არა {{weapon}}-ისთვის."
+    },
+    "skinTrim": {
+      "couldntSaveSkin": "სკინის შენახვა ვერ მოხერხდა.",
+      "isntColor": "ეს ფერი არ არის.",
+      "noneWeaponsModelsYour": "შენს თამაშში ამ იარაღის არცერთ მოდელს არ აქვს მორთულობა, რომელსაც Loner-Strike იცნობს.",
+      "weaponHasNoTrim": "ამ იარაღს შესაღები მორთულობა არ აქვს.",
+      "weaponIsntYourGame": "ეს იარაღი შენს თამაშში არ არის."
+    },
+    "skins": {
+      "addYourGamebananaProfile": "დაამატე შენი GameBanana-ს პროფილის ბმული: საზოგადოება შენს გაზიარებულს შენი GameBanana-ს ანგარიშის სახელით აჩვენებს.",
+      "changedDidntReadBack": "შეცვლილი {{path}} ხელახლა ვერ წაიკითხა: {{reason}}",
+      "couldntFindPlaceModel": "ამ მოდელზე ეს ადგილი ვერ მოიძებნა.",
+      "couldntSaveSkin": "სკინის შენახვა ვერ მოხერხდა: {{reason}}",
+      "downloadHasNoSkin": "ჩამოტვირთულში სკინი არ არის.",
+      "giveYourSkinName": "შენს სკინს სახელი დაარქვი.",
+      "handsGoServerInside": "ხელები სერვერზე თითოეული იარაღის ხედის მოდელის შიგნით მიდის: გააგზავნე იარაღის სკინი.",
+      "handsSkinCanOnly": "ხელების სკინს მხოლოდ ხელების ტექსტურების შეცვლა შეუძლია.",
+      "isntLonerStrikeSkin": "ეს Loner-Strike-ის სკინის ფაილი არ არის (ან უფრო ახალი ვერსიიდანაა).",
+      "isntSavedSkin": "ეს შენახული სკინი არ არის.",
+      "isntWeaponModel": "ეს იარაღის მოდელი არ არის.",
+      "lonerStrikeHitInternal": "Loner-Strike-ს „იარაღის სკინებში“ შიდა შეცდომა მოუვიდა. სცადე თავიდან.",
+      "modelCanHaveMost": "მოდელს მაქსიმუმ {{max}} სტიკერი შეიძლება ჰქონდეს.",
+      "modelIsntGameFolder": "ეს მოდელი თამაშის საქაღალდეში არ არის.",
+      "modelKeepsTexturesAnother": "ეს მოდელი ტექსტურებს სხვა ფაილში ინახავს.",
+      "nobodyPlaysServerCondition": "ამ სერვერზე {{name}}-ით არავინ თამაშობს: ეს Condition Zero-ს კლასია, სერვერზე კი Counter-Strike 1.6 მუშაობს.",
+      "noneYourGamesView": "შენი თამაშის ხედის მოდელებიდან არცერთს არ აქვს ეს ხელების ტექსტურები.",
+      "nothingSkinFitsYour": "ამ სკინიდან არაფერი ერგება შენი თამაშის მოდელებს. {{details}}",
+      "pictureEmpty": "ეს სურათი ცარიელია.",
+      "pictureIsntReadable": "ეს სურათი ვერ იკითხება.",
+      "pictureIsntReadablePng": "ეს სურათი წაკითხვადი PNG არ არის (მაქსიმუმ 1024×1024).",
+      "pictureIsntReadablePngPlain": "ეს სურათი წაკითხვადი PNG არ არის.",
+      "pictureTexture": "სურათი {{width}}×{{height}}-ია, ტექსტურა კი {{w}}×{{h}}.",
+      "pictureTooBig": "ეს სურათი ზედმეტად დიდია.",
+      "skinDoesntChangeAny": "ეს სკინი არცერთ ტექსტურას არ ცვლის.",
+      "skinDownloadAnotherWeapon": "ჩამოტვირთული სკინი სხვა იარაღისთვისაა, ვიდრე მისი საზოგადოების გვერდი ამბობს, ამიტომ არ დაემატა.",
+      "skinFileDamaged": "სკინის ეს ფაილი დაზიანებულია.",
+      "skinHasModelUnknown": "ამ სკინს მოდელი უცნობ ადგილას აქვს.",
+      "skinHasNoModels": "ამ სკინს მოდელები არ აქვს.",
+      "skinHasTextureImpossible": "ამ სკინს შეუძლებელი ზომის ტექსტურა აქვს.",
+      "skinHasTextureWithout": "ამ სკინს სურათის გარეშე ტექსტურა აქვს.",
+      "skinHasTooMany": "ამ სკინს ზედმეტად ბევრი ტექსტურა აქვს.",
+      "skinIsnt": "ეს სკინი ჩართული არ არის.",
+      "skinNamesFileIsnt": "ეს სკინი ასახელებს ფაილს, რომელიც იარაღის მოდელი არ არის.",
+      "skinTooBigShare": "სკინი გასაზიარებლად ზედმეტად დიდია.",
+      "skinWeaponLonerStrike": "ეს სკინი ისეთი იარაღისთვისაა, რომელსაც Loner-Strike არ იცნობს.",
+      "skinsDownloadHasFile": "სკინის ჩამოტვირთულში ისეთი ფაილია, რაც სკინს არ აქვს (\"{{name}}\"), ამიტომ არ დაემატა.",
+      "skinsWeaponIsntYour": "ამ სკინის იარაღი შენს თამაშში არ არის (იარაღის სტუდიის წაშლილი იარაღი?).",
+      "stickersLandMoreTexture": "სტიკერები იმაზე მეტ ტექსტურაზე ხვდება, ვიდრე სკინების სტუდია ერთბაშად ამუშავებს (ამ მოდელის ტექსტურები უჩვეულოდ დიდია).",
+      "vipsModelCantGo": "VIP-ის მოდელი სერვერზე ცალკე ვერ წავა.",
+      "weaponStudioWeaponsSkin": "იარაღის სტუდიის იარაღის სკინი სერვერზე იარაღთან ერთად მიდის („ჩემი იარაღის გაგზავნა“ იარაღის სტუდიაში)."
+    },
+    "standalone": {
+      "couldntCopyAmxx": "{{plugin}}.amxx-ის კოპირება ვერ მოხერხდა ({{reason}}).",
+      "couldntMakeExportsFolder": "ექსპორტის საქაღალდის შექმნა ვერ მოხერხდა ({{reason}}).",
+      "couldntMakeExportsWork": "ექსპორტის სამუშაო საქაღალდის შექმნა ვერ მოხერხდა ({{reason}}).",
+      "couldntSaveExport": "ექსპორტის შენახვა ვერ მოხერხდა ({{reason}})."
+    },
+    "weaponSend": {
+      "cantNamedWeaponsIni": "ამის weapons.ini-ში დასახელება არ შეიძლება.",
+      "couldntSaveWeaponsIni": "weapons.ini-ის შენახვა ვერ მოხერხდა ({{reason}})."
+    },
+    "weaponShare": {
+      "addYourGamebananaProfile": "დაამატე შენი GameBanana-ს პროფილის ბმული: გაზიარებული იარაღები შენი GameBanana-ს ანგარიშით სახელდება.",
+      "downloadHasNoWeapon": "ამ ჩამოტვირთულში იარაღი არ არის (weapons/weapons.ini).",
+      "packageCantNamedWeapons": "ამ პაკეტის weapons.ini-ში დასახელება არ შეიძლება.",
+      "theresNoWeaponCalled": "შენს იარაღებში {{name}} სახელით იარაღი არ არის. ჯერ შეინახე ის იარაღის სტუდიაში.",
+      "usesMoreThanYour": "ის შენი საკუთარი იარაღებიდან {{max}}-ზე მეტს იყენებს: ერთდროულად ნაკლები გააზიარე.",
+      "weaponNeedsMoreThan": "ამ იარაღს 8-ზე მეტი სხვა იარაღი სჭირდება: ერთდროულად ნაკლები გააზიარე.",
+      "weaponsArentNamedWho": "მისი იარაღები გამზიარებლის სახელით არ არის დასახელებული: არ დაყენდა.",
+      "weaponsDownloadCantRead": "ამ ჩამოტვირთულში იარაღები ვერ იკითხება (weapons/weapons.ini).",
+      "weaponsFilesAreToo": "იარაღის ფაილები გასაზიარებლად ზედმეტად დიდია (მაქსიმუმ 64 MB)."
     }
   },
   "tray": {
@@ -3458,7 +3655,9 @@
     "turnOffFailed": "სერვერზე ხმის გამორთვა ვერ მოხერხდა ({{reason}}). სცადე თავიდან; თუ ისევ არ გამოვა, შეამოწმე სერვერის პანელი „უსაფრთხოება და მდგომარეობა“.",
     "unknownLanguage": "ხმოვანმა ბრძანებებმა ეს ენა არ იციან.",
     "voiceDidntStartTryTurning": "ხმა არ ჩაირთო ({{reason}}). სცადე გამორთვა და ისევ ჩართვა, ან წაშლა და ხელახლა დაყენება.",
-    "voiceOnALinuxServer": "Linux სერვერზე ხმა მისი გვერდიდან ყენდება."
+    "voiceOnALinuxServer": "Linux სერვერზე ხმა მისი გვერდიდან ყენდება.",
+    "processorTooOldForVoice": "ამ კომპიუტერის პროცესორი ხმოვანი ბრძანებებისთვის ზედმეტად ძველია: მათ AVX2 სჭირდებათ, რომელიც Intel-ის პროცესორებს 2013 წლიდან აქვს, AMD-ს კი 2015 წლიდან.",
+    "voiceProgramMissingApp": "აპში ხმის პროგრამა აკლია. შეიძლება ანტივირუსმა წაშალა: ანტივირუსში Loner-Strike-ის საქაღალდეს მიეცი ნებართვა, მერე Loner-Strike ხელახლა დააყენე."
   },
   "webstatus": {
     "couldntSaveTheDiscordLink": "Discord-ის ბმულის შენახვა ვერ მოხერხდა ({{reason}}).",
@@ -3481,7 +3680,11 @@
     "useHttps": "ჰოსტისთვის {{host}} გამოიყენე https://.",
     "useHttpsSiteOwn": "ჰოსტისთვის {{host}} გამოიყენე https://. http://-ის გამოყენება მხოლოდ შენს კომპიუტერზე არსებულ საიტს (localhost) შეუძლია.",
     "waitForTheServersSetup": "ჯერ დაელოდე სერვერის დაყენების დასრულებას.",
-    "websiteDownloadsDiscordServers": "„ვებსაიტი, ჩამოტვირთვები და Discord“ Linux მანქანაზე მყოფი სერვერებისთვისაა."
+    "websiteDownloadsDiscordServers": "„ვებსაიტი, ჩამოტვირთვები და Discord“ Linux მანქანაზე მყოფი სერვერებისთვისაა.",
+    "addressAlreadyUsed": "\"{{name}}\" უკვე იყენებს {{host}}-ს. სხვა მისამართი აირჩიე.",
+    "enterNameLikeStatus": "შეიყვანე სახელი, მაგალითად status.example.com.",
+    "notADiscordWebhookLink": "ეს Discord-ის ვებჰუკის ბმული არ არის. Discord-ში გახსენი არხის პარამეტრები (Edit Channel), მერე Integrations, მერე Webhooks. შექმენი ახალი ვებჰუკი და დააჭირე Copy Webhook URL-ს.",
+    "notASiteAddress": "\"{{site}}\" საიტის მისამართი არ არის. შეიყვანე მაგალითად https://example.com."
   },
   "welcome": {
     "enterWebAddressStarts": "მიუთითე ვებმისამართი, რომელიც https://-ით იწყება.",
@@ -3490,5 +3693,36 @@
     "thatWebAddressDoesntLook": "ეს ვებმისამართი სწორად არ გამოიყურება.",
     "unknownStyle": "უცნობი სტილი.",
     "writePageFirstPick": "ჯერ დაწერე გვერდი, ან აირჩიე ჩაშენებული."
+  },
+  "modetables": {
+    "isntLootTable": "ეს ლუტის ცხრილი არ არის.",
+    "isntMode": "ეს რეჟიმი არ არის.",
+    "lootTableNeedsItems": "ლუტის ცხრილს 1-დან 64-მდე ნივთი სჭირდება.",
+    "modeHasNoLoot": "ამ რეჟიმს ლუტის ცხრილები არ აქვს.",
+    "tableIsntOneModes": "ეს ცხრილი ამ რეჟიმს არ ეკუთვნის."
+  },
+  "share": {
+    "card": {
+      "cardCouldntDrawn": "ბარათის დახატვა ვერ მოხერხდა ({{reason}}).",
+      "cardCouldntSavedPicture": "ბარათის სურათად შენახვა ვერ მოხერხდა ({{reason}}).",
+      "cardsSizeOutRange": "ბარათის ზომა დასაშვებ ფარგლებს სცდება.",
+      "isntPicture": "ეს სურათი არ არის.",
+      "pictureTooBig": "ეს სურათი ზედმეტად დიდია.",
+      "picturesCardArePng": "ბარათზე სურათები PNG ან JPEG ფორმატისაა.",
+      "picturesNameLettersDigits": "სურათის სახელში მხოლოდ ასოები, ციფრები და _ შეიძლება.",
+      "picturesSizeOutRange": "ამ სურათის ზომა დასაშვებ ფარგლებს სცდება.",
+      "theresNoCardCalled": "ბარათი სახელით \"{{name}}\" არ არსებობს.",
+      "thosePicturesAreToo": "ეს სურათები ერთად ზედმეტად დიდია."
+    },
+    "native": {
+      "couldntCopyPictureSave": "სურათის კოპირება ვერ მოხერხდა ({{reason}}). სანაცვლოდ შეინახე.",
+      "couldntHandPictureWindows": "სურათის Windows-ისთვის გადაცემა ვერ მოხერხდა ({{reason}}).",
+      "couldntReachClipboardSave": "ბუფერთან წვდომა ვერ მოხერხდა ({{reason}}). სანაცვლოდ სურათი შეინახე.",
+      "lonerStrikeWindowIsnt": "Loner-Strike-ის ფანჯარა ღია არ არის.",
+      "shareSheetDidntOpen": "გაზიარების მენიუ არ გაიხსნა.",
+      "shareWindowDidntOpen": "გაზიარების ფანჯარა არ გაიხსნა ({{reason}}).",
+      "shareWindowDidntOpenPlain": "გაზიარების ფანჯარა არ გაიხსნა.",
+      "systemHasNoShare": "ამ სისტემას გაზიარების მენიუ არ აქვს. სანაცვლოდ სურათი შეინახე ან დააკოპირე."
+    }
   }
 }

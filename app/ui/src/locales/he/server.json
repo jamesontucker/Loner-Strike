@@ -227,7 +227,9 @@
     "linuxPackUnpack": "לא ניתן לפרוס את חבילת הקולות.",
     "linuxServiceStays": "את השירות שלה לא ניתן היה להסיר.",
     "linuxSetUpFailed": "לא ניתן להגדיר קולות בוטים בשרת ({{reason}}). אפשר לנסות שוב.",
-    "modelStillStopping": "ההורדה של מודל הקול עדיין בעצירה. אפשר לנסות שוב בעוד דקה."
+    "modelStillStopping": "ההורדה של מודל הקול עדיין בעצירה. אפשר לנסות שוב בעוד דקה.",
+    "copyLonerStrikeDoesnt": "בעותק הזה של Loner-Strike אין את תוכנת המשפטים החיים לשרתי Linux. התקנה מחדש של האפליקציה אמורה לתקן את זה.",
+    "couldntDeleteVoiceModel": "לא ניתן למחוק את מודל הקול ({{reason}})."
   },
   "browser": {
     "couldntReachLonerStrike": "אין חיבור לרשימת השרתים של Loner-Strike.",
@@ -494,7 +496,11 @@
     "vacationAhead": "על חופשה מודיעים לפחות יומיים מראש.",
     "vacationLonger": "זה יותר מ־{{max}} ימי החופשה בעונה (נשארו {{left}}).",
     "wantsAwp": "ל־{{name}} יש תנאי: רק בתפקיד AWPer, וכבר יש לכם AWPer.",
-    "whoSitsOut": "צריך לבחור מי יושב בחוץ בערב הזה."
+    "whoSitsOut": "צריך לבחור מי יושב בחוץ בערב הזה.",
+    "statsExport": {
+      "couldntFindFreeFolder": "לא נמצא שם פנוי לתיקייה במקום הזה.",
+      "couldntSaveAboutFile": "לא ניתן לשמור את קובץ ההסבר: {{reason}}"
+    }
   },
   "chatwords": {
     "couldntSave": "לא ניתן לשמור את פקודות הצ'אט ({{reason}}).",
@@ -708,7 +714,9 @@
     "serverIsntMore": "השרת הזה כבר לא קיים.",
     "thatDidntFinish": "זה לא הסתיים.",
     "theCheckDidntFinish": "הבדיקה לא הסתיימה.",
-    "thisServerRunsAHam": "השרת הזה מריץ מודול Ham Sandwich שהוא לא הגרסה המתוקנת של Loner-Strike. המודול הרשמי משתמש בזיכרון ששוחרר כשהמפה מתחלפת, ושרתים קורסים בגללו."
+    "thisServerRunsAHam": "השרת הזה מריץ מודול Ham Sandwich שהוא לא הגרסה המתוקנת של Loner-Strike. המודול הרשמי משתמש בזיכרון ששוחרר כשהמפה מתחלפת, ושרתים קורסים בגללו.",
+    "linkDiscordStatusChannelFirst": "קודם צריך לקשר את ערוץ הסטטוס של השרת ב־Discord (\"אתר, הורדות ו־Discord\"), ואז להפעיל את זה.",
+    "pasteDiscordWebhookFirst": "קודם צריך להדביק את קישור ה־webhook של ערוץ ה־Discord, ואז להפעיל את זה."
   },
   "creatures": {
     "check": {
@@ -1290,7 +1298,8 @@
     "stoppedBotsLearnedMaps_other": "נעצר. הבוטים למדו {{learned}} מתוך {{count}} מפות.",
     "theHiddenServerDidntStart": "השרת המוסתר לא עלה ({{reason}}).",
     "theHiddenServersStartFile": "לא ניתן לכתוב את קובץ ההפעלה של השרת המוסתר ({{reason}}).",
-    "valvesServerForCameWithout": "השרת של Valve בשביל {{game}} הגיע בלי בוטים, ולמשחק שלך אין בוטים להשאיל לו. יש לפתוח את \"מודים\" וללחוץ על \"תיקון\", ואז לנסות שוב."
+    "valvesServerForCameWithout": "השרת של Valve בשביל {{game}} הגיע בלי בוטים, ולמשחק שלך אין בוטים להשאיל לו. יש לפתוח את \"מודים\" וללחוץ על \"תיקון\", ואז לנסות שוב.",
+    "lonerStrikeIsntSet": "Loner-Strike לא מוגדרת במשחק הזה"
   },
   "notify": {
     "badKind": "זו לא אחת ההתראות של Career.",
@@ -1545,7 +1554,9 @@
     "serverIsntSetUp": "השרת הזה לא מוגדר.",
     "serversConsolePasswordIsnt": "סיסמת הקונסולה של השרת עוד לא קיימת. יש להפעיל את השרת פעם אחת.",
     "sharedControlServerMade": "השליטה המשותפת בשרת יצרה הזמנה שלא עובדת. אפשר לנסות שוב.",
-    "startServerFirstList": "קודם יש להפעיל את השרת: שירות הרשימות בודק שהוא שלך על ידי פנייה אליו."
+    "startServerFirstList": "קודם יש להפעיל את השרת: שירות הרשימות בודק שהוא שלך על ידי פנייה אליו.",
+    "claimEnded": "הבעלות על השרת הזה הסתיימה (ויתרו עליה, או שמישהו לקח עליו בעלות מחדש). כדי להשתמש בתפקידי הקהילה צריך לקחת עליו בעלות שוב.",
+    "listServiceSaidNo": "שירות הרשימה סירב (סטטוס {{status}})."
   },
   "safety": {
     "couldntKeepCopy": "לא ניתן לשמור עותק ({{reason}}).",
@@ -1770,7 +1781,8 @@
     "verifyPutsBack_two": "האפשרות \"Verify integrity of game files\" של Steam תחזיר {{count}} מהקבצים המקוריים של {{game}}.",
     "verifyPutsBack_other": "האפשרות \"Verify integrity of game files\" של Steam תחזיר {{count}} מהקבצים המקוריים של {{game}}.",
     "botFilesBack": "ב-{{game}} יש שוב את קובצי הבוטים של Loner-Strike. לקבצים האחרים יש גיבוי: הסרת Loner-Strike מחזירה אותם.",
-    "botFilesNotSetUp": "Loner-Strike עדיין לא מותקן במשחק הזה."
+    "botFilesNotSetUp": "Loner-Strike עדיין לא מותקן במשחק הזה.",
+    "couldntReadLonerStrikes": "לא ניתן לקרוא את קובצי ה־include של הפלאגינים של Loner-Strike ({{reason}})."
   },
   "setupApi": {
     "couldntLookForTheGame": "לא ניתן לחפש את המשחק.",
@@ -1787,7 +1799,20 @@
   },
   "sharing": {
     "setUpPlayitGg": "קודם צריך להגדיר את playit.gg.",
-    "theSetupLinkExpiredStart": "קישור ההגדרה פג. יש להתחיל מחדש."
+    "theSetupLinkExpiredStart": "קישור ההגדרה פג. יש להתחיל מחדש.",
+    "couldntReachPlayit": "אין גישה ל־playit.gg. כדאי לבדוק את החיבור לאינטרנט.",
+    "playitAgentNotFound": "playit.gg כבר לא מכיר את המחשב הזה. צריך להתנתק ולהגדיר אותו מחדש.",
+    "playitAgentTooOld": "לפי playit.gg, העותק הזה של playit ישן מדי. עדכון של Loner-Strike יעדכן גם אותו.",
+    "playitCodeExpired": "התוקף של קישור ההגדרה פג. יש להתחיל מחדש.",
+    "playitComputerOff": "המחשב הזה כבוי ב־playit.gg. אפשר להפעיל אותו שוב שם.",
+    "playitPickingAddress": "playit.gg עדיין בוחר כתובת. זה יכול לקחת דקה.",
+    "playitSaid": "playit.gg ענה: {{reason}}",
+    "playitSaysRestart": "playit.gg אומר: {{reason}}. צריך לעצור את השיתוף ולהתחיל אותו שוב.",
+    "playitTooManyComputers": "לחשבון ה־playit.gg שלך מחוברים יותר מדי מחשבים. צריך להסיר מחשב ישן ב־playit.gg.",
+    "playitTunnelOff": "השיתוף של המשחק הזה כבוי ב־playit.gg. אפשר להפעיל אותו שוב שם.",
+    "playitUserRejected": "ההגדרה בוטלה ב־playit.gg.",
+    "playitVerifyEmail": "צריך לאמת את האימייל ב־playit.gg (לבדוק את תיבת הדואר), ואז ללחוץ שוב על \"התחלת השיתוף\".",
+    "playitWantsPremium": "בשביל זה playit.gg דורש חשבון Premium בתשלום. אפשר להשתמש ב\"ישיר\" או בלאן וירטואלי במקום."
   },
   "smartchat": {
     "anotherDownloadIsStillGoing": "הורדה אחרת עדיין רצה. אפשר לנסות שוב כשהיא תסתיים.",
@@ -1833,7 +1858,8 @@
     },
     "smarterChatDoesntRun": "\"שיחת AI\" עוד לא רצה על סוג המחשב הזה.",
     "tooSlowSoAWritten": "איטי מדי, ולכן ישמש משפט כתוב מראש.",
-    "typeSomethingFirst": "קודם צריך להקליד משהו."
+    "typeSomethingFirst": "קודם צריך להקליד משהו.",
+    "notInTheLinuxAppYet": "\"שיחת AI\" עדיין לא קיימת באפליקציית Linux: לתוכנה שמריצה את המודל שלה אין כאן עדיין גרסת Linux."
   },
   "sounds": {
     "alreadyTrackName": "כבר יש שם רצועה בשם הזה.",
@@ -2424,7 +2450,9 @@
       "noRoom": "אין מקום לתמונות של הקליפ בכונן של המשחק (צריך בערך {{gb}} GB פנויים לזמן מה).",
       "nothingRecorded": "המשחק נסגר בלי להקליט את הקליפ. כדאי לצפות בדמו פעם אחת כדי לוודא שהוא מתנגן, ואז לנסות שוב.",
       "oneAtATime": "כבר יש קליפ בהכנה. אפשר לחכות לו או לעצור אותו.",
-      "tookTooLong": "למשחק לקח יותר מדי זמן להריץ את הדמו, ולכן הוא נסגר."
+      "tookTooLong": "למשחק לקח יותר מדי זמן להריץ את הדמו, ולכן הוא נסגר.",
+      "demoDamagedClipCant": "הדמו הזה פגום, ולכן אי אפשר ליצור ממנו קליפ.",
+      "lonerStrikeHitInternal": "ב־Loner-Strike הייתה שגיאה פנימית ביצירת הקליפ."
     },
     "community": {
       "atMostScreenshots": "עד {{max}} צילומי מסך.",
@@ -2489,7 +2517,17 @@
       "theGraphHasProblemsFix": "יש בעיות בגרף. קודם יש לתקן אותן ב\"סטודיו מצבי משחק\".",
       "thePackageHasTheSame": "בחבילה יש את אותו קובץ יותר מפעם אחת ({{clashed}}). אפשר לבקש מהיוצר לארוז אותה שוב.",
       "thePackageWouldBeOver": "החבילה תהיה גדולה מ־1 GB.",
-      "thisMapWasSharedWithout": "המפה הזו שותפה בלי קובץ המקור הניתן לעריכה, ולכן אי אפשר לעשות לה רמיקס."
+      "thisMapWasSharedWithout": "המפה הזו שותפה בלי קובץ המקור הניתן לעריכה, ולכן אי אפשר לעשות לה רמיקס.",
+      "couldntGetClassAsks": "לא ניתן להביא את הקלאס {{name}} מהקהילה. הוא שואל קודם: {{question}} כדי להתקין אותו צריך לפתוח את {{item}} בקהילה.",
+      "couldntGetClassCommunity": "לא ניתן להביא את הקלאס {{name}} מהקהילה ({{reason}}).",
+      "couldntGetClassPlain": "לא ניתן להביא את הקלאס {{name}} מהקהילה.",
+      "couldntGetCreatureAsks": "לא ניתן להביא את היצור {{name}} מהקהילה. הוא שואל קודם: {{question}} כדי להתקין אותו צריך לפתוח את {{item}} בקהילה.",
+      "couldntGetCreatureCommunity": "לא ניתן להביא את היצור {{name}} מהקהילה ({{reason}}).",
+      "couldntGetCreaturePlain": "לא ניתן להביא את היצור {{name}} מהקהילה.",
+      "couldntGetWeaponAsks": "לא ניתן להביא את הנשק {{name}} מהקהילה. הוא שואל קודם: {{question}} כדי להתקין אותו צריך לפתוח את {{item}} בקהילה.",
+      "couldntGetWeaponCommunity": "לא ניתן להביא את הנשק {{name}} מהקהילה ({{reason}}).",
+      "couldntGetWeaponPlain": "לא ניתן להביא את הנשק {{name}} מהקהילה.",
+      "customWeaponsNeedEach": "הנשקים המותאמים שלו תלויים זה בזה במעגל, ולכן הם לא הותקנו."
     },
     "communitylib": {
       "couldntCopyToTheServer": "לא ניתן להעתיק את {{name}} לשרת ({{reason}}).",
@@ -2523,7 +2561,11 @@
       "theresNoEarlierVersion": "לא נשמרה גרסה קודמת.",
       "theresNoGameModeStudio": "אין בו גרף של \"סטודיו מצבי משחק\".",
       "theresNoNewerVersion": "לא מופיעה גרסה חדשה יותר.",
-      "thisServerHasNoGame": "לשרת הזה עוד אין \"תפריט המצבים\". קודם יש להגדיר אותו (\"מודים\")."
+      "thisServerHasNoGame": "לשרת הזה עוד אין \"תפריט המצבים\". קודם יש להגדיר אותו (\"מודים\").",
+      "newVersionDropsUsedMany": "הגרסה החדשה כבר לא מביאה את {{names}}, ש־{{users}} עדיין משתמשים בו; מה שהיה לך נשאר אצלך.",
+      "newVersionDropsUsedOne": "הגרסה החדשה כבר לא מביאה את {{names}}, ש־{{users}} עדיין משתמש בו; מה שהיה לך נשאר אצלך.",
+      "notRemovedStillSpawnMany": "לא הוסר: {{names}} עדיין עושים ספאון ליצורים שלו. קודם צריך להסיר או לשנות אותם.",
+      "notRemovedStillSpawnsOne": "לא הוסר: {{names}} עדיין עושה ספאון ליצורים שלו. קודם צריך להסיר או לשנות אותו."
     },
     "compile": {
       "addCordonBoxFirst": "קודם צריך להוסיף תיבת תיחום (cordon).",
@@ -3049,7 +3091,10 @@
       "theMapCouldntBeCopied": "לא ניתן להעתיק את המפה ({{reason}}).",
       "theresNoSimulationRunning": "אין סימולציה שרצה.",
       "yourNightBusyGame": "Counter-Strike פתוח. צריך לסגור אותו, ואז ללחוץ על \"לתת לבוטים לשחק\".",
-      "yourNightBusyServer": "השרת שלך \"{{name}}\" רץ. צריך לעצור אותו, ואז ללחוץ על \"לתת לבוטים לשחק\"."
+      "yourNightBusyServer": "השרת שלך \"{{name}}\" רץ. צריך לעצור אותו, ואז ללחוץ על \"לתת לבוטים לשחק\".",
+      "mapHasNoPlan": "במפה הזו אין תוכנית {{side}} בשם \"{{name}}\". קודם צריך לשמור אותה ב\"טקטיקות\".",
+      "pickLeastOneStock": "צריך לבחור לפחות נשק רגיל אחד של המשחק כדי לבדוק מולו.",
+      "pickOneGamesCustom": "צריך לבחור אחד מהנשקים המותאמים של המשחק הזה לבדיקה."
     },
     "hints": {
       "couldntMakeTheMapsFolder": "לא ניתן ליצור את תיקיית המפות ({{reason}}).",
@@ -3133,7 +3178,16 @@
       "saved": "נשמר בשם {{file}}.",
       "thatFileHasNoKinds": "אין בקובץ הזה טיפוסים (חלק [archetypes]). זה באמת people.ini?",
       "theresNoEarlierPeopleIni": "לא נשמר people.ini קודם.",
-      "thisServerIsOnAnother": "השרת הזה נמצא במחשב אחר: עורכים שם את הטיפוסים של הבוטים שלו."
+      "thisServerIsOnAnother": "השרת הזה נמצא במחשב אחר: עורכים שם את הטיפוסים של הבוטים שלו.",
+      "botsDontType": "בוטים לא מקלידים ב־\"{{lang}}\".",
+      "notSaved": "לא נשמר: {{text}}",
+      "notSavedIsntHobby": "לא נשמר: \"{{id}}\" הוא לא מזהה של תחביב.",
+      "notSavedWhatBots": "לא נשמר: איך בוטים קוראים ל־{{name}} ב־{{lang}} (\"{{word}}\"): {{text}}.",
+      "played": {
+        "theresRoomNamedBots": "יש מקום ל־{{max}} בוטים עם שם, והוא מלא: קודם צריך להוציא אחד."
+      },
+      "thatsOverMbNot": "זה יותר מ־1 MB: זה לא פרופיל של בוט.",
+      "theresRoomNamedBots": "יש מקום ל־{{max}} בוטים עם שם, והוא מלא: אפשר להכניס פחות, או קודם להוציא כמה."
     },
     "playercfg": {
       "couldntKeepCopyOld": "לא ניתן לשמור עותק של ה־{{file}} הישן שלך: {{reason}}",
@@ -3498,7 +3552,150 @@
         "cantRename": "לא ניתן לתת ל־{{path}} שם משלו ({{reason}})."
       },
       "shownBytes": "זה ארוך מדי בשביל המשחק. יש בו מקום ל־{{max}} אותיות לטיניות פשוטות (A עד Z), או לכ־{{half}} עם סימנים דיאקריטיים, בקירילית או ביוונית, או ל־{{third}} בסינית, ביפנית או בקוריאנית.",
-      "shownUndrawn": "המשחק לא יכול לצייר חלק מהאותיות האלה: שחקנים יראו ריבועים, או את האותיות בסדר הלא נכון. אותיות באנגלית, עם סימנים דיאקריטיים, ביוונית, בקירילית, בסינית, ביפנית ובקוריאנית עובדות."
+      "shownUndrawn": "המשחק לא יכול לצייר חלק מהאותיות האלה: שחקנים יראו ריבועים, או את האותיות בסדר הלא נכון. אותיות באנגלית, עם סימנים דיאקריטיים, ביוונית, בקירילית, בסינית, ביפנית ובקוריאנית עובדות.",
+      "couldntRemove": "לא ניתן להסיר את {{path}}: {{reason}}",
+      "fileTooBigSettings": "הקובץ הזה גדול מכדי להיות קובץ הגדרות."
+    },
+    "botTest": {
+      "addSpawnPointsFirst": "קודם צריך להוסיף נקודות ספאון: הבוטים צריכים מקום להתחיל בו (ספאון של טרוריסטים, info_player_deathmatch, וספאון של CT, info_player_start).",
+      "botsArentTryingMap": "הבוטים לא מנסים את המפה כרגע.",
+      "compileDidntFinish": "הקומפילציה לא הסתיימה.",
+      "compilerWasStartedSomething": "משהו אחר הפעיל את הקומפיילר.",
+      "couldntKeepResult": "לא ניתן לשמור את התוצאה ({{reason}}).",
+      "isntGameModesId": "זה לא מזהה של מצב משחק (אותיות, ספרות, _ ו־-, לכל היותר 32).",
+      "lonerStrikeHitInternal": "ב־Loner-Strike הייתה שגיאה פנימית בזמן שהבוטים ניסו את המפה. אפשר לנסות שוב, ואם זה חוזר, להעתיק את נתוני האבחון מ\"הגדרות\".",
+      "mapCantKeepResult": "המפה הזו לא יכולה לשמור תוצאה.",
+      "mapSimulatorWasStarted": "משהו אחר הפעיל את סימולטור המפות.",
+      "setupStartedSomethingElse": "ההתקנה הפעילה משהו אחר בזמן שהבוטים למדו את המפה.",
+      "simulationMadeNoReport": "הסימולציה לא הוציאה דוח.",
+      "simulationsReportCouldntRead": "לא ניתן לקרוא את הדוח של הסימולציה.",
+      "teachingBotsDidntStart": "לימוד הבוטים לא התחיל.",
+      "tookTooLongWas": "זה לקח יותר מדי זמן, ולכן זה נעצר.",
+      "tryingMapBotsCompiles": "ניסיון המפה עם בוטים מקמפל אותה קודם, ולקומפילציה צריך את SDHLT, קומפיילר מפות חינמי ל־GoldSrc. קודם צריך להוריד אותו בפאנל \"קומפילציה\"."
+    },
+    "botchat": {
+      "botsDontType": "בוטים לא מקלידים ב־\"{{lang}}\".",
+      "couldntPutBack": "לא ניתן להחזיר את {{file}}: {{reason}}",
+      "serverAnotherComputerEdit": "השרת הזה נמצא במחשב אחר: את צ'אט הבוטים שלו עורכים שם.",
+      "theresNoEarlierCopy": "לא נשמר עותק קודם של המשפטים שלך ב־{{lang}}."
+    },
+    "drillShare": {
+      "downloadHasNoDrill": "אין תרגיל בהורדה.",
+      "downloadsDrillDoesntCheck": "התרגיל בהורדה לא עבר את הבדיקה ({{reason}}), ולכן הוא לא נוסף.",
+      "downloadsFileIsntLoner": "הקובץ בהורדה הוא לא תרגיל של Loner-Strike, ולכן הוא לא נוסף.",
+      "drillDownloadIsntOne": "התרגיל בהורדה הוא לא זה שמופיע בעמוד הקהילה שלו (מפה או סוג אחר), ולכן הוא לא נוסף.",
+      "drillFileHasSomething": "בקובץ התרגיל יש משהו שאין בתרגיל ({{part}}\"{{key}}\"), ולכן הוא לא נוסף.",
+      "drillFileTooBig": "קובץ התרגיל גדול מכדי להיות תרגיל, ולכן הוא לא נוסף.",
+      "drillHasMoreThan": "בתרגיל יש יותר מ־{{max}} נקודות, ולכן הוא לא נוסף.",
+      "drillTooBigShare": "התרגיל גדול מכדי לשתף אותו.",
+      "drillsDownloadHasFile": "בהורדה של התרגיל יש קובץ שאין בתרגיל (\"{{name}}\"), ולכן הוא לא נוסף."
+    },
+    "modelists": {
+      "couldntRead": "לא ניתן לקרוא את {{path}}."
+    },
+    "playerSkins": {
+      "clanTagModelIsnt": "אי אפשר להשתמש בתג הקלאן או במודל הזה.",
+      "couldntFindPlaceModel": "המקום הזה לא נמצא על המודל.",
+      "couldntSaveSkin": "לא ניתן לשמור את הסקין.",
+      "couldntWrite": "לא ניתן לכתוב את {{path}}: {{reason}}",
+      "isntStockPlayerModel": "זה לא מודל שחקן רגיל של המשחק.",
+      "isntWeaponPlayerModel": "זה לא נשק או מודל שחקן שסטודיו סקינים מכיר.",
+      "logoDidntLandModel": "הלוגו לא הונח על המודל.",
+      "logoEmpty": "הלוגו הזה ריק.",
+      "logoIsntReadablePng": "הלוגו הזה הוא לא PNG קריא.",
+      "noneThosePlacesModel": "אף אחד מהמקומות האלה לא נמצא על המודל הזה.",
+      "playerModelIsntYour": "מודל השחקן הזה לא נמצא במשחק שלך.",
+      "skinIsntPlayerSkin": "הסקין הזה הוא לא סקין של שחקן.",
+      "skinsModelIsntYour": "המודל של הסקין הזה לא נמצא במשחק שלך.",
+      "stickersDontGoHands": "מדבקות לא שמים על הידיים.",
+      "vipsSkinCantWorn": "אי אפשר ללבוש את הסקין של ה־VIP בקבוצה.",
+      "weaponIsntYourGame": "הנשק הזה לא נמצא במשחק שלך."
+    },
+    "skinParts": {
+      "amount": "הכמות היא 0 עד 100.",
+      "hueTurnDegrees": "סיבוב הגוון הוא -360 עד 360 מעלות.",
+      "isntColorRrggbb": "זה לא צבע (#rrggbb).",
+      "isntSomethingSkinStudio": "זה לא משהו שסטודיו סקינים יכול לעשות לו סקין.",
+      "isntYourGame": "זה לא נמצא במשחק שלך.",
+      "nameNewSkin": "צריך לתת שם לסקין החדש.",
+      "recolorModeTintHue": "אופן הצביעה מחדש הוא tint, hue או color.",
+      "sayColorRrggbb": "צריך לציין את הצבע (#rrggbb).",
+      "sayHowFarTurn": "צריך לציין בכמה לסובב את הגוון (-180 עד 180 מעלות).",
+      "sayWeaponAkDeagle": "צריך לציין את הנשק (ak47, deagle, player:gign, hands...) או את המזהה של הסקין.",
+      "sayWhichPartId": "צריך לציין איזה חלק (המזהה או השם שלו: grip, barrel, slide...).",
+      "skinDamaged": "הסקין הזה פגום.",
+      "skinNot": "הסקין הזה מיועד ל־{{skin}}, לא ל־{{weapon}}."
+    },
+    "skinTrim": {
+      "couldntSaveSkin": "לא ניתן לשמור את הסקין.",
+      "isntColor": "זה לא צבע.",
+      "noneWeaponsModelsYour": "לאף אחד מהמודלים של הנשק הזה במשחק שלך אין את העיטור ש־Loner-Strike מכירה.",
+      "weaponHasNoTrim": "לנשק הזה אין עיטור לצבוע מחדש.",
+      "weaponIsntYourGame": "הנשק הזה לא נמצא במשחק שלך."
+    },
+    "skins": {
+      "addYourGamebananaProfile": "צריך להוסיף את הקישור לפרופיל ה־GameBanana שלך: הקהילה מציגה את מה שמשותף תחת חשבון ה־GameBanana שלך.",
+      "changedDidntReadBack": "לא ניתן לקרוא שוב את {{path}} אחרי השינוי: {{reason}}",
+      "couldntFindPlaceModel": "המקום הזה לא נמצא על המודל הזה.",
+      "couldntSaveSkin": "לא ניתן לשמור את הסקין: {{reason}}",
+      "downloadHasNoSkin": "אין סקין בהורדה.",
+      "giveYourSkinName": "צריך לתת שם לסקין.",
+      "handsGoServerInside": "הידיים מגיעות לשרת בתוך המודל ביד של כל נשק: צריך לשלוח סקין לנשק.",
+      "handsSkinCanOnly": "סקין לידיים יכול לשנות רק טקסטורות של ידיים.",
+      "isntLonerStrikeSkin": "זה לא קובץ סקין של Loner-Strike (או שהוא מגרסה חדשה יותר).",
+      "isntSavedSkin": "זה לא סקין שמור.",
+      "isntWeaponModel": "זה לא מודל של נשק.",
+      "lonerStrikeHitInternal": "ב־Loner-Strike הייתה שגיאה פנימית ב\"סקינים לנשקים\". אפשר לנסות שוב.",
+      "modelCanHaveMost": "על מודל יכולות להיות לכל היותר {{max}} מדבקות.",
+      "modelIsntGameFolder": "המודל הזה לא נמצא בתיקיית המשחק.",
+      "modelKeepsTexturesAnother": "המודל הזה שומר את הטקסטורות שלו בקובץ אחר.",
+      "nobodyPlaysServerCondition": "אף אחד לא משחק {{name}} בשרת הזה: זה קלאס של Condition Zero, והשרת מריץ Counter-Strike 1.6.",
+      "noneYourGamesView": "לאף אחד מהמודלים ביד במשחק שלך אין את טקסטורות הידיים האלה.",
+      "nothingSkinFitsYour": "שום דבר מהסקין הזה לא מתאים למודלים במשחק שלך. {{details}}",
+      "pictureEmpty": "התמונה הזו ריקה.",
+      "pictureIsntReadable": "לא ניתן לקרוא את התמונה הזו.",
+      "pictureIsntReadablePng": "התמונה הזו היא לא PNG קריא (לכל היותר 1024×1024).",
+      "pictureIsntReadablePngPlain": "התמונה הזו היא לא PNG קריא.",
+      "pictureTexture": "התמונה היא {{width}}×{{height}}, והטקסטורה {{w}}×{{h}}.",
+      "pictureTooBig": "התמונה הזו גדולה מדי.",
+      "skinDoesntChangeAny": "הסקין הזה לא משנה אף טקסטורה.",
+      "skinDownloadAnotherWeapon": "הסקין בהורדה מיועד לנשק אחר ממה שמופיע בעמוד הקהילה שלו, ולכן הוא לא נוסף.",
+      "skinFileDamaged": "קובץ הסקין הזה פגום.",
+      "skinHasModelUnknown": "בסקין הזה יש מודל במקום לא מוכר.",
+      "skinHasNoModels": "בסקין הזה אין מודלים.",
+      "skinHasTextureImpossible": "בסקין הזה יש טקסטורה בגודל בלתי אפשרי.",
+      "skinHasTextureWithout": "בסקין הזה יש טקסטורה בלי התמונה שלה.",
+      "skinHasTooMany": "בסקין הזה יש יותר מדי טקסטורות.",
+      "skinIsnt": "הסקין הזה לא מופעל.",
+      "skinNamesFileIsnt": "הסקין הזה מפנה לקובץ שהוא לא מודל של נשק.",
+      "skinTooBigShare": "הסקין גדול מכדי לשתף אותו.",
+      "skinWeaponLonerStrike": "הסקין הזה מיועד לנשק ש־Loner-Strike לא מכירה.",
+      "skinsDownloadHasFile": "בהורדה של הסקין יש קובץ שאין בסקין (\"{{name}}\"), ולכן הוא לא נוסף.",
+      "skinsWeaponIsntYour": "הנשק של הסקין הזה לא נמצא במשחק שלך (נשק מסטודיו נשקים שהוסר?).",
+      "stickersLandMoreTexture": "המדבקות מכסות יותר טקסטורה ממה שסטודיו סקינים אופה בבת אחת (הטקסטורות של המודל הזה גדולות במיוחד).",
+      "vipsModelCantGo": "המודל של ה־VIP לא יכול לעבור לשרת לבד.",
+      "weaponStudioWeaponsSkin": "סקין של נשק מסטודיו נשקים עובר לשרת יחד עם הנשק (\"שליחת הנשקים שלי\" בסטודיו נשקים)."
+    },
+    "standalone": {
+      "couldntCopyAmxx": "לא ניתן להעתיק את {{plugin}}.amxx ({{reason}}).",
+      "couldntMakeExportsFolder": "לא ניתן ליצור את תיקיית הייצוא ({{reason}}).",
+      "couldntMakeExportsWork": "לא ניתן ליצור את תיקיית העבודה של הייצוא ({{reason}}).",
+      "couldntSaveExport": "לא ניתן לשמור את הייצוא ({{reason}})."
+    },
+    "weaponSend": {
+      "cantNamedWeaponsIni": "אי אפשר לרשום את השם הזה ב־weapons.ini.",
+      "couldntSaveWeaponsIni": "לא ניתן לשמור את weapons.ini ({{reason}})."
+    },
+    "weaponShare": {
+      "addYourGamebananaProfile": "צריך להוסיף את הקישור לפרופיל ה־GameBanana שלך: נשקים משותפים נקראים על שם חשבון ה־GameBanana שלך.",
+      "downloadHasNoWeapon": "בהורדה הזו אין נשק (weapons/weapons.ini).",
+      "packageCantNamedWeapons": "אי אפשר לרשום את החבילה הזו ב־weapons.ini.",
+      "theresNoWeaponCalled": "אין בנשקים שלך נשק בשם {{name}}. קודם צריך לשמור אותו בסטודיו נשקים.",
+      "usesMoreThanYour": "הוא משתמש ביותר מ־{{max}} מהנשקים שלך: צריך לשתף פחות בכל פעם.",
+      "weaponNeedsMoreThan": "הנשק הזה צריך יותר מ־8 נשקים אחרים: צריך לשתף פחות בכל פעם.",
+      "weaponsArentNamedWho": "הנשקים שלו לא נקראים על שם מי ששיתף אותם: הוא לא הותקן.",
+      "weaponsDownloadCantRead": "לא ניתן לקרוא את הנשקים בהורדה הזו (weapons/weapons.ini).",
+      "weaponsFilesAreToo": "הקבצים של הנשק גדולים מכדי לשתף אותם (לכל היותר 64 MB)."
     }
   },
   "tray": {
@@ -3529,7 +3726,9 @@
     "turnOffFailed": "לא ניתן לכבות את הקול בשרת ({{reason}}). אפשר לנסות שוב; אם זה ממשיך להיכשל, כדאי לבדוק את הפאנל \"אבטחה ותקינות\" של השרת.",
     "unknownLanguage": "הפקודות הקוליות לא מכירות את השפה הזו.",
     "voiceDidntStartTryTurning": "הקול לא הופעל ({{reason}}). אפשר לנסות לכבות ולהדליק אותו שוב, או ללחוץ על \"הסרה\" ולהתקין אותו מחדש.",
-    "voiceOnALinuxServer": "קול בשרת Linux מגדירים מהעמוד שלו."
+    "voiceOnALinuxServer": "קול בשרת Linux מגדירים מהעמוד שלו.",
+    "processorTooOldForVoice": "המעבד של המחשב הזה ישן מדי לפקודות קוליות: הן צריכות AVX2, שקיים במעבדי Intel מ־2013 ובמעבדי AMD מ־2015.",
+    "voiceProgramMissingApp": "תוכנת הקול חסרה באפליקציה. ייתכן שאנטי־וירוס הסיר אותה: צריך לאשר בו את התיקייה של Loner-Strike, ואז להתקין מחדש את Loner-Strike."
   },
   "webstatus": {
     "couldntSaveTheDiscordLink": "לא ניתן לשמור את הקישור ל־Discord ({{reason}}).",
@@ -3552,7 +3751,11 @@
     "useHttps": "יש להשתמש ב־https:// בשביל {{host}}.",
     "useHttpsSiteOwn": "יש להשתמש ב־https:// בשביל {{host}}. רק אתר במחשב שלך (localhost) יכול להשתמש ב־http://.",
     "waitForTheServersSetup": "קודם יש לחכות שההגדרה של השרת תסתיים.",
-    "websiteDownloadsDiscordServers": "\"אתר, הורדות ו־Discord\" מיועד לשרתים על מכונת Linux."
+    "websiteDownloadsDiscordServers": "\"אתר, הורדות ו־Discord\" מיועד לשרתים על מכונת Linux.",
+    "addressAlreadyUsed": "\"{{name}}\" כבר משתמש ב־{{host}}. צריך לבחור כתובת אחרת.",
+    "enterNameLikeStatus": "צריך להזין שם כמו status.example.com.",
+    "notADiscordWebhookLink": "זה לא קישור webhook של Discord. ב־Discord פותחים את הגדרות הערוץ (Edit Channel), ואז Integrations, ואז Webhooks. יוצרים webhook חדש ולוחצים על Copy Webhook URL.",
+    "notASiteAddress": "\"{{site}}\" הוא לא כתובת של אתר. צריך להזין כתובת כמו https://example.com."
   },
   "welcome": {
     "enterWebAddressStarts": "יש להזין כתובת אינטרנט שמתחילה ב־https://.",
@@ -3561,5 +3764,36 @@
     "thatWebAddressDoesntLook": "כתובת האינטרנט הזו לא נראית תקינה.",
     "unknownStyle": "סגנון לא מוכר.",
     "writePageFirstPick": "קודם יש לכתוב את העמוד, או לבחור את העמוד המובנה."
+  },
+  "modetables": {
+    "isntLootTable": "זו לא טבלת שלל.",
+    "isntMode": "זה לא מצב.",
+    "lootTableNeedsItems": "בטבלת שלל צריכים להיות 1 עד 64 פריטים.",
+    "modeHasNoLoot": "למצב הזה אין טבלאות שלל.",
+    "tableIsntOneModes": "הטבלה הזו לא שייכת למצב הזה."
+  },
+  "share": {
+    "card": {
+      "cardCouldntDrawn": "לא ניתן לצייר את הכרטיס ({{reason}}).",
+      "cardCouldntSavedPicture": "לא ניתן לשמור את הכרטיס כתמונה ({{reason}}).",
+      "cardsSizeOutRange": "הגודל של הכרטיס מחוץ לטווח.",
+      "isntPicture": "זו לא תמונה.",
+      "pictureTooBig": "התמונה הזו גדולה מדי.",
+      "picturesCardArePng": "תמונות בכרטיס הן PNG או JPEG.",
+      "picturesNameLettersDigits": "שם של תמונה הוא אותיות, ספרות ו־_ בלבד.",
+      "picturesSizeOutRange": "הגודל של התמונה הזו מחוץ לטווח.",
+      "theresNoCardCalled": "אין כרטיס בשם \"{{name}}\".",
+      "thosePicturesAreToo": "התמונות האלה גדולות מדי ביחד."
+    },
+    "native": {
+      "couldntCopyPictureSave": "לא ניתן להעתיק את התמונה ({{reason}}). אפשר לשמור אותה במקום.",
+      "couldntHandPictureWindows": "לא ניתן להעביר את התמונה ל־Windows ({{reason}}).",
+      "couldntReachClipboardSave": "אין גישה ללוח ({{reason}}). אפשר לשמור את התמונה במקום.",
+      "lonerStrikeWindowIsnt": "החלון של Loner-Strike לא פתוח.",
+      "shareSheetDidntOpen": "חלונית השיתוף לא נפתחה.",
+      "shareWindowDidntOpen": "חלון השיתוף לא נפתח ({{reason}}).",
+      "shareWindowDidntOpenPlain": "חלון השיתוף לא נפתח.",
+      "systemHasNoShare": "במערכת הזו אין חלונית שיתוף. אפשר לשמור או להעתיק את התמונה במקום."
+    }
   }
 }

@@ -216,7 +216,9 @@
     "linuxPackUnpack": "باز کردن بستهٔ گفتار نشد.",
     "linuxServiceStays": "حذف سرویسش نشد.",
     "linuxSetUpFailed": "راه‌اندازی صدای بات‌ها روی سرور نشد ({{reason}}). دوباره امتحان کن.",
-    "modelStillStopping": "دانلود مدل صدا هنوز در حال توقف است. یک دقیقهٔ دیگر دوباره امتحان کن."
+    "modelStillStopping": "دانلود مدل صدا هنوز در حال توقف است. یک دقیقهٔ دیگر دوباره امتحان کن.",
+    "copyLonerStrikeDoesnt": "این نسخهٔ Loner-Strike برنامهٔ جمله‌های زنده برای سرورهای لینوکس را ندارد. نصب دوبارهٔ برنامه باید درستش کند.",
+    "couldntDeleteVoiceModel": "حذف مدل صدا نشد ({{reason}})."
   },
   "browser": {
     "couldntReachLonerStrike": "لیست سرورهای Loner-Strike در دسترس نیست.",
@@ -483,7 +485,11 @@
     "vacationAhead": "مرخصی دست‌کم دو روز زودتر اعلام می‌شود.",
     "vacationLonger": "این بیشتر از سقف مرخصی هر فصل است: {{max}} روز ({{left}} روز مانده).",
     "wantsAwp": "{{name}} فقط به‌عنوان AWPer می‌آید و تو یکی داری.",
-    "whoSitsOut": "انتخاب کن چه کسی امشب بیرون می‌نشیند."
+    "whoSitsOut": "انتخاب کن چه کسی امشب بیرون می‌نشیند.",
+    "statsExport": {
+      "couldntFindFreeFolder": "آن‌جا نام آزادی برای پوشه پیدا نشد.",
+      "couldntSaveAboutFile": "ذخیرهٔ فایل توضیحات نشد: {{reason}}"
+    }
   },
   "chatwords": {
     "couldntSave": "ذخیرهٔ دستورهای چت نشد ({{reason}}).",
@@ -697,7 +703,9 @@
     "serverIsntMore": "این سرور دیگر وجود ندارد.",
     "thatDidntFinish": "تمام نشد.",
     "theCheckDidntFinish": "بررسی تمام نشد.",
-    "thisServerRunsAHam": "این سرور یک ماژول Ham Sandwich اجرا می‌کند که نسخهٔ اصلاح‌شدهٔ Loner-Strike نیست. ماژول رسمی موقع عوض شدن نقشه از حافظهٔ آزادشده استفاده می‌کند و سرورها به‌خاطرش کرش می‌کنند."
+    "thisServerRunsAHam": "این سرور یک ماژول Ham Sandwich اجرا می‌کند که نسخهٔ اصلاح‌شدهٔ Loner-Strike نیست. ماژول رسمی موقع عوض شدن نقشه از حافظهٔ آزادشده استفاده می‌کند و سرورها به‌خاطرش کرش می‌کنند.",
+    "linkDiscordStatusChannelFirst": "اول کانال وضعیت Discord سرور را وصل کن («سایت، دانلودها و Discord»)، بعد این را روشن کن.",
+    "pasteDiscordWebhookFirst": "اول لینک وب‌هوک کانال Discord را بچسبان، بعد این را روشن کن."
   },
   "creatures": {
     "check": {
@@ -1261,7 +1269,8 @@
     "stoppedBotsLearnedMaps_other": "متوقف شد. بات‌ها {{learned}} از {{count}} نقشه را یاد گرفتند.",
     "theHiddenServerDidntStart": "سرور پنهان شروع نشد ({{reason}}).",
     "theHiddenServersStartFile": "نوشتن فایل شروع سرور پنهان نشد ({{reason}}).",
-    "valvesServerForCameWithout": "سرور Valve برای {{game}} بدون بات آمده و بازی تو هم باتی ندارد که به آن قرض بدهد. «مادها» را باز کن و روی «تعمیر» کلیک کن، بعد دوباره امتحان کن."
+    "valvesServerForCameWithout": "سرور Valve برای {{game}} بدون بات آمده و بازی تو هم باتی ندارد که به آن قرض بدهد. «مادها» را باز کن و روی «تعمیر» کلیک کن، بعد دوباره امتحان کن.",
+    "lonerStrikeIsntSet": "Loner-Strike در این بازی راه‌اندازی نشده"
   },
   "notify": {
     "badKind": "این یکی از اعلان‌های Career نیست.",
@@ -1516,7 +1525,9 @@
     "serverIsntSetUp": "این سرور راه‌اندازی نشده.",
     "serversConsolePasswordIsnt": "رمز کنسول سرور هنوز ساخته نشده. یک بار سرور را شروع کن.",
     "sharedControlServerMade": "کنترل مشترک روی سرور دعوت‌نامه‌ای ساخت که کار نمی‌کند. دوباره امتحان کن.",
-    "startServerFirstList": "اول سرور را شروع کن: سرویس لیست با پرسیدن از خودِ سرور بررسی می‌کند که مال توست."
+    "startServerFirstList": "اول سرور را شروع کن: سرویس لیست با پرسیدن از خودِ سرور بررسی می‌کند که مال توست.",
+    "claimEnded": "تصاحب این سرور تمام شد (از تصاحب درآمد، یا دوباره تصاحب شد). برای استفاده از نقش‌های کامیونیتی دوباره تصاحبش کن.",
+    "listServiceSaidNo": "سرویس لیست قبول نکرد (وضعیت {{status}})."
   },
   "safety": {
     "couldntKeepCopy": "نگه داشتن یک نسخه نشد ({{reason}}).",
@@ -1738,7 +1749,8 @@
     "verifyPutsBack_one": "گزینهٔ «Verify integrity of game files» در Steam {{count}} فایل از فایل‌های خودِ بازی {{game}} را برمی‌گرداند.",
     "verifyPutsBack_other": "گزینهٔ «Verify integrity of game files» در Steam {{count}} فایل از فایل‌های خودِ بازی {{game}} را برمی‌گرداند.",
     "botFilesBack": "{{game}} دوباره فایل‌های بات Loner-Strike را دارد. از بقیه پشتیبان گرفته شده: حذف Loner-Strike آن‌ها را برمی‌گرداند.",
-    "botFilesNotSetUp": "Loner-Strike هنوز در این بازی نصب و راه‌اندازی نشده است."
+    "botFilesNotSetUp": "Loner-Strike هنوز در این بازی نصب و راه‌اندازی نشده است.",
+    "couldntReadLonerStrikes": "خواندن فایل‌های include پلاگین‌های Loner-Strike نشد ({{reason}})."
   },
   "setupApi": {
     "couldntLookForTheGame": "جستجوی بازی نشد.",
@@ -1755,7 +1767,20 @@
   },
   "sharing": {
     "setUpPlayitGg": "اول playit.gg را راه‌اندازی کن.",
-    "theSetupLinkExpiredStart": "لینک راه‌اندازی منقضی شد. از اول شروع کن."
+    "theSetupLinkExpiredStart": "لینک راه‌اندازی منقضی شد. از اول شروع کن.",
+    "couldntReachPlayit": "playit.gg در دسترس نیست. اتصال اینترنتت را بررسی کن.",
+    "playitAgentNotFound": "playit.gg دیگر این کامپیوتر را نمی‌شناسد. قطع اتصال کن و دوباره راه‌اندازی‌اش کن.",
+    "playitAgentTooOld": "playit.gg می‌گوید این نسخهٔ playit خیلی قدیمی است. Loner-Strike را به‌روز کن تا آن هم به‌روز شود.",
+    "playitCodeExpired": "لینک راه‌اندازی منقضی شد. از اول شروع کن.",
+    "playitComputerOff": "این کامپیوتر در playit.gg خاموش شده. همان‌جا دوباره روشنش کن.",
+    "playitPickingAddress": "playit.gg هنوز دارد آدرس انتخاب می‌کند. ممکن است یک دقیقه طول بکشد.",
+    "playitSaid": "playit.gg گفت: {{reason}}",
+    "playitSaysRestart": "playit.gg می‌گوید: {{reason}}. اشتراک‌گذاری را متوقف کن و دوباره شروعش کن.",
+    "playitTooManyComputers": "به حساب playit.gg تو کامپیوترهای زیادی وصل است. یکی از قدیمی‌ها را در playit.gg حذف کن.",
+    "playitTunnelOff": "اشتراک‌گذاری این بازی در playit.gg خاموش شده. همان‌جا دوباره روشنش کن.",
+    "playitUserRejected": "راه‌اندازی در playit.gg لغو شد.",
+    "playitVerifyEmail": "ایمیلت را در playit.gg تأیید کن (صندوق ورودی‌ات را ببین)، بعد دوباره «شروع اشتراک‌گذاری» را بزن.",
+    "playitWantsPremium": "playit.gg برای این کار حساب پولی Premium می‌خواهد. به‌جایش از «مستقیم» یا یک LAN مجازی استفاده کن."
   },
   "smartchat": {
     "anotherDownloadIsStillGoing": "یک دانلود دیگر هنوز در جریان است. وقتی تمام شد دوباره امتحان کن.",
@@ -1801,7 +1826,8 @@
     },
     "smarterChatDoesntRun": "«گفت‌وگوی هوش مصنوعی» هنوز روی این نوع کامپیوتر اجرا نمی‌شود.",
     "tooSlowSoAWritten": "خیلی کند بود، پس یک جملهٔ آماده استفاده می‌شد.",
-    "typeSomethingFirst": "اول چیزی بنویس."
+    "typeSomethingFirst": "اول چیزی بنویس.",
+    "notInTheLinuxAppYet": "«گفت‌وگوی هوش مصنوعی» هنوز در برنامهٔ لینوکس نیست: برنامه‌ای که مدلش را اجرا می‌کند فعلاً این‌جا نسخهٔ لینوکس ندارد."
   },
   "sounds": {
     "alreadyTrackName": "از قبل یک قطعه با این نام آن‌جا هست.",
@@ -2386,7 +2412,9 @@
       "noRoom": "روی درایو بازی برای تصویرهای کلیپ جا نیست (برای مدتی حدود {{gb}} GB فضای خالی لازم دارد).",
       "nothingRecorded": "بازی بسته شد بی‌آن‌که کلیپ ضبط شود. یک بار دمو را تماشا کن تا مطمئن شوی پخش می‌شود، بعد دوباره امتحان کن.",
       "oneAtATime": "یک کلیپ از قبل در حال ساخت است. صبر کن یا متوقفش کن.",
-      "tookTooLong": "پخش دمو برای بازی بیش از حد طول کشید، برای همین بسته شد."
+      "tookTooLong": "پخش دمو برای بازی بیش از حد طول کشید، برای همین بسته شد.",
+      "demoDamagedClipCant": "این دمو خراب است، برای همین نمی‌شود از آن کلیپ ساخت.",
+      "lonerStrikeHitInternal": "Loner-Strike موقع ساختن کلیپ به خطای داخلی خورد."
     },
     "community": {
       "atMostScreenshots": "حداکثر {{max}} اسکرین‌شات.",
@@ -2450,7 +2478,17 @@
       "theGraphHasProblemsFix": "گراف مشکل دارد. اول در استودیوی حالت بازی درستشان کن.",
       "thePackageHasTheSame": "بسته یک فایل را بیشتر از یک بار دارد ({{clashed}}). از سازنده‌اش بخواه دوباره بسته‌بندی‌اش کند.",
       "thePackageWouldBeOver": "بسته بیشتر از 1 GB می‌شود.",
-      "thisMapWasSharedWithout": "این نقشه بدون سورس قابل‌ویرایشش به اشتراک گذاشته شده، برای همین ریمیکس نمی‌شود."
+      "thisMapWasSharedWithout": "این نقشه بدون سورس قابل‌ویرایشش به اشتراک گذاشته شده، برای همین ریمیکس نمی‌شود.",
+      "couldntGetClassAsks": "گرفتن کلاس {{name}} از کامیونیتی نشد. اول یک سؤال می‌پرسد: {{question}} برای نصبش {{item}} را در کامیونیتی باز کن.",
+      "couldntGetClassCommunity": "گرفتن کلاس {{name}} از کامیونیتی نشد ({{reason}}).",
+      "couldntGetClassPlain": "گرفتن کلاس {{name}} از کامیونیتی نشد.",
+      "couldntGetCreatureAsks": "گرفتن موجود {{name}} از کامیونیتی نشد. اول یک سؤال می‌پرسد: {{question}} برای نصبش {{item}} را در کامیونیتی باز کن.",
+      "couldntGetCreatureCommunity": "گرفتن موجود {{name}} از کامیونیتی نشد ({{reason}}).",
+      "couldntGetCreaturePlain": "گرفتن موجود {{name}} از کامیونیتی نشد.",
+      "couldntGetWeaponAsks": "گرفتن اسلحهٔ {{name}} از کامیونیتی نشد. اول یک سؤال می‌پرسد: {{question}} برای نصبش {{item}} را در کامیونیتی باز کن.",
+      "couldntGetWeaponCommunity": "گرفتن اسلحهٔ {{name}} از کامیونیتی نشد ({{reason}}).",
+      "couldntGetWeaponPlain": "گرفتن اسلحهٔ {{name}} از کامیونیتی نشد.",
+      "customWeaponsNeedEach": "اسلحه‌های سفارشی‌اش در یک چرخه به هم وابسته‌اند، برای همین نصب نشدند."
     },
     "communitylib": {
       "couldntCopyToTheServer": "کپی {{name}} به سرور نشد ({{reason}}).",
@@ -2484,7 +2522,11 @@
       "theresNoEarlierVersion": "هیچ نسخهٔ قبلی‌ای نگه داشته نشده.",
       "theresNoGameModeStudio": "هیچ گراف استودیوی حالت بازی در آن نیست.",
       "theresNoNewerVersion": "هیچ نسخهٔ جدیدتری فهرست نشده.",
-      "thisServerHasNoGame": "این سرور هنوز «منوی حالت‌ها» ندارد. اول راه‌اندازی‌اش کن («مادها»)."
+      "thisServerHasNoGame": "این سرور هنوز «منوی حالت‌ها» ندارد. اول راه‌اندازی‌اش کن («مادها»).",
+      "newVersionDropsUsedMany": "نسخهٔ جدید دیگر {{names}} را همراه ندارد، که {{users}} هنوز از آن استفاده می‌کنند؛ همانی که داشتی هنوز پیشت هست.",
+      "newVersionDropsUsedOne": "نسخهٔ جدید دیگر {{names}} را همراه ندارد، که {{users}} هنوز از آن استفاده می‌کند؛ همانی که داشتی هنوز پیشت هست.",
+      "notRemovedStillSpawnMany": "حذف نشد: {{names}} هنوز موجوداتش را اسپاون می‌کنند. اول آن‌ها را حذف یا عوض کن.",
+      "notRemovedStillSpawnsOne": "حذف نشد: {{names}} هنوز موجوداتش را اسپاون می‌کند. اول آن را حذف یا عوض کن."
     },
     "compile": {
       "addCordonBoxFirst": "اول یک جعبهٔ محدوده (cordon) اضافه کن.",
@@ -2987,7 +3029,10 @@
       "theMapCouldntBeCopied": "کپی نقشه نشد ({{reason}}).",
       "theresNoSimulationRunning": "هیچ شبیه‌سازی‌ای در حال اجرا نیست.",
       "yourNightBusyGame": "Counter-Strike باز است. ببندش، بعد «بات‌ها بازی کنند» را بزن.",
-      "yourNightBusyServer": "سرورت «{{name}}» در حال اجراست. متوقفش کن، بعد «بات‌ها بازی کنند» را بزن."
+      "yourNightBusyServer": "سرورت «{{name}}» در حال اجراست. متوقفش کن، بعد «بات‌ها بازی کنند» را بزن.",
+      "mapHasNoPlan": "این نقشه پلن {{side}} به نام «{{name}}» ندارد. اول آن را در «تاکتیک‌ها» ذخیره کن.",
+      "pickLeastOneStock": "دست‌کم یک اسلحهٔ عادی بازی انتخاب کن تا در برابرش آزمایش شود.",
+      "pickOneGamesCustom": "یکی از اسلحه‌های سفارشی این بازی را برای آزمایش انتخاب کن."
     },
     "hints": {
       "couldntMakeTheMapsFolder": "ساختن پوشهٔ maps نشد ({{reason}}).",
@@ -3068,7 +3113,16 @@
       "saved": "با نام {{file}} ذخیره شد.",
       "thatFileHasNoKinds": "این فایل هیچ تیپ آدمی ندارد (بخش [archetypes]). مطمئنی people.ini است؟",
       "theresNoEarlierPeopleIni": "هیچ people.ini قبلی‌ای نگه داشته نشده.",
-      "thisServerIsOnAnother": "این سرور روی کامپیوتر دیگری است: تیپ آدم‌های بات‌هایش را همان‌جا ویرایش کن."
+      "thisServerIsOnAnother": "این سرور روی کامپیوتر دیگری است: تیپ آدم‌های بات‌هایش را همان‌جا ویرایش کن.",
+      "botsDontType": "بات‌ها به «{{lang}}» تایپ نمی‌کنند.",
+      "notSaved": "ذخیره نشد: {{text}}",
+      "notSavedIsntHobby": "ذخیره نشد: «{{id}}» شناسهٔ سرگرمی نیست.",
+      "notSavedWhatBots": "ذخیره نشد: اسمی که بات‌ها به {{lang}} روی {{name}} می‌گذارند («{{word}}»): {{text}}.",
+      "played": {
+        "theresRoomNamedBots": "جا برای {{max}} بات اسم‌دار هست و پر شده: اول یکی را بیرون بیاور."
+      },
+      "thatsOverMbNot": "این بیش از 1 MB است: پروفایل بات نیست.",
+      "theresRoomNamedBots": "جا برای {{max}} بات اسم‌دار هست و پر شده: کمتر بیاور، یا اول چندتا را بیرون بیاور."
     },
     "playercfg": {
       "couldntKeepCopyOld": "نگه داشتن یک نسخه از {{file}} قبلی‌ات نشد: {{reason}}",
@@ -3427,7 +3481,150 @@
         "cantRename": "دادن اسمی جداگانه به {{path}} نشد ({{reason}})."
       },
       "shownBytes": "این برای بازی خیلی طولانی است. بازی برای {{max}} حرف ساده (A تا Z) جا دارد، یا حدود {{half}} حرف آکسان‌دار (مثل é) یا سیریلیک یا یونانی، یا {{third}} حرف چینی، ژاپنی یا کره‌ای.",
-      "shownUndrawn": "بازی نمی‌تواند بعضی از این حرف‌ها را بکشد: بازیکنان مربع می‌بینند، یا حرف‌ها را به ترتیب اشتباه. حرف‌های انگلیسی، آکسان‌دار (مثل é)، یونانی، سیریلیک، چینی، ژاپنی و کره‌ای کار می‌کنند."
+      "shownUndrawn": "بازی نمی‌تواند بعضی از این حرف‌ها را بکشد: بازیکنان مربع می‌بینند، یا حرف‌ها را به ترتیب اشتباه. حرف‌های انگلیسی، آکسان‌دار (مثل é)، یونانی، سیریلیک، چینی، ژاپنی و کره‌ای کار می‌کنند.",
+      "couldntRemove": "حذف {{path}} نشد: {{reason}}",
+      "fileTooBigSettings": "آن فایل برای اینکه فایل تنظیمات باشد خیلی بزرگ است."
+    },
+    "botTest": {
+      "addSpawnPointsFirst": "اول نقطه‌های اسپاون اضافه کن: بات‌ها جایی برای شروع لازم دارند (یک اسپاون تروریست، info_player_deathmatch، و یک اسپاون CT، info_player_start).",
+      "botsArentTryingMap": "بات‌ها الان نقشه را امتحان نمی‌کنند.",
+      "compileDidntFinish": "کامپایل تمام نشد.",
+      "compilerWasStartedSomething": "کامپایلر را چیز دیگری شروع کرده بود.",
+      "couldntKeepResult": "نگه داشتن نتیجه نشد ({{reason}}).",
+      "isntGameModesId": "این شناسهٔ یک حالت بازی نیست (حرف، عدد، _ و -، حداکثر 32).",
+      "lonerStrikeHitInternal": "Loner-Strike وقتی بات‌ها نقشه را امتحان می‌کردند به خطای داخلی خورد. دوباره امتحان کن، و اگر تکرار شد اطلاعات عیب‌یابی را از «تنظیمات» کپی کن.",
+      "mapCantKeepResult": "آن نقشه نمی‌تواند نتیجه نگه دارد.",
+      "mapSimulatorWasStarted": "شبیه‌ساز نقشه را چیز دیگری شروع کرده بود.",
+      "setupStartedSomethingElse": "وقتی بات‌ها داشتند نقشه را یاد می‌گرفتند، راه‌اندازی چیز دیگری را شروع کرد.",
+      "simulationMadeNoReport": "شبیه‌سازی گزارشی نداد.",
+      "simulationsReportCouldntRead": "گزارش شبیه‌سازی خوانده نشد.",
+      "teachingBotsDidntStart": "یاد دادن به بات‌ها شروع نشد.",
+      "tookTooLongWas": "خیلی طول کشید، برای همین متوقف شد.",
+      "tryingMapBotsCompiles": "امتحان نقشه با بات‌ها اول آن را کامپایل می‌کند، و کامپایل به SDHLT نیاز دارد که یک کامپایلر رایگان نقشهٔ GoldSrc است. اول آن را از پنل «کامپایل» دانلود کن."
+    },
+    "botchat": {
+      "botsDontType": "بات‌ها به «{{lang}}» تایپ نمی‌کنند.",
+      "couldntPutBack": "برگرداندن {{file}} نشد: {{reason}}",
+      "serverAnotherComputerEdit": "این سرور روی کامپیوتر دیگری است: چت بات‌هایش را همان‌جا ویرایش کن.",
+      "theresNoEarlierCopy": "نسخهٔ قبلی‌ای از جمله‌های {{lang}} تو نگه داشته نشده."
+    },
+    "drillShare": {
+      "downloadHasNoDrill": "در این دانلود تمرینی نیست.",
+      "downloadsDrillDoesntCheck": "تمرین داخل دانلود از بررسی سالم بیرون نیامد ({{reason}})، برای همین اضافه نشد.",
+      "downloadsFileIsntLoner": "فایل دانلود تمرین Loner-Strike نیست، برای همین اضافه نشد.",
+      "drillDownloadIsntOne": "تمرین داخل دانلود همانی نیست که صفحهٔ کامیونیتی‌اش می‌گوید (نقشه یا نوع دیگری است)، برای همین اضافه نشد.",
+      "drillFileHasSomething": "فایل تمرین چیزی دارد که تمرین ندارد ({{part}}«{{key}}»)، برای همین اضافه نشد.",
+      "drillFileTooBig": "فایل تمرین برای یک تمرین خیلی بزرگ است، برای همین اضافه نشد.",
+      "drillHasMoreThan": "تمرین بیش از {{max}} نقطه دارد، برای همین اضافه نشد.",
+      "drillTooBigShare": "تمرین برای اشتراک‌گذاری خیلی بزرگ است.",
+      "drillsDownloadHasFile": "دانلود تمرین فایلی دارد که تمرین ندارد («{{name}}»)، برای همین اضافه نشد."
+    },
+    "modelists": {
+      "couldntRead": "خواندن {{path}} نشد."
+    },
+    "playerSkins": {
+      "clanTagModelIsnt": "آن تگ کلن یا مدل قابل استفاده نیست.",
+      "couldntFindPlaceModel": "آن نقطه روی مدل پیدا نشد.",
+      "couldntSaveSkin": "ذخیرهٔ اسکین نشد.",
+      "couldntWrite": "نوشتن {{path}} نشد: {{reason}}",
+      "isntStockPlayerModel": "این یک مدل بازیکن عادی بازی نیست.",
+      "isntWeaponPlayerModel": "این اسلحه یا مدل بازیکنی نیست که «استودیوی اسکین» بشناسد.",
+      "logoDidntLandModel": "لوگو روی مدل ننشست.",
+      "logoEmpty": "آن لوگو خالی است.",
+      "logoIsntReadablePng": "آن لوگو یک PNG قابل خواندن نیست.",
+      "noneThosePlacesModel": "هیچ‌کدام از آن نقطه‌ها روی آن مدل نیست.",
+      "playerModelIsntYour": "آن مدل بازیکن در بازی‌ات نیست.",
+      "skinIsntPlayerSkin": "آن اسکین، اسکین بازیکن نیست.",
+      "skinsModelIsntYour": "مدل آن اسکین در بازی‌ات نیست.",
+      "stickersDontGoHands": "برچسب روی دست‌ها نمی‌رود.",
+      "vipsSkinCantWorn": "اسکین VIP را نمی‌شود روی یک تیم پوشاند.",
+      "weaponIsntYourGame": "آن اسلحه در بازی‌ات نیست."
+    },
+    "skinParts": {
+      "amount": "مقدار از 0 تا 100 است.",
+      "hueTurnDegrees": "چرخش فام از -360 تا 360 درجه است.",
+      "isntColorRrggbb": "این رنگ نیست (#rrggbb).",
+      "isntSomethingSkinStudio": "این چیزی نیست که «استودیوی اسکین» بتواند برایش اسکین بسازد.",
+      "isntYourGame": "این در بازی‌ات نیست.",
+      "nameNewSkin": "برای اسکین جدید اسم بگذار.",
+      "recolorModeTintHue": "حالت رنگ‌آمیزی tint، hue یا color است.",
+      "sayColorRrggbb": "رنگ را بگو (#rrggbb).",
+      "sayHowFarTurn": "بگو فام چقدر بچرخد (-180 تا 180 درجه).",
+      "sayWeaponAkDeagle": "اسلحه را بگو (ak47، deagle، player:gign، hands...) یا شناسهٔ اسکین را.",
+      "sayWhichPartId": "بگو کدام بخش (شناسه یا نامش: grip، barrel، slide...).",
+      "skinDamaged": "آن اسکین خراب است.",
+      "skinNot": "آن اسکین برای {{skin}} است، نه {{weapon}}."
+    },
+    "skinTrim": {
+      "couldntSaveSkin": "ذخیرهٔ اسکین نشد.",
+      "isntColor": "این رنگ نیست.",
+      "noneWeaponsModelsYour": "هیچ‌کدام از مدل‌های آن اسلحه در بازی‌ات تزئینی را که Loner-Strike می‌شناسد ندارد.",
+      "weaponHasNoTrim": "آن اسلحه تزئینی برای رنگ کردن ندارد.",
+      "weaponIsntYourGame": "آن اسلحه در بازی‌ات نیست."
+    },
+    "skins": {
+      "addYourGamebananaProfile": "لینک پروفایل GameBanana‌ات را اضافه کن: کامیونیتی چیزهایی را که به اشتراک می‌گذاری زیر حساب GameBanana‌ات فهرست می‌کند.",
+      "changedDidntReadBack": "فایل تغییرکردهٔ {{path}} دوباره خوانده نشد: {{reason}}",
+      "couldntFindPlaceModel": "آن نقطه روی این مدل پیدا نشد.",
+      "couldntSaveSkin": "ذخیرهٔ اسکین نشد: {{reason}}",
+      "downloadHasNoSkin": "در این دانلود اسکینی نیست.",
+      "giveYourSkinName": "برای اسکینت اسم بگذار.",
+      "handsGoServerInside": "دست‌ها داخل مدل دید هر اسلحه به سرور می‌روند: یک اسکین اسلحه بفرست.",
+      "handsSkinCanOnly": "اسکین دست فقط می‌تواند تکسچرهای دست را عوض کند.",
+      "isntLonerStrikeSkin": "این فایل اسکین Loner-Strike نیست (یا مال نسخهٔ جدیدتری است).",
+      "isntSavedSkin": "این اسکین ذخیره‌شده نیست.",
+      "isntWeaponModel": "این مدل اسلحه نیست.",
+      "lonerStrikeHitInternal": "Loner-Strike در «اسکین‌های اسلحه» به خطای داخلی خورد. دوباره امتحان کن.",
+      "modelCanHaveMost": "یک مدل حداکثر {{max}} برچسب می‌تواند داشته باشد.",
+      "modelIsntGameFolder": "آن مدل در پوشهٔ بازی نیست.",
+      "modelKeepsTexturesAnother": "آن مدل تکسچرهایش را در فایل دیگری نگه می‌دارد.",
+      "nobodyPlaysServerCondition": "روی آن سرور کسی {{name}} بازی نمی‌کند: این یک کلاس Condition Zero است، و سرور Counter-Strike 1.6 اجرا می‌کند.",
+      "noneYourGamesView": "هیچ‌کدام از مدل‌های دید بازی‌ات آن تکسچرهای دست را ندارد.",
+      "nothingSkinFitsYour": "هیچ چیز از آن اسکین به مدل‌های بازی‌ات نمی‌خورد. {{details}}",
+      "pictureEmpty": "آن تصویر خالی است.",
+      "pictureIsntReadable": "آن تصویر قابل خواندن نیست.",
+      "pictureIsntReadablePng": "آن تصویر یک PNG قابل خواندن نیست (حداکثر 1024×1024).",
+      "pictureIsntReadablePngPlain": "آن تصویر یک PNG قابل خواندن نیست.",
+      "pictureTexture": "تصویر {{width}}×{{height}} است و تکسچر {{w}}×{{h}}.",
+      "pictureTooBig": "آن تصویر خیلی بزرگ است.",
+      "skinDoesntChangeAny": "آن اسکین هیچ تکسچری را عوض نمی‌کند.",
+      "skinDownloadAnotherWeapon": "اسکین داخل دانلود برای اسلحهٔ دیگری است، نه آنی که صفحهٔ کامیونیتی‌اش می‌گوید، برای همین اضافه نشد.",
+      "skinFileDamaged": "آن فایل اسکین خراب است.",
+      "skinHasModelUnknown": "آن اسکین مدلی در جای ناشناخته دارد.",
+      "skinHasNoModels": "آن اسکین هیچ مدلی ندارد.",
+      "skinHasTextureImpossible": "آن اسکین تکسچری با اندازهٔ ناممکن دارد.",
+      "skinHasTextureWithout": "آن اسکین تکسچری بدون تصویرش دارد.",
+      "skinHasTooMany": "آن اسکین تکسچرهای خیلی زیادی دارد.",
+      "skinIsnt": "آن اسکین روشن نیست.",
+      "skinNamesFileIsnt": "آن اسکین اسم فایلی را می‌برد که مدل اسلحه نیست.",
+      "skinTooBigShare": "اسکین برای اشتراک‌گذاری خیلی بزرگ است.",
+      "skinWeaponLonerStrike": "آن اسکین برای اسلحه‌ای است که Loner-Strike نمی‌شناسد.",
+      "skinsDownloadHasFile": "دانلود اسکین فایلی دارد که اسکین ندارد («{{name}}»)، برای همین اضافه نشد.",
+      "skinsWeaponIsntYour": "اسلحهٔ آن اسکین در بازی‌ات نیست (شاید اسلحه‌ای از «استودیوی اسلحه» که حذف شده؟).",
+      "stickersLandMoreTexture": "برچسب‌ها روی تکسچری بیشتر از آن می‌نشینند که «استودیوی اسکین» یک‌جا بِیک می‌کند (تکسچرهای این مدل به‌طور غیرعادی بزرگ‌اند).",
+      "vipsModelCantGo": "مدل VIP به‌تنهایی نمی‌تواند به سرور برود.",
+      "weaponStudioWeaponsSkin": "اسکین اسلحه‌ای از «استودیوی اسلحه» همراه خود اسلحه به سرور می‌رود («ارسال اسلحه‌هایم» در «استودیوی اسلحه»)."
+    },
+    "standalone": {
+      "couldntCopyAmxx": "کپی کردن {{plugin}}.amxx نشد ({{reason}}).",
+      "couldntMakeExportsFolder": "ساختن پوشهٔ برون‌بری‌ها نشد ({{reason}}).",
+      "couldntMakeExportsWork": "ساختن پوشهٔ کاری برون‌بری نشد ({{reason}}).",
+      "couldntSaveExport": "ذخیرهٔ برون‌بری نشد ({{reason}})."
+    },
+    "weaponSend": {
+      "cantNamedWeaponsIni": "این را نمی‌شود در weapons.ini نام برد.",
+      "couldntSaveWeaponsIni": "ذخیرهٔ weapons.ini نشد ({{reason}})."
+    },
+    "weaponShare": {
+      "addYourGamebananaProfile": "لینک پروفایل GameBanana‌ات را اضافه کن: اسلحه‌های اشتراکی به اسم حساب GameBanana‌ات نام‌گذاری می‌شوند.",
+      "downloadHasNoWeapon": "در این دانلود اسلحه‌ای نیست (weapons/weapons.ini).",
+      "packageCantNamedWeapons": "آن بسته را نمی‌شود در weapons.ini نام برد.",
+      "theresNoWeaponCalled": "بین اسلحه‌هایت اسلحه‌ای به نام {{name}} نیست. اول آن را در «استودیوی اسلحه» ذخیره کن.",
+      "usesMoreThanYour": "بیش از {{max}} تا از اسلحه‌های خودت را استفاده می‌کند: هر بار کمتر به اشتراک بگذار.",
+      "weaponNeedsMoreThan": "آن اسلحه به بیش از 8 اسلحهٔ دیگر نیاز دارد: هر بار کمتر به اشتراک بگذار.",
+      "weaponsArentNamedWho": "اسلحه‌هایش به اسم کسی که به اشتراکشان گذاشته نام‌گذاری نشده‌اند: نصب نشد.",
+      "weaponsDownloadCantRead": "اسلحه‌های این دانلود خوانده نمی‌شوند (weapons/weapons.ini).",
+      "weaponsFilesAreToo": "فایل‌های اسلحه برای اشتراک‌گذاری خیلی بزرگ‌اند (حداکثر 64 MB)."
     }
   },
   "tray": {
@@ -3458,7 +3655,9 @@
     "turnOffFailed": "خاموش کردن دستورهای صوتی روی سرور نشد ({{reason}}). دوباره امتحان کن؛ اگر باز هم نشد، پنل «امنیت و سلامت» سرور را بررسی کن.",
     "unknownLanguage": "دستورهای صوتی این زبان را نمی‌شناسند.",
     "voiceDidntStartTryTurning": "دستورهای صوتی شروع نشد ({{reason}}). خاموش و دوباره روشنش کن، یا «حذف» کن و دوباره نصبش کن.",
-    "voiceOnALinuxServer": "دستورهای صوتی روی سرور لینوکس از صفحهٔ خودِ سرور راه‌اندازی می‌شود."
+    "voiceOnALinuxServer": "دستورهای صوتی روی سرور لینوکس از صفحهٔ خودِ سرور راه‌اندازی می‌شود.",
+    "processorTooOldForVoice": "پردازندهٔ این کامپیوتر برای دستورهای صوتی خیلی قدیمی است: آن‌ها به AVX2 نیاز دارند، که پردازنده‌های Intel از 2013 و AMD از 2015 دارند.",
+    "voiceProgramMissingApp": "برنامهٔ صدا در فایل‌های برنامه نیست. شاید یک آنتی‌ویروس حذفش کرده باشد: پوشهٔ Loner-Strike را در آن مجاز کن، بعد Loner-Strike را دوباره نصب کن."
   },
   "webstatus": {
     "couldntSaveTheDiscordLink": "ذخیرهٔ لینک Discord نشد ({{reason}}).",
@@ -3481,7 +3680,11 @@
     "useHttps": "برای {{host}} از https:// استفاده کن.",
     "useHttpsSiteOwn": "برای {{host}} از https:// استفاده کن. فقط سایتی روی کامپیوتر خودت (localhost) می‌تواند از http:// استفاده کند.",
     "waitForTheServersSetup": "اول صبر کن راه‌اندازی سرور تمام شود.",
-    "websiteDownloadsDiscordServers": "«سایت، دانلودها و Discord» برای سرورهای روی ماشین لینوکسی است."
+    "websiteDownloadsDiscordServers": "«سایت، دانلودها و Discord» برای سرورهای روی ماشین لینوکسی است.",
+    "addressAlreadyUsed": "«{{name}}» از قبل {{host}} را استفاده می‌کند. آدرس دیگری انتخاب کن.",
+    "enterNameLikeStatus": "نامی مثل status.example.com وارد کن.",
+    "notADiscordWebhookLink": "این لینک وب‌هوک Discord نیست. در Discord تنظیمات کانال را باز کن (Edit Channel)، بعد Integrations، بعد Webhooks. یک وب‌هوک جدید بساز و Copy Webhook URL را بزن.",
+    "notASiteAddress": "«{{site}}» آدرس سایت نیست. آدرسی مثل https://example.com وارد کن."
   },
   "welcome": {
     "enterWebAddressStarts": "یک آدرس وب وارد کن که با https:// شروع شود.",
@@ -3490,5 +3693,36 @@
     "thatWebAddressDoesntLook": "این آدرس وب درست به نظر نمی‌رسد.",
     "unknownStyle": "سبک ناشناخته.",
     "writePageFirstPick": "اول صفحه را بنویس، یا صفحهٔ داخلی را انتخاب کن."
+  },
+  "modetables": {
+    "isntLootTable": "این جدول لوت نیست.",
+    "isntMode": "این یک حالت نیست.",
+    "lootTableNeedsItems": "جدول لوت باید 1 تا 64 آیتم داشته باشد.",
+    "modeHasNoLoot": "آن حالت جدول لوت ندارد.",
+    "tableIsntOneModes": "این جدول از جدول‌های این حالت نیست."
+  },
+  "share": {
+    "card": {
+      "cardCouldntDrawn": "کشیدن کارت نشد ({{reason}}).",
+      "cardCouldntSavedPicture": "ذخیرهٔ کارت به‌صورت تصویر نشد ({{reason}}).",
+      "cardsSizeOutRange": "اندازهٔ کارت خارج از محدوده است.",
+      "isntPicture": "این تصویر نیست.",
+      "pictureTooBig": "این تصویر خیلی بزرگ است.",
+      "picturesCardArePng": "تصویرهای روی کارت PNG یا JPEG هستند.",
+      "picturesNameLettersDigits": "نام تصویر فقط از حرف، عدد و _ است.",
+      "picturesSizeOutRange": "اندازهٔ آن تصویر خارج از محدوده است.",
+      "theresNoCardCalled": "کارتی به نام «{{name}}» نیست.",
+      "thosePicturesAreToo": "این تصویرها روی هم خیلی بزرگ‌اند."
+    },
+    "native": {
+      "couldntCopyPictureSave": "کپی کردن تصویر نشد ({{reason}}). به‌جایش ذخیره‌اش کن.",
+      "couldntHandPictureWindows": "سپردن تصویر به Windows نشد ({{reason}}).",
+      "couldntReachClipboardSave": "دسترسی به کلیپ‌بورد نشد ({{reason}}). به‌جایش تصویر را ذخیره کن.",
+      "lonerStrikeWindowIsnt": "پنجرهٔ Loner-Strike باز نیست.",
+      "shareSheetDidntOpen": "پنل اشتراک‌گذاری باز نشد.",
+      "shareWindowDidntOpen": "پنجرهٔ اشتراک‌گذاری باز نشد ({{reason}}).",
+      "shareWindowDidntOpenPlain": "پنجرهٔ اشتراک‌گذاری باز نشد.",
+      "systemHasNoShare": "این سیستم پنل اشتراک‌گذاری ندارد. به‌جایش تصویر را ذخیره یا کپی کن."
+    }
   }
 }

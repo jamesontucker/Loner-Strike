@@ -216,7 +216,9 @@
     "linuxPackUnpack": "Ձայնային փաթեթը հնարավոր չեղավ արխիվից հանել։",
     "linuxServiceStays": "Դրա ծառայությունը հնարավոր չեղավ հեռացնել։",
     "linuxSetUpFailed": "Չհաջողվեց տեղադրել բոտերի ձայները սերվերում ({{reason}})։ Կրկին փորձիր։",
-    "modelStillStopping": "Ձայնային մոդելի ներբեռնումը դեռ կանգնեցվում է։ Կրկին փորձիր մեկ րոպեից։"
+    "modelStillStopping": "Ձայնային մոդելի ներբեռնումը դեռ կանգնեցվում է։ Կրկին փորձիր մեկ րոպեից։",
+    "copyLonerStrikeDoesnt": "Loner-Strike-ի այս պատճենում չկա Linux սերվերների կենդանի տողերի ծրագիրը։ Հավելվածը վերատեղադրելը պետք է շտկի դա։",
+    "couldntDeleteVoiceModel": "Չհաջողվեց ջնջել ձայնային մոդելը ({{reason}})։"
   },
   "browser": {
     "couldntReachLonerStrike": "Չհաջողվեց կապ հաստատել Loner-Strike-ի սերվերների ցուցակի հետ։",
@@ -483,7 +485,11 @@
     "vacationAhead": "Արձակուրդը հայտարարվում է առնվազն երկու օր առաջ։",
     "vacationLonger": "Դա ավելին է, քան սեզոնի {{max}} օր արձակուրդը (մնացել է՝ {{left}})։",
     "wantsAwp": "{{name}} խաղացողը միանում է միայն որպես AWPer, իսկ դու արդեն ունես մեկը։",
-    "whoSitsOut": "Ընտրիր, թե ով է այս երեկո մնում դուրս։"
+    "whoSitsOut": "Ընտրիր, թե ով է այս երեկո մնում դուրս։",
+    "statsExport": {
+      "couldntFindFreeFolder": "Չհաջողվեց այնտեղ գտնել թղթապանակի ազատ անուն։",
+      "couldntSaveAboutFile": "Չհաջողվեց պահպանել նկարագրության ֆայլը՝ {{reason}}"
+    }
   },
   "chatwords": {
     "couldntSave": "Չհաջողվեց պահպանել չաթի հրամանները ({{reason}})։",
@@ -697,7 +703,9 @@
     "serverIsntMore": "Այդ սերվերն այլևս չկա։",
     "thatDidntFinish": "Դա չավարտվեց։",
     "theCheckDidntFinish": "Ստուգումը չավարտվեց։",
-    "thisServerRunsAHam": "Այս սերվերում աշխատում է Ham Sandwich մոդուլ, որը Loner-Strike-ի ուղղված տարբերակը չէ։ Պաշտոնական մոդուլը քարտեզը փոխվելիս օգտագործում է արդեն ազատված հիշողություն, և սերվերները դրանից քրաշ են լինում։"
+    "thisServerRunsAHam": "Այս սերվերում աշխատում է Ham Sandwich մոդուլ, որը Loner-Strike-ի ուղղված տարբերակը չէ։ Պաշտոնական մոդուլը քարտեզը փոխվելիս օգտագործում է արդեն ազատված հիշողություն, և սերվերները դրանից քրաշ են լինում։",
+    "linkDiscordStatusChannelFirst": "Նախ կապիր սերվերի Discord կարգավիճակի ալիքը («Կայք, ներբեռնումներ և Discord»), հետո միացրու սա։",
+    "pasteDiscordWebhookFirst": "Նախ կպցրու Discord ալիքի վեբհուկի հղումը, հետո միացրու սա։"
   },
   "creatures": {
     "check": {
@@ -1261,7 +1269,8 @@
     "stoppedBotsLearnedMaps_other": "Կանգնեցվեց։ Բոտերը սովորեցին՝ {{learned}} / {{count}} քարտեզ։",
     "theHiddenServerDidntStart": "Թաքնված սերվերը չգործարկվեց ({{reason}})։",
     "theHiddenServersStartFile": "Հնարավոր չեղավ գրել թաքնված սերվերի գործարկման ֆայլը ({{reason}})։",
-    "valvesServerForCameWithout": "{{game}} խաղի համար Valve-ի սերվերն եկավ առանց բոտերի, և քո խաղը չունի դրանք տրամադրելու։ Բացիր «Մոդեր» և սեղմիր «Վերականգնել», հետո կրկին փորձիր։"
+    "valvesServerForCameWithout": "{{game}} խաղի համար Valve-ի սերվերն եկավ առանց բոտերի, և քո խաղը չունի դրանք տրամադրելու։ Բացիր «Մոդեր» և սեղմիր «Վերականգնել», հետո կրկին փորձիր։",
+    "lonerStrikeIsntSet": "Loner-Strike-ը կարգավորված չէ այս խաղում"
   },
   "notify": {
     "badKind": "Սա Career ռեժիմի ծանուցումներից մեկը չէ։",
@@ -1516,7 +1525,9 @@
     "serverIsntSetUp": "Այդ սերվերը կարգավորված չէ։",
     "serversConsolePasswordIsnt": "Սերվերի կոնսոլի գաղտնաբառը դեռ չկա։ Մեկ անգամ գործարկիր սերվերը։",
     "sharedControlServerMade": "Սերվերի ընդհանուր կառավարումը ստեղծեց չաշխատող հրավեր։ Կրկին փորձիր։",
-    "startServerFirstList": "Նախ գործարկիր սերվերը․ ցուցակների ծառայությունը հարցում է անում սերվերին՝ ստուգելու, որ այն քոնն է։"
+    "startServerFirstList": "Նախ գործարկիր սերվերը․ ցուցակների ծառայությունը հարցում է անում սերվերին՝ ստուգելու, որ այն քոնն է։",
+    "claimEnded": "Այս սերվերի հաստատումն ավարտվել է (այն չեղարկվել է կամ նորից է հաստատվել)։ Նորից հաստատիր այն՝ համայնքային դերերն օգտագործելու համար։",
+    "listServiceSaidNo": "Ցուցակների ծառայությունը մերժեց (կարգավիճակ՝ {{status}})։"
   },
   "safety": {
     "couldntKeepCopy": "Չհաջողվեց պատճեն պահել ({{reason}})։",
@@ -1738,7 +1749,8 @@
     "verifyPutsBack_one": "Steam-ի «Verify integrity of game files» ստուգումը կվերադարձնի {{game}} խաղի {{count}} սեփական ֆայլ։",
     "verifyPutsBack_other": "Steam-ի «Verify integrity of game files» ստուգումը կվերադարձնի {{game}} խաղի {{count}} սեփական ֆայլ։",
     "botFilesBack": "{{game}}-ում կրկին Loner-Strike-ի բոտերի ֆայլերն են։ Մյուսները պահուստավորված են․ Loner-Strike-ը հեռացնելիս նրանք վերադառնում են։",
-    "botFilesNotSetUp": "Loner-Strike-ը դեռ տեղադրված չէ այս խաղում։"
+    "botFilesNotSetUp": "Loner-Strike-ը դեռ տեղադրված չէ այս խաղում։",
+    "couldntReadLonerStrikes": "Չհաջողվեց կարդալ Loner-Strike-ի փլագինների include ֆայլերը ({{reason}})։"
   },
   "setupApi": {
     "couldntLookForTheGame": "Չհաջողվեց որոնել խաղը։",
@@ -1755,7 +1767,20 @@
   },
   "sharing": {
     "setUpPlayitGg": "Նախ կարգավորիր playit.gg-ն։",
-    "theSetupLinkExpiredStart": "Կարգավորման հղման ժամկետն անցել է։ Սկսիր նորից։"
+    "theSetupLinkExpiredStart": "Կարգավորման հղման ժամկետն անցել է։ Սկսիր նորից։",
+    "couldntReachPlayit": "Չհաջողվեց կապ հաստատել playit.gg-ի հետ։ Ստուգիր ինտերնետ կապը։",
+    "playitAgentNotFound": "playit.gg-ն այլևս չի ճանաչում այս համակարգիչը։ Անջատիր կապը և նորից կարգավորիր։",
+    "playitAgentTooOld": "playit.gg-ն ասում է, որ playit-ի այս պատճենը չափազանց հին է։ Թարմացրու Loner-Strike-ը՝ այն թարմացնելու համար։",
+    "playitCodeExpired": "Կարգավորման հղման ժամկետն անցել է։ Սկսիր նորից։",
+    "playitComputerOff": "Այս համակարգիչն անջատված է playit.gg-ում։ Նորից միացրու այն այնտեղ։",
+    "playitPickingAddress": "playit.gg-ն դեռ հասցե է ընտրում։ Դա կարող է մեկ րոպե տևել։",
+    "playitSaid": "playit.gg-ն հայտնեց՝ {{reason}}",
+    "playitSaysRestart": "playit.gg-ն հայտնում է՝ {{reason}}։ Դադարեցրու կիսումը և սկսիր նորից։",
+    "playitTooManyComputers": "Քո playit.gg հաշվին չափազանց շատ համակարգիչներ են միացված։ Հեռացրու հիններից մեկը playit.gg-ում։",
+    "playitTunnelOff": "Այս խաղի կիսումն անջատված է playit.gg-ում։ Նորից միացրու այն այնտեղ։",
+    "playitUserRejected": "Կարգավորումը չեղարկվեց playit.gg-ում։",
+    "playitVerifyEmail": "Հաստատիր էլ. փոստդ playit.gg-ում (ստուգիր մուտքային նամակները), հետո նորից սեղմիր «Սկսել կիսումը»։",
+    "playitWantsPremium": "playit.gg-ն սրա համար վճարովի Premium հաշիվ է պահանջում։ Փոխարենը օգտագործիր «Ուղիղ» տարբերակը կամ վիրտուալ LAN։"
   },
   "smartchat": {
     "anotherDownloadIsStillGoing": "Մեկ այլ ներբեռնում դեռ ընթանում է։ Կրկին փորձիր, երբ այն ավարտվի։",
@@ -1801,7 +1826,8 @@
     },
     "smarterChatDoesntRun": "AI զրույցը դեռ չի աշխատում այս տեսակի համակարգչում։",
     "tooSlowSoAWritten": "Չափազանց դանդաղ է, ուստի կօգտագործվեր պատրաստի տող։",
-    "typeSomethingFirst": "Նախ ինչ-որ բան գրիր։"
+    "typeSomethingFirst": "Նախ ինչ-որ բան գրիր։",
+    "notInTheLinuxAppYet": "«AI զրույց»-ը դեռ չկա Linux հավելվածում․ դրա մոդելը գործարկող ծրագիրն այստեղ դեռ Linux տարբերակ չունի։"
   },
   "sounds": {
     "alreadyTrackName": "Այնտեղ արդեն կա այդ անունով թրեք։",
@@ -2386,7 +2412,9 @@
       "noRoom": "Խաղի սկավառակի վրա կլիպի կադրերի համար տեղ չկա (որոշ ժամանակով պետք է մոտ {{gb}} GB ազատ տեղ)։",
       "nothingRecorded": "Խաղը փակվեց՝ առանց կլիպը գրանցելու։ Մեկ անգամ դիտիր դեմոն՝ ստուգելու, որ այն նվագարկվում է, հետո նորից փորձիր։",
       "oneAtATime": "Մի կլիպ արդեն ստեղծվում է։ Սպասիր դրան կամ կանգնեցրու այն։",
-      "tookTooLong": "Խաղին չափազանց շատ ժամանակ պետք եղավ դեմոն նվագարկելու համար, ուստի այն փակվեց։"
+      "tookTooLong": "Խաղին չափազանց շատ ժամանակ պետք եղավ դեմոն նվագարկելու համար, ուստի այն փակվեց։",
+      "demoDamagedClipCant": "Այս դեմոն վնասված է, ուստի դրանից կլիպ ստեղծել հնարավոր չէ։",
+      "lonerStrikeHitInternal": "Loner-Strike-ում ներքին սխալ առաջացավ կլիպը ստեղծելիս։"
     },
     "community": {
       "atMostScreenshots": "Առավելագույնը {{max}} սքրինշոթ։",
@@ -2450,7 +2478,17 @@
       "theGraphHasProblemsFix": "Գրաֆն ունի խնդիրներ։ Նախ ուղղիր դրանք Խաղային ռեժիմների ստուդիայում։",
       "thePackageHasTheSame": "Փաթեթում նույն ֆայլը մեկից ավելի անգամ կա ({{clashed}})։ Խնդրիր դրա ստեղծողին նորից փաթեթավորել այն։",
       "thePackageWouldBeOver": "Փաթեթը կլիներ 1 GB-ից մեծ։",
-      "thisMapWasSharedWithout": "Այս քարտեզը կիսվել է առանց խմբագրելի աղբյուրի, ուստի դրա ռեմիքսը հնարավոր չէ։"
+      "thisMapWasSharedWithout": "Այս քարտեզը կիսվել է առանց խմբագրելի աղբյուրի, ուստի դրա ռեմիքսը հնարավոր չէ։",
+      "couldntGetClassAsks": "Չհաջողվեց ստանալ {{name}} կլասը «Համայնք» բաժնից։ Այն նախ հարցնում է՝ {{question}} Բացիր {{item}}-ը «Համայնք» բաժնում՝ այն տեղադրելու համար։",
+      "couldntGetClassCommunity": "Չհաջողվեց ստանալ {{name}} կլասը «Համայնք» բաժնից ({{reason}})։",
+      "couldntGetClassPlain": "Չհաջողվեց ստանալ {{name}} կլասը «Համայնք» բաժնից։",
+      "couldntGetCreatureAsks": "Չհաջողվեց ստանալ {{name}} արարածը «Համայնք» բաժնից։ Այն նախ հարցնում է՝ {{question}} Բացիր {{item}}-ը «Համայնք» բաժնում՝ այն տեղադրելու համար։",
+      "couldntGetCreatureCommunity": "Չհաջողվեց ստանալ {{name}} արարածը «Համայնք» բաժնից ({{reason}})։",
+      "couldntGetCreaturePlain": "Չհաջողվեց ստանալ {{name}} արարածը «Համայնք» բաժնից։",
+      "couldntGetWeaponAsks": "Չհաջողվեց ստանալ {{name}} զենքը «Համայնք» բաժնից։ Այն նախ հարցնում է՝ {{question}} Բացիր {{item}}-ը «Համայնք» բաժնում՝ այն տեղադրելու համար։",
+      "couldntGetWeaponCommunity": "Չհաջողվեց ստանալ {{name}} զենքը «Համայնք» բաժնից ({{reason}})։",
+      "couldntGetWeaponPlain": "Չհաջողվեց ստանալ {{name}} զենքը «Համայնք» բաժնից։",
+      "customWeaponsNeedEach": "Դրա հատուկ զենքերը շրջանաձև կախված են միմյանցից, ուստի չտեղադրվեցին։"
     },
     "communitylib": {
       "couldntCopyToTheServer": "Չհաջողվեց պատճենել սերվեր՝ {{name}} ({{reason}})։",
@@ -2484,7 +2522,11 @@
       "theresNoEarlierVersion": "Պահված նախորդ տարբերակ չկա։",
       "theresNoGameModeStudio": "Դրանում Խաղային ռեժիմների ստուդիայի գրաֆ չկա։",
       "theresNoNewerVersion": "Ավելի նոր տարբերակ նշված չէ։",
-      "thisServerHasNoGame": "Այս սերվերը դեռ ռեժիմների մենյու չունի։ Նախ կարգավորիր այն («Մոդեր»)։"
+      "thisServerHasNoGame": "Այս սերվերը դեռ ռեժիմների մենյու չունի։ Նախ կարգավորիր այն («Մոդեր»)։",
+      "newVersionDropsUsedMany": "Նոր տարբերակն այլևս չի բերում {{names}}, որոնք դեռ օգտագործում են {{users}}․ քեզ մոտ մնում է այն, ինչ ունեիր։",
+      "newVersionDropsUsedOne": "Նոր տարբերակն այլևս չի բերում {{names}}, որը դեռ օգտագործում է {{users}}․ քեզ մոտ մնում է այն, ինչ ունեիր։",
+      "notRemovedStillSpawnMany": "Չհեռացվեց․ {{names}} դեռ ստեղծում են դրա արարածները։ Նախ հեռացրու կամ փոխիր դրանք։",
+      "notRemovedStillSpawnsOne": "Չհեռացվեց․ {{names}} դեռ ստեղծում է դրա արարածները։ Նախ հեռացրու կամ փոխիր այն։"
     },
     "compile": {
       "addCordonBoxFirst": "Նախ ավելացրու կորդոնի տուփ։",
@@ -2987,7 +3029,10 @@
       "theMapCouldntBeCopied": "Քարտեզը հնարավոր չեղավ պատճենել ({{reason}})։",
       "theresNoSimulationRunning": "Ոչ մի սիմուլյացիա չի ընթանում։",
       "yourNightBusyGame": "Counter-Strike-ը բաց է։ Փակիր այն, հետո սեղմիր «Թող բոտերը խաղան»։",
-      "yourNightBusyServer": "Քո «{{name}}» սերվերն աշխատում է։ Կանգնեցրու այն, հետո սեղմիր «Թող բոտերը խաղան»։"
+      "yourNightBusyServer": "Քո «{{name}}» սերվերն աշխատում է։ Կանգնեցրու այն, հետո սեղմիր «Թող բոտերը խաղան»։",
+      "mapHasNoPlan": "Այս քարտեզը չունի \"{{name}}\" անունով {{side}} պլան։ Նախ պահպանիր այն «Տակտիկա» բաժնում։",
+      "pickLeastOneStock": "Ընտրիր առնվազն մեկ ստանդարտ զենք՝ դրա հետ համեմատելու համար։",
+      "pickOneGamesCustom": "Ընտրիր այս խաղի հատուկ զենքերից մեկը՝ փորձարկելու համար։"
     },
     "hints": {
       "couldntMakeTheMapsFolder": "Չհաջողվեց ստեղծել քարտեզների թղթապանակը ({{reason}})։",
@@ -3068,7 +3113,16 @@
       "saved": "Պահպանվեց որպես {{file}}։",
       "thatFileHasNoKinds": "Այդ ֆայլում մարդկանց տեսակներ չկան ([archetypes] բաժին)։ Արդյո՞ք սա people.ini ֆայլ է։",
       "theresNoEarlierPeopleIni": "Պահված ավելի վաղ people.ini չկա։",
-      "thisServerIsOnAnother": "Այս սերվերը մեկ այլ համակարգչում է․ խմբագրիր նրա բոտ-կերպարներն այնտեղ։"
+      "thisServerIsOnAnother": "Այս սերվերը մեկ այլ համակարգչում է․ խմբագրիր նրա բոտ-կերպարներն այնտեղ։",
+      "botsDontType": "Բոտերը \"{{lang}}\" լեզվով չեն գրում։",
+      "notSaved": "Չպահպանվեց՝ {{text}}",
+      "notSavedIsntHobby": "Չպահպանվեց․ \"{{id}}\"-ը հոբբիի id չէ։",
+      "notSavedWhatBots": "Չպահպանվեց․ ինչպես են բոտերը {{lang}} լեզվով անվանում {{name}}-ին (\"{{word}}\")՝ {{text}}։",
+      "played": {
+        "theresRoomNamedBots": "Տեղ կա {{max}} անվանված բոտի համար, և այն լրացված է․ նախ հանիր մեկին։"
+      },
+      "thatsOverMbNot": "Սա 1 MB-ից ավելի է․ բոտի պրոֆիլ չէ։",
+      "theresRoomNamedBots": "Տեղ կա {{max}} անվանված բոտի համար, և այն լրացված է․ ավելացրու ավելի քիչ կամ նախ հանիր մի քանիսին։"
     },
     "playercfg": {
       "couldntKeepCopyOld": "Չհաջողվեց պահել քո հին {{file}} ֆայլի պատճենը՝ {{reason}}",
@@ -3427,7 +3481,150 @@
         "cantRename": "Չհաջողվեց {{path}} ֆայլին սեփական անուն տալ ({{reason}})։"
       },
       "shownBytes": "Դա չափազանց երկար է խաղի համար։ Տեղ կա՝ {{max}} պարզ լատինատառ (A-ից Z), կամ մոտ {{half}} տառ՝ շեշտանշաններով, կիրիլիցայով կամ հունարենով, կամ {{third}} նիշ՝ չինարենով, ճապոներենով կամ կորեերենով։",
-      "shownUndrawn": "Խաղը չի կարող նկարել այս տառերից մի քանիսը․ խաղացողները տեսնում են քառակուսիներ կամ սխալ հերթականությամբ տառեր։ Աշխատում են անգլերեն, շեշտանշաններով, հունարեն, կիրիլիցա, չինարեն, ճապոներեն և կորեերեն տառերը։"
+      "shownUndrawn": "Խաղը չի կարող նկարել այս տառերից մի քանիսը․ խաղացողները տեսնում են քառակուսիներ կամ սխալ հերթականությամբ տառեր։ Աշխատում են անգլերեն, շեշտանշաններով, հունարեն, կիրիլիցա, չինարեն, ճապոներեն և կորեերեն տառերը։",
+      "couldntRemove": "Չհաջողվեց հեռացնել {{path}}՝ {{reason}}",
+      "fileTooBigSettings": "Այդ ֆայլը չափազանց մեծ է կարգավորումների ֆայլ լինելու համար։"
+    },
+    "botTest": {
+      "addSpawnPointsFirst": "Նախ ավելացրու սփաուններ․ բոտերին պետք է սկսելու տեղ (ահաբեկիչների սփաուն՝ info_player_deathmatch, և CT-ների սփաուն՝ info_player_start)։",
+      "botsArentTryingMap": "Բոտերը հիմա քարտեզը չեն փորձարկում։",
+      "compileDidntFinish": "Կոմպիլյացիան չավարտվեց։",
+      "compilerWasStartedSomething": "Կոմպիլյատորը գործարկել է մեկ այլ ծրագիր։",
+      "couldntKeepResult": "Չհաջողվեց պահել արդյունքը ({{reason}})։",
+      "isntGameModesId": "Սա խաղային ռեժիմի id չէ (տառեր, թվեր, _ և -, առավելագույնը 32)։",
+      "lonerStrikeHitInternal": "Loner-Strike-ում ներքին սխալ առաջացավ, երբ բոտերը փորձարկում էին քարտեզը։ Կրկին փորձիր, իսկ եթե կրկնվի, պատճենիր ախտորոշման տվյալները «Կարգավորումներ» էջից։",
+      "mapCantKeepResult": "Այդ քարտեզը չի կարող արդյունք պահել։",
+      "mapSimulatorWasStarted": "«Քարտեզի սիմուլյատոր»-ը գործարկել է մեկ այլ ծրագիր։",
+      "setupStartedSomethingElse": "Կարգավորումն ուրիշ բան գործարկեց, մինչ բոտերը սովորում էին քարտեզը։",
+      "simulationMadeNoReport": "Սիմուլյացիան հաշվետվություն չստեղծեց։",
+      "simulationsReportCouldntRead": "Չհաջողվեց կարդալ սիմուլյացիայի հաշվետվությունը։",
+      "teachingBotsDidntStart": "Բոտերի ուսուցումը չսկսվեց։",
+      "tookTooLongWas": "Չափազանց երկար տևեց, ուստի կանգնեցվեց։",
+      "tryingMapBotsCompiles": "Քարտեզը բոտերով փորձարկելուց առաջ այն կոմպիլյացվում է, իսկ կոմպիլյացիայի համար պետք է SDHLT՝ GoldSrc քարտեզների անվճար կոմպիլյատոր։ Նախ ներբեռնիր այն «Կոմպիլյացիա» վահանակում։"
+    },
+    "botchat": {
+      "botsDontType": "Բոտերը \"{{lang}}\" լեզվով չեն գրում։",
+      "couldntPutBack": "Չհաջողվեց վերադարձնել {{file}}՝ {{reason}}",
+      "serverAnotherComputerEdit": "Այս սերվերն ուրիշ համակարգչում է․ խմբագրիր դրա բոտերի չաթն այնտեղ։",
+      "theresNoEarlierCopy": "Քո {{lang}} տողերի ավելի վաղ պատճեն պահված չէ։"
+    },
+    "drillShare": {
+      "downloadHasNoDrill": "Ներբեռնումում վարժություն չկա։",
+      "downloadsDrillDoesntCheck": "Ներբեռնման վարժությունը ստուգումը չանցավ ({{reason}}), ուստի չավելացվեց։",
+      "downloadsFileIsntLoner": "Ներբեռնման ֆայլը Loner-Strike-ի վարժություն չէ, ուստի չավելացվեց։",
+      "drillDownloadIsntOne": "Ներբեռնման վարժությունն այն չէ, ինչ ասում է դրա «Համայնք» էջը (այլ քարտեզ կամ տեսակ), ուստի չավելացվեց։",
+      "drillFileHasSomething": "Վարժության ֆայլում կա մի բան, որը վարժությունում չպետք է լինի ({{part}}\"{{key}}\"), ուստի չավելացվեց։",
+      "drillFileTooBig": "Վարժության ֆայլը չափազանց մեծ է վարժություն լինելու համար, ուստի չավելացվեց։",
+      "drillHasMoreThan": "Վարժությունն ունի ավելի քան {{max}} կետ, ուստի չավելացվեց։",
+      "drillTooBigShare": "Վարժությունը չափազանց մեծ է կիսվելու համար։",
+      "drillsDownloadHasFile": "Վարժության ներբեռնումում կա ֆայլ, որը վարժությունում չպետք է լինի (\"{{name}}\"), ուստի չավելացվեց։"
+    },
+    "modelists": {
+      "couldntRead": "Չհաջողվեց կարդալ {{path}}-ը։"
+    },
+    "playerSkins": {
+      "clanTagModelIsnt": "Այդ կլանի թեգը կամ մոդելը հնարավոր չէ օգտագործել։",
+      "couldntFindPlaceModel": "Չհաջողվեց գտնել այդ տեղը մոդելի վրա։",
+      "couldntSaveSkin": "Չհաջողվեց պահպանել սկինը։",
+      "couldntWrite": "Չհաջողվեց գրել {{path}}՝ {{reason}}",
+      "isntStockPlayerModel": "Սա խաղացողի ստանդարտ մոդել չէ։",
+      "isntWeaponPlayerModel": "Սա զենքի կամ խաղացողի մոդել չէ, որը «Սկինների ստուդիա»-ն ճանաչում է։",
+      "logoDidntLandModel": "Լոգոն չտեղավորվեց մոդելի վրա։",
+      "logoEmpty": "Լոգոն դատարկ է։",
+      "logoIsntReadablePng": "Լոգոն ընթեռնելի PNG չէ։",
+      "noneThosePlacesModel": "Այդ տեղերից ոչ մեկն այդ մոդելի վրա չէ։",
+      "playerModelIsntYour": "Խաղացողի այդ մոդելը քո խաղում չկա։",
+      "skinIsntPlayerSkin": "Այդ սկինը խաղացողի սկին չէ։",
+      "skinsModelIsntYour": "Այդ սկինի մոդելը քո խաղում չկա։",
+      "stickersDontGoHands": "Սթիքերները ձեռքերի վրա չեն դրվում։",
+      "vipsSkinCantWorn": "VIP-ի սկինը չի կարելի տալ ամբողջ թիմին։",
+      "weaponIsntYourGame": "Այդ զենքը քո խաղում չկա։"
+    },
+    "skinParts": {
+      "amount": "Չափը 0-ից 100 է։",
+      "hueTurnDegrees": "Գունային տոնի պտույտը -360-ից 360 աստիճան է։",
+      "isntColorRrggbb": "Սա գույն չէ (#rrggbb)։",
+      "isntSomethingSkinStudio": "«Սկինների ստուդիա»-ն չի կարող սրա համար սկին անել։",
+      "isntYourGame": "Սա քո խաղում չկա։",
+      "nameNewSkin": "Անուն տուր նոր սկինին։",
+      "recolorModeTintHue": "Վերաներկման ռեժիմը tint, hue կամ color է։",
+      "sayColorRrggbb": "Նշիր գույնը (#rrggbb)։",
+      "sayHowFarTurn": "Նշիր, թե որքան պտտել գունային տոնը (-180-ից 180 աստիճան)։",
+      "sayWeaponAkDeagle": "Նշիր զենքը (ak47, deagle, player:gign, hands...) կամ սկինի id-ն։",
+      "sayWhichPartId": "Նշիր, թե որ մասը (դրա id-ն կամ անունը՝ grip, barrel, slide...)։",
+      "skinDamaged": "Այդ սկինը վնասված է։",
+      "skinNot": "Այդ սկինը {{skin}}-ի համար է, ոչ թե {{weapon}}-ի։"
+    },
+    "skinTrim": {
+      "couldntSaveSkin": "Չհաջողվեց պահպանել սկինը։",
+      "isntColor": "Սա գույն չէ։",
+      "noneWeaponsModelsYour": "Քո խաղում այդ զենքի մոդելներից ոչ մեկը չունի զարդամաս, որը Loner-Strike-ը ճանաչում է։",
+      "weaponHasNoTrim": "Այդ զենքը վերաներկելու զարդամաս չունի։",
+      "weaponIsntYourGame": "Այդ զենքը քո խաղում չկա։"
+    },
+    "skins": {
+      "addYourGamebananaProfile": "Ավելացրու քո GameBanana պրոֆիլի հղումը․ «Համայնք»-ը ցուցադրում է քո կիսածը քո GameBanana հաշվի անունով։",
+      "changedDidntReadBack": "Փոխված {{path}}-ը հնարավոր չեղավ նորից կարդալ՝ {{reason}}",
+      "couldntFindPlaceModel": "Չհաջողվեց գտնել այդ տեղը այս մոդելի վրա։",
+      "couldntSaveSkin": "Չհաջողվեց պահպանել սկինը՝ {{reason}}",
+      "downloadHasNoSkin": "Ներբեռնումում սկին չկա։",
+      "giveYourSkinName": "Անուն տուր քո սկինին։",
+      "handsGoServerInside": "Ձեռքերը սերվեր են գնում յուրաքանչյուր զենքի ձեռքի մոդելի ներսում․ ուղարկիր զենքի սկին։",
+      "handsSkinCanOnly": "Ձեռքերի սկինը կարող է փոխել միայն ձեռքերի տեքստուրները։",
+      "isntLonerStrikeSkin": "Սա Loner-Strike-ի սկինի ֆայլ չէ (կամ ավելի նոր տարբերակից է)։",
+      "isntSavedSkin": "Սա պահպանված սկին չէ։",
+      "isntWeaponModel": "Սա զենքի մոդել չէ։",
+      "lonerStrikeHitInternal": "Loner-Strike-ում ներքին սխալ առաջացավ «Զենքերի սկիններ» բաժնում։ Կրկին փորձիր։",
+      "modelCanHaveMost": "Մոդելը կարող է ունենալ առավելագույնը {{max}} սթիքեր։",
+      "modelIsntGameFolder": "Այդ մոդելը խաղի թղթապանակում չէ։",
+      "modelKeepsTexturesAnother": "Այդ մոդելն իր տեքստուրները պահում է այլ ֆայլում։",
+      "nobodyPlaysServerCondition": "Այդ սերվերում ոչ ոք {{name}}-ով չի խաղում․ դա Condition Zero-ի կլաս է, իսկ սերվերն աշխատում է Counter-Strike 1.6-ով։",
+      "noneYourGamesView": "Քո խաղի ձեռքի մոդելներից ոչ մեկը չունի ձեռքերի այդ տեքստուրները։",
+      "nothingSkinFitsYour": "Այդ սկինից ոչինչ չի համապատասխանում քո խաղի մոդելներին։ {{details}}",
+      "pictureEmpty": "Նկարը դատարկ է։",
+      "pictureIsntReadable": "Նկարն ընթեռնելի չէ։",
+      "pictureIsntReadablePng": "Նկարն ընթեռնելի PNG չէ (առավելագույնը 1024×1024)։",
+      "pictureIsntReadablePngPlain": "Նկարն ընթեռնելի PNG չէ։",
+      "pictureTexture": "Նկարը {{width}}×{{height}} է, տեքստուրը՝ {{w}}×{{h}}։",
+      "pictureTooBig": "Նկարը չափազանց մեծ է։",
+      "skinDoesntChangeAny": "Այդ սկինը ոչ մի տեքստուր չի փոխում։",
+      "skinDownloadAnotherWeapon": "Ներբեռնման սկինն այլ զենքի համար է, քան ասում է դրա «Համայնք» էջը, ուստի չավելացվեց։",
+      "skinFileDamaged": "Սկինի ֆայլը վնասված է։",
+      "skinHasModelUnknown": "Այդ սկինն ունի մոդել անհայտ տեղում։",
+      "skinHasNoModels": "Այդ սկինը մոդելներ չունի։",
+      "skinHasTextureImpossible": "Այդ սկինն ունի անհնար չափի տեքստուր։",
+      "skinHasTextureWithout": "Այդ սկինն ունի տեքստուր՝ առանց նկարի։",
+      "skinHasTooMany": "Այդ սկինը չափազանց շատ տեքստուրներ ունի։",
+      "skinIsnt": "Այդ սկինը միացված չէ։",
+      "skinNamesFileIsnt": "Այդ սկինը նշում է ֆայլ, որը զենքի մոդել չէ։",
+      "skinTooBigShare": "Սկինը չափազանց մեծ է կիսվելու համար։",
+      "skinWeaponLonerStrike": "Այդ սկինն այնպիսի զենքի համար է, որը Loner-Strike-ը չի ճանաչում։",
+      "skinsDownloadHasFile": "Սկինի ներբեռնումում կա ֆայլ, որը սկինում չպետք է լինի (\"{{name}}\"), ուստի չավելացվեց։",
+      "skinsWeaponIsntYour": "Այդ սկինի զենքը քո խաղում չկա («Զենքերի ստուդիա»-ի զենք, որը հեռացվե՞լ է)։",
+      "stickersLandMoreTexture": "Սթիքերներն ընկնում են ավելի շատ տեքստուրի վրա, քան «Սկինների ստուդիա»-ն կարող է միանգամից մշակել (այս մոդելի տեքստուրներն անսովոր մեծ են)։",
+      "vipsModelCantGo": "VIP-ի մոդելը չի կարող առանձին ուղարկվել սերվեր։",
+      "weaponStudioWeaponsSkin": "«Զենքերի ստուդիա»-ի զենքի սկինը սերվեր է գնում զենքի հետ միասին («Ուղարկել իմ զենքերը…» «Զենքերի ստուդիա»-ում)։"
+    },
+    "standalone": {
+      "couldntCopyAmxx": "Չհաջողվեց պատճենել {{plugin}}.amxx-ը ({{reason}})։",
+      "couldntMakeExportsFolder": "Չհաջողվեց ստեղծել արտահանումների թղթապանակը ({{reason}})։",
+      "couldntMakeExportsWork": "Չհաջողվեց ստեղծել արտահանման աշխատանքային թղթապանակը ({{reason}})։",
+      "couldntSaveExport": "Չհաջողվեց պահպանել արտահանումը ({{reason}})։"
+    },
+    "weaponSend": {
+      "cantNamedWeaponsIni": "Սա հնարավոր չէ անվանել weapons.ini-ում։",
+      "couldntSaveWeaponsIni": "Չհաջողվեց պահպանել weapons.ini-ն ({{reason}})։"
+    },
+    "weaponShare": {
+      "addYourGamebananaProfile": "Ավելացրու քո GameBanana պրոֆիլի հղումը․ կիսված զենքերն անվանվում են քո GameBanana հաշվի անունով։",
+      "downloadHasNoWeapon": "Այս ներբեռնումում զենք չկա (weapons/weapons.ini)։",
+      "packageCantNamedWeapons": "Այդ փաթեթը հնարավոր չէ անվանել weapons.ini-ում։",
+      "theresNoWeaponCalled": "Քո զենքերում {{name}} անունով զենք չկա։ Նախ պահպանիր այն «Զենքերի ստուդիա»-ում։",
+      "usesMoreThanYour": "Այն օգտագործում է քո սեփական զենքերից ավելի քան {{max}}-ը․ միանգամից ավելի քիչ կիսվիր։",
+      "weaponNeedsMoreThan": "Այդ զենքին պետք են ավելի քան 8 այլ զենքեր․ միանգամից ավելի քիչ կիսվիր։",
+      "weaponsArentNamedWho": "Դրա զենքերն անվանված չեն կիսվողի անունով․ այն չտեղադրվեց։",
+      "weaponsDownloadCantRead": "Այս ներբեռնման զենքերը հնարավոր չէ կարդալ (weapons/weapons.ini)։",
+      "weaponsFilesAreToo": "Զենքի ֆայլերը չափազանց մեծ են կիսվելու համար (առավելագույնը 64 MB)։"
     }
   },
   "tray": {
@@ -3458,7 +3655,9 @@
     "turnOffFailed": "Չհաջողվեց սերվերում անջատել ձայնը ({{reason}})։ Կրկին փորձիր․ եթե նորից չստացվի, ստուգիր սերվերի «Անվտանգություն և վիճակ» վահանակը։",
     "unknownLanguage": "Ձայնային հրամաններն այդ լեզուն չգիտեն։",
     "voiceDidntStartTryTurning": "Ձայնը չգործարկվեց ({{reason}})։ Փորձիր անջատել և նորից միացնել այն կամ հեռացնել և նորից տեղադրել։",
-    "voiceOnALinuxServer": "Linux սերվերում ձայնը կարգավորվում է նրա էջից։"
+    "voiceOnALinuxServer": "Linux սերվերում ձայնը կարգավորվում է նրա էջից։",
+    "processorTooOldForVoice": "Այս համակարգչի պրոցեսորը չափազանց հին է ձայնային հրամանների համար․ դրանց պետք է AVX2, որն Intel պրոցեսորներն ունեն 2013-ից, իսկ AMD-ն՝ 2015-ից։",
+    "voiceProgramMissingApp": "Ձայնային ծրագիրը բացակայում է հավելվածից։ Հնարավոր է՝ հակավիրուսն է այն հեռացրել․ թույլատրիր Loner-Strike-ի թղթապանակը հակավիրուսում, հետո վերատեղադրիր Loner-Strike-ը։"
   },
   "webstatus": {
     "couldntSaveTheDiscordLink": "Չհաջողվեց պահպանել Discord-ի հղումը ({{reason}})։",
@@ -3481,7 +3680,11 @@
     "useHttps": "{{host}} հասցեի համար օգտագործիր https://։",
     "useHttpsSiteOwn": "{{host}} հասցեի համար օգտագործիր https://։ Միայն քո սեփական համակարգչի կայքը (localhost) կարող է օգտագործել http://։",
     "waitForTheServersSetup": "Նախ սպասիր, մինչև սերվերի կարգավորումն ավարտվի։",
-    "websiteDownloadsDiscordServers": "«Կայք, ներբեռնումներ և Discord» ծառայությունը Linux մեքենայի վրա գտնվող սերվերների համար է։"
+    "websiteDownloadsDiscordServers": "«Կայք, ներբեռնումներ և Discord» ծառայությունը Linux մեքենայի վրա գտնվող սերվերների համար է։",
+    "addressAlreadyUsed": "\"{{name}}\"-ն արդեն օգտագործում է {{host}}-ը։ Ընտրիր այլ հասցե։",
+    "enterNameLikeStatus": "Մուտքագրիր status.example.com-ի նման անուն։",
+    "notADiscordWebhookLink": "Սա Discord վեբհուկի հղում չէ։ Discord-ում բացիր ալիքի կարգավորումները (Edit Channel), հետո Integrations, հետո Webhooks։ Ստեղծիր նոր վեբհուկ և սեղմիր Copy Webhook URL։",
+    "notASiteAddress": "\"{{site}}\"-ը կայքի հասցե չէ։ Մուտքագրիր https://example.com-ի նման հասցե։"
   },
   "welcome": {
     "enterWebAddressStarts": "Մուտքագրիր https://-ով սկսվող վեբ հասցե։",
@@ -3490,5 +3693,36 @@
     "thatWebAddressDoesntLook": "Այդ վեբ հասցեն ճիշտ չի թվում։",
     "unknownStyle": "Անհայտ ոճ։",
     "writePageFirstPick": "Նախ գրիր էջը կամ ընտրիր ներկառուցվածը։"
+  },
+  "modetables": {
+    "isntLootTable": "Սա լութի աղյուսակ չէ։",
+    "isntMode": "Սա ռեժիմ չէ։",
+    "lootTableNeedsItems": "Լութի աղյուսակին պետք է 1-ից 64 առարկա։",
+    "modeHasNoLoot": "Այդ ռեժիմը լութի աղյուսակներ չունի։",
+    "tableIsntOneModes": "Այդ աղյուսակն այս ռեժիմինը չէ։"
+  },
+  "share": {
+    "card": {
+      "cardCouldntDrawn": "Չհաջողվեց նկարել քարտը ({{reason}})։",
+      "cardCouldntSavedPicture": "Չհաջողվեց քարտը պահպանել որպես նկար ({{reason}})։",
+      "cardsSizeOutRange": "Քարտի չափը թույլատրելի սահմաններից դուրս է։",
+      "isntPicture": "Սա նկար չէ։",
+      "pictureTooBig": "Նկարը չափազանց մեծ է։",
+      "picturesCardArePng": "Քարտի նկարները պետք է լինեն PNG կամ JPEG։",
+      "picturesNameLettersDigits": "Նկարի անունը կարող է պարունակել միայն տառեր, թվեր և _։",
+      "picturesSizeOutRange": "Նկարի չափը թույլատրելի սահմաններից դուրս է։",
+      "theresNoCardCalled": "\"{{name}}\" անունով քարտ չկա։",
+      "thosePicturesAreToo": "Այդ նկարները միասին չափազանց մեծ են։"
+    },
+    "native": {
+      "couldntCopyPictureSave": "Չհաջողվեց պատճենել նկարը ({{reason}})։ Փոխարենը պահպանիր այն։",
+      "couldntHandPictureWindows": "Չհաջողվեց նկարը փոխանցել Windows-ին ({{reason}})։",
+      "couldntReachClipboardSave": "Չհաջողվեց մուտք գործել սեղմատախտակ ({{reason}})։ Փոխարենը պահպանիր նկարը։",
+      "lonerStrikeWindowIsnt": "Loner-Strike-ի պատուհանը բաց չէ։",
+      "shareSheetDidntOpen": "Կիսվելու ընտրացանկը չբացվեց։",
+      "shareWindowDidntOpen": "«Կիսվել» պատուհանը չբացվեց ({{reason}})։",
+      "shareWindowDidntOpenPlain": "«Կիսվել» պատուհանը չբացվեց։",
+      "systemHasNoShare": "Այս համակարգը կիսվելու ընտրացանկ չունի։ Փոխարենը պահպանիր կամ պատճենիր նկարը։"
+    }
   }
 }

@@ -216,7 +216,9 @@
     "linuxPackUnpack": "Häälepakki ei õnnestunud lahti pakkida.",
     "linuxServiceStays": "Selle teenust ei õnnestunud eemaldada.",
     "linuxSetUpFailed": "Bottide häälte seadistamine serveris ebaõnnestus ({{reason}}). Proovi uuesti.",
-    "modelStillStopping": "Häälemudeli allalaadimine alles peatub. Proovi minuti pärast uuesti."
+    "modelStillStopping": "Häälemudeli allalaadimine alles peatub. Proovi minuti pärast uuesti.",
+    "copyLonerStrikeDoesnt": "Selles Loner-Strike'i koopias puudub Linuxi serverite reaalajas lausete programm. Rakenduse uuesti installimine peaks selle parandama.",
+    "couldntDeleteVoiceModel": "Häälemudeli kustutamine ebaõnnestus ({{reason}})."
   },
   "browser": {
     "couldntReachLonerStrike": "Loner-Strike'i serverinimekirjaga ei saanud ühendust.",
@@ -483,7 +485,11 @@
     "vacationAhead": "Puhkusest teatatakse vähemalt kaks päeva ette.",
     "vacationLonger": "See ületab hooaja puhkusepäevade piiri (piir: {{max}}, alles: {{left}}).",
     "wantsAwp": "{{name}} liitub ainult AWPerina, aga sul on juba üks.",
-    "whoSitsOut": "Vali, kes sel õhtul pingile jääb."
+    "whoSitsOut": "Vali, kes sel õhtul pingile jääb.",
+    "statsExport": {
+      "couldntFindFreeFolder": "Sealt ei leitud vaba kaustanime.",
+      "couldntSaveAboutFile": "Kirjeldusfaili salvestamine ebaõnnestus: {{reason}}"
+    }
   },
   "chatwords": {
     "couldntSave": "Chatikäskude salvestamine ebaõnnestus ({{reason}}).",
@@ -697,7 +703,9 @@
     "serverIsntMore": "Seda serverit pole enam.",
     "thatDidntFinish": "See ei lõppenud.",
     "theCheckDidntFinish": "Kontroll ei lõppenud.",
-    "thisServerRunsAHam": "Selles serveris on Ham Sandwichi moodul, mis pole Loner-Strike'i parandatud versioon. Ametlik moodul kasutab kaardi vahetumisel vabastatud mälu ja serverid jooksevad selle tõttu kokku."
+    "thisServerRunsAHam": "Selles serveris on Ham Sandwichi moodul, mis pole Loner-Strike'i parandatud versioon. Ametlik moodul kasutab kaardi vahetumisel vabastatud mälu ja serverid jooksevad selle tõttu kokku.",
+    "linkDiscordStatusChannelFirst": "Ühenda enne serveri Discordi olekukanal („Veebileht, allalaadimised ja Discord“), siis lülita see sisse.",
+    "pasteDiscordWebhookFirst": "Kleebi enne Discordi kanali webhooki link, siis lülita see sisse."
   },
   "creatures": {
     "check": {
@@ -1261,7 +1269,8 @@
     "stoppedBotsLearnedMaps_other": "Peatatud. Botid õppisid kaarte: {{learned}}/{{count}}.",
     "theHiddenServerDidntStart": "Peidetud server ei käivitunud ({{reason}}).",
     "theHiddenServersStartFile": "Peidetud serveri käivitusfaili kirjutamine ebaõnnestus ({{reason}}).",
-    "valvesServerForCameWithout": "Valve'i server mängule {{game}} tuli ilma bottideta ja sinu mängul pole neid laenata. Ava „Modid“ ja klõpsa „Paranda“, siis proovi uuesti."
+    "valvesServerForCameWithout": "Valve'i server mängule {{game}} tuli ilma bottideta ja sinu mängul pole neid laenata. Ava „Modid“ ja klõpsa „Paranda“, siis proovi uuesti.",
+    "lonerStrikeIsntSet": "Loner-Strike pole selles mängus seadistatud"
   },
   "notify": {
     "badKind": "See pole üks Career-režiimi teavitustest.",
@@ -1516,7 +1525,9 @@
     "serverIsntSetUp": "See server pole seadistatud.",
     "serversConsolePasswordIsnt": "Serveri konsooli parooli pole veel. Käivita server üks kord.",
     "sharedControlServerMade": "Serveri jagatud juhtimine tegi kutse, mis ei tööta. Proovi uuesti.",
-    "startServerFirstList": "Käivita enne server: nimekirjateenus kontrollib sellelt küsides, et see on sinu oma."
+    "startServerFirstList": "Käivita enne server: nimekirjateenus kontrollib sellelt küsides, et see on sinu oma.",
+    "claimEnded": "Selle serveri registreering lõppes (see tühistati või registreeriti uuesti). Registreeri see uuesti, et kogukonna rolle kasutada.",
+    "listServiceSaidNo": "Nimekirjateenus keeldus (olek {{status}})."
   },
   "safety": {
     "couldntKeepCopy": "Koopia säilitamine ebaõnnestus ({{reason}}).",
@@ -1738,7 +1749,8 @@
     "verifyPutsBack_one": "Steami „Verify integrity of game files“ paneb tagasi mängu {{game}} enda faili (kokku {{count}}).",
     "verifyPutsBack_other": "Steami „Verify integrity of game files“ paneb tagasi mängu {{game}} enda faile (kokku {{count}}).",
     "botFilesBack": "{{game}} kasutab jälle Loner-Strike'i botifaile. Teistest on varukoopia: Loner-Strike'i eemaldamine toob need tagasi.",
-    "botFilesNotSetUp": "Loner-Strike pole selles mängus veel seadistatud."
+    "botFilesNotSetUp": "Loner-Strike pole selles mängus veel seadistatud.",
+    "couldntReadLonerStrikes": "Loner-Strike'i pluginate include-failide lugemine ebaõnnestus ({{reason}})."
   },
   "setupApi": {
     "couldntLookForTheGame": "Mängu otsimine ebaõnnestus.",
@@ -1755,7 +1767,20 @@
   },
   "sharing": {
     "setUpPlayitGg": "Seadista enne playit.gg.",
-    "theSetupLinkExpiredStart": "Seadistuslink aegus. Alusta uuesti."
+    "theSetupLinkExpiredStart": "Seadistuslink aegus. Alusta uuesti.",
+    "couldntReachPlayit": "playit.gg-ga ei saanud ühendust. Kontrolli internetiühendust.",
+    "playitAgentNotFound": "playit.gg ei tunne seda arvutit enam. Katkesta ühendus ja seadista see uuesti.",
+    "playitAgentTooOld": "playit.gg ütleb, et see playiti koopia on liiga vana. Uuenda Loner-Strike'i, et seda uuendada.",
+    "playitCodeExpired": "Seadistuslink aegus. Alusta uuesti.",
+    "playitComputerOff": "See arvuti on playit.gg-s välja lülitatud. Lülita see seal uuesti sisse.",
+    "playitPickingAddress": "playit.gg valib veel aadressi. See võib võtta minuti.",
+    "playitSaid": "playit.gg ütles: {{reason}}",
+    "playitSaysRestart": "playit.gg ütleb: {{reason}}. Lõpeta jagamine ja alusta uuesti.",
+    "playitTooManyComputers": "Sinu playit.gg kontoga on ühendatud liiga palju arvuteid. Eemalda playit.gg-s mõni vana.",
+    "playitTunnelOff": "Selle mängu jagamine on playit.gg-s välja lülitatud. Lülita see seal uuesti sisse.",
+    "playitUserRejected": "Seadistamine tühistati playit.gg-s.",
+    "playitVerifyEmail": "Kinnita oma e-posti aadress playit.gg-s (vaata postkasti), siis vajuta uuesti „Alusta jagamist“.",
+    "playitWantsPremium": "playit.gg tahab selleks tasulist Premium-kontot. Kasuta hoopis Otse-ühendust või virtuaalset LAN-i."
   },
   "smartchat": {
     "anotherDownloadIsStillGoing": "Üks teine allalaadimine veel käib. Proovi uuesti, kui see on valmis.",
@@ -1801,7 +1826,8 @@
     },
     "smarterChatDoesntRun": "TI-vestlus ei tööta seda tüüpi arvutis veel.",
     "tooSlowSoAWritten": "Liiga aeglane, seega kasutataks kirjutatud lauset.",
-    "typeSomethingFirst": "Kirjuta enne midagi."
+    "typeSomethingFirst": "Kirjuta enne midagi.",
+    "notInTheLinuxAppYet": "TI-vestlust pole Linuxi rakenduses veel: programmil, mis selle mudelit käitab, pole siin seni Linuxi versiooni."
   },
   "sounds": {
     "alreadyTrackName": "Seal on juba sama nimega lugu.",
@@ -2386,7 +2412,9 @@
       "noRoom": "Mängu draivil pole klipi piltide jaoks ruumi (see vajab mõneks ajaks umbes {{gb}} GB vaba ruumi).",
       "nothingRecorded": "Mäng sulgus klippi salvestamata. Vaata demot korra, et näha, kas see mängib, ja proovi uuesti.",
       "oneAtATime": "Üht klippi tehakse juba. Oota ära või peata see.",
-      "tookTooLong": "Mängul kulus demo esitamiseks liiga kaua, seega see suleti."
+      "tookTooLong": "Mängul kulus demo esitamiseks liiga kaua, seega see suleti.",
+      "demoDamagedClipCant": "See demo on kahjustatud, seega sellest ei saa klippi teha.",
+      "lonerStrikeHitInternal": "Loner-Strike'is tekkis klipi tegemisel sisemine viga."
     },
     "community": {
       "atMostScreenshots": "Kuni {{max}} kuvatõmmist.",
@@ -2450,7 +2478,17 @@
       "theGraphHasProblemsFix": "Graafis on probleeme. Paranda need enne Mängurežiimide stuudios.",
       "thePackageHasTheSame": "Paketis on sama fail mitu korda ({{clashed}}). Palu selle tegijal see uuesti pakkida.",
       "thePackageWouldBeOver": "Pakett oleks üle 1 GB.",
-      "thisMapWasSharedWithout": "See kaart jagati ilma muudetava lähtefailita, seega seda ei saa remiksida."
+      "thisMapWasSharedWithout": "See kaart jagati ilma muudetava lähtefailita, seega seda ei saa remiksida.",
+      "couldntGetClassAsks": "Klassi {{name}} ei õnnestunud Kogukonnast hankida. See küsib enne: {{question}} Ava {{item}} Kogukonnas, et see installida.",
+      "couldntGetClassCommunity": "Klassi {{name}} ei õnnestunud Kogukonnast hankida ({{reason}}).",
+      "couldntGetClassPlain": "Klassi {{name}} ei õnnestunud Kogukonnast hankida.",
+      "couldntGetCreatureAsks": "Olendit {{name}} ei õnnestunud Kogukonnast hankida. See küsib enne: {{question}} Ava {{item}} Kogukonnas, et see installida.",
+      "couldntGetCreatureCommunity": "Olendit {{name}} ei õnnestunud Kogukonnast hankida ({{reason}}).",
+      "couldntGetCreaturePlain": "Olendit {{name}} ei õnnestunud Kogukonnast hankida.",
+      "couldntGetWeaponAsks": "Relva {{name}} ei õnnestunud Kogukonnast hankida. See küsib enne: {{question}} Ava {{item}} Kogukonnas, et see installida.",
+      "couldntGetWeaponCommunity": "Relva {{name}} ei õnnestunud Kogukonnast hankida ({{reason}}).",
+      "couldntGetWeaponPlain": "Relva {{name}} ei õnnestunud Kogukonnast hankida.",
+      "customWeaponsNeedEach": "Selle omatehtud relvad sõltuvad üksteisest ringiratast, seega neid ei installitud."
     },
     "communitylib": {
       "couldntCopyToTheServer": "Kopeerimine serverisse ebaõnnestus: {{name}} ({{reason}}).",
@@ -2484,7 +2522,11 @@
       "theresNoEarlierVersion": "Varasemat versiooni pole säilitatud.",
       "theresNoGameModeStudio": "Selles pole Mängurežiimide stuudio graafi.",
       "theresNoNewerVersion": "Uuemat versiooni pole loetletud.",
-      "thisServerHasNoGame": "Selles serveris pole veel Režiimimenüüd. Seadista see enne („Modid“)."
+      "thisServerHasNoGame": "Selles serveris pole veel Režiimimenüüd. Seadista see enne („Modid“).",
+      "newVersionDropsUsedMany": "Uus versioon ei too enam kaasa: {{names}}, mida {{users}} veel kasutavad; sul jääb alles see, mis sul oli.",
+      "newVersionDropsUsedOne": "Uus versioon ei too enam kaasa: {{names}}, mida {{users}} veel kasutab; sul jääb alles see, mis sul oli.",
+      "notRemovedStillSpawnMany": "Ei eemaldatud: {{names}} spawnivad veel selle olendeid. Eemalda või muuda need enne.",
+      "notRemovedStillSpawnsOne": "Ei eemaldatud: {{names}} spawnib veel selle olendeid. Eemalda või muuda see enne."
     },
     "compile": {
       "addCordonBoxFirst": "Lisa enne kordoni kast.",
@@ -2987,7 +3029,10 @@
       "theMapCouldntBeCopied": "Kaardi kopeerimine ebaõnnestus ({{reason}}).",
       "theresNoSimulationRunning": "Ükski simulatsioon ei käi.",
       "yourNightBusyGame": "Counter-Strike on lahti. Sulge see, siis vajuta „Lase bottidel mängida“.",
-      "yourNightBusyServer": "Sinu server „{{name}}“ töötab. Peata see, siis vajuta „Lase bottidel mängida“."
+      "yourNightBusyServer": "Sinu server „{{name}}“ töötab. Peata see, siis vajuta „Lase bottidel mängida“.",
+      "mapHasNoPlan": "Sellel kaardil pole {{side}} plaani nimega \"{{name}}\". Salvesta see enne jaotises „Taktika“.",
+      "pickLeastOneStock": "Vali vähemalt üks tavarelv, mille vastu seda testida.",
+      "pickOneGamesCustom": "Vali testimiseks üks selle mängu omatehtud relvadest."
     },
     "hints": {
       "couldntMakeTheMapsFolder": "Kaartide kausta loomine ebaõnnestus ({{reason}}).",
@@ -3068,7 +3113,16 @@
       "saved": "Salvestatud nimega {{file}}.",
       "thatFileHasNoKinds": "Selles failis pole inimese tüüpe (jaotis [archetypes]). Kas see on people.ini?",
       "theresNoEarlierPeopleIni": "Varasemat people.ini-d pole säilitatud.",
-      "thisServerIsOnAnother": "See server on teises arvutis: muuda selle bottide isiksusi seal."
+      "thisServerIsOnAnother": "See server on teises arvutis: muuda selle bottide isiksusi seal.",
+      "botsDontType": "Botid ei kirjuta keeles \"{{lang}}\".",
+      "notSaved": "Ei salvestatud: {{text}}",
+      "notSavedIsntHobby": "Ei salvestatud: \"{{id}}\" pole hobi id.",
+      "notSavedWhatBots": "Ei salvestatud: kuidas botid kutsuvad {{name}} keeles {{lang}} (\"{{word}}\"): {{text}}.",
+      "played": {
+        "theresRoomNamedBots": "Ruumi on {{max}} nimega botile ja see on täis: võta enne üks välja."
+      },
+      "thatsOverMbNot": "See on üle 1 MB: pole boti profiil.",
+      "theresRoomNamedBots": "Ruumi on {{max}} nimega botile ja see on täis: too vähem või võta enne mõned välja."
     },
     "playercfg": {
       "couldntKeepCopyOld": "Sinu vana faili {{file}} koopia säilitamine ebaõnnestus: {{reason}}",
@@ -3427,7 +3481,150 @@
         "cantRename": "Failile {{path}} oma nime andmine ebaõnnestus ({{reason}})."
       },
       "shownBytes": "See on mängu jaoks liiga pikk. Mahub {{max}} tavalist tähte (A–Z), umbes {{half}} täpitähtedega, kirillitsas või kreeka kirjas või {{third}} hiina, jaapani või korea kirjas.",
-      "shownUndrawn": "Mäng ei suuda mõnda neist tähtedest joonistada: mängijad näevad kaste või tähti vales järjekorras. Töötavad ladina tähed (ka täpitähed) ning kreeka, kirillitsa, hiina, jaapani ja korea tähed."
+      "shownUndrawn": "Mäng ei suuda mõnda neist tähtedest joonistada: mängijad näevad kaste või tähti vales järjekorras. Töötavad ladina tähed (ka täpitähed) ning kreeka, kirillitsa, hiina, jaapani ja korea tähed.",
+      "couldntRemove": "{{path}} eemaldamine ebaõnnestus: {{reason}}",
+      "fileTooBigSettings": "See fail on seadete failiks liiga suur."
+    },
+    "botTest": {
+      "addSpawnPointsFirst": "Lisa enne spawnipunktid: botid vajavad kohta, kust alustada (terroristide spawn, info_player_deathmatch, ja CT spawn, info_player_start).",
+      "botsArentTryingMap": "Botid ei proovi praegu kaarti.",
+      "compileDidntFinish": "Kompileerimine ei saanud valmis.",
+      "compilerWasStartedSomething": "Kompilaatori käivitas miski muu.",
+      "couldntKeepResult": "Tulemust ei õnnestunud alles hoida ({{reason}}).",
+      "isntGameModesId": "See pole mängurežiimi id (tähed, numbrid, _ ja -, kuni 32).",
+      "lonerStrikeHitInternal": "Loner-Strike'is tekkis sisemine viga, kui botid kaarti proovisid. Proovi uuesti ja kui see kordub, kopeeri diagnostika jaotisest „Seaded“.",
+      "mapCantKeepResult": "See kaart ei saa tulemust alles hoida.",
+      "mapSimulatorWasStarted": "Kaardisimulaatori käivitas miski muu.",
+      "setupStartedSomethingElse": "Seadistus käivitas midagi muud, kui botid kaarti õppisid.",
+      "simulationMadeNoReport": "Simulatsioon ei teinud aruannet.",
+      "simulationsReportCouldntRead": "Simulatsiooni aruannet ei õnnestunud lugeda.",
+      "teachingBotsDidntStart": "Bottide õpetamine ei alanud.",
+      "tookTooLongWas": "See võttis liiga kaua, seega see peatati.",
+      "tryingMapBotsCompiles": "Kaardi proovimiseks bottidega kompileeritakse see enne, ja kompileerimiseks on vaja SDHLT-d, tasuta GoldSrc-i kaardikompilaatorit. Laadi see enne paneelis „Kompileeri“ alla."
+    },
+    "botchat": {
+      "botsDontType": "Botid ei kirjuta keeles \"{{lang}}\".",
+      "couldntPutBack": "Faili {{file}} taastamine ebaõnnestus: {{reason}}",
+      "serverAnotherComputerEdit": "See server on teises arvutis: muuda selle bottide chati seal.",
+      "theresNoEarlierCopy": "Sinu {{lang}} lausetest pole varasemat koopiat alles hoitud."
+    },
+    "drillShare": {
+      "downloadHasNoDrill": "Allalaadimises pole harjutust.",
+      "downloadsDrillDoesntCheck": "Allalaadimise harjutus ei läbinud kontrolli ({{reason}}), seega seda ei lisatud.",
+      "downloadsFileIsntLoner": "Allalaadimise fail pole Loner-Strike'i harjutus, seega seda ei lisatud.",
+      "drillDownloadIsntOne": "Allalaadimise harjutus pole see, mida selle Kogukonna leht ütleb (teine kaart või liik), seega seda ei lisatud.",
+      "drillFileHasSomething": "Harjutusfailis on midagi, mida harjutuses pole ({{part}}\"{{key}}\"), seega seda ei lisatud.",
+      "drillFileTooBig": "Harjutusfail on harjutuse jaoks liiga suur, seega seda ei lisatud.",
+      "drillHasMoreThan": "Harjutuses on üle {{max}} koha, seega seda ei lisatud.",
+      "drillTooBigShare": "Harjutus on jagamiseks liiga suur.",
+      "drillsDownloadHasFile": "Harjutuse allalaadimises on fail, mida harjutuses pole (\"{{name}}\"), seega seda ei lisatud."
+    },
+    "modelists": {
+      "couldntRead": "Faili {{path}} lugemine ebaõnnestus."
+    },
+    "playerSkins": {
+      "clanTagModelIsnt": "Seda klanni tagi või mudelit ei saa kasutada.",
+      "couldntFindPlaceModel": "Seda kohta mudelilt ei leitud.",
+      "couldntSaveSkin": "Skini salvestamine ebaõnnestus.",
+      "couldntWrite": "Faili {{path}} kirjutamine ebaõnnestus: {{reason}}",
+      "isntStockPlayerModel": "See pole tavaline mängija mudel.",
+      "isntWeaponPlayerModel": "See pole relva- ega mängijamudel, mida Skinistuudio tunneb.",
+      "logoDidntLandModel": "Logo ei jõudnud mudelile.",
+      "logoEmpty": "See logo on tühi.",
+      "logoIsntReadablePng": "See logo pole loetav PNG.",
+      "noneThosePlacesModel": "Ükski neist kohtadest pole sellel mudelil.",
+      "playerModelIsntYour": "Seda mängijamudelit pole sinu mängus.",
+      "skinIsntPlayerSkin": "See skin pole mängija skin.",
+      "skinsModelIsntYour": "Selle skini mudelit pole sinu mängus.",
+      "stickersDontGoHands": "Kleebiseid ei saa kätele panna.",
+      "vipsSkinCantWorn": "VIP-i skini ei saa tiim kanda.",
+      "weaponIsntYourGame": "Seda relva pole sinu mängus."
+    },
+    "skinParts": {
+      "amount": "Tugevus on 0 kuni 100.",
+      "hueTurnDegrees": "Värvitooni nihe on -360 kuni 360 kraadi.",
+      "isntColorRrggbb": "See pole värv (#rrggbb).",
+      "isntSomethingSkinStudio": "Sellele ei saa Skinistuudio skini teha.",
+      "isntYourGame": "Seda pole sinu mängus.",
+      "nameNewSkin": "Anna uuele skinile nimi.",
+      "recolorModeTintHue": "Ümbervärvimise režiim on tint, hue või color.",
+      "sayColorRrggbb": "Ütle värv (#rrggbb).",
+      "sayHowFarTurn": "Ütle, kui palju värvitooni nihutada (-180 kuni 180 kraadi).",
+      "sayWeaponAkDeagle": "Ütle relv (ak47, deagle, player:gign, hands...) või skini id.",
+      "sayWhichPartId": "Ütle, milline osa (selle id või nimi: grip, barrel, slide...).",
+      "skinDamaged": "See skin on kahjustatud.",
+      "skinNot": "See skin on mõeldud {{skin}} jaoks, mitte {{weapon}} jaoks."
+    },
+    "skinTrim": {
+      "couldntSaveSkin": "Skini salvestamine ebaõnnestus.",
+      "isntColor": "See pole värv.",
+      "noneWeaponsModelsYour": "Ühelgi selle relva mudelil sinu mängus pole äärist, mida Loner-Strike tunneb.",
+      "weaponHasNoTrim": "Sellel relval pole äärist, mida ümber värvida.",
+      "weaponIsntYourGame": "Seda relva pole sinu mängus."
+    },
+    "skins": {
+      "addYourGamebananaProfile": "Lisa oma GameBanana profiili link: Kogukond näitab sinu jagatut sinu GameBanana konto all.",
+      "changedDidntReadBack": "Muudetud faili {{path}} ei õnnestunud tagasi lugeda: {{reason}}",
+      "couldntFindPlaceModel": "Seda kohta sellelt mudelilt ei leitud.",
+      "couldntSaveSkin": "Skini salvestamine ebaõnnestus: {{reason}}",
+      "downloadHasNoSkin": "Allalaadimises pole skini.",
+      "giveYourSkinName": "Anna oma skinile nimi.",
+      "handsGoServerInside": "Käed jõuavad serverisse iga relva vaatemudeli sees: saada relvaskin.",
+      "handsSkinCanOnly": "Käte skin saab muuta ainult käte tekstuure.",
+      "isntLonerStrikeSkin": "See pole Loner-Strike'i skinifail (või on see uuemast versioonist).",
+      "isntSavedSkin": "See pole salvestatud skin.",
+      "isntWeaponModel": "See pole relvamudel.",
+      "lonerStrikeHitInternal": "Loner-Strike'is tekkis jaotises „Relvaskinid“ sisemine viga. Proovi uuesti.",
+      "modelCanHaveMost": "Mudelil võib olla kuni {{max}} kleebist.",
+      "modelIsntGameFolder": "Seda mudelit pole mängu kaustas.",
+      "modelKeepsTexturesAnother": "See mudel hoiab oma tekstuure teises failis.",
+      "nobodyPlaysServerCondition": "Keegi ei mängi selles serveris tegelasega {{name}}: see on Condition Zero klass ja server käitab Counter-Strike 1.6-t.",
+      "noneYourGamesView": "Ühelgi sinu mängu vaatemudelil pole neid käte tekstuure.",
+      "nothingSkinFitsYour": "Miski sellest skinist ei sobi sinu mängu mudelitele. {{details}}",
+      "pictureEmpty": "See pilt on tühi.",
+      "pictureIsntReadable": "See pilt pole loetav.",
+      "pictureIsntReadablePng": "See pilt pole loetav PNG (kuni 1024×1024).",
+      "pictureIsntReadablePngPlain": "See pilt pole loetav PNG.",
+      "pictureTexture": "Pilt on {{width}}×{{height}}, tekstuur {{w}}×{{h}}.",
+      "pictureTooBig": "See pilt on liiga suur.",
+      "skinDoesntChangeAny": "See skin ei muuda ühtegi tekstuuri.",
+      "skinDownloadAnotherWeapon": "Allalaadimise skin on teise relva jaoks, kui selle Kogukonna leht ütleb, seega seda ei lisatud.",
+      "skinFileDamaged": "See skinifail on kahjustatud.",
+      "skinHasModelUnknown": "Sellel skinil on mudel tundmatus kohas.",
+      "skinHasNoModels": "Sellel skinil pole mudeleid.",
+      "skinHasTextureImpossible": "Sellel skinil on võimatu suurusega tekstuur.",
+      "skinHasTextureWithout": "Sellel skinil on tekstuur ilma pildita.",
+      "skinHasTooMany": "Sellel skinil on liiga palju tekstuure.",
+      "skinIsnt": "See skin pole sees.",
+      "skinNamesFileIsnt": "See skin viitab failile, mis pole relvamudel.",
+      "skinTooBigShare": "Skin on jagamiseks liiga suur.",
+      "skinWeaponLonerStrike": "See skin on relvale, mida Loner-Strike ei tunne.",
+      "skinsDownloadHasFile": "Skini allalaadimises on fail, mida skinis pole (\"{{name}}\"), seega seda ei lisatud.",
+      "skinsWeaponIsntYour": "Selle skini relva pole sinu mängus (Relvastuudio relv, mis eemaldati?).",
+      "stickersLandMoreTexture": "Kleebised katavad rohkem tekstuuri, kui Skinistuudio korraga küpsetab (selle mudeli tekstuurid on ebatavaliselt suured).",
+      "vipsModelCantGo": "VIP-i mudel ei saa üksi serverisse minna.",
+      "weaponStudioWeaponsSkin": "Relvastuudio relva skin läheb serverisse koos relvaga („Saada minu relvad…“ Relvastuudios)."
+    },
+    "standalone": {
+      "couldntCopyAmxx": "Faili {{plugin}}.amxx kopeerimine ebaõnnestus ({{reason}}).",
+      "couldntMakeExportsFolder": "Ekspordikausta loomine ebaõnnestus ({{reason}}).",
+      "couldntMakeExportsWork": "Ekspordi töökausta loomine ebaõnnestus ({{reason}}).",
+      "couldntSaveExport": "Ekspordi salvestamine ebaõnnestus ({{reason}})."
+    },
+    "weaponSend": {
+      "cantNamedWeaponsIni": "Seda ei saa weapons.ini-s nimena kasutada.",
+      "couldntSaveWeaponsIni": "weapons.ini salvestamine ebaõnnestus ({{reason}})."
+    },
+    "weaponShare": {
+      "addYourGamebananaProfile": "Lisa oma GameBanana profiili link: jagatud relvad nimetatakse sinu GameBanana konto järgi.",
+      "downloadHasNoWeapon": "Selles allalaadimises pole relva (weapons/weapons.ini).",
+      "packageCantNamedWeapons": "Seda paketti ei saa weapons.ini-s nimena kasutada.",
+      "theresNoWeaponCalled": "Sinu relvade hulgas pole relva nimega {{name}}. Salvesta see enne Relvastuudios.",
+      "usesMoreThanYour": "See kasutab üle {{max}} sinu enda relva: jaga korraga vähem.",
+      "weaponNeedsMoreThan": "See relv vajab üle 8 teise: jaga korraga vähem.",
+      "weaponsArentNamedWho": "Selle relvad pole nimetatud jagaja järgi: seda ei installitud.",
+      "weaponsDownloadCantRead": "Selle allalaadimise relvi ei saa lugeda (weapons/weapons.ini).",
+      "weaponsFilesAreToo": "Relva failid on jagamiseks liiga suured (kuni 64 MB)."
     }
   },
   "tray": {
@@ -3458,7 +3655,9 @@
     "turnOffFailed": "Hääle väljalülitamine serveris ebaõnnestus ({{reason}}). Proovi uuesti; kui see ikka ebaõnnestub, vaata serveri paneeli „Turvalisus ja seisund“.",
     "unknownLanguage": "Häälkäsklused ei tunne seda keelt.",
     "voiceDidntStartTryTurning": "Hääl ei käivitunud ({{reason}}). Proovi see välja ja uuesti sisse lülitada või vajuta „Eemalda“ ja installi uuesti.",
-    "voiceOnALinuxServer": "Linuxi serveri hääl seadistatakse selle lehelt."
+    "voiceOnALinuxServer": "Linuxi serveri hääl seadistatakse selle lehelt.",
+    "processorTooOldForVoice": "Selle arvuti protsessor on häälkäskluste jaoks liiga vana: need vajavad AVX2-te, mis on Inteli protsessoritel alates 2013. ja AMD-l alates 2015. aastast.",
+    "voiceProgramMissingApp": "Rakendusest puudub hääleprogramm. Võib-olla eemaldas selle viirusetõrje: luba seal Loner-Strike'i kaust, siis installi Loner-Strike uuesti."
   },
   "webstatus": {
     "couldntSaveTheDiscordLink": "Discordi lingi salvestamine ebaõnnestus ({{reason}}).",
@@ -3481,7 +3680,11 @@
     "useHttps": "Kasuta aadressi {{host}} jaoks https://.",
     "useHttpsSiteOwn": "Kasuta aadressi {{host}} jaoks https://. Ainult sinu enda arvutis olev sait (localhost) võib kasutada http://.",
     "waitForTheServersSetup": "Oota enne, kuni serveri seadistus lõpeb.",
-    "websiteDownloadsDiscordServers": "„Veebileht, allalaadimised ja Discord“ on Linuxi masinas olevatele serveritele."
+    "websiteDownloadsDiscordServers": "„Veebileht, allalaadimised ja Discord“ on Linuxi masinas olevatele serveritele.",
+    "addressAlreadyUsed": "\"{{name}}\" kasutab juba aadressi {{host}}. Vali teine aadress.",
+    "enterNameLikeStatus": "Sisesta nimi, näiteks status.example.com.",
+    "notADiscordWebhookLink": "See pole Discordi webhooki link. Ava Discordis kanali seaded (Edit Channel), siis Integrations, siis Webhooks. Tee uus webhook ja vajuta Copy Webhook URL.",
+    "notASiteAddress": "\"{{site}}\" pole saidi aadress. Sisesta selline nagu https://example.com."
   },
   "welcome": {
     "enterWebAddressStarts": "Sisesta veebiaadress, mis algab https://.",
@@ -3490,5 +3693,36 @@
     "thatWebAddressDoesntLook": "See veebiaadress ei paista õige.",
     "unknownStyle": "Tundmatu stiil.",
     "writePageFirstPick": "Kirjuta enne leht või vali sisseehitatud."
+  },
+  "modetables": {
+    "isntLootTable": "See pole saagitabel.",
+    "isntMode": "See pole režiim.",
+    "lootTableNeedsItems": "Saagitabelis peab olema 1 kuni 64 eset.",
+    "modeHasNoLoot": "Sellel režiimil pole saagitabeleid.",
+    "tableIsntOneModes": "See tabel ei kuulu selle režiimi juurde."
+  },
+  "share": {
+    "card": {
+      "cardCouldntDrawn": "Kaarti ei õnnestunud joonistada ({{reason}}).",
+      "cardCouldntSavedPicture": "Kaarti ei õnnestunud pildina salvestada ({{reason}}).",
+      "cardsSizeOutRange": "Kaardi suurus on lubatud vahemikust väljas.",
+      "isntPicture": "See pole pilt.",
+      "pictureTooBig": "See pilt on liiga suur.",
+      "picturesCardArePng": "Kaardi pildid on PNG- või JPEG-vormingus.",
+      "picturesNameLettersDigits": "Pildi nimes võivad olla ainult tähed, numbrid ja _.",
+      "picturesSizeOutRange": "Selle pildi suurus on lubatud vahemikust väljas.",
+      "theresNoCardCalled": "Kaarti nimega \"{{name}}\" pole.",
+      "thosePicturesAreToo": "Need pildid on kokku liiga suured."
+    },
+    "native": {
+      "couldntCopyPictureSave": "Pildi kopeerimine ebaõnnestus ({{reason}}). Salvesta see hoopis.",
+      "couldntHandPictureWindows": "Pilti ei õnnestunud Windowsile edasi anda ({{reason}}).",
+      "couldntReachClipboardSave": "Lõikelauale ei pääsenud ligi ({{reason}}). Salvesta pilt hoopis.",
+      "lonerStrikeWindowIsnt": "Loner-Strike'i aken pole avatud.",
+      "shareSheetDidntOpen": "Jagamismenüü ei avanenud.",
+      "shareWindowDidntOpen": "Jagamisaken ei avanenud ({{reason}}).",
+      "shareWindowDidntOpenPlain": "Jagamisaken ei avanenud.",
+      "systemHasNoShare": "Selles süsteemis pole jagamismenüüd. Salvesta või kopeeri pilt hoopis."
+    }
   }
 }

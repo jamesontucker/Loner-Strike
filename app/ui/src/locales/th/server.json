@@ -205,7 +205,9 @@
     "linuxPackUnpack": "แตกไฟล์แพ็กเสียงพูดไม่ได้",
     "linuxServiceStays": "เอาเซอร์วิสของมันออกไม่ได้",
     "linuxSetUpFailed": "ติดตั้งเสียงบอทบนเซิร์ฟไม่ได้ ({{reason}}) ลองอีกครั้ง",
-    "modelStillStopping": "การดาวน์โหลดโมเดลเสียงยังหยุดไม่เสร็จ ลองใหม่ในอีกสักนาที"
+    "modelStillStopping": "การดาวน์โหลดโมเดลเสียงยังหยุดไม่เสร็จ ลองใหม่ในอีกสักนาที",
+    "copyLonerStrikeDoesnt": "Loner-Strike ชุดนี้ไม่มีโปรแกรมประโยคพูดสดสำหรับเซิร์ฟ Linux ติดตั้งแอปใหม่น่าจะแก้ได้",
+    "couldntDeleteVoiceModel": "ลบโมเดลเสียงไม่ได้ ({{reason}})"
   },
   "browser": {
     "couldntReachLonerStrike": "ติดต่อรายการเซิร์ฟเวอร์ Loner-Strike ไม่ได้",
@@ -472,7 +474,11 @@
     "vacationAhead": "การลาพักต้องแจ้งล่วงหน้าอย่างน้อยสองวัน",
     "vacationLonger": "เกินวันลาพัก {{max}} วันต่อซีซั่นแล้ว (เหลือ {{left}} วัน)",
     "wantsAwp": "{{name}} จะมาก็ต่อเมื่อได้เป็น AWPer แต่คุณมี AWPer แล้ว",
-    "whoSitsOut": "เลือกคนที่นั่งพักคืนนี้"
+    "whoSitsOut": "เลือกคนที่นั่งพักคืนนี้",
+    "statsExport": {
+      "couldntFindFreeFolder": "หาชื่อโฟลเดอร์ที่ยังว่างตรงนั้นไม่เจอ",
+      "couldntSaveAboutFile": "บันทึกไฟล์คำอธิบายไม่ได้: {{reason}}"
+    }
   },
   "chatwords": {
     "couldntSave": "บันทึกคำสั่งแชทไม่ได้ ({{reason}})",
@@ -686,7 +692,9 @@
     "serverIsntMore": "เซิร์ฟนี้ไม่อยู่แล้ว",
     "thatDidntFinish": "ทำไม่เสร็จ",
     "theCheckDidntFinish": "ตรวจไม่เสร็จ",
-    "thisServerRunsAHam": "เซิร์ฟนี้ใช้โมดูล Ham Sandwich ที่ไม่ใช่ตัวที่ Loner-Strike แก้แล้ว โมดูลตัวทางการใช้หน่วยความจำที่คืนไปแล้วตอนเปลี่ยนแมพ ทำให้เซิร์ฟแครช"
+    "thisServerRunsAHam": "เซิร์ฟนี้ใช้โมดูล Ham Sandwich ที่ไม่ใช่ตัวที่ Loner-Strike แก้แล้ว โมดูลตัวทางการใช้หน่วยความจำที่คืนไปแล้วตอนเปลี่ยนแมพ ทำให้เซิร์ฟแครช",
+    "linkDiscordStatusChannelFirst": "เชื่อมช่องสถานะ Discord ของเซิร์ฟก่อน (เว็บไซต์ ดาวน์โหลด และ Discord) แล้วค่อยเปิดตัวเลือกนี้",
+    "pasteDiscordWebhookFirst": "วางลิงก์เว็บฮุกของช่อง Discord ก่อน แล้วค่อยเปิดตัวเลือกนี้"
   },
   "creatures": {
     "check": {
@@ -1232,7 +1240,8 @@
     "stoppedBotsLearnedMaps_other": "หยุดแล้ว บอทเรียนไปได้ {{learned}} จาก {{count}} แมพ",
     "theHiddenServerDidntStart": "เริ่มเซิร์ฟเบื้องหลังไม่ได้ ({{reason}})",
     "theHiddenServersStartFile": "เขียนไฟล์เริ่มของเซิร์ฟเบื้องหลังไม่ได้ ({{reason}})",
-    "valvesServerForCameWithout": "เซิร์ฟเวอร์ของ Valve สำหรับ {{game}} ไม่มีบอทมาด้วย และเกมของคุณก็ไม่มีให้ยืม เปิดหน้าม็อดแล้วกด “ซ่อมแซม” แล้วลองอีกครั้ง"
+    "valvesServerForCameWithout": "เซิร์ฟเวอร์ของ Valve สำหรับ {{game}} ไม่มีบอทมาด้วย และเกมของคุณก็ไม่มีให้ยืม เปิดหน้าม็อดแล้วกด “ซ่อมแซม” แล้วลองอีกครั้ง",
+    "lonerStrikeIsntSet": "ยังไม่ได้ติดตั้ง Loner-Strike ในเกมนี้"
   },
   "notify": {
     "badKind": "นี่ไม่ใช่การแจ้งเตือนของ Career",
@@ -1487,7 +1496,9 @@
     "serverIsntSetUp": "เซิร์ฟนี้ยังไม่ได้ติดตั้ง",
     "serversConsolePasswordIsnt": "ยังไม่มีรหัสคอนโซลของเซิร์ฟ เริ่มเซิร์ฟหนึ่งครั้งก่อน",
     "sharedControlServerMade": "การควบคุมร่วมกันบนเซิร์ฟสร้างคำเชิญที่ใช้ไม่ได้ ลองอีกครั้ง",
-    "startServerFirstList": "เริ่มเซิร์ฟก่อน บริการรายการจะตรวจว่าเป็นของคุณโดยถามเซิร์ฟ"
+    "startServerFirstList": "เริ่มเซิร์ฟก่อน บริการรายการจะตรวจว่าเป็นของคุณโดยถามเซิร์ฟ",
+    "claimEnded": "การยืนยันความเป็นเจ้าของเซิร์ฟนี้สิ้นสุดแล้ว (ถูกยกเลิก หรือมีการยืนยันใหม่) ยืนยันอีกครั้งเพื่อใช้บทบาทคอมมูนิตี้",
+    "listServiceSaidNo": "บริการรายชื่อปฏิเสธ (สถานะ {{status}})"
   },
   "safety": {
     "couldntKeepCopy": "เก็บสำเนาไม่ได้ ({{reason}})",
@@ -1706,7 +1717,8 @@
     "setupAlreadyWorkingSomething": "การติดตั้งกำลังทำอย่างอื่นอยู่ รอให้เสร็จก่อน",
     "verifyPutsBack_other": "“ตรวจสอบความสมบูรณ์ของไฟล์เกม” (Verify integrity of game files) ของ Steam จะเอาไฟล์ดั้งเดิมของ {{game}} กลับมา {{count}} ไฟล์",
     "botFilesBack": "{{game}} กลับมาใช้ไฟล์บอทของ Loner-Strike แล้ว ไฟล์เดิมถูกสำรองไว้ ถ้าถอด Loner-Strike ออกไฟล์เหล่านั้นจะกลับมา",
-    "botFilesNotSetUp": "ยังไม่ได้ติดตั้ง Loner-Strike ในเกมนี้"
+    "botFilesNotSetUp": "ยังไม่ได้ติดตั้ง Loner-Strike ในเกมนี้",
+    "couldntReadLonerStrikes": "อ่านไฟล์ include ของปลั๊กอิน Loner-Strike ไม่ได้ ({{reason}})"
   },
   "setupApi": {
     "couldntLookForTheGame": "ค้นหาเกมไม่ได้",
@@ -1723,7 +1735,20 @@
   },
   "sharing": {
     "setUpPlayitGg": "ตั้งค่า playit.gg ก่อน",
-    "theSetupLinkExpiredStart": "ลิงก์ตั้งค่าหมดอายุแล้ว เริ่มใหม่"
+    "theSetupLinkExpiredStart": "ลิงก์ตั้งค่าหมดอายุแล้ว เริ่มใหม่",
+    "couldntReachPlayit": "ติดต่อ playit.gg ไม่ได้ ตรวจการเชื่อมต่ออินเทอร์เน็ต",
+    "playitAgentNotFound": "playit.gg ไม่รู้จักเครื่องนี้แล้ว ตัดการเชื่อมต่อแล้วตั้งค่าใหม่",
+    "playitAgentTooOld": "playit.gg บอกว่า playit ชุดนี้เก่าเกินไป อัปเดต Loner-Strike แล้วมันจะอัปเดตตามไปด้วย",
+    "playitCodeExpired": "ลิงก์ตั้งค่าหมดอายุแล้ว เริ่มใหม่",
+    "playitComputerOff": "เครื่องนี้ถูกปิดไว้บน playit.gg เปิดกลับได้ที่ playit.gg",
+    "playitPickingAddress": "playit.gg ยังเลือกที่อยู่อยู่ อาจใช้เวลาประมาณหนึ่งนาที",
+    "playitSaid": "playit.gg ตอบว่า: {{reason}}",
+    "playitSaysRestart": "playit.gg ตอบว่า: {{reason}} หยุดแชร์แล้วเริ่มใหม่",
+    "playitTooManyComputers": "บัญชี playit.gg ของคุณเชื่อมเครื่องไว้มากเกินไป ลบเครื่องเก่าออกหนึ่งเครื่องที่ playit.gg",
+    "playitTunnelOff": "การแชร์ของเกมนี้ถูกปิดไว้บน playit.gg เปิดกลับได้ที่ playit.gg",
+    "playitUserRejected": "การตั้งค่าถูกยกเลิกบน playit.gg",
+    "playitVerifyEmail": "ยืนยันอีเมลบน playit.gg ก่อน (ดูในกล่องจดหมาย) แล้วกด “เริ่มแชร์” อีกครั้ง",
+    "playitWantsPremium": "playit.gg ต้องใช้บัญชี Premium แบบเสียเงินสำหรับเรื่องนี้ ใช้ “เชื่อมต่อตรง” หรือแลนเสมือนแทน"
   },
   "smartchat": {
     "anotherDownloadIsStillGoing": "ยังมีการดาวน์โหลดอื่นอยู่ ลองอีกครั้งเมื่อเสร็จแล้ว",
@@ -1769,7 +1794,8 @@
     },
     "smarterChatDoesntRun": "บทสนทนา AI ยังรันบนคอมประเภทนี้ไม่ได้",
     "tooSlowSoAWritten": "ช้าเกินไป จึงจะใช้ประโยคที่เขียนไว้แทน",
-    "typeSomethingFirst": "พิมพ์อะไรสักอย่างก่อน"
+    "typeSomethingFirst": "พิมพ์อะไรสักอย่างก่อน",
+    "notInTheLinuxAppYet": "บทสนทนา AI ยังไม่มีในแอป Linux: โปรแกรมที่รันโมเดลของมันยังไม่มีเวอร์ชัน Linux ที่นี่"
   },
   "sounds": {
     "alreadyTrackName": "มีเพลงชื่อนี้อยู่ที่นั่นแล้ว",
@@ -2348,7 +2374,9 @@
       "noRoom": "ไดรฟ์ของเกมมีที่ไม่พอเก็บภาพของคลิป (ต้องมีที่ว่างประมาณ {{gb}} GB ชั่วคราว)",
       "nothingRecorded": "เกมปิดไปโดยไม่ได้อัดคลิป ลองดูเดโมสักครั้งเพื่อเช็กว่าเล่นได้ แล้วลองใหม่",
       "oneAtATime": "กำลังทำคลิปอยู่แล้ว รอให้เสร็จหรือหยุดก่อน",
-      "tookTooLong": "เกมใช้เวลาเล่นเดโมนานเกินไป เลยถูกปิด"
+      "tookTooLong": "เกมใช้เวลาเล่นเดโมนานเกินไป เลยถูกปิด",
+      "demoDamagedClipCant": "เดโมนี้เสียหาย เลยทำคลิปจากมันไม่ได้",
+      "lonerStrikeHitInternal": "Loner-Strike เจอข้อผิดพลาดภายในระหว่างทำคลิป"
     },
     "community": {
       "atMostScreenshots": "ภาพหน้าจอได้ไม่เกิน {{max}} รูป",
@@ -2411,7 +2439,17 @@
       "theGraphHasProblemsFix": "กราฟมีปัญหา แก้ในสตูดิโอโหมดเกมก่อน",
       "thePackageHasTheSame": "แพ็กเกจมีไฟล์เดียวกันซ้ำ ({{clashed}}) ขอให้ผู้สร้างแพ็กใหม่",
       "thePackageWouldBeOver": "แพ็กเกจจะใหญ่เกิน 1 GB",
-      "thisMapWasSharedWithout": "แมพนี้แชร์มาโดยไม่มีซอร์สที่แก้ไขได้ จึงรีมิกซ์ไม่ได้"
+      "thisMapWasSharedWithout": "แมพนี้แชร์มาโดยไม่มีซอร์สที่แก้ไขได้ จึงรีมิกซ์ไม่ได้",
+      "couldntGetClassAsks": "รับคลาส {{name}} จากคอมมูนิตี้ไม่ได้ ต้องตอบก่อน: {{question}} เปิด {{item}} ในคอมมูนิตี้เพื่อติดตั้ง",
+      "couldntGetClassCommunity": "รับคลาส {{name}} จากคอมมูนิตี้ไม่ได้ ({{reason}})",
+      "couldntGetClassPlain": "รับคลาส {{name}} จากคอมมูนิตี้ไม่ได้",
+      "couldntGetCreatureAsks": "รับครีเจอร์ {{name}} จากคอมมูนิตี้ไม่ได้ ต้องตอบก่อน: {{question}} เปิด {{item}} ในคอมมูนิตี้เพื่อติดตั้ง",
+      "couldntGetCreatureCommunity": "รับครีเจอร์ {{name}} จากคอมมูนิตี้ไม่ได้ ({{reason}})",
+      "couldntGetCreaturePlain": "รับครีเจอร์ {{name}} จากคอมมูนิตี้ไม่ได้",
+      "couldntGetWeaponAsks": "รับอาวุธ {{name}} จากคอมมูนิตี้ไม่ได้ ต้องตอบก่อน: {{question}} เปิด {{item}} ในคอมมูนิตี้เพื่อติดตั้ง",
+      "couldntGetWeaponCommunity": "รับอาวุธ {{name}} จากคอมมูนิตี้ไม่ได้ ({{reason}})",
+      "couldntGetWeaponPlain": "รับอาวุธ {{name}} จากคอมมูนิตี้ไม่ได้",
+      "customWeaponsNeedEach": "อาวุธที่ทำเองของมันต้องพึ่งกันเองเป็นวงวน เลยไม่ได้ติดตั้ง"
     },
     "communitylib": {
       "couldntCopyToTheServer": "คัดลอก {{name}} ไปที่เซิร์ฟไม่ได้ ({{reason}})",
@@ -2445,7 +2483,11 @@
       "theresNoEarlierVersion": "ไม่ได้เก็บเวอร์ชันก่อนหน้าไว้",
       "theresNoGameModeStudio": "ไม่มีกราฟสตูดิโอโหมดเกมอยู่ในนี้",
       "theresNoNewerVersion": "ไม่มีเวอร์ชันใหม่กว่าในรายการ",
-      "thisServerHasNoGame": "เซิร์ฟนี้ยังไม่มีเมนูโหมดเกม ติดตั้งก่อน (ม็อด)"
+      "thisServerHasNoGame": "เซิร์ฟนี้ยังไม่มีเมนูโหมดเกม ติดตั้งก่อน (ม็อด)",
+      "newVersionDropsUsedMany": "เวอร์ชันใหม่ไม่มี {{names}} แล้ว แต่ {{users}} ยังใช้อยู่ ของเดิมที่คุณมียังอยู่",
+      "newVersionDropsUsedOne": "เวอร์ชันใหม่ไม่มี {{names}} แล้ว แต่ {{users}} ยังใช้อยู่ ของเดิมที่คุณมียังอยู่",
+      "notRemovedStillSpawnMany": "ไม่ได้ลบ: {{names}} ยังปล่อยครีเจอร์ของมันอยู่ ลบหรือแก้พวกนั้นก่อน",
+      "notRemovedStillSpawnsOne": "ไม่ได้ลบ: {{names}} ยังปล่อยครีเจอร์ของมันอยู่ ลบหรือแก้อันนั้นก่อน"
     },
     "compile": {
       "addCordonBoxFirst": "เพิ่มกล่องคอร์ดอนก่อน",
@@ -2925,7 +2967,10 @@
       "theMapCouldntBeCopied": "คัดลอกแมพไม่ได้ ({{reason}})",
       "theresNoSimulationRunning": "ไม่มีการจำลองที่ทำงานอยู่",
       "yourNightBusyGame": "Counter-Strike เปิดอยู่ ปิดเกมก่อน แล้วกด “ให้บอทเล่น”",
-      "yourNightBusyServer": "เซิร์ฟ “{{name}}” ของคุณทำงานอยู่ หยุดเซิร์ฟก่อน แล้วกด “ให้บอทเล่น”"
+      "yourNightBusyServer": "เซิร์ฟ “{{name}}” ของคุณทำงานอยู่ หยุดเซิร์ฟก่อน แล้วกด “ให้บอทเล่น”",
+      "mapHasNoPlan": "แมพนี้ไม่มีแผนฝั่ง {{side}} ชื่อ \"{{name}}\" บันทึกในแทคติกก่อน",
+      "pickLeastOneStock": "เลือกอาวุธดั้งเดิมอย่างน้อยหนึ่งอันเพื่อทดสอบเทียบกัน",
+      "pickOneGamesCustom": "เลือกอาวุธที่ทำเองของเกมนี้หนึ่งอันมาทดสอบ"
     },
     "hints": {
       "couldntMakeTheMapsFolder": "สร้างโฟลเดอร์ maps ไม่ได้ ({{reason}})",
@@ -3003,7 +3048,16 @@
       "saved": "บันทึกเป็น {{file}} แล้ว",
       "thatFileHasNoKinds": "ไฟล์นี้ไม่มีประเภทคน (ส่วน [archetypes]) ใช่ people.ini หรือเปล่า",
       "theresNoEarlierPeopleIni": "ไม่ได้เก็บ people.ini ก่อนหน้าไว้",
-      "thisServerIsOnAnother": "เซิร์ฟนี้อยู่บนคอมอีกเครื่อง ให้แก้คนบอทที่เครื่องนั้น"
+      "thisServerIsOnAnother": "เซิร์ฟนี้อยู่บนคอมอีกเครื่อง ให้แก้คนบอทที่เครื่องนั้น",
+      "botsDontType": "บอทไม่พิมพ์เป็น \"{{lang}}\"",
+      "notSaved": "ไม่ได้บันทึก: {{text}}",
+      "notSavedIsntHobby": "ไม่ได้บันทึก: \"{{id}}\" ไม่ใช่ id ของงานอดิเรก",
+      "notSavedWhatBots": "ไม่ได้บันทึก: คำที่บอทใช้เรียก {{name}} ใน {{lang}} (\"{{word}}\"): {{text}}",
+      "played": {
+        "theresRoomNamedBots": "บอทมีชื่อได้สูงสุด {{max}} ตัว และเต็มแล้ว: เอาออกหนึ่งตัวก่อน"
+      },
+      "thatsOverMbNot": "เกิน 1 MB: ไม่ใช่โปรไฟล์บอท",
+      "theresRoomNamedBots": "บอทมีชื่อได้สูงสุด {{max}} ตัว และเต็มแล้ว: นำเข้าน้อยลง หรือเอาออกบางตัวก่อน"
     },
     "playercfg": {
       "couldntKeepCopyOld": "เก็บสำเนาของ {{file}} เดิมไม่ได้: {{reason}}",
@@ -3356,7 +3410,150 @@
         "cantRename": "ตั้งชื่อเฉพาะให้ {{path}} ไม่ได้ ({{reason}})"
       },
       "shownBytes": "ยาวเกินไปสำหรับเกม เกมมีที่ให้ตัวอักษรธรรมดา (A ถึง Z) {{max}} ตัว หรือประมาณ {{half}} ตัวถ้ามีเครื่องหมายเน้นเสียงหรือเป็นอักษรซีริลลิกหรือกรีก หรือ {{third}} ตัวถ้าเป็นภาษาจีน ญี่ปุ่น หรือเกาหลี",
-      "shownUndrawn": "เกมวาดตัวอักษรบางตัวในนี้ไม่ได้: ผู้เล่นจะเห็นเป็นกล่อง หรือตัวอักษรเรียงผิด ใช้ได้กับอักษรอังกฤษ อักษรที่มีเครื่องหมายเน้นเสียง กรีก ซีริลลิก จีน ญี่ปุ่น และเกาหลี"
+      "shownUndrawn": "เกมวาดตัวอักษรบางตัวในนี้ไม่ได้: ผู้เล่นจะเห็นเป็นกล่อง หรือตัวอักษรเรียงผิด ใช้ได้กับอักษรอังกฤษ อักษรที่มีเครื่องหมายเน้นเสียง กรีก ซีริลลิก จีน ญี่ปุ่น และเกาหลี",
+      "couldntRemove": "ลบ {{path}} ไม่ได้: {{reason}}",
+      "fileTooBigSettings": "ไฟล์นั้นใหญ่เกินกว่าจะเป็นไฟล์ตั้งค่า"
+    },
+    "botTest": {
+      "addSpawnPointsFirst": "เพิ่มจุดเกิดก่อน: บอทต้องมีที่เริ่ม (จุดเกิดฝั่ง T คือ info_player_deathmatch และจุดเกิดฝั่ง CT คือ info_player_start)",
+      "botsArentTryingMap": "ตอนนี้บอทไม่ได้ลองแมพอยู่",
+      "compileDidntFinish": "คอมไพล์ไม่เสร็จ",
+      "compilerWasStartedSomething": "คอมไพเลอร์ถูกโปรแกรมอื่นเปิดไว้",
+      "couldntKeepResult": "เก็บผลไม่ได้ ({{reason}})",
+      "isntGameModesId": "นี่ไม่ใช่ id ของโหมดเกม (ตัวอักษร ตัวเลข _ และ - ไม่เกิน 32 ตัว)",
+      "lonerStrikeHitInternal": "Loner-Strike เจอข้อผิดพลาดภายในระหว่างที่บอทลองแมพ ลองอีกครั้ง ถ้ายังเป็นอยู่ให้คัดลอกข้อมูลวินิจฉัยจาก “ตั้งค่า”",
+      "mapCantKeepResult": "แมพนั้นเก็บผลไม่ได้",
+      "mapSimulatorWasStarted": "ตัวจำลองแมพถูกโปรแกรมอื่นเปิดไว้",
+      "setupStartedSomethingElse": "ระหว่างที่บอทเรียนแมพ ตัวติดตั้งไปเปิดอย่างอื่น",
+      "simulationMadeNoReport": "การจำลองไม่ได้ออกรายงาน",
+      "simulationsReportCouldntRead": "อ่านรายงานการจำลองไม่ได้",
+      "teachingBotsDidntStart": "การสอนบอทไม่เริ่ม",
+      "tookTooLongWas": "ใช้เวลานานเกินไปเลยถูกหยุด",
+      "tryingMapBotsCompiles": "การลองแมพกับบอทต้องคอมไพล์ก่อน และการคอมไพล์ต้องใช้ SDHLT ซึ่งเป็นตัวคอมไพล์แมพ GoldSrc ฟรี ดาวน์โหลดในแผง “คอมไพล์” ก่อน"
+    },
+    "botchat": {
+      "botsDontType": "บอทไม่พิมพ์เป็น \"{{lang}}\"",
+      "couldntPutBack": "คืน {{file}} ไม่ได้: {{reason}}",
+      "serverAnotherComputerEdit": "เซิร์ฟนี้อยู่บนอีกเครื่อง: แก้แชทบอทของมันที่เครื่องนั้น",
+      "theresNoEarlierCopy": "ไม่มีสำเนาก่อนหน้าของประโยค {{lang}} ของคุณเก็บไว้"
+    },
+    "drillShare": {
+      "downloadHasNoDrill": "ในไฟล์ดาวน์โหลดไม่มีแบบฝึก",
+      "downloadsDrillDoesntCheck": "แบบฝึกในไฟล์ดาวน์โหลดตรวจไม่ผ่าน ({{reason}}) เลยไม่ได้เพิ่ม",
+      "downloadsFileIsntLoner": "ไฟล์ที่ดาวน์โหลดไม่ใช่แบบฝึกของ Loner-Strike เลยไม่ได้เพิ่ม",
+      "drillDownloadIsntOne": "แบบฝึกในไฟล์ดาวน์โหลดไม่ตรงกับที่หน้าคอมมูนิตี้บอก (คนละแมพหรือคนละประเภท) เลยไม่ได้เพิ่ม",
+      "drillFileHasSomething": "ไฟล์แบบฝึกมีสิ่งที่แบบฝึกไม่มี ({{part}}\"{{key}}\") เลยไม่ได้เพิ่ม",
+      "drillFileTooBig": "ไฟล์แบบฝึกใหญ่เกินกว่าจะเป็นแบบฝึก เลยไม่ได้เพิ่ม",
+      "drillHasMoreThan": "แบบฝึกมีจุดเกิน {{max}} จุด เลยไม่ได้เพิ่ม",
+      "drillTooBigShare": "แบบฝึกใหญ่เกินกว่าจะแชร์ได้",
+      "drillsDownloadHasFile": "ไฟล์ดาวน์โหลดของแบบฝึกมีไฟล์ที่แบบฝึกไม่มี (\"{{name}}\") เลยไม่ได้เพิ่ม"
+    },
+    "modelists": {
+      "couldntRead": "อ่าน {{path}} ไม่ได้"
+    },
+    "playerSkins": {
+      "clanTagModelIsnt": "แท็กแคลนหรือโมเดลนั้นใช้ไม่ได้",
+      "couldntFindPlaceModel": "หาตำแหน่งนั้นบนโมเดลไม่เจอ",
+      "couldntSaveSkin": "บันทึกสกินไม่ได้",
+      "couldntWrite": "เขียน {{path}} ไม่ได้: {{reason}}",
+      "isntStockPlayerModel": "นี่ไม่ใช่โมเดลผู้เล่นดั้งเดิม",
+      "isntWeaponPlayerModel": "นี่ไม่ใช่อาวุธหรือโมเดลผู้เล่นที่สตูดิโอสกินรู้จัก",
+      "logoDidntLandModel": "โลโก้ไม่ได้ติดลงบนโมเดล",
+      "logoEmpty": "โลโก้นั้นว่างเปล่า",
+      "logoIsntReadablePng": "โลโก้นั้นไม่ใช่ PNG ที่อ่านได้",
+      "noneThosePlacesModel": "ไม่มีตำแหน่งไหนในนั้นอยู่บนโมเดลนั้นเลย",
+      "playerModelIsntYour": "โมเดลผู้เล่นนั้นไม่มีในเกมของคุณ",
+      "skinIsntPlayerSkin": "สกินนั้นไม่ใช่สกินผู้เล่น",
+      "skinsModelIsntYour": "โมเดลของสกินนั้นไม่มีในเกมของคุณ",
+      "stickersDontGoHands": "ติดสติกเกอร์ที่มือไม่ได้",
+      "vipsSkinCantWorn": "สกินของ VIP ใช้เป็นสกินของทีมไม่ได้",
+      "weaponIsntYourGame": "อาวุธนั้นไม่มีในเกมของคุณ"
+    },
+    "skinParts": {
+      "amount": "ปริมาณคือ 0 ถึง 100",
+      "hueTurnDegrees": "การหมุนเฉดสีคือ -360 ถึง 360 องศา",
+      "isntColorRrggbb": "นี่ไม่ใช่สี (#rrggbb)",
+      "isntSomethingSkinStudio": "นี่ไม่ใช่สิ่งที่สตูดิโอสกินทำสกินได้",
+      "isntYourGame": "สิ่งนั้นไม่มีในเกมของคุณ",
+      "nameNewSkin": "ตั้งชื่อสกินใหม่",
+      "recolorModeTintHue": "โหมดเปลี่ยนสีคือ tint, hue หรือ color",
+      "sayColorRrggbb": "ระบุสี (#rrggbb)",
+      "sayHowFarTurn": "ระบุว่าจะหมุนเฉดสีเท่าไหร่ (-180 ถึง 180 องศา)",
+      "sayWeaponAkDeagle": "ระบุอาวุธ (ak47, deagle, player:gign, hands...) หรือ id ของสกิน",
+      "sayWhichPartId": "ระบุชิ้นส่วน (id หรือชื่อ: grip, barrel, slide...)",
+      "skinDamaged": "สกินนั้นเสียหาย",
+      "skinNot": "สกินนั้นเป็นของ {{skin}} ไม่ใช่ {{weapon}}"
+    },
+    "skinTrim": {
+      "couldntSaveSkin": "บันทึกสกินไม่ได้",
+      "isntColor": "นี่ไม่ใช่สี",
+      "noneWeaponsModelsYour": "ไม่มีโมเดลไหนของอาวุธนั้นในเกมของคุณที่มีขอบตกแต่งที่ Loner-Strike รู้จัก",
+      "weaponHasNoTrim": "อาวุธนั้นไม่มีขอบตกแต่งให้เปลี่ยนสี",
+      "weaponIsntYourGame": "อาวุธนั้นไม่มีในเกมของคุณ"
+    },
+    "skins": {
+      "addYourGamebananaProfile": "เพิ่มลิงก์โปรไฟล์ GameBanana ของคุณ: คอมมูนิตี้จะแสดงสิ่งที่คุณแชร์ภายใต้บัญชี GameBanana ของคุณ",
+      "changedDidntReadBack": "อ่าน {{path}} ที่แก้แล้วกลับมาไม่ได้: {{reason}}",
+      "couldntFindPlaceModel": "หาตำแหน่งนั้นบนโมเดลนี้ไม่เจอ",
+      "couldntSaveSkin": "บันทึกสกินไม่ได้: {{reason}}",
+      "downloadHasNoSkin": "ในไฟล์ดาวน์โหลดไม่มีสกิน",
+      "giveYourSkinName": "ตั้งชื่อให้สกินของคุณ",
+      "handsGoServerInside": "มือจะไปที่เซิร์ฟโดยอยู่ในโมเดลมุมมองบุคคลที่หนึ่งของอาวุธแต่ละอัน: ส่งสกินปืนแทน",
+      "handsSkinCanOnly": "สกินมือเปลี่ยนได้แค่เท็กซ์เจอร์ของมือ",
+      "isntLonerStrikeSkin": "นี่ไม่ใช่ไฟล์สกินของ Loner-Strike (หรือมาจากเวอร์ชันที่ใหม่กว่า)",
+      "isntSavedSkin": "นี่ไม่ใช่สกินที่บันทึกไว้",
+      "isntWeaponModel": "นี่ไม่ใช่โมเดลอาวุธ",
+      "lonerStrikeHitInternal": "Loner-Strike เจอข้อผิดพลาดภายในในสกินปืน ลองอีกครั้ง",
+      "modelCanHaveMost": "โมเดลหนึ่งมีสติกเกอร์ได้ไม่เกิน {{max}} อัน",
+      "modelIsntGameFolder": "โมเดลนั้นไม่อยู่ในโฟลเดอร์เกม",
+      "modelKeepsTexturesAnother": "โมเดลนั้นเก็บเท็กซ์เจอร์ไว้ในอีกไฟล์",
+      "nobodyPlaysServerCondition": "ไม่มีใครเล่นเป็น {{name}} ในเซิร์ฟนั้น: มันเป็นคลาสของ Condition Zero แต่เซิร์ฟรัน Counter-Strike 1.6",
+      "noneYourGamesView": "ไม่มีโมเดลมุมมองบุคคลที่หนึ่งไหนในเกมของคุณที่มีเท็กซ์เจอร์มือพวกนั้น",
+      "nothingSkinFitsYour": "ไม่มีส่วนไหนของสกินนั้นเข้ากับโมเดลในเกมของคุณ {{details}}",
+      "pictureEmpty": "รูปนั้นว่างเปล่า",
+      "pictureIsntReadable": "อ่านรูปนั้นไม่ได้",
+      "pictureIsntReadablePng": "รูปนั้นไม่ใช่ PNG ที่อ่านได้ (ไม่เกิน 1024×1024)",
+      "pictureIsntReadablePngPlain": "รูปนั้นไม่ใช่ PNG ที่อ่านได้",
+      "pictureTexture": "รูปขนาด {{width}}×{{height}} ส่วนเท็กซ์เจอร์ขนาด {{w}}×{{h}}",
+      "pictureTooBig": "รูปนั้นใหญ่เกินไป",
+      "skinDoesntChangeAny": "สกินนั้นไม่ได้เปลี่ยนเท็กซ์เจอร์ไหนเลย",
+      "skinDownloadAnotherWeapon": "สกินในไฟล์ดาวน์โหลดเป็นของอาวุธคนละอันกับที่หน้าคอมมูนิตี้บอก เลยไม่ได้เพิ่ม",
+      "skinFileDamaged": "ไฟล์สกินนั้นเสียหาย",
+      "skinHasModelUnknown": "สกินนั้นมีโมเดลอยู่ในตำแหน่งที่ไม่รู้จัก",
+      "skinHasNoModels": "สกินนั้นไม่มีโมเดล",
+      "skinHasTextureImpossible": "สกินนั้นมีเท็กซ์เจอร์ขนาดที่เป็นไปไม่ได้",
+      "skinHasTextureWithout": "สกินนั้นมีเท็กซ์เจอร์ที่ไม่มีรูป",
+      "skinHasTooMany": "สกินนั้นมีเท็กซ์เจอร์มากเกินไป",
+      "skinIsnt": "สกินนั้นไม่ได้เปิดอยู่",
+      "skinNamesFileIsnt": "สกินนั้นระบุไฟล์ที่ไม่ใช่โมเดลอาวุธ",
+      "skinTooBigShare": "สกินใหญ่เกินกว่าจะแชร์ได้",
+      "skinWeaponLonerStrike": "สกินนั้นเป็นของอาวุธที่ Loner-Strike ไม่รู้จัก",
+      "skinsDownloadHasFile": "ไฟล์ดาวน์โหลดของสกินมีไฟล์ที่สกินไม่มี (\"{{name}}\") เลยไม่ได้เพิ่ม",
+      "skinsWeaponIsntYour": "อาวุธของสกินนั้นไม่มีในเกมของคุณ (อาวุธจากสตูดิโออาวุธที่ถูกลบไปแล้ว?)",
+      "stickersLandMoreTexture": "สติกเกอร์ไปตกบนเท็กซ์เจอร์มากกว่าที่สตูดิโอสกินอบได้ในครั้งเดียว (เท็กซ์เจอร์ของโมเดลนี้ใหญ่ผิดปกติ)",
+      "vipsModelCantGo": "โมเดลของ VIP ส่งไปเซิร์ฟเดี่ยว ๆ ไม่ได้",
+      "weaponStudioWeaponsSkin": "สกินของอาวุธจากสตูดิโออาวุธจะไปที่เซิร์ฟพร้อมกับอาวุธ (“ส่งอาวุธของฉันไปที่…” ในสตูดิโออาวุธ)"
+    },
+    "standalone": {
+      "couldntCopyAmxx": "คัดลอก {{plugin}}.amxx ไม่ได้ ({{reason}})",
+      "couldntMakeExportsFolder": "สร้างโฟลเดอร์ส่งออกไม่ได้ ({{reason}})",
+      "couldntMakeExportsWork": "สร้างโฟลเดอร์ทำงานของการส่งออกไม่ได้ ({{reason}})",
+      "couldntSaveExport": "บันทึกไฟล์ส่งออกไม่ได้ ({{reason}})"
+    },
+    "weaponSend": {
+      "cantNamedWeaponsIni": "ชื่อนั้นใส่ใน weapons.ini ไม่ได้",
+      "couldntSaveWeaponsIni": "บันทึก weapons.ini ไม่ได้ ({{reason}})"
+    },
+    "weaponShare": {
+      "addYourGamebananaProfile": "เพิ่มลิงก์โปรไฟล์ GameBanana ของคุณ: อาวุธที่แชร์จะตั้งชื่อตามบัญชี GameBanana ของคุณ",
+      "downloadHasNoWeapon": "ไฟล์ดาวน์โหลดนี้ไม่มีอาวุธ (weapons/weapons.ini)",
+      "packageCantNamedWeapons": "ชื่อแพ็กเกจนั้นใส่ใน weapons.ini ไม่ได้",
+      "theresNoWeaponCalled": "ไม่มีอาวุธชื่อ {{name}} ในอาวุธของคุณ บันทึกในสตูดิโออาวุธก่อน",
+      "usesMoreThanYour": "มันใช้อาวุธของคุณเองเกิน {{max}} อัน: แชร์ทีละน้อยลง",
+      "weaponNeedsMoreThan": "อาวุธนั้นต้องใช้อาวุธอื่นเกิน 8 อัน: แชร์ทีละน้อยลง",
+      "weaponsArentNamedWho": "อาวุธของมันไม่ได้ตั้งชื่อตามคนที่แชร์: เลยไม่ได้ติดตั้ง",
+      "weaponsDownloadCantRead": "อ่านอาวุธในไฟล์ดาวน์โหลดนี้ไม่ได้ (weapons/weapons.ini)",
+      "weaponsFilesAreToo": "ไฟล์ของอาวุธใหญ่เกินกว่าจะแชร์ได้ (ไม่เกิน 64 MB)"
     }
   },
   "tray": {
@@ -3387,7 +3584,9 @@
     "turnOffFailed": "ปิดระบบเสียงบนเซิร์ฟไม่ได้ ({{reason}}) ลองอีกครั้ง ถ้ายังไม่ได้ ให้ดูแผง “ความปลอดภัยและสถานะ” ของเซิร์ฟ",
     "unknownLanguage": "คำสั่งเสียงไม่รู้จักภาษานี้",
     "voiceDidntStartTryTurning": "เริ่มระบบเสียงไม่ได้ ({{reason}}) ลองปิดแล้วเปิดใหม่ หรือเอาออกแล้วติดตั้งใหม่",
-    "voiceOnALinuxServer": "ระบบเสียงบนเซิร์ฟ Linux ติดตั้งได้จากหน้าของเซิร์ฟ"
+    "voiceOnALinuxServer": "ระบบเสียงบนเซิร์ฟ Linux ติดตั้งได้จากหน้าของเซิร์ฟ",
+    "processorTooOldForVoice": "โปรเซสเซอร์ของเครื่องนี้เก่าเกินไปสำหรับคำสั่งเสียง: คำสั่งเสียงต้องใช้ AVX2 ซึ่งมีในโปรเซสเซอร์ Intel ตั้งแต่ปี 2013 และ AMD ตั้งแต่ปี 2015",
+    "voiceProgramMissingApp": "โปรแกรมเสียงหายไปจากแอป โปรแกรมแอนตี้ไวรัสอาจลบไป: อนุญาตโฟลเดอร์ของ Loner-Strike ในโปรแกรมนั้น แล้วติดตั้ง Loner-Strike ใหม่"
   },
   "webstatus": {
     "couldntSaveTheDiscordLink": "บันทึกการเชื่อม Discord ไม่ได้ ({{reason}})",
@@ -3410,7 +3609,11 @@
     "useHttps": "ใช้ https:// สำหรับ {{host}}",
     "useHttpsSiteOwn": "ใช้ https:// สำหรับ {{host}} มีแค่เว็บบนเครื่องของคุณเอง (localhost) ที่ใช้ http:// ได้",
     "waitForTheServersSetup": "รอให้การติดตั้งเซิร์ฟเสร็จก่อน",
-    "websiteDownloadsDiscordServers": "เว็บไซต์ ดาวน์โหลด และ Discord ใช้กับเซิร์ฟบนเครื่อง Linux"
+    "websiteDownloadsDiscordServers": "เว็บไซต์ ดาวน์โหลด และ Discord ใช้กับเซิร์ฟบนเครื่อง Linux",
+    "addressAlreadyUsed": "\"{{name}}\" ใช้ {{host}} อยู่แล้ว เลือกที่อยู่อื่น",
+    "enterNameLikeStatus": "ใส่ชื่อแบบ status.example.com",
+    "notADiscordWebhookLink": "นี่ไม่ใช่ลิงก์เว็บฮุกของ Discord ใน Discord ให้เปิดการตั้งค่าของช่อง (Edit Channel) แล้วไปที่ Integrations แล้ว Webhooks สร้างเว็บฮุกใหม่แล้วกด Copy Webhook URL",
+    "notASiteAddress": "\"{{site}}\" ไม่ใช่ที่อยู่เว็บไซต์ ใส่แบบ https://example.com"
   },
   "welcome": {
     "enterWebAddressStarts": "ใส่ที่อยู่เว็บที่ขึ้นต้นด้วย https://",
@@ -3419,5 +3622,36 @@
     "thatWebAddressDoesntLook": "ที่อยู่เว็บนี้ดูไม่ถูกต้อง",
     "unknownStyle": "ไม่รู้จักสไตล์นี้",
     "writePageFirstPick": "เขียนหน้าก่อน หรือเลือกหน้าในตัว"
+  },
+  "modetables": {
+    "isntLootTable": "นี่ไม่ใช่ตารางของ",
+    "isntMode": "นี่ไม่ใช่โหมด",
+    "lootTableNeedsItems": "ตารางของต้องมีไอเทม 1 ถึง 64 ชิ้น",
+    "modeHasNoLoot": "โหมดนั้นไม่มีตารางของ",
+    "tableIsntOneModes": "ตารางนั้นไม่ได้เป็นของโหมดนี้"
+  },
+  "share": {
+    "card": {
+      "cardCouldntDrawn": "วาดการ์ดไม่ได้ ({{reason}})",
+      "cardCouldntSavedPicture": "บันทึกการ์ดเป็นรูปไม่ได้ ({{reason}})",
+      "cardsSizeOutRange": "ขนาดการ์ดอยู่นอกช่วงที่ใช้ได้",
+      "isntPicture": "นี่ไม่ใช่รูป",
+      "pictureTooBig": "รูปนั้นใหญ่เกินไป",
+      "picturesCardArePng": "รูปบนการ์ดต้องเป็น PNG หรือ JPEG",
+      "picturesNameLettersDigits": "ชื่อรูปใช้ได้แค่ตัวอักษร ตัวเลข และ _",
+      "picturesSizeOutRange": "ขนาดของรูปนั้นอยู่นอกช่วงที่ใช้ได้",
+      "theresNoCardCalled": "ไม่มีการ์ดชื่อ \"{{name}}\"",
+      "thosePicturesAreToo": "รูปเหล่านั้นรวมกันแล้วใหญ่เกินไป"
+    },
+    "native": {
+      "couldntCopyPictureSave": "คัดลอกรูปไม่ได้ ({{reason}}) บันทึกรูปแทน",
+      "couldntHandPictureWindows": "ส่งรูปให้ Windows ไม่ได้ ({{reason}})",
+      "couldntReachClipboardSave": "เข้าถึงคลิปบอร์ดไม่ได้ ({{reason}}) บันทึกรูปแทน",
+      "lonerStrikeWindowIsnt": "หน้าต่าง Loner-Strike ไม่ได้เปิดอยู่",
+      "shareSheetDidntOpen": "แผงแชร์ไม่เปิด",
+      "shareWindowDidntOpen": "หน้าต่างแชร์ไม่เปิด ({{reason}})",
+      "shareWindowDidntOpenPlain": "หน้าต่างแชร์ไม่เปิด",
+      "systemHasNoShare": "ระบบนี้ไม่มีแผงแชร์ บันทึกหรือคัดลอกรูปแทน"
+    }
   }
 }

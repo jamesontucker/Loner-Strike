@@ -216,7 +216,9 @@
     "linuxPackUnpack": "Impossibile estrarre il pacchetto voci.",
     "linuxServiceStays": "Non è stato possibile rimuovere il suo servizio.",
     "linuxSetUpFailed": "Impossibile installare le voci dei bot sul server ({{reason}}). Riprova.",
-    "modelStillStopping": "Il download del modello vocale si sta ancora interrompendo. Riprova tra un minuto."
+    "modelStillStopping": "Il download del modello vocale si sta ancora interrompendo. Riprova tra un minuto.",
+    "copyLonerStrikeDoesnt": "Questa copia di Loner-Strike non include il programma delle frasi dal vivo per i server Linux. Reinstallare l'app dovrebbe risolvere il problema.",
+    "couldntDeleteVoiceModel": "Impossibile eliminare il modello vocale ({{reason}})."
   },
   "browser": {
     "couldntReachLonerStrike": "Impossibile raggiungere la lista server di Loner-Strike.",
@@ -483,7 +485,11 @@
     "vacationAhead": "Una vacanza si annuncia almeno due giorni prima.",
     "vacationLonger": "Supera i {{max}} giorni di vacanza a stagione (rimasti: {{left}}).",
     "wantsAwp": "{{name}} entra solo come AWPer, e tu ne hai già uno.",
-    "whoSitsOut": "Scegli chi resta fuori in questa serata."
+    "whoSitsOut": "Scegli chi resta fuori in questa serata.",
+    "statsExport": {
+      "couldntFindFreeFolder": "Impossibile trovare lì un nome di cartella libero.",
+      "couldntSaveAboutFile": "Impossibile salvare il file di informazioni: {{reason}}"
+    }
   },
   "chatwords": {
     "couldntSave": "Impossibile salvare i comandi di chat ({{reason}}).",
@@ -697,7 +703,9 @@
     "serverIsntMore": "Quel server non c'è più.",
     "thatDidntFinish": "Non è arrivato alla fine.",
     "theCheckDidntFinish": "Il controllo non è arrivato alla fine.",
-    "thisServerRunsAHam": "Questo server usa un modulo Ham Sandwich diverso dalla versione corretta da Loner-Strike. Il modulo ufficiale usa memoria già liberata al cambio mappa e fa crashare i server."
+    "thisServerRunsAHam": "Questo server usa un modulo Ham Sandwich diverso dalla versione corretta da Loner-Strike. Il modulo ufficiale usa memoria già liberata al cambio mappa e fa crashare i server.",
+    "linkDiscordStatusChannelFirst": "Prima collega il canale di stato Discord del server («Sito, download e Discord»), poi attiva questa opzione.",
+    "pasteDiscordWebhookFirst": "Prima incolla il link del webhook del canale Discord, poi attiva questa opzione."
   },
   "creatures": {
     "check": {
@@ -1261,7 +1269,8 @@
     "stoppedBotsLearnedMaps_other": "Fermato. Mappe imparate dai bot: {{learned}} su {{count}}.",
     "theHiddenServerDidntStart": "Il server nascosto non si è avviato ({{reason}}).",
     "theHiddenServersStartFile": "Impossibile scrivere il file di avvio del server nascosto ({{reason}}).",
-    "valvesServerForCameWithout": "Il server di Valve per {{game}} è arrivato senza bot e il tuo gioco non ne ha da prestargli. Apri «Mod» e fai clic su «Ripara», poi riprova."
+    "valvesServerForCameWithout": "Il server di Valve per {{game}} è arrivato senza bot e il tuo gioco non ne ha da prestargli. Apri «Mod» e fai clic su «Ripara», poi riprova.",
+    "lonerStrikeIsntSet": "Loner-Strike non è configurato in questo gioco"
   },
   "notify": {
     "badKind": "Non è una delle notifiche della Career.",
@@ -1516,7 +1525,9 @@
     "serverIsntSetUp": "Quel server non è configurato.",
     "serversConsolePasswordIsnt": "La password della console del server non c'è ancora. Avvia il server una volta.",
     "sharedControlServerMade": "Il controllo condiviso sul server ha creato un invito che non funziona. Riprova.",
-    "startServerFirstList": "Prima avvia il server: il servizio lista verifica che sia tuo interrogandolo."
+    "startServerFirstList": "Prima avvia il server: il servizio lista verifica che sia tuo interrogandolo.",
+    "claimEnded": "La rivendicazione di questo server è terminata (è stata ritirata, o il server è stato rivendicato di nuovo). Rivendicalo di nuovo per usare i ruoli della community.",
+    "listServiceSaidNo": "Il servizio lista ha rifiutato (stato {{status}})."
   },
   "safety": {
     "couldntKeepCopy": "Impossibile tenere una copia ({{reason}}).",
@@ -1738,7 +1749,8 @@
     "verifyPutsBack_one": "«Verifica l'integrità dei file di gioco» di Steam ripristinerà {{count}} file originale di {{game}}.",
     "verifyPutsBack_other": "«Verifica l'integrità dei file di gioco» di Steam ripristinerà {{count}} file originali di {{game}}.",
     "botFilesBack": "{{game}} ha di nuovo i file dei bot di Loner-Strike. Degli altri c'è un backup: togliendo Loner-Strike tornano al loro posto.",
-    "botFilesNotSetUp": "Loner-Strike non è ancora installato in questo gioco."
+    "botFilesNotSetUp": "Loner-Strike non è ancora installato in questo gioco.",
+    "couldntReadLonerStrikes": "Impossibile leggere gli include dei plugin di Loner-Strike ({{reason}})."
   },
   "setupApi": {
     "couldntLookForTheGame": "Impossibile cercare il gioco.",
@@ -1755,7 +1767,20 @@
   },
   "sharing": {
     "setUpPlayitGg": "Prima configura playit.gg.",
-    "theSetupLinkExpiredStart": "Il link di configurazione è scaduto. Ricomincia."
+    "theSetupLinkExpiredStart": "Il link di configurazione è scaduto. Ricomincia.",
+    "couldntReachPlayit": "Impossibile raggiungere playit.gg. Controlla la connessione a internet.",
+    "playitAgentNotFound": "playit.gg non riconosce più questo computer. Disconnetti e configuralo di nuovo.",
+    "playitAgentTooOld": "Secondo playit.gg questa copia di playit è troppo vecchia. Aggiorna Loner-Strike per aggiornarla.",
+    "playitCodeExpired": "Il link di configurazione è scaduto. Ricomincia da capo.",
+    "playitComputerOff": "Questo computer è disattivato su playit.gg. Riattivalo da lì.",
+    "playitPickingAddress": "playit.gg sta ancora scegliendo un indirizzo. Può volerci un minuto.",
+    "playitSaid": "playit.gg ha risposto: {{reason}}",
+    "playitSaysRestart": "playit.gg dice: {{reason}}. Interrompi la condivisione e riavviala.",
+    "playitTooManyComputers": "Il tuo account playit.gg ha troppi computer collegati. Rimuovine uno vecchio su playit.gg.",
+    "playitTunnelOff": "La condivisione di questo gioco è disattivata su playit.gg. Riattivala da lì.",
+    "playitUserRejected": "La configurazione è stata annullata su playit.gg.",
+    "playitVerifyEmail": "Verifica la tua email su playit.gg (controlla la posta in arrivo), poi premi di nuovo «Avvia la condivisione».",
+    "playitWantsPremium": "Per questo playit.gg vuole un account Premium a pagamento. Usa invece «Diretta» o una LAN virtuale."
   },
   "smartchat": {
     "anotherDownloadIsStillGoing": "C'è ancora un altro download in corso. Riprova quando ha finito.",
@@ -1801,7 +1826,8 @@
     },
     "smarterChatDoesntRun": "La Conversazione IA non gira ancora su questo tipo di computer.",
     "tooSlowSoAWritten": "Troppo lento, quindi verrebbe usata una frase già scritta.",
-    "typeSomethingFirst": "Prima scrivi qualcosa."
+    "typeSomethingFirst": "Prima scrivi qualcosa.",
+    "notInTheLinuxAppYet": "La Conversazione IA non c'è ancora nell'app per Linux: il programma che fa girare il suo modello per ora non ha una versione Linux qui."
   },
   "sounds": {
     "alreadyTrackName": "Lì c'è già una traccia con quel nome.",
@@ -2386,7 +2412,9 @@
       "noRoom": "Non c'è spazio per le immagini della clip sul disco del gioco (servono circa {{gb}} GB liberi per un po').",
       "nothingRecorded": "Il gioco si è chiuso senza registrare la clip. Guarda la demo una volta per vedere se parte, poi riprova.",
       "oneAtATime": "Una clip è già in creazione. Aspettala, o fermala.",
-      "tookTooLong": "Il gioco ha impiegato troppo a riprodurre la demo, quindi è stato chiuso."
+      "tookTooLong": "Il gioco ha impiegato troppo a riprodurre la demo, quindi è stato chiuso.",
+      "demoDamagedClipCant": "Questa demo è danneggiata, quindi non se ne può ricavare una clip.",
+      "lonerStrikeHitInternal": "Loner-Strike ha avuto un errore interno creando la clip."
     },
     "community": {
       "atMostScreenshots": "Al massimo {{max}} screenshot.",
@@ -2450,7 +2478,17 @@
       "theGraphHasProblemsFix": "Il grafo ha dei problemi. Prima correggili nello Studio delle modalità.",
       "thePackageHasTheSame": "Il pacchetto contiene lo stesso file più volte ({{clashed}}). Chiedi a chi l'ha creato di rifare il pacchetto.",
       "thePackageWouldBeOver": "Il pacchetto supererebbe 1 GB.",
-      "thisMapWasSharedWithout": "Questa mappa è stata condivisa senza il sorgente modificabile, quindi non si può remixare."
+      "thisMapWasSharedWithout": "Questa mappa è stata condivisa senza il sorgente modificabile, quindi non si può remixare.",
+      "couldntGetClassAsks": "Impossibile ottenere la classe {{name}} dalla Community. Prima fa una domanda: {{question}} Apri {{item}} nella Community per installarla.",
+      "couldntGetClassCommunity": "Impossibile ottenere la classe {{name}} dalla Community ({{reason}}).",
+      "couldntGetClassPlain": "Impossibile ottenere la classe {{name}} dalla Community.",
+      "couldntGetCreatureAsks": "Impossibile ottenere la creatura {{name}} dalla Community. Prima fa una domanda: {{question}} Apri {{item}} nella Community per installarla.",
+      "couldntGetCreatureCommunity": "Impossibile ottenere la creatura {{name}} dalla Community ({{reason}}).",
+      "couldntGetCreaturePlain": "Impossibile ottenere la creatura {{name}} dalla Community.",
+      "couldntGetWeaponAsks": "Impossibile ottenere l'arma {{name}} dalla Community. Prima fa una domanda: {{question}} Apri {{item}} nella Community per installarla.",
+      "couldntGetWeaponCommunity": "Impossibile ottenere l'arma {{name}} dalla Community ({{reason}}).",
+      "couldntGetWeaponPlain": "Impossibile ottenere l'arma {{name}} dalla Community.",
+      "customWeaponsNeedEach": "Le sue armi personalizzate dipendono l'una dall'altra in un ciclo, quindi non sono state installate."
     },
     "communitylib": {
       "couldntCopyToTheServer": "Impossibile copiare {{name}} sul server ({{reason}}).",
@@ -2484,7 +2522,11 @@
       "theresNoEarlierVersion": "Non è stata tenuta nessuna versione precedente.",
       "theresNoGameModeStudio": "Non contiene un grafo dello Studio delle modalità.",
       "theresNoNewerVersion": "Non c'è una versione più recente in lista.",
-      "thisServerHasNoGame": "Questo server non ha ancora il Menu delle modalità. Prima installalo («Mod»)."
+      "thisServerHasNoGame": "Questo server non ha ancora il Menu delle modalità. Prima installalo («Mod»).",
+      "newVersionDropsUsedMany": "La nuova versione non porta più {{names}}, che {{users}} usano ancora; ti resta quello che avevi.",
+      "newVersionDropsUsedOne": "La nuova versione non porta più {{names}}, che {{users}} usa ancora; ti resta quello che avevi.",
+      "notRemovedStillSpawnMany": "Non rimosso: {{names}} generano ancora le sue creature. Prima rimuovili o modificali.",
+      "notRemovedStillSpawnsOne": "Non rimosso: {{names}} genera ancora le sue creature. Prima rimuovilo o modificalo."
     },
     "compile": {
       "addCordonBoxFirst": "Prima aggiungi un box di cordon.",
@@ -2987,7 +3029,10 @@
       "theMapCouldntBeCopied": "Impossibile copiare la mappa ({{reason}}).",
       "theresNoSimulationRunning": "Nessuna simulazione in corso.",
       "yourNightBusyGame": "Counter-Strike è aperto. Chiudilo, poi premi «Fai giocare i bot».",
-      "yourNightBusyServer": "Il tuo server «{{name}}» è in esecuzione. Fermalo, poi premi «Fai giocare i bot»."
+      "yourNightBusyServer": "Il tuo server «{{name}}» è in esecuzione. Fermalo, poi premi «Fai giocare i bot».",
+      "mapHasNoPlan": "Questa mappa non ha un piano {{side}} chiamato \"{{name}}\". Prima salvalo in «Tattiche».",
+      "pickLeastOneStock": "Scegli almeno un'arma del gioco con cui confrontarla.",
+      "pickOneGamesCustom": "Scegli una delle armi personalizzate di questo gioco da provare."
     },
     "hints": {
       "couldntMakeTheMapsFolder": "Impossibile creare la cartella maps ({{reason}}).",
@@ -3068,7 +3113,16 @@
       "saved": "Salvato come {{file}}.",
       "thatFileHasNoKinds": "Quel file non contiene tipi di personalità (una sezione [archetypes]). È un people.ini?",
       "theresNoEarlierPeopleIni": "Non è stato tenuto nessun people.ini precedente.",
-      "thisServerIsOnAnother": "Questo server è su un altro computer: modifica da lì le personalità dei suoi bot."
+      "thisServerIsOnAnother": "Questo server è su un altro computer: modifica da lì le personalità dei suoi bot.",
+      "botsDontType": "I bot non scrivono in \"{{lang}}\".",
+      "notSaved": "Non salvato: {{text}}",
+      "notSavedIsntHobby": "Non salvato: \"{{id}}\" non è l'id di un hobby.",
+      "notSavedWhatBots": "Non salvato: come i bot chiamano {{name}} in {{lang}} (\"{{word}}\"): {{text}}.",
+      "played": {
+        "theresRoomNamedBots": "C'è posto per {{max}} bot con nome e il limite è raggiunto: prima togline uno."
+      },
+      "thatsOverMbNot": "Supera 1 MB: non è un profilo di bot.",
+      "theresRoomNamedBots": "C'è posto per {{max}} bot con nome e il limite è raggiunto: aggiungine meno, o prima togline qualcuno."
     },
     "playercfg": {
       "couldntKeepCopyOld": "Impossibile tenere una copia del tuo vecchio {{file}}: {{reason}}",
@@ -3427,7 +3481,150 @@
         "cantRename": "Impossibile dare a {{path}} un nome tutto suo ({{reason}})."
       },
       "shownBytes": "Troppo lungo per il gioco. C'è spazio per {{max}} lettere semplici (dalla A alla Z), o circa {{half}} con accenti o in cirillico o greco, o {{third}} in cinese, giapponese o coreano.",
-      "shownUndrawn": "Il gioco non sa disegnare alcune di queste lettere: i giocatori vedono dei quadratini, o le lettere nell'ordine sbagliato. Funzionano le lettere inglesi, accentate, greche, cirilliche, cinesi, giapponesi e coreane."
+      "shownUndrawn": "Il gioco non sa disegnare alcune di queste lettere: i giocatori vedono dei quadratini, o le lettere nell'ordine sbagliato. Funzionano le lettere inglesi, accentate, greche, cirilliche, cinesi, giapponesi e coreane.",
+      "couldntRemove": "Impossibile rimuovere {{path}}: {{reason}}",
+      "fileTooBigSettings": "Quel file è troppo grande per essere un file di impostazioni."
+    },
+    "botTest": {
+      "addSpawnPointsFirst": "Prima aggiungi i punti di spawn: i bot hanno bisogno di un posto da cui partire (uno spawn terrorista, info_player_deathmatch, e uno spawn CT, info_player_start).",
+      "botsArentTryingMap": "Al momento i bot non stanno provando la mappa.",
+      "compileDidntFinish": "La compilazione non è finita.",
+      "compilerWasStartedSomething": "Il compilatore è stato avviato da qualcos'altro.",
+      "couldntKeepResult": "Impossibile tenere il risultato ({{reason}}).",
+      "isntGameModesId": "Non è l'id di una modalità di gioco (lettere, cifre, _ e -, al massimo 32).",
+      "lonerStrikeHitInternal": "Loner-Strike ha avuto un errore interno mentre i bot provavano la mappa. Riprova, e se continua copia la diagnostica da «Impostazioni».",
+      "mapCantKeepResult": "Quella mappa non può tenere un risultato.",
+      "mapSimulatorWasStarted": "Il simulatore della mappa è stato avviato da qualcos'altro.",
+      "setupStartedSomethingElse": "L'installazione ha avviato qualcos'altro mentre i bot imparavano la mappa.",
+      "simulationMadeNoReport": "La simulazione non ha prodotto nessun resoconto.",
+      "simulationsReportCouldntRead": "Impossibile leggere il resoconto della simulazione.",
+      "teachingBotsDidntStart": "L'addestramento dei bot non è partito.",
+      "tookTooLongWas": "Ci ha messo troppo, quindi è stato fermato.",
+      "tryingMapBotsCompiles": "Per provare la mappa con i bot bisogna prima compilarla, e per compilare serve SDHLT, un compilatore di mappe GoldSrc gratuito. Prima scaricalo nel pannello «Compilazione»."
+    },
+    "botchat": {
+      "botsDontType": "I bot non scrivono in \"{{lang}}\".",
+      "couldntPutBack": "Impossibile ripristinare {{file}}: {{reason}}",
+      "serverAnotherComputerEdit": "Questo server è su un altro computer: modifica lì la sua chat dei bot.",
+      "theresNoEarlierCopy": "Non è stata tenuta nessuna copia precedente delle tue frasi in {{lang}}."
+    },
+    "drillShare": {
+      "downloadHasNoDrill": "Il download non contiene nessun esercizio.",
+      "downloadsDrillDoesntCheck": "L'esercizio del download non supera il controllo ({{reason}}), quindi non è stato aggiunto.",
+      "downloadsFileIsntLoner": "Il file del download non è un esercizio di Loner-Strike, quindi non è stato aggiunto.",
+      "drillDownloadIsntOne": "L'esercizio del download non è quello indicato dalla sua pagina nella Community (altra mappa o altro tipo), quindi non è stato aggiunto.",
+      "drillFileHasSomething": "Il file dell'esercizio contiene qualcosa che un esercizio non ha ({{part}}\"{{key}}\"), quindi non è stato aggiunto.",
+      "drillFileTooBig": "Il file è troppo grande per essere un esercizio, quindi non è stato aggiunto.",
+      "drillHasMoreThan": "L'esercizio ha più di {{max}} posizioni, quindi non è stato aggiunto.",
+      "drillTooBigShare": "L'esercizio è troppo grande per condividerlo.",
+      "drillsDownloadHasFile": "Il download dell'esercizio contiene un file che un esercizio non ha (\"{{name}}\"), quindi non è stato aggiunto."
+    },
+    "modelists": {
+      "couldntRead": "Impossibile leggere {{path}}."
+    },
+    "playerSkins": {
+      "clanTagModelIsnt": "Quel tag del clan o quel modello non si può usare.",
+      "couldntFindPlaceModel": "Impossibile trovare quel punto sul modello.",
+      "couldntSaveSkin": "Impossibile salvare la skin.",
+      "couldntWrite": "Impossibile scrivere {{path}}: {{reason}}",
+      "isntStockPlayerModel": "Non è un modello giocatore originale del gioco.",
+      "isntWeaponPlayerModel": "Non è un modello di arma o di giocatore che lo Studio delle skin conosce.",
+      "logoDidntLandModel": "Il logo non è finito sul modello.",
+      "logoEmpty": "Quel logo è vuoto.",
+      "logoIsntReadablePng": "Quel logo non è un PNG leggibile.",
+      "noneThosePlacesModel": "Nessuno di quei punti è su quel modello.",
+      "playerModelIsntYour": "Quel modello giocatore non è nel tuo gioco.",
+      "skinIsntPlayerSkin": "Quella skin non è una skin giocatore.",
+      "skinsModelIsntYour": "Il modello di quella skin non è nel tuo gioco.",
+      "stickersDontGoHands": "Gli adesivi non vanno sulle mani.",
+      "vipsSkinCantWorn": "La skin del VIP non può essere indossata da una squadra.",
+      "weaponIsntYourGame": "Quell'arma non è nel tuo gioco."
+    },
+    "skinParts": {
+      "amount": "L'intensità va da 0 a 100.",
+      "hueTurnDegrees": "La rotazione della tonalità va da -360 a 360 gradi.",
+      "isntColorRrggbb": "Non è un colore (#rrggbb).",
+      "isntSomethingSkinStudio": "Non è qualcosa a cui lo Studio delle skin può applicare una skin.",
+      "isntYourGame": "Non è nel tuo gioco.",
+      "nameNewSkin": "Dai un nome alla nuova skin.",
+      "recolorModeTintHue": "La modalità di ricolorazione è tint, hue o color.",
+      "sayColorRrggbb": "Indica il colore (#rrggbb).",
+      "sayHowFarTurn": "Indica di quanto ruotare la tonalità (da -180 a 180 gradi).",
+      "sayWeaponAkDeagle": "Indica l'arma (ak47, deagle, player:gign, hands...) o l'id della skin.",
+      "sayWhichPartId": "Indica quale parte (il suo id o nome: grip, barrel, slide...).",
+      "skinDamaged": "Quella skin è danneggiata.",
+      "skinNot": "Quella skin è per {{skin}}, non per {{weapon}}."
+    },
+    "skinTrim": {
+      "couldntSaveSkin": "Impossibile salvare la skin.",
+      "isntColor": "Non è un colore.",
+      "noneWeaponsModelsYour": "Nessuno dei modelli di quell'arma nel tuo gioco ha le finiture che Loner-Strike conosce.",
+      "weaponHasNoTrim": "Quell'arma non ha finiture da ricolorare.",
+      "weaponIsntYourGame": "Quell'arma non è nel tuo gioco."
+    },
+    "skins": {
+      "addYourGamebananaProfile": "Aggiungi il link del tuo profilo GameBanana: la Community elenca ciò che condividi sotto il tuo account GameBanana.",
+      "changedDidntReadBack": "Impossibile rileggere {{path}} dopo la modifica: {{reason}}",
+      "couldntFindPlaceModel": "Impossibile trovare quel punto su questo modello.",
+      "couldntSaveSkin": "Impossibile salvare la skin: {{reason}}",
+      "downloadHasNoSkin": "Il download non contiene nessuna skin.",
+      "giveYourSkinName": "Dai un nome alla tua skin.",
+      "handsGoServerInside": "Le mani arrivano a un server dentro il modello in prima persona di ogni arma: invia la skin di un'arma.",
+      "handsSkinCanOnly": "Una skin per le mani può cambiare solo le texture delle mani.",
+      "isntLonerStrikeSkin": "Non è un file di skin di Loner-Strike (o viene da una versione più recente).",
+      "isntSavedSkin": "Non è una skin salvata.",
+      "isntWeaponModel": "Non è un modello di arma.",
+      "lonerStrikeHitInternal": "Loner-Strike ha avuto un errore interno in «Skin delle armi». Riprova.",
+      "modelCanHaveMost": "Un modello può avere al massimo {{max}} adesivi.",
+      "modelIsntGameFolder": "Quel modello non è nella cartella del gioco.",
+      "modelKeepsTexturesAnother": "Quel modello tiene le sue texture in un altro file.",
+      "nobodyPlaysServerCondition": "Su quel server nessuno gioca come {{name}}: è una classe di Condition Zero, e il server usa Counter-Strike 1.6.",
+      "noneYourGamesView": "Nessuno dei modelli in prima persona del tuo gioco ha quelle texture delle mani.",
+      "nothingSkinFitsYour": "Niente di quella skin si adatta ai modelli del tuo gioco. {{details}}",
+      "pictureEmpty": "Quell'immagine è vuota.",
+      "pictureIsntReadable": "Quell'immagine non è leggibile.",
+      "pictureIsntReadablePng": "Quell'immagine non è un PNG leggibile (al massimo 1024×1024).",
+      "pictureIsntReadablePngPlain": "Quell'immagine non è un PNG leggibile.",
+      "pictureTexture": "L'immagine è {{width}}×{{height}}, la texture {{w}}×{{h}}.",
+      "pictureTooBig": "Quell'immagine è troppo grande.",
+      "skinDoesntChangeAny": "Quella skin non cambia nessuna texture.",
+      "skinDownloadAnotherWeapon": "La skin del download è per un'arma diversa da quella indicata dalla sua pagina nella Community, quindi non è stata aggiunta.",
+      "skinFileDamaged": "Quel file di skin è danneggiato.",
+      "skinHasModelUnknown": "Quella skin ha un modello in una posizione sconosciuta.",
+      "skinHasNoModels": "Quella skin non ha modelli.",
+      "skinHasTextureImpossible": "Quella skin ha una texture di dimensioni impossibili.",
+      "skinHasTextureWithout": "Quella skin ha una texture senza la sua immagine.",
+      "skinHasTooMany": "Quella skin ha troppe texture.",
+      "skinIsnt": "Quella skin non è attiva.",
+      "skinNamesFileIsnt": "Quella skin indica un file che non è un modello di arma.",
+      "skinTooBigShare": "La skin è troppo grande per condividerla.",
+      "skinWeaponLonerStrike": "Quella skin è per un'arma che Loner-Strike non conosce.",
+      "skinsDownloadHasFile": "Il download della skin contiene un file che una skin non ha (\"{{name}}\"), quindi non è stata aggiunta.",
+      "skinsWeaponIsntYour": "L'arma di quella skin non è nel tuo gioco (un'arma dello Studio delle armi che è stata rimossa?).",
+      "stickersLandMoreTexture": "Gli adesivi coprono più texture di quanta lo Studio delle skin ne possa applicare in una volta (le texture di questo modello sono insolitamente grandi).",
+      "vipsModelCantGo": "Il modello del VIP non può andare da solo su un server.",
+      "weaponStudioWeaponsSkin": "La skin di un'arma dello Studio delle armi va su un server insieme all'arma («Invia le mie armi a…» nello Studio delle armi)."
+    },
+    "standalone": {
+      "couldntCopyAmxx": "Impossibile copiare {{plugin}}.amxx ({{reason}}).",
+      "couldntMakeExportsFolder": "Impossibile creare la cartella delle esportazioni ({{reason}}).",
+      "couldntMakeExportsWork": "Impossibile creare la cartella di lavoro dell'esportazione ({{reason}}).",
+      "couldntSaveExport": "Impossibile salvare l'esportazione ({{reason}})."
+    },
+    "weaponSend": {
+      "cantNamedWeaponsIni": "Quel nome non si può usare in weapons.ini.",
+      "couldntSaveWeaponsIni": "Impossibile salvare weapons.ini ({{reason}})."
+    },
+    "weaponShare": {
+      "addYourGamebananaProfile": "Aggiungi il link del tuo profilo GameBanana: le armi condivise prendono il nome del tuo account GameBanana.",
+      "downloadHasNoWeapon": "Questo download non contiene nessuna arma (weapons/weapons.ini).",
+      "packageCantNamedWeapons": "Il nome di quel pacchetto non si può usare in weapons.ini.",
+      "theresNoWeaponCalled": "Tra le tue armi non ce n'è nessuna chiamata {{name}}. Prima salvala nello Studio delle armi.",
+      "usesMoreThanYour": "Usa più di {{max}} delle tue armi: condividine meno alla volta.",
+      "weaponNeedsMoreThan": "Quell'arma richiede più di altre 8 armi: condividine meno alla volta.",
+      "weaponsArentNamedWho": "Le sue armi non portano il nome di chi le ha condivise: non è stato installato.",
+      "weaponsDownloadCantRead": "Impossibile leggere le armi di questo download (weapons/weapons.ini).",
+      "weaponsFilesAreToo": "I file dell'arma sono troppo grandi per condividerli (al massimo 64 MB)."
     }
   },
   "tray": {
@@ -3458,7 +3655,9 @@
     "turnOffFailed": "Impossibile disattivare la voce sul server ({{reason}}). Riprova; se continua a fallire, controlla il pannello «Sicurezza e stato» del server.",
     "unknownLanguage": "I comandi vocali non conoscono questa lingua.",
     "voiceDidntStartTryTurning": "La voce non si è avviata ({{reason}}). Prova a disattivarla e riattivarla, o a rimuoverla e reinstallarla.",
-    "voiceOnALinuxServer": "La voce su un server Linux si configura dalla sua pagina."
+    "voiceOnALinuxServer": "La voce su un server Linux si configura dalla sua pagina.",
+    "processorTooOldForVoice": "Il processore di questo computer è troppo vecchio per i comandi vocali: richiedono AVX2, presente nei processori Intel dal 2013 e AMD dal 2015.",
+    "voiceProgramMissingApp": "Il programma vocale manca dall'app. Forse l'ha rimosso un antivirus: consenti la cartella di Loner-Strike nell'antivirus, poi reinstalla Loner-Strike."
   },
   "webstatus": {
     "couldntSaveTheDiscordLink": "Impossibile salvare il collegamento a Discord ({{reason}}).",
@@ -3481,7 +3680,11 @@
     "useHttps": "Usa https:// per {{host}}.",
     "useHttpsSiteOwn": "Usa https:// per {{host}}. Solo un sito sul tuo computer (localhost) può usare http://.",
     "waitForTheServersSetup": "Prima aspetta che finisca l'installazione del server.",
-    "websiteDownloadsDiscordServers": "«Sito, download e Discord» è per i server su una macchina Linux."
+    "websiteDownloadsDiscordServers": "«Sito, download e Discord» è per i server su una macchina Linux.",
+    "addressAlreadyUsed": "\"{{name}}\" usa già {{host}}. Scegli un altro indirizzo.",
+    "enterNameLikeStatus": "Inserisci un nome come status.example.com.",
+    "notADiscordWebhookLink": "Non è un link di webhook Discord. In Discord apri le impostazioni del canale (Modifica canale), poi Integrazioni, poi Webhook. Crea un nuovo webhook e premi Copia URL webhook.",
+    "notASiteAddress": "\"{{site}}\" non è l'indirizzo di un sito. Inseriscine uno come https://example.com."
   },
   "welcome": {
     "enterWebAddressStarts": "Inserisci un indirizzo web che inizi con https://.",
@@ -3490,5 +3693,36 @@
     "thatWebAddressDoesntLook": "Quell'indirizzo web non sembra corretto.",
     "unknownStyle": "Stile sconosciuto.",
     "writePageFirstPick": "Prima scrivi la pagina, o scegli quella integrata."
+  },
+  "modetables": {
+    "isntLootTable": "Non è una tabella del loot.",
+    "isntMode": "Non è una modalità.",
+    "lootTableNeedsItems": "Una tabella del loot deve avere da 1 a 64 oggetti.",
+    "modeHasNoLoot": "Quella modalità non ha tabelle del loot.",
+    "tableIsntOneModes": "Quella tabella non fa parte di questa modalità."
+  },
+  "share": {
+    "card": {
+      "cardCouldntDrawn": "Impossibile disegnare la card ({{reason}}).",
+      "cardCouldntSavedPicture": "Impossibile salvare la card come immagine ({{reason}}).",
+      "cardsSizeOutRange": "La dimensione della card è fuori dai limiti.",
+      "isntPicture": "Non è un'immagine.",
+      "pictureTooBig": "Quell'immagine è troppo grande.",
+      "picturesCardArePng": "Le immagini di una card devono essere PNG o JPEG.",
+      "picturesNameLettersDigits": "Il nome di un'immagine contiene solo lettere, cifre e _.",
+      "picturesSizeOutRange": "La dimensione di quell'immagine è fuori dai limiti.",
+      "theresNoCardCalled": "Non c'è nessuna card chiamata \"{{name}}\".",
+      "thosePicturesAreToo": "Quelle immagini, tutte insieme, sono troppo grandi."
+    },
+    "native": {
+      "couldntCopyPictureSave": "Impossibile copiare l'immagine ({{reason}}). Salvala invece.",
+      "couldntHandPictureWindows": "Impossibile passare l'immagine a Windows ({{reason}}).",
+      "couldntReachClipboardSave": "Impossibile accedere agli appunti ({{reason}}). Salva invece l'immagine.",
+      "lonerStrikeWindowIsnt": "La finestra di Loner-Strike non è aperta.",
+      "shareSheetDidntOpen": "Il menu di condivisione non si è aperto.",
+      "shareWindowDidntOpen": "La finestra «Condividi» non si è aperta ({{reason}}).",
+      "shareWindowDidntOpenPlain": "La finestra «Condividi» non si è aperta.",
+      "systemHasNoShare": "Questo sistema non ha un menu di condivisione. Salva o copia invece l'immagine."
+    }
   }
 }

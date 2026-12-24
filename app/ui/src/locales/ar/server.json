@@ -260,7 +260,9 @@
     "linuxPackUnpack": "تعذّر فك ضغط حزمة الأصوات.",
     "linuxServiceStays": "تعذّرت إزالة خدمته.",
     "linuxSetUpFailed": "تعذّر إعداد أصوات البوتات على الخادم ({{reason}}). حاول مجددًا.",
-    "modelStillStopping": "تنزيل نموذج الصوت لا يزال قيد الإيقاف. حاول مجددًا بعد دقيقة."
+    "modelStillStopping": "تنزيل نموذج الصوت لا يزال قيد الإيقاف. حاول مجددًا بعد دقيقة.",
+    "copyLonerStrikeDoesnt": "هذه النسخة من Loner-Strike لا تتضمن برنامج الجمل المباشرة لخوادم Linux. إعادة تثبيت التطبيق يجب أن تحل المشكلة.",
+    "couldntDeleteVoiceModel": "تعذّر حذف نموذج الصوت ({{reason}})."
   },
   "browser": {
     "couldntReachLonerStrike": "تعذّر الوصول إلى قائمة خوادم Loner-Strike.",
@@ -527,7 +529,11 @@
     "vacationAhead": "تُعلن الإجازة قبل يومين على الأقل.",
     "vacationLonger": "هذا يتجاوز حد الإجازة في الموسم (أيام الإجازة: {{max}}، المتبقي منها: {{left}}).",
     "wantsAwp": "{{name}}: شرط الانضمام هو دور AWPer، ولديك AWPer بالفعل.",
-    "whoSitsOut": "اختر من سيغيب عن تشكيلة هذه الليلة."
+    "whoSitsOut": "اختر من سيغيب عن تشكيلة هذه الليلة.",
+    "statsExport": {
+      "couldntFindFreeFolder": "تعذّر العثور على اسم مجلد متاح هناك.",
+      "couldntSaveAboutFile": "تعذّر حفظ ملف الوصف: {{reason}}"
+    }
   },
   "chatwords": {
     "couldntSave": "تعذّر حفظ أوامر الدردشة ({{reason}}).",
@@ -741,7 +747,9 @@
     "serverIsntMore": "هذا الخادم لم يعد موجودًا.",
     "thatDidntFinish": "لم تكتمل العملية.",
     "theCheckDidntFinish": "لم يكتمل الفحص.",
-    "thisServerRunsAHam": "يشغّل هذا الخادم وحدة Ham Sandwich ليست النسخة المُصلحة من Loner-Strike. الوحدة الرسمية تستخدم ذاكرة محررة عند تغيير الخريطة، فتنهار الخوادم بسببها."
+    "thisServerRunsAHam": "يشغّل هذا الخادم وحدة Ham Sandwich ليست النسخة المُصلحة من Loner-Strike. الوحدة الرسمية تستخدم ذاكرة محررة عند تغيير الخريطة، فتنهار الخوادم بسببها.",
+    "linkDiscordStatusChannelFirst": "اربط قناة حالة الخادم على Discord أولًا («الموقع والتنزيلات وDiscord»)، ثم شغّل هذا الخيار.",
+    "pasteDiscordWebhookFirst": "الصق رابط webhook لقناة Discord أولًا، ثم شغّل هذا الخيار."
   },
   "creatures": {
     "check": {
@@ -1377,7 +1385,8 @@
     "stoppedBotsLearnedMaps_other": "توقف. تعلّمت البوتات {{learned}} من {{count}} خريطة.",
     "theHiddenServerDidntStart": "لم يبدأ الخادم المخفي ({{reason}}).",
     "theHiddenServersStartFile": "تعذّرت كتابة ملف تشغيل الخادم المخفي ({{reason}}).",
-    "valvesServerForCameWithout": "خادم Valve للعبة {{game}} جاء بدون بوتات، ولا توجد في لعبتك بوتات لنسخها إليه. افتح «المودات» واضغط «إصلاح»، ثم حاول مجددًا."
+    "valvesServerForCameWithout": "خادم Valve للعبة {{game}} جاء بدون بوتات، ولا توجد في لعبتك بوتات لنسخها إليه. افتح «المودات» واضغط «إصلاح»، ثم حاول مجددًا.",
+    "lonerStrikeIsntSet": "Loner-Strike غير مُعدّ في هذه اللعبة"
   },
   "notify": {
     "badKind": "هذا ليس أحد إشعارات Career.",
@@ -1632,7 +1641,9 @@
     "serverIsntSetUp": "هذا الخادم غير مُعدّ.",
     "serversConsolePasswordIsnt": "كلمة مرور كونسول الخادم غير موجودة بعد. شغّل الخادم مرة.",
     "sharedControlServerMade": "أنشأ التحكم المشترك على الخادم دعوة لا تعمل. حاول مجددًا.",
-    "startServerFirstList": "شغّل الخادم أولًا: خدمة القائمة تتحقق من أنه لك بسؤاله."
+    "startServerFirstList": "شغّل الخادم أولًا: خدمة القائمة تتحقق من أنه لك بسؤاله.",
+    "claimEnded": "انتهت المطالبة بهذا الخادم (أُلغيت المطالبة به، أو طالب به أحد مجددًا). طالب به مجددًا لاستخدام أدوار المجتمع.",
+    "listServiceSaidNo": "رفضت خدمة القائمة الطلب (الحالة {{status}})."
   },
   "safety": {
     "couldntKeepCopy": "تعذّر الاحتفاظ بنسخة ({{reason}}).",
@@ -1866,7 +1877,8 @@
     "verifyPutsBack_many": "سيعيد «التحقق من سلامة ملفات اللعبة» في Steam {{count}} ملفًا من ملفات اللعبة {{game}} الأصلية.",
     "verifyPutsBack_other": "سيعيد «التحقق من سلامة ملفات اللعبة» في Steam {{count}} ملف من ملفات اللعبة {{game}} الأصلية.",
     "botFilesBack": "عادت ملفات بوتات Loner-Strike إلى {{game}}. للملفات الأخرى نسخة احتياطية: إزالة Loner-Strike تعيدها.",
-    "botFilesNotSetUp": "لم يُثبَّت Loner-Strike في هذه اللعبة بعد."
+    "botFilesNotSetUp": "لم يُثبَّت Loner-Strike في هذه اللعبة بعد.",
+    "couldntReadLonerStrikes": "تعذّرت قراءة ملفات include الخاصة بإضافات Loner-Strike ({{reason}})."
   },
   "setupApi": {
     "couldntLookForTheGame": "تعذّر البحث عن اللعبة.",
@@ -1883,7 +1895,20 @@
   },
   "sharing": {
     "setUpPlayitGg": "أعدّ playit.gg أولًا.",
-    "theSetupLinkExpiredStart": "انتهت صلاحية رابط الإعداد. ابدأ من جديد."
+    "theSetupLinkExpiredStart": "انتهت صلاحية رابط الإعداد. ابدأ من جديد.",
+    "couldntReachPlayit": "تعذّر الوصول إلى playit.gg. تحقق من اتصالك بالإنترنت.",
+    "playitAgentNotFound": "لم يعد playit.gg يعرف هذا الكمبيوتر. اقطع الاتصال وأعدّه من جديد.",
+    "playitAgentTooOld": "يقول playit.gg إن نسخة playit هذه قديمة جدًا. حدّث Loner-Strike لتحديثها.",
+    "playitCodeExpired": "انتهت صلاحية رابط الإعداد. ابدأ من جديد.",
+    "playitComputerOff": "هذا الكمبيوتر مُطفأ على playit.gg. شغّله من هناك مجددًا.",
+    "playitPickingAddress": "ما زال playit.gg يختار عنوانًا. قد يستغرق ذلك دقيقة.",
+    "playitSaid": "قال playit.gg: {{reason}}",
+    "playitSaysRestart": "يقول playit.gg: {{reason}}. أوقف المشاركة وابدأها من جديد.",
+    "playitTooManyComputers": "حسابك على playit.gg متصل به عدد كبير جدًا من أجهزة الكمبيوتر. أزل جهازًا قديمًا على playit.gg.",
+    "playitTunnelOff": "المشاركة لهذه اللعبة مُطفأة على playit.gg. شغّلها من هناك مجددًا.",
+    "playitUserRejected": "أُلغي الإعداد على playit.gg.",
+    "playitVerifyEmail": "أكّد بريدك الإلكتروني على playit.gg (راجع صندوق الوارد)، ثم اضغط «بدء المشاركة» مجددًا.",
+    "playitWantsPremium": "يطلب playit.gg حساب Premium مدفوعًا لهذا. استخدم «مباشر» أو شبكة LAN افتراضية بدلًا من ذلك."
   },
   "smartchat": {
     "anotherDownloadIsStillGoing": "هناك تنزيل آخر لا يزال جاريًا. حاول مجددًا عند انتهائه.",
@@ -1929,7 +1954,8 @@
     },
     "smarterChatDoesntRun": "«محادثة الذكاء الاصطناعي» لا تعمل على هذا النوع من الكمبيوترات بعد.",
     "tooSlowSoAWritten": "بطيء جدًا، لذا سيُستخدم سطر مكتوب مسبقًا.",
-    "typeSomethingFirst": "اكتب شيئًا أولًا."
+    "typeSomethingFirst": "اكتب شيئًا أولًا.",
+    "notInTheLinuxAppYet": "محادثة الذكاء الاصطناعي غير موجودة في تطبيق Linux بعد: البرنامج الذي يشغّل نموذجها ليس له إصدار Linux هنا حتى الآن."
   },
   "sounds": {
     "alreadyTrackName": "توجد هناك بالفعل مقطوعة بهذا الاسم.",
@@ -2538,7 +2564,9 @@
       "noRoom": "لا توجد مساحة لصور المقطع على قرص اللعبة (يحتاج نحو {{gb}} GB فارغة لبعض الوقت).",
       "nothingRecorded": "أُغلقت اللعبة دون تسجيل المقطع. شاهد الديمو مرة لتتأكد أنه يعمل، ثم حاول مجددًا.",
       "oneAtATime": "يجري صنع مقطع بالفعل. انتظره أو أوقفه.",
-      "tookTooLong": "استغرقت اللعبة وقتًا طويلًا جدًا في تشغيل الديمو، لذا أُغلقت."
+      "tookTooLong": "استغرقت اللعبة وقتًا طويلًا جدًا في تشغيل الديمو، لذا أُغلقت.",
+      "demoDamagedClipCant": "هذا الديمو تالف، لذا لا يمكن صنع مقطع منه.",
+      "lonerStrikeHitInternal": "واجه Loner-Strike خطأ داخليًا أثناء صنع المقطع."
     },
     "community": {
       "atMostScreenshots": "الحد الأقصى للقطات الشاشة: {{max}}.",
@@ -2606,7 +2634,17 @@
       "theGraphHasProblemsFix": "في المخطط مشكلات. أصلحها في استوديو أوضاع اللعب أولًا.",
       "thePackageHasTheSame": "الحزمة تحتوي على الملف نفسه أكثر من مرة ({{clashed}}). اطلب من صانعها حزمها مجددًا.",
       "thePackageWouldBeOver": "ستتجاوز الحزمة 1 GB.",
-      "thisMapWasSharedWithout": "شوركت هذه الخريطة دون مصدرها القابل للتعديل، لذا لا يمكن عمل ريمكس لها."
+      "thisMapWasSharedWithout": "شوركت هذه الخريطة دون مصدرها القابل للتعديل، لذا لا يمكن عمل ريمكس لها.",
+      "couldntGetClassAsks": "تعذّر جلب الفئة {{name}} من المجتمع. إنها تسأل أولًا: {{question}} افتح {{item}} في المجتمع لتثبيتها.",
+      "couldntGetClassCommunity": "تعذّر جلب الفئة {{name}} من المجتمع ({{reason}}).",
+      "couldntGetClassPlain": "تعذّر جلب الفئة {{name}} من المجتمع.",
+      "couldntGetCreatureAsks": "تعذّر جلب المخلوق {{name}} من المجتمع. إنه يسأل أولًا: {{question}} افتح {{item}} في المجتمع لتثبيته.",
+      "couldntGetCreatureCommunity": "تعذّر جلب المخلوق {{name}} من المجتمع ({{reason}}).",
+      "couldntGetCreaturePlain": "تعذّر جلب المخلوق {{name}} من المجتمع.",
+      "couldntGetWeaponAsks": "تعذّر جلب السلاح {{name}} من المجتمع. إنه يسأل أولًا: {{question}} افتح {{item}} في المجتمع لتثبيته.",
+      "couldntGetWeaponCommunity": "تعذّر جلب السلاح {{name}} من المجتمع ({{reason}}).",
+      "couldntGetWeaponPlain": "تعذّر جلب السلاح {{name}} من المجتمع.",
+      "customWeaponsNeedEach": "أسلحته المخصصة يعتمد بعضها على بعض في حلقة، لذا لم تُثبَّت."
     },
     "communitylib": {
       "couldntCopyToTheServer": "تعذّر نسخ {{name}} إلى الخادم ({{reason}}).",
@@ -2640,7 +2678,11 @@
       "theresNoEarlierVersion": "لا يوجد إصدار سابق محفوظ.",
       "theresNoGameModeStudio": "لا يحتوي على مخطط من استوديو أوضاع اللعب.",
       "theresNoNewerVersion": "لا يوجد إصدار أحدث مدرج.",
-      "thisServerHasNoGame": "هذا الخادم ليست لديه قائمة الأوضاع بعد. أعدّها («المودات») أولًا."
+      "thisServerHasNoGame": "هذا الخادم ليست لديه قائمة الأوضاع بعد. أعدّها («المودات») أولًا.",
+      "newVersionDropsUsedMany": "الإصدار الجديد لم يعد يأتي بـ {{names}}، التي ما زال {{users}} يستخدمونها؛ وما زال لديك ما كان عندك.",
+      "newVersionDropsUsedOne": "الإصدار الجديد لم يعد يأتي بـ {{names}}، التي ما زال {{users}} يستخدمها؛ وما زال لديك ما كان عندك.",
+      "notRemovedStillSpawnMany": "لم تتم الإزالة: ما زالت {{names}} تُظهر مخلوقاته. أزلها أو غيّرها أولًا.",
+      "notRemovedStillSpawnsOne": "لم تتم الإزالة: ما زال {{names}} يُظهر مخلوقاته. أزله أو غيّره أولًا."
     },
     "compile": {
       "addCordonBoxFirst": "أضف صندوق تطويق أولًا.",
@@ -3235,7 +3277,10 @@
       "theMapCouldntBeCopied": "تعذّر نسخ الخريطة ({{reason}}).",
       "theresNoSimulationRunning": "لا توجد محاكاة تعمل.",
       "yourNightBusyGame": "Counter-Strike مفتوحة. أغلقها، ثم اضغط «ترك اللعب للبوتات».",
-      "yourNightBusyServer": "خادمك «{{name}}» يعمل. أوقفه، ثم اضغط «ترك اللعب للبوتات»."
+      "yourNightBusyServer": "خادمك «{{name}}» يعمل. أوقفه، ثم اضغط «ترك اللعب للبوتات».",
+      "mapHasNoPlan": "ليس في هذه الخريطة خطة {{side}} باسم «{{name}}». احفظها في «التكتيكات» أولًا.",
+      "pickLeastOneStock": "اختر سلاحًا واحدًا على الأقل من أسلحة اللعبة الأصلية ليُختبَر السلاح في مواجهته.",
+      "pickOneGamesCustom": "اختر أحد الأسلحة المخصصة في هذه اللعبة لاختباره."
     },
     "hints": {
       "couldntMakeTheMapsFolder": "تعذّر إنشاء مجلد الخرائط ({{reason}}).",
@@ -3328,7 +3373,16 @@
       "saved": "تم الحفظ باسم {{file}}.",
       "thatFileHasNoKinds": "ذلك الملف لا يحتوي على أنواع من الناس (قسم [archetypes]). هل هو people.ini؟",
       "theresNoEarlierPeopleIni": "لا يوجد people.ini سابق محفوظ.",
-      "thisServerIsOnAnother": "هذا الخادم على كمبيوتر آخر: عدّل شخصيات بوتاته هناك."
+      "thisServerIsOnAnother": "هذا الخادم على كمبيوتر آخر: عدّل شخصيات بوتاته هناك.",
+      "botsDontType": "البوتات لا تكتب بـ «{{lang}}».",
+      "notSaved": "لم يُحفظ: {{text}}",
+      "notSavedIsntHobby": "لم يُحفظ: «{{id}}» ليس معرّف هواية.",
+      "notSavedWhatBots": "لم يُحفظ: ما تسمّي به البوتات {{name}} بلغة {{lang}} («{{word}}»): {{text}}.",
+      "played": {
+        "theresRoomNamedBots": "يوجد مكان لـ {{max}} من البوتات المسمّاة وقد امتلأ: أخرج واحدًا أولًا."
+      },
+      "thatsOverMbNot": "هذا أكبر من 1 MB: ليس ملف تعريف بوت.",
+      "theresRoomNamedBots": "يوجد مكان لـ {{max}} من البوتات المسمّاة وقد امتلأ: أدخل عددًا أقل، أو أخرج بعضها أولًا."
     },
     "playercfg": {
       "couldntKeepCopyOld": "تعذّر الاحتفاظ بنسخة من {{file}} القديم: {{reason}}",
@@ -3711,7 +3765,150 @@
         "cantRename": "تعذّر إعطاء {{path}} اسمًا خاصًا به ({{reason}})."
       },
       "shownBytes": "هذا أطول مما تقبله اللعبة. المساحة المتاحة: {{max}} من الأحرف اللاتينية البسيطة (A إلى Z)، أو نحو {{half}} بأحرف ذات علامات أو بالسيريلية أو اليونانية، أو {{third}} بالصينية أو اليابانية أو الكورية.",
-      "shownUndrawn": "لا تستطيع اللعبة رسم بعض هذه الأحرف: سيرى اللاعبون مربعات، أو الأحرف بترتيب خاطئ. تعمل الأحرف الإنجليزية وذات العلامات واليونانية والسيريلية والصينية واليابانية والكورية."
+      "shownUndrawn": "لا تستطيع اللعبة رسم بعض هذه الأحرف: سيرى اللاعبون مربعات، أو الأحرف بترتيب خاطئ. تعمل الأحرف الإنجليزية وذات العلامات واليونانية والسيريلية والصينية واليابانية والكورية.",
+      "couldntRemove": "تعذّرت إزالة {{path}}: {{reason}}",
+      "fileTooBigSettings": "هذا الملف أكبر من أن يكون ملف إعدادات."
+    },
+    "botTest": {
+      "addSpawnPointsFirst": "أضف نقاط ظهور أولًا: تحتاج البوتات إلى مكان تبدأ منه (نقطة ظهور للإرهابيين، info_player_deathmatch، ونقطة ظهور لـ CT، info_player_start).",
+      "botsArentTryingMap": "البوتات لا تجرّب الخريطة الآن.",
+      "compileDidntFinish": "لم يكتمل التجميع.",
+      "compilerWasStartedSomething": "شيء آخر هو من شغّل المجمّع.",
+      "couldntKeepResult": "تعذّر الاحتفاظ بالنتيجة ({{reason}}).",
+      "isntGameModesId": "هذا ليس معرّف وضع لعب (أحرف وأرقام و_ و-، 32 على الأكثر).",
+      "lonerStrikeHitInternal": "واجه Loner-Strike خطأ داخليًا أثناء تجربة البوتات للخريطة. حاول مجددًا، وانسخ بيانات التشخيص من «الإعدادات» إن تكرر ذلك.",
+      "mapCantKeepResult": "تلك الخريطة لا يمكنها الاحتفاظ بنتيجة.",
+      "mapSimulatorWasStarted": "شيء آخر هو من شغّل محاكي الخرائط.",
+      "setupStartedSomethingElse": "شغّل الإعداد شيئًا آخر بينما كانت البوتات تتعلم الخريطة.",
+      "simulationMadeNoReport": "لم تُخرج المحاكاة أي تقرير.",
+      "simulationsReportCouldntRead": "تعذّرت قراءة تقرير المحاكاة.",
+      "teachingBotsDidntStart": "لم يبدأ تعليم البوتات.",
+      "tookTooLongWas": "استغرق وقتًا طويلًا جدًا، فأُوقف.",
+      "tryingMapBotsCompiles": "تجربة الخريطة مع البوتات تجمّعها أولًا، والتجميع يحتاج إلى SDHLT، وهو مجمّع خرائط GoldSrc مجاني. نزّله من لوحة «التجميع» أولًا."
+    },
+    "botchat": {
+      "botsDontType": "البوتات لا تكتب بـ «{{lang}}».",
+      "couldntPutBack": "تعذّرت إعادة {{file}}: {{reason}}",
+      "serverAnotherComputerEdit": "هذا الخادم على كمبيوتر آخر: عدّل دردشة البوتات الخاصة به هناك.",
+      "theresNoEarlierCopy": "لا توجد نسخة سابقة محفوظة من جملك بلغة {{lang}}."
+    },
+    "drillShare": {
+      "downloadHasNoDrill": "لا يوجد تمرين في التنزيل.",
+      "downloadsDrillDoesntCheck": "التمرين الذي في التنزيل لم يجتز الفحص ({{reason}})، لذا لم يُضف.",
+      "downloadsFileIsntLoner": "ملف التنزيل ليس تمرينًا من Loner-Strike، لذا لم يُضف.",
+      "drillDownloadIsntOne": "التمرين الذي في التنزيل ليس الذي تذكره صفحته في المجتمع (خريطة أو نوع آخر)، لذا لم يُضف.",
+      "drillFileHasSomething": "ملف التمرين فيه شيء لا يكون في التمارين ({{part}}«{{key}}»)، لذا لم يُضف.",
+      "drillFileTooBig": "ملف التمرين أكبر من أن يكون تمرينًا، لذا لم يُضف.",
+      "drillHasMoreThan": "التمرين فيه أكثر من {{max}} موقعًا، لذا لم يُضف.",
+      "drillTooBigShare": "التمرين أكبر من أن تتم مشاركته.",
+      "drillsDownloadHasFile": "تنزيل التمرين فيه ملف لا يكون في التمارين («{{name}}»)، لذا لم يُضف."
+    },
+    "modelists": {
+      "couldntRead": "تعذّرت قراءة {{path}}."
+    },
+    "playerSkins": {
+      "clanTagModelIsnt": "تاغ الكلان أو الموديل هذا غير صالح للاستخدام.",
+      "couldntFindPlaceModel": "تعذّر العثور على ذلك الموضع على الموديل.",
+      "couldntSaveSkin": "تعذّر حفظ السكن.",
+      "couldntWrite": "تعذّرت كتابة {{path}}: {{reason}}",
+      "isntStockPlayerModel": "هذا ليس موديل لاعب من موديلات اللعبة الأصلية.",
+      "isntWeaponPlayerModel": "هذا ليس سلاحًا أو موديل لاعب يعرفه استوديو السكنات.",
+      "logoDidntLandModel": "لم يُطبَّق الشعار على الموديل.",
+      "logoEmpty": "هذا الشعار فارغ.",
+      "logoIsntReadablePng": "هذا الشعار ليس ملف PNG قابلًا للقراءة.",
+      "noneThosePlacesModel": "لا يوجد أي من تلك المواضع على ذلك الموديل.",
+      "playerModelIsntYour": "موديل اللاعب هذا غير موجود في لعبتك.",
+      "skinIsntPlayerSkin": "هذا السكن ليس سكن لاعب.",
+      "skinsModelIsntYour": "موديل هذا السكن غير موجود في لعبتك.",
+      "stickersDontGoHands": "الملصقات لا توضع على اليدين.",
+      "vipsSkinCantWorn": "لا يمكن لفريق أن يرتدي سكن VIP.",
+      "weaponIsntYourGame": "هذا السلاح غير موجود في لعبتك."
+    },
+    "skinParts": {
+      "amount": "المقدار من 0 إلى 100.",
+      "hueTurnDegrees": "تدوير درجة اللون من -360 إلى 360 درجة.",
+      "isntColorRrggbb": "هذا ليس لونًا (#rrggbb).",
+      "isntSomethingSkinStudio": "هذا ليس شيئًا يستطيع استوديو السكنات صنع سكن له.",
+      "isntYourGame": "هذا غير موجود في لعبتك.",
+      "nameNewSkin": "سمِّ السكن الجديد.",
+      "recolorModeTintHue": "طريقة إعادة التلوين هي tint أو hue أو color.",
+      "sayColorRrggbb": "حدّد اللون (#rrggbb).",
+      "sayHowFarTurn": "حدّد مقدار تدوير درجة اللون (-180 إلى 180 درجة).",
+      "sayWeaponAkDeagle": "حدّد السلاح (ak47 أو deagle أو player:gign أو hands...) أو معرّف السكن.",
+      "sayWhichPartId": "حدّد الجزء (معرّفه أو اسمه: grip أو barrel أو slide...).",
+      "skinDamaged": "هذا السكن تالف.",
+      "skinNot": "هذا السكن لـ {{skin}}، وليس لـ {{weapon}}."
+    },
+    "skinTrim": {
+      "couldntSaveSkin": "تعذّر حفظ السكن.",
+      "isntColor": "هذا ليس لونًا.",
+      "noneWeaponsModelsYour": "لا يحتوي أي من موديلات ذلك السلاح في لعبتك على الزخرفة التي يعرفها Loner-Strike.",
+      "weaponHasNoTrim": "ذلك السلاح ليس فيه زخرفة لإعادة تلوينها.",
+      "weaponIsntYourGame": "هذا السلاح غير موجود في لعبتك."
+    },
+    "skins": {
+      "addYourGamebananaProfile": "أضف رابط ملفك الشخصي على GameBanana: يعرض المجتمع ما تشاركه تحت حسابك على GameBanana.",
+      "changedDidntReadBack": "تعذّرت إعادة قراءة {{path}} بعد تغييره: {{reason}}",
+      "couldntFindPlaceModel": "تعذّر العثور على ذلك الموضع على هذا الموديل.",
+      "couldntSaveSkin": "تعذّر حفظ السكن: {{reason}}",
+      "downloadHasNoSkin": "لا يوجد سكن في التنزيل.",
+      "giveYourSkinName": "أعطِ السكن اسمًا.",
+      "handsGoServerInside": "اليدان تذهبان إلى الخادم داخل موديل العرض لكل سلاح: أرسل سكن سلاح.",
+      "handsSkinCanOnly": "سكن اليدين يمكنه تغيير خامات اليدين فقط.",
+      "isntLonerStrikeSkin": "هذا ليس ملف سكن من Loner-Strike (أو أنه من إصدار أحدث).",
+      "isntSavedSkin": "هذا ليس سكنًا محفوظًا.",
+      "isntWeaponModel": "هذا ليس موديل سلاح.",
+      "lonerStrikeHitInternal": "واجه Loner-Strike خطأ داخليًا في «سكنات الأسلحة». حاول مجددًا.",
+      "modelCanHaveMost": "يمكن أن يحمل الموديل {{max}} ملصقًا على الأكثر.",
+      "modelIsntGameFolder": "هذا الموديل غير موجود في مجلد اللعبة.",
+      "modelKeepsTexturesAnother": "هذا الموديل يحفظ خاماته في ملف آخر.",
+      "nobodyPlaysServerCondition": "لا أحد يلعب بالفئة {{name}} على ذلك الخادم: إنها فئة من Condition Zero، والخادم يشغّل Counter-Strike 1.6.",
+      "noneYourGamesView": "لا يحتوي أي من موديلات العرض في لعبتك على خامات اليدين تلك.",
+      "nothingSkinFitsYour": "لا شيء من ذلك السكن يناسب موديلات لعبتك. {{details}}",
+      "pictureEmpty": "هذه الصورة فارغة.",
+      "pictureIsntReadable": "تعذّرت قراءة هذه الصورة.",
+      "pictureIsntReadablePng": "هذه الصورة ليست ملف PNG قابلًا للقراءة (1024×1024 على الأكثر).",
+      "pictureIsntReadablePngPlain": "هذه الصورة ليست ملف PNG قابلًا للقراءة.",
+      "pictureTexture": "الصورة {{width}}×{{height}}، والخامة {{w}}×{{h}}.",
+      "pictureTooBig": "هذه الصورة كبيرة جدًا.",
+      "skinDoesntChangeAny": "هذا السكن لا يغيّر أي خامة.",
+      "skinDownloadAnotherWeapon": "السكن الذي في التنزيل لسلاح غير الذي تذكره صفحته في المجتمع، لذا لم يُضف.",
+      "skinFileDamaged": "ملف السكن هذا تالف.",
+      "skinHasModelUnknown": "في هذا السكن موديل في مكان غير معروف.",
+      "skinHasNoModels": "هذا السكن ليس فيه موديلات.",
+      "skinHasTextureImpossible": "في هذا السكن خامة بحجم مستحيل.",
+      "skinHasTextureWithout": "في هذا السكن خامة بلا صورتها.",
+      "skinHasTooMany": "في هذا السكن خامات كثيرة جدًا.",
+      "skinIsnt": "هذا السكن غير مفعّل.",
+      "skinNamesFileIsnt": "هذا السكن يذكر ملفًا ليس موديل سلاح.",
+      "skinTooBigShare": "السكن أكبر من أن تتم مشاركته.",
+      "skinWeaponLonerStrike": "هذا السكن لسلاح لا يعرفه Loner-Strike.",
+      "skinsDownloadHasFile": "تنزيل السكن فيه ملف لا يكون في السكنات («{{name}}»)، لذا لم يُضف.",
+      "skinsWeaponIsntYour": "سلاح هذا السكن غير موجود في لعبتك (ربما سلاح من استوديو الأسلحة أُزيل؟).",
+      "stickersLandMoreTexture": "الملصقات تقع على مساحة من الخامة أكبر مما يدمجه استوديو السكنات دفعة واحدة (خامات هذا الموديل كبيرة على غير العادة).",
+      "vipsModelCantGo": "لا يمكن أن يذهب موديل VIP إلى خادم وحده.",
+      "weaponStudioWeaponsSkin": "سكن سلاح من استوديو الأسلحة يذهب إلى الخادم مع السلاح نفسه («إرسال أسلحتي» في استوديو الأسلحة)."
+    },
+    "standalone": {
+      "couldntCopyAmxx": "تعذّر نسخ {{plugin}}.amxx ({{reason}}).",
+      "couldntMakeExportsFolder": "تعذّر إنشاء مجلد التصدير ({{reason}}).",
+      "couldntMakeExportsWork": "تعذّر إنشاء مجلد العمل الخاص بالتصدير ({{reason}}).",
+      "couldntSaveExport": "تعذّر حفظ التصدير ({{reason}})."
+    },
+    "weaponSend": {
+      "cantNamedWeaponsIni": "لا يمكن ذكر هذا الاسم في weapons.ini.",
+      "couldntSaveWeaponsIni": "تعذّر حفظ weapons.ini ({{reason}})."
+    },
+    "weaponShare": {
+      "addYourGamebananaProfile": "أضف رابط ملفك الشخصي على GameBanana: الأسلحة المشاركة تُسمّى باسم حسابك على GameBanana.",
+      "downloadHasNoWeapon": "لا يوجد سلاح في هذا التنزيل (weapons/weapons.ini).",
+      "packageCantNamedWeapons": "لا يمكن ذكر تلك الحزمة في weapons.ini.",
+      "theresNoWeaponCalled": "لا يوجد سلاح باسم {{name}} بين أسلحتك. احفظه في استوديو الأسلحة أولًا.",
+      "usesMoreThanYour": "يستخدم أكثر من {{max}} من أسلحتك الخاصة: شارك عددًا أقل في المرة الواحدة.",
+      "weaponNeedsMoreThan": "يحتاج ذلك السلاح إلى أكثر من 8 أسلحة أخرى: شارك عددًا أقل في المرة الواحدة.",
+      "weaponsArentNamedWho": "أسلحته غير مسمّاة باسم من شاركها: لم يُثبَّت.",
+      "weaponsDownloadCantRead": "تعذّرت قراءة الأسلحة في هذا التنزيل (weapons/weapons.ini).",
+      "weaponsFilesAreToo": "ملفات السلاح أكبر من أن تتم مشاركتها (64 MB على الأكثر)."
     }
   },
   "tray": {
@@ -3742,7 +3939,9 @@
     "turnOffFailed": "تعذّر إيقاف الصوت على الخادم ({{reason}}). حاول مجددًا؛ إذا استمر الفشل، راجع لوحة «الأمان والحالة» في الخادم.",
     "unknownLanguage": "الأوامر الصوتية لا تعرف تلك اللغة.",
     "voiceDidntStartTryTurning": "لم يبدأ الصوت ({{reason}}). جرّب إيقافه وتفعيله مجددًا، أو أزله وثبّته مجددًا.",
-    "voiceOnALinuxServer": "الصوت على خادم Linux يُعدّ من صفحته."
+    "voiceOnALinuxServer": "الصوت على خادم Linux يُعدّ من صفحته.",
+    "processorTooOldForVoice": "معالج هذا الكمبيوتر أقدم من أن يشغّل الأوامر الصوتية: فهي تحتاج إلى AVX2، الموجود في معالجات Intel منذ 2013 وفي AMD منذ 2015.",
+    "voiceProgramMissingApp": "برنامج الصوت مفقود من التطبيق. ربما أزاله مضاد فيروسات: اسمح بمجلد Loner-Strike فيه، ثم أعد تثبيت Loner-Strike."
   },
   "webstatus": {
     "couldntSaveTheDiscordLink": "تعذّر حفظ رابط Discord ({{reason}}).",
@@ -3765,7 +3964,11 @@
     "useHttps": "استخدم https:// مع العنوان {{host}}.",
     "useHttpsSiteOwn": "استخدم https:// مع العنوان {{host}}. لا يمكن استخدام http:// إلا لموقع على كمبيوترك (localhost).",
     "waitForTheServersSetup": "انتظر حتى ينتهي إعداد الخادم أولًا.",
-    "websiteDownloadsDiscordServers": "«الموقع والتنزيلات وDiscord» مخصص للخوادم على أجهزة Linux."
+    "websiteDownloadsDiscordServers": "«الموقع والتنزيلات وDiscord» مخصص للخوادم على أجهزة Linux.",
+    "addressAlreadyUsed": "«{{name}}» يستخدم {{host}} بالفعل. اختر عنوانًا آخر.",
+    "enterNameLikeStatus": "أدخل اسمًا مثل status.example.com.",
+    "notADiscordWebhookLink": "هذا ليس رابط webhook من Discord. في Discord، افتح إعدادات القناة (Edit Channel)، ثم Integrations، ثم Webhooks. أنشئ webhook جديدًا واضغط Copy Webhook URL.",
+    "notASiteAddress": "«{{site}}» ليس عنوان موقع. أدخل عنوانًا مثل https://example.com."
   },
   "welcome": {
     "enterWebAddressStarts": "أدخل عنوان ويب يبدأ بـ https://.",
@@ -3774,5 +3977,36 @@
     "thatWebAddressDoesntLook": "عنوان الويب هذا لا يبدو صحيحًا.",
     "unknownStyle": "نمط غير معروف.",
     "writePageFirstPick": "اكتب الصفحة أولًا، أو اختر الصفحة المدمجة."
+  },
+  "modetables": {
+    "isntLootTable": "هذا ليس جدول غنائم.",
+    "isntMode": "هذا ليس وضعًا.",
+    "lootTableNeedsItems": "يحتاج جدول الغنائم إلى عدد من العناصر من 1 إلى 64.",
+    "modeHasNoLoot": "ذلك الوضع ليس فيه جداول غنائم.",
+    "tableIsntOneModes": "هذا الجدول ليس من جداول هذا الوضع."
+  },
+  "share": {
+    "card": {
+      "cardCouldntDrawn": "تعذّر رسم البطاقة ({{reason}}).",
+      "cardCouldntSavedPicture": "تعذّر حفظ البطاقة كصورة ({{reason}}).",
+      "cardsSizeOutRange": "حجم البطاقة خارج النطاق المسموح.",
+      "isntPicture": "هذه ليست صورة.",
+      "pictureTooBig": "هذه الصورة كبيرة جدًا.",
+      "picturesCardArePng": "الصور على البطاقة تكون PNG أو JPEG.",
+      "picturesNameLettersDigits": "اسم الصورة أحرف وأرقام و_ فقط.",
+      "picturesSizeOutRange": "حجم تلك الصورة خارج النطاق المسموح.",
+      "theresNoCardCalled": "لا توجد بطاقة باسم «{{name}}».",
+      "thosePicturesAreToo": "تلك الصور كبيرة جدًا مجتمعة."
+    },
+    "native": {
+      "couldntCopyPictureSave": "تعذّر نسخ الصورة ({{reason}}). احفظها بدلًا من ذلك.",
+      "couldntHandPictureWindows": "تعذّر تمرير الصورة إلى Windows ({{reason}}).",
+      "couldntReachClipboardSave": "تعذّر الوصول إلى الحافظة ({{reason}}). احفظ الصورة بدلًا من ذلك.",
+      "lonerStrikeWindowIsnt": "نافذة Loner-Strike غير مفتوحة.",
+      "shareSheetDidntOpen": "لم تُفتح لوحة المشاركة.",
+      "shareWindowDidntOpen": "لم تُفتح نافذة المشاركة ({{reason}}).",
+      "shareWindowDidntOpenPlain": "لم تُفتح نافذة المشاركة.",
+      "systemHasNoShare": "هذا النظام ليس فيه لوحة مشاركة. احفظ الصورة أو انسخها بدلًا من ذلك."
+    }
   }
 }

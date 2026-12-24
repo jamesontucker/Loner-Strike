@@ -205,7 +205,9 @@
     "linuxPackUnpack": "ボイスパックを展開できませんでした。",
     "linuxServiceStays": "サービスを削除できませんでした。",
     "linuxSetUpFailed": "サーバーにボットボイスをセットアップできませんでした（{{reason}}）。もう一度試してください。",
-    "modelStillStopping": "音声モデルのダウンロードをまだ停止中です。1分ほどしてからもう一度試してください。"
+    "modelStillStopping": "音声モデルのダウンロードをまだ停止中です。1分ほどしてからもう一度試してください。",
+    "copyLonerStrikeDoesnt": "このLoner-Strikeには、Linuxサーバー用のライブのセリフ用プログラムが含まれていません。アプリを再インストールすれば直るはずです。",
+    "couldntDeleteVoiceModel": "音声モデルを削除できませんでした（{{reason}}）。"
   },
   "browser": {
     "couldntReachLonerStrike": "Loner-Strikeのサーバーリストに接続できませんでした。",
@@ -472,7 +474,11 @@
     "vacationAhead": "休暇は2日以上前に知らせる必要があります。",
     "vacationLonger": "1シーズンの休暇は{{max}}日までです（残り{{left}}日）。",
     "wantsAwp": "{{name}}はAWPerとしてしか加入しませんが、AWPerはもういます。",
-    "whoSitsOut": "この夜を休む人を選んでください。"
+    "whoSitsOut": "この夜を休む人を選んでください。",
+    "statsExport": {
+      "couldntFindFreeFolder": "そこで空いているフォルダー名が見つかりませんでした。",
+      "couldntSaveAboutFile": "説明ファイルを保存できませんでした：{{reason}}"
+    }
   },
   "chatwords": {
     "couldntSave": "チャットコマンドを保存できませんでした（{{reason}}）。",
@@ -686,7 +692,9 @@
     "serverIsntMore": "そのサーバーはもうありません。",
     "thatDidntFinish": "完了しませんでした。",
     "theCheckDidntFinish": "確認が完了しませんでした。",
-    "thisServerRunsAHam": "このサーバーはLoner-Strikeの修正版ではないHam Sandwichモジュールを使っています。公式モジュールはマップ変更時に解放済みのメモリを使うため、サーバーがクラッシュします。"
+    "thisServerRunsAHam": "このサーバーはLoner-Strikeの修正版ではないHam Sandwichモジュールを使っています。公式モジュールはマップ変更時に解放済みのメモリを使うため、サーバーがクラッシュします。",
+    "linkDiscordStatusChannelFirst": "先にサーバーのDiscordステータスチャンネルを連携してから（「ウェブサイト、ダウンロード＆Discord」）、これをオンにしてください。",
+    "pasteDiscordWebhookFirst": "先にDiscordチャンネルのWebhookリンクを貼り付けてから、これをオンにしてください。"
   },
   "creatures": {
     "check": {
@@ -1232,7 +1240,8 @@
     "stoppedBotsLearnedMaps_other": "停止しました。ボットは{{count}}個中{{learned}}個のマップを学習しました。",
     "theHiddenServerDidntStart": "非表示サーバーが起動しませんでした（{{reason}}）。",
     "theHiddenServersStartFile": "非表示サーバーの起動ファイルを書き込めませんでした（{{reason}}）。",
-    "valvesServerForCameWithout": "{{game}}用のValveのサーバーにはボットが入っておらず、自分のゲームにも貸せるボットがありません。「MOD」を開いて「修復」をクリックしてから、もう一度試してください。"
+    "valvesServerForCameWithout": "{{game}}用のValveのサーバーにはボットが入っておらず、自分のゲームにも貸せるボットがありません。「MOD」を開いて「修復」をクリックしてから、もう一度試してください。",
+    "lonerStrikeIsntSet": "このゲームにはLoner-Strikeがセットアップされていません"
   },
   "notify": {
     "badKind": "Careerの通知の種類ではありません。",
@@ -1487,7 +1496,9 @@
     "serverIsntSetUp": "そのサーバーはセットアップされていません。",
     "serversConsolePasswordIsnt": "サーバーのコンソールパスワードがまだありません。一度サーバーを起動してください。",
     "sharedControlServerMade": "サーバー上の共同管理が使えない招待を作成しました。もう一度試してください。",
-    "startServerFirstList": "先にサーバーを起動してください。リストサービスはサーバーに問い合わせて所有を確認します。"
+    "startServerFirstList": "先にサーバーを起動してください。リストサービスはサーバーに問い合わせて所有を確認します。",
+    "claimEnded": "このサーバーの所有登録は終了しました（登録が解除されたか、改めて登録されました）。コミュニティのロールを使うには、もう一度所有を登録してください。",
+    "listServiceSaidNo": "リストサービスに拒否されました（ステータス {{status}}）。"
   },
   "safety": {
     "couldntKeepCopy": "コピーを保存できませんでした（{{reason}}）。",
@@ -1706,7 +1717,8 @@
     "setupAlreadyWorkingSomething": "セットアップはすでに別の処理中です。完了を待ってください。",
     "verifyPutsBack_other": "Steamの「ゲームファイルの整合性を確認」で、{{game}}自体のファイル{{count}}個が元に戻されます。",
     "botFilesBack": "{{game}} は再びLoner-Strikeのボットファイルを使います。以前のファイルはバックアップ済みで、Loner-Strikeを削除すると元に戻ります。",
-    "botFilesNotSetUp": "このゲームにはまだLoner-Strikeがセットアップされていません。"
+    "botFilesNotSetUp": "このゲームにはまだLoner-Strikeがセットアップされていません。",
+    "couldntReadLonerStrikes": "Loner-Strikeのプラグイン用インクルードファイルを読み込めませんでした（{{reason}}）。"
   },
   "setupApi": {
     "couldntLookForTheGame": "ゲームを探せませんでした。",
@@ -1723,7 +1735,20 @@
   },
   "sharing": {
     "setUpPlayitGg": "先にplayit.ggをセットアップしてください。",
-    "theSetupLinkExpiredStart": "セットアップ用リンクの期限が切れました。最初からやり直してください。"
+    "theSetupLinkExpiredStart": "セットアップ用リンクの期限が切れました。最初からやり直してください。",
+    "couldntReachPlayit": "playit.ggに接続できませんでした。インターネット接続を確認してください。",
+    "playitAgentNotFound": "playit.ggはこのコンピューターをもう認識していません。接続を解除して、もう一度セットアップしてください。",
+    "playitAgentTooOld": "playit.ggによると、このplayitは古すぎます。Loner-Strikeをアップデートすると更新されます。",
+    "playitCodeExpired": "セットアップ用リンクの期限が切れました。最初からやり直してください。",
+    "playitComputerOff": "このコンピューターはplayit.gg上でオフになっています。playit.ggでオンに戻してください。",
+    "playitPickingAddress": "playit.ggがまだアドレスを選んでいます。1分ほどかかることがあります。",
+    "playitSaid": "playit.ggからの応答：{{reason}}",
+    "playitSaysRestart": "playit.ggからの応答：{{reason}}。共有を停止して、もう一度開始してください。",
+    "playitTooManyComputers": "playit.ggのアカウントに接続しているコンピューターが多すぎます。playit.ggで古いものを削除してください。",
+    "playitTunnelOff": "このゲームの共有はplayit.gg上でオフになっています。playit.ggでオンに戻してください。",
+    "playitUserRejected": "playit.ggでセットアップがキャンセルされました。",
+    "playitVerifyEmail": "playit.ggでメールアドレスを確認してから（受信トレイを見てください）、もう一度「共有を開始」を押してください。",
+    "playitWantsPremium": "これにはplayit.ggの有料Premiumアカウントが必要です。代わりに「ダイレクト」か仮想LANを使ってください。"
   },
   "smartchat": {
     "anotherDownloadIsStillGoing": "別のダウンロードがまだ進行中です。完了してからもう一度試してください。",
@@ -1769,7 +1794,8 @@
     },
     "smarterChatDoesntRun": "AI会話はこの種類のコンピューターではまだ動きません。",
     "tooSlowSoAWritten": "遅すぎたため、用意されたセリフが使われます。",
-    "typeSomethingFirst": "先に何か入力してください。"
+    "typeSomethingFirst": "先に何か入力してください。",
+    "notInTheLinuxAppYet": "AI会話はまだLinux版アプリにはありません：モデルを動かすプログラムのLinux版が、今のところここにはありません。"
   },
   "sounds": {
     "alreadyTrackName": "そこにはすでに同じ名前の曲があります。",
@@ -2348,7 +2374,9 @@
       "noRoom": "ゲームのドライブにクリップの画像を置く空きがありません（一時的に約{{gb}} GBの空きが必要です）。",
       "nothingRecorded": "クリップを録画しないままゲームが終了しました。一度デモを再生して正しく再生できるか確認してから、もう一度お試しください。",
       "oneAtATime": "すでにクリップを作成中です。終わるまで待つか、停止してください。",
-      "tookTooLong": "ゲームのデモ再生に時間がかかりすぎたため、ゲームを閉じました。"
+      "tookTooLong": "ゲームのデモ再生に時間がかかりすぎたため、ゲームを閉じました。",
+      "demoDamagedClipCant": "このデモは壊れているため、クリップを作れません。",
+      "lonerStrikeHitInternal": "クリップの作成中に、Loner-Strikeで内部エラーが起きました。"
     },
     "community": {
       "atMostScreenshots": "スクリーンショットは最大{{max}}枚です。",
@@ -2411,7 +2439,17 @@
       "theGraphHasProblemsFix": "グラフに問題があります。先にゲームモードスタジオで修正してください。",
       "thePackageHasTheSame": "パッケージに同じファイルが複数入っています（{{clashed}}）。作者にパッケージを作り直してもらってください。",
       "thePackageWouldBeOver": "パッケージが1 GBを超えてしまいます。",
-      "thisMapWasSharedWithout": "このマップは編集用ソースなしで共有されたため、リミックスできません。"
+      "thisMapWasSharedWithout": "このマップは編集用ソースなしで共有されたため、リミックスできません。",
+      "couldntGetClassAsks": "コミュニティからクラス{{name}}を取得できませんでした。先に確認があります：{{question}} インストールするには、コミュニティで{{item}}を開いてください。",
+      "couldntGetClassCommunity": "コミュニティからクラス{{name}}を取得できませんでした（{{reason}}）。",
+      "couldntGetClassPlain": "コミュニティからクラス{{name}}を取得できませんでした。",
+      "couldntGetCreatureAsks": "コミュニティからクリーチャー{{name}}を取得できませんでした。先に確認があります：{{question}} インストールするには、コミュニティで{{item}}を開いてください。",
+      "couldntGetCreatureCommunity": "コミュニティからクリーチャー{{name}}を取得できませんでした（{{reason}}）。",
+      "couldntGetCreaturePlain": "コミュニティからクリーチャー{{name}}を取得できませんでした。",
+      "couldntGetWeaponAsks": "コミュニティから武器{{name}}を取得できませんでした。先に確認があります：{{question}} インストールするには、コミュニティで{{item}}を開いてください。",
+      "couldntGetWeaponCommunity": "コミュニティから武器{{name}}を取得できませんでした（{{reason}}）。",
+      "couldntGetWeaponPlain": "コミュニティから武器{{name}}を取得できませんでした。",
+      "customWeaponsNeedEach": "カスタム武器同士がループ状に互いを必要としているため、インストールしませんでした。"
     },
     "communitylib": {
       "couldntCopyToTheServer": "{{name}}をサーバーにコピーできませんでした（{{reason}}）。",
@@ -2445,7 +2483,11 @@
       "theresNoEarlierVersion": "以前のバージョンは保存されていません。",
       "theresNoGameModeStudio": "ゲームモードスタジオのグラフが入っていません。",
       "theresNoNewerVersion": "新しいバージョンは掲載されていません。",
-      "thisServerHasNoGame": "このサーバーにはまだゲームモードメニューがありません。先にセットアップしてください（「MOD」）。"
+      "thisServerHasNoGame": "このサーバーにはまだゲームモードメニューがありません。先にセットアップしてください（「MOD」）。",
+      "newVersionDropsUsedMany": "新しいバージョンには{{names}}が含まれなくなりましたが、{{users}}がまだ使っています。今あるものはそのまま残っています。",
+      "newVersionDropsUsedOne": "新しいバージョンには{{names}}が含まれなくなりましたが、{{users}}がまだ使っています。今あるものはそのまま残っています。",
+      "notRemovedStillSpawnMany": "削除していません：{{names}}がまだこのクリーチャーを出現させています。先にそれらを削除するか変更してください。",
+      "notRemovedStillSpawnsOne": "削除していません：{{names}}がまだこのクリーチャーを出現させています。先にそれを削除するか変更してください。"
     },
     "compile": {
       "addCordonBoxFirst": "先にコードンボックスを追加してください。",
@@ -2925,7 +2967,10 @@
       "theMapCouldntBeCopied": "マップをコピーできませんでした（{{reason}}）。",
       "theresNoSimulationRunning": "動いているシミュレーションはありません。",
       "yourNightBusyGame": "Counter-Strikeが開いています。閉じてから「ボットに任せる」を押してください。",
-      "yourNightBusyServer": "サーバー「{{name}}」が動いています。停止してから「ボットに任せる」を押してください。"
+      "yourNightBusyServer": "サーバー「{{name}}」が動いています。停止してから「ボットに任せる」を押してください。",
+      "mapHasNoPlan": "このマップには{{side}}側の \"{{name}}\" というプランがありません。先に「戦術」で保存してください。",
+      "pickLeastOneStock": "比べるゲームの武器を1つ以上選んでください。",
+      "pickOneGamesCustom": "テストする、このゲームのカスタム武器を1つ選んでください。"
     },
     "hints": {
       "couldntMakeTheMapsFolder": "mapsフォルダーを作成できませんでした（{{reason}}）。",
@@ -3003,7 +3048,16 @@
       "saved": "{{file}}として保存しました。",
       "thatFileHasNoKinds": "そのファイルにはプレイヤータイプ（[archetypes]セクション）がありません。people.iniですか？",
       "theresNoEarlierPeopleIni": "以前のpeople.iniは保存されていません。",
-      "thisServerIsOnAnother": "このサーバーは別のコンピューター上にあります。ボットプレイヤーはそちらで編集してください。"
+      "thisServerIsOnAnother": "このサーバーは別のコンピューター上にあります。ボットプレイヤーはそちらで編集してください。",
+      "botsDontType": "ボットは \"{{lang}}\" ではチャットを打ちません。",
+      "notSaved": "保存していません：{{text}}",
+      "notSavedIsntHobby": "保存していません：\"{{id}}\" は趣味のIDではありません。",
+      "notSavedWhatBots": "保存していません：ボットが{{lang}}で{{name}}を呼ぶときの言葉（\"{{word}}\"）：{{text}}。",
+      "played": {
+        "theresRoomNamedBots": "名前付きボットは{{max}}体までで、上限に達しています：先に1体外してください。"
+      },
+      "thatsOverMbNot": "1 MBを超えています：ボットプロフィールではありません。",
+      "theresRoomNamedBots": "名前付きボットは{{max}}体までで、上限に達しています：取り込む数を減らすか、先に何体か外してください。"
     },
     "playercfg": {
       "couldntKeepCopyOld": "以前の{{file}}のコピーを保存できませんでした：{{reason}}",
@@ -3356,7 +3410,150 @@
         "cantRename": "{{path}}に専用の名前を付けられませんでした（{{reason}}）。"
       },
       "shownBytes": "ゲームには長すぎます。入るのは英字（A～Z）なら{{max}}文字、アクセント付きやキリル文字、ギリシャ文字なら約{{half}}文字、日本語、中国語、韓国語なら{{third}}文字です。",
-      "shownUndrawn": "ゲームで描けない文字があります：プレイヤーには四角や、順番の狂った文字が見えます。英字、アクセント付きの文字、ギリシャ文字、キリル文字、日本語、中国語、韓国語は使えます。"
+      "shownUndrawn": "ゲームで描けない文字があります：プレイヤーには四角や、順番の狂った文字が見えます。英字、アクセント付きの文字、ギリシャ文字、キリル文字、日本語、中国語、韓国語は使えます。",
+      "couldntRemove": "{{path}}を削除できませんでした：{{reason}}",
+      "fileTooBigSettings": "そのファイルは設定ファイルにしては大きすぎます。"
+    },
+    "botTest": {
+      "addSpawnPointsFirst": "先にスポーン地点を追加してください：ボットには開始位置が必要です（テロリストのスポーン info_player_deathmatch と、CTのスポーン info_player_start）。",
+      "botsArentTryingMap": "今はボットがマップを試していません。",
+      "compileDidntFinish": "コンパイルが完了しませんでした。",
+      "compilerWasStartedSomething": "コンパイラーは別の処理によって起動されました。",
+      "couldntKeepResult": "結果を保存できませんでした（{{reason}}）。",
+      "isntGameModesId": "ゲームモードのIDではありません（英字、数字、_、- で最大32文字）。",
+      "lonerStrikeHitInternal": "ボットがマップを試している間に、Loner-Strikeで内部エラーが起きました。もう一度試して、繰り返し起きる場合は「設定」から診断情報をコピーしてください。",
+      "mapCantKeepResult": "そのマップには結果を保存できません。",
+      "mapSimulatorWasStarted": "マップシミュレーターは別の処理によって起動されました。",
+      "setupStartedSomethingElse": "ボットがマップを学習している間に、セットアップが別の処理を起動しました。",
+      "simulationMadeNoReport": "シミュレーションがレポートを出しませんでした。",
+      "simulationsReportCouldntRead": "シミュレーションのレポートを読み込めませんでした。",
+      "teachingBotsDidntStart": "ボットへのマップ学習が始まりませんでした。",
+      "tookTooLongWas": "時間がかかりすぎたため、停止しました。",
+      "tryingMapBotsCompiles": "ボットでマップを試すには先にコンパイルが必要で、コンパイルには無料のGoldSrcマップコンパイラーSDHLTが必要です。先に「コンパイル」パネルでダウンロードしてください。"
+    },
+    "botchat": {
+      "botsDontType": "ボットは \"{{lang}}\" ではチャットを打ちません。",
+      "couldntPutBack": "{{file}}を元に戻せませんでした：{{reason}}",
+      "serverAnotherComputerEdit": "このサーバーは別のコンピューターにあります：ボットチャットはそちらで編集してください。",
+      "theresNoEarlierCopy": "{{lang}}のセリフの以前のコピーは残っていません。"
+    },
+    "drillShare": {
+      "downloadHasNoDrill": "ダウンロードに練習メニューが入っていません。",
+      "downloadsDrillDoesntCheck": "ダウンロードした練習メニューが検証を通らなかったため（{{reason}}）、追加しませんでした。",
+      "downloadsFileIsntLoner": "ダウンロードしたファイルがLoner-Strikeの練習メニューではないため、追加しませんでした。",
+      "drillDownloadIsntOne": "ダウンロード内の練習メニューがコミュニティのページの内容と違う（別のマップか種類）ため、追加しませんでした。",
+      "drillFileHasSomething": "練習メニューのファイルに練習メニューにはないもの（{{part}}\"{{key}}\"）が含まれているため、追加しませんでした。",
+      "drillFileTooBig": "練習メニューのファイルとしては大きすぎるため、追加しませんでした。",
+      "drillHasMoreThan": "練習メニューのポジションが{{max}}個を超えているため、追加しませんでした。",
+      "drillTooBigShare": "練習メニューが大きすぎて共有できません。",
+      "drillsDownloadHasFile": "練習メニューのダウンロードに練習メニューにはないファイル（\"{{name}}\"）が含まれているため、追加しませんでした。"
+    },
+    "modelists": {
+      "couldntRead": "{{path}}を読み込めませんでした。"
+    },
+    "playerSkins": {
+      "clanTagModelIsnt": "そのクランタグかモデルは使えません。",
+      "couldntFindPlaceModel": "モデル上にその場所が見つかりませんでした。",
+      "couldntSaveSkin": "スキンを保存できませんでした。",
+      "couldntWrite": "{{path}}に書き込めませんでした：{{reason}}",
+      "isntStockPlayerModel": "標準のプレイヤーモデルではありません。",
+      "isntWeaponPlayerModel": "スキンスタジオが知っている武器やプレイヤーモデルではありません。",
+      "logoDidntLandModel": "ロゴがモデルに乗りませんでした。",
+      "logoEmpty": "そのロゴは空です。",
+      "logoIsntReadablePng": "そのロゴは読み込めるPNGではありません。",
+      "noneThosePlacesModel": "それらの場所はどれもそのモデルにありません。",
+      "playerModelIsntYour": "そのプレイヤーモデルはゲームに入っていません。",
+      "skinIsntPlayerSkin": "そのスキンはプレイヤースキンではありません。",
+      "skinsModelIsntYour": "そのスキンのモデルはゲームに入っていません。",
+      "stickersDontGoHands": "ステッカーは手には貼れません。",
+      "vipsSkinCantWorn": "VIPのスキンはチームでは着られません。",
+      "weaponIsntYourGame": "その武器はゲームに入っていません。"
+    },
+    "skinParts": {
+      "amount": "量は0～100です。",
+      "hueTurnDegrees": "色相の回転は-360～360度です。",
+      "isntColorRrggbb": "色ではありません（#rrggbb）。",
+      "isntSomethingSkinStudio": "スキンスタジオでスキンを作れるものではありません。",
+      "isntYourGame": "それはゲームに入っていません。",
+      "nameNewSkin": "新しいスキンに名前を付けてください。",
+      "recolorModeTintHue": "色変更モードは tint、hue、color のいずれかです。",
+      "sayColorRrggbb": "色を指定してください（#rrggbb）。",
+      "sayHowFarTurn": "色相をどれだけ回すか指定してください（-180～180度）。",
+      "sayWeaponAkDeagle": "武器（ak47、deagle、player:gign、hands...）か、スキンのIDを指定してください。",
+      "sayWhichPartId": "パーツを指定してください（IDか名前：grip、barrel、slide...）。",
+      "skinDamaged": "そのスキンは壊れています。",
+      "skinNot": "そのスキンは{{weapon}}用ではなく、{{skin}}用です。"
+    },
+    "skinTrim": {
+      "couldntSaveSkin": "スキンを保存できませんでした。",
+      "isntColor": "色ではありません。",
+      "noneWeaponsModelsYour": "ゲームに入っているその武器のモデルには、Loner-Strikeが知っているトリムがどれにもありません。",
+      "weaponHasNoTrim": "その武器には色を変えられるトリムがありません。",
+      "weaponIsntYourGame": "その武器はゲームに入っていません。"
+    },
+    "skins": {
+      "addYourGamebananaProfile": "GameBananaのプロフィールリンクを追加してください：コミュニティでは、共有したものがGameBananaアカウントの名前で表示されます。",
+      "changedDidntReadBack": "変更した{{path}}を読み戻せませんでした：{{reason}}",
+      "couldntFindPlaceModel": "このモデル上にその場所が見つかりませんでした。",
+      "couldntSaveSkin": "スキンを保存できませんでした：{{reason}}",
+      "downloadHasNoSkin": "ダウンロードにスキンが入っていません。",
+      "giveYourSkinName": "スキンに名前を付けてください。",
+      "handsGoServerInside": "手は各武器のビューモデルに入った形でサーバーに送られます：武器スキンを送ってください。",
+      "handsSkinCanOnly": "手のスキンで変えられるのは手のテクスチャだけです。",
+      "isntLonerStrikeSkin": "Loner-Strikeのスキンファイルではありません（または新しいバージョンのものです）。",
+      "isntSavedSkin": "保存されたスキンではありません。",
+      "isntWeaponModel": "武器モデルではありません。",
+      "lonerStrikeHitInternal": "武器スキンでLoner-Strikeの内部エラーが起きました。もう一度試してください。",
+      "modelCanHaveMost": "1つのモデルに貼れるステッカーは最大{{max}}枚です。",
+      "modelIsntGameFolder": "そのモデルはゲームフォルダーにありません。",
+      "modelKeepsTexturesAnother": "そのモデルはテクスチャを別のファイルに持っています。",
+      "nobodyPlaysServerCondition": "そのサーバーでは誰も{{name}}でプレイしません：Condition Zeroのクラスで、サーバーはCounter-Strike 1.6で動いています。",
+      "noneYourGamesView": "ゲームのビューモデルには、その手のテクスチャを持つものがありません。",
+      "nothingSkinFitsYour": "そのスキンには、ゲームのモデルに合うものがありません。{{details}}",
+      "pictureEmpty": "その画像は空です。",
+      "pictureIsntReadable": "その画像は読み込めません。",
+      "pictureIsntReadablePng": "その画像は読み込めるPNGではありません（最大1024×1024）。",
+      "pictureIsntReadablePngPlain": "その画像は読み込めるPNGではありません。",
+      "pictureTexture": "画像は{{width}}×{{height}}、テクスチャは{{w}}×{{h}}です。",
+      "pictureTooBig": "その画像は大きすぎます。",
+      "skinDoesntChangeAny": "そのスキンはどのテクスチャも変更しません。",
+      "skinDownloadAnotherWeapon": "ダウンロード内のスキンがコミュニティのページとは別の武器用だったため、追加しませんでした。",
+      "skinFileDamaged": "そのスキンファイルは壊れています。",
+      "skinHasModelUnknown": "そのスキンには、不明な場所にあるモデルがあります。",
+      "skinHasNoModels": "そのスキンにはモデルがありません。",
+      "skinHasTextureImpossible": "そのスキンには、ありえないサイズのテクスチャがあります。",
+      "skinHasTextureWithout": "そのスキンには、画像のないテクスチャがあります。",
+      "skinHasTooMany": "そのスキンはテクスチャが多すぎます。",
+      "skinIsnt": "そのスキンはオンになっていません。",
+      "skinNamesFileIsnt": "そのスキンは、武器モデルではないファイルを指定しています。",
+      "skinTooBigShare": "スキンが大きすぎて共有できません。",
+      "skinWeaponLonerStrike": "そのスキンは、Loner-Strikeが知らない武器用です。",
+      "skinsDownloadHasFile": "スキンのダウンロードにスキンにはないファイル（\"{{name}}\"）が含まれているため、追加しませんでした。",
+      "skinsWeaponIsntYour": "そのスキンの武器はゲームに入っていません（削除されたウェポンスタジオの武器？）。",
+      "stickersLandMoreTexture": "ステッカーが、スキンスタジオが一度に焼き込める量より多くのテクスチャにかかっています（このモデルのテクスチャは異常に大きいです）。",
+      "vipsModelCantGo": "VIPのモデルは単独ではサーバーに送れません。",
+      "weaponStudioWeaponsSkin": "ウェポンスタジオの武器のスキンは、武器と一緒にサーバーに送られます（ウェポンスタジオの「自分の武器を送る」）。"
+    },
+    "standalone": {
+      "couldntCopyAmxx": "{{plugin}}.amxxをコピーできませんでした（{{reason}}）。",
+      "couldntMakeExportsFolder": "書き出しフォルダーを作成できませんでした（{{reason}}）。",
+      "couldntMakeExportsWork": "書き出し用の作業フォルダーを作成できませんでした（{{reason}}）。",
+      "couldntSaveExport": "書き出しを保存できませんでした（{{reason}}）。"
+    },
+    "weaponSend": {
+      "cantNamedWeaponsIni": "その名前はweapons.iniでは使えません。",
+      "couldntSaveWeaponsIni": "weapons.iniを保存できませんでした（{{reason}}）。"
+    },
+    "weaponShare": {
+      "addYourGamebananaProfile": "GameBananaのプロフィールリンクを追加してください：共有した武器にはGameBananaアカウントの名前が付きます。",
+      "downloadHasNoWeapon": "このダウンロードには武器が入っていません（weapons/weapons.ini）。",
+      "packageCantNamedWeapons": "そのパッケージの名前はweapons.iniでは使えません。",
+      "theresNoWeaponCalled": "自分の武器に{{name}}という武器はありません。先にウェポンスタジオで保存してください。",
+      "usesMoreThanYour": "自分の武器を{{max}}個より多く使っています：一度に共有する数を減らしてください。",
+      "weaponNeedsMoreThan": "その武器はほかの武器を8個より多く必要とします：一度に共有する数を減らしてください。",
+      "weaponsArentNamedWho": "武器に共有した人の名前が付いていないため、インストールしませんでした。",
+      "weaponsDownloadCantRead": "このダウンロードの武器を読み込めません（weapons/weapons.ini）。",
+      "weaponsFilesAreToo": "武器のファイルが大きすぎて共有できません（最大64 MB）。"
     }
   },
   "tray": {
@@ -3387,7 +3584,9 @@
     "turnOffFailed": "サーバーのボイスをオフにできませんでした（{{reason}}）。もう一度試し、失敗が続く場合はサーバーの「セキュリティと状態」パネルを確認してください。",
     "unknownLanguage": "音声コマンドはその言語に対応していません。",
     "voiceDidntStartTryTurning": "ボイスが開始しませんでした（{{reason}}）。オフにして再びオンにするか、削除して再インストールしてください。",
-    "voiceOnALinuxServer": "Linuxサーバーのボイスは、そのサーバーのページでセットアップします。"
+    "voiceOnALinuxServer": "Linuxサーバーのボイスは、そのサーバーのページでセットアップします。",
+    "processorTooOldForVoice": "このコンピューターのプロセッサーはボイスコマンドには古すぎます：ボイスコマンドにはAVX2が必要で、Intelは2013年以降、AMDは2015年以降のプロセッサーが対応しています。",
+    "voiceProgramMissingApp": "アプリにボイス用プログラムがありません。ウイルス対策ソフトが削除した可能性があります：そのソフトでLoner-Strikeのフォルダーを許可してから、Loner-Strikeを再インストールしてください。"
   },
   "webstatus": {
     "couldntSaveTheDiscordLink": "Discordの連携を保存できませんでした（{{reason}}）。",
@@ -3410,7 +3609,11 @@
     "useHttps": "{{host}}にはhttps://を使ってください。",
     "useHttpsSiteOwn": "{{host}}にはhttps://を使ってください。http://を使えるのは自分のコンピューター上のサイト（localhost）だけです。",
     "waitForTheServersSetup": "先にサーバーのセットアップの完了を待ってください。",
-    "websiteDownloadsDiscordServers": "「ウェブサイト、ダウンロード＆Discord」はLinuxマシン上のサーバー用です。"
+    "websiteDownloadsDiscordServers": "「ウェブサイト、ダウンロード＆Discord」はLinuxマシン上のサーバー用です。",
+    "addressAlreadyUsed": "\"{{name}}\" がすでに{{host}}を使っています。別のアドレスを選んでください。",
+    "enterNameLikeStatus": "status.example.com のような名前を入力してください。",
+    "notADiscordWebhookLink": "DiscordのWebhookリンクではありません。Discordでチャンネルの設定（チャンネルの編集）を開き、連携サービス、ウェブフックの順に進みます。新しいウェブフックを作成して、「ウェブフックURLをコピー」を押してください。",
+    "notASiteAddress": "\"{{site}}\" はサイトのアドレスではありません。https://example.com のように入力してください。"
   },
   "welcome": {
     "enterWebAddressStarts": "https://で始まるWebアドレスを入力してください。",
@@ -3419,5 +3622,36 @@
     "thatWebAddressDoesntLook": "そのWebアドレスは正しくないようです。",
     "unknownStyle": "不明なスタイルです。",
     "writePageFirstPick": "先にページを書くか、組み込みのページを選んでください。"
+  },
+  "modetables": {
+    "isntLootTable": "ルートテーブルではありません。",
+    "isntMode": "モードではありません。",
+    "lootTableNeedsItems": "ルートテーブルには1～64個のアイテムが必要です。",
+    "modeHasNoLoot": "そのモードにはルートテーブルがありません。",
+    "tableIsntOneModes": "そのテーブルはこのモードのものではありません。"
+  },
+  "share": {
+    "card": {
+      "cardCouldntDrawn": "カードを描画できませんでした（{{reason}}）。",
+      "cardCouldntSavedPicture": "カードを画像として保存できませんでした（{{reason}}）。",
+      "cardsSizeOutRange": "カードのサイズが範囲外です。",
+      "isntPicture": "画像ではありません。",
+      "pictureTooBig": "その画像は大きすぎます。",
+      "picturesCardArePng": "カードに使える画像はPNGかJPEGです。",
+      "picturesNameLettersDigits": "画像の名前に使えるのは英字、数字、_ だけです。",
+      "picturesSizeOutRange": "その画像のサイズが範囲外です。",
+      "theresNoCardCalled": "\"{{name}}\" という名前のカードはありません。",
+      "thosePicturesAreToo": "それらの画像は合わせると大きすぎます。"
+    },
+    "native": {
+      "couldntCopyPictureSave": "画像をコピーできませんでした（{{reason}}）。代わりに保存してください。",
+      "couldntHandPictureWindows": "画像をWindowsに渡せませんでした（{{reason}}）。",
+      "couldntReachClipboardSave": "クリップボードにアクセスできませんでした（{{reason}}）。代わりに画像を保存してください。",
+      "lonerStrikeWindowIsnt": "Loner-Strikeのウィンドウが開いていません。",
+      "shareSheetDidntOpen": "共有シートが開きませんでした。",
+      "shareWindowDidntOpen": "共有ウィンドウが開きませんでした（{{reason}}）。",
+      "shareWindowDidntOpenPlain": "共有ウィンドウが開きませんでした。",
+      "systemHasNoShare": "このシステムには共有シートがありません。代わりに画像を保存するかコピーしてください。"
+    }
   }
 }

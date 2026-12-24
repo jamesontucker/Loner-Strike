@@ -216,7 +216,9 @@
     "linuxPackUnpack": "Äänipakettia ei voitu purkaa.",
     "linuxServiceStays": "Sen palvelua ei voitu poistaa.",
     "linuxSetUpFailed": "Bottien ääniä ei saatu käyttöön palvelimella ({{reason}}). Yritä uudelleen.",
-    "modelStillStopping": "Äänimallin latausta pysäytetään vielä. Yritä uudelleen hetken päästä."
+    "modelStillStopping": "Äänimallin latausta pysäytetään vielä. Yritä uudelleen hetken päästä.",
+    "copyLonerStrikeDoesnt": "Tästä Loner-Strike-kopiosta puuttuu Linux-palvelimien live-repliikkiohjelma. Sovelluksen uudelleenasennuksen pitäisi korjata asia.",
+    "couldntDeleteVoiceModel": "Äänimallin poisto epäonnistui ({{reason}})."
   },
   "browser": {
     "couldntReachLonerStrike": "Loner-Striken palvelinlistaan ei saatu yhteyttä.",
@@ -483,7 +485,11 @@
     "vacationAhead": "Lomasta ilmoitetaan vähintään kaksi päivää etukäteen.",
     "vacationLonger": "Kaudessa on lomaa enintään {{max}} päivää (jäljellä {{left}}), ja tämä menisi yli.",
     "wantsAwp": "{{name}} liittyy vain awppariksi, ja sinulla on jo sellainen.",
-    "whoSitsOut": "Valitse, kuka jää tämän illan sivuun."
+    "whoSitsOut": "Valitse, kuka jää tämän illan sivuun.",
+    "statsExport": {
+      "couldntFindFreeFolder": "Sieltä ei löytynyt vapaata kansion nimeä.",
+      "couldntSaveAboutFile": "Kuvaustiedoston tallennus epäonnistui: {{reason}}"
+    }
   },
   "chatwords": {
     "couldntSave": "Chat-komentojen tallennus epäonnistui ({{reason}}).",
@@ -697,7 +703,9 @@
     "serverIsntMore": "Palvelinta ei ole enää.",
     "thatDidntFinish": "Se ei valmistunut.",
     "theCheckDidntFinish": "Tarkistus ei valmistunut.",
-    "thisServerRunsAHam": "Tällä palvelimella pyörii Ham Sandwich -moduuli, joka ei ole Loner-Striken korjattu versio. Virallinen moduuli käyttää vapautettua muistia kartan vaihtuessa, ja palvelimet kaatuvat siihen."
+    "thisServerRunsAHam": "Tällä palvelimella pyörii Ham Sandwich -moduuli, joka ei ole Loner-Striken korjattu versio. Virallinen moduuli käyttää vapautettua muistia kartan vaihtuessa, ja palvelimet kaatuvat siihen.",
+    "linkDiscordStatusChannelFirst": "Yhdistä ensin palvelimen Discord-tilakanava (Verkkosivu, lataukset ja Discord) ja ota tämä sitten käyttöön.",
+    "pasteDiscordWebhookFirst": "Liitä ensin Discord-kanavan webhook-linkki ja ota tämä sitten käyttöön."
   },
   "creatures": {
     "check": {
@@ -1261,7 +1269,8 @@
     "stoppedBotsLearnedMaps_other": "Pysäytetty. Botit ehtivät opetella {{learned}}/{{count}} karttaa.",
     "theHiddenServerDidntStart": "Piilopalvelin ei käynnistynyt ({{reason}}).",
     "theHiddenServersStartFile": "Piilopalvelimen käynnistystiedostoa ei voitu kirjoittaa ({{reason}}).",
-    "valvesServerForCameWithout": "Valven palvelin pelille {{game}} tuli ilman botteja, eikä pelilläsi ole niitä lainattavaksi. Avaa ”Modit” ja napsauta ”Korjaa”, ja yritä sitten uudelleen."
+    "valvesServerForCameWithout": "Valven palvelin pelille {{game}} tuli ilman botteja, eikä pelilläsi ole niitä lainattavaksi. Avaa ”Modit” ja napsauta ”Korjaa”, ja yritä sitten uudelleen.",
+    "lonerStrikeIsntSet": "Loner-Strikea ei ole otettu käyttöön tässä pelissä"
   },
   "notify": {
     "badKind": "Tuollaista Career-ilmoitusta ei ole.",
@@ -1516,7 +1525,9 @@
     "serverIsntSetUp": "Tätä palvelinta ei ole otettu käyttöön.",
     "serversConsolePasswordIsnt": "Palvelimen konsolin salasanaa ei ole vielä. Käynnistä palvelin kerran.",
     "sharedControlServerMade": "Palvelimen jaettu hallinta teki kutsun, joka ei toimi. Yritä uudelleen.",
-    "startServerFirstList": "Käynnistä palvelin ensin: listapalvelu tarkistaa kysymällä siltä, että se on sinun."
+    "startServerFirstList": "Käynnistä palvelin ensin: listapalvelu tarkistaa kysymällä siltä, että se on sinun.",
+    "claimEnded": "Tämän palvelimen lunastus päättyi (se vapautettiin tai lunastettiin uudelleen). Lunasta se uudelleen, jotta voit käyttää yhteisörooleja.",
+    "listServiceSaidNo": "Listapalvelu kieltäytyi (tila {{status}})."
   },
   "safety": {
     "couldntKeepCopy": "Kopiota ei voitu säilyttää ({{reason}}).",
@@ -1738,7 +1749,8 @@
     "verifyPutsBack_one": "Steamin ”Varmista pelitiedostojen eheys” palauttaa {{count}} tiedoston, joka kuuluu peliin {{game}}.",
     "verifyPutsBack_other": "Steamin ”Varmista pelitiedostojen eheys” palauttaa {{count}} tiedostoa, jotka kuuluvat peliin {{game}}.",
     "botFilesBack": "{{game}} käyttää taas Loner-Striken bottitiedostoja. Muista on varmuuskopio: Loner-Striken poistaminen palauttaa ne.",
-    "botFilesNotSetUp": "Loner-Strikeä ei ole vielä otettu käyttöön tässä pelissä."
+    "botFilesNotSetUp": "Loner-Strikeä ei ole vielä otettu käyttöön tässä pelissä.",
+    "couldntReadLonerStrikes": "Loner-Striken plugin-includeja ei voitu lukea ({{reason}})."
   },
   "setupApi": {
     "couldntLookForTheGame": "Peliä ei voitu etsiä.",
@@ -1755,7 +1767,20 @@
   },
   "sharing": {
     "setUpPlayitGg": "Ota ensin playit.gg käyttöön.",
-    "theSetupLinkExpiredStart": "Käyttöönottolinkki vanheni. Aloita alusta."
+    "theSetupLinkExpiredStart": "Käyttöönottolinkki vanheni. Aloita alusta.",
+    "couldntReachPlayit": "playit.gg:hen ei saatu yhteyttä. Tarkista internetyhteytesi.",
+    "playitAgentNotFound": "playit.gg ei enää tunne tätä tietokonetta. Katkaise yhteys ja ota se uudelleen käyttöön.",
+    "playitAgentTooOld": "playit.gg:n mukaan tämä playit-kopio on liian vanha. Päivitä Loner-Strike, niin se päivittyy.",
+    "playitCodeExpired": "Käyttöönottolinkki vanheni. Aloita alusta.",
+    "playitComputerOff": "Tämä tietokone on poistettu käytöstä playit.gg:ssä. Ota se siellä taas käyttöön.",
+    "playitPickingAddress": "playit.gg valitsee vielä osoitetta. Tämä voi kestää minuutin.",
+    "playitSaid": "playit.gg sanoi: {{reason}}",
+    "playitSaysRestart": "playit.gg sanoo: {{reason}}. Lopeta jakaminen ja aloita se uudelleen.",
+    "playitTooManyComputers": "playit.gg-tililläsi on liian monta yhdistettyä tietokonetta. Poista jokin vanha playit.gg:ssä.",
+    "playitTunnelOff": "Tämän pelin jakaminen on pois päältä playit.gg:ssä. Laita se siellä takaisin päälle.",
+    "playitUserRejected": "Käyttöönotto peruttiin playit.gg:ssä.",
+    "playitVerifyEmail": "Vahvista sähköpostiosoitteesi playit.gg:ssä (katso saapuneet viestit) ja paina sitten uudelleen Aloita jakaminen.",
+    "playitWantsPremium": "playit.gg vaatii tähän maksullisen Premium-tilin. Käytä sen sijaan Suora-vaihtoehtoa tai virtuaalista LANia."
   },
   "smartchat": {
     "anotherDownloadIsStillGoing": "Toinen lataus on vielä kesken. Yritä uudelleen, kun se on valmis.",
@@ -1801,7 +1826,8 @@
     },
     "smarterChatDoesntRun": "Tekoälykeskustelu ei vielä toimi tämäntyyppisellä tietokoneella.",
     "tooSlowSoAWritten": "Liian hidas, joten käytettäisiin valmista repliikkiä.",
-    "typeSomethingFirst": "Kirjoita ensin jotain."
+    "typeSomethingFirst": "Kirjoita ensin jotain.",
+    "notInTheLinuxAppYet": "Tekoälykeskustelu ei ole vielä Linux-sovelluksessa: sen mallia ajavasta ohjelmasta ei toistaiseksi ole täällä Linux-versiota."
   },
   "sounds": {
     "alreadyTrackName": "Siellä on jo samanniminen kappale.",
@@ -2386,7 +2412,9 @@
       "noRoom": "Pelin levyllä ei ole tilaa klipin kuville (tarvitsee hetkeksi noin {{gb}} GB vapaata).",
       "nothingRecorded": "Peli sulkeutui tallentamatta klippiä. Katso demo kerran varmistaaksesi, että se toistuu, ja yritä uudelleen.",
       "oneAtATime": "Klippiä tehdään jo. Odota sitä tai pysäytä se.",
-      "tookTooLong": "Peli toisti demoa liian kauan, joten se suljettiin."
+      "tookTooLong": "Peli toisti demoa liian kauan, joten se suljettiin.",
+      "demoDamagedClipCant": "Tämä demo on vioittunut, joten siitä ei voi tehdä klippiä.",
+      "lonerStrikeHitInternal": "Loner-Strike kohtasi sisäisen virheen klippiä tehdessä."
     },
     "community": {
       "atMostScreenshots": "Enintään {{max}} kuvakaappausta.",
@@ -2450,7 +2478,17 @@
       "theGraphHasProblemsFix": "Graafissa on ongelmia. Korjaa ne ensin Pelitilastudiossa.",
       "thePackageHasTheSame": "Paketissa on sama tiedosto useammin kuin kerran ({{clashed}}). Pyydä sen tekijää paketoimaan se uudelleen.",
       "thePackageWouldBeOver": "Paketti olisi yli 1 GB.",
-      "thisMapWasSharedWithout": "Tämä kartta jaettiin ilman muokattavaa lähdettä, joten sitä ei voi remiksata."
+      "thisMapWasSharedWithout": "Tämä kartta jaettiin ilman muokattavaa lähdettä, joten sitä ei voi remiksata.",
+      "couldntGetClassAsks": "Luokkaa {{name}} ei saatu Yhteisöstä. Se kysyy ensin: {{question}} Avaa {{item}} Yhteisössä asentaaksesi sen.",
+      "couldntGetClassCommunity": "Luokkaa {{name}} ei saatu Yhteisöstä ({{reason}}).",
+      "couldntGetClassPlain": "Luokkaa {{name}} ei saatu Yhteisöstä.",
+      "couldntGetCreatureAsks": "Olentoa {{name}} ei saatu Yhteisöstä. Se kysyy ensin: {{question}} Avaa {{item}} Yhteisössä asentaaksesi sen.",
+      "couldntGetCreatureCommunity": "Olentoa {{name}} ei saatu Yhteisöstä ({{reason}}).",
+      "couldntGetCreaturePlain": "Olentoa {{name}} ei saatu Yhteisöstä.",
+      "couldntGetWeaponAsks": "Asetta {{name}} ei saatu Yhteisöstä. Se kysyy ensin: {{question}} Avaa {{item}} Yhteisössä asentaaksesi sen.",
+      "couldntGetWeaponCommunity": "Asetta {{name}} ei saatu Yhteisöstä ({{reason}}).",
+      "couldntGetWeaponPlain": "Asetta {{name}} ei saatu Yhteisöstä.",
+      "customWeaponsNeedEach": "Sen omat aseet riippuvat toisistaan kehässä, joten niitä ei asennettu."
     },
     "communitylib": {
       "couldntCopyToTheServer": "Kopiointi palvelimelle epäonnistui: {{name}} ({{reason}}).",
@@ -2484,7 +2522,11 @@
       "theresNoEarlierVersion": "Aiempaa versiota ei ole säilytetty.",
       "theresNoGameModeStudio": "Siinä ei ole Pelitilastudion graafia.",
       "theresNoNewerVersion": "Uudempaa versiota ei ole listattu.",
-      "thisServerHasNoGame": "Tällä palvelimella ei ole vielä Pelitilavalikkoa. Ota se ensin käyttöön (”Modit”)."
+      "thisServerHasNoGame": "Tällä palvelimella ei ole vielä Pelitilavalikkoa. Ota se ensin käyttöön (”Modit”).",
+      "newVersionDropsUsedMany": "Uusi versio ei enää tuo mukanaan kohteita {{names}}, joita {{users}} vielä käyttävät; sinulla on yhä se, joka sinulla oli.",
+      "newVersionDropsUsedOne": "Uusi versio ei enää tuo mukanaan kohdetta {{names}}, jota {{users}} vielä käyttää; sinulla on yhä se, joka sinulla oli.",
+      "notRemovedStillSpawnMany": "Ei poistettu: {{names}} spawnaavat yhä sen olentoja. Poista tai muuta ne ensin.",
+      "notRemovedStillSpawnsOne": "Ei poistettu: {{names}} spawnaa yhä sen olentoja. Poista tai muuta se ensin."
     },
     "compile": {
       "addCordonBoxFirst": "Lisää ensin rajauslaatikko (cordon).",
@@ -2987,7 +3029,10 @@
       "theMapCouldntBeCopied": "Karttaa ei voitu kopioida ({{reason}}).",
       "theresNoSimulationRunning": "Simulaatiota ei ole käynnissä.",
       "yourNightBusyGame": "Counter-Strike on auki. Sulje se ja paina sitten ”Anna bottien pelata”.",
-      "yourNightBusyServer": "Palvelimesi ”{{name}}” on käynnissä. Pysäytä se ja paina sitten ”Anna bottien pelata”."
+      "yourNightBusyServer": "Palvelimesi ”{{name}}” on käynnissä. Pysäytä se ja paina sitten ”Anna bottien pelata”.",
+      "mapHasNoPlan": "Tällä kartalla ei ole {{side}}-kuviota nimeltä \"{{name}}\". Tallenna se ensin Taktiikoissa.",
+      "pickLeastOneStock": "Valitse vähintään yksi vakioase, jota vastaan sitä testataan.",
+      "pickOneGamesCustom": "Valitse testattavaksi yksi tämän pelin omista aseista."
     },
     "hints": {
       "couldntMakeTheMapsFolder": "Karttakansiota ei voitu luoda ({{reason}}).",
@@ -3068,7 +3113,16 @@
       "saved": "Tallennettu nimellä {{file}}.",
       "thatFileHasNoKinds": "Tiedostossa ei ole ihmistyyppejä ([archetypes]-osiota). Onko se people.ini?",
       "theresNoEarlierPeopleIni": "Aiempaa people.ini-tiedostoa ei ole säilytetty.",
-      "thisServerIsOnAnother": "Tämä palvelin on toisella tietokoneella: muokkaa sen bottihahmoja siellä."
+      "thisServerIsOnAnother": "Tämä palvelin on toisella tietokoneella: muokkaa sen bottihahmoja siellä.",
+      "botsDontType": "Botit eivät kirjoita kielellä \"{{lang}}\".",
+      "notSaved": "Ei tallennettu: {{text}}",
+      "notSavedIsntHobby": "Ei tallennettu: \"{{id}}\" ei ole harrastuksen tunniste.",
+      "notSavedWhatBots": "Ei tallennettu: miksi botit kutsuvat kohdetta {{name}} kielellä {{lang}} (\"{{word}}\"): {{text}}.",
+      "played": {
+        "theresRoomNamedBots": "Tilaa on {{max}} nimetylle botille, ja se on täynnä: poista ensin yksi."
+      },
+      "thatsOverMbNot": "Tämä on yli 1 MB: ei bottiprofiili.",
+      "theresRoomNamedBots": "Tilaa on {{max}} nimetylle botille, ja se on täynnä: tuo vähemmän tai poista ensin joitakin."
     },
     "playercfg": {
       "couldntKeepCopyOld": "Vanhasta tiedostostasi {{file}} ei voitu säilyttää kopiota: {{reason}}",
@@ -3427,7 +3481,150 @@
         "cantRename": "Tiedostolle {{path}} ei voitu antaa omaa nimeä ({{reason}})."
       },
       "shownBytes": "Liian pitkä pelille. Siihen mahtuu {{max}} tavallista kirjainta (A–Z), noin {{half}}, jos kirjaimissa on tarkkeita (kuten ä ja ö) tai ne ovat kyrillisiä tai kreikkalaisia, tai {{third}} kiinalaista, japanilaista tai korealaista merkkiä.",
-      "shownUndrawn": "Peli ei pysty piirtämään joitakin näistä kirjaimista: pelaajat näkevät laatikoita tai kirjaimet väärässä järjestyksessä. Englannin, tarkkeelliset, kreikkalaiset, kyrilliset, kiinalaiset, japanilaiset ja korealaiset kirjaimet toimivat."
+      "shownUndrawn": "Peli ei pysty piirtämään joitakin näistä kirjaimista: pelaajat näkevät laatikoita tai kirjaimet väärässä järjestyksessä. Englannin, tarkkeelliset, kreikkalaiset, kyrilliset, kiinalaiset, japanilaiset ja korealaiset kirjaimet toimivat.",
+      "couldntRemove": "Kohdetta {{path}} ei voitu poistaa: {{reason}}",
+      "fileTooBigSettings": "Tiedosto on liian suuri ollakseen asetustiedosto."
+    },
+    "botTest": {
+      "addSpawnPointsFirst": "Lisää ensin spawnipisteet: bottien täytyy aloittaa jostain (terroristien spawni, info_player_deathmatch, ja CT-spawni, info_player_start).",
+      "botsArentTryingMap": "Botit eivät kokeile karttaa juuri nyt.",
+      "compileDidntFinish": "Kääntäminen ei valmistunut.",
+      "compilerWasStartedSomething": "Kääntäjän käynnisti jokin muu.",
+      "couldntKeepResult": "Tulosta ei voitu säilyttää ({{reason}}).",
+      "isntGameModesId": "Tämä ei ole pelitilan tunniste (kirjaimia, numeroita, _ ja -, enintään 32).",
+      "lonerStrikeHitInternal": "Loner-Strike kohtasi sisäisen virheen, kun botit kokeilivat karttaa. Yritä uudelleen, ja jos virhe toistuu, kopioi diagnostiikka Asetuksista.",
+      "mapCantKeepResult": "Tämä kartta ei voi säilyttää tulosta.",
+      "mapSimulatorWasStarted": "Karttasimulaattorin käynnisti jokin muu.",
+      "setupStartedSomethingElse": "Käyttöönotto käynnisti jotain muuta, kun botit opettelivat karttaa.",
+      "simulationMadeNoReport": "Simulaatio ei tehnyt raporttia.",
+      "simulationsReportCouldntRead": "Simulaation raporttia ei voitu lukea.",
+      "teachingBotsDidntStart": "Bottien opettaminen ei käynnistynyt.",
+      "tookTooLongWas": "Se kesti liian kauan, joten se pysäytettiin.",
+      "tryingMapBotsCompiles": "Kun karttaa kokeillaan boteilla, se käännetään ensin, ja kääntämiseen tarvitaan SDHLT, ilmainen GoldSrc-karttakääntäjä. Lataa se ensin Käännös-paneelista."
+    },
+    "botchat": {
+      "botsDontType": "Botit eivät kirjoita kielellä \"{{lang}}\".",
+      "couldntPutBack": "Tiedostoa {{file}} ei voitu palauttaa: {{reason}}",
+      "serverAnotherComputerEdit": "Tämä palvelin on toisella tietokoneella: muokkaa sen bottichattia siellä.",
+      "theresNoEarlierCopy": "Kielen {{lang}} repliikeistäsi ei ole säilytetty aiempaa kopiota."
+    },
+    "drillShare": {
+      "downloadHasNoDrill": "Latauksessa ei ole harjoitetta.",
+      "downloadsDrillDoesntCheck": "Latauksen harjoite ei läpäissyt tarkistusta ({{reason}}), joten sitä ei lisätty.",
+      "downloadsFileIsntLoner": "Latauksen tiedosto ei ole Loner-Strike-harjoite, joten sitä ei lisätty.",
+      "drillDownloadIsntOne": "Latauksen harjoite ei ole se, jonka sen Yhteisö-sivu kertoo (eri kartta tai laji), joten sitä ei lisätty.",
+      "drillFileHasSomething": "Harjoitetiedostossa on jotain, mitä harjoitteessa ei ole ({{part}}\"{{key}}\"), joten sitä ei lisätty.",
+      "drillFileTooBig": "Harjoitetiedosto on liian suuri ollakseen harjoite, joten sitä ei lisätty.",
+      "drillHasMoreThan": "Harjoitteessa on yli {{max}} kohtaa, joten sitä ei lisätty.",
+      "drillTooBigShare": "Harjoite on liian suuri jaettavaksi.",
+      "drillsDownloadHasFile": "Harjoitteen latauksessa on tiedosto, jota harjoitteessa ei ole (\"{{name}}\"), joten sitä ei lisätty."
+    },
+    "modelists": {
+      "couldntRead": "Tiedostoa {{path}} ei voitu lukea."
+    },
+    "playerSkins": {
+      "clanTagModelIsnt": "Tätä klaanitagia tai mallia ei voi käyttää.",
+      "couldntFindPlaceModel": "Kohtaa ei löytynyt mallista.",
+      "couldntSaveSkin": "Skinin tallennus epäonnistui.",
+      "couldntWrite": "Tiedostoon {{path}} ei voitu kirjoittaa: {{reason}}",
+      "isntStockPlayerModel": "Tämä ei ole vakiopelaajamalli.",
+      "isntWeaponPlayerModel": "Tämä ei ole ase- tai pelaajamalli, jonka Skinistudio tuntee.",
+      "logoDidntLandModel": "Logo ei osunut malliin.",
+      "logoEmpty": "Logo on tyhjä.",
+      "logoIsntReadablePng": "Logo ei ole luettava PNG.",
+      "noneThosePlacesModel": "Mikään noista kohdista ei ole tuossa mallissa.",
+      "playerModelIsntYour": "Tätä pelaajamallia ei ole pelissäsi.",
+      "skinIsntPlayerSkin": "Tämä skini ei ole pelaajaskini.",
+      "skinsModelIsntYour": "Tämän skinin mallia ei ole pelissäsi.",
+      "stickersDontGoHands": "Tarroja ei voi laittaa käsiin.",
+      "vipsSkinCantWorn": "VIP:n skiniä ei voi käyttää joukkueen skininä.",
+      "weaponIsntYourGame": "Tätä asetta ei ole pelissäsi."
+    },
+    "skinParts": {
+      "amount": "Määrä on 0–100.",
+      "hueTurnDegrees": "Värisävyn kierto on -360–360 astetta.",
+      "isntColorRrggbb": "Tämä ei ole väri (#rrggbb).",
+      "isntSomethingSkinStudio": "Tähän Skinistudio ei voi tehdä skiniä.",
+      "isntYourGame": "Tätä ei ole pelissäsi.",
+      "nameNewSkin": "Anna uudelle skinille nimi.",
+      "recolorModeTintHue": "Uudelleenvärityksen tila on tint, hue tai color.",
+      "sayColorRrggbb": "Kerro väri (#rrggbb).",
+      "sayHowFarTurn": "Kerro, kuinka paljon värisävyä kierretään (-180–180 astetta).",
+      "sayWeaponAkDeagle": "Kerro ase (ak47, deagle, player:gign, hands...) tai skinin tunniste.",
+      "sayWhichPartId": "Kerro, mikä osa (sen tunniste tai nimi: grip, barrel, slide...).",
+      "skinDamaged": "Tämä skini on vioittunut.",
+      "skinNot": "Tämä skini on aseelle {{skin}}, ei aseelle {{weapon}}."
+    },
+    "skinTrim": {
+      "couldntSaveSkin": "Skinin tallennus epäonnistui.",
+      "isntColor": "Tämä ei ole väri.",
+      "noneWeaponsModelsYour": "Missään tämän aseen mallissa pelissäsi ei ole reunusta, jonka Loner-Strike tuntee.",
+      "weaponHasNoTrim": "Tässä aseessa ei ole uudelleenväritettävää reunusta.",
+      "weaponIsntYourGame": "Tätä asetta ei ole pelissäsi."
+    },
+    "skins": {
+      "addYourGamebananaProfile": "Lisää GameBanana-profiilisi linkki: Yhteisö listaa jakamasi asiat GameBanana-tilisi alle.",
+      "changedDidntReadBack": "Muutettua tiedostoa {{path}} ei voitu lukea takaisin: {{reason}}",
+      "couldntFindPlaceModel": "Kohtaa ei löytynyt tästä mallista.",
+      "couldntSaveSkin": "Skinin tallennus epäonnistui: {{reason}}",
+      "downloadHasNoSkin": "Latauksessa ei ole skiniä.",
+      "giveYourSkinName": "Anna skinillesi nimi.",
+      "handsGoServerInside": "Kädet menevät palvelimelle kunkin aseen ensimmäisen persoonan mallin sisällä: lähetä aseskini.",
+      "handsSkinCanOnly": "Käsiskini voi muuttaa vain käsien tekstuureja.",
+      "isntLonerStrikeSkin": "Tämä ei ole Loner-Striken skinitiedosto (tai se on uudemmasta versiosta).",
+      "isntSavedSkin": "Tämä ei ole tallennettu skini.",
+      "isntWeaponModel": "Tämä ei ole asemalli.",
+      "lonerStrikeHitInternal": "Loner-Strike kohtasi sisäisen virheen Aseskineissä. Yritä uudelleen.",
+      "modelCanHaveMost": "Mallissa voi olla enintään {{max}} tarraa.",
+      "modelIsntGameFolder": "Tämä malli ei ole pelikansiossa.",
+      "modelKeepsTexturesAnother": "Tämä malli pitää tekstuurinsa toisessa tiedostossa.",
+      "nobodyPlaysServerCondition": "Kukaan ei pelaa hahmolla {{name}} tällä palvelimella: se on Condition Zero -luokka, ja palvelimella pyörii Counter-Strike 1.6.",
+      "noneYourGamesView": "Missään pelisi ensimmäisen persoonan mallissa ei ole näitä käsitekstuureja.",
+      "nothingSkinFitsYour": "Mikään tästä skinistä ei sovi pelisi malleihin. {{details}}",
+      "pictureEmpty": "Kuva on tyhjä.",
+      "pictureIsntReadable": "Kuvaa ei voi lukea.",
+      "pictureIsntReadablePng": "Kuva ei ole luettava PNG (enintään 1024×1024).",
+      "pictureIsntReadablePngPlain": "Kuva ei ole luettava PNG.",
+      "pictureTexture": "Kuva on {{width}}×{{height}}, tekstuuri {{w}}×{{h}}.",
+      "pictureTooBig": "Kuva on liian suuri.",
+      "skinDoesntChangeAny": "Tämä skini ei muuta yhtään tekstuuria.",
+      "skinDownloadAnotherWeapon": "Latauksen skini on eri aseelle kuin sen Yhteisö-sivu kertoo, joten sitä ei lisätty.",
+      "skinFileDamaged": "Tämä skinitiedosto on vioittunut.",
+      "skinHasModelUnknown": "Tässä skinissä on malli tuntemattomassa paikassa.",
+      "skinHasNoModels": "Tässä skinissä ei ole malleja.",
+      "skinHasTextureImpossible": "Tässä skinissä on tekstuuri, jonka koko on mahdoton.",
+      "skinHasTextureWithout": "Tässä skinissä on tekstuuri ilman kuvaansa.",
+      "skinHasTooMany": "Tässä skinissä on liian monta tekstuuria.",
+      "skinIsnt": "Tämä skini ei ole päällä.",
+      "skinNamesFileIsnt": "Tämä skini viittaa tiedostoon, joka ei ole asemalli.",
+      "skinTooBigShare": "Skini on liian suuri jaettavaksi.",
+      "skinWeaponLonerStrike": "Tämä skini on aseelle, jota Loner-Strike ei tunne.",
+      "skinsDownloadHasFile": "Skinin latauksessa on tiedosto, jota skinissä ei ole (\"{{name}}\"), joten sitä ei lisätty.",
+      "skinsWeaponIsntYour": "Tämän skinin asetta ei ole pelissäsi (poistettu Asestudion ase?).",
+      "stickersLandMoreTexture": "Tarrat osuvat suurempaan tekstuurialaan kuin Skinistudio käsittelee kerralla (tämän mallin tekstuurit ovat poikkeuksellisen suuria).",
+      "vipsModelCantGo": "VIP:n mallia ei voi lähettää palvelimelle yksinään.",
+      "weaponStudioWeaponsSkin": "Asestudion aseen skini menee palvelimelle aseen mukana (Lähetä aseeni… Asestudiossa)."
+    },
+    "standalone": {
+      "couldntCopyAmxx": "Tiedostoa {{plugin}}.amxx ei voitu kopioida ({{reason}}).",
+      "couldntMakeExportsFolder": "Vientikansiota ei voitu luoda ({{reason}}).",
+      "couldntMakeExportsWork": "Viennin työkansiota ei voitu luoda ({{reason}}).",
+      "couldntSaveExport": "Viennin tallennus epäonnistui ({{reason}})."
+    },
+    "weaponSend": {
+      "cantNamedWeaponsIni": "Tätä ei voi käyttää nimenä weapons.ini-tiedostossa.",
+      "couldntSaveWeaponsIni": "weapons.ini-tiedoston tallennus epäonnistui ({{reason}})."
+    },
+    "weaponShare": {
+      "addYourGamebananaProfile": "Lisää GameBanana-profiilisi linkki: jaetut aseet nimetään GameBanana-tilisi mukaan.",
+      "downloadHasNoWeapon": "Tässä latauksessa ei ole asetta (weapons/weapons.ini).",
+      "packageCantNamedWeapons": "Tätä pakettia ei voi käyttää nimenä weapons.ini-tiedostossa.",
+      "theresNoWeaponCalled": "Aseissasi ei ole asetta nimeltä {{name}}. Tallenna se ensin Asestudiossa.",
+      "usesMoreThanYour": "Se käyttää yli {{max}} omaa asettasi: jaa vähemmän kerralla.",
+      "weaponNeedsMoreThan": "Tämä ase tarvitsee yli 8 muuta: jaa vähemmän kerralla.",
+      "weaponsArentNamedWho": "Sen aseita ei ole nimetty jakajan mukaan: sitä ei asennettu.",
+      "weaponsDownloadCantRead": "Tämän latauksen aseita ei voi lukea (weapons/weapons.ini).",
+      "weaponsFilesAreToo": "Aseen tiedostot ovat liian suuria jaettaviksi (enintään 64 MB)."
     }
   },
   "tray": {
@@ -3458,7 +3655,9 @@
     "turnOffFailed": "Puheen poistaminen käytöstä palvelimella epäonnistui ({{reason}}). Yritä uudelleen; jos se epäonnistuu toistuvasti, tarkista palvelimen ”Turvallisuus ja kunto” -paneeli.",
     "unknownLanguage": "Äänikomennot eivät tunne sitä kieltä.",
     "voiceDidntStartTryTurning": "Puhe ei käynnistynyt ({{reason}}). Kokeile kytkeä se pois ja takaisin päälle tai poista ja asenna se uudelleen.",
-    "voiceOnALinuxServer": "Linux-palvelimen puhe otetaan käyttöön sen sivulta."
+    "voiceOnALinuxServer": "Linux-palvelimen puhe otetaan käyttöön sen sivulta.",
+    "processorTooOldForVoice": "Tämän tietokoneen suoritin on liian vanha äänikomennoille: ne tarvitsevat AVX2:n, joka on Intelin suorittimissa vuodesta 2013 ja AMD:n vuodesta 2015.",
+    "voiceProgramMissingApp": "Ääniohjelma puuttuu sovelluksesta. Virustorjunta on voinut poistaa sen: salli siinä Loner-Striken kansio ja asenna sitten Loner-Strike uudelleen."
   },
   "webstatus": {
     "couldntSaveTheDiscordLink": "Discord-linkin tallennus epäonnistui ({{reason}}).",
@@ -3481,7 +3680,11 @@
     "useHttps": "Käytä https://-osoitetta: {{host}}.",
     "useHttpsSiteOwn": "Käytä https://-osoitetta: {{host}}. Vain omalla tietokoneellasi oleva sivusto (localhost) voi käyttää http://-osoitetta.",
     "waitForTheServersSetup": "Odota ensin, että palvelimen käyttöönotto valmistuu.",
-    "websiteDownloadsDiscordServers": "”Verkkosivu, lataukset ja Discord” on tarkoitettu Linux-koneilla oleville palvelimille."
+    "websiteDownloadsDiscordServers": "”Verkkosivu, lataukset ja Discord” on tarkoitettu Linux-koneilla oleville palvelimille.",
+    "addressAlreadyUsed": "\"{{name}}\" käyttää jo osoitetta {{host}}. Valitse toinen osoite.",
+    "enterNameLikeStatus": "Kirjoita nimi, kuten status.example.com.",
+    "notADiscordWebhookLink": "Tämä ei ole Discordin webhook-linkki. Avaa Discordissa kanavan asetukset (Muokkaa kanavaa), sitten Integraatiot ja sitten Webhookit. Tee uusi webhook ja paina Kopioi webhookin URL-osoite.",
+    "notASiteAddress": "\"{{site}}\" ei ole sivuston osoite. Kirjoita sellainen kuin https://example.com."
   },
   "welcome": {
     "enterWebAddressStarts": "Anna verkko-osoite, joka alkaa https://.",
@@ -3490,5 +3693,36 @@
     "thatWebAddressDoesntLook": "Verkko-osoite ei näytä oikealta.",
     "unknownStyle": "Tuntematon tyyli.",
     "writePageFirstPick": "Kirjoita sivu ensin tai valitse sisäänrakennettu."
+  },
+  "modetables": {
+    "isntLootTable": "Tämä ei ole loottitaulukko.",
+    "isntMode": "Tämä ei ole pelitila.",
+    "lootTableNeedsItems": "Loottitaulukossa pitää olla 1–64 esinettä.",
+    "modeHasNoLoot": "Tällä pelitilalla ei ole loottitaulukoita.",
+    "tableIsntOneModes": "Tämä taulukko ei kuulu tähän pelitilaan."
+  },
+  "share": {
+    "card": {
+      "cardCouldntDrawn": "Korttia ei voitu piirtää ({{reason}}).",
+      "cardCouldntSavedPicture": "Korttia ei voitu tallentaa kuvana ({{reason}}).",
+      "cardsSizeOutRange": "Kortin koko on sallitun alueen ulkopuolella.",
+      "isntPicture": "Tämä ei ole kuva.",
+      "pictureTooBig": "Kuva on liian suuri.",
+      "picturesCardArePng": "Kortin kuvat ovat PNG- tai JPEG-muodossa.",
+      "picturesNameLettersDigits": "Kuvan nimessä saa olla vain kirjaimia, numeroita ja _.",
+      "picturesSizeOutRange": "Kuvan koko on sallitun alueen ulkopuolella.",
+      "theresNoCardCalled": "Korttia nimeltä \"{{name}}\" ei ole.",
+      "thosePicturesAreToo": "Kuvat ovat yhdessä liian suuria."
+    },
+    "native": {
+      "couldntCopyPictureSave": "Kuvaa ei voitu kopioida ({{reason}}). Tallenna se sen sijaan.",
+      "couldntHandPictureWindows": "Kuvaa ei voitu antaa Windowsille ({{reason}}).",
+      "couldntReachClipboardSave": "Leikepöytään ei päästy käsiksi ({{reason}}). Tallenna kuva sen sijaan.",
+      "lonerStrikeWindowIsnt": "Loner-Striken ikkuna ei ole auki.",
+      "shareSheetDidntOpen": "Jakovalikko ei auennut.",
+      "shareWindowDidntOpen": "Jaa-ikkuna ei auennut ({{reason}}).",
+      "shareWindowDidntOpenPlain": "Jaa-ikkuna ei auennut.",
+      "systemHasNoShare": "Tässä järjestelmässä ei ole jakovalikkoa. Tallenna tai kopioi kuva sen sijaan."
+    }
   }
 }

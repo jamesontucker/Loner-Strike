@@ -205,7 +205,9 @@
     "linuxPackUnpack": "Paket voice gagal diekstrak.",
     "linuxServiceStays": "Service-nya tidak bisa dihapus.",
     "linuxSetUpFailed": "Gagal menyiapkan suara bot di server ({{reason}}). Coba lagi.",
-    "modelStillStopping": "Unduhan model suara masih dalam proses berhenti. Coba lagi dalam semenit."
+    "modelStillStopping": "Unduhan model suara masih dalam proses berhenti. Coba lagi dalam semenit.",
+    "copyLonerStrikeDoesnt": "Salinan Loner-Strike ini tidak menyertakan program kalimat live untuk server Linux. Instal ulang app ini seharusnya memperbaikinya.",
+    "couldntDeleteVoiceModel": "Gagal menghapus model suara ({{reason}})."
   },
   "browser": {
     "couldntReachLonerStrike": "Tidak bisa terhubung ke daftar server Loner-Strike.",
@@ -472,7 +474,11 @@
     "vacationAhead": "Liburan diumumkan paling lambat dua hari sebelumnya.",
     "vacationLonger": "Itu lebih dari jatah liburan {{max}} hari per musim (sisa {{left}}).",
     "wantsAwp": "{{name}} hanya mau gabung sebagai AWPer, dan kamu sudah punya satu.",
-    "whoSitsOut": "Pilih siapa yang duduk dulu malam ini."
+    "whoSitsOut": "Pilih siapa yang duduk dulu malam ini.",
+    "statsExport": {
+      "couldntFindFreeFolder": "Gagal menemukan nama folder yang belum dipakai di sana.",
+      "couldntSaveAboutFile": "Gagal menyimpan file keterangan: {{reason}}"
+    }
   },
   "chatwords": {
     "couldntSave": "Gagal menyimpan perintah chat ({{reason}}).",
@@ -686,7 +692,9 @@
     "serverIsntMore": "Server itu sudah tidak ada.",
     "thatDidntFinish": "Itu tidak selesai.",
     "theCheckDidntFinish": "Pemeriksaan tidak selesai.",
-    "thisServerRunsAHam": "Server ini menjalankan modul Ham Sandwich yang bukan versi perbaikan Loner-Strike. Modul resminya memakai memori yang sudah dilepas saat map berganti, dan server crash karenanya."
+    "thisServerRunsAHam": "Server ini menjalankan modul Ham Sandwich yang bukan versi perbaikan Loner-Strike. Modul resminya memakai memori yang sudah dilepas saat map berganti, dan server crash karenanya.",
+    "linkDiscordStatusChannelFirst": "Tautkan dulu channel status Discord server ini (Website, unduhan & Discord), lalu nyalakan ini.",
+    "pasteDiscordWebhookFirst": "Tempel dulu link webhook channel Discord, lalu nyalakan ini."
   },
   "creatures": {
     "check": {
@@ -1232,7 +1240,8 @@
     "stoppedBotsLearnedMaps_other": "Dihentikan. Bot sudah mempelajari {{learned}} dari {{count}} map.",
     "theHiddenServerDidntStart": "Server tersembunyi tidak mau start ({{reason}}).",
     "theHiddenServersStartFile": "File start server tersembunyi gagal ditulis ({{reason}}).",
-    "valvesServerForCameWithout": "Server Valve untuk {{game}} tidak menyertakan bot, dan game kamu juga tidak punya bot untuk dipinjamkan. Buka Mod, klik “Perbaiki”, lalu coba lagi."
+    "valvesServerForCameWithout": "Server Valve untuk {{game}} tidak menyertakan bot, dan game kamu juga tidak punya bot untuk dipinjamkan. Buka Mod, klik “Perbaiki”, lalu coba lagi.",
+    "lonerStrikeIsntSet": "Loner-Strike belum disiapkan di game ini"
   },
   "notify": {
     "badKind": "Itu bukan salah satu notifikasi Career.",
@@ -1487,7 +1496,9 @@
     "serverIsntSetUp": "Server itu belum disiapkan.",
     "serversConsolePasswordIsnt": "Password konsol server belum ada. Mulai server sekali.",
     "sharedControlServerMade": "Kontrol bersama di server membuat undangan yang tidak berfungsi. Coba lagi.",
-    "startServerFirstList": "Mulai server dulu: layanan daftar mengecek langsung ke server untuk memastikan server itu milikmu."
+    "startServerFirstList": "Mulai server dulu: layanan daftar mengecek langsung ke server untuk memastikan server itu milikmu.",
+    "claimEnded": "Klaim server ini sudah berakhir (klaimnya dilepas, atau diklaim lagi). Klaim lagi untuk memakai peran komunitas.",
+    "listServiceSaidNo": "Layanan daftar menolak (status {{status}})."
   },
   "safety": {
     "couldntKeepCopy": "Gagal menyimpan salinan ({{reason}}).",
@@ -1706,7 +1717,8 @@
     "setupAlreadyWorkingSomething": "Setup sedang mengerjakan sesuatu. Tunggu sampai selesai.",
     "verifyPutsBack_other": "“Verifikasi integritas file game” di Steam akan mengembalikan {{count}} file bawaan {{game}}.",
     "botFilesBack": "{{game}} kembali memakai file bot milik Loner-Strike. Yang lain sudah di-backup: menghapus Loner-Strike mengembalikannya.",
-    "botFilesNotSetUp": "Loner-Strike belum dipasang di game ini."
+    "botFilesNotSetUp": "Loner-Strike belum dipasang di game ini.",
+    "couldntReadLonerStrikes": "Gagal membaca file include plugin Loner-Strike ({{reason}})."
   },
   "setupApi": {
     "couldntLookForTheGame": "Gagal mencari game.",
@@ -1723,7 +1735,20 @@
   },
   "sharing": {
     "setUpPlayitGg": "Siapkan playit.gg dulu.",
-    "theSetupLinkExpiredStart": "Link setup kedaluwarsa. Mulai lagi."
+    "theSetupLinkExpiredStart": "Link setup kedaluwarsa. Mulai lagi.",
+    "couldntReachPlayit": "Tidak bisa terhubung ke playit.gg. Cek koneksi internet kamu.",
+    "playitAgentNotFound": "playit.gg sudah tidak mengenali komputer ini. Putuskan koneksi lalu siapkan lagi.",
+    "playitAgentTooOld": "playit.gg bilang versi playit ini sudah terlalu usang. Perbarui Loner-Strike untuk memperbaruinya.",
+    "playitCodeExpired": "Link penyiapan sudah kedaluwarsa. Mulai lagi.",
+    "playitComputerOff": "Komputer ini dimatikan di playit.gg. Nyalakan lagi di sana.",
+    "playitPickingAddress": "playit.gg masih memilih alamat. Ini bisa makan waktu semenit.",
+    "playitSaid": "playit.gg bilang: {{reason}}",
+    "playitSaysRestart": "playit.gg bilang: {{reason}}. Hentikan berbagi lalu mulai lagi.",
+    "playitTooManyComputers": "Akun playit.gg kamu sudah terhubung dengan terlalu banyak komputer. Hapus satu yang lama di playit.gg.",
+    "playitTunnelOff": "Berbagi untuk game ini dimatikan di playit.gg. Nyalakan lagi di sana.",
+    "playitUserRejected": "Penyiapan dibatalkan di playit.gg.",
+    "playitVerifyEmail": "Verifikasi email kamu di playit.gg (cek inbox), lalu tekan lagi “Mulai berbagi”.",
+    "playitWantsPremium": "playit.gg minta akun Premium berbayar untuk ini. Pakai “Langsung” atau LAN virtual saja."
   },
   "smartchat": {
     "anotherDownloadIsStillGoing": "Masih ada unduhan lain yang berjalan. Coba lagi setelah selesai.",
@@ -1769,7 +1794,8 @@
     },
     "smarterChatDoesntRun": "Obrolan AI belum bisa jalan di jenis komputer ini.",
     "tooSlowSoAWritten": "Terlalu lambat, jadi kalimat bawaan yang akan dipakai.",
-    "typeSomethingFirst": "Ketik sesuatu dulu."
+    "typeSomethingFirst": "Ketik sesuatu dulu.",
+    "notInTheLinuxAppYet": "Obrolan AI belum ada di app Linux: program yang menjalankan modelnya belum punya versi Linux di sini."
   },
   "sounds": {
     "alreadyTrackName": "Sudah ada lagu dengan nama itu di sana.",
@@ -2348,7 +2374,9 @@
       "noRoom": "Tidak cukup ruang untuk gambar klip di drive game (butuh sekitar {{gb}} GB kosong untuk sementara).",
       "nothingRecorded": "Game menutup tanpa merekam klip. Tonton demo sekali untuk memastikan bisa diputar, lalu coba lagi.",
       "oneAtATime": "Sebuah klip sedang dibuat. Tunggu sampai selesai, atau hentikan.",
-      "tookTooLong": "Game terlalu lama memutar demo, jadi ditutup."
+      "tookTooLong": "Game terlalu lama memutar demo, jadi ditutup.",
+      "demoDamagedClipCant": "Demo ini rusak, jadi klip tidak bisa dibuat darinya.",
+      "lonerStrikeHitInternal": "Loner-Strike kena error internal saat membuat klip."
     },
     "community": {
       "atMostScreenshots": "Maksimal {{max}} screenshot.",
@@ -2411,7 +2439,17 @@
       "theGraphHasProblemsFix": "Graph-nya bermasalah. Perbaiki dulu di Studio mode game.",
       "thePackageHasTheSame": "Paket berisi file yang sama lebih dari sekali ({{clashed}}). Minta pembuatnya mengemas ulang.",
       "thePackageWouldBeOver": "Paket akan lebih dari 1 GB.",
-      "thisMapWasSharedWithout": "Map ini dibagikan tanpa source yang bisa diedit, jadi tidak bisa di-remix."
+      "thisMapWasSharedWithout": "Map ini dibagikan tanpa source yang bisa diedit, jadi tidak bisa di-remix.",
+      "couldntGetClassAsks": "Gagal mengambil kelas {{name}} dari Komunitas. Ada pertanyaan dulu: {{question}} Buka {{item}} di Komunitas untuk menginstalnya.",
+      "couldntGetClassCommunity": "Gagal mengambil kelas {{name}} dari Komunitas ({{reason}}).",
+      "couldntGetClassPlain": "Gagal mengambil kelas {{name}} dari Komunitas.",
+      "couldntGetCreatureAsks": "Gagal mengambil makhluk {{name}} dari Komunitas. Ada pertanyaan dulu: {{question}} Buka {{item}} di Komunitas untuk menginstalnya.",
+      "couldntGetCreatureCommunity": "Gagal mengambil makhluk {{name}} dari Komunitas ({{reason}}).",
+      "couldntGetCreaturePlain": "Gagal mengambil makhluk {{name}} dari Komunitas.",
+      "couldntGetWeaponAsks": "Gagal mengambil senjata {{name}} dari Komunitas. Ada pertanyaan dulu: {{question}} Buka {{item}} di Komunitas untuk menginstalnya.",
+      "couldntGetWeaponCommunity": "Gagal mengambil senjata {{name}} dari Komunitas ({{reason}}).",
+      "couldntGetWeaponPlain": "Gagal mengambil senjata {{name}} dari Komunitas.",
+      "customWeaponsNeedEach": "Senjata custom-nya saling bergantung secara melingkar, jadi tidak diinstal."
     },
     "communitylib": {
       "couldntCopyToTheServer": "Gagal menyalin {{name}} ke server ({{reason}}).",
@@ -2445,7 +2483,11 @@
       "theresNoEarlierVersion": "Tidak ada versi sebelumnya yang disimpan.",
       "theresNoGameModeStudio": "Tidak ada graph Studio mode game di dalamnya.",
       "theresNoNewerVersion": "Tidak ada versi lebih baru yang terdaftar.",
-      "thisServerHasNoGame": "Server ini belum punya Menu mode. Siapkan dulu (Mod)."
+      "thisServerHasNoGame": "Server ini belum punya Menu mode. Siapkan dulu (Mod).",
+      "newVersionDropsUsedMany": "Versi baru tidak lagi membawa {{names}}, yang masih dipakai {{users}}; kamu tetap punya versi yang lama.",
+      "newVersionDropsUsedOne": "Versi baru tidak lagi membawa {{names}}, yang masih dipakai {{users}}; kamu tetap punya versi yang lama.",
+      "notRemovedStillSpawnMany": "Tidak dihapus: {{names}} masih memunculkan makhluknya. Hapus atau ubah dulu semuanya.",
+      "notRemovedStillSpawnsOne": "Tidak dihapus: {{names}} masih memunculkan makhluknya. Hapus atau ubah itu dulu."
     },
     "compile": {
       "addCordonBoxFirst": "Tambahkan kotak cordon dulu.",
@@ -2925,7 +2967,10 @@
       "theMapCouldntBeCopied": "Map gagal disalin ({{reason}}).",
       "theresNoSimulationRunning": "Tidak ada simulasi yang berjalan.",
       "yourNightBusyGame": "Counter-Strike sedang terbuka. Tutup dulu, lalu tekan “Biar bot yang main”.",
-      "yourNightBusyServer": "Server kamu “{{name}}” sedang jalan. Stop dulu, lalu tekan “Biar bot yang main”."
+      "yourNightBusyServer": "Server kamu “{{name}}” sedang jalan. Stop dulu, lalu tekan “Biar bot yang main”.",
+      "mapHasNoPlan": "Map ini tidak punya rencana {{side}} bernama \"{{name}}\". Simpan dulu di Taktik.",
+      "pickLeastOneStock": "Pilih minimal satu senjata bawaan sebagai pembanding.",
+      "pickOneGamesCustom": "Pilih salah satu senjata custom game ini untuk dites."
     },
     "hints": {
       "couldntMakeTheMapsFolder": "Gagal membuat folder maps ({{reason}}).",
@@ -3003,7 +3048,16 @@
       "saved": "Disimpan sebagai {{file}}.",
       "thatFileHasNoKinds": "File itu tidak berisi tipe orang (bagian [archetypes]). Apakah itu people.ini?",
       "theresNoEarlierPeopleIni": "Tidak ada people.ini sebelumnya yang disimpan.",
-      "thisServerIsOnAnother": "Server ini ada di komputer lain: edit tipe orang bot-nya dari sana."
+      "thisServerIsOnAnother": "Server ini ada di komputer lain: edit tipe orang bot-nya dari sana.",
+      "botsDontType": "Bot tidak mengetik dalam \"{{lang}}\".",
+      "notSaved": "Tidak disimpan: {{text}}",
+      "notSavedIsntHobby": "Tidak disimpan: \"{{id}}\" bukan id hobi.",
+      "notSavedWhatBots": "Tidak disimpan: sebutan bot untuk {{name}} dalam {{lang}} (\"{{word}}\"): {{text}}.",
+      "played": {
+        "theresRoomNamedBots": "Tempat untuk {{max}} bot bernama sudah penuh: keluarkan satu dulu."
+      },
+      "thatsOverMbNot": "Itu lebih dari 1 MB: bukan profil bot.",
+      "theresRoomNamedBots": "Tempat untuk {{max}} bot bernama sudah penuh: masukkan lebih sedikit, atau keluarkan beberapa dulu."
     },
     "playercfg": {
       "couldntKeepCopyOld": "Gagal menyimpan salinan {{file}} lamamu: {{reason}}",
@@ -3356,7 +3410,150 @@
         "cantRename": "Gagal memberi {{path}} nama tersendiri ({{reason}})."
       },
       "shownBytes": "Itu terlalu panjang untuk game. Ruangnya cukup untuk {{max}} huruf biasa (A sampai Z), atau sekitar {{half}} huruf beraksen, Sirilik atau Yunani, atau {{third}} huruf Mandarin, Jepang atau Korea.",
-      "shownUndrawn": "Game tidak bisa menggambar sebagian huruf ini: pemain melihat kotak-kotak, atau hurufnya dalam urutan yang salah. Huruf Inggris, huruf beraksen, Yunani, Sirilik, Mandarin, Jepang dan Korea bisa dipakai."
+      "shownUndrawn": "Game tidak bisa menggambar sebagian huruf ini: pemain melihat kotak-kotak, atau hurufnya dalam urutan yang salah. Huruf Inggris, huruf beraksen, Yunani, Sirilik, Mandarin, Jepang dan Korea bisa dipakai.",
+      "couldntRemove": "Gagal menghapus {{path}}: {{reason}}",
+      "fileTooBigSettings": "File itu terlalu besar untuk file setting."
+    },
+    "botTest": {
+      "addSpawnPointsFirst": "Tambahkan titik spawn dulu: bot butuh tempat untuk mulai (spawn Teroris, info_player_deathmatch, dan spawn CT, info_player_start).",
+      "botsArentTryingMap": "Bot sedang tidak mencoba map.",
+      "compileDidntFinish": "Compile tidak selesai.",
+      "compilerWasStartedSomething": "Compiler dijalankan oleh proses lain.",
+      "couldntKeepResult": "Gagal menyimpan hasilnya ({{reason}}).",
+      "isntGameModesId": "Itu bukan id mode game (huruf, angka, _ dan -, maksimal 32).",
+      "lonerStrikeHitInternal": "Loner-Strike kena error internal saat bot mencoba map. Coba lagi, dan salin diagnostik dari Pengaturan kalau terus terjadi.",
+      "mapCantKeepResult": "Map itu tidak bisa menyimpan hasil.",
+      "mapSimulatorWasStarted": "Simulator map dijalankan oleh proses lain.",
+      "setupStartedSomethingElse": "Penyiapan menjalankan proses lain saat bot sedang mempelajari map.",
+      "simulationMadeNoReport": "Simulasi tidak menghasilkan laporan.",
+      "simulationsReportCouldntRead": "Laporan simulasi tidak bisa dibaca.",
+      "teachingBotsDidntStart": "Proses mengajari bot gagal dimulai.",
+      "tookTooLongWas": "Prosesnya terlalu lama, jadi dihentikan.",
+      "tryingMapBotsCompiles": "Mencoba map dengan bot akan meng-compile map dulu, dan compile butuh SDHLT, compiler map GoldSrc gratis. Unduh dulu di panel Compile."
+    },
+    "botchat": {
+      "botsDontType": "Bot tidak mengetik dalam \"{{lang}}\".",
+      "couldntPutBack": "Gagal mengembalikan {{file}}: {{reason}}",
+      "serverAnotherComputerEdit": "Server ini ada di komputer lain: ubah chat bot-nya di sana.",
+      "theresNoEarlierCopy": "Tidak ada salinan lama kalimat {{lang}} kamu yang disimpan."
+    },
+    "drillShare": {
+      "downloadHasNoDrill": "Unduhan ini tidak berisi drill.",
+      "downloadsDrillDoesntCheck": "Drill di unduhan ini tidak lolos pemeriksaan ({{reason}}), jadi tidak ditambahkan.",
+      "downloadsFileIsntLoner": "File di unduhan ini bukan drill Loner-Strike, jadi tidak ditambahkan.",
+      "drillDownloadIsntOne": "Drill di unduhan ini tidak sesuai dengan yang tertulis di halaman Komunitas-nya (map atau jenisnya beda), jadi tidak ditambahkan.",
+      "drillFileHasSomething": "File drill ini berisi sesuatu yang seharusnya tidak ada di drill ({{part}}\"{{key}}\"), jadi tidak ditambahkan.",
+      "drillFileTooBig": "File drill ini terlalu besar untuk sebuah drill, jadi tidak ditambahkan.",
+      "drillHasMoreThan": "Drill ini punya lebih dari {{max}} titik, jadi tidak ditambahkan.",
+      "drillTooBigShare": "Drill ini terlalu besar untuk dibagikan.",
+      "drillsDownloadHasFile": "Unduhan drill ini berisi file yang seharusnya tidak ada di drill (\"{{name}}\"), jadi tidak ditambahkan."
+    },
+    "modelists": {
+      "couldntRead": "Gagal membaca {{path}}."
+    },
+    "playerSkins": {
+      "clanTagModelIsnt": "Tag clan atau model itu tidak bisa dipakai.",
+      "couldntFindPlaceModel": "Posisi itu tidak ditemukan di model.",
+      "couldntSaveSkin": "Gagal menyimpan skin.",
+      "couldntWrite": "Gagal menulis {{path}}: {{reason}}",
+      "isntStockPlayerModel": "Itu bukan model pemain bawaan.",
+      "isntWeaponPlayerModel": "Itu bukan model senjata atau model pemain yang dikenal Studio skin.",
+      "logoDidntLandModel": "Logonya tidak menempel di model.",
+      "logoEmpty": "Logo itu kosong.",
+      "logoIsntReadablePng": "Logo itu bukan PNG yang bisa dibaca.",
+      "noneThosePlacesModel": "Tidak satu pun posisi itu ada di model tersebut.",
+      "playerModelIsntYour": "Model pemain itu tidak ada di game kamu.",
+      "skinIsntPlayerSkin": "Skin itu bukan skin pemain.",
+      "skinsModelIsntYour": "Model skin itu tidak ada di game kamu.",
+      "stickersDontGoHands": "Stiker tidak bisa ditempel di tangan.",
+      "vipsSkinCantWorn": "Skin VIP tidak bisa dipakai oleh tim.",
+      "weaponIsntYourGame": "Senjata itu tidak ada di game kamu."
+    },
+    "skinParts": {
+      "amount": "Jumlahnya 0 sampai 100.",
+      "hueTurnDegrees": "Putaran hue -360 sampai 360 derajat.",
+      "isntColorRrggbb": "Itu bukan warna (#rrggbb).",
+      "isntSomethingSkinStudio": "Itu bukan sesuatu yang bisa diberi skin oleh Studio skin.",
+      "isntYourGame": "Itu tidak ada di game kamu.",
+      "nameNewSkin": "Beri nama skin baru.",
+      "recolorModeTintHue": "Mode pewarnaan ulang adalah tint, hue, atau color.",
+      "sayColorRrggbb": "Sebutkan warnanya (#rrggbb).",
+      "sayHowFarTurn": "Sebutkan seberapa jauh hue diputar (-180 sampai 180 derajat).",
+      "sayWeaponAkDeagle": "Sebutkan senjatanya (ak47, deagle, player:gign, hands...) atau id skin-nya.",
+      "sayWhichPartId": "Sebutkan bagian yang mana (id atau namanya: grip, barrel, slide...).",
+      "skinDamaged": "Skin itu rusak.",
+      "skinNot": "Skin itu untuk {{skin}}, bukan {{weapon}}."
+    },
+    "skinTrim": {
+      "couldntSaveSkin": "Gagal menyimpan skin.",
+      "isntColor": "Itu bukan warna.",
+      "noneWeaponsModelsYour": "Tidak ada model senjata itu di game kamu yang punya trim yang dikenal Loner-Strike.",
+      "weaponHasNoTrim": "Senjata itu tidak punya trim untuk diwarnai ulang.",
+      "weaponIsntYourGame": "Senjata itu tidak ada di game kamu."
+    },
+    "skins": {
+      "addYourGamebananaProfile": "Tambahkan link profil GameBanana kamu: Komunitas menampilkan yang kamu bagikan berdasarkan akun GameBanana kamu.",
+      "changedDidntReadBack": "{{path}} yang sudah diubah tidak bisa dibaca ulang: {{reason}}",
+      "couldntFindPlaceModel": "Posisi itu tidak ditemukan di model ini.",
+      "couldntSaveSkin": "Gagal menyimpan skin: {{reason}}",
+      "downloadHasNoSkin": "Unduhan ini tidak berisi skin.",
+      "giveYourSkinName": "Beri nama skin kamu.",
+      "handsGoServerInside": "Tangan dikirim ke server di dalam view model tiap senjata: kirim skin senjata.",
+      "handsSkinCanOnly": "Skin tangan hanya bisa mengubah texture tangan.",
+      "isntLonerStrikeSkin": "Itu bukan file skin Loner-Strike (atau dari versi yang lebih baru).",
+      "isntSavedSkin": "Itu bukan skin yang tersimpan.",
+      "isntWeaponModel": "Itu bukan model senjata.",
+      "lonerStrikeHitInternal": "Loner-Strike kena error internal di Skin senjata. Coba lagi.",
+      "modelCanHaveMost": "Satu model bisa punya maksimal {{max}} stiker.",
+      "modelIsntGameFolder": "Model itu tidak ada di folder game.",
+      "modelKeepsTexturesAnother": "Model itu menyimpan texture-nya di file lain.",
+      "nobodyPlaysServerCondition": "Tidak ada yang main sebagai {{name}} di server itu: itu kelas Condition Zero, dan server-nya menjalankan Counter-Strike 1.6.",
+      "noneYourGamesView": "Tidak ada view model di game kamu yang punya texture tangan itu.",
+      "nothingSkinFitsYour": "Tidak ada bagian skin itu yang cocok dengan model di game kamu. {{details}}",
+      "pictureEmpty": "Gambar itu kosong.",
+      "pictureIsntReadable": "Gambar itu tidak bisa dibaca.",
+      "pictureIsntReadablePng": "Gambar itu bukan PNG yang bisa dibaca (maksimal 1024×1024).",
+      "pictureIsntReadablePngPlain": "Gambar itu bukan PNG yang bisa dibaca.",
+      "pictureTexture": "Gambarnya {{width}}×{{height}}, texture-nya {{w}}×{{h}}.",
+      "pictureTooBig": "Gambar itu terlalu besar.",
+      "skinDoesntChangeAny": "Skin itu tidak mengubah texture apa pun.",
+      "skinDownloadAnotherWeapon": "Skin di unduhan ini untuk senjata lain, bukan yang tertulis di halaman Komunitas-nya, jadi tidak ditambahkan.",
+      "skinFileDamaged": "File skin itu rusak.",
+      "skinHasModelUnknown": "Skin itu punya model di tempat yang tidak dikenal.",
+      "skinHasNoModels": "Skin itu tidak punya model.",
+      "skinHasTextureImpossible": "Skin itu punya texture dengan ukuran yang mustahil.",
+      "skinHasTextureWithout": "Skin itu punya texture tanpa gambarnya.",
+      "skinHasTooMany": "Skin itu punya terlalu banyak texture.",
+      "skinIsnt": "Skin itu tidak sedang aktif.",
+      "skinNamesFileIsnt": "Skin itu menyebut file yang bukan model senjata.",
+      "skinTooBigShare": "Skin ini terlalu besar untuk dibagikan.",
+      "skinWeaponLonerStrike": "Skin itu untuk senjata yang tidak dikenal Loner-Strike.",
+      "skinsDownloadHasFile": "Unduhan skin ini berisi file yang seharusnya tidak ada di skin (\"{{name}}\"), jadi tidak ditambahkan.",
+      "skinsWeaponIsntYour": "Senjata skin itu tidak ada di game kamu (senjata Studio senjata yang sudah dihapus?).",
+      "stickersLandMoreTexture": "Stikernya mengenai lebih banyak texture daripada yang bisa diproses Studio skin sekaligus (texture model ini luar biasa besar).",
+      "vipsModelCantGo": "Model VIP tidak bisa dikirim ke server sendirian.",
+      "weaponStudioWeaponsSkin": "Skin senjata dari Studio senjata dikirim ke server bersama senjatanya (Kirim senjataku ke… di Studio senjata)."
+    },
+    "standalone": {
+      "couldntCopyAmxx": "Gagal menyalin {{plugin}}.amxx ({{reason}}).",
+      "couldntMakeExportsFolder": "Gagal membuat folder ekspor ({{reason}}).",
+      "couldntMakeExportsWork": "Gagal membuat folder kerja untuk ekspor ({{reason}}).",
+      "couldntSaveExport": "Gagal menyimpan ekspor ({{reason}})."
+    },
+    "weaponSend": {
+      "cantNamedWeaponsIni": "Nama itu tidak bisa dipakai di weapons.ini.",
+      "couldntSaveWeaponsIni": "Gagal menyimpan weapons.ini ({{reason}})."
+    },
+    "weaponShare": {
+      "addYourGamebananaProfile": "Tambahkan link profil GameBanana kamu: senjata yang dibagikan diberi nama sesuai akun GameBanana kamu.",
+      "downloadHasNoWeapon": "Unduhan ini tidak berisi senjata (weapons/weapons.ini).",
+      "packageCantNamedWeapons": "Nama paket itu tidak bisa dipakai di weapons.ini.",
+      "theresNoWeaponCalled": "Tidak ada senjata bernama {{name}} di senjata kamu. Simpan dulu di Studio senjata.",
+      "usesMoreThanYour": "Ini memakai lebih dari {{max}} senjata buatanmu: bagikan lebih sedikit sekaligus.",
+      "weaponNeedsMoreThan": "Senjata itu butuh lebih dari 8 senjata lain: bagikan lebih sedikit sekaligus.",
+      "weaponsArentNamedWho": "Senjatanya tidak diberi nama sesuai orang yang membagikannya: tidak diinstal.",
+      "weaponsDownloadCantRead": "Senjata di unduhan ini tidak bisa dibaca (weapons/weapons.ini).",
+      "weaponsFilesAreToo": "File senjata ini terlalu besar untuk dibagikan (maksimal 64 MB)."
     }
   },
   "tray": {
@@ -3387,7 +3584,9 @@
     "turnOffFailed": "Gagal mematikan suara di server ({{reason}}). Coba lagi; kalau terus gagal, cek panel Keamanan dan kesehatan server.",
     "unknownLanguage": "Perintah suara belum mengenal bahasa itu.",
     "voiceDidntStartTryTurning": "Suara tidak mau start ({{reason}}). Coba matikan lalu nyalakan lagi, atau Hapus lalu instal lagi.",
-    "voiceOnALinuxServer": "Suara di server Linux disiapkan dari halamannya."
+    "voiceOnALinuxServer": "Suara di server Linux disiapkan dari halamannya.",
+    "processorTooOldForVoice": "Prosesor komputer ini terlalu jadul untuk perintah suara: butuh AVX2, yang ada di prosesor Intel sejak 2013 dan AMD sejak 2015.",
+    "voiceProgramMissingApp": "Program suara hilang dari app. Mungkin dihapus antivirus: izinkan folder Loner-Strike di antivirus, lalu instal ulang Loner-Strike."
   },
   "webstatus": {
     "couldntSaveTheDiscordLink": "Gagal menyimpan tautan Discord ({{reason}}).",
@@ -3410,7 +3609,11 @@
     "useHttps": "Pakai https:// untuk {{host}}.",
     "useHttpsSiteOwn": "Pakai https:// untuk {{host}}. Hanya situs di komputermu sendiri (localhost) yang boleh pakai http://.",
     "waitForTheServersSetup": "Tunggu setup server selesai dulu.",
-    "websiteDownloadsDiscordServers": "Website, unduhan & Discord hanya untuk server di mesin Linux."
+    "websiteDownloadsDiscordServers": "Website, unduhan & Discord hanya untuk server di mesin Linux.",
+    "addressAlreadyUsed": "\"{{name}}\" sudah memakai {{host}}. Pilih alamat lain.",
+    "enterNameLikeStatus": "Masukkan nama seperti status.example.com.",
+    "notADiscordWebhookLink": "Itu bukan link webhook Discord. Di Discord, buka pengaturan channel (Edit Channel), lalu Integrations, lalu Webhooks. Buat webhook baru dan tekan Copy Webhook URL.",
+    "notASiteAddress": "\"{{site}}\" bukan alamat situs. Masukkan yang seperti https://example.com."
   },
   "welcome": {
     "enterWebAddressStarts": "Masukkan alamat web yang diawali https://.",
@@ -3419,5 +3622,36 @@
     "thatWebAddressDoesntLook": "Alamat web itu sepertinya salah.",
     "unknownStyle": "Gaya tidak dikenal.",
     "writePageFirstPick": "Tulis halamannya dulu, atau pilih yang bawaan."
+  },
+  "modetables": {
+    "isntLootTable": "Itu bukan tabel loot.",
+    "isntMode": "Itu bukan mode.",
+    "lootTableNeedsItems": "Tabel loot butuh 1 sampai 64 item.",
+    "modeHasNoLoot": "Mode itu tidak punya tabel loot.",
+    "tableIsntOneModes": "Tabel itu bukan milik mode ini."
+  },
+  "share": {
+    "card": {
+      "cardCouldntDrawn": "Kartu tidak bisa digambar ({{reason}}).",
+      "cardCouldntSavedPicture": "Kartu tidak bisa disimpan sebagai gambar ({{reason}}).",
+      "cardsSizeOutRange": "Ukuran kartu di luar batas.",
+      "isntPicture": "Itu bukan gambar.",
+      "pictureTooBig": "Gambar itu terlalu besar.",
+      "picturesCardArePng": "Gambar di kartu harus PNG atau JPEG.",
+      "picturesNameLettersDigits": "Nama gambar hanya boleh berisi huruf, angka, dan _.",
+      "picturesSizeOutRange": "Ukuran gambar itu di luar batas.",
+      "theresNoCardCalled": "Tidak ada kartu bernama \"{{name}}\".",
+      "thosePicturesAreToo": "Gambar-gambar itu terlalu besar kalau digabung."
+    },
+    "native": {
+      "couldntCopyPictureSave": "Gagal menyalin gambar ({{reason}}). Simpan saja gambarnya.",
+      "couldntHandPictureWindows": "Gagal menyerahkan gambar ke Windows ({{reason}}).",
+      "couldntReachClipboardSave": "Tidak bisa mengakses clipboard ({{reason}}). Simpan saja gambarnya.",
+      "lonerStrikeWindowIsnt": "Jendela Loner-Strike tidak sedang terbuka.",
+      "shareSheetDidntOpen": "Menu berbagi tidak terbuka.",
+      "shareWindowDidntOpen": "Jendela Bagikan tidak terbuka ({{reason}}).",
+      "shareWindowDidntOpenPlain": "Jendela Bagikan tidak terbuka.",
+      "systemHasNoShare": "Sistem ini tidak punya menu berbagi. Simpan atau salin gambarnya saja."
+    }
   }
 }

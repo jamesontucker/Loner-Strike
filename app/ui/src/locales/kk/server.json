@@ -216,7 +216,9 @@
     "linuxPackUnpack": "Дауыс пакеті архивтен шығарылмады.",
     "linuxServiceStays": "Оның қызметін жою мүмкін болмады.",
     "linuxSetUpFailed": "Серверде бот дауыстары орнатылмады ({{reason}}). Қайталап көр.",
-    "modelStillStopping": "Дауыс моделінің жүктелуі әлі тоқтатылуда. Бір минуттан соң қайталап көр."
+    "modelStillStopping": "Дауыс моделінің жүктелуі әлі тоқтатылуда. Бір минуттан соң қайталап көр.",
+    "copyLonerStrikeDoesnt": "Loner-Strike-тың бұл көшірмесінде Linux серверлеріне арналған жанды жолдар бағдарламасы жоқ. Қолданбаны қайта орнатсаң, түзелуі керек.",
+    "couldntDeleteVoiceModel": "Дауыс моделін жою мүмкін болмады ({{reason}})."
   },
   "browser": {
     "couldntReachLonerStrike": "Loner-Strike серверлер тізіміне қосылу мүмкін болмады.",
@@ -483,7 +485,11 @@
     "vacationAhead": "Демалыс кемінде екі күн бұрын жарияланады.",
     "vacationLonger": "Бұл маусымына берілетін {{max}} күн демалыстан көп (қалғаны: {{left}}).",
     "wantsAwp": "{{name}} тек авпер ретінде қосылады, ал сенде авпер бар.",
-    "whoSitsOut": "Бұл кеште кім ойнамайтынын таңда."
+    "whoSitsOut": "Бұл кеште кім ойнамайтынын таңда.",
+    "statsExport": {
+      "couldntFindFreeFolder": "Ол жерден бос бума атауы табылмады.",
+      "couldntSaveAboutFile": "Ақпарат файлын сақтау мүмкін болмады: {{reason}}"
+    }
   },
   "chatwords": {
     "couldntSave": "Чат командалары сақталмады ({{reason}}).",
@@ -697,7 +703,9 @@
     "serverIsntMore": "Бұл сервер енді жоқ.",
     "thatDidntFinish": "Ол аяқталмады.",
     "theCheckDidntFinish": "Тексеру аяқталмады.",
-    "thisServerRunsAHam": "Бұл серверде Loner-Strike түзеткен модуль емес, басқа Ham Sandwich модулі жұмыс істейді. Ресми модуль карта ауысқанда босатылған жадты қолданады, сондықтан серверлер одан құлайды."
+    "thisServerRunsAHam": "Бұл серверде Loner-Strike түзеткен модуль емес, басқа Ham Sandwich модулі жұмыс істейді. Ресми модуль карта ауысқанда босатылған жадты қолданады, сондықтан серверлер одан құлайды.",
+    "linkDiscordStatusChannelFirst": "Алдымен сервердің Discord күй арнасын байланыстыр («Сайт, жүктеулер және Discord»), сосын мұны қос.",
+    "pasteDiscordWebhookFirst": "Алдымен Discord арнасының вебхук сілтемесін қой, сосын мұны қос."
   },
   "creatures": {
     "check": {
@@ -1261,7 +1269,8 @@
     "stoppedBotsLearnedMaps_other": "Тоқтатылды. Боттар үйренген карталар: {{learned}} / {{count}}.",
     "theHiddenServerDidntStart": "Жасырын сервер іске қосылмады ({{reason}}).",
     "theHiddenServersStartFile": "Жасырын сервердің іске қосу файлы жазылмады ({{reason}}).",
-    "valvesServerForCameWithout": "{{game}} үшін Valve сервері ботсыз келді, ал ойыныңда оған беретін бот жоқ. «Модтар» бетін ашып, «Жөндеу» бас, содан соң қайталап көр."
+    "valvesServerForCameWithout": "{{game}} үшін Valve сервері ботсыз келді, ал ойыныңда оған беретін бот жоқ. «Модтар» бетін ашып, «Жөндеу» бас, содан соң қайталап көр.",
+    "lonerStrikeIsntSet": "Бұл ойында Loner-Strike бапталмаған"
   },
   "notify": {
     "badKind": "Бұл Career хабарландыруларының бірі емес.",
@@ -1516,7 +1525,9 @@
     "serverIsntSetUp": "Бұл сервер бапталмаған.",
     "serversConsolePasswordIsnt": "Сервердің консоль құпиясөзі әлі жоқ. Серверді бір рет іске қос.",
     "sharedControlServerMade": "Сервердегі ортақ басқару жұмыс істемейтін шақыру жасады. Қайталап көр.",
-    "startServerFirstList": "Алдымен серверді іске қос: тізім қызметі оның сенікі екенін одан сұрап тексереді."
+    "startServerFirstList": "Алдымен серверді іске қос: тізім қызметі оның сенікі екенін одан сұрап тексереді.",
+    "claimEnded": "Бұл сервердің тіркелуі аяқталды (тіркеуден шығарылды не қайта тіркелді). Қауымдастық рөлдерін қолдану үшін оны қайта тірке.",
+    "listServiceSaidNo": "Тізім қызметі бас тартты (күйі {{status}})."
   },
   "safety": {
     "couldntKeepCopy": "Көшірмесін сақтау мүмкін болмады ({{reason}}).",
@@ -1738,7 +1749,8 @@
     "verifyPutsBack_one": "Steam-нің «Verify integrity of game files» әрекеті {{game}} ойынының өз файлдарының {{count}} данасын орнына қайтарады.",
     "verifyPutsBack_other": "Steam-нің «Verify integrity of game files» әрекеті {{game}} ойынының өз файлдарының {{count}} данасын орнына қайтарады.",
     "botFilesBack": "{{game}} қайтадан Loner-Strike бот файлдарын қолданады. Қалғандарының сақтық көшірмесі бар: Loner-Strike жойылса, олар қайтады.",
-    "botFilesNotSetUp": "Loner-Strike бұл ойында әлі орнатылмаған."
+    "botFilesNotSetUp": "Loner-Strike бұл ойында әлі орнатылмаған.",
+    "couldntReadLonerStrikes": "Loner-Strike плагиндерінің include файлдарын оқу мүмкін болмады ({{reason}})."
   },
   "setupApi": {
     "couldntLookForTheGame": "Ойынды іздеу мүмкін болмады.",
@@ -1755,7 +1767,20 @@
   },
   "sharing": {
     "setUpPlayitGg": "Алдымен playit.gg бапта.",
-    "theSetupLinkExpiredStart": "Баптау сілтемесінің мерзімі бітті. Қайта баста."
+    "theSetupLinkExpiredStart": "Баптау сілтемесінің мерзімі бітті. Қайта баста.",
+    "couldntReachPlayit": "playit.gg-ге қосылу мүмкін болмады. Интернет байланысыңды тексер.",
+    "playitAgentNotFound": "playit.gg бұл компьютерді енді танымайды. Ажыратып, қайта бапта.",
+    "playitAgentTooOld": "playit.gg бұл playit көшірмесі тым ескі дейді. Оны жаңарту үшін Loner-Strike-ты жаңарт.",
+    "playitCodeExpired": "Баптау сілтемесінің мерзімі өтті. Басынан баста.",
+    "playitComputerOff": "playit.gg-де бұл компьютер өшірулі. Оны сол жерде қайта қос.",
+    "playitPickingAddress": "playit.gg әлі мекенжай таңдап жатыр. Бұған бір минуттай кетуі мүмкін.",
+    "playitSaid": "playit.gg жауабы: {{reason}}",
+    "playitSaysRestart": "playit.gg жауабы: {{reason}}. Бөлісуді тоқтатып, қайта баста.",
+    "playitTooManyComputers": "playit.gg аккаунтыңа тым көп компьютер қосылған. playit.gg-де ескілерінің бірін өшір.",
+    "playitTunnelOff": "Бұл ойынды бөлісу playit.gg-де өшірулі. Оны сол жерде қайта қос.",
+    "playitUserRejected": "Баптаудан playit.gg-де бас тартылды.",
+    "playitVerifyEmail": "playit.gg-де электрондық поштаңды раста (кіріс хаттарыңды тексер), сосын «Бөлісуді бастау» батырмасын қайта бас.",
+    "playitWantsPremium": "Бұл үшін playit.gg ақылы Premium аккаунтын сұрайды. Оның орнына «Тікелей» не виртуалды LAN қолдан."
   },
   "smartchat": {
     "anotherDownloadIsStillGoing": "Басқа жүктеу әлі жүріп жатыр. Біткенде қайталап көр.",
@@ -1801,7 +1826,8 @@
     },
     "smarterChatDoesntRun": "«ЖИ-мен сөйлесу» әзірге мұндай компьютерде жұмыс істемейді.",
     "tooSlowSoAWritten": "Тым баяу, сондықтан дайын жол қолданылар еді.",
-    "typeSomethingFirst": "Алдымен бірдеңе жаз."
+    "typeSomethingFirst": "Алдымен бірдеңе жаз.",
+    "notInTheLinuxAppYet": "«ЖИ-мен сөйлесу» Linux қолданбасында әлі жоқ: оның моделін іске қосатын бағдарламаның мұнда әзірге Linux нұсқасы жоқ."
   },
   "sounds": {
     "alreadyTrackName": "Онда бұл атаулы трек бұрыннан бар.",
@@ -2386,7 +2412,9 @@
       "noRoom": "Ойын дискісінде клип суреттеріне орын жоқ (біраз уақытқа шамамен {{gb}} GB бос орын керек).",
       "nothingRecorded": "Ойын клипті жазбай жабылды. Демоның ойнайтынын тексеру үшін оны бір рет көр, содан соң қайталап көр.",
       "oneAtATime": "Клип қазірдің өзінде жасалып жатыр. Күт немесе тоқтат.",
-      "tookTooLong": "Ойын демоны ойнатуға тым ұзақ уақыт алды, сондықтан жабылды."
+      "tookTooLong": "Ойын демоны ойнатуға тым ұзақ уақыт алды, сондықтан жабылды.",
+      "demoDamagedClipCant": "Бұл демо бүлінген, сондықтан одан клип жасау мүмкін емес.",
+      "lonerStrikeHitInternal": "Клип жасау кезінде Loner-Strike ішкі қатеге тап болды."
     },
     "community": {
       "atMostScreenshots": "Ең көбі {{max}} скриншот.",
@@ -2450,7 +2478,17 @@
       "theGraphHasProblemsFix": "Графта мәселелер бар. Алдымен оларды Режимдер студиясында түзет.",
       "thePackageHasTheSame": "Пакетте бір файл бірнеше рет бар ({{clashed}}). Авторынан оны қайта жинауды сұра.",
       "thePackageWouldBeOver": "Пакет 1 ГБ-тан асып кетеді.",
-      "thisMapWasSharedWithout": "Бұл карта өңделетін бастапқы файлдарсыз бөлісілген, сондықтан оның ремиксін жасауға болмайды."
+      "thisMapWasSharedWithout": "Бұл карта өңделетін бастапқы файлдарсыз бөлісілген, сондықтан оның ремиксін жасауға болмайды.",
+      "couldntGetClassAsks": "{{name}} класын Қауымдастықтан алу мүмкін болмады. Ол алдымен сұрайды: {{question}} Орнату үшін {{item}} бетін Қауымдастықта аш.",
+      "couldntGetClassCommunity": "{{name}} класын Қауымдастықтан алу мүмкін болмады ({{reason}}).",
+      "couldntGetClassPlain": "{{name}} класын Қауымдастықтан алу мүмкін болмады.",
+      "couldntGetCreatureAsks": "{{name}} тіршілік иесін Қауымдастықтан алу мүмкін болмады. Ол алдымен сұрайды: {{question}} Орнату үшін {{item}} бетін Қауымдастықта аш.",
+      "couldntGetCreatureCommunity": "{{name}} тіршілік иесін Қауымдастықтан алу мүмкін болмады ({{reason}}).",
+      "couldntGetCreaturePlain": "{{name}} тіршілік иесін Қауымдастықтан алу мүмкін болмады.",
+      "couldntGetWeaponAsks": "{{name}} қаруын Қауымдастықтан алу мүмкін болмады. Ол алдымен сұрайды: {{question}} Орнату үшін {{item}} бетін Қауымдастықта аш.",
+      "couldntGetWeaponCommunity": "{{name}} қаруын Қауымдастықтан алу мүмкін болмады ({{reason}}).",
+      "couldntGetWeaponPlain": "{{name}} қаруын Қауымдастықтан алу мүмкін болмады.",
+      "customWeaponsNeedEach": "Оның арнайы қарулары бір-біріне тұйық шеңбер бойынша тәуелді, сондықтан олар орнатылмады."
     },
     "communitylib": {
       "couldntCopyToTheServer": "{{name}} серверге көшірілмеді ({{reason}}).",
@@ -2484,7 +2522,11 @@
       "theresNoEarlierVersion": "Сақталған бұрынғы нұсқа жоқ.",
       "theresNoGameModeStudio": "Онда Режимдер студиясының графы жоқ.",
       "theresNoNewerVersion": "Тізімде жаңарақ нұсқа жоқ.",
-      "thisServerHasNoGame": "Бұл серверде әлі режимдер мәзірі жоқ. Алдымен оны орнат («Модтар»)."
+      "thisServerHasNoGame": "Бұл серверде әлі режимдер мәзірі жоқ. Алдымен оны орнат («Модтар»).",
+      "newVersionDropsUsedMany": "Жаңа нұсқада {{names}} енді жоқ, ал оларды {{users}} әлі қолданады; өзіңдегі бұрынғысы қалды.",
+      "newVersionDropsUsedOne": "Жаңа нұсқада {{names}} енді жоқ, ал оны {{users}} әлі қолданады; өзіңдегі бұрынғысы қалды.",
+      "notRemovedStillSpawnMany": "Алынбады: {{names}} әлі де оның тіршілік иелерін шығарады. Алдымен оларды алып таста не өзгерт.",
+      "notRemovedStillSpawnsOne": "Алынбады: {{names}} әлі де оның тіршілік иелерін шығарады. Алдымен оны алып таста не өзгерт."
     },
     "compile": {
       "addCordonBoxFirst": "Алдымен кордон қорабын қос.",
@@ -2987,7 +3029,10 @@
       "theMapCouldntBeCopied": "Карта көшірілмеді ({{reason}}).",
       "theresNoSimulationRunning": "Жүріп жатқан симуляция жоқ.",
       "yourNightBusyGame": "Counter-Strike ашық. Оны жауып, «Боттар ойнасын» батырмасын бас.",
-      "yourNightBusyServer": "«{{name}}» серверің жұмыс істеп тұр. Оны тоқтатып, «Боттар ойнасын» батырмасын бас."
+      "yourNightBusyServer": "«{{name}}» серверің жұмыс істеп тұр. Оны тоқтатып, «Боттар ойнасын» батырмасын бас.",
+      "mapHasNoPlan": "Бұл картада \"{{name}}\" деген {{side}} жоспары жоқ. Алдымен оны «Тактика» бөлімінде сақта.",
+      "pickLeastOneStock": "Салыстырып сынау үшін кемінде бір стандарт қаруды таңда.",
+      "pickOneGamesCustom": "Сынау үшін осы ойынның арнайы қаруларының бірін таңда."
     },
     "hints": {
       "couldntMakeTheMapsFolder": "Карталар бумасы жасалмады ({{reason}}).",
@@ -3068,7 +3113,16 @@
       "saved": "{{file}} болып сақталды.",
       "thatFileHasNoKinds": "Бұл файлда адам типтері жоқ ([archetypes] бөлімі). Бұл people.ini ме?",
       "theresNoEarlierPeopleIni": "Сақталған бұрынғы people.ini жоқ.",
-      "thisServerIsOnAnother": "Бұл сервер басқа компьютерде: оның бот тұлғаларын сол жерде өңде."
+      "thisServerIsOnAnother": "Бұл сервер басқа компьютерде: оның бот тұлғаларын сол жерде өңде.",
+      "botsDontType": "Боттар \"{{lang}}\" тілінде жазбайды.",
+      "notSaved": "Сақталмады: {{text}}",
+      "notSavedIsntHobby": "Сақталмады: \"{{id}}\" — хобби id-і емес.",
+      "notSavedWhatBots": "Сақталмады: боттардың {{lang}} тілінде {{name}} үшін айтатын сөзі (\"{{word}}\"): {{text}}.",
+      "played": {
+        "theresRoomNamedBots": "Есімі бар {{max}} ботқа ғана орын бар, ол толды: алдымен біреуін шығар."
+      },
+      "thatsOverMbNot": "Бұл 1 MB-тан асады: бот профилі емес.",
+      "theresRoomNamedBots": "Есімі бар {{max}} ботқа ғана орын бар, ол толды: азырақ әкел не алдымен кейбірін шығар."
     },
     "playercfg": {
       "couldntKeepCopyOld": "Ескі {{file}} көшірмесі сақталмады: {{reason}}",
@@ -3427,7 +3481,150 @@
         "cantRename": "{{path}} файлына өз атауын беру мүмкін болмады ({{reason}})."
       },
       "shownBytes": "Бұл ойын үшін тым ұзын. Онда {{max}} қарапайым әріпке (A–Z), не диакритикалық белгісі бар, кирилл не грек әріптерімен шамамен {{half}}, не қытай, жапон не корей тілінде {{third}} таңбаға орын бар.",
-      "shownUndrawn": "Ойын бұл әріптердің кейбірін сала алмайды: ойыншылар шаршыларды не әріптерді қате ретпен көреді. Ағылшын, диакритикалық белгісі бар, грек, кирилл, қытай, жапон және корей әріптері жұмыс істейді."
+      "shownUndrawn": "Ойын бұл әріптердің кейбірін сала алмайды: ойыншылар шаршыларды не әріптерді қате ретпен көреді. Ағылшын, диакритикалық белгісі бар, грек, кирилл, қытай, жапон және корей әріптері жұмыс істейді.",
+      "couldntRemove": "{{path}} жою мүмкін болмады: {{reason}}",
+      "fileTooBigSettings": "Бұл файл баптаулар файлы болу үшін тым үлкен."
+    },
+    "botTest": {
+      "addSpawnPointsFirst": "Алдымен спавн нүктелерін қос: боттарға бастайтын орын керек (террорист спавны, info_player_deathmatch, және CT спавны, info_player_start).",
+      "botsArentTryingMap": "Қазір боттар картаны сынап жатқан жоқ.",
+      "compileDidntFinish": "Компиляция аяқталмады.",
+      "compilerWasStartedSomething": "Компиляторды басқа бірдеңе іске қосты.",
+      "couldntKeepResult": "Нәтижені сақтау мүмкін болмады ({{reason}}).",
+      "isntGameModesId": "Бұл ойын режимінің id-і емес (әріптер, сандар, _ және -, ең көбі 32).",
+      "lonerStrikeHitInternal": "Боттар картаны сынап жатқанда Loner-Strike ішкі қатеге тап болды. Қайталап көр, ал қайталана берсе, «Баптаулар» ішінен диагностиканы көшір.",
+      "mapCantKeepResult": "Бұл карта нәтижені сақтай алмайды.",
+      "mapSimulatorWasStarted": "Карта симуляторын басқа бірдеңе іске қосты.",
+      "setupStartedSomethingElse": "Боттар картаны үйреніп жатқанда баптау басқа нәрсені іске қосты.",
+      "simulationMadeNoReport": "Симуляция есеп жасамады.",
+      "simulationsReportCouldntRead": "Симуляция есебін оқу мүмкін болмады.",
+      "teachingBotsDidntStart": "Боттарды үйрету басталмады.",
+      "tookTooLongWas": "Тым ұзаққа созылды, сондықтан тоқтатылды.",
+      "tryingMapBotsCompiles": "Картаны боттармен сынау алдымен оны компиляциялайды, ал компиляцияға SDHLT керек — тегін GoldSrc карта компиляторы. Алдымен оны «Компиляциялау» панелінен жүктеп ал."
+    },
+    "botchat": {
+      "botsDontType": "Боттар \"{{lang}}\" тілінде жазбайды.",
+      "couldntPutBack": "{{file}} қайтару мүмкін болмады: {{reason}}",
+      "serverAnotherComputerEdit": "Бұл сервер басқа компьютерде: оның бот чатын сол жерде өңде.",
+      "theresNoEarlierCopy": "{{lang}} жолдарыңның бұрынғы көшірмесі сақталмаған."
+    },
+    "drillShare": {
+      "downloadHasNoDrill": "Жүктелген файлда сценарий жоқ.",
+      "downloadsDrillDoesntCheck": "Жүктелген сценарий тексеруден өтпеді ({{reason}}), сондықтан қосылмады.",
+      "downloadsFileIsntLoner": "Жүктелген файл Loner-Strike сценарийі емес, сондықтан қосылмады.",
+      "drillDownloadIsntOne": "Жүктелген сценарий оның Қауымдастық бетінде айтылғандай емес (басқа карта не түрі), сондықтан қосылмады.",
+      "drillFileHasSomething": "Сценарий файлында сценарийде болмайтын нәрсе бар ({{part}}\"{{key}}\"), сондықтан қосылмады.",
+      "drillFileTooBig": "Сценарий файлы сценарий болу үшін тым үлкен, сондықтан қосылмады.",
+      "drillHasMoreThan": "Сценарийдегі нүктелер тым көп (ең көбі {{max}}), сондықтан қосылмады.",
+      "drillTooBigShare": "Сценарий бөлісу үшін тым үлкен.",
+      "drillsDownloadHasFile": "Сценарийдің жүктелген файлында сценарийде болмайтын файл бар (\"{{name}}\"), сондықтан қосылмады."
+    },
+    "modelists": {
+      "couldntRead": "{{path}} оқу мүмкін болмады."
+    },
+    "playerSkins": {
+      "clanTagModelIsnt": "Бұл клан тегін не модельді қолдануға болмайды.",
+      "couldntFindPlaceModel": "Модельден ол орын табылмады.",
+      "couldntSaveSkin": "Скинді сақтау мүмкін болмады.",
+      "couldntWrite": "{{path}} жазу мүмкін болмады: {{reason}}",
+      "isntStockPlayerModel": "Бұл ойынның стандарт ойыншы моделі емес.",
+      "isntWeaponPlayerModel": "Бұл Скиндер студиясы білетін қару не ойыншы моделі емес.",
+      "logoDidntLandModel": "Логотип модельге түспеді.",
+      "logoEmpty": "Бұл логотип бос.",
+      "logoIsntReadablePng": "Бұл логотип оқылатын PNG емес.",
+      "noneThosePlacesModel": "Ол орындардың ешқайсысы бұл модельде жоқ.",
+      "playerModelIsntYour": "Бұл ойыншы моделі сенің ойыныңда жоқ.",
+      "skinIsntPlayerSkin": "Бұл скин ойыншы скині емес.",
+      "skinsModelIsntYour": "Бұл скиннің моделі сенің ойыныңда жоқ.",
+      "stickersDontGoHands": "Стикерлер қолдарға жапсырылмайды.",
+      "vipsSkinCantWorn": "VIP скинін командада киюге болмайды.",
+      "weaponIsntYourGame": "Бұл қару сенің ойыныңда жоқ."
+    },
+    "skinParts": {
+      "amount": "Мөлшері 0-ден 100-ге дейін.",
+      "hueTurnDegrees": "Реңкті бұру -360 мен 360 градус аралығында болады.",
+      "isntColorRrggbb": "Бұл түс емес (#rrggbb).",
+      "isntSomethingSkinStudio": "Скиндер студиясы бұған скин жасай алмайды.",
+      "isntYourGame": "Бұл сенің ойыныңда жоқ.",
+      "nameNewSkin": "Жаңа скинге ат бер.",
+      "recolorModeTintHue": "Қайта бояу режимі: tint, hue немесе color.",
+      "sayColorRrggbb": "Түсті көрсет (#rrggbb).",
+      "sayHowFarTurn": "Реңкті қаншалықты бұру керегін көрсет (-180 мен 180 градус аралығында).",
+      "sayWeaponAkDeagle": "Қаруды (ak47, deagle, player:gign, hands...) не скиннің id-ін көрсет.",
+      "sayWhichPartId": "Қай бөлігін көрсет (id-ін не атауын: grip, barrel, slide...).",
+      "skinDamaged": "Бұл скин бүлінген.",
+      "skinNot": "Бұл скин {{weapon}} үшін емес, {{skin}} үшін."
+    },
+    "skinTrim": {
+      "couldntSaveSkin": "Скинді сақтау мүмкін болмады.",
+      "isntColor": "Бұл түс емес.",
+      "noneWeaponsModelsYour": "Ойыныңдағы бұл қару модельдерінің ешқайсысында Loner-Strike білетін әшекей жоқ.",
+      "weaponHasNoTrim": "Бұл қаруда қайта бояйтын әшекей жоқ.",
+      "weaponIsntYourGame": "Бұл қару сенің ойыныңда жоқ."
+    },
+    "skins": {
+      "addYourGamebananaProfile": "GameBanana профиль сілтемеңді қос: Қауымдастық сенің бөліскендеріңді GameBanana аккаунтыңның атымен көрсетеді.",
+      "changedDidntReadBack": "Өзгертілген {{path}} қайта оқылмады: {{reason}}",
+      "couldntFindPlaceModel": "Бұл модельден ол орын табылмады.",
+      "couldntSaveSkin": "Скинді сақтау мүмкін болмады: {{reason}}",
+      "downloadHasNoSkin": "Жүктелген файлда скин жоқ.",
+      "giveYourSkinName": "Скиніңе ат бер.",
+      "handsGoServerInside": "Қолдар серверге әр қарудың көрініс моделінің ішінде барады: қару скинін жібер.",
+      "handsSkinCanOnly": "Қол скині тек қол текстураларын өзгерте алады.",
+      "isntLonerStrikeSkin": "Бұл Loner-Strike скин файлы емес (не ол жаңарақ нұсқадан).",
+      "isntSavedSkin": "Бұл сақталған скин емес.",
+      "isntWeaponModel": "Бұл қару моделі емес.",
+      "lonerStrikeHitInternal": "«Қару скиндері» бөлімінде Loner-Strike ішкі қатеге тап болды. Қайталап көр.",
+      "modelCanHaveMost": "Модельде ең көбі {{max}} стикер болады.",
+      "modelIsntGameFolder": "Бұл модель ойын бумасында жоқ.",
+      "modelKeepsTexturesAnother": "Бұл модель текстураларын басқа файлда сақтайды.",
+      "nobodyPlaysServerCondition": "Ол серверде ешкім {{name}} болып ойнамайды: бұл Condition Zero класы, ал серверде Counter-Strike 1.6 жұмыс істейді.",
+      "noneYourGamesView": "Ойыныңдағы көрініс модельдерінің ешқайсысында ол қол текстуралары жоқ.",
+      "nothingSkinFitsYour": "Бұл скиннің ештеңесі ойыныңның модельдеріне сай келмейді. {{details}}",
+      "pictureEmpty": "Бұл сурет бос.",
+      "pictureIsntReadable": "Бұл суретті оқу мүмкін емес.",
+      "pictureIsntReadablePng": "Бұл сурет оқылатын PNG емес (ең көбі 1024×1024).",
+      "pictureIsntReadablePngPlain": "Бұл сурет оқылатын PNG емес.",
+      "pictureTexture": "Сурет {{width}}×{{height}}, ал текстура {{w}}×{{h}}.",
+      "pictureTooBig": "Бұл сурет тым үлкен.",
+      "skinDoesntChangeAny": "Бұл скин ешбір текстураны өзгертпейді.",
+      "skinDownloadAnotherWeapon": "Жүктелген скин оның Қауымдастық бетінде айтылғаннан басқа қаруға арналған, сондықтан қосылмады.",
+      "skinFileDamaged": "Бұл скин файлы бүлінген.",
+      "skinHasModelUnknown": "Бұл скиннің моделі белгісіз жерде тұр.",
+      "skinHasNoModels": "Бұл скинде модельдер жоқ.",
+      "skinHasTextureImpossible": "Бұл скиндегі бір текстураның өлшемі мүмкін емес.",
+      "skinHasTextureWithout": "Бұл скинде суреті жоқ текстура бар.",
+      "skinHasTooMany": "Бұл скинде текстуралар тым көп.",
+      "skinIsnt": "Бұл скин қосулы емес.",
+      "skinNamesFileIsnt": "Бұл скин қару моделі емес файлды көрсетеді.",
+      "skinTooBigShare": "Скин бөлісу үшін тым үлкен.",
+      "skinWeaponLonerStrike": "Бұл скин Loner-Strike білмейтін қаруға арналған.",
+      "skinsDownloadHasFile": "Скиннің жүктелген файлында скинде болмайтын файл бар (\"{{name}}\"), сондықтан қосылмады.",
+      "skinsWeaponIsntYour": "Бұл скиннің қаруы сенің ойыныңда жоқ (Қарулар студиясынан өшірілген қару ма?).",
+      "stickersLandMoreTexture": "Стикерлер Скиндер студиясы бір рет өңдей алатыннан көбірек текстураға түседі (бұл модельдің текстуралары әдеттен тыс үлкен).",
+      "vipsModelCantGo": "VIP моделі серверге жеке бара алмайды.",
+      "weaponStudioWeaponsSkin": "Қарулар студиясындағы қарудың скині серверге сол қарумен бірге барады (Қарулар студиясындағы «Қаруларымды жіберу»)."
+    },
+    "standalone": {
+      "couldntCopyAmxx": "{{plugin}}.amxx көшіру мүмкін болмады ({{reason}}).",
+      "couldntMakeExportsFolder": "Экспорт бумасын жасау мүмкін болмады ({{reason}}).",
+      "couldntMakeExportsWork": "Экспорттың жұмыс бумасын жасау мүмкін болмады ({{reason}}).",
+      "couldntSaveExport": "Экспортты сақтау мүмкін болмады ({{reason}})."
+    },
+    "weaponSend": {
+      "cantNamedWeaponsIni": "Мұны weapons.ini ішінде атауға болмайды.",
+      "couldntSaveWeaponsIni": "weapons.ini сақтау мүмкін болмады ({{reason}})."
+    },
+    "weaponShare": {
+      "addYourGamebananaProfile": "GameBanana профиль сілтемеңді қос: бөлісілген қаруларға GameBanana аккаунтыңның аты беріледі.",
+      "downloadHasNoWeapon": "Бұл жүктелген файлда қару жоқ (weapons/weapons.ini).",
+      "packageCantNamedWeapons": "Бұл пакетті weapons.ini ішінде атауға болмайды.",
+      "theresNoWeaponCalled": "Қаруларыңның арасында {{name}} деген қару жоқ. Алдымен оны Қарулар студиясында сақта.",
+      "usesMoreThanYour": "Ол өз қаруларыңның тым көбін қолданады (ең көбі {{max}}): бір мезетте азырақ бөліс.",
+      "weaponNeedsMoreThan": "Бұл қаруға 8-ден көп басқа қару керек: бір мезетте азырақ бөліс.",
+      "weaponsArentNamedWho": "Оның қаруларына бөліскен адамның аты берілмеген: ол орнатылмады.",
+      "weaponsDownloadCantRead": "Бұл жүктелген файлдағы қаруларды оқу мүмкін емес (weapons/weapons.ini).",
+      "weaponsFilesAreToo": "Қарудың файлдары бөлісу үшін тым үлкен (ең көбі 64 MB)."
     }
   },
   "tray": {
@@ -3458,7 +3655,9 @@
     "turnOffFailed": "Серверде дауыс өшірілмеді ({{reason}}). Қайталап көр; бәрібір болмаса, сервердің «Қауіпсіздік және күй» панелін тексер.",
     "unknownLanguage": "Дауыстық командалар бұл тілді білмейді.",
     "voiceDidntStartTryTurning": "Дауыс іске қосылмады ({{reason}}). Оны өшіріп, қайта қосып көр немесе жойып, қайта орнат.",
-    "voiceOnALinuxServer": "Linux сервердегі дауыс оның бетінен бапталады."
+    "voiceOnALinuxServer": "Linux сервердегі дауыс оның бетінен бапталады.",
+    "processorTooOldForVoice": "Бұл компьютердің процессоры дауыстық командалар үшін тым ескі: оларға AVX2 керек, ол Intel процессорларында 2013 жылдан, AMD-де 2015 жылдан бар.",
+    "voiceProgramMissingApp": "Қолданбада дауыс бағдарламасы жоқ. Оны антивирус жойған болуы мүмкін: антивируста Loner-Strike бумасына рұқсат бер, сосын Loner-Strike-ты қайта орнат."
   },
   "webstatus": {
     "couldntSaveTheDiscordLink": "Discord сілтемесі сақталмады ({{reason}}).",
@@ -3481,7 +3680,11 @@
     "useHttps": "{{host}} үшін https:// қолдан.",
     "useHttpsSiteOwn": "{{host}} үшін https:// қолдан. Тек өз компьютеріңдегі сайт (localhost) http:// қолдана алады.",
     "waitForTheServersSetup": "Алдымен сервер баптауының біткенін күт.",
-    "websiteDownloadsDiscordServers": "«Сайт, жүктеулер және Discord» Linux машинасындағы серверлерге арналған."
+    "websiteDownloadsDiscordServers": "«Сайт, жүктеулер және Discord» Linux машинасындағы серверлерге арналған.",
+    "addressAlreadyUsed": "\"{{name}}\" {{host}} мекенжайын қолданып тұр. Басқа мекенжай таңда.",
+    "enterNameLikeStatus": "status.example.com сияқты атау енгіз.",
+    "notADiscordWebhookLink": "Бұл Discord вебхук сілтемесі емес. Discord-та арна баптауларын аш (Edit Channel), сосын Integrations, сосын Webhooks. Жаңа вебхук жасап, Copy Webhook URL бас.",
+    "notASiteAddress": "\"{{site}}\" — сайт мекенжайы емес. https://example.com сияқты мекенжай енгіз."
   },
   "welcome": {
     "enterWebAddressStarts": "https:// деп басталатын веб-мекенжай енгіз.",
@@ -3490,5 +3693,36 @@
     "thatWebAddressDoesntLook": "Бұл веб-мекенжай дұрыс емес сияқты.",
     "unknownStyle": "Белгісіз стиль.",
     "writePageFirstPick": "Алдымен бетті жаз немесе кіріктірілгенін таңда."
+  },
+  "modetables": {
+    "isntLootTable": "Бұл лут кестесі емес.",
+    "isntMode": "Бұл режим емес.",
+    "lootTableNeedsItems": "Лут кестесінде 1-ден 64-ке дейін зат болуы керек.",
+    "modeHasNoLoot": "Бұл режимде лут кестелері жоқ.",
+    "tableIsntOneModes": "Бұл кесте осы режимге тиесілі емес."
+  },
+  "share": {
+    "card": {
+      "cardCouldntDrawn": "Карточканы салу мүмкін болмады ({{reason}}).",
+      "cardCouldntSavedPicture": "Карточканы сурет ретінде сақтау мүмкін болмады ({{reason}}).",
+      "cardsSizeOutRange": "Карточканың өлшемі рұқсат етілген шектен тыс.",
+      "isntPicture": "Бұл сурет емес.",
+      "pictureTooBig": "Бұл сурет тым үлкен.",
+      "picturesCardArePng": "Карточкадағы суреттер PNG не JPEG болады.",
+      "picturesNameLettersDigits": "Сурет атауында тек әріптер, сандар және _ болады.",
+      "picturesSizeOutRange": "Бұл суреттің өлшемі рұқсат етілген шектен тыс.",
+      "theresNoCardCalled": "\"{{name}}\" деген карточка жоқ.",
+      "thosePicturesAreToo": "Бұл суреттер бірге алғанда тым үлкен."
+    },
+    "native": {
+      "couldntCopyPictureSave": "Суретті көшіру мүмкін болмады ({{reason}}). Оның орнына сақта.",
+      "couldntHandPictureWindows": "Суретті Windows-қа беру мүмкін болмады ({{reason}}).",
+      "couldntReachClipboardSave": "Алмасу буферіне қол жеткізу мүмкін болмады ({{reason}}). Оның орнына суретті сақта.",
+      "lonerStrikeWindowIsnt": "Loner-Strike терезесі ашық емес.",
+      "shareSheetDidntOpen": "Бөлісу мәзірі ашылмады.",
+      "shareWindowDidntOpen": "Бөлісу терезесі ашылмады ({{reason}}).",
+      "shareWindowDidntOpenPlain": "Бөлісу терезесі ашылмады.",
+      "systemHasNoShare": "Бұл жүйеде бөлісу мәзірі жоқ. Оның орнына суретті сақта не көшір."
+    }
   }
 }

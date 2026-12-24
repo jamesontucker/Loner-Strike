@@ -227,7 +227,9 @@
     "linuxPackUnpack": "Pachetul de voci nu s-a putut dezarhiva.",
     "linuxServiceStays": "Serviciul lui nu s-a putut elimina.",
     "linuxSetUpFailed": "Nu s-au putut instala vocile boților pe server ({{reason}}). Încearcă din nou.",
-    "modelStillStopping": "Descărcarea modelului de voce încă se oprește. Încearcă din nou peste un minut."
+    "modelStillStopping": "Descărcarea modelului de voce încă se oprește. Încearcă din nou peste un minut.",
+    "copyLonerStrikeDoesnt": "Copia asta de Loner-Strike nu include programul de replici live pentru serverele Linux. Reinstalarea aplicației ar trebui să rezolve asta.",
+    "couldntDeleteVoiceModel": "Nu s-a putut șterge modelul de voce ({{reason}})."
   },
   "browser": {
     "couldntReachLonerStrike": "Nu s-a putut contacta lista de servere Loner-Strike.",
@@ -494,7 +496,11 @@
     "vacationAhead": "Vacanța se anunță cu cel puțin două zile înainte.",
     "vacationLonger": "Depășește zilele de vacanță pe sezon (maximum {{max}}, au mai rămas {{left}}).",
     "wantsAwp": "{{name}} intră doar ca AWPer, iar tu ai deja unul.",
-    "whoSitsOut": "Alege cine stă pe bancă în seara asta."
+    "whoSitsOut": "Alege cine stă pe bancă în seara asta.",
+    "statsExport": {
+      "couldntFindFreeFolder": "Nu s-a găsit acolo un nume de folder liber.",
+      "couldntSaveAboutFile": "Nu s-a putut salva fișierul de descriere: {{reason}}"
+    }
   },
   "chatwords": {
     "couldntSave": "Nu s-au putut salva comenzile de chat ({{reason}}).",
@@ -708,7 +714,9 @@
     "serverIsntMore": "Serverul ăsta nu mai există.",
     "thatDidntFinish": "N-a terminat.",
     "theCheckDidntFinish": "Verificarea n-a terminat.",
-    "thisServerRunsAHam": "Serverul ăsta rulează un modul Ham Sandwich care nu e cel reparat de Loner-Strike. Modulul oficial folosește memorie eliberată la schimbarea hărții, iar serverele dau crash din cauza lui."
+    "thisServerRunsAHam": "Serverul ăsta rulează un modul Ham Sandwich care nu e cel reparat de Loner-Strike. Modulul oficial folosește memorie eliberată la schimbarea hărții, iar serverele dau crash din cauza lui.",
+    "linkDiscordStatusChannelFirst": "Conectează întâi canalul de stare de Discord al serverului (Site, descărcări și Discord), apoi pornește asta.",
+    "pasteDiscordWebhookFirst": "Lipește întâi linkul webhookului canalului de Discord, apoi pornește asta."
   },
   "creatures": {
     "check": {
@@ -1290,7 +1298,8 @@
     "stoppedBotsLearnedMaps_other": "Oprit. Boții au învățat {{learned}} din {{count}} de hărți.",
     "theHiddenServerDidntStart": "Serverul ascuns nu a pornit ({{reason}}).",
     "theHiddenServersStartFile": "Fișierul de pornire al serverului ascuns nu a putut fi scris ({{reason}}).",
-    "valvesServerForCameWithout": "Serverul Valve pentru {{game}} a venit fără boți, iar jocul tău n-are ce să-i împrumute. Deschide Moduri și apasă „Repară”, apoi încearcă din nou."
+    "valvesServerForCameWithout": "Serverul Valve pentru {{game}} a venit fără boți, iar jocul tău n-are ce să-i împrumute. Deschide Moduri și apasă „Repară”, apoi încearcă din nou.",
+    "lonerStrikeIsntSet": "Loner-Strike nu e configurat în jocul ăsta"
   },
   "notify": {
     "badKind": "Nu e una dintre notificările Career.",
@@ -1545,7 +1554,9 @@
     "serverIsntSetUp": "Serverul ăsta nu e instalat.",
     "serversConsolePasswordIsnt": "Parola RCON a serverului nu e încă acolo. Pornește serverul o dată.",
     "sharedControlServerMade": "Controlul comun de pe server a creat o invitație care nu merge. Încearcă din nou.",
-    "startServerFirstList": "Pornește întâi serverul: serviciul de liste verifică dacă e al tău întrebându-l."
+    "startServerFirstList": "Pornește întâi serverul: serviciul de liste verifică dacă e al tău întrebându-l.",
+    "claimEnded": "Revendicarea serverului s-a încheiat (a fost anulată sau serverul a fost revendicat din nou). Revendică-l din nou ca să folosești rolurile comunității.",
+    "listServiceSaidNo": "Serviciul listei a refuzat (status {{status}})."
   },
   "safety": {
     "couldntKeepCopy": "Nu s-a putut păstra o copie ({{reason}}).",
@@ -1770,7 +1781,8 @@
     "verifyPutsBack_few": "„Verifică integritatea fișierelor jocului” din Steam va pune la loc {{count}} fișiere originale ale jocului {{game}}.",
     "verifyPutsBack_other": "„Verifică integritatea fișierelor jocului” din Steam va pune la loc {{count}} de fișiere originale ale jocului {{game}}.",
     "botFilesBack": "{{game}} are din nou fișierele de boți de la Loner-Strike. Pentru celelalte există backup: dacă scoți Loner-Strike, ele revin.",
-    "botFilesNotSetUp": "Loner-Strike nu e încă instalat în jocul ăsta."
+    "botFilesNotSetUp": "Loner-Strike nu e încă instalat în jocul ăsta.",
+    "couldntReadLonerStrikes": "Nu s-au putut citi fișierele include ale pluginurilor Loner-Strike ({{reason}})."
   },
   "setupApi": {
     "couldntLookForTheGame": "Nu s-a putut căuta jocul.",
@@ -1787,7 +1799,20 @@
   },
   "sharing": {
     "setUpPlayitGg": "Configurează întâi playit.gg.",
-    "theSetupLinkExpiredStart": "Linkul de configurare a expirat. Începe din nou."
+    "theSetupLinkExpiredStart": "Linkul de configurare a expirat. Începe din nou.",
+    "couldntReachPlayit": "Nu s-a putut contacta playit.gg. Verifică conexiunea la internet.",
+    "playitAgentNotFound": "playit.gg nu mai recunoaște calculatorul ăsta. Deconectează-l și configurează-l din nou.",
+    "playitAgentTooOld": "playit.gg spune că versiunea asta de playit e prea veche. Actualizează Loner-Strike ca s-o actualizezi.",
+    "playitCodeExpired": "Linkul de configurare a expirat. Începe din nou.",
+    "playitComputerOff": "Calculatorul ăsta e oprit pe playit.gg. Pornește-l din nou de acolo.",
+    "playitPickingAddress": "playit.gg încă alege o adresă. Poate dura un minut.",
+    "playitSaid": "playit.gg a răspuns: {{reason}}",
+    "playitSaysRestart": "playit.gg spune: {{reason}}. Oprește partajarea și pornește-o din nou.",
+    "playitTooManyComputers": "Contul tău playit.gg are prea multe calculatoare conectate. Elimină unul vechi de pe playit.gg.",
+    "playitTunnelOff": "Partajarea pentru jocul ăsta e oprită pe playit.gg. Pornește-o din nou de acolo.",
+    "playitUserRejected": "Configurarea a fost anulată pe playit.gg.",
+    "playitVerifyEmail": "Confirmă-ți emailul pe playit.gg (verifică inboxul), apoi apasă din nou Pornește partajarea.",
+    "playitWantsPremium": "playit.gg cere un cont Premium plătit pentru asta. Folosește Direct sau un LAN virtual în schimb."
   },
   "smartchat": {
     "anotherDownloadIsStillGoing": "Altă descărcare e încă în curs. Încearcă din nou când termină.",
@@ -1833,7 +1858,8 @@
     },
     "smarterChatDoesntRun": "Conversația AI nu merge încă pe genul ăsta de calculator.",
     "tooSlowSoAWritten": "Prea lent, așa că s-ar folosi o replică scrisă.",
-    "typeSomethingFirst": "Scrie întâi ceva."
+    "typeSomethingFirst": "Scrie întâi ceva.",
+    "notInTheLinuxAppYet": "Conversația AI nu e încă în aplicația pentru Linux: programul care îi rulează modelul nu are deocamdată o versiune pentru Linux aici."
   },
   "sounds": {
     "alreadyTrackName": "Acolo e deja o melodie cu numele ăsta.",
@@ -2424,7 +2450,9 @@
       "noRoom": "Nu e loc pentru imaginile clipului pe discul jocului (are nevoie de cam {{gb}} GB liberi o vreme).",
       "nothingRecorded": "Jocul s-a închis fără să înregistreze clipul. Urmărește demo-ul o dată să vezi că rulează, apoi încearcă din nou.",
       "oneAtATime": "Se face deja un clip. Așteaptă-l sau oprește-l.",
-      "tookTooLong": "Jocului i-a luat prea mult să redea demo-ul, așa că a fost închis."
+      "tookTooLong": "Jocului i-a luat prea mult să redea demo-ul, așa că a fost închis.",
+      "demoDamagedClipCant": "Demo-ul ăsta e deteriorat, așa că nu se poate face un clip din el.",
+      "lonerStrikeHitInternal": "Loner-Strike a dat de o eroare internă când făcea clipul."
     },
     "community": {
       "atMostScreenshots": "Capturi de ecran: maximum {{max}}.",
@@ -2489,7 +2517,17 @@
       "theGraphHasProblemsFix": "Graful are probleme. Repară-le întâi în Studioul de moduri.",
       "thePackageHasTheSame": "Pachetul are același fișier de mai multe ori ({{clashed}}). Roagă-l pe autor să-l reîmpacheteze.",
       "thePackageWouldBeOver": "Pachetul ar avea peste 1 GB.",
-      "thisMapWasSharedWithout": "Harta asta a fost partajată fără sursa editabilă, deci nu poate fi remixată."
+      "thisMapWasSharedWithout": "Harta asta a fost partajată fără sursa editabilă, deci nu poate fi remixată.",
+      "couldntGetClassAsks": "Nu s-a putut lua clasa {{name}} din Comunitate. Întreabă întâi: {{question}} Deschide {{item}} în Comunitate ca s-o instalezi.",
+      "couldntGetClassCommunity": "Nu s-a putut lua clasa {{name}} din Comunitate ({{reason}}).",
+      "couldntGetClassPlain": "Nu s-a putut lua clasa {{name}} din Comunitate.",
+      "couldntGetCreatureAsks": "Nu s-a putut lua creatura {{name}} din Comunitate. Întreabă întâi: {{question}} Deschide {{item}} în Comunitate ca s-o instalezi.",
+      "couldntGetCreatureCommunity": "Nu s-a putut lua creatura {{name}} din Comunitate ({{reason}}).",
+      "couldntGetCreaturePlain": "Nu s-a putut lua creatura {{name}} din Comunitate.",
+      "couldntGetWeaponAsks": "Nu s-a putut lua arma {{name}} din Comunitate. Întreabă întâi: {{question}} Deschide {{item}} în Comunitate ca s-o instalezi.",
+      "couldntGetWeaponCommunity": "Nu s-a putut lua arma {{name}} din Comunitate ({{reason}}).",
+      "couldntGetWeaponPlain": "Nu s-a putut lua arma {{name}} din Comunitate.",
+      "customWeaponsNeedEach": "Armele lui custom depind una de alta în buclă, așa că nu au fost instalate."
     },
     "communitylib": {
       "couldntCopyToTheServer": "Nu s-a putut copia {{name}} pe server ({{reason}}).",
@@ -2523,7 +2561,11 @@
       "theresNoEarlierVersion": "Nu e păstrată nicio versiune anterioară.",
       "theresNoGameModeStudio": "Nu conține niciun graf din Studioul de moduri.",
       "theresNoNewerVersion": "Nu e listată nicio versiune mai nouă.",
-      "thisServerHasNoGame": "Serverul ăsta nu are încă Meniul de moduri. Instalează-l întâi (Moduri)."
+      "thisServerHasNoGame": "Serverul ăsta nu are încă Meniul de moduri. Instalează-l întâi (Moduri).",
+      "newVersionDropsUsedMany": "Versiunea nouă nu mai aduce {{names}}, pe care încă le folosesc {{users}}; ți-a rămas ce aveai.",
+      "newVersionDropsUsedOne": "Versiunea nouă nu mai aduce {{names}}, pe care încă le folosește {{users}}; ți-a rămas ce aveai.",
+      "notRemovedStillSpawnMany": "Nu s-a eliminat: {{names}} încă îi spawnează creaturile. Elimină-le sau schimbă-le întâi.",
+      "notRemovedStillSpawnsOne": "Nu s-a eliminat: {{names}} încă îi spawnează creaturile. Elimină-l sau schimbă-l întâi."
     },
     "compile": {
       "addCordonBoxFirst": "Adaugă întâi o cutie de cordon.",
@@ -3049,7 +3091,10 @@
       "theMapCouldntBeCopied": "Harta nu a putut fi copiată ({{reason}}).",
       "theresNoSimulationRunning": "Nu rulează nicio simulare.",
       "yourNightBusyGame": "Counter-Strike e deschis. Închide-l, apoi apasă „Lasă boții să joace”.",
-      "yourNightBusyServer": "Serverul tău „{{name}}” rulează. Oprește-l, apoi apasă „Lasă boții să joace”."
+      "yourNightBusyServer": "Serverul tău „{{name}}” rulează. Oprește-l, apoi apasă „Lasă boții să joace”.",
+      "mapHasNoPlan": "Harta asta nu are niciun plan {{side}} numit \"{{name}}\". Salvează-l întâi în Tactici.",
+      "pickLeastOneStock": "Alege cel puțin o armă originală cu care s-o compari.",
+      "pickOneGamesCustom": "Alege una dintre armele custom ale jocului ca s-o testezi."
     },
     "hints": {
       "couldntMakeTheMapsFolder": "Nu s-a putut crea folderul de hărți ({{reason}}).",
@@ -3133,7 +3178,16 @@
       "saved": "Salvat ca {{file}}.",
       "thatFileHasNoKinds": "Fișierul ăsta nu are tipuri de oameni (o secțiune [archetypes]). E un people.ini?",
       "theresNoEarlierPeopleIni": "Nu e păstrat niciun people.ini mai vechi.",
-      "thisServerIsOnAnother": "Serverul ăsta e pe alt calculator: editează-i personajele boților de acolo."
+      "thisServerIsOnAnother": "Serverul ăsta e pe alt calculator: editează-i personajele boților de acolo.",
+      "botsDontType": "Boții nu scriu în \"{{lang}}\".",
+      "notSaved": "Nesalvat: {{text}}",
+      "notSavedIsntHobby": "Nesalvat: \"{{id}}\" nu e id-ul unui hobby.",
+      "notSavedWhatBots": "Nesalvat: cum îi spun boții la {{name}} în {{lang}} (\"{{word}}\"): {{text}}.",
+      "played": {
+        "theresRoomNamedBots": "Limita de boți cu nume ({{max}}) e atinsă: scoate întâi unul."
+      },
+      "thatsOverMbNot": "Are peste 1 MB: nu e un profil de bot.",
+      "theresRoomNamedBots": "Limita de boți cu nume ({{max}}) e atinsă: adu mai puțini sau scoate întâi câțiva."
     },
     "playercfg": {
       "couldntKeepCopyOld": "Nu s-a putut păstra o copie a vechiului tău {{file}}: {{reason}}",
@@ -3498,7 +3552,150 @@
         "cantRename": "Nu i s-a putut da lui {{path}} un nume propriu ({{reason}})."
       },
       "shownBytes": "E prea lung pentru joc. Încap cel mult atâtea litere simple (A–Z): {{max}}; cu diacritice sau în chirilică ori greacă, cam {{half}}; în chineză, japoneză sau coreeană, {{third}}.",
-      "shownUndrawn": "Jocul nu poate desena unele dintre literele astea: jucătorii văd pătrățele sau literele în ordinea greșită. Merg literele englezești, cele cu diacritice, grecești, chirilice, chinezești, japoneze și coreene."
+      "shownUndrawn": "Jocul nu poate desena unele dintre literele astea: jucătorii văd pătrățele sau literele în ordinea greșită. Merg literele englezești, cele cu diacritice, grecești, chirilice, chinezești, japoneze și coreene.",
+      "couldntRemove": "Nu s-a putut elimina {{path}}: {{reason}}",
+      "fileTooBigSettings": "Fișierul e prea mare ca să fie un fișier de setări."
+    },
+    "botTest": {
+      "addSpawnPointsFirst": "Adaugă întâi puncte de spawn: boții trebuie să înceapă de undeva (un spawn de teroriști, info_player_deathmatch, și un spawn de CT, info_player_start).",
+      "botsArentTryingMap": "Boții nu încearcă harta acum.",
+      "compileDidntFinish": "Compilarea nu s-a terminat.",
+      "compilerWasStartedSomething": "Compilatorul a fost pornit de altceva.",
+      "couldntKeepResult": "Nu s-a putut păstra rezultatul ({{reason}}).",
+      "isntGameModesId": "Asta nu e id-ul unui mod de joc (litere, cifre, _ și -, maximum 32).",
+      "lonerStrikeHitInternal": "Loner-Strike a dat de o eroare internă cât boții încercau harta. Încearcă din nou și copiază diagnosticul din Setări dacă se tot întâmplă.",
+      "mapCantKeepResult": "Harta asta nu poate păstra un rezultat.",
+      "mapSimulatorWasStarted": "Simulatorul de hărți a fost pornit de altceva.",
+      "setupStartedSomethingElse": "Configurarea a pornit altceva cât boții învățau harta.",
+      "simulationMadeNoReport": "Simularea n-a făcut niciun raport.",
+      "simulationsReportCouldntRead": "Raportul simulării nu a putut fi citit.",
+      "teachingBotsDidntStart": "Învățarea boților n-a pornit.",
+      "tookTooLongWas": "A durat prea mult, așa că a fost oprit.",
+      "tryingMapBotsCompiles": "Încercarea hărții cu boți o compilează întâi, iar compilarea are nevoie de SDHLT, un compilator de hărți GoldSrc gratuit. Descarcă-l întâi din panoul Compilare."
+    },
+    "botchat": {
+      "botsDontType": "Boții nu scriu în \"{{lang}}\".",
+      "couldntPutBack": "Nu s-a putut pune la loc {{file}}: {{reason}}",
+      "serverAnotherComputerEdit": "Serverul ăsta e pe alt calculator: editează-i chatul boților de acolo.",
+      "theresNoEarlierCopy": "Nu s-a păstrat nicio copie mai veche a replicilor tale în {{lang}}."
+    },
+    "drillShare": {
+      "downloadHasNoDrill": "Descărcarea nu conține niciun exercițiu.",
+      "downloadsDrillDoesntCheck": "Exercițiul din descărcare nu a trecut verificarea ({{reason}}), așa că nu a fost adăugat.",
+      "downloadsFileIsntLoner": "Fișierul din descărcare nu e un exercițiu Loner-Strike, așa că nu a fost adăugat.",
+      "drillDownloadIsntOne": "Exercițiul din descărcare nu e cel indicat de pagina lui din Comunitate (altă hartă sau alt tip), așa că nu a fost adăugat.",
+      "drillFileHasSomething": "Fișierul exercițiului are ceva ce un exercițiu nu are ({{part}}\"{{key}}\"), așa că nu a fost adăugat.",
+      "drillFileTooBig": "Fișierul exercițiului e prea mare ca să fie un exercițiu, așa că nu a fost adăugat.",
+      "drillHasMoreThan": "Exercițiul are mai mult de {{max}} locuri, așa că nu a fost adăugat.",
+      "drillTooBigShare": "Exercițiul e prea mare ca să fie partajat.",
+      "drillsDownloadHasFile": "Descărcarea exercițiului are un fișier pe care un exercițiu nu-l are (\"{{name}}\"), așa că nu a fost adăugat."
+    },
+    "modelists": {
+      "couldntRead": "Nu s-a putut citi {{path}}."
+    },
+    "playerSkins": {
+      "clanTagModelIsnt": "Tagul de clan sau modelul ăsta nu poate fi folosit.",
+      "couldntFindPlaceModel": "Locul ăsta nu s-a găsit pe model.",
+      "couldntSaveSkin": "Nu s-a putut salva skinul.",
+      "couldntWrite": "Nu s-a putut scrie {{path}}: {{reason}}",
+      "isntStockPlayerModel": "Asta nu e un model de jucător original.",
+      "isntWeaponPlayerModel": "Asta nu e un model de armă sau de jucător pe care Studioul de skinuri îl cunoaște.",
+      "logoDidntLandModel": "Logo-ul n-a ajuns pe model.",
+      "logoEmpty": "Logo-ul e gol.",
+      "logoIsntReadablePng": "Logo-ul nu e un PNG care poate fi citit.",
+      "noneThosePlacesModel": "Niciunul dintre locurile astea nu e pe modelul ăla.",
+      "playerModelIsntYour": "Modelul ăsta de jucător nu e în jocul tău.",
+      "skinIsntPlayerSkin": "Skinul ăsta nu e un skin de jucător.",
+      "skinsModelIsntYour": "Modelul skinului nu e în jocul tău.",
+      "stickersDontGoHands": "Stickerele nu se pun pe mâini.",
+      "vipsSkinCantWorn": "Skinul VIP-ului nu poate fi purtat de o echipă.",
+      "weaponIsntYourGame": "Arma asta nu e în jocul tău."
+    },
+    "skinParts": {
+      "amount": "Intensitatea e între 0 și 100.",
+      "hueTurnDegrees": "Rotirea nuanței e între -360 și 360 de grade.",
+      "isntColorRrggbb": "Asta nu e o culoare (#rrggbb).",
+      "isntSomethingSkinStudio": "Studioul de skinuri nu poate face skin pentru asta.",
+      "isntYourGame": "Asta nu e în jocul tău.",
+      "nameNewSkin": "Dă-i un nume skinului nou.",
+      "recolorModeTintHue": "Modul de recolorare e tint, hue sau color.",
+      "sayColorRrggbb": "Spune culoarea (#rrggbb).",
+      "sayHowFarTurn": "Spune cât să se rotească nuanța (între -180 și 180 de grade).",
+      "sayWeaponAkDeagle": "Spune arma (ak47, deagle, player:gign, hands...) sau id-ul skinului.",
+      "sayWhichPartId": "Spune ce parte (id-ul sau numele ei: grip, barrel, slide...).",
+      "skinDamaged": "Skinul ăsta e deteriorat.",
+      "skinNot": "Skinul ăsta e pentru {{skin}}, nu pentru {{weapon}}."
+    },
+    "skinTrim": {
+      "couldntSaveSkin": "Nu s-a putut salva skinul.",
+      "isntColor": "Asta nu e o culoare.",
+      "noneWeaponsModelsYour": "Niciunul dintre modelele armei din jocul tău nu are ornamentul pe care Loner-Strike îl cunoaște.",
+      "weaponHasNoTrim": "Arma asta nu are niciun ornament de recolorat.",
+      "weaponIsntYourGame": "Arma asta nu e în jocul tău."
+    },
+    "skins": {
+      "addYourGamebananaProfile": "Adaugă linkul profilului tău GameBanana: Comunitatea listează ce partajezi sub contul tău GameBanana.",
+      "changedDidntReadBack": "{{path}} modificat nu a putut fi recitit: {{reason}}",
+      "couldntFindPlaceModel": "Locul ăsta nu s-a găsit pe acest model.",
+      "couldntSaveSkin": "Nu s-a putut salva skinul: {{reason}}",
+      "downloadHasNoSkin": "Descărcarea nu conține niciun skin.",
+      "giveYourSkinName": "Dă-i un nume skinului.",
+      "handsGoServerInside": "Mâinile ajung pe server în modelul la persoana întâi al fiecărei arme: trimite un skin de armă.",
+      "handsSkinCanOnly": "Un skin de mâini poate schimba doar texturile mâinilor.",
+      "isntLonerStrikeSkin": "Asta nu e un fișier de skin Loner-Strike (sau e dintr-o versiune mai nouă).",
+      "isntSavedSkin": "Asta nu e un skin salvat.",
+      "isntWeaponModel": "Asta nu e un model de armă.",
+      "lonerStrikeHitInternal": "Loner-Strike a dat de o eroare internă în Skinuri de arme. Încearcă din nou.",
+      "modelCanHaveMost": "Un model poate avea maximum {{max}} stickere.",
+      "modelIsntGameFolder": "Modelul ăsta nu e în folderul jocului.",
+      "modelKeepsTexturesAnother": "Modelul ăsta își ține texturile în alt fișier.",
+      "nobodyPlaysServerCondition": "Nimeni nu joacă cu {{name}} pe serverul ăla: e o clasă din Condition Zero, iar serverul rulează Counter-Strike 1.6.",
+      "noneYourGamesView": "Niciun model la persoana întâi din jocul tău nu are texturile astea de mâini.",
+      "nothingSkinFitsYour": "Nimic din skinul ăsta nu se potrivește pe modelele jocului tău. {{details}}",
+      "pictureEmpty": "Imaginea e goală.",
+      "pictureIsntReadable": "Imaginea nu poate fi citită.",
+      "pictureIsntReadablePng": "Imaginea nu e un PNG care poate fi citit (maximum 1024×1024).",
+      "pictureIsntReadablePngPlain": "Imaginea nu e un PNG care poate fi citit.",
+      "pictureTexture": "Imaginea are {{width}}×{{height}}, textura {{w}}×{{h}}.",
+      "pictureTooBig": "Imaginea e prea mare.",
+      "skinDoesntChangeAny": "Skinul ăsta nu schimbă nicio textură.",
+      "skinDownloadAnotherWeapon": "Skinul din descărcare e pentru altă armă decât spune pagina lui din Comunitate, așa că nu a fost adăugat.",
+      "skinFileDamaged": "Fișierul skinului e deteriorat.",
+      "skinHasModelUnknown": "Skinul ăsta are un model într-un loc necunoscut.",
+      "skinHasNoModels": "Skinul ăsta nu are modele.",
+      "skinHasTextureImpossible": "Skinul ăsta are o textură cu o dimensiune imposibilă.",
+      "skinHasTextureWithout": "Skinul ăsta are o textură fără imagine.",
+      "skinHasTooMany": "Skinul ăsta are prea multe texturi.",
+      "skinIsnt": "Skinul ăsta nu e activ.",
+      "skinNamesFileIsnt": "Skinul ăsta indică un fișier care nu e un model de armă.",
+      "skinTooBigShare": "Skinul e prea mare ca să fie partajat.",
+      "skinWeaponLonerStrike": "Skinul ăsta e pentru o armă pe care Loner-Strike n-o cunoaște.",
+      "skinsDownloadHasFile": "Descărcarea skinului are un fișier pe care un skin nu-l are (\"{{name}}\"), așa că nu a fost adăugat.",
+      "skinsWeaponIsntYour": "Arma skinului nu e în jocul tău (o armă din Studioul de arme care a fost eliminată?).",
+      "stickersLandMoreTexture": "Stickerele acoperă mai multă textură decât poate coace Studioul de skinuri deodată (texturile modelului ăstuia sunt neobișnuit de mari).",
+      "vipsModelCantGo": "Modelul VIP-ului nu poate fi trimis singur pe un server.",
+      "weaponStudioWeaponsSkin": "Skinul unei arme din Studioul de arme ajunge pe server odată cu arma („Trimite-mi armele” în Studioul de arme)."
+    },
+    "standalone": {
+      "couldntCopyAmxx": "Nu s-a putut copia {{plugin}}.amxx ({{reason}}).",
+      "couldntMakeExportsFolder": "Nu s-a putut crea folderul de exporturi ({{reason}}).",
+      "couldntMakeExportsWork": "Nu s-a putut crea folderul de lucru al exportului ({{reason}}).",
+      "couldntSaveExport": "Nu s-a putut salva exportul ({{reason}})."
+    },
+    "weaponSend": {
+      "cantNamedWeaponsIni": "Asta nu poate fi numit în weapons.ini.",
+      "couldntSaveWeaponsIni": "Nu s-a putut salva weapons.ini ({{reason}})."
+    },
+    "weaponShare": {
+      "addYourGamebananaProfile": "Adaugă linkul profilului tău GameBanana: armele partajate primesc numele contului tău GameBanana.",
+      "downloadHasNoWeapon": "Descărcarea asta nu conține nicio armă (weapons/weapons.ini).",
+      "packageCantNamedWeapons": "Pachetul ăsta nu poate fi numit în weapons.ini.",
+      "theresNoWeaponCalled": "Nu există nicio armă numită {{name}} printre armele tale. Salveaz-o întâi în Studioul de arme.",
+      "usesMoreThanYour": "Folosește mai mult de {{max}} dintre armele tale: partajează mai puține deodată.",
+      "weaponNeedsMoreThan": "Arma asta are nevoie de mai mult de 8 altele: partajează mai puține deodată.",
+      "weaponsArentNamedWho": "Armele lui nu poartă numele celui care le-a partajat: nu a fost instalat.",
+      "weaponsDownloadCantRead": "Armele din descărcarea asta nu pot fi citite (weapons/weapons.ini).",
+      "weaponsFilesAreToo": "Fișierele armei sunt prea mari ca să fie partajate (maximum 64 MB)."
     }
   },
   "tray": {
@@ -3529,7 +3726,9 @@
     "turnOffFailed": "Nu s-a putut opri vocea pe server ({{reason}}). Încearcă din nou; dacă tot nu merge, verifică panoul Securitate și stare al serverului.",
     "unknownLanguage": "Comenzile vocale nu cunosc limba asta.",
     "voiceDidntStartTryTurning": "Vocea nu a pornit ({{reason}}). Încearcă s-o oprești și s-o pornești din nou sau apasă „Elimină” și instaleaz-o din nou.",
-    "voiceOnALinuxServer": "Vocea pe un server Linux se configurează de pe pagina lui."
+    "voiceOnALinuxServer": "Vocea pe un server Linux se configurează de pe pagina lui.",
+    "processorTooOldForVoice": "Procesorul calculatorului ăstuia e prea vechi pentru comenzile vocale: au nevoie de AVX2, pe care procesoarele Intel îl au din 2013, iar cele AMD din 2015.",
+    "voiceProgramMissingApp": "Programul de voce lipsește din aplicație. Poate l-a șters un antivirus: permite folderul Loner-Strike în el, apoi reinstalează Loner-Strike."
   },
   "webstatus": {
     "couldntSaveTheDiscordLink": "Nu s-a putut salva legătura cu Discord ({{reason}}).",
@@ -3552,7 +3751,11 @@
     "useHttps": "Folosește https:// pentru {{host}}.",
     "useHttpsSiteOwn": "Folosește https:// pentru {{host}}. Doar un site de pe calculatorul tău (localhost) poate folosi http://.",
     "waitForTheServersSetup": "Așteaptă întâi să termine instalarea serverului.",
-    "websiteDownloadsDiscordServers": "„Site, descărcări și Discord” e pentru serverele de pe o mașină Linux."
+    "websiteDownloadsDiscordServers": "„Site, descărcări și Discord” e pentru serverele de pe o mașină Linux.",
+    "addressAlreadyUsed": "\"{{name}}\" folosește deja {{host}}. Alege altă adresă.",
+    "enterNameLikeStatus": "Scrie un nume ca status.example.com.",
+    "notADiscordWebhookLink": "Asta nu e un link de webhook de Discord. În Discord, deschide setările canalului (Editează canalul), apoi Integrări, apoi Webhookuri. Creează un webhook nou și apasă Copiază URL-ul webhookului.",
+    "notASiteAddress": "\"{{site}}\" nu e adresa unui site. Scrie una ca https://example.com."
   },
   "welcome": {
     "enterWebAddressStarts": "Scrie o adresă web care începe cu https://.",
@@ -3561,5 +3764,36 @@
     "thatWebAddressDoesntLook": "Adresa web nu pare corectă.",
     "unknownStyle": "Stil necunoscut.",
     "writePageFirstPick": "Scrie întâi pagina sau alege-o pe cea inclusă."
+  },
+  "modetables": {
+    "isntLootTable": "Asta nu e un tabel de loot.",
+    "isntMode": "Asta nu e un mod.",
+    "lootTableNeedsItems": "Un tabel de loot are nevoie de 1 până la 64 de obiecte.",
+    "modeHasNoLoot": "Modul ăsta nu are tabele de loot.",
+    "tableIsntOneModes": "Tabelul ăsta nu e unul dintre ale modului ăstuia."
+  },
+  "share": {
+    "card": {
+      "cardCouldntDrawn": "Cardul nu a putut fi desenat ({{reason}}).",
+      "cardCouldntSavedPicture": "Cardul nu a putut fi salvat ca imagine ({{reason}}).",
+      "cardsSizeOutRange": "Dimensiunea cardului e în afara limitelor.",
+      "isntPicture": "Asta nu e o imagine.",
+      "pictureTooBig": "Imaginea e prea mare.",
+      "picturesCardArePng": "Imaginile de pe un card sunt PNG sau JPEG.",
+      "picturesNameLettersDigits": "Numele unei imagini are doar litere, cifre și _.",
+      "picturesSizeOutRange": "Dimensiunea imaginii e în afara limitelor.",
+      "theresNoCardCalled": "Nu există niciun card numit \"{{name}}\".",
+      "thosePicturesAreToo": "Imaginile astea sunt prea mari împreună."
+    },
+    "native": {
+      "couldntCopyPictureSave": "Nu s-a putut copia imaginea ({{reason}}). Salveaz-o în schimb.",
+      "couldntHandPictureWindows": "Nu s-a putut transmite imaginea către Windows ({{reason}}).",
+      "couldntReachClipboardSave": "Nu s-a putut accesa clipboardul ({{reason}}). Salvează imaginea în schimb.",
+      "lonerStrikeWindowIsnt": "Fereastra Loner-Strike nu e deschisă.",
+      "shareSheetDidntOpen": "Meniul de partajare nu s-a deschis.",
+      "shareWindowDidntOpen": "Fereastra de partajare nu s-a deschis ({{reason}}).",
+      "shareWindowDidntOpenPlain": "Fereastra de partajare nu s-a deschis.",
+      "systemHasNoShare": "Sistemul ăsta nu are meniu de partajare. Salvează sau copiază imaginea în schimb."
+    }
   }
 }

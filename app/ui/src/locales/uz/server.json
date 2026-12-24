@@ -216,7 +216,9 @@
     "linuxPackUnpack": "Ovoz paketini arxivdan chiqarib bo‘lmadi.",
     "linuxServiceStays": "Uning xizmatini olib tashlab bo‘lmadi.",
     "linuxSetUpFailed": "Serverda bot ovozlarini sozlab bo‘lmadi ({{reason}}). Qayta urinib ko‘ring.",
-    "modelStillStopping": "Ovoz modelini yuklab olish hali to‘xtatilmoqda. Bir daqiqadan keyin qayta urinib ko‘ring."
+    "modelStillStopping": "Ovoz modelini yuklab olish hali to‘xtatilmoqda. Bir daqiqadan keyin qayta urinib ko‘ring.",
+    "copyLonerStrikeDoesnt": "Loner-Strike’ning bu nusxasida Linux serverlari uchun jonli gaplar dasturi yo‘q. Ilovani qayta o‘rnatish buni tuzatishi kerak.",
+    "couldntDeleteVoiceModel": "Ovoz modelini o‘chirib bo‘lmadi ({{reason}})."
   },
   "browser": {
     "couldntReachLonerStrike": "Loner-Strike serverlar ro‘yxatiga ulanib bo‘lmadi.",
@@ -483,7 +485,11 @@
     "vacationAhead": "Ta’til kamida ikki kun oldin e’lon qilinadi.",
     "vacationLonger": "Bu mavsumdagi ta’til chegarasidan ko‘p (chegara: {{max}} kun, qoldi: {{left}}).",
     "wantsAwp": "{{name}} faqat AWPer sifatida qo‘shiladi, sizda esa AWPer bor.",
-    "whoSitsOut": "Bu kechada kim o‘ynamasligini tanlang."
+    "whoSitsOut": "Bu kechada kim o‘ynamasligini tanlang.",
+    "statsExport": {
+      "couldntFindFreeFolder": "U yerda bo‘sh jild nomini topib bo‘lmadi.",
+      "couldntSaveAboutFile": "Ma’lumot faylini saqlab bo‘lmadi: {{reason}}"
+    }
   },
   "chatwords": {
     "couldntSave": "Chat buyruqlarini saqlab bo‘lmadi ({{reason}}).",
@@ -697,7 +703,9 @@
     "serverIsntMore": "Bu server endi yo‘q.",
     "thatDidntFinish": "Bu tugamadi.",
     "theCheckDidntFinish": "Tekshiruv tugamadi.",
-    "thisServerRunsAHam": "Bu serverda Loner-Strike’ning tuzatilgan moduli emas, boshqa Ham Sandwich moduli ishlayapti. Rasmiy modul karta almashganda bo‘shatilgan xotiradan foydalanadi va serverlar shundan quladi."
+    "thisServerRunsAHam": "Bu serverda Loner-Strike’ning tuzatilgan moduli emas, boshqa Ham Sandwich moduli ishlayapti. Rasmiy modul karta almashganda bo‘shatilgan xotiradan foydalanadi va serverlar shundan quladi.",
+    "linkDiscordStatusChannelFirst": "Avval serverning Discord holat kanalini ulang («Sayt, yuklanmalar va Discord»), keyin buni yoqing.",
+    "pasteDiscordWebhookFirst": "Avval Discord kanalining webhook havolasini qo‘ying, keyin buni yoqing."
   },
   "creatures": {
     "check": {
@@ -1261,7 +1269,8 @@
     "stoppedBotsLearnedMaps_other": "To‘xtatildi. Botlar {{count}} ta kartadan {{learned}} tasini o‘rgandi.",
     "theHiddenServerDidntStart": "Yashirin server ishga tushmadi ({{reason}}).",
     "theHiddenServersStartFile": "Yashirin serverning ishga tushirish faylini yozib bo‘lmadi ({{reason}}).",
-    "valvesServerForCameWithout": "{{game}} uchun Valve serveri botlarsiz keldi, o‘yiningizda esa unga beradigan bot yo‘q. «Modlar» sahifasini ochib, «Tuzatish» tugmasini bosing, keyin qayta urinib ko‘ring."
+    "valvesServerForCameWithout": "{{game}} uchun Valve serveri botlarsiz keldi, o‘yiningizda esa unga beradigan bot yo‘q. «Modlar» sahifasini ochib, «Tuzatish» tugmasini bosing, keyin qayta urinib ko‘ring.",
+    "lonerStrikeIsntSet": "Bu o‘yinda Loner-Strike sozlanmagan"
   },
   "notify": {
     "badKind": "Bu Career bildirishnomalaridan biri emas.",
@@ -1516,7 +1525,9 @@
     "serverIsntSetUp": "Bu server sozlanmagan.",
     "serversConsolePasswordIsnt": "Serverning konsol paroli hali yo‘q. Serverni bir marta ishga tushiring.",
     "sharedControlServerMade": "Serverdagi umumiy boshqaruv ishlamaydigan taklif yaratdi. Qayta urinib ko‘ring.",
-    "startServerFirstList": "Avval serverni ishga tushiring: ro‘yxat xizmati uning sizniki ekanini unga so‘rov yuborib tekshiradi."
+    "startServerFirstList": "Avval serverni ishga tushiring: ro‘yxat xizmati uning sizniki ekanini unga so‘rov yuborib tekshiradi.",
+    "claimEnded": "Bu serverga egalik tugadi (egalikdan voz kechildi yoki qayta egalik qilindi). Hamjamiyat rollaridan foydalanish uchun unga qayta egalik qiling.",
+    "listServiceSaidNo": "Ro‘yxat xizmati rad etdi (holat {{status}})."
   },
   "safety": {
     "couldntKeepCopy": "Nusxasini saqlab bo‘lmadi ({{reason}}).",
@@ -1738,7 +1749,8 @@
     "verifyPutsBack_one": "Steam’ning «Verify integrity of game files» funksiyasi {{game}} o‘yinining {{count}} ta o‘z faylini joyiga qaytaradi.",
     "verifyPutsBack_other": "Steam’ning «Verify integrity of game files» funksiyasi {{game}} o‘yinining {{count}} ta o‘z faylini joyiga qaytaradi.",
     "botFilesBack": "{{game}} yana Loner-Strike’ning bot fayllarini ishlatadi. Qolganlarining zaxira nusxasi bor: Loner-Strike olib tashlansa, ular qaytadi.",
-    "botFilesNotSetUp": "Loner-Strike bu o‘yinda hali o‘rnatilmagan."
+    "botFilesNotSetUp": "Loner-Strike bu o‘yinda hali o‘rnatilmagan.",
+    "couldntReadLonerStrikes": "Loner-Strike plaginlarining include fayllarini o‘qib bo‘lmadi ({{reason}})."
   },
   "setupApi": {
     "couldntLookForTheGame": "O‘yinni qidirib bo‘lmadi.",
@@ -1755,7 +1767,20 @@
   },
   "sharing": {
     "setUpPlayitGg": "Avval playit.gg’ni sozlang.",
-    "theSetupLinkExpiredStart": "Sozlash havolasi muddati tugadi. Qaytadan boshlang."
+    "theSetupLinkExpiredStart": "Sozlash havolasi muddati tugadi. Qaytadan boshlang.",
+    "couldntReachPlayit": "playit.gg bilan bog‘lanib bo‘lmadi. Internet ulanishingizni tekshiring.",
+    "playitAgentNotFound": "playit.gg bu kompyuterni endi tanimaydi. Uzing va qayta sozlang.",
+    "playitAgentTooOld": "playit.gg aytishicha, bu playit nusxasi juda eski. Uni yangilash uchun Loner-Strike’ni yangilang.",
+    "playitCodeExpired": "Sozlash havolasining muddati tugadi. Qaytadan boshlang.",
+    "playitComputerOff": "Bu kompyuter playit.gg’da o‘chirilgan. Uni o‘sha yerda qayta yoqing.",
+    "playitPickingAddress": "playit.gg hali manzil tanlamoqda. Bu bir daqiqacha vaqt olishi mumkin.",
+    "playitSaid": "playit.gg javobi: {{reason}}",
+    "playitSaysRestart": "playit.gg javobi: {{reason}}. Ulashishni to‘xtatib, qayta boshlang.",
+    "playitTooManyComputers": "playit.gg akkauntingizga juda ko‘p kompyuter ulangan. playit.gg’da eskilaridan birini olib tashlang.",
+    "playitTunnelOff": "Bu o‘yinni ulashish playit.gg’da o‘chirilgan. Uni o‘sha yerda qayta yoqing.",
+    "playitUserRejected": "Sozlash playit.gg’da bekor qilindi.",
+    "playitVerifyEmail": "playit.gg’da elektron pochtangizni tasdiqlang (kiruvchi xatlarni tekshiring), keyin «Ulashishni boshlash» tugmasini yana bosing.",
+    "playitWantsPremium": "playit.gg buning uchun pullik Premium akkaunt so‘raydi. Uning o‘rniga «To‘g‘ridan-to‘g‘ri» yoki virtual LAN ishlating."
   },
   "smartchat": {
     "anotherDownloadIsStillGoing": "Boshqa yuklab olish hali davom etmoqda. U tugagach qayta urinib ko‘ring.",
@@ -1801,7 +1826,8 @@
     },
     "smarterChatDoesntRun": "«AI bilan suhbat» bunday turdagi kompyuterda hozircha ishlamaydi.",
     "tooSlowSoAWritten": "Juda sekin, shuning uchun yozilgan tayyor gap ishlatiladi.",
-    "typeSomethingFirst": "Avval nimadir yozing."
+    "typeSomethingFirst": "Avval nimadir yozing.",
+    "notInTheLinuxAppYet": "«AI bilan suhbat» Linux ilovasida hali yo‘q: uning modelini ishga tushiradigan dasturning bu yerda hozircha Linux versiyasi yo‘q."
   },
   "sounds": {
     "alreadyTrackName": "U yerda shu nomli trek allaqachon bor.",
@@ -2386,7 +2412,9 @@
       "noRoom": "O‘yin diskida klip rasmlari uchun joy yo‘q (bir muddat taxminan {{gb}} GB bo‘sh joy kerak).",
       "nothingRecorded": "O‘yin klipni yozmasdan yopildi. Demo ijro etilishini tekshirish uchun uni bir marta ko‘ring, keyin qayta urinib ko‘ring.",
       "oneAtATime": "Klip allaqachon yaratilmoqda. Kuting yoki to‘xtating.",
-      "tookTooLong": "O‘yin demoni ijro etishga juda ko‘p vaqt oldi, shuning uchun yopildi."
+      "tookTooLong": "O‘yin demoni ijro etishga juda ko‘p vaqt oldi, shuning uchun yopildi.",
+      "demoDamagedClipCant": "Bu demo buzilgan, shuning uchun undan klip yasab bo‘lmaydi.",
+      "lonerStrikeHitInternal": "Klip yasashda Loner-Strike ichki xatoga uchradi."
     },
     "community": {
       "atMostScreenshots": "Ko‘pi bilan {{max}} ta skrinshot.",
@@ -2450,7 +2478,17 @@
       "theGraphHasProblemsFix": "Grafda muammolar bor. Avval ularni Rejimlar studiyasida tuzating.",
       "thePackageHasTheSame": "Paketda bitta fayl bir necha marta bor ({{clashed}}). Muallifidan uni qayta paketlashni so‘rang.",
       "thePackageWouldBeOver": "Paket 1 GB dan katta bo‘lib ketadi.",
-      "thisMapWasSharedWithout": "Bu karta tahrirlanadigan manbasiz ulashilgan, shuning uchun remiks qilib bo‘lmaydi."
+      "thisMapWasSharedWithout": "Bu karta tahrirlanadigan manbasiz ulashilgan, shuning uchun remiks qilib bo‘lmaydi.",
+      "couldntGetClassAsks": "{{name}} klassini Hamjamiyatdan olib bo‘lmadi. U avval so‘raydi: {{question}} O‘rnatish uchun {{item}} sahifasini Hamjamiyatda oching.",
+      "couldntGetClassCommunity": "{{name}} klassini Hamjamiyatdan olib bo‘lmadi ({{reason}}).",
+      "couldntGetClassPlain": "{{name}} klassini Hamjamiyatdan olib bo‘lmadi.",
+      "couldntGetCreatureAsks": "{{name}} maxluqini Hamjamiyatdan olib bo‘lmadi. U avval so‘raydi: {{question}} O‘rnatish uchun {{item}} sahifasini Hamjamiyatda oching.",
+      "couldntGetCreatureCommunity": "{{name}} maxluqini Hamjamiyatdan olib bo‘lmadi ({{reason}}).",
+      "couldntGetCreaturePlain": "{{name}} maxluqini Hamjamiyatdan olib bo‘lmadi.",
+      "couldntGetWeaponAsks": "{{name}} qurolini Hamjamiyatdan olib bo‘lmadi. U avval so‘raydi: {{question}} O‘rnatish uchun {{item}} sahifasini Hamjamiyatda oching.",
+      "couldntGetWeaponCommunity": "{{name}} qurolini Hamjamiyatdan olib bo‘lmadi ({{reason}}).",
+      "couldntGetWeaponPlain": "{{name}} qurolini Hamjamiyatdan olib bo‘lmadi.",
+      "customWeaponsNeedEach": "Uning maxsus qurollari bir-biriga yopiq zanjir bo‘lib bog‘liq, shuning uchun ular o‘rnatilmadi."
     },
     "communitylib": {
       "couldntCopyToTheServer": "Serverga nusxalab bo‘lmadi: {{name}} ({{reason}}).",
@@ -2484,7 +2522,11 @@
       "theresNoEarlierVersion": "Saqlangan oldingi versiya yo‘q.",
       "theresNoGameModeStudio": "Unda Rejimlar studiyasi grafi yo‘q.",
       "theresNoNewerVersion": "Ro‘yxatda yangiroq versiya yo‘q.",
-      "thisServerHasNoGame": "Bu serverda hali rejimlar menyusi yo‘q. Avval uni sozlang («Modlar»)."
+      "thisServerHasNoGame": "Bu serverda hali rejimlar menyusi yo‘q. Avval uni sozlang («Modlar»).",
+      "newVersionDropsUsedMany": "Yangi versiyada {{names}} endi yo‘q, ularni esa {{users}} hali ishlatadi; sizdagi avvalgisi qoldi.",
+      "newVersionDropsUsedOne": "Yangi versiyada {{names}} endi yo‘q, uni esa {{users}} hali ishlatadi; sizdagi avvalgisi qoldi.",
+      "notRemovedStillSpawnMany": "Olib tashlanmadi: {{names}} hali ham uning maxluqlarini chiqaradi. Avval ularni olib tashlang yoki o‘zgartiring.",
+      "notRemovedStillSpawnsOne": "Olib tashlanmadi: {{names}} hali ham uning maxluqlarini chiqaradi. Avval uni olib tashlang yoki o‘zgartiring."
     },
     "compile": {
       "addCordonBoxFirst": "Avval kordon qutisini qo‘shing.",
@@ -2987,7 +3029,10 @@
       "theMapCouldntBeCopied": "Kartani nusxalab bo‘lmadi ({{reason}}).",
       "theresNoSimulationRunning": "Hech qanday simulyatsiya ketmayapti.",
       "yourNightBusyGame": "Counter-Strike ochiq. Uni yoping, keyin «Botlar o‘ynasin» tugmasini bosing.",
-      "yourNightBusyServer": "«{{name}}» serveringiz ishlamoqda. Uni to‘xtating, keyin «Botlar o‘ynasin» tugmasini bosing."
+      "yourNightBusyServer": "«{{name}}» serveringiz ishlamoqda. Uni to‘xtating, keyin «Botlar o‘ynasin» tugmasini bosing.",
+      "mapHasNoPlan": "Bu kartada \"{{name}}\" nomli {{side}} rejasi yo‘q. Avval uni «Taktika» bo‘limida saqlang.",
+      "pickLeastOneStock": "Solishtirib sinash uchun kamida bitta standart qurolni tanlang.",
+      "pickOneGamesCustom": "Sinash uchun shu o‘yinning maxsus qurollaridan birini tanlang."
     },
     "hints": {
       "couldntMakeTheMapsFolder": "maps jildini yaratib bo‘lmadi ({{reason}}).",
@@ -3068,7 +3113,16 @@
       "saved": "{{file}} sifatida saqlandi.",
       "thatFileHasNoKinds": "Bu faylda odamlar turlari ([archetypes] bo‘limi) yo‘q. Bu people.ini mi?",
       "theresNoEarlierPeopleIni": "Saqlangan oldingi people.ini yo‘q.",
-      "thisServerIsOnAnother": "Bu server boshqa kompyuterda: uning botlari odamlarini o‘sha yerda tahrirlang."
+      "thisServerIsOnAnother": "Bu server boshqa kompyuterda: uning botlari odamlarini o‘sha yerda tahrirlang.",
+      "botsDontType": "Botlar \"{{lang}}\" tilida yozmaydi.",
+      "notSaved": "Saqlanmadi: {{text}}",
+      "notSavedIsntHobby": "Saqlanmadi: \"{{id}}\" qiziqish id’si emas.",
+      "notSavedWhatBots": "Saqlanmadi: botlar {{lang}} tilida {{name}} uchun aytadigan so‘z (\"{{word}}\"): {{text}}.",
+      "played": {
+        "theresRoomNamedBots": "Faqat {{max}} ta nomli bot uchun joy bor va u to‘lgan: avval bittasini chiqaring."
+      },
+      "thatsOverMbNot": "Bu 1 MB’dan katta: bot profili emas.",
+      "theresRoomNamedBots": "Faqat {{max}} ta nomli bot uchun joy bor va u to‘lgan: kamroq olib keling yoki avval ba’zilarini chiqaring."
     },
     "playercfg": {
       "couldntKeepCopyOld": "Eski {{file}} nusxasini saqlab bo‘lmadi: {{reason}}",
@@ -3427,7 +3481,150 @@
         "cantRename": "{{path}} fayliga alohida nom berib bo‘lmadi ({{reason}})."
       },
       "shownBytes": "Bu o‘yin uchun juda uzun. Unda {{max}} ta oddiy harfga (A–Z) yoki diakritik belgili, kirill yoki yunon harflarida taxminan {{half}} taga, xitoy, yapon yoki koreys tilida esa {{third}} taga joy bor.",
-      "shownUndrawn": "O‘yin bu harflarning ba’zilarini chiza olmaydi: o‘yinchilar kvadratchalarni yoki noto‘g‘ri tartibdagi harflarni ko‘radi. Ingliz, diakritik belgili, yunon, kirill, xitoy, yapon va koreys harflari ishlaydi."
+      "shownUndrawn": "O‘yin bu harflarning ba’zilarini chiza olmaydi: o‘yinchilar kvadratchalarni yoki noto‘g‘ri tartibdagi harflarni ko‘radi. Ingliz, diakritik belgili, yunon, kirill, xitoy, yapon va koreys harflari ishlaydi.",
+      "couldntRemove": "{{path}} faylini olib tashlab bo‘lmadi: {{reason}}",
+      "fileTooBigSettings": "Bu fayl sozlamalar fayli bo‘lishi uchun juda katta."
+    },
+    "botTest": {
+      "addSpawnPointsFirst": "Avval spawn nuqtalarini qo‘shing: botlarga boshlash uchun joy kerak (terrorchilar spawni, info_player_deathmatch, va CT spawni, info_player_start).",
+      "botsArentTryingMap": "Botlar hozir kartani sinamayapti.",
+      "compileDidntFinish": "Kompilyatsiya tugamadi.",
+      "compilerWasStartedSomething": "Kompilyatorni boshqa narsa ishga tushirgan.",
+      "couldntKeepResult": "Natijani saqlab qolib bo‘lmadi ({{reason}}).",
+      "isntGameModesId": "Bu o‘yin rejimining id’si emas (harflar, raqamlar, _ va -, ko‘pi bilan 32 ta).",
+      "lonerStrikeHitInternal": "Botlar kartani sinayotganda Loner-Strike ichki xatoga uchradi. Qayta urinib ko‘ring, takrorlanaversa, «Sozlamalar» bo‘limidan diagnostikani nusxalang.",
+      "mapCantKeepResult": "Bu karta natijani saqlay olmaydi.",
+      "mapSimulatorWasStarted": "Karta simulyatorini boshqa narsa ishga tushirgan.",
+      "setupStartedSomethingElse": "Botlar kartani o‘rganayotganda sozlash boshqa narsani ishga tushirdi.",
+      "simulationMadeNoReport": "Simulyatsiya hisobot bermadi.",
+      "simulationsReportCouldntRead": "Simulyatsiya hisobotini o‘qib bo‘lmadi.",
+      "teachingBotsDidntStart": "Botlarni o‘rgatish boshlanmadi.",
+      "tookTooLongWas": "Juda uzoq davom etdi, shuning uchun to‘xtatildi.",
+      "tryingMapBotsCompiles": "Kartani botlar bilan sinash avval uni kompilyatsiya qiladi, kompilyatsiya uchun esa SDHLT kerak, bepul GoldSrc karta kompilyatori. Avval uni «Kompilyatsiya» panelidan yuklab oling."
+    },
+    "botchat": {
+      "botsDontType": "Botlar \"{{lang}}\" tilida yozmaydi.",
+      "couldntPutBack": "{{file}} faylini qaytarib bo‘lmadi: {{reason}}",
+      "serverAnotherComputerEdit": "Bu server boshqa kompyuterda: uning bot chatini o‘sha yerda tahrirlang.",
+      "theresNoEarlierCopy": "{{lang}} gaplaringizning oldingi nusxasi saqlanmagan."
+    },
+    "drillShare": {
+      "downloadHasNoDrill": "Yuklanmada mashg‘ulot yo‘q.",
+      "downloadsDrillDoesntCheck": "Yuklanmadagi mashg‘ulot tekshiruvdan o‘tmadi ({{reason}}), shuning uchun qo‘shilmadi.",
+      "downloadsFileIsntLoner": "Yuklanmadagi fayl Loner-Strike mashg‘uloti emas, shuning uchun qo‘shilmadi.",
+      "drillDownloadIsntOne": "Yuklanmadagi mashg‘ulot uning Hamjamiyat sahifasida aytilgani emas (boshqa karta yoki tur), shuning uchun qo‘shilmadi.",
+      "drillFileHasSomething": "Mashg‘ulot faylida mashg‘ulotda bo‘lmaydigan narsa bor ({{part}}\"{{key}}\"), shuning uchun qo‘shilmadi.",
+      "drillFileTooBig": "Mashg‘ulot fayli mashg‘ulot bo‘lishi uchun juda katta, shuning uchun qo‘shilmadi.",
+      "drillHasMoreThan": "Mashg‘ulotda {{max}} tadan ko‘p nuqta bor, shuning uchun qo‘shilmadi.",
+      "drillTooBigShare": "Mashg‘ulot ulashish uchun juda katta.",
+      "drillsDownloadHasFile": "Mashg‘ulot yuklanmasida mashg‘ulotda bo‘lmaydigan fayl bor (\"{{name}}\"), shuning uchun qo‘shilmadi."
+    },
+    "modelists": {
+      "couldntRead": "{{path}} faylini o‘qib bo‘lmadi."
+    },
+    "playerSkins": {
+      "clanTagModelIsnt": "Bu klan tegi yoki model yaroqsiz.",
+      "couldntFindPlaceModel": "Modelda o‘sha joyni topib bo‘lmadi.",
+      "couldntSaveSkin": "Skinni saqlab bo‘lmadi.",
+      "couldntWrite": "{{path}} faylini yozib bo‘lmadi: {{reason}}",
+      "isntStockPlayerModel": "Bu o‘yinning standart o‘yinchi modeli emas.",
+      "isntWeaponPlayerModel": "Bu Skinlar studiyasi biladigan qurol yoki o‘yinchi modeli emas.",
+      "logoDidntLandModel": "Logotip modelga tushmadi.",
+      "logoEmpty": "Bu logotip bo‘sh.",
+      "logoIsntReadablePng": "Bu logotip o‘qiladigan PNG emas.",
+      "noneThosePlacesModel": "O‘sha joylarning birortasi ham bu modelda yo‘q.",
+      "playerModelIsntYour": "Bu o‘yinchi modeli o‘yiningizda yo‘q.",
+      "skinIsntPlayerSkin": "Bu skin o‘yinchi skini emas.",
+      "skinsModelIsntYour": "Bu skinning modeli o‘yiningizda yo‘q.",
+      "stickersDontGoHands": "Stikerlar qo‘llarga yopishtirilmaydi.",
+      "vipsSkinCantWorn": "VIP skinini jamoada kiyib bo‘lmaydi.",
+      "weaponIsntYourGame": "Bu qurol o‘yiningizda yo‘q."
+    },
+    "skinParts": {
+      "amount": "Miqdor 0 dan 100 gacha.",
+      "hueTurnDegrees": "Tusni burish -360 dan 360 darajagacha.",
+      "isntColorRrggbb": "Bu rang emas (#rrggbb).",
+      "isntSomethingSkinStudio": "Skinlar studiyasi bunga skin qila olmaydi.",
+      "isntYourGame": "Bu o‘yiningizda yo‘q.",
+      "nameNewSkin": "Yangi skinga nom bering.",
+      "recolorModeTintHue": "Qayta bo‘yash rejimi tint, hue yoki color bo‘ladi.",
+      "sayColorRrggbb": "Rangni ko‘rsating (#rrggbb).",
+      "sayHowFarTurn": "Tusni qanchaga burishni ko‘rsating (-180 dan 180 darajagacha).",
+      "sayWeaponAkDeagle": "Qurolni (ak47, deagle, player:gign, hands...) yoki skin id’sini ko‘rsating.",
+      "sayWhichPartId": "Qaysi qism ekanini ko‘rsating (id’si yoki nomi: grip, barrel, slide...).",
+      "skinDamaged": "Bu skin buzilgan.",
+      "skinNot": "Bu skin {{weapon}} uchun emas, {{skin}} uchun."
+    },
+    "skinTrim": {
+      "couldntSaveSkin": "Skinni saqlab bo‘lmadi.",
+      "isntColor": "Bu rang emas.",
+      "noneWeaponsModelsYour": "O‘yiningizdagi bu qurol modellarining birortasida ham Loner-Strike biladigan bezak yo‘q.",
+      "weaponHasNoTrim": "Bu qurolda qayta bo‘yaladigan bezak yo‘q.",
+      "weaponIsntYourGame": "Bu qurol o‘yiningizda yo‘q."
+    },
+    "skins": {
+      "addYourGamebananaProfile": "GameBanana profilingiz havolasini qo‘shing: Hamjamiyat siz ulashgan narsalarni GameBanana akkauntingiz nomi bilan ko‘rsatadi.",
+      "changedDidntReadBack": "O‘zgartirilgan {{path}} qayta o‘qilmadi: {{reason}}",
+      "couldntFindPlaceModel": "Bu modelda o‘sha joyni topib bo‘lmadi.",
+      "couldntSaveSkin": "Skinni saqlab bo‘lmadi: {{reason}}",
+      "downloadHasNoSkin": "Yuklanmada skin yo‘q.",
+      "giveYourSkinName": "Skiningizga nom bering.",
+      "handsGoServerInside": "Qo‘llar serverga har bir qurolning ko‘rinish modeli ichida boradi: qurol skinini yuboring.",
+      "handsSkinCanOnly": "Qo‘l skini faqat qo‘l teksturalarini o‘zgartira oladi.",
+      "isntLonerStrikeSkin": "Bu Loner-Strike skin fayli emas (yoki u yangiroq versiyadan).",
+      "isntSavedSkin": "Bu saqlangan skin emas.",
+      "isntWeaponModel": "Bu qurol modeli emas.",
+      "lonerStrikeHitInternal": "Loner-Strike «Qurol skinlari» bo‘limida ichki xatoga uchradi. Qayta urinib ko‘ring.",
+      "modelCanHaveMost": "Modelda ko‘pi bilan {{max}} ta stiker bo‘lishi mumkin.",
+      "modelIsntGameFolder": "Bu model o‘yin jildida yo‘q.",
+      "modelKeepsTexturesAnother": "Bu model teksturalarini boshqa faylda saqlaydi.",
+      "nobodyPlaysServerCondition": "U serverda hech kim {{name}} bo‘lib o‘ynamaydi: bu Condition Zero klassi, server esa Counter-Strike 1.6’da ishlaydi.",
+      "noneYourGamesView": "O‘yiningizdagi ko‘rinish modellarining birortasida ham o‘sha qo‘l teksturalari yo‘q.",
+      "nothingSkinFitsYour": "Bu skindan hech narsa o‘yiningiz modellariga mos kelmaydi. {{details}}",
+      "pictureEmpty": "Bu rasm bo‘sh.",
+      "pictureIsntReadable": "Bu rasmni o‘qib bo‘lmaydi.",
+      "pictureIsntReadablePng": "Bu rasm o‘qiladigan PNG emas (ko‘pi bilan 1024×1024).",
+      "pictureIsntReadablePngPlain": "Bu rasm o‘qiladigan PNG emas.",
+      "pictureTexture": "Rasm {{width}}×{{height}}, tekstura esa {{w}}×{{h}}.",
+      "pictureTooBig": "Bu rasm juda katta.",
+      "skinDoesntChangeAny": "Bu skin hech qanday teksturani o‘zgartirmaydi.",
+      "skinDownloadAnotherWeapon": "Yuklanmadagi skin uning Hamjamiyat sahifasida aytilganidan boshqa qurol uchun, shuning uchun qo‘shilmadi.",
+      "skinFileDamaged": "Bu skin fayli buzilgan.",
+      "skinHasModelUnknown": "Bu skinning modeli noma’lum joyda.",
+      "skinHasNoModels": "Bu skinda modellar yo‘q.",
+      "skinHasTextureImpossible": "Bu skinda imkonsiz o‘lchamdagi tekstura bor.",
+      "skinHasTextureWithout": "Bu skinda rasmi yo‘q tekstura bor.",
+      "skinHasTooMany": "Bu skinda teksturalar juda ko‘p.",
+      "skinIsnt": "Bu skin yoqilmagan.",
+      "skinNamesFileIsnt": "Bu skin qurol modeli bo‘lmagan faylni ko‘rsatadi.",
+      "skinTooBigShare": "Skin ulashish uchun juda katta.",
+      "skinWeaponLonerStrike": "Bu skin Loner-Strike bilmaydigan qurol uchun.",
+      "skinsDownloadHasFile": "Skin yuklanmasida skinda bo‘lmaydigan fayl bor (\"{{name}}\"), shuning uchun qo‘shilmadi.",
+      "skinsWeaponIsntYour": "Bu skinning quroli o‘yiningizda yo‘q (Qurollar studiyasidan o‘chirilgan qurolmi?).",
+      "stickersLandMoreTexture": "Stikerlar Skinlar studiyasi bir yo‘la ishlay oladiganidan ko‘proq teksturaga tushadi (bu modelning teksturalari odatdagidan katta).",
+      "vipsModelCantGo": "VIP modeli serverga alohida bora olmaydi.",
+      "weaponStudioWeaponsSkin": "Qurollar studiyasidagi qurolning skini serverga qurol bilan birga boradi (Qurollar studiyasida «Qurollarimni yuborish»)."
+    },
+    "standalone": {
+      "couldntCopyAmxx": "{{plugin}}.amxx faylini nusxalab bo‘lmadi ({{reason}}).",
+      "couldntMakeExportsFolder": "Eksport jildini yaratib bo‘lmadi ({{reason}}).",
+      "couldntMakeExportsWork": "Eksportning ish jildini yaratib bo‘lmadi ({{reason}}).",
+      "couldntSaveExport": "Eksportni saqlab bo‘lmadi ({{reason}})."
+    },
+    "weaponSend": {
+      "cantNamedWeaponsIni": "Buni weapons.ini’da nomlab bo‘lmaydi.",
+      "couldntSaveWeaponsIni": "weapons.ini faylini saqlab bo‘lmadi ({{reason}})."
+    },
+    "weaponShare": {
+      "addYourGamebananaProfile": "GameBanana profilingiz havolasini qo‘shing: ulashilgan qurollar GameBanana akkauntingiz nomi bilan ataladi.",
+      "downloadHasNoWeapon": "Bu yuklanmada qurol yo‘q (weapons/weapons.ini).",
+      "packageCantNamedWeapons": "Bu paketni weapons.ini’da nomlab bo‘lmaydi.",
+      "theresNoWeaponCalled": "Qurollaringiz orasida {{name}} nomli qurol yo‘q. Avval uni Qurollar studiyasida saqlang.",
+      "usesMoreThanYour": "U o‘z qurollaringizdan {{max}} tadan ko‘pini ishlatadi: bir yo‘la kamroq ulashing.",
+      "weaponNeedsMoreThan": "Bu qurolga 8 tadan ko‘p boshqa qurol kerak: bir yo‘la kamroq ulashing.",
+      "weaponsArentNamedWho": "Uning qurollari ulashgan odam nomi bilan atalmagan: u o‘rnatilmadi.",
+      "weaponsDownloadCantRead": "Bu yuklanmadagi qurollarni o‘qib bo‘lmaydi (weapons/weapons.ini).",
+      "weaponsFilesAreToo": "Qurol fayllari ulashish uchun juda katta (ko‘pi bilan 64 MB)."
     }
   },
   "tray": {
@@ -3458,7 +3655,9 @@
     "turnOffFailed": "Serverda ovozni o‘chirib bo‘lmadi ({{reason}}). Qayta urinib ko‘ring; takrorlanaversa, serverning «Xavfsizlik va holat» panelini tekshiring.",
     "unknownLanguage": "Ovozli buyruqlar bu tilni bilmaydi.",
     "voiceDidntStartTryTurning": "Ovoz ishga tushmadi ({{reason}}). Uni o‘chirib, qayta yoqib ko‘ring yoki olib tashlab, qayta o‘rnating.",
-    "voiceOnALinuxServer": "Linux serverdagi ovoz uning sahifasidan sozlanadi."
+    "voiceOnALinuxServer": "Linux serverdagi ovoz uning sahifasidan sozlanadi.",
+    "processorTooOldForVoice": "Bu kompyuterning protsessori ovozli buyruqlar uchun juda eski: ularga AVX2 kerak, u Intel protsessorlarida 2013-yildan, AMD’da 2015-yildan bor.",
+    "voiceProgramMissingApp": "Ilovada ovoz dasturi yo‘q. Uni antivirus o‘chirgan bo‘lishi mumkin: antivirusda Loner-Strike jildiga ruxsat bering, keyin Loner-Strike’ni qayta o‘rnating."
   },
   "webstatus": {
     "couldntSaveTheDiscordLink": "Discord havolasini saqlab bo‘lmadi ({{reason}}).",
@@ -3481,7 +3680,11 @@
     "useHttps": "{{host}} uchun https:// ishlating.",
     "useHttpsSiteOwn": "{{host}} uchun https:// ishlating. Faqat o‘z kompyuteringizdagi sayt (localhost) http:// ishlata oladi.",
     "waitForTheServersSetup": "Avval server sozlanishi tugashini kuting.",
-    "websiteDownloadsDiscordServers": "«Sayt, yuklanmalar va Discord» Linux mashinadagi serverlar uchun."
+    "websiteDownloadsDiscordServers": "«Sayt, yuklanmalar va Discord» Linux mashinadagi serverlar uchun.",
+    "addressAlreadyUsed": "\"{{name}}\" allaqachon {{host}} manzilini ishlatadi. Boshqa manzil tanlang.",
+    "enterNameLikeStatus": "status.example.com kabi nom kiriting.",
+    "notADiscordWebhookLink": "Bu Discord webhook havolasi emas. Discord’da kanal sozlamalarini oching (Edit Channel), keyin Integrations, keyin Webhooks. Yangi webhook yarating va Copy Webhook URL tugmasini bosing.",
+    "notASiteAddress": "\"{{site}}\" sayt manzili emas. https://example.com kabi manzil kiriting."
   },
   "welcome": {
     "enterWebAddressStarts": "https:// bilan boshlanadigan veb-manzil kiriting.",
@@ -3490,5 +3693,36 @@
     "thatWebAddressDoesntLook": "Bu veb-manzil to‘g‘ri emasga o‘xshaydi.",
     "unknownStyle": "Noma’lum uslub.",
     "writePageFirstPick": "Avval sahifani yozing yoki o‘rnatilganini tanlang."
+  },
+  "modetables": {
+    "isntLootTable": "Bu lut jadvali emas.",
+    "isntMode": "Bu rejim emas.",
+    "lootTableNeedsItems": "Lut jadvalida 1 tadan 64 tagacha buyum bo‘lishi kerak.",
+    "modeHasNoLoot": "Bu rejimda lut jadvallari yo‘q.",
+    "tableIsntOneModes": "Bu jadval ushbu rejimniki emas."
+  },
+  "share": {
+    "card": {
+      "cardCouldntDrawn": "Kartochkani chizib bo‘lmadi ({{reason}}).",
+      "cardCouldntSavedPicture": "Kartochkani rasm sifatida saqlab bo‘lmadi ({{reason}}).",
+      "cardsSizeOutRange": "Kartochka o‘lchami ruxsat etilgan chegaradan tashqarida.",
+      "isntPicture": "Bu rasm emas.",
+      "pictureTooBig": "Bu rasm juda katta.",
+      "picturesCardArePng": "Kartochkadagi rasmlar PNG yoki JPEG bo‘ladi.",
+      "picturesNameLettersDigits": "Rasm nomida faqat harflar, raqamlar va _ bo‘ladi.",
+      "picturesSizeOutRange": "Bu rasmning o‘lchami ruxsat etilgan chegaradan tashqarida.",
+      "theresNoCardCalled": "\"{{name}}\" nomli kartochka yo‘q.",
+      "thosePicturesAreToo": "Bu rasmlar birgalikda juda katta."
+    },
+    "native": {
+      "couldntCopyPictureSave": "Rasmni nusxalab bo‘lmadi ({{reason}}). Uning o‘rniga saqlang.",
+      "couldntHandPictureWindows": "Rasmni Windows’ga uzatib bo‘lmadi ({{reason}}).",
+      "couldntReachClipboardSave": "Almashish buferiga kirib bo‘lmadi ({{reason}}). Uning o‘rniga rasmni saqlang.",
+      "lonerStrikeWindowIsnt": "Loner-Strike oynasi ochiq emas.",
+      "shareSheetDidntOpen": "Ulashish menyusi ochilmadi.",
+      "shareWindowDidntOpen": "Ulashish oynasi ochilmadi ({{reason}}).",
+      "shareWindowDidntOpenPlain": "Ulashish oynasi ochilmadi.",
+      "systemHasNoShare": "Bu tizimda ulashish menyusi yo‘q. Uning o‘rniga rasmni saqlang yoki nusxalang."
+    }
   }
 }

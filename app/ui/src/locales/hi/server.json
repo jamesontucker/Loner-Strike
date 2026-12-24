@@ -216,7 +216,9 @@
     "linuxPackUnpack": "वॉइस पैक अनपैक नहीं हो सका।",
     "linuxServiceStays": "इसकी सर्विस हटाई नहीं जा सकी।",
     "linuxSetUpFailed": "सर्वर पर बॉट की आवाज़ें सेट अप नहीं हो सकीं ({{reason}})। फिर से कोशिश करें।",
-    "modelStillStopping": "वॉइस मॉडल का डाउनलोड अभी रुक रहा है। एक मिनट बाद फिर से कोशिश करें।"
+    "modelStillStopping": "वॉइस मॉडल का डाउनलोड अभी रुक रहा है। एक मिनट बाद फिर से कोशिश करें।",
+    "copyLonerStrikeDoesnt": "Loner-Strike की इस कॉपी में Linux सर्वरों के लिए लाइव लाइनों वाला प्रोग्राम नहीं है। ऐप फिर से इंस्टॉल करने से यह ठीक हो जाना चाहिए।",
+    "couldntDeleteVoiceModel": "वॉइस मॉडल डिलीट नहीं हो सका ({{reason}})।"
   },
   "browser": {
     "couldntReachLonerStrike": "Loner-Strike की सर्वर लिस्ट तक पहुँचा नहीं जा सका।",
@@ -483,7 +485,11 @@
     "vacationAhead": "छुट्टी का ऐलान कम से कम दो दिन पहले होता है।",
     "vacationLonger": "यह एक सीज़न की छुट्टियों की सीमा ({{max}} दिन) से ज़्यादा है (बाकी: {{left}})।",
     "wantsAwp": "{{name}} की शर्त: सिर्फ़ AWPer की जगह। आपके पास पहले से AWPer है।",
-    "whoSitsOut": "इस रात बाहर बैठने वाला खिलाड़ी चुनें।"
+    "whoSitsOut": "इस रात बाहर बैठने वाला खिलाड़ी चुनें।",
+    "statsExport": {
+      "couldntFindFreeFolder": "वहाँ फ़ोल्डर के लिए कोई खाली नाम नहीं मिला।",
+      "couldntSaveAboutFile": "जानकारी वाली फ़ाइल सहेजी नहीं जा सकी: {{reason}}"
+    }
   },
   "chatwords": {
     "couldntSave": "चैट कमांड सहेजे नहीं जा सके ({{reason}})।",
@@ -697,7 +703,9 @@
     "serverIsntMore": "यह सर्वर अब वहाँ नहीं है।",
     "thatDidntFinish": "यह पूरा नहीं हुआ।",
     "theCheckDidntFinish": "जाँच पूरी नहीं हुई।",
-    "thisServerRunsAHam": "यह सर्वर ऐसा Ham Sandwich मॉड्यूल चलाता है जो Loner-Strike का ठीक किया हुआ मॉड्यूल नहीं है। ऑफ़िशियल मॉड्यूल मैप बदलने पर खाली की जा चुकी मेमोरी इस्तेमाल करता है, और सर्वर उस पर क्रैश हो जाते हैं।"
+    "thisServerRunsAHam": "यह सर्वर ऐसा Ham Sandwich मॉड्यूल चलाता है जो Loner-Strike का ठीक किया हुआ मॉड्यूल नहीं है। ऑफ़िशियल मॉड्यूल मैप बदलने पर खाली की जा चुकी मेमोरी इस्तेमाल करता है, और सर्वर उस पर क्रैश हो जाते हैं।",
+    "linkDiscordStatusChannelFirst": "पहले सर्वर का Discord स्टेटस चैनल जोड़ें (“वेबसाइट, डाउनलोड और Discord”), फिर इसे चालू करें।",
+    "pasteDiscordWebhookFirst": "पहले Discord चैनल का वेबहुक लिंक पेस्ट करें, फिर इसे चालू करें।"
   },
   "creatures": {
     "check": {
@@ -1261,7 +1269,8 @@
     "stoppedBotsLearnedMaps_other": "रोका गया। बॉट ने {{count}} में से {{learned}} मैप सीखे।",
     "theHiddenServerDidntStart": "छिपा सर्वर शुरू नहीं हुआ ({{reason}})।",
     "theHiddenServersStartFile": "छिपे सर्वर की स्टार्ट फ़ाइल लिखी नहीं जा सकी ({{reason}})।",
-    "valvesServerForCameWithout": "गेम {{game}} के लिए Valve का सर्वर बिना बॉट के आया, और आपके गेम के पास भी उसे देने को बॉट नहीं हैं। “मॉड्स” खोलें और “ठीक करें” पर क्लिक करें, फिर से कोशिश करें।"
+    "valvesServerForCameWithout": "गेम {{game}} के लिए Valve का सर्वर बिना बॉट के आया, और आपके गेम के पास भी उसे देने को बॉट नहीं हैं। “मॉड्स” खोलें और “ठीक करें” पर क्लिक करें, फिर से कोशिश करें।",
+    "lonerStrikeIsntSet": "इस गेम में Loner-Strike सेट अप नहीं है"
   },
   "notify": {
     "badKind": "यह Career का कोई नोटिफ़िकेशन नहीं है।",
@@ -1516,7 +1525,9 @@
     "serverIsntSetUp": "यह सर्वर सेट अप नहीं है।",
     "serversConsolePasswordIsnt": "सर्वर का कंसोल पासवर्ड अभी नहीं है। सर्वर एक बार शुरू करें।",
     "sharedControlServerMade": "सर्वर पर साझा कंट्रोल ने ऐसा इनवाइट बनाया जो काम नहीं करता। फिर से कोशिश करें।",
-    "startServerFirstList": "पहले सर्वर शुरू करें: लिस्ट सर्विस उससे पूछकर जाँचती है कि वह आपका है।"
+    "startServerFirstList": "पहले सर्वर शुरू करें: लिस्ट सर्विस उससे पूछकर जाँचती है कि वह आपका है।",
+    "claimEnded": "इस सर्वर का क्लेम खत्म हो गया (इसे अनक्लेम किया गया, या फिर से क्लेम किया गया)। कम्युनिटी रोल इस्तेमाल करने के लिए इसे फिर से क्लेम करें।",
+    "listServiceSaidNo": "लिस्ट सर्विस ने मना कर दिया (स्टेटस {{status}})।"
   },
   "safety": {
     "couldntKeepCopy": "कॉपी नहीं रखी जा सकी ({{reason}})।",
@@ -1738,7 +1749,8 @@
     "verifyPutsBack_one": "Steam का “Verify integrity of game files” गेम {{game}} की अपनी {{count}} फ़ाइल वापस रख देगा।",
     "verifyPutsBack_other": "Steam का “Verify integrity of game files” गेम {{game}} की अपनी {{count}} फ़ाइलें वापस रख देगा।",
     "botFilesBack": "{{game}} में फिर से Loner-Strike की बॉट फ़ाइलें हैं। बाकी का बैकअप है: Loner-Strike हटाने पर वे वापस आ जाती हैं।",
-    "botFilesNotSetUp": "इस गेम में अभी Loner-Strike सेट अप नहीं है।"
+    "botFilesNotSetUp": "इस गेम में अभी Loner-Strike सेट अप नहीं है।",
+    "couldntReadLonerStrikes": "Loner-Strike की प्लगइन include फ़ाइलें पढ़ी नहीं जा सकीं ({{reason}})।"
   },
   "setupApi": {
     "couldntLookForTheGame": "गेम खोजा नहीं जा सका।",
@@ -1755,7 +1767,20 @@
   },
   "sharing": {
     "setUpPlayitGg": "पहले playit.gg सेट अप करें।",
-    "theSetupLinkExpiredStart": "सेटअप लिंक एक्सपायर हो गया। फिर से शुरू करें।"
+    "theSetupLinkExpiredStart": "सेटअप लिंक एक्सपायर हो गया। फिर से शुरू करें।",
+    "couldntReachPlayit": "playit.gg तक पहुँचा नहीं जा सका। अपना इंटरनेट कनेक्शन जाँचें।",
+    "playitAgentNotFound": "playit.gg अब इस कंप्यूटर को नहीं पहचानता। डिस्कनेक्ट करें और इसे फिर से सेट अप करें।",
+    "playitAgentTooOld": "playit.gg के मुताबिक playit की यह कॉपी बहुत पुरानी है। इसे अपडेट करने के लिए Loner-Strike अपडेट करें।",
+    "playitCodeExpired": "सेटअप लिंक एक्सपायर हो गया। फिर से शुरू करें।",
+    "playitComputerOff": "playit.gg पर यह कंप्यूटर बंद किया हुआ है। वहाँ इसे फिर से चालू करें।",
+    "playitPickingAddress": "playit.gg अभी पता चुन रहा है। इसमें एक मिनट लग सकता है।",
+    "playitSaid": "playit.gg ने कहा: {{reason}}",
+    "playitSaysRestart": "playit.gg कहता है: {{reason}}। शेयरिंग रोकें और उसे फिर से शुरू करें।",
+    "playitTooManyComputers": "आपके playit.gg अकाउंट से बहुत ज़्यादा कंप्यूटर जुड़े हैं। playit.gg पर कोई पुराना कंप्यूटर हटाएँ।",
+    "playitTunnelOff": "playit.gg पर इस गेम की शेयरिंग बंद है। वहाँ इसे फिर से चालू करें।",
+    "playitUserRejected": "playit.gg पर सेटअप रद्द कर दिया गया।",
+    "playitVerifyEmail": "playit.gg पर अपना ईमेल वेरिफ़ाई करें (अपना इनबॉक्स देखें), फिर “शेयरिंग शुरू करें” दोबारा दबाएँ।",
+    "playitWantsPremium": "इसके लिए playit.gg को पेड Premium अकाउंट चाहिए। इसकी जगह “डायरेक्ट” या वर्चुअल LAN इस्तेमाल करें।"
   },
   "smartchat": {
     "anotherDownloadIsStillGoing": "एक दूसरा डाउनलोड अभी चल रहा है। उसके पूरा होने पर फिर से कोशिश करें।",
@@ -1801,7 +1826,8 @@
     },
     "smarterChatDoesntRun": "AI बातचीत अभी इस तरह के कंप्यूटर पर नहीं चलती।",
     "tooSlowSoAWritten": "बहुत धीमा, इसलिए पहले से लिखी लाइन इस्तेमाल होगी।",
-    "typeSomethingFirst": "पहले कुछ लिखें।"
+    "typeSomethingFirst": "पहले कुछ लिखें।",
+    "notInTheLinuxAppYet": "AI बातचीत अभी Linux ऐप में नहीं है: इसका मॉडल चलाने वाले प्रोग्राम का यहाँ अभी तक कोई Linux वर्ज़न नहीं है।"
   },
   "sounds": {
     "alreadyTrackName": "वहाँ इस नाम का ट्रैक पहले से है।",
@@ -2386,7 +2412,9 @@
       "noRoom": "गेम वाली ड्राइव पर क्लिप की तस्वीरों के लिए जगह नहीं है (कुछ देर के लिए लगभग {{gb}} GB खाली जगह चाहिए)।",
       "nothingRecorded": "गेम क्लिप रिकॉर्ड किए बिना बंद हो गया। एक बार डेमो देखकर जाँच लें कि वह चलता है, फिर दोबारा कोशिश करें।",
       "oneAtATime": "एक क्लिप पहले से बन रहा है। उसके पूरा होने का इंतज़ार करें, या उसे रोकें।",
-      "tookTooLong": "गेम को डेमो चलाने में बहुत देर लगी, इसलिए उसे बंद कर दिया गया।"
+      "tookTooLong": "गेम को डेमो चलाने में बहुत देर लगी, इसलिए उसे बंद कर दिया गया।",
+      "demoDamagedClipCant": "यह डेमो खराब है, इसलिए इससे क्लिप नहीं बन सकती।",
+      "lonerStrikeHitInternal": "क्लिप बनाते समय Loner-Strike में एक अंदरूनी गड़बड़ी हो गई।"
     },
     "community": {
       "atMostScreenshots": "ज़्यादा से ज़्यादा {{max}} स्क्रीनशॉट।",
@@ -2450,7 +2478,17 @@
       "theGraphHasProblemsFix": "ग्राफ़ में समस्याएँ हैं। पहले उन्हें गेम मोड स्टूडियो में ठीक करें।",
       "thePackageHasTheSame": "पैकेज में एक ही फ़ाइल एक से ज़्यादा बार है ({{clashed}})। उसके मेकर से इसे फिर से पैकेज करने को कहें।",
       "thePackageWouldBeOver": "पैकेज 1 GB से बड़ा हो जाएगा।",
-      "thisMapWasSharedWithout": "यह मैप एडिट होने वाले सोर्स के बिना शेयर किया गया था, इसलिए इसका रीमिक्स नहीं हो सकता।"
+      "thisMapWasSharedWithout": "यह मैप एडिट होने वाले सोर्स के बिना शेयर किया गया था, इसलिए इसका रीमिक्स नहीं हो सकता।",
+      "couldntGetClassAsks": "कम्युनिटी से क्लास {{name}} नहीं मिल सकी। यह पहले पूछती है: {{question}} इसे इंस्टॉल करने के लिए कम्युनिटी पर {{item}} खोलें।",
+      "couldntGetClassCommunity": "कम्युनिटी से क्लास {{name}} नहीं मिल सकी ({{reason}})।",
+      "couldntGetClassPlain": "कम्युनिटी से क्लास {{name}} नहीं मिल सकी।",
+      "couldntGetCreatureAsks": "कम्युनिटी से क्रीचर {{name}} नहीं मिल सका। यह पहले पूछता है: {{question}} इसे इंस्टॉल करने के लिए कम्युनिटी पर {{item}} खोलें।",
+      "couldntGetCreatureCommunity": "कम्युनिटी से क्रीचर {{name}} नहीं मिल सका ({{reason}})।",
+      "couldntGetCreaturePlain": "कम्युनिटी से क्रीचर {{name}} नहीं मिल सका।",
+      "couldntGetWeaponAsks": "कम्युनिटी से हथियार {{name}} नहीं मिल सका। यह पहले पूछता है: {{question}} इसे इंस्टॉल करने के लिए कम्युनिटी पर {{item}} खोलें।",
+      "couldntGetWeaponCommunity": "कम्युनिटी से हथियार {{name}} नहीं मिल सका ({{reason}})।",
+      "couldntGetWeaponPlain": "कम्युनिटी से हथियार {{name}} नहीं मिल सका।",
+      "customWeaponsNeedEach": "इसके कस्टम हथियार घूम-फिरकर एक-दूसरे पर निर्भर हैं, इसलिए वे इंस्टॉल नहीं किए गए।"
     },
     "communitylib": {
       "couldntCopyToTheServer": "{{name}} सर्वर पर कॉपी नहीं हो सका ({{reason}})।",
@@ -2484,7 +2522,11 @@
       "theresNoEarlierVersion": "कोई पिछला वर्ज़न रखा नहीं गया है।",
       "theresNoGameModeStudio": "इसमें गेम मोड स्टूडियो का कोई ग्राफ़ नहीं है।",
       "theresNoNewerVersion": "कोई नया वर्ज़न लिस्टेड नहीं है।",
-      "thisServerHasNoGame": "इस सर्वर पर अभी गेम मोड मेन्यू नहीं है। पहले इसे सेट अप करें (“मॉड्स”)।"
+      "thisServerHasNoGame": "इस सर्वर पर अभी गेम मोड मेन्यू नहीं है। पहले इसे सेट अप करें (“मॉड्स”)।",
+      "newVersionDropsUsedMany": "नया वर्ज़न अब {{names}} साथ नहीं लाता, जो {{users}} अब भी इस्तेमाल करते हैं; आपके पास पहले वाला ही बना रहता है।",
+      "newVersionDropsUsedOne": "नया वर्ज़न अब {{names}} साथ नहीं लाता, जो {{users}} अब भी इस्तेमाल करता है; आपके पास पहले वाला ही बना रहता है।",
+      "notRemovedStillSpawnMany": "नहीं हटाया गया: {{names}} अब भी इसके क्रीचर स्पॉन करते हैं। पहले उन्हें हटाएँ या बदलें।",
+      "notRemovedStillSpawnsOne": "नहीं हटाया गया: {{names}} अब भी इसके क्रीचर स्पॉन करता है। पहले उसे हटाएँ या बदलें।"
     },
     "compile": {
       "addCordonBoxFirst": "पहले एक कॉर्डन बॉक्स जोड़ें।",
@@ -2987,7 +3029,10 @@
       "theMapCouldntBeCopied": "मैप कॉपी नहीं हो सका ({{reason}})।",
       "theresNoSimulationRunning": "कोई सिम्युलेशन नहीं चल रहा।",
       "yourNightBusyGame": "Counter-Strike खुला है। उसे बंद करें, फिर “बॉट को खेलने दें” दबाएँ।",
-      "yourNightBusyServer": "आपका सर्वर “{{name}}” चल रहा है। उसे रोकें, फिर “बॉट को खेलने दें” दबाएँ।"
+      "yourNightBusyServer": "आपका सर्वर “{{name}}” चल रहा है। उसे रोकें, फिर “बॉट को खेलने दें” दबाएँ।",
+      "mapHasNoPlan": "इस मैप पर “{{name}}” नाम का कोई {{side}} प्लान नहीं है। पहले इसे “टैक्टिक्स” में सहेजें।",
+      "pickLeastOneStock": "जिनके मुकाबले इसे टेस्ट करना है, ऐसे गेम के अपने हथियारों में से कम से कम एक चुनें।",
+      "pickOneGamesCustom": "टेस्ट करने के लिए इस गेम के कस्टम हथियारों में से एक चुनें।"
     },
     "hints": {
       "couldntMakeTheMapsFolder": "maps फ़ोल्डर नहीं बन सका ({{reason}})।",
@@ -3068,7 +3113,16 @@
       "saved": "{{file}} के रूप में सहेजा गया।",
       "thatFileHasNoKinds": "इस फ़ाइल में लोगों की कोई किस्म नहीं है ([archetypes] सेक्शन)। क्या यह people.ini है?",
       "theresNoEarlierPeopleIni": "कोई पुरानी people.ini रखी नहीं गई है।",
-      "thisServerIsOnAnother": "यह सर्वर दूसरे कंप्यूटर पर है: इसके बॉट किरदार वहीं एडिट करें।"
+      "thisServerIsOnAnother": "यह सर्वर दूसरे कंप्यूटर पर है: इसके बॉट किरदार वहीं एडिट करें।",
+      "botsDontType": "बॉट “{{lang}}” में टाइप नहीं करते।",
+      "notSaved": "सहेजा नहीं गया: {{text}}",
+      "notSavedIsntHobby": "सहेजा नहीं गया: “{{id}}” किसी शौक की id नहीं है।",
+      "notSavedWhatBots": "सहेजा नहीं गया: बॉट {{lang}} में {{name}} को क्या कहते हैं (“{{word}}”): {{text}}।",
+      "played": {
+        "theresRoomNamedBots": "{{max}} नाम वाले बॉट की जगह है और वह भर चुकी है: पहले एक को हटाएँ।"
+      },
+      "thatsOverMbNot": "यह 1 MB से ज़्यादा है: यह बॉट प्रोफ़ाइल नहीं है।",
+      "theresRoomNamedBots": "{{max}} नाम वाले बॉट की जगह है और वह भर चुकी है: कम बॉट लाएँ, या पहले कुछ को हटाएँ।"
     },
     "playercfg": {
       "couldntKeepCopyOld": "आपकी पुरानी {{file}} की कॉपी नहीं रखी जा सकी: {{reason}}",
@@ -3427,7 +3481,150 @@
         "cantRename": "{{path}} को उसका अपना नाम नहीं दिया जा सका ({{reason}})।"
       },
       "shownBytes": "यह गेम के लिए बहुत लंबा है। इसमें {{max}} सादे अक्षरों (A से Z) की जगह है, या एक्सेंट वाले, सिरिलिक या ग्रीक अक्षरों में करीब {{half}}, या चीनी, जापानी या कोरियन में {{third}}।",
-      "shownUndrawn": "गेम इनमें से कुछ अक्षर नहीं दिखा सकता: खिलाड़ियों को बॉक्स दिखते हैं, या अक्षर ग़लत क्रम में। अंग्रेज़ी, एक्सेंट वाले, ग्रीक, सिरिलिक, चीनी, जापानी और कोरियन अक्षर चलते हैं।"
+      "shownUndrawn": "गेम इनमें से कुछ अक्षर नहीं दिखा सकता: खिलाड़ियों को बॉक्स दिखते हैं, या अक्षर ग़लत क्रम में। अंग्रेज़ी, एक्सेंट वाले, ग्रीक, सिरिलिक, चीनी, जापानी और कोरियन अक्षर चलते हैं।",
+      "couldntRemove": "{{path}} हटाई नहीं जा सकी: {{reason}}",
+      "fileTooBigSettings": "वह फ़ाइल सेटिंग्स फ़ाइल होने के लिए बहुत बड़ी है।"
+    },
+    "botTest": {
+      "addSpawnPointsFirst": "पहले स्पॉन पॉइंट जोड़ें: बॉट को शुरू होने के लिए कोई जगह चाहिए (एक टेररिस्ट स्पॉन, info_player_deathmatch, और एक CT स्पॉन, info_player_start)।",
+      "botsArentTryingMap": "बॉट अभी मैप नहीं आज़मा रहे हैं।",
+      "compileDidntFinish": "कंपाइल पूरा नहीं हुआ।",
+      "compilerWasStartedSomething": "कंपाइलर किसी और चीज़ ने शुरू किया था।",
+      "couldntKeepResult": "नतीजा रखा नहीं जा सका ({{reason}})।",
+      "isntGameModesId": "यह किसी गेम मोड की id नहीं है (अक्षर, अंक, _ और -, ज़्यादा से ज़्यादा 32)।",
+      "lonerStrikeHitInternal": "बॉट के मैप आज़माते समय Loner-Strike में एक अंदरूनी गड़बड़ी हो गई। फिर से कोशिश करें, और अगर ऐसा बार-बार हो तो “सेटिंग्स” से डायग्नोस्टिक्स कॉपी करें।",
+      "mapCantKeepResult": "वह मैप नतीजा नहीं रख सकता।",
+      "mapSimulatorWasStarted": "मैप सिम्युलेटर किसी और चीज़ ने शुरू किया था।",
+      "setupStartedSomethingElse": "बॉट जब मैप सीख रहे थे, तब सेटअप ने कुछ और शुरू कर दिया।",
+      "simulationMadeNoReport": "सिम्युलेशन ने कोई रिपोर्ट नहीं बनाई।",
+      "simulationsReportCouldntRead": "सिम्युलेशन की रिपोर्ट पढ़ी नहीं जा सकी।",
+      "teachingBotsDidntStart": "बॉट को सिखाना शुरू नहीं हुआ।",
+      "tookTooLongWas": "इसमें बहुत ज़्यादा समय लगा, इसलिए इसे रोक दिया गया।",
+      "tryingMapBotsCompiles": "बॉट के साथ मैप आज़माने से पहले वह कंपाइल होता है, और कंपाइल करने के लिए SDHLT चाहिए, जो एक मुफ़्त GoldSrc मैप कंपाइलर है। पहले इसे “कंपाइल” पैनल में डाउनलोड करें।"
+    },
+    "botchat": {
+      "botsDontType": "बॉट “{{lang}}” में टाइप नहीं करते।",
+      "couldntPutBack": "{{file}} वापस नहीं रखी जा सकी: {{reason}}",
+      "serverAnotherComputerEdit": "यह सर्वर दूसरे कंप्यूटर पर है: इसकी बॉट चैट वहीं बदलें।",
+      "theresNoEarlierCopy": "आपकी {{lang}} लाइनों की कोई पुरानी कॉपी रखी नहीं गई है।"
+    },
+    "drillShare": {
+      "downloadHasNoDrill": "इस डाउनलोड में कोई ड्रिल नहीं है।",
+      "downloadsDrillDoesntCheck": "डाउनलोड की ड्रिल जाँच में सही नहीं निकली ({{reason}}), इसलिए इसे नहीं जोड़ा गया।",
+      "downloadsFileIsntLoner": "डाउनलोड की फ़ाइल Loner-Strike ड्रिल नहीं है, इसलिए इसे नहीं जोड़ा गया।",
+      "drillDownloadIsntOne": "डाउनलोड में मौजूद ड्रिल वह नहीं है जो उसका कम्युनिटी पेज बताता है (दूसरा मैप या दूसरी किस्म), इसलिए इसे नहीं जोड़ा गया।",
+      "drillFileHasSomething": "ड्रिल फ़ाइल में कुछ ऐसा है जो ड्रिल में नहीं होता ({{part}}“{{key}}”), इसलिए इसे नहीं जोड़ा गया।",
+      "drillFileTooBig": "ड्रिल फ़ाइल ड्रिल होने के लिए बहुत बड़ी है, इसलिए इसे नहीं जोड़ा गया।",
+      "drillHasMoreThan": "ड्रिल में {{max}} से ज़्यादा स्पॉट हैं, इसलिए इसे नहीं जोड़ा गया।",
+      "drillTooBigShare": "ड्रिल शेयर करने के लिए बहुत बड़ी है।",
+      "drillsDownloadHasFile": "ड्रिल के डाउनलोड में ऐसी फ़ाइल है जो ड्रिल में नहीं होती (“{{name}}”), इसलिए इसे नहीं जोड़ा गया।"
+    },
+    "modelists": {
+      "couldntRead": "{{path}} पढ़ी नहीं जा सकी।"
+    },
+    "playerSkins": {
+      "clanTagModelIsnt": "वह क्लैन टैग या मॉडल इस्तेमाल नहीं किया जा सकता।",
+      "couldntFindPlaceModel": "मॉडल पर वह जगह नहीं मिली।",
+      "couldntSaveSkin": "स्किन सहेजी नहीं जा सकी।",
+      "couldntWrite": "{{path}} लिखी नहीं जा सकी: {{reason}}",
+      "isntStockPlayerModel": "यह गेम का अपना प्लेयर मॉडल नहीं है।",
+      "isntWeaponPlayerModel": "यह ऐसा हथियार या प्लेयर मॉडल नहीं है जिसे स्किन स्टूडियो जानता हो।",
+      "logoDidntLandModel": "लोगो मॉडल पर नहीं लगा।",
+      "logoEmpty": "वह लोगो खाली है।",
+      "logoIsntReadablePng": "वह लोगो पढ़ने लायक PNG नहीं है।",
+      "noneThosePlacesModel": "उनमें से कोई भी जगह उस मॉडल पर नहीं है।",
+      "playerModelIsntYour": "वह प्लेयर मॉडल आपके गेम में नहीं है।",
+      "skinIsntPlayerSkin": "वह स्किन प्लेयर स्किन नहीं है।",
+      "skinsModelIsntYour": "उस स्किन का मॉडल आपके गेम में नहीं है।",
+      "stickersDontGoHands": "स्टिकर हाथों पर नहीं लगते।",
+      "vipsSkinCantWorn": "VIP की स्किन किसी टीम पर नहीं पहनी जा सकती।",
+      "weaponIsntYourGame": "वह हथियार आपके गेम में नहीं है।"
+    },
+    "skinParts": {
+      "amount": "मात्रा 0 से 100 तक होती है।",
+      "hueTurnDegrees": "ह्यू का घुमाव -360 से 360 डिग्री तक होता है।",
+      "isntColorRrggbb": "यह कोई रंग नहीं है (#rrggbb)।",
+      "isntSomethingSkinStudio": "यह ऐसी चीज़ नहीं है जिसकी स्किन स्किन स्टूडियो बना सके।",
+      "isntYourGame": "यह आपके गेम में नहीं है।",
+      "nameNewSkin": "नई स्किन को नाम दें।",
+      "recolorModeTintHue": "रंग बदलने का मोड tint, hue या color होता है।",
+      "sayColorRrggbb": "रंग बताएँ (#rrggbb)।",
+      "sayHowFarTurn": "बताएँ कि ह्यू कितना घुमाना है (-180 से 180 डिग्री)।",
+      "sayWeaponAkDeagle": "हथियार बताएँ (ak47, deagle, player:gign, hands...) या स्किन की id।",
+      "sayWhichPartId": "बताएँ कौन-सा हिस्सा (उसकी id या नाम: grip, barrel, slide...)।",
+      "skinDamaged": "वह स्किन खराब है।",
+      "skinNot": "वह स्किन {{skin}} के लिए है, {{weapon}} के लिए नहीं।"
+    },
+    "skinTrim": {
+      "couldntSaveSkin": "स्किन सहेजी नहीं जा सकी।",
+      "isntColor": "यह कोई रंग नहीं है।",
+      "noneWeaponsModelsYour": "आपके गेम में उस हथियार के किसी भी मॉडल पर वह ट्रिम नहीं है जिसे Loner-Strike जानता है।",
+      "weaponHasNoTrim": "उस हथियार पर रंग बदलने के लिए कोई ट्रिम नहीं है।",
+      "weaponIsntYourGame": "वह हथियार आपके गेम में नहीं है।"
+    },
+    "skins": {
+      "addYourGamebananaProfile": "अपना GameBanana प्रोफ़ाइल लिंक जोड़ें: आप जो शेयर करते हैं, कम्युनिटी उसे आपके GameBanana अकाउंट के नाम से दिखाती है।",
+      "changedDidntReadBack": "बदली गई {{path}} वापस पढ़ी नहीं जा सकी: {{reason}}",
+      "couldntFindPlaceModel": "इस मॉडल पर वह जगह नहीं मिली।",
+      "couldntSaveSkin": "स्किन सहेजी नहीं जा सकी: {{reason}}",
+      "downloadHasNoSkin": "इस डाउनलोड में कोई स्किन नहीं है।",
+      "giveYourSkinName": "अपनी स्किन को नाम दें।",
+      "handsGoServerInside": "हाथ हर हथियार के व्यू मॉडल के अंदर सर्वर पर जाते हैं: हथियार की स्किन भेजें।",
+      "handsSkinCanOnly": "हाथों की स्किन सिर्फ़ हाथों के टेक्सचर बदल सकती है।",
+      "isntLonerStrikeSkin": "यह Loner-Strike स्किन फ़ाइल नहीं है (या किसी नए वर्ज़न की है)।",
+      "isntSavedSkin": "यह सहेजी गई स्किन नहीं है।",
+      "isntWeaponModel": "यह हथियार का मॉडल नहीं है।",
+      "lonerStrikeHitInternal": "Loner-Strike के “वेपन स्किन” में एक अंदरूनी गड़बड़ी हो गई। फिर से कोशिश करें।",
+      "modelCanHaveMost": "एक मॉडल पर ज़्यादा से ज़्यादा {{max}} स्टिकर हो सकते हैं।",
+      "modelIsntGameFolder": "वह मॉडल गेम फ़ोल्डर में नहीं है।",
+      "modelKeepsTexturesAnother": "वह मॉडल अपने टेक्सचर दूसरी फ़ाइल में रखता है।",
+      "nobodyPlaysServerCondition": "उस सर्वर पर कोई {{name}} नहीं खेलता: यह Condition Zero की क्लास है, और सर्वर Counter-Strike 1.6 चलाता है।",
+      "noneYourGamesView": "आपके गेम के किसी भी व्यू मॉडल में वे हाथों के टेक्सचर नहीं हैं।",
+      "nothingSkinFitsYour": "उस स्किन का कुछ भी आपके गेम के मॉडलों पर फ़िट नहीं होता। {{details}}",
+      "pictureEmpty": "वह तस्वीर खाली है।",
+      "pictureIsntReadable": "वह तस्वीर पढ़ी नहीं जा सकती।",
+      "pictureIsntReadablePng": "वह तस्वीर पढ़ने लायक PNG नहीं है (ज़्यादा से ज़्यादा 1024×1024)।",
+      "pictureIsntReadablePngPlain": "वह तस्वीर पढ़ने लायक PNG नहीं है।",
+      "pictureTexture": "तस्वीर {{width}}×{{height}} की है, टेक्सचर {{w}}×{{h}} का।",
+      "pictureTooBig": "वह तस्वीर बहुत बड़ी है।",
+      "skinDoesntChangeAny": "वह स्किन कोई भी टेक्सचर नहीं बदलती।",
+      "skinDownloadAnotherWeapon": "डाउनलोड में मौजूद स्किन उस हथियार की नहीं है जो उसका कम्युनिटी पेज बताता है, इसलिए इसे नहीं जोड़ा गया।",
+      "skinFileDamaged": "वह स्किन फ़ाइल खराब है।",
+      "skinHasModelUnknown": "उस स्किन में एक मॉडल किसी अनजान जगह पर है।",
+      "skinHasNoModels": "उस स्किन में कोई मॉडल नहीं है।",
+      "skinHasTextureImpossible": "उस स्किन में एक टेक्सचर का साइज़ नामुमकिन है।",
+      "skinHasTextureWithout": "उस स्किन में एक टेक्सचर बिना तस्वीर के है।",
+      "skinHasTooMany": "उस स्किन में बहुत ज़्यादा टेक्सचर हैं।",
+      "skinIsnt": "वह स्किन लगी हुई नहीं है।",
+      "skinNamesFileIsnt": "वह स्किन ऐसी फ़ाइल का नाम लेती है जो हथियार का मॉडल नहीं है।",
+      "skinTooBigShare": "स्किन शेयर करने के लिए बहुत बड़ी है।",
+      "skinWeaponLonerStrike": "वह स्किन ऐसे हथियार के लिए है जिसे Loner-Strike नहीं जानता।",
+      "skinsDownloadHasFile": "स्किन के डाउनलोड में ऐसी फ़ाइल है जो स्किन में नहीं होती (“{{name}}”), इसलिए इसे नहीं जोड़ा गया।",
+      "skinsWeaponIsntYour": "उस स्किन का हथियार आपके गेम में नहीं है (शायद वेपन स्टूडियो का कोई हथियार जो हटा दिया गया?)।",
+      "stickersLandMoreTexture": "स्टिकर उससे ज़्यादा टेक्सचर पर लग रहे हैं जितना स्किन स्टूडियो एक बार में बेक करता है (इस मॉडल के टेक्सचर असामान्य रूप से बड़े हैं)।",
+      "vipsModelCantGo": "VIP का मॉडल अकेले सर्वर पर नहीं जा सकता।",
+      "weaponStudioWeaponsSkin": "वेपन स्टूडियो के हथियार की स्किन हथियार के साथ सर्वर पर जाती है (वेपन स्टूडियो में “मेरे हथियार भेजें”)।"
+    },
+    "standalone": {
+      "couldntCopyAmxx": "{{plugin}}.amxx कॉपी नहीं हो सकी ({{reason}})।",
+      "couldntMakeExportsFolder": "एक्सपोर्ट फ़ोल्डर नहीं बन सका ({{reason}})।",
+      "couldntMakeExportsWork": "एक्सपोर्ट का वर्क फ़ोल्डर नहीं बन सका ({{reason}})।",
+      "couldntSaveExport": "एक्सपोर्ट सहेजा नहीं जा सका ({{reason}})।"
+    },
+    "weaponSend": {
+      "cantNamedWeaponsIni": "इसका नाम weapons.ini में नहीं लिखा जा सकता।",
+      "couldntSaveWeaponsIni": "weapons.ini सहेजी नहीं जा सकी ({{reason}})।"
+    },
+    "weaponShare": {
+      "addYourGamebananaProfile": "अपना GameBanana प्रोफ़ाइल लिंक जोड़ें: शेयर किए गए हथियारों के नाम आपके GameBanana अकाउंट के नाम पर रखे जाते हैं।",
+      "downloadHasNoWeapon": "इस डाउनलोड में कोई हथियार नहीं है (weapons/weapons.ini)।",
+      "packageCantNamedWeapons": "उस पैकेज का नाम weapons.ini में नहीं लिखा जा सकता।",
+      "theresNoWeaponCalled": "आपके हथियारों में {{name}} नाम का कोई हथियार नहीं है। पहले इसे वेपन स्टूडियो में सहेजें।",
+      "usesMoreThanYour": "यह आपके अपने {{max}} से ज़्यादा हथियार इस्तेमाल करता है: एक बार में कम शेयर करें।",
+      "weaponNeedsMoreThan": "उस हथियार को 8 से ज़्यादा दूसरे हथियार चाहिए: एक बार में कम शेयर करें।",
+      "weaponsArentNamedWho": "इसके हथियारों के नाम शेयर करने वाले के नाम पर नहीं हैं: इसे इंस्टॉल नहीं किया गया।",
+      "weaponsDownloadCantRead": "इस डाउनलोड के हथियार पढ़े नहीं जा सकते (weapons/weapons.ini)।",
+      "weaponsFilesAreToo": "हथियार की फ़ाइलें शेयर करने के लिए बहुत बड़ी हैं (ज़्यादा से ज़्यादा 64 MB)।"
     }
   },
   "tray": {
@@ -3458,7 +3655,9 @@
     "turnOffFailed": "सर्वर पर वॉइस बंद नहीं हो सका ({{reason}})। फिर से कोशिश करें; अगर बार-बार फ़ेल हो, तो सर्वर का “सिक्योरिटी और हेल्थ” पैनल देखें।",
     "unknownLanguage": "वॉइस कमांड यह भाषा नहीं जानते।",
     "voiceDidntStartTryTurning": "वॉइस शुरू नहीं हुआ ({{reason}})। इसे बंद करके दोबारा चालू करें, या “हटाएँ” करके फिर से इंस्टॉल करें।",
-    "voiceOnALinuxServer": "Linux सर्वर पर वॉइस उसके पेज से सेट अप होता है।"
+    "voiceOnALinuxServer": "Linux सर्वर पर वॉइस उसके पेज से सेट अप होता है।",
+    "processorTooOldForVoice": "इस कंप्यूटर का प्रोसेसर वॉइस कमांड के लिए बहुत पुराना है: उन्हें AVX2 चाहिए, जो Intel प्रोसेसरों में 2013 से और AMD में 2015 से है।",
+    "voiceProgramMissingApp": "ऐप में वॉइस प्रोग्राम नहीं है। हो सकता है किसी एंटीवायरस ने उसे हटा दिया हो: उसमें Loner-Strike के फ़ोल्डर को अनुमति दें, फिर Loner-Strike फिर से इंस्टॉल करें।"
   },
   "webstatus": {
     "couldntSaveTheDiscordLink": "Discord लिंक सहेजा नहीं जा सका ({{reason}})।",
@@ -3481,7 +3680,11 @@
     "useHttps": "{{host}} के लिए https:// इस्तेमाल करें।",
     "useHttpsSiteOwn": "{{host}} के लिए https:// इस्तेमाल करें। सिर्फ़ आपके अपने कंप्यूटर की साइट (localhost) http:// इस्तेमाल कर सकती है।",
     "waitForTheServersSetup": "पहले सर्वर का सेटअप पूरा होने का इंतज़ार करें।",
-    "websiteDownloadsDiscordServers": "“वेबसाइट, डाउनलोड और Discord” Linux मशीन वाले सर्वरों के लिए है।"
+    "websiteDownloadsDiscordServers": "“वेबसाइट, डाउनलोड और Discord” Linux मशीन वाले सर्वरों के लिए है।",
+    "addressAlreadyUsed": "“{{name}}” पहले से {{host}} इस्तेमाल करता है। कोई दूसरा पता चुनें।",
+    "enterNameLikeStatus": "status.example.com जैसा नाम डालें।",
+    "notADiscordWebhookLink": "यह Discord वेबहुक लिंक नहीं है। Discord में चैनल की सेटिंग्स खोलें (Edit Channel), फिर Integrations, फिर Webhooks। नया वेबहुक बनाएँ और Copy Webhook URL दबाएँ।",
+    "notASiteAddress": "“{{site}}” किसी साइट का पता नहीं है। https://example.com जैसा पता डालें।"
   },
   "welcome": {
     "enterWebAddressStarts": "https:// से शुरू होने वाला वेब पता डालें।",
@@ -3490,5 +3693,36 @@
     "thatWebAddressDoesntLook": "यह वेब पता सही नहीं लगता।",
     "unknownStyle": "अनजान स्टाइल।",
     "writePageFirstPick": "पहले पेज लिखें, या बिल्ट-इन पेज चुनें।"
+  },
+  "modetables": {
+    "isntLootTable": "यह कोई लूट टेबल नहीं है।",
+    "isntMode": "यह कोई मोड नहीं है।",
+    "lootTableNeedsItems": "लूट टेबल में 1 से 64 आइटम होने चाहिए।",
+    "modeHasNoLoot": "उस मोड में कोई लूट टेबल नहीं है।",
+    "tableIsntOneModes": "यह टेबल इस मोड की टेबलों में से नहीं है।"
+  },
+  "share": {
+    "card": {
+      "cardCouldntDrawn": "कार्ड बनाया नहीं जा सका ({{reason}})।",
+      "cardCouldntSavedPicture": "कार्ड को तस्वीर के रूप में सहेजा नहीं जा सका ({{reason}})।",
+      "cardsSizeOutRange": "कार्ड का साइज़ सीमा से बाहर है।",
+      "isntPicture": "यह तस्वीर नहीं है।",
+      "pictureTooBig": "यह तस्वीर बहुत बड़ी है।",
+      "picturesCardArePng": "कार्ड पर तस्वीरें PNG या JPEG होती हैं।",
+      "picturesNameLettersDigits": "तस्वीर के नाम में सिर्फ़ अक्षर, अंक और _ होते हैं।",
+      "picturesSizeOutRange": "उस तस्वीर का साइज़ सीमा से बाहर है।",
+      "theresNoCardCalled": "“{{name}}” नाम का कोई कार्ड नहीं है।",
+      "thosePicturesAreToo": "ये तस्वीरें मिलकर बहुत बड़ी हैं।"
+    },
+    "native": {
+      "couldntCopyPictureSave": "तस्वीर कॉपी नहीं हो सकी ({{reason}})। इसकी जगह उसे सहेजें।",
+      "couldntHandPictureWindows": "तस्वीर Windows को नहीं दी जा सकी ({{reason}})।",
+      "couldntReachClipboardSave": "क्लिपबोर्ड तक पहुँचा नहीं जा सका ({{reason}})। इसकी जगह तस्वीर सहेजें।",
+      "lonerStrikeWindowIsnt": "Loner-Strike की विंडो खुली नहीं है।",
+      "shareSheetDidntOpen": "शेयर शीट नहीं खुली।",
+      "shareWindowDidntOpen": "शेयर विंडो नहीं खुली ({{reason}})।",
+      "shareWindowDidntOpenPlain": "शेयर विंडो नहीं खुली।",
+      "systemHasNoShare": "इस सिस्टम में शेयर शीट नहीं है। इसकी जगह तस्वीर सहेजें या कॉपी करें।"
+    }
   }
 }

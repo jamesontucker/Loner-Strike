@@ -216,7 +216,9 @@
     "linuxPackUnpack": "Гласовият пакет не можа да се разархивира.",
     "linuxServiceStays": "Услугата на програмата не можа да се премахне.",
     "linuxSetUpFailed": "Гласовете на ботовете не можаха да се настроят на сървъра ({{reason}}). Опитай пак.",
-    "modelStillStopping": "Изтеглянето на гласовия модел още се спира. Опитай пак след минута."
+    "modelStillStopping": "Изтеглянето на гласовия модел още се спира. Опитай пак след минута.",
+    "copyLonerStrikeDoesnt": "Това копие на Loner-Strike няма програмата за живи реплики за Linux сървъри. Преинсталирането на приложението би трябвало да го оправи.",
+    "couldntDeleteVoiceModel": "Гласовият модел не можа да се изтрие ({{reason}})."
   },
   "browser": {
     "couldntReachLonerStrike": "Няма връзка със списъка със сървъри на Loner-Strike.",
@@ -483,7 +485,11 @@
     "vacationAhead": "Отпуската се обявява поне два дни по-рано.",
     "vacationLonger": "Това е повече от дните отпуска за сезон (най-много: {{max}}, остават: {{left}}).",
     "wantsAwp": "{{name}} идва само като AWP-ър, а ти вече имаш такъв.",
-    "whoSitsOut": "Избери кой почива тази вечер."
+    "whoSitsOut": "Избери кой почива тази вечер.",
+    "statsExport": {
+      "couldntFindFreeFolder": "Не можа да се намери свободно име на папка там.",
+      "couldntSaveAboutFile": "Файлът с описание не можа да се запази: {{reason}}"
+    }
   },
   "chatwords": {
     "couldntSave": "Командите в чата не можаха да се запазят ({{reason}}).",
@@ -697,7 +703,9 @@
     "serverIsntMore": "Този сървър вече го няма.",
     "thatDidntFinish": "Това не завърши.",
     "theCheckDidntFinish": "Проверката не завърши.",
-    "thisServerRunsAHam": "Този сървър ползва модул Ham Sandwich, който не е поправеният от Loner-Strike. Официалният модул ползва освободена памет при смяна на картата и сървърите се сриват заради него."
+    "thisServerRunsAHam": "Този сървър ползва модул Ham Sandwich, който не е поправеният от Loner-Strike. Официалният модул ползва освободена памет при смяна на картата и сървърите се сриват заради него.",
+    "linkDiscordStatusChannelFirst": "Първо свържи Discord канала за статус на сървъра („Сайт, изтегляния и Discord“), после включи това.",
+    "pasteDiscordWebhookFirst": "Първо постави линка към уебхука на Discord канала, после включи това."
   },
   "creatures": {
     "check": {
@@ -1261,7 +1269,8 @@
     "stoppedBotsLearnedMaps_other": "Спряно. Ботовете научиха {{learned}} от {{count}} карти.",
     "theHiddenServerDidntStart": "Скритият сървър не стартира ({{reason}}).",
     "theHiddenServersStartFile": "Стартовият файл на скрития сървър не можа да се запише ({{reason}}).",
-    "valvesServerForCameWithout": "Сървърът на Valve за {{game}} дойде без ботове, а твоята игра няма какво да му даде. Отвори „Модове“, натисни „Поправи“ и опитай пак."
+    "valvesServerForCameWithout": "Сървърът на Valve за {{game}} дойде без ботове, а твоята игра няма какво да му даде. Отвори „Модове“, натисни „Поправи“ и опитай пак.",
+    "lonerStrikeIsntSet": "Loner-Strike не е настроен в тази игра"
   },
   "notify": {
     "badKind": "Това не е едно от известията на Career.",
@@ -1516,7 +1525,9 @@
     "serverIsntSetUp": "Този сървър не е инсталиран.",
     "serversConsolePasswordIsnt": "Паролата за конзолата на сървъра още я няма. Стартирай сървъра веднъж.",
     "sharedControlServerMade": "Общото управление на сървъра създаде покана, която не работи. Опитай пак.",
-    "startServerFirstList": "Първо стартирай сървъра: услугата за списъци проверява, че е твой, като го пита."
+    "startServerFirstList": "Първо стартирай сървъра: услугата за списъци проверява, че е твой, като го пита.",
+    "claimEnded": "Регистрацията на този сървър приключи (махната е или сървърът е регистриран отново). Регистрирай го пак, за да ползваш ролите в общността.",
+    "listServiceSaidNo": "Услугата за списъци отказа (статус {{status}})."
   },
   "safety": {
     "couldntKeepCopy": "Не можа да се запази копие ({{reason}}).",
@@ -1738,7 +1749,8 @@
     "verifyPutsBack_one": "„Проверка на целостта на файловете на играта“ в Steam ще върне {{count}} от собствените файлове на {{game}}.",
     "verifyPutsBack_other": "„Проверка на целостта на файловете на играта“ в Steam ще върне {{count}} от собствените файлове на {{game}}.",
     "botFilesBack": "{{game}} отново има файловете за ботове на Loner-Strike. Другите са архивирани: премахването на Loner-Strike ги връща.",
-    "botFilesNotSetUp": "Loner-Strike още не е инсталиран в тази игра."
+    "botFilesNotSetUp": "Loner-Strike още не е инсталиран в тази игра.",
+    "couldntReadLonerStrikes": "Include файловете за плъгините на Loner-Strike не можаха да се прочетат ({{reason}})."
   },
   "setupApi": {
     "couldntLookForTheGame": "Търсенето на играта не успя.",
@@ -1755,7 +1767,20 @@
   },
   "sharing": {
     "setUpPlayitGg": "Първо настрой playit.gg.",
-    "theSetupLinkExpiredStart": "Линкът за настройка изтече. Започни отначало."
+    "theSetupLinkExpiredStart": "Линкът за настройка изтече. Започни отначало.",
+    "couldntReachPlayit": "Няма връзка с playit.gg. Провери интернет връзката си.",
+    "playitAgentNotFound": "playit.gg вече не познава този компютър. Натисни „Изключи“ и настрой всичко отново.",
+    "playitAgentTooOld": "playit.gg казва, че това копие на playit е твърде старо. Обнови Loner-Strike, за да го обновиш.",
+    "playitCodeExpired": "Линкът за настройка изтече. Започни отначало.",
+    "playitComputerOff": "Този компютър е изключен в playit.gg. Включи го пак оттам.",
+    "playitPickingAddress": "playit.gg още избира адрес. Може да отнеме минута.",
+    "playitSaid": "playit.gg каза: {{reason}}",
+    "playitSaysRestart": "playit.gg казва: {{reason}}. Спри споделянето и го започни отново.",
+    "playitTooManyComputers": "Акаунтът ти в playit.gg има твърде много свързани компютри. Махни някой стар в playit.gg.",
+    "playitTunnelOff": "Споделянето на тази игра е изключено в playit.gg. Включи го пак оттам.",
+    "playitUserRejected": "Настройката беше отменена в playit.gg.",
+    "playitVerifyEmail": "Потвърди имейла си в playit.gg (провери пощата си), после пак натисни „Започни споделянето“.",
+    "playitWantsPremium": "За това playit.gg иска платен Premium акаунт. Ползвай „Директно“ или виртуална LAN мрежа вместо това."
   },
   "smartchat": {
     "anotherDownloadIsStillGoing": "Друго изтегляне още върви. Опитай пак, когато свърши.",
@@ -1801,7 +1826,8 @@
     },
     "smarterChatDoesntRun": "„Разговор с ИИ“ още не работи на такъв компютър.",
     "tooSlowSoAWritten": "Твърде бавно – ще се ползва готова реплика.",
-    "typeSomethingFirst": "Първо напиши нещо."
+    "typeSomethingFirst": "Първо напиши нещо.",
+    "notInTheLinuxAppYet": "„Разговор с ИИ“ още го няма в приложението за Linux: програмата, която пуска модела му, засега няма версия за Linux тук."
   },
   "sounds": {
     "alreadyTrackName": "Там вече има песен с това име.",
@@ -2386,7 +2412,9 @@
       "noRoom": "На диска на играта няма място за кадрите на клипа (за известно време трябват около {{gb}} GB свободни).",
       "nothingRecorded": "Играта се затвори, без да запише клипа. Гледай демото веднъж, за да провериш, че се пуска, и опитай пак.",
       "oneAtATime": "Вече се прави клип. Изчакай го или го спри.",
-      "tookTooLong": "Играта пускаше демото твърде дълго, затова беше затворена."
+      "tookTooLong": "Играта пускаше демото твърде дълго, затова беше затворена.",
+      "demoDamagedClipCant": "Това демо е повредено, затова от него не може да се направи клип.",
+      "lonerStrikeHitInternal": "Вътрешна грешка в Loner-Strike при правенето на клипа."
     },
     "community": {
       "atMostScreenshots": "Най-много {{max}} скрийншота.",
@@ -2450,7 +2478,17 @@
       "theGraphHasProblemsFix": "Графът има проблеми. Първо ги поправи в Студиото за режими.",
       "thePackageHasTheSame": "Пакетът съдържа един и същ файл повече от веднъж ({{clashed}}). Помоли автора да го пакетира наново.",
       "thePackageWouldBeOver": "Пакетът ще е над 1 ГБ.",
-      "thisMapWasSharedWithout": "Тази карта е споделена без редактируемия си изходник, затова не може да се ремиксира."
+      "thisMapWasSharedWithout": "Тази карта е споделена без редактируемия си изходник, затова не може да се ремиксира.",
+      "couldntGetClassAsks": "Класът {{name}} не можа да се вземе от „Общност“. Първо пита: {{question}} Отвори {{item}} в „Общност“, за да го инсталираш.",
+      "couldntGetClassCommunity": "Класът {{name}} не можа да се вземе от „Общност“ ({{reason}}).",
+      "couldntGetClassPlain": "Класът {{name}} не можа да се вземе от „Общност“.",
+      "couldntGetCreatureAsks": "Съществото {{name}} не можа да се вземе от „Общност“. Първо пита: {{question}} Отвори {{item}} в „Общност“, за да го инсталираш.",
+      "couldntGetCreatureCommunity": "Съществото {{name}} не можа да се вземе от „Общност“ ({{reason}}).",
+      "couldntGetCreaturePlain": "Съществото {{name}} не можа да се вземе от „Общност“.",
+      "couldntGetWeaponAsks": "Оръжието {{name}} не можа да се вземе от „Общност“. Първо пита: {{question}} Отвори {{item}} в „Общност“, за да го инсталираш.",
+      "couldntGetWeaponCommunity": "Оръжието {{name}} не можа да се вземе от „Общност“ ({{reason}}).",
+      "couldntGetWeaponPlain": "Оръжието {{name}} не можа да се вземе от „Общност“.",
+      "customWeaponsNeedEach": "Собствените му оръжия зависят едно от друго в кръг, затова не бяха инсталирани."
     },
     "communitylib": {
       "couldntCopyToTheServer": "{{name}} не можа да се копира на сървъра ({{reason}}).",
@@ -2484,7 +2522,11 @@
       "theresNoEarlierVersion": "Няма запазена предишна версия.",
       "theresNoGameModeStudio": "В него няма граф от Студиото за режими.",
       "theresNoNewerVersion": "Няма посочена по-нова версия.",
-      "thisServerHasNoGame": "Този сървър още няма меню с режими. Първо го инсталирай („Модове“)."
+      "thisServerHasNoGame": "Този сървър още няма меню с режими. Първо го инсталирай („Модове“).",
+      "newVersionDropsUsedMany": "Новата версия вече не носи {{names}}, които {{users}} още ползват; твоето копие си остава.",
+      "newVersionDropsUsedOne": "Новата версия вече не носи {{names}}, които {{users}} още ползва; твоето копие си остава.",
+      "notRemovedStillSpawnMany": "Не е премахнато: {{names}} още спаунват съществата му. Първо ги махни или промени.",
+      "notRemovedStillSpawnsOne": "Не е премахнато: {{names}} още спаунва съществата му. Първо го махни или промени."
     },
     "compile": {
       "addCordonBoxFirst": "Първо добави кордон кутия.",
@@ -2987,7 +3029,10 @@
       "theMapCouldntBeCopied": "Картата не можа да се копира ({{reason}}).",
       "theresNoSimulationRunning": "Няма текуща симулация.",
       "yourNightBusyGame": "Counter-Strike е отворен. Затвори го, после натисни „Остави на ботовете“.",
-      "yourNightBusyServer": "Сървърът ти „{{name}}“ работи. Спри го, после натисни „Остави на ботовете“."
+      "yourNightBusyServer": "Сървърът ти „{{name}}“ работи. Спри го, после натисни „Остави на ботовете“.",
+      "mapHasNoPlan": "Тази карта няма план за {{side}} с име „{{name}}“. Първо го запази в „Тактики“.",
+      "pickLeastOneStock": "Избери поне едно стандартно оръжие, с което да го сравниш.",
+      "pickOneGamesCustom": "Избери едно от собствените оръжия на тази игра за тест."
     },
     "hints": {
       "couldntMakeTheMapsFolder": "Папката с карти не можа да се създаде ({{reason}}).",
@@ -3068,7 +3113,16 @@
       "saved": "Запазено като {{file}}.",
       "thatFileHasNoKinds": "Този файл няма типажи (раздел [archetypes]). Това people.ini ли е?",
       "theresNoEarlierPeopleIni": "Няма запазен по-ранен people.ini.",
-      "thisServerIsOnAnother": "Този сървър е на друг компютър: редактирай хората на ботовете му там."
+      "thisServerIsOnAnother": "Този сървър е на друг компютър: редактирай хората на ботовете му там.",
+      "botsDontType": "Ботовете не пишат на „{{lang}}“.",
+      "notSaved": "Не е запазено: {{text}}",
+      "notSavedIsntHobby": "Не е запазено: „{{id}}“ не е ID на хоби.",
+      "notSavedWhatBots": "Не е запазено: как ботовете наричат {{name}} на {{lang}} („{{word}}“): {{text}}.",
+      "played": {
+        "theresRoomNamedBots": "Има място за {{max}} бота с имена и то е запълнено: първо махни един."
+      },
+      "thatsOverMbNot": "Това е над 1 MB: не е профил на бот.",
+      "theresRoomNamedBots": "Има място за {{max}} бота с имена и то е запълнено: добави по-малко или първо махни някои."
     },
     "playercfg": {
       "couldntKeepCopyOld": "Не можа да се запази копие на стария ти {{file}}: {{reason}}",
@@ -3427,7 +3481,150 @@
         "cantRename": "{{path}} не можа да получи собствено име ({{reason}})."
       },
       "shownBytes": "Твърде дълго е за играта. Има място за {{max}} обикновени букви (A до Z) или около {{half}} с ударения или на кирилица или гръцки, или {{third}} на китайски, японски или корейски.",
-      "shownUndrawn": "Играта не може да изобрази някои от тези букви: играчите виждат квадратчета или буквите в грешен ред. Работят английски букви, букви с ударения, гръцки, кирилица, китайски, японски и корейски."
+      "shownUndrawn": "Играта не може да изобрази някои от тези букви: играчите виждат квадратчета или буквите в грешен ред. Работят английски букви, букви с ударения, гръцки, кирилица, китайски, японски и корейски.",
+      "couldntRemove": "{{path}} не можа да се премахне: {{reason}}",
+      "fileTooBigSettings": "Този файл е твърде голям, за да е файл с настройки."
+    },
+    "botTest": {
+      "addSpawnPointsFirst": "Първо добави спаун точки: ботовете трябва да имат откъде да тръгнат (спаун за терористи, info_player_deathmatch, и спаун за CT, info_player_start).",
+      "botsArentTryingMap": "В момента ботовете не изпробват картата.",
+      "compileDidntFinish": "Компилирането не завърши.",
+      "compilerWasStartedSomething": "Компилаторът беше пуснат от нещо друго.",
+      "couldntKeepResult": "Резултатът не можа да се запази ({{reason}}).",
+      "isntGameModesId": "Това не е ID на режим на игра (букви, цифри, _ и -, най-много 32).",
+      "lonerStrikeHitInternal": "Вътрешна грешка в Loner-Strike, докато ботовете изпробваха картата. Опитай пак и ако продължава, копирай диагностиката от „Настройки“.",
+      "mapCantKeepResult": "Тази карта не може да пази резултат.",
+      "mapSimulatorWasStarted": "Симулаторът на карти беше пуснат от нещо друго.",
+      "setupStartedSomethingElse": "Докато ботовете учеха картата, инсталацията пусна нещо друго.",
+      "simulationMadeNoReport": "Симулацията не направи отчет.",
+      "simulationsReportCouldntRead": "Отчетът на симулацията не можа да се прочете.",
+      "teachingBotsDidntStart": "Обучението на ботовете не стартира.",
+      "tookTooLongWas": "Отне твърде дълго, затова беше спряно.",
+      "tryingMapBotsCompiles": "За да се изпробва картата с ботове, тя първо се компилира, а за компилирането трябва SDHLT, безплатен компилатор на GoldSrc карти. Първо го изтегли от панела „Компилиране“."
+    },
+    "botchat": {
+      "botsDontType": "Ботовете не пишат на „{{lang}}“.",
+      "couldntPutBack": "{{file}} не можа да се върне: {{reason}}",
+      "serverAnotherComputerEdit": "Този сървър е на друг компютър: редактирай чата на ботовете му там.",
+      "theresNoEarlierCopy": "Няма запазено по-ранно копие на репликите ти на {{lang}}."
+    },
+    "drillShare": {
+      "downloadHasNoDrill": "В изтеглянето няма упражнение.",
+      "downloadsDrillDoesntCheck": "Упражнението от изтеглянето не мина проверката ({{reason}}), затова не е добавено.",
+      "downloadsFileIsntLoner": "Файлът от изтеглянето не е упражнение на Loner-Strike, затова не е добавен.",
+      "drillDownloadIsntOne": "Упражнението в изтеглянето не е това, което пише на страницата му в „Общност“ (друга карта или вид), затова не е добавено.",
+      "drillFileHasSomething": "Файлът на упражнението има нещо, което упражнение няма ({{part}}„{{key}}“), затова не е добавено.",
+      "drillFileTooBig": "Файлът е твърде голям за упражнение, затова не е добавен.",
+      "drillHasMoreThan": "Упражнението има повече от {{max}} точки, затова не е добавено.",
+      "drillTooBigShare": "Упражнението е твърде голямо, за да се сподели.",
+      "drillsDownloadHasFile": "Изтеглянето на упражнението има файл, който упражнение няма („{{name}}“), затова не е добавено."
+    },
+    "modelists": {
+      "couldntRead": "{{path}} не можа да се прочете."
+    },
+    "playerSkins": {
+      "clanTagModelIsnt": "Този клан таг или модел не става.",
+      "couldntFindPlaceModel": "Това място не можа да се намери на модела.",
+      "couldntSaveSkin": "Скинът не можа да се запази.",
+      "couldntWrite": "{{path}} не можа да се запише: {{reason}}",
+      "isntStockPlayerModel": "Това не е стандартен модел на играч.",
+      "isntWeaponPlayerModel": "Това не е модел на оръжие или играч, който Студиото за скинове познава.",
+      "logoDidntLandModel": "Логото не легна на модела.",
+      "logoEmpty": "Това лого е празно.",
+      "logoIsntReadablePng": "Това лого не е четим PNG.",
+      "noneThosePlacesModel": "Нито едно от тези места не е на този модел.",
+      "playerModelIsntYour": "Този модел на играч го няма в играта ти.",
+      "skinIsntPlayerSkin": "Този скин не е скин за играч.",
+      "skinsModelIsntYour": "Моделът на този скин го няма в играта ти.",
+      "stickersDontGoHands": "Стикерите не се слагат на ръцете.",
+      "vipsSkinCantWorn": "Скинът на VIP не може да се носи в отбор.",
+      "weaponIsntYourGame": "Това оръжие го няма в играта ти."
+    },
+    "skinParts": {
+      "amount": "Силата е от 0 до 100.",
+      "hueTurnDegrees": "Завъртането на нюанса е от -360 до 360 градуса.",
+      "isntColorRrggbb": "Това не е цвят (#rrggbb).",
+      "isntSomethingSkinStudio": "Студиото за скинове не може да прави скин за това.",
+      "isntYourGame": "Това го няма в играта ти.",
+      "nameNewSkin": "Дай име на новия скин.",
+      "recolorModeTintHue": "Режимът на пребоядисване е tint, hue или color.",
+      "sayColorRrggbb": "Кажи цвета (#rrggbb).",
+      "sayHowFarTurn": "Кажи колко да се завърти нюансът (от -180 до 180 градуса).",
+      "sayWeaponAkDeagle": "Кажи оръжието (ak47, deagle, player:gign, hands...) или ID на скина.",
+      "sayWhichPartId": "Кажи коя част (ID или име: grip, barrel, slide...).",
+      "skinDamaged": "Този скин е повреден.",
+      "skinNot": "Този скин е за {{skin}}, не за {{weapon}}."
+    },
+    "skinTrim": {
+      "couldntSaveSkin": "Скинът не можа да се запази.",
+      "isntColor": "Това не е цвят.",
+      "noneWeaponsModelsYour": "Нито един модел на това оръжие в играта ти няма украсата, която Loner-Strike познава.",
+      "weaponHasNoTrim": "Това оръжие няма украса за пребоядисване.",
+      "weaponIsntYourGame": "Това оръжие го няма в играта ти."
+    },
+    "skins": {
+      "addYourGamebananaProfile": "Добави линк към профила си в GameBanana: „Общност“ показва споделеното от теб под акаунта ти в GameBanana.",
+      "changedDidntReadBack": "Промененият {{path}} не можа да се прочете обратно: {{reason}}",
+      "couldntFindPlaceModel": "Това място не можа да се намери на този модел.",
+      "couldntSaveSkin": "Скинът не можа да се запази: {{reason}}",
+      "downloadHasNoSkin": "В изтеглянето няма скин.",
+      "giveYourSkinName": "Дай име на скина си.",
+      "handsGoServerInside": "Ръцете отиват на сървър в модела от първо лице на всяко оръжие: прати скин на оръжие.",
+      "handsSkinCanOnly": "Скин за ръце може да променя само текстурите на ръцете.",
+      "isntLonerStrikeSkin": "Това не е файл със скин на Loner-Strike (или е от по-нова версия).",
+      "isntSavedSkin": "Това не е запазен скин.",
+      "isntWeaponModel": "Това не е модел на оръжие.",
+      "lonerStrikeHitInternal": "Вътрешна грешка в Loner-Strike в „Скинове на оръжия“. Опитай пак.",
+      "modelCanHaveMost": "Един модел може да има най-много {{max}} стикера.",
+      "modelIsntGameFolder": "Този модел го няма в папката на играта.",
+      "modelKeepsTexturesAnother": "Този модел пази текстурите си в друг файл.",
+      "nobodyPlaysServerCondition": "Никой не играе с {{name}} на този сървър: това е клас от Condition Zero, а сървърът е с Counter-Strike 1.6.",
+      "noneYourGamesView": "Нито един модел от първо лице в играта ти няма тези текстури на ръце.",
+      "nothingSkinFitsYour": "Нищо от този скин не пасва на моделите в играта ти. {{details}}",
+      "pictureEmpty": "Тази картинка е празна.",
+      "pictureIsntReadable": "Тази картинка не може да се прочете.",
+      "pictureIsntReadablePng": "Тази картинка не е четим PNG (най-много 1024×1024).",
+      "pictureIsntReadablePngPlain": "Тази картинка не е четим PNG.",
+      "pictureTexture": "Картинката е {{width}}×{{height}}, а текстурата {{w}}×{{h}}.",
+      "pictureTooBig": "Тази картинка е твърде голяма.",
+      "skinDoesntChangeAny": "Този скин не променя нито една текстура.",
+      "skinDownloadAnotherWeapon": "Скинът в изтеглянето е за друго оръжие, а не за това от страницата му в „Общност“, затова не е добавен.",
+      "skinFileDamaged": "Този файл със скин е повреден.",
+      "skinHasModelUnknown": "Този скин има модел на непознато място.",
+      "skinHasNoModels": "Този скин няма модели.",
+      "skinHasTextureImpossible": "Този скин има текстура с невъзможен размер.",
+      "skinHasTextureWithout": "Този скин има текстура без картинка.",
+      "skinHasTooMany": "Този скин има твърде много текстури.",
+      "skinIsnt": "Този скин не е включен.",
+      "skinNamesFileIsnt": "Този скин сочи файл, който не е модел на оръжие.",
+      "skinTooBigShare": "Скинът е твърде голям, за да се сподели.",
+      "skinWeaponLonerStrike": "Този скин е за оръжие, което Loner-Strike не познава.",
+      "skinsDownloadHasFile": "Изтеглянето на скина има файл, който скин няма („{{name}}“), затова не е добавен.",
+      "skinsWeaponIsntYour": "Оръжието на този скин го няма в играта ти (може би премахнато оръжие от Студиото за оръжия?).",
+      "stickersLandMoreTexture": "Стикерите покриват повече текстура, отколкото Студиото за скинове изпича наведнъж (текстурите на този модел са необичайно големи).",
+      "vipsModelCantGo": "Моделът на VIP не може да отиде на сървър самостоятелно.",
+      "weaponStudioWeaponsSkin": "Скинът на оръжие от Студиото за оръжия отива на сървър заедно с оръжието („Прати оръжията ми“ в Студиото за оръжия)."
+    },
+    "standalone": {
+      "couldntCopyAmxx": "{{plugin}}.amxx не можа да се копира ({{reason}}).",
+      "couldntMakeExportsFolder": "Папката за експорт не можа да се създаде ({{reason}}).",
+      "couldntMakeExportsWork": "Работната папка на експорта не можа да се създаде ({{reason}}).",
+      "couldntSaveExport": "Експортът не можа да се запази ({{reason}})."
+    },
+    "weaponSend": {
+      "cantNamedWeaponsIni": "Това име не може да се запише в weapons.ini.",
+      "couldntSaveWeaponsIni": "weapons.ini не можа да се запази ({{reason}})."
+    },
+    "weaponShare": {
+      "addYourGamebananaProfile": "Добави линк към профила си в GameBanana: споделените оръжия носят името на акаунта ти в GameBanana.",
+      "downloadHasNoWeapon": "В това изтегляне няма оръжие (weapons/weapons.ini).",
+      "packageCantNamedWeapons": "Името на този пакет не може да се запише в weapons.ini.",
+      "theresNoWeaponCalled": "Сред оръжията ти няма {{name}}. Първо го запази в Студиото за оръжия.",
+      "usesMoreThanYour": "Ползва повече от {{max}} от собствените ти оръжия: споделяй по-малко наведнъж.",
+      "weaponNeedsMoreThan": "Това оръжие има нужда от повече от 8 други: споделяй по-малко наведнъж.",
+      "weaponsArentNamedWho": "Оръжията му не носят името на този, който ги е споделил: не е инсталирано.",
+      "weaponsDownloadCantRead": "Оръжията в това изтегляне не могат да се прочетат (weapons/weapons.ini).",
+      "weaponsFilesAreToo": "Файловете на оръжието са твърде големи, за да се споделят (най-много 64 MB)."
     }
   },
   "tray": {
@@ -3458,7 +3655,9 @@
     "turnOffFailed": "Гласът не можа да се изключи на сървъра ({{reason}}). Опитай пак; ако продължава, провери панела „Сигурност и състояние“ на сървъра.",
     "unknownLanguage": "Гласовите команди не познават този език.",
     "voiceDidntStartTryTurning": "Гласът не стартира ({{reason}}). Пробвай да го изключиш и включиш пак или го премахни и инсталирай отново.",
-    "voiceOnALinuxServer": "Гласът на Linux сървър се настройва от страницата му."
+    "voiceOnALinuxServer": "Гласът на Linux сървър се настройва от страницата му.",
+    "processorTooOldForVoice": "Процесорът на този компютър е твърде стар за гласови команди: те искат AVX2, който процесорите на Intel имат от 2013 г., а на AMD от 2015 г.",
+    "voiceProgramMissingApp": "Гласовата програма липсва в приложението. Може антивирусът да я е премахнал: разреши папката на Loner-Strike в него, после преинсталирай Loner-Strike."
   },
   "webstatus": {
     "couldntSaveTheDiscordLink": "Връзката с Discord не можа да се запази ({{reason}}).",
@@ -3481,7 +3680,11 @@
     "useHttps": "Използвай https:// за {{host}}.",
     "useHttpsSiteOwn": "Използвай https:// за {{host}}. Само сайт на твоя компютър (localhost) може да ползва http://.",
     "waitForTheServersSetup": "Първо изчакай инсталацията на сървъра да свърши.",
-    "websiteDownloadsDiscordServers": "„Сайт, изтегляния и Discord“ е за сървъри на Linux машина."
+    "websiteDownloadsDiscordServers": "„Сайт, изтегляния и Discord“ е за сървъри на Linux машина.",
+    "addressAlreadyUsed": "„{{name}}“ вече ползва {{host}}. Избери друг адрес.",
+    "enterNameLikeStatus": "Въведи име като status.example.com.",
+    "notADiscordWebhookLink": "Това не е линк към уебхук в Discord. В Discord отвори настройките на канала („Редактиране на канала“), после „Интеграции“, после „Webhooks“. Направи нов уебхук и натисни „Копиране на URL адреса на webhook“.",
+    "notASiteAddress": "„{{site}}“ не е адрес на сайт. Въведи адрес като https://example.com."
   },
   "welcome": {
     "enterWebAddressStarts": "Въведи уеб адрес, който започва с https://.",
@@ -3490,5 +3693,36 @@
     "thatWebAddressDoesntLook": "Този уеб адрес не изглежда наред.",
     "unknownStyle": "Непознат стил.",
     "writePageFirstPick": "Първо напиши страницата или избери вградената."
+  },
+  "modetables": {
+    "isntLootTable": "Това не е таблица с лут.",
+    "isntMode": "Това не е режим.",
+    "lootTableNeedsItems": "Таблицата с лут трябва да има от 1 до 64 предмета.",
+    "modeHasNoLoot": "Този режим няма таблици с лут.",
+    "tableIsntOneModes": "Тази таблица не е от този режим."
+  },
+  "share": {
+    "card": {
+      "cardCouldntDrawn": "Картичката не можа да се нарисува ({{reason}}).",
+      "cardCouldntSavedPicture": "Картичката не можа да се запази като картинка ({{reason}}).",
+      "cardsSizeOutRange": "Размерът на картичката е извън допустимото.",
+      "isntPicture": "Това не е картинка.",
+      "pictureTooBig": "Картинката е твърде голяма.",
+      "picturesCardArePng": "Картинките на картичката са само PNG или JPEG.",
+      "picturesNameLettersDigits": "Името на картинка е само от букви, цифри и _.",
+      "picturesSizeOutRange": "Размерът на картинката е извън допустимото.",
+      "theresNoCardCalled": "Няма картичка с име „{{name}}“.",
+      "thosePicturesAreToo": "Тези картинки заедно са твърде големи."
+    },
+    "native": {
+      "couldntCopyPictureSave": "Картинката не можа да се копира ({{reason}}). Запази я вместо това.",
+      "couldntHandPictureWindows": "Картинката не можа да се предаде на Windows ({{reason}}).",
+      "couldntReachClipboardSave": "Няма достъп до клипборда ({{reason}}). Запази картинката вместо това.",
+      "lonerStrikeWindowIsnt": "Прозорецът на Loner-Strike не е отворен.",
+      "shareSheetDidntOpen": "Менюто за споделяне не се отвори.",
+      "shareWindowDidntOpen": "Прозорецът „Сподели“ не се отвори ({{reason}}).",
+      "shareWindowDidntOpenPlain": "Прозорецът „Сподели“ не се отвори.",
+      "systemHasNoShare": "Тази система няма меню за споделяне. Запази или копирай картинката вместо това."
+    }
   }
 }

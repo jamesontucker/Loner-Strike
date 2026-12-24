@@ -205,7 +205,9 @@
     "linuxPackUnpack": "语音包无法解压。",
     "linuxServiceStays": "无法移除它的服务。",
     "linuxSetUpFailed": "无法在服务器上设置机器人语音（{{reason}}）。请重试。",
-    "modelStillStopping": "语音模型的下载还在停止中。请过一分钟再试。"
+    "modelStillStopping": "语音模型的下载还在停止中。请过一分钟再试。",
+    "copyLonerStrikeDoesnt": "这份 Loner-Strike 没有包含 Linux 服务器用的实时台词程序。重新安装应用应该就能解决。",
+    "couldntDeleteVoiceModel": "无法删除语音模型（{{reason}}）。"
   },
   "browser": {
     "couldntReachLonerStrike": "无法连接 Loner-Strike 服务器列表。",
@@ -472,7 +474,11 @@
     "vacationAhead": "休假至少要提前两天宣布。",
     "vacationLonger": "每个赛季最多休假 {{max}} 天，这已经超过了（还剩 {{left}} 天）。",
     "wantsAwp": "{{name}} 只肯当狙击手才加入，而你已经有一个狙击手了。",
-    "whoSitsOut": "请选择这一晚谁轮休。"
+    "whoSitsOut": "请选择这一晚谁轮休。",
+    "statsExport": {
+      "couldntFindFreeFolder": "在那里找不到可用的文件夹名。",
+      "couldntSaveAboutFile": "无法保存说明文件：{{reason}}"
+    }
   },
   "chatwords": {
     "couldntSave": "无法保存聊天命令（{{reason}}）。",
@@ -686,7 +692,9 @@
     "serverIsntMore": "这个服务器已经不在了。",
     "thatDidntFinish": "没有完成。",
     "theCheckDidntFinish": "检查没有完成。",
-    "thisServerRunsAHam": "这个服务器运行的 Ham Sandwich 模块不是 Loner-Strike 修复过的版本。官方模块换图时会使用已释放的内存，服务器会因此崩溃。"
+    "thisServerRunsAHam": "这个服务器运行的 Ham Sandwich 模块不是 Loner-Strike 修复过的版本。官方模块换图时会使用已释放的内存，服务器会因此崩溃。",
+    "linkDiscordStatusChannelFirst": "先关联服务器的 Discord 状态频道（“网站、下载和 Discord”），再打开这个选项。",
+    "pasteDiscordWebhookFirst": "先粘贴 Discord 频道的 webhook 链接，再打开这个选项。"
   },
   "creatures": {
     "check": {
@@ -1232,7 +1240,8 @@
     "stoppedBotsLearnedMaps_other": "已停止。机器人学会了 {{count}} 张地图中的 {{learned}} 张。",
     "theHiddenServerDidntStart": "隐藏服务器没有启动（{{reason}}）。",
     "theHiddenServersStartFile": "无法写入隐藏服务器的启动文件（{{reason}}）。",
-    "valvesServerForCameWithout": "Valve 的 {{game}} 服务器不带机器人，你的游戏里也没有可以借给它的。打开“模组”并点“修复”，然后再试。"
+    "valvesServerForCameWithout": "Valve 的 {{game}} 服务器不带机器人，你的游戏里也没有可以借给它的。打开“模组”并点“修复”，然后再试。",
+    "lonerStrikeIsntSet": "这个游戏没有装好 Loner-Strike"
   },
   "notify": {
     "badKind": "这不是 Career 的通知类型。",
@@ -1487,7 +1496,9 @@
     "serverIsntSetUp": "这个服务器还没设置好。",
     "serversConsolePasswordIsnt": "服务器的控制台密码还没有生成。先启动一次服务器。",
     "sharedControlServerMade": "服务器上的共享控制生成了一个无效的邀请。请重试。",
-    "startServerFirstList": "先启动服务器：列表服务要通过询问它来确认它是你的。"
+    "startServerFirstList": "先启动服务器：列表服务要通过询问它来确认它是你的。",
+    "claimEnded": "这个服务器的认领已结束（被取消认领，或被重新认领）。要使用社区角色，请重新认领。",
+    "listServiceSaidNo": "列表服务拒绝了请求（状态 {{status}}）。"
   },
   "safety": {
     "couldntKeepCopy": "无法保留副本（{{reason}}）。",
@@ -1706,7 +1717,8 @@
     "setupAlreadyWorkingSomething": "安装程序正在处理别的事。请等它完成。",
     "verifyPutsBack_other": "Steam 的“验证游戏文件的完整性”会还原 {{game}} 自己的 {{count}} 个文件。",
     "botFilesBack": "{{game}} 又用上了 Loner-Strike 的机器人文件。原来的已备份：移除 Loner-Strike 后会放回去。",
-    "botFilesNotSetUp": "这个游戏还没有装好 Loner-Strike。"
+    "botFilesNotSetUp": "这个游戏还没有装好 Loner-Strike。",
+    "couldntReadLonerStrikes": "无法读取 Loner-Strike 的插件头文件（{{reason}}）。"
   },
   "setupApi": {
     "couldntLookForTheGame": "无法查找游戏。",
@@ -1723,7 +1735,20 @@
   },
   "sharing": {
     "setUpPlayitGg": "先设置好 playit.gg。",
-    "theSetupLinkExpiredStart": "设置链接已过期。请重新开始。"
+    "theSetupLinkExpiredStart": "设置链接已过期。请重新开始。",
+    "couldntReachPlayit": "无法连接 playit.gg。请检查网络连接。",
+    "playitAgentNotFound": "playit.gg 已经不认识这台电脑了。请断开连接后重新设置。",
+    "playitAgentTooOld": "playit.gg 说这个 playit 版本太旧了。更新 Loner-Strike 就会一起更新它。",
+    "playitCodeExpired": "设置链接已过期。请重新开始。",
+    "playitComputerOff": "这台电脑在 playit.gg 上被关闭了。请在 playit.gg 上重新打开。",
+    "playitPickingAddress": "playit.gg 还在分配地址。可能要一分钟左右。",
+    "playitSaid": "playit.gg 返回：{{reason}}",
+    "playitSaysRestart": "playit.gg 返回：{{reason}}。请停止共享后重新开始。",
+    "playitTooManyComputers": "你的 playit.gg 账号连接的电脑太多了。请在 playit.gg 上移除一台旧的。",
+    "playitTunnelOff": "这个游戏的共享在 playit.gg 上被关闭了。请在 playit.gg 上重新打开。",
+    "playitUserRejected": "设置在 playit.gg 上被取消了。",
+    "playitVerifyEmail": "请先在 playit.gg 验证你的邮箱（查看收件箱），然后再点一次“开始共享”。",
+    "playitWantsPremium": "这需要 playit.gg 的付费 Premium 账号。请改用“直连”或虚拟局域网。"
   },
   "smartchat": {
     "anotherDownloadIsStillGoing": "另一个下载还在进行。完成后再试。",
@@ -1769,7 +1794,8 @@
     },
     "smarterChatDoesntRun": "“AI 对话”暂时还不能在这类电脑上运行。",
     "tooSlowSoAWritten": "太慢了，所以会改用预设的台词。",
-    "typeSomethingFirst": "先输入点什么。"
+    "typeSomethingFirst": "先输入点什么。",
+    "notInTheLinuxAppYet": "Linux 版应用还没有 AI 对话：运行其模型的程序目前在这里还没有 Linux 版本。"
   },
   "sounds": {
     "alreadyTrackName": "那里已经有同名曲目了。",
@@ -2348,7 +2374,9 @@
       "noRoom": "游戏所在的磁盘放不下短片的图片（暂时需要约 {{gb}} GB 空闲空间）。",
       "nothingRecorded": "游戏关闭了，但没有录到短片。先看一遍录像确认它能播放，然后再试。",
       "oneAtATime": "已经在制作一个短片了。请等它完成，或停止它。",
-      "tookTooLong": "游戏播放录像花了太长时间，已被关闭。"
+      "tookTooLong": "游戏播放录像花了太长时间，已被关闭。",
+      "demoDamagedClipCant": "这个录像已损坏，无法从中制作短片。",
+      "lonerStrikeHitInternal": "制作短片时 Loner-Strike 出现内部错误。"
     },
     "community": {
       "atMostScreenshots": "最多 {{max}} 张截图。",
@@ -2411,7 +2439,17 @@
       "theGraphHasProblemsFix": "节点图有问题。先在游戏模式工作室里修好。",
       "thePackageHasTheSame": "包里同一个文件出现了不止一次（{{clashed}}）。请作者重新打包。",
       "thePackageWouldBeOver": "包会超过 1 GB。",
-      "thisMapWasSharedWithout": "这张地图分享时没有附带可编辑源文件，所以无法改编。"
+      "thisMapWasSharedWithout": "这张地图分享时没有附带可编辑源文件，所以无法改编。",
+      "couldntGetClassAsks": "无法从社区获取职业 {{name}}。它需要先确认：{{question}} 请在社区打开 {{item}} 来安装。",
+      "couldntGetClassCommunity": "无法从社区获取职业 {{name}}（{{reason}}）。",
+      "couldntGetClassPlain": "无法从社区获取职业 {{name}}。",
+      "couldntGetCreatureAsks": "无法从社区获取生物 {{name}}。它需要先确认：{{question}} 请在社区打开 {{item}} 来安装。",
+      "couldntGetCreatureCommunity": "无法从社区获取生物 {{name}}（{{reason}}）。",
+      "couldntGetCreaturePlain": "无法从社区获取生物 {{name}}。",
+      "couldntGetWeaponAsks": "无法从社区获取武器 {{name}}。它需要先确认：{{question}} 请在社区打开 {{item}} 来安装。",
+      "couldntGetWeaponCommunity": "无法从社区获取武器 {{name}}（{{reason}}）。",
+      "couldntGetWeaponPlain": "无法从社区获取武器 {{name}}。",
+      "customWeaponsNeedEach": "它的自定义武器互相循环依赖，所以没有安装。"
     },
     "communitylib": {
       "couldntCopyToTheServer": "无法把 {{name}} 复制到服务器（{{reason}}）。",
@@ -2445,7 +2483,11 @@
       "theresNoEarlierVersion": "没有保留更早的版本。",
       "theresNoGameModeStudio": "里面没有游戏模式工作室节点图。",
       "theresNoNewerVersion": "没有列出更新的版本。",
-      "thisServerHasNoGame": "这个服务器还没有模式菜单。先在“模组”里设置好。"
+      "thisServerHasNoGame": "这个服务器还没有模式菜单。先在“模组”里设置好。",
+      "newVersionDropsUsedMany": "新版本不再包含 {{names}}，但 {{users}} 还在用；你原有的那个仍然保留着。",
+      "newVersionDropsUsedOne": "新版本不再包含 {{names}}，但 {{users}} 还在用；你原有的那个仍然保留着。",
+      "notRemovedStillSpawnMany": "没有移除：{{names}} 还在生成它的生物。请先移除或修改它们。",
+      "notRemovedStillSpawnsOne": "没有移除：{{names}} 还在生成它的生物。请先移除或修改它。"
     },
     "compile": {
       "addCordonBoxFirst": "先添加一个隔离区方块。",
@@ -2925,7 +2967,10 @@
       "theMapCouldntBeCopied": "无法复制地图（{{reason}}）。",
       "theresNoSimulationRunning": "没有正在运行的模拟。",
       "yourNightBusyGame": "Counter-Strike 正开着。请关掉它，然后点“交给机器人”。",
-      "yourNightBusyServer": "你的服务器“{{name}}”正在运行。请停止它，然后点“交给机器人”。"
+      "yourNightBusyServer": "你的服务器“{{name}}”正在运行。请停止它，然后点“交给机器人”。",
+      "mapHasNoPlan": "这张地图没有叫 \"{{name}}\" 的 {{side}} 方案。请先在“战术”里保存。",
+      "pickLeastOneStock": "请至少选一把用来对比测试的原版武器。",
+      "pickOneGamesCustom": "请选一把这个游戏的自定义武器来测试。"
     },
     "hints": {
       "couldntMakeTheMapsFolder": "无法创建 maps 文件夹（{{reason}}）。",
@@ -3003,7 +3048,16 @@
       "saved": "已保存为 {{file}}。",
       "thatFileHasNoKinds": "这个文件里没有玩家类型（[archetypes] 段）。它是 people.ini 吗？",
       "theresNoEarlierPeopleIni": "没有保留之前的 people.ini。",
-      "thisServerIsOnAnother": "这个服务器在另一台电脑上：请在那边编辑它机器人的玩家类型。"
+      "thisServerIsOnAnother": "这个服务器在另一台电脑上：请在那边编辑它机器人的玩家类型。",
+      "botsDontType": "机器人不会用 \"{{lang}}\" 打字。",
+      "notSaved": "没有保存：{{text}}",
+      "notSavedIsntHobby": "没有保存：\"{{id}}\" 不是爱好 id。",
+      "notSavedWhatBots": "没有保存：机器人用 {{lang}} 对 {{name}} 的叫法（\"{{word}}\"）：{{text}}。",
+      "played": {
+        "theresRoomNamedBots": "命名机器人最多 {{max}} 个，已经满了：请先移出一个。"
+      },
+      "thatsOverMbNot": "超过 1 MB 了：这不是机器人档案。",
+      "theresRoomNamedBots": "命名机器人最多 {{max}} 个，已经满了：请少导入一些，或先移出几个。"
     },
     "playercfg": {
       "couldntKeepCopyOld": "无法保留你旧的 {{file}} 的副本：{{reason}}",
@@ -3356,7 +3410,150 @@
         "cantRename": "无法给 {{path}} 一个独立的名字（{{reason}}）。"
       },
       "shownBytes": "对游戏来说太长了。它最多能放 {{max}} 个普通字母（A 到 Z），带重音符号或西里尔、希腊字母时约 {{half}} 个，中文、日文或韩文则是 {{third}} 个。",
-      "shownUndrawn": "游戏画不出其中一些字：玩家会看到方框，或者字的顺序错乱。英文、带重音的字母、希腊文、西里尔文、中文、日文和韩文都可以。"
+      "shownUndrawn": "游戏画不出其中一些字：玩家会看到方框，或者字的顺序错乱。英文、带重音的字母、希腊文、西里尔文、中文、日文和韩文都可以。",
+      "couldntRemove": "无法移除 {{path}}：{{reason}}",
+      "fileTooBigSettings": "这个文件太大，不可能是设置文件。"
+    },
+    "botTest": {
+      "addSpawnPointsFirst": "请先添加出生点：机器人需要起始位置（恐怖分子出生点 info_player_deathmatch，以及 CT 出生点 info_player_start）。",
+      "botsArentTryingMap": "机器人现在没有在试玩地图。",
+      "compileDidntFinish": "编译没有完成。",
+      "compilerWasStartedSomething": "编译器是被别的程序启动的。",
+      "couldntKeepResult": "无法保留结果（{{reason}}）。",
+      "isntGameModesId": "这不是游戏模式的 id（字母、数字、_ 和 -，最多 32 个字符）。",
+      "lonerStrikeHitInternal": "机器人试玩地图时 Loner-Strike 出现内部错误。请再试一次，如果一直出现，请从“设置”里复制诊断信息。",
+      "mapCantKeepResult": "这张地图无法保留结果。",
+      "mapSimulatorWasStarted": "地图模拟器是被别的程序启动的。",
+      "setupStartedSomethingElse": "机器人学习地图时，安装程序启动了别的东西。",
+      "simulationMadeNoReport": "模拟没有生成报告。",
+      "simulationsReportCouldntRead": "无法读取模拟报告。",
+      "teachingBotsDidntStart": "机器人学习地图没有启动。",
+      "tookTooLongWas": "耗时太长，已被停止。",
+      "tryingMapBotsCompiles": "用机器人试玩地图需要先编译，而编译需要免费的 GoldSrc 地图编译器 SDHLT。请先在“编译”面板里下载。"
+    },
+    "botchat": {
+      "botsDontType": "机器人不会用 \"{{lang}}\" 打字。",
+      "couldntPutBack": "无法恢复 {{file}}：{{reason}}",
+      "serverAnotherComputerEdit": "这个服务器在另一台电脑上：请在那台电脑上编辑它的机器人聊天。",
+      "theresNoEarlierCopy": "没有保留你的 {{lang}} 台词的旧副本。"
+    },
+    "drillShare": {
+      "downloadHasNoDrill": "下载内容里没有练习项目。",
+      "downloadsDrillDoesntCheck": "下载的练习项目没有通过检查（{{reason}}），所以没有添加。",
+      "downloadsFileIsntLoner": "下载的文件不是 Loner-Strike 练习项目，所以没有添加。",
+      "drillDownloadIsntOne": "下载里的练习项目和它的社区页面说的不一样（地图或类型不同），所以没有添加。",
+      "drillFileHasSomething": "练习文件里有练习项目不该有的内容（{{part}}\"{{key}}\"），所以没有添加。",
+      "drillFileTooBig": "这个练习文件太大，不可能是练习项目，所以没有添加。",
+      "drillHasMoreThan": "这个练习项目的点位超过 {{max}} 个，所以没有添加。",
+      "drillTooBigShare": "这个练习项目太大，无法分享。",
+      "drillsDownloadHasFile": "练习项目的下载里有练习项目不该有的文件（\"{{name}}\"），所以没有添加。"
+    },
+    "modelists": {
+      "couldntRead": "无法读取 {{path}}。"
+    },
+    "playerSkins": {
+      "clanTagModelIsnt": "这个战队标签或模型无法使用。",
+      "couldntFindPlaceModel": "在模型上找不到那个位置。",
+      "couldntSaveSkin": "无法保存皮肤。",
+      "couldntWrite": "无法写入 {{path}}：{{reason}}",
+      "isntStockPlayerModel": "这不是原版人物模型。",
+      "isntWeaponPlayerModel": "这不是皮肤工作室认识的武器或人物模型。",
+      "logoDidntLandModel": "标志没有贴到模型上。",
+      "logoEmpty": "这个标志是空的。",
+      "logoIsntReadablePng": "这个标志不是可读取的 PNG。",
+      "noneThosePlacesModel": "这些位置都不在那个模型上。",
+      "playerModelIsntYour": "你的游戏里没有这个人物模型。",
+      "skinIsntPlayerSkin": "这个皮肤不是人物皮肤。",
+      "skinsModelIsntYour": "你的游戏里没有这个皮肤用的模型。",
+      "stickersDontGoHands": "贴纸不能贴在手上。",
+      "vipsSkinCantWorn": "VIP 的皮肤不能用作队伍皮肤。",
+      "weaponIsntYourGame": "你的游戏里没有这把武器。"
+    },
+    "skinParts": {
+      "amount": "数值为 0 到 100。",
+      "hueTurnDegrees": "色相旋转为 -360 到 360 度。",
+      "isntColorRrggbb": "这不是颜色（#rrggbb）。",
+      "isntSomethingSkinStudio": "这不是皮肤工作室能做皮肤的东西。",
+      "isntYourGame": "你的游戏里没有这个。",
+      "nameNewSkin": "给新皮肤起个名字。",
+      "recolorModeTintHue": "改色模式为 tint、hue 或 color。",
+      "sayColorRrggbb": "请指定颜色（#rrggbb）。",
+      "sayHowFarTurn": "请指定色相旋转多少（-180 到 180 度）。",
+      "sayWeaponAkDeagle": "请指定武器（ak47、deagle、player:gign、hands...）或皮肤的 id。",
+      "sayWhichPartId": "请指定哪个部件（它的 id 或名称：grip、barrel、slide...）。",
+      "skinDamaged": "这个皮肤已损坏。",
+      "skinNot": "这个皮肤是给 {{skin}} 用的，不是给 {{weapon}} 用的。"
+    },
+    "skinTrim": {
+      "couldntSaveSkin": "无法保存皮肤。",
+      "isntColor": "这不是颜色。",
+      "noneWeaponsModelsYour": "你游戏里这把武器的模型都没有 Loner-Strike 认识的装饰部分。",
+      "weaponHasNoTrim": "这把武器没有可以改色的装饰部分。",
+      "weaponIsntYourGame": "你的游戏里没有这把武器。"
+    },
+    "skins": {
+      "addYourGamebananaProfile": "请添加你的 GameBanana 个人主页链接：社区会把你分享的内容列在你的 GameBanana 账号名下。",
+      "changedDidntReadBack": "修改后的 {{path}} 无法读回：{{reason}}",
+      "couldntFindPlaceModel": "在这个模型上找不到那个位置。",
+      "couldntSaveSkin": "无法保存皮肤：{{reason}}",
+      "downloadHasNoSkin": "下载内容里没有皮肤。",
+      "giveYourSkinName": "给你的皮肤起个名字。",
+      "handsGoServerInside": "手部会放在每把武器的第一人称模型里发到服务器：请发送武器皮肤。",
+      "handsSkinCanOnly": "手部皮肤只能修改手部纹理。",
+      "isntLonerStrikeSkin": "这不是 Loner-Strike 皮肤文件（或者来自更新的版本）。",
+      "isntSavedSkin": "这不是已保存的皮肤。",
+      "isntWeaponModel": "这不是武器模型。",
+      "lonerStrikeHitInternal": "武器皮肤里 Loner-Strike 出现内部错误。请再试一次。",
+      "modelCanHaveMost": "一个模型最多只能有 {{max}} 张贴纸。",
+      "modelIsntGameFolder": "这个模型不在游戏文件夹里。",
+      "modelKeepsTexturesAnother": "这个模型的纹理放在另一个文件里。",
+      "nobodyPlaysServerCondition": "那个服务器上没人会用 {{name}}：它是 Condition Zero 的角色，而服务器运行的是 Counter-Strike 1.6。",
+      "noneYourGamesView": "你游戏里的第一人称模型都没有这些手部纹理。",
+      "nothingSkinFitsYour": "这个皮肤没有任何部分适合你游戏的模型。{{details}}",
+      "pictureEmpty": "这张图片是空的。",
+      "pictureIsntReadable": "这张图片无法读取。",
+      "pictureIsntReadablePng": "这张图片不是可读取的 PNG（最大 1024×1024）。",
+      "pictureIsntReadablePngPlain": "这张图片不是可读取的 PNG。",
+      "pictureTexture": "图片是 {{width}}×{{height}}，纹理是 {{w}}×{{h}}。",
+      "pictureTooBig": "这张图片太大了。",
+      "skinDoesntChangeAny": "这个皮肤没有修改任何纹理。",
+      "skinDownloadAnotherWeapon": "下载里的皮肤和它的社区页面说的不是同一把武器，所以没有添加。",
+      "skinFileDamaged": "这个皮肤文件已损坏。",
+      "skinHasModelUnknown": "这个皮肤里有一个位置未知的模型。",
+      "skinHasNoModels": "这个皮肤没有模型。",
+      "skinHasTextureImpossible": "这个皮肤里有尺寸不可能的纹理。",
+      "skinHasTextureWithout": "这个皮肤里有一张没有图片的纹理。",
+      "skinHasTooMany": "这个皮肤的纹理太多了。",
+      "skinIsnt": "这个皮肤没有启用。",
+      "skinNamesFileIsnt": "这个皮肤指定的文件不是武器模型。",
+      "skinTooBigShare": "这个皮肤太大，无法分享。",
+      "skinWeaponLonerStrike": "这个皮肤是给 Loner-Strike 不认识的武器用的。",
+      "skinsDownloadHasFile": "皮肤的下载里有皮肤不该有的文件（\"{{name}}\"），所以没有添加。",
+      "skinsWeaponIsntYour": "你的游戏里没有这个皮肤对应的武器（可能是被移除的武器工作室武器？）。",
+      "stickersLandMoreTexture": "贴纸覆盖的纹理超过了皮肤工作室一次能烘焙的量（这个模型的纹理异常大）。",
+      "vipsModelCantGo": "VIP 的模型不能单独发到服务器。",
+      "weaponStudioWeaponsSkin": "武器工作室武器的皮肤会和武器一起发到服务器（武器工作室里的“把我的武器发到…”）。"
+    },
+    "standalone": {
+      "couldntCopyAmxx": "无法复制 {{plugin}}.amxx（{{reason}}）。",
+      "couldntMakeExportsFolder": "无法创建导出文件夹（{{reason}}）。",
+      "couldntMakeExportsWork": "无法创建导出的工作文件夹（{{reason}}）。",
+      "couldntSaveExport": "无法保存导出（{{reason}}）。"
+    },
+    "weaponSend": {
+      "cantNamedWeaponsIni": "这个名字不能写进 weapons.ini。",
+      "couldntSaveWeaponsIni": "无法保存 weapons.ini（{{reason}}）。"
+    },
+    "weaponShare": {
+      "addYourGamebananaProfile": "请添加你的 GameBanana 个人主页链接：分享的武器会以你的 GameBanana 账号命名。",
+      "downloadHasNoWeapon": "这个下载里没有武器（weapons/weapons.ini）。",
+      "packageCantNamedWeapons": "这个包的名字不能写进 weapons.ini。",
+      "theresNoWeaponCalled": "你的武器里没有叫 {{name}} 的武器。请先在武器工作室里保存。",
+      "usesMoreThanYour": "它用到了超过 {{max}} 把你自己的武器：请一次少分享一些。",
+      "weaponNeedsMoreThan": "这把武器需要超过 8 把其他武器：请一次少分享一些。",
+      "weaponsArentNamedWho": "它的武器没有以分享者命名，所以没有安装。",
+      "weaponsDownloadCantRead": "无法读取这个下载里的武器（weapons/weapons.ini）。",
+      "weaponsFilesAreToo": "这把武器的文件太大，无法分享（最多 64 MB）。"
     }
   },
   "tray": {
@@ -3387,7 +3584,9 @@
     "turnOffFailed": "无法关闭服务器上的语音（{{reason}}）。请重试；如果一直失败，查看服务器的“安全和运行状况”面板。",
     "unknownLanguage": "语音指令不支持这个语言。",
     "voiceDidntStartTryTurning": "语音没有启动（{{reason}}）。试试关掉再打开，或者移除后重新安装。",
-    "voiceOnALinuxServer": "Linux 服务器上的语音要在它的页面里设置。"
+    "voiceOnALinuxServer": "Linux 服务器上的语音要在它的页面里设置。",
+    "processorTooOldForVoice": "这台电脑的处理器太旧，无法使用语音命令：语音命令需要 AVX2，Intel 处理器从 2013 年起、AMD 从 2015 年起才支持。",
+    "voiceProgramMissingApp": "应用里缺少语音程序。可能被杀毒软件删除了：请在杀毒软件里允许 Loner-Strike 的文件夹，然后重新安装 Loner-Strike。"
   },
   "webstatus": {
     "couldntSaveTheDiscordLink": "无法保存 Discord 关联（{{reason}}）。",
@@ -3410,7 +3609,11 @@
     "useHttps": "{{host}} 请使用 https://。",
     "useHttpsSiteOwn": "{{host}} 请使用 https://。只有你自己电脑上的网站（localhost）可以用 http://。",
     "waitForTheServersSetup": "请先等服务器设置完成。",
-    "websiteDownloadsDiscordServers": "“网站、下载和 Discord”只适用于 Linux 机器上的服务器。"
+    "websiteDownloadsDiscordServers": "“网站、下载和 Discord”只适用于 Linux 机器上的服务器。",
+    "addressAlreadyUsed": "\"{{name}}\" 已经在用 {{host}}。请换一个地址。",
+    "enterNameLikeStatus": "请输入类似 status.example.com 的名称。",
+    "notADiscordWebhookLink": "这不是 Discord webhook 链接。在 Discord 里打开频道设置（Edit Channel），然后依次进入 Integrations、Webhooks。新建一个 webhook，然后点 Copy Webhook URL。",
+    "notASiteAddress": "\"{{site}}\" 不是网站地址。请输入类似 https://example.com 的地址。"
   },
   "welcome": {
     "enterWebAddressStarts": "请输入以 https:// 开头的网址。",
@@ -3419,5 +3622,36 @@
     "thatWebAddressDoesntLook": "这个网址看起来不对。",
     "unknownStyle": "未知的样式。",
     "writePageFirstPick": "先写好页面，或者选内置的那个。"
+  },
+  "modetables": {
+    "isntLootTable": "这不是战利品表。",
+    "isntMode": "这不是模式。",
+    "lootTableNeedsItems": "战利品表需要 1 到 64 件物品。",
+    "modeHasNoLoot": "这个模式没有战利品表。",
+    "tableIsntOneModes": "这个表不属于这个模式。"
+  },
+  "share": {
+    "card": {
+      "cardCouldntDrawn": "无法绘制卡片（{{reason}}）。",
+      "cardCouldntSavedPicture": "无法把卡片保存为图片（{{reason}}）。",
+      "cardsSizeOutRange": "卡片尺寸超出范围。",
+      "isntPicture": "这不是图片。",
+      "pictureTooBig": "这张图片太大了。",
+      "picturesCardArePng": "卡片上的图片只能是 PNG 或 JPEG。",
+      "picturesNameLettersDigits": "图片名只能用字母、数字和 _。",
+      "picturesSizeOutRange": "这张图片的尺寸超出范围。",
+      "theresNoCardCalled": "没有叫 \"{{name}}\" 的卡片。",
+      "thosePicturesAreToo": "这些图片加起来太大了。"
+    },
+    "native": {
+      "couldntCopyPictureSave": "无法复制图片（{{reason}}）。请改为保存。",
+      "couldntHandPictureWindows": "无法把图片交给 Windows（{{reason}}）。",
+      "couldntReachClipboardSave": "无法访问剪贴板（{{reason}}）。请改为保存图片。",
+      "lonerStrikeWindowIsnt": "Loner-Strike 窗口没有打开。",
+      "shareSheetDidntOpen": "分享面板没有打开。",
+      "shareWindowDidntOpen": "分享窗口没有打开（{{reason}}）。",
+      "shareWindowDidntOpenPlain": "分享窗口没有打开。",
+      "systemHasNoShare": "这个系统没有分享面板。请改为保存或复制图片。"
+    }
   }
 }

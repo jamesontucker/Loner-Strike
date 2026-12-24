@@ -216,7 +216,9 @@
     "linuxPackUnpack": "Danışıq paketini açmaq alınmadı.",
     "linuxServiceStays": "Onun servisini silmək alınmadı.",
     "linuxSetUpFailed": "Bot səslərini serverdə qurmaq alınmadı ({{reason}}). Yenidən cəhd edin.",
-    "modelStillStopping": "Səs modelinin endirilməsi hələ dayandırılır. Bir dəqiqədən sonra yenidən cəhd edin."
+    "modelStillStopping": "Səs modelinin endirilməsi hələ dayandırılır. Bir dəqiqədən sonra yenidən cəhd edin.",
+    "copyLonerStrikeDoesnt": "Loner-Strike-ın bu nüsxəsində Linux serverləri üçün canlı cümlələr proqramı yoxdur. Tətbiqi yenidən quraşdırmaq bunu düzəltməlidir.",
+    "couldntDeleteVoiceModel": "Səs modelini silmək alınmadı ({{reason}})."
   },
   "browser": {
     "couldntReachLonerStrike": "Loner-Strike server siyahısına çatmaq alınmadı.",
@@ -483,7 +485,11 @@
     "vacationAhead": "Məzuniyyət ən azı iki gün qabaqdan elan olunur.",
     "vacationLonger": "Bu, mövsümdəki məzuniyyət limitindən çoxdur: ən çoxu {{max}} gün (qalıb: {{left}}).",
     "wantsAwp": "{{name}} yalnız AWPer kimi qoşulur, sizin isə artıq AWPer-iniz var.",
-    "whoSitsOut": "Bu gecə kimin oynamayacağını seçin."
+    "whoSitsOut": "Bu gecə kimin oynamayacağını seçin.",
+    "statsExport": {
+      "couldntFindFreeFolder": "Orada boş qovluq adı tapmaq alınmadı.",
+      "couldntSaveAboutFile": "Məlumat faylını yadda saxlamaq alınmadı: {{reason}}"
+    }
   },
   "chatwords": {
     "couldntSave": "Çat əmrlərini yadda saxlamaq alınmadı ({{reason}}).",
@@ -697,7 +703,9 @@
     "serverIsntMore": "Bu server artıq yoxdur.",
     "thatDidntFinish": "Bu bitmədi.",
     "theCheckDidntFinish": "Yoxlama bitmədi.",
-    "thisServerRunsAHam": "Bu server Loner-Strike-ın düzəldilmiş versiyası olmayan Ham Sandwich modulu işlədir. Rəsmi modul xəritə dəyişəndə azad olunmuş yaddaşı işlədir və serverlər buna görə çökür."
+    "thisServerRunsAHam": "Bu server Loner-Strike-ın düzəldilmiş versiyası olmayan Ham Sandwich modulu işlədir. Rəsmi modul xəritə dəyişəndə azad olunmuş yaddaşı işlədir və serverlər buna görə çökür.",
+    "linkDiscordStatusChannelFirst": "Əvvəlcə serverin Discord status kanalını bağlayın («Sayt, endirmələr və Discord»), sonra bunu yandırın.",
+    "pasteDiscordWebhookFirst": "Əvvəlcə Discord kanalının webhook linkini yapışdırın, sonra bunu yandırın."
   },
   "creatures": {
     "check": {
@@ -1261,7 +1269,8 @@
     "stoppedBotsLearnedMaps_other": "Dayandırıldı. Botlar {{count}} xəritədən {{learned}} xəritəni öyrəndi.",
     "theHiddenServerDidntStart": "Gizli server başlamadı ({{reason}}).",
     "theHiddenServersStartFile": "Gizli serverin başlanğıc faylını yazmaq alınmadı ({{reason}}).",
-    "valvesServerForCameWithout": "{{game}} üçün Valve serveri botsuz gəldi, oyununuzda da ona vermək üçün bot yoxdur. «Modlar» bölməsini açıb «Təmir et» düyməsini basın, sonra yenidən cəhd edin."
+    "valvesServerForCameWithout": "{{game}} üçün Valve serveri botsuz gəldi, oyununuzda da ona vermək üçün bot yoxdur. «Modlar» bölməsini açıb «Təmir et» düyməsini basın, sonra yenidən cəhd edin.",
+    "lonerStrikeIsntSet": "Bu oyunda Loner-Strike qurulmayıb"
   },
   "notify": {
     "badKind": "Bu, Career bildirişlərindən biri deyil.",
@@ -1516,7 +1525,9 @@
     "serverIsntSetUp": "Bu server qurulmayıb.",
     "serversConsolePasswordIsnt": "Serverin konsol parolu hələ yoxdur. Serveri bir dəfə başladın.",
     "sharedControlServerMade": "Serverdəki ortaq idarə işləməyən dəvət yaratdı. Yenidən cəhd edin.",
-    "startServerFirstList": "Əvvəlcə serveri başladın: siyahı xidməti onun sizin olduğunu ondan soruşaraq yoxlayır."
+    "startServerFirstList": "Əvvəlcə serveri başladın: siyahı xidməti onun sizin olduğunu ondan soruşaraq yoxlayır.",
+    "claimEnded": "Bu serverin sahibliyi bitdi (sahiblik götürüldü və ya yenidən təsdiqləndi). İcma rollarından istifadə etmək üçün sahibliyi yenidən təsdiqləyin.",
+    "listServiceSaidNo": "Siyahı xidməti rədd etdi (status {{status}})."
   },
   "safety": {
     "couldntKeepCopy": "Nüsxəni saxlamaq alınmadı ({{reason}}).",
@@ -1738,7 +1749,8 @@
     "verifyPutsBack_one": "Steam-in «Verify integrity of game files» funksiyası {{game}} oyununun öz fayllarından {{count}} faylı geri qaytaracaq.",
     "verifyPutsBack_other": "Steam-in «Verify integrity of game files» funksiyası {{game}} oyununun öz fayllarından {{count}} faylı geri qaytaracaq.",
     "botFilesBack": "{{game}} yenə Loner-Strike-ın bot fayllarını işlədir. Digərlərinin ehtiyat nüsxəsi var: Loner-Strike silinəndə geri qayıdırlar.",
-    "botFilesNotSetUp": "Loner-Strike bu oyunda hələ quraşdırılmayıb."
+    "botFilesNotSetUp": "Loner-Strike bu oyunda hələ quraşdırılmayıb.",
+    "couldntReadLonerStrikes": "Loner-Strike plaginlərinin include fayllarını oxumaq alınmadı ({{reason}})."
   },
   "setupApi": {
     "couldntLookForTheGame": "Oyunu axtarmaq alınmadı.",
@@ -1755,7 +1767,20 @@
   },
   "sharing": {
     "setUpPlayitGg": "Əvvəlcə playit.gg qurun.",
-    "theSetupLinkExpiredStart": "Quraşdırma linkinin vaxtı bitdi. Yenidən başlayın."
+    "theSetupLinkExpiredStart": "Quraşdırma linkinin vaxtı bitdi. Yenidən başlayın.",
+    "couldntReachPlayit": "playit.gg ilə əlaqə qurmaq alınmadı. İnternet bağlantınızı yoxlayın.",
+    "playitAgentNotFound": "playit.gg artıq bu kompüteri tanımır. Bağlantını kəsib yenidən qurun.",
+    "playitAgentTooOld": "playit.gg deyir ki, bu playit nüsxəsi çox köhnədir. Onu yeniləmək üçün Loner-Strike-ı yeniləyin.",
+    "playitCodeExpired": "Qurulma linkinin vaxtı bitdi. Yenidən başlayın.",
+    "playitComputerOff": "Bu kompüter playit.gg-də söndürülüb. Onu orada yenidən yandırın.",
+    "playitPickingAddress": "playit.gg hələ ünvan seçir. Bu, bir dəqiqə çəkə bilər.",
+    "playitSaid": "playit.gg cavabı: {{reason}}",
+    "playitSaysRestart": "playit.gg cavabı: {{reason}}. Paylaşmanı dayandırıb yenidən başladın.",
+    "playitTooManyComputers": "playit.gg hesabınıza çox kompüter qoşulub. playit.gg-də köhnələrdən birini silin.",
+    "playitTunnelOff": "Bu oyunun paylaşılması playit.gg-də söndürülüb. Onu orada yenidən yandırın.",
+    "playitUserRejected": "Qurulma playit.gg-də ləğv edildi.",
+    "playitVerifyEmail": "playit.gg-də e-poçtunuzu təsdiqləyin (gələnlər qutusuna baxın), sonra «Paylaşmağa başla» düyməsini yenidən basın.",
+    "playitWantsPremium": "playit.gg bunun üçün ödənişli Premium hesab istəyir. Əvəzində «Birbaşa» və ya virtual LAN işlədin."
   },
   "smartchat": {
     "anotherDownloadIsStillGoing": "Başqa endirmə hələ gedir. Bitəndə yenidən cəhd edin.",
@@ -1801,7 +1826,8 @@
     },
     "smarterChatDoesntRun": "«AI ilə söhbət» bu növ kompüterdə hələ işləmir.",
     "tooSlowSoAWritten": "Çox yavaşdır, ona görə hazır yazılmış sətir işlədiləcək.",
-    "typeSomethingFirst": "Əvvəlcə nəsə yazın."
+    "typeSomethingFirst": "Əvvəlcə nəsə yazın.",
+    "notInTheLinuxAppYet": "«AI ilə söhbət» hələ Linux tətbiqində yoxdur: onun modelini işlədən proqramın burada hələlik Linux versiyası yoxdur."
   },
   "sounds": {
     "alreadyTrackName": "Orada artıq bu adda trek var.",
@@ -2386,7 +2412,9 @@
       "noRoom": "Oyunun diskində klipin şəkilləri üçün yer yoxdur (bir müddət təxminən {{gb}} GB boş yer lazımdır).",
       "nothingRecorded": "Oyun klipi yazmadan bağlandı. Demonun oynadığını yoxlamaq üçün onu bir dəfə izləyin, sonra yenidən cəhd edin.",
       "oneAtATime": "Klip artıq hazırlanır. Gözləyin və ya dayandırın.",
-      "tookTooLong": "Oyun demonu oynatmaq üçün çox vaxt apardı, ona görə bağlandı."
+      "tookTooLong": "Oyun demonu oynatmaq üçün çox vaxt apardı, ona görə bağlandı.",
+      "demoDamagedClipCant": "Bu demo zədələnib, ona görə ondan klip hazırlamaq olmur.",
+      "lonerStrikeHitInternal": "Klip hazırlanarkən Loner-Strike daxili xətaya rast gəldi."
     },
     "community": {
       "atMostScreenshots": "Ən çox {{max}} skrinşot.",
@@ -2450,7 +2478,17 @@
       "theGraphHasProblemsFix": "Qrafda problemlər var. Əvvəlcə onları Oyun rejimləri studiyasında düzəldin.",
       "thePackageHasTheSame": "Paketdə eyni fayl bir neçə dəfə var ({{clashed}}). Müəllifindən onu yenidən paketləməsini xahiş edin.",
       "thePackageWouldBeOver": "Paket 1 GB-dan böyük olardı.",
-      "thisMapWasSharedWithout": "Bu xəritə redaktə olunan mənbəsi olmadan paylaşılıb, ona görə remiks etmək olmur."
+      "thisMapWasSharedWithout": "Bu xəritə redaktə olunan mənbəsi olmadan paylaşılıb, ona görə remiks etmək olmur.",
+      "couldntGetClassAsks": "{{name}} sinfini «İcma»dan almaq alınmadı. O, əvvəlcə soruşur: {{question}} Quraşdırmaq üçün {{item}} səhifəsini «İcma»da açın.",
+      "couldntGetClassCommunity": "{{name}} sinfini «İcma»dan almaq alınmadı ({{reason}}).",
+      "couldntGetClassPlain": "{{name}} sinfini «İcma»dan almaq alınmadı.",
+      "couldntGetCreatureAsks": "{{name}} məxluqunu «İcma»dan almaq alınmadı. O, əvvəlcə soruşur: {{question}} Quraşdırmaq üçün {{item}} səhifəsini «İcma»da açın.",
+      "couldntGetCreatureCommunity": "{{name}} məxluqunu «İcma»dan almaq alınmadı ({{reason}}).",
+      "couldntGetCreaturePlain": "{{name}} məxluqunu «İcma»dan almaq alınmadı.",
+      "couldntGetWeaponAsks": "{{name}} silahını «İcma»dan almaq alınmadı. O, əvvəlcə soruşur: {{question}} Quraşdırmaq üçün {{item}} səhifəsini «İcma»da açın.",
+      "couldntGetWeaponCommunity": "{{name}} silahını «İcma»dan almaq alınmadı ({{reason}}).",
+      "couldntGetWeaponPlain": "{{name}} silahını «İcma»dan almaq alınmadı.",
+      "customWeaponsNeedEach": "Onun xüsusi silahları qapalı dövrə ilə bir-birindən asılıdır, ona görə quraşdırılmadı."
     },
     "communitylib": {
       "couldntCopyToTheServer": "{{name}} serverə kopyalanmadı ({{reason}}).",
@@ -2484,7 +2522,11 @@
       "theresNoEarlierVersion": "Saxlanmış əvvəlki versiya yoxdur.",
       "theresNoGameModeStudio": "Onda Oyun rejimləri studiyası qrafı yoxdur.",
       "theresNoNewerVersion": "Siyahıda daha yeni versiya yoxdur.",
-      "thisServerHasNoGame": "Bu serverdə hələ Rejim menyusu yoxdur. Əvvəlcə onu qurun («Modlar»)."
+      "thisServerHasNoGame": "Bu serverdə hələ Rejim menyusu yoxdur. Əvvəlcə onu qurun («Modlar»).",
+      "newVersionDropsUsedMany": "Yeni versiyada artıq {{names}} yoxdur, {{users}} isə hələ də onları işlədir; sizdə olan əvvəlki qaldı.",
+      "newVersionDropsUsedOne": "Yeni versiyada artıq {{names}} yoxdur, {{users}} isə hələ də onu işlədir; sizdə olan əvvəlki qaldı.",
+      "notRemovedStillSpawnMany": "Silinmədi: {{names}} hələ də onun məxluqlarını yaradır. Əvvəlcə onları silin və ya dəyişin.",
+      "notRemovedStillSpawnsOne": "Silinmədi: {{names}} hələ də onun məxluqlarını yaradır. Əvvəlcə onu silin və ya dəyişin."
     },
     "compile": {
       "addCordonBoxFirst": "Əvvəlcə kordon qutusu əlavə edin.",
@@ -2987,7 +3029,10 @@
       "theMapCouldntBeCopied": "Xəritəni kopyalamaq alınmadı ({{reason}}).",
       "theresNoSimulationRunning": "Heç bir simulyasiya getmir.",
       "yourNightBusyGame": "Counter-Strike açıqdır. Onu bağlayın, sonra «Botlar oynasın» düyməsini basın.",
-      "yourNightBusyServer": "«{{name}}» serveriniz işləyir. Onu dayandırın, sonra «Botlar oynasın» düyməsini basın."
+      "yourNightBusyServer": "«{{name}}» serveriniz işləyir. Onu dayandırın, sonra «Botlar oynasın» düyməsini basın.",
+      "mapHasNoPlan": "Bu xəritədə \"{{name}}\" adlı {{side}} planı yoxdur. Əvvəlcə onu «Taktika» bölməsində yadda saxlayın.",
+      "pickLeastOneStock": "Müqayisə üçün ən azı bir standart silah seçin.",
+      "pickOneGamesCustom": "Sınamaq üçün bu oyunun xüsusi silahlarından birini seçin."
     },
     "hints": {
       "couldntMakeTheMapsFolder": "maps qovluğunu yaratmaq alınmadı ({{reason}}).",
@@ -3068,7 +3113,16 @@
       "saved": "Yadda saxlanıldı: {{file}}.",
       "thatFileHasNoKinds": "Bu faylda insan tipləri ([archetypes] bölməsi) yoxdur. Bu, people.ini-dir?",
       "theresNoEarlierPeopleIni": "Saxlanmış əvvəlki people.ini yoxdur.",
-      "thisServerIsOnAnother": "Bu server başqa kompüterdədir: botlarının insan tiplərini orada redaktə edin."
+      "thisServerIsOnAnother": "Bu server başqa kompüterdədir: botlarının insan tiplərini orada redaktə edin.",
+      "botsDontType": "Botlar \"{{lang}}\" dilində yazmır.",
+      "notSaved": "Yadda saxlanmadı: {{text}}",
+      "notSavedIsntHobby": "Yadda saxlanmadı: \"{{id}}\" hobbi id-si deyil.",
+      "notSavedWhatBots": "Yadda saxlanmadı: botların {{lang}} dilində {{name}} üçün dediyi söz (\"{{word}}\"): {{text}}.",
+      "played": {
+        "theresRoomNamedBots": "Adı olan botlar üçün {{max}} yer var və hamısı doludur: əvvəlcə birini çıxarın."
+      },
+      "thatsOverMbNot": "Bu, 1 MB-dan çoxdur: bot profili deyil.",
+      "theresRoomNamedBots": "Adı olan botlar üçün {{max}} yer var və hamısı doludur: daha az gətirin və ya əvvəlcə bəzilərini çıxarın."
     },
     "playercfg": {
       "couldntKeepCopyOld": "Köhnə {{file}} faylınızın nüsxəsini saxlamaq alınmadı: {{reason}}",
@@ -3427,7 +3481,150 @@
         "cantRename": "{{path}} faylına öz adını vermək alınmadı ({{reason}})."
       },
       "shownBytes": "Bu, oyun üçün çox uzundur. Orada {{max}} sadə hərf (A-Z) üçün yer var, diakritik işarəli, kiril və ya yunan hərfləri ilə təxminən {{half}}, çin, yapon və ya koreya dilində isə {{third}}.",
-      "shownUndrawn": "Oyun bu hərflərin bəzisini çəkə bilmir: oyunçular kvadratlar və ya səhv ardıcıllıqla düzülmüş hərflər görür. İngilis, diakritik işarəli, yunan, kiril, çin, yapon və koreya hərfləri işləyir."
+      "shownUndrawn": "Oyun bu hərflərin bəzisini çəkə bilmir: oyunçular kvadratlar və ya səhv ardıcıllıqla düzülmüş hərflər görür. İngilis, diakritik işarəli, yunan, kiril, çin, yapon və koreya hərfləri işləyir.",
+      "couldntRemove": "{{path}} silmək alınmadı: {{reason}}",
+      "fileTooBigSettings": "Bu fayl ayarlar faylı olmaq üçün çox böyükdür."
+    },
+    "botTest": {
+      "addSpawnPointsFirst": "Əvvəlcə spawn nöqtələri əlavə edin: botların başlamağa yeri olmalıdır (terrorçu spawn-u, info_player_deathmatch, və CT spawn-u, info_player_start).",
+      "botsArentTryingMap": "Botlar hazırda xəritəni sınamır.",
+      "compileDidntFinish": "Kompilyasiya bitmədi.",
+      "compilerWasStartedSomething": "Kompilyatoru başqa bir şey başladıb.",
+      "couldntKeepResult": "Nəticəni saxlamaq alınmadı ({{reason}}).",
+      "isntGameModesId": "Bu, oyun rejiminin id-si deyil (hərflər, rəqəmlər, _ və -, ən çoxu 32).",
+      "lonerStrikeHitInternal": "Botlar xəritəni sınayarkən Loner-Strike daxili xətaya rast gəldi. Yenidən cəhd edin, təkrarlanarsa «Ayarlar» bölməsindən diaqnostikanı kopyalayın.",
+      "mapCantKeepResult": "Bu xəritə nəticə saxlaya bilməz.",
+      "mapSimulatorWasStarted": "Xəritə simulyatorunu başqa bir şey başladıb.",
+      "setupStartedSomethingElse": "Botlar xəritəni öyrənərkən quraşdırma başqa bir şey başlatdı.",
+      "simulationMadeNoReport": "Simulyasiya hesabat vermədi.",
+      "simulationsReportCouldntRead": "Simulyasiyanın hesabatını oxumaq alınmadı.",
+      "teachingBotsDidntStart": "Botların öyrədilməsi başlamadı.",
+      "tookTooLongWas": "Çox uzun çəkdi, ona görə dayandırıldı.",
+      "tryingMapBotsCompiles": "Xəritəni botlarla sınamaq əvvəlcə onu kompilyasiya edir, kompilyasiya üçün isə SDHLT lazımdır, pulsuz GoldSrc xəritə kompilyatoru. Əvvəlcə onu «Kompilyasiya» panelindən endirin."
+    },
+    "botchat": {
+      "botsDontType": "Botlar \"{{lang}}\" dilində yazmır.",
+      "couldntPutBack": "{{file}} geri qoymaq alınmadı: {{reason}}",
+      "serverAnotherComputerEdit": "Bu server başqa kompüterdədir: onun bot çatını orada redaktə edin.",
+      "theresNoEarlierCopy": "{{lang}} cümlələrinizin əvvəlki nüsxəsi saxlanmayıb."
+    },
+    "drillShare": {
+      "downloadHasNoDrill": "Endirmədə tapşırıq yoxdur.",
+      "downloadsDrillDoesntCheck": "Endirmədəki tapşırıq yoxlamadan keçmədi ({{reason}}), ona görə əlavə olunmadı.",
+      "downloadsFileIsntLoner": "Endirmədəki fayl Loner-Strike tapşırığı deyil, ona görə əlavə olunmadı.",
+      "drillDownloadIsntOne": "Endirmədəki tapşırıq «İcma» səhifəsində deyilən deyil (başqa xəritə və ya növ), ona görə əlavə olunmadı.",
+      "drillFileHasSomething": "Tapşırıq faylında tapşırıqda olmayan bir şey var ({{part}}\"{{key}}\"), ona görə əlavə olunmadı.",
+      "drillFileTooBig": "Tapşırıq faylı tapşırıq olmaq üçün çox böyükdür, ona görə əlavə olunmadı.",
+      "drillHasMoreThan": "Tapşırıqda {{max}} nöqtədən çox var, ona görə əlavə olunmadı.",
+      "drillTooBigShare": "Tapşırıq paylaşmaq üçün çox böyükdür.",
+      "drillsDownloadHasFile": "Tapşırığın endirməsində tapşırıqda olmayan fayl var (\"{{name}}\"), ona görə əlavə olunmadı."
+    },
+    "modelists": {
+      "couldntRead": "{{path}} oxumaq alınmadı."
+    },
+    "playerSkins": {
+      "clanTagModelIsnt": "Bu klan teqi və ya model istifadəyə yararlı deyil.",
+      "couldntFindPlaceModel": "Modeldə o yeri tapmaq alınmadı.",
+      "couldntSaveSkin": "Skini yadda saxlamaq alınmadı.",
+      "couldntWrite": "{{path}} yazmaq alınmadı: {{reason}}",
+      "isntStockPlayerModel": "Bu, oyunun standart oyunçu modeli deyil.",
+      "isntWeaponPlayerModel": "Bu, Skin studiyasının tanıdığı silah və ya oyunçu modeli deyil.",
+      "logoDidntLandModel": "Loqo modelin üzərinə düşmədi.",
+      "logoEmpty": "Bu loqo boşdur.",
+      "logoIsntReadablePng": "Bu loqo oxuna bilən PNG deyil.",
+      "noneThosePlacesModel": "O yerlərin heç biri bu modeldə yoxdur.",
+      "playerModelIsntYour": "Bu oyunçu modeli oyununuzda yoxdur.",
+      "skinIsntPlayerSkin": "Bu skin oyunçu skini deyil.",
+      "skinsModelIsntYour": "Bu skinin modeli oyununuzda yoxdur.",
+      "stickersDontGoHands": "Stikerlər əllərə yapışdırılmır.",
+      "vipsSkinCantWorn": "VIP-in skini komandada geyinilə bilməz.",
+      "weaponIsntYourGame": "Bu silah oyununuzda yoxdur."
+    },
+    "skinParts": {
+      "amount": "Miqdar 0-dan 100-ə qədərdir.",
+      "hueTurnDegrees": "Çaların dönməsi -360 ilə 360 dərəcə arasındadır.",
+      "isntColorRrggbb": "Bu, rəng deyil (#rrggbb).",
+      "isntSomethingSkinStudio": "Skin studiyası buna skin vura bilmir.",
+      "isntYourGame": "Bu, oyununuzda yoxdur.",
+      "nameNewSkin": "Yeni skinə ad verin.",
+      "recolorModeTintHue": "Yenidən rəngləmə rejimi tint, hue və ya color olur.",
+      "sayColorRrggbb": "Rəngi göstərin (#rrggbb).",
+      "sayHowFarTurn": "Çaları nə qədər döndərmək lazım olduğunu göstərin (-180 ilə 180 dərəcə arası).",
+      "sayWeaponAkDeagle": "Silahı (ak47, deagle, player:gign, hands...) və ya skinin id-sini göstərin.",
+      "sayWhichPartId": "Hansı hissə olduğunu göstərin (id-si və ya adı: grip, barrel, slide...).",
+      "skinDamaged": "Bu skin zədələnib.",
+      "skinNot": "Bu skin {{weapon}} üçün deyil, {{skin}} üçündür."
+    },
+    "skinTrim": {
+      "couldntSaveSkin": "Skini yadda saxlamaq alınmadı.",
+      "isntColor": "Bu, rəng deyil.",
+      "noneWeaponsModelsYour": "Oyununuzdakı bu silah modellərinin heç birində Loner-Strike-ın tanıdığı bəzək yoxdur.",
+      "weaponHasNoTrim": "Bu silahda yenidən rəngləmək üçün bəzək yoxdur.",
+      "weaponIsntYourGame": "Bu silah oyununuzda yoxdur."
+    },
+    "skins": {
+      "addYourGamebananaProfile": "GameBanana profil linkinizi əlavə edin: «İcma» paylaşdıqlarınızı GameBanana hesabınızın adı ilə göstərir.",
+      "changedDidntReadBack": "Dəyişdirilmiş {{path}} geri oxunmadı: {{reason}}",
+      "couldntFindPlaceModel": "Bu modeldə o yeri tapmaq alınmadı.",
+      "couldntSaveSkin": "Skini yadda saxlamaq alınmadı: {{reason}}",
+      "downloadHasNoSkin": "Endirmədə skin yoxdur.",
+      "giveYourSkinName": "Skininizə ad verin.",
+      "handsGoServerInside": "Əllər serverə hər silahın görünüş modelinin içində gedir: silah skini göndərin.",
+      "handsSkinCanOnly": "Əl skini yalnız əl teksturlarını dəyişə bilər.",
+      "isntLonerStrikeSkin": "Bu, Loner-Strike skin faylı deyil (və ya daha yeni versiyadandır).",
+      "isntSavedSkin": "Bu, yadda saxlanmış skin deyil.",
+      "isntWeaponModel": "Bu, silah modeli deyil.",
+      "lonerStrikeHitInternal": "Loner-Strike «Silah skinləri» bölməsində daxili xətaya rast gəldi. Yenidən cəhd edin.",
+      "modelCanHaveMost": "Modeldə ən çoxu {{max}} stiker ola bilər.",
+      "modelIsntGameFolder": "Bu model oyun qovluğunda deyil.",
+      "modelKeepsTexturesAnother": "Bu model teksturlarını başqa faylda saxlayır.",
+      "nobodyPlaysServerCondition": "O serverdə heç kim {{name}} kimi oynamır: bu, Condition Zero sinfidir, server isə Counter-Strike 1.6 işlədir.",
+      "noneYourGamesView": "Oyununuzun görünüş modellərinin heç birində o əl teksturları yoxdur.",
+      "nothingSkinFitsYour": "Bu skindən heç nə oyununuzun modellərinə uyğun gəlmir. {{details}}",
+      "pictureEmpty": "Bu şəkil boşdur.",
+      "pictureIsntReadable": "Bu şəkil oxunmur.",
+      "pictureIsntReadablePng": "Bu şəkil oxuna bilən PNG deyil (ən çoxu 1024×1024).",
+      "pictureIsntReadablePngPlain": "Bu şəkil oxuna bilən PNG deyil.",
+      "pictureTexture": "Şəkil {{width}}×{{height}}, tekstur isə {{w}}×{{h}}.",
+      "pictureTooBig": "Bu şəkil çox böyükdür.",
+      "skinDoesntChangeAny": "Bu skin heç bir teksturu dəyişmir.",
+      "skinDownloadAnotherWeapon": "Endirmədəki skin «İcma» səhifəsində deyiləndən başqa silah üçündür, ona görə əlavə olunmadı.",
+      "skinFileDamaged": "Bu skin faylı zədələnib.",
+      "skinHasModelUnknown": "Bu skinin modeli naməlum yerdədir.",
+      "skinHasNoModels": "Bu skində model yoxdur.",
+      "skinHasTextureImpossible": "Bu skində ölçüsü mümkün olmayan bir tekstur var.",
+      "skinHasTextureWithout": "Bu skində şəkli olmayan bir tekstur var.",
+      "skinHasTooMany": "Bu skində çox tekstur var.",
+      "skinIsnt": "Bu skin aktiv deyil.",
+      "skinNamesFileIsnt": "Bu skin silah modeli olmayan bir faylı göstərir.",
+      "skinTooBigShare": "Skin paylaşmaq üçün çox böyükdür.",
+      "skinWeaponLonerStrike": "Bu skin Loner-Strike-ın tanımadığı bir silah üçündür.",
+      "skinsDownloadHasFile": "Skinin endirməsində skində olmayan bir fayl var (\"{{name}}\"), ona görə əlavə olunmadı.",
+      "skinsWeaponIsntYour": "Bu skinin silahı oyununuzda yoxdur (Silah studiyasından silinmiş silah?).",
+      "stickersLandMoreTexture": "Stikerlər Skin studiyasının bir dəfəyə işləyə bildiyindən daha çox tekstura düşür (bu modelin teksturları qeyri-adi dərəcədə böyükdür).",
+      "vipsModelCantGo": "VIP-in modeli serverə təkbaşına gedə bilməz.",
+      "weaponStudioWeaponsSkin": "Silah studiyası silahının skini serverə silahla birlikdə gedir (Silah studiyasında «Silahlarımı göndər»)."
+    },
+    "standalone": {
+      "couldntCopyAmxx": "{{plugin}}.amxx kopyalamaq alınmadı ({{reason}}).",
+      "couldntMakeExportsFolder": "İxrac qovluğunu yaratmaq alınmadı ({{reason}}).",
+      "couldntMakeExportsWork": "İxracın iş qovluğunu yaratmaq alınmadı ({{reason}}).",
+      "couldntSaveExport": "İxracı yadda saxlamaq alınmadı ({{reason}})."
+    },
+    "weaponSend": {
+      "cantNamedWeaponsIni": "Bunu weapons.ini-də adlandırmaq olmaz.",
+      "couldntSaveWeaponsIni": "weapons.ini yadda saxlamaq alınmadı ({{reason}})."
+    },
+    "weaponShare": {
+      "addYourGamebananaProfile": "GameBanana profil linkinizi əlavə edin: paylaşılan silahlar GameBanana hesabınızın adı ilə adlanır.",
+      "downloadHasNoWeapon": "Bu endirmədə silah yoxdur (weapons/weapons.ini).",
+      "packageCantNamedWeapons": "Bu paketi weapons.ini-də adlandırmaq olmaz.",
+      "theresNoWeaponCalled": "Silahlarınız arasında {{name}} adlı silah yoxdur. Əvvəlcə onu Silah studiyasında yadda saxlayın.",
+      "usesMoreThanYour": "O, öz silahlarınızdan {{max}} ədəddən çoxunu işlədir: bir dəfəyə daha az paylaşın.",
+      "weaponNeedsMoreThan": "Bu silaha 8-dən çox başqa silah lazımdır: bir dəfəyə daha az paylaşın.",
+      "weaponsArentNamedWho": "Onun silahları paylaşan şəxsin adı ilə adlandırılmayıb: quraşdırılmadı.",
+      "weaponsDownloadCantRead": "Bu endirmədəki silahları oxumaq olmur (weapons/weapons.ini).",
+      "weaponsFilesAreToo": "Silahın faylları paylaşmaq üçün çox böyükdür (ən çoxu 64 MB)."
     }
   },
   "tray": {
@@ -3458,7 +3655,9 @@
     "turnOffFailed": "Serverdə səsi söndürmək alınmadı ({{reason}}). Yenidən cəhd edin; yenə alınmasa, serverin «Təhlükəsizlik və sağlamlıq» panelini yoxlayın.",
     "unknownLanguage": "Səsli əmrlər bu dili tanımır.",
     "voiceDidntStartTryTurning": "Səs başlamadı ({{reason}}). Söndürüb yenidən yandırın və ya silib yenidən quraşdırın.",
-    "voiceOnALinuxServer": "Linux serverdə səs onun səhifəsindən qurulur."
+    "voiceOnALinuxServer": "Linux serverdə səs onun səhifəsindən qurulur.",
+    "processorTooOldForVoice": "Bu kompüterin prosessoru səs əmrləri üçün çox köhnədir: onlara AVX2 lazımdır, bu isə Intel prosessorlarında 2013-cü ildən, AMD-də 2015-ci ildən var.",
+    "voiceProgramMissingApp": "Səs proqramı tətbiqdə yoxdur. Onu antivirus silmiş ola bilər: antivirusda Loner-Strike qovluğuna icazə verin, sonra Loner-Strike-ı yenidən quraşdırın."
   },
   "webstatus": {
     "couldntSaveTheDiscordLink": "Discord linkini yadda saxlamaq alınmadı ({{reason}}).",
@@ -3481,7 +3680,11 @@
     "useHttps": "{{host}} üçün https:// işlədin.",
     "useHttpsSiteOwn": "{{host}} üçün https:// işlədin. Yalnız öz kompüterinizdəki sayt (localhost) http:// işlədə bilər.",
     "waitForTheServersSetup": "Əvvəlcə serverin quraşdırılmasının bitməsini gözləyin.",
-    "websiteDownloadsDiscordServers": "«Sayt, endirmələr və Discord» Linux maşınındakı serverlər üçündür."
+    "websiteDownloadsDiscordServers": "«Sayt, endirmələr və Discord» Linux maşınındakı serverlər üçündür.",
+    "addressAlreadyUsed": "\"{{name}}\" artıq {{host}} ünvanını işlədir. Başqa ünvan seçin.",
+    "enterNameLikeStatus": "status.example.com kimi bir ad daxil edin.",
+    "notADiscordWebhookLink": "Bu, Discord webhook linki deyil. Discord-da kanalın ayarlarını açın (Edit Channel), sonra Integrations, sonra Webhooks. Yeni webhook yaradın və Copy Webhook URL düyməsini basın.",
+    "notASiteAddress": "\"{{site}}\" sayt ünvanı deyil. https://example.com kimi bir ünvan daxil edin."
   },
   "welcome": {
     "enterWebAddressStarts": "https:// ilə başlayan veb ünvan yazın.",
@@ -3490,5 +3693,36 @@
     "thatWebAddressDoesntLook": "Bu veb ünvan düzgün görünmür.",
     "unknownStyle": "Naməlum stil.",
     "writePageFirstPick": "Əvvəlcə səhifəni yazın və ya daxili səhifəni seçin."
+  },
+  "modetables": {
+    "isntLootTable": "Bu, qənimət cədvəli deyil.",
+    "isntMode": "Bu, rejim deyil.",
+    "lootTableNeedsItems": "Qənimət cədvəlində 1-dən 64-ə qədər əşya olmalıdır.",
+    "modeHasNoLoot": "Bu rejimin qənimət cədvəli yoxdur.",
+    "tableIsntOneModes": "Bu cədvəl bu rejimə aid deyil."
+  },
+  "share": {
+    "card": {
+      "cardCouldntDrawn": "Kartı çəkmək alınmadı ({{reason}}).",
+      "cardCouldntSavedPicture": "Kartı şəkil kimi yadda saxlamaq alınmadı ({{reason}}).",
+      "cardsSizeOutRange": "Kartın ölçüsü icazə verilən həddən kənardadır.",
+      "isntPicture": "Bu, şəkil deyil.",
+      "pictureTooBig": "Bu şəkil çox böyükdür.",
+      "picturesCardArePng": "Kartdakı şəkillər PNG və ya JPEG olur.",
+      "picturesNameLettersDigits": "Şəklin adı yalnız hərf, rəqəm və _ ola bilər.",
+      "picturesSizeOutRange": "Bu şəklin ölçüsü icazə verilən həddən kənardadır.",
+      "theresNoCardCalled": "\"{{name}}\" adlı kart yoxdur.",
+      "thosePicturesAreToo": "Bu şəkillər birlikdə çox böyükdür."
+    },
+    "native": {
+      "couldntCopyPictureSave": "Şəkli kopyalamaq alınmadı ({{reason}}). Əvəzində onu yadda saxlayın.",
+      "couldntHandPictureWindows": "Şəkli Windows-a ötürmək alınmadı ({{reason}}).",
+      "couldntReachClipboardSave": "Buferə daxil olmaq alınmadı ({{reason}}). Əvəzində şəkli yadda saxlayın.",
+      "lonerStrikeWindowIsnt": "Loner-Strike pəncərəsi açıq deyil.",
+      "shareSheetDidntOpen": "Paylaşma menyusu açılmadı.",
+      "shareWindowDidntOpen": "Paylaşma pəncərəsi açılmadı ({{reason}}).",
+      "shareWindowDidntOpenPlain": "Paylaşma pəncərəsi açılmadı.",
+      "systemHasNoShare": "Bu sistemdə paylaşma menyusu yoxdur. Əvəzində şəkli yadda saxlayın və ya kopyalayın."
+    }
   }
 }

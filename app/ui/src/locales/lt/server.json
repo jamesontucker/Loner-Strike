@@ -227,7 +227,9 @@
     "linuxPackUnpack": "Nepavyko išpakuoti balsų paketo.",
     "linuxServiceStays": "Jo serviso pašalinti nepavyko.",
     "linuxSetUpFailed": "Nepavyko nustatyti botų balsų serveryje ({{reason}}). Bandyk dar kartą.",
-    "modelStillStopping": "Balso modelio atsisiuntimas dar stabdomas. Bandyk dar kartą po minutės."
+    "modelStillStopping": "Balso modelio atsisiuntimas dar stabdomas. Bandyk dar kartą po minutės.",
+    "copyLonerStrikeDoesnt": "Šioje Loner-Strike kopijoje nėra gyvų frazių programos Linux serveriams. Įdiegus programą iš naujo turėtų susitvarkyti.",
+    "couldntDeleteVoiceModel": "Nepavyko ištrinti balso modelio ({{reason}})."
   },
   "browser": {
     "couldntReachLonerStrike": "Nepavyko pasiekti Loner-Strike serverių sąrašo.",
@@ -494,7 +496,11 @@
     "vacationAhead": "Atostogos skelbiamos bent prieš dvi dienas.",
     "vacationLonger": "Tai viršija sezono atostogų ribą (dienų: {{max}}, liko: {{left}}).",
     "wantsAwp": "{{name}} sutinka ateiti tik kaip AWPeris, o tu AWPerį jau turi.",
-    "whoSitsOut": "Pasirink, kas šį vakarą nežaidžia."
+    "whoSitsOut": "Pasirink, kas šį vakarą nežaidžia.",
+    "statsExport": {
+      "couldntFindFreeFolder": "Nepavyko ten rasti laisvo aplanko pavadinimo.",
+      "couldntSaveAboutFile": "Nepavyko išsaugoti aprašo failo: {{reason}}"
+    }
   },
   "chatwords": {
     "couldntSave": "Nepavyko išsaugoti čato komandų ({{reason}}).",
@@ -708,7 +714,9 @@
     "serverIsntMore": "To serverio nebėra.",
     "thatDidntFinish": "Tai nebaigta.",
     "theCheckDidntFinish": "Patikra nebaigta.",
-    "thisServerRunsAHam": "Šiame serveryje veikia Ham Sandwich modulis, kuris nėra pataisytasis Loner-Strike modulis. Oficialus modulis keičiantis žemėlapiui naudoja atlaisvintą atmintį, ir serveriai dėl jo lūžta."
+    "thisServerRunsAHam": "Šiame serveryje veikia Ham Sandwich modulis, kuris nėra pataisytasis Loner-Strike modulis. Oficialus modulis keičiantis žemėlapiui naudoja atlaisvintą atmintį, ir serveriai dėl jo lūžta.",
+    "linkDiscordStatusChannelFirst": "Pirmiausia susiek serverio Discord būsenos kanalą („Svetainė, atsisiuntimai ir Discord“), tada įjunk tai.",
+    "pasteDiscordWebhookFirst": "Pirmiausia įklijuok Discord kanalo webhooko nuorodą, tada įjunk tai."
   },
   "creatures": {
     "check": {
@@ -1290,7 +1298,8 @@
     "stoppedBotsLearnedMaps_other": "Sustabdyta. Botai išmoko {{learned}} iš {{count}} žemėlapių.",
     "theHiddenServerDidntStart": "Paslėptas serveris nepasileido ({{reason}}).",
     "theHiddenServersStartFile": "Nepavyko įrašyti paslėpto serverio paleidimo failo ({{reason}}).",
-    "valvesServerForCameWithout": "Valve serveris žaidimui {{game}} atėjo be botų, o tavo žaidimas neturi jų paskolinti. Atidaryk „Modai“, spausk „Pataisyti“ ir bandyk dar kartą."
+    "valvesServerForCameWithout": "Valve serveris žaidimui {{game}} atėjo be botų, o tavo žaidimas neturi jų paskolinti. Atidaryk „Modai“, spausk „Pataisyti“ ir bandyk dar kartą.",
+    "lonerStrikeIsntSet": "Loner-Strike šiame žaidime nenustatytas"
   },
   "notify": {
     "badKind": "Tai ne vienas iš Career pranešimų.",
@@ -1545,7 +1554,9 @@
     "serverIsntSetUp": "Tas serveris neparuoštas.",
     "serversConsolePasswordIsnt": "Serverio konsolės slaptažodžio dar nėra. Vieną kartą paleisk serverį.",
     "sharedControlServerMade": "Bendras valdymas serveryje sukūrė neveikiantį pakvietimą. Bandyk dar kartą.",
-    "startServerFirstList": "Pirmiausia paleisk serverį: sąrašo servisas tikrina, ar jis tavo, jo paklausdama."
+    "startServerFirstList": "Pirmiausia paleisk serverį: sąrašo servisas tikrina, ar jis tavo, jo paklausdama.",
+    "claimEnded": "Šio serverio registracija baigėsi (ji buvo atšaukta arba serveris užregistruotas iš naujo). Užregistruok jį dar kartą, kad galėtum naudoti bendruomenės vaidmenis.",
+    "listServiceSaidNo": "Sąrašo servisas atsisakė (būsena {{status}})."
   },
   "safety": {
     "couldntKeepCopy": "Nepavyko išsaugoti kopijos ({{reason}}).",
@@ -1770,7 +1781,8 @@
     "verifyPutsBack_few": "Steam funkcija „Verify integrity of game files“ grąžins {{count}} žaidimo {{game}} failus.",
     "verifyPutsBack_other": "Steam funkcija „Verify integrity of game files“ grąžins {{count}} žaidimo {{game}} failų.",
     "botFilesBack": "{{game}} vėl naudoja Loner-Strike botų failus. Kitiems padaryta atsarginė kopija: pašalinus Loner-Strike jie grįžta.",
-    "botFilesNotSetUp": "Loner-Strike šiame žaidime dar nenustatytas."
+    "botFilesNotSetUp": "Loner-Strike šiame žaidime dar nenustatytas.",
+    "couldntReadLonerStrikes": "Nepavyko nuskaityti Loner-Strike pluginų include failų ({{reason}})."
   },
   "setupApi": {
     "couldntLookForTheGame": "Nepavyko ieškoti žaidimo.",
@@ -1787,7 +1799,20 @@
   },
   "sharing": {
     "setUpPlayitGg": "Pirmiausia nustatyk playit.gg.",
-    "theSetupLinkExpiredStart": "Sąrankos nuoroda nebegalioja. Pradėk iš naujo."
+    "theSetupLinkExpiredStart": "Sąrankos nuoroda nebegalioja. Pradėk iš naujo.",
+    "couldntReachPlayit": "Nepavyko pasiekti playit.gg. Patikrink interneto ryšį.",
+    "playitAgentNotFound": "playit.gg nebežino šio kompiuterio. Atsijunk ir nustatyk iš naujo.",
+    "playitAgentTooOld": "playit.gg sako, kad ši playit kopija per sena. Atnaujink Loner-Strike, kad ji atsinaujintų.",
+    "playitCodeExpired": "Sąrankos nuoroda nebegalioja. Pradėk iš naujo.",
+    "playitComputerOff": "Šis kompiuteris playit.gg išjungtas. Įjunk jį ten vėl.",
+    "playitPickingAddress": "playit.gg dar renkasi adresą. Tai gali užtrukti minutę.",
+    "playitSaid": "playit.gg pranešė: {{reason}}",
+    "playitSaysRestart": "playit.gg praneša: {{reason}}. Sustabdyk bendrinimą ir paleisk jį iš naujo.",
+    "playitTooManyComputers": "Prie tavo playit.gg paskyros prijungta per daug kompiuterių. Pašalink kurį nors seną playit.gg svetainėje.",
+    "playitTunnelOff": "Šio žaidimo bendrinimas playit.gg išjungtas. Įjunk jį ten vėl.",
+    "playitUserRejected": "Sąranka atšaukta playit.gg.",
+    "playitVerifyEmail": "Patvirtink savo el. paštą playit.gg (pažiūrėk gautuosius), tada vėl spausk „Pradėti bendrinimą“.",
+    "playitWantsPremium": "playit.gg tam reikalauja mokamos Premium paskyros. Verčiau naudok „Tiesiogiai“ arba virtualų LAN."
   },
   "smartchat": {
     "anotherDownloadIsStillGoing": "Dar vyksta kitas atsisiuntimas. Bandyk, kai jis baigsis.",
@@ -1833,7 +1858,8 @@
     },
     "smarterChatDoesntRun": "DI pokalbiai tokio tipo kompiuteryje dar neveikia.",
     "tooSlowSoAWritten": "Per lėta, todėl būtų naudojama paruošta eilutė.",
-    "typeSomethingFirst": "Pirmiausia ką nors įvesk."
+    "typeSomethingFirst": "Pirmiausia ką nors įvesk.",
+    "notInTheLinuxAppYet": "Linux programoje DI pokalbių kol kas nėra: programa, kuri paleidžia modelį, čia dar neturi Linux versijos."
   },
   "sounds": {
     "alreadyTrackName": "Ten jau yra takelis tokiu pavadinimu.",
@@ -2424,7 +2450,9 @@
       "noRoom": "Žaidimo diske nėra vietos klipo vaizdams (trumpam reikia apie {{gb}} GB laisvos vietos).",
       "nothingRecorded": "Žaidimas užsidarė neįrašęs klipo. Vieną kartą peržiūrėk demo, ar jis groja, ir bandyk dar kartą.",
       "oneAtATime": "Klipas jau kuriamas. Palauk jo arba sustabdyk.",
-      "tookTooLong": "Žaidimas per ilgai atkūrė demo, todėl buvo uždarytas."
+      "tookTooLong": "Žaidimas per ilgai atkūrė demo, todėl buvo uždarytas.",
+      "demoDamagedClipCant": "Šis demo sugadintas, todėl iš jo negalima padaryti klipo.",
+      "lonerStrikeHitInternal": "Loner-Strike kurdamas klipą susidūrė su vidine klaida."
     },
     "community": {
       "atMostScreenshots": "Ekrano kopijų gali būti daugiausia {{max}}.",
@@ -2489,7 +2517,17 @@
       "theGraphHasProblemsFix": "Grafe yra problemų. Pirmiausia jas pataisyk Žaidimo režimų studijoje.",
       "thePackageHasTheSame": "Pakete tas pats failas yra daugiau nei kartą ({{clashed}}). Paprašyk kūrėjo supakuoti iš naujo.",
       "thePackageWouldBeOver": "Paketas būtų didesnis nei 1 GB.",
-      "thisMapWasSharedWithout": "Šis žemėlapis bendrintas be redaguojamo šaltinio, todėl jo remiksuoti negalima."
+      "thisMapWasSharedWithout": "Šis žemėlapis bendrintas be redaguojamo šaltinio, todėl jo remiksuoti negalima.",
+      "couldntGetClassAsks": "Nepavyko gauti klasės {{name}} iš skilties „Bendruomenė“. Ji pirmiausia klausia: {{question}} Atidaryk {{item}} skiltyje „Bendruomenė“, kad ją įdiegtum.",
+      "couldntGetClassCommunity": "Nepavyko gauti klasės {{name}} iš skilties „Bendruomenė“ ({{reason}}).",
+      "couldntGetClassPlain": "Nepavyko gauti klasės {{name}} iš skilties „Bendruomenė“.",
+      "couldntGetCreatureAsks": "Nepavyko gauti būtybės {{name}} iš skilties „Bendruomenė“. Ji pirmiausia klausia: {{question}} Atidaryk {{item}} skiltyje „Bendruomenė“, kad ją įdiegtum.",
+      "couldntGetCreatureCommunity": "Nepavyko gauti būtybės {{name}} iš skilties „Bendruomenė“ ({{reason}}).",
+      "couldntGetCreaturePlain": "Nepavyko gauti būtybės {{name}} iš skilties „Bendruomenė“.",
+      "couldntGetWeaponAsks": "Nepavyko gauti ginklo {{name}} iš skilties „Bendruomenė“. Jis pirmiausia klausia: {{question}} Atidaryk {{item}} skiltyje „Bendruomenė“, kad jį įdiegtum.",
+      "couldntGetWeaponCommunity": "Nepavyko gauti ginklo {{name}} iš skilties „Bendruomenė“ ({{reason}}).",
+      "couldntGetWeaponPlain": "Nepavyko gauti ginklo {{name}} iš skilties „Bendruomenė“.",
+      "customWeaponsNeedEach": "Jo savi ginklai ratu priklauso vienas nuo kito, todėl jie neįdiegti."
     },
     "communitylib": {
       "couldntCopyToTheServer": "Nepavyko nukopijuoti {{name}} į serverį ({{reason}}).",
@@ -2523,7 +2561,11 @@
       "theresNoEarlierVersion": "Ankstesnė versija neišsaugota.",
       "theresNoGameModeStudio": "Jame nėra Žaidimo režimų studijos grafo.",
       "theresNoNewerVersion": "Naujesnė versija nenurodyta.",
-      "thisServerHasNoGame": "Šiame serveryje dar nėra „Režimų meniu“. Pirmiausia jį įdiek („Modai“)."
+      "thisServerHasNoGame": "Šiame serveryje dar nėra „Režimų meniu“. Pirmiausia jį įdiek („Modai“).",
+      "newVersionDropsUsedMany": "Naujoje versijoje nebėra {{names}}, o tai dar naudoja {{users}}; tau lieka tai, ką turėjai.",
+      "newVersionDropsUsedOne": "Naujoje versijoje nebėra {{names}}, o tai dar naudoja {{users}}; tau lieka tai, ką turėjai.",
+      "notRemovedStillSpawnMany": "Nepašalinta: {{names}} vis dar kuria jo būtybes. Pirmiausia juos pašalink arba pakeisk.",
+      "notRemovedStillSpawnsOne": "Nepašalinta: {{names}} vis dar kuria jo būtybes. Pirmiausia tai pašalink arba pakeisk."
     },
     "compile": {
       "addCordonBoxFirst": "Pirmiausia pridėk kordono dėžę.",
@@ -3049,7 +3091,10 @@
       "theMapCouldntBeCopied": "Nepavyko nukopijuoti žemėlapio ({{reason}}).",
       "theresNoSimulationRunning": "Jokia simuliacija nevyksta.",
       "yourNightBusyGame": "Counter-Strike atidarytas. Uždaryk jį, tada spausk „Tegul žaidžia botai“.",
-      "yourNightBusyServer": "Tavo serveris „{{name}}“ veikia. Sustabdyk jį, tada spausk „Tegul žaidžia botai“."
+      "yourNightBusyServer": "Tavo serveris „{{name}}“ veikia. Sustabdyk jį, tada spausk „Tegul žaidžia botai“.",
+      "mapHasNoPlan": "Šis žemėlapis neturi {{side}} plano \"{{name}}\". Pirmiausia išsaugok jį skiltyje „Taktikos“.",
+      "pickLeastOneStock": "Pasirink bent vieną standartinį ginklą, su kuriuo jį testuoti.",
+      "pickOneGamesCustom": "Pasirink vieną iš šio žaidimo savų ginklų testui."
     },
     "hints": {
       "couldntMakeTheMapsFolder": "Nepavyko sukurti žemėlapių aplanko ({{reason}}).",
@@ -3133,7 +3178,16 @@
       "saved": "Išsaugota kaip {{file}}.",
       "thatFileHasNoKinds": "Šiame faile nėra žmonių tipų (skilties [archetypes]). Ar tai people.ini?",
       "theresNoEarlierPeopleIni": "Ankstesnis people.ini neišsaugotas.",
-      "thisServerIsOnAnother": "Šis serveris yra kitame kompiuteryje: jo botų žmones redaguok ten."
+      "thisServerIsOnAnother": "Šis serveris yra kitame kompiuteryje: jo botų žmones redaguok ten.",
+      "botsDontType": "Botai nerašo kalba \"{{lang}}\".",
+      "notSaved": "Neišsaugota: {{text}}",
+      "notSavedIsntHobby": "Neišsaugota: \"{{id}}\" nėra pomėgio id.",
+      "notSavedWhatBots": "Neišsaugota: kaip botai vadina {{name}} kalba {{lang}} (\"{{word}}\"): {{text}}.",
+      "played": {
+        "theresRoomNamedBots": "Vietos yra {{max}} konkretiems botams ir ji užpildyta: pirmiausia išimk vieną."
+      },
+      "thatsOverMbNot": "Tai daugiau nei 1 MB: ne boto profilis.",
+      "theresRoomNamedBots": "Vietos yra {{max}} konkretiems botams ir ji užpildyta: pridėk mažiau arba pirmiausia išimk kelis."
     },
     "playercfg": {
       "couldntKeepCopyOld": "Nepavyko išsaugoti tavo seno {{file}} kopijos: {{reason}}",
@@ -3498,7 +3552,150 @@
         "cantRename": "Nepavyko suteikti {{path}} atskiro pavadinimo ({{reason}})."
       },
       "shownBytes": "Per ilga žaidimui. Telpa raidžių: {{max}} paprastų (A–Z), apie {{half}} su diakritiniais ženklais, kirilicos ar graikiškų arba {{third}} kinų, japonų ar korėjiečių.",
-      "shownUndrawn": "Kai kurių šių raidžių žaidimas nupiešti negali: žaidėjai matys kvadratėlius arba raides ne ta tvarka. Veikia anglų, su diakritiniais ženklais, graikų, kirilicos, kinų, japonų ir korėjiečių raidės."
+      "shownUndrawn": "Kai kurių šių raidžių žaidimas nupiešti negali: žaidėjai matys kvadratėlius arba raides ne ta tvarka. Veikia anglų, su diakritiniais ženklais, graikų, kirilicos, kinų, japonų ir korėjiečių raidės.",
+      "couldntRemove": "Nepavyko pašalinti {{path}}: {{reason}}",
+      "fileTooBigSettings": "Šis failas per didelis, kad būtų nustatymų failas."
+    },
+    "botTest": {
+      "addSpawnPointsFirst": "Pirmiausia pridėk spawno taškų: botams reikia, kur pradėti (teroristų spawno, info_player_deathmatch, ir CT spawno, info_player_start).",
+      "botsArentTryingMap": "Botai dabar nebando žemėlapio.",
+      "compileDidntFinish": "Kompiliavimas nesibaigė.",
+      "compilerWasStartedSomething": "Kompiliatorių paleido kažkas kita.",
+      "couldntKeepResult": "Nepavyko išsaugoti rezultato ({{reason}}).",
+      "isntGameModesId": "Tai ne žaidimo režimo id (raidės, skaitmenys, _ ir -, daugiausia 32).",
+      "lonerStrikeHitInternal": "Loner-Strike susidūrė su vidine klaida, kol botai bandė žemėlapį. Bandyk dar kartą, o jei kartojasi, nukopijuok diagnostiką iš skilties „Nustatymai“.",
+      "mapCantKeepResult": "Šis žemėlapis negali išsaugoti rezultato.",
+      "mapSimulatorWasStarted": "Žemėlapių simuliatorių paleido kažkas kita.",
+      "setupStartedSomethingElse": "Kol botai mokėsi žemėlapio, sąranka paleido kažką kita.",
+      "simulationMadeNoReport": "Simuliacija nepateikė ataskaitos.",
+      "simulationsReportCouldntRead": "Nepavyko nuskaityti simuliacijos ataskaitos.",
+      "teachingBotsDidntStart": "Botų mokymas neprasidėjo.",
+      "tookTooLongWas": "Užtruko per ilgai, todėl buvo sustabdyta.",
+      "tryingMapBotsCompiles": "Bandant žemėlapį su botais jis pirmiausia sukompiliuojamas, o kompiliavimui reikia SDHLT – nemokamo GoldSrc žemėlapių kompiliatoriaus. Pirmiausia atsisiųsk jį skydelyje „Kompiliavimas“."
+    },
+    "botchat": {
+      "botsDontType": "Botai nerašo kalba \"{{lang}}\".",
+      "couldntPutBack": "Nepavyko grąžinti {{file}}: {{reason}}",
+      "serverAnotherComputerEdit": "Šis serveris yra kitame kompiuteryje: jo botų čatą redaguok ten.",
+      "theresNoEarlierCopy": "Ankstesnės tavo {{lang}} frazių kopijos neišsaugota."
+    },
+    "drillShare": {
+      "downloadHasNoDrill": "Atsisiuntime nėra pratimo.",
+      "downloadsDrillDoesntCheck": "Atsisiuntimo pratimas nepraėjo patikros ({{reason}}), todėl nepridėtas.",
+      "downloadsFileIsntLoner": "Atsisiuntimo failas nėra Loner-Strike pratimas, todėl nepridėtas.",
+      "drillDownloadIsntOne": "Atsisiuntime yra ne tas pratimas, kurį nurodo jo puslapis skiltyje „Bendruomenė“ (kitas žemėlapis ar rūšis), todėl nepridėtas.",
+      "drillFileHasSomething": "Pratimo faile yra tai, ko pratime nebūna ({{part}}\"{{key}}\"), todėl nepridėtas.",
+      "drillFileTooBig": "Pratimo failas per didelis, kad būtų pratimas, todėl nepridėtas.",
+      "drillHasMoreThan": "Pratime daugiau nei {{max}} vietų, todėl nepridėtas.",
+      "drillTooBigShare": "Pratimas per didelis, kad juo būtų galima dalintis.",
+      "drillsDownloadHasFile": "Pratimo atsisiuntime yra failas, kurio pratime nebūna (\"{{name}}\"), todėl nepridėtas."
+    },
+    "modelists": {
+      "couldntRead": "Nepavyko nuskaityti {{path}}."
+    },
+    "playerSkins": {
+      "clanTagModelIsnt": "Šio klano tago ar modelio naudoti negalima.",
+      "couldntFindPlaceModel": "Nepavyko rasti tos vietos modelyje.",
+      "couldntSaveSkin": "Nepavyko išsaugoti skino.",
+      "couldntWrite": "Nepavyko įrašyti {{path}}: {{reason}}",
+      "isntStockPlayerModel": "Tai ne standartinis žaidėjo modelis.",
+      "isntWeaponPlayerModel": "Tai ne ginklo ar žaidėjo modelis, kurį žino Skinų studija.",
+      "logoDidntLandModel": "Logotipas neatsidūrė ant modelio.",
+      "logoEmpty": "Šis logotipas tuščias.",
+      "logoIsntReadablePng": "Šis logotipas nėra nuskaitomas PNG.",
+      "noneThosePlacesModel": "Nė vienos iš tų vietų tame modelyje nėra.",
+      "playerModelIsntYour": "Šio žaidėjo modelio tavo žaidime nėra.",
+      "skinIsntPlayerSkin": "Šis skinas nėra žaidėjo skinas.",
+      "skinsModelIsntYour": "Šio skino modelio tavo žaidime nėra.",
+      "stickersDontGoHands": "Lipdukai nededami ant rankų.",
+      "vipsSkinCantWorn": "VIP skino negali dėvėti komanda.",
+      "weaponIsntYourGame": "Šio ginklo tavo žaidime nėra."
+    },
+    "skinParts": {
+      "amount": "Kiekis – nuo 0 iki 100.",
+      "hueTurnDegrees": "Atspalvio pasukimas – nuo -360 iki 360 laipsnių.",
+      "isntColorRrggbb": "Tai ne spalva (#rrggbb).",
+      "isntSomethingSkinStudio": "Tam Skinų studija skino padaryti negali.",
+      "isntYourGame": "To tavo žaidime nėra.",
+      "nameNewSkin": "Pavadink naują skiną.",
+      "recolorModeTintHue": "Perdažymo režimas yra tint, hue arba color.",
+      "sayColorRrggbb": "Nurodyk spalvą (#rrggbb).",
+      "sayHowFarTurn": "Nurodyk, kiek pasukti atspalvį (nuo -180 iki 180 laipsnių).",
+      "sayWeaponAkDeagle": "Nurodyk ginklą (ak47, deagle, player:gign, hands...) arba skino id.",
+      "sayWhichPartId": "Nurodyk, kurią dalį (jos id arba pavadinimą: grip, barrel, slide...).",
+      "skinDamaged": "Šis skinas sugadintas.",
+      "skinNot": "Šis skinas skirtas {{skin}}, ne {{weapon}}."
+    },
+    "skinTrim": {
+      "couldntSaveSkin": "Nepavyko išsaugoti skino.",
+      "isntColor": "Tai ne spalva.",
+      "noneWeaponsModelsYour": "Nė vienas šio ginklo modelis tavo žaidime neturi apdailos, kurią žino Loner-Strike.",
+      "weaponHasNoTrim": "Šis ginklas neturi apdailos, kurią būtų galima perdažyti.",
+      "weaponIsntYourGame": "Šio ginklo tavo žaidime nėra."
+    },
+    "skins": {
+      "addYourGamebananaProfile": "Pridėk savo GameBanana profilio nuorodą: skiltis „Bendruomenė“ rodo tai, kuo dalijiesi, pagal tavo GameBanana paskyrą.",
+      "changedDidntReadBack": "Pakeisto {{path}} nepavyko nuskaityti iš naujo: {{reason}}",
+      "couldntFindPlaceModel": "Nepavyko rasti tos vietos šiame modelyje.",
+      "couldntSaveSkin": "Nepavyko išsaugoti skino: {{reason}}",
+      "downloadHasNoSkin": "Atsisiuntime nėra skino.",
+      "giveYourSkinName": "Duok savo skinui pavadinimą.",
+      "handsGoServerInside": "Rankos į serverį keliauja kiekvieno ginklo vaizdo modelyje: siųsk ginklo skiną.",
+      "handsSkinCanOnly": "Rankų skinas gali keisti tik rankų tekstūras.",
+      "isntLonerStrikeSkin": "Tai ne Loner-Strike skino failas (arba jis iš naujesnės versijos).",
+      "isntSavedSkin": "Tai ne išsaugotas skinas.",
+      "isntWeaponModel": "Tai ne ginklo modelis.",
+      "lonerStrikeHitInternal": "Loner-Strike susidūrė su vidine klaida skiltyje „Ginklų skinai“. Bandyk dar kartą.",
+      "modelCanHaveMost": "Modelis gali turėti daugiausia {{max}} lipdukų.",
+      "modelIsntGameFolder": "Šio modelio žaidimo aplanke nėra.",
+      "modelKeepsTexturesAnother": "Šis modelis laiko savo tekstūras kitame faile.",
+      "nobodyPlaysServerCondition": "Tame serveryje niekas nežaidžia kaip {{name}}: tai Condition Zero klasė, o serveryje veikia Counter-Strike 1.6.",
+      "noneYourGamesView": "Nė vienas tavo žaidimo vaizdo modelis neturi šių rankų tekstūrų.",
+      "nothingSkinFitsYour": "Niekas iš šio skino netinka tavo žaidimo modeliams. {{details}}",
+      "pictureEmpty": "Šis paveikslėlis tuščias.",
+      "pictureIsntReadable": "Šio paveikslėlio nepavyksta nuskaityti.",
+      "pictureIsntReadablePng": "Šis paveikslėlis nėra nuskaitomas PNG (daugiausia 1024×1024).",
+      "pictureIsntReadablePngPlain": "Šis paveikslėlis nėra nuskaitomas PNG.",
+      "pictureTexture": "Paveikslėlis yra {{width}}×{{height}}, o tekstūra – {{w}}×{{h}}.",
+      "pictureTooBig": "Šis paveikslėlis per didelis.",
+      "skinDoesntChangeAny": "Šis skinas nekeičia jokios tekstūros.",
+      "skinDownloadAnotherWeapon": "Atsisiuntime esantis skinas skirtas kitam ginklui, nei nurodo jo puslapis skiltyje „Bendruomenė“, todėl nepridėtas.",
+      "skinFileDamaged": "Šis skino failas sugadintas.",
+      "skinHasModelUnknown": "Šis skinas turi modelį nežinomoje vietoje.",
+      "skinHasNoModels": "Šis skinas neturi modelių.",
+      "skinHasTextureImpossible": "Šis skinas turi neįmanomo dydžio tekstūrą.",
+      "skinHasTextureWithout": "Šis skinas turi tekstūrą be paveikslėlio.",
+      "skinHasTooMany": "Šis skinas turi per daug tekstūrų.",
+      "skinIsnt": "Šis skinas neįjungtas.",
+      "skinNamesFileIsnt": "Šis skinas nurodo failą, kuris nėra ginklo modelis.",
+      "skinTooBigShare": "Skinas per didelis, kad juo būtų galima dalintis.",
+      "skinWeaponLonerStrike": "Šis skinas skirtas ginklui, kurio Loner-Strike nežino.",
+      "skinsDownloadHasFile": "Skino atsisiuntime yra failas, kurio skine nebūna (\"{{name}}\"), todėl nepridėtas.",
+      "skinsWeaponIsntYour": "Šio skino ginklo tavo žaidime nėra (gal tai pašalintas Ginklų studijos ginklas?).",
+      "stickersLandMoreTexture": "Lipdukai uždengia daugiau tekstūros, nei Skinų studija apdoroja vienu kartu (šio modelio tekstūros neįprastai didelės).",
+      "vipsModelCantGo": "VIP modelis negali keliauti į serverį vienas.",
+      "weaponStudioWeaponsSkin": "Ginklų studijos ginklo skinas keliauja į serverį kartu su ginklu („Siųsti mano ginklus“ Ginklų studijoje)."
+    },
+    "standalone": {
+      "couldntCopyAmxx": "Nepavyko nukopijuoti {{plugin}}.amxx ({{reason}}).",
+      "couldntMakeExportsFolder": "Nepavyko sukurti eksporto aplanko ({{reason}}).",
+      "couldntMakeExportsWork": "Nepavyko sukurti eksporto darbinio aplanko ({{reason}}).",
+      "couldntSaveExport": "Nepavyko išsaugoti eksporto ({{reason}})."
+    },
+    "weaponSend": {
+      "cantNamedWeaponsIni": "To negalima nurodyti weapons.ini.",
+      "couldntSaveWeaponsIni": "Nepavyko išsaugoti weapons.ini ({{reason}})."
+    },
+    "weaponShare": {
+      "addYourGamebananaProfile": "Pridėk savo GameBanana profilio nuorodą: bendrinami ginklai pavadinami pagal tavo GameBanana paskyrą.",
+      "downloadHasNoWeapon": "Šiame atsisiuntime nėra ginklo (weapons/weapons.ini).",
+      "packageCantNamedWeapons": "Šio paketo negalima nurodyti weapons.ini.",
+      "theresNoWeaponCalled": "Tarp tavo ginklų nėra ginklo {{name}}. Pirmiausia išsaugok jį Ginklų studijoje.",
+      "usesMoreThanYour": "Jis naudoja daugiau nei {{max}} tavo savų ginklų: vienu metu dalinkis mažiau.",
+      "weaponNeedsMoreThan": "Šiam ginklui reikia daugiau nei 8 kitų: vienu metu dalinkis mažiau.",
+      "weaponsArentNamedWho": "Jo ginklai nepavadinti pagal tą, kas jais pasidalino: jis neįdiegtas.",
+      "weaponsDownloadCantRead": "Nepavyksta nuskaityti šio atsisiuntimo ginklų (weapons/weapons.ini).",
+      "weaponsFilesAreToo": "Ginklo failai per dideli, kad jais būtų galima dalintis (daugiausia 64 MB)."
     }
   },
   "tray": {
@@ -3529,7 +3726,9 @@
     "turnOffFailed": "Nepavyko išjungti balso serveryje ({{reason}}). Bandyk dar kartą; jei vis nepavyksta, patikrink serverio skydelį „Sauga ir būsena“.",
     "unknownLanguage": "Balso komandos šios kalbos nesupranta.",
     "voiceDidntStartTryTurning": "Balsas nepasileido ({{reason}}). Pabandyk jį išjungti ir vėl įjungti arba pašalinti ir įdiegti iš naujo.",
-    "voiceOnALinuxServer": "Balsas Linux serveryje nustatomas jo puslapyje."
+    "voiceOnALinuxServer": "Balsas Linux serveryje nustatomas jo puslapyje.",
+    "processorTooOldForVoice": "Šio kompiuterio procesorius per senas balso komandoms: joms reikia AVX2, kurį Intel procesoriai turi nuo 2013 m., o AMD – nuo 2015 m.",
+    "voiceProgramMissingApp": "Programoje trūksta balso programos. Ją galėjo pašalinti antivirusinė: leisk joje Loner-Strike aplanką, tada iš naujo įdiek Loner-Strike."
   },
   "webstatus": {
     "couldntSaveTheDiscordLink": "Nepavyko išsaugoti Discord nuorodos ({{reason}}).",
@@ -3552,7 +3751,11 @@
     "useHttps": "Adresui {{host}} naudok https://.",
     "useHttpsSiteOwn": "Adresui {{host}} naudok https://. Tik svetainė tavo kompiuteryje (localhost) gali naudoti http://.",
     "waitForTheServersSetup": "Pirmiausia palauk, kol baigsis serverio sąranka.",
-    "websiteDownloadsDiscordServers": "„Svetainė, atsisiuntimai ir Discord“ skirta serveriams Linux mašinose."
+    "websiteDownloadsDiscordServers": "„Svetainė, atsisiuntimai ir Discord“ skirta serveriams Linux mašinose.",
+    "addressAlreadyUsed": "\"{{name}}\" jau naudoja {{host}}. Pasirink kitą adresą.",
+    "enterNameLikeStatus": "Įvesk pavadinimą, pavyzdžiui, status.example.com.",
+    "notADiscordWebhookLink": "Tai ne Discord webhooko nuoroda. Discord programoje atidaryk kanalo nustatymus („Redaguoti kanalą“), tada „Integracijos“ ir „Webhookai“. Sukurk naują webhooką ir spausk „Kopijuoti webhooko URL“.",
+    "notASiteAddress": "\"{{site}}\" nėra svetainės adresas. Įvesk, pavyzdžiui, https://example.com."
   },
   "welcome": {
     "enterWebAddressStarts": "Įvesk žiniatinklio adresą, prasidedantį https://.",
@@ -3561,5 +3764,36 @@
     "thatWebAddressDoesntLook": "Šis žiniatinklio adresas atrodo netinkamas.",
     "unknownStyle": "Nežinomas stilius.",
     "writePageFirstPick": "Pirmiausia parašyk puslapį arba pasirink integruotą."
+  },
+  "modetables": {
+    "isntLootTable": "Tai ne grobio lentelė.",
+    "isntMode": "Tai ne režimas.",
+    "lootTableNeedsItems": "Grobio lentelėje turi būti nuo 1 iki 64 daiktų.",
+    "modeHasNoLoot": "Šis režimas neturi grobio lentelių.",
+    "tableIsntOneModes": "Ši lentelė nepriklauso šiam režimui."
+  },
+  "share": {
+    "card": {
+      "cardCouldntDrawn": "Nepavyko nupiešti kortelės ({{reason}}).",
+      "cardCouldntSavedPicture": "Nepavyko išsaugoti kortelės kaip paveikslėlio ({{reason}}).",
+      "cardsSizeOutRange": "Kortelės dydis už leistinų ribų.",
+      "isntPicture": "Tai ne paveikslėlis.",
+      "pictureTooBig": "Šis paveikslėlis per didelis.",
+      "picturesCardArePng": "Kortelės paveikslėliai turi būti PNG arba JPEG.",
+      "picturesNameLettersDigits": "Paveikslėlio pavadinime gali būti tik raidės, skaitmenys ir _.",
+      "picturesSizeOutRange": "Šio paveikslėlio dydis už leistinų ribų.",
+      "theresNoCardCalled": "Kortelės \"{{name}}\" nėra.",
+      "thosePicturesAreToo": "Šie paveikslėliai kartu per dideli."
+    },
+    "native": {
+      "couldntCopyPictureSave": "Nepavyko nukopijuoti paveikslėlio ({{reason}}). Verčiau jį išsaugok.",
+      "couldntHandPictureWindows": "Nepavyko perduoti paveikslėlio sistemai Windows ({{reason}}).",
+      "couldntReachClipboardSave": "Nepavyko pasiekti iškarpinės ({{reason}}). Verčiau išsaugok paveikslėlį.",
+      "lonerStrikeWindowIsnt": "Loner-Strike langas neatidarytas.",
+      "shareSheetDidntOpen": "Bendrinimo meniu neatsidarė.",
+      "shareWindowDidntOpen": "Langas „Dalintis“ neatsidarė ({{reason}}).",
+      "shareWindowDidntOpenPlain": "Langas „Dalintis“ neatsidarė.",
+      "systemHasNoShare": "Ši sistema neturi bendrinimo meniu. Verčiau išsaugok arba nukopijuok paveikslėlį."
+    }
   }
 }

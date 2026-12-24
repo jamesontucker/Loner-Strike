@@ -216,7 +216,9 @@
     "linuxPackUnpack": "Het stempakket kon niet uitgepakt worden.",
     "linuxServiceStays": "De service ervan kon niet verwijderd worden.",
     "linuxSetUpFailed": "Kon de botstemmen niet instellen op de server ({{reason}}). Probeer het opnieuw.",
-    "modelStillStopping": "De download van het stemmodel is nog aan het stoppen. Probeer het over een minuut opnieuw."
+    "modelStillStopping": "De download van het stemmodel is nog aan het stoppen. Probeer het over een minuut opnieuw.",
+    "copyLonerStrikeDoesnt": "Deze kopie van Loner-Strike mist het programma voor livezinnen op Linux-servers. Als je de app opnieuw installeert, zou het moeten werken.",
+    "couldntDeleteVoiceModel": "Kon het stemmodel niet verwijderen ({{reason}})."
   },
   "browser": {
     "couldntReachLonerStrike": "Kon de serverlijst van Loner-Strike niet bereiken.",
@@ -483,7 +485,11 @@
     "vacationAhead": "Een vakantie kondig je minstens twee dagen van tevoren aan.",
     "vacationLonger": "Dat is meer dan de {{max}} vakantiedagen per seizoen (nog {{left}} over).",
     "wantsAwp": "{{name}} komt alleen als AWPer, en die heb je al.",
-    "whoSitsOut": "Kies wie deze avond niet meespeelt."
+    "whoSitsOut": "Kies wie deze avond niet meespeelt.",
+    "statsExport": {
+      "couldntFindFreeFolder": "Kon daar geen vrije mapnaam vinden.",
+      "couldntSaveAboutFile": "Kon het infobestand niet opslaan: {{reason}}"
+    }
   },
   "chatwords": {
     "couldntSave": "Kon de chatcommando's niet opslaan ({{reason}}).",
@@ -697,7 +703,9 @@
     "serverIsntMore": "Die server bestaat niet meer.",
     "thatDidntFinish": "Dat is niet afgerond.",
     "theCheckDidntFinish": "De controle is niet afgerond.",
-    "thisServerRunsAHam": "Deze server draait een Ham Sandwich-module die niet de gerepareerde versie van Loner-Strike is. De officiële module gebruikt vrijgegeven geheugen bij de mapwissel, en daar crashen servers op."
+    "thisServerRunsAHam": "Deze server draait een Ham Sandwich-module die niet de gerepareerde versie van Loner-Strike is. De officiële module gebruikt vrijgegeven geheugen bij de mapwissel, en daar crashen servers op.",
+    "linkDiscordStatusChannelFirst": "Koppel eerst het Discord-statuskanaal van de server (“Website, downloads & Discord”) en zet dit daarna aan.",
+    "pasteDiscordWebhookFirst": "Plak eerst de webhooklink van het Discord-kanaal en zet dit daarna aan."
   },
   "creatures": {
     "check": {
@@ -1261,7 +1269,8 @@
     "stoppedBotsLearnedMaps_other": "Gestopt. Bots hebben {{learned}} van {{count}} maps geleerd.",
     "theHiddenServerDidntStart": "De verborgen server is niet gestart ({{reason}}).",
     "theHiddenServersStartFile": "Het startbestand van de verborgen server kon niet geschreven worden ({{reason}}).",
-    "valvesServerForCameWithout": "De server van Valve voor {{game}} kwam zonder bots, en je spel heeft er geen om uit te lenen. Open “Mods”, klik op “Repareren” en probeer het opnieuw."
+    "valvesServerForCameWithout": "De server van Valve voor {{game}} kwam zonder bots, en je spel heeft er geen om uit te lenen. Open “Mods”, klik op “Repareren” en probeer het opnieuw.",
+    "lonerStrikeIsntSet": "Loner-Strike is niet ingesteld in dit spel"
   },
   "notify": {
     "badKind": "Dat is geen van de meldingen van Career.",
@@ -1516,7 +1525,9 @@
     "serverIsntSetUp": "Die server is niet ingesteld.",
     "serversConsolePasswordIsnt": "Het consolewachtwoord van de server is er nog niet. Start de server één keer.",
     "sharedControlServerMade": "Gedeeld beheer op de server maakte een uitnodiging die niet werkt. Probeer het opnieuw.",
-    "startServerFirstList": "Start eerst de server: de lijstservice controleert of hij van jou is door hem iets te vragen."
+    "startServerFirstList": "Start eerst de server: de lijstservice controleert of hij van jou is door hem iets te vragen.",
+    "claimEnded": "De claim op deze server is afgelopen (hij is vrijgegeven, of opnieuw geclaimd). Claim hem opnieuw om communityrollen te gebruiken.",
+    "listServiceSaidNo": "De lijstservice weigerde (status {{status}})."
   },
   "safety": {
     "couldntKeepCopy": "Kon geen kopie bewaren ({{reason}}).",
@@ -1738,7 +1749,8 @@
     "verifyPutsBack_one": "“Integriteit van gamebestanden controleren” van Steam zet {{count}} eigen bestand van {{game}} terug.",
     "verifyPutsBack_other": "“Integriteit van gamebestanden controleren” van Steam zet {{count}} eigen bestanden van {{game}} terug.",
     "botFilesBack": "{{game}} heeft weer de botbestanden van Loner-Strike. Van de andere is een back-up: als je Loner-Strike verwijdert komen ze terug.",
-    "botFilesNotSetUp": "Loner-Strike is nog niet ingesteld in dit spel."
+    "botFilesNotSetUp": "Loner-Strike is nog niet ingesteld in dit spel.",
+    "couldntReadLonerStrikes": "Kon de plugin-includes van Loner-Strike niet lezen ({{reason}})."
   },
   "setupApi": {
     "couldntLookForTheGame": "Kon niet naar het spel zoeken.",
@@ -1755,7 +1767,20 @@
   },
   "sharing": {
     "setUpPlayitGg": "Stel eerst playit.gg in.",
-    "theSetupLinkExpiredStart": "De setuplink is verlopen. Begin opnieuw."
+    "theSetupLinkExpiredStart": "De setuplink is verlopen. Begin opnieuw.",
+    "couldntReachPlayit": "Kon playit.gg niet bereiken. Controleer je internetverbinding.",
+    "playitAgentNotFound": "playit.gg kent deze computer niet meer. Ontkoppel en stel het opnieuw in.",
+    "playitAgentTooOld": "playit.gg zegt dat deze kopie van playit te oud is. Update Loner-Strike om hem bij te werken.",
+    "playitCodeExpired": "De setuplink is verlopen. Begin opnieuw.",
+    "playitComputerOff": "Deze computer staat uit op playit.gg. Zet hem daar weer aan.",
+    "playitPickingAddress": "playit.gg is nog een adres aan het kiezen. Dat kan een minuutje duren.",
+    "playitSaid": "playit.gg zei: {{reason}}",
+    "playitSaysRestart": "playit.gg zegt: {{reason}}. Stop met delen en begin opnieuw.",
+    "playitTooManyComputers": "Aan je playit.gg-account zijn te veel computers gekoppeld. Verwijder een oude op playit.gg.",
+    "playitTunnelOff": "Delen voor dit spel staat uit op playit.gg. Zet het daar weer aan.",
+    "playitUserRejected": "De setup is geannuleerd op playit.gg.",
+    "playitVerifyEmail": "Bevestig je e-mailadres op playit.gg (kijk in je inbox) en klik daarna opnieuw op “Beginnen met delen”.",
+    "playitWantsPremium": "playit.gg wil hiervoor een betaald Premium-account. Gebruik in plaats daarvan Direct of een virtueel LAN."
   },
   "smartchat": {
     "anotherDownloadIsStillGoing": "Er loopt nog een andere download. Probeer het opnieuw als die klaar is.",
@@ -1801,7 +1826,8 @@
     },
     "smarterChatDoesntRun": "AI-gesprekken draaien nog niet op dit soort computer.",
     "tooSlowSoAWritten": "Te traag, dus er zou een vaste zin gebruikt worden.",
-    "typeSomethingFirst": "Typ eerst iets."
+    "typeSomethingFirst": "Typ eerst iets.",
+    "notInTheLinuxAppYet": "AI-gesprekken zitten nog niet in de Linux-app: het programma dat het model draait, heeft hier nog geen Linux-versie."
   },
   "sounds": {
     "alreadyTrackName": "Daar staat al een nummer met die naam.",
@@ -2386,7 +2412,9 @@
       "noRoom": "Er is geen ruimte voor de beelden van de clip op de schijf van het spel (even ongeveer {{gb}} GB vrij nodig).",
       "nothingRecorded": "Het spel sloot zonder de clip op te nemen. Bekijk de demo één keer om te checken of hij afspeelt en probeer het dan opnieuw.",
       "oneAtATime": "Er wordt al een clip gemaakt. Wacht erop, of stop hem.",
-      "tookTooLong": "Het spel deed te lang over het afspelen van de demo en is gesloten."
+      "tookTooLong": "Het spel deed te lang over het afspelen van de demo en is gesloten.",
+      "demoDamagedClipCant": "Deze demo is beschadigd, dus er kan geen clip van gemaakt worden.",
+      "lonerStrikeHitInternal": "Loner-Strike liep tegen een interne fout aan bij het maken van de clip."
     },
     "community": {
       "atMostScreenshots": "Maximaal {{max}} screenshots.",
@@ -2450,7 +2478,17 @@
       "theGraphHasProblemsFix": "De graph heeft problemen. Los ze eerst op in de Spelmodusstudio.",
       "thePackageHasTheSame": "Het pakket bevat hetzelfde bestand meer dan eens ({{clashed}}). Vraag de maker om het opnieuw in te pakken.",
       "thePackageWouldBeOver": "Het pakket zou groter worden dan 1 GB.",
-      "thisMapWasSharedWithout": "Deze map is gedeeld zonder bewerkbare bron, dus hij kan niet geremixt worden."
+      "thisMapWasSharedWithout": "Deze map is gedeeld zonder bewerkbare bron, dus hij kan niet geremixt worden.",
+      "couldntGetClassAsks": "Kon de klasse {{name}} niet ophalen uit Community. Hij vraagt eerst iets: {{question}} Open {{item}} in Community om hem te installeren.",
+      "couldntGetClassCommunity": "Kon de klasse {{name}} niet ophalen uit Community ({{reason}}).",
+      "couldntGetClassPlain": "Kon de klasse {{name}} niet ophalen uit Community.",
+      "couldntGetCreatureAsks": "Kon het wezen {{name}} niet ophalen uit Community. Het vraagt eerst iets: {{question}} Open {{item}} in Community om het te installeren.",
+      "couldntGetCreatureCommunity": "Kon het wezen {{name}} niet ophalen uit Community ({{reason}}).",
+      "couldntGetCreaturePlain": "Kon het wezen {{name}} niet ophalen uit Community.",
+      "couldntGetWeaponAsks": "Kon het wapen {{name}} niet ophalen uit Community. Het vraagt eerst iets: {{question}} Open {{item}} in Community om het te installeren.",
+      "couldntGetWeaponCommunity": "Kon het wapen {{name}} niet ophalen uit Community ({{reason}}).",
+      "couldntGetWeaponPlain": "Kon het wapen {{name}} niet ophalen uit Community.",
+      "customWeaponsNeedEach": "De eigen wapens ervan zijn in een kring van elkaar afhankelijk, dus ze zijn niet geïnstalleerd."
     },
     "communitylib": {
       "couldntCopyToTheServer": "Kon {{name}} niet naar de server kopiëren ({{reason}}).",
@@ -2484,7 +2522,11 @@
       "theresNoEarlierVersion": "Er is geen vorige versie bewaard.",
       "theresNoGameModeStudio": "Er zit geen graph uit de Spelmodusstudio in.",
       "theresNoNewerVersion": "Er staat geen nieuwere versie vermeld.",
-      "thisServerHasNoGame": "Deze server heeft nog geen spelmodusmenu. Stel dat eerst in (“Mods”)."
+      "thisServerHasNoGame": "Deze server heeft nog geen spelmodusmenu. Stel dat eerst in (“Mods”).",
+      "newVersionDropsUsedMany": "De nieuwe versie heeft {{names}} niet meer, terwijl {{users}} die nog gebruiken; je houdt de versie die je al had.",
+      "newVersionDropsUsedOne": "De nieuwe versie heeft {{names}} niet meer, terwijl {{users}} die nog gebruikt; je houdt de versie die je al had.",
+      "notRemovedStillSpawnMany": "Niet verwijderd: {{names}} spawnen de wezens ervan nog. Verwijder of wijzig die eerst.",
+      "notRemovedStillSpawnsOne": "Niet verwijderd: {{names}} spawnt de wezens ervan nog. Verwijder of wijzig die eerst."
     },
     "compile": {
       "addCordonBoxFirst": "Voeg eerst een cordon box toe.",
@@ -2987,7 +3029,10 @@
       "theMapCouldntBeCopied": "De map kon niet gekopieerd worden ({{reason}}).",
       "theresNoSimulationRunning": "Er loopt geen simulatie.",
       "yourNightBusyGame": "Counter-Strike is open. Sluit het en druk dan op “Bots laten spelen”.",
-      "yourNightBusyServer": "Je server “{{name}}” draait. Stop hem en druk dan op “Bots laten spelen”."
+      "yourNightBusyServer": "Je server “{{name}}” draait. Stop hem en druk dan op “Bots laten spelen”.",
+      "mapHasNoPlan": "Deze map heeft geen {{side}}-plan met de naam \"{{name}}\". Sla het eerst op in “Tactieken”.",
+      "pickLeastOneStock": "Kies minstens één standaardwapen om het tegen te testen.",
+      "pickOneGamesCustom": "Kies een van de eigen wapens van dit spel om te testen."
     },
     "hints": {
       "couldntMakeTheMapsFolder": "Kon de mapsfolder niet aanmaken ({{reason}}).",
@@ -3068,7 +3113,16 @@
       "saved": "Opgeslagen als {{file}}.",
       "thatFileHasNoKinds": "In dat bestand staan geen soorten mensen (een sectie [archetypes]). Is het wel een people.ini?",
       "theresNoEarlierPeopleIni": "Er is geen eerdere people.ini bewaard.",
-      "thisServerIsOnAnother": "Deze server staat op een andere computer: bewerk de botmensen daar."
+      "thisServerIsOnAnother": "Deze server staat op een andere computer: bewerk de botmensen daar.",
+      "botsDontType": "Bots typen niet in \"{{lang}}\".",
+      "notSaved": "Niet opgeslagen: {{text}}",
+      "notSavedIsntHobby": "Niet opgeslagen: \"{{id}}\" is geen hobby-id.",
+      "notSavedWhatBots": "Niet opgeslagen: hoe bots {{name}} noemen in {{lang}} (\"{{word}}\"): {{text}}.",
+      "played": {
+        "theresRoomNamedBots": "Er is plek voor {{max}} bots met naam en dat is bereikt: haal er eerst een weg."
+      },
+      "thatsOverMbNot": "Dat is meer dan 1 MB: geen botprofiel.",
+      "theresRoomNamedBots": "Er is plek voor {{max}} bots met naam en dat is bereikt: haal er minder binnen, of haal er eerst een paar weg."
     },
     "playercfg": {
       "couldntKeepCopyOld": "Kon geen kopie van je oude {{file}} bewaren: {{reason}}",
@@ -3427,7 +3481,150 @@
         "cantRename": "Kon {{path}} geen eigen naam geven ({{reason}})."
       },
       "shownBytes": "Dat is te lang voor het spel. Er is ruimte voor {{max}} gewone letters (A tot Z), of ongeveer {{half}} met accenten of in het Cyrillisch of Grieks, of {{third}} in het Chinees, Japans of Koreaans.",
-      "shownUndrawn": "Het spel kan sommige van deze letters niet tekenen: spelers zien vakjes, of de letters in de verkeerde volgorde. Engelse letters, letters met accenten, Griekse, Cyrillische, Chinese, Japanse en Koreaanse letters werken."
+      "shownUndrawn": "Het spel kan sommige van deze letters niet tekenen: spelers zien vakjes, of de letters in de verkeerde volgorde. Engelse letters, letters met accenten, Griekse, Cyrillische, Chinese, Japanse en Koreaanse letters werken.",
+      "couldntRemove": "Kon {{path}} niet verwijderen: {{reason}}",
+      "fileTooBigSettings": "Dat bestand is te groot voor een instellingenbestand."
+    },
+    "botTest": {
+      "addSpawnPointsFirst": "Voeg eerst spawnpunten toe: bots moeten ergens kunnen beginnen (een Terroristen-spawn, info_player_deathmatch, en een CT-spawn, info_player_start).",
+      "botsArentTryingMap": "Er zijn nu geen bots de map aan het uitproberen.",
+      "compileDidntFinish": "Het compileren is niet afgerond.",
+      "compilerWasStartedSomething": "De compiler is door iets anders gestart.",
+      "couldntKeepResult": "Kon het resultaat niet bewaren ({{reason}}).",
+      "isntGameModesId": "Dat is geen id van een spelmodus (letters, cijfers, _ en -, maximaal 32).",
+      "lonerStrikeHitInternal": "Loner-Strike liep tegen een interne fout aan terwijl bots de map uitprobeerden. Probeer het opnieuw en kopieer de diagnose bij “Instellingen” als het blijft gebeuren.",
+      "mapCantKeepResult": "Die map kan geen resultaat bewaren.",
+      "mapSimulatorWasStarted": "De mapsimulator is door iets anders gestart.",
+      "setupStartedSomethingElse": "De setup startte iets anders terwijl de bots de map aan het leren waren.",
+      "simulationMadeNoReport": "De simulatie heeft geen rapport gemaakt.",
+      "simulationsReportCouldntRead": "Het rapport van de simulatie kon niet gelezen worden.",
+      "teachingBotsDidntStart": "Het leren van de bots is niet gestart.",
+      "tookTooLongWas": "Het duurde te lang, dus het is gestopt.",
+      "tryingMapBotsCompiles": "Om de map met bots uit te proberen, wordt hij eerst gecompileerd, en daarvoor is SDHLT nodig, een gratis GoldSrc-mapcompiler. Download die eerst in het paneel “Compileren”."
+    },
+    "botchat": {
+      "botsDontType": "Bots typen niet in \"{{lang}}\".",
+      "couldntPutBack": "Kon {{file}} niet terugzetten: {{reason}}",
+      "serverAnotherComputerEdit": "Deze server staat op een andere computer: bewerk de botchat daar.",
+      "theresNoEarlierCopy": "Er is geen eerdere kopie van je {{lang}}-regels bewaard."
+    },
+    "drillShare": {
+      "downloadHasNoDrill": "Er zit geen oefening in de download.",
+      "downloadsDrillDoesntCheck": "De oefening in de download klopt niet ({{reason}}), dus hij is niet toegevoegd.",
+      "downloadsFileIsntLoner": "Het bestand in de download is geen Loner-Strike-oefening, dus het is niet toegevoegd.",
+      "drillDownloadIsntOne": "De oefening in de download is niet die van de Community-pagina (een andere map of soort), dus hij is niet toegevoegd.",
+      "drillFileHasSomething": "Het oefeningsbestand bevat iets wat niet in een oefening hoort ({{part}}\"{{key}}\"), dus hij is niet toegevoegd.",
+      "drillFileTooBig": "Het oefeningsbestand is te groot voor een oefening, dus hij is niet toegevoegd.",
+      "drillHasMoreThan": "De oefening heeft meer dan {{max}} plekken, dus hij is niet toegevoegd.",
+      "drillTooBigShare": "De oefening is te groot om te delen.",
+      "drillsDownloadHasFile": "De download van de oefening bevat een bestand dat niet in een oefening hoort (\"{{name}}\"), dus hij is niet toegevoegd."
+    },
+    "modelists": {
+      "couldntRead": "Kon {{path}} niet lezen."
+    },
+    "playerSkins": {
+      "clanTagModelIsnt": "Die clantag of dat model is niet bruikbaar.",
+      "couldntFindPlaceModel": "Kon die plek niet vinden op het model.",
+      "couldntSaveSkin": "Kon de skin niet opslaan.",
+      "couldntWrite": "Kon {{path}} niet schrijven: {{reason}}",
+      "isntStockPlayerModel": "Dat is geen standaard spelersmodel.",
+      "isntWeaponPlayerModel": "Dat is geen wapen- of spelersmodel dat de Skinstudio kent.",
+      "logoDidntLandModel": "Het logo is niet op het model terechtgekomen.",
+      "logoEmpty": "Dat logo is leeg.",
+      "logoIsntReadablePng": "Dat logo is geen leesbare PNG.",
+      "noneThosePlacesModel": "Geen van die plekken zit op dat model.",
+      "playerModelIsntYour": "Dat spelersmodel zit niet in je spel.",
+      "skinIsntPlayerSkin": "Die skin is geen spelersskin.",
+      "skinsModelIsntYour": "Het model van die skin zit niet in je spel.",
+      "stickersDontGoHands": "Stickers kunnen niet op de handen.",
+      "vipsSkinCantWorn": "De skin van de VIP kan niet door een team gedragen worden.",
+      "weaponIsntYourGame": "Dat wapen zit niet in je spel."
+    },
+    "skinParts": {
+      "amount": "De sterkte is 0 tot 100.",
+      "hueTurnDegrees": "De kleurtoonverschuiving is -360 tot 360 graden.",
+      "isntColorRrggbb": "Dat is geen kleur (#rrggbb).",
+      "isntSomethingSkinStudio": "Dat is niet iets waar de Skinstudio een skin voor kan maken.",
+      "isntYourGame": "Dat zit niet in je spel.",
+      "nameNewSkin": "Geef de nieuwe skin een naam.",
+      "recolorModeTintHue": "De kleurmodus is tint, hue of color.",
+      "sayColorRrggbb": "Geef de kleur op (#rrggbb).",
+      "sayHowFarTurn": "Geef op hoe ver de kleurtoon moet draaien (-180 tot 180 graden).",
+      "sayWeaponAkDeagle": "Geef het wapen op (ak47, deagle, player:gign, hands...) of de id van de skin.",
+      "sayWhichPartId": "Geef op welk onderdeel (de id of naam: grip, barrel, slide...).",
+      "skinDamaged": "Die skin is beschadigd.",
+      "skinNot": "Die skin is voor {{skin}}, niet voor {{weapon}}."
+    },
+    "skinTrim": {
+      "couldntSaveSkin": "Kon de skin niet opslaan.",
+      "isntColor": "Dat is geen kleur.",
+      "noneWeaponsModelsYour": "Geen van de modellen van dat wapen in je spel heeft de rand die Loner-Strike kent.",
+      "weaponHasNoTrim": "Dat wapen heeft geen rand om opnieuw te kleuren.",
+      "weaponIsntYourGame": "Dat wapen zit niet in je spel."
+    },
+    "skins": {
+      "addYourGamebananaProfile": "Voeg de link naar je GameBanana-profiel toe: Community toont wat je deelt onder je GameBanana-account.",
+      "changedDidntReadBack": "Het gewijzigde {{path}} kon niet teruggelezen worden: {{reason}}",
+      "couldntFindPlaceModel": "Kon die plek niet vinden op dit model.",
+      "couldntSaveSkin": "Kon de skin niet opslaan: {{reason}}",
+      "downloadHasNoSkin": "Er zit geen skin in de download.",
+      "giveYourSkinName": "Geef je skin een naam.",
+      "handsGoServerInside": "Handen gaan naar een server in het viewmodel van elk wapen: stuur een wapenskin.",
+      "handsSkinCanOnly": "Een handenskin kan alleen handtextures veranderen.",
+      "isntLonerStrikeSkin": "Dat is geen Loner-Strike-skinbestand (of het komt uit een nieuwere versie).",
+      "isntSavedSkin": "Dat is geen opgeslagen skin.",
+      "isntWeaponModel": "Dat is geen wapenmodel.",
+      "lonerStrikeHitInternal": "Loner-Strike liep tegen een interne fout aan in “Wapenskins”. Probeer het opnieuw.",
+      "modelCanHaveMost": "Een model kan maximaal {{max}} stickers hebben.",
+      "modelIsntGameFolder": "Dat model staat niet in de spelfolder.",
+      "modelKeepsTexturesAnother": "Dat model bewaart zijn textures in een ander bestand.",
+      "nobodyPlaysServerCondition": "Niemand speelt als {{name}} op die server: het is een Condition Zero-klasse, en de server draait Counter-Strike 1.6.",
+      "noneYourGamesView": "Geen van de viewmodels in je spel heeft die handtextures.",
+      "nothingSkinFitsYour": "Niets van die skin past op de modellen in je spel. {{details}}",
+      "pictureEmpty": "Die afbeelding is leeg.",
+      "pictureIsntReadable": "Die afbeelding is niet leesbaar.",
+      "pictureIsntReadablePng": "Die afbeelding is geen leesbare PNG (maximaal 1024×1024).",
+      "pictureIsntReadablePngPlain": "Die afbeelding is geen leesbare PNG.",
+      "pictureTexture": "De afbeelding is {{width}}×{{height}}, de texture {{w}}×{{h}}.",
+      "pictureTooBig": "Die afbeelding is te groot.",
+      "skinDoesntChangeAny": "Die skin verandert geen enkele texture.",
+      "skinDownloadAnotherWeapon": "De skin in de download is voor een ander wapen dan de Community-pagina zegt, dus hij is niet toegevoegd.",
+      "skinFileDamaged": "Dat skinbestand is beschadigd.",
+      "skinHasModelUnknown": "Die skin heeft een model op een onbekende plek.",
+      "skinHasNoModels": "Die skin heeft geen modellen.",
+      "skinHasTextureImpossible": "Die skin heeft een texture met een onmogelijk formaat.",
+      "skinHasTextureWithout": "Die skin heeft een texture zonder afbeelding.",
+      "skinHasTooMany": "Die skin heeft te veel textures.",
+      "skinIsnt": "Die skin staat niet aan.",
+      "skinNamesFileIsnt": "Die skin noemt een bestand dat geen wapenmodel is.",
+      "skinTooBigShare": "De skin is te groot om te delen.",
+      "skinWeaponLonerStrike": "Die skin is voor een wapen dat Loner-Strike niet kent.",
+      "skinsDownloadHasFile": "De download van de skin bevat een bestand dat niet in een skin hoort (\"{{name}}\"), dus hij is niet toegevoegd.",
+      "skinsWeaponIsntYour": "Het wapen van die skin zit niet in je spel (een wapen uit de Wapenstudio dat verwijderd is?).",
+      "stickersLandMoreTexture": "De stickers komen op meer texture terecht dan de Skinstudio in één keer verwerkt (de textures van dit model zijn ongewoon groot).",
+      "vipsModelCantGo": "Het model van de VIP kan niet in zijn eentje naar een server.",
+      "weaponStudioWeaponsSkin": "De skin van een Wapenstudio-wapen gaat samen met het wapen naar een server (“Mijn wapens sturen naar…” in de Wapenstudio)."
+    },
+    "standalone": {
+      "couldntCopyAmxx": "Kon {{plugin}}.amxx niet kopiëren ({{reason}}).",
+      "couldntMakeExportsFolder": "Kon de exportfolder niet aanmaken ({{reason}}).",
+      "couldntMakeExportsWork": "Kon de werkfolder van de export niet aanmaken ({{reason}}).",
+      "couldntSaveExport": "Kon de export niet opslaan ({{reason}})."
+    },
+    "weaponSend": {
+      "cantNamedWeaponsIni": "Dat kan niet als naam in weapons.ini.",
+      "couldntSaveWeaponsIni": "Kon weapons.ini niet opslaan ({{reason}})."
+    },
+    "weaponShare": {
+      "addYourGamebananaProfile": "Voeg de link naar je GameBanana-profiel toe: gedeelde wapens krijgen de naam van je GameBanana-account.",
+      "downloadHasNoWeapon": "Er zit geen wapen in deze download (weapons/weapons.ini).",
+      "packageCantNamedWeapons": "Dat pakket kan niet als naam in weapons.ini.",
+      "theresNoWeaponCalled": "Er is geen wapen met de naam {{name}} bij je wapens. Sla het eerst op in de Wapenstudio.",
+      "usesMoreThanYour": "Het gebruikt meer dan {{max}} van je eigen wapens: deel er minder tegelijk.",
+      "weaponNeedsMoreThan": "Dat wapen heeft meer dan 8 andere nodig: deel er minder tegelijk.",
+      "weaponsArentNamedWho": "De wapens hebben niet de naam van wie ze gedeeld heeft: het is niet geïnstalleerd.",
+      "weaponsDownloadCantRead": "De wapens in deze download kunnen niet gelezen worden (weapons/weapons.ini).",
+      "weaponsFilesAreToo": "De bestanden van het wapen zijn te groot om te delen (maximaal 64 MB)."
     }
   },
   "tray": {
@@ -3458,7 +3655,9 @@
     "turnOffFailed": "Kon spraak niet uitzetten op de server ({{reason}}). Probeer het opnieuw; blijft het mislukken, kijk dan in het paneel “Beveiliging en status” van de server.",
     "unknownLanguage": "Spraakopdrachten kennen die taal niet.",
     "voiceDidntStartTryTurning": "Spraak is niet gestart ({{reason}}). Zet het uit en weer aan, of klik op “Verwijderen” en installeer het opnieuw.",
-    "voiceOnALinuxServer": "Spraak op een Linux-server stel je in op de pagina van die server."
+    "voiceOnALinuxServer": "Spraak op een Linux-server stel je in op de pagina van die server.",
+    "processorTooOldForVoice": "De processor van deze computer is te oud voor spraakcommando's: die hebben AVX2 nodig, en dat hebben Intel-processors sinds 2013 en AMD sinds 2015.",
+    "voiceProgramMissingApp": "Het spraakprogramma ontbreekt in de app. Misschien heeft een antivirusprogramma het verwijderd: sta de map van Loner-Strike daarin toe en installeer Loner-Strike daarna opnieuw."
   },
   "webstatus": {
     "couldntSaveTheDiscordLink": "Kon de Discord-koppeling niet opslaan ({{reason}}).",
@@ -3481,7 +3680,11 @@
     "useHttps": "Gebruik https:// voor {{host}}.",
     "useHttpsSiteOwn": "Gebruik https:// voor {{host}}. Alleen een site op je eigen computer (localhost) mag http:// gebruiken.",
     "waitForTheServersSetup": "Wacht eerst tot de setup van de server klaar is.",
-    "websiteDownloadsDiscordServers": "“Website, downloads & Discord” is voor servers op een Linux-machine."
+    "websiteDownloadsDiscordServers": "“Website, downloads & Discord” is voor servers op een Linux-machine.",
+    "addressAlreadyUsed": "\"{{name}}\" gebruikt {{host}} al. Kies een ander adres.",
+    "enterNameLikeStatus": "Vul een naam in zoals status.example.com.",
+    "notADiscordWebhookLink": "Dat is geen Discord-webhooklink. Open in Discord de instellingen van het kanaal (Kanaal bewerken), daarna Integraties en daarna Webhooks. Maak een nieuwe webhook en klik op Webhook-URL kopiëren.",
+    "notASiteAddress": "\"{{site}}\" is geen siteadres. Vul er een in zoals https://example.com."
   },
   "welcome": {
     "enterWebAddressStarts": "Vul een webadres in dat met https:// begint.",
@@ -3490,5 +3693,36 @@
     "thatWebAddressDoesntLook": "Dat webadres lijkt niet te kloppen.",
     "unknownStyle": "Onbekende stijl.",
     "writePageFirstPick": "Schrijf eerst de pagina, of kies de ingebouwde."
+  },
+  "modetables": {
+    "isntLootTable": "Dat is geen loottabel.",
+    "isntMode": "Dat is geen modus.",
+    "lootTableNeedsItems": "Een loottabel heeft 1 tot 64 items nodig.",
+    "modeHasNoLoot": "Die modus heeft geen loottabellen.",
+    "tableIsntOneModes": "Die tabel hoort niet bij deze modus."
+  },
+  "share": {
+    "card": {
+      "cardCouldntDrawn": "De kaart kon niet getekend worden ({{reason}}).",
+      "cardCouldntSavedPicture": "De kaart kon niet als afbeelding opgeslagen worden ({{reason}}).",
+      "cardsSizeOutRange": "Het formaat van de kaart valt buiten het bereik.",
+      "isntPicture": "Dat is geen afbeelding.",
+      "pictureTooBig": "Die afbeelding is te groot.",
+      "picturesCardArePng": "Afbeeldingen op een kaart zijn PNG of JPEG.",
+      "picturesNameLettersDigits": "De naam van een afbeelding bestaat alleen uit letters, cijfers en _.",
+      "picturesSizeOutRange": "Het formaat van die afbeelding valt buiten het bereik.",
+      "theresNoCardCalled": "Er is geen kaart met de naam \"{{name}}\".",
+      "thosePicturesAreToo": "Die afbeeldingen zijn samen te groot."
+    },
+    "native": {
+      "couldntCopyPictureSave": "Kon de afbeelding niet kopiëren ({{reason}}). Sla hem in plaats daarvan op.",
+      "couldntHandPictureWindows": "Kon de afbeelding niet aan Windows doorgeven ({{reason}}).",
+      "couldntReachClipboardSave": "Kon het klembord niet bereiken ({{reason}}). Sla de afbeelding in plaats daarvan op.",
+      "lonerStrikeWindowIsnt": "Het Loner-Strike-venster is niet open.",
+      "shareSheetDidntOpen": "Het deelmenu ging niet open.",
+      "shareWindowDidntOpen": "Het venster Delen ging niet open ({{reason}}).",
+      "shareWindowDidntOpenPlain": "Het venster Delen ging niet open.",
+      "systemHasNoShare": "Dit systeem heeft geen deelmenu. Sla de afbeelding op of kopieer hem."
+    }
   }
 }

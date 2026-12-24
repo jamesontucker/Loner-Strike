@@ -216,7 +216,9 @@
     "linuxPackUnpack": "Дуу хоолойн багцыг задалж чадсангүй.",
     "linuxServiceStays": "Түүний сервисийг устгаж чадсангүй.",
     "linuxSetUpFailed": "Ботын дуу хоолойг серверт тохируулж чадсангүй ({{reason}}). Дахин оролд.",
-    "modelStillStopping": "Дуу хоолойн моделийн татлага зогссоор байна. Нэг минутын дараа дахин оролд."
+    "modelStillStopping": "Дуу хоолойн моделийн татлага зогссоор байна. Нэг минутын дараа дахин оролд.",
+    "copyLonerStrikeDoesnt": "Loner-Strike-ийн энэ хуулбарт Linux серверт зориулсан шууд мөрүүдийн програм алга. Аппыг дахин суулгавал засагдах ёстой.",
+    "couldntDeleteVoiceModel": "Дуу хоолойн моделийг устгаж чадсангүй ({{reason}})."
   },
   "browser": {
     "couldntReachLonerStrike": "Loner-Strike-ийн серверийн жагсаалттай холбогдож чадсангүй.",
@@ -483,7 +485,11 @@
     "vacationAhead": "Чөлөөг дор хаяж хоёр өдрийн өмнө зарлана.",
     "vacationLonger": "Энэ нь улиралд олгох чөлөөний {{max}} өдрөөс их байна (үлдсэн: {{left}}).",
     "wantsAwp": "{{name}} зөвхөн AWPer-аар нэгдэнэ, харин чамд нэг AWPer аль хэдийн бий.",
-    "whoSitsOut": "Энэ оройг хэн суугаад өнгөрөөхийг сонго."
+    "whoSitsOut": "Энэ оройг хэн суугаад өнгөрөөхийг сонго.",
+    "statsExport": {
+      "couldntFindFreeFolder": "Тэнд сул хавтасны нэр олж чадсангүй.",
+      "couldntSaveAboutFile": "Мэдээллийн файлыг хадгалж чадсангүй: {{reason}}"
+    }
   },
   "chatwords": {
     "couldntSave": "Чатын командуудыг хадгалж чадсангүй ({{reason}}).",
@@ -697,7 +703,9 @@
     "serverIsntMore": "Тэр сервер байхгүй болсон.",
     "thatDidntFinish": "Энэ дууссангүй.",
     "theCheckDidntFinish": "Шалгалт дууссангүй.",
-    "thisServerRunsAHam": "Энэ сервер Loner-Strike-ийн зассан хувилбар биш Ham Sandwich модуль ажиллуулж байна. Албан ёсны модуль мап солигдоход чөлөөлөгдсөн санах ой ашигладаг тул серверүүд үүнээс болж унадаг."
+    "thisServerRunsAHam": "Энэ сервер Loner-Strike-ийн зассан хувилбар биш Ham Sandwich модуль ажиллуулж байна. Албан ёсны модуль мап солигдоход чөлөөлөгдсөн санах ой ашигладаг тул серверүүд үүнээс болж унадаг.",
+    "linkDiscordStatusChannelFirst": "Эхлээд серверийн Discord төлөвийн сувгийг холбо («Вэбсайт, татлага ба Discord»), дараа нь үүнийг асаа.",
+    "pasteDiscordWebhookFirst": "Эхлээд Discord сувгийн webhook холбоосыг буулга, дараа нь үүнийг асаа."
   },
   "creatures": {
     "check": {
@@ -1261,7 +1269,8 @@
     "stoppedBotsLearnedMaps_other": "Зогслоо. Ботууд {{count}} мапаас {{learned}} мап сурсан.",
     "theHiddenServerDidntStart": "Нууц сервер асаагүй ({{reason}}).",
     "theHiddenServersStartFile": "Нууц серверийн эхлүүлэх файлыг бичиж чадсангүй ({{reason}}).",
-    "valvesServerForCameWithout": "Valve-ийн {{game}} сервер ботгүй ирсэн бөгөөд чиний тоглоомд зээлүүлэх бот алга. «Модууд» хуудсыг нээж «Засах» дараад дахин оролд."
+    "valvesServerForCameWithout": "Valve-ийн {{game}} сервер ботгүй ирсэн бөгөөд чиний тоглоомд зээлүүлэх бот алга. «Модууд» хуудсыг нээж «Засах» дараад дахин оролд.",
+    "lonerStrikeIsntSet": "Энэ тоглоомд Loner-Strike тохируулагдаагүй байна"
   },
   "notify": {
     "badKind": "Энэ Career горимын мэдэгдлүүдийн нэг биш.",
@@ -1516,7 +1525,9 @@
     "serverIsntSetUp": "Тэр сервер тохируулагдаагүй байна.",
     "serversConsolePasswordIsnt": "Серверийн консолын нууц үг хараахан алга. Серверийг нэг удаа эхлүүл.",
     "sharedControlServerMade": "Сервер дээрх хамтын удирдлага ажиллахгүй урилга үүсгэлээ. Дахин оролд.",
-    "startServerFirstList": "Эхлээд серверийг эхлүүл: жагсаалтын үйлчилгээ түүнээс асууж чинийх эсэхийг шалгадаг."
+    "startServerFirstList": "Эхлээд серверийг эхлүүл: жагсаалтын үйлчилгээ түүнээс асууж чинийх эсэхийг шалгадаг.",
+    "claimEnded": "Энэ серверийн бүртгэл дууссан (бүртгэлээс гаргасан эсвэл дахин бүртгүүлсэн). Нийгэмлэгийн үүргүүдийг ашиглахын тулд дахин бүртгүүл.",
+    "listServiceSaidNo": "Жагсаалтын үйлчилгээ татгалзлаа (төлөв {{status}})."
   },
   "safety": {
     "couldntKeepCopy": "Хуулбар хадгалж чадсангүй ({{reason}}).",
@@ -1738,7 +1749,8 @@
     "verifyPutsBack_one": "Steam-ийн «Verify integrity of game files» нь {{game}} тоглоомын өөрийн {{count}} файлыг буцааж тавина.",
     "verifyPutsBack_other": "Steam-ийн «Verify integrity of game files» нь {{game}} тоглоомын өөрийн {{count}} файлыг буцааж тавина.",
     "botFilesBack": "{{game}} дахин Loner-Strike-ийн ботын файлуудтай боллоо. Бусад нь нөөцлөгдсөн: Loner-Strike-ийг хасвал тэд буцаж ирнэ.",
-    "botFilesNotSetUp": "Loner-Strike энэ тоглоомд хараахан тохируулагдаагүй байна."
+    "botFilesNotSetUp": "Loner-Strike энэ тоглоомд хараахан тохируулагдаагүй байна.",
+    "couldntReadLonerStrikes": "Loner-Strike-ийн плагины include файлуудыг уншиж чадсангүй ({{reason}})."
   },
   "setupApi": {
     "couldntLookForTheGame": "Тоглоом хайж чадсангүй.",
@@ -1755,7 +1767,20 @@
   },
   "sharing": {
     "setUpPlayitGg": "Эхлээд playit.gg тохируул.",
-    "theSetupLinkExpiredStart": "Тохируулгын холбоосны хугацаа дууссан. Дахин эхэл."
+    "theSetupLinkExpiredStart": "Тохируулгын холбоосны хугацаа дууссан. Дахин эхэл.",
+    "couldntReachPlayit": "playit.gg-тэй холбогдож чадсангүй. Интернэт холболтоо шалга.",
+    "playitAgentNotFound": "playit.gg энэ компьютерийг таньхаа больсон. Салгаад дахин тохируул.",
+    "playitAgentTooOld": "playit.gg энэ playit хувилбарыг хэт хуучин гэж байна. Түүнийг шинэчлэхийн тулд Loner-Strike-ийг шинэчил.",
+    "playitCodeExpired": "Тохируулгын холбоосын хугацаа дууссан. Дахин эхэл.",
+    "playitComputerOff": "Энэ компьютер playit.gg дээр унтраалттай байна. Тэндээ буцааж асаа.",
+    "playitPickingAddress": "playit.gg хаяг сонгосоор байна. Нэг минут орчим болж магадгүй.",
+    "playitSaid": "playit.gg-ийн хариу: {{reason}}",
+    "playitSaysRestart": "playit.gg-ийн хариу: {{reason}}. Хуваалцахаа зогсоогоод дахин эхлүүл.",
+    "playitTooManyComputers": "Чиний playit.gg бүртгэлд хэт олон компьютер холбогдсон байна. playit.gg дээр хуучин нэгийг нь хас.",
+    "playitTunnelOff": "Энэ тоглоомын хуваалцалт playit.gg дээр унтраалттай байна. Тэндээ буцааж асаа.",
+    "playitUserRejected": "Тохируулгыг playit.gg дээр цуцалсан.",
+    "playitVerifyEmail": "playit.gg дээр имэйлээ баталгаажуул (шуудангаа шалга), дараа нь «Хуваалцаж эхлэх» товчийг дахин дар.",
+    "playitWantsPremium": "playit.gg үүнд төлбөртэй Premium бүртгэл шаардаж байна. Оронд нь «Шууд» эсвэл виртуал LAN ашигла."
   },
   "smartchat": {
     "anotherDownloadIsStillGoing": "Өөр татлага үргэлжилсээр байна. Дууссаны дараа дахин оролд.",
@@ -1801,7 +1826,8 @@
     },
     "smarterChatDoesntRun": "AI яриа энэ төрлийн компьютер дээр хараахан ажиллахгүй.",
     "tooSlowSoAWritten": "Хэт удаан тул бичигдсэн мөр ашиглагдана.",
-    "typeSomethingFirst": "Эхлээд ямар нэг юм бич."
+    "typeSomethingFirst": "Эхлээд ямар нэг юм бич.",
+    "notInTheLinuxAppYet": "AI яриа Linux аппад хараахан алга: түүний моделийг ажиллуулдаг програм энд одоогоор Linux хувилбаргүй."
   },
   "sounds": {
     "alreadyTrackName": "Тэнд ийм нэртэй трек аль хэдийн байна.",
@@ -2386,7 +2412,9 @@
       "noRoom": "Тоглоомын диск дээр клипийн зургуудад зай байхгүй (хэсэг хугацаанд ойролцоогоор {{gb}} GB сул зай хэрэгтэй).",
       "nothingRecorded": "Тоглоом клипийг бичихгүйгээр хаагдсан. Демо тоглож байгааг шалгахын тулд нэг удаа үз, дараа нь дахин оролд.",
       "oneAtATime": "Клип аль хэдийн хийгдэж байна. Хүлээ, эсвэл зогсоо.",
-      "tookTooLong": "Тоглоом демог тоглуулахад хэт удсан тул хаагдсан."
+      "tookTooLong": "Тоглоом демог тоглуулахад хэт удсан тул хаагдсан.",
+      "demoDamagedClipCant": "Энэ демо гэмтсэн тул түүнээс клип хийж чадахгүй.",
+      "lonerStrikeHitInternal": "Клип хийх үед Loner-Strike дотоод алдаатай тулгарлаа."
     },
     "community": {
       "atMostScreenshots": "Дээд тал нь {{max}} скриншот.",
@@ -2450,7 +2478,17 @@
       "theGraphHasProblemsFix": "Графд асуудал байна. Эхлээд Горимын студид зас.",
       "thePackageHasTheSame": "Багцад ижил файл нэгээс олон удаа байна ({{clashed}}). Бүтээгчээс нь дахин багцлахыг хүс.",
       "thePackageWouldBeOver": "Багц 1 ГБ-аас хэтэрнэ.",
-      "thisMapWasSharedWithout": "Энэ мапыг засварлах боломжтой эхгүйгээр хуваалцсан тул ремикс хийх боломжгүй."
+      "thisMapWasSharedWithout": "Энэ мапыг засварлах боломжтой эхгүйгээр хуваалцсан тул ремикс хийх боломжгүй.",
+      "couldntGetClassAsks": "{{name}} классыг Нийгэмлэгээс авч чадсангүй. Эхлээд асуудаг: {{question}} Суулгахын тулд Нийгэмлэг дээр {{item}}-г нээ.",
+      "couldntGetClassCommunity": "{{name}} классыг Нийгэмлэгээс авч чадсангүй ({{reason}}).",
+      "couldntGetClassPlain": "{{name}} классыг Нийгэмлэгээс авч чадсангүй.",
+      "couldntGetCreatureAsks": "{{name}} амьтныг Нийгэмлэгээс авч чадсангүй. Эхлээд асуудаг: {{question}} Суулгахын тулд Нийгэмлэг дээр {{item}}-г нээ.",
+      "couldntGetCreatureCommunity": "{{name}} амьтныг Нийгэмлэгээс авч чадсангүй ({{reason}}).",
+      "couldntGetCreaturePlain": "{{name}} амьтныг Нийгэмлэгээс авч чадсангүй.",
+      "couldntGetWeaponAsks": "{{name}} зэвсгийг Нийгэмлэгээс авч чадсангүй. Эхлээд асуудаг: {{question}} Суулгахын тулд Нийгэмлэг дээр {{item}}-г нээ.",
+      "couldntGetWeaponCommunity": "{{name}} зэвсгийг Нийгэмлэгээс авч чадсангүй ({{reason}}).",
+      "couldntGetWeaponPlain": "{{name}} зэвсгийг Нийгэмлэгээс авч чадсангүй.",
+      "customWeaponsNeedEach": "Түүний өөрийн зэвсгүүд бие биенээсээ тойрог хэлбэрээр хамаардаг тул суулгасангүй."
     },
     "communitylib": {
       "couldntCopyToTheServer": "{{name}} сервер рүү хуулж чадсангүй ({{reason}}).",
@@ -2484,7 +2522,11 @@
       "theresNoEarlierVersion": "Хадгалсан өмнөх хувилбар алга.",
       "theresNoGameModeStudio": "Үүнд Горимын студийн граф алга.",
       "theresNoNewerVersion": "Жагсаалтад шинэ хувилбар алга.",
-      "thisServerHasNoGame": "Энэ серверт горимын цэс хараахан алга. Эхлээд тохируул («Модууд»)."
+      "thisServerHasNoGame": "Энэ серверт горимын цэс хараахан алга. Эхлээд тохируул («Модууд»).",
+      "newVersionDropsUsedMany": "Шинэ хувилбарт {{names}} байхаа больсон, гэвч {{users}} одоо ч ашигладаг; чамд байсан хуучин нь үлдсэн.",
+      "newVersionDropsUsedOne": "Шинэ хувилбарт {{names}} байхаа больсон, гэвч {{users}} одоо ч ашигладаг; чамд байсан хуучин нь үлдсэн.",
+      "notRemovedStillSpawnMany": "Хасагдсангүй: {{names}} одоо ч түүний амьтдыг гаргадаг. Эхлээд тэдгээрийг хас эсвэл өөрчил.",
+      "notRemovedStillSpawnsOne": "Хасагдсангүй: {{names}} одоо ч түүний амьтдыг гаргадаг. Эхлээд үүнийг хас эсвэл өөрчил."
     },
     "compile": {
       "addCordonBoxFirst": "Эхлээд кордон хайрцаг нэм.",
@@ -2987,7 +3029,10 @@
       "theMapCouldntBeCopied": "Мапыг хуулж чадсангүй ({{reason}}).",
       "theresNoSimulationRunning": "Ажиллаж буй симуляц алга.",
       "yourNightBusyGame": "Counter-Strike нээлттэй байна. Хаагаад «Ботуудаар тоглуулах» дар.",
-      "yourNightBusyServer": "«{{name}}» сервер чинь ажиллаж байна. Зогсоогоод «Ботуудаар тоглуулах» дар."
+      "yourNightBusyServer": "«{{name}}» сервер чинь ажиллаж байна. Зогсоогоод «Ботуудаар тоглуулах» дар.",
+      "mapHasNoPlan": "Энэ мапад \"{{name}}\" нэртэй {{side}} төлөвлөгөө алга. Эхлээд «Тактик» хэсэгт хадгал.",
+      "pickLeastOneStock": "Харьцуулж туршихын тулд дор хаяж нэг анхны зэвсэг сонго.",
+      "pickOneGamesCustom": "Туршихын тулд энэ тоглоомын өөрийн зэвсгүүдийн нэгийг сонго."
     },
     "hints": {
       "couldntMakeTheMapsFolder": "maps хавтсыг үүсгэж чадсангүй ({{reason}}).",
@@ -3068,7 +3113,16 @@
       "saved": "Хадгалагдлаа: {{file}}.",
       "thatFileHasNoKinds": "Тэр файлд хүний төрлүүд ([archetypes] хэсэг) алга. Энэ people.ini мөн үү?",
       "theresNoEarlierPeopleIni": "Хадгалсан өмнөх people.ini алга.",
-      "thisServerIsOnAnother": "Энэ сервер өөр компьютер дээр байна: ботуудын хүмүүсийг нь тэндээс засна."
+      "thisServerIsOnAnother": "Энэ сервер өөр компьютер дээр байна: ботуудын хүмүүсийг нь тэндээс засна.",
+      "botsDontType": "Ботууд \"{{lang}}\" хэлээр бичдэггүй.",
+      "notSaved": "Хадгалагдсангүй: {{text}}",
+      "notSavedIsntHobby": "Хадгалагдсангүй: \"{{id}}\" нь хоббины id биш.",
+      "notSavedWhatBots": "Хадгалагдсангүй: ботууд {{lang}} хэлээр {{name}}-г юу гэж нэрлэдэг (\"{{word}}\"): {{text}}.",
+      "played": {
+        "theresRoomNamedBots": "Нэртэй ботуудад {{max}} л зай байгаа бөгөөд бүгд дүүрсэн: эхлээд нэгийг нь гарга."
+      },
+      "thatsOverMbNot": "Энэ 1 MB-аас их: ботын профайл биш.",
+      "theresRoomNamedBots": "Нэртэй ботуудад {{max}} л зай байгаа бөгөөд бүгд дүүрсэн: цөөн бот оруул, эсвэл эхлээд заримыг нь гарга."
     },
     "playercfg": {
       "couldntKeepCopyOld": "Хуучин {{file}} файлын чинь хуулбарыг хадгалж чадсангүй: {{reason}}",
@@ -3427,7 +3481,150 @@
         "cantRename": "{{path}} файлд өөрийн нэр өгч чадсангүй ({{reason}})."
       },
       "shownBytes": "Тоглоомд хэт урт байна. Энд {{max}} энгийн латин үсэг (A-аас Z), эсвэл аялгатай, кирилл, грек үсгээр ойролцоогоор {{half}}, хятад, япон, солонгос үсгээр {{third}} багтана.",
-      "shownUndrawn": "Тоглоом эдгээрийн зарим үсгийг зурж чадахгүй: тоглогчид дөрвөлжин эсвэл буруу дараалалтай үсэг харна. Англи, аялгатай, грек, кирилл, хятад, япон, солонгос үсгүүд ажиллана."
+      "shownUndrawn": "Тоглоом эдгээрийн зарим үсгийг зурж чадахгүй: тоглогчид дөрвөлжин эсвэл буруу дараалалтай үсэг харна. Англи, аялгатай, грек, кирилл, хятад, япон, солонгос үсгүүд ажиллана.",
+      "couldntRemove": "{{path}}-г устгаж чадсангүй: {{reason}}",
+      "fileTooBigSettings": "Энэ файл тохиргооны файл байхад хэт том."
+    },
+    "botTest": {
+      "addSpawnPointsFirst": "Эхлээд спаун цэгүүд нэм: ботуудад эхлэх газар хэрэгтэй (террористын спаун, info_player_deathmatch, мөн CT спаун, info_player_start).",
+      "botsArentTryingMap": "Ботууд одоогоор мапыг туршиж байхгүй.",
+      "compileDidntFinish": "Хөрвүүлэлт дууссангүй.",
+      "compilerWasStartedSomething": "Хөрвүүлэгчийг өөр зүйл эхлүүлсэн байна.",
+      "couldntKeepResult": "Үр дүнг хадгалж чадсангүй ({{reason}}).",
+      "isntGameModesId": "Энэ тоглоомын горимын id биш (үсэг, цифр, _ болон -, дээд тал нь 32).",
+      "lonerStrikeHitInternal": "Ботууд мапыг туршиж байхад Loner-Strike дотоод алдаатай тулгарлаа. Дахин оролд, давтагдсаар байвал «Тохиргоо» хэсгээс оношилгоог хуул.",
+      "mapCantKeepResult": "Энэ мап үр дүн хадгалж чадахгүй.",
+      "mapSimulatorWasStarted": "Мап симуляторыг өөр зүйл эхлүүлсэн байна.",
+      "setupStartedSomethingElse": "Ботууд мапыг сурч байхад тохируулга өөр зүйл эхлүүллээ.",
+      "simulationMadeNoReport": "Симуляци тайлан гаргасангүй.",
+      "simulationsReportCouldntRead": "Симуляцийн тайланг уншиж чадсангүй.",
+      "teachingBotsDidntStart": "Ботуудыг сургах ажил эхэлсэнгүй.",
+      "tookTooLongWas": "Хэт удсан тул зогсоолоо.",
+      "tryingMapBotsCompiles": "Мапыг ботуудаар турших нь эхлээд түүнийг хөрвүүлдэг бөгөөд хөрвүүлэхэд үнэгүй GoldSrc мап хөрвүүлэгч SDHLT хэрэгтэй. Эхлээд «Хөрвүүлэх» самбараас татаж ав."
+    },
+    "botchat": {
+      "botsDontType": "Ботууд \"{{lang}}\" хэлээр бичдэггүй.",
+      "couldntPutBack": "{{file}}-г буцааж тавьж чадсангүй: {{reason}}",
+      "serverAnotherComputerEdit": "Энэ сервер өөр компьютер дээр байна: ботын чатыг нь тэнд засварла.",
+      "theresNoEarlierCopy": "Чиний {{lang}} мөрүүдийн өмнөх хувь хадгалагдаагүй."
+    },
+    "drillShare": {
+      "downloadHasNoDrill": "Татлагад дрилл алга.",
+      "downloadsDrillDoesntCheck": "Татлага дахь дрилл шалгалтад тэнцсэнгүй ({{reason}}), тиймээс нэмэгдсэнгүй.",
+      "downloadsFileIsntLoner": "Татлага дахь файл Loner-Strike-ийн дрилл биш тул нэмэгдсэнгүй.",
+      "drillDownloadIsntOne": "Татлага дахь дрилл нь Нийгэмлэгийн хуудсанд бичсэнтэй таарахгүй (өөр мап эсвэл төрөл), тиймээс нэмэгдсэнгүй.",
+      "drillFileHasSomething": "Дриллийн файлд дриллд байх ёсгүй зүйл байна ({{part}}\"{{key}}\"), тиймээс нэмэгдсэнгүй.",
+      "drillFileTooBig": "Дриллийн файл дрилл байхад хэт том тул нэмэгдсэнгүй.",
+      "drillHasMoreThan": "Дриллд {{max}}-аас олон цэг байгаа тул нэмэгдсэнгүй.",
+      "drillTooBigShare": "Дрилл хуваалцахад хэт том байна.",
+      "drillsDownloadHasFile": "Дриллийн татлагад дриллд байх ёсгүй файл байна (\"{{name}}\"), тиймээс нэмэгдсэнгүй."
+    },
+    "modelists": {
+      "couldntRead": "{{path}}-г уншиж чадсангүй."
+    },
+    "playerSkins": {
+      "clanTagModelIsnt": "Энэ клан таг эсвэл модель ашиглах боломжгүй.",
+      "couldntFindPlaceModel": "Модель дээр тэр байрлалыг олж чадсангүй.",
+      "couldntSaveSkin": "Скиныг хадгалж чадсангүй.",
+      "couldntWrite": "{{path}}-г бичиж чадсангүй: {{reason}}",
+      "isntStockPlayerModel": "Энэ тоглоомын анхны тоглогчийн модель биш.",
+      "isntWeaponPlayerModel": "Энэ Скины студийн мэдэх зэвсэг эсвэл тоглогчийн модель биш.",
+      "logoDidntLandModel": "Лого модель дээр буусангүй.",
+      "logoEmpty": "Энэ лого хоосон байна.",
+      "logoIsntReadablePng": "Энэ лого уншигдах PNG биш.",
+      "noneThosePlacesModel": "Тэдгээр байрлалын аль нь ч энэ модель дээр алга.",
+      "playerModelIsntYour": "Энэ тоглогчийн модель чиний тоглоомд алга.",
+      "skinIsntPlayerSkin": "Энэ скин тоглогчийн скин биш.",
+      "skinsModelIsntYour": "Энэ скины модель чиний тоглоомд алга.",
+      "stickersDontGoHands": "Стикер гар дээр наагддаггүй.",
+      "vipsSkinCantWorn": "VIP-ийн скиныг багт өмсөж болохгүй.",
+      "weaponIsntYourGame": "Энэ зэвсэг чиний тоглоомд алга."
+    },
+    "skinParts": {
+      "amount": "Хэмжээ 0-ээс 100 хүртэл.",
+      "hueTurnDegrees": "Өнгө аясын эргэлт -360-аас 360 градус хүртэл.",
+      "isntColorRrggbb": "Энэ өнгө биш (#rrggbb).",
+      "isntSomethingSkinStudio": "Скины студи үүнд скин хийж чадахгүй.",
+      "isntYourGame": "Энэ чиний тоглоомд алга.",
+      "nameNewSkin": "Шинэ скиндээ нэр өг.",
+      "recolorModeTintHue": "Дахин будах горим нь tint, hue эсвэл color байна.",
+      "sayColorRrggbb": "Өнгөө заа (#rrggbb).",
+      "sayHowFarTurn": "Өнгө аясыг хэр эргүүлэхээ заа (-180-аас 180 градус).",
+      "sayWeaponAkDeagle": "Зэвсгээ (ak47, deagle, player:gign, hands...) эсвэл скины id-г заа.",
+      "sayWhichPartId": "Аль хэсэг болохыг заа (id эсвэл нэр нь: grip, barrel, slide...).",
+      "skinDamaged": "Энэ скин гэмтсэн байна.",
+      "skinNot": "Энэ скин {{weapon}}-д биш, {{skin}}-д зориулагдсан."
+    },
+    "skinTrim": {
+      "couldntSaveSkin": "Скиныг хадгалж чадсангүй.",
+      "isntColor": "Энэ өнгө биш.",
+      "noneWeaponsModelsYour": "Чиний тоглоом дахь энэ зэвсгийн моделиудын аль нь ч Loner-Strike-ийн мэдэх чимэглэлгүй.",
+      "weaponHasNoTrim": "Энэ зэвсэгт дахин будах чимэглэл алга.",
+      "weaponIsntYourGame": "Энэ зэвсэг чиний тоглоомд алга."
+    },
+    "skins": {
+      "addYourGamebananaProfile": "GameBanana профайлын холбоосоо нэм: Нийгэмлэг чиний хуваалцсан зүйлсийг GameBanana бүртгэлийн чинь нэрээр харуулдаг.",
+      "changedDidntReadBack": "Өөрчилсөн {{path}} буцааж уншигдсангүй: {{reason}}",
+      "couldntFindPlaceModel": "Энэ модель дээр тэр байрлалыг олж чадсангүй.",
+      "couldntSaveSkin": "Скиныг хадгалж чадсангүй: {{reason}}",
+      "downloadHasNoSkin": "Татлагад скин алга.",
+      "giveYourSkinName": "Скиндээ нэр өг.",
+      "handsGoServerInside": "Гар нь зэвсэг бүрийн гар моделийн дотор сервер рүү очдог: зэвсгийн скин илгээ.",
+      "handsSkinCanOnly": "Гарын скин зөвхөн гарын текстурыг өөрчилж чадна.",
+      "isntLonerStrikeSkin": "Энэ Loner-Strike-ийн скин файл биш (эсвэл шинэ хувилбараас ирсэн).",
+      "isntSavedSkin": "Энэ хадгалсан скин биш.",
+      "isntWeaponModel": "Энэ зэвсгийн модель биш.",
+      "lonerStrikeHitInternal": "Loner-Strike «Зэвсгийн скинүүд» хэсэгт дотоод алдаатай тулгарлаа. Дахин оролд.",
+      "modelCanHaveMost": "Модельд дээд тал нь {{max}} стикер байж болно.",
+      "modelIsntGameFolder": "Энэ модель тоглоомын хавтсанд алга.",
+      "modelKeepsTexturesAnother": "Энэ модель текстураа өөр файлд хадгалдаг.",
+      "nobodyPlaysServerCondition": "Тэр сервер дээр хэн ч {{name}} болж тоглодоггүй: энэ Condition Zero-гийн класс, харин сервер Counter-Strike 1.6 ажиллуулдаг.",
+      "noneYourGamesView": "Чиний тоглоомын гар моделиудын аль нь ч тэр гарын текстуртай биш.",
+      "nothingSkinFitsYour": "Энэ скины юу ч чиний тоглоомын моделиудад таарахгүй байна. {{details}}",
+      "pictureEmpty": "Энэ зураг хоосон байна.",
+      "pictureIsntReadable": "Энэ зургийг уншиж чадахгүй.",
+      "pictureIsntReadablePng": "Энэ зураг уншигдах PNG биш (дээд тал нь 1024×1024).",
+      "pictureIsntReadablePngPlain": "Энэ зураг уншигдах PNG биш.",
+      "pictureTexture": "Зураг {{width}}×{{height}}, харин текстур {{w}}×{{h}}.",
+      "pictureTooBig": "Энэ зураг хэт том.",
+      "skinDoesntChangeAny": "Энэ скин ямар ч текстур өөрчлөхгүй.",
+      "skinDownloadAnotherWeapon": "Татлага дахь скин нь Нийгэмлэгийн хуудсанд бичсэнээс өөр зэвсэгт зориулагдсан тул нэмэгдсэнгүй.",
+      "skinFileDamaged": "Энэ скин файл гэмтсэн байна.",
+      "skinHasModelUnknown": "Энэ скины модель үл мэдэгдэх газарт байна.",
+      "skinHasNoModels": "Энэ скинд модель алга.",
+      "skinHasTextureImpossible": "Энэ скинд боломжгүй хэмжээтэй текстур байна.",
+      "skinHasTextureWithout": "Энэ скинд зураггүй текстур байна.",
+      "skinHasTooMany": "Энэ скинд хэт олон текстур байна.",
+      "skinIsnt": "Энэ скин асаалттай биш.",
+      "skinNamesFileIsnt": "Энэ скин зэвсгийн модель биш файлыг заадаг.",
+      "skinTooBigShare": "Скин хуваалцахад хэт том байна.",
+      "skinWeaponLonerStrike": "Энэ скин Loner-Strike-ийн мэдэхгүй зэвсэгт зориулагдсан.",
+      "skinsDownloadHasFile": "Скины татлагад скинд байх ёсгүй файл байна (\"{{name}}\"), тиймээс нэмэгдсэнгүй.",
+      "skinsWeaponIsntYour": "Энэ скины зэвсэг чиний тоглоомд алга (Зэвсгийн студиэс хасагдсан зэвсэг үү?).",
+      "stickersLandMoreTexture": "Стикерүүд Скины студийн нэг дор боловсруулж чадахаас олон текстур дээр бууж байна (энэ моделийн текстурууд ер бусын том).",
+      "vipsModelCantGo": "VIP-ийн модель сервер рүү дангаараа очиж чадахгүй.",
+      "weaponStudioWeaponsSkin": "Зэвсгийн студийн зэвсгийн скин сервер рүү зэвсэгтэйгээ хамт очдог (Зэвсгийн студи дэх «Зэвсгүүдээ илгээх»)."
+    },
+    "standalone": {
+      "couldntCopyAmxx": "{{plugin}}.amxx-г хуулж чадсангүй ({{reason}}).",
+      "couldntMakeExportsFolder": "Экспортын хавтас үүсгэж чадсангүй ({{reason}}).",
+      "couldntMakeExportsWork": "Экспортын ажлын хавтас үүсгэж чадсангүй ({{reason}}).",
+      "couldntSaveExport": "Экспортыг хадгалж чадсангүй ({{reason}})."
+    },
+    "weaponSend": {
+      "cantNamedWeaponsIni": "Үүнийг weapons.ini-д нэрлэж болохгүй.",
+      "couldntSaveWeaponsIni": "weapons.ini-г хадгалж чадсангүй ({{reason}})."
+    },
+    "weaponShare": {
+      "addYourGamebananaProfile": "GameBanana профайлын холбоосоо нэм: хуваалцсан зэвсгүүд GameBanana бүртгэлийн чинь нэрээр нэрлэгддэг.",
+      "downloadHasNoWeapon": "Энэ татлагад зэвсэг алга (weapons/weapons.ini).",
+      "packageCantNamedWeapons": "Энэ багцыг weapons.ini-д нэрлэж болохгүй.",
+      "theresNoWeaponCalled": "Чиний зэвсгүүдэд {{name}} нэртэй зэвсэг алга. Эхлээд Зэвсгийн студид хадгал.",
+      "usesMoreThanYour": "Энэ нь чиний өөрийн зэвсгээс {{max}}-аас олныг ашигладаг: нэг дор цөөнийг хуваалц.",
+      "weaponNeedsMoreThan": "Энэ зэвсэгт 8-аас олон өөр зэвсэг хэрэгтэй: нэг дор цөөнийг хуваалц.",
+      "weaponsArentNamedWho": "Түүний зэвсгүүд хуваалцсан хүнийхээ нэрээр нэрлэгдээгүй: суулгасангүй.",
+      "weaponsDownloadCantRead": "Энэ татлага дахь зэвсгүүдийг уншиж чадахгүй (weapons/weapons.ini).",
+      "weaponsFilesAreToo": "Зэвсгийн файлууд хуваалцахад хэт том (дээд тал нь 64 MB)."
     }
   },
   "tray": {
@@ -3458,7 +3655,9 @@
     "turnOffFailed": "Сервер дээр дуу хоолойг унтрааж чадсангүй ({{reason}}). Дахин оролд; давтагдвал серверийн «Аюулгүй байдал ба эрүүл мэнд» самбарыг шалга.",
     "unknownLanguage": "Дуут команд энэ хэлийг мэдэхгүй.",
     "voiceDidntStartTryTurning": "Дуу хоолой асаагүй ({{reason}}). Унтрааж дахин асаагаад үз, эсвэл «Устгах» дараад дахин суулга.",
-    "voiceOnALinuxServer": "Linux сервер дээрх дуу хоолойг түүний хуудаснаас тохируулна."
+    "voiceOnALinuxServer": "Linux сервер дээрх дуу хоолойг түүний хуудаснаас тохируулна.",
+    "processorTooOldForVoice": "Энэ компьютерийн процессор дуут командад хэт хуучин: тэдэнд AVX2 хэрэгтэй, энэ нь Intel процессорт 2013 оноос, AMD-д 2015 оноос байдаг.",
+    "voiceProgramMissingApp": "Аппад дуу хоолойн програм алга. Вирусын эсрэг програм устгасан байж магадгүй: түүнд Loner-Strike-ийн хавтсыг зөвшөөрөөд Loner-Strike-ийг дахин суулга."
   },
   "webstatus": {
     "couldntSaveTheDiscordLink": "Discord холбоосыг хадгалж чадсангүй ({{reason}}).",
@@ -3481,7 +3680,11 @@
     "useHttps": "{{host}} хостод https:// ашигла.",
     "useHttpsSiteOwn": "{{host}} хостод https:// ашигла. Зөвхөн өөрийн компьютер дээрх сайт (localhost) http:// ашиглаж болно.",
     "waitForTheServersSetup": "Эхлээд серверийн тохируулга дуусахыг хүлээ.",
-    "websiteDownloadsDiscordServers": "«Вэбсайт, татлага ба Discord» нь Linux машин дээрх серверүүдэд зориулагдсан."
+    "websiteDownloadsDiscordServers": "«Вэбсайт, татлага ба Discord» нь Linux машин дээрх серверүүдэд зориулагдсан.",
+    "addressAlreadyUsed": "\"{{name}}\" аль хэдийн {{host}} хаягийг ашиглаж байна. Өөр хаяг сонго.",
+    "enterNameLikeStatus": "status.example.com гэх мэт нэр оруул.",
+    "notADiscordWebhookLink": "Энэ Discord-ын webhook холбоос биш. Discord-д сувгийн тохиргоог нээ (Edit Channel), дараа нь Integrations, дараа нь Webhooks. Шинэ webhook үүсгээд Copy Webhook URL дар.",
+    "notASiteAddress": "\"{{site}}\" нь сайтын хаяг биш. https://example.com гэх мэт хаяг оруул."
   },
   "welcome": {
     "enterWebAddressStarts": "https://-ээр эхэлсэн вэб хаяг оруул.",
@@ -3490,5 +3693,36 @@
     "thatWebAddressDoesntLook": "Тэр вэб хаяг зөв харагдахгүй байна.",
     "unknownStyle": "Үл мэдэгдэх загвар.",
     "writePageFirstPick": "Эхлээд хуудсаа бич, эсвэл суурилуулсныг сонго."
+  },
+  "modetables": {
+    "isntLootTable": "Энэ лутны хүснэгт биш.",
+    "isntMode": "Энэ горим биш.",
+    "lootTableNeedsItems": "Лутны хүснэгтэд 1-ээс 64 зүйл байх ёстой.",
+    "modeHasNoLoot": "Энэ горимд лутны хүснэгт алга.",
+    "tableIsntOneModes": "Энэ хүснэгт энэ горимынх биш."
+  },
+  "share": {
+    "card": {
+      "cardCouldntDrawn": "Картыг зурж чадсангүй ({{reason}}).",
+      "cardCouldntSavedPicture": "Картыг зураг болгон хадгалж чадсангүй ({{reason}}).",
+      "cardsSizeOutRange": "Картын хэмжээ зөвшөөрөгдөх хязгаараас гадуур байна.",
+      "isntPicture": "Энэ зураг биш.",
+      "pictureTooBig": "Энэ зураг хэт том.",
+      "picturesCardArePng": "Карт дээрх зураг PNG эсвэл JPEG байна.",
+      "picturesNameLettersDigits": "Зургийн нэр зөвхөн үсэг, цифр болон _ байна.",
+      "picturesSizeOutRange": "Энэ зургийн хэмжээ зөвшөөрөгдөх хязгаараас гадуур байна.",
+      "theresNoCardCalled": "\"{{name}}\" нэртэй карт алга.",
+      "thosePicturesAreToo": "Эдгээр зураг нийлээд хэт том байна."
+    },
+    "native": {
+      "couldntCopyPictureSave": "Зургийг хуулж чадсангүй ({{reason}}). Оронд нь хадгал.",
+      "couldntHandPictureWindows": "Зургийг Windows-д дамжуулж чадсангүй ({{reason}}).",
+      "couldntReachClipboardSave": "Санах самбарт хандаж чадсангүй ({{reason}}). Оронд нь зургийг хадгал.",
+      "lonerStrikeWindowIsnt": "Loner-Strike-ийн цонх нээлттэй биш байна.",
+      "shareSheetDidntOpen": "Хуваалцах цэс нээгдсэнгүй.",
+      "shareWindowDidntOpen": "Хуваалцах цонх нээгдсэнгүй ({{reason}}).",
+      "shareWindowDidntOpenPlain": "Хуваалцах цонх нээгдсэнгүй.",
+      "systemHasNoShare": "Энэ системд хуваалцах цэс алга. Оронд нь зургийг хадгал эсвэл хуул."
+    }
   }
 }
