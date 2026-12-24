@@ -2017,8 +2017,8 @@
   },
   "mcp": {
     "studio_tools": {
-      "aiAgentWantsWritePlace_one": "Un agente IA vuole scrivere {{count}} nome di luogo nel nav della mappa {{map}} (la mappa dei bot). Il vecchio nav resta in «Cronologia». Consentire?",
-      "aiAgentWantsWritePlace_other": "Un agente IA vuole scrivere {{count}} nomi di luogo nel nav della mappa {{map}} (la mappa dei bot). Il vecchio nav resta in «Cronologia». Consentire?"
+      "aiAgentWantsWritePlace_one": "Un agente IA vuole scrivere {{count}} nome di zona nel nav della mappa {{map}} (la mappa dei bot). Il vecchio nav resta in «Cronologia». Consentire?",
+      "aiAgentWantsWritePlace_other": "Un agente IA vuole scrivere {{count}} nomi di zona nel nav della mappa {{map}} (la mappa dei bot). Il vecchio nav resta in «Cronologia». Consentire?"
     }
   },
   "micspam": {
@@ -3518,7 +3518,7 @@
       "savedAreaNames_one": "Salvato {{count}} nome di area.",
       "savedAreaNames_other": "Salvati {{count}} nomi di area.",
       "serversGetNames": "I server ricevono i nuovi nomi alla prossima sincronizzazione.",
-      "thatsPlacesNavHold": "Luoghi: {{places}}; un nav ne può contenere al massimo {{max}}.",
+      "thatsPlacesNavHold": "Zone: {{places}}; un nav ne può contenere al massimo {{max}}.",
       "theNavCouldntBeSaved": "Impossibile salvare il nav nella cartella delle mappe ({{reason}}).",
       "theNewNavDidntCome": "Il nuovo nav riletto non è uguale. Non è stato salvato niente.",
       "theNewNavDidntRead": "Impossibile rileggere il nuovo nav ({{reason}}). Non è stato salvato niente."
@@ -5092,7 +5092,7 @@
       "pickTheAreasFirst": "Prima seleziona le aree.",
       "pickTheAreasToDelete": "Prima seleziona le aree da eliminare.",
       "pickTwoDifferentAreas": "Seleziona due aree diverse da collegare.",
-      "placeNamesCanUseLetters": "I nomi dei luoghi possono usare lettere, numeri, _ - e . (niente spazi), fino a 63 caratteri. Il gioco li mostra sul radar, come BombsiteA o Long.",
+      "placeNamesCanUseLetters": "I nomi delle zone possono usare lettere, numeri, _ - e . (niente spazi), fino a 63 caratteri. Il gioco li mostra sul radar, come BombsiteA o Long.",
       "readAgain": "Rileggi il file nav",
       "redid": "Ripetuto: {{text}}",
       "saveFirst": "Prima salva il nav: la conoscenza viene costruita per il file salvato.",
@@ -5118,7 +5118,7 @@
       "theKnowledgeCameOutDamaged": "La conoscenza ottenuta è danneggiata ({{reason}}).",
       "theKnowledgeCouldntBeBuilt": "Impossibile creare la conoscenza: {{reason}}",
       "theNavCouldntBeCopied": "Impossibile copiare il nav ({{reason}}).",
-      "thisNavHasTooMany": "Questo nav ha troppi nomi di luogo.",
+      "thisNavHasTooMany": "Questo nav ha troppi nomi di zona.",
       "trapHint": "I bot arrivano lì solo lasciandosi cadere (un collegamento a senso unico, o cadendo da un bordo). Va bene per una fossa da cui davvero non si può uscire; altrimenti aggiungi collegamenti da lì verso le aree intorno.",
       "trapOne": "I bot che arrivano in {{text}} non riescono a uscirne camminando",
       "trap_one": "I bot che arrivano in quest'area non riescono a uscirne camminando: {{text}}",

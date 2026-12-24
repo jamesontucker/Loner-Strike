@@ -176,7 +176,7 @@
     "optional": "(선택)",
     "knowledgeHow": "봇과 함께 맵을 돌릴 때마다(내 게임, 서버, 맵 시뮬레이터) 봇이 nav로 맵 지식(시야, 엄폐물, 각)을 계산해요. 몇 분 걸리고, 진행하면서 저장돼요.",
     "nav": "Nav",
-    "navOk_other": "구역 {{count}}개",
+    "navOk_other": "영역 {{count}}개",
     "navProblem": {
       "missing": "아직 없음: 봇이 길을 못 찾아요",
       "unreadable": "손상됨",
@@ -185,7 +185,7 @@
     "teach": "봇에게 맵 학습시키기",
     "needsNav": "먼저 nav가 필요해요",
     "places": "위치 이름",
-    "placesOk_other": "이름 붙은 구역 {{count}}개",
+    "placesOk_other": "이름 붙은 영역 {{count}}개",
     "placesNone": "이름 붙은 곳 없음",
     "callouts": "콜아웃",
     "knowledge": "맵 지식",
