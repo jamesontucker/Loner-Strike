@@ -9,13 +9,14 @@
 // (the measuring is layout-measure.ts; intentional cases go in its IGNORE, with the reason).
 // LS_SHOTS=<dir>: pictures of what it flags (LS_SWEEP_SHOTS=all: every page at every width);
 // LS_SWEEP_ONLY="team clan ...": those pages only.
-import { test } from "@playwright/test";
+import { test, type Page } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { open, careerTab } from "./app-fakes";
+import { ai, AI_ON, botsTab, open, careerTab } from "./app-fakes";
 import { fakeAll, openTool } from "./walk-fakes";
 import { sweep } from "./layout-measure";
+import { mainAnswer, toolAnswer } from "./layout-sweep-fakes";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const fixture = (name: string) => JSON.parse(readFileSync(join(here, "fixtures", "career", `${name}.json`), "utf8"));
@@ -33,7 +34,9 @@ test.beforeEach(async ({ page }) => {
 });
 
 // ---- the main pages
-const MAIN = ["play", "maps", "bots", "match", "fun", "players", "addons", "friends", "browser", "servers", "admins", "moderation", "stats", "extras", "welcome", "more", "mods", "skins", "sounds", "settings", "yourgame", "practice", "reviews"];
+// (Moderation, Stats, Rotation & extras, Welcome page, Skins & models, Sounds, Practice and Match
+// reviews: with the fuller answers below)
+const MAIN = ["play", "maps", "bots", "match", "fun", "players", "addons", "friends", "browser", "servers", "admins", "more", "mods", "settings", "yourgame"];
 for (const section of MAIN)
   test(`main: ${section}`, async ({ page }) => {
     test.skip(!want(section));
@@ -81,7 +84,8 @@ for (const [name, tab, big] of CAREER)
   });
 
 // ---- the studios and tools (walk-studio.spec's way in)
-const TOOLS = ["editor", "studio", "weapons", "classes", "creatures", "plugins", "skins", "health", "balance", "doctor", "navfix", "callouts", "tactics", "radar", "map", "assets", "replay", "demos", "playercfg", "people", "botchat", "spray", "community"];
+// (Skin Studio, Bot people, Bot chat and Spray maker: with the fuller answers below)
+const TOOLS = ["editor", "studio", "weapons", "classes", "creatures", "plugins", "health", "balance", "doctor", "navfix", "callouts", "tactics", "radar", "map", "assets", "replay", "demos", "playercfg", "community"];
 for (const tool of TOOLS)
   test(`tool: ${tool}`, async ({ page }) => {
     test.skip(!want(tool) && !want(`tool-${tool}`));
@@ -89,4 +93,94 @@ for (const tool of TOOLS)
     await openTool(page, tool, false);
     await page.waitForTimeout(3500);
     await sweep(page, `tool-${tool}`);
+  });
+
+// ---- pages the bare answers left on an error card, with fuller ones (layout-sweep-fakes.ts: the fake
+// app's, other specs' fixtures, long names and many rows), each part a page opens on its own
+type Full = {
+  /** a main page (section) or a tool */
+  section?: string;
+  tool?: string;
+  /** localStorage / sessionStorage before the page opens (the part it opens on) */
+  local?: Record<string, string>;
+  session?: Record<string, string>;
+  /** then clicked into */
+  go?: (page: Page) => Promise<unknown>;
+  /** measured instead of the page (a dialog's body) */
+  root?: string;
+  welcome?: "custom";
+  /** answers of its own, first */
+  answers?: Record<string, unknown>;
+};
+const TRY_REPLIES = [
+  { bot: "Grandpa Joe the Third", persona: "Chill regular who has played since 2001", mood: "happy", text: "sure, I'll come along, but if you run in without a flash again I'm saving my AK and watching from spawn", ms: 1840 },
+  { bot: "xX_HeadshotMachine_2004_Xx", persona: "Tryhard", mood: "annoyed", text: "rush b no stop cyka blyat", ms: 920 },
+  { bot: "Señor Defuse-Kit", persona: "Helpful vet", mood: "calm", text: null, error: "It wrote something a bot wouldn't say, so it was left out.", rejected: "As an AI language model, I can't play Counter-Strike, but here is a detailed strategy for rushing B site", ms: 2310 },
+];
+const tab = (part: string, key: string, ids: string[]) => Object.fromEntries(ids.map((id) => [`${part}-${id}`, { section: part, local: { [key]: id } }])) as Record<string, Full>;
+const click = (sel: string) => (page: Page) => page.locator(sel).first().click();
+const FULL: Record<string, Full> = {
+  ...tab("extras", "ls.extrasTab", ["rotation", "chat", "commands", "kickers", "people", "downloads"]),
+  ...tab("sounds", "ls.soundTab", ["music", "quake", "packs", "yours"]),
+  ...tab("practice", "ls.practice.mode", ["grenades", "prefire", "aim", "review", "build"]),
+  ...Object.fromEntries(["reports", "chat", "mod", "bans", "history"].map((id) => [`moderation-${id}`, { section: "moderation", local: { "ls.communityTab.moderation": id } }])),
+  ...Object.fromEntries(["stats", "matches"].map((id) => [`stats-${id}`, { section: "stats", local: { "ls.communityTab.stats": id } }])),
+  welcome: { section: "welcome" },
+  "welcome-custom": { section: "welcome", welcome: "custom" },
+  skins: { section: "skins" },
+  reviews: { section: "reviews" },
+  "reviews-open": { section: "reviews", go: click(".coach-card") },
+  // (Bots › AI & voice › Try it: three bots' replies to a message)
+  "bots-tryit": {
+    section: "bots",
+    answers: { "/api/smartchat": ai(true, AI_ON("ready")), "/api/smartchat/try": { replies: TRY_REPLIES } },
+    go: async (page: Page) => {
+      await botsTab(page, "AI & voice").click();
+      await page.getByRole("button", { name: "Try it" }).first().click();
+      await page.getByRole("textbox", { name: "Your message" }).fill("who wants to rush b with me this round?");
+      await page.getByRole("textbox", { name: "Your message" }).press("Enter");
+      await page.locator(".sc-replies").waitFor();
+    },
+    root: ".sheet .sheet-body",
+  },
+  "tool-skins": { tool: "skins" },
+  ...Object.fromEntries(["kinds", "weights", "hobbies", "never", "names", "named", "played", "friends"].map((id) => [`tool-people-${id}`, { tool: "people", go: click(`.people-nav [data-part="${id}"]`) }])),
+  "tool-botchat": { tool: "botchat" },
+  "tool-spray": { tool: "spray" },
+  "tool-spray-start": { tool: "spray", go: click(".sc-bar > button.btn"), root: ".sc-start" },
+  ...Object.fromEntries(["Damage", "Timing", "Recoil", "Money"].map((t) => [`tool-weapons-${t.toLowerCase()}`, { tool: "weapons", go: (page: Page) => page.locator(".ws-range-head").getByRole("button", { name: t, exact: true }).click() }])),
+};
+for (const [name, f] of Object.entries(FULL))
+  test(`full: ${name}`, async ({ page }) => {
+    test.skip(!want(name) && !want(f.section ?? `tool-${f.tool}`));
+    await page.addInitScript(([local, session]) => {
+      if (window.top !== window) return;
+      for (const [k, v] of Object.entries(local)) localStorage.setItem(k, v);
+      for (const [k, v] of Object.entries(session)) sessionStorage.setItem(k, v);
+    }, [f.local ?? {}, f.session ?? {}] as const);
+    if (f.section) await open(page, { section: f.section, live: true, handle: ((main) => (path: string, post: boolean, body: unknown) => (f.answers && path in f.answers ? f.answers[path] : main(path, post, body)))(mainAnswer({ welcome: f.welcome })) });
+    else {
+      await fakeAll(page);
+      // (over fakeAll's: registered later, asked first)
+      await page.route((u) => u.pathname.startsWith("/api/"), async (r) => {
+        const url = new URL(r.request().url());
+        const post = r.request().method() === "POST";
+        let body: Record<string, unknown> | null = null;
+        try {
+          body = post ? r.request().postDataJSON() : null;
+        } catch {
+          body = null;
+        }
+        const a = toolAnswer(url.pathname, post, body, url.searchParams);
+        if (!a) return r.fallback();
+        return (a.bytes ? r.fulfill({ body: a.bytes, contentType: "application/octet-stream" }) : r.fulfill({ json: a.json })).catch(() => undefined);
+      });
+      await openTool(page, f.tool!, false);
+    }
+    await page.waitForTimeout(f.section ? 1500 : 3500);
+    if (f.go) {
+      await f.go(page);
+      await page.waitForTimeout(1500);
+    }
+    await sweep(page, name.startsWith("tool-") ? name : `main-${name}`, { root: f.root });
   });

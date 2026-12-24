@@ -23,9 +23,9 @@ const IGNORE = [
 type Find = { kind: "child-out" | "text-out" | "overlap"; el: string; detail: string; mark?: number };
 
 /** measures the page's own content (main.content) at the current width */
-export async function measure(page: Page, ignore: string[]): Promise<Find[]> {
-  return page.evaluate((ignore) => {
-    const root = document.querySelector("main.content") ?? document.body;
+export async function measure(page: Page, ignore: string[], at = "main.content"): Promise<Find[]> {
+  return page.evaluate(([ignore, at]) => {
+    const root = document.querySelector(at) ?? document.body;
     const skip = ignore.join(", ");
     const label = (e: Element) => {
       const cls = typeof e.className === "string" ? e.className.trim().split(/\s+/).filter((c) => c && !/^(is-|sel$|on$|off$)/.test(c)).slice(0, 2).join(".") : "";
@@ -122,18 +122,19 @@ export async function measure(page: Page, ignore: string[]): Promise<Find[]> {
       }
     }
     return out.slice(0, 40);
-  }, ignore);
+  }, [ignore, at] as const);
 }
 
-/** every width: measure, and (LS_SHOTS) a picture of what was flagged */
-export async function sweep(page: Page, name: string, o: { ignore?: string[]; fail?: boolean } = {}) {
+/** every width: measure, and (LS_SHOTS) a picture of what was flagged. `root`: what to measure
+ *  instead of the page's content (a dialog's scrolling body: inside a scroller nothing is counted) */
+export async function sweep(page: Page, name: string, o: { ignore?: string[]; fail?: boolean; root?: string } = {}) {
   const ignore = o.ignore ?? [];
   const was = page.viewportSize() ?? { width: 1440, height: 900 };
   const found: (Find & { width: number })[] = [];
   for (const w of WIDTHS) {
     await page.setViewportSize({ width: w, height: 1000 });
     await page.waitForTimeout(700);
-    const f = await measure(page, [...IGNORE, ...ignore]);
+    const f = await measure(page, [...IGNORE, ...ignore], o.root);
     found.push(...f.map((x) => ({ ...x, width: w })));
     // a close-up of each flagged box
     if (SHOTS)
