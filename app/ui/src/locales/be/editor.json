@@ -376,7 +376,15 @@
     "compilingName": "Кампіляцыя: {{name}}",
     "joining": "Падключэнне…",
     "noGameTitle": "Для кампіляцыі патрэбна гульня",
-    "noGameNeed": "Кампілятар мап будуе з тэкстурамі самой гульні, а плэйтэст адкрывае мапу ў гульні, таму абодвум патрэбны Counter-Strike 1.6 або Condition Zero на гэтым камп'ютары. А пакуль можна будаваць і захоўваць мапу."
+    "noGameNeed": "Кампілятар мап будуе з тэкстурамі самой гульні, а плэйтэст адкрывае мапу ў гульні, таму абодвум патрэбны Counter-Strike 1.6 або Condition Zero на гэтым камп'ютары. А пакуль можна будаваць і захоўваць мапу.",
+    "problemCount_one": "{{count}} праблема",
+    "problemCount_few": "{{count}} праблемы",
+    "problemCount_many": "{{count}} праблем",
+    "problemCount_other": "{{count}} праблемы",
+    "warningCount_one": "{{count}} папярэджанне",
+    "warningCount_few": "{{count}} папярэджанні",
+    "warningCount_many": "{{count}} папярэджанняў",
+    "warningCount_other": "{{count}} папярэджання"
   },
   "componentPanel": {
     "searchComponents": "Пошук кампанентаў",
@@ -1077,7 +1085,12 @@
       "path": "Шлях",
       "area": "Зона",
       "spot": "Кропка"
-    }
+    },
+    "needsTag_one": "трэба {{count}}",
+    "needsTag_few": "трэба {{count}}",
+    "needsTag_many": "трэба {{count}}",
+    "needsTag_other": "трэба {{count}}",
+    "readyTag": "гатова"
   },
   "layout": {
     "whatTheColorsMean": "Што азначаюць колеры",
