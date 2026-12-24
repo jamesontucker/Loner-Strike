@@ -609,7 +609,14 @@ pub fn sure(lang: &str) -> Sure {
         "zh-CN" | "zh-TW" => s(-1.8, 0.3, 30),
         "de" => s(-1.2, 0.15, 30),
         "es" => s(-1.3, 0.15, 30),
-        "pt-BR" | "pt-PT" => s(-1.2, 0.2, 30),
+        "pt-BR" => s(-1.2, 0.2, 30),
+        // (Full v7, 2026-12-24: fit on its strictly judged raw replies, app path sets a+b: at most ~40-50% of the kept ones
+        // broken, keeping the most good ones; see ~/loner-strike-sim/chatty/v7 LEDGER. Chinese (Taiwan) keeps Chinese's bar)
+        "pt-PT" => s(-1.4, 0.15, 8),
+        "fr" => s(-1.1, 0.05, 30),
+        "it" => s(-1.4, 0.05, 10),
+        "ja" => s(-1.6, 0.2, 8),
+        "ko" => s(-1.7, 0.1, 30),
         "ru" => s(-1.2, 0.15, 30),
         // (Ukrainian and Polish: much better in v6, but its longer replies there still break, so still short ones only:
         // 8 words let as many broken ones through as good)

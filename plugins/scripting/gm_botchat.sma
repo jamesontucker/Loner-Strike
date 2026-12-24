@@ -21344,9 +21344,22 @@ bool:ai_lang_ok(bot, human)
 	new l = speak_lang(bot, human)
 	new list[160]
 	get_pcvar_string(g_pAiLangs, list, charsmax(list))
-	if (!word_in(list, LS_LANG_CODE[l]) && !word_in(list, LS_LANG_DIR[l]))
+	// (whole codes only: word_in sees "pt" inside "pt-BR", the '-' being a word edge, so pt-PT bots went to a model
+	// that only listed pt-BR and answered as Brazilians)
+	if (!code_listed(list, LS_LANG_CODE[l]) && !code_listed(list, LS_LANG_DIR[l]))
 		return false
 	return lang_guard_ok(l)
+}
+
+// A space-separated list ("en zh-CN pt-BR") holds this code as a whole entry, any case
+bool:code_listed(const list[], const code[])
+{
+	new parts[24][12]
+	new n = explode_string(list, " ", parts, sizeof parts, charsmax(parts[]))
+	for (new i = 0; i < n; i++)
+		if (parts[i][0] && equali(parts[i], code))
+			return true
+	return false
 }
 
 // The language a model's reply is written in, read the way a player's line is (its letters, then
@@ -23950,10 +23963,39 @@ bool:model_coherent(bot, const said[], const body[])
 		need = -1.3
 	else if (equal(code, "de") || equal(code, "ru"))
 		need = -1.2
+	else if (equal(code, "pt-PT"))
+	{
+		// (Full v7, 2026-12-24: the app's reply.rs sure(), the same values)
+		need = -1.4
+		most = 0.15
+		maxw = 8
+	}
 	else if (equal(code, "pt", 2))
 	{
 		need = -1.2
 		most = 0.2
+	}
+	else if (equal(code, "fr"))
+	{
+		need = -1.1
+		most = 0.05
+	}
+	else if (equal(code, "it"))
+	{
+		need = -1.4
+		most = 0.05
+		maxw = 10
+	}
+	else if (equal(code, "ja"))
+	{
+		need = -1.6
+		most = 0.2
+		maxw = 8
+	}
+	else if (equal(code, "ko"))
+	{
+		need = -1.7
+		most = 0.1
 	}
 	else if (equal(code, "uk"))
 	{

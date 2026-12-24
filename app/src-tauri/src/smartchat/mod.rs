@@ -1502,7 +1502,10 @@ mod sync_tests {
         // (LS_AI_EVAL_LANGS="uk pl": only those)
         let only: Vec<String> = std::env::var("LS_AI_EVAL_LANGS").map(|v| v.split_whitespace().map(String::from).collect()).unwrap_or_default();
         for (lang, lines) in set.iter().filter(|(l, _)| only.is_empty() || only.iter().any(|o| o == l)) {
-            assert!(writes(m, lang), "{lang}");
+            // (a language the model isn't listed for keeps its written lines: lv and tr for Full v7, everything new for v6)
+            if !writes(m, lang) {
+                continue;
+            }
             for (i, line) in lines.iter().enumerate() {
                 for round in 0..2 {
                     let (bot, persona, mood) = SAMPLES[(i + round) % SAMPLES.len()];
