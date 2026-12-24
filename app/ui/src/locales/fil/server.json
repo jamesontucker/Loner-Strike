@@ -5762,6 +5762,8 @@
       "notASend": "Hindi iyan isang padala.",
       "nothingRemoved": "Walang naalis.",
       "nothingSent": "Walang naipadala.",
+      "removedAll_one": "Inalis sa {{count}} server. Wala na ito sa bawat server simula sa susunod na map.",
+      "removedAll_other": "Inalis sa {{count}} server. Wala na ito sa bawat server simula sa susunod na map.",
       "removedSome": "Inalis sa {{done}} sa {{total}} na server.",
       "sentAll_one": "Naipadala sa {{count}} server. Ilo-load ito simula sa susunod na map.",
       "sentAll_other": "Naipadala sa {{count}} server. Ilo-load ito simula sa susunod na map.",

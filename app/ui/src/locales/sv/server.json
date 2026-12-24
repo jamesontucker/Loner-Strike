@@ -5762,6 +5762,8 @@
       "notASend": "Det är ingen sändning.",
       "nothingRemoved": "Inget togs bort.",
       "nothingSent": "Inget skickades.",
+      "removedAll_one": "Borttaget från {{count}} server. Det försvinner från serverns nästa bana och framåt.",
+      "removedAll_other": "Borttaget från {{count}} servrar. Det försvinner från varje servers nästa bana och framåt.",
       "removedSome": "Borttaget från {{done}} av {{total}} servrar.",
       "sentAll_one": "Skickat till {{count}} server. Servern laddar det från och med nästa bana.",
       "sentAll_other": "Skickat till {{count}} servrar. De laddar det från och med nästa bana.",

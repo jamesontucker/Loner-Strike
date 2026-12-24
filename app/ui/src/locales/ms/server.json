@@ -5554,6 +5554,7 @@
       "notASend": "Itu bukan penghantaran.",
       "nothingRemoved": "Tiada apa dibuang.",
       "nothingSent": "Tiada apa dihantar.",
+      "removedAll_other": "Dibuang dari {{count}} server. Ia hilang dari setiap server mulai map seterusnya.",
       "removedSome": "Dibuang dari {{done}} daripada {{total}} server.",
       "sentAll_other": "Dihantar ke {{count}} server. Server memuatkannya mulai map seterusnya.",
       "sentSome": "Dihantar ke {{done}} daripada {{total}} server."
