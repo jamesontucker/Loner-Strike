@@ -152,7 +152,7 @@ test("U-030: at 820x600 and 1024x680 the map shows: the side panels fold to tabs
   await inspect.click();
   const peek = page.locator(".ed-dock-peek");
   await expect(peek).toBeVisible();
-  await expect(peek).toContainText("Map settings");
+  await expect(peek).toContainText("Map properties");
   await shot(page, "new-map-inspect-open");
   await inspect.click();
   await expect(peek).toHaveCount(0);
@@ -164,7 +164,7 @@ test("U-030: at 820x600 and 1024x680 the map shows: the side panels fold to tabs
   const view = await openMenu(page, "View");
   await view.getByRole("menuitem", { name: "Panel: Inspect" }).click();
   await expect(peek).toBeVisible();
-  await expect(peek).toContainText("Map settings");
+  await expect(peek).toContainText("Map properties");
   c = (await canvas.boundingBox())!;
   await page.mouse.click(c.x + 40, c.y + c.height / 2);
   await expect(peek).toHaveCount(0);

@@ -1084,7 +1084,7 @@
     "couldntReadTheServersCrash": "Couldn't read the server's crash files ({{details}}).",
     "couldntSaveSettingWhy": "Couldn't save the setting ({{reason}}).",
     "couldntSaveTheSetting": "Couldn't save the setting.",
-    "hamFixLocal": "Start the server: Loner-Strike puts its fixed one back before every start. Or put it back now with Repair, Reinstall (Health).",
+    "hamFixLocal": "Start the server: Loner-Strike puts its fixed one back before every start. Or put it back now: press Reinstall under Repair or remove on the server's Health tab.",
     "hamFixRemote": "Restart the server: it puts Loner-Strike's fixed one back before every start. If this stays, update the server's Loner-Strike files (Health).",
     "linkDiscordStatusChannelFirst": "Link the server's Discord status channel first (Website, downloads & Discord), then turn this on.",
     "linkThisServersDiscordChannel": "Link this server's Discord channel in Website, downloads & Discord.",
@@ -1484,7 +1484,7 @@
         "lineUp": "Line up",
         "loadComponents": "Load components",
         "lockGroup": "Lock group",
-        "mapSettings": "Map settings",
+        "mapSettings": "Map properties",
         "merge": "Merge",
         "mergeCorners": "Merge corners",
         "mirror": "Mirror",
@@ -3933,13 +3933,13 @@
         "rad": "Lighting…",
         "vis": "Working out what can be seen from where…"
       },
-      "textureNotFound": "The texture \"{{name}}\" isn't in any of the map's texture files (WADs). Add its WAD in Map settings, or paint those faces with another texture.",
+      "textureNotFound": "The texture \"{{name}}\" isn't in any of the map's texture files (WADs). Add its WAD in Map properties, or paint those faces with another texture.",
       "thatAreaIsTooSmall": "That area is too small or too far out to compile.",
       "theMapCompilerNeedsA": "The map compiler needs a newer Linux than this one (it needs glibc 2.29; this system has {{version}}): Ubuntu 20.04, Debian 11, Linux Mint 20 or newer.",
       "theSdhltDownloadIsMissing": "The SDHLT download is missing some of its programs, so it wasn't used.",
       "theresNoFreeFloor": "There's no free floor in the cordon for the player to spawn on.",
       "wadNotFound": "A texture file (WAD) the map lists couldn't be found.",
-      "wadNotOpened": "The texture file {{file}} couldn't be opened. Check it's in the game folder, or remove it in Map settings."
+      "wadNotOpened": "The texture file {{file}} couldn't be opened. Check it's in the game folder, or remove it in Map properties."
     },
     "compileProfiles": {
       "badChoice": "{{switch}} takes one of {{choices}}, not \"{{value}}\".",
@@ -6073,7 +6073,7 @@
       "cloudflaredMissing": "cloudflared isn't where it should be (/usr/bin/cloudflared).",
       "noCaddy": "Couldn't install Caddy, the web server that gives the status page HTTPS.",
       "noCloudflared": "Couldn't install cloudflared, Cloudflare's tunnel program.",
-      "noPython": "Python 3 isn't on the server. Press Update in Overview, under Maintenance, then try again.",
+      "noPython": "Python 3 isn't on the server. Update Valve's server files on the server's Health tab (that installs it too), then try again.",
       "noSudo": "The user {{user}} can't use sudo without a password, which this needs.",
       "portsTaken": "Another program already uses port 80 or 443 on the server (a web server?). Stop it, or pick Cloudflare Tunnel.",
       "serviceDidntStart": "The status service didn't start ({{reason}}).",

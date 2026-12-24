@@ -537,7 +537,7 @@ pub fn caddy_site(domain: &str, port: u16, fastdl: bool) -> String {
 #[allow(dead_code)]
 const SCRIPT_TEXTS: [crate::i18n::Msg; 9] = [
     crate::i18n::Msg::new("webstatus.script.noSudo", "The user {{user}} can't use sudo without a password, which this needs."),
-    crate::i18n::Msg::new("webstatus.script.noPython", "Python 3 isn't on the server. Press Update in Overview, under Maintenance, then try again."),
+    crate::i18n::Msg::new("webstatus.script.noPython", "Python 3 isn't on the server. Update Valve's server files on the server's Health tab (that installs it too), then try again."),
     crate::i18n::Msg::new("webstatus.script.noCaddy", "Couldn't install Caddy, the web server that gives the status page HTTPS."),
     crate::i18n::Msg::new("webstatus.script.portsTaken", "Another program already uses port 80 or 443 on the server (a web server?). Stop it, or pick Cloudflare Tunnel."),
     crate::i18n::Msg::new("webstatus.script.caddyRefused", "Caddy didn't accept the settings. Is {{domain}} already used in /etc/caddy/Caddyfile?"),
@@ -568,7 +568,7 @@ sudo rm -f /etc/systemd/system/@TUNIT@.service @SECRETS@/tunnel-@ID@.token @SECR
 "#;
 
 const INSTALL_SERVICE: &str = r#"echo "@@STEP service"
-[ -x /usr/bin/python3 ] || fail "Python 3 isn't on the server. Press Update in Overview, under Maintenance, then try again."
+[ -x /usr/bin/python3 ] || fail "Python 3 isn't on the server. Update Valve's server files on the server's Health tab (that installs it too), then try again."
 # its own user: no login, no home, no sudo
 id -u @USER@ >/dev/null 2>&1 || sudo useradd --system --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin @USER@
 sudo install -d -o root -g root -m 755 /opt/lonerstrike-status @DATA@

@@ -412,7 +412,7 @@ fn warnings(raw: &Raw, remote: bool) -> Vec<Value> {
             let fix = if remote {
                 crate::i18n::Msg::new("crashes.hamFixRemote", "Restart the server: it puts Loner-Strike's fixed one back before every start. If this stays, update the server's Loner-Strike files (Health).").en()
             } else {
-                crate::i18n::Msg::new("crashes.hamFixLocal", "Start the server: Loner-Strike puts its fixed one back before every start. Or put it back now with Repair, Reinstall (Health).").en()
+                crate::i18n::Msg::new("crashes.hamFixLocal", "Start the server: Loner-Strike puts its fixed one back before every start. Or put it back now: press Reinstall under Repair or remove on the server's Health tab.").en()
             };
             w.push(json!({"id": "hamsandwich", "module": "Ham Sandwich", "file": ham_rel(raw.os),
                 "message": crate::i18n::Msg::new("crashes.thisServerRunsAHam", "This server runs a Ham Sandwich module that isn't Loner-Strike's fixed one. The official module uses freed memory when the map changes, and servers crash on it.").en(), "fix": fix}));

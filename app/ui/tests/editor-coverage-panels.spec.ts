@@ -159,7 +159,7 @@ test("Inspect, nothing picked: map settings (sky, WADs), Map properties… and E
   await testMap(page);
   await menu(page, "Map", "Properties of what's picked");
   const sky = page.locator(".tools-panel").getByRole("textbox").filter({ hasText: "" }).first();
-  await page.getByText("Map settings").waitFor();
+  await page.getByRole("heading", { name: "Map properties" }).waitFor();
   const skyField = page.locator(".tools-panel input[placeholder=desert]").first();
   await skyField.fill("night");
   await skyField.blur();

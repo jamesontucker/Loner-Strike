@@ -731,7 +731,7 @@ pub fn cmd_move_to_world(doc: &mut MapDocument, h: &mut History, entity: EntityI
 }
 
 pub fn cmd_set_world(doc: &mut MapDocument, h: &mut History, w: WorldSettings) {
-    let mut tx = Tx::new(doc, "Map settings");
+    let mut tx = Tx::new(doc, "Map properties");
     tx.set_world(w);
     tx.commit(h);
 }
@@ -1142,7 +1142,7 @@ static LABELS: [crate::i18n::Msg; 83] = [
     crate::i18n::Msg::new("editor.history.label.replaceTexture", "Replace texture"),
     crate::i18n::Msg::new("editor.history.label.snapToGrid", "Snap to grid"),
     crate::i18n::Msg::new("editor.history.label.moveToWorld", "Move to world"),
-    crate::i18n::Msg::new("editor.history.label.mapSettings", "Map settings"),
+    crate::i18n::Msg::new("editor.history.label.mapSettings", "Map properties"),
     crate::i18n::Msg::new("editor.history.label.placePrefab", "Place prefab"),
     crate::i18n::Msg::new("editor.history.label.placeDecal", "Place decal"),
     crate::i18n::Msg::new("editor.history.label.textureLights", "Texture lights"),

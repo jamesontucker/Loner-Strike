@@ -1244,7 +1244,7 @@ pub fn parse_output(text: &str, idx: &Index, doc: &MapDocument) -> Vec<Problem> 
             add(&mut out, Problem {
                 level: "error".into(),
                 kind: "texture".into(),
-                message: crate::i18n::Msg::new("tools.compile.textureNotFound", "The texture \"{{name}}\" isn't in any of the map's texture files (WADs). Add its WAD in Map settings, or paint those faces with another texture.").arg("name", &name).en(),
+                message: crate::i18n::Msg::new("tools.compile.textureNotFound", "The texture \"{{name}}\" isn't in any of the map's texture files (WADs). Add its WAD in Map properties, or paint those faces with another texture.").arg("name", &name).en(),
                 detail: line.into(),
                 brush: brushes_with_texture(doc, &name),
                 ..Default::default()
@@ -1255,7 +1255,7 @@ pub fn parse_output(text: &str, idx: &Index, doc: &MapDocument) -> Vec<Problem> 
             let message = if base.is_empty() {
                 crate::i18n::Msg::new("tools.compile.wadNotFound", "A texture file (WAD) the map lists couldn't be found.").en()
             } else {
-                crate::i18n::Msg::new("tools.compile.wadNotOpened", "The texture file {{file}} couldn't be opened. Check it's in the game folder, or remove it in Map settings.").arg("file", base).en()
+                crate::i18n::Msg::new("tools.compile.wadNotOpened", "The texture file {{file}} couldn't be opened. Check it's in the game folder, or remove it in Map properties.").arg("file", base).en()
             };
             add(&mut out, Problem { level: "error".into(), kind: "wad".into(), message, detail: line.into(), ..Default::default() });
         } else if line.contains("Could not find wad file") {
