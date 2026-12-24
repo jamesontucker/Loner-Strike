@@ -2386,12 +2386,10 @@ pub fn made_for_refs(bsp: &Path) -> Vec<ModeRef> {
 pub(crate) fn missing_files_warning(missing: &[String]) -> String {
     const SHOWN: usize = 8;
     let names = missing.iter().take(SHOWN).cloned().collect::<Vec<_>>().join(", ");
-    if missing.len() == 1 {
-        crate::i18n::Msg::new("tools.community.missingFile", "1 file the map uses isn't where the game looks ({{names}}); it'd be missing for players. The map doctor can copy or find it.").arg("names", names).en()
-    } else if missing.len() > SHOWN {
-        crate::i18n::Msg::new("tools.community.missingFilesMore", "{{count}} files the map uses aren't where the game looks ({{names}} and {{more}} more); they'd be missing for players. The map doctor can copy or find them.").arg("count", missing.len()).arg("names", names).arg("more", missing.len() - SHOWN).en()
+    if missing.len() > SHOWN {
+        crate::i18n::Msg::plural("tools.community.missingFilesMore", "{{count}} file the map uses isn't where the game looks ({{names}} and {{more}} more); it'd be missing for players. The map doctor can copy or find it.", "{{count}} files the map uses aren't where the game looks ({{names}} and {{more}} more); they'd be missing for players. The map doctor can copy or find them.").count(missing.len()).arg("names", names).arg("more", missing.len() - SHOWN).en()
     } else {
-        crate::i18n::Msg::new("tools.community.missingFiles", "{{count}} files the map uses aren't where the game looks ({{names}}); they'd be missing for players. The map doctor can copy or find them.").arg("count", missing.len()).arg("names", names).en()
+        crate::i18n::Msg::plural("tools.community.missingFiles", "{{count}} file the map uses isn't where the game looks ({{names}}); it'd be missing for players. The map doctor can copy or find it.", "{{count}} files the map uses aren't where the game looks ({{names}}); they'd be missing for players. The map doctor can copy or find them.").count(missing.len()).arg("names", names).en()
     }
 }
 

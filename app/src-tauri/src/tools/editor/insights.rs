@@ -357,7 +357,7 @@ pub fn timings(doc: &MapDocument, map: &str, g: Option<&WalkGraph>, at: Option<[
                         };
                         at.map(|at| Target { id: "escape".into(), label: Msg::new("tools.editor.insights.theEscape", "The escape").en(), kind: "escape", at, nodes, from: vec!["start"], note: None })
                     })
-                    .or_else(|| far(Msg::new("tools.editor.insights.noEscapeMarked", "No escape is marked (an Extraction point from Gameplay), so this is the farthest point people can walk to.").en().as_str())),
+                    .or_else(|| far(Msg::new("tools.editor.insights.noEscapeMarked", "No escape is marked (an Extraction zone from Gameplay), so this is the farthest point people can walk to.").en().as_str())),
                 Scheme::Deathrun => {
                     let reach: Vec<usize> = t.iter().copied().filter(|&n| fwd.time[n].is_finite() && !starts.contains(&n)).collect();
                     if reach.is_empty() {
