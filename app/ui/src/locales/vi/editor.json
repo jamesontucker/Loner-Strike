@@ -343,7 +343,9 @@
     "compilingName": "Đang biên dịch {{name}}",
     "joining": "Đang vào…",
     "noGameTitle": "Biên dịch cần có game",
-    "noGameNeed": "Trình biên dịch map dùng chính texture của game, và Chơi thử mở map của bạn trong game, nên cả hai đều cần Counter-Strike 1.6 hoặc Condition Zero trên máy tính này. Trong lúc đó bạn vẫn dựng và lưu map được."
+    "noGameNeed": "Trình biên dịch map dùng chính texture của game, và Chơi thử mở map của bạn trong game, nên cả hai đều cần Counter-Strike 1.6 hoặc Condition Zero trên máy tính này. Trong lúc đó bạn vẫn dựng và lưu map được.",
+    "problemCount_other": "{{count}} lỗi",
+    "warningCount_other": "{{count}} cảnh báo"
   },
   "componentPanel": {
     "searchComponents": "Tìm component",
@@ -969,7 +971,9 @@
       "path": "Đường",
       "area": "Vùng",
       "spot": "Điểm"
-    }
+    },
+    "needsTag_other": "cần {{count}}",
+    "readyTag": "sẵn sàng"
   },
   "layout": {
     "whatTheColorsMean": "Ý nghĩa các màu",
