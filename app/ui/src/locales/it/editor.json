@@ -354,7 +354,11 @@
     "compilingName": "Compilazione di {{name}}",
     "joining": "Connessione…",
     "noGameTitle": "Per compilare serve il gioco",
-    "noGameNeed": "Il compilatore usa le texture del gioco e «Prova in gioco» apre la mappa nel gioco, quindi per entrambi serve Counter-Strike 1.6 o Condition Zero su questo computer. Nel frattempo puoi comunque costruire e salvare la mappa."
+    "noGameNeed": "Il compilatore usa le texture del gioco e «Prova in gioco» apre la mappa nel gioco, quindi per entrambi serve Counter-Strike 1.6 o Condition Zero su questo computer. Nel frattempo puoi comunque costruire e salvare la mappa.",
+    "problemCount_one": "{{count}} problema",
+    "problemCount_other": "{{count}} problemi",
+    "warningCount_one": "{{count}} avviso",
+    "warningCount_other": "{{count}} avvisi"
   },
   "componentPanel": {
     "searchComponents": "Cerca componenti",
@@ -1005,7 +1009,10 @@
       "path": "Percorso",
       "area": "Area",
       "spot": "Punto"
-    }
+    },
+    "needsTag_one": "ne manca {{count}}",
+    "needsTag_other": "ne mancano {{count}}",
+    "readyTag": "pronta"
   },
   "layout": {
     "whatTheColorsMean": "Cosa significano i colori",
