@@ -343,7 +343,9 @@
     "compilingName": "正在编译 {{name}}",
     "joining": "正在进入…",
     "noGameTitle": "编译需要游戏",
-    "noGameNeed": "地图编译器要用游戏自带的纹理，试玩也要在游戏里打开地图，所以这台电脑上需要装有 Counter-Strike 1.6 或 Condition Zero。在此期间你仍然可以制作和保存地图。"
+    "noGameNeed": "地图编译器要用游戏自带的纹理，试玩也要在游戏里打开地图，所以这台电脑上需要装有 Counter-Strike 1.6 或 Condition Zero。在此期间你仍然可以制作和保存地图。",
+    "problemCount_other": "{{count}} 个问题",
+    "warningCount_other": "{{count}} 个警告"
   },
   "componentPanel": {
     "searchComponents": "搜索组件",
@@ -969,7 +971,9 @@
       "path": "路径",
       "area": "区域",
       "spot": "位置"
-    }
+    },
+    "needsTag_other": "还需 {{count}} 个",
+    "readyTag": "就绪"
   },
   "layout": {
     "whatTheColorsMean": "颜色含义",
