@@ -66,7 +66,7 @@ pub fn stock(doc: &MapDocument, out: &mut Vec<Issue>) {
                 }
             }
             "env_global" if val("globalstate").is_none() => {
-                say(Level::Error, "global-no-name", crate::i18n::Msg::new("editor.checks.logic.globalNoName", "env_global has no Global state name: the game removes it.").en());
+                say(Level::Error, "global-no-name", crate::i18n::Msg::new("editor.checks.logic.globalNoName", "env_global has no Global state: the game removes it.").en());
             }
             "game_counter" => {
                 if val("target").is_none() {

@@ -1226,7 +1226,7 @@
         "counterNoTarget": "game_counter sets off nothing when it reaches its limit.",
         "counterZeroLimit": "game_counter's Limit is 0 (the same as its start): it only fires when counted back down to 0.",
         "endsMap": "game_end ends the map for everyone when it's set off.",
-        "globalNoName": "env_global has no Global state name: the game removes it.",
+        "globalNoName": "env_global has no Global state: the game removes it.",
         "guntargetNoHealth": "func_guntarget's Health is 0: shooting it never stops it.",
         "guntargetNoPath": "func_guntarget has no First stop, so it never moves or takes damage. Name a path_corner.",
         "momentaryUndriven": "No momentary_rot_button drives this momentary_door, so it never moves.",
