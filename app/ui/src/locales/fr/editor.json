@@ -354,7 +354,11 @@
     "compilingName": "Compilation de {{name}}",
     "joining": "Connexion…",
     "noGameTitle": "La compilation a besoin du jeu",
-    "noGameNeed": "Le compilateur de maps utilise les textures du jeu, et « Tester en jeu » ouvre ta map dans le jeu : les deux ont besoin de Counter-Strike 1.6 ou Condition Zero sur cet ordinateur. En attendant, tu peux quand même construire et enregistrer ta map."
+    "noGameNeed": "Le compilateur de maps utilise les textures du jeu, et « Tester en jeu » ouvre ta map dans le jeu : les deux ont besoin de Counter-Strike 1.6 ou Condition Zero sur cet ordinateur. En attendant, tu peux quand même construire et enregistrer ta map.",
+    "problemCount_one": "{{count}} problème",
+    "problemCount_other": "{{count}} problèmes",
+    "warningCount_one": "{{count}} avertissement",
+    "warningCount_other": "{{count}} avertissements"
   },
   "componentPanel": {
     "searchComponents": "Rechercher des composants",
@@ -1005,7 +1009,10 @@
       "path": "Chemin",
       "area": "Zone",
       "spot": "Point"
-    }
+    },
+    "needsTag_one": "{{count}} manquant",
+    "needsTag_other": "{{count}} manquants",
+    "readyTag": "prêt"
   },
   "layout": {
     "whatTheColorsMean": "Signification des couleurs",
