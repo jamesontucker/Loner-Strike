@@ -365,7 +365,13 @@
     "compilingName": "Compilando {{name}}",
     "joining": "Entrando…",
     "noGameTitle": "Para compilar hace falta el juego",
-    "noGameNeed": "El compilador de mapas usa las texturas del propio juego, y Probar abre tu mapa en el juego, así que ambos necesitan Counter-Strike 1.6 o Condition Zero en esta computadora. Mientras tanto puedes seguir construyendo y guardando tu mapa."
+    "noGameNeed": "El compilador de mapas usa las texturas del propio juego, y Probar abre tu mapa en el juego, así que ambos necesitan Counter-Strike 1.6 o Condition Zero en esta computadora. Mientras tanto puedes seguir construyendo y guardando tu mapa.",
+    "problemCount_one": "{{count}} problema",
+    "problemCount_many": "{{count}} problemas",
+    "problemCount_other": "{{count}} problemas",
+    "warningCount_one": "{{count}} advertencia",
+    "warningCount_many": "{{count}} advertencias",
+    "warningCount_other": "{{count}} advertencias"
   },
   "componentPanel": {
     "searchComponents": "Buscar componentes",
@@ -1041,7 +1047,11 @@
       "path": "Ruta",
       "area": "Área",
       "spot": "Punto"
-    }
+    },
+    "needsTag_one": "falta {{count}}",
+    "needsTag_many": "faltan {{count}}",
+    "needsTag_other": "faltan {{count}}",
+    "readyTag": "listo"
   },
   "layout": {
     "whatTheColorsMean": "Qué significan los colores",
