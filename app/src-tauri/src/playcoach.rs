@@ -1125,8 +1125,10 @@ async fn api_why(UrlPath((id, round)): UrlPath<(String, usize)>) -> Reply {
             return err(crate::i18n::Msg::new("coach.noRound", "That round isn't in the game.").en());
         }
         let won = o.log.get(round).is_some_and(|x| x.w == 0);
-        let said = crate::smartchat::ready_for_talk()
-            .then(|| {
+        // (the coach's own words when the model's up and writes the app's language; else just the
+        // written reasons, which the page shows in its language)
+        let said = crate::smartchat::coach_talks()
+            .map(|lang| {
                 let q = crate::smartchat::reply::ReplyReq {
                     bot: "Coach".into(),
                     persona: "f".into(),
@@ -1140,8 +1142,8 @@ async fn api_why(UrlPath((id, round)): UrlPath<(String, usize)>) -> Reply {
                     events: reasons.iter().map(|x| crate::smartchat::reply::plain(&x.2, 120)).collect(),
                     rude: false,
                     lobby: "normal".into(),
-                    // (the question is the app's, in English; the coach answers in the app's language when the model writes it)
-                    lang: crate::smartchat::coach_lang(),
+                    // (the question is the app's, in English; the coach answers in the app's language)
+                    lang,
                     ..Default::default()
                 }
                 .tidy();

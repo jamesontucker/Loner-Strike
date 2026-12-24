@@ -938,16 +938,35 @@ fn writes_in(mode: catalog::PromptMode, langs: &[&str], lang: &str) -> bool {
     mode != catalog::PromptMode::Trained || langs.iter().any(|l| lang::code(l) == lang::code(lang))
 }
 
-/// The language the coach (Play's and Career's match review) answers in: the app's when the chosen model
-/// writes it, else English (its question is the app's own, in English)
-pub(crate) fn coach_lang() -> String {
+/// The language the coach (Play's and Career's match review, half-time talk) answers in: the app's,
+/// when the chosen model writes it (the catalog's langs). None when it doesn't: then the coach's
+/// written notes go instead, in the app's language, never the model's English in a translated app
+/// (its question is the app's own, in English, so the model alone would answer in English)
+pub(crate) fn coach_lang() -> Option<String> {
     coach_lang_for(chosen(), &reply::app_lang())
 }
 
-fn coach_lang_for(m: Option<&Model>, app: &str) -> String {
-    match (m, lang::code(app)) {
-        (Some(m), Some(a)) if writes(m, a) => a.to_string(),
-        _ => "en".into(),
+fn coach_lang_for(m: Option<&Model>, app: &str) -> Option<String> {
+    m.and_then(|m| coach_lang_in(m.mode, m.langs, app))
+}
+
+/// coach_lang for a model of `mode` taught `langs` (a newer model's longer list just works); a
+/// language whose twin it writes is answered in that, as a bot's line is (prepare)
+fn coach_lang_in(mode: catalog::PromptMode, langs: &[&str], app: &str) -> Option<String> {
+    let a = lang::code(app)?;
+    if writes_in(mode, langs, a) {
+        return Some(a.to_string());
+    }
+    lang::twin_code(a).filter(|t| writes_in(mode, langs, t)).map(str::to_string)
+}
+
+/// The coach's own words are wanted now: AI Conversation is up and its model writes the app's
+/// language; the language to ask them in
+pub(crate) fn coach_talks() -> Option<String> {
+    if ready_for_talk() {
+        coach_lang()
+    } else {
+        None
     }
 }
 
@@ -1424,20 +1443,39 @@ pub fn owner_routes() -> Router<Shared> {
 mod sync_tests {
     use super::*;
 
-    /// The coach answers in the app's language when the chosen model writes it, else English; the
-    /// model's card is told (the question stays the app's English)
+    /// The coach answers in the app's language when the chosen model writes it; when it doesn't,
+    /// he doesn't answer (the written notes go, translated), never English in a translated app.
+    /// The model's card is told (the question stays the app's English)
     #[test]
     fn the_coach_answers_in_the_apps_language_when_it_can() {
         let light = catalog::model("loner-chatty-light-v5");
         let full = catalog::model("loner-chatty-full-v6");
-        assert_eq!(coach_lang_for(full, "de"), "de");
-        assert_eq!(coach_lang_for(full, "ua"), "uk");
-        assert_eq!(coach_lang_for(full, "zh-CN"), "zh-CN");
-        assert_eq!(coach_lang_for(full, "ja"), "en");
-        assert_eq!(coach_lang_for(light, "de"), "en");
-        assert_eq!(coach_lang_for(None, "de"), "en");
-        assert_eq!(coach_lang_for(full, "xx"), "en");
-        let q = ReplyReq { bot: "Coach".into(), message: "why did we lose round 3?".into(), lang: coach_lang_for(full, "ru"), ..Default::default() }.tidy();
+        assert_eq!(coach_lang_for(full, "de").as_deref(), Some("de"));
+        assert_eq!(coach_lang_for(full, "ua").as_deref(), Some("uk"));
+        assert_eq!(coach_lang_for(full, "zh-CN").as_deref(), Some("zh-CN"));
+        assert_eq!(coach_lang_for(full, "en").as_deref(), Some("en"));
+        assert_eq!(coach_lang_for(light, "en").as_deref(), Some("en"));
+        // (not its language: no English from the model, the written notes instead)
+        assert_eq!(coach_lang_for(full, "ja"), None);
+        assert_eq!(coach_lang_for(full, "fr"), None);
+        assert_eq!(coach_lang_for(light, "de"), None);
+        assert_eq!(coach_lang_for(light, "ru"), None);
+        assert_eq!(coach_lang_for(None, "de"), None);
+        assert_eq!(coach_lang_for(None, "en"), None);
+        assert_eq!(coach_lang_for(full, "xx"), None);
+        // a model taught more languages (AI Conversation Full v7's 14) is used for each of them as
+        // soon as the catalog lists them, and still not for the rest
+        let v7 = ["en", "zh-CN", "de", "es", "pt-BR", "uk", "pl", "ru", "fr", "it", "ja", "ko", "lv", "tr", "pt-PT", "zh-TW"];
+        for l in ["fr", "ja", "ko", "zh-TW", "pt-PT", "it", "tr", "lv", "de"] {
+            assert_eq!(coach_lang_in(catalog::PromptMode::Trained, &v7, l).as_deref(), Some(l), "{l}");
+        }
+        assert_eq!(coach_lang_in(catalog::PromptMode::Trained, &v7, "ar"), None);
+        assert_eq!(coach_lang_in(catalog::PromptMode::Trained, &v7, "nl"), None);
+        // (Portugal's Portuguese in Brazil's, as a bot's line, when only that is taught)
+        assert_eq!(coach_lang_for(full, "pt-PT").as_deref(), Some("pt-BR"));
+        // an outside chat model, told the language in its prompt, writes any
+        assert_eq!(coach_lang_in(catalog::PromptMode::Chat, &["en"], "fr").as_deref(), Some("fr"));
+        let q = ReplyReq { bot: "Coach".into(), message: "why did we lose round 3?".into(), lang: coach_lang_for(full, "ru").unwrap(), ..Default::default() }.tidy();
         assert_eq!(q.clone().with_lang("en").lang, "ru");
         assert!(reply::trained_prompt(&q, 10).contains("\u{b7} lang ru\n"));
         assert!(writes(full.unwrap(), q.reply_lang()));
