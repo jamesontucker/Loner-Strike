@@ -206,7 +206,7 @@ pub fn pair_checks(scan: &Scan, hidden: &Hidden, out: &mut Vec<Issue>) {
     let zfight = |a: Option<String>, b: Option<String>, area: f64| -> String {
         use crate::i18n::Msg;
         let m = match (a, b) {
-            (None, None) => Msg::new("editor.checks.surfaces.zFightWorldWorld", "Z-fighting: a world brush and a world brush have faces on the same spot ({{area}} sq units); they flicker in the game."),
+            (None, None) => Msg::new("editor.checks.surfaces.zFightWorldWorld", "Z-fighting: two world brushes have faces on the same spot ({{area}} sq units); they flicker in the game."),
             (None, Some(c)) => Msg::new("editor.checks.surfaces.zFightWorldEntity", "Z-fighting: a world brush and a {{classname}} have faces on the same spot ({{area}} sq units); they flicker in the game.").arg("classname", c),
             (Some(c), None) => Msg::new("editor.checks.surfaces.zFightEntityWorld", "Z-fighting: a {{classname}} and a world brush have faces on the same spot ({{area}} sq units); they flicker in the game.").arg("classname", c),
             (Some(c), Some(d)) => Msg::new("editor.checks.surfaces.zFightEntities", "Z-fighting: a {{classname}} and a {{other}} have faces on the same spot ({{area}} sq units); they flicker in the game.").arg("classname", c).arg("other", d),

@@ -1325,7 +1325,7 @@
         "zFightEntityWorld": "Z-fighting: a {{classname}} and a world brush have faces on the same spot ({{area}} sq units); they flicker in the game.",
         "zFightHint": "Move one of them 1 unit, NULL the face that should be hidden, or make the entity part of the world so the compiler merges them.",
         "zFightWorldEntity": "Z-fighting: a world brush and a {{classname}} have faces on the same spot ({{area}} sq units); they flicker in the game.",
-        "zFightWorldWorld": "Z-fighting: a world brush and a world brush have faces on the same spot ({{area}} sq units); they flicker in the game."
+        "zFightWorldWorld": "Z-fighting: two world brushes have faces on the same spot ({{area}} sq units); they flicker in the game."
       },
       "textureIsntMapsWads_one": "Texture \"{{name}}\" isn't in any of the map's WADs ({{count}} brush).",
       "textureIsntMapsWads_other": "Texture \"{{name}}\" isn't in any of the map's WADs ({{count}} brushes).",
