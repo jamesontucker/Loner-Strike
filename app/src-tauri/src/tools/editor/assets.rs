@@ -543,7 +543,7 @@ pub fn find_in(assets: &[Asset], places: &Places, folder: &Path, project_dir: Op
         } else {
             crate::i18n::Msg::plural("tools.editor.assets.foundAllNextToProject", "Found the {{count}} missing file and copied it next to the project.", "Found all {{count}} missing files and copied them next to the project.").count(n).en()
         },
-        (n, m) => crate::i18n::Msg::new("tools.editor.assets.foundSome", "Found {{found}} and copied them; {{count}} still missing: {{files}}.").arg("found", n).arg("count", m).arg("files", still.iter().take(5).cloned().collect::<Vec<_>>().join(", ")).en(),
+        (n, m) => crate::i18n::Msg::plural("tools.editor.assets.foundSome", "Found {{found}} and copied them; {{count}} still missing: {{files}}.", "Found {{found}} and copied them; {{count}} still missing: {{files}}.").arg("found", n).count(m).arg("files", still.iter().take(5).cloned().collect::<Vec<_>>().join(", ")).en(),
     };
     Ok(json!({"found": found.len(), "missing": still, "copied": copied, "message": msg}))
 }

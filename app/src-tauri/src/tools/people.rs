@@ -1036,7 +1036,7 @@ pub fn check(p: &People) -> Vec<Problem> {
     for (t, (name, values)) in TRAITS.iter().enumerate() {
         let at = format!("weight:{name}");
         match p.weights.iter().find(|w| w.key == *name) {
-            None => out.push(problem(&at, Msg::new("tools.people.check.noWeights", "{{trait}}: no weights, so every rolled {{trait}} is \"{{value}}\".").arg("trait", name).arg("value", values[0]).en(), false)),
+            None => out.push(problem(&at, Msg::new("tools.people.check.noWeights", "{{trait}}: no weights, so every bot gets \"{{value}}\".").arg("trait", name).arg("value", values[0]).en(), false)),
             Some(w) => {
                 if w.weights.len() != values.len() {
                     out.push(problem(&at, Msg::new("tools.people.check.weightCount", "{{trait}}: needs {{need}} weights, one per value; it has {{have}}.").arg("trait", name).arg("need", values.len()).arg("have", w.weights.len()).en(), true));

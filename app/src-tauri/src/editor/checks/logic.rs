@@ -46,7 +46,7 @@ pub fn stock(doc: &MapDocument, out: &mut Vec<Issue>) {
                 } else {
                     let empty: Vec<String> = (0..n).filter(|i| val(&format!("target{i}")).is_none()).map(|i| (i + 1).to_string()).collect();
                     if !empty.is_empty() {
-                        say(Level::Warning, "random-empty-target", crate::i18n::Msg::new("editor.checks.logic.randomEmptyTarget", "{{classname}} picks among {{count}} targets, but Target {{targets}} is empty: those picks set off nothing.").arg("classname", cls).arg("count", n).arg("targets", empty.join(", ")).en());
+                        say(Level::Warning, "random-empty-target", crate::i18n::Msg::plural("editor.checks.logic.randomEmptyTarget", "{{classname}} picks among {{count}} target, but Target {{targets}} is empty: those picks set off nothing.", "{{classname}} picks among {{count}} targets, but Target {{targets}} is empty: those picks set off nothing.").arg("classname", cls).count(n).arg("targets", empty.join(", ")).en());
                     }
                 }
                 let timed = cls == "trigger_random_time" || (cls == "trigger_random" && flags & 8 != 0);

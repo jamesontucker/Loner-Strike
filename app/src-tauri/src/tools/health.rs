@@ -2132,7 +2132,7 @@ fn play(p: &Plan, gdir: &Path) -> Result<(Ended, Vec<PathBuf>, String), String> 
             }
             Some(t) => {
                 let left = total.saturating_sub(t.elapsed()).as_secs();
-                update(|r| r.detail = crate::i18n::Msg::new("tools.health.step.playing", "{{count}} bots playing {{map}} \u{00b7} {{time}} left").arg("count", p.asked.bots).arg("map", &p.asked.map).arg("time", duration(left as f32)).en());
+                update(|r| r.detail = crate::i18n::Msg::plural("tools.health.step.playing", "{{count}} bot playing {{map}} \u{00b7} {{time}} left", "{{count}} bots playing {{map}} \u{00b7} {{time}} left").count(p.asked.bots).arg("map", &p.asked.map).arg("time", duration(left as f32)).en());
             }
         }
     };

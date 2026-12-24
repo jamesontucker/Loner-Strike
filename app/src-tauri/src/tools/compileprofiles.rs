@@ -359,7 +359,7 @@ fn bad_value(name: &str, a: Arg, value: &str) -> String {
     use crate::i18n::Msg;
     let n = crate::editor::mapfile::fmt_num;
     let m = match a {
-        Flag => Msg::new("tools.compileProfiles.badNothing", "{{switch}} takes nothing, not \"{{value}}\".").arg("switch", name),
+        Flag => Msg::new("tools.compileProfiles.badNothing", "{{switch}} takes no value (not \"{{value}}\").").arg("switch", name),
         Int(lo, hi) => Msg::new("tools.compileProfiles.badInt", "{{switch}} takes a whole number from {{min}} to {{max}}, not \"{{value}}\".").arg("switch", name).arg("min", lo).arg("max", hi),
         Num(lo, hi) => Msg::new("tools.compileProfiles.badNumber", "{{switch}} takes a number from {{min}} to {{max}}, not \"{{value}}\".").arg("switch", name).arg("min", n(lo)).arg("max", n(hi)),
         Rgb(lo, hi) => Msg::new("tools.compileProfiles.badRgb", "{{switch}} takes three numbers (red green blue) from {{min}} to {{max}}, not \"{{value}}\".").arg("switch", name).arg("min", n(lo)).arg("max", n(hi)),
