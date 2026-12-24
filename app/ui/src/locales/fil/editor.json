@@ -354,7 +354,11 @@
     "compilingName": "Kino-compile ang {{name}}",
     "joining": "Sumasali…",
     "noGameTitle": "Kailangan ng game para mag-compile",
-    "noGameNeed": "Ginagamit ng map compiler ang sariling texture ng game, at binubuksan ng Playtest ang map mo sa game, kaya pareho silang nangangailangan ng Counter-Strike 1.6 o Condition Zero sa computer na ito. Pwede mo pa ring buuin at i-save ang map mo habang wala pa."
+    "noGameNeed": "Ginagamit ng map compiler ang sariling texture ng game, at binubuksan ng Playtest ang map mo sa game, kaya pareho silang nangangailangan ng Counter-Strike 1.6 o Condition Zero sa computer na ito. Pwede mo pa ring buuin at i-save ang map mo habang wala pa.",
+    "problemCount_one": "{{count}} problema",
+    "problemCount_other": "{{count}} problema",
+    "warningCount_one": "{{count}} warning",
+    "warningCount_other": "{{count}} warning"
   },
   "componentPanel": {
     "searchComponents": "Maghanap ng component",
@@ -1005,7 +1009,10 @@
       "path": "Path",
       "area": "Area",
       "spot": "Pwesto"
-    }
+    },
+    "needsTag_one": "kulang pa ng {{count}}",
+    "needsTag_other": "kulang pa ng {{count}}",
+    "readyTag": "handa na"
   },
   "layout": {
     "whatTheColorsMean": "Ano ang ibig sabihin ng mga kulay",
