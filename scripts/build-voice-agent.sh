@@ -102,7 +102,7 @@ docker run --rm --platform linux/amd64 \
   "$VK_IMAGE" \
   sh -euc "
     export DEBIAN_FRONTEND=noninteractive
-    apt-get update -qq >/dev/null && apt-get install -y -qq curl ca-certificates xz-utils build-essential cmake clang libclang-dev libvulkan-dev libasound2-dev >/dev/null
+    apt-get update -qq >/dev/null && apt-get install -y -qq curl ca-certificates xz-utils build-essential cmake clang libclang-dev libvulkan-dev libasound2-dev pkg-config >/dev/null
     cd /tmp
     curl -fsSL -o rustup-init https://static.rust-lang.org/rustup/archive/1.29.3/x86_64-unknown-linux-gnu/rustup-init
     echo 'b1c8cb14e30889e7e2999e6b69e62d9e9b9ffc0f4df8180564d306d9680e6c55  rustup-init' | sha256sum -c - >/dev/null
