@@ -1087,7 +1087,7 @@ pub fn check(n: &Nav, spawns: &[[f32; 3]], ladders: &[LadderEnds], ground: Optio
         } else {
             nested(Msg::plural("tools.navfix.trap", "Bots that get to this area can't walk back out: {{text}}", "Bots that get to these {{count}} areas can't walk back out: {{text}}").count(g.len()).arg("text", &wen), &w)
         };
-        let hint = Msg::new("tools.navfix.trapHint", "Bots only get there by dropping down (a one-way link, or falling off an edge). Fine for a pit you really can't climb out of; otherwise link them back to where they lead.");
+        let hint = Msg::new("tools.navfix.trapHint", "Bots only get there by dropping down (a one-way link, or falling off an edge). Fine for a pit you really can't climb out of; otherwise add links from them back to the areas around them.");
         problems.push(problem("trap", text, hint, ids(n, &g), mid(n, &g), None));
     }
     for g in clusters(n, &falls, &index) {

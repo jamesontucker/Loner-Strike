@@ -4144,7 +4144,7 @@
         "removeFile": "remove a shared creature's file",
         "updateFile": "update a shared creature's file"
       },
-      "notInside": "{{path}} in the download isn't inside it.",
+      "notInside": "{{path}} in the download points outside its folder.",
       "notNamedForMaker": "{{name}} isn't named for who made it (gb<member id>.type).",
       "notSharedName": "{{name}} isn't a shared creature name (gb<member id>.type: small letters, digits and _, 31 at most).",
       "notYourType": "{{name}} isn't one of your creature types. Make it in the Creature Studio, or pick another type.",
@@ -5118,7 +5118,7 @@
       "theKnowledgeCouldntBeBuilt": "The knowledge couldn't be built: {{reason}}",
       "theNavCouldntBeCopied": "The nav couldn't be copied ({{reason}}).",
       "thisNavHasTooMany": "This nav has too many place names.",
-      "trapHint": "Bots only get there by dropping down (a one-way link, or falling off an edge). Fine for a pit you really can't climb out of; otherwise link them back to where they lead.",
+      "trapHint": "Bots only get there by dropping down (a one-way link, or falling off an edge). Fine for a pit you really can't climb out of; otherwise add links from them back to the areas around them.",
       "trapOne": "Bots that get to {{text}} can't walk back out",
       "trap_one": "Bots that get to this area can't walk back out: {{text}}",
       "trap_other": "Bots that get to these {{count}} areas can't walk back out: {{text}}",

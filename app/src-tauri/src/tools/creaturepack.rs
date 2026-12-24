@@ -1341,7 +1341,7 @@ fn install_inner(game_dir: &Path, id: &str, text: &str, src: Option<&Path>, publ
             (Some(f), true) if ours => {
                 let real = std::fs::canonicalize(f).map_err(|e| e.to_string())?;
                 if !src.and_then(|s| std::fs::canonicalize(s).ok()).is_some_and(|s| real.starts_with(s)) {
-                    return Err(crate::i18n::Msg::new("tools.creaturepack.notInside", "{{path}} in the download isn't inside it.").arg("path", &rel).en());
+                    return Err(crate::i18n::Msg::new("tools.creaturepack.notInside", "{{path}} in the download points outside its folder.").arg("path", &rel).en());
                 }
                 crate::safety::before(TOOL, &crate::i18n::Msg::new("tools.creaturepack.history.updateFile", "update a shared creature's file").en(), &dest);
                 std::fs::copy(&real, &dest).map_err(|e| crate::i18n::Msg::new("extras.couldntCopy", "Couldn't copy {{path}} ({{reason}}).").arg("path", &rel).arg("reason", &e).en())?;
@@ -1352,7 +1352,7 @@ fn install_inner(game_dir: &Path, id: &str, text: &str, src: Option<&Path>, publ
             (Some(f), false) => {
                 let real = std::fs::canonicalize(f).map_err(|e| e.to_string())?;
                 if !src.and_then(|s| std::fs::canonicalize(s).ok()).is_some_and(|s| real.starts_with(s)) {
-                    return Err(crate::i18n::Msg::new("tools.creaturepack.notInside", "{{path}} in the download isn't inside it.").arg("path", &rel).en());
+                    return Err(crate::i18n::Msg::new("tools.creaturepack.notInside", "{{path}} in the download points outside its folder.").arg("path", &rel).en());
                 }
                 if let Some(d) = dest.parent() {
                     std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("extras.couldntCopy", "Couldn't copy {{path}} ({{reason}}).").arg("path", &rel).arg("reason", &e).en())?;
