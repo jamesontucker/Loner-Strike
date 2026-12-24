@@ -164,7 +164,7 @@ const RAD: &[Switch] = &[
     sw("-blur", Num(1.0, 16.0), crate::i18n::Msg::new("tools.compileProfiles.help.rad.blur", "Blur the lightmap (bigger samples).")),
     sw("-blurclamp", Num(0.0, 1.0), crate::i18n::Msg::new("tools.compileProfiles.help.rad.blurclamp", "Keep blur out of shadow edges, 0 to 1.")),
     sw("-nobleedfix", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.rad.nobleedfix", "Don't fix light bleeding through walls with big blur.")),
-    sw("-noemitterrange", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.rad.noemitterrange", "Don't fix pointy texture lights.")),
+    sw("-noemitterrange", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.rad.noemitterrange", "Don't fix the sharp bright spots small texture lights make.")),
     sw("-pcf", Int(1, 8), crate::i18n::Msg::new("tools.compileProfiles.help.rad.pcf", "Softer shadow edges: samples per axis, 1 (off) to 8.")),
     sw("-drawoverload", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.rad.drawoverload", "Show the spots that are too bright.")),
 ];

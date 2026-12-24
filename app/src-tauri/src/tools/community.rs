@@ -2409,7 +2409,7 @@ pub fn readiness(m: &MapFile, reports: &Path) -> Readiness {
     }
     let missing_tex = doc["textures"]["missing"].as_array().map(|a| a.len()).unwrap_or(0);
     if missing_tex > 0 {
-        r.file_warnings.push(crate::i18n::Msg::plural("tools.community.missingTextures", "{{count}} texture isn't in any texture file here; players would see a checkerboard. Fix it in the map doctor first.", "{{count}} textures aren't in any texture file here; players would see a checkerboard. Fix it in the map doctor first.").count(missing_tex).en());
+        r.file_warnings.push(crate::i18n::Msg::plural("tools.community.missingTextures", "{{count}} texture isn't in any texture file here; players would see a checkerboard. Fix it in the map doctor first.", "{{count}} textures aren't in any texture file here; players would see a checkerboard. Fix them in the map doctor first.").count(missing_tex).en());
     }
     // the files that go with it: where the game looks and not something every player has
     let f = crate::mapcopy::Finder::default();
