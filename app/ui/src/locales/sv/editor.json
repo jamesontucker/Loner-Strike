@@ -354,7 +354,11 @@
     "compilingName": "Kompilerar {{name}}",
     "joining": "Ansluter…",
     "noGameTitle": "Kompilering kräver spelet",
-    "noGameNeed": "Bankompilatorn bygger med spelets egna texturer, och ”Speltesta” öppnar banan i spelet, så båda behöver Counter-Strike 1.6 eller Condition Zero på den här datorn. Du kan bygga och spara banan under tiden."
+    "noGameNeed": "Bankompilatorn bygger med spelets egna texturer, och ”Speltesta” öppnar banan i spelet, så båda behöver Counter-Strike 1.6 eller Condition Zero på den här datorn. Du kan bygga och spara banan under tiden.",
+    "problemCount_one": "{{count}} problem",
+    "problemCount_other": "{{count}} problem",
+    "warningCount_one": "{{count}} varning",
+    "warningCount_other": "{{count}} varningar"
   },
   "componentPanel": {
     "searchComponents": "Sök komponenter",
@@ -1005,7 +1009,10 @@
       "path": "Väg",
       "area": "Område",
       "spot": "Plats"
-    }
+    },
+    "needsTag_one": "behöver {{count}}",
+    "needsTag_other": "behöver {{count}}",
+    "readyTag": "klar"
   },
   "layout": {
     "whatTheColorsMean": "Vad färgerna betyder",
