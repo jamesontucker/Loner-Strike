@@ -578,7 +578,10 @@ pub fn profiles_db(s: &Store) -> String {
     order.sort_by_key(|f| !f.always);
     for f in order {
         let Ok(p) = player_of(&f.card, &f.id, "") else { continue };
-        out.push(format!("LSFriend {}", night::safe_name(&p.name)));
+        // (quoted, as Career's are: the game's parser splits on spaces, so `LSFriend Big Joe` stopped
+        // the whole file at "Joe": the friends after it and the style's own bots never loaded, the
+        // bot count fell to however many friends came before it, and the rest couldn't join)
+        out.push(format!("LSFriend \"{}\"", night::safe_name(&p.name)));
         out.push(format!("\tSkill = {}", night::profile_skill(&p)));
         out.push(format!("\tAggression = {}", p.stats.aggression.min(100)));
         out.push(format!("\tTeamwork = {}", p.stats.teamwork.min(100)));
@@ -1086,11 +1089,11 @@ mod tests {
         assert!(db.contains("Template LSFriend\r\n\tSkill = 60"));
         assert!(db.contains("\tDifficulty = EASY+NORMAL+HARD+EXPERT"));
         // invited only, always-bring first; skill from the card like a Career night's
-        let mira = db.find("LSFriend Mira").unwrap();
-        let nap = db.find("LSFriend Sable").unwrap();
-        assert!(mira < nap && !db.contains("LSFriend Vex"));
+        let mira = db.find("LSFriend \"Mira\"").unwrap();
+        let nap = db.find("LSFriend \"Sable\"").unwrap();
+        assert!(mira < nap && !db.contains("Vex"));
         let p = player_of(&s.friends[0].card, "x", "").unwrap();
-        assert!(db.contains(&format!("LSFriend Sable\r\n\tSkill = {}\r\n\tAggression = 40\r\n\tTeamwork = 70\r\n\tWeaponPreference = ak47", night::profile_skill(&p))));
+        assert!(db.contains(&format!("LSFriend \"Sable\"\r\n\tSkill = {}\r\n\tAggression = 40\r\n\tTeamwork = 70\r\n\tWeaponPreference = ak47", night::profile_skill(&p))));
         // not stronger than a stranger with the same numbers
         let stranger = Player { stats: p.stats.clone(), ..Default::default() };
         assert_eq!(night::profile_skill(&p), night::profile_skill(&stranger));
@@ -1098,6 +1101,28 @@ mod tests {
         let c = compose(&db, "BotProfile_Pub.db", "Default\r\n\tSkill = 50\r\nEnd\r\n");
         assert!(c.starts_with("// friends + BotProfile_Pub.db\r\n// Written by Loner-Strike: your invited bot friends"));
         assert!(c.ends_with("End\r\n\r\nDefault\r\n\tSkill = 50\r\nEnd\r\n"), "{c}");
+    }
+
+    #[test]
+    fn friends_with_spaces_in_their_names_dont_stop_the_profile_file() {
+        // (2.0.0 bug: "LSFriend Big Joe" ended the game's reading of the file at "Joe", so the friends
+        // after it and the whole style file never loaded, and the bot count fell to the friends before it)
+        let mut s = Store::default();
+        let names = ["Sable", "Big Joe", "[TAG] Mira", "xX dead eye Xx", "Ñandú", "End", "Vex"];
+        for n in names {
+            let id = add(&mut s, &card(n, 60), "made", 1).unwrap();
+            update(&mut s, &id, &Change { invited: Some(true), ..Default::default() }).unwrap();
+        }
+        let db = profiles_db(&s);
+        let style = "Default\r\n\tSkill = 50\r\nEnd\r\n\r\nTemplate Pro\r\n\tSkill = 90\r\nEnd\r\n\r\nPro Stranger\r\n\tAggression = 40\r\nEnd\r\n";
+        let f = crate::tools::botprofile_db::parse(&compose(&db, "BotProfile_Pub.db", style));
+        let strict: Vec<_> = f.notes.iter().filter(|n| n.strict).collect();
+        assert!(strict.is_empty(), "the game would stop reading: {strict:?}\n{db}");
+        let got: Vec<&str> = f.bots.iter().map(|b| b.name.as_str()).collect();
+        let mut want: Vec<&str> = names.to_vec();
+        want.push("Stranger");
+        assert_eq!(got, want, "{db}");
+        assert!(f.bots.iter().take(names.len()).all(|b| b.templates == ["LSFriend"]));
     }
 
     #[test]
@@ -1115,7 +1140,7 @@ mod tests {
         assert_eq!(FRIENDS_INI, "botfriends.ini");
         update(&mut s, &a, &Change { invited: Some(true), ..Default::default() }).unwrap();
         write_game_files(&data, &s).unwrap();
-        assert!(std::fs::read_to_string(data.join(PROFILES_FILE)).unwrap().contains("LSFriend Sable"));
+        assert!(std::fs::read_to_string(data.join(PROFILES_FILE)).unwrap().contains("LSFriend \"Sable\""));
         update(&mut s, &a, &Change { invited: Some(false), ..Default::default() }).unwrap();
         write_game_files(&data, &s).unwrap();
         assert!(!data.join(PROFILES_FILE).exists());

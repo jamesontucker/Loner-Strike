@@ -108,6 +108,25 @@ test("Play: at most 8 friends come, with a clear note", async ({ page }) => {
   await expect(row.getByRole("checkbox", { name: "Bring Pal9" })).toBeChecked();
 });
 
+test("Play: more friends ticked than bots is said even with the row folded", async ({ page }) => {
+  // (a 2.0.0 report: 7 friends invited, fewer came and nothing said why)
+  const list = LIST();
+  const base = list.friends[2];
+  list.friends = Array.from({ length: 7 }, (_, i) => ({ ...structuredClone(base), id: `f${i + 1}`, card: { ...base.card, name: `Pal ${i + 1}` }, invited: true, always: false }));
+  list.notes = [];
+  const { errors } = await openPlay(page, friends(list));
+  const row = page.locator(".bf-row");
+  await expect(row.locator(".bf-count")).toHaveText("7 coming (up to 8)");
+  await expect(row.getByTestId("bf-over")).toHaveCount(0);
+  await page.getByRole("group", { name: "Bots" }).getByRole("button", { name: "5", exact: true }).click();
+  await expect(row.locator(".bf-item")).toHaveCount(0);
+  await expect(row.getByTestId("bf-over")).toHaveText("Only 5 bots in this game: the first 5 friends come (always bring first).");
+  await expect(row.getByTestId("bf-over")).toHaveClass(/bf-warn/);
+  await page.getByRole("group", { name: "Bots" }).getByRole("button", { name: "9", exact: true }).click();
+  await expect(row.getByTestId("bf-over")).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
 test("Play: who was in your last game, with Add friend", async ({ page }) => {
   const f = friends();
   await openPlay(page, f);

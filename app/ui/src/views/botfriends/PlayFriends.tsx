@@ -88,10 +88,12 @@ export function FriendsRow({ bots }: { bots: number }) {
         </ul>
       )}
       {open && (warn || full) && v.friends.length > v.maxInvited && <p className={warn ? "bf-warn" : "muted bf-small"} role={warn ? "alert" : undefined}>{t("row.max")}</p>}
-      {open && coming > 0 && (
-        <p className="muted bf-small">
-          {coming > bots ? t("row.countOver", { bots }) : t("row.countNote", { bots, friends: coming, rest: bots - coming })}
-        </p>
+      {/* (more friends ticked than the bot count: said folded or open, as a warning, so nobody
+          wonders where the rest went; the bot count is the most that come, friends first) */}
+      {coming > bots ? (
+        <p className="bf-warn" role="status" data-testid="bf-over">{t("row.countOver", { bots })}</p>
+      ) : open && coming > 0 && (
+        <p className="muted bf-small">{t("row.countNote", { bots, friends: coming, rest: bots - coming })}</p>
       )}
       {(open || v.friends.length === 0) && <button type="button" className="link inline bf-manage" onClick={() => {
         try {
