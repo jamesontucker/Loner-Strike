@@ -622,7 +622,7 @@ fn send_map(hl: &Path, map: &str) -> Result<Value, String> {
         parts.push(Said::new(crate::i18n::Msg::plural("navs.serversHadIt", "{{names}} already has it or a newer one.", "{{names}} already have it or a newer one.").count(had.len())).names("names", &had));
     }
     if !other.is_empty() {
-        parts.push(Said::new(crate::i18n::Msg::plural("navs.serversOtherMap", "{{names}} has a different version of the map, so it was left as it was.", "{{names}} have a different version of the map, so they were left as it was.").count(other.len())).names("names", &other));
+        parts.push(Said::new(crate::i18n::Msg::plural("navs.serversOtherMap", "{{names}} has a different version of the map, so the bots' file there was left as it was.", "{{names}} have a different version of the map, so the bots' files there were left as they were.").count(other.len())).names("names", &other));
     }
     if !failed.is_empty() {
         parts.push(Said::new(crate::i18n::Msg::plural("navs.serversUnreachable", "Couldn't reach {{names}}. It goes up with the next sync.", "Couldn't reach {{names}}. It goes up with the next sync.").count(failed.len())).names("names", &failed));
