@@ -597,42 +597,44 @@ export default function People() {
       ]}>
 
       {tab === "kinds" && (
-        <div className="pp-kinds">
-          <div className="panel pp-list">
-            <input className="search" type="search" placeholder={tx("searchKinds")} aria-label={tx("searchKindsPeople")} value={q} onChange={(e) => setQ(e.target.value)} />
-            <ul role="listbox" aria-label={tx("kindsPeople")}>
-              {filtered.map(({ a, i }, k) => (
-                <li key={i}>
-                  {(k === 0 || filtered[k - 1].a.group !== a.group) && <span className="pp-group">{groupLabel(a.group)}</span>}
-                  <button type="button" role="option" aria-selected={i === sel} className={`pp-item${i === sel ? " on" : ""}`} onClick={() => setSel(i)}>
-                    <span>{archLabel(a.name)}</span>
-                    {archProblems(i).some((p) => p.error) ? <span className="pp-dot err" title={tx("somethingFix")} /> : <span className="muted pp-w">{a.weight}</span>}
-                  </button>
-                </li>
-              ))}
-              {filtered.length === 0 && <li className="muted pp-none">{tx("noKindMatches")}</li>}
-            </ul>
-            <div className="row pp-list-actions">
-              <button type="button" className="btn small" onClick={add}>
-                {tx("add")}
-              </button>
-              <button type="button" className="btn small" disabled={!arch} onClick={duplicate}>
-                {tx("duplicate")}
-              </button>
-              <button type="button" className="btn small danger" disabled={!arch || people.archetypes.length <= 1} onClick={remove}>
-                {tx("remove")}
-              </button>
+        <div className="pp-kinds-box">
+          <div className="pp-kinds">
+            <div className="panel pp-list">
+              <input className="search" type="search" placeholder={tx("searchKinds")} aria-label={tx("searchKindsPeople")} value={q} onChange={(e) => setQ(e.target.value)} />
+              <ul role="listbox" aria-label={tx("kindsPeople")}>
+                {filtered.map(({ a, i }, k) => (
+                  <li key={i}>
+                    {(k === 0 || filtered[k - 1].a.group !== a.group) && <span className="pp-group">{groupLabel(a.group)}</span>}
+                    <button type="button" role="option" aria-selected={i === sel} className={`pp-item${i === sel ? " on" : ""}`} onClick={() => setSel(i)}>
+                      <span>{archLabel(a.name)}</span>
+                      {archProblems(i).some((p) => p.error) ? <span className="pp-dot err" title={tx("somethingFix")} /> : <span className="muted pp-w">{a.weight}</span>}
+                    </button>
+                  </li>
+                ))}
+                {filtered.length === 0 && <li className="muted pp-none">{tx("noKindMatches")}</li>}
+              </ul>
+              <div className="row pp-list-actions">
+                <button type="button" className="btn small" onClick={add}>
+                  {tx("add")}
+                </button>
+                <button type="button" className="btn small" disabled={!arch} onClick={duplicate}>
+                  {tx("duplicate")}
+                </button>
+                <button type="button" className="btn small danger" disabled={!arch || people.archetypes.length <= 1} onClick={remove}>
+                  {tx("remove")}
+                </button>
+              </div>
             </div>
-          </div>
-          <div className="panel">
-            {arch ? (
-              <>
-                <h3>{archLabel(arch.name)}</h3>
-                <KindForm arch={arch} index={sel} people={people} catalog={catalog} groups={groups} problems={archProblems(sel)} who={who} hobbyName={hobbyName} onChange={(a) => setArch(sel, a)} />
-              </>
-            ) : (
-              <Empty plain title={tx("noKindsPeople")} text={tx("addOneStartLoner")} />
-            )}
+            <div className="panel">
+              {arch ? (
+                <>
+                  <h3>{archLabel(arch.name)}</h3>
+                  <KindForm arch={arch} index={sel} people={people} catalog={catalog} groups={groups} problems={archProblems(sel)} who={who} hobbyName={hobbyName} onChange={(a) => setArch(sel, a)} />
+                </>
+              ) : (
+                <Empty plain title={tx("noKindsPeople")} text={tx("addOneStartLoner")} />
+              )}
+            </div>
           </div>
         </div>
       )}
