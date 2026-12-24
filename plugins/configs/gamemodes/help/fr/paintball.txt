@@ -1,0 +1,7 @@
+PAINTBALL
+
+ Une touche et tu es éliminé, jusqu'à ce que ton tireur le soit aussi.
+
+ /pbgun   choisir ton lanceur de paintball
+
+/help general  le menu et les votes   /help addons  add-ons

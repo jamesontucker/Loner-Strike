@@ -1,0 +1,12 @@
+CORSE
+
+ Guida o corri fino al traguardo, o fai i giri di un circuito. L'ordine
+ d'arrivo è sullo schermo; il vincitore prende 3 punti, il secondo 2,
+ tutti gli altri che finiscono 1.
+
+ /race   la classifica
+
+ Giri, scontri tra piloti e l'attesa dopo il vincitore sono in
+ F3 > Impostazioni match.
+
+/help general  il menu e le votazioni   /help addons  add-on

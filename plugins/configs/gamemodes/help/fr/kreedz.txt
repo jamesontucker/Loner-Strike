@@ -1,0 +1,7 @@
+KREEDZ (escalade)
+
+ Grimpe la map contre la montre, avec des checkpoints et un top 15.
+
+ /menu   le menu d'escalade : checkpoints, chrono, top 15
+
+/help general  le menu et les votes   /help addons  add-ons

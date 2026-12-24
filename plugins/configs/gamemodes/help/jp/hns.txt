@@ -1,0 +1,8 @@
+HIDE AND SEEK
+
+ T が隠れ、そのあと CT がナイフで探します。隠れる側は
+ フラッシュバン持ち。鬼は隠れる時間中、何も見えません。
+
+ /hnshelp   モード専用のヘルプ
+
+/help general  メニューと投票   /help addons  アドオン

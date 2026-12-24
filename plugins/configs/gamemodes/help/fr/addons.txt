@@ -1,0 +1,10 @@
+ADD-ONS - activés dans F3 > Add-ons
+
+ Grappin          assigne une touche à +hook (bind v +hook), maintiens-la
+ Parachute        maintiens saut pendant la chute
+ Roll the Dice    /rtd pour un bonus ou une malédiction au hasard
+ Musique de fin   /music l'active ou la désactive pour toi
+ Sons Quake       first blood, multi kills et plus
+ Ultimate gore    sang, morceaux et éclaboussures
+
+/help  l'aide de ce mode     /help general  le menu et les votes

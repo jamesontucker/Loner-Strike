@@ -1,0 +1,7 @@
+死鬥
+
+ 死後立刻在隨機位置重生。
+
+ /guns   重新選擇武器
+
+/help general  選單與投票   /help addons  擴充功能

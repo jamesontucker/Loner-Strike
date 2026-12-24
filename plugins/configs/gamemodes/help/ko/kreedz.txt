@@ -1,0 +1,7 @@
+KREEDZ (점프맵)
+
+ 시간을 재며 맵을 올라요. 체크포인트와 Top 15가 있어요.
+
+ /menu   KZ 메뉴: 체크포인트, 타이머, Top 15
+
+/help general  메뉴와 투표   /help addons  애드온

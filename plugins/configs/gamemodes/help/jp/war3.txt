@@ -1,0 +1,10 @@
+WARCRAFT 3
+
+ 種族を選んでXPを稼ぎ、スキル、アイテム、アルティメットを強化。
+ XPは保存されます。
+
+ /war3menu     Warcraft 3 メニュー
+ /changerace   種族を変更
+ /shopmenu     アイテムを買う
+
+/help general  メニューと投票   /help addons  アドオン

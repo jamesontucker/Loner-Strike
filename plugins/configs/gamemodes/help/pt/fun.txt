@@ -1,0 +1,6 @@
+FUN
+
+ O mapa tal como foi feito: os seus botões (carrega em E), teletransportes,
+ arenas, atrações e armas. Sem bomba nem reféns.
+
+/help general  o menu e as votações   /help addons  complementos

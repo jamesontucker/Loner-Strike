@@ -1,0 +1,8 @@
+LAST STAND
+
+ Difendi l'avamposto dalle ondate di creature. Compra tra un'ondata
+ e l'altra, ripiega col team se cede un cancello e rianima i caduti.
+
+ /ls   l'aiuto della modalità
+
+/help general  il menu e le votazioni   /help addons  add-on

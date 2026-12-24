@@ -1,0 +1,8 @@
+HIDE AND SEEK
+
+ Les terroristes se cachent, puis les antiterroristes les cherchent
+ au couteau. Les T ont des flashs ; les CT sont aveugles au début.
+
+ /hnshelp   l'aide du mode
+
+/help general  le menu et les votes   /help addons  add-ons

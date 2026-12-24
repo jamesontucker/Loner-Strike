@@ -1,0 +1,8 @@
+TOUR OF DUTY（Condition Zero）
+
+ 任務包在 Condition Zero 的 Tour of Duty 畫面選擇。
+ 任務期間遊戲模式會自動暫停，
+ 回到一般對戰時就會恢復。
+ F3 裡的機器人設定在任務中一樣有效。
+
+/help general  選單與投票

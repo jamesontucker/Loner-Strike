@@ -1,0 +1,8 @@
+HIDE AND SEEK
+
+ T 先躲，接著 CT 拿刀去找。躲的一方有閃光彈；
+ 躲藏時間內，找的一方什麼都看不到。
+
+ /hnshelp   模式內建的說明
+
+/help general  選單與投票   /help addons  擴充功能

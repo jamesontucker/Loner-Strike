@@ -1,0 +1,10 @@
+MATCH (5v5)
+
+ Échauffement, puis tous tapent /ready. Un round couteau choisit les camps.
+
+ /ready /notready   le match démarre quand tous sont prêts
+ /score /match      le score et l'état du match
+ /stay /switch      les gagnants du round couteau choisissent un camp
+ /pause /unpause    capitaines et admins, au prochain freeze time
+
+/help general  le menu et les votes

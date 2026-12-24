@@ -1,0 +1,10 @@
+WARCRAFT 3
+
+ 選一個種族，賺經驗值，升級技能、道具和終極技能。
+ 經驗值會保存。
+
+ /war3menu     Warcraft 3 選單
+ /changerace   換種族
+ /shopmenu     買道具
+
+/help general  選單與投票   /help addons  擴充功能

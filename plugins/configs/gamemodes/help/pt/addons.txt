@@ -1,0 +1,10 @@
+COMPLEMENTOS - ligados em F3 > Complementos
+
+ Gancho           associa uma tecla a +hook (bind v +hook) e mantém-na
+ Paraquedas       mantém o salto premido enquanto cais
+ Roll the Dice    /rtd para um bónus ou uma maldição aleatória
+ Música final     /music liga-a ou desliga-a para ti
+ Sons do Quake    first blood, multi kills e mais
+ Ultimate gore    sangue, pedaços e salpicos
+
+/help  a ajuda deste modo     /help general  o menu e as votações

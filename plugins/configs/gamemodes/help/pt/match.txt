@@ -1,0 +1,10 @@
+PARTIDA (5v5)
+
+ Aquecimento e depois todos escrevem /ready. A ronda de facas dá os lados.
+
+ /ready /notready   a partida começa quando todos estiverem prontos
+ /score /match      o resultado e o estado da partida
+ /stay /switch      quem ganha a ronda de facas escolhe o lado
+ /pause /unpause    capitães e admins, no próximo freeze time
+
+/help general  o menu e as votações

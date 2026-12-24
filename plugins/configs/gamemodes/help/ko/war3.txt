@@ -1,0 +1,10 @@
+WARCRAFT 3
+
+ 종족을 고르고 XP를 모아 스킬, 아이템, 궁극기를 올리세요.
+ XP는 저장돼요.
+
+ /war3menu     Warcraft 3 메뉴
+ /changerace   종족 바꾸기
+ /shopmenu     아이템 구매
+
+/help general  메뉴와 투표   /help addons  애드온

@@ -1,0 +1,9 @@
+SUPERHERO
+
+ レベルを上げてヒーローを選ぼう。ヒーローごとに固有の能力があります。
+
+ /herolist         全ヒーロー
+ /myheroes         自分のヒーロー
+ /drop <ヒーロー>  ヒーローを外す
+
+/help general  メニューと投票   /help addons  アドオン

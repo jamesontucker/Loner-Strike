@@ -1,0 +1,7 @@
+PAINTBALL
+
+ 한 방 맞으면 아웃. 나를 맞힌 사람이 아웃되면 다시 들어와요.
+
+ /pbgun   페인트볼 총 고르기
+
+/help general  메뉴와 투표   /help addons  애드온

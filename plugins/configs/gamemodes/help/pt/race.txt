@@ -1,0 +1,12 @@
+CORRIDAS
+
+ Conduz ou corre até à meta, ou faz as voltas de um circuito. A ordem
+ de chegada aparece no ecrã; o vencedor ganha 3 pontos, o segundo 2 e
+ todos os outros que terminam 1.
+
+ /race   a classificação
+
+ Voltas, lutas entre pilotos e a espera depois do vencedor estão em
+ F3 > Definições da partida.
+
+/help general  o menu e as votações   /help addons  complementos

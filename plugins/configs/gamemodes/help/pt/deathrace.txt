@@ -1,0 +1,13 @@
+DEATH RACE
+
+ Todos correm o percurso de faca. Toca numa caixa para a partir:
+ velocidade, gravidade, godmode, vida, colete, granada ou uzi de 3 balas.
+ Foge das caixas mortais. As caixas de gelo, droga e tremor abrandam-te.
+ Ganha o primeiro a carregar no botão da meta, e o último vivo também.
+
+ /checkpoint  volta ao teu checkpoint (com a reencarnação ligada)
+ /respawn     volta à corrida (com a reencarnação ligada)
+
+ O respawn e o cone de aspiração estão em F3 > Definições da partida.
+
+/help general  o menu e as votações   /help addons  complementos

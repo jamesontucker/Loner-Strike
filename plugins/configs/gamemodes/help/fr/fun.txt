@@ -1,0 +1,6 @@
+FUN
+
+ La map telle qu'elle est construite : ses boutons (appuie sur E),
+ téléporteurs, arènes, manèges et armes. Ni bombe ni otages.
+
+/help general  le menu et les votes   /help addons  add-ons

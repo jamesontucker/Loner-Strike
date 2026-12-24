@@ -1,0 +1,13 @@
+DEATH RACE
+
+ Tutti corrono il percorso col coltello. Tocca una cassa per romperla:
+ velocità, gravità, godmode, vita, armatura, granata o uzi da 3 colpi.
+ Evita le casse mortali. Le casse gelo, droga e scossa ti rallentano.
+ Vince il primo che preme il pulsante d'arrivo, e anche l'ultimo vivo.
+
+ /checkpoint  torna al tuo checkpoint (con la reincarnazione attiva)
+ /respawn     torna in gara (con la reincarnazione attiva)
+
+ Respawn e scia sono in F3 > Impostazioni match.
+
+/help general  il menu e le votazioni   /help addons  add-on

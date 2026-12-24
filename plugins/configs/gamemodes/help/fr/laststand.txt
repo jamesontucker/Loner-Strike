@@ -1,0 +1,8 @@
+LAST STAND
+
+ Défends l'avant-poste contre des vagues de créatures. Achète entre
+ les vagues, recule avec l'équipe si une porte cède, ranime les tombés.
+
+ /ls   l'aide du mode
+
+/help general  le menu et les votes   /help addons  add-ons
