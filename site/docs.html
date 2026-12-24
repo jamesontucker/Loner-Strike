@@ -1079,6 +1079,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
     <li>With <b>Typed chat</b> Off they don't listen at all. Set low, they follow orders but say less.</li>
     <li>Lines starting with <code>/</code> or <code>!</code> are commands, so bots ignore them.</li>
     <li>Lots of lines in a few seconds make them stop listening for a bit.</li>
+    <li>Talking on the mic? <a href="#voice">Voice commands</a> are off until you turn them on (<a href="#bots-cant-hear">why bots can't hear you</a>).</li>
     <li>A dead bot can't go anywhere, though it may answer.</li>
   </ul>
 </section>
@@ -4524,6 +4525,17 @@ lsctl logs        the last 100 console lines</code></pre>
   <p>Yes, all of them. On a Mac the map compiler runs through CrossOver, in your game's bottle; on Linux it runs natively (<a href="#linux">more</a>).</p>
   <h2 id="where-files">Where are its files? <a class="anchor" href="#where-files" aria-label="Link to this">#</a></h2>
   <p>Settings › <b>Storage</b> (where you can also clear downloads), and Settings › Game › <b>Servers folder</b>.</p>
+  <h2 id="bots-cant-hear">Why can't the bots hear me? <a class="anchor" href="#bots-cant-hear" aria-label="Link to this">#</a></h2>
+  <p>Voice commands are off until you turn them on, and the first time they download the speech models.</p>
+  <ul>
+    <li><b>In your own game</b>: <b>Bots</b> › <b>AI &amp; voice</b> › <b>Talk to the bots</b>. Pick <b>Push to talk</b> or <b>Always on</b>, pick your microphone and press <b>Test</b> (<a href="#voice-play">more</a>). It listens only while you host a game from Play.</li>
+    <li><b>On a server</b>: its <b>AI &amp; voice</b> tab, then turn on <b>Bots understand voice chat</b> (<a href="#voice-setup">more</a>).</li>
+    <li><b>On a Mac</b>, allow Loner-Strike under System Settings › Privacy &amp; Security › Microphone.</li>
+  </ul>
+  <h2 id="bots-silent">Why don't the bots talk out loud? <a class="anchor" href="#bots-silent" aria-label="Link to this">#</a></h2>
+  <p>Turn on <b>Bots talk on the mic</b> under <b>Bot voices</b> (<b>Bots</b> › <b>AI &amp; voice</b>). The voice pack (195 MB) downloads the first time you host a game; until then bots type. <b>Talk vs type</b> sets how much they say. For bots to say anything out loud, not just the pack's lines, turn on <a href="#live-lines">Live lines</a> (<a href="#bot-voices">more</a>).</p>
+  <h2 id="bots-canned">Why do the bots' replies sound canned? <a class="anchor" href="#bots-canned" aria-label="Link to this">#</a></h2>
+  <p>Without <b>AI Conversation</b>, bots answer from written lines. Turn on <b>Use AI Conversation</b> under <b>Bots</b> › <b>AI &amp; voice</b>; the first time it downloads the model (<a href="#ai-conversation">more</a>).</p>
   <h2 id="diagnostics">Still stuck? Send diagnostics <a class="anchor" href="#diagnostics" aria-label="Link to this">#</a></h2>
   <p>In <b>Settings</b> › <b>Help</b>, click <b>Copy</b> next to <b>Copy diagnostics</b>: a short report (version, game folders, what's installed, recent errors) with no passwords. Paste it in a <a href="https://github.com/jamesontucker/Loner-Strike/issues">GitHub issue</a>; <b>Report a problem</b> opens one.</p>
 </section>
