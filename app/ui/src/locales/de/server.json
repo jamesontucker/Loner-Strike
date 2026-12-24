@@ -1822,7 +1822,11 @@
       "filesMissing": "llama-server konnte nicht starten: eine seiner Dateien fehlt oder ist beschädigt ({{code}}). Vielleicht hat ein Virenscanner sie entfernt: entferne das Modell für KI-Gespräche und lade es neu herunter.",
       "llamaCppDownloadMissing": "Im Download von llama.cpp fehlt llama-server.",
       "outOfMemory": "llama-server hatte nicht genug Arbeitsspeicher ({{code}}). Schließ andere Programme oder wähl das Modell „Leicht“.",
-      "stoppedUnexpectedly": "llama-server wurde unerwartet beendet ({{code}})."
+      "stoppedUnexpectedly": "llama-server wurde unerwartet beendet ({{code}}).",
+      "killedOutOfMemory": "llama-server wurde vom System beendet ({{code}}), wahrscheinlich weil der Arbeitsspeicher des Computers voll war. Schließ andere Programme oder wähl das Modell „Leicht“.",
+      "missingLibrary": "llama-server konnte nicht starten: Diesem Computer fehlt die Systembibliothek {{lib}}. Installiere sie mit dem Paketmanager deines Systems und schalte KI-Gespräche dann wieder ein.",
+      "missingLibraryPackage": "llama-server konnte nicht starten: Diesem Computer fehlt die Systembibliothek {{lib}} (das Paket heißt meist {{package}}). Installiere sie mit dem Paketmanager deines Systems und schalte KI-Gespräche dann wieder ein.",
+      "systemTooOld": "llama-server konnte nicht starten: Die Systembibliotheken dieses Computers sind älter als nötig ({{version}}). Aktualisiere das System und schalte KI-Gespräche dann wieder ein."
     },
     "smarterChatDoesntRun": "KI-Gespräche laufen auf diesem Computertyp noch nicht.",
     "tooSlowSoAWritten": "Zu langsam, also würde eine vorgeschriebene Zeile genommen.",

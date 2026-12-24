@@ -1822,7 +1822,11 @@
       "filesMissing": "llama-server ei käynnistynyt: yksi sen tiedostoista puuttuu tai on vioittunut ({{code}}). Virustorjunta on voinut poistaa sen: poista Tekoälykeskustelun malli ja lataa se uudelleen.",
       "llamaCppDownloadMissing": "llama.cpp-latauksesta puuttuu llama-server.",
       "outOfMemory": "llama-serveriltä loppui muisti ({{code}}). Sulje muita ohjelmia tai valitse Kevyt-malli.",
-      "stoppedUnexpectedly": "llama-server pysähtyi odottamatta ({{code}})."
+      "stoppedUnexpectedly": "llama-server pysähtyi odottamatta ({{code}}).",
+      "killedOutOfMemory": "Järjestelmä pysäytti llama-serverin ({{code}}), luultavasti koska tietokoneelta loppui muisti. Sulje muita ohjelmia tai valitse Kevyt-malli.",
+      "missingLibrary": "llama-server ei käynnistynyt: tältä tietokoneelta puuttuu järjestelmäkirjasto {{lib}}. Asenna se järjestelmän paketinhallinnalla ja ota sitten Tekoälykeskustelu uudelleen käyttöön.",
+      "missingLibraryPackage": "llama-server ei käynnistynyt: tältä tietokoneelta puuttuu järjestelmäkirjasto {{lib}} (sen paketin nimi on yleensä {{package}}). Asenna se järjestelmän paketinhallinnalla ja ota sitten Tekoälykeskustelu uudelleen käyttöön.",
+      "systemTooOld": "llama-server ei käynnistynyt: tämän tietokoneen järjestelmäkirjastot ovat vanhempia kuin se tarvitsee ({{version}}). Päivitä järjestelmä ja ota sitten Tekoälykeskustelu uudelleen käyttöön."
     },
     "smarterChatDoesntRun": "Tekoälykeskustelu ei vielä toimi tämäntyyppisellä tietokoneella.",
     "tooSlowSoAWritten": "Liian hidas, joten käytettäisiin valmista repliikkiä.",

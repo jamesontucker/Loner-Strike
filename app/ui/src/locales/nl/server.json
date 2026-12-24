@@ -1822,7 +1822,11 @@
       "filesMissing": "llama-server kon niet starten: een van de bestanden ontbreekt of is beschadigd ({{code}}). Misschien heeft een virusscanner het verwijderd: verwijder het model van AI-gesprekken en download het opnieuw.",
       "llamaCppDownloadMissing": "In de download van llama.cpp ontbreekt llama-server.",
       "outOfMemory": "llama-server had te weinig geheugen ({{code}}). Sluit andere programma's, of kies het model “Licht”.",
-      "stoppedUnexpectedly": "llama-server is onverwacht gestopt ({{code}})."
+      "stoppedUnexpectedly": "llama-server is onverwacht gestopt ({{code}}).",
+      "killedOutOfMemory": "llama-server is door het systeem gestopt ({{code}}), waarschijnlijk omdat de computer te weinig geheugen had. Sluit andere programma's, of kies het model “Licht”.",
+      "missingLibrary": "llama-server kon niet starten: deze computer heeft de systeembibliotheek {{lib}} niet. Installeer hem met de pakketbeheerder van je systeem en zet AI-gesprekken daarna weer aan.",
+      "missingLibraryPackage": "llama-server kon niet starten: deze computer heeft de systeembibliotheek {{lib}} niet (het pakket heet meestal {{package}}). Installeer hem met de pakketbeheerder van je systeem en zet AI-gesprekken daarna weer aan.",
+      "systemTooOld": "llama-server kon niet starten: de systeembibliotheken van deze computer zijn ouder dan nodig ({{version}}). Werk het systeem bij en zet AI-gesprekken daarna weer aan."
     },
     "smarterChatDoesntRun": "AI-gesprekken draaien nog niet op dit soort computer.",
     "tooSlowSoAWritten": "Te traag, dus er zou een vaste zin gebruikt worden.",

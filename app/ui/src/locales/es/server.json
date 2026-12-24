@@ -1854,7 +1854,11 @@
       "filesMissing": "llama-server no pudo arrancar: uno de sus archivos falta o está dañado ({{code}}). Puede que un antivirus lo haya quitado: quita el modelo de Conversación con IA y vuelve a descargarlo.",
       "llamaCppDownloadMissing": "A la descarga de llama.cpp le falta llama-server.",
       "outOfMemory": "llama-server se quedó sin memoria ({{code}}). Cierra otros programas, o elige el modelo Ligero.",
-      "stoppedUnexpectedly": "llama-server se detuvo inesperadamente ({{code}})."
+      "stoppedUnexpectedly": "llama-server se detuvo inesperadamente ({{code}}).",
+      "killedOutOfMemory": "El sistema detuvo llama-server ({{code}}), muy probablemente porque la computadora se quedó sin memoria. Cierra otros programas o elige el modelo Ligero.",
+      "missingLibrary": "llama-server no pudo arrancar: esta computadora no tiene la biblioteca del sistema {{lib}}. Instálala con el gestor de paquetes de tu sistema y luego vuelve a activar Conversación con IA.",
+      "missingLibraryPackage": "llama-server no pudo arrancar: esta computadora no tiene la biblioteca del sistema {{lib}} (su paquete suele llamarse {{package}}). Instálala con el gestor de paquetes de tu sistema y luego vuelve a activar Conversación con IA.",
+      "systemTooOld": "llama-server no pudo arrancar: las bibliotecas del sistema de esta computadora son más viejas de lo que necesita ({{version}}). Actualiza el sistema y luego vuelve a activar Conversación con IA."
     },
     "smarterChatDoesntRun": "La Conversación con IA todavía no funciona en este tipo de computadora.",
     "tooSlowSoAWritten": "Demasiado lento, así que se usaría una línea escrita.",

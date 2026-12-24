@@ -1854,7 +1854,11 @@
       "filesMissing": "llama-server n-a putut porni: unul dintre fișierele lui lipsește sau e deteriorat ({{code}}). Poate l-a șters un antivirus: elimină modelul Conversației AI și descarcă-l din nou.",
       "llamaCppDownloadMissing": "Descărcării llama.cpp îi lipsește llama-server.",
       "outOfMemory": "llama-server a rămas fără memorie ({{code}}). Închide alte programe sau alege modelul Ușor.",
-      "stoppedUnexpectedly": "llama-server s-a oprit pe neașteptate ({{code}})."
+      "stoppedUnexpectedly": "llama-server s-a oprit pe neașteptate ({{code}}).",
+      "killedOutOfMemory": "llama-server a fost oprit de sistem ({{code}}), cel mai probabil pentru că calculatorul a rămas fără memorie. Închide alte programe sau alege modelul Ușor.",
+      "missingLibrary": "llama-server nu a putut porni: calculatorul ăsta nu are biblioteca de sistem {{lib}}. Instaleaz-o cu managerul de pachete al sistemului, apoi pornește din nou Conversația AI.",
+      "missingLibraryPackage": "llama-server nu a putut porni: calculatorul ăsta nu are biblioteca de sistem {{lib}} (pachetul ei se numește de obicei {{package}}). Instaleaz-o cu managerul de pachete al sistemului, apoi pornește din nou Conversația AI.",
+      "systemTooOld": "llama-server nu a putut porni: bibliotecile de sistem ale calculatorului ăstuia sunt mai vechi decât îi trebuie ({{version}}). Actualizează sistemul, apoi pornește din nou Conversația AI."
     },
     "smarterChatDoesntRun": "Conversația AI nu merge încă pe genul ăsta de calculator.",
     "tooSlowSoAWritten": "Prea lent, așa că s-ar folosi o replică scrisă.",

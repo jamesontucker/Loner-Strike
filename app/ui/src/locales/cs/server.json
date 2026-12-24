@@ -1854,7 +1854,11 @@
       "filesMissing": "llama-server se nemohl spustit: jeden z jeho souborů chybí nebo je poškozený ({{code}}). Možná ho odstranil antivirus: odeber model AI konverzace a stáhni ho znovu.",
       "llamaCppDownloadMissing": "Ve staženém llama.cpp chybí llama-server.",
       "outOfMemory": "llama-serveru došla paměť ({{code}}). Zavři jiné programy, nebo vyber model Lehký.",
-      "stoppedUnexpectedly": "llama-server se nečekaně zastavil ({{code}})."
+      "stoppedUnexpectedly": "llama-server se nečekaně zastavil ({{code}}).",
+      "killedOutOfMemory": "Systém zastavil llama-server ({{code}}), nejspíš proto, že počítači došla paměť. Zavři jiné programy nebo vyber model Lehký.",
+      "missingLibrary": "llama-server se nepodařilo spustit: na tomto počítači chybí systémová knihovna {{lib}}. Nainstaluj ji správcem balíčků svého systému a pak znovu zapni AI konverzaci.",
+      "missingLibraryPackage": "llama-server se nepodařilo spustit: na tomto počítači chybí systémová knihovna {{lib}} (její balíček se obvykle jmenuje {{package}}). Nainstaluj ji správcem balíčků svého systému a pak znovu zapni AI konverzaci.",
+      "systemTooOld": "llama-server se nepodařilo spustit: systémové knihovny tohoto počítače jsou starší, než potřebuje ({{version}}). Aktualizuj systém a pak znovu zapni AI konverzaci."
     },
     "smarterChatDoesntRun": "AI konverzace na tomto typu počítače zatím neběží.",
     "tooSlowSoAWritten": "Moc pomalé, takže by se použila napsaná hláška.",

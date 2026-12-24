@@ -1854,7 +1854,11 @@
       "filesMissing": "llama-server nepavyko pasileisti: trūksta vieno iš jo failų arba jis sugadintas ({{code}}). Gal jį pašalino antivirusinė programa: pašalink DI pokalbių modelį ir atsisiųsk jį iš naujo.",
       "llamaCppDownloadMissing": "llama.cpp atsisiuntime trūksta llama-server.",
       "outOfMemory": "llama-server pritrūko atminties ({{code}}). Uždaryk kitas programas arba pasirink modelį „Lengvas“.",
-      "stoppedUnexpectedly": "llama-server netikėtai sustojo ({{code}})."
+      "stoppedUnexpectedly": "llama-server netikėtai sustojo ({{code}}).",
+      "killedOutOfMemory": "Sistema sustabdė llama-server ({{code}}), greičiausiai todėl, kad kompiuteriui pritrūko atminties. Uždaryk kitas programas arba pasirink Lengvą modelį.",
+      "missingLibrary": "Nepavyko paleisti llama-server: šiame kompiuteryje nėra sisteminės bibliotekos {{lib}}. Įdiek ją savo sistemos paketų tvarkykle, tada vėl įjunk DI pokalbius.",
+      "missingLibraryPackage": "Nepavyko paleisti llama-server: šiame kompiuteryje nėra sisteminės bibliotekos {{lib}} (jos paketas paprastai vadinasi {{package}}). Įdiek ją savo sistemos paketų tvarkykle, tada vėl įjunk DI pokalbius.",
+      "systemTooOld": "Nepavyko paleisti llama-server: šio kompiuterio sisteminės bibliotekos senesnės, nei jam reikia ({{version}}). Atnaujink sistemą, tada vėl įjunk DI pokalbius."
     },
     "smarterChatDoesntRun": "DI pokalbiai tokio tipo kompiuteryje dar neveikia.",
     "tooSlowSoAWritten": "Per lėta, todėl būtų naudojama paruošta eilutė.",

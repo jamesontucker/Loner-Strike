@@ -1790,7 +1790,11 @@
       "filesMissing": "llama-server를 시작하지 못했어요: 파일 하나가 없거나 손상됐어요 ({{code}}). 백신이 지웠을 수 있어요: AI 대화 모델을 제거하고 다시 다운로드하세요.",
       "llamaCppDownloadMissing": "llama.cpp 다운로드에 llama-server가 없어요.",
       "outOfMemory": "llama-server의 메모리가 부족해요 ({{code}}). 다른 프로그램을 닫거나 라이트 버전 모델을 고르세요.",
-      "stoppedUnexpectedly": "llama-server가 예기치 않게 멈췄어요 ({{code}})."
+      "stoppedUnexpectedly": "llama-server가 예기치 않게 멈췄어요 ({{code}}).",
+      "killedOutOfMemory": "시스템이 llama-server를 멈췄어요 ({{code}}). 컴퓨터의 메모리가 부족했을 가능성이 커요. 다른 프로그램을 닫거나 라이트 버전을 고르세요.",
+      "missingLibrary": "llama-server를 시작하지 못했어요: 이 컴퓨터에 시스템 라이브러리 {{lib}}이(가) 없어요. 시스템 패키지 관리자로 설치한 뒤 AI 대화를 다시 켜세요.",
+      "missingLibraryPackage": "llama-server를 시작하지 못했어요: 이 컴퓨터에 시스템 라이브러리 {{lib}}이(가) 없어요(보통 {{package}} 패키지에 들어 있어요). 시스템 패키지 관리자로 설치한 뒤 AI 대화를 다시 켜세요.",
+      "systemTooOld": "llama-server를 시작하지 못했어요: 이 컴퓨터의 시스템 라이브러리가 필요한 것보다 오래됐어요 ({{version}}). 시스템을 업데이트한 뒤 AI 대화를 다시 켜세요."
     },
     "smarterChatDoesntRun": "이 종류의 컴퓨터에서는 아직 AI 대화가 실행되지 않아요.",
     "tooSlowSoAWritten": "너무 느려서 미리 써 둔 대사를 쓸 거예요.",

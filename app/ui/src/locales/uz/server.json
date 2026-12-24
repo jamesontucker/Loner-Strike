@@ -1822,7 +1822,11 @@
       "filesMissing": "llama-server ishga tushmadi: uning fayllaridan biri yo‘q yoki buzilgan ({{code}}). Uni antivirus o‘chirgan bo‘lishi mumkin: «AI bilan suhbat» modelini olib tashlab, qaytadan yuklab oling.",
       "llamaCppDownloadMissing": "llama.cpp yuklanmasida llama-server yo‘q.",
       "outOfMemory": "llama-server’ga xotira yetmadi ({{code}}). Boshqa dasturlarni yoping yoki «Yengil» modelni tanlang.",
-      "stoppedUnexpectedly": "llama-server kutilmaganda to‘xtadi ({{code}})."
+      "stoppedUnexpectedly": "llama-server kutilmaganda to‘xtadi ({{code}}).",
+      "killedOutOfMemory": "llama-server’ni tizim to‘xtatdi ({{code}}), ehtimol kompyuter xotirasi tugab qolgani uchun. Boshqa dasturlarni yoping yoki «Yengil» modelni tanlang.",
+      "missingLibrary": "llama-server ishga tushmadi: bu kompyuterda {{lib}} tizim kutubxonasi yo‘q. Uni tizimingizning paket menejeri bilan o‘rnating, keyin «AI bilan suhbat»ni qayta yoqing.",
+      "missingLibraryPackage": "llama-server ishga tushmadi: bu kompyuterda {{lib}} tizim kutubxonasi yo‘q (uning paketi odatda {{package}} deb ataladi). Uni tizimingizning paket menejeri bilan o‘rnating, keyin «AI bilan suhbat»ni qayta yoqing.",
+      "systemTooOld": "llama-server ishga tushmadi: bu kompyuterning tizim kutubxonalari unga keraklisidan eski ({{version}}). Tizimni yangilang, keyin «AI bilan suhbat»ni qayta yoqing."
     },
     "smarterChatDoesntRun": "«AI bilan suhbat» bunday turdagi kompyuterda hozircha ishlamaydi.",
     "tooSlowSoAWritten": "Juda sekin, shuning uchun yozilgan tayyor gap ishlatiladi.",

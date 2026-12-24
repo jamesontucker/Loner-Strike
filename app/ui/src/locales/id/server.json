@@ -1790,7 +1790,11 @@
       "filesMissing": "llama-server gagal start: salah satu file-nya hilang atau rusak ({{code}}). Mungkin dihapus antivirus: hapus model Obrolan AI lalu unduh lagi.",
       "llamaCppDownloadMissing": "Unduhan llama.cpp tidak berisi llama-server.",
       "outOfMemory": "llama-server kehabisan memori ({{code}}). Tutup program lain, atau pilih model “Ringan”.",
-      "stoppedUnexpectedly": "llama-server berhenti tiba-tiba ({{code}})."
+      "stoppedUnexpectedly": "llama-server berhenti tiba-tiba ({{code}}).",
+      "killedOutOfMemory": "llama-server dihentikan oleh sistem ({{code}}), kemungkinan besar karena komputer kehabisan memori. Tutup program lain, atau pilih model “Ringan”.",
+      "missingLibrary": "llama-server tidak bisa jalan: komputer ini tidak punya library sistem {{lib}}. Instal lewat package manager sistem kamu, lalu nyalakan lagi Obrolan AI.",
+      "missingLibraryPackage": "llama-server tidak bisa jalan: komputer ini tidak punya library sistem {{lib}} (paketnya biasanya bernama {{package}}). Instal lewat package manager sistem kamu, lalu nyalakan lagi Obrolan AI.",
+      "systemTooOld": "llama-server tidak bisa jalan: library sistem komputer ini lebih usang dari yang dibutuhkan ({{version}}). Perbarui sistem, lalu nyalakan lagi Obrolan AI."
     },
     "smarterChatDoesntRun": "Obrolan AI belum bisa jalan di jenis komputer ini.",
     "tooSlowSoAWritten": "Terlalu lambat, jadi kalimat bawaan yang akan dipakai.",

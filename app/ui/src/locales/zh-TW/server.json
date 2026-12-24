@@ -1790,7 +1790,11 @@
       "filesMissing": "llama-server 無法啟動：它的某個檔案遺失或損毀（{{code}}）。可能被防毒軟體移除了：請移除 AI 對話的模型再重新下載。",
       "llamaCppDownloadMissing": "llama.cpp 下載中缺少 llama-server。",
       "outOfMemory": "llama-server 記憶體不足（{{code}}）。請關閉其他程式，或選「輕量」模型。",
-      "stoppedUnexpectedly": "llama-server 意外停止了（{{code}}）。"
+      "stoppedUnexpectedly": "llama-server 意外停止了（{{code}}）。",
+      "killedOutOfMemory": "llama-server 被系統停止了（{{code}}），很可能是電腦記憶體不足。請關閉其他程式，或選「輕量」模型。",
+      "missingLibrary": "llama-server 無法啟動：這台電腦缺少系統程式庫 {{lib}}。請用系統的套件管理工具安裝它，然後重新開啟 AI 對話。",
+      "missingLibraryPackage": "llama-server 無法啟動：這台電腦缺少系統程式庫 {{lib}}（它的套件通常叫 {{package}}）。請用系統的套件管理工具安裝它，然後重新開啟 AI 對話。",
+      "systemTooOld": "llama-server 無法啟動：這台電腦的系統程式庫比它需要的舊（{{version}}）。請更新系統，然後重新開啟 AI 對話。"
     },
     "smarterChatDoesntRun": "AI 對話目前還不能在這種電腦上執行。",
     "tooSlowSoAWritten": "太慢了，所以會改用預先寫好的台詞。",

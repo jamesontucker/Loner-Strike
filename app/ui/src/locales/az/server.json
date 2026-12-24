@@ -1822,7 +1822,11 @@
       "filesMissing": "llama-server başlaya bilmədi: fayllarından biri yoxdur və ya zədələnib ({{code}}). Onu antivirus silmiş ola bilər: «AI ilə söhbət» modelini silib yenidən endirin.",
       "llamaCppDownloadMissing": "llama.cpp endirməsində llama-server yoxdur.",
       "outOfMemory": "llama-server-in yaddaşı çatmadı ({{code}}). Başqa proqramları bağlayın və ya «Yüngül» modeli seçin.",
-      "stoppedUnexpectedly": "llama-server gözlənilmədən dayandı ({{code}})."
+      "stoppedUnexpectedly": "llama-server gözlənilmədən dayandı ({{code}}).",
+      "killedOutOfMemory": "llama-server sistem tərəfindən dayandırıldı ({{code}}), çox güman ki, kompüterin yaddaşı tükəndiyi üçün. Başqa proqramları bağlayın və ya «Yüngül» modeli seçin.",
+      "missingLibrary": "llama-server başlaya bilmədi: bu kompüterdə {{lib}} sistem kitabxanası yoxdur. Onu sisteminizin paket menecerilə quraşdırın, sonra «AI ilə söhbət» funksiyasını yenidən yandırın.",
+      "missingLibraryPackage": "llama-server başlaya bilmədi: bu kompüterdə {{lib}} sistem kitabxanası yoxdur (onun paketi adətən {{package}} adlanır). Onu sisteminizin paket menecerilə quraşdırın, sonra «AI ilə söhbət» funksiyasını yenidən yandırın.",
+      "systemTooOld": "llama-server başlaya bilmədi: bu kompüterin sistem kitabxanaları ona lazım olandan köhnədir ({{version}}). Sistemi yeniləyin, sonra «AI ilə söhbət» funksiyasını yenidən yandırın."
     },
     "smarterChatDoesntRun": "«AI ilə söhbət» bu növ kompüterdə hələ işləmir.",
     "tooSlowSoAWritten": "Çox yavaşdır, ona görə hazır yazılmış sətir işlədiləcək.",

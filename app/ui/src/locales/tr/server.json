@@ -1790,7 +1790,11 @@
       "filesMissing": "llama-server başlayamadı: dosyalarından biri eksik ya da bozuk ({{code}}). Bir antivirüs silmiş olabilir: AI sohbetinin modelini kaldırıp yeniden indir.",
       "llamaCppDownloadMissing": "llama.cpp indirmesinde llama-server eksik.",
       "outOfMemory": "llama-server'ın belleği yetmedi ({{code}}). Diğer programları kapat ya da Hafif modeli seç.",
-      "stoppedUnexpectedly": "llama-server beklenmedik şekilde durdu ({{code}})."
+      "stoppedUnexpectedly": "llama-server beklenmedik şekilde durdu ({{code}}).",
+      "killedOutOfMemory": "llama-server sistem tarafından durduruldu ({{code}}), büyük ihtimalle bilgisayarın belleği bittiği için. Diğer programları kapat ya da Hafif modeli seç.",
+      "missingLibrary": "llama-server başlatılamadı: bu bilgisayarda {{lib}} sistem kütüphanesi yok. Sisteminin paket yöneticisiyle kur, sonra AI sohbetini yeniden aç.",
+      "missingLibraryPackage": "llama-server başlatılamadı: bu bilgisayarda {{lib}} sistem kütüphanesi yok (paketinin adı genelde {{package}}). Sisteminin paket yöneticisiyle kur, sonra AI sohbetini yeniden aç.",
+      "systemTooOld": "llama-server başlatılamadı: bu bilgisayarın sistem kütüphaneleri gerekenden eski ({{version}}). Sistemi güncelle, sonra AI sohbetini yeniden aç."
     },
     "smarterChatDoesntRun": "AI sohbeti bu tür bilgisayarlarda henüz çalışmıyor.",
     "tooSlowSoAWritten": "Çok yavaş, bu yüzden hazır yazılmış bir cümle kullanılırdı.",

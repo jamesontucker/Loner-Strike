@@ -1886,7 +1886,11 @@
       "filesMissing": "llama-server nie mógł się uruchomić: brakuje jednego z jego plików albo jest uszkodzony ({{code}}). Mógł go usunąć antywirus: usuń model Rozmów z AI i pobierz go ponownie.",
       "llamaCppDownloadMissing": "W pobranym llama.cpp brakuje llama-server.",
       "outOfMemory": "llama-server: zabrakło pamięci ({{code}}). Zamknij inne programy albo wybierz model „Lekki”.",
-      "stoppedUnexpectedly": "llama-server nieoczekiwanie się zatrzymał ({{code}})."
+      "stoppedUnexpectedly": "llama-server nieoczekiwanie się zatrzymał ({{code}}).",
+      "killedOutOfMemory": "System zatrzymał llama-server ({{code}}), najpewniej dlatego, że komputerowi zabrakło pamięci. Zamknij inne programy albo wybierz model Lekki.",
+      "missingLibrary": "Nie udało się uruchomić llama-server: na tym komputerze brakuje biblioteki systemowej {{lib}}. Zainstaluj ją menedżerem pakietów systemu, a potem znowu włącz Rozmowy z AI.",
+      "missingLibraryPackage": "Nie udało się uruchomić llama-server: na tym komputerze brakuje biblioteki systemowej {{lib}} (jej pakiet zwykle nazywa się {{package}}). Zainstaluj ją menedżerem pakietów systemu, a potem znowu włącz Rozmowy z AI.",
+      "systemTooOld": "Nie udało się uruchomić llama-server: biblioteki systemowe tego komputera są starsze, niż potrzeba ({{version}}). Zaktualizuj system, a potem znowu włącz Rozmowy z AI."
     },
     "smarterChatDoesntRun": "Rozmowy z AI nie działają jeszcze na tego typu komputerze.",
     "tooSlowSoAWritten": "Za wolno, więc użyto by gotowej linijki.",

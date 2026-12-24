@@ -1822,7 +1822,11 @@
       "filesMissing": "llama-server ei saanud käivituda: üks selle failidest puudub või on kahjustatud ({{code}}). Viirusetõrje võis selle eemaldada: eemalda TI-vestluse mudel ja laadi see uuesti alla.",
       "llamaCppDownloadMissing": "llama.cpp allalaadimisest puudub llama-server.",
       "outOfMemory": "llama-serveril sai mälu otsa ({{code}}). Sulge teisi programme või vali mudel „Kerge“.",
-      "stoppedUnexpectedly": "llama-server peatus ootamatult ({{code}})."
+      "stoppedUnexpectedly": "llama-server peatus ootamatult ({{code}}).",
+      "killedOutOfMemory": "Süsteem peatas llama-serveri ({{code}}), tõenäoliselt seetõttu, et arvutil sai mälu otsa. Sulge teisi programme või vali mudel „Kerge“.",
+      "missingLibrary": "llama-server ei saanud käivituda: selles arvutis pole süsteemiteeki {{lib}}. Installi see süsteemi paketihalduriga, siis lülita TI-vestlus uuesti sisse.",
+      "missingLibraryPackage": "llama-server ei saanud käivituda: selles arvutis pole süsteemiteeki {{lib}} (selle pakett on tavaliselt {{package}}). Installi see süsteemi paketihalduriga, siis lülita TI-vestlus uuesti sisse.",
+      "systemTooOld": "llama-server ei saanud käivituda: selle arvuti süsteemiteegid on vanemad, kui see vajab ({{version}}). Uuenda süsteemi, siis lülita TI-vestlus uuesti sisse."
     },
     "smarterChatDoesntRun": "TI-vestlus ei tööta seda tüüpi arvutis veel.",
     "tooSlowSoAWritten": "Liiga aeglane, seega kasutataks kirjutatud lauset.",

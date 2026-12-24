@@ -1790,7 +1790,11 @@
       "filesMissing": "llama-server tidak dapat bermula: salah satu failnya hilang atau rosak ({{code}}). Antivirus mungkin telah membuangnya: buang model Perbualan AI dan muat turun semula.",
       "llamaCppDownloadMissing": "Muat turun llama.cpp tiada llama-server.",
       "outOfMemory": "llama-server kehabisan memori ({{code}}). Tutup program lain, atau pilih model “Ringan”.",
-      "stoppedUnexpectedly": "llama-server berhenti tanpa diduga ({{code}})."
+      "stoppedUnexpectedly": "llama-server berhenti tanpa diduga ({{code}}).",
+      "killedOutOfMemory": "llama-server dihentikan oleh sistem ({{code}}), kemungkinan besar kerana komputer kehabisan memori. Tutup program lain, atau pilih model “Ringan”.",
+      "missingLibrary": "llama-server tidak dapat bermula: komputer ini tiada pustaka sistem {{lib}}. Pasangnya melalui pengurus pakej sistem anda, kemudian hidupkan Perbualan AI semula.",
+      "missingLibraryPackage": "llama-server tidak dapat bermula: komputer ini tiada pustaka sistem {{lib}} (pakejnya biasanya bernama {{package}}). Pasangnya melalui pengurus pakej sistem anda, kemudian hidupkan Perbualan AI semula.",
+      "systemTooOld": "llama-server tidak dapat bermula: pustaka sistem komputer ini lebih lapuk daripada yang diperlukan ({{version}}). Kemas kini sistem, kemudian hidupkan Perbualan AI semula."
     },
     "smarterChatDoesntRun": "Perbualan AI belum boleh berjalan di jenis komputer ini.",
     "tooSlowSoAWritten": "Terlalu perlahan, jadi ayat bertulis akan digunakan.",

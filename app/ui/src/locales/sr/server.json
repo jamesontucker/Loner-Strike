@@ -1854,7 +1854,11 @@
       "filesMissing": "llama-server nije mogao da se pokrene: jedan od njegovih fajlova nedostaje ili je oštećen ({{code}}). Možda ga je uklonio antivirus: ukloni model za AI razgovore i ponovo ga preuzmi.",
       "llamaCppDownloadMissing": "Preuzimanju llama.cpp nedostaje llama-server.",
       "outOfMemory": "llama-serveru je ponestalo memorije ({{code}}). Zatvori druge programe ili izaberi model „Lagani“.",
-      "stoppedUnexpectedly": "llama-server se neočekivano zaustavio ({{code}})."
+      "stoppedUnexpectedly": "llama-server se neočekivano zaustavio ({{code}}).",
+      "killedOutOfMemory": "Sistem je zaustavio llama-server ({{code}}), najverovatnije zato što je računaru ponestalo memorije. Zatvori druge programe ili izaberi model „Lagani“.",
+      "missingLibrary": "llama-server nije mogao da se pokrene: ovaj računar nema sistemsku biblioteku {{lib}}. Instaliraj je menadžerom paketa svog sistema, pa ponovo uključi AI razgovore.",
+      "missingLibraryPackage": "llama-server nije mogao da se pokrene: ovaj računar nema sistemsku biblioteku {{lib}} (njen paket se obično zove {{package}}). Instaliraj je menadžerom paketa svog sistema, pa ponovo uključi AI razgovore.",
+      "systemTooOld": "llama-server nije mogao da se pokrene: sistemske biblioteke ovog računara su starije nego što mu treba ({{version}}). Ažuriraj sistem, pa ponovo uključi AI razgovore."
     },
     "smarterChatDoesntRun": "AI razgovori još ne rade na ovakvom računaru.",
     "tooSlowSoAWritten": "Presporo, pa bi se koristila napisana rečenica.",

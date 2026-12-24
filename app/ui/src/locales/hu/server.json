@@ -1822,7 +1822,11 @@
       "filesMissing": "A llama-server nem tudott elindulni: az egyik fájlja hiányzik vagy sérült ({{code}}). Lehet, hogy egy vírusirtó törölte: távolítsd el az MI-beszélgetés modelljét, és töltsd le újra.",
       "llamaCppDownloadMissing": "A llama.cpp letöltéséből hiányzik a llama-server.",
       "outOfMemory": "A llama-servernek elfogyott a memóriája ({{code}}). Zárj be más programokat, vagy válaszd a „Könnyű” modellt.",
-      "stoppedUnexpectedly": "A llama-server váratlanul leállt ({{code}})."
+      "stoppedUnexpectedly": "A llama-server váratlanul leállt ({{code}}).",
+      "killedOutOfMemory": "A rendszer leállította a llama-servert ({{code}}), valószínűleg mert elfogyott a számítógép memóriája. Zárj be más programokat, vagy válaszd a Könnyű modellt.",
+      "missingLibrary": "A llama-server nem tudott elindulni: ezen a számítógépen nincs meg a(z) {{lib}} rendszerkönyvtár. Telepítsd a rendszered csomagkezelőjével, aztán kapcsold be újra az MI-beszélgetést.",
+      "missingLibraryPackage": "A llama-server nem tudott elindulni: ezen a számítógépen nincs meg a(z) {{lib}} rendszerkönyvtár (a csomagja általában {{package}} néven fut). Telepítsd a rendszered csomagkezelőjével, aztán kapcsold be újra az MI-beszélgetést.",
+      "systemTooOld": "A llama-server nem tudott elindulni: a számítógép rendszerkönyvtárai régebbiek, mint amire szüksége van ({{version}}). Frissítsd a rendszert, aztán kapcsold be újra az MI-beszélgetést."
     },
     "smarterChatDoesntRun": "Az MI-beszélgetés még nem fut ilyen gépen.",
     "tooSlowSoAWritten": "Túl lassú, ezért egy megírt sor menne helyette.",

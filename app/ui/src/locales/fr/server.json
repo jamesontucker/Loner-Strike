@@ -1822,7 +1822,11 @@
       "filesMissing": "llama-server n'a pas pu démarrer : un de ses fichiers manque ou est endommagé ({{code}}). Un antivirus l'a peut-être supprimé : retire le modèle de la Conversation IA et retélécharge-le.",
       "llamaCppDownloadMissing": "Il manque llama-server dans le téléchargement de llama.cpp.",
       "outOfMemory": "llama-server n'a plus assez de mémoire ({{code}}). Ferme d'autres programmes, ou choisis le modèle Léger.",
-      "stoppedUnexpectedly": "llama-server s'est arrêté de façon inattendue ({{code}})."
+      "stoppedUnexpectedly": "llama-server s'est arrêté de façon inattendue ({{code}}).",
+      "killedOutOfMemory": "llama-server a été arrêté par le système ({{code}}), très probablement parce que l'ordinateur n'avait plus assez de mémoire. Ferme d'autres programmes, ou choisis le modèle « Léger ».",
+      "missingLibrary": "llama-server n'a pas pu démarrer : il manque la bibliothèque système {{lib}} sur cet ordinateur. Installe-la avec le gestionnaire de paquets de ton système, puis réactive la Conversation IA.",
+      "missingLibraryPackage": "llama-server n'a pas pu démarrer : il manque la bibliothèque système {{lib}} sur cet ordinateur (son paquet s'appelle en général {{package}}). Installe-la avec le gestionnaire de paquets de ton système, puis réactive la Conversation IA.",
+      "systemTooOld": "llama-server n'a pas pu démarrer : les bibliothèques système de cet ordinateur sont plus anciennes que nécessaire ({{version}}). Mets à jour le système, puis réactive la Conversation IA."
     },
     "smarterChatDoesntRun": "La Conversation IA ne tourne pas encore sur ce type d'ordinateur.",
     "tooSlowSoAWritten": "Trop lent : une réplique écrite serait utilisée.",

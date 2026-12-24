@@ -1822,7 +1822,11 @@
       "filesMissing": "O llama-server não conseguiu arrancar: falta um dos ficheiros dele ou está danificado ({{code}}). Um antivírus pode tê-lo removido: remove o modelo da Conversa com IA e transfere-o outra vez.",
       "llamaCppDownloadMissing": "Falta o llama-server na transferência do llama.cpp.",
       "outOfMemory": "O llama-server ficou sem memória ({{code}}). Fecha outros programas, ou escolhe o modelo «Leve».",
-      "stoppedUnexpectedly": "O llama-server parou inesperadamente ({{code}})."
+      "stoppedUnexpectedly": "O llama-server parou inesperadamente ({{code}}).",
+      "killedOutOfMemory": "O llama-server foi parado pelo sistema ({{code}}), muito provavelmente porque o computador ficou sem memória. Fecha outros programas ou escolhe o modelo «Leve».",
+      "missingLibrary": "O llama-server não conseguiu arrancar: este computador não tem a biblioteca de sistema {{lib}}. Instala-a com o gestor de pacotes do teu sistema e depois volta a ligar a Conversa com IA.",
+      "missingLibraryPackage": "O llama-server não conseguiu arrancar: este computador não tem a biblioteca de sistema {{lib}} (o pacote costuma chamar-se {{package}}). Instala-a com o gestor de pacotes do teu sistema e depois volta a ligar a Conversa com IA.",
+      "systemTooOld": "O llama-server não conseguiu arrancar: as bibliotecas de sistema deste computador são mais antigas do que precisa ({{version}}). Atualiza o sistema e depois volta a ligar a Conversa com IA."
     },
     "smarterChatDoesntRun": "A Conversa com IA ainda não corre neste tipo de computador.",
     "tooSlowSoAWritten": "Demasiado lento, por isso seria usada uma frase escrita.",

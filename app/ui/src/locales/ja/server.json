@@ -1790,7 +1790,11 @@
       "filesMissing": "llama-serverを起動できませんでした：ファイルの1つがないか壊れています（{{code}}）。ウイルス対策ソフトに削除された可能性があります：AI会話のモデルを削除して、もう一度ダウンロードしてください。",
       "llamaCppDownloadMissing": "llama.cppのダウンロードにllama-serverが入っていません。",
       "outOfMemory": "llama-serverのメモリが足りなくなりました（{{code}}）。ほかのプログラムを閉じるか、「ライト」モデルを選んでください。",
-      "stoppedUnexpectedly": "llama-serverが予期せず停止しました（{{code}}）。"
+      "stoppedUnexpectedly": "llama-serverが予期せず停止しました（{{code}}）。",
+      "killedOutOfMemory": "llama-serverがシステムによって停止されました（{{code}}）。コンピューターのメモリが足りなくなった可能性が高いです。ほかのプログラムを閉じるか、「ライト」モデルを選んでください。",
+      "missingLibrary": "llama-serverを起動できませんでした：このコンピューターにはシステムライブラリ{{lib}}がありません。システムのパッケージマネージャーでインストールしてから、AI会話をもう一度オンにしてください。",
+      "missingLibraryPackage": "llama-serverを起動できませんでした：このコンピューターにはシステムライブラリ{{lib}}がありません（パッケージ名はたいてい{{package}}です）。システムのパッケージマネージャーでインストールしてから、AI会話をもう一度オンにしてください。",
+      "systemTooOld": "llama-serverを起動できませんでした：このコンピューターのシステムライブラリが必要なバージョンより古いです（{{version}}）。システムをアップデートしてから、AI会話をもう一度オンにしてください。"
     },
     "smarterChatDoesntRun": "AI会話はこの種類のコンピューターではまだ動きません。",
     "tooSlowSoAWritten": "遅すぎたため、用意されたセリフが使われます。",

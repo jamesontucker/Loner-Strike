@@ -1854,7 +1854,11 @@
       "filesMissing": "llama-server nevarēja palaisties: kāds no tā failiem trūkst vai ir bojāts ({{code}}). Iespējams, to noņēma antivīruss: noņem MI sarunu modeli un lejupielādē to vēlreiz.",
       "llamaCppDownloadMissing": "llama.cpp lejupielādē trūkst llama-server.",
       "outOfMemory": "llama-server pietrūka atmiņas ({{code}}). Aizver citas programmas vai izvēlies modeli „Vieglais”.",
-      "stoppedUnexpectedly": "llama-server negaidīti apstājās ({{code}})."
+      "stoppedUnexpectedly": "llama-server negaidīti apstājās ({{code}}).",
+      "killedOutOfMemory": "Sistēma apturēja llama-server ({{code}}), visticamāk tāpēc, ka datoram pietrūka atmiņas. Aizver citas programmas vai izvēlies Vieglo modeli.",
+      "missingLibrary": "llama-server neizdevās palaist: šajā datorā nav sistēmas bibliotēkas {{lib}}. Instalē to ar savas sistēmas pakotņu pārvaldnieku, tad atkal ieslēdz MI sarunas.",
+      "missingLibraryPackage": "llama-server neizdevās palaist: šajā datorā nav sistēmas bibliotēkas {{lib}} (tās pakotne parasti saucas {{package}}). Instalē to ar savas sistēmas pakotņu pārvaldnieku, tad atkal ieslēdz MI sarunas.",
+      "systemTooOld": "llama-server neizdevās palaist: šī datora sistēmas bibliotēkas ir vecākas, nekā tam vajag ({{version}}). Atjaunini sistēmu, tad atkal ieslēdz MI sarunas."
     },
     "smarterChatDoesntRun": "MI sarunas šāda veida datorā vēl nedarbojas.",
     "tooSlowSoAWritten": "Par lēnu, tāpēc tiktu izmantota uzrakstīta frāze.",

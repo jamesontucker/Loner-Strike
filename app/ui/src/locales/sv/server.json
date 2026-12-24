@@ -1822,7 +1822,11 @@
       "filesMissing": "llama-server kunde inte starta: en av dess filer saknas eller är skadad ({{code}}). Ett antivirusprogram kan ha tagit bort den: ta bort modellen för AI-samtal och ladda ner den igen.",
       "llamaCppDownloadMissing": "llama.cpp-nedladdningen saknar llama-server.",
       "outOfMemory": "llama-server fick slut på minne ({{code}}). Stäng andra program, eller välj modellen ”Lätt”.",
-      "stoppedUnexpectedly": "llama-server stoppades oväntat ({{code}})."
+      "stoppedUnexpectedly": "llama-server stoppades oväntat ({{code}}).",
+      "killedOutOfMemory": "llama-server stoppades av systemet ({{code}}), troligen för att datorn fick slut på minne. Stäng andra program, eller välj modellen ”Lätt”.",
+      "missingLibrary": "llama-server kunde inte starta: den här datorn saknar systembiblioteket {{lib}}. Installera det med systemets pakethanterare och slå sedan på AI-samtal igen.",
+      "missingLibraryPackage": "llama-server kunde inte starta: den här datorn saknar systembiblioteket {{lib}} (paketet heter oftast {{package}}). Installera det med systemets pakethanterare och slå sedan på AI-samtal igen.",
+      "systemTooOld": "llama-server kunde inte starta: datorns systembibliotek är äldre än vad den behöver ({{version}}). Uppdatera systemet och slå sedan på AI-samtal igen."
     },
     "smarterChatDoesntRun": "AI-samtal körs inte på den här typen av dator än.",
     "tooSlowSoAWritten": "För långsamt, så en färdigskriven replik skulle användas.",

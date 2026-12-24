@@ -1790,7 +1790,11 @@
       "filesMissing": "llama-server không khởi động được: một file của nó bị thiếu hoặc hỏng ({{code}}). Có thể trình diệt virus đã xóa nó: gỡ model Trò chuyện AI rồi tải lại.",
       "llamaCppDownloadMissing": "Bản tải llama.cpp thiếu llama-server.",
       "outOfMemory": "llama-server hết bộ nhớ ({{code}}). Đóng bớt chương trình khác, hoặc chọn model “Nhẹ”.",
-      "stoppedUnexpectedly": "llama-server dừng bất ngờ ({{code}})."
+      "stoppedUnexpectedly": "llama-server dừng bất ngờ ({{code}}).",
+      "killedOutOfMemory": "llama-server đã bị hệ thống dừng ({{code}}), nhiều khả năng do máy tính hết bộ nhớ. Đóng bớt chương trình khác, hoặc chọn model “Nhẹ”.",
+      "missingLibrary": "llama-server không khởi động được: máy tính này thiếu thư viện hệ thống {{lib}}. Cài nó bằng trình quản lý gói của hệ thống, rồi bật lại “Trò chuyện AI”.",
+      "missingLibraryPackage": "llama-server không khởi động được: máy tính này thiếu thư viện hệ thống {{lib}} (gói của nó thường tên là {{package}}). Cài nó bằng trình quản lý gói của hệ thống, rồi bật lại “Trò chuyện AI”.",
+      "systemTooOld": "llama-server không khởi động được: thư viện hệ thống của máy tính này cũ hơn mức nó cần ({{version}}). Cập nhật hệ thống, rồi bật lại “Trò chuyện AI”."
     },
     "smarterChatDoesntRun": "Trò chuyện AI chưa chạy được trên loại máy tính này.",
     "tooSlowSoAWritten": "Quá chậm, nên sẽ dùng câu viết sẵn.",
