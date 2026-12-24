@@ -3838,7 +3838,6 @@
       "mapDamaged": "El archivo del mapa está dañado: {{text}}",
       "mapIsntLonerStrike": "Este mapa no está en la lista de Loner-Strike, así que no tiene código fuente para remixar.",
       "mapUnreadable": "El archivo del mapa está dañado: no se puede leer",
-      "missingFile": "1 archivo que usa el mapa no está donde lo busca el juego ({{names}}); a los jugadores les faltaría. El Doctor de mapas puede copiarlo o encontrarlo.",
       "missingFiles": "{{count}} archivos que usa el mapa no están donde los busca el juego ({{names}}); a los jugadores les faltarían. El Doctor de mapas puede copiarlos o encontrarlos.",
       "missingFilesMore": "{{count}} archivos que usa el mapa no están donde los busca el juego ({{names}} y {{more}} más); a los jugadores les faltarían. El Doctor de mapas puede copiarlos o encontrarlos.",
       "missingTextures_one": "{{count}} textura no está en ningún archivo de texturas de aquí; los jugadores verían un tablero de ajedrez. Arréglalo primero en el Doctor de mapas.",
