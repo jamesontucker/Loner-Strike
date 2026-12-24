@@ -343,7 +343,9 @@
     "compilingName": "Meng-compile {{name}}",
     "joining": "Menyertai…",
     "noGameTitle": "Compile perlukan game",
-    "noGameNeed": "Compiler map membina dengan texture game itu sendiri, dan “Uji main” membuka map anda dalam game, jadi kedua-duanya perlukan Counter-Strike 1.6 atau Condition Zero pada komputer ini. Sementara itu anda masih boleh bina dan simpan map anda."
+    "noGameNeed": "Compiler map membina dengan texture game itu sendiri, dan “Uji main” membuka map anda dalam game, jadi kedua-duanya perlukan Counter-Strike 1.6 atau Condition Zero pada komputer ini. Sementara itu anda masih boleh bina dan simpan map anda.",
+    "problemCount_other": "{{count}} masalah",
+    "warningCount_other": "{{count}} amaran"
   },
   "componentPanel": {
     "searchComponents": "Cari komponen",
@@ -969,7 +971,9 @@
       "path": "Laluan",
       "area": "Kawasan",
       "spot": "Titik"
-    }
+    },
+    "needsTag_other": "perlu {{count}}",
+    "readyTag": "sedia"
   },
   "layout": {
     "whatTheColorsMean": "Maksud warna",
