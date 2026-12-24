@@ -501,7 +501,7 @@ Cheats (bot people, mode settings): ВХ (волхак), аімбот, трыг�
 | trait names: Temper, Warmth, Humor, Ego, Talk, Skill, Hobby, Role | Тэмперамент, Прыязнасць, Гумар, Эга, Балбатлівасць, Уменне, Хобі, Роля на серверы |
 | hacker levels closet / mixed / rage | схаваны / змешаны / рэйдж |
 | cheat names (people) | ВХ, аімбот, трыгербот, спінбот, без аддачы, антыфлэш, прастрэлы, бхоп, без раскіду, бэктрэк | glossary list, not English |
-| slang archetypes | AWP-шлюха, задрот статыстыкі/мувменту, дыванны трэнер, трайхард, колер, рэйджар, лагер, літспік, грамар-нацы, олд | kept authentic |
+| slang archetypes | AWP-шлюха, задрот статыстыкі/мувменту, дыванны трэнер, трайхард, коллер, рэйджар, лагер, літспік, грамар-нацы, олд | kept authentic |
 
 Cheat names in «As a hacker» lines come from `people:cheat.*`, so they use the Belarusian words above (ВХ, аімбот…). "AWP whore" = «AWP-шлюха» (authentic slang, kept).
 
@@ -598,7 +598,7 @@ Settled for the 2.0 pass (terms-2.0.md), mirroring the validated ru/uk choices i
 - Play it / Watch / Let bots play → **Гуляць / Глядзець / Хай гуляюць боты** (one exact label everywhere) (app-01 translator)
 - Tryouts → **Адбор** («на адборы»); Transfers → **Трансферы**; roster lock → **замарозка складу**; sign (a player) → **падпісаць** (app-01 translator)
 - ringer → **замена на вечар** (short «замена», «узяць замену»); bench → **запасны** / «на лаўцы», tab «Запас»; sits out → прапускае (app-01 translator)
-- Captain / Coach → **Капітан / Трэнер**; caller / IGL → **колер / лідар у гульні (IGL)** (app-01 translator)
+- Captain / Coach → **Капітан / Трэнер**; caller / IGL → **коллер / лідар у гульні (IGL)** (коллер with two л, as players write it: «колер» is color) (app-01 translator)
 - positions Entry, AWPer, Support, Lurker, Anchor → **Энтры, Авапер, Саппорт, Луркер, Апорны**; player numbers Aim / Reflexes / Nerve / Teamwork / Utility / Aggression → **Аім / Рэакцыя / Нервы / Каманднасць / Гранаты / Агрэсія** (app-01 translator)
 - morale / form / nerve → **мараль / форма / нервы**; Played together (chemistry) → **Сыгранасць**; Scrim reputation → **Рэпутацыя ў скрымах** (app-01 translator)
 - rival / Rival skill → **прынцыповы сапернік** (short «сапернік») / **Сіла сапернікаў**; Consequences → **Наступствы** (Мяккія / Звычайныя / Хардкор); Pace → **Тэмп** (Свой тэмп / Рэальны час) (app-01 translator)
@@ -633,7 +633,7 @@ Settled for the 2.0 pass (terms-2.0.md), mirroring the validated ru/uk choices i
 - Downloads & features → **Спампоўкі і функцыі**; order model → **мадэль загадаў**; speech model → **мадэль маўлення**; Talk to the bots → «Гаварыць з ботамі»; AI & voice tab → «ШІ і голас» (app-03 translator)
 - Creatures: drops → **лут**; roost → **седала**; flock → **чарада**; projectile → **снарад**; volley → **залп** (app-03 translator)
 - IRC topic display (no change) → **«тэма: …»**; admin chat lines keep the lowercase «admin:» prefix, text formal sentence case (app-02 translator)
-- caller in text → **«Колер — {{name}}» / «Колер — ты»**; overrule a call → **адмяніць рашэнне** (never «колы» = wheels; calls = каманды) (app-02 translator)
+- caller in text → **«Коллер — {{name}}» / «Коллер — ты»**; overrule a call → **адмяніць рашэнне** (never «колы» = wheels; calls = каманды) (app-02 translator)
 - transfer file → **файл пераносу**; forfeit / no-show → **тэхнічная параза / няяўка**; off-season → **міжсезонне**; tier (league editor) → **дывізіён**; World code / seed → **Код свету / Сід свету**; Vacation → **Адпачынак**; Graveyard / memorial → **Могілкі / мемарыял** (app-02 translator)
 - Overlay → **Оверлэй**; in-game menu → «Меню ў гульні»; borderless window → «акно без рамкі»; Phone view → «Старонка на тэлефоне» (app-02 translator)
 - Career badges: Was Hardcore / Was real time / Died → **«Быў Хардкор» / «Быў рэальны час» / «Загінуў»** (agree with the badge, not the user); ultimate → «Максімальны выклік» (app-02 translator)
