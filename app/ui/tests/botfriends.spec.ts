@@ -122,6 +122,7 @@ test("Play: more friends ticked than bots is said even with the row folded", asy
   await expect(row.locator(".bf-item")).toHaveCount(0);
   await expect(row.getByTestId("bf-over")).toHaveText("Only 5 bots in this game: the first 5 friends come (always bring first).");
   await expect(row.getByTestId("bf-over")).toHaveClass(/bf-warn/);
+  await shot(page, "play-over-folded");
   await page.getByRole("group", { name: "Bots" }).getByRole("button", { name: "9", exact: true }).click();
   await expect(row.getByTestId("bf-over")).toHaveCount(0);
   expect(errors).toEqual([]);
