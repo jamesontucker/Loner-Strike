@@ -2294,7 +2294,7 @@
       "wadNamesAreLetters": "WAD names are letters, digits, - and _ (and not one of the game's own)."
     },
     "botTest": {
-      "addSpawnPointsFirst": "Add spawn points first: bots need somewhere to start (a Terrorist spawn, info_player_start, and a CT spawn, info_player_deathmatch).",
+      "addSpawnPointsFirst": "Add spawn points first: bots need somewhere to start (a Terrorist spawn, info_player_deathmatch, and a CT spawn, info_player_start).",
       "botsArentTryingMap": "Bots aren't trying the map right now.",
       "compileDidntFinish": "The compile didn't finish.",
       "compilerWasStartedSomething": "The compiler was started by something else.",

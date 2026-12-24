@@ -585,7 +585,7 @@ fn start(st: &Shared, ed: &Ed, req: BotTestReq) -> Result<Value, String> {
     }
     let has = |c: &str| doc.entities.values().any(|e| e.classname().eq_ignore_ascii_case(c));
     if !has("info_player_start") && !has("info_player_deathmatch") {
-        return Err(crate::i18n::Msg::new("tools.botTest.addSpawnPointsFirst", "Add spawn points first: bots need somewhere to start (a Terrorist spawn, info_player_start, and a CT spawn, info_player_deathmatch).").en().into());
+        return Err(crate::i18n::Msg::new("tools.botTest.addSpawnPointsFirst", "Add spawn points first: bots need somewhere to start (a Terrorist spawn, info_player_deathmatch, and a CT spawn, info_player_start).").en().into());
     }
     let map = crate::tools::compile::project_map_name(&doc, &name);
     let minutes = req.minutes.unwrap_or(MINUTES.1).clamp(MINUTES.0, MINUTES.2);
