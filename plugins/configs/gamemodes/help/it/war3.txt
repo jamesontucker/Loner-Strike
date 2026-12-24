@@ -1,7 +1,7 @@
 WARCRAFT 3
 
- Scegli una razza, guadagna XP e potenzia abilità, oggetti e una
- ultimate. La tua XP resta salvata.
+ Scegli una razza, guadagna XP e potenzia abilità, oggetti e
+ un'ultimate. La tua XP resta salvata.
 
  /war3menu     il menu di Warcraft 3
  /changerace   scegli un'altra razza

@@ -1,7 +1,7 @@
 HIDE AND SEEK
 
  I terroristi si nascondono, poi gli antiterroristi li cercano col
- coltello. I T hanno le flash; i CT sono accecati all'inizio del round.
+ coltello. I T hanno le flash; i CT sono accecati nel tempo per nascondersi.
 
  /hnshelp   l'aiuto della modalità
 

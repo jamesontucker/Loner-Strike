@@ -1,7 +1,7 @@
 HIDE AND SEEK
 
  Les terroristes se cachent, puis les antiterroristes les cherchent
- au couteau. Les T ont des flashs ; les CT sont aveugles au début.
+ au couteau. Les T ont des flashs ; les CT ne voient rien pendant la cache.
 
  /hnshelp   l'aide du mode
 

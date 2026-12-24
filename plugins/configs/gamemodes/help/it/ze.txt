@@ -1,6 +1,6 @@
 ZOMBIE ESCAPE
 
- Gli umani corrono verso la fuga della mappa (un elicottero, un treno,
+ Gli umani corrono verso la via di fuga (un elicottero, un treno,
  una porta) mentre gli zombie li cacciano. Rispondi col knockback, tieni
  le porte e continua a muoverti. Quando la fuga parte, nessuno torna
  indietro: arrivaci in tempo o resti tagliato fuori.

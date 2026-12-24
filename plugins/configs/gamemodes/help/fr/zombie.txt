@@ -5,6 +5,6 @@ ZOMBIE PLAGUE
  Rounds spéciaux : Nemesis, Survivor et plus.
 
  zpmenu  le menu Zombie Plague (armes, objets extra, classes)
- Les ammo packs paient les objets extra ; tu les gagnes en jouant.
+ Les ammo packs servent à acheter les objets extra ; tu les gagnes en jouant.
 
 /help general  le menu et les votes   /help addons  add-ons

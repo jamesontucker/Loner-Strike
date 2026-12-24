@@ -1,6 +1,6 @@
 PARTIDA (5v5)
 
- Aquecimento e depois todos escrevem /ready. A ronda de facas dá os lados.
+ Aquecimento e depois todos escrevem /ready. A ronda de facas decide os lados.
 
  /ready /notready   a partida começa quando todos estiverem prontos
  /score /match      o resultado e o estado da partida

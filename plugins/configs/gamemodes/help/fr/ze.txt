@@ -2,8 +2,8 @@ ZOMBIE ESCAPE
 
  Les humains filent vers la sortie de la map (un hélico, un train, une
  porte) pendant que les zombies les traquent. Repousse-les au knockback,
- tiens les portes et bouge sans arrêt. Une fois la sortie partie, plus
- personne ne revient : arrive à temps ou tu restes derrière.
+ tiens les portes et bouge sans arrêt. Une fois l'évasion lancée, plus
+ personne ne revient : sois là à temps ou tu restes sur le carreau.
 
  zpmenu  le menu Zombie Plague (armes, objets)
 

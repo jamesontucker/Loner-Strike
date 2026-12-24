@@ -1,6 +1,6 @@
 ZOMBIE ESCAPE
 
- Os humanos correm para a fuga do mapa (um helicóptero, um comboio,
+ Os humanos correm para a saída do mapa (um helicóptero, um comboio,
  uma porta) enquanto os zombies os caçam. Responde com knockback,
  segura as portas e não pares. Quando a fuga parte, ninguém volta:
  chega lá a tempo ou ficas para trás.

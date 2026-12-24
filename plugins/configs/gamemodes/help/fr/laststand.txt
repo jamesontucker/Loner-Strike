@@ -1,7 +1,7 @@
 LAST STAND
 
  Défends l'avant-poste contre des vagues de créatures. Achète entre
- les vagues, recule avec l'équipe si une porte cède, ranime les tombés.
+ les vagues, recule avec l'équipe si une porte cède, ranime ceux qui tombent.
 
  /ls   l'aide du mode
 

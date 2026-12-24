@@ -1,6 +1,6 @@
 MENU DE MODOS - carrega em F3 ou escreve /gm
 
- Presets, modo de jogo, mapas, bots, regras da partida, diversão,
+ Presets, modo de jogo, mapas, bots, regras da partida, efeitos,
  jogadores, complementos e os menus do AMX Mod X.
  F4: ações rápidas (reiniciar a ronda, bots, respawn, guardar posição).
 
@@ -20,4 +20,4 @@ TREINO
 
 OS BOTS FICAM PARADOS NUM MAPA?
  O mapa ainda não tem nav: Mapas > Ferramentas de navegação dos bots >
- Aprender este mapa já. Os mapas com * na lista ainda precisam dela.
+ Aprender este mapa já. Os mapas com * na lista ainda precisam dele.
