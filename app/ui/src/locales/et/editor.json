@@ -354,7 +354,11 @@
     "compilingName": "Kompileerimine: {{name}}",
     "joining": "Liitumine…",
     "noGameTitle": "Kompileerimiseks on vaja mängu",
-    "noGameNeed": "Kaardikompilaator kasutab mängu enda tekstuure ja testimine avab kaardi mängus, seega on mõlema jaoks vaja, et selles arvutis oleks Counter-Strike 1.6 või Condition Zero. Kaarti saad vahepeal ikka ehitada ja salvestada."
+    "noGameNeed": "Kaardikompilaator kasutab mängu enda tekstuure ja testimine avab kaardi mängus, seega on mõlema jaoks vaja, et selles arvutis oleks Counter-Strike 1.6 või Condition Zero. Kaarti saad vahepeal ikka ehitada ja salvestada.",
+    "problemCount_one": "{{count}} probleem",
+    "problemCount_other": "{{count}} probleemi",
+    "warningCount_one": "{{count}} hoiatus",
+    "warningCount_other": "{{count}} hoiatust"
   },
   "componentPanel": {
     "searchComponents": "Otsi komponente",
@@ -1005,7 +1009,10 @@
       "path": "Rada",
       "area": "Ala",
       "spot": "Koht"
-    }
+    },
+    "needsTag_one": "vaja: {{count}}",
+    "needsTag_other": "vaja: {{count}}",
+    "readyTag": "valmis"
   },
   "layout": {
     "whatTheColorsMean": "Mida värvid tähendavad",
