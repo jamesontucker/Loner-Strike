@@ -267,9 +267,21 @@ pub struct Runtime {
     pub sha256: &'static str,
     pub size: u64,
     /// llama.cpp's Vulkan build: the model on a graphics card (it has the processor's code too, for a
-    /// card that can't take it). Windows only; a Mac's one build has Metal.
+    /// card that can't take it). Windows and Linux; a Mac's one build has Metal.
     pub card: bool,
 }
+
+/// The Linux processor build: the Linux app's, and the one a Linux server downloads (linux.rs), so the
+/// two pins can't drift apart. It links the system's OpenMP (libgomp.so.1), which the app puts next to
+/// it (runtime::BESIDE), and the system's OpenSSL 3 (libssl.so.3), which every system the app runs on has.
+pub const LINUX_X64_CPU: Runtime = Runtime {
+    os: "linux",
+    arch: "x86_64",
+    url: "https://github.com/ggml-org/llama.cpp/releases/download/b12858/llama-b12858-bin-ubuntu-x64.tar.gz",
+    sha256: "ad3157ecc1cc5be078d3b3928b425bd57dfea1b180e5788cc11bf3571aa9ece6",
+    size: 23_598_475,
+    card: false,
+};
 
 pub const RUNTIMES: &[Runtime] = &[
     Runtime {
@@ -304,6 +316,16 @@ pub const RUNTIMES: &[Runtime] = &[
         size: 39_435_042,
         card: true,
     },
+    LINUX_X64_CPU,
+    // (the card's build loads libvulkan.so.1, the graphics driver's loader: card_build_wanted checks it's there)
+    Runtime {
+        os: "linux",
+        arch: "x86_64",
+        url: "https://github.com/ggml-org/llama.cpp/releases/download/b12858/llama-b12858-bin-ubuntu-vulkan-x64.tar.gz",
+        sha256: "b7ff62e5e1a005d7cd1fdd6dd3046d1f17a7dad7df65b6bb70b0a5b256cf0539",
+        size: 37_436_641,
+        card: true,
+    },
 ];
 
 /// The build for this computer, if there is one: the graphics card's where one can take the model
@@ -322,11 +344,13 @@ pub fn cpu_runtime() -> Option<&'static Runtime> {
     runtime_for(std::env::consts::OS, std::env::consts::ARCH, false)
 }
 
-/// The Vulkan build is worth having here: Windows with Vulkan's loader (the card's driver puts it there)
-/// and a card with memory of its own for a model (2 GB or more; a processor's graphics with a little
-/// borrowed memory isn't faster). LONER_STRIKE_AI_CPU_BUILD=1 keeps the processor's build (measuring).
+/// The Vulkan build is worth having here: Windows or Linux with Vulkan's loader (the card's driver puts
+/// vulkan-1.dll or libvulkan.so.1 there) and a card with memory of its own for a model (2 GB or more, as
+/// the driver says: nvidia-smi, or AMD's mem_info_vram_total; a processor's graphics with a little
+/// borrowed memory isn't faster, the Steam Deck's 1 GB included). LONER_STRIKE_AI_CPU_BUILD=1 keeps the
+/// processor's build (measuring).
 pub fn card_build_wanted() -> bool {
-    cfg!(windows)
+    (cfg!(windows) || cfg!(target_os = "linux"))
         && std::env::var_os("LONER_STRIKE_AI_CPU_BUILD").is_none()
         && crate::botvoice::live::card_here()
         && crate::features::gpu().is_some_and(|g| !g.apple && g.vram >= 2 * 1024 * 1024 * 1024)
@@ -469,13 +493,54 @@ mod tests {
             assert!(is_hex(r.sha256, 64));
             assert!(r.url.starts_with(&format!("https://github.com/ggml-org/llama.cpp/releases/download/{LLAMA_CPP_TAG}/llama-{LLAMA_CPP_TAG}-bin-")), "{}", r.url);
         }
-        for (os, arch) in [("macos", "aarch64"), ("macos", "x86_64"), ("windows", "x86_64")] {
+        for (os, arch) in [("macos", "aarch64"), ("macos", "x86_64"), ("windows", "x86_64"), ("linux", "x86_64")] {
             assert!(RUNTIMES.iter().any(|r| r.os == os && r.arch == arch && !r.card), "{os} {arch}");
         }
-        // a card's build on Windows only (a Mac's has Metal); asked for elsewhere, the processor's
+        // one build per place: (os, arch, card) never twice
+        let mut seen = std::collections::HashSet::new();
+        for r in RUNTIMES {
+            assert!(seen.insert((r.os, r.arch, r.card)), "{} {} {}", r.os, r.arch, r.card);
+            assert!(r.size > 5_000_000 && r.size < 100_000_000, "{}", r.url);
+        }
+        // a card's build on Windows and Linux (a Mac's has Metal); asked for elsewhere, the processor's
         assert!(runtime_for("windows", "x86_64", true).unwrap().url.ends_with("-bin-win-vulkan-x64.zip"));
         assert!(runtime_for("windows", "x86_64", false).unwrap().url.ends_with("-bin-win-cpu-x64.zip"));
         assert!(!runtime_for("macos", "aarch64", true).unwrap().card);
-        assert!(RUNTIMES.iter().filter(|r| r.card).all(|r| r.os == "windows"));
+        assert!(RUNTIMES.iter().filter(|r| r.card).all(|r| r.os == "windows" || r.os == "linux"));
+        // Linux: the Ubuntu builds (a .tar.gz the app untars), Vulkan for a card, else the processor's
+        let vk = runtime_for("linux", "x86_64", true).unwrap();
+        assert!(vk.card && vk.url.ends_with("-bin-ubuntu-vulkan-x64.tar.gz") && vk.size == 37_436_641);
+        assert_eq!(vk.sha256, "b7ff62e5e1a005d7cd1fdd6dd3046d1f17a7dad7df65b6bb70b0a5b256cf0539");
+        let cpu = runtime_for("linux", "x86_64", false).unwrap();
+        assert!(!cpu.card && cpu.url.ends_with("-bin-ubuntu-x64.tar.gz") && cpu.size == 23_598_475);
+        assert_eq!(cpu.sha256, "ad3157ecc1cc5be078d3b3928b425bd57dfea1b180e5788cc11bf3571aa9ece6");
+        // (the same file a Linux server downloads: one pin for both)
+        assert_eq!(cpu.url, LINUX_X64_CPU.url);
+        // no Linux build for an ARM computer yet (the app isn't built for one either)
+        assert!(runtime_for("linux", "aarch64", false).is_none() && runtime_for("linux", "aarch64", true).is_none());
+    }
+
+    /// The build this computer gets: a Linux or Windows computer without a usable card (no Vulkan loader,
+    /// or no card with 2 GB of its own, like the test VMs and the Steam Deck) the processor's
+    #[test]
+    fn this_computers_build() {
+        let here = runtime();
+        if cfg!(any(windows, target_os = "macos")) || cfg!(all(target_os = "linux", target_arch = "x86_64")) {
+            let r = here.expect("a build for this computer");
+            assert_eq!(r.os, std::env::consts::OS);
+            assert_eq!(r.card, card_build_wanted() && cfg!(any(windows, target_os = "linux")));
+        }
+        assert!(cpu_runtime().map_or(true, |r| !r.card));
+        // (forced to the processor's, for measuring)
+        if std::env::var_os("LONER_STRIKE_AI_CPU_BUILD").is_some() {
+            assert!(!card_build_wanted());
+        }
+        #[cfg(target_os = "linux")]
+        {
+            let card = crate::features::gpu().is_some_and(|g| g.vram >= 2 * 1024 * 1024 * 1024);
+            if !card {
+                assert!(!card_build_wanted() && !here.unwrap().card, "no card with memory of its own: the processor's build");
+            }
+        }
     }
 }

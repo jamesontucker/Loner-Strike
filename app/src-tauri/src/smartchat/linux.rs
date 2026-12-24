@@ -38,10 +38,10 @@ pub struct Settings {
     pub model: Option<String>,
 }
 
-/// llama.cpp's Linux CPU builds, same release as the app's (catalog::LLAMA_CPP_TAG):
-/// (uname -m, url, sha256)
+/// llama.cpp's Linux CPU builds, same release as the app's (catalog::LLAMA_CPP_TAG): (uname -m, url,
+/// sha256). x86_64's is the Linux app's own processor build (catalog::LINUX_X64_CPU), one pin for both.
 const LINUX_RUNTIMES: &[(&str, &str, &str)] = &[
-    ("x86_64", "https://github.com/ggml-org/llama.cpp/releases/download/b12858/llama-b12858-bin-ubuntu-x64.tar.gz", "ad3157ecc1cc5be078d3b3928b425bd57dfea1b180e5788cc11bf3571aa9ece6"),
+    ("x86_64", catalog::LINUX_X64_CPU.url, catalog::LINUX_X64_CPU.sha256),
     ("aarch64", "https://github.com/ggml-org/llama.cpp/releases/download/b12858/llama-b12858-bin-ubuntu-arm64.tar.gz", "634b54622a0e30adea1e1b602b8fadb5ef68f77b1a6e29c0d50f4f9db6d55e5c"),
 ];
 /// On the machine (from the user's home), shared by its servers

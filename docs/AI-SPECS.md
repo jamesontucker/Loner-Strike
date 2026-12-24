@@ -41,9 +41,11 @@ Typing to your players in the Locker room uses AI Conversation (written lines wi
   (Brazil and Portugal), Russian, Turkish, Ukrainian, Chinese (Simplified and Traditional), French,
   Italian, Japanese and Korean; the big one in English. A line in any other language goes to the
   phrase matcher, as it does without the model.
-- **AI Conversation**: on the graphics card on Windows when the card has room for it beside the game,
-  live voice lines and the order model (llama.cpp's Vulkan build: NVIDIA, AMD and Intel cards), else on
-  the processor; on the processor on Linux; on an Apple chip's graphics on a Mac.
+- **AI Conversation**: on the graphics card on Windows and Linux when the card has room for it beside the
+  game, live voice lines and the order model (llama.cpp's Vulkan build: NVIDIA, AMD and Intel cards with
+  2 GB or more of their own memory; on Linux NVIDIA and AMD, whose drivers say how much), else on the
+  processor; on an Apple chip's graphics on a Mac. The Steam Deck's graphics share its memory (1 GB
+  set aside for them by default), so there it runs on the processor.
 - **Live voice lines**: on the graphics card (or Apple chip). The processor is too slow to use live.
 - **Talk to the bots**: on the graphics card where it fits (Whisper with Vulkan, ls-voice-vk: Windows and
   Linux), else on the processor (a quarter of its threads, 2 to 8).
