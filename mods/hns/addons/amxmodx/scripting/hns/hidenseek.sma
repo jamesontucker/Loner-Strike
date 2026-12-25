@@ -93,6 +93,11 @@ new const Float:g_fHcFightAt[HC_LEVELS] = { 800.0, 700.0, 600.0, 500.0, 420.0, 3
 // (and at the weakest, how fast they search when nobody's in sight - a chase is still flat out; 0 full speed. Maps where
 // even level 7 left the seekers winning 9 rounds in 10: hns_green_me, hns_gtgcity)
 new const Float:g_fHcSearchAt[HC_LEVELS] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 230.0, 200.0, 170.0, 150.0, 130.0, 110.0 };
+// (and at the weakest three, the hiders on the run bunny-hop up to this speed (hns_bot_bhop, if higher, wins): on an
+// open map with the spawns close - hns_green_me - seekers at the weakest the rest allows still won 8 in 10)
+new const Float:g_fHcBhopAt[HC_LEVELS] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 270.0, 290.0, 310.0 };
+// (and the seekers going after a hider they've seen or heard run no faster than this there (0: full speed))
+new const Float:g_fHcPursueAt[HC_LEVELS] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 240.0, 230.0, 220.0 };
 // (Classic, with hns_bot_autobalance on there too: only the share of seekers that climb, around the 25 it was tuned at -
 // more climbers jammed ladders)
 new const g_HkClimbAt[HC_LEVELS] = { 45, 40, 35, 30, 25, 20, 15, 10, 5, 0, 0, 0, 0 };
@@ -5851,7 +5856,7 @@ bool:hnsseek_think(plr, Float:fNow, bool:bSeek)
 		hnsplan_unbrain(plr);
 		g_HsTarget[plr] = -2;
 		g_fHsGoing[plr] = g_fHsClue[plr];
-		botnav_set_speed(plr, 0.0);
+		botnav_set_speed(plr, (g_bChase && hnschase_level() >= 0) ? g_fHcPursueAt[hnschase_level()] : 0.0);
 		botnav_path_to(plr, g_fHsClue[plr], hnsseek_route(plr, true));
 		hnsbot_moving(plr);
 		return true;
@@ -6850,7 +6855,12 @@ bool:hnschase_go(plr, Float:fNow, bool:bRun, seeker)
 		g_HcRuns[plr]++;
 	}
 	g_fHcLast[plr] = g_fHbSpot[plr];
-	botnav_set_bhop(plr, bRun ? get_pcvar_float(hns_bot_bhop) : 0.0);
+	new Float:fHop = get_pcvar_float(hns_bot_bhop);
+	if( g_bChase && hnschase_level() >= 0 )
+	{
+		fHop = floatmax(fHop, g_fHcBhopAt[hnschase_level()]);
+	}
+	botnav_set_bhop(plr, bRun ? fHop : 0.0);
 	g_fHbSpot[plr] = fPick[best];
 	g_fHbFledAt[plr] = fNow;
 	g_bHbSneaking[plr] = false;

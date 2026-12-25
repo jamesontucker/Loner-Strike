@@ -162,6 +162,10 @@ new g_Path[33][MAX_PATH], g_PathLen[33], g_W[33]
 new bool:g_Partial[33], bool:g_Truncated[33]
 new Float:g_Wp[33][3], bool:g_WpJump[33], Float:g_WpJumpV[33], bool:g_WpDuck[33]
 new Float:g_Best[33], Float:g_ProgressAt[33], g_Stuck[33]
+// (where a moving bot last really went somewhere, whatever its route: a caller that sends a new goal every second - a
+// seeker after a hider on the move - got a new route, and a new count of its progress, every second, so a bot up
+// against a wall never counted as stuck: hns_snowtown's seekers stood half a minute at the wall by their ladder top)
+new Float:g_MovedFrom[33][3], Float:g_MovedAt[33], Float:g_MovedSeen[33]
 new bool:g_ForceJump[33], Float:g_StrafeUntil[33], Float:g_StrafeSign[33]
 // a run-up for a ledge it couldn't jump: back off until then, run at it, jump near the edge
 new Float:g_BackUntil[33], bool:g_RunJump[33], Float:g_TakeOff[33]
@@ -173,6 +177,11 @@ new Float:g_FightRadius[33], bool:g_Released[33], Float:g_ReleaseUntil[33]
 // taken back and routed on, and isn't handed over again for a while, longer each time in a row. Knife fights only -
 // one standing still with a gun is shooting - and not once it's within a stab of him)
 #define RELEASE_STALL 3.0
+// (and up close - in reach but for a step - its brain stood there too: four Hide and Seek seekers crouched 55 units
+// from a hider at the edge of hns_nova's ladder shaft for a minute and a half, its knife never reaching. Then the
+// last step and the knife are this plugin's, a second and a half at a time)
+#define CLOSE_STALL 2.0
+new g_CloseFoe[33], Float:g_CloseUntil[33]
 new Float:g_RelBest[33], Float:g_RelBestAt[33], Float:g_RelFrom[33][3], Float:g_NoRelUntil[33], g_RelStalls[33]
 new bool:g_HoldDuck[33]
 new Float:g_SpeedCap[33]                      // botnav_set_speed (0: full speed)
@@ -262,6 +271,9 @@ public plugin_init()
 	register_srvcmd("botnav_send", "cmd_send")
 	register_srvcmd("botnav_islands", "cmd_islands")
 	register_srvcmd("botnav_ladders", "cmd_ladders")
+	register_srvcmd("botnav_trace", "cmd_trace")
+	register_srvcmd("botnav_route", "cmd_route")
+	register_srvcmd("botnav_near", "cmd_near")
 	g_MaxPlayers = get_maxplayers()
 	g_pGravity = get_cvar_pointer("sv_gravity")
 	g_pFallDmg = get_cvar_pointer("mp_falldamage")
@@ -271,6 +283,7 @@ public plugin_cfg()
 {
 	load_mesh()
 	mark_deadly()
+	link_ridges()
 	link_ladders()
 	set_task(TICK, "task_tick", TASK_TICK, _, _, "b")
 }
@@ -312,6 +325,7 @@ public ev_newround()
 	if (!g_Loaded)
 	{
 		load_mesh()
+		link_ridges()
 		link_ladders()
 	}
 }
@@ -864,6 +878,34 @@ bool:ledge_ahead(id, const Float:org[3], Float:vx, Float:vy)
 	return frac >= 1.0
 }
 
+// Floor (within 250 below) all along where a hop that way would carry the bot: out to 150
+bool:lands_safe(id, const Float:org[3], Float:vx, Float:vy)
+{
+	new Float:l = floatsqroot(vx * vx + vy * vy)
+	if (l < 1.0)
+		return true
+	new Float:a[3], Float:b[3], Float:frac
+	for (new Float:d = 24.0; d <= 150.0; d += 18.0)
+	{
+		a[0] = org[0] + vx / l * d
+		a[1] = org[1] + vy / l * d
+		a[2] = org[2]
+		// (a wall before it: the hop stops there)
+		engfunc(EngFunc_TraceLine, org, a, IGNORE_MONSTERS, id, 0)
+		get_tr2(0, TR_flFraction, frac)
+		if (frac < 1.0)
+			return true
+		b[0] = a[0]
+		b[1] = a[1]
+		b[2] = org[2] - 36.0 - 250.0
+		engfunc(EngFunc_TraceLine, a, b, IGNORE_MONSTERS, id, 0)
+		get_tr2(0, TR_flFraction, frac)
+		if (frac >= 1.0)
+			return false
+	}
+	return true
+}
+
 Float:dist2d(const Float:a[3], const Float:b[3])
 {
 	new Float:dx = a[0] - b[0], Float:dy = a[1] - b[1]
@@ -945,6 +987,8 @@ Float:edge_cost(a, b)
 		c += 50.0
 	if (g_ACz[b] - g_ACz[a] > STEP_HEIGHT)
 		c += 30.0
+	if (is_ridge(a, b))
+		c += 40.0            // (a hop over a low wall)
 	// a drop that hurts (fall damage starts at ~210 units and kills at ~650): dearer the higher,
 	// one that would most likely kill as dear as deadly ground
 	new Float:drop = g_ACz[a] - g_ACz[b]
@@ -1063,6 +1107,10 @@ astar(s, g, &bool:reached)
 				continue
 			if (g_DownOnly && b == g_LadB[l])
 				continue                         // (up it: not this route)
+			// (not a way bots have failed to get up - or down - it: back on it they hung there all round, five tries a
+			// minute, hns_snowtown's ladder at 1022 560)
+			if ((b == g_LadB[l] && g_LadFailUp[l] >= BROKEN_FAILS) || (b == g_LadA[l] && g_LadFailDown[l] >= BROKEN_FAILS))
+				continue
 			new Float:cost = g_Cost[a] + g_LadCost[l]
 			if (g_LadFail[l] >= BROKEN_FAILS)
 				cost += BROKEN_COST              // bots couldn't get up or down it
@@ -1248,6 +1296,260 @@ link_ladders()
 	}
 	if (g_LadN)
 		log_amx("Bot navigation: %d ladders join %d pairs of areas (for floods that climb)", ladders, g_LadN)
+}
+
+// Low walls the learning never hopped: a mesh learned from bots walking a map has no link over a kerb a step too high
+// (30 units), so the two sides were two maps - hns_green_me's stream has a 30-unit kerb each side along its whole
+// length, and 169 of its 400 areas were cut off from both teams (the seekers stood on one bank, the hiders the
+// other). Here: two areas side by side (under 80 apart), level, with no link, a standing player's box blocked at
+// walking height but clear a jump higher, and floor on the far side - a link each way, taken with a jump
+#define MAX_RIDGES 4096
+new g_RidgeA[MAX_RIDGES], g_RidgeB[MAX_RIDGES], g_Ridges, bool:g_RidgeArea[MAX_AREAS]
+new g_RFirst[MAX_AREAS + 1], g_RList[MAX_RIDGES * 2]    // (each area's partners over a low wall)
+// (and drops off a ledge the same way: one way, down - hns_snowtown's T spawn is a ledge 256 above the yard with no
+// link off it, so its Ts stood there all round, and the seekers under it - a 375 drop to the yard, as the mesh has it)
+#define MAX_DROPS 4096
+#define LEDGE_DROP 390.0          // (under DEADLY_DROP: a drop that costs a lot, priced as such by edge_cost)
+new g_DropA[MAX_DROPS], g_DropB[MAX_DROPS], g_Drops
+link_ridges()
+{
+	g_Ridges = 0
+	g_Drops = 0
+	arrayset(g_RidgeArea, false, MAX_AREAS)
+	if (!g_Loaded)
+		return
+	static stamp[MAX_AREAS]
+	arrayset(stamp, -1, MAX_AREAS)
+	for (new a = 0; a < g_Areas && g_Ridges < MAX_RIDGES; a++)
+	{
+		// (the areas near it: from the index when there is one)
+		new x0, y0, x1, y1
+		if (g_GridOk)
+		{
+			x0 = clamp(floatround((g_AX0[a] - 84.0 - g_GX) / g_GCell, floatround_floor), 0, g_GW - 1)
+			x1 = clamp(floatround((g_AX1[a] + 84.0 - g_GX) / g_GCell, floatround_floor), 0, g_GW - 1)
+			y0 = clamp(floatround((g_AY0[a] - 84.0 - g_GY) / g_GCell, floatround_floor), 0, g_GH - 1)
+			y1 = clamp(floatround((g_AY1[a] + 84.0 - g_GY) / g_GCell, floatround_floor), 0, g_GH - 1)
+		}
+		else
+		{
+			x0 = y0 = 0
+			x1 = y1 = 0
+		}
+		for (new cy = y0; cy <= y1; cy++)
+		for (new cx = x0; cx <= x1; cx++)
+		{
+			new from = g_GridOk ? g_GFirst[cy * g_GW + cx] : 0, to = g_GridOk ? g_GFirst[cy * g_GW + cx + 1] : g_Areas
+			for (new k = from; k < to && g_Ridges < MAX_RIDGES; k++)
+			{
+				new b = g_GridOk ? g_GList[k] : k
+				if (b == a || stamp[b] == a)
+					continue
+				stamp[b] = a
+				if (g_Drops < MAX_DROPS && drop_off(a, b))
+				{
+					g_DropA[g_Drops] = a
+					g_DropB[g_Drops] = b
+					g_Drops++
+					continue
+				}
+				if (b < a)
+					continue
+				if (ridge_between(a, b))
+				{
+					g_RidgeA[g_Ridges] = a
+					g_RidgeB[g_Ridges] = b
+					g_RidgeArea[a] = g_RidgeArea[b] = true
+					g_Ridges++
+				}
+			}
+		}
+	}
+	if (!g_Ridges && !g_Drops)
+		return
+	// (into the areas' link lists, both ways)
+	static newConn[MAX_CONNS], newFirst[MAX_AREAS + 1]
+	new n = 0, r = 0
+	for (new a = 0; a < g_Areas; a++)
+	{
+		g_RFirst[a] = r
+		if (g_RidgeArea[a])
+			for (new k = 0; k < g_Ridges; k++)
+			{
+				if (g_RidgeA[k] == a)
+					g_RList[r++] = g_RidgeB[k]
+				else if (g_RidgeB[k] == a)
+					g_RList[r++] = g_RidgeA[k]
+			}
+		newFirst[a] = n
+		for (new c = g_AFirst[a], end = g_AFirst[a + 1]; c < end && n < MAX_CONNS; c++)
+			newConn[n++] = g_Conn[c]
+		for (new k = 0; k < g_Drops && n < MAX_CONNS; k++)
+			if (g_DropA[k] == a)
+				newConn[n++] = g_DropB[k]
+		if (!g_RidgeArea[a])
+			continue
+		for (new k = 0; k < g_Ridges && n < MAX_CONNS; k++)
+		{
+			if (g_RidgeA[k] == a)
+				newConn[n++] = g_RidgeB[k]
+			else if (g_RidgeB[k] == a)
+				newConn[n++] = g_RidgeA[k]
+		}
+	}
+	newFirst[g_Areas] = n
+	g_RFirst[g_Areas] = r
+	for (new a = 0; a <= g_Areas; a++)
+		g_AFirst[a] = newFirst[a]
+	for (new c = 0; c < n; c++)
+	{
+		g_Conn[c] = newConn[c]
+		g_ConnFail[c] = 0
+	}
+	g_Conns = n
+	log_amx("Bot navigation: %d links over low walls (taken with a jump), %d off ledges", g_Ridges, g_Drops)
+}
+
+bool:ridge_between(a, b)
+{
+	if (floatabs(g_ACz[a] - g_ACz[b]) > 24.0)
+		return false
+	new Float:dx = floatmax(0.0, floatmax(g_AX0[b] - g_AX1[a], g_AX0[a] - g_AX1[b]))
+	new Float:dy = floatmax(0.0, floatmax(g_AY0[b] - g_AY1[a], g_AY0[a] - g_AY1[b]))
+	if (dx > 80.0 || dy > 80.0 || dx * dx + dy * dy > 6400.0 || has_link(a, b) || has_link(b, a))
+		return false
+	// (the nearest points of the two, then 20 back into each)
+	new Float:p[3], Float:q[3]
+	q[0] = floatclamp(g_ACx[a], g_AX0[b], g_AX1[b]); q[1] = floatclamp(g_ACy[a], g_AY0[b], g_AY1[b])
+	p[0] = floatclamp(q[0], g_AX0[a], g_AX1[a]); p[1] = floatclamp(q[1], g_AY0[a], g_AY1[a])
+	q[0] = floatclamp(p[0], g_AX0[b], g_AX1[b]); q[1] = floatclamp(p[1], g_AY0[b], g_AY1[b])
+	new Float:ux = q[0] - p[0], Float:uy = q[1] - p[1], Float:l = floatsqroot(ux * ux + uy * uy)
+	if (l < 1.0)
+	{
+		ux = g_ACx[b] - g_ACx[a]; uy = g_ACy[b] - g_ACy[a]; l = floatmax(floatsqroot(ux * ux + uy * uy), 1.0)
+	}
+	ux /= l; uy /= l
+	p[0] = floatclamp(p[0] - ux * 20.0, g_AX0[a], g_AX1[a]); p[1] = floatclamp(p[1] - uy * 20.0, g_AY0[a], g_AY1[a])
+	q[0] = floatclamp(q[0] + ux * 20.0, g_AX0[b], g_AX1[b]); q[1] = floatclamp(q[1] + uy * 20.0, g_AY0[b], g_AY1[b])
+	new Float:zb = area_z(b, q[0], q[1])
+	p[2] = area_z(a, p[0], p[1]) + 38.0
+	q[2] = zb + 38.0
+	new Float:frac
+	engfunc(EngFunc_TraceHull, p, q, IGNORE_MONSTERS, HULL_HUMAN, 0, 0)
+	get_tr2(0, TR_flFraction, frac)
+	if (frac >= 1.0 && !get_tr2(0, TR_StartSolid))
+		return false            // (open at walking height: the learner had its reasons - a gap, a drop - left alone)
+	p[2] += 45.0; q[2] += 45.0
+	engfunc(EngFunc_TraceHull, p, q, IGNORE_MONSTERS, HULL_HUMAN, 0, 0)
+	get_tr2(0, TR_flFraction, frac)
+	if (frac < 1.0 || get_tr2(0, TR_StartSolid) || get_tr2(0, TR_AllSolid))
+		return false
+	// (the far side's floor where the area says: not a hop into a hole)
+	new Float:d[3]
+	q[2] = zb + 20.0
+	d[0] = q[0]; d[1] = q[1]; d[2] = zb - 30.0
+	engfunc(EngFunc_TraceLine, q, d, IGNORE_MONSTERS, 0, 0)
+	get_tr2(0, TR_flFraction, frac)
+	return frac < 1.0
+}
+
+// a drops onto b: b lower by more than a step and up to LEDGE_DROP, beside a's edge (under 48 off it), no link
+// a to b yet; from 20 inside a, a standing player's box gets out over b at a's height and down onto it
+bool:drop_off(a, b)
+{
+	new Float:dz = g_ACz[a] - g_ACz[b]
+	if (dz <= 24.0 || dz > LEDGE_DROP)
+		return false
+	new Float:dx = floatmax(0.0, floatmax(g_AX0[b] - g_AX1[a], g_AX0[a] - g_AX1[b]))
+	new Float:dy = floatmax(0.0, floatmax(g_AY0[b] - g_AY1[a], g_AY0[a] - g_AY1[b]))
+	if (dx > 48.0 || dy > 48.0 || has_link(a, b))
+		return false
+	// (where on b: its nearest point to a's middle, pushed out past a's edge if it's under a)
+	new Float:q[3], Float:p[3]
+	q[0] = floatclamp(g_ACx[a], g_AX0[b], g_AX1[b]); q[1] = floatclamp(g_ACy[a], g_AY0[b], g_AY1[b])
+	p[0] = floatclamp(q[0], g_AX0[a], g_AX1[a]); p[1] = floatclamp(q[1], g_AY0[a], g_AY1[a])
+	new Float:ux = q[0] - p[0], Float:uy = q[1] - p[1], Float:l = floatsqroot(ux * ux + uy * uy)
+	if (l < 1.0)
+	{
+		// (b reaches under a: out over the nearest edge of a that b is past)
+		ux = g_ACx[b] - g_ACx[a]; uy = g_ACy[b] - g_ACy[a]
+		l = floatmax(floatsqroot(ux * ux + uy * uy), 1.0)
+	}
+	ux /= l; uy /= l
+	// (the edge of a, that way)
+	new Float:ex = p[0], Float:ey = p[1]
+	for (new i = 0; i < 64 && ex >= g_AX0[a] && ex <= g_AX1[a] && ey >= g_AY0[a] && ey <= g_AY1[a]; i++)
+	{
+		ex += ux * 8.0; ey += uy * 8.0
+	}
+	p[0] = floatclamp(ex - ux * 20.0, g_AX0[a], g_AX1[a]); p[1] = floatclamp(ey - uy * 20.0, g_AY0[a], g_AY1[a])
+	new Float:za = area_z(a, p[0], p[1])
+	p[2] = za + 38.0
+	// (then out past it to where a player's box drops - the floor often goes on a little past the area's edge -
+	// still over b, up to 64 out)
+	new Float:over[3], Float:down[3], Float:end[3], Float:frac, Float:zb
+	for (new k = 16; k <= 64; k += 8)
+	{
+		over[0] = ex + ux * float(k); over[1] = ey + uy * float(k); over[2] = za + 38.0
+		if (over[0] < g_AX0[b] - 16.0 || over[0] > g_AX1[b] + 16.0 || over[1] < g_AY0[b] - 16.0 || over[1] > g_AY1[b] + 16.0)
+			continue
+		zb = area_z(b, floatclamp(over[0], g_AX0[b], g_AX1[b]), floatclamp(over[1], g_AY0[b], g_AY1[b]))
+		if (za - zb <= 24.0 || za - zb > LEDGE_DROP)
+			return false
+		engfunc(EngFunc_TraceHull, p, over, IGNORE_MONSTERS, HULL_HUMAN, 0, 0)
+		get_tr2(0, TR_flFraction, frac)
+		if (frac < 1.0 || get_tr2(0, TR_StartSolid))
+			return false              // (a wall or a rail in the way)
+		down[0] = over[0]; down[1] = over[1]; down[2] = zb + 36.0
+		engfunc(EngFunc_TraceHull, over, down, IGNORE_MONSTERS, HULL_HUMAN, 0, 0)
+		get_tr2(0, TR_vecEndPos, end)
+		if (g_LadVerbose)
+			log_amx("    drop %d-%d: %d out at %.0f %.0f, down to %.0f (b %.0f)", a, b, k, over[0], over[1], end[2], zb + 36.0)
+		if (get_tr2(0, TR_StartSolid) || end[2] > za + 38.0 - 24.0)
+			continue                  // (still over the ledge)
+		// (lands on b's floor, or on a step on the way down to it - hns_snowtown's ledge has a step 120 above the
+		// yard that the mesh has no area for: the bot walks off that onto b)
+		if (end[2] <= zb + 36.0 - 20.0)
+			return false
+		// (and goes on landing where it would at a run: off a ledge at 250 a bot flies on as far as the fall takes -
+		// 200 units off a 256 ledge. Floor all the way out there, none of it far below b: a narrow ledge for b with a
+		// pit past it was where a run off the top ended, hns_snowtown's seekers dead at the foot of its ladder 24)
+		new Float:travel = 250.0 * floatsqroot(2.0 * floatmax(za - zb, 1.0) / 800.0) + 24.0
+		for (new Float:t = 24.0; t <= travel; t += 24.0)
+		{
+			new Float:at[3], Float:below[3]
+			at[0] = over[0] + ux * t; at[1] = over[1] + uy * t; at[2] = za + 38.0
+			engfunc(EngFunc_TraceHull, over, at, IGNORE_MONSTERS, HULL_HUMAN, 0, 0)
+			get_tr2(0, TR_flFraction, frac)
+			if (frac < 1.0)
+				break                 // (a wall out there: it stops the flight, and drops it where it's been checked)
+			below[0] = at[0]; below[1] = at[1]; below[2] = zb - 64.0
+			engfunc(EngFunc_TraceHull, at, below, IGNORE_MONSTERS, HULL_HUMAN, 0, 0)
+			get_tr2(0, TR_flFraction, frac)
+			if (frac >= 1.0)
+				return false          // (nothing under it down to well below b: a pit past the landing)
+		}
+		return true
+	}
+	return false
+}
+
+bool:has_link(a, b)
+{
+	for (new c = g_AFirst[a], end = g_AFirst[a + 1]; c < end; c++)
+		if (g_Conn[c] == b)
+			return true
+	return false
+}
+
+bool:is_ridge(a, b)
+{
+	if (!g_RidgeArea[a] || !g_RidgeArea[b])
+		return false
+	for (new k = g_RFirst[a], end = g_RFirst[a + 1]; k < end; k++)
+		if (g_RList[k] == b)
+			return true
+	return false
 }
 
 // (farther: stop there - the areas beyond stay -1; 0 none. A flood for what's near is that much less work)
@@ -1465,11 +1767,11 @@ set_waypoint(id, w, const Float:org[3])
 			g_WpJump[id] = true
 			g_WpJumpV[id] = 300.0
 		}
-		else if (dz > STEP_HEIGHT || ((g_AFlags[a] | g_AFlags[b]) & NAV_JUMP))
+		else if (dz > STEP_HEIGHT || ((g_AFlags[a] | g_AFlags[b]) & NAV_JUMP) || is_ridge(a, b))
 		{
 			g_WpJump[id] = true
 			new Float:grav = g_pGravity ? get_pcvar_float(g_pGravity) : 800.0
-			new Float:h = floatmax(dz, 20.0) + 14.0
+			new Float:h = floatmax(dz, is_ridge(a, b) ? 50.0 : 20.0) + 14.0
 			// at least a little more than a person's jump (268): the bot's timing is rougher
 			g_WpJumpV[id] = floatclamp(floatsqroot(2.0 * grav * h), 285.0, 345.0)
 		}
@@ -1976,6 +2278,26 @@ public fw_postthink(id)
 		else if (wl > 1.0 && !ledge_ahead(id, org, 0.0, diry * want))
 			wy = diry * want * 0.6
 	}
+	// (an unstick hop or sidestep on such a route: not where it carries the bot over an edge - a hop goes on 150 units,
+	// and ledge_ahead looks 24 ahead. Seekers stuck on hns_snowtown's ledge path to the foot of a ladder hopped to get
+	// free and fell 554 to their death, five in a run)
+	if (!guarded && (g_Flags[id] & (BN_LADDERS | BN_SAFE)) && (pev(id, pev_flags) & FL_ONGROUND)
+		&& (g_ForceJump[id] || g_RunJump[id] || now < g_StrafeUntil[id]) && !lands_safe(id, org, wx, wy))
+	{
+		g_ForceJump[id] = false
+		g_RunJump[id] = false
+		if (now < g_StrafeUntil[id])
+		{
+			g_StrafeUntil[id] = 0.0
+			wx = dirx * want
+			wy = diry * want
+			if (ledge_ahead(id, org, wx, wy))
+			{
+				wx = 0.0
+				wy = 0.0
+			}
+		}
+	}
 	// (hopping: on a run, a straight stretch ahead - the waypoint 220+ away and the line to it, and to just past it, clear
 	// of edges - and not on a jump or crouch of the route's own)
 	new Float:hopv = floatsqroot(vel[0] * vel[0] + vel[1] * vel[1])
@@ -1985,7 +2307,7 @@ public fw_postthink(id)
 	{
 		vel[0] = wx
 		vel[1] = wy
-		if (hop && hopv > 200.0 && !ledge_ahead(id, org, wx, wy))
+		if (hop && hopv > 200.0 && !ledge_ahead(id, org, wx, wy) && lands_safe(id, org, wx, wy))
 		{
 			// (keeping the speed it landed with, and off again)
 			new Float:keep = floatmin(floatmax(hopv, want), g_Bhop[id])
@@ -2073,6 +2395,30 @@ public fw_cmdstart(id, uc, seed)
 		set_uc(uc, UC_ForwardMove, 250.0)
 		set_uc(uc, UC_SideMove, 0.0)
 		set_uc(uc, UC_Buttons, (get_uc(uc, UC_Buttons) | IN_FORWARD) & ~(IN_JUMP | IN_BACK | IN_MOVELEFT | IN_MOVERIGHT | IN_DUCK | IN_ATTACK | IN_ATTACK2))
+		set_pev(id, pev_v_angle, ang)
+		set_pev(id, pev_angles, ang)
+		return FMRES_IGNORED
+	}
+	if (get_gametime() < g_CloseUntil[id] && is_user_alive(id) && g_CloseFoe[id] && is_user_alive(g_CloseFoe[id]) && g_Released[id])
+	{
+		// (the last step to someone up close, and the knife: CLOSE_STALL)
+		new Float:me[3], Float:them[3], Float:ang[3], Float:eye[3]
+		pev(id, pev_origin, me)
+		pev(id, pev_view_ofs, eye)
+		me[2] += eye[2]
+		pev(g_CloseFoe[id], pev_origin, them)
+		new Float:dx = them[0] - me[0], Float:dy = them[1] - me[1], Float:dz = them[2] - me[2]
+		new Float:flat = floatsqroot(dx * dx + dy * dy)
+		ang[1] = floatatan2(dy, dx, degrees)
+		ang[0] = -floatatan2(dz, floatmax(flat, 1.0), degrees)
+		set_uc(uc, UC_ViewAngles, ang)
+		set_uc(uc, UC_ForwardMove, flat > 20.0 ? 250.0 : 0.0)
+		set_uc(uc, UC_SideMove, 0.0)
+		new buttons = get_uc(uc, UC_Buttons) & ~(IN_JUMP | IN_BACK | IN_MOVELEFT | IN_MOVERIGHT | IN_FORWARD | IN_ATTACK | IN_ATTACK2)
+		if (flat > 20.0)
+			buttons |= IN_FORWARD
+		buttons |= flat < 40.0 ? IN_ATTACK2 : IN_ATTACK
+		set_uc(uc, UC_Buttons, buttons)
 		set_pev(id, pev_v_angle, ang)
 		set_pev(id, pev_angles, ang)
 		return FMRES_IGNORED
@@ -2313,6 +2659,14 @@ public task_tick()
 					g_RelBestAt[id] = now
 					g_RelFrom[id] = me
 				}
+				else if ((g_Flags[id] & BN_CAREFUL) && now - g_RelBestAt[id] > CLOSE_STALL && fd <= 72.0 && get_user_weapon(id) == CSW_KNIFE && now >= g_CloseUntil[id])
+				{
+					if (g_pDebug && get_pcvar_num(g_pDebug))
+						log_amx("Bot navigation: %d closing in on %d itself: %.0f away for %.0f s", id, foe, fd, now - g_RelBestAt[id])
+					g_CloseFoe[id] = foe
+					g_CloseUntil[id] = now + 1.5
+					g_RelBestAt[id] = now
+				}
 				else if ((g_Flags[id] & BN_CAREFUL) && now - g_RelBestAt[id] > RELEASE_STALL && fd > 72.0 && get_user_weapon(id) == CSW_KNIFE)
 				{
 					// (the brain is getting nowhere: back to the route - the caller's goal - and not handed over again
@@ -2393,6 +2747,20 @@ public task_tick()
 			g_State[id] = BN_PENDING
 			g_WaitUntil[id] = 0.0
 			continue
+		}
+		// (not moved 48 units in 3 s - not waiting its turn at a ladder, not on one: stuck, however new its route)
+		if (now - g_MovedSeen[id] > 0.5 || get_distance_f(org, g_MovedFrom[id]) > 48.0 || pev(id, pev_movetype) == MOVETYPE_FLY
+			|| (g_LadWaitAt[id] > 0.0 && now - g_LadWaitAt[id] < LADDER_WAIT + 1.0))
+		{
+			g_MovedFrom[id] = org
+			g_MovedAt[id] = now
+		}
+		g_MovedSeen[id] = now
+		if (now - g_MovedAt[id] > 3.0 && now - g_ProgressAt[id] < 1.5)
+		{
+			g_ProgressAt[id] = now - 1.5
+			g_Best[id] = 0.0
+			g_MovedAt[id] = now - 1.5        // (and again 1.5 s on, as the watch below would)
 		}
 		look_ahead(id, org)
 		new Float:d = dist2d(org, g_Wp[id])
@@ -2566,13 +2934,18 @@ ladder_hangs(Float:now)
 			g_Rescues[id] = 0
 			continue
 		}
-		// (a route's own climb has its own watch, ladder_stalled)
-		if (g_State[id] == BN_MOVING && !g_Released[id] && g_WpLad[id] >= 0)
+		pev(id, pev_origin, o)
+		// (a route's own climb has its own watch, ladder_stalled - unless it's been hanging there twice as long as that
+		// gives it: a route that took it straight back onto the same ladder)
+		if (g_State[id] == BN_MOVING && !g_Released[id] && g_WpLad[id] >= 0 && !(g_HangAt[id] > 0.0 && floatabs(o[2] - g_HangZ[id]) <= 24.0 && now - g_HangAt[id] >= 2.0 * LADDER_HANG))
 		{
-			g_HangAt[id] = 0.0
+			if (g_HangAt[id] <= 0.0 || floatabs(o[2] - g_HangZ[id]) > 24.0)
+			{
+				g_HangZ[id] = o[2]
+				g_HangAt[id] = now
+			}
 			continue
 		}
-		pev(id, pev_origin, o)
 		if (g_HangAt[id] <= 0.0 || floatabs(o[2] - g_HangZ[id]) > 24.0)
 		{
 			g_HangZ[id] = o[2]
@@ -2664,7 +3037,9 @@ public n_path_to(plugin, params)
 	g_State[id] = BN_PENDING
 	g_WaitUntil[id] = 0.0
 	g_Released[id] = false
-	g_Stuck[id] = 0
+	// (the count of its tries to get unstuck goes on while it stands where it was)
+	if (get_gametime() - g_MovedAt[id] < 3.0 || get_gametime() - g_MovedSeen[id] > 0.5)
+		g_Stuck[id] = 0
 	g_BackUntil[id] = 0.0
 	g_RunJump[id] = false
 	// (a run from someone: the route now, not next tick - a bot waiting on its route stands still, and a chased one
@@ -3082,6 +3457,77 @@ public cmd_info()
 
 // botnav_send <player #> <x> <y> <z> [flags, 2 = ladders]: a test - sends one bot somewhere, as a mode would
 // (botnav_debug 1 logs its route and each ladder on it, 2 every frame by a ladder too)
+// botnav_trace x y z x y z: a standing player's hull from one point to the other (a test)
+public cmd_trace()
+{
+	new arg[16], Float:a[3], Float:b[3]
+	for (new i = 0; i < 6; i++)
+	{
+		read_argv(i + 1, arg, charsmax(arg))
+		if (i < 3)
+			a[i] = str_to_float(arg)
+		else
+			b[i - 3] = str_to_float(arg)
+	}
+	read_argv(7, arg, charsmax(arg))
+	engfunc(EngFunc_TraceHull, a, b, IGNORE_MONSTERS, arg[0] ? str_to_num(arg) : HULL_HUMAN, 0, 0)
+	new Float:frac, Float:end[3], Float:nrm[3]
+	get_tr2(0, TR_flFraction, frac)
+	get_tr2(0, TR_vecEndPos, end)
+	get_tr2(0, TR_vecPlaneNormal, nrm)
+	log_amx("botnav_trace: fraction %.2f startsolid %d allsolid %d end %.0f %.0f %.0f normal %.1f %.1f %.1f, contents at end %d", frac,
+		get_tr2(0, TR_StartSolid), get_tr2(0, TR_AllSolid), end[0], end[1], end[2], nrm[0], nrm[1], nrm[2], engfunc(EngFunc_PointContents, end))
+}
+
+// botnav_route x y z x y z [ladders]: the route between two points and where it goes (a test)
+public cmd_route()
+{
+	new arg[16], Float:a[3], Float:b[3], Float:out[64 * 3]
+	for (new i = 0; i < 6; i++)
+	{
+		read_argv(i + 1, arg, charsmax(arg))
+		if (i < 3)
+			a[i] = str_to_float(arg)
+		else
+			b[i - 3] = str_to_float(arg)
+	}
+	read_argv(7, arg, charsmax(arg))
+	new n = route(a, b, out, 64, str_to_num(arg) != 0)
+	log_amx("botnav_route: from area %d to area %d: %d points", area_under(a), area_at(b), n)
+	for (new k = 0; k < n; k++)
+		log_amx("  %.0f %.0f %.0f", out[k * 3], out[k * 3 + 1], out[k * 3 + 2])
+}
+
+// botnav_near x y z: the area there, its box and the areas within 64 of it (a test)
+public cmd_near()
+{
+	new arg[16], Float:o[3]
+	for (new i = 0; i < 3; i++)
+	{
+		read_argv(i + 1, arg, charsmax(arg))
+		o[i] = str_to_float(arg)
+	}
+	new a = area_under(o)
+	if (a < 0)
+		a = area_at(o)
+	if (a < 0)
+		return
+	g_LadVerbose = true
+	log_amx("botnav_near: area %d (id %d) %.0f %.0f .. %.0f %.0f z %.0f, %d links", a, g_AId[a], g_AX0[a], g_AY0[a], g_AX1[a], g_AY1[a], g_ACz[a], g_AFirst[a + 1] - g_AFirst[a])
+	for (new b = 0; b < g_Areas; b++)
+	{
+		if (b == a)
+			continue
+		new Float:dx = floatmax(0.0, floatmax(g_AX0[b] - g_AX1[a], g_AX0[a] - g_AX1[b]))
+		new Float:dy = floatmax(0.0, floatmax(g_AY0[b] - g_AY1[a], g_AY0[a] - g_AY1[b]))
+		if (dx > 64.0 || dy > 64.0)
+			continue
+		log_amx("  area %d %.0f %.0f .. %.0f %.0f z %.0f, gap %.0f %.0f, linked %d/%d, drop_off %d", b, g_AX0[b], g_AY0[b], g_AX1[b], g_AY1[b], g_ACz[b], dx, dy,
+			has_link(a, b), has_link(b, a), drop_off(a, b))
+	}
+	g_LadVerbose = false
+}
+
 // botnav_ladders: each func_ladder and the areas found at its foot and top (a test)
 public cmd_ladders()
 {
