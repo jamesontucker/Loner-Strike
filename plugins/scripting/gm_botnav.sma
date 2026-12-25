@@ -40,6 +40,7 @@
 	  botnav_area_link(index, n)                 the area its nth link goes to (-1 none; the count
 	                                             is botnav_area's exits)
 	  botnav_flood(slot, Float:origin[3], ladders = 0, Float:farther = 0.0)  (farther: stop at that distance; slots 0-5)
+	  botnav_ladder_near(Float:pos[3], Float:radius)  1 when a ladder's top or foot is that near
 	  botnav_flood_multi(slot, Float:points[], count, ladders = 0)  one flood from several points (x y z each):
 	                                             the walk to the nearest of them
 	                                             walking distance from origin to every area (slots 0, 1);
@@ -269,6 +270,7 @@ public plugin_natives()
 	register_native("botnav_flood", "n_flood")
 	register_native("botnav_flood_dist", "n_flood_dist")
 	register_native("botnav_flood_multi", "n_flood_multi")
+	register_native("botnav_ladder_near", "n_ladder_near")
 	register_native("botnav_farthest", "n_farthest")
 	register_native("botnav_route", "n_route")
 	register_native("botnav_set_speed", "n_set_speed")
@@ -1813,7 +1815,13 @@ public fw_postthink(id)
 	// (and no jump there either: a hop up onto a sloped lip at a platform's edge took seekers on hns_2k12 straight over
 	// it, 550 down - 15 of 23 falls to death in a seekers' plan arm, all at one edge)
 	new bool:guarded
-	if ((g_Flags[id] & (BN_LADDERS | BN_SAFE)) && (pev(id, pev_flags) & FL_ONGROUND) && !(g_WpJump[id] && g_Deadly[g_Path[id][g_W[id] < g_PathLen[id] ? g_W[id] : g_PathLen[id] - 1]])
+	// (but not the drop the route itself takes - one it chose, under DEADLY_DROP, to the area it's headed for: the guard
+	// refused every drop over 250 that the route allowed up to 400, and a seeker on a roof whose way down was a 300 drop
+	// stood at its edge for the rest of the round, re-routed over the same edge again and again - hns201 sims)
+	new nb = g_Path[id][g_W[id] < g_PathLen[id] ? g_W[id] : g_PathLen[id] - 1]
+	new Float:planned = (org[2] - 36.0) - g_ACz[nb]
+	if ((g_Flags[id] & (BN_LADDERS | BN_SAFE)) && (pev(id, pev_flags) & FL_ONGROUND) && !(g_WpJump[id] && g_Deadly[nb])
+		&& !(g_WpLad[id] < 0 && planned > 120.0 && planned < DEADLY_DROP + 40.0)
 		&& ledge_ahead(id, org, wx, wy))
 	{
 		guarded = true
@@ -2048,8 +2056,13 @@ public task_tick()
 	new budget = ROUTES_PER_TICK
 	new Float:now = get_gametime()
 	ladder_hangs(now)
-	for (new id = 1; id <= g_MaxPlayers; id++)
+	// (the bots in turn from a different one each tick: from bot 1 every time, the first few asking for routes again and
+	// again took every tick's searches, and a seeker numbered 8 waited 25 s for one - hns201 sims)
+	static rr
+	rr = (rr + 1) % g_MaxPlayers
+	for (new k = 0; k < g_MaxPlayers; k++)
 	{
+		new id = (rr + k) % g_MaxPlayers + 1
 		new st = g_State[id]
 		if (st != BN_PENDING && st != BN_MOVING && st != BN_HOLD)
 			continue
@@ -2090,7 +2103,8 @@ public task_tick()
 			// Hide and Seek: Chase was a quarter of its time on the run waiting, and caught)
 			if (now >= g_WaitUntil[id] && (budget > 0 || (g_Flags[id] & BN_HURRY)))
 			{
-				budget--
+				if (budget > 0)
+					budget--
 				compute_path(id)
 			}
 			continue
@@ -2103,6 +2117,16 @@ public task_tick()
 			// (not on a ladder of its route, nor stepping onto one: its brain took the bot mid-climb and it fell -
 			// the climb is finished first)
 			new foe = now >= g_NoRelUntil[id] ? enemy_in_sight(id, g_FightRadius[id]) : 0
+			// (careful routes: not for one on another level - up on a roof, down in the yard below a ladder's top. Its
+			// brain went for the drop or stood at the edge; the route, ladders and all, gets there. Right by it: yes)
+			if (foe && (g_Flags[id] & BN_CAREFUL) && !g_Released[id])
+			{
+				new Float:me0[3], Float:them0[3]
+				pev(id, pev_origin, me0)
+				pev(foe, pev_origin, them0)
+				if (floatabs(them0[2] - me0[2]) > 96.0 && get_distance_f(me0, them0) > 150.0)
+					foe = 0
+			}
 			if (foe && !(g_WpLad[id] >= 0 && (pev(id, pev_movetype) == MOVETYPE_FLY || g_LadNearAt[id] > 0.0)))
 			{
 				new Float:me[3], Float:them[3]
@@ -2668,6 +2692,24 @@ public n_flood(plugin, params)
 	get_array_f(2, pos, 3)
 	new s = area_at(pos)
 	return s < 0 ? 0 : flood(slot, s, params >= 3 && get_param(3) != 0, params >= 4 ? get_param_f(4) : 0.0)
+}
+
+// botnav_ladder_near(Float:pos[3], Float:radius): 1 when a ladder's top or foot is within radius of pos (a hiding place
+// there blocks the ladder: seekers piled up under one crouched at a ladder's top for the rest of the round)
+public n_ladder_near(plugin, params)
+{
+	new Float:p[3]
+	get_array_f(1, p, 3)
+	new Float:r = get_param_f(2)
+	for (new l = 0; l < g_LadN; l++)
+	{
+		new Float:dx = p[0] - g_LadX[l], Float:dy = p[1] - g_LadY[l]
+		if (dx * dx + dy * dy > r * r)
+			continue
+		if (floatabs(p[2] - g_LadTop[l]) < r || floatabs(p[2] - g_LadBot[l]) < r || (p[2] > g_LadBot[l] && p[2] < g_LadTop[l]))
+			return 1
+	}
+	return 0
 }
 
 // botnav_flood_multi(slot, Float:points[], count, ladders = 0): one flood from several points (x y z each) at once

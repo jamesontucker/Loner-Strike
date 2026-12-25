@@ -50,6 +50,7 @@ native botnav_area_count();
 native botnav_area(index, Float:center[3]);
 native botnav_flood(slot, const Float:origin[3], ladders = 0, Float:farther = 0.0);
 native botnav_flood_multi(slot, const Float:points[], count, ladders = 0);
+native botnav_ladder_near(const Float:pos[3], Float:radius);
 native Float:botnav_flood_dist(slot, area);
 native botnav_route(const Float:from[3], const Float:to[3], Float:out[], maxpts, ladders = 0);
 native botnav_set_speed(id, Float:speed);
@@ -4160,6 +4161,11 @@ bool:hnsbot_pick_hide(plr, Float:fOut[3])
 		for( new i = random(step); i < count; i += step )
 		{
 			new Float:fScore = hnsbot_candidate(i, bSpots, fPos, area);
+			// (never at a ladder's top or foot: the ladder blocked, seekers piled up under it, nobody caught)
+			if( botnav_ladder_near(fPos, 64.0) )
+			{
+				continue;
+			}
 			new Float:fFromHiders = botnav_flood_dist(1, area);
 			new Float:fFromSeekers = botnav_flood_dist(0, area);
 			
@@ -4218,6 +4224,10 @@ bool:hnsbot_pick_hide(plr, Float:fOut[3])
 			{
 				fPos = g_fHbCorn[c];
 				area = g_HbCornArea[c];
+				if( botnav_ladder_near(fPos, 64.0) )
+				{
+					continue;
+				}
 				new Float:fFromHiders = botnav_flood_dist(1, area);
 				new Float:fFromSeekers = botnav_flood_dist(0, area);
 				if( pass == 0 && (fFromHiders < 0.0 || (fReach > 0.0 && fFromHiders > fReach) || get_distance_f(fPos, g_fHbBad[plr]) < 96.0
@@ -4657,6 +4667,10 @@ hnsbot_flee(plr, seeker)
 	for( new i = random(step); i < count; i += step )
 	{
 		new Float:fScore = hnsbot_candidate(i, bSpots, fPos, area) * 0.5;
+		if( botnav_ladder_near(fPos, 64.0) )
+		{
+			continue;
+		}
 		new Float:fMeDist = get_distance_f(fMe, fPos);
 		new Float:fThemDist = get_distance_f(fThem, fPos);
 		
@@ -5035,6 +5049,10 @@ hnsbot_sneak(plr, seeker)
 	for( new i = 0; i < count; i++ )
 	{
 		new Float:fScore = hnsbot_candidate(i, bSpots, fPos, area) * 0.5;
+		if( botnav_ladder_near(fPos, 64.0) )
+		{
+			continue;
+		}
 		new Float:fMeDist = get_distance_f(fMe, fPos);
 		if( fMeDist < 250.0 || fMeDist > 1600.0 || hnsbot_memo_near(g_fHbBright, g_HbBrightN, fPos) )
 		{
@@ -5431,6 +5449,12 @@ hnsseek_clues(Float:fNow)
 		pev(h, pev_velocity, fVel);
 
 		if( !(flags & FL_ONGROUND) || (flags & FL_DUCKING) || fVel[0] * fVel[0] + fVel[1] * fVel[1] < 140.0 * 140.0 )
+		{
+			continue;
+		}
+		// (Chase: a T's steps are heard only when the server lets them be - hns_footsteps 1 or 3 silences hiders, and
+		// a seeker who followed silent runners through walls ran every chase down)
+		if( g_bChase && (get_pcvar_num(hns_footsteps) & 1) )
 		{
 			continue;
 		}
@@ -6556,7 +6580,9 @@ bool:hnschase_go(plr, Float:fNow, bool:bRun, seeker)
 		}
 		others++;
 	}
-	new Float:fReach = (g_HideTimer > 0) ? 250.0 * float(g_HideTimer) + 400.0 : 2600.0;
+	// (anywhere it gets to before the seekers: the lead below says so. A cap to what it could walk in the hide time
+	// kept hns_2k12's Ts in their spawn building - joined to the rest by ladders only - where they were caught in ~30 s)
+	new Float:fReach = 2600.0;
 	new Float:fPick[HB_FLEE_PICKS][3], Float:fPickScore[HB_FLEE_PICKS], picks;
 	new Float:fPos[3];
 	for( new pass = 0; pass < 3 && !picks; pass++ )
@@ -6569,6 +6595,10 @@ bool:hnschase_go(plr, Float:fNow, bool:bRun, seeker)
 		}
 		new info = botnav_area(a, fPos);
 		new links = info >> 8;
+		if( botnav_ladder_near(fPos, 64.0) )
+		{
+			continue;
+		}
 		new Float:dSeek = hnschase_seek_dist(a);
 		if( dSeek < 0.0 )
 		{
@@ -6588,11 +6618,12 @@ bool:hnschase_go(plr, Float:fNow, bool:bRun, seeker)
 		{
 			continue;
 		}
-		new Float:fScore = floatmin(dSeek, 1500.0) + fLead * 0.6 - dMe * 0.15 + random_float(0.0, 200.0);
-		// (open ground - ways round, places to break sight - over a far corner)
+		new Float:fScore = floatmin(dSeek, 1000.0) + floatmin(fLead, 1500.0) * 0.5 - dMe * 0.1 + random_float(0.0, 200.0);
+		// (open ground - ways round, places to break sight - over a far corner: a corner far from the seekers is where
+		// they end up, and then there's no way out)
 		if( a < HC_AREAS && a < g_HcOpenDone )
 		{
-			fScore += floatmin(float(g_HcOpen[a]), 60.0) * 15.0;
+			fScore += floatmin(float(g_HcOpen[a]), 60.0) * 25.0;
 		}
 		// (not straight back to where it ran to last: two spots and the seeker in between)
 		if( get_distance_f(fPos, g_fHcLast[plr]) < 250.0 )
