@@ -4,7 +4,7 @@ import type { MapInfo } from "./types";
 
 // Map names that suit a mode, for modes without their own map list
 export const MODE_PREFIX: Record<string, string[]> = {
-  zombie: ["zm_", "zp_", "ze_"], zp5: ["zm_", "zp_", "ze_"], ze: ["ze_"], hns: ["hns_", "hide_", "hide"], hns_chase: ["hns_", "hide_", "hide"], deathrun: ["deathrun_", "dr_"], deathrace: ["deathrace_"], fun: ["fun_", "crazy", "supercrazy", "megacrazy"], race: ["race_", "kart_", "ka_kart", "he_kart"], jailbreak: ["jail_", "jb_"],
+  zombie: ["zm_", "zp_", "ze_"], zp5: ["zm_", "zp_", "ze_"], ze: ["ze_"], hns: ["hns_", "hnsbr_", "hnscn_", "hnsru_", "hnsbg_", "hide_", "hide"], hns_chase: ["hns_", "hnsbr_", "hnscn_", "hnsru_", "hnsbg_", "hide_", "hide"], deathrun: ["deathrun_", "dr_"], deathrace: ["deathrace_"], fun: ["fun_", "crazy", "supercrazy", "megacrazy"], race: ["race_", "kart_", "ka_kart", "he_kart"], jailbreak: ["jail_", "jb_"],
   br: ["br_", "de_aztec", "cs_italy", "de_dust2", "de_inferno", "de_train"],
   laststand: ["ls_", "de_dust2", "de_inferno", "de_nuke", "de_aztec", "cs_office"],
   kreedz: ["kz_", "bkz_", "xc_", "kzm_"], surf: ["surf_"], soccerjam: ["soccerjam", "sj_"], basebuilder: ["bb_", "basebuilder"],
