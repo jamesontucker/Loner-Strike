@@ -295,7 +295,7 @@ new g_SpotNo[MAX_SPOT]                                 // its number (the file's
 new Float:g_Spot[MAX_SPOT][3], g_SpotArea[MAX_SPOT]
 new bool:g_Replan
 new bool:g_Marked                                      // the candidates are Base spots
-new g_CandSpot[MAX_CAND], g_LastSpot = -1
+new g_CandSpot[MAX_CAND], g_LastSpot = -1, g_LastAuto = -1
 new bool:g_CandBad[MAX_CAND], bool:g_Reached[MAX_ACT]    // no builder got there in a whole build time
 new Float:g_SpotW[MAX_SPOT], Float:g_SpotL[MAX_SPOT], g_SpotDir[MAX_SPOT]   // its size (0.0: none set), the quarter turn it faces (-1 none)
 new bool:g_Plot[MAX_CAND], Float:g_PlotLo[MAX_CAND][2], Float:g_PlotHi[MAX_CAND][2]
@@ -364,6 +364,8 @@ new Float:g_CYield[33], Float:g_CYieldTo[33][3], Float:g_CBehindAt[33]
 new Float:g_HopAt[33][3], Float:g_HopSince[33], Float:g_HopLo[33], Float:g_HopHi[33], Float:g_NoHop[33]
 new g_CF[33] = { -1, ... }, g_CN[33], bool:g_COn[33], bool:g_CDuck[33], bool:g_CJump[33], bool:g_CWait[33], bool:g_CBack[33]
 new Float:g_CTo[33][3], g_CBest[33], Float:g_CBestAt[33], Float:g_CUntil[33], Float:g_COff[33], Float:g_CBackUntil[33]
+// (wedged on a block's corner on its way: a moment's step aside, as people slide off a corner)
+new Float:g_CSlowAt[33], Float:g_CSideUntil[33], Float:g_CSide[33]
 // a tunnel a zombie has been down, kept over its lives this round: the stubborn ones go back down it
 new bool:g_TunHas[33], Float:g_TunAt[33][3], g_TunGo[33], Float:g_TunNext[33], g_TunBacks[33], g_Grit[33] = { -1, ... }
 enum { TG_NONE, TG_GOING, TG_WAIT }
@@ -3009,12 +3011,7 @@ start_build()
 			{
 				new t = order[i]; order[i] = order[j]; order[j] = t
 			}
-	// (now and then another, if it's nearly as good)
-	new r = random_num(1, 100), first = 0
-	if (g_CandN > 1 && r > 60 && g_CandScore[order[1]] < g_CandScore[order[0]] + 8.0)
-		first = 1
-	if (g_CandN > 2 && r > 85 && g_CandScore[order[2]] < g_CandScore[order[0]] + 8.0)
-		first = 2
+	new first = 0
 	// (Base spots: any of them, not the last round's again)
 	new usable = g_CandN
 	if (g_Marked)
@@ -3056,7 +3053,29 @@ start_build()
 		new good
 		while (good < usable && supplied(order[good]) && !no_hd(order[good]))
 			good++
-		first = good ? min(first, good - 1) : 0
+		// (which of the good ones: drawn by score - the best most often, one nearly as good often, a clearly worse one
+		// now and then - and last round's at half its weight. It was the best three rounds in five, the next only
+		// when within 8 of it: on most maps the same base every round)
+		first = 0
+		if (good > 1)
+		{
+			new Float:w[MAX_CAND], Float:sum = 0.0
+			for (new i = 0; i < good; i++)
+			{
+				w[i] = floatpower(2.718, -(g_CandScore[order[i]] - g_CandScore[order[0]]) / 10.0)
+				if (order[i] == g_LastAuto)
+					w[i] *= 0.5
+				sum += w[i]
+			}
+			new Float:pick = random_float(0.0, sum)
+			for (first = 0; first < good - 1; first++)
+			{
+				pick -= w[first]
+				if (pick <= 0.0)
+					break
+			}
+		}
+		g_LastAuto = usable ? order[first] : -1
 	}
 	g_ActN = usable ? 1 : 0
 	arrayset(g_Act, -1, MAX_ACT)
@@ -8392,11 +8411,16 @@ field_look(f, n)
 			ok = crawls(a, b)
 			if (ok || t)
 				continue
-			// (a step up or a slope)
-			up[0] = a[0]; up[1] = a[1]; up[2] = level + 18.0
-			if (crawls(a, up))
+			// (a step up or a slope - or higher: a sill, a block a zombie jumps up onto and drops in from.
+			// Only a step was looked over, so the field stopped at the inside of any way in with a jump
+			// at its mouth, and zombies never crawled into one)
+			up[0] = a[0]; up[1] = a[1]
+			for (new Float:lift = 18.0; lift <= MAX_RISE + 2.0 && !ok; lift += 18.0)
 			{
-				b[2] = level + 18.0
+				up[2] = level + lift
+				if (!crawls(a, up))
+					break
+				b[2] = up[2]
 				ok = crawls(up, b)
 			}
 		}
@@ -8576,7 +8600,8 @@ crawl_tick(id, Float:now)
 		}
 	}
 	// the way: low anywhere along it?
-	new at = n, dir = -1, bool:low, lowAt = 999, steps
+	// (and the first jump up along it)
+	new at = n, dir = -1, bool:low, lowAt = 999, jumpAt = 999, steps
 	while (steps < 260)
 	{
 		if (g_FCan[f][at] & (1 << 8))
@@ -8586,9 +8611,12 @@ crawl_tick(id, Float:now)
 		}
 		if (!g_FDist[f][at])
 			break
+		new prev = at
 		at = field_next(f, at, dir)
 		if (at < 0)
 			break
+		if (jumpAt == 999 && (g_FCan[f][prev] & (16 << dir)))
+			jumpAt = steps
 		steps++
 	}
 	new bool:was = g_COn[id]
@@ -8672,8 +8700,9 @@ crawl_tick(id, Float:now)
 		g_CBestAt[id] = now
 		dbg("%d: no way on at %.0f %.0f %.0f, backs out", id, me[0], me[1], me[2])
 	}
-	// ducked from a little before it's low to its end
-	g_CDuck[id] = (lowAt <= 3)
+	// ducked from a little before it's low to its end - but a jump up before the low part (a sill under a
+	// tunnel's mouth) is jumped standing and ducked in the air, as people do: crouched, it never jumped
+	g_CDuck[id] = (lowAt <= 3 && jumpAt >= lowAt)
 	// one behind the other at the mouth: two side by side there wedge each other, so the one
 	// farther from it steps back out of the way, and waits till the other's in
 	g_CWait[id] = false
@@ -8788,13 +8817,46 @@ crawl_cmd(id, uc, buttons)
 		va[0] = 0.0
 	set_uc(uc, UC_ViewAngles, va)
 	set_uc(uc, UC_ForwardMove, speed)
-	set_uc(uc, UC_SideMove, 0.0)
 	set_uc(uc, UC_UpMove, 0.0)
 	buttons &= ~(IN_JUMP | IN_BACK | IN_MOVELEFT | IN_MOVERIGHT | IN_RUN | IN_FORWARD)
 	if (speed > 0.0)
 		buttons |= IN_FORWARD
+	// pressing on and not moving (a block's corner, a chamfer, the edge of a gap): after a moment, a step to
+	// the side that's clear for a third of a second - it slid off and went on, where it waited out the
+	// "no way on" and backed out before (most of a tunnel's time on aztec's chamfered crates)
+	new Float:now = get_gametime(), Float:side = 0.0
+	if (speed > 0.0 && floatsqroot(dx * dx + dy * dy) > 8.0 && (pev(id, pev_flags) & FL_ONGROUND))
+	{
+		new Float:v[3]
+		pev(id, pev_velocity, v)
+		if (floatsqroot(v[0] * v[0] + v[1] * v[1]) > 40.0)
+			g_CSlowAt[id] = 0.0
+		else if (g_CSlowAt[id] == 0.0)
+			g_CSlowAt[id] = now
+		if (now < g_CSideUntil[id])
+			side = g_CSide[id]
+		else if (g_CSlowAt[id] > 0.0 && now - g_CSlowAt[id] > 0.4)
+		{
+			g_CSide[id] = crawl_side(id, me, yaw)
+			g_CSideUntil[id] = now + 0.35
+			g_CSlowAt[id] = now + 0.35
+			side = g_CSide[id]
+		}
+	}
+	else
+		g_CSlowAt[id] = 0.0
+	set_uc(uc, UC_SideMove, side)
+	if (side > 0.0)
+		buttons |= IN_MOVERIGHT
+	else if (side < 0.0)
+		buttons |= IN_MOVELEFT
 	if (g_CDuck[id])
+	{
+		// (a step up inside a low way: a jump crouched)
 		buttons |= IN_DUCK
+		if (g_CJump[id] && (pev(id, pev_flags) & FL_ONGROUND))
+			buttons |= IN_JUMP
+	}
 	else
 	{
 		buttons &= ~IN_DUCK
@@ -8802,6 +8864,29 @@ crawl_cmd(id, uc, buttons)
 			buttons |= (pev(id, pev_flags) & FL_ONGROUND) ? IN_JUMP : IN_DUCK
 	}
 	set_uc(uc, UC_Buttons, buttons)
+}
+
+// Which side a wedged zombie steps to (a side move): the one with room, else the other way from last time
+Float:crawl_side(id, const Float:me[3], Float:yaw)
+{
+	new Float:to[3], Float:fl = 0.0, Float:fr = 0.0, hull = (pev(id, pev_flags) & FL_DUCKING) ? HULL_HEAD : HULL_HUMAN
+	new Float:r = (yaw - 90.0) * 3.14159265 / 180.0
+	for (new s = -1; s <= 1; s += 2)
+	{
+		to[0] = me[0] + floatcos(r) * 20.0 * s
+		to[1] = me[1] + floatsin(r) * 20.0 * s
+		to[2] = me[2]
+		engfunc(EngFunc_TraceHull, me, to, IGNORE_MONSTERS, hull, id, 0)
+		new Float:f
+		get_tr2(0, TR_flFraction, f)
+		if (s > 0)
+			fr = f
+		else
+			fl = f
+	}
+	if (floatabs(fr - fl) < 0.1)
+		return g_CSide[id] > 0.0 ? -300.0 : 300.0
+	return fr > fl ? 300.0 : -300.0
 }
 
 // A zombie on its way into a plot: round its walls to the way in, then in
