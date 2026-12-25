@@ -3236,10 +3236,10 @@ mod tests {
             let h = hobbies.iter().find(|h| h.id == id).unwrap();
             assert!(hobby_mods(&h.mods).contains(&(5, 0, 0)), "{id}: {}", h.mods);
         }
-        // every hobby's own weights are words the game reads (8 at most, trait=value:weight)
+        // every hobby's own weights are words the game reads (HOBBY_MODS at most, trait=value:weight)
         for h in &hobbies {
             let n = h.mods.split_whitespace().count();
-            assert!(n <= 8 && h.mods.split_whitespace().all(|w| w.contains('=') && w.contains(':')), "{}: {}", h.id, h.mods);
+            assert!(n <= HOBBY_MODS && h.mods.split_whitespace().all(|w| w.contains('=') && w.contains(':')), "{}: {}", h.id, h.mods);
         }
         // a kid is never into college, an old-timer is into golf far more than a kid is
         let hints = name_hints(&parse(&text));
