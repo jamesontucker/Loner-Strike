@@ -1241,8 +1241,7 @@ link_ladders()
 		// (the floor at a ladder's top often has no area of its own on a map's learned mesh - a roof edge the
 		// bots never walked: then the nearest area up there in a straight line from the top, up to 240 off.
 		// hns_floppytown: the hiders' spawn roof, 170 from its ladder, was cut off from everyone else)
-		// (and the same for its foot: hns_green_me's ladders 14, 47 and 70 found a top but no foot within 40)
-		for (new pass = 0; pass < 2 && (pass == 0 || nt == 0 || nf == 0); pass++)
+		for (new pass = 0; pass < 2 && (pass == 0 || nt == 0); pass++)
 		for (new a = 0; a < g_Areas; a++)
 		{
 			new Float:dx = floatmax(0.0, floatmax(g_AX0[a] - mx[0], mn[0] - g_AX1[a]))
@@ -1254,10 +1253,8 @@ link_ladders()
 			p[0] = floatclamp(lx, g_AX0[a], g_AX1[a])
 			p[1] = floatclamp(ly, g_AY0[a], g_AY1[a])
 			p[2] = area_z(a, p[0], p[1])
-			// (a ladder can stop a little short of the floor at either end: hns_green_me's 14 ends 51 above the ground
-			// it stands on - within 72 counts)
-			new bool:isFoot = (!pass || nf == 0) && p[2] > mn[2] - 72.0 && p[2] < mn[2] + 40.0
-			new bool:isTop = (!pass || nt == 0) && p[2] > mx[2] - 72.0 && p[2] < mx[2] + 40.0
+			new bool:isFoot = !pass && p[2] > mn[2] - 48.0 && p[2] < mn[2] + 40.0
+			new bool:isTop = p[2] > mx[2] - 48.0 && p[2] < mx[2] + 40.0
 			if (!isFoot && !isTop)
 				continue
 			// (on the ladder's side of the wall it's on)
@@ -1525,10 +1522,14 @@ bool:drop_off(a, b)
 		// yard that the mesh has no area for: the bot walks off that onto b)
 		if (end[2] <= zb + 36.0 - 20.0)
 			return false
+		// (the drop itself - to where it first lands - no more than half a bot's health (300): a 384 drop the route
+		// priced at 68 killed seekers on hns_nova that had taken a knock already)
+		if (za - (end[2] - 36.0) > 300.0)
+			return false
 		// (and goes on landing where it would at a run: off a ledge at 250 a bot flies on as far as the fall takes -
 		// 200 units off a 256 ledge. Floor all the way out there, none of it far below b: a narrow ledge for b with a
 		// pit past it was where a run off the top ended, hns_snowtown's seekers dead at the foot of its ladder 24)
-		new Float:travel = 250.0 * floatsqroot(2.0 * floatmax(za - zb, 1.0) / 800.0) + 24.0
+		new Float:travel = 250.0 * floatsqroot(2.0 * floatmax(za - (end[2] - 36.0), 1.0) / 800.0) + 24.0
 		for (new Float:t = 24.0; t <= travel; t += 24.0)
 		{
 			new Float:at[3], Float:below[3]
@@ -2244,6 +2245,14 @@ public fw_postthink(id)
 	new Float:want = speed
 	if (w >= n && len < 64.0)
 		want = floatmax(90.0, len * 4.0)
+	// (a drop off a ledge the route takes: walked off, not run off - at a run a bot flies on 200 units past the edge
+	// of a 256 drop, past a step halfway down and onto the floor below it; hns_snowtown's T-spawn ledge)
+	if ((g_Flags[id] & (BN_LADDERS | BN_SAFE)) && g_WpLad[id] < 0 && len < 96.0 && (g_Flags[id] & BN_HURRY) == 0)
+	{
+		new nb2 = g_Path[id][w < n ? w : n - 1]
+		if ((org[2] - 36.0) - g_ACz[nb2] > 120.0)
+			want = floatmin(want, 110.0)
+	}
 	new Float:dirx = dx / len, Float:diry = dy / len
 	new Float:wx = dirx * want, Float:wy = diry * want
 	if (now < g_StrafeUntil[id])
