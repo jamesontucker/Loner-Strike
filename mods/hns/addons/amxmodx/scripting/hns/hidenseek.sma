@@ -98,9 +98,13 @@ new const Float:g_fHcSearchAt[HC_LEVELS] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
 new const Float:g_fHcBhopAt[HC_LEVELS] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 270.0, 290.0, 310.0 };
 // (and the seekers going after a hider they've seen or heard run no faster than this there (0: full speed))
 new const Float:g_fHcPursueAt[HC_LEVELS] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 240.0, 230.0, 220.0 };
-// (Classic, with hns_bot_autobalance on there too: only the share of seekers that climb, around the 25 it was tuned at -
-// more climbers jammed ladders)
-new const g_HkClimbAt[HC_LEVELS] = { 45, 40, 35, 30, 25, 20, 15, 10, 5, 0, 0, 0, 0 };
+// (Classic, with hns_bot_autobalance on there too: not the share that climbs - that stays hns_bot_climb_chase, more
+// climbers jammed ladders - but how near a hider in sight has to be before a seeker goes for him, how near a spot it's
+// checking it slows to a walk, its pace searching and going after a clue. Level 4 is Classic as it was tuned)
+new const Float:g_fHkFightAt[HC_LEVELS] = { 1100.0, 1000.0, 900.0, 850.0, 800.0, 700.0, 600.0, 500.0, 420.0, 350.0, 280.0, 220.0, 180.0 };
+new const Float:g_fHkWalkNear[HC_LEVELS] = { 0.0, 60.0, 120.0, 180.0, 250.0, 250.0, 250.0, 250.0, 250.0, 250.0, 250.0, 250.0, 250.0 };
+new const Float:g_fHkSearchAt[HC_LEVELS] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 240.0, 220.0, 200.0, 180.0, 160.0, 140.0 };
+new const Float:g_fHkPursueAt[HC_LEVELS] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 240.0, 230.0, 220.0, 210.0 };
 new hns_bot_autobalance;
 new g_HcLevel = -1, g_HcLevelMap[32];
 new bool:g_bChase;
@@ -5724,9 +5728,17 @@ bool:hnsseek_looked(plr, i, const Float:fPos[3], Float:fDist)
 // behind it or round a corner it passed)
 bool:hnsseek_seen_spot(plr, const Float:fPos[3], Float:fDist)
 {
+	// (right by it on its own level; one a little below or above - down in a trench off the walk, up on a ledge - has to
+	// be seen like any other: walking past the edge of hnsbr_hoppa's trench "looked at" every spot in it, and the hiders
+	// crouched down there won every round)
 	if( fDist < 120.0 )
 	{
-		return true;
+		new Float:fMe[3];
+		pev(plr, pev_origin, fMe);
+		if( floatabs(fPos[2] + 36.0 - fMe[2]) < 40.0 )
+		{
+			return true;
+		}
 	}
 	if( fDist > 300.0 )
 	{
@@ -5823,7 +5835,7 @@ bool:hnsseek_think(plr, Float:fNow, bool:bSeek)
 		{
 			g_fPlOutAt = fNow;
 		}
-		botnav_set_fight(plr, (g_bChase && hnschase_level() >= 0) ? g_fHcFightAt[hnschase_level()] : get_pcvar_float(hns_bot_seek_fight));
+		botnav_set_fight(plr, (hnschase_level() >= 0) ? (g_bChase ? g_fHcFightAt[hnschase_level()] : g_fHkFightAt[hnschase_level()]) : get_pcvar_float(hns_bot_seek_fight));
 		botnav_set_speed(plr, 0.0);
 		if( !hnsplan_seek(plr, fNow, BN_IDLE) )
 		{
@@ -5856,7 +5868,7 @@ bool:hnsseek_think(plr, Float:fNow, bool:bSeek)
 		hnsplan_unbrain(plr);
 		g_HsTarget[plr] = -2;
 		g_fHsGoing[plr] = g_fHsClue[plr];
-		botnav_set_speed(plr, (g_bChase && hnschase_level() >= 0) ? g_fHcPursueAt[hnschase_level()] : 0.0);
+		botnav_set_speed(plr, (hnschase_level() >= 0) ? (g_bChase ? g_fHcPursueAt[hnschase_level()] : g_fHkPursueAt[hnschase_level()]) : 0.0);
 		botnav_path_to(plr, g_fHsClue[plr], hnsseek_route(plr, true));
 		hnsbot_moving(plr);
 		return true;
@@ -5878,7 +5890,15 @@ bool:hnsseek_think(plr, Float:fNow, bool:bSeek)
 		pev(plr, pev_origin, fMe);
 		hnsbot_candidate(g_HsTarget[plr], bSpots, fSpot, area);
 		// (Chase: nobody creeps - the Ts are on the move, not crouched in a corner)
-		botnav_set_speed(plr, (!g_bChase && get_distance_f(fMe, fSpot) < 250.0) ? HB_WALK : ((g_bChase && hnschase_level() >= 0) ? g_fHcSearchAt[hnschase_level()] : 0.0));
+		new lvl = hnschase_level();
+		if( g_bChase )
+		{
+			botnav_set_speed(plr, (lvl >= 0) ? g_fHcSearchAt[lvl] : 0.0);
+		}
+		else
+		{
+			botnav_set_speed(plr, (get_distance_f(fMe, fSpot) < ((lvl >= 0) ? g_fHkWalkNear[lvl] : 250.0)) ? HB_WALK : ((lvl >= 0) ? g_fHkSearchAt[lvl] : 0.0));
+		}
 		// (and eyes on it: anyone crouched there is seen, not walked past)
 		if( get_distance_f(fMe, fSpot) < 500.0 )
 		{
@@ -6108,9 +6128,9 @@ hnsseek_route(plr, bool:bChase = false)
 		{
 			chance = g_bChase ? hnschase_climb() : 25;
 		}
-		if( hnschase_level() >= 0 )
+		if( g_bChase && hnschase_level() >= 0 )
 		{
-			chance = g_bChase ? g_HcClimbAt[hnschase_level()] : g_HkClimbAt[hnschase_level()];
+			chance = g_HcClimbAt[hnschase_level()];
 		}
 		if( hnsplan_fetch(plr) > 0 )
 		{
@@ -6736,12 +6756,15 @@ bool:hnschase_go(plr, Float:fNow, bool:bRun, seeker)
 		{
 			continue;
 		}
-		new Float:fScore = floatmin(dSeek, 1000.0) + floatmin(fLead, 1500.0) * 0.5 - dMe * 0.1 + random_float(0.0, 200.0);
+		// (the first pick, in the hide time, is to get away from the seekers' side of the map: open ground counted for so
+		// much more than the walk from the seekers that on hns_green_me - open, both spawns along one side - the Ts ran
+		// to the middle, toward the seekers, and were caught a few seconds after release)
+		new Float:fScore = floatmin(dSeek, bRun ? 1000.0 : 2000.0) + floatmin(fLead, 1500.0) * 0.5 - dMe * 0.1 + random_float(0.0, 200.0);
 		// (open ground - ways round, places to break sight - over a far corner: a corner far from the seekers is where
 		// they end up, and then there's no way out)
 		if( a < HC_AREAS && a < g_HcOpenDone )
 		{
-			fScore += floatmin(float(g_HcOpen[a]), 60.0) * 25.0;
+			fScore += floatmin(float(g_HcOpen[a]), 60.0) * (bRun ? 25.0 : 10.0);
 		}
 		// (off islands: somewhere with the run of the map on foot)
 		if( a < HC_AREAS && a < g_HcEscapeDone )
@@ -7089,7 +7112,7 @@ hnschase_level()
 		g_HcLevel = hnschase_balance_load(map);
 		if( g_HcLevel < 0 && !g_bChase )
 		{
-			g_HcLevel = 4;   // (Classic: the 25 it was tuned at)
+			g_HcLevel = 4;   // (Classic: as it was tuned)
 		}
 		else if( g_HcLevel < 0 )
 		{
@@ -7118,7 +7141,7 @@ hnschase_balance_step(bool:bSeekersWon)
 	hnschase_balance_save(g_HcLevelMap, g_HcLevel);
 	if( get_pcvar_num(hns_bot_debug) )
 	{
-		log_message("HNS_CHASE balance %s won: level %d (climb %d%%, fight %.0f)", bSeekersWon ? "seekers" : "hiders", g_HcLevel, g_bChase ? g_HcClimbAt[g_HcLevel] : g_HkClimbAt[g_HcLevel], g_bChase ? g_fHcFightAt[g_HcLevel] : 800.0);
+		log_message("HNS_CHASE balance %s won: level %d (climb %d%%, fight %.0f)", bSeekersWon ? "seekers" : "hiders", g_HcLevel, g_bChase ? g_HcClimbAt[g_HcLevel] : get_pcvar_num(hns_bot_climb_chase), g_bChase ? g_fHcFightAt[g_HcLevel] : g_fHkFightAt[g_HcLevel]);
 	}
 }
 

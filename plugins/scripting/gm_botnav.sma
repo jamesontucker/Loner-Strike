@@ -595,6 +595,17 @@ Float:fall_damage(Float:drop)
 	return v <= 500.0 ? 0.0 : (v - 500.0) * 0.2083
 }
 
+// The same with nothing to spare - what the drop takes, as measured: 209 down 16, 256 down 27-29, 288 down 33-37
+// (hns201 sims). What a route's drops add up to: the spare on each, added up, closed off hnsbr_hoppa's lower
+// floors to its seekers - two drops there and a third "would kill"
+Float:fall_damage_flat(Float:drop)
+{
+	if (drop <= 120.0 || (g_pFallDmg && get_pcvar_num(g_pFallDmg) == 0))
+		return 0.0
+	new Float:v = floatsqroot(1600.0 * drop)
+	return v <= 500.0 ? 0.0 : (v - 500.0) * 0.2083
+}
+
 // How far down the floor is a step ahead (24 out the way it's going): 2000 when nothing within that
 Float:drop_ahead(id, const Float:org[3], Float:vx, Float:vy)
 {
@@ -1113,9 +1124,11 @@ astar(s, g, &bool:reached)
 				continue
 			// (a drop that would hurt badly or kill: a roof edge down to the street. On hns_floppytown bots
 			// took them - over a seeker a round fell to its death, and hiders as often)
-			new Float:hurt = g_SafeDrops ? fall_damage(drop_between(a, b)) : 0.0
-			if (g_SafeDrops && (drop_between(a, b) > DEADLY_DROP || hurt >= g_HpAt[a] - 15.0))
+			// (each drop with its spare against what's left after the ones before it, those as they really hurt)
+			new Float:dropAB = drop_between(a, b)
+			if (g_SafeDrops && (dropAB > DEADLY_DROP || fall_damage(dropAB) >= g_HpAt[a] - 15.0))
 				continue
+			new Float:hurt = g_SafeDrops ? fall_damage_flat(dropAB) : 0.0
 			new Float:cost = g_Cost[a] + edge_cost(a, b)
 			if (g_ConnFail[c] >= BROKEN_FAILS)
 				cost += BROKEN_COST              // bots couldn't get across here
@@ -1277,6 +1290,10 @@ link_ladders()
 			// (the ladder's middle is often in the wall it's on - a line that stops at the wall right at the
 			// ladder reached it: on hns_floppytown this rule threw out 25 of its 34 ladders)
 			if (frac < 1.0 && (floatmax(0.0, floatmax(mn[0] - hit[0], hit[0] - mx[0])) > 20.0 || floatmax(0.0, floatmax(mn[1] - hit[1], hit[1] - mx[1])) > 20.0))
+				continue
+			// (a top found off to one side - pass 1 - has floor all the way to the ladder: on hns_gtgcity one 195 off
+			// across a gap had bots walk off it 930 down, a fall to death a round)
+			if (pass && isTop && !floor_between(p, lx, ly))
 				continue
 			if (isFoot && nf < sizeof foot)
 			{
@@ -1471,7 +1488,25 @@ bool:ridge_between(a, b)
 	d[0] = q[0]; d[1] = q[1]; d[2] = zb - 30.0
 	engfunc(EngFunc_TraceLine, q, d, IGNORE_MONSTERS, 0, 0)
 	get_tr2(0, TR_flFraction, frac)
-	return frac < 1.0
+	if (frac >= 1.0)
+		return false
+	// (and floor on along where a hop at a run lands - 180 on past the wall: a hop over a kerb onto a narrow walk
+	// with a drop past it went on over the drop)
+	for (new Float:t = 24.0; t <= 180.0; t += 24.0)
+	{
+		new Float:at[3], Float:below[3]
+		at[0] = q[0] + ux * t; at[1] = q[1] + uy * t; at[2] = zb + 20.0
+		engfunc(EngFunc_TraceLine, q, at, IGNORE_MONSTERS, 0, 0)
+		get_tr2(0, TR_flFraction, frac)
+		if (frac < 1.0)
+			break
+		below[0] = at[0]; below[1] = at[1]; below[2] = zb - 64.0
+		engfunc(EngFunc_TraceLine, at, below, IGNORE_MONSTERS, 0, 0)
+		get_tr2(0, TR_flFraction, frac)
+		if (frac >= 1.0)
+			return false
+	}
+	return true
 }
 
 // a drops onto b: b lower by more than a step and up to LEDGE_DROP, beside a's edge (under 48 off it), no link
@@ -1532,9 +1567,10 @@ bool:drop_off(a, b)
 		// yard that the mesh has no area for: the bot walks off that onto b)
 		if (end[2] <= zb + 36.0 - 20.0)
 			return false
-		// (the drop itself - to where it first lands - no more than half a bot's health (300): a 384 drop the route
-		// priced at 68 killed seekers on hns_nova that had taken a knock already)
-		if (za - (end[2] - 36.0) > 300.0)
+		// (the drop itself - to where it first lands - one that barely hurts (200), as a player takes without a
+		// thought: drops of 288 and 320 the routes took killed hiders a knife or two down already, on hns_floppytown and
+		// hns_2k12. Up to 300 only off an area with no other way out - hns_snowtown's T-spawn ledge: off it is the game)
+		if (za - (end[2] - 36.0) > ((g_AFirst[a + 1] > g_AFirst[a]) ? 200.0 : 300.0))
 			return false
 		// (and goes on landing where it would at a run: off a ledge at 250 a bot flies on as far as the fall takes -
 		// 200 units off a 256 ledge. Floor all the way out there, none of it far below b: a narrow ledge for b with a
@@ -1557,6 +1593,25 @@ bool:drop_off(a, b)
 		return true
 	}
 	return false
+}
+
+// Floor (within 40 below) every 16 units from p (a standing origin, 36 up) to 24 short of (x, y)
+bool:floor_between(const Float:p[3], Float:x, Float:y)
+{
+	new Float:dx = x - p[0], Float:dy = y - p[1], Float:l = floatsqroot(dx * dx + dy * dy)
+	if (l <= 40.0)
+		return true
+	new Float:a[3], Float:b[3], Float:frac
+	for (new Float:t = 16.0; t < l - 24.0; t += 16.0)
+	{
+		a[0] = p[0] + dx / l * t; a[1] = p[1] + dy / l * t; a[2] = p[2]
+		b[0] = a[0]; b[1] = a[1]; b[2] = p[2] - 36.0 - 40.0
+		engfunc(EngFunc_TraceLine, a, b, IGNORE_MONSTERS, 0, 0)
+		get_tr2(0, TR_flFraction, frac)
+		if (frac >= 1.0)
+			return false
+	}
+	return true
 }
 
 bool:has_link(a, b)
