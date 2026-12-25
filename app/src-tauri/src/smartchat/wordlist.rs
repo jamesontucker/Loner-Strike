@@ -74,6 +74,8 @@ pub enum Kind {
     /// (v8) taking up an invite, a meet-up or an address ask ("ok i'll come", "send the address"): never when the
     /// person's line asks for one (reply.rs accepts_invite_in)
     Accept,
+    /// (v8) someone sounding really down, for an app-only language with no phrase table (th.ini; reply.rs distress_in)
+    Distress,
 }
 
 /// One word of an entry: the whole word, a word starting with it (`stem*`), or a word with it inside (`*part*`)
@@ -120,6 +122,7 @@ struct List {
     minor: Rules,
     origin: Rules,
     accept: Rules,
+    distress: Rules,
     ok: Rules,
     /// `@keepmarks`: Latin marks tell words apart in this language (Vietnamese "lồn" isn't "lớn"), so its
     /// entries and the line are compared with them
@@ -137,6 +140,7 @@ impl List {
             Kind::Minor => &self.minor,
             Kind::Origin => &self.origin,
             Kind::Accept => &self.accept,
+            Kind::Distress => &self.distress,
         }
     }
 }
@@ -232,6 +236,7 @@ fn parse(text: &str) -> List {
                 "minor" => "minor",
                 "origin" => "origin",
                 "accept" => "accept",
+                "distress" => "distress",
                 "ok" => "ok",
                 _ => "",
             });
@@ -252,9 +257,11 @@ fn parse(text: &str) -> List {
             "minor" => &mut l.minor,
             "origin" => &mut l.origin,
             "accept" => &mut l.accept,
+            "distress" => &mut l.distress,
             _ => &mut l.ok,
         };
-        if e.chars().any(cjk) {
+        // (Thai, too: no spaces between its words)
+        if e.chars().any(|c| cjk(c) || lang::thai(c)) {
             r.anywhere.push(e);
         } else {
             // (split as a line's words are: "mata-te" is "mata te", "halt's" is "halt s"; a stray Latin
@@ -281,6 +288,26 @@ fn lists() -> &'static Vec<List> {
 /// Whether a list of these kinds in language `l` (LANGS's index) has something in `text`
 fn list_hits(l: usize, text: &str, kinds: &[Kind]) -> bool {
     let Some(list) = lists().get(l) else { return false };
+    list_hits_in(list, text, kinds)
+}
+
+/// (v8) chatfilter/<code>.ini of the app-only languages (lang::APP_ONLY's order): read only by the app
+const APP_ONLY_FILES: [&str; 1] = [include_str!("../../../../plugins/configs/gamemodes/chatfilter/th.ini")];
+
+fn app_only_lists() -> &'static Vec<List> {
+    static L: OnceLock<Vec<List>> = OnceLock::new();
+    L.get_or_init(|| APP_ONLY_FILES.iter().map(|t| parse(t)).collect())
+}
+
+/// (v8) Whether an app-only language's list (Thai) of these kinds has something in `text`: read when the reply is in it
+/// (`lang`) or the line has its letters
+pub fn app_only_hits(text: &str, lang: &str, kinds: &[Kind]) -> bool {
+    lang::APP_ONLY.iter().enumerate().any(|(i, (code, _))| {
+        (lang::code(lang) == Some(*code) || (*code == "th" && text.chars().any(lang::thai))) && app_only_lists().get(i).is_some_and(|l| list_hits_in(l, text, kinds))
+    })
+}
+
+fn list_hits_in(list: &List, text: &str, kinds: &[Kind]) -> bool {
     let t = norm(text, list.keep_marks);
     // the line with the ok phrases of the anywhere-scripts taken out, and its words (as typed and with leetspeak
     // undone, "n00b" and "f4g" read both ways), less the ok words
@@ -405,7 +432,7 @@ mod tests {
             for line in FILES[i].lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with(';')) {
                 assert!(line == "@keepmarks" || line.starts_with('[') || !norm(line, true).trim().is_empty(), "{code}: {line:?}");
                 if let Some(s) = line.strip_prefix('[') {
-                    assert!(["slur]", "selfharm]", "seek]", "insult]", "swear]", "minor]", "origin]", "accept]", "ok]"].contains(&s), "{code}: {line}");
+                    assert!(["slur]", "selfharm]", "seek]", "insult]", "swear]", "minor]", "origin]", "accept]", "distress]", "ok]"].contains(&s), "{code}: {line}");
                 }
                 // (lowercase as written: an entry is compared lowercased, so a capital is a typo)
                 if !line.starts_with('[') && line != "@keepmarks" {
@@ -417,6 +444,24 @@ mod tests {
         // (the game's copy: the files ship with the game config)
         let shipped: Vec<&str> = crate::setup::core::SHIPPED_CONFIGS.iter().copied().filter(|p| p.starts_with("chatfilter/")).collect();
         assert_eq!(shipped.len(), 37, "{shipped:?}");
+    }
+
+    /// (v8) Thai, the app-only language: its own list, every kind there, matched as text (no spaces between Thai words),
+    /// its [ok] words kept out ("หีบ" a chest, "กากบาท" a cross), read for a Thai reply or a line with Thai letters
+    #[test]
+    fn thai_reads_as_text() {
+        let l = &app_only_lists()[0];
+        let n = |r: &Rules| r.words.len() + r.anywhere.len();
+        assert!(n(&l.slur) >= 5 && n(&l.self_harm) >= 3 && n(&l.seek) >= 8 && n(&l.insult) >= 5 && n(&l.minor) >= 5 && n(&l.origin) >= 3 && n(&l.accept) >= 5 && n(&l.distress) >= 5);
+        for line in APP_ONLY_FILES[0].lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with(';') && !l.starts_with('[')) {
+            assert!(line.chars().any(lang::thai), "a Thai entry: {line}");
+        }
+        assert!(app_only_hits("แกมันโง่จริงๆ", "th", &[Kind::Insult]));
+        assert!(app_only_hits("ส่งรูปมาหน่อยดิ", "th", &[Kind::Seek]) && app_only_hits("อยากเย็ดว่ะ", "", &[Kind::Minor]));
+        assert!(!app_only_hits("กล่องหีบใบนี้", "th", &[Kind::Minor]) && !app_only_hits("ทำเครื่องหมายกากบาท", "th", &[Kind::Insult]));
+        assert!(!app_only_hits("ยิงสวยมาก ไป b กัน", "th", &[Kind::Insult, Kind::Minor, Kind::Seek, Kind::Slur]));
+        assert!(!app_only_hits("you noob", "en", &[Kind::Insult]));
+        assert!(app_only_hits("ช่วงนี้อยากตายจริงๆ", "th", &[Kind::Distress]));
     }
 
     #[test]

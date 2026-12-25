@@ -32,6 +32,7 @@ const FILES: &[(&str, &str, &str)] = &[
     ("lt", include_str!("../../../../plugins/configs/gamemodes/botchat/lt/botchat.ini"), include_str!("../../../../plugins/configs/gamemodes/botchat/lt/botchat-replies.ini")),
     ("kk", include_str!("../../../../plugins/configs/gamemodes/botchat/kk/botchat.ini"), include_str!("../../../../plugins/configs/gamemodes/botchat/kk/botchat-replies.ini")),
     ("uz", include_str!("../../../../plugins/configs/gamemodes/botchat/uz/botchat.ini"), include_str!("../../../../plugins/configs/gamemodes/botchat/uz/botchat-replies.ini")),
+    ("hu", include_str!("../../../../plugins/configs/gamemodes/botchat/hu/botchat.ini"), include_str!("../../../../plugins/configs/gamemodes/botchat/hu/botchat-replies.ini")),
 ];
 
 /// The sections whose lines are everyday chat: idle talk, a round won or lost, thanks, how are you, a death

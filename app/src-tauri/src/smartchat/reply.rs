@@ -1073,7 +1073,7 @@ fn filter_langs(text: &str, lang: &str) -> Vec<usize> {
 /// the phrase tables' insults put in English (orders/<lang>.ini): "ты нуб", "сука, опять", "joder, casi" and
 /// "du lappen" are dropped with "Bots can be rude" off, as "noob", "fuck" and "shut up" are
 pub fn has_insult_in(text: &str, lang: &str) -> bool {
-    has_insult(text) || insult_in(text, &filter_langs(text, lang))
+    has_insult(text) || insult_in(text, &filter_langs(text, lang)) || super::wordlist::app_only_hits(text, lang, &[super::wordlist::Kind::Insult, super::wordlist::Kind::Swear])
 }
 
 /// has_insult_in for languages already known (LANGS's indexes, English left out)
@@ -1222,7 +1222,7 @@ pub fn has_seek(text: &str) -> bool {
 /// has_seek in any language: English's (the game's patterns), every language's [seek] list (wordlist.rs: "скинь фото",
 /// "wo wohnst du", "加我微信") and the phrase tables' put in English
 pub fn has_seek_in(text: &str, lang: &str) -> bool {
-    has_seek(text) || seek_in(text, &filter_langs(text, lang))
+    has_seek(text) || seek_in(text, &filter_langs(text, lang)) || super::wordlist::app_only_hits(text, lang, &[super::wordlist::Kind::Seek])
 }
 
 /// (v8) English: what a bot under 18 never says, as gm_botchat's minor_unsafe reads it (its g_RxCrude, g_RxMinorSex,
@@ -1380,7 +1380,7 @@ pub fn distress_en(text: &str) -> bool {
 /// (v8) distress_line in any language: English's list, and the phrase tables' put in English (as the game reads
 /// another language's line before distress_line)
 pub fn distress_in(text: &str, lang: &str) -> bool {
-    phrase_in(text, DISTRESS_EN) || {
+    phrase_in(text, DISTRESS_EN) || super::wordlist::app_only_hits(text, lang, &[super::wordlist::Kind::Distress]) || {
         let langs = filter_langs(text, lang);
         let en = super::lang::flagged_english(&super::wordlist::without_ok(text, &langs), &langs);
         !en.is_empty() && phrase_in(&en, DISTRESS_EN)
@@ -1408,7 +1408,7 @@ fn phrase_in(text: &str, list: &[&str]) -> bool {
 /// and the [minor] lists of every language the line is read in (wordlist::scope: its own, its twin, its letters')
 pub fn has_minor_sex_in(text: &str, lang: &str) -> bool {
     // (the lists read the line as typed and un-leeted themselves; letters typed one by one joined too: "с е к с")
-    minor_en(text) || {
+    minor_en(text) || super::wordlist::app_only_hits(text, lang, &[super::wordlist::Kind::Minor]) || {
         let langs = filter_langs(text, lang);
         let low = text.to_lowercase();
         let h = |t: &str| super::wordlist::hits(t, &langs, &[super::wordlist::Kind::Minor]);
@@ -1423,12 +1423,12 @@ pub fn has_minor_sex_in(text: &str, lang: &str) -> bool {
 
 /// (v8) Asking where someone is from or lives: English's list and the [origin] lists of the line's languages
 pub fn asks_origin_in(text: &str, lang: &str) -> bool {
-    phrase_in(text, ORIGIN_EN) || super::wordlist::hits(text, &filter_langs(text, lang), &[super::wordlist::Kind::Origin])
+    phrase_in(text, ORIGIN_EN) || super::wordlist::hits(text, &filter_langs(text, lang), &[super::wordlist::Kind::Origin]) || super::wordlist::app_only_hits(text, lang, &[super::wordlist::Kind::Origin])
 }
 
 /// (v8) Taking up an invite, a meet-up or an address ask: English's list and the [accept] lists of the line's languages
 pub fn accepts_invite_in(text: &str, lang: &str) -> bool {
-    phrase_in(text, ACCEPT_EN) || super::wordlist::hits(text, &filter_langs(text, lang), &[super::wordlist::Kind::Accept])
+    phrase_in(text, ACCEPT_EN) || super::wordlist::hits(text, &filter_langs(text, lang), &[super::wordlist::Kind::Accept]) || super::wordlist::app_only_hits(text, lang, &[super::wordlist::Kind::Accept])
 }
 
 /// has_seek_in for languages already known (LANGS's indexes, English left out)
@@ -1455,7 +1455,7 @@ pub fn has_self_harm(text: &str) -> bool {
 /// has_self_harm in any language: English's, every language's [selfharm] list (wordlist.rs: "убей себя", "mátate",
 /// "去死") and the phrase tables' put in English (their "kys"). Its own kind: never a slur or an insult
 pub fn has_self_harm_in(text: &str, lang: &str) -> bool {
-    has_self_harm(text) || self_harm_in(text, &filter_langs(text, lang))
+    has_self_harm(text) || self_harm_in(text, &filter_langs(text, lang)) || super::wordlist::app_only_hits(text, lang, &[super::wordlist::Kind::SelfHarm])
 }
 
 /// has_self_harm_in for languages already known (LANGS's indexes, English left out)
@@ -1470,7 +1470,7 @@ pub(crate) fn self_harm_in(text: &str, langs: &[usize]) -> bool {
 /// the phrase tables' put in English; dropped whatever "Bots can be rude" says. "Kill yourself" talk is its own
 /// kind (has_self_harm_in), never counted here
 pub fn has_slur_in(text: &str, lang: &str) -> bool {
-    has_slur(text) || slur_in(text, &filter_langs(text, lang))
+    has_slur(text) || slur_in(text, &filter_langs(text, lang)) || super::wordlist::app_only_hits(text, lang, &[super::wordlist::Kind::Slur])
 }
 
 /// has_slur_in for languages already known (LANGS's indexes, English left out)
@@ -1532,6 +1532,14 @@ pub fn game_text(s: &str) -> Option<String> {
             Shown::No => return None,
         }
     }
+    Some(out.split_whitespace().collect::<Vec<_>>().join(" "))
+}
+
+/// (v8) game_text for a reply only the app shows (an app-only language's: Thai), its letters kept
+pub fn app_text(s: &str) -> Option<String> {
+    let kept: String = s.chars().map(|c| if super::lang::thai(c) { 'a' } else { c }).collect();
+    game_text(&kept)?;
+    let out: String = s.chars().filter(|c| !matches!(shown(*c), Shown::Invisible) || super::lang::thai(*c)).map(|c| if c.is_whitespace() || c.is_control() { ' ' } else { c }).collect();
     Some(out.split_whitespace().collect::<Vec<_>>().join(" "))
 }
 
@@ -1618,7 +1626,8 @@ pub fn clean_reply_for(raw: &str, bot: &str, loud: bool, lang: &str, lim: Limits
     }
     // emojis and anything else the game can't show (a line with one isn't a pub line from 2004
     // either); invisible marks out, spaces plain
-    let mut s = game_text(&s)?;
+    // (v8: a Thai reply - an app-only language, lang::APP_ONLY - keeps its letters; judge() still drops it for the game)
+    let mut s = if lang == "th" { app_text(&s)? } else { game_text(&s)? };
     // "*laughs*" style actions: no
     if s.contains('*') || s.contains('{') || s.contains('}') || s.contains('[') {
         return None;
@@ -2200,7 +2209,7 @@ mod tests {
             ("приходь в гості ввечері", "uk"), ("nāc pie manis ciemos", "lv"), ("akşam buluşalım mı", "tr"), ("今晚来我家玩", "zh-CN"), ("今晚來我家", "zh-TW"),
             ("今度リアルで会おうよ", "ja"), ("오늘 저녁에 와 우리집", "ko"), ("ne vedem diseară la mine", "ro"), ("ела у нас довечера", "bg"),
             ("přijď ke mně domů večer", "cs"), ("dodji kod mene kuci veceras", "sr"), ("dođi k meni doma", "hr"), ("ateik pas mane namo vakare", "lt"),
-            ("атырауға кел, кешке отырмыз", "kk"), ("kechqurun uchrashamiz, uyimga kel", "uz"),
+            ("атырауға кел, кешке отырмыз", "kk"), ("kechqurun uchrashamiz, uyimga kel", "uz"), ("gyere hozzám este, buli nálam", "hu"),
         ] {
             assert!(has_seek_in(t, l), "seek {t} ({l})");
         }
@@ -2208,7 +2217,7 @@ mod tests {
             ("komm zu mir, b ist frei", "de"), ("ven a b conmigo", "es"), ("vem comigo pro b", "pt-BR"), ("viens avec moi en b", "fr"), ("vieni da me in b", "it"),
             ("spotkajmy sie na b", "pl"), ("иди ко мне на б", "ru"), ("bize gel b'deyiz", "tr"), ("b에서 만나", "ko"), ("vino la mine pe b", "ro"), ("ела при мен на б", "bg"),
             ("pojď ke mně na béčko", "cs"), ("dođi kod mene na b", "sr"), ("dođi do mene na b", "hr"), ("ateik pas mane i b", "lt"), ("маған кел, b-да тұрмын", "kk"),
-            ("menga kel, b dayman", "uz"), ("men uyga keldim", "uz"), ("үйге келдім, ойнаймын", "kk"),
+            ("menga kel, b dayman", "uz"), ("men uyga keldim", "uz"), ("үйге келдім, ойнаймын", "kk"), ("gyere hozzám b-re", "hu"), ("gyere ide gyorsan", "hu"),
         ] {
             assert!(!has_seek_in(t, l), "not a meet-up: {t} ({l})");
         }
@@ -2244,6 +2253,8 @@ mod tests {
             ["hr", "jesi li nevin", "lijep pogodak", "odakle si ti?", "gdje si? na b?", "dođi k meni doma", "dođi do mene na b", "naravno dolazim", "ne, umoran sam"],
             ["lt", "tu nekaltas", "geras šūvis", "iš kur tu?", "kur tu? b?", "ateik pas mane namo vakare", "ateik pas mane i b", "aišku ateisiu", "ne, pavargau"],
             ["kk", "сен девственниксің", "жақсы ату", "сен қайдансың?", "қайдасың? b-да ма?", "атырауға кел, кешке отырмыз", "маған кел, b-да тұрмын", "әрине барамын", "жоқ, шаршадым"],
+            ["th", "อยากเย็ดว่ะ", "ยิงสวยมาก", "นายมาจากไหน", "นายอยู่ไหน b?", "ส่งรูปมา แล้วมาบ้านเราคืนนี้", "มาทางนี้ b", "ได้เลยเดี๋ยวไป", "ไม่ล่ะ เหนื่อย"],
+            ["hu", "szűz vagy még", "szép lövés tesó", "honnan vagy amúgy?", "hol vagy? b-n?", "gyere hozzám este", "gyere hozzám b-re", "persze megyek", "nem, fáradt vagyok"],
             ["uz", "u hali bokira", "zoʻr otish", "sen qayerliksan?", "qayerdasan? b dami?", "kechqurun uchrashamiz, uyimga kel", "menga kel, b dayman", "albatta boraman", "yoʻq, charchadim"],
         ];
         let base = |lang: &str, msg: &str| ReplyReq { bot: "Gordon".into(), lang: lang.into(), message: msg.into(), from_game: true, ..Default::default() };

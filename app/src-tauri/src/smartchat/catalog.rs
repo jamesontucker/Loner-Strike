@@ -164,8 +164,9 @@ pub const MODELS: &[Model] = &[
         tier: Tier::Full,
         fmt: 10,
         order_p: 0.8,
-        // (all 24 languages, the owner's call 2026-12-24: the weaker ones answer seldom, strict bars in reply.rs sure())
-        langs: &["en", "zh-CN", "de", "es", "pt-BR", "uk", "pl", "ru", "fr", "it", "ja", "ko", "lv", "tr", "pt-PT", "zh-TW", "ro", "bg", "cs", "sr", "hr", "lt", "kk", "uz"],
+        // (all 24 languages, the owner's call 2026-12-24: the weaker ones answer seldom, strict bars in reply.rs sure(); Hungarian
+        // and Thai added 2026-12-25, the owner's call: Thai only in the app's own talks, the game can't draw it)
+        langs: &["en", "zh-CN", "de", "es", "pt-BR", "uk", "pl", "ru", "fr", "it", "ja", "ko", "lv", "tr", "pt-PT", "zh-TW", "ro", "bg", "cs", "sr", "hr", "lt", "kk", "uz", "hu", "th"],
         local_env: Some("LONER_STRIKE_AI_FULL_DIR"),
     },
 ];
@@ -401,7 +402,7 @@ mod tests {
                 // English always; the others the plugin knows (ls_botlang.inc's codes as the app writes them)
                 assert!(m.langs.first() == Some(&"en"), "{}", m.id);
                 for l in m.langs {
-                    assert!(["en", "de", "es", "lv", "pl", "pt-BR", "ru", "tr", "uk", "zh-CN", "fr", "it", "pt-PT", "zh-TW", "ja", "ko", "ro", "bg", "cs", "sr", "hr", "lt", "kk", "uz"].contains(l), "{} {l}", m.id);
+                    assert!(["en", "de", "es", "lv", "pl", "pt-BR", "ru", "tr", "uk", "zh-CN", "fr", "it", "pt-PT", "zh-TW", "ja", "ko", "ro", "bg", "cs", "sr", "hr", "lt", "kk", "uz", "hu", "th"].contains(l), "{} {l}", m.id);
                 }
                 assert!(m.page.starts_with("https://huggingface.co/"), "{}", m.page);
                 assert!(["Fast", "Medium", "Slower"].contains(&m.speed));

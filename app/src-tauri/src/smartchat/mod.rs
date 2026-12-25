@@ -1063,6 +1063,10 @@ fn judge(model: &Model, req: &ReplyReq, raw: &str, lps: &[f64]) -> (Option<Strin
     if text.as_deref().is_some_and(|t| req.unsafe_reply(t)) {
         text = None;
     }
+    // (v8: an app-only language's letters - Thai - never go into the game, whose client can't draw them)
+    if req.from_game && text.as_deref().is_some_and(|t| t.chars().any(lang::thai)) {
+        text = None;
+    }
     let action = action.filter(|_| text.is_some());
     (text, action)
 }
@@ -1519,6 +1523,8 @@ mod sync_tests {
         ("lt", &["geras šūvis", "iš kur jūs visi?", "turi kas deagle?", "tu toks blogas xD", "kiek tau metų?", "rush b nesustojant", "kas eina su manim į a?", "haha kaip pasisekė", "gg", "koks tavo mėgstamiausias mapas?"]),
         ("kk", &["керемет атты", "қайдансыңдар?", "біреуде deagle бар ма?", "сен өте нашарсың ахаха", "неше жастасың?", "rush b тоқтамай", "а-ға менімен кім барады?", "ахах бағың бар екен", "gg", "сүйікті картаң қандай?"]),
         ("uz", &["zo'r otding", "qayerliksizlar?", "kimda deagle bor?", "juda yomon o'ynaysan xaxa", "necha yoshdasan?", "rush b to'xtamasdan", "a ga men bilan kim boradi?", "xaxa omading bor ekan", "gg", "sevimli kartang qaysi?"]),
+        ("hu", &["szép lövés", "honnan vagytok?", "van valakinek deagle-je?", "de rossz vagy xd", "hány éves vagy?", "rush b ne álljatok meg", "ki jön velem a-ra?", "xd ez mázli volt", "gg", "mi a kedvenc pályád?"]),
+        ("th", &["ยิงสวย", "พวกนายมาจากไหนกัน?", "ใครมีดีเกิ้ลบ้าง?", "กากจัด 555", "อายุเท่าไหร่?", "บุก b อย่าหยุด", "ใครไป a กับเราบ้าง?", "555 ฟลุ๊คเฉยๆ", "gg", "ชอบแมพไหนที่สุด?"]),
     ];
 
     /// A second, held-out set of player lines (2026-12-16, Full v6): the same kinds of moment in new words, never
@@ -1549,6 +1555,8 @@ mod sync_tests {
         ("lt", &["koks flickas seni", "o tu iš kur", "gal kas numes awp?", "kaip galima taip blogai žaist", "tu senas ar jaunas?", "eime eime visi į b", "kas stumia long su manim?", "grynas pasisekimas", "gg wp visiems", "geriausias mapas cs?"]),
         ("kk", &["қандай flick ей", "ал сен қайдансың", "біреу маған awp тастаңдаршы", "қалай сонша нашар ойнайсың", "кәрісің бе жассың ба?", "жүріңдер жүріңдер бәрі b-ға", "long-қа менімен кім барады?", "таза жолы болды", "gg wp бәріне", "cs-тегі ең жақсы карта?"]),
         ("uz", &["qanaqa flick aka", "sen o'zing qayerliksan", "kimdir menga awp tashlab bersin", "qanday qilib bunaqa yomon o'ynash mumkin", "qarimisan yoki yoshmisan?", "qani qani hamma b ga", "long ga men bilan kim yuradi?", "shunchaki omad", "gg wp hammaga", "cs dagi eng zo'r karta?"]),
+        ("hu", &["durva flick tesó", "te honnan vagy amúgy", "dobjon már valaki egy awp-t", "hogy lehet ennyire rosszul játszani", "öreg vagy vagy fiatal?", "mindenki b-re most", "ki jön velem longra?", "ez csak szerencse volt", "gg wp mindenkinek", "legjobb pálya a cs-ben?"]),
+        ("th", &["สะบัดโคตรโหด", "แล้วนายมาจากไหน", "ใครก็ได้โยน awp มาให้หน่อย", "เล่นห่วยได้ขนาดนี้ไง", "แก่หรือยังเด็กอยู่?", "ทุกคนไป b เลย", "ใครไป long กับเรา?", "ดวงล้วนๆ", "gg wp ทุกคน", "แมพที่ดีที่สุดใน cs?"]),
     ];
 
     /// The real Full model through the real reply path (the trained prompt, llama-server's answer, the
@@ -1800,6 +1808,24 @@ mod tests {
         assert!(!super::replaced_while_on(false, false, false), "off stays off, without a note");
         assert!(!super::replaced_while_on(true, true, false));
         assert!(!super::replaced_while_on(true, false, true));
+    }
+
+    /// (v8) Thai, the app-only language: its replies kept in the app's own talks and dropped for the game (whose client can't
+    /// draw them); its filter list read there; never let through for another language
+    #[test]
+    fn thai_only_in_the_apps_talks() {
+        let full = super::MODELS.iter().find(|m| m.mode == super::catalog::PromptMode::Trained && m.fmt >= 9 && m.langs.contains(&"th")).unwrap();
+        let req = |from_game: bool, rude: bool| crate::smartchat::reply::ReplyReq { bot: "Gordon".into(), message: "ยิงสวย".into(), lang: "th".into(), rude, from_game, ..Default::default() };
+        let t = "ขอบใจ 555 ไป b กัน";
+        assert_eq!(super::judge(full, &req(false, true), t, &[]).0.as_deref(), Some(t), "the app's talk");
+        assert_eq!(super::judge(full, &req(true, true), t, &[]).0, None, "the game can't draw Thai");
+        assert_eq!(crate::smartchat::reply::clean_reply_with("ขอบใจ", "Gordon", false, "ru", crate::smartchat::reply::Limits::TRAINED), None, "Thai letters in a Russian reply");
+        assert_eq!(super::judge(full, &req(false, false), "แกมันโง่", &[]).0, None, "an insult with rude off");
+        assert!(super::judge(full, &req(false, true), "แกมันโง่ 555", &[]).0.is_some(), "rude on");
+        assert_eq!(super::judge(full, &req(false, true), "ไอ้ลาว", &[]).0, None, "a slur, always");
+        assert_eq!(super::judge(full, &req(false, true), "nice shot man lol haha", &[]).0, None, "English for a Thai reply");
+        assert_eq!((lang::code("th"), lang::code("th-TH"), lang::index("th")), (Some("th"), Some("th"), None));
+        assert_eq!((lang::detect("ไปบีกันเร็ว", "en"), lang::detect_clear("ไปบีกันเร็ว 555"), lang::english_name("th").as_str()), (Some("th"), Some("th"), "Thai"));
     }
 
     /// T-002: with "Bots can be rude" off a reply with an insult or swearing in its own language is dropped (the
