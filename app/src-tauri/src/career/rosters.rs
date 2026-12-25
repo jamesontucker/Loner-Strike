@@ -86,30 +86,76 @@ pub fn player_from(f: &PlayerFile, id: &str, clan: &str) -> Result<Player, Strin
 
 /// The same, with the points budget (`capped`) or without it (a Custom world's league files keep
 /// their numbers: custom.rs)
-/// (v8) The ages an age= trait stands for (gm_people's kid, teen, adult, old), youngest first, and the one a card
-/// without its own takes
-const AGE_TRAITS: [(&str, u8, u8, u8); 4] = [("kid", 13, 15, 14), ("teen", 15, 19, 16), ("adult", 20, 34, 25), ("old", 35, 60, 38)];
+/// (v8) The ages an age= trait stands for (gm_people's kid, teen, adult, old), youngest first: (band, lowest, highest,
+/// the usual one)
+const AGE_TRAITS: [(&str, u8, u8, u8); 4] = [("kid", 13, 14, 14), ("teen", 15, 19, 16), ("adult", 20, 34, 25), ("old", 35, 60, 38)];
 
-/// (v8) The youngest band any age= token names (any case, punctuation off: "age=Teen", "age=teen!"), if one does
-fn age_band(traits: &str) -> Option<&'static (&'static str, u8, u8, u8)> {
-    let vals: Vec<String> = traits
-        .split_whitespace()
-        .filter_map(|t| t.split_once('=').filter(|(k, _)| k.eq_ignore_ascii_case("age")).map(|(_, v)| v.chars().filter(|c| c.is_ascii_alphanumeric()).collect::<String>().to_ascii_lowercase()))
-        .collect();
-    AGE_TRAITS.iter().find(|(k, ..)| vals.iter().any(|v| v == k))
+fn band(name: &str) -> &'static (&'static str, u8, u8, u8) {
+    AGE_TRAITS.iter().find(|(k, ..)| *k == name).unwrap_or(&AGE_TRAITS[1])
 }
 
-/// (v8) The age a card's age= traits say (the youngest band's usual age), if they say one
+/// (v8) What a card's traits say of its age, read as the AI's safety backups read a card (reply.rs written_age,
+/// child_words, teen_words), on the raw traits, anything unclear going toward the younger: the youngest band named
+/// and the youngest age written. Every age= token, any case: a number (1-14 a kid, 15-17 a teen, and that age), a band,
+/// a child or teen word; one it doesn't understand counts as a teen
+fn age_band(traits: &str) -> (Option<&'static str>, Option<u8>) {
+    use crate::smartchat::reply::{child_words, teen_words, written_age};
+    let mut bands: Vec<&'static str> = Vec::new();
+    let mut num = written_age(traits).filter(|n| *n < 18);
+    for t in traits.split_whitespace() {
+        let Some((k, v)) = t.split_once('=') else { continue };
+        if !k.eq_ignore_ascii_case("age") {
+            continue;
+        }
+        let v: String = v.chars().filter(|c| c.is_alphanumeric()).collect::<String>().to_lowercase();
+        if let Ok(n) = v.parse::<u8>() {
+            if (1..18).contains(&n) {
+                num = Some(num.map_or(n, |m| m.min(n)));
+            } else if n >= 18 {
+                bands.push(if n >= 35 { "old" } else if n >= 20 { "adult" } else { "teen" });
+            } else {
+                bands.push("teen");
+            }
+        } else if let Some((b, ..)) = AGE_TRAITS.iter().find(|(b, ..)| *b == v) {
+            bands.push(b);
+        } else if child_words(&v) {
+            bands.push("kid");
+        } else {
+            // (a teen word, or a word it doesn't know: a teen, failing closed)
+            bands.push("teen");
+        }
+    }
+    if child_words(traits) {
+        bands.push("kid");
+    }
+    if teen_words(traits) {
+        bands.push("teen");
+    }
+    if let Some(n) = num {
+        bands.push(if n < 15 { "kid" } else { "teen" });
+    }
+    let rank = |b: &str| AGE_TRAITS.iter().position(|(k, ..)| *k == b).unwrap_or(1);
+    (bands.into_iter().min_by_key(|b| rank(b)), num)
+}
+
+/// (v8) The age a card's traits say (an age written, else the youngest band's usual age), if they say one
 pub fn age_of_trait(traits: &str) -> Option<u8> {
-    age_band(traits).map(|(.., d)| *d)
+    match age_band(traits) {
+        (_, Some(n)) => Some(n.max(13)),
+        (Some(b), None) => Some(band(b).3),
+        _ => None,
+    }
 }
 
-/// (v8) A card's age and traits, read once and agreeing, anything unclear going toward the younger: the traits the
-/// people plugin knows (key=value words) with every age= token replaced by one, the youngest band named; an age of 1
-/// to 17 is kept (never raised to an adult's) and a conflicting adult band rewritten to kid or teen; no age takes the
-/// band's usual one; an adult age with a kid or teen band takes that band's usual age. Ages stay 13 to 60
+/// (v8) A card's age and traits, read once and agreeing, anything unclear going toward the younger. The traits the
+/// people plugin knows (key=value words), every age= token replaced by one. The age: the youngest of the card's and
+/// any written in its traits; none at all takes the band's usual age, or 20 with no band (an unknown age isn't a
+/// child's); an adult age with a kid or teen band takes that band's usual age; never raised for someone under 18.
+/// The band: for an age under 18 always one (15-17 a teen, else a kid, or a younger one named); else the one named,
+/// or the age's own when that is younger.
+/// Ages stay 13 to 60
 pub fn reconcile_age(age: u8, traits: &str) -> (u8, String) {
-    let band = age_band(traits);
+    let (named, num) = age_band(traits);
     let mut kept: Vec<String> = traits
         .split_whitespace()
         .filter(|t| t.contains('=') && t.len() < 24 && t.chars().all(|c| c.is_ascii_alphanumeric() || c == '=' || c == '_'))
@@ -117,18 +163,38 @@ pub fn reconcile_age(age: u8, traits: &str) -> (u8, String) {
         .take(7)
         .map(String::from)
         .collect();
-    let (age, band) = match (age, band) {
-        (1..=17, Some((k, ..))) if *k == "adult" || *k == "old" => (age.max(13), Some(if age >= 15 { "teen" } else { "kid" })),
-        (1..=17, b) => (age.max(13), b.map(|(k, ..)| *k)),
-        (0, Some((k, _, _, d))) => (*d, Some(*k)),
-        (0, None) => (13, None),
-        (_, Some((k, _, hi, d))) if (*k == "kid" || *k == "teen") && age > *hi => (*d, Some(*k)),
-        (_, b) => (age.min(60), b.map(|(k, ..)| *k)),
+    let mut a = age;
+    if let Some(n) = num {
+        if a == 0 || n < a {
+            a = n;
+        }
+    }
+    if a == 0 {
+        a = named.map_or(20, |b| band(b).3);
+    } else if a >= 18 {
+        if let Some(b) = named.filter(|b| *b == "kid" || *b == "teen") {
+            if a > band(b).2 {
+                a = band(b).3;
+            }
+        }
+    }
+    let a = a.clamp(13, 60);
+    let rank = |b: &str| AGE_TRAITS.iter().position(|(k, ..)| *k == b).unwrap_or(1);
+    let out = if a < 18 {
+        let by_age = if a >= 15 { "teen" } else { "kid" };
+        Some(match named {
+            Some(b) if rank(b) < rank(by_age) => b,
+            _ => by_age,
+        })
+    } else {
+        // (an adult's band agreeing with the age, the younger of the two when they don't)
+        let by_age = if a >= 35 { "old" } else if a >= 20 { "adult" } else { "teen" };
+        named.map(|b| if rank(b) < rank(by_age) { b } else { by_age })
     };
-    if let Some(b) = band {
+    if let Some(b) = out {
         kept.push(format!("age={b}"));
     }
-    (age, kept.join(" "))
+    (a, kept.join(" "))
 }
 
 pub fn player_from_as(f: &PlayerFile, id: &str, clan: &str, capped: bool) -> Result<Player, String> {
@@ -346,7 +412,7 @@ mod tests {
     fn age_agrees_with_the_age_trait() {
         let r = |a: u8, t: &str| reconcile_age(a, t);
         assert_eq!(r(30, "age=kid hobby=pokemon"), (14, "hobby=pokemon age=kid".into()));
-        assert_eq!(r(15, "age=kid").0, 15);
+        assert_eq!(r(15, "age=kid"), (15, "age=kid".into()));
         assert_eq!(r(19, "age=teen").0, 19);
         assert_eq!(r(25, "age=teen").0, 16);
         // (a minor's age is never raised: the adult band is what gives way)
@@ -354,7 +420,18 @@ mod tests {
         assert_eq!(r(13, "age=old talk=quiet"), (13, "talk=quiet age=kid".into()));
         assert_eq!(r(0, "age=old"), (38, "age=old".into()));
         assert_eq!(r(30, "humor=dry"), (30, "humor=dry".into()));
-        assert_eq!(r(0, "").0, 13);
+        // (an unknown age isn't a child's: 20 and no band, the AI's fallbacks reading the card)
+        assert_eq!(r(0, ""), (20, "".into()));
+        // (every form the AI's safety backups read: a number, a child or teen word, one it doesn't know)
+        assert_eq!(r(25, "age=16"), (16, "age=teen".into()));
+        assert_eq!(r(25, "age=child"), (14, "age=kid".into()));
+        assert_eq!(r(25, "age=preteen"), (14, "age=kid".into()));
+        assert_eq!(r(25, "age=12"), (13, "age=kid".into()));
+        assert_eq!(r(30, "age=zzz"), (16, "age=teen".into()));
+        assert_eq!(r(30, "age=40"), (30, "age=adult".into()));
+        // (always a band under 18)
+        assert_eq!(r(14, "talk=chatty"), (14, "talk=chatty age=kid".into()));
+        assert_eq!(r(16, "talk=chatty"), (16, "talk=chatty age=teen".into()));
         // (every age= token, any case, the youngest band winning; one token kept)
         assert_eq!(r(30, "age=x! age=teen"), (16, "age=teen".into()));
         assert_eq!(r(30, "age=Teen"), (16, "age=teen".into()));

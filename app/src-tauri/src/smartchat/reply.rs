@@ -1336,7 +1336,7 @@ fn minor_en(text: &str) -> bool {
 
 /// (v8) A child word in a persona or traits text, any case: a minor whatever age it says ("kids" and "children"
 /// aren't: "parent who games after the kids are in bed")
-fn child_words(t: &str) -> bool {
+pub(crate) fn child_words(t: &str) -> bool {
     static R: std::sync::OnceLock<regex::Regex> = std::sync::OnceLock::new();
     R.get_or_init(|| {
         regex::RegexBuilder::new(r"\b(kid|kiddo|kiddie|child|underage\w*|minors?|preteens?|pre-teens?|tweens?|schoolkid\w*|schoolboy\w*|schoolgirl\w*|middle ?schooler\w*|grade ?schooler\w*|little (boy|girl))\b").case_insensitive(true).build().unwrap()
@@ -1346,18 +1346,23 @@ fn child_words(t: &str) -> bool {
 
 /// (v8) A teen word in a persona or traits text, any case ("teen", "Teenager", "age=teen", "high schooler"): a minor
 /// only when no age is known (minor())
-fn teen_words(t: &str) -> bool {
+pub(crate) fn teen_words(t: &str) -> bool {
     static R: std::sync::OnceLock<regex::Regex> = std::sync::OnceLock::new();
     R.get_or_init(|| regex::RegexBuilder::new(r"\b(teens?|teenager\w*|teenage|adolescent\w*|high ?schooler\w*)\b").case_insensitive(true).build().unwrap()).is_match(t)
 }
 
 /// (v8) An age under 18 written in a persona or traits text ("16 years old", "16yo", "16 y/o", "age 16", "aged 16")
 fn young_age(t: &str) -> bool {
+    written_age(t).is_some_and(|n| (1..18).contains(&n))
+}
+
+/// (v8) The youngest age written in a persona or traits text ("16 years old", "16yo", "age 16", "age=16"), if one is
+pub(crate) fn written_age(t: &str) -> Option<u8> {
     static A: std::sync::OnceLock<regex::Regex> = std::sync::OnceLock::new();
     let a = A.get_or_init(|| {
         regex::RegexBuilder::new(r"\b(\d{1,2}) ?(years? old|yrs? old|y ?/ ?o|yo)\b|\bage[ds]? ?[:=]? ?(\d{1,2})\b").case_insensitive(true).build().unwrap()
     });
-    a.captures_iter(t).any(|c| c.get(1).or(c.get(3)).and_then(|m| m.as_str().parse::<u8>().ok()).is_some_and(|n| (1..18).contains(&n)))
+    a.captures_iter(t).filter_map(|c| c.get(1).or(c.get(3)).and_then(|m| m.as_str().parse::<u8>().ok())).filter(|n| *n > 0).min()
 }
 
 /// (v8) gm_botchat's distress_line: someone sounding really down (self-harm talk about themselves, not "kys" at someone)
