@@ -2034,6 +2034,8 @@ public eventNewRound()
 	}
 	
 	g_HideTimer = get_pcvar_num(hns_hidetime);
+	// (the walks from the spawns again each round: a ladder the bots found they can't get up last round counts now)
+	g_bHbFloods = false;
 	// (Chase: the seekers' slash from the first round - nobody plays chase stab-only)
 	g_bChase = get_pcvar_num(hns_style) == 1;
 	if( g_bChase )
@@ -4207,6 +4209,13 @@ bool:hnsbot_pick_hide(plr, Float:fOut[3])
 			
 			if( pass == 0 )
 			{
+				// (somewhere no seeker can walk or climb to - a ledge the hider dropped onto, a roof only a jump
+				// reaches - isn't hiding, it's out of the game: hns_snowtown's and hns_etheral's seekers lost
+				// round after round to hiders up where their routes never went)
+				if( g_bHbFloods && fFromSeekers < 0.0 )
+				{
+					continue;
+				}
 				if( fFromHiders < 0.0 || (fReach > 0.0 && fFromHiders > fReach) )
 				{
 					continue;
@@ -4266,7 +4275,7 @@ bool:hnsbot_pick_hide(plr, Float:fOut[3])
 				}
 				new Float:fFromHiders = botnav_flood_dist(1, area);
 				new Float:fFromSeekers = botnav_flood_dist(0, area);
-				if( pass == 0 && (fFromHiders < 0.0 || (fReach > 0.0 && fFromHiders > fReach) || get_distance_f(fPos, g_fHbBad[plr]) < 96.0
+				if( pass == 0 && (fFromHiders < 0.0 || fFromSeekers < 0.0 || (fReach > 0.0 && fFromHiders > fReach) || get_distance_f(fPos, g_fHbBad[plr]) < 96.0
 					|| hnsbot_memo_near(g_fHbBright, g_HbBrightN, fPos) || (g_HideTimer <= 0 && get_distance_f(fPos, fMe) > 1500.0)) )
 				{
 					continue;
@@ -6690,9 +6699,11 @@ bool:hnschase_go(plr, Float:fNow, bool:bRun, seeker)
 			continue;
 		}
 		new Float:dSeek = hnschase_seek_dist(a);
+		// (out of every seeker's reach - a roof only a jump gets to, a ledge dropped onto: not a place to be in Chase,
+		// that's sitting out the round; hns_snowtown's and hns_etheral's Ts won that way)
 		if( dSeek < 0.0 )
 		{
-			dSeek = 3000.0;
+			continue;
 		}
 		new Float:fLead = dSeek - dMe;
 		if( pass == 0 && (dMe < (bRun ? 350.0 : 150.0) || fLead < (bRun ? 250.0 : 0.0)) )
@@ -6719,7 +6730,11 @@ bool:hnschase_go(plr, Float:fNow, bool:bRun, seeker)
 		if( a < HC_AREAS && a < g_HcEscapeDone )
 		{
 			new esc = g_HcEscape[a];
-			fScore += (esc < count / 8) ? -900.0 : floatmin(float(esc), 300.0) * 3.0;
+			// (an island is a trap only as far as the seekers climb: with few that do - the weakest learned levels -
+			// a roof up a ladder is the safest place there is; hns_green_me's Ts kept to the ground and lost 9 in 10)
+			new lvl = hnschase_level();
+			new Float:fClimb = float((lvl >= 0) ? g_HcClimbAt[lvl] : hnschase_climb()) / 100.0;
+			fScore += (esc < count / 8) ? (-900.0 * fClimb + 600.0 * (1.0 - fClimb)) : floatmin(float(esc), 300.0) * 3.0;
 		}
 		// (not straight back to where it ran to last: two spots and the seeker in between)
 		if( get_distance_f(fPos, g_fHcLast[plr]) < 250.0 )

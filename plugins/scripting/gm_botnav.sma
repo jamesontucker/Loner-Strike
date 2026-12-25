@@ -229,8 +229,13 @@ new Float:g_LadNearAt[33], Float:g_LadZ[33], Float:g_LadZAt[33]   // (when the b
 new g_NextCmd[33], Float:g_NextGoal[33][3], g_NextFlags[33]
 new bool:g_Mounting[33]                           // (stepping off a roof's edge onto the ladder below it)
 new Float:g_LadHopUntil[33]                       // (hopping the lip of a ladder whose top stands above the floor)
+new Float:g_TopZ[33], Float:g_TopAt[33]           // (a climb that's stopped short of its top: where and since when)
 new g_StrayLad[33]                                // (on a ladder its route doesn't take: which)
 new g_LadFail[MAX_LADLINKS]                                  // bots that didn't make it up/down it, this map
+// (and which way: a ladder you can climb down but not get off the top of - hns_etheral's hatch at 1325 246, every bot
+// hung 36 below its top - kept for every link of the same ladder; floods that climb don't count that way, so a mode
+// doesn't think the floor up there is in reach)
+new g_LadFailUp[MAX_LADLINKS], g_LadFailDown[MAX_LADLINKS]
 new Float:g_WpAt[33]                                         // when the bot set off for its waypoint
 new g_pDebug
 new bool:g_WasFly[33]
@@ -1223,6 +1228,8 @@ link_ladders()
 				g_LadEnt[g_LadN] = ent
 				ladder_floors(g_LadN)
 				g_LadFail[g_LadN] = 0
+				g_LadFailUp[g_LadN] = 0
+				g_LadFailDown[g_LadN] = 0
 				g_OnLad[foot[i]] = true
 				g_OnLad[top[j]] = true
 				g_LadN++
@@ -1289,6 +1296,8 @@ flood_from(slot, const seeds[], nseeds, bool:ladders = false, Float:farther = 0.
 		{
 			new b = g_LadA[l] == a ? g_LadB[l] : (g_LadB[l] == a ? g_LadA[l] : -1)
 			if (b < 0 || g_DoneAt[b] == g_Search)
+				continue
+			if ((b == g_LadB[l] && g_LadFailUp[l] >= BROKEN_FAILS) || (b == g_LadA[l] && g_LadFailDown[l] >= BROKEN_FAILS))
 				continue
 			new Float:cost = g_Cost[a] + g_LadCost[l]
 			if (g_SeenAt[b] == g_Search && cost >= g_Cost[b])
@@ -1789,7 +1798,26 @@ public fw_postthink(id)
 		}
 		if (fly)
 		{
-			g_ProgressAt[id] = get_gametime()
+			// (stopped short of the top going up - a hatch's edge or a lip over it, the floor still 40+ above its feet:
+			// a push up and in, the way a player bumps over it; once, then again a second later)
+			new Float:tnow = get_gametime()
+			if (up && feet > floorB - 110.0 && feet < floorB - 20.0)
+			{
+				if (floatabs(o[2] - g_TopZ[id]) > 4.0)
+				{
+					g_TopZ[id] = o[2]
+					g_TopAt[id] = tnow
+				}
+				else if (tnow - g_TopAt[id] > 0.6)
+				{
+					vel[0] = -g_LadNX[lad] * 140.0
+					vel[1] = -g_LadNY[lad] * 140.0
+					vel[2] = 270.0
+					set_pev(id, pev_velocity, vel)
+					g_TopAt[id] = tnow + 0.4
+				}
+			}
+			g_ProgressAt[id] = tnow
 			return FMRES_IGNORED                     // on it: the command climbs (fw_cmdstart)
 		}
 		new Float:nx = g_LadNX[lad], Float:ny = g_LadNY[lad]
@@ -2340,6 +2368,16 @@ public task_tick()
 			new lad = g_WpLad[id]
 			if (++g_LadFail[lad] == BROKEN_FAILS)
 				log_amx("Bot navigation: bots can't get up or down the ladder at %.0f %.0f - going round it", g_LadX[lad], g_LadY[lad])
+			new bool:goingUp = g_W[id] < g_PathLen[id] && g_Path[id][g_W[id]] == g_LadB[lad]
+			for (new l = 0; l < g_LadN; l++)
+			{
+				if (g_LadEnt[l] != g_LadEnt[lad])
+					continue
+				if (goingUp)
+					g_LadFailUp[l]++
+				else
+					g_LadFailDown[l]++
+			}
 			if (g_pDebug && get_pcvar_num(g_pDebug))
 				log_amx("Bot navigation: %d gave up on ladder %d (%.0f %.0f): feet %.0f, %.0f off its middle, on it %d", id, lad, g_LadX[lad], g_LadY[lad],
 					org[2] - 36.0, dist2d(org, g_Wp[id]), pev(id, pev_movetype) == MOVETYPE_FLY)
