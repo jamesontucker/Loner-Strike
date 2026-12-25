@@ -6661,13 +6661,18 @@ bool:hnschase_go(plr, Float:fNow, bool:bRun, seeker)
 		{
 			fScore -= (450.0 - fNear) * 1.5;
 		}
-		// (running: not back past the one after it)
+		// (running: not back past the one after it - with him near, never: a T turning back and forth in a corridor
+		// between two picks was caught in the middle)
 		if( bRun && seeker )
 		{
 			new Float:fThem[3];
 			pev(seeker, pev_origin, fThem);
 			if( get_distance_f(fThem, fPos) < get_distance_f(fMe, fPos) )
 			{
+				if( pass < 2 && get_distance_f(fThem, fMe) < 600.0 )
+				{
+					continue;
+				}
 				fScore -= 600.0;
 			}
 		}
@@ -6782,7 +6787,12 @@ hnschase_hider(plr, Float:fNow)
 			{
 				status = BN_FAILED;
 			}
-			if( status == BN_ARRIVED )
+			if( status == BN_ARRIVED && g_HideTimer < 0 && (seeker = hnschase_threat(plr)) && hnschase_go(plr, fNow, true, seeker) )
+			{
+				// (got there with one still after it: straight on to the next place, no stop - each stop was a second
+				// stood still and the seeker caught up)
+			}
+			else if( status == BN_ARRIVED )
 			{
 				// (there: watching, on its feet - ready to go)
 				botnav_hold(plr, 0);
@@ -6885,10 +6895,14 @@ hnschase_hop_cmd(plr, uc)
 		return;
 	}
 	g_fHcHopAt[plr] = fNow + 0.5;
-	if( hnsbot_seeker_dist(plr) < 110.0 && random_num(0, 99) < 40 )
+	// (on the run only - a T stuck in a corner hopping every second was never stabbed, five seekers round it for a
+	// minute on hns_snowtown)
+	new Float:fV[3];
+	pev(plr, pev_velocity, fV);
+	if( fV[0] * fV[0] + fV[1] * fV[1] > 150.0 * 150.0 && hnsbot_seeker_dist(plr) < 110.0 && random_num(0, 99) < 30 )
 	{
 		set_uc(uc, UC_Buttons, get_uc(uc, UC_Buttons) | IN_JUMP);
-		g_fHcHopAt[plr] = fNow + 1.0;
+		g_fHcHopAt[plr] = fNow + 2.0;
 	}
 }
 

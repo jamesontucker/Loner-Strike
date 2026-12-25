@@ -1645,7 +1645,11 @@
     },
     {
       "id": "hns",
-      "name": "Hide and Seek"
+      "name": "Hide and Seek: Classic"
+    },
+    {
+      "id": "hns_chase",
+      "name": "Hide and Seek: Chase"
     },
     {
       "id": "paintball",

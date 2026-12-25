@@ -533,7 +533,7 @@ Float:fall_damage(Float:drop)
 {
 	if (drop <= 120.0 || (g_pFallDmg && get_pcvar_num(g_pFallDmg) == 0))
 		return 0.0
-	new Float:v = floatsqroot(1600.0 * (drop + 30.0))
+	new Float:v = floatsqroot(1600.0 * (drop + 45.0))
 	return v <= 500.0 ? 0.0 : (v - 500.0) * 0.2083
 }
 
@@ -932,6 +932,10 @@ Float:edge_cost(a, b)
 		c += (drop - 210.0) * 8.0
 	if (g_SafeDrops && drop > SORE_DROP)
 		c += (drop - SORE_DROP) * (g_Hurry ? 8.0 : 25.0)
+	// (and every hit point a drop costs, dearer the less the bot has left: seekers took drop after small drop, 7 here,
+	// 14 there, and the fourth one killed them)
+	if (g_SafeDrops && drop > 120.0)
+		c += fall_damage(drop) * (g_Hurry ? 6.0 : 15.0) * 100.0 / floatmax(g_RouteHp, 20.0)
 	if (drop > 500.0)
 		c += DEADLY_COST
 	if (g_Deadly[b])
@@ -1017,7 +1021,7 @@ astar(s, g, &bool:reached)
 				continue
 			// (a drop that would hurt badly or kill: a roof edge down to the street. On hns_floppytown bots
 			// took them - over a seeker a round fell to its death, and hiders as often)
-			if (g_SafeDrops && (drop_between(a, b) > DEADLY_DROP || fall_damage(drop_between(a, b)) >= g_RouteHp - 5.0))
+			if (g_SafeDrops && (drop_between(a, b) > DEADLY_DROP || fall_damage(drop_between(a, b)) >= g_RouteHp - 15.0))
 				continue
 			new Float:cost = g_Cost[a] + edge_cost(a, b)
 			if (g_ConnFail[c] >= BROKEN_FAILS)
@@ -1889,7 +1893,7 @@ public fw_postthink(id)
 	new nb = g_Path[id][g_W[id] < g_PathLen[id] ? g_W[id] : g_PathLen[id] - 1]
 	new Float:planned = (org[2] - 36.0) - g_ACz[nb]
 	if ((g_Flags[id] & (BN_LADDERS | BN_SAFE)) && (pev(id, pev_flags) & FL_ONGROUND) && !(g_WpJump[id] && g_Deadly[nb])
-		&& !(g_WpLad[id] < 0 && planned > 120.0 && planned < DEADLY_DROP && fall_damage(planned) < float(get_user_health(id)) - 5.0
+		&& !(g_WpLad[id] < 0 && planned > 120.0 && planned < DEADLY_DROP && fall_damage(planned) < float(get_user_health(id)) - 15.0
 			&& drop_ahead(id, org, wx, wy) < planned + 64.0)
 		&& ledge_ahead(id, org, wx, wy))
 	{
@@ -2538,6 +2542,10 @@ public n_path_to(plugin, params)
 	g_Stuck[id] = 0
 	g_BackUntil[id] = 0.0
 	g_RunJump[id] = false
+	// (a run from someone: the route now, not next tick - a bot waiting on its route stands still, and a chased one
+	// stood a second or more at each new pick: Hide and Seek: Chase's Ts were run down standing)
+	if (g_Flags[id] & BN_HURRY)
+		compute_path(id)
 	return 1
 }
 
