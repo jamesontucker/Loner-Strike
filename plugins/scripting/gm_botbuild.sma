@@ -3556,7 +3556,13 @@ start_slot()
 	// its gap: the way in twice as long, one zombie wide), then the ones the zombies reach first
 	new n0 = g_OpN[k]
 	arrayset(g_InnerOf[g_S], -1, MAX_OPEN)
-	new layers = random_num(1, 100) <= get_pcvar_num(g_pLayered) ? MAX_OPEN : MAX_LAYERS
+	// (Sometimes goes with the balance: fewer layered bases where the builders win most rounds, more where the zombies do -
+	// inferno, its damage at its floor, had the builders win 20 rounds in 24 with half its bases layered. Never and Always
+	// are what they say)
+	new Float:lay = float(get_pcvar_num(g_pLayered))
+	if (lay > 0.0 && lay < 100.0 && get_pcvar_num(g_pAdapt))
+		lay *= g_AdRate > 0.55 ? floatmax(0.0, (0.75 - g_AdRate) / 0.2) : g_AdRate < 0.45 ? 1.0 + (0.45 - g_AdRate) / 0.2 : 1.0
+	new layers = random_float(0.0, 100.0) < lay ? MAX_OPEN : MAX_LAYERS
 	// (a plot: one layer more, the door's, and only on a layered round - its floor is a player's room for each builder)
 	if (g_Plot[k])
 	{

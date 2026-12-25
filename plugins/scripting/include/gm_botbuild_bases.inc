@@ -2962,9 +2962,10 @@ public sb_prethink(id)
 					g_NoHop[id] = now + 0.5
 			for (new s = 0; s < g_ActN; s++)
 				if (sb_shown(g_Act[s]) && sb_try(id, s, sb_is(g_Act[s]) || g_DoorKind[s] != DK_CRAWL ? get_pcvar_num(g_pZTry) + bot_skill(id) * 4
-					// (a crawl door takes no knack, only nerve: most make it, one at a time and crouched - the builders' shots
-					// are what keeps it. With the hard door's few in 100 none came through in a round)
-					: 40 + bot_skill(id) * 8))
+					// (a crawl door takes no knack, only nerve: many make it, one at a time and crouched - the builders' shots
+					// are what keeps it. With the hard door's few in 100 none came through in a round. It moves with the
+					// balance's hard-door tries: inferno's builders won every round with the damage at its floor)
+					: min(95, 35 + get_pcvar_num(g_pZTry) + bot_skill(id) * 8)))
 					break
 		}
 		return FMRES_IGNORED
