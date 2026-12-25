@@ -341,6 +341,7 @@ pub fn forget_token(id: &str) {
     let _ = std::fs::remove_file(token_path(id));
     for kind in HOOKS {
         let _ = std::fs::remove_file(hook_path(kind, id));
+        let _ = std::fs::remove_file(removed_path(kind, id));
     }
 }
 
@@ -354,6 +355,14 @@ fn hook_path(kind: &str, id: &str) -> PathBuf {
     crate::sys::app_dir().join("secrets").join(format!("discord-{kind}-{id}.url"))
 }
 
+/// A link the host emptied here that the server may still have: kept until a script that takes
+/// it off the server finishes (a failed or unreachable apply tries again next time), or a new
+/// link is saved. Without it, a removal that didn't reach the server looked like a link this
+/// computer never had (Unknown), which is left on the server.
+fn removed_path(kind: &str, id: &str) -> PathBuf {
+    crate::sys::app_dir().join("secrets").join(format!("discord-{kind}-{id}.removed"))
+}
+
 pub(crate) fn read_hook(kind: &str, id: &str) -> Option<String> {
     std::fs::read_to_string(hook_path(kind, id)).ok().map(|t| t.trim().to_string()).filter(|t| !t.is_empty())
 }
@@ -362,8 +371,13 @@ pub(crate) fn save_hook(kind: &str, id: &str, url: Option<&str>) -> Result<(), S
     let p = hook_path(kind, id);
     let Some(url) = url else {
         let _ = std::fs::remove_file(&p);
-        return Ok(());
+        let gone = removed_path(kind, id);
+        if let Some(d) = gone.parent() {
+            let _ = std::fs::create_dir_all(d);
+        }
+        return std::fs::write(&gone, b"").map_err(|e| crate::i18n::Msg::new("webstatus.couldntSaveTheDiscordLink", "Couldn't save the Discord link ({{reason}}).").arg("reason", &e).en());
     };
+    let _ = std::fs::remove_file(removed_path(kind, id));
     if let Some(d) = p.parent() {
         std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("webstatus.couldntSaveTheDiscordLink", "Couldn't save the Discord link ({{reason}}).").arg("reason", &e).en())?;
     }
@@ -831,29 +845,44 @@ pub fn remove_sh(id: &str) -> String {
 
 // ---- applying --------------------------------------------------------------------------
 
-/// Writes the status service on the machine and turns it on, or takes it away.
-pub fn apply(e: &Entry, on: bool) -> Result<(), String> {
-    apply_with(e, on, [false, false])
+/// The Discord links as this computer knows them (HOOKS order): the link, and whether the host
+/// emptied it here without the server having been told yet.
+fn hooks_here(id: &str) -> ([Option<String>; 2], [bool; 2]) {
+    (HOOKS.map(|k| read_hook(k, id)), HOOKS.map(|k| read_hook(k, id).is_none() && removed_path(k, id).exists()))
 }
 
-/// apply, with the Discord links (HOOKS order) the host took away on this computer just now:
-/// those go from the server too. Any other this computer doesn't have stays as the server has it.
-pub fn apply_with(e: &Entry, on: bool, removed: [bool; 2]) -> Result<(), String> {
+fn hook_secrets<'a>(urls: &'a [Option<String>; 2], removed: [bool; 2]) -> [Secret<'a>; 2] {
+    [0, 1].map(|i| match (&urls[i], removed[i]) {
+        (Some(url), _) => Secret::Set(url),
+        (None, true) => Secret::Removed,
+        (None, false) => Secret::Unknown,
+    })
+}
+
+/// A script that took these links off the server finished: nothing left to tell it.
+fn removals_done(id: &str, removed: [bool; 2]) {
+    for (kind, gone) in HOOKS.iter().zip(removed) {
+        if gone {
+            let _ = std::fs::remove_file(removed_path(kind, id));
+        }
+    }
+}
+
+/// Writes the status service on the machine and turns it on, or takes it away. Only a Discord
+/// link the host emptied on this computer goes from the server (until that has worked, every
+/// apply takes it off again); one this computer doesn't have stays as the server has it.
+pub fn apply(e: &Entry, on: bool) -> Result<(), String> {
+    let (urls, removed) = hooks_here(&e.id);
     let r = e.remote.as_ref().ok_or_else(|| crate::i18n::Msg::new("webstatus.websiteDownloadsDiscordServers", "Website, downloads & Discord is for servers on a Linux machine.").en())?;
     let script = if on {
         let s = &e.web_status;
         let listen = s.port.unwrap_or(FIRST_PORT);
         let token = if s.own_tunnel() { read_token(&e.id) } else { None };
         let token = token.as_deref().map_or(Secret::Unknown, Secret::Set);
-        let hooks = HOOKS.map(|k| read_hook(k, &e.id));
-        let hook = |i: usize| match (&hooks[i], removed[i]) {
-            (Some(url), _) => Secret::Set(url),
-            (None, true) => Secret::Removed,
-            (None, false) => Secret::Unknown,
-        };
+        let hooks = hook_secrets(&urls, removed);
         // the address people join with, when it's one others can reach
         let address = if e.public_address.is_some() { e.connect() } else { String::new() };
-        install_sh(&e.id, s, listen, e.port, token, [hook(0), hook(1)], &address, &e.game)
+        install_sh(&e.id, s, listen, e.port, token, hooks, &address, &e.game)
     } else {
         off_sh(&e.id)
     };
@@ -867,7 +896,11 @@ pub fn apply_with(e: &Entry, on: bool, removed: [bool; 2]) -> Result<(), String>
         }
     })?;
     match code {
-        0 => Ok(()),
+        0 => {
+            // (off_sh takes every link off the server)
+            removals_done(&e.id, if on { removed } else { [true, true] });
+            Ok(())
+        }
         _ if !failed.is_empty() => Err(failed),
         _ if on => Err(if last.is_empty() {
             crate::i18n::Msg::new("webstatus.setUpFailed", "Couldn't set up the status page on the server.").en()
@@ -1184,9 +1217,7 @@ async fn api_save(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option<a
         if let Some(t) = &token {
             save_token(&id, t)?;
         }
-        // a link the host emptied here goes from the server too (one this computer never had
-        // and wasn't touched stays as the server has it)
-        let removed = HOOKS.map(|k| hooks.iter().any(|(kind, h)| *kind == k && matches!(h, Some(None))));
+        // (a link emptied here is marked removed, and goes from the server at the apply below)
         for (kind, hook) in hooks {
             if let Some(hook) = hook {
                 save_hook(kind, &id, hook.as_deref())?;
@@ -1202,7 +1233,7 @@ async fn api_save(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option<a
         if s.enabled {
             // saved first: a setup that stops part way can still be turned off
             store(&s)?;
-            apply_with(&entry(&id)?, true, removed)?;
+            apply(&entry(&id)?, true)?;
         } else {
             // taken off the machine first: it only shows as off once it is
             if e.web_status.enabled {
@@ -1556,6 +1587,43 @@ mod tests {
         assert!(own.contains("<<'LSTOKEN'") && !own.contains("sudo test -s /etc/lonerstrike-status/tunnel-pub.token"));
         // turning it off on this computer still takes everything away
         assert!(off_sh("pub").contains("discord-live-pub.url") && off_sh("pub").contains("tunnel-pub.token"));
+    }
+
+    /// A link the host empties is taken off the server on every apply until one finishes: one
+    /// that failed (the server unreachable) mustn't turn the removal into "this computer never
+    /// had it", which leaves the link on the server for good.
+    #[test]
+    fn a_removal_that_didnt_reach_the_server_is_tried_again() {
+        let id = format!("removal-{}", std::process::id());
+        let hook = "https://discord.com/api/webhooks/1/abcdefghijklmnopqrstuvwxyz";
+        let state = |id: &str| {
+            let (urls, removed) = hooks_here(id);
+            hook_secrets(&urls, removed).map(|h| match h {
+                Secret::Set(_) => "set",
+                Secret::Removed => "removed",
+                Secret::Unknown => "unknown",
+            })
+        };
+        assert_eq!(state(&id), ["unknown", "unknown"], "never had: the server's stays");
+        save_hook("busy", &id, Some(hook)).unwrap();
+        assert_eq!(state(&id), ["unknown", "set"]);
+        save_hook("busy", &id, None).unwrap();
+        assert_eq!(state(&id), ["unknown", "removed"]);
+        // the apply failed (nothing marks it done): the next one, and a refresh, remove it again
+        assert_eq!(state(&id), ["unknown", "removed"]);
+        let (urls, removed) = hooks_here(&id);
+        let s = Settings { enabled: true, domain: "status.example.com".into(), mode: "caddy".into(), port: Some(8090), ..Settings::default() };
+        let sh = install_sh(&id, &s, 8090, 27015, Secret::Unknown, hook_secrets(&urls, removed), "", "cstrike");
+        assert!(sh.contains(&format!("sudo rm -f /etc/lonerstrike-status/discord-busy-{id}.url\n")));
+        // one that finished: nothing left to tell the server
+        removals_done(&id, removed);
+        assert_eq!(state(&id), ["unknown", "unknown"]);
+        // a new link after a removal: that one, and no removal waiting
+        save_hook("live", &id, None).unwrap();
+        save_hook("live", &id, Some(hook)).unwrap();
+        assert_eq!(state(&id), ["set", "unknown"]);
+        forget_token(&id);
+        assert_eq!(state(&id), ["unknown", "unknown"]);
     }
 
     /// The unit the server ends up with, run for real (bash, with sudo standing in and the
