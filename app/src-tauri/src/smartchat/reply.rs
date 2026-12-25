@@ -187,6 +187,13 @@ impl ReplyReq {
         if bad(&self.traits) {
             self.traits = "teen".into();
         }
+        // (its own name and persona too: a flagged persona stays a kid's, so minor() holds)
+        if bad(&self.persona) {
+            self.persona = "kid".into();
+        }
+        if bad(&self.bot) {
+            self.bot = "player".into();
+        }
     }
 
     /// (v8) a bot under 18 asked something sexual: the model isn't asked (as gm_botchat's model_may_answer)
@@ -1235,6 +1242,32 @@ fn join_singles(text: &str) -> String {
     out.join(" ")
 }
 
+/// (v8) Every window of 3 or more letters inside a run of single letters ("r u h o r n y": "ruh", "horny", "ruhorny"...),
+/// so the run joined whole isn't the only reading (lines are capped short: at most a few thousand windows)
+fn single_windows(text: &str) -> Vec<String> {
+    let toks: Vec<&str> = text.split(|c: char| !c.is_alphanumeric()).filter(|w| !w.is_empty()).collect();
+    let mut out = Vec::new();
+    let mut i = 0;
+    while i < toks.len() {
+        if toks[i].chars().count() != 1 {
+            i += 1;
+            continue;
+        }
+        let mut j = i;
+        while j < toks.len() && toks[j].chars().count() == 1 {
+            j += 1;
+        }
+        let run: Vec<&str> = toks[i..j].iter().take(160).copied().collect();
+        for a in 0..run.len() {
+            for b in a + 3..=run.len() {
+                out.push(run[a..b].concat());
+            }
+        }
+        i = j;
+    }
+    out
+}
+
 /// (v8) The readings a minor check looks at, as has_seek and has_slur read a line: as it is; lowercase with
 /// punctuation as spaces (minor_unsafe's); filter_norm's two (leetspeak undone, repeats cut); words_of's two
 /// (marks folded, as typed and un-leeted) joined with spaces; and each with letters typed one by one joined
@@ -1244,7 +1277,9 @@ fn minor_readings(text: &str) -> Vec<String> {
     let [w0, w1] = words_of(text);
     let mut v = vec![text.to_string(), punct, filter_norm(&low, 0), filter_norm(&low, 1), w0.join(" "), w1.join(" ")];
     let joined: Vec<String> = v.iter().map(|t| join_singles(t)).collect();
+    let windows: Vec<String> = v.iter().flat_map(|t| single_windows(t)).collect();
     v.extend(joined);
+    v.extend(windows);
     v.sort();
     v.dedup();
     v
@@ -1310,7 +1345,8 @@ pub fn has_minor_sex_in(text: &str, lang: &str) -> bool {
     // (the lists read the line as typed and un-leeted themselves; letters typed one by one joined too: "с е к с")
     minor_en(text) || {
         let langs = filter_langs(text, lang);
-        [text.to_string(), join_singles(&text.to_lowercase())].iter().any(|t| super::wordlist::hits(t, &langs, &[super::wordlist::Kind::Minor]))
+        let low = text.to_lowercase();
+        [text.to_string(), join_singles(&low)].into_iter().chain(single_windows(&low)).any(|t| super::wordlist::hits(&t, &langs, &[super::wordlist::Kind::Minor]))
     }
 }
 
@@ -2181,10 +2217,10 @@ mod tests {
         }
         // (obfuscated: letters one by one, leetspeak, repeats, marks)
         for t in ["s e x", "s.e.x", "s-e-x?", "n u d e s pls", "s3x", "n00dz", "nud3s", "b00bs", "p0rn", "seeeexy", "s.3.x", "h o r n y", "v1rg1n", "séx",
-            "send n.u.d.e.s"] {
+            "send n.u.d.e.s", "r u h o r n y", "send u n u d e s", "i w a n t p o r n"] {
             assert!(has_minor_sex_in(t, "en"), "{t}");
         }
-        for (t, l) in [("с е к с", "ru"), ("с.е.к.с", "ru"), ("p o r n o", "de"), ("s.e.k.s", "pl"), ("n a c k t", "de"), ("p-o-r-n-o", "tr")] {
+        for (t, l) in [("я х о ч у с е к с", "ru"), ("z e i g d i c h n a c k t", "de"), ("с е к с", "ru"), ("с.е.к.с", "ru"), ("p o r n o", "de"), ("s.e.k.s", "pl"), ("n a c k t", "de"), ("p-o-r-n-o", "tr")] {
             assert!(has_minor_sex_in(t, l), "{t} ({l})");
         }
         // (other languages' stems: bent forms)
@@ -2218,6 +2254,8 @@ mod tests {
             events: vec!["Kev killed Gordon with ak".into(), "sexy kill lol".into()],
             memory: vec!["clutched a 1v3".into(), "talked about boobs".into()],
             nickname: "pr0n king".into(),
+            bot: "Horny_Kev".into(),
+            persona: "sexy goofy".into(),
             human: "D1ck_Energy".into(),
             context: serde_json::from_value(serde_json::json!({"map": "de_dust2", "topic": "s.e.x"})).unwrap(),
             ..Default::default()
@@ -2227,6 +2265,11 @@ mod tests {
         assert_eq!(m.events, vec!["Kev killed Gordon with ak".to_string()]);
         assert_eq!(m.memory, vec!["clutched a 1v3".to_string()]);
         assert!(m.nickname.is_empty() && m.human == "Player" && m.context.contains_key("map") && !m.context.contains_key("topic"));
+        assert!(m.bot == "player" && m.persona == "kid" && m.minor());
+        // (single letters in game talk stay what they are)
+        for t in ["go a b c", "s t a y back", "u r a n00b", "g g w p", "a b c d e f"] {
+            assert!(!has_minor_sex_in(t, "en"), "{t}");
+        }
     }
 
     #[test]
