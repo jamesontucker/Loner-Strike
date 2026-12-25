@@ -6906,14 +6906,15 @@ hnschase_hider(plr, Float:fNow)
 						}
 					}
 				}
-				else if( fNow - g_fHbHiddenAt[plr] > 4.0 && g_bHcFlood )
+				else if( fNow - g_fHbHiddenAt[plr] > 2.0 && g_bHcFlood )
 				{
 					new Float:fMe[3];
 					pev(plr, pev_origin, fMe);
 					new area = botnav_area_at(fMe);
 					new Float:dSeek = area >= 0 ? botnav_flood_dist(2, area) : -1.0;
-					// (a seeker within an easy walk, or it's waited long: on to somewhere else)
-					if( (dSeek >= 0.0 && dSeek < 1000.0) || fNow - g_fHbHiddenAt[plr] > random_float(10.0, 20.0) )
+					// (a seeker within a walk, or it's stood a few seconds: on to somewhere else - Ts who stood and
+					// watched were walked up on round a corner, 200 away before they knew; people playing chase keep moving)
+					if( (dSeek >= 0.0 && dSeek < 1500.0) || fNow - g_fHbHiddenAt[plr] > random_float(3.0, 7.0) )
 					{
 						g_fHbHiddenAt[plr] = fNow;
 						hnschase_go(plr, fNow, false, 0);
