@@ -3,13 +3,14 @@
  "name": "Hide and Seek",
  "kind": "mode",
  "modes": [
-  "hns"
+  "hns",
+  "hns_chase"
  ],
  "games": [
   "czero",
   "cstrike"
  ],
- "description": "Hide and Seek: Terrorists hide with grenades, CTs hunt them with knives; teams swap when the seekers win",
+ "description": "Hide and Seek: Classic (Terrorists hide with grenades, CTs hunt them with knives) and Chase (Terrorists run and use movement, CTs chase them with knives); teams swap when the seekers win",
  "installable": true,
  "vendor": "mods/hns",
  "compile": [

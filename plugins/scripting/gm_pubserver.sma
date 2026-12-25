@@ -1566,7 +1566,7 @@ public task_change(const map[])
 
 // Votable modes when neither votemodes.ini exists (zp5 shows as "Zombie Plague")
 new const DEFAULT_VOTE_MODES[][] = { "classic", "csdm", "csdm_ffa", "gungame", "gungame_team", "gungame_solo", "deathrun", "fun", "race", "jailbreak", "basebuilder",
-	"soccerjam", "zp5", "ze", "scoutz", "grenadewar", "war3", "hns", "paintball", "shero", "br", "br_duo", "br_squads" }
+	"soccerjam", "zp5", "ze", "scoutz", "grenadewar", "war3", "hns", "hns_chase", "paintball", "shero", "br", "br_duo", "br_squads" }
 
 
 bool:mode_voting()
@@ -1743,8 +1743,8 @@ mode_pop(mode)
 {
 	new id[32], name[2]
 	gm_modes_info(mode, id, charsmax(id), name, charsmax(name))
-	new const POP[][] = { "classic", "csdm", "gungame", "zp5", "zombie", "war3", "deathrun", "hns", "csdm_ffa", "shero" }
-	new const W[] = { 5, 5, 4, 4, 4, 3, 3, 3, 3, 2 }
+	new const POP[][] = { "classic", "csdm", "gungame", "zp5", "zombie", "war3", "deathrun", "hns", "hns_chase", "csdm_ffa", "shero" }
+	new const W[] = { 5, 5, 4, 4, 4, 3, 3, 3, 3, 3, 2 }
 	for (new i = 0; i < sizeof POP; i++)
 		if (equali(id, POP[i]))
 			return W[i]

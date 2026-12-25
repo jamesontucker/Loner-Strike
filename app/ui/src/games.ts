@@ -13,7 +13,7 @@ export type BotRating = "great" | "ok" | "weak" | "none";
 
 /** How well bots handle each mode (by mode id, without "mode-"); unlisted modes are "great". */
 export const BOT_RATING: Record<string, BotRating> = {
-  hns: "ok", deathrun: "ok", jailbreak: "ok", match: "great", surf: "ok", soccerjam: "great", basebuilder: "ok", kreedz: "none",
+  hns: "ok", hns_chase: "ok", deathrun: "ok", jailbreak: "ok", match: "great", surf: "ok", soccerjam: "great", basebuilder: "ok", kreedz: "none",
   // race: karts finish most races; fun: buttons, teleports and rides, with open problems left
   // (the chooser laser, sniper tower falls); ze: bots escape on some maps and not yet on others
   race: "ok", fun: "ok", ze: "ok",

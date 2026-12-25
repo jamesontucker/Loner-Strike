@@ -21,7 +21,7 @@ use std::path::Path;
 /// The plugin's built-in list, in order (zp5 shows in the vote as "Zombie Plague")
 pub const DEFAULT: &[&str] = &[
     "classic", "csdm", "csdm_ffa", "gungame", "gungame_team", "gungame_solo", "deathrun", "fun", "race", "jailbreak", "basebuilder", "soccerjam", "zp5", "ze", "scoutz", "grenadewar", "war3", "hns",
-    "paintball", "shero", "br", "br_duo", "br_squads",
+    "hns_chase", "paintball", "shero", "br", "br_duo", "br_squads",
 ];
 const FILE: &str = "votemodes.ini";
 const SHIPPED: &str = "addons/amxmodx/configs/gamemodes/votemodes.ini";

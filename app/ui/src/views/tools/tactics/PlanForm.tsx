@@ -201,7 +201,9 @@ function Finish({ plan, others, max, onEdit }: { plan: Plan; others: Plan[]; max
 
 function Modes({ map, value, onChange }: { map: string; value: string; onChange: (v: string) => void }) {
   const q = useQuery({ queryKey: ["tools", "health", "options", map], queryFn: () => healthOptions(map), staleTime: 60_000, retry: false });
-  const list = q.data?.modes ?? [];
+  // (Hide and Seek: Chase plays Hide and Seek's plans: gm_tactics tells the brain "hns" in both, so a plan
+  // only for hns_chase would never play)
+  const list = (q.data?.modes ?? []).filter((m) => m.id !== "hns_chase");
   const on = value.split(",").filter(Boolean);
   if (!list.length && !on.length) return null;
   const all = [...list.map((m) => ({ id: m.id, name: modeName(m) })), ...on.filter((id) => !list.some((m) => m.id === id)).map((id) => ({ id, name: id }))];

@@ -1,7 +1,7 @@
 /* What a game mode is, for the talk and the habits that only fit some modes: a round's buy talk
  * ("eco", "full buy"), site and plan talk ("b rush", "who has the bomb", "rotate"), the caller's
  * round-start radio. One table for the plugins that need it (gm_botchat's play= lines, gm_humanbots'
- * radio), by the mode's id (data/gamemodes/current.txt); the 34 built-in modes as their configs and
+ * radio), by the mode's id (data/gamemodes/current.txt); the 35 built-in modes as their configs and
  * plugins play them, any other mode (a host's own, a Game Mode Studio mode) from the settings it runs with.
  *
  *   LSM_TEAMS   two sides against each other (not everyone for themselves, not one side against waves)
@@ -35,7 +35,7 @@ stock const LSM_MODE[][] = {
 	"knife", "grenadewar", "paintball", "fun", "surf",
 	"csdm", "gungame_team", "gungame_solo", "soccerjam",
 	"csdm_ffa", "gungame", "practice", "kreedz", "deathrace", "race", "br", "br_duo", "br_squads",
-	"hns", "jailbreak", "deathrun", "zombie", "zp5", "ze", "basebuilder",
+	"hns", "hns_chase", "jailbreak", "deathrun", "zombie", "zp5", "ze", "basebuilder",
 	"laststand"
 };
 stock const LSM_OF[sizeof LSM_MODE] = {
@@ -45,7 +45,7 @@ stock const LSM_OF[sizeof LSM_MODE] = {
 	LSM_TEAMS, LSM_TEAMS, LSM_TEAMS, LSM_TEAMS,
 	0, 0, 0, 0, 0, 0, 0, 0, 0,
 	LSM_TEAMS | LSM_ROUNDS | LSM_ASYM, LSM_TEAMS | LSM_ROUNDS | LSM_ASYM, LSM_TEAMS | LSM_ROUNDS | LSM_ASYM, LSM_TEAMS | LSM_ROUNDS | LSM_ASYM,
-	LSM_TEAMS | LSM_ROUNDS | LSM_ASYM, LSM_TEAMS | LSM_ROUNDS | LSM_ASYM, LSM_TEAMS | LSM_ROUNDS | LSM_ASYM,
+	LSM_TEAMS | LSM_ROUNDS | LSM_ASYM, LSM_TEAMS | LSM_ROUNDS | LSM_ASYM, LSM_TEAMS | LSM_ROUNDS | LSM_ASYM, LSM_TEAMS | LSM_ROUNDS | LSM_ASYM,
 	LSM_ASYM
 };
 
