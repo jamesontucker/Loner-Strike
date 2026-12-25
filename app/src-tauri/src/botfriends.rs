@@ -523,8 +523,15 @@ fn people_line(f: &Friend) -> String {
     let c = &f.card;
     let mut traits: Vec<String> = c.traits.split_whitespace().filter(|t| t.contains('=')).map(String::from).collect();
     // (v8: one age= word agreeing with the card's age, a card saved without one too: rosters::reconcile_age)
-    traits.retain(|t| !t.split('=').next().is_some_and(|k| k.eq_ignore_ascii_case("age")));
-    traits.extend(crate::career::rosters::reconcile_age(c.age, &c.traits).1.split_whitespace().filter(|t| t.starts_with("age=")).map(String::from));
+    {
+        let one = crate::career::rosters::reconcile_age(c.age, &c.traits).1.split_whitespace().find(|t| t.starts_with("age=")).map(String::from);
+        let is_age = |t: &String| t.split('=').next().is_some_and(|k| k.eq_ignore_ascii_case("age"));
+        let at = traits.iter().position(is_age);
+        traits.retain(|t| !is_age(t));
+        if let Some(one) = one {
+            traits.insert(at.unwrap_or(traits.len()).min(traits.len()), one);
+        }
+    }
     let has = |k: &str, t: &[String]| t.iter().any(|x| x.starts_with(&format!("{k}=")));
     if !has("temper", &traits) {
         traits.push(format!("temper={}", night::temper(c.stats.nerve)));

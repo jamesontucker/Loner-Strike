@@ -156,13 +156,17 @@ pub fn age_of_trait(traits: &str) -> Option<u8> {
 /// Ages stay 13 to 60
 pub fn reconcile_age(age: u8, traits: &str) -> (u8, String) {
     let (named, num) = age_band(traits);
-    let mut kept: Vec<String> = traits
-        .split_whitespace()
-        .filter(|t| t.contains('=') && t.len() < 24 && t.chars().all(|c| c.is_ascii_alphanumeric() || c == '=' || c == '_'))
-        .filter(|t| !t.split('=').next().is_some_and(|k| k.eq_ignore_ascii_case("age")))
-        .take(7)
-        .map(String::from)
-        .collect();
+    // (the age= word stays where the first one was: the people plugin and the card keep their order)
+    let is_age = |t: &str| t.split('=').next().is_some_and(|k| k.eq_ignore_ascii_case("age"));
+    let mut kept: Vec<String> = Vec::new();
+    let mut at = None;
+    for t in traits.split_whitespace() {
+        if is_age(t) {
+            at.get_or_insert(kept.len());
+        } else if kept.len() < 7 && t.contains('=') && t.len() < 24 && t.chars().all(|c| c.is_ascii_alphanumeric() || c == '=' || c == '_') {
+            kept.push(t.to_string());
+        }
+    }
     let mut a = age;
     if let Some(n) = num {
         if a == 0 || n < a {
@@ -192,7 +196,7 @@ pub fn reconcile_age(age: u8, traits: &str) -> (u8, String) {
         named.map(|b| if rank(b) < rank(by_age) { b } else { by_age })
     };
     if let Some(b) = out {
-        kept.push(format!("age={b}"));
+        kept.insert(at.unwrap_or(kept.len()).min(kept.len()), format!("age={b}"));
     }
     (a, kept.join(" "))
 }
@@ -411,13 +415,13 @@ mod tests {
     #[test]
     fn age_agrees_with_the_age_trait() {
         let r = |a: u8, t: &str| reconcile_age(a, t);
-        assert_eq!(r(30, "age=kid hobby=pokemon"), (14, "hobby=pokemon age=kid".into()));
+        assert_eq!(r(30, "age=kid hobby=pokemon"), (14, "age=kid hobby=pokemon".into()));
         assert_eq!(r(15, "age=kid"), (15, "age=kid".into()));
         assert_eq!(r(19, "age=teen").0, 19);
         assert_eq!(r(25, "age=teen").0, 16);
         // (a minor's age is never raised: the adult band is what gives way)
         assert_eq!(r(16, "age=adult"), (16, "age=teen".into()));
-        assert_eq!(r(13, "age=old talk=quiet"), (13, "talk=quiet age=kid".into()));
+        assert_eq!(r(13, "age=old talk=quiet"), (13, "age=kid talk=quiet".into()));
         assert_eq!(r(0, "age=old"), (38, "age=old".into()));
         assert_eq!(r(30, "humor=dry"), (30, "humor=dry".into()));
         // (an unknown age isn't a child's: 20 and no band, the AI's fallbacks reading the card)
@@ -442,10 +446,10 @@ mod tests {
         assert_eq!(age_of_trait("talk=quiet"), None);
         let f = PlayerFile { format: "lsplayer".into(), version: 1, name: "Milo".into(), age: 30, traits: "age=kid hobby=pokemon".into(), ..Default::default() };
         let p = super::player_from_as(&f, "m", "c", true).unwrap();
-        assert_eq!((p.age, p.traits.as_str()), (14, "hobby=pokemon age=kid"));
+        assert_eq!((p.age, p.traits.as_str()), (14, "age=kid hobby=pokemon"));
         let f = PlayerFile { format: "lsplayer".into(), version: 1, name: "Zed".into(), age: 16, traits: "age=adult humor=dry".into(), ..Default::default() };
         let p = super::player_from_as(&f, "z", "c", true).unwrap();
-        assert_eq!((p.age, p.traits.as_str()), (16, "humor=dry age=teen"));
+        assert_eq!((p.age, p.traits.as_str()), (16, "age=teen humor=dry"));
     }
 
     use super::*;

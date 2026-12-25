@@ -248,8 +248,15 @@ pub fn people_ini_for(c: &Career, n: Option<&Night>, players: &[&Player]) -> Str
         let p = &p;
         let mut traits: Vec<String> = p.traits.split_whitespace().filter(|t| !t.starts_with("temper=") && !t.starts_with("style=") && !t.starts_with("sex=")).map(String::from).collect();
         // (v8: one age= word agreeing with the age, a card saved without one or with a wrong one too: rosters::reconcile_age)
-        traits.retain(|t| !t.split('=').next().is_some_and(|k| k.eq_ignore_ascii_case("age")));
-        traits.extend(super::rosters::reconcile_age(p.age, &p.traits).1.split_whitespace().filter(|t| t.starts_with("age=")).map(String::from));
+        {
+            let one = super::rosters::reconcile_age(p.age, &p.traits).1.split_whitespace().find(|t| t.starts_with("age=")).map(String::from);
+            let is_age = |t: &String| t.split('=').next().is_some_and(|k| k.eq_ignore_ascii_case("age"));
+            let at = traits.iter().position(is_age);
+            traits.retain(|t| !is_age(t));
+            if let Some(one) = one {
+                traits.insert(at.unwrap_or(traits.len()).min(traits.len()), one);
+            }
+        }
         traits.push(format!("temper={}", temper(p.stats.nerve)));
         // (a style in the traits wins over the position's: a lurker who's an anchor tonight)
         let style = p.traits.split_whitespace().find_map(|t| t.strip_prefix("style=")).unwrap_or(style_for(&p.pos)).to_string();
