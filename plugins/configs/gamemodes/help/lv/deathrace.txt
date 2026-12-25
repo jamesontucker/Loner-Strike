@@ -1,13 +1,14 @@
 DEATH RACE
 
- Everyone races the course with a knife. Touch a crate to break it:
- speed, gravity, godmode, health, armor, a grenade or a 3-bullet uzi.
- Keep off the death crates. Freeze, drug and shake crates slow you down.
- The first to press the finish button wins; so does the last runner alive.
+ Visi skrien pa trasi ar nazi. Pieskaries kastei, lai to sasistu: ātrums,
+ gravitācija, godmode, dzīvība, bruņas, granāta vai uzi ar 3 lodēm.
+ Turies prom no nāves kastēm. Sasaldēšanas, narkotiku un kratīšanas
+ kastes tevi palēnina. Uzvar pirmais, kas nospiež finiša pogu, un arī
+ pēdējais dzīvais skrējējs.
 
- /checkpoint  back to your checkpoint (with Reincarnation on)
- /respawn     back in the race (with Reincarnation on)
+ /checkpoint  atpakaļ uz checkpointu (ja ieslēgts Respawns tur, kur nomiri)
+ /respawn     atpakaļ sacīkstēs (ja ieslēgts Respawns tur, kur nomiri)
 
- Respawning and slipstream are in F3 > Match settings.
+ Respawns un aizvējš ir atrodami: F3 > Mača iestatījumi.
 
-/help general  the menu and voting   /help addons  add-ons
+/help general  izvēlne un balsošana   /help addons  papildinājumi
