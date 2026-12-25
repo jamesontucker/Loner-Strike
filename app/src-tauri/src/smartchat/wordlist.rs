@@ -444,7 +444,8 @@ mod tests {
         }
         // (the game's copy: the files ship with the game config)
         let shipped: Vec<&str> = crate::setup::core::SHIPPED_CONFIGS.iter().copied().filter(|p| p.starts_with("chatfilter/")).collect();
-        assert_eq!(shipped.len(), 37, "{shipped:?}");
+        // (37 the plugin reads, and th.ini: the app's own Thai list, shipped with the rest, never read by the game)
+        assert_eq!(shipped.len(), 38, "{shipped:?}");
     }
 
     /// (v8) Thai, the app-only language: its own list, every kind there, matched as text (no spaces between Thai words),
