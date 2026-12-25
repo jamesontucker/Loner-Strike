@@ -613,6 +613,9 @@ Float:drop_ahead(id, const Float:org[3], Float:vx, Float:vy)
 // (the health of the bot this search is for: careful routes skip a drop that would kill it - a hurt hider took a 290
 // drop on the run, a slashed seeker a 340 one, and died; 100 when it's no bot's)
 new Float:g_RouteHp = 100.0
+// (the health a route's bot has left at each area, its drops so far taken off: two drops of 30 each, one after the
+// other, each fine on its own from 100 - hns_floppytown's hiders off their spawn roof - and the third killed)
+new Float:g_HpAt[MAX_AREAS]
 
 Float:drop_between(a, b)
 {
@@ -1077,6 +1080,7 @@ astar(s, g, &bool:reached)
 	g_SeenAt[s] = g_Search
 	g_Cost[s] = 0.0
 	g_Parent[s] = -1
+	g_HpAt[s] = g_RouteHp
 	new Float:bestH = center_dist(s, g), best = s
 	heap_push(s, bestH)
 
@@ -1106,7 +1110,8 @@ astar(s, g, &bool:reached)
 				continue
 			// (a drop that would hurt badly or kill: a roof edge down to the street. On hns_floppytown bots
 			// took them - over a seeker a round fell to its death, and hiders as often)
-			if (g_SafeDrops && (drop_between(a, b) > DEADLY_DROP || fall_damage(drop_between(a, b)) >= g_RouteHp - 15.0))
+			new Float:hurt = g_SafeDrops ? fall_damage(drop_between(a, b)) : 0.0
+			if (g_SafeDrops && (drop_between(a, b) > DEADLY_DROP || hurt >= g_HpAt[a] - 15.0))
 				continue
 			new Float:cost = g_Cost[a] + edge_cost(a, b)
 			if (g_ConnFail[c] >= BROKEN_FAILS)
@@ -1115,6 +1120,7 @@ astar(s, g, &bool:reached)
 				continue
 			g_SeenAt[b] = g_Search
 			g_Cost[b] = cost
+			g_HpAt[b] = g_HpAt[a] - hurt
 			g_Parent[b] = a
 			heap_push(b, cost + center_dist(b, g))
 		}
@@ -1139,6 +1145,7 @@ astar(s, g, &bool:reached)
 				continue
 			g_SeenAt[b] = g_Search
 			g_Cost[b] = cost
+			g_HpAt[b] = g_HpAt[a]
 			g_Parent[b] = a
 			heap_push(b, cost + center_dist(b, g))
 		}
