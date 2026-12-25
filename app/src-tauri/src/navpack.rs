@@ -117,6 +117,16 @@ pub fn step_for(maps_dir: &Path, m: &PackMap) -> Option<Step> {
     pair_step(maps_dir, m).or_else(|| (bsp_matches(maps_dir, m) && lines_due(maps_dir, m)).then_some(Step::Lines))
 }
 
+/// The map's name as its .bsp is written there (the list's names are lower case; a map file can be hnscn_SMario.bsp,
+/// and a case-sensitive Linux server looks for maps/hnscn_SMario.nav, never hnscn_smario.nav). The list's name when
+/// there's no .bsp to go by
+fn stem_as_played(maps_dir: &Path, map: &str) -> String {
+    map_bsp(maps_dir, map)
+        .and_then(|(p, _)| p.file_stem().and_then(|s| s.to_str()).map(str::to_string))
+        .filter(|s| s.eq_ignore_ascii_case(map))
+        .unwrap_or_else(|| map.to_string())
+}
+
 /// The map file there is the version the pack's files were made from
 fn bsp_matches(maps_dir: &Path, m: &PackMap) -> bool {
     map_bsp(maps_dir, &m.map).and_then(|(p, _)| std::fs::metadata(p).ok()).is_some_and(|md| md.len() == m.bsp)
@@ -345,14 +355,16 @@ fn install(game_dir: &Path, maps_dir: &Path, m: &PackMap, step: &Step, fetch: &d
         return Ok(false);
     }
     // (over a differently written name of the same file, not beside it)
-    let nav_dest = find(maps_dir, &m.map, "nav").unwrap_or_else(|| maps_dir.join(format!("{}.nav", m.map)));
-    let lsv_dest = find(maps_dir, &m.map, "lsv").unwrap_or_else(|| maps_dir.join(format!("{}.lsv", m.map)));
+    // (a new one named as the map file is, whatever case the list writes it in)
+    let stem = stem_as_played(maps_dir, &m.map);
+    let nav_dest = find(maps_dir, &m.map, "nav").unwrap_or_else(|| maps_dir.join(format!("{stem}.nav")));
+    let lsv_dest = find(maps_dir, &m.map, "lsv").unwrap_or_else(|| maps_dir.join(format!("{stem}.lsv")));
     // (not while a server sync is copying navs: it would send half a pair)
     let _placing = crate::navs::PLACING.lock().unwrap_or_else(|p| p.into_inner());
     let mut ledger = Ledger::open(game_dir);
     // (the lines first: the brain reads them when the map starts, and a nav coming in makes the plugin start it again)
     if let Some(lss) = &lss {
-        let lss_dest = find(maps_dir, &m.map, "lss").unwrap_or_else(|| maps_dir.join(format!("{}.lss", m.map)));
+        let lss_dest = find(maps_dir, &m.map, "lss").unwrap_or_else(|| maps_dir.join(format!("{stem}.lss")));
         ledger.note(game_dir, &lss_dest)?;
         write_whole(&lss_dest, lss).map_err(|e| format!("couldn't save {}.lss ({e})", m.map))?;
     }
@@ -914,6 +926,26 @@ mod tests {
         assert_eq!((out.added, out.failed.len()), (vec!["de_ok".to_string()], 0), "{:?}", out.failed);
         assert!(asked.lock().unwrap().iter().all(|u| u.contains("/de_ok.")), "{:?}", asked.lock().unwrap());
         assert!(!maps.join("de x.nav").exists() && !maps.join("de_ok;y.nav").exists() && maps.join("de_ok.nav").exists());
+        let _ = std::fs::remove_dir_all(&hl);
+    }
+
+    /// A map file written in mixed case gets its pair under the same name (a case-sensitive Linux server finds
+    /// maps/hnscn_SMario.nav for hnscn_SMario.bsp, not the list's lower-case hnscn_smario.nav)
+    #[test]
+    fn the_pair_is_named_as_the_map_file_is() {
+        let hl = dir("mixedcase");
+        let maps = hl.join("cstrike/maps");
+        std::fs::write(maps.join("hnscn_SMario.bsp"), vec![0u8; 300]).unwrap();
+        let packed = nav(5, 300, 6);
+        let list = PackList { maps: vec![PackMap { map: "hnscn_smario".into(), bsp: 300, nav_sha256: sha_hex(&packed), lsv_sha256: sha_hex(b"k"), replaces: vec![], lss_sha256: String::new() }] };
+        let p2 = packed.clone();
+        let fetch = move |url: &str| -> Result<Vec<u8>, String> { Ok(if url.ends_with(".nav") { p2.clone() } else { b"k".to_vec() }) };
+        set_up_here(&hl.join("cstrike"));
+        let out = run_games(&hl, &["cstrike"], &list, &fetch, &|_| true);
+        assert_eq!(out.added, vec!["hnscn_smario".to_string()], "{:?}", out.failed);
+        let names: Vec<String> = std::fs::read_dir(&maps).unwrap().flatten().map(|e| e.file_name().to_string_lossy().into_owned()).collect();
+        assert!(names.contains(&"hnscn_SMario.nav".to_string()) && names.contains(&"hnscn_SMario.lsv".to_string()), "{names:?}");
+        assert!(!names.iter().any(|n| n == "hnscn_smario.nav"), "{names:?}");
         let _ = std::fs::remove_dir_all(&hl);
     }
 
