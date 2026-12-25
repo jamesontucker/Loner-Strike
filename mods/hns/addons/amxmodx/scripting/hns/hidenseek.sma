@@ -84,6 +84,14 @@ new hns_bot_hide;
 new hns_style;
 new hns_bot_seek_fight;
 new hns_bot_bhop;
+// Chase: bot seekers' strength by the map, learned (hns_bot_autobalance 1). Maps play very differently for bots - hns_etheral's
+// seekers never won a round, hns_green_me's never lost one, the same rules - so each map has a level, and it moves a step
+// after each round: weaker seekers after they win, stronger after they lose. Kept per map in data/hns_chase_balance.ini
+#define HC_LEVELS 8
+new const g_HcClimbAt[HC_LEVELS] = { 100, 85, 70, 55, 45, 35, 25, 15 };
+new const Float:g_fHcFightAt[HC_LEVELS] = { 800.0, 700.0, 600.0, 500.0, 420.0, 350.0, 280.0, 220.0 };
+new hns_bot_autobalance;
+new g_HcLevel = -1, g_HcLevelMap[32];
 new bool:g_bChase;
 new Float:g_fHcFloodAt, bool:g_bHcFlood;
 new Float:g_fHcCheckAt[33], Float:g_fHcHopAt[33], g_HcRuns[33];
@@ -675,6 +683,9 @@ public plugin_init()
 	hns_bot_seek_fight = register_cvar("hns_bot_seek_fight", "800", 0, 0.0);
 	// (Chase: bot Ts on the run hop down straight stretches the way players bhop, up to this speed; 0 off)
 	hns_bot_bhop = register_cvar("hns_bot_bhop", "0", 0, 0.0);
+	// (Chase: bot seekers' strength learned per map from who wins - see HC_LEVELS; 0 off)
+	hns_bot_autobalance = register_cvar("hns_bot_autobalance", "0", 0, 0.0);
+	register_event("SendAudio", "eventCtWinBalance", g_sA, "2=%!MRAD_ctwin");
 	// CZ bot patch: bot seekers search the hiding spots and follow footsteps (gm_botnav)
 	hns_bot_seek = register_cvar("hns_bot_seek", "1", 0, 0.0);
 	// (the chance a seeker is one that goes up ladders this round - after a hider, or to search up there: 0-100.
@@ -2030,6 +2041,7 @@ public eventNewRound()
 
 public eventTerrWin()
 {
+	hnschase_balance_step(false);
 	if( g_bDisableSlash )
 	{
 		g_RoundsLost++;
@@ -5779,7 +5791,7 @@ bool:hnsseek_think(plr, Float:fNow, bool:bSeek)
 		{
 			g_fPlOutAt = fNow;
 		}
-		botnav_set_fight(plr, get_pcvar_float(hns_bot_seek_fight));
+		botnav_set_fight(plr, (g_bChase && hnschase_level() >= 0) ? g_fHcFightAt[hnschase_level()] : get_pcvar_float(hns_bot_seek_fight));
 		botnav_set_speed(plr, 0.0);
 		if( !hnsplan_seek(plr, fNow, BN_IDLE) )
 		{
@@ -6063,6 +6075,10 @@ hnsseek_route(plr, bool:bChase = false)
 		if( chance < 0 )
 		{
 			chance = g_bChase ? hnschase_climb() : 25;
+		}
+		if( g_bChase && hnschase_level() >= 0 )
+		{
+			chance = g_HcClimbAt[hnschase_level()];
 		}
 		if( hnsplan_fetch(plr) > 0 )
 		{
@@ -6998,4 +7014,151 @@ hnschase_smoke(plr, seeker, Float:fGap)
 	fAt[1] = fMe[1] + (fThem[1] - fMe[1]) / d * 150.0;
 	fAt[2] = fMe[2] - 60.0;
 	botnav_look(plr, fAt, 1.8);
+}
+
+// ===========================================================================
+// Hide and Seek: Chase - seekers' strength learned per map (hns_bot_autobalance)
+// ===========================================================================
+
+public eventCtWinBalance()
+{
+	hnschase_balance_step(true);
+}
+
+// The level for this map (-1: off, or not Chase). The first time on a map: from its island share (a map of roofs joined
+// by ladders starts with seekers that climb less), else what was learned there before
+hnschase_level()
+{
+	if( !g_bChase || !get_pcvar_num(hns_bot_autobalance) )
+	{
+		return -1;
+	}
+	new map[32];
+	get_mapname(map, charsmax(map));
+	if( g_HcLevel < 0 || !equali(map, g_HcLevelMap) )
+	{
+		copy(g_HcLevelMap, charsmax(g_HcLevelMap), map);
+		g_HcLevel = hnschase_balance_load(map);
+		if( g_HcLevel < 0 )
+		{
+			// (unknown map: the level whose climb share is nearest the island rule's)
+			new want = hnschase_climb(), best = 0;
+			for( new l = 1; l < HC_LEVELS; l++ )
+			{
+				if( abs(g_HcClimbAt[l] - want) < abs(g_HcClimbAt[best] - want) )
+				{
+					best = l;
+				}
+			}
+			g_HcLevel = best;
+		}
+	}
+	return g_HcLevel;
+}
+
+hnschase_balance_step(bool:bSeekersWon)
+{
+	if( hnschase_level() < 0 || !hnsbot_bots_on_both() )
+	{
+		return;
+	}
+	g_HcLevel = clamp(g_HcLevel + (bSeekersWon ? 1 : -1), 0, HC_LEVELS - 1);
+	hnschase_balance_save(g_HcLevelMap, g_HcLevel);
+	if( get_pcvar_num(hns_bot_debug) )
+	{
+		log_message("HNS_CHASE balance %s won: level %d (climb %d%%, fight %.0f)", bSeekersWon ? "seekers" : "hiders", g_HcLevel, g_HcClimbAt[g_HcLevel], g_fHcFightAt[g_HcLevel]);
+	}
+}
+
+// (bots on both sides: a round of people against people says nothing about the bots)
+bool:hnsbot_bots_on_both()
+{
+	new bool:bT, bool:bCT;
+	for( new i = 1; i <= g_MaxPlayers; i++ )
+	{
+		if( !g_bConnected[i] || !is_user_bot(i) )
+		{
+			continue;
+		}
+		new CsTeams:t = cs_get_user_team(i);
+		if( t == HNS_TEAM_HIDER )
+		{
+			bT = true;
+		}
+		else if( t == HNS_TEAM_SEEKER )
+		{
+			bCT = true;
+		}
+	}
+	return bT && bCT;
+}
+
+hnschase_balance_file(path[], len)
+{
+	get_datadir(path, len);
+	add(path, len, "/hns_chase_balance.ini");
+}
+
+hnschase_balance_load(const map[])
+{
+	new path[192], line[64], name[32], val[8];
+	hnschase_balance_file(path, charsmax(path));
+	new f = fopen(path, "rt");
+	if( !f )
+	{
+		return -1;
+	}
+	new level = -1;
+	while( !feof(f) )
+	{
+		fgets(f, line, charsmax(line));
+		trim(line);
+		if( !line[0] || line[0] == ';' )
+		{
+			continue;
+		}
+		parse(line, name, charsmax(name), val, charsmax(val));
+		if( equali(name, map) )
+		{
+			level = clamp(str_to_num(val), 0, HC_LEVELS - 1);
+		}
+	}
+	fclose(f);
+	return level;
+}
+
+hnschase_balance_save(const map[], level)
+{
+	new path[192], tmp[200], line[64], name[32], val[8];
+	hnschase_balance_file(path, charsmax(path));
+	formatex(tmp, charsmax(tmp), "%s.new", path);
+	new out = fopen(tmp, "wt");
+	if( !out )
+	{
+		return;
+	}
+	fputs(out, "; Hide and Seek: Chase - bot seekers' strength learned per map (0 strongest - 7 weakest), hns_bot_autobalance^n");
+	new f = fopen(path, "rt");
+	if( f )
+	{
+		while( !feof(f) )
+		{
+			fgets(f, line, charsmax(line));
+			trim(line);
+			if( !line[0] || line[0] == ';' )
+			{
+				continue;
+			}
+			parse(line, name, charsmax(name), val, charsmax(val));
+			if( !equali(name, map) )
+			{
+				fprintf(out, "%s %s^n", name, val);
+			}
+		}
+		fclose(f);
+	}
+	fprintf(out, "%s %d^n", map, level);
+	fclose(out);
+	delete_file(path);
+	rename_file(tmp, path, 1);
 }
