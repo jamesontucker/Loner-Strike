@@ -2,7 +2,9 @@
 # each map in plain Classic (no nav, no map knowledge to start), the map restarts and the brain builds its map knowledge;
 # the .nav and .lsv go to S:\ls-agents\hns201\navout. Own slot (port 27840+slot), -nomaster +sv_lan 1 on 127.0.0.1,
 # below normal, 25 minutes a map at most. Map files come from maps-dl\<map>\x (a GameBanana download, unpacked).
-import sys, os, subprocess, time, glob, shutil, json
+import sys, os, subprocess, time, glob, shutil, json, re
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import formats  # services/serverlist/formats.py, copied beside this script
 R = r'S:\ls-agents\hns201'
 slot = int(sys.argv[1]); maps = sys.argv[2:]
 D = R + '\\s%d' % slot; C = D + r'\cstrike'; A = C + r'\addons\amxmodx'; G = A + r'\data\gamemodes'; port = 27840 + slot
@@ -16,34 +18,64 @@ if not os.path.exists(D + r'\.complete'):
     open(D + r'\.complete', 'w').write('1')
 w = lambda p, t: open(p, 'w', newline='\n').write(t)
 
+NAME_RE = re.compile(r'^[A-Za-z0-9_-]{1,63}$')
+# (only map assets out of a download; anything that could run - a dll, a plugin, a config - and the whole download is refused)
+ALLOWED = [re.compile(x) for x in (r'^maps/[^/]+\.(bsp|res|txt)$', r'^overviews/[^/]+\.(bmp|tga|txt)$', r'^[^/]+\.wad$',
+           r'^models/(?:[^/]+/)*[^/]+\.mdl$', r'^sprites/(?:[^/]+/)*[^/]+\.spr$', r'^sound/(?:[^/]+/)*[^/]+\.wav$', r'^gfx/env/[^/]+\.(tga|bmp)$')]
+FORBIDDEN_DIRS = ('addons', 'dlls', 'cl_dlls')
+FORBIDDEN_EXT = ('.dll', '.so', '.dylib', '.exe', '.amxx', '.amx', '.sma', '.cfg', '.ini', '.rc', '.bat', '.cmd', '.ps1', '.vbs', '.js', '.py', '.sh', '.com', '.scr', '.msi')
+
 def install(m):
-    # the unpacked download's game folder: the one holding maps\, else the .bsp's own folder (then into maps\)
-    x = R + r'\maps-dl\%s\x' % m
-    bsps = [p for p in glob.glob(x + r'\**\*.bsp', recursive=True)]
-    if not bsps:
-        return None
+    """The map's files from its unpacked download (maps-dl\\<m>\\x): map assets only, each checked by the community
+    server's format checks (services/serverlist/formats.py). Returns the map's name as the .bsp has it, or None"""
+    if not NAME_RE.match(m):
+        say(m, 'REFUSED: not a map name'); return None
+    x = os.path.realpath(R + r'\maps-dl\%s\x' % m)
+    files = [os.path.join(dp, f) for dp, dn, fn in os.walk(x) for f in fn]
+    for f in files:
+        parts = [q.lower() for q in os.path.relpath(f, x).replace('\\', '/').split('/')]
+        if any(q in FORBIDDEN_DIRS for q in parts[:-1]) or parts[-1].endswith(FORBIDDEN_EXT) or os.path.islink(f):
+            say(m, 'REFUSED: the download holds', '/'.join(parts)); return None
+    bsps = [f for f in files if os.path.basename(f).lower() == m.lower() + '.bsp']
+    if len(bsps) != 1:
+        say(m, 'REFUSED: %d .bsp named %s' % (len(bsps), m)); return None
     b = bsps[0]
+    name = os.path.splitext(os.path.basename(b))[0]
+    if not NAME_RE.match(name) or name.lower() != m.lower():
+        say(m, 'REFUSED: bsp name', name); return None
     par = os.path.dirname(b)
     root = os.path.dirname(par) if os.path.basename(par).lower() == 'maps' else par
-    for dp, dn, fn in os.walk(root):
-        for f in fn:
-            src = os.path.join(dp, f)
-            rel = os.path.relpath(src, root)
-            if f.lower().endswith('.bsp'):
-                rel = os.path.join('maps', f)
-            dst = os.path.join(C, rel)
-            if f.lower().endswith(('.nav', '.lsv')) or os.path.exists(dst) and not f.lower().endswith('.bsp'):
-                continue
-            os.makedirs(os.path.dirname(dst), exist_ok=True)
-            shutil.copy(src, dst)
-    return os.path.splitext(os.path.basename(b))[0]
+    croot = os.path.realpath(C)
+    took = 0
+    for src in files:
+        if not os.path.realpath(src).startswith(root + os.sep):
+            continue
+        rel = os.path.relpath(src, root).replace('\\', '/')
+        if src == b:
+            rel = 'maps/' + os.path.basename(b)
+        if not any(a.match(rel.lower()) for a in ALLOWED):
+            continue
+        try:
+            with open(src, 'rb') as fh:
+                formats.check(rel, fh, os.path.getsize(src))
+        except formats.FormatError as e:
+            say(m, 'REFUSED: %s: %s' % (rel, e)); return None
+        dst = os.path.realpath(os.path.join(C, rel))
+        if not dst.startswith(croot + os.sep):
+            say(m, 'REFUSED: outside the game folder', rel); return None
+        if os.path.exists(dst) and src != b:
+            continue
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        shutil.copy(src, dst); took += 1
+    say(m, 'installed', took, 'map files')
+    return name
 
 for m in maps:
     name = install(m)
     if not name:
         say(m, 'NO BSP'); continue
     for ext in ('nav', 'lsv'):
-        for f in glob.glob(C + r'\maps\%s.%s' % (name, ext)):
+        for f in glob.glob(C + r'\maps\%s.%s' % (glob.escape(name), ext)):
             os.remove(f)
     w(G + r'\current.txt', 'classic\n'); w(G + r'\modestart.txt', 'classic x ok 0\n'); w(A + r'\configs\gamemodes\mappresets.ini', '')
     for f in ('lastpreset.txt', 'premode.txt', 'crashmap.txt'):
@@ -77,7 +109,7 @@ for m in maps:
             p.terminate(); p.wait(15)
     got = []
     for ext in ('nav', 'lsv'):
-        for f in glob.glob(C + r'\maps\%s.%s' % (name, ext)):
+        for f in glob.glob(C + r'\maps\%s.%s' % (glob.escape(name), ext)):
             shutil.copy(f, OUT + '\\' + os.path.basename(f).lower()); got.append('%s %d' % (ext, os.path.getsize(f)))
     say(m, state, 'after %.0f s' % (time.time() - t0), got, 'bsp', os.path.getsize(C + r'\maps\%s.bsp' % name))
 say('done')
