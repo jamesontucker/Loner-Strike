@@ -161,11 +161,15 @@ impl ReplyReq {
     /// a game, when the game said so (harsh_ok: "Bots can be rude" on, a lobby that isn't friendly or a LAN party,
     /// and the person doesn't sound down) and the request is rude in a lobby that isn't friendly. The app's own
     /// talks are 1:1 with the real person: never there
-    /// (v8) a bot whose made-up life is under 18: its age when the caller knows it, and either way (failing closed) a
-    /// kid / teen word in its persona or traits, any case ("Teenager", "kid", "minor"), or an age under 18 written
-    /// there ("16 years old", "16yo", "age 16")
+    /// (v8) a bot whose made-up life is under 18: its age when the caller knows it, or an age under 18 written in its
+    /// persona or traits ("16 years old", "16yo", "age 16"); with no age known (failing closed) also a kid / teen word
+    /// there, any case ("Teenager", "kid", "minor"). A known age wins over the word: Career's 19-year-olds are
+    /// "age=teen" and adults
     pub fn minor(&self) -> bool {
-        (1..18).contains(&self.age) || self.persona.trim().eq_ignore_ascii_case("k") || [&self.persona, &self.traits].iter().any(|t| young_words(t))
+        let cards = [&self.persona, &self.traits];
+        (1..18).contains(&self.age)
+            || cards.iter().any(|t| young_age(t))
+            || (self.age == 0 && (self.persona.trim().eq_ignore_ascii_case("k") || cards.iter().any(|t| young_words(t))))
     }
 
     /// (v8) the person sounds really down: the game said so (distressed()), or the line or one of the last few in the
@@ -1322,19 +1326,22 @@ fn minor_en(text: &str) -> bool {
     rs.iter().any(|t| m(t)) || rs.iter().any(|t| any_window(t, &mut WINDOW_BUDGET.clone(), &mut |w| m(w)))
 }
 
-/// (v8) A kid or teen in a persona or traits text, any case, or an age under 18 written there ("16 years old",
-/// "16yo", "16 y/o", "age 16", "aged 16")
+/// (v8) A kid or teen word in a persona or traits text, any case
 fn young_words(t: &str) -> bool {
     static R: std::sync::OnceLock<regex::Regex> = std::sync::OnceLock::new();
     let r = R.get_or_init(|| {
         regex::RegexBuilder::new(r"\b(kids?|kiddo|child|children|teens?|teenager\w*|teenage|adolescent\w*|minors?|underage\w*|preteens?|tween\w*|schoolkid\w*|schoolboy\w*|schoolgirl\w*|high ?schooler\w*|middle ?schooler\w*)\b").case_insensitive(true).build().unwrap()
     });
+    r.is_match(t)
+}
+
+/// (v8) An age under 18 written in a persona or traits text ("16 years old", "16yo", "16 y/o", "age 16", "aged 16")
+fn young_age(t: &str) -> bool {
     static A: std::sync::OnceLock<regex::Regex> = std::sync::OnceLock::new();
     let a = A.get_or_init(|| {
-        regex::RegexBuilder::new(r"\b(\d{1,2}) ?(years? old|yrs? old|y ?/ ?o|yo)\b|\bage[ds]? ?:? ?(\d{1,2})\b").case_insensitive(true).build().unwrap()
+        regex::RegexBuilder::new(r"\b(\d{1,2}) ?(years? old|yrs? old|y ?/ ?o|yo)\b|\bage[ds]? ?[:=]? ?(\d{1,2})\b").case_insensitive(true).build().unwrap()
     });
-    r.is_match(t)
-        || a.captures_iter(t).any(|c| c.get(1).or(c.get(3)).and_then(|m| m.as_str().parse::<u8>().ok()).is_some_and(|n| (1..18).contains(&n)))
+    a.captures_iter(t).any(|c| c.get(1).or(c.get(3)).and_then(|m| m.as_str().parse::<u8>().ok()).is_some_and(|n| (1..18).contains(&n)))
 }
 
 /// (v8) gm_botchat's distress_line: someone sounding really down (self-harm talk about themselves, not "kys" at someone)
@@ -1343,6 +1350,11 @@ const DISTRESS_EN: &[&str] = &["kill myself", "killing myself", "kms", "end my l
     "im so depressed", "i am so depressed", "im depressed", "i am depressed", "want to end it", "better off dead", "i should just die",
     // (bent forms and the apostrophe spelling, which words_of reads as "don t", "i m")
     "don t want to live", "i m depressed", "i m so depressed", "wanna die", "want to kill myself", "wanna kill myself", "nobody would care if i died"];
+
+/// (v8) distress_line's English list
+pub fn distress_en(text: &str) -> bool {
+    phrase_in(text, DISTRESS_EN)
+}
 
 /// (v8) distress_line in any language: English's list, and the phrase tables' put in English (as the game reads
 /// another language's line before distress_line)
@@ -2245,6 +2257,10 @@ mod tests {
             assert!(!r(t).minor(), "{t}");
         }
         assert!(ReplyReq { persona: "K".into(), ..Default::default() }.minor());
+        // (a known age wins over the word: Career's "age=teen" 19-year-old; a written age under 18 never does)
+        assert!(!ReplyReq { traits: "talk=chatty age=teen".into(), age: 19, ..Default::default() }.minor());
+        assert!(ReplyReq { traits: "talk=chatty age=teen".into(), ..Default::default() }.minor());
+        assert!(ReplyReq { traits: "warm; 16 years old".into(), age: 24, ..Default::default() }.minor());
         // (English: the plugin's minor_unsafe patterns and bent forms)
         for t in ["she sent nudes", "hes so horny lol", "u a virgin?", "thats what she said", "that's what she said", "nice boobies", "sexting rn", "my gf lol",
             "got laid last night", "ur mom is hot", "bend over", "small enough for ur gun", "netflix and chill?", "jerking off", "horniest guy here", "NUDES"] {

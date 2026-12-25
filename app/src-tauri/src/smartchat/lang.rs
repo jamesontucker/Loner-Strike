@@ -244,7 +244,8 @@ struct Table {
     telling: Vec<String>,
     /// `[words]`: words that tell the language apart
     words: Vec<String>,
-    /// phrases whose English is an insult or a slur ("нуб" -> "noob", "去死" -> "kys"), longest first
+    /// phrases whose English is an insult or a slur ("нуб" -> "noob", "去死" -> "kys"), or (v8) someone sounding really down
+    /// ("хочу умереть" -> "i want to die": reply::distress_in), longest first
     flagged: Vec<(String, String)>,
 }
 
@@ -286,7 +287,7 @@ fn parse(l: usize, text: &str) -> Table {
             continue;
         }
         // (and "kill yourself" talk: the English "kys" / "go die" of "убейте себя", "самовипились"; reply::self_harm_in)
-        if super::reply::has_insult(&to) || super::reply::has_slur(&to) || super::reply::has_self_harm(&to) || super::reply::has_seek(&to) {
+        if super::reply::has_insult(&to) || super::reply::has_slur(&to) || super::reply::has_self_harm(&to) || super::reply::has_seek(&to) || super::reply::distress_en(&to) {
             t.flagged.push((from.clone(), to.clone()));
         }
         let short = from.chars().count() < 3 && from.chars().next().is_some_and(|c| (c as u32) < 0x800);
