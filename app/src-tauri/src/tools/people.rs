@@ -325,6 +325,37 @@ pub fn add_new_hobbies(text: &str, shipped: &str, offered: &[String]) -> Option<
     Some(out)
 }
 
+/// The region weights every people.ini had before 2.0.1 (us to dk)
+const OLD_REGION_WEIGHTS: &str = "25 12 10 6 7 6 6 5 5 5 4 4 5";
+
+/// A person's own people.ini with 2.0.1's countries in its region weights, when its region line is still the one
+/// every file had before (the person never changed where bots are from): that line becomes this version's
+/// (`shipped`), which keeps the 13 countries' mix and adds the new ones. A region line they changed stays as it
+/// is (the countries after its 13 aren't rolled there). None: nothing to change.
+pub fn add_new_regions(text: &str, shipped: &str) -> Option<String> {
+    let region_line = |l: &str| -> Option<String> {
+        let t = l.trim();
+        let (k, v) = t.split_once('|')?;
+        k.trim().eq_ignore_ascii_case("region").then(|| v.split_whitespace().collect::<Vec<_>>().join(" "))
+    };
+    let new = shipped.lines().find_map(|l| region_line(l).map(|_| l.trim().to_string()))?;
+    let mut on = false;
+    let mut out = Vec::new();
+    let mut changed = false;
+    for line in text.split_inclusive('\n') {
+        let body = line.trim_end_matches(['\r', '\n']);
+        if let Some(name) = heading(body.trim()) {
+            on = name.eq_ignore_ascii_case("weights");
+        } else if on && !changed && region_line(body).as_deref() == Some(OLD_REGION_WEIGHTS) {
+            out.push(format!("{new}{}", &line[body.len()..]));
+            changed = true;
+            continue;
+        }
+        out.push(line.to_string());
+    }
+    changed.then(|| out.concat())
+}
+
 /// Whether an id is one gm_people reads (read_hobby): a letter, then letters, digits or _, 15 at most.
 pub fn hobby_id_ok(id: &str) -> bool {
     !id.is_empty() && id.len() <= HOBBY_ID_LEN && id.starts_with(|c: char| c.is_ascii_alphabetic()) && id.bytes().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == b'_')
@@ -3233,6 +3264,23 @@ mod tests {
     /// Setup and a people.ini the person changed: Loner-Strike's new hobbies join their list once, after
     /// their own lines; one they take out isn't put back; a file without a list gets one (the 16 as the
     /// game had them, then the new ones); nothing else in the file changes, line ends included
+    #[test]
+    fn new_regions_join_an_unchanged_region_line() {
+        let ship = real("people.ini");
+        let new = ship.lines().find(|l| l.starts_with("region|")).unwrap();
+        assert_eq!(new.split('|').nth(1).unwrap().split_whitespace().count(), TRAITS[8].1.len());
+        // a file from before 2.0.1 that never changed the region weights (Windows line ends kept)
+        let mine = "[weights]\r\nwarmth|25 50 25\r\nregion|25 12 10  6 7 6 6 5 5 5 4 4 5\r\nstyle|1 2\r\n[people]\r\nBob|-|region=uk\r\n";
+        let out = add_new_regions(mine, &ship).unwrap();
+        assert_eq!(out, mine.replace("region|25 12 10  6 7 6 6 5 5 5 4 4 5", new));
+        assert_eq!(add_new_regions(&out, &ship), None);
+        // their own mix stays (and still loads: the countries after dk aren't rolled)
+        let own = "[weights]\nregion|100 0 0 0 0 0 0 0 0 0 0 0 0\n";
+        assert_eq!(add_new_regions(own, &ship), None);
+        let model = parse(own).people;
+        assert!(check(&model).iter().all(|p| p.at != "weight:region"), "{:?}", check(&model));
+    }
+
     #[test]
     fn new_hobbies_join_a_changed_file_once() {
         let ship = real("people.ini");

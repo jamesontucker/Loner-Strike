@@ -572,9 +572,14 @@ pub fn configs(rec: &mut Record, ctx: &Ctx, modes: &BTreeSet<String>, addons: &B
                 // (people.ini: Loner-Strike's new hobbies join their list, once)
                 if rel == "people.ini" {
                     let mine: String = current.as_deref().unwrap_or_default().iter().map(|&b| b as char).collect();
-                    if let Some(merged) = crate::tools::people::add_new_hobbies(&mine, &text, &offered_hobbies(rec)) {
+                    let hobbies = crate::tools::people::add_new_hobbies(&mine, &text, &offered_hobbies(rec));
+                    // (2.0.1's countries join a region line they never changed: the line every file had before)
+                    let regions = crate::tools::people::add_new_regions(hobbies.as_deref().unwrap_or(&mine), &text);
+                    if let Some(merged) = regions.as_ref().or(hobbies.as_ref()) {
                         crate::safety::before("Setup", &crate::i18n::Msg::new("setup.history.updated", "Updated by Loner-Strike's setup").en(), &rec.full(&dest)?);
-                        rec.write(&dest, &merged)?;
+                        rec.write(&dest, merged)?;
+                    }
+                    if hobbies.is_some() {
                         ctx.progress.note(&crate::i18n::Msg::new("setup.core.addedNewHobbies", "Added Loner-Strike's new hobbies to your people.ini. The rest of your changes stay as they were.").en());
                     }
                     note_offered_hobbies(rec, &text);
