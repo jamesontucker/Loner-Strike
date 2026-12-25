@@ -432,7 +432,7 @@ public plugin_init()
 	g_pPerBase = register_cvar("gm_botbuild_per_base", "0")
 	// (how often of 100 a base is built layered: a second wall behind every walled opening, not only the door's and the
 	// one the zombies reach first - as people double up a base when there are blocks to spare. Plots keep one layer:
-	// their floor is a player's room for each builder and no more)
+	// their floor is a player's room for each builder and no more. On the Rules page: 35 Sometimes, 0 Never, 100 Always)
 	g_pLayered = register_cvar("gm_botbuild_layered", "35")
 	// (1: only people's bases - a bots' base is made for the mesh, and they'd hold few of them)
 	g_pCrawl = register_cvar("gm_botbuild_crawl", "1")

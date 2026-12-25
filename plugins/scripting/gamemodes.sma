@@ -328,6 +328,8 @@ new const SETTINGS[][SettingData] =
 	{ "gm_botbuild", "Bots build bases", "1 0", "On|Off", CAT_BOT, SC_MODE, "" },
 	{ "gm_botbuild_split", "Bots split at", "4 6 8 99", "4 bots|6 bots|8 bots|Never", CAT_BOT, SC_MODE, "" },
 	{ "gm_botbuild_saved", "Bots use saved bases", "1 0", "On|Off", CAT_BOT, SC_MODE, "" },
+	{ "gm_botbuild_doors", "Bot bases' way in", "mixed hard plain crawl jump", "Mixed|Hard doors|Plain gaps|Crawl doors|Jump doors", CAT_BOT, SC_MODE, "" },
+	{ "gm_botbuild_layered", "Bot bases' second walls", "35 0 100", "Sometimes|Never|Always", CAT_BOT, SC_MODE, "" },
 	{ "bb_unlocks", "Guns & classes unlock", "0 1 2", "Classic|Faster|Everything open", CAT_MATCH, SC_MODE, "" },
 	{ "sj_score",              "Goals to win",        "5 10 15 25",                "5|10|15|25",                            CAT_MATCH, SC_MODE, "" },
 	{ "sj_random",             "Shuffle teams",       "0 1",                       "No Yes",                                CAT_MATCH, SC_MODE, "" },

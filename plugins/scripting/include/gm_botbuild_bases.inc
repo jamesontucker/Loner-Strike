@@ -147,10 +147,11 @@ sb_init()
 	g_pSaved = register_cvar("gm_botbuild_saved", "1")
 	// (the bots' own bases: a door to crouch-jump through, 0: a plain gap)
 	g_pHard = register_cvar("gm_botbuild_harddoor", "1")
-	// (with it on, each base's way in is drawn as people build theirs: how often of these four, in this order - a plain
-	// gap, a hard door (a sill to crouch-jump, a lid over it), a crawl door (a lid at crouch height, no sill) and a jump
-	// door (the sill alone). The same base every round with the same hard door was what people saw of the bots)
-	g_pDoors = register_cvar("gm_botbuild_doors", "20 40 25 15")
+	// (with it on, each base's way in is drawn as people build theirs: mixed (the default), or one kind every round -
+	// hard (a sill to crouch-jump, a lid over it), plain (a gap), crawl (a lid at crouch height, no sill), jump (the sill
+	// alone); or four weights in that order: plain hard crawl jump. The same base every round with the same hard door
+	// was what people saw of the bots. On the Rules page)
+	g_pDoors = register_cvar("gm_botbuild_doors", "mixed")
 	// (how often of 100 a zombie bot makes a way in like that, the least skilled; 4 more a step of skill)
 	g_pZTry = register_cvar("gm_botbuild_zombie_try", "5")
 	register_clcmd("ls_bases", "cmd_bases")
@@ -2963,7 +2964,7 @@ public sb_prethink(id)
 				if (sb_shown(g_Act[s]) && sb_try(id, s, sb_is(g_Act[s]) || g_DoorKind[s] != DK_CRAWL ? get_pcvar_num(g_pZTry) + bot_skill(id) * 4
 					// (a crawl door takes no knack, only nerve: most make it, one at a time and crouched - the builders' shots
 					// are what keeps it. With the hard door's few in 100 none came through in a round)
-					: 55 + bot_skill(id) * 10))
+					: 40 + bot_skill(id) * 8))
 					break
 		}
 		return FMRES_IGNORED
@@ -3532,6 +3533,14 @@ door_draw()
 {
 	new txt[48], w[4], arg[8], at = 0, sum
 	get_pcvar_string(g_pDoors, txt, charsmax(txt))
+	trim(txt)
+	// (mixed: crawl and plain doors' rounds went to the zombies more often than hard doors' - 5 of 17 and 2 of 8 for the
+	// builders on aztec and street, the hard door 12 of 19 - so fewer plain gaps than people make)
+	static const NAMED[][] = { "mixed", "plain", "hard", "crawl", "jump" }
+	static const NAMEDW[][] = { "10 45 30 15", "100 0 0 0", "0 100 0 0", "0 0 100 0", "0 0 0 100" }
+	for (new k = 0; k < sizeof NAMED; k++)
+		if (equali(txt, NAMED[k]))
+			copy(txt, charsmax(txt), NAMEDW[k])
 	for (new k = 0; k < 4; k++)
 	{
 		at = at >= 0 ? argparse(txt, at, arg, charsmax(arg)) : -1
