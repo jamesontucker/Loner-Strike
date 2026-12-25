@@ -59,6 +59,9 @@
 
 #define SBK        8                                   // gm_botbuild's candidate slots from here are saved bases
 #define SB_MAX     16
+#define TW_I        (SB_MAX - 1)                       // the round's tower, as a saved base
+#define TW_B        (SB_MAX - 2)                       // its boost, a second way up
+#define SB_SAVED    (SB_MAX - 2)                       // the saved bases people keep: the two slots above are the tower's
 #define SB_ALL     (SB_MAX + MAX_ACT)                 // (after the saved ones: the hard doors of the bots' own bases, one a slot)
 #define SB_BLK     64
 #define SB_WAY     16
@@ -100,7 +103,7 @@ new g_SbBad, bool:g_SbFull                             // lines left out of the 
 new g_SbDir_[128], g_SbMap[64]
 new g_pSaved, g_pHard, g_pZTry, g_pDoors
 // each base's way in this round (DK_HARD unless drawn: a base made after the build's start keeps the hard door)
-enum { DK_HARD, DK_PLAIN, DK_CRAWL, DK_JUMP }
+enum { DK_HARD, DK_PLAIN, DK_CRAWL, DK_JUMP, DK_TOWER }
 new g_DoorKind[MAX_ACT]
 
 // ---- this round
@@ -325,9 +328,9 @@ sb_load(bool:ours, bool:play = false)
 			if (open)
 				sb_keep()
 			open = false
-			if (g_SbN >= SB_MAX)
+			if (g_SbN >= SB_SAVED)
 			{
-				log_amx("[botbuild] more than %d saved bases: the rest of %s is left out", SB_MAX, path)
+				log_amx("[botbuild] more than %d saved bases: the rest of %s is left out", SB_SAVED, path)
 				if (!ours)
 					g_SbFull = true
 				break
@@ -1031,9 +1034,9 @@ sb_save(id, bool:near)
 		sb_say(id, "BBS_BUILDER")
 		return
 	}
-	if (g_SbN >= SB_MAX)
+	if (g_SbN >= SB_SAVED)
 	{
-		sb_say(id, "BBS_FULL", SB_MAX)
+		sb_say(id, "BBS_FULL", SB_SAVED)
 		return
 	}
 	if (sb_collect(id, near) < MIN_BLK)
@@ -1094,7 +1097,7 @@ sb_saved(bool:closed)
 	// (no way in found, or too twisted a one: kept all the same - the saver shows it)
 	if (!g_SfOpN || g_SvWayN < 2)
 		g_SvWayN = g_SfOpN = 0
-	if (g_SbN >= SB_MAX)
+	if (g_SbN >= SB_SAVED)
 		return
 	dbg("felt out: %s, %d opening(s), %d points, way of %d", closed ? "shut" : "open", g_SfOpN, g_SfN, g_SvWayN)
 	new i = g_SbN
@@ -2961,7 +2964,7 @@ public sb_prethink(id)
 				if (sb_shown(g_Act[s]) && dist2d(at, g_SbP[sb_idx(s)][g_SbPN[sb_idx(s)] / 2]) < 170.0)
 					g_NoHop[id] = now + 0.5
 			for (new s = 0; s < g_ActN; s++)
-				if (sb_shown(g_Act[s]) && sb_try(id, s, sb_is(g_Act[s]) || g_DoorKind[s] != DK_CRAWL ? get_pcvar_num(g_pZTry) + bot_skill(id) * 4
+				if (sb_shown(g_Act[s]) && sb_try(id, s, sb_of(g_Act[s]) == TW_I ? tw_chance(id) : sb_is(g_Act[s]) || g_DoorKind[s] != DK_CRAWL ? get_pcvar_num(g_pZTry) + bot_skill(id) * 4
 					// (a crawl door takes no knack, only nerve: some make it, one at a time and crouched - the builders' shots
 					// are what keeps it. With the hard door's few in 100 none came through in a round; at 40 + 8 a skill step
 					// street's zombie bots came in by it first in 5 crawl-door rounds of 8, the round over in 40-130 s. It
@@ -3065,8 +3068,8 @@ sb_replay_frame(id)
 	if (g_SbPN[i] < 2 || (g_RpMiss[id] >= 0 && t >= g_RpMiss[id]) || t >= g_SbPN[i] - 1)
 	{
 		new bool:in = t >= g_SbPN[i] - 1 && sb_in(i, me)
-		dbg("%d: way in, slot %d: %s at step %.0f of %d, at %.0f %.0f %.0f%s", id, g_RpSlot[id], in ? "in" : g_RpMiss[id] >= 0 ? "missed" : "through, not in", t, g_SbPN[i], me[0], me[1], me[2],
-			get_user_team(id) == USER_ZOMBIE ? " (zombie)" : "")
+		dbg("%d: way in, slot %d: %s at step %.0f of %d, at %.0f %.0f %.0f%s%s", id, g_RpSlot[id], in ? "in" : g_RpMiss[id] >= 0 ? "missed" : "through, not in", t, g_SbPN[i], me[0], me[1], me[2],
+			get_user_team(id) == USER_ZOMBIE ? " (zombie)" : "", i == TW_B ? " (boosted)" : i == TW_I ? " (tower stair)" : "")
 		if (get_user_team(id) == USER_HUMAN)
 			g_RpFails[id]++
 		if (in && get_user_team(id) == USER_HUMAN)
@@ -3528,27 +3531,31 @@ help_found(bool:closed)
 // (a crawl door: the lid's underside over the floor - a crouching player is 36, people leave a few more)
 #define CRAWL_LID 46.0
 new bool:g_HdTried[MAX_ACT], bool:g_HdLid[MAX_ACT], Float:g_HdTop[MAX_ACT], Float:g_HdCeil[MAX_ACT], Float:g_HdFloor[MAX_ACT]
-new const DK_NAME[][] = { "a hard door", "a plain door", "a crawl door", "a jump door" }
+new const DK_NAME[][] = { "a hard door", "a plain door", "a crawl door", "a jump door", "a tower" }
 
 // The way in a base gets this round: drawn by gm_botbuild_doors' weights (plain, hard, crawl, jump)
-door_draw()
+door_draw(bool:tower = false)
 {
-	new txt[48], w[4], arg[8], at = 0, sum
+	new txt[48], w[5], arg[8], at = 0, sum
 	get_pcvar_string(g_pDoors, txt, charsmax(txt))
 	trim(txt)
 	// (mixed: crawl and plain doors' rounds went to the zombies more often than hard doors' - 5 of 17 and 2 of 8 for the
 	// builders on aztec and street, the hard door 12 of 19 - so fewer plain gaps than people make)
-	static const NAMED[][] = { "mixed", "plain", "hard", "crawl", "jump" }
-	static const NAMEDW[][] = { "10 45 30 15", "100 0 0 0", "0 100 0 0", "0 0 100 0", "0 0 0 100" }
+	// (the fifth: a tower instead of walls - drawn as the base is picked, tw_plan; a base that can't have one draws again
+	// among the doors)
+	static const NAMED[][] = { "mixed", "plain", "hard", "crawl", "jump", "tower" }
+	static const NAMEDW[][] = { "10 40 25 15 10", "100 0 0 0 0", "0 100 0 0 0", "0 0 100 0 0", "0 0 0 100 0", "0 0 0 0 100" }
 	new bool:mixed = equali(txt, "mixed") != 0
 	for (new k = 0; k < sizeof NAMED; k++)
 		if (equali(txt, NAMED[k]))
 			copy(txt, charsmax(txt), NAMEDW[k])
-	for (new k = 0; k < 4; k++)
+	for (new k = 0; k < 5; k++)
 	{
 		at = at >= 0 ? argparse(txt, at, arg, charsmax(arg)) : -1
 		w[k] = at >= 0 ? max(0, str_to_num(arg)) : 0
 	}
+	if (!tower)
+		w[4] = 0
 	// (mixed goes with the map's balance, with the balance on: where the builders win most rounds more plain gaps and fewer
 	// hard doors, where the zombies do the other way and fewer crawl doors - the bases that fell most often: builders won
 	// 2 of 11 crawl-door rounds on aztec, 0 of 8 on street, and inferno's builders 17 rounds in 24 with the damage at its
@@ -3563,16 +3570,17 @@ door_draw()
 			f = floatmin(f, -floatclamp(dmg - 4.5, 0.0, 1.0))
 		w[0] = floatround(w[0] * floatmax(0.0, 1.0 + 2.0 * f))
 		w[1] = floatround(w[1] * (1.0 - 0.5 * f))
+		w[4] = floatround(w[4] * (1.0 - 0.5 * f))
 		if (f < 0.0)
 			w[2] = floatround(w[2] * floatmax(0.25, 1.0 + f))
 	}
-	for (new k = 0; k < 4; k++)
+	for (new k = 0; k < 5; k++)
 		sum += w[k]
 	if (sum <= 0)
 		return DK_HARD
 	new r = random(sum)
-	static const KIND[] = { DK_PLAIN, DK_HARD, DK_CRAWL, DK_JUMP }
-	for (new k = 0; k < 4; k++)
+	static const KIND[] = { DK_PLAIN, DK_HARD, DK_CRAWL, DK_JUMP, DK_TOWER }
+	for (new k = 0; k < 5; k++)
 	{
 		if (r < w[k])
 			return KIND[k]
@@ -3736,6 +3744,8 @@ hd_reserve()
 		if (sb_is(g_Act[g_S]) || g_Act[g_S] == HELPK || g_DoorOp[g_S] < 0)
 			continue
 		g_DoorKind[g_S] = door_draw()
+		if (g_DoorKind[g_S] == DK_TOWER)
+			g_DoorKind[g_S] = DK_HARD
 		log_amx("[botbuild] base %d this round: %s", g_Act[g_S], DK_NAME[g_DoorKind[g_S]])
 		if (g_DoorKind[g_S] == DK_PLAIN)
 			continue
@@ -4137,7 +4147,8 @@ sb_check()
 		if (!g_SbChecked[s] && g_SfKind == SF_IDLE && g_SbRoom[i] && (!left || g_BuildEnd - now < 30.0))
 		{
 			g_SbChecked[s] = true
-			sb_feel(s, SF_CHECK)
+			if (i != TW_I)
+				sb_feel(s, SF_CHECK)
 		}
 	}
 }
@@ -4276,6 +4287,8 @@ sb_next_final()
 		if (!g_SbFinal[s])
 			continue
 		g_SbFinal[s] = false
+		if (sb_of(g_Act[s]) == TW_I)
+			continue
 		if (sb_is(g_Act[s]) ? sb_feel(s, SF_FINAL) : own_feel(s, SF_FINAL))
 			return
 	}
@@ -4464,7 +4477,7 @@ public cmd_bases_test()
 		server_print("[botbuild] gm_bases_test show: ^"%s^" %d steps, written %d", g_SbName[i], n, sb_write())
 		return PLUGIN_HANDLED
 	}
-	if (!g_ActN || g_SfKind != SF_IDLE || g_SbN >= SB_MAX || g_SbFull)
+	if (!g_ActN || g_SfKind != SF_IDLE || g_SbN >= SB_SAVED || g_SbFull)
 	{
 		server_print("[botbuild] gm_bases_test: not now")
 		return PLUGIN_HANDLED

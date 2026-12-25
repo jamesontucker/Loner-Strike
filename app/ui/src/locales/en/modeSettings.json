@@ -1401,7 +1401,8 @@
       "1": "Hard doors",
       "2": "Plain gaps",
       "3": "Crawl doors",
-      "4": "Jump doors"
+      "4": "Jump doors",
+      "5": "Towers"
     }
   },
   "gm_botbuild_layered": {

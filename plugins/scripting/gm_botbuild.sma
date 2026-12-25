@@ -415,6 +415,7 @@ new Float:g_PushTo[33][3], Float:g_PushUntil[33]        // straight in through a
 new g_RsWhy[4]                                         // (room_spot's tries left out: no room, not straight, not in, its route out)
 
 #include <gm_botbuild_bases>
+#include <gm_botbuild_tower>
 #include <gm_botbuild_safe>
 
 public plugin_init()
@@ -3140,6 +3141,29 @@ start_build()
 	new tPick = tickcount()
 	// (a saved base for this map comes before the Base spots and the bots' own places)
 	sb_take(nb, order, usable, want)
+	// (or a tower: one base, its builders' own, when the draw says so and there's room for one)
+	tw_reset()
+	// (its first base: a big team's others are built with walls as before - castle's and inferno's 8 builders split in two)
+	if (g_ActN >= 1 && !sb_is(g_Act[0]) && get_pcvar_num(g_pHard) && door_draw(true) == DK_TOWER)
+	{
+		// (the base drawn, else the next of the good ones a tower fits at)
+		new k = g_Act[0], each = max(1, (nb + g_ActN - 1) / g_ActN)
+		new bool:fits = tw_plan(k, each)
+		for (new i = 0; i < usable && !fits; i++)
+			if (!act_has(order[i]))
+			{
+				k = order[i]
+				fits = tw_plan(k, each)
+			}
+		if (fits)
+		{
+			g_SbBase[0] = TW_I
+			g_Act[0] = SBK
+			g_TwSlot = 0
+			// (the base's place: the tower's middle on the floor, for the bots' own code that goes by it)
+			vec_copy(g_SbIn[TW_I], g_Center[SBK])
+		}
+	}
 	blocks_off()
 	for (g_S = 0; g_S < g_ActN; g_S++)
 	{
@@ -3721,10 +3745,12 @@ public bb_start_release()
 			zombie_spawned(id)
 		else
 		{
-			// (waited in its base, held still: the brain has it now)
-			if (botnav_status(id) == BN_HOLD)
+			// (waited in its base, held still: the brain has it now - but on a tower it's held on: tw_hold)
+			if (botnav_status(id) == BN_HOLD && !(g_TwSlot >= 0 && g_BotBase[id] == g_TwSlot))
 				botnav_stop(id)
-			task_defend(id)
+			// (one on a tower is held where it stands on top: no goal to walk to)
+			if (!(g_TwSlot >= 0 && g_BotBase[id] == g_TwSlot && tw_on(id)))
+				task_defend(id)
 		}
 		// (the shop opens with the fight: what each would get, a moment apart)
 		remove_task(id + TASK_SHOP)
@@ -6195,6 +6221,8 @@ public fw_cmdstart(id, uc, seed)
 {
 	if (id < 1 || id > 32 || !is_user_bot(id) || !is_user_alive(id))
 		return FMRES_IGNORED
+	if (tw_cmd(id, uc))
+		return FMRES_IGNORED
 	new buttons = get_uc(uc, UC_Buttons)
 	if (g_Building && (buttons & IN_USE) && get_user_team(id) == USER_HUMAN)
 	{
@@ -8217,6 +8245,17 @@ public task_crawl()
 {
 	new t0 = tickcount()
 	crawl_think()
+	// (a tower's builders held on top every tick: half a second was a run off the edge at the release)
+	if (g_TwSlot >= 0 && g_TwSlot < g_ActN && (bb_game() || bb_prep()))
+		tw_hold()
+	// (a tower's zombies, twice a second)
+	static Float:twNext
+	new Float:twNow = get_gametime()
+	if (twNow >= twNext)
+	{
+		twNext = twNow + 0.5
+		tw_tick(twNow)
+	}
 	new ms = ms_since(t0)
 	g_CrawlMs += ms
 	g_CrawlMax = max(g_CrawlMax, ms)
