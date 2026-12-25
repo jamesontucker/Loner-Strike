@@ -213,6 +213,7 @@ new Float:g_LadNearAt[33], Float:g_LadZ[33], Float:g_LadZAt[33]   // (when the b
 // a new route or a stop mid-climb let go of the ladder, and the bot fell. 1 route, 2 stop, 3 hold, 4 hold crouched)
 new g_NextCmd[33], Float:g_NextGoal[33][3], g_NextFlags[33]
 new bool:g_Mounting[33]                           // (stepping off a roof's edge onto the ladder below it)
+new Float:g_LadHopUntil[33]                       // (hopping the lip of a ladder whose top stands above the floor)
 new g_StrayLad[33]                                // (on a ladder its route doesn't take: which)
 new g_LadFail[MAX_LADLINKS]                                  // bots that didn't make it up/down it, this map
 new Float:g_WpAt[33]                                         // when the bot set off for its waypoint
@@ -517,6 +518,20 @@ load_mesh()
 // Height of an area's floor at (x, y) (CNavArea::GetZ)
 // How far down from a to b where they meet (each floor at the point nearest the other's middle): a roof's
 // edge to the street is the roof's height, whatever the middles of two big areas say
+// The game's fall damage for a drop (PLAYER_MAX_SAFE_FALL_SPEED 580, 100 hp over the next 444 units a second), with
+// 30 units to spare: what a drop costs a bot with the health it has
+Float:fall_damage(Float:drop)
+{
+	if (drop <= 180.0)
+		return 0.0
+	new Float:v = floatsqroot(1600.0 * (drop + 30.0))
+	return v <= 580.0 ? 0.0 : (v - 580.0) * 0.225
+}
+
+// (the health of the bot this search is for: careful routes skip a drop that would kill it - a hurt hider took a 290
+// drop on the run, a slashed seeker a 340 one, and died; 100 when it's no bot's)
+new Float:g_RouteHp = 100.0
+
 Float:drop_between(a, b)
 {
 	return area_z(a, g_ACx[b], g_ACy[b]) - area_z(b, g_ACx[a], g_ACy[a])
@@ -975,7 +990,7 @@ astar(s, g, &bool:reached)
 				continue
 			// (a drop that would hurt badly or kill: a roof edge down to the street. On hns_floppytown bots
 			// took them - over a seeker a round fell to its death, and hiders as often)
-			if (g_SafeDrops && drop_between(a, b) > DEADLY_DROP)
+			if (g_SafeDrops && (drop_between(a, b) > DEADLY_DROP || fall_damage(drop_between(a, b)) >= g_RouteHp - 5.0))
 				continue
 			new Float:cost = g_Cost[a] + edge_cost(a, b)
 			if (g_ConnFail[c] >= BROKEN_FAILS)
@@ -1269,11 +1284,13 @@ compute_path(id)
 	new bool:reached
 	g_UseLad = (g_Flags[id] & BN_LADDERS) != 0 && g_LadN > 0
 	g_SafeDrops = (g_Flags[id] & (BN_LADDERS | BN_SAFE)) != 0
+	g_RouteHp = float(get_user_health(id))
 	g_Hurry = (g_Flags[id] & BN_HURRY) != 0
 	g_DownOnly = (g_Flags[id] & BN_LADDOWN) != 0
 	new last = astar(s, g, reached)
 	g_UseLad = false
 	g_SafeDrops = false
+	g_RouteHp = 100.0
 	g_Hurry = false
 	g_DownOnly = false
 	if (!reached && last == s && s != g)
@@ -1524,6 +1541,15 @@ bool:mount_down(id, lad, const Float:o[3], Float:vel[3])
 	new Float:sv = floatclamp(-side * 8.0, -90.0, 90.0)  // (back to its middle along the wall)
 	if (!(pev(id, pev_flags) & FL_ONGROUND))
 	{
+		if (get_gametime() < g_LadHopUntil[id])
+		{
+			// (on its hop over the lip: on toward the ladder till it's caught)
+			vel[0] = nx * 70.0 - ny * sv
+			vel[1] = ny * 70.0 + nx * sv
+			set_pev(id, pev_velocity, vel)
+			g_ProgressAt[id] = get_gametime()
+			return true
+		}
 		if (along < -40.0 || along > 48.0 || floatabs(side) > 40.0)
 			return false
 		// off the edge: back to the wall, over the ladder
@@ -1544,6 +1570,21 @@ bool:mount_down(id, lad, const Float:o[3], Float:vel[3])
 		return false
 	}
 	new Float:ov
+	// (a ladder whose top stands up past the floor behind it - more than a step: a lip to hop, not an edge to step off.
+	// Walked at, the bot stood behind it for good: hns_2k12's south-east ladder, seekers there 50 s at a time, and their
+	// brain's own hop was its ledge guard's to stop. A small hop toward it, square behind its middle: the ladder catches it)
+	new Float:now = get_gametime()
+	if (g_LadTop[lad] - feet > 20.0 && floatabs(side) <= 10.0 && along >= -40.0 && now >= g_NextJump[id])
+	{
+		vel[0] = nx * 70.0 - ny * sv
+		vel[1] = ny * 70.0 + nx * sv
+		vel[2] = 240.0
+		g_NextJump[id] = now + 1.2
+		g_LadHopUntil[id] = now + 0.7
+		set_pev(id, pev_velocity, vel)
+		g_ProgressAt[id] = now
+		return true
+	}
 	if (floatabs(side) <= 4.0 && along >= -26.0)
 		ov = 40.0                                        // lined up: slowly out over the edge
 	else
@@ -1821,7 +1862,7 @@ public fw_postthink(id)
 	new nb = g_Path[id][g_W[id] < g_PathLen[id] ? g_W[id] : g_PathLen[id] - 1]
 	new Float:planned = (org[2] - 36.0) - g_ACz[nb]
 	if ((g_Flags[id] & (BN_LADDERS | BN_SAFE)) && (pev(id, pev_flags) & FL_ONGROUND) && !(g_WpJump[id] && g_Deadly[nb])
-		&& !(g_WpLad[id] < 0 && planned > 120.0 && planned < DEADLY_DROP + 40.0)
+		&& !(g_WpLad[id] < 0 && planned > 120.0 && planned < DEADLY_DROP && fall_damage(planned) < float(get_user_health(id)) - 5.0)
 		&& ledge_ahead(id, org, wx, wy))
 	{
 		guarded = true
@@ -1963,9 +2004,21 @@ public fw_cmdstart(id, uc, seed)
 				if (!onLad)
 					fwd = 0.0
 			}
+			// (on it: kept to its middle - one that got on 25 off it hung at the top of hns_2k12's south-east ladder, its
+			// head under the floor's edge beside the opening, up and down it for half a minute)
+			new Float:sidem = 0.0
+			if (onLad)
+			{
+				new Float:px = -g_LadNY[lad], Float:py = g_LadNX[lad]
+				new Float:off = (o[0] - g_LadX[lad]) * px + (o[1] - g_LadY[lad]) * py
+				new Float:lx = -off * px * 6.0, Float:ly = -off * py * 6.0
+				sidem = floatclamp(lx * floatsin(ang[1], degrees) - ly * floatcos(ang[1], degrees), -150.0, 150.0)
+				if (floatabs(off) < 4.0)
+					sidem = 0.0
+			}
 			set_uc(uc, UC_ViewAngles, ang)
 			set_uc(uc, UC_ForwardMove, fwd)
-			set_uc(uc, UC_SideMove, 0.0)
+			set_uc(uc, UC_SideMove, sidem)
 			set_uc(uc, UC_Buttons, (get_uc(uc, UC_Buttons) | IN_FORWARD) & ~(IN_JUMP | IN_BACK | IN_MOVELEFT | IN_MOVERIGHT | IN_DUCK))
 			set_pev(id, pev_v_angle, ang)
 			set_pev(id, pev_angles, ang)
@@ -2117,16 +2170,6 @@ public task_tick()
 			// (not on a ladder of its route, nor stepping onto one: its brain took the bot mid-climb and it fell -
 			// the climb is finished first)
 			new foe = now >= g_NoRelUntil[id] ? enemy_in_sight(id, g_FightRadius[id]) : 0
-			// (careful routes: not for one on another level - up on a roof, down in the yard below a ladder's top. Its
-			// brain went for the drop or stood at the edge; the route, ladders and all, gets there. Right by it: yes)
-			if (foe && (g_Flags[id] & BN_CAREFUL) && !g_Released[id])
-			{
-				new Float:me0[3], Float:them0[3]
-				pev(id, pev_origin, me0)
-				pev(foe, pev_origin, them0)
-				if (floatabs(them0[2] - me0[2]) > 96.0 && get_distance_f(me0, them0) > 150.0)
-					foe = 0
-			}
 			if (foe && !(g_WpLad[id] >= 0 && (pev(id, pev_movetype) == MOVETYPE_FLY || g_LadNearAt[id] > 0.0)))
 			{
 				new Float:me[3], Float:them[3]
