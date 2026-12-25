@@ -1,0 +1,8 @@
+BÚJÓCSKA (Hide and Seek)
+
+ A T-k elbújnak, aztán a CT-k késsel megkeresik őket. A bújók
+ flasht kapnak; a keresők nem látnak, amíg tart a bújási idő.
+
+ /hnshelp   a mód saját súgója
+
+/help general  a menü és a szavazás   /help addons  kiegészítők

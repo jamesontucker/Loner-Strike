@@ -1,0 +1,8 @@
+BATTLE ROYALE
+
+ Siklj le az égből, sétálj rá a lootra, és felveszed. Ne hagyd, hogy
+ elkapjon a zóna. A gyógyító tárgyak az 5-ös slotban vannak.
+
+ /br   a mód saját súgója
+
+/help general  a menü és a szavazás   /help addons  kiegészítők

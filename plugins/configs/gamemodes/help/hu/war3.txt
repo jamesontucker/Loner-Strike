@@ -1,0 +1,10 @@
+WARCRAFT 3
+
+ Válassz fajt, gyűjts XP-t, fejleszd a képességeidet, vegyél
+ tárgyakat, és szerezd meg az ultidat. Az XP-d megmarad.
+
+ /war3menu     a Warcraft 3 menüje
+ /changerace   másik faj választása
+ /shopmenu     tárgyak vásárlása
+
+/help general  a menü és a szavazás   /help addons  kiegészítők

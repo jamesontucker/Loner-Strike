@@ -1,0 +1,10 @@
+MECCS (5v5)
+
+ Bemelegítés, majd mindenki beírja: /ready. Késes kör dönt az oldalakról.
+
+ /ready /notready   a meccs akkor indul, ha mindenki kész
+ /score /match      az állás és a meccs állapota
+ /stay /switch      a késes kör győztesei oldalt választanak
+ /pause /unpause    csapatkapitányok és adminok, a következő freezetime-ban
+
+/help general  a menü és a szavazás

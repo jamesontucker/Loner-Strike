@@ -1,0 +1,7 @@
+DEATHMATCH
+
+ Halál után azonnal respawnolsz egy véletlen helyen.
+
+ /guns   válaszd ki újra a fegyvereidet
+
+/help general  a menü és a szavazás   /help addons  kiegészítők

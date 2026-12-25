@@ -1,0 +1,10 @@
+ZOMBIE PLAGUE
+
+ Egy játékos zombivá válik, és fertőzni kezdi a többieket. Az emberek
+ nyernek, ha kibírják a kör végéig; a zombik, ha mindenkit elkapnak.
+ Különleges körök: Nemesis, Survivor és még sok más.
+
+ zpmenu  a Zombie Plague menüje (fegyverek, extra tárgyak, kasztok)
+ Az ammo packokkal extra tárgyakat veszel; játék közben gyűjtöd őket.
+
+/help general  a menü és a szavazás   /help addons  kiegészítők

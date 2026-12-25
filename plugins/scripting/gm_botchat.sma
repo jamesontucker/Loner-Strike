@@ -7126,14 +7126,14 @@ new const PERSONA_CITY[][] = {
 		"tokyo,osaka,yokohama,nagoya,sapporo,fukuoka,kobe,kyoto",
 		"seoul,busan,incheon,daegu,daejeon,gwangju,suwon",
 		"bratislava,kosice,presov,zilina,nitra,banska bystrica,trnava",
-		"baku,ganja,sumqayit,mingachevir,lankaran",
+		"baku,gence,sumqayit,mingecevir,lenkeran",
 		"hanoi,saigon,hcm,da nang,hai phong,can tho,hue",
 		"jakarta,surabaya,bandung,medan,semarang,jogja,makassar,bali",
 		"ulaanbaatar,ub,erdenet,darkhan",
-		"athens,thessaloniki,patra,heraklion,larisa,volos",
+		"athina,thessaloniki,patra,irakleio,larisa,volos",
 		"tallinn,tartu,narva,parnu",
 		"minsk,gomel,brest,grodno,vitebsk,mogilev",
-		"manila,cebu,davao,quezon city,makati,pasig,baguio",
+		"manila,cebu,davao,qc,quezon city,makati,pasig,baguio",
 		"kl,kuala lumpur,penang,johor bahru,ipoh,kuching,kota kinabalu,shah alam" }
 // The age a bot says it is, from gm_people's age trait ("" without gm_people) and its name's number: kid 13-15,
 // teen 15-19, adult 19-34, old 35-48, and about one old bot in ten (ELDER_PCT) a grandpa or grandma gamer of 72-88.
