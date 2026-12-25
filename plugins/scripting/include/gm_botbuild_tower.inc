@@ -725,3 +725,36 @@ bool:tw_on(id)
 	pev(id, pev_origin, p)
 	return g_TwSlot >= 0 && sb_in(TW_I, p)
 }
+
+// last_resort's part for a tower: onto a spot on top nobody has, clear (false: none)
+bool:tw_put_on(id)
+{
+	new Float:p[3]
+	g_TwCellOf[id] = -1
+	for (new c = 0; c < g_TwCellN; c++)
+	{
+		new bool:had
+		for (new o = 1; o <= MaxClients && !had; o++)
+		{
+			if (o == id || !is_user_alive(o))
+				continue
+			pev(o, pev_origin, p)
+			had = g_TwCellOf[o] == c || dist2d(p, g_TwCell[c]) < 34.0
+		}
+		if (had)
+			continue
+		vec_copy(g_TwCell[c], p)
+		p[2] = g_TwTop + 37.0
+		engfunc(EngFunc_TraceHull, p, p, DONT_IGNORE_MONSTERS, HULL_HUMAN, id, 0)
+		if (get_tr2(0, TR_StartSolid) || get_tr2(0, TR_AllSolid))
+			continue
+		set_pev(id, pev_origin, p)
+		set_pev(id, pev_velocity, Float:{ 0.0, 0.0, 0.0 })
+		g_TwCellOf[id] = c
+		g_PutIn[id] = true
+		g_LastResort++
+		log_amx("[botbuild] last resort: builder %d put on the tower at its spot %d", id, c)
+		return true
+	}
+	return false
+}

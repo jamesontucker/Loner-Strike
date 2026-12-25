@@ -7045,6 +7045,10 @@ last_resort(id)
 	// (40 tries clear of everyone; then 20 more where only builder bots stand - they're not solid to each other in the
 	// prep, and the fight's start sets them apart)
 	// (every other try beside a teammate already in: a base whose floor is all narrow areas found no room otherwise)
+	// (a tower: its own spot on top, nobody's - put in "beside a teammate", it stood in one and the brain set it aside,
+	// off the edge)
+	if (g_TwSlot == g_S && tw_put_on(id))
+		return
 	new mates[32], nm
 	for (new o = 1; o <= MaxClients; o++)
 		if (o != id && human_bot(o) && g_BotBase[o] == g_S && inside(o))
