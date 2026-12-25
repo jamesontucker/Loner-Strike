@@ -173,6 +173,7 @@
 // (a plot's walls along x run this much past each corner where they meet one of its walls along y. Each wall
 // stands outside its own line, so the square where two meet outside the corner was neither's: zombies crouched
 // in through it - aztec's plots, 0.65 builders a round knifed there before any breach, then the breaches)
+#define PLOT_OFF   30.0                               // (in the fight a builder in a plot holds this far off its walls)
 #define PLOT_CORNER 40.0                               // (what blocks are left beside it there are under a player wide)
 #define PLOT_TOP   g_WallTop                           // (its walls: higher than anyone jumps)
 #define WALL_TOP   g_WallTop                           // (a wall: higher than anyone gets over, a crouched jump is 63; more is
@@ -6868,6 +6869,18 @@ public task_defend(id)
 	// knifed builders whose firing spot was a step inside the door)
 	if (g_DoorOp[g_S] >= 0 && hd_built(g_S))
 		hd_clear(k, spot)
+	// (a plot in the fight: off its walls, and held there closely - the brain's 64 either way reached the walls of a
+	// 112 plot, and builders at them were knifed through the cracks between aztec's chamfered crates before any zombie
+	// got in: 2 a round, and their blocks went with them)
+	if (g_Plot[k] && bb_game() && !breach)
+	{
+		for (new i = 0; i < 2; i++)
+		{
+			new Float:lo = g_PlotLo[k][i] + PLOT_OFF, Float:hi = g_PlotHi[k][i] - PLOT_OFF
+			spot[i] = lo < hi ? floatclamp(spot[i], lo, hi) : (g_PlotLo[k][i] + g_PlotHi[k][i]) * 0.5
+		}
+		radius = floatmin(radius, 24.0)
+	}
 	vec_copy(spot, g_Post[id])
 	// (into a plot by its door: walked there first, the brain takes over inside)
 	if (walk_in_time(id) && !inside(id))
@@ -6968,10 +6981,16 @@ bool:walk_in_time(id)
 {
 	if (bb_prep())
 		return true
-	if (!bb_game() || get_gametime() - g_ReleaseAt > 20.0)
+	if (!bb_game())
 		return false
 	new Float:me[3]
 	pev(id, pev_origin, me)
+	// (in the fight, out at its own base's door with a way in someone showed - a crawl door, a hard door - by that way,
+	// whoever's about: the brain walked it in standing, it stuck in the doorway and was knifed from outside)
+	if (g_S >= 0 && g_S < g_ActN && sb_shown(g_Act[g_S]) && get_distance_f(me, g_SbP[sb_idx(g_S)][0]) < 160.0)
+		return true
+	if (get_gametime() - g_ReleaseAt > 20.0)
+		return false
 	return !zombie_near(id, me, 350.0, false)
 }
 

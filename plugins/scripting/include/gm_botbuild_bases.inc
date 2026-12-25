@@ -2962,10 +2962,11 @@ public sb_prethink(id)
 					g_NoHop[id] = now + 0.5
 			for (new s = 0; s < g_ActN; s++)
 				if (sb_shown(g_Act[s]) && sb_try(id, s, sb_is(g_Act[s]) || g_DoorKind[s] != DK_CRAWL ? get_pcvar_num(g_pZTry) + bot_skill(id) * 4
-					// (a crawl door takes no knack, only nerve: many make it, one at a time and crouched - the builders' shots
-					// are what keeps it. With the hard door's few in 100 none came through in a round. It moves with the
-					// balance's hard-door tries: inferno's builders won every round with the damage at its floor)
-					: min(95, 35 + get_pcvar_num(g_pZTry) + bot_skill(id) * 8)))
+					// (a crawl door takes no knack, only nerve: some make it, one at a time and crouched - the builders' shots
+					// are what keeps it. With the hard door's few in 100 none came through in a round; at 40 + 8 a skill step
+					// street's zombie bots came in by it first in 5 crawl-door rounds of 8, the round over in 40-130 s. It
+					// moves with the balance's hard-door tries: inferno's builders won every round with the damage at its floor)
+					: min(95, 20 + get_pcvar_num(g_pZTry) + bot_skill(id) * 6)))
 					break
 		}
 		return FMRES_IGNORED
@@ -3642,8 +3643,14 @@ hd_plan(s)
 			return
 		}
 		g_HdTop[s] = out[2]
+		// (and a second lid further out: a tunnel two blocks deep. With one, a zombie crouched at its mouth was a
+		// knife's reach from the builders inside - on aztec and street they were knifed before any zombie got in)
 		if (hd_choose(s, 0))
+		{
 			g_SbBN[i] = 1
+			if (hd_choose(s, 1))
+				g_SbBN[i] = 2
+		}
 		return
 	}
 	new Float:top = floatmin(out[2] + SILL, ceil - 38.5), Float:room = ceil - top
@@ -3697,7 +3704,7 @@ bool:hd_choose(s, t)
 	new was = g_S, Float:at[3], Float:face = t ? g_SbSz[i][0][ac] : g_BSize[use][ac]
 	g_S = s
 	// (the sill stands out from the line, the lid a little further still)
-	op_point(o, door_mid(), t ? -(face + 12.0) + g_BSize[use][ac] * 0.5 : -face * 0.5, at)
+	op_point(o, door_mid(), crawl && t ? -(face + g_BSize[use][ac] * 0.5) : t ? -(face + 12.0) + g_BSize[use][ac] * 0.5 : -face * 0.5, at)
 	g_S = was
 	at[2] = t ? g_HdTop[s] + SLOT + g_BSize[use][2] * 0.5 : g_HdTop[s] - g_BSize[use][2] * 0.5
 	if (crawl)
@@ -3825,8 +3832,19 @@ hd_off_sill(id, Float:now, bool:builder = false)
 	for (new s = 0; s < g_ActN; s++)
 	{
 		new i = SB_MAX + s
-		if (sb_is(g_Act[s]) || g_Act[s] == HELPK || !g_SbBN[i] || sb_idx(s) != i || !g_SbPN[i] || g_DoorKind[s] == DK_CRAWL)
+		if (sb_is(g_Act[s]) || g_Act[s] == HELPK || !g_SbBN[i] || sb_idx(s) != i || !g_SbPN[i])
 			continue
+		// (a crawl door: a builder under its lid - in the doorway, out past the wall's line - back in. One standing
+		// there can't get under the lid and is knifed from outside; it dies, its blocks go with it, and the zombies
+		// walked in through the holes: aztec, 9 of 11 builders killed before any zombie got in stood there)
+		if (g_DoorKind[s] == DK_CRAWL)
+		{
+			if (!builder || !sb_placed(s, 0) || floatabs(me[0] - g_SbAt[i][0][0]) > g_SbSz[i][0][0] * 0.5 + 20.0
+				|| floatabs(me[1] - g_SbAt[i][0][1]) > g_SbSz[i][0][1] * 0.5 + 20.0 || me[2] > g_SbAt[i][0][2] + 20.0)
+				continue
+			hd_push(id, i, now, true, s)
+			return
+		}
 		new Float:top = g_SbAt[i][0][2] + g_SbSz[i][0][2] * 0.5
 		if (floatabs(me[0] - g_SbAt[i][0][0]) > g_SbSz[i][0][0] * 0.5 + 16.0 || floatabs(me[1] - g_SbAt[i][0][1]) > g_SbSz[i][0][1] * 0.5 + 16.0
 			|| me[2] < top + 8.0 || me[2] > top + 80.0 || !sb_placed(s, 0))
@@ -3842,32 +3860,40 @@ hd_off_sill(id, Float:now, bool:builder = false)
 			if (sill < 0 || get_tr2(0, TR_pHit) != g_BEnt[sill])
 				continue
 		}
-		new Float:v[3], Float:l
-		for (new j = 0; j < 2; j++)
-		{
-			v[j] = g_SbWay[i][0][j] - g_SbIn[i][j]
-			l += v[j] * v[j]
-		}
-		l = floatsqroot(l)
-		if (l < 1.0)
-			continue
-		new Float:o[2] = { 0.0, 0.0 }
-		for (new j = 0; j < 2; j++)
-			o[j] = v[j] / l * (builder ? -250.0 : 250.0)
-		pev(id, pev_velocity, v)
-		v[0] = o[0]
-		v[1] = o[1]
-		v[2] = floatmin(v[2], 0.0)
-		set_pev(id, pev_velocity, v)
-		g_NoHop[id] = now + 1.0
-		static Float:said[33]
-		if (now > said[id])
-		{
-			said[id] = now + 2.0
-			dbg("%s %d off the sill of base %d's hard door%s", builder ? "builder" : "zombie", id, g_Act[s], builder ? ", back in" : " (no try got it there)")
-		}
-		return
+		if (hd_push(id, i, now, builder, s))
+			return
 	}
+}
+
+// Off a door's sill or out of its doorway: in for a builder, out for a zombie (false: no way to tell which way)
+bool:hd_push(id, i, Float:now, bool:builder, s)
+{
+	new Float:v[3], Float:l
+	for (new j = 0; j < 2; j++)
+	{
+		v[j] = g_SbWay[i][0][j] - g_SbIn[i][j]
+		l += v[j] * v[j]
+	}
+	l = floatsqroot(l)
+	if (l < 1.0)
+		return false
+	new Float:o[2] = { 0.0, 0.0 }
+	for (new j = 0; j < 2; j++)
+		o[j] = v[j] / l * (builder ? -250.0 : 250.0)
+	pev(id, pev_velocity, v)
+	v[0] = o[0]
+	v[1] = o[1]
+	v[2] = floatmin(v[2], 0.0)
+	set_pev(id, pev_velocity, v)
+	g_NoHop[id] = now + 1.0
+	static Float:said[33]
+	if (now > said[id])
+	{
+		said[id] = now + 2.0
+		dbg("%s %d off the %s of base %d's %s%s", builder ? "builder" : "zombie", id, g_DoorKind[s] == DK_CRAWL ? "doorway" : "sill", g_Act[s], DK_NAME[g_DoorKind[s]][2],
+			builder ? ", back in" : " (no try got it there)")
+	}
+	return true
 }
 
 hd_home(s, t)
@@ -3894,8 +3920,18 @@ hd_finish()
 	{
 		if (sill && hd_way(s))
 		{
-			log_amx("[botbuild] base %d has a crawl door", g_Act[s])
+			log_amx("[botbuild] base %d has a crawl door%s", g_Act[s], g_HdLid[s] ? ", two blocks deep" : "")
 			return
+		}
+		if (sill && g_HdLid[s])
+		{
+			hd_home(s, 1)
+			g_HdLid[s] = false
+			if (hd_way(s))
+			{
+				log_amx("[botbuild] base %d has a crawl door (the second lid didn't fit)", g_Act[s])
+				return
+			}
 		}
 		hd_home(s, 0)
 		g_SbPN[i] = 0
@@ -3944,7 +3980,7 @@ hd_add(s, Float:across, Float:z, f)
 bool:hd_way_crawl(s)
 {
 	new i = SB_MAX + s, al = 1 - (g_OpAxis[g_Act[s]][g_DoorOp[s]] == 0 ? 0 : 1)
-	new Float:out[3], Float:in[3], Float:f, Float:face = g_SbSz[i][0][al]
+	new Float:out[3], Float:in[3], Float:f, Float:face = g_SbSz[i][0][al] + (g_HdLid[s] ? g_SbSz[i][1][al] : 0.0)
 	g_SbPN[i] = 0
 	blocks_off()
 	new bool:fo = hd_floor(-(face + 24.0), out), bool:fi = hd_floor(64.0, in)
