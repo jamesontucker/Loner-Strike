@@ -401,7 +401,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   <ul>
     <li><a href="#voice-play">Say orders out loud</a> in Play (Windows and Mac), in plain words</li>
     <li>Orders with a time, teamwork and games: "hold B for 2 minutes", "race me" (<a href="#talking-to-bots">what you can say</a>)</li>
-    <li><a href="#ai-conversation">AI Conversation</a>: bots write their own replies, on your computer (Windows and Mac apps, and Linux servers)</li>
+    <li><a href="#ai-conversation">AI Conversation</a>: bots write their own replies, on your computer (Windows, Mac and Linux apps) or on a server</li>
     <li><a href="#bot-voices">Bot voices</a>: 622 voices of every age, kids to grandpas, in 14 languages</li>
     <li>Spoken answers in about 2 seconds, and live lines so a bot can say anything</li>
     <li><a href="#bot-memory">Bots remember you</a>, and bot friends come along to any game</li>
@@ -565,7 +565,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
     </tbody>
   </table></div>
   <p>We plan to bring more languages to each of these over time.</p>
-  <p><b>Linux app:</b> voice to text in your own game and AI Conversation aren't in the Linux app yet; an update is bringing them. Linux dedicated servers have both now.</p>
+  <p><b>Linux app:</b> since 2.0.1, AI Conversation and voice to text in your own game work in the Linux app too, as in the Windows and Mac apps.</p>
   <p>Arabic, Persian, Hebrew, Hindi, Thai, Georgian and Armenian may not get in-game text or bot chat even later, because Counter-Strike itself can't draw their letters. The app works fully in them, and the game shows English.</p>
   <h2 id="find-your-language">Find your language</h2>
   <p><b>Yes</b>: in that language. <b>English</b>: it works, but in English. <b>No</b>: not in that language (bots type instead of speaking, or use their written lines instead of AI Conversation).</p>
@@ -1104,8 +1104,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
     <li>Start a game from <b>Play</b>, and talk.</li>
   </ol>
   <ul>
-    <li>Windows and Mac only. On Linux, use a dedicated server.</li>
-    <li>It listens only while you host a game from Play, and only your own voice is understood. For everyone's voice, use a dedicated server.</li>
+        <li>It listens only while you host a game from Play, and only your own voice is understood. For everyone's voice, use a dedicated server.</li>
     <li>Push to talk uses your voice key in the game (or another you pick) and still talks to other players. Loner-Strike puts the key in your <code>userconfig.cfg</code> and takes it out again when you turn this off.</li>
     <li>On a Mac, allow Loner-Strike under System Settings, Privacy &amp; Security, Microphone.</li>
   </ul>
@@ -1142,7 +1141,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
   </ol>
   <ul>
     <li><b>On a server</b>, the switch is on its <b>AI &amp; voice</b> tab. A server on this computer shares your model; a Linux server downloads its own.</li>
-    <li>It works in the Windows and Mac apps and on Linux servers. The Linux app doesn't have it yet; bots use their written lines there.</li>
+    <li>It works in the Windows, Mac and Linux apps and on Linux servers.</li>
   </ul>
   <h2 id="ai-conversation-needs">Light or Full</h2>
   <div class="table"><table>
@@ -4499,12 +4498,12 @@ lsctl logs        the last 100 console lines</code></pre>
     <li><b>In your own game</b>: <b>Bots</b> › <b>AI &amp; voice</b> › <b>Talk to the bots</b>. Pick <b>Push to talk</b> or <b>Always on</b>, pick your microphone and press <b>Test</b> (<a href="#voice-play">more</a>). It listens only while you host a game from Play.</li>
     <li><b>On a server</b>: its <b>AI &amp; voice</b> tab, then turn on <b>Bots understand voice chat</b> (<a href="#voice-setup">more</a>).</li>
     <li><b>On a Mac</b>, allow Loner-Strike under System Settings › Privacy &amp; Security › Microphone.</li>
-    <li><b>On the Linux app</b> it isn't available yet (an update is bringing it); a Linux dedicated server hears everyone's voice now.</li>
+    <li><b>On Linux</b>, if your microphone isn't listed, check that it works in your system's sound settings first.</li>
   </ul>
   <h2 id="bots-silent">Why don't the bots talk out loud? <a class="anchor" href="#bots-silent" aria-label="Link to this">#</a></h2>
   <p>Turn on <b>Bots talk on the mic</b> under <b>Bot voices</b> (<b>Bots</b> › <b>AI &amp; voice</b>). The voice pack (195 MB) downloads the first time you host a game; until then bots type. <b>Talk vs type</b> sets how much they say. For bots to say anything out loud, not just the pack's lines, turn on <a href="#live-lines">Live lines</a> (<a href="#bot-voices">more</a>).</p>
   <h2 id="bots-canned">Why do the bots' replies sound canned? <a class="anchor" href="#bots-canned" aria-label="Link to this">#</a></h2>
-  <p>Without <b>AI Conversation</b>, bots answer from written lines. Turn on <b>Use AI Conversation</b> under <b>Bots</b> › <b>AI &amp; voice</b>; the first time it downloads the model (<a href="#ai-conversation">more</a>). The Linux app doesn't have it yet (an update is bringing it); Linux dedicated servers do.</p>
+  <p>Without <b>AI Conversation</b>, bots answer from written lines. Turn on <b>Use AI Conversation</b> under <b>Bots</b> › <b>AI &amp; voice</b>; the first time it downloads the model (<a href="#ai-conversation">more</a>).</p>
   <h2 id="diagnostics">Still stuck? Send diagnostics <a class="anchor" href="#diagnostics" aria-label="Link to this">#</a></h2>
   <p>In <b>Settings</b> › <b>Help</b>, click <b>Copy</b> next to <b>Copy diagnostics</b>: a short report (version, game folders, what's installed, recent errors) with no passwords. Paste it in a <a href="https://github.com/jamesontucker/Loner-Strike/issues">GitHub issue</a>; <b>Report a problem</b> opens one.</p>
 </section>
@@ -4574,9 +4573,9 @@ lsctl logs        the last 100 console lines</code></pre>
   <h2 id="specs-where" data-short="Where each one runs">Graphics cards, and where each feature runs</h2>
   <ul>
     <li><b>NVIDIA</b> (Vulkan): measured on an RTX 2080 Ti.</li>
-    <li><b>AMD and Intel</b> cards (Vulkan): same builds, so they should work the same; speed not measured yet. Graphics built into the processor aren't used for AI Conversation or speech: the processor builds run instead.</li>
+    <li><b>AMD and Intel</b> cards (Vulkan): same builds, so they should work the same; speed not measured yet. Graphics built into the processor aren't used for AI Conversation or speech (except the Steam Deck's, on Linux): the processor builds run instead.</li>
     <li><b>Apple</b> M chips: order understanding, AI Conversation and live voice lines use the chip's graphics (Metal); speech to text uses its processor.</li>
-    <li><b>Linux</b>: AI Conversation isn't in the app yet (bots use written lines), but a Linux server runs it on its processor. Order understanding and speech use a graphics card where they can. Talking to the bots in your own game needs the Windows or Mac app; on Linux, use a dedicated server.</li>
+    <li><b>Linux</b>: the app works like Windows: order understanding, AI Conversation and speech use a graphics card (Vulkan) where they fit, otherwise the processor. On the Steam Deck, its built-in graphics can be used with a share of its memory (about 5 GB). A Linux server without a graphics card runs them on its processor.</li>
     <li>Graphics memory is shared, in this order: live voice lines (they can't run on the processor), order understanding, speech, AI Conversation. What doesn't fit runs on the processor.</li>
   </ul>
   <p>Measured times:</p>
