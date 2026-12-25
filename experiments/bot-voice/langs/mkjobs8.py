@@ -5,7 +5,7 @@ W = os.environ.get('V8_W', 'F:/ls-dev/voices8')
 C = json.load(open(W + '/cast8.json', encoding='utf-8')); SAID = json.load(open(W + '/said8.json', encoding='utf-8'))
 SP = json.load(open(W + '/spoken8.json', encoding='utf-8'))
 isnat = lambda i: '_' in i and i.split('_')[-1].isdigit() and not i.startswith('n_')
-ACCEPT = {'gg': ['gg', 'g g', 'gege', 'ge ge', 'gie gie', 'гг', 'ге ге', 'GG', 'gé gé', 'gė gė', 'гэ гэ', 'гэгэ', 'джи джи', 'gi gi'], 'okay': ['ok', 'okay', 'okey', 'okej', 'okei', 'ок', 'окей'],
+ACCEPT = {'gg': ['gg', 'g g', 'gege', 'ge ge', 'gie gie', 'гг', 'ге ге', 'GG', 'gé gé', 'gė gė', 'гэ гэ', 'гэгэ', 'джи джи', 'gi gi', 'ghe ghe', 'ge-ge'], 'okay': ['ok', 'okay', 'okey', 'okej', 'okei', 'ок', 'окей'],
           'lol': ['lol', 'лол'], 'laugh': ['haha', 'hahaha', 'ha ha ha', 'ха ха'], 'uk_01': ['ок', 'окей', 'ok'], 'uk_04': ['ок', 'окей', 'ok', 'к'],
           'bg_02': ['ок', 'окей', 'ok', 'okay'], 'bg_11': ['ок', 'окей', 'ok', 'okay'], 'kk_01': ['ок', 'окей', 'ok', 'okay'], 'kk_13': ['ок', 'окей', 'ok', 'okay'],
           'cs_04': ['oki', 'oky', 'okej', 'ok'], 'kk_16': ['гг', 'гэ гэ', 'gg'], 'kk_02': ['лол', 'lol']}

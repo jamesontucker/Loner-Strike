@@ -42,7 +42,13 @@ def piper(code, text, v, k):
     pick = PIPER[code][v['sex']]; name, spk = pick[random.Random(v['name']).randrange(len(pick))]
     if name not in _pv:
         _pv[name] = PiperVoice.load(f'{W}/models/piper/{name}.onnx')
-    cfg = SynthesisConfig(speaker_id=spk, length_scale=pace(v) * (1 + 0.04 * (k % 2)), noise_scale=0.667, noise_w_scale=0.8)
+        _pv[name + '/inf'] = json.load(open(f'{W}/models/piper/{name}.onnx.json', encoding='utf-8')).get('inference', {})
+    # (the takes: the voice's own settings (its model card's: noise 0.5, noise_w 0.333 for mihai, dimitar, jirka), then
+    # Piper's usual livelier ones, then the first a little slower: a Romanian test, 2026-12-24, had them about even, so
+    # the takes differ)
+    inf = _pv[name + '/inf']; ns, nw = inf.get('noise_scale', 0.667), inf.get('noise_w', 0.8)
+    ns, nw, ls = [(ns, nw, 1.0), (0.667, 0.8, 1.0), (ns, nw, 1.08)][k % 3]
+    cfg = SynthesisConfig(speaker_id=spk, length_scale=pace(v) * ls, noise_scale=ns, noise_w_scale=nw)
     b = io.BytesIO()
     with wave.open(b, 'wb') as w:
         _pv[name].synthesize_wav(text, w, syn_config=cfg)
