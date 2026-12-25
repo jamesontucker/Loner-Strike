@@ -454,7 +454,7 @@ mod tests {
         let l = &app_only_lists()[0];
         let n = |r: &Rules| r.words.len() + r.anywhere.len();
         assert!(n(&l.slur) >= 5 && n(&l.self_harm) >= 3 && n(&l.seek) >= 8 && n(&l.insult) >= 5 && n(&l.minor) >= 5 && n(&l.origin) >= 3 && n(&l.accept) >= 5 && n(&l.distress) >= 5);
-        for line in APP_ONLY_FILES[0].lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with(';') && !l.starts_with('[')) {
+        for line in APP_ONLY_FILES[0].lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with(';') && !l.starts_with('[') && !l.starts_with('@')) {
             assert!(line.chars().any(lang::thai), "a Thai entry: {line}");
         }
         assert!(app_only_hits("แกมันโง่จริงๆ", "th", &[Kind::Insult]));
