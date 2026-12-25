@@ -181,7 +181,10 @@ new Float:g_FightRadius[33], bool:g_Released[33], Float:g_ReleaseUntil[33]
 // from a hider at the edge of hns_nova's ladder shaft for a minute and a half, its knife never reaching. Then the
 // last step and the knife are this plugin's, a second and a half at a time)
 #define CLOSE_STALL 2.0
-new g_CloseFoe[33], Float:g_CloseUntil[33]
+new g_CloseFoe[33], Float:g_CloseUntil[33], g_CloseTries[33], g_CloseHp[33]
+// (and when that doesn't land either - twice, him no worse for it - something's between them it can't see past, the
+// top of the ladder he's crouched behind on hns_nova: back to the route, and not handed to its brain again for 20 s)
+#define CLOSE_TRIES 2
 new Float:g_RelBest[33], Float:g_RelBestAt[33], Float:g_RelFrom[33][3], Float:g_NoRelUntil[33], g_RelStalls[33]
 new bool:g_HoldDuck[33]
 new Float:g_SpeedCap[33]                      // botnav_set_speed (0: full speed)
@@ -2691,6 +2694,22 @@ public task_tick()
 				}
 				else if ((g_Flags[id] & BN_CAREFUL) && now - g_RelBestAt[id] > CLOSE_STALL && fd <= 72.0 && get_user_weapon(id) == CSW_KNIFE && now >= g_CloseUntil[id])
 				{
+					new hp = get_user_health(foe)
+					g_CloseTries[id] = (g_CloseFoe[id] == foe && hp >= g_CloseHp[id]) ? g_CloseTries[id] + 1 : 0
+					g_CloseHp[id] = hp
+					if (g_CloseTries[id] >= CLOSE_TRIES)
+					{
+						if (g_pDebug && get_pcvar_num(g_pDebug))
+							log_amx("Bot navigation: %d can't reach %d with its knife from %.0f away: back to its route", id, foe, fd)
+						g_CloseTries[id] = 0
+						g_CloseFoe[id] = 0
+						g_RelStalls[id] = 4
+						g_NoRelUntil[id] = now + 20.0
+						g_Released[id] = false
+						g_State[id] = BN_PENDING
+						g_WaitUntil[id] = 0.0
+						continue
+					}
 					if (g_pDebug && get_pcvar_num(g_pDebug))
 						log_amx("Bot navigation: %d closing in on %d itself: %.0f away for %.0f s", id, foe, fd, now - g_RelBestAt[id])
 					g_CloseFoe[id] = foe
