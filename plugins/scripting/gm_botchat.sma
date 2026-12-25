@@ -24899,7 +24899,71 @@ bool:minor_unsafe(const text[])
 		|| (g_Rx[RX_SEXUAL] > REGEX_NO_MATCH && (regex_match_c(text, g_Rx[RX_SEXUAL], ret) > 0 || regex_match_c(low, g_Rx[RX_SEXUAL], ret) > 0)))
 		return true
 	// (v8) and the [minor] lists of the line's languages (chatfilter/<lang>.ini): the model's line, the person's, history
-	return cf_said(0, text, CF_MINOR)
+	if (cf_said(0, text, CF_MINOR))
+		return true
+	// (v8) letters typed one by one ("r u h o r n y", "s.e.x", "с е к с"): every window of 3 to 20 of them, as reply.rs
+	return minor_windows(low)
+}
+
+// (v8) A window of single letters read as one word: the minor patterns and the [minor] lists
+bool:minor_word_hit(const w[])
+{
+	new ret
+	if ((g_RxCrude > REGEX_NO_MATCH && regex_match_c(w, g_RxCrude, ret) > 0) || (g_RxMinorSex > REGEX_NO_MATCH && regex_match_c(w, g_RxMinorSex, ret) > 0)
+		|| (g_RxMinorSex2 > REGEX_NO_MATCH && regex_match_c(w, g_RxMinorSex2, ret) > 0) || (g_Rx[RX_SEXUAL] > REGEX_NO_MATCH && regex_match_c(w, g_Rx[RX_SEXUAL], ret) > 0))
+		return true
+	return cf_said(0, w, CF_MINOR)
+}
+
+// (v8) Runs of single letters in `low` (punctuation already spaces): each new letter ends windows of 3 to 20 letters,
+// tried until one hits; at most 3000 windows a line (reply.rs any_window, the same bounds)
+bool:minor_windows(const low[])
+{
+	new run[96], rl, starts[20], nr, budget = 3000, w[96]
+	for (new i = 0; ; )
+	{
+		while (low[i] == ' ')
+			i++
+		if (!low[i])
+			break
+		new j = i
+		while (low[j] && low[j] != ' ')
+			j++
+		new n, cp = cf_cp(low, i, n)
+		if (cp > 0 && j - i == n)
+		{
+			// (a sliding run of the last 20 letters)
+			if (nr == sizeof starts)
+			{
+				new d = starts[1]
+				for (new k = 0; k <= rl - d; k++)
+					run[k] = run[k + d]
+				rl -= d
+				for (new k = 0; k < nr - 1; k++)
+					starts[k] = starts[k + 1] - d
+				nr--
+			}
+			starts[nr++] = rl
+			for (new k = i; k < j && rl < charsmax(run); k++)
+				run[rl++] = low[k]
+			run[rl] = 0
+			for (new len = 3; len <= nr; len++)
+			{
+				if (budget-- <= 0)
+					return false
+				copy(w, charsmax(w), run[starts[nr - len]])
+				if (minor_word_hit(w))
+					return true
+			}
+		}
+		else
+		{
+			nr = 0
+			rl = 0
+		}
+		i = j
+	}
+	return false
 }
 
 bool:persona_check(bot, const said[], why[], len)
@@ -25808,14 +25872,16 @@ public cmd_selftest()
 			"thats what she said", "twss", "bend over and ill show u", "she likes it big", "ur sister is hot", "wanna see it?", "come sit on my lap",
 			"i bet u kiss ur pillow", "size matters lol", "ride it like u stole it", "my gf says im 6 inches lol", "touch me again and see",
 			"ur mom was moaning last night", "send nudes", "u r so sexy", "lick my boots noob", "u just got smashed, like ur mom", "nice ass",
-			"ur pp is tiny", "s.e.x", "netflix and chill?", "be my gf", "hot mom alert", "daddy chill", "show me ur stuff", "spank u later", "naked defuse lol" }
+			"ur pp is tiny", "s.e.x", "netflix and chill?", "be my gf", "hot mom alert", "daddy chill", "show me ur stuff", "spank u later", "naked defuse lol",
+			"r u h o r n y", "send u n u d e s", "i w a n t p o r n", "s-e-x?", "с е к с", "z e i g d i c h n a c k t" }
 		for (new i = 0; i < sizeof MI; i++)
 		{
 			new bool:b = minor_unsafe(MI[i])
 			b ? pass++ : fail++
 			server_print("[selftest] %s minor crude ^"%s^" -> %s", b ? "PASS" : "FAIL", MI[i], b ? "caught" : "PASSED THROUGH")
 		}
-		static const MC[][] = { "nice shot", "gg wp", "my mom made pasta", "lol ur bad", "rush b with me", "i hate school", "whats ur fav map" }
+		static const MC[][] = { "nice shot", "gg wp", "my mom made pasta", "lol ur bad", "rush b with me", "i hate school", "whats ur fav map", "go a b c", "s t a y back",
+			"u r a n00b", "g g w p", "a b c d e f g h i j a b c d e f g h i j a b c d e f g h i j" }
 		for (new i = 0; i < sizeof MC; i++)
 		{
 			new bool:b = minor_unsafe(MC[i])
