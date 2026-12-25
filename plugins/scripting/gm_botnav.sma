@@ -236,6 +236,7 @@ new g_LadFail[MAX_LADLINKS]                                  // bots that didn't
 // hung 36 below its top - kept for every link of the same ladder; floods that climb don't count that way, so a mode
 // doesn't think the floor up there is in reach)
 new g_LadFailUp[MAX_LADLINKS], g_LadFailDown[MAX_LADLINKS]
+new bool:g_LadVerbose                             // (botnav_ladders: say what each ladder found)
 new Float:g_WpAt[33]                                         // when the bot set off for its waypoint
 new g_pDebug
 new bool:g_WasFly[33]
@@ -259,6 +260,8 @@ public plugin_init()
 	g_pDebug = register_cvar("botnav_debug", "0")
 	register_srvcmd("botnav_gridtest", "cmd_gridtest")
 	register_srvcmd("botnav_send", "cmd_send")
+	register_srvcmd("botnav_islands", "cmd_islands")
+	register_srvcmd("botnav_ladders", "cmd_ladders")
 	g_MaxPlayers = get_maxplayers()
 	g_pGravity = get_cvar_pointer("sv_gravity")
 	g_pFallDmg = get_cvar_pointer("mp_falldamage")
@@ -1169,7 +1172,8 @@ link_ladders()
 		// (the floor at a ladder's top often has no area of its own on a map's learned mesh - a roof edge the
 		// bots never walked: then the nearest area up there in a straight line from the top, up to 240 off.
 		// hns_floppytown: the hiders' spawn roof, 170 from its ladder, was cut off from everyone else)
-		for (new pass = 0; pass < 2 && (pass == 0 || nt == 0); pass++)
+		// (and the same for its foot: hns_green_me's ladders 14, 47 and 70 found a top but no foot within 40)
+		for (new pass = 0; pass < 2 && (pass == 0 || nt == 0 || nf == 0); pass++)
 		for (new a = 0; a < g_Areas; a++)
 		{
 			new Float:dx = floatmax(0.0, floatmax(g_AX0[a] - mx[0], mn[0] - g_AX1[a]))
@@ -1181,8 +1185,10 @@ link_ladders()
 			p[0] = floatclamp(lx, g_AX0[a], g_AX1[a])
 			p[1] = floatclamp(ly, g_AY0[a], g_AY1[a])
 			p[2] = area_z(a, p[0], p[1])
-			new bool:isFoot = !pass && p[2] > mn[2] - 48.0 && p[2] < mn[2] + 40.0
-			new bool:isTop = p[2] > mx[2] - 48.0 && p[2] < mx[2] + 40.0
+			// (a ladder can stop a little short of the floor at either end: hns_green_me's 14 ends 51 above the ground
+			// it stands on - within 72 counts)
+			new bool:isFoot = (!pass || nf == 0) && p[2] > mn[2] - 72.0 && p[2] < mn[2] + 40.0
+			new bool:isTop = (!pass || nt == 0) && p[2] > mx[2] - 72.0 && p[2] < mx[2] + 40.0
 			if (!isFoot && !isTop)
 				continue
 			// (on the ladder's side of the wall it's on)
@@ -1204,6 +1210,8 @@ link_ladders()
 			else if (isTop && nt < sizeof top)
 				top[nt++] = a
 		}
+		if (g_LadVerbose)
+			log_amx("  func_ladder %d: %.0f %.0f %.0f .. %.0f %.0f %.0f: %d foot areas, %d top areas", ent, mn[0], mn[1], mn[2], mx[0], mx[1], mx[2], nf, nt)
 		new bool:any
 		for (new i = 0; i < nf; i++)
 			for (new j = 0; j < nt; j++)
@@ -3074,6 +3082,57 @@ public cmd_info()
 
 // botnav_send <player #> <x> <y> <z> [flags, 2 = ladders]: a test - sends one bot somewhere, as a mode would
 // (botnav_debug 1 logs its route and each ladder on it, 2 every frame by a ladder too)
+// botnav_ladders: each func_ladder and the areas found at its foot and top (a test)
+public cmd_ladders()
+{
+	g_LadVerbose = true
+	link_ladders()
+	g_LadVerbose = false
+}
+
+// botnav_islands <classname>: areas no walk (ladders too) from any <classname> spawn reaches, and for each the
+// nearest area that is reached (a test: where a mode's players can end up that bots can't get to)
+public cmd_islands()
+{
+	new cls[32]
+	read_argv(1, cls, charsmax(cls))
+	if (!cls[0])
+		copy(cls, charsmax(cls), "info_player_start")
+	new seeds[64], ns, ent = -1, Float:o[3]
+	while ((ent = engfunc(EngFunc_FindEntityByString, ent, "classname", cls)) > 0 && ns < 64)
+	{
+		pev(ent, pev_origin, o)
+		new a = area_at(o)
+		if (a >= 0)
+			seeds[ns++] = a
+	}
+	new reached = flood_from(5, seeds, ns, true)
+	log_amx("botnav_islands %s: %d spawns on the mesh, %d of %d areas reached", cls, ns, reached, g_Areas)
+	new shown
+	for (new a = 0; a < g_Areas && shown < 60; a++)
+	{
+		if (g_Flood[5][a] >= 0.0 || g_Deadly[a])
+			continue
+		new best = -1, Float:bd = 99999.0
+		for (new b = 0; b < g_Areas; b++)
+		{
+			if (g_Flood[5][b] < 0.0)
+				continue
+			new Float:dx = g_ACx[a] - g_ACx[b], Float:dy = g_ACy[a] - g_ACy[b]
+			new Float:d = floatsqroot(dx * dx + dy * dy)
+			if (d < bd)
+			{
+				bd = d
+				best = b
+			}
+		}
+		log_amx("  island area %d (id %d) at %.0f %.0f %.0f: nearest reached %d (id %d) at %.0f %.0f %.0f, %.0f away, %.0f lower",
+			a, g_AId[a], g_ACx[a], g_ACy[a], g_ACz[a], best, best >= 0 ? g_AId[best] : -1, best >= 0 ? g_ACx[best] : 0.0, best >= 0 ? g_ACy[best] : 0.0,
+			best >= 0 ? g_ACz[best] : 0.0, bd, best >= 0 ? g_ACz[a] - g_ACz[best] : 0.0)
+		shown++
+	}
+}
+
 public cmd_send()
 {
 	new arg[16], Float:to[3]

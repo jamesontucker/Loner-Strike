@@ -87,15 +87,15 @@ new hns_bot_bhop;
 // Chase: bot seekers' strength by the map, learned (hns_bot_autobalance 1). Maps play very differently for bots - hns_etheral's
 // seekers never won a round, hns_green_me's never lost one, the same rules - so each map has a level, and it moves a step
 // after each round: weaker seekers after they win, stronger after they lose. Kept per map in data/hns_chase_balance.ini
-#define HC_LEVELS 10
-new const g_HcClimbAt[HC_LEVELS] = { 100, 85, 70, 55, 45, 35, 25, 15, 10, 5 };
-new const Float:g_fHcFightAt[HC_LEVELS] = { 800.0, 700.0, 600.0, 500.0, 420.0, 350.0, 280.0, 220.0, 200.0, 180.0 };
+#define HC_LEVELS 13
+new const g_HcClimbAt[HC_LEVELS] = { 100, 85, 70, 55, 45, 35, 25, 15, 10, 5, 0, 0, 0 };
+new const Float:g_fHcFightAt[HC_LEVELS] = { 800.0, 700.0, 600.0, 500.0, 420.0, 350.0, 280.0, 220.0, 200.0, 180.0, 160.0, 140.0, 120.0 };
 // (and at the weakest, how fast they search when nobody's in sight - a chase is still flat out; 0 full speed. Maps where
 // even level 7 left the seekers winning 9 rounds in 10: hns_green_me, hns_gtgcity)
-new const Float:g_fHcSearchAt[HC_LEVELS] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 230.0, 200.0, 170.0 };
+new const Float:g_fHcSearchAt[HC_LEVELS] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 230.0, 200.0, 170.0, 150.0, 130.0, 110.0 };
 // (Classic, with hns_bot_autobalance on there too: only the share of seekers that climb, around the 25 it was tuned at -
 // more climbers jammed ladders)
-new const g_HkClimbAt[HC_LEVELS] = { 45, 40, 35, 30, 25, 20, 15, 10, 5, 0 };
+new const g_HkClimbAt[HC_LEVELS] = { 45, 40, 35, 30, 25, 20, 15, 10, 5, 0, 0, 0, 0 };
 new hns_bot_autobalance;
 new g_HcLevel = -1, g_HcLevelMap[32];
 new bool:g_bChase;
@@ -4721,6 +4721,12 @@ hnsbot_flee(plr, seeker)
 		{
 			continue;
 		}
+		// (nor anywhere no seeker can get to: a ledge dropped onto is out of the game, not away - hns_snowtown's hiders
+		// ran to one and the seekers stood under it for the rest of the round)
+		if( g_bHbFloods && botnav_flood_dist(0, area) < 0.0 )
+		{
+			continue;
+		}
 		new Float:fMeDist = get_distance_f(fMe, fPos);
 		new Float:fThemDist = get_distance_f(fThem, fPos);
 		
@@ -5101,6 +5107,12 @@ hnsbot_sneak(plr, seeker)
 	{
 		new Float:fScore = hnsbot_candidate(i, bSpots, fPos, area) * 0.5;
 		if( botnav_ladder_near(fPos, 64.0) )
+		{
+			continue;
+		}
+		// (nor anywhere no seeker can get to: a ledge dropped onto is out of the game, not away - hns_snowtown's hiders
+		// ran to one and the seekers stood under it for the rest of the round)
+		if( g_bHbFloods && botnav_flood_dist(0, area) < 0.0 )
 		{
 			continue;
 		}
@@ -7182,7 +7194,7 @@ hnschase_balance_save(const map[], level)
 	{
 		return;
 	}
-	fputs(out, "; Hide and Seek - bot seekers' strength learned per map (0 strongest - 9 weakest), hns_bot_autobalance^n");
+	fputs(out, "; Hide and Seek - bot seekers' strength learned per map (0 strongest - 12 weakest), hns_bot_autobalance^n");
 	new f = fopen(path, "rt");
 	if( f )
 	{
