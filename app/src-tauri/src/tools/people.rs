@@ -60,16 +60,22 @@ pub const TRAITS: [(&str, &[&str]); 10] = [
     ("age", &["kid", "teen", "adult", "old"]),
     ("skill", &["newbie", "average", "good", "pro"]),
     ("role", &["regular", "drifter", "admin", "clan", "afk"]),
-    ("region", &["us", "uk", "de", "se", "pl", "ru", "br", "fr", "nl", "es", "au", "fi", "dk"]),
+    // (2.0.1: every country a bot can be from, the 13 of before first; gm_people reads the [weights] by place,
+    // so a new one only ever goes at the end)
+    ("region", &["us", "uk", "de", "se", "pl", "ru", "br", "fr", "nl", "es", "au", "fi", "dk", "lv", "tr", "ua", "cn", "ro", "bg", "rs", "hr", "cz", "sk", "hu", "lt", "it", "pt", "kz", "az", "uz", "vn", "id", "mn", "gr", "ee", "by", "ph", "my", "tw", "jp", "kr", "th"]),
     ("style", &["rusher", "roamer", "lurker", "careful", "camper", "awper", "knifer", "nader", "ninja", "objective", "weirdgun"]),
 ];
 const T_STYLE: usize = 9;
+/// how many region weights a people.ini from before 2.0.1 has (us to dk)
+const REGION_WEIGHTS_BEFORE: usize = 13;
 /// gm_people's own hobbies (BUILTIN_HOBBIES): what the game uses without a [hobbies] section, and the
 /// places the hobby draws are made in (a bot keeps the hobbies its name gave it before 2.0).
 pub const HOBBIES: [&str; 16] = ["wc3", "wow", "halo", "school", "work", "cars", "music", "lan", "cz", "source", "awp", "sleep", "food", "girlfriend", "footy", "metal"];
 /// how common each built-in hobby is (HOBBY_WEIGHT), the most one can be (HOBBY_MAX_WEIGHT)
 pub const HOBBY_WEIGHT: u32 = 10;
 pub const HOBBY_MAX_WEIGHT: u32 = 100;
+/// how many of those "region=uk:12" weights a hobby has at most (gm_people's HOBBY_MODS)
+pub const HOBBY_MODS: usize = 32;
 /// gm_people's MAX_HOBBIES and an id's room (HOBBY_LEN - 1)
 pub const MAX_HOBBIES: usize = 160;
 pub const HOBBY_ID_LEN: usize = 15;
@@ -108,7 +114,7 @@ pub const SHIPPED_16_MODS: [(&str, &str); 4] = [
     ("school", "age=kid:14 age=teen:14 age=adult:2"),
     ("work", "age=teen:4 age=adult:14 age=old:12"),
     ("girlfriend", "age=teen:12 age=old:3"),
-    ("footy", "region=us:3 region=au:5 region=uk:14 region=de:12 region=br:16 region=es:14 region=it:16 region=pt:16"),
+    ("footy", "region=us:3 region=au:5 region=uk:14 region=de:12 region=br:16 region=es:14 region=it:16 region=pt:16 region=tr:16 region=hr:16 region=rs:14 region=ro:14 region=hu:12 region=bg:12 region=cz:12 region=ua:12 region=uz:12 region=th:10 region=kz:8 region=kr:6 region=jp:5 region=cn:5"),
 ];
 
 pub const MORE_HOBBIES: [(&str, u32, &str); 107] = [
@@ -123,9 +129,9 @@ pub const MORE_HOBBIES: [(&str, u32, &str); 107] = [
     ("skins", 4, "age=old:1"),
     ("skatepark", 4, "age=kid:6 age=teen:10 age=adult:3 age=old:0"),
     ("snowboarding", 3, "region=se:6 region=fi:5 age=old:0"),
-    ("basketball", 4, "region=us:8 region=lt:14 region=gr:6 region=ph:14"),
+    ("basketball", 4, "region=us:8 region=lt:14 region=gr:6 region=ph:14 region=rs:12 region=hr:10 region=lv:10 region=cn:10 region=tw:8 region=tr:6"),
     ("nfl", 2, "region=us:12"),
-    ("hockey", 2, "region=fi:14 region=se:12 region=ru:8 region=cz:10 region=sk:10 region=lv:10 region=by:8 region=us:4"),
+    ("hockey", 2, "region=fi:14 region=se:12 region=ru:8 region=cz:10 region=sk:10 region=lv:10 region=by:8 region=us:4 region=kz:6"),
     ("paintball", 3, "age=old:1"),
     ("gym", 4, "age=adult:7 age=kid:1"),
     ("guitar", 6, ""),
@@ -136,7 +142,7 @@ pub const MORE_HOBBIES: [(&str, u32, &str); 107] = [
     ("linux", 2, "region=fi:6 region=de:5 age=kid:0"),
     ("irc", 5, "region=fi:8 region=se:7"),
     ("limewire", 5, "age=old:1"),
-    ("anime", 4, "region=jp:14 region=kr:6 region=ph:8 age=old:1"),
+    ("anime", 4, "region=jp:14 region=kr:6 region=ph:8 region=tw:8 region=th:6 region=cn:5 age=old:1"),
     ("simpsons", 6, ""),
     ("wrestling", 3, "region=us:6 age=kid:8 age=teen:6"),
     ("fishing", 2, "region=fi:5 region=se:5 age=old:12"),
@@ -179,7 +185,7 @@ pub const MORE_HOBBIES: [(&str, u32, &str); 107] = [
     ("sims", 2, ""),
     ("maplestory", 1, "age=kid:5 age=teen:4 region=kr:10 region=tw:8 region=cn:6 region=jp:5 age=old:0"),
     ("retro", 2, "age=adult:3 age=old:12 age=kid:0"),
-    ("chess", 2, "region=ru:6 region=ua:6 age=old:4"),
+    ("chess", 2, "region=ru:6 region=ua:6 region=hu:6 region=uz:5 age=old:4"),
     ("modding", 3, "age=kid:1"),
     ("tuning", 2, "age=teen:4 age=adult:3"),
     ("photography", 2, ""),
@@ -190,7 +196,7 @@ pub const MORE_HOBBIES: [(&str, u32, &str); 107] = [
     ("webdesign", 2, ""),
     ("collecting", 2, ""),
     ("drums", 3, ""),
-    ("karaoke", 1, "region=jp:8 region=kr:8 region=ph:12"),
+    ("karaoke", 1, "region=jp:8 region=kr:8 region=ph:12 region=th:12 region=tw:10 region=cn:6"),
     ("farming", 2, "region=pl:5 region=ua:5 region=ro:5 age=kid:1"),
     ("nightshift", 2, "age=adult:5 age=kid:0 age=teen:1"),
     ("mechanic", 2, "age=adult:4 age=kid:0"),
@@ -206,7 +212,7 @@ pub const MORE_HOBBIES: [(&str, u32, &str); 107] = [
     ("aquarium", 1, ""),
     ("gardening", 1, "age=old:8"),
     ("motorbike", 2, "age=adult:3 age=kid:0"),
-    ("netcafe", 2, "region=kr:10 region=cn:10 region=ru:4 region=br:5 region=ph:8 region=vn:8 region=id:6"),
+    ("netcafe", 2, "region=kr:10 region=cn:10 region=ru:4 region=br:5 region=ph:8 region=vn:8 region=id:6 region=th:10 region=tw:8 region=kz:5 region=ro:4 region=bg:4 region=ua:4"),
     ("animecon", 1, "region=us:2 age=teen:2 age=kid:0"),
     ("kids", 2, "age=adult:5 age=old:2 age=kid:0 age=teen:0"),
     ("beer", 3, "age=adult:5 region=de:7 region=cz:8 region=uk:6 age=kid:0 age=teen:1"),
@@ -651,7 +657,7 @@ fn hobby_mods(mods: &str) -> Vec<(usize, usize, i32)> {
             let v = value_index(Some(t), v, &[])?;
             Some((t, v, n.trim().parse::<i64>().unwrap_or(0).clamp(0, HOBBY_MAX_WEIGHT as i64) as i32))
         })
-        .take(8)
+        .take(HOBBY_MODS)
         .collect()
 }
 
@@ -1038,7 +1044,10 @@ pub fn check(p: &People) -> Vec<Problem> {
         match p.weights.iter().find(|w| w.key == *name) {
             None => out.push(problem(&at, Msg::new("tools.people.check.noWeights", "{{trait}}: no weights, so every bot gets \"{{value}}\".").arg("trait", name).arg("value", values[0]).en(), false)),
             Some(w) => {
-                if w.weights.len() != values.len() {
+                // (region: a file from before 2.0.1 has the first 13 countries' weights; the ones after them are 0, never
+                // rolled, as the game reads it)
+                let short_ok = *name == "region" && w.weights.len() >= REGION_WEIGHTS_BEFORE && w.weights.len() < values.len();
+                if w.weights.len() != values.len() && !short_ok {
                     out.push(problem(&at, Msg::new("tools.people.check.weightCount", "{{trait}}: needs {{need}} weights, one per value; it has {{have}}.").arg("trait", name).arg("need", values.len()).arg("have", w.weights.len()).en(), true));
                 }
                 if w.weights.iter().all(|&n| n == 0) {
@@ -1517,7 +1526,7 @@ impl Rules {
         }
         for w in &p.weights {
             if let Some(t) = trait_index(&w.key) {
-                r.weights[t] = w.weights.iter().take(16).map(|&n| n as i32).collect();
+                r.weights[t] = w.weights.iter().take(TRAITS[t].1.len()).map(|&n| n as i32).collect();
             }
         }
         for c in p.conflicts.iter().take(MAX_CONFLICTS) {

@@ -116,7 +116,7 @@ new const TRAIT_VALUES[T_COUNT][] = {
 	"kid teen adult old",
 	"newbie average good pro",
 	"regular drifter admin clan afk",
-	"us uk de se pl ru br fr nl es au fi dk lv tr ua cn ro bg rs hr cz sk hu lt it pt kz az uz vn id mn gr ee by ph my tw jp kr",
+	"us uk de se pl ru br fr nl es au fi dk lv tr ua cn ro bg rs hr cz sk hu lt it pt kz az uz vn id mn gr ee by ph my tw jp kr th",
 	"rusher roamer lurker careful camper awper knifer nader ninja objective weirdgun"
 }
 // Hobbies: people.ini's [hobbies] ("id|how common"), read at each map; without the
@@ -143,7 +143,7 @@ new g_HobbyIdHash[HOBBY_SLOTS]       // each one's id as a number (its extra dra
 // A hobby's own weights for some people ([hobbies] "id|how common|region=uk:12 age=kid:0": a third field
 // with trait=value:weight words; the last that fits a bot wins): who they are when the hobbies are worked
 // out (g_HobbyCtx; -1: nobody, the plain weight)
-#define HOBBY_MODS 8
+#define HOBBY_MODS 32   // (2.0.1: footy names 28 countries)
 new g_HobbyModN[HOBBY_SLOTS], g_HobbyModT[HOBBY_SLOTS][HOBBY_MODS], g_HobbyModV[HOBBY_SLOTS][HOBBY_MODS], g_HobbyModW[HOBBY_SLOTS][HOBBY_MODS]
 new bool:g_HobbyAnyMods
 new g_HobbyCtx[T_COUNT] = { -1, ... }
@@ -930,7 +930,8 @@ read_conflict(const line[])
 
 read_weights(const line[])
 {
-	new name[16], rest[96]
+	// (a weight per value: region has 42, a weight goes up to 1000)
+	new name[16], rest[256]
 	new pos = split_field(line, 0, name, charsmax(name))
 	split_field(line, pos, rest, charsmax(rest))
 	new t = trait_index(name)
@@ -1130,7 +1131,7 @@ read_hobby(const line[])
 {
 	if (g_HobbyCount >= MAX_HOBBIES)
 		return
-	new id[32], weight[8], mods[200]
+	new id[32], weight[8], mods[512]
 	new pos = split_field(line, 0, id, charsmax(id))
 	pos = split_field(line, pos, weight, charsmax(weight))
 	split_field(line, pos, mods, charsmax(mods))
@@ -1707,10 +1708,13 @@ lean_with_home(id, a, seed)
 	if (!home[0] || (seed / 7) % 100 >= 60)
 		return
 	strtolower(home)
-	// regions: us uk de se pl ru br fr nl es au fi dk
-	static const EU[][] = { "uk", "de", "se", "pl", "fr", "nl", "es", "fi", "dk" }
+	// "eu" and "as": one of the countries there (a server in Europe has people from all over Europe)
+	static const EU[][] = { "uk", "de", "se", "pl", "fr", "nl", "es", "fi", "dk", "lv", "tr", "ro", "bg", "rs", "hr", "cz", "hu", "lt", "it", "pt" }
+	static const AS[][] = { "cn", "tw", "jp", "kr", "th" }
 	if (equal(home, "eu"))
 		copy(home, charsmax(home), EU[(seed / 13) % sizeof EU])
+	else if (equal(home, "as"))
+		copy(home, charsmax(home), AS[(seed / 13) % sizeof AS])
 	new v = value_index(TRAIT_VALUES[T_REGION], home)
 	if (v >= 0)
 		g_Trait[id][T_REGION] = v

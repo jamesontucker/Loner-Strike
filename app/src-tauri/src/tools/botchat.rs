@@ -149,10 +149,6 @@ fn fact(k: &str) -> Option<(&'static str, Kind)> {
 }
 
 fn trait_values(k: &str) -> Option<&'static [&'static str]> {
-    // (gm_people's own list for region: a bot of another language is from where it's spoken)
-    if k == "region" {
-        return Some(&["us", "uk", "de", "se", "pl", "ru", "br", "fr", "nl", "es", "au", "fi", "dk", "lv", "tr", "ua", "cn", "ro", "bg", "rs", "hr", "cz", "sk", "hu", "lt", "it", "pt", "kz", "az", "uz", "vn", "id", "mn", "gr", "ee", "by", "ph", "my", "tw", "jp", "kr"]);
-    }
     people::TRAITS.iter().find(|(n, _)| *n == k).map(|(_, v)| *v)
 }
 

@@ -16,6 +16,12 @@ export const TRAIT_WORDS = (): Record<string, { label: string; info: string }> =
   style: { label: tx("playsLike"), info: tx("botPlaysGoesBuys") },
 });
 
+/** gm_people's regions (where a bot is from), by code. Apart from VALUE_WORDS' other values: "cz" is also the
+ *  Condition Zero hobby, so a region's word is looked up with its trait (word(v, "region")). */
+export const REGION_WORDS = (): Record<string, string> => ({
+  us: tx("usa"), uk: tx("unitedKingdom"), de: tx("germany"), se: tx("sweden"), pl: tx("poland"), ru: tx("russia"), br: tx("brazil"), fr: tx("france"), nl: tx("netherlands"), es: tx("spain"), au: tx("australia"), fi: tx("finland"), dk: tx("denmark"),
+  lv: tx("latvia"), tr: tx("turkey"), ua: tx("ukraine"), cn: tx("china"), ro: tx("romania"), bg: tx("bulgaria"), rs: tx("serbia"), hr: tx("croatia"), cz: tx("czechia"), sk: tx("slovakia"), hu: tx("hungary"), lt: tx("lithuania"), it: tx("italy"), pt: tx("portugal"), kz: tx("kazakhstan"), az: tx("azerbaijan"), uz: tx("uzbekistan"), vn: tx("vietnam"), id: tx("indonesia"), mn: tx("mongolia"), gr: tx("greece"), ee: tx("estonia"), by: tx("belarus"), ph: tx("philippines"), my: tx("malaysia"), tw: tx("taiwan"), jp: tx("japan"), kr: tx("southKorea"), th: tx("thailand"),
+});
 export const VALUE_WORDS = (): Record<string, string> => ({
   cold: tx("cold"), neutral: tx("neutral"), warm: tx("warm"),
   humble: tx("humble"), normal: tx("normal"), showoff: tx("showOff"),
@@ -25,7 +31,7 @@ export const VALUE_WORDS = (): Record<string, string> => ({
   kid: tx("kid"), teen: tx("teen"), adult: tx("adult"), old: tx("oldTimer"),
   newbie: tx("newbie"), average: tx("average"), good: tx("good"), pro: tx("exClanPro"),
   regular: tx("regular"), drifter: tx("passingThrough"), admin: tx("adminWannabe"), clan: tx("clanMember"), afk: tx("oftenAway"),
-  us: tx("usa"), uk: tx("unitedKingdom"), de: tx("germany"), se: tx("sweden"), pl: tx("poland"), ru: tx("russia"), br: tx("brazil"), fr: tx("france"), nl: tx("netherlands"), es: tx("spain"), au: tx("australia"), fi: tx("finland"), dk: tx("denmark"),
+  ...REGION_WORDS(),
   rusher: tx("rusher"), roamer: tx("roamer"), lurker: tx("lurker"), careful: tx("careful"), camper: tx("camper"), awper: tx("styleAwper"), knifer: tx("knifer"), nader: tx("nadeThrower"), ninja: tx("ninja"), objective: tx("objectivePlayer"), weirdgun: tx("oddGuns"),
   wc3: tx("warcraftIii"), wow: tx("worldWarcraft"), halo: tx("halo"), school: tx("hobbyWord.school"), work: tx("hobbyWord.work"), cars: tx("hobbyWord.cars"), music: tx("hobbyWord.music"), lan: tx("lanParties"), cz: tx("conditionZero"), source: tx("csSource"), awp: tx("awp"), sleep: tx("hobbyWord.sleep"), food: tx("hobbyWord.food"), girlfriend: tx("hisGirlfriend"), footy: tx("hobbyWord.footy"), metal: tx("hobbyWord.metal"),
   ...Object.fromEntries(Object.values(HOBBY_GROUPS).flat().filter((id) => hasText(`people:hobbyWord.${id}`)).map((id) => [id, tx(`hobbyWord.${id}`)])),
@@ -54,7 +60,7 @@ export const hobbyModsText = (mods?: string) =>
     .split(/\s+/)
     .map((m) => /^(\w+)=(\w+):(\d+)$/.exec(m))
     .filter((m): m is RegExpExecArray => !!m)
-    .map(([, , v, n]) => `${VALUE_WORDS()[v] ?? v.toUpperCase()} ${n}`);
+    .map(([, k, v, n]) => `${(k === "region" ? REGION_WORDS()[v] : undefined) ?? VALUE_WORDS()[v] ?? v.toUpperCase()} ${n}`);
 
 /** A hobby's group (HOBBY_GROUPS), "own" for a host's own */
 export const hobbyGroup = (id: string) => Object.keys(HOBBY_GROUPS).find((g) => HOBBY_GROUPS[g].includes(id)) ?? "own";
@@ -74,7 +80,8 @@ export const STYLE_NOTES = (): Record<string, string> => ({
   weirdgun: tx("playsOddGunsShotguns"),
 });
 
-export const word = (v: string) => VALUE_WORDS()[v] ?? v;
+/** A trait value's word; `trait` tells a region from a hobby with the same code ("cz") */
+export const word = (v: string, trait?: string) => (trait === "region" ? REGION_WORDS()[v] : undefined) ?? VALUE_WORDS()[v] ?? v;
 /** A hacker's level (people.rs: closet, mixed, rage). */
 export const HACKER_LEVEL = (): Record<string, string> => ({ closet: tx("hackerCloset"), mixed: tx("hackerMixed"), rage: tx("hackerRage") });
 

@@ -3667,6 +3667,8 @@ habits_of(id)
 			case 6: g_Laugh[id] = LAUGHS_ANYONE      // br: kkkk
 			case 9: g_Laugh[id] = LAUGHS_ANYONE + 1  // es: jajaja
 			case 7: if (h % 2) g_Laugh[id] = LAUGHS_ANYONE + 2   // fr: mdr, half of them
+			case 39: if (h % 2) g_Laugh[id] = LAUGHS_ANYONE + 3  // jp: www, half of them
+			case 41: g_Laugh[id] = LAUGHS_ANYONE + 4  // th: 555
 		}
 		new age = people_get(id, "age")
 		if (age == 0)
@@ -7086,7 +7088,8 @@ public task_banter_back(const data[])
 }
 
 // ---- the bot's made-up life (persona) ----
-new const PERSONA_REG[][] = { "us", "uk", "de", "se", "pl", "ru", "br", "fr", "nl", "es", "au", "fi", "dk" }
+new const PERSONA_REG[][] = { "us", "uk", "de", "se", "pl", "ru", "br", "fr", "nl", "es", "au", "fi", "dk",
+	"hu", "th", "ro", "bg", "rs", "hr", "cz", "lt", "kz", "uz", "tr", "ua", "lv", "it", "pt", "cn", "tw", "jp", "kr" }
 new const PERSONA_CITY[][] = {
 		"seattle,chicago,houston,ohio,jersey,cali,florida,denver,boston,phoenix,atlanta,michigan,vegas,portland",
 		"london,manchester,leeds,glasgow,bristol,birmingham,liverpool,newcastle",
@@ -7100,7 +7103,26 @@ new const PERSONA_CITY[][] = {
 		"madrid,barcelona,valencia,sevilla,bilbao",
 		"sydney,melbourne,brisbane,perth,adelaide",
 		"helsinki,tampere,oulu,turku",
-		"copenhagen,aarhus,odense,aalborg" }
+		"copenhagen,aarhus,odense,aalborg",
+		"budapest,pest,debrecen,szeged,miskolc,pecs,gyor,nyiregyhaza,kecskemet,eger,sopron",
+		"bangkok,bkk,chiang mai,khon kaen,phuket,hat yai,korat,udon,pattaya,rangsit",
+		"bucuresti,cluj,iasi,timisoara,constanta,brasov,craiova,galati,ploiesti,oradea",
+		"sofia,plovdiv,varna,burgas,ruse,stara zagora,pleven",
+		"beograd,novi sad,nis,kragujevac,subotica,cacak",
+		"zagreb,split,rijeka,osijek,zadar,pula",
+		"praha,brno,ostrava,plzen,olomouc,liberec",
+		"vilnius,kaunas,klaipeda,siauliai,panevezys",
+		"almaty,astana,shymkent,karaganda,aktobe,pavlodar",
+		"tashkent,samarkand,bukhara,namangan,andijan,fergana",
+		"istanbul,ankara,izmir,bursa,antalya,adana,konya",
+		"kyiv,lviv,kharkiv,odesa,dnipro,zaporizhzhia",
+		"riga,daugavpils,liepaja,jelgava,ventspils",
+		"roma,milano,napoli,torino,bologna,firenze,palermo,bari",
+		"lisboa,porto,braga,coimbra,setubal,faro,aveiro",
+		"beijing,shanghai,guangzhou,shenzhen,chengdu,wuhan,hangzhou,nanjing",
+		"taipei,taichung,kaohsiung,tainan,hsinchu,taoyuan",
+		"tokyo,osaka,yokohama,nagoya,sapporo,fukuoka,kobe,kyoto",
+		"seoul,busan,incheon,daegu,daejeon,gwangju,suwon" }
 // The age a bot says it is, from gm_people's age trait ("" without gm_people) and its name's number: kid 13-15,
 // teen 15-19, adult 19-34, old 35-48, and about one old bot in ten (ELDER_PCT) a grandpa or grandma gamer of 72-88.
 // gm_botvoice gives each one a voice of that age (botchat_age: its kid band is 12-16, its very old voices are for 70+)
@@ -23147,7 +23169,8 @@ model_trait(bot, const key[], out[], len)
 		return
 	static const KEYS[][] = { "warmth", "ego", "temper", "talk", "humor", "age", "skill", "region", "style" }
 	static const VALS[][] = { "cold neutral warm", "humble normal showoff", "chill normal tilty", "silent quiet normal chatty spammer",
-		"none dry goofy troll", "kid teen adult old", "newbie average good pro", "us uk de se pl ru br fr nl es au fi dk",
+		"none dry goofy troll", "kid teen adult old", "newbie average good pro",
+		"us uk de se pl ru br fr nl es au fi dk lv tr ua cn ro bg rs hr cz sk hu lt it pt kz az uz vn id mn gr ee by ph my tw jp kr th",
 		"rusher roamer lurker careful camper awper knifer nader ninja objective weirdgun" }
 	for (new k = 0; k < sizeof KEYS; k++)
 	{
@@ -23156,7 +23179,7 @@ model_trait(bot, const key[], out[], len)
 		new v = people_get(bot, key)
 		if (v < 0)
 			return
-		new words[96], word[16], rest[96]
+		new words[160], word[16], rest[160]
 		copy(words, charsmax(words), VALS[k])
 		for (new i = 0; i <= v; i++)
 		{
@@ -23213,6 +23236,9 @@ model_card_line(bot, out[], len)
 		add(traits, charsmax(traits), fmt("%s%s", traits[0] ? " " : "", tr[6]))
 	new reg[24]
 	copy(reg, charsmax(reg), tr[7][0] ? tr[7] : "us")
+	// (the card names the 13 countries the model learned; a bot from one of 2.0.1's others is shown as before, "us")
+	if (!word_in("us uk de se pl ru br fr nl es au fi dk", reg))
+		copy(reg, charsmax(reg), "us")
 	static const NAT_R[][] = { "ru", "br", "pl", "de", "se", "es" }
 	static const NAT_W[][] = { "davai/blya", "kkkk/vlw", "kurwa", "scheisse", "fan", "jajaja" }
 	for (new i = 0; i < sizeof NAT_R; i++)

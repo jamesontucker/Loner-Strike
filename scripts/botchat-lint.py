@@ -33,7 +33,7 @@ TRAITS = {
     "age": "kid teen adult old",
     "skill": "newbie average good pro",
     "role": "regular drifter admin clan afk",
-    "region": "us uk de se pl ru br fr nl es au fi dk lv tr ua cn ro bg rs hr cz sk hu lt it pt kz az uz vn id mn gr ee by ph my tw jp kr",
+    "region": "us uk de se pl ru br fr nl es au fi dk lv tr ua cn ro bg rs hr cz sk hu lt it pt kz az uz vn id mn gr ee by ph my tw jp kr th",
     "style": "rusher roamer lurker careful camper awper knifer nader ninja objective weirdgun",
 }
 # people.ini's [hobbies] (gm_people; Loner-Strike's 16 when it has none)
