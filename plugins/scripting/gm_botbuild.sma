@@ -173,6 +173,10 @@
 // (a plot's walls along x run this much past each corner where they meet one of its walls along y. Each wall
 // stands outside its own line, so the square where two meet outside the corner was neither's: zombies crouched
 // in through it - aztec's plots, 0.65 builders a round knifed there before any breach, then the breaches)
+// (the balance's reach toward the zombies: the bots' damage on bot zombies down to this, then the hard doors' tries up to
+// this. Inferno's builders, staying in and out of reach since 2.0.1, won 78% of 40 rounds at 0.6 and 45, the old ends)
+#define BAL_DMG_LO 0.45
+#define BAL_TRY_HI 65
 #define PLOT_OFF   30.0                               // (in the fight a builder in a plot holds this far off its walls)
 #define PLOT_CORNER 40.0                               // (what blocks are left beside it there are under a player wide)
 #define PLOT_TOP   g_WallTop                           // (its walls: higher than anyone jumps)
@@ -3831,10 +3835,10 @@ adapt(bool:won)
 	new tstep = max(1, floatround(float(tries) * (floatpower(step, g) - 1.0)))
 	if (won)
 	{
-		if (d > 0.6)
+		if (d > BAL_DMG_LO)
 			to = d / floatpower(step, g)
 		else
-			tries = min(tries + tstep, 45)
+			tries = min(tries + tstep, BAL_TRY_HI)
 	}
 	else
 	{
@@ -3848,7 +3852,7 @@ adapt(bool:won)
 		set_pcvar_num(g_pZTry, tries)
 		log_amx("[botbuild] zombie bots get over a hard door %d times in 100 from now on (the least skilled)", tries)
 	}
-	to = floatclamp(to, 0.6, 6.0)
+	to = floatclamp(to, BAL_DMG_LO, 6.0)
 	if (to != d)
 	{
 		set_pcvar_float(pDmg, to)
@@ -3859,7 +3863,7 @@ adapt(bool:won)
 
 // ---- what adapt() learned, kept per map between visits ------------------------------------------------
 // Beside the map's saved bases (data/gamemodes/bases/<map>.bots): the bot builders' damage on bot zombies
-// (bb_bot_damage, 0.6-6.0: bots on bots only - people's damage never changes) and the hard doors' tries.
+// (bb_bot_damage, 0.45-6.0: bots on bots only - people's damage never changes) and the hard doors' tries.
 // A map comes back where it left off; with the start value the same for every map, five rounds didn't
 // settle it (castle and inferno want it lower, aztec and street higher). Kept only while the map's base
 // data is the same (its file, mesh, Base spots or saved bases changed: started over)
@@ -4054,11 +4058,11 @@ adapt_load()
 	g_AdExt = rate
 	new pDmg = get_cvar_pointer("bb_bot_damage")
 	if (pDmg)
-		set_pcvar_float(pDmg, floatclamp(dmg, 0.6, 6.0))
+		set_pcvar_float(pDmg, floatclamp(dmg, BAL_DMG_LO, 6.0))
 	if (tries >= 0)
-		set_pcvar_num(g_pZTry, clamp(tries, 4, 45))
+		set_pcvar_num(g_pZTry, clamp(tries, 4, BAL_TRY_HI))
 	log_amx("[botbuild] %s as last time: bot builders hit bot zombies %.2f times as hard, hard doors %d in 100 (%d rounds so far)",
-		g_SbMap, floatclamp(dmg, 0.6, 6.0), clamp(tries, 4, 45), rounds)
+		g_SbMap, floatclamp(dmg, BAL_DMG_LO, 6.0), clamp(tries, 4, BAL_TRY_HI), rounds)
 }
 
 adapt_save(Float:dmg, tries)
