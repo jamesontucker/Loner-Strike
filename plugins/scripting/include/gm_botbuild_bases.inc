@@ -3556,6 +3556,11 @@ door_draw()
 	if (mixed && get_pcvar_num(g_pAdapt))
 	{
 		new Float:f = floatclamp((g_AdRate - 0.5) / 0.25, -1.0, 1.0)
+		// (and with the bots' damage near its top - the balance nearly out of room to help the builders - as when the
+		// zombies win most: aztec and street ran at 4.7-5 of 6 with the doors drawn)
+		new Float:dmg = get_cvar_float("bb_bot_damage")
+		if (dmg > 4.5)
+			f = floatmin(f, -floatclamp(dmg - 4.5, 0.0, 1.0))
 		w[0] = floatround(w[0] * floatmax(0.0, 1.0 + 2.0 * f))
 		w[1] = floatround(w[1] * (1.0 - 0.5 * f))
 		if (f < 0.0)
