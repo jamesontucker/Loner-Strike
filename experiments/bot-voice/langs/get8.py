@@ -4,6 +4,7 @@
 #   neon/    NeonGecko's Common Voice VITS (Coqui): hr (Croatian; Serbian in Latin letters too), lt
 #   uz/      (--uz) UAzimov/Uzbek-tts-chatterbox (the final adapter, its normalizer) and the Chatterbox base it needs
 #            (ResembleAI/chatterbox t3_cfg, s3gen, ve, conds, the multilingual grapheme tokenizer)
+#   mtl/     (--mtl) Resemble AI's Chatterbox Multilingual (MIT)
 #   toolkit/ (--uz) gokhaneraslan/chatterbox-finetuning (Apache-2.0: the code that loads the adapter), one commit's zip,
 #            checked by sha256 before it's unpacked. v8uz.py puts it last on sys.path. What of it runs (src/chatterbox_
 #            tts.py and its models, src/model.py, src/config.py, src/utils.py) loads the local files and does inference:
@@ -19,6 +20,10 @@ REV = {'rhasspy/piper-voices': '6f75de497640247e030d7607ac2a5fe335b6f8e9',
        'ResembleAI/chatterbox': '5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18'}
 TOOLKIT = ('2a6aba38365782fce8258a6f51708ac19c8093ce', '560b57c60c291207edff3da76e7d26b5cf7a5253537f245097e0b36362b77abb')
 SHA = {
+    'mtl/conds.pt': '6552d70568833628ba019c6b03459e77fe71ca197d5c560cef9411bee9d87f4e',
+    'mtl/s3gen.pt': '9b9ff07e60b20c136e2b1b3d7563a24604e8d2c4c267888d1ee929dd0151d2a3',
+    'mtl/t3_mtl23ls_v2.safetensors': 'b1237586127ce98e7800a68e49938eb5092846862aabcb6e17b2fda7889a6c75',
+    'mtl/ve.pt': '4b16d836bc598509860f6fa068165a8bb5e9ac84f05582dfcf278a5a372879f1',
     'neon/hr/config.json': 'cc087a9f5740eca7ddf5c5edbda941ca40eb5a1dd48d22d958c0e6343132cbe5',
     'neon/hr/language_ids.json': 'c8900173946f87b2a49a5c9f7d81598eec9465cbe2e0a08e32c9f3cab715cd81',
     'neon/hr/model_file.pth.tar': '0ea69f52289742b86492efe1efee427b9c4ff0ce3a0c5de475ecc0b0d00f32c5',
@@ -105,4 +110,11 @@ if '--uz' in sys.argv:
             os.makedirs(os.path.dirname(f'{D}/toolkit/{rel}') or '.', exist_ok=True)
             open(f'{D}/toolkit/{rel}', 'wb').write(z.read(n))
         open(mark, 'w').write(TOOLKIT[0] + '\n'); print('got toolkit', TOOLKIT[0])
+if '--mtl' in sys.argv:
+    # (Chatterbox Multilingual, MIT: a candidate for the Serbian, Croatian and Lithuanian lines, read in a related language's
+    # letters, when NeonGecko's voices drop their first sounds)
+    for f in ('ve.pt', 't3_mtl23ls_v2.safetensors', 's3gen.pt', 'conds.pt'):
+        get('ResembleAI/chatterbox', f, f'mtl/{f}')
+    SHA['mtl/grapheme_mtl_merged_expanded_v1.json'] = SHA['uz/base/tokenizer.json']
+    get('ResembleAI/chatterbox', 'grapheme_mtl_merged_expanded_v1.json', 'mtl/grapheme_mtl_merged_expanded_v1.json')
 print('GET DONE')

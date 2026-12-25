@@ -8,7 +8,10 @@ isnat = lambda i: '_' in i and i.split('_')[-1].isdigit() and not i.startswith('
 ACCEPT = {'gg': ['gg', 'g g', 'gege', 'ge ge', 'gie gie', 'гг', 'ге ге', 'GG', 'gé gé', 'gė gė', 'гэ гэ', 'гэгэ', 'джи джи', 'gi gi', 'ghe ghe', 'ge-ge'], 'okay': ['ok', 'okay', 'okey', 'okej', 'okei', 'ок', 'окей'],
           'lol': ['lol', 'лол'], 'laugh': ['haha', 'hahaha', 'ha ha ha', 'ха ха'], 'uk_01': ['ок', 'окей', 'ok'], 'uk_04': ['ок', 'окей', 'ok', 'к'],
           'bg_02': ['ок', 'окей', 'ok', 'okay'], 'bg_11': ['ок', 'окей', 'ok', 'okay'], 'kk_01': ['ок', 'окей', 'ok', 'okay'], 'kk_13': ['ок', 'окей', 'ok', 'okay'],
-          'cs_04': ['oki', 'oky', 'okej', 'ok'], 'kk_16': ['гг', 'гэ гэ', 'gg'], 'kk_02': ['лол', 'lol']}
+          'cs_04': ['oki', 'oky', 'okej', 'ok'],
+          # (the English game phrase written as English: the right words, heard)
+          'niceone': ['nice shot', 'nice one'], 'nt': ['nice try'], 'wp': ['well played'], 'fullbuy': ['full buy'],
+          'glhf': ['good luck have fun', 'gl hf', 'glhf'], 'kk_16': ['гг', 'гэ гэ', 'gg'], 'kk_02': ['лол', 'lol']}
 out, codes = sys.argv[1], sys.argv[2].split(',')
 # (voices: "top=N" for the first N with a reference, instead of names)
 TOP = int(sys.argv[3][4:]) if len(sys.argv) > 3 and sys.argv[3].startswith('top=') else int(os.environ.get('V4_TOP', '99'))

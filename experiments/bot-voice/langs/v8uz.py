@@ -53,9 +53,10 @@ def say(eng, text, ref, k):
     a = w.squeeze(0).cpu().numpy().astype(np.float32)
     return a[int(0.15 * eng.sr):], eng.sr
 
-def lines(eng, jf, rf):
+def lines(eng, jf, rf, out='wav'):
+    """out: the folder in V8_W the takes go to (a comparison run keeps its own)"""
     J = json.load(open(jf, encoding='utf-8')); res = json.load(open(rf, encoding='utf-8')) if os.path.exists(rf) else {}
-    OUT = W + '/wav'; n = 0
+    OUT = W + '/' + out; n = 0
     def save():
         tmp = rf + '.tmp'; json.dump(res, open(tmp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1); os.replace(tmp, rf)
     todo = [j for j in J['jobs'] if j['code'] == 'uz' and not (res.get(j['id']) or {}).get('done') and (st.get(j['voice']) or {}).get('ref')]
@@ -105,7 +106,7 @@ def bake(eng):
 if __name__ == '__main__':
     try:
         if sys.argv[1] == 'lines':
-            lines(load(), sys.argv[2], sys.argv[3])
+            lines(load(), sys.argv[2], sys.argv[3], *sys.argv[4:5])
         elif sys.argv[1] == 'bake':
             bake(load())
     finally:

@@ -91,9 +91,10 @@ def design(m, names):
         save_state()
     log('DESIGN DONE', sum(1 for n in names if st.get(n, {}).get('ref')), 'of', len(names), 'with a reference')
 
-def lines(m, jf, rf):
+def lines(m, jf, rf, out='wav'):
+    """(pack 2g: out, the folder in V8_W the takes go to: a comparison run keeps its own)"""
     J = json.load(open(jf, encoding='utf-8')); res = json.load(open(rf, encoding='utf-8')) if os.path.exists(rf) else {}
-    sr = m.tts_model.sample_rate; OUT = W + '/wav'; n = 0
+    sr = m.tts_model.sample_rate; OUT = W + '/' + out; n = 0
     def save():
         tmp = rf + '.tmp'; json.dump(res, open(tmp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1); os.replace(tmp, rf)
     todo = [j for j in J['jobs'] if not (res.get(j['id']) or {}).get('done') and st.get(j['voice'], {}).get('ref')]
@@ -158,7 +159,7 @@ if __name__ == '__main__':
         elif mode == 'bake':
             bake(load(), sys.argv[2].split(','))
         elif mode == 'lines':
-            lines(load(), sys.argv[2], sys.argv[3])
+            lines(load(), sys.argv[2], sys.argv[3], *sys.argv[4:5])
     finally:
         if DEV != 'cpu':
             drop_lock()
