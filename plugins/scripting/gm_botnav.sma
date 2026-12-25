@@ -264,6 +264,21 @@ new bool:g_WasFly[33]
 new Float:g_FallFrom[33][3], bool:g_FallAir[33], bool:g_FallLad[33], g_FallSt[33], bool:g_FallRel[33], g_FallWpLad[33]
 new g_CmdBtn[33], Float:g_CmdFwd[33], Float:g_CmdSide[33], Float:g_CmdAng[33][3], bool:g_FlyNow[33]
 new g_WpLad[33] = { -1, ... }                     // the waypoint is a ladder: which link (-1 none)
+// Jump links (maps/<map>.jmp, found offline by simulating the jumps over the map's hulls - jumps/jumpfind.py): a running
+// jump, a duck jump, a long jump or a count jump from a takeoff point in one area to a landing in another the mesh
+// has no walk between. Taken by bots a caller lets (botnav_set_jumps): every link, or only ones they've seen someone
+// on their side's other team take (a seeker after a hider's jump), up to a kind, with a miss now and then by skill
+#define MAX_JUMPS 1024
+#define JUMP_V 268.3
+new g_Jumps, g_JmpA[MAX_JUMPS], g_JmpB[MAX_JUMPS], g_JmpKind[MAX_JUMPS], Float:g_JmpO[MAX_JUMPS][3], Float:g_JmpYaw[MAX_JUMPS]
+new Float:g_JmpSpeed[MAX_JUMPS], bool:g_JmpDuck[MAX_JUMPS], Float:g_JmpRun[MAX_JUMPS], Float:g_JmpMiss[MAX_JUMPS], Float:g_JmpL[MAX_JUMPS][3]
+new g_JmpOk[MAX_JUMPS], g_JmpBad[MAX_JUMPS], g_JmpSeen[MAX_JUMPS]        // (seen: a bit per team that saw it taken)
+new g_JFirst[MAX_AREAS + 1], g_JList[MAX_JUMPS]
+new g_JmpFails[33][MAX_JUMPS]
+new g_JumpMode[33], g_JumpMax[33], g_JumpSkill[33]          // (mode 0 none, 1 every link, 2 only ones its team saw)
+new g_WpJmp[33] = { -1, ... }, Float:g_JmpAirAt[33], Float:g_JmpDuckAt[33], Float:g_JmpStartAt[33], g_JmpUsed[33]
+new g_UseJmp, g_JmpMaxKind, g_JmpSeenBit, g_RouteId
+new g_FloodJmp, g_FloodJmpBit                               // (floods: 0 no jumps, 1 all, 2 only those seen by g_FloodJmpBit)
 new bool:g_UseLad                                  // (astar: this search may climb)
 new bool:g_SafeDrops                               // (astar: this search keeps off drops that hurt - BN_LADDERS or BN_SAFE,
                                                    // ladders on the map or not: a map with none had no drop rule at all)
@@ -287,6 +302,7 @@ public plugin_init()
 	register_srvcmd("botnav_trace", "cmd_trace")
 	register_srvcmd("botnav_route", "cmd_route")
 	register_srvcmd("botnav_near", "cmd_near")
+	register_srvcmd("botnav_jumptest", "cmd_jumptest")
 	g_MaxPlayers = get_maxplayers()
 	g_pGravity = get_cvar_pointer("sv_gravity")
 	g_pFallDmg = get_cvar_pointer("mp_falldamage")
@@ -295,6 +311,7 @@ public plugin_init()
 public plugin_cfg()
 {
 	load_mesh()
+	load_jumps()
 	mark_deadly()
 	if (get_pcvar_num(g_pJumpLinks))
 	{
@@ -328,6 +345,9 @@ public plugin_natives()
 	register_native("botnav_ladder_near", "n_ladder_near")
 	register_native("botnav_smoke_between", "n_smoke_between")
 	register_native("botnav_set_bhop", "n_set_bhop")
+	register_native("botnav_set_jumps", "n_set_jumps")
+	register_native("botnav_flood_jumps", "n_flood_jumps")
+	register_native("botnav_jump_count", "n_jump_count")
 	register_native("botnav_farthest", "n_farthest")
 	register_native("botnav_route", "n_route")
 	register_native("botnav_set_speed", "n_set_speed")
@@ -342,6 +362,7 @@ public ev_newround()
 	if (!g_Loaded)
 	{
 		load_mesh()
+		load_jumps()
 		if (get_pcvar_num(g_pJumpLinks))
 		{
 			link_ladders()
@@ -1147,6 +1168,25 @@ astar(s, g, &bool:reached)
 			g_Parent[b] = a
 			heap_push(b, cost + center_dist(b, g))
 		}
+		// (jump links from here, for a bot let take them)
+		if (g_UseJmp)
+			for (new k = g_JFirst[a], end = g_JFirst[a + 1]; k < end; k++)
+			{
+				new j = g_JList[k], b = g_JmpB[j]
+				if (g_DoneAt[b] == g_Search || !jump_usable(j))
+					continue
+				new Float:dropJ = g_JmpO[j][2] - g_JmpL[j][2]
+				if (g_SafeDrops && fall_damage(dropJ) >= g_HpAt[a] - 15.0)
+					continue
+				new Float:cost = g_Cost[a] + jump_cost(j) + (g_SafeDrops ? fall_damage(dropJ) * 15.0 : 0.0)
+				if (g_SeenAt[b] == g_Search && cost >= g_Cost[b])
+					continue
+				g_SeenAt[b] = g_Search
+				g_Cost[b] = cost
+				g_HpAt[b] = g_HpAt[a] - fall_damage_flat(dropJ)
+				g_Parent[b] = a
+				heap_push(b, cost + center_dist(b, g))
+			}
 		// (a route that may climb: up or down the ladders beside this area)
 		if (!g_UseLad || !g_OnLad[a])
 			continue
@@ -1654,6 +1694,93 @@ bool:is_ridge(a, b)
 	return false
 }
 
+load_jumps()
+{
+	g_Jumps = 0
+	arrayset(g_JFirst, 0, MAX_AREAS + 1)
+	for (new i = 1; i <= 32; i++)
+		arrayset(g_JmpFails[i], 0, MAX_JUMPS)
+	if (!g_Loaded)
+		return
+	new map[64], path[96]
+	get_mapname(map, charsmax(map))
+	formatex(path, charsmax(path), "maps/%s.jmp", map)
+	new f = fopen(path, "rt", true)
+	if (!f)
+		return
+	new line[256], t[15][16]
+	while (!feof(f) && g_Jumps < MAX_JUMPS)
+	{
+		fgets(f, line, charsmax(line))
+		trim(line)
+		if (!line[0] || line[0] == '#')
+			continue
+		if (parse(line, t[0], 15, t[1], 15, t[2], 15, t[3], 15, t[4], 15, t[5], 15, t[6], 15, t[7], 15, t[8], 15, t[9], 15,
+			t[10], 15, t[11], 15, t[12], 15, t[13], 15, t[14], 15) < 15)
+			continue
+		new ia = str_to_num(t[0]), ib = str_to_num(t[1])
+		if (ia < 0 || ia >= MAX_IDMAP || ib < 0 || ib >= MAX_IDMAP || g_IdMap[ia] < 0 || g_IdMap[ib] < 0)
+			continue
+		new j = g_Jumps
+		g_JmpA[j] = g_IdMap[ia]
+		g_JmpB[j] = g_IdMap[ib]
+		g_JmpKind[j] = str_to_num(t[2])
+		for (new k = 0; k < 3; k++)
+		{
+			g_JmpO[j][k] = str_to_float(t[3 + k])
+			g_JmpL[j][k] = str_to_float(t[12 + k])
+		}
+		g_JmpYaw[j] = str_to_float(t[6])
+		g_JmpSpeed[j] = str_to_float(t[7])
+		g_JmpDuck[j] = str_to_num(t[8]) != 0
+		g_JmpRun[j] = str_to_float(t[9])
+		g_JmpMiss[j] = str_to_float(t[11])
+		g_JmpOk[j] = g_JmpBad[j] = g_JmpSeen[j] = 0
+		g_Jumps++
+	}
+	fclose(f)
+	// (each area's links out, in a list)
+	new n = 0
+	for (new a = 0; a < g_Areas; a++)
+	{
+		g_JFirst[a] = n
+		for (new j = 0; j < g_Jumps; j++)
+			if (g_JmpA[j] == a)
+				g_JList[n++] = j
+	}
+	g_JFirst[g_Areas] = n
+	log_amx("Bot navigation: %d jump links from %s", g_Jumps, path)
+}
+
+// The jump link a route takes from a to b (-1 none: they're joined on foot or by a ladder)
+jump_between(a, b)
+{
+	for (new k = g_JFirst[a], end = g_JFirst[a + 1]; k < end; k++)
+		if (g_JmpB[g_JList[k]] == b)
+			return g_JList[k]
+	return -1
+}
+
+// Whether route searches now may take jump link j (g_UseJmp, g_JmpMaxKind, g_JmpSeenBit, g_RouteId: compute_path's)
+bool:jump_usable(j)
+{
+	if (g_JmpKind[j] > g_JmpMaxKind)
+		return false
+	if (g_JmpSeenBit && !(g_JmpSeen[j] & g_JmpSeenBit))
+		return false
+	if (g_RouteId >= 1 && g_RouteId <= 32 && g_JmpFails[g_RouteId][j] >= 2)
+		return false                    // (this bot missed it twice: not for it)
+	if (g_JmpBad[j] >= 6 && g_JmpBad[j] > g_JmpOk[j] * 2)
+		return false                    // (nobody makes it)
+	return true
+}
+
+Float:jump_cost(j)
+{
+	new Float:dx = g_JmpL[j][0] - g_JmpO[j][0], Float:dy = g_JmpL[j][1] - g_JmpO[j][1]
+	return floatsqroot(dx * dx + dy * dy) + 60.0 + float(g_JmpKind[j]) * 25.0
+}
+
 // (farther: stop there - the areas beyond stay -1; 0 none. A flood for what's near is that much less work)
 flood(slot, s, bool:ladders = false, Float:farther = 0.0)
 {
@@ -1702,6 +1829,19 @@ flood_from(slot, const seeds[], nseeds, bool:ladders = false, Float:farther = 0.
 			g_Cost[b] = cost
 			heap_push(b, cost)
 		}
+		if (g_FloodJmp)
+			for (new k = g_JFirst[a], end = g_JFirst[a + 1]; k < end; k++)
+			{
+				new j = g_JList[k], b = g_JmpB[j]
+				if (g_DoneAt[b] == g_Search || (g_FloodJmp == 2 && !(g_JmpSeen[j] & g_FloodJmpBit)))
+					continue
+				new Float:cost = g_Cost[a] + jump_cost(j)
+				if (g_SeenAt[b] == g_Search && cost >= g_Cost[b])
+					continue
+				g_SeenAt[b] = g_Search
+				g_Cost[b] = cost
+				heap_push(b, cost)
+			}
 		if (!ladders || !g_OnLad[a])
 			continue
 		for (new l = 0; l < g_LadN; l++)
@@ -1751,7 +1891,13 @@ compute_path(id)
 	g_RouteHp = float(get_user_health(id))
 	g_Hurry = (g_Flags[id] & BN_HURRY) != 0
 	g_DownOnly = (g_Flags[id] & BN_LADDOWN) != 0
+	g_UseJmp = g_JumpMode[id] > 0 && g_Jumps > 0
+	g_JmpMaxKind = g_JumpMax[id]
+	g_JmpSeenBit = (g_JumpMode[id] == 2) ? (1 << clamp(get_user_team(id) - 1, 0, 3)) : 0
+	g_RouteId = id
 	new last = astar(s, g, reached)
+	g_UseJmp = 0
+	g_RouteId = 0
 	g_UseLad = false
 	g_SafeDrops = false
 	g_RouteHp = 100.0
@@ -1809,6 +1955,8 @@ set_waypoint(id, w, const Float:org[3])
 	g_WpDuck[id] = false
 	g_WpJumpV[id] = 270.0
 	g_WpLad[id] = -1
+	g_WpJmp[id] = -1
+	g_JmpAirAt[id] = 0.0
 	g_WpAt[id] = get_gametime()
 	g_LadNearAt[id] = 0.0
 	g_LadZAt[id] = 0.0
@@ -1830,6 +1978,21 @@ set_waypoint(id, w, const Float:org[3])
 	{
 		new a = g_Path[id][w - 1], b = g_Path[id][w]
 		portal(a, b, org, g_Wp[id])
+		// (a jump link: to its takeoff, then the run-up and the jump - jump_frame)
+		new jl = (g_JumpMode[id] > 0 && !has_link(a, b) && ladder_between(a, b) < 0) ? jump_between(a, b) : -1
+		if (jl >= 0)
+		{
+			g_WpJmp[id] = jl
+			g_Wp[id][0] = g_JmpO[jl][0]
+			g_Wp[id][1] = g_JmpO[jl][1]
+			g_Wp[id][2] = g_JmpO[jl][2] - 36.0
+			g_JmpStartAt[id] = get_gametime()
+			g_Aim[id] = g_Wp[id]
+			g_AimW[id] = w
+			g_Best[id] = 999999.0
+			g_ProgressAt[id] = get_gametime()
+			return
+		}
 		new lad = (g_Flags[id] & BN_LADDERS) ? ladder_between(a, b) : -1
 		if (lad >= 0)
 		{
@@ -2086,6 +2249,156 @@ bool:ladder_stalled(id, const Float:org[3], Float:now)
 
 // (botnav_debug: a fall that hurts - from where, to where, what was driving the bot. Landing more than 200
 // below where it last stood; a ladder on the way down doesn't count)
+// A jump link's frame (fw_postthink): onto the line behind the takeoff, the run-up along it at the link's speed, the jump
+// at the takeoff point (and the duck in the air - fw_cmdstart), then where it lands. true: this frame's move is done
+bool:jump_frame(id, Float:vel[3])
+{
+	new j = g_WpJmp[id]
+	new Float:o[3], Float:now = get_gametime()
+	pev(id, pev_origin, o)
+	new bool:ground = (pev(id, pev_flags) & FL_ONGROUND) != 0
+	if (g_JmpAirAt[id] > 0.0)
+	{
+		if (ground && now - g_JmpAirAt[id] > 0.15)
+		{
+			// (landed: on the far area - or level with it, inside its box - or not)
+			new b = g_JmpB[j]
+			new Float:feet = o[2] - ((pev(id, pev_flags) & FL_DUCKING) ? 18.0 : 36.0)
+			new bool:ok = in_area(b, o) || (o[0] > g_AX0[b] - 16.0 && o[0] < g_AX1[b] + 16.0 && o[1] > g_AY0[b] - 16.0 && o[1] < g_AY1[b] + 16.0
+				&& floatabs(feet - area_z(b, o[0], o[1])) < 30.0)
+			jump_result(id, ok, o)
+			return false
+		}
+		if (now - g_JmpAirAt[id] > 2.5)
+		{
+			jump_result(id, false, o)
+			return false
+		}
+		return true                      // (in the air: its flight is its own)
+	}
+	if (!ground)
+		return false
+	new Float:dx = floatcos(g_JmpYaw[j], degrees), Float:dy = floatsin(g_JmpYaw[j], degrees)
+	new Float:rx = o[0] - g_JmpO[j][0], Float:ry = o[1] - g_JmpO[j][1]
+	new Float:along = rx * dx + ry * dy, Float:lat = -rx * dy + ry * dx
+	new Float:run = g_JmpRun[j]
+	if (floatabs(lat) <= 12.0 && along >= -run - 24.0 && along <= 8.0)
+	{
+		// (on the line: the run-up at its speed, nudged onto the line)
+		new Float:sp = g_JmpSpeed[j]
+		vel[0] = dx * sp + dy * lat * 6.0
+		vel[1] = dy * sp - dx * lat * 6.0
+		if (along >= -6.0)
+		{
+			// (the takeoff - with a miss now and then below the best, never where a miss could kill)
+			new Float:yaw = g_JmpYaw[j], Float:spd = sp
+			if (g_JumpSkill[id] < 3 && g_JmpMiss[j] < 200.0)
+			{
+				new Float:err = float(3 - g_JumpSkill[id])
+				yaw += random_float(-1.2, 1.2) * err
+				spd += random_float(-5.0, 5.0) * err
+			}
+			vel[0] = floatcos(yaw, degrees) * spd
+			vel[1] = floatsin(yaw, degrees) * spd
+			vel[2] = JUMP_V
+			g_JmpAirAt[id] = now
+			g_JmpDuckAt[id] = g_JmpDuck[j] ? now + 0.1 : 0.0
+			jump_seen(id, j)
+			if (g_pDebug && get_pcvar_num(g_pDebug))
+				log_amx("Bot navigation: %d JUMP %d kind %d from %.0f %.0f %.0f at %.0f", id, j, g_JmpKind[j], o[0], o[1], o[2], floatsqroot(vel[0] * vel[0] + vel[1] * vel[1]))
+		}
+		set_pev(id, pev_velocity, vel)
+		return true
+	}
+	// (to the start of the run-up, then the run-up: walk there)
+	new Float:tx, Float:ty
+	if (floatabs(lat) > 12.0 || along < -run - 24.0 || along > 8.0)
+	{
+		tx = g_JmpO[j][0] - dx * (run + 8.0)
+		ty = g_JmpO[j][1] - dy * (run + 8.0)
+	}
+	else
+	{
+		tx = g_JmpO[j][0]
+		ty = g_JmpO[j][1]
+	}
+	new Float:ex = tx - o[0], Float:ey = ty - o[1], Float:l = floatsqroot(ex * ex + ey * ey)
+	if (l < 4.0)
+	{
+		// (at the run-up's start: face along it and go)
+		vel[0] = dx * 250.0
+		vel[1] = dy * 250.0
+	}
+	else
+	{
+		new Float:sp = floatmin(250.0, floatmax(80.0, l * 5.0))
+		vel[0] = ex / l * sp
+		vel[1] = ey / l * sp
+		// (not off an edge on the way there)
+		if (ledge_ahead(id, o, vel[0], vel[1]))
+		{
+			vel[0] = vel[1] = 0.0
+			if (now - g_JmpStartAt[id] > 4.0)
+			{
+				jump_result(id, false, o)
+				return false
+			}
+		}
+	}
+	set_pev(id, pev_velocity, vel)
+	return true
+}
+
+// A jump link's outcome: counted (for every bot, and against this one if missed), and on along the route - or a new one
+jump_result(id, bool:ok, const Float:o[3])
+{
+	new j = g_WpJmp[id]
+	if (j < 0)
+		return
+	g_JmpAirAt[id] = 0.0
+	g_JmpDuckAt[id] = 0.0
+	g_JmpUsed[id]++
+	if (ok)
+		g_JmpOk[j]++
+	else
+	{
+		g_JmpBad[j]++
+		g_JmpFails[id][j]++
+	}
+	if (g_pDebug && get_pcvar_num(g_pDebug))
+		log_amx("Bot navigation: %d JUMP %s %d kind %d (%d of %d made it), at %.0f %.0f %.0f", id, ok ? "ok" : "missed", j, g_JmpKind[j],
+			g_JmpOk[j], g_JmpOk[j] + g_JmpBad[j], o[0], o[1], o[2])
+	g_WpJmp[id] = -1
+	if (ok)
+		set_waypoint(id, g_W[id] + 1, o)
+	else
+	{
+		g_State[id] = BN_PENDING
+		g_WaitUntil[id] = 0.0
+	}
+}
+
+// Someone on the other team that sees a bot take a jump link knows it from then on
+jump_seen(id, j)
+{
+	new Float:me[3], Float:them[3], team = get_user_team(id)
+	pev(id, pev_origin, me)
+	for (new i = 1; i <= g_MaxPlayers; i++)
+	{
+		if (i == id || !is_user_alive(i) || get_user_team(i) == team)
+			continue
+		pev(i, pev_origin, them)
+		if (get_distance_f(me, them) > 1500.0)
+			continue
+		them[2] += 17.0
+		engfunc(EngFunc_TraceLine, them, me, IGNORE_MONSTERS, i, 0)
+		new Float:frac
+		get_tr2(0, TR_flFraction, frac)
+		if (frac >= 1.0)
+			g_JmpSeen[j] |= 1 << clamp(get_user_team(i) - 1, 0, 3)
+	}
+}
+
 fall_watch(id)
 {
 	new Float:o[3]
@@ -2165,6 +2478,8 @@ public fw_postthink(id)
 		return FMRES_IGNORED
 	}
 
+	if (!g_Released[id] && g_WpJmp[id] >= 0 && g_W[id] < g_PathLen[id] && jump_frame(id, vel))
+		return FMRES_IGNORED
 	// a route's ladder: up or down it to the floor of the area at its other end, then off onto that area. On it the
 	// command moves the bot (fw_cmdstart); here, getting on at its top, and off at its top
 	if (!g_Released[id] && g_WpLad[id] >= 0 && g_W[id] < g_PathLen[id])
@@ -2537,6 +2852,17 @@ public fw_cmdstart(id, uc, seed)
 		set_pev(id, pev_angles, ang)
 		return FMRES_IGNORED
 	}
+	if (g_WpJmp[id] >= 0 && g_JmpAirAt[id] > 0.0 && is_user_alive(id) && !g_Released[id])
+	{
+		// (a jump link's flight: no keys but the duck, when it ducks)
+		new buttons = get_uc(uc, UC_Buttons) & ~(IN_JUMP | IN_FORWARD | IN_BACK | IN_MOVELEFT | IN_MOVERIGHT | IN_DUCK | IN_ATTACK | IN_ATTACK2)
+		if (g_JmpDuckAt[id] > 0.0 && get_gametime() >= g_JmpDuckAt[id])
+			buttons |= IN_DUCK
+		set_uc(uc, UC_Buttons, buttons)
+		set_uc(uc, UC_ForwardMove, 0.0)
+		set_uc(uc, UC_SideMove, 0.0)
+		return FMRES_IGNORED
+	}
 	if (g_State[id] == BN_HOLD)
 	{
 		// keep still means still: no hopping, and none of its brain's keys either. The velocity is zeroed after
@@ -2839,6 +3165,15 @@ public task_tick()
 		new here = g_Path[id][w - 1], next = g_Path[id][w < n ? w : n - 1]
 		// (at a ladder of its route the bot is often in neither area - the ladder's foot is beside the first,
 		// its top far above: that's not off the route)
+		// (a jump link: jump_frame watches it - its own time limit)
+		if (g_WpJmp[id] >= 0)
+		{
+			g_ProgressAt[id] = now
+			g_OffTicks[id] = 0
+			if (now - g_JmpStartAt[id] > 8.0 && g_JmpAirAt[id] <= 0.0)
+				jump_result(id, false, org)
+			continue
+		}
 		if ((pev(id, pev_flags) & FL_ONGROUND) && !in_area(here, org) && !in_area(next, org)
 			&& !(g_WpLad[id] >= 0 && dist2d(org, g_Wp[id]) < 160.0))
 		{
@@ -3038,6 +3373,34 @@ bool:smoke_between(const Float:a[3], const Float:b[3])
 }
 
 // botnav_set_bhop(id, Float:maxspeed): hops down straight stretches of a run (BN_HURRY) up to that speed; 0 off
+// botnav_set_jumps(id, mode, maxkind, skill): 0 no jump links, 1 every one, 2 only ones its team has seen taken; kinds
+// up to maxkind (1 running jump, 2 duck jump, 3 long jump, 4 count jump); skill 0-3 (a miss now and then below 3,
+// never on a link whose miss could kill)
+public n_set_jumps(plugin, params)
+{
+	new id = get_param(1)
+	if (1 <= id <= 32)
+	{
+		g_JumpMode[id] = get_param(2)
+		g_JumpMax[id] = get_param(3)
+		g_JumpSkill[id] = clamp(get_param(4), 0, 3)
+	}
+	return 1
+}
+
+// botnav_flood_jumps(mode, team): the floods after this take jump links (0 none, 1 all, 2 those team has seen taken)
+public n_flood_jumps(plugin, params)
+{
+	g_FloodJmp = get_param(1)
+	g_FloodJmpBit = params >= 2 ? (1 << clamp(get_param(2) - 1, 0, 3)) : 0
+	return 1
+}
+
+public n_jump_count(plugin, params)
+{
+	return g_Jumps
+}
+
 public n_set_bhop(plugin, params)
 {
 	new id = get_param(1)
@@ -3734,6 +4097,49 @@ public cmd_send()
 	g_Released[id] = false
 	g_Stuck[id] = 0
 	log_amx("botnav_send %d to %.0f %.0f %.0f flags %d", id, to[0], to[1], to[2], g_Flags[id])
+	return PLUGIN_HANDLED
+}
+
+// botnav_jumptest <bot> <link>: the bot put at the start of the link's run-up and sent to its landing, jump links on at
+// the best skill (a test: botnav_debug 1 logs the jump and whether it made it)
+public cmd_jumptest()
+{
+	new arg[16]
+	read_argv(1, arg, charsmax(arg))
+	new id = str_to_num(arg)
+	read_argv(2, arg, charsmax(arg))
+	new j = str_to_num(arg)
+	if (!g_Loaded || !valid_bot(id) || !is_user_alive(id) || j < 0 || j >= g_Jumps)
+	{
+		log_amx("botnav_jumptest: no bot %d, or no link %d", id, j)
+		return PLUGIN_HANDLED
+	}
+	new Float:dx = floatcos(g_JmpYaw[j], degrees), Float:dy = floatsin(g_JmpYaw[j], degrees), Float:o[3], Float:z[3]
+	o[0] = g_JmpO[j][0] - dx * (g_JmpRun[j] + 8.0)
+	o[1] = g_JmpO[j][1] - dy * (g_JmpRun[j] + 8.0)
+	o[2] = g_JmpO[j][2] + 1.0
+	set_pev(id, pev_origin, o)
+	set_pev(id, pev_velocity, z)
+	g_JumpMode[id] = 1
+	g_JumpMax[id] = 4
+	g_JumpSkill[id] = 3
+	arrayset(g_JmpFails[id], 0, MAX_JUMPS)
+	g_Goal[id] = g_JmpL[j]
+	g_Goal[id][2] -= 36.0
+	g_Flags[id] = BN_CAREFUL | BN_HURRY
+	g_WaitUntil[id] = 0.0
+	g_Released[id] = false
+	g_Stuck[id] = 0
+	// (its route: just the link's two areas, so that's the jump it takes)
+	g_Path[id][0] = g_JmpA[j]
+	g_Path[id][1] = g_JmpB[j]
+	g_PathLen[id] = 2
+	g_Partial[id] = false
+	g_Truncated[id] = false
+	g_State[id] = BN_MOVING
+	g_AimW[id] = 0
+	set_waypoint(id, 1, o)
+	log_amx("botnav_jumptest %d link %d kind %d (area %d to %d)", id, j, g_JmpKind[j], g_AId[g_JmpA[j]], g_AId[g_JmpB[j]])
 	return PLUGIN_HANDLED
 }
 

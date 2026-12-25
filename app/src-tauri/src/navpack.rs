@@ -58,6 +58,10 @@ pub struct PackMap {
     /// the surf lines for this map (<map>.lss), on surf maps; empty: none
     #[serde(default)]
     pub lss_sha256: String,
+    /// the map's jump links (<map>.jmp: running, duck, long and count jumps the nav has no walk for, flown
+    /// over the map's own hulls and tried in the game); empty: none
+    #[serde(default)]
+    pub jmp_sha256: String,
 }
 
 #[derive(Deserialize, Debug)]
@@ -75,7 +79,7 @@ pub enum Step {
     /// the pack's nav is there but its map knowledge is missing, unfinished or broken: only that
     /// goes in (the nav keeps its date, so it isn't sent to every server again)
     Knowledge,
-    /// the pair's there and whole, but not the pack's surf lines: only those go in
+    /// the pair's there and whole, but not the pack's surf lines or jump links: only those go in
     Lines,
 }
 
@@ -114,7 +118,7 @@ fn find(dir: &Path, stem: &str, ext: &str) -> Option<PathBuf> {
 /// in on their own too wherever the pair doesn't (they're for the map and its physics, not a nav:
 /// next to a hand-made nav as well).
 pub fn step_for(maps_dir: &Path, m: &PackMap) -> Option<Step> {
-    pair_step(maps_dir, m).or_else(|| (bsp_matches(maps_dir, m) && lines_due(maps_dir, m)).then_some(Step::Lines))
+    pair_step(maps_dir, m).or_else(|| (bsp_matches(maps_dir, m) && (lines_due(maps_dir, m) || jumps_due(maps_dir, m))).then_some(Step::Lines))
 }
 
 /// The map's name as its .bsp is written there (the list's names are lower case; a map file can be hnscn_SMario.bsp,
@@ -200,6 +204,12 @@ fn pair_step(maps_dir: &Path, m: &PackMap) -> Option<Step> {
 /// checked; the brain never writes over a file that's there, so this happens once).
 fn lines_due(maps_dir: &Path, m: &PackMap) -> bool {
     !m.lss_sha256.is_empty() && !find(maps_dir, &m.map, "lss").and_then(|p| std::fs::read(p).ok()).is_some_and(|x| sha_hex(&x).eq_ignore_ascii_case(&m.lss_sha256))
+}
+
+/// Whether the pack's jump links should go in: it has some for this map and the map's .jmp isn't them (missing, or
+/// an older pack's: the plugin only reads the file, nothing in the game writes one)
+fn jumps_due(maps_dir: &Path, m: &PackMap) -> bool {
+    !m.jmp_sha256.is_empty() && !find(maps_dir, &m.map, "jmp").and_then(|p| std::fs::read(p).ok()).is_some_and(|x| sha_hex(&x).eq_ignore_ascii_case(&m.jmp_sha256))
 }
 
 /// How a pack file comes down: in parts (HTTP ranges), each part asked for with its own wait, so a
@@ -350,6 +360,17 @@ fn install(game_dir: &Path, maps_dir: &Path, m: &PackMap, step: &Step, fetch: &d
     } else {
         None
     };
+    // (the jump links the same way)
+    let jmp = if jumps_due(maps_dir, m) {
+        match fetch(&format!("{FILE_BASE}{}.jmp", m.map)) {
+            Ok(x) if sha_hex(&x).eq_ignore_ascii_case(&m.jmp_sha256) => Some(x),
+            Ok(_) if *step == Step::Lines => return Err(format!("{}.jmp didn't download whole", m.map)),
+            Err(e) if *step == Step::Lines => return Err(e),
+            _ => None,
+        }
+    } else {
+        None
+    };
     let _pass = PASS.lock().unwrap_or_else(|p| p.into_inner());
     if !keep_going(game_dir) {
         return Ok(false);
@@ -367,6 +388,11 @@ fn install(game_dir: &Path, maps_dir: &Path, m: &PackMap, step: &Step, fetch: &d
         let lss_dest = find(maps_dir, &m.map, "lss").unwrap_or_else(|| maps_dir.join(format!("{stem}.lss")));
         ledger.note(game_dir, &lss_dest)?;
         write_whole(&lss_dest, lss).map_err(|e| format!("couldn't save {}.lss ({e})", m.map))?;
+    }
+    if let Some(jmp) = &jmp {
+        let jmp_dest = find(maps_dir, &m.map, "jmp").unwrap_or_else(|| maps_dir.join(format!("{stem}.jmp")));
+        ledger.note(game_dir, &jmp_dest)?;
+        write_whole(&jmp_dest, jmp).map_err(|e| format!("couldn't save {}.jmp ({e})", m.map))?;
     }
     // (map knowledge first: a nav without its own knowledge would have the brain rebuild it)
     if *step != Step::Lines {
@@ -471,7 +497,7 @@ fn shipped() -> std::collections::HashSet<String> {
     let mut set: std::collections::HashSet<String> = SHIPPED.lines().map(str::trim).filter(|l| l.len() == 64 && !l.starts_with('#')).map(str::to_string).collect();
     if let Some(list) = std::fs::read(sys::app_dir().join(LAST_LIST)).ok().and_then(|b| serde_json::from_slice::<PackList>(&b).ok()) {
         for m in list.maps {
-            set.extend([m.nav_sha256, m.lsv_sha256, m.lss_sha256].into_iter().filter(|h| h.len() == 64).map(|h| h.to_ascii_lowercase()));
+            set.extend([m.nav_sha256, m.lsv_sha256, m.lss_sha256, m.jmp_sha256].into_iter().filter(|h| h.len() == 64).map(|h| h.to_ascii_lowercase()));
         }
     }
     set
@@ -479,7 +505,7 @@ fn shipped() -> std::collections::HashSet<String> {
 
 fn pack_file(name: &str) -> bool {
     let n = name.to_ascii_lowercase();
-    n.ends_with(".nav") || n.ends_with(".lsv") || n.ends_with(".lss")
+    n.ends_with(".nav") || n.ends_with(".lsv") || n.ends_with(".lss") || n.ends_with(".jmp")
 }
 
 fn game_id(game_dir: &Path) -> String {
@@ -784,7 +810,7 @@ mod tests {
         // record folder the pack's ledger refuses to note a file - "Loner-Strike isn't set up in this game")
         std::fs::create_dir_all(hl.join("czero").join(crate::setup::record::RECORD_DIR)).unwrap();
         let packed = nav(5, 500, 12);
-        let m = |name: &str| PackMap { map: name.into(), bsp: 500, nav_sha256: sha_hex(&packed), lsv_sha256: sha_hex(b"lsv"), replaces: vec![], lss_sha256: String::new() };
+        let m = |name: &str| PackMap { map: name.into(), bsp: 500, nav_sha256: sha_hex(&packed), lsv_sha256: sha_hex(b"lsv"), replaces: vec![], lss_sha256: String::new(), jmp_sha256: String::new() };
         let bsp = vec![0u8; 500];
         // de_nuke: the 1.6 map in cstrike only, Valve's CZ nav (named, another version) in czero: replaced
         std::fs::write(cs.join("de_nuke.bsp"), &bsp).unwrap();
@@ -831,7 +857,7 @@ mod tests {
         let maps = hl.join("cstrike/maps");
         std::fs::write(maps.join("de_x.bsp"), vec![0u8; 500]).unwrap();
         let packed = nav(5, 500, 12);
-        let m = PackMap { map: "de_x".into(), bsp: 500, nav_sha256: sha_hex(&packed), lsv_sha256: sha_hex(b"lsv"), replaces: vec![], lss_sha256: String::new() };
+        let m = PackMap { map: "de_x".into(), bsp: 500, nav_sha256: sha_hex(&packed), lsv_sha256: sha_hex(b"lsv"), replaces: vec![], lss_sha256: String::new(), jmp_sha256: String::new() };
         assert_eq!(step_for(&maps, &m), Some(Step::Add), "no nav yet");
         std::fs::write(maps.join("de_x.nav"), nav(5, 500, 0)).unwrap();
         assert_eq!(step_for(&maps, &m), Some(Step::Replace), "a learned nav without names");
@@ -913,7 +939,7 @@ mod tests {
             std::fs::write(maps.join(format!("{m}.bsp")), vec![0u8; 300]).unwrap();
         }
         let packed = nav(5, 300, 6);
-        let pair = |m: &str| PackMap { map: m.into(), bsp: 300, nav_sha256: sha_hex(&packed), lsv_sha256: sha_hex(b"k"), replaces: vec![], lss_sha256: String::new() };
+        let pair = |m: &str| PackMap { map: m.into(), bsp: 300, nav_sha256: sha_hex(&packed), lsv_sha256: sha_hex(b"k"), replaces: vec![], lss_sha256: String::new(), jmp_sha256: String::new() };
         let list = PackList { maps: vec![pair("de x"), pair("de_ok;y"), pair("de_ok")] };
         let asked = std::sync::Mutex::new(Vec::<String>::new());
         let p2 = packed.clone();
@@ -937,7 +963,7 @@ mod tests {
         let maps = hl.join("cstrike/maps");
         std::fs::write(maps.join("hnscn_SMario.bsp"), vec![0u8; 300]).unwrap();
         let packed = nav(5, 300, 6);
-        let list = PackList { maps: vec![PackMap { map: "hnscn_smario".into(), bsp: 300, nav_sha256: sha_hex(&packed), lsv_sha256: sha_hex(b"k"), replaces: vec![], lss_sha256: String::new() }] };
+        let list = PackList { maps: vec![PackMap { map: "hnscn_smario".into(), bsp: 300, nav_sha256: sha_hex(&packed), lsv_sha256: sha_hex(b"k"), replaces: vec![], lss_sha256: String::new(), jmp_sha256: String::new() }] };
         let p2 = packed.clone();
         let fetch = move |url: &str| -> Result<Vec<u8>, String> { Ok(if url.ends_with(".nav") { p2.clone() } else { b"k".to_vec() }) };
         set_up_here(&hl.join("cstrike"));
@@ -965,7 +991,7 @@ mod tests {
         assert!(crate::setup::record::was_there_before(&game, "maps/de_z.nav"));
         assert!(!crate::setup::record::was_there_before(&game, "maps/de_y.nav"));
         let packed = nav(5, 300, 6);
-        let pair = |m: &str| PackMap { map: m.into(), bsp: 300, nav_sha256: sha_hex(&packed), lsv_sha256: sha_hex(b"k"), replaces: vec![], lss_sha256: String::new() };
+        let pair = |m: &str| PackMap { map: m.into(), bsp: 300, nav_sha256: sha_hex(&packed), lsv_sha256: sha_hex(b"k"), replaces: vec![], lss_sha256: String::new(), jmp_sha256: String::new() };
         let list = PackList { maps: vec![pair("de_y"), pair("de_z")] };
         let p2 = packed.clone();
         let fetch = move |url: &str| -> Result<Vec<u8>, String> { Ok(if url.ends_with(".nav") { p2.clone() } else { b"k".to_vec() }) };
@@ -1038,7 +1064,7 @@ mod tests {
         removal.join().unwrap().unwrap();
         assert!(!game.join(crate::setup::record::RECORD_DIR).exists());
         let packed = nav(5, 300, 6);
-        let list = PackList { maps: vec![PackMap { map: "de_r".into(), bsp: 300, nav_sha256: sha_hex(&packed), lsv_sha256: sha_hex(b"k"), replaces: vec![], lss_sha256: String::new() }] };
+        let list = PackList { maps: vec![PackMap { map: "de_r".into(), bsp: 300, nav_sha256: sha_hex(&packed), lsv_sha256: sha_hex(b"k"), replaces: vec![], lss_sha256: String::new(), jmp_sha256: String::new() }] };
         let p2 = packed.clone();
         let fetch = move |url: &str| -> Result<Vec<u8>, String> { Ok(if url.ends_with(".nav") { p2.clone() } else { b"k".to_vec() }) };
         assert_eq!(run_games(&hl, &["cstrike"], &list, &fetch, &set_up), Outcome::default());
@@ -1181,7 +1207,7 @@ mod tests {
         std::fs::write(maps.join("DE_Y.bsp"), vec![0u8; 300]).unwrap();
         set_up_here(&hl.join("cstrike"));
         let packed = nav(5, 300, 4);
-        let good = PackMap { map: "de_y".into(), bsp: 300, nav_sha256: sha_hex(&packed), lsv_sha256: sha_hex(b"knowledge"), replaces: vec![], lss_sha256: String::new() };
+        let good = PackMap { map: "de_y".into(), bsp: 300, nav_sha256: sha_hex(&packed), lsv_sha256: sha_hex(b"knowledge"), replaces: vec![], lss_sha256: String::new(), jmp_sha256: String::new() };
         let list = PackList { maps: vec![good.clone()] };
         let p2 = packed.clone();
         let fetch = move |url: &str| -> Result<Vec<u8>, String> { Ok(if url.ends_with(".nav") { p2.clone() } else { b"knowledge".to_vec() }) };
@@ -1211,7 +1237,7 @@ mod tests {
         std::fs::write(maps.join("surf_y.bsp"), vec![0u8; 300]).unwrap();
         set_up_here(&hl.join("cstrike"));
         let packed = nav(5, 300, 0);
-        let m = PackMap { map: "surf_y".into(), bsp: 300, nav_sha256: sha_hex(&packed), lsv_sha256: sha_hex(b"knowledge"), replaces: vec![], lss_sha256: sha_hex(b"lines") };
+        let m = PackMap { map: "surf_y".into(), bsp: 300, nav_sha256: sha_hex(&packed), lsv_sha256: sha_hex(b"knowledge"), replaces: vec![], lss_sha256: sha_hex(b"lines"), jmp_sha256: String::new() };
         let list = PackList { maps: vec![m.clone()] };
         let p2 = packed.clone();
         let fetch = move |url: &str| -> Result<Vec<u8>, String> {
@@ -1258,6 +1284,44 @@ mod tests {
         assert_eq!(run_with(&hl, &list, &fetch).replaced, vec!["surf_y".to_string()]);
         assert!(undo(&hl.join("cstrike")).is_empty());
         assert!(find(&maps, "surf_y", "lss").is_none(), "the pack's lines go when Loner-Strike does");
+        let _ = std::fs::remove_dir_all(&hl);
+    }
+
+    /// A map's jump links: with the pair, then on their own when missing or an older pack's, checked like the
+    /// pair, noted for undoing, and named after the map file
+    #[test]
+    fn a_maps_jump_links_come_with_it() {
+        let hl = dir("jumps");
+        let maps = hl.join("cstrike/maps");
+        std::fs::write(maps.join("hnscn_SMario.bsp"), vec![0u8; 300]).unwrap();
+        set_up_here(&hl.join("cstrike"));
+        let packed = nav(5, 300, 0);
+        let m = PackMap { map: "hnscn_smario".into(), bsp: 300, nav_sha256: sha_hex(&packed), lsv_sha256: sha_hex(b"knowledge"), replaces: vec![], lss_sha256: String::new(), jmp_sha256: sha_hex(b"jumps") };
+        let list = PackList { maps: vec![m.clone()] };
+        let p2 = packed.clone();
+        let fetch = move |url: &str| -> Result<Vec<u8>, String> {
+            Ok(if url.ends_with(".nav") { p2.clone() } else if url.ends_with(".jmp") { b"jumps".to_vec() } else { b"knowledge".to_vec() })
+        };
+        assert_eq!(run_with(&hl, &list, &fetch).added, vec!["hnscn_smario".to_string()]);
+        assert_eq!(std::fs::read(maps.join("hnscn_SMario.jmp")).unwrap(), b"jumps");
+        assert_eq!(step_for(&maps, &m), None, "all there");
+        // (an older pack's links: the new ones go in, only them)
+        std::fs::write(maps.join("hnscn_SMario.jmp"), b"older").unwrap();
+        assert_eq!(step_for(&maps, &m), Some(Step::Lines));
+        let only = |url: &str| -> Result<Vec<u8>, String> { if url.ends_with(".jmp") { Ok(b"jumps".to_vec()) } else { Err("only the links".into()) } };
+        assert_eq!(run_with(&hl, &list, &only).replaced, vec!["hnscn_smario".to_string()]);
+        assert_eq!(std::fs::read(maps.join("hnscn_SMario.jmp")).unwrap(), b"jumps");
+        // (a damaged download is refused)
+        std::fs::remove_file(maps.join("hnscn_SMario.jmp")).unwrap();
+        let bad = |url: &str| -> Result<Vec<u8>, String> { Ok(if url.ends_with(".jmp") { b"garbage".to_vec() } else { b"knowledge".to_vec() }) };
+        assert_eq!(run_with(&hl, &list, &bad).failed.len(), 1);
+        assert!(find(&maps, "hnscn_smario", "jmp").is_none());
+        // (an older list without them: nothing about them)
+        assert_eq!(step_for(&maps, &PackMap { jmp_sha256: String::new(), ..m.clone() }), None);
+        // (undone with the rest)
+        assert_eq!(run_with(&hl, &list, &fetch).replaced, vec!["hnscn_smario".to_string()]);
+        assert!(undo(&hl.join("cstrike")).is_empty());
+        assert!(find(&maps, "hnscn_smario", "jmp").is_none(), "the pack's links go when Loner-Strike does");
         let _ = std::fs::remove_dir_all(&hl);
     }
 

@@ -53,6 +53,9 @@ native botnav_flood_multi(slot, const Float:points[], count, ladders = 0);
 native botnav_ladder_near(const Float:pos[3], Float:radius);
 native botnav_smoke_between(const Float:a[3], const Float:b[3]);
 native botnav_set_bhop(id, Float:maxspeed);
+native botnav_set_jumps(id, mode, maxkind, skill);
+native botnav_flood_jumps(mode, team = 0);
+native people_get(id, const key[]);
 native Float:botnav_flood_dist(slot, area);
 native botnav_route(const Float:from[3], const Float:to[3], Float:out[], maxpts, ladders = 0);
 native botnav_set_speed(id, Float:speed);
@@ -109,6 +112,7 @@ new const Float:g_fHkSearchAt[HC_LEVELS] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
 new const Float:g_fHkLookAt[HC_LEVELS] = { 3.0, 2.4, 1.8, 1.4, 1.0, 1.0, 1.0, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4 };
 new const Float:g_fHkPursueAt[HC_LEVELS] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 240.0, 230.0, 220.0, 210.0 };
 new hns_bot_autobalance;
+new hns_bot_jumps;
 new g_HcLevel = -1, g_HcLevelMap[32];
 new bool:g_bChase;
 new Float:g_fHcFloodAt, bool:g_bHcFlood;
@@ -703,6 +707,7 @@ public plugin_init()
 	hns_bot_bhop = register_cvar("hns_bot_bhop", "0", 0, 0.0);
 	// (Chase: bot seekers' strength learned per map from who wins - see HC_LEVELS; 0 off)
 	hns_bot_autobalance = register_cvar("hns_bot_autobalance", "0", 0, 0.0);
+	hns_bot_jumps = register_cvar("hns_bot_jumps", "1", 0, 0.0);
 	register_event("SendAudio", "eventCtWinBalance", g_sA, "2=%!MRAD_ctwin");
 	// CZ bot patch: bot seekers search the hiding spots and follow footsteps (gm_botnav)
 	hns_bot_seek = register_cvar("hns_bot_seek", "1", 0, 0.0);
@@ -3906,7 +3911,7 @@ __get_ammo_offset(weapon)
 
 public hnsbot_native_filter(const sNative[], index, trap)
 {
-	if( !trap && (equal(sNative, "botnav_", 7) || equal(sNative, "hns_stealth_", 12)) )
+	if( !trap && (equal(sNative, "botnav_", 7) || equal(sNative, "hns_stealth_", 12) || equal(sNative, "people_", 7)) )
 	{
 		return PLUGIN_HANDLED;
 	}
@@ -3923,6 +3928,22 @@ hnsbot_release(plr)
 	}
 	
 	g_HbState[plr] = HB_NONE;
+}
+
+// Jump links (gm_botnav, maps/<map>.jmp): hiders take every one they're good enough for, seekers the ones they've seen a
+// hider take - a running jump for anyone, a duck jump from skill 1, a long jump from 2, a count jump at 3 (gm_people;
+// hns_bot_jumps 0 none)
+hnsbot_jumps(plr)
+{
+	if( !g_bConnected[plr] || !is_user_bot(plr) )
+	{
+		return;
+	}
+	new on = get_pcvar_num(hns_bot_jumps);
+	new skill = LibraryExists("gm_people", LibType_Library) ? people_get(plr, "skill") : 2;
+	skill = (skill < 0) ? 2 : clamp(skill, 0, 3);
+	new CsTeams:t = cs_get_user_team(plr);
+	botnav_set_jumps(plr, !on ? 0 : ((t == HNS_TEAM_HIDER) ? 1 : 2), skill + 1, skill);
 }
 
 public taskHnsBots()
@@ -3962,6 +3983,7 @@ public taskHnsBots()
 	
 	for( new plr = 1; plr <= g_MaxPlayers; plr++ )
 	{
+		hnsbot_jumps(plr);
 		if( hnsseek_think(plr, fNow, bSeek) )
 		{
 			continue;
@@ -4129,7 +4151,10 @@ hnsbot_floods()
 		pev(ent, pev_origin, fOrigin);
 		// (and the hiders' too: on hns_floppytown their spawn is a roof of five areas whose only way off is a
 		// ladder - without it every hider bot hid on the spawn roof, 103 of the 120 still alive at round end)
+		// (the hiders' walk takes the map's jump links: they know their map)
+		botnav_flood_jumps(1);
 		botnav_flood(1, fOrigin, 1);
+		botnav_flood_jumps(0);
 	}
 }
 
@@ -6572,7 +6597,10 @@ hnschase_seeker_flood(Float:fNow)
 			n++;
 		}
 	}
+	// (the seekers' reach takes the jump links seekers have seen a hider take)
+	botnav_flood_jumps(2, 2);
 	g_bHcFlood = n > 0 && botnav_flood_multi(2, fPts, n, 1) > 0;
+	botnav_flood_jumps(0);
 }
 
 // A few more areas' openness (see g_HcOpen), 60 a quarter second
@@ -6696,7 +6724,10 @@ bool:hnschase_go(plr, Float:fNow, bool:bRun, seeker)
 	new Float:fMe[3];
 	pev(plr, pev_origin, fMe);
 	// (its own walk to everywhere within reach, ladders too)
-	if( botnav_flood(3, fMe, 1, 2600.0) <= 0 )
+	botnav_flood_jumps(1);
+	new reached = botnav_flood(3, fMe, 1, 2600.0);
+	botnav_flood_jumps(0);
+	if( reached <= 0 )
 	{
 		return false;
 	}
