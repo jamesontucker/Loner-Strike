@@ -669,6 +669,7 @@ function summary() {
     for (const r of results.stress) L.push(`| ${r.mode} | ${r.map ?? ""} | ${r.ok === null ? "skipped" : r.ok ? "yes" : "NO"} | ${(r.problems ?? [r.detail]).join("; ")} | ${r.capLines ?? ""} ${(r.capKinds ?? []).slice(0, 3).join(" / ")} | ${r.longestSilenceMs != null ? (r.longestSilenceMs / 1000).toFixed(1) + " s" : ""} |`);
   }
   if (results.br) L.push("", "## Battle Royale squads, 16 bots", "", results.br.line || `exit ${results.br.code}`);
+  if (results.rules) L.push("", "## Public settings (A2S_RULES)", "", results.rules);
   writeFileSync(join(OUT, "summary.md"), L.join("\n") + "\n");
   writeFileSync(join(OUT, "results.json"), JSON.stringify(results, null, 1));
 }
@@ -703,6 +704,13 @@ async function main() {
     results.brainModeVer = ver;
     version("brain's ls_mode_ver in the sim", String(ver || "missing"), ver >= Number(opt("--min-mode-ver", "4")));
     if (ver < Number(opt("--min-mode-ver", "4"))) throw new Error(`the sim's brain says ls_mode_ver ${ver || "nothing"} (wanted ${opt("--min-mode-ver", "4")}+): not the newest brain`);
+    // the public settings fit one rules answer: over 4096 bytes a server on Steam's list answers no
+    // A2S_RULES, so the server list can't list it (2.0.0's brain). This sim is off Steam's list:
+    // the engine answers with the same settings (scripts/check-rules-size.py)
+    const rules = spawnSync("python3", ["-I", join(repo, "scripts", "check-rules-size.py"), "--server", `127.0.0.1:${PORT}`, "--need", "ls_list,ls_claim"], { encoding: "utf8" });
+    results.rules = (rules.stdout || rules.stderr || "").trim();
+    verdict.rules = rules.status === 0 ? "PASS" : "FAIL";
+    log(`== rules\n   ${results.rules.replace(/\n/g, "\n   ")}\n   ${verdict.rules}`);
     // (in the order --steps names them: the human step goes early, while the person is awake)
     const fns = { cover, perf, stress, br };
     for (const name of STEPS.filter((x) => fns[x])) await step(name, fns[name]);

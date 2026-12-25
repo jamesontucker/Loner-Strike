@@ -196,6 +196,14 @@ jobs:
           py=$(command -v python3 || command -v python)
           "$py" -I ./scripts/check-ham-slots.py
 
+      # a server's public settings (FCVAR_SERVER) over 4096 bytes go unanswered on Steam's list (no
+      # A2S_RULES), so the server list can't list it: 2.0.0's brain. The plugins' share stays small
+      - name: Plugins keep the public settings small
+        shell: bash
+        run: |
+          py=$(command -v python3 || command -v python)
+          "$py" -I ./scripts/check-rules-size.py
+
       # every helper the Windows build ships (externalBin below) is stopped by the installer and
       # uninstaller first (app/src-tauri/nsis/hooks.nsh), or a running one blocks the update
       - name: The Windows installer stops every shipped helper
