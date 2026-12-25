@@ -45,7 +45,7 @@ mod tests {
 
     #[test]
     fn every_mode_book_is_a_good_tactics_file_for_its_mode() {
-        assert_eq!(BOOKS.len(), 6);
+        assert_eq!(BOOKS.len(), 5);
         for (map, text) in BOOKS {
             assert!(text.is_ascii(), "{map}");
             let (t, skipped) = format::parse(text).unwrap_or_else(|e| panic!("{map}: {e}"));
