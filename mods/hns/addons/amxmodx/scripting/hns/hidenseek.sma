@@ -104,6 +104,9 @@ new const Float:g_fHcPursueAt[HC_LEVELS] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
 new const Float:g_fHkFightAt[HC_LEVELS] = { 1100.0, 1000.0, 900.0, 850.0, 800.0, 700.0, 600.0, 500.0, 420.0, 350.0, 280.0, 220.0, 180.0 };
 new const Float:g_fHkWalkNear[HC_LEVELS] = { 0.0, 60.0, 120.0, 180.0, 250.0, 250.0, 250.0, 250.0, 250.0, 250.0, 250.0, 250.0, 250.0 };
 new const Float:g_fHkSearchAt[HC_LEVELS] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 240.0, 220.0, 200.0, 180.0, 160.0, 140.0 };
+// (and how long a look at a dark spot it takes to make out someone crouched there, against the 0.4 s it was tuned at:
+// the strong end looks hard - Classic seekers at the old strongest still lost 6-8 in 10 on hns_snowtown and hns_flop)
+new const Float:g_fHkLookAt[HC_LEVELS] = { 3.0, 2.4, 1.8, 1.4, 1.0, 1.0, 1.0, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4 };
 new const Float:g_fHkPursueAt[HC_LEVELS] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 240.0, 230.0, 220.0, 210.0 };
 new hns_bot_autobalance;
 new g_HcLevel = -1, g_HcLevelMap[32];
@@ -5720,7 +5723,8 @@ bool:hnsseek_looked(plr, i, const Float:fPos[3], Float:fDist)
 	{
 		return true;
 	}
-	g_fHsMiss[i] *= (1.0 - hns_stealth_look(plr, fPos, 0.4));
+	new lvl = g_bChase ? -1 : hnschase_level();
+	g_fHsMiss[i] *= (1.0 - hns_stealth_look(plr, fPos, 0.4 * ((lvl >= 0) ? g_fHkLookAt[lvl] : 1.0)));
 	return g_fHsMiss[i] < 0.2;
 }
 

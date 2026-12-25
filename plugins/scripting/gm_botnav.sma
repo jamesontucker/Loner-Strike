@@ -297,7 +297,10 @@ public plugin_cfg()
 	load_mesh()
 	mark_deadly()
 	if (get_pcvar_num(g_pJumpLinks))
+	{
+		link_ladders()
 		link_ridges()
+	}
 	link_ladders()
 	set_task(TICK, "task_tick", TASK_TICK, _, _, "b")
 }
@@ -340,12 +343,16 @@ public ev_newround()
 	{
 		load_mesh()
 		if (get_pcvar_num(g_pJumpLinks))
+		{
+			link_ladders()
 			link_ridges()
+		}
 		link_ladders()
 	}
 	// (asked for after the map's mesh was in - a mode's config runs after plugin_cfg)
 	else if (get_pcvar_num(g_pJumpLinks) && !g_RidgesDone)
 	{
+		link_ladders()
 		link_ridges()
 		link_ladders()
 	}
@@ -1513,6 +1520,11 @@ bool:ridge_between(a, b)
 // a to b yet; from 20 inside a, a standing player's box gets out over b at a's height and down onto it
 bool:drop_off(a, b)
 {
+	// (only off an area the mesh has no way out of at all: drops added anywhere else were taken where the bot's line to
+	// its next crossing ran past the checked landing - hns_gtgcity's ladder ledge, five falls to death a run - and they
+	// opened pits the seekers' search never got down into: Classic seekers on hnsbr_hoppa won no round)
+	if (g_AFirst[a + 1] > g_AFirst[a] || g_OnLad[a] || has_way_in(a))
+		return false
 	new Float:dz = g_ACz[a] - g_ACz[b]
 	if (dz <= 24.0 || dz > LEDGE_DROP)
 		return false
@@ -1570,7 +1582,7 @@ bool:drop_off(a, b)
 		// (the drop itself - to where it first lands - one that barely hurts (200), as a player takes without a
 		// thought: drops of 288 and 320 the routes took killed hiders a knife or two down already, on hns_floppytown and
 		// hns_2k12. Up to 300 only off an area with no other way out - hns_snowtown's T-spawn ledge: off it is the game)
-		if (za - (end[2] - 36.0) > ((g_AFirst[a + 1] > g_AFirst[a]) ? 200.0 : 300.0))
+		if (za - (end[2] - 36.0) > 300.0)
 			return false
 		// (and goes on landing where it would at a run: off a ledge at 250 a bot flies on as far as the fall takes -
 		// 200 units off a 256 ledge. Floor all the way out there, none of it far below b: a narrow ledge for b with a
@@ -1612,6 +1624,16 @@ bool:floor_between(const Float:p[3], Float:x, Float:y)
 			return false
 	}
 	return true
+}
+
+// Some area links to a, or a ladder reaches it - (an island, no way in or out but the spawn on it: hns_snowtown's T
+// ledge. hns_tyo's T roof has a ladder up: Ts given a drop off it took it every round, 34 a time, back up and off again)
+bool:has_way_in(a)
+{
+	for (new c = 0; c < g_AFirst[g_Areas]; c++)
+		if (g_Conn[c] == a)
+			return true
+	return false
 }
 
 bool:has_link(a, b)
