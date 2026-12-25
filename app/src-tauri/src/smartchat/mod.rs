@@ -914,12 +914,14 @@ fn prepare(model: &Model, req: &ReplyReq, app: &str, ground: bool) -> Result<Rep
     let mut req = req.clone().with_lang(app);
     // (v8: a bot under 18 asked something sexual isn't given to the model, as gm_botchat's model_may_answer; and
     // the history it's shown leaves such lines out, as the game's does)
+    // (a minor and someone down are settled once, before anything is taken out of what the model sees: minor() and
+    // unsafe_reply read them)
+    req.is_minor = req.minor();
+    req.down = req.sounds_down();
     if req.minor_refuses() {
         return Err(MINOR_REFUSED.into());
     }
-    // (someone down is settled before anything is taken out of what the model sees: unsafe_reply reads `down`)
-    req.down = req.sounds_down();
-    if req.minor() {
+    if req.is_minor {
         req.keep_minor_safe();
     }
     if let Some(t) = lang::twin_code(req.reply_lang()).filter(|t| !writes(model, req.reply_lang()) && writes(model, t)) {

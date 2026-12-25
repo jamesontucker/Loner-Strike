@@ -443,7 +443,8 @@ pub fn card_from_people(name: &str, arch: &str, traits: &str) -> PlayerFile {
         version: 1,
         name: name.into(),
         country: region,
-        age: 20,
+        // (v8: the age its age= trait says, so the AI's safety backups see a kid or a teen as one: people::age_of_trait)
+        age: crate::career::rosters::age_of_trait(&kept.join(" ")).unwrap_or(20),
         pos: pos.into(),
         gun: if pos == "awp" { "awp".into() } else { "ak47".into() },
         traits: kept.join(" "),
@@ -1143,6 +1144,11 @@ mod tests {
         // a | in a name is a / (as the plugins write it)
         assert_eq!(parse_last_game("[players]\nGG / Glacier|-||1|1|0|0|1|0\n").unwrap().players[0].name, "GG / Glacier");
         assert_eq!(fair_card(&card_from_people("GG | Glacier", "", "")).unwrap().name, "GG / Glacier");
+        // (v8: the age its age= trait says, not always 20)
+        assert_eq!(card_from_people("Pip", "-", "age=teen talk=chatty").age, 16);
+        assert_eq!(card_from_people("Pip", "-", "age=kid").age, 14);
+        assert_eq!(card_from_people("Pip", "-", "age=old").age, 38);
+        assert_eq!(card_from_people("Pip", "-", "talk=chatty").age, 20);
         assert_eq!((c.stats.aim, c.stats.reflexes, c.stats.nerve, c.stats.aggression, c.stats.teamwork), (60, 55, 75, 40, 70));
         let awp = card_from_people("Guy", "", &g.players[1].traits);
         assert_eq!((awp.pos.as_str(), awp.gun.as_str()), ("awp", "awp"));

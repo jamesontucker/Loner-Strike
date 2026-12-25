@@ -86,6 +86,25 @@ pub fn player_from(f: &PlayerFile, id: &str, clan: &str) -> Result<Player, Strin
 
 /// The same, with the points budget (`capped`) or without it (a Custom world's league files keep
 /// their numbers: custom.rs)
+/// (v8) The ages an age= trait stands for (gm_people's kid, teen, adult, old), and the one a card without its own takes
+const AGE_TRAITS: [(&str, u8, u8, u8); 4] = [("kid", 13, 15, 14), ("teen", 15, 19, 16), ("adult", 20, 34, 25), ("old", 35, 60, 38)];
+
+/// (v8) The age a card's age= trait says (its usual one), if it has one
+pub fn age_of_trait(traits: &str) -> Option<u8> {
+    let v = traits.split_whitespace().find_map(|t| t.strip_prefix("age="))?;
+    AGE_TRAITS.iter().find(|(k, ..)| *k == v).map(|(.., d)| *d)
+}
+
+/// (v8) A card's age and its age= trait agreeing: an age outside the trait's range takes the trait's usual age (a file's
+/// "age=kid" at 30 is 14; no age at all is the trait's too); without the trait, the age as it is
+pub fn reconcile_age(age: u8, traits: &str) -> u8 {
+    let Some(v) = traits.split_whitespace().find_map(|t| t.strip_prefix("age=")) else { return age.clamp(13, 60) };
+    match AGE_TRAITS.iter().find(|(k, ..)| *k == v) {
+        Some((_, lo, hi, d)) if !(*lo..=*hi).contains(&age) => *d,
+        _ => age.clamp(13, 60),
+    }
+}
+
 pub fn player_from_as(f: &PlayerFile, id: &str, clan: &str, capped: bool) -> Result<Player, String> {
     let name = clean_text(&f.name, 24);
     if name.chars().count() < 2 {
@@ -112,7 +131,8 @@ pub fn player_from_as(f: &PlayerFile, id: &str, clan: &str, capped: bool) -> Res
         pos,
         stats: s,
         gun,
-        age: f.age.clamp(13, 60),
+        // (v8: agreeing with its age= trait: reconcile_age)
+        age: reconcile_age(f.age, &f.traits),
         region: clean_text(&f.country, 4).to_lowercase(),
         // (only the traits the people plugin knows: key=value words)
         traits: f.traits.split_whitespace().filter(|t| t.contains('=') && t.len() < 24 && t.chars().all(|c| c.is_ascii_alphanumeric() || c == '=' || c == '_')).take(8).collect::<Vec<_>>().join(" "),
@@ -293,6 +313,24 @@ pub fn as_start(r: &RosterFile) -> Result<(Clan, Vec<Player>), String> {
 
 #[cfg(test)]
 mod tests {
+
+    /// (v8) A card's age agrees with its age= trait: outside the trait's range it takes the trait's usual age
+    #[test]
+    fn age_agrees_with_the_age_trait() {
+        assert_eq!(reconcile_age(30, "age=kid hobby=pokemon"), 14);
+        assert_eq!(reconcile_age(15, "age=kid"), 15);
+        assert_eq!(reconcile_age(19, "age=teen"), 19);
+        assert_eq!(reconcile_age(25, "age=teen"), 16);
+        assert_eq!(reconcile_age(16, "age=adult"), 25);
+        assert_eq!(reconcile_age(0, "age=old"), 38);
+        assert_eq!(reconcile_age(30, "humor=dry"), 30);
+        assert_eq!(reconcile_age(0, ""), 13);
+        assert_eq!(age_of_trait("talk=quiet age=teen"), Some(16));
+        assert_eq!(age_of_trait("talk=quiet"), None);
+        let f = PlayerFile { format: "lsplayer".into(), version: 1, name: "Milo".into(), age: 30, traits: "age=kid hobby=pokemon".into(), ..Default::default() };
+        assert_eq!(super::player_from_as(&f, "m", "c", true).unwrap().age, 14);
+    }
+
     use super::*;
 
     fn pf(name: &str, aim: u8) -> PlayerFile {

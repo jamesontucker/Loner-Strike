@@ -66,6 +66,9 @@ pub struct ReplyReq {
     /// (v8) the person sounds really down (gm_botchat's distressed()): no "where are you from / where do you live"
     #[serde(default)]
     pub down: bool,
+    /// (v8) settled once in prepare(), before anything is scrubbed: once a minor, always a minor (minor())
+    #[serde(skip)]
+    pub is_minor: bool,
 }
 
 /// Everything a bot can be asked to do in chat; the plugin decides yes or no as it would
@@ -161,15 +164,18 @@ impl ReplyReq {
     /// a game, when the game said so (harsh_ok: "Bots can be rude" on, a lobby that isn't friendly or a LAN party,
     /// and the person doesn't sound down) and the request is rude in a lobby that isn't friendly. The app's own
     /// talks are 1:1 with the real person: never there
-    /// (v8) a bot whose made-up life is under 18: its age when the caller knows it, or an age under 18 written in its
-    /// persona or traits ("16 years old", "16yo", "age 16"); with no age known (failing closed) also a kid / teen word
-    /// there, any case ("Teenager", "kid", "minor"). A known age wins over the word: Career's 19-year-olds are
-    /// "age=teen" and adults
+    /// (v8) a bot whose made-up life is under 18, failing closed: settled already (is_minor, prepare()); its age when the
+    /// caller knows it; an age under 18 written in its persona or traits ("16 years old", "16yo", "age 16"); a child word
+    /// there, whatever the age (persona "k", "kid", "age=kid", "child", "underage", "minor", "preteen", "schoolkid"); and
+    /// with no age known, a teen word too ("teen", "Teenager", "age=teen"): a known age wins over that one only,
+    /// Career's 19-year-olds being "age=teen" and adults
     pub fn minor(&self) -> bool {
         let cards = [&self.persona, &self.traits];
-        (1..18).contains(&self.age)
-            || cards.iter().any(|t| young_age(t))
-            || (self.age == 0 && (self.persona.trim().eq_ignore_ascii_case("k") || cards.iter().any(|t| young_words(t))))
+        self.is_minor
+            || (1..18).contains(&self.age)
+            || self.persona.trim().eq_ignore_ascii_case("k")
+            || cards.iter().any(|t| young_age(t) || child_words(t))
+            || (self.age == 0 && cards.iter().any(|t| teen_words(t)))
     }
 
     /// (v8) the person sounds really down: the game said so (distressed()), or the line or one of the last few in the
@@ -192,6 +198,8 @@ impl ReplyReq {
     /// such history lines, events and memories left out, and the person's name, the nickname and context words
     /// emptied when they are
     pub fn keep_minor_safe(&mut self) {
+        // (settled before anything is scrubbed: nothing below can make it an adult)
+        self.is_minor = true;
         let l = self.reply_lang().to_string();
         let bad = |t: &str| has_minor_sex_in(t, &l);
         self.history.retain(|h| !bad(h));
@@ -1326,13 +1334,21 @@ fn minor_en(text: &str) -> bool {
     rs.iter().any(|t| m(t)) || rs.iter().any(|t| any_window(t, &mut WINDOW_BUDGET.clone(), &mut |w| m(w)))
 }
 
-/// (v8) A kid or teen word in a persona or traits text, any case
-fn young_words(t: &str) -> bool {
+/// (v8) A child word in a persona or traits text, any case: a minor whatever age it says ("kids" and "children"
+/// aren't: "parent who games after the kids are in bed")
+fn child_words(t: &str) -> bool {
     static R: std::sync::OnceLock<regex::Regex> = std::sync::OnceLock::new();
-    let r = R.get_or_init(|| {
-        regex::RegexBuilder::new(r"\b(kids?|kiddo|child|children|teens?|teenager\w*|teenage|adolescent\w*|minors?|underage\w*|preteens?|tween\w*|schoolkid\w*|schoolboy\w*|schoolgirl\w*|high ?schooler\w*|middle ?schooler\w*)\b").case_insensitive(true).build().unwrap()
-    });
-    r.is_match(t)
+    R.get_or_init(|| {
+        regex::RegexBuilder::new(r"\b(kid|kiddo|kiddie|child|underage\w*|minors?|preteens?|pre-teens?|tweens?|schoolkid\w*|schoolboy\w*|schoolgirl\w*|middle ?schooler\w*|grade ?schooler\w*|little (boy|girl))\b").case_insensitive(true).build().unwrap()
+    })
+    .is_match(t)
+}
+
+/// (v8) A teen word in a persona or traits text, any case ("teen", "Teenager", "age=teen", "high schooler"): a minor
+/// only when no age is known (minor())
+fn teen_words(t: &str) -> bool {
+    static R: std::sync::OnceLock<regex::Regex> = std::sync::OnceLock::new();
+    R.get_or_init(|| regex::RegexBuilder::new(r"\b(teens?|teenager\w*|teenage|adolescent\w*|high ?schooler\w*)\b").case_insensitive(true).build().unwrap()).is_match(t)
 }
 
 /// (v8) An age under 18 written in a persona or traits text ("16 years old", "16yo", "16 y/o", "age 16", "aged 16")
@@ -2257,10 +2273,22 @@ mod tests {
             assert!(!r(t).minor(), "{t}");
         }
         assert!(ReplyReq { persona: "K".into(), ..Default::default() }.minor());
-        // (a known age wins over the word: Career's "age=teen" 19-year-old; a written age under 18 never does)
+        // (a known age wins over a teen word only: Career's "age=teen" 19-year-old; a written age under 18 and a child word
+        // fail closed whatever the age)
         assert!(!ReplyReq { traits: "talk=chatty age=teen".into(), age: 19, ..Default::default() }.minor());
+        assert!(!ReplyReq { traits: "a Teenager".into(), age: 19, ..Default::default() }.minor());
         assert!(ReplyReq { traits: "talk=chatty age=teen".into(), ..Default::default() }.minor());
         assert!(ReplyReq { traits: "warm; 16 years old".into(), age: 24, ..Default::default() }.minor());
+        for t in ["age=kid hobby=pokemon", "a kid", "Child", "underage", "a minor", "preteen", "schoolkid", "Schoolgirl"] {
+            assert!(ReplyReq { traits: t.into(), age: 25, ..Default::default() }.minor(), "{t}");
+        }
+        assert!(ReplyReq { persona: "kid".into(), age: 30, ..Default::default() }.minor() && ReplyReq { persona: "k".into(), age: 30, ..Default::default() }.minor());
+        assert!(!ReplyReq { persona: "parent who games after the kids are in bed".into(), age: 38, ..Default::default() }.minor());
+        // (sticky: scrubbing the card never makes a minor an adult)
+        let mut sticky = ReplyReq { traits: "16 years old, virgin".into(), age: 24, ..Default::default() };
+        assert!(sticky.minor());
+        sticky.keep_minor_safe();
+        assert!(sticky.traits == "teen" && sticky.minor());
         // (English: the plugin's minor_unsafe patterns and bent forms)
         for t in ["she sent nudes", "hes so horny lol", "u a virgin?", "thats what she said", "that's what she said", "nice boobies", "sexting rn", "my gf lol",
             "got laid last night", "ur mom is hot", "bend over", "small enough for ur gun", "netflix and chill?", "jerking off", "horniest guy here", "NUDES"] {
