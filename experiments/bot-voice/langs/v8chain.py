@@ -26,10 +26,13 @@ try:
             log('step', step)
             py = PY['nv'] if venv == 'cpu' else 'F:/ls-tts/venv/Scripts/python.exe'
             r = subprocess.run([py, '-u', W + '/' + args[0]] + args[1:], creationflags=0x40 | 0x08000000)
-            log('step', step, 'exit', r.returncode); continue
+            log('step', step, 'exit', r.returncode)
+            if r.returncode:
+                log('FAILED step', step, 'exit', r.returncode, '(its traceback is above)')
+            continue
         while True:
             if datetime.datetime.now() > dl or stop_asked():
-                log('deadline or STOP: chain ends before', step); sys.exit(0)
+                log('FAILED: the deadline passed (or STOP) before', step); sys.exit(0)
             # (in the queue only while nobody holds the card: a line in F:/gpu-want makes the holder's own guard yield,
             # and this job is the lowest priority)
             held = foreign_lock()
@@ -49,7 +52,12 @@ try:
             log('step', step, 'exit', r.returncode)
             if r.returncode == 75:
                 time.sleep(90); continue
+            if r.returncode:
+                log('FAILED step', step, 'exit', r.returncode, '(its traceback is above)')
             break
+    zips = [a for st_ in sys.argv[2:] for a in st_.split() if a.endswith('.zip')]
+    if zips and not all(os.path.exists(z) for z in zips):
+        log('FAILED: the chain ended without', ', '.join(z for z in zips if not os.path.exists(z)))
     log('CHAIN DONE')
 finally:
     unwant_card(); drop_lock()
