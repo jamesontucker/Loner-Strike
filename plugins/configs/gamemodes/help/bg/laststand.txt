@@ -5,4 +5,4 @@ LAST STAND
 
  /ls   помощта на режима
 
-/help general  менюто и гласуване   /help addons  добавки
+/help general  менюто и гласуването   /help addons  добавки

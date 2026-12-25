@@ -7,4 +7,4 @@
  Quake звуци             first blood, мулти килове и още
  Ultimate gore           кръв, парчета и пръски
 
-/help  помощ за режима     /help general  менюто и гласуване
+/help  помощ за режима     /help general  менюто и гласуването

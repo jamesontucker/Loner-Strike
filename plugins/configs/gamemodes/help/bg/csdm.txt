@@ -4,4 +4,4 @@ DEATHMATCH
 
  /guns   избери оръжията отново
 
-/help general  менюто и гласуване   /help addons  добавки
+/help general  менюто и гласуването   /help addons  добавки

@@ -7,4 +7,4 @@ ZOMBIE PLAGUE
  zpmenu  менюто на Zombie Plague (оръжия, екстра предмети, класове)
  С ammo packs се купуват екстра предмети; печелиш ги, като играеш.
 
-/help general  менюто и гласуване   /help addons  добавки
+/help general  менюто и гласуването   /help addons  добавки

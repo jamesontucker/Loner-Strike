@@ -1,6 +1,6 @@
 HIDE AND SEEK
 
- Teroristai slepiasi, tada CT juos ieško su peiliais.
+ Teroristai slepiasi, tada CT jų ieško su peiliais.
  Besislepiantys turi flashus; ieškantys nieko nemato, kol kiti slepiasi.
 
  /hnshelp   paties režimo pagalba

@@ -9,6 +9,6 @@ DEATH RACE
  /checkpoint  atgal į checkpointą (kai įjungtas Respawnas ten, kur žuvai)
  /respawn     atgal į lenktynes (kai įjungtas Respawnas ten, kur žuvai)
 
- Respawnas ir užuovėja yra F3 > Mačo nustatymai.
+ Respawną ir užuovėją rasi F3 > Mačo nustatymai.
 
 /help general  meniu ir balsavimas   /help addons  priedai

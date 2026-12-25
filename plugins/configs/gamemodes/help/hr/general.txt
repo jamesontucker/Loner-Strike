@@ -10,7 +10,7 @@ CHAT
  rtv              glasaj za novu mapu (i način)
  rtm              glasaj za drugi način
  nominate <mapa>, nominatemode <način>   predloži za glasanje
- /rank /top15 /statsme   statistika     /hp   tko te ubio
+ /rank /top15 /statsme   statistika     /hp   tko te je ubio
  /welcome         stranica dobrodošlice servera
 
 TRENING
@@ -18,6 +18,6 @@ TRENING
  Zabava i efekti > Respawnaj me odmah, Neograničen novac
  Botovi > Mirni botovi (ne miču se i ne pucaju)
 
-BOTOVI STOJE NA MAPI?
+BOTOVI STOJE NA MJESTU?
  Mapa još nema navigaciju za botove: Mape > Alati za navigaciju
  botova > Nauči ovu mapu sada. Mape sa * na popisu je još trebaju.

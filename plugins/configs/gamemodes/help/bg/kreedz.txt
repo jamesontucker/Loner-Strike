@@ -4,4 +4,4 @@ KREEDZ (катерене)
 
  /menu   менюто за катерене: чекпойнти, таймер, топ 15
 
-/help general  менюто и гласуване   /help addons  добавки
+/help general  менюто и гласуването   /help addons  добавки

@@ -4,4 +4,4 @@ PAINTBALL
 
  /pbgun   избери пейнтбол оръжието си
 
-/help general  менюто и гласуване   /help addons  добавки
+/help general  менюто и гласуването   /help addons  добавки

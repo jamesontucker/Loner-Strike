@@ -10,4 +10,4 @@ ZOMBIE ESCAPE
  Кръвта на зомбитата, knockback-ът и броят на първите зомбита
  са в F3 > Настройки на мача.
 
-/help general  менюто и гласуване   /help addons  добавки
+/help general  менюто и гласуването   /help addons  добавки

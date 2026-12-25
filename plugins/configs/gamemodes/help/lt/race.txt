@@ -6,7 +6,7 @@ LENKTYNĖS
 
  /race   rezultatų lentelė
 
- Ratai, kovos tarp lenktynininkų ir laukimas po laimėtojo
- yra F3 > Mačo nustatymai.
+ Ratus, kovas tarp lenktynininkų ir laukimą po laimėtojo
+ rasi F3 > Mačo nustatymai.
 
 /help general  meniu ir balsavimas   /help addons  priedai

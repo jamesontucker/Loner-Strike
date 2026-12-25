@@ -12,4 +12,4 @@ JAILBREAK
 
  Ден 1 е фридей. Килиите се отварят сами след време.
 
-/help general  менюто и гласуване   /help addons  добавки
+/help general  менюто и гласуването   /help addons  добавки

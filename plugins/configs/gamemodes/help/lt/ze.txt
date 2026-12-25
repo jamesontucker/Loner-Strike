@@ -7,7 +7,7 @@ ZOMBIE ESCAPE
 
  zpmenu  Zombie Plague meniu (ginklai, daiktai)
 
- Zombių gyvybės, knockbackas ir kiek yra pirmųjų zombių
- yra F3 > Mačo nustatymai.
+ Zombių gyvybes, knockbacką ir pirmųjų zombių skaičių
+ rasi F3 > Mačo nustatymai.
 
 /help general  meniu ir balsavimas   /help addons  priedai

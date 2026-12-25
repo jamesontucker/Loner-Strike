@@ -6,4 +6,4 @@ SUPERHERO
  /myheroes      твоите герои
  /drop <герой>  откажи се от герой
 
-/help general  менюто и гласуване   /help addons  добавки
+/help general  менюто и гласуването   /help addons  добавки

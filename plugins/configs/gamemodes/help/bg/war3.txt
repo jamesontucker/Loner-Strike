@@ -7,4 +7,4 @@ WARCRAFT 3
  /changerace   избери друга раса
  /shopmenu     купи предмети
 
-/help general  менюто и гласуване   /help addons  добавки
+/help general  менюто и гласуването   /help addons  добавки

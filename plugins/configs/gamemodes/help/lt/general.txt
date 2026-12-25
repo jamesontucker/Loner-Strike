@@ -2,7 +2,7 @@ REŽIMŲ MENIU - spausk F3 arba rašyk /gm
 
  Šablonai, žaidimo režimas, žemėlapiai, botai, mačo taisyklės,
  efektai, žaidėjai, priedai ir AMX Mod X meniu.
- F4: greiti veiksmai (raundo restartas, botai, respawn, vieta).
+ F4: greiti veiksmai (raundo restartas, botai, respawn, vietos išsaugojimas).
 
 ČATAS
  /help            šio režimo pagalba
@@ -20,4 +20,4 @@ TRENIRUOTĖ
 
 BOTAI STOVI VIETOJE?
  Žemėlapis dar neturi botų navigacijos: Žemėlapiai > Botų navigacijos
- įrankiai > Išmokti šį žemėlapį dabar. Pažymėtiems * sąraše jos reikia.
+ įrankiai > Išmokti šį žemėlapį dabar. Žemėlapiams, pažymėtiems * sąraše, jos dar reikia.

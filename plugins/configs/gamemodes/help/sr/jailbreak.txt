@@ -1,7 +1,7 @@
 JAILBREAK
 
  Zatvorenici (T) rade šta kaže upravnik. Čuvari (CT) smeju da ubiju
- samo buntovnike: zatvorenika koji udari čuvara, uzme pušku, razbije
+ samo buntovnike: zatvorenika koji udari čuvara, uzme oružje, razbije
  ventilaciju, izgubi igru ili ne posluša posle upozorenja.
  Ubistvo bilo koga drugog je freekill.
 

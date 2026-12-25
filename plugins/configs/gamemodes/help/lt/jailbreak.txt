@@ -10,6 +10,6 @@ JAILBREAK
  /menu   prižiūrėtojo įsakymai, žaidimai ir ypatingos dienos
  /lr     paskutinis noras: paskutinis kalinys renkasi dvikovą
 
- 1 diena – freeday. Kameros po kurio laiko atsidaro pačios.
+ Pirma diena – freeday. Kameros po kurio laiko atsidaro pačios.
 
 /help general  meniu ir balsavimas   /help addons  priedai
