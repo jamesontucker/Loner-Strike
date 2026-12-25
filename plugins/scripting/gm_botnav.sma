@@ -92,7 +92,8 @@
 #define MAX_HEAP    32768
 #define MAX_PATH    192
 #define MAX_EXPAND  9000         // A* node expansions per route
-#define FLOOD_SLOTS 6
+#define FLOOD_SLOTS 7                          // (6: the jump finder's own)
+#define JF_SLOT 6
 #define ROUTES_PER_TICK 3        // A* searches per tick, so a whole team asking at once doesn't hitch
 
 #define NAV_CROUCH  0x01
@@ -279,6 +280,12 @@ new g_JumpMode[33], g_JumpMax[33], g_JumpSkill[33]          // (mode 0 none, 1 e
 new g_WpJmp[33] = { -1, ... }, Float:g_JmpAirAt[33], Float:g_JmpDuckAt[33], Float:g_JmpStartAt[33], g_JmpUsed[33]
 new g_UseJmp, g_JmpMaxKind, g_JmpSeenBit, g_RouteId
 new g_FloodJmp, g_FloodJmpBit                               // (floods: 0 no jumps, 1 all, 2 only those seen by g_FloodJmpBit)
+// The jump finder (botnav_jump_find 1): a map with a mesh and no .jmp gets its jump links found here, in the game, the
+// way jumps/jumpfind.py finds the pack's - each candidate's flight run over the engine's own hulls, a little each tick -
+// and written to maps/<map>.jmp ("# found in game"). Bots' own success counts then trim it: at the map's end, links
+// they missed far more than they made come out. A map's own .jmp (the pack's) is never written over
+new g_pJumpFind, g_JfState, g_JfA, g_JfB, bool:g_JfOurs
+new g_JfFound
 new bool:g_UseLad                                  // (astar: this search may climb)
 new bool:g_SafeDrops                               // (astar: this search keeps off drops that hurt - BN_LADDERS or BN_SAFE,
                                                    // ladders on the map or not: a map with none had no drop rule at all)
@@ -295,6 +302,7 @@ public plugin_init()
 	g_pDebug = register_cvar("botnav_debug", "0")
 	// (1: links over low walls and off ledges the learned mesh lacks, link_ridges - for modes that ask, Hide and Seek)
 	g_pJumpLinks = register_cvar("botnav_jump_links", "0")
+	g_pJumpFind = register_cvar("botnav_jump_find", "0")
 	register_srvcmd("botnav_gridtest", "cmd_gridtest")
 	register_srvcmd("botnav_send", "cmd_send")
 	register_srvcmd("botnav_islands", "cmd_islands")
@@ -320,6 +328,11 @@ public plugin_cfg()
 	}
 	link_ladders()
 	set_task(TICK, "task_tick", TASK_TICK, _, _, "b")
+}
+
+public plugin_end()
+{
+	jump_find_trim()
 }
 
 public plugin_natives()
@@ -370,8 +383,11 @@ public ev_newround()
 		}
 		link_ladders()
 	}
+	// (jump links asked for after the map started - a mode's config runs after plugin_cfg)
+	else if (get_pcvar_num(g_pJumpFind) && g_Jumps == 0 && g_JfState == 0)
+		load_jumps()
 	// (asked for after the map's mesh was in - a mode's config runs after plugin_cfg)
-	else if (get_pcvar_num(g_pJumpLinks) && !g_RidgesDone)
+	if (g_Loaded && get_pcvar_num(g_pJumpLinks) && !g_RidgesDone)
 	{
 		link_ladders()
 		link_ridges()
@@ -1706,13 +1722,26 @@ load_jumps()
 	get_mapname(map, charsmax(map))
 	formatex(path, charsmax(path), "maps/%s.jmp", map)
 	new f = fopen(path, "rt", true)
+	g_JfOurs = false
+	g_JfState = 0
 	if (!f)
+	{
+		// (none for this map: found here, when asked)
+		if (get_pcvar_num(g_pJumpFind) && map_name_ok(map))
+		{
+			g_JfState = 1
+			g_JfA = g_JfB = g_JfFound = 0
+			log_amx("Bot navigation: no jump links for %s - finding them", map)
+		}
 		return
+	}
 	new line[256], t[15][16]
 	while (!feof(f) && g_Jumps < MAX_JUMPS)
 	{
 		fgets(f, line, charsmax(line))
 		trim(line)
+		if (equal(line, "# found in game", 15))
+			g_JfOurs = true
 		if (!line[0] || line[0] == '#')
 			continue
 		if (parse(line, t[0], 15, t[1], 15, t[2], 15, t[3], 15, t[4], 15, t[5], 15, t[6], 15, t[7], 15, t[8], 15, t[9], 15,
@@ -1731,10 +1760,17 @@ load_jumps()
 			g_JmpL[j][k] = str_to_float(t[12 + k])
 		}
 		g_JmpYaw[j] = str_to_float(t[6])
-		g_JmpSpeed[j] = str_to_float(t[7])
+		// (a file from anywhere is read as numbers in a player's reach: a kind 1-4, a run-up's speed and length)
+		g_JmpKind[j] = clamp(g_JmpKind[j], 1, 4)
+		g_JmpSpeed[j] = floatclamp(str_to_float(t[7]), 100.0, 300.0)
 		g_JmpDuck[j] = str_to_num(t[8]) != 0
-		g_JmpRun[j] = str_to_float(t[9])
+		g_JmpRun[j] = floatclamp(str_to_float(t[9]), 16.0, 200.0)
 		g_JmpMiss[j] = str_to_float(t[11])
+		// (and the takeoff in its own area, the landing in the other's)
+		if (!in_area(g_JmpA[j], g_JmpO[j]) && box_gap_pt(g_JmpA[j], g_JmpO[j]) > 24.0)
+			continue
+		if (box_gap_pt(g_JmpB[j], g_JmpL[j]) > 24.0)
+			continue
 		g_JmpOk[j] = g_JmpBad[j] = g_JmpSeen[j] = 0
 		g_Jumps++
 	}
@@ -1779,6 +1815,249 @@ Float:jump_cost(j)
 {
 	new Float:dx = g_JmpL[j][0] - g_JmpO[j][0], Float:dy = g_JmpL[j][1] - g_JmpO[j][1]
 	return floatsqroot(dx * dx + dy * dy) + 60.0 + float(g_JmpKind[j]) * 25.0
+}
+
+// The gap between two areas' boxes, seen from above (0: they touch or overlap)
+Float:box_gap(a, b)
+{
+	new Float:dx = floatmax(0.0, floatmax(g_AX0[b] - g_AX1[a], g_AX0[a] - g_AX1[b]))
+	new Float:dy = floatmax(0.0, floatmax(g_AY0[b] - g_AY1[a], g_AY0[a] - g_AY1[b]))
+	return floatsqroot(dx * dx + dy * dy)
+}
+
+Float:box_gap_pt(a, const Float:p[3])
+{
+	new Float:dx = floatmax(0.0, floatmax(g_AX0[a] - p[0], p[0] - g_AX1[a]))
+	new Float:dy = floatmax(0.0, floatmax(g_AY0[a] - p[1], p[1] - g_AY1[a]))
+	return floatsqroot(dx * dx + dy * dy)
+}
+
+bool:map_name_ok(const map[])
+{
+	new n = strlen(map)
+	if (n < 1 || n > 63)
+		return false
+	for (new i = 0; i < n; i++)
+	{
+		new c = map[i]
+		if (!((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '_' || c == '-'))
+			return false
+	}
+	return true
+}
+
+#define JF_TRACES 2500                // (hull traces a tick at most: a few ms)
+#define JF_MAX 1024
+new g_JfLine[JF_MAX][160], g_JfTraces
+
+// One tick's worth of the finder: candidate pairs from area g_JfA on, the near area's walk flooded once
+jump_find_step()
+{
+	g_JfTraces = 0
+	while (g_JfTraces < JF_TRACES && g_JfState == 1)
+	{
+		if (g_JfA >= g_Areas)
+		{
+			jump_find_write()
+			return
+		}
+		new a = g_JfA
+		if (g_JfB == 0)
+			flood(JF_SLOT, a, false, 1300.0)
+		for (; g_JfB < g_Areas && g_JfTraces < JF_TRACES; g_JfB++)
+		{
+			new b = g_JfB
+			if (b == a || g_JfFound >= JF_MAX)
+				continue
+			new Float:gp = box_gap(a, b)
+			if (gp < 16.0 || gp > 300.0 || g_ACz[b] - g_ACz[a] > 60.0 || g_ACz[a] - g_ACz[b] > 300.0 || has_link(a, b))
+				continue
+			new Float:w = g_Flood[JF_SLOT][b]
+			if (w >= 0.0 && w <= floatmax(400.0, 3.0 * gp))
+				continue
+			jump_find_pair(a, b)
+		}
+		if (g_JfB >= g_Areas)
+		{
+			g_JfA++
+			g_JfB = 0
+		}
+	}
+}
+
+// A jump's flight over the engine's hulls (standing, then ducked from duck s if >= 0), 0.02 s steps: 1 when it lands on
+// b's floor; land: where it came down
+bool:jf_fly(const Float:o0[3], const Float:v0[3], Float:duck, b, Float:land[3])
+{
+	new Float:o[3], Float:v[3], Float:e[3], Float:n[3], Float:frac, Float:t
+	o = o0; v = v0
+	new hull = HULL_HUMAN
+	while (t < 2.0)
+	{
+		if (duck >= 0.0 && hull == HULL_HUMAN && t >= duck)
+			hull = HULL_HEAD
+		v[2] -= 800.0 * 0.02
+		e[0] = o[0] + v[0] * 0.02; e[1] = o[1] + v[1] * 0.02; e[2] = o[2] + v[2] * 0.02
+		engfunc(EngFunc_TraceHull, o, e, IGNORE_MONSTERS, hull, 0, 0)
+		g_JfTraces++
+		get_tr2(0, TR_flFraction, frac)
+		if (get_tr2(0, TR_AllSolid))
+			return false
+		get_tr2(0, TR_vecEndPos, o)
+		if (frac < 1.0)
+		{
+			get_tr2(0, TR_vecPlaneNormal, n)
+			if (n[2] >= 0.7 && v[2] <= 0.0)
+			{
+				land = o
+				new Float:feet = o[2] - (hull == HULL_HEAD ? 18.0 : 36.0)
+				return o[0] > g_AX0[b] - 8.0 && o[0] < g_AX1[b] + 8.0 && o[1] > g_AY0[b] - 8.0 && o[1] < g_AY1[b] + 8.0
+					&& floatabs(feet - area_z(b, o[0], o[1])) < 24.0
+			}
+			new Float:back = v[0] * n[0] + v[1] * n[1] + v[2] * n[2]
+			v[0] -= n[0] * back; v[1] -= n[1] * back; v[2] -= n[2] * back
+		}
+		t += 0.02
+	}
+	land = o
+	return false
+}
+
+jump_find_pair(a, b)
+{
+	new Float:bx = floatclamp(g_ACx[a], g_AX0[b], g_AX1[b]), Float:by = floatclamp(g_ACy[a], g_AY0[b], g_AY1[b])
+	new Float:ax = floatclamp(bx, g_AX0[a], g_AX1[a]), Float:ay = floatclamp(by, g_AY0[a], g_AY1[a])
+	new Float:tx = (g_AX1[b] - g_AX0[b] > 16.0) ? floatclamp(bx + (g_ACx[b] - bx) * 0.3, g_AX0[b] + 8.0, g_AX1[b] - 8.0) : g_ACx[b]
+	new Float:ty = (g_AY1[b] - g_AY0[b] > 16.0) ? floatclamp(by + (g_ACy[b] - by) * 0.3, g_AY0[b] + 8.0, g_AY1[b] - 8.0) : g_ACy[b]
+	new Float:yaw = floatatan2(ty - ay, tx - ax, degrees)
+	new Float:dx = floatcos(yaw, degrees), Float:dy = floatsin(yaw, degrees)
+	ax -= dx * 4.0; ay -= dy * 4.0
+	new Float:o[3], Float:az = area_z(a, ax, ay)
+	o[0] = ax; o[1] = ay; o[2] = az + 37.0
+	engfunc(EngFunc_TraceHull, o, o, IGNORE_MONSTERS, HULL_HUMAN, 0, 0)
+	g_JfTraces++
+	if (get_tr2(0, TR_StartSolid) || get_tr2(0, TR_AllSolid))
+		return
+	static const Float:speeds[4] = { 250.0, 250.0, 275.0, 295.0 }
+	static const Float:runs[4] = { 40.0, 40.0, 120.0, 160.0 }
+	static const bool:ducks[4] = { false, true, true, true }
+	new Float:land[3], Float:v[3]
+	for (new k = 0; k < 4; k++)
+	{
+		v[0] = dx * speeds[k]; v[1] = dy * speeds[k]; v[2] = JUMP_V
+		if (!jf_fly(o, v, ducks[k] ? 0.1 : -1.0, b, land))
+			continue
+		new Float:lz = land[2]
+		new Float:landed[3]
+		landed = land
+		if (!jf_runup(o, dx, dy, runs[k]))
+			continue
+		// (6 noisy tries, 5 must land; the worst a miss falls)
+		new wins, Float:worst
+		for (new r = 0; r < 6; r++)
+		{
+			new Float:yw = yaw + random_float(-2.5, 2.5), Float:sp = speeds[k] + random_float(-6.0, 6.0), Float:side = random_float(-4.0, 4.0)
+			new Float:o2[3]
+			o2[0] = o[0] - floatsin(yw, degrees) * side; o2[1] = o[1] + floatcos(yw, degrees) * side; o2[2] = o[2]
+			v[0] = floatcos(yw, degrees) * sp; v[1] = floatsin(yw, degrees) * sp; v[2] = JUMP_V
+			if (jf_fly(o2, v, ducks[k] ? 0.1 + random_float(-0.05, 0.05) : -1.0, b, land))
+				wins++
+			else
+				worst = floatmax(worst, az - (land[2] - 36.0))
+		}
+		if (wins < 5)
+			continue
+		formatex(g_JfLine[g_JfFound], 159, "%d %d %d %.1f %.1f %.1f %.1f %.1f %d %.1f %d %.1f %.1f %.1f %.1f", g_AId[a], g_AId[b], k + 1,
+			o[0], o[1], o[2], yaw, speeds[k], ducks[k] ? 1 : 0, runs[k], wins * 10 / 6, worst, landed[0], landed[1], lz)
+		g_JfFound++
+		return
+	}
+}
+
+// Clear (standing box) and floored (within 20 below) for len behind o
+bool:jf_runup(const Float:o[3], Float:dx, Float:dy, Float:len)
+{
+	new Float:e[3], Float:frac
+	e[0] = o[0] - dx * len; e[1] = o[1] - dy * len; e[2] = o[2]
+	engfunc(EngFunc_TraceHull, o, e, IGNORE_MONSTERS, HULL_HUMAN, 0, 0)
+	g_JfTraces++
+	get_tr2(0, TR_flFraction, frac)
+	if (frac < 1.0)
+		return false
+	for (new Float:t = 16.0; t <= len; t += 16.0)
+	{
+		new Float:p[3], Float:q[3]
+		p[0] = o[0] - dx * t; p[1] = o[1] - dy * t; p[2] = o[2]
+		q = p
+		q[2] -= 20.0
+		engfunc(EngFunc_TraceHull, p, q, IGNORE_MONSTERS, HULL_HUMAN, 0, 0)
+		g_JfTraces++
+		get_tr2(0, TR_flFraction, frac)
+		if (frac >= 1.0)
+			return false
+	}
+	return true
+}
+
+jump_find_write()
+{
+	g_JfState = 2
+	new map[64], path[96]
+	get_mapname(map, charsmax(map))
+	if (!map_name_ok(map))
+		return
+	formatex(path, charsmax(path), "maps/%s.jmp", map)
+	// (never over one that's there - the pack's, or one written meanwhile)
+	if (file_exists(path))
+		return
+	new f = fopen(path, "wt")
+	if (!f)
+	{
+		log_amx("Bot navigation: couldn't write %s", path)
+		return
+	}
+	fputs(f, "# found in game: from to kind x y z yaw speed duck runup wins/10 worstmissfall lx ly lz^n")
+	for (new i = 0; i < g_JfFound; i++)
+	{
+		fputs(f, g_JfLine[i])
+		fputs(f, "^n")
+	}
+	fclose(f)
+	log_amx("Bot navigation: %d jump links found for %s", g_JfFound, map)
+	load_jumps()
+}
+
+// At the map's end: a file found here loses the links bots missed far more than they made (their own two-try check)
+jump_find_trim()
+{
+	if (!g_JfOurs || !g_Jumps)
+		return
+	new drop
+	for (new j = 0; j < g_Jumps; j++)
+		if (g_JmpBad[j] >= 3 && g_JmpBad[j] > g_JmpOk[j] * 2)
+			drop++
+	if (!drop)
+		return
+	new map[64], path[96]
+	get_mapname(map, charsmax(map))
+	if (!map_name_ok(map))
+		return
+	formatex(path, charsmax(path), "maps/%s.jmp", map)
+	new f = fopen(path, "wt")
+	if (!f)
+		return
+	fputs(f, "# found in game: from to kind x y z yaw speed duck runup wins/10 worstmissfall lx ly lz^n")
+	new line[160]
+	for (new j = 0; j < g_Jumps; j++)
+	{
+		if (g_JmpBad[j] >= 3 && g_JmpBad[j] > g_JmpOk[j] * 2)
+			continue
+		formatex(line, charsmax(line), "%d %d %d %.1f %.1f %.1f %.1f %.1f %d %.1f 10 %.1f %.1f %.1f %.1f^n", g_AId[g_JmpA[j]], g_AId[g_JmpB[j]], g_JmpKind[j],
+			g_JmpO[j][0], g_JmpO[j][1], g_JmpO[j][2], g_JmpYaw[j], g_JmpSpeed[j], g_JmpDuck[j] ? 1 : 0, g_JmpRun[j], g_JmpMiss[j], g_JmpL[j][0], g_JmpL[j][1], g_JmpL[j][2])
+		fputs(f, line)
+	}
+	fclose(f)
+	log_amx("Bot navigation: %d jump links the bots kept missing left out of %s", drop, path)
 }
 
 // (farther: stop there - the areas beyond stay -1; 0 none. A flood for what's near is that much less work)
@@ -2366,8 +2645,8 @@ jump_result(id, bool:ok, const Float:o[3])
 		g_JmpFails[id][j]++
 	}
 	if (g_pDebug && get_pcvar_num(g_pDebug))
-		log_amx("Bot navigation: %d JUMP %s %d kind %d (%d of %d made it), at %.0f %.0f %.0f", id, ok ? "ok" : "missed", j, g_JmpKind[j],
-			g_JmpOk[j], g_JmpOk[j] + g_JmpBad[j], o[0], o[1], o[2])
+		log_amx("Bot navigation: %d JUMP %s %d kind %d team %d (%d of %d made it), at %.0f %.0f %.0f", id, ok ? "ok" : "missed", j, g_JmpKind[j],
+			get_user_team(id), g_JmpOk[j], g_JmpOk[j] + g_JmpBad[j], o[0], o[1], o[2])
 	g_WpJmp[id] = -1
 	if (ok)
 		set_waypoint(id, g_W[id] + 1, o)
@@ -3015,6 +3294,10 @@ public task_tick()
 		return
 	new budget = ROUTES_PER_TICK
 	new Float:now = get_gametime()
+	if (g_JfState == 1 && !get_pcvar_num(g_pJumpFind))
+		g_JfState = 0
+	if (g_JfState == 1)
+		jump_find_step()
 	ladder_hangs(now)
 	smokes(now)
 	// (the bots in turn from a different one each tick: from bot 1 every time, the first few asking for routes again and

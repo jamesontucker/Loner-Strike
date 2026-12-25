@@ -107,9 +107,11 @@ new const Float:g_fHcPursueAt[HC_LEVELS] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
 new const Float:g_fHkFightAt[HC_LEVELS] = { 1100.0, 1000.0, 900.0, 850.0, 800.0, 700.0, 600.0, 500.0, 420.0, 350.0, 280.0, 220.0, 180.0 };
 new const Float:g_fHkWalkNear[HC_LEVELS] = { 0.0, 60.0, 120.0, 180.0, 250.0, 250.0, 250.0, 250.0, 250.0, 250.0, 250.0, 250.0, 250.0 };
 new const Float:g_fHkSearchAt[HC_LEVELS] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 240.0, 220.0, 200.0, 180.0, 160.0, 140.0 };
-// (and how long a look at a dark spot it takes to make out someone crouched there, against the 0.4 s it was tuned at:
-// the strong end looks hard - Classic seekers at the old strongest still lost 6-8 in 10 on hns_snowtown and hns_flop)
-new const Float:g_fHkLookAt[HC_LEVELS] = { 3.0, 2.4, 1.8, 1.4, 1.0, 1.0, 1.0, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4 };
+// (and how much a glance at a spot in view counts toward having looked it over: each look of the seeker's quarter
+// second counted as 0.4 s, so a dark corner passed at 250 units was "looked at" - and its hider left there - in under a
+// second. Classic's surviving hiders on hns_snowtown, hns_nova and hns_floppytown held still where no seeker came
+// within 200 the whole round. The strong end takes its glances for what they are and goes and looks)
+new const Float:g_fHkLookAt[HC_LEVELS] = { 0.06, 0.1, 0.16, 0.25, 0.4, 0.45, 0.5, 0.55, 0.6, 0.7, 0.8, 0.9, 1.0 };
 new const Float:g_fHkPursueAt[HC_LEVELS] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 240.0, 230.0, 220.0, 210.0 };
 new hns_bot_autobalance;
 new hns_bot_jumps;
@@ -3943,7 +3945,11 @@ hnsbot_jumps(plr)
 	new skill = LibraryExists("gm_people", LibType_Library) ? people_get(plr, "skill") : 2;
 	skill = (skill < 0) ? 2 : clamp(skill, 0, 3);
 	new CsTeams:t = cs_get_user_team(plr);
-	botnav_set_jumps(plr, !on ? 0 : ((t == HNS_TEAM_HIDER) ? 1 : 2), skill + 1, skill);
+	// (seekers at the strongest three learned levels know the map's jumps as the hiders do - the reach the strong end
+	// was missing on hns_etheral, where the hiders' jumps left them standing at level 0)
+	new lvl = hnschase_level();
+	new mode = (t == HNS_TEAM_HIDER || (lvl >= 0 && lvl <= 2)) ? 1 : 2;
+	botnav_set_jumps(plr, !on ? 0 : mode, skill + 1, skill);
 }
 
 public taskHnsBots()
@@ -5749,7 +5755,7 @@ bool:hnsseek_looked(plr, i, const Float:fPos[3], Float:fDist)
 		return true;
 	}
 	new lvl = g_bChase ? -1 : hnschase_level();
-	g_fHsMiss[i] *= (1.0 - hns_stealth_look(plr, fPos, 0.4 * ((lvl >= 0) ? g_fHkLookAt[lvl] : 1.0)));
+	g_fHsMiss[i] *= (1.0 - hns_stealth_look(plr, fPos, (lvl >= 0) ? g_fHkLookAt[lvl] : 0.4));
 	return g_fHsMiss[i] < 0.2;
 }
 
@@ -6598,7 +6604,7 @@ hnschase_seeker_flood(Float:fNow)
 		}
 	}
 	// (the seekers' reach takes the jump links seekers have seen a hider take)
-	botnav_flood_jumps(2, 2);
+	botnav_flood_jumps((hnschase_level() >= 0 && hnschase_level() <= 2) ? 1 : 2, 2);
 	g_bHcFlood = n > 0 && botnav_flood_multi(2, fPts, n, 1) > 0;
 	botnav_flood_jumps(0);
 }
