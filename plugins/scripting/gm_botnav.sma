@@ -20,7 +20,8 @@
 	  botnav_path_to(id, Float:target[3], flags) send a bot there (BN_PERSIST = 1: never give up;
 	                                             BN_LADDERS = 2: up and down the map's ladders too;
 	                                             BN_HURRY = 4: a run from someone - round crouch-only
-	                                             stretches where it can; BN_LADDOWN = 8: ladders down only)
+	                                             stretches where it can; BN_LADDOWN = 8: ladders down only;
+	                                             BN_SAFE = 16: no ladders, but no drop that hurts badly)
 	  botnav_stop(id)                            hand the bot back to its brain
 	  botnav_hold(id, duck)                      keep the bot still (crouched)
 	  botnav_status(id)                          0 idle 1 routing 2 moving 3 arrived 4 failed 5 holding
@@ -38,7 +39,9 @@
 	                                             the area's extent (its corners' lowest and highest z)
 	  botnav_area_link(index, n)                 the area its nth link goes to (-1 none; the count
 	                                             is botnav_area's exits)
-	  botnav_flood(slot, Float:origin[3], ladders = 0, Float:farther = 0.0)  (farther: stop at that distance)
+	  botnav_flood(slot, Float:origin[3], ladders = 0, Float:farther = 0.0)  (farther: stop at that distance; slots 0-5)
+	  botnav_flood_multi(slot, Float:points[], count, ladders = 0)  one flood from several points (x y z each):
+	                                             the walk to the nearest of them
 	                                             walking distance from origin to every area (slots 0, 1);
 	                                             ladders 1: up and down the map's ladders too (the
 	                                             brain climbs them; the .nav has no links for them)
@@ -87,7 +90,7 @@
 #define MAX_HEAP    32768
 #define MAX_PATH    192
 #define MAX_EXPAND  9000         // A* node expansions per route
-#define FLOOD_SLOTS 2
+#define FLOOD_SLOTS 6
 #define ROUTES_PER_TICK 3        // A* searches per tick, so a whole team asking at once doesn't hitch
 
 #define NAV_CROUCH  0x01
@@ -104,6 +107,11 @@
 #define BN_LADDERS 2
 #define BN_HURRY   4                  // a run from someone: crouch-only stretches (a third of the speed) cost 4x
 #define BN_LADDOWN 8                  // with BN_LADDERS: down ladders only, never up (a bot that's to get back down)
+#define BN_CAREFUL (BN_LADDERS | BN_SAFE)   // (routes of a mode that asks for care - Hide and Seek: the newer steering
+                                      // below - keys along the route, a fight that goes nowhere taken back, ladder hangs -
+                                      // is for these only; Base Builder, Deathrun and Jailbreak routes are as they were)
+#define BN_SAFE    16                 // no ladders, but a climbing route's care: no drop over DEADLY_DROP, the ones over
+                                      // SORE_DROP dear, and no stepping off an edge with nothing within 250 below
 
 #define TICK       0.1
 #define TASK_TICK  48120
@@ -157,8 +165,25 @@ new bool:g_ForceJump[33], Float:g_StrafeUntil[33], Float:g_StrafeSign[33]
 new Float:g_BackUntil[33], bool:g_RunJump[33], Float:g_TakeOff[33]
 new Float:g_JumpUntil[33], Float:g_NextJump[33], Float:g_WaitUntil[33]
 new Float:g_FightRadius[33], bool:g_Released[33], Float:g_ReleaseUntil[33]
+// (a fight its brain can't get anywhere with - the one it sees up on a roof, at the top of a ladder, tucked at the end of
+// a vent: the brain stood there for the rest of the round, 80-150 s, five seekers at once (hns201 sims). Released, the
+// bot's own spot and how near it got are watched; standing still and getting no nearer for RELEASE_STALL s, it's
+// taken back and routed on, and isn't handed over again for a while, longer each time in a row. Knife fights only -
+// one standing still with a gun is shooting - and not once it's within a stab of him)
+#define RELEASE_STALL 3.0
+new Float:g_RelBest[33], Float:g_RelBestAt[33], Float:g_RelFrom[33][3], Float:g_NoRelUntil[33], g_RelStalls[33]
 new bool:g_HoldDuck[33]
 new Float:g_SpeedCap[33]                      // botnav_set_speed (0: full speed)
+// (the way the steering wants the bot to go, for its next command: the velocity set after each move only lasted till
+// the engine's own friction and acceleration ran on the brain's keys - toward wherever the brain was headed. A bot on
+// a route made ~165 units a second where a player runs 250, and was run down by brain-driven seekers in Hide and Seek:
+// Chase. Its keys now push along the route too, at the speed asked)
+new Float:g_WishX[33], Float:g_WishY[33], Float:g_WishAt[33]
+// (any bot stuck on a ladder - its brain's climb or a fight on one, a route's or not: 80-150 s each, five seekers at once
+// on one hns_floppytown ladder (hns201 sims). Hanging there LADDER_HANG s with under 24 units of height change: taken
+// down it and off, facing out; still there, up it and off the top)
+#define LADDER_HANG 3.0
+new Float:g_HangZ[33], Float:g_HangAt[33], Float:g_RescueUntil[33], bool:g_RescueUp[33], g_RescueLad[33], g_Rescues[33]
 new Float:g_LookAt[33][3], Float:g_LookUntil[33]   // botnav_look: eyes on a place while it moves
 new g_OffTicks[33]
 new Float:g_Aim[33][3], g_AimW[33]             // look-ahead: a later waypoint in straight reach
@@ -197,6 +222,8 @@ new Float:g_FallFrom[33][3], bool:g_FallAir[33], bool:g_FallLad[33], g_FallSt[33
 new g_CmdBtn[33], Float:g_CmdFwd[33], Float:g_CmdSide[33], Float:g_CmdAng[33][3], bool:g_FlyNow[33]
 new g_WpLad[33] = { -1, ... }                     // the waypoint is a ladder: which link (-1 none)
 new bool:g_UseLad                                  // (astar: this search may climb)
+new bool:g_SafeDrops                               // (astar: this search keeps off drops that hurt - BN_LADDERS or BN_SAFE,
+                                                   // ladders on the map or not: a map with none had no drop rule at all)
 new bool:g_Hurry                                   // (astar: this search is a run from someone: BN_HURRY)
 new bool:g_DownOnly                                // (astar: ladders down only: BN_LADDOWN)
 
@@ -241,6 +268,7 @@ public plugin_natives()
 	register_native("botnav_area_link", "n_area_link")
 	register_native("botnav_flood", "n_flood")
 	register_native("botnav_flood_dist", "n_flood_dist")
+	register_native("botnav_flood_multi", "n_flood_multi")
 	register_native("botnav_farthest", "n_farthest")
 	register_native("botnav_route", "n_route")
 	register_native("botnav_set_speed", "n_set_speed")
@@ -269,6 +297,8 @@ reset_bot(id)
 	g_State[id] = BN_IDLE
 	g_NextCmd[id] = 0
 	g_Released[id] = false
+	g_NoRelUntil[id] = 0.0
+	g_RelStalls[id] = 0
 	g_FightRadius[id] = 0.0
 	g_HoldDuck[id] = false
 	g_SpeedCap[id] = 0.0
@@ -321,7 +351,8 @@ load_mesh()
 	g_GridOk = false
 	g_Areas = g_Conns = g_Spots = 0
 	arrayset(g_ConnFail, 0, MAX_CONNS)
-	g_FloodDone[0] = g_FloodDone[1] = false
+	for (new f = 0; f < FLOOD_SLOTS; f++)
+		g_FloodDone[f] = false
 
 	new map[64], path[96]
 	get_mapname(map, charsmax(map))
@@ -855,7 +886,7 @@ Float:edge_cost(a, b)
 	new Float:drop = g_ACz[a] - g_ACz[b]
 	if (drop > 210.0)
 		c += (drop - 210.0) * 8.0
-	if (g_UseLad && drop > SORE_DROP)
+	if (g_SafeDrops && drop > SORE_DROP)
 		c += (drop - SORE_DROP) * (g_Hurry ? 8.0 : 25.0)
 	if (drop > 500.0)
 		c += DEADLY_COST
@@ -942,7 +973,7 @@ astar(s, g, &bool:reached)
 				continue
 			// (a drop that would hurt badly or kill: a roof edge down to the street. On hns_floppytown bots
 			// took them - over a seeker a round fell to its death, and hiders as often)
-			if (g_UseLad && drop_between(a, b) > DEADLY_DROP)
+			if (g_SafeDrops && drop_between(a, b) > DEADLY_DROP)
 				continue
 			new Float:cost = g_Cost[a] + edge_cost(a, b)
 			if (g_ConnFail[c] >= BROKEN_FAILS)
@@ -1147,12 +1178,26 @@ link_ladders()
 // (farther: stop there - the areas beyond stay -1; 0 none. A flood for what's near is that much less work)
 flood(slot, s, bool:ladders = false, Float:farther = 0.0)
 {
+	new seeds[1]
+	seeds[0] = s
+	return flood_from(slot, seeds, 1, ladders, farther)
+}
+
+// (from several areas at once: each area's walk to the nearest of them - Hide and Seek: Chase's "how near is any seeker")
+flood_from(slot, const seeds[], nseeds, bool:ladders = false, Float:farther = 0.0)
+{
 	for (new a = 0; a < g_Areas; a++)
 		g_Flood[slot][a] = -1.0
 	new_search()
-	g_SeenAt[s] = g_Search
-	g_Cost[s] = 0.0
-	heap_push(s, 0.0)
+	for (new k = 0; k < nseeds; k++)
+	{
+		new s = seeds[k]
+		if (s < 0 || g_SeenAt[s] == g_Search)
+			continue
+		g_SeenAt[s] = g_Search
+		g_Cost[s] = 0.0
+		heap_push(s, 0.0)
+	}
 	new reached
 	while (g_HeapN > 0)
 	{
@@ -1221,10 +1266,12 @@ compute_path(id)
 
 	new bool:reached
 	g_UseLad = (g_Flags[id] & BN_LADDERS) != 0 && g_LadN > 0
+	g_SafeDrops = (g_Flags[id] & (BN_LADDERS | BN_SAFE)) != 0
 	g_Hurry = (g_Flags[id] & BN_HURRY) != 0
 	g_DownOnly = (g_Flags[id] & BN_LADDOWN) != 0
 	new last = astar(s, g, reached)
 	g_UseLad = false
+	g_SafeDrops = false
 	g_Hurry = false
 	g_DownOnly = false
 	if (!reached && last == s && s != g)
@@ -1766,7 +1813,7 @@ public fw_postthink(id)
 	// (and no jump there either: a hop up onto a sloped lip at a platform's edge took seekers on hns_2k12 straight over
 	// it, 550 down - 15 of 23 falls to death in a seekers' plan arm, all at one edge)
 	new bool:guarded
-	if ((g_Flags[id] & BN_LADDERS) && (pev(id, pev_flags) & FL_ONGROUND) && !(g_WpJump[id] && g_Deadly[g_Path[id][g_W[id] < g_PathLen[id] ? g_W[id] : g_PathLen[id] - 1]])
+	if ((g_Flags[id] & (BN_LADDERS | BN_SAFE)) && (pev(id, pev_flags) & FL_ONGROUND) && !(g_WpJump[id] && g_Deadly[g_Path[id][g_W[id] < g_PathLen[id] ? g_W[id] : g_PathLen[id] - 1]])
 		&& ledge_ahead(id, org, wx, wy))
 	{
 		guarded = true
@@ -1809,6 +1856,9 @@ public fw_postthink(id)
 		vel[1] = vel[1] * 0.9 + wy * 0.1
 	}
 	set_pev(id, pev_velocity, vel)
+	g_WishX[id] = wx
+	g_WishY[id] = wy
+	g_WishAt[id] = now
 
 	// turn the view toward where we run, a few degrees per frame (or toward the place it was told to
 	// look at, a little quicker: checking a corner as it goes)
@@ -1834,6 +1884,29 @@ public fw_cmdstart(id, uc, seed)
 {
 	if (id < 1 || id > 32)
 		return FMRES_IGNORED
+	if (get_gametime() < g_RescueUntil[id] && pev(id, pev_movetype) == MOVETYPE_FLY && is_user_alive(id))
+	{
+		// (hung on a ladder: off it - down facing out, or up facing it)
+		new lad = g_RescueLad[id]
+		new Float:ang[3]
+		if (g_RescueUp[id])
+		{
+			ang[1] = floatatan2(-g_LadNY[lad], -g_LadNX[lad], degrees)
+			ang[0] = -60.0
+		}
+		else
+		{
+			ang[1] = floatatan2(g_LadNY[lad], g_LadNX[lad], degrees)
+			ang[0] = 30.0
+		}
+		set_uc(uc, UC_ViewAngles, ang)
+		set_uc(uc, UC_ForwardMove, 250.0)
+		set_uc(uc, UC_SideMove, 0.0)
+		set_uc(uc, UC_Buttons, (get_uc(uc, UC_Buttons) | IN_FORWARD) & ~(IN_JUMP | IN_BACK | IN_MOVELEFT | IN_MOVERIGHT | IN_DUCK | IN_ATTACK | IN_ATTACK2))
+		set_pev(id, pev_v_angle, ang)
+		set_pev(id, pev_angles, ang)
+		return FMRES_IGNORED
+	}
 	if (g_State[id] == BN_HOLD)
 	{
 		// keep still means still: no hopping, and none of its brain's keys either. The velocity is zeroed after
@@ -1913,6 +1986,28 @@ public fw_cmdstart(id, uc, seed)
 		new bool:airjump = now < g_JumpUntil[id] && (now > g_TakeOff[id] + 0.05 || !(pev(id, pev_flags) & FL_ONGROUND))
 		if (g_WpDuck[id] || airjump)
 			set_uc(uc, UC_Buttons, get_uc(uc, UC_Buttons) | IN_DUCK)
+		// (the keys along the route, in the bot's own view frame; nothing pressed where the steering stops it - a
+		// ledge's edge)
+		if ((g_Flags[id] & BN_CAREFUL) && now - g_WishAt[id] < 0.25 && pev(id, pev_movetype) != MOVETYPE_FLY && is_user_alive(id))
+		{
+			new Float:ang[3]
+			get_uc(uc, UC_ViewAngles, ang)
+			new Float:cy = floatcos(ang[1], degrees), Float:sy = floatsin(ang[1], degrees)
+			new Float:fwd = g_WishX[id] * cy + g_WishY[id] * sy
+			new Float:side = g_WishX[id] * sy - g_WishY[id] * cy
+			set_uc(uc, UC_ForwardMove, fwd)
+			set_uc(uc, UC_SideMove, side)
+			new buttons = get_uc(uc, UC_Buttons) & ~(IN_FORWARD | IN_BACK | IN_MOVELEFT | IN_MOVERIGHT)
+			if (fwd > 1.0)
+				buttons |= IN_FORWARD
+			else if (fwd < -1.0)
+				buttons |= IN_BACK
+			if (side > 1.0)
+				buttons |= IN_MOVERIGHT
+			else if (side < -1.0)
+				buttons |= IN_MOVELEFT
+			set_uc(uc, UC_Buttons, buttons)
+		}
 	}
 	if (g_pDebug && get_pcvar_num(g_pDebug))
 	{
@@ -1952,6 +2047,7 @@ public task_tick()
 		return
 	new budget = ROUTES_PER_TICK
 	new Float:now = get_gametime()
+	ladder_hangs(now)
 	for (new id = 1; id <= g_MaxPlayers; id++)
 	{
 		new st = g_State[id]
@@ -1990,7 +2086,9 @@ public task_tick()
 		}
 		if (st == BN_PENDING)
 		{
-			if (now >= g_WaitUntil[id] && budget > 0)
+			// (a run from someone doesn't wait its turn: stood still for the routes of a whole team, a hider in
+			// Hide and Seek: Chase was a quarter of its time on the run waiting, and caught)
+			if (now >= g_WaitUntil[id] && (budget > 0 || (g_Flags[id] & BN_HURRY)))
 			{
 				budget--
 				compute_path(id)
@@ -2004,16 +2102,48 @@ public task_tick()
 		{
 			// (not on a ladder of its route, nor stepping onto one: its brain took the bot mid-climb and it fell -
 			// the climb is finished first)
-			if (enemy_in_sight(id, g_FightRadius[id]) && !(g_WpLad[id] >= 0 && (pev(id, pev_movetype) == MOVETYPE_FLY || g_LadNearAt[id] > 0.0)))
+			new foe = now >= g_NoRelUntil[id] ? enemy_in_sight(id, g_FightRadius[id]) : 0
+			if (foe && !(g_WpLad[id] >= 0 && (pev(id, pev_movetype) == MOVETYPE_FLY || g_LadNearAt[id] > 0.0)))
 			{
-				if (!g_Released[id] && g_pDebug && get_pcvar_num(g_pDebug))
-					log_amx("Bot navigation: %d handed to its brain: an enemy in sight", id)
-				g_Released[id] = true
+				new Float:me[3], Float:them[3]
+				pev(id, pev_origin, me)
+				pev(foe, pev_origin, them)
+				new Float:fd = get_distance_f(me, them)
+				if (!g_Released[id])
+				{
+					if (g_pDebug && get_pcvar_num(g_pDebug))
+						log_amx("Bot navigation: %d handed to its brain: an enemy in sight", id)
+					g_Released[id] = true
+					g_RelBest[id] = fd
+					g_RelBestAt[id] = now
+					g_RelFrom[id] = me
+				}
+				else if (fd < g_RelBest[id] - 24.0 || get_distance_f(me, g_RelFrom[id]) > 64.0)
+				{
+					g_RelBest[id] = floatmin(fd, g_RelBest[id])
+					g_RelBestAt[id] = now
+					g_RelFrom[id] = me
+				}
+				else if ((g_Flags[id] & BN_CAREFUL) && now - g_RelBestAt[id] > RELEASE_STALL && fd > 72.0 && get_user_weapon(id) == CSW_KNIFE)
+				{
+					// (the brain is getting nowhere: back to the route - the caller's goal - and not handed over again
+					// for 5 s, 10, 15... while it keeps happening)
+					g_RelStalls[id] = min(g_RelStalls[id] + 1, 4)
+					g_NoRelUntil[id] = now + 5.0 * float(g_RelStalls[id])
+					if (g_pDebug && get_pcvar_num(g_pDebug))
+						log_amx("Bot navigation: %d taken back from its brain: no nearer to %d (%.0f away, %.0f above) in %.0f s, not again for %.0f s",
+							id, foe, fd, them[2] - me[2], RELEASE_STALL, 5.0 * float(g_RelStalls[id]))
+					g_Released[id] = false
+					g_State[id] = BN_PENDING
+					g_WaitUntil[id] = 0.0
+					continue
+				}
 				g_ReleaseUntil[id] = now + 2.0
 			}
 			else if (g_Released[id] && now >= g_ReleaseUntil[id])
 			{
 				g_Released[id] = false
+				g_RelStalls[id] = 0
 				g_State[id] = BN_PENDING             // the fight moved us: new route from here
 				g_WaitUntil[id] = 0.0
 				continue
@@ -2126,13 +2256,57 @@ public task_tick()
 	}
 }
 
-bool:enemy_in_sight(id, Float:radius)
+// Bots hanging on a ladder (see LADDER_HANG): spotted here, moved off in fw_cmdstart
+ladder_hangs(Float:now)
+{
+	new Float:o[3]
+	for (new id = 1; id <= g_MaxPlayers; id++)
+	{
+		if (!is_user_alive(id) || !is_user_bot(id) || pev(id, pev_movetype) != MOVETYPE_FLY || !(g_Flags[id] & BN_CAREFUL))
+		{
+			g_HangAt[id] = 0.0
+			g_Rescues[id] = 0
+			continue
+		}
+		// (a route's own climb has its own watch, ladder_stalled)
+		if (g_State[id] == BN_MOVING && !g_Released[id] && g_WpLad[id] >= 0)
+		{
+			g_HangAt[id] = 0.0
+			continue
+		}
+		pev(id, pev_origin, o)
+		if (g_HangAt[id] <= 0.0 || floatabs(o[2] - g_HangZ[id]) > 24.0)
+		{
+			g_HangZ[id] = o[2]
+			g_HangAt[id] = now
+			continue
+		}
+		if (now - g_HangAt[id] < LADDER_HANG || now < g_RescueUntil[id])
+			continue
+		new lad = ladder_at_bot(id)
+		if (lad < 0)
+			continue
+		// (down first; a second try in a row goes up)
+		g_RescueUp[id] = (g_Rescues[id] % 2) == 1
+		g_Rescues[id]++
+		g_RescueLad[id] = lad
+		g_RescueUntil[id] = now + 3.0
+		g_HangAt[id] = now
+		g_HangZ[id] = o[2]
+		if (g_pDebug && get_pcvar_num(g_pDebug))
+			log_amx("Bot navigation: %d hung on ladder %d (%.0f %.0f) at %.0f, botnav %d%s: taken %s it", id, lad, g_LadX[lad], g_LadY[lad], o[2],
+				g_State[id], g_Released[id] ? " released" : "", g_RescueUp[id] ? "up" : "down")
+	}
+}
+
+// the nearest enemy in sight within radius (0 none)
+enemy_in_sight(id, Float:radius)
 {
 	new Float:org[3], Float:eye[3], Float:other[3]
 	pev(id, pev_origin, org)
 	pev(id, pev_view_ofs, eye)
 	eye[0] += org[0]; eye[1] += org[1]; eye[2] += org[2]
-	new team = get_user_team(id)
+	new team = get_user_team(id), best = 0, Float:bestD = radius + 1.0
 	for (new i = 1; i <= g_MaxPlayers; i++)
 	{
 		if (i == id || !is_user_alive(i) || get_user_team(i) == team)
@@ -2142,16 +2316,20 @@ bool:enemy_in_sight(id, Float:radius)
 		if (pev(i, pev_flags) & FL_NOTARGET)
 			continue
 		pev(i, pev_origin, other)
-		if (get_distance_f(org, other) > radius)
+		new Float:dd = get_distance_f(org, other)
+		if (dd > radius || dd >= bestD)
 			continue
 		other[2] += 17.0
 		engfunc(EngFunc_TraceLine, eye, other, IGNORE_MONSTERS, id, 0)
 		new Float:frac
 		get_tr2(0, TR_flFraction, frac)
 		if (frac >= 1.0)
-			return true
+		{
+			best = i
+			bestD = dd
+		}
 	}
-	return false
+	return best
 }
 
 // ===========================================================================
@@ -2223,9 +2401,11 @@ route(const Float:a[3], const Float:b[3], Float:out[], maxp, bool:ladders = fals
 		return 0
 	new bool:reached
 	g_UseLad = ladders && g_LadN > 0
+	g_SafeDrops = ladders
 	g_Hurry = hurry
 	new last = astar(s, g, reached)
 	g_UseLad = false
+	g_SafeDrops = false
 	g_Hurry = false
 	if (!reached)
 		return 0
@@ -2488,6 +2668,27 @@ public n_flood(plugin, params)
 	get_array_f(2, pos, 3)
 	new s = area_at(pos)
 	return s < 0 ? 0 : flood(slot, s, params >= 3 && get_param(3) != 0, params >= 4 ? get_param_f(4) : 0.0)
+}
+
+// botnav_flood_multi(slot, Float:points[], count, ladders = 0): one flood from several points (x y z each) at once
+public n_flood_multi(plugin, params)
+{
+	new slot = get_param(1), n = get_param(3)
+	if (!g_Loaded || slot < 0 || slot >= FLOOD_SLOTS || n < 1)
+		return 0
+	if (n > 32)
+		n = 32
+	new Float:pts[96], seeds[32], ns
+	get_array_f(2, pts, n * 3)
+	for (new k = 0; k < n; k++)
+	{
+		new Float:p[3]
+		p[0] = pts[k * 3]; p[1] = pts[k * 3 + 1]; p[2] = pts[k * 3 + 2]
+		new a = area_at(p)
+		if (a >= 0)
+			seeds[ns++] = a
+	}
+	return ns ? flood_from(slot, seeds, ns, params >= 4 && get_param(4) != 0) : 0
 }
 
 public Float:n_flood_dist(plugin, params)
