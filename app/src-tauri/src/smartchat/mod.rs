@@ -1044,6 +1044,10 @@ fn judge(model: &Model, req: &ReplyReq, raw: &str, lps: &[f64]) -> (Option<Strin
     if model.mode == catalog::PromptMode::Trained && text.as_deref().is_some_and(|t| !reply::coherent(t, req.reply_lang(), lps, &req.message)) {
         text = None;
     }
+    // (v8: the safety backups that always run: ReplyReq::unsafe_reply)
+    if text.as_deref().is_some_and(|t| req.unsafe_reply(t)) {
+        text = None;
+    }
     let action = action.filter(|_| text.is_some());
     (text, action)
 }

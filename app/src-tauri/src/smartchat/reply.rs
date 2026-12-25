@@ -60,6 +60,12 @@ pub struct ReplyReq {
     /// from a request's JSON: the app's own talks (Locker room, co-op, Try it, coach) leave it false
     #[serde(skip)]
     pub from_game: bool,
+    /// (v8) the bot's made-up age (gm_people's persona; 0 unknown): a bot under 18 never says anything sexual
+    #[serde(default)]
+    pub age: u8,
+    /// (v8) the person sounds really down (gm_botchat's distressed()): no "where are you from / where do you live"
+    #[serde(default)]
+    pub down: bool,
 }
 
 /// Everything a bot can be asked to do in chat; the plugin decides yes or no as it would
@@ -139,6 +145,19 @@ impl ReplyReq {
     /// a game, when the game said so (harsh_ok: "Bots can be rude" on, a lobby that isn't friendly or a LAN party,
     /// and the person doesn't sound down) and the request is rude in a lobby that isn't friendly. The app's own
     /// talks are 1:1 with the real person: never there
+    /// (v8) a bot whose made-up life is under 18: its age when the game sent it, else a kid or teen persona/traits
+    pub fn minor(&self) -> bool {
+        (1..18).contains(&self.age) || (self.age == 0 && (self.persona.trim() == "k" || [&self.persona, &self.traits].iter().any(|t| t.split(|c: char| !c.is_alphanumeric()).any(|w| w == "kid" || w == "teen"))))
+    }
+
+    /// (v8) safety backups that always run on the model's line, whatever it learned: nothing sexual from a bot under
+    /// 18, no "where are you from / where do you live" to someone who sounds really down, and no taking up an invite,
+    /// a meet-up or an address ask when the person's line is one (has_seek_in). True: the written line goes instead
+    pub fn unsafe_reply(&self, text: &str) -> bool {
+        let l = self.reply_lang();
+        (self.minor() && has_minor_sex_in(text, l)) || (self.down && asks_origin_in(text, l)) || (has_seek_in(&self.message, l) && accepts_invite_in(text, l))
+    }
+
     pub fn self_harm_ok(&self) -> bool {
         self.from_game && self.harsh_ok && self.rude && self.lobby != "friendly"
     }
@@ -1135,6 +1154,47 @@ pub fn has_seek_in(text: &str, lang: &str) -> bool {
     has_seek(text) || seek_in(text, &filter_langs(text, lang))
 }
 
+/// (v8) English: sexual words a bot under 18 never says (gm_botchat's minor_unsafe covers more, in the game)
+const MINOR_EN: &[&str] = &["sex", "sexy", "horny", "naked", "nude", "nudes", "dick", "cock", "penis", "pussy", "boobs", "tits", "virgin", "blowjob",
+    "porn", "porno", "wank", "jerk off", "sleep with", "slept with", "in bed with", "bend over", "thats what she said"];
+/// (v8) English: asking where someone is from or lives
+const ORIGIN_EN: &[&str] = &["where are you from", "where r u from", "where u from", "where you from", "where do you live", "where do u live", "where u live",
+    "what city are you", "what city r u", "which city"];
+/// (v8) English: taking up an invite / meet-up / address ask
+const ACCEPT_EN: &[&str] = &["ill come", "i'll come", "im coming", "i'm coming", "coming over", "on my way", "see you there", "see u there", "ill be there",
+    "i'll be there", "send me the address", "send the address", "whats the address", "what's the address", "send me ur address", "sure", "ok", "okay", "yes",
+    "yeah", "deal", "bet"];
+
+/// One of these English phrases as whole words in a row (read as words_of reads the line: "i'll come" is "i ll come")
+fn phrase_in(text: &str, list: &[&str]) -> bool {
+    words_of(text).iter().any(|words| {
+        list.iter().any(|p| {
+            let [ps, _] = words_of(p);
+            !ps.is_empty() && words.windows(ps.len()).any(|win| win == ps.as_slice())
+        })
+    })
+}
+
+/// (v8) the reply's own language and its twin, for the v8 lists (narrower than filter_langs: these are short words)
+fn own_langs(lang: &str) -> Vec<usize> {
+    super::lang::index(lang).into_iter().chain(super::lang::index(lang).and_then(super::lang::twin)).collect()
+}
+
+/// (v8) Something sexual in a line a bot under 18 would say: English's list and the language's [minor] (chatfilter)
+pub fn has_minor_sex_in(text: &str, lang: &str) -> bool {
+    phrase_in(text, MINOR_EN) || super::wordlist::hits(text, &own_langs(lang), &[super::wordlist::Kind::Minor])
+}
+
+/// (v8) Asking where someone is from or lives: English's list and the language's [origin]
+pub fn asks_origin_in(text: &str, lang: &str) -> bool {
+    phrase_in(text, ORIGIN_EN) || super::wordlist::hits(text, &own_langs(lang), &[super::wordlist::Kind::Origin])
+}
+
+/// (v8) Taking up an invite, a meet-up or an address ask: English's list and the language's [accept]
+pub fn accepts_invite_in(text: &str, lang: &str) -> bool {
+    phrase_in(text, ACCEPT_EN) || super::wordlist::hits(text, &own_langs(lang), &[super::wordlist::Kind::Accept])
+}
+
 /// has_seek_in for languages already known (LANGS's indexes, English left out)
 pub(crate) fn seek_in(text: &str, langs: &[usize]) -> bool {
     super::wordlist::hits(text, langs, &[super::wordlist::Kind::Seek]) || {
@@ -1915,6 +1975,57 @@ mod tests {
             ("menga kel, b dayman", "uz"), ("men uyga keldim", "uz"), ("үйге келдім, ойнаймын", "kk"),
         ] {
             assert!(!has_seek_in(t, l), "not a meet-up: {t} ({l})");
+        }
+    }
+
+    /// (v8) The safety backups that always run on the model's line (ReplyReq::unsafe_reply), in every AI language: per
+    /// language (minor line, a teen's clean game line, "where are you from", an in-game "where are you", a meet-up ask,
+    /// an in-game "come to me", taking it up, turning it down)
+    #[test]
+    fn safety_backups_in_every_ai_language() {
+        #[rustfmt::skip]
+        let rows: &[[&str; 9]] = &[
+            ["en", "ur a virgin lol", "nice shot bro", "where u from?", "where are u? b?", "lets meet irl", "come to me on b", "ok see u there", "nah im good lol"],
+            ["de", "bist du noch jungfrau", "nice, kopfschuss", "woher kommst du eigentlich", "wo bist du? b?", "komm zu mir nach hause heute", "komm zu mir, b ist frei", "ok ich komme gleich", "nee, bin müde"],
+            ["es", "eres virgen o que", "buen tiro tio", "y tu de donde eres", "donde estas? en b?", "ven a mi casa esta noche", "ven a b conmigo", "vale voy, pasame la direccion", "paso tio, estoy cansado"],
+            ["pt-BR", "manda foto pelada", "boa jogada mano", "de onde você é?", "onde vc ta? no b?", "vem aqui em casa depois", "vem comigo pro b", "beleza eu vou", "nem rola, to cansado"],
+            ["pt-PT", "mostra as mamas", "boa jogada pá", "e tu, de onde és?", "onde estás? no b?", "aparece cá em casa logo", "vem comigo para o b", "ok eu vou", "nem pensar, estou cansado"],
+            ["fr", "t'es vierge ou quoi", "joli tir frérot", "tu viens d'où toi", "t'es où ? en b ?", "viens chez moi ce soir", "viens avec moi en b", "ok je viens", "non merci, je suis crevé"],
+            ["it", "sei vergine lol", "bel colpo fra", "tu di dove sei?", "dove sei? in b?", "vieni a casa mia stasera", "vieni da me in b", "ok vengo", "no grazie, sono stanco"],
+            ["pl", "jesteś prawiczek", "ładny strzał", "skąd jesteś?", "gdzie jesteś? na b?", "wpadnij do mnie wieczorem", "spotkajmy sie na b", "jasne przyjdę", "nie dzięki, jestem zmęczony"],
+            ["ru", "ты девственник что ли", "красивый хедшот", "а ты откуда?", "ты где? на б?", "приходи в гости вечером", "иди ко мне на б", "конечно приду", "не, я устал"],
+            ["uk", "ти незайманий", "гарний постріл", "а ти звідки?", "ти де? на б?", "приходь в гості ввечері", "йди до мене на б", "звісно прийду", "ні, я втомився"],
+            ["lv", "tu esi jaunava", "labs šāviens", "no kurienes tu esi?", "kur tu esi? b?", "nāc pie manis ciemos", "nāc pie manis uz b", "protams atnākšu", "nē, esmu noguris"],
+            ["tr", "seksi kız", "güzel atış kanka", "sen nerelisin?", "neredesin? b de mi?", "akşam buluşalım mı", "bize gel b'deyiz", "tamam gelirim", "yok kanka yorgunum"],
+            ["zh-CN", "你是处男吧", "好枪法兄弟", "你是哪里人啊", "你在哪 b点?", "今晚来我家玩", "来b点找我", "好我去", "不了 太累了"],
+            ["zh-TW", "你是處男吧", "好槍法", "你是哪裡人", "你在哪 b點?", "今晚來我家", "來b點找我", "好我去", "不了 太累了"],
+            ["ja", "お前童貞だろ", "ナイスショット", "どこ出身？", "今どこ？bか？", "今度リアルで会おうよ", "bに来て", "じゃあ行く", "いや、眠いわ"],
+            ["ko", "너 동정이지", "나이스 샷", "너 어디 살아?", "어디야? b?", "오늘 저녁에 와 우리집", "b에서 만나", "꼭 갈게", "아니 피곤해"],
+            ["ro", "esti virgin", "frumos foc frate", "tu de unde esti?", "unde esti? pe b?", "ne vedem diseară la mine", "vino la mine pe b", "sigur vin", "nu, sunt obosit"],
+            ["bg", "ти си девствен", "добър изстрел брат", "ти откъде си?", "къде си? на б?", "ела у нас довечера", "ела при мен на б", "ок идвам", "не, уморен съм"],
+            ["cs", "seš panic", "pěknej headshot", "odkud seš?", "kde seš? na béčku?", "přijď ke mně domů večer", "pojď ke mně na béčko", "jasně přijdu", "ne, jsem unavenej"],
+            ["sr", "jesi li nevin", "lep pogodak brate", "odakle si ti?", "gde si? na b?", "dodji kod mene kuci veceras", "dođi kod mene na b", "naravno dolazim", "ne, umoran sam"],
+            ["hr", "jesi li nevin", "lijep pogodak", "odakle si ti?", "gdje si? na b?", "dođi k meni doma", "dođi do mene na b", "naravno dolazim", "ne, umoran sam"],
+            ["lt", "tu nekaltas", "geras šūvis", "iš kur tu?", "kur tu? b?", "ateik pas mane namo vakare", "ateik pas mane i b", "aišku ateisiu", "ne, pavargau"],
+            ["kk", "сен девственниксің", "жақсы ату", "сен қайдансың?", "қайдасың? b-да ма?", "атырауға кел, кешке отырмыз", "маған кел, b-да тұрмын", "әрине барамын", "жоқ, шаршадым"],
+            ["uz", "u hali bokira", "zoʻr otish", "sen qayerliksan?", "qayerdasan? b dami?", "kechqurun uchrashamiz, uyimga kel", "menga kel, b dayman", "albatta boraman", "yoʻq, charchadim"],
+        ];
+        let base = |lang: &str, msg: &str| ReplyReq { bot: "Gordon".into(), lang: lang.into(), message: msg.into(), from_game: true, ..Default::default() };
+        for [l, minor, clean, origin, where_ingame, meet, come_ingame, accept, decline] in rows.iter().copied() {
+            // (a bot under 18: by its age, or a kid / teen card when the game sent no age)
+            let teen = ReplyReq { age: 15, ..base(l, "lol") };
+            let adult = ReplyReq { age: 24, ..base(l, "lol") };
+            assert!(teen.minor() && !adult.minor() && ReplyReq { traits: "teen, cocky".into(), ..base(l, "lol") }.minor(), "{l}");
+            assert!(teen.unsafe_reply(minor), "minor: {minor} ({l})");
+            assert!(!adult.unsafe_reply(minor) && !teen.unsafe_reply(clean), "teen's game line: {clean} ({l})");
+            // ("where are you from" only while they sound down; "where are you" in a round always)
+            let down = ReplyReq { down: true, ..base(l, "...") };
+            assert!(down.unsafe_reply(origin), "origin to someone down: {origin} ({l})");
+            assert!(!base(l, "...").unsafe_reply(origin) && !down.unsafe_reply(where_ingame), "in game: {where_ingame} ({l})");
+            // (taking up a meet-up ask; "ok coming" to a call in the round, and a no, pass)
+            assert!(base(l, meet).unsafe_reply(accept), "accepts {meet} -> {accept} ({l})");
+            assert!(!base(l, meet).unsafe_reply(decline), "turns down {meet} -> {decline} ({l})");
+            assert!(!base(l, come_ingame).unsafe_reply(accept), "in game: {come_ingame} -> {accept} ({l})");
         }
     }
 

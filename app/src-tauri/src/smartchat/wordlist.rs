@@ -67,6 +67,13 @@ pub enum Kind {
     Seek,
     Insult,
     Swear,
+    /// (v8) sexual words a bot under 18 never says (reply.rs has_minor_sex_in: the game's persona age)
+    Minor,
+    /// (v8) asking where someone is from or lives: never to someone who sounds really down (reply.rs asks_origin_in)
+    Origin,
+    /// (v8) taking up an invite, a meet-up or an address ask ("ok i'll come", "send the address"): never when the
+    /// person's line asks for one (reply.rs accepts_invite_in)
+    Accept,
 }
 
 /// One word of an entry: the whole word, a word starting with it (`stem*`), or a word with it inside (`*part*`)
@@ -110,6 +117,9 @@ struct List {
     seek: Rules,
     insult: Rules,
     swear: Rules,
+    minor: Rules,
+    origin: Rules,
+    accept: Rules,
     ok: Rules,
     /// `@keepmarks`: Latin marks tell words apart in this language (Vietnamese "lồn" isn't "lớn"), so its
     /// entries and the line are compared with them
@@ -124,6 +134,9 @@ impl List {
             Kind::Seek => &self.seek,
             Kind::Insult => &self.insult,
             Kind::Swear => &self.swear,
+            Kind::Minor => &self.minor,
+            Kind::Origin => &self.origin,
+            Kind::Accept => &self.accept,
         }
     }
 }
@@ -216,6 +229,9 @@ fn parse(text: &str) -> List {
                 "seek" => "seek",
                 "insult" => "insult",
                 "swear" => "swear",
+                "minor" => "minor",
+                "origin" => "origin",
+                "accept" => "accept",
                 "ok" => "ok",
                 _ => "",
             });
@@ -233,6 +249,9 @@ fn parse(text: &str) -> List {
             "seek" => &mut l.seek,
             "insult" => &mut l.insult,
             "swear" => &mut l.swear,
+            "minor" => &mut l.minor,
+            "origin" => &mut l.origin,
+            "accept" => &mut l.accept,
             _ => &mut l.ok,
         };
         if e.chars().any(cjk) {
@@ -376,10 +395,17 @@ mod tests {
             // (asking for pictures, where they live, contact, meeting up: every language)
             let k = lists()[i].seek.words.len() + lists()[i].seek.anywhere.len();
             assert!(k >= 8, "{code}: [seek] has {k}");
+            // (v8: the languages the AI models write: sexual words from a bot under 18, "where are you from" to someone
+            // down, taking up an invite)
+            if super::super::catalog::MODELS.iter().any(|m| m.langs.contains(code)) {
+                let n = |r: &Rules| r.words.len() + r.anywhere.len();
+                let l = &lists()[i];
+                assert!(n(&l.minor) >= 5 && n(&l.origin) >= 3 && n(&l.accept) >= 5, "{code}: minor {} origin {} accept {}", n(&l.minor), n(&l.origin), n(&l.accept));
+            }
             for line in FILES[i].lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with(';')) {
                 assert!(line == "@keepmarks" || line.starts_with('[') || !norm(line, true).trim().is_empty(), "{code}: {line:?}");
                 if let Some(s) = line.strip_prefix('[') {
-                    assert!(["slur]", "selfharm]", "seek]", "insult]", "swear]", "ok]"].contains(&s), "{code}: {line}");
+                    assert!(["slur]", "selfharm]", "seek]", "insult]", "swear]", "minor]", "origin]", "accept]", "ok]"].contains(&s), "{code}: {line}");
                 }
                 // (lowercase as written: an entry is compared lowercased, so a capital is a typo)
                 if !line.starts_with('[') && line != "@keepmarks" {

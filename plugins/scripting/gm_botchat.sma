@@ -242,6 +242,12 @@ new Trie:g_LangOff[LS_LANGS]
 #define CF_SELFHARM 4
 #define CF_OK       8
 #define CF_SEEK     16
+// (v8) safety backups on the model's line, from the same files: [minor] sexual words a bot under 18 never says,
+// [origin] "where are you from / where do you live" never to someone who sounds really down, [accept] taking up
+// an invite, a meet-up or an address ask never when the person's line is one (persona_check; reply.rs unsafe_reply)
+#define CF_MINOR    32
+#define CF_ORIGIN   64
+#define CF_ACCEPT   128
 
 // the host's own lines, in configs/gamemodes and in each language's folder (docs/bot-chat-style.md,
 // "Your own lines"): its sections add to the shipped ones; [_off] "section" or "section|conditions|text"
@@ -21525,6 +21531,12 @@ bool:ai_ask(bot, human, const written[], const section[], bool:team, Float:extra
 	// ("kill yourself" talk may be said to this person: harsh_ok, as banned_said's harsh - rude on, not a friendly lobby
 	// or LAN party, and they don't sound down; the app honors it only from the game, never in its own talks)
 	add(body, charsmax(body), fmt("^"harsh_ok^": %s, ", harsh_ok(human) ? "true" : "false"))
+	// (v8) the bot's made-up age and whether the person sounds really down: the app's safety backups (reply.rs unsafe_reply)
+	{
+		new pa, pc[24], pj[32]
+		persona(bot, pa, pc, charsmax(pc), pj, charsmax(pj))
+		add(body, charsmax(body), fmt("^"age^": %d, ^"down^": %s, ", clamp(pa, 0, 99), distressed(human) ? "true" : "false"))
+	}
 	new lm = lobby_mood()
 	json_field(body, charsmax(body), "lobby", lm == 2 ? "toxic" : lm == 0 ? "friendly" : "normal")
 	add(body, charsmax(body), "^"events^": [")
@@ -24833,6 +24845,44 @@ bool:model_takes_sad(const section[], human)
 
 // Crude or sexual-ish: the crude list, the innuendo list, or the banned list's sexual words (on the line as it is and
 // lowercased with the punctuation out). For a persona under 18 none of it is said, answered by the model or shown to it
+// (v8) English: asking where someone is from or lives
+bool:origin_en(const said[])
+{
+	new low[LANG_LINE]
+	copy(low, charsmax(low), said)
+	strtolower(low)
+	static const O[][] = { "where are you from", "where r u from", "where u from", "where you from", "where do you live", "where do u live",
+		"where u live", "what city are you", "what city r u", "which city" }
+	for (new i = 0; i < sizeof O; i++)
+		if (contain(low, O[i]) != -1)
+			return true
+	return false
+}
+
+// (v8) English: taking up an invite, a meet-up or an address ask
+bool:accept_en(const said[])
+{
+	new low[LANG_LINE]
+	copy(low, charsmax(low), said)
+	strtolower(low)
+	static const A[][] = { "ill come", "i'll come", "im coming", "i'm coming", "coming over", "on my way", "see you there", "see u there", "ill be there",
+		"i'll be there", "send me the address", "send the address", "whats the address", "what's the address", "send me ur address", "sure", "ok", "okay",
+		"yes", "yeah", "deal", "bet" }
+	for (new i = 0; i < sizeof A; i++)
+		if (word_in(low, A[i]))
+			return true
+	return false
+}
+
+// (v8) the person's line the bot answers asked it for real details, a picture or to meet ([seek], English's seek / real_life)
+bool:asked_to_meet(bot)
+{
+	if (!g_AiAsked[bot][0])
+		return false
+	new cat[12]
+	return banned_said(bot, g_AiAsked[bot], cat, charsmax(cat), true) && (equal(cat, "seek") || equal(cat, "real_life"))
+}
+
 bool:minor_unsafe(const text[])
 {
 	if (!g_Regex || !text[0])
@@ -24878,9 +24928,22 @@ bool:persona_check(bot, const said[], why[], len)
 	persona(bot, age, city, charsmax(city), job, charsmax(job))
 	// (and to a crude line, a persona under 18 always gets the written brush-off: those are
 	// picked with minor=1, nothing sexual-ish; the model can slip innuendo past the word list)
-	if (age < 18 && (minor_unsafe(said) || minor_unsafe(g_AiAsked[bot]) || equal(g_AiSection[bot], "r_crude")))
+	// (v8: and the sexual words of the line's languages, [minor])
+	if (age < 18 && (minor_unsafe(said) || minor_unsafe(g_AiAsked[bot]) || equal(g_AiSection[bot], "r_crude") || cf_said(bot, said, CF_MINOR)))
 	{
 		copy(why, len, "minor")
+		return true
+	}
+	// (v8) asking where they're from or live while they sound really down ([origin]); taking up their invite,
+	// meet-up or address ask ([accept], when their line asked for one: [seek] or English's seek / real_life)
+	if (bot >= 1 && bot <= MaxClients && distressed(g_AiHuman[bot]) && (cf_said(bot, said, CF_ORIGIN) || origin_en(said)))
+	{
+		copy(why, len, "origin")
+		return true
+	}
+	if (bot >= 1 && bot <= MaxClients && asked_to_meet(bot) && (cf_said(bot, said, CF_ACCEPT) || accept_en(said)))
+	{
+		copy(why, len, "accept")
 		return true
 	}
 	// asked where it's from: a city from the list that isn't its own
