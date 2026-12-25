@@ -248,6 +248,14 @@ new g_LadFailUp[MAX_LADLINKS], g_LadFailDown[MAX_LADLINKS]
 new bool:g_LadVerbose                             // (botnav_ladders: say what each ladder found)
 new Float:g_WpAt[33]                                         // when the bot set off for its waypoint
 new g_pDebug
+#define MAX_RIDGES 4096
+new g_RidgeA[MAX_RIDGES], g_RidgeB[MAX_RIDGES], g_Ridges, bool:g_RidgeArea[MAX_AREAS]
+new g_RFirst[MAX_AREAS + 1], g_RList[MAX_RIDGES * 2]    // (each area's partners over a low wall)
+// (and drops off a ledge the same way: one way, down - hns_snowtown's T spawn is a ledge 256 above the yard with no
+// link off it, so its Ts stood there all round, and the seekers under it - a 375 drop to the yard, as the mesh has it)
+#define MAX_DROPS 4096
+#define LEDGE_DROP 390.0          // (under DEADLY_DROP: a drop that costs a lot, priced as such by edge_cost)
+new g_DropA[MAX_DROPS], g_DropB[MAX_DROPS], g_Drops, bool:g_RidgesDone, g_pJumpLinks
 new bool:g_WasFly[33]
 // (botnav_debug: every fall that hurts, with what was driving the bot - for the fall counts of an A/B)
 new Float:g_FallFrom[33][3], bool:g_FallAir[33], bool:g_FallLad[33], g_FallSt[33], bool:g_FallRel[33], g_FallWpLad[33]
@@ -267,6 +275,8 @@ public plugin_init()
 	register_event("HLTV", "ev_newround", "a", "1=0", "2=0")
 	register_srvcmd("botnav_info", "cmd_info")
 	g_pDebug = register_cvar("botnav_debug", "0")
+	// (1: links over low walls and off ledges the learned mesh lacks, link_ridges - for modes that ask, Hide and Seek)
+	g_pJumpLinks = register_cvar("botnav_jump_links", "0")
 	register_srvcmd("botnav_gridtest", "cmd_gridtest")
 	register_srvcmd("botnav_send", "cmd_send")
 	register_srvcmd("botnav_islands", "cmd_islands")
@@ -283,7 +293,8 @@ public plugin_cfg()
 {
 	load_mesh()
 	mark_deadly()
-	link_ridges()
+	if (get_pcvar_num(g_pJumpLinks))
+		link_ridges()
 	link_ladders()
 	set_task(TICK, "task_tick", TASK_TICK, _, _, "b")
 }
@@ -325,6 +336,13 @@ public ev_newround()
 	if (!g_Loaded)
 	{
 		load_mesh()
+		if (get_pcvar_num(g_pJumpLinks))
+			link_ridges()
+		link_ladders()
+	}
+	// (asked for after the map's mesh was in - a mode's config runs after plugin_cfg)
+	else if (get_pcvar_num(g_pJumpLinks) && !g_RidgesDone)
+	{
 		link_ridges()
 		link_ladders()
 	}
@@ -393,6 +411,9 @@ skip(f, bytes)
 load_mesh()
 {
 	g_Loaded = false
+	g_RidgesDone = false
+	g_Ridges = g_Drops = 0
+	arrayset(g_RidgeArea, false, MAX_AREAS)
 	g_GridOk = false
 	g_Areas = g_Conns = g_Spots = 0
 	arrayset(g_ConnFail, 0, MAX_CONNS)
@@ -1303,14 +1324,6 @@ link_ladders()
 // length, and 169 of its 400 areas were cut off from both teams (the seekers stood on one bank, the hiders the
 // other). Here: two areas side by side (under 80 apart), level, with no link, a standing player's box blocked at
 // walking height but clear a jump higher, and floor on the far side - a link each way, taken with a jump
-#define MAX_RIDGES 4096
-new g_RidgeA[MAX_RIDGES], g_RidgeB[MAX_RIDGES], g_Ridges, bool:g_RidgeArea[MAX_AREAS]
-new g_RFirst[MAX_AREAS + 1], g_RList[MAX_RIDGES * 2]    // (each area's partners over a low wall)
-// (and drops off a ledge the same way: one way, down - hns_snowtown's T spawn is a ledge 256 above the yard with no
-// link off it, so its Ts stood there all round, and the seekers under it - a 375 drop to the yard, as the mesh has it)
-#define MAX_DROPS 4096
-#define LEDGE_DROP 390.0          // (under DEADLY_DROP: a drop that costs a lot, priced as such by edge_cost)
-new g_DropA[MAX_DROPS], g_DropB[MAX_DROPS], g_Drops
 link_ridges()
 {
 	g_Ridges = 0
@@ -1318,6 +1331,7 @@ link_ridges()
 	arrayset(g_RidgeArea, false, MAX_AREAS)
 	if (!g_Loaded)
 		return
+	g_RidgesDone = true
 	static stamp[MAX_AREAS]
 	arrayset(stamp, -1, MAX_AREAS)
 	for (new a = 0; a < g_Areas && g_Ridges < MAX_RIDGES; a++)
