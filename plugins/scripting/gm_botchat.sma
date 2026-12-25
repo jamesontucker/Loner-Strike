@@ -24898,7 +24898,8 @@ bool:minor_unsafe(const text[])
 		|| (g_RxMinorSex2 > REGEX_NO_MATCH && (regex_match_c(text, g_RxMinorSex2, ret) > 0 || regex_match_c(low, g_RxMinorSex2, ret) > 0))
 		|| (g_Rx[RX_SEXUAL] > REGEX_NO_MATCH && (regex_match_c(text, g_Rx[RX_SEXUAL], ret) > 0 || regex_match_c(low, g_Rx[RX_SEXUAL], ret) > 0)))
 		return true
-	return false
+	// (v8) and the [minor] lists of the line's languages (chatfilter/<lang>.ini): the model's line, the person's, history
+	return cf_said(0, text, CF_MINOR)
 }
 
 bool:persona_check(bot, const said[], why[], len)

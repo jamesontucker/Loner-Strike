@@ -137,6 +137,8 @@ pub fn request_in(c: &Career, who: &str, person: &str, chan: &str, text: &str, h
             rude,
             lobby: "normal".into(),
             memory: said_before(c, who, person),
+            // (v8: the age it plays, for the safety backups: reply.rs ReplyReq::minor)
+            age: p.age,
             ..Default::default()
         }
         .tidy(),
@@ -313,6 +315,25 @@ mod tests {
         let n = c.messages.len();
         assert!(!say_raw(&mut c, "#clan", "you", "\u{7}", ""));
         assert_eq!(c.messages.len(), n, "nothing kept");
+    }
+
+    /// (v8) A Career player who's 16 is a minor to the model's safety backups: its age goes in the request, a sexual
+    /// reply is dropped, and a sexual line to it isn't given to the model at all; at 24 the same reply passes
+    #[test]
+    fn a_young_player_never_says_anything_sexual() {
+        let mut c = super::super::new_career("c-talk-minor", "cstrike", 1);
+        let i = c.players.iter().position(|p| p.clan == c.clan.id).unwrap();
+        let who = c.players[i].id.clone();
+        c.players[i].age = 16;
+        let r = request_in(&c, &who, "you", "#clan", "anyone on tonight?", &[], &[], true).unwrap();
+        assert_eq!(r.age, 16);
+        assert!(r.minor() && !r.minor_refuses());
+        assert!(r.unsafe_reply("lol she's so sexy") && r.unsafe_reply("sent her nudes haha") && !r.unsafe_reply("ya on at 9, inferno?"));
+        let ask = request_in(&c, &who, "you", "#clan", "send nudes lol", &[], &[], true).unwrap();
+        assert!(ask.minor_refuses() && ask.unsafe_reply("ya on at 9, inferno?"));
+        c.players[i].age = 24;
+        let r = request_in(&c, &who, "you", "#clan", "anyone on tonight?", &[], &[], true).unwrap();
+        assert!(!r.minor() && !r.unsafe_reply("lol she's so sexy"));
     }
 
     #[test]

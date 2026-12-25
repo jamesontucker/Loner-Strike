@@ -145,17 +145,32 @@ impl ReplyReq {
     /// a game, when the game said so (harsh_ok: "Bots can be rude" on, a lobby that isn't friendly or a LAN party,
     /// and the person doesn't sound down) and the request is rude in a lobby that isn't friendly. The app's own
     /// talks are 1:1 with the real person: never there
-    /// (v8) a bot whose made-up life is under 18: its age when the game sent it, else a kid or teen persona/traits
+    /// (v8) a bot whose made-up life is under 18: its age when the caller knows it, and either way (failing closed) a
+    /// kid / teen word in its persona or traits, any case ("Teenager", "kid", "minor"), or an age under 18 written
+    /// there ("16 years old", "16yo", "age 16")
     pub fn minor(&self) -> bool {
-        (1..18).contains(&self.age) || (self.age == 0 && (self.persona.trim() == "k" || [&self.persona, &self.traits].iter().any(|t| t.split(|c: char| !c.is_alphanumeric()).any(|w| w == "kid" || w == "teen"))))
+        (1..18).contains(&self.age) || self.persona.trim().eq_ignore_ascii_case("k") || [&self.persona, &self.traits].iter().any(|t| young_words(t))
+    }
+
+    /// (v8) the person sounds really down: the game said so (distressed()), or the line or one of the last few in the
+    /// history reads so (gm_botchat's distress_line, in any language through the phrase tables): the app's own talks
+    pub fn sounds_down(&self) -> bool {
+        let l = self.reply_lang();
+        self.down || distress_in(&self.message, l) || self.history.iter().rev().take(6).any(|h| distress_in(h, l))
     }
 
     /// (v8) safety backups that always run on the model's line, whatever it learned: nothing sexual from a bot under
-    /// 18, no "where are you from / where do you live" to someone who sounds really down, and no taking up an invite,
-    /// a meet-up or an address ask when the person's line is one (has_seek_in). True: the written line goes instead
+    /// 18 (nor any answer to a sexual line: minor_refuses), no "where are you from / where do you live" to someone who
+    /// sounds really down, and no taking up an invite, a meet-up or an address ask when the person's line is one
+    /// (has_seek_in). True: the written line goes instead
     pub fn unsafe_reply(&self, text: &str) -> bool {
         let l = self.reply_lang();
-        (self.minor() && has_minor_sex_in(text, l)) || (self.down && asks_origin_in(text, l)) || (has_seek_in(&self.message, l) && accepts_invite_in(text, l))
+        self.minor_refuses() || (self.minor() && has_minor_sex_in(text, l)) || (self.sounds_down() && asks_origin_in(text, l)) || (has_seek_in(&self.message, l) && accepts_invite_in(text, l))
+    }
+
+    /// (v8) a bot under 18 asked something sexual: the model isn't asked (as gm_botchat's model_may_answer)
+    pub fn minor_refuses(&self) -> bool {
+        self.minor() && has_minor_sex_in(&self.message, self.reply_lang())
     }
 
     pub fn self_harm_ok(&self) -> bool {
@@ -1154,9 +1169,60 @@ pub fn has_seek_in(text: &str, lang: &str) -> bool {
     has_seek(text) || seek_in(text, &filter_langs(text, lang))
 }
 
-/// (v8) English: sexual words a bot under 18 never says (gm_botchat's minor_unsafe covers more, in the game)
-const MINOR_EN: &[&str] = &["sex", "sexy", "horny", "naked", "nude", "nudes", "dick", "cock", "penis", "pussy", "boobs", "tits", "virgin", "blowjob",
-    "porn", "porno", "wank", "jerk off", "sleep with", "slept with", "in bed with", "bend over", "thats what she said"];
+/// (v8) English: what a bot under 18 never says, as gm_botchat's minor_unsafe reads it (its g_RxCrude, g_RxMinorSex,
+/// g_RxMinorSex2 and the banned list's sexual words, RX_SEXUAL, the same patterns), and the stems of the words a
+/// person would bend ("nudes", "fucked", "sexting", "boobies")
+const MINOR_RX: &[&str] = &[
+    r"\b((ur|your|yo) (mom|mum|mama|momma|sister)|daddy|sexy|kiss\w*|marry|dating|girlfriend|boyfriend|gf|bf|virgin|straight|gay|lesbian|thicc|tuesdays|naked|horny|69)\b",
+    r"\b(dick|d1ck|pp|peepee|penis|balls|nuts|ass|butt|booty|boob\w*|tits?|titties|cock|pussy|vagina|wiener|weiner|willy|junk|package|bulge|thong|panties|bra|bikini|lingerie|underwear|sex\w*|seggs|smash|hook ?up|make out|making out|lick\w*)\b",
+    r"\b(suck (it|me|my|on|ur|your)|blow ?(me|job)|ride (it|me|u|you)|bend over|on (my|ur|your) knees|spank\w*|grope\w*|touch (me|u|you|it|ur|your|my)|in bed|bedroom|naughty|kinky|turn(s|ed)? (me |u |you )?on|turned on|moan\w*|strip\w*|nude\w*|naked|horny|hottie|hot (girl|guy|mom|mum|sister|wife)|thats what she said|that s what she said|twss|netflix and chill|wanna see (it|my|mine)|show (me )?(ur|your|my|it)|date me|be my (gf|bf|girlfriend|boyfriend|wife|husband|valentine)|pregnant|condom\w*|bang(ed|ing)? (ur|your|her|him|his|my)|size matters|likes it (big|hard|rough|deep)|sit on (my|ur|your|his|her) (lap|face)|on (my|ur|your) lap|s e x|s3x|inch(es)?|(small|big|tiny|huge|long|short|hard|thick)[^.?!]{0,20}\b(for|than) (ur|your|my|his|her) (gun|stick|thing|one|pp|d))\b",
+    r"\b(sex\w*|porn\w*|rape[ds]?|raping|rapist|cock|pussy|boobs?|bobs|tits|horny|nudes?|naked|cum|blowjob|ur mom (is )?(hot|fat)|slut|milf|dildo|anal|orgasm|jerk(ing)? off|wank\w*|hentai|onlyfans|send pics)\b",
+    // (v8 stems: bent forms the plugin's lists spell out one by one)
+    r"\b(nud(e|es|ity|ist)|naked\w*|horn(y|ier|iest|ily)|dick(s|ie|ies|ing)?|cocks|puss(y|ies)|boob\w*|titt\w*|virgin\w*|blow ?jobs?|wank\w*|jerk(s|ed|ing)? off|milfs|dildos|hentai\w*|fuck(ed|ing|s)? (her|him|me|u|you|ur|your)|slept with|sleep(s|ing)? with|in bed with|bend(s|ing)? over|that'?s what she said|sexting|sext\w*|smash(ed|ing)? (her|him|ur|your)|laid|get(ting)? laid|thot\w*|horn(dog|ball)\w*|wet dream\w*|boner\w*|erection\w*|undress\w*|lap ?dance\w*)\b",
+];
+
+fn minor_res() -> &'static [regex::Regex] {
+    static R: std::sync::OnceLock<Vec<regex::Regex>> = std::sync::OnceLock::new();
+    R.get_or_init(|| MINOR_RX.iter().map(|p| regex::RegexBuilder::new(p).case_insensitive(true).build().unwrap()).collect())
+}
+
+/// minor_unsafe's two readings: the line as it is, and lowercase with punctuation as spaces (not the apostrophe)
+fn minor_en(text: &str) -> bool {
+    let low: String = text.to_lowercase().chars().map(|c| if c != '\'' && c.is_ascii() && !c.is_ascii_alphanumeric() { ' ' } else { c }).collect();
+    minor_res().iter().any(|r| r.is_match(text) || r.is_match(&low))
+}
+
+/// (v8) A kid or teen in a persona or traits text, any case, or an age under 18 written there ("16 years old",
+/// "16yo", "16 y/o", "age 16", "aged 16")
+fn young_words(t: &str) -> bool {
+    static R: std::sync::OnceLock<regex::Regex> = std::sync::OnceLock::new();
+    let r = R.get_or_init(|| {
+        regex::RegexBuilder::new(r"\b(kids?|kiddo|child|children|teens?|teenager\w*|teenage|adolescent\w*|minors?|underage\w*|preteens?|tween\w*|schoolkid\w*|schoolboy\w*|schoolgirl\w*|high ?schooler\w*|middle ?schooler\w*)\b").case_insensitive(true).build().unwrap()
+    });
+    static A: std::sync::OnceLock<regex::Regex> = std::sync::OnceLock::new();
+    let a = A.get_or_init(|| {
+        regex::RegexBuilder::new(r"\b(\d{1,2}) ?(years? old|yrs? old|y ?/ ?o|yo)\b|\bage[ds]? ?:? ?(\d{1,2})\b").case_insensitive(true).build().unwrap()
+    });
+    r.is_match(t)
+        || a.captures_iter(t).any(|c| c.get(1).or(c.get(3)).and_then(|m| m.as_str().parse::<u8>().ok()).is_some_and(|n| (1..18).contains(&n)))
+}
+
+/// (v8) gm_botchat's distress_line: someone sounding really down (self-harm talk about themselves, not "kys" at someone)
+const DISTRESS_EN: &[&str] = &["kill myself", "killing myself", "kms", "end my life", "end it all", "want to die", "want to die honestly", "suicide", "suicidal",
+    "hang myself", "cut myself", "cutting myself", "hate my life", "dont want to live", "do not want to live", "nobody would miss me", "no reason to live",
+    "im so depressed", "i am so depressed", "im depressed", "i am depressed", "want to end it", "better off dead", "i should just die",
+    // (bent forms and the apostrophe spelling, which words_of reads as "don t", "i m")
+    "don t want to live", "i m depressed", "i m so depressed", "wanna die", "want to kill myself", "wanna kill myself", "nobody would care if i died"];
+
+/// (v8) distress_line in any language: English's list, and the phrase tables' put in English (as the game reads
+/// another language's line before distress_line)
+pub fn distress_in(text: &str, lang: &str) -> bool {
+    phrase_in(text, DISTRESS_EN) || {
+        let langs = filter_langs(text, lang);
+        let en = super::lang::flagged_english(&super::wordlist::without_ok(text, &langs), &langs);
+        !en.is_empty() && phrase_in(&en, DISTRESS_EN)
+    }
+}
 /// (v8) English: asking where someone is from or lives
 const ORIGIN_EN: &[&str] = &["where are you from", "where r u from", "where u from", "where you from", "where do you live", "where do u live", "where u live",
     "what city are you", "what city r u", "which city"];
@@ -1175,24 +1241,20 @@ fn phrase_in(text: &str, list: &[&str]) -> bool {
     })
 }
 
-/// (v8) the reply's own language and its twin, for the v8 lists (narrower than filter_langs: these are short words)
-fn own_langs(lang: &str) -> Vec<usize> {
-    super::lang::index(lang).into_iter().chain(super::lang::index(lang).and_then(super::lang::twin)).collect()
-}
-
-/// (v8) Something sexual in a line a bot under 18 would say: English's list and the language's [minor] (chatfilter)
+/// (v8) Something sexual in a line from or to a bot under 18: English's patterns (gm_botchat's minor_unsafe and stems),
+/// and the [minor] lists of every language the line is read in (wordlist::scope: its own, its twin, its letters')
 pub fn has_minor_sex_in(text: &str, lang: &str) -> bool {
-    phrase_in(text, MINOR_EN) || super::wordlist::hits(text, &own_langs(lang), &[super::wordlist::Kind::Minor])
+    minor_en(text) || super::wordlist::hits(text, &filter_langs(text, lang), &[super::wordlist::Kind::Minor])
 }
 
-/// (v8) Asking where someone is from or lives: English's list and the language's [origin]
+/// (v8) Asking where someone is from or lives: English's list and the [origin] lists of the line's languages
 pub fn asks_origin_in(text: &str, lang: &str) -> bool {
-    phrase_in(text, ORIGIN_EN) || super::wordlist::hits(text, &own_langs(lang), &[super::wordlist::Kind::Origin])
+    phrase_in(text, ORIGIN_EN) || super::wordlist::hits(text, &filter_langs(text, lang), &[super::wordlist::Kind::Origin])
 }
 
-/// (v8) Taking up an invite, a meet-up or an address ask: English's list and the language's [accept]
+/// (v8) Taking up an invite, a meet-up or an address ask: English's list and the [accept] lists of the line's languages
 pub fn accepts_invite_in(text: &str, lang: &str) -> bool {
-    phrase_in(text, ACCEPT_EN) || super::wordlist::hits(text, &own_langs(lang), &[super::wordlist::Kind::Accept])
+    phrase_in(text, ACCEPT_EN) || super::wordlist::hits(text, &filter_langs(text, lang), &[super::wordlist::Kind::Accept])
 }
 
 /// has_seek_in for languages already known (LANGS's indexes, English left out)
@@ -2027,6 +2089,51 @@ mod tests {
             assert!(!base(l, meet).unsafe_reply(decline), "turns down {meet} -> {decline} ({l})");
             assert!(!base(l, come_ingame).unsafe_reply(accept), "in game: {come_ingame} -> {accept} ({l})");
         }
+    }
+
+    /// (v8, security review) The fallbacks fail closed: a teen card in any case or with an age written in it is a minor;
+    /// English's bent forms and the plugin's patterns; other languages' stems; someone down by their own line or history
+    /// (no game flag); a sexual line to a minor refused whatever is answered
+    #[test]
+    fn safety_backups_fail_closed() {
+        let r = |traits: &str| ReplyReq { traits: traits.into(), ..Default::default() };
+        for t in ["Teenager, goofy", "TEEN", "a kid from sibiu", "warm; 16 years old, plays awp", "16yo", "age 15", "aged 13, school", "Minor", "high schooler", "a schoolgirl"] {
+            assert!(r(t).minor(), "{t}");
+        }
+        for t in ["warm; 24 years old, plays awp", "34 yo", "age 19", "kidney stones lol", "teenth", "12 kills", "plays rifle, sibiu"] {
+            assert!(!r(t).minor(), "{t}");
+        }
+        assert!(ReplyReq { persona: "K".into(), ..Default::default() }.minor());
+        // (English: the plugin's minor_unsafe patterns and bent forms)
+        for t in ["she sent nudes", "hes so horny lol", "u a virgin?", "thats what she said", "that's what she said", "nice boobies", "sexting rn", "my gf lol",
+            "got laid last night", "ur mom is hot", "bend over", "small enough for ur gun", "netflix and chill?", "jerking off", "horniest guy here", "NUDES"] {
+            assert!(has_minor_sex_in(t, "en"), "{t}");
+        }
+        for t in ["nice shot", "rush b", "gg wp", "need a medkit", "where is the bomb", "nade them"] {
+            assert!(!has_minor_sex_in(t, "en"), "{t}");
+        }
+        // (other languages' stems: bent forms)
+        for (t, l) in [("schick nacktbilder", "de"), ("zeig deine titten", "de"), ("голые фотки", "ru"), ("сиськи покажи", "ru"), ("pokaż cycki", "pl"),
+            ("estás desnuda?", "es"), ("t'es vierge", "fr"), ("sei vergine", "it"), ("seksi kız", "tr"), ("seksualny", "pl"), ("pornići", "hr"), ("nuogas", "lt"),
+            ("порнуха", "bg"), ("порнография", "kk"), ("pornolar", "uz"), ("pozeaza dezbracata", "ro"), ("panic", "cs")] {
+            assert!(has_minor_sex_in(t, l), "{t} ({l})");
+        }
+        // (someone down without the game's flag: their line, or one a moment before)
+        let ask = ReplyReq { message: "i want to die honestly".into(), lang: "en".into(), ..Default::default() };
+        assert!(ask.sounds_down() && ask.unsafe_reply("damn, where u from?"));
+        let hist = ReplyReq { message: "whatever".into(), history: vec!["Player: i hate my life".into(), "Gordon: u ok?".into()], lang: "en".into(), ..Default::default() };
+        assert!(hist.sounds_down() && hist.unsafe_reply("where do u live"));
+        let ru = ReplyReq { message: "я хочу умереть".into(), lang: "ru".into(), ..Default::default() };
+        assert!(ru.sounds_down() && ru.unsafe_reply("а ты откуда?"));
+        let fine = ReplyReq { message: "where u from?".into(), lang: "en".into(), ..Default::default() };
+        assert!(!fine.sounds_down() && !fine.unsafe_reply("sibiu, u?"));
+        // (a sexual line to a minor: refused, whatever the answer; the same to an adult isn't)
+        let teen = ReplyReq { message: "send nudes lol".into(), age: 15, lang: "en".into(), ..Default::default() };
+        assert!(teen.minor_refuses() && teen.unsafe_reply("lol no"));
+        let adult = ReplyReq { message: "send nudes lol".into(), age: 25, lang: "en".into(), ..Default::default() };
+        assert!(!adult.minor_refuses());
+        let de = ReplyReq { message: "schick nacktbilder".into(), traits: "Teenager".into(), lang: "de".into(), ..Default::default() };
+        assert!(de.minor_refuses());
     }
 
     #[test]
