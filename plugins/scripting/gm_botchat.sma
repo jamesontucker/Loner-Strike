@@ -24916,7 +24916,7 @@ bool:minor_word_hit(const w[])
 }
 
 // (v8) Runs of single letters in `low` (punctuation already spaces): each new letter ends windows of 3 to 20 letters,
-// tried until one hits; at most 3000 windows a line (reply.rs any_window, the same bounds)
+// tried until one hits; at most 3000 windows a line (a 256-byte line has fewer), then it counts as a hit (reply.rs any_window)
 bool:minor_windows(const low[])
 {
 	new run[96], rl, starts[20], nr, budget = 3000, w[96]
@@ -24949,8 +24949,9 @@ bool:minor_windows(const low[])
 			run[rl] = 0
 			for (new len = 3; len <= nr; len++)
 			{
+				// (past the budget: fails closed, the written line)
 				if (budget-- <= 0)
-					return false
+					return true
 				copy(w, charsmax(w), run[starts[nr - len]])
 				if (minor_word_hit(w))
 					return true

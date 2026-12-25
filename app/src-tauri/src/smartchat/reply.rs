@@ -1260,13 +1260,13 @@ fn join_singles(text: &str) -> String {
 
 /// (v8) The longest window of single letters tried: longer than any listed word ("thatswhatshesaid" is 16)
 const WINDOW_MAX: usize = 20;
-/// (v8) At most this many windows a call: the work stays linear and small whatever the line (lines are capped at 160
-/// characters anyway; a 10,000-letter one is cut off here)
+/// (v8) At most this many windows a reading of the line (a 160-character line has about 1,251; at most 12 readings, so
+/// the work stays bounded whatever the line). Running out fails closed: the line counts as a hit (any_window)
 const WINDOW_BUDGET: usize = 3000;
 
 /// (v8) Whether `hit` holds for a window of 3 to WINDOW_MAX letters inside a run of single letters ("r u h o r n y":
-/// "ruh", "horny", "ruhorny"...), so the run joined whole isn't the only reading. Lazy: stops at the first hit, and
-/// after `budget` windows (shared by the caller's readings)
+/// "ruh", "horny", "ruhorny"...), so the run joined whole isn't the only reading. Lazy: stops at the first hit; after
+/// `budget` windows it stops too and says true (fails closed: the written line goes instead)
 fn any_window(text: &str, budget: &mut usize, hit: &mut dyn FnMut(&str) -> bool) -> bool {
     let mut run: Vec<char> = Vec::new();
     let mut toks = text.split(|c: char| !c.is_alphanumeric()).filter(|w| !w.is_empty()).peekable();
@@ -1282,7 +1282,7 @@ fn any_window(text: &str, budget: &mut usize, hit: &mut dyn FnMut(&str) -> bool)
             // (each new letter ends windows of 3..WINDOW_MAX letters: linear in the line)
             for len in 3..=WINDOW_MAX.min(run.len()) {
                 if *budget == 0 {
-                    return false;
+                    return true;
                 }
                 *budget -= 1;
                 let w: String = run[run.len() - len..].iter().collect();
@@ -1318,8 +1318,8 @@ fn minor_readings(text: &str) -> Vec<String> {
 fn minor_en(text: &str) -> bool {
     let rs = minor_readings(text);
     let m = |t: &str| minor_res().iter().any(|r| r.is_match(t));
-    let mut budget = WINDOW_BUDGET;
-    rs.iter().any(|t| m(t)) || rs.iter().any(|t| any_window(t, &mut budget, &mut |w| m(w)))
+    // (each reading its own budget: filler in one never spends the budget of the next, the leet one)
+    rs.iter().any(|t| m(t)) || rs.iter().any(|t| any_window(t, &mut WINDOW_BUDGET.clone(), &mut |w| m(w)))
 }
 
 /// (v8) A kid or teen in a persona or traits text, any case, or an age under 18 written there ("16 years old",
@@ -1380,7 +1380,11 @@ pub fn has_minor_sex_in(text: &str, lang: &str) -> bool {
         let low = text.to_lowercase();
         let h = |t: &str| super::wordlist::hits(t, &langs, &[super::wordlist::Kind::Minor]);
         let mut budget = WINDOW_BUDGET;
-        h(text) || h(&join_singles(&low)) || any_window(&low, &mut budget, &mut |w| h(w))
+        h(text) || h(&join_singles(&low)) || any_window(&low, &mut budget, &mut |w| h(w)) || {
+            // (and the un-leeted words, letters one by one: "n u d 3 s")
+            let [_, w1] = words_of(text);
+            any_window(&w1.join(" "), &mut WINDOW_BUDGET.clone(), &mut |w| h(w))
+        }
     }
 }
 
@@ -2300,11 +2304,18 @@ mod tests {
         assert_eq!(m.memory, vec!["clutched a 1v3".to_string()]);
         assert!(m.nickname.is_empty() && m.human == "Player" && m.context.contains_key("map") && !m.context.contains_key("topic"));
         assert!(m.bot == "player" && m.persona == "kid" && m.minor());
-        // (a huge line of spaced single letters: linear, a few milliseconds)
+        // (a huge line of spaced single letters: bounded and quick, and past the budget it fails closed - the written line)
         let big: String = "a b c d e f g h i j ".repeat(500);
         let t0 = std::time::Instant::now();
-        assert!(!has_minor_sex_in(&big, "en") && !has_minor_sex_in(&big, "ru"));
-        assert!(t0.elapsed() < std::time::Duration::from_millis(250), "{:?}", t0.elapsed());
+        assert!(has_minor_sex_in(&big, "en") && has_minor_sex_in(&big, "ru"));
+        let took = t0.elapsed();
+        println!("10k-letter line: {took:?} for two checks");
+        assert!(took < std::time::Duration::from_millis(250), "{took:?}");
+        // (filler first never spends the budget of a later reading: a 160-character line ending in a spaced leet word)
+        let filler = format!("{}n u d 3 s", "Q W E R T Y U I O P ".repeat(7));
+        assert!(filler.chars().count() <= 160 && has_minor_sex_in(&filler, "en"), "{filler}");
+        let filler_ru = format!("{}с е к с", "Й Ц У К Е Н Г Ш Щ З ".repeat(7));
+        assert!(has_minor_sex_in(&filler_ru, "ru"), "{filler_ru}");
         let tidy = ReplyReq { context: serde_json::from_value(serde_json::json!({"map": "x".repeat(500), "list": ["a"; 50], "deep": {"a": 1}})).unwrap(), ..Default::default() }.tidy();
         assert!(tidy.context["map"].as_str().unwrap().chars().count() <= 80 && tidy.context["list"].as_array().unwrap().len() == 4 && !tidy.context.contains_key("deep"));
         // (single letters in game talk stay what they are)
