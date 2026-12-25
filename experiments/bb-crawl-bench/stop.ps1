@@ -1,0 +1,2 @@
+$D=$(if ($env:BB_BENCH) { $env:BB_BENCH } else { 'C:\bb-bench' })
+foreach($f in "$D\standin.pid","$D\srv.pid"){ if(Test-Path $f){ $id=[int](Get-Content $f); Get-CimInstance Win32_Process | Where-Object { $_.ParentProcessId -eq $id } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -EA SilentlyContinue; "stopped child $($_.ProcessId) $($_.Name)" }; $p=Get-Process -Id $id -EA SilentlyContinue; if($p){ Stop-Process -Id $id -Force; "stopped $id ($($p.ProcessName))" }; Remove-Item $f } }
