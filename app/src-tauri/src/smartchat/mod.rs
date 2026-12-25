@@ -896,12 +896,12 @@ fn write_reply_in(req: &ReplyReq, limit: Duration) -> Result<Written, String> {
             _ => Err("not ready".to_string()),
         }
     })?;
-    let req = &prepare(model, req, &reply::app_lang(), true)?;
+    // (the slot first: the checks prepare() runs aren't free either)
     if IN_FLIGHT.fetch_add(1, Ordering::SeqCst) >= 4 {
         IN_FLIGHT.fetch_sub(1, Ordering::SeqCst);
         return Err("busy".into());
     }
-    let res = generate(port, model, req, limit);
+    let res = prepare(model, req, &reply::app_lang(), true).and_then(|req| generate(port, model, &req, limit));
     IN_FLIGHT.fetch_sub(1, Ordering::SeqCst);
     res
 }

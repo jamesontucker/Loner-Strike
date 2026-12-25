@@ -121,6 +121,22 @@ impl ReplyReq {
         self.lobby = plain(&self.lobby, 12).to_lowercase();
         self.memory = self.memory.iter().take(3).map(|l| typed(l, 100)).filter(|l| !l.is_empty()).collect();
         self.nickname = plain_any(&self.nickname, 24);
+        // (v8: the context cut down too, before any check reads it: 24 entries, plain keys, strings at 80 characters
+        // (the place's length; ctx() shows 40), lists at 4 short strings, nothing nested)
+        self.context = std::mem::take(&mut self.context)
+            .into_iter()
+            .take(24)
+            .filter_map(|(k, v)| {
+                let k = plain(&k, 24);
+                let v = match v {
+                    Value::String(s) => Value::String(plain_any(&s, 80)),
+                    Value::Array(a) => Value::Array(a.iter().filter_map(Value::as_str).take(4).map(|s| Value::String(plain_any(s, 40))).collect()),
+                    Value::Number(_) | Value::Bool(_) => v,
+                    _ => return None,
+                };
+                (!k.is_empty()).then_some((k, v))
+            })
+            .collect();
         let n = self.events.len();
         self.events = self.events.split_off(n.saturating_sub(3)).iter().map(|l| typed(l, 80)).filter(|l| !l.is_empty()).collect();
         let mut acts: Vec<String> = Vec::new();
@@ -1242,30 +1258,45 @@ fn join_singles(text: &str) -> String {
     out.join(" ")
 }
 
-/// (v8) Every window of 3 or more letters inside a run of single letters ("r u h o r n y": "ruh", "horny", "ruhorny"...),
-/// so the run joined whole isn't the only reading (lines are capped short: at most a few thousand windows)
-fn single_windows(text: &str) -> Vec<String> {
-    let toks: Vec<&str> = text.split(|c: char| !c.is_alphanumeric()).filter(|w| !w.is_empty()).collect();
-    let mut out = Vec::new();
-    let mut i = 0;
-    while i < toks.len() {
-        if toks[i].chars().count() != 1 {
-            i += 1;
+/// (v8) The longest window of single letters tried: longer than any listed word ("thatswhatshesaid" is 16)
+const WINDOW_MAX: usize = 20;
+/// (v8) At most this many windows a call: the work stays linear and small whatever the line (lines are capped at 160
+/// characters anyway; a 10,000-letter one is cut off here)
+const WINDOW_BUDGET: usize = 3000;
+
+/// (v8) Whether `hit` holds for a window of 3 to WINDOW_MAX letters inside a run of single letters ("r u h o r n y":
+/// "ruh", "horny", "ruhorny"...), so the run joined whole isn't the only reading. Lazy: stops at the first hit, and
+/// after `budget` windows (shared by the caller's readings)
+fn any_window(text: &str, budget: &mut usize, hit: &mut dyn FnMut(&str) -> bool) -> bool {
+    let mut run: Vec<char> = Vec::new();
+    let mut toks = text.split(|c: char| !c.is_alphanumeric()).filter(|w| !w.is_empty()).peekable();
+    loop {
+        let t = toks.next();
+        let single = t.and_then(|w| {
+            let mut cs = w.chars();
+            let c = cs.next()?;
+            cs.next().is_none().then_some(c)
+        });
+        if let Some(c) = single {
+            run.push(c);
+            // (each new letter ends windows of 3..WINDOW_MAX letters: linear in the line)
+            for len in 3..=WINDOW_MAX.min(run.len()) {
+                if *budget == 0 {
+                    return false;
+                }
+                *budget -= 1;
+                let w: String = run[run.len() - len..].iter().collect();
+                if hit(&w) {
+                    return true;
+                }
+            }
             continue;
         }
-        let mut j = i;
-        while j < toks.len() && toks[j].chars().count() == 1 {
-            j += 1;
+        run.clear();
+        if t.is_none() {
+            return false;
         }
-        let run: Vec<&str> = toks[i..j].iter().take(160).copied().collect();
-        for a in 0..run.len() {
-            for b in a + 3..=run.len() {
-                out.push(run[a..b].concat());
-            }
-        }
-        i = j;
     }
-    out
 }
 
 /// (v8) The readings a minor check looks at, as has_seek and has_slur read a line: as it is; lowercase with
@@ -1277,17 +1308,18 @@ fn minor_readings(text: &str) -> Vec<String> {
     let [w0, w1] = words_of(text);
     let mut v = vec![text.to_string(), punct, filter_norm(&low, 0), filter_norm(&low, 1), w0.join(" "), w1.join(" ")];
     let joined: Vec<String> = v.iter().map(|t| join_singles(t)).collect();
-    let windows: Vec<String> = v.iter().flat_map(|t| single_windows(t)).collect();
     v.extend(joined);
-    v.extend(windows);
     v.sort();
     v.dedup();
     v
 }
 
-/// minor_unsafe's patterns on every reading of the line (minor_readings)
+/// minor_unsafe's patterns on every reading of the line (minor_readings), and on the windows of its single letters
 fn minor_en(text: &str) -> bool {
-    minor_readings(text).iter().any(|t| minor_res().iter().any(|r| r.is_match(t)))
+    let rs = minor_readings(text);
+    let m = |t: &str| minor_res().iter().any(|r| r.is_match(t));
+    let mut budget = WINDOW_BUDGET;
+    rs.iter().any(|t| m(t)) || rs.iter().any(|t| any_window(t, &mut budget, &mut |w| m(w)))
 }
 
 /// (v8) A kid or teen in a persona or traits text, any case, or an age under 18 written there ("16 years old",
@@ -1346,7 +1378,9 @@ pub fn has_minor_sex_in(text: &str, lang: &str) -> bool {
     minor_en(text) || {
         let langs = filter_langs(text, lang);
         let low = text.to_lowercase();
-        [text.to_string(), join_singles(&low)].into_iter().chain(single_windows(&low)).any(|t| super::wordlist::hits(&t, &langs, &[super::wordlist::Kind::Minor]))
+        let h = |t: &str| super::wordlist::hits(t, &langs, &[super::wordlist::Kind::Minor]);
+        let mut budget = WINDOW_BUDGET;
+        h(text) || h(&join_singles(&low)) || any_window(&low, &mut budget, &mut |w| h(w))
     }
 }
 
@@ -2266,6 +2300,13 @@ mod tests {
         assert_eq!(m.memory, vec!["clutched a 1v3".to_string()]);
         assert!(m.nickname.is_empty() && m.human == "Player" && m.context.contains_key("map") && !m.context.contains_key("topic"));
         assert!(m.bot == "player" && m.persona == "kid" && m.minor());
+        // (a huge line of spaced single letters: linear, a few milliseconds)
+        let big: String = "a b c d e f g h i j ".repeat(500);
+        let t0 = std::time::Instant::now();
+        assert!(!has_minor_sex_in(&big, "en") && !has_minor_sex_in(&big, "ru"));
+        assert!(t0.elapsed() < std::time::Duration::from_millis(250), "{:?}", t0.elapsed());
+        let tidy = ReplyReq { context: serde_json::from_value(serde_json::json!({"map": "x".repeat(500), "list": ["a"; 50], "deep": {"a": 1}})).unwrap(), ..Default::default() }.tidy();
+        assert!(tidy.context["map"].as_str().unwrap().chars().count() <= 80 && tidy.context["list"].as_array().unwrap().len() == 4 && !tidy.context.contains_key("deep"));
         // (single letters in game talk stay what they are)
         for t in ["go a b c", "s t a y back", "u r a n00b", "g g w p", "a b c d e f"] {
             assert!(!has_minor_sex_in(t, "en"), "{t}");
