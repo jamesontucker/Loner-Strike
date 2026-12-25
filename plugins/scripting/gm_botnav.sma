@@ -2444,11 +2444,15 @@ public fw_cmdstart(id, uc, seed)
 		new Float:flat = floatsqroot(dx * dx + dy * dy)
 		ang[1] = floatatan2(dy, dx, degrees)
 		ang[0] = -floatatan2(dz, floatmax(flat, 1.0), degrees)
+		// (the step only onto floor: a hider below on a ledge's foot is not a step away - seekers stepped off
+		// hns_snowtown's walkway after them)
+		me[2] -= eye[2]
+		new bool:step = flat > 20.0 && (pev(id, pev_flags) & FL_ONGROUND) && !ledge_ahead(id, me, dx, dy) && lands_safe(id, me, dx, dy)
 		set_uc(uc, UC_ViewAngles, ang)
-		set_uc(uc, UC_ForwardMove, flat > 20.0 ? 250.0 : 0.0)
+		set_uc(uc, UC_ForwardMove, step ? 250.0 : 0.0)
 		set_uc(uc, UC_SideMove, 0.0)
 		new buttons = get_uc(uc, UC_Buttons) & ~(IN_JUMP | IN_BACK | IN_MOVELEFT | IN_MOVERIGHT | IN_FORWARD | IN_ATTACK | IN_ATTACK2)
-		if (flat > 20.0)
+		if (step)
 			buttons |= IN_FORWARD
 		buttons |= flat < 40.0 ? IN_ATTACK2 : IN_ATTACK
 		set_uc(uc, UC_Buttons, buttons)
@@ -2797,9 +2801,11 @@ public task_tick()
 			g_WaitUntil[id] = 0.0
 			continue
 		}
-		// (not moved 48 units in 3 s - not waiting its turn at a ladder, not on one: stuck, however new its route)
+		// (not moved 48 units in 3 s - not on its way to a ladder (ladder_stalled watches that: a hop at the top of
+		// hns_gtgcity's 950-unit ladder down, while it turned to get on, was a fall to death a round), not on one:
+		// stuck, however new its route)
 		if (now - g_MovedSeen[id] > 0.5 || get_distance_f(org, g_MovedFrom[id]) > 48.0 || pev(id, pev_movetype) == MOVETYPE_FLY
-			|| (g_LadWaitAt[id] > 0.0 && now - g_LadWaitAt[id] < LADDER_WAIT + 1.0))
+			|| g_WpLad[id] >= 0 || (g_LadWaitAt[id] > 0.0 && now - g_LadWaitAt[id] < LADDER_WAIT + 1.0))
 		{
 			g_MovedFrom[id] = org
 			g_MovedAt[id] = now
