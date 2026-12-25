@@ -3539,6 +3539,7 @@ door_draw()
 	// builders on aztec and street, the hard door 12 of 19 - so fewer plain gaps than people make)
 	static const NAMED[][] = { "mixed", "plain", "hard", "crawl", "jump" }
 	static const NAMEDW[][] = { "10 45 30 15", "100 0 0 0", "0 100 0 0", "0 0 100 0", "0 0 0 100" }
+	new bool:mixed = equali(txt, "mixed") != 0
 	for (new k = 0; k < sizeof NAMED; k++)
 		if (equali(txt, NAMED[k]))
 			copy(txt, charsmax(txt), NAMEDW[k])
@@ -3546,8 +3547,21 @@ door_draw()
 	{
 		at = at >= 0 ? argparse(txt, at, arg, charsmax(arg)) : -1
 		w[k] = at >= 0 ? max(0, str_to_num(arg)) : 0
-		sum += w[k]
 	}
+	// (mixed goes with the map's balance, with the balance on: where the builders win most rounds more plain gaps and fewer
+	// hard doors, where the zombies do the other way and fewer crawl doors - the bases that fell most often: builders won
+	// 2 of 11 crawl-door rounds on aztec, 0 of 8 on street, and inferno's builders 17 rounds in 24 with the damage at its
+	// floor)
+	if (mixed && get_pcvar_num(g_pAdapt))
+	{
+		new Float:f = floatclamp((g_AdRate - 0.5) / 0.25, -1.0, 1.0)
+		w[0] = floatround(w[0] * floatmax(0.0, 1.0 + 2.0 * f))
+		w[1] = floatround(w[1] * (1.0 - 0.5 * f))
+		if (f < 0.0)
+			w[2] = floatround(w[2] * floatmax(0.25, 1.0 + f))
+	}
+	for (new k = 0; k < 4; k++)
+		sum += w[k]
 	if (sum <= 0)
 		return DK_HARD
 	new r = random(sum)
