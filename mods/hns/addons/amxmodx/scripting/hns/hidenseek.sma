@@ -7116,8 +7116,23 @@ hnschase_balance_file(path[], len)
 
 hnschase_balance_load(const map[])
 {
-	new path[192], line[64], name[32], val[8];
+	new path[192];
 	hnschase_balance_file(path, charsmax(path));
+	new level = hnschase_balance_read(path, map);
+	if( level < 0 )
+	{
+		// (never played here: the level Loner-Strike's own sims settled on, if it's one of the maps they ran -
+		// configs/gamemodes/hns_chase_levels.ini)
+		get_configsdir(path, charsmax(path));
+		add(path, charsmax(path), "/gamemodes/hns_chase_levels.ini");
+		level = hnschase_balance_read(path, map);
+	}
+	return level;
+}
+
+hnschase_balance_read(const path[], const map[])
+{
+	new line[64], name[32], val[8];
 	new f = fopen(path, "rt");
 	if( !f )
 	{
