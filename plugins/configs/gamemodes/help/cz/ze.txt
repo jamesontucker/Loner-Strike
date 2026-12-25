@@ -1,0 +1,13 @@
+ZOMBIE ESCAPE
+
+ Lidi utíkají k únikové cestě mapy (vrtulník, vlak, dveře),
+ zatímco je zombíci loví. Braň se knockbackem, drž dveře
+ a nezastavuj se. Jakmile únik odjede, nikdo se už nevrátí:
+ stihni to, nebo zůstaneš pozadu.
+
+ zpmenu  menu Zombie Plague (zbraně, itemy)
+
+ Životy zombíků, knockback a kolik je prvních zombíků
+ najdeš v F3 > Nastavení zápasu.
+
+/help general  menu a hlasování   /help addons  doplňky

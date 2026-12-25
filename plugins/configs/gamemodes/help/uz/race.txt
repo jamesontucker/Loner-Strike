@@ -1,0 +1,12 @@
+POYGA
+
+ Finishgacha hayda yoki yugur, yoki trassa aylanalarini o‘t. Finish
+ tartibi ekranda; g‘olib 3 ochko oladi, ikkinchi 2, finishga yetgan
+ qolganlar 1.
+
+ /race   poyga jadvali
+
+ Aylanalar, poygachilar orasidagi janglar va g‘olibdan keyingi
+ kutish F3 > Match sozlamalari ichida.
+
+/help general  menyu va ovoz berish   /help addons  qo‘shimchalar

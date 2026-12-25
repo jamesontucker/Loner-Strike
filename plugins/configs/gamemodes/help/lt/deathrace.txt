@@ -1,0 +1,14 @@
+DEATH RACE
+
+ Visi lenktyniauja trasoje su peiliu. Paliesk dėžę ir ją sudaužysi:
+ greitis, gravitacija, godmode, gyvybės, šarvai, granata arba uzi su
+ 3 kulkomis. Saugokis mirties dėžių. Šaldymo, narkotikų ir drebėjimo
+ dėžės tave sulėtina. Laimi pirmas paspaudęs finišo mygtuką, o taip
+ pat paskutinis gyvas bėgikas.
+
+ /checkpoint  atgal į checkpointą (kai įjungtas Respawnas ten, kur žuvai)
+ /respawn     atgal į lenktynes (kai įjungtas Respawnas ten, kur žuvai)
+
+ Respawnas ir užuovėja yra F3 > Mačo nustatymai.
+
+/help general  meniu ir balsavimas   /help addons  priedai

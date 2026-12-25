@@ -1,0 +1,14 @@
+DEATH RACE
+
+ Hamma trassada pichoq bilan poyga qiladi. Qutiga tegsang, sinadi:
+ tezlik, gravitatsiya, godmode, HP, bronya, granata yoki 3 o‘qli uzi.
+ O‘lim qutilaridan uzoq yur. Muzlatish, dori va silkitish qutilari
+ seni sekinlashtiradi. Finish tugmasini birinchi bosgan yutadi;
+ oxirgi tirik qolgan yuguruvchi ham yutadi.
+
+ /checkpoint  checkpointga qaytish (O‘lgan joyda respawn yoqilgan bo‘lsa)
+ /respawn     poygaga qaytish (O‘lgan joyda respawn yoqilgan bo‘lsa)
+
+ Respawn va slipstream F3 > Match sozlamalari ichida.
+
+/help general  menyu va ovoz berish   /help addons  qo‘shimchalar

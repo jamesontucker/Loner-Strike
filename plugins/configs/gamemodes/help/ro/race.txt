@@ -1,0 +1,12 @@
+CURSE
+
+ Condu sau aleargă până la final, sau fă turele unui circuit.
+ Ordinea la sosire e pe ecran; câștigătorul ia 3 puncte, al doilea 2,
+ toți ceilalți care termină 1.
+
+ /race   clasamentul
+
+ Turele, luptele dintre concurenți și așteptarea după câștigător
+ sunt în F3 > Setări de meci.
+
+/help general  meniul și votul   /help addons  addon-uri

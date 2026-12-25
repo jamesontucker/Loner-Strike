@@ -1,0 +1,9 @@
+SUPERHERO
+
+ Diži level i biraj heroje, svaki ima svoju moć.
+
+ /herolist      svi heroji
+ /myheroes      tvoji heroji
+ /drop <heroj>  odustani od heroja
+
+/help general  meni i glasanje   /help addons  dodaci

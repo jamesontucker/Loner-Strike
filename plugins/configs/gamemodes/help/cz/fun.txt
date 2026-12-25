@@ -1,0 +1,6 @@
+FUN
+
+ Mapa tak, jak je postavená: její tlačítka (zmáčkni E), teleporty,
+ arény, atrakce a zbraně. Bez bomby a rukojmí.
+
+/help general  menu a hlasování   /help addons  doplňky

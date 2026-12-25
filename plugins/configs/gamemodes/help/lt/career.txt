@@ -1,0 +1,8 @@
+TOUR OF DUTY (Condition Zero)
+
+ Misijų paketai renkami Condition Zero Tour of Duty ekrane.
+ Misijų metu žaidimo režimai patys sustoja ir grįžta, kai vėl
+ žaidi įprastą žaidimą.
+ Botų nustatymai iš F3 galioja ir misijose.
+
+/help general  meniu ir balsavimas

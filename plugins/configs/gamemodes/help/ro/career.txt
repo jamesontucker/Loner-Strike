@@ -1,0 +1,8 @@
+TOUR OF DUTY (Condition Zero)
+
+ Pachetele de misiuni se aleg din ecranul Tour of Duty din
+ Condition Zero. Modurile de joc intră singure pe pauză în misiuni
+ și revin când joci iar un joc normal.
+ Setările boților din F3 se aplică și în misiuni.
+
+/help general  meniul și votul

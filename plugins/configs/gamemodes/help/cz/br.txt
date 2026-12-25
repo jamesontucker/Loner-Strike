@@ -1,0 +1,8 @@
+BATTLE ROYALE
+
+ Doplachti dolů, přejdi přes loot, abys ho sebral, a přežij
+ stěnu bouře. Léčení máš ve slotu 5.
+
+ /br   vlastní nápověda režimu
+
+/help general  menu a hlasování   /help addons  doplňky

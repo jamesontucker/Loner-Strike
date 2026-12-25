@@ -1,0 +1,13 @@
+DEATH RACE
+
+ Svi trče stazu s nožem. Dodirni kutiju da je razbiješ: brzina,
+ gravitacija, godmode, život, pancir, bomba ili uzi s 3 metka.
+ Kloni se kutija smrti. Kutije smrzavanja, droge i tresenja te usporavaju.
+ Pobjeđuje prvi koji stisne gumb na cilju, a i zadnji živi trkač.
+
+ /checkpoint  natrag na checkpoint (uz uključen Respawn na mjestu smrti)
+ /respawn     natrag u utrku (uz uključen Respawn na mjestu smrti)
+
+ Respawn i zavjetrina su u F3 > Postavke meča.
+
+/help general  izbornik i glasanje   /help addons  dodaci

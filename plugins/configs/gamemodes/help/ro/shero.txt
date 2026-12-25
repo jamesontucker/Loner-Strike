@@ -1,0 +1,9 @@
+SUPERHERO
+
+ Crești în nivel și alegi eroi, fiecare cu puterea lui.
+
+ /herolist      toți eroii
+ /myheroes      eroii tăi
+ /drop <erou>   renunți la un erou
+
+/help general  meniul și votul   /help addons  addon-uri

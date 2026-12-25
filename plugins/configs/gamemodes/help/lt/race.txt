@@ -1,0 +1,12 @@
+LENKTYNĖS
+
+ Važiuok ar bėk iki finišo arba įveik trasos ratus. Finišo
+ tvarka rodoma ekrane; laimėtojas gauna 3 taškus, antras 2,
+ visi kiti finišavę 1.
+
+ /race   rezultatų lentelė
+
+ Ratai, kovos tarp lenktynininkų ir laukimas po laimėtojo
+ yra F3 > Mačo nustatymai.
+
+/help general  meniu ir balsavimas   /help addons  priedai

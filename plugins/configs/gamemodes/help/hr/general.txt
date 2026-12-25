@@ -1,0 +1,23 @@
+IZBORNIK NAČINA - stisni F3 ili napiši /gm
+
+ Preseti, način igre, mape, botovi, pravila meča, efekti,
+ igrači, dodaci i AMX Mod X izbornici.
+ F4: brze radnje (restart runde, botovi, respawn, spremanje pozicije).
+
+CHAT
+ /help            pomoć za ovaj način
+ /help addons     dodaci     /help career   Tour of Duty
+ rtv              glasaj za novu mapu (i način)
+ rtm              glasaj za drugi način
+ nominate <mapa>, nominatemode <način>   predloži za glasanje
+ /rank /top15 /statsme   statistika     /hp   tko te ubio
+ /welcome         stranica dobrodošlice servera
+
+TRENING
+ F4 > Spremi poziciju / Natrag na spremljenu poziciju
+ Zabava i efekti > Respawnaj me odmah, Neograničen novac
+ Botovi > Mirni botovi (ne miču se i ne pucaju)
+
+BOTOVI STOJE NA MAPI?
+ Mapa još nema navigaciju za botove: Mape > Alati za navigaciju
+ botova > Nauči ovu mapu sada. Mape sa * na popisu je još trebaju.

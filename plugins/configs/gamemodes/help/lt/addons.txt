@@ -1,0 +1,10 @@
+PRIEDAI - įjungiami F3 > Priedai
+
+ Kabliukas                bindink klavišą +hook (bind v +hook) ir laikyk
+ Parašiutas               laikyk šuolį krisdamas
+ Mesk kauliuką            /rtd: atsitiktinis buffas arba prakeiksmas
+ Muzika raundo pabaigoje  /music ją tau įjungia arba išjungia
+ Quake garsai             first blood, multi killai ir kt.
+ Ultimate gore            kraujas, gabalai ir purslai
+
+/help  šio režimo pagalba     /help general  meniu ir balsavimas

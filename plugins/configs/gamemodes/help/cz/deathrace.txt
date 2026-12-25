@@ -1,0 +1,13 @@
+DEATH RACE
+
+ Všichni závodí po trati s nožem. Dotkni se bedny a rozbiješ ji:
+ rychlost, gravitace, godmode, životy, vesta, granát nebo uzi se 3 náboji.
+ Vyhni se bednám smrti. Bedny se zmrazením, drogou a třesem tě zpomalí.
+ Vyhrává první, kdo zmáčkne tlačítko v cíli, a taky poslední živý.
+
+ /checkpoint  zpět na checkpoint (se zapnutým Respawn v místě smrti)
+ /respawn     zpět do závodu (se zapnutým Respawn v místě smrti)
+
+ Respawn a jízda v závětří jsou v F3 > Nastavení zápasu.
+
+/help general  menu a hlasování   /help addons  doplňky

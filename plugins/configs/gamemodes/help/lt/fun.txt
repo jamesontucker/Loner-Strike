@@ -1,0 +1,6 @@
+FUN
+
+ Žemėlapis toks, koks sukurtas: jo mygtukai (spausk E), teleportai,
+ arenos, atrakcionai ir ginklai. Be bombos ir įkaitų.
+
+/help general  meniu ir balsavimas   /help addons  priedai

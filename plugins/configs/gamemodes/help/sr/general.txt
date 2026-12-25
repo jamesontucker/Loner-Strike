@@ -1,0 +1,23 @@
+MENI MODOVA - pritisni F3 ili kucaj /gm
+
+ Preseti, mod igre, mape, botovi, pravila meča, efekti,
+ igrači, dodaci i AMX Mod X meniji.
+ F4: brze radnje (restart runde, botovi, respawn, čuvanje mesta).
+
+ČET
+ /help            pomoć za ovaj mod
+ /help addons     dodaci     /help career   Tour of Duty
+ rtv              glasaj za novu mapu (i mod)
+ rtm              glasaj za drugi mod
+ nominate <mapa>, nominatemode <mod>   predloži za glasanje
+ /rank /top15 /statsme   statistika     /hp   ko te je ubio
+ /welcome         stranica dobrodošlice servera
+
+TRENING
+ F4 > Sačuvaj mesto / Nazad na sačuvano mesto
+ Zabava i efekti > Odmah me respawnuj, Neograničene pare
+ Botovi > Mirni botovi (ne pomeraju se i ne pucaju)
+
+BOTOVI STOJE NA MAPI?
+ Mapa još nema navigaciju za botove: Mape > Alati za navigaciju
+ botova > Nauči ovu mapu sada. Mape sa * u listi je još nemaju.

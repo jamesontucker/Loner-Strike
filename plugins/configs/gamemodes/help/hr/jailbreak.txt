@@ -1,0 +1,15 @@
+JAILBREAK
+
+ Zatvorenici (T) rade što kaže upravitelj. Čuvari (CT) smiju ubiti
+ samo pobunjenike: zatvorenika koji udari čuvara, uzme oružje,
+ razbije ventilaciju, izgubi igru ili ne posluša nakon upozorenja.
+ Ubojstvo bilo koga drugog je freekill.
+
+ /jb     pravila
+ /w      postani upravitelj (čuvari)    /uw  prestani biti upravitelj
+ /menu   naredbe, igre i posebni dani upravitelja
+ /lr     zadnja želja: zadnji zatvorenik bira dvoboj
+
+ Dan 1 je freeday. Ćelije se same otvore nakon nekog vremena.
+
+/help general  izbornik i glasanje   /help addons  dodaci

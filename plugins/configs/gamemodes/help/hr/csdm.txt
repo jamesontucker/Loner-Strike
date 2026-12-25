@@ -1,0 +1,7 @@
+DEATHMATCH
+
+ Vraćaš se odmah nakon smrti, na nasumičnom mjestu.
+
+ /guns   ponovno odaberi oružje
+
+/help general  izbornik i glasanje   /help addons  dodaci

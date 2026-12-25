@@ -1,0 +1,13 @@
+ZOMBIE ESCAPE
+
+ Oamenii fug spre scăparea de pe hartă (un elicopter, un tren, o ușă)
+ în timp ce zombii îi vânează. Ripostează cu knockback, ține ușile
+ și nu sta pe loc. Odată ce pleacă escape-ul, nu se mai întoarce
+ nimeni: ajungi la timp sau rămâi în urmă.
+
+ zpmenu  meniul Zombie Plague (arme, iteme)
+
+ Viața zombilor, knockback-ul și câți zombi sunt la început
+ sunt în F3 > Setări de meci.
+
+/help general  meniul și votul   /help addons  addon-uri

@@ -1,0 +1,10 @@
+QO‘SHIMCHALAR - F3 > Qo‘shimchalar ichida yoqiladi
+
+ Ilmoq (hook)          tugmani +hook ga bog‘la (bind v +hook) va bosib tur
+ Parashyut             yiqilayotganda sakrashni bosib tur
+ Zar tashlash          /rtd tasodifiy buff yoki la’nat beradi
+ Raund oxiri musiqasi  /music uni o‘zing uchun yoqadi yoki o‘chiradi
+ Quake ovozlari        first blood, multi killlar va boshqalar
+ Ultimate gore         qon, bo‘laklar va sachrashlar
+
+/help  shu rejim yordami     /help general  menyu va ovoz berish

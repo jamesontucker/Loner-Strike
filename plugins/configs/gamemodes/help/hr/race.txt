@@ -1,0 +1,12 @@
+UTRKE
+
+ Vozi ili trči do cilja, ili odvozi krugove staze. Poredak na
+ cilju je na ekranu; pobjednik dobiva 3 boda, drugi 2, svi
+ ostali koji stignu do cilja 1.
+
+ /race   poredak
+
+ Krugovi, borbe među trkačima i čekanje nakon pobjednika
+ su u F3 > Postavke meča.
+
+/help general  izbornik i glasanje   /help addons  dodaci

@@ -1,0 +1,8 @@
+BATTLE ROYALE
+
+ Sleti jedrenjem, prijeđi preko loota da ga pokupiš i preživi
+ zid oluje. Liječenje je u slotu 5.
+
+ /br   pomoć samog načina
+
+/help general  izbornik i glasanje   /help addons  dodaci

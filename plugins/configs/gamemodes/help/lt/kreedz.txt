@@ -1,0 +1,7 @@
+KREEDZ (laipiojimas)
+
+ Lipk žemėlapiu prieš laikrodį, su checkpointais ir top 15.
+
+ /menu   laipiojimo meniu: checkpointai, laikmatis, top 15
+
+/help general  meniu ir balsavimas   /help addons  priedai

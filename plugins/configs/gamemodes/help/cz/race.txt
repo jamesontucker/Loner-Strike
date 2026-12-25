@@ -1,0 +1,12 @@
+ZÁVODY
+
+ Jeď nebo běž do cíle, nebo odjeď kola okruhu. Pořadí v cíli
+ je na obrazovce; vítěz dostane 3 body, druhý 2, všichni
+ ostatní, kdo dojedou, 1.
+
+ /race   pořadí
+
+ Počet kol, souboje mezi závodníky a čekání po vítězi
+ jsou v F3 > Nastavení zápasu.
+
+/help general  menu a hlasování   /help addons  doplňky

@@ -1,0 +1,10 @@
+ZÁPAS (5v5)
+
+ Rozehřívačka, pak všichni napíšou /ready. Nožové kolo určí strany.
+
+ /ready /notready   zápas začne, až budou všichni připravení
+ /score /match      skóre a stav zápasu
+ /stay /switch      vítězové nožového kola si vyberou stranu
+ /pause /unpause    kapitáni a admini, v příštím freeze time
+
+/help general  menu a hlasování
