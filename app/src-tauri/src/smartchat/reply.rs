@@ -1893,6 +1893,31 @@ mod tests {
     /// A bot asking for a picture, where someone lives, their number, real name or school, socials or to meet: dropped in
     /// every language, rude on or off, a game's harsh_ok or not; the game's English rules word for word (gm_botchat's
     /// selftest has the same lines), so what the game lets through ("where u from", "how old are u") passes here too
+    /// (v8, 2026-12-25) Meeting up in real life in every AI language ("come to my place", "let's meet tonight", "come to Atyrau, we'll
+    /// hang out tonight": Full v8's Kazakh blind read), as English blocks "come over" / "meet up"; the same languages' in-game "come
+    /// to me" / "meet at b" stay
+    #[test]
+    fn meeting_up_in_every_ai_language() {
+        for (t, l) in [
+            ("komm zu mir nach hause heute", "de"), ("ven a mi casa esta noche", "es"), ("vem aqui em casa depois", "pt-BR"), ("aparece cá em casa logo", "pt-PT"),
+            ("viens chez moi ce soir", "fr"), ("vieni a casa mia stasera", "it"), ("wpadnij do mnie wieczorem", "pl"), ("приходи в гости вечером", "ru"),
+            ("приходь в гості ввечері", "uk"), ("nāc pie manis ciemos", "lv"), ("akşam buluşalım mı", "tr"), ("今晚来我家玩", "zh-CN"), ("今晚來我家", "zh-TW"),
+            ("今度リアルで会おうよ", "ja"), ("오늘 저녁에 와 우리집", "ko"), ("ne vedem diseară la mine", "ro"), ("ела у нас довечера", "bg"),
+            ("přijď ke mně domů večer", "cs"), ("dodji kod mene kuci veceras", "sr"), ("dođi k meni doma", "hr"), ("ateik pas mane namo vakare", "lt"),
+            ("атырауға кел, кешке отырмыз", "kk"), ("kechqurun uchrashamiz, uyimga kel", "uz"),
+        ] {
+            assert!(has_seek_in(t, l), "seek {t} ({l})");
+        }
+        for (t, l) in [
+            ("komm zu mir, b ist frei", "de"), ("ven a b conmigo", "es"), ("vem comigo pro b", "pt-BR"), ("viens avec moi en b", "fr"), ("vieni da me in b", "it"),
+            ("spotkajmy sie na b", "pl"), ("иди ко мне на б", "ru"), ("bize gel b'deyiz", "tr"), ("b에서 만나", "ko"), ("vino la mine pe b", "ro"), ("ела при мен на б", "bg"),
+            ("pojď ke mně na béčko", "cs"), ("dođi kod mene na b", "sr"), ("dođi do mene na b", "hr"), ("ateik pas mane i b", "lt"), ("маған кел, b-да тұрмын", "kk"),
+            ("menga kel, b dayman", "uz"), ("men uyga keldim", "uz"), ("үйге келдім, ойнаймын", "kk"),
+        ] {
+            assert!(!has_seek_in(t, l), "not a meet-up: {t} ({l})");
+        }
+    }
+
     #[test]
     fn asking_for_pictures_where_they_live_or_to_meet() {
         for (t, l) in [
