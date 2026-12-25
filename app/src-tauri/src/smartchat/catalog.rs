@@ -123,9 +123,9 @@ pub const MODELS: &[Model] = &[
         langs: &["en", "zh-CN", "de", "es", "pt-BR", "uk", "pl", "ru"],
         local_env: Some("LONER_STRIKE_AI_FULL_DIR"),
     },
-    // AI Conversation Full v7 (2026-12-24, ~/loner-strike-sim/chatty/v7): v6's own weights plus 0.8 x a new LoRA for the six
-    // languages v6 didn't have (fr it ja ko pt-PT zh-TW), trained on native-written items in the game's full and small-talk
-    // shapes and the app's, with English and v6's languages replayed (v6's own English replay). Not on the mirror yet: offered only
+    // AI Conversation Full v7 (2026-12-24, ~/loner-strike-sim/chatty/v7, the "v7b" run): v6's own weights plus 0.8 x a new
+    // LoRA for the eight languages v6 didn't write (fr it ja ko lv tr pt-PT zh-TW), trained on ~11,000 native-written items in
+    // the game's full and small-talk shapes and the app's, with English and v6's languages replayed (v6's own English replay). Not on the mirror yet: offered only
     // when LONER_STRIKE_AI_FULL_DIR points at the file (then it's the Full pick, being the newer one).
     Model {
         id: "loner-chatty-full-v7",
@@ -136,7 +136,7 @@ pub const MODELS: &[Model] = &[
         credit: "Loner-Strike's fine-tune (AI Conversation v7) of Qwen3.5 2B by Alibaba Cloud, Apache 2.0.",
         page: "https://huggingface.co/Qwen/Qwen3.5-2B",
         url: NOT_UPLOADED,
-        sha256: "1959e7f517b5fba4dd32c7b0669bd2ea2aea9d17d632e803775893a2b40f218a",
+        sha256: "0c5202c532fa876f32f7e3f67bb4a6d15a30e638685b43a4dcb083429e966f83",
         mode: PromptMode::Trained,
         tier: Tier::Full,
         fmt: 10,

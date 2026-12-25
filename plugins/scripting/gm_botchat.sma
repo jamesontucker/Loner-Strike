@@ -23950,63 +23950,46 @@ bool:model_coherent(bot, const said[], const body[])
 	new Float:mean, Float:low
 	if (!model_sureness(body, mean, low))
 		return true
-	// (the app's smartchat/reply.rs sure(): refit for Full v6, 2026-12-17)
+	// (the app's smartchat/reply.rs sure(), the same values: refit for Full v7, 2026-12-24; English isn't checked here)
 	new Float:need = -1.3, Float:most = 0.15, maxw = 30
 	new code[8]
 	copy(code, charsmax(code), LS_LANG_DIR[l])
-	if (equal(code, "zh", 2))
+	if (equal(code, "zh-CN"))
 	{
-		need = -1.8
+		need = -1.5
 		most = 0.3
+		maxw = 10
 	}
-	else if (equal(code, "es"))
-		need = -1.3
+	else if (equal(code, "zh-TW"))
+	{
+		need = -2.3
+		most = 0.3
+		maxw = 6
+	}
 	else if (equal(code, "de"))
 		need = -1.2
+	else if (equal(code, "es"))
+		maxw = 15
+	else if (equal(code, "pt-BR"))
+	{
+		need = -1.2
+		most = 0.2
+	}
+	else if (equal(code, "pt-PT"))
+	{
+		need = -1.3
+		most = 0.1
+		maxw = 10
+	}
 	else if (equal(code, "ru"))
 	{
-		// (Full v7: stricter, no more broken Russian than v6 let through)
 		need = -1.1
 		most = 0.1
 		maxw = 15
 	}
-	else if (equal(code, "pt-PT"))
-	{
-		// (Full v7, 2026-12-24: the app's reply.rs sure(), the same values)
-		need = -1.4
-		most = 0.15
-		maxw = 8
-	}
-	else if (equal(code, "pt", 2))
-	{
-		need = -1.2
-		most = 0.2
-	}
-	else if (equal(code, "fr"))
-	{
-		need = -1.1
-		most = 0.05
-	}
-	else if (equal(code, "it"))
-	{
-		need = -1.4
-		most = 0.05
-		maxw = 10
-	}
-	else if (equal(code, "ja"))
-	{
-		need = -1.6
-		most = 0.2
-		maxw = 8
-	}
-	else if (equal(code, "ko"))
-	{
-		need = -1.7
-		most = 0.1
-	}
 	else if (equal(code, "uk"))
 	{
-		need = -1.1
+		need = -1.0
 		most = 0.1
 		maxw = 6
 	}
@@ -24014,6 +23997,41 @@ bool:model_coherent(bot, const said[], const body[])
 	{
 		need = -1.2
 		most = 0.3
+		maxw = 6
+	}
+	else if (equal(code, "fr"))
+	{
+		need = -1.2
+		most = 0.2
+	}
+	else if (equal(code, "it"))
+	{
+		need = -1.1
+		most = 0.15
+		maxw = 10
+	}
+	else if (equal(code, "ja"))
+	{
+		need = -1.5
+		most = 0.1
+		maxw = 8
+	}
+	else if (equal(code, "tr"))
+	{
+		need = -1.3
+		most = 0.1
+		maxw = 6
+	}
+	else if (equal(code, "ko"))
+	{
+		// (Korean and Latvian: the strictest bars, the model answers there only rarely)
+		need = -0.9
+		most = 0.0
+	}
+	else if (equal(code, "lv"))
+	{
+		need = -0.7
+		most = 0.0
 		maxw = 6
 	}
 	return mean >= need && low <= most && nw <= maxw

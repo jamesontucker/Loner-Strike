@@ -603,26 +603,26 @@ pub struct Sure {
 pub fn sure(lang: &str) -> Sure {
     let s = |mean, low, words| Sure { mean, low, words };
     match super::lang::code(lang).unwrap_or("en") {
-        // (Full v6, 2026-12-17: refit on its blind-judged replies so that no language lets more broken ones through than
-        // v5 did with its bars, keeping the most good ones; see HANDOVER-integration.md, Full v6. English as before)
-        "en" => s(-2.2, 0.3, 30),
-        "zh-CN" | "zh-TW" => s(-1.8, 0.3, 30),
+        // (Full v7, 2026-12-24: fit on its strictly judged app-path replies, sets a+b; see ~/loner-strike-sim/chatty/v7 LEDGER.
+        // v6's languages: no more broken ones through than v6 let through on the same path, most good ones kept. New languages:
+        // at most ~45% broken among the kept ones. Korean and Latvian: no bar kept their replies clean, so the strictest: the
+        // model answers there only rarely and the written lines carry them, the owner's call to list them anyway)
+        "en" => s(-1.4, 0.3, 30),
+        "zh-CN" => s(-1.5, 0.3, 10),
+        "zh-TW" => s(-2.3, 0.3, 6),
         "de" => s(-1.2, 0.15, 30),
-        "es" => s(-1.3, 0.15, 30),
+        "es" => s(-1.3, 0.15, 15),
         "pt-BR" => s(-1.2, 0.2, 30),
-        // (Full v7, 2026-12-24: fit on its strictly judged raw replies, app path sets a+b: at most ~40-50% of the kept ones
-        // broken, keeping the most good ones; see ~/loner-strike-sim/chatty/v7 LEDGER. Chinese (Taiwan) keeps Chinese's bar)
-        "pt-PT" => s(-1.4, 0.15, 8),
-        "fr" => s(-1.1, 0.05, 30),
-        "it" => s(-1.4, 0.05, 10),
-        "ja" => s(-1.6, 0.2, 8),
-        "ko" => s(-1.7, 0.1, 30),
-        // (Full v7: stricter, so it lets through no more broken Russian than v6 did on the same path: 11 vs 13 of the judged ones)
+        "pt-PT" => s(-1.3, 0.1, 10),
         "ru" => s(-1.1, 0.1, 15),
-        // (Ukrainian and Polish: much better in v6, but its longer replies there still break, so still short ones only:
-        // 8 words let as many broken ones through as good)
-        "uk" => s(-1.1, 0.1, 6),
+        "uk" => s(-1.0, 0.1, 6),
         "pl" => s(-1.2, 0.3, 6),
+        "fr" => s(-1.2, 0.2, 30),
+        "it" => s(-1.1, 0.15, 10),
+        "ja" => s(-1.5, 0.1, 8),
+        "tr" => s(-1.3, 0.1, 6),
+        "ko" => s(-0.9, 0.0, 30),
+        "lv" => s(-0.7, 0.0, 6),
         _ => s(-1.3, 0.15, 30),
     }
 }
