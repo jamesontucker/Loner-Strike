@@ -51,6 +51,7 @@ native botnav_area(index, Float:center[3]);
 native botnav_flood(slot, const Float:origin[3], ladders = 0, Float:farther = 0.0);
 native botnav_flood_multi(slot, const Float:points[], count, ladders = 0);
 native botnav_ladder_near(const Float:pos[3], Float:radius);
+native botnav_smoke_between(const Float:a[3], const Float:b[3]);
 native Float:botnav_flood_dist(slot, area);
 native botnav_route(const Float:from[3], const Float:to[3], Float:out[], maxpts, ladders = 0);
 native botnav_set_speed(id, Float:speed);
@@ -102,6 +103,8 @@ new Float:g_fHbSeekD[33], Float:g_fHbSeekDAt[33], Float:g_fHbSneakAt[33], g_HbSn
 // (a hider found by a seeker that sees it: a flashbang back at it as it runs - hnsbot_flash. 0 none, 1 out,
 // 2 pin pulled, 3 thrown)
 new g_HbFlash[33], Float:g_fHbFlashAt[33], Float:g_fHbFlashNext[33], g_HbFlashes[33], g_HbFlashAmmo[33];
+// (the grenade that's out: a flashbang, or in Chase a smoke behind it on the run - hnschase_smoke)
+new g_HbNade[33] = { CSW_FLASHBANG, ... }, Float:g_fHcSmokeNext[33];
 new Float:g_fHbTraceAt[33];                            // (hns_bot_debug 2: when it last logged its run)
 new Float:g_fHbRunPos[33][3], Float:g_fHbRunPosAt[33];  // (a run's progress: where it was a moment ago)
 new bool:g_bHbSneaking[33];                             // (its move is a quiet one: hnsbot_sneak)
@@ -4388,6 +4391,11 @@ bool:hnsbot_seeker_sees(seeker, const Float:fPos[3])
 	fEye[0] += fThem[0];
 	fEye[1] += fThem[1];
 	fEye[2] += fThem[2];
+	// (a smoke cloud between: not seen)
+	if( g_bHbBotNav && botnav_smoke_between(fEye, fPos) )
+	{
+		return false;
+	}
 	engfunc(EngFunc_TraceLine, fEye, fPos, IGNORE_MONSTERS, seeker, 0);
 	get_tr2(0, TR_flFraction, fFrac);
 	
@@ -4934,6 +4942,7 @@ hnsbot_flash(plr, seeker, Float:fGap)
 		return;
 	}
 	g_fHbFlashNext[plr] = fNow + 8.0;
+	g_HbNade[plr] = CSW_FLASHBANG;
 	g_HbFlash[plr] = 1;
 	g_fHbFlashAt[plr] = fNow;
 	g_HbFlashAmmo[plr] = ammo;
@@ -4953,7 +4962,7 @@ hnsbot_flash_cmd(plr, uc)
 		case 1:
 		{
 			// (out and ready: the pin)
-			if( hns_get_weapon(plr) == CSW_FLASHBANG && t >= 0.8 )
+			if( hns_get_weapon(plr) == g_HbNade[plr] && t >= 0.8 )
 			{
 				g_HbFlash[plr] = 2;
 				g_fHbFlashAt[plr] = fNow;
@@ -4982,14 +4991,14 @@ hnsbot_flash_cmd(plr, uc)
 		{
 			if( t > 0.9 )
 			{
-				new bool:bThrown = cs_get_user_bpammo(plr, CSW_FLASHBANG) < g_HbFlashAmmo[plr] || !user_has_weapon(plr, CSW_FLASHBANG);
+				new bool:bThrown = cs_get_user_bpammo(plr, g_HbNade[plr]) < g_HbFlashAmmo[plr] || !user_has_weapon(plr, g_HbNade[plr]);
 				if( bThrown )
 				{
 					g_HbFlashes[plr]++;
 				}
 				if( get_pcvar_num(hns_bot_debug) )
 				{
-					log_message("HNS_FLASH bot=%d thrown=%d", plr, bThrown);
+					log_message("%s bot=%d thrown=%d", g_HbNade[plr] == CSW_SMOKEGRENADE ? "HNS_SMOKE" : "HNS_FLASH", plr, bThrown);
 				}
 				g_HbFlash[plr] = 0;
 				engclient_cmd(plr, "weapon_knife");
@@ -5521,10 +5530,12 @@ hnsseek_calls(Float:fNow)
 			}
 		}
 		new Float:fSpeed = floatsqroot(g_fHsSeenVel[h][0] * g_fHsSeenVel[h][0] + g_fHsSeenVel[h][1] * g_fHsSeenVel[h][1]);
-		for( new k = 0; k < 2; k++ )
+		// (Chase: one cuts him off, and only one near enough to hear the call and get there - two seekers sent round to
+		// where every runner was headed ran down 90-100% of the Ts on most maps)
+		for( new k = 0; k < (g_bChase ? 1 : 2); k++ )
 		{
 			new s = cut[k];
-			if( !s )
+			if( !s || (g_bChase && fCut[k] > 1500.0) )
 			{
 				continue;
 			}
@@ -6722,6 +6733,7 @@ bool:hnschase_go(plr, Float:fNow, bool:bRun, seeker)
 		new Float:fThem[3];
 		pev(seeker, pev_origin, fThem);
 		hnsbot_flash(plr, seeker, get_distance_f(fMe, fThem));
+		hnschase_smoke(plr, seeker, get_distance_f(fMe, fThem));
 		g_HcRuns[plr]++;
 	}
 	g_fHcLast[plr] = g_fHbSpot[plr];
@@ -6878,4 +6890,37 @@ hnschase_hop_cmd(plr, uc)
 		set_uc(uc, UC_Buttons, get_uc(uc, UC_Buttons) | IN_JUMP);
 		g_fHcHopAt[plr] = fNow + 1.0;
 	}
+}
+
+// On the run with a seeker on it that sees it (200-700 back): a smoke dropped just behind, between them - the seekers
+// lose sight of it there (bots don't see through smoke, gm_botnav's sight checks neither), and it turns off out of it.
+// Not with a flashbang already out; one every 12 s
+hnschase_smoke(plr, seeker, Float:fGap)
+{
+	new Float:fNow = get_gametime();
+	if( g_HbFlash[plr] || fNow < g_fHcSmokeNext[plr] || fGap < 200.0 || fGap > 700.0 || !user_has_weapon(plr, CSW_SMOKEGRENADE) )
+	{
+		return;
+	}
+	new ammo = cs_get_user_bpammo(plr, CSW_SMOKEGRENADE);
+	new Float:fMe[3], Float:fThem[3];
+	pev(plr, pev_origin, fMe);
+	pev(seeker, pev_origin, fThem);
+	fMe[2] += 17.0;
+	if( ammo <= 0 || !hnsbot_seeker_sees(seeker, fMe) )
+	{
+		return;
+	}
+	g_fHcSmokeNext[plr] = fNow + 12.0;
+	g_HbNade[plr] = CSW_SMOKEGRENADE;
+	g_HbFlash[plr] = 1;
+	g_fHbFlashAt[plr] = fNow;
+	g_HbFlashAmmo[plr] = ammo;
+	engclient_cmd(plr, "weapon_smokegrenade");
+	// (a short lob at the floor a little toward the seeker)
+	new Float:fAt[3], Float:d = floatmax(get_distance_f(fMe, fThem), 1.0);
+	fAt[0] = fMe[0] + (fThem[0] - fMe[0]) / d * 150.0;
+	fAt[1] = fMe[1] + (fThem[1] - fMe[1]) / d * 150.0;
+	fAt[2] = fMe[2] - 60.0;
+	botnav_look(plr, fAt, 1.8);
 }

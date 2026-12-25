@@ -41,6 +41,7 @@
 	                                             is botnav_area's exits)
 	  botnav_flood(slot, Float:origin[3], ladders = 0, Float:farther = 0.0)  (farther: stop at that distance; slots 0-5)
 	  botnav_ladder_near(Float:pos[3], Float:radius)  1 when a ladder's top or foot is that near
+	  botnav_smoke_between(Float:a[3], Float:b[3])  1 when a smoke cloud is in the way
 	  botnav_flood_multi(slot, Float:points[], count, ladders = 0)  one flood from several points (x y z each):
 	                                             the walk to the nearest of them
 	                                             walking distance from origin to every area (slots 0, 1);
@@ -184,12 +185,17 @@ new Float:g_WishX[33], Float:g_WishY[33], Float:g_WishAt[33]
 // on one hns_floppytown ladder (hns201 sims). Hanging there LADDER_HANG s with under 24 units of height change: taken
 // down it and off, facing out; still there, up it and off the top)
 #define LADDER_HANG 3.0
+// (smoke: a cloud hides who's behind it - bots' own eyes already skip someone in smoke, this plugin's sight checks
+// didn't, so a bot was handed to its brain for a runner it couldn't see. Hide and Seek: Chase's Ts smoke their tracks)
+#define MAX_SMOKES 16
+#define SMOKE_RADIUS 140.0
+new Float:g_SmokeAt[MAX_SMOKES][3], Float:g_SmokeUntil[MAX_SMOKES], g_SmokeEnt[MAX_SMOKES], g_Smokes
 new Float:g_HangZ[33], Float:g_HangAt[33], Float:g_RescueUntil[33], bool:g_RescueUp[33], g_RescueLad[33], g_Rescues[33]
 new Float:g_LookAt[33][3], Float:g_LookUntil[33]   // botnav_look: eyes on a place while it moves
 new g_OffTicks[33]
 new Float:g_Aim[33][3], g_AimW[33]             // look-ahead: a later waypoint in straight reach
 
-new g_MaxPlayers, g_pGravity
+new g_MaxPlayers, g_pGravity, g_pFallDmg
 
 // The map's ladders: the areas at a ladder's foot joined to those at its top (both ways), for floods
 // that ask for them - a control room up a ladder (the .nav file keeps no ladder links: the brain
@@ -241,6 +247,7 @@ public plugin_init()
 	register_srvcmd("botnav_send", "cmd_send")
 	g_MaxPlayers = get_maxplayers()
 	g_pGravity = get_cvar_pointer("sv_gravity")
+	g_pFallDmg = get_cvar_pointer("mp_falldamage")
 }
 
 public plugin_cfg()
@@ -272,6 +279,7 @@ public plugin_natives()
 	register_native("botnav_flood_dist", "n_flood_dist")
 	register_native("botnav_flood_multi", "n_flood_multi")
 	register_native("botnav_ladder_near", "n_ladder_near")
+	register_native("botnav_smoke_between", "n_smoke_between")
 	register_native("botnav_farthest", "n_farthest")
 	register_native("botnav_route", "n_route")
 	register_native("botnav_set_speed", "n_set_speed")
@@ -518,14 +526,33 @@ load_mesh()
 // Height of an area's floor at (x, y) (CNavArea::GetZ)
 // How far down from a to b where they meet (each floor at the point nearest the other's middle): a roof's
 // edge to the street is the roof's height, whatever the middles of two big areas say
-// The game's fall damage for a drop (PLAYER_MAX_SAFE_FALL_SPEED 580, 100 hp over the next 444 units a second), with
-// 30 units to spare: what a drop costs a bot with the health it has
+// The game's fall damage for a drop, with 30 units to spare: what a drop costs a bot with the health it has. ReGameDLL's
+// (player.h, multiplay_gamerules.cpp FlPlayerFallDamage): over 500 units a second, (speed - 500) * 100 / 600 * 1.25 -
+// a 300 drop is ~40, a 450 drop ~70, 600 kills; none with mp_falldamage 0
 Float:fall_damage(Float:drop)
 {
-	if (drop <= 180.0)
+	if (drop <= 120.0 || (g_pFallDmg && get_pcvar_num(g_pFallDmg) == 0))
 		return 0.0
 	new Float:v = floatsqroot(1600.0 * (drop + 30.0))
-	return v <= 580.0 ? 0.0 : (v - 580.0) * 0.225
+	return v <= 500.0 ? 0.0 : (v - 500.0) * 0.2083
+}
+
+// How far down the floor is a step ahead (24 out the way it's going): 2000 when nothing within that
+Float:drop_ahead(id, const Float:org[3], Float:vx, Float:vy)
+{
+	new Float:l = floatsqroot(vx * vx + vy * vy)
+	if (l < 1.0)
+		return 0.0
+	new Float:a[3], Float:b[3], Float:frac
+	a[0] = org[0] + vx / l * 24.0
+	a[1] = org[1] + vy / l * 24.0
+	a[2] = org[2]
+	b[0] = a[0]
+	b[1] = a[1]
+	b[2] = org[2] - 36.0 - 2000.0
+	engfunc(EngFunc_TraceLine, a, b, IGNORE_MONSTERS, id, 0)
+	get_tr2(0, TR_flFraction, frac)
+	return frac * (2000.0 + 36.0) - 36.0
 }
 
 // (the health of the bot this search is for: careful routes skip a drop that would kill it - a hurt hider took a 290
@@ -1862,7 +1889,8 @@ public fw_postthink(id)
 	new nb = g_Path[id][g_W[id] < g_PathLen[id] ? g_W[id] : g_PathLen[id] - 1]
 	new Float:planned = (org[2] - 36.0) - g_ACz[nb]
 	if ((g_Flags[id] & (BN_LADDERS | BN_SAFE)) && (pev(id, pev_flags) & FL_ONGROUND) && !(g_WpJump[id] && g_Deadly[nb])
-		&& !(g_WpLad[id] < 0 && planned > 120.0 && planned < DEADLY_DROP && fall_damage(planned) < float(get_user_health(id)) - 5.0)
+		&& !(g_WpLad[id] < 0 && planned > 120.0 && planned < DEADLY_DROP && fall_damage(planned) < float(get_user_health(id)) - 5.0
+			&& drop_ahead(id, org, wx, wy) < planned + 64.0)
 		&& ledge_ahead(id, org, wx, wy))
 	{
 		guarded = true
@@ -2109,6 +2137,7 @@ public task_tick()
 	new budget = ROUTES_PER_TICK
 	new Float:now = get_gametime()
 	ladder_hangs(now)
+	smokes(now)
 	// (the bots in turn from a different one each tick: from bot 1 every time, the first few asking for routes again and
 	// again took every tick's searches, and a seeker numbered 8 waited 25 s for one - hns201 sims)
 	static rr
@@ -2323,6 +2352,79 @@ public task_tick()
 	}
 }
 
+// Smoke clouds: a smoke grenade that's come to rest puffs for ~20 s where it lies
+smokes(Float:now)
+{
+	new ent = -1, Float:v[3], Float:o[3], model[32]
+	while ((ent = engfunc(EngFunc_FindEntityByString, ent, "classname", "grenade")) > 0)
+	{
+		pev(ent, pev_model, model, charsmax(model))
+		if (!equal(model, "models/w_smokegrenade.mdl"))
+			continue
+		pev(ent, pev_velocity, v)
+		if (v[0] * v[0] + v[1] * v[1] + v[2] * v[2] > 100.0)
+			continue
+		new known = -1
+		for (new k = 0; k < g_Smokes; k++)
+			if (g_SmokeEnt[k] == ent && now < g_SmokeUntil[k])
+				known = k
+		if (known >= 0)
+			continue
+		new slot = -1
+		for (new k = 0; k < g_Smokes; k++)
+			if (now >= g_SmokeUntil[k])
+				slot = k
+		if (slot < 0)
+		{
+			if (g_Smokes >= MAX_SMOKES)
+				continue
+			slot = g_Smokes++
+		}
+		pev(ent, pev_origin, o)
+		o[2] += 40.0
+		g_SmokeAt[slot] = o
+		g_SmokeEnt[slot] = ent
+		g_SmokeUntil[slot] = now + 20.0
+	}
+}
+
+// A line through a smoke cloud
+bool:smoke_between(const Float:a[3], const Float:b[3])
+{
+	new Float:now = get_gametime()
+	for (new k = 0; k < g_Smokes; k++)
+	{
+		if (now >= g_SmokeUntil[k])
+			continue
+		new Float:d[3], Float:w[3], Float:dd = 0.0, Float:t = 0.0
+		for (new i = 0; i < 3; i++)
+		{
+			d[i] = b[i] - a[i]
+			w[i] = g_SmokeAt[k][i] - a[i]
+			dd += d[i] * d[i]
+			t += w[i] * d[i]
+		}
+		t = dd > 0.0 ? floatclamp(t / dd, 0.0, 1.0) : 0.0
+		new Float:q = 0.0
+		for (new i = 0; i < 3; i++)
+		{
+			new Float:c = a[i] + d[i] * t - g_SmokeAt[k][i]
+			q += c * c
+		}
+		if (q < SMOKE_RADIUS * SMOKE_RADIUS)
+			return true
+	}
+	return false
+}
+
+public bool:n_smoke_between(plugin, params)
+{
+	new Float:a[3], Float:b[3]
+	get_array_f(1, a, 3)
+	get_array_f(2, b, 3)
+	return smoke_between(a, b)
+}
+
 // Bots hanging on a ladder (see LADDER_HANG): spotted here, moved off in fw_cmdstart
 ladder_hangs(Float:now)
 {
@@ -2387,6 +2489,8 @@ enemy_in_sight(id, Float:radius)
 		if (dd > radius || dd >= bestD)
 			continue
 		other[2] += 17.0
+		if (smoke_between(eye, other))
+			continue
 		engfunc(EngFunc_TraceLine, eye, other, IGNORE_MONSTERS, id, 0)
 		new Float:frac
 		get_tr2(0, TR_flFraction, frac)
