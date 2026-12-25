@@ -185,8 +185,9 @@ new Float:g_WishX[33], Float:g_WishY[33], Float:g_WishAt[33]
 // faster up to this speed; 0 off. Hide and Seek: Chase's Ts - people outrun knives that way, bots that only ran at 250
 // were run down by brain-driven seekers at 250 on most maps)
 new Float:g_Bhop[33], bool:g_Hopping[33]
-// (one at a time on a ladder: a bot about to get on one with somebody else on it waits at its foot or top, up to
-// LADDER_WAIT s - two going opposite ways hung there together, five seekers on hns_2k12's south-east ladder)
+// (one at a time on a ladder: a bot about to get on one with a teammate on it waits at its foot or top, up to
+// LADDER_WAIT s - two going opposite ways hung there together, five seekers on hns_2k12's south-east ladder. Not on a run
+// from someone: waiting there was being caught there)
 #define LADDER_WAIT 5.0
 new Float:g_LadWaitAt[33]
 // (any bot stuck on a ladder - its brain's climb or a fight on one, a route's or not: 80-150 s each, five seekers at once
@@ -1759,7 +1760,7 @@ public fw_postthink(id)
 			log_amx("Bot navigation: %d off ladder %d at feet %.0f, the far floor %.0f, %.0f off its middle", id, lad, feet, floorB,
 				floatsqroot((g_LadX[lad] - o[0]) * (g_LadX[lad] - o[0]) + (g_LadY[lad] - o[1]) * (g_LadY[lad] - o[1])))
 		g_WasFly[id] = fly
-		if (!fly && ladder_busy(id, lad))
+		if (!fly && !(g_Flags[id] & BN_HURRY) && ladder_busy(id, lad))
 		{
 			new Float:tnow = get_gametime()
 			if (g_LadWaitAt[id] <= 0.0)
@@ -2414,7 +2415,7 @@ bool:ladder_busy(id, lad)
 	new Float:o[3]
 	for (new i = 1; i <= g_MaxPlayers; i++)
 	{
-		if (i == id || !is_user_alive(i) || pev(i, pev_movetype) != MOVETYPE_FLY)
+		if (i == id || !is_user_alive(i) || pev(i, pev_movetype) != MOVETYPE_FLY || get_user_team(i) != get_user_team(id))
 			continue
 		pev(i, pev_origin, o)
 		// (the same ladder, whichever of its links: one ladder joins several pairs of areas)
