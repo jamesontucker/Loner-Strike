@@ -152,7 +152,7 @@ function KindForm({ arch, index, people, catalog, groups, problems, who, hobbyNa
                   ))}
                 </select>
               ) : (
-                <Segmented label={TRAIT_WORDS()[t.key]?.label ?? t.key} values={["-", ...t.values].join(" ")} labels={[tx("random"), ...t.values.map(word)]} current={fixed(t.key) || "-"} onPick={(v) => setFixed(t.key, v === "-" ? "" : v)} />
+                <Segmented label={TRAIT_WORDS()[t.key]?.label ?? t.key} values={["-", ...t.values].join(" ")} labels={[tx("random"), ...t.values.map((v) => word(v, t.key))]} current={fixed(t.key) || "-"} onPick={(v) => setFixed(t.key, v === "-" ? "" : v)} />
               )}
             </Row>
           ))}
