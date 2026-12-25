@@ -4,12 +4,13 @@
 # from each voice's VoxCPM2-designed reference (v8vox.py), so no voice conversion. For when NeonGecko's Common Voice VITS
 # drops the first sounds of short lines (srccheck8.py: Serbian 8 of 59, Croatian 11 of 66 said right). Each take heard by
 # Whisper told the real language (v8lib); up to 3 takes.
-#   lines <jobs.json> <res.json> [out folder]
+#   lines <jobs.json> <res.json> [out folder]    bake
 import os, sys, json, time, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from v8lib import *
 low()
 import soundfile as sf, torch
+ROUTE = 'mtl'
 C = json.load(open(W + '/cast8.json', encoding='utf-8'))
 st = json.load(open(W + '/design8.json', encoding='utf-8')) if os.path.exists(W + '/design8.json') else {}
 
@@ -26,6 +27,11 @@ def lt_pl(t):
     return re.sub(r'(?<!c)h', 'ch', t)
 
 READ = {'sr': ('pl', bcs_pl), 'hr': ('pl', bcs_pl), 'lt': ('pl', lt_pl)}
+
+def routed(code):
+    """pack 2g: route8.json (choose8.py, after the pilot) says which maker says each language's lines; none yet: all"""
+    p = W + '/route8.json'
+    return not os.path.exists(p) or json.load(open(p, encoding='utf-8')).get(code) == ROUTE
 
 def card_wanted():
     return game() or foreign_lock() or integration_gpu() or gpu_wanted() or others_busy() or card_grew()
@@ -51,7 +57,7 @@ def lines(m, jf, rf, out='wav'):
     OUT = W + '/' + out; n = 0
     def save():
         tmp = rf + '.tmp'; json.dump(res, open(tmp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1); os.replace(tmp, rf)
-    todo = [j for j in J['jobs'] if j['code'] in READ and not (res.get(j['id']) or {}).get('done') and (st.get(j['voice']) or {}).get('ref')]
+    todo = [j for j in J['jobs'] if j['code'] in READ and routed(j['code']) and not (res.get(j['id']) or {}).get('done') and (st.get(j['voice']) or {}).get('ref')]
     log(len(todo), 'lines to make')
     for j in todo:
         n += 1
@@ -79,9 +85,41 @@ def lines(m, jf, rf, out='wav'):
         res[j['id']] = dict(j, tries=tries, ok=best[1]['ok'], done=True, how='mtl-' + lang)
     save(); log('LINES DONE', sum(1 for r in res.values() if r.get('ok')), 'of', len(res), 'pass')
 
+BAKE = {'sr': 'da, znači, mislim da ovu rundu igramo polako. nemaju para, tako da, ovaj, verovatno će samo da nam utrče.',
+        'hr': 'da, znači, mislim da ovu rundu igramo polako. nemaju novca, tako da, ovaj, vjerojatno će nam samo utrčati.',
+        'lt': 'taip, žodžiu, manau, šitą raundą žaidžiam ramiai. jie neturi pinigų, tai, ee, turbūt tiesiog bėgs ant mūsų.'}
+
+def bake(m):
+    """each routed voice's preview (preview/<voice>.wav): the calm line, best of 3 by Whisper"""
+    os.makedirs(W + '/preview', exist_ok=True)
+    for code, L in C['langs'].items():
+        if code not in READ or not routed(code):
+            continue
+        lang, conv = READ[code]
+        for v in sorted(L['voices'], key=lambda v: v['prio']):
+            name = v['name']
+            if not (st.get(name) or {}).get('ref') or os.path.exists(f'{W}/preview/{name}.wav'):
+                continue
+            if card_wanted():
+                drop_lock(); log('the card is wanted: stopping (75)'); sys.exit(75)
+            best = None
+            for k in range(3):
+                with torch.no_grad():
+                    w = m.generate(conv(BAKE[code]), language_id=lang, audio_prompt_path=st[name]['ref'], exaggeration=0.5, cfg_weight=0.5)
+                x, xsr = finish(w.squeeze(0).cpu().numpy().astype(np.float32), m.sr)
+                ok, info = check(x, xsr, BAKE[code], L['whisper'])
+                if best is None or (ok, -info['cer']) > (best[0], -best[1]['cer']):
+                    best = (ok, info, x)
+                if ok:
+                    break
+            sf.write(f'{W}/preview/{name}.wav', best[2], 24000, subtype='PCM_16'); log(name, 'preview', 'ok' if best[0] else best[1]['why'])
+    log('BAKE DONE')
+
 if __name__ == '__main__':
     try:
         if sys.argv[1] == 'lines':
             lines(load(), sys.argv[2], sys.argv[3], *sys.argv[4:5])
+        elif sys.argv[1] == 'bake':
+            bake(load())
     finally:
         drop_lock()

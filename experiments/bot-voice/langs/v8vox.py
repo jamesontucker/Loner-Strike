@@ -15,6 +15,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from v8lib import *
 low()
 import soundfile as sf, torch
+ROUTE = 'vx'
 MODEL = os.environ.get('V4_VOX', 'F:/ls-tts/models/voxcpm2')
 C = json.load(open(W + '/cast8.json', encoding='utf-8'))
 VOX = {v['name']: dict(v, code=code, whisper=L['whisper'], lname=L['name'], how=L['how']) for code, L in C['langs'].items() for v in L['voices']}
@@ -35,6 +36,11 @@ DEV = os.environ.get('V4_DEVICE', 'cuda')   # (cpu: the processor alone, no card
 if DEV == 'cpu':
     import v4lib
     v4lib.WHISPER_DEV = 'cpu'; torch.set_num_threads(int(os.environ.get('V4_THREADS', '3')))
+
+def routed(code):
+    """pack 2g: route8.json (choose8.py, after the pilot) says which maker says each language's lines; none yet: all"""
+    p = W + '/route8.json'
+    return not os.path.exists(p) or json.load(open(p, encoding='utf-8')).get(code) == ROUTE
 
 def card_wanted():
     if DEV == 'cpu':
@@ -97,7 +103,7 @@ def lines(m, jf, rf, out='wav'):
     sr = m.tts_model.sample_rate; OUT = W + '/' + out; n = 0
     def save():
         tmp = rf + '.tmp'; json.dump(res, open(tmp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1); os.replace(tmp, rf)
-    todo = [j for j in J['jobs'] if not (res.get(j['id']) or {}).get('done') and st.get(j['voice'], {}).get('ref')]
+    todo = [j for j in J['jobs'] if routed(j['code']) and not (res.get(j['id']) or {}).get('done') and st.get(j['voice'], {}).get('ref')]
     log(len(todo), 'lines to make')
     for j in todo:
         n += 1
@@ -123,14 +129,22 @@ def lines(m, jf, rf, out='wav'):
         res[j['id']] = dict(j, tries=tries, ok=best[1]['ok'], done=True)
     save(); log('LINES DONE', sum(1 for r in res.values() if r.get('ok')), 'of', len(res), 'pass')
 
-BAKE = {'pl': 'no dobra, myślę, że gramy tę rundę spokojnie. nie mają kasy, więc, yyy, pewnie po prostu na nas ruszą.',
+# (pack 2g: the eight languages' calm preview lines, v8vc.py's)
+BAKE8 = {'ro': 'da, deci, cred că jucăm runda asta liniștit. n-au bani, așa că, ă, probabil vin direct peste noi.',
+         'bg': 'да, значи, мисля, че играем този рунд спокойно. нямат пари, така че, ъъ, сигурно направо ще ни нападнат.',
+         'cs': 'jo, takže, myslím, že tohle kolo hrajeme v klidu. nemají peníze, takže, ehm, asi na nás prostě poběží.',
+         'sr': 'da, znači, mislim da ovu rundu igramo polako. nemaju para, tako da, ovaj, verovatno će samo da nam utrče.',
+         'hr': 'da, znači, mislim da ovu rundu igramo polako. nemaju novca, tako da, ovaj, vjerojatno će nam samo utrčati.',
+         'lt': 'taip, žodžiu, manau, šitą raundą žaidžiam ramiai. jie neturi pinigų, tai, ee, turbūt tiesiog bėgs ant mūsų.',
+         'kk': 'иә, жалпы, менің ойымша, бұл раундты асықпай ойнаймыз. оларда ақша жоқ, сондықтан, ээ, бізге тура жүгіріп келеді.'}
+BAKE = {**BAKE8, 'pl': 'no dobra, myślę, że gramy tę rundę spokojnie. nie mają kasy, więc, yyy, pewnie po prostu na nas ruszą.',
         'tr': 'evet, yani, bence bu eli yavaş oynayalım. paraları yok, o yüzden, ıı, herhalde direkt üstümüze koşacaklar.'}
 def bake(m, codes):
     """each Polish and Turkish voice's preview (preview/<voice>.wav): a calm line cloned from its reference, heard right"""
     os.makedirs(W + '/preview', exist_ok=True); sr = m.tts_model.sample_rate; n = 0
     for name, v in sorted(VOX.items(), key=lambda kv: kv[1]['prio']):
         s = st.get(name) or {}
-        if v['code'] not in codes or not s.get('ref') or os.path.exists(f'{W}/preview/{name}.wav'):
+        if v['code'] not in codes or not routed(v['code']) or not s.get('ref') or os.path.exists(f'{W}/preview/{name}.wav'):
             continue
         n += 1
         if n > 1 and card_wanted():

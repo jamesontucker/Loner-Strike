@@ -3,7 +3,7 @@
 # The card's queue: this job's line in F:/gpu-want while it waits for a free card (never while someone holds it); a step starts only when the line is the queue's first
 # (or the only one), nobody holds F:/gpu-lock, the owner's game and anyone's training are off the card. The step takes
 # the lock (v4lib.wait_clear: "<name> pid <pid> since <time>") and drops it when it ends; the chain's line leaves the
-# queue while a step runs and comes back when the step yields. A step: "vx|nv|uzv|cpu script args..." (cpu: the nv venv, a step that needs no card: run at once) (the venv, the script
+# queue while a step runs and comes back when the step yields. A step: "vx|nv|uzv|cpu|cputts script args..." (cpu: the nv venv, cputts: F:/ls-tts's, steps that need no card: run at once) (the venv, the script
 # in V8_W, its arguments). Log: chain8.log (stdout).
 import os, sys, time, subprocess, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -22,9 +22,10 @@ def my_turn():
 try:
     for step in sys.argv[2:]:
         venv, *args = step.split()
-        if venv == 'cpu':
+        if venv in ('cpu', 'cputts'):
             log('step', step)
-            r = subprocess.run([PY['nv'], '-u', W + '/' + args[0]] + args[1:], creationflags=0x40 | 0x08000000)
+            py = PY['nv'] if venv == 'cpu' else 'F:/ls-tts/venv/Scripts/python.exe'
+            r = subprocess.run([py, '-u', W + '/' + args[0]] + args[1:], creationflags=0x40 | 0x08000000)
             log('step', step, 'exit', r.returncode); continue
         while True:
             if datetime.datetime.now() > dl or stop_asked():
