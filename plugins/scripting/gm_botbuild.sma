@@ -247,7 +247,7 @@ native botnav_route(Float:from[3], Float:to[3], Float:out[], maxpts, ladders = 0
 #define BN_FAILED  4
 #define BN_HOLD    5
 
-new g_pOn, g_pDebug, g_pBuildTime, g_pSplit, g_pCrawl, g_pAdapt, g_pCorners, g_pWalls, g_pPerBase
+new g_pOn, g_pDebug, g_pBuildTime, g_pSplit, g_pCrawl, g_pAdapt, g_pCorners, g_pWalls, g_pPerBase, g_pLayered
 new bool:g_Brain, bool:g_Walls, bool:g_Shop
 
 // ---- the mesh, as this plugin uses it --------------------------------------------------------
@@ -430,6 +430,10 @@ public plugin_init()
 	// (0: as above; N: at most N bot builders a base - more, smaller bases, as many as the map has places
 	// for well apart; the bots left over join the nearest)
 	g_pPerBase = register_cvar("gm_botbuild_per_base", "0")
+	// (how often of 100 a base is built layered: a second wall behind every walled opening, not only the door's and the
+	// one the zombies reach first - as people double up a base when there are blocks to spare. Plots keep one layer:
+	// their floor is a player's room for each builder and no more)
+	g_pLayered = register_cvar("gm_botbuild_layered", "35")
 	// (1: only people's bases - a bots' base is made for the mesh, and they'd hold few of them)
 	g_pCrawl = register_cvar("gm_botbuild_crawl", "1")
 	register_forward(FM_PlayerPostThink, "fw_postthink", 1)
@@ -3552,9 +3556,17 @@ start_slot()
 	// its gap: the way in twice as long, one zombie wide), then the ones the zombies reach first
 	new n0 = g_OpN[k]
 	arrayset(g_InnerOf[g_S], -1, MAX_OPEN)
+	new layers = random_num(1, 100) <= get_pcvar_num(g_pLayered) ? MAX_OPEN : MAX_LAYERS
+	// (a plot: one layer more, the door's, and only on a layered round - its floor is a player's room for each builder)
 	if (g_Plot[k])
-		return
-	for (new l = 0; l < MAX_LAYERS && g_OpN[k] < MAX_OPEN; l++)
+	{
+		if (layers <= MAX_LAYERS)
+			return
+		layers = 1
+	}
+	if (layers != MAX_LAYERS)
+		log_amx("[botbuild] base %d this round: layered (%s)", k, g_Plot[k] ? "a second wall behind the door's" : "a second wall behind every walled opening")
+	for (new l = 0; l < layers && g_OpN[k] < MAX_OPEN; l++)
 	{
 		new src = -1, Float:nearest = 9999999.0
 		for (new o = 0; o < n0; o++)
