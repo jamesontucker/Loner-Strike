@@ -24,6 +24,14 @@ const FILES: &[(&str, &str, &str)] = &[
     ("tr", include_str!("../../../../plugins/configs/gamemodes/botchat/tr/botchat.ini"), include_str!("../../../../plugins/configs/gamemodes/botchat/tr/botchat-replies.ini")),
     ("pt-PT", include_str!("../../../../plugins/configs/gamemodes/botchat/pt-PT/botchat.ini"), include_str!("../../../../plugins/configs/gamemodes/botchat/pt-PT/botchat-replies.ini")),
     ("zh-TW", include_str!("../../../../plugins/configs/gamemodes/botchat/zh-TW/botchat.ini"), include_str!("../../../../plugins/configs/gamemodes/botchat/zh-TW/botchat-replies.ini")),
+    ("ro", include_str!("../../../../plugins/configs/gamemodes/botchat/ro/botchat.ini"), include_str!("../../../../plugins/configs/gamemodes/botchat/ro/botchat-replies.ini")),
+    ("bg", include_str!("../../../../plugins/configs/gamemodes/botchat/bg/botchat.ini"), include_str!("../../../../plugins/configs/gamemodes/botchat/bg/botchat-replies.ini")),
+    ("cs", include_str!("../../../../plugins/configs/gamemodes/botchat/cs/botchat.ini"), include_str!("../../../../plugins/configs/gamemodes/botchat/cs/botchat-replies.ini")),
+    ("sr", include_str!("../../../../plugins/configs/gamemodes/botchat/sr/botchat.ini"), include_str!("../../../../plugins/configs/gamemodes/botchat/sr/botchat-replies.ini")),
+    ("hr", include_str!("../../../../plugins/configs/gamemodes/botchat/hr/botchat.ini"), include_str!("../../../../plugins/configs/gamemodes/botchat/hr/botchat-replies.ini")),
+    ("lt", include_str!("../../../../plugins/configs/gamemodes/botchat/lt/botchat.ini"), include_str!("../../../../plugins/configs/gamemodes/botchat/lt/botchat-replies.ini")),
+    ("kk", include_str!("../../../../plugins/configs/gamemodes/botchat/kk/botchat.ini"), include_str!("../../../../plugins/configs/gamemodes/botchat/kk/botchat-replies.ini")),
+    ("uz", include_str!("../../../../plugins/configs/gamemodes/botchat/uz/botchat.ini"), include_str!("../../../../plugins/configs/gamemodes/botchat/uz/botchat-replies.ini")),
 ];
 
 /// The sections whose lines are everyday chat: idle talk, a round won or lost, thanks, how are you, a death

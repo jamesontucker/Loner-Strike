@@ -1461,6 +1461,14 @@ mod sync_tests {
         ("tr", &["güzel atış", "nerelisiniz?", "deagle olan var mı?", "çok kötüsün lol", "kaç yaşındasın?", "rush b durmadan", "a'ya benimle kim geliyor?", "haha şanslıydı", "gg", "en sevdiğin harita ne?"]),
         ("pt-PT", &["belo tiro", "de onde é que vocês são?", "alguém tem aí uma deagle?", "és mesmo mau lol", "quantos anos tens?", "rush b, não parem", "quem vem comigo para o a?", "ahah que sorte", "gg", "qual é o teu mapa preferido?"]),
         ("zh-TW", &["好槍法", "你們都哪裡人啊？", "誰有沙鷹？", "你好菜喔哈哈", "你幾歲？", "衝B不要停", "誰跟我去A？", "哈哈運氣真好", "gg", "你最喜歡哪張圖？"]),
+        ("ro", &["frumos tras", "de unde sunteti voi?", "are cineva deagle?", "esti praf rau =))", "cati ani ai?", "rush b fara oprire", "cine vine cu mine pe a?", "=)) ce noroc", "gg", "care e harta ta preferata?"]),
+        ("bg", &["як изстрел", "откъде сте бе?", "някой има ли deagle?", "много си зле хахаха", "на колко си години?", "rush b без спиране", "кой идва с мен на а?", "хаха какъв късмет", "gg", "коя ти е любимата карта?"]),
+        ("cs", &["hezká rána", "odkud jste?", "má někdo deagle?", "seš fakt hroznej xD", "kolik ti je?", "rush b bez zastavení", "kdo jde se mnou na áčko?", "haha to bylo štěstí", "gg", "jaká je tvoje oblíbená mapa?"]),
+        ("sr", &["lep pogodak", "odakle ste vi?", "ima neko deagle?", "mnogo si los xD", "koliko imas godina?", "rush b bez stajanja", "ko ide sa mnom na a?", "hahaha koja sreca", "gg", "koja ti je omiljena mapa?"]),
+        ("hr", &["dobar hitac", "a vi ste odakle?", "jel ima tko deagle?", "jako si loš haha", "koliko ti je godina?", "rush b i ne staj", "tko ide sa mnom na a?", "hahah kakva sreća", "gg", "koja ti je najdraža mapa?"]),
+        ("lt", &["geras šūvis", "iš kur jūs visi?", "turi kas deagle?", "tu toks blogas xD", "kiek tau metų?", "rush b nesustojant", "kas eina su manim į a?", "haha kaip pasisekė", "gg", "koks tavo mėgstamiausias mapas?"]),
+        ("kk", &["керемет атты", "қайдансыңдар?", "біреуде deagle бар ма?", "сен өте нашарсың ахаха", "неше жастасың?", "rush b тоқтамай", "а-ға менімен кім барады?", "ахах бағың бар екен", "gg", "сүйікті картаң қандай?"]),
+        ("uz", &["zo'r otding", "qayerliksizlar?", "kimda deagle bor?", "juda yomon o'ynaysan xaxa", "necha yoshdasan?", "rush b to'xtamasdan", "a ga men bilan kim boradi?", "xaxa omading bor ekan", "gg", "sevimli kartang qaysi?"]),
     ];
 
     /// A second, held-out set of player lines (2026-12-16, Full v6): the same kinds of moment in new words, never
@@ -1483,6 +1491,14 @@ mod sync_tests {
         ("tr", &["ne flick be", "sen nerelisin peki", "biri bana awp atsın", "nasıl bu kadar kötü oynuyorsun", "yaşlı mısın genç mi?", "hadi hadi herkes b", "long'a benimle kim basıyor?", "tamamen şanstı", "gg wp herkese", "cs'nin en iyi haritası?"]),
         ("pt-PT", &["que flick pá", "e tu és de onde", "alguém me dropa uma awp?", "como é que consegues ser tão mau", "és velho ou novo?", "bora bora todos para b", "quem vai ao long comigo?", "foi pura sorte", "gg wp malta", "qual é o melhor mapa do cs?"]),
         ("zh-TW", &["這槍甩得超漂亮", "你是哪裡人", "誰丟把大狙給我", "你怎麼可以這麼菜", "你年紀大還是小？", "走走走全部去B", "誰跟我去長廊？", "根本運氣好", "gg 大家辛苦了", "cs最好玩的圖是哪張？"]),
+        ("ro", &["ce flick frate", "si tu de unde esti", "imi da cineva un awp?", "cum poti sa fii asa de praf", "esti batran sau tanar?", "hai hai toti pe b", "cine merge pe long cu mine?", "noroc chior", "gg wp la toti", "cea mai buna harta din cs?"]),
+        ("bg", &["какъв flick брат", "а ти откъде си", "някой да ми хвърли awp?", "как може да си толкова зле", "стар ли си или млад?", "айде айде всички на б", "кой ще бута long с мен?", "чист късмет", "gg wp на всички", "най-добрата карта в cs?"]),
+        ("cs", &["to byl flick vole", "a ty seš odkud", "hodí mi někdo awp?", "jak můžeš bejt tak špatnej", "seš starej nebo mladej?", "jedem jedem všichni na béčko", "kdo jde se mnou long?", "čistý štěstí", "gg wp všem", "nejlepší mapa v cs?"]),
+        ("sr", &["kakav flick brate", "a ti odakle si", "baci mi neko awp?", "kako mozes da budes toliko los", "jesi star ili mlad?", "ajde ajde svi na b", "ko gura long sa mnom?", "cista sreca", "gg wp svima", "najbolja mapa u cs-u?"]),
+        ("hr", &["kakav flick stari", "a ti si odakle", "nek mi netko baci awp", "kako možeš bit tako loš", "jesi star il mlad?", "ajmo ajmo svi na b", "tko gura long sa mnom?", "čista sreća", "gg wp ekipa", "koja je najbolja mapa u cs-u?"]),
+        ("lt", &["koks flickas seni", "o tu iš kur", "gal kas numes awp?", "kaip galima taip blogai žaist", "tu senas ar jaunas?", "eime eime visi į b", "kas stumia long su manim?", "grynas pasisekimas", "gg wp visiems", "geriausias mapas cs?"]),
+        ("kk", &["қандай flick ей", "ал сен қайдансың", "біреу маған awp тастаңдаршы", "қалай сонша нашар ойнайсың", "кәрісің бе жассың ба?", "жүріңдер жүріңдер бәрі b-ға", "long-қа менімен кім барады?", "таза жолы болды", "gg wp бәріне", "cs-тегі ең жақсы карта?"]),
+        ("uz", &["qanaqa flick aka", "sen o'zing qayerliksan", "kimdir menga awp tashlab bersin", "qanday qilib bunaqa yomon o'ynash mumkin", "qarimisan yoki yoshmisan?", "qani qani hamma b ga", "long ga men bilan kim yuradi?", "shunchaki omad", "gg wp hammaga", "cs dagi eng zo'r karta?"]),
     ];
 
     /// The real Full model through the real reply path (the trained prompt, llama-server's answer, the

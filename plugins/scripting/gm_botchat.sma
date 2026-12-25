@@ -21351,10 +21351,10 @@ bool:ai_lang_ok(bot, human)
 	return lang_guard_ok(l)
 }
 
-// A space-separated list ("en zh-CN pt-BR") holds this code as a whole entry, any case
+// A space-separated list ("en zh-CN pt-BR") holds this code as a whole entry, any case (room for 40 codes: Full v8 lists 24)
 bool:code_listed(const list[], const code[])
 {
-	new parts[24][12]
+	new parts[40][12]
 	new n = explode_string(list, " ", parts, sizeof parts, charsmax(parts[]))
 	for (new i = 0; i < n; i++)
 		if (parts[i][0] && equali(parts[i], code))
