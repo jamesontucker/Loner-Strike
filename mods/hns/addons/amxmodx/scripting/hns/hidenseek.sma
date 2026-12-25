@@ -80,6 +80,7 @@ new hns_bot_hide;
 // every half second) and from themselves (slot 3): somewhere they get to well before any seeker, far from them all,
 // out of their sight, with more than one way out - and they go again as soon as a seeker comes for them
 new hns_style;
+new hns_bot_seek_fight;
 new bool:g_bChase;
 new Float:g_fHcFloodAt, bool:g_bHcFlood;
 new Float:g_fHcCheckAt[33], Float:g_fHcHopAt[33], g_HcRuns[33];
@@ -657,6 +658,9 @@ public plugin_init()
 	// 0 Classic (hiders hide), 1 Chase (no hiding: Ts run, CTs chase; seekers slash from the first round, no Tactics
 	// plans, bot Ts keep away - hnschase_*)
 	hns_style = register_cvar("hns_style", "0", 0, 0.0);
+	// (how near a hider in its sight a bot seeker is handed to its brain for the knife chase, units: nearer, the route
+	// does the chasing round corners and ladders and a hider who breaks its sight can get away)
+	hns_bot_seek_fight = register_cvar("hns_bot_seek_fight", "800", 0, 0.0);
 	// CZ bot patch: bot seekers search the hiding spots and follow footsteps (gm_botnav)
 	hns_bot_seek = register_cvar("hns_bot_seek", "1", 0, 0.0);
 	// (the chance a seeker is one that goes up ladders this round - after a hider, or to search up there: 0-100.
@@ -5753,7 +5757,7 @@ bool:hnsseek_think(plr, Float:fNow, bool:bSeek)
 		{
 			g_fPlOutAt = fNow;
 		}
-		botnav_set_fight(plr, 800.0);
+		botnav_set_fight(plr, get_pcvar_float(hns_bot_seek_fight));
 		botnav_set_speed(plr, 0.0);
 		if( !hnsplan_seek(plr, fNow, BN_IDLE) )
 		{
