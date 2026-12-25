@@ -8425,9 +8425,11 @@ field_look(f, n)
 				continue
 			// (a step up or a slope - or higher: a sill, a block a zombie jumps up onto and drops in from.
 			// Only a step was looked over, so the field stopped at the inside of any way in with a jump
-			// at its mouth, and zombies never crawled into one)
+			// at its mouth, and zombies never crawled into one. A drop in can be any height - the way out
+			// from on top is what has to be climbable, and MAX_RISE sees to that a step further on: up to
+			// a wall's height, a 64 sill reached by steps outside too)
 			up[0] = a[0]; up[1] = a[1]
-			for (new Float:lift = 18.0; lift <= MAX_RISE + 2.0 && !ok; lift += 18.0)
+			for (new Float:lift = 18.0; lift <= 126.0 && !ok; lift += 18.0)
 			{
 				up[2] = level + lift
 				if (!crawls(a, up))
@@ -8731,8 +8733,14 @@ crawl_tick(id, Float:now)
 			g_CYield[id] = 0.0
 		return
 	}
-	if (behind && low && lowAt > 0 && lowAt < 10 && !g_CBack[id])
+	// (in the low part too, once it's been pushing into the one ahead a while: two pressed into each other on a sill a
+	// player wide for half a minute and more, neither getting in)
+	new bool:wedged = g_CSlowAt[id] > 0.0 && now - g_CSlowAt[id] > 1.5
+	if (behind && low && lowAt < 10 && !g_CBack[id] && (lowAt > 0 || wedged))
 	{
+		if (wedged)
+			dbg("%d: wedged behind %d at %.0f %.0f %.0f, gives way", id, ahead, me[0], me[1], me[2])
+		g_CSlowAt[id] = 0.0
 		new Float:p2[3], Float:away[2]
 		pev(ahead, pev_origin, p2)
 		new Float:d = floatmax(1.0, dist2d(me, p2))
