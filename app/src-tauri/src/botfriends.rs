@@ -1163,9 +1163,9 @@ mod tests {
         assert_eq!(card_from_people("Pip", "-", "age=kid").age, 14);
         assert_eq!(card_from_people("Pip", "-", "age=old").age, 38);
         assert_eq!(card_from_people("Pip", "-", "talk=chatty").age, 20);
-        let c = card_from_people("Pip", "-", "age=adult talk=chatty AGE=Kid");
-        assert_eq!(c.age, 14);
-        assert!(c.traits.contains("age=kid") && !c.traits.contains("adult"), "{}", c.traits);
+        let kc = card_from_people("Pip", "-", "age=adult talk=chatty AGE=Kid");
+        assert_eq!(kc.age, 14);
+        assert!(kc.traits.contains("age=kid") && !kc.traits.contains("adult"), "{}", kc.traits);
         assert_eq!((c.stats.aim, c.stats.reflexes, c.stats.nerve, c.stats.aggression, c.stats.teamwork), (60, 55, 75, 40, 70));
         let awp = card_from_people("Guy", "", &g.players[1].traits);
         assert_eq!((awp.pos.as_str(), awp.gun.as_str()), ("awp", "awp"));

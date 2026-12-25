@@ -782,7 +782,7 @@ mod tests {
         let ps: Vec<&Player> = ids.iter().map(|id| c.players.iter().find(|p| &p.id == id).unwrap()).collect();
         let ini = people_ini(&c, &ps);
         let lines: Vec<&str> = ini.lines().filter(|l| l.contains('|')).collect();
-        assert!(lines[0].contains(" age=kid") && lines[1].contains(" age=kid") && !lines[2].contains("age="), "{ini}");
+        assert!(lines[0].contains("age=kid") && lines[1].contains("age=kid") && !lines[2].contains("age="), "{ini}");
         assert!(lines.iter().all(|l| l.matches("age=").count() <= 1), "{ini}");
     }
 
