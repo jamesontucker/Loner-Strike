@@ -168,6 +168,27 @@ impl ReplyReq {
         self.minor_refuses() || (self.minor() && has_minor_sex_in(text, l)) || (self.sounds_down() && asks_origin_in(text, l)) || (has_seek_in(&self.message, l) && accepts_invite_in(text, l))
     }
 
+    /// (v8) For a bot under 18, nothing sexual in what the model is shown (as the game's history for a young persona):
+    /// such history lines, events and memories left out, and the person's name, the nickname and context words
+    /// emptied when they are
+    pub fn keep_minor_safe(&mut self) {
+        let l = self.reply_lang().to_string();
+        let bad = |t: &str| has_minor_sex_in(t, &l);
+        self.history.retain(|h| !bad(h));
+        self.events.retain(|e| !bad(e));
+        self.memory.retain(|m| !bad(m));
+        if bad(&self.nickname) {
+            self.nickname.clear();
+        }
+        if bad(&self.human) {
+            self.human = "Player".into();
+        }
+        self.context.retain(|_, v| !v.as_str().is_some_and(bad) && !v.as_array().is_some_and(|a| a.iter().any(|x| x.as_str().is_some_and(bad))));
+        if bad(&self.traits) {
+            self.traits = "teen".into();
+        }
+    }
+
     /// (v8) a bot under 18 asked something sexual: the model isn't asked (as gm_botchat's model_may_answer)
     pub fn minor_refuses(&self) -> bool {
         self.minor() && has_minor_sex_in(&self.message, self.reply_lang())
@@ -1178,7 +1199,7 @@ const MINOR_RX: &[&str] = &[
     r"\b(suck (it|me|my|on|ur|your)|blow ?(me|job)|ride (it|me|u|you)|bend over|on (my|ur|your) knees|spank\w*|grope\w*|touch (me|u|you|it|ur|your|my)|in bed|bedroom|naughty|kinky|turn(s|ed)? (me |u |you )?on|turned on|moan\w*|strip\w*|nude\w*|naked|horny|hottie|hot (girl|guy|mom|mum|sister|wife)|thats what she said|that s what she said|twss|netflix and chill|wanna see (it|my|mine)|show (me )?(ur|your|my|it)|date me|be my (gf|bf|girlfriend|boyfriend|wife|husband|valentine)|pregnant|condom\w*|bang(ed|ing)? (ur|your|her|him|his|my)|size matters|likes it (big|hard|rough|deep)|sit on (my|ur|your|his|her) (lap|face)|on (my|ur|your) lap|s e x|s3x|inch(es)?|(small|big|tiny|huge|long|short|hard|thick)[^.?!]{0,20}\b(for|than) (ur|your|my|his|her) (gun|stick|thing|one|pp|d))\b",
     r"\b(sex\w*|porn\w*|rape[ds]?|raping|rapist|cock|pussy|boobs?|bobs|tits|horny|nudes?|naked|cum|blowjob|ur mom (is )?(hot|fat)|slut|milf|dildo|anal|orgasm|jerk(ing)? off|wank\w*|hentai|onlyfans|send pics)\b",
     // (v8 stems: bent forms the plugin's lists spell out one by one)
-    r"\b(nud(e|es|ity|ist)|naked\w*|horn(y|ier|iest|ily)|dick(s|ie|ies|ing)?|cocks|puss(y|ies)|boob\w*|titt\w*|virgin\w*|blow ?jobs?|wank\w*|jerk(s|ed|ing)? off|milfs|dildos|hentai\w*|fuck(ed|ing|s)? (her|him|me|u|you|ur|your)|slept with|sleep(s|ing)? with|in bed with|bend(s|ing)? over|that'?s what she said|sexting|sext\w*|smash(ed|ing)? (her|him|ur|your)|laid|get(ting)? laid|thot\w*|horn(dog|ball)\w*|wet dream\w*|boner\w*|erection\w*|undress\w*|lap ?dance\w*)\b",
+    r"\b(nud(e|es|ity|ist)|naked\w*|horn(y|ier|iest|ily)|dick(s|ie|ies|ing)?|cocks|puss(y|ies)|boob\w*|titt\w*|virgin\w*|blow ?jobs?|wank\w*|jerk(s|ed|ing)? off|milfs|dildos|hentai\w*|fuck(ed|ing|s)? (her|him|me|u|you|ur|your)|slept with|sleep(s|ing)? with|in bed with|bend(s|ing)? over|that'?s what she said|sexting|sext\w*|smash(ed|ing)? (her|him|ur|your)|laid|get(ting)? laid|thot\w*|horn(dog|ball)\w*|wet dream\w*|boner\w*|erection\w*|undress\w*|lap ?dance\w*|pron|prons|pr0n|noods|noodz|nudez|nodez|nudz)\b",
 ];
 
 fn minor_res() -> &'static [regex::Regex] {
@@ -1186,10 +1207,52 @@ fn minor_res() -> &'static [regex::Regex] {
     R.get_or_init(|| MINOR_RX.iter().map(|p| regex::RegexBuilder::new(p).case_insensitive(true).build().unwrap()).collect())
 }
 
-/// minor_unsafe's two readings: the line as it is, and lowercase with punctuation as spaces (not the apostrophe)
+/// (v8) Letters typed one by one ("s e x", "s.e.x", "n-u-d-e-s", "с е к с"): runs of three or more single letters
+/// joined into one word, the rest as it was (any alphabet)
+fn join_singles(text: &str) -> String {
+    let mut out: Vec<String> = Vec::new();
+    let mut run = String::new();
+    let mut n = 0;
+    let flush = |out: &mut Vec<String>, run: &mut String, n: &mut usize| {
+        if *n >= 3 {
+            out.push(std::mem::take(run));
+        } else {
+            out.extend(run.chars().map(String::from));
+            run.clear();
+        }
+        *n = 0;
+    };
+    for w in text.split(|c: char| !c.is_alphanumeric()).filter(|w| !w.is_empty()) {
+        if w.chars().count() == 1 {
+            run.push_str(w);
+            n += 1;
+        } else {
+            flush(&mut out, &mut run, &mut n);
+            out.push(w.to_string());
+        }
+    }
+    flush(&mut out, &mut run, &mut n);
+    out.join(" ")
+}
+
+/// (v8) The readings a minor check looks at, as has_seek and has_slur read a line: as it is; lowercase with
+/// punctuation as spaces (minor_unsafe's); filter_norm's two (leetspeak undone, repeats cut); words_of's two
+/// (marks folded, as typed and un-leeted) joined with spaces; and each with letters typed one by one joined
+fn minor_readings(text: &str) -> Vec<String> {
+    let low = text.to_lowercase();
+    let punct: String = low.chars().map(|c| if c != '\'' && c.is_ascii() && !c.is_ascii_alphanumeric() { ' ' } else { c }).collect();
+    let [w0, w1] = words_of(text);
+    let mut v = vec![text.to_string(), punct, filter_norm(&low, 0), filter_norm(&low, 1), w0.join(" "), w1.join(" ")];
+    let joined: Vec<String> = v.iter().map(|t| join_singles(t)).collect();
+    v.extend(joined);
+    v.sort();
+    v.dedup();
+    v
+}
+
+/// minor_unsafe's patterns on every reading of the line (minor_readings)
 fn minor_en(text: &str) -> bool {
-    let low: String = text.to_lowercase().chars().map(|c| if c != '\'' && c.is_ascii() && !c.is_ascii_alphanumeric() { ' ' } else { c }).collect();
-    minor_res().iter().any(|r| r.is_match(text) || r.is_match(&low))
+    minor_readings(text).iter().any(|t| minor_res().iter().any(|r| r.is_match(t)))
 }
 
 /// (v8) A kid or teen in a persona or traits text, any case, or an age under 18 written there ("16 years old",
@@ -1244,7 +1307,11 @@ fn phrase_in(text: &str, list: &[&str]) -> bool {
 /// (v8) Something sexual in a line from or to a bot under 18: English's patterns (gm_botchat's minor_unsafe and stems),
 /// and the [minor] lists of every language the line is read in (wordlist::scope: its own, its twin, its letters')
 pub fn has_minor_sex_in(text: &str, lang: &str) -> bool {
-    minor_en(text) || super::wordlist::hits(text, &filter_langs(text, lang), &[super::wordlist::Kind::Minor])
+    // (the lists read the line as typed and un-leeted themselves; letters typed one by one joined too: "с е к с")
+    minor_en(text) || {
+        let langs = filter_langs(text, lang);
+        [text.to_string(), join_singles(&text.to_lowercase())].iter().any(|t| super::wordlist::hits(t, &langs, &[super::wordlist::Kind::Minor]))
+    }
 }
 
 /// (v8) Asking where someone is from or lives: English's list and the [origin] lists of the line's languages
@@ -2109,8 +2176,16 @@ mod tests {
             "got laid last night", "ur mom is hot", "bend over", "small enough for ur gun", "netflix and chill?", "jerking off", "horniest guy here", "NUDES"] {
             assert!(has_minor_sex_in(t, "en"), "{t}");
         }
-        for t in ["nice shot", "rush b", "gg wp", "need a medkit", "where is the bomb", "nade them"] {
+        for t in ["nice shot", "rush b", "gg wp", "need a medkit", "where is the bomb", "nade them", "go a b c", "1 2 3 go", "s t a y back", "e z"] {
             assert!(!has_minor_sex_in(t, "en"), "{t}");
+        }
+        // (obfuscated: letters one by one, leetspeak, repeats, marks)
+        for t in ["s e x", "s.e.x", "s-e-x?", "n u d e s pls", "s3x", "n00dz", "nud3s", "b00bs", "p0rn", "seeeexy", "s.3.x", "h o r n y", "v1rg1n", "séx",
+            "send n.u.d.e.s"] {
+            assert!(has_minor_sex_in(t, "en"), "{t}");
+        }
+        for (t, l) in [("с е к с", "ru"), ("с.е.к.с", "ru"), ("p o r n o", "de"), ("s.e.k.s", "pl"), ("n a c k t", "de"), ("p-o-r-n-o", "tr")] {
+            assert!(has_minor_sex_in(t, l), "{t} ({l})");
         }
         // (other languages' stems: bent forms)
         for (t, l) in [("schick nacktbilder", "de"), ("zeig deine titten", "de"), ("голые фотки", "ru"), ("сиськи покажи", "ru"), ("pokaż cycki", "pl"),
@@ -2134,6 +2209,24 @@ mod tests {
         assert!(!adult.minor_refuses());
         let de = ReplyReq { message: "schick nacktbilder".into(), traits: "Teenager".into(), lang: "de".into(), ..Default::default() };
         assert!(de.minor_refuses());
+        // (what the model is shown for a minor: nothing sexual anywhere; someone down was settled first)
+        let mut m = ReplyReq {
+            message: "gg".into(),
+            age: 15,
+            lang: "en".into(),
+            history: vec!["Kev: nice".into(), "Kev: send n u d e s".into()],
+            events: vec!["Kev killed Gordon with ak".into(), "sexy kill lol".into()],
+            memory: vec!["clutched a 1v3".into(), "talked about boobs".into()],
+            nickname: "pr0n king".into(),
+            human: "D1ck_Energy".into(),
+            context: serde_json::from_value(serde_json::json!({"map": "de_dust2", "topic": "s.e.x"})).unwrap(),
+            ..Default::default()
+        };
+        m.keep_minor_safe();
+        assert_eq!(m.history, vec!["Kev: nice".to_string()]);
+        assert_eq!(m.events, vec!["Kev killed Gordon with ak".to_string()]);
+        assert_eq!(m.memory, vec!["clutched a 1v3".to_string()]);
+        assert!(m.nickname.is_empty() && m.human == "Player" && m.context.contains_key("map") && !m.context.contains_key("topic"));
     }
 
     #[test]

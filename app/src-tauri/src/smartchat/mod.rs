@@ -917,9 +917,10 @@ fn prepare(model: &Model, req: &ReplyReq, app: &str, ground: bool) -> Result<Rep
     if req.minor_refuses() {
         return Err(MINOR_REFUSED.into());
     }
+    // (someone down is settled before anything is taken out of what the model sees: unsafe_reply reads `down`)
+    req.down = req.sounds_down();
     if req.minor() {
-        let l = req.reply_lang().to_string();
-        req.history.retain(|h| !reply::has_minor_sex_in(h, &l));
+        req.keep_minor_safe();
     }
     if let Some(t) = lang::twin_code(req.reply_lang()).filter(|t| !writes(model, req.reply_lang()) && writes(model, t)) {
         req.lang = t.to_string();
