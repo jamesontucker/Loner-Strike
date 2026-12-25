@@ -209,7 +209,7 @@ new const WEIGHT[] = { 90, 70, 70, 35, 120, 60, 100, 70, 12, 40, 5, 0, 0, 20, 30
 
 // habits, picked per bot from its name
 // the first ones are for anyone; the last six only for people whose English isn't first
-new const LAUGHS[][] = { "lol", "lol", "lol", "lol", "haha", "hehe", "lol", "xD", "hah", "rofl", "lmao", "haha", "kkkk", "jajaja", "mdr", "www", "555", "hehe" }
+new const LAUGHS[][] = { "lol", "lol", "lol", "lol", "haha", "hehe", "lol", "xD", "hah", "rofl", "lmao", "haha", "kkkk", "jajaja", "mdr", "www", "555", "hehe", "wkwk" }
 #define LAUGHS_ANYONE 12
 new const WORDS[][] = { "", "", "", "", "", "", "", "", "man", "dude", "mate", "guys", "m8", "lads", "bro", "" }
 new const EMOTES[][] = { "", "", "", "", "", ":)", ":D", "^^", ":P", ";)", ":/", ":(", "=)" }
@@ -3669,6 +3669,7 @@ habits_of(id)
 			case 7: if (h % 2) g_Laugh[id] = LAUGHS_ANYONE + 2   // fr: mdr, half of them
 			case 39: if (h % 2) g_Laugh[id] = LAUGHS_ANYONE + 3  // jp: www, half of them
 			case 41: g_Laugh[id] = LAUGHS_ANYONE + 4  // th: 555
+			case 31: g_Laugh[id] = LAUGHS_ANYONE + 6  // id: wkwk
 		}
 		new age = people_get(id, "age")
 		if (age == 0)
@@ -7089,7 +7090,8 @@ public task_banter_back(const data[])
 
 // ---- the bot's made-up life (persona) ----
 new const PERSONA_REG[][] = { "us", "uk", "de", "se", "pl", "ru", "br", "fr", "nl", "es", "au", "fi", "dk",
-	"hu", "th", "ro", "bg", "rs", "hr", "cz", "lt", "kz", "uz", "tr", "ua", "lv", "it", "pt", "cn", "tw", "jp", "kr" }
+	"hu", "th", "ro", "bg", "rs", "hr", "cz", "lt", "kz", "uz", "tr", "ua", "lv", "it", "pt", "cn", "tw", "jp", "kr",
+	"sk", "az", "vn", "id", "mn", "gr", "ee", "by", "ph", "my" }
 new const PERSONA_CITY[][] = {
 		"seattle,chicago,houston,ohio,jersey,cali,florida,denver,boston,phoenix,atlanta,michigan,vegas,portland",
 		"london,manchester,leeds,glasgow,bristol,birmingham,liverpool,newcastle",
@@ -7104,7 +7106,7 @@ new const PERSONA_CITY[][] = {
 		"sydney,melbourne,brisbane,perth,adelaide",
 		"helsinki,tampere,oulu,turku",
 		"copenhagen,aarhus,odense,aalborg",
-		"budapest,pest,debrecen,szeged,miskolc,pecs,gyor,nyiregyhaza,kecskemet,eger,sopron",
+		"budapest,bp,debrecen,szeged,miskolc,pecs,gyor,nyiregyhaza,kecskemet,eger,sopron",
 		"bangkok,bkk,chiang mai,khon kaen,phuket,hat yai,korat,udon,pattaya,rangsit",
 		"bucuresti,cluj,iasi,timisoara,constanta,brasov,craiova,galati,ploiesti,oradea",
 		"sofia,plovdiv,varna,burgas,ruse,stara zagora,pleven",
@@ -7115,14 +7117,24 @@ new const PERSONA_CITY[][] = {
 		"almaty,astana,shymkent,karaganda,aktobe,pavlodar",
 		"tashkent,samarkand,bukhara,namangan,andijan,fergana",
 		"istanbul,ankara,izmir,bursa,antalya,adana,konya",
-		"kyiv,lviv,kharkiv,odesa,dnipro,zaporizhzhia",
+		"kyiv,lviv,kharkiv,odesa,dnepr,zp",
 		"riga,daugavpils,liepaja,jelgava,ventspils",
 		"roma,milano,napoli,torino,bologna,firenze,palermo,bari",
 		"lisboa,porto,braga,coimbra,setubal,faro,aveiro",
 		"beijing,shanghai,guangzhou,shenzhen,chengdu,wuhan,hangzhou,nanjing",
 		"taipei,taichung,kaohsiung,tainan,hsinchu,taoyuan",
 		"tokyo,osaka,yokohama,nagoya,sapporo,fukuoka,kobe,kyoto",
-		"seoul,busan,incheon,daegu,daejeon,gwangju,suwon" }
+		"seoul,busan,incheon,daegu,daejeon,gwangju,suwon",
+		"bratislava,kosice,presov,zilina,nitra,banska bystrica,trnava",
+		"baku,ganja,sumqayit,mingachevir,lankaran",
+		"hanoi,saigon,hcm,da nang,hai phong,can tho,hue",
+		"jakarta,surabaya,bandung,medan,semarang,jogja,makassar,bali",
+		"ulaanbaatar,ub,erdenet,darkhan",
+		"athens,thessaloniki,patra,heraklion,larisa,volos",
+		"tallinn,tartu,narva,parnu",
+		"minsk,gomel,brest,grodno,vitebsk,mogilev",
+		"manila,cebu,davao,quezon city,makati,pasig,baguio",
+		"kl,kuala lumpur,penang,johor bahru,ipoh,kuching,kota kinabalu,shah alam" }
 // The age a bot says it is, from gm_people's age trait ("" without gm_people) and its name's number: kid 13-15,
 // teen 15-19, adult 19-34, old 35-48, and about one old bot in ten (ELDER_PCT) a grandpa or grandma gamer of 72-88.
 // gm_botvoice gives each one a voice of that age (botchat_age: its kid band is 12-16, its very old voices are for 70+)

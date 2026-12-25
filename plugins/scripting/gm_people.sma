@@ -1709,8 +1709,8 @@ lean_with_home(id, a, seed)
 		return
 	strtolower(home)
 	// "eu" and "as": one of the countries there (a server in Europe has people from all over Europe)
-	static const EU[][] = { "uk", "de", "se", "pl", "fr", "nl", "es", "fi", "dk", "lv", "tr", "ro", "bg", "rs", "hr", "cz", "hu", "lt", "it", "pt" }
-	static const AS[][] = { "cn", "tw", "jp", "kr", "th" }
+	static const EU[][] = { "uk", "de", "se", "pl", "fr", "nl", "es", "fi", "dk", "lv", "tr", "ro", "bg", "rs", "hr", "cz", "sk", "hu", "lt", "ee", "it", "pt", "gr" }
+	static const AS[][] = { "cn", "tw", "jp", "kr", "th", "vn", "id", "ph", "my", "mn" }
 	if (equal(home, "eu"))
 		copy(home, charsmax(home), EU[(seed / 13) % sizeof EU])
 	else if (equal(home, "as"))
