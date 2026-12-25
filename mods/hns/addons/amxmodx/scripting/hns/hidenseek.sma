@@ -90,6 +90,9 @@ new hns_bot_bhop;
 #define HC_LEVELS 8
 new const g_HcClimbAt[HC_LEVELS] = { 100, 85, 70, 55, 45, 35, 25, 15 };
 new const Float:g_fHcFightAt[HC_LEVELS] = { 800.0, 700.0, 600.0, 500.0, 420.0, 350.0, 280.0, 220.0 };
+// (Classic, with hns_bot_autobalance on there too: only the share of seekers that climb, around the 25 it was tuned at -
+// more climbers jammed ladders)
+new const g_HkClimbAt[HC_LEVELS] = { 45, 40, 35, 30, 25, 20, 15, 10 };
 new hns_bot_autobalance;
 new g_HcLevel = -1, g_HcLevelMap[32];
 new bool:g_bChase;
@@ -6076,9 +6079,9 @@ hnsseek_route(plr, bool:bChase = false)
 		{
 			chance = g_bChase ? hnschase_climb() : 25;
 		}
-		if( g_bChase && hnschase_level() >= 0 )
+		if( hnschase_level() >= 0 )
 		{
-			chance = g_HcClimbAt[hnschase_level()];
+			chance = g_bChase ? g_HcClimbAt[hnschase_level()] : g_HkClimbAt[hnschase_level()];
 		}
 		if( hnsplan_fetch(plr) > 0 )
 		{
@@ -7029,17 +7032,26 @@ public eventCtWinBalance()
 // by ladders starts with seekers that climb less), else what was learned there before
 hnschase_level()
 {
-	if( !g_bChase || !get_pcvar_num(hns_bot_autobalance) )
+	if( !get_pcvar_num(hns_bot_autobalance) )
 	{
 		return -1;
 	}
 	new map[32];
 	get_mapname(map, charsmax(map));
+	// (Classic learns its own level, under the map's name with :classic)
+	if( !g_bChase )
+	{
+		add(map, charsmax(map), ":classic");
+	}
 	if( g_HcLevel < 0 || !equali(map, g_HcLevelMap) )
 	{
 		copy(g_HcLevelMap, charsmax(g_HcLevelMap), map);
 		g_HcLevel = hnschase_balance_load(map);
-		if( g_HcLevel < 0 )
+		if( g_HcLevel < 0 && !g_bChase )
+		{
+			g_HcLevel = 4;   // (Classic: the 25 it was tuned at)
+		}
+		else if( g_HcLevel < 0 )
 		{
 			// (unknown map: the level whose climb share is nearest the island rule's)
 			new want = hnschase_climb(), best = 0;
@@ -7066,7 +7078,7 @@ hnschase_balance_step(bool:bSeekersWon)
 	hnschase_balance_save(g_HcLevelMap, g_HcLevel);
 	if( get_pcvar_num(hns_bot_debug) )
 	{
-		log_message("HNS_CHASE balance %s won: level %d (climb %d%%, fight %.0f)", bSeekersWon ? "seekers" : "hiders", g_HcLevel, g_HcClimbAt[g_HcLevel], g_fHcFightAt[g_HcLevel]);
+		log_message("HNS_CHASE balance %s won: level %d (climb %d%%, fight %.0f)", bSeekersWon ? "seekers" : "hiders", g_HcLevel, g_bChase ? g_HcClimbAt[g_HcLevel] : g_HkClimbAt[g_HcLevel], g_bChase ? g_fHcFightAt[g_HcLevel] : 800.0);
 	}
 }
 
