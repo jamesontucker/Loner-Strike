@@ -303,7 +303,8 @@ fn app_only_lists() -> &'static Vec<List> {
 /// (`lang`) or the line has its letters
 pub fn app_only_hits(text: &str, lang: &str, kinds: &[Kind]) -> bool {
     lang::APP_ONLY.iter().enumerate().any(|(i, (code, _))| {
-        (lang::code(lang) == Some(*code) || (*code == "th" && text.chars().any(lang::thai))) && app_only_lists().get(i).is_some_and(|l| list_hits_in(l, text, kinds))
+        (lang::code(lang) == Some(*code) || (*code == "th" && text.chars().any(lang::thai)))
+            && app_only_lists().get(i).is_some_and(|l| list_hits_in(l, text, kinds))
     })
 }
 

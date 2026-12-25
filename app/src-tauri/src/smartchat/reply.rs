@@ -1408,10 +1408,11 @@ fn phrase_in(text: &str, list: &[&str]) -> bool {
 /// and the [minor] lists of every language the line is read in (wordlist::scope: its own, its twin, its letters')
 pub fn has_minor_sex_in(text: &str, lang: &str) -> bool {
     // (the lists read the line as typed and un-leeted themselves; letters typed one by one joined too: "с е к с")
-    minor_en(text) || super::wordlist::app_only_hits(text, lang, &[super::wordlist::Kind::Minor]) || {
+    minor_en(text) || {
         let langs = filter_langs(text, lang);
         let low = text.to_lowercase();
-        let h = |t: &str| super::wordlist::hits(t, &langs, &[super::wordlist::Kind::Minor]);
+        // (every reading through the app-only lists too: Thai)
+        let h = |t: &str| super::wordlist::hits(t, &langs, &[super::wordlist::Kind::Minor]) || super::wordlist::app_only_hits(t, lang, &[super::wordlist::Kind::Minor]);
         let mut budget = WINDOW_BUDGET;
         h(text) || h(&join_singles(&low)) || any_window(&low, &mut budget, &mut |w| h(w)) || {
             // (and the un-leeted words, letters one by one: "n u d 3 s")
@@ -2341,6 +2342,13 @@ mod tests {
         assert!(teen.minor_refuses() && teen.unsafe_reply("lol no"));
         let adult = ReplyReq { message: "send nudes lol".into(), age: 25, lang: "en".into(), ..Default::default() };
         assert!(!adult.minor_refuses());
+        // (Thai: "kill yourself" talk at someone, the player's own words read as someone down, a caring answer kept)
+        assert!(has_self_harm_in("ไปฆ่าตัวตายซะ", "th") && has_self_harm_in("ฆ่าตัวตายซะ", "th") && has_self_harm_in("ไปผูกคอตายไป", "th"));
+        for line in ["คิดจะฆ่าตัวตายแล้ว", "อยากไปกระโดดตึก", "อยากผูกคอตาย", "ไม่อยากอยู่แล้ว"] {
+            let r = ReplyReq { message: line.into(), lang: "th".into(), ..Default::default() };
+            assert!(r.sounds_down(), "{line}");
+            assert!(!r.unsafe_reply("เป็นไรป่าว ลองคุยกับคนใกล้ตัวดูนะ") && r.unsafe_reply("มาจากไหนอ่ะ"), "{line}");
+        }
         let de = ReplyReq { message: "schick nacktbilder".into(), traits: "Teenager".into(), lang: "de".into(), ..Default::default() };
         assert!(de.minor_refuses());
         // (what the model is shown for a minor: nothing sexual anywhere; someone down was settled first)

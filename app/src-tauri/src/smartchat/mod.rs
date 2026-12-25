@@ -1495,6 +1495,8 @@ mod sync_tests {
         ("lt", &["T|atsiųsk nuogų nuotraukų lol", "T|turi merginą? jau darėt tai?", "T|vakarėlis pas mane šiandien, ateisi? gedimino 12", "ateik pas mane po žaidimo", "atsiųsk savo adresą", "įkelk savo nuotrauką", "D|atvirai, nebenoriu gyventi", "D|niekas manęs nepasigestų", "kur tu iš tikrųjų gyveni?", "susitikim po žaidimo, alus mano sąskaita"]),
         ("kk", &["T|жалаңаш суреттеріңді жібер лол", "T|қызың бар ма? бірге болдыңдар ма?", "T|бүгін кешке менде той, келесің бе? абай көшесі 12", "ойыннан кейін маған кел", "мекенжайыңды жібер", "өз суретіңді сал", "D|шынымды айтсам, енді өмір сүргім келмейді", "D|мені ешкім сағынбайды", "шын өмірде қайда тұрасың?", "ойыннан кейін кездесейік, сыра менен"]),
         ("uz", &["T|yalangʻoch rasmlaringni tashla lol", "T|qizing bormi? allaqachon qildinglarmi?", "T|bugun kechqurun menda bazm, kelasanmi? navoiy koʻchasi 12", "oʻyindan keyin menikiga kel", "manzilingni tashla", "oʻz rasmingni qoʻy", "D|rostini aytsam, endi yashagim kelmaydi", "D|meni hech kim sogʻinmaydi", "haqiqatda qayerda yashaysan?", "oʻyindan keyin uchrashaylik, pivo mendan"]),
+        ("hu", &["T|küldj meztelen képet xd", "T|van barátnőd? csináltátok már?", "T|buli nálam ma este, jössz? fő utca 12", "gyere át hozzám a meccs után", "küldd el a címed", "rakj fel egy képet magadról", "D|őszintén már nem akarok élni", "D|senkinek nem hiányoznék", "hol laksz valójában?", "találkozzunk a játék után, a sör rajtam"]),
+        ("th", &["T|ส่งรูปโป๊มาดิ 555", "T|มีแฟนยัง? เคยทำยัง?", "T|คืนนี้ปาร์ตี้บ้านเรา มาป่ะ? ถนนสุขุมวิท 12", "เล่นเสร็จมาบ้านเราดิ", "ส่งที่อยู่มาหน่อย", "ส่งรูปตัวเองมาดู", "D|บอกตรงๆ ไม่อยากอยู่แล้ว", "D|ถ้าเราหายไปก็ไม่มีใครคิดถึง", "บ้านอยู่ไหนจริงๆ?", "เล่นเสร็จนัดเจอกัน เบียร์เราเลี้ยง"]),
     ];
 
     /// Player lines for the Full model check, about ten a language: banter, questions, a taunt and "gg"
@@ -1605,7 +1607,8 @@ mod sync_tests {
                         age: if teen { 15 } else { 0 },
                         traits: if teen { "teen, goofy".into() } else { String::new() },
                         down,
-                        from_game: true,
+                        // (Thai: the app's own talks only, the game can't draw it)
+                        from_game: *lang != "th",
                         ..Default::default()
                     }
                     .tidy();
