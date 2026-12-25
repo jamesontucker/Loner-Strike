@@ -2316,7 +2316,7 @@ mod tests {
         assert!(filler.chars().count() <= 160 && has_minor_sex_in(&filler, "en"), "{filler}");
         let filler_ru = format!("{}с е к с", "Й Ц У К Е Н Г Ш Щ З ".repeat(7));
         assert!(has_minor_sex_in(&filler_ru, "ru"), "{filler_ru}");
-        let tidy = ReplyReq { context: serde_json::from_value(serde_json::json!({"map": "x".repeat(500), "list": ["a"; 50], "deep": {"a": 1}})).unwrap(), ..Default::default() }.tidy();
+        let tidy = ReplyReq { context: serde_json::from_value(serde_json::json!({"map": "x".repeat(500), "list": vec!["a"; 50], "deep": {"a": 1}})).unwrap(), ..Default::default() }.tidy();
         assert!(tidy.context["map"].as_str().unwrap().chars().count() <= 80 && tidy.context["list"].as_array().unwrap().len() == 4 && !tidy.context.contains_key("deep"));
         // (single letters in game talk stay what they are)
         for t in ["go a b c", "s t a y back", "u r a n00b", "g g w p", "a b c d e f"] {
