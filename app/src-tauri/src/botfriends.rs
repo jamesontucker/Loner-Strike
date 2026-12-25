@@ -427,7 +427,11 @@ pub fn card_from_people(name: &str, arch: &str, traits: &str) -> PlayerFile {
     // hobbies, role and skill are rolled from the name again)
     const ORDER: [&str; 8] = ["style", "temper", "humor", "warmth", "talk", "ego", "age", "skill"];
     let region = kept.iter().find_map(|t| t.strip_prefix("region=")).unwrap_or("").to_string();
-    kept.retain(|t| t.split_once('=').is_some_and(|(k, _)| ORDER.contains(&k)));
+    kept.retain(|t| t.split_once('=').is_some_and(|(k, _)| ORDER.contains(&k) && k != "age"));
+    // (v8: one age= token, the youngest band any of its age= words names, any case: rosters::reconcile_age)
+    let (age, one) = crate::career::rosters::reconcile_age(0, traits);
+    let age = if one.split_whitespace().any(|t| t.starts_with("age=")) { age } else { 20 };
+    kept.extend(one.split_whitespace().filter(|t| t.starts_with("age=")).map(String::from));
     kept.sort_by_key(|t| ORDER.iter().position(|k| t.starts_with(&format!("{k}="))).unwrap_or(9));
     kept.dedup_by(|a, b| a.split('=').next() == b.split('=').next());
     let pos = match style.as_str() {
@@ -443,8 +447,8 @@ pub fn card_from_people(name: &str, arch: &str, traits: &str) -> PlayerFile {
         version: 1,
         name: name.into(),
         country: region,
-        // (v8: the age its age= trait says, so the AI's safety backups see a kid or a teen as one: people::age_of_trait)
-        age: crate::career::rosters::age_of_trait(&kept.join(" ")).unwrap_or(20),
+        // (v8: the age its age= trait says, so the AI's safety backups see a kid or a teen as one; 20 without one)
+        age,
         pos: pos.into(),
         gun: if pos == "awp" { "awp".into() } else { "ak47".into() },
         traits: kept.join(" "),
@@ -1149,6 +1153,9 @@ mod tests {
         assert_eq!(card_from_people("Pip", "-", "age=kid").age, 14);
         assert_eq!(card_from_people("Pip", "-", "age=old").age, 38);
         assert_eq!(card_from_people("Pip", "-", "talk=chatty").age, 20);
+        let c = card_from_people("Pip", "-", "age=adult talk=chatty AGE=Kid");
+        assert_eq!(c.age, 14);
+        assert!(c.traits.contains("age=kid") && !c.traits.contains("adult"), "{}", c.traits);
         assert_eq!((c.stats.aim, c.stats.reflexes, c.stats.nerve, c.stats.aggression, c.stats.teamwork), (60, 55, 75, 40, 70));
         let awp = card_from_people("Guy", "", &g.players[1].traits);
         assert_eq!((awp.pos.as_str(), awp.gun.as_str()), ("awp", "awp"));
