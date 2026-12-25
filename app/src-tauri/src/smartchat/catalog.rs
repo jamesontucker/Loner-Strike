@@ -141,8 +141,8 @@ pub const MODELS: &[Model] = &[
         tier: Tier::Full,
         fmt: 10,
         order_p: 0.8,
-        // (lv and tr were trained too but failed the gate - 3 good of ~40 judged replies each - and keep their written lines)
-        langs: &["en", "zh-CN", "de", "es", "pt-BR", "uk", "pl", "ru", "fr", "it", "ja", "ko", "pt-PT", "zh-TW"],
+        // (all 16 goal languages, the owner's call 2026-12-24; the weaker ones answer seldom: strict bars in reply.rs sure())
+        langs: &["en", "zh-CN", "de", "es", "pt-BR", "uk", "pl", "ru", "fr", "it", "ja", "ko", "lv", "tr", "pt-PT", "zh-TW"],
         local_env: Some("LONER_STRIKE_AI_FULL_DIR"),
     },
 ];
