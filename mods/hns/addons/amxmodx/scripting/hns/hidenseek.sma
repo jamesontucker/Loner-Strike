@@ -52,6 +52,7 @@ native botnav_flood(slot, const Float:origin[3], ladders = 0, Float:farther = 0.
 native botnav_flood_multi(slot, const Float:points[], count, ladders = 0);
 native botnav_ladder_near(const Float:pos[3], Float:radius);
 native botnav_smoke_between(const Float:a[3], const Float:b[3]);
+native botnav_set_bhop(id, Float:maxspeed);
 native Float:botnav_flood_dist(slot, area);
 native botnav_route(const Float:from[3], const Float:to[3], Float:out[], maxpts, ladders = 0);
 native botnav_set_speed(id, Float:speed);
@@ -82,6 +83,7 @@ new hns_bot_hide;
 // out of their sight, with more than one way out - and they go again as soon as a seeker comes for them
 new hns_style;
 new hns_bot_seek_fight;
+new hns_bot_bhop;
 new bool:g_bChase;
 new Float:g_fHcFloodAt, bool:g_bHcFlood;
 new Float:g_fHcCheckAt[33], Float:g_fHcHopAt[33], g_HcRuns[33];
@@ -89,6 +91,13 @@ new Float:g_fHcCheckAt[33], Float:g_fHcHopAt[33], g_HcRuns[33];
 // where there are ways round; worked out a few areas at a time once a map, slot 4)
 #define HC_AREAS 6144
 new g_HcOpen[HC_AREAS], g_HcOpenDone, g_HcOpenOf;
+// (and how much of the map a T can get to from it on foot - no ladders, drops allowed: a roof reached by ladder only is
+// an island, the seekers come up the ladder and that's the end of it; hns_tyo's Ts ran round their spawn roof and 60 of
+// 70 died there. Slot 5, after the openness)
+new g_HcEscape[HC_AREAS], g_HcEscapeDone;
+// (the share of the map's areas that are islands, once known: -1 not yet. hns_bot_climb_chase -1 in Chase: seekers go up
+// ladders by it - every seeker on a map of roofs joined by ladders took hns_tyo's Ts off their roofs in 25 s)
+new Float:g_fHcIslands = -1.0;
 new Float:g_fHcLast[33][3];
 new bool:g_bHbBotNav;
 new bool:g_bHbFloods;
@@ -664,6 +673,8 @@ public plugin_init()
 	// (how near a hider in its sight a bot seeker is handed to its brain for the knife chase, units: nearer, the route
 	// does the chasing round corners and ladders and a hider who breaks its sight can get away)
 	hns_bot_seek_fight = register_cvar("hns_bot_seek_fight", "800", 0, 0.0);
+	// (Chase: bot Ts on the run hop down straight stretches the way players bhop, up to this speed; 0 off)
+	hns_bot_bhop = register_cvar("hns_bot_bhop", "0", 0, 0.0);
 	// CZ bot patch: bot seekers search the hiding spots and follow footsteps (gm_botnav)
 	hns_bot_seek = register_cvar("hns_bot_seek", "1", 0, 0.0);
 	// (the chance a seeker is one that goes up ladders this round - after a hider, or to search up there: 0-100.
@@ -6049,6 +6060,10 @@ hnsseek_route(plr, bool:bChase = false)
 	{
 		g_iHsClimbRound[plr] = g_PlRoundNo;
 		new chance = get_pcvar_num(hns_bot_climb_chase), planChance = get_pcvar_num(hns_bot_plan_climb_chase);
+		if( chance < 0 )
+		{
+			chance = g_bChase ? hnschase_climb() : 25;
+		}
 		if( hnsplan_fetch(plr) > 0 )
 		{
 			// (hns_bot_plan_climb_chase -1: the plan's own climb= if it has one, else the draw everyone has)
@@ -6498,12 +6513,50 @@ hnschase_openness()
 		g_HcOpenDone = 0;
 	}
 	new Float:fPos[3];
+	if( g_HcOpenDone == 0 )
+	{
+		g_HcEscapeDone = 0;
+	}
 	for( new k = 0; k < 60 && g_HcOpenDone < count; k++, g_HcOpenDone++ )
 	{
 		botnav_area(g_HcOpenDone, fPos);
 		fPos[2] += 20.0;
 		g_HcOpen[g_HcOpenDone] = botnav_flood(4, fPos, 1, 500.0);
 	}
+	if( g_HcEscapeDone == 0 )
+	{
+		g_fHcIslands = -1.0;
+	}
+	for( new k = 0; k < 20 && g_HcOpenDone >= count && g_HcEscapeDone < count; k++, g_HcEscapeDone++ )
+	{
+		botnav_area(g_HcEscapeDone, fPos);
+		fPos[2] += 20.0;
+		g_HcEscape[g_HcEscapeDone] = botnav_flood(5, fPos, 0);
+	}
+	if( g_fHcIslands < 0.0 && count > 0 && g_HcEscapeDone >= count )
+	{
+		new isl;
+		for( new a = 0; a < count; a++ )
+		{
+			if( g_HcEscape[a] < count / 8 )
+			{
+				isl++;
+			}
+		}
+		g_fHcIslands = float(isl) / float(count);
+		log_message("HNS_CHASE map: %d areas, %.0f%% on islands (ladder only), seekers climb %d%%", count, 100.0 * g_fHcIslands, hnschase_climb());
+	}
+}
+
+// Chase, hns_bot_climb_chase -1: the share of seekers that go up ladders, by the map - all of them where the ground joins
+// everything, fewer the more of it is roofs and ledges reached by ladder only (100 - 1.5 x the island share, 30 at least)
+hnschase_climb()
+{
+	if( g_fHcIslands < 0.0 )
+	{
+		return 100;
+	}
+	return clamp(floatround(100.0 - 150.0 * g_fHcIslands), 30, 100);
 }
 
 // How far the nearest seeker has to walk to an area (-1: no seeker gets there). In hide time: from their spawn
@@ -6640,6 +6693,12 @@ bool:hnschase_go(plr, Float:fNow, bool:bRun, seeker)
 		{
 			fScore += floatmin(float(g_HcOpen[a]), 60.0) * 25.0;
 		}
+		// (off islands: somewhere with the run of the map on foot)
+		if( a < HC_AREAS && a < g_HcEscapeDone )
+		{
+			new esc = g_HcEscape[a];
+			fScore += (esc < count / 8) ? -900.0 : floatmin(float(esc), 300.0) * 3.0;
+		}
 		// (not straight back to where it ran to last: two spots and the seeker in between)
 		if( get_distance_f(fPos, g_fHcLast[plr]) < 250.0 )
 		{
@@ -6742,6 +6801,7 @@ bool:hnschase_go(plr, Float:fNow, bool:bRun, seeker)
 		g_HcRuns[plr]++;
 	}
 	g_fHcLast[plr] = g_fHbSpot[plr];
+	botnav_set_bhop(plr, bRun ? get_pcvar_float(hns_bot_bhop) : 0.0);
 	g_fHbSpot[plr] = fPick[best];
 	g_fHbFledAt[plr] = fNow;
 	g_bHbSneaking[plr] = false;

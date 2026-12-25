@@ -181,6 +181,14 @@ new Float:g_SpeedCap[33]                      // botnav_set_speed (0: full speed
 // a route made ~165 units a second where a player runs 250, and was run down by brain-driven seekers in Hide and Seek:
 // Chase. Its keys now push along the route too, at the speed asked)
 new Float:g_WishX[33], Float:g_WishY[33], Float:g_WishAt[33]
+// (botnav_set_bhop: a run from someone done the way HNS players run - hopping down a straight stretch, each hop a little
+// faster up to this speed; 0 off. Hide and Seek: Chase's Ts - people outrun knives that way, bots that only ran at 250
+// were run down by brain-driven seekers at 250 on most maps)
+new Float:g_Bhop[33], bool:g_Hopping[33]
+// (one at a time on a ladder: a bot about to get on one with somebody else on it waits at its foot or top, up to
+// LADDER_WAIT s - two going opposite ways hung there together, five seekers on hns_2k12's south-east ladder)
+#define LADDER_WAIT 5.0
+new Float:g_LadWaitAt[33]
 // (any bot stuck on a ladder - its brain's climb or a fight on one, a route's or not: 80-150 s each, five seekers at once
 // on one hns_floppytown ladder (hns201 sims). Hanging there LADDER_HANG s with under 24 units of height change: taken
 // down it and off, facing out; still there, up it and off the top)
@@ -280,6 +288,7 @@ public plugin_natives()
 	register_native("botnav_flood_multi", "n_flood_multi")
 	register_native("botnav_ladder_near", "n_ladder_near")
 	register_native("botnav_smoke_between", "n_smoke_between")
+	register_native("botnav_set_bhop", "n_set_bhop")
 	register_native("botnav_farthest", "n_farthest")
 	register_native("botnav_route", "n_route")
 	register_native("botnav_set_speed", "n_set_speed")
@@ -310,6 +319,8 @@ reset_bot(id)
 	g_Released[id] = false
 	g_NoRelUntil[id] = 0.0
 	g_RelStalls[id] = 0
+	g_Bhop[id] = 0.0
+	g_Hopping[id] = false
 	g_FightRadius[id] = 0.0
 	g_HoldDuck[id] = false
 	g_SpeedCap[id] = 0.0
@@ -1748,6 +1759,23 @@ public fw_postthink(id)
 			log_amx("Bot navigation: %d off ladder %d at feet %.0f, the far floor %.0f, %.0f off its middle", id, lad, feet, floorB,
 				floatsqroot((g_LadX[lad] - o[0]) * (g_LadX[lad] - o[0]) + (g_LadY[lad] - o[1]) * (g_LadY[lad] - o[1])))
 		g_WasFly[id] = fly
+		if (!fly && ladder_busy(id, lad))
+		{
+			new Float:tnow = get_gametime()
+			if (g_LadWaitAt[id] <= 0.0)
+				g_LadWaitAt[id] = tnow
+			if (tnow - g_LadWaitAt[id] < LADDER_WAIT && dist2d(o, g_Wp[id]) < 140.0)
+			{
+				vel[0] = vel[1] = 0.0
+				set_pev(id, pev_velocity, vel)
+				g_ProgressAt[id] = tnow
+				g_LadNearAt[id] = tnow
+				g_WishAt[id] = 0.0
+				return FMRES_IGNORED
+			}
+		}
+		else
+			g_LadWaitAt[id] = 0.0
 		// (standing on the floor at its other end - in that area, or level with it by the ladder (a top whose area
 		// is some way off): on along the route. Not while still in the air: a bot off the top of a ladder moved on
 		// to its next crossing in mid-air, drifted back off the edge and fell the whole way)
@@ -1911,10 +1939,27 @@ public fw_postthink(id)
 		else if (wl > 1.0 && !ledge_ahead(id, org, 0.0, diry * want))
 			wy = diry * want * 0.6
 	}
+	// (hopping: on a run, a straight stretch ahead - the waypoint 220+ away and the line to it, and to just past it, clear
+	// of edges - and not on a jump or crouch of the route's own)
+	new Float:hopv = floatsqroot(vel[0] * vel[0] + vel[1] * vel[1])
+	new bool:hop = g_Bhop[id] > 250.0 && (g_Flags[id] & BN_HURRY) && !guarded && len > 220.0 && !g_WpJump[id] && !g_WpDuck[id] && g_WpLad[id] < 0
+		&& now >= g_BackUntil[id] && now >= g_StrafeUntil[id]
 	if (pev(id, pev_flags) & FL_ONGROUND)
 	{
 		vel[0] = wx
 		vel[1] = wy
+		if (hop && hopv > 200.0 && !ledge_ahead(id, org, wx, wy))
+		{
+			// (keeping the speed it landed with, and off again)
+			new Float:keep = floatmin(floatmax(hopv, want), g_Bhop[id])
+			vel[0] = dirx * keep
+			vel[1] = diry * keep
+			vel[2] = 260.0
+			g_Hopping[id] = true
+			set_pev(id, pev_fuser2, 0.0)            // (no landing slowdown: a hop chained like a player's)
+		}
+		else
+			g_Hopping[id] = false
 		new bool:runup = g_RunJump[id] && now >= g_BackUntil[id] && len < 56.0
 		if (!guarded && now >= g_NextJump[id] && now >= g_BackUntil[id] && (runup || g_ForceJump[id] || (g_WpJump[id] && len < 64.0)))
 		{
@@ -1925,6 +1970,13 @@ public fw_postthink(id)
 			g_JumpUntil[id] = now + 1.0
 			g_NextJump[id] = now + 0.7
 		}
+	}
+	else if (g_Hopping[id] && hop)
+	{
+		// (in the air on a hop: a little faster each time, the way a strafe gains it, toward the waypoint)
+		new Float:faster = floatmin(hopv + 0.8, g_Bhop[id])   // (~50 a hop, at 100 frames a second)
+		vel[0] = dirx * faster
+		vel[1] = diry * faster
 	}
 	else if (now < g_JumpUntil[id])
 	{
@@ -2356,6 +2408,23 @@ public task_tick()
 	}
 }
 
+// Somebody else on this ladder now
+bool:ladder_busy(id, lad)
+{
+	new Float:o[3]
+	for (new i = 1; i <= g_MaxPlayers; i++)
+	{
+		if (i == id || !is_user_alive(i) || pev(i, pev_movetype) != MOVETYPE_FLY)
+			continue
+		pev(i, pev_origin, o)
+		// (the same ladder, whichever of its links: one ladder joins several pairs of areas)
+		new Float:dx = o[0] - g_LadX[lad], Float:dy = o[1] - g_LadY[lad]
+		if (dx * dx + dy * dy < 48.0 * 48.0 && o[2] > g_LadBot[lad] - 40.0 && o[2] < g_LadTop[lad] + 80.0)
+			return true
+	}
+	return false
+}
+
 // Smoke clouds: a smoke grenade that's come to rest puffs for ~20 s where it lies
 smokes(Float:now)
 {
@@ -2419,6 +2488,15 @@ bool:smoke_between(const Float:a[3], const Float:b[3])
 			return true
 	}
 	return false
+}
+
+// botnav_set_bhop(id, Float:maxspeed): hops down straight stretches of a run (BN_HURRY) up to that speed; 0 off
+public n_set_bhop(plugin, params)
+{
+	new id = get_param(1)
+	if (1 <= id <= 32)
+		g_Bhop[id] = get_param_f(2)
+	return 1
 }
 
 public bool:n_smoke_between(plugin, params)
