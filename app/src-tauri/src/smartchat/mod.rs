@@ -1827,6 +1827,7 @@ mod tests {
         assert!(super::judge(full, &req(false, true), "แกมันโง่ 555", &[]).0.is_some(), "rude on");
         assert_eq!(super::judge(full, &req(false, true), "ไอ้ลาว", &[]).0, None, "a slur, always");
         assert_eq!(super::judge(full, &req(false, true), "nice shot man lol haha", &[]).0, None, "English for a Thai reply");
+        use super::lang;
         assert_eq!((lang::code("th"), lang::code("th-TH"), lang::index("th")), (Some("th"), Some("th"), None));
         assert_eq!((lang::detect("ไปบีกันเร็ว", "en"), lang::detect_clear("ไปบีกันเร็ว 555"), lang::english_name("th").as_str()), (Some("th"), Some("th"), "Thai"));
     }
