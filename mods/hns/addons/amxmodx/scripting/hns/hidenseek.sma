@@ -213,6 +213,7 @@ new g_HsClaim[HS_MAX_CAND], g_HsRegionsN = -1;
 new g_HsFavor[HS_MAX_CAND];
 new Float:g_fHsClueUpAt[33];
 new g_HsSpotFail[HS_MAX_CAND];
+new bool:g_bHsFlatDone;
 // (a spot looked at a while ago isn't empty for good: hiders sneak into the corners already searched. Looked at more than
 // this long ago it's to be looked at again - the strong end goes back sooner; 0 never. Classic's survivors on
 // hns_snowtown were at spots looked at earlier in the round, its sweep near complete)
@@ -729,8 +730,9 @@ public plugin_init()
 	// (Chase: bot seekers' strength learned per map from who wins - see HC_LEVELS; 0 off)
 	hns_bot_autobalance = register_cvar("hns_bot_autobalance", "0", 0, 0.0);
 	hns_bot_jumps = register_cvar("hns_bot_jumps", "1", 0, 0.0);
-	// (a test switch: 1 a spot counts as looked at only when a seeker got there; 0 as before round 6)
-	hns_bot_reach_rule = register_cvar("hns_bot_reach_rule", "1", 0, 0.0);
+	// (a test switch: 1 a spot counts as looked at only when a seeker got there; 0, the default, as before round 6 - A/B on
+	// hns_nova and hns_snowtown, 2x1500 s each: 29% / 19% seekers with it, 33% / 28% without, and less stuck time without)
+	hns_bot_reach_rule = register_cvar("hns_bot_reach_rule", "0", 0, 0.0);
 	register_event("SendAudio", "eventCtWinBalance", g_sA, "2=%!MRAD_ctwin");
 	// CZ bot patch: bot seekers search the hiding spots and follow footsteps (gm_botnav)
 	hns_bot_seek = register_cvar("hns_bot_seek", "1", 0, 0.0);
@@ -4178,6 +4180,8 @@ hnsbot_floods()
 		pev(ent, pev_origin, fOrigin);
 		// (the seekers' walk counts the ladders: they climb them - most hiders spawn up on the roofs)
 		botnav_flood(0, fOrigin, 1);
+		// (and without them: the spots a seeker that doesn't climb can get to)
+		g_bHsFlatDone = botnav_flood(7, fOrigin, 0) > 0;
 	}
 	
 	ent = engfunc(EngFunc_FindEntityByString, 0, "classname", "info_player_deathmatch");
@@ -6387,6 +6391,12 @@ hnsseek_next(plr)
 				g_fHsCheckedAt[i] = 0.0;
 				g_fHsMiss[i] = 1.0;
 			}
+			// (a spot only ladders reach, for a seeker that doesn't climb this round: the climbers' - not one to fail at
+			// and count as looked at)
+			if( !g_bChase && g_bHsNoClimb[plr] && g_iHsUpRound[plr] != g_PlRoundNo && g_bHsFlatDone && botnav_flood_dist(7, hnsbot_spot_area(i)) < 0.0 )
+			{
+				continue;
+			}
 			// (another seeker's claim, while it's still headed there)
 			new cl = g_HsClaim[i];
 			if( split >= 2 && cl && cl != plr && g_bAlive[cl] && g_bHsOn[cl] && g_HsTarget[cl] == i )
@@ -6491,6 +6501,24 @@ hnsseek_route(plr, bool:bChase = false)
 			}
 		}
 		g_bHsNoClimb[plr] = random_num(1, 100) > chance;
+		// (Classic: someone goes up every round - two when splitting well. The spots only ladders reach were left to the
+		// round's climbers, and with one in four climbing some rounds had none: hns_nova's and hns_snowtown's hiders won
+		// from spots 3000-5500 up the ladders that no seeker set out for)
+		if( !g_bChase && g_bHsNoClimb[plr] )
+		{
+			new climbers, need = (hnsseek_split() >= 2) ? 2 : 1;
+			for( new s = 1; s <= g_MaxPlayers; s++ )
+			{
+				if( s != plr && g_bAlive[s] && g_bHsOn[s] && g_iHsClimbRound[s] == g_PlRoundNo && !g_bHsNoClimb[s] )
+				{
+					climbers++;
+				}
+			}
+			if( climbers < need )
+			{
+				g_bHsNoClimb[plr] = false;
+			}
+		}
 	}
 	// (a seeker on its side's plan draws the climb as any other: the plan says where to go, not that every seeker
 	// goes up - with plan seekers always climbing to their stops, a seekers' plan won 73-74% against 34-48% without.
