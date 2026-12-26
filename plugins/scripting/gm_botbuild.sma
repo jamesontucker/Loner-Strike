@@ -371,12 +371,11 @@ new g_FQueue[PTS]
 // map's mesh knows - people build them). From: the takeoff's point, to: the landing's; dir: from the landing outward
 #define FJUMPS     64
 #define GAP_CELLS  16                                  // (192 units: a zombie's running jump, with a little more)
-#define GAP_SPEED  240.0                               // (the run-up's speed it's checked at: a slow class's)
 new g_FJN[FIELDS], g_FJFrom[FIELDS][FJUMPS], g_FJTo[FIELDS][FJUMPS], g_FJLen[FIELDS][FJUMPS], g_FJDir[FIELDS][FJUMPS]
-new g_FJNextIn[FIELDS][FJUMPS], g_FJBad[FIELDS][FJUMPS]
+new g_FJNextIn[FIELDS][FJUMPS], g_FJBad[FIELDS][FJUMPS], Float:g_FJSpd[FIELDS][FJUMPS]
 new g_FJOf[FIELDS][PTS], g_FJIn[FIELDS][PTS]           // (a point's jump off it, the first jump landing on it: -1 none)
 new g_NextJ = -1                                       // (field_next: the step it picked is that jump, -1 a walk)
-new g_CGap[33] = { -1, ... }, Float:g_CGapFrom[33][3], Float:g_CGapTo[33][3], Float:g_CGapAt[33], bool:g_CGapBack[33], g_CGapF[33]
+new g_CGap[33] = { -1, ... }, Float:g_CGapFrom[33][3], Float:g_CGapTo[33][3], Float:g_CGapAt[33], bool:g_CGapBack[33], g_CGapF[33], Float:g_CGapSpd[33]
 // each zombie on its way in
 new Float:g_CYield[33], Float:g_CYieldTo[33][3], Float:g_CBehindAt[33]
 new Float:g_HopAt[33][3], Float:g_HopSince[33], Float:g_HopLo[33], Float:g_HopHi[33], Float:g_NoHop[33]
@@ -8641,7 +8640,15 @@ gap_look(f, n, d)
 		new Float:zc = c[2] + (lo[2] - c[2]) * fr - 18.0
 		new Float:to[3]
 		to[0] = g_FX[f][n]; to[1] = g_FY[f][n]; to[2] = zn
-		if (!gap_runup(c, d, zc) || !gap_fly(c, zc, to))
+		// (the run at it as fast as a jump that comes down on the far side and no further: a short gap onto a crate's top
+		// is a slower run - at a full run a zombie flew over a 64 column's top)
+		static const Float:SPEEDS[] = { 240.0, 200.0, 160.0 }
+		new Float:spd = 0.0
+		if (gap_runup(c, d, zc))
+			for (new i = 0; i < sizeof SPEEDS && spd <= 0.0; i++)
+				if (gap_fly(c, zc, to, SPEEDS[i]))
+					spd = SPEEDS[i]
+		if (spd <= 0.0)
 			return
 		new m = field_get(f, ix, iy, zc, 20.0)
 		if (m < 0)
@@ -8654,6 +8661,7 @@ gap_look(f, n, d)
 		g_FJLen[f][e] = k
 		g_FJDir[f][e] = d
 		g_FJBad[f][e] = 0
+		g_FJSpd[f][e] = spd
 		g_FJOf[f][m] = e
 		g_FJNextIn[f][e] = g_FJIn[f][n]
 		g_FJIn[f][n] = e
@@ -8686,12 +8694,12 @@ bool:gap_runup(const Float:c[3], d, Float:zc)
 
 // A running jump from c (floor zc) toward to, ducked a tenth of a second in, over the blocks as they stand: true when it
 // comes down on to's level, by it or past it on the way (gm_botnav's jump finder's flight)
-bool:gap_fly(const Float:c[3], Float:zc, const Float:to[3])
+bool:gap_fly(const Float:c[3], Float:zc, const Float:to[3], Float:speed)
 {
 	new Float:o[3], Float:v[3], Float:e[3], Float:nrm[3], Float:frac, Float:t
 	new Float:dx = to[0] - c[0], Float:dy = to[1] - c[1], Float:l = floatmax(1.0, floatsqroot(dx * dx + dy * dy))
 	o[0] = c[0]; o[1] = c[1]; o[2] = zc + 37.0
-	v[0] = dx / l * GAP_SPEED; v[1] = dy / l * GAP_SPEED; v[2] = 268.3
+	v[0] = dx / l * speed; v[1] = dy / l * speed; v[2] = 268.3
 	new hull = HULL_HUMAN
 	while (t < 1.6)
 	{
@@ -8712,7 +8720,7 @@ bool:gap_fly(const Float:c[3], Float:zc, const Float:to[3])
 				new Float:feet = o[2] - (hull == HULL_HEAD ? 18.0 : 36.0)
 				// (on its level, and across: no nearer the takeoff than the landing's point less a step)
 				new Float:along = ((o[0] - c[0]) * dx + (o[1] - c[1]) * dy) / l
-				return floatabs(feet - to[2]) < 24.0 && along > l - 14.0 && along < l + 72.0
+				return floatabs(feet - to[2]) < 24.0 && along > l - 14.0 && along < l + 40.0
 			}
 			new Float:back = v[0] * nrm[0] + v[1] * nrm[1] + v[2] * nrm[2]
 			v[0] -= nrm[0] * back; v[1] -= nrm[1] * back; v[2] -= nrm[2] * back
@@ -8922,7 +8930,9 @@ crawl_tick(id, Float:now)
 	if (g_CGap[id] >= 0 && g_CGapF[id] == f)
 	{
 		new e = g_CGap[id]
-		if (n == g_FJTo[f][e] || (dist2d(me, g_CGapTo[id]) < 40.0 && floatabs(z - g_CGapTo[id][2]) < 24.0))
+		// (down on the far side's level by the landing - or anywhere nearer the humans than the takeoff: over it)
+		if (n == g_FJTo[f][e] || ((pev(id, pev_flags) & FL_ONGROUND) && floatabs(z - g_CGapTo[id][2]) < 24.0 && dist2d(me, g_CGapTo[id]) < 96.0)
+			|| (g_FDist[f][n] >= 0 && g_FDist[f][n] < g_FDist[f][g_FJFrom[f][e]] - g_FJLen[f][e] / 2))
 		{
 			dbg("%d: made the jump across at %.0f %.0f %.0f", id, g_CGapTo[id][0], g_CGapTo[id][1], g_CGapTo[id][2])
 			g_CGap[id] = -1
@@ -9094,6 +9104,7 @@ crawl_tick(id, Float:now)
 				g_CGapF[id] = f
 				g_CGapAt[id] = now
 				g_CGapBack[id] = false
+				g_CGapSpd[id] = g_FJSpd[f][e]
 				g_CGapFrom[id][0] = g_FX[f][fr0]; g_CGapFrom[id][1] = g_FY[f][fr0]; g_CGapFrom[id][2] = g_FZ[f][fr0]
 				g_CGapTo[id][0] = g_FX[f][to0]; g_CGapTo[id][1] = g_FY[f][to0]; g_CGapTo[id][2] = g_FZ[f][to0]
 				vec_copy(g_CGapTo[id], g_CTo[id])
@@ -9247,7 +9258,7 @@ gap_cmd(id, uc, buttons)
 		}
 		else if (along > -26.0)
 		{
-			if (vs > 170.0)
+			if (vs > g_CGapSpd[id] - 50.0)
 				buttons |= IN_JUMP
 			else
 				g_CGapBack[id] = true
@@ -9255,12 +9266,14 @@ gap_cmd(id, uc, buttons)
 	}
 	else
 		buttons |= IN_DUCK
+	// (the run-up at the jump's own speed: a short one onto a crate's top is a slower run)
+	new Float:fwd = g_CGapBack[id] ? 400.0 : floatmax(g_CGapSpd[id], 150.0)
 	get_uc(uc, UC_ViewAngles, va)
 	va[1] = floatatan2(ty - me[1], tx - me[0], degrees)
 	if (va[0] > 60.0 || va[0] < -60.0)
 		va[0] = 0.0
 	set_uc(uc, UC_ViewAngles, va)
-	set_uc(uc, UC_ForwardMove, 400.0)
+	set_uc(uc, UC_ForwardMove, fwd)
 	set_uc(uc, UC_SideMove, 0.0)
 	set_uc(uc, UC_UpMove, 0.0)
 	set_uc(uc, UC_Buttons, buttons | IN_FORWARD)
