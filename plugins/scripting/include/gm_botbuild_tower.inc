@@ -21,6 +21,7 @@
                                                        // blocks are 48 high, street's 56)
 #define TW_MAXB     40
 
+new g_TwRetry[33]                                       // a builder's new spots picked, one held where another stood
 new g_TwSlot = -1                                      // the round slot building a tower (-1 none)
 new Float:g_TwTop, Float:g_TwFloor, bool:g_TwBoostOk, Float:g_TwBoost[3]
 // (each builder's spot on top, a player's room apart: piled where the way comes up, the brain moved the one standing
@@ -528,6 +529,7 @@ tw_reset()
 	g_TwCellN = 0
 	arrayset(g_TwCellOf, -1, sizeof g_TwCellOf)
 	arrayset(g_TwWalk, false, sizeof g_TwWalk)
+	arrayset(g_TwRetry, 0, sizeof g_TwRetry)
 	g_TwSlot = -1
 	g_TwHelper = 0
 	g_TwFalls = 0
@@ -707,7 +709,7 @@ tw_hold()
 		}
 		// (before the zombies come, only the ones at their spots are solid: one on its way, up the stair or
 		// across the top, walked into a held one and the brain set the held one aside - off the edge)
-		tw_solid(id, !(bb_build() || bb_prep()) || botnav_status(id) == BN_HOLD)
+		tw_solid(id, !(bb_build() || bb_prep()) || (botnav_status(id) == BN_HOLD && !tw_crowded(id, p)))
 		pev(id, pev_origin, p)
 		// (the log: put somewhere else in a tick, not walked - the brain's "out of a stack", a teleport)
 		if (seen[id] && sb_in(TW_I, last[id]) && get_distance_f(p, last[id]) > 40.0)
@@ -744,10 +746,32 @@ tw_hold()
 		g_TwWalk[id] = false
 		if (botnav_status(id) != BN_HOLD)
 		{
+			// (not held on top of another: two held in one place, the brain set one aside, off the edge - its walk
+			// ran out where another stood. Another spot, twice; then held there, still not solid till the fight)
+			if (tw_crowded(id, p) && g_TwRetry[id] < 2)
+			{
+				g_TwRetry[id]++
+				g_TwCellOf[id] = -1
+				continue
+			}
 			botnav_hold(id, 0)
-			tw_solid(id, true)
+			tw_solid(id, !(bb_build() || bb_prep()) || !tw_crowded(id, p))
 		}
 	}
+}
+
+// Somebody else stands where this one is
+bool:tw_crowded(id, const Float:p[3])
+{
+	new Float:q[3]
+	for (new o = 1; o <= MaxClients; o++)
+		if (o != id && is_user_alive(o))
+		{
+			pev(o, pev_origin, q)
+			if (dist2d(p, q) < 30.0 && floatabs(p[2] - q[2]) < 60.0)
+				return true
+		}
+	return false
 }
 
 // Not solid for the others for a while (set back by the same, and at the round's end)
@@ -788,7 +812,7 @@ tw_cell(id, const Float:p[3])
 		new bool:had
 		for (new o = 1; o <= MaxClients && !had; o++)
 			had = o != id && g_TwCellOf[o] == c && is_user_alive(o)
-		if (had || !tw_floored(c))
+		if (had || !tw_floored(c) || tw_crowded(id, g_TwCell[c]))
 			continue
 		// (a way there past nobody standing: one walked into another the brain set one of them aside, off the edge)
 		new Float:d = dist2d(p, g_TwCell[c])
@@ -892,4 +916,10 @@ public tw_owner_later()
 {
 	if (pev_valid(g_TwOwnedEnt))
 		log_amx("[botbuild] tower: block %d's owner 2 s on: %d (was %d)", g_TwOwnedEnt, pev(g_TwOwnedEnt, pev_iuser1), g_TwOwner)
+}
+
+// Whether the round slot is the tower's
+bool:tw_slot(s)
+{
+	return g_TwSlot >= 0 && s == g_TwSlot
 }

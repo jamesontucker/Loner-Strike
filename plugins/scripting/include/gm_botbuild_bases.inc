@@ -2680,6 +2680,20 @@ sb_replay_off(id)
 // Somebody's on the way in already
 bool:sb_taken(s)
 {
+	// (a tower's stair in the fight: zombies go up it in a line, as people rush one - one at a time, each one alone on
+	// top with all the builders, a tower never fell: aztec, builders 11 of 11 with zombies up it 23 times)
+	if (bb_game() && tw_slot(s))
+	{
+		new n, Float:now = get_gametime()
+		for (new p = 1; p <= MaxClients; p++)
+			if (g_RpBase[p] >= 0 && g_RpSlot[p] == s && get_user_team(p) == USER_ZOMBIE)
+			{
+				if (now - g_RpAt[p] < 0.7)
+					return true
+				n++
+			}
+		return n >= 4
+	}
 	if (bb_game() && get_gametime() < g_RpTurn[s])
 		return true
 	for (new p = 1; p <= MaxClients; p++)
