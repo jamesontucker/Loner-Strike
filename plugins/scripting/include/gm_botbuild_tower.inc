@@ -14,8 +14,9 @@
 	Rules: gm_botbuild_doors "tower" (every base a tower) or its share of "mixed".
 */
 
-#define TW_TOP_LO   96.0                               // (higher than a crouched jump with room to spare)
-#define TW_TOP_HI   136.0                              // (standing on another's head and jumping crouched: 72 + 45 + 18 and a little)
+#define TW_TOP_LO   88.0                               // (higher than a crouched jump with room to spare; street's 90-high blocks make one in one)
+#define TW_TOP_HI   140.0                              // (two of street's 70-high crates; over 135 no boost reaches the top - the stair does)
+#define TW_BOOST_HI 135.0                              // (standing on another's head and jumping crouched: 72 + 45 + 18)
 #define TW_RISE     58.0                               // (a stair's step: a jump, crouched in the air over 44 - castle's and inferno's
                                                        // blocks are 48 high, street's 56)
 #define TW_MAXB     40
@@ -24,23 +25,33 @@ new g_TwSlot = -1                                      // the round slot buildin
 new Float:g_TwTop, Float:g_TwFloor, bool:g_TwBoostOk, Float:g_TwBoost[3]
 // (each builder's spot on top, a player's room apart: piled where the way comes up, the brain moved the one standing
 // in another 36-108 aside - off the edge: 4 of 5 falls with it held still and no zombie near)
-#define TW_CELLS 25
+#define TW_CELLS 36
 new Float:g_TwCell[TW_CELLS][3], g_TwCellN, g_TwCellOf[33] = { -1, ... }, bool:g_TwWalk[33], Float:g_TwWalkUntil[33]
 new g_TwHelper, Float:g_TwHelperAt, g_TwFalls, bool:g_TwOn[33], Float:g_TwOnAt[33], g_TwOnSt[33], Float:g_TwOnV[33], Float:g_TwOnZ[33]
 
 // the round's free blocks, at home
 new g_TwE[MAX_BLK], Float:g_TwSz[MAX_BLK][3], Float:g_TwC[MAX_BLK][3], g_TwN
 // (why a place didn't do, for the log: the floor, something in the way, the stair's, its foot, the blocks, the way up)
-new g_TwWhy[6], g_TwKinds
+new g_TwWhy[6], g_TwKinds, g_TwNeed, g_TwFew
 
+new g_TwOwned, g_TwOwner, g_TwOwnedEnt
 tw_collect()
 {
 	g_TwN = 0
+	g_TwOwned = 0
 	new ent = -1, Float:lo[3], Float:hi[3]
 	while ((ent = engfunc(EngFunc_FindEntityByString, ent, "classname", "func_wall")) > 0 && g_TwN < MAX_BLK)
 	{
-		if (!is_block(ent) || pev(ent, pev_iuser1) || pev(ent, pev_iuser3) || !sb_model(ent))
+		// (only the free ones: a block someone has is out of the bots' reach this round, collect_blocks)
+		if (!is_block(ent) || pev(ent, pev_iuser3) || !sb_model(ent))
 			continue
+		if (pev(ent, pev_iuser1))
+		{
+			g_TwOwned++
+			g_TwOwner = pev(ent, pev_iuser1)
+			g_TwOwnedEnt = ent
+			continue
+		}
 		pev(ent, pev_absmin, lo)
 		pev(ent, pev_absmax, hi)
 		new bool:ok = true
@@ -228,28 +239,40 @@ bool:tw_path_ok(i)
 }
 
 // The tower for base k this round, as saved base TW_I (false: no room, no blocks for one here)
-bool:tw_plan(k, nb)
+// A tower at one of the bases (first the one drawn): the biggest top first wherever it fits, then smaller - but never a
+// top with fewer spots than builders (street's 116 by 106 top for 8: piled on it, the brain set them off the edge).
+// The base it's at (-1 none)
+tw_plan(const ks[], nk, nb)
 {
 	tw_collect()
 	arrayset(g_TwWhy, 0, sizeof g_TwWhy)
-	g_TwKinds = 0
-	if (tw_plan_(k, nb))
-		return true
-	log_amx("[botbuild] base %d: no tower (%d free blocks, %d platform-and-stair kinds tried; floor %d, in the way %d, stair %d, foot %d, blocks %d, way %d)",
-		k, g_TwN, g_TwKinds, g_TwWhy[0], g_TwWhy[1], g_TwWhy[2], g_TwWhy[3], g_TwWhy[4], g_TwWhy[5])
-	return false
-}
-
-bool:tw_plan_(k, nb)
-{
-	// (room on top for each builder's own spot, a player's room apart: piled on a small top, the brain put the one standing
-	// in another aside, off the edge. A map whose blocks don't make that big a top - street's - a smaller one)
-	new Float:want = nb <= 3 ? 100.0 : nb <= 5 ? 128.0 : 170.0
+	g_TwKinds = g_TwFew = 0
+	g_TwNeed = nb
 	static const Float:SIDES[] = { 170.0, 128.0, 100.0 }
+	new Float:want = nb <= 3 ? 100.0 : nb <= 5 ? 128.0 : 170.0
 	for (new t = 0; t < sizeof SIDES; t++)
-		if (SIDES[t] <= want && tw_plan_side(k, SIDES[t]))
-			return true
-	return false
+		for (new j = 0; j < nk; j++)
+			if (SIDES[t] <= want + 1.0 && tw_plan_side(ks[j], SIDES[t]))
+				return ks[j]
+	log_amx("[botbuild] no tower (%d owned at the build's start, the last by %d)", g_TwOwned, g_TwOwner)
+	// (the free blocks' kinds, for the log)
+	new txt[512], n
+	for (new p = 0; p < g_TwN && n < 480; p++)
+	{
+		new bool:seen
+		for (new q = 0; q < p && !seen; q++)
+			seen = tw_same(p, q)
+		if (seen)
+			continue
+		static bool:none[MAX_BLK]
+		n += formatex(txt[n], charsmax(txt) - n, " %.0fx%.0fx%.0f:%d", g_TwSz[p][0], g_TwSz[p][1], g_TwSz[p][2], tw_count(p, none))
+	}
+	log_amx("[botbuild] no tower: free kinds%s", txt)
+	if (g_TwOwnedEnt)
+		set_task(2.0, "tw_owner_later", 48790)
+	log_amx("[botbuild] no tower (%d builders, %d free blocks, %d platform-and-stair kinds tried at %d bases; floor %d, in the way %d, stair %d, foot %d, blocks %d, way %d, too few spots %d)",
+		nb, g_TwN, g_TwKinds, nk, g_TwWhy[0], g_TwWhy[1], g_TwWhy[2], g_TwWhy[3], g_TwWhy[4], g_TwWhy[5], g_TwFew)
+	return -1
 }
 
 bool:tw_plan_side(k, Float:side)
@@ -423,6 +446,12 @@ bool:tw_try(k, p, s, cols, rows, layers, steps, Float:z, Float:ox, Float:oy, idx
 	g_TwTop = z + top
 	g_TwFloor = z
 	tw_cells(i, b)
+	if (g_TwCellN < g_TwNeed)
+	{
+		g_TwFew++
+		g_SbPN[i] = 0
+		return false
+	}
 	tw_boost_plan(cx, cy, w, l, z, top, idx, idy)
 	log_amx("[botbuild] base %d this round: a tower, %.0f high, %.0f by %.0f (%d blocks, %d steps of %.0f)%s", k, top, w, l, g_SbBN[i], steps, sh,
 		g_TwBoostOk ? "" : ", no side to boost up")
@@ -436,6 +465,8 @@ tw_boost_plan(Float:cx, Float:cy, Float:w, Float:l, Float:z, Float:top, sdx, sdy
 	new i = TW_B, Float:f, Float:at[3], Float:p[3]
 	g_TwBoostOk = false
 	g_SbPN[i] = 0
+	if (top > TW_BOOST_HI)
+		return
 	for (new d = 0; d < 4 && !g_TwBoostOk; d++)
 	{
 		if (DX[d] == sdx && DY[d] == sdy)
@@ -548,13 +579,22 @@ tw_tick(Float:now)
 		dbg("tower: zombie %d goes up on %d's head", z, g_TwHelper)
 		return
 	}
-	// (the rest of them: to where a climber starts, near the helper)
+	// (one more to where a climber starts, when nobody's there yet: the rest keep to the stair. Sending one in four of
+	// those about every half second took aztec's zombies off its stair - 7 up it against 15 boosted, few tries at it)
+	for (new z = 1; z <= MaxClients; z++)
+	{
+		if (z == g_TwHelper || !is_user_alive(z) || get_user_team(z) != USER_ZOMBIE)
+			continue
+		pev(z, pev_origin, p)
+		if (dist2d(p, g_SbP[TW_B][0]) < 90.0)
+			return
+	}
 	for (new z = 1; z <= MaxClients; z++)
 	{
 		if (z == g_TwHelper || !is_user_alive(z) || !is_user_bot(z) || get_user_team(z) != USER_ZOMBIE || g_RpBase[z] >= 0)
 			continue
 		pev(z, pev_origin, p)
-		if (dist2d(p, g_TwBoost) < 400.0 && random_num(1, 4) == 1)
+		if (dist2d(p, g_TwBoost) < 300.0)
 		{
 			server_cmd("ls_mode goal %d go_hold %.0f %.0f %.0f 0 80 4 40", z, g_SbP[TW_B][0][0], g_SbP[TW_B][0][1], g_TwFloor)
 			g_ZUntil[z] = floatmax(g_ZUntil[z], now + 3.0)
@@ -665,12 +705,13 @@ tw_hold()
 tw_cells(i, const Float:land[3])
 {
 	g_TwCellN = 0
-	for (new Float:x = g_SbLo[i][0] + 14.0; x <= g_SbHi[i][0] - 14.0 && g_TwCellN < TW_CELLS; x += 36.0)
-		for (new Float:y = g_SbLo[i][1] + 14.0; y <= g_SbHi[i][1] - 14.0 && g_TwCellN < TW_CELLS; y += 36.0)
+	// (32 apart: shoulder to shoulder, the brain's "in another" takes them 24 or closer)
+	for (new Float:x = g_SbLo[i][0] + 14.0; x <= g_SbHi[i][0] - 14.0 && g_TwCellN < TW_CELLS; x += 32.0)
+		for (new Float:y = g_SbLo[i][1] + 14.0; y <= g_SbHi[i][1] - 14.0 && g_TwCellN < TW_CELLS; y += 32.0)
 		{
 			new Float:c[3]
 			c[0] = x; c[1] = y; c[2] = g_TwTop
-			if (dist2d(c, land) < 40.0)
+			if (dist2d(c, land) < 26.0)
 				continue
 			vec_copy(c, g_TwCell[g_TwCellN++])
 		}
@@ -687,7 +728,7 @@ tw_cell(id, const Float:p[3])
 		new bool:had
 		for (new o = 1; o <= MaxClients && !had; o++)
 			had = o != id && g_TwCellOf[o] == c && is_user_alive(o)
-		if (had)
+		if (had || !tw_floored(c))
 			continue
 		new Float:d = dist2d(p, g_TwCell[c])
 		if (d < bd)
@@ -739,9 +780,9 @@ bool:tw_put_on(id)
 			if (o == id || !is_user_alive(o))
 				continue
 			pev(o, pev_origin, p)
-			had = g_TwCellOf[o] == c || dist2d(p, g_TwCell[c]) < 34.0
+			had = g_TwCellOf[o] == c || dist2d(p, g_TwCell[c]) < 30.0
 		}
-		if (had)
+		if (had || !tw_floored(c))
 			continue
 		vec_copy(g_TwCell[c], p)
 		p[2] = g_TwTop + 37.0
@@ -757,4 +798,23 @@ bool:tw_put_on(id)
 		return true
 	}
 	return false
+}
+
+// A spot on top with the top under it (a tower not finished in the build time has holes: one held over one fell through)
+bool:tw_floored(c)
+{
+	new Float:a[3], Float:b[3], Float:f
+	vec_copy(g_TwCell[c], a)
+	a[2] = g_TwTop + 37.0
+	vec_copy(a, b)
+	b[2] -= 8.0
+	engfunc(EngFunc_TraceHull, a, b, IGNORE_MONSTERS, HULL_HUMAN, 0, 0)
+	get_tr2(0, TR_flFraction, f)
+	return f < 1.0 && !get_tr2(0, TR_StartSolid)
+}
+
+public tw_owner_later()
+{
+	if (pev_valid(g_TwOwnedEnt))
+		log_amx("[botbuild] tower: block %d's owner 2 s on: %d (was %d)", g_TwOwnedEnt, pev(g_TwOwnedEnt, pev_iuser1), g_TwOwner)
 }

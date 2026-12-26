@@ -3146,15 +3146,14 @@ start_build()
 	// (its first base: a big team's others are built with walls as before - castle's and inferno's 8 builders split in two)
 	if (g_ActN >= 1 && !sb_is(g_Act[0]) && get_pcvar_num(g_pHard) && door_draw(true) == DK_TOWER)
 	{
-		// (the base drawn, else the next of the good ones a tower fits at)
-		new k = g_Act[0], each = max(1, (nb + g_ActN - 1) / g_ActN)
-		new bool:fits = tw_plan(k, each)
-		for (new i = 0; i < usable && !fits; i++)
+		// (the base drawn, else the next of the good ones a tower fits at - the biggest top first wherever it fits)
+		new each = max(1, (nb + g_ActN - 1) / g_ActN), ks[MAX_CAND], nk
+		ks[nk++] = g_Act[0]
+		for (new i = 0; i < usable && nk < MAX_CAND; i++)
 			if (!act_has(order[i]))
-			{
-				k = order[i]
-				fits = tw_plan(k, each)
-			}
+				ks[nk++] = order[i]
+		new k = tw_plan(ks, nk, each)
+		new bool:fits = k >= 0
 		if (fits)
 		{
 			g_SbBase[0] = TW_I
