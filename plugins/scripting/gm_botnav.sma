@@ -324,6 +324,10 @@ new g_LastHp[33], Float:g_HurtAt[33]
 // (anyone's own jump - a person's, a bot its brain moves: from where, when; a jump link's takeoff to its landing is seen
 // by whoever on the other side watched it, and counts as one made)
 new Float:g_PjFrom[33][3], Float:g_PjAt[33], bool:g_PjAir[33]
+// (CARE_KNIFE for a bot its brain moves - a zombie on no route of ours: right by someone in sight, no hit landing for
+// CLOSE_STALL s, the last step and the swing are ours as on a route - a zombie pressed against a human up on a crate or
+// behind a lip, swinging at nothing. Two goes him no worse for it, and not again for 20 s)
+new g_BcFoe[33], Float:g_BcSince[33], g_BcHp[33], g_BcTries[33], bool:g_BcOn[33]
 
 public plugin_init()
 {
@@ -3371,7 +3375,7 @@ public fw_cmdstart(id, uc, seed)
 		set_pev(id, pev_angles, ang)
 		return FMRES_IGNORED
 	}
-	if (get_gametime() < g_CloseUntil[id] && is_user_alive(id) && g_CloseFoe[id] && is_user_alive(g_CloseFoe[id]) && g_Released[id])
+	if (get_gametime() < g_CloseUntil[id] && is_user_alive(id) && g_CloseFoe[id] && is_user_alive(g_CloseFoe[id]) && (g_Released[id] || g_BcOn[id]))
 	{
 		// (the last step to someone up close, and the knife: CLOSE_STALL)
 		new Float:me[3], Float:them[3], Float:ang[3], Float:eye[3]
@@ -3608,7 +3612,11 @@ public task_tick()
 			}
 		}
 		if (st != BN_PENDING && st != BN_MOVING && st != BN_HOLD)
+		{
+			if (g_Care & CARE_KNIFE)
+				brain_close(id, now)
 			continue
+		}
 		if (!is_user_alive(id))
 		{
 			g_State[id] = BN_IDLE
@@ -3879,6 +3887,46 @@ public task_tick()
 			}
 		}
 	}
+}
+
+// CARE_KNIFE for a bot its brain moves (see g_BcFoe): the close-in of a route's fight, for it too
+brain_close(id, Float:now)
+{
+	g_BcOn[id] = now < g_CloseUntil[id] && g_BcOn[id]
+	if (g_BcOn[id] || now < g_NoRelUntil[id] || !is_user_alive(id) || !is_user_bot(id) || get_user_weapon(id) != CSW_KNIFE
+		|| pev(id, pev_movetype) == MOVETYPE_FLY)
+		return
+	new foe = enemy_in_sight(id, 72.0)
+	if (!foe)
+	{
+		g_BcFoe[id] = 0
+		return
+	}
+	new hp = get_user_health(foe)
+	if (foe != g_BcFoe[id] || hp < g_BcHp[id])
+	{
+		// (someone new, or it's hitting him: its brain's doing fine)
+		if (foe != g_BcFoe[id])
+			g_BcTries[id] = 0
+		g_BcFoe[id] = foe
+		g_BcHp[id] = hp
+		g_BcSince[id] = now
+		return
+	}
+	if (now - g_BcSince[id] < CLOSE_STALL)
+		return
+	if (++g_BcTries[id] > CLOSE_TRIES)
+	{
+		g_BcTries[id] = 0
+		g_NoRelUntil[id] = now + 20.0
+		return
+	}
+	if (g_pDebug && get_pcvar_num(g_pDebug))
+		log_amx("Bot navigation: %d (its brain's) closing in on %d itself, none of its swings landing for %.0f s", id, foe, now - g_BcSince[id])
+	g_CloseFoe[id] = foe
+	g_CloseUntil[id] = now + 1.5
+	g_BcOn[id] = true
+	g_BcSince[id] = now + 1.5
 }
 
 // Somebody else on this ladder now
