@@ -5349,7 +5349,7 @@ hnsbot_moving(plr)
 }
 
 // On a route but hasn't moved 48 units in 3 seconds
-bool:hnsbot_stuck(plr, Float:fNow)
+bool:hnsbot_stuck(plr, Float:fNow, Float:fAfter = 3.0)
 {
 	new Float:fPos[3];
 	pev(plr, pev_origin, fPos);
@@ -5366,7 +5366,7 @@ bool:hnsbot_stuck(plr, Float:fNow)
 	// (once each 3 s it stands, not every think after: stuck counted every quarter second, a seeker was sent somewhere new
 	// four times a second, waited for each route, never moved for it and was stuck again - two to four new goals a second
 	// on hns_nova and hns_etheral, the route searches of the whole team taken up)
-	if( fNow - g_fHbMovedAt[plr] > 3.0 )
+	if( fNow - g_fHbMovedAt[plr] > fAfter )
 	{
 		g_fHbMovedAt[plr] = fNow;
 		return true;
@@ -5744,10 +5744,10 @@ hnsseek_report()
 				fNear = floatmin(fNear, get_distance_f(fS, fMe));
 			}
 		}
-		log_message("HNS_SURV hider=%d at=%.0f %.0f %.0f spot=%d off=%.0f checked=%d miss=%.2f walk=%.0f fails=%d claim=%d region=%d owner=%d favor=%d nearest=%.0f",
+		log_message("HNS_SURV hider=%d at=%.0f %.0f %.0f spot=%d off=%.0f checked=%d miss=%.2f walk=%.0f fails=%d claim=%d region=%d owner=%d favor=%d nearest=%.0f pocket=%d",
 			plr, fMe[0], fMe[1], fMe[2], best, fBest, best >= 0 ? g_bHsChecked[best] : 0, best >= 0 ? g_fHsMiss[best] : 1.0,
 			best >= 0 ? botnav_flood_dist(0, hnsbot_spot_area(best)) : -1.0, best >= 0 ? g_HsSpotFail[best] : 0, best >= 0 ? g_HsClaim[best] : 0,
-			best >= 0 ? g_HsRegion[best] : -1, owner, best >= 0 ? g_HsFavor[best] : 0, fNear);
+			best >= 0 ? g_HsRegion[best] : -1, owner, best >= 0 ? g_HsFavor[best] : 0, fNear, botnav_pocket(fMe));
 	}
 }
 
@@ -6462,7 +6462,9 @@ hnsseek_next(plr)
 			hnsbot_candidate(pick, bSp, fP2, ar2);
 			g_HsTarget[plr] = pick;
 			g_HsClaim[pick] = plr;
-			botnav_path_to(plr, fP2, hnsseek_route(plr));
+			// (at the strongest, down into a pit for a spot hiders have won from: looked at from its edge only, hns_snowtown's
+			// pits under the ladders held half the round's survivors)
+			botnav_path_to(plr, fP2, (lvlM == 0) ? (hnsseek_route(plr) & ~32) : hnsseek_route(plr));
 			hnsbot_moving(plr);
 			return;
 		}
@@ -7390,6 +7392,26 @@ bool:hnschase_go(plr, Float:fNow, bool:bRun, seeker)
 		{
 			fPickScore[k] += 500.0;
 		}
+		// (down into a pit with no way back up: no running on from there - one with a seeker already in it is where
+		// the round ends; hns_green_me's stream pools held a seeker that had followed one in, and every T that ran
+		// in after was knifed there)
+		if( botnav_pocket(fPick[k]) )
+		{
+			fPickScore[k] -= 400.0;
+			for( new i = 1; i <= g_MaxPlayers; i++ )
+			{
+				if( g_bConnected[i] && g_bAlive[i] && cs_get_user_team(i) == HNS_TEAM_SEEKER )
+				{
+					new Float:fS[3];
+					pev(i, pev_origin, fS);
+					if( get_distance_f(fS, fPick[k]) < 1200.0 && botnav_pocket(fS) )
+					{
+						fPickScore[k] -= 5000.0;
+						break;
+					}
+				}
+			}
+		}
 	}
 	new best = 0;
 	for( new k = 1; k < picks; k++ )
@@ -7455,7 +7477,9 @@ hnschase_hider(plr, Float:fNow)
 		case HB_GOING, HB_FLEEING:
 		{
 			new status = botnav_status(plr);
-			if( status != BN_ARRIVED && hnsbot_stuck(plr, fNow) )
+			// (running from someone: a second pinned on a corner is enough to go another way - three were the catch,
+			// half of hns_green_me's and hns_minecraft's Ts caught stood "moving" against a pillar or a wall 3-6 s)
+			if( status != BN_ARRIVED && hnsbot_stuck(plr, fNow, (g_HbState[plr] == HB_FLEEING && g_HideTimer < 0) ? 1.0 : 3.0) )
 			{
 				status = BN_FAILED;
 			}
