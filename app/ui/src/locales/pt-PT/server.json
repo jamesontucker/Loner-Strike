@@ -2214,7 +2214,17 @@
       "theFilePickerIsntAvailable": "O seletor de ficheiros não está disponível.",
       "theGameHasItsOwn": "O jogo tem um ficheiro próprio chamado {{file}}. Escolhe outro nome.",
       "thisServerIsOnAnother": "Este servidor está noutro computador: adiciona-lhe ficheiros lá.",
-      "tooManyFilesAtOnce": "Demasiados ficheiros de uma só vez."
+      "tooManyFilesAtOnce": "Demasiados ficheiros de uma só vez.",
+      "nameTooLong": "Esse nome é demasiado longo para o jogo: usa no máximo {{max}} caracteres (com a extensão).",
+      "cantReplace": "Só um ficheiro que tu próprio adicionaste pode ser substituído. Escolhe outro nome.",
+      "replacedInGame": "{{file}} substituído no teu jogo. Tudo o que o usa recebe o novo.",
+      "couldntReplace": "Não foi possível substituir {{file}} ({{reason}}).",
+      "notYoursToRemove": "Aqui só podes remover ficheiros que tu próprio adicionaste (os do jogo e os transferidos ficam).",
+      "notInGame": "Esse ficheiro já não está no teu jogo.",
+      "removedFromGame": "{{file}} removido do teu jogo.",
+      "pickAgain": "Esse ficheiro já não está à espera: importa-o outra vez.",
+      "tokenAlone": "Uma importação pelo token não aceita mais nenhum ficheiro.",
+      "pickAlone": "Uma importação pelo seletor de ficheiros não aceita mais nenhum ficheiro."
     },
     "assets": {
       "added": "Adicionado: {{path}}.",

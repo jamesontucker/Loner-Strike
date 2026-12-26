@@ -2214,7 +2214,17 @@
       "theFilePickerIsntAvailable": "De bestandskiezer is niet beschikbaar.",
       "theGameHasItsOwn": "Het spel heeft een eigen bestand met de naam {{file}}. Kies een andere naam.",
       "thisServerIsOnAnother": "Deze server staat op een andere computer: voeg daar bestanden toe.",
-      "tooManyFilesAtOnce": "Te veel bestanden tegelijk."
+      "tooManyFilesAtOnce": "Te veel bestanden tegelijk.",
+      "nameTooLong": "Die naam is te lang voor het spel: maximaal {{max}} tekens (met de extensie).",
+      "cantReplace": "Alleen een bestand dat je zelf hebt toegevoegd kan worden vervangen. Kies een andere naam.",
+      "replacedInGame": "{{file}} vervangen in je spel. Alles wat het gebruikt krijgt het nieuwe.",
+      "couldntReplace": "Kon {{file}} niet vervangen ({{reason}}).",
+      "notYoursToRemove": "Hier kun je alleen bestanden verwijderen die je zelf hebt toegevoegd (die van het spel en gedownloade blijven).",
+      "notInGame": "Dat bestand staat niet meer in je spel.",
+      "removedFromGame": "{{file}} uit je spel verwijderd.",
+      "pickAgain": "Dat bestand wacht niet meer: importeer het opnieuw.",
+      "tokenAlone": "Een import via zijn token neemt geen ander bestand aan.",
+      "pickAlone": "Een import via de bestandskiezer neemt geen ander bestand aan."
     },
     "assets": {
       "added": "{{path}} toegevoegd.",

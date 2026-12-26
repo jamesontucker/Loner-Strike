@@ -405,7 +405,8 @@
     "noFit": "{{list}} 放不進 {{mode}}：它的清單已滿",
     "unread": "無法讀取 {{mode}} 的清單，所以維持原樣",
     "failed": "沒有成功。什麼都沒有改變。",
-    "stillNamed": "{{list}} 那裡仍然提到它（會什麼都發不出來）"
+    "stillNamed": "{{list}} 那裡仍然提到它（會什麼都發不出來）",
+    "resultUpdated": "已更新 {{list}}（自上次傳送後在本機取代過）"
   },
   "default": "預設",
   "none": "無",
@@ -832,5 +833,16 @@
     "also": "「進階」中也有設定",
     "changed": "已設定"
   },
-  "predictNote": "在線上，自訂武器的射擊會慢一個 ping 才看到：玩家的遊戲無法預測，所以由伺服器播放。從「開始遊戲」開房的房主不會有延遲。"
+  "predictNote": "在線上，自訂武器的射擊會慢一個 ping 才看到：玩家的遊戲無法預測，所以由伺服器播放。從「開始遊戲」開房的房主不會有延遲。",
+  "modelPick": {
+    "search": "搜尋模型：v_、ak47、custom/…",
+    "usedBy": "使用者：{{users}}",
+    "removeTitle": "從遊戲中移除 {{file}}",
+    "removeAsk": "要從遊戲中移除 {{file}} 嗎？會保留備份，你隨時可以重新匯入。",
+    "removeFailed": "無法移除模型。",
+    "removed": "已從遊戲中移除 {{file}}。",
+    "more": "顯示 {{total}} 個中的 {{shown}} 個。搜尋以找到其餘的。",
+    "removing": "移除中…",
+    "removeAskUsed_other": "要從遊戲中移除 {{file}} 嗎？{{users}} 正在使用它，在你選擇其他模型之前會恢復為其基礎武器的模型。會保留備份。"
+  }
 }

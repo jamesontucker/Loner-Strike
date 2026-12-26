@@ -64,6 +64,10 @@ impl AppState {
             crate::gamesecrets::ready_game(&g.dir);
             // backups: this game's folder may be kept and written (safety.rs)
             crate::safety::use_game(g);
+            // the pickers' imports: what an agent's question about one works out against
+            if g.remote.is_none() {
+                crate::tools::assetimport::note_game(&g.hl, &g.name);
+            }
             // a plugin pack change the app was closed in the middle of: put back (pluginpack.rs)
             crate::pluginpack::recover_now(g);
         }

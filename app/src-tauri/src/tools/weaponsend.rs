@@ -74,14 +74,22 @@ pub fn status(local_game: &Path, server_game: &Path) -> Vec<Value> {
     let mine = own(local_game);
     let (user, blocks) = cp::split_blocks(&read_latin1(&server_game.join(FILE_REL)));
     let theirs = sections(&user);
-    let sent = blocks.iter().find(|b| b.id == ID).map(|b| sections(&b.body)).unwrap_or_default();
+    let block = blocks.iter().find(|b| b.id == ID);
+    let sent = block.map(|b| sections(&b.body)).unwrap_or_default();
+    // (a file the app put there whose copy here changed since: a model replaced under its name)
+    let files_changed = |body: &str| {
+        let Some(b) = block else { return false };
+        weapons::parse(body).iter().flat_map(|w| files_in(w, local_game)).any(|f| {
+            b.sums.iter().find(|(k, _)| k.eq_ignore_ascii_case(&f)).is_some_and(|(_, sum)| local_file(local_game, &f).and_then(|p| cp::file_sum(&p)).is_some_and(|here| &here != sum))
+        })
+    };
     let mut out: Vec<Value> = Vec::new();
     for (n, body) in &mine {
         let state = if theirs.contains_key(n) {
             "theirs"
         } else {
             match sent.get(n) {
-                Some(b) if b == body => "current",
+                Some(b) if b == body && !files_changed(body) => "current",
                 Some(_) => "changed",
                 None => "missing",
             }
@@ -202,17 +210,50 @@ pub fn companions(dir: &Path, rel: &str) -> Vec<String> {
         .collect()
 }
 
-/// `files_of`, with each model's companions that `dir` has (they travel with it).
+/// `files_of`, with each model's companions that `dir` has (they travel with it); a model this
+/// computer has only in the downloads folder (a server sent it) takes the texture and sequence files
+/// its header names from there.
 pub fn files_in(w: &Weapon, dir: &Path) -> Vec<String> {
     let mut out = files_of(w);
     for m in out.clone() {
-        for c in companions(dir, &m) {
+        let mut with: Vec<String> = companions(dir, &m);
+        if !weapons::inside(dir, &m).is_some_and(|p| p.is_file()) {
+            if let Some(src) = downloaded(dir, &m) {
+                let folder = m.rsplit_once('/').map(|(d, _)| d).unwrap_or("");
+                with.extend(super::assetimport::model_companions(&src).into_iter().filter_map(|c| c.file_name().map(|n| format!("{folder}/{}", n.to_string_lossy()))).filter(|c| weapons::safe_rel(c)));
+            }
+        }
+        for c in with {
             if !out.iter().any(|x| x.eq_ignore_ascii_case(&c)) {
                 out.push(c);
             }
         }
     }
     out
+}
+
+/// A file this computer has only in a downloads folder beside the game (`<game>_downloads`, or
+/// cstrike_downloads for Condition Zero): a model a server sent when the player joined it, which
+/// the picker lists. Only for a real game folder (one with valve/ beside it), never a stock file.
+pub fn downloaded(game_dir: &Path, rel: &str) -> Option<std::path::PathBuf> {
+    let hl = game_dir.parent()?;
+    if !hl.join("valve").is_dir() || crate::fastdl::valves(rel) {
+        return None;
+    }
+    let game = game_dir.file_name()?.to_string_lossy().to_string();
+    let mut dirs = vec![format!("{game}_downloads")];
+    if game != "cstrike" {
+        dirs.push("cstrike_downloads".into());
+    }
+    dirs.into_iter().find_map(|d| {
+        let base = hl.join(d);
+        weapons::inside(&base, rel).filter(|p| std::fs::symlink_metadata(p).is_ok_and(|m| m.is_file())).or_else(|| crate::mapcopy::Finder::default().find(&base, rel).filter(|p| std::fs::symlink_metadata(p).is_ok_and(|m| m.is_file()) && p.starts_with(&base)))
+    })
+}
+
+/// Where a file a weapon names is on this computer: the game's folder, else a downloads folder.
+fn local_file(dir: &Path, rel: &str) -> Option<std::path::PathBuf> {
+    weapons::inside(dir, rel).filter(|p| p.is_file()).or_else(|| downloaded(dir, rel))
 }
 
 /// Packed files (game path → where they go): each model's companions in `dir` go with it, named for
@@ -254,7 +295,8 @@ pub fn copy_new(from: &Path, to: &Path, files: &[String], only: Option<&dyn Fn(&
         if only.is_some_and(|f| !f(rel)) {
             continue;
         }
-        let (Some(src), Some(dest)) = (weapons::inside(from, rel), weapons::inside(to, rel)) else { continue };
+        // (from a game folder: a model the player has only in its downloads folder too)
+        let (Some(src), Some(dest)) = (weapons::inside(from, rel).filter(|p| p.is_file()).or_else(|| downloaded(from, rel)), weapons::inside(to, rel)) else { continue };
         if !src.is_file() || std::fs::symlink_metadata(&src).map(|m| !m.is_file()).unwrap_or(true) {
             continue;
         }
@@ -545,8 +587,11 @@ pub fn carry(local_game: &Path, server_game: &Path, id: &str, want: &BTreeSet<St
 /// need them) in the block (`; picked:`, Block::picked).
 fn carry_picked(local_game: &Path, server_game: &Path, id: &str, want: &BTreeSet<String>, picked: Option<&BTreeSet<String>>) -> Result<Value, String> {
     let mine = own(local_game);
-    let (server_user, _) = cp::split_blocks(&read_latin1(&server_game.join(FILE_REL)));
+    let (server_user, before) = cp::split_blocks(&read_latin1(&server_game.join(FILE_REL)));
     let theirs = sections(&server_user);
+    // (what the app put there before, as it put it: a file of those still as it was is the app's
+    // to update; one changed on the server since, or never the app's, stays as it is)
+    let was: BTreeMap<String, String> = before.iter().find(|b| b.id == id).map(|b| b.sums.iter().map(|(k, v)| (k.to_ascii_lowercase(), v.clone())).collect()).unwrap_or_default();
     drop_block(server_game, id)?;
     let mut names: Vec<String> = Vec::new();
     let mut skipped: Vec<String> = Vec::new();
@@ -582,6 +627,8 @@ fn carry_picked(local_game: &Path, server_game: &Path, id: &str, want: &BTreeSet
         // same on every send)
         b.picked = picked.map(|p| p.iter().cloned().collect());
     });
+    // the files the app had put there before that are new now (a model replaced here)
+    let updated: Vec<String> = new.iter().flat_map(|b| b.sums.iter()).filter(|(k, v)| was.get(&k.to_ascii_lowercase()).is_some_and(|old| old != *v)).map(|(k, _)| k.clone()).collect();
     blocks.append(&mut new);
     write_ini(&p, &cp::join_blocks(&user, &blocks), "Add your weapons to a server")?;
     let mut logic: Vec<String> = Vec::new();
@@ -592,7 +639,7 @@ fn carry_picked(local_game: &Path, server_game: &Path, id: &str, want: &BTreeSet
     }
     // the creature types their behaviors spawn, as their own block (with their models and sounds)
     let creatures = carry_creatures(local_game, server_game, id, &body)?;
-    Ok(json!({"types": names, "kept": kept, "skipped": skipped, "logic": logic, "creatures": creatures}))
+    Ok(json!({"types": names, "kept": kept, "updated": updated, "skipped": skipped, "logic": logic, "creatures": creatures}))
 }
 
 /// Puts the custom weapons `used` names (and every weapon they need) on a server as the block
@@ -986,6 +1033,71 @@ mod tests {
         }
         let _ = std::fs::remove_dir_all(&server);
         let _ = std::fs::remove_dir_all(&outside);
+    }
+
+    /// (2.0.1 player report) A model replaced here under its name reaches the server: the weapon
+    /// shows as changed, and a send writes over the file the app put there (said as updated). A
+    /// file the app didn't put there, or one changed on the server since, is never written over.
+    #[test]
+    fn a_replaced_model_reaches_servers_that_have_the_old_one() {
+        let local = tmp("upd-local");
+        let server = tmp("upd-server");
+        let ini = local.join(FILE_REL);
+        std::fs::create_dir_all(ini.parent().unwrap()).unwrap();
+        std::fs::write(&ini, "[plasma]\nname = Plasma\nmodel_v = models/lsw/v_plasma.mdl\nmodel_p = models/lsw/p_plasma.mdl\nmodel_w = models/lsw/w_plasma.mdl\n").unwrap();
+        std::fs::create_dir_all(local.join("models/lsw")).unwrap();
+        for (f, b) in [("v_plasma.mdl", "IDST old v"), ("p_plasma.mdl", "IDST old p"), ("w_plasma.mdl", "IDST mine w")] {
+            std::fs::write(local.join("models/lsw").join(f), b).unwrap();
+        }
+        // the server has its own w_plasma.mdl: never the app's
+        std::fs::create_dir_all(server.join("models/lsw")).unwrap();
+        std::fs::write(server.join("models/lsw/w_plasma.mdl"), b"IDST theirs w").unwrap();
+        let v = send(&local, &server, &["plasma".into()], &[]).unwrap();
+        assert_eq!(v["kept"], json!(["models/lsw/w_plasma.mdl"]), "{v}");
+        assert!(status(&local, &server).contains(&json!({"name": "plasma", "state": "current"})));
+        // replaced here; and the p_ model changed on the server since it was sent
+        std::fs::write(local.join("models/lsw/v_plasma.mdl"), b"IDST new v").unwrap();
+        std::fs::write(local.join("models/lsw/p_plasma.mdl"), b"IDST new p").unwrap();
+        std::fs::write(local.join("models/lsw/w_plasma.mdl"), b"IDST new w").unwrap();
+        std::fs::write(server.join("models/lsw/p_plasma.mdl"), b"IDST edited on the server").unwrap();
+        assert!(status(&local, &server).contains(&json!({"name": "plasma", "state": "changed"})), "a file changed here shows");
+        let v = send(&local, &server, &["plasma".into()], &[]).unwrap();
+        assert_eq!(v["updated"], json!(["models/lsw/v_plasma.mdl"]), "{v}");
+        assert_eq!(std::fs::read(server.join("models/lsw/v_plasma.mdl")).unwrap(), b"IDST new v");
+        assert_eq!(std::fs::read(server.join("models/lsw/p_plasma.mdl")).unwrap(), b"IDST edited on the server");
+        assert_eq!(std::fs::read(server.join("models/lsw/w_plasma.mdl")).unwrap(), b"IDST theirs w");
+        let _ = std::fs::remove_dir_all(&local);
+        let _ = std::fs::remove_dir_all(&server);
+    }
+
+    /// (2.0.1 player report) A model the picker found in the downloads folder (a server sent it)
+    /// goes with the weapon, with the texture and sequence files its header names (a file only
+    /// named like one stays).
+    #[test]
+    fn a_downloaded_model_travels_with_its_header_companions() {
+        let hl = tmp("dl-hl");
+        let server = tmp("dl-server");
+        for d in ["valve", "cstrike/models", "cstrike_downloads/models/maps"] {
+            std::fs::create_dir_all(hl.join(d)).unwrap();
+        }
+        let local = hl.join("cstrike");
+        let ini = local.join(FILE_REL);
+        std::fs::create_dir_all(ini.parent().unwrap()).unwrap();
+        std::fs::write(&ini, "[crate]\nname = Crate\nmodel_w = models/maps/w_crate.mdl\n").unwrap();
+        let mut mdl = vec![0u8; 244];
+        mdl[0..4].copy_from_slice(b"IDST");
+        mdl[172..176].copy_from_slice(&1i32.to_le_bytes());
+        // (no textures inside: they're in w_crateT.mdl)
+        let dl = hl.join("cstrike_downloads/models/maps");
+        std::fs::write(dl.join("w_crate.mdl"), &mdl).unwrap();
+        std::fs::write(dl.join("w_crateT.mdl"), b"IDST tex").unwrap();
+        std::fs::write(dl.join("w_crate01.mdl"), b"IDST not its own").unwrap();
+        send(&local, &server, &["crate".into()], &[]).unwrap();
+        assert!(server.join("models/maps/w_crate.mdl").is_file() && server.join("models/maps/w_crateT.mdl").is_file());
+        assert!(!server.join("models/maps/w_crate01.mdl").exists());
+        assert!(status(&local, &server).contains(&json!({"name": "crate", "state": "current"})));
+        let _ = std::fs::remove_dir_all(&hl);
+        let _ = std::fs::remove_dir_all(&server);
     }
 
     #[test]

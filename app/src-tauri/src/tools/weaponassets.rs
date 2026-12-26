@@ -100,12 +100,12 @@ pub fn check_file(game_dir: &Path, hl: &Path, rel: &str, slot: &str, base: &str)
     if !weapons::safe_rel(&rel) {
         return listed(json!({"ok": false, "path": rel}), &[Msg::new("tools.weapons.file.notGameFile", "That isn't a game file a weapon can name (a plain path under models/, sound/ or sprites/).")]);
     }
-    let candidates = [game_dir.join(&rel), hl.join("cstrike").join(&rel), hl.join("valve").join(&rel)];
-    let Some(p) = candidates.iter().find(|p| p.is_file()) else {
+    let Some((folder, p)) = find_game_file(game_dir, hl, &rel) else {
         return listed(json!({"ok": false, "path": rel}), &[Msg::new("tools.weapons.file.missing", "The game doesn't have {{file}}.").arg("file", &rel)]);
     };
+    let p = &p;
     // (in the game's own folders, not this mod's: a stock file; only Custom ones travel)
-    let custom = !crate::fastdl::valves(&rel) && p.starts_with(game_dir);
+    let custom = !crate::fastdl::valves(&rel) && game_dir.file_name().is_some_and(|g| folder == g.to_string_lossy() || folder == format!("{}_downloads", g.to_string_lossy()));
     let size = std::fs::metadata(p).map(|m| m.len()).unwrap_or(0);
     let low = rel.to_ascii_lowercase();
     let mut problems: Vec<Msg> = Vec::new();
@@ -151,7 +151,98 @@ fn listed(mut v: Value, problems: &[Msg]) -> Value {
 }
 
 fn candidates_for(game_dir: &Path, hl: &Path, rel: &str) -> Option<Vec<u8>> {
-    [game_dir.join(rel), hl.join("cstrike").join(rel), hl.join("valve").join(rel)].iter().find(|p| p.is_file()).and_then(|p| std::fs::read(p).ok())
+    find_game_file(game_dir, hl, rel).and_then(|(_, p)| std::fs::read(p).ok())
+}
+
+/// The folders the game reads a weapon's files from, in its order: its own (`game_dir`), its
+/// downloads, CS's for Condition Zero, Half-Life's. (folder name, folder)
+pub fn game_folders(game_dir: &Path, hl: &Path) -> Vec<(String, std::path::PathBuf)> {
+    let game = game_dir.file_name().map(|g| g.to_string_lossy().to_string()).unwrap_or_else(|| "cstrike".into());
+    let mut out = vec![(game.clone(), game_dir.to_path_buf())];
+    out.extend(super::creatures::search_dirs(hl, &game).into_iter().filter(|(n, _)| *n != game));
+    out
+}
+
+/// Where the game finds a file a weapon names: the first of its folders that has it, in any
+/// letter case (a model the picker lists is always found here too).
+pub fn find_game_file(game_dir: &Path, hl: &Path, rel: &str) -> Option<(String, std::path::PathBuf)> {
+    if !weapons::safe_rel(rel) {
+        return None;
+    }
+    super::creatures::find_in(&game_folders(game_dir, hl), rel)
+}
+
+/// The weapons (yours, and the community's installed ones) that name a game file, by name and
+/// shown name: what removing or replacing that file touches.
+pub fn weapons_using(game_dir: &Path, rel: &str) -> Vec<Value> {
+    let text = weapons::read_text(&game_dir.join(weapons::FILE_REL)).ok().flatten().unwrap_or_default();
+    let (own, installed) = weapons::split(&text);
+    let want = rel.replace('\\', "/").to_ascii_lowercase();
+    let mut out: Vec<Value> = Vec::new();
+    for w in own.iter().chain(installed.iter().map(|(w, _)| w)) {
+        if super::weaponsend::files_of(w).iter().any(|f| f.to_ascii_lowercase() == want) && !out.iter().any(|x| x["name"] == json!(w.name)) {
+            out.push(json!({"name": w.name, "display": w.display}));
+        }
+    }
+    out
+}
+
+/// The custom place the pickers' Import puts models in (anything there is the player's own).
+const IMPORTED_DIR: &str = "models/custom/";
+/// At most this many models in the picker's list.
+const MAX_LISTED_MODELS: usize = 8000;
+
+/// Weapon Studio's model picker: every model in the game's folders (models/ and the folders under
+/// it, custom/ too), weapon models (v_, p_, w_) included, with who has each, which slot its name
+/// is for, whether it's one you added (`yours`: it can be replaced and removed here) and the
+/// weapons that use it.
+pub fn weapon_models(hl: &Path, game: &str, app: &Path) -> Vec<Value> {
+    let game_dir = hl.join(game);
+    let imported = super::creatures::imported_models(app);
+    // (each weapon's files, once, for usedBy)
+    let text = weapons::read_text(&game_dir.join(weapons::FILE_REL)).ok().flatten().unwrap_or_default();
+    let (own, installed) = weapons::split(&text);
+    let uses: Vec<(String, String, Vec<String>)> = own
+        .iter()
+        .chain(installed.iter().map(|(w, _)| w))
+        .map(|w| (w.name.clone(), w.display.clone(), super::weaponsend::files_of(w).into_iter().map(|f| f.to_ascii_lowercase()).collect()))
+        .collect();
+    let mut files = super::creatures::model_files(hl, game);
+    // (too many: weapon models and yours first, then the game's own folders' before downloads)
+    if files.len() > MAX_LISTED_MODELS {
+        let weaponish = |m: &super::creatures::ModelFile| {
+            let low = m.rel.to_ascii_lowercase();
+            let file = low.rsplit('/').next().unwrap_or("").to_string();
+            ["v_", "p_", "w_"].iter().any(|p| file.starts_with(p)) || low.starts_with(IMPORTED_DIR)
+        };
+        files.sort_by_key(|m| (!weaponish(m), m.folder.ends_with("_downloads")));
+        files.truncate(MAX_LISTED_MODELS);
+        files.sort_by(|a, b| a.rel.to_lowercase().cmp(&b.rel.to_lowercase()));
+    }
+    files
+        .into_iter()
+        .map(|m| {
+            let low = m.rel.to_ascii_lowercase();
+            let file = low.rsplit('/').next().unwrap_or("");
+            let slot = ["v", "p", "w"].into_iter().find(|p| file.starts_with(&format!("{p}_"))).unwrap_or("");
+            let stock = crate::tools::doctor::is_stock(&low, game);
+            let (kind, note) = if m.folder == "valve" {
+                super::creatures::availability(&m.folder, &m.rel, &imported)
+            } else if stock && !m.folder.ends_with("_downloads") {
+                ("game", super::creatures::NOTE_GAME)
+            } else {
+                ("custom", super::creatures::NOTE_CUSTOM)
+            };
+            let yours = m.folder == game && !stock && (low.starts_with(IMPORTED_DIR) || imported.contains(&format!("{}/{low}", m.folder)));
+            let used: Vec<Value> = uses.iter().filter(|(_, _, f)| f.contains(&low)).map(|(n, d, _)| json!({"name": n, "display": d})).collect();
+            let mut v = json!({"path": m.rel, "folder": m.folder, "kind": kind, "note": note, "slot": slot, "yours": yours, "usedBy": used, "size": std::fs::metadata(&m.path).map(|x| x.len()).unwrap_or(0)});
+            // (yours: every file Remove takes away, its own texture and sequence files too)
+            if yours {
+                v["files"] = json!(super::assetimport::removal_set(hl, game, &m.rel).map(|set| set.into_iter().map(|(r, _)| r).collect::<Vec<_>>()).unwrap_or_else(|| vec![m.rel.clone()]));
+            }
+            v
+        })
+        .collect()
 }
 
 /// How many models and sounds the weapons add to what the game precaches, against the engine's
@@ -197,6 +288,65 @@ mod tests {
             b[at + i * 176..at + i * 176 + s.len()].copy_from_slice(s.as_bytes());
         }
         b
+    }
+
+    fn scratch(tag: &str) -> std::path::PathBuf {
+        let hl = std::env::temp_dir().join(format!("ls-wsmodels-{tag}-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&hl);
+        for d in ["cstrike/models/custom", "cstrike_downloads/models/maps", "valve/models"] {
+            std::fs::create_dir_all(hl.join(d)).unwrap();
+        }
+        hl
+    }
+
+    /// (player report, 2.0.1: "it won't detect the model and won't show it on lists despite it
+    /// being in the files") Weapon Studio's picker read Creature Studio's list, which leaves out
+    /// every v_, p_ and w_ model, so no weapon model (the game's, a downloaded one or one imported
+    /// a minute ago) was ever on it. Its own list has them all: each with the slot its name is for,
+    /// yours (can be replaced and removed) and the weapons using it; textures files aren't picks.
+    #[test]
+    fn the_weapon_picker_lists_every_weapon_model_and_your_imports() {
+        let hl = scratch("list");
+        let mdl = fake_mdl(10, &["idle"]);
+        for f in ["cstrike/models/v_ak47.mdl", "cstrike/models/custom/V_Gun.mdl", "cstrike/models/custom/V_GunT.mdl", "cstrike/models/custom/p_gun.mdl", "cstrike_downloads/models/maps/w_crate.mdl", "valve/models/v_crowbar.mdl", "cstrike/models/zombie.mdl"] {
+            std::fs::write(hl.join(f), &mdl).unwrap();
+        }
+        let ini = hl.join("cstrike").join(weapons::FILE_REL);
+        std::fs::create_dir_all(ini.parent().unwrap()).unwrap();
+        std::fs::write(&ini, "[gun]\nname = Gun\nbase = ak47\nmodel_v = models/custom/V_Gun.mdl\n").unwrap();
+        // (before: the creature list, the picker's old source, has none of them)
+        let creature: Vec<String> = super::super::creatures::list_models(&hl, "cstrike", &hl.join("app")).iter().map(|m| m["path"].as_str().unwrap().to_string()).collect();
+        assert_eq!(creature, ["models/zombie.mdl"]);
+        let list = weapon_models(&hl, "cstrike", &hl.join("app"));
+        let paths: Vec<&str> = list.iter().map(|m| m["path"].as_str().unwrap()).collect();
+        assert_eq!(paths, ["models/custom/p_gun.mdl", "models/custom/V_Gun.mdl", "models/maps/w_crate.mdl", "models/v_ak47.mdl", "models/v_crowbar.mdl", "models/zombie.mdl"]);
+        let at = |p: &str| list.iter().find(|m| m["path"] == p).unwrap().clone();
+        let gun = at("models/custom/V_Gun.mdl");
+        assert_eq!((gun["slot"].as_str(), gun["yours"].as_bool(), gun["kind"].as_str()), (Some("v"), Some(true), Some("custom")));
+        assert_eq!(gun["usedBy"][0]["name"], "gun");
+        assert_eq!((at("models/v_ak47.mdl")["kind"].as_str(), at("models/v_ak47.mdl")["yours"].as_bool()), (Some("game"), Some(false)));
+        assert_eq!((at("models/maps/w_crate.mdl")["folder"].as_str(), at("models/maps/w_crate.mdl")["yours"].as_bool(), at("models/maps/w_crate.mdl")["slot"].as_str()), (Some("cstrike_downloads"), Some(false), Some("w")));
+        assert_eq!(at("models/v_crowbar.mdl")["kind"], "hl");
+        let _ = std::fs::remove_dir_all(&hl);
+    }
+
+    /// A model the picker lists (a downloaded one, in cstrike_downloads) is one the file check and
+    /// the save's missing-file note find too: they looked in the game's folder, cstrike and valve
+    /// only, so a picked model was called missing.
+    #[test]
+    fn a_model_in_the_downloads_folder_is_found_by_the_checks() {
+        let hl = scratch("dl");
+        std::fs::write(hl.join("cstrike_downloads/models/maps/w_crate.mdl"), fake_mdl(10, &["idle"])).unwrap();
+        let r = check_file(&hl.join("cstrike"), &hl, "models/maps/w_crate.mdl", "model_w", "ak47");
+        assert_eq!(r["ok"], true, "{r}");
+        assert_eq!(r["custom"], true, "a downloaded model isn't one of the game's own: {r}");
+        let f = weapons::Files { hl: hl.clone(), game: "cstrike".into(), dir: hl.join("cstrike"), label: String::new() };
+        let mut w = weapons::defaults("crate");
+        w.model_w = "models/maps/w_crate.mdl".into();
+        assert!(weapons::missing_files(&f, &w).is_empty());
+        w.model_w = "models/maps/w_nothere.mdl".into();
+        assert_eq!(weapons::missing_files(&f, &w).len(), 1);
+        let _ = std::fs::remove_dir_all(&hl);
     }
 
     #[test]

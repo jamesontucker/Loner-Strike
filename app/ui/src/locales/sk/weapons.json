@@ -411,7 +411,8 @@
     "noFit": "{{list}} sa nezmestí do režimu {{mode}}: jeho zoznam je plný",
     "unread": "zoznam režimu {{mode}} sa nepodarilo prečítať, takže ostáva tak, ako je",
     "failed": "Nepodarilo sa. Nič sa nezmenilo.",
-    "stillNamed": "{{list}} ju tam stále uvádzajú (nerozdali by nič)"
+    "stillNamed": "{{list}} ju tam stále uvádzajú (nerozdali by nič)",
+    "resultUpdated": "aktualizované {{list}} (nahradené tu od posledného odoslania)"
   },
   "default": "predvolené",
   "none": "Žiadne",
@@ -842,5 +843,18 @@
     "also": "Nastavené aj v Pokročilých",
     "changed": "nastavené"
   },
-  "predictNote": "Online sa výstrely vlastnej zbrane ukážu o jeden ping neskôr: hry hráčov ich nevedia predvídať, takže ich prehráva server. Kto hostuje zo stránky Hrať, nečaká vôbec."
+  "predictNote": "Online sa výstrely vlastnej zbrane ukážu o jeden ping neskôr: hry hráčov ich nevedia predvídať, takže ich prehráva server. Kto hostuje zo stránky Hrať, nečaká vôbec.",
+  "modelPick": {
+    "search": "Hľadať modely: v_, ak47, custom/…",
+    "usedBy": "Používa: {{users}}",
+    "removeTitle": "Odobrať {{file}} z hry",
+    "removeAsk": "Odobrať {{file}} z hry? Zostane záloha a kedykoľvek ho môžeš importovať znova.",
+    "removeFailed": "Model sa nepodarilo odobrať.",
+    "removed": "{{file}} odobraný z hry.",
+    "more": "Zobrazené {{shown}} z {{total}}. Zvyšok nájdeš hľadaním.",
+    "removing": "Odoberanie…",
+    "removeAskUsed_one": "Odobrať {{file}} z hry? Používa ho: {{users}}; vráti sa k modelu svojej základne, kým nevyberieš iný. Zostane záloha.",
+    "removeAskUsed_few": "Odobrať {{file}} z hry? Používa ho: {{users}}; vrátia sa k modelu svojej základne, kým nevyberieš iný. Zostane záloha.",
+    "removeAskUsed_other": "Odobrať {{file}} z hry? Používa ho: {{users}}; vrátia sa k modelu svojej základne, kým nevyberieš iný. Zostane záloha."
+  }
 }

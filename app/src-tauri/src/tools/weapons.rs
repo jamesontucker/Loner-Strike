@@ -1089,10 +1089,11 @@ fn stock_hud(f: &Files, base: &str) -> Option<String> {
     None
 }
 
-/// Does a game file exist (the game's folder, cstrike, or Half-Life's)?
-/// (never outside them: a path that isn't one a weapon may name isn't looked for)
+/// Does a game file exist (the game's folder, its downloads, cstrike's, or Half-Life's, in any
+/// letter case, as the picker lists them)? (never outside them: a path that isn't one a weapon may
+/// name isn't looked for)
 fn game_has(f: &Files, rel: &str) -> bool {
-    safe_rel(rel) && [f.dir.clone(), f.hl.join("cstrike"), f.hl.join("valve")].iter().any(|d| d.join(rel).is_file())
+    super::weaponassets::find_game_file(&f.dir, &f.hl, rel).is_some()
 }
 
 /// Files a weapon names that the game doesn't have.
@@ -1852,6 +1853,18 @@ pub fn routes() -> Router<Shared> {
         .route("/api/tools/weapons/live", get(api_live))
         .route("/api/tools/weapons/give", post(api_give))
         .route("/api/tools/weapons/names", get(api_names))
+        .route("/api/tools/weapons/models", get(api_models))
+}
+
+/// The model picker's list (weaponassets::weapon_models).
+async fn api_models(State(st): State<Shared>) -> Response {
+    match target(&st) {
+        Ok((g, f)) => {
+            let app = g.app.clone();
+            blocking(move || Ok(json!({"models": super::weaponassets::weapon_models(&f.hl, &f.game, &app)}))).await
+        }
+        Err(e) => answer(Err(e)),
+    }
 }
 
 #[cfg(test)]

@@ -2181,7 +2181,17 @@
       "theFilePickerIsntAvailable": "檔案選擇器無法使用。",
       "theGameHasItsOwn": "遊戲本身已有名為 {{file}} 的檔案。請換個名稱。",
       "thisServerIsOnAnother": "這個伺服器在另一台電腦上：請在那裡加入檔案。",
-      "tooManyFilesAtOnce": "一次的檔案太多了。"
+      "tooManyFilesAtOnce": "一次的檔案太多了。",
+      "nameTooLong": "這個名稱對遊戲來說太長了：最多 {{max}} 個字元（含副檔名）。",
+      "cantReplace": "只能取代你自己加入的檔案。請換個名稱。",
+      "replacedInGame": "已取代遊戲中的 {{file}}。所有使用它的內容都會用上新的。",
+      "couldntReplace": "無法取代 {{file}}（{{reason}}）。",
+      "notYoursToRemove": "這裡只能移除你自己加入的檔案（遊戲內建的和下載的檔案會保留）。",
+      "notInGame": "該檔案已不在遊戲中。",
+      "removedFromGame": "已從遊戲中移除 {{file}}。",
+      "pickAgain": "該檔案已不再等待：請重新匯入。",
+      "tokenAlone": "透過權杖匯入不接受其他檔案。",
+      "pickAlone": "透過檔案選擇器匯入不接受其他檔案。"
     },
     "assets": {
       "added": "已加入 {{path}}。",

@@ -408,7 +408,8 @@
     "noFit": "{{list}} {{mode}} rejiminə sığmır: onun siyahısı doludur",
     "unread": "{{mode}} rejiminin siyahısını oxumaq alınmadı, ona görə olduğu kimi qalır",
     "failed": "Alınmadı. Heç nə dəyişdirilmədi.",
-    "stillNamed": "{{list}} orada hələ onun adını çəkir (heç nə verməyəcəklər)"
+    "stillNamed": "{{list}} orada hələ onun adını çəkir (heç nə verməyəcəklər)",
+    "resultUpdated": "{{list}} yeniləndi (son göndərişdən bəri burada əvəz edildi)"
   },
   "default": "standart",
   "none": "Yoxdur",
@@ -837,5 +838,17 @@
     "also": "«Əlavə ayarlar» bölməsində də təyin olunub",
     "changed": "təyin olunub"
   },
-  "predictNote": "Onlayn oyunda xüsusi silahın atəşləri bir ping gecikmə ilə görünür: oyunçuların oyunları onları qabaqcadan hesablaya bilmir, ona görə onları server oynadır. «Oyna» ilə oyunu açan heç bir gecikmə görmür."
+  "predictNote": "Onlayn oyunda xüsusi silahın atəşləri bir ping gecikmə ilə görünür: oyunçuların oyunları onları qabaqcadan hesablaya bilmir, ona görə onları server oynadır. «Oyna» ilə oyunu açan heç bir gecikmə görmür.",
+  "modelPick": {
+    "search": "Model axtar: v_, ak47, custom/…",
+    "usedBy": "İstifadə edir: {{users}}",
+    "removeTitle": "{{file}} faylını oyundan sil",
+    "removeAsk": "{{file}} oyundan silinsin? Ehtiyat nüsxəsi qalır və istənilən vaxt yenidən idxal edə bilərsiniz.",
+    "removeFailed": "Model silinə bilmədi.",
+    "removed": "{{file}} oyundan silindi.",
+    "more": "{{total}} içindən {{shown}} göstərilir. Qalanını axtarışla tapın.",
+    "removing": "Silinir…",
+    "removeAskUsed_one": "{{file}} oyundan silinsin? {{users}} onu istifadə edir; siz başqasını seçənə qədər öz bazalarının modelinə qayıdırlar. Ehtiyat nüsxəsi qalır.",
+    "removeAskUsed_other": "{{file}} oyundan silinsin? {{users}} onu istifadə edir; siz başqasını seçənə qədər öz bazalarının modelinə qayıdırlar. Ehtiyat nüsxəsi qalır."
+  }
 }

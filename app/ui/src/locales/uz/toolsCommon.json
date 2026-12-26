@@ -720,5 +720,12 @@
     "startingWeapon": "O‘yin ishga tushirilmoqda. Uni ZP’ning extra item’i sifatida sotib oling: /zpmenu deb yozing.",
     "inSaved": "«{{name}}» qo‘shildi. U keyingi karta bilan yuklanadi. {{how}}",
     "sideShown": "U zombi rejimida: odamlar, zombilar yoki ikkalasi ham uni ola oladimi, belgilang."
-  }
+  },
+  "takenYours": "{{name}} ni avval qo'shgansiz. Uni shu bilan almashtiring (eskisining zaxira nusxasi qoladi) yoki buni boshqa nom bilan olib keling.",
+  "replacedFile": "{{file}} almashtirildi: uni ishlatadigan hamma narsada endi yangisi bor.",
+  "couldntReplaceFile": "Faylni almashtirib bo'lmadi.",
+  "replaceIt": "Almashtirish",
+  "replacing": "Almashtirilmoqda…",
+  "takenYoursUsed_one": "{{name}} ni avval qo'shgansiz va uni ishlatadi: {{users}}. Uni shu bilan almashtiring (ular yangisini oladi, eskisining zaxira nusxasi qoladi) yoki buni boshqa nom bilan olib keling.",
+  "takenYoursUsed_other": "{{name}} ni avval qo'shgansiz va uni ishlatadi: {{users}}. Uni shu bilan almashtiring (ular yangisini oladi, eskisining zaxira nusxasi qoladi) yoki buni boshqa nom bilan olib keling."
 }

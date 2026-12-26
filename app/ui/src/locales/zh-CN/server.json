@@ -2181,7 +2181,17 @@
       "theFilePickerIsntAvailable": "文件选择器不可用。",
       "theGameHasItsOwn": "游戏自己有一个叫 {{file}} 的文件。请换个名字。",
       "thisServerIsOnAnother": "这个服务器在另一台电脑上：请在那边给它添加文件。",
-      "tooManyFilesAtOnce": "一次选的文件太多了。"
+      "tooManyFilesAtOnce": "一次选的文件太多了。",
+      "nameTooLong": "这个名字对游戏来说太长了：最多 {{max}} 个字符（含扩展名）。",
+      "cantReplace": "只能替换你自己添加的文件。请换个名字。",
+      "replacedInGame": "已替换游戏中的 {{file}}。所有使用它的内容都会用上新的。",
+      "couldntReplace": "无法替换 {{file}}（{{reason}}）。",
+      "notYoursToRemove": "这里只能移除你自己添加的文件（游戏自带的和下载的文件会保留）。",
+      "notInGame": "该文件已不在游戏中。",
+      "removedFromGame": "已从游戏中移除 {{file}}。",
+      "pickAgain": "该文件已不再等待：请重新导入。",
+      "tokenAlone": "通过令牌导入不接受其他文件。",
+      "pickAlone": "通过文件选择器导入不接受其他文件。"
     },
     "assets": {
       "added": "已添加 {{path}}。",

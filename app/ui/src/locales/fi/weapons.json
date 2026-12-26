@@ -408,7 +408,8 @@
     "noFit": "{{list}} ei mahdu tilaan {{mode}}: sen lista on täynnä",
     "unread": "tilan {{mode}} listaa ei voitu lukea, joten se pysyy ennallaan",
     "failed": "Se ei onnistunut. Mitään ei muutettu.",
-    "stillNamed": "tilat, jotka mainitsevat sen siellä yhä: {{list}} (ne eivät jakaisi mitään)"
+    "stillNamed": "tilat, jotka mainitsevat sen siellä yhä: {{list}} (ne eivät jakaisi mitään)",
+    "resultUpdated": "päivitetty {{list}} (korvattu täällä edellisen lähetyksen jälkeen)"
   },
   "default": "oletus",
   "none": "Ei mitään",
@@ -837,5 +838,17 @@
     "also": "Asetettu myös Lisäasetuksissa",
     "changed": "asetettu"
   },
-  "predictNote": "Verkossa oman aseen laukaukset näkyvät pingin verran myöhässä: pelaajien pelit eivät voi ennakoida niitä, joten palvelin toistaa ne. Pelaa-sivulta isännöivä ei huomaa viivettä."
+  "predictNote": "Verkossa oman aseen laukaukset näkyvät pingin verran myöhässä: pelaajien pelit eivät voi ennakoida niitä, joten palvelin toistaa ne. Pelaa-sivulta isännöivä ei huomaa viivettä.",
+  "modelPick": {
+    "search": "Hae malleja: v_, ak47, custom/…",
+    "usedBy": "Käyttäjät: {{users}}",
+    "removeTitle": "Poista {{file}} pelistäsi",
+    "removeAsk": "Poistetaanko {{file}} pelistäsi? Siitä jää varmuuskopio, ja voit tuoda sen uudelleen milloin vain.",
+    "removeFailed": "Mallia ei voitu poistaa.",
+    "removed": "{{file}} poistettu pelistäsi.",
+    "more": "Näytetään {{shown}}/{{total}}. Hae löytääksesi loput.",
+    "removing": "Poistetaan…",
+    "removeAskUsed_one": "Poistetaanko {{file}} pelistäsi? {{users}} käyttää sitä ja palaa pohjansa omaan malliin, kunnes valitset toisen. Siitä jää varmuuskopio.",
+    "removeAskUsed_other": "Poistetaanko {{file}} pelistäsi? {{users}} käyttävät sitä ja palaavat pohjansa omaan malliin, kunnes valitset toisen. Siitä jää varmuuskopio."
+  }
 }

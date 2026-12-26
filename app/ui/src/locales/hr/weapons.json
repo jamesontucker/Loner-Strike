@@ -411,7 +411,8 @@
     "noFit": "{{list}}: ne stane u način {{mode}}, popis je pun",
     "unread": "popis načina {{mode}} nije se mogao pročitati, pa ostaje kakav jest",
     "failed": "Nije uspjelo. Ništa nije promijenjeno.",
-    "stillNamed": "ondje ga još navode: {{list}} (ne bi dijelili ništa)"
+    "stillNamed": "ondje ga još navode: {{list}} (ne bi dijelili ništa)",
+    "resultUpdated": "ažurirano {{list}} (zamijenjeno ovdje od zadnjeg slanja)"
   },
   "default": "zadano",
   "none": "Bez",
@@ -842,5 +843,18 @@
     "also": "Postavljeno i u prikazu „Napredno“",
     "changed": "postavljeno"
   },
-  "predictNote": "Online se hici vlastitog oružja vide s kašnjenjem od jednog pinga: igre igrača ih ne mogu predvidjeti, pa ih izvodi server. Host igre sa stranice Igraj nema kašnjenja."
+  "predictNote": "Online se hici vlastitog oružja vide s kašnjenjem od jednog pinga: igre igrača ih ne mogu predvidjeti, pa ih izvodi server. Host igre sa stranice Igraj nema kašnjenja.",
+  "modelPick": {
+    "search": "Pretraži modele: v_, ak47, custom/…",
+    "usedBy": "Koriste ga: {{users}}",
+    "removeTitle": "Ukloni {{file}} iz igre",
+    "removeAsk": "Ukloniti {{file}} iz igre? Ostaje sigurnosna kopija, a možete ga ponovno uvesti bilo kada.",
+    "removeFailed": "Nije moguće ukloniti model.",
+    "removed": "{{file}} je uklonjen iz igre.",
+    "more": "Prikazano {{shown}} od {{total}}. Pretražite za ostale.",
+    "removing": "Uklanjanje…",
+    "removeAskUsed_one": "Ukloniti {{file}} iz igre? Koristi ga: {{users}}; vraća se na model svoje osnove dok ne odaberete drugi. Ostaje sigurnosna kopija.",
+    "removeAskUsed_few": "Ukloniti {{file}} iz igre? Koriste ga: {{users}}; vraćaju se na model svoje osnove dok ne odaberete drugi. Ostaje sigurnosna kopija.",
+    "removeAskUsed_other": "Ukloniti {{file}} iz igre? Koriste ga: {{users}}; vraćaju se na model svoje osnove dok ne odaberete drugi. Ostaje sigurnosna kopija."
+  }
 }

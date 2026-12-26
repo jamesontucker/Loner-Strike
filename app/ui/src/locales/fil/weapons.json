@@ -408,7 +408,8 @@
     "noFit": "Hindi kasya ang {{list}} sa {{mode}}: puno na ang listahan nito",
     "unread": "hindi mabasa ang listahan ng {{mode}}, kaya hindi ito ginalaw",
     "failed": "Hindi gumana iyon. Walang nabago.",
-    "stillNamed": "nakapangalan pa rin ito roon sa {{list}} (wala silang maibibigay)"
+    "stillNamed": "nakapangalan pa rin ito roon sa {{list}} (wala silang maibibigay)",
+    "resultUpdated": "in-update ang {{list}} (pinalitan dito mula sa huling pagpapadala)"
   },
   "default": "default",
   "none": "Wala",
@@ -837,5 +838,17 @@
     "also": "Naka-set din, sa Advanced",
     "changed": "naka-set"
   },
-  "predictNote": "Online, nakikita ang tira ng custom weapon nang isang ping na huli: hindi ito kayang i-predict ng game ng mga player, kaya ang server ang nagpapatakbo nito. Walang hintay para sa host sa Maglaro."
+  "predictNote": "Online, nakikita ang tira ng custom weapon nang isang ping na huli: hindi ito kayang i-predict ng game ng mga player, kaya ang server ang nagpapatakbo nito. Walang hintay para sa host sa Maglaro.",
+  "modelPick": {
+    "search": "Maghanap ng model: v_, ak47, custom/…",
+    "usedBy": "Ginagamit ng {{users}}",
+    "removeTitle": "Alisin ang {{file}} sa laro mo",
+    "removeAsk": "Alisin ang {{file}} sa laro mo? May backup ito, at puwede mo itong i-import ulit anumang oras.",
+    "removeFailed": "Hindi maalis ang model.",
+    "removed": "Inalis ang {{file}} sa laro mo.",
+    "more": "Ipinapakita ang {{shown}} sa {{total}}. Maghanap para makita ang iba.",
+    "removing": "Inaalis…",
+    "removeAskUsed_one": "Alisin ang {{file}} sa laro mo? Ginagamit ito ng {{users}} at babalik sila sa sariling model ng kanilang base hanggang pumili ka ng iba. May backup ito.",
+    "removeAskUsed_other": "Alisin ang {{file}} sa laro mo? Ginagamit ito ng {{users}} at babalik sila sa sariling model ng kanilang base hanggang pumili ka ng iba. May backup ito."
+  }
 }

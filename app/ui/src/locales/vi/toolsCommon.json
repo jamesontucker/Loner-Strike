@@ -684,5 +684,11 @@
     "startingWeapon": "Đang mở game. Mua nó như một extra item của ZP: gõ /zpmenu.",
     "inSaved": "{{name}} đã vào. Nó được tải cùng map tiếp theo. {{how}}",
     "sideShown": "Nó đang ở trong một chế độ zombie: đặt xem con người, zombie hay cả hai được dùng nó."
-  }
+  },
+  "takenYours": "Bạn đã thêm {{name}} trước đây. Thay bằng tệp này (bản cũ được sao lưu), hoặc đưa tệp này vào với tên khác.",
+  "replacedFile": "Đã thay {{file}}: mọi thứ dùng nó giờ có bản mới.",
+  "couldntReplaceFile": "Không thay được tệp.",
+  "replaceIt": "Thay",
+  "replacing": "Đang thay thế…",
+  "takenYoursUsed_other": "Bạn đã thêm {{name}} trước đây, và {{users}} đang dùng nó. Thay bằng tệp này (họ nhận bản mới, bản cũ được sao lưu), hoặc đưa tệp này vào với tên khác."
 }

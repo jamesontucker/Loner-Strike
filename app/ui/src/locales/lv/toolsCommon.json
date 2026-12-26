@@ -756,5 +756,13 @@
     "startingWeapon": "Palaiž spēli. Nopērc to kā ZP papildu priekšmetu: raksti /zpmenu.",
     "inSaved": "Pievienots: {{name}}. Ielādēsies ar nākamo karti. {{how}}",
     "sideShown": "Tas ir zombiju režīmā: iestati, vai par to var būt cilvēki, zombiji vai abi."
-  }
+  },
+  "takenYours": "{{name}} jau esi pievienojis. Aizstāj to ar šo (vecais paliek rezerves kopijā) vai ienes šo ar citu nosaukumu.",
+  "replacedFile": "{{file}} aizstāts: visam, kas to izmanto, ir jaunais.",
+  "couldntReplaceFile": "Neizdevās aizstāt failu.",
+  "replaceIt": "Aizstāt",
+  "replacing": "Aizstāj…",
+  "takenYoursUsed_zero": "{{name}} jau esi pievienojis, un to izmanto: {{users}}. Aizstāj to ar šo (viņi saņems jauno, vecais paliek rezerves kopijā) vai ienes šo ar citu nosaukumu.",
+  "takenYoursUsed_one": "{{name}} jau esi pievienojis, un to izmanto: {{users}}. Aizstāj to ar šo (viņi saņems jauno, vecais paliek rezerves kopijā) vai ienes šo ar citu nosaukumu.",
+  "takenYoursUsed_other": "{{name}} jau esi pievienojis, un to izmanto: {{users}}. Aizstāj to ar šo (viņi saņems jauno, vecais paliek rezerves kopijā) vai ienes šo ar citu nosaukumu."
 }

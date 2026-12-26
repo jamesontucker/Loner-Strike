@@ -720,5 +720,12 @@
     "startingWeapon": "Avvio del gioco. Compralo come extra item di ZP: scrivi /zpmenu.",
     "inSaved": "{{name}} è dentro. Si carica con la prossima mappa. {{how}}",
     "sideShown": "È in una modalità zombie: imposta se possono esserlo gli umani, gli zombie o entrambi."
-  }
+  },
+  "takenYours": "Hai già aggiunto {{name}}. Sostituiscilo con questo (del vecchio resta una copia) o importa questo con un altro nome.",
+  "replacedFile": "{{file}} sostituito: tutto ciò che lo usa ha quello nuovo.",
+  "couldntReplaceFile": "Impossibile sostituire il file.",
+  "replaceIt": "Sostituiscilo",
+  "replacing": "Sostituzione…",
+  "takenYoursUsed_one": "Hai già aggiunto {{name}} e {{users}} lo usa. Sostituiscilo con questo (l'arma riceve quello nuovo, del vecchio resta una copia) o importa questo con un altro nome.",
+  "takenYoursUsed_other": "Hai già aggiunto {{name}} e {{users}} lo usano. Sostituiscilo con questo (riceveranno il nuovo, del vecchio resta una copia) o importa questo con un altro nome."
 }

@@ -2214,7 +2214,17 @@
       "theFilePickerIsntAvailable": "Hindi available ang file picker.",
       "theGameHasItsOwn": "May sariling file ang game na {{file}} ang pangalan. Pumili ng ibang pangalan.",
       "thisServerIsOnAnother": "Nasa ibang computer ang server na ito: doon magdagdag ng files.",
-      "tooManyFilesAtOnce": "Masyadong maraming file nang sabay."
+      "tooManyFilesAtOnce": "Masyadong maraming file nang sabay.",
+      "nameTooLong": "Masyadong mahaba ang pangalan para sa laro: hanggang {{max}} character lang (kasama ang extension).",
+      "cantReplace": "Ang file na ikaw mismo ang nagdagdag lang ang puwedeng palitan. Pumili ng ibang pangalan.",
+      "replacedInGame": "Pinalitan ang {{file}} sa laro mo. Lahat ng gumagamit nito ay makakakuha ng bago.",
+      "couldntReplace": "Hindi mapalitan ang {{file}} ({{reason}}).",
+      "notYoursToRemove": "Dito, ang mga file na ikaw mismo ang nagdagdag lang ang puwedeng alisin (nananatili ang sariling file ng laro at ang mga na-download).",
+      "notInGame": "Wala na sa laro mo ang file na iyon.",
+      "removedFromGame": "Inalis ang {{file}} sa laro mo.",
+      "pickAgain": "Hindi na naghihintay ang file na iyon: i-import ulit.",
+      "tokenAlone": "Ang pag-import gamit ang token ay hindi tumatanggap ng ibang file.",
+      "pickAlone": "Ang pag-import mula sa file picker ay hindi tumatanggap ng ibang file."
     },
     "assets": {
       "added": "Naidagdag ang {{path}}.",

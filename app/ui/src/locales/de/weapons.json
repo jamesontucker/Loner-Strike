@@ -408,7 +408,8 @@
     "noFit": "{{list}} passt nicht in {{mode}}: Seine Liste ist voll",
     "unread": "die Liste von {{mode}} ließ sich nicht lesen, deshalb bleibt sie, wie sie ist",
     "failed": "Das hat nicht geklappt. Nichts wurde geändert.",
-    "stillNamed": "{{list}} nennen sie dort noch (sie würden nichts ausgeben)"
+    "stillNamed": "{{list}} nennen sie dort noch (sie würden nichts ausgeben)",
+    "resultUpdated": "{{list}} aktualisiert (hier seit dem letzten Senden ersetzt)"
   },
   "default": "Standard",
   "none": "Keine",
@@ -837,5 +838,17 @@
     "also": "Außerdem gesetzt, unter „Erweitert“",
     "changed": "gesetzt"
   },
-  "predictNote": "Online erscheinen die Schüsse einer eigenen Waffe einen Ping später: Die Spiele der Spieler können sie nicht vorhersagen, also spielt sie der Server ab. Ein Host über „Spielen“ merkt keine Verzögerung."
+  "predictNote": "Online erscheinen die Schüsse einer eigenen Waffe einen Ping später: Die Spiele der Spieler können sie nicht vorhersagen, also spielt sie der Server ab. Ein Host über „Spielen“ merkt keine Verzögerung.",
+  "modelPick": {
+    "search": "Modelle suchen: v_, ak47, custom/…",
+    "usedBy": "Genutzt von {{users}}",
+    "removeTitle": "{{file}} aus deinem Spiel entfernen",
+    "removeAsk": "{{file}} aus deinem Spiel entfernen? Es wird gesichert, und du kannst es jederzeit wieder importieren.",
+    "removeFailed": "Das Modell konnte nicht entfernt werden.",
+    "removed": "{{file}} aus deinem Spiel entfernt.",
+    "more": "{{shown}} von {{total}} angezeigt. Suche, um den Rest zu finden.",
+    "removing": "Wird entfernt…",
+    "removeAskUsed_one": "{{file}} aus deinem Spiel entfernen? {{users}} nutzt es und bekommt wieder das eigene Modell seiner Basis, bis du ein anderes wählst. Es wird gesichert.",
+    "removeAskUsed_other": "{{file}} aus deinem Spiel entfernen? {{users}} nutzen es und bekommen wieder das eigene Modell ihrer Basis, bis du ein anderes wählst. Es wird gesichert."
+  }
 }

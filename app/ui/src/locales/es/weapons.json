@@ -411,7 +411,8 @@
     "noFit": "no hay lugar en {{mode}} para {{list}}: su lista está llena",
     "unread": "no se pudo leer la lista de {{mode}}, así que queda como está",
     "failed": "No funcionó. No se cambió nada.",
-    "stillNamed": "todavía figura allí en {{list}} (no se repartiría nada)"
+    "stillNamed": "todavía figura allí en {{list}} (no se repartiría nada)",
+    "resultUpdated": "{{list}} actualizado (reemplazado aquí desde el último envío)"
   },
   "default": "predeterminado",
   "none": "Ninguno",
@@ -842,5 +843,18 @@
     "also": "También configurado, en Avanzadas",
     "changed": "cambiado"
   },
-  "predictNote": "Online, los disparos de un arma personalizada se ven con un ping de retraso: los juegos de los jugadores no pueden predecirlos, así que los reproduce el servidor. Quien hostea desde Jugar no ve ninguna espera."
+  "predictNote": "Online, los disparos de un arma personalizada se ven con un ping de retraso: los juegos de los jugadores no pueden predecirlos, así que los reproduce el servidor. Quien hostea desde Jugar no ve ninguna espera.",
+  "modelPick": {
+    "search": "Buscar modelos: v_, ak47, custom/…",
+    "usedBy": "Lo usan {{users}}",
+    "removeTitle": "Quitar {{file}} de tu juego",
+    "removeAsk": "¿Quitar {{file}} de tu juego? Se guarda una copia y puedes importarlo de nuevo cuando quieras.",
+    "removeFailed": "No se pudo quitar el modelo.",
+    "removed": "{{file}} quitado de tu juego.",
+    "more": "Se muestran {{shown}} de {{total}}. Busca para encontrar el resto.",
+    "removing": "Quitando…",
+    "removeAskUsed_one": "¿Quitar {{file}} de tu juego? {{users}} lo usa y vuelve al modelo propio de su base hasta que elijas otro. Se guarda una copia.",
+    "removeAskUsed_many": "¿Quitar {{file}} de tu juego? {{users}} lo usan y vuelven al modelo propio de su base hasta que elijas otro. Se guarda una copia.",
+    "removeAskUsed_other": "¿Quitar {{file}} de tu juego? {{users}} lo usan y vuelven al modelo propio de su base hasta que elijas otro. Se guarda una copia."
+  }
 }

@@ -2181,7 +2181,17 @@
       "theFilePickerIsntAvailable": "Pemilih fail tidak tersedia.",
       "theGameHasItsOwn": "Game ada failnya sendiri bernama {{file}}. Pilih nama lain.",
       "thisServerIsOnAnother": "Server ini di komputer lain: tambah fail kepadanya di sana.",
-      "tooManyFilesAtOnce": "Terlalu banyak fail sekali gus."
+      "tooManyFilesAtOnce": "Terlalu banyak fail sekali gus.",
+      "nameTooLong": "Nama itu terlalu panjang untuk permainan: paling banyak {{max}} aksara (dengan sambungan).",
+      "cantReplace": "Hanya fail yang anda tambah sendiri boleh diganti. Pilih nama lain.",
+      "replacedInGame": "{{file}} diganti dalam permainan. Semua yang menggunakannya mendapat yang baharu.",
+      "couldntReplace": "Tidak dapat mengganti {{file}} ({{reason}}).",
+      "notYoursToRemove": "Di sini hanya fail yang anda tambah sendiri boleh dibuang (fail permainan dan yang dimuat turun kekal).",
+      "notInGame": "Fail itu sudah tiada dalam permainan.",
+      "removedFromGame": "{{file}} dibuang daripada permainan.",
+      "pickAgain": "Fail itu tidak lagi menunggu: import semula.",
+      "tokenAlone": "Import melalui token tidak menerima fail lain.",
+      "pickAlone": "Import melalui pemilih fail tidak menerima fail lain."
     },
     "assets": {
       "added": "{{path}} ditambah.",

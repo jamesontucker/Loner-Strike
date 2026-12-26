@@ -2214,7 +2214,17 @@
       "theFilePickerIsntAvailable": "A fájlválasztó nem érhető el.",
       "theGameHasItsOwn": "A játéknak van saját {{file}} nevű fájlja. Válassz másik nevet.",
       "thisServerIsOnAnother": "Ez a szerver egy másik gépen van: ott adj hozzá fájlokat.",
-      "tooManyFilesAtOnce": "Túl sok fájl egyszerre."
+      "tooManyFilesAtOnce": "Túl sok fájl egyszerre.",
+      "nameTooLong": "Ez a név túl hosszú a játéknak: legfeljebb {{max}} karakter (a kiterjesztéssel együtt).",
+      "cantReplace": "Csak saját magad által hozzáadott fájlt lehet lecserélni. Válassz másik nevet.",
+      "replacedInGame": "{{file}} lecserélve a játékban. Minden, ami használja, az újat kapja.",
+      "couldntReplace": "Nem sikerült lecserélni: {{file}} ({{reason}}).",
+      "notYoursToRemove": "Itt csak a saját magad által hozzáadott fájlokat lehet eltávolítani (a játék sajátjai és a letöltöttek maradnak).",
+      "notInGame": "Ez a fájl már nincs a játékban.",
+      "removedFromGame": "{{file}} eltávolítva a játékból.",
+      "pickAgain": "Ez a fájl már nem vár: importáld újra.",
+      "tokenAlone": "A tokenes import más fájlt nem fogad el.",
+      "pickAlone": "A fájlválasztós import más fájlt nem fogad el."
     },
     "assets": {
       "added": "Hozzáadva: {{path}}.",

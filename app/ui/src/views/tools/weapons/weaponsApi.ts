@@ -149,7 +149,7 @@ export const damageAt = (w: Weapon, dist: number) => w.damage * Math.pow(w.range
 
 /** "Send my weapons to…": your servers, and which of your weapons each has. */
 export type ServerWeapons = { id: string; name: string; remote: boolean; game: string; sameGame: boolean; weapons: { name: string; state: "current" | "changed" | "missing" | "theirs" | "gone" }[] };
-export type SendResult = { ok?: boolean; error?: string; message?: string; results: (ModesDone & { id: string; name?: string; ok: boolean; error?: string; types?: string[]; sent?: string[]; removed?: string[]; skipped?: string[]; kept?: string[] })[] };
+export type SendResult = { ok?: boolean; error?: string; message?: string; results: (ModesDone & { id: string; name?: string; ok: boolean; error?: string; types?: string[]; sent?: string[]; removed?: string[]; skipped?: string[]; kept?: string[]; /** files the app had put there that were replaced here since: written over */ updated?: string[] })[] };
 export const weaponServers = (signal?: AbortSignal) => get<{ servers: ServerWeapons[]; error?: string }>("/api/tools/weapons/servers", signal);
 /** `modes`: also turn them on there, in the modes they're on in here; `plans`: what was said it would do
  *  to each server's modes (common/SendModes.tsx). */
@@ -158,3 +158,11 @@ export const sendWeapons = (servers: string[], weapons: string[], remove: string
 /** A file a weapon names, checked (weaponassets.rs): there, header, a v_ model's actions, size. */
 export type AssetCheck = { ok: boolean; path: string; custom?: boolean; size?: number; problems: string[]; sequences?: string[] };
 export const checkAsset = (path: string, slot: string, weapon: string) => post<AssetCheck>("/api/tools/weapons/asset-check", { path, slot, weapon });
+
+/** One model the picker offers (weaponassets.rs weapon_models): `slot` is the one its name is for
+ *  (v_, p_, w_), `yours` a model the player added (it can be replaced and removed), `usedBy` the
+ *  weapons naming it. */
+export type WeaponModel = { path: string; folder: string; kind: "game" | "hl" | "custom"; note: string; slot: "v" | "p" | "w" | ""; yours: boolean; usedBy: { name: string; display: string }[]; size: number; /** yours: every file Remove takes away (its own textures and sequence files too) */ files?: string[] };
+export const weaponModels = (signal?: AbortSignal) => get<{ models: WeaponModel[] }>("/api/tools/weapons/models", signal);
+/** Removes a model the player added (tools/assetimport.rs remove_from_game), with its textures file. */
+export const removeModel = (path: string) => post<{ ok?: boolean; removed?: string[]; message?: string; error?: string }>("/api/tools/assets/remove", { kind: "model", path });

@@ -408,7 +408,8 @@
     "noFit": "{{list}} får inte plats i {{mode}}: listan är full",
     "unread": "kunde inte läsa listan för {{mode}}, så den förblir som den är",
     "failed": "Det fungerade inte. Inget ändrades.",
-    "stillNamed": "{{list}} nämner det fortfarande där (de skulle inte dela ut något)"
+    "stillNamed": "{{list}} nämner det fortfarande där (de skulle inte dela ut något)",
+    "resultUpdated": "uppdaterade {{list}} (ersatt här sedan förra skicket)"
   },
   "default": "standard",
   "none": "Ingen",
@@ -837,5 +838,17 @@
     "also": "Också inställt, under ”Avancerat”",
     "changed": "inställd"
   },
-  "predictNote": "Online syns ett eget vapens skott en ping för sent: spelarnas spel kan inte förutsäga dem, så servern spelar upp dem. Den som hostar från ”Spela” märker ingen fördröjning."
+  "predictNote": "Online syns ett eget vapens skott en ping för sent: spelarnas spel kan inte förutsäga dem, så servern spelar upp dem. Den som hostar från ”Spela” märker ingen fördröjning.",
+  "modelPick": {
+    "search": "Sök modeller: v_, ak47, custom/…",
+    "usedBy": "Används av {{users}}",
+    "removeTitle": "Ta bort {{file}} från ditt spel",
+    "removeAsk": "Ta bort {{file}} från ditt spel? Den säkerhetskopieras, och du kan importera den igen när som helst.",
+    "removeFailed": "Kunde inte ta bort modellen.",
+    "removed": "Tog bort {{file}} från ditt spel.",
+    "more": "Visar {{shown}} av {{total}}. Sök för att hitta resten.",
+    "removing": "Tar bort…",
+    "removeAskUsed_one": "Ta bort {{file}} från ditt spel? {{users}} använder den och går tillbaka till basens egen modell tills du väljer en annan. Den säkerhetskopieras.",
+    "removeAskUsed_other": "Ta bort {{file}} från ditt spel? {{users}} använder den och går tillbaka till basens egen modell tills du väljer en annan. Den säkerhetskopieras."
+  }
 }

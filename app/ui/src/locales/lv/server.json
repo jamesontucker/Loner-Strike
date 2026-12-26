@@ -2247,7 +2247,17 @@
       "theFilePickerIsntAvailable": "Failu izvēle nav pieejama.",
       "theGameHasItsOwn": "Spēlei jau ir savs fails ar nosaukumu {{file}}. Izvēlies citu nosaukumu.",
       "thisServerIsOnAnother": "Šis serveris ir citā datorā: pievieno failus tam tur.",
-      "tooManyFilesAtOnce": "Par daudz failu vienlaikus."
+      "tooManyFilesAtOnce": "Par daudz failu vienlaikus.",
+      "nameTooLong": "Nosaukums spēlei ir par garu: ne vairāk kā {{max}} rakstzīmes (ar paplašinājumu).",
+      "cantReplace": "Aizstāt var tikai paša pievienotu failu. Izvēlies citu nosaukumu.",
+      "replacedInGame": "{{file}} spēlē aizstāts. Viss, kas to izmanto, saņem jauno.",
+      "couldntReplace": "Neizdevās aizstāt {{file}} ({{reason}}).",
+      "notYoursToRemove": "Šeit var noņemt tikai paša pievienotus failus (spēles un lejupielādētie paliek).",
+      "notInGame": "Šī faila spēlē vairs nav.",
+      "removedFromGame": "{{file}} noņemts no spēles.",
+      "pickAgain": "Šis fails vairs negaida: importē to vēlreiz.",
+      "tokenAlone": "Imports ar marķieri nepieņem citus failus.",
+      "pickAlone": "Imports no failu izvēles nepieņem citus failus."
     },
     "assets": {
       "added": "Pievienots {{path}}.",

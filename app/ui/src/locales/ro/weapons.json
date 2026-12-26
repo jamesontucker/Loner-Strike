@@ -411,7 +411,8 @@
     "noFit": "{{list}}: nu mai e loc în {{mode}}, lista e plină",
     "unread": "lista modului {{mode}} nu a putut fi citită, așa că rămâne cum e",
     "failed": "N-a mers. Nu s-a schimbat nimic.",
-    "stillNamed": "încă o au în listă acolo: {{list}} (n-ar da nimic)"
+    "stillNamed": "încă o au în listă acolo: {{list}} (n-ar da nimic)",
+    "resultUpdated": "actualizat {{list}} (înlocuit aici de la ultima trimitere)"
   },
   "default": "implicit",
   "none": "Niciuna",
@@ -842,5 +843,18 @@
     "also": "Mai sunt setate, în Avansat",
     "changed": "setat"
   },
-  "predictNote": "Online, focurile unei arme custom apar cu un ping întârziere: jocul jucătorilor nu le poate prezice, așa că le redă serverul. Cine hostează din „Joacă” nu vede nicio întârziere."
+  "predictNote": "Online, focurile unei arme custom apar cu un ping întârziere: jocul jucătorilor nu le poate prezice, așa că le redă serverul. Cine hostează din „Joacă” nu vede nicio întârziere.",
+  "modelPick": {
+    "search": "Caută modele: v_, ak47, custom/…",
+    "usedBy": "Folosit de {{users}}",
+    "removeTitle": "Elimină {{file}} din joc",
+    "removeAsk": "Elimini {{file}} din joc? Rămâne o copie de rezervă și îl poți importa din nou oricând.",
+    "removeFailed": "Nu s-a putut elimina modelul.",
+    "removed": "{{file}} eliminat din joc.",
+    "more": "Se afișează {{shown}} din {{total}}. Caută ca să le găsești pe celelalte.",
+    "removing": "Se elimină…",
+    "removeAskUsed_one": "Elimini {{file}} din joc? {{users}} îl folosește și revine la modelul bazei sale până alegi altul. Rămâne o copie de rezervă.",
+    "removeAskUsed_few": "Elimini {{file}} din joc? {{users}} îl folosesc și revin la modelul bazei lor până alegi altul. Rămâne o copie de rezervă.",
+    "removeAskUsed_other": "Elimini {{file}} din joc? {{users}} îl folosesc și revin la modelul bazei lor până alegi altul. Rămâne o copie de rezervă."
+  }
 }

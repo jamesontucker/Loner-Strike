@@ -2214,7 +2214,17 @@
       "theFilePickerIsntAvailable": "Fayl tanlagich mavjud emas.",
       "theGameHasItsOwn": "O‘yinning o‘zida {{file}} nomli fayl bor. Boshqa nom tanlang.",
       "thisServerIsOnAnother": "Bu server boshqa kompyuterda: unga fayllarni o‘sha yerda qo‘shing.",
-      "tooManyFilesAtOnce": "Bir vaqtda fayllar juda ko‘p."
+      "tooManyFilesAtOnce": "Bir vaqtda fayllar juda ko‘p.",
+      "nameTooLong": "Bu nom o'yin uchun juda uzun: ko'pi bilan {{max}} belgi (kengaytma bilan).",
+      "cantReplace": "Faqat o'zingiz qo'shgan faylni almashtirish mumkin. Boshqa nom tanlang.",
+      "replacedInGame": "{{file}} o'yinda almashtirildi. Uni ishlatadigan hamma narsa yangisini oladi.",
+      "couldntReplace": "{{file}} almashtirilmadi ({{reason}}).",
+      "notYoursToRemove": "Bu yerda faqat o'zingiz qo'shgan fayllarni olib tashlash mumkin (o'yinning o'z fayllari va yuklab olinganlar qoladi).",
+      "notInGame": "Bu fayl endi o'yinda yo'q.",
+      "removedFromGame": "{{file}} o'yindan olib tashlandi.",
+      "pickAgain": "Bu fayl endi kutmayapti: uni qayta import qiling.",
+      "tokenAlone": "Token orqali import boshqa fayl qabul qilmaydi.",
+      "pickAlone": "Fayl tanlagich orqali import boshqa fayl qabul qilmaydi."
     },
     "assets": {
       "added": "Qo‘shildi: {{path}}.",

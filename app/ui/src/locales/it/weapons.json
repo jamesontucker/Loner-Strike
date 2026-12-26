@@ -408,7 +408,8 @@
     "noFit": "{{list}}: non c'è posto in {{mode}}, la sua lista è piena",
     "unread": "impossibile leggere la lista di {{mode}}, quindi resta com'è",
     "failed": "Non ha funzionato. Non è stato cambiato niente.",
-    "stillNamed": "{{list}} la nominano ancora lì (non darebbero niente)"
+    "stillNamed": "{{list}} la nominano ancora lì (non darebbero niente)",
+    "resultUpdated": "{{list}} aggiornato (sostituito qui dall'ultimo invio)"
   },
   "default": "predefinito",
   "none": "Nessuno",
@@ -837,5 +838,17 @@
     "also": "Impostate anche, in «Avanzate»",
     "changed": "impostato"
   },
-  "predictNote": "Online, i colpi di un'arma personalizzata si vedono con un ping di ritardo: il gioco dei giocatori non può prevederli, quindi li riproduce il server. Chi hosta da «Gioca» non vede ritardi."
+  "predictNote": "Online, i colpi di un'arma personalizzata si vedono con un ping di ritardo: il gioco dei giocatori non può prevederli, quindi li riproduce il server. Chi hosta da «Gioca» non vede ritardi.",
+  "modelPick": {
+    "search": "Cerca modelli: v_, ak47, custom/…",
+    "usedBy": "Usato da {{users}}",
+    "removeTitle": "Rimuovi {{file}} dal tuo gioco",
+    "removeAsk": "Rimuovere {{file}} dal tuo gioco? Ne resta una copia di sicurezza e puoi reimportarlo quando vuoi.",
+    "removeFailed": "Impossibile rimuovere il modello.",
+    "removed": "{{file}} rimosso dal tuo gioco.",
+    "more": "Mostrati {{shown}} di {{total}}. Cerca per trovare gli altri.",
+    "removing": "Rimozione…",
+    "removeAskUsed_one": "Rimuovere {{file}} dal tuo gioco? {{users}} lo usa e torna al modello della sua base finché non ne scegli un altro. Ne resta una copia di sicurezza.",
+    "removeAskUsed_other": "Rimuovere {{file}} dal tuo gioco? {{users}} lo usano e tornano al modello della loro base finché non ne scegli un altro. Ne resta una copia di sicurezza."
+  }
 }

@@ -684,5 +684,11 @@
     "startingWeapon": "正在啟動遊戲。把它當作 ZP 額外道具購買：輸入 /zpmenu。",
     "inSaved": "{{name}} 已加入，會隨下一張地圖載入。{{how}}",
     "sideShown": "它在殭屍模式中：設定人類、殭屍或兩者是否都能使用它。"
-  }
+  },
+  "takenYours": "你之前加入過 {{name}}。用這個取代它（舊的會備份），或用其他名稱匯入這個。",
+  "replacedFile": "已取代 {{file}}：所有使用它的內容現在都是新的。",
+  "couldntReplaceFile": "無法取代該檔案。",
+  "replaceIt": "取代",
+  "replacing": "取代中…",
+  "takenYoursUsed_other": "你之前加入過 {{name}}，{{users}} 正在使用它。用這個取代它（它們會用上新的，舊的會備份），或用其他名稱匯入這個。"
 }

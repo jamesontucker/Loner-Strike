@@ -720,5 +720,12 @@
     "startingWeapon": "Käynnistetään peli. Osta se ZP:n lisäesineenä: sano /zpmenu.",
     "inSaved": "{{name}} on mukana. Se latautuu seuraavan kartan kanssa. {{how}}",
     "sideShown": "Se on zombitilassa: aseta, voivatko ihmiset, zombit vai molemmat olla se."
-  }
+  },
+  "takenYours": "Olet lisännyt tiedoston {{name}} aiemmin. Korvaa se tällä (vanhasta jää varmuuskopio) tai tuo tämä toisella nimellä.",
+  "replacedFile": "{{file}} korvattu: kaikilla sitä käyttävillä on uusi.",
+  "couldntReplaceFile": "Tiedostoa ei voitu korvata.",
+  "replaceIt": "Korvaa",
+  "replacing": "Korvataan…",
+  "takenYoursUsed_one": "Olet lisännyt tiedoston {{name}} aiemmin, ja {{users}} käyttää sitä. Korvaa se tällä (ase saa uuden, vanhasta jää varmuuskopio) tai tuo tämä toisella nimellä.",
+  "takenYoursUsed_other": "Olet lisännyt tiedoston {{name}} aiemmin, ja {{users}} käyttävät sitä. Korvaa se tällä (ne saavat uuden, vanhasta jää varmuuskopio) tai tuo tämä toisella nimellä."
 }

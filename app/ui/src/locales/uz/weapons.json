@@ -408,7 +408,8 @@
     "noFit": "{{list}} {{mode}} rejimiga sig‘maydi: uning ro‘yxati to‘la",
     "unread": "{{mode}} rejimi ro‘yxatini o‘qib bo‘lmadi, shuning uchun u o‘zgarmaydi",
     "failed": "Bo‘lmadi. Hech narsa o‘zgartirilmadi.",
-    "stillNamed": "{{list}} hali ham uni u yerda nomlaydi (ular hech narsa bermaydi)"
+    "stillNamed": "{{list}} hali ham uni u yerda nomlaydi (ular hech narsa bermaydi)",
+    "resultUpdated": "{{list}} yangilandi (oxirgi yuborishdan beri shu yerda almashtirildi)"
   },
   "default": "standart",
   "none": "Yo‘q",
@@ -837,5 +838,17 @@
     "also": "«Kengaytirilgan» ichida ham sozlangan",
     "changed": "sozlangan"
   },
-  "predictNote": "Onlayn o‘yinda maxsus qurol o‘qlari bir ping kechikib ko‘rinadi: o‘yinchilarning o‘yini ularni oldindan hisoblay olmaydi, shuning uchun ularni server ijro etadi. «O‘ynash» orqali o‘yin ochgan kishi kechikishni sezmaydi."
+  "predictNote": "Onlayn o‘yinda maxsus qurol o‘qlari bir ping kechikib ko‘rinadi: o‘yinchilarning o‘yini ularni oldindan hisoblay olmaydi, shuning uchun ularni server ijro etadi. «O‘ynash» orqali o‘yin ochgan kishi kechikishni sezmaydi.",
+  "modelPick": {
+    "search": "Modellarni qidirish: v_, ak47, custom/…",
+    "usedBy": "Ishlatadi: {{users}}",
+    "removeTitle": "{{file}} faylini o'yindan olib tashlash",
+    "removeAsk": "{{file}} o'yindan olib tashlansinmi? Zaxira nusxasi qoladi va uni istalgan vaqt qayta import qilishingiz mumkin.",
+    "removeFailed": "Modelni olib tashlab bo'lmadi.",
+    "removed": "{{file}} o'yindan olib tashlandi.",
+    "more": "{{total}} tadan {{shown}} tasi ko'rsatildi. Qolganini qidiruv orqali toping.",
+    "removing": "Olib tashlanmoqda…",
+    "removeAskUsed_one": "{{file}} o'yindan olib tashlansinmi? Uni ishlatadi: {{users}}; siz boshqasini tanlaguningizcha ular o'z asosining modeliga qaytadi. Zaxira nusxasi qoladi.",
+    "removeAskUsed_other": "{{file}} o'yindan olib tashlansinmi? Uni ishlatadi: {{users}}; siz boshqasini tanlaguningizcha ular o'z asosining modeliga qaytadi. Zaxira nusxasi qoladi."
+  }
 }

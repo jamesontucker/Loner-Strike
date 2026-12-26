@@ -720,5 +720,12 @@
     "startingWeapon": "A játék indítása. Vedd meg ZP extra itemként: írd be: /zpmenu.",
     "inSaved": "{{name}} bekerült. A következő pályával töltődik be. {{how}}",
     "sideShown": "Egy zombis módban van: állítsd be, hogy az emberek, a zombik vagy mindkét oldal lehet-e ez."
-  }
+  },
+  "takenYours": "Már hozzáadtad ezt: {{name}}. Cseréld le erre (a régiről biztonsági másolat készül), vagy hozd be ezt más néven.",
+  "replacedFile": "{{file}} lecserélve: minden, ami használja, az újat kapta.",
+  "couldntReplaceFile": "Nem sikerült lecserélni a fájlt.",
+  "replaceIt": "Csere",
+  "replacing": "Csere…",
+  "takenYoursUsed_one": "Már hozzáadtad ezt: {{name}}, és {{users}} használja. Cseréld le erre (a fegyver az újat kapja, a régiről biztonsági másolat készül), vagy hozd be ezt más néven.",
+  "takenYoursUsed_other": "Már hozzáadtad ezt: {{name}}, és {{users}} használja. Cseréld le erre (az újat kapják, a régiről biztonsági másolat készül), vagy hozd be ezt más néven."
 }

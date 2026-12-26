@@ -2324,7 +2324,7 @@ pub fn check_waves(w: &WaveSet, types: &[String]) -> Vec<Problem> {
 // ---- models and sounds in the game's folders ------------------------------------------------
 
 /// The folders the game reads, in its order (its own, its downloads, CS for CZ, Half-Life).
-fn search_dirs(hl: &Path, game: &str) -> Vec<(String, PathBuf)> {
+pub fn search_dirs(hl: &Path, game: &str) -> Vec<(String, PathBuf)> {
     let mut names = vec![game.to_string(), format!("{game}_downloads")];
     if game != "cstrike" {
         names.push("cstrike".into());
@@ -2334,14 +2334,14 @@ fn search_dirs(hl: &Path, game: &str) -> Vec<(String, PathBuf)> {
     names.into_iter().map(|n| (n.clone(), hl.join(n))).filter(|(_, d)| d.is_dir()).collect()
 }
 
-fn imported_models(app: &Path) -> Vec<String> {
+pub fn imported_models(app: &Path) -> Vec<String> {
     let v: Value = std::fs::read(app.join("tools").join("imported_models.json")).ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or(json!({}));
     v["files"].as_array().into_iter().flatten().filter_map(|x| x.as_str().map(|s| s.to_lowercase())).collect()
 }
 
 /// Who has a file: everyone with the game, most players (Half-Life's own), or only those who
 /// download it from the server.
-fn availability(folder: &str, rel: &str, imported: &[String]) -> (&'static str, &'static str) {
+pub fn availability(folder: &str, rel: &str, imported: &[String]) -> (&'static str, &'static str) {
     if folder == "valve" {
         return ("hl", "Half-Life's own file: most players have it (Steam's shared files); anyone without it sees an error model. It's never offered for download.");
     }
@@ -2352,13 +2352,16 @@ fn availability(folder: &str, rel: &str, imported: &[String]) -> (&'static str, 
     const STOCK_PLAYERS: &[&str] = &["arctic", "gign", "gsg9", "guerilla", "leet", "sas", "terror", "urban", "vip", "spetsnaz", "militia"];
     let stock_place = parts.len() == 2 || (parts.len() == 4 && parts[1] == "player" && STOCK_PLAYERS.contains(&parts[2]));
     if folder.ends_with("_downloads") || imported.contains(&format!("{folder}/{low}")) || !stock_place {
-        return ("custom", "Not one of the game's own files: players get it from your server when they join (downloads on, or FastDL), or see an error model.");
+        return ("custom", NOTE_CUSTOM);
     }
-    ("game", "Comes with the game: everyone has it.")
+    ("game", NOTE_GAME)
 }
 
+pub const NOTE_CUSTOM: &str = "Not one of the game's own files: players get it from your server when they join (downloads on, or FastDL), or see an error model.";
+pub const NOTE_GAME: &str = "Comes with the game: everyone has it.";
+
 /// Where a model or sound is (the first folder that has it), or None.
-fn find_in(dirs: &[(String, PathBuf)], rel: &str) -> Option<(String, PathBuf)> {
+pub fn find_in(dirs: &[(String, PathBuf)], rel: &str) -> Option<(String, PathBuf)> {
     let f = crate::mapcopy::Finder::default();
     dirs.iter().find_map(|(n, d)| f.find(d, rel).map(|p| (n.clone(), p)))
 }
@@ -2413,14 +2416,32 @@ pub fn sound_report(hl: &Path, game: &str, list: &str) -> Value {
 }
 
 const MAX_LIST: usize = 4000;
+/// At most this many model files are looked at (a game with years of server downloads).
+const MAX_WALK: usize = 50_000;
 
-/// Models a creature could use (no weapon models), with who has each.
-pub fn list_models(hl: &Path, game: &str, app: &Path) -> Vec<Value> {
-    let imported = imported_models(app);
-    let mut out: Vec<Value> = Vec::new();
+/// One model file the game can load: its folder ("cstrike", "cstrike_downloads"...), its game path
+/// as the file is named (`models/custom/v_gun.mdl`) and where it is.
+pub struct ModelFile {
+    pub folder: String,
+    pub rel: String,
+    pub path: PathBuf,
+}
+
+/// Every model in the game's folders (models/ and up to three folders under it), the first folder's
+/// when two have one, without a model's texture and sequence files (`xT.mdl`, `x01.mdl`), sorted by
+/// path. Nothing is cut before the sort: a list cut while walking loses whatever comes late.
+pub fn model_files(hl: &Path, game: &str) -> Vec<ModelFile> {
+    model_files_capped(hl, game, MAX_WALK)
+}
+
+fn model_files_capped(hl: &Path, game: &str, cap: usize) -> Vec<ModelFile> {
+    let mut out: Vec<ModelFile> = Vec::new();
     let mut seen = std::collections::HashSet::new();
-    for (folder, dir) in search_dirs(hl, game) {
-        let mut stack = vec![(dir.join("models"), "models".to_string(), 0)];
+    'folders: for (folder, dir) in search_dirs(hl, game) {
+        // (models/ itself in any letter case)
+        let top = std::fs::read_dir(&dir).into_iter().flatten().flatten().find(|e| e.file_name().to_string_lossy().eq_ignore_ascii_case("models") && e.path().is_dir()).map(|e| e.path());
+        let Some(top) = top else { continue };
+        let mut stack = vec![(top, "models".to_string(), 0)];
         while let Some((d, rel, depth)) = stack.pop() {
             let entries: Vec<(String, PathBuf, bool)> = std::fs::read_dir(&d)
                 .into_iter()
@@ -2441,10 +2462,7 @@ pub fn list_models(hl: &Path, game: &str, app: &Path) -> Vec<Value> {
                 }
                 let low = name.to_lowercase();
                 let Some(stem) = low.strip_suffix(".mdl") else { continue };
-                // weapons, and the texture/animation parts of another model
-                if ["v_", "p_", "w_"].iter().any(|p| stem.starts_with(p)) {
-                    continue;
-                }
+                // the texture/animation parts of another model
                 if stem.ends_with('t') && names.contains(&format!("{}.mdl", &stem[..stem.len() - 1])) {
                     continue;
                 }
@@ -2455,23 +2473,46 @@ pub fn list_models(hl: &Path, game: &str, app: &Path) -> Vec<Value> {
                 if !safe_model(&r) || !seen.insert(r.to_lowercase()) {
                     continue; // the game uses the first folder's
                 }
-                let (kind, note) = availability(&folder, &r, &imported);
-                let group = if r.to_lowercase().starts_with("models/player/") {
-                    "Player models"
-                } else if low.contains("hostage") || low.contains("scientist") {
-                    "People"
-                } else {
-                    "Creatures and props"
-                };
-                out.push(json!({"path": r, "folder": folder, "kind": kind, "note": note, "group": group, "size": std::fs::metadata(&path).map(|m| m.len()).unwrap_or(0)}));
-                if out.len() >= MAX_LIST {
-                    return out;
+                out.push(ModelFile { folder: folder.clone(), rel: r, path });
+                if out.len() >= cap {
+                    break 'folders;
                 }
             }
         }
     }
-    out.sort_by(|a, b| a["path"].as_str().unwrap_or("").to_lowercase().cmp(&b["path"].as_str().unwrap_or("").to_lowercase()));
+    out.sort_by(|a, b| a.rel.to_lowercase().cmp(&b.rel.to_lowercase()));
     out
+}
+
+/// Models a creature could use (no weapon models), with who has each.
+pub fn list_models(hl: &Path, game: &str, app: &Path) -> Vec<Value> {
+    let imported = imported_models(app);
+    let mut files: Vec<ModelFile> = model_files(hl, game).into_iter().filter(|m| {
+        let file = m.rel.rsplit('/').next().unwrap_or("").to_lowercase();
+        !["v_", "p_", "w_"].iter().any(|p| file.starts_with(p))
+    }).collect();
+    // (too many: the game's own folders' before the downloads folders')
+    if files.len() > MAX_LIST {
+        files.sort_by_key(|m| m.folder.ends_with("_downloads"));
+        files.truncate(MAX_LIST);
+        files.sort_by(|a, b| a.rel.to_lowercase().cmp(&b.rel.to_lowercase()));
+    }
+    files
+        .into_iter()
+        .map(|m| {
+            let (kind, note) = availability(&m.folder, &m.rel, &imported);
+            let low = m.rel.to_lowercase();
+            let file = low.rsplit('/').next().unwrap_or("");
+            let group = if low.starts_with("models/player/") {
+                "Player models"
+            } else if file.contains("hostage") || file.contains("scientist") {
+                "People"
+            } else {
+                "Creatures and props"
+            };
+            json!({"path": m.rel, "folder": m.folder, "kind": kind, "note": note, "group": group, "size": std::fs::metadata(&m.path).map(|x| x.len()).unwrap_or(0)})
+        })
+        .collect()
 }
 
 /// Sounds under sound/ (relative to it), the game's folders in order.
@@ -3478,6 +3519,31 @@ fn is_class_hates(v: &str) -> bool {
 
 #[cfg(test)]
 mod tests {
+    /// (player report, 2.0.1: "sometimes it won't detect the model") With more models than the
+    /// list holds (years of server downloads), the walk stopped where it was and sent them
+    /// unsorted: which models made it depended on the order folders were read in. Now the game's
+    /// own folder comes before the downloads, and the list is always sorted.
+    #[test]
+    fn a_long_model_list_keeps_the_games_own_and_stays_sorted() {
+        let hl = std::env::temp_dir().join(format!("ls-creatures-many-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&hl);
+        std::fs::create_dir_all(hl.join("cstrike/models/zz")).unwrap();
+        std::fs::create_dir_all(hl.join("cstrike_downloads/models/maps")).unwrap();
+        for i in 0..MAX_LIST + 50 {
+            std::fs::write(hl.join(format!("cstrike_downloads/models/maps/m{i:05}.mdl")), b"IDST").unwrap();
+        }
+        std::fs::write(hl.join("cstrike/models/zz/own.mdl"), b"IDST").unwrap();
+        std::fs::write(hl.join("cstrike/models/aa_own.mdl"), b"IDST").unwrap();
+        let list = list_models(&hl, "cstrike", &hl.join("app"));
+        let paths: Vec<&str> = list.iter().map(|m| m["path"].as_str().unwrap()).collect();
+        assert_eq!(paths.len(), MAX_LIST);
+        assert!(paths.contains(&"models/zz/own.mdl") && paths.contains(&"models/aa_own.mdl"));
+        assert!(paths.windows(2).all(|w| w[0].to_lowercase() <= w[1].to_lowercase()), "sorted");
+        // every one of them is a model the game can load (the weapon list has them all)
+        assert_eq!(model_files(&hl, "cstrike").len(), MAX_LIST + 52);
+        let _ = std::fs::remove_dir_all(&hl);
+    }
+
     #[test]
     fn hates_takes_a_class() {
         let t = types_of("[a]\nhates = class:scout\n[b]\nhates = !Class:Tank_2\n[c]\nhates = class:bad-name\n[d]\nhates = class:\n");

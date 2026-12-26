@@ -756,5 +756,13 @@
     "startingWeapon": "Žaidimas paleidžiamas. Nusipirk jį kaip ZP papildomą daiktą: parašyk /zpmenu.",
     "inSaved": "Įdėta: {{name}}. Įsikels su kitu žemėlapiu. {{how}}",
     "sideShown": "Tai zombių režime: nustatyk, ar ja gali būti žmonės, zombiai ar abu."
-  }
+  },
+  "takenYours": "{{name}} jau buvote pridėję. Pakeiskite šiuo failu (senasis lieka atsarginėje kopijoje) arba įkelkite šį kitu pavadinimu.",
+  "replacedFile": "{{file}} pakeistas: visa, kas jį naudoja, turi naująjį.",
+  "couldntReplaceFile": "Nepavyko pakeisti failo.",
+  "replaceIt": "Pakeisti",
+  "replacing": "Keičiama…",
+  "takenYoursUsed_one": "{{name}} jau buvote pridėję, ir jį naudoja: {{users}}. Pakeiskite šiuo failu (jie gaus naująjį, senasis lieka atsarginėje kopijoje) arba įkelkite šį kitu pavadinimu.",
+  "takenYoursUsed_few": "{{name}} jau buvote pridėję, ir jį naudoja: {{users}}. Pakeiskite šiuo failu (jie gaus naująjį, senasis lieka atsarginėje kopijoje) arba įkelkite šį kitu pavadinimu.",
+  "takenYoursUsed_other": "{{name}} jau buvote pridėję, ir jį naudoja: {{users}}. Pakeiskite šiuo failu (jie gaus naująjį, senasis lieka atsarginėje kopijoje) arba įkelkite šį kitu pavadinimu."
 }

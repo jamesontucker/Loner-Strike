@@ -684,5 +684,11 @@
     "startingWeapon": "Memulai game. Beli sebagai item ekstra ZP: ketik /zpmenu.",
     "inSaved": "{{name}} sudah masuk. Dimuat bersama map berikutnya. {{how}}",
     "sideShown": "Ini ada di mode zombie: atur apakah manusia, zombie atau keduanya yang bisa memakainya."
-  }
+  },
+  "takenYours": "Kamu sudah pernah menambahkan {{name}}. Ganti dengan yang ini (yang lama dicadangkan), atau bawa yang ini dengan nama lain.",
+  "replacedFile": "{{file}} diganti: semua yang memakainya sekarang punya yang baru.",
+  "couldntReplaceFile": "Tidak bisa mengganti file.",
+  "replaceIt": "Ganti",
+  "replacing": "Mengganti…",
+  "takenYoursUsed_other": "Kamu sudah pernah menambahkan {{name}}, dan {{users}} memakainya. Ganti dengan yang ini (mereka mendapat yang baru, yang lama dicadangkan), atau bawa yang ini dengan nama lain."
 }

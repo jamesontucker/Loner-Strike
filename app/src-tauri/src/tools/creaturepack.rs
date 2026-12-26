@@ -1055,7 +1055,7 @@ pub struct Block {
 }
 
 /// A file's SHA-256, as `; sum:` lines have it.
-fn file_sum(p: &Path) -> Option<String> {
+pub fn file_sum(p: &Path) -> Option<String> {
     let sum = super::credits::sha256_file(p);
     (sum.len() == 64).then_some(sum)
 }

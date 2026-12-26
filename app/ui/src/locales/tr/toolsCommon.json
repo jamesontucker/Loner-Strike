@@ -684,5 +684,11 @@
     "startingWeapon": "Oyun başlatılıyor. ZP ekstra eşyası olarak satın al: /zpmenu yaz.",
     "inSaved": "{{name}} eklendi. Sonraki haritayla yüklenir. {{how}}",
     "sideShown": "Bir zombi modunda: bunu insanların mı, zombilerin mi yoksa ikisinin de mi kullanabileceğini ayarla."
-  }
+  },
+  "takenYours": "{{name}} dosyasını daha önce eklemiştin. Bununla değiştir (eskisinin yedeği alınır) ya da bunu başka bir adla getir.",
+  "replacedFile": "{{file}} değiştirildi: onu kullanan her şeyde artık yenisi var.",
+  "couldntReplaceFile": "Dosya değiştirilemedi.",
+  "replaceIt": "Değiştir",
+  "replacing": "Değiştiriliyor…",
+  "takenYoursUsed_other": "{{name}} dosyasını daha önce eklemiştin ve {{users}} onu kullanıyor. Bununla değiştir (yenisini alırlar, eskisinin yedeği alınır) ya da bunu başka bir adla getir."
 }

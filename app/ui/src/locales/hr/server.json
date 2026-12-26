@@ -2247,7 +2247,17 @@
       "theFilePickerIsntAvailable": "Odabir datoteka nije dostupan.",
       "theGameHasItsOwn": "Igra ima vlastitu datoteku {{file}}. Odaberi drugi naziv.",
       "thisServerIsOnAnother": "Ovaj server je na drugom računalu: ondje mu dodaj datoteke.",
-      "tooManyFilesAtOnce": "Previše datoteka odjednom."
+      "tooManyFilesAtOnce": "Previše datoteka odjednom.",
+      "nameTooLong": "Naziv je predug za igru: najviše {{max}} znakova (s nastavkom).",
+      "cantReplace": "Zamijeniti se može samo datoteka koju ste sami dodali. Odaberite drugi naziv.",
+      "replacedInGame": "{{file}} je zamijenjen u igri. Sve što ga koristi dobiva novi.",
+      "couldntReplace": "Nije moguće zamijeniti {{file}} ({{reason}}).",
+      "notYoursToRemove": "Ovdje se mogu ukloniti samo datoteke koje ste sami dodali (datoteke igre i preuzete ostaju).",
+      "notInGame": "Ta datoteka više nije u igri.",
+      "removedFromGame": "{{file}} je uklonjen iz igre.",
+      "pickAgain": "Ta datoteka više ne čeka: uvezite je ponovno.",
+      "tokenAlone": "Uvoz putem tokena ne prima nijednu drugu datoteku.",
+      "pickAlone": "Uvoz putem odabira datoteke ne prima nijednu drugu datoteku."
     },
     "assets": {
       "added": "Dodano: {{path}}.",

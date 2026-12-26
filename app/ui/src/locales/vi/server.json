@@ -2181,7 +2181,17 @@
       "theFilePickerIsntAvailable": "Hộp chọn file không dùng được.",
       "theGameHasItsOwn": "Game đã có file riêng tên {{file}}. Chọn tên khác.",
       "thisServerIsOnAnother": "Server này nằm trên máy tính khác: hãy thêm file cho nó ở đó.",
-      "tooManyFilesAtOnce": "Quá nhiều file cùng lúc."
+      "tooManyFilesAtOnce": "Quá nhiều file cùng lúc.",
+      "nameTooLong": "Tên này quá dài với trò chơi: tối đa {{max}} ký tự (kể cả phần mở rộng).",
+      "cantReplace": "Chỉ thay được tệp do chính bạn thêm. Hãy chọn tên khác.",
+      "replacedInGame": "Đã thay {{file}} trong trò chơi. Mọi thứ dùng nó sẽ nhận bản mới.",
+      "couldntReplace": "Không thay được {{file}} ({{reason}}).",
+      "notYoursToRemove": "Ở đây chỉ gỡ được tệp do chính bạn thêm (tệp của trò chơi và tệp đã tải về vẫn giữ).",
+      "notInGame": "Tệp đó không còn trong trò chơi.",
+      "removedFromGame": "Đã gỡ {{file}} khỏi trò chơi.",
+      "pickAgain": "Tệp đó không còn chờ nữa: hãy nhập lại.",
+      "tokenAlone": "Nhập bằng mã token không nhận tệp nào khác.",
+      "pickAlone": "Nhập từ hộp chọn tệp không nhận tệp nào khác."
     },
     "assets": {
       "added": "Đã thêm {{path}}.",

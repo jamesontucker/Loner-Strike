@@ -405,7 +405,8 @@
     "noFit": "{{list}} không vừa trong {{mode}}: danh sách đã đầy",
     "unread": "không đọc được danh sách của {{mode}}, nên nó giữ nguyên",
     "failed": "Không thành công. Không có gì bị thay đổi.",
-    "stillNamed": "{{list}} vẫn nhắc tới nó ở đó (sẽ chẳng phát ra gì)"
+    "stillNamed": "{{list}} vẫn nhắc tới nó ở đó (sẽ chẳng phát ra gì)",
+    "resultUpdated": "đã cập nhật {{list}} (đã thay ở đây từ lần gửi trước)"
   },
   "default": "mặc định",
   "none": "Không có",
@@ -832,5 +833,16 @@
     "also": "Cũng đã đặt, trong “Nâng cao”",
     "changed": "đã đặt"
   },
-  "predictNote": "Khi chơi online, phát bắn của vũ khí tùy chỉnh hiện trễ một nhịp ping: game của người chơi không đoán trước được, nên server phát chúng. Người mở trận từ “Chơi” không thấy trễ."
+  "predictNote": "Khi chơi online, phát bắn của vũ khí tùy chỉnh hiện trễ một nhịp ping: game của người chơi không đoán trước được, nên server phát chúng. Người mở trận từ “Chơi” không thấy trễ.",
+  "modelPick": {
+    "search": "Tìm mô hình: v_, ak47, custom/…",
+    "usedBy": "Được dùng bởi {{users}}",
+    "removeTitle": "Gỡ {{file}} khỏi trò chơi",
+    "removeAsk": "Gỡ {{file}} khỏi trò chơi? Có bản sao lưu, và bạn có thể nhập lại bất cứ lúc nào.",
+    "removeFailed": "Không gỡ được mô hình.",
+    "removed": "Đã gỡ {{file}} khỏi trò chơi.",
+    "more": "Đang hiện {{shown}} trên {{total}}. Tìm kiếm để thấy phần còn lại.",
+    "removing": "Đang gỡ…",
+    "removeAskUsed_other": "Gỡ {{file}} khỏi trò chơi? {{users}} đang dùng nó và sẽ quay về mô hình gốc của nền cho đến khi bạn chọn cái khác. Có bản sao lưu."
+  }
 }

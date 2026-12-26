@@ -408,7 +408,8 @@
     "noFit": "{{list}} won't fit in {{mode}}: its list is full",
     "unread": "couldn't read {{mode}}'s list, so it stays as it is",
     "failed": "That didn't work. Nothing was changed.",
-    "stillNamed": "{{list}} still name it there (they'd hand out nothing)"
+    "stillNamed": "{{list}} still name it there (they'd hand out nothing)",
+    "resultUpdated": "updated {{list}} (replaced here since the last send)"
   },
   "default": "default",
   "none": "None",
@@ -837,5 +838,17 @@
     "also": "Also set, in Advanced",
     "changed": "set"
   },
-  "predictNote": "Online, a custom weapon's shots show a ping late: players' games can't predict them, so the server plays them. A Play host sees no wait."
+  "predictNote": "Online, a custom weapon's shots show a ping late: players' games can't predict them, so the server plays them. A Play host sees no wait.",
+  "modelPick": {
+    "search": "Search models: v_, ak47, custom/…",
+    "usedBy": "Used by {{users}}",
+    "removing": "Removing…",
+    "removeTitle": "Remove {{file}} from your game",
+    "removeAsk": "Remove {{file}} from your game? It's backed up, and you can import it again any time.",
+    "removeFailed": "Couldn't remove the model.",
+    "removed": "Removed {{file}} from your game.",
+    "more": "Showing {{shown}} of {{total}}. Search to find the rest.",
+    "removeAskUsed_one": "Remove {{file}} from your game? {{users}} uses it and goes back to its base's own model until you pick another. It's backed up.",
+    "removeAskUsed_other": "Remove {{file}} from your game? {{users}} use it and go back to their base's own model until you pick another. It's backed up."
+  }
 }
