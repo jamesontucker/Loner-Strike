@@ -236,6 +236,11 @@ pub struct Facts {
     pub extra_folders: usize,
     pub servers: Vec<ServerFacts>,
     pub settings: String,
+    /// memory, threads and graphics card ("Computer: 16 GB memory, 16 threads, AMD Radeon RX 9070 XT
+    /// with 16 GB"): what the AI features share with the game
+    pub computer: String,
+    /// which AI features and game options are on (a freeze or crash with "everything on")
+    pub features: String,
     pub smart_chat: bool,
     pub game_running: bool,
     pub map_copy: Option<String>,
@@ -322,6 +327,8 @@ pub fn build(f: &Facts) -> String {
     out.extend(f.installs.iter().map(|i| format!("Game folder: {i}")));
     out.push(format!("Game folders added by hand: {}", f.extra_folders));
     out.push(f.settings.clone());
+    out.push(f.computer.clone());
+    out.push(f.features.clone());
     out.push(format!("AI Conversation enabled: {}", yes(f.smart_chat)));
     out.push(format!("Game running: {}", yes(f.game_running)));
     out.push(format!("Servers: {}", f.servers.len()));
@@ -419,6 +426,15 @@ pub fn gather(st: &crate::server::Shared, version: String) -> Facts {
         if s.manual_updates { "manual" } else { "automatic" },
         if s.keep_servers { "on" } else { "off" },
     );
+    let gb = |b: u64| (b as f64 / (1024.0 * 1024.0 * 1024.0)).round() as u64;
+    let threads = std::thread::available_parallelism().map(|n| n.get()).unwrap_or(0);
+    let card = match crate::features::gpu() {
+        Some(g) if g.vram > 0 => format!("{} with {} GB", g.name, gb(g.vram)),
+        Some(g) => g.name,
+        None => "graphics card not read".into(),
+    };
+    let computer = format!("Computer: {} GB memory, {threads} threads, {card}", gb(crate::smartchat::runtime::total_ram()));
+    let features = feature_line(&s);
     // the end of the game's console (written with -condebug), for crashes
     let console = game.as_ref().and_then(|g| {
         [g.hl.join("qconsole.log"), g.dir.join("qconsole.log")].into_iter().find_map(|p| {
@@ -451,6 +467,8 @@ pub fn gather(st: &crate::server::Shared, version: String) -> Facts {
         extra_folders: s.game_folders.len(),
         servers,
         settings,
+        computer,
+        features,
         smart_chat: s.smart_chat,
         game_running: crate::sys::game_running(),
         map_copy: crate::mapcopy::last_summary(),
@@ -461,6 +479,25 @@ pub fn gather(st: &crate::server::Shared, version: String) -> Facts {
         helpers: recent_errors(&helpers_log_path(), 40),
         secrets,
     }
+}
+
+/// "Features: AI Conversation (full), talk to the bots (ptt), bot voices with live lines, overlay
+/// (borderless window)": what's on, for a report of freezes or crashes with "everything on".
+fn feature_line(s: &crate::app_api::Settings) -> String {
+    let mut on = vec![];
+    if s.smart_chat {
+        on.push(format!("AI Conversation ({})", s.smart_chat_model.as_deref().unwrap_or("default")));
+    }
+    if s.play_voice.mode() != "off" {
+        on.push(format!("talk to the bots ({})", s.play_voice.mode()));
+    }
+    if s.bot_voices == Some(true) {
+        on.push(if s.bot_voices_live { "bot voices with live lines".to_string() } else { "bot voices".to_string() });
+    }
+    if !s.overlay.off {
+        on.push(format!("overlay ({})", if s.overlay_menu { "in-game menu" } else if s.overlay_borderless { "borderless window" } else { "window" }));
+    }
+    format!("Features: {}", if on.is_empty() { "none of the optional ones".to_string() } else { on.join(", ") })
 }
 
 /// Linux's facts for a report (D1, c13 Arch bench: a report only said "linux x86_64").
@@ -558,6 +595,8 @@ mod tests {
                 },
             ],
             settings: "Settings: phone access on".into(),
+            computer: "Computer: 16 GB memory, 16 threads, AMD Radeon RX 9070 XT with 16 GB".into(),
+            features: "Features: bot voices with live lines".into(),
             smart_chat: false,
             game_running: false,
             map_copy: Some("copied 2, already there 1, skipped 0, failed 0".into()),
@@ -568,6 +607,28 @@ mod tests {
             helpers: vec!["20261106-101012 llama-server: AI Conversation Light stopped as it started (exit code 0xC0000005)".into()],
             secrets: vec![RCON.into(), JOIN.into(), HLTV_PW.into(), TUNNEL.into(), PHONE.into()],
         }
+    }
+
+    /// A freeze or crash "with everything on" needs the computer and what's on in the report
+    #[test]
+    fn says_the_computer_and_the_features() {
+        let text = build(&fixture());
+        assert!(text.contains("Computer: 16 GB memory, 16 threads, AMD Radeon RX 9070 XT with 16 GB"), "{text}");
+        assert!(text.contains("Features: bot voices with live lines"), "{text}");
+        let mut s = crate::app_api::Settings::default();
+        assert_eq!(feature_line(&s), "Features: overlay (window)");
+        s.smart_chat = true;
+        s.smart_chat_model = Some("full".into());
+        s.play_voice.mode = "ptt".into();
+        s.bot_voices = Some(true);
+        s.bot_voices_live = true;
+        s.overlay_borderless = true;
+        assert_eq!(feature_line(&s), "Features: AI Conversation (full), talk to the bots (ptt), bot voices with live lines, overlay (borderless window)");
+        s.overlay.off = true;
+        s.smart_chat = false;
+        s.play_voice.mode = "off".into();
+        s.bot_voices = None;
+        assert_eq!(feature_line(&s), "Features: none of the optional ones");
     }
 
     #[test]
