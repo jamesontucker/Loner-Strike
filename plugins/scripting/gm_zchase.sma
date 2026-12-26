@@ -223,9 +223,9 @@ public task_think()
 			continue
 		g_Next[id] = now + random_float(1.5, 2.5)
 		evals++
-		if (climb_cap(id, now))
+		if (climb_cap(id))
 			continue
-		jump_check(id, now)
+		jump_check(id)
 	}
 	if (get_pcvar_num(g_pCut))
 		cut_offs(now)
@@ -281,7 +281,7 @@ watch(id, Float:now)
 }
 
 // The way to the nearest human a lot shorter over a jump link it knows: routed to its landing
-jump_check(id, Float:now)
+jump_check(id)
 {
 	if (!get_pcvar_num(g_pJumps))
 		return
@@ -332,7 +332,7 @@ climbers(lad, id)
 }
 
 // At a ladder's foot with the ladder full of zombies already, the human it's after up there: another way, or a wait
-bool:climb_cap(id, Float:now)
+bool:climb_cap(id)
 {
 	new cap = get_pcvar_num(g_pClimb)
 	if (cap <= 0 || pev(id, pev_movetype) == MOVETYPE_FLY)
