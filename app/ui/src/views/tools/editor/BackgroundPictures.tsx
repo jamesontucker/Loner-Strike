@@ -13,6 +13,7 @@ import { editBackground, useExtras } from "./extrasStore";
 import { flatAxes } from "./FlatHandles";
 import { useEditor } from "./store";
 import { tr } from "../../../i18n";
+import { NumBox } from "../../../numberSlider";
 
 const VIEWS: FlatViewId[] = ["top", "front", "side"];
 const AXES: Record<FlatViewId, [string, string]> = { top: ["X", "Y"], front: ["X", "Z"], side: ["Y", "Z"] };
@@ -228,7 +229,7 @@ function BackgroundEditor({ onClose }: { onClose: () => void }) {
                     onPointerUp={() => opacity !== bg.opacity && set({ opacity })}
                     onKeyUp={() => opacity !== bg.opacity && set({ opacity })}
                   />
-                  <span className="muted">{Math.round(opacity * 100)}%</span>
+                  <NumBox value={opacity} min={0} max={1} step={0.01} scale={100} suffix="%" label={tr("editor:extras.bg.opacity")} testId="bg-opacity-box" onChange={(n) => (setOpacity(n), n !== bg.opacity && set({ opacity: n }))} />
                 </span>
               )}
             </Field>

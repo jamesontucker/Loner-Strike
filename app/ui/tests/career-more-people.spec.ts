@@ -281,15 +281,16 @@ test("Make a player: the cap, now vs ceiling, over the cap blocks, adds to tryou
   const { errors } = await openMore(page, c, "m-make");
   await expect(page.locator("[data-budget]")).toContainText("260");
   await expect(page.locator("[data-budget]")).toContainText("Open division cap: 260");
-  await expect(page.locator('[data-skill="aim"] .v')).toHaveText("42 → 52");
+  await expect(page.locator('[data-skill="aim"] .v')).toHaveText("42 →");
+  await expect(page.locator('[data-skill="aim"] .v .nsl-input')).toHaveValue("52");
   await page.locator('[data-make="name"]').fill("Doorstop");
   expect(await noSideScroll(page)).toBe(true);
   await shot(page, "make");
   await onPhone(page, "make");
-  await page.locator('[data-skill="aim"] input').fill("80");
+  await page.locator('[data-skill="aim"] input[type="range"]').fill("80");
   await expect(page.locator("[data-over]")).toContainText("28 points over the cap of 260");
   await expect(page.getByRole("button", { name: "Add to tryouts" })).toBeDisabled();
-  await page.locator('[data-skill="aim"] input').fill("52");
+  await page.locator('[data-skill="aim"] input[type="range"]').fill("52");
   await page.getByRole("button", { name: "Add to tryouts" }).click();
   await expect.poll(() => c.posts.find(([p]) => p.endsWith("/import"))?.[1]?.as).toBe("candidates");
   const file = JSON.parse(c.posts.find(([p]) => p.endsWith("/import"))![1].text);
@@ -336,9 +337,9 @@ test("Make a player: a Custom world has no cap", async ({ page }) => {
   const c = moreCareer("more-custom");
   await openMore(page, c, "m-make");
   await expect(page.locator("[data-budget]")).toContainText("Custom world: no cap");
-  await page.locator('[data-skill="aim"] input').fill("95");
+  await page.locator('[data-skill="aim"] input[type="range"]').fill("95");
   await expect(page.locator("[data-over]")).toHaveCount(0);
-  await expect(page.locator('[data-skill="aim"] .v')).toHaveText("95");
+  await expect(page.locator('[data-skill="aim"] .v .nsl-input')).toHaveValue("95");
   await shot(page, "make-custom");
 });
 

@@ -7,6 +7,7 @@ import { ageBand, useVoices, VoicePick, voiceFits } from "./VoicePick";
 import { postJson, useActions } from "../../../api";
 import { tr, useT } from "../../../i18n";
 import { BusyButton, SexPick, useToast } from "../../../ui";
+import { NumBox } from "../../../numberSlider";
 import { FilePick, REGIONS, saveFile, SKILLS, useMakePlayer } from "../parts";
 import { failed, type View } from "../types";
 import type { TabProps } from "../tabProps";
@@ -58,6 +59,7 @@ export default function MakePage({ view, setView, openTab }: TabProps) {
     }, t("night.saving"));
   const scale = custom ? MAX * 5 : b.full;
   const at = (v: number) => `${Math.max(0, Math.min(100, (v / scale) * 100))}%`;
+  const box = (k: (typeof SKILLS)[number]) => <NumBox value={p.stats[k]} min={MIN} max={MAX} label={t(P("make.ceilingOf"), { skill: t(`lineup.${k}`) })} onChange={(n) => setStat(k, n)} />;
   return (
     <div className="mp mp-make" data-more="MakePage">
       {/* (Recruit, while Tryouts are closed: how a player joins, before the editor; UX-d P4) */}
@@ -108,7 +110,8 @@ export default function MakePage({ view, setView, openTab }: TabProps) {
                   <i style={{ width: `${now(p.stats[k])}%` }} />
                   <input type="range" min={0} max={100} value={p.stats[k]} aria-label={t(P("make.ceilingOf"), { skill: t(`lineup.${k}`) })} aria-valuetext={String(p.stats[k])} onChange={(e) => setStat(k, Math.max(MIN, Math.min(MAX, Number(e.target.value))))} />
                 </span>
-                <span className="v">{custom ? p.stats[k] : <>{now(p.stats[k])} <small>→ {p.stats[k]}</small></>}</span>
+                {/* (the box is the ceiling, as the slider: what they grow to) */}
+                <span className="v">{custom ? box(k) : <>{now(p.stats[k])} <small>→ {box(k)}</small></>}</span>
               </div>
             ))}
           </div>

@@ -11,6 +11,7 @@ import { HatesPicker, ModelPicker, SoundTable } from "./Pickers";
 import { ANIM_WORDS, ATTACK_WORDS, BEHAVIOUR_WORDS, BLOOD_WORDS, CATEGORY_WORDS, TARGET_WORDS, aggressionWords } from "./words";
 import { tr, Trans, type Vars, serverText } from "../../../i18n";
 import { NumInput } from "../../../numInput";
+import { NumberSlider } from "../../../numberSlider";
 const tx = (k: string, v?: Vars) => tr(k, v, "creatures");
 
 export const hex = (c: Vec3) => "#" + c.map((v) => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, "0")).join("");
@@ -19,11 +20,10 @@ export const isOff = (c: Vec3) => c.every((v) => v === 0);
 
 /** A slider and a number box for one value, within the game's range. */
 function Num({ value, onChange, min, max, step = 1, unit, label, sliderMax }: { value: number; onChange: (v: number) => void; min: number; max: number; step?: number; unit?: string; label: string; sliderMax?: number }) {
-  const top = sliderMax ?? max;
   return (
     <span className="cs-num">
-      <input type="range" min={min} max={top} step={step} value={Number.isFinite(value) ? Math.min(Math.max(value, min), top) : min} aria-label={label} onChange={(e) => onChange(Number(e.target.value))} />
-      <input className="search cs-numbox" type="number" min={min} max={max} step={step} value={Number.isFinite(value) ? value : ""} aria-label={tx("number", { label })} onChange={(e) => onChange(e.target.value === "" ? NaN : Number(e.target.value))} />
+      {/* (a typed number can be any whole one, or any on a finer step: the slider's step is for dragging) */}
+      <NumberSlider value={value} min={min} max={max} top={sliderMax} step={step} snap={step >= 1 ? 1 : step} label={label} boxLabel={tx("number", { label })} boxClassName="nsl-fill" onChange={onChange} />
       {unit && <span className="muted cs-unit">{unit}</span>}
     </span>
   );

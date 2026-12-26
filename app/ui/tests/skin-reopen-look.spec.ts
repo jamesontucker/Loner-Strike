@@ -79,7 +79,7 @@ test("a part not recolored yet shows nothing picked; a color starts it", async (
   await expect(controls(page).getByText("Custom…")).toBeVisible();
   const strength = controls(page).locator("label", { hasText: "Strength" });
   await expect(strength.locator('input[type="range"]')).toBeDisabled();
-  await expect(strength.locator("output")).toHaveText("–");
+  await expect(strength.locator(".nsl-input")).toHaveValue("");
   await expect(controls(page)).toContainText("Pick a color or mode to recolor this part.");
   await shot(page, "part-unrecolored");
   // a color picked: tinted at full strength (Save has something to save)
@@ -87,7 +87,7 @@ test("a part not recolored yet shows nothing picked; a color starts it", async (
   await expect(state(page)).toHaveText("Tinted");
   await expect(controls(page).getByRole("group", { name: "How" }).getByRole("button", { name: "Tint", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expect(strength.locator('input[type="range"]')).toBeEnabled();
-  await expect(strength.locator("output")).toHaveText("100");
+  await expect(strength.locator(".nsl-input")).toHaveValue("100");
   await expect(controls(page).getByText("Custom…")).toHaveCount(0);
   await expect(controls(page).getByLabel("Color for Magazine")).toHaveValue("#6b7a3a");
   await shot(page, "part-tinted");
@@ -115,7 +115,7 @@ test("a saved skin opens again with its recolors changeable, not baked in", asyn
   await partList(page).getByRole("option", { name: "Magazine" }).click();
   await controls(page).getByRole("button", { name: "Pink" }).click();
   await expect(state(page)).toHaveText("Tinted");
-  await slider(page, "Brightness").locator("input").fill("40");
+  await slider(page, "Brightness").locator("input[type=range]").fill("40");
   await expect.poll(async () => near(await magazineColor(page), plain), { timeout: 10_000 }).toBe(false);
   await page.waitForTimeout(600);
   const made = await magazineColor(page);
@@ -139,19 +139,19 @@ test("a saved skin opens again with its recolors changeable, not baked in", asyn
   await partList(page).getByRole("option", { name: /Magazine/ }).click();
   await expect(state(page)).toHaveText("Tinted");
   await expect(partList(page).getByRole("option", { name: /Magazine/ })).toContainText("(recolored)");
-  await expect(slider(page, "Brightness").locator("output")).toHaveText("40");
+  await expect(slider(page, "Brightness").locator(".nsl-input")).toHaveValue("40");
   await expect(page.locator(".sks-baked")).toHaveCount(0);
   await expect.poll(async () => near(await magazineColor(page), made), { timeout: 10_000 }).toBe(true);
   await shot(page, "reopened");
   // the same brightness set again: the same texture, not brighter on top of the baked one
-  await slider(page, "Brightness").locator("input").fill("39");
-  await slider(page, "Brightness").locator("input").fill("40");
+  await slider(page, "Brightness").locator("input[type=range]").fill("39");
+  await slider(page, "Brightness").locator("input[type=range]").fill("40");
   await page.waitForTimeout(800);
   expect(near(await magazineColor(page), made), "no stacking").toBe(true);
   // Clear and Brightness 0: the game's own texture again
   await controls(page).getByRole("button", { name: "Take the recolor off Magazine" }).click();
   await expect(state(page)).toHaveText("Its own color");
-  await slider(page, "Brightness").locator("input").fill("0");
+  await slider(page, "Brightness").locator("input[type=range]").fill("0");
   await expect.poll(async () => near(await magazineColor(page), plain), { timeout: 10_000 }).toBe(true);
   await expect(page.locator(".sks-tex .sks-changed")).toHaveCount(0);
   expect(errors).toEqual([]);

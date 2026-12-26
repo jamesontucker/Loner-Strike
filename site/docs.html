@@ -694,7 +694,7 @@ input[type="search"]::-webkit-search-cancel-button:hover { background: #e8ecdf; 
     <li><b>Career</b>, in a league match: the score, your caller's plan and the <a href="#career-overlay-calls">call box</a>, timeouts, other scores and the Locker room. The league locks the mode, map and bot count.</li>
   </ul>
   <h2 id="overlay-where" data-short="Where it works">Where it works</h2>
-  <p>It's a window on top of the game, so play <b>windowed</b> or <b>borderless</b>: over true fullscreen it can't show. Wherever it can't, <code>/overlay</code> opens the same choices in the game's own menu, and <a href="#phone">your phone</a> has them too.</p>
+  <p>It's a window on top of the game, so play <b>windowed</b> or <b>borderless</b>: over true fullscreen it can't show. <b>Settings › Overlay</b> can start the game borderless; that's used when the game is set to your screen's size, and your <a href="#resolution">resolution</a> is always kept. Wherever it can't, <code>/overlay</code> opens the same choices in the game's own menu, and <a href="#phone">your phone</a> has them too.</p>
   <ul>
     <li><b>Windows</b> and <b>Mac</b> (over CrossOver): borderless or windowed.</li>
     <li><b>Linux</b> (X11 and Wayland): on top of the game on the desktop; it takes the mouse and keys each time it opens.</li>
@@ -3605,7 +3605,7 @@ public on_spawn(id)
   <p>Record with the app's <b>Record demo</b> button, or turn on <a href="#hltv">HLTV</a> on a server.</p>
 </section>
 
-<section class="topic" id="crosshair-config" data-group="Create: more">
+<section class="topic" id="crosshair-config" data-group="Create: more" data-keywords="resolution screen size 800x600 640x480 1024x768 4:3 stretched black bars fullscreen windowed video">
   <p class="crumb">Create: more</p>
   <h1>Crosshair &amp; config</h1>
   <p class="lead">Your crosshair, keys, mouse and connection settings, with a live crosshair preview.</p>
@@ -3619,6 +3619,12 @@ public on_spawn(id)
     <li><b>Save</b>. It writes its own block in <code>userconfig.cfg</code>, keeping your lines; <code>config.cfg</code> isn't touched.</li>
   </ol>
   <p><b>More › Take out Loner-Strike's lines</b> removes it. <span class="kbd">F3</span> and <span class="kbd">F4</span> stay Loner-Strike's menus.</p>
+  <h2 id="resolution" data-short="Resolution">Resolution</h2>
+  <p><b>Video &amp; HUD › Resolution</b> sets the size and <b>Fullscreen</b> or <b>Windowed</b> for both CS 1.6 and CZ. It's the same setting as the game's own <b>Options › Video</b>, and Loner-Strike always keeps it: <a href="#overlay">the overlay's borderless window</a> is only used when the game is set to your screen's size. At any other size, like 800 × 600, the game starts exactly the way you set it. On a Mac, change it in the game's Options › Video.</p>
+  <ul>
+    <li>Steam launch options such as <code>-w</code>, <code>-h</code> or <code>-window</code> win over this setting. Remove them in Steam (right-click the game, then <b>Properties</b>) to use it.</li>
+    <li>On a widescreen monitor, whether a 4:3 size fills the screen or shows black bars depends on your graphics card's scaling setting, not on the game.</li>
+  </ul>
 </section>
 
 <section class="topic" id="spray-maker" data-group="Create: more">

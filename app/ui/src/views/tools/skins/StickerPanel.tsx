@@ -4,6 +4,7 @@
 
 import { useRef } from "react";
 import { Info } from "../../../ui";
+import { NumBox } from "../../../numberSlider";
 import { tr, type Vars } from "../../../i18n";
 import { FONTS, SHAPES, type FontKey, type ShapeKey } from "./stickers";
 import type { SkinLayer } from "./skinsApi";
@@ -33,11 +34,12 @@ type Props = {
 export function StickersPanel(p: Props) {
   const file = useRef<HTMLInputElement>(null);
   const l = p.layers[p.sel];
-  const slider = (key: string, label: string, value: number, min: number, max: number, step: number, set: (v: number) => void, show?: string) => (
+  /** a slider and its number box; `snap`: the grid a typed number goes onto (default `step`) */
+  const slider = (key: string, label: string, value: number, min: number, max: number, step: number, set: (v: number) => void, o: { suffix?: string; digits?: number; snap?: number; fixed?: boolean } = {}) => (
     <label key={key} className="cs-ctl sks-slider">
       <span>{label}</span>
       <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => set(Number(e.target.value))} aria-label={label} />
-      <output>{show ?? value}</output>
+      <NumBox value={value} min={min} max={max} step={step} snap={o.snap} digits={o.digits} fixed={o.fixed} suffix={o.suffix} label={label} onChange={set} />
     </label>
   );
   return (
@@ -102,9 +104,9 @@ export function StickersPanel(p: Props) {
               <input type="color" value={l.shape.color2 ?? "#ffffff"} onChange={(e) => p.onShape(p.sel, { ...l.shape!, color2: e.target.value })} aria-label={tx("stickers.color2")} />
             </div>
           )}
-          {slider("size", tx("stickers.size"), Math.round(l.width * 10) / 10, Math.max(0.5, p.maxWidth / 40), p.maxWidth, Math.max(0.1, p.maxWidth / 200), (w) => p.onChange(p.sel, { width: w, height: (w * l.height) / l.width }), l.width.toFixed(1))}
-          {slider("angle", tx("stickers.angle"), l.angle, -180, 180, 1, (a) => p.onChange(p.sel, { angle: a }), `${Math.round(l.angle)}°`)}
-          {slider("opacity", tx("stickers.opacity"), Math.round(l.opacity * 100), 5, 100, 1, (o) => p.onChange(p.sel, { opacity: o / 100 }), `${Math.round(l.opacity * 100)}%`)}
+          {slider("size", tx("stickers.size"), Math.round(l.width * 10) / 10, Math.max(0.5, p.maxWidth / 40), p.maxWidth, Math.max(0.1, p.maxWidth / 200), (w) => p.onChange(p.sel, { width: w, height: (w * l.height) / l.width }), { digits: 1, snap: 0.1, fixed: true })}
+          {slider("angle", tx("stickers.angle"), l.angle, -180, 180, 1, (a) => p.onChange(p.sel, { angle: a }), { suffix: "°" })}
+          {slider("opacity", tx("stickers.opacity"), Math.round(l.opacity * 100), 5, 100, 1, (o) => p.onChange(p.sel, { opacity: o / 100 }), { suffix: "%" })}
           <label className="tl-check">
             <input type="checkbox" checked={l.mirror} onChange={(e) => p.onChange(p.sel, { mirror: e.target.checked })} />
             {tx("stickers.mirror")}

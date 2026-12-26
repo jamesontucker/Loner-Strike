@@ -368,6 +368,7 @@ pub fn local_routes() -> Router<Shared> {
         .merge(spritemaker::routes()) // T1fix
         .merge(credits::routes())
         .merge(playercfg::routes())
+        .merge(crate::gamevideo::routes()) // 2.0.1: Video and HUD › Resolution
         .merge(people::routes())
         .merge(botchat::routes())
         .merge(studio::routes())

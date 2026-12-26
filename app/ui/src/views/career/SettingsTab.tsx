@@ -6,6 +6,7 @@ import { MemoryLink } from "../botmemory/MemoryLink";
 import { getJson, postJson, useActions } from "../../api";
 import { Trans, useT } from "../../i18n";
 import { BusyButton, useConfirm, useToast } from "../../ui";
+import { NumBox, NumberSlider } from "../../numberSlider";
 import { diskSize } from "./Careers";
 import { FilePick, RealTime } from "./parts";
 import { CareerNotifyLine } from "../notify/NotifySettings";
@@ -100,7 +101,7 @@ function Storage({ view, setView }: { view: View; setView: (v: View) => void }) 
           <div className="rooms-stp">
             <span className="rooms-dim rooms-small">{t("rooms.settings.howMany")}</span>
             <button type="button" aria-label={t("rooms.settings.fewer")} disabled={keep <= 1} onClick={() => setKeep((k) => Math.max(1, k - (k > 5 ? 5 : 1)))}>−</button>
-            <b aria-live="polite">{keep}</b>
+            <b><NumBox value={keep} min={1} max={ALL_KEEP - 1} label={t("rooms.settings.howMany")} onChange={setKeep} /></b>
             <button type="button" aria-label={t("rooms.settings.more")} disabled={keep >= ALL_KEEP - 1} onClick={() => setKeep((k) => Math.min(ALL_KEEP - 1, k < 5 ? k + 1 : k + 5))}>+</button>
           </div>
         )}
@@ -111,7 +112,8 @@ function Storage({ view, setView }: { view: View; setView: (v: View) => void }) 
       </label>
       <div className="rooms-rl">
         <span className="rooms-small rooms-dim"><Trans t={t} k="rooms.settings.cap" vars={{ size: diskSize(cap) }} components={{ 0: <b className="rooms-sig" /> }} /></span>
-        <input type="range" className="rooms-range" min={50} max={ALL_CAP} step={50} value={cap} aria-label={t("rooms.settings.capLabel")} aria-valuetext={diskSize(cap)} onChange={(e) => setCap(Number(e.target.value))} />
+        {/* (the box in MB, as the setting is kept; the line above says it in GB too) */}
+        <NumberSlider wrap="rooms-rl-pair" sliderClassName="rooms-range" value={cap} min={50} max={ALL_CAP} step={50} bigStep={500} suffix="MB" label={t("rooms.settings.capLabel")} valueText={diskSize(cap)} onChange={setCap} />
       </div>
       <p className="rooms-small rooms-dim">{t("rooms.settings.now", { count: r.count, size: diskSize(r.mb) })}</p>
       {r.others && r.others.count > 0 && <p className="rooms-small rooms-dim" data-league-recordings>{t("rooms.settings.nowLeague", { count: r.others.count, size: diskSize(r.others.mb), total: diskSize(r.mb + r.others.mb) })}</p>}
@@ -332,21 +334,24 @@ function MenToWomen({ view, setView }: { view: View; setView: (v: View) => void 
     }, t("people.saving"));
   };
   const saving = busy(key);
+  /** the slider moved (or an arrow in the box): saved after a quiet moment, or when it's let go */
+  const slide = (n: number) => {
+    setDraft(n);
+    clearTimeout(settle.current);
+    settle.current = window.setTimeout(() => save(n), 700);
+  };
   return (
     <div className="rooms-this-row">
       <span className="rooms-lab">{t("people.slider")}</span>
       <div className="career-slider rooms-people">
         <span aria-hidden="true">{t("people.men")}</span>
         <input type="range" min={0} max={100} step={5} value={value} aria-label={t("people.slider")} aria-valuetext={t("people.value", { women: value, men: 100 - value })} aria-busy={saving || undefined}
-          onChange={(e) => {
-            const n = Number(e.target.value);
-            setDraft(n);
-            clearTimeout(settle.current);
-            settle.current = window.setTimeout(() => save(n), 700);
-          }}
+          onChange={(e) => slide(Number(e.target.value))}
           onPointerUp={() => save(value)}
           onKeyUp={(e) => ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End", "PageUp", "PageDown"].includes(e.key) && save(value)} />
         <span aria-hidden="true">{t("people.women")}</span>
+        {/* (the share of women, as the slider; the line under it says both) */}
+        <NumBox value={value} min={0} max={100} step={5} suffix="%" label={t("people.slider")} valueText={t("people.value", { women: value, men: 100 - value })} busy={saving} onChange={(n) => (setDraft(n), save(n))} onStep={slide} />
         <output className="rooms-dim" aria-live="polite">{saving ? <><span className="spinner" aria-hidden="true" /> {t("people.saving")}</> : t("people.value", { women: value, men: 100 - value })}</output>
       </div>
       <p className="rooms-small rooms-dim">{t("people.fromNow")}</p>

@@ -13,6 +13,7 @@ import { useEffect, useState } from "react";
 import { useToolArg } from "../../../stores/tools";
 import { useReportAddress } from "../common/address";
 import { Banner, Info, LoadError, Segmented, Switch, useConfirm, useToast } from "../../../ui";
+import { NumBox } from "../../../numberSlider";
 import { getJson, isAbort } from "../../../api";
 import { deadEnd, errorText, post } from "../common/api";
 import { useNav } from "../../../store";
@@ -306,7 +307,7 @@ function Maker({ map, onBack }: { map: string; onBack: () => void }) {
             {choice.roofs === "cut" && (
               <label className="ov-height">
                 <input type="range" aria-label={tx("heightAboveNothingDrawn")} min={Math.floor(i.heights.low)} max={Math.ceil(i.heights.high + 512)} step={8} value={cut} onChange={(e) => set({ cut: Number(e.target.value) })} />
-                <span className="ov-num">{Math.round(cut)}</span>
+                <NumBox className="ov-num" value={Math.round(cut)} min={Math.floor(i.heights.low)} max={Math.ceil(i.heights.high + 512)} step={8} label={tx("heightAboveNothingDrawn")} onChange={(n) => set({ cut: n })} />
               </label>
             )}
             <div className="tools-field">

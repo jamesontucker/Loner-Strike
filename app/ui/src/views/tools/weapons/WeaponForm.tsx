@@ -5,6 +5,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { Info, Segmented } from "../../../ui";
+import { NumberSlider } from "../../../numberSlider";
 import { FilePick } from "../common/FilePick";
 import { WeaponIcon } from "./WeaponIcon";
 import { playSound } from "../creatures/Pickers";
@@ -18,11 +19,10 @@ import { serverList, serverText, tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "weapons");
 
 export function Num({ value, onChange, min, max, step = 1, unit, label, sliderMax }: { value: number; onChange: (v: number) => void; min: number; max: number; step?: number; unit?: string; label: string; sliderMax?: number }) {
-  const top = sliderMax ?? max;
   return (
     <span className="cs-num">
-      <input type="range" min={min} max={top} step={step} value={Number.isFinite(value) ? Math.min(Math.max(value, min), top) : min} aria-label={label} onChange={(e) => onChange(Number(e.target.value))} />
-      <input className="search cs-numbox" type="number" min={min} max={max} step={step} value={Number.isFinite(value) ? value : ""} aria-label={tx("number", { label })} onChange={(e) => onChange(e.target.value === "" ? NaN : Number(e.target.value))} />
+      {/* (a typed number can be any whole one, or any on a finer step: the slider's step is for dragging) */}
+      <NumberSlider value={value} min={min} max={max} top={sliderMax} step={step} snap={step >= 1 ? 1 : step} label={label} boxLabel={tx("number", { label })} boxClassName="nsl-fill" onChange={onChange} />
       {unit && <span className="muted cs-unit">{unit}</span>}
     </span>
   );

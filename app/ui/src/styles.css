@@ -629,13 +629,26 @@ code, pre, .mono, .address, .err-text, .copyable, .load-error p, .console, input
 .setting:has(> .switch) { grid-template-columns: minmax(0, 1fr) auto; }
 .setting:has(> .switch) .note { max-width: 70ch; }
 
-.slider-row { display: grid; grid-template-columns: auto minmax(160px, 320px) 40px 1fr; gap: 14px; align-items: center; margin: 4px 0 6px; }
+.slider-row { display: grid; grid-template-columns: auto minmax(160px, 320px) minmax(40px, max-content) 1fr; gap: 14px; align-items: center; margin: 4px 0 6px; }
 .slider-row label { font-weight: 700; }
 /* (a number in the body font with even digits: the stencil font's 9 read as a glyph, r5 V-019) */
-.slider-row output { font: 700 22px/1 var(--text); font-variant-numeric: tabular-nums; color: var(--signal); }
-.slider-row.wide-out { grid-template-columns: auto minmax(160px, 320px) 56px 1fr; }
+.slider-row output, .slider-row .slider-out { font: 700 22px/1 var(--text); font-variant-numeric: tabular-nums; color: var(--signal); }
+.slider-row.wide-out { grid-template-columns: auto minmax(160px, 320px) minmax(56px, max-content) 1fr; }
 /* no big number: the words beside it say the value (Men and women: "90% men, 10% women") */
 .slider-row.no-out { grid-template-columns: auto minmax(200px, 360px) 1fr; }
+/* A slider's number, typed (numberSlider.tsx, 2.0.1): it stands where the number was shown, in the
+   number's own font and color, in the app's sunken field; as wide as its longest number. */
+.nsl-box { display: inline-flex; flex: none; align-items: baseline; gap: 2px; white-space: nowrap; max-width: 100%; }
+/* (two classes: a layout's own "input" rule, .lge-str input or .co-range input, doesn't stretch it) */
+.nsl-box > .nsl-input {
+  box-sizing: border-box; flex: none; width: calc(var(--nsl-ch, 3ch) + 12px); min-width: 0; min-height: 0; max-width: 100%; margin: 0; padding: 2px 5px;
+  font: inherit; line-height: 1.15; color: inherit; font-variant-numeric: tabular-nums; text-align: end;
+  background: var(--bg); border: 0; border-radius: 2px; box-shadow: var(--sunken);
+}
+.nsl-box > .nsl-input:hover:not(:disabled):not(:focus) { background: var(--side); }
+/* a form's number column (Weapon Studio, Creature Studio, Player config): the box fills it */
+.nsl-box.nsl-fill > .nsl-input { flex: 1 1 auto; width: 100%; }
+.nsl-unit { color: inherit; }
 /* the buttons (or the note saying they need a game) under the slider: a line of their own, not
    squeezed into the label's column */
 .slider-row > .row, .slider-row > p { grid-column: 1 / -1; margin: 0; }
@@ -835,9 +848,9 @@ input[type="checkbox"]:disabled { opacity: .5; cursor: default; }
 
   .setting { grid-template-columns: 1fr; gap: 8px; }
   .setting:has(> .switch) { grid-template-columns: minmax(0, 1fr) auto; }
-  .slider-row { grid-template-columns: auto 1fr 40px; }
+  .slider-row { grid-template-columns: auto 1fr minmax(40px, max-content); }
   .slider-row .row { grid-column: 1 / -1; }
-  .slider-row.wide-out { grid-template-columns: auto 1fr 56px; }
+  .slider-row.wide-out { grid-template-columns: auto 1fr minmax(56px, max-content); }
   .slider-row.no-out { grid-template-columns: auto 1fr; }
   /* the status beside a slider ("6 of 8 playing") takes its own line: in the first column it widened
      the label column and squeezed the slider to a dot in longer languages (Malay, Kazakh) */

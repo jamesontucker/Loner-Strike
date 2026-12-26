@@ -16,6 +16,7 @@ import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useDirty, useNav, useSaveOnQuit } from "../../../store";
 import { useToolArg } from "../../../stores/tools";
 import { BusyButton, Info, LoadError, Segmented, useConfirm, useToast } from "../../../ui";
+import { NumBox } from "../../../numberSlider";
 import { Loading } from "../common";
 import { MenuButton } from "../common/Menu";
 import { holdPointer } from "../common/pointerHold";
@@ -1113,8 +1114,8 @@ export default function SkinStudio() {
                     {(["hue", "saturation", "brightness"] as const).map((k) => (
                       <label key={k} className="cs-ctl sks-slider">
                         <span>{tx(k)}</span>
-                        <input type="range" min={k === "hue" ? -180 : -100} max={k === "hue" ? 180 : 100} value={look[k]} onChange={(e) => setLook({ ...look, [k]: Number(e.target.value) })} />
-                        <output>{look[k]}</output>
+                        <input type="range" min={k === "hue" ? -180 : -100} max={k === "hue" ? 180 : 100} value={look[k]} aria-label={tx(k)} onChange={(e) => setLook({ ...look, [k]: Number(e.target.value) })} />
+                        <NumBox value={look[k]} min={k === "hue" ? -180 : -100} max={k === "hue" ? 180 : 100} label={tx(k)} onChange={(n) => setLook({ ...look, [k]: n })} />
                       </label>
                     ))}
                     <div className="row sks-tint">
@@ -1124,8 +1125,8 @@ export default function SkinStudio() {
                       </label>
                       <label className="cs-ctl sks-slider">
                         <span>{tx("tintAmount")}</span>
-                        <input type="range" min={0} max={100} value={look.tint?.amount ?? 0} onChange={(e) => setLook({ ...look, tint: { color: look.tint?.color ?? START_COLOR, amount: Number(e.target.value) } })} />
-                        <output>{look.tint?.amount ?? 0}</output>
+                        <input type="range" min={0} max={100} value={look.tint?.amount ?? 0} aria-label={tx("tintAmount")} onChange={(e) => setLook({ ...look, tint: { color: look.tint?.color ?? START_COLOR, amount: Number(e.target.value) } })} />
+                        <NumBox value={look.tint?.amount ?? 0} min={0} max={100} label={tx("tintAmount")} onChange={(amount) => setLook({ ...look, tint: { color: look.tint?.color ?? START_COLOR, amount } })} />
                       </label>
                     </div>
                   </fieldset>
@@ -1328,8 +1329,8 @@ function PartsPanel(p: {
               {now?.mode === "hue" ? (
                 <label className="cs-ctl sks-slider">
                   <span>{tx("recolor.turn")}</span>
-                  <input type="range" min={-180} max={180} value={v.hue} onChange={(e) => p.onChange({ hue: Number(e.target.value) })} />
-                  <output>{v.hue}°</output>
+                  <input type="range" min={-180} max={180} value={v.hue} aria-label={tx("recolor.turn")} onChange={(e) => p.onChange({ hue: Number(e.target.value) })} />
+                  <NumBox value={v.hue} min={-180} max={180} suffix="°" label={tx("recolor.turn")} onChange={(hue) => p.onChange({ hue })} />
                 </label>
               ) : (
                 <div className="row sks-swatches" role="group" aria-label={tx("recolor.colors")}>
@@ -1346,8 +1347,9 @@ function PartsPanel(p: {
               )}
               <label className="cs-ctl sks-slider">
                 <span>{tx("recolor.amount")}</span>
-                <input type="range" min={0} max={100} value={now ? v.amount : 0} disabled={!now} onChange={(e) => p.onChange({ amount: Number(e.target.value) })} />
-                <output>{now ? v.amount : "–"}</output>
+                <input type="range" min={0} max={100} value={now ? v.amount : 0} disabled={!now} aria-label={tx("recolor.amount")} onChange={(e) => p.onChange({ amount: Number(e.target.value) })} />
+                {/* (empty until a color is picked, as the "–" was) */}
+                <NumBox value={now ? v.amount : null} min={0} max={100} disabled={!now} label={tx("recolor.amount")} onChange={(amount) => p.onChange({ amount })} />
               </label>
               <p className="muted small-note">{now ? tx(`recolor.note.${now.mode}`) : tx("recolor.pickColor")}</p>
             </div>

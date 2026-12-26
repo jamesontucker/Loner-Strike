@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { getJson, postJson, useActions } from "../../api";
 import { fmtDate, hasText, tr, useT } from "../../i18n";
 import { BusyButton, Info, SectionHead, SexPick, useConfirm, useToast } from "../../ui";
+import { NumBox } from "../../numberSlider";
 import { CARD_STATS, failed, type Career as CareerData, type Clock, type Fail, type Fate, type Memorial, type Moment, type Night, type Player, type Talked, type View } from "./types";
 import { FriendRecruits } from "./CareerFriends";
 import "../botfriends/botfriends.css";
@@ -777,8 +778,8 @@ export function MakePlayer({ onAdd, busy }: { onAdd?: (text: string) => void; bu
         {[...SKILLS, "aggression" as const].map((k) => (
           <label key={k} className="career-make-stat">
             <span>{t(`lineup.${k}`)}</span>
-            <input type="range" min={k === "aggression" ? 0 : 20} max={k === "aggression" ? 100 : 95} value={p.stats[k]} onChange={(e) => setStat(k, Number(e.target.value))} />
-            <b>{p.stats[k]}</b>
+            <input type="range" min={k === "aggression" ? 0 : 20} max={k === "aggression" ? 100 : 95} value={p.stats[k]} aria-label={t(`lineup.${k}`)} onChange={(e) => setStat(k, Number(e.target.value))} />
+            <b><NumBox value={p.stats[k]} min={k === "aggression" ? 0 : 20} max={k === "aggression" ? 100 : 95} label={t(`lineup.${k}`)} onChange={(n) => setStat(k, n)} /></b>
           </label>
         ))}
       </div>

@@ -48,8 +48,10 @@
 //!   Career tab during a Career night (mode, map and bots are the league's then); the whole app is
 //!   a click away in its bar.
 //! - **Settings, the whole app's**: Play starts the game as a borderless window (the screen's
-//!   size), and the menu setting: /overlay or the key opens the Loner-Strike menu in the game
-//!   (gamemodes' lsmenu, for true fullscreen) instead of this window (lsoverlay/menu.on).
+//!   size) when the game is set to the screen's size or no size yet; at another size the player
+//!   picked, it starts the way they set it (gamevideo.rs); and the menu setting: /overlay or the
+//!   key opens the Loner-Strike menu in the game (gamemodes' lsmenu, for true fullscreen) instead
+//!   of this window (lsoverlay/menu.on).
 //!
 //!   POST /api/app/overlay   {on?: bool, pin?: bool, close?: true, fit?: px, bar?: px}: opens it, or
 //!   back to the game (no "on": the other way round, a shown one hidden); pin: pins it over the game
@@ -984,15 +986,6 @@ fn fullscreen() -> bool {
 /// gm_extras looks for this one: /overlay opens the Loner-Strike menu in the game instead
 pub const MENU_FILE: &str = "lsoverlay/menu.on";
 
-/// The game's start options for a borderless window (the screen's size when known)
-pub fn borderless_args(size: Option<(u32, u32)>) -> Vec<String> {
-    let mut a = vec!["-window".to_string(), "-noborder".to_string()];
-    if let Some((w, h)) = size.filter(|(w, h)| *w >= 640 && *h >= 480) {
-        a.extend(["-w".into(), w.to_string(), "-h".into(), h.to_string()]);
-    }
-    a
-}
-
 /// The main screen's size as the game sees it, for its borderless window: pixels on Windows and
 /// Linux. On a Mac the game runs in CrossOver: Wine sees the screen in points (half the pixels on a
 /// Retina screen) unless the bottle is set to high resolution, so a window sized in pixels would be
@@ -1011,8 +1004,20 @@ pub fn screen_size(app: &tauri::AppHandle, game_dir: &std::path::Path) -> Option
     Some(wine_screen(px, m.scale_factor(), retina))
 }
 
+/// The whole main screen's size as the game sees it (a Mac: the menu bar and the Dock in too), to
+/// tell whether the game is set to the screen's size (gamevideo.rs)
+pub fn full_screen_size(app: &tauri::AppHandle, game_dir: &std::path::Path) -> Option<(u32, u32)> {
+    let m = app.primary_monitor().ok().flatten()?;
+    let px = (m.size().width, m.size().height);
+    if !cfg!(target_os = "macos") {
+        return Some(px);
+    }
+    let retina = bottle_of(game_dir).and_then(|b| std::fs::read(b.join("user.reg")).ok()).is_some_and(|r| retina_mode(&String::from_utf8_lossy(&r)));
+    Some(wine_screen(px, m.scale_factor(), retina))
+}
+
 /// A CrossOver bottle's folder from a path inside its drive_c
-fn bottle_of(p: &std::path::Path) -> Option<std::path::PathBuf> {
+pub(crate) fn bottle_of(p: &std::path::Path) -> Option<std::path::PathBuf> {
     p.ancestors().find(|a| a.file_name().is_some_and(|n| n == "drive_c")).and_then(|d| d.parent()).map(|b| b.to_path_buf())
 }
 
@@ -1336,12 +1341,20 @@ struct SettingsReq {
 fn settings_json(st: &Shared, s: &crate::app_api::Settings) -> Value {
     let k = &s.overlay;
     let conflict = st.local_game().filter(|g| !g.dedicated && g.remote.is_none()).and_then(|g| conflict_in(&g.dir, k));
+    // (borderless is used only when the game is set to the screen's size: gamevideo.rs)
+    let own = st.local_game().filter(|g| !g.dedicated && g.remote.is_none());
+    let used = match &own {
+        Some(g) => crate::gamevideo::would_be_borderless(st.app.get(), &g.hl, &g.dir),
+        None => s.overlay_borderless,
+    };
+    let size = own.and_then(|g| crate::gamevideo::store_of(&g.hl).1).and_then(|v| v.size).map(|(w, h)| json!([w, h]));
     json!({"borderless": s.overlay_borderless, "menu": s.overlay_menu, "key_on": !k.off, "key": k.key(), "keys": KEYS, "conflict": conflict,
-           "fullscreen": fullscreen() && !s.overlay_borderless, "told_fullscreen": k.told_fullscreen})
+           "fullscreen": fullscreen() && !used, "told_fullscreen": k.told_fullscreen, "borderless_used": used, "game_size": size})
 }
 
 /// The overlay's settings, for the whole app (the Career page's Overlay page shows them)
-///   GET  /api/app/overlay/settings   {borderless, menu, key_on, key, keys, conflict, fullscreen, told_fullscreen}
+///   GET  /api/app/overlay/settings   {borderless, menu, key_on, key, keys, conflict, fullscreen, told_fullscreen,
+///                                     borderless_used (Play would start it borderless now), game_size}
 ///   POST /api/app/overlay/settings   {borderless?, menu?, key_on?, key?, told_fullscreen?}
 async fn api_settings_get(State(st): State<Shared>) -> Json<Value> {
     Json(tokio::task::spawn_blocking(move || settings_json(&st, &crate::app_api::load_settings())).await.unwrap_or_default())
@@ -1448,13 +1461,6 @@ mod tests {
         assert_eq!(all.get("q").map(String::as_str), Some("say J\u{f6}rg"));
         assert!(!all.contains_key("f9"));
         std::fs::remove_dir_all(&d).unwrap();
-    }
-
-    #[test]
-    fn borderless_start_options() {
-        assert_eq!(borderless_args(None), vec!["-window", "-noborder"]);
-        assert_eq!(borderless_args(Some((2560, 1440))), vec!["-window", "-noborder", "-w", "2560", "-h", "1440"]);
-        assert_eq!(borderless_args(Some((0, 0))), vec!["-window", "-noborder"], "no size: the game's own");
     }
 
     #[test]

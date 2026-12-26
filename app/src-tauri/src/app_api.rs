@@ -144,6 +144,13 @@ pub struct Settings {
     /// Steam Deck: don't open Steam's on-screen keyboard when a text box is tapped (deck.rs)
     #[serde(default)]
     pub deck_keyboard_off: bool,
+    /// the resolution picked in Video and HUD for a game whose own setting can't be read (Linux
+    /// without hl.conf's keys): Play and Join start the game at it (gamevideo.rs)
+    #[serde(default)]
+    pub game_video: Option<crate::gamevideo::Mode>,
+    /// one picked while the game was open: saved where the game reads it before its next start
+    #[serde(default)]
+    pub game_video_pending: Option<crate::gamevideo::Mode>,
 }
 
 /// A new phone access key.
@@ -1219,14 +1226,14 @@ pub(crate) async fn launch(st: &Shared, on_computer: bool, req: LaunchReq, extra
     }
     // Play voice's push-to-talk key and the overlay key, in userconfig.cfg for this start
     crate::playvoice::before_play(&g.dir);
-    crate::overlay::before_play(&g.dir, load_settings().overlay_borderless);
+    // the game's window: the player's resolution, borderless at the screen's size when that's on
+    // and the game is set to the screen's size (gamevideo.rs)
+    let window = crate::gamevideo::before_start(st.app.get(), &g.hl, &g.dir);
+    crate::overlay::before_play(&g.dir, window.borderless);
     let appid = if g.name == "cstrike" { "10" } else { "80" };
     // the game's console goes to qconsole.log, so a crash can be looked into afterwards
     let mut game_args: Vec<String> = vec!["-condebug".into()];
-    // the overlay's borderless window: the game in a window without a frame at the screen's size
-    if load_settings().overlay_borderless {
-        game_args.extend(crate::overlay::borderless_args(st.app.get().and_then(|a| crate::overlay::screen_size(a, &g.dir))));
-    }
+    game_args.extend(window.args);
     if let Some(l) = req.lang.as_deref().filter(|l| (2..=3).contains(&l.len()) && l.bytes().all(|c| c.is_ascii_lowercase())) {
         game_args.extend(["+setinfo".into(), "lang".into(), l.to_string()]);
         // the engine saved the last one in config.cfg, which runs after the command line

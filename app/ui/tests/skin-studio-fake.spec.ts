@@ -62,7 +62,7 @@ test("Skin Studio: the 3D view doesn't reload on the app's status checks, only w
   expect(await loads(page), "no texture loaded again without a change").toBe(settled);
 
   // a change to the picked texture loads that texture again, not the model's others
-  await page.locator(".sks-slider").filter({ hasText: "Hue" }).locator("input").fill("90");
+  await page.locator(".sks-slider").filter({ hasText: "Hue" }).locator("input[type=range]").fill("90");
   await expect.poll(() => loads(page), { timeout: 10_000 }).toBeGreaterThan(settled);
   await page.waitForTimeout(1500);
   const after = await loads(page);

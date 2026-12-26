@@ -16,6 +16,6 @@
 .sm-field { display: grid; gap: 4px; }
 .sm-field > span:first-child { font-weight: 600; font-size: 13px; }
 .sm-note { margin: -4px 0 0; font-size: 12px; }
-.sm-crop-row { display: grid; grid-template-columns: 80px 1fr 40px; gap: 6px; align-items: center; font-size: 13px; }
+.sm-crop-row { display: grid; grid-template-columns: 80px 1fr max-content; gap: 6px; align-items: center; font-size: 13px; }
 .sm-key { display: flex; gap: 8px; align-items: center; }
 .sm-actions { gap: 8px; }

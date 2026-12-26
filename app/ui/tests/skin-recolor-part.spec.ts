@@ -101,8 +101,8 @@ test("Recolor a part: pick it in the list, Tint, Color and Strength, one Undo pe
   // Strength: a slider drag that pauses on the way is one step
   const amount = controls(page).locator("label", { hasText: "Strength" });
   const slider = amount.locator('input[type="range"]');
-  const out = amount.locator("output");
-  await expect(out).toHaveText("100");
+  const out = amount.locator(".nsl-input");
+  await expect(out).toHaveValue("100");
   // (the save bar is pinned at the window's bottom: at 1440x900 the slider sits under it until the page
   // scrolls, as a person scrolls to it; then the drag starts on the slider itself)
   await slider.evaluate((e) => e.scrollIntoView({ block: "center" }));
@@ -114,13 +114,13 @@ test("Recolor a part: pick it in the list, Tint, Color and Strength, one Undo pe
   await page.waitForTimeout(1200);
   await page.mouse.move(b.x + b.width * 0.3, b.y + b.height / 2, { steps: 5 });
   await page.mouse.up();
-  await expect(out).not.toHaveText("100");
+  await expect(out).not.toHaveValue("100");
 
   // one Undo each: the drag, the black, Color, Gold
   const undo = page.getByRole("button", { name: "Undo", exact: true });
   const redo = page.getByRole("button", { name: "Redo", exact: true });
   await undo.click();
-  await expect(out).toHaveText("100");
+  await expect(out).toHaveValue("100");
   await expect(state(page)).toHaveText("Recolored");
   await undo.click();
   await expect(controls(page).getByLabel("Color for Magazine")).not.toHaveValue("#151515");

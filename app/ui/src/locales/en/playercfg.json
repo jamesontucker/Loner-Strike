@@ -199,5 +199,29 @@
     "reload": "Use the new settings",
     "keep": "Keep my choices"
   },
-  "seeThrough": "See-through"
+  "seeThrough": "See-through",
+  "res": {
+    "title": "Resolution",
+    "info": "The size and display mode Counter-Strike and Condition Zero start in. It's the same setting as the game's Options › Video: a change in either place shows in both, and it applies to both games.",
+    "now": "Now: {{size}}, {{mode}}",
+    "notSet": "Not picked yet: the game uses its default",
+    "sizeLabel": "Screen size",
+    "modeLabel": "Display mode",
+    "fullscreen": "Fullscreen",
+    "windowed": "Windowed",
+    "yourScreen": "{{size}} (your screen)",
+    "groupStandard": "4:3 and 5:4",
+    "groupWide": "Widescreen",
+    "borderlessUsed": "At your screen's size, Play starts the game as a borderless window so the overlay can show over it (<link>Settings › Overlay</link>).",
+    "borderlessNotUsed": "At this size the game starts in fullscreen, exactly as set here. The overlay can't show over fullscreen: pick Windowed or your screen's size to use it (<link>Settings › Overlay</link>).",
+    "borderlessNotUsedWindowed": "At this size the game starts in a window, exactly as set here, and the overlay can show over it (<link>Settings › Overlay</link>).",
+    "borderlessOff": "The game starts exactly as set here. To use the overlay over fullscreen, turn on the borderless window in <link>Settings › Overlay</link>.",
+    "blackBars": "On a widescreen monitor, whether this size fills the screen or shows black bars depends on your graphics card's scaling setting, not on the game.",
+    "steam": "Your Steam launch options for {{game}} set the window ({{switches}}), and they win over this. To use this setting, remove them in Steam: right-click the game, then Properties.",
+    "running": "The game is open: a change here applies the next time it starts.",
+    "pending": "Saved for the next start: {{size}}.",
+    "mac": "On a Mac, change the resolution in the game's Options › Video. Loner-Strike keeps what you pick there.",
+    "appStore": "Loner-Strike starts the game at the size picked here.",
+    "where": "The game's resolution (CS and CZ)"
+  }
 }

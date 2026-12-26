@@ -7,6 +7,7 @@
 
 import { useMemo, useState } from "react";
 import { BusyButton, Info, SexPick, useConfirm, useToast } from "../../../ui";
+import { NumBox } from "../../../numberSlider";
 import { Empty } from "../common";
 import { serverText, tr, type Vars } from "../../../i18n";
 import { previewBotProfile, sexOfPick, sexPickOf, type Arch, type BpBot, type BpPreview, type Catalog, type Fixed, type People, type Problem } from "./peopleApi";
@@ -172,7 +173,7 @@ export function NamedForm({ f, archetypes, kinds, catalog, problems, onChange, b
               {v != null ? (
                 <>
                   <input type="range" min={0} max={100} value={v} aria-label={tx(`num.${k}`)} onChange={(e) => onChange({ ...f, [k]: Number(e.target.value) })} />
-                  <span className="pp-named-val">{v}{k === "aim" ? ` · ${tx(`level.${levelOf(v)}`)}` : ""}</span>
+                  <span className="pp-named-val"><NumBox value={v} min={0} max={100} label={tx(`num.${k}`)} onChange={(n) => onChange({ ...f, [k]: n })} />{k === "aim" ? ` · ${tx(`level.${levelOf(v)}`)}` : ""}</span>
                 </>
               ) : (
                 <span className="muted">{tx("fromWhoTheyAre")}</span>

@@ -7,6 +7,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { BusyButton, Segmented, Sheet, useToast } from "../../../ui";
+import { NumBox } from "../../../numberSlider";
 import { post } from "./api";
 import "./spriteMaker.css";
 import { serverText, tr, Trans, type Vars } from "../../../i18n";
@@ -232,7 +233,7 @@ export function SpriteMaker({ onClose, onMade, saveLabel = tx("makeSprite"), siz
                 <label key={k} className="sm-crop-row">
                   <span>{{ x: tx("left"), y: tx("top"), w: tx("width"), h: tx("height") }[k]}</span>
                   <input type="range" min={k === "w" || k === "h" ? 1 : 0} max={100} value={crop[k]} aria-label={tx("crop", { side: { x: tx("leftAlt"), y: tx("topAlt"), w: tx("cropWidth"), h: tx("cropHeight") }[k] })} onChange={(e) => setCrop({ ...crop, [k]: Number(e.target.value) })} />
-                  <span className="muted">{crop[k]}%</span>
+                  <NumBox className="muted" value={crop[k]} min={k === "w" || k === "h" ? 1 : 0} max={100} suffix="%" label={tx("crop", { side: { x: tx("leftAlt"), y: tx("topAlt"), w: tx("cropWidth"), h: tx("cropHeight") }[k] })} onChange={(n) => setCrop({ ...crop, [k]: n })} />
                 </label>
               ))}
               <button type="button" className="btn small" onClick={() => setCrop({ x: 0, y: 0, w: 100, h: 100 })}>

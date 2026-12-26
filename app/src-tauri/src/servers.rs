@@ -5244,15 +5244,13 @@ pub(crate) fn launch_join(st: &Shared, game: &str, address: &str, password: Opti
         return crate::steam::open_steam_url(&client.hl, &url).map(|_| json!({"ok": true}));
     }
     // the game's console to qconsole.log (the overlay key is read there on a server that isn't this
-    // game's own: a co-op night, a friend's), the overlay key bound, and the borderless window when
-    // that's on (Settings › Overlay), as Play starts it
+    // game's own: a co-op night, a friend's), the overlay key bound, and the game's window as Play
+    // starts it (the player's resolution; borderless at the screen's size: gamevideo.rs)
     let mut args = vec!["-condebug".to_string()];
     let dir = client.hl.join(game);
-    let borderless = crate::app_api::load_settings().overlay_borderless;
-    crate::overlay::before_join(&dir, borderless);
-    if borderless {
-        args.extend(crate::overlay::borderless_args(st.app.get().and_then(|a| crate::overlay::screen_size(a, &dir))));
-    }
+    let window = crate::gamevideo::before_start(st.app.get(), &client.hl, &dir);
+    crate::overlay::before_join(&dir, window.borderless);
+    args.extend(window.args);
     if let Some(p) = password {
         args.extend(["+password".to_string(), p]);
     }

@@ -466,3 +466,6 @@
 /* Hardcore: the unpaid weeks on the Fund page (S-06) */
 .rooms-fund .career-fund-broke { padding: 8px 12px; margin: 10px 0; }
 .rooms-fund .career-fund-broke p { line-height: 1.4; }
+/* Settings: the size cap's slider and its number box (MB) on one line */
+.rooms-rl-pair { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.rooms-rl-pair .rooms-range { flex: 1; min-width: 0; width: auto; }

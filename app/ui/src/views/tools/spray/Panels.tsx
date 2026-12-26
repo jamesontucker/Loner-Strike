@@ -3,11 +3,11 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import { Info, Switch } from "../../../ui";
+import { NumberSlider } from "../../../numberSlider";
 import { type Doc, type ImageLayer, type Layer, type ShapeLayer, type TextLayer } from "./doc";
 import { FontPicker } from "./FontPicker";
 import { STICKERS, type Sticker } from "./stickers";
 import { tr, type Vars } from "../../../i18n";
-import { NumInput } from "../../../numInput";
 const tx = (k: string, v?: Vars) => tr(k, v, "spray");
 
 /** A sticker drawn small, for its button. */
@@ -155,21 +155,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 
 function Slider({ value, min, max, step, onChange, label, unit = "", digits = 0, scale = 1 }: { value: number; min: number; max: number; step: number; onChange: (v: number) => void; label: string; unit?: string; digits?: number; scale?: number }) {
   return (
-    <span className="sc-slider">
-      <input type="range" min={min} max={max} step={step} value={value} aria-label={label} onChange={(e) => onChange(Number(e.target.value))} />
-      <span className="sc-num">
-        <NumInput
-          className="search"
-          aria-label={tx("number", { label })}
-          value={Number((value * scale).toFixed(digits))}
-          min={min * scale}
-          max={max * scale}
-          step={step * scale}
-          onChange={(n) => onChange(Math.min(max, Math.max(min, n / scale)))}
-        />
-        {unit && <span className="sc-unit">{unit}</span>}
-      </span>
-    </span>
+    <NumberSlider wrap="sc-slider" value={value} min={min} max={max} step={step} scale={scale} digits={digits} suffix={unit} label={label} boxLabel={tx("number", { label })} onChange={onChange} />
   );
 }
 
