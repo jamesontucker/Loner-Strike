@@ -2202,6 +2202,17 @@ compute_path(id)
 	g_JmpSeenBit = (g_JumpMode[id] == 2) ? (1 << clamp(get_user_team(id) - 1, 0, 3)) : 0
 	g_RouteId = id
 	new last = astar(s, g, reached)
+	// (no way from here on its own level - up on a ledge or roof it got to some other way, a ladder its brain took after
+	// someone: down the ladders, then. Seekers left up on hns_nova's ledges with routes that took no ladders failed every
+	// route, were sent somewhere new four times a second and stood there the rest of the round)
+	if (!reached && last == s && s != g && !(g_Flags[id] & BN_LADDERS) && g_LadN > 0)
+	{
+		g_UseLad = true
+		g_DownOnly = true
+		last = astar(s, g, reached)
+		if (reached || last != s)
+			g_Flags[id] |= BN_LADDERS | BN_LADDOWN     // (so the route's ladders are climbed down, not walked off)
+	}
 	g_UseJmp = 0
 	g_RouteId = 0
 	g_UseLad = false

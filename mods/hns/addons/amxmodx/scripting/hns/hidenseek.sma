@@ -6145,6 +6145,8 @@ bool:hnsseek_think(plr, Float:fNow, bool:bSeek)
 		if( bUp )
 		{
 			g_fHsClueUpAt[plr] = fNow;
+			// (and, having gone up, its routes take ladders down for the rest of the round)
+			g_iHsUpRound[plr] = g_PlRoundNo;
 		}
 		botnav_path_to(plr, g_fHsClue[plr], bUp ? HS_ROUTE : hnsseek_route(plr, true));
 		hnsbot_moving(plr);
