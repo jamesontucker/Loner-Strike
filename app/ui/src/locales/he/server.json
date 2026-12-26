@@ -2247,7 +2247,17 @@
       "theFilePickerIsntAvailable": "בוחר הקבצים לא זמין.",
       "theGameHasItsOwn": "למשחק יש קובץ משלו בשם {{file}}. יש לבחור שם אחר.",
       "thisServerIsOnAnother": "השרת הזה נמצא במחשב אחר: מוסיפים אליו קבצים שם.",
-      "tooManyFilesAtOnce": "יותר מדי קבצים בבת אחת."
+      "tooManyFilesAtOnce": "יותר מדי קבצים בבת אחת.",
+      "nameTooLong": "השם ארוך מדי למשחק: עד {{max}} תווים (כולל הסיומת).",
+      "cantReplace": "אפשר להחליף רק קובץ שהוספת בעצמך. בחר שם אחר.",
+      "replacedInGame": "{{file}} הוחלף במשחק. כל מה שמשתמש בו מקבל את החדש.",
+      "couldntReplace": "לא ניתן להחליף את {{file}} ({{reason}}).",
+      "notYoursToRemove": "כאן אפשר להסיר רק קבצים שהוספת בעצמך (קבצי המשחק והקבצים שהורדו נשארים).",
+      "notInGame": "הקובץ הזה כבר לא במשחק.",
+      "removedFromGame": "{{file}} הוסר מהמשחק.",
+      "pickAgain": "הקובץ הזה כבר לא ממתין: ייבא אותו שוב.",
+      "tokenAlone": "ייבוא לפי אסימון לא מקבל קובץ נוסף.",
+      "pickAlone": "ייבוא מבורר הקבצים לא מקבל קובץ נוסף."
     },
     "assets": {
       "added": "נוסף: {{path}}.",

@@ -2181,7 +2181,17 @@
       "theFilePickerIsntAvailable": "ファイル選択は使用できません。",
       "theGameHasItsOwn": "ゲームには{{file}}という独自のファイルがあります。別の名前を選んでください。",
       "thisServerIsOnAnother": "このサーバーは別のコンピューター上にあります。ファイルはそちらで追加してください。",
-      "tooManyFilesAtOnce": "一度に扱うファイルが多すぎます。"
+      "tooManyFilesAtOnce": "一度に扱うファイルが多すぎます。",
+      "nameTooLong": "名前がゲームには長すぎます。拡張子を含めて{{max}}文字以内にしてください。",
+      "cantReplace": "置き換えられるのは自分で追加したファイルだけです。別の名前を選んでください。",
+      "replacedInGame": "ゲーム内の{{file}}を置き換えました。これを使うものはすべて新しいものになります。",
+      "couldntReplace": "{{file}}を置き換えられませんでした（{{reason}}）。",
+      "notYoursToRemove": "ここで削除できるのは自分で追加したファイルだけです（ゲーム本体のファイルとダウンロードしたファイルは残ります）。",
+      "notInGame": "そのファイルはもうゲームにありません。",
+      "removedFromGame": "{{file}}をゲームから削除しました。",
+      "pickAgain": "そのファイルはもう待機していません。もう一度インポートしてください。",
+      "tokenAlone": "トークンでのインポートは他のファイルを受け付けません。",
+      "pickAlone": "ファイル選択からのインポートは他のファイルを受け付けません。"
     },
     "assets": {
       "added": "{{path}}を追加しました。",

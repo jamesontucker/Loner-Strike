@@ -2247,7 +2247,17 @@
       "theFilePickerIsntAvailable": "Výběr souborů není k dispozici.",
       "theGameHasItsOwn": "Hra má vlastní soubor {{file}}. Vyber jiný název.",
       "thisServerIsOnAnother": "Tenhle server je na jiném počítači: soubory do něj přidávej tam.",
-      "tooManyFilesAtOnce": "Příliš mnoho souborů najednou."
+      "tooManyFilesAtOnce": "Příliš mnoho souborů najednou.",
+      "nameTooLong": "Ten název je pro hru moc dlouhý: nejvýš {{max}} znaků (i s příponou).",
+      "cantReplace": "Nahradit lze jen soubor, který jsi přidal sám. Zvol jiný název.",
+      "replacedInGame": "{{file}} ve hře nahrazen. Vše, co ho používá, dostane nový.",
+      "couldntReplace": "{{file}} se nepodařilo nahradit ({{reason}}).",
+      "notYoursToRemove": "Odebrat tu lze jen soubory, které jsi přidal sám (soubory hry a stažené zůstávají).",
+      "notInGame": "Ten soubor už ve hře není.",
+      "removedFromGame": "{{file}} odebrán ze hry.",
+      "pickAgain": "Ten soubor už nečeká: importuj ho znovu.",
+      "tokenAlone": "Import přes token nebere žádný další soubor.",
+      "pickAlone": "Import z výběru souboru nebere žádný další soubor."
     },
     "assets": {
       "added": "Přidáno: {{path}}.",

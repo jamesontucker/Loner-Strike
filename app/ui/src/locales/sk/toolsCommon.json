@@ -756,5 +756,11 @@
     "startingWeapon": "Spúšťanie hry. Kúp si ju ako extra predmet ZP: napíš /zpmenu.",
     "inSaved": "{{name}}: pridané. Načíta sa s ďalšou mapou. {{how}}",
     "sideShown": "Je v zombie režime: nastav, či to môžu byť ľudia, zombíci alebo oboje."
-  }
+  },
+  "takenYours": "{{name}} si už pridal predtým. Nahraď to týmto súborom (starý zostane v zálohe), alebo tento pridaj pod iným názvom.",
+  "takenYoursUsed": "{{name}} si už pridal predtým a používa to: {{users}}. Nahraď to týmto súborom (dostanú nový, starý zostane v zálohe), alebo tento pridaj pod iným názvom.",
+  "replacedFile": "{{file}} nahradený: všetko, čo ho používa, má nový.",
+  "couldntReplaceFile": "Súbor sa nepodarilo nahradiť.",
+  "replaceIt": "Nahradiť",
+  "replacing": "Nahrádzanie…"
 }

@@ -837,5 +837,16 @@
     "also": "Ook ingesteld, bij “Geavanceerd”",
     "changed": "ingesteld"
   },
-  "predictNote": "Online zie je de schoten van een eigen wapen een ping later: de games van spelers kunnen ze niet voorspellen, dus de server speelt ze af. Wie host vanuit Spelen, merkt geen vertraging."
+  "predictNote": "Online zie je de schoten van een eigen wapen een ping later: de games van spelers kunnen ze niet voorspellen, dus de server speelt ze af. Wie host vanuit Spelen, merkt geen vertraging.",
+  "modelPick": {
+    "search": "Modellen zoeken: v_, ak47, custom/…",
+    "usedBy": "Gebruikt door {{users}}",
+    "removeTitle": "{{file}} uit je spel verwijderen",
+    "removeAsk": "{{file}} uit je spel verwijderen? Er blijft een back-up, en je kunt het altijd opnieuw importeren.",
+    "removeAskUsed": "{{file}} uit je spel verwijderen? {{users}} gebruiken het en krijgen weer het eigen model van hun basis tot je een ander kiest. Er blijft een back-up.",
+    "removeFailed": "Kon het model niet verwijderen.",
+    "removed": "{{file}} uit je spel verwijderd.",
+    "more": "{{shown}} van {{total}} getoond. Zoek om de rest te vinden.",
+    "removing": "Bezig met verwijderen…"
+  }
 }

@@ -2181,7 +2181,17 @@
       "theFilePickerIsntAvailable": "Jendela pilih file tidak tersedia.",
       "theGameHasItsOwn": "Game sudah punya file bawaan bernama {{file}}. Pilih nama lain.",
       "thisServerIsOnAnother": "Server ini ada di komputer lain: tambahkan file dari sana.",
-      "tooManyFilesAtOnce": "Terlalu banyak file sekaligus."
+      "tooManyFilesAtOnce": "Terlalu banyak file sekaligus.",
+      "nameTooLong": "Nama itu terlalu panjang untuk game: maksimal {{max}} karakter (dengan ekstensinya).",
+      "cantReplace": "Hanya file yang kamu tambahkan sendiri yang bisa diganti. Pilih nama lain.",
+      "replacedInGame": "{{file}} diganti di game. Semua yang memakainya mendapat yang baru.",
+      "couldntReplace": "Tidak bisa mengganti {{file}} ({{reason}}).",
+      "notYoursToRemove": "Di sini hanya file yang kamu tambahkan sendiri yang bisa dihapus (file bawaan game dan yang diunduh tetap ada).",
+      "notInGame": "File itu sudah tidak ada di game.",
+      "removedFromGame": "{{file}} dihapus dari game.",
+      "pickAgain": "File itu sudah tidak menunggu: impor lagi.",
+      "tokenAlone": "Impor lewat token tidak menerima file lain.",
+      "pickAlone": "Impor lewat pemilih file tidak menerima file lain."
     },
     "assets": {
       "added": "{{path}} ditambahkan.",

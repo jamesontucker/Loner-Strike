@@ -832,5 +832,16 @@
     "also": "Juga diatur, di Lanjutan",
     "changed": "diatur"
   },
-  "predictNote": "Saat online, tembakan senjata kustom terlihat terlambat sebesar ping: game pemain tidak bisa memprediksinya, jadi server yang memainkannya. Kalau kamu host game dari Main, tidak ada jeda."
+  "predictNote": "Saat online, tembakan senjata kustom terlihat terlambat sebesar ping: game pemain tidak bisa memprediksinya, jadi server yang memainkannya. Kalau kamu host game dari Main, tidak ada jeda.",
+  "modelPick": {
+    "search": "Cari model: v_, ak47, custom/…",
+    "usedBy": "Dipakai oleh {{users}}",
+    "removeTitle": "Hapus {{file}} dari game",
+    "removeAsk": "Hapus {{file}} dari game? Cadangannya disimpan, dan kamu bisa mengimpornya lagi kapan saja.",
+    "removeAskUsed": "Hapus {{file}} dari game? {{users}} memakainya dan kembali ke model bawaan basisnya sampai kamu memilih yang lain. Cadangannya disimpan.",
+    "removeFailed": "Tidak bisa menghapus model.",
+    "removed": "{{file}} dihapus dari game.",
+    "more": "Menampilkan {{shown}} dari {{total}}. Cari untuk menemukan sisanya.",
+    "removing": "Menghapus…"
+  }
 }

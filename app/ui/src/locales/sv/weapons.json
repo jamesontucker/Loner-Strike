@@ -837,5 +837,16 @@
     "also": "Också inställt, under ”Avancerat”",
     "changed": "inställd"
   },
-  "predictNote": "Online syns ett eget vapens skott en ping för sent: spelarnas spel kan inte förutsäga dem, så servern spelar upp dem. Den som hostar från ”Spela” märker ingen fördröjning."
+  "predictNote": "Online syns ett eget vapens skott en ping för sent: spelarnas spel kan inte förutsäga dem, så servern spelar upp dem. Den som hostar från ”Spela” märker ingen fördröjning.",
+  "modelPick": {
+    "search": "Sök modeller: v_, ak47, custom/…",
+    "usedBy": "Används av {{users}}",
+    "removeTitle": "Ta bort {{file}} från ditt spel",
+    "removeAsk": "Ta bort {{file}} från ditt spel? Den säkerhetskopieras, och du kan importera den igen när som helst.",
+    "removeAskUsed": "Ta bort {{file}} från ditt spel? {{users}} använder den och går tillbaka till basens egen modell tills du väljer en annan. Den säkerhetskopieras.",
+    "removeFailed": "Kunde inte ta bort modellen.",
+    "removed": "Tog bort {{file}} från ditt spel.",
+    "more": "Visar {{shown}} av {{total}}. Sök för att hitta resten.",
+    "removing": "Tar bort…"
+  }
 }

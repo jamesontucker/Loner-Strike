@@ -2247,7 +2247,17 @@
       "theFilePickerIsntAvailable": "Failų parinkiklis nepasiekiamas.",
       "theGameHasItsOwn": "Žaidimas turi savo failą {{file}}. Pasirink kitą pavadinimą.",
       "thisServerIsOnAnother": "Šis serveris yra kitame kompiuteryje: pridėk failus ten.",
-      "tooManyFilesAtOnce": "Per daug failų vienu metu."
+      "tooManyFilesAtOnce": "Per daug failų vienu metu.",
+      "nameTooLong": "Pavadinimas per ilgas žaidimui: daugiausia {{max}} simbolių (su plėtiniu).",
+      "cantReplace": "Pakeisti galima tik paties pridėtą failą. Pasirinkite kitą pavadinimą.",
+      "replacedInGame": "{{file}} pakeistas žaidime. Visa, kas jį naudoja, gauna naująjį.",
+      "couldntReplace": "Nepavyko pakeisti {{file}} ({{reason}}).",
+      "notYoursToRemove": "Čia galima pašalinti tik paties pridėtus failus (žaidimo ir atsisiųsti lieka).",
+      "notInGame": "Šio failo žaidime nebėra.",
+      "removedFromGame": "{{file}} pašalintas iš žaidimo.",
+      "pickAgain": "Šis failas nebelaukia: importuokite jį iš naujo.",
+      "tokenAlone": "Importas pagal žetoną nepriima kito failo.",
+      "pickAlone": "Importas per failo pasirinkimą nepriima kito failo."
     },
     "assets": {
       "added": "Pridėta: {{path}}.",

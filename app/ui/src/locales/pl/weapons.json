@@ -847,5 +847,16 @@
     "also": "Ustawione też w Zaawansowanych",
     "changed": "ustawione"
   },
-  "predictNote": "Online strzały z własnej broni widać z opóźnieniem równym pingowi: gry graczy nie mogą ich przewidzieć, więc odtwarza je serwer. Host gry ze strony Graj nie widzi opóźnienia."
+  "predictNote": "Online strzały z własnej broni widać z opóźnieniem równym pingowi: gry graczy nie mogą ich przewidzieć, więc odtwarza je serwer. Host gry ze strony Graj nie widzi opóźnienia.",
+  "modelPick": {
+    "search": "Szukaj modeli: v_, ak47, custom/…",
+    "usedBy": "Używają: {{users}}",
+    "removeTitle": "Usuń {{file}} z gry",
+    "removeAsk": "Usunąć {{file}} z gry? Zostaje kopia zapasowa i możesz go zaimportować ponownie w każdej chwili.",
+    "removeAskUsed": "Usunąć {{file}} z gry? Używają go: {{users}}; wrócą do modelu swojej bazy, dopóki nie wybierzesz innego. Zostaje kopia zapasowa.",
+    "removeFailed": "Nie udało się usunąć modelu.",
+    "removed": "Usunięto {{file}} z twojej gry.",
+    "more": "Pokazano {{shown}} z {{total}}. Szukaj, aby znaleźć resztę.",
+    "removing": "Usuwanie…"
+  }
 }

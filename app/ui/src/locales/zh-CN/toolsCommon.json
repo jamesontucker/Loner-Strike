@@ -684,5 +684,11 @@
     "startingWeapon": "正在启动游戏。把它当 ZP 额外道具买下：输入 /zpmenu。",
     "inSaved": "{{name}} 已加入，下一张地图开始加载。{{how}}",
     "sideShown": "它在僵尸模式里：设定人类、僵尸还是两边都能用它。"
-  }
+  },
+  "takenYours": "你之前添加过 {{name}}。用这个替换它（旧的会备份），或用其他名字导入这个。",
+  "takenYoursUsed": "你之前添加过 {{name}}，{{users}} 正在使用它。用这个替换它（它们会用上新的，旧的会备份），或用其他名字导入这个。",
+  "replacedFile": "已替换 {{file}}：所有使用它的内容现在都是新的。",
+  "couldntReplaceFile": "无法替换该文件。",
+  "replaceIt": "替换",
+  "replacing": "替换中…"
 }

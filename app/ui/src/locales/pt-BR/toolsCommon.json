@@ -764,5 +764,11 @@
     "startingWeapon": "Iniciando o jogo. Compre como item extra do ZP: digite /zpmenu.",
     "inSaved": "{{name}} entrou. Carrega com o próximo mapa. {{how}}",
     "sideShown": "Está num modo de zumbi: defina se humanos, zumbis ou os dois podem usá-lo."
-  }
+  },
+  "takenYours": "Você já adicionou {{name}}. Substitua por este (o antigo fica guardado em cópia) ou traga este com outro nome.",
+  "takenYoursUsed": "Você já adicionou {{name}}, e {{users}} o usam. Substitua por este (eles recebem o novo, e o antigo fica guardado em cópia) ou traga este com outro nome.",
+  "replacedFile": "{{file}} substituído: tudo que o usa tem o novo.",
+  "couldntReplaceFile": "Não foi possível substituir o arquivo.",
+  "replaceIt": "Substituir",
+  "replacing": "Substituindo…"
 }

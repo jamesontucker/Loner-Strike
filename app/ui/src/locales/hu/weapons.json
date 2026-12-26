@@ -837,5 +837,16 @@
     "also": "Még beállítva, a „Haladó” alatt",
     "changed": "beállítva"
   },
-  "predictNote": "Online az egyéni fegyver lövései egy ping késéssel látszanak: a játékosok játéka nem tudja előre jelezni őket, ezért a szerver játssza le. Aki a „Játék” oldalról hostol, annak nincs késés."
+  "predictNote": "Online az egyéni fegyver lövései egy ping késéssel látszanak: a játékosok játéka nem tudja előre jelezni őket, ezért a szerver játssza le. Aki a „Játék” oldalról hostol, annak nincs késés.",
+  "modelPick": {
+    "search": "Modellek keresése: v_, ak47, custom/…",
+    "usedBy": "Használja: {{users}}",
+    "removeTitle": "{{file}} eltávolítása a játékból",
+    "removeAsk": "Eltávolítod a(z) {{file}} fájlt a játékból? Biztonsági másolat készül, és bármikor újra importálhatod.",
+    "removeAskUsed": "Eltávolítod a(z) {{file}} fájlt a játékból? {{users}} használja, és visszakapja az alapja saját modelljét, amíg másikat nem választasz. Biztonsági másolat készül.",
+    "removeFailed": "Nem sikerült eltávolítani a modellt.",
+    "removed": "{{file}} eltávolítva a játékból.",
+    "more": "{{shown}} / {{total}} látható. Keress a többiért.",
+    "removing": "Eltávolítás…"
+  }
 }

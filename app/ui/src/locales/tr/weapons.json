@@ -832,5 +832,16 @@
     "also": "Ayrıca \"Gelişmiş\" bölümünde ayarlı",
     "changed": "ayarlı"
   },
-  "predictNote": "Online oyunda özel bir silahın atışları bir ping gecikmeyle görünür: oyuncuların oyunu bunları önceden tahmin edemez, bu yüzden onları sunucu oynatır. \"Oyna\" ile oyun açan kişi gecikme görmez."
+  "predictNote": "Online oyunda özel bir silahın atışları bir ping gecikmeyle görünür: oyuncuların oyunu bunları önceden tahmin edemez, bu yüzden onları sunucu oynatır. \"Oyna\" ile oyun açan kişi gecikme görmez.",
+  "modelPick": {
+    "search": "Model ara: v_, ak47, custom/…",
+    "usedBy": "Kullananlar: {{users}}",
+    "removeTitle": "{{file}} dosyasını oyundan kaldır",
+    "removeAsk": "{{file}} oyundan kaldırılsın mı? Yedeği alınır ve istediğin zaman yeniden içe aktarabilirsin.",
+    "removeAskUsed": "{{file}} oyundan kaldırılsın mı? {{users}} onu kullanıyor; sen başkasını seçene kadar tabanlarının kendi modeline dönerler. Yedeği alınır.",
+    "removeFailed": "Model kaldırılamadı.",
+    "removed": "{{file}} oyundan kaldırıldı.",
+    "more": "{{total}} içinden {{shown}} gösteriliyor. Gerisini aramayla bul.",
+    "removing": "Kaldırılıyor…"
+  }
 }

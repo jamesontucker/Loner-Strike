@@ -2280,7 +2280,17 @@
       "theFilePickerIsntAvailable": "Wybór plików jest niedostępny.",
       "theGameHasItsOwn": "Gra ma własny plik o nazwie {{file}}. Wybierz inną nazwę.",
       "thisServerIsOnAnother": "Ten serwer jest na innym komputerze: dodawaj do niego pliki tam.",
-      "tooManyFilesAtOnce": "Za dużo plików naraz."
+      "tooManyFilesAtOnce": "Za dużo plików naraz.",
+      "nameTooLong": "Ta nazwa jest za długa dla gry: najwyżej {{max}} znaków (z rozszerzeniem).",
+      "cantReplace": "Zastąpić można tylko plik dodany przez ciebie. Wybierz inną nazwę.",
+      "replacedInGame": "Zastąpiono {{file}} w twojej grze. Wszystko, co go używa, dostaje nowy.",
+      "couldntReplace": "Nie udało się zastąpić {{file}} ({{reason}}).",
+      "notYoursToRemove": "Tutaj można usuwać tylko pliki dodane przez ciebie (pliki gry i pobrane zostają).",
+      "notInGame": "Tego pliku nie ma już w twojej grze.",
+      "removedFromGame": "Usunięto {{file}} z twojej gry.",
+      "pickAgain": "Ten plik już nie czeka: zaimportuj go ponownie.",
+      "tokenAlone": "Import przez token nie przyjmuje żadnego innego pliku.",
+      "pickAlone": "Import z okna wyboru pliku nie przyjmuje żadnego innego pliku."
     },
     "assets": {
       "added": "Dodano {{path}}.",

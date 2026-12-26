@@ -837,5 +837,16 @@
     "also": "Außerdem gesetzt, unter „Erweitert“",
     "changed": "gesetzt"
   },
-  "predictNote": "Online erscheinen die Schüsse einer eigenen Waffe einen Ping später: Die Spiele der Spieler können sie nicht vorhersagen, also spielt sie der Server ab. Ein Host über „Spielen“ merkt keine Verzögerung."
+  "predictNote": "Online erscheinen die Schüsse einer eigenen Waffe einen Ping später: Die Spiele der Spieler können sie nicht vorhersagen, also spielt sie der Server ab. Ein Host über „Spielen“ merkt keine Verzögerung.",
+  "modelPick": {
+    "search": "Modelle suchen: v_, ak47, custom/…",
+    "usedBy": "Genutzt von {{users}}",
+    "removeTitle": "{{file}} aus deinem Spiel entfernen",
+    "removeAsk": "{{file}} aus deinem Spiel entfernen? Es wird gesichert, und du kannst es jederzeit wieder importieren.",
+    "removeAskUsed": "{{file}} aus deinem Spiel entfernen? {{users}} nutzen es und bekommen wieder das eigene Modell ihrer Basis, bis du ein anderes wählst. Es wird gesichert.",
+    "removeFailed": "Das Modell konnte nicht entfernt werden.",
+    "removed": "{{file}} aus deinem Spiel entfernt.",
+    "more": "{{shown}} von {{total}} angezeigt. Suche, um den Rest zu finden.",
+    "removing": "Wird entfernt…"
+  }
 }

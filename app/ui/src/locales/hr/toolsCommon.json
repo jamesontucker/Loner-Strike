@@ -756,5 +756,11 @@
     "startingWeapon": "Pokretanje igre. Kupi ga kao ZP dodatni predmet: napiši /zpmenu.",
     "inSaved": "Dodano: {{name}}. Učitava se sa sljedećom mapom. {{how}}",
     "sideShown": "U zombie je načinu: odredi mogu li to biti ljudi, zombiji ili oboje."
-  }
+  },
+  "takenYours": "Već ste dodali {{name}}. Zamijenite ovom datotekom (stara ostaje u sigurnosnoj kopiji) ili dodajte ovu pod drugim nazivom.",
+  "takenYoursUsed": "Već ste dodali {{name}}, a koriste ga: {{users}}. Zamijenite ovom datotekom (dobivaju novu, stara ostaje u sigurnosnoj kopiji) ili dodajte ovu pod drugim nazivom.",
+  "replacedFile": "{{file}} je zamijenjen: sve što ga koristi ima novi.",
+  "couldntReplaceFile": "Nije moguće zamijeniti datoteku.",
+  "replaceIt": "Zamijeni",
+  "replacing": "Zamjenjivanje…"
 }

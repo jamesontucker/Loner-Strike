@@ -832,5 +832,16 @@
     "also": "Juga ditetapkan, dalam Lanjutan",
     "changed": "ditetapkan"
   },
-  "predictNote": "Dalam talian, tembakan senjata tersuai nampak lewat satu ping: game pemain tidak boleh meramalnya, jadi server yang memainkannya. Host yang main dari “Main” tidak nampak sebarang lewat."
+  "predictNote": "Dalam talian, tembakan senjata tersuai nampak lewat satu ping: game pemain tidak boleh meramalnya, jadi server yang memainkannya. Host yang main dari “Main” tidak nampak sebarang lewat.",
+  "modelPick": {
+    "search": "Cari model: v_, ak47, custom/…",
+    "usedBy": "Digunakan oleh {{users}}",
+    "removeTitle": "Buang {{file}} daripada permainan",
+    "removeAsk": "Buang {{file}} daripada permainan? Salinan sandaran disimpan, dan anda boleh mengimportnya semula bila-bila masa.",
+    "removeAskUsed": "Buang {{file}} daripada permainan? {{users}} menggunakannya dan kembali ke model asal pangkalannya sehingga anda memilih yang lain. Salinan sandaran disimpan.",
+    "removeFailed": "Tidak dapat membuang model.",
+    "removed": "{{file}} dibuang daripada permainan.",
+    "more": "Menunjukkan {{shown}} daripada {{total}}. Cari untuk menemui yang lain.",
+    "removing": "Membuang…"
+  }
 }

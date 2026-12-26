@@ -2214,7 +2214,17 @@
       "theFilePickerIsntAvailable": "Filväljaren är inte tillgänglig.",
       "theGameHasItsOwn": "Spelet har en egen fil som heter {{file}}. Välj ett annat namn.",
       "thisServerIsOnAnother": "Den här servern ligger på en annan dator: lägg till filer i den där.",
-      "tooManyFilesAtOnce": "För många filer på en gång."
+      "tooManyFilesAtOnce": "För många filer på en gång.",
+      "nameTooLong": "Namnet är för långt för spelet: högst {{max}} tecken (med filändelsen).",
+      "cantReplace": "Bara en fil du själv har lagt till kan ersättas. Välj ett annat namn.",
+      "replacedInGame": "Ersatte {{file}} i ditt spel. Allt som använder den får den nya.",
+      "couldntReplace": "Kunde inte ersätta {{file}} ({{reason}}).",
+      "notYoursToRemove": "Här kan du bara ta bort filer du själv har lagt till (spelets egna och nedladdade stannar).",
+      "notInGame": "Den filen finns inte längre i ditt spel.",
+      "removedFromGame": "Tog bort {{file}} från ditt spel.",
+      "pickAgain": "Den filen väntar inte längre: importera den igen.",
+      "tokenAlone": "En import via sin token tar inte emot någon annan fil.",
+      "pickAlone": "En import via filväljaren tar inte emot någon annan fil."
     },
     "assets": {
       "added": "Lade till {{path}}.",

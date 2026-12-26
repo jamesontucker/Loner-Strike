@@ -837,5 +837,16 @@
     "also": "Aussi réglés, dans Avancés",
     "changed": "réglé"
   },
-  "predictNote": "En ligne, les tirs d'une arme personnalisée apparaissent avec un ping de retard : le jeu des joueurs ne peut pas les prédire, c'est donc le serveur qui les joue. L'hôte d'une partie lancée depuis « Jouer » ne voit aucun délai."
+  "predictNote": "En ligne, les tirs d'une arme personnalisée apparaissent avec un ping de retard : le jeu des joueurs ne peut pas les prédire, c'est donc le serveur qui les joue. L'hôte d'une partie lancée depuis « Jouer » ne voit aucun délai.",
+  "modelPick": {
+    "search": "Chercher des modèles : v_, ak47, custom/…",
+    "usedBy": "Utilisé par {{users}}",
+    "removeTitle": "Retirer {{file}} de votre jeu",
+    "removeAsk": "Retirer {{file}} de votre jeu ? Une sauvegarde est faite, et vous pouvez le réimporter à tout moment.",
+    "removeAskUsed": "Retirer {{file}} de votre jeu ? {{users}} l'utilisent et reprennent le modèle de leur base jusqu'à ce que vous en choisissiez un autre. Une sauvegarde est faite.",
+    "removeFailed": "Impossible de retirer le modèle.",
+    "removed": "{{file}} retiré de votre jeu.",
+    "more": "{{shown}} sur {{total}} affichés. Cherchez pour trouver les autres.",
+    "removing": "Retrait…"
+  }
 }

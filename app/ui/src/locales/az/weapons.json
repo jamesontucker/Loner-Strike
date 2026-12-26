@@ -837,5 +837,16 @@
     "also": "«Əlavə ayarlar» bölməsində də təyin olunub",
     "changed": "təyin olunub"
   },
-  "predictNote": "Onlayn oyunda xüsusi silahın atəşləri bir ping gecikmə ilə görünür: oyunçuların oyunları onları qabaqcadan hesablaya bilmir, ona görə onları server oynadır. «Oyna» ilə oyunu açan heç bir gecikmə görmür."
+  "predictNote": "Onlayn oyunda xüsusi silahın atəşləri bir ping gecikmə ilə görünür: oyunçuların oyunları onları qabaqcadan hesablaya bilmir, ona görə onları server oynadır. «Oyna» ilə oyunu açan heç bir gecikmə görmür.",
+  "modelPick": {
+    "search": "Model axtar: v_, ak47, custom/…",
+    "usedBy": "İstifadə edir: {{users}}",
+    "removeTitle": "{{file}} faylını oyundan sil",
+    "removeAsk": "{{file}} oyundan silinsin? Ehtiyat nüsxəsi qalır və istənilən vaxt yenidən idxal edə bilərsiniz.",
+    "removeAskUsed": "{{file}} oyundan silinsin? {{users}} onu istifadə edir; siz başqasını seçənə qədər öz bazalarının modelinə qayıdırlar. Ehtiyat nüsxəsi qalır.",
+    "removeFailed": "Model silinə bilmədi.",
+    "removed": "{{file}} oyundan silindi.",
+    "more": "{{total}} içindən {{shown}} göstərilir. Qalanını axtarışla tapın.",
+    "removing": "Silinir…"
+  }
 }

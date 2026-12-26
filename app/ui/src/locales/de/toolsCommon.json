@@ -720,5 +720,11 @@
     "startingWeapon": "Das Spiel startet. Kauf es als ZP-Extra-Item: sag /zpmenu.",
     "inSaved": "{{name}} ist drin. Es lädt mit der nächsten Map. {{how}}",
     "sideShown": "Es ist in einem Zombie-Modus: Leg fest, ob Menschen, Zombies oder beide es sein können."
-  }
+  },
+  "takenYours": "Du hast {{name}} schon einmal hinzugefügt. Ersetze es durch diese Datei (das Alte wird gesichert) oder bring diese unter einem anderen Namen ins Spiel.",
+  "takenYoursUsed": "Du hast {{name}} schon einmal hinzugefügt, und {{users}} nutzen es. Ersetze es durch diese Datei (sie bekommen die neue, das Alte wird gesichert) oder bring diese unter einem anderen Namen ins Spiel.",
+  "replacedFile": "{{file}} ersetzt: Alles, was es nutzt, hat jetzt das neue.",
+  "couldntReplaceFile": "Die Datei konnte nicht ersetzt werden.",
+  "replaceIt": "Ersetzen",
+  "replacing": "Wird ersetzt…"
 }

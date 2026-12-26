@@ -2214,7 +2214,17 @@
       "theFilePickerIsntAvailable": "Tiedostovalitsin ei ole käytettävissä.",
       "theGameHasItsOwn": "Pelillä on oma tiedosto nimeltä {{file}}. Valitse toinen nimi.",
       "thisServerIsOnAnother": "Tämä palvelin on toisella tietokoneella: lisää tiedostot siellä.",
-      "tooManyFilesAtOnce": "Liian monta tiedostoa kerralla."
+      "tooManyFilesAtOnce": "Liian monta tiedostoa kerralla.",
+      "nameTooLong": "Nimi on liian pitkä pelille: enintään {{max}} merkkiä (pääte mukaan lukien).",
+      "cantReplace": "Vain itse lisäämäsi tiedoston voi korvata. Valitse toinen nimi.",
+      "replacedInGame": "{{file}} korvattu pelissäsi. Kaikki sitä käyttävät saavat uuden.",
+      "couldntReplace": "Tiedostoa {{file}} ei voitu korvata ({{reason}}).",
+      "notYoursToRemove": "Täällä voi poistaa vain itse lisäämiäsi tiedostoja (pelin omat ja ladatut jäävät).",
+      "notInGame": "Tiedosto ei ole enää pelissäsi.",
+      "removedFromGame": "{{file}} poistettu pelistäsi.",
+      "pickAgain": "Tiedosto ei enää odota: tuo se uudelleen.",
+      "tokenAlone": "Tunnisteella tehty tuonti ei ota muita tiedostoja.",
+      "pickAlone": "Tiedostonvalitsimella tehty tuonti ei ota muita tiedostoja."
     },
     "assets": {
       "added": "Lisätty: {{path}}.",

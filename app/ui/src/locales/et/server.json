@@ -2214,7 +2214,17 @@
       "theFilePickerIsntAvailable": "Failivalija pole saadaval.",
       "theGameHasItsOwn": "Mängul on oma fail nimega {{file}}. Vali teine nimi.",
       "thisServerIsOnAnother": "See server on teises arvutis: lisa failid seal.",
-      "tooManyFilesAtOnce": "Korraga on liiga palju faile."
+      "tooManyFilesAtOnce": "Korraga on liiga palju faile.",
+      "nameTooLong": "Nimi on mängu jaoks liiga pikk: kuni {{max}} märki (koos laiendiga).",
+      "cantReplace": "Asendada saab ainult ise lisatud faili. Vali teine nimi.",
+      "replacedInGame": "{{file}} asendati mängus. Kõik, mis seda kasutab, saab uue.",
+      "couldntReplace": "Faili {{file}} ei saanud asendada ({{reason}}).",
+      "notYoursToRemove": "Siin saab eemaldada ainult ise lisatud faile (mängu omad ja allalaaditud jäävad).",
+      "notInGame": "Seda faili pole enam mängus.",
+      "removedFromGame": "{{file}} eemaldati mängust.",
+      "pickAgain": "See fail ei oota enam: impordi see uuesti.",
+      "tokenAlone": "Tokeniga import ei võta teisi faile.",
+      "pickAlone": "Failivalijaga import ei võta teisi faile."
     },
     "assets": {
       "added": "Lisatud: {{path}}.",

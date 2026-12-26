@@ -2214,7 +2214,17 @@
       "theFilePickerIsntAvailable": "Fayl seçicisi əlçatan deyil.",
       "theGameHasItsOwn": "Oyunun {{file}} adlı öz faylı var. Başqa ad seçin.",
       "thisServerIsOnAnother": "Bu server başqa kompüterdədir: fayllarını orada əlavə edin.",
-      "tooManyFilesAtOnce": "Bir dəfəyə həddən artıq çox fayl."
+      "tooManyFilesAtOnce": "Bir dəfəyə həddən artıq çox fayl.",
+      "nameTooLong": "Bu ad oyun üçün çox uzundur: ən çoxu {{max}} simvol (uzantı ilə).",
+      "cantReplace": "Yalnız özünüz əlavə etdiyiniz faylı əvəz etmək olar. Başqa ad seçin.",
+      "replacedInGame": "{{file}} oyunda əvəz edildi. Onu istifadə edən hər şey yenisini alır.",
+      "couldntReplace": "{{file}} əvəz edilə bilmədi ({{reason}}).",
+      "notYoursToRemove": "Burada yalnız özünüz əlavə etdiyiniz faylları silmək olar (oyunun öz faylları və endirilənlər qalır).",
+      "notInGame": "Bu fayl artıq oyunda deyil.",
+      "removedFromGame": "{{file}} oyundan silindi.",
+      "pickAgain": "Bu fayl artıq gözləmir: yenidən idxal edin.",
+      "tokenAlone": "Tokenlə idxal başqa fayl qəbul etmir.",
+      "pickAlone": "Fayl seçicisindən idxal başqa fayl qəbul etmir."
     },
     "assets": {
       "added": "Əlavə olundu: {{path}}.",

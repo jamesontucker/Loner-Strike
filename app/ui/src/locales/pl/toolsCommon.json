@@ -792,5 +792,11 @@
     "startingWeapon": "Uruchamianie gry. Kup to jako dodatkowy przedmiot ZP: wpisz /zpmenu.",
     "inSaved": "{{name}}: dodano. Wczyta się z następną mapą. {{how}}",
     "sideShown": "To jest w trybie zombie: ustaw, czy mogą tym być ludzie, zombie, czy jedni i drudzy."
-  }
+  },
+  "takenYours": "Już wcześniej dodano {{name}}. Zastąp to tym plikiem (stary zostaje w kopii zapasowej) albo dodaj ten pod inną nazwą.",
+  "takenYoursUsed": "Już wcześniej dodano {{name}} i używają tego: {{users}}. Zastąp to tym plikiem (dostaną nowy, stary zostaje w kopii zapasowej) albo dodaj ten pod inną nazwą.",
+  "replacedFile": "Zastąpiono {{file}}: wszystko, co go używa, ma nowy.",
+  "couldntReplaceFile": "Nie udało się zastąpić pliku.",
+  "replaceIt": "Zastąp",
+  "replacing": "Zamienianie…"
 }

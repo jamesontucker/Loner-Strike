@@ -837,5 +837,16 @@
     "also": "Määratud ka jaotises „Täpsemad“",
     "changed": "määratud"
   },
-  "predictNote": "Võrgus paistavad omatehtud relva lasud pingi võrra hiljem: mängijate mängud ei saa neid ette ennustada, nii et server esitab need. Lehelt „Mängi“ hostija ei pea ootama."
+  "predictNote": "Võrgus paistavad omatehtud relva lasud pingi võrra hiljem: mängijate mängud ei saa neid ette ennustada, nii et server esitab need. Lehelt „Mängi“ hostija ei pea ootama.",
+  "modelPick": {
+    "search": "Otsi mudeleid: v_, ak47, custom/…",
+    "usedBy": "Kasutavad: {{users}}",
+    "removeTitle": "Eemalda {{file}} mängust",
+    "removeAsk": "Kas eemaldada {{file}} mängust? Sellest jääb varukoopia ja saad selle igal ajal uuesti importida.",
+    "removeAskUsed": "Kas eemaldada {{file}} mängust? Seda kasutavad: {{users}}; nad saavad tagasi oma aluse mudeli, kuni valid teise. Sellest jääb varukoopia.",
+    "removeFailed": "Mudelit ei saanud eemaldada.",
+    "removed": "{{file}} eemaldati mängust.",
+    "more": "Näidatakse {{shown}}/{{total}}. Ülejäänud leiad otsinguga.",
+    "removing": "Eemaldamine…"
+  }
 }

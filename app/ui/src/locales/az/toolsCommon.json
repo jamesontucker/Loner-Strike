@@ -720,5 +720,11 @@
     "startingWeapon": "Oyun başladılır. Onu ZP-nin əlavə əşyası kimi alın: /zpmenu yazın.",
     "inSaved": "{{name}} əlavə olundu. Növbəti xəritə ilə yüklənir. {{how}}",
     "sideShown": "Zombi rejimindədir: bu sinif insanlar, zombilər, yoxsa hər ikisi üçün olsun, təyin edin."
-  }
+  },
+  "takenYours": "{{name}} faylını əvvəl əlavə etmisiniz. Onu bununla əvəz edin (köhnəsinin ehtiyat nüsxəsi qalır) və ya bunu başqa adla gətirin.",
+  "takenYoursUsed": "{{name}} faylını əvvəl əlavə etmisiniz və {{users}} onu istifadə edir. Onu bununla əvəz edin (onlar yenisini alır, köhnəsinin ehtiyat nüsxəsi qalır) və ya bunu başqa adla gətirin.",
+  "replacedFile": "{{file}} əvəz edildi: onu istifadə edən hər şeydə artıq yenisi var.",
+  "couldntReplaceFile": "Fayl əvəz edilə bilmədi.",
+  "replaceIt": "Əvəz et",
+  "replacing": "Əvəz edilir…"
 }

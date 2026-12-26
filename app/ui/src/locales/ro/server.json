@@ -2247,7 +2247,17 @@
       "theFilePickerIsntAvailable": "Selectorul de fișiere nu e disponibil.",
       "theGameHasItsOwn": "Jocul are propriul fișier numit {{file}}. Alege alt nume.",
       "thisServerIsOnAnother": "Serverul ăsta e pe alt calculator: adaugă-i fișiere de acolo.",
-      "tooManyFilesAtOnce": "Prea multe fișiere deodată."
+      "tooManyFilesAtOnce": "Prea multe fișiere deodată.",
+      "nameTooLong": "Numele e prea lung pentru joc: cel mult {{max}} caractere (cu extensia).",
+      "cantReplace": "Se poate înlocui doar un fișier adăugat de tine. Alege alt nume.",
+      "replacedInGame": "{{file}} înlocuit în joc. Tot ce îl folosește primește noul fișier.",
+      "couldntReplace": "Nu s-a putut înlocui {{file}} ({{reason}}).",
+      "notYoursToRemove": "Aici poți elimina doar fișiere adăugate de tine (cele ale jocului și cele descărcate rămân).",
+      "notInGame": "Fișierul nu mai e în joc.",
+      "removedFromGame": "{{file}} eliminat din joc.",
+      "pickAgain": "Fișierul nu mai așteaptă: importă-l din nou.",
+      "tokenAlone": "Un import prin token nu primește alt fișier.",
+      "pickAlone": "Un import din selectorul de fișiere nu primește alt fișier."
     },
     "assets": {
       "added": "S-a adăugat {{path}}.",

@@ -832,5 +832,16 @@
     "also": "Cũng đã đặt, trong “Nâng cao”",
     "changed": "đã đặt"
   },
-  "predictNote": "Khi chơi online, phát bắn của vũ khí tùy chỉnh hiện trễ một nhịp ping: game của người chơi không đoán trước được, nên server phát chúng. Người mở trận từ “Chơi” không thấy trễ."
+  "predictNote": "Khi chơi online, phát bắn của vũ khí tùy chỉnh hiện trễ một nhịp ping: game của người chơi không đoán trước được, nên server phát chúng. Người mở trận từ “Chơi” không thấy trễ.",
+  "modelPick": {
+    "search": "Tìm mô hình: v_, ak47, custom/…",
+    "usedBy": "Được dùng bởi {{users}}",
+    "removeTitle": "Gỡ {{file}} khỏi trò chơi",
+    "removeAsk": "Gỡ {{file}} khỏi trò chơi? Có bản sao lưu, và bạn có thể nhập lại bất cứ lúc nào.",
+    "removeAskUsed": "Gỡ {{file}} khỏi trò chơi? {{users}} đang dùng nó và sẽ quay về mô hình gốc của nền cho đến khi bạn chọn cái khác. Có bản sao lưu.",
+    "removeFailed": "Không gỡ được mô hình.",
+    "removed": "Đã gỡ {{file}} khỏi trò chơi.",
+    "more": "Đang hiện {{shown}} trên {{total}}. Tìm kiếm để thấy phần còn lại.",
+    "removing": "Đang gỡ…"
+  }
 }

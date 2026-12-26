@@ -842,5 +842,16 @@
     "also": "Taip pat nustatyta skiltyje „Išplėstiniai“",
     "changed": "nustatyta"
   },
-  "predictNote": "Internete savų ginklų šūviai matomi vienu pingu vėliau: žaidėjų žaidimai negali jų nuspėti, todėl juos rodo serveris. Kas hostina per „Žaisti“, vėlavimo nemato."
+  "predictNote": "Internete savų ginklų šūviai matomi vienu pingu vėliau: žaidėjų žaidimai negali jų nuspėti, todėl juos rodo serveris. Kas hostina per „Žaisti“, vėlavimo nemato.",
+  "modelPick": {
+    "search": "Ieškoti modelių: v_, ak47, custom/…",
+    "usedBy": "Naudoja: {{users}}",
+    "removeTitle": "Pašalinti {{file}} iš žaidimo",
+    "removeAsk": "Pašalinti {{file}} iš žaidimo? Lieka atsarginė kopija, ir bet kada galėsite jį importuoti vėl.",
+    "removeAskUsed": "Pašalinti {{file}} iš žaidimo? Jį naudoja: {{users}}; jie grįš prie savo pagrindo modelio, kol pasirinksite kitą. Lieka atsarginė kopija.",
+    "removeFailed": "Nepavyko pašalinti modelio.",
+    "removed": "{{file}} pašalintas iš žaidimo.",
+    "more": "Rodoma {{shown}} iš {{total}}. Likusius raskite paieška.",
+    "removing": "Šalinama…"
+  }
 }

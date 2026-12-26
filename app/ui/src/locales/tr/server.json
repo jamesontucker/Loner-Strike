@@ -2181,7 +2181,17 @@
       "theFilePickerIsntAvailable": "Dosya seçici kullanılamıyor.",
       "theGameHasItsOwn": "Oyunun {{file}} adlı kendi dosyası var. Başka bir ad seç.",
       "thisServerIsOnAnother": "Bu sunucu başka bir bilgisayarda: dosyaları ona oradan ekle.",
-      "tooManyFilesAtOnce": "Tek seferde çok fazla dosya."
+      "tooManyFilesAtOnce": "Tek seferde çok fazla dosya.",
+      "nameTooLong": "Bu ad oyun için çok uzun: en fazla {{max}} karakter (uzantı dahil).",
+      "cantReplace": "Yalnızca kendin eklediğin bir dosya değiştirilebilir. Başka bir ad seç.",
+      "replacedInGame": "{{file}} oyunda değiştirildi. Onu kullanan her şey yenisini alır.",
+      "couldntReplace": "{{file}} değiştirilemedi ({{reason}}).",
+      "notYoursToRemove": "Burada yalnızca kendin eklediğin dosyalar kaldırılabilir (oyunun kendi dosyaları ve indirilenler kalır).",
+      "notInGame": "Bu dosya artık oyunda değil.",
+      "removedFromGame": "{{file}} oyundan kaldırıldı.",
+      "pickAgain": "Bu dosya artık beklemiyor: yeniden içe aktar.",
+      "tokenAlone": "Belirteçle içe aktarma başka dosya kabul etmez.",
+      "pickAlone": "Dosya seçiciden içe aktarma başka dosya kabul etmez."
     },
     "assets": {
       "added": "Eklendi: {{path}}.",

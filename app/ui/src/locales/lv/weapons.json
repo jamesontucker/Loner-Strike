@@ -842,5 +842,16 @@
     "also": "Iestatīts arī sadaļā „Papildu”",
     "changed": "iestatīts"
   },
-  "predictNote": "Tiešsaistē pielāgota ieroča šāvieni parādās ar pinga aizturi: spēlētāju spēles nevar tos paredzēt, tāpēc tos atskaņo serveris. Hostam no sadaļas „Spēlēt” aiztures nav."
+  "predictNote": "Tiešsaistē pielāgota ieroča šāvieni parādās ar pinga aizturi: spēlētāju spēles nevar tos paredzēt, tāpēc tos atskaņo serveris. Hostam no sadaļas „Spēlēt” aiztures nav.",
+  "modelPick": {
+    "search": "Meklēt modeļus: v_, ak47, custom/…",
+    "usedBy": "Izmanto: {{users}}",
+    "removeTitle": "Noņemt {{file}} no spēles",
+    "removeAsk": "Noņemt {{file}} no spēles? Paliek rezerves kopija, un to vienmēr var importēt vēlreiz.",
+    "removeAskUsed": "Noņemt {{file}} no spēles? To izmanto: {{users}}; tie atgriezīsies pie savas bāzes modeļa, līdz izvēlēsies citu. Paliek rezerves kopija.",
+    "removeFailed": "Neizdevās noņemt modeli.",
+    "removed": "{{file}} noņemts no spēles.",
+    "more": "Rāda {{shown}} no {{total}}. Pārējos atrodi meklējot.",
+    "removing": "Noņem…"
+  }
 }

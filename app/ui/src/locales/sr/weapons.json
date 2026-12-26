@@ -842,5 +842,16 @@
     "also": "Podešeno i u odeljku „Napredno“",
     "changed": "podešeno"
   },
-  "predictNote": "Onlajn se pucnji sopstvenog oružja vide sa zakašnjenjem od jednog pinga: igre igrača ne mogu da ih predvide, pa ih pušta server. Host sa stranice „Igraj“ ne vidi kašnjenje."
+  "predictNote": "Onlajn se pucnji sopstvenog oružja vide sa zakašnjenjem od jednog pinga: igre igrača ne mogu da ih predvide, pa ih pušta server. Host sa stranice „Igraj“ ne vidi kašnjenje.",
+  "modelPick": {
+    "search": "Pretraga modela: v_, ak47, custom/…",
+    "usedBy": "Koriste ga: {{users}}",
+    "removeTitle": "Ukloni {{file}} iz igre",
+    "removeAsk": "Ukloniti {{file}} iz igre? Ostaje rezervna kopija, i možete ga ponovo uvesti bilo kada.",
+    "removeAskUsed": "Ukloniti {{file}} iz igre? Koriste ga: {{users}}; vraćaju se na model svoje osnove dok ne izaberete drugi. Ostaje rezervna kopija.",
+    "removeFailed": "Nije moguće ukloniti model.",
+    "removed": "{{file}} je uklonjen iz igre.",
+    "more": "Prikazano {{shown}} od {{total}}. Pretražite da nađete ostale.",
+    "removing": "Uklanjanje…"
+  }
 }

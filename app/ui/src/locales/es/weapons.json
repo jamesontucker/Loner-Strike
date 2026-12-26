@@ -842,5 +842,16 @@
     "also": "También configurado, en Avanzadas",
     "changed": "cambiado"
   },
-  "predictNote": "Online, los disparos de un arma personalizada se ven con un ping de retraso: los juegos de los jugadores no pueden predecirlos, así que los reproduce el servidor. Quien hostea desde Jugar no ve ninguna espera."
+  "predictNote": "Online, los disparos de un arma personalizada se ven con un ping de retraso: los juegos de los jugadores no pueden predecirlos, así que los reproduce el servidor. Quien hostea desde Jugar no ve ninguna espera.",
+  "modelPick": {
+    "search": "Buscar modelos: v_, ak47, custom/…",
+    "usedBy": "Lo usan {{users}}",
+    "removeTitle": "Quitar {{file}} de tu juego",
+    "removeAsk": "¿Quitar {{file}} de tu juego? Se guarda una copia y puedes importarlo de nuevo cuando quieras.",
+    "removeAskUsed": "¿Quitar {{file}} de tu juego? {{users}} lo usan y vuelven al modelo propio de su base hasta que elijas otro. Se guarda una copia.",
+    "removeFailed": "No se pudo quitar el modelo.",
+    "removed": "{{file}} quitado de tu juego.",
+    "more": "Se muestran {{shown}} de {{total}}. Busca para encontrar el resto.",
+    "removing": "Quitando…"
+  }
 }

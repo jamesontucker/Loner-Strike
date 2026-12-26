@@ -842,5 +842,16 @@
     "also": "Nastavené aj v Pokročilých",
     "changed": "nastavené"
   },
-  "predictNote": "Online sa výstrely vlastnej zbrane ukážu o jeden ping neskôr: hry hráčov ich nevedia predvídať, takže ich prehráva server. Kto hostuje zo stránky Hrať, nečaká vôbec."
+  "predictNote": "Online sa výstrely vlastnej zbrane ukážu o jeden ping neskôr: hry hráčov ich nevedia predvídať, takže ich prehráva server. Kto hostuje zo stránky Hrať, nečaká vôbec.",
+  "modelPick": {
+    "search": "Hľadať modely: v_, ak47, custom/…",
+    "usedBy": "Používa: {{users}}",
+    "removeTitle": "Odobrať {{file}} z hry",
+    "removeAsk": "Odobrať {{file}} z hry? Zostane záloha a kedykoľvek ho môžeš importovať znova.",
+    "removeAskUsed": "Odobrať {{file}} z hry? Používa ho: {{users}}; vrátia sa k modelu svojej základne, kým nevyberieš iný. Zostane záloha.",
+    "removeFailed": "Model sa nepodarilo odobrať.",
+    "removed": "{{file}} odobraný z hry.",
+    "more": "Zobrazené {{shown}} z {{total}}. Zvyšok nájdeš hľadaním.",
+    "removing": "Odoberanie…"
+  }
 }

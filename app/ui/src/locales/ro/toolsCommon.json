@@ -756,5 +756,11 @@
     "startingWeapon": "Se pornește jocul. Cumpăr-o ca extra item ZP: scrie /zpmenu.",
     "inSaved": "S-a adăugat {{name}}. Se încarcă de la harta următoare. {{how}}",
     "sideShown": "E într-un mod cu zombi: setează pentru cine e: oameni, zombi sau ambele părți."
-  }
+  },
+  "takenYours": "Ai mai adăugat {{name}}. Înlocuiește-l cu acesta (cel vechi rămâne în copie de rezervă) sau adu-l pe acesta sub alt nume.",
+  "takenYoursUsed": "Ai mai adăugat {{name}}, iar {{users}} îl folosesc. Înlocuiește-l cu acesta (primesc noul fișier, cel vechi rămâne în copie de rezervă) sau adu-l pe acesta sub alt nume.",
+  "replacedFile": "{{file}} înlocuit: tot ce îl folosește are noul fișier.",
+  "couldntReplaceFile": "Nu s-a putut înlocui fișierul.",
+  "replaceIt": "Înlocuiește-l",
+  "replacing": "Se înlocuiește…"
 }
