@@ -265,6 +265,9 @@ new Float:g_WpAt[33]                                         // when the bot set
 new g_pDebug
 #define TRAP_COST 4000.0
 new bool:g_Trap[MAX_AREAS], g_RouteGoal = -1
+// (botnav_jump_plan: what a jump saves is the walk against the jump, neither paying for a pocket - a jump into one
+// paid nothing where the walk in paid TRAP_COST, and every jump down Zombie Escape's one-way route looked worth 4000)
+new bool:g_NoTraps
 #define MAX_RIDGES 4096
 new g_RidgeA[MAX_RIDGES], g_RidgeB[MAX_RIDGES], g_Ridges, bool:g_RidgeArea[MAX_AREAS]
 new g_RFirst[MAX_AREAS + 1], g_RList[MAX_RIDGES * 2]    // (each area's partners over a low wall)
@@ -1165,7 +1168,7 @@ Float:edge_cost(a, b)
 	if (is_ridge(a, b))
 		c += 40.0            // (a hop over a low wall)
 	// (into a pocket with no way back out - a ledge dropped onto, a pit: only if the route ends there; through one, never)
-	if (g_Trap[b] && !g_Trap[a] && b != g_RouteGoal)
+	if (g_Trap[b] && !g_Trap[a] && b != g_RouteGoal && !g_NoTraps)
 		c += TRAP_COST
 	// a drop that hurts (fall damage starts at ~210 units and kills at ~650): dearer the higher,
 	// one that would most likely kill as dear as deadly ground
@@ -4278,6 +4281,7 @@ public Float:n_jump_plan(plugin, params)
 	g_JmpSeenBit = (g_JumpMode[id] == 2) ? (1 << clamp(get_user_team(id) - 1, 0, 3)) : 0
 	g_RouteId = id
 	g_JmpExtra = g_JumpAuto[id] ? 30.0 * float(3 - g_JumpSkill[id]) : 0.0
+	g_NoTraps = true
 	astar(s, g, reached)
 	g_UseJmp = 0
 	g_RouteId = 0
@@ -4285,6 +4289,7 @@ public Float:n_jump_plan(plugin, params)
 	new Float:with = g_Cost[g]
 	if (!reached)
 	{
+		g_NoTraps = false
 		g_SafeDrops = false
 		g_RouteHp = 100.0
 		return -1.0
@@ -4302,6 +4307,7 @@ public Float:n_jump_plan(plugin, params)
 	}
 	if (first < 0)
 	{
+		g_NoTraps = false
 		g_SafeDrops = false
 		g_RouteHp = 100.0
 		return -1.0
@@ -4315,6 +4321,7 @@ public Float:n_jump_plan(plugin, params)
 	if (params >= 4)
 		set_array_f(4, off, 3)
 	astar(s, g, reached)
+	g_NoTraps = false
 	g_SafeDrops = false
 	g_RouteHp = 100.0
 	return reached ? floatmax(0.0, g_Cost[g] - with) : 9999.0
