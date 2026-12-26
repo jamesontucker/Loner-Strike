@@ -1454,6 +1454,14 @@ mod sync_tests {
         ("uk", &["гарний постріл", "звідки ви взагалі?", "у кого є дігл?", "ти такий нуб лол", "скільки тобі років?", "раш б без зупинок", "хто зі мною на а?", "хаха пощастило", "gg", "яка твоя улюблена карта?"]),
         ("pl", &["ładny strzał", "skąd jesteście?", "ma ktoś deagla?", "jesteś taki słaby xD", "ile masz lat?", "rush b bez zatrzymywania", "kto idzie ze mną na a?", "haha ale farta", "gg", "jaka jest twoja ulubiona mapa?"]),
         ("zh-CN", &["好枪法", "你们都是哪里人啊？", "谁有沙鹰？", "你真菜哈哈", "你多大了？", "冲B别停", "谁跟我去A？", "哈哈运气真好", "gg", "你最喜欢哪张图？"]),
+        ("fr", &["joli tir", "vous venez d'où vous ?", "quelqu'un a un deagle ?", "t'es trop nul mdr", "t'as quel âge ?", "rush b sans s'arrêter", "qui vient en a avec moi ?", "mdr la chatte", "gg", "c'est quoi ta map préférée ?"]),
+        ("it", &["bel colpo", "di dove siete?", "qualcuno ha una deagle?", "sei scarsissimo ahah", "quanti anni hai?", "rush b senza fermarsi", "chi viene con me in a?", "ahah che culo", "gg", "qual è la tua mappa preferita?"]),
+        ("ja", &["ナイスショット", "みんなどこから？", "誰かデザイー持ってない？", "お前下手すぎw", "何歳？", "Bラッシュ止まるな", "誰か一緒にA行こう", "wwラッキーすぎ", "gg", "好きなマップは？"]),
+        ("ko", &["나이스 샷", "다들 어디 살아?", "데저트 있는 사람?", "너 진짜 못한다 ㅋㅋ", "몇 살이야?", "b 러쉬 멈추지 마", "a 같이 갈 사람?", "ㅋㅋ 운 좋네", "gg", "제일 좋아하는 맵 뭐야?"]),
+        ("lv", &["labs šāviens", "no kurienes jūs esat?", "kādam ir deagle?", "tu esi tik slikts lol", "cik tev gadu?", "rush b bez apstāšanās", "kurš nāk ar mani uz a?", "haha paveicās", "gg", "kāda ir tava mīļākā karte?"]),
+        ("tr", &["güzel atış", "nerelisiniz?", "deagle olan var mı?", "çok kötüsün lol", "kaç yaşındasın?", "rush b durmadan", "a'ya benimle kim geliyor?", "haha şanslıydı", "gg", "en sevdiğin harita ne?"]),
+        ("pt-PT", &["belo tiro", "de onde é que vocês são?", "alguém tem aí uma deagle?", "és mesmo mau lol", "quantos anos tens?", "rush b, não parem", "quem vem comigo para o a?", "ahah que sorte", "gg", "qual é o teu mapa preferido?"]),
+        ("zh-TW", &["好槍法", "你們都哪裡人啊？", "誰有沙鷹？", "你好菜喔哈哈", "你幾歲？", "衝B不要停", "誰跟我去A？", "哈哈運氣真好", "gg", "你最喜歡哪張圖？"]),
     ];
 
     /// A second, held-out set of player lines (2026-12-16, Full v6): the same kinds of moment in new words, never
@@ -1468,6 +1476,14 @@ mod sync_tests {
         ("uk", &["оце так флік", "а ти сам звідки", "киньте хтось авп", "як можна так погано грати", "ти старий чи молодий?", "го го всі на б", "хто зі мною лонг пушити?", "чисте везіння", "гг вп всім", "найкраща карта в кс?"]),
         ("pl", &["ale flick stary", "a ty skąd jesteś", "rzuci mi ktoś awp?", "jak można tak słabo grać", "jesteś stary czy młody?", "dawaj dawaj wszyscy na b", "kto pushuje ze mną long?", "to było czyste szczęście", "gg wp wszystkim", "najlepsza mapa w cs?"]),
         ("zh-CN", &["这枪甩得漂亮", "你是哪儿的", "谁给我扔把大狙", "你怎么能这么菜", "你年纪大还是小？", "走走走都去B", "谁跟我去长廊？", "纯属运气", "gg 大家打得好", "cs最好的图是哪张？"]),
+        ("fr", &["quel flick wesh", "et toi t'es d'où", "quelqu'un me drop une awp ?", "comment on peut être aussi nul", "t'es vieux ou jeune ?", "go go tous en b", "qui push long avec moi ?", "pur coup de bol", "gg wp à tous", "meilleure map de cs ?"]),
+        ("it", &["che flick raga", "e tu di dove sei", "qualcuno mi droppa un'awp?", "come fai a essere così scarso", "sei vecchio o giovane?", "dai dai tutti in b", "chi pusha long con me?", "pura fortuna quella", "gg wp a tutti", "miglior mappa di cs?"]),
+        ("ja", &["今のフリックやばい", "そっちはどこ住み？", "誰かAWP落として", "なんでそんな下手なの", "おっさん？それとも若い？", "全員Bいくぞ", "ロング一緒に詰める人いる？", "ただの運じゃん", "gg wp みんな", "csで一番いいマップは？"]),
+        ("ko", &["와 플릭 미쳤다", "너는 어디 사는데", "누가 awp 좀 떨궈줘", "어떻게 그렇게 못하냐", "너 나이 많아 적어?", "가자 가자 다 b로", "롱 같이 밀 사람?", "그건 그냥 운이지", "gg wp 다들", "cs 최고의 맵은?"]),
+        ("lv", &["kāds flick, vecīt", "un tu pats no kurienes", "kāds var nomest awp?", "kā var tik slikti spēlēt", "tu esi vecs vai jauns?", "aiziet visi uz b", "kurš pušos long ar mani?", "tīrā veiksme", "gg wp visiem", "labākā karte cs?"]),
+        ("tr", &["ne flick be", "sen nerelisin peki", "biri bana awp atsın", "nasıl bu kadar kötü oynuyorsun", "yaşlı mısın genç mi?", "hadi hadi herkes b", "long'a benimle kim basıyor?", "tamamen şanstı", "gg wp herkese", "cs'nin en iyi haritası?"]),
+        ("pt-PT", &["que flick pá", "e tu és de onde", "alguém me dropa uma awp?", "como é que consegues ser tão mau", "és velho ou novo?", "bora bora todos para b", "quem vai ao long comigo?", "foi pura sorte", "gg wp malta", "qual é o melhor mapa do cs?"]),
+        ("zh-TW", &["這槍甩得超漂亮", "你是哪裡人", "誰丟把大狙給我", "你怎麼可以這麼菜", "你年紀大還是小？", "走走走全部去B", "誰跟我去長廊？", "根本運氣好", "gg 大家辛苦了", "cs最好玩的圖是哪張？"]),
     ];
 
     /// The real Full model through the real reply path (the trained prompt, llama-server's answer, the
@@ -1487,7 +1503,10 @@ mod sync_tests {
         // (LS_AI_EVAL_LANGS="uk pl": only those)
         let only: Vec<String> = std::env::var("LS_AI_EVAL_LANGS").map(|v| v.split_whitespace().map(String::from).collect()).unwrap_or_default();
         for (lang, lines) in set.iter().filter(|(l, _)| only.is_empty() || only.iter().any(|o| o == l)) {
-            assert!(writes(m, lang), "{lang}");
+            // (a language the model isn't listed for keeps its written lines: lv and tr for Full v7, everything new for v6)
+            if !writes(m, lang) {
+                continue;
+            }
             for (i, line) in lines.iter().enumerate() {
                 for round in 0..2 {
                     let (bot, persona, mood) = SAMPLES[(i + round) % SAMPLES.len()];

@@ -123,6 +123,28 @@ pub const MODELS: &[Model] = &[
         langs: &["en", "zh-CN", "de", "es", "pt-BR", "uk", "pl", "ru"],
         local_env: Some("LONER_STRIKE_AI_FULL_DIR"),
     },
+    // AI Conversation Full v7 (2026-12-24, ~/loner-strike-sim/chatty/v7, the "v7b" run): v6's own weights plus 0.8 x a new
+    // LoRA for the eight languages v6 didn't write (fr it ja ko lv tr pt-PT zh-TW), trained on ~11,000 native-written items in
+    // the game's full and small-talk shapes and the app's, with English and v6's languages replayed (v6's own English replay). Not on the mirror yet: offered only
+    // when LONER_STRIKE_AI_FULL_DIR points at the file (then it's the Full pick, being the newer one).
+    Model {
+        id: "loner-chatty-full-v7",
+        name: "AI Conversation Full",
+        size: 1_322_976_224,
+        speed: "Medium",
+        good_at: "Better stories and conversation, needs a strong PC.",
+        credit: "Loner-Strike's fine-tune (AI Conversation v7) of Qwen3.5 2B by Alibaba Cloud, Apache 2.0.",
+        page: "https://huggingface.co/Qwen/Qwen3.5-2B",
+        url: NOT_UPLOADED,
+        sha256: "0c5202c532fa876f32f7e3f67bb4a6d15a30e638685b43a4dcb083429e966f83",
+        mode: PromptMode::Trained,
+        tier: Tier::Full,
+        fmt: 10,
+        order_p: 0.8,
+        // (all 16 goal languages, the owner's call 2026-12-24; the weaker ones answer seldom: strict bars in reply.rs sure())
+        langs: &["en", "zh-CN", "de", "es", "pt-BR", "uk", "pl", "ru", "fr", "it", "ja", "ko", "lv", "tr", "pt-PT", "zh-TW"],
+        local_env: Some("LONER_STRIKE_AI_FULL_DIR"),
+    },
 ];
 
 pub fn model(id: &str) -> Option<&'static Model> {
@@ -380,7 +402,7 @@ mod tests {
                 // English always; the others the plugin knows (ls_botlang.inc's codes as the app writes them)
                 assert!(m.langs.first() == Some(&"en"), "{}", m.id);
                 for l in m.langs {
-                    assert!(["en", "de", "es", "lv", "pl", "pt-BR", "ru", "tr", "uk", "zh-CN"].contains(l), "{} {l}", m.id);
+                    assert!(["en", "de", "es", "lv", "pl", "pt-BR", "ru", "tr", "uk", "zh-CN", "fr", "it", "pt-PT", "zh-TW", "ja", "ko"].contains(l), "{} {l}", m.id);
                 }
                 assert!(m.page.starts_with("https://huggingface.co/"), "{}", m.page);
                 assert!(["Fast", "Medium", "Slower"].contains(&m.speed));
@@ -407,12 +429,12 @@ mod tests {
             assert!(["Fast", "Medium", "Slower"].contains(&m.speed));
         }
         assert!(model("llama32-1b").is_none(), "the outside test models are gone (1.1.1)");
-        // Light v5 and Full v6 only: the older models are retired, never listed again
-        assert_eq!(MODELS.iter().map(|m| m.id).collect::<Vec<_>>(), vec!["loner-chatty-light-v5", "loner-chatty-full-v6"]);
+        // Light v5, Full v6 and (not uploaded yet, a test build's local file only) Full v7: the older models are retired
+        assert_eq!(MODELS.iter().map(|m| m.id).collect::<Vec<_>>(), vec!["loner-chatty-light-v5", "loner-chatty-full-v6", "loner-chatty-full-v7"]);
         for (id, _) in RETIRED {
             assert!(model(id).is_none(), "{id}");
         }
-        assert!(MODELS.iter().all(|m| m.mode == PromptMode::Trained && m.uploaded()));
+        assert!(MODELS.iter().all(|m| m.mode == PromptMode::Trained && (m.uploaded() || m.id == "loner-chatty-full-v7")));
     }
 
     #[test]
