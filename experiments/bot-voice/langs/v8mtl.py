@@ -49,12 +49,22 @@ def load():
             return logits
     asa.AlignmentStreamAnalyzer.step = safe
     m = ChatterboxMultilingualTTS.from_local(W + '/models/mtl', 'cuda')
+    # (chatterbox 0.1.7's multilingual generate drops only the stop tokens: a take that ends in another special token
+    # (7363 > 6561, 2026-12-25) reached s3gen's flow and its index ran off the table, a device-side assert that left the
+    # card unusable for the rest of the run. Its English generate keeps the speech tokens only (< 6561): the same here)
+    inference = m.s3gen.inference
+    def speech_only(*a, **k):
+        t = k.get('speech_tokens')
+        if t is not None:
+            k['speech_tokens'] = t[t < 6561]
+        return inference(*a, **k)
+    m.s3gen.inference = speech_only
     whisper(); note_mine(); log('Chatterbox Multilingual ready')
     return m
 
 def lines(m, jf, rf, out='wav'):
     J = json.load(open(jf, encoding='utf-8')); res = json.load(open(rf, encoding='utf-8')) if os.path.exists(rf) else {}
-    OUT = W + '/' + out; n = 0
+    OUT = W + '/' + out; n = 0; errors = [0]
     def save():
         tmp = rf + '.tmp'; json.dump(res, open(tmp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1); os.replace(tmp, rf)
     todo = [j for j in J['jobs'] if j['code'] in READ and routed(j['code']) and not (res.get(j['id']) or {}).get('done') and (st.get(j['voice']) or {}).get('ref')]
@@ -67,20 +77,34 @@ def lines(m, jf, rf, out='wav'):
                 drop_lock(); log('the card is wanted: stopping (75)'); sys.exit(75)
         lang, conv = READ[j['code']]; tries = []; best = None
         for k in range(j.get('tries', 3)):
-            t0 = time.time()
-            with torch.no_grad():
-                w = m.generate(conv(j['text']), language_id=lang, audio_prompt_path=st[j['voice']]['ref'], exaggeration=0.5,
-                               cfg_weight=0.5, temperature=0.8 if k < 2 else 0.65)
-            ms = (time.time() - t0) * 1000
-            x, xsr = finish(w.squeeze(0).cpu().numpy().astype(np.float32), m.sr)
-            ok, info = check(x, xsr, j['expect'], j['whisper'], j.get('accept', []), j.get('english_ok', False), j.get('typed'))
-            info.update(try_=k, ms=round(ms), ok=ok); tries.append(info)
-            sc = (0 if ok else 10) + info['cer']
-            if best is None or sc < best[0]:
-                best = (sc, info)
-                os.makedirs(f"{OUT}/{j['voice']}", exist_ok=True); sf.write(f"{OUT}/{j['voice']}/{j['line']}.wav", x, xsr, subtype='PCM_16')
-            if ok:
-                break
+            try:
+                t0 = time.time()
+                with torch.no_grad():
+                    w = m.generate(conv(j['text']), language_id=lang, audio_prompt_path=st[j['voice']]['ref'], exaggeration=0.5,
+                                   cfg_weight=0.5, temperature=0.8 if k < 2 else 0.65)
+                ms = (time.time() - t0) * 1000
+                x, xsr = finish(w.squeeze(0).cpu().numpy().astype(np.float32), m.sr)
+                ok, info = check(x, xsr, j['expect'], j['whisper'], j.get('accept', []), j.get('english_ok', False), j.get('typed'))
+                info.update(try_=k, ms=round(ms), ok=ok); tries.append(info)
+                sc = (0 if ok else 10) + info['cer']
+                if best is None or sc < best[0]:
+                    best = (sc, info)
+                    os.makedirs(f"{OUT}/{j['voice']}", exist_ok=True); sf.write(f"{OUT}/{j['voice']}/{j['line']}.wav", x, xsr, subtype='PCM_16')
+                if ok:
+                    break
+            except Exception as e:   # (one line that breaks the model is that line's take, not the run's end)
+                import traceback; log(j['id'], 'ERROR', repr(e)[:200]); traceback.print_exc(); sys.stdout.flush()
+                if 'CUDA' in str(e):
+                    # (the card's context is gone: this line is marked failed and the run starts again (exit 75: the chain
+                    # runs it again) rather than every line after it failing)
+                    res[j['id']] = dict(j, tries=tries, ok=False, done=True, error=repr(e)[:200]); save(); sys.exit(75)
+                errors[0] += 1
+                if errors[0] >= 5:
+                    save(); log('5 errors in a row: stopping'); sys.exit(1)
+                continue
+            errors[0] = 0
+        if best is None:
+            res[j['id']] = dict(j, tries=tries, ok=False, done=False, error=True); continue
         log(j['id'], 'ok' if best[1]['ok'] else 'NO ' + best[1]['why'], '|', best[1]['heard'], '| %d ms' % tries[0]['ms'])
         res[j['id']] = dict(j, tries=tries, ok=best[1]['ok'], done=True, how='mtl-' + lang)
     save(); log('LINES DONE', sum(1 for r in res.values() if r.get('ok')), 'of', len(res), 'pass')

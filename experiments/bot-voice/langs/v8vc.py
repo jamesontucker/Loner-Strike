@@ -109,7 +109,7 @@ def convert(vc, a, sr, ref):
 def lines(vc, jf, rf, out='wav'):
     """out: the folder in V8_W the takes go to (a comparison run keeps its own)"""
     J = json.load(open(jf, encoding='utf-8')); res = json.load(open(rf, encoding='utf-8')) if os.path.exists(rf) else {}
-    OUT = W + '/' + out; n = 0
+    OUT = W + '/' + out; n = 0; errors = [0]
     def save():
         tmp = rf + '.tmp'; json.dump(res, open(tmp, 'w', encoding='utf-8'), ensure_ascii=False, indent=1); os.replace(tmp, rf)
     todo = [j for j in J['jobs'] if routed(j['code']) and not (res.get(j['id']) or {}).get('done') and (st.get(j['voice']) or {}).get('ref')]
@@ -122,19 +122,31 @@ def lines(vc, jf, rf, out='wav'):
                 drop_lock(); log('the card is wanted: stopping (75)'); sys.exit(75)
         v = VOX[j['voice']]; tries = []; best = None
         for k in range(j.get('tries', 3)):
-            t0 = time.time()
-            a, sr = source(v['code'], j['text'], v, k)
-            y, ysr = convert(vc, a, sr, st[j['voice']]['ref'])
-            ms = (time.time() - t0) * 1000
-            x, xsr = finish(y, ysr)
-            ok, info = check(x, xsr, j['expect'], j['whisper'], j.get('accept', []), j.get('english_ok', False), j.get('typed'))
-            info.update(try_=k, ms=round(ms), ok=ok); tries.append(info)
-            sc = (0 if ok else 10) + info['cer']
-            if best is None or sc < best[0]:
-                best = (sc, info)
-                os.makedirs(f"{OUT}/{j['voice']}", exist_ok=True); sf.write(f"{OUT}/{j['voice']}/{j['line']}.wav", x, xsr, subtype='PCM_16')
-            if ok:
-                break
+            try:
+                t0 = time.time()
+                a, sr = source(v['code'], j['text'], v, k)
+                y, ysr = convert(vc, a, sr, st[j['voice']]['ref'])
+                ms = (time.time() - t0) * 1000
+                x, xsr = finish(y, ysr)
+                ok, info = check(x, xsr, j['expect'], j['whisper'], j.get('accept', []), j.get('english_ok', False), j.get('typed'))
+                info.update(try_=k, ms=round(ms), ok=ok); tries.append(info)
+                sc = (0 if ok else 10) + info['cer']
+                if best is None or sc < best[0]:
+                    best = (sc, info)
+                    os.makedirs(f"{OUT}/{j['voice']}", exist_ok=True); sf.write(f"{OUT}/{j['voice']}/{j['line']}.wav", x, xsr, subtype='PCM_16')
+                if ok:
+                    break
+            except Exception as e:   # (one line that breaks the model is that line's take, not the run's end)
+                import traceback; log(j['id'], 'ERROR', repr(e)[:200]); traceback.print_exc(); sys.stdout.flush()
+                if 'CUDA' in str(e):
+                    res[j['id']] = dict(j, tries=tries, ok=False, done=True, error=repr(e)[:200]); save(); sys.exit(75)
+                errors[0] += 1
+                if errors[0] >= 5:
+                    save(); log('5 errors in a row: stopping'); sys.exit(1)
+                continue
+            errors[0] = 0
+        if best is None:
+            res[j['id']] = dict(j, tries=tries, ok=False, done=False, error=True); continue
         log(j['id'], 'ok' if best[1]['ok'] else 'NO ' + best[1]['why'], '|', best[1]['heard'], '| %d ms' % tries[0]['ms'])
         res[j['id']] = dict(j, tries=tries, ok=best[1]['ok'], done=True)
     save(); log('LINES DONE', sum(1 for r in res.values() if r.get('ok')), 'of', len(res), 'pass')

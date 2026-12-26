@@ -12,6 +12,17 @@ low()
 dl = datetime.datetime.strptime(sys.argv[1], '%Y-%m-%d %H:%M')
 PY = {'vx': 'S:/ls-agents/voices4/vx/Scripts/python.exe', 'nv': W + '/nv/Scripts/python.exe', 'uzv': W + '/uzv/Scripts/python.exe'}
 
+def step_log(args):
+    os.makedirs(W + '/logs', exist_ok=True)
+    return W + '/logs/' + args[0].replace('.py', '') + '.log'
+
+def run_step(py, args):
+    """a step's own output (its progress, a traceback) to logs/<script>.log: a Windows child started with close_fds
+    doesn't write to the chain's log"""
+    with open(step_log(args), 'a', encoding='utf-8', errors='replace') as f:
+        f.write(f"\n==== {time.strftime('%Y-%m-%d %H:%M:%S')} {' '.join(args)}\n"); f.flush()
+        return subprocess.run([py, '-u', W + '/' + args[0]] + args[1:], stdout=f, stderr=subprocess.STDOUT, creationflags=0x40 | 0x08000000)
+
 def my_turn():
     try:
         rows = [l for l in open(WANT, encoding='utf-8', errors='replace').read().splitlines() if l.strip()] if os.path.exists(WANT) else []
@@ -25,10 +36,10 @@ try:
         if venv in ('cpu', 'cputts'):
             log('step', step)
             py = PY['nv'] if venv == 'cpu' else 'F:/ls-tts/venv/Scripts/python.exe'
-            r = subprocess.run([py, '-u', W + '/' + args[0]] + args[1:], creationflags=0x40 | 0x08000000)
+            r = run_step(py, args)
             log('step', step, 'exit', r.returncode)
             if r.returncode:
-                log('FAILED step', step, 'exit', r.returncode, '(its traceback is above)')
+                log('FAILED step', step, 'exit', r.returncode, '(its output:', step_log(args) + ')')
             continue
         while True:
             if datetime.datetime.now() > dl or stop_asked():
@@ -48,12 +59,12 @@ try:
                 log('waiting for the card:', str(why)[:120]); time.sleep(60); continue
             unwant_card()
             log('step', step)
-            r = subprocess.run([PY[venv], '-u', W + '/' + args[0]] + args[1:], creationflags=0x40 | 0x08000000)
+            r = run_step(PY[venv], args)
             log('step', step, 'exit', r.returncode)
             if r.returncode == 75:
                 time.sleep(90); continue
             if r.returncode:
-                log('FAILED step', step, 'exit', r.returncode, '(its traceback is above)')
+                log('FAILED step', step, 'exit', r.returncode, '(its output:', step_log(args) + ')')
             break
     zips = [a for st_ in sys.argv[2:] for a in st_.split() if a.endswith('.zip')]
     if zips and not all(os.path.exists(z) for z in zips):
