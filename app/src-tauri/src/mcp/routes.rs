@@ -2805,6 +2805,9 @@ mod roles_policy_tests {
         // someone else's file in the way, or a name the import refuses: refused
         refused(json!({"kind": "model", "name": "p_theirs.mdl", "data": "AA==", "replace": true}));
         refused(json!({"kind": "model", "name": "con.mdl", "data": "AA==", "replace": true}));
+        // the dialog's file isn't known yet: a replace with pick is refused, whatever the body names
+        refused(json!({"kind": "model", "pick": true, "name": "v_real.mdl", "replace": true}));
+        refused(json!({"kind": "model", "pick": true, "replace": true}));
         let Policy::Ask(q) = policy("POST", "/api/tools/assets/remove", &json!({"kind": "model", "path": "models/custom/v_real.mdl"})) else { panic!("asks") };
         assert!(q.contains("models/custom/v_real.mdl"), "{q}");
         assert_eq!(policy("GET", "/api/tools/weapons/models", &json!({})), Policy::Read);

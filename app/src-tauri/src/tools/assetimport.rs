@@ -557,6 +557,11 @@ fn noted_game() -> Result<(PathBuf, String), String> {
 /// The file names an import request names (its token's held files, or name + files), or why not.
 fn request_names(body: &Value) -> Result<Vec<String>, String> {
     let kind = body["kind"].as_str().unwrap_or("");
+    // (the file picked in the dialog isn't known before it's picked: pick without replace, then
+    // send the token the taken answer gives with replace: true)
+    if !body["pick"].is_null() && body["pick"] != Value::Bool(false) {
+        return Err("A replace can't name a file that isn't picked yet: import with pick first (no replace), then send the token it answers with replace: true.".into());
+    }
     if let Some(t) = body["token"].as_str() {
         return held(t, kind).map(|(f, _)| f.into_iter().map(|(n, _)| n).collect()).ok_or_else(|| "That import token isn't one the app is holding for that kind of file (it's kept 15 minutes after the file is picked).".to_string());
     }
@@ -729,6 +734,9 @@ async fn api_import(State(st): State<Shared>, h: HeaderMap, Json(req): Json<Impo
             import_held(&hl, &game, &req.kind, files, converted, &req.rename, req.replace, Some(&req.token))
         })
         .await;
+    }
+    if req.pick && (!req.name.is_empty() || !req.data.is_empty() || !req.files.is_empty()) {
+        return answer(Err(crate::i18n::Msg::new("tools.assetimport.pickAlone", "An import from the file picker takes no other file.").en().into()));
     }
     if req.pick {
         let Some(app) = st.app.get().cloned() else { return answer(Err(crate::i18n::Msg::new("tools.assetimport.theFilePickerIsntAvailable", "The file picker isn't available.").en().into())) };
