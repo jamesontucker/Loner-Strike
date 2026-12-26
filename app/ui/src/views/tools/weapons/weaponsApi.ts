@@ -158,3 +158,11 @@ export const sendWeapons = (servers: string[], weapons: string[], remove: string
 /** A file a weapon names, checked (weaponassets.rs): there, header, a v_ model's actions, size. */
 export type AssetCheck = { ok: boolean; path: string; custom?: boolean; size?: number; problems: string[]; sequences?: string[] };
 export const checkAsset = (path: string, slot: string, weapon: string) => post<AssetCheck>("/api/tools/weapons/asset-check", { path, slot, weapon });
+
+/** One model the picker offers (weaponassets.rs weapon_models): `slot` is the one its name is for
+ *  (v_, p_, w_), `yours` a model the player added (it can be replaced and removed), `usedBy` the
+ *  weapons naming it. */
+export type WeaponModel = { path: string; folder: string; kind: "game" | "hl" | "custom"; note: string; slot: "v" | "p" | "w" | ""; yours: boolean; usedBy: { name: string; display: string }[]; size: number };
+export const weaponModels = (signal?: AbortSignal) => get<{ models: WeaponModel[] }>("/api/tools/weapons/models", signal);
+/** Removes a model the player added (tools/assetimport.rs remove_from_game), with its textures file. */
+export const removeModel = (path: string) => post<{ ok?: boolean; removed?: string[]; message?: string; error?: string }>("/api/tools/assets/remove", { kind: "model", path });

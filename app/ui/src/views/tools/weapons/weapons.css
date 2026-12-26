@@ -252,3 +252,9 @@
 .ws-also button { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 5px 8px; border: 0; border-radius: 2px; background: var(--panel-2); color: var(--bone); font: inherit; font-size: 14px; text-align: start; cursor: pointer; }
 .ws-also button:hover { background: var(--bg); }
 .ws-also button:focus-visible { outline: 2px solid var(--signal); outline-offset: -2px; }
+
+/* the model picker (WeaponModelPicker.tsx): Yours and a Remove beside each model the player added */
+.ws-model-row { display: flex; align-items: center; gap: 4px; }
+.ws-model-tags { display: inline-flex; align-items: center; gap: 6px; flex: none; }
+.ws-model-remove { flex: none; }
+.ws-model-more { margin: 4px 8px 0; font-size: 12.5px; }

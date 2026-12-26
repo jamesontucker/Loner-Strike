@@ -5,7 +5,7 @@
 import { useRef, useState } from "react";
 import { Segmented } from "../../../ui";
 import { hasText, tr, type Vars } from "../../../i18n";
-import { ModelPicker } from "../creatures/Pickers";
+import { WeaponModelPicker } from "./WeaponModelPicker";
 import { behaviorDefault, parseBehaviors } from "../range/rules";
 import { CreaturePicker } from "../common/CreaturePicker";
 import { FilePick } from "../common/FilePick";
@@ -269,7 +269,7 @@ function KeyField({ k, w, weapons, problems, onSet }: { k: LayerKey; w: Weapon; 
       </select>
     );
   else if (k.type === "file" && k.dir === "sound") ctl = <SoundField value={v} max={1} label={name} onChange={(x) => onSet(x)} />;
-  else if (k.type === "file" && k.dir === "models") ctl = <ModelPicker single emptyLabel={tx("none")} clearLabel={tx("clear")} value={v} onChange={(x) => onSet(x)} />;
+  else if (k.type === "file" && k.dir === "models") ctl = <WeaponModelPicker emptyLabel={tx("none")} clearLabel={tx("clear")} value={v} onChange={(x) => onSet(x)} />;
   else ctl = <input className="search mono" aria-label={name} value={v} onChange={(e) => onSet(e.target.value.trim())} />;
   return (
     <Field name={name} note={note || undefined} problems={p}>

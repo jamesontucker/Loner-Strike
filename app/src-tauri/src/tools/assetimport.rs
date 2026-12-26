@@ -2,11 +2,15 @@
 //! model and sound inputs, the editor's pickers for game-level things): a model, sprite or sound
 //! from this computer, or from one of your map projects, copied into the game's own custom
 //! folders so creatures and modes can use it at once (no Playtest needed).
-//!   POST /api/tools/assets/import   {kind, name, data (base64), files?: [{name, data}], rename?}
-//!                                   {kind, pick: true, rename?}  (the system file picker)
+//!   POST /api/tools/assets/import   {kind, name, data (base64), files?: [{name, data}], rename?, replace?}
+//!                                   {kind, pick: true, rename?, replace?}  (the system file picker)
+//!                                   {kind, token, rename? | replace: true}  (picked before, name taken)
 //!   GET  /api/tools/assets/project-files?kind=model|sprite|sound
-//!   POST /api/tools/assets/adopt    {kind, project, path, rename?}
-//! Answers: {ok, path, files, credit?} | {cancelled} | {taken: {name, suggestion}} | {error}.
+//!   POST /api/tools/assets/adopt    {kind, project, path, rename?, replace?}
+//!   POST /api/tools/assets/remove   {kind, path}  (a file you added: yours_in_game)
+//! Answers: {ok, path, files, credit?} | {cancelled} | {taken: {name, suggestion, replaceable,
+//! usedBy?, token?}} | {error}. `replace: true` writes over a taken name that's a file you added
+//! before (backed up); `token` sends files picked earlier again (a taken name after the dialog).
 //! The checks are the Content Browser's Import (editor/importexport.rs: the real type by its
 //! first bytes, size, a safe name, a model's T and sequence files following it), shared, not
 //! copied. Files go to models/custom/, sprites/custom/ and sound/custom/ in the game folder (not
@@ -62,8 +66,18 @@ pub fn game_place(kind: &str, name: &str) -> Result<(String, &'static str), Stri
         .en());
     }
     let file = rel.rsplit('/').next().unwrap_or(&rel);
-    Ok((format!("{dir}{file}"), ext))
+    let place = format!("{dir}{file}");
+    // the engine keeps a file's game path in 64 bytes (sounds without sound/): a longer one never
+    // loads, and the pickers don't list it
+    let named = if kind == "sound" { &place["sound/".len()..] } else { place.as_str() };
+    if named.len() >= MAX_PATH {
+        return Err(crate::i18n::Msg::new("tools.assetimport.nameTooLong", "That name is too long for the game: keep it to {{max}} letters or fewer (with the extension).").arg("max", MAX_PATH - 1 - (named.len() - file.len())).en());
+    }
+    Ok((place, ext))
 }
+
+/// The engine's longest game path (MAX_QPATH, with its closing zero).
+const MAX_PATH: usize = 64;
 
 /// Whether a game path is taken in any folder the game reads (its own, its downloads, CS for
 /// CZ, Half-Life's), in any letter case.
@@ -88,7 +102,15 @@ fn renamed(name: &str, main_stem: &str, new_stem: &str) -> String {
 /// The pickers' Import into the game: the first file is the one picked, the rest a model's T
 /// and sequence files (kept only when they really are its companions). Nothing is written when
 /// any of them is taken: the answer offers a free name for the whole set instead.
-pub fn import_to_game(hl: &Path, game: &str, kind: &str, mut files: Vec<(String, Vec<u8>)>, rename: Option<&str>) -> Result<Value, String> {
+pub fn import_to_game(hl: &Path, game: &str, kind: &str, files: Vec<(String, Vec<u8>)>, rename: Option<&str>) -> Result<Value, String> {
+    import_to_game_as(hl, game, kind, files, rename, false)
+}
+
+/// `import_to_game`, and with `replace` a taken name is written over when every file in the way is
+/// one you added before (in the game's own custom folder): the "fixed-up model" case. Whatever
+/// names it (weapons, creatures, modes) gets the new one; the old files are backed up first, and
+/// an old texture or sequence file the new set doesn't have goes.
+pub fn import_to_game_as(hl: &Path, game: &str, kind: &str, mut files: Vec<(String, Vec<u8>)>, rename: Option<&str>, replace: bool) -> Result<Value, String> {
     if files.is_empty() {
         return Err(crate::i18n::Msg::new("tools.assetimport.nothingToImport", "Nothing to import.").en().into());
     }
@@ -129,6 +151,21 @@ pub fn import_to_game(hl: &Path, game: &str, kind: &str, mut files: Vec<(String,
         targets.push(rel);
     }
     let exists = |r: &str| taken_in_game(hl, game, r);
+    let replaceable = || targets.iter().filter(|t| exists(t)).all(|t| yours_in_game(hl, game, t).is_some());
+    if replace && targets.iter().any(|t| exists(t)) {
+        if !replaceable() {
+            return Err(crate::i18n::Msg::new("tools.assetimport.cantReplace", "Only a file you added yourself can be replaced. Pick another name.").en());
+        }
+        let written = replace_in_game(hl, game, &names, files, &targets)?;
+        let path = targets[0].clone();
+        let use_as = if kind == "sound" { path.trim_start_matches("sound/").to_string() } else { path.clone() };
+        let file = path.rsplit('/').next().unwrap_or(&path).to_string();
+        let mut out = json!({"ok": true, "replaced": true, "path": path, "use": use_as, "files": written, "message": crate::i18n::Msg::new("tools.assetimport.replacedInGame", "Replaced {{file}} in your game. Everything using it gets the new one.").arg("file", &file).en()});
+        if let Some(c) = credit_of(hl, game, &path) {
+            out["credit"] = c;
+        }
+        return Ok(out);
+    }
     if targets.iter().any(|t| exists(t)) {
         // a free name for the set: the main file's _2, _3... with its companions free too
         let main_rel = &targets[0];
@@ -143,7 +180,7 @@ pub fn import_to_game(hl: &Path, game: &str, kind: &str, mut files: Vec<(String,
         if suggestion.is_empty() {
             suggestion = free_name(Path::new(""), main_rel, &exists).rsplit('/').next().unwrap_or("").to_string();
         }
-        return Ok(json!({"taken": {"name": format!("{stem}.{ext}"), "suggestion": suggestion}}));
+        return Ok(taken(hl, game, format!("{stem}.{ext}"), suggestion, &targets[0], replaceable()));
     }
     let game_dir = hl.join(game);
     let incoming: Vec<Incoming> = names.iter().zip(files).map(|(n, (_, bytes))| Incoming { name: n.clone(), bytes, rename: false }).collect();
@@ -153,7 +190,8 @@ pub fn import_to_game(hl: &Path, game: &str, kind: &str, mut files: Vec<(String,
         return Err(format!("{}: {why}.", r["refused"][0]["name"].as_str().unwrap_or("That file")));
     }
     if r["taken"].as_array().is_some_and(|t| !t.is_empty()) {
-        return Ok(json!({"taken": {"name": format!("{stem}.{ext}"), "suggestion": r["taken"][0]["suggest"].as_str().unwrap_or("").rsplit('/').next().unwrap_or("")}}));
+        let suggestion = r["taken"][0]["suggest"].as_str().unwrap_or("").rsplit('/').next().unwrap_or("").to_string();
+        return Ok(taken(hl, game, format!("{stem}.{ext}"), suggestion, &targets[0], replaceable()));
     }
     let written: Vec<String> = r["imported"].as_array().into_iter().flatten().filter_map(|x| x["path"].as_str().map(String::from)).collect();
     let path = targets[0].clone();
@@ -164,6 +202,93 @@ pub fn import_to_game(hl: &Path, game: &str, kind: &str, mut files: Vec<(String,
         out["credit"] = c;
     }
     Ok(out)
+}
+
+/// A taken name's answer: the name, a free one, and whether the one there can be replaced (a file
+/// you added) with what uses it (`usedBy`: the weapons naming it keep working, with the new file).
+fn taken(hl: &Path, game: &str, name: String, suggestion: String, rel: &str, replaceable: bool) -> Value {
+    let mut t = json!({"name": name, "suggestion": suggestion, "replaceable": replaceable});
+    if replaceable {
+        t["usedBy"] = json!(super::weaponassets::weapons_using(&hl.join(game), rel));
+    }
+    json!({"taken": t})
+}
+
+/// A file you added in the game's own folder (its custom folders, or a model Textures & models
+/// added), as it's named on disk: one that can be replaced or removed here. Never the game's own.
+pub fn yours_in_game(hl: &Path, game: &str, rel: &str) -> Option<PathBuf> {
+    let low = rel.replace('\\', "/").to_ascii_lowercase();
+    let custom = ["models/custom/", "sprites/custom/", "sound/custom/"].iter().any(|d| low.starts_with(d));
+    let registered = low.ends_with(".mdl") && super::creatures::imported_models(&crate::sys::app_dir()).contains(&format!("{game}/{low}"));
+    if !(custom || registered) || super::weapons::inside(&hl.join(game), rel).is_none() || super::doctor::is_stock(&low, game) {
+        return None;
+    }
+    crate::mapcopy::Finder::default().find(&hl.join(game), rel).filter(|p| std::fs::symlink_metadata(p).is_ok_and(|m| m.is_file()))
+}
+
+/// Writes a set over the files you added before (each backed up first); an old texture or
+/// sequence file of the model the new set doesn't have goes too. The game paths written.
+fn replace_in_game(hl: &Path, game: &str, names: &[String], files: Vec<(String, Vec<u8>)>, targets: &[String]) -> Result<Vec<String>, String> {
+    let game_dir = hl.join(game);
+    let finder = crate::mapcopy::Finder::default();
+    let old_companions: Vec<PathBuf> = finder.find(&game_dir, &targets[0]).map(|p| with_companions(&p).into_iter().skip(1).collect()).unwrap_or_default();
+    let mut written = Vec::new();
+    for (rel, (_, bytes)) in targets.iter().zip(files) {
+        let dest = match finder.find(&game_dir, rel) {
+            Some(p) => {
+                crate::safety::before("Imported files", &format!("Replaced {rel}"), &p);
+                p
+            }
+            None => super::weapons::inside(&game_dir, rel).ok_or_else(|| crate::i18n::Msg::new("tools.assetimport.fileIsntProjectsFolder", "That file isn't in the project's folder.").en())?,
+        };
+        if let Some(d) = dest.parent() {
+            std::fs::create_dir_all(d).map_err(|e| e.to_string())?;
+        }
+        crate::sys::write_atomic(&dest, &bytes).map_err(|e| crate::i18n::Msg::new("tools.assetimport.couldntReplace", "Couldn't replace {{file}} ({{reason}}).").arg("file", rel).arg("reason", &e).en())?;
+        written.push(rel.clone());
+    }
+    let kept: Vec<String> = names.iter().map(|n| n.to_ascii_lowercase()).collect();
+    for c in old_companions {
+        let n = c.file_name().map(|n| n.to_string_lossy().to_ascii_lowercase()).unwrap_or_default();
+        if !kept.contains(&n) {
+            crate::safety::before("Imported files", &format!("Removed {n}"), &c);
+            let _ = std::fs::remove_file(&c);
+        }
+    }
+    Ok(written)
+}
+
+/// Removes a file you added (yours_in_game) from the game, a model with its texture and sequence
+/// files, each backed up first. What still names it is in the answer (`usedBy`): a weapon falls back
+/// to its base's own model, so the page asks before this, naming them.
+pub fn remove_from_game(hl: &Path, game: &str, kind: &str, rel: &str) -> Result<Value, String> {
+    let (ext, _) = kind_spec(kind).ok_or_else(|| crate::i18n::Msg::new("tools.assetimport.isntKindFilePickers", "That isn't a kind of file the pickers take.").en())?;
+    let rel = rel.trim().replace('\\', "/");
+    let rel = if kind == "sound" && !rel.to_ascii_lowercase().starts_with("sound/") { format!("sound/{rel}") } else { rel };
+    if !rel.to_ascii_lowercase().ends_with(&format!(".{ext}")) || !super::weapons::safe_rel(&rel) {
+        return Err(crate::i18n::Msg::new("tools.weapons.file.notGameFile", "That isn't a game file a weapon can name (a plain path under models/, sound/ or sprites/).").en());
+    }
+    let Some(found) = yours_in_game(hl, game, &rel) else {
+        return Err(if taken_in_game(hl, game, &rel) {
+            crate::i18n::Msg::new("tools.assetimport.notYoursToRemove", "Only files you added yourself can be removed here (the game's own and downloaded ones stay).").en()
+        } else {
+            crate::i18n::Msg::new("tools.assetimport.notInGame", "That file isn't in your game any more.").en()
+        });
+    };
+    let game_dir = hl.join(game);
+    let used = super::weaponassets::weapons_using(&game_dir, &rel);
+    let set = if ext == "mdl" { with_companions(&found) } else { vec![found] };
+    let mut removed = Vec::new();
+    for p in &set {
+        let r = p.strip_prefix(&game_dir).map(|r| r.to_string_lossy().replace('\\', "/")).unwrap_or_default();
+        crate::safety::before("Imported files", &format!("Removed {r}"), p);
+        std::fs::remove_file(p).map_err(|e| crate::i18n::Msg::new("tools.assets.couldntRemoveWhy", "Couldn't remove it: {{reason}}").arg("reason", &e).en())?;
+        removed.push(r);
+    }
+    // (Textures & models' record of what it added forgets them too)
+    super::assets::forget_imported(&crate::sys::app_dir(), &removed.iter().map(|r| format!("{game}/{}", r.to_ascii_lowercase())).collect::<Vec<_>>());
+    let file = rel.rsplit('/').next().unwrap_or(&rel).to_string();
+    Ok(json!({"ok": true, "removed": removed, "usedBy": used, "message": crate::i18n::Msg::new("tools.assetimport.removedFromGame", "Removed {{file}} from your game.").arg("file", &file).en()}))
 }
 
 /// Whose work a file in the game is, when that's known (a GameBanana download, a Community
@@ -227,6 +352,12 @@ pub fn project_files(projects: &[PathBuf], kind: &str) -> Vec<Value> {
 /// A project file (and a model's companions) into the game, the same checked way. The project
 /// must be one of `projects` (the editor's recent list) and the file inside its folder.
 pub fn adopt(hl: &Path, game: &str, projects: &[PathBuf], kind: &str, project: &str, rel: &str, rename: Option<&str>) -> Result<Value, String> {
+    adopt_as(hl, game, projects, kind, project, rel, rename, false)
+}
+
+/// `adopt`, writing over a file you added before when `replace` (import_to_game_as).
+#[allow(clippy::too_many_arguments)]
+pub fn adopt_as(hl: &Path, game: &str, projects: &[PathBuf], kind: &str, project: &str, rel: &str, rename: Option<&str>, replace: bool) -> Result<Value, String> {
     let proj = projects.iter().find(|p| p.to_string_lossy() == project).ok_or_else(|| crate::i18n::Msg::new("tools.assetimport.projectIsntYourRecent", "That project isn't in your recent map projects any more.").en())?;
     let folder = proj.parent().ok_or_else(|| crate::i18n::Msg::new("tools.assetimport.projectsFolderCantRead", "That project's folder can't be read.").en())?;
     let rel = rel.replace('\\', "/");
@@ -247,7 +378,7 @@ pub fn adopt(hl: &Path, game: &str, projects: &[PathBuf], kind: &str, project: &
         }
         files.push((n, std::fs::read(&f).map_err(|e| crate::i18n::Msg::new("tools.assetimport.couldntReadTheFile", "Couldn't read the file ({{reason}}).").arg("reason", &e).en())?));
     }
-    import_to_game(hl, game, kind, files, rename)
+    import_to_game_as(hl, game, kind, files, rename, replace)
 }
 
 // ---- routes ----------------------------------------------------------------------------------
@@ -304,6 +435,53 @@ struct ImportReq {
     /// a sound's conversion (WAV, MP3, Ogg or FLAC in; tools/soundconv.rs)
     #[serde(default)]
     sound: super::soundconv::SoundOpts,
+    /// write over a taken name that's a file you added before (import_to_game_as)
+    #[serde(default)]
+    replace: bool,
+    /// the files picked earlier whose name was taken (the taken answer's token): sent again with
+    /// rename or replace, without opening the file picker again
+    #[serde(default)]
+    token: String,
+}
+
+/// Files picked with the system dialog whose name was taken, kept a while for the answer (a new
+/// name, or replace): (token, when, kind, files, what the sound conversion did).
+type Held = (String, std::time::Instant, String, Vec<(String, Vec<u8>)>, Option<String>);
+static HELD: std::sync::Mutex<Vec<Held>> = std::sync::Mutex::new(Vec::new());
+const HELD_FOR: std::time::Duration = std::time::Duration::from_secs(15 * 60);
+
+fn hold(kind: &str, files: Vec<(String, Vec<u8>)>, converted: Option<String>) -> String {
+    let token = format!("{:016x}", rand::random::<u64>());
+    let mut h = HELD.lock().unwrap_or_else(|e| e.into_inner());
+    h.retain(|x| x.1.elapsed() < HELD_FOR);
+    if h.len() >= 4 {
+        h.remove(0);
+    }
+    h.push((token.clone(), std::time::Instant::now(), kind.to_string(), files, converted));
+    token
+}
+
+fn held(token: &str, kind: &str) -> Option<(Vec<(String, Vec<u8>)>, Option<String>)> {
+    let h = HELD.lock().unwrap_or_else(|e| e.into_inner());
+    h.iter().find(|x| x.0 == token && x.2 == kind && x.1.elapsed() < HELD_FOR).map(|x| (x.3.clone(), x.4.clone()))
+}
+
+fn let_go(token: &str) {
+    HELD.lock().unwrap_or_else(|e| e.into_inner()).retain(|x| x.0 != token);
+}
+
+/// An import of files already converted, keeping them (a token in the taken answer) when the name
+/// is taken; `token`: the one they were kept under before.
+fn import_held(hl: &Path, game: &str, kind: &str, files: Vec<(String, Vec<u8>)>, converted: Option<String>, rename: &Option<Value>, replace: bool, token: Option<&str>) -> Result<Value, String> {
+    let mut r = import_plain(hl, game, kind, files.clone(), rename, replace)?;
+    if r["taken"].is_object() {
+        r["taken"]["token"] = json!(token.map(String::from).unwrap_or_else(|| hold(kind, files, converted)));
+        return Ok(r);
+    }
+    if let Some(t) = token {
+        let_go(t);
+    }
+    Ok(with_conversion(r, converted))
 }
 
 /// `rename` as a name: a string, or (true) the offered free name.
@@ -324,13 +502,17 @@ fn decode(name: &str, data: &str) -> Result<Vec<u8>, String> {
 /// answer says what changed.
 fn import_with(hl: &Path, game: &str, kind: &str, files: Vec<(String, Vec<u8>)>, rename: &Option<Value>, sound: super::soundconv::SoundOpts) -> Result<Value, String> {
     let (files, converted) = convert_sound(kind, files, sound)?;
-    let mut r = import_plain(hl, game, kind, files, rename)?;
+    Ok(with_conversion(import_plain(hl, game, kind, files, rename, false)?, converted))
+}
+
+/// A done import's answer with what the sound conversion did.
+fn with_conversion(mut r: Value, converted: Option<String>) -> Value {
     if let (Some(c), true) = (converted, r["ok"] == json!(true)) {
         let msg = r["message"].as_str().unwrap_or("").trim_end_matches('.').to_string();
         r["message"] = json!(format!("{msg}: {c}."));
         r["converted"] = json!(c);
     }
-    Ok(r)
+    r
 }
 
 /// A picker's sound converted for the game (its name becomes `<stem>.wav`); anything else as it is.
@@ -344,7 +526,7 @@ pub fn convert_sound(kind: &str, mut files: Vec<(String, Vec<u8>)>, sound: super
     Ok((files, p.summary))
 }
 
-fn import_plain(hl: &Path, game: &str, kind: &str, files: Vec<(String, Vec<u8>)>, rename: &Option<Value>) -> Result<Value, String> {
+fn import_plain(hl: &Path, game: &str, kind: &str, files: Vec<(String, Vec<u8>)>, rename: &Option<Value>, replace: bool) -> Result<Value, String> {
     if matches!(rename, Some(Value::Bool(true))) {
         let first = import_to_game(hl, game, kind, files.clone(), None)?;
         if let Some(s) = first["taken"]["suggestion"].as_str() {
@@ -352,7 +534,7 @@ fn import_plain(hl: &Path, game: &str, kind: &str, files: Vec<(String, Vec<u8>)>
         }
         return Ok(first);
     }
-    import_to_game(hl, game, kind, files, rename_of(rename, None).as_deref())
+    import_to_game_as(hl, game, kind, files, rename_of(rename, None).as_deref(), replace)
 }
 
 async fn api_import(State(st): State<Shared>, h: HeaderMap, Json(req): Json<ImportReq>) -> Response {
@@ -365,6 +547,13 @@ async fn api_import(State(st): State<Shared>, h: HeaderMap, Json(req): Json<Impo
         Err(e) => return answer(Err(e)),
     };
     let Some((ext, _)) = kind_spec(&req.kind) else { return answer(Err(crate::i18n::Msg::new("tools.assetimport.isntKindFilePickers", "That isn't a kind of file the pickers take.").en().into())) };
+    if !req.token.is_empty() {
+        return blocking(move || {
+            let (files, converted) = held(&req.token, &req.kind).ok_or_else(|| crate::i18n::Msg::new("tools.assetimport.pickAgain", "That file isn't waiting any more: import it again.").en())?;
+            import_held(&hl, &game, &req.kind, files, converted, &req.rename, req.replace, Some(&req.token))
+        })
+        .await;
+    }
     if req.pick {
         let Some(app) = st.app.get().cloned() else { return answer(Err(crate::i18n::Msg::new("tools.assetimport.theFilePickerIsntAvailable", "The file picker isn't available.").en().into())) };
         return blocking(move || {
@@ -384,7 +573,8 @@ async fn api_import(State(st): State<Shared>, h: HeaderMap, Json(req): Json<Impo
                 }
                 files.push((n, std::fs::read(&f).map_err(|e| crate::i18n::Msg::new("tools.assetimport.couldntReadTheFile", "Couldn't read the file ({{reason}}).").arg("reason", &e).en())?));
             }
-            import_with(&hl, &game, &req.kind, files, &req.rename, req.sound)
+            let (files, converted) = convert_sound(&req.kind, files, req.sound)?;
+            import_held(&hl, &game, &req.kind, files, converted, &req.rename, req.replace, None)
         })
         .await;
     }
@@ -399,7 +589,8 @@ async fn api_import(State(st): State<Shared>, h: HeaderMap, Json(req): Json<Impo
         if files.iter().map(|f| f.1.len()).sum::<usize>() > MAX_TOTAL {
             return Err(crate::i18n::Msg::new("tools.assetimport.thatsMoreThanMb", "That's more than {{maxMb}} MB.").arg("maxMb", &(MAX_TOTAL >> 20)).en());
         }
-        import_with(&hl, &game, &req.kind, files, &req.rename, req.sound)
+        let (files, converted) = convert_sound(&req.kind, files, req.sound)?;
+        Ok(with_conversion(import_plain(&hl, &game, &req.kind, files, &req.rename, req.replace)?, converted))
     })
     .await
 }
@@ -423,6 +614,9 @@ struct AdoptReq {
     path: String,
     #[serde(default)]
     rename: Option<Value>,
+    /// write over a file you added before (import_to_game_as)
+    #[serde(default)]
+    replace: bool,
 }
 
 async fn api_adopt(State(st): State<Shared>, h: HeaderMap, Json(req): Json<AdoptReq>) -> Response {
@@ -442,9 +636,27 @@ async fn api_adopt(State(st): State<Shared>, h: HeaderMap, Json(req): Json<Adopt
             }
             return Ok(first);
         }
-        adopt(&hl, &game, &projects, &req.kind, &req.project, &req.path, rename_of(&req.rename, None).as_deref())
+        adopt_as(&hl, &game, &projects, &req.kind, &req.project, &req.path, rename_of(&req.rename, None).as_deref(), req.replace)
     })
     .await
+}
+
+#[derive(Deserialize)]
+struct RemoveReq {
+    kind: String,
+    path: String,
+}
+
+/// Removes a file you added (remove_from_game); the page asks first, naming what uses it.
+async fn api_remove(State(st): State<Shared>, h: HeaderMap, Json(req): Json<RemoveReq>) -> Response {
+    if !crate::panel_api::from_panel(&h) {
+        return forbidden();
+    }
+    let (hl, game) = match target(&st) {
+        Ok(x) => x,
+        Err(e) => return answer(Err(e)),
+    };
+    blocking(move || remove_from_game(&hl, &game, &req.kind, &req.path)).await
 }
 
 pub fn routes() -> Router<Shared> {
@@ -452,6 +664,7 @@ pub fn routes() -> Router<Shared> {
         .route("/api/tools/assets/import", post(api_import).layer(axum::extract::DefaultBodyLimit::max(MAX_TOTAL / 3 * 4 + (1 << 20))))
         .route("/api/tools/assets/project-files", get(api_project_files))
         .route("/api/tools/assets/adopt", post(api_adopt))
+        .route("/api/tools/assets/remove", post(api_remove))
 }
 
 #[cfg(test)]
@@ -598,6 +811,109 @@ mod tests {
         let c = checks.iter().find(|c| c.rel == "models/custom/crawler.mdl").expect("the doctor checks it");
         assert!(matches!(c.found, super::super::doctor::Found::Here { stock: false, .. }), "{:?}", c.found);
         assert!(super::super::doctor::res_wanted(&checks).contains(&"models/custom/crawler.mdl".to_string()));
+        let _ = std::fs::remove_dir_all(&hl);
+    }
+
+    fn weapons_ini(hl: &Path, text: &str) {
+        let ini = hl.join("cstrike").join(super::super::weapons::FILE_REL);
+        std::fs::create_dir_all(ini.parent().unwrap()).unwrap();
+        std::fs::write(&ini, text).unwrap();
+    }
+
+    /// (player report, 2.0.1) An imported model whose game path is past the engine's 63 letters
+    /// was written, but no picker ever listed it: the name is refused instead, saying how long
+    /// it may be, and the longest name that fits is listed.
+    #[test]
+    fn a_name_too_long_for_the_game_is_refused_and_the_longest_that_fits_is_listed() {
+        let hl = game("long");
+        let long = format!("v_{}.mdl", "a".repeat(44)); // models/custom/ + 50 letters = 64
+        let e = import_to_game(&hl, "cstrike", "model", vec![(long.clone(), MDL.to_vec())], None).unwrap_err();
+        assert!(e.contains("too long") && e.contains("49"), "{e}");
+        assert!(!hl.join("cstrike/models/custom").join(&long).exists());
+        let fits = format!("v_{}.mdl", "a".repeat(43));
+        let r = import_to_game(&hl, "cstrike", "model", vec![(fits.clone(), MDL.to_vec())], None).unwrap();
+        let listed: Vec<String> = super::super::creatures::model_files(&hl, "cstrike").into_iter().map(|m| m.rel).collect();
+        assert!(listed.contains(&r["path"].as_str().unwrap().to_string()), "{listed:?}");
+        // a sound counts without sound/ (custom/ + 57 letters = 64)
+        assert!(import_to_game(&hl, "cstrike", "sound", vec![(format!("{}.wav", "s".repeat(53)), WAV.to_vec())], None).is_err());
+        assert!(import_to_game(&hl, "cstrike", "sound", vec![(format!("{}.wav", "s".repeat(52)), WAV.to_vec())], None).is_ok());
+        let _ = std::fs::remove_dir_all(&hl);
+    }
+
+    /// (player report, 2.0.1: "I can't reimport it without renaming it") A model you imported
+    /// before can be replaced under its own name: the weapons naming it keep it (they get the new
+    /// one), the old file is backed up, and an old textures file the new model doesn't have goes.
+    /// Someone else's file of that name (another folder the game reads) is never replaced.
+    #[test]
+    fn a_model_you_added_is_replaced_under_its_own_name_and_weapons_keep_it() {
+        let hl = game("replace");
+        let first = vec![("v_gun.mdl".to_string(), b"IDST old".to_vec()), ("v_gunT.mdl".to_string(), b"IDST old tex".to_vec())];
+        import_to_game(&hl, "cstrike", "model", first, None).unwrap();
+        weapons_ini(&hl, "[gun]\nname = Gun\nbase = ak47\nmodel_v = models/custom/v_gun.mdl\n");
+        // the same name again: taken, but it's yours, so it can be replaced; the gun uses it
+        let fixed = || vec![("v_gun.mdl".to_string(), b"IDST fixed".to_vec())];
+        let t = import_to_game(&hl, "cstrike", "model", fixed(), None).unwrap();
+        assert_eq!(t["taken"]["replaceable"], true, "{t}");
+        assert_eq!(t["taken"]["usedBy"][0]["name"], "gun", "{t}");
+        let r = import_to_game_as(&hl, "cstrike", "model", fixed(), None, true).unwrap();
+        assert_eq!((r["ok"].as_bool(), r["replaced"].as_bool(), r["path"].as_str()), (Some(true), Some(true), Some("models/custom/v_gun.mdl")), "{r}");
+        assert_eq!(std::fs::read(hl.join("cstrike/models/custom/v_gun.mdl")).unwrap(), b"IDST fixed");
+        assert!(!hl.join("cstrike/models/custom/v_gunT.mdl").exists(), "the old textures file would shadow nothing but travel with it");
+        let f = super::super::weapons::Files { hl: hl.clone(), game: "cstrike".into(), dir: hl.join("cstrike"), label: String::new() };
+        let ws = super::super::weapons::every(&f.dir);
+        assert!(super::super::weapons::missing_files(&f, &ws[0]).is_empty(), "the gun still finds its model");
+        // someone else's file of that name: never replaced
+        std::fs::create_dir_all(hl.join("valve/models/custom")).unwrap();
+        std::fs::write(hl.join("valve/models/custom/p_theirs.mdl"), b"IDST theirs").unwrap();
+        let t = import_to_game(&hl, "cstrike", "model", vec![("p_theirs.mdl".into(), MDL.to_vec())], None).unwrap();
+        assert_eq!(t["taken"]["replaceable"], false, "{t}");
+        assert!(import_to_game_as(&hl, "cstrike", "model", vec![("p_theirs.mdl".into(), MDL.to_vec())], None, true).unwrap_err().contains("Only a file you added"));
+        assert_eq!(std::fs::read(hl.join("valve/models/custom/p_theirs.mdl")).unwrap(), b"IDST theirs");
+        let _ = std::fs::remove_dir_all(&hl);
+    }
+
+    /// (player report, 2.0.1: "you can't remove models") A model you added can be removed, with
+    /// its textures file; the answer names the weapons that still used it. Removing the weapon
+    /// first leaves nothing behind that blocks importing the model again once it's removed, and
+    /// the game's own or another folder's files are never removed here.
+    #[test]
+    fn a_model_you_added_is_removed_and_can_be_imported_again() {
+        let hl = game("remove");
+        import_to_game(&hl, "cstrike", "model", vec![("w_gun.mdl".into(), MDL.to_vec()), ("w_gunT.mdl".into(), b"IDST tex".to_vec())], None).unwrap();
+        weapons_ini(&hl, "[gun]\nname = Gun\nbase = ak47\nmodel_w = models/custom/w_gun.mdl\n");
+        let r = remove_from_game(&hl, "cstrike", "model", "models/custom/w_gun.mdl").unwrap();
+        assert_eq!(r["usedBy"][0]["name"], "gun", "{r}");
+        assert_eq!(r["removed"].as_array().unwrap().len(), 2, "{r}");
+        assert!(!hl.join("cstrike/models/custom/w_gun.mdl").exists() && !hl.join("cstrike/models/custom/w_gunT.mdl").exists());
+        // the weapon removed, the model imported again: not taken
+        weapons_ini(&hl, "");
+        let again = import_to_game(&hl, "cstrike", "model", vec![("w_gun.mdl".into(), MDL.to_vec())], None).unwrap();
+        assert_eq!(again["ok"], true, "{again}");
+        // what isn't yours stays
+        std::fs::write(hl.join("valve/models/v_hl.mdl"), MDL).unwrap();
+        std::fs::write(hl.join("cstrike/models/v_ak47.mdl"), MDL).unwrap();
+        assert!(remove_from_game(&hl, "cstrike", "model", "models/v_hl.mdl").unwrap_err().contains("Only files you added"));
+        assert!(remove_from_game(&hl, "cstrike", "model", "models/v_ak47.mdl").is_err());
+        assert!(remove_from_game(&hl, "cstrike", "model", "models/custom/../../liblist.gam").is_err());
+        assert!(remove_from_game(&hl, "cstrike", "model", "models/custom/nothere.mdl").unwrap_err().contains("isn't in your game"));
+        assert!(hl.join("valve/models/v_hl.mdl").exists() && hl.join("cstrike/models/v_ak47.mdl").exists());
+        let _ = std::fs::remove_dir_all(&hl);
+    }
+
+    /// Files picked with the system dialog whose name was taken wait under a token: a new name or
+    /// replace takes them without the dialog opening again.
+    #[test]
+    fn picked_files_wait_under_a_token_when_the_name_is_taken() {
+        let hl = game("token");
+        import_to_game(&hl, "cstrike", "model", vec![("v_tok.mdl".into(), MDL.to_vec())], None).unwrap();
+        let t = import_held(&hl, "cstrike", "model", vec![("v_tok.mdl".into(), b"IDST new".to_vec())], None, &None, false, None).unwrap();
+        let token = t["taken"]["token"].as_str().unwrap().to_string();
+        let (files, _) = held(&token, "model").unwrap();
+        assert!(held(&token, "sound").is_none(), "only for its own kind");
+        let r = import_held(&hl, "cstrike", "model", files, None, &None, true, Some(&token)).unwrap();
+        assert_eq!(r["replaced"], true, "{r}");
+        assert_eq!(std::fs::read(hl.join("cstrike/models/custom/v_tok.mdl")).unwrap(), b"IDST new");
+        assert!(held(&token, "model").is_none(), "let go once done");
         let _ = std::fs::remove_dir_all(&hl);
     }
 

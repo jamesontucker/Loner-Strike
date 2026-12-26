@@ -675,6 +675,16 @@ fn imported(app: &Path) -> Vec<String> {
     v["files"].as_array().into_iter().flatten().filter_map(|x| x.as_str().map(|s| s.to_lowercase())).collect()
 }
 
+/// Forgets files (lower-case "folder/models/...") the record lists, when they're gone some other
+/// way (the pickers' Remove): a stale entry would call another file of that name "added here".
+pub fn forget_imported(app: &Path, keys: &[String]) {
+    let list = imported(app);
+    let left: Vec<String> = list.iter().filter(|k| !keys.contains(k)).cloned().collect();
+    if left.len() != list.len() {
+        let _ = save_imported(app, &left);
+    }
+}
+
 fn save_imported(app: &Path, list: &[String]) -> std::io::Result<()> {
     std::fs::create_dir_all(app.join("tools"))?;
     crate::sys::write_atomic(&imported_record(app), serde_json::to_string_pretty(&json!({"files": list})).unwrap_or_default().as_bytes())

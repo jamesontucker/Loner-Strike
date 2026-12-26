@@ -402,6 +402,7 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("POST", "/api/tools/assets/adopt"),
     ("POST", "/api/tools/assets/export"),
     ("POST", "/api/tools/assets/import"),
+    ("POST", "/api/tools/assets/remove"),
     ("GET", "/api/tools/assets/model"),
     ("GET", "/api/tools/assets/model/anim"),
     ("GET", "/api/tools/assets/model/info"),
@@ -676,6 +677,7 @@ pub const ROUTES: &[(&str, &str)] = &[
     ("GET", "/api/tools/weapons/modes"),
     ("POST", "/api/tools/weapons/modes/save"),
     ("GET", "/api/tools/weapons/names"),
+    ("GET", "/api/tools/weapons/models"),
     ("POST", "/api/tools/weapons/save"),
     ("POST", "/api/tools/weapons/one"),
     ("POST", "/api/tools/weapons/viz"),
@@ -1042,8 +1044,9 @@ pub const SHOWN: &[(&str, &[&str])] = &[
     ("/api/sounds/addon", &["id", "on"]),
     ("/api/sounds/pack", &["id", "action"]),
     ("/api/tools/assets/add-file", &["kind"]),
-    ("/api/tools/assets/adopt", &["kind", "project", "path", "rename"]),
-    ("/api/tools/assets/import", &["kind", "name", "files", "pick", "rename", "sound"]),
+    ("/api/tools/assets/adopt", &["kind", "project", "path", "rename", "replace"]),
+    ("/api/tools/assets/import", &["kind", "name", "files", "pick", "rename", "sound", "replace"]),
+    ("/api/tools/assets/remove", &["kind", "path"]),
     ("/api/tools/assets/model/remove", &["folder", "path"]),
     ("/api/tools/assets/texture/save", &["name", "size", "wad"]),
     ("/api/tools/balance/start", &["map", "mode", "minutes", "bots", "server", "runs", "skills", "weapon", "against", "plan_t", "plan_ct", "rounds"]),
@@ -1185,7 +1188,7 @@ pub const NOT_SHOWN: &[(&str, &[&str], &str)] = &[
     ("/api/tools/demos/reveal", &["to"], "only renaming reads it"),
     ("/api/tools/playercfg/remove", &["choice"], "only saving reads it"),
     ("/api/tools/playercfg/restore", &["choice"], "only saving reads it"),
-    ("/api/tools/assets/import", &["data"], "the file's bytes"),
+    ("/api/tools/assets/import", &["data", "token"], "the file's bytes, or the app's id for files picked a moment ago (their name is in the question that came then)"),
     ("/api/practice/drills/save", &["schema", "version", "description", "author", "builtin", "source", "uid", "tools", "loadout", "rules", "bots", "spawns", "plants", "site", "plan", "lineups"], "the drill's contents: only saving over one of the person's own drills is asked, named by its id and name"),
     ("/api/practice/routes/:map", &["schema", "version", "description", "kind", "map", "author", "builtin", "source", "uid", "tools", "loadout", "rules", "bots", "spawns", "plants", "site", "plan", "lineups"], "the route's contents (its kind and map come from the path): only saving over one of the person's own drills is asked, named by its id and name"),
     ("/api/tools/hints/:name/import", &["data"], "the file's bytes"),
@@ -1786,6 +1789,13 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
     }
     if let Some((_, what)) = outward.iter().find(|(p, _)| *p == route) {
         return Policy::Ask(what.to_string());
+    }
+    // the asset pickers: writing over a file you added before (same name), or removing one
+    if (route == "/api/tools/assets/import" || route == "/api/tools/assets/adopt") && on("replace") {
+        return Policy::Ask("replace a model, sprite or sound you added to your game before with this one, under the same name (whatever names it, like custom weapons, gets the new one; the old one is backed up)".into());
+    }
+    if route == "/api/tools/assets/remove" {
+        return Policy::Ask("remove a model, sprite or sound you added from your game, a model with its textures file (custom weapons naming it go back to their base's own model; it's backed up)".into());
     }
     // what the typed tools ask about (overwriting, replacing unsaved work, the game): asked
     // here too, so app_call is never the way round (test typed_tools_are_never_stronger_than_app_call)
@@ -2678,7 +2688,7 @@ pub const AREAS: &[(&str, &str)] = &[
     ("/api/tools/community/browse", "Community's list of creations: GET kind (map, mode, prefab, spray, texture, creature, weapon, class, skin, drill; empty for all), q (names, authors, modes, and the weapon a skin is for: AK-47, awp, gign), sort (new, liked, name), weapon (weapon skins for one weapon: a stock id like ak47 or awp, player:<model> like player:gign, hands, or custom for any Weapon Studio weapon; the answer's skinWeapons lists the weapons the skins found are for, with counts), refresh=1 (ask GameBanana and the list again)"),
     ("/api/tools/community/publish-skin", "Skin Studio publishing: GET whether a skin is ready to publish; POST builds its package {title, author, summary, member, preview} (asks)"),
     ("/api/tools/community/publish-drill", "Practice drill publishing (one of the person's own drills, by id: /api/practice/drills): GET whether it's ready (blockers, the custom map it needs, and update: the GameBanana page it went to before); POST builds its package {title, author, summary, screenshots, changelog: [{text, type}] for an update's Bulk Add} (asks). The form says what to paste on GameBanana (Resources > Other/Misc); then /api/tools/community/register"),
-    ("/api/tools/weapons", "Weapon Studio: custom weapons, items and power-ups (weapons.ini): one weapon at a time (one), which ones each mode offers, the visualizer as data (viz), file checks (asset-check), give one in the running game, send to servers (asks)"),
+    ("/api/tools/weapons", "Weapon Studio: custom weapons, items and power-ups (weapons.ini): one weapon at a time (one), which ones each mode offers, the visualizer as data (viz), file checks (asset-check), the model picker's list (models: every model in the game's folders with slot v|p|w by its name, kind game|hl|custom, yours (added by the person: /api/tools/assets/import with replace: true writes over it under its name, /api/tools/assets/remove {kind: model, path} removes it, both ask) and usedBy, the weapons naming it), give one in the running game, send to servers (asks)"),
     ("/thumb", "map pictures"),
     ("/api/mcp", "the AI agents settings (the person's alone)"),
     ("/api/safety", "the safety net: every game file the app changed, its earlier versions, compare, put back, undo"),

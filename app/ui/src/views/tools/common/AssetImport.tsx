@@ -4,7 +4,8 @@
 // imported into a map project, copied into the game when picked), a refresh button and a
 // rescan when the window comes back. The server checks every file the same way as the
 // Content Browser's import (tools/assets.rs): the real type, sizes, safe names, never over a
-// game file or one that's there (a taken name asks for another).
+// game file or one that's there (a taken name asks for another; when it's a file the player added
+// before, it can be replaced instead, keeping whatever names it working: the "fixed-up model" case).
 
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
@@ -21,7 +22,11 @@ const tx = (k: string, v?: Vars) => tr(k, v, "toolsCommon");
 export type ImportKind = "model" | "sprite" | "sound";
 /** What's known about where a file came from and what it allows. */
 export type AssetCredit = { verdict?: "ok" | "ask" | "no" | "stock" | "unknown"; authors?: { name: string }[]; page?: { url: string; name: string } | null; note?: string } | null;
-export type Imported = { ok?: boolean; path?: string; files?: string[]; credit?: AssetCredit; converted?: string; cancelled?: boolean; taken?: { name: string; suggestion: string }; error?: string };
+/** `taken.replaceable`: the file there is one the player added (it can be replaced, `usedBy` naming
+ *  the weapons that get the new one); `taken.token`: files picked with the dialog, kept for the answer. */
+export type Imported = { ok?: boolean; replaced?: boolean; path?: string; files?: string[]; credit?: AssetCredit; converted?: string; cancelled?: boolean; taken?: { name: string; suggestion: string; replaceable?: boolean; usedBy?: { name: string; display: string }[]; token?: string }; error?: string };
+/** How a request is sent again after a taken name: a new name, or replace; `token` the picked files. */
+type Again = { rename?: string; replace?: boolean; token?: string };
 /** `project` is the project file (sent back as it is to copy one in); `projectName` is for people */
 export type ProjectFile = { project: string; projectName?: string; path: string; name: string; size: number; credit?: AssetCredit };
 
@@ -42,39 +47,70 @@ export function useAssetImport(kind: ImportKind, onPicked: (path: string, credit
   const [busy, setBusy] = useState<"import" | "copy" | null>(null);
   const [hot, setHot] = useState(false);
 
-  /** Sends a request; on a taken name asks for another and sends it again with that name. */
-  const send = async (call: (rename?: string) => Promise<Imported>): Promise<void> => {
-    let rename: string | undefined;
+  /** A file in the game: picked, the lists read again, and said. */
+  const landed = (r: Imported & { path: string }) => {
+    onPicked(r.path, r.credit);
+    onRescan?.();
+    void qc.invalidateQueries({ queryKey: ["tools", "assets", "project-files", kind] });
+    const file = r.path.replace(/^.*\//, "");
+    if (r.replaced) {
+      // (what names it: Weapon Studio's file checks and model list, read again)
+      void qc.invalidateQueries({ queryKey: ["tools", "weapons"] });
+      return toast(tx("replacedFile", { file }));
+    }
+    toast(r.converted ? tx("gameNowConverted", { file, converted: r.converted }) : tx("gameNow", { file }));
+  };
+
+  /** Sends a request; on a taken name asks for another and sends it again with that name, or (a
+   *  file the player added before) replaces it. */
+  const send = async (call: (again: Again) => Promise<Imported>): Promise<void> => {
+    let again: Again = {};
     for (let tries = 0; tries < 4; tries++) {
-      const r = await call(rename);
+      const r = await call(again);
       if (r.cancelled) return;
       if (r.taken) {
         const ext = EXT[kind];
+        const taken = r.taken;
+        const users = (taken.usedBy ?? []).map((w) => w.display || w.name);
+        // a file the player added: "Replace it" is the third way (done in the dialog, with its spinner)
+        const box: { done?: Imported & { path: string }; failed: string } = { failed: "" };
+        const save = taken.replaceable
+          ? {
+              label: tx("replaceIt"),
+              busy: tx("replacing"),
+              failed: () => box.failed,
+              run: async () => {
+                const rr = await call({ replace: true, token: taken.token });
+                if (rr.ok && rr.path) return (box.done = { ...rr, path: rr.path }), true;
+                box.failed = serverText(rr) || tx("couldntReplaceFile");
+                return false;
+              },
+            }
+          : undefined;
+        const question = !taken.replaceable ? tx("theresAlreadyGameBring", { name: taken.name }) : users.length ? tx("takenYoursUsed", { name: taken.name, users: users.join(", ") }) : tx("takenYours", { name: taken.name });
         const typed = await askText(
-          tx("theresAlreadyGameBring", { name: r.taken.name }),
-          { label: tx("newName"), value: r.taken.suggestion, max: 60 },
+          question,
+          { label: tx("newName"), value: taken.suggestion, max: 60 },
           {
             ok: tx("useName"),
+            save,
             check: (v) => {
               const n = v.trim();
               if (!n) return tx("typeName");
               if (!/^[A-Za-z0-9_][A-Za-z0-9_.-]*$/.test(n.replace(/\.(mdl|spr|wav)$/i, ""))) return tx("useLettersNumbers");
               const full = n.toLowerCase().endsWith(ext) ? n : `${n}${ext}`;
-              if (full.toLowerCase() === r.taken!.name.toLowerCase()) return tx("taken", { full });
+              if (full.toLowerCase() === taken.name.toLowerCase()) return tx("taken", { full });
               return null;
             },
           },
         );
+        if (box.done) return landed(box.done);
         if (typed === null) return;
-        rename = typed.trim().toLowerCase().endsWith(ext) ? typed.trim() : `${typed.trim()}${ext}`;
+        again = { rename: typed.trim().toLowerCase().endsWith(ext) ? typed.trim() : `${typed.trim()}${ext}`, token: taken.token };
         continue;
       }
       if (r.error || !r.ok || !r.path) return void toast(serverText(r) || tx("couldntBringFile"), true);
-      onPicked(r.path, r.credit);
-      onRescan?.();
-      void qc.invalidateQueries({ queryKey: ["tools", "assets", "project-files", kind] });
-      toast(r.converted ? tx("gameNowConverted", { file: r.path.replace(/^.*\//, ""), converted: r.converted }) : tx("gameNow", { file: r.path.replace(/^.*\//, "") }));
-      return;
+      return landed({ ...r, path: r.path });
     }
   };
 
@@ -85,7 +121,8 @@ export function useAssetImport(kind: ImportKind, onPicked: (path: string, credit
     try {
       const data = f ? await fileData(f) : null;
       const sound = kind === "sound" ? { sound: soundOptions() } : {};
-      await send((rename) => importAsset(f ? { kind, name: f.name, data, rename, ...sound } : { kind, pick: true, rename, ...sound }));
+      // (a file picked with the dialog is sent again by its token: the dialog doesn't open twice)
+      await send(({ rename, replace, token }) => importAsset(f ? { kind, name: f.name, data, rename, replace, ...sound } : token ? { kind, token, rename, replace } : { kind, pick: true, rename, ...sound }));
     } finally {
       setBusy(null);
     }
@@ -95,7 +132,7 @@ export function useAssetImport(kind: ImportKind, onPicked: (path: string, credit
     if (busy) return;
     setBusy("copy");
     try {
-      await send((rename) => adoptAsset({ kind, project: p.project, path: p.path, rename }));
+      await send(({ rename, replace }) => adoptAsset({ kind, project: p.project, path: p.path, rename, replace }));
     } finally {
       setBusy(null);
     }

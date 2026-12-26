@@ -33,6 +33,12 @@ pub fn specs() -> Vec<Spec> {
         Spec { name: "weapon_check_file", title: "Weapons: check a file", kind: Read,
             schema: || obj(json!({"path": {"type": "string", "description": "A game path: models/....mdl, sprites/....spr, or a sound (with or without sound/)"}, "slot": {"type": "string", "description": "The key it's for: model_v, model_p, model_w, proj_model, model_item, hud, snd_fire, snd_reload, snd_use, fx"}, "weapon": name_prop()}), &["path", "slot"]),
             description: "Checks a file a weapon names: there, its header and version, a first-person model's idle/shoot/reload/draw sequences against its base's, a sprite's header, size limits; and whether it's the game's own (stock) or custom (it travels with the weapon). Import files with the Content Browser's import tools first; sounds are converted there." },
+        Spec { name: "weapon_models", title: "Weapons: models to pick", kind: Read,
+            schema: || obj(json!({"q": {"type": "string", "description": "Only models whose path has this (e.g. v_, custom/, ak47)"}, "slot": {"type": "string", "description": "v, p or w: only models named for that slot (v_..., p_..., w_...)"}}), &[]),
+            description: "The models a weapon can name (the studio's model picker): every model in the game's folders, with slot (v, p or w by its name), kind (game, hl: Half-Life's, custom), yours (one the person added: it can be replaced by importing a file of the same name with replace: true, or removed with weapon_remove_model) and usedBy (the weapons naming it)." },
+        Spec { name: "weapon_remove_model", title: "Weapons: remove a model you added", kind: Risky,
+            schema: || obj(json!({"path": {"type": "string", "description": "The model's game path, as weapon_models gives it (one marked yours), e.g. models/custom/v_disc.mdl"}}), &["path"]),
+            description: "Removes a model the person added (weapon_models marks them yours) from the game, with its textures file; the game's own and downloaded ones can't be. Weapons naming it go back to their base's own model until another is picked. Asks the person first, naming them." },
         Spec { name: "weapon_test_fire", title: "Weapons: try it in the game", kind: Change, schema: || obj(json!({"name": name_prop()}), &["name"]),
             description: "Puts the weapon in the person's hands in the running game (Play or a local server with gm_customweapons), to try. The weapon must be saved and the map loaded after the save." },
         Spec { name: "weapon_send", title: "Weapons: send to servers", kind: Risky,
@@ -111,6 +117,28 @@ pub async fn run(ctx: &Ctx, name: &str, a: &Value) -> Option<Done> {
         "weapon_check_file" => async {
             let p = s(a, "path").ok_or_else(|| err("Say the file's path."))?;
             post(ctx, "/api/tools/weapons/asset-check", json!({"path": p, "slot": s(a, "slot").unwrap_or("model_w"), "weapon": s(a, "weapon").unwrap_or("")})).await
+        }
+        .await,
+        "weapon_models" => async {
+            let v = get(ctx, "/api/tools/weapons/models").await?;
+            let q = s(a, "q").unwrap_or("").to_ascii_lowercase();
+            let slot = s(a, "slot").unwrap_or("");
+            let list: Vec<Value> = v["models"].as_array().into_iter().flatten().filter(|m| m["path"].as_str().is_some_and(|p| p.to_ascii_lowercase().contains(&q)) && (slot.is_empty() || m["slot"].as_str() == Some(slot))).cloned().collect();
+            let n = list.len();
+            Ok(json!({"models": list.into_iter().take(400).collect::<Vec<_>>(), "count": n, "more": n > 400}))
+        }
+        .await,
+        "weapon_remove_model" => async {
+            let p = s(a, "path").ok_or_else(|| err("Say the model's path (weapon_models lists them)."))?;
+            let v = get(ctx, "/api/tools/weapons/models").await?;
+            let m = v["models"].as_array().into_iter().flatten().find(|m| m["path"].as_str().is_some_and(|x| x.eq_ignore_ascii_case(p))).cloned().ok_or_else(|| err(format!("There's no model {p} in the game (weapon_models lists them).")))?;
+            if m["yours"] != json!(true) {
+                return Err(err(format!("{p} isn't one the person added: only those can be removed.")));
+            }
+            let used: Vec<String> = m["usedBy"].as_array().into_iter().flatten().filter_map(|w| w["name"].as_str().map(String::from)).collect();
+            let uses = if used.is_empty() { String::new() } else { format!(" The weapons {} use it and go back to their base's own model.", super::prompt::listed(used.iter().map(String::as_str))) };
+            ask(ctx, format!("An AI agent wants to remove the model {} you added from your game (it's backed up).{uses} Allow it?", super::prompt::quoted(p))).await?;
+            post(ctx, "/api/tools/assets/remove", json!({"kind": "model", "path": m["path"]})).await
         }
         .await,
         "weapon_test_fire" => async {

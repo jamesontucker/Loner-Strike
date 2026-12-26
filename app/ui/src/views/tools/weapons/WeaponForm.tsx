@@ -7,7 +7,8 @@ import { useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { Info, Segmented } from "../../../ui";
 import { FilePick } from "../common/FilePick";
 import { WeaponIcon } from "./WeaponIcon";
-import { ModelPicker, playSound } from "../creatures/Pickers";
+import { playSound } from "../creatures/Pickers";
+import { WeaponModelPicker } from "./WeaponModelPicker";
 import { checkAsset, patternPoints, type Base, type Limits, type Picked, type Problem, type Weapon } from "./weaponsApi";
 import { ShowSection } from "./detail";
 import { pairNote } from "./pairs";
@@ -243,7 +244,7 @@ export function WeaponForm({ w, limits, bases, picked, problems, onChange, readO
               {num("proj_gravity", { step: 0.05 })}
             </Field>
             <Field name={tx("key.proj_model")} problems={p("proj_model")}>
-              <ModelPicker single emptyLabel={tx("stockRocket")} clearLabel={tx("useStockRocket")} value={w.proj_model} onChange={(v) => set("proj_model", v)} />
+              <WeaponModelPicker emptyLabel={tx("stockRocket")} clearLabel={tx("useStockRocket")} value={w.proj_model} onChange={(v) => set("proj_model", v)} />
               <FileCheck path={w.proj_model} slot="proj_model" weapon={w.name} />
             </Field>
           </>
@@ -364,15 +365,15 @@ export function WeaponForm({ w, limits, bases, picked, problems, onChange, readO
           <span className="cs-label-note">{tx("carryNote")}</span>
         </Field>
         <Field name={tx("key.model_v")} note={tx("note.model_v", { base: baseLabel })} problems={p("model_v")}>
-          <ModelPicker single emptyLabel={tx("theBases", { base: baseLabel })} clearLabel={tx("useBaseModel")} value={w.model_v} onChange={(v) => set("model_v", v)} />
+          <WeaponModelPicker slot="v" emptyLabel={tx("theBases", { base: baseLabel })} clearLabel={tx("useBaseModel")} value={w.model_v} onChange={(v) => set("model_v", v)} />
           <FileCheck path={w.model_v} slot="model_v" weapon={w.name} />
         </Field>
         <Field name={tx("key.model_p")} note={tx("note.model_p", { base: baseLabel })} problems={p("model_p")}>
-          <ModelPicker single emptyLabel={tx("theBases", { base: baseLabel })} clearLabel={tx("useBaseModel")} value={w.model_p} onChange={(v) => set("model_p", v)} />
+          <WeaponModelPicker slot="p" emptyLabel={tx("theBases", { base: baseLabel })} clearLabel={tx("useBaseModel")} value={w.model_p} onChange={(v) => set("model_p", v)} />
           <FileCheck path={w.model_p} slot="model_p" weapon={w.name} />
         </Field>
         <Field name={tx("key.model_w")} note={tx("note.model_w", { base: baseLabel })} problems={p("model_w")}>
-          <ModelPicker single emptyLabel={tx("theBases", { base: baseLabel })} clearLabel={tx("useBaseModel")} value={w.model_w} onChange={(v) => set("model_w", v)} />
+          <WeaponModelPicker slot="w" emptyLabel={tx("theBases", { base: baseLabel })} clearLabel={tx("useBaseModel")} value={w.model_w} onChange={(v) => set("model_w", v)} />
           <FileCheck path={w.model_w} slot="model_w" weapon={w.name} />
         </Field>
         <Field name={tx("key.snd_fire")} note={tx("note.snd_fire", { base: baseLabel })} problems={p("snd_fire")}>

@@ -837,5 +837,16 @@
     "also": "Also set, in Advanced",
     "changed": "set"
   },
-  "predictNote": "Online, a custom weapon's shots show a ping late: players' games can't predict them, so the server plays them. A Play host sees no wait."
+  "predictNote": "Online, a custom weapon's shots show a ping late: players' games can't predict them, so the server plays them. A Play host sees no wait.",
+  "modelPick": {
+    "search": "Search models: v_, ak47, custom/…",
+    "usedBy": "Used by {{users}}",
+    "removing": "Removing…",
+    "removeTitle": "Remove {{file}} from your game",
+    "removeAsk": "Remove {{file}} from your game? It's backed up, and you can import it again any time.",
+    "removeAskUsed": "Remove {{file}} from your game? {{users}} use it and go back to their base's own model until you pick another. It's backed up.",
+    "removeFailed": "Couldn't remove the model.",
+    "removed": "Removed {{file}} from your game.",
+    "more": "Showing {{shown}} of {{total}}. Search to find the rest."
+  }
 }
