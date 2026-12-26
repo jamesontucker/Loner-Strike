@@ -2206,6 +2206,14 @@ mark_traps()
 	log_amx("Bot navigation: %d of %d areas have no way back to the spawns (pockets routes keep out of)", traps, g_Areas)
 }
 
+bool:g_pocket_at(const Float:pos[3])
+{
+	if (!g_Loaded || !get_pcvar_num(g_pNoWay))
+		return false
+	new a = area_at(pos)
+	return a >= 0 && g_Trap[a]
+}
+
 // The place outside g's pocket that leads into it nearest to pos: the pocket's areas from g (links either way, pocket
 // areas only), then each area outside with a link into one of them. -1 none
 pocket_edge(g, const Float:pos[3])
@@ -3410,6 +3418,29 @@ public fw_cmdstart(id, uc, seed)
 {
 	if (id < 1 || id > 32)
 		return FMRES_IGNORED
+	// (stood on someone of the other side's head: off it, to his side - nobody can be knifed from on top of him, and a
+	// bot there stayed there: hns_snowtown's seekers stood on a hider crouched in a corner a minute at a time, the
+	// hider safe under their feet till the round ended)
+	new ge = pev(id, pev_groundentity)
+	if (ge >= 1 && ge <= 32 && ge != id && is_user_alive(id) && is_user_alive(ge) && is_user_bot(id) && get_user_team(ge) != get_user_team(id))
+	{
+		new Float:me[3], Float:them[3], Float:va[3]
+		pev(id, pev_origin, me)
+		pev(ge, pev_origin, them)
+		pev(id, pev_v_angle, va)
+		new Float:ax = me[0] - them[0], Float:ay = me[1] - them[1], Float:al = floatsqroot(ax * ax + ay * ay)
+		if (al < 4.0)
+		{
+			// (right on top: off backwards)
+			ax = -floatcos(va[1], degrees); ay = -floatsin(va[1], degrees); al = 1.0
+		}
+		ax /= al; ay /= al
+		new Float:fx = floatcos(va[1], degrees), Float:fy = floatsin(va[1], degrees)
+		set_uc(uc, UC_ForwardMove, (ax * fx + ay * fy) * 250.0)
+		set_uc(uc, UC_SideMove, (ax * fy - ay * fx) * 250.0)
+		set_uc(uc, UC_Buttons, get_uc(uc, UC_Buttons) & ~(IN_JUMP | IN_DUCK))
+		return FMRES_IGNORED
+	}
 	if (get_gametime() < g_RescueUntil[id] && pev(id, pev_movetype) == MOVETYPE_FLY && is_user_alive(id))
 	{
 		// (hung on a ladder: off it - down facing out, or up facing it)
@@ -4170,6 +4201,10 @@ enemy_in_sight(id, Float:radius)
 		pev(i, pev_origin, other)
 		new Float:dd = get_distance_f(org, other)
 		if (dd > radius || dd >= bestD)
+			continue
+		// (a bot kept out of pockets (BN_NOPOCKET) isn't handed to its brain for someone down in one: its brain ran him
+		// down off the edge, and on hns_nova's east ledge three seekers a round followed hiders in and stood there after)
+		if ((g_Flags[id] & BN_NOPOCKET) && g_pocket_at(other) && !g_pocket_at(org))
 			continue
 		other[2] += 17.0
 		if (smoke_between(eye, other))
