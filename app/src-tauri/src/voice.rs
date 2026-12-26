@@ -1007,6 +1007,12 @@ pub fn watch() {
             here.iter().filter(|e| r.restart.contains(&e.id) && !r.pending.contains_key(&e.id)).cloned().collect()
         });
         for e in due {
+            // (at a quiet moment in its game: not mid-fight, or once it has waited QUIET_WAIT_MAX)
+            let died = with_runs(|r| r.deaths.get(&e.id).and_then(|d| d.last().copied()));
+            let game = servers::game_for(&e.id, || None);
+            if died.is_some_and(|at| !crate::hostwatch::may_restart(at, game.is_some(), || game.iter().all(|g| crate::hostwatch::quiet(&[(e.id.clone(), g.clone())])))) {
+                continue;
+            }
             with_runs(|r| r.restart.remove(&e.id));
             crate::hostwatch::mark("ls-voice ended by itself: started again");
             if let Err(err) = start(&e) {
@@ -1113,8 +1119,9 @@ fn spawn(e: &Entry, exe: &PathBuf) -> Result<Child, String> {
         return Err(crate::i18n::Msg::new("voice.portComputerUseAnother", "Port {{port}} on this computer is in use by another program, so voice couldn't start.").arg("port", &port).en());
     }
     let log = std::fs::File::create(e.dir.join(OUT_LOG)).map_err(|err| err.to_string())?;
-    sys::command(exe)
-        .args(args(e))
+    let mut cmd = sys::command(exe);
+    sys::helper_priority(&mut cmd);
+    cmd.args(args(e))
         .current_dir(&e.dir)
         .stdin(Stdio::null())
         .stdout(log.try_clone().map_err(|err| err.to_string())?)

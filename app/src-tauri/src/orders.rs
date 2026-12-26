@@ -134,6 +134,10 @@ struct Runner {
     no_card: bool,
     /// when ls-intent, once ready, ended by itself (the last 10 minutes): it's started again, up to RESTARTS_MAX
     deaths: Vec<Instant>,
+    /// it ended by itself then: started again at a quiet moment in the game (hostwatch::may_restart)
+    restart_from: Option<Instant>,
+    /// this tick, that restart waits (a game hosted here is mid-fight)
+    hold: bool,
 }
 
 /// How often a ready ls-intent that ends by itself (a card driver that lost the device) is started again
@@ -160,7 +164,8 @@ fn reap_ended(r: &mut Runner, now: Instant) {
         if on_card && r.deaths.len() >= 2 {
             r.no_card = true;
         }
-        crate::hostwatch::mark("ls-intent ended by itself: started again");
+        r.restart_from = Some(now);
+        crate::hostwatch::mark("ls-intent ended by itself: started again at a quiet moment in the game");
     } else {
         r.failed = true;
     }
@@ -458,6 +463,7 @@ fn start(model: &std::path::Path, no_card: bool) -> Option<Running> {
     };
     let port = std::net::TcpListener::bind(("127.0.0.1", 0)).ok()?.local_addr().ok()?.port();
     let mut cmd = crate::sys::command(&exe);
+    crate::sys::helper_priority(&mut cmd);
     cmd.arg("--model").arg(model).args(["--port", &port.to_string(), "--threads", "2", "--gate", in_use().map_or(SMALL.gate, |s| s.gate)]);
     if on_card {
         cmd.args(["--gpu", "99"]);
@@ -611,10 +617,11 @@ fn keep_running(file: Option<PathBuf>, no_games: bool, start: impl FnOnce(&std::
                 }
             }
         }
-        let want = r.run.is_none() && !r.failed;
+        let want = r.run.is_none() && !r.failed && !r.hold;
         if want {
             // (its reader sets it from the new one's "ready" line)
             r.runs_on = None;
+            r.restart_from = None;
         }
         want.then_some(r.no_card)
     });
@@ -647,6 +654,10 @@ fn tick(st: &Shared) {
     let hosted = crate::smartchat::hosted(st);
     let games = games(st);
     let file = model().filter(|_| !games.is_empty());
+    // (one that ended by itself mid-match: started again at a quiet moment, asked outside the lock)
+    let died = with_run(|r| r.restart_from.filter(|_| r.run.is_none()));
+    let hold = died.is_some_and(|at| !crate::hostwatch::may_restart(at, !hosted.is_empty(), || crate::hostwatch::quiet(&hosted)));
+    with_run(|r| r.hold = hold);
     let addr = keep_running(file, games.is_empty(), start);
     // the games: asked every 10 s (a map change may reset it), told when it differs
     with_run(|r| r.told.retain(|k, _| hosted.iter().any(|(id, _)| id == k)));

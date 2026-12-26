@@ -167,6 +167,9 @@ struct Runner {
     paused: HashMap<String, f32>,
     /// when ls-tts, once ready, ended by itself (the last 10 minutes): it's started again, up to RESTARTS_MAX
     deaths: Vec<Instant>,
+    /// it ended by itself then (a game hosted): started again at a quiet moment in the game
+    /// (hostwatch::may_restart), without its warm-up lines
+    restart_from: Option<Instant>,
 }
 
 /// How often a ready ls-tts that ends by itself (a card driver that lost the device, an out-of-memory kill)
@@ -194,7 +197,8 @@ fn reap_ended(r: &mut Runner, stop: &mut Vec<Child>, now: Instant) {
         if on_card && r.deaths.len() >= 2 {
             r.card_down = true;
         }
-        crate::hostwatch::mark("ls-tts ended by itself: started again");
+        r.restart_from = Some(now);
+        crate::hostwatch::mark("ls-tts ended by itself: started again at a quiet moment in the game");
     } else {
         r.failed = Some(last_log_line().unwrap_or_else(|| "it stopped".into()));
     }
@@ -267,7 +271,7 @@ pub(crate) fn card_here() -> bool {
 
 /// Starts ls-tts (`card_down`: the card build didn't work out this session). Called without RUN held:
 /// it spawns, and its reader thread locks RUN.
-fn start(key: &str, card_down: bool) -> Result<Running, String> {
+fn start(key: &str, card_down: bool, warm: bool) -> Result<Running, String> {
     let want_card = device() == "auto" && !card_down && card_here();
     // (the Vulkan build next to the processor one on Windows and Linux, where Vulkan's loader comes with
     // the card's driver; on a Mac the one build has Metal)
@@ -279,6 +283,7 @@ fn start(key: &str, card_down: bool) -> Result<Running, String> {
     };
     let port = std::net::TcpListener::bind(("127.0.0.1", 0)).and_then(|l| l.local_addr()).map_err(|e| e.to_string())?.port();
     let mut cmd = crate::sys::command(&exe);
+    crate::sys::helper_priority(&mut cmd);
     cmd.arg("--talker").arg(file_path(&TALKER)).arg("--codec").arg(file_path(&CODEC)).arg("--voices").arg(pack::folder());
     cmd.args(["--port", &port.to_string(), "--device", if on_card { "auto" } else { "cpu" }]);
     // (two takes at once on a card cost about one, and the more ordinary is kept; one on the processor.
@@ -287,6 +292,11 @@ fn start(key: &str, card_down: bool) -> Result<Running, String> {
     // from before 2.0 gets the ceiling, and its lines end sooner as it closes the connection when it stops waiting)
     cmd.args(["--takes", if on_card { "2" } else { "1" }, "--wait", &TTS_CEILING_MS.to_string()]);
     cmd.arg("--parent-stdin");
+    // (started again mid-match: no warm-up lines on the card while the game plays; its first lines
+    // build what they warmed, and a line that comes too late is a pack line or typed)
+    if !warm {
+        cmd.args(["--warm", "0"]);
+    }
     let log = pack::dir().join("ls-tts.log");
     let err = std::fs::File::create(&log).map(Stdio::from).unwrap_or_else(|_| Stdio::null());
     // (stdin stays open while the app runs: ls-tts ends when it closes, so a crashed app leaves no
@@ -424,6 +434,8 @@ fn tick(st: &Shared) {
     let want = on && live_wanted() && (!hosted.is_empty() || untested() || with_run(|r| r.measuring));
     let key = format!("{}|{}", device(), pack::folder().display());
     let (cpu_ok, auto) = (cpu_usable(), device() == "auto");
+    // (one that ended by itself mid-match: started again at a quiet moment, asked outside the lock)
+    let restart_ok = with_run(|r| r.restart_from).map(|at| crate::hostwatch::may_restart(at, !hosted.is_empty(), || crate::hostwatch::quiet(&hosted)));
     // (decided under the lock; stopping, probing and starting happen after it's released)
     let mut stop: Vec<Child> = Vec::new();
     let mut probe: Option<u16> = None;
@@ -463,7 +475,7 @@ fn tick(st: &Shared) {
                 }
             }
         }
-        if r.run.is_none() && r.failed.is_none() && !r.card_paused {
+        if r.run.is_none() && r.failed.is_none() && !r.card_paused && restart_ok != Some(false) {
             r.runs_on = None;
             start_now = Some(r.card_down);
         }
@@ -487,7 +499,8 @@ fn tick(st: &Shared) {
         }
     }
     if let Some(card_down) = start_now {
-        let started = start(&key, card_down);
+        let again = with_run(|r| r.restart_from.take()).is_some() && !hosted.is_empty();
+        let started = start(&key, card_down, !again);
         // (wanted still, and nothing else started one meanwhile: only this thread starts them)
         let extra = with_run(|r| match started {
             Ok(x) if r.run.is_none() => {
@@ -1134,7 +1147,7 @@ mod tests {
         let held = RUN.lock().unwrap_or_else(|e| e.into_inner());
         let (tx, rx) = std::sync::mpsc::channel();
         std::thread::spawn(move || {
-            let r = start("test", false);
+            let r = start("test", false, true);
             if let Ok(x) = r {
                 crate::sys::stop_child(x.child, Duration::from_secs(1));
             }

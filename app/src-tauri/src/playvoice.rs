@@ -360,7 +360,9 @@ struct Proc {
 
 impl Proc {
     fn spawn(exe: &Path, args: &[String], sig: String) -> Result<Proc, String> {
-        let mut child = crate::sys::command(exe)
+        let mut cmd = crate::sys::command(exe);
+        crate::sys::helper_priority(&mut cmd);
+        let mut child = cmd
             .args(args)
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
@@ -421,6 +423,9 @@ struct Runner {
     /// it kept ending after it was ready (RESTARTS_MAX in RESTART_WINDOW): what it was started with and
     /// why, left off until the host turns Play voice off and on (or the settings change it)
     gave_up: Option<(String, String)>,
+    /// a ready one ended by itself then: started again at a quiet moment in the game
+    /// (hostwatch::may_restart)
+    restart_from: Option<Instant>,
 }
 
 /// The running one ended by itself (`why`). One that was ready counts toward RESTARTS_MAX in
@@ -437,7 +442,8 @@ fn ended(r: &mut Runner, sig: String, why: String, was_ready: bool, now: Instant
     r.deaths.retain(|(s, t)| *s == sig && now.duration_since(*t) < RESTART_WINDOW);
     if r.deaths.len() < RESTARTS_MAX {
         r.deaths.push((sig.clone(), now));
-        crate::hostwatch::mark("ls-voice ended by itself after it was ready: started again");
+        r.restart_from = Some(now);
+        crate::hostwatch::mark("ls-voice ended by itself after it was ready: started again at a quiet moment in the game");
         r.failed = Some((sig, why, now, 1));
     } else {
         let msg = crate::i18n::Msg::new("playvoice.keptStopping", "Voice stopped by itself 3 times in 10 minutes, so it was left off ({{reason}}). Its log below may say why. Turn Play voice off and on again to restart it.").arg("reason", &why).en();
@@ -462,6 +468,7 @@ fn fresh_start(r: &mut Runner) {
     r.deaths.clear();
     r.gave_up = None;
     r.failed = None;
+    r.restart_from = None;
 }
 
 static RUN: Mutex<Option<Runner>> = Mutex::new(None);
@@ -541,6 +548,9 @@ pub fn tick(st: &Shared) {
     let on = mode != "off" && supported() && crate::voice::installed();
     let want = if on { game.as_ref().and_then(|g| plan(g, &p)) } else { None };
     let mut stop: Vec<Proc> = Vec::new();
+    // (one that ended by itself mid-match: started again at a quiet moment, asked outside the lock)
+    let died = with_run(|r| r.restart_from.filter(|_| r.main.is_none()));
+    let hold = died.is_some_and(|at| !crate::hostwatch::may_restart(at, game.is_some(), || game.iter().all(|g| crate::hostwatch::quiet(&[("local".to_string(), g.clone())]))));
     with_run(|r| {
         // ended by itself
         if let Some(pr) = r.main.as_mut() {
@@ -593,7 +603,8 @@ pub fn tick(st: &Shared) {
         }
         if let (Some((exe, args, sig)), true) = (&want, r.main.is_none()) {
             let tries = r.failed.as_ref().filter(|f| f.0 == *sig).map_or(0, |f| f.3);
-            if may_start(r, sig, Instant::now()) {
+            if may_start(r, sig, Instant::now()) && !hold {
+                r.restart_from = None;
                 // (the meter gives the microphone up first)
                 if let Some((m, _)) = r.meter.take() {
                     stop.push(m);

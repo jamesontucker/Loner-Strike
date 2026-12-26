@@ -67,18 +67,20 @@ struct Args {
     wait: Duration,
     /// ends when stdin closes (the app keeps it open: a crashed app leaves no model behind)
     parent_stdin: bool,
+    /// the warm-up lines before it listens (--warm 0: none)
+    warm: bool,
 }
 
 fn usage(why: &str) -> ! {
     if !why.is_empty() {
         eprintln!("ls-tts: {why}");
     }
-    eprintln!("ls-tts --talker <gguf> --codec <gguf> --voices <pack folder> [--port <n>] [--device auto|cpu|<name>] [--takes <n>] [--wait <ms>]");
+    eprintln!("ls-tts --talker <gguf> --codec <gguf> --voices <pack folder> [--port <n>] [--device auto|cpu|<name>] [--takes <n>] [--wait <ms>] [--warm 0|1]");
     std::process::exit(2);
 }
 
 fn args() -> Args {
-    let mut a = Args { talker: PathBuf::new(), codec: PathBuf::new(), voices: PathBuf::new(), port: 0, device: "auto".into(), takes: 1, wait: Duration::from_millis(4000), parent_stdin: false };
+    let mut a = Args { talker: PathBuf::new(), codec: PathBuf::new(), voices: PathBuf::new(), port: 0, device: "auto".into(), takes: 1, wait: Duration::from_millis(4000), parent_stdin: false, warm: true };
     let mut v: Vec<String> = std::env::args().skip(1).collect();
     if let Some(i) = v.iter().position(|x| x == "--parent-stdin") {
         v.remove(i);
@@ -94,6 +96,7 @@ fn args() -> Args {
             "--device" => a.device = x.clone(),
             "--takes" => a.takes = x.parse::<usize>().unwrap_or(1).clamp(1, 4),
             "--wait" => a.wait = Duration::from_millis(x.parse::<u64>().unwrap_or(4000).clamp(500, 30000)),
+            "--warm" => a.warm = x != "0",
             _ => usage(&format!("unknown option {k}")),
         }
     }
@@ -337,7 +340,8 @@ fn main() {
     // (the first lines load every weight onto the device and build the graphics card's programs for
     // short, middling and long lines: a card's first real line took 4.9 s without it, then 0.5 s; the
     // processor has no programs to build: one short line pages its weights in)
-    if let Some(first) = sp.voices.keys().min().cloned() {
+    // (--warm 0: started again mid-match, the app skips them so the card isn't busy while the game plays)
+    if let Some(first) = sp.voices.keys().min().cloned().filter(|_| a.warm) {
         let warm: &[&str] = if on_card { &["okay.", "they are all rushing b, help me out", "i need to eat something, brb after this round, that guy has been camping all game"] } else { &["okay."] };
         for l in warm {
             let _ = sp.answer(&format!("SAY\t{first}\ten\t{l}"), Instant::now(), Duration::from_secs(60), &|| false);

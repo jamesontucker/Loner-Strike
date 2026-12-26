@@ -142,9 +142,59 @@ pub fn answering(g: &Game) -> bool {
     g.state()["online"] == true
 }
 
+// ---- a quiet moment for a helper's restart ----------------------------------------------
+
+/// A helper that ended by itself mid-match waits for a quiet moment in the game this long at most,
+/// then starts again anyway (a deathmatch with the player always alive has none)
+pub const QUIET_WAIT_MAX: Duration = Duration::from_secs(90);
+
+/// The last answer to "is it quiet": (when asked, which games, the answer), kept a second (four
+/// helpers' loops ask)
+static QUIET: Mutex<Option<(Instant, Vec<String>, bool)>> = Mutex::new(None);
+
+/// What the plugin said to gm_quiet: Some(quiet) from "GM quiet 0/1", None from a plugin without it
+pub fn quiet_reply(reply: &str) -> Option<bool> {
+    reply.lines().find_map(|l| l.trim().strip_prefix("GM quiet ")).map(|v| v.trim() == "1")
+}
+
+/// Whether every game hosted here is at a quiet moment (gamemodes.sma gm_quiet: freeze time, a round
+/// over, every person in it dead or watching): a helper's model loading or warming up then doesn't
+/// fight the game for the computer mid-fight. A game that doesn't answer, or a plugin without
+/// gm_quiet, counts as quiet (nothing to wait for).
+pub fn quiet(games: &[(String, std::sync::Arc<Game>)]) -> bool {
+    let ids: Vec<String> = games.iter().map(|(id, _)| id.clone()).collect();
+    if let Some((at, was, q)) = QUIET.lock().unwrap_or_else(|e| e.into_inner()).as_ref() {
+        if at.elapsed() < Duration::from_secs(1) && *was == ids {
+            return *q;
+        }
+    }
+    let q = games.iter().all(|(_, g)| g.rcon.send("gm_quiet").ok().and_then(|r| quiet_reply(&r)).unwrap_or(true));
+    *QUIET.lock().unwrap_or_else(|e| e.into_inner()) = Some((Instant::now(), ids, q));
+    q
+}
+
+/// A helper that ended by itself at `died` may start again now: nothing hosted, a quiet moment, or it
+/// has waited QUIET_WAIT_MAX. `quiet` is asked only when it matters.
+pub fn may_restart(died: Instant, hosted: bool, quiet: impl FnOnce() -> bool) -> bool {
+    !hosted || died.elapsed() >= QUIET_WAIT_MAX || quiet()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_restart_waits_for_a_quiet_moment_up_to_a_cap() {
+        assert_eq!(quiet_reply("GM quiet 1\n"), Some(true));
+        assert_eq!(quiet_reply("L 12/26/2026 - 12:00:00: something\nGM quiet 0"), Some(false));
+        assert_eq!(quiet_reply("Unknown command: gm_quiet"), None);
+        let now = Instant::now();
+        assert!(!may_restart(now, true, || false), "mid-fight: wait");
+        assert!(may_restart(now, true, || true), "freeze time: now");
+        assert!(may_restart(now, false, || panic!("nothing hosted: not asked")));
+        let Some(long_ago) = Instant::now().checked_sub(QUIET_WAIT_MAX) else { return };
+        assert!(may_restart(long_ago, true, || false), "waited long enough: now");
+    }
 
     #[test]
     fn a_blip_isnt_an_end_but_a_closed_game_is() {

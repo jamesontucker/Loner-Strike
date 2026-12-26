@@ -1016,6 +1016,35 @@ pub fn command(program: impl AsRef<std::ffi::OsStr>) -> Command {
     c
 }
 
+/// The AI helpers (llama-server, ls-tts, ls-intent, ls-voice) run a step below the game: when the
+/// processor is short, the game's frames come first and a reply or a voice line waits a little.
+/// Windows: BELOW_NORMAL_PRIORITY_CLASS; Linux and macOS: nice 5 (one step down, not idle).
+/// Measured on the PC (Ryzen 3950X, AI Conversation Light on the processor, 2026-12-26): with the
+/// helper's threads on every core, a game-like 100 fps thread's slowest 1% of frames went from 16.4
+/// to 11.1 ms and replies stayed at 0.6-0.7 s; with spare cores, replies took the same; with 27 of 32
+/// threads busy elsewhere, about 0.2 s longer (1.0 -> 1.2 s). Every core held by programs at normal
+/// priority leaves a helper little time: its reply or line then comes too late, and the bots type
+/// or say a pack line, as with any late one.
+pub fn helper_priority(cmd: &mut Command) {
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        // CREATE_NO_WINDOW | BELOW_NORMAL_PRIORITY_CLASS
+        cmd.creation_flags(0x0800_0000 | 0x0000_4000);
+    }
+    #[cfg(unix)]
+    {
+        use std::os::unix::process::CommandExt;
+        // SAFETY: setpriority only changes the new process's own scheduling, between fork and exec
+        unsafe {
+            cmd.pre_exec(|| {
+                libc::setpriority(libc::PRIO_PROCESS, 0, 5);
+                Ok(())
+            });
+        }
+    }
+}
+
 /// Runs a command and returns (success, stdout, stderr), killing it after `timeout`.
 pub fn run_output(mut cmd: Command, timeout: Duration) -> Option<(bool, String, String)> {
     cmd.stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped());
