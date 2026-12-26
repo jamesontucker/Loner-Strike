@@ -118,8 +118,8 @@ new const g_HkSplitAt[HC_LEVELS] = { 2, 2, 2, 2, 2, 1, 1, 1, 1, 0, 0, 0, 0 };
 new const Float:g_fHkMemoryAt[HC_LEVELS] = { 1500.0, 1200.0, 900.0, 600.0, 400.0, 300.0, 200.0, 100.0, 0.0, 0.0, 0.0, 0.0, 0.0 };
 new const Float:g_fHkPursueAt[HC_LEVELS] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 240.0, 230.0, 220.0, 210.0 };
 new hns_bot_autobalance;
-new hns_bot_jumps, hns_bot_reach_rule;
-new g_HcLevel = -1, g_HcLevelMap[32];
+new hns_bot_jumps, hns_bot_reach_rule, hns_bot_level_lock;
+new g_HcLevel = -1, g_HcLevelMap[32], g_HcStreak;
 new bool:g_bChase;
 new Float:g_fHcFloodAt, bool:g_bHcFlood;
 new Float:g_fHcCheckAt[33], Float:g_fHcHopAt[33], g_HcRuns[33];
@@ -216,6 +216,7 @@ new g_HsSpotFail[HS_MAX_CAND];
 new bool:g_bHsFlatDone;
 new g_HsFoundH[33], g_HsFoundN[33], Float:g_fHsFoundAt[33], Float:g_fHsSkipHUntil[33];
 new bool:g_bHsForcedUp[33];
+new g_HsFailN[33], Float:g_fHsFailAt[33];
 // (a spot looked at a while ago isn't empty for good: hiders sneak into the corners already searched. Looked at more than
 // this long ago it's to be looked at again - the strong end goes back sooner; 0 never. Classic's survivors on
 // hns_snowtown were at spots looked at earlier in the round, its sweep near complete)
@@ -735,6 +736,7 @@ public plugin_init()
 	// (a test switch: 1 a spot counts as looked at only when a seeker got there; 0, the default, as before round 6 - A/B on
 	// hns_nova and hns_snowtown, 2x1500 s each: 29% / 19% seekers with it, 33% / 28% without, and less stuck time without)
 	hns_bot_reach_rule = register_cvar("hns_bot_reach_rule", "0", 0, 0.0);
+	hns_bot_level_lock = register_cvar("hns_bot_level_lock", "-1", 0, 0.0);
 	register_event("SendAudio", "eventCtWinBalance", g_sA, "2=%!MRAD_ctwin");
 	// CZ bot patch: bot seekers search the hiding spots and follow footsteps (gm_botnav)
 	hns_bot_seek = register_cvar("hns_bot_seek", "1", 0, 0.0);
@@ -6337,6 +6339,23 @@ bool:hnsseek_think(plr, Float:fNow, bool:bSeek)
 		return true;
 	}
 
+	// (routes failing one after another from where it stands: a pause before the next, not a new goal every think - the
+	// stuck seekers on hns_nova's east ledge were sent 25-35 goals in 10 s, each route failing at once)
+	if( status == BN_FAILED )
+	{
+		if( fNow - g_fHsFailAt[plr] < 5.0 )
+		{
+			if( ++g_HsFailN[plr] >= 3 && fNow - g_fHsFailAt[plr] < 2.0 )
+			{
+				return true;
+			}
+		}
+		else
+		{
+			g_HsFailN[plr] = 1;
+		}
+		g_fHsFailAt[plr] = fNow;
+	}
 	if( status == BN_ARRIVED || status == BN_FAILED || status == BN_IDLE || hnsbot_stuck(plr, fNow) )
 	{
 		if( g_HsTarget[plr] >= 0 && hnsseek_spot_done(plr, g_HsTarget[plr], status == BN_ARRIVED, fNow) )
@@ -6390,6 +6409,49 @@ hnsseek_next(plr)
 	{
 		g_bHsForcedUp[plr] = false;
 		g_bHsNoClimb[plr] = true;
+	}
+
+	// (the strongest three: someone heads straight for each spot hiders have won from here before, whatever the distance -
+	// remembered spots only scored better, and hns_snowtown's, 5000-5500 units up the ladders, were still being walked to
+	// when the round ran out, claimed every time and reached never)
+	new lvlM = g_bChase ? -1 : hnschase_level();
+	if( lvlM >= 0 && lvlM <= 2 )
+	{
+		new bool:bSp, Float:fP2[3], ar2, pick = -1, favBest = 0, Float:dBest2 = 999999.0;
+		new cnt2 = min(hnsbot_candidate_count(bSp), HS_MAX_CAND);
+		for( new i = 0; i < cnt2; i++ )
+		{
+			if( g_bHsChecked[i] || g_HsFavor[i] < 1 || g_HsFavor[i] < favBest )
+			{
+				continue;
+			}
+			new cl2 = g_HsClaim[i];
+			if( cl2 && cl2 != plr && g_bAlive[cl2] && g_bHsOn[cl2] && g_HsTarget[cl2] == i )
+			{
+				continue;
+			}
+			if( g_bHsNoClimb[plr] && g_iHsUpRound[plr] != g_PlRoundNo && g_bHsFlatDone && botnav_flood_dist(7, hnsbot_spot_area(i)) < 0.0 )
+			{
+				continue;
+			}
+			hnsbot_candidate(i, bSp, fP2, ar2);
+			new Float:d2 = get_distance_f(fMe, fP2);
+			if( g_HsFavor[i] > favBest || d2 < dBest2 )
+			{
+				favBest = g_HsFavor[i];
+				dBest2 = d2;
+				pick = i;
+			}
+		}
+		if( pick >= 0 )
+		{
+			hnsbot_candidate(pick, bSp, fP2, ar2);
+			g_HsTarget[plr] = pick;
+			g_HsClaim[pick] = plr;
+			botnav_path_to(plr, fP2, hnsseek_route(plr));
+			hnsbot_moving(plr);
+			return;
+		}
 	}
 
 	// (its own part of the map first, while there's anything left in it)
@@ -7537,6 +7599,12 @@ hnschase_level()
 	{
 		return -1;
 	}
+	// (a test switch: the level held where it's set, 0-12; -1 learned as usual)
+	new lock = get_pcvar_num(hns_bot_level_lock);
+	if( lock >= 0 )
+	{
+		return min(lock, HC_LEVELS - 1);
+	}
 	new map[32];
 	get_mapname(map, charsmax(map));
 	// (Classic learns its own level, under the map's name with :classic)
@@ -7575,7 +7643,11 @@ hnschase_balance_step(bool:bSeekersWon)
 	{
 		return;
 	}
-	g_HcLevel = clamp(g_HcLevel + (bSeekersWon ? 1 : -1), 0, HC_LEVELS - 1);
+	// (two steps a round once one side has won three in a row: one step a round from a seed far off took hns_etheral 8
+	// rounds to climb from 0 to where it holds, seekers winning 8 in 10 meanwhile)
+	g_HcStreak = (bSeekersWon == (g_HcStreak > 0) && g_HcStreak != 0) ? g_HcStreak + (bSeekersWon ? 1 : -1) : (bSeekersWon ? 1 : -1);
+	new step = (abs(g_HcStreak) >= 3) ? 2 : 1;
+	g_HcLevel = clamp(g_HcLevel + (bSeekersWon ? step : -step), 0, HC_LEVELS - 1);
 	hnschase_balance_save(g_HcLevelMap, g_HcLevel);
 	if( get_pcvar_num(hns_bot_debug) )
 	{

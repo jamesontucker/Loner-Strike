@@ -263,6 +263,8 @@ new g_LadFailUp[MAX_LADLINKS], g_LadFailDown[MAX_LADLINKS]
 new bool:g_LadVerbose                             // (botnav_ladders: say what each ladder found)
 new Float:g_WpAt[33]                                         // when the bot set off for its waypoint
 new g_pDebug
+#define TRAP_COST 4000.0
+new bool:g_Trap[MAX_AREAS], g_RouteGoal = -1
 #define MAX_RIDGES 4096
 new g_RidgeA[MAX_RIDGES], g_RidgeB[MAX_RIDGES], g_Ridges, bool:g_RidgeArea[MAX_AREAS]
 new g_RFirst[MAX_AREAS + 1], g_RList[MAX_RIDGES * 2]    // (each area's partners over a low wall)
@@ -276,6 +278,7 @@ new bool:g_WasFly[33]
 new Float:g_FallFrom[33][3], bool:g_FallAir[33], bool:g_FallLad[33], g_FallSt[33], bool:g_FallRel[33], g_FallWpLad[33]
 new g_CmdBtn[33], Float:g_CmdFwd[33], Float:g_CmdSide[33], Float:g_CmdAng[33][3], bool:g_FlyNow[33]
 new g_HandFoe[33], Float:g_HandFirst[33], g_HandTimes[33], g_HandHp[33], g_IgnoreFoe[33], Float:g_IgnoreUntil[33]
+new Float:g_LadSince[33], g_LadSinceLad[33], Float:g_LadSincePos[33][3]
 new g_FailRun[33], Float:g_ArrFoeAt[33], Float:g_PendSince[33], Float:g_PendLogAt[33], g_Sends[33], Float:g_SendsAt[33]
 new g_WpLad[33] = { -1, ... }                     // the waypoint is a ladder: which link (-1 none)
 // Jump links (maps/<map>.jmp, found offline by simulating the jumps over the map's hulls - jumps/jumpfind.py): a running
@@ -291,7 +294,7 @@ new g_JFirst[MAX_AREAS + 1], g_JList[MAX_JUMPS]
 new g_JmpFails[33][MAX_JUMPS]
 new g_JumpMode[33], g_JumpMax[33], g_JumpSkill[33]          // (mode 0 none, 1 every link, 2 only ones its team saw)
 new g_WpJmp[33] = { -1, ... }, Float:g_JmpAirAt[33], Float:g_JmpDuckAt[33], Float:g_JmpStartAt[33], g_JmpUsed[33]
-new g_UseJmp, g_JmpMaxKind, g_JmpSeenBit, g_RouteId, bool:g_JmpAnyMiss
+new g_UseJmp, g_JmpMaxKind, g_JmpSeenBit, g_RouteId, bool:g_JmpAnyMiss, bool:g_IgnoreLadFail
 new g_FloodJmp, g_FloodJmpBit                               // (floods: 0 no jumps, 1 all, 2 only those seen by g_FloodJmpBit)
 // The jump finder (botnav_jump_find 1): a map with a mesh and no .jmp gets its jump links found here, in the game, the
 // way jumps/jumpfind.py finds the pack's - each candidate's flight run over the engine's own hulls, a little each tick -
@@ -370,6 +373,7 @@ public plugin_cfg()
 		link_ridges()
 	}
 	link_ladders()
+	mark_traps()
 	set_task(TICK, "task_tick", TASK_TICK, _, _, "b")
 }
 
@@ -435,6 +439,7 @@ public ev_newround()
 			link_ridges()
 		}
 		link_ladders()
+		mark_traps()
 	}
 	// (jump links asked for after the map started - a mode's config runs after plugin_cfg)
 	else if (get_pcvar_num(g_pJumpFind) && g_Jumps == 0 && g_JfState == 0)
@@ -445,6 +450,7 @@ public ev_newround()
 		link_ladders()
 		link_ridges()
 		link_ladders()
+		mark_traps()
 	}
 }
 
@@ -1158,6 +1164,9 @@ Float:edge_cost(a, b)
 		c += 30.0
 	if (is_ridge(a, b))
 		c += 40.0            // (a hop over a low wall)
+	// (into a pocket with no way back out - a ledge dropped onto, a pit: only if the route ends there; through one, never)
+	if (g_Trap[b] && !g_Trap[a] && b != g_RouteGoal)
+		c += TRAP_COST
 	// a drop that hurts (fall damage starts at ~210 units and kills at ~650): dearer the higher,
 	// one that would most likely kill as dear as deadly ground
 	new Float:drop = g_ACz[a] - g_ACz[b]
@@ -1302,7 +1311,7 @@ astar(s, g, &bool:reached)
 				continue                         // (up it: not this route)
 			// (not a way bots have failed to get up - or down - it: back on it they hung there all round, five tries a
 			// minute, hns_snowtown's ladder at 1022 560)
-			if ((b == g_LadB[l] && g_LadFailUp[l] >= BROKEN_FAILS) || (b == g_LadA[l] && g_LadFailDown[l] >= BROKEN_FAILS))
+			if (!g_IgnoreLadFail && ((b == g_LadB[l] && g_LadFailUp[l] >= BROKEN_FAILS) || (b == g_LadA[l] && g_LadFailDown[l] >= BROKEN_FAILS)))
 				continue
 			new Float:cost = g_Cost[a] + g_LadCost[l]
 			if (g_LadFail[l] >= BROKEN_FAILS)
@@ -2178,6 +2187,102 @@ jump_find_trim()
 	log_amx("Bot navigation: %d jump links the bots kept missing left out of %s", drop, path)
 }
 
+// Areas with no way back to where the bots spawn, on the mesh's own links, ladders (both ways) and jump links: a pocket
+// dropped into. Routes through them cost TRAP_COST (they end in one only when it's the goal): seekers who dropped onto
+// hns_nova's east ledge by the way stood there the rest of the round, every route out failing
+mark_traps()
+{
+	arrayset(g_Trap, false, MAX_AREAS)
+	if (!g_Loaded)
+		return
+	// (the areas that link into each area: the links turned round)
+	static revFirst[MAX_AREAS + 1], rev[MAX_CONNS], fill[MAX_AREAS], queue[MAX_AREAS]
+	static bool:seen[MAX_AREAS]
+	arrayset(revFirst, 0, MAX_AREAS + 1)
+	for (new c = 0; c < g_Conns; c++)
+		if (g_Conn[c] >= 0)
+			revFirst[g_Conn[c] + 1]++
+	for (new a = 0; a < g_Areas; a++)
+		revFirst[a + 1] += revFirst[a]
+	for (new a = 0; a < g_Areas; a++)
+		fill[a] = revFirst[a]
+	for (new a = 0; a < g_Areas; a++)
+		for (new c = g_AFirst[a], end = g_AFirst[a + 1]; c < end; c++)
+		{
+			new b = g_Conn[c]
+			if (b >= 0)
+				rev[fill[b]++] = a
+		}
+	// (from the spawns, back along every way in)
+	arrayset(seen, false, MAX_AREAS)
+	new qh, qt, spawns
+	new ent = -1, Float:o[3]
+	while ((ent = engfunc(EngFunc_FindEntityByString, ent, "classname", "info_player_start")) > 0)
+	{
+		pev(ent, pev_origin, o)
+		new a = area_at(o)
+		if (a >= 0 && !seen[a])
+		{
+			seen[a] = true
+			queue[qt++] = a
+			spawns++
+		}
+	}
+	ent = -1
+	while ((ent = engfunc(EngFunc_FindEntityByString, ent, "classname", "info_player_deathmatch")) > 0)
+	{
+		pev(ent, pev_origin, o)
+		new a = area_at(o)
+		if (a >= 0 && !seen[a])
+		{
+			seen[a] = true
+			queue[qt++] = a
+			spawns++
+		}
+	}
+	if (!spawns)
+		return
+	while (qh < qt)
+	{
+		new x = queue[qh++]
+		for (new k = revFirst[x], end = revFirst[x + 1]; k < end; k++)
+		{
+			new a = rev[k]
+			if (!seen[a])
+			{
+				seen[a] = true
+				queue[qt++] = a
+			}
+		}
+		// (ladders: either way)
+		if (g_OnLad[x])
+			for (new l = 0; l < g_LadN; l++)
+			{
+				new a = g_LadA[l] == x ? g_LadB[l] : (g_LadB[l] == x ? g_LadA[l] : -1)
+				if (a >= 0 && !seen[a])
+				{
+					seen[a] = true
+					queue[qt++] = a
+				}
+			}
+		// (jump links that land here: from their takeoff)
+		for (new j = 0; j < g_Jumps; j++)
+			if (g_JmpB[j] == x && !seen[g_JmpA[j]])
+			{
+				seen[g_JmpA[j]] = true
+				queue[qt++] = g_JmpA[j]
+			}
+	}
+	new traps
+	for (new a = 0; a < g_Areas; a++)
+		if (!seen[a])
+		{
+			g_Trap[a] = true
+			traps++
+		}
+	log_amx("Bot navigation: %d of %d areas have no way back to the spawns (pockets routes keep out of)", traps, g_Areas)
+}
+
 // (farther: stop there - the areas beyond stay -1; 0 none. A flood for what's near is that much less work)
 flood(slot, s, bool:ladders = false, Float:farther = 0.0)
 {
@@ -2295,6 +2400,7 @@ compute_path(id)
 	g_JmpMaxKind = g_JumpMax[id]
 	g_JmpSeenBit = (g_JumpMode[id] == 2) ? (1 << clamp(get_user_team(id) - 1, 0, 3)) : 0
 	g_RouteId = id
+	g_RouteGoal = g
 	new last = astar(s, g, reached)
 	// (no way from here on its own level - up on a ledge or roof it got to some other way, a ladder its brain took after
 	// someone: down the ladders, then. Seekers left up on hns_nova's ledges with routes that took no ladders failed every
@@ -2314,6 +2420,18 @@ compute_path(id)
 		g_JmpAnyMiss = true
 		last = astar(s, g, reached)
 		g_JmpAnyMiss = false
+	}
+	// (still none: the ladders bots have failed on too - one counted out after a fall left every seeker that had come up
+	// hns_nova's east ledge with no way down, failing a route four times a second)
+	if (!reached && last == s && s != g && g_LadN > 0)
+	{
+		g_UseLad = true
+		g_DownOnly = !(g_Flags[id] & BN_LADDERS) || (g_Flags[id] & BN_LADDOWN) != 0
+		g_IgnoreLadFail = true
+		last = astar(s, g, reached)
+		g_IgnoreLadFail = false
+		if (reached || last != s)
+			g_Flags[id] |= BN_LADDERS
 	}
 	g_UseJmp = 0
 	g_RouteId = 0
@@ -2668,9 +2786,20 @@ bool:ladder_stalled(id, const Float:org[3], Float:now)
 	}
 	g_LadZAt[id] = 0.0
 	if (g_LadNearAt[id] <= 0.0 && dist2d(org, g_Wp[id]) < 64.0)
-		g_LadNearAt[id] = now
+	{
+		// (by this ladder since before its route was sent again: that time counts - a seeker at the top of hns_snowtown's
+		// ladder 39, re-sent after the hiders it could see below every second, stood there two minutes, the five
+		// seconds starting over each time)
+		g_LadNearAt[id] = (g_LadSince[id] > 0.0 && g_LadSinceLad[id] == lad && dist2d(org, g_LadSincePos[id]) < 48.0) ? g_LadSince[id] : now
+		g_LadSince[id] = g_LadNearAt[id]
+		g_LadSinceLad[id] = lad
+		g_LadSincePos[id] = org
+	}
 	if (g_LadNearAt[id] > 0.0 && now - g_LadNearAt[id] > 5.0)
+	{
+		g_LadSince[id] = 0.0
 		return true
+	}
 	return now - g_WpAt[id] > 25.0 + (g_LadCost[lad] - 50.0) / 1.5 / 100.0
 }
 
