@@ -638,7 +638,9 @@ tw_falls(Float:now)
 			continue
 		}
 		pev(id, pev_origin, p)
-		if (sb_in(TW_I, p))
+		// (on it, or still up after it - its edge, the stair's top: where it was last up counts, not the last tick in
+		// the top's box, a minute before)
+		if (sb_in(TW_I, p) || (g_TwOn[id] && p[2] >= g_TwFloor + 60.0))
 		{
 			new Float:v[3]
 			pev(id, pev_velocity, v)
