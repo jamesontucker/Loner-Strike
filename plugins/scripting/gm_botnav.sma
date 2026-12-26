@@ -115,6 +115,8 @@
                                       // is for these only; Base Builder, Deathrun and Jailbreak routes are as they were)
 #define BN_SAFE    16                 // no ladders, but a climbing route's care: no drop over DEADLY_DROP, the ones over
                                       // SORE_DROP dear, and no stepping off an edge with nothing within 250 below
+#define BN_NOPOCKET 32                // (botnav_noway 1) a goal in a pocket with no way back out: to its edge instead, the
+                                      // nearest place outside it that leads in - a look from there, not a drop in for good
 
 #define TICK       0.1
 #define TASK_TICK  48120
@@ -253,7 +255,7 @@ new bool:g_LadVerbose                             // (botnav_ladders: say what e
 new Float:g_WpAt[33]                                         // when the bot set off for its waypoint
 new g_pDebug
 #define TRAP_COST 4000.0
-new bool:g_Trap[MAX_AREAS], g_RouteGoal = -1, bool:g_TrapOn, g_pNoWay
+new bool:g_Trap[MAX_AREAS], g_RouteGoal = -1, bool:g_TrapOn, g_pNoWay, bool:g_PocketDrops
 #define MAX_RIDGES 4096
 new g_RidgeA[MAX_RIDGES], g_RidgeB[MAX_RIDGES], g_Ridges, bool:g_RidgeArea[MAX_AREAS]
 new g_RFirst[MAX_AREAS + 1], g_RList[MAX_RIDGES * 2]    // (each area's partners over a low wall)
@@ -359,6 +361,7 @@ public plugin_natives()
 	register_native("botnav_area_count", "n_area_count")
 	register_native("botnav_area", "n_area")
 	register_native("botnav_area_at", "n_area_at")
+	register_native("botnav_pocket", "n_pocket")
 	register_native("botnav_area_box", "n_area_box")
 	register_native("botnav_area_link", "n_area_link")
 	register_native("botnav_flood", "n_flood")
@@ -1434,6 +1437,9 @@ link_ridges()
 	arrayset(g_RidgeArea, false, MAX_AREAS)
 	if (!g_Loaded)
 		return
+	g_PocketDrops = get_pcvar_num(g_pNoWay) != 0
+	if (g_PocketDrops)
+		mark_traps()
 	g_RidgesDone = true
 	static stamp[MAX_AREAS]
 	arrayset(stamp, -1, MAX_AREAS)
@@ -1595,7 +1601,9 @@ bool:drop_off(a, b)
 	// (only off an area the mesh has no way out of at all: drops added anywhere else were taken where the bot's line to
 	// its next crossing ran past the checked landing - hns_gtgcity's ladder ledge, five falls to death a run - and they
 	// opened pits the seekers' search never got down into: Classic seekers on hnsbr_hoppa won no round)
-	if (g_AFirst[a + 1] > g_AFirst[a] || g_OnLad[a] || has_way_in(a))
+	// (or, botnav_noway 1, out of a pocket with no way back to the spawns to an area with one: a way out, never a way in)
+	new bool:pocketOut = g_PocketDrops && g_Trap[a] && !g_Trap[b]
+	if (!pocketOut && (g_AFirst[a + 1] > g_AFirst[a] || g_OnLad[a] || has_way_in(a)))
 		return false
 	new Float:dz = g_ACz[a] - g_ACz[b]
 	if (dz <= 24.0 || dz > LEDGE_DROP)
@@ -2198,6 +2206,57 @@ mark_traps()
 	log_amx("Bot navigation: %d of %d areas have no way back to the spawns (pockets routes keep out of)", traps, g_Areas)
 }
 
+// The place outside g's pocket that leads into it nearest to pos: the pocket's areas from g (links either way, pocket
+// areas only), then each area outside with a link into one of them. -1 none
+pocket_edge(g, const Float:pos[3])
+{
+	static bool:in[MAX_AREAS]
+	arrayset(in, false, MAX_AREAS)
+	in[g] = true
+	for (new more = 1, sweep = 0; more && sweep < 64; sweep++)
+	{
+		more = 0
+		for (new a = 0; a < g_Areas; a++)
+			for (new c = g_AFirst[a], end = g_AFirst[a + 1]; c < end; c++)
+			{
+				new b = g_Conn[c]
+				if (b < 0 || !g_Trap[a] || !g_Trap[b])
+					continue
+				if (in[a] && !in[b])
+				{
+					in[b] = true
+					more = 1
+				}
+				else if (in[b] && !in[a])
+				{
+					in[a] = true
+					more = 1
+				}
+			}
+	}
+	new best = -1, Float:fBest = 999999.0
+	for (new a = 0; a < g_Areas; a++)
+	{
+		if (g_Trap[a])
+			continue
+		for (new c = g_AFirst[a], end = g_AFirst[a + 1]; c < end; c++)
+		{
+			new b = g_Conn[c]
+			if (b < 0 || !in[b])
+				continue
+			new Float:dx = pos[0] - floatclamp(pos[0], g_AX0[a], g_AX1[a]), Float:dy = pos[1] - floatclamp(pos[1], g_AY0[a], g_AY1[a])
+			new Float:d = floatsqroot(dx * dx + dy * dy) + floatabs(g_ACz[a] - pos[2]) * 0.5
+			if (d < fBest)
+			{
+				fBest = d
+				best = a
+			}
+			break
+		}
+	}
+	return best
+}
+
 // (farther: stop there - the areas beyond stay -1; 0 none. A flood for what's near is that much less work)
 flood(slot, s, bool:ladders = false, Float:farther = 0.0)
 {
@@ -2312,8 +2371,19 @@ compute_path(id)
 	g_JmpMaxKind = g_JumpMax[id]
 	g_JmpSeenBit = (g_JumpMode[id] == 2) ? (1 << clamp(get_user_team(id) - 1, 0, 3)) : 0
 	g_RouteId = id
-	g_RouteGoal = g
 	g_TrapOn = !g_Hurry && get_pcvar_num(g_pNoWay) != 0
+	if (g_TrapOn && (g_Flags[id] & BN_NOPOCKET) && g_Trap[g] && !g_Trap[s])
+	{
+		new e = pocket_edge(g, g_Goal[id])
+		if (e >= 0)
+		{
+			g_Goal[id][0] = floatclamp(g_Goal[id][0], g_AX0[e] + 16.0, g_AX1[e] - 16.0)
+			g_Goal[id][1] = floatclamp(g_Goal[id][1], g_AY0[e] + 16.0, g_AY1[e] - 16.0)
+			g_Goal[id][2] = area_z(e, g_Goal[id][0], g_Goal[id][1]) + 36.0
+			g = e
+		}
+	}
+	g_RouteGoal = g
 	new last = astar(s, g, reached)
 	// (no way from here on its own level - up on a ledge or roof it got to some other way, a ladder its brain took after
 	// someone: down the ladders, then. Seekers left up on hns_nova's ledges with routes that took no ladders failed every
@@ -4421,6 +4491,17 @@ public n_area(plugin, params)
 	c[0] = g_ACx[a]; c[1] = g_ACy[a]; c[2] = area_z(a, c[0], c[1])
 	set_array_f(2, c, 3)
 	return g_AFlags[a] | ((g_AFirst[a + 1] - g_AFirst[a]) << 8)
+}
+
+// botnav_pocket(Float:pos[3]): 1 when the area there has no way back to the spawns (botnav_noway 1 only)
+public n_pocket(plugin, params)
+{
+	if (!g_Loaded || !get_pcvar_num(g_pNoWay))
+		return 0
+	new Float:pos[3]
+	get_array_f(1, pos, 3)
+	new a = area_at(pos)
+	return (a >= 0 && g_Trap[a]) ? 1 : 0
 }
 
 public n_area_at(plugin, params)
