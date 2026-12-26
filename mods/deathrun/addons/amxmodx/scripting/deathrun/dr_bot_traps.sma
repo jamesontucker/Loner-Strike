@@ -56,6 +56,7 @@ native Float:botnav_flood_dist( slot, area );
 native botnav_farthest( slot, Float:out[ 3 ] );
 
 #define BN_ARRIVED  3
+#define BN_FAILED   4
 #define BN_PERSIST  1
 
 enum { RUN_NONE = 0, RUN_WAIT, RUN_GOING, RUN_DONE };
@@ -570,6 +571,13 @@ public TaskRunners( ) {
 					// made it: the bot's own brain takes it from here
 					botnav_stop( i );
 					g_iRun[ i ] = RUN_DONE;
+				}
+				// (gm_botnav says so after three tries in a row with no way: another go in a few seconds - waiting on it
+				// for ever left the runner standing all round)
+				else if( botnav_status( i ) == BN_FAILED ) {
+					botnav_stop( i );
+					g_iRun[ i ] = RUN_WAIT;
+					g_fRunAt[ i ] = fNow + random_float( 3.0, 5.0 );
 				}
 			}
 		}

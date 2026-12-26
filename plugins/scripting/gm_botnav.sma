@@ -58,6 +58,15 @@
 	                                             points (x y z each), the last one the goal; 0 when
 	                                             there's no mesh or no way. Also callable with
 	                                             callfunc as the public botnav_route_cf (same args).
+	  Float:botnav_jump_plan(id, Float:goal[3], Float:land[3], Float:takeoff[3])
+	                                             what its jump links save a bot on the way there (-1.0 none;
+	                                             9999.0 no way without them), and the first jump's landing and takeoff
+	  botnav_ladder_at(Float:pos[3])             the ladder (entity) someone there is on or at (0 none)
+	  botnav_ladder_info(ent, Float:foot[3], Float:top[3])   a ladder's foot and top floors
+	Cvars a mode's config sets: botnav_jump_links 1 (hop links over low walls), botnav_jump_find 1 (jump links found in
+	the game for a map without maps/<map>.jmp), botnav_jumps 1 (every bot takes jump links by its skill, unless its mode
+	sets them), botnav_care (bits: 1 keys along routes and ladder hangs ended for every bot, 2 no walk or hop over a
+	deadly edge, 4 routes keep off drops that hurt badly, 8 the knife fight's last step; careful routes have them all)
 	Deadly ground: a trigger_hurt that is always on and kills (dmg 50+, not switched by
 	anything, so not a trap) marks the areas it covers as deadly. Routes avoid them (a big
 	cost, not a wall: a route that can't go round still can), a bot jumps from the edge when
@@ -80,6 +89,8 @@
 #include <fakemeta>
 
 #pragma dynamic 32768
+
+native people_get(id, const key[])
 
 #define PLUGIN  "GM Bot Nav"
 #define VERSION "1.0"
@@ -292,6 +303,27 @@ new bool:g_SafeDrops                               // (astar: this search keeps 
                                                    // ladders on the map or not: a map with none had no drop rule at all)
 new bool:g_Hurry                                   // (astar: this search is a run from someone: BN_HURRY)
 new bool:g_DownOnly                                // (astar: ladders down only: BN_LADDOWN)
+// The care a mode asks for every bot, not only on careful routes (botnav_care, bits): Hide and Seek's routes are careful
+// already; the other modes that load this plugin get what fits them from their own config. CARE_STEER: keys along the
+// route, and a bot hanging on a ladder - a route's or its brain's - taken off it; CARE_EDGES: no unstick hop, sidestep or
+// walk over an edge with nothing under it, and its brain's walk stopped short of a drop that would kill it (not just after
+// a hit: a knockback is the game's); CARE_DROPS: routes keep off drops that hurt badly; CARE_KNIFE: a knife fight its brain
+// gets nowhere with taken back, the last step and the stab its own (Zombie Plague's and Base Builder's claws are knives)
+#define CARE_STEER 1
+#define CARE_EDGES 2
+#define CARE_DROPS 4
+#define CARE_KNIFE 8
+new g_pCare, g_Care
+// Jump links for every bot of a mode (botnav_jumps 1), by its skill (gm_people, 0-3): the good ones know every link and
+// the harder kinds, the weaker only the ones they've seen the other side take and the easier kinds, and pay more for a
+// jump over a walk; a jump with a fall that kills under it only from skill 2 on (2: one bots mostly make), never weaker
+// unless there's no other way off where it stands. A mode that sets its own (botnav_set_jumps) keeps its own
+new g_pJumps, bool:g_JumpSet[33], bool:g_JumpAuto[33], Float:g_JmpExtra
+// (when a bot last lost health: CARE_EDGES leaves a hit bot's flight alone - a knockback off a ledge is the game)
+new g_LastHp[33], Float:g_HurtAt[33]
+// (anyone's own jump - a person's, a bot its brain moves: from where, when; a jump link's takeoff to its landing is seen
+// by whoever on the other side watched it, and counts as one made)
+new Float:g_PjFrom[33][3], Float:g_PjAt[33], bool:g_PjAir[33]
 
 public plugin_init()
 {
@@ -304,6 +336,8 @@ public plugin_init()
 	// (1: links over low walls and off ledges the learned mesh lacks, link_ridges - for modes that ask, Hide and Seek)
 	g_pJumpLinks = register_cvar("botnav_jump_links", "0")
 	g_pJumpFind = register_cvar("botnav_jump_find", "0")
+	g_pCare = register_cvar("botnav_care", "0")
+	g_pJumps = register_cvar("botnav_jumps", "0")
 	register_srvcmd("botnav_gridtest", "cmd_gridtest")
 	register_srvcmd("botnav_send", "cmd_send")
 	register_srvcmd("botnav_islands", "cmd_islands")
@@ -367,6 +401,16 @@ public plugin_natives()
 	register_native("botnav_set_speed", "n_set_speed")
 	register_native("botnav_wall", "n_wall")
 	register_native("botnav_look", "n_look")
+	register_native("botnav_jump_plan", "n_jump_plan")
+	register_native("botnav_ladder_at", "n_ladder_at")
+	register_native("botnav_ladder_info", "n_ladder_info")
+	// (gm_people, for a bot's skill: not every mode loads it)
+	set_native_filter("native_filter")
+}
+
+public native_filter(const name[], index, trap)
+{
+	return trap ? PLUGIN_CONTINUE : PLUGIN_HANDLED
 }
 
 // A mesh made by the bots learning the map only exists after they finished
@@ -415,6 +459,40 @@ reset_bot(id)
 	g_SpeedCap[id] = 0.0
 	g_BackUntil[id] = 0.0
 	g_RunJump[id] = false
+	g_JumpSet[id] = false
+	g_JumpAuto[id] = false
+	g_JumpMode[id] = 0
+	g_PjAir[id] = false
+}
+
+// Whether a bot gets a care: its route asked for it (Hide and Seek's careful routes), or its mode does (botnav_care)
+bool:cares(id, bit)
+{
+	return (g_Flags[id] & BN_CAREFUL) != 0 || (g_Care & bit) != 0
+}
+
+// botnav_jumps 1: a bot its mode didn't set jumps for gets them by its skill (gm_people; 2 without it)
+jump_policy(id)
+{
+	if (g_JumpSet[id])
+		return
+	if (!get_pcvar_num(g_pJumps))
+	{
+		if (g_JumpAuto[id])
+			g_JumpMode[id] = 0
+		g_JumpAuto[id] = false
+		return
+	}
+	new skill = 2
+	if (LibraryExists("gm_people", LibType_Library))
+	{
+		skill = people_get(id, "skill")
+		skill = skill < 0 ? 2 : clamp(skill, 0, 3)
+	}
+	g_JumpAuto[id] = true
+	g_JumpMode[id] = skill >= 2 ? 1 : 2
+	g_JumpMax[id] = skill + 1
+	g_JumpSkill[id] = skill
 }
 
 // ===========================================================================
@@ -1195,7 +1273,7 @@ astar(s, g, &bool:reached)
 				new Float:dropJ = g_JmpO[j][2] - g_JmpL[j][2]
 				if (g_SafeDrops && fall_damage(dropJ) >= g_HpAt[a] - 15.0)
 					continue
-				new Float:cost = g_Cost[a] + jump_cost(j) + (g_SafeDrops ? fall_damage(dropJ) * 15.0 : 0.0)
+				new Float:cost = g_Cost[a] + jump_cost(j) + (g_SafeDrops ? fall_damage(dropJ) * 15.0 : 0.0) + g_JmpExtra * float(g_JmpKind[j])
 				if (g_SeenAt[b] == g_Search && cost >= g_Cost[b])
 					continue
 				g_SeenAt[b] = g_Search
@@ -1829,6 +1907,11 @@ bool:jump_usable(j)
 	// over hns_etheral's pit were seekers dead)
 	if (g_SafeDrops && g_JmpMiss[j] >= DEADLY_DROP && !g_JmpAnyMiss)
 		return false
+	// (a bot on jumps by its skill: one over a fall that kills from skill 2 on - and at 2 only one bots mostly make; the
+	// weaker take the long way round, as people who can't make it do)
+	if (g_RouteId >= 1 && g_RouteId <= 32 && g_JumpAuto[g_RouteId] && g_JmpMiss[j] >= DEADLY_DROP && !g_JmpAnyMiss
+		&& (g_JumpSkill[g_RouteId] < 2 || (g_JumpSkill[g_RouteId] == 2 && g_JmpBad[j] > 0 && g_JmpOk[j] < 3 * g_JmpBad[j])))
+		return false
 	if (g_JmpSeenBit && !(g_JmpSeen[j] & g_JmpSeenBit))
 		return false
 	if (g_RouteId >= 1 && g_RouteId <= 32 && g_JmpFails[g_RouteId][j] >= 2)
@@ -2192,12 +2275,15 @@ compute_path(id)
 	}
 
 	new bool:reached
+	jump_policy(id)
 	g_UseLad = (g_Flags[id] & BN_LADDERS) != 0 && g_LadN > 0
-	g_SafeDrops = (g_Flags[id] & (BN_LADDERS | BN_SAFE)) != 0
+	g_SafeDrops = (g_Flags[id] & (BN_LADDERS | BN_SAFE)) != 0 || (g_Care & CARE_DROPS) != 0
 	g_RouteHp = float(get_user_health(id))
 	g_Hurry = (g_Flags[id] & BN_HURRY) != 0
 	g_DownOnly = (g_Flags[id] & BN_LADDOWN) != 0
 	g_UseJmp = g_JumpMode[id] > 0 && g_Jumps > 0
+	// (the weaker a bot on jumps by its skill, the dearer a jump against a walk: 0 at the top, 90 a kind at the bottom)
+	g_JmpExtra = g_JumpAuto[id] ? 30.0 * float(3 - g_JumpSkill[id]) : 0.0
 	g_JmpMaxKind = g_JumpMax[id]
 	g_JmpSeenBit = (g_JumpMode[id] == 2) ? (1 << clamp(get_user_team(id) - 1, 0, 3)) : 0
 	g_RouteId = id
@@ -2223,6 +2309,7 @@ compute_path(id)
 	}
 	g_UseJmp = 0
 	g_RouteId = 0
+	g_JmpExtra = 0.0
 	g_UseLad = false
 	g_SafeDrops = false
 	g_RouteHp = 100.0
@@ -2759,7 +2846,11 @@ jump_seen(id, j)
 // on hns_etheral seekers whose routes had failed walked off its walkway over the pit, one and a half a round
 brain_edge(id)
 {
-	if (!(g_Flags[id] & (BN_LADDERS | BN_SAFE)) || !is_user_alive(id) || !is_user_bot(id) || pev(id, pev_movetype) == MOVETYPE_FLY)
+	if (!cares(id, CARE_EDGES) || !is_user_alive(id) || !is_user_bot(id) || pev(id, pev_movetype) == MOVETYPE_FLY)
+		return
+	// (a mode's care, not a careful route's: a bot just hit is flying the way the hit sent it - a knockback off a ledge,
+	// a Base Builder zombie shot back off a tower, is the game's, not a misstep)
+	if (!(g_Flags[id] & (BN_LADDERS | BN_SAFE)) && get_gametime() - g_HurtAt[id] < 0.8)
 		return
 	new Float:vel[3], Float:o[3]
 	pev(id, pev_velocity, vel)
@@ -2832,10 +2923,74 @@ fall_watch(id)
 	g_FallAir[id] = true
 }
 
+// Anyone's own jump, not one of a route's links: a takeoff and a landing, in a jump link's two areas near its takeoff and
+// landing - a person's or a brain's. Seen by the other side (botnav_set_jumps mode 2 takes it after that), and counted as made
+people_jump(id)
+{
+	new bool:ground = (pev(id, pev_flags) & FL_ONGROUND) != 0
+	if (pev(id, pev_movetype) == MOVETYPE_FLY || (g_WpJmp[id] >= 0 && g_JmpAirAt[id] > 0.0))
+	{
+		g_PjAir[id] = false
+		return
+	}
+	new Float:o[3], Float:now = get_gametime()
+	pev(id, pev_origin, o)
+	if (!g_PjAir[id])
+	{
+		if (ground)
+		{
+			g_PjFrom[id] = o
+			g_PjAt[id] = now
+			return
+		}
+		// (off the ground going up: a jump, from where it last stood)
+		new Float:v[3]
+		pev(id, pev_velocity, v)
+		if (v[2] > 150.0 && now - g_PjAt[id] < 0.2)
+		{
+			g_PjAir[id] = true
+			g_PjAt[id] = now
+		}
+		return
+	}
+	if (!ground)
+	{
+		if (now - g_PjAt[id] > 3.0)
+			g_PjAir[id] = false
+		return
+	}
+	g_PjAir[id] = false
+	if (now - g_PjAt[id] < 0.2)
+		return
+	new a = area_under(g_PjFrom[id]), b = area_under(o)
+	if (a < 0 || b < 0 || a == b)
+		return
+	for (new k = g_JFirst[a], end = g_JFirst[a + 1]; k < end; k++)
+	{
+		new j = g_JList[k]
+		if (g_JmpB[j] != b || dist2d(g_PjFrom[id], g_JmpO[j]) > 80.0)
+			continue
+		g_JmpOk[j]++
+		jump_seen(id, j)
+		if (g_pDebug && get_pcvar_num(g_pDebug))
+			log_amx("Bot navigation: %d (%s) took jump link %d itself, kind %d, from %.0f %.0f %.0f", id, is_user_bot(id) ? "a bot" : "a person",
+				j, g_JmpKind[j], g_PjFrom[id][0], g_PjFrom[id][1], g_PjFrom[id][2])
+		break
+	}
+}
+
 public fw_postthink(id)
 {
 	if (g_pDebug && get_pcvar_num(g_pDebug))
 		fall_watch(id)
+	if (!is_user_alive(id))
+		return FMRES_IGNORED
+	new hp = get_user_health(id)
+	if (hp < g_LastHp[id])
+		g_HurtAt[id] = get_gametime()
+	g_LastHp[id] = hp
+	if (g_Jumps > 0 && g_Loaded)
+		people_jump(id)
 	// (taken up a ladder it hung on and off its top: stood there a moment, not run on - off the far side of a narrow roof
 	// at hns_floppytown's and hns_2k12's ladders, 350-400 down)
 	if (get_gametime() < g_RescueUntil[id] && g_RescueUp[id] && pev(id, pev_movetype) != MOVETYPE_FLY && (pev(id, pev_flags) & FL_ONGROUND))
@@ -3041,7 +3196,7 @@ public fw_postthink(id)
 		want = floatmax(90.0, len * 4.0)
 	// (a drop off a ledge the route takes: walked off, not run off - at a run a bot flies on 200 units past the edge
 	// of a 256 drop, past a step halfway down and onto the floor below it; hns_snowtown's T-spawn ledge)
-	if ((g_Flags[id] & (BN_LADDERS | BN_SAFE)) && g_WpLad[id] < 0 && len < 96.0 && (g_Flags[id] & BN_HURRY) == 0)
+	if (cares(id, CARE_EDGES) && g_WpLad[id] < 0 && len < 96.0 && (g_Flags[id] & BN_HURRY) == 0)
 	{
 		new nb2 = g_Path[id][w < n ? w : n - 1]
 		if ((org[2] - 36.0) - g_ACz[nb2] > 120.0)
@@ -3076,7 +3231,7 @@ public fw_postthink(id)
 	// stood at its edge for the rest of the round, re-routed over the same edge again and again - hns201 sims)
 	new nb = g_Path[id][g_W[id] < g_PathLen[id] ? g_W[id] : g_PathLen[id] - 1]
 	new Float:planned = (org[2] - 36.0) - g_ACz[nb]
-	if ((g_Flags[id] & (BN_LADDERS | BN_SAFE)) && (pev(id, pev_flags) & FL_ONGROUND) && !(g_WpJump[id] && g_Deadly[nb])
+	if (cares(id, CARE_EDGES) && (pev(id, pev_flags) & FL_ONGROUND) && !(g_WpJump[id] && g_Deadly[nb])
 		&& !(g_WpLad[id] < 0 && planned > 120.0 && planned < DEADLY_DROP && fall_damage(drop_ahead(id, org, wx, wy)) < float(get_user_health(id)) - 15.0
 			&& drop_ahead(id, org, wx, wy) < planned + 64.0)
 		&& ledge_ahead(id, org, wx, wy))
@@ -3098,7 +3253,7 @@ public fw_postthink(id)
 	// (an unstick hop or sidestep on such a route: not where it carries the bot over an edge - a hop goes on 150 units,
 	// and ledge_ahead looks 24 ahead. Seekers stuck on hns_snowtown's ledge path to the foot of a ladder hopped to get
 	// free and fell 554 to their death, five in a run)
-	if (!guarded && (g_Flags[id] & (BN_LADDERS | BN_SAFE)) && (pev(id, pev_flags) & FL_ONGROUND)
+	if (!guarded && cares(id, CARE_EDGES) && (pev(id, pev_flags) & FL_ONGROUND)
 		&& (g_ForceJump[id] || g_RunJump[id] || now < g_StrafeUntil[id]) && !lands_safe(id, org, wx, wy))
 	{
 		g_ForceJump[id] = false
@@ -3351,7 +3506,7 @@ public fw_cmdstart(id, uc, seed)
 			set_uc(uc, UC_Buttons, get_uc(uc, UC_Buttons) | IN_DUCK)
 		// (the keys along the route, in the bot's own view frame; nothing pressed where the steering stops it - a
 		// ledge's edge)
-		if ((g_Flags[id] & BN_CAREFUL) && now - g_WishAt[id] < 0.25 && pev(id, pev_movetype) != MOVETYPE_FLY && is_user_alive(id))
+		if (cares(id, CARE_STEER) && now - g_WishAt[id] < 0.25 && pev(id, pev_movetype) != MOVETYPE_FLY && is_user_alive(id))
 		{
 			new Float:ang[3]
 			get_uc(uc, UC_ViewAngles, ang)
@@ -3406,6 +3561,7 @@ note_failed_link(id)
 
 public task_tick()
 {
+	g_Care = get_pcvar_num(g_pCare)
 	if (!g_Loaded)
 		return
 	new budget = ROUTES_PER_TICK
@@ -3534,7 +3690,7 @@ public task_tick()
 					g_RelBestAt[id] = now
 					g_RelFrom[id] = me
 				}
-				else if ((g_Flags[id] & BN_CAREFUL) && now - g_RelBestAt[id] > CLOSE_STALL && fd <= 72.0 && get_user_weapon(id) == CSW_KNIFE && now >= g_CloseUntil[id])
+				else if (cares(id, CARE_KNIFE) && now - g_RelBestAt[id] > CLOSE_STALL && fd <= 72.0 && get_user_weapon(id) == CSW_KNIFE && now >= g_CloseUntil[id])
 				{
 					new hp = get_user_health(foe)
 					g_CloseTries[id] = (g_CloseFoe[id] == foe && hp >= g_CloseHp[id]) ? g_CloseTries[id] + 1 : 0
@@ -3558,7 +3714,7 @@ public task_tick()
 					g_CloseUntil[id] = now + 1.5
 					g_RelBestAt[id] = now
 				}
-				else if ((g_Flags[id] & BN_CAREFUL) && now - g_RelBestAt[id] > RELEASE_STALL && fd > 72.0 && get_user_weapon(id) == CSW_KNIFE)
+				else if (cares(id, CARE_KNIFE) && now - g_RelBestAt[id] > RELEASE_STALL && fd > 72.0 && get_user_weapon(id) == CSW_KNIFE)
 				{
 					// (the brain is getting nowhere: back to the route - the caller's goal - and not handed over again
 					// for 5 s, 10, 15... while it keeps happening)
@@ -3819,8 +3975,118 @@ public n_set_jumps(plugin, params)
 		g_JumpMode[id] = get_param(2)
 		g_JumpMax[id] = get_param(3)
 		g_JumpSkill[id] = clamp(get_param(4), 0, 3)
+		g_JumpSet[id] = true
+		g_JumpAuto[id] = false
 	}
 	return 1
+}
+
+// botnav_jump_plan(id, Float:goal[3], Float:land[3], Float:takeoff[3]): what the bot's jump links (its own, or its mode's by
+// skill) save it on the way there - the walk without them less the way with them (-1.0: no jump on the way, or no way there
+// at all; a way only with a jump: 9999). land and takeoff: the first jump's. The bot's brain may be moving it: nothing is
+// sent anywhere (a mode's own plugin decides: Zombie Plague's zombies routed over a jump only where it pays)
+public Float:n_jump_plan(plugin, params)
+{
+	new id = get_param(1)
+	if (!g_Loaded || !g_Jumps || !valid_bot(id) || !is_user_alive(id))
+		return -1.0
+	new Float:goal[3], Float:org[3]
+	get_array_f(2, goal, 3)
+	pev(id, pev_origin, org)
+	new s = area_under(org)
+	if (s < 0)
+		s = area_at(org)
+	new g = area_at(goal)
+	if (s < 0 || g < 0 || s == g)
+		return -1.0
+	jump_policy(id)
+	if (g_JumpMode[id] <= 0)
+		return -1.0
+	// (no link near enough to matter: none from an area within 900 of it - the search isn't worth it)
+	new bool:near
+	for (new j = 0; j < g_Jumps && !near; j++)
+		near = dist2d(org, g_JmpO[j]) < 900.0 && floatabs(org[2] - g_JmpO[j][2]) < 300.0
+	if (!near)
+		return -1.0
+	new bool:reached
+	g_SafeDrops = (g_Care & CARE_DROPS) != 0
+	g_RouteHp = float(get_user_health(id))
+	g_UseJmp = 1
+	g_JmpMaxKind = g_JumpMax[id]
+	g_JmpSeenBit = (g_JumpMode[id] == 2) ? (1 << clamp(get_user_team(id) - 1, 0, 3)) : 0
+	g_RouteId = id
+	g_JmpExtra = g_JumpAuto[id] ? 30.0 * float(3 - g_JumpSkill[id]) : 0.0
+	astar(s, g, reached)
+	g_UseJmp = 0
+	g_RouteId = 0
+	g_JmpExtra = 0.0
+	new Float:with = g_Cost[g]
+	if (!reached)
+	{
+		g_SafeDrops = false
+		g_RouteHp = 100.0
+		return -1.0
+	}
+	// (the first jump on it, from the start)
+	new n
+	for (new a = g; a != -1 && n < MAX_AREAS; a = g_Parent[a])
+		g_Tmp[n++] = a
+	new first = -1
+	for (new i = n - 1; i > 0 && first < 0; i--)
+	{
+		new a = g_Tmp[i], b = g_Tmp[i - 1]
+		if (!has_link(a, b) && ladder_between(a, b) < 0)
+			first = jump_between(a, b)
+	}
+	if (first < 0)
+	{
+		g_SafeDrops = false
+		g_RouteHp = 100.0
+		return -1.0
+	}
+	new Float:land[3], Float:off[3]
+	land = g_JmpL[first]
+	land[2] -= 36.0
+	off = g_JmpO[first]
+	off[2] -= 36.0
+	set_array_f(3, land, 3)
+	if (params >= 4)
+		set_array_f(4, off, 3)
+	astar(s, g, reached)
+	g_SafeDrops = false
+	g_RouteHp = 100.0
+	return reached ? floatmax(0.0, g_Cost[g] - with) : 9999.0
+}
+
+// botnav_ladder_at(Float:pos[3]): the ladder (its entity) someone there is on or at - its middle within 48 sideways, from
+// just under its foot to over its top (0: none)
+public n_ladder_at(plugin, params)
+{
+	new Float:o[3]
+	get_array_f(1, o, 3)
+	new l = ladder_at(o)
+	return l >= 0 ? g_LadEnt[l] : 0
+}
+
+// botnav_ladder_info(ent, Float:foot[3], Float:top[3]): a ladder's foot and top (its middle, the floor at each: 0 when the
+// map's mesh has no link up it)
+public n_ladder_info(plugin, params)
+{
+	new ent = get_param(1)
+	for (new l = 0; l < g_LadN; l++)
+	{
+		if (g_LadEnt[l] != ent)
+			continue
+		new Float:f[3], Float:t[3]
+		f[0] = t[0] = g_LadX[l]
+		f[1] = t[1] = g_LadY[l]
+		f[2] = g_LadFootZ[l] > -9000.0 ? g_LadFootZ[l] : g_LadBot[l]
+		t[2] = g_LadTopZ[l] > -9000.0 ? g_LadTopZ[l] : g_LadTop[l]
+		set_array_f(2, f, 3)
+		set_array_f(3, t, 3)
+		return 1
+	}
+	return 0
 }
 
 // botnav_flood_jumps(mode, team): the floods after this take jump links (0 none, 1 all, 2 those team has seen taken)
@@ -3858,7 +4124,7 @@ ladder_hangs(Float:now)
 	new Float:o[3]
 	for (new id = 1; id <= g_MaxPlayers; id++)
 	{
-		if (!is_user_alive(id) || !is_user_bot(id) || pev(id, pev_movetype) != MOVETYPE_FLY || !(g_Flags[id] & BN_CAREFUL))
+		if (!is_user_alive(id) || !is_user_bot(id) || pev(id, pev_movetype) != MOVETYPE_FLY || !cares(id, CARE_STEER))
 		{
 			g_HangAt[id] = 0.0
 			g_Rescues[id] = 0
