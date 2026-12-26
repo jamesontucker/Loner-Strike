@@ -9,6 +9,8 @@
 	    sill   - a 32 sill in the cell (two 32-cubes), open above it to the roof (jump in)
 	    sillc  - a 32 sill and a 32 lid at 96-128 (jump, then crouch: 32-96 open)
 	    tower  - no ring: the person on a 3-cube stair (32, 64, 96 steps) platform
+	    gap    - no ring: the person on a 128 column of two 64-cubes; the stair goes up a second column 96 away (+x),
+	             so the only way onto the person's is a jump across the gap (allmodes201)
 	bbt_clear: removes them.  bbt_put: the person (first non-bot) to the bunker's middle, god, CT.
 	Logs to bbt.log: zombie positions near the bunker every 0.5 s, and each zombie that gets inside.
 */
@@ -95,6 +97,27 @@ public cmd_bunker()
 	read_argv(3, s, charsmax(s)); g_C[1] = str_to_float(s)
 	read_argv(4, s, charsmax(s)); g_C[2] = str_to_float(s)
 	new Float:x0 = g_C[0] - 128.0, Float:y0 = g_C[1] - 128.0, Float:z = g_C[2]
+	if (equal(g_Var, "gap"))
+	{
+		// the person's column, and 96 off it (+x, 160 between middles) the zombies' column with the stair up it
+		new Float:fx = g_C[0] + 160.0
+		block(CUBE64, g_C[0], g_C[1], z + 32.0)
+		block(CUBE64, g_C[0], g_C[1], z + 96.0)
+		block(CUBE64, fx, g_C[1], z + 32.0)
+		block(CUBE64, fx, g_C[1], z + 96.0)
+		block(CUBE32, fx + 48.0, g_C[1] - 16.0, z + 80.0)
+		block(CUBE32, fx + 48.0, g_C[1] - 16.0, z + 48.0)
+		block(CUBE32, fx + 48.0, g_C[1] - 16.0, z + 16.0)
+		block(CUBE32, fx + 48.0, g_C[1] - 48.0, z + 48.0)
+		block(CUBE32, fx + 48.0, g_C[1] - 48.0, z + 16.0)
+		block(CUBE32, fx + 48.0, g_C[1] - 80.0, z + 16.0)
+		g_Have = true
+		g_InCount = 0
+		arrayset(g_Ins, 0, sizeof g_Ins)
+		g_Start = get_gametime()
+		log_to_file("bbt.log", "bunker gap at %.0f %.0f %.0f: %d blocks", g_C[0], g_C[1], z, g_N)
+		return PLUGIN_HANDLED
+	}
 	if (equal(g_Var, "tower"))
 	{
 		// a 64x64 platform two cubes high (128 top) reached by 32-cube stairs (32, 64, 96)
@@ -200,6 +223,12 @@ public cmd_bunker()
 	return PLUGIN_HANDLED
 }
 
+// the person up on a column (tower, gap): put on its top, and "in" is up there
+bool:raised()
+{
+	return equal(g_Var, "tower") || equal(g_Var, "gap")
+}
+
 public cmd_put()
 {
 	new who = person()
@@ -211,7 +240,7 @@ public cmd_put()
 		ExecuteHamB(Ham_CS_RoundRespawn, who)
 	new Float:o[3]
 	o = g_C
-	if (equal(g_Var, "tower"))
+	if (raised())
 		o[2] += 128.0
 	o[2] += 37.0
 	set_pev(who, pev_origin, o)
@@ -255,7 +284,7 @@ public tick()
 		set_pev(who, pev_takedamage, DAMAGE_NO)
 		// (the stand-in sends no moves, so the game never puts it on the ground: a person standing is)
 		set_pev(who, pev_flags, pev(who, pev_flags) | FL_ONGROUND)
-		new Float:want = g_C[2] + (equal(g_Var, "tower") ? 128.0 : 0.0) + 37.0
+		new Float:want = g_C[2] + (raised() ? 128.0 : 0.0) + 37.0
 		if (floatabs(p[0] - g_C[0]) > 40.0 || floatabs(p[1] - g_C[1]) > 40.0 || floatabs(p[2] - want) > 40.0 || cs_get_user_team(who) != CS_TEAM_CT)
 			cmd_put()
 	}
@@ -272,7 +301,7 @@ public tick()
 		pev(id, pev_origin, o)
 		new Float:dx = o[0] - g_C[0], Float:dy = o[1] - g_C[1]
 		new Float:d = floatsqroot(dx * dx + dy * dy)
-		new bool:inside = equal(g_Var, "tower") ? (floatabs(dx) < 40.0 && floatabs(dy) < 40.0 && o[2] > g_C[2] + 100.0)
+		new bool:inside = raised() ? (floatabs(dx) < 40.0 && floatabs(dy) < 40.0 && o[2] > g_C[2] + 100.0)
 			: (floatabs(dx) < 64.0 && floatabs(dy) < 64.0 && o[2] < g_C[2] + 80.0)
 		if (inside && now - g_In[id] > 10.0)
 		{
