@@ -1188,7 +1188,7 @@ pub const NOT_SHOWN: &[(&str, &[&str], &str)] = &[
     ("/api/tools/demos/reveal", &["to"], "only renaming reads it"),
     ("/api/tools/playercfg/remove", &["choice"], "only saving reads it"),
     ("/api/tools/playercfg/restore", &["choice"], "only saving reads it"),
-    ("/api/tools/assets/import", &["data", "token"], "the file's bytes, or the app's id for files picked a moment ago (their name is in the question that came then)"),
+    ("/api/tools/assets/import", &["data", "token"], "the file's bytes; or the app's id for files picked a moment ago: the question names the files the app holds under it and where they go, never anything the body says"),
     ("/api/practice/drills/save", &["schema", "version", "description", "author", "builtin", "source", "uid", "tools", "loadout", "rules", "bots", "spawns", "plants", "site", "plan", "lineups"], "the drill's contents: only saving over one of the person's own drills is asked, named by its id and name"),
     ("/api/practice/routes/:map", &["schema", "version", "description", "kind", "map", "author", "builtin", "source", "uid", "tools", "loadout", "rules", "bots", "spawns", "plants", "site", "plan", "lineups"], "the route's contents (its kind and map come from the path): only saving over one of the person's own drills is asked, named by its id and name"),
     ("/api/tools/hints/:name/import", &["data"], "the file's bytes"),
@@ -1790,7 +1790,23 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
     if let Some((_, what)) = outward.iter().find(|(p, _)| *p == route) {
         return Policy::Ask(what.to_string());
     }
-    // the asset pickers: writing over a file you added before (same name), or removing one
+    // the asset pickers: files picked a moment ago, sent again by their token (the question names
+    // what the app holds under it, never what the body says), writing over a file you added before
+    // (same name), or removing one
+    if route == "/api/tools/assets/import" && given("token") {
+        if ["name", "files", "data", "pick"].iter().any(|k| given(k)) {
+            return Policy::UserOnly("An import by its token takes no file of its own (name, files, data or pick).".into());
+        }
+        let kind = b("kind").and_then(Value::as_str).unwrap_or("");
+        let Some(what) = b("token").and_then(Value::as_str).and_then(|t| crate::tools::assetimport::held_question(t, kind, b("rename"))) else {
+            return Policy::UserOnly("That import token isn't one the app is holding for that kind of file (it's kept 15 minutes after the file is picked).".into());
+        };
+        return Policy::Ask(if on("replace") {
+            format!("replace a file you added to your game before with {what}, under the same name (whatever names it, like custom weapons, gets the new one; the old one is backed up)")
+        } else {
+            format!("add {what} to your game's custom folders")
+        });
+    }
     if (route == "/api/tools/assets/import" || route == "/api/tools/assets/adopt") && on("replace") {
         return Policy::Ask("replace a model, sprite or sound you added to your game before with this one, under the same name (whatever names it, like custom weapons, gets the new one; the old one is backed up)".into());
     }
@@ -2731,6 +2747,28 @@ pub fn area_key(path: &str) -> Option<&'static str> {
 mod roles_policy_tests {
     use super::*;
     use serde_json::json;
+
+    /// (2.0.1 security review) An import sent again by its token: the question names the files the
+    /// app holds under it, never what the body says; an unknown token, or one beside a file of the
+    /// body's own, is refused. Replacing and removing a file you added ask.
+    #[test]
+    fn asset_import_tokens_name_the_held_files_and_replace_and_remove_ask() {
+        let t = crate::tools::assetimport::hold("model", vec![("v_real.mdl".into(), b"IDST".to_vec()), ("v_realT.mdl".into(), b"IDST".to_vec())], None);
+        let Policy::Ask(q) = policy("POST", "/api/tools/assets/import", &json!({"kind": "model", "token": t})) else { panic!("asks") };
+        assert!(q.contains("v_real.mdl, v_realT.mdl") && q.contains("models/custom/v_real.mdl"), "{q}");
+        let Policy::Ask(q) = policy("POST", "/api/tools/assets/import", &json!({"kind": "model", "token": t, "rename": "v_other.mdl"})) else { panic!("asks") };
+        assert!(q.contains("v_real.mdl") && q.contains("models/custom/v_other.mdl"), "{q}");
+        let Policy::Ask(q) = policy("POST", "/api/tools/assets/import", &json!({"kind": "model", "token": t, "replace": true})) else { panic!("asks") };
+        assert!(q.starts_with("replace a file you added") && q.contains("v_real.mdl"), "{q}");
+        for body in [json!({"kind": "model", "token": "nope"}), json!({"kind": "sound", "token": t}), json!({"kind": "model", "token": t, "name": "harmless.mdl"}), json!({"kind": "model", "token": t, "pick": true}), json!({"kind": "model", "token": t, "data": "AA=="}), json!({"kind": "model", "token": t, "files": []})] {
+            assert!(matches!(policy("POST", "/api/tools/assets/import", &body), Policy::UserOnly(_)), "{body}");
+        }
+        let Policy::Ask(q) = policy("POST", "/api/tools/assets/import", &json!({"kind": "model", "name": "x.mdl", "data": "AA==", "replace": true})) else { panic!("asks") };
+        assert!(q.starts_with("replace a model, sprite or sound you added"), "{q}");
+        let Policy::Ask(q) = policy("POST", "/api/tools/assets/remove", &json!({"kind": "model", "path": "models/custom/v_real.mdl"})) else { panic!("asks") };
+        assert!(q.contains("models/custom/v_real.mdl"), "{q}");
+        assert_eq!(policy("GET", "/api/tools/weapons/models", &json!({})), Policy::Read);
+    }
 
     #[test]
     fn career_routes_that_delete_or_start_ask() {

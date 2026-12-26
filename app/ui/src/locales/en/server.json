@@ -2222,6 +2222,7 @@
       "theFilePickerIsntAvailable": "The file picker isn't available.",
       "theGameHasItsOwn": "The game has its own file called {{file}}. Pick another name.",
       "thisServerIsOnAnother": "This server is on another computer: add files to it there.",
+      "tokenAlone": "An import by its token takes no other file.",
       "tooManyFilesAtOnce": "Too many files at once."
     },
     "assets": {

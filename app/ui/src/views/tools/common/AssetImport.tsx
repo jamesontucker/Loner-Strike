@@ -24,7 +24,7 @@ export type ImportKind = "model" | "sprite" | "sound";
 export type AssetCredit = { verdict?: "ok" | "ask" | "no" | "stock" | "unknown"; authors?: { name: string }[]; page?: { url: string; name: string } | null; note?: string } | null;
 /** `taken.replaceable`: the file there is one the player added (it can be replaced, `usedBy` naming
  *  the weapons that get the new one); `taken.token`: files picked with the dialog, kept for the answer. */
-export type Imported = { ok?: boolean; replaced?: boolean; path?: string; files?: string[]; credit?: AssetCredit; converted?: string; cancelled?: boolean; taken?: { name: string; suggestion: string; replaceable?: boolean; usedBy?: { name: string; display: string }[]; token?: string }; error?: string };
+export type Imported = { ok?: boolean; replaced?: boolean; path?: string; files?: string[]; credit?: AssetCredit; converted?: string; cancelled?: boolean; taken?: { name: string; suggestion: string; replaceable?: boolean; usedBy?: { name: string; display: string }[]; files?: string[]; token?: string }; error?: string };
 /** How a request is sent again after a taken name: a new name, or replace; `token` the picked files. */
 type Again = { rename?: string; replace?: boolean; token?: string };
 /** `project` is the project file (sent back as it is to copy one in); `projectName` is for people */
@@ -87,7 +87,9 @@ export function useAssetImport(kind: ImportKind, onPicked: (path: string, credit
               },
             }
           : undefined;
-        const question = !taken.replaceable ? tx("theresAlreadyGameBring", { name: taken.name }) : users.length ? tx("takenYoursUsed", { name: taken.name, users: users.join(", ") }) : tx("takenYours", { name: taken.name });
+        // (replacing names every file it writes over or takes away: a model's textures file too)
+        const theirs = taken.files?.length ? taken.files.map((f) => f.replace(/^(models|sprites|sound)\//, "")).join(", ") : taken.name;
+        const question = !taken.replaceable ? tx("theresAlreadyGameBring", { name: taken.name }) : users.length ? tx("takenYoursUsed", { name: theirs, users: users.join(", ") }) : tx("takenYours", { name: theirs });
         const typed = await askText(
           question,
           { label: tx("newName"), value: taken.suggestion, max: 60 },

@@ -56,8 +56,10 @@ export function WeaponModelPicker({ value, onChange, slot, emptyLabel, clearLabe
   };
   const remove = async (m: WeaponModel) => {
     const file = m.path.replace(/^models\//, "");
+    // (every file that goes is named: a model's own textures and sequence files go with it)
+    const files = (m.files?.length ? m.files : [m.path]).map((f) => f.replace(/^models\//, "")).join(", ");
     const users = m.usedBy.map((w) => w.display || w.name);
-    const text = users.length ? tx("modelPick.removeAskUsed", { file, users: users.join(", ") }) : tx("modelPick.removeAsk", { file });
+    const text = users.length ? tx("modelPick.removeAskUsed", { file: files, users: users.join(", ") }) : tx("modelPick.removeAsk", { file: files });
     if (!(await ask(text, { ok: tr("toolsCommon:remove"), danger: true }))) return;
     setRemoving(m.path);
     try {

@@ -137,7 +137,10 @@ pub async fn run(ctx: &Ctx, name: &str, a: &Value) -> Option<Done> {
             }
             let used: Vec<String> = m["usedBy"].as_array().into_iter().flatten().filter_map(|w| w["name"].as_str().map(String::from)).collect();
             let uses = if used.is_empty() { String::new() } else { format!(" The weapons {} use it and go back to their base's own model.", super::prompt::listed(used.iter().map(String::as_str))) };
-            ask(ctx, format!("An AI agent wants to remove the model {} you added from your game (it's backed up).{uses} Allow it?", super::prompt::quoted(p))).await?;
+            // (every file that goes: its own textures and sequence files too)
+            let files: Vec<String> = m["files"].as_array().into_iter().flatten().filter_map(|f| f.as_str().map(String::from)).collect();
+            let files = if files.is_empty() { vec![p.to_string()] } else { files };
+            ask(ctx, format!("An AI agent wants to remove the model {} you added from your game: the files {} go (each is backed up).{uses} Allow it?", super::prompt::quoted(p), super::prompt::listed(files.iter().map(String::as_str)))).await?;
             post(ctx, "/api/tools/assets/remove", json!({"kind": "model", "path": m["path"]})).await
         }
         .await,
