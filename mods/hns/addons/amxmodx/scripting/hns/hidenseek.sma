@@ -213,6 +213,11 @@ new g_HsClaim[HS_MAX_CAND], g_HsRegionsN = -1;
 new g_HsFavor[HS_MAX_CAND];
 new Float:g_fHsClueUpAt[33];
 new g_HsSpotFail[HS_MAX_CAND];
+// (a spot looked at a while ago isn't empty for good: hiders sneak into the corners already searched. Looked at more than
+// this long ago it's to be looked at again - the strong end goes back sooner; 0 never. Classic's survivors on
+// hns_snowtown were at spots looked at earlier in the round, its sweep near complete)
+new Float:g_fHsCheckedAt[HS_MAX_CAND];
+new const Float:g_fHkRecheckAt[HC_LEVELS] = { 35.0, 40.0, 50.0, 60.0, 75.0, 90.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0 };
 // (a seeker sent round to cut a runner off: its own sight of him doesn't pull it back behind him yet)
 new Float:g_fHsSeen[33][3], Float:g_fHsSeenVel[33][3], Float:g_fHsSeenAt[33];
 
@@ -5652,6 +5657,7 @@ hnsseek_round_reset()
 		g_fHbSwept[i] = 0.0;
 		g_HsClaim[i] = 0;
 		g_HsSpotFail[i] = 0;
+		g_fHsCheckedAt[i] = 0.0;
 	}
 	g_HsRegionsN = -1;
 
@@ -6309,14 +6315,28 @@ hnsseek_next(plr)
 			{
 				g_bHsChecked[i] = false;
 				g_fHsMiss[i] = 1.0;
+				g_fHsCheckedAt[i] = 0.0;
 			}
 		}
 
+		new lvlR = g_bChase ? -1 : hnschase_level();
+		new Float:fRecheck = (lvlR >= 0) ? g_fHkRecheckAt[lvlR] : 0.0;
+		new Float:fNowR = get_gametime();
 		for( new i = 0; i < count; i++ )
 		{
 			if( g_bHsChecked[i] )
 			{
-				continue;
+				if( g_fHsCheckedAt[i] <= 0.0 )
+				{
+					g_fHsCheckedAt[i] = fNowR;
+				}
+				if( fRecheck <= 0.0 || fNowR - g_fHsCheckedAt[i] < fRecheck )
+				{
+					continue;
+				}
+				g_bHsChecked[i] = false;
+				g_fHsCheckedAt[i] = 0.0;
+				g_fHsMiss[i] = 1.0;
 			}
 			// (another seeker's claim, while it's still headed there)
 			new cl = g_HsClaim[i];
