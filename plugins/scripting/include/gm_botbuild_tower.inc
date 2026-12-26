@@ -50,6 +50,20 @@ tw_collect()
 			g_TwOwned++
 			g_TwOwner = pev(ent, pev_iuser1)
 			g_TwOwnedEnt = ent
+			if (g_TwOwned <= 3)
+			{
+				new o = g_TwOwner, Float:c[3]
+				pev(ent, pev_absmin, lo)
+				pev(ent, pev_absmax, hi)
+				for (new j = 0; j < 3; j++)
+					c[j] = (lo[j] + hi[j]) * 0.5
+				new Float:org[3]
+				pev(ent, pev_origin, org)
+				log_amx("[botbuild] tower: block %d owned at the build's start by %d (%s, team %d, alive %d, bot %d), mover %d, lock %d, at %.0f %.0f %.0f, origin %.0f %.0f %.0f",
+					ent, o, o >= 1 && o <= MaxClients && is_user_connected(o) ? "connected" : "gone", o >= 1 && o <= MaxClients ? get_user_team(o) : -1,
+					o >= 1 && o <= MaxClients ? is_user_alive(o) : 0, o >= 1 && o <= MaxClients ? is_user_bot(o) : 0, pev(ent, pev_iuser3), pev(ent, pev_iuser4),
+					c[0], c[1], c[2], org[0], org[1], org[2])
+			}
 			continue
 		}
 		pev(ent, pev_absmin, lo)
@@ -607,7 +621,7 @@ tw_tick(Float:now)
 // take no knack, only getting past the builders' shots
 tw_chance(id)
 {
-	return min(90, 25 + get_pcvar_num(g_pZTry) + bot_skill(id) * 6)
+	return min(95, 55 + get_pcvar_num(g_pZTry) + bot_skill(id) * 6)
 }
 
 // Builders that drop off the top in the fight without being killed off it (the log)
@@ -681,12 +695,40 @@ tw_replay(id, s, i, chance)
 // them off its edge to the mesh's floor below the moment the fight started (aztec: 9 off in the first 25 s)
 tw_hold()
 {
+	static Float:last[33][3], bool:seen[33]
 	new Float:p[3]
 	for (new id = 1; id <= MaxClients; id++)
 	{
 		if (!is_user_alive(id) || !human_bot(id) || g_BotBase[id] != g_TwSlot || g_RpBase[id] >= 0)
+		{
+			seen[id] = false
+			tw_solid(id, true)
 			continue
+		}
+		// (before the zombies come, only the ones at their spots are solid: one on its way, up the stair or
+		// across the top, walked into a held one and the brain set the held one aside - off the edge)
+		tw_solid(id, !(bb_build() || bb_prep()) || botnav_status(id) == BN_HOLD)
 		pev(id, pev_origin, p)
+		// (the log: put somewhere else in a tick, not walked - the brain's "out of a stack", a teleport)
+		if (seen[id] && sb_in(TW_I, last[id]) && get_distance_f(p, last[id]) > 40.0)
+		{
+			new Float:q[3], Float:nd = 9999.0, nb
+			for (new o = 1; o <= MaxClients; o++)
+				if (o != id && is_user_alive(o))
+				{
+					pev(o, pev_origin, q)
+					if (get_distance_f(last[id], q) < nd)
+					{
+						nd = get_distance_f(last[id], q)
+						nb = o
+					}
+				}
+			log_amx("[botbuild] tower: builder %d put %.0f away in a tick, from %.0f %.0f %.0f to %.0f %.0f %.0f (held %d, walking %d; nearest player %d at %.0f, solid %d)",
+				id, get_distance_f(p, last[id]), last[id][0], last[id][1], last[id][2], p[0], p[1], p[2], botnav_status(id) == BN_HOLD, g_TwWalk[id], nb, nd,
+				nb ? pev(nb, pev_solid) : 0)
+		}
+		vec_copy(p, last[id])
+		seen[id] = true
 		if (!sb_in(TW_I, p) || !(pev(id, pev_flags) & FL_ONGROUND))
 			continue
 		new c = tw_cell(id, p)
@@ -701,8 +743,22 @@ tw_hold()
 		}
 		g_TwWalk[id] = false
 		if (botnav_status(id) != BN_HOLD)
+		{
 			botnav_hold(id, 0)
+			tw_solid(id, true)
+		}
 	}
+}
+
+// Not solid for the others for a while (set back by the same, and at the round's end)
+tw_solid(id, bool:on)
+{
+	static bool:off[33]
+	if (on == !off[id])
+		return
+	off[id] = !on
+	if (is_user_alive(id))
+		set_pev(id, pev_solid, on ? SOLID_SLIDEBOX : SOLID_NOT)
 }
 
 // The spots on top: a grid a player's room apart, 20 in from the edges, none where the way comes up
@@ -734,7 +790,22 @@ tw_cell(id, const Float:p[3])
 			had = o != id && g_TwCellOf[o] == c && is_user_alive(o)
 		if (had || !tw_floored(c))
 			continue
+		// (a way there past nobody standing: one walked into another the brain set one of them aside, off the edge)
 		new Float:d = dist2d(p, g_TwCell[c])
+		for (new o = 1; o <= MaxClients; o++)
+		{
+			if (o == id || !is_user_alive(o))
+				continue
+			new Float:q[3]
+			pev(o, pev_origin, q)
+			q[2] = p[2]
+			new Float:a[3], Float:b[3]
+			vec_copy(p, a)
+			vec_copy(g_TwCell[c], b)
+			b[2] = p[2]
+			if (sb_seg_dist(q, a, b) < 34.0)
+				d += 500.0
+		}
 		if (d < bd)
 		{
 			bd = d

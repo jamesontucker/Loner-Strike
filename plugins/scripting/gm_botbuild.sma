@@ -1453,8 +1453,12 @@ lost_look(id, Float:now)
 	next[id] = now + 1.0
 	new Float:p[3]
 	pev(id, pev_origin, p)
-	new a = botnav_area_at(p)
-	if (a < 0 || a >= g_AN || g_DH[a] >= 0.0 || g_DZ[a] >= 0.0)
+	new a = botnav_area_at(p), g = pev(id, pev_groundentity), cls[12]
+	if (g > MaxClients && pev_valid(g))
+		pev(g, pev_classname, cls, charsmax(cls))
+	// (one standing on blocks is on a base, not lost: the builders on a tower's top were sent back to the
+	// spawn 10 s into the build - the area under them one nobody walks to)
+	if (a < 0 || a >= g_AN || g_DH[a] >= 0.0 || g_DZ[a] >= 0.0 || equal(cls, "func_wall") || (g_TwSlot >= 0 && sb_in(TW_I, p)))
 	{
 		since[id] = now
 		return
