@@ -59,7 +59,7 @@ Template LSFriend
 	...every attribute set...
 End
 
-LSFriend Nap
+LSFriend "Nap"
 	Skill = 57
 	Aggression = 40
 	Teamwork = 70
@@ -67,6 +67,8 @@ LSFriend Nap
 	VoicePitch = 100
 End
 ```
+The name is quoted (as Career's are): the game splits words on spaces, and an unquoted name with a space
+stops the whole file there (2.0.1 fix: only the friends before it loaded, and the bot count fell to theirs).
 Skill comes from the card's stats the same way a Career night does it (`career::night::profile_skill`, `guns`), so a
 friend is never stronger than a stranger with the same numbers.
 
