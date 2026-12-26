@@ -10,7 +10,7 @@ import { BusyButton, Info } from "../../../ui";
 import { sectionLabel } from "../botchat/chatWords";
 import { errorText } from "../common/api";
 import { fmtLanguage, fmtList, fmtNumber, tr, useLang, type Vars } from "../../../i18n";
-import { NumInput } from "../../../numInput";
+import { NumBox } from "../../../numberSlider";
 import { hobbyUses, hobbyWords, type Catalog, type Hobby, type HobbyEdits, type HobbyUses, type People, type Problem } from "./peopleApi";
 import { archLabel, HOBBY_GROUPS, hobbyGroup, hobbyGroupLabel, hobbyId, hobbyLabel, hobbyModsText, TRAIT_WORDS, word } from "./words";
 const tx = (k: string, v?: Vars) => tr(`hobbies.${k}`, v, "people");
@@ -261,7 +261,7 @@ export function Hobbies({ people, catalog, problems, saved, ownWords, edits, onC
                   <span className="muted pp-hob-commonlabel">{tx("howCommon")}</span>
                   <span className="pp-num">
                     <input type="range" min={0} max={100} value={h.weight} aria-label={tx("howCommonFor", { name: label(h.id) })} onChange={(e) => setHobby(h.id, { weight: Number(e.target.value) })} />
-                    <NumInput className="search pp-numbox" min={0} max={100} whole value={h.weight} aria-label={tx("howCommonNumber", { name: label(h.id) })} onChange={(weight) => setHobby(h.id, { weight })} />
+                    <NumBox className="nsl-fill pp-numbox" min={0} max={100} value={h.weight} label={tx("howCommonNumber", { name: label(h.id) })} onChange={(weight) => setHobby(h.id, { weight })} />
                   </span>
                   <span className="muted pp-hob-share">{h.weight === 0 ? tx("onlyFixed") : tx("aboutIn100", { n: fmtNumber(share, { maximumFractionDigits: share < 1 ? 1 : 0 }) })}</span>
                 </label>

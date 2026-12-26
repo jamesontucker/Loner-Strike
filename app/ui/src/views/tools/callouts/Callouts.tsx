@@ -11,6 +11,7 @@ import { useDirty, useNav } from "../../../store";
 import { useToolArg } from "../../../stores/tools";
 import { useReportAddress } from "../common/address";
 import { Banner, BusyButton, Info, LoadError, Segmented, useAskText, useConfirm, useToast } from "../../../ui";
+import { NumBox } from "../../../numberSlider";
 import { Empty, Loading } from "../common";
 import { MapBrowser, NAV_MAP_FILTERS, rememberMap } from "../common/MapBrowser";
 import { ActionBar } from "../common/ActionBar";
@@ -411,8 +412,8 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
               {tx("floors")} <Info text={tx("showAreasBetweenTwo")} />
               {floorsCut && <button className="btn small co-all" onClick={() => setZRange(zLimits)}>{tx("all")}</button>}
             </h3>
-            <label className="co-range"><span className="small-note">{tx("from")}</span><input type="range" min={zLimits[0]} max={zLimits[1]} value={zRange[0]} aria-label={tx("lowestFloorShown")} onChange={(e) => setZRange([Math.min(+e.target.value, zRange[1]), zRange[1]])} /><span className="co-num">{zRange[0]}</span></label>
-            <label className="co-range"><span className="small-note">{tx("to")}</span><input type="range" min={zLimits[0]} max={zLimits[1]} value={zRange[1]} aria-label={tx("highestFloorShown")} onChange={(e) => setZRange([zRange[0], Math.max(+e.target.value, zRange[0])])} /><span className="co-num">{zRange[1]}</span></label>
+            <label className="co-range"><span className="small-note">{tx("from")}</span><input type="range" min={zLimits[0]} max={zLimits[1]} value={zRange[0]} aria-label={tx("lowestFloorShown")} onChange={(e) => setZRange([Math.min(+e.target.value, zRange[1]), zRange[1]])} /><NumBox className="co-num" value={zRange[0]} min={zLimits[0]} max={zLimits[1]} label={tx("lowestFloorShown")} onChange={(n) => setZRange([Math.min(n, zRange[1]), zRange[1]])} /></label>
+            <label className="co-range"><span className="small-note">{tx("to")}</span><input type="range" min={zLimits[0]} max={zLimits[1]} value={zRange[1]} aria-label={tx("highestFloorShown")} onChange={(e) => setZRange([zRange[0], Math.max(+e.target.value, zRange[0])])} /><NumBox className="co-num" value={zRange[1]} min={zLimits[0]} max={zLimits[1]} label={tx("highestFloorShown")} onChange={(n) => setZRange([zRange[0], Math.max(n, zRange[0])])} /></label>
           </section>
 
           <p className="small-note muted co-foot">

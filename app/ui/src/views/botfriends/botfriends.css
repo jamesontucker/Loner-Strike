@@ -52,7 +52,7 @@
 .bf-make-grid :is(input, select), .bf-make-traits select { min-width: 0; width: 100%; box-sizing: border-box; height: 34px; padding: 4px 8px; font-size: 15px; color: var(--bone); background: var(--bg); box-shadow: var(--sunken); border: 0; border-radius: 2px; }
 .bf-make-traits { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px 12px; }
 .bf-make-stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px 18px; }
-.bf-make-stat { display: grid; grid-template-columns: 90px minmax(0, 1fr) 32px; align-items: center; gap: 8px; font-size: 14px; }
+.bf-make-stat { display: grid; grid-template-columns: 90px minmax(0, 1fr) max-content; align-items: center; gap: 8px; font-size: 14px; }
 .bf-make-stat b { text-align: end; }
 .bf-rule { padding: 8px 10px; border-inline-start: 3px solid var(--signal); background: var(--bg); font-size: 14px; }
 .bf-over { color: var(--warn); font-weight: 600; }

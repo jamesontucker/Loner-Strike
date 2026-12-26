@@ -9,6 +9,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { BusyButton, Info, Sheet } from "../../../ui";
 import { NumInput } from "../../../numInput";
+import { NumBox } from "../../../numberSlider";
 import { serverText, tr } from "../../../i18n";
 import type { Vec3 } from "../viewer/coords";
 import { texUrl } from "./editorApi";
@@ -418,7 +419,7 @@ export function TerrainOptions() {
           <label title={tr("editor:terrain.radiusTip")}>
             {tr("editor:terrain.radius")}
             <input type="range" min={16} max={2048} step={16} value={t.radius} onChange={(e) => t.set({ radius: Number(e.target.value) })} aria-label={tr("editor:terrain.radius")} />
-            <NumInput className="terrain-num" min={8} max={8192} value={t.radius} onChange={(radius) => t.set({ radius })} />
+            <NumBox className="terrain-num nsl-fill" min={8} max={8192} step={16} snap={1} value={t.radius} label={tr("editor:terrain.radius")} onChange={(radius) => t.set({ radius })} />
           </label>
         </>
       )}
@@ -427,12 +428,12 @@ export function TerrainOptions() {
           <label title={tr("editor:terrain.strengthTip")}>
             {tr("editor:terrain.strength")}
             <input type="range" min={0.05} max={1} step={0.05} value={t.strength} onChange={(e) => t.set({ strength: Number(e.target.value) })} aria-label={tr("editor:terrain.strength")} />
-            <span className="mono terrain-val">{Math.round(t.strength * 100)}%</span>
+            <NumBox value={t.strength} min={0.05} max={1} step={0.05} scale={100} suffix="%" label={tr("editor:terrain.strength")} onChange={(strength) => t.set({ strength })} />
           </label>
           <label title={tr("editor:terrain.falloffTip")}>
             {tr("editor:terrain.falloff")}
             <input type="range" min={0} max={1} step={0.05} value={t.falloff} onChange={(e) => t.set({ falloff: Number(e.target.value) })} aria-label={tr("editor:terrain.falloff")} />
-            <span className="mono terrain-val">{Math.round(t.falloff * 100)}%</span>
+            <NumBox value={t.falloff} min={0} max={1} step={0.05} scale={100} suffix="%" label={tr("editor:terrain.falloff")} onChange={(falloff) => t.set({ falloff })} />
           </label>
           {t.brush === "flatten" && (
             <label title={tr("editor:terrain.flatTip")}>

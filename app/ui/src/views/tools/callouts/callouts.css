@@ -34,7 +34,7 @@
 .co-issue.bad { border-left-color: var(--weak); }
 .co-issue.warn { border-left-color: var(--warn); }
 .co-issue .row { gap: 6px; }
-.co-range { display: grid; grid-template-columns: 3em minmax(0, 1fr) 4ch; align-items: center; gap: 6px; }
+.co-range { display: grid; grid-template-columns: 3em minmax(0, 1fr) max-content; align-items: center; gap: 6px; }
 .co-range input { min-width: 0; width: 100%; }
 .co-num { font-size: 13px; color: var(--bone-dim); text-align: right; font-variant-numeric: tabular-nums; }
 .co-all { margin-left: auto; }

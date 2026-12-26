@@ -8,6 +8,7 @@ import { useMemo, useState } from "react";
 import { postJson } from "../../../api";
 import { tr, useT } from "../../../i18n";
 import { BusyButton, Info, SexPick, useToast } from "../../../ui";
+import { NumBox } from "../../../numberSlider";
 import { useMaps } from "../../../queries";
 import { archLabel, word } from "../../tools/people/words";
 import { Crest, surprise } from "../art";
@@ -272,7 +273,7 @@ export default function LeagueEditor({ value, onChange, choices, lockedKey, show
                     <div className="lge-str">
                       <span className="rooms-lab">{t("leagueEditor.strength")}<Info text={t("leagueEditor.strengthInfo")} /></span>
                       <input type="range" min={choices.strength[0]} max={choices.strength[1]} value={clan.strength} aria-label={t("leagueEditor.strength")} onChange={(e) => setClan({ strength: Number(e.target.value) })} />
-                      <b>{clan.strength}</b>
+                      <b><NumBox value={clan.strength} min={choices.strength[0]} max={choices.strength[1]} label={t("leagueEditor.strength")} onChange={(strength) => setClan({ strength })} /></b>
                       <BusyButton className="btn" busy={working === "strength"} busyLabel={t("leagueEditor.working")} label={t("leagueEditor.setStrength")} disabled={!clan.players.length || !!working} onClick={() => void server("strength", f, { strength: [clan.key, clan.strength] })} />
                     </div>
                     {!isSparring && <button type="button" className="link inline lge-remove" onClick={removeClan}>{t("leagueEditor.removeClan")}</button>}
@@ -347,7 +348,7 @@ export default function LeagueEditor({ value, onChange, choices, lockedKey, show
                         <label key={k} className="lge-sk">
                           <span>{t(`leagueEditor.stat.${k}`)}</span>
                           <input type="range" min={k === "aggression" ? 0 : choices.stat[0]} max={k === "aggression" ? 100 : choices.stat[1]} value={player.stats[k]} onChange={(e) => setStat(k, Number(e.target.value))} aria-label={t(`leagueEditor.stat.${k}`)} />
-                          <b>{player.stats[k]}</b>
+                          <b><NumBox value={player.stats[k]} min={k === "aggression" ? 0 : choices.stat[0]} max={k === "aggression" ? 100 : choices.stat[1]} label={t(`leagueEditor.stat.${k}`)} onChange={(n) => setStat(k, n)} /></b>
                         </label>
                       ))}
                       <p className="rooms-small rooms-dim">{t("leagueEditor.skillsNote")}</p>

@@ -296,7 +296,7 @@ test("the customizer's live preview follows every setting before saving; the sav
   await cz.locator('[data-opt="lofi"] input').uncheck();
   await expect(amp).toContainText("HI-FI");
   // (a range input: set as a person's drag would, through React's input event)
-  await cz.locator(".ms-volrow input").evaluate((el) => {
+  await cz.locator(".ms-volrow input[type=range]").evaluate((el) => {
     Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(el, "70");
     el.dispatchEvent(new Event("input", { bubbles: true }));
   });

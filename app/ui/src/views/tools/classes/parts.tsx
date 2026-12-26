@@ -3,6 +3,7 @@
 
 import { useEffect, useId, useState, type ReactNode } from "react";
 import { Sheet } from "../../../ui";
+import { NumBox } from "../../../numberSlider";
 import type { Problem } from "./classesApi";
 import { serverText, tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "classes");
@@ -50,13 +51,10 @@ export function Slide({ label, value, min, max, top, step = 1, scale = 1, unit, 
   onChange: (v: number) => void;
 }) {
   const id = useId();
-  // (what's being typed stays as typed: "1." on the way to 1.5)
-  const [typed, setTyped] = useState<string | null>(null);
   const end = top ?? max;
   const ok = Number.isFinite(value);
   // (0.1 * 3 is 0.30000000000000004: what's saved is the number shown)
   const tidy = (n: number) => Number((n / scale).toFixed(4));
-  const shown = ok ? Number((value * scale).toFixed(2)) : "";
   const at = normal === undefined ? null : (normal - min) / (end - min);
   return (
     <div className="cl-slide">
@@ -64,13 +62,13 @@ export function Slide({ label, value, min, max, top, step = 1, scale = 1, unit, 
         <label htmlFor={id}>{label}</label>
         {says && <span className="cl-says">{says}</span>}
         <span className="cl-num">
-          <input className="search" type="number" min={Number((min * scale).toFixed(4))} max={Number((max * scale).toFixed(4))} step={step * scale} value={typed ?? shown} aria-label={tx("numberFor", { label })} onBlur={() => setTyped(null)} onChange={(e) => (setTyped(e.target.value), onChange(e.target.value === "" ? NaN : tidy(Number(e.target.value))))} />
+          <NumBox value={value} min={min} max={max} step={step} scale={scale} label={tx("numberFor", { label })} valueText={says} onChange={onChange} />
           {unit && <span>{unit}</span>}
         </span>
       </div>
       <div className="cl-track">
         {at !== null && at >= 0 && at <= 1 && <i style={{ insetInlineStart: `calc(8px + ${at} * (100% - 16px))` }} title={tx("normalHere")} />}
-        <input id={id} type="range" min={min * scale} max={end * scale} step={step * scale} value={ok ? Math.min(Math.max(value, min), end) * scale : min * scale} aria-valuetext={says} onChange={(e) => (setTyped(null), onChange(tidy(Number(e.target.value))))} />
+        <input id={id} type="range" min={min * scale} max={end * scale} step={step * scale} value={ok ? Math.min(Math.max(value, min), end) * scale : min * scale} aria-valuetext={says} onChange={(e) => onChange(tidy(Number(e.target.value)))} />
       </div>
       <Problems list={problems} />
     </div>

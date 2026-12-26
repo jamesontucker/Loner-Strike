@@ -8,6 +8,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { getJson } from "../../api";
 import { Trans, useT } from "../../i18n";
 import { BusyButton, Info, Skeleton } from "../../ui";
+import { NumBox } from "../../numberSlider";
 import { Crest } from "./art";
 import { Term } from "./glossary";
 import { Portrait } from "./models";
@@ -294,6 +295,8 @@ export default function NewCareer({ start: begin, importCareer, busy, cancel }: 
               <span>{t("people.men")}</span>
               <input type="range" min={0} max={100} step={5} value={women} aria-label={t("people.slider")} aria-valuetext={t("people.value", { women, men: 100 - women })} onChange={(e) => setWomen(Number(e.target.value))} />
               <span>{t("people.women")}</span>
+              {/* (the share of women, as the slider; the line under it says both) */}
+              <NumBox value={women} min={0} max={100} step={5} suffix="%" label={t("people.slider")} valueText={t("people.value", { women, men: 100 - women })} onChange={setWomen} />
               <output className="rooms-dim">{t("people.value", { women, men: 100 - women })}</output>
             </div>
             <p className="rooms-small rooms-dim">{t("people.written")}</p>

@@ -58,7 +58,7 @@
 .coop-bar i { display: block; height: 8px; background: var(--signal); box-shadow: inset 0 0 0 1px #20241b; }
 .coop-bar i.up { background: var(--ok); }
 .coop-bar b { text-align: right; }
-.coop-slider { display: grid; grid-template-columns: 100px minmax(0, 1fr) 40px; gap: 8px; align-items: center; font-size: 13px; margin: 3px 0; }
+.coop-slider { display: grid; grid-template-columns: 100px minmax(0, 1fr) max-content; gap: 8px; align-items: center; font-size: 13px; margin: 3px 0; }
 .coop-wrap { flex-wrap: wrap; }
 @media (max-width: 640px) {
   .coop-table thead { display: none; }

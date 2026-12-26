@@ -10,6 +10,7 @@ import { SideNav } from "../../../SideNav";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Banner, BusyButton, Info, LoadError, Segmented, SexPick, useConfirm, useToast } from "../../../ui";
+import { NumBox } from "../../../numberSlider";
 import { ActionBar } from "../common/ActionBar";
 import { Empty, Loading, Row, Rows } from "../common";
 import { errorText, useBusy } from "../common/api";
@@ -24,7 +25,6 @@ import { Played } from "./Played";
 import { takePeopleEdit } from "./editLink";
 import { ageBand, useVoices, voiceFits } from "../../career/more/VoicePick";
 import { fmtList, fmtNumber, fmtPercent, serverText, tr, Trans, type Vars } from "../../../i18n";
-import { NumInput } from "../../../numInput";
 import { useDirty, useSaveOnQuit } from "../../../store";
 import { useLeaveFor } from "../common/shell";
 const tx = (k: string, v?: Vars) => tr(k, v, "people");
@@ -110,7 +110,7 @@ function KindForm({ arch, index, people, catalog, groups, problems, who, hobbyNa
         <Row name={tx("weight")} info={tx("biggerMoreCommonKinds")} note={arch.weight === 0 ? tx("neverPickedNewBot") : tx("about100NewBots", { share: fmtNumber(share, { minimumFractionDigits: share < 1 ? 1 : 0, maximumFractionDigits: share < 1 ? 1 : 0 }) })}>
           <span className="pp-num">
             <input type="range" min={0} max={120} value={Math.min(arch.weight, 120)} aria-label={tx("weight")} onChange={(e) => onChange({ ...arch, weight: Number(e.target.value) })} />
-            <NumInput className="search pp-numbox" min={0} max={1000} whole value={arch.weight} aria-label={tx("weightNumber")} onChange={(weight) => onChange({ ...arch, weight })} />
+            <NumBox className="nsl-fill pp-numbox" min={0} max={1000} bigStep={10} value={arch.weight} label={tx("weightNumber")} onChange={(weight) => onChange({ ...arch, weight })} />
           </span>
         </Row>
         <Row name={tx("name")} note={tx("lettersDigitsBotsRemember")}>
@@ -207,6 +207,8 @@ function WeightsTab({ people, catalog, problems, onChange }: { people: PeopleMod
                 <label key={v} className="pp-weight-row">
                   <span className="pp-weight-name">{word(v)}</span>
                   <input type="range" min={0} max={100} value={Math.min(100, vals[i])} aria-label={tx("common", { word: word(v) })} onChange={(e) => set(i, Number(e.target.value))} />
+                  {/* (the weight itself; the share beside it is what it comes to among the others) */}
+                  <NumBox value={vals[i]} min={0} max={100} label={tx("common", { word: word(v) })} onChange={(n) => set(i, n)} />
                   <span className="muted pp-pct">{Math.round((vals[i] / sum) * 100)}%</span>
                 </label>
               ))}

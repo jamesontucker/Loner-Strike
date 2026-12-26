@@ -9,6 +9,7 @@
 import { useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
 import { useT } from "../../../i18n";
 import { BusyButton, useToast } from "../../../ui";
+import { NumBox } from "../../../numberSlider";
 import type { TabProps } from "../tabProps";
 import { bumpSiteFile, siteFileUrl, useMoreAct } from "./api";
 import { bannerImage, membersOf, posesOf, siteSlogan, SiteWeb, type T } from "./ClanSite";
@@ -258,7 +259,7 @@ export default function SiteCustomizer({ view, setView, openTab }: TabProps) {
             <div className="ms-volrow">
               <span>{t("moreSite.custom.volume")}</span>
               <input type="range" min={0} max={100} value={d.music.volume} disabled={!radio} aria-label={t("moreSite.custom.volume")} onChange={(e) => setMusic({ volume: Number(e.target.value) })} />
-              <span>{d.music.volume}</span>
+              <NumBox value={d.music.volume} min={0} max={100} disabled={!radio} label={t("moreSite.custom.volume")} onChange={(volume) => setMusic({ volume })} />
             </div>
             {muted && <p className="ms-hint" style={{ paddingLeft: 12 }}>{t("moreSite.custom.mutedNote")}</p>}
             <label data-opt="avatars">

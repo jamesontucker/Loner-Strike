@@ -6,6 +6,7 @@ import { botsNote, botTarget, type Online, type Setting } from "../types";
 /** Keys that move a range input: only these send the new bot count. */
 const SLIDER_KEYS = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End", "PageUp", "PageDown"];
 import { Banner, BusyButton, Info, SectionHead, useCommand, useConfirm } from "../ui";
+import { NumBox } from "../numberSlider";
 import { SeeAlso } from "../crossLinks";
 import { BotCommands } from "./BotCommands";
 import { BotSprays } from "./BotSprays";
@@ -370,7 +371,19 @@ function BotsPage({ data, refresh, saved, talkExtra, own = false }: { data: Onli
         />
         <button type="button" className="btn step" aria-label={tr("bots:more")} disabled={countBusy || count >= most} aria-busy={countBusy || undefined} onClick={() => step(1)}>+</button>
         </div>
-        <output htmlFor="botCount">{count}</output>
+        <span className="slider-out">
+          <NumBox
+            value={count}
+            min={0}
+            max={most}
+            label={tr("bots:count")}
+            busy={countBusy}
+            describedBy={note ? "botCountNote" : undefined}
+            onChange={sendCount}
+            // (arrows: as the + and - buttons, sent after a short quiet moment)
+            onStep={(n) => step(n - count)}
+          />
+        </span>
         <span className="muted" aria-live="polite" id="botCountNote">
           {countBusy ? (
             <>
@@ -451,6 +464,13 @@ function PersonalitySlider({ setting, refresh, nextGame }: { setting: Setting; r
     }, tr("bots:personality.saving"));
   };
   const saving = busy(key);
+  /** the slider moved (or an arrow in the box): sent after a quiet moment, or when it's let go */
+  const slide = (n: number) => {
+    setDraft(n);
+    // screen readers and switch controls change it without pointer or key events
+    clearTimeout(settle.current);
+    settle.current = window.setTimeout(() => save(n), 700);
+  };
   return (
     <div className="slider-row wide-out">
       <label htmlFor="botPersonality">
@@ -468,18 +488,25 @@ function PersonalitySlider({ setting, refresh, nextGame }: { setting: Setting; r
           // stays usable while saving, so it keeps focus: a newer value goes after the save
           aria-busy={saving || undefined}
           aria-valuetext={tr(`bots:personality.valueText.${strengthId(value)}`, { value })}
-          onChange={(e) => {
-            const n = +e.target.value;
-            setDraft(n);
-            // screen readers and switch controls change it without pointer or key events
-            clearTimeout(settle.current);
-            settle.current = window.setTimeout(() => save(n), 700);
-          }}
+          onChange={(e) => slide(+e.target.value)}
           onPointerUp={() => save(value)}
           onKeyUp={(e) => SLIDER_KEYS.includes(e.key) && save(value)}
         />
       </div>
-      <output htmlFor="botPersonality">{value}%</output>
+      <span className="slider-out">
+        <NumBox
+          value={value}
+          min={0}
+          max={200}
+          step={10}
+          suffix="%"
+          label={tr("bots:personality.label")}
+          valueText={tr(`bots:personality.valueText.${strengthId(value)}`, { value })}
+          busy={saving}
+          onChange={save}
+          onStep={slide}
+        />
+      </span>
       <span className="muted" aria-live="polite">
         {saving ? (
           <>
@@ -529,9 +556,14 @@ export function TalkSlider({ setting, refresh, nextGame }: { setting: Setting; r
     }, tr("bots:talk.saving"));
   };
   const saving = busy(key);
+  const slide = (n: number) => {
+    setDraft(n);
+    clearTimeout(settle.current);
+    settle.current = window.setTimeout(() => save(n), 700);
+  };
   const mix = value <= 0 ? tr("bots:talk.never") : value >= 100 ? tr("bots:talk.always") : tr("bots:talk.mix", { talk: value, type: 100 - value });
   return (
-    <div className="slider-row no-out" data-talk>
+    <div className="slider-row wide-out" data-talk>
       <label htmlFor="botTalk">
         {tr("bots:talk.label")}
         <Info text={tr("bots:talk.info")} />
@@ -547,17 +579,16 @@ export function TalkSlider({ setting, refresh, nextGame }: { setting: Setting; r
           value={value}
           aria-busy={saving || undefined}
           aria-valuetext={mix}
-          onChange={(e) => {
-            const n = +e.target.value;
-            setDraft(n);
-            clearTimeout(settle.current);
-            settle.current = window.setTimeout(() => save(n), 700);
-          }}
+          onChange={(e) => slide(+e.target.value)}
           onPointerUp={() => save(value)}
           onKeyUp={(e) => SLIDER_KEYS.includes(e.key) && save(value)}
         />
         <span className="muted" aria-hidden="true">{tr("bots:talk.talk")}</span>
       </div>
+      {/* (the box is the share that's talked: the words beside it say both) */}
+      <span className="slider-out">
+        <NumBox value={value} min={0} max={100} step={5} suffix="%" label={tr("bots:talk.label")} valueText={mix} busy={saving} onChange={save} onStep={slide} />
+      </span>
       <span className="muted" aria-live="polite">
         {saving ? (
           <>
@@ -609,9 +640,14 @@ function WomenSlider({ setting, refresh, nextGame }: { setting: Setting; refresh
     }, tr("bots:women.saving"));
   };
   const saving = busy(key);
+  const slide = (n: number) => {
+    setDraft(n);
+    clearTimeout(settle.current);
+    settle.current = window.setTimeout(() => save(n), 700);
+  };
   const mix = tr("bots:women.mix", { men: 100 - value, women: value });
   return (
-    <div className="slider-row no-out">
+    <div className="slider-row wide-out">
       <label htmlFor="botWomen">
         {tr("bots:women.label")}
         <Info text={tr("bots:women.info")} />
@@ -627,17 +663,16 @@ function WomenSlider({ setting, refresh, nextGame }: { setting: Setting; refresh
           value={value}
           aria-busy={saving || undefined}
           aria-valuetext={mix}
-          onChange={(e) => {
-            const n = +e.target.value;
-            setDraft(n);
-            clearTimeout(settle.current);
-            settle.current = window.setTimeout(() => save(n), 700);
-          }}
+          onChange={(e) => slide(+e.target.value)}
           onPointerUp={() => save(value)}
           onKeyUp={(e) => SLIDER_KEYS.includes(e.key) && save(value)}
         />
         <span className="muted" aria-hidden="true">{tr("bots:women.women")}</span>
       </div>
+      {/* (the box is the share of women: the words beside it say both) */}
+      <span className="slider-out">
+        <NumBox value={value} min={0} max={100} step={5} suffix="%" label={tr("bots:women.label")} valueText={mix} busy={saving} onChange={save} onStep={slide} />
+      </span>
       <span className="muted" aria-live="polite">
         {saving ? (
           <>

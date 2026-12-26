@@ -50,7 +50,7 @@
 .lge-bar i { display: block; height: 100%; background: var(--signal); }
 .lge-acts { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
 .lge-pl { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 14px; margin-top: 10px; background: var(--side, #353c2f); box-shadow: var(--sunken); padding: 12px; }
-.lge-sk { display: grid; grid-template-columns: 86px minmax(0, 1fr) 30px; gap: 8px; align-items: center; font-size: 14px; margin: 3px 0; }
+.lge-sk { display: grid; grid-template-columns: 86px minmax(0, 1fr) max-content; gap: 8px; align-items: center; font-size: 14px; margin: 3px 0; }
 .lge-sk b { text-align: right; font-variant-numeric: tabular-nums; }
 .lge-foot { display: grid; gap: 6px; }
 .lge-io { display: flex; gap: 6px; flex-wrap: wrap; }

@@ -7,6 +7,7 @@ import { Fragment, useCallback, useEffect, useState } from "react";
 import { getJson, postJson, useActions, ON_THIS_COMPUTER } from "../../../api";
 import { fmtDate, tr, useT } from "../../../i18n";
 import { BusyButton, SexPick, useConfirm, useToast } from "../../../ui";
+import { NumBox } from "../../../numberSlider";
 import { useNav } from "../../../store";
 import { Portrait } from "../models";
 import type { Card, FriendView, Joined, JoinedView } from "./types";
@@ -414,9 +415,9 @@ function MakePlayer({ v, act, busy, edit }: { v: FriendView; act: Act; busy: (k:
         <>
           <div className="k">{t("make.points", { left, cap: v.budget.cap })}</div>
           {(["aim", "reflexes", "nerve", "teamwork", "utility"] as const).map((k) => (
-            <label key={k} className="coop-slider">{tr(`career:lineup.${k}`)}<input type="range" min={v.budget.min} max={v.budget.max} value={s[k]} onChange={(e) => set(k, Number(e.target.value))} /><b>{s[k]}</b></label>
+            <label key={k} className="coop-slider">{tr(`career:lineup.${k}`)}<input type="range" min={v.budget.min} max={v.budget.max} value={s[k]} aria-label={tr(`career:lineup.${k}`)} onChange={(e) => set(k, Number(e.target.value))} /><b><NumBox value={s[k]} min={v.budget.min} max={v.budget.max} label={tr(`career:lineup.${k}`)} onChange={(n) => set(k, n)} /></b></label>
           ))}
-          <label className="coop-slider">{tr("career:lineup.aggression")}<input type="range" min={0} max={100} value={s.aggression} onChange={(e) => setS({ ...s, aggression: Number(e.target.value) })} /><b>{s.aggression}</b></label>
+          <label className="coop-slider">{tr("career:lineup.aggression")}<input type="range" min={0} max={100} value={s.aggression} aria-label={tr("career:lineup.aggression")} onChange={(e) => setS({ ...s, aggression: Number(e.target.value) })} /><b><NumBox value={s.aggression} min={0} max={100} label={tr("career:lineup.aggression")} onChange={(n) => setS({ ...s, aggression: n })} /></b></label>
           <p className="rooms-small rooms-dim">{t("make.note")}</p>
         </>
       )}

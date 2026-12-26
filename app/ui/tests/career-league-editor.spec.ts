@@ -91,7 +91,7 @@ test("New career: a league of your own, edited, goes with the request", async ({
   const pl = clan.locator("[data-player-editor]");
   await pl.locator("[data-player-name]").fill("rAzOr");
   await pl.getByLabel("Real name").fill("Pete K.");
-  await pl.getByLabel("Aim", { exact: true }).fill("91");
+  await pl.getByRole("slider", { name: "Aim", exact: true }).fill("91");
   await pl.getByLabel("Talk").selectOption("chatty");
   await expect(clan.locator(".lge-tbl")).toContainText("rAzOr");
   await expect(clan.locator(".lge-tbl")).toContainText("Pete K.");

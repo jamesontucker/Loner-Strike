@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useActions } from "../../api";
 import { serverText, tr, useT } from "../../i18n";
 import { BusyButton, Info, SexPick, useConfirm, useToast } from "../../ui";
+import { NumBox } from "../../numberSlider";
 import { BUDGET, exportCard, failed, fileName, GUNS, POSITIONS, saveFile, SKILLS, useBotFriends, useFriendsPost, when, type BotFriend, type Card } from "./api";
 import { archLabel, TRAIT_WORDS, word } from "../tools/people/words";
 import "./botfriends.css";
@@ -203,7 +204,7 @@ function MakeFriend({ archetypes, catalog, onDone }: { archetypes: string[]; cat
           <label key={k} className="bf-make-stat">
             <span>{t(`stats.${k}`)}</span>
             <input type="range" aria-label={t(`stats.${k}`)} min={k === "aggression" ? 0 : 20} max={k === "aggression" ? 100 : 95} value={stats[k]} onChange={(e) => setStats({ ...stats, [k]: Number(e.target.value) })} />
-            <b>{stats[k]}</b>
+            <b><NumBox value={stats[k]} min={k === "aggression" ? 0 : 20} max={k === "aggression" ? 100 : 95} label={t(`stats.${k}`)} onChange={(n) => setStats({ ...stats, [k]: n })} /></b>
           </label>
         ))}
       </div>

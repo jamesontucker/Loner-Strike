@@ -80,3 +80,4 @@
 
 /* "Screen" and "Zoom" before their choices under the preview */
 .pc-labelled { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
+.pc-num > .nsl-box { width: 80px; }

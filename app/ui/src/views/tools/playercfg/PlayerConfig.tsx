@@ -8,6 +8,7 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { Banner, Info, LoadError, Segmented, Sheet, Switch, useConfirm, useToast } from "../../../ui";
+import { NumBox } from "../../../numberSlider";
 import { Loading, Row, Rows } from "../common";
 import { ActionBar } from "../common/ActionBar";
 import { errorText, useBusy } from "../common/api";
@@ -32,11 +33,12 @@ const fromHex = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 
 
 /** A number with a slider beside it. */
 function NumberField({ value, onChange, min, max, step, label, unit }: { value: string; onChange: (v: string) => void; min: number; max: number; step: number; label: string; unit?: string }) {
-  const n = Number(value);
+  const n = value == null || String(value).trim() === "" ? NaN : Number(value);
   return (
     <span className="pc-num">
       <input type="range" min={min} max={max} step={step} value={Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : min} aria-label={label} onChange={(e) => onChange(e.target.value)} />
-      <input type="number" className="search pc-num-box" min={min} max={max} step={step} value={value} aria-label={tx("number", { label })} onChange={(e) => onChange(e.target.value)} />
+      {/* (any number in range, as typed in the game's console: a sensitivity of 1.125 stays 1.125) */}
+      <NumBox className="nsl-fill pc-num-box" value={n} min={min} max={max} step={step} snap={0} digits={step < 1 ? 4 : 0} label={tx("number", { label })} onChange={(v) => onChange(String(v))} />
       {unit && <span className="muted">{unit}</span>}
     </span>
   );
