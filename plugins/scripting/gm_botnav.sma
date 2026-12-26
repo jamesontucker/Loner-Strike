@@ -264,7 +264,7 @@ new bool:g_WasFly[33]
 // (botnav_debug: every fall that hurts, with what was driving the bot - for the fall counts of an A/B)
 new Float:g_FallFrom[33][3], bool:g_FallAir[33], bool:g_FallLad[33], g_FallSt[33], bool:g_FallRel[33], g_FallWpLad[33]
 new g_CmdBtn[33], Float:g_CmdFwd[33], Float:g_CmdSide[33], Float:g_CmdAng[33][3], bool:g_FlyNow[33]
-new g_FailRun[33], Float:g_ArrFoeAt[33]
+new g_FailRun[33], Float:g_ArrFoeAt[33], Float:g_PendSince[33], Float:g_PendLogAt[33]
 new g_WpLad[33] = { -1, ... }                     // the waypoint is a ladder: which link (-1 none)
 // Jump links (maps/<map>.jmp, found offline by simulating the jumps over the map's hulls - jumps/jumpfind.py): a running
 // jump, a duck jump, a long jump or a count jump from a takeoff point in one area to a landing in another the mesh
@@ -2236,6 +2236,7 @@ compute_path(id)
 	}
 	g_State[id] = BN_MOVING
 	g_FailRun[id] = 0
+	g_PendSince[id] = 0.0
 	g_AimW[id] = 0
 	g_OffTicks[id] = 0
 	set_waypoint(id, 1, org)
@@ -3219,6 +3220,9 @@ public fw_cmdstart(id, uc, seed)
 		if (step)
 			buttons |= IN_FORWARD
 		buttons |= flat < 40.0 ? IN_ATTACK2 : IN_ATTACK
+		// (and up onto what he's crouched on: a crate or a ledge a hop up, as a player would)
+		if (step && dz > -10.0 && dz < 80.0 && flat < 90.0)      // (dz from its eyes: a crouched one on the floor is 35 below them)
+			buttons |= IN_JUMP | IN_DUCK
 		set_uc(uc, UC_Buttons, buttons)
 		set_pev(id, pev_v_angle, ang)
 		set_pev(id, pev_angles, ang)
@@ -3401,6 +3405,8 @@ public task_tick()
 	{
 		new id = (rr + k) % g_MaxPlayers + 1
 		new st = g_State[id]
+		if (st != BN_PENDING)
+			g_PendSince[id] = 0.0
 		// (arrived where it was sent, with someone it would go for in sight close by: after him - a Hide and Seek seeker
 		// sent to a hiding spot got there, stood beside the hider crouched in it and went on to the next spot; the
 		// fight hand-off only watched bots on the move. Classic's survivors were mostly at spots counted as looked at)
@@ -3409,7 +3415,15 @@ public task_tick()
 		if (st == BN_ARRIVED && g_FightRadius[id] > 0.0 && is_user_alive(id) && now >= g_NoRelUntil[id] && now >= g_ArrFoeAt[id])
 		{
 			new foe = enemy_in_sight(id, floatmin(g_FightRadius[id], 150.0))      // (as near as darkness hides nobody)
+			new Float:me2[3], Float:fo2[3]
 			if (foe)
+			{
+				pev(id, pev_origin, me2)
+				pev(foe, pev_origin, fo2)
+			}
+			// (not one already as near as a route gets - beside it, up on a crate: a route there arrives at once, and
+			// hns_nova's seekers asked for it 40 times a round, standing still)
+			if (foe && dist2d(me2, fo2) > 100.0)
 			{
 				g_ArrFoeAt[id] = now + 2.0
 				pev(foe, pev_origin, g_Goal[id])
@@ -3453,6 +3467,15 @@ public task_tick()
 		}
 		if (st == BN_PENDING)
 		{
+			// (botnav_debug 1: a bot waiting long for its route, and why)
+			if (g_PendSince[id] <= 0.0)
+				g_PendSince[id] = now
+			else if (now - g_PendSince[id] > 5.0 && g_pDebug && get_pcvar_num(g_pDebug) && now >= g_PendLogAt[id])
+			{
+				g_PendLogAt[id] = now + 5.0
+				log_amx("Bot navigation: %d PENDING %.0f s: wait %.1f, budget %d, flags %d, next %d, released %d, fails %d", id, now - g_PendSince[id],
+					g_WaitUntil[id] - now, budget, g_Flags[id], g_NextCmd[id], g_Released[id], g_FailRun[id])
+			}
 			// (a run from someone doesn't wait its turn: stood still for the routes of a whole team, a hider in
 			// Hide and Seek: Chase was a quarter of its time on the run waiting, and caught)
 			if (now >= g_WaitUntil[id] && (budget > 0 || (g_Flags[id] & BN_HURRY)))
