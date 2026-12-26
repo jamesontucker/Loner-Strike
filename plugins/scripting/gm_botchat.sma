@@ -211,6 +211,7 @@ new const WEIGHT[] = { 90, 70, 70, 35, 120, 60, 100, 70, 12, 40, 5, 0, 0, 20, 30
 // the first ones are for anyone; the last six only for people whose English isn't first
 new const LAUGHS[][] = { "lol", "lol", "lol", "lol", "haha", "hehe", "lol", "xD", "hah", "rofl", "lmao", "haha", "kkkk", "jajaja", "mdr", "www", "555", "hehe", "wkwk" }
 #define LAUGHS_ANYONE 12
+#define REGION_TH 41                 // gm_people's region "th" (its place in TRAIT_VALUES)
 new const WORDS[][] = { "", "", "", "", "", "", "", "", "man", "dude", "mate", "guys", "m8", "lads", "bro", "" }
 new const EMOTES[][] = { "", "", "", "", "", ":)", ":D", "^^", ":P", ";)", ":/", ":(", "=)" }
 new g_Laugh[33], g_Word[33], g_Emote[33], bool:g_TextSpeak[33], g_Typos[33], g_Shouty[33], Float:g_Chatty[33]
@@ -3668,7 +3669,7 @@ habits_of(id)
 			case 9: g_Laugh[id] = LAUGHS_ANYONE + 1  // es: jajaja
 			case 7: if (h % 2) g_Laugh[id] = LAUGHS_ANYONE + 2   // fr: mdr, half of them
 			case 39: if (h % 2) g_Laugh[id] = LAUGHS_ANYONE + 3  // jp: www, half of them
-			case 41: g_Laugh[id] = LAUGHS_ANYONE + 4  // th: 555
+			case REGION_TH: g_Laugh[id] = LAUGHS_ANYONE + 4  // th: 555
 			case 31: g_Laugh[id] = LAUGHS_ANYONE + 6  // id: wkwk
 		}
 		new age = people_get(id, "age")
@@ -5770,6 +5771,7 @@ decorate(id, text[], len)
 	}
 	// its laugh, word and text-speak: English ones, or its language's ([_laugh], [_word], [_short])
 	new lang = g_FillLang, laugh[24], word[24]
+	new bool:thai = lang == 0 && LibraryExists("gm_people", LibType_Library) && people_get(id, "region") == REGION_TH
 	copy(laugh, charsmax(laugh), LAUGHS[g_Laugh[id]])
 	copy(word, charsmax(word), WORDS[g_Word[id]])
 	if (lang > 0)
@@ -5797,6 +5799,13 @@ decorate(id, text[], len)
 	}
 	else
 	{
+		// (a Thai bot types English with a little Thai in Latin letters: 555 and now and then 555+)
+		if (thai && equal(laugh, "555"))
+		{
+			new r = random_num(1, 6)
+			if (r <= 2)
+				copy(laugh, charsmax(laugh), r == 1 ? "555+" : "5555")
+		}
 		if (g_Laugh[id] > 2)
 		{
 			replace_word(text, len, "lol", laugh)
@@ -5820,8 +5829,11 @@ decorate(id, text[], len)
 		|| (l >= 3 && (containi(text[l - 3], "lol") != -1 || containi(text[l - 3], "kek") != -1 || containi(text[l - 2], "xd") != -1 || containi(text[l - 3], "mao") != -1 || containi(text[l - 3], "aha") != -1 || containi(text[l - 3], "ehe") != -1))
 	if (!ended)
 	{
+		// a Thai bot's ending now and then (krub or ka by who's typing, or na): "gg krub", "nice na"
+		if (thai && utf8_chars(text) < 30 && !thai_ended(text) && random_num(1, 100) <= 15)
+			add(text, len, random_num(1, 5) <= 3 ? (bot_is_woman(id) ? " ka" : " krub") : " na")
 		// the word it keeps using
-		if (word[0] && utf8_chars(text) < 30 && random_float(0.0, 100.0) <= 7.0 * pm)
+		else if (word[0] && utf8_chars(text) < 30 && random_float(0.0, 100.0) <= 7.0 * pm)
 			add(text, len, fmt(" %s", word))
 		// its emoticon, or an ending its personality likes (with its own laugh)
 		else if (EMOTES[g_Emote[id]][0] && random_float(0.0, 100.0) <= 6.0 * pm)
@@ -23201,6 +23213,29 @@ model_trait(bot, const key[], out[], len)
 		copy(out, len, word)
 		return
 	}
+}
+
+// A line that ends in a Thai ending already ("pai la na", "kob kun krub"), a laugh (555+), "!", "." or an emoticon
+// (-_-, ^^), that swears ("kuy krub" reads wrong), or is shouted (KUY): no krub or na after it
+bool:thai_ended(const text[])
+{
+	new l = strlen(text)
+	if ((l >= 3 && (equali(text[l - 3], " na") || equali(text[l - 3], " ka"))) || (l >= 5 && equali(text[l - 5], " krub")) || equali(text, "na"))
+		return true
+	new last = l ? text[l - 1] : 0
+	if (last == '5' || last == '+' || last == '!' || last == '.' || last == '-' || last == '^')
+		return true
+	new low[LANG_LINE]
+	copy(low, charsmax(low), text)
+	strtolower(low)
+	static const SWEARS[][] = { "kuy", "sus", "hia", "kwai", "kak", "sat" }
+	for (new i = 0; i < sizeof SWEARS; i++)
+		if (word_in(low, SWEARS[i]))
+			return true
+	for (new i = 0; i < l; i++)
+		if (text[i] >= 'a' && text[i] <= 'z')
+			return false
+	return true
 }
 
 // A woman (gm_people's people_get "woman", by the Bots page's Men / Women slider); a man without gm_people
