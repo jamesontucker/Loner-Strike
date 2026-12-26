@@ -10,7 +10,7 @@
 	    ones every link and the hard kinds, the weaker only those they've seen a human take, and none over a fall that
 	    kills. Routed to the landing, then its brain's again;
 	  - a cut-off (gm_zchase_cut): three or more after one running human, the nearest stays on his heels and one more -
-	    two when the second-nearest is skill 2 or better - runs to where he's going (his way a second and a half on), and
+	    two when the second-nearest is skill 3 - runs to where he's going (his way a second and a half on), and
 	    is its brain's again once it sees him close or gets there. Only zombies within 1500 of him answer: a horde doesn't
 	    all funnel to one spot. Zombie Escape leaves it off: its zombies come along the escape route behind the humans;
 	  - the climb cap (gm_zchase_climb): no more than that many zombies on one ladder going up after a human; the next at
@@ -18,8 +18,8 @@
 	    a line of them up one ladder is a line shot off it.
 	gm_botnav does the moving (and its care for the mode: botnav_care, botnav_jumps in the mode's config).
 
-	Cvars: gm_zchase 1, gm_zchase_jumps 1, gm_zchase_cut 1, gm_zchase_climb 2 (0 no cap), gm_zchase_debug 0 (each one
-	sent, and a count a round)
+	Cvars: gm_zchase 1, gm_zchase_jumps 1, gm_zchase_jumpers 2 (zombies on their way over jumps after one human at once),
+	gm_zchase_cut 1, gm_zchase_climb 2 (0 no cap), gm_zchase_debug 0 (each one sent, and a count a round)
 */
 
 #include <amxmodx>
@@ -62,7 +62,7 @@ new const MODE_NAMES[][] = { "brain", "jump", "cut-off", "round the ladder", "wa
 #define CUT_NEAR 1500.0         // zombies that answer a cut-off: this near the runner
 #define CUT_RUN 150.0           // a runner: at least this fast
 
-new g_zp, g_pOn, g_pJumps, g_pCut, g_pClimb, g_pDebug
+new g_zp, g_pOn, g_pJumps, g_pCut, g_pClimb, g_pDebug, g_pJumpers
 new g_Mode[33], Float:g_Until[33], Float:g_Next[33], g_Target[33], g_Lad[33]
 new Float:g_CutNext[33]
 new g_Stat[5]
@@ -85,6 +85,7 @@ public plugin_init()
 	g_pCut = register_cvar("gm_zchase_cut", "1")
 	g_pClimb = register_cvar("gm_zchase_climb", "2")
 	g_pDebug = register_cvar("gm_zchase_debug", "0")
+	g_pJumpers = register_cvar("gm_zchase_jumpers", "2")
 	register_event("HLTV", "ev_new_round", "a", "1=0", "2=0")
 }
 
@@ -179,8 +180,10 @@ release(id, const why[])
 	else
 		botnav_stop(id)
 	botnav_set_fight(id, 0.0)
+	// (after a jump: its brain's chase a while before another - a horde sent over every gap was every zombie at once on
+	// the humans' ledge, where people come at a holdout one or two at a time)
+	g_Next[id] = get_gametime() + (g_Mode[id] == M_JUMP || g_Mode[id] == M_CUT ? random_float(6.0, 9.0) : 1.0)
 	g_Mode[id] = M_BRAIN
-	g_Next[id] = get_gametime() + 1.0
 }
 
 send(id, mode, const Float:to[3], flags, Float:secs, Float:fight)
@@ -285,11 +288,21 @@ jump_check(id, Float:now)
 	new Float:d, h = nearest_human(id, d)
 	if (!h || d > 3000.0)
 		return
+	// (by its skill: the weakest keep to the walk; and no more than gm_zchase_jumpers on their way over jumps after one human)
+	new skill = skill_of(id)
+	if (skill <= 0)
+		return
+	new busy
+	for (new z = 1; z <= MaxClients; z++)
+		if (z != id && g_Mode[z] == M_JUMP && g_Target[z] == h)
+			busy++
+	if (busy >= get_pcvar_num(g_pJumpers))
+		return
 	new Float:p[3], Float:land[3], Float:off[3], Float:me[3]
 	pev(h, pev_origin, p)
 	p[2] -= 36.0
 	new Float:gain = botnav_jump_plan(id, p, land, off)
-	if (gain < JUMP_GAIN)
+	if (gain < (skill == 1 ? 1.6 * JUMP_GAIN : JUMP_GAIN))
 		return
 	pev(id, pev_origin, me)
 	if (get_distance_f(me, off) > TAKEOFF_NEAR)
@@ -404,7 +417,8 @@ cut_offs(Float:now)
 		for (new i = 0; i < n; i++)
 			if (g_Mode[list[i]] == M_CUT)
 				busy++
-		new want = (skill_of(list[1]) >= 2) ? 2 : 1
+		// (one, two from the best: the brain's pack already comes round from several sides)
+		new want = (skill_of(list[1]) >= 3) ? 2 : 1
 		if (busy >= want)
 			continue
 		// (where he's going: his way a second and a half on, on the mesh)
@@ -417,7 +431,7 @@ cut_offs(Float:now)
 		for (new i = 1; i < n && busy < want; i++)
 		{
 			new z = list[i]
-			if (g_Mode[z] != M_BRAIN || pev(z, pev_movetype) == MOVETYPE_FLY)
+			if (g_Mode[z] != M_BRAIN || pev(z, pev_movetype) == MOVETYPE_FLY || skill_of(z) <= 0 || now < g_Next[z])
 				continue
 			// (one already nearer where he's going than he is: the brain's own chase has it)
 			pev(z, pev_origin, o)
@@ -427,6 +441,7 @@ cut_offs(Float:now)
 			if (get_pcvar_num(g_pDebug))
 				log_amx("[zchase] %d cuts %d off at %.0f %.0f %.0f (%d after him, %.0f away)", z, h, to[0], to[1], to[2], n, dl[i])
 			send(z, M_CUT, to, 0, 4.0, 0.0)
+			g_CutNext[h] = now + 4.0
 			busy++
 		}
 	}
