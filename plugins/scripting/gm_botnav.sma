@@ -264,7 +264,7 @@ new bool:g_WasFly[33]
 // (botnav_debug: every fall that hurts, with what was driving the bot - for the fall counts of an A/B)
 new Float:g_FallFrom[33][3], bool:g_FallAir[33], bool:g_FallLad[33], g_FallSt[33], bool:g_FallRel[33], g_FallWpLad[33]
 new g_CmdBtn[33], Float:g_CmdFwd[33], Float:g_CmdSide[33], Float:g_CmdAng[33][3], bool:g_FlyNow[33]
-new g_FailRun[33]
+new g_FailRun[33], Float:g_ArrFoeAt[33]
 new g_WpLad[33] = { -1, ... }                     // the waypoint is a ladder: which link (-1 none)
 // Jump links (maps/<map>.jmp, found offline by simulating the jumps over the map's hulls - jumps/jumpfind.py): a running
 // jump, a duck jump, a long jump or a count jump from a takeoff point in one area to a landing in another the mesh
@@ -3404,11 +3404,14 @@ public task_tick()
 		// (arrived where it was sent, with someone it would go for in sight close by: after him - a Hide and Seek seeker
 		// sent to a hiding spot got there, stood beside the hider crouched in it and went on to the next spot; the
 		// fight hand-off only watched bots on the move. Classic's survivors were mostly at spots counted as looked at)
-		if (st == BN_ARRIVED && g_FightRadius[id] > 0.0 && is_user_alive(id) && now >= g_NoRelUntil[id])
+		// (at most every 2 s a bot: the foe right beside it, it arrived again at once and asked again - ten route searches a
+		// second, the whole team's budget, and the other seekers stood waiting for theirs, half of Classic's stuck time)
+		if (st == BN_ARRIVED && g_FightRadius[id] > 0.0 && is_user_alive(id) && now >= g_NoRelUntil[id] && now >= g_ArrFoeAt[id])
 		{
 			new foe = enemy_in_sight(id, floatmin(g_FightRadius[id], 150.0))      // (as near as darkness hides nobody)
 			if (foe)
 			{
+				g_ArrFoeAt[id] = now + 2.0
 				pev(foe, pev_origin, g_Goal[id])
 				g_Goal[id][2] -= 36.0
 				g_State[id] = st = BN_PENDING
