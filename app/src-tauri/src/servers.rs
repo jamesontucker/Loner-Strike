@@ -1915,6 +1915,19 @@ pub fn forget_uploaded(e: &Entry, paths: &[String]) {
     forget_in(&manifest_path(e), &e.game, paths);
 }
 
+/// 2.0.0's sync after Valve's update recorded Loner-Strike's dictionaries (data/lang) as sent
+/// without sending them, so machines updated that way have none, and an update leaves them out
+/// again (setup only rewrites a dictionary that changed). Once per server, they leave the upload
+/// record, so the next sync sends every one.
+fn resend_dictionaries_once(mp: &Path, game: &str) {
+    let done = mp.with_file_name(".uploaded-lang-201");
+    if done.exists() {
+        return;
+    }
+    forget_in(mp, game, &[format!("{game}/addons/amxmodx/data/lang")]);
+    let _ = std::fs::write(&done, "");
+}
+
 fn forget_in(mp: &Path, game: &str, paths: &[String]) {
     let Some(mut m) = std::fs::read_to_string(mp).ok().and_then(|t| serde_json::from_str::<Manifest>(&t).ok()) else { return };
     let prefix = format!("{game}/");
@@ -2113,6 +2126,7 @@ fn sync_files(e: &Entry, mode: Send, progress: &dyn Fn(u64, u64)) -> Result<(usi
         crate::botvoice::micspam::forget_sent(&e.id);
     }
     let to = format!("{}/{}", crate::remote::server_dir(&e.id), e.game);
+    resend_dictionaries_once(&manifest_path(e), &e.game);
     let saved: Option<Manifest> = std::fs::read_to_string(manifest_path(e)).ok().and_then(|t| serde_json::from_str(&t).ok());
     let now = current_files(e);
     let (mut changed, mut gone) = plan_sync(mode, saved.as_ref(), &now);
@@ -7179,6 +7193,29 @@ mod tests {
         let (next, _) = plan_sync(Send::Changes, Some(&rec), &now);
         assert!(next.contains("addons/amxmodx/data/gamemodes/new_setting.cfg") && next.contains("addons/amxmodx/data/gamemodes/global.cfg"));
         assert!(!next.contains("addons/amxmodx/data/lang/loner_en.txt") && !next.contains("addons/amxmodx/plugins/gm_pubserver.amxx"));
+    }
+
+    /// A record from 2.0.0 that lists the dictionaries it never sent: they leave it once
+    #[test]
+    fn dictionaries_leave_a_2_0_0_record_once() {
+        let dir = std::env::temp_dir().join(format!("ls-langonce-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let mp = dir.join(".uploaded.json");
+        let mut m = Manifest::new();
+        m.insert("addons/amxmodx/data/lang/loner_en.txt".into(), (9, 2));
+        m.insert("addons/amxmodx/data/lang/loner_pl.txt".into(), (9, 2));
+        m.insert("addons/amxmodx/plugins/gamemodes.amxx".into(), (7, 2));
+        std::fs::write(&mp, serde_json::to_string(&m).unwrap()).unwrap();
+        resend_dictionaries_once(&mp, "cstrike");
+        let after: Manifest = serde_json::from_str(&std::fs::read_to_string(&mp).unwrap()).unwrap();
+        assert_eq!(after.keys().collect::<Vec<_>>(), ["addons/amxmodx/plugins/gamemodes.amxx"]);
+        // sent and recorded again: a later sync leaves them in the record
+        std::fs::write(&mp, serde_json::to_string(&m).unwrap()).unwrap();
+        resend_dictionaries_once(&mp, "cstrike");
+        let again: Manifest = serde_json::from_str(&std::fs::read_to_string(&mp).unwrap()).unwrap();
+        assert_eq!(again.len(), 3);
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     /// The first sync after 1.1.0, with the record it kept: what 1.2 doesn't send any more (a
