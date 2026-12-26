@@ -279,7 +279,7 @@ new g_JFirst[MAX_AREAS + 1], g_JList[MAX_JUMPS]
 new g_JmpFails[33][MAX_JUMPS]
 new g_JumpMode[33], g_JumpMax[33], g_JumpSkill[33]          // (mode 0 none, 1 every link, 2 only ones its team saw)
 new g_WpJmp[33] = { -1, ... }, Float:g_JmpAirAt[33], Float:g_JmpDuckAt[33], Float:g_JmpStartAt[33], g_JmpUsed[33]
-new g_UseJmp, g_JmpMaxKind, g_JmpSeenBit, g_RouteId
+new g_UseJmp, g_JmpMaxKind, g_JmpSeenBit, g_RouteId, bool:g_JmpAnyMiss
 new g_FloodJmp, g_FloodJmpBit                               // (floods: 0 no jumps, 1 all, 2 only those seen by g_FloodJmpBit)
 // The jump finder (botnav_jump_find 1): a map with a mesh and no .jmp gets its jump links found here, in the game, the
 // way jumps/jumpfind.py finds the pack's - each candidate's flight run over the engine's own hulls, a little each tick -
@@ -1827,7 +1827,7 @@ bool:jump_usable(j)
 		return false
 	// (a careful route's jumps: none with a fall that kills under it - in the engine 97 of 100 land, and the other 3
 	// over hns_etheral's pit were seekers dead)
-	if (g_SafeDrops && g_JmpMiss[j] >= DEADLY_DROP)
+	if (g_SafeDrops && g_JmpMiss[j] >= DEADLY_DROP && !g_JmpAnyMiss)
 		return false
 	if (g_JmpSeenBit && !(g_JmpSeen[j] & g_JmpSeenBit))
 		return false
@@ -2212,6 +2212,14 @@ compute_path(id)
 		last = astar(s, g, reached)
 		if (reached || last != s)
 			g_Flags[id] |= BN_LADDERS | BN_LADDOWN     // (so the route's ladders are climbed down, not walked off)
+	}
+	// (still none, and it has jump links: the ones with a deadly fall under them too - a walkway over hns_etheral's pit
+	// that seekers jumped onto has only jumps off it, and they stood there the rest of the round)
+	if (!reached && last == s && s != g && g_UseJmp)
+	{
+		g_JmpAnyMiss = true
+		last = astar(s, g, reached)
+		g_JmpAnyMiss = false
 	}
 	g_UseJmp = 0
 	g_RouteId = 0
