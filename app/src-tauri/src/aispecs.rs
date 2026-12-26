@@ -9,10 +9,10 @@
 //!
 //! - Order understanding runs on the graphics card when there's one it can use (Vulkan, Metal), else
 //!   on two processor threads; the game waits 1.5 s and then uses its phrase matcher.
-//! - AI Conversation runs on the graphics card on Windows where it has room beside the game, live
-//!   lines and the order model (llama.cpp's Vulkan build, smartchat::runtime::fits_card), else on the
-//!   processor (Linux: the processor); on the graphics of an Apple chip on a Mac. A reply not ready in
-//!   time becomes a written line.
+//! - AI Conversation runs on the graphics card on Windows and Linux where it has room beside the game,
+//!   live lines and the order model (llama.cpp's Vulkan build, smartchat::runtime::fits_card), else on
+//!   the processor; on the graphics of an Apple chip on a Mac. A reply not ready in time becomes a
+//!   written line.
 //! - Live voice lines need a graphics card (or an Apple chip): on a processor a line takes ~5 s, and
 //!   one over 3 s isn't used (the voice pack's lines and typed chat instead).
 //! - Speech-to-text runs on the graphics card where Vulkan's loader is there (ls-voice-vk), else on

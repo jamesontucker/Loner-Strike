@@ -1795,9 +1795,13 @@
       "crashedAtStart": "llama-server crashed as it started ({{code}}), before it wrote anything. Copy the diagnostics from Settings for a bug report.",
       "downloadIsntFileLoner": "The download of {{what}} isn't the file Loner-Strike expects (it changed upstream), so it wasn't kept.",
       "filesMissing": "llama-server couldn't start: one of its files is missing or damaged ({{code}}). An antivirus may have removed it: remove the AI Conversation model and download it again.",
+      "killedOutOfMemory": "llama-server was stopped by the system ({{code}}), most likely because the computer ran out of memory. Close other programs, or pick the Light model.",
       "llamaCppDownloadMissing": "The llama.cpp download is missing llama-server.",
+      "missingLibrary": "llama-server couldn't start: this computer doesn't have the system library {{lib}}. Install it with your system's package manager, then turn AI Conversation on again.",
+      "missingLibraryPackage": "llama-server couldn't start: this computer doesn't have the system library {{lib}} (its package is usually called {{package}}). Install it with your system's package manager, then turn AI Conversation on again.",
       "outOfMemory": "llama-server ran out of memory ({{code}}). Close other programs, or pick the Light model.",
-      "stoppedUnexpectedly": "llama-server stopped unexpectedly ({{code}})."
+      "stoppedUnexpectedly": "llama-server stopped unexpectedly ({{code}}).",
+      "systemTooOld": "llama-server couldn't start: this computer's system libraries are older than it needs ({{version}}). Update the system, then turn AI Conversation on again."
     },
     "smarterChatDoesntRun": "AI Conversation doesn't run on this kind of computer yet.",
     "tooSlowSoAWritten": "Too slow, so a written line would be used.",

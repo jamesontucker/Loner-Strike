@@ -71,6 +71,8 @@ function stepText(s: Setup, bytes: number): string {
       return tr("bots:serverChat.step.model", { pct: s.percent ?? 0, size: size(bytes) });
     case "start":
     case "ready":
+    // (the order model, which comes with it: smartchat/linux.rs apply)
+    case "orders":
       return tr("bots:serverChat.step.start");
     case "off":
       return tr("bots:serverChat.step.off");

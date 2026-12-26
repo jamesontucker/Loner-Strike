@@ -6,7 +6,7 @@
 //!
 //! ls-intent (app/intent-agent, shipped with the app) runs it, only while such a game is hosting a
 //! map; gm_orders_model tells the game where ("127.0.0.1:<port>"). A server on a Linux machine gets
-//! its own with its voice commands (voice.rs).
+//! its own with its voice commands or AI Conversation (voice.rs orders_sh, orders_apply).
 //!
 //! There are two sizes: the small one is quick on any computer, the big one understands more and is
 //! about three times slower. The one for this computer is picked by itself (the big one only where

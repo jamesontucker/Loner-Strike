@@ -3748,6 +3748,8 @@ fn start_as(id: &str, by_update: bool) -> Result<(), String> {
         crate::botvoice::linux::after_update(&e.id);
         // (voice commands too: a new ls-voice, ls-intent or unit since it was set up, SC-5)
         crate::voice::after_update(&e.id);
+        // (the order model with AI Conversation alone, the same way)
+        crate::voice::chatty_orders_after_update(&e.id);
         // (and its HLTV unit, the same way)
         if e.hltv.enabled && !crate::remote::hltv_current(r, &e.id).unwrap_or(true) {
             let _ = crate::hltv::remote_apply(&e, true);

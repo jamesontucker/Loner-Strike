@@ -284,6 +284,7 @@ export function SmarterChat() {
     </section>
   );
   if (!d) return frame(q.isError ? <p className="muted">{tr("bots:smartChat.loadFailed")}</p> : <div className="panel talk-loading ai"><p className="muted">{tr("bots:smartChat.loading")}</p></div>);
+  // (a fallback: no llama.cpp build for this computer, a Linux ARM one say; the x86_64 Linux app has one)
   if (!d.supported) return frame(<p className="muted">{tr(d.unsupported_on === "linux" ? "bots:smartChat.unsupportedLinux" : "bots:smartChat.unsupported")}</p>);
 
   const m = modelInUse(d);

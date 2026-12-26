@@ -93,7 +93,7 @@ fn remove_runtime_in(d: &Path) {
     }
 }
 
-// ---- the Visual C++ runtime --------------------------------------------------------------
+// ---- the system libraries llama-server is shipped with ---------------------------------------
 
 /// Microsoft's Visual C++ runtime that llama.cpp's Windows builds need (they link it, not in), put next to
 /// llama-server. Without these the system's copy is used, and a PC whose copy is older than the build's
@@ -108,14 +108,30 @@ pub(crate) const VCRT: &[(&str, &[u8])] = &[
     ("vcruntime140.dll", include_bytes!("../../resources/windows/vcrt/vcruntime140.dll")),
     ("vcruntime140_1.dll", include_bytes!("../../resources/windows/vcrt/vcruntime140_1.dll")),
 ];
-#[cfg(not(windows))]
-pub(crate) const VCRT: &[(&str, &[u8])] = &[];
 
-/// The runtime next to the llama-server in `exe_dir`: each file written unless it's already exactly
-/// the app's copy (an older one, or one a user put there, is replaced). Err: a file couldn't be
+/// GCC's OpenMP runtime (libgomp.so.1) that llama.cpp's Linux builds link and don't carry: a desktop
+/// without GCC's runtime package (Ubuntu's libgomp1 isn't always there) can't start llama-server at all
+/// ("error while loading shared libraries: libgomp.so.1"). Every library in the archive looks in its own
+/// folder first (RUNPATH $ORIGIN), so this copy beside them is the one used. Ubuntu 22.04's libgomp1
+/// 12.3.0 (resources/linux/libgomp/README.md): it needs only the C library (glibc 2.34), older than any
+/// system the app itself runs on. Built into the app, like the Visual C++ runtime on Windows, so the
+/// AppImage's packager can't rewrite it and the .deb and .rpm have it too.
+#[cfg(target_os = "linux")]
+pub(crate) const LIBGOMP: &[(&str, &[u8])] = &[("libgomp.so.1", include_bytes!("../../resources/linux/libgomp/libgomp.so.1"))];
+
+/// What goes next to llama-server here: the Visual C++ runtime on Windows, OpenMP on Linux, nothing on a Mac.
+#[cfg(windows)]
+pub(crate) const BESIDE: &[(&str, &[u8])] = VCRT;
+#[cfg(target_os = "linux")]
+pub(crate) const BESIDE: &[(&str, &[u8])] = LIBGOMP;
+#[cfg(not(any(windows, target_os = "linux")))]
+pub(crate) const BESIDE: &[(&str, &[u8])] = &[];
+
+/// The libraries (BESIDE) next to the llama-server in `exe_dir`: each file written unless it's already
+/// exactly the app's copy (an older one, or one a user put there, is replaced). Err: a file couldn't be
 /// written (one in use by a running llama-server stays as it is).
-pub fn ensure_crt(exe_dir: &Path) -> Result<(), String> {
-    ensure_files(exe_dir, VCRT)
+pub fn ensure_libs(exe_dir: &Path) -> Result<(), String> {
+    ensure_files(exe_dir, BESIDE)
 }
 
 fn ensure_files(dir: &Path, files: &[(&str, &[u8])]) -> Result<(), String> {
@@ -158,7 +174,7 @@ pub fn download(url: &str, sha: &str, dest: &Path, what: &str, progress: &dyn Fn
 /// Downloads and unpacks llama-server for this computer (the card's build where it's wanted), if it
 /// isn't there yet.
 pub fn ensure_server(progress: &dyn Fn(u64)) -> Result<PathBuf, String> {
-    let rt = catalog::runtime().ok_or(if cfg!(target_os = "linux") { "AI Conversation isn't in the Linux app yet: the program that runs its model has no Linux version here so far." } else { "AI Conversation doesn't run on this kind of computer yet." })?;
+    let rt = catalog::runtime().ok_or_else(|| crate::i18n::Msg::new("smartchat.smarterChatDoesntRun", "AI Conversation doesn't run on this kind of computer yet.").en())?;
     if let Some(p) = exe_in(&runtime_dir(rt.card)) {
         return Ok(p);
     }
@@ -177,9 +193,10 @@ pub fn ensure_server(progress: &dyn Fn(u64)) -> Result<PathBuf, String> {
     };
     let _ = std::fs::remove_dir_all(&tmp);
     let unpacked = unpacked.and_then(|_| {
-        // (the Visual C++ runtime goes in before it's renamed into place: a whole folder always has it)
+        // (the Visual C++ runtime, or Linux's OpenMP, goes in before it's renamed into place: a whole
+        // folder always has it)
         if let Some(d) = exe_in(&part).as_deref().and_then(Path::parent) {
-            ensure_crt(d)?;
+            ensure_libs(d)?;
         }
         let _ = std::fs::remove_dir_all(&dest);
         std::fs::rename(&part, &dest).map_err(|e| e.to_string())
@@ -438,10 +455,10 @@ impl Server {
             .stderr(Stdio::piped());
         let (on_card, place) = placement(m, vk_build, card_ok);
         cmd.args(place);
-        // (a llama.cpp downloaded before the app put the Visual C++ runtime next to it gets it now)
+        // (a llama.cpp downloaded before the app put the Visual C++ runtime, or OpenMP, next to it gets it now)
         if let Some(d) = exe.parent() {
-            if let Err(e) = ensure_crt(d) {
-                crate::hostwatch::mark(&format!("llama-server's Visual C++ runtime couldn't be put next to it ({e})"));
+            if let Err(e) = ensure_libs(d) {
+                crate::hostwatch::mark(&format!("llama-server's own libraries couldn't be put next to it ({e})"));
             }
         }
         let mut child = crate::sys::spawn_tied(cmd).map_err(|e| crate::i18n::Msg::new("smartchat.runtime.couldntStartLlamaServer", "Couldn't start llama-server ({{reason}}).").arg("reason", &e).en())?;
@@ -498,13 +515,64 @@ impl Server {
     }
 }
 
-/// An exit code as Windows writes it (0xC0000005), or as it is elsewhere ("no exit code": a signal).
+/// An exit code as Windows writes it (0xC0000005), or as it is elsewhere ("no exit code": a signal). On a
+/// Mac and Linux llama-server runs under the guard (sys::GUARD), which exits with the shell's status: a
+/// program ended by a signal is 128 + its number there, named for a bug report ("exit code 137, SIGKILL").
 pub fn exit_text(code: Option<i32>) -> String {
     match code {
         Some(c) if cfg!(windows) && c < 0 => format!("exit code 0x{:08X}", c as u32),
-        Some(c) => format!("exit code {c}"),
+        Some(c) => match signal_of(c) {
+            Some(sig) => format!("exit code {c}, {sig}"),
+            None => format!("exit code {c}"),
+        },
         None => "no exit code".into(),
     }
+}
+
+/// The signal an exit code under the guard means (128 + its number), for the ones a crash or the system gives
+fn signal_of(code: i32) -> Option<&'static str> {
+    if !cfg!(unix) {
+        return None;
+    }
+    Some(match code {
+        132 => "SIGILL",
+        134 => "SIGABRT",
+        135 => "SIGBUS",
+        136 => "SIGFPE",
+        137 => "SIGKILL",
+        139 => "SIGSEGV",
+        _ => return None,
+    })
+}
+
+/// The library the system's loader couldn't find for it, from its output (Linux: "llama-server: error
+/// while loading shared libraries: libssl.so.3: cannot open shared object file: No such file or directory")
+fn missing_library(log: &[String]) -> Option<String> {
+    log.iter().find_map(|l| {
+        let rest = l.split_once("error while loading shared libraries: ")?.1;
+        let lib = rest.split(':').next()?.trim();
+        (!lib.is_empty() && lib.len() < 80).then(|| lib.to_string())
+    })
+}
+
+/// A library or symbol version the system's is older than ("version `GLIBCXX_3.4.30' not found")
+fn too_old_version(log: &[String]) -> Option<String> {
+    log.iter().find_map(|l| {
+        let rest = l.split_once("version `")?.1;
+        let (v, after) = rest.split_once('\'')?;
+        (after.trim_start().starts_with("not found") && !v.is_empty() && v.len() < 40).then(|| v.to_string())
+    })
+}
+
+/// The package a library usually comes in, for the ones llama.cpp's Linux builds take from the system
+fn package_of(lib: &str) -> Option<&'static str> {
+    Some(match lib {
+        "libgomp.so.1" => "libgomp1, libgomp or gcc-libs",
+        "libssl.so.3" | "libcrypto.so.3" => "libssl3 or openssl",
+        "libvulkan.so.1" => "libvulkan1 or vulkan-icd-loader",
+        "libstdc++.so.6" | "libgcc_s.so.1" => "libstdc++6, libstdc++ or gcc-libs",
+        _ => return None,
+    })
 }
 
 /// Why llama-server stopped, in plain words: what its exit code means when it said nothing first (a
@@ -515,6 +583,25 @@ pub fn why_stopped(log: &[String], code: Option<i32>) -> String {
     let said = log.iter().any(|l| !l.trim().is_empty());
     let lower: Vec<String> = log.iter().map(|l| l.to_lowercase()).collect();
     let no_memory = lower.iter().any(|l| l.contains("failed to allocate") || l.contains("out of memory") || l.contains("bad_alloc") || l.contains("not enough memory"));
+    // (Linux: the loader couldn't start it, exit code 127, before it wrote a line of its own)
+    if let Some(lib) = missing_library(log) {
+        return match package_of(&lib) {
+            Some(pkg) => crate::i18n::Msg::new("smartchat.runtime.missingLibraryPackage", "llama-server couldn't start: this computer doesn't have the system library {{lib}} (its package is usually called {{package}}). Install it with your system's package manager, then turn AI Conversation on again.").arg("lib", &lib).arg("package", pkg).en(),
+            None => crate::i18n::Msg::new("smartchat.runtime.missingLibrary", "llama-server couldn't start: this computer doesn't have the system library {{lib}}. Install it with your system's package manager, then turn AI Conversation on again.").arg("lib", &lib).en(),
+        };
+    }
+    if let Some(v) = too_old_version(log) {
+        return crate::i18n::Msg::new("smartchat.runtime.systemTooOld", "llama-server couldn't start: this computer's system libraries are older than it needs ({{version}}). Update the system, then turn AI Conversation on again.").arg("version", &v).en();
+    }
+    if cfg!(unix) {
+        match code {
+            // (SIGILL: a build for a newer processor than this one)
+            Some(132) => return crate::i18n::Msg::new("smartchat.runtime.cpuCantRun", "llama-server stopped: this computer's processor can't run it ({{code}}). Copy the diagnostics from Settings for a bug report.").arg("code", &ex).en(),
+            // (SIGKILL that the app didn't send: Linux's out-of-memory killer, almost always)
+            Some(137) => return crate::i18n::Msg::new("smartchat.runtime.killedOutOfMemory", "llama-server was stopped by the system ({{code}}), most likely because the computer ran out of memory. Close other programs, or pick the Light model.").arg("code", &ex).en(),
+            _ => {}
+        }
+    }
     match code.map(|c| c as u32) {
         // (STATUS_ILLEGAL_INSTRUCTION: a build for a newer processor than this one)
         Some(0xC000_001D) => return crate::i18n::Msg::new("smartchat.runtime.cpuCantRun", "llama-server stopped: this computer's processor can't run it ({{code}}). Copy the diagnostics from Settings for a bug report.").arg("code", &ex).en(),
@@ -560,8 +647,9 @@ mod tests {
     use super::*;
     use catalog::PromptMode;
 
-    /// The Visual C++ runtime goes next to llama-server: written when missing or not exactly the app's
-    /// copy (a Windows test VM's System32 had 14.28 and llama-server crashed in it at once), left alone when it is
+    /// The Visual C++ runtime (Linux: OpenMP) goes next to llama-server: written when missing or not exactly
+    /// the app's copy (a Windows test VM's System32 had 14.28 and llama-server crashed in it at once), left
+    /// alone when it is
     #[test]
     fn crt_files_are_put_next_to_it() {
         let d = crate::sys::make_temp_dir(&std::env::temp_dir(), "ls-vcrt").unwrap();
@@ -581,6 +669,19 @@ mod tests {
             assert_eq!(VCRT.len(), 3);
             assert!(VCRT.iter().all(|(_, b)| b.len() > 40_000 && b.starts_with(b"MZ")));
         }
+        // (the Linux app carries Ubuntu 22.04's libgomp.so.1, exactly: resources/linux/libgomp/README.md)
+        #[cfg(target_os = "linux")]
+        {
+            use sha2::Digest;
+            assert_eq!(BESIDE.len(), 1);
+            let (name, bytes) = BESIDE[0];
+            assert_eq!(name, "libgomp.so.1");
+            assert!(bytes.len() == 298_776 && bytes.starts_with(b"\x7fELF"));
+            let sha: String = sha2::Sha256::digest(bytes).iter().map(|b| format!("{b:02x}")).collect();
+            assert_eq!(sha, "544381767564b4b770c51855c0b1cb39ad46e3ff41f8c2e92978c42e3a7b4fa6");
+        }
+        #[cfg(target_os = "macos")]
+        assert!(BESIDE.is_empty());
     }
 
     /// Why it stopped, in plain words, with the exit code always there
@@ -597,6 +698,30 @@ mod tests {
         assert!(w.starts_with("llama-server stopped: unknown model architecture") && w.contains("exit code 1"), "{w}");
         let w = why_stopped(&["main: loading model".into()], None);
         assert!(w.contains("stopped unexpectedly") && w.contains("no exit code"), "{w}");
+    }
+
+    /// Linux (and a Mac): a library the system doesn't have, the out-of-memory killer and an illegal
+    /// instruction, each in plain words (the guard exits with 128 + the signal's number)
+    #[test]
+    fn why_it_stopped_on_linux() {
+        let lib = |l: &str| vec![format!("/home/p/.local/share/Loner-Strike/smarter-chat/llama.cpp-b12858/llama-b12858/llama-server: error while loading shared libraries: {l}: cannot open shared object file: No such file or directory")];
+        let w = why_stopped(&lib("libssl.so.3"), Some(127));
+        assert!(w.contains("doesn't have the system library libssl.so.3") && w.contains("libssl3 or openssl") && w.contains("package manager"), "{w}");
+        let w = why_stopped(&lib("libgomp.so.1"), Some(127));
+        assert!(w.contains("libgomp.so.1") && w.contains("libgomp1"), "{w}");
+        let w = why_stopped(&lib("libfoo.so.9"), Some(127));
+        assert!(w.contains("system library libfoo.so.9.") && !w.contains("usually called"), "{w}");
+        let w = why_stopped(&["llama-b12858/libllama-server-impl.so: /lib/x86_64-linux-gnu/libstdc++.so.6: version `GLIBCXX_3.4.30' not found (required by x)".into()], Some(1));
+        assert!(w.contains("older than it needs (GLIBCXX_3.4.30)"), "{w}");
+        assert_eq!(missing_library(&["main: loading model".into()]), None);
+        if cfg!(unix) {
+            let w = why_stopped(&["main: loading model".into()], Some(137));
+            assert!(w.contains("ran out of memory") && w.contains("exit code 137, SIGKILL"), "{w}");
+            let w = why_stopped(&[], Some(132));
+            assert!(w.contains("processor can't run it") && w.contains("SIGILL"), "{w}");
+            assert_eq!(exit_text(Some(139)), "exit code 139, SIGSEGV");
+            assert_eq!(exit_text(Some(1)), "exit code 1");
+        }
     }
 
     /// R-049: removing the last model takes llama.cpp and its download with it, never the models

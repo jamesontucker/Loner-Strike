@@ -36,7 +36,9 @@ const GB: u64 = 1024 * 1024 * 1024;
 #[derive(Clone, Debug, Serialize, PartialEq)]
 pub struct Gpu {
     pub name: String,
-    /// its own memory in bytes (an Apple chip's: the computer's, it's shared)
+    /// the memory the models can use on it, in bytes: a card's own; an Apple chip's, the computer's (it's
+    /// shared); an AMD APU's on Linux (the Steam Deck's), its small carve-out plus a share of the system
+    /// memory it maps (GTT: amd_usable)
     pub vram: u64,
     pub apple: bool,
 }
@@ -100,16 +102,57 @@ fn read_gpu() -> Option<Gpu> {
             return Some(Gpu { name: name.trim().to_string(), vram: mib.trim().parse::<u64>().unwrap_or(0) * 1024 * 1024, apple: false });
         }
     }
-    let mut best: Option<Gpu> = None;
+    let num = |p: std::path::PathBuf| std::fs::read_to_string(p).ok().and_then(|t| t.trim().parse::<u64>().ok());
+    let cpu = std::fs::read_to_string("/proc/cpuinfo").ok().and_then(|t| t.lines().find(|l| l.starts_with("model name")).and_then(|l| l.split_once(':')).map(|(_, v)| v.trim().to_string())).unwrap_or_default();
+    let board = std::fs::read_to_string("/sys/class/dmi/id/board_vendor").unwrap_or_default();
+    let apu = apu_hint(&cpu, &board);
+    let ram = crate::smartchat::runtime::total_ram();
+    // (the biggest card with memory of its own, 2 GB or more, before an APU's shared count: a desktop APU
+    // beside a real card uses the card)
+    let (mut own, mut shared): (Option<Gpu>, Option<Gpu>) = (None, None);
     for e in std::fs::read_dir("/sys/class/drm").into_iter().flatten().flatten() {
         let d = e.path().join("device");
-        let Some(vram) = std::fs::read_to_string(d.join("mem_info_vram_total")).ok().and_then(|t| t.trim().parse::<u64>().ok()) else { continue };
-        if best.as_ref().map_or(true, |b| vram > b.vram) {
-            let name = std::fs::read_to_string(d.join("product_name")).ok().map(|t| t.trim().to_string()).filter(|t| !t.is_empty()).unwrap_or_else(|| "AMD graphics".into());
-            best = Some(Gpu { name, vram, apple: false });
+        let Some(vram) = num(d.join("mem_info_vram_total")) else { continue };
+        let usable = amd_usable(vram, num(d.join("mem_info_gtt_total")).unwrap_or(0), ram, apu);
+        let slot = if usable > vram { &mut shared } else { &mut own };
+        if slot.as_ref().map_or(true, |b| usable > b.vram) {
+            let name = std::fs::read_to_string(d.join("product_name")).ok().map(|t| t.trim().to_string()).filter(|t| !t.is_empty());
+            let name = name.unwrap_or_else(|| if usable > vram { format!("{cpu} (graphics)") } else { "AMD graphics".into() });
+            *slot = Some(Gpu { name, vram: usable, apple: false });
         }
     }
-    best
+    match (own, shared) {
+        (Some(o), _) if o.vram >= 2 * GB => Some(o),
+        (o, Some(s)) if o.as_ref().map_or(true, |o| s.vram > o.vram) => Some(s),
+        (o, _) => o,
+    }
+}
+
+/// This computer's processor has AMD graphics on the chip (an APU): "AMD Ryzen 7 5700G with Radeon
+/// Graphics", "AMD Ryzen 7 7840U w/ Radeon 780M Graphics", the Steam Deck's "AMD Custom APU 0405"
+/// (board vendor Valve). A desktop Ryzen without "Radeon" in its name pairs with a card of its own.
+#[cfg_attr(any(windows, target_os = "macos"), allow(dead_code))]
+fn apu_hint(cpu_model: &str, board_vendor: &str) -> bool {
+    let c = cpu_model.to_ascii_lowercase();
+    board_vendor.trim().eq_ignore_ascii_case("valve") || (c.starts_with("amd") && (c.contains("radeon") || c.contains(" apu")))
+}
+
+/// What an AMD graphics device on Linux can hold for the models (`vram`: the driver's mem_info_vram_total,
+/// `gtt`: mem_info_gtt_total, `ram`: the computer's memory). A card with memory of its own: that. An APU
+/// (`apu`, and the driver's "VRAM" only the firmware's small carve-out, under 4 GB) has no memory of its
+/// own: its graphics take the system's (GTT), which Vulkan (RADV) allocates from, so the Steam Deck's
+/// 1 GB is far from what it can use. It's counted as the carve-out plus half of GTT, never more than what's
+/// left of the memory with 8 GB kept for the game and the system, and at most 8 GB. Steam Deck (1 GB,
+/// GTT 8 GB, 16 GB): 5 GB. This only decides that the graphics builds are tried and what goes on the
+/// graphics: the speed checks (live lines' measured time, a model that fails there going back to the
+/// processor) still decide what's used.
+#[cfg_attr(any(windows, target_os = "macos"), allow(dead_code))]
+pub(crate) fn amd_usable(vram: u64, gtt: u64, ram: u64, apu: bool) -> u64 {
+    if !apu || vram >= 4 * GB || gtt <= vram {
+        return vram;
+    }
+    let share = (gtt / 2).min(ram.saturating_sub(8 * GB));
+    (vram + share).min(8 * GB).max(vram)
 }
 
 /// How well live lines run here: "rec" (recommended), "ok" (works) or "slow", and why. A time
@@ -461,6 +504,45 @@ mod tests {
 
     fn card(name: &str, gb: u64) -> Gpu {
         Gpu { name: name.into(), vram: gb * GB, apple: false }
+    }
+
+    /// An AMD APU (the Steam Deck) counts a share of the system memory its graphics map (GTT), not just the
+    /// firmware's 1 GB carve-out; a card with memory of its own counts that, as before
+    #[test]
+    fn an_apu_counts_the_memory_it_shares() {
+        // Steam Deck: "AMD Custom APU 0405" on a Valve board, 1 GB carve-out, GTT about 8 GB, 16 GB (as reported)
+        assert!(apu_hint("AMD Custom APU 0405", "Valve\n") && apu_hint("AMD Custom APU 0932", ""));
+        let deck_ram = 16 * GB - 900 * 1024 * 1024;
+        let deck = amd_usable(GB, 8 * GB - 64 * 1024 * 1024, deck_ram, true);
+        assert!(deck > 4 * GB && deck <= 5 * GB, "{deck}");
+        // so the Vulkan builds are wanted there (2 GB), live lines are "ok" before they're measured, and
+        // Light goes on its graphics while live lines are off; with live lines on, it stays on the processor
+        assert!(deck >= 2 * GB);
+        assert_eq!(live_fit(Some(&card("AMD Custom APU 0405 (graphics)", 0).with(deck)), deck_ram, true, None).0, "ok");
+        let light = crate::smartchat::catalog::model("loner-chatty-light-v5").unwrap().size;
+        assert!(crate::smartchat::runtime::fits_card(light, deck, false, 0, false));
+        assert!(!crate::smartchat::runtime::fits_card(light, deck, true, 0, false));
+        // a measured time still decides: a slow Deck falls back
+        assert_eq!(live_fit(Some(&card("deck", 0).with(deck)), deck_ram, true, Some(5200)), ("slow", "measured"));
+        // laptop and desktop APUs
+        assert!(apu_hint("AMD Ryzen 7 5700G with Radeon Graphics", "ASUSTeK COMPUTER INC."));
+        assert!(apu_hint("AMD Ryzen 7 7840U w/ Radeon 780M Graphics", "LENOVO"));
+        assert_eq!(amd_usable(512 * 1024 * 1024, 16 * GB, 32 * GB, true), 512 * 1024 * 1024 + 8 * GB - 512 * 1024 * 1024, "capped at 8 GB");
+        // an 8 GB machine keeps its memory for the game: no share
+        assert_eq!(amd_usable(GB, 4 * GB, 8 * GB, true), GB);
+        // a card with its own memory (GTT is reported for it too): its own memory, APU or not
+        assert!(!apu_hint("AMD Ryzen 7 7700X 8-Core Processor", "Micro-Star International Co., Ltd."));
+        assert!(!apu_hint("Intel(R) Core(TM) i7-9700K CPU @ 3.60GHz", "ASRock"));
+        assert_eq!(amd_usable(8 * GB, 16 * GB, 32 * GB, false), 8 * GB);
+        assert_eq!(amd_usable(8 * GB, 16 * GB, 32 * GB, true), 8 * GB, "a big card beside an APU keeps its own count");
+        assert_eq!(amd_usable(2 * GB, 16 * GB, 32 * GB, false), 2 * GB, "a small card of its own isn't given system memory");
+    }
+
+    impl Gpu {
+        fn with(mut self, vram: u64) -> Gpu {
+            self.vram = vram;
+            self
+        }
     }
 
     #[test]
