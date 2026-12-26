@@ -4,7 +4,7 @@
 // every file that goes and the weapons using it); importing a name the player added before offers
 // Replace it. Every request is faked (studio-fakes.ts).
 import { expect, test, type Route } from "@playwright/test";
-import { fakeStudios } from "./studio-fakes";
+import { advanced, fakeStudios, openSections } from "./studio-fakes";
 
 const json = (r: Route, body: unknown) => r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(body) });
 const MODELS = [
@@ -23,6 +23,8 @@ test.beforeEach(async ({ page }) => {
 test("weapon models are listed, yours can be removed, and a name you added can be replaced", async ({ page }, info) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
+  await advanced(page);
+  await openSections(page);
   await fakeStudios(page);
   const calls: { url: string; body: Record<string, unknown> }[] = [];
   let list = MODELS;
@@ -44,9 +46,9 @@ test("weapon models are listed, yours can be removed, and a name you added can b
   });
   await page.goto("/tools-dev.html?open=weapons");
   const files = page.locator('details[data-section="files"]');
-  await expect(files).toBeAttached({ timeout: 30_000 });
-  await files.evaluate((d) => ((d as HTMLDetailsElement).open = true));
+  await expect(files).toBeVisible({ timeout: 30_000 });
   const picker = files.locator(".cs-model").first();
+  await picker.scrollIntoViewIfNeeded();
   await picker.locator(".cs-model-btn").click();
   const pop = page.getByRole("dialog", { name: "Pick a model" });
   // the first-person slot's models first, weapon models from every folder there
