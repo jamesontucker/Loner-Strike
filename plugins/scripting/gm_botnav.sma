@@ -264,7 +264,7 @@ new bool:g_WasFly[33]
 // (botnav_debug: every fall that hurts, with what was driving the bot - for the fall counts of an A/B)
 new Float:g_FallFrom[33][3], bool:g_FallAir[33], bool:g_FallLad[33], g_FallSt[33], bool:g_FallRel[33], g_FallWpLad[33]
 new g_CmdBtn[33], Float:g_CmdFwd[33], Float:g_CmdSide[33], Float:g_CmdAng[33][3], bool:g_FlyNow[33]
-new g_FailRun[33], Float:g_ArrFoeAt[33], Float:g_PendSince[33], Float:g_PendLogAt[33]
+new g_FailRun[33], Float:g_ArrFoeAt[33], Float:g_PendSince[33], Float:g_PendLogAt[33], g_Sends[33], Float:g_SendsAt[33]
 new g_WpLad[33] = { -1, ... }                     // the waypoint is a ladder: which link (-1 none)
 // Jump links (maps/<map>.jmp, found offline by simulating the jumps over the map's hulls - jumps/jumpfind.py): a running
 // jump, a duck jump, a long jump or a count jump from a takeoff point in one area to a landing in another the mesh
@@ -3944,6 +3944,15 @@ public n_path_to(plugin, params)
 	}
 	g_NextCmd[id] = 0
 	g_FailRun[id] = 0
+	// (botnav_debug 1: how often each bot is sent somewhere new - a caller re-sending every think keeps it waiting)
+	g_Sends[id]++
+	if (g_pDebug && get_pcvar_num(g_pDebug) && get_gametime() >= g_SendsAt[id])
+	{
+		if (g_SendsAt[id] > 0.0 && g_Sends[id] > 20)
+			log_amx("Bot navigation: %d SENT %d goals in 10 s, the last to %.0f %.0f %.0f", id, g_Sends[id], g_Goal[id][0], g_Goal[id][1], g_Goal[id][2])
+		g_Sends[id] = 0
+		g_SendsAt[id] = get_gametime() + 10.0
+	}
 	get_array_f(2, g_Goal[id], 3)
 	g_Flags[id] = params >= 3 ? get_param(3) : 0
 	g_State[id] = BN_PENDING

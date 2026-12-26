@@ -5338,7 +5338,15 @@ bool:hnsbot_stuck(plr, Float:fNow)
 		return false;
 	}
 
-	return fNow - g_fHbMovedAt[plr] > 3.0;
+	// (once each 3 s it stands, not every think after: stuck counted every quarter second, a seeker was sent somewhere new
+	// four times a second, waited for each route, never moved for it and was stuck again - two to four new goals a second
+	// on hns_nova and hns_etheral, the route searches of the whole team taken up)
+	if( fNow - g_fHbMovedAt[plr] > 3.0 )
+	{
+		g_fHbMovedAt[plr] = fNow;
+		return true;
+	}
+	return false;
 }
 
 // 1: too lit for hns_bot_stealth to hide a crouching hider here, 0: dark enough, -1: no stealth
