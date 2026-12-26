@@ -341,6 +341,7 @@ pub fn forget_token(id: &str) {
     let _ = std::fs::remove_file(token_path(id));
     for kind in HOOKS {
         let _ = std::fs::remove_file(hook_path(kind, id));
+        let _ = std::fs::remove_file(removed_path(kind, id));
     }
 }
 
@@ -354,6 +355,14 @@ fn hook_path(kind: &str, id: &str) -> PathBuf {
     crate::sys::app_dir().join("secrets").join(format!("discord-{kind}-{id}.url"))
 }
 
+/// A link the host emptied here that the server may still have: kept until a script that takes
+/// it off the server finishes (a failed or unreachable apply tries again next time), or a new
+/// link is saved. Without it, a removal that didn't reach the server looked like a link this
+/// computer never had (Unknown), which is left on the server.
+fn removed_path(kind: &str, id: &str) -> PathBuf {
+    crate::sys::app_dir().join("secrets").join(format!("discord-{kind}-{id}.removed"))
+}
+
 pub(crate) fn read_hook(kind: &str, id: &str) -> Option<String> {
     std::fs::read_to_string(hook_path(kind, id)).ok().map(|t| t.trim().to_string()).filter(|t| !t.is_empty())
 }
@@ -362,8 +371,13 @@ pub(crate) fn save_hook(kind: &str, id: &str, url: Option<&str>) -> Result<(), S
     let p = hook_path(kind, id);
     let Some(url) = url else {
         let _ = std::fs::remove_file(&p);
-        return Ok(());
+        let gone = removed_path(kind, id);
+        if let Some(d) = gone.parent() {
+            let _ = std::fs::create_dir_all(d);
+        }
+        return std::fs::write(&gone, b"").map_err(|e| crate::i18n::Msg::new("webstatus.couldntSaveTheDiscordLink", "Couldn't save the Discord link ({{reason}}).").arg("reason", &e).en());
     };
+    let _ = std::fs::remove_file(removed_path(kind, id));
     if let Some(d) = p.parent() {
         std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("webstatus.couldntSaveTheDiscordLink", "Couldn't save the Discord link ({{reason}}).").arg("reason", &e).en())?;
     }
@@ -562,9 +576,7 @@ sudo tee @SCRIPT@ >/dev/null <<'LSPY'
 @PY@LSPY
 sudo chown root:root @SCRIPT@
 sudo chmod 644 @SCRIPT@
-sudo tee /etc/systemd/system/@UNIT@.service >/dev/null <<'LSUNIT'
-@UNIT_TEXT@LSUNIT
-# the game folder is under this user's home: its full path goes in now
+@UNIT_WRITE@# the game folder is under this user's home: its full path goes in now
 sudo sed -i "s|@GAME_DIR@|$HOME/@SERVER_DIR@|" /etc/systemd/system/@UNIT@.service
 "#;
 
@@ -626,12 +638,7 @@ if ! command -v cloudflared >/dev/null; then
   apt_get install -y -qq cloudflared >/dev/null || fail "Couldn't install cloudflared, Cloudflare's tunnel program."
 fi
 [ -x /usr/bin/cloudflared ] || fail "cloudflared isn't where it should be (/usr/bin/cloudflared)."
-# the token: root-only, sent through this script's input (never on a command line)
-sudo install -d -o root -g root -m 700 @SECRETS@
-sudo sh -c 'umask 077; cat > @SECRETS@/tunnel-@ID@.token' <<'LSTOKEN'
-@TOKEN@
-LSTOKEN
-if /usr/bin/cloudflared tunnel run --help 2>&1 | grep -q -- '--token-file'; then
+@WRITE_TOKEN@if /usr/bin/cloudflared tunnel run --help 2>&1 | grep -q -- '--token-file'; then
   sudo rm -f @SECRETS@/tunnel-@ID@.env
   sudo tee /etc/systemd/system/@TUNIT@.service >/dev/null <<'LSUNIT'
 @TUNNEL_FILE@LSUNIT
@@ -640,6 +647,17 @@ else
   sudo tee /etc/systemd/system/@TUNIT@.service >/dev/null <<'LSUNIT'
 @TUNNEL_ENV@LSUNIT
 fi
+"#;
+
+/// The tunnel's token: root-only, sent through this script's input (never on a command line).
+const WRITE_TOKEN: &str = r#"sudo install -d -o root -g root -m 700 @SECRETS@
+sudo sh -c 'umask 077; cat > @SECRETS@/tunnel-@ID@.token' <<'LSTOKEN'
+@TOKEN@
+LSTOKEN
+"#;
+
+/// A token this computer doesn't have (the tunnel was set up from another one): the server's.
+const KEEP_TOKEN: &str = r#"sudo test -s @SECRETS@/tunnel-@ID@.token || fail "This computer doesn't have the tunnel's token, and the server has none. Paste the tunnel's token from Cloudflare."
 "#;
 
 /// The Discord links: root-only, sent through this script's input (never on a command line).
@@ -686,20 +704,75 @@ fn fill(t: &str, id: &str) -> String {
         .replace("@ID@", id)
 }
 
+/// A secret this computer hands the server (a Discord link, the tunnel's token).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Secret<'a> {
+    /// This computer has it: written to the server
+    Set(&'a str),
+    /// The host took it away here, now: taken off the server too
+    Removed,
+    /// This computer doesn't have it (set up from another computer, or a move without the
+    /// passwords and webhooks): the server's own copy stays as it is, and is used if it's there.
+    /// (An update from a second computer took the Discord links off the server and froze
+    /// the status messages: 2.0.0)
+    Unknown,
+}
+
+impl Secret<'_> {
+    fn known(&self) -> Option<bool> {
+        match self {
+            Secret::Set(_) => Some(true),
+            Secret::Removed => Some(false),
+            Secret::Unknown => None,
+        }
+    }
+}
+
+/// The shell that writes the status unit: with a Discord link this computer doesn't know, the
+/// unit follows what's on the server (its credential line and flags only when the server
+/// has the link), one unit text for each way it can be.
+fn unit_write_sh(id: &str, hooks: [Secret; 2], text: impl Fn([bool; 2]) -> String) -> String {
+    let unit = format!("/etc/systemd/system/{}.service", unit(id));
+    let write = |t: String| format!("sudo tee {unit} >/dev/null <<'LSUNIT'\n{t}LSUNIT\n");
+    if hooks.iter().all(|h| h.known().is_some()) {
+        return write(text(hooks.map(|h| h.known() == Some(true))));
+    }
+    let mut sh = String::from("# a Discord link this computer doesn't have stays as the server has it\n");
+    for (kind, h) in HOOKS.iter().zip(hooks) {
+        match h.known() {
+            Some(on) => sh.push_str(&format!("lsd_{kind}={}\n", on as u8)),
+            None => sh.push_str(&format!("lsd_{kind}=0; if sudo test -s {SECRETS}/discord-{kind}-{id}.url; then lsd_{kind}=1; fi\n")),
+        }
+    }
+    sh.push_str(&format!("case \"$lsd_{}$lsd_{}\" in\n", HOOKS[0], HOOKS[1]));
+    for both in [[false, false], [true, false], [false, true], [true, true]] {
+        // (only the ways this computer leaves open)
+        if hooks.iter().zip(both).any(|(h, on)| h.known().is_some_and(|k| k != on)) {
+            continue;
+        }
+        sh.push_str(&format!("{}{})\n{};;\n", both[0] as u8, both[1] as u8, write(text(both))));
+    }
+    sh.push_str("esac\n");
+    sh
+}
+
 /// Sets up (or updates) the status service and its HTTPS front on the machine, taking away
 /// the other front if it was used before. `token` is needed for a tunnel. Safe to run again.
 /// Progress lines start with @@STEP; a failure with @@FAIL.
 /// `game`: the server's game folder name (cstrike or czero), for fast downloads.
-pub fn install_sh(id: &str, s: &Settings, listen: u16, game_port: u16, token: Option<&str>, hooks: [Option<&str>; 2], address: &str, game: &str) -> String {
+/// `token`: the app's own tunnel's (with own_tunnel; Unknown keeps the server's copy). `hooks`:
+/// the Discord links (HOOKS order): only one the host Removed here is taken off the server.
+pub fn install_sh(id: &str, s: &Settings, listen: u16, game_port: u16, token: Secret, hooks: [Secret; 2], address: &str, game: &str) -> String {
     let mut sh = String::from(HEAD);
     // (the script and unit go in as they are: substitutions happen before, in the template)
     let service = fill(INSTALL_SERVICE, id).replace("@SERVER_DIR@", &format!("{}/{game}", crate::remote::server_dir(id)));
-    let unit_text = status_unit_text(id, listen, game_port, &s.origins, s.counter, hooks.map(|h| h.is_some()), address, s.fastdl.then_some("@GAME_DIR@"));
-    sh.push_str(&service.replacen("@PY@", STATUS_PY, 1).replacen("@UNIT_TEXT@", &unit_text, 1));
+    let unit_sh = unit_write_sh(id, hooks, |discord| status_unit_text(id, listen, game_port, &s.origins, s.counter, discord, address, s.fastdl.then_some("@GAME_DIR@")));
+    sh.push_str(&service.replacen("@PY@", STATUS_PY, 1).replacen("@UNIT_WRITE@", &unit_sh, 1));
     for (kind, hook) in HOOKS.iter().zip(hooks) {
         match hook {
-            Some(url) => sh.push_str(&fill(DISCORD_HOOK, id).replace("@KIND@", kind).replacen("@HOOK@", url, 1)),
-            None => sh.push_str(&format!("sudo rm -f {SECRETS}/discord-{kind}-{id}.url\n")),
+            Secret::Set(url) => sh.push_str(&fill(DISCORD_HOOK, id).replace("@KIND@", kind).replacen("@HOOK@", url, 1)),
+            Secret::Removed => sh.push_str(&format!("sudo rm -f {SECRETS}/discord-{kind}-{id}.url\n")),
+            Secret::Unknown => {}
         }
     }
     // fast downloads: the service has to see the game folder's maps
@@ -714,7 +787,7 @@ pub fn install_sh(id: &str, s: &Settings, listen: u16, game_port: u16, token: Op
         sh.push_str(&fill(DROP_CADDY, id));
         sh.push_str(&fill(DROP_TUNNEL, id));
         sh.push_str(&sh_start(fill(START, id)).replace("@FRONT@", "").replace("@CHECK_FRONT@", ""));
-    } else if s.tunnel() && token.is_none() {
+    } else if s.tunnel() && !s.own_tunnel() && !matches!(token, Secret::Set(_)) {
         // the Cloudflare Tunnel already on the machine (cloudflared.service): used, never changed
         sh.push_str(&fill(DROP_CADDY, id));
         sh.push_str(&fill(DROP_TUNNEL, id));
@@ -725,7 +798,11 @@ pub fn install_sh(id: &str, s: &Settings, listen: u16, game_port: u16, token: Op
         sh.push_str(
             &t.replacen("@TUNNEL_FILE@", &tunnel_unit_text(id, true), 1)
                 .replacen("@TUNNEL_ENV@", &tunnel_unit_text(id, false), 1)
-                .replacen("@TOKEN@", token.unwrap_or(""), 1),
+                .replacen("@WRITE_TOKEN@", &match token {
+                    Secret::Set(t) => fill(WRITE_TOKEN, id).replacen("@TOKEN@", t, 1),
+                    // a token this computer doesn't have: the one on the server, if it's there
+                    _ => fill(KEEP_TOKEN, id),
+                }, 1),
         );
         let tu = tunnel_unit(id);
         sh.push_str(
@@ -768,17 +845,44 @@ pub fn remove_sh(id: &str) -> String {
 
 // ---- applying --------------------------------------------------------------------------
 
-/// Writes the status service on the machine and turns it on, or takes it away.
+/// The Discord links as this computer knows them (HOOKS order): the link, and whether the host
+/// emptied it here without the server having been told yet.
+fn hooks_here(id: &str) -> ([Option<String>; 2], [bool; 2]) {
+    (HOOKS.map(|k| read_hook(k, id)), HOOKS.map(|k| read_hook(k, id).is_none() && removed_path(k, id).exists()))
+}
+
+fn hook_secrets<'a>(urls: &'a [Option<String>; 2], removed: [bool; 2]) -> [Secret<'a>; 2] {
+    [0, 1].map(|i| match (&urls[i], removed[i]) {
+        (Some(url), _) => Secret::Set(url),
+        (None, true) => Secret::Removed,
+        (None, false) => Secret::Unknown,
+    })
+}
+
+/// A script that took these links off the server finished: nothing left to tell it.
+fn removals_done(id: &str, removed: [bool; 2]) {
+    for (kind, gone) in HOOKS.iter().zip(removed) {
+        if gone {
+            let _ = std::fs::remove_file(removed_path(kind, id));
+        }
+    }
+}
+
+/// Writes the status service on the machine and turns it on, or takes it away. Only a Discord
+/// link the host emptied on this computer goes from the server (until that has worked, every
+/// apply takes it off again); one this computer doesn't have stays as the server has it.
 pub fn apply(e: &Entry, on: bool) -> Result<(), String> {
+    let (urls, removed) = hooks_here(&e.id);
     let r = e.remote.as_ref().ok_or_else(|| crate::i18n::Msg::new("webstatus.websiteDownloadsDiscordServers", "Website, downloads & Discord is for servers on a Linux machine.").en())?;
     let script = if on {
         let s = &e.web_status;
         let listen = s.port.unwrap_or(FIRST_PORT);
-        let token = if s.own_tunnel() { Some(read_token(&e.id).ok_or_else(|| crate::i18n::Msg::new("webstatus.pasteTunnelsTokenFirst", "Paste the tunnel's token first.").en())?) } else { None };
-        let hooks = HOOKS.map(|k| read_hook(k, &e.id));
+        let token = if s.own_tunnel() { read_token(&e.id) } else { None };
+        let token = token.as_deref().map_or(Secret::Unknown, Secret::Set);
+        let hooks = hook_secrets(&urls, removed);
         // the address people join with, when it's one others can reach
         let address = if e.public_address.is_some() { e.connect() } else { String::new() };
-        install_sh(&e.id, s, listen, e.port, token.as_deref(), [hooks[0].as_deref(), hooks[1].as_deref()], &address, &e.game)
+        install_sh(&e.id, s, listen, e.port, token, hooks, &address, &e.game)
     } else {
         off_sh(&e.id)
     };
@@ -792,7 +896,11 @@ pub fn apply(e: &Entry, on: bool) -> Result<(), String> {
         }
     })?;
     match code {
-        0 => Ok(()),
+        0 => {
+            // (off_sh takes every link off the server)
+            removals_done(&e.id, if on { removed } else { [true, true] });
+            Ok(())
+        }
         _ if !failed.is_empty() => Err(failed),
         _ if on => Err(if last.is_empty() {
             crate::i18n::Msg::new("webstatus.setUpFailed", "Couldn't set up the status page on the server.").en()
@@ -1082,7 +1190,8 @@ async fn api_save(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option<a
         let token = (!req.token.trim().is_empty()).then(|| clean_token(&req.token)).transpose()?;
         if s.mode == "tunnel" {
             // a new token: the app's own tunnel. Otherwise the one it has, or the machine's own
-            s.own_tunnel = token.is_some() || (e.web_status.own_tunnel && read_token(&id).is_some());
+            // (a computer without the token keeps the app's own tunnel: the server has its token)
+            s.own_tunnel = token.is_some() || e.web_status.own_tunnel;
             if s.enabled && s.public() && !s.own_tunnel {
                 let r = e.remote.as_ref().ok_or_else(|| crate::i18n::Msg::new("webstatus.websiteDownloadsDiscordServers", "Website, downloads & Discord is for servers on a Linux machine.").en())?;
                 if existing_tunnel(r)? != Some("running") {
@@ -1108,6 +1217,7 @@ async fn api_save(UrlPath(id): UrlPath<String>, headers: HeaderMap, on: Option<a
         if let Some(t) = &token {
             save_token(&id, t)?;
         }
+        // (a link emptied here is marked removed, and goes from the server at the apply below)
         for (kind, hook) in hooks {
             if let Some(hook) = hook {
                 save_hook(kind, &id, hook.as_deref())?;
@@ -1322,13 +1432,13 @@ mod tests {
         assert!(u.contains("--game 27015 --discord-state ") && !u.contains("--origins"));
         // no address: the service alone, nothing in front of it
         let bare = Settings { enabled: true, mode: "tunnel".into(), own_tunnel: true, ..Settings::default() };
-        let sh = install_sh("pub", &bare, 8090, 27015, None, [Some("https://discord.com/api/webhooks/1/abcdefghijklmnopqrstuvwxyz"), None], "play.example.com", "cstrike");
+        let sh = install_sh("pub", &bare, 8090, 27015, Secret::Unknown, [Secret::Set("https://discord.com/api/webhooks/1/abcdefghijklmnopqrstuvwxyz"), Secret::Removed], "play.example.com", "cstrike");
         assert!(!sh.contains("apt_get install -y -qq caddy") && !sh.contains("pkg.cloudflare.com") && !sh.contains("is-active --quiet cloudflared") && !sh.contains("--dport"));
         assert!(sh.contains("sudo rm -f /etc/caddy/loner-strike.d/pub.caddy") && sh.contains("disable --now lonerstrike-pub-tunnel"), "a front from before goes");
         assert!(sh.contains("sudo systemctl restart lonerstrike-pub-status"));
         let s = Settings { enabled: true, domain: "status.example.com".into(), origins: vec![], counter: false, mode: "caddy".into(), port: None, own_tunnel: false, fastdl: false };
         let hook = "https://discord.com/api/webhooks/1/abcdefghijklmnopqrstuvwxyz";
-        let sh = install_sh("pub", &s, 8090, 27015, None, [Some(hook), None], "play.example.com", "cstrike");
+        let sh = install_sh("pub", &s, 8090, 27015, Secret::Unknown, [Secret::Set(hook), Secret::Removed], "play.example.com", "cstrike");
         assert!(sh.contains(&format!("discord-live-pub.url' <<'LSHOOK'\n{hook}\nLSHOOK")));
         assert!(sh.contains("sudo rm -f /etc/lonerstrike-status/discord-busy-pub.url"));
         assert!(off_sh("pub").contains("discord-live-pub.url"));
@@ -1341,12 +1451,12 @@ mod tests {
         assert!(u.contains(" --fastdl /var/lib/lonerstrike-status/pub/files"));
         assert!(!status_unit_text("pub", 8090, 27015, &[], false, [false, false], "", None).contains("fastdl"));
         let s = Settings { enabled: true, domain: "status.example.com".into(), fastdl: true, ..Settings::default() };
-        let sh = install_sh("pub", &s, 8090, 27015, None, [None, None], "", "czero");
+        let sh = install_sh("pub", &s, 8090, 27015, Secret::Unknown, [Secret::Removed, Secret::Removed], "", "czero");
         assert!(sh.contains("sudo sed -i \"s|@GAME_DIR@|$HOME/loner-strike/servers/pub/czero|\" /etc/systemd/system/lonerstrike-pub-status.service"));
         assert!(sh.contains("urlopen(\"http://127.0.0.1:8090/status\", timeout=5)).get(\"fastdl\")"));
         assert!(caddy_site("status.example.com", 8090, true).contains("@status path /status /visit /fastdl/*\n"));
         assert!(caddy_site("status.example.com", 8090, false).contains("@status path /status /visit\n"));
-        let off = install_sh("pub", &Settings { fastdl: false, ..s }, 8090, 27015, None, [None, None], "", "czero");
+        let off = install_sh("pub", &Settings { fastdl: false, ..s }, 8090, 27015, Secret::Unknown, [Secret::Removed, Secret::Removed], "", "czero");
         assert!(!off.contains("get(\"fastdl\")"));
         assert_eq!(fastdl_url("status.example.com"), "https://status.example.com/fastdl");
     }
@@ -1389,7 +1499,7 @@ mod tests {
     #[test]
     fn scripts() {
         let s = Settings { enabled: true, domain: "status.example.com".into(), origins: vec!["https://example.com".into()], counter: true, mode: "caddy".into(), port: Some(8090), own_tunnel: false, fastdl: false };
-        let sh = install_sh("pub", &s, 8090, 27016, None, [None, None], "", "cstrike");
+        let sh = install_sh("pub", &s, 8090, 27016, Secret::Unknown, [Secret::Removed, Secret::Removed], "", "cstrike");
         assert!(!sh.contains('@') || !sh.lines().any(|l| l.contains("@ID@") || l.contains("@UNIT") || l.contains("@PY@") || l.contains("@CADDY")), "every placeholder filled");
         assert!(sh.contains("useradd --system --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin lonerstrike-status"));
         assert!(sh.contains("sudo tee /opt/lonerstrike-status/status.py >/dev/null <<'LSPY'\n#!/usr/bin/env python3"));
@@ -1406,7 +1516,7 @@ mod tests {
 
         let t = Settings { mode: "tunnel".into(), ..s };
         let token = "eyJhIjoiMTIzNDU2Nzg5MCIsInQiOiJhYmNkZWYifQ=="; // gitleaks:allow (made-up test token)
-        let sh = install_sh("pub", &t, 8090, 27016, Some(token), [None, None], "", "cstrike");
+        let sh = install_sh("pub", &t, 8090, 27016, Secret::Set(token), [Secret::Removed, Secret::Removed], "", "cstrike");
         assert!(sh.contains("https://pkg.cloudflare.com/cloudflare-main.gpg") && sh.contains("https://pkg.cloudflare.com/cloudflared any main"));
         assert!(sh.contains(&format!("<<'LSTOKEN'\n{token}\nLSTOKEN\n")));
         assert_eq!(sh.matches(token).count(), 1, "the token only goes in the root-only file");
@@ -1431,18 +1541,126 @@ mod tests {
         let s = Settings { enabled: true, domain: "status.example.com".into(), origins: vec!["https://example.com".into()], counter: true, mode: "caddy".into(), port: Some(8090), own_tunnel: false, fastdl: false };
         let t = Settings { mode: "tunnel".into(), own_tunnel: true, ..s.clone() };
         let token = "eyJhIjoiMTIzNDU2Nzg5MCIsInQiOiJhYmNkZWYifQ=="; // gitleaks:allow (made-up test token)
-        for sh in [install_sh("pub", &s, 8090, 27016, None, [None, None], "", "cstrike"), install_sh("pub", &t, 8090, 27016, Some(token), [None, None], "", "cstrike"), install_sh("pub", &t, 8090, 27016, None, [None, None], "", "cstrike"),
-                   install_sh("pub", &Settings { fastdl: true, ..s.clone() }, 8090, 27016, None, [Some("https://discord.com/api/webhooks/1/abcdefghijklmnopqrstuvwxyz"), None], "play.example.com", "czero"),
-                   install_sh("pub", &Settings { domain: String::new(), origins: vec![], counter: false, ..s.clone() }, 8090, 27016, None, [Some("https://discord.com/api/webhooks/1/abcdefghijklmnopqrstuvwxyz"), None], "", "cstrike"), off_sh("pub"), remove_sh("pub")] {
+        for sh in [install_sh("pub", &s, 8090, 27016, Secret::Unknown, [Secret::Removed, Secret::Removed], "", "cstrike"), install_sh("pub", &t, 8090, 27016, Secret::Set(token), [Secret::Removed, Secret::Removed], "", "cstrike"), install_sh("pub", &t, 8090, 27016, Secret::Unknown, [Secret::Removed, Secret::Removed], "", "cstrike"),
+                   install_sh("pub", &Settings { fastdl: true, ..s.clone() }, 8090, 27016, Secret::Unknown, [Secret::Set("https://discord.com/api/webhooks/1/abcdefghijklmnopqrstuvwxyz"), Secret::Removed], "play.example.com", "czero"),
+                   install_sh("pub", &Settings { domain: String::new(), origins: vec![], counter: false, ..s.clone() }, 8090, 27016, Secret::Unknown, [Secret::Set("https://discord.com/api/webhooks/1/abcdefghijklmnopqrstuvwxyz"), Secret::Removed], "", "cstrike"),
+                   install_sh("pub", &s, 8090, 27016, Secret::Unknown, [Secret::Unknown, Secret::Unknown], "play.example.com", "cstrike"), install_sh("pub", &t, 8090, 27016, Secret::Unknown, [Secret::Set("https://discord.com/api/webhooks/1/abcdefghijklmnopqrstuvwxyz"), Secret::Unknown], "", "cstrike"), off_sh("pub"), remove_sh("pub")] {
             use std::io::Write;
             let mut c = crate::sys::host_command("bash").arg("-n").stdin(std::process::Stdio::piped()).stderr(std::process::Stdio::piped()).spawn().unwrap();
             c.stdin.take().unwrap().write_all(sh.as_bytes()).unwrap();
             let out = c.wait_with_output().unwrap();
             assert!(out.status.success(), "{}\n{sh}", String::from_utf8_lossy(&out.stderr));
         }
-        let existing = install_sh("pub", &t, 8090, 27016, None, [None, None], "", "cstrike");
+        let existing = install_sh("pub", &Settings { own_tunnel: false, ..t.clone() }, 8090, 27016, Secret::Unknown, [Secret::Removed, Secret::Removed], "", "cstrike");
         assert!(existing.contains("systemctl is-active --quiet cloudflared ||") && !existing.contains("pkg.cloudflare.com") && !existing.contains("caddy adapt"));
         assert!(!existing.contains("disable --now cloudflared") && !off_sh("pub").contains("cloudflared.service"), "the machine's own tunnel is never touched");
+    }
+
+    /// A computer that doesn't have the Discord links or the tunnel's token (another computer
+    /// set them up, or a move without the passwords and webhooks) leaves the server's alone: an
+    /// update from one took the links off the server and froze the status messages (2.0.0).
+    /// Only a link the host takes away on this computer goes from the server.
+    #[test]
+    fn secrets_this_computer_lacks_stay_on_the_server() {
+        let s = Settings { enabled: true, domain: "status.example.com".into(), mode: "caddy".into(), port: Some(8090), ..Settings::default() };
+        let hook = "https://discord.com/api/webhooks/1/abcdefghijklmnopqrstuvwxyz";
+        let unknown = install_sh("pub", &s, 8090, 27015, Secret::Unknown, [Secret::Unknown, Secret::Unknown], "play.example.com", "cstrike");
+        assert!(!unknown.contains("rm -f /etc/lonerstrike-status/discord-"), "a link this computer lacks isn't removed");
+        assert!(!unknown.contains("LSHOOK"), "nor written");
+        assert!(unknown.contains("lsd_live=0; if sudo test -s /etc/lonerstrike-status/discord-live-pub.url; then lsd_live=1; fi"));
+        assert!(unknown.contains("lsd_busy=0; if sudo test -s /etc/lonerstrike-status/discord-busy-pub.url; then lsd_busy=1; fi"));
+        assert_eq!(unknown.matches("<<'LSUNIT'").count(), 4, "a unit for each way the server can have them");
+        // one known, one not: the known one's way only
+        let mixed = install_sh("pub", &s, 8090, 27015, Secret::Unknown, [Secret::Set(hook), Secret::Unknown], "play.example.com", "cstrike");
+        assert!(mixed.contains("lsd_live=1\n") && mixed.contains("case \"$lsd_live$lsd_busy\" in\n10)\n") && mixed.contains("\n11)\n") && !mixed.contains("\n00)\n"));
+        assert!(!mixed.contains("rm -f /etc/lonerstrike-status/discord-busy-pub.url"));
+        // taken away here: gone from the server, as before
+        let removed = install_sh("pub", &s, 8090, 27015, Secret::Unknown, [Secret::Set(hook), Secret::Removed], "play.example.com", "cstrike");
+        assert!(removed.contains("sudo rm -f /etc/lonerstrike-status/discord-busy-pub.url\n") && !removed.contains("lsd_") && removed.matches("<<'LSUNIT'").count() == 1);
+        // the tunnel's token: the server's copy used, never removed or replaced
+        let t = Settings { mode: "tunnel".into(), own_tunnel: true, ..s.clone() };
+        let keep = install_sh("pub", &t, 8090, 27015, Secret::Unknown, [Secret::Unknown, Secret::Unknown], "", "cstrike");
+        assert!(keep.contains("sudo test -s /etc/lonerstrike-status/tunnel-pub.token || fail ") && !keep.contains("LSTOKEN"));
+        assert!(!keep.contains("rm -f /etc/systemd/system/lonerstrike-pub-tunnel.service"), "the app's tunnel stays");
+        assert!(keep.contains("pkg.cloudflare.com") && keep.contains("sudo systemctl restart lonerstrike-pub-tunnel"));
+        let own = install_sh("pub", &t, 8090, 27015, Secret::Set("eyJhIjoiMTIzNDU2Nzg5MCIsInQiOiJhYmNkZWYifQ=="), [Secret::Unknown, Secret::Unknown], "", "cstrike"); // gitleaks:allow (made-up test token)
+        assert!(own.contains("<<'LSTOKEN'") && !own.contains("sudo test -s /etc/lonerstrike-status/tunnel-pub.token"));
+        // turning it off on this computer still takes everything away
+        assert!(off_sh("pub").contains("discord-live-pub.url") && off_sh("pub").contains("tunnel-pub.token"));
+    }
+
+    /// A link the host empties is taken off the server on every apply until one finishes: one
+    /// that failed (the server unreachable) mustn't turn the removal into "this computer never
+    /// had it", which leaves the link on the server for good.
+    #[test]
+    fn a_removal_that_didnt_reach_the_server_is_tried_again() {
+        let id = format!("removal-{}", std::process::id());
+        let hook = "https://discord.com/api/webhooks/1/abcdefghijklmnopqrstuvwxyz";
+        let state = |id: &str| {
+            let (urls, removed) = hooks_here(id);
+            hook_secrets(&urls, removed).map(|h| match h {
+                Secret::Set(_) => "set",
+                Secret::Removed => "removed",
+                Secret::Unknown => "unknown",
+            })
+        };
+        assert_eq!(state(&id), ["unknown", "unknown"], "never had: the server's stays");
+        save_hook("busy", &id, Some(hook)).unwrap();
+        assert_eq!(state(&id), ["unknown", "set"]);
+        save_hook("busy", &id, None).unwrap();
+        assert_eq!(state(&id), ["unknown", "removed"]);
+        // the apply failed (nothing marks it done): the next one, and a refresh, remove it again
+        assert_eq!(state(&id), ["unknown", "removed"]);
+        let (urls, removed) = hooks_here(&id);
+        let s = Settings { enabled: true, domain: "status.example.com".into(), mode: "caddy".into(), port: Some(8090), ..Settings::default() };
+        let sh = install_sh(&id, &s, 8090, 27015, Secret::Unknown, hook_secrets(&urls, removed), "", "cstrike");
+        assert!(sh.contains(&format!("sudo rm -f /etc/lonerstrike-status/discord-busy-{id}.url\n")));
+        // one that finished: nothing left to tell the server
+        removals_done(&id, removed);
+        assert_eq!(state(&id), ["unknown", "unknown"]);
+        // a new link after a removal: that one, and no removal waiting
+        save_hook("live", &id, None).unwrap();
+        save_hook("live", &id, Some(hook)).unwrap();
+        assert_eq!(state(&id), ["set", "unknown"]);
+        forget_token(&id);
+        assert_eq!(state(&id), ["unknown", "unknown"]);
+    }
+
+    /// The unit the server ends up with, run for real (bash, with sudo standing in and the
+    /// server's folders in a temporary one): the links on the server decide its credential
+    /// lines and Discord flags when this computer doesn't have them.
+    #[test]
+    fn unit_follows_the_servers_links() {
+        if cfg!(windows) || crate::sys::host_command("bash").arg("--version").output().is_err() {
+            return;
+        }
+        let dir = std::env::temp_dir().join(format!("ls-webstatus-unit-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(dir.join("etc/lonerstrike-status")).unwrap();
+        std::fs::create_dir_all(dir.join("etc/systemd/system")).unwrap();
+        let root = dir.to_string_lossy().to_string();
+        let unit_after = |hooks: [Secret; 2], on_server: [bool; 2]| -> String {
+            for (kind, on) in HOOKS.iter().zip(on_server) {
+                let f = dir.join(format!("etc/lonerstrike-status/discord-{kind}-pub.url"));
+                if on { std::fs::write(&f, "https://discord.com/api/webhooks/1/x\n").unwrap() } else { let _ = std::fs::remove_file(&f); }
+            }
+            let sh = unit_write_sh("pub", hooks, |d| status_unit_text("pub", 8090, 27015, &[], false, d, "play.example.com", None)).replace("/etc/", &format!("{root}/etc/"));
+            let out = crate::sys::host_command("bash").arg("-c").arg(format!("set -eu\nsudo() {{ \"$@\"; }}\n{sh}")).output().unwrap();
+            assert!(out.status.success(), "{}\n{sh}", String::from_utf8_lossy(&out.stderr));
+            std::fs::read_to_string(dir.join("etc/systemd/system/lonerstrike-pub-status.service")).unwrap()
+        };
+        let u = unit_after([Secret::Unknown, Secret::Unknown], [true, true]);
+        assert!(u.contains("LoadCredential=discord-live:") && u.contains("LoadCredential=discord-busy:") && u.contains(" --discord-state ") && u.contains(" --address play.example.com"));
+        let u = unit_after([Secret::Unknown, Secret::Unknown], [false, true]);
+        assert!(!u.contains("discord-live") && u.contains("LoadCredential=discord-busy:") && u.contains(" --unit lonerstrike-pub"));
+        let u = unit_after([Secret::Unknown, Secret::Unknown], [false, false]);
+        assert!(!u.contains("discord") && !u.contains("--address"));
+        // taken away here: off, whatever the server had
+        let u = unit_after([Secret::Removed, Secret::Removed], [true, true]);
+        assert!(!u.contains("discord"));
+        let u = unit_after([Secret::Set("https://discord.com/api/webhooks/1/x"), Secret::Unknown], [false, false]);
+        assert!(u.contains("LoadCredential=discord-live:") && !u.contains("discord-busy"));
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     /// The service itself: Python's own syntax check, then its reply parser on sample bytes.
