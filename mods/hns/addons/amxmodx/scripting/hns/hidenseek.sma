@@ -118,7 +118,7 @@ new const g_HkSplitAt[HC_LEVELS] = { 2, 2, 2, 2, 2, 1, 1, 1, 1, 0, 0, 0, 0 };
 new const Float:g_fHkMemoryAt[HC_LEVELS] = { 1500.0, 1200.0, 900.0, 600.0, 400.0, 300.0, 200.0, 100.0, 0.0, 0.0, 0.0, 0.0, 0.0 };
 new const Float:g_fHkPursueAt[HC_LEVELS] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 240.0, 230.0, 220.0, 210.0 };
 new hns_bot_autobalance;
-new hns_bot_jumps;
+new hns_bot_jumps, hns_bot_reach_rule;
 new g_HcLevel = -1, g_HcLevelMap[32];
 new bool:g_bChase;
 new Float:g_fHcFloodAt, bool:g_bHcFlood;
@@ -729,6 +729,8 @@ public plugin_init()
 	// (Chase: bot seekers' strength learned per map from who wins - see HC_LEVELS; 0 off)
 	hns_bot_autobalance = register_cvar("hns_bot_autobalance", "0", 0, 0.0);
 	hns_bot_jumps = register_cvar("hns_bot_jumps", "1", 0, 0.0);
+	// (a test switch: 1 a spot counts as looked at only when a seeker got there; 0 as before round 6)
+	hns_bot_reach_rule = register_cvar("hns_bot_reach_rule", "1", 0, 0.0);
 	register_event("SendAudio", "eventCtWinBalance", g_sA, "2=%!MRAD_ctwin");
 	// CZ bot patch: bot seekers search the hiding spots and follow footsteps (gm_botnav)
 	hns_bot_seek = register_cvar("hns_bot_seek", "1", 0, 0.0);
@@ -2072,6 +2074,13 @@ public eventNewRound()
 	}
 	
 	g_HideTimer = get_pcvar_num(hns_hidetime);
+	// (Chase at its weakest three learned levels: a longer start for the hiders - hns_green_me, small and open, its seekers
+	// won 8 in 10 at the weakest level everything else allowed; the hiders there were caught by short chases, never far
+	// enough apart to break sight)
+	if( get_pcvar_num(hns_style) == 1 && hnschase_level_peek() >= 10 )
+	{
+		g_HideTimer += (hnschase_level_peek() - 9) * 2;
+	}
 	// (the walks from the spawns again each round: a ladder the bots found they can't get up last round counts now)
 	g_bHbFloods = false;
 	// (Chase: the seekers' slash from the first round - nobody plays chase stab-only)
@@ -5551,7 +5560,7 @@ bool:hnsseek_spot_done(plr, i, bool:bArrived, Float:fNow)
 	hnsbot_candidate(i, bSpots, fSpot, area);
 	new Float:fMe[3];
 	pev(plr, pev_origin, fMe);
-	if( !bArrived && get_distance_f(fMe, fSpot) > 200.0 && ++g_HsSpotFail[i] < 2 )
+	if( get_pcvar_num(hns_bot_reach_rule) && !bArrived && get_distance_f(fMe, fSpot) > 200.0 && ++g_HsSpotFail[i] < 2 )
 	{
 		g_HsClaim[i] = 0;
 		g_HsTarget[plr] = -1;
@@ -5614,6 +5623,14 @@ hnsseek_remember()
 	}
 }
 
+hnsbot_spot_area(i)
+{
+	new bool:bSpots, Float:fP[3], area;
+	hnsbot_candidate_count(bSpots);
+	hnsbot_candidate(i, bSpots, fP, area);
+	return area;
+}
+
 hnsseek_report()
 {
 	if( !get_pcvar_num(hns_bot_debug) || g_bChase )
@@ -5650,8 +5667,30 @@ hnsseek_report()
 				best = i;
 			}
 		}
-		log_message("HNS_SURV hider=%d at=%.0f %.0f %.0f spot=%d off=%.0f checked=%d miss=%.2f", plr, fMe[0], fMe[1], fMe[2], best, fBest,
-			best >= 0 ? g_bHsChecked[best] : 0, best >= 0 ? g_fHsMiss[best] : 1.0);
+		new owner, Float:fNear = 99999.0;
+		if( best >= 0 && g_HsRegions )
+		{
+			for( new s2 = 1; s2 <= g_MaxPlayers; s2++ )
+			{
+				if( g_bAlive[s2] && g_bHsOn[s2] && g_HsMyRegion[s2] == g_HsRegion[best] )
+				{
+					owner = s2;
+				}
+			}
+		}
+		for( new s3 = 1; s3 <= g_MaxPlayers; s3++ )
+		{
+			if( g_bAlive[s3] && g_bHsOn[s3] )
+			{
+				new Float:fS[3];
+				pev(s3, pev_origin, fS);
+				fNear = floatmin(fNear, get_distance_f(fS, fMe));
+			}
+		}
+		log_message("HNS_SURV hider=%d at=%.0f %.0f %.0f spot=%d off=%.0f checked=%d miss=%.2f walk=%.0f fails=%d claim=%d region=%d owner=%d favor=%d nearest=%.0f",
+			plr, fMe[0], fMe[1], fMe[2], best, fBest, best >= 0 ? g_bHsChecked[best] : 0, best >= 0 ? g_fHsMiss[best] : 1.0,
+			best >= 0 ? botnav_flood_dist(0, hnsbot_spot_area(best)) : -1.0, best >= 0 ? g_HsSpotFail[best] : 0, best >= 0 ? g_HsClaim[best] : 0,
+			best >= 0 ? g_HsRegion[best] : -1, owner, best >= 0 ? g_HsFavor[best] : 0, fNear);
 	}
 }
 
@@ -7406,6 +7445,12 @@ public eventCtWinBalance()
 
 // The level for this map (-1: off, or not Chase). The first time on a map: from its island share (a map of roofs joined
 // by ladders starts with seekers that climb less), else what was learned there before
+// The learned level without loading it (-1 not known yet this map)
+hnschase_level_peek()
+{
+	return get_pcvar_num(hns_bot_autobalance) ? g_HcLevel : -1;
+}
+
 hnschase_level()
 {
 	if( !get_pcvar_num(hns_bot_autobalance) )
