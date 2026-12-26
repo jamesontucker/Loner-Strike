@@ -264,6 +264,7 @@ new bool:g_WasFly[33]
 // (botnav_debug: every fall that hurts, with what was driving the bot - for the fall counts of an A/B)
 new Float:g_FallFrom[33][3], bool:g_FallAir[33], bool:g_FallLad[33], g_FallSt[33], bool:g_FallRel[33], g_FallWpLad[33]
 new g_CmdBtn[33], Float:g_CmdFwd[33], Float:g_CmdSide[33], Float:g_CmdAng[33][3], bool:g_FlyNow[33]
+new g_HandFoe[33], Float:g_HandFirst[33], g_HandTimes[33], g_HandHp[33], g_IgnoreFoe[33], Float:g_IgnoreUntil[33]
 new g_FailRun[33], Float:g_ArrFoeAt[33], Float:g_PendSince[33], Float:g_PendLogAt[33], g_Sends[33], Float:g_SendsAt[33]
 new g_WpLad[33] = { -1, ... }                     // the waypoint is a ladder: which link (-1 none)
 // Jump links (maps/<map>.jmp, found offline by simulating the jumps over the map's hulls - jumps/jumpfind.py): a running
@@ -2781,8 +2782,16 @@ fall_watch(id)
 	pev(id, pev_origin, o)
 	if (!is_user_alive(id))
 	{
-		// (killed by the landing: the damage comes in the same frame)
-		if (g_FallAir[id] && g_FallFrom[id][2] - o[2] > 200.0 && dist2d(g_FallFrom[id], o) < 600.0)
+		// (killed by the landing: the damage comes in the same frame. Off a route's ladder: that ladder down is out for
+		// every bot this map - hns_floppytown's ladders 33 and the one off its high roof killed three bots each, the same way)
+		if (g_FallAir[id] && g_FallFrom[id][2] - o[2] > 200.0 && dist2d(g_FallFrom[id], o) < 600.0 && g_FallWpLad[id] >= 0 && g_FallWpLad[id] < g_LadN)
+		{
+			new lad = g_FallWpLad[id]
+			for (new l = 0; l < g_LadN; l++)
+				if (g_LadEnt[l] == g_LadEnt[lad])
+					g_LadFailDown[l] += BROKEN_FAILS
+		}
+		if (g_FallAir[id] && g_FallFrom[id][2] - o[2] > 200.0 && dist2d(g_FallFrom[id], o) < 600.0 && g_pDebug && get_pcvar_num(g_pDebug))
 			log_amx("Bot navigation: FALL %d (team %d) %.0f down from %.0f %.0f %.0f to %.0f %.0f %.0f: botnav %d%s, ladder waypoint %d, ladder before %d, DEAD",
 				id, get_user_team(id), g_FallFrom[id][2] - o[2], g_FallFrom[id][0], g_FallFrom[id][1], g_FallFrom[id][2],
 				o[0], o[1], o[2], g_FallSt[id], g_FallRel[id] ? " released to its brain" : "", g_FallWpLad[id], g_FallLad[id])
@@ -2800,6 +2809,8 @@ fall_watch(id)
 		g_FlyNow[id] = true
 		return
 	}
+	if (g_FlyNow[id] && !(g_pDebug && get_pcvar_num(g_pDebug)))
+		g_FlyNow[id] = false
 	if (g_FlyNow[id])
 	{
 		// (off a ladder: how - what it was doing, the last command)
@@ -2813,7 +2824,7 @@ fall_watch(id)
 	if (pev(id, pev_flags) & FL_ONGROUND)
 	{
 		// (a long way sideways too: put back at its spawn by a new round, not a fall)
-		if (g_FallAir[id] && g_FallFrom[id][2] - o[2] > 200.0 && dist2d(g_FallFrom[id], o) < 600.0)
+		if (g_FallAir[id] && g_FallFrom[id][2] - o[2] > 200.0 && dist2d(g_FallFrom[id], o) < 600.0 && g_pDebug && get_pcvar_num(g_pDebug))
 		{
 			new name[32]
 			get_user_name(id, name, charsmax(name))
@@ -2834,7 +2845,7 @@ fall_watch(id)
 
 public fw_postthink(id)
 {
-	if (g_pDebug && get_pcvar_num(g_pDebug))
+	if (is_user_bot(id) || (g_pDebug && get_pcvar_num(g_pDebug)))
 		fall_watch(id)
 	// (taken up a ladder it hung on and off its top: stood there a moment, not run on - off the far side of a narrow roof
 	// at hns_floppytown's and hns_2k12's ladders, 350-400 down)
@@ -3513,7 +3524,9 @@ public task_tick()
 			// (not on a ladder of its route, nor stepping onto one: its brain took the bot mid-climb and it fell -
 			// the climb is finished first)
 			new foe = now >= g_NoRelUntil[id] ? enemy_in_sight(id, g_FightRadius[id]) : 0
-			if (foe && !(g_WpLad[id] >= 0 && (pev(id, pev_movetype) == MOVETYPE_FLY || g_LadNearAt[id] > 0.0)))
+			// (nor on any ladder: its brain took bots off ladders it didn't mean to be on, at hns_floppytown's west roof, to
+			// their death)
+			if (foe && pev(id, pev_movetype) != MOVETYPE_FLY && !(g_WpLad[id] >= 0 && g_LadNearAt[id] > 0.0))
 			{
 				new Float:me[3], Float:them[3]
 				pev(id, pev_origin, me)
@@ -3521,6 +3534,36 @@ public task_tick()
 				new Float:fd = get_distance_f(me, them)
 				if (!g_Released[id])
 				{
+					// (the same one again and again, no worse for it: three hand-offs in 30 s and he's left alone for 20 s -
+					// on hns_snowtown seekers were handed to their brains beside a hider over and over, a minute at a time,
+					// and nobody touched him; with the close-in first if he's near)
+					if (foe == g_HandFoe[id] && now - g_HandFirst[id] < 30.0 && get_user_health(foe) >= g_HandHp[id])
+					{
+						if (++g_HandTimes[id] >= 3)
+						{
+							g_HandTimes[id] = 0
+							if (fd <= 120.0 && get_user_weapon(id) == CSW_KNIFE && now >= g_CloseUntil[id])
+							{
+								g_CloseFoe[id] = foe
+								g_CloseUntil[id] = now + 1.5
+							}
+							else
+							{
+								g_IgnoreFoe[id] = foe
+								g_IgnoreUntil[id] = now + 20.0
+								if (g_pDebug && get_pcvar_num(g_pDebug))
+									log_amx("Bot navigation: %d leaves %d alone for 20 s: handed to its brain three times, no nearer", id, foe)
+								continue
+							}
+						}
+					}
+					else
+					{
+						g_HandFoe[id] = foe
+						g_HandFirst[id] = now
+						g_HandTimes[id] = 1
+						g_HandHp[id] = get_user_health(foe)
+					}
 					if (g_pDebug && get_pcvar_num(g_pDebug))
 						log_amx("Bot navigation: %d handed to its brain: an enemy in sight", id)
 					g_Released[id] = true
@@ -3911,6 +3954,8 @@ enemy_in_sight(id, Float:radius)
 	for (new i = 1; i <= g_MaxPlayers; i++)
 	{
 		if (i == id || !is_user_alive(i) || get_user_team(i) == team)
+			continue
+		if (i == g_IgnoreFoe[id] && get_gametime() < g_IgnoreUntil[id])
 			continue
 		// someone the bots can't see (Hide and Seek's darkness sets FL_NOTARGET): handing the
 		// bot to its brain for them would only leave it standing there
