@@ -115,6 +115,7 @@ new const Float:g_fHkLookAt[HC_LEVELS] = { 0.06, 0.1, 0.16, 0.25, 0.4, 0.45, 0.5
 // (and how well the seekers split the sweep between them: 2 claims and re-split parts, each to its nearest seeker; 1
 // parts as they fall, once a round; 0 each for himself - a pub's seekers all checking the same corners)
 new const g_HkSplitAt[HC_LEVELS] = { 2, 2, 2, 2, 2, 1, 1, 1, 1, 0, 0, 0, 0 };
+new const Float:g_fHkMemoryAt[HC_LEVELS] = { 1500.0, 1200.0, 900.0, 600.0, 400.0, 300.0, 200.0, 100.0, 0.0, 0.0, 0.0, 0.0, 0.0 };
 new const Float:g_fHkPursueAt[HC_LEVELS] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 240.0, 230.0, 220.0, 210.0 };
 new hns_bot_autobalance;
 new hns_bot_jumps;
@@ -206,6 +207,10 @@ new g_HsRegions, g_HsRegionsRound = -1, g_HsMyRegion[33];
 // (the split sweep: each spot a seeker is headed for is its claim - the others leave it; the parts of the map split again
 // when the seekers still searching change - one dies or goes after someone; each part to the seeker nearest it)
 new g_HsClaim[HS_MAX_CAND], g_HsRegionsN = -1;
+// (where hiders were left at the end of rounds the seekers lost, on this map: they check those first next time, as people
+// who've played a map do - Classic's hiders won from the same few spots round after round: hns_2k12's far corner, the
+// pit on hnsbr_hoppa, nova's high ledge. How much it counts is a level lever: the strong end remembers)
+new g_HsFavor[HS_MAX_CAND];
 // (a seeker sent round to cut a runner off: its own sight of him doesn't pull it back behind him yet)
 new Float:g_fHsSeen[33][3], Float:g_fHsSeenVel[33][3], Float:g_fHsSeenAt[33];
 
@@ -2076,6 +2081,7 @@ public eventNewRound()
 public eventTerrWin()
 {
 	hnsseek_report();
+	hnsseek_remember();
 	hnschase_balance_step(false);
 	if( g_bDisableSlash )
 	{
@@ -5521,6 +5527,40 @@ hnsseek_regions()
 
 // (hns_bot_debug 1, a round the hiders won: how much of the map's hiding spots the seekers got through, and for each
 // hider left, the spot nearest him and whether it was counted as looked at)
+hnsseek_remember()
+{
+	if( g_bChase )
+	{
+		return;
+	}
+	new bool:bSpots;
+	new count = min(hnsbot_candidate_count(bSpots), HS_MAX_CAND);
+	new Float:fPos[3], Float:fMe[3], area;
+	for( new plr = 1; plr <= g_MaxPlayers; plr++ )
+	{
+		if( !g_bConnected[plr] || !g_bAlive[plr] || cs_get_user_team(plr) != HNS_TEAM_HIDER )
+		{
+			continue;
+		}
+		pev(plr, pev_origin, fMe);
+		new best = -1, Float:fBest = 200.0;
+		for( new i = 0; i < count; i++ )
+		{
+			hnsbot_candidate(i, bSpots, fPos, area);
+			new Float:d = get_distance_f(fPos, fMe);
+			if( d < fBest )
+			{
+				fBest = d;
+				best = i;
+			}
+		}
+		if( best >= 0 && g_HsFavor[best] < 10 )
+		{
+			g_HsFavor[best]++;
+		}
+	}
+}
+
 hnsseek_report()
 {
 	if( !get_pcvar_num(hns_bot_debug) || g_bChase )
@@ -6235,6 +6275,12 @@ hnsseek_next(plr)
 			}
 
 			new Float:fScore = fDist - fBonus * 0.5 + random_float(0.0, 150.0);
+			// (the spots hiders have won from here before, first)
+			if( !g_bChase && g_HsFavor[i] )
+			{
+				new lvl2 = hnschase_level();
+				fScore -= float(min(g_HsFavor[i], 3)) * ((lvl2 >= 0) ? g_fHkMemoryAt[lvl2] : 400.0);
+			}
 
 			// (where hiders go: far from where the seekers start, and somewhere they could walk to in the hide
 			// time - what anyone who's played it knows; nothing about who's where)
