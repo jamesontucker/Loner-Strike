@@ -92,7 +92,7 @@
 #define MAX_HEAP    32768
 #define MAX_PATH    192
 #define MAX_EXPAND  9000         // A* node expansions per route
-#define FLOOD_SLOTS 7                          // (6: the jump finder's own)
+#define FLOOD_SLOTS 8                          // (6: the jump finder's own; 7: Hide and Seek's seekers on foot)
 #define JF_SLOT 6
 #define ROUTES_PER_TICK 3        // A* searches per tick, so a whole team asking at once doesn't hitch
 
