@@ -2068,6 +2068,7 @@ public eventNewRound()
 
 public eventTerrWin()
 {
+	hnsseek_report();
 	hnschase_balance_step(false);
 	if( g_bDisableSlash )
 	{
@@ -5445,6 +5446,49 @@ hnsseek_regions()
 	for( new c = 0; c < k; c++ )
 	{
 		g_HsMyRegion[seekers[c]] = order[c];
+	}
+}
+
+// (hns_bot_debug 1, a round the hiders won: how much of the map's hiding spots the seekers got through, and for each
+// hider left, the spot nearest him and whether it was counted as looked at)
+hnsseek_report()
+{
+	if( !get_pcvar_num(hns_bot_debug) || g_bChase )
+	{
+		return;
+	}
+	new bool:bSpots;
+	new count = min(hnsbot_candidate_count(bSpots), HS_MAX_CAND);
+	new checked;
+	for( new i = 0; i < count; i++ )
+	{
+		if( g_bHsChecked[i] )
+		{
+			checked++;
+		}
+	}
+	log_message("HNS_SWEEP spots=%d checked=%d", count, checked);
+	new Float:fPos[3], Float:fMe[3], area;
+	for( new plr = 1; plr <= g_MaxPlayers; plr++ )
+	{
+		if( !g_bConnected[plr] || !g_bAlive[plr] || cs_get_user_team(plr) != HNS_TEAM_HIDER )
+		{
+			continue;
+		}
+		pev(plr, pev_origin, fMe);
+		new best = -1, Float:fBest = 999999.0;
+		for( new i = 0; i < count; i++ )
+		{
+			hnsbot_candidate(i, bSpots, fPos, area);
+			new Float:d = get_distance_f(fPos, fMe);
+			if( d < fBest )
+			{
+				fBest = d;
+				best = i;
+			}
+		}
+		log_message("HNS_SURV hider=%d at=%.0f %.0f %.0f spot=%d off=%.0f checked=%d miss=%.2f", plr, fMe[0], fMe[1], fMe[2], best, fBest,
+			best >= 0 ? g_bHsChecked[best] : 0, best >= 0 ? g_fHsMiss[best] : 1.0);
 	}
 }
 

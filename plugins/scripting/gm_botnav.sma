@@ -1772,6 +1772,9 @@ load_jumps()
 		if (box_gap_pt(g_JmpB[j], g_JmpL[j]) > 24.0)
 			continue
 		g_JmpOk[j] = g_JmpBad[j] = g_JmpSeen[j] = 0
+		// (what's under its flight, from the takeoff: a miss over a deep drop kills, whatever the finder's noisy tries
+		// said - none of them missed on hns_floppytown's roof gap, and bots that did fell 865 to their death)
+		g_JmpMiss[j] = floatmax(g_JmpMiss[j], jump_under(j))
 		g_Jumps++
 	}
 	fclose(f)
@@ -1786,6 +1789,25 @@ load_jumps()
 	}
 	g_JFirst[g_Areas] = n
 	log_amx("Bot navigation: %d jump links from %s", g_Jumps, path)
+}
+
+// The deepest floor under a link's flight line below its takeoff's feet (2000: nothing within 1000)
+Float:jump_under(j)
+{
+	new Float:deep, Float:p[3], Float:q[3], Float:frac
+	for (new k = 1; k < 8; k++)
+	{
+		new Float:f = float(k) / 8.0
+		p[0] = g_JmpO[j][0] + (g_JmpL[j][0] - g_JmpO[j][0]) * f
+		p[1] = g_JmpO[j][1] + (g_JmpL[j][1] - g_JmpO[j][1]) * f
+		p[2] = g_JmpO[j][2]
+		q = p
+		q[2] -= 1036.0
+		engfunc(EngFunc_TraceLine, p, q, IGNORE_MONSTERS, 0, 0)
+		get_tr2(0, TR_flFraction, frac)
+		deep = floatmax(deep, frac >= 1.0 ? 2000.0 : frac * 1036.0 - 36.0)
+	}
+	return deep
 }
 
 // The jump link a route takes from a to b (-1 none: they're joined on foot or by a ladder)
@@ -2553,10 +2575,34 @@ bool:jump_frame(id, Float:vel[3])
 			jump_result(id, false, o)
 			return false
 		}
-		return true                      // (in the air: its flight is its own)
+		// (in the air: steered a little toward the landing, as a player strafes his jump in - a few degrees a second
+		// at the best skill, less below: the takeoff's misses are a jump's misses, the steer only saves a near one)
+		new Float:hx = vel[0], Float:hy = vel[1], Float:hs = floatsqroot(hx * hx + hy * hy)
+		new Float:lx = g_JmpL[j][0] - o[0], Float:ly = g_JmpL[j][1] - o[1]
+		if (hs > 50.0 && lx * lx + ly * ly > 64.0)
+		{
+			new Float:want = floatatan2(ly, lx, degrees), Float:have = floatatan2(hy, hx, degrees), Float:d = want - have
+			while (d > 180.0) d -= 360.0
+			while (d < -180.0) d += 360.0
+			new Float:turn = floatclamp(d, -0.08 * float(1 + g_JumpSkill[id]), 0.08 * float(1 + g_JumpSkill[id]))
+			vel[0] = floatcos(have + turn, degrees) * hs
+			vel[1] = floatsin(have + turn, degrees) * hs
+			set_pev(id, pev_velocity, vel)
+		}
+		return true
 	}
 	if (!ground)
 		return false
+	// (not on the takeoff's level - a roof over it, a floor under it: the route got here wrong; a new one. A bot on a roof
+	// right over hns_floppytown's ground-floor jump took it from up there, 560 down)
+	if (floatabs(o[2] - g_JmpO[j][2]) > 30.0)
+	{
+		g_JmpFails[id][j] = 2                // (not for this bot this map: the same route would bring it back here)
+		g_WpJmp[id] = -1
+		g_State[id] = BN_PENDING
+		g_WaitUntil[id] = 0.0
+		return false
+	}
 	new Float:dx = floatcos(g_JmpYaw[j], degrees), Float:dy = floatsin(g_JmpYaw[j], degrees)
 	new Float:rx = o[0] - g_JmpO[j][0], Float:ry = o[1] - g_JmpO[j][1]
 	new Float:along = rx * dx + ry * dy, Float:lat = -rx * dy + ry * dx
@@ -2678,6 +2724,27 @@ jump_seen(id, j)
 	}
 }
 
+// A bot of a careful mode its brain moves (no route of ours: failed, arrived, idle): not off an edge it would die from -
+// on hns_etheral seekers whose routes had failed walked off its walkway over the pit, one and a half a round
+brain_edge(id)
+{
+	if (!(g_Flags[id] & (BN_LADDERS | BN_SAFE)) || !is_user_alive(id) || !is_user_bot(id) || pev(id, pev_movetype) == MOVETYPE_FLY)
+		return
+	new Float:vel[3], Float:o[3]
+	pev(id, pev_velocity, vel)
+	// (on the ground, or just off it on its brain's hop - the hop off hns_etheral's walkway was over the pit)
+	if (!(pev(id, pev_flags) & FL_ONGROUND) && vel[2] < 150.0)
+		return
+	if (vel[0] * vel[0] + vel[1] * vel[1] < 400.0)
+		return
+	pev(id, pev_origin, o)
+	new Float:drop = drop_ahead(id, o, vel[0], vel[1])
+	if (drop < 250.0 || fall_damage(drop) < float(get_user_health(id)) - 15.0)
+		return
+	vel[0] = vel[1] = 0.0
+	set_pev(id, pev_velocity, vel)
+}
+
 fall_watch(id)
 {
 	new Float:o[3]
@@ -2741,7 +2808,10 @@ public fw_postthink(id)
 		fall_watch(id)
 	new st = g_State[id]
 	if (st != BN_MOVING && st != BN_HOLD)
+	{
+		brain_edge(id)
 		return FMRES_IGNORED
+	}
 	if (!is_user_alive(id))
 		return FMRES_IGNORED
 
@@ -2757,6 +2827,8 @@ public fw_postthink(id)
 		return FMRES_IGNORED
 	}
 
+	if (g_Released[id])
+		brain_edge(id)
 	if (!g_Released[id] && g_WpJmp[id] >= 0 && g_W[id] < g_PathLen[id] && jump_frame(id, vel))
 		return FMRES_IGNORED
 	// a route's ladder: up or down it to the floor of the area at its other end, then off onto that area. On it the
@@ -3308,6 +3380,20 @@ public task_tick()
 	{
 		new id = (rr + k) % g_MaxPlayers + 1
 		new st = g_State[id]
+		// (arrived where it was sent, with someone it would go for in sight close by: after him - a Hide and Seek seeker
+		// sent to a hiding spot got there, stood beside the hider crouched in it and went on to the next spot; the
+		// fight hand-off only watched bots on the move. Classic's survivors were mostly at spots counted as looked at)
+		if (st == BN_ARRIVED && g_FightRadius[id] > 0.0 && is_user_alive(id) && now >= g_NoRelUntil[id])
+		{
+			new foe = enemy_in_sight(id, floatmin(g_FightRadius[id], 150.0))      // (as near as darkness hides nobody)
+			if (foe)
+			{
+				pev(foe, pev_origin, g_Goal[id])
+				g_Goal[id][2] -= 36.0
+				g_State[id] = st = BN_PENDING
+				g_WaitUntil[id] = 0.0
+			}
+		}
 		if (st != BN_PENDING && st != BN_MOVING && st != BN_HOLD)
 			continue
 		if (!is_user_alive(id))
@@ -3954,6 +4040,10 @@ public n_stop(plugin, params)
 // the push over the edge and fell back down the outside)
 bool:mid_climb(id)
 {
+	// (or in the air on a jump link: a new route mid-flight steered it out of the jump and into the gap - hiders off
+	// hns_floppytown's roof jump, 865 down, as the seekers' approach sent them a new route)
+	if (g_State[id] == BN_MOVING && g_WpJmp[id] >= 0 && g_JmpAirAt[id] > 0.0 && is_user_alive(id))
+		return true
 	if (g_State[id] != BN_MOVING || g_WpLad[id] < 0 || g_W[id] >= g_PathLen[id] || !is_user_alive(id))
 		return false
 	return pev(id, pev_movetype) == MOVETYPE_FLY || !(pev(id, pev_flags) & FL_ONGROUND) || g_Mounting[id]
