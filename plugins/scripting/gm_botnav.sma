@@ -329,6 +329,9 @@ new Float:g_PjFrom[33][3], Float:g_PjAt[33], bool:g_PjAir[33]
 // CLOSE_STALL s, the last step and the swing are ours as on a route - a zombie pressed against a human up on a crate or
 // behind a lip, swinging at nothing. Two goes him no worse for it, and not again for 20 s)
 new g_BcFoe[33], Float:g_BcSince[33], g_BcHp[33], g_BcTries[33], bool:g_BcOn[33]
+// (a hang that neither way off ends - down, up, down, up - with a floor in reach below: jumped off it, as a player does;
+// a jailbreak bot hung 46 up the same ladder through fourteen tries)
+new bool:g_RescueJump[33]
 
 public plugin_init()
 {
@@ -3394,6 +3397,19 @@ public fw_cmdstart(id, uc, seed)
 		// (hung on a ladder: off it - down facing out, or up facing it)
 		new lad = g_RescueLad[id]
 		new Float:ang[3]
+		if (g_RescueJump[id])
+		{
+			// (off it with a jump, facing out: the game throws a player off a ladder he jumps from)
+			ang[1] = floatatan2(g_LadNY[lad], g_LadNX[lad], degrees)
+			ang[0] = 0.0
+			set_uc(uc, UC_ViewAngles, ang)
+			set_uc(uc, UC_ForwardMove, 250.0)
+			set_uc(uc, UC_SideMove, 0.0)
+			set_uc(uc, UC_Buttons, (get_uc(uc, UC_Buttons) | IN_FORWARD | IN_JUMP) & ~(IN_BACK | IN_MOVELEFT | IN_MOVERIGHT | IN_DUCK | IN_ATTACK | IN_ATTACK2))
+			set_pev(id, pev_v_angle, ang)
+			set_pev(id, pev_angles, ang)
+			return FMRES_IGNORED
+		}
 		if (g_RescueUp[id])
 		{
 			ang[1] = floatatan2(-g_LadNY[lad], -g_LadNX[lad], degrees)
@@ -4272,6 +4288,7 @@ ladder_hangs(Float:now)
 			continue
 		// (down first; a second try in a row goes up)
 		g_RescueUp[id] = (g_Rescues[id] % 2) == 1
+		g_RescueJump[id] = g_Rescues[id] >= 4 && ladder_jump_safe(id, lad, o)
 		g_Rescues[id]++
 		g_RescueLad[id] = lad
 		g_RescueUntil[id] = now + 3.0
@@ -4281,6 +4298,24 @@ ladder_hangs(Float:now)
 			log_amx("Bot navigation: %d hung on ladder %d (%.0f %.0f) at %.0f, botnav %d%s: taken %s it", id, lad, g_LadX[lad], g_LadY[lad], o[2],
 				g_State[id], g_Released[id] ? " released" : "", g_RescueUp[id] ? "up" : "down")
 	}
+}
+
+// A floor out from the ladder no more than a sore drop below the bot (a jump off it lands there unhurt)
+bool:ladder_jump_safe(id, lad, const Float:o[3])
+{
+	new Float:a[3], Float:b[3], Float:frac
+	a[0] = o[0] + g_LadNX[lad] * 40.0
+	a[1] = o[1] + g_LadNY[lad] * 40.0
+	a[2] = o[2]
+	engfunc(EngFunc_TraceLine, o, a, IGNORE_MONSTERS, id, 0)
+	get_tr2(0, TR_flFraction, frac)
+	if (frac < 1.0)
+		return false
+	b = a
+	b[2] -= 36.0 + 200.0
+	engfunc(EngFunc_TraceLine, a, b, IGNORE_MONSTERS, id, 0)
+	get_tr2(0, TR_flFraction, frac)
+	return frac < 1.0
 }
 
 // the nearest enemy in sight within radius (0 none)
