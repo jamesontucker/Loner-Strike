@@ -1,0 +1,6 @@
+FUN
+
+ A pálya úgy, ahogy megépítették: a saját gombjai (nyomd meg az E-t),
+ teleportjai, arénái, attrakciói és fegyverei. Se bomba, se túsz.
+
+/help general  a menü és a szavazás   /help addons  kiegészítők

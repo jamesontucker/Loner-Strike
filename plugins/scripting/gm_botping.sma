@@ -22,7 +22,7 @@
 
 	Cvars: gm_botping 0/1, gm_botping_min 20, gm_botping_max 95 (the range most
 	base pings come from), gm_botping_spikes 0/1, gm_botping_home us (where the server is:
-	us, eu or a country code from gm_people's regions, ru, br, au; bots from there are the
+	us, eu, as or a country code from gm_people's regions, ru, br, au; bots from there are the
 	low pings, the further away the higher, all inside min..max). A LAN party (bot style 9)
 	is everyone on one switch: 3-15 ms, no spikes.
 
@@ -219,21 +219,18 @@ base_of(id)
 	return min(hi + (h / 100) % 21, top)                // 95-115 at defaults
 }
 
-// The part of the world a gm_people region is in (us uk de se pl ru br fr nl es au fi dk):
-// 0 North America, 1 Europe, 2 Russia, 3 South America, 4 Australia
+// The part of the world a gm_people region is in (by its place in gm_people's list: us uk de se pl ru br fr nl
+// es au fi dk lv tr ua cn ro bg rs hr cz sk hu lt it pt kz az uz vn id mn gr ee by ph my tw jp kr th):
+// 0 North America, 1 Europe, 2 Russia (and the Central Asian and Caucasus servers people play on with it),
+// 3 South America, 4 Australia, 5 Asia
+new const REGION_PART[] = { 0, 1, 1, 1, 1, 2, 3, 1, 1, 1, 4, 1, 1, 1, 1, 1, 5, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2,
+	5, 5, 5, 1, 1, 1, 5, 5, 5, 5, 5, 5 }
 part_of(region)
 {
-	switch (region)
-	{
-		case 0: return 0
-		case 5: return 2
-		case 6: return 3
-		case 10: return 4
-	}
-	return 1
+	return region >= 0 && region < sizeof REGION_PART ? REGION_PART[region] : 1
 }
 
-// The server's part of the world, from gm_botping_home (us, eu, ru, br, au or a country)
+// The server's part of the world, from gm_botping_home (us, eu, ru, br, au, as or a country)
 home_part()
 {
 	new home[8]
@@ -241,12 +238,16 @@ home_part()
 	strtolower(home)
 	if (equal(home, "us") || equal(home, "ca") || equal(home, "na"))
 		return 0
-	if (equal(home, "ru"))
+	if (equal(home, "ru") || equal(home, "kz") || equal(home, "uz") || equal(home, "az"))
 		return 2
-	if (equal(home, "br") || equal(home, "sa"))
+	if (equal(home, "br") || equal(home, "sa") || equal(home, "ar") || equal(home, "cl"))
 		return 3
-	if (equal(home, "au") || equal(home, "oc"))
+	if (equal(home, "au") || equal(home, "oc") || equal(home, "nz"))
 		return 4
+	static const ASIA[][] = { "as", "asia", "cn", "tw", "hk", "jp", "kr", "th", "vn", "id", "ph", "my", "sg", "mn" }
+	for (new i = 0; i < sizeof ASIA; i++)
+		if (equal(home, ASIA[i]))
+			return 5
 	return 1
 }
 
@@ -259,6 +260,11 @@ world_apart(a, b)
 	if ((a == 1 && b == 2) || (a == 2 && b == 1))
 		return 1
 	if ((a == 0 && b == 1) || (a == 1 && b == 0))
+		return 2
+	// Asia: next door to Australia, across an ocean from North America and from Russia's side
+	if ((a == 5 && b == 4) || (a == 4 && b == 5))
+		return 1
+	if ((a == 5 && (b == 0 || b == 2)) || (b == 5 && (a == 0 || a == 2)))
 		return 2
 	return 3
 }

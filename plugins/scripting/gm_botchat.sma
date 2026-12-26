@@ -209,8 +209,9 @@ new const WEIGHT[] = { 90, 70, 70, 35, 120, 60, 100, 70, 12, 40, 5, 0, 0, 20, 30
 
 // habits, picked per bot from its name
 // the first ones are for anyone; the last six only for people whose English isn't first
-new const LAUGHS[][] = { "lol", "lol", "lol", "lol", "haha", "hehe", "lol", "xD", "hah", "rofl", "lmao", "haha", "kkkk", "jajaja", "mdr", "www", "555", "hehe" }
+new const LAUGHS[][] = { "lol", "lol", "lol", "lol", "haha", "hehe", "lol", "xD", "hah", "rofl", "lmao", "haha", "kkkk", "jajaja", "mdr", "www", "555", "hehe", "wkwk" }
 #define LAUGHS_ANYONE 12
+#define REGION_TH 41                 // gm_people's region "th" (its place in TRAIT_VALUES)
 new const WORDS[][] = { "", "", "", "", "", "", "", "", "man", "dude", "mate", "guys", "m8", "lads", "bro", "" }
 new const EMOTES[][] = { "", "", "", "", "", ":)", ":D", "^^", ":P", ";)", ":/", ":(", "=)" }
 new g_Laugh[33], g_Word[33], g_Emote[33], bool:g_TextSpeak[33], g_Typos[33], g_Shouty[33], Float:g_Chatty[33]
@@ -3667,6 +3668,9 @@ habits_of(id)
 			case 6: g_Laugh[id] = LAUGHS_ANYONE      // br: kkkk
 			case 9: g_Laugh[id] = LAUGHS_ANYONE + 1  // es: jajaja
 			case 7: if (h % 2) g_Laugh[id] = LAUGHS_ANYONE + 2   // fr: mdr, half of them
+			case 39: if (h % 2) g_Laugh[id] = LAUGHS_ANYONE + 3  // jp: www, half of them
+			case REGION_TH: g_Laugh[id] = LAUGHS_ANYONE + 4  // th: 555
+			case 31: g_Laugh[id] = LAUGHS_ANYONE + 6  // id: wkwk
 		}
 		new age = people_get(id, "age")
 		if (age == 0)
@@ -5767,6 +5771,7 @@ decorate(id, text[], len)
 	}
 	// its laugh, word and text-speak: English ones, or its language's ([_laugh], [_word], [_short])
 	new lang = g_FillLang, laugh[24], word[24]
+	new bool:thai = lang == 0 && LibraryExists("gm_people", LibType_Library) && people_get(id, "region") == REGION_TH
 	copy(laugh, charsmax(laugh), LAUGHS[g_Laugh[id]])
 	copy(word, charsmax(word), WORDS[g_Word[id]])
 	if (lang > 0)
@@ -5794,6 +5799,13 @@ decorate(id, text[], len)
 	}
 	else
 	{
+		// (a Thai bot types English with a little Thai in Latin letters: 555 and now and then 555+)
+		if (thai && equal(laugh, "555"))
+		{
+			new r = random_num(1, 6)
+			if (r <= 2)
+				copy(laugh, charsmax(laugh), r == 1 ? "555+" : "5555")
+		}
 		if (g_Laugh[id] > 2)
 		{
 			replace_word(text, len, "lol", laugh)
@@ -5817,8 +5829,11 @@ decorate(id, text[], len)
 		|| (l >= 3 && (containi(text[l - 3], "lol") != -1 || containi(text[l - 3], "kek") != -1 || containi(text[l - 2], "xd") != -1 || containi(text[l - 3], "mao") != -1 || containi(text[l - 3], "aha") != -1 || containi(text[l - 3], "ehe") != -1))
 	if (!ended)
 	{
+		// a Thai bot's ending now and then (krub or ka by who's typing, or na): "gg krub", "nice na"
+		if (thai && utf8_chars(text) < 30 && !thai_ended(text) && random_num(1, 100) <= 15)
+			add(text, len, random_num(1, 5) <= 3 ? (bot_is_woman(id) ? " ka" : " krub") : " na")
 		// the word it keeps using
-		if (word[0] && utf8_chars(text) < 30 && random_float(0.0, 100.0) <= 7.0 * pm)
+		else if (word[0] && utf8_chars(text) < 30 && random_float(0.0, 100.0) <= 7.0 * pm)
 			add(text, len, fmt(" %s", word))
 		// its emoticon, or an ending its personality likes (with its own laugh)
 		else if (EMOTES[g_Emote[id]][0] && random_float(0.0, 100.0) <= 6.0 * pm)
@@ -7086,7 +7101,9 @@ public task_banter_back(const data[])
 }
 
 // ---- the bot's made-up life (persona) ----
-new const PERSONA_REG[][] = { "us", "uk", "de", "se", "pl", "ru", "br", "fr", "nl", "es", "au", "fi", "dk" }
+new const PERSONA_REG[][] = { "us", "uk", "de", "se", "pl", "ru", "br", "fr", "nl", "es", "au", "fi", "dk",
+	"hu", "th", "ro", "bg", "rs", "hr", "cz", "lt", "kz", "uz", "tr", "ua", "lv", "it", "pt", "cn", "tw", "jp", "kr",
+	"sk", "az", "vn", "id", "mn", "gr", "ee", "by", "ph", "my" }
 new const PERSONA_CITY[][] = {
 		"seattle,chicago,houston,ohio,jersey,cali,florida,denver,boston,phoenix,atlanta,michigan,vegas,portland",
 		"london,manchester,leeds,glasgow,bristol,birmingham,liverpool,newcastle",
@@ -7100,7 +7117,36 @@ new const PERSONA_CITY[][] = {
 		"madrid,barcelona,valencia,sevilla,bilbao",
 		"sydney,melbourne,brisbane,perth,adelaide",
 		"helsinki,tampere,oulu,turku",
-		"copenhagen,aarhus,odense,aalborg" }
+		"copenhagen,aarhus,odense,aalborg",
+		"budapest,bp,debrecen,szeged,miskolc,pecs,gyor,nyiregyhaza,kecskemet,eger,sopron",
+		"bangkok,bkk,chiang mai,khon kaen,phuket,hat yai,korat,udon,pattaya,rangsit",
+		"bucuresti,cluj,iasi,timisoara,constanta,brasov,craiova,galati,ploiesti,oradea",
+		"sofia,plovdiv,varna,burgas,ruse,stara zagora,pleven",
+		"beograd,novi sad,nis,kragujevac,subotica,cacak",
+		"zagreb,split,rijeka,osijek,zadar,pula",
+		"praha,brno,ostrava,plzen,olomouc,liberec",
+		"vilnius,kaunas,klaipeda,siauliai,panevezys",
+		"almaty,astana,shymkent,karaganda,aktobe,pavlodar",
+		"tashkent,samarkand,bukhara,namangan,andijan,fergana",
+		"istanbul,ankara,izmir,bursa,antalya,adana,konya",
+		"kyiv,lviv,kharkiv,odesa,dnepr,zp",
+		"riga,daugavpils,liepaja,jelgava,ventspils",
+		"roma,milano,napoli,torino,bologna,firenze,palermo,bari",
+		"lisboa,porto,braga,coimbra,setubal,faro,aveiro",
+		"beijing,shanghai,guangzhou,shenzhen,chengdu,wuhan,hangzhou,nanjing",
+		"taipei,taichung,kaohsiung,tainan,hsinchu,taoyuan",
+		"tokyo,osaka,yokohama,nagoya,sapporo,fukuoka,kobe,kyoto",
+		"seoul,busan,incheon,daegu,daejeon,gwangju,suwon",
+		"bratislava,kosice,presov,zilina,nitra,banska bystrica,trnava",
+		"baku,gence,sumqayit,mingecevir,lenkeran",
+		"hanoi,saigon,hcm,da nang,hai phong,can tho,hue",
+		"jakarta,surabaya,bandung,medan,semarang,jogja,makassar,bali",
+		"ulaanbaatar,ub,erdenet,darkhan",
+		"athina,thessaloniki,patra,irakleio,larisa,volos",
+		"tallinn,tartu,narva,parnu",
+		"minsk,gomel,brest,grodno,vitebsk,mogilev",
+		"manila,cebu,davao,qc,quezon city,makati,pasig,baguio",
+		"kl,kuala lumpur,penang,johor bahru,ipoh,kuching,kota kinabalu,shah alam" }
 // The age a bot says it is, from gm_people's age trait ("" without gm_people) and its name's number: kid 13-15,
 // teen 15-19, adult 19-34, old 35-48, and about one old bot in ten (ELDER_PCT) a grandpa or grandma gamer of 72-88.
 // gm_botvoice gives each one a voice of that age (botchat_age: its kid band is 12-16, its very old voices are for 70+)
@@ -23160,7 +23206,8 @@ model_trait(bot, const key[], out[], len)
 		return
 	static const KEYS[][] = { "warmth", "ego", "temper", "talk", "humor", "age", "skill", "region", "style" }
 	static const VALS[][] = { "cold neutral warm", "humble normal showoff", "chill normal tilty", "silent quiet normal chatty spammer",
-		"none dry goofy troll", "kid teen adult old", "newbie average good pro", "us uk de se pl ru br fr nl es au fi dk",
+		"none dry goofy troll", "kid teen adult old", "newbie average good pro",
+		"us uk de se pl ru br fr nl es au fi dk lv tr ua cn ro bg rs hr cz sk hu lt it pt kz az uz vn id mn gr ee by ph my tw jp kr th",
 		"rusher roamer lurker careful camper awper knifer nader ninja objective weirdgun" }
 	for (new k = 0; k < sizeof KEYS; k++)
 	{
@@ -23169,7 +23216,7 @@ model_trait(bot, const key[], out[], len)
 		new v = people_get(bot, key)
 		if (v < 0)
 			return
-		new words[96], word[16], rest[96]
+		new words[160], word[16], rest[160]
 		copy(words, charsmax(words), VALS[k])
 		for (new i = 0; i <= v; i++)
 		{
@@ -23179,6 +23226,29 @@ model_trait(bot, const key[], out[], len)
 		copy(out, len, word)
 		return
 	}
+}
+
+// A line that ends in a Thai ending already ("pai la na", "kob kun krub"), a laugh (555+), "!", "." or an emoticon
+// (-_-, ^^), that swears ("kuy krub" reads wrong), or is shouted (KUY): no krub or na after it
+bool:thai_ended(const text[])
+{
+	new l = strlen(text)
+	if ((l >= 3 && (equali(text[l - 3], " na") || equali(text[l - 3], " ka"))) || (l >= 5 && equali(text[l - 5], " krub")) || equali(text, "na"))
+		return true
+	new last = l ? text[l - 1] : 0
+	if (last == '5' || last == '+' || last == '!' || last == '.' || last == '-' || last == '^^')
+		return true
+	new low[LANG_LINE]
+	copy(low, charsmax(low), text)
+	strtolower(low)
+	static const SWEARS[][] = { "kuy", "sus", "hia", "kwai", "kak", "sat" }
+	for (new i = 0; i < sizeof SWEARS; i++)
+		if (word_in(low, SWEARS[i]))
+			return true
+	for (new i = 0; i < l; i++)
+		if (text[i] >= 'a' && text[i] <= 'z')
+			return false
+	return true
 }
 
 // A woman (gm_people's people_get "woman", by the Bots page's Men / Women slider); a man without gm_people
@@ -23226,6 +23296,9 @@ model_card_line(bot, out[], len)
 		add(traits, charsmax(traits), fmt("%s%s", traits[0] ? " " : "", tr[6]))
 	new reg[24]
 	copy(reg, charsmax(reg), tr[7][0] ? tr[7] : "us")
+	// (the card names the 13 countries the model learned; a bot from one of 2.0.1's others is shown as before, "us")
+	if (!word_in("us uk de se pl ru br fr nl es au fi dk", reg))
+		copy(reg, charsmax(reg), "us")
 	static const NAT_R[][] = { "ru", "br", "pl", "de", "se", "es" }
 	static const NAT_W[][] = { "davai/blya", "kkkk/vlw", "kurwa", "scheisse", "fan", "jajaja" }
 	for (new i = 0; i < sizeof NAT_R; i++)

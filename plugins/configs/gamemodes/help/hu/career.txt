@@ -1,0 +1,8 @@
+TOUR OF DUTY (Condition Zero)
+
+ A küldetéscsomagot a Condition Zero Tour of Duty képernyőjén
+ választod ki. A játékmódok a küldetések alatt maguktól szünetelnek,
+ és visszatérnek, amikor újra sima játékot indítasz.
+ Az F3 botbeállításai a küldetésekben is érvényesek.
+
+/help general  a menü és a szavazás

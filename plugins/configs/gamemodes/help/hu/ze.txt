@@ -1,0 +1,13 @@
+ZOMBIE ESCAPE
+
+ Az emberek a pálya menekülőútjához futnak (helikopter, vonat, ajtó),
+ a zombik pedig vadásznak rájuk. Lőj vissza, hogy hátralökd őket,
+ tartsd az ajtókat, és ne állj meg. Ha elindul a menekülés, senki
+ nem jön vissza: érj oda, különben itt maradsz.
+
+ zpmenu  a Zombie Plague menüje (fegyverek, tárgyak)
+
+ A zombik életereje, a hátralökés és az első zombik száma
+ itt állítható: F3 > Meccsbeállítások.
+
+/help general  a menü és a szavazás   /help addons  kiegészítők

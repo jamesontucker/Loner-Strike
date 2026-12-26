@@ -1,0 +1,15 @@
+JAILBREAK
+
+ A rabok (T) azt csinálják, amit a parancsnok mond. Az őrök (CT)
+ csak lázadót ölhetnek: olyan rabot, aki megüt egy őrt, fegyvert vesz fel,
+ szellőzőt tör, játékot veszít vagy figyelmeztetés után sem fogad szót.
+ Bárki más megölése freekill.
+
+ /jb     a szabályok
+ /w      parancsnok leszel (őrök)  /uw  leadod a parancsnokságot
+ /menu   a parancsnok parancsai, játékai és különleges napjai
+ /lr     last request: az utolsó rab párbajt választ
+
+ Az 1. nap freeday. A cellák egy idő után maguktól kinyílnak.
+
+/help general  a menü és a szavazás   /help addons  kiegészítők

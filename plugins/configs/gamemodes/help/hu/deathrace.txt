@@ -1,0 +1,13 @@
+DEATH RACE
+
+ Mindenki késsel versenyez a pályán. Érints meg egy ládát, és széttörik:
+ gyorsaság, gravitáció, godmode, életerő, páncél, gránát vagy 3 golyós uzi.
+ A halálládákat kerüld el. A fagyasztó, drogos és rázó ládák lelassítanak.
+ Az nyer, aki elsőként nyomja meg a célgombot, vagy aki utolsóként marad életben.
+
+ /checkpoint  vissza a checkpointodhoz („Respawn ott, ahol meghaltál”: Be)
+ /respawn     vissza a versenybe („Respawn ott, ahol meghaltál”: Be)
+
+ A respawn és a szélárnyék itt állítható: F3 > Meccsbeállítások.
+
+/help general  a menü és a szavazás   /help addons  kiegészítők

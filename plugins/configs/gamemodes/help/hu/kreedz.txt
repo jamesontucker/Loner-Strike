@@ -1,0 +1,7 @@
+KREEDZ (mászás)
+
+ Mássz végig a pályán időre, checkpointokkal és top 15-tel.
+
+ /menu   a KZ menü: checkpointok, időmérő, top 15
+
+/help general  a menü és a szavazás   /help addons  kiegészítők

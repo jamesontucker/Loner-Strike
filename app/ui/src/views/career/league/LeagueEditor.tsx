@@ -336,7 +336,7 @@ export default function LeagueEditor({ value, onChange, choices, lockedKey, show
                             <label key={k} className="lge-f"><span className="rooms-lab">{t(`leagueEditor.trait.${k}`)}</span>
                               <select value={traitOf(player.traits, k)} onChange={(e) => setPlayer({ traits: withTrait(player.traits, k, e.target.value) })}>
                                 <option value="">{t("leagueEditor.kindAny")}</option>
-                                {vals.map((v) => <option key={v} value={v}>{word(v)}</option>)}
+                                {vals.map((v) => <option key={v} value={v}>{word(v, k)}</option>)}
                               </select>
                             </label>
                           );

@@ -45,6 +45,9 @@
 .pp-bar span:nth-child(odd) { background: var(--signal); }
 .pp-bar span:nth-child(even) { background: #8c9a6a; }
 .pp-weight-rows { display: grid; gap: 2px; }
+/* (region: 42 countries, the whole width in columns) */
+.pp-weight-wide { grid-column: 1 / -1; }
+.pp-weight-wide .pp-weight-rows { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); column-gap: 24px; }
 .pp-weight-row { display: grid; grid-template-columns: minmax(90px, 140px) minmax(0, 1fr) max-content 44px; gap: 10px; align-items: center; }
 .pp-weight-name { overflow-wrap: break-word; min-width: 0; }
 .pp-pct { text-align: right; font-size: 13px; }

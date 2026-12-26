@@ -1,0 +1,9 @@
+SUPERHERO
+
+ Lépj szintet, és válassz hősöket, mindegyiknek saját ereje van.
+
+ /herolist      az összes hős
+ /myheroes      a hőseid
+ /drop <hős>    lemondasz egy hősről
+
+/help general  a menü és a szavazás   /help addons  kiegészítők

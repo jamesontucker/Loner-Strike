@@ -1,0 +1,12 @@
+VERSENY
+
+ Vezess vagy fuss a célig, vagy tedd meg egy körpálya köreit. A befutási
+ sorrend a képernyőn látszik: a győztes 3 pontot kap, a második 2-t,
+ mindenki más, aki célba ér, 1-et.
+
+ /race   az állás
+
+ A körök száma, a versenyzők közti harc és a győztes utáni várakozás
+ itt állítható: F3 > Meccsbeállítások.
+
+/help general  a menü és a szavazás   /help addons  kiegészítők

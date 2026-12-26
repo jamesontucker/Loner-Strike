@@ -1,0 +1,7 @@
+PAINTBALL
+
+ Egy találat, és kiestél, amíg az is ki nem esik, aki eltalált.
+
+ /pbgun   válaszd ki a paintballfegyveredet
+
+/help general  a menü és a szavazás   /help addons  kiegészítők

@@ -1,0 +1,23 @@
+JÁTÉKMÓD-MENÜ – nyomd meg az F3-at, vagy írd be: /gm
+
+ Presetek, játékmód, pályák, botok, meccsszabályok, fun effektek,
+ játékosok, kiegészítők és az AMX Mod X menüi.
+ F4: gyorsműveletek (kör újraindítása, botok, respawn, pozíció mentése).
+
+CHAT
+ /help            ennek a módnak a súgója
+ /help addons     kiegészítők  /help career   Tour of Duty
+ rtv              szavazás új pályáról (és módról)
+ rtm              szavazás másik módról
+ nominate <pálya>, nominatemode <mód>   jelölj egyet a szavazásra
+ /rank /top15 /statsme   statisztika   /hp   ki ölt meg
+ /welcome         a szerver üdvözlőoldala
+
+GYAKORLÁS
+ F4 > Pozíció mentése / Vissza a mentett pozícióra
+ Fun és effektek > Azonnali respawn nekem, Végtelen pénz
+ Botok > Békés botok (nem mozognak és nem lőnek)
+
+A BOTOK CSAK ÁLLNAK A PÁLYÁN?
+ A pályán még nincs bot nav: Pályák > Bot nav eszközök >
+ Pálya megtanulása most. A listában a * jelű pályákon még nincs bot nav.
