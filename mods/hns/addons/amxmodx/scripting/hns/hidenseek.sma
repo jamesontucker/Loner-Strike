@@ -101,7 +101,7 @@ new const Float:g_fHcSearchAt[HC_LEVELS] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
 // open map with the spawns close - hns_green_me - seekers at the weakest the rest allows still won 8 in 10)
 new const Float:g_fHcBhopAt[HC_LEVELS] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 270.0, 290.0, 310.0 };
 // (and the seekers going after a hider they've seen or heard run no faster than this there (0: full speed))
-new const Float:g_fHcPursueAt[HC_LEVELS] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 240.0, 230.0, 220.0 };
+new const Float:g_fHcPursueAt[HC_LEVELS] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 235.0, 215.0, 195.0 };
 // (the weakest three: how far a seeker picks a T out by eye, and how soon a T sees trouble coming - by eye and by walk.
 // hns_green_me and hns_minecraft sat at level 12 with seekers still winning 7-8 in 10: small and open, three seekers
 // within 600 of every catch, half the Ts caught standing or cut off where they ran to)
@@ -6357,6 +6357,20 @@ bool:hnsseek_think(plr, Float:fNow, bool:bSeek)
 	// stuck seekers on hns_nova's east ledge were sent 25-35 goals in 10 s, each route failing at once)
 	if( status == BN_FAILED )
 	{
+		// (down in a pocket with no way out for anyone - gone in after a hider: no route out to try four times a second.
+		// It stands and watches the way in, and tries again every 5 s in case a way opens up)
+		new Float:fMeP[3];
+		pev(plr, pev_origin, fMeP);
+		if( botnav_pocket(fMeP) )
+		{
+			if( fNow - g_fHsFailAt[plr] < 5.0 )
+			{
+				return true;
+			}
+			g_fHsFailAt[plr] = fNow;
+			botnav_hold(plr, 0);
+			return true;
+		}
 		if( fNow - g_fHsFailAt[plr] < 5.0 )
 		{
 			if( ++g_HsFailN[plr] >= 3 && fNow - g_fHsFailAt[plr] < 2.0 )
@@ -6464,7 +6478,15 @@ hnsseek_next(plr)
 			g_HsClaim[pick] = plr;
 			// (at the strongest, down into a pit for a spot hiders have won from: looked at from its edge only, hns_snowtown's
 			// pits under the ladders held half the round's survivors)
-			botnav_path_to(plr, fP2, (lvlM == 0) ? (hnsseek_route(plr) & ~32) : hnsseek_route(plr));
+			// (one a round, as for a hider seen down in one: everyone else looks from the edge)
+			new fl = hnsseek_route(plr);
+			if( lvlM == 0 && botnav_pocket(fP2) && (g_iHsPocketRound != g_PlRoundNo || g_HsPocketBy == plr) )
+			{
+				g_iHsPocketRound = g_PlRoundNo;
+				g_HsPocketBy = plr;
+				fl &= ~32;
+			}
+			botnav_path_to(plr, fP2, fl);
 			hnsbot_moving(plr);
 			return;
 		}
