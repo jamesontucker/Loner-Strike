@@ -9,7 +9,10 @@
  * the void that are not joined to the map anyone plays on. So only the areas in the region
  * the map's own spawns (info_player_start, info_player_deathmatch) sit in count: reachable
  * from a spawn and back again, over the nav's links and the map's ladders (a nav file keeps
- * no ladder links: they're made again on load). Crouch, jump and precise areas and small
+ * no ladder links: they're made again on load). A link counts only where a player's body gets
+ * through (ns_link_ok): the nav is learned with traces that go through the map's invisible
+ * walls (player clip), so on cs_assault it runs on past the fences to the street, and spots
+ * out there left players and bots stuck behind the wall. Crouch, jump and precise areas and small
  * ones are left out, and each spot has to stand on a floor with room for a player (a hull
  * trace). ns_spot_ok() is the same check, for the moment someone is put there.
  *
@@ -36,6 +39,10 @@
 #define NS_CROUCH  0x01
 #define NS_JUMP    0x02
 #define NS_PRECISE 0x04
+
+// a link's bits above its area index: traced (ns_link_ok), and a body gets through
+#define NS_LINK_TRIED 0x10000
+#define NS_LINK_OK    0x20000
 
 new g_NsN, g_NsConnN
 new g_NsFlags[NS_MAX_AREAS], g_NsFirst[NS_MAX_AREAS + 1], g_NsRFirst[NS_MAX_AREAS + 1]
@@ -188,9 +195,88 @@ stock ns_ladders()
 	}
 }
 
+// A crouched player (HULL_HEAD) gets along from (x0 y0 z0) to (x1 y1 z1), heights at the floor: tried
+// a step up, a jump and a crouch-jump over the floor too (a curb, a crate's lip, a nav floor a
+// few units off). Only the map's own walls count: a door or other brush entity in the way is
+// open in play.
+stock bool:ns_walk(const Float:a[3], const Float:b[3])
+{
+	static const Float:LIFT[] = { 2.0, 20.0, 38.0, 56.0 }
+	new Float:s[3], Float:e[3], Float:frac, bool:ok
+	new tr = create_tr2()
+	for (new i = 0; i < sizeof LIFT && !ok; i++)
+	{
+		s[0] = a[0], s[1] = a[1], s[2] = a[2] + 18.0 + LIFT[i]
+		e[0] = b[0], e[1] = b[1], e[2] = b[2] + 18.0 + LIFT[i]
+		engfunc(EngFunc_TraceHull, s, e, IGNORE_MONSTERS, HULL_HEAD, 0, tr)
+		if (get_tr2(tr, TR_StartSolid) || get_tr2(tr, TR_AllSolid))
+			continue
+		get_tr2(tr, TR_flFraction, frac)
+		ok = frac >= 1.0 || get_tr2(tr, TR_pHit) > 0
+	}
+	free_tr2(tr)
+	return ok
+}
+
+// The middle of the side areas a and b share (or the corner nearest b), just inside a
+stock ns_edge_point(a, b, Float:out[3])
+{
+	new Float:x = (floatmax(g_NsX0[a], g_NsX0[b]) + floatmin(g_NsX1[a], g_NsX1[b])) / 2.0
+	new Float:y = (floatmax(g_NsY0[a], g_NsY0[b]) + floatmin(g_NsY1[a], g_NsY1[b])) / 2.0
+	x = floatclamp(x, g_NsX0[a], g_NsX1[a])
+	y = floatclamp(y, g_NsY0[a], g_NsY1[a])
+	// 16 units in, toward the middle (a body standing in a, not in the wall beside it)
+	new Float:cx = (g_NsX0[a] + g_NsX1[a]) / 2.0, Float:cy = (g_NsY0[a] + g_NsY1[a]) / 2.0
+	out[0] = x + floatclamp(cx - x, -16.0, 16.0)
+	out[1] = y + floatclamp(cy - y, -16.0, 16.0)
+	out[2] = g_NsZ[a]
+}
+
+// A player's body walks the nav's link from area a to area b: a's middle, the side they share,
+// b's middle (an area can reach past an invisible wall: its middle is out there)
+stock bool:ns_link_walk(a, b)
+{
+	new Float:ma[3], Float:mb[3], Float:pa[3], Float:pb[3]
+	ma[0] = (g_NsX0[a] + g_NsX1[a]) / 2.0, ma[1] = (g_NsY0[a] + g_NsY1[a]) / 2.0, ma[2] = g_NsZ[a]
+	mb[0] = (g_NsX0[b] + g_NsX1[b]) / 2.0, mb[1] = (g_NsY0[b] + g_NsY1[b]) / 2.0, mb[2] = g_NsZ[b]
+	ns_edge_point(a, b, pa)
+	ns_edge_point(b, a, pb)
+	// across the side at the higher floor of the two
+	new Float:z = floatmax(pa[2], pb[2])
+	pa[2] = z
+	pb[2] = z
+	if (!ns_walk(pa, pb))
+		return false
+	pa[2] = g_NsZ[a]
+	pb[2] = g_NsZ[b]
+	return ns_walk(ma, pa) && ns_walk(pb, mb)
+}
+
+// Link c (an index into g_NsConn, from area a): whether a body gets through, traced once (the
+// answer is kept in the link's bits 16 and 17; the area index is in the low 16)
+stock bool:ns_link_ok(a, c)
+{
+	new v = g_NsConn[c]
+	if (v & NS_LINK_TRIED)
+		return (v & NS_LINK_OK) != 0
+	new bool:ok = ns_link_walk(a, v & 0xFFFF)
+	g_NsConn[c] = v | NS_LINK_TRIED | (ok ? NS_LINK_OK : 0)
+	return ok
+}
+
+// The link from area a to area b (its index in g_NsConn), -1 none
+stock ns_conn_of(a, b)
+{
+	for (new c = g_NsFirst[a]; c < g_NsFirst[a + 1]; c++)
+		if (g_NsConn[c] >= 0 && (g_NsConn[c] & 0xFFFF) == b)
+			return c
+	return -1
+}
+
 // Marks (with bit) every area reachable from the seeds: over the links forward, or backward
-// (the areas the seeds can be reached from), and up and down ladders
-stock ns_flood(bit, bool:backward)
+// (the areas the seeds can be reached from), and up and down ladders. With walk, only over
+// the links a player's body gets through (ns_link_ok).
+stock ns_flood(bit, bool:backward, bool:walk = false)
 {
 	new head, tail
 	for (new i = 0; i < g_NsSeeds; i++)
@@ -211,11 +297,21 @@ stock ns_flood(bit, bool:backward)
 			for (new c = from; c < to; c++)
 			{
 				new y = backward ? g_NsRConn[c] : g_NsConn[c]
-				if (y >= 0 && !(g_NsMark[y] & bit))
+				if (y < 0)
+					continue
+				y &= 0xFFFF
+				if (g_NsMark[y] & bit)
+					continue
+				// (backward: the link is y's, to x)
+				if (walk)
 				{
-					g_NsMark[y] |= bit
-					g_NsQueue[tail++] = y
+					// (backward: the link is y's, to x)
+					new k = backward ? ns_conn_of(y, x) : c
+					if (k < 0 || !ns_link_ok(backward ? y : x, k))
+						continue
 				}
+				g_NsMark[y] |= bit
+				g_NsQueue[tail++] = y
 			}
 		}
 		new bool:more
@@ -379,14 +475,29 @@ stock navspawn_load(const map[])
 	ns_add_seeds("info_player_start")
 	ns_add_seeds("info_player_deathmatch")
 	arrayset(g_NsMark, 0, NS_MAX_AREAS)
-	new kept
+	new kept, linked
 	if (g_NsSeeds)
 	{
-		ns_flood(1, false)
-		ns_flood(2, true)
+		// over the links a body gets through (bits 1, 2), and over every link (4, 8)
+		ns_flood(1, false, true)
+		ns_flood(2, true, true)
+		ns_flood(4, false)
+		ns_flood(8, true)
 		for (new a = 0; a < g_NsN; a++)
+		{
 			if ((g_NsMark[a] & 3) == 3)
 				kept++
+			if ((g_NsMark[a] & 12) == 12)
+				linked++
+		}
+		if (kept < 4 && linked >= 4)
+		{
+			// nothing a body gets to from the spawns (traces that misread the map): the links alone
+			log_amx("Nav spawns for %s: no link from the map's spawns lets a player through, so the links alone count", map)
+			for (new a = 0; a < g_NsN; a++)
+				g_NsMark[a] = (g_NsMark[a] & 12) == 12 ? 3 : 0
+			kept = linked
+		}
 	}
 	if (kept < 4)
 	{
@@ -428,8 +539,8 @@ stock navspawn_load(const map[])
 		g_NsCand[count] = o
 		count++
 	}
-	log_amx("Nav spawns for %s: %d areas, %d in the region the map's spawns are in (%d dropped as islands), %d spots failed the floor/room check",
-		map, g_NsN, kept, g_NsN - kept, rejected)
+	log_amx("Nav spawns for %s: %d areas, %d in the region the map's spawns are in (%d dropped as islands, %d behind walls a player can't get through), %d spots failed the floor/room check",
+		map, g_NsN, kept, g_NsN - max(linked, kept), max(linked, kept) - kept, rejected)
 	if (count < 4)
 		return 0
 
