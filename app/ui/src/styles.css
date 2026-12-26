@@ -1055,7 +1055,9 @@ p, li, .mode-desc, .preset-desc, .pick-desc, .note, .muted, .err-text, small { t
 .people > li { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--bevel-lo); box-shadow: 0 1px 0 rgba(136,145,128,.12); }
 .people > li.expired .person { opacity: .6; }
 .person { display: grid; gap: 2px; min-width: 0; }
-.person-name { font-weight: 700; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+/* (a 31-letter name with no spaces, "WWW...", breaks rather than pushing the row past its buttons:
+   Moderation's reports at ~900) */
+.person-name { font-weight: 700; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; overflow-wrap: anywhere; }
 .person-sub { color: var(--bone-faint); font-size: 14px; }
 .person-sub.mono, .person-sub .mono { font-size: 13px; }
 .role-badge { font-style: normal; font-size: 11px; font-weight: 700; padding: 0 6px; border-radius: 2px; background: var(--bg); color: var(--bone-dim); box-shadow: var(--sunken); }
@@ -1335,6 +1337,9 @@ p, li, .mode-desc, .preset-desc, .pick-desc, .note, .muted, .err-text, small { t
 .yg-card p { margin: 0; }
 .yg-card .row { gap: 6px 16px; flex-wrap: wrap; justify-content: flex-start; margin-top: 4px; }
 .your-game .server-top .side-dot { display: inline-block; vertical-align: middle; margin-inline-end: 4px; }
+/* (a window ~900-1000px wide: the state line is kept whole, so beside Open Quick play and Docs it ran
+   under them; the buttons go under the line instead when both don't fit) */
+.your-game .server-top > .row.between { flex-wrap: wrap; }
 .yg-lead { margin: 0 0 10px; }
 .yg-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-width: 760px; }
 .yg-link { display: grid; grid-template-columns: minmax(130px, 200px) minmax(0, 1fr) auto auto; align-items: center; gap: 4px 14px; width: 100%; padding: 10px 14px; border: 0; border-radius: 2px; background: var(--panel); box-shadow: var(--raised); color: var(--bone); text-align: start; font: inherit; cursor: pointer; }
@@ -1529,6 +1534,13 @@ a.btn.primary { color: var(--signal-ink); }
 .track-info small.warn { color: var(--warn); }
 .track-actions { display: flex; align-items: center; gap: 10px; }
 .track-actions select { font: inherit; font-size: 14px; color: var(--bone); background: var(--panel); box-shadow: var(--raised); border: 0; border-radius: 2px; padding: 5px 8px; max-width: 190px; }
+/* a narrow pool (beside the side nav at ~1000-1100): Move to, the switch and Remove go under the
+   track's name, which was left ~100px and broke a letter or two a line */
+.track-list { container: tracks / inline-size; }
+@container tracks (max-width: 600px) {
+  .track-list li { grid-template-columns: auto minmax(0, 1fr); row-gap: 6px; }
+  .track-actions { grid-column: 2 / -1; flex-wrap: wrap; }
+}
 .sound-downloads { margin-top: 32px; }
 .sound-packs { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
 .sound-pack { display: flex; flex-direction: column; gap: 4px; min-width: 0; }

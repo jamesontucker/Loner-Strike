@@ -159,6 +159,8 @@ export async function settingsPart(page: Page, id: string) {
   await page.locator(`.settings-nav [data-part="${id}"]`).click();
 }
 export async function shot(page: Page, name: string) {
+  // (LS_SWEEP=1: the layout sweep at every width first, layout-measure.ts; it reports, never fails)
+  if (process.env.LS_SWEEP) await (await import("./layout-measure")).sweep(page, name, { fail: false });
   if (!process.env.LS_SHOTS) return;
   const w = page.viewportSize()!;
   // (the page scrolls inside the window: a tall one shows it all)

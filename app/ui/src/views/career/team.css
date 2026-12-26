@@ -53,7 +53,11 @@
 .team-mood.bad u.on { background: var(--bad); }
 
 /* the bench, who's looking, the side card */
-.team-under { display: grid; grid-template-columns: auto minmax(0, 1fr) 330px; gap: 0 22px; margin-top: 14px; align-items: start; }
+/* (2.0.0 report: the bench's column was "auto", so it grew to its longest line - the bench rule's one
+   sentence, or every bench card in a row - before "Looking for a clan" got any room, and those cards
+   were crushed to slivers under the side card. Now both share what's left, the bench a card wide at
+   least and who's looking twice its share, one card wide at least.) */
+.team-under { display: grid; grid-template-columns: minmax(216px, 1fr) minmax(200px, 2fr) 330px; gap: 0 22px; margin-top: 14px; align-items: start; }
 .team-pers { display: flex; gap: 11px; padding: 7px; width: 100%; align-items: center; font-weight: 500; text-align: left; font: inherit; color: var(--bone); background: var(--panel); border: 0; box-shadow: var(--raised); cursor: pointer; }
 .team-pers:hover { background: #4e5a46; }
 .team-pers b { display: block; font-size: 17px; line-height: 1.1; }
@@ -63,7 +67,9 @@
 .team-pers.sel { box-shadow: inset 0 0 0 2px var(--signal); }
 .team-pers.off { opacity: .55; }
 .team-bench .team-pers { width: 216px; }
-.team-lfc { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+/* (as many cards across as fit, each at least 190px wide; the heading wraps in a narrow column) */
+.team-lfc-box h2 { white-space: normal; }
+.team-lfc { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
 .career-portrait { display: inline-block; flex: none; overflow: hidden; background: radial-gradient(ellipse at 50% 35%, #4a5240, #23281c 75%); }
 .career-portrait img, .career-portrait svg { display: block; }
 .team-sheet { padding: 14px 16px; min-width: 0; }

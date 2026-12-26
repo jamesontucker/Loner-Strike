@@ -45,7 +45,9 @@
 .ws-floor { stroke: var(--bone-faint); stroke-width: 0.6; opacity: 0.75; }
 .ws-hit { fill: var(--signal); }
 .ws-miss { fill: none; stroke: var(--bone-dim); stroke-width: 0.5; }
-.ws-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+/* (as many across as fit at ~130px each: three fixed columns in the narrow preview at ~900-1100 broke
+   "4 shots, 0.30 s" into three lines) */
+.ws-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); gap: 8px; margin: 0; }
 .ws-stats div { display: grid; gap: 2px; }
 .ws-stats dt { font-size: 0.78em; color: var(--bone-dim); }
 .ws-stats dd { margin: 0; font-variant-numeric: tabular-nums; }
@@ -74,7 +76,10 @@
    orange, aqua, yellow), each at least 3:1 on the chart surface #3e4637, with a direct label on every
    line and a table view */
 .ws-range { --ws-c1: var(--cvd-s1, #5ba8f5); --ws-c2: var(--cvd-s2, #f0803f); --ws-c3: var(--cvd-s3, #1fbf9e); --ws-c4: var(--cvd-s4, #e0a020); }
-.ws-chart { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.ws-chart { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; container: ws-chart / inline-size; }
+/* the timeline's four numbers: four across, two by two in a narrow preview */
+.ws-stats.ws-stats-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@container ws-chart (max-width: 460px) { .ws-stats.ws-stats-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .ws-chart-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 8px; flex-wrap: wrap; }
 .ws-chart-head h5 { margin: 0; font-size: 14px; font-weight: 600; }
 .ws-chart-head .link { font-size: 13px; }
@@ -105,8 +110,6 @@
 .ws-span-reload { fill: var(--ws-c4); }
 .ws-tick { stroke-width: 1.5; }
 .ws-tick.ws-stock { stroke: var(--bone-faint); }
-.ws-stats-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-@media (max-width: 1180px) { .ws-stats-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .ws-blast { fill: var(--ws-c2); fill-opacity: 0.18; stroke: var(--ws-c2); stroke-width: 1; }
 .ws-slider { display: flex; align-items: center; gap: 8px; font-size: 0.9em; }
 .ws-slider input { flex: 1; }
