@@ -2282,32 +2282,15 @@ public numPlayers(team, bool:alive ){
 }
 public removeCamp(id){
 	new target = userTeam[id];
-	if( target && get_user_team(target) == USER_HUMAN && is_user_alive(target) ){
-		reWriteBlocksParty(id, target);
-		return;
-	}
-	// Loner-Strike: a bot builder with no living teammate hands its blocks to the nearest living bot builder
-	// (its base's), as a bot camp is one team: pairs alone left bots' bases falling apart a dead pair at a
-	// time - the walls of aztec's plots went (25 blocks in a round) and the zombies walked in through the
-	// holes. People's blocks go as Base Builder has it
-	if( is_user_connected(id) && is_user_bot(id) ){
-		new Float:at[3], Float:o[3], best = 0, Float:bestD = 600.0;
-		pev(id, pev_origin, at);
-		for( new i = 1; i < maxPlayers; i++ ){
-			if( i == id || !is_user_alive(i) || !is_user_bot(i) || get_user_team(i) != USER_HUMAN ) continue;
-			pev(i, pev_origin, o);
-			new Float:d = get_distance_f(at, o);
-			if( d < bestD ){
-				bestD = d;
-				best = i;
-			}
-		}
-		if( best ){
-			reWriteBlocksParty(id, best);
-			return;
+	if( target == 0 ){
+		adminResetBlock(2, id, id);	
+	}else{
+		if( get_user_team(target) == USER_HUMAN && is_user_alive(target) ){
+			reWriteBlocksParty(id, target);
+		}else {
+			adminResetBlock(2, id, id);			
 		}
 	}
-	adminResetBlock(2, id, id);
 }
 public ham_Spawn(id){
 	
