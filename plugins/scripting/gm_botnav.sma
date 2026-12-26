@@ -264,7 +264,7 @@ new bool:g_LadVerbose                             // (botnav_ladders: say what e
 new Float:g_WpAt[33]                                         // when the bot set off for its waypoint
 new g_pDebug
 #define TRAP_COST 4000.0
-new bool:g_Trap[MAX_AREAS], g_RouteGoal = -1
+new bool:g_Trap[MAX_AREAS], g_RouteGoal = -1, bool:g_TrapOn
 // (botnav_jump_plan: what a jump saves is the walk against the jump, neither paying for a pocket - a jump into one
 // paid nothing where the walk in paid TRAP_COST, and every jump down Zombie Escape's one-way route looked worth 4000)
 new bool:g_NoTraps
@@ -1168,7 +1168,9 @@ Float:edge_cost(a, b)
 	if (is_ridge(a, b))
 		c += 40.0            // (a hop over a low wall)
 	// (into a pocket with no way back out - a ledge dropped onto, a pit: only if the route ends there; through one, never)
-	if (g_Trap[b] && !g_Trap[a] && b != g_RouteGoal && !g_NoTraps)
+	// (not for a run from someone - a drop into a pocket is a hider's way out of a chase - nor for floods: with it, Hide
+	// and Seek: Chase's hiders lost their escapes and hns_tyo's seekers won 7 in 10 at the weakest level)
+	if (g_TrapOn && g_Trap[b] && !g_Trap[a] && b != g_RouteGoal && !g_NoTraps)
 		c += TRAP_COST
 	// a drop that hurts (fall damage starts at ~210 units and kills at ~650): dearer the higher,
 	// one that would most likely kill as dear as deadly ground
@@ -2404,6 +2406,7 @@ compute_path(id)
 	g_JmpSeenBit = (g_JumpMode[id] == 2) ? (1 << clamp(get_user_team(id) - 1, 0, 3)) : 0
 	g_RouteId = id
 	g_RouteGoal = g
+	g_TrapOn = !g_Hurry
 	new last = astar(s, g, reached)
 	// (no way from here on its own level - up on a ledge or roof it got to some other way, a ladder its brain took after
 	// someone: down the ladders, then. Seekers left up on hns_nova's ledges with routes that took no ladders failed every
@@ -2439,6 +2442,7 @@ compute_path(id)
 	g_UseJmp = 0
 	g_RouteId = 0
 	g_JmpExtra = 0.0
+	g_TrapOn = false
 	g_UseLad = false
 	g_SafeDrops = false
 	g_RouteHp = 100.0
