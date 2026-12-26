@@ -118,7 +118,7 @@ new const g_HkSplitAt[HC_LEVELS] = { 2, 2, 2, 2, 2, 1, 1, 1, 1, 0, 0, 0, 0 };
 new const Float:g_fHkMemoryAt[HC_LEVELS] = { 1500.0, 1200.0, 900.0, 600.0, 400.0, 300.0, 200.0, 100.0, 0.0, 0.0, 0.0, 0.0, 0.0 };
 new const Float:g_fHkPursueAt[HC_LEVELS] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 240.0, 230.0, 220.0, 210.0 };
 new hns_bot_autobalance;
-new hns_bot_jumps;
+new hns_bot_jumps, hns_bot_reach_rule;
 new g_HcLevel = -1, g_HcLevelMap[32];
 new bool:g_bChase;
 new Float:g_fHcFloodAt, bool:g_bHcFlood;
@@ -213,6 +213,9 @@ new g_HsClaim[HS_MAX_CAND], g_HsRegionsN = -1;
 new g_HsFavor[HS_MAX_CAND];
 new Float:g_fHsClueUpAt[33];
 new g_HsSpotFail[HS_MAX_CAND];
+new bool:g_bHsFlatDone;
+new g_HsFoundH[33], g_HsFoundN[33], Float:g_fHsFoundAt[33], Float:g_fHsSkipHUntil[33];
+new bool:g_bHsForcedUp[33];
 // (a spot looked at a while ago isn't empty for good: hiders sneak into the corners already searched. Looked at more than
 // this long ago it's to be looked at again - the strong end goes back sooner; 0 never. Classic's survivors on
 // hns_snowtown were at spots looked at earlier in the round, its sweep near complete)
@@ -729,6 +732,9 @@ public plugin_init()
 	// (Chase: bot seekers' strength learned per map from who wins - see HC_LEVELS; 0 off)
 	hns_bot_autobalance = register_cvar("hns_bot_autobalance", "0", 0, 0.0);
 	hns_bot_jumps = register_cvar("hns_bot_jumps", "1", 0, 0.0);
+	// (a test switch: 1 a spot counts as looked at only when a seeker got there; 0, the default, as before round 6 - A/B on
+	// hns_nova and hns_snowtown, 2x1500 s each: 29% / 19% seekers with it, 33% / 28% without, and less stuck time without)
+	hns_bot_reach_rule = register_cvar("hns_bot_reach_rule", "0", 0, 0.0);
 	register_event("SendAudio", "eventCtWinBalance", g_sA, "2=%!MRAD_ctwin");
 	// CZ bot patch: bot seekers search the hiding spots and follow footsteps (gm_botnav)
 	hns_bot_seek = register_cvar("hns_bot_seek", "1", 0, 0.0);
@@ -2072,6 +2078,13 @@ public eventNewRound()
 	}
 	
 	g_HideTimer = get_pcvar_num(hns_hidetime);
+	// (Chase at its weakest three learned levels: a longer start for the hiders - hns_green_me, small and open, its seekers
+	// won 8 in 10 at the weakest level everything else allowed; the hiders there were caught by short chases, never far
+	// enough apart to break sight)
+	if( get_pcvar_num(hns_style) == 1 && hnschase_level_peek() >= 10 )
+	{
+		g_HideTimer += (hnschase_level_peek() - 9) * 2;
+	}
 	// (the walks from the spawns again each round: a ladder the bots found they can't get up last round counts now)
 	g_bHbFloods = false;
 	// (Chase: the seekers' slash from the first round - nobody plays chase stab-only)
@@ -4169,6 +4182,8 @@ hnsbot_floods()
 		pev(ent, pev_origin, fOrigin);
 		// (the seekers' walk counts the ladders: they climb them - most hiders spawn up on the roofs)
 		botnav_flood(0, fOrigin, 1);
+		// (and without them: the spots a seeker that doesn't climb can get to)
+		g_bHsFlatDone = botnav_flood(7, fOrigin, 0) > 0;
 	}
 	
 	ent = engfunc(EngFunc_FindEntityByString, 0, "classname", "info_player_deathmatch");
@@ -5551,7 +5566,7 @@ bool:hnsseek_spot_done(plr, i, bool:bArrived, Float:fNow)
 	hnsbot_candidate(i, bSpots, fSpot, area);
 	new Float:fMe[3];
 	pev(plr, pev_origin, fMe);
-	if( !bArrived && get_distance_f(fMe, fSpot) > 200.0 && ++g_HsSpotFail[i] < 2 )
+	if( get_pcvar_num(hns_bot_reach_rule) && !bArrived && get_distance_f(fMe, fSpot) > 200.0 && ++g_HsSpotFail[i] < 2 )
 	{
 		g_HsClaim[i] = 0;
 		g_HsTarget[plr] = -1;
@@ -5572,6 +5587,26 @@ bool:hnsseek_spot_done(plr, i, bool:bArrived, Float:fNow)
 		pev(h, pev_origin, fThem);
 		if( get_distance_f(fThem, fSpot) < 200.0 && hnsbot_seeker_sees(plr, fThem) )
 		{
+			// (the same one found from the same spot three times in 30 s, it can't get at him from here - a ledge below
+			// it on hns_nova's east side held seekers a minute and a half: left for 20 s, on with the sweep)
+			if( h == g_HsFoundH[plr] && fNow - g_fHsFoundAt[plr] < 30.0 )
+			{
+				if( ++g_HsFoundN[plr] >= 3 )
+				{
+					g_fHsSkipHUntil[plr] = fNow + 20.0;
+					g_HsFoundN[plr] = 0;
+				}
+			}
+			else
+			{
+				g_HsFoundH[plr] = h;
+				g_fHsFoundAt[plr] = fNow;
+				g_HsFoundN[plr] = 1;
+			}
+			if( h == g_HsFoundH[plr] && fNow < g_fHsSkipHUntil[plr] )
+			{
+				continue;
+			}
 			g_fHsClue[plr] = fThem;
 			g_fHsClueAt[plr] = fNow;
 			return true;
@@ -5614,6 +5649,33 @@ hnsseek_remember()
 	}
 }
 
+// Spots only ladders reach still not looked at this round (the forced climbers' reason to go up)
+bool:hnsseek_ladder_spots_left()
+{
+	if( !g_bHsFlatDone )
+	{
+		return false;
+	}
+	new bool:bSpots;
+	new count = min(hnsbot_candidate_count(bSpots), HS_MAX_CAND);
+	for( new i = 0; i < count; i++ )
+	{
+		if( !g_bHsChecked[i] && botnav_flood_dist(7, hnsbot_spot_area(i)) < 0.0 && botnav_flood_dist(0, hnsbot_spot_area(i)) >= 0.0 )
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+hnsbot_spot_area(i)
+{
+	new bool:bSpots, Float:fP[3], area;
+	hnsbot_candidate_count(bSpots);
+	hnsbot_candidate(i, bSpots, fP, area);
+	return area;
+}
+
 hnsseek_report()
 {
 	if( !get_pcvar_num(hns_bot_debug) || g_bChase )
@@ -5650,8 +5712,30 @@ hnsseek_report()
 				best = i;
 			}
 		}
-		log_message("HNS_SURV hider=%d at=%.0f %.0f %.0f spot=%d off=%.0f checked=%d miss=%.2f", plr, fMe[0], fMe[1], fMe[2], best, fBest,
-			best >= 0 ? g_bHsChecked[best] : 0, best >= 0 ? g_fHsMiss[best] : 1.0);
+		new owner, Float:fNear = 99999.0;
+		if( best >= 0 && g_HsRegions )
+		{
+			for( new s2 = 1; s2 <= g_MaxPlayers; s2++ )
+			{
+				if( g_bAlive[s2] && g_bHsOn[s2] && g_HsMyRegion[s2] == g_HsRegion[best] )
+				{
+					owner = s2;
+				}
+			}
+		}
+		for( new s3 = 1; s3 <= g_MaxPlayers; s3++ )
+		{
+			if( g_bAlive[s3] && g_bHsOn[s3] )
+			{
+				new Float:fS[3];
+				pev(s3, pev_origin, fS);
+				fNear = floatmin(fNear, get_distance_f(fS, fMe));
+			}
+		}
+		log_message("HNS_SURV hider=%d at=%.0f %.0f %.0f spot=%d off=%.0f checked=%d miss=%.2f walk=%.0f fails=%d claim=%d region=%d owner=%d favor=%d nearest=%.0f",
+			plr, fMe[0], fMe[1], fMe[2], best, fBest, best >= 0 ? g_bHsChecked[best] : 0, best >= 0 ? g_fHsMiss[best] : 1.0,
+			best >= 0 ? botnav_flood_dist(0, hnsbot_spot_area(best)) : -1.0, best >= 0 ? g_HsSpotFail[best] : 0, best >= 0 ? g_HsClaim[best] : 0,
+			best >= 0 ? g_HsRegion[best] : -1, owner, best >= 0 ? g_HsFavor[best] : 0, fNear);
 	}
 }
 
@@ -6301,6 +6385,13 @@ hnsseek_next(plr)
 
 	new best = -1, Float:fBest = 999999.0, Float:fTo[3];
 
+	// (sent up only for the ladder-only spots: none left unchecked, back to its own level's routes)
+	if( g_bHsForcedUp[plr] && !hnsseek_ladder_spots_left() )
+	{
+		g_bHsForcedUp[plr] = false;
+		g_bHsNoClimb[plr] = true;
+	}
+
 	// (its own part of the map first, while there's anything left in it)
 	new split = hnsseek_split();
 	hnsseek_regions();
@@ -6347,6 +6438,12 @@ hnsseek_next(plr)
 				g_bHsChecked[i] = false;
 				g_fHsCheckedAt[i] = 0.0;
 				g_fHsMiss[i] = 1.0;
+			}
+			// (a spot only ladders reach, for a seeker that doesn't climb this round: the climbers' - not one to fail at
+			// and count as looked at)
+			if( !g_bChase && g_bHsNoClimb[plr] && g_iHsUpRound[plr] != g_PlRoundNo && g_bHsFlatDone && botnav_flood_dist(7, hnsbot_spot_area(i)) < 0.0 )
+			{
+				continue;
 			}
 			// (another seeker's claim, while it's still headed there)
 			new cl = g_HsClaim[i];
@@ -6452,6 +6549,28 @@ hnsseek_route(plr, bool:bChase = false)
 			}
 		}
 		g_bHsNoClimb[plr] = random_num(1, 100) > chance;
+		// (Classic: someone goes up every round - two when splitting well. The spots only ladders reach were left to the
+		// round's climbers, and with one in four climbing some rounds had none: hns_nova's and hns_snowtown's hiders won
+		// from spots 3000-5500 up the ladders that no seeker set out for)
+		g_bHsForcedUp[plr] = false;
+		if( !g_bChase && g_bHsNoClimb[plr] && hnsseek_ladder_spots_left() )
+		{
+			// (as many as the split calls for: two splitting well, one splitting once a round, none for a pub's overlap -
+			// with one always sent, hns_tyo's seekers won 8 in 10 at the weakest level)
+			new climbers, need = hnsseek_split();
+			for( new s = 1; s <= g_MaxPlayers; s++ )
+			{
+				if( s != plr && g_bAlive[s] && g_bHsOn[s] && g_iHsClimbRound[s] == g_PlRoundNo && !g_bHsNoClimb[s] )
+				{
+					climbers++;
+				}
+			}
+			if( climbers < need )
+			{
+				g_bHsNoClimb[plr] = false;
+				g_bHsForcedUp[plr] = true;
+			}
+		}
 	}
 	// (a seeker on its side's plan draws the climb as any other: the plan says where to go, not that every seeker
 	// goes up - with plan seekers always climbing to their stops, a seekers' plan won 73-74% against 34-48% without.
@@ -7406,6 +7525,12 @@ public eventCtWinBalance()
 
 // The level for this map (-1: off, or not Chase). The first time on a map: from its island share (a map of roofs joined
 // by ladders starts with seekers that climb less), else what was learned there before
+// The learned level without loading it (-1 not known yet this map)
+hnschase_level_peek()
+{
+	return get_pcvar_num(hns_bot_autobalance) ? g_HcLevel : -1;
+}
+
 hnschase_level()
 {
 	if( !get_pcvar_num(hns_bot_autobalance) )
