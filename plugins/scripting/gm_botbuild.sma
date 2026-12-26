@@ -246,6 +246,7 @@ native botnav_area_box(index, Float:lo[3], Float:hi[3])
 native botnav_area_link(index, n)
 native botnav_wall(area, on)
 native botnav_route(Float:from[3], Float:to[3], Float:out[], maxpts, ladders = 0)
+native Float:botnav_jump_plan(id, Float:goal[3], Float:land[3], Float:takeoff[3])
 
 #define BN_MOVING  2
 #define BN_ARRIVED 3
@@ -364,6 +365,18 @@ new g_FCan[FIELDS][PTS]                                // bits 0-3: it can be wa
 new g_FDist[FIELDS][PTS]                               // steps to the nearest human (-1: no way)
 new g_FHash[FIELDS][HASH], g_FChain[FIELDS][PTS]
 new g_FQueue[PTS]
+// jumps across a gap in a field: off the edge of a block or a ledge, over a gap or a drop, onto the humans' side - the
+// zombie's run at it, its jump and the duck in the air as a player makes it. Each one's flight is checked over the
+// blocks as they stand (gap_fly) before it goes in (a gap between towers of crates, a platform off a ledge: nothing the
+// map's mesh knows - people build them). From: the takeoff's point, to: the landing's; dir: from the landing outward
+#define FJUMPS     64
+#define GAP_CELLS  16                                  // (192 units: a zombie's running jump, with a little more)
+#define GAP_SPEED  240.0                               // (the run-up's speed it's checked at: a slow class's)
+new g_FJN[FIELDS], g_FJFrom[FIELDS][FJUMPS], g_FJTo[FIELDS][FJUMPS], g_FJLen[FIELDS][FJUMPS], g_FJDir[FIELDS][FJUMPS]
+new g_FJNextIn[FIELDS][FJUMPS], g_FJBad[FIELDS][FJUMPS]
+new g_FJOf[FIELDS][PTS], g_FJIn[FIELDS][PTS]           // (a point's jump off it, the first jump landing on it: -1 none)
+new g_NextJ = -1                                       // (field_next: the step it picked is that jump, -1 a walk)
+new g_CGap[33] = { -1, ... }, Float:g_CGapFrom[33][3], Float:g_CGapTo[33][3], Float:g_CGapAt[33], bool:g_CGapBack[33], g_CGapF[33]
 // each zombie on its way in
 new Float:g_CYield[33], Float:g_CYieldTo[33][3], Float:g_CBehindAt[33]
 new Float:g_HopAt[33][3], Float:g_HopSince[33], Float:g_HopLo[33], Float:g_HopHi[33], Float:g_NoHop[33]
@@ -399,6 +412,7 @@ new bool:g_SlotBridge                                  // ...or over a dip in th
 new Float:g_Bed[33], Float:g_Neat[33]                  // how level a bed it wants under a block (units), how much it cares for tidy tops (0-1)
 new Float:g_GapAt
 new g_ZTarget[33], Float:g_ZUntil[33], bool:g_ZBash[33], Float:g_ZAt[33][3]
+new Float:g_ZJmpUntil[33]                              // (on gm_botnav's route over a jump link till then: 0 none)
 new bool:g_Told[33]
 new g_BotBase[33]                                      // its base's slot this round
 new bool:g_DoorHold[33]                                // one of its base's door holders
@@ -7700,6 +7714,9 @@ op_gap(o, door = 1)
 
 zombie_spawned(id)
 {
+	if (g_ZJmpUntil[id] > 0.0)
+		botnav_stop(id)
+	g_ZJmpUntil[id] = 0.0
 	g_ZTarget[id] = -1
 	g_ZUntil[id] = 0.0
 	g_ZBash[id] = false
@@ -7841,6 +7858,17 @@ bool:tunnel_return(id, const Float:me[3], Float:now)
 // through it when there's a way, at it when not
 zombie_tick(id, Float:now)
 {
+	// (over a jump link after a builder: gm_botnav's till it's landed, then its pick again)
+	if (g_ZJmpUntil[id] > 0.0)
+	{
+		new st = botnav_status(id)
+		if (now < g_ZJmpUntil[id] && st != BN_ARRIVED && st != BN_FAILED && st != 0)
+			return
+		botnav_stop(id)
+		dbg("%d: over the jump link (%s)", id, st == BN_ARRIVED ? "landed" : "gave up")
+		g_ZJmpUntil[id] = 0.0
+		g_ZUntil[id] = now
+	}
 	if (g_ZPlot[id] && now >= g_ZStep[id] && now < g_ZUntil[id])
 		zombie_step(id, now)
 	// (through the way in it went for: after the builders at once. It used to hold a spot by the opening
@@ -7995,6 +8023,8 @@ bool:chase_in(id, const Float:me[3], Float:now)
 		return false
 	new h = random_num(1, 100) <= 75 ? near : list[random(n)]
 	pev(h, pev_origin, p)
+	if (zombie_jump(id, h, now))
+		return true
 	g_ZChase[id] = true
 	g_ZBash[id] = false
 	g_ZPlot[id] = false
@@ -8166,6 +8196,33 @@ bool:cross_over(id, Float:me[3], Float:now)
 	return true
 }
 
+// A builder it's after a lot nearer over a jump link it knows (the map's .jmp; which it knows by its skill, gm_botnav's
+// botnav_jumps): gm_botnav takes it over the jump, then it picks again (true: it's going)
+bool:zombie_jump(id, h, Float:now)
+{
+	new Float:p[3], Float:land[3], Float:off[3], Float:me[3]
+	pev(h, pev_origin, p)
+	p[2] -= 36.0
+	new Float:gain = botnav_jump_plan(id, p, land, off)
+	if (gain < 250.0)
+		return false
+	pev(id, pev_origin, me)
+	if (get_distance_f(me, off) > 700.0)
+		return false
+	server_cmd("ls_mode goal_clear %d hunt", id)
+	server_cmd("ls_mode goal_clear %d go_hold", id)
+	g_ZTarget[id] = -1
+	g_ZBash[id] = false
+	g_ZPlot[id] = false
+	g_ZChase[id] = false
+	crawl_off(id)
+	botnav_path_to(id, land)
+	g_ZJmpUntil[id] = now + 10.0
+	g_ZUntil[id] = g_ZJmpUntil[id]
+	dbg("%d: after builder %d over a jump link (%.0f saved), takeoff %.0f %.0f %.0f", id, h, gain, off[0], off[1], off[2])
+	return true
+}
+
 // The humans away from the bots' bases (people build their own): at least half the time,
 // the nearest of them mostly (true: it's going)
 bool:hunt_others(id, const Float:me[3], Float:now)
@@ -8197,6 +8254,8 @@ bool:hunt_others(id, const Float:me[3], Float:now)
 		return false
 	new h = random_num(1, 100) <= 70 ? near : list[random(n)]
 	pev(h, pev_origin, p)
+	if (zombie_jump(id, h, now))
+		return true
 	g_ZTarget[id] = -1
 	g_ZBash[id] = false
 	g_ZPlot[id] = false
@@ -8243,6 +8302,7 @@ crawl_off(id)
 	g_CBack[id] = false
 	g_CYield[id] = 0.0
 	g_CBehindAt[id] = 0.0
+	g_CGap[id] = -1
 }
 
 // (how long it takes, in the debug log)
@@ -8326,7 +8386,7 @@ crawl_think()
 	}
 	// each zombie ten times a second
 	for (new id = 1 + turn % 2; id <= MaxClients; id += 2)
-		if (is_user_alive(id) && is_user_bot(id) && get_user_team(id) == USER_ZOMBIE)
+		if (is_user_alive(id) && is_user_bot(id) && get_user_team(id) == USER_ZOMBIE && g_ZJmpUntil[id] <= 0.0)
 			crawl_tick(id, now)
 }
 
@@ -8390,6 +8450,7 @@ field_start(f, Float:now)
 	vec_copy(p, g_FOrg[f])
 	g_FN[f] = 0
 	g_FAt[f] = 0
+	g_FJN[f] = 0
 	arrayset(g_FHash[f], -1, HASH)
 	g_FState[f] = F_GROWING
 	g_FUsed[f] = now
@@ -8409,6 +8470,8 @@ field_add(f, ix, iy, Float:x, Float:y, Float:z)
 	for (new d = 0; d < 4; d++)
 		g_FTo[f][n][d] = -1
 	g_FDist[f][n] = -1
+	g_FJOf[f][n] = -1
+	g_FJIn[f][n] = -1
 	new Float:p[3]
 	p[0] = x; p[1] = y; p[2] = z + 37.0
 	engfunc(EngFunc_TraceHull, p, p, IGNORE_MONSTERS, HULL_HUMAN, 0, 0)
@@ -8522,12 +8585,20 @@ field_look(f, n)
 		new Float:fr
 		get_tr2(0, TR_flFraction, fr)
 		if (fr >= 1.0)
+		{
+			// (no floor: a gap - a jump across it from the far side?)
+			gap_look(f, n, d)
 			continue
+		}
 		new Float:z = b[2] + (a[2] - b[2]) * fr - 18.0
 		// (what a zombie there has to come up)
 		new Float:rise = g_FZ[f][n] - z
 		if (rise > MAX_RISE)
+		{
+			// (too high to come up from there: a jump across from something as high, further out?)
+			gap_look(f, n, d)
 			continue
+		}
 		m = field_get(f, ix, iy, z, 20.0)
 		if (m < 0)
 			m = field_add(f, ix, iy, b[0], b[1], z)
@@ -8539,6 +8610,116 @@ field_look(f, n)
 		if (rise > -18.0)
 			g_FCan[f][n] |= 1 << d
 	}
+}
+
+// From point n (on the humans' side of a gap, its neighbour that way with no floor or too far down): out along d for a
+// floor about as high to jump across from - a run-up behind it, and the jump's flight checked to land by n
+gap_look(f, n, d)
+{
+	static const DX[] = { 1, 0, -1, 0 }, DY[] = { 0, 1, 0, -1 }
+	if (g_FJN[f] >= FJUMPS || g_FN[f] >= PTS - 2)
+		return
+	new Float:zn = g_FZ[f][n]
+	new Float:a[3], Float:c[3], Float:lo[3], Float:fr
+	// (the line across at head height and a little over: the jump's arc clear of a lid)
+	a[0] = g_FX[f][n]; a[1] = g_FY[f][n]; a[2] = zn + 18.5 + 30.0
+	for (new k = 2; k <= GAP_CELLS; k++)
+	{
+		new ix = g_FIx[f][n] + DX[d] * k, iy = g_FIy[f][n] + DY[d] * k
+		c[0] = g_FOrg[f][0] + ix * STEP
+		c[1] = g_FOrg[f][1] + iy * STEP
+		c[2] = a[2]
+		if (!crawls(a, c))
+			return
+		// (a floor there from 30 over n's to 48 under it)
+		lo = c
+		lo[2] = zn - 48.0 + 18.0
+		engfunc(EngFunc_TraceHull, c, lo, IGNORE_MONSTERS, HULL_HEAD, 0, 0)
+		get_tr2(0, TR_flFraction, fr)
+		if (fr >= 1.0 || get_tr2(0, TR_StartSolid))
+			continue
+		new Float:zc = c[2] + (lo[2] - c[2]) * fr - 18.0
+		new Float:to[3]
+		to[0] = g_FX[f][n]; to[1] = g_FY[f][n]; to[2] = zn
+		if (!gap_runup(c, d, zc) || !gap_fly(c, zc, to))
+			return
+		new m = field_get(f, ix, iy, zc, 20.0)
+		if (m < 0)
+			m = field_add(f, ix, iy, c[0], c[1], zc)
+		if (g_FJOf[f][m] >= 0)
+			return
+		new e = g_FJN[f]++
+		g_FJFrom[f][e] = m
+		g_FJTo[f][e] = n
+		g_FJLen[f][e] = k
+		g_FJDir[f][e] = d
+		g_FJBad[f][e] = 0
+		g_FJOf[f][m] = e
+		g_FJNextIn[f][e] = g_FJIn[f][n]
+		g_FJIn[f][n] = e
+		dbg("field %d: a jump across %.0f, from %.0f %.0f %.0f to %.0f %.0f %.0f", f, float(k) * STEP, c[0], c[1], zc, to[0], to[1], zn)
+		return
+	}
+}
+
+// Room to stand at the takeoff, and floor to run up on behind it (away from the gap: d)
+bool:gap_runup(const Float:c[3], d, Float:zc)
+{
+	static const DX[] = { 1, 0, -1, 0 }, DY[] = { 0, 1, 0, -1 }
+	new Float:p[3], Float:q[3], Float:fr
+	p[0] = c[0]; p[1] = c[1]; p[2] = zc + 37.0
+	engfunc(EngFunc_TraceHull, p, p, IGNORE_MONSTERS, HULL_HUMAN, 0, 0)
+	if (get_tr2(0, TR_StartSolid) || get_tr2(0, TR_AllSolid))
+		return false
+	for (new Float:t = 24.0; t <= 48.0; t += 24.0)
+	{
+		p[0] = c[0] + DX[d] * t; p[1] = c[1] + DY[d] * t; p[2] = zc + 18.5 + 2.0
+		q = p
+		q[2] = zc - 20.0 + 18.0
+		engfunc(EngFunc_TraceHull, p, q, IGNORE_MONSTERS, HULL_HEAD, 0, 0)
+		get_tr2(0, TR_flFraction, fr)
+		if (fr >= 1.0 || get_tr2(0, TR_StartSolid))
+			return false
+	}
+	return true
+}
+
+// A running jump from c (floor zc) toward to, ducked a tenth of a second in, over the blocks as they stand: true when it
+// comes down on to's level, by it or past it on the way (gm_botnav's jump finder's flight)
+bool:gap_fly(const Float:c[3], Float:zc, const Float:to[3])
+{
+	new Float:o[3], Float:v[3], Float:e[3], Float:nrm[3], Float:frac, Float:t
+	new Float:dx = to[0] - c[0], Float:dy = to[1] - c[1], Float:l = floatmax(1.0, floatsqroot(dx * dx + dy * dy))
+	o[0] = c[0]; o[1] = c[1]; o[2] = zc + 37.0
+	v[0] = dx / l * GAP_SPEED; v[1] = dy / l * GAP_SPEED; v[2] = 268.3
+	new hull = HULL_HUMAN
+	while (t < 1.6)
+	{
+		if (hull == HULL_HUMAN && t >= 0.1)
+			hull = HULL_HEAD
+		v[2] -= 800.0 * 0.02
+		e[0] = o[0] + v[0] * 0.02; e[1] = o[1] + v[1] * 0.02; e[2] = o[2] + v[2] * 0.02
+		engfunc(EngFunc_TraceHull, o, e, IGNORE_MONSTERS, hull, 0, 0)
+		if (get_tr2(0, TR_AllSolid))
+			return false
+		get_tr2(0, TR_flFraction, frac)
+		get_tr2(0, TR_vecEndPos, o)
+		if (frac < 1.0)
+		{
+			get_tr2(0, TR_vecPlaneNormal, nrm)
+			if (nrm[2] >= 0.7 && v[2] <= 0.0)
+			{
+				new Float:feet = o[2] - (hull == HULL_HEAD ? 18.0 : 36.0)
+				// (on its level, and across: no nearer the takeoff than the landing's point less a step)
+				new Float:along = ((o[0] - c[0]) * dx + (o[1] - c[1]) * dy) / l
+				return floatabs(feet - to[2]) < 24.0 && along > l - 14.0 && along < l + 72.0
+			}
+			new Float:back = v[0] * nrm[0] + v[1] * nrm[1] + v[2] * nrm[2]
+			v[0] -= nrm[0] * back; v[1] -= nrm[1] * back; v[2] -= nrm[2] * back
+		}
+		t += 0.02
+	}
+	return false
 }
 
 // Every point's steps to the nearest human in the field (false: nobody's in it any more)
@@ -8576,6 +8757,15 @@ bool:field_ways(f)
 			g_FDist[f][m] = g_FDist[f][at] + 1
 			g_FQueue[tail++] = m
 		}
+		// (and the jumps that land here: from their takeoff, as many steps as the gap is long)
+		for (new e = g_FJIn[f][at]; e >= 0; e = g_FJNextIn[f][e])
+		{
+			new m = g_FJFrom[f][e]
+			if (g_FDist[f][m] >= 0 || g_FJBad[f][e] >= 3 || tail >= PTS)
+				continue
+			g_FDist[f][m] = g_FDist[f][at] + g_FJLen[f][e]
+			g_FQueue[tail++] = m
+		}
 	}
 	return true
 }
@@ -8583,6 +8773,7 @@ bool:field_ways(f)
 // The next point on the way in (or, backing out, on the way out); dir: which side it's on
 field_next(f, n, &dir, bool:out = false)
 {
+	g_NextJ = -1
 	new best = -1, bestD = g_FDist[f][n]
 	for (new d = 0; d < 4; d++)
 	{
@@ -8597,6 +8788,18 @@ field_next(f, n, &dir, bool:out = false)
 			dir = d
 			if (out)
 				break
+		}
+	}
+	// (a jump across from here, on the way in)
+	new e = out ? -1 : g_FJOf[f][n]
+	if (e >= 0 && g_FJBad[f][e] < 3)
+	{
+		new m = g_FJTo[f][e]
+		if (g_FDist[f][m] >= 0 && g_FDist[f][m] < bestD)
+		{
+			best = m
+			dir = (g_FJDir[f][e] + 2) & 3
+			g_NextJ = e
 		}
 	}
 	return best
@@ -8690,7 +8893,7 @@ crawl_tick(id, Float:now)
 	}
 	// the way: low anywhere along it?
 	// (and the first jump up along it)
-	new at = n, dir = -1, bool:low, lowAt = 999, jumpAt = 999, steps
+	new at = n, dir = -1, bool:low, lowAt = 999, jumpAt = 999, gapAt = 999, steps
 	while (steps < 260)
 	{
 		if (g_FCan[f][at] & (1 << 8))
@@ -8704,9 +8907,39 @@ crawl_tick(id, Float:now)
 		at = field_next(f, at, dir)
 		if (at < 0)
 			break
-		if (jumpAt == 999 && (g_FCan[f][prev] & (16 << dir)))
+		if (g_NextJ >= 0)
+		{
+			gapAt = min(gapAt, steps)
+			if (jumpAt == 999)
+				jumpAt = steps
+		}
+		else if (jumpAt == 999 && (g_FCan[f][prev] & (16 << dir)))
 			jumpAt = steps
 		steps++
+	}
+	// (on its way across a gap: the run-up and the jump, then the landing - kept a few seconds while it backs off for the
+	// run and comes at it, though the field's nearest point moves under it)
+	if (g_CGap[id] >= 0 && g_CGapF[id] == f)
+	{
+		new e = g_CGap[id]
+		if (n == g_FJTo[f][e] || (dist2d(me, g_CGapTo[id]) < 40.0 && floatabs(z - g_CGapTo[id][2]) < 24.0))
+		{
+			dbg("%d: made the jump across at %.0f %.0f %.0f", id, g_CGapTo[id][0], g_CGapTo[id][1], g_CGapTo[id][2])
+			g_CGap[id] = -1
+		}
+		else if (now - g_CGapAt[id] > 4.0 || (dist2d(me, g_CGapFrom[id]) > 140.0 && (pev(id, pev_flags) & FL_ONGROUND)))
+		{
+			// (missed it, or never got its run: against the jump, for everyone - three and it's not taken)
+			g_FJBad[f][e]++
+			dbg("%d: missed the jump across at %.0f %.0f %.0f (%d misses)", id, g_CGapFrom[id][0], g_CGapFrom[id][1], g_CGapFrom[id][2], g_FJBad[f][e])
+			g_CGap[id] = -1
+		}
+		else
+		{
+			g_COn[id] = true
+			g_CUntil[id] = now + 1.0
+			return
+		}
 	}
 	new bool:was = g_COn[id]
 	// (at a tunnel's mouth, going in: remembered, for its next life)
@@ -8760,9 +8993,9 @@ crawl_tick(id, Float:now)
 		g_TunNext[id] = floatmax(g_TunNext[id], now + 4.0)
 		return
 	}
-	if (!low && now > g_CUntil[id])
+	if (!low && gapAt > 10 && now > g_CUntil[id])
 	{
-		// (no crawling on the way in: the brain's, unless it gets nowhere)
+		// (no crawling on the way in, nor a jump across close: the brain's, unless it gets nowhere)
 		g_COn[id] = false
 		if (now - g_CBestAt[id] < 3.0)
 			return
@@ -8770,7 +9003,7 @@ crawl_tick(id, Float:now)
 	if (!was)
 		g_CBestAt[id] = now
 	g_COn[id] = true
-	g_CUntil[id] = now + (low ? 0.6 : 4.0)
+	g_CUntil[id] = now + (low || gapAt <= 10 ? 0.6 : 4.0)
 	// nowhere for a while (not behind another): back out, and leave it a bit
 	// (waiting its turn isn't that - but not for ever)
 	new ahead = crawl_behind(id, f, dist, me)
@@ -8851,6 +9084,27 @@ crawl_tick(id, Float:now)
 		new m = field_next(f, at, dir, g_CBack[id])
 		if (m < 0)
 			break
+		// (a jump across next: at its takeoff now - the run and the jump; else as far as the takeoff)
+		if (g_NextJ >= 0)
+		{
+			if (!np)
+			{
+				new e = g_NextJ, fr0 = g_FJFrom[f][e], to0 = g_FJTo[f][e]
+				g_CGap[id] = e
+				g_CGapF[id] = f
+				g_CGapAt[id] = now
+				g_CGapBack[id] = false
+				g_CGapFrom[id][0] = g_FX[f][fr0]; g_CGapFrom[id][1] = g_FY[f][fr0]; g_CGapFrom[id][2] = g_FZ[f][fr0]
+				g_CGapTo[id][0] = g_FX[f][to0]; g_CGapTo[id][1] = g_FY[f][to0]; g_CGapTo[id][2] = g_FZ[f][to0]
+				vec_copy(g_CGapTo[id], g_CTo[id])
+				g_CDuck[id] = false
+				g_CJump[id] = false
+				g_CUntil[id] = now + 1.0
+				dbg("%d: jumps across %.0f at %.0f %.0f %.0f", id, float(g_FJLen[f][e]) * STEP, g_CGapFrom[id][0], g_CGapFrom[id][1], g_CGapFrom[id][2])
+				return
+			}
+			break
+		}
 		if (np < 2 && (g_FCan[f][at] & (16 << dir)))
 			g_CJump[id] = true
 		pts[np++] = m
@@ -8900,6 +9154,11 @@ crawl_behind(id, f, dist, const Float:me[3])
 // The zombie's keys while it's walked in
 crawl_cmd(id, uc, buttons)
 {
+	if (g_CGap[id] >= 0)
+	{
+		gap_cmd(id, uc, buttons)
+		return
+	}
 	new Float:me[3], Float:va[3]
 	pev(id, pev_origin, me)
 	get_uc(uc, UC_ViewAngles, va)
@@ -8959,6 +9218,52 @@ crawl_cmd(id, uc, buttons)
 			buttons |= (pev(id, pev_flags) & FL_ONGROUND) ? IN_JUMP : IN_DUCK
 	}
 	set_uc(uc, UC_Buttons, buttons)
+}
+
+// A zombie's jump across a gap: back off for a run if it's at the edge too slow, run at it, jump at the edge, duck in the
+// air, keys toward the landing all the way (as a player strafes a jump in)
+gap_cmd(id, uc, buttons)
+{
+	new Float:me[3], Float:v[3], Float:va[3]
+	pev(id, pev_origin, me)
+	pev(id, pev_velocity, v)
+	new Float:ux = g_CGapTo[id][0] - g_CGapFrom[id][0], Float:uy = g_CGapTo[id][1] - g_CGapFrom[id][1]
+	new Float:l = floatmax(1.0, floatsqroot(ux * ux + uy * uy))
+	ux /= l; uy /= l
+	new Float:along = (me[0] - g_CGapFrom[id][0]) * ux + (me[1] - g_CGapFrom[id][1]) * uy
+	new Float:vs = v[0] * ux + v[1] * uy
+	new bool:ground = (pev(id, pev_flags) & FL_ONGROUND) != 0
+	new Float:tx = g_CGapTo[id][0] + ux * 24.0, Float:ty = g_CGapTo[id][1] + uy * 24.0
+	buttons &= ~(IN_JUMP | IN_BACK | IN_MOVELEFT | IN_MOVERIGHT | IN_RUN | IN_FORWARD | IN_DUCK)
+	if (ground)
+	{
+		if (g_CGapBack[id])
+		{
+			// (back for a run at it)
+			tx = g_CGapFrom[id][0] - ux * 64.0
+			ty = g_CGapFrom[id][1] - uy * 64.0
+			if (along < -52.0)
+				g_CGapBack[id] = false
+		}
+		else if (along > -26.0)
+		{
+			if (vs > 170.0)
+				buttons |= IN_JUMP
+			else
+				g_CGapBack[id] = true
+		}
+	}
+	else
+		buttons |= IN_DUCK
+	get_uc(uc, UC_ViewAngles, va)
+	va[1] = floatatan2(ty - me[1], tx - me[0], degrees)
+	if (va[0] > 60.0 || va[0] < -60.0)
+		va[0] = 0.0
+	set_uc(uc, UC_ViewAngles, va)
+	set_uc(uc, UC_ForwardMove, 400.0)
+	set_uc(uc, UC_SideMove, 0.0)
+	set_uc(uc, UC_UpMove, 0.0)
+	set_uc(uc, UC_Buttons, buttons | IN_FORWARD)
 }
 
 // Which side a wedged zombie steps to (a side move): the one with room, else the other way from last time
