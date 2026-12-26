@@ -95,9 +95,10 @@ fn edit(f: impl FnOnce(&mut Prefs)) -> Prefs {
     crate::app_api::edit_settings(|s| f(&mut s.play_voice)).play_voice
 }
 
-/// A microphone can be heard here (ls-voice has one only in the Windows and Mac apps).
+/// A microphone can be heard here: the Windows, Mac and Linux apps (the Linux app's ls-voice is built
+/// with its `mic` feature: scripts/build-voice-agent.sh). A server's ls-voice has none.
 pub fn supported() -> bool {
-    cfg!(any(windows, target_os = "macos"))
+    cfg!(any(windows, target_os = "macos", target_os = "linux"))
 }
 
 // ---- the push-to-talk key in userconfig.cfg ----------------------------------------------

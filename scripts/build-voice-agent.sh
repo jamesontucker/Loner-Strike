@@ -15,6 +15,9 @@
 # ls-intent in app/src-tauri/resources/linux/ls-intent/; and build/linux-vk/ls-intent-vk and ls-voice-vk: the
 # order model and speech to text on the graphics card (Vulkan), for the app on a Linux desktop (an externalBin there, not a server resource). That one is built on Ubuntu 22.04 (glibc
 # 2.35, as the app's AppImage needs anyway): the Vulkan SDK's shader compiler doesn't run on Debian 11.
+# And build/linux-vk/ls-voice-app: the Linux app's own ls-voice on the processor. The Linux app's two
+# (ls-voice-app and ls-voice-vk) have the microphone in them (Play voice: the `mic` feature, cpal through
+# ALSA, so they need libasound.so.2, which every Linux desktop has); the servers' ls-voice never has it.
 # Needs: Docker (Docker Desktop on a Mac runs the x86_64 image). The release workflow runs
 # this too (.github/workflows/release.yml, job server-agent).
 #
@@ -67,6 +70,8 @@ docker run --rm --platform linux/amd64 \
     cp /target/release/ls-voice /out/ls-voice.new
     chmod 755 /out/ls-voice.new
     $NO_SHARED_CXX /out/ls-voice.new
+    # (a server has no sound libraries: the servers' build never needs one)
+    if readelf -d /out/ls-voice.new | grep -q 'NEEDED.*libasound'; then echo 'the servers ls-voice needs libasound' >&2; exit 1; fi
     # (it runs with nothing else installed: usage, and exit 2)
     /out/ls-voice.new >/dev/null 2>&1 || [ \$? -eq 2 ]
     mv -f /out/ls-voice.new /out/ls-voice
@@ -97,7 +102,7 @@ docker run --rm --platform linux/amd64 \
   "$VK_IMAGE" \
   sh -euc "
     export DEBIAN_FRONTEND=noninteractive
-    apt-get update -qq >/dev/null && apt-get install -y -qq curl ca-certificates xz-utils build-essential cmake clang libclang-dev libvulkan-dev >/dev/null
+    apt-get update -qq >/dev/null && apt-get install -y -qq curl ca-certificates xz-utils build-essential cmake clang libclang-dev libvulkan-dev libasound2-dev pkg-config >/dev/null
     cd /tmp
     curl -fsSL -o rustup-init https://static.rust-lang.org/rustup/archive/1.29.3/x86_64-unknown-linux-gnu/rustup-init
     echo 'b1c8cb14e30889e7e2999e6b69e62d9e9b9ffc0f4df8180564d306d9680e6c55  rustup-init' | sha256sum -c - >/dev/null
@@ -115,14 +120,23 @@ docker run --rm --platform linux/amd64 \
     # (it runs here with only the Vulkan loader: usage, and exit 2)
     /out3/ls-intent-vk.new >/dev/null 2>&1 || [ \$? -eq 2 ]
     mv -f /out3/ls-intent-vk.new /out3/ls-intent-vk
-    # (speech to text on the graphics card: ls-voice with Vulkan, the same way)
+    # (speech to text on the graphics card: ls-voice with Vulkan, the same way, with the microphone)
     cd /src/app/voice-agent
-    CARGO_TARGET_DIR=/target/voice-vk cargo build --release --locked --features vulkan
+    CARGO_TARGET_DIR=/target/voice-vk cargo build --release --locked --features vulkan,mic
     cp /target/voice-vk/release/ls-voice /out3/ls-voice-vk.new
     chmod 755 /out3/ls-voice-vk.new
     $NO_SHARED_CXX /out3/ls-voice-vk.new
     /out3/ls-voice-vk.new >/dev/null 2>&1 || [ \$? -eq 2 ]
     mv -f /out3/ls-voice-vk.new /out3/ls-voice-vk
+    # (and the Linux app's ls-voice on the processor: the servers' program with the microphone added)
+    CARGO_TARGET_DIR=/target/voice-app cargo build --release --locked --features mic
+    cp /target/voice-app/release/ls-voice /out3/ls-voice-app.new
+    chmod 755 /out3/ls-voice-app.new
+    $NO_SHARED_CXX /out3/ls-voice-app.new
+    /out3/ls-voice-app.new >/dev/null 2>&1 || [ \$? -eq 2 ]
+    mv -f /out3/ls-voice-app.new /out3/ls-voice-app
+    # (both have the microphone: they need ALSA's library)
+    for f in /out3/ls-voice-vk /out3/ls-voice-app; do readelf -d \$f | grep -q 'NEEDED.*libasound.so.2' || { echo \"\$f has no microphone\" >&2; exit 1; }; done
   "
 
 head -c 20 "$OUT/ls-voice" | od -An -tx1 | tr -d ' \n' | grep -q '^7f454c46020101' || { echo "ls-voice isn't a 64-bit Linux program." >&2; exit 1; }
@@ -141,3 +155,7 @@ head -c 20 "$OUT3/ls-voice-vk" | od -An -tx1 | tr -d ' \n' | grep -q '^7f454c460
 if command -v sha256sum >/dev/null; then sum=$(sha256sum "$OUT3/ls-voice-vk" | cut -c1-64); else sum=$(shasum -a 256 "$OUT3/ls-voice-vk" | cut -c1-64); fi
 printf '%s  ls-voice-vk\n' "$sum" > "$OUT3/ls-voice-vk.sha256"
 echo "Built $OUT3/ls-voice-vk ($(wc -c < "$OUT3/ls-voice-vk" | tr -d ' ') bytes, sha256 $sum)"
+head -c 20 "$OUT3/ls-voice-app" | od -An -tx1 | tr -d ' \n' | grep -q '^7f454c46020101' || { echo "ls-voice-app isn't a 64-bit Linux program." >&2; exit 1; }
+if command -v sha256sum >/dev/null; then sum=$(sha256sum "$OUT3/ls-voice-app" | cut -c1-64); else sum=$(shasum -a 256 "$OUT3/ls-voice-app" | cut -c1-64); fi
+printf '%s  ls-voice-app\n' "$sum" > "$OUT3/ls-voice-app.sha256"
+echo "Built $OUT3/ls-voice-app ($(wc -c < "$OUT3/ls-voice-app" | tr -d ' ') bytes, sha256 $sum)"

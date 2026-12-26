@@ -119,6 +119,8 @@ jobs:
             build/linux-vk/ls-intent-vk.sha256
             build/linux-vk/ls-voice-vk
             build/linux-vk/ls-voice-vk.sha256
+            build/linux-vk/ls-voice-app
+            build/linux-vk/ls-voice-app.sha256
           if-no-files-found: error
           retention-days: 7
 
@@ -304,12 +306,13 @@ jobs:
       # packager (linuxdeploy) resolves every bundled program's libraries, and the graphics card builds
       # (ls-intent-vk, ls-tts-vk, ls-voice-vk) need libvulkan.so.1, or it stops with "Could not find
       # dependency: libvulkan.so.1" (the .deb and .rpm don't need it; the AppImage carries this loader, which
-      # finds the desktop's own graphics drivers)
+      # finds the desktop's own graphics drivers). libasound2 the same way for the app's ls-voice builds
+      # (the microphone, Play voice): linuxdeploy leaves ALSA's library out of the AppImage, the desktop's own is used
       - name: Install build tools (Linux)
         if: matrix.platform == 'ubuntu-22.04'
         run: |
           sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev libssl-dev patchelf file libvulkan1
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev libssl-dev patchelf file libvulkan1 libasound2
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -352,16 +355,17 @@ jobs:
           mkdir -p "$GITHUB_WORKSPACE/app/src-tauri/binaries"
           cp target/release/playitd "$GITHUB_WORKSPACE/app/src-tauri/binaries/playitd-x86_64-unknown-linux-gnu"
 
-      # the app's own ls-voice and ls-intent on Linux are the servers' builds from above
-      # (Debian 11's glibc, so they run wherever the AppImage does), checked already
+      # the app's own ls-intent on Linux is the servers' build from above (Debian 11's glibc, so it runs
+      # wherever the AppImage does), checked already; its ls-voice is its own (ls-voice-app: the
+      # microphone for Play voice, which a server's build never has), built on Ubuntu 22.04 like the AppImage
       - name: ls-voice and ls-intent (Linux)
         if: matrix.platform == 'ubuntu-22.04'
         run: |
           B=app/src-tauri/binaries; mkdir -p "$B"
-          for p in voice intent; do
-            cp app/src-tauri/resources/linux/ls-$p/ls-$p "$B/ls-$p-x86_64-unknown-linux-gnu"
-            chmod +x "$B/ls-$p-x86_64-unknown-linux-gnu"
-          done
+          cp app/src-tauri/resources/linux/ls-intent/ls-intent "$B/ls-intent-x86_64-unknown-linux-gnu"
+          ( cd build/linux-vk && sha256sum -c ls-voice-app.sha256 )
+          cp build/linux-vk/ls-voice-app "$B/ls-voice-x86_64-unknown-linux-gnu"
+          chmod +x "$B/ls-intent-x86_64-unknown-linux-gnu" "$B/ls-voice-x86_64-unknown-linux-gnu"
           # (the order model's graphics card build, checked against its sha256)
           ( cd build/linux-vk && sha256sum -c ls-intent-vk.sha256 && sha256sum -c ls-voice-vk.sha256 )
           for p in intent voice; do
