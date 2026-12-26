@@ -1308,7 +1308,13 @@ pub(crate) async fn launch(st: &Shared, on_computer: bool, req: LaunchReq, extra
         crate::hostwatch::starting("local");
     }
     match crate::steam::launch(&g.hl, appid, &game_args) {
-        Ok(()) => json!({"ok": true, "note": restored}),
+        Ok(()) => {
+            // (a crash or freeze kept for Copy diagnostics; a Career night judges its own)
+            if !career_night {
+                crate::gamecrash::watch(&g.hl, &g.dir, "play");
+            }
+            json!({"ok": true, "note": restored})
+        }
         Err(e) => json!({"error": e}),
     }
 }

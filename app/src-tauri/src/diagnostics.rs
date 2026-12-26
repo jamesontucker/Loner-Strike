@@ -246,6 +246,8 @@ pub struct Facts {
     pub map_copy: Option<String>,
     /// (which file, its last lines)
     pub console: Option<(String, Vec<String>)>,
+    /// your game's last crashes and freezes in Play and Join (gamecrash.rs), a line or more each
+    pub game_crashes: Vec<String>,
     /// AMX Mod X's newest error log: (which file, its last lines)
     pub amxx_errors: Option<(String, Vec<String>)>,
     /// the last setup job: (kind, state, error, notes, didn't compile)
@@ -342,6 +344,10 @@ pub fn build(f: &Facts) -> String {
         if !failed.is_empty() {
             out.push(format!("  didn't compile: {}", failed.join(", ")));
         }
+    }
+    if !f.game_crashes.is_empty() {
+        out.push("Your game's last crashes and freezes:".into());
+        out.extend(f.game_crashes.iter().cloned());
     }
     if let Some((file, lines)) = &f.console {
         out.push(format!("Last game console lines ({file}):"));
@@ -473,6 +479,7 @@ pub fn gather(st: &crate::server::Shared, version: String) -> Facts {
         game_running: crate::sys::game_running(),
         map_copy: crate::mapcopy::last_summary(),
         console,
+        game_crashes: crate::gamecrash::report_lines(5),
         amxx_errors,
         job,
         errors: recent_errors(&log_path(), 30),
@@ -601,6 +608,7 @@ mod tests {
             game_running: false,
             map_copy: Some("copied 2, already there 1, skipped 0, failed 0".into()),
             console: Some(("qconsole.log".into(), vec![format!("sv_password \"{JOIN}\""), format!("Connection from {HOME_IP}:27005")])),
+            game_crashes: vec!["  5 min ago: your game crashed (play), exit code 0xC0000005, in atioglxx.dll 0xc0000005, 1 crash file(s)".into()],
             amxx_errors: Some(("error_20261106.log".into(), vec![format!("L 11/06/2026 - 22:10:01: [AMXX] rcon {RCON} failed")])),
             job: Some(("server".into(), "failed".into(), Some(format!("Couldn't log in with {KEY}")), vec![], vec![])),
             errors: vec![format!("20261106-101010 POST /api/share: token={PHONE} expired"), format!("20261106-101011 sync: {JOIN} rejected")],
@@ -615,6 +623,7 @@ mod tests {
         let text = build(&fixture());
         assert!(text.contains("Computer: 16 GB memory, 16 threads, AMD Radeon RX 9070 XT with 16 GB"), "{text}");
         assert!(text.contains("Features: bot voices with live lines"), "{text}");
+        assert!(text.contains("Your game's last crashes and freezes:\n  5 min ago: your game crashed (play)"), "{text}");
         let mut s = crate::app_api::Settings::default();
         assert_eq!(feature_line(&s), "Features: overlay (window)");
         s.smart_chat = true;

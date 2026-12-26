@@ -348,7 +348,7 @@ pub fn watch(folder: &Path, hl: &Path, match_id: &str) {
 }
 
 /// The game's process for this Half-Life folder, if it runs
-fn find_game(hl: &Path) -> Option<u32> {
+pub(crate) fn find_game(hl: &Path) -> Option<u32> {
     #[cfg(windows)]
     {
         let mut c = crate::sys::command("tasklist");
@@ -381,7 +381,7 @@ fn find_game(hl: &Path) -> Option<u32> {
 }
 
 /// Follows the game process until it's gone, noting how it went
-fn follow(pid: u32, w: &mut Watch) {
+pub(crate) fn follow(pid: u32, w: &mut Watch) {
     #[cfg(windows)]
     {
         let Some(h) = win::Process::open(pid) else {
@@ -697,7 +697,7 @@ pub fn live_end(live: &str) -> (String, Option<String>, u64) {
 
 /// qconsole.log from `from` on (the whole file when it's shorter now: it was emptied), at most its
 /// last MAX_LOG bytes
-fn log_since(path: &Path, from: u64) -> String {
+pub(crate) fn log_since(path: &Path, from: u64) -> String {
     use std::io::{Read, Seek, SeekFrom};
     let Ok(mut f) = std::fs::File::open(path) else { return String::new() };
     let len = f.metadata().map(|m| m.len()).unwrap_or(0);

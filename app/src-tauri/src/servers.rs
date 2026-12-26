@@ -5301,6 +5301,7 @@ pub(crate) fn launch_join(st: &Shared, game: &str, address: &str, password: Opti
     args.extend(["+connect".to_string(), address.to_string()]);
     let appid = if game == "cstrike" { "10" } else { "80" };
     crate::steam::launch(&client.hl, appid, &args)?;
+    crate::gamecrash::watch(&client.hl, &dir, "join");
     if with_code {
         clear_after_game(client.hl.clone());
     }
