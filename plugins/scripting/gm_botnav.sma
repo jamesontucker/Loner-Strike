@@ -253,7 +253,7 @@ new bool:g_LadVerbose                             // (botnav_ladders: say what e
 new Float:g_WpAt[33]                                         // when the bot set off for its waypoint
 new g_pDebug
 #define TRAP_COST 4000.0
-new bool:g_Trap[MAX_AREAS], g_RouteGoal = -1, bool:g_TrapOn
+new bool:g_Trap[MAX_AREAS], g_RouteGoal = -1, bool:g_TrapOn, g_pNoWay
 #define MAX_RIDGES 4096
 new g_RidgeA[MAX_RIDGES], g_RidgeB[MAX_RIDGES], g_Ridges, bool:g_RidgeArea[MAX_AREAS]
 new g_RFirst[MAX_AREAS + 1], g_RList[MAX_RIDGES * 2]    // (each area's partners over a low wall)
@@ -308,6 +308,9 @@ public plugin_init()
 	// (1: links over low walls and off ledges the learned mesh lacks, link_ridges - for modes that ask, Hide and Seek)
 	g_pJumpLinks = register_cvar("botnav_jump_links", "0")
 	g_pJumpFind = register_cvar("botnav_jump_find", "0")
+	// (1: routes keep out of pockets with no way back to the spawns - mark_traps. For modes where every place should
+	// lead back, Hide and Seek; ZE, ZP and Deathrun maps are one-way by design, 223 of dustwood's 287 areas are "pockets")
+	g_pNoWay = register_cvar("botnav_noway", "0")
 	register_srvcmd("botnav_gridtest", "cmd_gridtest")
 	register_srvcmd("botnav_send", "cmd_send")
 	register_srvcmd("botnav_islands", "cmd_islands")
@@ -2310,7 +2313,7 @@ compute_path(id)
 	g_JmpSeenBit = (g_JumpMode[id] == 2) ? (1 << clamp(get_user_team(id) - 1, 0, 3)) : 0
 	g_RouteId = id
 	g_RouteGoal = g
-	g_TrapOn = !g_Hurry
+	g_TrapOn = !g_Hurry && get_pcvar_num(g_pNoWay) != 0
 	new last = astar(s, g, reached)
 	// (no way from here on its own level - up on a ledge or roof it got to some other way, a ladder its brain took after
 	// someone: down the ladders, then. Seekers left up on hns_nova's ledges with routes that took no ladders failed every
