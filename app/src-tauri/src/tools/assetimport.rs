@@ -99,6 +99,35 @@ fn renamed(name: &str, main_stem: &str, new_stem: &str) -> String {
     name.to_string()
 }
 
+/// The names a set of files gets in the game and where each goes: the first is the one picked, the
+/// rest kept only when they're its companions by name (xT.mdl, x01.mdl); `rename` gives the set a
+/// new stem (its last path part, a matching extension dropped; empty: the file's own name). What
+/// an import writes and what a question about it names come from here alike.
+/// (indices of the files kept, their names, their game paths)
+pub fn place_set(kind: &str, given: &[String], rename: Option<&str>) -> Result<(Vec<usize>, Vec<String>, Vec<String>), String> {
+    let base = |n: &str| n.rsplit(['/', '\\']).next().unwrap_or("").to_string();
+    let main_name = base(given.first().map(String::as_str).unwrap_or(""));
+    let (_, ext) = game_place(kind, &main_name)?;
+    let main_stem = main_name[..main_name.len() - ext.len() - 1].to_string();
+    // companions: only a model's own (xT.mdl, x01.mdl)
+    let base_low = main_stem.to_ascii_lowercase();
+    let kept: Vec<usize> = (0..given.len()).filter(|&i| i == 0 || (ext == "mdl" && base(&given[i]).to_ascii_lowercase().strip_suffix(".mdl").is_some_and(|s| companion_of(s, &base_low)))).collect();
+    let mut stem = main_stem.clone();
+    if let Some(r) = rename.map(str::trim).filter(|r| !r.is_empty()) {
+        let r = r.rsplit(['/', '\\']).next().unwrap_or("");
+        let r = r.strip_suffix(&format!(".{ext}")).or_else(|| r.strip_suffix(&format!(".{}", ext.to_ascii_uppercase()))).unwrap_or(r);
+        if !r.is_empty() {
+            stem = r.to_string();
+        }
+    }
+    let names: Vec<String> = kept.iter().map(|&i| renamed(&base(&given[i]), &main_stem, &stem)).collect();
+    let mut targets = Vec::new();
+    for n in &names {
+        targets.push(game_place(kind, n)?.0);
+    }
+    Ok((kept, names, targets))
+}
+
 /// The pickers' Import into the game: the first file is the one picked, the rest a model's T
 /// and sequence files (kept only when they really are its companions). Nothing is written when
 /// any of them is taken: the answer offers a free name for the whole set instead.
@@ -114,31 +143,14 @@ pub fn import_to_game_as(hl: &Path, game: &str, kind: &str, mut files: Vec<(Stri
     if files.is_empty() {
         return Err(crate::i18n::Msg::new("tools.assetimport.nothingToImport", "Nothing to import.").en().into());
     }
-    let main_name = files[0].0.rsplit(['/', '\\']).next().unwrap_or("").to_string();
-    let (_, ext) = game_place(kind, &main_name)?;
-    let main_stem = main_name[..main_name.len() - ext.len() - 1].to_string();
-    // companions: only a model's own (xT.mdl, x01.mdl)
-    let base_low = main_stem.to_ascii_lowercase();
-    files = files
-        .into_iter()
-        .enumerate()
-        .filter(|(i, (n, _))| {
-            let n = n.rsplit(['/', '\\']).next().unwrap_or("").to_ascii_lowercase();
-            *i == 0 || (ext == "mdl" && n.strip_suffix(".mdl").is_some_and(|s| companion_of(s, &base_low)))
-        })
-        .map(|(_, f)| f)
-        .collect();
-    let mut stem = main_stem.clone();
-    if let Some(r) = rename.map(str::trim).filter(|r| !r.is_empty()) {
-        let r = r.rsplit(['/', '\\']).next().unwrap_or("");
-        let r = r.strip_suffix(&format!(".{ext}")).or_else(|| r.strip_suffix(&format!(".{}", ext.to_ascii_uppercase()))).unwrap_or(r);
-        stem = r.to_string();
-    }
-    let names: Vec<String> = files.iter().map(|(n, _)| renamed(n.rsplit(['/', '\\']).next().unwrap_or(""), &main_stem, &stem)).collect();
+    let given: Vec<String> = files.iter().map(|(n, _)| n.clone()).collect();
+    let (kept, names, targets) = place_set(kind, &given, rename)?;
+    files = files.into_iter().enumerate().filter(|(i, _)| kept.contains(i)).map(|(_, f)| f).collect();
+    let stem = names[0].rsplit_once('.').map(|x| x.0).unwrap_or(&names[0]).to_string();
+    let ext = names[0].rsplit_once('.').map(|x| x.1).unwrap_or("").to_string();
     // every file checked before anything is written
-    let mut targets = Vec::new();
-    for (n, (_, bytes)) in names.iter().zip(&files) {
-        let (rel, e) = game_place(kind, n)?;
+    for ((n, (_, bytes)), rel) in names.iter().zip(&files).zip(&targets) {
+        let (_, e) = game_place(kind, n)?;
         if bytes.is_empty() || bytes.len() > cap(e) {
             return Err(format!("{n} is empty or bigger than {} MB.", cap(e) >> 20));
         }
@@ -148,7 +160,6 @@ pub fn import_to_game_as(hl: &Path, game: &str, kind: &str, mut files: Vec<(Stri
         if stock(&rel, e, game) || stock(&format!("{}/{n}", rel.split('/').next().unwrap_or("")), e, game) {
             return Err(crate::i18n::Msg::new("tools.assetimport.theGameHasItsOwn", "The game has its own file called {{file}}. Pick another name.").arg("file", &n).en());
         }
-        targets.push(rel);
     }
     let exists = |r: &str| taken_in_game(hl, game, r);
     let replaceable = || targets.iter().filter(|t| exists(t)).all(|t| yours_in_game(hl, game, t).is_some());
@@ -418,6 +429,20 @@ pub fn adopt(hl: &Path, game: &str, projects: &[PathBuf], kind: &str, project: &
 /// `adopt`, writing over a file you added before when `replace` (import_to_game_as).
 #[allow(clippy::too_many_arguments)]
 pub fn adopt_as(hl: &Path, game: &str, projects: &[PathBuf], kind: &str, project: &str, rel: &str, rename: Option<&str>, replace: bool) -> Result<Value, String> {
+    let mut files = Vec::new();
+    for f in project_set(projects, project, rel)? {
+        let n = f.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
+        let len = std::fs::metadata(&f).map(|m| m.len() as usize).unwrap_or(usize::MAX);
+        if len > MAX_TOTAL {
+            return Err(format!("{n} is too big to copy."));
+        }
+        files.push((n, std::fs::read(&f).map_err(|e| crate::i18n::Msg::new("tools.assetimport.couldntReadTheFile", "Couldn't read the file ({{reason}}).").arg("reason", &e).en())?));
+    }
+    import_to_game_as(hl, game, kind, files, rename, replace)
+}
+
+/// A project file and its companions (checked: a recent project, a file inside its folder).
+fn project_set(projects: &[PathBuf], project: &str, rel: &str) -> Result<Vec<PathBuf>, String> {
     let proj = projects.iter().find(|p| p.to_string_lossy() == project).ok_or_else(|| crate::i18n::Msg::new("tools.assetimport.projectIsntYourRecent", "That project isn't in your recent map projects any more.").en())?;
     let folder = proj.parent().ok_or_else(|| crate::i18n::Msg::new("tools.assetimport.projectsFolderCantRead", "That project's folder can't be read.").en())?;
     let rel = rel.replace('\\', "/");
@@ -429,16 +454,7 @@ pub fn adopt_as(hl: &Path, game: &str, projects: &[PathBuf], kind: &str, project
     if !real.starts_with(&real_folder) || !std::fs::symlink_metadata(&file).is_ok_and(|m| m.is_file()) {
         return Err(crate::i18n::Msg::new("tools.assetimport.fileIsntProjectsFolder", "That file isn't in the project's folder.").en().into());
     }
-    let mut files = Vec::new();
-    for f in with_companions(&file) {
-        let n = f.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
-        let len = std::fs::metadata(&f).map(|m| m.len() as usize).unwrap_or(usize::MAX);
-        if len > MAX_TOTAL {
-            return Err(format!("{n} is too big to copy."));
-        }
-        files.push((n, std::fs::read(&f).map_err(|e| crate::i18n::Msg::new("tools.assetimport.couldntReadTheFile", "Couldn't read the file ({{reason}}).").arg("reason", &e).en())?));
-    }
-    import_to_game_as(hl, game, kind, files, rename, replace)
+    Ok(with_companions(&file))
 }
 
 // ---- routes ----------------------------------------------------------------------------------
@@ -526,18 +542,100 @@ fn held(token: &str, kind: &str) -> Option<(Vec<(String, Vec<u8>)>, Option<Strin
     h.iter().find(|x| x.0 == token && x.2 == kind && x.1.elapsed() < HELD_FOR).map(|x| (x.3.clone(), x.4.clone()))
 }
 
+/// The game the pickers put files in (Shared::set_game notes it): what an agent's question about
+/// an import works out its changes against (mcp/routes.rs).
+static GAME: std::sync::RwLock<Option<(PathBuf, String)>> = std::sync::RwLock::new(None);
+
+pub fn note_game(hl: &Path, game: &str) {
+    *GAME.write().unwrap_or_else(|e| e.into_inner()) = Some((hl.to_path_buf(), game.to_string()));
+}
+
+fn noted_game() -> Result<(PathBuf, String), String> {
+    GAME.read().unwrap_or_else(|e| e.into_inner()).clone().ok_or_else(|| "There's no game set up on this computer to import into.".to_string())
+}
+
+/// The file names an import request names (its token's held files, or name + files), or why not.
+fn request_names(body: &Value) -> Result<Vec<String>, String> {
+    let kind = body["kind"].as_str().unwrap_or("");
+    if let Some(t) = body["token"].as_str() {
+        return held(t, kind).map(|(f, _)| f.into_iter().map(|(n, _)| n).collect()).ok_or_else(|| "That import token isn't one the app is holding for that kind of file (it's kept 15 minutes after the file is picked).".to_string());
+    }
+    let mut names: Vec<String> = body["name"].as_str().into_iter().map(String::from).collect();
+    names.extend(body["files"].as_array().into_iter().flatten().filter_map(|f| f["name"].as_str().map(String::from)));
+    if names.is_empty() {
+        return Err("An import names its file (name and data, or a token).".into());
+    }
+    Ok(names)
+}
+
 /// What an agent's question names for an import sent again by its token (mcp/routes.rs): the
-/// files the app holds under it and where the picked one goes (`rename`: the new name, or true for
-/// a free one). None: no such token for that kind.
-pub fn held_question(token: &str, kind: &str, rename: Option<&Value>) -> Option<String> {
-    let (files, _) = held(token, kind)?;
-    let names: Vec<&str> = files.iter().map(|(n, _)| n.rsplit(['/', '\\']).next().unwrap_or("")).collect();
-    let to = match rename {
-        Some(Value::String(r)) => game_place(kind, r.trim().rsplit(['/', '\\']).next().unwrap_or("")).map(|(p, _)| p).unwrap_or_else(|_| r.clone()),
-        Some(Value::Bool(true)) => "a free name beside it".to_string(),
-        _ => game_place(kind, names.first().copied().unwrap_or("")).map(|(p, _)| p).unwrap_or_default(),
+/// files the app holds under it and where they go, worked out as the import does (place_set). Err:
+/// no such token for that kind, or a name the import would refuse.
+pub fn held_question(token: &str, kind: &str, rename: Option<&Value>) -> Result<String, String> {
+    let (files, _) = held(token, kind).ok_or_else(|| "That import token isn't one the app is holding for that kind of file (it's kept 15 minutes after the file is picked).".to_string())?;
+    let given: Vec<String> = files.into_iter().map(|(n, _)| n).collect();
+    let base: Vec<String> = given.iter().map(|n| n.rsplit(['/', '\\']).next().unwrap_or("").to_string()).collect();
+    let picked = crate::mcp::prompt::listed(base.iter().map(String::as_str));
+    if matches!(rename, Some(Value::Bool(true))) {
+        let (_, _, targets) = place_set(kind, &given, None)?;
+        return Ok(format!("the file(s) {picked} picked a moment ago, under a free name beside {}", crate::mcp::prompt::quoted(&targets[0])));
+    }
+    let r = match rename {
+        Some(Value::String(r)) => Some(r.as_str()),
+        None | Some(Value::Null) => None,
+        Some(_) => return Err("rename is a file name, or true for a free one.".into()),
     };
-    Some(format!("the file(s) {} picked a moment ago, as {to}", names.join(", ")))
+    let (_, _, targets) = place_set(kind, &given, r)?;
+    Ok(format!("the file(s) {picked} picked a moment ago, as {}", crate::mcp::prompt::listed(targets.iter().map(String::as_str))))
+}
+
+/// An agent's replace (import or adopt with replace: true), in words: every file of the game's it
+/// writes over or takes away (replace_plan, as replace_in_game does it) and the weapons naming
+/// them. Err: the plan can't be worked out (no game, an unknown token, a name the import refuses,
+/// or a file in the way that isn't one the person added): then it isn't asked, it's refused.
+pub fn replace_question(route: &str, body: &Value) -> Result<String, String> {
+    let (hl, game) = noted_game()?;
+    let kind = body["kind"].as_str().unwrap_or("");
+    let given: Vec<String> = if route.ends_with("/adopt") {
+        project_set(&super::editor::recent_projects(), body["project"].as_str().unwrap_or(""), body["path"].as_str().unwrap_or(""))?.iter().map(|f| f.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default()).collect()
+    } else {
+        request_names(body)?
+    };
+    let rename = match &body["rename"] {
+        Value::String(r) => Some(r.as_str()),
+        Value::Null => None,
+        _ => return Err("A replace keeps the file's own name or a name given (rename: a file name).".into()),
+    };
+    let (_, names, targets) = place_set(kind, &given, rename)?;
+    let there: Vec<&String> = targets.iter().filter(|t| taken_in_game(&hl, &game, t)).collect();
+    if there.iter().any(|t| yours_in_game(&hl, &game, t).is_none()) {
+        return Err("A file in the way isn't one the person added, so it can't be replaced.".into());
+    }
+    let (_, stale) = replace_plan(&hl, &game, &names, &targets);
+    let q = |l: &[&str]| crate::mcp::prompt::listed(l.iter().copied());
+    let over: Vec<&str> = there.iter().map(|t| t.as_str()).collect();
+    let gone: Vec<&str> = stale.iter().map(|(r, _)| r.as_str()).collect();
+    let new_ones: Vec<&str> = targets.iter().filter(|t| !there.contains(t)).map(String::as_str).collect();
+    let mut users: Vec<String> = Vec::new();
+    for f in over.iter().chain(&gone) {
+        for w in super::weaponassets::weapons_using(&hl.join(&game), f) {
+            if let Some(n) = w["name"].as_str().filter(|n| !users.iter().any(|u| u == n)) {
+                users.push(n.to_string());
+            }
+        }
+    }
+    let mut parts = vec![if over.is_empty() { "add new files (nothing there to replace)".to_string() } else { format!("write over {} (files you added before)", q(&over)) }];
+    if !new_ones.is_empty() {
+        parts.push(format!("add {}", q(&new_ones)));
+    }
+    if !gone.is_empty() {
+        parts.push(format!("remove {} (the old model's own files the new one doesn't have)", q(&gone)));
+    }
+    let mut out = format!("replace in your game: {}; each old file is backed up", parts.join(", "));
+    if !users.is_empty() {
+        out.push_str(&format!(". The custom weapons {} name them and get the new files", q(&users.iter().map(String::as_str).collect::<Vec<_>>())));
+    }
+    Ok(out)
 }
 
 fn let_go(token: &str) {

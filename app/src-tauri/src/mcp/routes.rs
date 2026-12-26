@@ -1798,17 +1798,22 @@ fn decide(method: &str, path: &str, body: &Value) -> Policy {
             return Policy::UserOnly("An import by its token takes no file of its own (name, files, data or pick).".into());
         }
         let kind = b("kind").and_then(Value::as_str).unwrap_or("");
-        let Some(what) = b("token").and_then(Value::as_str).and_then(|t| crate::tools::assetimport::held_question(t, kind, b("rename"))) else {
-            return Policy::UserOnly("That import token isn't one the app is holding for that kind of file (it's kept 15 minutes after the file is picked).".into());
+        let what = match b("token").and_then(Value::as_str).map(|t| crate::tools::assetimport::held_question(t, kind, b("rename"))) {
+            Some(Ok(w)) => w,
+            Some(Err(why)) => return Policy::UserOnly(why),
+            None => return Policy::UserOnly("An import token is text.".into()),
         };
-        return Policy::Ask(if on("replace") {
-            format!("replace a file you added to your game before with {what}, under the same name (whatever names it, like custom weapons, gets the new one; the old one is backed up)")
-        } else {
-            format!("add {what} to your game's custom folders")
-        });
+        if !(on("replace") && b("rename") != Some(&Value::Bool(true))) {
+            return Policy::Ask(format!("add {what} to your game's custom folders"));
+        }
     }
-    if (route == "/api/tools/assets/import" || route == "/api/tools/assets/adopt") && on("replace") {
-        return Policy::Ask("replace a model, sprite or sound you added to your game before with this one, under the same name (whatever names it, like custom weapons, gets the new one; the old one is backed up)".into());
+    // (a replace names every file it writes over or takes away, worked out as the import does it,
+    // and the weapons naming them; one that can't be worked out isn't asked about)
+    if (route == "/api/tools/assets/import" || route == "/api/tools/assets/adopt") && on("replace") && b("rename") != Some(&Value::Bool(true)) {
+        return match crate::tools::assetimport::replace_question(route, body) {
+            Ok(q) => Policy::Ask(q),
+            Err(why) => Policy::UserOnly(why),
+        };
     }
     if route == "/api/tools/assets/remove" {
         return Policy::Ask("remove a model, sprite or sound you added from your game, a model with its textures file (custom weapons naming it go back to their base's own model; it's backed up)".into());
@@ -2749,25 +2754,61 @@ mod roles_policy_tests {
     use serde_json::json;
 
     /// (2.0.1 security review) An import sent again by its token: the question names the files the
-    /// app holds under it, never what the body says; an unknown token, or one beside a file of the
-    /// body's own, is refused. Replacing and removing a file you added ask.
+    /// app holds under it and where they go (worked out as the import does), never what the body
+    /// says; an unknown token, a refused name, or a token beside a file of the body's own is
+    /// refused. A replace names every file it writes over or takes away and the weapons naming
+    /// them, and one that can't be worked out is refused. Removing a file asks.
     #[test]
-    fn asset_import_tokens_name_the_held_files_and_replace_and_remove_ask() {
-        let t = crate::tools::assetimport::hold("model", vec![("v_real.mdl".into(), b"IDST".to_vec()), ("v_realT.mdl".into(), b"IDST".to_vec())], None);
-        let Policy::Ask(q) = policy("POST", "/api/tools/assets/import", &json!({"kind": "model", "token": t})) else { panic!("asks") };
-        assert!(q.contains("v_real.mdl, v_realT.mdl") && q.contains("models/custom/v_real.mdl"), "{q}");
-        let Policy::Ask(q) = policy("POST", "/api/tools/assets/import", &json!({"kind": "model", "token": t, "rename": "v_other.mdl"})) else { panic!("asks") };
-        assert!(q.contains("v_real.mdl") && q.contains("models/custom/v_other.mdl"), "{q}");
-        let Policy::Ask(q) = policy("POST", "/api/tools/assets/import", &json!({"kind": "model", "token": t, "replace": true})) else { panic!("asks") };
-        assert!(q.starts_with("replace a file you added") && q.contains("v_real.mdl"), "{q}");
-        for body in [json!({"kind": "model", "token": "nope"}), json!({"kind": "sound", "token": t}), json!({"kind": "model", "token": t, "name": "harmless.mdl"}), json!({"kind": "model", "token": t, "pick": true}), json!({"kind": "model", "token": t, "data": "AA=="}), json!({"kind": "model", "token": t, "files": []})] {
-            assert!(matches!(policy("POST", "/api/tools/assets/import", &body), Policy::UserOnly(_)), "{body}");
+    fn asset_import_questions_name_what_really_changes() {
+        use crate::tools::assetimport as ai;
+        let hl = std::env::temp_dir().join(format!("ls-routes-assets-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&hl);
+        for d in ["cstrike/models", "valve/models/custom"] {
+            std::fs::create_dir_all(hl.join(d)).unwrap();
         }
-        let Policy::Ask(q) = policy("POST", "/api/tools/assets/import", &json!({"kind": "model", "name": "x.mdl", "data": "AA==", "replace": true})) else { panic!("asks") };
-        assert!(q.starts_with("replace a model, sprite or sound you added"), "{q}");
+        crate::safety::store().allow_root(&hl);
+        ai::note_game(&hl, "cstrike");
+        let mdl = |textures: i32| {
+            let mut b = vec![0u8; 244];
+            b[0..4].copy_from_slice(b"IDST");
+            b[4..8].copy_from_slice(&10i32.to_le_bytes());
+            b[172..176].copy_from_slice(&1i32.to_le_bytes());
+            b[180..184].copy_from_slice(&textures.to_le_bytes());
+            b
+        };
+        ai::import_to_game(&hl, "cstrike", "model", vec![("v_real.mdl".into(), mdl(0)), ("v_realT.mdl".into(), b"IDST tex".to_vec())], None).unwrap();
+        let ini = hl.join("cstrike").join(crate::tools::weapons::FILE_REL);
+        std::fs::create_dir_all(ini.parent().unwrap()).unwrap();
+        std::fs::write(&ini, "[railgun]\nname = Rail\nbase = ak47\nmodel_v = models/custom/v_real.mdl\n").unwrap();
+        std::fs::write(hl.join("valve/models/custom/p_theirs.mdl"), b"IDST").unwrap();
+        let ask = |body: serde_json::Value| match policy("POST", "/api/tools/assets/import", &body) {
+            Policy::Ask(q) => q,
+            p => panic!("{body}: {p:?}"),
+        };
+        let refused = |body: serde_json::Value| assert!(matches!(policy("POST", "/api/tools/assets/import", &body), Policy::UserOnly(_)), "{body}");
+        let t = ai::hold("model", vec![("v_new.mdl".into(), mdl(1)), ("v_newT.mdl".into(), b"IDST".to_vec())], None);
+        let q = ask(json!({"kind": "model", "token": t}));
+        assert!(q.contains("\"v_new.mdl\"") && q.contains("\"models/custom/v_new.mdl\""), "{q}");
+        // the rename as the import reads it: its last part, the extension added
+        let q = ask(json!({"kind": "model", "token": t, "rename": "../../evil/v_other"}));
+        assert!(q.contains("\"models/custom/v_other.mdl\"") && q.contains("\"models/custom/v_otherT.mdl\"") && !q.contains("evil"), "{q}");
+        refused(json!({"kind": "model", "token": t, "rename": "a b"}));
+        for body in [json!({"kind": "model", "token": "nope"}), json!({"kind": "sound", "token": t}), json!({"kind": "model", "token": t, "name": "harmless.mdl"}), json!({"kind": "model", "token": t, "pick": true}), json!({"kind": "model", "token": t, "data": "AA=="}), json!({"kind": "model", "token": t, "files": []})] {
+            refused(body);
+        }
+        // a replace: what it writes over, what goes (the old textures file) and the weapon using it
+        let t2 = ai::hold("model", vec![("v_real.mdl".into(), mdl(1))], None);
+        let q = ask(json!({"kind": "model", "token": t2, "replace": true}));
+        assert!(q.contains("write over \"models/custom/v_real.mdl\"") && q.contains("remove \"models/custom/v_realT.mdl\"") && q.contains("\"railgun\""), "{q}");
+        let q = ask(json!({"kind": "model", "name": "v_real.mdl", "data": "AA==", "replace": true}));
+        assert!(q.contains("models/custom/v_real.mdl") && q.contains("models/custom/v_realT.mdl"), "{q}");
+        // someone else's file in the way, or a name the import refuses: refused
+        refused(json!({"kind": "model", "name": "p_theirs.mdl", "data": "AA==", "replace": true}));
+        refused(json!({"kind": "model", "name": "con.mdl", "data": "AA==", "replace": true}));
         let Policy::Ask(q) = policy("POST", "/api/tools/assets/remove", &json!({"kind": "model", "path": "models/custom/v_real.mdl"})) else { panic!("asks") };
         assert!(q.contains("models/custom/v_real.mdl"), "{q}");
         assert_eq!(policy("GET", "/api/tools/weapons/models", &json!({})), Policy::Read);
+        let _ = std::fs::remove_dir_all(&hl);
     }
 
     #[test]
