@@ -686,9 +686,9 @@
     "sideShown": "Ia dalam mode zombie: tetapkan sama ada manusia, zombie atau kedua-duanya boleh menggunakannya."
   },
   "takenYours": "Anda pernah menambah {{name}}. Gantikan dengan yang ini (yang lama disandarkan), atau bawa masuk yang ini dengan nama lain.",
-  "takenYoursUsed": "Anda pernah menambah {{name}}, dan {{users}} menggunakannya. Gantikan dengan yang ini (mereka mendapat yang baharu, yang lama disandarkan), atau bawa masuk yang ini dengan nama lain.",
   "replacedFile": "{{file}} diganti: semua yang menggunakannya kini ada yang baharu.",
   "couldntReplaceFile": "Tidak dapat mengganti fail.",
   "replaceIt": "Ganti",
-  "replacing": "Menggantikan…"
+  "replacing": "Menggantikan…",
+  "takenYoursUsed_other": "Anda pernah menambah {{name}}, dan {{users}} menggunakannya. Gantikan dengan yang ini (mereka mendapat yang baharu, yang lama disandarkan), atau bawa masuk yang ini dengan nama lain."
 }

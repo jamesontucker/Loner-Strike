@@ -686,9 +686,9 @@
     "sideShown": "Ini ada di mode zombie: atur apakah manusia, zombie atau keduanya yang bisa memakainya."
   },
   "takenYours": "Kamu sudah pernah menambahkan {{name}}. Ganti dengan yang ini (yang lama dicadangkan), atau bawa yang ini dengan nama lain.",
-  "takenYoursUsed": "Kamu sudah pernah menambahkan {{name}}, dan {{users}} memakainya. Ganti dengan yang ini (mereka mendapat yang baru, yang lama dicadangkan), atau bawa yang ini dengan nama lain.",
   "replacedFile": "{{file}} diganti: semua yang memakainya sekarang punya yang baru.",
   "couldntReplaceFile": "Tidak bisa mengganti file.",
   "replaceIt": "Ganti",
-  "replacing": "Mengganti…"
+  "replacing": "Mengganti…",
+  "takenYoursUsed_other": "Kamu sudah pernah menambahkan {{name}}, dan {{users}} memakainya. Ganti dengan yang ini (mereka mendapat yang baru, yang lama dicadangkan), atau bawa yang ini dengan nama lain."
 }

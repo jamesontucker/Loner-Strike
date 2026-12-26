@@ -722,9 +722,10 @@
     "sideShown": "Det är i ett zombieläge: ställ in om människor, zombier eller båda kan vara det."
   },
   "takenYours": "Du har redan lagt till {{name}}. Ersätt den med den här (den gamla säkerhetskopieras) eller ta in den här under ett annat namn.",
-  "takenYoursUsed": "Du har redan lagt till {{name}}, och {{users}} använder den. Ersätt den med den här (de får den nya, och den gamla säkerhetskopieras) eller ta in den här under ett annat namn.",
   "replacedFile": "Ersatte {{file}}: allt som använder den har den nya.",
   "couldntReplaceFile": "Kunde inte ersätta filen.",
   "replaceIt": "Ersätt den",
-  "replacing": "Ersätter…"
+  "replacing": "Ersätter…",
+  "takenYoursUsed_one": "Du har redan lagt till {{name}}, och {{users}} använder den. Ersätt den med den här (vapnet får den nya, och den gamla säkerhetskopieras) eller ta in den här under ett annat namn.",
+  "takenYoursUsed_other": "Du har redan lagt till {{name}}, och {{users}} använder den. Ersätt den med den här (de får den nya, och den gamla säkerhetskopieras) eller ta in den här under ett annat namn."
 }

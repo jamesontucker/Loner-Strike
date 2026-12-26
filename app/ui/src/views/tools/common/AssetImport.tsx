@@ -89,7 +89,7 @@ export function useAssetImport(kind: ImportKind, onPicked: (path: string, credit
           : undefined;
         // (replacing names every file it writes over or takes away: a model's textures file too)
         const theirs = taken.files?.length ? taken.files.map((f) => f.replace(/^(models|sprites|sound)\//, "")).join(", ") : taken.name;
-        const question = !taken.replaceable ? tx("theresAlreadyGameBring", { name: taken.name }) : users.length ? tx("takenYoursUsed", { name: theirs, users: users.join(", ") }) : tx("takenYours", { name: theirs });
+        const question = !taken.replaceable ? tx("theresAlreadyGameBring", { name: taken.name }) : users.length ? tx("takenYoursUsed", { name: theirs, users: users.join(", "), count: users.length }) : tx("takenYours", { name: theirs });
         const typed = await askText(
           question,
           { label: tx("newName"), value: taken.suggestion, max: 60 },

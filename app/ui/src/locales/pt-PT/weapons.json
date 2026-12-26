@@ -408,7 +408,8 @@
     "noFit": "{{list}} não cabe em {{mode}}: a lista está cheia",
     "unread": "não foi possível ler a lista de {{mode}}, por isso fica como está",
     "failed": "Não resultou. Nada foi alterado.",
-    "stillNamed": "{{list}} ainda a referem lá (não dariam nada)"
+    "stillNamed": "{{list}} ainda a referem lá (não dariam nada)",
+    "resultUpdated": "{{list}} atualizado (substituído aqui desde o último envio)"
   },
   "default": "predefinido",
   "none": "Nenhum",
@@ -843,10 +844,11 @@
     "usedBy": "Usado por {{users}}",
     "removeTitle": "Remover {{file}} do teu jogo",
     "removeAsk": "Remover {{file}} do teu jogo? Fica uma cópia de segurança, e podes importá-lo outra vez quando quiseres.",
-    "removeAskUsed": "Remover {{file}} do teu jogo? {{users}} usam-no e voltam ao modelo da sua base até escolheres outro. Fica uma cópia de segurança.",
     "removeFailed": "Não foi possível remover o modelo.",
     "removed": "{{file}} removido do teu jogo.",
     "more": "A mostrar {{shown}} de {{total}}. Procura para encontrar o resto.",
-    "removing": "A remover…"
+    "removing": "A remover…",
+    "removeAskUsed_one": "Remover {{file}} do teu jogo? {{users}} usa-o e volta ao modelo da sua base até escolheres outro. Fica uma cópia de segurança.",
+    "removeAskUsed_other": "Remover {{file}} do teu jogo? {{users}} usam-no e voltam ao modelo da sua base até escolheres outro. Fica uma cópia de segurança."
   }
 }

@@ -408,7 +408,8 @@
     "noFit": "{{list}} ei mahu režiimi {{mode}}: selle loend on täis",
     "unread": "režiimi {{mode}} loendit ei õnnestunud lugeda, nii et see jääb, nagu on",
     "failed": "See ei õnnestunud. Midagi ei muudetud.",
-    "stillNamed": "seal nimetavad seda endiselt: {{list}} (need ei jagaks midagi välja)"
+    "stillNamed": "seal nimetavad seda endiselt: {{list}} (need ei jagaks midagi välja)",
+    "resultUpdated": "uuendatud {{list}} (siin asendatud pärast viimast saatmist)"
   },
   "default": "vaikimisi",
   "none": "Puudub",
@@ -843,10 +844,11 @@
     "usedBy": "Kasutavad: {{users}}",
     "removeTitle": "Eemalda {{file}} mängust",
     "removeAsk": "Kas eemaldada {{file}} mängust? Sellest jääb varukoopia ja saad selle igal ajal uuesti importida.",
-    "removeAskUsed": "Kas eemaldada {{file}} mängust? Seda kasutavad: {{users}}; nad saavad tagasi oma aluse mudeli, kuni valid teise. Sellest jääb varukoopia.",
     "removeFailed": "Mudelit ei saanud eemaldada.",
     "removed": "{{file}} eemaldati mängust.",
     "more": "Näidatakse {{shown}}/{{total}}. Ülejäänud leiad otsinguga.",
-    "removing": "Eemaldamine…"
+    "removing": "Eemaldamine…",
+    "removeAskUsed_one": "Kas eemaldada {{file}} mängust? Seda kasutab: {{users}}; see saab tagasi oma aluse mudeli, kuni valid teise. Sellest jääb varukoopia.",
+    "removeAskUsed_other": "Kas eemaldada {{file}} mängust? Seda kasutavad: {{users}}; nad saavad tagasi oma aluse mudeli, kuni valid teise. Sellest jääb varukoopia."
   }
 }

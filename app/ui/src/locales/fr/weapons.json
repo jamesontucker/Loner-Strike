@@ -408,7 +408,8 @@
     "noFit": "{{list}} ne rentre pas dans {{mode}} : sa liste est pleine",
     "unread": "impossible de lire la liste de {{mode}}, elle reste donc telle quelle",
     "failed": "Ça n'a pas marché. Rien n'a été modifié.",
-    "stillNamed": "{{list}} la mentionnent encore là-bas (et ne donneraient rien)"
+    "stillNamed": "{{list}} la mentionnent encore là-bas (et ne donneraient rien)",
+    "resultUpdated": "{{list}} mis à jour (remplacé ici depuis le dernier envoi)"
   },
   "default": "par défaut",
   "none": "Aucun",
@@ -843,10 +844,11 @@
     "usedBy": "Utilisé par {{users}}",
     "removeTitle": "Retirer {{file}} de votre jeu",
     "removeAsk": "Retirer {{file}} de votre jeu ? Une sauvegarde est faite, et vous pouvez le réimporter à tout moment.",
-    "removeAskUsed": "Retirer {{file}} de votre jeu ? {{users}} l'utilisent et reprennent le modèle de leur base jusqu'à ce que vous en choisissiez un autre. Une sauvegarde est faite.",
     "removeFailed": "Impossible de retirer le modèle.",
     "removed": "{{file}} retiré de votre jeu.",
     "more": "{{shown}} sur {{total}} affichés. Cherchez pour trouver les autres.",
-    "removing": "Retrait…"
+    "removing": "Retrait…",
+    "removeAskUsed_one": "Retirer {{file}} de votre jeu ? {{users}} l'utilise et reprend le modèle de sa base jusqu'à ce que vous en choisissiez un autre. Une sauvegarde est faite.",
+    "removeAskUsed_other": "Retirer {{file}} de votre jeu ? {{users}} l'utilisent et reprennent le modèle de leur base jusqu'à ce que vous en choisissiez un autre. Une sauvegarde est faite."
   }
 }

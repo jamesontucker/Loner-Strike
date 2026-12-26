@@ -722,9 +722,10 @@
     "sideShown": "Nasa zombie mode ito: i-set kung tao, zombie o pareho ang pwedeng maging ito."
   },
   "takenYours": "Nagdagdag ka na ng {{name}} dati. Palitan ito ng isang ito (may backup ang luma), o ipasok ito sa ibang pangalan.",
-  "takenYoursUsed": "Nagdagdag ka na ng {{name}} dati, at ginagamit ito ng {{users}}. Palitan ito ng isang ito (makukuha nila ang bago, may backup ang luma), o ipasok ito sa ibang pangalan.",
   "replacedFile": "Pinalitan ang {{file}}: nasa lahat ng gumagamit nito na ang bago.",
   "couldntReplaceFile": "Hindi mapalitan ang file.",
   "replaceIt": "Palitan",
-  "replacing": "Pinapalitan…"
+  "replacing": "Pinapalitan…",
+  "takenYoursUsed_one": "Nagdagdag ka na ng {{name}} dati, at ginagamit ito ng {{users}}. Palitan ito ng isang ito (makukuha nila ang bago, may backup ang luma), o ipasok ito sa ibang pangalan.",
+  "takenYoursUsed_other": "Nagdagdag ka na ng {{name}} dati, at ginagamit ito ng {{users}}. Palitan ito ng isang ito (makukuha nila ang bago, may backup ang luma), o ipasok ito sa ibang pangalan."
 }

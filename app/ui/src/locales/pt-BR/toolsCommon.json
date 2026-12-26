@@ -766,9 +766,11 @@
     "sideShown": "Está num modo de zumbi: defina se humanos, zumbis ou os dois podem usá-lo."
   },
   "takenYours": "Você já adicionou {{name}}. Substitua por este (o antigo fica guardado em cópia) ou traga este com outro nome.",
-  "takenYoursUsed": "Você já adicionou {{name}}, e {{users}} o usam. Substitua por este (eles recebem o novo, e o antigo fica guardado em cópia) ou traga este com outro nome.",
   "replacedFile": "{{file}} substituído: tudo que o usa tem o novo.",
   "couldntReplaceFile": "Não foi possível substituir o arquivo.",
   "replaceIt": "Substituir",
-  "replacing": "Substituindo…"
+  "replacing": "Substituindo…",
+  "takenYoursUsed_one": "Você já adicionou {{name}}, e {{users}} o usa. Substitua por este (a arma recebe o novo, e o antigo fica guardado em cópia) ou traga este com outro nome.",
+  "takenYoursUsed_many": "Você já adicionou {{name}}, e {{users}} o usam. Substitua por este (eles recebem o novo, e o antigo fica guardado em cópia) ou traga este com outro nome.",
+  "takenYoursUsed_other": "Você já adicionou {{name}}, e {{users}} o usam. Substitua por este (eles recebem o novo, e o antigo fica guardado em cópia) ou traga este com outro nome."
 }

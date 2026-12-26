@@ -722,9 +722,10 @@
     "sideShown": "Het zit in een zombiemodus: stel in of mensen, zombies of allebei het kunnen zijn."
   },
   "takenYours": "Je hebt {{name}} al eerder toegevoegd. Vervang het door dit bestand (van het oude blijft een back-up) of haal dit binnen onder een andere naam.",
-  "takenYoursUsed": "Je hebt {{name}} al eerder toegevoegd, en {{users}} gebruiken het. Vervang het door dit bestand (zij krijgen het nieuwe, van het oude blijft een back-up) of haal dit binnen onder een andere naam.",
   "replacedFile": "{{file}} vervangen: alles wat het gebruikt heeft het nieuwe.",
   "couldntReplaceFile": "Kon het bestand niet vervangen.",
   "replaceIt": "Vervangen",
-  "replacing": "Bezig met vervangen…"
+  "replacing": "Bezig met vervangen…",
+  "takenYoursUsed_one": "Je hebt {{name}} al eerder toegevoegd, en {{users}} gebruikt het. Vervang het door dit bestand (het wapen krijgt het nieuwe, van het oude blijft een back-up) of haal dit binnen onder een andere naam.",
+  "takenYoursUsed_other": "Je hebt {{name}} al eerder toegevoegd, en {{users}} gebruiken het. Vervang het door dit bestand (zij krijgen het nieuwe, van het oude blijft een back-up) of haal dit binnen onder een andere naam."
 }

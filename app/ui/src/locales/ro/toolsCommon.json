@@ -758,9 +758,11 @@
     "sideShown": "E într-un mod cu zombi: setează pentru cine e: oameni, zombi sau ambele părți."
   },
   "takenYours": "Ai mai adăugat {{name}}. Înlocuiește-l cu acesta (cel vechi rămâne în copie de rezervă) sau adu-l pe acesta sub alt nume.",
-  "takenYoursUsed": "Ai mai adăugat {{name}}, iar {{users}} îl folosesc. Înlocuiește-l cu acesta (primesc noul fișier, cel vechi rămâne în copie de rezervă) sau adu-l pe acesta sub alt nume.",
   "replacedFile": "{{file}} înlocuit: tot ce îl folosește are noul fișier.",
   "couldntReplaceFile": "Nu s-a putut înlocui fișierul.",
   "replaceIt": "Înlocuiește-l",
-  "replacing": "Se înlocuiește…"
+  "replacing": "Se înlocuiește…",
+  "takenYoursUsed_one": "Ai mai adăugat {{name}}, iar {{users}} îl folosește. Înlocuiește-l cu acesta (arma primește noul fișier, cel vechi rămâne în copie de rezervă) sau adu-l pe acesta sub alt nume.",
+  "takenYoursUsed_few": "Ai mai adăugat {{name}}, iar {{users}} îl folosesc. Înlocuiește-l cu acesta (primesc noul fișier, cel vechi rămâne în copie de rezervă) sau adu-l pe acesta sub alt nume.",
+  "takenYoursUsed_other": "Ai mai adăugat {{name}}, iar {{users}} îl folosesc. Înlocuiește-l cu acesta (primesc noul fișier, cel vechi rămâne în copie de rezervă) sau adu-l pe acesta sub alt nume."
 }

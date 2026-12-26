@@ -65,7 +65,7 @@ test("weapon models are listed, yours can be removed, and a name you added can b
   await mine.getByRole("button", { name: "Remove" }).click();
   const ask = page.getByRole("alertdialog");
   await expect(ask).toContainText("custom/v_plasma.mdl, custom/v_plasmaT.mdl");
-  await expect(ask).toContainText("Field rifle use it and go back to their base's own model");
+  await expect(ask).toContainText("Field rifle uses it and goes back to its base's own model");
   await page.screenshot({ path: info.outputPath("2-remove-ask.png") });
   await ask.getByRole("button", { name: "Remove" }).click();
   await expect(page.getByText("Removed v_plasma.mdl from your game.")).toBeVisible();
@@ -80,7 +80,7 @@ test("weapon models are listed, yours can be removed, and a name you added can b
   });
   await page.dispatchEvent(".cs-model >> nth=0", "dragover", { dataTransfer: dt });
   await page.dispatchEvent(".cs-model >> nth=0", "drop", { dataTransfer: dt });
-  await expect(ask).toContainText("You added a custom/v_plasma.mdl, custom/v_plasmaT.mdl before, and Field rifle use it");
+  await expect(ask).toContainText("You added a custom/v_plasma.mdl, custom/v_plasmaT.mdl before, and Field rifle uses it. Replace it with this one (the weapon gets the new one");
   await expect(ask.getByRole("button", { name: "Replace it" })).toBeVisible();
   await page.screenshot({ path: info.outputPath("3-replace-ask.png") });
   await ask.getByRole("button", { name: "Replace it" }).click();

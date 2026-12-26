@@ -758,9 +758,11 @@
     "sideShown": "Je to v zombie režimu: nastav, jestli to můžou být lidé, zombíci, nebo obojí."
   },
   "takenYours": "{{name}} jsi už přidal dřív. Nahraď to tímto souborem (starý zůstane v záloze), nebo tento přidej pod jiným názvem.",
-  "takenYoursUsed": "{{name}} jsi už přidal dřív a používá to: {{users}}. Nahraď to tímto souborem (dostanou nový, starý zůstane v záloze), nebo tento přidej pod jiným názvem.",
   "replacedFile": "{{file}} nahrazen: vše, co ho používá, má nový.",
   "couldntReplaceFile": "Soubor se nepodařilo nahradit.",
   "replaceIt": "Nahradit",
-  "replacing": "Nahrazování…"
+  "replacing": "Nahrazování…",
+  "takenYoursUsed_one": "{{name}} jsi už přidal dřív a používá to: {{users}}. Nahraď to tímto souborem (zbraň dostane nový, starý zůstane v záloze), nebo tento přidej pod jiným názvem.",
+  "takenYoursUsed_few": "{{name}} jsi už přidal dřív a používá to: {{users}}. Nahraď to tímto souborem (dostanou nový, starý zůstane v záloze), nebo tento přidej pod jiným názvem.",
+  "takenYoursUsed_other": "{{name}} jsi už přidal dřív a používá to: {{users}}. Nahraď to tímto souborem (dostanou nový, starý zůstane v záloze), nebo tento přidej pod jiným názvem."
 }

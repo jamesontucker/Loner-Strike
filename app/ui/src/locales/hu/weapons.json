@@ -408,7 +408,8 @@
     "noFit": "{{list}}: nem fér be a(z) {{mode}} módba, a listája megtelt",
     "unread": "nem sikerült beolvasni a(z) {{mode}} mód listáját, így marad, ahogy van",
     "failed": "Ez nem sikerült. Semmi nem változott.",
-    "stillNamed": "ott még ezek hivatkoznak rá: {{list}} (semmit sem osztanának ki)"
+    "stillNamed": "ott még ezek hivatkoznak rá: {{list}} (semmit sem osztanának ki)",
+    "resultUpdated": "frissítve: {{list}} (itt lecserélve a legutóbbi küldés óta)"
   },
   "default": "alapértelmezett",
   "none": "Nincs",
@@ -843,10 +844,11 @@
     "usedBy": "Használja: {{users}}",
     "removeTitle": "{{file}} eltávolítása a játékból",
     "removeAsk": "Eltávolítod a(z) {{file}} fájlt a játékból? Biztonsági másolat készül, és bármikor újra importálhatod.",
-    "removeAskUsed": "Eltávolítod a(z) {{file}} fájlt a játékból? {{users}} használja, és visszakapja az alapja saját modelljét, amíg másikat nem választasz. Biztonsági másolat készül.",
     "removeFailed": "Nem sikerült eltávolítani a modellt.",
     "removed": "{{file}} eltávolítva a játékból.",
     "more": "{{shown}} / {{total}} látható. Keress a többiért.",
-    "removing": "Eltávolítás…"
+    "removing": "Eltávolítás…",
+    "removeAskUsed_one": "Eltávolítod a(z) {{file}} fájlt a játékból? {{users}} használja, és visszakapja az alapja saját modelljét, amíg másikat nem választasz. Biztonsági másolat készül.",
+    "removeAskUsed_other": "Eltávolítod a(z) {{file}} fájlt a játékból? {{users}} használja, és visszakapja az alapja saját modelljét, amíg másikat nem választasz. Biztonsági másolat készül."
   }
 }

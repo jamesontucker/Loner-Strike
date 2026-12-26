@@ -405,7 +405,8 @@
     "noFit": "{{list}} sığmıyor ({{mode}}): listesi dolu",
     "unread": "{{mode}} modunun listesi okunamadı, bu yüzden olduğu gibi kalıyor",
     "failed": "Olmadı. Hiçbir şey değiştirilmedi.",
-    "stillNamed": "{{list}} orada hâlâ onu listeliyor (hiçbir şey vermezler)"
+    "stillNamed": "{{list}} orada hâlâ onu listeliyor (hiçbir şey vermezler)",
+    "resultUpdated": "{{list}} güncellendi (son gönderimden beri burada değiştirildi)"
   },
   "default": "varsayılan",
   "none": "Yok",
@@ -838,10 +839,10 @@
     "usedBy": "Kullananlar: {{users}}",
     "removeTitle": "{{file}} dosyasını oyundan kaldır",
     "removeAsk": "{{file}} oyundan kaldırılsın mı? Yedeği alınır ve istediğin zaman yeniden içe aktarabilirsin.",
-    "removeAskUsed": "{{file}} oyundan kaldırılsın mı? {{users}} onu kullanıyor; sen başkasını seçene kadar tabanlarının kendi modeline dönerler. Yedeği alınır.",
     "removeFailed": "Model kaldırılamadı.",
     "removed": "{{file}} oyundan kaldırıldı.",
     "more": "{{total}} içinden {{shown}} gösteriliyor. Gerisini aramayla bul.",
-    "removing": "Kaldırılıyor…"
+    "removing": "Kaldırılıyor…",
+    "removeAskUsed_other": "{{file}} oyundan kaldırılsın mı? {{users}} onu kullanıyor; sen başkasını seçene kadar tabanlarının kendi modeline dönerler. Yedeği alınır."
   }
 }

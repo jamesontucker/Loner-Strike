@@ -408,7 +408,8 @@
     "noFit": "{{list}} {{mode}} rejiminə sığmır: onun siyahısı doludur",
     "unread": "{{mode}} rejiminin siyahısını oxumaq alınmadı, ona görə olduğu kimi qalır",
     "failed": "Alınmadı. Heç nə dəyişdirilmədi.",
-    "stillNamed": "{{list}} orada hələ onun adını çəkir (heç nə verməyəcəklər)"
+    "stillNamed": "{{list}} orada hələ onun adını çəkir (heç nə verməyəcəklər)",
+    "resultUpdated": "{{list}} yeniləndi (son göndərişdən bəri burada əvəz edildi)"
   },
   "default": "standart",
   "none": "Yoxdur",
@@ -843,10 +844,11 @@
     "usedBy": "İstifadə edir: {{users}}",
     "removeTitle": "{{file}} faylını oyundan sil",
     "removeAsk": "{{file}} oyundan silinsin? Ehtiyat nüsxəsi qalır və istənilən vaxt yenidən idxal edə bilərsiniz.",
-    "removeAskUsed": "{{file}} oyundan silinsin? {{users}} onu istifadə edir; siz başqasını seçənə qədər öz bazalarının modelinə qayıdırlar. Ehtiyat nüsxəsi qalır.",
     "removeFailed": "Model silinə bilmədi.",
     "removed": "{{file}} oyundan silindi.",
     "more": "{{total}} içindən {{shown}} göstərilir. Qalanını axtarışla tapın.",
-    "removing": "Silinir…"
+    "removing": "Silinir…",
+    "removeAskUsed_one": "{{file}} oyundan silinsin? {{users}} onu istifadə edir; siz başqasını seçənə qədər öz bazalarının modelinə qayıdırlar. Ehtiyat nüsxəsi qalır.",
+    "removeAskUsed_other": "{{file}} oyundan silinsin? {{users}} onu istifadə edir; siz başqasını seçənə qədər öz bazalarının modelinə qayıdırlar. Ehtiyat nüsxəsi qalır."
   }
 }

@@ -758,9 +758,11 @@
     "sideShown": "U zombi modu je: podesi da li ljudi, zombiji ili obe strane mogu da ga imaju."
   },
   "takenYours": "Već ste dodali {{name}}. Zamenite ovim fajlom (stari ostaje u rezervnoj kopiji) ili dodajte ovaj pod drugim imenom.",
-  "takenYoursUsed": "Već ste dodali {{name}}, a koriste ga: {{users}}. Zamenite ovim fajlom (dobijaju novi, stari ostaje u rezervnoj kopiji) ili dodajte ovaj pod drugim imenom.",
   "replacedFile": "{{file}} je zamenjen: sve što ga koristi ima novi.",
   "couldntReplaceFile": "Nije moguće zameniti fajl.",
   "replaceIt": "Zameni ga",
-  "replacing": "Zamena…"
+  "replacing": "Zamena…",
+  "takenYoursUsed_one": "Već ste dodali {{name}}, a koristi ga: {{users}}. Zamenite ovim fajlom (oružje dobija novi, stari ostaje u rezervnoj kopiji) ili dodajte ovaj pod drugim imenom.",
+  "takenYoursUsed_few": "Već ste dodali {{name}}, a koriste ga: {{users}}. Zamenite ovim fajlom (dobijaju novi, stari ostaje u rezervnoj kopiji) ili dodajte ovaj pod drugim imenom.",
+  "takenYoursUsed_other": "Već ste dodali {{name}}, a koriste ga: {{users}}. Zamenite ovim fajlom (dobijaju novi, stari ostaje u rezervnoj kopiji) ili dodajte ovaj pod drugim imenom."
 }

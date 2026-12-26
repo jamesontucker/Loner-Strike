@@ -722,9 +722,10 @@
     "sideShown": "See on zombirežiimis: määra, kas see võib olla inimestel, zombidel või mõlemal."
   },
   "takenYours": "Oled faili {{name}} juba lisanud. Asenda see sellega (vanast jääb varukoopia) või too see teise nimega.",
-  "takenYoursUsed": "Oled faili {{name}} juba lisanud ja seda kasutavad: {{users}}. Asenda see sellega (nad saavad uue, vanast jääb varukoopia) või too see teise nimega.",
   "replacedFile": "{{file}} asendatud: kõigel, mis seda kasutab, on uus.",
   "couldntReplaceFile": "Faili ei saanud asendada.",
   "replaceIt": "Asenda",
-  "replacing": "Asendamine…"
+  "replacing": "Asendamine…",
+  "takenYoursUsed_one": "Oled faili {{name}} juba lisanud ja seda kasutab: {{users}}. Asenda see sellega (relv saab uue, vanast jääb varukoopia) või too see teise nimega.",
+  "takenYoursUsed_other": "Oled faili {{name}} juba lisanud ja seda kasutavad: {{users}}. Asenda see sellega (nad saavad uue, vanast jääb varukoopia) või too see teise nimega."
 }

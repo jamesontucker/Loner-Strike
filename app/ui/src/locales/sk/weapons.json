@@ -411,7 +411,8 @@
     "noFit": "{{list}} sa nezmestí do režimu {{mode}}: jeho zoznam je plný",
     "unread": "zoznam režimu {{mode}} sa nepodarilo prečítať, takže ostáva tak, ako je",
     "failed": "Nepodarilo sa. Nič sa nezmenilo.",
-    "stillNamed": "{{list}} ju tam stále uvádzajú (nerozdali by nič)"
+    "stillNamed": "{{list}} ju tam stále uvádzajú (nerozdali by nič)",
+    "resultUpdated": "aktualizované {{list}} (nahradené tu od posledného odoslania)"
   },
   "default": "predvolené",
   "none": "Žiadne",
@@ -848,10 +849,12 @@
     "usedBy": "Používa: {{users}}",
     "removeTitle": "Odobrať {{file}} z hry",
     "removeAsk": "Odobrať {{file}} z hry? Zostane záloha a kedykoľvek ho môžeš importovať znova.",
-    "removeAskUsed": "Odobrať {{file}} z hry? Používa ho: {{users}}; vrátia sa k modelu svojej základne, kým nevyberieš iný. Zostane záloha.",
     "removeFailed": "Model sa nepodarilo odobrať.",
     "removed": "{{file}} odobraný z hry.",
     "more": "Zobrazené {{shown}} z {{total}}. Zvyšok nájdeš hľadaním.",
-    "removing": "Odoberanie…"
+    "removing": "Odoberanie…",
+    "removeAskUsed_one": "Odobrať {{file}} z hry? Používa ho: {{users}}; vráti sa k modelu svojej základne, kým nevyberieš iný. Zostane záloha.",
+    "removeAskUsed_few": "Odobrať {{file}} z hry? Používa ho: {{users}}; vrátia sa k modelu svojej základne, kým nevyberieš iný. Zostane záloha.",
+    "removeAskUsed_other": "Odobrať {{file}} z hry? Používa ho: {{users}}; vrátia sa k modelu svojej základne, kým nevyberieš iný. Zostane záloha."
   }
 }

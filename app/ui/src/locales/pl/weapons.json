@@ -414,7 +414,8 @@
     "noFit": "{{list}}: brak miejsca w trybie {{mode}}, jego lista jest pełna",
     "unread": "nie udało się odczytać listy trybu {{mode}}, więc zostaje bez zmian",
     "failed": "Nie wyszło. Nic nie zostało zmienione.",
-    "stillNamed": "{{list}}: nadal ją tam wymieniają (nic by nie rozdawały)"
+    "stillNamed": "{{list}}: nadal ją tam wymieniają (nic by nie rozdawały)",
+    "resultUpdated": "zaktualizowano {{list}} (zastąpione tutaj od ostatniego wysłania)"
   },
   "default": "domyślnie",
   "none": "Brak",
@@ -853,10 +854,13 @@
     "usedBy": "Używają: {{users}}",
     "removeTitle": "Usuń {{file}} z gry",
     "removeAsk": "Usunąć {{file}} z gry? Zostaje kopia zapasowa i możesz go zaimportować ponownie w każdej chwili.",
-    "removeAskUsed": "Usunąć {{file}} z gry? Używają go: {{users}}; wrócą do modelu swojej bazy, dopóki nie wybierzesz innego. Zostaje kopia zapasowa.",
     "removeFailed": "Nie udało się usunąć modelu.",
     "removed": "Usunięto {{file}} z twojej gry.",
     "more": "Pokazano {{shown}} z {{total}}. Szukaj, aby znaleźć resztę.",
-    "removing": "Usuwanie…"
+    "removing": "Usuwanie…",
+    "removeAskUsed_one": "Usunąć {{file}} z gry? Używa go: {{users}}; wróci do modelu swojej bazy, dopóki nie wybierzesz innego. Zostaje kopia zapasowa.",
+    "removeAskUsed_few": "Usunąć {{file}} z gry? Używają go: {{users}}; wrócą do modelu swojej bazy, dopóki nie wybierzesz innego. Zostaje kopia zapasowa.",
+    "removeAskUsed_many": "Usunąć {{file}} z gry? Używają go: {{users}}; wrócą do modelu swojej bazy, dopóki nie wybierzesz innego. Zostaje kopia zapasowa.",
+    "removeAskUsed_other": "Usunąć {{file}} z gry? Używają go: {{users}}; wrócą do modelu swojej bazy, dopóki nie wybierzesz innego. Zostaje kopia zapasowa."
   }
 }

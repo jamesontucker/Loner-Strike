@@ -411,7 +411,8 @@
     "noFit": "{{list}} netelpa į režimą {{mode}}: jo sąrašas pilnas",
     "unread": "nepavyko perskaityti režimo {{mode}} sąrašo, todėl jis paliktas kaip yra",
     "failed": "Nepavyko. Niekas nepakeista.",
-    "stillNamed": "{{list}} ten vis dar jį mini (nieko neišdalintų)"
+    "stillNamed": "{{list}} ten vis dar jį mini (nieko neišdalintų)",
+    "resultUpdated": "atnaujinta {{list}} (čia pakeista nuo paskutinio siuntimo)"
   },
   "default": "numatytasis",
   "none": "Nėra",
@@ -848,10 +849,12 @@
     "usedBy": "Naudoja: {{users}}",
     "removeTitle": "Pašalinti {{file}} iš žaidimo",
     "removeAsk": "Pašalinti {{file}} iš žaidimo? Lieka atsarginė kopija, ir bet kada galėsite jį importuoti vėl.",
-    "removeAskUsed": "Pašalinti {{file}} iš žaidimo? Jį naudoja: {{users}}; jie grįš prie savo pagrindo modelio, kol pasirinksite kitą. Lieka atsarginė kopija.",
     "removeFailed": "Nepavyko pašalinti modelio.",
     "removed": "{{file}} pašalintas iš žaidimo.",
     "more": "Rodoma {{shown}} iš {{total}}. Likusius raskite paieška.",
-    "removing": "Šalinama…"
+    "removing": "Šalinama…",
+    "removeAskUsed_one": "Pašalinti {{file}} iš žaidimo? Jį naudoja: {{users}}; jie grįš prie savo pagrindo modelio, kol pasirinksite kitą. Lieka atsarginė kopija.",
+    "removeAskUsed_few": "Pašalinti {{file}} iš žaidimo? Jį naudoja: {{users}}; jie grįš prie savo pagrindo modelio, kol pasirinksite kitą. Lieka atsarginė kopija.",
+    "removeAskUsed_other": "Pašalinti {{file}} iš žaidimo? Jį naudoja: {{users}}; jie grįš prie savo pagrindo modelio, kol pasirinksite kitą. Lieka atsarginė kopija."
   }
 }

@@ -408,7 +408,8 @@
     "noFit": "{{list}} passt nicht in {{mode}}: Seine Liste ist voll",
     "unread": "die Liste von {{mode}} ließ sich nicht lesen, deshalb bleibt sie, wie sie ist",
     "failed": "Das hat nicht geklappt. Nichts wurde geändert.",
-    "stillNamed": "{{list}} nennen sie dort noch (sie würden nichts ausgeben)"
+    "stillNamed": "{{list}} nennen sie dort noch (sie würden nichts ausgeben)",
+    "resultUpdated": "{{list}} aktualisiert (hier seit dem letzten Senden ersetzt)"
   },
   "default": "Standard",
   "none": "Keine",
@@ -843,10 +844,11 @@
     "usedBy": "Genutzt von {{users}}",
     "removeTitle": "{{file}} aus deinem Spiel entfernen",
     "removeAsk": "{{file}} aus deinem Spiel entfernen? Es wird gesichert, und du kannst es jederzeit wieder importieren.",
-    "removeAskUsed": "{{file}} aus deinem Spiel entfernen? {{users}} nutzen es und bekommen wieder das eigene Modell ihrer Basis, bis du ein anderes wählst. Es wird gesichert.",
     "removeFailed": "Das Modell konnte nicht entfernt werden.",
     "removed": "{{file}} aus deinem Spiel entfernt.",
     "more": "{{shown}} von {{total}} angezeigt. Suche, um den Rest zu finden.",
-    "removing": "Wird entfernt…"
+    "removing": "Wird entfernt…",
+    "removeAskUsed_one": "{{file}} aus deinem Spiel entfernen? {{users}} nutzt es und bekommt wieder das eigene Modell seiner Basis, bis du ein anderes wählst. Es wird gesichert.",
+    "removeAskUsed_other": "{{file}} aus deinem Spiel entfernen? {{users}} nutzen es und bekommen wieder das eigene Modell ihrer Basis, bis du ein anderes wählst. Es wird gesichert."
   }
 }

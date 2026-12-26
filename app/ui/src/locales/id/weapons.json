@@ -405,7 +405,8 @@
     "noFit": "{{list}} tidak muat di {{mode}}: daftarnya sudah penuh",
     "unread": "daftar {{mode}} tidak bisa dibaca, jadi dibiarkan apa adanya",
     "failed": "Tidak berhasil. Tidak ada yang diubah.",
-    "stillNamed": "{{list}} masih menyebutnya di sana (tidak akan membagikan apa-apa)"
+    "stillNamed": "{{list}} masih menyebutnya di sana (tidak akan membagikan apa-apa)",
+    "resultUpdated": "memperbarui {{list}} (diganti di sini sejak pengiriman terakhir)"
   },
   "default": "bawaan",
   "none": "Tidak ada",
@@ -838,10 +839,10 @@
     "usedBy": "Dipakai oleh {{users}}",
     "removeTitle": "Hapus {{file}} dari game",
     "removeAsk": "Hapus {{file}} dari game? Cadangannya disimpan, dan kamu bisa mengimpornya lagi kapan saja.",
-    "removeAskUsed": "Hapus {{file}} dari game? {{users}} memakainya dan kembali ke model bawaan basisnya sampai kamu memilih yang lain. Cadangannya disimpan.",
     "removeFailed": "Tidak bisa menghapus model.",
     "removed": "{{file}} dihapus dari game.",
     "more": "Menampilkan {{shown}} dari {{total}}. Cari untuk menemukan sisanya.",
-    "removing": "Menghapus…"
+    "removing": "Menghapus…",
+    "removeAskUsed_other": "Hapus {{file}} dari game? {{users}} memakainya dan kembali ke model bawaan basisnya sampai kamu memilih yang lain. Cadangannya disimpan."
   }
 }

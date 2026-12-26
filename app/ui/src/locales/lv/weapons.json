@@ -411,7 +411,8 @@
     "noFit": "{{list}} neietilpst režīmā {{mode}}: tā saraksts ir pilns",
     "unread": "neizdevās nolasīt režīma {{mode}} sarakstu, tāpēc tas paliek, kā ir",
     "failed": "Neizdevās. Nekas netika mainīts.",
-    "stillNamed": "{{list}} tur joprojām to min (tie neko neizdalītu)"
+    "stillNamed": "{{list}} tur joprojām to min (tie neko neizdalītu)",
+    "resultUpdated": "atjaunināts {{list}} (šeit aizstāts kopš pēdējās nosūtīšanas)"
   },
   "default": "noklusējums",
   "none": "Nav",
@@ -848,10 +849,12 @@
     "usedBy": "Izmanto: {{users}}",
     "removeTitle": "Noņemt {{file}} no spēles",
     "removeAsk": "Noņemt {{file}} no spēles? Paliek rezerves kopija, un to vienmēr var importēt vēlreiz.",
-    "removeAskUsed": "Noņemt {{file}} no spēles? To izmanto: {{users}}; tie atgriezīsies pie savas bāzes modeļa, līdz izvēlēsies citu. Paliek rezerves kopija.",
     "removeFailed": "Neizdevās noņemt modeli.",
     "removed": "{{file}} noņemts no spēles.",
     "more": "Rāda {{shown}} no {{total}}. Pārējos atrodi meklējot.",
-    "removing": "Noņem…"
+    "removing": "Noņem…",
+    "removeAskUsed_zero": "Noņemt {{file}} no spēles? To izmanto: {{users}}; tie atgriezīsies pie savas bāzes modeļa, līdz izvēlēsies citu. Paliek rezerves kopija.",
+    "removeAskUsed_one": "Noņemt {{file}} no spēles? To izmanto: {{users}}; tie atgriezīsies pie savas bāzes modeļa, līdz izvēlēsies citu. Paliek rezerves kopija.",
+    "removeAskUsed_other": "Noņemt {{file}} no spēles? To izmanto: {{users}}; tie atgriezīsies pie savas bāzes modeļa, līdz izvēlēsies citu. Paliek rezerves kopija."
   }
 }

@@ -722,9 +722,10 @@
     "sideShown": "It's in a zombie mode: set whether humans, zombies or both can be it."
   },
   "takenYours": "You added a {{name}} before. Replace it with this one (the old one is backed up), or bring this one in under another name.",
-  "takenYoursUsed": "You added a {{name}} before, and {{users}} use it. Replace it with this one (they get the new one, and the old one is backed up), or bring this one in under another name.",
   "replaceIt": "Replace it",
   "replacing": "Replacing…",
   "replacedFile": "Replaced {{file}}: everything using it has the new one.",
-  "couldntReplaceFile": "Couldn't replace the file."
+  "couldntReplaceFile": "Couldn't replace the file.",
+  "takenYoursUsed_one": "You added a {{name}} before, and {{users}} uses it. Replace it with this one (the weapon gets the new one, and the old one is backed up), or bring this one in under another name.",
+  "takenYoursUsed_other": "You added a {{name}} before, and {{users}} use it. Replace it with this one (they get the new one, and the old one is backed up), or bring this one in under another name."
 }
