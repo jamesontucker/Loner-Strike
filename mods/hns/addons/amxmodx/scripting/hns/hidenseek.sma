@@ -211,6 +211,8 @@ new g_HsClaim[HS_MAX_CAND], g_HsRegionsN = -1;
 // who've played a map do - Classic's hiders won from the same few spots round after round: hns_2k12's far corner, the
 // pit on hnsbr_hoppa, nova's high ledge. How much it counts is a level lever: the strong end remembers)
 new g_HsFavor[HS_MAX_CAND];
+new Float:g_fHsClueUpAt[33];
+new g_HsSpotFail[HS_MAX_CAND];
 // (a seeker sent round to cut a runner off: its own sight of him doesn't pull it back behind him yet)
 new Float:g_fHsSeen[33][3], Float:g_fHsSeenVel[33][3], Float:g_fHsSeenAt[33];
 
@@ -5381,10 +5383,8 @@ hnsbot_memo(Float:fList[][3], &n, const Float:fPos[3])
 // through its own part first, the rest after (once a round, the first time one picks a spot)
 hnsseek_split()
 {
-	if( g_bChase )
-	{
-		return 2;
-	}
+	// (Chase too, by its own learned level: the weakest split as a pub does - hns_green_me's seekers at the weakest level,
+	// splitting the sweep, went from winning 6 in 10 to 8)
 	new lvl = hnschase_level();
 	return (lvl >= 0) ? g_HkSplitAt[lvl] : 1;
 }
@@ -5527,6 +5527,46 @@ hnsseek_regions()
 
 // (hns_bot_debug 1, a round the hiders won: how much of the map's hiding spots the seekers got through, and for each
 // hider left, the spot nearest him and whether it was counted as looked at)
+// A seeker done with spot i: got there (and looked round it - anyone crouched within 200 in its sight is found:
+// a spot's hider sits beside it, not on it) or didn't (a ledge it couldn't get up to, stuck on the way: the spot isn't
+// looked at for that - twice, and it's let go). Classic's survivors were mostly at spots counted as looked at by
+// seekers who never got to them. true: it found someone and is after him
+bool:hnsseek_spot_done(plr, i, bool:bArrived, Float:fNow)
+{
+	new bool:bSpots, Float:fSpot[3], area;
+	hnsbot_candidate_count(bSpots);
+	hnsbot_candidate(i, bSpots, fSpot, area);
+	new Float:fMe[3];
+	pev(plr, pev_origin, fMe);
+	if( !bArrived && get_distance_f(fMe, fSpot) > 200.0 && ++g_HsSpotFail[i] < 2 )
+	{
+		g_HsClaim[i] = 0;
+		g_HsTarget[plr] = -1;
+		return false;
+	}
+	g_bHsChecked[i] = true;
+	if( get_distance_f(fMe, fSpot) > 250.0 )
+	{
+		return false;
+	}
+	new Float:fThem[3];
+	for( new h = 1; h <= g_MaxPlayers; h++ )
+	{
+		if( !g_bConnected[h] || !g_bAlive[h] || cs_get_user_team(h) != HNS_TEAM_HIDER )
+		{
+			continue;
+		}
+		pev(h, pev_origin, fThem);
+		if( get_distance_f(fThem, fSpot) < 200.0 && hnsbot_seeker_sees(plr, fThem) )
+		{
+			g_fHsClue[plr] = fThem;
+			g_fHsClueAt[plr] = fNow;
+			return true;
+		}
+	}
+	return false;
+}
+
 hnsseek_remember()
 {
 	if( g_bChase )
@@ -5611,6 +5651,7 @@ hnsseek_round_reset()
 		g_fHsMiss[i] = 1.0;
 		g_fHbSwept[i] = 0.0;
 		g_HsClaim[i] = 0;
+		g_HsSpotFail[i] = 0;
 	}
 	g_HsRegionsN = -1;
 
@@ -6074,6 +6115,23 @@ bool:hnsseek_think(plr, Float:fNow, bool:bSeek)
 		// (Chase: only at the strongest three learned levels - every seeker up every ladder after every T it saw ran 9 in
 		// 10 down on hns_floppytown at the weakest level; Chase's climbing is its own lever)
 		new bool:bUp = (fNow - g_fHsClueAt[plr] < 1.0) && (!g_bChase || (hnschase_level() >= 0 && hnschase_level() <= 2));
+		// (two at most up after the same one - the rest keep to their own level and cut him off below)
+		if( bUp )
+		{
+			new climbing;
+			for( new s = 1; s <= g_MaxPlayers; s++ )
+			{
+				if( s != plr && g_bAlive[s] && fNow - g_fHsClueUpAt[s] < 5.0 && get_distance_f(g_fHsGoing[s], g_fHsClue[plr]) < 400.0 )
+				{
+					climbing++;
+				}
+			}
+			bUp = climbing < 2;
+		}
+		if( bUp )
+		{
+			g_fHsClueUpAt[plr] = fNow;
+		}
 		botnav_path_to(plr, g_fHsClue[plr], bUp ? HS_ROUTE : hnsseek_route(plr, true));
 		hnsbot_moving(plr);
 		return true;
@@ -6181,9 +6239,9 @@ bool:hnsseek_think(plr, Float:fNow, bool:bSeek)
 
 	if( status == BN_ARRIVED || status == BN_FAILED || status == BN_IDLE || hnsbot_stuck(plr, fNow) )
 	{
-		if( g_HsTarget[plr] >= 0 )
+		if( g_HsTarget[plr] >= 0 && hnsseek_spot_done(plr, g_HsTarget[plr], status == BN_ARRIVED, fNow) )
 		{
-			g_bHsChecked[g_HsTarget[plr]] = true;
+			return true;
 		}
 		else if( g_HsTarget[plr] == -2 )
 		{

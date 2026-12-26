@@ -264,6 +264,7 @@ new bool:g_WasFly[33]
 // (botnav_debug: every fall that hurts, with what was driving the bot - for the fall counts of an A/B)
 new Float:g_FallFrom[33][3], bool:g_FallAir[33], bool:g_FallLad[33], g_FallSt[33], bool:g_FallRel[33], g_FallWpLad[33]
 new g_CmdBtn[33], Float:g_CmdFwd[33], Float:g_CmdSide[33], Float:g_CmdAng[33][3], bool:g_FlyNow[33]
+new g_FailRun[33]
 new g_WpLad[33] = { -1, ... }                     // the waypoint is a ladder: which link (-1 none)
 // Jump links (maps/<map>.jmp, found offline by simulating the jumps over the map's hulls - jumps/jumpfind.py): a running
 // jump, a duck jump, a long jump or a count jump from a takeoff point in one area to a landing in another the mesh
@@ -2234,21 +2235,27 @@ compute_path(id)
 			id, s, g_ACz[s], g, g_ACz[g], g_Goal[id][2], reached ? "reaches it" : "PARTIAL", len, lads, last, g_ACz[last])
 	}
 	g_State[id] = BN_MOVING
+	g_FailRun[id] = 0
 	g_AimW[id] = 0
 	g_OffTicks[id] = 0
 	set_waypoint(id, 1, org)
 }
 
-// Unreachable or hopeless: callers asking to persist get another try shortly
+// Unreachable or hopeless: callers asking to persist get another try shortly - three in a row and the caller hears
+// of it (BN_FAILED): a goal nobody can get to (a hider on a ledge over the seekers' heads, gone after when it came in
+// sight) kept seekers waiting on a route for minutes, the caller never told to pick something else
 fail(id)
 {
-	if (g_Flags[id] & BN_PERSIST)
+	if ((g_Flags[id] & BN_PERSIST) && ++g_FailRun[id] < 3)
 	{
 		g_State[id] = BN_PENDING
 		g_WaitUntil[id] = get_gametime() + 2.0
 	}
 	else
+	{
 		g_State[id] = BN_FAILED
+		g_FailRun[id] = 0
+	}
 }
 
 // Waypoint w (1..len): the crossing from path area w-1 into w; w == len is the goal itself
@@ -3910,6 +3917,7 @@ public n_path_to(plugin, params)
 		return 1
 	}
 	g_NextCmd[id] = 0
+	g_FailRun[id] = 0
 	get_array_f(2, g_Goal[id], 3)
 	g_Flags[id] = params >= 3 ? get_param(3) : 0
 	g_State[id] = BN_PENDING
