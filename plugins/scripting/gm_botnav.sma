@@ -1824,6 +1824,10 @@ bool:jump_usable(j)
 {
 	if (g_JmpKind[j] > g_JmpMaxKind)
 		return false
+	// (a careful route's jumps: none with a fall that kills under it - in the engine 97 of 100 land, and the other 3
+	// over hns_etheral's pit were seekers dead)
+	if (g_SafeDrops && g_JmpMiss[j] >= DEADLY_DROP)
+		return false
 	if (g_JmpSeenBit && !(g_JmpSeen[j] & g_JmpSeenBit))
 		return false
 	if (g_RouteId >= 1 && g_RouteId <= 32 && g_JmpFails[g_RouteId][j] >= 2)
@@ -2732,9 +2736,8 @@ brain_edge(id)
 		return
 	new Float:vel[3], Float:o[3]
 	pev(id, pev_velocity, vel)
-	// (on the ground, or just off it on its brain's hop - the hop off hns_etheral's walkway was over the pit)
-	if (!(pev(id, pev_flags) & FL_ONGROUND) && vel[2] < 150.0)
-		return
+	// (on the ground or in the air: its brain's hop off hns_etheral's walkway went straight up, and the air keys -
+	// Chase's sv_airaccelerate 100 - took it out over the pit on the way down)
 	if (vel[0] * vel[0] + vel[1] * vel[1] < 1.0)        // (any creep: zeroed every frame, it came back at 12 a frame, and over in time)
 		return
 	pev(id, pev_origin, o)

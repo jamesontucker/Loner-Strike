@@ -6029,7 +6029,9 @@ bool:hnsseek_think(plr, Float:fNow, bool:bSeek)
 		g_HsTarget[plr] = -2;
 		g_fHsGoing[plr] = g_fHsClue[plr];
 		botnav_set_speed(plr, (hnschase_level() >= 0) ? (g_bChase ? g_fHcPursueAt[hnschase_level()] : g_fHkPursueAt[hnschase_level()]) : 0.0);
-		botnav_path_to(plr, g_fHsClue[plr], hnsseek_route(plr, true));
+		// (a hider it sees itself it goes after up the ladders too, climber this round or not - only the draw's climbers did,
+		// and Classic's hiders crouched on the platforms over the seekers' heads won the round in plain sight)
+		botnav_path_to(plr, g_fHsClue[plr], (fNow - g_fHsClueAt[plr] < 1.0) ? HS_ROUTE : hnsseek_route(plr, true));
 		hnsbot_moving(plr);
 		return true;
 	}
