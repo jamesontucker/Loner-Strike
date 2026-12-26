@@ -7,7 +7,7 @@ const port = Number(process.env.LS_VITE_PORT) || 5248;
 
 export default defineConfig({
   testDir: ".",
-  testMatch: ["weapons-models.spec.ts", "asset-import.spec.ts"],
+  testMatch: ["weapons-models.spec.ts", "weapons-numbers.spec.ts", "weapons-layer.spec.ts", "weapons-undo-select.spec.ts"],
   timeout: 60_000,
   workers: 1,
   reporter: [["list"]],
