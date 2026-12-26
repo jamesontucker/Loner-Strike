@@ -214,6 +214,8 @@ new g_HsFavor[HS_MAX_CAND];
 new Float:g_fHsClueUpAt[33];
 new g_HsSpotFail[HS_MAX_CAND];
 new bool:g_bHsFlatDone;
+new g_HsFoundH[33], g_HsFoundN[33], Float:g_fHsFoundAt[33], Float:g_fHsSkipHUntil[33];
+new bool:g_bHsForcedUp[33];
 // (a spot looked at a while ago isn't empty for good: hiders sneak into the corners already searched. Looked at more than
 // this long ago it's to be looked at again - the strong end goes back sooner; 0 never. Classic's survivors on
 // hns_snowtown were at spots looked at earlier in the round, its sweep near complete)
@@ -5585,6 +5587,26 @@ bool:hnsseek_spot_done(plr, i, bool:bArrived, Float:fNow)
 		pev(h, pev_origin, fThem);
 		if( get_distance_f(fThem, fSpot) < 200.0 && hnsbot_seeker_sees(plr, fThem) )
 		{
+			// (the same one found from the same spot three times in 30 s, it can't get at him from here - a ledge below
+			// it on hns_nova's east side held seekers a minute and a half: left for 20 s, on with the sweep)
+			if( h == g_HsFoundH[plr] && fNow - g_fHsFoundAt[plr] < 30.0 )
+			{
+				if( ++g_HsFoundN[plr] >= 3 )
+				{
+					g_fHsSkipHUntil[plr] = fNow + 20.0;
+					g_HsFoundN[plr] = 0;
+				}
+			}
+			else
+			{
+				g_HsFoundH[plr] = h;
+				g_fHsFoundAt[plr] = fNow;
+				g_HsFoundN[plr] = 1;
+			}
+			if( h == g_HsFoundH[plr] && fNow < g_fHsSkipHUntil[plr] )
+			{
+				continue;
+			}
 			g_fHsClue[plr] = fThem;
 			g_fHsClueAt[plr] = fNow;
 			return true;
@@ -5625,6 +5647,25 @@ hnsseek_remember()
 			g_HsFavor[best]++;
 		}
 	}
+}
+
+// Spots only ladders reach still not looked at this round (the forced climbers' reason to go up)
+bool:hnsseek_ladder_spots_left()
+{
+	if( !g_bHsFlatDone )
+	{
+		return false;
+	}
+	new bool:bSpots;
+	new count = min(hnsbot_candidate_count(bSpots), HS_MAX_CAND);
+	for( new i = 0; i < count; i++ )
+	{
+		if( !g_bHsChecked[i] && botnav_flood_dist(7, hnsbot_spot_area(i)) < 0.0 && botnav_flood_dist(0, hnsbot_spot_area(i)) >= 0.0 )
+		{
+			return true;
+		}
+	}
+	return false;
 }
 
 hnsbot_spot_area(i)
@@ -6344,6 +6385,13 @@ hnsseek_next(plr)
 
 	new best = -1, Float:fBest = 999999.0, Float:fTo[3];
 
+	// (sent up only for the ladder-only spots: none left unchecked, back to its own level's routes)
+	if( g_bHsForcedUp[plr] && !hnsseek_ladder_spots_left() )
+	{
+		g_bHsForcedUp[plr] = false;
+		g_bHsNoClimb[plr] = true;
+	}
+
 	// (its own part of the map first, while there's anything left in it)
 	new split = hnsseek_split();
 	hnsseek_regions();
@@ -6504,9 +6552,12 @@ hnsseek_route(plr, bool:bChase = false)
 		// (Classic: someone goes up every round - two when splitting well. The spots only ladders reach were left to the
 		// round's climbers, and with one in four climbing some rounds had none: hns_nova's and hns_snowtown's hiders won
 		// from spots 3000-5500 up the ladders that no seeker set out for)
-		if( !g_bChase && g_bHsNoClimb[plr] )
+		g_bHsForcedUp[plr] = false;
+		if( !g_bChase && g_bHsNoClimb[plr] && hnsseek_ladder_spots_left() )
 		{
-			new climbers, need = (hnsseek_split() >= 2) ? 2 : 1;
+			// (as many as the split calls for: two splitting well, one splitting once a round, none for a pub's overlap -
+			// with one always sent, hns_tyo's seekers won 8 in 10 at the weakest level)
+			new climbers, need = hnsseek_split();
 			for( new s = 1; s <= g_MaxPlayers; s++ )
 			{
 				if( s != plr && g_bAlive[s] && g_bHsOn[s] && g_iHsClimbRound[s] == g_PlRoundNo && !g_bHsNoClimb[s] )
@@ -6517,6 +6568,7 @@ hnsseek_route(plr, bool:bChase = false)
 			if( climbers < need )
 			{
 				g_bHsNoClimb[plr] = false;
+				g_bHsForcedUp[plr] = true;
 			}
 		}
 	}
