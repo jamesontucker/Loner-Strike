@@ -6071,7 +6071,10 @@ bool:hnsseek_think(plr, Float:fNow, bool:bSeek)
 		botnav_set_speed(plr, (hnschase_level() >= 0) ? (g_bChase ? g_fHcPursueAt[hnschase_level()] : g_fHkPursueAt[hnschase_level()]) : 0.0);
 		// (a hider it sees itself it goes after up the ladders too, climber this round or not - only the draw's climbers did,
 		// and Classic's hiders crouched on the platforms over the seekers' heads won the round in plain sight)
-		botnav_path_to(plr, g_fHsClue[plr], (fNow - g_fHsClueAt[plr] < 1.0) ? HS_ROUTE : hnsseek_route(plr, true));
+		// (Chase: only at the strongest three learned levels - every seeker up every ladder after every T it saw ran 9 in
+		// 10 down on hns_floppytown at the weakest level; Chase's climbing is its own lever)
+		new bool:bUp = (fNow - g_fHsClueAt[plr] < 1.0) && (!g_bChase || (hnschase_level() >= 0 && hnschase_level() <= 2));
+		botnav_path_to(plr, g_fHsClue[plr], bUp ? HS_ROUTE : hnsseek_route(plr, true));
 		hnsbot_moving(plr);
 		return true;
 	}
