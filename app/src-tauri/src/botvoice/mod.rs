@@ -21,7 +21,7 @@ pub const SPOKEN: [&str; 10] = ["en", "zh", "fr", "de", "it", "ja", "ko", "pt", 
 /// The languages only the pack speaks (pack 2f, then 2g: native casts for speech-to-text languages the model can't say): a
 /// bot that chats in one gets a voice of its cast and says the pack's lines in it, and types the rest (gm_botvoice
 /// voice_lang). The codes are the bot chat's (LS_LANG_DIR: "cs", "kk"); gm_botvoice takes AMX Mod X's "cz" and "kz" too.
-pub const PACK_SPOKEN: [(&str, &str); 12] = [
+pub const PACK_SPOKEN: [(&str, &str); 13] = [
     ("lv", "Latvian"),
     ("pl", "Polish"),
     ("tr", "Turkish"),
@@ -34,6 +34,7 @@ pub const PACK_SPOKEN: [(&str, &str); 12] = [
     ("lt", "Lithuanian"),
     ("kk", "Kazakh"),
     ("uz", "Uzbek"),
+    ("hu", "Hungarian"),
 ];
 
 /// The languages bots speak aloud on this computer: the model's, and the ones the installed pack has a native cast of
@@ -564,6 +565,7 @@ mod tests {
         assert_eq!(cast_name("kz"), Some("Kazakh"));
         assert_eq!(cast_name("sr"), Some("Serbian"));
         assert_eq!(cast_name("uz"), Some("Uzbek"));
+        assert_eq!(cast_name("hu"), Some("Hungarian"));
         assert_eq!(cast_name("ua"), Some("Ukrainian"));
         assert_eq!(cast_name("de"), Some("German"));
         assert_eq!(cast_name("sk"), None);

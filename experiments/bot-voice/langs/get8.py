@@ -4,6 +4,7 @@
 #   neon/    NeonGecko's Common Voice VITS (Coqui): hr (Croatian; Serbian in Latin letters too), lt
 #   uz/      (--uz) UAzimov/Uzbek-tts-chatterbox (the final adapter, its normalizer) and the Chatterbox base it needs
 #            (ResembleAI/chatterbox t3_cfg, s3gen, ve, conds, the multilingual grapheme tokenizer)
+#   buzz-uz/ (--buzz, alone) BuzzASR/uzbek (MIT), the Uzbek takes' judge
 #   mtl/     (--mtl) Resemble AI's Chatterbox Multilingual (MIT)
 #   toolkit/ (--uz) gokhaneraslan/chatterbox-finetuning (Apache-2.0: the code that loads the adapter), one commit's zip,
 #            checked by sha256 before it's unpacked. v8uz.py puts it last on sys.path. What of it runs (src/chatterbox_
@@ -17,9 +18,14 @@ REV = {'rhasspy/piper-voices': '6f75de497640247e030d7607ac2a5fe335b6f8e9',
        'neongeckocom/tts-vits-cv-hr': '7ba17c08ccf1b86f6730e7bd155994ae9b259ee5',
        'neongeckocom/tts-vits-cv-lt': '5c7b52856cd144a3a852e43c272c54030c824b68',
        'UAzimov/Uzbek-tts-chatterbox': '23d08097d80512006065c5e1273e7157abd5cd1f',
-       'ResembleAI/chatterbox': '5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18'}
+       'ResembleAI/chatterbox': '5bb1f6ee58e50c3b8d408bc82a6d3740c2db6e18',
+       'BuzzASR/uzbek': '3ab136348f6a02b8a48ffaacfe14cd62e90faa78'}
 TOOLKIT = ('2a6aba38365782fce8258a6f51708ac19c8093ce', '560b57c60c291207edff3da76e7d26b5cf7a5253537f245097e0b36362b77abb')
 SHA = {
+    'piper/hu_HU-anna-medium.onnx': '134086669d0c0565672a4d9db812d8a8578d8dfc8f675a3f730456cf535bd1f2',
+    'piper/hu_HU-berta-medium.onnx': 'dfab34c778ca19b3c8aa9a87dc1f542def96810419920f51330567093068478b',
+    'piper/hu_HU-imre-medium.onnx': 'bcec8e6e5404baca0fcaf2895da4d02d414d3340b9f80bd94a2112b5c67061ae',
+    'buzz-uz/model.safetensors': '3b865a37e87125d7f5de0140f837be6b6f76dcd549c44725b7707e67e2e9793f',
     'mtl/conds.pt': '6552d70568833628ba019c6b03459e77fe71ca197d5c560cef9411bee9d87f4e',
     'mtl/s3gen.pt': '9b9ff07e60b20c136e2b1b3d7563a24604e8d2c4c267888d1ee929dd0151d2a3',
     'mtl/t3_mtl23ls_v2.safetensors': 'b1237586127ce98e7800a68e49938eb5092846862aabcb6e17b2fda7889a6c75',
@@ -70,7 +76,7 @@ def sha256(path):
 
 def get(repo, remote, local):
     out = f'{D}/{local}'
-    if os.path.exists(out) and sha256(out) == SHA[local]:
+    if os.path.exists(out) and (SHA[local] is None or sha256(out) == SHA[local]):
         return
     os.makedirs(os.path.dirname(out), exist_ok=True); tmp = out + '.part'
     with urllib.request.urlopen(f'https://huggingface.co/{repo}/resolve/{REV[repo]}/{remote}', timeout=600) as r, open(tmp, 'wb') as f:
@@ -80,10 +86,25 @@ def get(repo, remote, local):
                 break
             f.write(b)
     got = sha256(tmp)
-    if got != SHA[local]:
+    if SHA[local] is not None and got != SHA[local]:
         os.remove(tmp); sys.exit(f'{local}: sha256 {got}, not the pinned {SHA[local]}')
     os.replace(tmp, out); print('got', local, os.path.getsize(out), flush=True)
 
+if '--buzz' in sys.argv:
+    # (BuzzASR/uzbek, MIT: Whisper large-v3 fine-tuned for Uzbek, the ear that judges the Uzbek takes (Whisper's own Uzbek is
+    # too poor to tell a good take from a bad one). The weights by sha256; the small text files by the pinned revision)
+    for f in ('config.json', 'generation_config.json', 'preprocessor_config.json', 'tokenizer.json', 'tokenizer_config.json',
+              'special_tokens_map.json', 'added_tokens.json', 'vocab.json', 'merges.txt', 'normalizer.json', 'model.safetensors'):
+        SHA.setdefault(f'buzz-uz/{f}', None)
+        get('BuzzASR/uzbek', f, f'buzz-uz/{f}')
+    print('GET DONE'); sys.exit(0)
+
+if '--hu' in sys.argv:
+    # (Hungarian, added 2026-12-25: Piper's hu_HU voices, CC0 data; imre from the rdh base (CC0), anna and berta from
+    # hifi_tts_92 (CC BY 4.0). The weights by sha256, the json and model cards by the pinned revision)
+    PIPER = {f'hu_HU-{n}-medium': f'hu/hu_HU/{n}/medium/' for n in ('imre', 'anna', 'berta')}
+    for name, p in PIPER.items():
+        SHA.setdefault(f'piper/{name}.onnx.json', None); SHA.setdefault(f'piper/{name}.MODEL_CARD', None)
 for name, p in PIPER.items():
     for ext in ('.onnx', '.onnx.json'):
         get('rhasspy/piper-voices', p + name + ext, f'piper/{name}{ext}')

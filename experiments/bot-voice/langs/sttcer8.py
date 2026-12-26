@@ -19,7 +19,9 @@ def script(t, code):
     return t
 def norm(t, code):
     t = script(t, code)
-    t = ''.join(ch for ch in unicodedata.normalize('NFKD', t) if not unicodedata.combining(ch))
+    # (accents folded, except in Thai, whose vowel and tone marks are combining letters: they're the words)
+    if code != 'th':
+        t = ''.join(ch for ch in unicodedata.normalize('NFKD', t) if not unicodedata.combining(ch))
     return ''.join(c for c in t if c.isalnum())
 def dist(a, b):
     d = list(range(len(b) + 1))

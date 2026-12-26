@@ -59,7 +59,7 @@ fn fixes(lang: &str) -> &'static Fixes {
 
 /// Languages written without spaces between words (lang.rs's prompts for them are in their script).
 fn no_spaces(lang: &str) -> bool {
-    matches!(lang, "zh" | "ja")
+    matches!(lang, "zh" | "ja" | "th")
 }
 
 /// Full-width letters, digits and signs as plain ones ("ＡＷＰ", "Ｂ" -> "AWP", "B"), and the

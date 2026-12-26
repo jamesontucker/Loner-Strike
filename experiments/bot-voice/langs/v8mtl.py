@@ -31,7 +31,7 @@ READ = {'sr': ('pl', bcs_pl), 'hr': ('pl', bcs_pl), 'lt': ('pl', lt_pl)}
 def routed(code):
     """pack 2g: route8.json (choose8.py, after the pilot) says which maker says each language's lines; none yet: all"""
     p = W + '/route8.json'
-    return not os.path.exists(p) or json.load(open(p, encoding='utf-8')).get(code) == ROUTE
+    return not os.path.exists(p) or json.load(open(p, encoding='utf-8')).get(code, ROUTE) == ROUTE   # (none yet for it: its pilot)
 
 def card_wanted():
     return game() or foreign_lock() or integration_gpu() or gpu_wanted() or others_busy() or card_grew()

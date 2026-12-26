@@ -58,3 +58,16 @@ def gpu_wanted():
     except OSError:
         return True
 v4lib.gpu_wanted = gpu_wanted
+
+# The Uzbek takes' judge: BuzzASR/uzbek (MIT; Whisper large-v3 fine-tuned for Uzbek: FLEURS CER 6.6%, Common Voice 2.7%)
+# instead of Whisper itself, whose Uzbek is 46% (Small) to 28% (large-v3) of characters wrong: with Whisper as the ear,
+# "heard right" measured Whisper, and good Uzbek takes were thrown out (coordinator, 2026-12-25). get8.py --buzz.
+JUDGE = {'uz': os.environ.get('V8_BUZZ_UZ', 'S:/ls-agents/voices8/models/buzz-uz')}
+_whisper4 = v4lib.whisper
+def whisper(code=None):
+    p = JUDGE.get(code)
+    if p and os.path.exists(p + '/model.safetensors'):
+        with v4lib._wlock:
+            return v4lib._whisper(p)
+    return _whisper4(code)
+v4lib.whisper = whisper

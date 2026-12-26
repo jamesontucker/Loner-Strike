@@ -143,6 +143,24 @@
    "uz_14": "nihoyat",
    "uz_15": "uf",
    "uz_16": "uzr"
+  },
+  "hu": {
+   "hu_01": "nem",
+   "hu_02": "ja",
+   "hu_03": "persze",
+   "hu_04": "mindegy",
+   "hu_05": "igen",
+   "hu_06": "kosz",
+   "hu_07": "szep",
+   "hu_08": "jo",
+   "hu_09": "eh",
+   "hu_10": "nemtom",
+   "hu_11": "lol nem",
+   "hu_12": "en",
+   "hu_13": "mi",
+   "hu_14": "csa",
+   "hu_15": "ja ja",
+   "hu_16": "vegre"
   }
  },
  "pack": {
@@ -263,6 +281,23 @@
    "niceone": "ns",
    "nt": "nt",
    "okay": "k",
+   "wp": "wp"
+  },
+  "hu": {
+   "eco": "eco",
+   "fullbuy": "full buy",
+   "gg": "gg",
+   "glhf": "gl hf",
+   "lag": "lag",
+   "laugh": "haha",
+   "laugh2": "lol ok",
+   "lol": "lol",
+   "niceone": "ns",
+   "nt": "nt",
+   "okay": "k",
+   "push": "go go go",
+   "thanks": "thx",
+   "what": "wtf",
    "wp": "wp"
   }
  },
@@ -505,6 +540,35 @@
    "twoa": "uz_78",
    "watchout": "uz_79",
    "wp": "uz_80"
+  },
+  "hu": {
+   "bombdown": "hu_51",
+   "coverme": "hu_52",
+   "defusing": "hu_53",
+   "dropgive": "hu_54",
+   "dropme": "hu_55",
+   "eco": "hu_56",
+   "fallback": "hu_57",
+   "flash": "hu_58",
+   "followme": "hu_59",
+   "fullbuy": "hu_60",
+   "gg": "hu_61",
+   "gob": "hu_62",
+   "heslow": "hu_63",
+   "holda": "hu_64",
+   "imlow": "hu_65",
+   "lit": "hu_66",
+   "oneb": "hu_67",
+   "oneleft": "hu_68",
+   "planted": "hu_69",
+   "planting": "hu_70",
+   "push": "hu_71",
+   "rotate": "hu_72",
+   "smoke": "hu_73",
+   "there": "hu_74",
+   "twoa": "hu_75",
+   "watchout": "hu_76",
+   "wp": "hu_77"
   }
  }
 }

@@ -3,6 +3,7 @@
 #   ro  Piper ro_RO-mihai-medium              bg  Piper bg_BG-dimitar-medium
 #   cs  Piper cs_CZ-jirka-medium (men), cs_CZ-kasandra-medium (women)
 #   kk  Piper kk_KZ-issai-high (men: speakers 0 1; women: 2 3 4 5)
+#   hu  Piper hu_HU-imre-medium (men), hu_HU-anna-medium and hu_HU-berta-medium (women)
 #   hr  NeonGecko tts-vits-cv-hr               sr  the same Croatian voice saying the Serbian line (Latin letters)
 #   lt  NeonGecko tts-vits-cv-lt
 # then Chatterbox's voice conversion (MIT) into the invented voice (v8vox.py's design: its reference speaks Russian; only
@@ -23,7 +24,8 @@ st = json.load(open(W + '/design8.json', encoding='utf-8')) if os.path.exists(W 
 PIPER = {'ro': {'m': [('ro_RO-mihai-medium', None)], 'f': [('ro_RO-mihai-medium', None)]},
          'bg': {'m': [('bg_BG-dimitar-medium', None)], 'f': [('bg_BG-dimitar-medium', None)]},
          'cs': {'m': [('cs_CZ-jirka-medium', None)], 'f': [('cs_CZ-kasandra-medium', None)]},
-         'kk': {'m': [('kk_KZ-issai-high', 0), ('kk_KZ-issai-high', 1)], 'f': [('kk_KZ-issai-high', s) for s in (2, 3, 4, 5)]}}
+         'kk': {'m': [('kk_KZ-issai-high', 0), ('kk_KZ-issai-high', 1)], 'f': [('kk_KZ-issai-high', s) for s in (2, 3, 4, 5)]},
+         'hu': {'m': [('hu_HU-imre-medium', None)], 'f': [('hu_HU-anna-medium', None), ('hu_HU-berta-medium', None)]}}
 NEON = {'hr': 'hr', 'sr': 'hr', 'lt': 'lt'}
 BAKE = {'ro': 'da, deci, cred că jucăm runda asta liniștit. n-au bani, așa că, ă, probabil vin direct peste noi.',
         'bg': 'да, значи, мисля, че играем този рунд спокойно. нямат пари, така че, ъъ, сигурно направо ще ни нападнат.',
@@ -31,7 +33,8 @@ BAKE = {'ro': 'da, deci, cred că jucăm runda asta liniștit. n-au bani, așa c
         'sr': 'da, znači, mislim da ovu rundu igramo polako. nemaju para, tako da, ovaj, verovatno će samo da nam utrče.',
         'hr': 'da, znači, mislim da ovu rundu igramo polako. nemaju novca, tako da, ovaj, vjerojatno će nam samo utrčati.',
         'lt': 'taip, žodžiu, manau, šitą raundą žaidžiam ramiai. jie neturi pinigų, tai, ee, turbūt tiesiog bėgs ant mūsų.',
-        'kk': 'иә, жалпы, менің ойымша, бұл раундты асықпай ойнаймыз. оларда ақша жоқ, сондықтан, ээ, бізге тура жүгіріп келеді.'}
+        'kk': 'иә, жалпы, менің ойымша, бұл раундты асықпай ойнаймыз. оларда ақша жоқ, сондықтан, ээ, бізге тура жүгіріп келеді.',
+        'hu': 'igen, szóval, szerintem ezt a kört nyugisan játsszuk. nincs pénzük, úgyhogy, ö, valószínűleg csak ránk rohannak.'}
 
 def pace(v):
     base = 1.12 if v['group'] == 'old' else 0.95 if v['group'] == 'kid' else 1.0
@@ -82,7 +85,7 @@ if DEV == 'cpu':
 def routed(code):
     """pack 2g: route8.json (choose8.py, after the pilot) says which maker says each language's lines; none yet: all"""
     p = W + '/route8.json'
-    return not os.path.exists(p) or json.load(open(p, encoding='utf-8')).get(code) == ROUTE
+    return not os.path.exists(p) or json.load(open(p, encoding='utf-8')).get(code, ROUTE) == ROUTE   # (none yet for it: its pilot)
 
 def card_wanted():
     if DEV == 'cpu':

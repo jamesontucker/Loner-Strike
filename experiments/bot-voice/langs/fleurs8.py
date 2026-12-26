@@ -5,7 +5,9 @@ import os, sys, csv, json, tarfile, urllib.request, io
 OUT = sys.argv[1]; N = int(os.environ.get('V8_N', '40'))
 CODES = {'ro': 'ro_ro', 'bg': 'bg_bg', 'cs': 'cs_cz', 'sr': 'sr_rs', 'hr': 'hr_hr', 'lt': 'lt_lt', 'kk': 'kk_kz', 'uz': 'uz_uz',
          # (shipped languages, to compare: Polish and Ukrainian, where Base is poor, German, where it's fine; Latvian, poor with both)
-         'pl': 'pl_pl', 'uk': 'uk_ua', 'de': 'de_de', 'lv': 'lv_lv'}
+         'pl': 'pl_pl', 'uk': 'uk_ua', 'de': 'de_de', 'lv': 'lv_lv',
+         # (2.0.1, later: Hungarian and Thai)
+         'hu': 'hu_hu', 'th': 'th_th'}
 DEFAULT = ['ro', 'bg', 'cs', 'sr', 'hr', 'lt', 'kk', 'uz']
 want = sys.argv[2].split(',') if len(sys.argv) > 2 else DEFAULT
 BASE = 'https://huggingface.co/datasets/google/fleurs/resolve/main/data/'

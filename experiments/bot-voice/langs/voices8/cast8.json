@@ -3751,6 +3751,475 @@
      "prio": 39
     }
    ]
+  },
+  "hu": {
+   "name": "Hungarian",
+   "whisper": "hu",
+   "how": "piper-vc",
+   "voices": [
+    {
+     "name": "hu_m17",
+     "sex": "m",
+     "age": 17,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Hungarian from Budapest",
+     "en": "A man, about 17 years old, Hungarian from Budapest, speaking Hungarian natively. Medium-low pitch, slightly hoarse voice. Relaxed pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 6201,
+     "prio": 22
+    },
+    {
+     "name": "hu_m19",
+     "sex": "m",
+     "age": 19,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Hungarian",
+     "en": "A man, about 19 years old, Hungarian, speaking Hungarian natively. Medium-low pitch, slightly hoarse voice. Relaxed pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 6202,
+     "prio": 8
+    },
+    {
+     "name": "hu_m21",
+     "sex": "m",
+     "age": 21,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Hungarian from Debrecen",
+     "en": "A man, about 21 years old, Hungarian from Debrecen, speaking Hungarian natively. Medium-low pitch, warm voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 6203,
+     "prio": 4
+    },
+    {
+     "name": "hu_m23",
+     "sex": "m",
+     "age": 23,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Hungarian from Szeged",
+     "en": "A man, about 23 years old, Hungarian from Szeged, speaking Hungarian natively. Medium-low pitch, warm voice. Slightly fast pace, a little tired. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 6204,
+     "prio": 29
+    },
+    {
+     "name": "hu_m25",
+     "sex": "m",
+     "age": 25,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Hungarian from Pécs",
+     "en": "A man, about 25 years old, Hungarian from Pécs, speaking Hungarian natively. Low pitch, soft voice. Slightly fast pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 6205,
+     "prio": 14
+    },
+    {
+     "name": "hu_m27",
+     "sex": "m",
+     "age": 27,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Hungarian from Budapest",
+     "en": "A man, about 27 years old, Hungarian from Budapest, speaking Hungarian natively. Medium-low pitch, clear voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 6206,
+     "prio": 0
+    },
+    {
+     "name": "hu_m29",
+     "sex": "m",
+     "age": 29,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Hungarian",
+     "en": "A man, about 29 years old, Hungarian, speaking Hungarian natively. Low pitch, dry voice. Slightly fast pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 6207,
+     "prio": 24
+    },
+    {
+     "name": "hu_m32",
+     "sex": "m",
+     "age": 32,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Hungarian from Debrecen",
+     "en": "A man, about 32 years old, Hungarian from Debrecen, speaking Hungarian natively. Low pitch, full voice. Slightly fast pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 6208,
+     "prio": 33
+    },
+    {
+     "name": "hu_m35",
+     "sex": "m",
+     "age": 35,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Hungarian from Szeged",
+     "en": "A man, about 35 years old, Hungarian from Szeged, speaking Hungarian natively. Medium-low pitch, dry voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 6209,
+     "prio": 6
+    },
+    {
+     "name": "hu_m38",
+     "sex": "m",
+     "age": 38,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Hungarian from Pécs",
+     "en": "A man, about 38 years old, Hungarian from Pécs, speaking Hungarian natively. Medium-low pitch, slightly raspy voice. Slightly fast pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 6210,
+     "prio": 36
+    },
+    {
+     "name": "hu_m42",
+     "sex": "m",
+     "age": 42,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Hungarian from Budapest",
+     "en": "A man, about 42 years old, Hungarian from Budapest, speaking Hungarian natively. Medium-low pitch, slightly raspy voice. Slightly fast pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 6211,
+     "prio": 19
+    },
+    {
+     "name": "hu_m46",
+     "sex": "m",
+     "age": 46,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Hungarian",
+     "en": "A man, about 46 years old, Hungarian, speaking Hungarian natively. Low pitch, soft voice. Relaxed pace, a little tired. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 6212,
+     "prio": 11
+    },
+    {
+     "name": "hu_m51",
+     "sex": "m",
+     "age": 51,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Hungarian from Debrecen",
+     "en": "A man, about 51 years old, Hungarian from Debrecen, speaking Hungarian natively. Low pitch, slightly hoarse voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 6213,
+     "prio": 27
+    },
+    {
+     "name": "hu_m56",
+     "sex": "m",
+     "age": 56,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Hungarian from Szeged",
+     "en": "A man, about 56 years old, Hungarian from Szeged, speaking Hungarian natively. Low pitch, slightly raspy voice. Relaxed pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 6214,
+     "prio": 16
+    },
+    {
+     "name": "hu_m33",
+     "sex": "m",
+     "age": 33,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Hungarian from Pécs",
+     "en": "A man, about 33 years old, Hungarian from Pécs, speaking Hungarian natively. Low pitch, dry voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 6215,
+     "prio": 40
+    },
+    {
+     "name": "hu_f18",
+     "sex": "f",
+     "age": 18,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Hungarian from Budapest",
+     "en": "A woman, about 18 years old, Hungarian from Budapest, speaking Hungarian natively. Medium pitch, slightly hoarse voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 6216,
+     "prio": 13
+    },
+    {
+     "name": "hu_f21",
+     "sex": "f",
+     "age": 21,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Hungarian",
+     "en": "A woman, about 21 years old, Hungarian, speaking Hungarian natively. Medium pitch, a little breathy voice. Relaxed pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 6217,
+     "prio": 21
+    },
+    {
+     "name": "hu_f24",
+     "sex": "f",
+     "age": 24,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Hungarian from Debrecen",
+     "en": "A woman, about 24 years old, Hungarian from Debrecen, speaking Hungarian natively. Medium pitch, warm voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 6218,
+     "prio": 1
+    },
+    {
+     "name": "hu_f27",
+     "sex": "f",
+     "age": 27,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Hungarian from Szeged",
+     "en": "A woman, about 27 years old, Hungarian from Szeged, speaking Hungarian natively. Medium pitch, warm voice. Slightly fast pace, a little tired. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 6219,
+     "prio": 26
+    },
+    {
+     "name": "hu_f30",
+     "sex": "f",
+     "age": 30,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Hungarian from Pécs",
+     "en": "A woman, about 30 years old, Hungarian from Pécs, speaking Hungarian natively. Medium-low pitch, soft voice. Medium pace, a little tired. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 6220,
+     "prio": 5
+    },
+    {
+     "name": "hu_f34",
+     "sex": "f",
+     "age": 34,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Hungarian from Budapest",
+     "en": "A woman, about 34 years old, Hungarian from Budapest, speaking Hungarian natively. Medium-low pitch, slightly hoarse voice. Relaxed pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 6221,
+     "prio": 18
+    },
+    {
+     "name": "hu_f38",
+     "sex": "f",
+     "age": 38,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Hungarian",
+     "en": "A woman, about 38 years old, Hungarian, speaking Hungarian natively. Medium-low pitch, full voice. Slightly fast pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 6222,
+     "prio": 30
+    },
+    {
+     "name": "hu_f43",
+     "sex": "f",
+     "age": 43,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Hungarian from Debrecen",
+     "en": "A woman, about 43 years old, Hungarian from Debrecen, speaking Hungarian natively. Medium-low pitch, soft voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 6223,
+     "prio": 9
+    },
+    {
+     "name": "hu_f48",
+     "sex": "f",
+     "age": 48,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Hungarian from Szeged",
+     "en": "A woman, about 48 years old, Hungarian from Szeged, speaking Hungarian natively. Medium-low pitch, slightly hoarse voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 6224,
+     "prio": 34
+    },
+    {
+     "name": "hu_f54",
+     "sex": "f",
+     "age": 54,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Hungarian from Pécs",
+     "en": "A woman, about 54 years old, Hungarian from Pécs, speaking Hungarian natively. Medium-low pitch, dry voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 6225,
+     "prio": 37
+    },
+    {
+     "name": "hu_f29",
+     "sex": "f",
+     "age": 29,
+     "group": "cast",
+     "kind": "adult",
+     "place": "Hungarian from Budapest",
+     "en": "A woman, about 29 years old, Hungarian from Budapest, speaking Hungarian natively. Medium-low pitch, slightly raspy voice. Medium pace. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 6226,
+     "prio": 41
+    },
+    {
+     "name": "hu_km12",
+     "sex": "m",
+     "age": 12,
+     "group": "kid",
+     "kind": "pre",
+     "place": "Hungarian",
+     "en": "A boy, about 12 years old, Hungarian, speaking Hungarian natively. A young teen's voice that hasn't broken yet: light, medium-high pitch, clear. Eager, keen. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 6227,
+     "prio": 12
+    },
+    {
+     "name": "hu_km13",
+     "sex": "m",
+     "age": 13,
+     "group": "kid",
+     "kind": "pre",
+     "place": "Hungarian from Debrecen",
+     "en": "A boy, about 13 years old, Hungarian from Debrecen, speaking Hungarian natively. A young teen's voice that hasn't broken yet: light, medium-high pitch, clear. Quiet, a little shy. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 6228,
+     "prio": 31
+    },
+    {
+     "name": "hu_km13b",
+     "sex": "m",
+     "age": 13,
+     "group": "kid",
+     "kind": "crack",
+     "place": "Hungarian from Szeged",
+     "en": "A boy, about 13 years old, Hungarian from Szeged, speaking Hungarian natively. His voice is breaking: mostly light, at a medium pitch, now and then it drops lower or cracks upward in the middle of a word. Steady and sure of itself. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 6229,
+     "prio": 20
+    },
+    {
+     "name": "hu_km14",
+     "sex": "m",
+     "age": 14,
+     "group": "kid",
+     "kind": "crack",
+     "place": "Hungarian from Pécs",
+     "en": "A boy, about 14 years old, Hungarian from Pécs, speaking Hungarian natively. His voice is breaking: mostly light, at a medium pitch, now and then it drops lower or cracks upward in the middle of a word. Bright and chatty. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 6230,
+     "prio": 2
+    },
+    {
+     "name": "hu_km15",
+     "sex": "m",
+     "age": 15,
+     "group": "kid",
+     "kind": "settling",
+     "place": "Hungarian from Budapest",
+     "en": "A boy, about 15 years old, Hungarian from Budapest, speaking Hungarian natively. His voice has nearly broken: lower than a child's but still a little light and thin. Flat, a little bored-sounding. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 6231,
+     "prio": 38
+    },
+    {
+     "name": "hu_kf12",
+     "sex": "f",
+     "age": 12,
+     "group": "kid",
+     "kind": "girl",
+     "place": "Hungarian",
+     "en": "A girl, about 12 years old, Hungarian, speaking Hungarian natively. A young teen girl's voice: light and clear, medium-high pitch. Steady and sure of itself. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 6232,
+     "prio": 25
+    },
+    {
+     "name": "hu_kf13",
+     "sex": "f",
+     "age": 13,
+     "group": "kid",
+     "kind": "girl",
+     "place": "Hungarian from Debrecen",
+     "en": "A girl, about 13 years old, Hungarian from Debrecen, speaking Hungarian natively. A young teen girl's voice: light and clear, medium-high pitch. Bright and chatty. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 6233,
+     "prio": 7
+    },
+    {
+     "name": "hu_kf14",
+     "sex": "f",
+     "age": 14,
+     "group": "kid",
+     "kind": "gunsteady",
+     "place": "Hungarian from Szeged",
+     "en": "A girl, about 14 years old, Hungarian from Szeged, speaking Hungarian natively. A young teen girl's voice: light, medium-high pitch, a little unsteady. Flat, a little bored-sounding. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 6234,
+     "prio": 32
+    },
+    {
+     "name": "hu_kf15",
+     "sex": "f",
+     "age": 15,
+     "group": "kid",
+     "kind": "girl",
+     "place": "Hungarian from Pécs",
+     "en": "A girl, about 15 years old, Hungarian from Pécs, speaking Hungarian natively. A young teen girl's voice: light and clear, medium-high pitch. Eager, keen. Casual, talking to friends on a cheap headset microphone in an online game.",
+     "id": 6235,
+     "prio": 15
+    },
+    {
+     "name": "hu_om76",
+     "sex": "m",
+     "age": 76,
+     "group": "old",
+     "kind": "oldm",
+     "place": "Hungarian from Budapest",
+     "en": "A very old man, about 76 years old, Hungarian from Budapest, speaking Hungarian natively. Medium-low pitch, thin and slightly shaky voice. Cheerful, slow pace. Playing an online game with his grandchildren's friends on a headset microphone.",
+     "id": 6236,
+     "prio": 28
+    },
+    {
+     "name": "hu_om80",
+     "sex": "m",
+     "age": 80,
+     "group": "old",
+     "kind": "oldm",
+     "place": "Hungarian",
+     "en": "A very old man, about 80 years old, Hungarian, speaking Hungarian natively. Low pitch, rough and gravelly voice. Gruff, dry, relaxed pace. Playing an online game with his grandchildren's friends on a headset microphone.",
+     "id": 6237,
+     "prio": 3
+    },
+    {
+     "name": "hu_om84",
+     "sex": "m",
+     "age": 84,
+     "group": "old",
+     "kind": "oldm",
+     "place": "Hungarian from Debrecen",
+     "en": "A very old man, about 84 years old, Hungarian from Debrecen, speaking Hungarian natively. Medium-low pitch, still clear and firm for his age voice. Calm and measured, medium pace. Playing an online game with his grandchildren's friends on a headset microphone.",
+     "id": 6238,
+     "prio": 35
+    },
+    {
+     "name": "hu_om88",
+     "sex": "m",
+     "age": 88,
+     "group": "old",
+     "kind": "oldm",
+     "place": "Hungarian from Szeged",
+     "en": "A very old man, about 88 years old, Hungarian from Szeged, speaking Hungarian natively. Low pitch, creaky and dry voice. Slow and deliberate, slow pace. Playing an online game with his grandchildren's friends on a headset microphone.",
+     "id": 6239,
+     "prio": 17
+    },
+    {
+     "name": "hu_of77",
+     "sex": "f",
+     "age": 77,
+     "group": "old",
+     "kind": "oldf",
+     "place": "Hungarian from Pécs",
+     "en": "A very old woman, about 77 years old, Hungarian from Pécs, speaking Hungarian natively. Medium pitch, thin and slightly shaky voice. Cheerful, slow pace. Playing an online game with her grandchildren's friends on a headset microphone.",
+     "id": 6240,
+     "prio": 23
+    },
+    {
+     "name": "hu_of82",
+     "sex": "f",
+     "age": 82,
+     "group": "old",
+     "kind": "oldf",
+     "place": "Hungarian from Budapest",
+     "en": "A very old woman, about 82 years old, Hungarian from Budapest, speaking Hungarian natively. Medium-low pitch, still clear and firm for her age voice. Calm and measured, medium pace. Playing an online game with her grandchildren's friends on a headset microphone.",
+     "id": 6241,
+     "prio": 10
+    },
+    {
+     "name": "hu_of87",
+     "sex": "f",
+     "age": 87,
+     "group": "old",
+     "kind": "oldf",
+     "place": "Hungarian",
+     "en": "A very old woman, about 87 years old, Hungarian, speaking Hungarian natively. Medium-low pitch, creaky and dry voice. Gruff, dry, relaxed pace. Playing an online game with her grandchildren's friends on a headset microphone.",
+     "id": 6242,
+     "prio": 39
+    }
+   ]
   }
  }
 }

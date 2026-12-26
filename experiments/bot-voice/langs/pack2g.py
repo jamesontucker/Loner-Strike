@@ -15,7 +15,7 @@ import os, sys, json, zipfile, hashlib, collections, subprocess, glob
 import soundfile as sf
 W = os.environ.get('V8_W', 'F:/ls-dev/voices8'); SRC = os.environ.get('V8_SRC', 'S:/ls-agents/voices4/pack/gm_botvoice-2f.zip')
 ENC = 'F:/ls-tts/lsv-encode.exe'; ZIP = sys.argv[1]; os.makedirs(os.path.dirname(ZIP) or '.', exist_ok=True)
-CODES = sys.argv[2].split(',') if len(sys.argv) > 2 else ['ro', 'bg', 'cs', 'sr', 'hr', 'lt', 'kk', 'uz']
+CODES = sys.argv[2].split(',') if len(sys.argv) > 2 else ['ro', 'bg', 'cs', 'sr', 'hr', 'lt', 'kk', 'uz', 'hu']
 MIN_CLIPS, MIN_VOICES = 12, 8
 C = json.load(open(W + '/cast8.json', encoding='utf-8'))
 res = {}

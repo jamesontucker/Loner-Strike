@@ -28,7 +28,7 @@ import os, sys, json, glob, subprocess, collections, hashlib, shutil
 W = os.environ.get('V8_W', 'F:/ls-dev/voices8')
 BC = os.environ.get('V8_BC', W + '/src/plugins/configs/gamemodes')   # the tree being shipped (its bot chat)
 PACK_LINES = os.environ.get('V8_PACK', W + '/pack2f/lines.ini')   # pack 2f's lines.ini
-VARIANTS = {c: [c] for c in ('ro', 'bg', 'cs', 'sr', 'hr', 'lt', 'kk', 'uz')}
+VARIANTS = {c: [c] for c in ('ro', 'bg', 'cs', 'sr', 'hr', 'lt', 'kk', 'uz', 'hu')}   # (hu: added 2026-12-25)
 PER_LANG = 16
 DRY = '--dry' in sys.argv
 
@@ -141,7 +141,7 @@ SITE = {'a', 'b', 'а', 'б', 'бе', 'бде', 'бке', 'ада', 'аға'}
 # (a core line's phrases mean what its clip says: a typed "over there" doesn't play "I'm here", "nice spray" doesn't play
 # "good round". Reviewed by hand per language)
 OFF_PHRASE = {'gata', 'fain spray', 'хубав спрей', 'pekny spray', 'lep spray', 'tamo', 'tamo tamo', 'dobar sprej', 'geras spray',
-              'ten', 'ten ten', 'жақсы спрей', 'ана жақта', 'АНА ЖАҚТА', 'ана ана', "zo'r sprey", 'anavi', 'u yerda', 'ana ana', 'ana'}
+              'ten', 'ten ten', 'tessek', 'jo spray', 'жақсы спрей', 'ана жақта', 'АНА ЖАҚТА', 'ана ана', "zo'r sprey", 'anavi', 'u yerda', 'ana ana', 'ana'}
 
 def aligned(en, tr):
     """a translated section that lines up with the English one line for line (the files are translated whole, not line

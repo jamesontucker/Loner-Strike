@@ -22,7 +22,7 @@ KID_M = [(12, 'pre'), (13, 'pre'), (13, 'crack'), (14, 'crack'), (15, 'settling'
 KID_F = [(12, 'girl'), (13, 'girl'), (14, 'gunsteady'), (15, 'girl')]
 OLD_M = [76, 80, 84, 88]
 OLD_F = [77, 82, 87]
-ID0 = {'ro': 5401, 'bg': 5501, 'cs': 5601, 'sr': 5701, 'hr': 5801, 'lt': 5901, 'kk': 6001, 'uz': 6101}
+ID0 = {'ro': 5401, 'bg': 5501, 'cs': 5601, 'sr': 5701, 'hr': 5801, 'lt': 5901, 'kk': 6001, 'uz': 6101, 'hu': 6201}
 L = {
  'ro': dict(name='Romanian', whisper='ro', places=['Romanian from Bucharest', 'Romanian', 'Romanian from Cluj', 'Romanian from Iași', 'Romanian from Timișoara'], how='piper-vc'),
  'bg': dict(name='Bulgarian', whisper='bg', places=['Bulgarian from Sofia', 'Bulgarian', 'Bulgarian from Plovdiv', 'Bulgarian from Varna'], how='piper-vc'),
@@ -32,6 +32,8 @@ L = {
  'lt': dict(name='Lithuanian', whisper='lt', places=['Lithuanian from Vilnius', 'Lithuanian', 'Lithuanian from Kaunas', 'Lithuanian from Klaipėda'], how='vits-vc'),
  'kk': dict(name='Kazakh', whisper='kk', places=['Kazakh from Almaty', 'Kazakh', 'Kazakh from Astana', 'Kazakh from Shymkent'], how='piper-vc'),
  'uz': dict(name='Uzbek', whisper='uz', places=['Uzbek from Tashkent', 'Uzbek', 'Uzbek from Samarkand', 'Uzbek from Fergana'], how='uzcb'),
+ # (Hungarian: added 2026-12-25, the owner's 2.0.1 AI languages)
+ 'hu': dict(name='Hungarian', whisper='hu', places=['Hungarian from Budapest', 'Hungarian', 'Hungarian from Debrecen', 'Hungarian from Szeged', 'Hungarian from Pécs'], how='piper-vc'),
 }
 KIDQ = {'pre': "a young teen's voice that hasn't broken yet: light, medium-high pitch, clear",
         'crack': 'his voice is breaking: mostly light, at a medium pitch, now and then it drops lower or cracks upward in the middle of a word',

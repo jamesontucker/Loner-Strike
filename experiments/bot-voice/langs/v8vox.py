@@ -40,7 +40,7 @@ if DEV == 'cpu':
 def routed(code):
     """pack 2g: route8.json (choose8.py, after the pilot) says which maker says each language's lines; none yet: all"""
     p = W + '/route8.json'
-    return not os.path.exists(p) or json.load(open(p, encoding='utf-8')).get(code) == ROUTE
+    return not os.path.exists(p) or json.load(open(p, encoding='utf-8')).get(code, ROUTE) == ROUTE   # (none yet for it: its pilot)
 
 def card_wanted():
     if DEV == 'cpu':
@@ -148,7 +148,8 @@ BAKE8 = {'ro': 'da, deci, cred că jucăm runda asta liniștit. n-au bani, așa 
          'sr': 'da, znači, mislim da ovu rundu igramo polako. nemaju para, tako da, ovaj, verovatno će samo da nam utrče.',
          'hr': 'da, znači, mislim da ovu rundu igramo polako. nemaju novca, tako da, ovaj, vjerojatno će nam samo utrčati.',
          'lt': 'taip, žodžiu, manau, šitą raundą žaidžiam ramiai. jie neturi pinigų, tai, ee, turbūt tiesiog bėgs ant mūsų.',
-         'kk': 'иә, жалпы, менің ойымша, бұл раундты асықпай ойнаймыз. оларда ақша жоқ, сондықтан, ээ, бізге тура жүгіріп келеді.'}
+         'kk': 'иә, жалпы, менің ойымша, бұл раундты асықпай ойнаймыз. оларда ақша жоқ, сондықтан, ээ, бізге тура жүгіріп келеді.',
+         'hu': 'igen, szóval, szerintem ezt a kört nyugisan játsszuk. nincs pénzük, úgyhogy, ö, valószínűleg csak ránk rohannak.'}
 BAKE = {**BAKE8, 'pl': 'no dobra, myślę, że gramy tę rundę spokojnie. nie mają kasy, więc, yyy, pewnie po prostu na nas ruszą.',
         'tr': 'evet, yani, bence bu eli yavaş oynayalım. paraları yok, o yüzden, ıı, herhalde direkt üstümüze koşacaklar.'}
 def bake(m, codes):

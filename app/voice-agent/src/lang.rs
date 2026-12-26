@@ -64,11 +64,17 @@ pub fn hint_as(lang: &str, names: &[String], how: &str) -> String {
         "hr" => ("Glasovni chat tima u Counter-Strikeu.", "Igrači", "Mjesta", "Dođi ovamo, svi za mnom, rush B, čekajte ovdje."),
         "lt" => ("Counter-Strike komandos balso pokalbis.", "Žaidėjai", "Vietos", "Ateik čia, visi paskui mane, rush B, laukite čia."),
         "kk" => ("Counter-Strike командасының дауыстық чаты.", "Ойыншылар", "Орындар", "Мұнда кел, бәрің менің артымнан, раш Б, осында күтіңдер."),
+        "hu" => ("Counter-Strike csapat hangcsevegés.", "Játékosok", "Helyek", "Gyere ide, mindenki utánam, rush B, várjatok itt."),
         // (Uzbek in Latin letters, as the orders file has it)
         "uz" => ("Counter-Strike jamoa ovozli chati.", "O'yinchilar", "Joylar", "Bu yoqqa kel, hammang orqamdan, rush B, shu yerda kutinglar."),
         "zh" => {
             let o = if how == "full" { "过来，大家跟我走，冲B，在这里等。" } else { "" };
             return format!("反恐精英团队语音。玩家：{n}。地点：A点、B点、中路、长廊、短廊、CT出生点、T出生点。{guns}。{o}");
+        }
+        // (Thai writes no spaces between words either: its own script, the places as players say them)
+        "th" => {
+            let o = if how == "full" { " มานี่ ทุกคนตามผมมา รัช B รอตรงนี้" } else { "" };
+            return format!("เสียงทีม Counter-Strike ผู้เล่น: {n} ตำแหน่ง: A, B, มิด, ลอง, ช็อต, CT สปอว์น, T สปอว์น {guns}{o}");
         }
         // (Japanese has no spaces either: its own punctuation, the places as players say them)
         "ja" => {
@@ -115,6 +121,8 @@ pub fn made_up(lang: &str) -> &'static [&'static str] {
         "hr" => &["hvala", "hvala vam", "hvala na pažnji", "hvala na gledanju", "hvala što ste gledali", "glazba", "titlovi"],
         "lt" => &["ačiū", "ačiū už dėmesį", "ačiū, kad žiūrėjote", "ačiū, kad žiūrite", "muzika", "subtitrai"],
         "kk" => &["рахмет", "рақмет", "назарларыңызға рахмет", "көргеніңіз үшін рахмет", "қош болыңыз", "музыка", "субтитрлер"],
+        "hu" => &["köszönöm", "köszönöm szépen", "köszönöm a figyelmet", "köszi", "zene", "feliratok"],
+        "th" => &["ขอบคุณ", "ขอบคุณครับ", "ขอบคุณค่ะ", "ขอบคุณที่รับชม", "ดนตรี", "คำบรรยาย"],
         "uz" => &["rahmat", "e'tiboringiz uchun rahmat", "tomosha qilganingiz uchun rahmat", "obuna bo'ling", "musiqa", "рахмат", "раҳмат", "эътиборингиз учун раҳмат", "мусиқа"],
         _ => &[],
     }
@@ -130,6 +138,7 @@ pub const CREDITS: &[&str] = &[
     "titulky vytvořil", "titulky vytvořila", "titulky:", "subtitrare realizată", "subtitrarea", "subtitrare de", "субтитри от",
     "субтитрите", "prijevod i titlovi", "titlovi:", "prevod i titlovi", "превод и титлови", "subtitrai", "subtitrus", "субтитрлерді",
     "subtitrlar", "obuna bo'ling", "абонирайте се", "nu uitați să vă abonați",
+    "a feliratot készítette", "feliratozta", "magyar felirat", "ซับไตเติ้ลโดย", "คำบรรยายโดย", "ติดตามช่อง",
 ];
 
 /// Sounds people make between words in each language ("äh", "ну"), as a regex alternative.
@@ -155,6 +164,8 @@ pub fn fillers(lang: &str) -> &'static str {
         "hr" => "e+h|ee+|hm+|mm+|ovaj",
         "lt" => "ee+|em+|hm+|mm+",
         "kk" => "э+|эм+|ээ+|хм+|мм+",
+        "hu" => "ö+|öö+|hm+|mm+|izé",
+        "th" => "เอ่อ+|อืม+|อ่า+",
         "uz" => "e+h|ee+|hm+|xm+|mm+|э+|хм+",
         _ => "uh+|um+|erm+|uhm+|hmm+",
     }
@@ -184,6 +195,8 @@ pub fn lead_words(lang: &str) -> &'static str {
         "hr" => "jo|bro|brate|stari|ej|hej|ovaj",
         "lt" => "yo|bro|nu|klausyk|ei|žodžiu",
         "kk" => "йо|бро|братан|енді|ей|қысқасы",
+        "hu" => "yo|bro|tesó|figyelj|szóval|hé|na",
+        "th" => "เฮ้|นี่|เออ|โย่",
         "uz" => "yo|bro|aka|uka|xullas|ey|йо|бро|ака|хуллас",
         _ => "yo|bro|dude|ok so|okay so|so|hey|man",
     }
@@ -211,6 +224,8 @@ pub fn tail_words(lang: &str) -> &'static str {
         "hr" => "bro|brate|stari",
         "lt" => "bro|brolau",
         "kk" => "бро|братан",
+        "hu" => "bro|tesó|haver",
+        "th" => "เพื่อน|นะ",
         "uz" => "bro|aka|uka|бро|ака",
         _ => "bro|dude|man|yo",
     }
