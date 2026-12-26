@@ -1870,12 +1870,30 @@ fn plugin_written(key: &str) -> bool {
     matches!(key, "addons/amxmodx/configs/plugins-gamemode.ini" | "addons/amxmodx/configs/plugins-gmaddons.ini")
 }
 
+/// The settings and records under addons/amxmodx/data that a machine keeps as it has them when
+/// everything goes up again after Valve's update (Send::AllButData). Not the dictionaries in
+/// data/lang: they're Loner-Strike's text, and a machine without them shows raw keys
+/// ("ML_NOTFOUND: PB_RTV_WANTS_MAP") for every message, menu and vote.
+fn machine_settings(key: &str) -> bool {
+    key.starts_with("addons/amxmodx/data/") && !key.starts_with("addons/amxmodx/data/lang/")
+}
+
+/// The record of what's on the machine after a sync sent `changed`: those as they are here, the
+/// rest as the last record had them. A file it didn't send (a setting the machine keeps, after
+/// Valve's update) isn't recorded as there, so a later sync still sends it when it changes here
+/// or when the machine never had it.
+fn recorded_after(saved: Option<&Manifest>, now: &Manifest, changed: &std::collections::HashSet<String>) -> Manifest {
+    now.iter()
+        .filter_map(|(k, v)| if changed.contains(k) { Some((k.clone(), *v)) } else { saved.and_then(|s| s.get(k)).map(|o| (k.clone(), *o)) })
+        .collect()
+}
+
 /// What a sync sends and removes, from the record of the last upload (`saved`) and what's
 /// here now. (changed, gone)
 fn plan_sync(mode: Send, saved: Option<&Manifest>, now: &Manifest) -> (std::collections::HashSet<String>, Vec<String>) {
     match (saved, mode) {
         // (first: after Valve's update put stock configs back, the record can't be trusted)
-        (_, Send::AllButData) => (now.keys().filter(|k| !k.starts_with("addons/amxmodx/data/") && !plugin_written(k)).cloned().collect(), vec![]),
+        (_, Send::AllButData) => (now.keys().filter(|k| !machine_settings(k) && !plugin_written(k)).cloned().collect(), vec![]),
         (_, Send::Everything) => (now.keys().cloned().collect(), vec![]),
         (Some(old), Send::Changes) => (
             now.iter().filter(|(k, v)| !old.get(*k).is_some_and(|o| same_file(o, v))).map(|(k, _)| k.clone()).collect(),
@@ -2118,6 +2136,11 @@ fn sync_files(e: &Entry, mode: Send, progress: &dyn Fn(u64, u64)) -> Result<(usi
         crate::remote::remove_in(r, &chunk.iter().map(|g| format!("{to}/{g}")).collect::<Vec<_>>())?;
     }
     match &held {
+        // (what was sent: after Valve's update the settings stay as the machine has them, and the
+        // record keeps what it knew of them)
+        None if mode == Send::AllButData => {
+            save_manifest(&manifest_path(e), saved.as_ref(), &recorded_after(saved.as_ref(), &now, &changed));
+        }
         None => {
             save_manifest(&manifest_path(e), saved.as_ref(), &now);
         }
@@ -7126,6 +7149,36 @@ mod tests {
         // a map cycle at the game folder's root is read as it's needed
         assert!(!needs_restart("mapcycle.txt") && !needs_restart("motd.txt"));
         assert!(needs_restart("maps/de_x.bsp") && needs_restart("addons/amxmodx/plugins/x.amxx") && !needs_restart("maps/de_x.nav"));
+    }
+
+    /// After Valve's update everything goes up again but the machine's settings: Loner-Strike's
+    /// dictionaries go too (2.0.0 left them out with the settings, and the official servers showed
+    /// raw keys for every message), and the record lists only what went, so a setting that never
+    /// went up isn't taken for being there
+    #[test]
+    fn all_but_data_sends_the_dictionaries_and_records_what_went() {
+        let mut old = Manifest::new();
+        old.insert("addons/amxmodx/data/gamemodes/global.cfg".into(), (5, 1));
+        let mut now = Manifest::new();
+        now.insert("addons/amxmodx/data/gamemodes/global.cfg".into(), (6, 2));
+        now.insert("addons/amxmodx/data/gamemodes/new_setting.cfg".into(), (3, 2));
+        now.insert("addons/amxmodx/data/lang/loner_en.txt".into(), (9, 2));
+        now.insert("addons/amxmodx/data/lang/loner_pl.txt".into(), (9, 2));
+        now.insert("addons/amxmodx/plugins/gm_pubserver.amxx".into(), (7, 2));
+        let (changed, gone) = plan_sync(Send::AllButData, Some(&old), &now);
+        assert!(gone.is_empty());
+        let mut sent: Vec<&str> = changed.iter().map(String::as_str).collect();
+        sent.sort();
+        assert_eq!(sent, ["addons/amxmodx/data/lang/loner_en.txt", "addons/amxmodx/data/lang/loner_pl.txt", "addons/amxmodx/plugins/gm_pubserver.amxx"]);
+        let rec = recorded_after(Some(&old), &now, &changed);
+        // what went, as it is here; a setting kept on the machine, as the record knew it; a new
+        // setting that didn't go isn't recorded, so the next sync sends it
+        assert_eq!(rec.get("addons/amxmodx/data/lang/loner_pl.txt"), Some(&(9, 2)));
+        assert_eq!(rec.get("addons/amxmodx/data/gamemodes/global.cfg"), Some(&(5, 1)));
+        assert_eq!(rec.get("addons/amxmodx/data/gamemodes/new_setting.cfg"), None);
+        let (next, _) = plan_sync(Send::Changes, Some(&rec), &now);
+        assert!(next.contains("addons/amxmodx/data/gamemodes/new_setting.cfg") && next.contains("addons/amxmodx/data/gamemodes/global.cfg"));
+        assert!(!next.contains("addons/amxmodx/data/lang/loner_en.txt") && !next.contains("addons/amxmodx/plugins/gm_pubserver.amxx"));
     }
 
     /// The first sync after 1.1.0, with the record it kept: what 1.2 doesn't send any more (a
