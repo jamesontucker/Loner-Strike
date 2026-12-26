@@ -923,3 +923,47 @@ bool:tw_slot(s)
 {
 	return g_TwSlot >= 0 && s == g_TwSlot
 }
+
+// A zombie up on the tower goes for the nearest builder there itself: the brain's hunt has no mesh up there, and walked
+// it off the edge to the floor under the builders (aztec: zombies on top 17 times in 6 rounds, not one tower fell)
+bool:tw_zcmd(id, uc)
+{
+	if (g_TwSlot < 0 || !bb_game() || g_RpBase[id] >= 0 || get_user_team(id) != USER_ZOMBIE)
+		return false
+	new Float:me[3], Float:p[3], Float:fl = g_TwFloor
+	pev(id, pev_origin, me)
+	if (!sb_in(TW_I, me) || me[2] < fl + 60.0)
+		return false
+	new best, Float:bd = 400.0
+	for (new h = 1; h <= MaxClients; h++)
+	{
+		if (!is_user_alive(h) || get_user_team(h) != USER_HUMAN)
+			continue
+		pev(h, pev_origin, p)
+		new Float:d = get_distance_f(me, p)
+		if (d < bd && floatabs(p[2] - me[2]) < 60.0 && sees(id, p, h))
+		{
+			bd = d
+			best = h
+		}
+	}
+	if (!best)
+		return false
+	pev(best, pev_origin, p)
+	new Float:va[3], Float:d2 = dist2d(me, p)
+	va[0] = -floatatan2(p[2] - me[2], floatmax(d2, 1.0), degrees)
+	va[1] = floatatan2(p[1] - me[1], p[0] - me[0], degrees)
+	set_uc(uc, UC_ViewAngles, va)
+	set_pev(id, pev_v_angle, va)
+	va[0] /= -3.0
+	set_pev(id, pev_angles, va)
+	set_uc(uc, UC_ForwardMove, d2 > 36.0 ? 250.0 : 0.0)
+	set_uc(uc, UC_SideMove, 0.0)
+	new b = get_uc(uc, UC_Buttons) & ~(IN_BACK | IN_MOVELEFT | IN_MOVERIGHT | IN_JUMP | IN_ATTACK | IN_ATTACK2)
+	if (d2 > 36.0)
+		b |= IN_FORWARD
+	if (bd < 70.0)
+		b |= random_num(0, 3) ? IN_ATTACK : IN_ATTACK2
+	set_uc(uc, UC_Buttons, b)
+	return true
+}
