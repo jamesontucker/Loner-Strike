@@ -23223,7 +23223,7 @@ bool:thai_ended(const text[])
 	if ((l >= 3 && (equali(text[l - 3], " na") || equali(text[l - 3], " ka"))) || (l >= 5 && equali(text[l - 5], " krub")) || equali(text, "na"))
 		return true
 	new last = l ? text[l - 1] : 0
-	if (last == '5' || last == '+' || last == '!' || last == '.' || last == '-' || last == '^')
+	if (last == '5' || last == '+' || last == '!' || last == '.' || last == '-' || last == '^^')
 		return true
 	new low[LANG_LINE]
 	copy(low, charsmax(low), text)
