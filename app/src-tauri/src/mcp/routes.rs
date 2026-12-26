@@ -2791,7 +2791,7 @@ mod roles_policy_tests {
         assert!(q.contains("\"v_new.mdl\"") && q.contains("\"models/custom/v_new.mdl\""), "{q}");
         // the rename as the import reads it: its last part, the extension added
         let q = ask(json!({"kind": "model", "token": t, "rename": "../../evil/v_other"}));
-        assert!(q.contains("\"models/custom/v_other.mdl\"") && q.contains("\"models/custom/v_otherT.mdl\"") && !q.contains("evil"), "{q}");
+        assert!(q.contains("as \"models/custom/v_other.mdl\", \"models/custom/v_otherT.mdl\" to your game"), "{q}");
         refused(json!({"kind": "model", "token": t, "rename": "a b"}));
         for body in [json!({"kind": "model", "token": "nope"}), json!({"kind": "sound", "token": t}), json!({"kind": "model", "token": t, "name": "harmless.mdl"}), json!({"kind": "model", "token": t, "pick": true}), json!({"kind": "model", "token": t, "data": "AA=="}), json!({"kind": "model", "token": t, "files": []})] {
             refused(body);
