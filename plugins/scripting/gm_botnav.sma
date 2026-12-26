@@ -2735,7 +2735,7 @@ brain_edge(id)
 	// (on the ground, or just off it on its brain's hop - the hop off hns_etheral's walkway was over the pit)
 	if (!(pev(id, pev_flags) & FL_ONGROUND) && vel[2] < 150.0)
 		return
-	if (vel[0] * vel[0] + vel[1] * vel[1] < 400.0)
+	if (vel[0] * vel[0] + vel[1] * vel[1] < 1.0)        // (any creep: zeroed every frame, it came back at 12 a frame, and over in time)
 		return
 	pev(id, pev_origin, o)
 	new Float:drop = drop_ahead(id, o, vel[0], vel[1])
