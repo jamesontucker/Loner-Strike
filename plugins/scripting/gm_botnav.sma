@@ -2689,6 +2689,10 @@ bool:jump_frame(id, Float:vel[3])
 			new Float:feet = o[2] - ((pev(id, pev_flags) & FL_DUCKING) ? 18.0 : 36.0)
 			new bool:ok = in_area(b, o) || (o[0] > g_AX0[b] - 16.0 && o[0] < g_AX1[b] + 16.0 && o[1] > g_AY0[b] - 16.0 && o[1] < g_AY1[b] + 16.0
 				&& floatabs(feet - area_z(b, o[0], o[1])) < 30.0)
+			// (or down on the landing's level by it - in the area next to b the finder's flight came down short of: a made
+			// jump counted as a miss took the link from every bot that "missed" it twice, half of zm_ice_attack3's)
+			if (!ok && dist2d(o, g_JmpL[j]) < 80.0 && floatabs(feet - (g_JmpL[j][2] - 36.0)) < 30.0)
+				ok = true
 			jump_result(id, ok, o)
 			return false
 		}
@@ -2735,6 +2739,14 @@ bool:jump_frame(id, Float:vel[3])
 		new Float:sp = g_JmpSpeed[j]
 		vel[0] = dx * sp + dy * lat * 6.0
 		vel[1] = dy * sp - dx * lat * 6.0
+		// (someone in the way of the jump - a teammate ahead on the same link, three zombies sent over one gap: it waits
+		// at the takeoff for him to go, as people do, instead of jumping into his back and coming down where it was)
+		if (along >= -6.0 && body_ahead(id, o, dx, dy))
+		{
+			vel[0] = vel[1] = 0.0
+			set_pev(id, pev_velocity, vel)
+			return true
+		}
 		if (along >= -6.0)
 		{
 			// (the takeoff - with a miss now and then below the best, never where a miss could kill)
@@ -2794,6 +2806,20 @@ bool:jump_frame(id, Float:vel[3])
 	}
 	set_pev(id, pev_velocity, vel)
 	return true
+}
+
+// Another player in the first stretch of a jump's flight from o (that way)
+bool:body_ahead(id, const Float:o[3], Float:dx, Float:dy)
+{
+	new Float:e[3], Float:p[3]
+	e[0] = o[0] + dx * 72.0
+	e[1] = o[1] + dy * 72.0
+	e[2] = o[2] + 24.0
+	p = o
+	p[2] += 4.0
+	engfunc(EngFunc_TraceHull, p, e, DONT_IGNORE_MONSTERS, HULL_HUMAN, id, 0)
+	new hit = get_tr2(0, TR_pHit)
+	return hit >= 1 && hit <= g_MaxPlayers && is_user_alive(hit)
 }
 
 // A jump link's outcome: counted (for every bot, and against this one if missed), and on along the route - or a new one
