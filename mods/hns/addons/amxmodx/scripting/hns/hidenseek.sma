@@ -7672,6 +7672,10 @@ public eventCtWinBalance()
 // The learned level without loading it (-1 not known yet this map)
 hnschase_level_peek()
 {
+	if( get_pcvar_num(hns_bot_autobalance) && get_pcvar_num(hns_bot_level_lock) >= 0 )
+	{
+		return min(get_pcvar_num(hns_bot_level_lock), HC_LEVELS - 1);
+	}
 	return get_pcvar_num(hns_bot_autobalance) ? g_HcLevel : -1;
 }
 
