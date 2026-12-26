@@ -23308,9 +23308,6 @@ model_card_line(bot, out[], len)
 		add(traits, charsmax(traits), fmt("%s%s", traits[0] ? " " : "", tr[6]))
 	new reg[24]
 	copy(reg, charsmax(reg), tr[7][0] ? tr[7] : "us")
-	// (the card names the 13 countries the model learned; a bot from one of 2.0.1's others is shown as before, "us")
-	if (!word_in("us uk de se pl ru br fr nl es au fi dk", reg))
-		copy(reg, charsmax(reg), "us")
 	static const NAT_R[][] = { "ru", "br", "pl", "de", "se", "es" }
 	static const NAT_W[][] = { "davai/blya", "kkkk/vlw", "kurwa", "scheisse", "fan", "jajaja" }
 	for (new i = 0; i < sizeof NAT_R; i++)
