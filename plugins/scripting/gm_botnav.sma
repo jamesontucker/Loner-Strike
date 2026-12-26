@@ -267,6 +267,7 @@ new bool:g_WasFly[33]
 new Float:g_FallFrom[33][3], bool:g_FallAir[33], bool:g_FallLad[33], g_FallSt[33], bool:g_FallRel[33], g_FallWpLad[33]
 new g_CmdBtn[33], Float:g_CmdFwd[33], Float:g_CmdSide[33], Float:g_CmdAng[33][3], bool:g_FlyNow[33]
 new g_HandFoe[33], Float:g_HandFirst[33], g_HandTimes[33], g_HandHp[33], g_IgnoreFoe[33], Float:g_IgnoreUntil[33]
+new Float:g_LadSince[33], g_LadSinceLad[33], Float:g_LadSincePos[33][3]
 new g_FailRun[33], Float:g_ArrFoeAt[33], Float:g_PendSince[33], Float:g_PendLogAt[33], g_Sends[33], Float:g_SendsAt[33]
 new g_WpLad[33] = { -1, ... }                     // the waypoint is a ladder: which link (-1 none)
 // Jump links (maps/<map>.jmp, found offline by simulating the jumps over the map's hulls - jumps/jumpfind.py): a running
@@ -2691,9 +2692,20 @@ bool:ladder_stalled(id, const Float:org[3], Float:now)
 	}
 	g_LadZAt[id] = 0.0
 	if (g_LadNearAt[id] <= 0.0 && dist2d(org, g_Wp[id]) < 64.0)
-		g_LadNearAt[id] = now
+	{
+		// (by this ladder since before its route was sent again: that time counts - a seeker at the top of hns_snowtown's
+		// ladder 39, re-sent after the hiders it could see below every second, stood there two minutes, the five
+		// seconds starting over each time)
+		g_LadNearAt[id] = (g_LadSince[id] > 0.0 && g_LadSinceLad[id] == lad && dist2d(org, g_LadSincePos[id]) < 48.0) ? g_LadSince[id] : now
+		g_LadSince[id] = g_LadNearAt[id]
+		g_LadSinceLad[id] = lad
+		g_LadSincePos[id] = org
+	}
 	if (g_LadNearAt[id] > 0.0 && now - g_LadNearAt[id] > 5.0)
+	{
+		g_LadSince[id] = 0.0
 		return true
+	}
 	return now - g_WpAt[id] > 25.0 + (g_LadCost[lad] - 50.0) / 1.5 / 100.0
 }
 
