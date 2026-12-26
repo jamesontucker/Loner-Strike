@@ -1394,6 +1394,25 @@
       "1": "Off"
     }
   },
+  "gm_botbuild_doors": {
+    "name": "Bot bases' way in",
+    "options": {
+      "0": "Mixed",
+      "1": "Hard doors",
+      "2": "Plain gaps",
+      "3": "Crawl doors",
+      "4": "Jump doors",
+      "5": "Towers"
+    }
+  },
+  "gm_botbuild_layered": {
+    "name": "Bot bases' second walls",
+    "options": {
+      "0": "Sometimes",
+      "1": "Never",
+      "2": "Always"
+    }
+  },
   "bb_unlocks": {
     "name": "Guns & classes unlock",
     "options": {
