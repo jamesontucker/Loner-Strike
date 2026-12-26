@@ -112,6 +112,9 @@ new const Float:g_fHkSearchAt[HC_LEVELS] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
 // second. Classic's surviving hiders on hns_snowtown, hns_nova and hns_floppytown held still where no seeker came
 // within 200 the whole round. The strong end takes its glances for what they are and goes and looks)
 new const Float:g_fHkLookAt[HC_LEVELS] = { 0.06, 0.1, 0.16, 0.25, 0.4, 0.45, 0.5, 0.55, 0.6, 0.7, 0.8, 0.9, 1.0 };
+// (and how well the seekers split the sweep between them: 2 claims and re-split parts, each to its nearest seeker; 1
+// parts as they fall, once a round; 0 each for himself - a pub's seekers all checking the same corners)
+new const g_HkSplitAt[HC_LEVELS] = { 2, 2, 2, 2, 2, 1, 1, 1, 1, 0, 0, 0, 0 };
 new const Float:g_fHkPursueAt[HC_LEVELS] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 240.0, 230.0, 220.0, 210.0 };
 new hns_bot_autobalance;
 new hns_bot_jumps;
@@ -199,7 +202,11 @@ new g_HsTries[33];
 new Float:g_fHsLost[33][3], Float:g_fHsLostAt[33], Float:g_fHsScanAt[33];
 new Float:g_fHsCutUntil[33];
 new g_HsRegion[HS_MAX_CAND];       // which part of the map each hiding spot is in (split between the seekers)
-new g_HsRegions, g_HsRegionsRound = -1, g_HsMyRegion[33];     // a seeker sent round to cut a runner off: its own sight of him doesn't pull it back behind him yet
+new g_HsRegions, g_HsRegionsRound = -1, g_HsMyRegion[33];
+// (the split sweep: each spot a seeker is headed for is its claim - the others leave it; the parts of the map split again
+// when the seekers still searching change - one dies or goes after someone; each part to the seeker nearest it)
+new g_HsClaim[HS_MAX_CAND], g_HsRegionsN = -1;
+// (a seeker sent round to cut a runner off: its own sight of him doesn't pull it back behind him yet)
 new Float:g_fHsSeen[33][3], Float:g_fHsSeenVel[33][3], Float:g_fHsSeenAt[33];
 
 /* save memory */
@@ -5366,18 +5373,44 @@ hnsbot_memo(Float:fList[][3], &n, const Float:fPos[3])
 // The seekers split the map between them, as people do ("I'll take the houses, you go long"): the hiding
 // spots in as many parts as there are bot seekers (k-means on where they are), one part each; a seeker looks
 // through its own part first, the rest after (once a round, the first time one picks a spot)
+hnsseek_split()
+{
+	if( g_bChase )
+	{
+		return 2;
+	}
+	new lvl = hnschase_level();
+	return (lvl >= 0) ? g_HkSplitAt[lvl] : 1;
+}
+
 hnsseek_regions()
 {
-	if( g_HsRegionsRound == g_PlRoundNo )
+	new split = hnsseek_split();
+	// (the seekers still searching: alive, not after someone)
+	new active;
+	for( new i = 1; i <= g_MaxPlayers; i++ )
+	{
+		if( g_bHsOn[i] && g_bAlive[i] && !hnsseek_fighting(i) )
+		{
+			active++;
+		}
+	}
+	if( g_HsRegionsRound == g_PlRoundNo && (split < 2 || active == g_HsRegionsN || active < 2) )
 	{
 		return;
 	}
 	g_HsRegionsRound = g_PlRoundNo;
+	g_HsRegionsN = active;
+	if( split == 0 )
+	{
+		g_HsRegions = 0;
+		return;
+	}
 	new seekers[32], k;
 	for( new i = 1; i <= g_MaxPlayers; i++ )
 	{
 		g_HsMyRegion[i] = -1;
-		if( g_bHsOn[i] && g_bAlive[i] && k < 8 )
+		if( g_bHsOn[i] && g_bAlive[i] && (split < 2 || !hnsseek_fighting(i)) && k < 8 )
 		{
 			seekers[k++] = i;
 		}
@@ -5431,11 +5464,48 @@ hnsseek_regions()
 			}
 		}
 	}
-	// (each seeker its own part; which is luck)
+	// (each seeker its own part; which is luck - or, splitting well, the part nearest each, nearest pair first)
 	new order[8];
 	for( new c = 0; c < k; c++ )
 	{
 		order[c] = c;
+	}
+	if( split >= 2 )
+	{
+		new bool:used[8], Float:fMe[3];
+		for( new n = 0; n < k; n++ )
+		{
+			new bs = -1, bc = -1, Float:fBest = 999999.0;
+			for( new si = 0; si < k; si++ )
+			{
+				if( g_HsMyRegion[seekers[si]] >= 0 )
+				{
+					continue;
+				}
+				pev(seekers[si], pev_origin, fMe);
+				for( new c = 0; c < k; c++ )
+				{
+					if( used[c] )
+					{
+						continue;
+					}
+					new Float:d = get_distance_f(fMe, fCent[c]);
+					if( d < fBest )
+					{
+						fBest = d;
+						bs = si;
+						bc = c;
+					}
+				}
+			}
+			if( bs < 0 )
+			{
+				break;
+			}
+			used[bc] = true;
+			g_HsMyRegion[seekers[bs]] = bc;
+		}
+		return;
 	}
 	for( new c = k - 1; c > 0; c-- )
 	{
@@ -5500,7 +5570,9 @@ hnsseek_round_reset()
 		g_bHsChecked[i] = false;
 		g_fHsMiss[i] = 1.0;
 		g_fHbSwept[i] = 0.0;
+		g_HsClaim[i] = 0;
 	}
+	g_HsRegionsN = -1;
 
 	for( new plr = 1; plr <= g_MaxPlayers; plr++ )
 	{
@@ -5669,10 +5741,15 @@ hnsseek_calls(Float:fNow)
 		new Float:fSpeed = floatsqroot(g_fHsSeenVel[h][0] * g_fHsSeenVel[h][0] + g_fHsSeenVel[h][1] * g_fHsSeenVel[h][1]);
 		// (Chase: one cuts him off, and only one near enough to hear the call and get there - two seekers sent round to
 		// where every runner was headed ran down 90-100% of the Ts on most maps)
-		for( new k = 0; k < (g_bChase ? 1 : 2); k++ )
+		// (at the strongest learned Chase levels a team that talks: two answer the call, from farther - hns_snowtown's and
+		// hns_etheral's Ts kept on the move where no seeker came near, the seekers at level 0 and losing)
+		new lvl = g_bChase ? hnschase_level() : -1;
+		new calls = !g_bChase ? 2 : ((lvl >= 0 && lvl <= 1) ? 2 : 1);
+		new Float:fCallRange = (lvl >= 0 && lvl <= 1) ? 2500.0 : ((lvl == 2 || lvl == 3) ? 2000.0 : 1500.0);
+		for( new k = 0; k < calls; k++ )
 		{
 			new s = cut[k];
-			if( !s || (g_bChase && fCut[k] > 1500.0) )
+			if( !s || (g_bChase && fCut[k] > fCallRange) )
 			{
 				continue;
 			}
@@ -5814,7 +5891,11 @@ bool:hnsseek_seen_spot(plr, const Float:fPos[3], Float:fDist)
 	{
 		new Float:fMe[3];
 		pev(plr, pev_origin, fMe);
-		if( floatabs(fPos[2] + 36.0 - fMe[2]) < 40.0 )
+		// (and in sight: a spot round a corner or behind a crate, passed close by, isn't looked at - Classic's survivors
+		// were at spots "looked at" that way)
+		new Float:fTo2[3];
+		fTo2[0] = fPos[0]; fTo2[1] = fPos[1]; fTo2[2] = fPos[2] + 30.0;
+		if( floatabs(fPos[2] + 36.0 - fMe[2]) < 40.0 && hnsbot_seeker_sees(plr, fTo2) )
 		{
 			return true;
 		}
@@ -6102,6 +6183,7 @@ hnsseek_next(plr)
 	new best = -1, Float:fBest = 999999.0, Float:fTo[3];
 
 	// (its own part of the map first, while there's anything left in it)
+	new split = hnsseek_split();
 	hnsseek_regions();
 	new mine = g_HsRegions ? g_HsMyRegion[plr] : -1, mineLeft;
 	if( mine >= 0 )
@@ -6130,6 +6212,12 @@ hnsseek_next(plr)
 		for( new i = 0; i < count; i++ )
 		{
 			if( g_bHsChecked[i] )
+			{
+				continue;
+			}
+			// (another seeker's claim, while it's still headed there)
+			new cl = g_HsClaim[i];
+			if( split >= 2 && cl && cl != plr && g_bAlive[cl] && g_bHsOn[cl] && g_HsTarget[cl] == i )
 			{
 				continue;
 			}
@@ -6189,6 +6277,7 @@ hnsseek_next(plr)
 	}
 
 	g_HsTarget[plr] = best;
+	g_HsClaim[best] = plr;
 	botnav_path_to(plr, fTo, hnsseek_route(plr));
 	hnsbot_moving(plr);
 }

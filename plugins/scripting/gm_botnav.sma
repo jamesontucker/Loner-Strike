@@ -2806,6 +2806,17 @@ public fw_postthink(id)
 {
 	if (g_pDebug && get_pcvar_num(g_pDebug))
 		fall_watch(id)
+	// (taken up a ladder it hung on and off its top: stood there a moment, not run on - off the far side of a narrow roof
+	// at hns_floppytown's and hns_2k12's ladders, 350-400 down)
+	if (get_gametime() < g_RescueUntil[id] && g_RescueUp[id] && pev(id, pev_movetype) != MOVETYPE_FLY && (pev(id, pev_flags) & FL_ONGROUND))
+	{
+		new Float:rv[3]
+		pev(id, pev_velocity, rv)
+		rv[0] = rv[1] = 0.0
+		set_pev(id, pev_velocity, rv)
+		g_RescueUntil[id] = floatmin(g_RescueUntil[id], get_gametime() + 0.6)
+		return FMRES_IGNORED
+	}
 	new st = g_State[id]
 	if (st != BN_MOVING && st != BN_HOLD)
 	{
@@ -3036,7 +3047,7 @@ public fw_postthink(id)
 	new nb = g_Path[id][g_W[id] < g_PathLen[id] ? g_W[id] : g_PathLen[id] - 1]
 	new Float:planned = (org[2] - 36.0) - g_ACz[nb]
 	if ((g_Flags[id] & (BN_LADDERS | BN_SAFE)) && (pev(id, pev_flags) & FL_ONGROUND) && !(g_WpJump[id] && g_Deadly[nb])
-		&& !(g_WpLad[id] < 0 && planned > 120.0 && planned < DEADLY_DROP && fall_damage(planned) < float(get_user_health(id)) - 15.0
+		&& !(g_WpLad[id] < 0 && planned > 120.0 && planned < DEADLY_DROP && fall_damage(drop_ahead(id, org, wx, wy)) < float(get_user_health(id)) - 15.0
 			&& drop_ahead(id, org, wx, wy) < planned + 64.0)
 		&& ledge_ahead(id, org, wx, wy))
 	{
