@@ -9,7 +9,9 @@
 /// (2.0.1: Romanian, Bulgarian, Czech, Serbian, Croatian, Lithuanian and Kazakh too: docs/notes/VOICE-LANGUAGES.md.
 /// Uzbek was measured and isn't shipped, Whisper hears it too badly; its prompt and cleanup below stay for `--files`,
 /// which measures any language Whisper knows)
-pub const ALL: &[&str] = &["en", "de", "es", "fr", "it", "ja", "ko", "lv", "pl", "pt", "ru", "tr", "uk", "zh", "ro", "bg", "cs", "sr", "hr", "lt", "kk"];
+/// (Hungarian from 2026-12-25 too; Thai, measured, isn't shipped: the game can't draw it. Its prompt and cleanup stay for
+/// `--files`)
+pub const ALL: &[&str] = &["en", "de", "es", "fr", "it", "ja", "ko", "lv", "pl", "pt", "ru", "tr", "uk", "zh", "ro", "bg", "cs", "sr", "hr", "lt", "kk", "hu"];
 
 /// Whisper's code for a language the app names ("pt-BR" -> "pt", "zh-CN" -> "zh"); English
 /// for anything it doesn't know (and for "auto": Whisper guessing on short lines misfires).
@@ -276,6 +278,8 @@ mod tests {
         assert_eq!(whisper("sr"), "sr");
         assert_eq!(whisper("mn"), "en");
         assert_eq!(whisper("uz"), "en");
+        assert_eq!(whisper("hu"), "hu");
+        assert_eq!(whisper("th"), "en");
         assert_eq!(whisper(""), "en");
     }
 

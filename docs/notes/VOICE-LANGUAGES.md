@@ -118,7 +118,8 @@ Automatic in another app language says English, which is what it hears.
 
 ## Romanian, Bulgarian, Czech, Serbian, Croatian, Lithuanian, Kazakh and Uzbek (2.0.1, measured 2026-12-24)
 
-Added so voice to text covers the top countries that play (seven of the eight: Uzbek was measured, not shipped): each has its own Whisper prompt (Serbian and Uzbek in
+Added so voice to text covers the top countries that play (seven of the eight: Uzbek was measured, not shipped; Hungarian
+below): each has its own Whisper prompt (Serbian and Uzbek in
 Latin letters, as players type them and the orders files have them; Bulgarian and Kazakh in Cyrillic), made-up lines
 ("Titulky vytvořil JohnyX", "Vă mulțumesc pentru vizionare", "Хвала што сте гледали", "Көргеніңіз үшін рахмет"), fillers
 and start and end words ("bre", "brate", "kámo", "абе", "xullas"). Serbian that Whisper writes in Cyrillic goes to the
@@ -159,6 +160,23 @@ clips in Latin letters with the Latin prompt.
 - **Uzbek**: unusable with both models: 72% with Base, 46% with Small, no clip under 20% (Whisper writes Latin-letter
   guesses: "Uwai feix, kon'gora kon'in yasade dedu."). Not offered (owner, 2026-12-24): Uzbek players type their
   orders. ls-voice keeps its prompt and cleanup (lang.rs), so turning it on later is one word in voice.rs LANGS.
+
+## Hungarian and Thai (2.0.1, measured 2026-12-25)
+
+The same FLEURS test (40 shortest dev recordings, ls-voice `--files` with each language's own prompt; Thai compared with
+its vowel and tone marks, which are letters there):
+
+| Language | Base CER | Small CER | clips < 20%: Base / Small (of 40) | Base ms | Small ms |
+|---|---|---|---|---|---|
+| hu | 14.6% | 10.0% | 29 / 33 | 812 | 2153 |
+| th | 40.2% | 24.1% | 3 / 15 | 1078 | 2324 |
+
+- **Hungarian**: like Ukrainian (15.4% / 8.9%). Offered, in the Base poor list.
+- **Thai**: Base is unusable, Small weak (about Lithuanian's). Not offered. Voice to text only ever goes to a game (Play
+  voice and servers' voice: the bot chat's "ask", gm_extras), and there Thai can't work well: the game can't draw Thai, so
+  the "Heard:" note shows boxes, and gm_botchat has no Thai phrases to match (Thai bots chat in English). Only the order
+  model could act on a Thai line, if it reads Thai and gm_orders_langs lists it. There is no app-only conversation that
+  listens to the microphone. voice.rs has Thai in BASE_POOR and WEAK for if it's offered later; ls-voice keeps its prompt.
 
 ## Where Base is poor
 
