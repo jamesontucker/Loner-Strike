@@ -280,7 +280,7 @@ new g_JFirst[MAX_AREAS + 1], g_JList[MAX_JUMPS]
 new g_JmpFails[33][MAX_JUMPS]
 new g_JumpMode[33], g_JumpMax[33], g_JumpSkill[33]          // (mode 0 none, 1 every link, 2 only ones its team saw)
 new g_WpJmp[33] = { -1, ... }, Float:g_JmpAirAt[33], Float:g_JmpDuckAt[33], Float:g_JmpStartAt[33], g_JmpUsed[33]
-new g_UseJmp, g_JmpMaxKind, g_JmpSeenBit, g_RouteId, bool:g_JmpAnyMiss
+new g_UseJmp, g_JmpMaxKind, g_JmpSeenBit, g_RouteId, bool:g_JmpAnyMiss, bool:g_IgnoreLadFail
 new g_FloodJmp, g_FloodJmpBit                               // (floods: 0 no jumps, 1 all, 2 only those seen by g_FloodJmpBit)
 // The jump finder (botnav_jump_find 1): a map with a mesh and no .jmp gets its jump links found here, in the game, the
 // way jumps/jumpfind.py finds the pack's - each candidate's flight run over the engine's own hulls, a little each tick -
@@ -1217,7 +1217,7 @@ astar(s, g, &bool:reached)
 				continue                         // (up it: not this route)
 			// (not a way bots have failed to get up - or down - it: back on it they hung there all round, five tries a
 			// minute, hns_snowtown's ladder at 1022 560)
-			if ((b == g_LadB[l] && g_LadFailUp[l] >= BROKEN_FAILS) || (b == g_LadA[l] && g_LadFailDown[l] >= BROKEN_FAILS))
+			if (!g_IgnoreLadFail && ((b == g_LadB[l] && g_LadFailUp[l] >= BROKEN_FAILS) || (b == g_LadA[l] && g_LadFailDown[l] >= BROKEN_FAILS)))
 				continue
 			new Float:cost = g_Cost[a] + g_LadCost[l]
 			if (g_LadFail[l] >= BROKEN_FAILS)
@@ -2221,6 +2221,18 @@ compute_path(id)
 		g_JmpAnyMiss = true
 		last = astar(s, g, reached)
 		g_JmpAnyMiss = false
+	}
+	// (still none: the ladders bots have failed on too - one counted out after a fall left every seeker that had come up
+	// hns_nova's east ledge with no way down, failing a route four times a second)
+	if (!reached && last == s && s != g && g_LadN > 0)
+	{
+		g_UseLad = true
+		g_DownOnly = !(g_Flags[id] & BN_LADDERS) || (g_Flags[id] & BN_LADDOWN) != 0
+		g_IgnoreLadFail = true
+		last = astar(s, g, reached)
+		g_IgnoreLadFail = false
+		if (reached || last != s)
+			g_Flags[id] |= BN_LADDERS
 	}
 	g_UseJmp = 0
 	g_RouteId = 0
