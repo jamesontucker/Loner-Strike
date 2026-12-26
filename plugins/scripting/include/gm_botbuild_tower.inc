@@ -662,6 +662,12 @@ tw_falls(Float:now)
 		// (down on the floor: one on the stair's top steps is coming or going, not fallen)
 		else if (g_TwOn[id] && p[2] < g_TwFloor + 60.0 && (pev(id, pev_flags) & FL_ONGROUND))
 		{
+			// (before the fight a builder goes down the stair for blocks: not a fall)
+			if (!bb_game())
+			{
+				g_TwOn[id] = false
+				continue
+			}
 			g_TwOn[id] = false
 			g_TwFalls++
 			// (hit as it went: a zombie's knife or a shot knocks a player back - knocked off)
