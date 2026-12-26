@@ -1,0 +1,8 @@
+HIDE AND SEEK
+
+ Teroristi se skrivaju, a onda ih CT-ovi traže s nožem. Oni koji
+ se skrivaju imaju flashove; tragači ništa ne vide dok traje skrivanje.
+
+ /hnshelp   pomoć samog načina
+
+/help general  izbornik i glasanje   /help addons  dodaci

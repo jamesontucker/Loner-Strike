@@ -1,0 +1,7 @@
+PAINTBALL
+
+ Jeden zásah a jsi venku, dokud nevypadne i ten, kdo tě trefil.
+
+ /pbgun   vyber si paintballovou zbraň
+
+/help general  menu a hlasování   /help addons  doplňky

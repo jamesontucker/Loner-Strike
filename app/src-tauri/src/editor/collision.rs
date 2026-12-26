@@ -107,7 +107,7 @@ fn boxes(doc: &MapDocument, read: &dyn Fn(&str) -> Option<Vec<u8>>, export: bool
     for (eid, e, bullets) in want {
         let Some(model) = e.get("model").map(str::trim).filter(|m| m.to_ascii_lowercase().ends_with(".mdl")) else { continue };
         let Some(b) = read(model).as_deref().and_then(model_box) else {
-            notes.push(format!("{model}: its collision box wasn't made (the model couldn't be read), so it blocks nothing."));
+            notes.push(crate::i18n::Msg::new("editor.collision.boxNotMade", "{{model}}: its collision box wasn't made (the model couldn't be read), so it blocks nothing.").arg("model", model).en());
             continue;
         };
         let Some((lo, hi)) = world_box(&e, b) else { continue };

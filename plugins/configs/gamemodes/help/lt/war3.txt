@@ -1,0 +1,10 @@
+WARCRAFT 3
+
+ Pasirink rasę, rink XP ir kelk skillus, daiktus ir ultimate.
+ Tavo XP išsaugoma.
+
+ /war3menu     Warcraft 3 meniu
+ /changerace   pasirink kitą rasę
+ /shopmenu     pirk daiktus
+
+/help general  meniu ir balsavimas   /help addons  priedai

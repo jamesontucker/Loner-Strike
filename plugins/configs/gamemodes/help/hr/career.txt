@@ -1,0 +1,8 @@
+TOUR OF DUTY (Condition Zero)
+
+ Paketi misija biraju se na ekranu Tour of Duty u Condition
+ Zero. Načini igre se tijekom misija sami pauziraju i vraćaju
+ se kad opet igraš običnu igru.
+ Postavke botova u F3 vrijede i u misijama.
+
+/help general  izbornik i glasanje

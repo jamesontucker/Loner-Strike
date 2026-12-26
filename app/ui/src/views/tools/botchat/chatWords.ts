@@ -77,7 +77,7 @@ export function explain(t: Token, ctx: Ctx): string {
     }
     case "fact": {
       const k = t.key;
-      if (TRAIT_WORDS()[k]) return tc("say.trait", { what: TRAIT_WORDS()[k].label, op: tc(`op.${t.op}`), value: word(t.value) });
+      if (TRAIT_WORDS()[k]) return tc("say.trait", { what: TRAIT_WORDS()[k].label, op: tc(`op.${t.op}`), value: word(t.value, k) });
       if (k === "arch") return tc(neg ? "say.archNot" : "say.arch", { value: archLabel(t.value) });
       if (k === "hobby") return tc(neg ? "say.hobbyNot" : "say.hobby", { value: hobbyLabel(t.value, ctx.hobbyWords) });
       if (k === "sex") return tc(`say.sex${neg ? "Not" : ""}${t.value === "woman" ? "Woman" : "Man"}`);

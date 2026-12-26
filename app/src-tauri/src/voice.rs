@@ -560,10 +560,10 @@ pub(crate) fn shipped(res: &std::path::Path, rel: &str) -> Result<(String, Vec<u
     if cfg!(debug_assertions) {
         places.push(crate::setup::repo_root().join("app/src-tauri/resources").join(rel));
     }
-    let missing = "This copy of Loner-Strike doesn't include the voice program for Linux servers. Reinstalling the app should fix it; in a build from source, run scripts/build-voice-agent.sh.";
-    let bin = places.into_iter().find(|p| crate::sys::shipped_here(p)).ok_or(missing)?;
-    let bytes = crate::sys::read_shipped(&bin).ok_or(missing)?;
-    let want = std::fs::read_to_string(PathBuf::from(format!("{}.sha256", bin.display()))).map_err(|_| missing.to_string())?;
+    let missing = || crate::i18n::Msg::new("voice.programMissing", "This copy of Loner-Strike doesn't include the voice program for Linux servers. Reinstalling the app should fix it; in a build from source, run scripts/build-voice-agent.sh.").en();
+    let bin = places.into_iter().find(|p| crate::sys::shipped_here(p)).ok_or_else(missing)?;
+    let bytes = crate::sys::read_shipped(&bin).ok_or_else(missing)?;
+    let want = std::fs::read_to_string(PathBuf::from(format!("{}.sha256", bin.display()))).map_err(|_| missing())?;
     let want = want.split_whitespace().next().unwrap_or("").to_ascii_lowercase();
     let have: String = Sha256::digest(&bytes).iter().map(|b| format!("{b:02x}")).collect();
     if want.len() != 64 || want != have || !bytes.starts_with(b"\x7fELF\x02") {
@@ -914,10 +914,10 @@ fn ended(r: &mut Runs, id: &str, now: Instant, status: Option<std::process::Exit
     if deaths.len() < RESTARTS_MAX {
         deaths.push(now);
         r.restart.insert(id.into());
-        r.errors.insert(id.into(), "Voice stopped by itself and is starting again.".into());
+        r.errors.insert(id.into(), crate::i18n::Msg::new("voice.stoppedRestarting", "Voice stopped by itself and is starting again.").en());
     } else {
         r.restart.remove(id);
-        r.errors.insert(id.into(), "Voice stopped by itself. Its log below may say why. Turn it off and on again to restart it.".into());
+        r.errors.insert(id.into(), crate::i18n::Msg::new("voice.stoppedForGood", "Voice stopped by itself. Its log below may say why. Turn it off and on again to restart it.").en());
     }
 }
 
@@ -957,10 +957,10 @@ pub fn server_started(e: &Entry) {
 
 /// Speech-to-text needs AVX2 and FMA (Intel from 2013, AMD from 2015): an older processor
 /// would crash it, so it's said plainly instead.
-pub fn cpu_too_old() -> Option<&'static str> {
+pub fn cpu_too_old() -> Option<String> {
     #[cfg(target_arch = "x86_64")]
     if !(std::arch::is_x86_feature_detected!("avx2") && std::arch::is_x86_feature_detected!("fma")) {
-        return Some("This computer's processor is too old for voice commands: they need AVX2, which Intel processors have from 2013 and AMD from 2015.");
+        return Some(crate::i18n::Msg::new("voice.processorTooOldForVoice", "This computer's processor is too old for voice commands: they need AVX2, which Intel processors have from 2013 and AMD from 2015.").en());
     }
     None
 }
@@ -973,8 +973,7 @@ pub fn start(e: &Entry) -> Result<(), String> {
     if !installed() {
         return Err(crate::i18n::Msg::new("voice.installBotVoiceCommandsFirst", "Install bot voice commands first, from this tab.").en().into());
     }
-    let (exe, card) = hearing_program().ok_or(
-        "The voice program is missing from the app. An antivirus may have removed it: allow Loner-Strike's folder in it, then reinstall Loner-Strike.",
+    let (exe, card) = hearing_program().ok_or_else(|| crate::i18n::Msg::new("voice.voiceProgramMissingApp", "The voice program is missing from the app. An antivirus may have removed it: allow Loner-Strike's folder in it, then reinstall Loner-Strike.").en(),
     )?;
     if let Some(why) = cpu_too_old() {
         return Err(why.into());
@@ -1128,7 +1127,7 @@ fn log_tail(e: &Entry) -> Vec<String> {
 fn status(e: &Entry) -> Value {
     let (mut running, mut error) = with_runs(|r| (alive(r, &e.id), r.errors.get(&e.id).cloned()));
     if e.remote.is_none() && error.is_none() {
-        error = cpu_too_old().map(String::from);
+        error = cpu_too_old();
     }
     // (a failed install, until the next try)
     if e.remote.is_none() && error.is_none() && !installed() {

@@ -1,0 +1,8 @@
+LAST STAND
+
+ Tartsd a bázist a lényhullámok ellen. A hullámok közt vásárolj. Ha betörik
+ egy kapu, húzódjatok vissza együtt, és élesszétek fel a földön lévőket.
+
+ /ls   a mód saját súgója
+
+/help general  a menü és a szavazás   /help addons  kiegészítők

@@ -136,7 +136,7 @@ fn hex(d: &[u8]) -> String {
 /// send it outside the game folder; elsewhere every part is checked and the opened path must
 /// still be inside. Only a plain file opens.
 pub fn open_inside(root: &Path, rel: &str) -> Result<std::fs::File, String> {
-    let refuse = || format!("{rel} isn't a plain file in the game folder (a link, or outside it), so it isn't offered.");
+    let refuse = || crate::i18n::Msg::new("fastdl.notPlainFile", "{{file}} isn't a plain file in the game folder (a link, or outside it), so it isn't offered.").arg("file", rel).en();
     if !safe_path(rel) {
         return Err(refuse());
     }
@@ -198,7 +198,7 @@ fn read_inside(root: &Path, rel: &str) -> Result<(Vec<u8>, String), String> {
     let mut data = Vec::new();
     (&mut f).take(MAX_FILE + 1).read_to_end(&mut data).map_err(|e| crate::i18n::Msg::new("fastdl.couldntRead", "Couldn't read {{path}} ({{reason}}).").arg("path", &rel).arg("reason", &e).en())?;
     if data.len() as u64 > MAX_FILE {
-        return Err(format!("{rel} is too big to offer."));
+        return Err(crate::i18n::Msg::new("fastdl.tooBig", "{{file}} is too big to offer.").arg("file", rel).en());
     }
     let sha = hex(&Sha256::digest(&data));
     Ok((data, sha))
@@ -568,13 +568,13 @@ pub fn prepare(id: &str, g: &Game, game: &str) -> Result<Value, String> {
             continue;
         }
         if !wanted(&f.path, game) {
-            return Err(format!("{} isn't a file players download, so it isn't offered.", f.path));
+            return Err(crate::i18n::Msg::new("fastdl.notDownload", "{{file}} isn't a file players download, so it isn't offered.").arg("file", &f.path).en());
         }
         let data = match &g.remote {
             None => read_inside(&g.dir, &f.path)?.0,
             Some((r, rdir)) => {
                 if !crate::remote::plain_file_under(r, rdir, &f.path)? {
-                    return Err(format!("{} is a link or not a plain file on that machine, so it isn't offered.", f.path));
+                    return Err(crate::i18n::Msg::new("fastdl.linkOnMachine", "{{file}} is a link or not a plain file on that machine, so it isn't offered.").arg("file", &f.path).en());
                 }
                 crate::remote::read_file(r, &format!("{rdir}/{}", f.path))?
             }
@@ -582,7 +582,7 @@ pub fn prepare(id: &str, g: &Game, game: &str) -> Result<Value, String> {
         // only the very bytes hashed from the game folder (opened without following links) go
         // up: anything else read here (changed, or swapped for a link since) stops the prepare
         if hex(&Sha256::digest(&data)) != f.sha256 {
-            return Err(format!("{} changed while it was being copied. Try again.", f.path));
+            return Err(crate::i18n::Msg::new("fastdl.changedWhileCopying", "{{file}} changed while it was being copied. Try again.").arg("file", &f.path).en());
         }
         if let Some(d) = dst.parent() {
             std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("fastdl.couldntMakeFolderWhy", "Couldn't make a folder for {{file}} ({{reason}}).").arg("file", &f.path).arg("reason", &e).en())?;

@@ -1,0 +1,10 @@
+MATCH (5v5)
+
+ Razminka, keyin hamma /ready yozadi. Pichoq raundi tomonlarni hal qiladi.
+
+ /ready /notready   hamma tayyor bo‘lganda match boshlanadi
+ /score /match      hisob va match holati
+ /stay /switch      pichoq raundi g‘oliblari tomon tanlaydi
+ /pause /unpause    kapitanlar va adminlar, keyingi freeze timeda
+
+/help general  menyu va ovoz berish

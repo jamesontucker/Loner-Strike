@@ -35,7 +35,10 @@ pub const MAX_TYPES: usize = 48;
 /// the fork reads a line into char[512]
 const MAX_LINE: usize = 511;
 const NO_GAME: &str = "Set up the game on this computer first.";
-const INTERNAL: &str = "Something went wrong on Loner-Strike's side.";
+/// a worker thread that didn't come back (the panel gets it translated)
+fn internal() -> String {
+    Msg::new("tools.internalError", "Something went wrong on Loner-Strike's side.").en()
+}
 
 pub const CATEGORIES: [&str; 6] = ["infected", "alien", "wildlife", "mechanical", "boss", "special"];
 pub const BEHAVIOURS: [&str; 6] = ["idle", "wander", "patrol", "guard", "chase", "flee"];
@@ -2341,9 +2344,9 @@ fn imported_models(app: &Path) -> Vec<String> {
 
 /// Who has a file: everyone with the game, most players (Half-Life's own), or only those who
 /// download it from the server.
-fn availability(folder: &str, rel: &str, imported: &[String]) -> (&'static str, &'static str) {
+fn availability(folder: &str, rel: &str, imported: &[String]) -> (&'static str, Msg) {
     if folder == "valve" {
-        return ("hl", "Half-Life's own file: most players have it (Steam's shared files); anyone without it sees an error model. It's never offered for download.");
+        return ("hl", Msg::new("tools.creatures.fileHalfLife", "Half-Life's own file: most players have it (Steam's shared files); anyone without it sees an error model. It's never offered for download."));
     }
     let low = rel.to_lowercase();
     let parts: Vec<&str> = low.split('/').collect();
@@ -2352,9 +2355,9 @@ fn availability(folder: &str, rel: &str, imported: &[String]) -> (&'static str, 
     const STOCK_PLAYERS: &[&str] = &["arctic", "gign", "gsg9", "guerilla", "leet", "sas", "terror", "urban", "vip", "spetsnaz", "militia"];
     let stock_place = parts.len() == 2 || (parts.len() == 4 && parts[1] == "player" && STOCK_PLAYERS.contains(&parts[2]));
     if folder.ends_with("_downloads") || imported.contains(&format!("{folder}/{low}")) || !stock_place {
-        return ("custom", "Not one of the game's own files: players get it from your server when they join (downloads on, or FastDL), or see an error model.");
+        return ("custom", Msg::new("tools.creatures.fileCustom", "Not one of the game's own files: players get it from your server when they join (downloads on, or FastDL), or see an error model."));
     }
-    ("game", "Comes with the game: everyone has it.")
+    ("game", Msg::new("tools.creatures.fileStock", "Comes with the game: everyone has it."))
 }
 
 /// Where a model or sound is (the first folder that has it), or None.
@@ -2379,7 +2382,7 @@ pub fn model_report(hl: &Path, game: &str, app: &Path, models: &str) -> Value {
                 Some((folder, _)) => {
                     picked.get_or_insert(i);
                     let (kind, note) = availability(&folder, m, &imported);
-                    json!({"path": m, "found": true, "folder": folder, "kind": kind, "note": note})
+                    json!({"path": m, "found": true, "folder": folder, "kind": kind, "note": note.en()})
                 }
                 None => json!({"path": m, "found": false, "kind": "missing", "note": crate::i18n::Msg::new("tools.creatures.notInYourGamesFolders", "Not in your game's folders.").en()}),
             }
@@ -2463,7 +2466,10 @@ pub fn list_models(hl: &Path, game: &str, app: &Path) -> Vec<Value> {
                 } else {
                     "Creatures and props"
                 };
-                out.push(json!({"path": r, "folder": folder, "kind": kind, "note": note, "group": group, "size": std::fs::metadata(&path).map(|m| m.len()).unwrap_or(0)}));
+                // (the note with its key here: a long list is past what the reply middleware reads)
+                let mut v = json!({"path": r, "folder": folder, "kind": kind, "group": group, "size": std::fs::metadata(&path).map(|m| m.len()).unwrap_or(0)});
+                note.put(&mut v, "note");
+                out.push(v);
                 if out.len() >= MAX_LIST {
                     return out;
                 }
@@ -2559,7 +2565,7 @@ impl Files {
 fn read_text(p: &Path) -> Result<Option<String>, String> {
     match std::fs::metadata(p) {
         Err(_) => Ok(None),
-        Ok(m) if m.len() > MAX_FILE => Err(format!("{} is too big to be a settings file.", p.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default())),
+        Ok(m) if m.len() > MAX_FILE => Err(Msg::new("tools.people.fileTooBig", "{{file}} is too big to be a settings file.").arg("file", p.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default()).en()),
         Ok(_) => crate::sys::read_game_text(p).map(Some).map_err(|e| crate::i18n::Msg::new("tools.creatures.couldntRead", "Couldn't read {{path}}: {{reason}}").arg("path", &p.display()).arg("reason", &e).en()),
     }
 }
@@ -2573,8 +2579,8 @@ fn put(path: &Path, text: &str, reason: &str) -> Result<(), String> {
     }
     crate::sys::make_writable(path);
     crate::sys::write_game_text_atomic(path, text).map_err(|e| match e.kind() {
-        std::io::ErrorKind::PermissionDenied => format!("Loner-Strike isn't allowed to change {file}."),
-        _ => format!("Couldn't save {file}: {e}"),
+        std::io::ErrorKind::PermissionDenied => Msg::new("tools.classes.notAllowed", "Loner-Strike isn't allowed to change {{file}}.").arg("file", &file).en(),
+        _ => Msg::new("tools.creatures.couldntSave", "Couldn't save {{file}}: {{reason}}").arg("file", &file).arg("reason", &e).en(),
     })
 }
 
@@ -2601,6 +2607,9 @@ pub fn status(f: &Files) -> Result<Value, String> {
     }
     Ok(json!({
         "game": f.label,
+        // (its translated display: the English above stays what drafts compare)
+        "game_key": super::label_key(&f.label).0,
+        "game_args": super::label_key(&f.label).1,
         // a server on this computer (its own folder) rather than the player's own game
         "server": f.label.starts_with("the server"),
         "file": FILE_REL,
@@ -2612,7 +2621,7 @@ pub fn status(f: &Files) -> Result<Value, String> {
         }).collect::<Vec<_>>(),
         "templates": builtins(),
         // installed with community items: read only here (remix one to change it)
-        "installed": installed.iter().map(|(t, from)| json!({"name": t.name, "label": shown_name(&t.name, from, &authors, &index_maker), "display": t.display, "base": t.base, "model": t.model, "category": t.category, "from": from, "summary": summary(t)})).collect::<Vec<_>>(),
+        "installed": installed.iter().map(|(t, from)| with_label(json!({"name": t.name, "display": t.display, "base": t.base, "model": t.model, "category": t.category, "from": from, "summary": summary(t), "type": t}), &t.name, from, &authors, &index_maker)).collect::<Vec<_>>(),
         "problems": problems,
         "limits": limits(),
         "placed": placed(),
@@ -2714,7 +2723,7 @@ pub fn save(f: &Files, req: &SaveReq) -> Result<bool, String> {
     if new == old {
         return Ok(false);
     }
-    put(&f.ini(), &new, "Saved creature types")?;
+    put(&f.ini(), &new, &Msg::new("tools.creatures.history.saved", "Saved creature types").en())?;
     Ok(true)
 }
 
@@ -2755,11 +2764,21 @@ pub fn save_waves(f: &Files, w: &WaveSet) -> Result<bool, String> {
     if new == old {
         return Ok(false);
     }
-    put(&f.waves(), &new, &format!("Saved {} waves", mode_name(&w.mode)))?;
+    put(&f.waves(), &new, &waves_msg(&w.mode, Msg::new("tools.creatures.history.savedLastStandWaves", "Saved Last Stand's waves"), Msg::new("tools.creatures.history.savedWaves", "Saved {{mode}}'s waves")).en())?;
     Ok(true)
 }
 
 /// A mode's name for people ("Last Stand"), else its id.
+/// A message about a mode's waves: Last Stand's own wording, or the other with the mode's id
+/// as {{mode}} (mode_name's "x's" made a message of each).
+fn waves_msg(mode: &str, last_stand: Msg, other: Msg) -> Msg {
+    if mode == "laststand" {
+        last_stand
+    } else {
+        other.arg("mode", mode)
+    }
+}
+
 pub fn mode_name(id: &str) -> String {
     match id {
         "laststand" => "Last Stand's".into(),
@@ -2792,7 +2811,7 @@ pub fn reset_waves(f: &Files, mode: &str) -> Result<bool, String> {
     if new == old {
         return Ok(false);
     }
-    put(&f.waves(), &new, &format!("Reset {} waves", mode_name(mode)))?;
+    put(&f.waves(), &new, &waves_msg(mode, Msg::new("tools.creatures.history.resetLastStandWaves", "Reset Last Stand's waves"), Msg::new("tools.creatures.history.resetWaves", "Reset {{mode}}'s waves")).en())?;
     Ok(true)
 }
 
@@ -2805,9 +2824,9 @@ fn reply_text(r: &str) -> String {
 
 fn live_error(e: crate::rcon::RconError) -> String {
     match e {
-        crate::rcon::RconError::Offline => "Your game isn't running a map. Start one (Play), then try again.".into(),
-        crate::rcon::RconError::BadPassword => "The game didn't let Loner-Strike in (the console password changed). Restart the map and try again.".into(),
-        crate::rcon::RconError::Refused => "That has characters the game's console can't take.".into(),
+        crate::rcon::RconError::Offline => Msg::new("tools.classes.notRunning", "Your game isn't running a map. Start one (Play), then try again.").en(),
+        crate::rcon::RconError::BadPassword => Msg::new("tools.classes.badPassword", "The game didn't let Loner-Strike in (the console password changed). Restart the map and try again.").en(),
+        crate::rcon::RconError::Refused => Msg::new("admins.thatHasCharactersTheGames", "That has characters the game's console can't take.").en(),
     }
 }
 
@@ -2815,13 +2834,16 @@ fn no_creatures(reply: &str) -> bool {
     reply.contains("Unknown command") || reply.trim().is_empty()
 }
 
-const NO_FORK: &str = "The running game doesn't have creatures: they come with Loner-Strike's bot brain (its own game DLL). Turn the brain on, restart the map, and try again.";
+/// The running game has no creatures (no bot brain), as the panel gets it.
+fn no_fork() -> String {
+    Msg::new("tools.creatures.noBrain", "The running game doesn't have creatures: they come with Loner-Strike's bot brain (its own game DLL). Turn the brain on, restart the map, and try again.").en()
+}
 
 /// `ls_creature reload`: the running game reads creatures.ini again.
 pub fn reload(g: &crate::game::Game) -> Result<Value, String> {
     let r = reply_text(&g.rcon.send("ls_creature reload").map_err(live_error)?);
     if no_creatures(&r) {
-        return Err(NO_FORK.into());
+        return Err(no_fork());
     }
     Ok(json!({"ok": true, "reply": r, "message": crate::i18n::Msg::new("tools.creatures.theGameReadYourCreature", "The game read your creature types again. New models, new sounds and turning Projectile on wait for the next map.").en()}))
 }
@@ -2894,7 +2916,7 @@ pub fn spawn(g: &crate::game::Game, req: &SpawnReq) -> Result<Value, String> {
     }
     let r = reply_text(&g.rcon.send(&line).map_err(live_error)?);
     if no_creatures(&r) {
-        return Err(NO_FORK.into());
+        return Err(no_fork());
     }
     if not_loaded(&r) {
         // Last Stand is running when its cvar answers
@@ -2905,7 +2927,7 @@ pub fn spawn(g: &crate::game::Game, req: &SpawnReq) -> Result<Value, String> {
         return Err(crate::i18n::Msg::new("tools.creatures.gameDoesntKnowSave", "The game doesn't know {{kind}} yet: save, then Apply to game first.").arg("kind", &req.kind).en());
     }
     if !r.contains("spawned") {
-        return Err(if r.is_empty() { "The game didn't say whether it worked.".into() } else { format!("The game said: {r}") });
+        return Err(if r.is_empty() { Msg::new("tools.creatures.gameSaidNothing", "The game didn't say whether it worked.").en() } else { Msg::new("tools.creatures.gameSaid", "The game said: {{reply}}").arg("reply", &r).en() });
     }
     Ok(json!({"ok": true, "reply": r, "at": at, "message": if looking { crate::i18n::Msg::new("tools.creatures.spawnedWhereLooking", "A {{kind}} is in the game where you're looking.") } else { crate::i18n::Msg::new("tools.creatures.spawnedAtSpawn", "A {{kind}} is in the game at a Terrorist spawn.") }.arg("kind", &req.kind).en()}))
 }
@@ -2921,9 +2943,9 @@ fn not_loaded(reply: &str) -> bool {
 /// elsewhere the cvar is the way.
 fn not_loaded_text(kind: &str, last_stand: bool) -> String {
     if last_stand {
-        format!("{kind} wasn't loaded with this map, so it can't come in now. Last Stand loads the types its waves use: add {kind} to its waves (Waves tab), save, then change map.")
+        Msg::new("tools.creatures.notLoadedLastStand", "{{kind}} wasn't loaded with this map, so it can't come in now. Last Stand loads the types its waves use: add {{kind}} to its waves (Waves tab), save, then change map.").arg("kind", kind).en()
     } else {
-        format!("{kind} wasn't loaded with this map, so it can't come in now. Set ls_creature_precache to all (or add {kind} to it), then change map.")
+        Msg::new("tools.creatures.notLoaded", "{{kind}} wasn't loaded with this map, so it can't come in now. Set ls_creature_precache to all (or add {{kind}} to it), then change map.").arg("kind", kind).en()
     }
 }
 
@@ -2934,7 +2956,7 @@ pub fn live(g: &crate::game::Game) -> Value {
         Ok(r) => {
             let r = reply_text(&r);
             if no_creatures(&r) {
-                return json!({"running": true, "creatures": false, "message": NO_FORK});
+                return json!({"running": true, "creatures": false, "message": no_fork()});
             }
             let types: Vec<Value> = r
                 .lines()
@@ -2980,15 +3002,32 @@ pub fn sections_with_source(text: &str) -> Vec<(String, Vec<String>)> {
 /// community index's name for that member (`maker`), else "by member <id>". The stored name
 /// stays the full one.
 pub fn shown_name(name: &str, from: &[String], library: &HashMap<String, (String, i64)>, maker: &dyn Fn(i64) -> Option<String>) -> String {
-    let Some((ns, t)) = name.split_once('.') else { return name.to_string() };
+    shown_label(name, from, library, maker).map_or_else(|| name.to_string(), |m| m.en())
+}
+
+/// shown_name as a message the panel can translate; None for a name that isn't a shared one
+/// (shown as it is).
+pub fn shown_label(name: &str, from: &[String], library: &HashMap<String, (String, i64)>, maker: &dyn Fn(i64) -> Option<String>) -> Option<Msg> {
+    let (ns, t) = name.split_once('.')?;
+    let by = Msg::new("tools.creatures.label.by", "{{name}} by {{author}}").arg("name", t);
     let Some(member) = ns.strip_prefix("gb").filter(|d| !d.is_empty() && d.bytes().all(|c| c.is_ascii_digit())).and_then(|d| d.parse::<i64>().ok()) else {
-        return format!("{t} by {ns}");
+        return Some(by.arg("author", ns));
     };
     let own = from.iter().filter_map(|k| library.get(k)).find(|(a, owner)| *owner == member && !a.trim().is_empty()).map(|(a, _)| a.trim().to_string());
-    match own.or_else(|| maker(member).filter(|a| !a.trim().is_empty())) {
-        Some(a) => format!("{t} by {a}"),
-        None => format!("{t} by member {member}"),
+    Some(match own.or_else(|| maker(member).filter(|a| !a.trim().is_empty())) {
+        Some(a) => by.arg("author", a),
+        None => Msg::new("tools.creatures.label.byMember", "{{name}} by member {{member}}").arg("name", t).arg("member", member),
+    })
+}
+
+/// `v` with its "label" (shown_label, with its key: "x by y" is too short for the reply
+/// middleware to tell apart).
+fn with_label(mut v: Value, name: &str, from: &[String], library: &HashMap<String, (String, i64)>, maker: &dyn Fn(i64) -> Option<String>) -> Value {
+    match shown_label(name, from, library, maker) {
+        Some(m) => m.put(&mut v, "label"),
+        None => v["label"] = json!(name),
     }
+    v
 }
 
 /// The community library by package key (what a block in creatures.ini is named by): its
@@ -3019,7 +3058,7 @@ pub fn type_names_with(ini: &str, authors: &HashMap<String, (String, i64)>, make
         if from.is_empty() {
             own.push(n);
         } else {
-            installed.push(json!({"name": n, "label": shown_name(&n, &from, authors, maker), "from": from}));
+            installed.push(with_label(json!({"name": n, "from": from}), &n, &from, authors, maker));
         }
     }
     json!({"builtin": built, "planned": planned_types().filter(|t| builtin(t).is_none()).collect::<Vec<_>>(), "own": own, "installed": installed})
@@ -3085,7 +3124,7 @@ pub fn editor_issues(doc: &crate::editor::doc::MapDocument, ini: Option<&str>) -
         let get = |k: &str| e.get(k).map(String::from);
         for t in entity_types(e.classname(), &get) {
             if !known.contains(&t) {
-                out.push(Issue { entity: Some(id.0), ..issue(Level::Warning, "unknown-creature", format!("{} names the creature type \"{t}\", which this game doesn't have. Make it in the Creature Studio, or pick another.", e.classname())) });
+                out.push(Issue { entity: Some(id.0), ..issue(Level::Warning, "unknown-creature", Msg::new("tools.creatures.unknownType", "{{entity}} names the creature type \"{{type}}\", which this game doesn't have. Make it in the Creature Studio, or pick another.").arg("entity", e.classname()).arg("type", &t).en()) });
             }
         }
     }
@@ -3219,7 +3258,7 @@ fn forbidden() -> Response {
 }
 
 async fn blocking(f: impl FnOnce() -> Result<Value, String> + Send + 'static) -> Response {
-    answer(tokio::task::spawn_blocking(f).await.unwrap_or_else(|_| Err(INTERNAL.into())))
+    answer(tokio::task::spawn_blocking(f).await.unwrap_or_else(|_| Err(internal())))
 }
 
 fn target(st: &Shared) -> Result<(Arc<crate::game::Game>, Files), String> {
@@ -3227,7 +3266,7 @@ fn target(st: &Shared) -> Result<(Arc<crate::game::Game>, Files), String> {
     if g.remote.is_some() {
         return Err(crate::i18n::Msg::new("tools.creatures.thisServerIsOnAnother", "This server is on another computer: edit its creatures there.").en().into());
     }
-    let label = if g.dedicated { format!("the server on port {}", g.port) } else if g.name == "czero" { "Condition Zero".into() } else { "Counter-Strike 1.6".into() };
+    let label = if g.dedicated { super::server_label(g.port) } else if g.name == "czero" { "Condition Zero".into() } else { "Counter-Strike 1.6".into() };
     let f = Files { hl: g.hl.clone(), game: g.name.clone(), dir: g.dir.clone(), app: g.app.clone(), label };
     Ok((g, f))
 }
@@ -3283,7 +3322,11 @@ async fn api_save(State(st): State<Shared>, h: HeaderMap, Json(r): Json<SaveReq>
     };
     blocking(move || {
         let changed = save(&f, &r)?;
-        Ok(json!({"ok": true, "changed": changed, "message": if changed { "Saved. Apply to game to use it in the running map." } else { "Nothing changed." }, "status": status(&f)?}))
+        // (the message with its key here: the status can be past what the reply middleware reads)
+        let mut v = json!({"ok": true, "changed": changed, "status": status(&f)?});
+        let m = if changed { Msg::new("tools.creatures.savedApply", "Saved. Apply to game to use it in the running map.") } else { Msg::new("tools.classes.nothingChanged", "Nothing changed.") };
+        m.put(&mut v, "message");
+        Ok(v)
     })
     .await
 }
@@ -3393,7 +3436,10 @@ async fn api_waves_save(State(st): State<Shared>, h: HeaderMap, Json(w): Json<Wa
     };
     blocking(move || {
         let changed = save_waves(&f, &w)?;
-        Ok(json!({"ok": true, "changed": changed, "message": if changed { format!("Saved {} waves.", mode_name(&w.mode)) } else { "Nothing changed.".into() }, "status": waves_status(&f)?}))
+        let mut v = json!({"ok": true, "changed": changed, "status": waves_status(&f)?});
+        let m = if changed { waves_msg(&w.mode, Msg::new("tools.creatures.savedLastStandWaves", "Saved Last Stand's waves."), Msg::new("tools.creatures.savedWaves", "Saved {{mode}}'s waves.")) } else { Msg::new("tools.classes.nothingChanged", "Nothing changed.") };
+        m.put(&mut v, "message");
+        Ok(v)
     })
     .await
 }
@@ -3446,8 +3492,14 @@ async fn api_waves_reset(State(st): State<Shared>, h: HeaderMap, Json(r): Json<R
     };
     blocking(move || {
         let changed = reset_waves(&f, &r.mode)?;
-        let own = mode_name(&r.mode);
-        Ok(json!({"ok": true, "changed": changed, "message": if changed { format!("Back to {} own waves.", own) } else { format!("{} waves were already the mode's own.", own) }, "status": waves_status(&f)?}))
+        let mut v = json!({"ok": true, "changed": changed, "status": waves_status(&f)?});
+        let m = if changed {
+            waves_msg(&r.mode, Msg::new("tools.creatures.backToLastStandWaves", "Back to Last Stand's own waves."), Msg::new("tools.creatures.backToWaves", "Back to {{mode}}'s own waves."))
+        } else {
+            waves_msg(&r.mode, Msg::new("tools.creatures.lastStandWavesOwn", "Last Stand's waves were already the mode's own."), Msg::new("tools.creatures.wavesOwn", "{{mode}}'s waves were already the mode's own."))
+        };
+        m.put(&mut v, "message");
+        Ok(v)
     })
     .await
 }
@@ -4058,7 +4110,7 @@ mod tests {
         let ini = "[my_runner]\nbase = runner\nhp = 70\n\n[runner_x]\nbase = my_runner\n\n[zombie]\nhp = 120\n; >>> from mode-123\n; types: jo.ghoul\n[jo.ghoul]\nbase = zombie\n; <<< end mode-123\n";
         let n = type_names_with(ini, &HashMap::new(), &|_| None);
         assert_eq!(n["own"], json!(["my_runner", "runner_x"]));
-        assert_eq!(n["installed"], json!([{"name": "jo.ghoul", "label": "ghoul by jo", "from": ["mode-123"]}]));
+        assert_eq!(n["installed"], json!([{"name": "jo.ghoul", "label": "ghoul by jo", "label_key": "tools.creatures.label.by", "label_args": {"author": "jo", "name": "ghoul"}, "from": ["mode-123"]}]));
         // "<type> by <author>": the library's author, else the member id of a gb<id> namespace
         let lib: HashMap<String, (String, i64)> = [("mod-5".to_string(), ("Jo Smith".to_string(), 123)), ("mod-6".to_string(), ("Carrier".to_string(), 999))].into_iter().collect();
         let nobody = |_: i64| None;

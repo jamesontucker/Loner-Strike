@@ -51,7 +51,7 @@ function StepRow({ s }: { s: BotStep }) {
       <span className="ins-step-mark" aria-hidden="true">{s.state === "running" ? <span className="spinner" /> : mark}</span>
       <span className="ins-step-label">{label}</span>
       {s.seconds != null && s.state !== "waiting" && <span className="ins-step-time mono">{clock(s.seconds)}</span>}
-      {s.note && <span className="ins-step-note">{s.note}</span>}
+      {s.note && <span className="ins-step-note">{serverText(s, "note")}</span>}
     </li>
   );
 }
@@ -160,8 +160,8 @@ export function BotTestPanel() {
           <ul className="ins-steps">
             {run.steps.map((s) => <StepRow key={s.id} s={s} />)}
           </ul>
-          {run.state === "running" && run.detail && <p className="small-note muted">{run.detail}</p>}
-          {run.error && <p className="small-note tools-warn">{run.error}</p>}
+          {run.state === "running" && run.detail && <p className="small-note muted">{serverText(run, "detail")}</p>}
+          {run.error && <p className="small-note tools-warn">{serverText(run, "error")}</p>}
           {run.state === "running" && <BusyButton className="btn small" busy={stopping} label={tx("stop")} busyLabel={tx("stopping")} onClick={stop} />}
         </div>
       )}
@@ -242,7 +242,7 @@ export function BotTestPanel() {
                   <li key={i}>
                     <button type="button" className={`ins-hot-item ${h.kind}`} onClick={() => look(h)} title={tx("flyThere")}>
                       <span className="ins-hot-kind">{tx(`kind_${h.kind}`)}</span>
-                      <span>{h.text}</span>
+                      <span>{serverText(h, "text")}</span>
                     </button>
                   </li>
                 ))}
@@ -254,7 +254,7 @@ export function BotTestPanel() {
               <summary>{tx("whatTheSimSaid")}</summary>
               <ul>
                 {res.findings.map((f, i) => (
-                  <li key={i} className={`small-note ${f.level === "bad" ? "tools-warn" : ""}`}>{f.text}</li>
+                  <li key={i} className={`small-note ${f.level === "bad" ? "tools-warn" : ""}`}>{serverText(f, "text")}</li>
                 ))}
               </ul>
             </details>

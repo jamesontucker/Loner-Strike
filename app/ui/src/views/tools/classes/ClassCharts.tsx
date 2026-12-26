@@ -7,7 +7,7 @@
 
 import { useState } from "react";
 import type { Stats, Viz } from "./classesApi";
-import { tr, type Vars } from "../../../i18n";
+import { serverText, tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "classes");
 
 type Measure = "speedKnife" | "speedRifle" | "ehp" | "jumpHeight" | "knockback";
@@ -79,7 +79,7 @@ export function StatCompare({ viz }: { viz: Viz }) {
           </button>
         </span>
       </div>
-      <p className="cs-note">{viz.summary}</p>
+      <p className="cs-note">{serverText(viz, "summary")}</p>
       {table ? (
         <div className="ws-offers-wrap">
           <table className="ws-viz-table">

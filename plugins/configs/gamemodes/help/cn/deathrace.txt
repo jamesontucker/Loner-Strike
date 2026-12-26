@@ -1,13 +1,13 @@
 DEATH RACE
 
- Everyone races the course with a knife. Touch a crate to break it:
- speed, gravity, godmode, health, armor, a grenade or a 3-bullet uzi.
- Keep off the death crates. Freeze, drug and shake crates slow you down.
- The first to press the finish button wins; so does the last runner alive.
+ 所有人拿刀跑赛道。碰到箱子就会把它打破，得到其中一种：
+ 速度、重力、无敌、血量、护甲、一颗手雷或只有 3 发子弹的 UZI。
+ 别碰死亡箱。冰冻、迷幻和震动箱会让你变慢。
+ 第一个按下终点按钮的人获胜；最后一个活着的跑者也算赢。
 
- /checkpoint  back to your checkpoint (with Reincarnation on)
- /respawn     back in the race (with Reincarnation on)
+ /checkpoint  回到检查点（开启“原地复活”时）
+ /respawn     回到比赛中（开启“原地复活”时）
 
- Respawning and slipstream are in F3 > Match settings.
+ 复活和尾流加速在 F3 > 比赛设置 里。
 
-/help general  the menu and voting   /help addons  add-ons
+/help general  菜单和投票   /help addons  扩展

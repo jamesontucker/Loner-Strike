@@ -90,8 +90,8 @@ pub fn decode_picture(bytes: &[u8], format: Option<image::ImageFormat>, max_side
     limits.max_alloc = Some(MAX_PICTURE_ALLOC);
     r.limits(limits);
     r.decode().map_err(|e| match e {
-        image::ImageError::Limits(_) => format!("That picture is too big: {w}×{h} — it needs too much memory to open."),
-        _ => "That picture looks damaged. Try saving it again, or pick another.".into(),
+        image::ImageError::Limits(_) => crate::i18n::Msg::new("caps.pictureNeedsMemory", "That picture is too big: {{width}}×{{height}} — it needs too much memory to open.").arg("width", &w).arg("height", &h).en(),
+        _ => crate::i18n::Msg::new("caps.pictureDamaged", "That picture looks damaged. Try saving it again, or pick another.").en(),
     })
 }
 

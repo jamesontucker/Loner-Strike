@@ -467,7 +467,7 @@ pub fn register(address: &str) -> Result<(), String> {
     if v["ok"].as_bool() == Some(true) {
         Ok(())
     } else {
-        Err(v["error"].as_str().unwrap_or("The server list said no.").to_string())
+        Err(v["error"].as_str().map(str::to_string).unwrap_or_else(|| crate::i18n::Msg::new("browser.listSaidNo", "The server list said no.").en()))
     }
 }
 

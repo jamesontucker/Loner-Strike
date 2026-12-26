@@ -6,7 +6,13 @@ import { create } from "zustand";
 import type { Vec3 } from "../viewer/coords";
 import * as api from "./editorApi";
 import type { Checks, CmdResult, Doc, DocChanges, DocState, MeshBrush, MeshFace, MeshUpdate } from "./editorApi";
-import { serverList, serverText, tr } from "../../../i18n";
+import { serverList, serverText, SOURCE, tr, useLang } from "../../../i18n";
+
+/** An undo step's name for "Undid …" (translated by its key; lower case in English, as before). */
+const stepName = (r: { label?: string | null }): string => {
+  const t = serverText(r, "label");
+  return useLang.getState().lang === SOURCE ? t.toLowerCase() : t;
+};
 
 export type ToolId = "select" | "move" | "rotate" | "scale" | "vertex" | "box" | "shape" | "clip" | "entity" | "texture" | "measure" | "hint" | "terrain" | "ramp" | "decal"; // decal: 2.0 (editor parity)
 export type ShapeKind = "cylinder" | "wedge" | "spike" | "sphere" | "arch" | "cone" | "torus"; // Parity A: cone, torus
@@ -489,7 +495,7 @@ export const useEditor = create<EditorState>((set, get) => ({
       await get().syncMeshes(() => {
         if (r.state) mergeState(r.state);
         if (!get().applyChanges(r.changes)) catchUp = true; // P5 (perf)
-        if (r.label) get().notify(tr("editor:store.undid", { what: r.label.toLowerCase() }));
+        if (r.label) get().notify(tr("editor:store.undid", { what: stepName(r) }));
         if (!catchUp) settle();
       });
       if (catchUp) await get().catchUp();
@@ -518,7 +524,7 @@ export const useEditor = create<EditorState>((set, get) => ({
       await get().syncMeshes(() => {
         if (r.state) mergeState(r.state);
         if (!get().applyChanges(r.changes)) catchUp = true; // P5 (perf)
-        if (r.label) get().notify(tr("editor:store.redid", { what: r.label.toLowerCase() }));
+        if (r.label) get().notify(tr("editor:store.redid", { what: stepName(r) }));
         if (!catchUp) settle();
       });
       if (catchUp) await get().catchUp();

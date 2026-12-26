@@ -1,0 +1,10 @@
+ZOMBIE PLAGUE
+
+ Vienas žaidėjas tampa zombiu ir užkrečia kitus. Žmonės laimi,
+ jei išgyvena iki raundo pabaigos; zombiai, jei užkrečia visus.
+ Specialūs raundai: Nemesis, Survivor ir kiti.
+
+ zpmenu  Zombie Plague meniu (ginklai, extra daiktai, klasės)
+ Ammo packais perki extra daiktus; jų gauni žaisdamas.
+
+/help general  meniu ir balsavimas   /help addons  priedai

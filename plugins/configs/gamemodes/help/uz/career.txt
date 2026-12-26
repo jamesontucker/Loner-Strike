@@ -1,0 +1,8 @@
+TOUR OF DUTY (Condition Zero)
+
+ Missiya to‘plamlari Condition Zero'ning Tour of Duty ekranida
+ tanlanadi. Missiyalar paytida o‘yin rejimlari o‘zi pauzaga
+ tushadi va oddiy o‘yin o‘ynasang, qaytib keladi.
+ F3 dagi bot sozlamalari missiyalarda ham ishlaydi.
+
+/help general  menyu va ovoz berish

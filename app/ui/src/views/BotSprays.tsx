@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { tr } from "../i18n";
+import { serverText, tr } from "../i18n";
 import { getJson, postJson } from "../api";
 import { BusyButton, useConfirm } from "../ui";
 
@@ -40,7 +40,7 @@ export function BotSprays() {
     setMsg(null);
     const r = await run().catch(() => ({ error: tr("bots:sprays.saveFailed") }) as { error: string });
     setBusy(null);
-    if (r.error) setMsg({ text: r.error, err: true });
+    if (r.error) setMsg({ text: serverText(r), err: true });
     else if (done) setMsg({ text: done, err: false });
     await load();
   };
@@ -60,7 +60,7 @@ export function BotSprays() {
       const name = f.name.replace(/\.[^.]+$/, "").slice(0, 32);
       const r = await postJson<{ ok?: boolean; error?: string; on?: boolean }>("/api/botsprays/add", { name, image }).catch(() => ({ error: tr("bots:sprays.saveFailed") }) as { error: string; on?: boolean });
       if (r.error) {
-        setMsg({ text: `${f.name}: ${r.error}`, err: true });
+        setMsg({ text: `${f.name}: ${serverText(r)}`, err: true });
         break;
       }
       added++;
@@ -76,12 +76,12 @@ export function BotSprays() {
     <div className="bot-sprays">
       <h4>{tr("bots:sprays.title")}</h4>
       <p className="muted small-note">{tr("bots:sprays.note", { max })}</p>
-      {d.error && <p className="err-text small-note">{d.error}</p>}
+      {d.error && <p className="err-text small-note">{serverText(d)}</p>}
       <ul className="bot-spray-grid">
         {items.map((s) => (
           <li key={s.file} className={`bot-spray${s.on ? "" : " off"}`}>
             {s.preview ? <img src={s.preview} alt="" width={64} height={64} /> : <span className="bot-spray-none" aria-hidden="true" />}
-            <span className="bot-spray-name" title={s.name}>{s.name}</span>
+            <span className="bot-spray-name" title={s.name}>{s.sample ? serverText({ m: s.name, m_key: "botsprays.logo" }, "m") : s.name}</span>
             <span className="muted small-note">{s.sample ? tr("bots:sprays.sample") : tr("bots:sprays.yours")}</span>
             <div className="bot-spray-actions">
               <BusyButton

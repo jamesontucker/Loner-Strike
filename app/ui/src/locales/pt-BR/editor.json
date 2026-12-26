@@ -367,7 +367,13 @@
     "compilingName": "Compilando {{name}}",
     "joining": "Entrando…",
     "noGameTitle": "Compilar precisa do jogo",
-    "noGameNeed": "O compilador usa as texturas do próprio jogo, e o Playtest abre seu mapa no jogo, então os dois precisam do Counter-Strike 1.6 ou do Condition Zero neste computador. Enquanto isso você pode continuar construindo e salvando o mapa."
+    "noGameNeed": "O compilador usa as texturas do próprio jogo, e o Playtest abre seu mapa no jogo, então os dois precisam do Counter-Strike 1.6 ou do Condition Zero neste computador. Enquanto isso você pode continuar construindo e salvando o mapa.",
+    "problemCount_one": "{{count}} problema",
+    "problemCount_many": "{{count}} problemas",
+    "problemCount_other": "{{count}} problemas",
+    "warningCount_one": "{{count}} aviso",
+    "warningCount_many": "{{count}} avisos",
+    "warningCount_other": "{{count}} avisos"
   },
   "componentPanel": {
     "searchComponents": "Buscar componentes",
@@ -1045,7 +1051,11 @@
       "path": "Caminho",
       "area": "Área",
       "spot": "Ponto"
-    }
+    },
+    "needsTag_one": "falta {{count}}",
+    "needsTag_many": "faltam {{count}}",
+    "needsTag_other": "faltam {{count}}",
+    "readyTag": "pronto"
   },
   "layout": {
     "whatTheColorsMean": "O que as cores significam",
@@ -2051,7 +2061,7 @@
     "hide": "Ocultar",
     "isolate": "Isolar",
     "delete": "Excluir",
-    "mapSettings": "Configurações do mapa",
+    "mapSettings": "Propriedades do mapa",
     "mapProperties": "Propriedades do mapa…",
     "entityReport": "Relatório de entidades…",
     "sky": "Céu",

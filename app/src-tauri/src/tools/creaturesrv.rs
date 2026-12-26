@@ -259,13 +259,28 @@ pub fn carry_types(local_game: &Path, game: &str, server_game: &Path, id: &str, 
     new.iter_mut().for_each(|b| b.note_sums(server_game, &wrote));
     blocks.append(&mut new);
     let text = cp::join_blocks(&user, &blocks);
-    crate::safety::before(TOOL, &format!("Add {what} to a server"), &server_ini_path);
+    crate::safety::before(TOOL, &add_why(what), &server_ini_path);
     if let Some(d) = server_ini_path.parent() {
         std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("tools.creaturepack.couldntSaveCreaturesIni", "Couldn't save creatures.ini ({{reason}}).").arg("reason", &e).en())?;
     }
     crate::sys::make_writable(&server_ini_path);
     crate::sys::write_game_text_atomic(&server_ini_path, &text).map_err(|e| crate::i18n::Msg::new("tools.creaturepack.couldntSaveCreaturesIni", "Couldn't save creatures.ini ({{reason}}).").arg("reason", &e).en())?;
     Ok(json!({"types": types, "kept": kept, "skipped": skipped}))
+}
+
+/// carry_types' line in History ("Add {what} to a server"), one message for each caller's `what`.
+fn add_why(what: &str) -> String {
+    match what {
+        "custom weapons' creatures" => crate::i18n::Msg::new("tools.creaturesrv.history.addWeaponsCreatures", "Add custom weapons' creatures to a server").en(),
+        "your creatures" => crate::i18n::Msg::new("tools.creaturesrv.history.addYours", "Add your creatures to a server").en(),
+        "a standalone export" => crate::i18n::Msg::new("tools.creaturesrv.history.addExport", "Add a standalone export to a server").en(),
+        "a mode's creatures" => crate::i18n::Msg::new("tools.creaturesrv.history.addModeCreatures", "Add a mode's creatures to a server").en(),
+        "player classes' creatures" => crate::i18n::Msg::new("tools.creaturesrv.history.addClassesCreatures", "Add player classes' creatures to a server").en(),
+        w => match w.strip_suffix("'s creatures") {
+            Some(map) => crate::i18n::Msg::new("tools.creaturesrv.history.addMapCreatures", "Add {{map}}'s creatures to a server").arg("map", map).en(),
+            None => format!("Add {w} to a server"),
+        },
+    }
 }
 
 /// Takes the blocks of maps that aren't on the server any more off it. True when something went.

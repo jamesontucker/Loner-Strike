@@ -178,8 +178,9 @@ The radio, in the app and on the website, plays the stations' own streams; nothi
 | [Play](https://github.com/google/fonts/tree/main/ofl/play) (titles in the app in languages other than English) | Jonas Hecksher (Playtypes) | SIL Open Font License 1.1 |
 | [Roboto Condensed](https://fonts.google.com/specimen/Roboto+Condensed) (Cyrillic and Greek text in the app) | Christian Robertson (Google) | SIL Open Font License 1.1 |
 | [Noto Sans](https://github.com/notofonts) Georgian, Armenian, Thai and Devanagari (the app's last fallback for those scripts, from @fontsource-variable 5.3.0) | The Noto Project Authors | SIL Open Font License 1.1 |
+| [Noto Sans](https://github.com/notofonts/latin-greek-cyrillic) SemiCondensed 400, 600 and 700, Latin, Cyrillic and Greek only (letters on share cards that Barlow doesn't have; static instances cut from Google Fonts' variable Noto Sans) | The Noto Project Authors | SIL Open Font License 1.1 |
 
-The website and the app each carry their own copies of the fonts (the app's are in `app/ui/public/fonts`, with the OFL text beside them), so neither contacts Google Fonts and the app looks the same offline. Share cards are drawn with the same fonts (TTF copies of Barlow and Big Shoulders, the Counter-Strike font and Play, in `app/src-tauri/src/share/fonts` with the OFL texts).
+The website and the app each carry their own copies of the fonts (the app's are in `app/ui/public/fonts`, with the OFL text beside them), so neither contacts Google Fonts and the app looks the same offline. Share cards are drawn with the same fonts (TTF copies of Barlow and Big Shoulders, the Counter-Strike font and Play, plus the Noto Sans subset for Cyrillic and Greek, in `app/src-tauri/src/share/fonts` with the OFL texts); Chinese, Japanese, Korean, Thai, Arabic, Hebrew and other scripts on a card come from the fonts already on the computer, none are bundled.
 
 ## Libraries
 The app is built with these, among many smaller ones. Every Rust crate and npm package, with its version, is in `app/src-tauri/Cargo.lock` and `app/ui/package-lock.json`, and each one's license is in its package.

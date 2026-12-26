@@ -1,0 +1,12 @@
+COURSES
+
+ Conduis ou cours jusqu'à l'arrivée, ou fais les tours d'un circuit.
+ L'ordre d'arrivée est à l'écran : le vainqueur gagne 3 points, le
+ deuxième 2, tous les autres qui finissent 1.
+
+ /race   le classement
+
+ Les tours, les combats entre coureurs et l'attente après le vainqueur
+ sont dans F3 > Paramètres du match.
+
+/help general  le menu et les votes   /help addons  add-ons

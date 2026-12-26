@@ -17,7 +17,14 @@ import { OrderFiles } from "./OrderFiles";
 
 export type Model = { id: string; name: string; size: number; speed: string; good_at: string; credit: string; page: string; mode: string; downloaded: boolean; tier?: string; local?: boolean; langs?: string[] };
 export type Download = { id: string; percent: number; got?: number; total?: number; done: boolean; error: string | null; turn_on?: string[]; choose?: string[] } | null;
-export type Status = { state: "off" | "waiting" | "starting" | "ready" | "failed" | "missing"; reason: string | null; running: string | null; trial: boolean };
+export type Status = { state: "off" | "waiting" | "starting" | "ready" | "failed" | "missing"; reason: string | null; running: string | null; trial: boolean; model_name?: string; why?: string; retry?: { text: string | null } };
+
+/** Why the model isn't working, translated: "{model}: {why}" and when it starts again (status_for) */
+export function failReason(s: Pick<Status, "reason" | "model_name" | "why" | "retry">): string {
+  if (s.why === undefined) return s.reason ?? "";
+  const when = s.retry?.text ? ` ${serverText(s.retry, "text")}` : "";
+  return `${s.model_name ?? ""}: ${serverText(s, "why")}${when}`;
+}
 /** One of the two models to pick from: Light or Full. */
 export type TierOption = { tier: "light" | "full"; model: string; name: string; size: number; downloaded: boolean; local?: boolean; recommended: boolean; slow: boolean };
 /** The Light/Full choice for one place (your game, a server): only shown with both there. */
@@ -101,7 +108,7 @@ export function ModelChoice({ choice, target, download, busy, disabled, machine,
 export const waitsForDownload = (d: ScInfo | undefined, target: string) => downloading(d) && !!d?.download?.turn_on?.includes(target);
 
 function statusLine(s: Status, enabled: boolean): Line {
-  if (s.state === "failed") return { text: tr("bots:smartChat.notWorking", { reason: s.reason ?? "" }), tone: "err" };
+  if (s.state === "failed") return { text: tr("bots:smartChat.notWorking", { reason: failReason(s) }), tone: "err" };
   if (s.state === "ready") return { text: s.trial && !enabled ? tr("bots:smartChat.readyTrial") : tr("bots:smartChat.ready"), tone: "ok" };
   if (s.state === "starting") return { text: tr("bots:smartChat.starting"), tone: "", spin: true };
   if (s.state === "waiting") return { text: tr("bots:smartChat.waiting"), tone: "" };
@@ -444,7 +451,7 @@ export function TryIt({ info, onClose }: { info: ScInfo; onClose: () => void }) 
         )}
         <p className={`sc-status ${failed ? "err" : ready ? "ok" : ""}`} aria-live="polite">
           {failed ? (
-            tr("bots:smartChat.notWorkingShort", { reason: s.reason ?? "" })
+            tr("bots:smartChat.notWorkingShort", { reason: failReason(s) })
           ) : ready ? (
             tr("bots:smartChat.readyShort")
           ) : (

@@ -82,8 +82,8 @@ pub fn picture(data: &str) -> Result<RgbaImage, String> {
     Ok(r
         .decode()
         .map_err(|e| match e {
-            image::ImageError::Limits(_) => format!("A picture is too big: {MAX_PICTURE} pixels each way at most."),
-            _ => "A picture looks damaged. Save it again, or pick another.".to_string(),
+            image::ImageError::Limits(_) => crate::i18n::Msg::new("tools.spritemaker.pictureTooBig", "A picture is too big: {{max}} pixels each way at most.").arg("max", MAX_PICTURE).en(),
+            _ => crate::i18n::Msg::new("tools.spritemaker.pictureDamaged", "A picture looks damaged. Save it again, or pick another.").en(),
         })?
         .to_rgba8())
 }

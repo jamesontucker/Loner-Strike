@@ -1,0 +1,7 @@
+KREEDZ (arrampicata)
+
+ Scala la mappa contro il tempo, con checkpoint e una top 15.
+
+ /menu   il menu di arrampicata: checkpoint, timer, top 15
+
+/help general  il menu e le votazioni   /help addons  add-on

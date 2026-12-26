@@ -354,7 +354,11 @@
     "compilingName": "{{name}} wordt gecompileerd",
     "joining": "Bezig met joinen…",
     "noGameTitle": "Compileren heeft het spel nodig",
-    "noGameNeed": "De mapcompiler bouwt met de eigen textures van het spel, en Playtest opent je map in het spel, dus voor allebei moet Counter-Strike 1.6 of Condition Zero op deze computer staan. Je kunt je map intussen gewoon bouwen en opslaan."
+    "noGameNeed": "De mapcompiler bouwt met de eigen textures van het spel, en Playtest opent je map in het spel, dus voor allebei moet Counter-Strike 1.6 of Condition Zero op deze computer staan. Je kunt je map intussen gewoon bouwen en opslaan.",
+    "problemCount_one": "{{count}} probleem",
+    "problemCount_other": "{{count}} problemen",
+    "warningCount_one": "{{count}} waarschuwing",
+    "warningCount_other": "{{count}} waarschuwingen"
   },
   "componentPanel": {
     "searchComponents": "Componenten zoeken",
@@ -1005,7 +1009,10 @@
       "path": "Pad",
       "area": "Gebied",
       "spot": "Plek"
-    }
+    },
+    "needsTag_one": "{{count}} nodig",
+    "needsTag_other": "{{count}} nodig",
+    "readyTag": "klaar"
   },
   "layout": {
     "whatTheColorsMean": "Wat de kleuren betekenen",
@@ -1987,7 +1994,7 @@
     "hide": "Verbergen",
     "isolate": "Isoleren",
     "delete": "Wissen",
-    "mapSettings": "Mapinstellingen",
+    "mapSettings": "Mapeigenschappen",
     "mapProperties": "Mapeigenschappen…",
     "entityReport": "Entityrapport…",
     "sky": "Lucht",

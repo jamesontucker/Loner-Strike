@@ -31,7 +31,7 @@ Ten axes, small integers, from a stable seed (the bot's name; a regular keeps th
 | humor | 0 none, 1 dry, 2 goofy, 3 troll |
 | age | 0 kid, 1 teen, 2 adult, 3 old-timer |
 | skill | 0 newbie, 1 average, 2 good, 3 ex-clan |
-| region | us, uk, de, se, pl, ru, br, fr, nl, es, au, fi, dk |
+| region | us, uk, de, se, pl, ru, br, fr, nl, es, au, fi, dk, lv, tr, ua, cn, ro, bg, rs, hr, cz, sk, hu, lt, it, pt, kz, az, uz, vn, id, mn, gr, ee, by, ph, my, tw, jp, kr, th (2.0.1: every country with bot chat, and Thailand, whose bots type English since the game can't draw Thai; `[weights]` reads them in this order, and a people.ini from before 2.0.1 with 13 weights never rolls the ones after dk). A bot that types another language is from where it's spoken. Each country has its cities (gm_botchat's persona, `{city}`), English lines for a bot from there (`region=hu\|...`), first names in `[names]` and handles in regular_names.ini |
 | role | 0 regular, 1 drifter, 2 admin-wannabe, 3 clan member, 4 afk-er |
 | hobby | two of people.ini's `[hobbies]` (Loner-Strike's 16: wc3, wow, halo, school, work, cars, music, lan, cz, source, awp, sleep, food, girlfriend, footy, metal; and 2.0's 34, from starcraft to dog; see Hobbies below) |
 

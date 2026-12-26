@@ -1,0 +1,10 @@
+DOPLŇKY - zapínají se v F3 > Doplňky
+
+ Hák s lanem          nabinduj klávesu na +hook (bind v +hook) a drž ji
+ Padák                drž skok, když padáš
+ Hod kostkou          /rtd pro náhodný buff nebo prokletí
+ Hudba na konci kola  /music ti ji zapne nebo vypne
+ Zvuky z Quake        first blood, multi killy a další
+ Ultimate gore        krev, kusy těl a cákance
+
+/help  nápověda k režimu     /help general  menu a hlasování

@@ -157,7 +157,8 @@ export default function PluginStudio(_: ToolProps) {
         if (!keep) savedText.set(k, f.text);
         encodingOf.set(k, f.encoding);
         ed.current.show(k, keep ? null : f.text, !!f.readOnly);
-        setOpen({ folder, name, encoding: f.encoding, readOnly: f.readOnly, reset: f.reset, resetHint: f.resetHint, history: f.history });
+        // (why it's read only and how to put it back, in the current language)
+        setOpen({ folder, name, encoding: f.encoding, readOnly: f.readOnly ? serverText(f, "readOnly") : f.readOnly, reset: f.reset, resetHint: f.resetHint ? serverText(f, "resetHint") : f.resetHint, history: f.history });
         const r = lastResult.get(k) ?? null;
         setResult(r);
         markers(r);
@@ -197,10 +198,10 @@ export default function PluginStudio(_: ToolProps) {
     setIo("import");
     try {
       const p = await importPick();
-      if (p.error) return toast(p.error, true);
+      if (p.error) return toast(serverText(p), true);
       if (p.cancelled || !p.id || !p.files) return;
       const ok = p.files.filter((f) => !f.problem);
-      const refused = p.files.filter((f) => f.problem).map((f) => f.problem);
+      const refused = p.files.filter((f) => f.problem).map((f) => serverText(f, "problem"));
       if (!ok.length) return toast(refused.join(" ") || tx("nothingImport"), true);
       const taken = new Set(ok.map((f) => f.name.toLowerCase()));
       const have = new Set((ov.data?.folders.find((f) => f.id === "mine")?.files ?? []).map((f) => f.name.toLowerCase()));
@@ -511,7 +512,7 @@ export default function PluginStudio(_: ToolProps) {
   return (
     <div className="ps">
       <DraftBanner<{ game?: string; files?: DraftFile[] }> tool="plugins" hidden={!editorReady || dirty.size > 0} onRecover={recover} />
-      {!data.compiler && data.compilerProblem && <p className="ps-note warn"><Trans t={tx} k="youCanStillWriteAnd" vars={{ compilerProblem: data.compilerProblem }} /></p>}
+      {!data.compiler && data.compilerProblem && <p className="ps-note warn"><Trans t={tx} k="youCanStillWriteAnd" vars={{ compilerProblem: serverText(data, "compilerProblem") }} /></p>}
       <div className="ps-main">
         <aside id="ps-files" className={`ps-files panel${filesOpen ? " open" : ""}`} aria-label={tx("pluginFiles")}>
           <div className="ps-files-head">
@@ -652,7 +653,7 @@ export default function PluginStudio(_: ToolProps) {
         tool="plugins"
         play={{
           run: () => void run("try"),
-          reason: !open ? tr("nav:crossLink.testInPlayNoPlugin") : !isSource ? tx("openPluginSmaCompile") : open.readOnly ? tx("fileReadSaveCopy") : !data.compiler ? (data.compilerProblem ?? undefined) : undefined,
+          reason: !open ? tr("nav:crossLink.testInPlayNoPlugin") : !isSource ? tx("openPluginSmaCompile") : open.readOnly ? tx("fileReadSaveCopy") : !data.compiler ? (data.compilerProblem ? serverText(data, "compilerProblem") : undefined) : undefined,
           busy: busy === "try",
           busyLabel: WORKING().try,
           info: tx("compilePutGameRestart"),
@@ -667,7 +668,7 @@ export default function PluginStudio(_: ToolProps) {
         status={open?.readOnly ? <span className="tl-ab-state">{tx("read")}</span> : !open ? <span className="tl-ab-state">{tx("noFileOpen")}</span> : undefined}
         save={open && !open.readOnly ? { onClick: () => saveNow(), busyLabel: WORKING().save } : null}
         actions={[
-          { label: tx("compile"), busyLabel: WORKING().compile, onClick: () => run("compile"), disabled: !isSource || !data.compiler, title: data.compiler ? tx("checkCompilerCtrlEnter", keyVars()) : data.compilerProblem ?? undefined },
+          { label: tx("compile"), busyLabel: WORKING().compile, onClick: () => run("compile"), disabled: !isSource || !data.compiler, title: data.compiler ? tx("checkCompilerCtrlEnter", keyVars()) : data.compilerProblem ? serverText(data, "compilerProblem") : undefined },
           { label: tx("take"), busyLabel: WORKING().stop, onClick: stop, hidden: !isTrying },
         ]}
         publish={{ disabled: true, title: tx("publishNo"), onClick: () => undefined }}

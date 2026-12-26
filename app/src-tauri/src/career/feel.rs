@@ -288,6 +288,15 @@ pub struct Contract {
     /// the night whose notes set it ("" for the standing goals): the result page says "set after
     /// the scrim vs …", as `why` is about that night, not tonight
     pub after: String,
+    /// text, done, rewardText and why as messages ({"key", "args"} each), so the panel shows them
+    /// translated (the plan's "i18n"; the game's file keeps the English)
+    pub words: Value,
+}
+
+/// A message's key and values, for the panel ({"key", "args"})
+fn words_of(m: &crate::i18n::Msg) -> Value {
+    let j = m.error_json();
+    json!({"key": j["error_key"], "args": j["error_args"]})
 }
 
 /// Your clan's last played night with coach notes (the recording that explains losses)
@@ -296,8 +305,19 @@ fn last_notes<'a>(c: &'a Career, before: &Night) -> Option<&'a Night> {
 }
 
 /// "1 trade", "3 trades" (C-025: "Done: 1 trades")
+#[allow(dead_code)]
 fn plural(count: u32, one: &str, many: &str) -> String {
     format!("{count} {}", if count == 1 { one } else { many })
+}
+
+/// "Kev opens 3 rounds" (a coach's goal, or a co-op friend's)
+fn opens_rounds(name: String, t: u32) -> crate::i18n::Msg {
+    crate::i18n::Msg::plural("career.feel.goal.opensRounds", "{{name}} opens {{count}} round", "{{name}} opens {{count}} rounds").arg("name", name).count(t)
+}
+
+/// "Kev opened 3 rounds"
+fn opened_rounds(name: String, t: u32) -> crate::i18n::Msg {
+    crate::i18n::Msg::plural("career.feel.goal.openedRounds", "{{name}} opened {{count}} round", "{{name}} opened {{count}} rounds").arg("name", name).count(t)
 }
 
 /// One or two goals (0 off, 1 light, 2 on), from the coach's notes of the last night
@@ -317,59 +337,86 @@ pub fn contracts(c: &Career, n: &Night, count: usize) -> Vec<Contract> {
     };
     let prev = last_notes(c, n);
     let after = prev.map(|p| p.id.clone()).unwrap_or_default();
-    let mk = |kind: &'static str, target: u32, who: &str, who_name: String, text: String, done: String, reward: &'static str, reward_text: String, from: &str, why: String| Contract { kind, target, who: who.into(), who_name, text, done, reward, reward_text, after: if from.is_empty() { String::new() } else { after.clone() }, from: from.into(), why };
+    use crate::i18n::Msg;
+    let mk = |kind: &'static str, target: u32, who: &str, who_name: String, text: Msg, done: Msg, reward: &'static str, reward_text: Msg, from: &str, why: Msg| Contract {
+        kind,
+        target,
+        who: who.into(),
+        who_name,
+        text: text.en(),
+        done: done.en(),
+        reward,
+        reward_text: reward_text.en(),
+        after: if from.is_empty() { String::new() } else { after.clone() },
+        from: from.into(),
+        why: why.en(),
+        words: json!({"text": words_of(&text), "done": words_of(&done), "rewardText": words_of(&reward_text), "why": words_of(&why)}),
+    };
+    // (the goals' words, the same English as before: "win 3 opening duels", "3 opening duels won")
+    let trade_deaths = |t: u32| Msg::plural("career.feel.goal.tradeDeaths", "trade {{count}} death", "trade {{count}} deaths").count(t);
+    let trades = |t: u32| Msg::plural("career.feel.goal.trades", "{{count}} trade", "{{count}} trades").count(t);
+    let caller_trust = || Msg::new("career.feel.reward.callerTrust", "your caller trusts you more");
+    let five_morale = || Msg::new("career.feel.reward.fiveMorale", "your five +morale");
+    let player_morale = |name: String| Msg::new("career.feel.reward.playerMorale", "{{name}} +morale").arg("name", name);
+    let anchor = || Msg::new("career.feel.reward.anchor", "\"Anchor of the week\" on your clan site");
+    let hold_site = |site: &str, t: u32| Msg::plural("career.feel.goal.holdSite", "hold {{site}} {{count}} time", "hold {{site}} {{count}} times").arg("site", site).count(t);
+    let site_held = |site: &str, t: u32| Msg::plural("career.feel.goal.siteHeld", "{{site}} held {{count}} time", "{{site}} held {{count}} times").arg("site", site).count(t);
+    let both_pistols = || Msg::new("career.feel.goal.bothPistols", "win both pistol rounds");
+    let both_pistols_won = || Msg::new("career.feel.goal.bothPistolsWon", "both pistol rounds won");
     if let Some(prev) = prev {
         let o = prev.result.as_ref().unwrap();
         for note in &o.coach {
             let a = &note.args;
             let s = |k: &str| a.get(k).map(|v| v.as_str().map(String::from).unwrap_or_else(|| v.to_string())).unwrap_or_default();
+            // (a count from the note, for a plural message)
+            let num = |k: &str| a.get(k).and_then(|v| v.as_i64().or_else(|| v.as_str().and_then(|x| x.parse().ok()))).unwrap_or(0);
             match note.key.as_str() {
                 "coach.costOpenings" => {
                     let t = scale(8);
-                    push(mk("opening", t, "", String::new(), format!("win {}", plural(t, "opening duel", "opening duels")), format!("{} won", plural(t, "opening duel", "opening duels")), "morale", "your five +morale".into(), &note.key, format!("Last time you lost {} of {} opening duels.", s("lost"), s("of"))));
+                    push(mk("opening", t, "", String::new(), Msg::plural("career.feel.goal.winOpenings", "win {{count}} opening duel", "win {{count}} opening duels").count(t), Msg::plural("career.feel.goal.wonOpenings", "{{count}} opening duel won", "{{count}} opening duels won").count(t), "morale", five_morale(), &note.key, Msg::new("career.feel.why.lostOpenings", "Last time you lost {{lost}} of {{of}} opening duels.").arg("lost", s("lost")).arg("of", s("of"))));
                 }
                 "coach.keepOpenings" => {
                     let id = s("id");
                     let t = scale(5);
-                    push(mk("opening", t, &id, name_of(&id), format!("{} opens {}", short(&id), plural(t, "round", "rounds")), format!("{} opened {}", short(&id), plural(t, "round", "rounds")), "morale", format!("{} +morale", short(&id)), &note.key, format!("{} won {} opening duels last time: keep it.", short(&id), s("won"))));
+                    push(mk("opening", t, &id, name_of(&id), opens_rounds(short(&id), t), opened_rounds(short(&id), t), "morale", player_morale(short(&id)), &note.key, Msg::new("career.feel.why.wonOpenings", "{{name}} won {{won}} opening duels last time: keep it.").arg("name", short(&id)).arg("won", s("won"))));
                 }
                 "coach.costPlace" | "coach.costPlaceAlone" => {
                     let t = scale(5);
-                    push(mk("trade", t, "", String::new(), format!("trade {}", plural(t, "death", "deaths")), plural(t, "trade", "trades"), "trust", "your caller trusts you more".into(), &note.key, format!("{} of you died at {} without a trade.", s("count"), s("place"))));
+                    push(mk("trade", t, "", String::new(), trade_deaths(t), trades(t), "trust", caller_trust(), &note.key, Msg::plural("career.feel.why.diedAt", "{{count}} of you died at {{place}} without a trade.", "{{count}} of you died at {{place}} without a trade.").arg("place", s("place")).count(num("count"))));
                 }
                 "coach.tryTiming" => {
                     let site = if s("place").contains('A') { "A" } else { "B" };
                     let t = scale(3);
-                    push(mk("siteheld", t, site, site.into(), format!("hold {site} {}", plural(t, "time", "times")), format!("{site} held {}", plural(t, "time", "times")), "site", "\"Anchor of the week\" on your clan site".into(), &note.key, format!("Their first kill came at {} between {} and {}.", s("place"), s("from"), s("to"))));
+                    push(mk("siteheld", t, site, site.into(), hold_site(site, t), site_held(site, t), "site", anchor(), &note.key, Msg::new("career.feel.why.firstKill", "Their first kill came at {{place}} between {{from}} and {{to}}.").arg("place", s("place")).arg("from", s("from")).arg("to", s("to"))));
                 }
                 // (the coach's newer notes: deaths nobody traded, a site they kept hitting, the pistol rounds)
                 "coach.tryTrades" => {
                     let t = scale(5);
-                    push(mk("trade", t, "", String::new(), format!("trade {}", plural(t, "death", "deaths")), plural(t, "trade", "trades"), "trust", "your caller trusts you more".into(), &note.key, format!("{} of your deaths weren't traded last time.", s("count"))));
+                    push(mk("trade", t, "", String::new(), trade_deaths(t), trades(t), "trust", caller_trust(), &note.key, Msg::plural("career.feel.why.untraded", "{{count}} of your deaths weren't traded last time.", "{{count}} of your deaths weren't traded last time.").count(num("count"))));
                 }
                 "coach.trySite" => {
                     let site = if s("site").contains('A') { "A" } else { "B" };
                     let t = scale(3);
-                    push(mk("siteheld", t, site, site.into(), format!("hold {site} {}", plural(t, "time", "times")), format!("{site} held {}", plural(t, "time", "times")), "site", "\"Anchor of the week\" on your clan site".into(), &note.key, format!("They hit {site} in {} of {} T rounds last time.", s("count"), s("of"))));
+                    push(mk("siteheld", t, site, site.into(), hold_site(site, t), site_held(site, t), "site", anchor(), &note.key, Msg::new("career.feel.why.siteHit", "They hit {{site}} in {{hit}} of {{of}} T rounds last time.").arg("site", site).arg("hit", s("count")).arg("of", s("of"))));
                 }
                 "coach.costPistol" => {
-                    push(mk("pistol", 2, "", String::new(), "win both pistol rounds".into(), "both pistol rounds won".into(), "morale", "your five +morale".into(), &note.key, "You lost a pistol round and the two after it last time.".into()));
+                    push(mk("pistol", 2, "", String::new(), both_pistols(), both_pistols_won(), "morale", five_morale(), &note.key, Msg::new("career.feel.why.lostPistol", "You lost a pistol round and the two after it last time.")));
                 }
                 "coach.tryForce" => {
-                    push(mk("pistol", 2, "", String::new(), "win both pistol rounds".into(), "both pistol rounds won".into(), "morale", "your five +morale".into(), &note.key, format!("{} force buys didn't pay last time.", s("count"))));
+                    push(mk("pistol", 2, "", String::new(), both_pistols(), both_pistols_won(), "morale", five_morale(), &note.key, Msg::plural("career.feel.why.forceBuys", "{{count}} force buy didn't pay last time.", "{{count}} force buys didn't pay last time.").count(num("count"))));
                 }
                 "coach.keepSide" => {
                     if s("side").contains("CT") {
-                        push(mk("defuse", 1, "", String::new(), "defuse the bomb once".into(), "a defuse".into(), "site", "a defuse in your scrapbook".into(), &note.key, format!("You won {} of {} CT rounds last time: finish them.", s("won"), s("of"))));
+                        push(mk("defuse", 1, "", String::new(), Msg::new("career.feel.goal.defuseOnce", "defuse the bomb once"), Msg::new("career.feel.goal.aDefuse", "a defuse"), "site", Msg::new("career.feel.reward.defuseScrapbook", "a defuse in your Scoreboards"), &note.key, Msg::new("career.feel.why.wonCt", "You won {{won}} of {{of}} CT rounds last time: close them out.").arg("won", s("won")).arg("of", s("of"))));
                     } else {
                         let t = scale(6);
-                        push(mk("plant", t, "", String::new(), format!("plant {}", plural(t, "bomb", "bombs")), plural(t, "plant", "plants"), "trust", "your caller trusts you more".into(), &note.key, format!("You won {} of {} T rounds last time: get the bomb down.", s("won"), s("of"))));
+                        push(mk("plant", t, "", String::new(), Msg::plural("career.feel.goal.plantBombs", "plant {{count}} bomb", "plant {{count}} bombs").count(t), Msg::plural("career.feel.goal.plants", "{{count}} plant", "{{count}} plants").count(t), "trust", caller_trust(), &note.key, Msg::new("career.feel.why.wonT", "You won {{won}} of {{of}} T rounds last time: get the bomb down.").arg("won", s("won")).arg("of", s("of"))));
                     }
                 }
                 "coach.keepBest" => {
                     let id = s("id");
                     let t = scale(8);
-                    push(mk("hs", t, &id, name_of(&id), format!("{} hits {}", short(&id), plural(t, "headshot", "headshots")), format!("{} hit {}", short(&id), plural(t, "headshot", "headshots")), "morale", format!("{} +morale", short(&id)), &note.key, format!("{} went {}-{} last time.", short(&id), s("k"), s("d"))));
+                    push(mk("hs", t, &id, name_of(&id), Msg::plural("career.feel.goal.hitsHeadshots", "{{name}} hits {{count}} headshot", "{{name}} hits {{count}} headshots").arg("name", short(&id)).count(t), Msg::plural("career.feel.goal.hitHeadshots", "{{name}} hit {{count}} headshot", "{{name}} hit {{count}} headshots").arg("name", short(&id)).count(t), "morale", player_morale(short(&id)), &note.key, Msg::new("career.feel.why.wentKd", "{{name}} went {{k}}-{{d}} last time.").arg("name", short(&id)).arg("k", s("k")).arg("d", s("d"))));
                 }
                 _ => {}
             }
@@ -377,8 +424,8 @@ pub fn contracts(c: &Career, n: &Night, count: usize) -> Vec<Contract> {
     }
     // (no notes yet, or not enough: the coach's standing goals)
     let t = scale(4);
-    push(mk("trade", t, "", String::new(), format!("trade {}", plural(t, "death", "deaths")), plural(t, "trade", "trades"), "trust", "your caller trusts you more".into(), "", "Nobody dies alone tonight.".into()));
-    push(mk("flashkill", 2, "", String::new(), "kill 2 flashed enemies".into(), "2 kills on flashed enemies".into(), "site", "a line on your clan site".into(), "", "Flash before you peek.".into()));
+    push(mk("trade", t, "", String::new(), trade_deaths(t), trades(t), "trust", caller_trust(), "", Msg::new("career.feel.why.nobodyAlone", "Nobody dies alone tonight.")));
+    push(mk("flashkill", 2, "", String::new(), Msg::new("career.feel.goal.flashKills2", "kill 2 flashed enemies"), Msg::new("career.feel.goal.flashKills2Done", "2 kills on flashed enemies"), "site", Msg::new("career.feel.reward.siteLine", "a line on your clan site"), "", Msg::new("career.feel.why.flashFirst", "Flash before you peek.")));
     out.truncate(count.min(2));
     out
 }
@@ -632,16 +679,21 @@ fn person_contracts(c: &Career, n: &Night, per: usize, out: &mut Vec<Contract>) 
             if given >= per || out.iter().any(|k| k.kind == kind) {
                 continue;
             }
+            use crate::i18n::Msg;
+            let p = |key: &'static str, one: &'static str, other: &'static str, t: u32| Msg::plural(key, one, other).arg("name", &short).count(t);
             let (t, text, done) = match kind {
-                "opening" => (scale(5), format!("{short} opens {}", plural(scale(5), "round", "rounds")), format!("{short} opened {}", plural(scale(5), "round", "rounds"))),
-                "multi" => (scale(3), format!("{short} gets 3+ kills in {}", plural(scale(3), "round", "rounds")), format!("{short} had {}", plural(scale(3), "big round", "big rounds"))),
-                "hs" => (scale(10), format!("{short} lands {}", plural(scale(10), "headshot kill", "headshot kills")), format!("{short} landed {}", plural(scale(10), "headshot", "headshots"))),
-                "trade" => (scale(4), format!("{short} trades {}", plural(scale(4), "death", "deaths")), format!("{short} traded {}", plural(scale(4), "death", "deaths"))),
-                "flashkill" => (scale(3), format!("{short} sets up {} on flashed enemies", plural(scale(3), "kill", "kills")), format!("{} on flashed enemies", plural(scale(3), "kill", "kills"))),
-                "plant" => (scale(4), format!("{short} plants {}", plural(scale(4), "bomb", "bombs")), format!("{short} planted {}", plural(scale(4), "bomb", "bombs"))),
-                _ => (scale(2), format!("{short} defuses {}", plural(scale(2), "bomb", "bombs")), format!("{short} defused {}", plural(scale(2), "bomb", "bombs"))),
+                "opening" => (scale(5), opens_rounds(short.clone(), scale(5)), opened_rounds(short.clone(), scale(5))),
+                "multi" => (scale(3), p("career.feel.goal.bigRoundsTodo", "{{name}} gets 3+ kills in {{count}} round", "{{name}} gets 3+ kills in {{count}} rounds", scale(3)), p("career.feel.goal.bigRounds", "{{name}} had {{count}} big round", "{{name}} had {{count}} big rounds", scale(3))),
+                "hs" => (scale(10), p("career.feel.goal.landsHeadshots", "{{name}} lands {{count}} headshot kill", "{{name}} lands {{count}} headshot kills", scale(10)), p("career.feel.goal.landedHeadshots", "{{name}} landed {{count}} headshot", "{{name}} landed {{count}} headshots", scale(10))),
+                "trade" => (scale(4), p("career.feel.goal.tradesDeaths", "{{name}} trades {{count}} death", "{{name}} trades {{count}} deaths", scale(4)), p("career.feel.goal.tradedDeaths", "{{name}} traded {{count}} death", "{{name}} traded {{count}} deaths", scale(4))),
+                "flashkill" => (scale(3), p("career.feel.goal.setsUpFlashKills", "{{name}} sets up {{count}} kill on flashed enemies", "{{name}} sets up {{count}} kills on flashed enemies", scale(3)), Msg::plural("career.feel.goal.flashKills", "{{count}} kill on flashed enemies", "{{count}} kills on flashed enemies").count(scale(3))),
+                "plant" => (scale(4), p("career.feel.goal.plantsBombs", "{{name}} plants {{count}} bomb", "{{name}} plants {{count}} bombs", scale(4)), p("career.feel.goal.plantedBombs", "{{name}} planted {{count}} bomb", "{{name}} planted {{count}} bombs", scale(4))),
+                _ => (scale(2), p("career.feel.goal.defusesBombs", "{{name}} defuses {{count}} bomb", "{{name}} defuses {{count}} bombs", scale(2)), p("career.feel.goal.defusedBombs", "{{name}} defused {{count}} bomb", "{{name}} defused {{count}} bombs", scale(2))),
             };
-            out.push(Contract { kind, target: t, who: id.clone(), who_name: name.clone(), text, done, reward: "morale", reward_text: format!("{short} +morale"), from: "coop".into(), why: "Tonight's contract for a friend in the five.".into(), after: String::new() });
+            let reward = Msg::new("career.feel.reward.playerMorale", "{{name}} +morale").arg("name", &short);
+            let why = Msg::new("career.feel.why.friendContract", "Tonight's contract for a friend in your starting five.");
+            let words = json!({"text": words_of(&text), "done": words_of(&done), "rewardText": words_of(&reward), "why": words_of(&why)});
+            out.push(Contract { kind, target: t, who: id.clone(), who_name: name.clone(), text: text.en(), done: done.en(), reward: "morale", reward_text: reward.en(), from: "coop".into(), why: why.en(), after: String::new(), words });
             given += 1;
         }
     }
@@ -782,7 +834,7 @@ pub fn plan(t: &Tonight, id: &str) -> Value {
     json!({
         "match": id,
         "features": t.features,
-        "contracts": t.contracts.iter().map(|k| json!({"kind": k.kind, "target": k.target, "who": k.who, "text": k.text, "done": k.done, "reward": k.reward, "rewardText": k.reward_text, "from": k.from, "why": k.why, "after": k.after})).collect::<Vec<_>>(),
+        "contracts": t.contracts.iter().map(|k| json!({"kind": k.kind, "target": k.target, "who": k.who, "text": k.text, "done": k.done, "reward": k.reward, "rewardText": k.reward_text, "from": k.from, "why": k.why, "after": k.after, "i18n": k.words})).collect::<Vec<_>>(),
         "milestones": t.milestones.iter().map(|m| json!({"who": m.who, "kind": m.kind, "before": m.before, "mark": m.mark, "title": m.title, "sub": m.sub})).collect::<Vec<_>>(),
         "hltv": {"base": t.hltv.0, "record": t.hltv.1},
         "ladder": t.ladder,
@@ -1059,7 +1111,7 @@ pub fn apply_contracts(c: &mut Career, night: &str) -> Vec<Value> {
             }
             _ => super::site::post(c, "coach", "feel.site.contract", json!({"text": k["done"]})),
         }
-        given.push(json!({"kind": k["kind"], "done": k["done"], "reward": k["reward"], "rewardText": k["rewardText"]}));
+        given.push(json!({"kind": k["kind"], "done": k["done"], "reward": k["reward"], "rewardText": k["rewardText"], "i18n": k["i18n"]}));
     }
     if let Some(n) = c.night_mut(night) {
         n.extra.insert("feelApplied".into(), json!(true));

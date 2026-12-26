@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { currentTarget, isAbort, targetSignal, useActivityStore } from "./store";
-import { tr, useLang } from "./i18n";
+import { serverText, tr, useLang } from "./i18n";
 
 export { currentTarget, isAbort };
 
@@ -142,7 +142,7 @@ export async function cmd(command: string, args: string[] = []): Promise<string>
   } catch {
     throw new Error(tr("common:shared.gameUnreachable"));
   }
-  if (!res.ok) throw new Error(res.error || tr("common:shared.gameRefused"));
+  if (!res.ok) throw new Error(serverText(res) || tr("common:shared.gameRefused"));
   // control characters (padding, CS chat colour codes) aren't text: a reply of only those is no reply
   // eslint-disable-next-line no-control-regex
   return (res.output || []).map((l) => l.replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, "").replace(/^\[Game Mode\]\s*/, "").trim()).filter(Boolean).join(" ");

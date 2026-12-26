@@ -126,7 +126,7 @@ pub fn carry(local_game: &Path, server_game: &Path, id: &str, want: &BTreeSet<St
         return Ok(json!({"types": [], "skipped": skipped, "weapons": weapons_v["types"]}));
     }
     let (wrote, kept) = copy_files(local_game, server_game, &files)?;
-    add_block(server_game, id, &names, &files, &wrote, &body, "Add your classes to a server")?;
+    add_block(server_game, id, &names, &files, &wrote, &body, &crate::i18n::Msg::new("tools.classes.history.sendYours", "Add your classes to a server").en())?;
     carry_creatures(local_game, server_game, id, &body)?;
     Ok(json!({"types": names, "kept": kept, "skipped": skipped, "weapons": weapons_v["types"], "weaponsKept": weapons_v["kept"]}))
 }
@@ -210,7 +210,7 @@ pub fn carry_used(local_game: &Path, server_game: &Path, id: &str, used: &BTreeS
         return Ok(json!({"types": [], "skipped": skipped}));
     }
     let (wrote, kept) = copy_files(local_game, server_game, &files)?;
-    add_block(server_game, id, &names, &files, &wrote, &body, "Add player classes to a server")?;
+    add_block(server_game, id, &names, &files, &wrote, &body, &crate::i18n::Msg::new("tools.classes.history.sendPlayerClasses", "Add player classes to a server").en())?;
     let creatures = carry_creatures(local_game, server_game, id, &body)?;
     Ok(json!({"types": names, "kept": kept, "skipped": skipped, "creatures": creatures}))
 }
@@ -294,7 +294,7 @@ pub fn send_listed(local_game: &Path, server_game: &Path, add: &[String], remove
     let on = if modes { on } else { vec![] };
     let (now, _) = modelists::plan(local_game, server_game, Kind::Classes, &on, &off);
     if planned.is_some_and(|p| p != now) {
-        return Err(modelists::MOVED_ON.into());
+        return Err(modelists::moved_on());
     }
     let mut v = send(local_game, server_game, add, remove)?;
     modelists::finish(&mut v, local_game, server_game, Kind::Classes, &on, &off, &now);
@@ -355,7 +355,7 @@ struct SendReq {
 async fn api_send_preview(State(st): State<Shared>, Query(a): Query<modelists::Ask>) -> Response {
     json_answer(
         blocking(move || {
-            let r: modelists::LookReq = serde_json::from_str(&a.q).map_err(|_| Fail::new(StatusCode::BAD_REQUEST, "That isn't a send."))?;
+            let r: modelists::LookReq = serde_json::from_str(&a.q).map_err(|_| Fail::new(StatusCode::BAD_REQUEST, crate::i18n::Msg::new("tools.studioSend.notASend", "That isn't a send.").en()))?;
             let g = source(&st)?;
             let list: Vec<Value> = targets(&g)
                 .iter()
@@ -417,9 +417,10 @@ async fn api_send(State(st): State<Shared>, h: HeaderMap, Json(r): Json<SendReq>
             let good = results.iter().filter(|x| x["ok"] == true).count();
             let removing = r.classes.is_empty();
             let message = match (good, results.len()) {
-                (0, _) => if removing { "Nothing was removed." } else { "Nothing was sent." }.to_string(),
-                (n, t) if n == t => format!("{} {n} server{}. {} from {} next map.", if removing { "Removed from" } else { "Sent to" }, if n == 1 { "" } else { "s" }, if removing { "It goes" } else { "They load it" }, if n == 1 { "its" } else { "their" }),
-                (n, t) => format!("{} {n} of {t} servers.", if removing { "Removed from" } else { "Sent to" }),
+                (0, _) => if removing { crate::i18n::Msg::new("tools.studioSend.nothingRemoved", "Nothing was removed.") } else { crate::i18n::Msg::new("tools.studioSend.nothingSent", "Nothing was sent.") }.en(),
+                (n, t) if n == t && removing => crate::i18n::Msg::plural("tools.studioSend.removedAll", "Removed from {{count}} server. It's gone from the server's next map on.", "Removed from {{count}} servers. It's gone from each server's next map on.").count(n).en(),
+                (n, t) if n == t => crate::i18n::Msg::plural("tools.studioSend.sentAll", "Sent to {{count}} server. The server loads it from its next map.", "Sent to {{count}} servers. They load it from their next map.").count(n).en(),
+                (n, t) => if removing { crate::i18n::Msg::new("tools.studioSend.removedSome", "Removed from {{done}} of {{total}} servers.") } else { crate::i18n::Msg::new("tools.studioSend.sentSome", "Sent to {{done}} of {{total}} servers.") }.arg("done", n).arg("total", t).en(),
             };
             Ok(json!({"ok": good > 0, "message": message, "results": results}))
         })

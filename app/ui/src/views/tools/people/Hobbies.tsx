@@ -9,7 +9,7 @@ import { useMemo, useState } from "react";
 import { BusyButton, Info } from "../../../ui";
 import { sectionLabel } from "../botchat/chatWords";
 import { errorText } from "../common/api";
-import { fmtLanguage, fmtList, fmtNumber, tr, useLang, type Vars } from "../../../i18n";
+import { fmtLanguage, fmtList, fmtNumber, serverText, tr, useLang, type Vars } from "../../../i18n";
 import { NumInput } from "../../../numInput";
 import { hobbyUses, hobbyWords, type Catalog, type Hobby, type HobbyEdits, type HobbyUses, type People, type Problem } from "./peopleApi";
 import { archLabel, HOBBY_GROUPS, hobbyGroup, hobbyGroupLabel, hobbyId, hobbyLabel, hobbyModsText, TRAIT_WORDS, word } from "./words";
@@ -195,7 +195,7 @@ export function Hobbies({ people, catalog, problems, saved, ownWords, edits, onC
         <ul className="pp-problems">
           {listProblems.map((p, i) => (
             <li key={i} className={p.error ? "pp-error" : "pp-warning"}>
-              {tr(p.error ? "problemFix" : "problemNote", { text: p.text }, "people")}
+              {tr(p.error ? "problemFix" : "problemNote", { text: serverText(p, "text") }, "people")}
             </li>
           ))}
         </ul>
@@ -323,7 +323,7 @@ function RemoveSheet({ name, uses }: { name: string; uses: HobbyUses }) {
   const nothing = !uses.kinds.length && !uses.pairs.length && !uses.named.length && !shipped.length && !uses.chat.mine.length && !uses.chat.words.length && !career.length && !friends.length;
   /** a long list of names: the first few, then how many more */
   const some = (names: string[]) => (names.length > 6 ? tx("namesAndMore", { list: fmtList(names.slice(0, 6)), n: names.length - 6 }) : fmtList(names));
-  const pair = (p: { key: string; value: string }) => (p.key === "hobby" ? hobbyLabel(p.value) : `${TRAIT_WORDS()[p.key]?.label ?? p.key}: ${word(p.value)}`);
+  const pair = (p: { key: string; value: string }) => (p.key === "hobby" ? hobbyLabel(p.value) : `${TRAIT_WORDS()[p.key]?.label ?? p.key}: ${word(p.value, p.key)}`);
   return (
     <div className="pp-hob-uses">
       <strong>{tx("removeTitle", { name })}</strong>

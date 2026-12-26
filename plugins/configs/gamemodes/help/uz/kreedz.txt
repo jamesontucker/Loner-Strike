@@ -1,0 +1,7 @@
+KREEDZ (tirmashish)
+
+ Kartada vaqtga qarshi tirmash, checkpointlar va top 15 bilan.
+
+ /menu   tirmashish menyusi: checkpointlar, taymer, top 15
+
+/help general  menyu va ovoz berish   /help addons  qo‘shimchalar

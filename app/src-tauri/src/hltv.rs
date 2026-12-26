@@ -148,7 +148,7 @@ fn port_free_in_list(p: u16, me: &Entry, all: &[Entry]) -> Result<(), String> {
         // (by address or SSH identity: one machine can be saved as its IP and as a host name)
         let same = |o: &&Entry| o.id != me.id && o.remote.as_ref().is_some_and(|x| crate::remote::same_machine(x, r));
         if let Some(o) = all.iter().filter(same).find(|o| o.port == p || (o.hltv.enabled && port_of(o) == p)) {
-            return Err(format!("\"{}\" uses port {p} on that machine. Pick another one.", o.name));
+            return Err(crate::i18n::Msg::new("hltv.portTakenMachine", "\"{{name}}\" uses port {{port}} on that machine. Pick another one.").arg("name", &o.name).arg("port", p).en());
         }
         return Ok(());
     }
@@ -162,7 +162,7 @@ fn port_free_in_list(p: u16, me: &Entry, all: &[Entry]) -> Result<(), String> {
         return Err(crate::i18n::Msg::new("hltv.hltvNeedsPortOwn", "HLTV needs a port of its own, not the server's.").en().into());
     }
     if let Some(o) = all.iter().find(|o| o.id != me.id && o.port == p) {
-        return Err(format!("\"{}\" uses port {p}. Pick another HLTV port.", o.name));
+        return Err(crate::i18n::Msg::new("hltv.portTaken", "\"{{name}}\" uses port {{port}}. Pick another HLTV port.").arg("name", &o.name).arg("port", p).en());
     }
     if let Some(o) = all.iter().find(|o| o.id != me.id && o.hltv.enabled && port_of(o) == p) {
         return Err(crate::i18n::Msg::new("hltv.hltvOnUsesPortPick", "HLTV on \"{{name}}\" uses port {{port}}. Pick another one.").arg("name", &o.name).arg("port", &p).en());
@@ -316,7 +316,7 @@ fn alive(r: &mut Runs, id: &str) -> bool {
                 if let Some(p) = r.procs.remove(id) {
                     sys::untie(p.child.id());
                 }
-                r.errors.insert(id.into(), "HLTV closed by itself. Its console below may say why.".into());
+                r.errors.insert(id.into(), crate::i18n::Msg::new("hltv.closedByItself", "HLTV closed by itself. Its console below may say why.").en());
                 false
             }
         },

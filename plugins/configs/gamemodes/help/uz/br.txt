@@ -1,0 +1,8 @@
+BATTLE ROYALE
+
+ Pastga uchib tush, lootni olish uchun ustidan yur va bo‘ron
+ devoridan omon qol. Davolovchi narsalar 5-slotda.
+
+ /br   rejimning o‘z yordami
+
+/help general  menyu va ovoz berish   /help addons  qo‘shimchalar

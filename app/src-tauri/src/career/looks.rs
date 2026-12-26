@@ -358,7 +358,7 @@ pub fn sync_skins(g: &crate::game::Game, c: &mut Career, made: &[Value]) -> Valu
         let b64 = m["png"].as_str().unwrap_or("");
         let b64 = b64.find(",").filter(|_| b64.starts_with("data:")).map_or(b64, |i| &b64[i + 1..]);
         let Ok(png) = base64::engine::general_purpose::STANDARD.decode(b64.as_bytes()) else {
-            failed.push(fail("That sticker picture isn't a PNG.".into()));
+            failed.push(fail(crate::i18n::Msg::new("career.looks.stickerNotPng", "That sticker picture isn't a PNG.").en()));
             continue;
         };
         let Some(spot) = p["spot"].as_str().and_then(Spot::parse) else { continue };

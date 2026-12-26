@@ -1,0 +1,10 @@
+ZOMBIE PLAGUE
+
+ 一名玩家變成殭屍並感染其他人。
+ 人類要撐到回合結束；殭屍要感染所有人。
+ 特殊回合：Nemesis、Survivor 等。
+
+ zpmenu  Zombie Plague 選單（武器、額外道具、職業）
+ 彈藥包用來買額外道具，玩遊戲就能賺到。
+
+/help general  選單與投票   /help addons  擴充功能

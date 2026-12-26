@@ -1,0 +1,8 @@
+BATTLE ROYALE
+
+ Nusklęsk žemyn, praeik per lootą, kad jį paimtum, ir išgyvenk
+ audros sieną. Gydymas yra 5 slote.
+
+ /br   paties režimo pagalba
+
+/help general  meniu ir balsavimas   /help addons  priedai

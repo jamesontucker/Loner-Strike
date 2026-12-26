@@ -1,0 +1,8 @@
+LAST STAND
+
+ Postni maxluqlar to‘lqinlaridan himoya qil. To‘lqinlar orasida xarid
+ qil, darvoza buzilsa birga chekininglar, yiqilganlarni tiriltiringlar.
+
+ /ls   rejimning o‘z yordami
+
+/help general  menyu va ovoz berish   /help addons  qo‘shimchalar

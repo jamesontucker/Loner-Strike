@@ -79,7 +79,7 @@ fn copy_local(server: &Path, name: &str, src: &Path, want: &str) -> Result<bool,
     let tmp = dest.with_file_name(format!(".{name}.mdl.part"));
     std::fs::copy(src, &tmp).and_then(|_| std::fs::rename(&tmp, &dest)).map_err(|e| {
         let _ = std::fs::remove_file(&tmp);
-        format!("Couldn't update {name}.mdl in {} ({e}).", server.display())
+        crate::i18n::Msg::new("hlmodels.couldntUpdate", "Couldn't update {{name}}.mdl in {{path}} ({{reason}}).").arg("name", &name).arg("path", server.display()).arg("reason", &e).en()
     })?;
     Ok(true)
 }

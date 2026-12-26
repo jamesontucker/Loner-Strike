@@ -1,0 +1,15 @@
+JAILBREAK
+
+ Deținuții (T) fac ce zice Simon. Gardienii (CT) pot omorî doar
+ rebelii: un deținut care lovește un gardian, ia o armă, sparge
+ o ventilație, pierde un joc sau nu ascultă după un avertisment.
+ Orice alt kill e freekill.
+
+ /jb     regulile
+ /w      devii Simon (gardienii)    /uw  nu mai ești Simon
+ /menu   ordinele, jocurile și zilele speciale ale lui Simon
+ /lr     ultima dorință: ultimul deținut alege un duel
+
+ Ziua 1 e freeday. Celulele se deschid singure după un timp.
+
+/help general  meniul și votul   /help addons  addon-uri

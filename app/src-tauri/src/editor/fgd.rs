@@ -351,7 +351,7 @@ fn parse_class(p: &mut P, kind: &str) -> Result<Raw, String> {
     while !p.eat(']') {
         match p.next() {
             Some(Tok::Word(k)) => keys.push(parse_key(p, k)?),
-            None => return Err(format!("{name}: its list of keys is never closed.")),
+            None => return Err(crate::i18n::Msg::new("editor.fgd.keysNeverClosed", "{{name}}: its list of keys is never closed.").arg("name", &name).en()),
             _ => return Err(crate::i18n::Msg::new("editor.fgd.lineExpectedAKeyName", "Line {{line}}: expected a key name.").arg("line", &p.line()).en()),
         }
     }

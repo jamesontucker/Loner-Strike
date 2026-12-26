@@ -19,6 +19,9 @@ use serde_json::{json, Value};
 const MAX_PNG: usize = 48 << 20;
 const PNG_MAGIC: &[u8] = b"\x89PNG\r\n\x1a\n";
 const NO_WINDOW: &str = "Saving pictures needs the Loner-Strike window.";
+/// NO_WINDOW as a template the reply middleware recognizes (i18n::annotate)
+#[allow(dead_code)]
+const NO_WINDOW_MSG: crate::i18n::Msg = crate::i18n::Msg::new("tools.shot.noWindow", "Saving pictures needs the Loner-Strike window.");
 
 #[derive(Deserialize)]
 struct Name {

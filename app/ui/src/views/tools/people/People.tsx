@@ -54,7 +54,7 @@ function ProblemList({ list }: { list: Problem[] }) {
     <ul className="pp-problems">
       {list.map((p, i) => (
         <li key={i} className={p.error ? "pp-error" : "pp-warning"}>
-          {tx(p.error ? "problemFix" : "problemNote", { text: p.text })}
+          {tx(p.error ? "problemFix" : "problemNote", { text: serverText(p, "text") })}
         </li>
       ))}
     </ul>
@@ -147,12 +147,12 @@ function KindForm({ arch, index, people, catalog, groups, problems, who, hobbyNa
                   <option value="">{tx("random")}</option>
                   {t.values.map((v) => (
                     <option key={v} value={v}>
-                      {word(v)}
+                      {word(v, t.key)}
                     </option>
                   ))}
                 </select>
               ) : (
-                <Segmented label={TRAIT_WORDS()[t.key]?.label ?? t.key} values={["-", ...t.values].join(" ")} labels={[tx("random"), ...t.values.map(word)]} current={fixed(t.key) || "-"} onPick={(v) => setFixed(t.key, v === "-" ? "" : v)} />
+                <Segmented label={TRAIT_WORDS()[t.key]?.label ?? t.key} values={["-", ...t.values].join(" ")} labels={[tx("random"), ...t.values.map((v) => word(v, t.key))]} current={fixed(t.key) || "-"} onPick={(v) => setFixed(t.key, v === "-" ? "" : v)} />
               )}
             </Row>
           ))}
@@ -192,21 +192,21 @@ function WeightsTab({ people, catalog, problems, onChange }: { people: PeopleMod
           onChange({ ...people, weights });
         };
         return (
-          <div className="panel pp-weight" key={t.key}>
+          <div className={`panel pp-weight${t.values.length > 16 ? " pp-weight-wide" : ""}`} key={t.key}>
             <h4>
               {TRAIT_WORDS()[t.key]?.label ?? t.key} <Info text={TRAIT_WORDS()[t.key]?.info ?? ""} />
             </h4>
             <ProblemList list={problems.filter((p) => p.where === `weight:${t.key}`)} />
             <div className="pp-bar" aria-hidden="true">
               {vals.map((v, i) => (
-                <span key={i} style={{ flexGrow: v }} title={tx("valueShare", { word: word(t.values[i]), percent: fmtPercent((v / sum) * 100, 0) })} />
+                <span key={i} style={{ flexGrow: v }} title={tx("valueShare", { word: word(t.values[i], t.key), percent: fmtPercent((v / sum) * 100, 0) })} />
               ))}
             </div>
             <div className="pp-weight-rows">
               {t.values.map((v, i) => (
                 <label key={v} className="pp-weight-row">
-                  <span className="pp-weight-name">{word(v)}</span>
-                  <input type="range" min={0} max={100} value={Math.min(100, vals[i])} aria-label={tx("common", { word: word(v) })} onChange={(e) => set(i, Number(e.target.value))} />
+                  <span className="pp-weight-name">{word(v, t.key)}</span>
+                  <input type="range" min={0} max={100} value={Math.min(100, vals[i])} aria-label={tx("common", { word: word(v, t.key) })} onChange={(e) => set(i, Number(e.target.value))} />
                   <span className="muted pp-pct">{Math.round((vals[i] / sum) * 100)}%</span>
                 </label>
               ))}
@@ -237,7 +237,7 @@ function NeverTab({ people, catalog, problems, hobbyName, onChange }: { people: 
         <select value={p.value} aria-label={tx("value")} onChange={(e) => setAt(i, side, p.key, e.target.value)}>
           {values(p.key).map((v) => (
             <option key={v} value={v}>
-              {p.key === "hobby" ? hobbyName(v) : word(v)}
+              {p.key === "hobby" ? hobbyName(v) : word(v, p.key)}
             </option>
           ))}
         </select>
@@ -588,7 +588,7 @@ export default function People() {
       )}
       <div className="tl-head">
 
-        <span className="muted"><Trans t={tx} k="for" vars={{ game: st.game }} /></span>
+        <span className="muted"><Trans t={tx} k="for" vars={{ game: serverText(st, "game") }} /></span>
       </div>
       {/* its parts down the left: who the bots are, then their names and friends */}
       <SideNav className="people-nav" label={tx("part")} current={tab} onPick={(v) => setTab(v as Tab)} groups={[
@@ -701,7 +701,7 @@ export default function People() {
                             </button>
                           ) : null}
                           {w?.named && <span className="tag pp-named-tag" title={tx("named.namedTagInfo")}>{tx("named.namedTag")}</span>}
-                          {w?.traits && tx("traitsLine", { skill: word(w.traits.skill), style: word(w.traits.style), talk: word(w.traits.talk), region: word(w.traits.region) })}
+                          {w?.traits && tx("traitsLine", { skill: word(w.traits.skill), style: word(w.traits.style), talk: word(w.traits.talk), region: word(w.traits.region, "region") })}
                           {w?.hacker && (
                             <span className="pp-hack" title={tx("hackersBlatantSetMixed")}>
                               <Trans t={tx} k="asAHacker" vars={{ level: HACKER_LEVEL()[w.hacker.level] ?? w.hacker.level, join: fmtList(w.hacker.cheats.map(cheatWord), "unit") }} />
@@ -768,7 +768,7 @@ export default function People() {
         dirty={dirty}
         errors={errors.length}
         working={working}
-        where={tx("fileFor", { game: st.game })}
+        where={tx("fileFor", { game: serverText(st, "game") })}
         info={tx("savedInfo")}
         save={{ onClick: save }}
         undo={() => reset(st)}

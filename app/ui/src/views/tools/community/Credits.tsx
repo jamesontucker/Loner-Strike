@@ -54,7 +54,7 @@ function Row({ a, onChanged }: { a: CreditAsset; onChanged: () => void }) {
           {a.page ? <> · <a href={a.page} target="_blank" rel="noreferrer">{tx("pageLink")}</a></> : null}
         </span>
         {v[1] && <span className={`cm-line ${v[0]} small-note`}>{v[1]}{granted && a.permission?.note ? `: ${a.permission.note}` : ""}</span>}
-        {!granted && a.verdict !== "ok" && <span className="muted small-note">{a.why}</span>}
+        {!granted && a.verdict !== "ok" && <span className="muted small-note">{serverText(a, "why")}</span>}
       </div>
       {canNote && !open && (
         <div className="row">

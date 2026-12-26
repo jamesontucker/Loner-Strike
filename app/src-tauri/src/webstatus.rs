@@ -118,7 +118,7 @@ pub fn tunnel_unit(id: &str) -> String {
     format!("lonerstrike-{id}-tunnel")
 }
 
-const DOMAIN_HELP: &str = "Enter a name like status.example.com.";
+const DOMAIN_HELP: crate::i18n::Msg = crate::i18n::Msg::new("webstatus.enterNameLikeStatus", "Enter a name like status.example.com.");
 
 /// A host name for the status page: at least two labels, letters, digits and dashes,
 /// not an IP address. Comes back lowercase.
@@ -126,12 +126,12 @@ pub fn clean_domain(text: &str) -> Result<String, String> {
     let t = text.trim().trim_end_matches('.').to_ascii_lowercase();
     let t = t.strip_prefix("https://").or_else(|| t.strip_prefix("http://")).unwrap_or(&t).trim_end_matches('/').to_string();
     if t.is_empty() || t.len() > 253 || !t.chars().all(|c| c.is_ascii_alphanumeric() || c == '.' || c == '-') {
-        return Err(DOMAIN_HELP.into());
+        return Err(DOMAIN_HELP.en());
     }
     let labels: Vec<&str> = t.split('.').collect();
     let label_ok = |l: &&str| !l.is_empty() && l.len() <= 63 && !l.starts_with('-') && !l.ends_with('-');
     if labels.len() < 2 || !labels.iter().all(label_ok) || labels.last().unwrap().chars().all(|c| c.is_ascii_digit()) {
-        return Err(DOMAIN_HELP.into());
+        return Err(DOMAIN_HELP.en());
     }
     Ok(t)
 }
@@ -140,7 +140,7 @@ pub fn clean_domain(text: &str) -> Result<String, String> {
 /// of it, like Cloudflare Pages' previews), or http://localhost[:port] for trying a site on
 /// your own computer. No path. Comes back lowercase, without a final /.
 pub fn clean_origin(text: &str) -> Result<String, String> {
-    let bad = || format!("\"{}\" isn't a site address. Enter one like https://example.com.", text.trim());
+    let bad = || crate::i18n::Msg::new("webstatus.notASiteAddress", "\"{{site}}\" isn't a site address. Enter one like https://example.com.").arg("site", text.trim()).en();
     let t = text.trim().trim_end_matches('/').to_ascii_lowercase();
     let (scheme, rest) = t.split_once("://").ok_or_else(bad)?;
     let (host, port) = match rest.rsplit_once(':') {
@@ -289,7 +289,7 @@ pub fn validate(mut s: Settings, me: &Entry, all: &[Entry]) -> Result<Settings, 
             return Err(crate::i18n::Msg::new("webstatus.theVisitCounterCountsVisits", "The visit counter counts visits to your website. Enter your site under Sites that may show it, like https://example.com.").en().into());
         }
         if let Some(o) = all.iter().find(|o| o.id != me.id && o.web_status.enabled && o.web_status.domain == s.domain) {
-            return Err(format!("\"{}\" already uses {}. Pick another address.", o.name, s.domain));
+            return Err(crate::i18n::Msg::new("webstatus.addressAlreadyUsed", "\"{{name}}\" already uses {{host}}. Pick another address.").arg("name", &o.name).arg("host", &s.domain).en());
         }
     }
     // picked once and kept, so a tunnel's hostname in Cloudflare stays right
@@ -385,19 +385,19 @@ pub fn saved_hooks(id: &str) -> Vec<String> {
 /// URL): https://discord.com/api/webhooks/<id>/<token>, without anything after it.
 pub fn clean_hook(text: &str) -> Result<String, String> {
     // (the same steps as the app's pages: WebStatus.tsx HOOK_HOWTO)
-    const HELP: &str = "That isn't a Discord webhook link. In Discord, open the channel's settings (Edit Channel), then Integrations, then Webhooks. Make a new webhook and press Copy Webhook URL.";
+    const HELP: crate::i18n::Msg = crate::i18n::Msg::new("webstatus.notADiscordWebhookLink", "That isn't a Discord webhook link. In Discord, open the channel's settings (Edit Channel), then Integrations, then Webhooks. Make a new webhook and press Copy Webhook URL.");
     let t = text.trim();
     let rest = ["https://discord.com/api/webhooks/", "https://discordapp.com/api/webhooks/", "https://ptb.discord.com/api/webhooks/", "https://canary.discord.com/api/webhooks/"]
         .iter()
         .find_map(|p| t.strip_prefix(p))
-        .ok_or(HELP)?;
+        .ok_or_else(|| HELP.en())?;
     let rest = rest.split(['?', '#']).next().unwrap_or("");
     let mut parts = rest.split('/');
-    let (Some(hid), Some(token)) = (parts.next(), parts.next()) else { return Err(HELP.into()) };
+    let (Some(hid), Some(token)) = (parts.next(), parts.next()) else { return Err(HELP.en()) };
     let ok_id = !hid.is_empty() && hid.len() <= 25 && hid.chars().all(|c| c.is_ascii_digit());
     let ok_token = (20..=100).contains(&token.len()) && token.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_');
     if !ok_id || !ok_token || parts.next().is_some_and(|x| !x.is_empty()) {
-        return Err(HELP.into());
+        return Err(HELP.en());
     }
     Ok(format!("https://discord.com/api/webhooks/{hid}/{token}"))
 }
@@ -531,6 +531,22 @@ pub fn caddy_site(domain: &str, port: u16, fastdl: bool) -> String {
     )
 }
 
+/// What the scripts below say when they fail (`fail "..."`, read back as @@FAIL): templates the
+/// reply middleware recognizes (i18n::annotate), byte for byte what the script prints with the
+/// shell's and @NAME@ values in the placeholders
+#[allow(dead_code)]
+const SCRIPT_TEXTS: [crate::i18n::Msg; 9] = [
+    crate::i18n::Msg::new("webstatus.script.noSudo", "The user {{user}} can't use sudo without a password, which this needs."),
+    crate::i18n::Msg::new("webstatus.script.noPython", "Python 3 isn't on the server. Update Valve's server files on the server's Health tab (that installs it too), then try again."),
+    crate::i18n::Msg::new("webstatus.script.noCaddy", "Couldn't install Caddy, the web server that gives the status page HTTPS."),
+    crate::i18n::Msg::new("webstatus.script.portsTaken", "Another program already uses port 80 or 443 on the server (a web server?). Stop it, or pick Cloudflare Tunnel."),
+    crate::i18n::Msg::new("webstatus.script.caddyRefused", "Caddy didn't accept the settings. Is {{domain}} already used in /etc/caddy/Caddyfile?"),
+    crate::i18n::Msg::new("webstatus.script.noCloudflared", "Couldn't install cloudflared, Cloudflare's tunnel program."),
+    crate::i18n::Msg::new("webstatus.script.cloudflaredMissing", "cloudflared isn't where it should be (/usr/bin/cloudflared)."),
+    crate::i18n::Msg::new("webstatus.script.serviceDidntStart", "The status service didn't start ({{reason}})."),
+    crate::i18n::Msg::new("webstatus.script.tunnelNotRunning", "The Cloudflare Tunnel on this machine (cloudflared) isn't running. Start it with sudo systemctl start cloudflared, or paste a tunnel token in the app."),
+];
+
 /// The start of every script: sudo (or root without it), apt, and failing with a reason.
 const HEAD: &str = r#"set -eu
 fail() { echo "@@FAIL $*"; exit 3; }
@@ -552,7 +568,7 @@ sudo rm -f /etc/systemd/system/@TUNIT@.service @SECRETS@/tunnel-@ID@.token @SECR
 "#;
 
 const INSTALL_SERVICE: &str = r#"echo "@@STEP service"
-[ -x /usr/bin/python3 ] || fail "Python 3 isn't on the server. Press Update in Overview, under Maintenance, then try again."
+[ -x /usr/bin/python3 ] || fail "Python 3 isn't on the server. Update Valve's server files on the server's Health tab (that installs it too), then try again."
 # its own user: no login, no home, no sudo
 id -u @USER@ >/dev/null 2>&1 || sudo useradd --system --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin @USER@
 sudo install -d -o root -g root -m 755 /opt/lonerstrike-status @DATA@
@@ -835,9 +851,9 @@ fn check(e: &Entry) -> Result<Value, String> {
     let ips = resolve(d);
     if ips.is_empty() {
         return Err(if s.tunnel() {
-            format!("The name {d} doesn't point anywhere yet. Add it as a Public hostname on the tunnel in Cloudflare.")
+            crate::i18n::Msg::new("webstatus.check.noDnsTunnel", "The name {{domain}} doesn't point anywhere yet. Add it as a Public hostname on the tunnel in Cloudflare.").arg("domain", d).en()
         } else {
-            format!("The name {d} doesn't point anywhere yet. Add its DNS record. New records can take a few minutes to show up.")
+            crate::i18n::Msg::new("webstatus.check.noDns", "The name {{domain}} doesn't point anywhere yet. Add its DNS record. New records can take a few minutes to show up.").arg("domain", d).en()
         });
     }
     let res = crate::sys::http().get(format!("https://{d}/status")).timeout(Duration::from_secs(6)).send();
@@ -850,33 +866,33 @@ fn check(e: &Entry) -> Result<Value, String> {
                 return Ok(v);
             }
             Err(match code {
-                502 | 503 | 504 if !s.tunnel() => format!("Caddy answers, but the status service behind it doesn't (error {code})."),
-                502 | 503 | 504 => format!("Cloudflare reaches the tunnel, but not the status service (error {code}). Check the hostname points at http://localhost:{}.", s.port.unwrap_or(FIRST_PORT)),
-                530 | 1033 => "Cloudflare can't reach the tunnel. Check the tunnel shows Healthy in Cloudflare and the token is right.".into(),
-                521..=526 => format!("Cloudflare couldn't reach the server (error {code}). Set Cloudflare's SSL/TLS mode to Full, or turn the orange cloud off (DNS only), and check TCP 80 and 443 are open."),
-                404 => format!("{d} answers, but not with the status page (error 404). Check the DNS record points at this server ({host})."),
-                _ => format!("{d} answered with error {code}."),
+                502 | 503 | 504 if !s.tunnel() => crate::i18n::Msg::new("webstatus.check.caddyNoService", "Caddy answers, but the status service behind it doesn't (error {{code}}).").arg("code", code).en(),
+                502 | 503 | 504 => crate::i18n::Msg::new("webstatus.check.tunnelNoService", "Cloudflare reaches the tunnel, but not the status service (error {{code}}). Check the hostname points at http://localhost:{{port}}.").arg("code", code).arg("port", s.port.unwrap_or(FIRST_PORT)).en(),
+                530 | 1033 => crate::i18n::Msg::new("webstatus.check.tunnelUnreachable", "Cloudflare can't reach the tunnel. Check the tunnel shows Healthy in Cloudflare and the token is right.").en(),
+                521..=526 => crate::i18n::Msg::new("webstatus.check.cloudflareNoServer", "Cloudflare couldn't reach the server (error {{code}}). Set Cloudflare's SSL/TLS mode to Full, or turn the orange cloud off (DNS only), and check TCP 80 and 443 are open.").arg("code", code).en(),
+                404 => crate::i18n::Msg::new("webstatus.check.notStatusPage", "{{domain}} answers, but not with the status page (error 404). Check the DNS record points at this server ({{host}}).").arg("domain", d).arg("host", &host).en(),
+                _ => crate::i18n::Msg::new("webstatus.check.httpError", "{{domain}} answered with error {{code}}.").arg("domain", d).arg("code", code).en(),
             })
         }
         Err(err) => {
             let t = error_text(&err);
             let at_server = resolve(&host);
             let elsewhere = !s.tunnel() && !at_server.is_empty() && !ips.iter().any(|ip| at_server.contains(ip));
-            let points = || format!("{d} points at {}, not at this server ({host}). Fix the DNS record, or wait a few minutes after changing it.", ips.iter().map(|i| i.to_string()).collect::<Vec<_>>().join(", "));
+            let points = || crate::i18n::Msg::new("webstatus.check.pointsElsewhere", "{{domain}} points at {{ips}}, not at this server ({{host}}). Fix the DNS record, or wait a few minutes after changing it.").arg("domain", d).arg("ips", ips.iter().map(|i| i.to_string()).collect::<Vec<_>>().join(", ")).arg("host", &host).en();
             Err(if t.contains("certificate") || t.contains("tls") || t.contains("handshake") || t.contains("ssl") {
                 if elsewhere {
                     points()
                 } else {
-                    "The HTTPS certificate isn't ready yet. Caddy gets one by itself once the DNS record points at this server and TCP 80 and 443 are open. That can take a minute.".into()
+                    crate::i18n::Msg::new("webstatus.check.noCertificate", "The HTTPS certificate isn't ready yet. Caddy gets one by itself once the DNS record points at this server and TCP 80 and 443 are open. That can take a minute.").en()
                 }
             } else if elsewhere {
                 points()
             } else if err.is_timeout() {
-                format!("No answer from {d}. Check your provider's firewall allows TCP 80 and 443 to the server.")
+                crate::i18n::Msg::new("webstatus.check.noAnswer", "No answer from {{domain}}. Check your provider's firewall allows TCP 80 and 443 to the server.").arg("domain", d).en()
             } else if t.contains("refused") {
-                format!("{d} refused the connection. Check Caddy is running and port 443 is open.")
+                crate::i18n::Msg::new("webstatus.check.refused", "{{domain}} refused the connection. Check Caddy is running and port 443 is open.").arg("domain", d).en()
             } else {
-                format!("Couldn't reach {d} ({}).", err.without_url())
+                crate::i18n::Msg::new("webstatus.check.unreachable", "Couldn't reach {{domain}} ({{reason}}).").arg("domain", d).arg("reason", err.without_url()).en()
             })
         }
     }
@@ -905,8 +921,8 @@ fn status(e: &Entry) -> Value {
         // no address to ask from outside: the machine says whether the service runs
         match e.remote.as_ref().map(|r| crate::remote::unit_state(r, &unit(&e.id))) {
             Some(Ok((true, _))) => ("running", None, None),
-            Some(Ok((false, _))) => ("not_answering", Some("The service isn't running on the server. Press Save and update to start it again.".to_string()), None),
-            _ => ("not_answering", Some("Couldn't reach the server to see whether the service runs. Check it's on.".to_string()), None),
+            Some(Ok((false, _))) => ("not_answering", Some(crate::i18n::Msg::new("webstatus.serviceNotRunning", "The service isn't running on the server. Press Save and update to start it again.").en()), None),
+            _ => ("not_answering", Some(crate::i18n::Msg::new("webstatus.machineUnreachable", "Couldn't reach the server to see whether the service runs. Check it's on.").en()), None),
         }
     } else {
         match check(e) {
@@ -916,9 +932,15 @@ fn status(e: &Entry) -> Value {
                 let mut why = why;
                 if let Some(r) = &e.remote {
                     let u = if s.own_tunnel() { tunnel_unit(&e.id) } else if s.tunnel() { "cloudflared".into() } else { "caddy".into() };
-                    for (unit_name, what) in [(unit(&e.id), "The status service"), (u, if s.tunnel() { "The tunnel" } else { "Caddy" })] {
+                    // (each a whole message, with the check's own inside {{text}})
+                    let front = if s.tunnel() {
+                        crate::i18n::Msg::new("webstatus.tunnelNotRunning", "The tunnel isn't running on the server. Press Install again. {{text}}")
+                    } else {
+                        crate::i18n::Msg::new("webstatus.caddyNotRunning", "Caddy isn't running on the server. Press Install again. {{text}}")
+                    };
+                    for (unit_name, said) in [(unit(&e.id), crate::i18n::Msg::new("webstatus.statusServiceNotRunning", "The status service isn't running on the server. Press Install again. {{text}}")), (u, front)] {
                         if let Ok((false, _)) = crate::remote::unit_state(r, &unit_name) {
-                            why = format!("{what} isn't running on the server. Press Install again. {why}");
+                            why = said.arg("text", &why).en();
                             break;
                         }
                     }
@@ -981,16 +1003,16 @@ fn health(e: &Entry) -> Value {
         Err(why) => json!({"ok": false, "why": why}),
     };
     let control = (s.public() && crate::control::agent::used_for(e)).then(|| crate::control::agent::url(e)).flatten().map(|url| {
-        said(crate::control::agent::reachable(&url, s.tunnel()).and_then(|v| if v == crate::control::VERSION { Ok(()) } else { Err(format!("it runs version {v}, this app {}. Open the Shared control tab, which brings it up to date, then check again", crate::control::VERSION)) }))
+        said(crate::control::agent::reachable(&url, s.tunnel()).and_then(|v| if v == crate::control::VERSION { Ok(()) } else { Err(crate::i18n::Msg::new("webstatus.health.controlVersion", "it runs version {{version}}, this app {{app}}. Open the Shared control tab, which brings it up to date, then check again").arg("version", &v).arg("app", crate::control::VERSION).en()) }))
     });
     let fastdl = (s.fastdl && s.public()).then(|| {
         let map = http.get(format!("https://{}/status", s.domain)).timeout(Duration::from_secs(6)).send().ok().and_then(|r| crate::caps::read_up_to(r, "status page", MAX_STATUS_ANSWER).ok()).and_then(|b| serde_json::from_slice::<Value>(&b).ok()).and_then(|v| v["map"].as_str().map(String::from)).filter(|m| crate::control::common::safe_arg(m)); // [Caps]
         said(match map {
-            None => Err("the service didn't say which map is on, so there's nothing to try. Start the server and check again".into()),
+            None => Err(crate::i18n::Msg::new("webstatus.health.noMap", "the service didn't say which map is on, so there's nothing to try. Start the server and check again").en()),
             Some(map) => match http.head(format!("{}/maps/{map}.bsp", fastdl_url(&s.domain))).timeout(Duration::from_secs(8)).send() {
                 Ok(r) if r.status().is_success() => Ok(()),
                 Ok(r) => Err(fastdl_fix(&map, r.status().as_u16(), s.tunnel())),
-                Err(err) => Err(format!("it didn't answer ({}). Check the Service box above says Running, then check again", err.without_url())),
+                Err(err) => Err(crate::i18n::Msg::new("webstatus.health.fastdlNoAnswer", "it didn't answer ({{reason}}). Check the Service box above says Running, then check again").arg("reason", err.without_url()).en()),
             },
         })
     });
@@ -1004,7 +1026,7 @@ fn health(e: &Entry) -> Value {
                 Ok(r) if matches!(r.status().as_u16(), 401 | 404) => Err(crate::i18n::Msg::new("webstatus.discordSaysWebhookDeleted", "Discord says this webhook was deleted. Make a new one and paste it here.").en()),
                 Ok(r) => Err(crate::i18n::Msg::new("webstatus.discordAnsweredHttpDiscordMay", "Discord answered HTTP {{status}}. Discord may be having trouble: check again in a few minutes.").arg("status", &r.status().as_u16()).en()),
                 // (never the error itself: it carries the webhook's address, token and all)
-                Err(err) => Err(if err.is_timeout() { "Discord didn't answer in time. Check again in a few minutes".to_string() } else { "couldn't reach Discord from this computer. Check your internet connection, then check again".to_string() }),
+                Err(err) => Err(if err.is_timeout() { crate::i18n::Msg::new("webstatus.health.discordTimeout", "Discord didn't answer in time. Check again in a few minutes").en() } else { crate::i18n::Msg::new("webstatus.health.discordUnreachable", "couldn't reach Discord from this computer. Check your internet connection, then check again").en() }),
             };
             ((*k).to_string(), said(r))
         })
@@ -1014,14 +1036,15 @@ fn health(e: &Entry) -> Value {
 
 /// A fast download that didn't work, with what to do about it.
 fn fastdl_fix(map: &str, code: u16, tunnel: bool) -> String {
-    let next = match code {
-        404 if tunnel => "Press Save and update, so the service serves the game folder. If it stays, check the tunnel's hostname in Cloudflare has no path, so /fastdl reaches the server",
-        404 => "Press Save and update, so the server's settings include fast downloads. If it stays, check the map is in the server's maps folder (Library, Maps)",
-        403 => "The service can't read the server's game folder. Press Save and update",
-        502..=504 | 530 => "The address answers, but not the service behind it. Press Save and update, then check again",
-        _ => "Press Save and update, then check again",
+    // (each case one whole message)
+    let m = match code {
+        404 if tunnel => crate::i18n::Msg::new("webstatus.health.fastdl404Tunnel", "maps/{{map}}.bsp didn't download (HTTP {{code}}). Press Save and update, so the service serves the game folder. If it stays, check the tunnel's hostname in Cloudflare has no path, so /fastdl reaches the server"),
+        404 => crate::i18n::Msg::new("webstatus.health.fastdl404", "maps/{{map}}.bsp didn't download (HTTP {{code}}). Press Save and update, so the server's settings include fast downloads. If it stays, check the map is in the server's maps folder (Library, Maps)"),
+        403 => crate::i18n::Msg::new("webstatus.health.fastdl403", "maps/{{map}}.bsp didn't download (HTTP {{code}}). The service can't read the server's game folder. Press Save and update"),
+        502..=504 | 530 => crate::i18n::Msg::new("webstatus.health.fastdlProxy", "maps/{{map}}.bsp didn't download (HTTP {{code}}). The address answers, but not the service behind it. Press Save and update, then check again"),
+        _ => crate::i18n::Msg::new("webstatus.health.fastdlOther", "maps/{{map}}.bsp didn't download (HTTP {{code}}). Press Save and update, then check again"),
     };
-    format!("maps/{map}.bsp didn't download (HTTP {code}). {next}")
+    m.arg("map", map).arg("code", code).en()
 }
 
 async fn api_health(UrlPath(id): UrlPath<String>) -> (StatusCode, Json<Value>) {

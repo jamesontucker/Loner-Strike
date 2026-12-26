@@ -1197,7 +1197,7 @@ fn take_out(txn: &mut Txn, gdir: &Path, others: &mut [Pack], setups: &HashMap<St
         return Ok(Ok(None));
     }
     if rel.to_ascii_lowercase().starts_with("addons/") {
-        crate::safety::before("Mods", &format!("Removed the plugin pack {who}"), &p);
+        crate::safety::before("Mods", &crate::i18n::Msg::new("pluginpack.history.removed", "Removed the plugin pack {{name}}").arg("name", &who).en(), &p);
     }
     txn.remove(&p)?;
     Ok(Ok(Some(p)))
@@ -1291,7 +1291,7 @@ fn install_with(g: &Game, s: &Stage, chosen: &[String], compile: Compile) -> Res
             State::Replace(k) => {
                 let p = place(&g.dir, &k).ok_or_else(|| Msg::new("pluginpack.gameChanged", "The game's files changed meanwhile. Add the pack again.").en())?;
                 if k.starts_with("addons/") {
-                    crate::safety::before("Mods", &format!("Updated the plugin pack {}", s.name), &p);
+                    crate::safety::before("Mods", &crate::i18n::Msg::new("pluginpack.history.updated", "Updated the plugin pack {{name}}").arg("name", &s.name).en(), &p);
                 }
                 txn.replace(&src, &p)?;
                 pack.files.insert(k, sha);

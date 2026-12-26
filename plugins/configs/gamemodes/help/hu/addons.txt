@@ -1,0 +1,10 @@
+KIEGÉSZÍTŐK – bekapcsolás: F3 > Kiegészítők
+
+ Csáklya          köss egy gombot a +hookra (bind v +hook), és tartsd nyomva
+ Ejtőernyő        zuhanás közben tartsd nyomva az ugrást
+ Roll the Dice    /rtd: véletlen buff vagy átok
+ Kör végi zene    /music: be- vagy kikapcsolod magadnak
+ Quake hangok     first blood, multi kill és a többi
+ Ultimate gore    vér, cafatok és fröccsenés
+
+/help  ennek a módnak a súgója   /help general  a menü és a szavazás

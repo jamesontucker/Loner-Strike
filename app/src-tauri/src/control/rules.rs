@@ -57,6 +57,17 @@ fn deny(why: &str) -> Verdict {
 
 const NOT_YOURS: &str = "Only the server's owner can do that.";
 const NOT_ROLE: &str = "Your role on this server doesn't include that.";
+/// What a helper is told no with, as templates the reply middleware recognizes (i18n::annotate)
+#[allow(dead_code)]
+const DENY_TEXTS: [crate::i18n::Msg; 7] = [
+    crate::i18n::Msg::new("control.rules.notYours", "Only the server's owner can do that."),
+    crate::i18n::Msg::new("control.rules.notRole", "Your role on this server doesn't include that."),
+    crate::i18n::Msg::new("control.rules.banLimit", "Moderators ban for up to 7 days. Ask an Admin or the owner for a longer ban."),
+    crate::i18n::Msg::new("control.rules.muteLimit", "Moderators mute for up to 7 days. Ask an Admin or the owner for longer."),
+    crate::i18n::Msg::new("control.rules.unmuteAdmin", "Lifting a mute is an Admin's call. A Moderator's mute ends by itself within 7 days."),
+    crate::i18n::Msg::new("control.rules.mapsOnly", "Only maps can be added on a shared server. Other downloads are the owner's."),
+    crate::i18n::Msg::new("control.rules.notSettings", "That isn't a settings change."),
+];
 
 /// The decision for one request. `known_setting(mode, cvar)`: whether the server's own
 /// game reports that setting for that mode (asked only for mode settings).
@@ -305,7 +316,7 @@ pub fn console_line(role: Role, line: &str) -> Result<(), String> {
         return Err(crate::i18n::Msg::new("control.rules.moderatorsSendCommandsWithoutQuotes", "Moderators send commands without quotes.").en().into());
     }
     if owner_only(&cmd) {
-        return Err(format!("{cmd} stays with the server's owner."));
+        return Err(crate::i18n::Msg::new("control.rules.ownerCommand", "{{command}} stays with the server's owner.").arg("command", &cmd).en());
     }
     // a setting named in the line (amx_cvar is out already): no keys or passwords either
     if !only_text(&cmd) && names_secret(line) {

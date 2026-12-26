@@ -1,0 +1,13 @@
+ZOMBIE ESCAPE
+
+ Les humains filent vers la sortie de la map (un hélico, un train, une
+ porte) pendant que les zombies les traquent. Repousse-les au knockback,
+ tiens les portes et bouge sans arrêt. Une fois l'évasion lancée, plus
+ personne ne revient : sois là à temps ou tu restes sur le carreau.
+
+ zpmenu  le menu Zombie Plague (armes, objets)
+
+ La vie des zombies, le knockback et le nombre de premiers zombies
+ sont dans F3 > Paramètres du match.
+
+/help general  le menu et les votes   /help addons  add-ons

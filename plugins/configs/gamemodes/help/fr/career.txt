@@ -1,0 +1,8 @@
+TOUR OF DUTY (Condition Zero)
+
+ Les packs de missions se choisissent sur l'écran Tour of Duty
+ de Condition Zero. Les modes se mettent en pause pendant les
+ missions et reviennent quand tu rejoues une partie normale.
+ Les réglages des bots dans F3 s'appliquent aussi aux missions.
+
+/help general  le menu et les votes

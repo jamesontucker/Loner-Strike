@@ -7,7 +7,7 @@
 import { Fragment, useEffect, useRef, useState } from "react";
 import { Info, Switch } from "../../../ui";
 import { useTools } from "../../../stores/tools";
-import { fmtNumber, serverText, tr } from "../../../i18n";
+import { fmtNumber, serverList, serverText, tr } from "../../../i18n";
 import { selectionBounds, useEditor } from "./store";
 import { CT_COLOR, getTimings, secs, T_COLOR, useInsights, type SideTimes, type TimingRow, type Timings } from "./insightsApi";
 import type { Vec3 } from "../viewer/coords";
@@ -112,7 +112,7 @@ export function TimingsPanel() {
           {error}
         </p>
       )}
-      {!t.ok && <p className="small-note tools-warn" role="status">{t.why}</p>}
+      {!t.ok && <p className="small-note tools-warn" role="status">{serverText(t, "why")}</p>}
       {t.ok && (
         <>
           <table className="ins-table">
@@ -121,7 +121,7 @@ export function TimingsPanel() {
                 <th scope="col">{tx("to")}</th>
                 {sides.map((s) => (
                   <th scope="col" key={s.id} style={{ color: s.id === "t" ? T_COLOR : s.id === "ct" ? CT_COLOR : undefined }}>
-                    {s.id === "t" ? tx("colT") : s.id === "ct" ? tx("colCT") : s.label}
+                    {s.id === "t" ? tx("colT") : s.id === "ct" ? tx("colCT") : serverText(s, "label")}
                     <span className="ins-colsub">{s.rifle ? tx("colSub", { rifle: s.rifle.name }) : tx("tagKnife")}</span>
                   </th>
                 ))}
@@ -142,7 +142,7 @@ export function TimingsPanel() {
                     <tr className={`ins-main${on}${more ? " has-more" : ""}`}>
                       <th scope="row">
                         <button type="button" className="ins-target" onClick={() => look(r)} title={tx("lookTitle")}>
-                          {r.label}
+                          {serverText(r, "label")}
                         </button>
                       </th>
                       {sides.map((s) => <Times key={s.id} t={r[s.id]} color={s.id === "t" ? T_COLOR : s.id === "ct" ? CT_COLOR : "inherit"} rifle={rifleOf(s.id)} />)}
@@ -163,7 +163,7 @@ export function TimingsPanel() {
                               {tx("meet", { t: r.meet.t.toFixed(1), ct: r.meet.ct.toFixed(1) })}
                             </button>
                           )}
-                          {r.note && <span className="ins-note">{r.note}</span>}
+                          {r.note && <span className="ins-note">{r.notes ? serverList(r, "notes").join(" ") : serverText(r, "note")}</span>}
                         </td>
                       </tr>
                     )}
@@ -175,7 +175,7 @@ export function TimingsPanel() {
           <p className="small-note muted">
             {sides.some((s) => s.rifle) ? tx("speedsNote", { knife: t.speeds.knife, ak: t.speeds.ak47, m4: t.speeds.m4a1 }) : tx("speedsKnife", { knife: t.speeds.knife })}
           </p>
-          {(t.notes ?? []).map((n, i) => <p key={i} className="small-note tools-warn">{n}</p>)}
+          {serverList(t, "notes").map((n, i) => <p key={i} className="small-note tools-warn">{n}</p>)}
           <div className="ins-row">
             <span className="small-note">{tx("showRoutes")}</span>
             <Switch on={routes.on} label={tx("showRoutes")} onChange={(on) => setRoutes({ on })} />

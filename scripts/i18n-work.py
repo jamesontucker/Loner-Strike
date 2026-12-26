@@ -10,6 +10,8 @@ W.v1.json and W.v2.json ({"fixes": {key: text or [lines]}, "themes": [...], "not
                                                 # forms kept, bot chat lines well formed
   python3 scripts/i18n-work.py view W.json      # key / English / translation (or "(missing)"): what
                                                 # to translate, and what a validator reads
+  python3 scripts/i18n-work.py view-out W.json  # the same with the translator's answer only (no
+                                                # validator's fixes): for two independent validators
   python3 scripts/i18n-work.py final W.json     # write W.final.json (parts, then v1, then v2)
                                                 # after a clean check; i18n-delta --apply reads it
 """
@@ -38,6 +40,8 @@ def answer(path, upto="v2"):
     parts = sorted(glob.glob(s + ".out.json") + glob.glob(s + ".out.*.json"))
     for p in parts:
         out.update(json.load(open(p, encoding="utf-8")))
+    if upto == "out":
+        return out
     for v in ("v1", "v2"):
         p = f"{s}.{v}.json"
         if os.path.exists(p):
@@ -145,9 +149,9 @@ def check_botchat(it, lines):
     return out
 
 
-def view(path):
+def view(path, upto="v2"):
     w = json.load(open(path, encoding="utf-8"))
-    layer, ans = w["layer"], answer(path)
+    layer, ans = w["layer"], answer(path, upto)
     print(f"# {w['lang']} {layer}: key <TAB> English <TAB> translation")
     for it in w["items"]:
         if layer == "botchat":
@@ -182,7 +186,7 @@ def final(path):
 
 
 def main(argv):
-    if len(argv) < 2 or argv[0] not in ("check", "view", "final"):
+    if len(argv) < 2 or argv[0] not in ("check", "view", "view-out", "final"):
         print(__doc__)
         return 2
     rc = 0
@@ -191,6 +195,8 @@ def main(argv):
             rc |= 1 if check(p) else 0
         elif argv[0] == "view":
             view(p)
+        elif argv[0] == "view-out":
+            view(p, "out")
         else:
             rc |= final(p)
     return rc

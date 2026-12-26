@@ -5,8 +5,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { BusyButton, Info } from "../../../ui";
-import { fmtLanguage, fmtList, type Vars } from "../../../i18n";
-import { archLabel, hobbyLabel, TRAIT_WORDS, word } from "../people/words";
+import { fmtLanguage, fmtList, serverText, type Vars } from "../../../i18n";
+import { archLabel, hobbyLabel, letterDesc, TRAIT_WORDS, word } from "../people/words";
 import { checkChat, tokens, tokenText, type Checked, type Fact, type Mine, type MyLine, type Status, type Token } from "./botchatApi";
 import { errorText } from "../common/api";
 import { explain, factLabel, replyLabel, sectionLabel, tc, type Ctx } from "./chatWords";
@@ -43,7 +43,7 @@ function AddCondition({ st, ctx, onAdd }: { st: Status; ctx: Ctx; onAdd: (t: str
           ? st.modes.map((m) => ({ v: m.id, label: m.name || m.id }))
           : fact.type === "lang"
             ? fact.values.map((l) => ({ v: l, label: fmtLanguage(l) }))
-            : fact.values.map((v) => ({ v, label: key === "phase" || ["round", "play", "team", "time", "other", "mkind", "sex"].includes(key) ? tc(`value.${v}`) : word(v) }));
+            : fact.values.map((v) => ({ v, label: key === "phase" || ["round", "play", "team", "time", "other", "mkind", "sex"].includes(key) ? tc(`value.${v}`) : word(v, key) }));
   const pickKey = (k: string) => {
     setKey(k);
     const f = st.facts.find((x) => x.key === k);
@@ -119,7 +119,7 @@ function AddCondition({ st, ctx, onAdd }: { st: Status; ctx: Ctx; onAdd: (t: str
           <option value="">{te("pick")}</option>
           {st.letters.map((l) => (
             <option key={l.letter} value={l.letter}>
-              {l.desc}
+              {letterDesc(l)}
             </option>
           ))}
           {["-", "+", "^", "="].map((m) => (
@@ -190,7 +190,7 @@ export function LineEditor({ st, lang, line, mine, isNew, onDone, onCancel }: {
       }
       if (!live) return;
       setChecking(false);
-      if (r.error) setCheckError(r.error);
+      if (r.error) setCheckError(serverText(r));
       else {
         setChecked(r);
         setCheckedKey(key);
@@ -276,7 +276,7 @@ export function LineEditor({ st, lang, line, mine, isNew, onDone, onCancel }: {
         <ul className="pp-problems">
           {problems.map((p, i) => (
             <li key={i} className={p.error ? "pp-error" : "pp-warning"}>
-              {tc(p.error ? "problemFix" : "problemNote", { text: p.text })}
+              {tc(p.error ? "problemFix" : "problemNote", { text: serverText(p, "text") })}
             </li>
           ))}
         </ul>

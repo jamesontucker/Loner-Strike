@@ -44,13 +44,13 @@ impl Test {
             }
             // (the server's console takes the name byte for byte)
             if !want.is_ascii() {
-                return Err(format!("\"{want}\" can't be tested by that name: give it one in plain letters and numbers (A to Z)."));
+                return Err(crate::i18n::Msg::new("tools.health.plans.notAscii", "\"{{name}}\" can't be tested by that name: give it one in plain letters and numbers (A to Z).").arg("name", want).en());
             }
             // (the file's own name, checked again: it goes into a console command)
             name_of(&list, side, want)
                 .filter(|n| !bad_name(n))
                 .map(str::to_string)
-                .ok_or_else(|| format!("This map has no {} plan called \"{want}\". Save it in Tactics first.", side.to_uppercase()))
+                .ok_or_else(|| crate::i18n::Msg::new("tools.health.mapHasNoPlan", "This map has no {{side}} plan called \"{{name}}\". Save it in Tactics first.").arg("side", side.to_uppercase()).arg("name", &want).en())
         };
         let (t, ct) = (find("t", t)?, find("ct", ct)?);
         Ok(Some(Test { t, ct, rounds: rounds.unwrap_or(10).clamp(ROUNDS.0, ROUNDS.1), known: list }))

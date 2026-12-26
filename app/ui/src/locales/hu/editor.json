@@ -354,7 +354,11 @@
     "compilingName": "Fordítás: {{name}}",
     "joining": "Csatlakozás…",
     "noGameTitle": "A fordításhoz kell a játék",
-    "noGameNeed": "A pályafordító a játék saját textúráival dolgozik, a Tesztjáték pedig a játékban nyitja meg a pályádat, ezért mindkettőhöz Counter-Strike 1.6 vagy Condition Zero kell ezen a gépen. Addig is építheted és mentheted a pályádat."
+    "noGameNeed": "A pályafordító a játék saját textúráival dolgozik, a Tesztjáték pedig a játékban nyitja meg a pályádat, ezért mindkettőhöz Counter-Strike 1.6 vagy Condition Zero kell ezen a gépen. Addig is építheted és mentheted a pályádat.",
+    "problemCount_one": "{{count}} probléma",
+    "problemCount_other": "{{count}} probléma",
+    "warningCount_one": "{{count}} figyelmeztetés",
+    "warningCount_other": "{{count}} figyelmeztetés"
   },
   "componentPanel": {
     "searchComponents": "Komponensek keresése",
@@ -1005,7 +1009,10 @@
       "path": "Útvonal",
       "area": "Terület",
       "spot": "Hely"
-    }
+    },
+    "needsTag_one": "még {{count}} kell",
+    "needsTag_other": "még {{count}} kell",
+    "readyTag": "kész"
   },
   "layout": {
     "whatTheColorsMean": "Mit jelentenek a színek",
@@ -1987,7 +1994,7 @@
     "hide": "Elrejtés",
     "isolate": "Izolálás",
     "delete": "Törlés",
-    "mapSettings": "Pályabeállítások",
+    "mapSettings": "Pálya tulajdonságai",
     "mapProperties": "Pálya tulajdonságai…",
     "entityReport": "Entitásjelentés…",
     "sky": "Égbolt",

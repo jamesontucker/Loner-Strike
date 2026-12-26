@@ -589,3 +589,4 @@ Half-Life track names stay English. Bot command examples (go b, rush a) stay Eng
 
 - (top-up) Add existing servers: nav Add one you already run → **არსებული სერვერის დამატება**; Remove from this computer only → **მხოლოდ ამ კომპიუტერიდან წაშლა**; Look for servers → **სერვერების ძებნა**
 - (career forum) Forum everyday threads: LF clan „ვეძებ კლანს“; forum ringer (not on the roster, from a higher division) „გარედან მოყვანილი (მოთამაშე)“ (the Career stand-in stays შემცვლელი); forfeit win „ტექნიკური მოგება“, forfeit loss „ტექნიკური წაგება“; no-show „არ გამოცხადდა“ / „გამოუცხადებლობა“; reschedule „გადატანა“; map pool „მეპ-პული“; playoffs „პლეი-ოფი“; draw „ფრე“; trash talk „ტრეშ-თოქი“
+- Nav area (the bots' walkable areas, callouts naming areas, the nav fixer) → **არე** everywhere (gen. არის, pl. არეები; 2026-12-24: ზონა in nav lines replaced); ზონა stays for map zones (buy zone ყიდვის ზონა, restricted აკრძალული ზონები, hurt zones)

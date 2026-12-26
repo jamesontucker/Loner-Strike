@@ -343,7 +343,9 @@
     "compilingName": "Meng-compile {{name}}",
     "joining": "Masuk…",
     "noGameTitle": "Compile butuh game-nya",
-    "noGameNeed": "Compiler map memakai texture bawaan game, dan Tes main membuka map kamu di game, jadi keduanya butuh Counter-Strike 1.6 atau Condition Zero di komputer ini. Sementara itu kamu tetap bisa membangun dan menyimpan map."
+    "noGameNeed": "Compiler map memakai texture bawaan game, dan Tes main membuka map kamu di game, jadi keduanya butuh Counter-Strike 1.6 atau Condition Zero di komputer ini. Sementara itu kamu tetap bisa membangun dan menyimpan map.",
+    "problemCount_other": "{{count}} masalah",
+    "warningCount_other": "{{count}} peringatan"
   },
   "componentPanel": {
     "searchComponents": "Cari komponen",
@@ -969,7 +971,9 @@
       "path": "Jalur",
       "area": "Area",
       "spot": "Titik"
-    }
+    },
+    "needsTag_other": "butuh {{count}}",
+    "readyTag": "siap"
   },
   "layout": {
     "whatTheColorsMean": "Arti warna-warnanya",
@@ -1927,7 +1931,7 @@
     "hide": "Sembunyikan",
     "isolate": "Isolasi",
     "delete": "Hapus",
-    "mapSettings": "Setting map",
+    "mapSettings": "Properti map",
     "mapProperties": "Properti map…",
     "entityReport": "Laporan entity…",
     "sky": "Langit",

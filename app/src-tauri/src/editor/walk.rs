@@ -63,6 +63,9 @@ const BUCKET: f32 = 256.0;
 const MAX_BUCKETS: usize = 512;
 /// Why a map can't be timed: too large for the flood.
 pub const TOO_LARGE: &str = "This map is too large to time: its floors need more places to stand than Timings works out (it would use too much memory).";
+/// TOO_LARGE as a message, so the panel finds its key (i18n::annotate).
+#[allow(dead_code)]
+const TOO_LARGE_MSG: crate::i18n::Msg = crate::i18n::Msg::new("editor.walk.tooLarge", "This map is too large to time: its floors need more places to stand than Timings works out (it would use too much memory).");
 
 fn clamp_world(v: f32) -> f32 {
     if v.is_finite() { v.clamp(-WORLD, WORLD) } else { 0.0 }

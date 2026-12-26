@@ -7,7 +7,7 @@ import { restartPending } from "../types";
 const MyContent = lazyPage(() => import("./GetMore").then((m) => ({ default: m.MyContent })));
 import { useNav } from "../store";
 import { Banner, BusyButton, lazyPage, LoadError, SectionHead, Segmented, Skeleton, SteamProgress, Switch, useCommand, useConfirm, useToast } from "../ui";
-import { tr, useT, serverText, stepText, fmtFixed, fmtPercent } from "../i18n";
+import { tr, useT, serverList, serverText, stepText, fmtFixed, fmtPercent } from "../i18n";
 import { shownAs } from "../gameText";
 
 type Track = { name: string; size: number; on: boolean; kind: "mp3" | "wav"; pack?: string | null; problem?: string | null };
@@ -199,7 +199,7 @@ export function Sounds({ target }: { target: string }) {
       toast(tt("addedTracks", { count: n }));
       setChanged(true);
     }
-    for (const note of r.notes ?? []) toast(note, true);
+    for (const note of serverList(r)) toast(note, true);
     load();
   }, tt("music.addingLong"));
 
@@ -371,7 +371,7 @@ export function Sounds({ target }: { target: string }) {
                               <small className={t.size > m.good ? "warn" : ""}>
                                 {size(t.size)} · {t.kind}{t.pack ? ` · ${t.pack}` : ""}{t.on ? "" : tr("sounds:offSuffix")}
                               </small>
-                              {t.problem && <small className="err-text">{t.problem}</small>}
+                              {t.problem && <small className="err-text">{serverText(t, "problem")}</small>}
                             </div>
                             <div className="track-actions">
                               <select

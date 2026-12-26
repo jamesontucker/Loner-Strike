@@ -124,10 +124,6 @@ pub struct Moment {
     pub until: u64,
 }
 
-fn msg(key: &'static str, en: &'static str) -> crate::i18n::Msg {
-    crate::i18n::Msg::new(key, en)
-}
-
 /// The deep link to a career page (deeplink.rs checks the same form)
 pub fn open(career: &str, page: &str, arg: &str) -> String {
     if arg.is_empty() {
@@ -167,7 +163,7 @@ fn chan_arg(chan: &str) -> String {
 }
 
 fn title(c: &Career) -> String {
-    msg("career.notify.title", "{{clan}}: Career").arg("clan", &c.clan.name).en()
+    crate::i18n::Msg::new("career.notify.title", "{{clan}}: Career").arg("clan", &c.clan.name).en()
 }
 
 /// Every moment the career has now (careernotify notifies the ones it hasn't seen)
@@ -186,20 +182,20 @@ pub fn moments(c: &Career, now: u64) -> Vec<Moment> {
                 // (transfers.rs's offer: "them" the clan's name, "from" its id)
                 let from = e.args.get("them").and_then(|v| v.as_str()).map(String::from).filter(|f| !f.is_empty()).or_else(|| e.args.get("from").and_then(|v| v.as_str()).map(|f| c.clan_name(f))).unwrap_or_default();
                 let body = if from.is_empty() {
-                    msg("career.notify.poach", "Another clan wants {{who}}. Answer in the Locker room.").arg("who", &who).en()
+                    crate::i18n::Msg::new("career.notify.poach", "Another clan wants {{who}}. Answer in the Locker room.").arg("who", &who).en()
                 } else {
-                    msg("career.notify.poachFrom", "{{from}} wants {{who}}. Answer in the Locker room.").arg("from", &from).arg("who", &who).en()
+                    crate::i18n::Msg::new("career.notify.poachFrom", "{{from}} wants {{who}}. Answer in the Locker room.").arg("from", &from).arg("who", &who).en()
                 };
                 base("transfer", id, "transfer", chan, body, to)
             }
-            "rivalTaunt" => base("taunt", id, "taunt", chan.clone(), msg("career.notify.taunt", "{{who}} is talking trash in {{chan}}.").arg("who", &who).arg("chan", &chan).en(), to),
+            "rivalTaunt" => base("taunt", id, "taunt", chan.clone(), crate::i18n::Msg::new("career.notify.taunt", "{{who}} is talking trash in {{chan}}.").arg("who", &who).arg("chan", &chan).en(), to),
             // (their best after they lost to you: U-021)
-            "rivalSalty" => base("taunt", id, "taunt", chan.clone(), msg("career.notify.salty", "{{who}} is making excuses in {{chan}}.").arg("who", &who).arg("chan", &chan).en(), to),
+            "rivalSalty" => base("taunt", id, "taunt", chan.clone(), crate::i18n::Msg::new("career.notify.salty", "{{who}} is making excuses in {{chan}}.").arg("who", &who).arg("chan", &chan).en(), to),
             _ => {
                 let body = if e.chan.starts_with('#') {
-                    msg("career.notify.message", "{{who}} in {{chan}} wants an answer.").arg("who", &who).arg("chan", &chan).en()
+                    crate::i18n::Msg::new("career.notify.message", "{{who}} in {{chan}} wants an answer.").arg("who", &who).arg("chan", &chan).en()
                 } else {
-                    msg("career.notify.dm", "{{who}} sent you a private message.").arg("who", &who).en()
+                    crate::i18n::Msg::new("career.notify.dm", "{{who}} sent you a private message.").arg("who", &who).en()
                 };
                 base("message", id, &format!("msg:{}", e.chan), chan, body, to)
             }
@@ -209,18 +205,18 @@ pub fn moments(c: &Career, now: u64) -> Vec<Moment> {
     // a rival's trash talk before a rivalry night, a kicked player's taunts (plain lines, no answer)
     for m in c.messages.iter().filter(|m| m.chan == "#find-a-scrim" && (m.key.starts_with("more.irc.derby") || m.key.starts_with("more.irc.grudge") || m.key.starts_with("kick.irc.taunt"))) {
         let who = c.player(&m.who).map(|p| p.name.clone()).unwrap_or_else(|| m.who.clone());
-        out.push(base("taunt", format!("msg:{}", m.n), "taunt", "#find-a-scrim".into(), msg("career.notify.taunt", "{{who}} is talking trash in {{chan}}.").arg("who", &who).arg("chan", "#find-a-scrim").en(), open(&c.id, "locker", "#find-a-scrim")));
+        out.push(base("taunt", format!("msg:{}", m.n), "taunt", "#find-a-scrim".into(), crate::i18n::Msg::new("career.notify.taunt", "{{who}} is talking trash in {{chan}}.").arg("who", &who).arg("chan", "#find-a-scrim").en(), open(&c.id, "locker", "#find-a-scrim")));
     }
     // nights: a scrim offered (the next night to play is a league week's scrim), one the bots
     // played on the hidden server that's finished
     if let Some(n) = c.next_night().filter(|n| n.kind == "scrim" && n.state == "next" && !n.extra.contains_key("practice")) {
         let vs = c.clan_name(&n.vs);
-        out.push(base("scrim", format!("scrim:{}", n.id), "scrim", String::new(), msg("career.notify.scrim", "{{vs}} asked for a scrim on {{map}}. Play it, watch it, skip it or turn it down.").arg("vs", &vs).arg("map", &n.map).en(), open(&c.id, "night", &n.id)));
+        out.push(base("scrim", format!("scrim:{}", n.id), "scrim", String::new(), crate::i18n::Msg::new("career.notify.scrim", "{{vs}} asked for a scrim on {{map}}. Play it, watch it, skip it or turn it down.").arg("vs", &vs).arg("map", &n.map).en(), open(&c.id, "night", &n.id)));
     }
     for n in c.nights.iter().filter(|n| n.state == "done" && n.result.as_ref().is_some_and(|o| o.how == "skip")) {
         let o = n.result.as_ref().expect("a result");
         let vs = c.clan_name(&n.vs);
-        let body = msg("career.notify.sim", "Your bots finished the night vs {{vs}} on {{map}}: {{us}}-{{them}}.").arg("vs", &vs).arg("map", &o.map).arg("us", o.score[0]).arg("them", o.score[1]).en();
+        let body = crate::i18n::Msg::new("career.notify.sim", "Your bots finished the night vs {{vs}} on {{map}}: {{us}}-{{them}}.").arg("vs", &vs).arg("map", &o.map).arg("us", o.score[0]).arg("them", o.score[1]).en();
         out.push(base("sim", format!("sim:{}:{}", n.id, n.starts), "sim", String::new(), body, open(&c.id, "result", &n.id)));
     }
     // the league's other matches, once played
@@ -228,22 +224,22 @@ pub fn moments(c: &Career, now: u64) -> Vec<Moment> {
         let me = &c.clan.id;
         for (i, f) in s.fixtures.iter().enumerate().filter(|(_, f)| f.score.is_some() && &f.a != me && &f.b != me) {
             let sc = f.score.expect("a score");
-            let body = msg("career.notify.result", "{{a}} {{sa}}-{{sb}} {{b}} on {{map}}.").arg("a", c.clan_name(&f.a)).arg("b", c.clan_name(&f.b)).arg("sa", sc[0]).arg("sb", sc[1]).arg("map", &f.map).en();
+            let body = crate::i18n::Msg::new("career.notify.result", "{{a}} {{sa}}-{{sb}} {{b}} on {{map}}.").arg("a", c.clan_name(&f.a)).arg("b", c.clan_name(&f.b)).arg("sa", sc[0]).arg("sb", sc[1]).arg("map", &f.map).en();
             out.push(base("results", format!("fx:{}:{}:{}:{i}", c.year, c.season, s.name), "results", String::new(), body, open(&c.id, "league", "")));
         }
         if s.ended == "champions" {
-            out.push(base("milestone", format!("champ:{}:{}", c.year, c.season), "milestone", String::new(), msg("career.notify.champions", "Champions! {{clan}} won the {{season}}.").arg("clan", &c.clan.name).arg("season", &s.name).en(), open(&c.id, "league", "")));
+            out.push(base("milestone", format!("champ:{}:{}", c.year, c.season), "milestone", String::new(), crate::i18n::Msg::new("career.notify.champions", "Champions! {{clan}} won the {{season}}.").arg("clan", &c.clan.name).arg("season", &s.name).en(), open(&c.id, "league", "")));
         }
     }
     // a cup's invite
     if let Some(cup) = c.extra.get("cup").filter(|v| v["state"] == "offer") {
         let name = cup["name"].as_str().unwrap_or_default();
         let id = cup["id"].as_str().unwrap_or_default();
-        out.push(base("cup", format!("cup:{id}"), "cup", String::new(), msg("career.notify.cup", "You're invited to the {{cup}} this weekend. Join it or let it go.").arg("cup", name).en(), open(&c.id, "m-cup", "")));
+        out.push(base("cup", format!("cup:{id}"), "cup", String::new(), crate::i18n::Msg::new("career.notify.cup", "You're invited to the {{cup}} this weekend. Join it or let it go.").arg("cup", name).en(), open(&c.id, "m-cup", "")));
     }
     // the World Cyber Gathering
     if super::worlds::qualified(c) {
-        out.push(base("worlds", format!("worlds:{}:{}", c.year, c.season), "worlds", String::new(), msg("career.notify.worlds", "{{clan}} qualified for the {{worldLan}} LAN!").arg("clan", &c.clan.name).arg("worldLan", super::world::lan_name(c)).en(), open(&c.id, "league", "")));
+        out.push(base("worlds", format!("worlds:{}:{}", c.year, c.season), "worlds", String::new(), crate::i18n::Msg::new("career.notify.worlds", "{{clan}} qualified for the {{worldLan}} LAN!").arg("clan", &c.clan.name).arg("worldLan", super::world::lan_name(c)).en(), open(&c.id, "league", "")));
     }
     // earned trophies and looks (not the ones bought from the fund)
     for l in c.extra.get("looks").and_then(|v| v.as_array()).into_iter().flatten() {
@@ -253,19 +249,23 @@ pub fn moments(c: &Career, now: u64) -> Vec<Moment> {
         }
         let id = l["id"].as_str().unwrap_or_default();
         let who = l["who"].as_str().and_then(|w| c.player(w)).map(|p| p.name.clone()).unwrap_or_default();
+        // ({{what}} is one of the career.notify.what words, so the panel translates it too; a named
+        // trophy is its own message)
+        let trophy = (kind == "trophy").then(|| l["args"]["name"].as_str().or(l["args"]["vsName"].as_str())).flatten();
         let what = match kind {
-            "trophy" => l["args"]["name"].as_str().or(l["args"]["vsName"].as_str()).map(|n| msg("career.notify.trophyOf", "a trophy ({{name}})").arg("name", n).en()).unwrap_or_else(|| msg("career.notify.trophy", "a trophy").en()),
-            "gun_engrave" => msg("career.notify.engrave", "an engraved gun").en(),
-            "clutch_decal" => msg("career.notify.clutch", "a clutch decal").en(),
-            "mvp_trim" => msg("career.notify.mvp", "the season's MVP trim").en(),
-            "lan_gold" => msg("career.notify.lanGold", "LAN gold").en(),
-            "lan_silver" => msg("career.notify.lanSilver", "LAN silver").en(),
-            _ => msg("career.notify.award", "an award").en(),
+            "trophy" => crate::i18n::Msg::new("career.notify.what.trophy", "a trophy").en(),
+            "gun_engrave" => crate::i18n::Msg::new("career.notify.what.engrave", "an engraved gun").en(),
+            "clutch_decal" => crate::i18n::Msg::new("career.notify.what.clutch", "a clutch decal").en(),
+            "mvp_trim" => crate::i18n::Msg::new("career.notify.what.mvp", "the season's MVP trim").en(),
+            "lan_gold" => crate::i18n::Msg::new("career.notify.what.lanGold", "LAN gold").en(),
+            "lan_silver" => crate::i18n::Msg::new("career.notify.what.lanSilver", "LAN silver").en(),
+            _ => crate::i18n::Msg::new("career.notify.what.award", "an award").en(),
         };
-        let body = if who.is_empty() {
-            msg("career.notify.earned", "Earned: {{what}}. It's in the trophy cabinet.").arg("what", &what).en()
-        } else {
-            msg("career.notify.earnedBy", "{{who}} earned {{what}}. It's in the trophy cabinet.").arg("who", &who).arg("what", &what).en()
+        let body = match (trophy, who.is_empty()) {
+            (Some(n), true) => crate::i18n::Msg::new("career.notify.earnedTrophy", "Earned: a trophy ({{name}}). It's in the trophy cabinet.").arg("name", n).en(),
+            (Some(n), false) => crate::i18n::Msg::new("career.notify.earnedTrophyBy", "{{who}} earned a trophy ({{name}}). It's in the trophy cabinet.").arg("who", &who).arg("name", n).en(),
+            (None, true) => crate::i18n::Msg::new("career.notify.earned", "Earned: {{what}}. It's in the trophy cabinet.").arg("what", &what).en(),
+            (None, false) => crate::i18n::Msg::new("career.notify.earnedBy", "{{who}} earned {{what}}. It's in the trophy cabinet.").arg("who", &who).arg("what", &what).en(),
         };
         out.push(base("milestone", format!("look:{id}"), "milestone", String::new(), body, open(&c.id, "m-cabinet", "")));
     }
@@ -278,11 +278,11 @@ pub fn reminder(c: &Career, night: &str, mins: u64, now: u64) -> Option<Moment> 
     let vs = c.clan_name(&n.vs);
     let at = super::pace::at(n).unwrap_or(now);
     let (body, until) = if mins == super::pace::REMIND_BLOCKED {
-        (msg("career.remindBlocked", "{{clan}}: the night vs {{vs}} stopped and comes first. Go on with it; the next match night gets a new time.").arg("clan", &c.clan.name).arg("vs", &vs).en(), now + super::pace::GRACE)
+        (crate::i18n::Msg::new("career.remindBlocked", "{{clan}}: the night vs {{vs}} stopped and comes first. Go on with it; the next match night gets a new time.").arg("clan", &c.clan.name).arg("vs", &vs).en(), now + super::pace::GRACE)
     } else if mins > 0 {
-        (msg("career.remindSoon", "{{clan}}: the match night vs {{vs}} starts in 30 minutes.").arg("clan", &c.clan.name).arg("vs", &vs).en(), at)
+        (crate::i18n::Msg::new("career.remindSoon", "{{clan}}: the match night vs {{vs}} starts in 30 minutes.").arg("clan", &c.clan.name).arg("vs", &vs).en(), at)
     } else {
-        (msg("career.remindNow", "{{clan}}: the match night vs {{vs}} is on now. Start it within 15 minutes, or it's a forfeit.").arg("clan", &c.clan.name).arg("vs", &vs).en(), at + super::pace::GRACE)
+        (crate::i18n::Msg::new("career.remindNow", "{{clan}}: the match night vs {{vs}} is on now. Start it within 15 minutes, or it's a forfeit.").arg("clan", &c.clan.name).arg("vs", &vs).en(), at + super::pace::GRACE)
     };
     // (by the night's uid: a night id comes round again next season, calendar.rs)
     Some(Moment { id: format!("remind:{}:{}", super::calendar::uid(c, n), mins), kind: "night".into(), career: c.id.clone(), group: format!("night:{}", n.id), label: String::new(), title: title(c), body, open: open(&c.id, "night", &n.id), until })
@@ -302,7 +302,7 @@ pub fn idle(c: &Career, now: u64) -> Option<Moment> {
         group: "idle".into(),
         label: String::new(),
         title: title(c),
-        body: msg("career.notify.idle", "Your next night is ready: {{vs}} on {{map}}, whenever you are.").arg("vs", &vs).arg("map", &n.map).en(),
+        body: crate::i18n::Msg::new("career.notify.idle", "Your next night is ready: {{vs}} on {{map}}, whenever you are.").arg("vs", &vs).arg("map", &n.map).en(),
         open: open(&c.id, "night", &n.id),
         until: now + KEEP,
     })
@@ -327,12 +327,12 @@ fn summary(ms: &[&Moment]) -> Notice {
     let first = ms[0];
     let n = ms.len();
     let body = match first.kind.as_str() {
-        "message" => msg("career.notify.manyMessages", "{{n}} new messages in {{chan}}.").arg("n", n).arg("chan", &first.label).en(),
-        "results" => msg("career.notify.manyResults", "{{n}} league results came in.").arg("n", n).en(),
-        "sim" => msg("career.notify.manySims", "Your bots finished {{n}} nights.").arg("n", n).en(),
-        "taunt" => msg("career.notify.manyTaunts", "{{n}} rivals are talking trash.").arg("n", n).en(),
-        "milestone" => msg("career.notify.manyAwards", "{{n}} new trophies and awards.").arg("n", n).en(),
-        _ => msg("career.notify.many", "{{n}} new things in your career.").arg("n", n).en(),
+        "message" => crate::i18n::Msg::plural("career.notify.manyMessages", "{{count}} new message in {{chan}}.", "{{count}} new messages in {{chan}}.").count(n).arg("chan", &first.label).en(),
+        "results" => crate::i18n::Msg::plural("career.notify.manyResults", "{{count}} league result came in.", "{{count}} league results came in.").count(n).en(),
+        "sim" => crate::i18n::Msg::plural("career.notify.manySims", "Your bots finished {{count}} night.", "Your bots finished {{count}} nights.").count(n).en(),
+        "taunt" => crate::i18n::Msg::plural("career.notify.manyTaunts", "{{count}} rival is talking trash.", "{{count}} rivals are talking trash.").count(n).en(),
+        "milestone" => crate::i18n::Msg::plural("career.notify.manyAwards", "{{count}} new trophy or award.", "{{count}} new trophies and awards.").count(n).en(),
+        _ => crate::i18n::Msg::plural("career.notify.many", "{{count}} new thing in your career.", "{{count}} new things in your career.").count(n).en(),
     };
     // (the same page for all, else the group's natural page: the first's)
     Notice { title: first.title.clone(), body, open: first.open.clone(), ids: ms.iter().map(|m| m.id.clone()).collect() }
@@ -349,7 +349,7 @@ pub fn notices(ms: &[Moment], batch: bool) -> Vec<Notice> {
         if ms.len() > BURST {
             let rest: Vec<&Moment> = ms[BURST..].iter().collect();
             let mut s = everything(&rest);
-            s.body = msg("career.notify.andMore", "And {{n}} more in your career.").arg("n", rest.len()).en();
+            s.body = crate::i18n::Msg::plural("career.notify.andMore", "And {{count}} more in your career.", "And {{count}} more in your career.").count(rest.len()).en();
             out.push(s);
         }
         return out;
@@ -373,8 +373,8 @@ fn everything(ms: &[&Moment]) -> Notice {
     let first = ms[0];
     let same_career = ms.iter().all(|m| m.career == first.career);
     let open = if same_career { open(&first.career, "week", "") } else { "career:".to_string() + &first.career + ":week" };
-    let title = if same_career { first.title.clone() } else { msg("career.notify.titleAll", "Loner-Strike Career").en() };
-    Notice { title, body: msg("career.notify.many", "{{n}} new things in your career.").arg("n", ms.len()).en(), open, ids: ms.iter().map(|m| m.id.clone()).collect() }
+    let title = if same_career { first.title.clone() } else { crate::i18n::Msg::new("career.notify.titleAll", "Loner-Strike Career").en() };
+    Notice { title, body: crate::i18n::Msg::plural("career.notify.many", "{{count}} new thing in your career.", "{{count}} new things in your career.").count(ms.len()).en(), open, ids: ms.iter().map(|m| m.id.clone()).collect() }
 }
 
 /// Where the person is right now, for the held moments

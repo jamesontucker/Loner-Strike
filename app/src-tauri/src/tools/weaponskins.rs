@@ -116,7 +116,7 @@ fn answer(r: Result<Value, String>) -> Response {
     }
 }
 async fn blocking(f: impl FnOnce() -> Result<Value, String> + Send + 'static) -> Response {
-    answer(tokio::task::spawn_blocking(f).await.unwrap_or_else(|_| Err("Loner-Strike hit an internal error in Weapon skins. Try again.".into())))
+    answer(tokio::task::spawn_blocking(f).await.unwrap_or_else(|_| Err(crate::i18n::Msg::new("tools.skins.lonerStrikeHitInternal", "Loner-Strike hit an internal error in Weapon skins. Try again.").en().into())))
 }
 fn forbidden() -> Response {
     (StatusCode::FORBIDDEN, Json(json!({"error": "forbidden"}))).into_response()
@@ -406,9 +406,9 @@ pub(super) fn data_png(w: u32, h: u32, rgba: &[u8]) -> Result<String, String> {
 pub fn decode_any_png(s: &str) -> Result<image::RgbaImage, String> {
     let b64 = s.strip_prefix("data:image/png;base64,").unwrap_or(s);
     if b64.len() > (MAX_SKIN as usize) {
-        return Err("That picture is too big.".into());
+        return Err(crate::i18n::Msg::new("tools.skins.pictureTooBig", "That picture is too big.").en().into());
     }
-    let bytes = base64::engine::general_purpose::STANDARD.decode(b64.trim()).map_err(|_| "That picture isn't readable.".to_string())?;
+    let bytes = base64::engine::general_purpose::STANDARD.decode(b64.trim()).map_err(|_| crate::i18n::Msg::new("tools.skins.pictureIsntReadable", "That picture isn't readable.").en())?;
     png_bytes(&bytes)
 }
 
@@ -420,9 +420,9 @@ pub fn png_bytes(bytes: &[u8]) -> Result<image::RgbaImage, String> {
     lim.max_image_height = Some(goldsrc::decal::MAX_IMAGE);
     lim.max_alloc = Some(32 << 20);
     r.limits(lim);
-    let img = r.decode().map_err(|_| "That picture isn't a readable PNG (at most 1024×1024).".to_string())?.to_rgba8();
+    let img = r.decode().map_err(|_| crate::i18n::Msg::new("tools.skins.pictureIsntReadablePng", "That picture isn't a readable PNG (at most 1024×1024).").en())?.to_rgba8();
     if img.width() == 0 || img.height() == 0 {
-        return Err("That picture is empty.".into());
+        return Err(crate::i18n::Msg::new("tools.skins.pictureEmpty", "That picture is empty.").en().into());
     }
     Ok(img)
 }
@@ -430,18 +430,18 @@ pub fn png_bytes(bytes: &[u8]) -> Result<image::RgbaImage, String> {
 pub(super) fn decode_png(s: &str, w: u32, h: u32) -> Result<image::RgbaImage, String> {
     let b64 = s.strip_prefix("data:image/png;base64,").unwrap_or(s);
     if b64.len() > (MAX_SKIN as usize) {
-        return Err("That picture is too big.".into());
+        return Err(crate::i18n::Msg::new("tools.skins.pictureTooBig", "That picture is too big.").en().into());
     }
-    let bytes = base64::engine::general_purpose::STANDARD.decode(b64.trim()).map_err(|_| "That picture isn't readable.".to_string())?;
+    let bytes = base64::engine::general_purpose::STANDARD.decode(b64.trim()).map_err(|_| crate::i18n::Msg::new("tools.skins.pictureIsntReadable", "That picture isn't readable.").en())?;
     let mut r = image::ImageReader::with_format(std::io::Cursor::new(bytes), image::ImageFormat::Png);
     let mut lim = image::Limits::default();
     lim.max_image_width = Some(2048);
     lim.max_image_height = Some(2048);
     lim.max_alloc = Some(64 << 20);
     r.limits(lim);
-    let img = r.decode().map_err(|_| "That picture isn't a readable PNG.".to_string())?.to_rgba8();
+    let img = r.decode().map_err(|_| crate::i18n::Msg::new("tools.skins.pictureIsntReadablePngPlain", "That picture isn't a readable PNG.").en())?.to_rgba8();
     if img.width() != w || img.height() != h {
-        return Err(format!("The picture is {}×{}, the texture {w}×{h}.", img.width(), img.height()));
+        return Err(crate::i18n::Msg::new("tools.skins.pictureTexture", "The picture is {{width}}×{{height}}, the texture {{w}}×{{h}}.").arg("width", img.width()).arg("height", img.height()).arg("w", &w).arg("h", &h).en());
     }
     Ok(img)
 }
@@ -459,8 +459,8 @@ struct ModelQ {
 /// A model's textures, with each texture's UV pieces (`islands`, u16 per texel) and its parts
 /// (`parts`, u8 per texel: 0 none, k = the model's `parts`[k - 1], skinparts.rs).
 fn model_info(g: &crate::game::Game, q: &ModelQ) -> Result<Value, String> {
-    let rel = model_rel(&q.path).ok_or("That isn't a weapon model.")?;
-    let path = base_file(g, &rel, q.current).ok_or("That model isn't in the game folder.")?;
+    let rel = model_rel(&q.path).ok_or_else(|| crate::i18n::Msg::new("tools.skins.isntWeaponModel", "That isn't a weapon model.").en())?;
+    let path = base_file(g, &rel, q.current).ok_or_else(|| crate::i18n::Msg::new("tools.skins.modelIsntGameFolder", "That model isn't in the game folder.").en())?;
     let l = load(&path)?;
     let isl = islands(&l.model);
     let parts = super::skinparts::part_map(&l.model, super::skinparts::shape_for(Some(g), &rel, q.weapon.as_deref()));
@@ -481,8 +481,8 @@ fn model_info(g: &crate::game::Game, q: &ModelQ) -> Result<Value, String> {
 
 /// A model's parts in plain words, for agents: [{id, name, textures: [{index, name}], texels}].
 fn model_parts(g: &crate::game::Game, q: &ModelQ) -> Result<Value, String> {
-    let rel = model_rel(&q.path).ok_or("That isn't a weapon model.")?;
-    let path = base_file(g, &rel, q.current).ok_or("That model isn't in the game folder.")?;
+    let rel = model_rel(&q.path).ok_or_else(|| crate::i18n::Msg::new("tools.skins.isntWeaponModel", "That isn't a weapon model.").en())?;
+    let path = base_file(g, &rel, q.current).ok_or_else(|| crate::i18n::Msg::new("tools.skins.modelIsntGameFolder", "That model isn't in the game folder.").en())?;
     let l = load(&path)?;
     let map = super::skinparts::part_map(&l.model, super::skinparts::shape_for(Some(g), &rel, q.weapon.as_deref()));
     let parts: Vec<Value> = map
@@ -556,8 +556,8 @@ async fn api_model(State(st): State<Shared>, Query(q): Query<ModelQ>) -> Respons
 async fn api_bundle(State(st): State<Shared>, Query(q): Query<ModelQ>) -> Response {
     let Ok(g) = game(&st) else { return (StatusCode::CONFLICT, Json(json!({"error": NO_GAME}))).into_response() };
     let r = tokio::task::spawn_blocking(move || -> Result<Vec<u8>, String> {
-        let rel = model_rel(&q.path).ok_or("That isn't a weapon model.")?;
-        let path = base_file(&g, &rel, q.current).ok_or("That model isn't in the game folder.")?;
+        let rel = model_rel(&q.path).ok_or_else(|| crate::i18n::Msg::new("tools.skins.isntWeaponModel", "That isn't a weapon model.").en())?;
+        let path = base_file(&g, &rel, q.current).ok_or_else(|| crate::i18n::Msg::new("tools.skins.modelIsntGameFolder", "That model isn't in the game folder.").en())?;
         Ok(super::assets::model_bundle(&load(&path)?.model))
     })
     .await
@@ -609,7 +609,7 @@ pub fn valid_id(id: &str) -> bool {
 
 pub(crate) fn skin_path(g: &crate::game::Game, id: &str) -> Result<PathBuf, String> {
     if !valid_id(id) {
-        return Err("That isn't a saved skin.".into());
+        return Err(crate::i18n::Msg::new("tools.skins.isntSavedSkin", "That isn't a saved skin.").en().into());
     }
     Ok(store(g).join(format!("{id}.lsskin")))
 }
@@ -617,7 +617,7 @@ pub(crate) fn skin_path(g: &crate::game::Game, id: &str) -> Result<PathBuf, Stri
 fn clean_name(n: &str) -> Result<String, String> {
     let n: String = n.trim().chars().filter(|c| !c.is_control()).take(MAX_NAME).collect();
     if n.is_empty() {
-        return Err("Give your skin a name.".into());
+        return Err(crate::i18n::Msg::new("tools.skins.giveYourSkinName", "Give your skin a name.").en().into());
     }
     Ok(n)
 }
@@ -641,7 +641,7 @@ fn color_of(v: &Value) -> Option<String> {
 /// A sticker checked and tidied: its picture (any size up to 1024 a side), place, size, turn,
 /// mirror, opacity, and how it was made (picture, text or shape, with those settings).
 pub fn check_layer(l: &Value) -> Result<Value, String> {
-    let bad = || "That skin has a sticker that isn't readable.".to_string();
+    let bad = || crate::i18n::Msg::new("tools.skins.stickerUnreadable", "That skin has a sticker that isn't readable.").en();
     let kind = l["kind"].as_str().filter(|k| ["image", "text", "shape"].contains(k)).ok_or_else(bad)?;
     let png = l["png"].as_str().ok_or_else(bad)?;
     decode_any_png(png)?;
@@ -682,7 +682,7 @@ pub fn check_look(l: &Value, w: u32, h: u32) -> Result<Option<Value>, String> {
     if l.is_null() {
         return Ok(None);
     }
-    let bad = || "That skin has a texture look that isn't readable.".to_string();
+    let bad = || crate::i18n::Msg::new("tools.skins.lookUnreadable", "That skin has a texture look that isn't readable.").en();
     if !l.is_object() {
         return Err(bad());
     }
@@ -730,41 +730,41 @@ pub fn check_look(l: &Value, w: u32, h: u32) -> Result<Option<Value>, String> {
 pub fn check_skin(v: &Value) -> Result<Value, String> {
     let version = v["version"].as_i64().unwrap_or(0);
     if v["format"] != FORMAT || !(1..=VERSION).contains(&version) {
-        return Err("That isn't a Loner-Strike skin file (or it's from a newer version).".into());
+        return Err(crate::i18n::Msg::new("tools.skins.isntLonerStrikeSkin", "That isn't a Loner-Strike skin file (or it's from a newer version).").en().into());
     }
     let name = clean_name(v["name"].as_str().unwrap_or(""))?;
     let weapon = v["weapon"].as_str().unwrap_or("");
     let Some(target) = target_of(weapon) else {
-        return Err("That skin is for a weapon Loner-Strike doesn't know.".into());
+        return Err(crate::i18n::Msg::new("tools.skins.skinWeaponLonerStrike", "That skin is for a weapon Loner-Strike doesn't know.").en().into());
     };
     let mut models = Vec::new();
     let mut n = 0;
-    for m in v["models"].as_array().ok_or("That skin has no models.")? {
+    for m in v["models"].as_array().ok_or_else(|| crate::i18n::Msg::new("tools.skins.skinHasNoModels", "That skin has no models.").en())? {
         let slot = m["slot"].as_str().unwrap_or("");
-        let path = m["path"].as_str().and_then(model_rel).ok_or("That skin names a file that isn't a weapon model.")?;
+        let path = m["path"].as_str().and_then(model_rel).ok_or_else(|| crate::i18n::Msg::new("tools.skins.skinNamesFileIsnt", "That skin names a file that isn't a weapon model.").en())?;
         let slot_ok = match &target {
             Target::Weapon(_) => ["v", "p", "w"].contains(&slot),
             Target::Player(p) => slot == "m" && path.eq_ignore_ascii_case(&player_rel(p)),
             Target::Hands => slot == "v",
         };
         if !SLOTS.contains(&slot) || !slot_ok {
-            return Err("That skin has a model in an unknown place.".into());
+            return Err(crate::i18n::Msg::new("tools.skins.skinHasModelUnknown", "That skin has a model in an unknown place.").en().into());
         }
         let mut tex = Vec::new();
         for t in m["textures"].as_array().into_iter().flatten() {
             n += 1;
             if n > MAX_TEXTURES {
-                return Err("That skin has too many textures.".into());
+                return Err(crate::i18n::Msg::new("tools.skins.skinHasTooMany", "That skin has too many textures.").en().into());
             }
             let (w, h) = (t["width"].as_u64().unwrap_or(0) as u32, t["height"].as_u64().unwrap_or(0) as u32);
             if !(1..=2048).contains(&w) || !(1..=2048).contains(&h) {
-                return Err("That skin has a texture of an impossible size.".into());
+                return Err(crate::i18n::Msg::new("tools.skins.skinHasTextureImpossible", "That skin has a texture of an impossible size.").en().into());
             }
-            let png = t["png"].as_str().ok_or("That skin has a texture without its picture.")?;
+            let png = t["png"].as_str().ok_or_else(|| crate::i18n::Msg::new("tools.skins.skinHasTextureWithout", "That skin has a texture without its picture.").en())?;
             decode_png(png, w, h)?;
             let tname: String = t["name"].as_str().unwrap_or("").chars().filter(|c| c.is_ascii_graphic()).take(64).collect();
             if target == Target::Hands && !is_hand_texture(&tname) {
-                return Err("A hands skin can only change hand textures.".into());
+                return Err(crate::i18n::Msg::new("tools.skins.handsSkinCanOnly", "A hands skin can only change hand textures.").en().into());
             }
             let mut row = json!({"index": t["index"].as_u64().unwrap_or(0).min(511), "name": tname, "width": w, "height": h, "masked": t["masked"].as_bool().unwrap_or(false), "png": png});
             if let Some(look) = check_look(&t["look"], w, h)? {
@@ -776,7 +776,7 @@ pub fn check_skin(v: &Value) -> Result<Value, String> {
         if target != Target::Hands {
             for l in m["layers"].as_array().into_iter().flatten() {
                 if layers.len() >= MAX_LAYERS {
-                    return Err(format!("A model can have at most {MAX_LAYERS} stickers."));
+                    return Err(crate::i18n::Msg::new("tools.skins.modelCanHaveMost", "A model can have at most {{max}} stickers.").arg("max", MAX_LAYERS).en());
                 }
                 layers.push(check_layer(l)?);
             }
@@ -786,7 +786,7 @@ pub fn check_skin(v: &Value) -> Result<Value, String> {
         }
     }
     if models.is_empty() {
-        return Err("That skin doesn't change any texture.".into());
+        return Err(crate::i18n::Msg::new("tools.skins.skinDoesntChangeAny", "That skin doesn't change any texture.").en().into());
     }
     let mut out = json!({"format": FORMAT, "version": VERSION, "name": name, "weapon": weapon, "game": v["game"].as_str().unwrap_or(""), "dither": v["dither"].as_bool().unwrap_or(true),
               "created": v["created"].as_i64().unwrap_or(0), "models": models});
@@ -800,7 +800,7 @@ pub fn check_skin(v: &Value) -> Result<Value, String> {
 
 pub(crate) fn read_skin(path: &Path) -> Result<Value, String> {
     let bytes = goldsrc::read_capped(path, "skin file", MAX_SKIN).map_err(|e| e.to_string())?;
-    let v: Value = serde_json::from_slice(&bytes).map_err(|_| "That skin file is damaged.".to_string())?;
+    let v: Value = serde_json::from_slice(&bytes).map_err(|_| crate::i18n::Msg::new("tools.skins.skinFileDamaged", "That skin file is damaged.").en())?;
     check_skin(&v)
 }
 
@@ -876,7 +876,7 @@ pub(super) fn save(g: &crate::game::Game, mut v: Value) -> Result<Value, String>
     let s = check_skin(&v)?;
     let dir = store(g);
     std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
-    crate::sys::write_atomic(&skin_path(g, &id)?, serde_json::to_string(&s).unwrap_or_default().as_bytes()).map_err(|e| format!("Couldn't save the skin: {e}"))?;
+    crate::sys::write_atomic(&skin_path(g, &id)?, serde_json::to_string(&s).unwrap_or_default().as_bytes()).map_err(|e| crate::i18n::Msg::new("tools.skins.couldntSaveSkin", "Couldn't save the skin: {{reason}}").arg("reason", &e).en())?;
     let reapplied = if is_applied(g, &id) { apply(g, &id).is_ok() } else { false };
     Ok(json!({"ok": true, "id": id, "reapplied": reapplied}))
 }
@@ -962,7 +962,7 @@ pub fn build_model(base: &Path, rel: &str, textures: &[&Value], stickers: &[Stic
 pub fn build_model_bytes(bytes: Vec<u8>, rel: &str, textures: &[&Value], stickers: &[Sticker], dither: bool, skipped: &mut Vec<String>) -> Result<Option<Vec<u8>>, String> {
     let model = mdl::Model::parse(bytes.clone()).map_err(|e| e.to_string())?;
     if model.textures.is_empty() {
-        return Err("That model keeps its textures in another file.".into());
+        return Err(crate::i18n::Msg::new("tools.skins.modelKeepsTexturesAnother", "That model keeps its textures in another file.").en().into());
     }
     let here = PathBuf::from("model.mdl");
     Ok(build_loaded(Loaded { model, tex_path: here.clone(), tex_bytes: bytes }, &here, rel, textures, stickers, dither, skipped)?.map(|r| r.0))
@@ -982,7 +982,7 @@ fn build_loaded(l: Loaded, base: &Path, rel: &str, textures: &[&Value], stickers
             l.model.textures.iter().position(|x| x.name.eq_ignore_ascii_case(name) && x.width == w && x.height == h)
         };
         let Some(at) = at else {
-            skipped.push(format!("{name} in {rel} (your game's model has no texture like it)"));
+            skipped.push(crate::i18n::Msg::new("tools.skins.skippedTexture", "{{name}} in {{path}} (your game's model has no texture like it)").arg("name", name).arg("path", &rel).en());
             continue;
         };
         look.entry(at).or_insert(decode_png(t["png"].as_str().unwrap_or(""), w, h)?);
@@ -1017,7 +1017,7 @@ fn build_loaded(l: Loaded, base: &Path, rel: &str, textures: &[&Value], stickers
         }
     };
     // the result must still be a model the game reads
-    mdl::Model::parse(bytes.clone()).map_err(|e| format!("The changed {tex_rel} didn't read back: {e}"))?;
+    mdl::Model::parse(bytes.clone()).map_err(|e| crate::i18n::Msg::new("tools.skins.changedDidntReadBack", "The changed {{path}} didn't read back: {{reason}}").arg("path", &tex_rel).arg("reason", &e).en())?;
     Ok(Some((bytes, tex_rel)))
 }
 
@@ -1034,11 +1034,11 @@ fn hands_textures(g: &crate::game::Game) -> Vec<Value> {
 /// model. A hands skin (`only` = that weapon's view model path) goes on one view model.
 fn build(g: &crate::game::Game, s: &Value, tmp: &Path, only: Option<&str>) -> Result<(Vec<(PathBuf, String)>, Vec<String>), String> {
     let weapon = s["weapon"].as_str().unwrap_or("");
-    let target = target_of(weapon).ok_or("That skin is for a weapon Loner-Strike doesn't know.")?;
+    let target = target_of(weapon).ok_or_else(|| crate::i18n::Msg::new("tools.skins.skinWeaponLonerStrike", "That skin is for a weapon Loner-Strike doesn't know.").en())?;
     let allowed: Vec<String> = match &target {
         Target::Player(p) => vec![player_rel(p)],
         Target::Hands => only.map(|o| vec![o.to_string()]).unwrap_or_default(),
-        Target::Weapon(_) => weapon_paths(g, weapon).ok_or("That skin's weapon isn't in your game (a Weapon Studio weapon that was removed?).")?,
+        Target::Weapon(_) => weapon_paths(g, weapon).ok_or_else(|| crate::i18n::Msg::new("tools.skins.skinsWeaponIsntYour", "That skin's weapon isn't in your game (a Weapon Studio weapon that was removed?).").en())?,
     };
     let dither = s["dither"].as_bool().unwrap_or(true);
     let hands = if matches!(target, Target::Weapon(_)) { hands_textures(g) } else { Vec::new() };
@@ -1060,11 +1060,11 @@ fn build(g: &crate::game::Game, s: &Value, tmp: &Path, only: Option<&str>) -> Re
     for (k, m) in models.iter().enumerate() {
         let rel = m["path"].as_str().unwrap_or("").to_string();
         if !allowed.iter().any(|a| a.eq_ignore_ascii_case(&rel)) {
-            skipped.push(format!("{rel} (not one of this weapon's models)"));
+            skipped.push(crate::i18n::Msg::new("tools.skins.skippedNotWeapons", "{{path}} (not one of this weapon's models)").arg("path", &rel).en());
             continue;
         }
         let Some(base) = base_file(g, &rel, false) else {
-            skipped.push(format!("{rel} (not in your game)"));
+            skipped.push(crate::i18n::Msg::new("tools.skins.skippedNotInGame", "{{path}} (not in your game)").arg("path", &rel).en());
             continue;
         };
         let mut textures: Vec<&Value> = m["textures"].as_array().into_iter().flatten().collect();
@@ -1128,11 +1128,13 @@ pub fn apply(g: &crate::game::Game, id: &str) -> Result<Value, String> {
     let r = (|| {
         let (files, skipped) = build(g, &s, &tmp, None)?;
         if files.is_empty() {
-            return Err(format!("Nothing of that skin fits your game's models. {}", skipped.join("; ")));
+            return Err(crate::i18n::Msg::new("tools.skins.nothingSkinFitsYour", "Nothing of that skin fits your game's models. {{details}}").arg("details", skipped.join("; ")).en());
         }
         let _lock = crate::gamebanana::RECORDS.lock().unwrap_or_else(|e| e.into_inner());
         install(g, id, &s["name"], &weapon, id, &files)?;
-        Ok(json!({"ok": true, "files": files.len(), "skipped": skipped}))
+        let mut v = json!({"ok": true, "files": files.len(), "skipped": skipped});
+        super::community::list_keys(&mut v, &["skipped"]);
+        Ok(v)
     })();
     let _ = std::fs::remove_dir_all(&tmp);
     r
@@ -1222,9 +1224,11 @@ fn apply_hands(g: &crate::game::Game, id: &str) -> Result<Value, String> {
     let (n, skipped) = refresh_view_models(g, None)?;
     if n == 0 {
         set_hands_applied(g, None)?;
-        return Err("None of your game's view models has those hand textures.".into());
+        return Err(crate::i18n::Msg::new("tools.skins.noneYourGamesView", "None of your game's view models has those hand textures.").en().into());
     }
-    Ok(json!({"ok": true, "files": n, "skipped": skipped}))
+    let mut v = json!({"ok": true, "files": n, "skipped": skipped});
+    super::community::list_keys(&mut v, &["skipped"]);
+    Ok(v)
 }
 
 fn revert_hands(g: &crate::game::Game) -> Result<usize, String> {
@@ -1241,7 +1245,7 @@ pub fn revert(g: &crate::game::Game, id: &str) -> Result<usize, String> {
     if hands_applied(g).as_deref() == Some(id) {
         return revert_hands(g);
     }
-    let Some(weapon) = applied(g).get(id).cloned() else { return Err("That skin isn't on.".into()) };
+    let Some(weapon) = applied(g).get(id).cloned() else { return Err(crate::i18n::Msg::new("tools.skins.skinIsnt", "That skin isn't on.").en().into()) };
     {
         let _lock = crate::gamebanana::RECORDS.lock().unwrap_or_else(|e| e.into_inner());
         g.store.content.uninstall(&applied_key(g, id))?;
@@ -1289,7 +1293,7 @@ async fn api_save(State(st): State<Shared>, h: HeaderMap, body: Bytes) -> Respon
         return forbidden();
     }
     if body.len() as u64 > MAX_SKIN {
-        return fail("That skin is too big.");
+        return fail(crate::i18n::Msg::new("tools.skins.skinTooBig", "That skin is too big.").en());
     }
     let Ok(v) = serde_json::from_slice::<Value>(&body) else { return fail("bad request") };
     match game(&st) {
@@ -1369,7 +1373,7 @@ async fn api_export(State(st): State<Shared>, h: HeaderMap, Json(q): Json<IdReq>
             return Ok(json!({"cancelled": true}));
         };
         let dest = dest.into_path().map_err(|e| e.to_string())?;
-        crate::sys::write_atomic(&dest, serde_json::to_string(&s).unwrap_or_default().as_bytes()).map_err(|e| format!("Couldn't save it: {e}"))?;
+        crate::sys::write_atomic(&dest, serde_json::to_string(&s).unwrap_or_default().as_bytes()).map_err(|e| crate::i18n::Msg::new("tools.assets.couldntSaveWhy", "Couldn't save it: {{reason}}").arg("reason", &e).en())?;
         Ok(json!({"ok": true, "file": dest.file_name().map(|n| n.to_string_lossy().to_string())}))
     })
     .await
@@ -1417,7 +1421,7 @@ async fn api_export_texture(State(st): State<Shared>, h: HeaderMap, Json(q): Jso
             return Ok(json!({"cancelled": true}));
         };
         let dest = dest.into_path().map_err(|e| e.to_string())?;
-        crate::sys::write_atomic(&dest, &png).map_err(|e| format!("Couldn't save it: {e}"))?;
+        crate::sys::write_atomic(&dest, &png).map_err(|e| crate::i18n::Msg::new("tools.assets.couldntSaveWhy", "Couldn't save it: {{reason}}").arg("reason", &e).en())?;
         Ok(json!({"ok": true, "file": dest.file_name().map(|n| n.to_string_lossy().to_string())}))
     })
     .await
@@ -1494,7 +1498,7 @@ fn skin_blockers(s: &Value) -> (Vec<String>, Vec<String>) {
         if super::weaponkind::is_shared_name(n) {
             needs.push(n.to_string());
         } else {
-            blockers.push(format!("It's a skin of {n}, your own Weapon Studio weapon: others don't have that weapon. Share the weapon in Weapon Studio first, or share skins of game weapons and of weapons from Community."));
+            blockers.push(crate::i18n::Msg::new("tools.skins.ownWeaponSkin", "It's a skin of {{name}}, your own Weapon Studio weapon: others don't have that weapon. Share the weapon in Weapon Studio first, or share skins of game weapons and of weapons from Community.").arg("name", n).en());
         }
     }
     (blockers, needs)
@@ -1506,7 +1510,10 @@ pub fn readiness(g: &crate::game::Game, id: &str) -> Result<Value, String> {
     let paths: Vec<String> = s["models"].as_array().into_iter().flatten().filter_map(|m| m["path"].as_str().map(str::to_string)).collect();
     let w = s["weapon"].as_str().unwrap_or("");
     let label = target_label(w);
-    Ok(json!({"id": id, "name": s["name"], "weapon": s["weapon"], "label": label, "textures": tex_count(&s), "models": paths, "needs": needs, "blockers": blockers, "member": super::community::known_member()}))
+    let mut v = json!({"id": id, "name": s["name"], "weapon": s["weapon"], "label": label, "textures": tex_count(&s), "models": paths, "needs": needs, "blockers": blockers, "member": super::community::known_member()});
+    // (each blocker's key, for Publish to show it translated)
+    super::community::list_keys(&mut v, &["blockers"]);
+    Ok(v)
 }
 
 pub fn build_package(g: &crate::game::Game, id: &str, req: &SkinPublishReq, out_dir: &Path) -> Result<super::community::Package, String> {
@@ -1522,13 +1529,13 @@ pub fn build_package(g: &crate::game::Game, id: &str, req: &SkinPublishReq, out_
     let title = one(&req.publish.title, 80);
     let author = one(&req.publish.author, 40);
     if title.is_empty() || author.is_empty() {
-        return Err("Give it a name and say who made it (your GameBanana name).".into());
+        return Err(crate::i18n::Msg::new("tools.community.giveNameSayMade", "Give it a name and say who made it (your GameBanana name).").en().into());
     }
     let member = if req.publish.member > 0 { req.publish.member } else { super::community::known_member() };
     if super::creaturepack::namespace_of(member).is_none() {
-        return Err("Add your GameBanana profile link: Community lists what you share under your GameBanana account.".into());
+        return Err(crate::i18n::Msg::new("tools.skins.addYourGamebananaProfile", "Add your GameBanana profile link: Community lists what you share under your GameBanana account.").en().into());
     }
-    let (pic, ext) = if req.preview.data.is_empty() { return Err("Add a preview picture (the 3D view).".into()) } else { decode_shot(&req.preview)? };
+    let (pic, ext) = if req.preview.data.is_empty() { return Err(crate::i18n::Msg::new("tools.creaturekind.addPreviewPictureD", "Add a preview picture (the 3D view).").en().into()) } else { decode_shot(&req.preview)? };
     let weapon = s["weapon"].as_str().unwrap_or("").to_string();
     let now = crate::sys::now() as u64;
     let item = Item {
@@ -1564,7 +1571,7 @@ pub fn build_package(g: &crate::game::Game, id: &str, req: &SkinPublishReq, out_
     if let Some(why) = package_refusal(&item, &contents) {
         return Err(why);
     }
-    std::fs::create_dir_all(out_dir).map_err(|e| format!("Couldn't make the packages folder ({e})."))?;
+    std::fs::create_dir_all(out_dir).map_err(|e| crate::i18n::Msg::new("tools.classes.share.noFolder", "Couldn't make the packages folder ({{reason}}).").arg("reason", &e).en())?;
     let stem = format!("{}-skin-loner-strike", file_name_for(&title, "x").trim_end_matches(".x").to_ascii_lowercase());
     let mut buf = std::io::Cursor::new(Vec::new());
     {
@@ -1578,14 +1585,14 @@ pub fn build_package(g: &crate::game::Game, id: &str, req: &SkinPublishReq, out_
     }
     let bytes = buf.into_inner();
     if bytes.len() as u64 > MAX_ZIP {
-        return Err("The skin is too big to share.".into());
+        return Err(crate::i18n::Msg::new("tools.skins.skinTooBigShare", "The skin is too big to share.").en().into());
     }
-    crate::sys::write_atomic(&out_dir.join(format!("{stem}.zip")), &bytes).map_err(|e| format!("Couldn't save the package ({e})."))?;
+    crate::sys::write_atomic(&out_dir.join(format!("{stem}.zip")), &bytes).map_err(|e| crate::i18n::Msg::new("tools.classes.share.cantSave", "Couldn't save the package ({{reason}}).").arg("reason", &e).en())?;
     let shot_dir = out_dir.join(format!("{stem}-screenshots"));
     let _ = std::fs::remove_dir_all(&shot_dir);
-    std::fs::create_dir_all(&shot_dir).map_err(|e| format!("Couldn't save the preview ({e})."))?;
+    std::fs::create_dir_all(&shot_dir).map_err(|e| crate::i18n::Msg::new("tools.classes.share.cantSavePreview", "Couldn't save the preview ({{reason}}).").arg("reason", &e).en())?;
     let shot = format!("{stem}-1.{ext}");
-    std::fs::write(shot_dir.join(&shot), &pic).map_err(|e| format!("Couldn't save the preview ({e})."))?;
+    std::fs::write(shot_dir.join(&shot), &pic).map_err(|e| crate::i18n::Msg::new("tools.classes.share.cantSavePreview", "Couldn't save the preview ({{reason}}).").arg("reason", &e).en())?;
     let pkg = Package {
         file: format!("{stem}.zip"),
         size: bytes.len() as u64,
@@ -1624,11 +1631,11 @@ pub fn package_files_ok(names: &[String]) -> Result<(), String> {
         let low = n.to_ascii_lowercase();
         let preview = low.strip_prefix("skins/preview.").is_some_and(|e| ["png", "jpg", "jpeg"].contains(&e));
         if !(low == PKG_SKIN || preview || low == "loner-strike.json" || low == "readme.txt") {
-            return Err(format!("The skin's download has a file a skin doesn't (\"{n}\"), so it wasn't added."));
+            return Err(crate::i18n::Msg::new("tools.skins.skinsDownloadHasFile", "The skin's download has a file a skin doesn't (\"{{name}}\"), so it wasn't added.").arg("name", &n).en());
         }
     }
     if !names.iter().any(|n| n.eq_ignore_ascii_case(PKG_SKIN)) {
-        return Err("The download has no skin in it.".into());
+        return Err(crate::i18n::Msg::new("tools.skins.downloadHasNoSkin", "The download has no skin in it.").en().into());
     }
     Ok(())
 }
@@ -1638,12 +1645,12 @@ pub fn package_files_ok(names: &[String]) -> Result<(), String> {
 pub fn install_shared(g: &crate::game::Game, src: &Path, mut note: super::communitylib::Installed, item: Option<&super::community::Item>) -> Result<Value, String> {
     let names: Vec<String> = crate::archive::walk(src).iter().filter_map(|p| p.strip_prefix(src).ok().map(|r| r.to_string_lossy().replace('\\', "/"))).collect();
     package_files_ok(&names)?;
-    let path = names.iter().find(|n| n.eq_ignore_ascii_case(PKG_SKIN)).map(|n| src.join(n)).ok_or("The download has no skin in it.")?;
+    let path = names.iter().find(|n| n.eq_ignore_ascii_case(PKG_SKIN)).map(|n| src.join(n)).ok_or_else(|| crate::i18n::Msg::new("tools.skins.downloadHasNoSkin", "The download has no skin in it.").en())?;
     let mut s = read_skin(&path)?;
     // the list's entry and the file agree on the weapon
     if let Some(w) = item.and_then(|i| i.skin.as_ref()).map(|k| k.weapon.as_str()) {
         if w != s["weapon"].as_str().unwrap_or("") {
-            return Err("The skin in the download is for another weapon than its Community page says, so it wasn't added.".into());
+            return Err(crate::i18n::Msg::new("tools.skins.skinDownloadAnotherWeapon", "The skin in the download is for another weapon than its Community page says, so it wasn't added.").en().into());
         }
     }
     let id = shared_id(&note.key());
@@ -1659,7 +1666,7 @@ pub fn install_shared(g: &crate::game::Game, src: &Path, mut note: super::commun
         let _ = std::fs::remove_file(skin_path(g, &id)?);
         return Err(e);
     }
-    let msg = if r["reapplied"] == json!(true) { "Updated the skin, and in your game too.".to_string() } else { "Added the skin to Skin Studio. Apply it there to see it in your game.".to_string() };
+    let msg = if r["reapplied"] == json!(true) { crate::i18n::Msg::new("tools.skins.installedUpdated", "Updated the skin, and in your game too.") } else { crate::i18n::Msg::new("tools.skins.installedAdded", "Added the skin to Skin Studio. Apply it there to see it in your game.") }.en();
     Ok(json!({"ok": true, "kind": "skin", "skin": id, "message": msg}))
 }
 
@@ -1735,11 +1742,11 @@ struct DecalReq {
 /// textures: per texture that got any, the painted rectangle as a PNG (straight alpha) and where
 /// it goes; and each sticker's outline on the model.
 fn decals(g: &crate::game::Game, q: &DecalReq) -> Result<Value, String> {
-    let rel = model_rel(&q.path).ok_or("That isn't a weapon model.")?;
-    let path = base_file(g, &rel, q.current).ok_or("That model isn't in the game folder.")?;
+    let rel = model_rel(&q.path).ok_or_else(|| crate::i18n::Msg::new("tools.skins.isntWeaponModel", "That isn't a weapon model.").en())?;
+    let path = base_file(g, &rel, q.current).ok_or_else(|| crate::i18n::Msg::new("tools.skins.modelIsntGameFolder", "That model isn't in the game folder.").en())?;
     let m = model_cached(&path)?;
     if q.layers.len() > MAX_LAYERS {
-        return Err(format!("A model can have at most {MAX_LAYERS} stickers."));
+        return Err(crate::i18n::Msg::new("tools.skins.modelCanHaveMost", "A model can have at most {{max}} stickers.").arg("max", MAX_LAYERS).en());
     }
     let stickers: Vec<Sticker> = q.layers.iter().map(|l| check_layer(l).and_then(|l| sticker_of(&l))).collect::<Result<_, _>>()?;
     let mut tex = Vec::new();
@@ -1776,11 +1783,11 @@ struct SpotQ {
 async fn api_spot(State(st): State<Shared>, Query(q): Query<SpotQ>) -> Response {
     match game(&st) {
         Ok(g) => blocking(move || {
-            let rel = model_rel(&q.path).ok_or("That isn't a weapon model.")?;
-            let path = base_file(&g, &rel, q.current).ok_or("That model isn't in the game folder.")?;
+            let rel = model_rel(&q.path).ok_or_else(|| crate::i18n::Msg::new("tools.skins.isntWeaponModel", "That isn't a weapon model.").en())?;
+            let path = base_file(&g, &rel, q.current).ok_or_else(|| crate::i18n::Msg::new("tools.skins.modelIsntGameFolder", "That model isn't in the game folder.").en())?;
             let m = model_cached(&path)?;
-            let spot = super::playerskins::Spot::parse(&q.spot).ok_or("Unknown place.")?;
-            let p = super::playerskins::preset(&m, spot).ok_or("Couldn't find that place on this model.")?;
+            let spot = super::playerskins::Spot::parse(&q.spot).ok_or_else(|| crate::i18n::Msg::new("tools.skins.unknownPlace", "Unknown place.").en())?;
+            let p = super::playerskins::preset(&m, spot).ok_or_else(|| crate::i18n::Msg::new("tools.skins.couldntFindPlaceModel", "Couldn't find that place on this model.").en())?;
             Ok(json!({"point": p.point, "normal": p.normal, "width": p.width, "height": p.height, "angle": p.angle}))
         })
         .await,
@@ -1805,9 +1812,9 @@ fn server_section(s: &Value) -> Result<&'static str, String> {
     match target_of(s["weapon"].as_str().unwrap_or("")) {
         Some(Target::Weapon(w)) if !w.starts_with("custom:") => Ok("skins"),
         Some(Target::Player(p)) if p != "vip" => Ok("players"),
-        Some(Target::Weapon(_)) => Err("A Weapon Studio weapon's skin goes to a server with the weapon (Send my weapons in Weapon Studio).".into()),
-        Some(Target::Player(_)) => Err("The VIP's model can't go to a server on its own.".into()),
-        _ => Err("Hands go to a server inside each weapon's view model: send a weapon skin.".into()),
+        Some(Target::Weapon(_)) => Err(crate::i18n::Msg::new("tools.skins.weaponStudioWeaponsSkin", "A Weapon Studio weapon's skin goes to a server with the weapon (Send my weapons in Weapon Studio).").en().into()),
+        Some(Target::Player(_)) => Err(crate::i18n::Msg::new("tools.skins.vipsModelCantGo", "The VIP's model can't go to a server on its own.").en().into()),
+        _ => Err(crate::i18n::Msg::new("tools.skins.handsGoServerInside", "Hands go to a server inside each weapon's view model: send a weapon skin.").en().into()),
     }
 }
 
@@ -1823,7 +1830,7 @@ pub fn send_to_server(g: &crate::game::Game, id: &str, game_dir: &Path, remove: 
     if !remove {
         if let Some(Target::Player(p)) = target_of(s["weapon"].as_str().unwrap_or("")) {
             if !crate::servercontent::classes_for(game_dir).contains(&p.as_str()) {
-                return Err(format!("Nobody plays {} on that server: it's a Condition Zero class, and the server runs Counter-Strike 1.6.", target_label(&format!("player:{p}"))));
+                return Err(crate::i18n::Msg::new("tools.skins.nobodyPlaysServerCondition", "Nobody plays {{name}} on that server: it's a Condition Zero class, and the server runs Counter-Strike 1.6.").arg("name", target_label(&format!("player:{p}"))).en());
             }
         }
     }
@@ -1847,7 +1854,7 @@ pub fn send_to_server(g: &crate::game::Game, id: &str, game_dir: &Path, remove: 
             list.push(dest);
         }
         if list.is_empty() {
-            return Err(format!("Nothing of that skin fits your game's models. {}", skipped.join("; ")));
+            return Err(crate::i18n::Msg::new("tools.skins.nothingSkinFitsYour", "Nothing of that skin fits your game's models. {{details}}").arg("details", skipped.join("; ")).en());
         }
         let info = json!({"name": s["name"], "author": "", "url": ""});
         let placed = crate::servercontent::add(game_dir, section, mod_id, &info, &list)?;
@@ -1860,7 +1867,9 @@ pub fn send_to_server(g: &crate::game::Game, id: &str, game_dir: &Path, remove: 
             }
             crate::servercontent::save(game_dir, &items)?;
         }
-        Ok(json!({"ok": true, "files": placed, "skipped": skipped}))
+        let mut v = json!({"ok": true, "files": placed, "skipped": skipped});
+        super::community::list_keys(&mut v, &["skipped"]);
+        Ok(v)
     })();
     let _ = std::fs::remove_dir_all(&tmp);
     r
@@ -1909,12 +1918,12 @@ async fn api_send(State(st): State<Shared>, h: HeaderMap, Json(q): Json<SendReq>
     }
     match game(&st) {
         Ok(g) => blocking(move || {
-            let e = server_targets(&g).into_iter().find(|e| e.id == q.server).ok_or("That server isn't in your list any more.")?;
+            let e = server_targets(&g).into_iter().find(|e| e.id == q.server).ok_or_else(|| crate::i18n::Msg::new("tools.classes.send.gone", "That server isn't in your list any more.").en())?;
             let mut v = send_to_server(&g, &q.id, &e.dir.join(&e.game), q.remove)?;
             crate::servers::mark_changed(&e.id);
             if e.remote.is_some() {
                 if let Err(err) = crate::servers::sync(&e, false) {
-                    v["warning"] = json!(format!("Saved in its copy here, but the upload failed ({err}). It goes up with the next upload."));
+                    v["warning"] = json!(crate::i18n::Msg::new("tools.classes.send.uploadFailed", "Saved in its copy here, but the upload failed ({{reason}}). It goes up with the next upload.").arg("reason", err).en());
                 }
             }
             Ok(v)

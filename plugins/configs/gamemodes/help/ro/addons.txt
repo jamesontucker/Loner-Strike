@@ -1,0 +1,10 @@
+ADDON-URI - se pornesc din F3 > Addon-uri
+
+ Cârlig (hook)             pune o tastă pe +hook (bind v +hook), ține-o
+ Parașută                  ține săritura apăsată în timp ce cazi
+ Roll the Dice             /rtd: un buff sau un blestem la întâmplare
+ Muzică la final de rundă  /music o pornește sau o oprește pentru tine
+ Sunete Quake              first blood, multi kill-uri și altele
+ Ultimate gore             sânge, bucăți și stropi
+
+/help  ajutorul modului     /help general  meniul și votul

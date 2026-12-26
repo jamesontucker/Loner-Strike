@@ -1,0 +1,10 @@
+WARCRAFT 3
+
+ Vyber si rasu, sbírej XP a lvluj skilly, itemy a ultimátku.
+ Tvoje XP se ukládá.
+
+ /war3menu     menu Warcraftu 3
+ /changerace   vyber jinou rasu
+ /shopmenu     kup itemy
+
+/help general  menu a hlasování   /help addons  doplňky

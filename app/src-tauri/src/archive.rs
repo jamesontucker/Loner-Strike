@@ -17,6 +17,12 @@ pub const ARCHIVES: &[&str] = &[".zip", ".rar", ".7z", ".tar", ".gz", ".tgz", ".
 const SKY_SIDES: &[&str] = &["up", "dn", "lf", "rt", "ft", "bk"];
 pub(crate) const TOO_BIG: &str = "That download unpacks to more than 3 GB.";
 const HAS_LINKS: &str = "That download contains links to other files, so it wasn't unpacked.";
+/// TOO_BIG and HAS_LINKS as templates the reply middleware recognizes (i18n::annotate)
+#[allow(dead_code)]
+const TEXTS: [crate::i18n::Msg; 2] = [
+    crate::i18n::Msg::new("archive.tooBig", "That download unpacks to more than 3 GB."),
+    crate::i18n::Msg::new("archive.hasLinks", "That download contains links to other files, so it wasn't unpacked."),
+];
 // [Caps] zip bombs that stay under the byte budget: millions of tiny files, or a small
 // download that unpacks to gigabytes. Real map/model/sound packs have a few thousand files
 // at most and pack 1.5-10x (a WAD of flat colours ~50x); see docs/notes/Caps.md.
@@ -36,7 +42,7 @@ pub fn bomb_check(entries: usize, unpacked: u64, packed: u64) -> Result<(), Stri
 }
 
 fn too_many(entries: usize, max: usize) -> String {
-    format!("That download has too many files in it: {entries} — the most is {max}.")
+    crate::i18n::Msg::new("archive.tooManyFiles", "That download has too many files in it: {{count}} — the most is {{max}}.").arg("count", entries).arg("max", max).en()
 }
 
 fn packed_len(archive: &Path) -> u64 {
@@ -512,33 +518,34 @@ pub fn strict_problem(names: &[String]) -> Option<String> {
     let mut seen = std::collections::HashSet::new();
     for n in names {
         let shown: String = n.chars().filter(|c| !c.is_control()).take(80).collect();
-        let bad = |why: &str| Some(format!("This download has a file named so it can't be installed safely ({shown}: {why}), so it wasn't installed."));
+        // (each reason a whole message)
+        let bad = |m: crate::i18n::Msg| Some(m.arg("file", &shown).en());
         if !n.bytes().all(|c| c.is_ascii_alphanumeric() || b"_./ -".contains(&c)) {
-            return bad("only letters, digits, spaces and _ . / - can be used");
+            return bad(crate::i18n::Msg::new("archive.unsafeName.chars", "This download has a file named so it can't be installed safely ({{file}}: only letters, digits, spaces and _ . / - can be used), so it wasn't installed."));
         }
         let dir = n.ends_with('/');
         let body = n.strip_suffix('/').unwrap_or(n);
         if body.is_empty() || body.starts_with('/') {
-            return bad("it starts at the root");
+            return bad(crate::i18n::Msg::new("archive.unsafeName.root", "This download has a file named so it can't be installed safely ({{file}}: it starts at the root), so it wasn't installed."));
         }
         for part in body.split('/') {
             if part.is_empty() || part == "." || part == ".." {
-                return bad("it points outside the download");
+                return bad(crate::i18n::Msg::new("archive.unsafeName.outside", "This download has a file named so it can't be installed safely ({{file}}: it points outside the download), so it wasn't installed."));
             }
             if part.ends_with('.') || part.ends_with(' ') || part.starts_with(' ') {
-                return bad("a name ends in a dot or a space");
+                return bad(crate::i18n::Msg::new("archive.unsafeName.dotSpace", "This download has a file named so it can't be installed safely ({{file}}: a name ends in a dot or a space), so it wasn't installed."));
             }
             if let Some(t) = part.find('~') {
                 if part[t + 1..].bytes().next().is_some_and(|c| c.is_ascii_digit()) {
-                    return bad("it looks like a short name");
+                    return bad(crate::i18n::Msg::new("archive.unsafeName.shortName", "This download has a file named so it can't be installed safely ({{file}}: it looks like a short name), so it wasn't installed."));
                 }
             }
             if crate::setup::record::windows_unsafe(part) {
-                return bad("Windows keeps that name for a device");
+                return bad(crate::i18n::Msg::new("archive.unsafeName.device", "This download has a file named so it can't be installed safely ({{file}}: Windows keeps that name for a device), so it wasn't installed."));
             }
         }
         if !dir && !seen.insert(body.to_ascii_lowercase()) {
-            return Some(format!("This download has two files that unpack as {}, so it wasn't installed.", body.to_ascii_lowercase()));
+            return Some(crate::i18n::Msg::new("archive.downloadTwoFilesUnpack", "This download has two files that unpack as {{path}}, so it wasn't installed.").arg("path", body.to_ascii_lowercase()).en());
         }
     }
     None

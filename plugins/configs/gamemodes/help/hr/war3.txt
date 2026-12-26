@@ -1,0 +1,10 @@
+WARCRAFT 3
+
+ Odaberi rasu, skupljaj XP i diži skillove, iteme i ultimate.
+ Tvoj XP ostaje spremljen.
+
+ /war3menu     Warcraft 3 izbornik
+ /changerace   odaberi drugu rasu
+ /shopmenu     kupi iteme
+
+/help general  izbornik i glasanje   /help addons  dodaci

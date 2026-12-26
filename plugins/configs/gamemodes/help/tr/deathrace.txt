@@ -1,13 +1,14 @@
 DEATH RACE
 
- Everyone races the course with a knife. Touch a crate to break it:
- speed, gravity, godmode, health, armor, a grenade or a 3-bullet uzi.
- Keep off the death crates. Freeze, drug and shake crates slow you down.
- The first to press the finish button wins; so does the last runner alive.
+ Herkes parkuru bıçakla koşar. Kırmak için bir kasaya dokun: hız,
+ yerçekimi, godmode, can, zırh, bir el bombası ya da 3 mermili uzi.
+ Ölüm kasalarından uzak dur. Dondurucu, uyuşturucu ve sarsıntı kasaları
+ seni yavaşlatır. Bitiş butonuna ilk basan kazanır; hayatta kalan son
+ koşucu da kazanır.
 
- /checkpoint  back to your checkpoint (with Reincarnation on)
- /respawn     back in the race (with Reincarnation on)
+ /checkpoint  checkpoint'e dön (Öldüğün yerde respawn açıksa)
+ /respawn     yarışa geri dön (Öldüğün yerde respawn açıksa)
 
- Respawning and slipstream are in F3 > Match settings.
+ Respawn ve slipstream F3 > Maç ayarları'nda.
 
-/help general  the menu and voting   /help addons  add-ons
+/help general  menü ve oylamalar   /help addons  eklentiler

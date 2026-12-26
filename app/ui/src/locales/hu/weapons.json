@@ -742,7 +742,7 @@
     "opening": "Megnyitás…",
     "saveFirst": "Előbb mentsd a fegyvert.",
     "graphName": "Logika: {{name}}",
-    "madeWith": "{{name}} logikai gráffal érkezik: nyisd meg a „Szerkesztés a Játékmód-stúdióban” gombbal, és fordítsd le ott.",
+    "madeWith": "{{name}} logikai gráfot is tartalmaz: nyisd meg a „Szerkesztés a Játékmód-stúdióban” gombbal, és ott fordítsd le.",
     "unreadable": "Nem sikerült beolvasni ennek a fegyvernek a logikáját. Semmi nem változott.",
     "damaged": "A fegyver logikafájlja ({{id}}) sérült. Semmi nem változott: javítsd vagy töröld a Játékmód-stúdióban.",
     "others": "{{other}} logikája már ezt a nevet viseli: a két fegyver neve ugyanazzal a 20 betűvel kezdődik. Nevezd át az egyiket.",

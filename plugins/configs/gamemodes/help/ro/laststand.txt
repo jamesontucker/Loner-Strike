@@ -1,0 +1,8 @@
+LAST STAND
+
+ Apără avanpostul de valurile de creaturi. Cumpără între valuri,
+ retrageți-vă împreună când cade o poartă și ridicați-i pe cei căzuți.
+
+ /ls   ajutorul modului
+
+/help general  meniul și votul   /help addons  addon-uri

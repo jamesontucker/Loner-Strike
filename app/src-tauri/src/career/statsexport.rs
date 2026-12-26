@@ -684,14 +684,14 @@ pub fn write_csv_folder(parent: &std::path::Path, c: &Career) -> Result<std::pat
         dir = parent.join(format!("{base} ({n})"));
         n += 1;
         if n > 999 {
-            return Err("Couldn't find a free folder name there.".into());
+            return Err(crate::i18n::Msg::new("career.statsExport.couldntFindFreeFolder", "Couldn't find a free folder name there.").en().into());
         }
     }
-    std::fs::create_dir_all(&dir).map_err(|e| format!("Couldn't make the folder: {e}"))?;
+    std::fs::create_dir_all(&dir).map_err(|e| crate::i18n::Msg::new("tools.assets.couldntMakeTheFolder", "Couldn't make the folder: {{reason}}").arg("reason", &e).en())?;
     for t in &tables {
-        crate::sys::write_atomic(&dir.join(t.file), csv(t).as_bytes()).map_err(|e| format!("Couldn't save {}: {e}", t.file))?;
+        crate::sys::write_atomic(&dir.join(t.file), csv(t).as_bytes()).map_err(|e| crate::i18n::Msg::new("tools.creatures.couldntSave", "Couldn't save {{file}}: {{reason}}").arg("file", &t.file).arg("reason", &e).en())?;
     }
-    crate::sys::write_atomic(&dir.join("About these files.txt"), readme(c, &tables).as_bytes()).map_err(|e| format!("Couldn't save the about file: {e}"))?;
+    crate::sys::write_atomic(&dir.join("About these files.txt"), readme(c, &tables).as_bytes()).map_err(|e| crate::i18n::Msg::new("career.statsExport.couldntSaveAboutFile", "Couldn't save the about file: {{reason}}").arg("reason", &e).en())?;
     Ok(dir)
 }
 

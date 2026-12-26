@@ -18,7 +18,7 @@ import type { ToolProps } from "../registry";
 import { loadCallouts, placeColours, saveCallouts, spoken, suggest, validPlace, type Area, type CalloutNav, type Change } from "./calloutsApi";
 import { TopDown, type Tool } from "./TopDown";
 import "./callouts.css";
-import { serverText, tr, Trans, useLang, type Vars } from "../../../i18n";
+import { serverList, serverText, tr, Trans, useLang, type Vars } from "../../../i18n";
 import { ClipText } from "../common/ClipText";
 const tx = (k: string, v?: Vars) => tr(k, v, "callouts");
 
@@ -218,7 +218,7 @@ function Editor({ map, onBack }: { map: string; onBack: () => void }) {
     const r = await saveCallouts(map, stamp, changes);
     setSaving(false);
     if (r.error || !r.ok) return toast(serverText(r) || tx("couldntSaveNames"), true);
-    toast(serverText(r, "message") || tx("saved"));
+    toast((r.notes ? serverList(r, "notes").join(" ") : serverText(r, "message")) || tx("saved"));
     await qc.invalidateQueries({ queryKey: ["tools", "callouts", map] });
   };
 

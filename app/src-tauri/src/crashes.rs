@@ -350,7 +350,7 @@ fn from_log(f: &Found) -> Vec<Value> {
         entries.push((local, unix, json!({
             "source": "bot brain's crash log", "file": f.rel, "kind": "crash", "map": map, "fault": fault, "address": address, "module": module, "offset": offset,
             "stack": stack, "marks": marks, "lastLines": [], "atStop": at_stop,
-            "note": if at_stop { Some("This fault happens when a debugger attaches or the server is being stopped: not counted as a crash.") } else { None },
+            "note": if at_stop { Some(crate::i18n::Msg::new("crashes.atStop", "This fault happens when a debugger attaches or the server is being stopped: not counted as a crash.").en()) } else { None },
         })));
     }
     // times: the entry's own UTC seconds (current brains); for older ones, its local time less
@@ -410,9 +410,9 @@ fn warnings(raw: &Raw, remote: bool) -> Vec<Value> {
         let fixed = if raw.os == "linux" { FIXED_HAM_LINUX } else { FIXED_HAM_WINDOWS };
         if h != fixed {
             let fix = if remote {
-                "Restart the server: it puts Loner-Strike's fixed one back before every start. If this stays, update the server's Loner-Strike files (Health)."
+                crate::i18n::Msg::new("crashes.hamFixRemote", "Restart the server: it puts Loner-Strike's fixed one back before every start. If this stays, update the server's Loner-Strike files (Health).").en()
             } else {
-                "Start the server: Loner-Strike puts its fixed one back before every start. Or put it back now with Repair, Reinstall (Health)."
+                crate::i18n::Msg::new("crashes.hamFixLocal", "Start the server: Loner-Strike puts its fixed one back before every start. Or put it back now: press Reinstall under Repair or remove on the server's Health tab.").en()
             };
             w.push(json!({"id": "hamsandwich", "module": "Ham Sandwich", "file": ham_rel(raw.os),
                 "message": crate::i18n::Msg::new("crashes.thisServerRunsAHam", "This server runs a Ham Sandwich module that isn't Loner-Strike's fixed one. The official module uses freed memory when the map changes, and servers crash on it.").en(), "fix": fix}));
@@ -425,7 +425,7 @@ fn warnings(raw: &Raw, remote: bool) -> Vec<Value> {
                 continue;
             }
             w.push(json!({"id": format!("module:{}", name.to_ascii_lowercase()), "module": name, "file": word(&m["file"], 160), "version": word(&m["version"], 32),
-                "message": word(&m["why"], 300).unwrap_or_else(|| "This module is known to crash servers.".into()), "fix": "Ask in Loner-Strike's Discord which build to use, or turn the module off."}));
+                "message": word(&m["why"], 300).unwrap_or_else(|| crate::i18n::Msg::new("crashes.moduleCrashes", "This module is known to crash servers.").en()), "fix": crate::i18n::Msg::new("crashes.moduleFix", "Ask in Loner-Strike's Discord which build to use, or turn the module off.").en()}));
         }
     }
     w
@@ -549,11 +549,11 @@ fn alerts_for(id: &str) -> bool {
 fn set_alerts(e: &Entry, on: bool) -> Result<(), String> {
     if on && crate::webstatus::read_hook("live", &e.id).is_none() {
         return Err(if e.remote.is_some() {
-            "Link the server's Discord status channel first (Website, downloads & Discord), then turn this on."
+            crate::i18n::Msg::new("crashes.linkDiscordStatusChannelFirst", "Link the server's Discord status channel first (Website, downloads & Discord), then turn this on.")
         } else {
-            "Paste the Discord channel's webhook link first, then turn this on."
+            crate::i18n::Msg::new("crashes.pasteDiscordWebhookFirst", "Paste the Discord channel's webhook link first, then turn this on.")
         }
-        .into());
+        .en());
     }
     let _g = alerts_lock().lock().unwrap_or_else(|x| x.into_inner());
     let mut a = load_alerts();

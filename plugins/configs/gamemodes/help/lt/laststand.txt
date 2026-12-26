@@ -1,0 +1,8 @@
+LAST STAND
+
+ Gink postą nuo padarų bangų. Pirk tarp bangų, kartu atsitraukite,
+ kai lūžta vartai, ir prikelkite kritusius.
+
+ /ls   paties režimo pagalba
+
+/help general  meniu ir balsavimas   /help addons  priedai

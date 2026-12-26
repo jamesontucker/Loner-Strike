@@ -508,8 +508,8 @@ pub fn card_for(c: &Career, night: &str) -> Result<Value, String> {
         Some(n) => n.extra.get("coopCard").and_then(|v| v.as_str()),
         None => past.iter().find(|e| e["night"].as_str() == Some(night)).and_then(|e| e["coopCard"].as_str()),
     };
-    let name = card.filter(|n| super::feel::art::scrap_name_ok(n)).ok_or_else(|| crate::i18n::Msg::new("coop.noCard", "That night has no scrapbook card.").en())?;
-    let bytes = std::fs::read(super::feel::art::scrapbook_dir(&super::save::dir(&c.id)).join(name)).map_err(|_| crate::i18n::Msg::new("coop.noCard", "That night has no scrapbook card.").en())?;
+    let name = card.filter(|n| super::feel::art::scrap_name_ok(n)).ok_or_else(|| crate::i18n::Msg::new("coop.noCard", "That night has no Scoreboards card.").en())?;
+    let bytes = std::fs::read(super::feel::art::scrapbook_dir(&super::save::dir(&c.id)).join(name)).map_err(|_| crate::i18n::Msg::new("coop.noCard", "That night has no Scoreboards card.").en())?;
     Ok(json!({"ok": true, "night": night, "png": base64::engine::general_purpose::STANDARD.encode(bytes)}))
 }
 

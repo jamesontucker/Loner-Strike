@@ -7,7 +7,7 @@ import { JobProgress } from "./JobProgress";
 import type { Job, ToBuild } from "./Setup";
 import { useNav } from "../store";
 import { capName, NameLeft } from "../serverName";
-import { serverText, tr, Trans, fmtDate, fmtFixed } from "../i18n";
+import { serverList, serverText, tr, Trans, fmtDate, fmtFixed } from "../i18n";
 
 /** Backing up servers and this computer's own game to a .lsbackup file, and restoring
  *  one: onto a new server here or on a Linux machine, over a server, or onto the game. */
@@ -21,6 +21,11 @@ export type Scope = "servers" | "all";
 type Reply = { ok?: boolean; error?: string; cancelled?: boolean; job?: string; id?: string | null; need_password?: boolean; wrong_password?: boolean };
 
 const GAME = { cstrike: "CS 1.6", czero: "Condition Zero" } as const;
+/** A backup source's name: this computer's game ("Your game (CS 1.6)") in the current language */
+const srcName = (s: { name: string; game?: "cstrike" | "czero"; kind?: string; source?: string }) =>
+  (s.kind ?? s.source) === "game" && s.game ? serverText({ m: s.name, m_key: "backup.yourGame", m_args: { game: GAME[s.game] } }, "m") : s.name;
+/** A part's name (Settings, Map rotation...) in the current language */
+const partName = (p: Part) => serverText({ m: p.name, m_key: `backup.partName.${p.id}`, m_args: {} }, "m");
 const prefsNote = () => tr("backup:prefsNote");
 const passwordsNote = () => tr("backup:passwordsNote");
 /** The player's own compiled plugins: code, so only restored when they say so. */
@@ -65,7 +70,7 @@ function PartChecks({ parts, chosen, onChange, disabled }: { parts: Part[]; chos
       {parts.map((p) => (
         <label key={p.id} className="pick-row">
           <input type="checkbox" checked={chosen.has(p.id)} disabled={disabled} onChange={(e) => tick(p.id, e.target.checked)} />
-          <span className="grow">{p.name}<br /><span className="muted small-note">{tr(`backup:part.${p.id}`)}</span></span>
+          <span className="grow">{partName(p)}<br /><span className="muted small-note">{tr(`backup:part.${p.id}`)}</span></span>
         </label>
       ))}
     </div>
@@ -74,7 +79,7 @@ function PartChecks({ parts, chosen, onChange, disabled }: { parts: Part[]; chos
 
 // ---- backing up -------------------------------------------------------------------------
 
-type Saved = { bytes: number; path: string; skipped?: string[]; app_prefs?: boolean; sources: { name: string; files: number; maps: number; components: number; secrets: boolean; odd_names: number; passwords_left_out?: number }[] };
+type Saved = { bytes: number; path: string; skipped?: string[]; app_prefs?: boolean; sources: { name: string; source?: string; game?: "cstrike" | "czero"; files: number; maps: number; components: number; secrets: boolean; odd_names: number; passwords_left_out?: number }[] };
 
 /** The Back up window. `only`: just these (a server's page, Settings); otherwise every
  *  server and this computer's game, all ticked (Back up everything in Settings; servers only from the Servers page). */
@@ -154,7 +159,7 @@ export function BackupSheet({ only, scope = "all", onClose }: { only?: string[];
             <ul className="plain-list">
               {saved.sources.map((s) => (
                 <li key={s.name}>
-                  <b>{s.name}</b>:{" "}
+                  <b>{srcName(s)}</b>:{" "}
                   {[
                     [
                       tr("backup:files", { count: s.files }),
@@ -169,7 +174,7 @@ export function BackupSheet({ only, scope = "all", onClose }: { only?: string[];
               ))}
             </ul>
             {saved.app_prefs && <p className="muted small-note">{tr("backup:prefsIncluded")}</p>}
-            {saved.skipped?.length ? <ul className="plain-list err-text">{saved.skipped.map((n) => <li key={n}>{n}</li>)}</ul> : null}
+            {saved.skipped?.length ? <ul className="plain-list err-text">{serverList(saved, "skipped").map((n) => <li key={n}>{n}</li>)}</ul> : null}
             <p className="muted measure">{tr("backup:keepSafe")}</p>
             <div className="row"><button className="btn primary" onClick={onClose}>{tr("backup:done")}</button></div>
           </>
@@ -180,7 +185,7 @@ export function BackupSheet({ only, scope = "all", onClose }: { only?: string[];
                 {sources.map((s) => (
                   <label key={s.id} className="pick-row">
                     <input type="checkbox" checked={chosen.has(s.id)} disabled={saving} onChange={(e) => tick(s.id, e.target.checked)} />
-                    <span className="grow">{s.name}</span>
+                    <span className="grow">{srcName(s)}</span>
                     <span className="muted small-note">{s.kind === "game" ? tr("backup:thisGame") : s.host ? tr("backup:gameOn", { game: GAME[s.game], host: s.host }) : GAME[s.game]}</span>
                   </label>
                 ))}
@@ -310,8 +315,7 @@ function PrefsBack({ file, prefs }: { file: string; prefs: AppPrefs }) {
   const put = () => run("restore:prefs", async () => {
     const r = await post("/api/backup/app-prefs", { file });
     if (r.error) return toast(serverText(r), true);
-    const notes = (r.notes as string[] | undefined) ?? [];
-    setDone(notes);
+    setDone(serverList(r));
     toast(tr("backup:prefsBack"));
   }, tr("backup:prefsPutting"));
   return (
@@ -353,7 +357,7 @@ export function RestoreSheet({ to, scope = "all", servers, onClose, onChanged }:
   const [updateMods, setUpdateMods] = useState(true);
   const [problem, setProblem] = useState("");
   const [running, setRunning] = useState(false);
-  const [ended, setEnded] = useState<{ ok: boolean; notes: string[]; toBuild: ToBuild[]; error?: string } | null>(null);
+  const [ended, setEnded] = useState<{ ok: boolean; notes: string[]; toBuild: ToBuild[]; error?: string; error_key?: string; error_args?: unknown } | null>(null);
   const { run, busy } = useActions();
   const opening = busy("restore:open");
   const starting = busy("restore:start");
@@ -431,7 +435,9 @@ export function RestoreSheet({ to, scope = "all", servers, onClose, onChanged }:
   const finished = (ok: boolean) => {
     const job = queryClient.getQueryData<Job>(["setupJob"]);
     setRunning(false);
-    setEnded({ ok, notes: job?.notes ?? [], toBuild: job?.to_build ?? [], error: ok ? undefined : job?.error });
+    // notes and the error in the current language (each with its key from the app)
+    const j = job as (Job & { error_key?: string; error_args?: unknown }) | undefined;
+    setEnded({ ok, notes: serverList(job), toBuild: job?.to_build ?? [], error: ok ? undefined : (j?.error ?? undefined), error_key: ok ? undefined : j?.error_key, error_args: ok ? undefined : j?.error_args });
     toast(ok ? tr("backup:restored") : tr("backup:stopped"), !ok);
     onChanged();
   };
@@ -468,7 +474,7 @@ export function RestoreSheet({ to, scope = "all", servers, onClose, onChanged }:
                 {opened.sources.map((s, i) => (
                   <label key={i} className="pick-row">
                     <input type="radio" name="restore-source" checked={i === index} onChange={() => pickSource(i)} />
-                    <span className="grow">{s.name}</span>
+                    <span className="grow">{srcName(s)}</span>
                     <span className="muted small-note">{s.source === "game" ? tr("backup:aGame") : tr("backup:aServer")} · {GAME[s.game]}</span>
                   </label>
                 ))}

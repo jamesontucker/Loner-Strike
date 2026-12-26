@@ -124,7 +124,7 @@ pub fn playback_times<R: Read + Seek>(r: &mut R, h: &Header) -> Option<(f32, f32
 /// just before the first frame at `t` seconds or later (t from the part's first frame), or
 /// before its end. The directory and the header's pointer to it are rewritten to match.
 pub fn with_commands<R: Read + Seek, W: Write + Seek>(r: &mut R, h: &Header, out: &mut W, cmds: &[(f32, String)]) -> Result<(), String> {
-    let bad = || "This demo is damaged, so a clip can't be made from it.".to_string();
+    let bad = || crate::i18n::Msg::new("tools.clip.demoDamagedClipCant", "This demo is damaged, so a clip can't be made from it.").en();
     let io = |e: std::io::Error| e.to_string();
     let pi = playback_index(h).ok_or_else(bad)?;
     // (parts one after another, never the same bytes twice: the copy can't outgrow the demo)
@@ -250,7 +250,7 @@ pub fn video_kbps(secs: f32, scale: f32) -> u32 {
 fn run_ffmpeg(exe: &Path, args: &[String], cwd: &Path) -> Result<(), String> {
     let mut c = crate::sys::command(exe);
     c.args(args).current_dir(cwd);
-    let (ok, _, err) = crate::sys::run_output(c, Duration::from_secs(900)).ok_or("ffmpeg didn't run.")?;
+    let (ok, _, err) = crate::sys::run_output(c, Duration::from_secs(900)).ok_or_else(|| crate::i18n::Msg::new("tools.clip.ffmpegDidntRun", "ffmpeg didn't run.").en())?;
     if !ok {
         crate::diagnostics::log_error("demo clip: ffmpeg", &err.chars().rev().take(3000).collect::<String>().chars().rev().collect::<String>());
         let line = err.lines().rev().find(|l| !l.trim().is_empty()).unwrap_or("").trim().to_string();
@@ -711,13 +711,13 @@ fn start(st: &Shared, places: &[Place], req: StartReq) -> Result<Value, String> 
     let (place, path) = demos::find(places, &req.at, &req.name).ok_or(demos::GONE)?;
     let header = demos::header_of(&path)?;
     if header.cut_short() {
-        return Err(format!("{} The game can't play it.", demos::CUT_SHORT));
+        return Err(crate::i18n::Msg::new("tools.clip.cutShort", "{{text}} The game can't play it.").arg("text", demos::CUT_SHORT).en());
     }
     if !header.map.is_empty() && crate::maps::safe_arg(&header.map) && super::mapinfo::locate(&game, &header.map).is_none() {
         return Err(crate::i18n::Msg::new("tools.demos.demoRecordedIsntGame", "This demo was recorded on {{map}}, which isn't in your game. Get that map first (Maps or Get more), then watch it.").arg("map", &header.map).en());
     }
     let mut f = std::fs::File::open(&path).map_err(|_| demos::GONE.to_string())?;
-    let (t0, t1) = playback_times(&mut f, &header).ok_or("This demo is damaged, so a clip can't be made from it.")?;
+    let (t0, t1) = playback_times(&mut f, &header).ok_or_else(|| crate::i18n::Msg::new("tools.clip.demoDamagedClipCant", "This demo is damaged, so a clip can't be made from it.").en())?;
     let length = (t1 - t0).max(0.0);
     let to = req.to.unwrap_or(length).clamp(0.0, length);
     let from = req.from.unwrap_or(to - DEFAULT_CLIP).clamp(0.0, to);
@@ -745,7 +745,7 @@ fn start(st: &Shared, places: &[Place], req: StartReq) -> Result<Value, String> 
     });
     STOP.store(false, Ordering::SeqCst);
     std::thread::spawn(move || {
-        let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| job(&plan))).unwrap_or_else(|_| Err("Loner-Strike hit an internal error making the clip.".into()));
+        let r = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| job(&plan))).unwrap_or_else(|_| Err(crate::i18n::Msg::new("tools.clip.lonerStrikeHitInternal", "Loner-Strike hit an internal error making the clip.").en().into()));
         tidy(&plan.hl, &plan.dir);
         tidy_left(&left_dir(), None);
         update(|c| match r {

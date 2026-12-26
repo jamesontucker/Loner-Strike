@@ -3,14 +3,14 @@
 // one and what the numbers were measured on. The words are downloads.json `specs`; the verdict for
 // this computer and the measurements come from GET /api/features `specs`.
 
-import { hasText, tr } from "../i18n";
+import { hasText, serverText, tr } from "../i18n";
 import { size } from "./SmarterChat";
 import { useFeatures, machineParts, type Features } from "./Downloads";
 import { DocsLink } from "./DocsLink";
 
 export type SpecKey = "orders_small" | "orders_big" | "ai_light" | "ai_full" | "voices_pack" | "voices_live" | "speech_base" | "speech_small";
 type Need = { threads: number; ramGb: number; vramGb: number; gpu: "no" | "optional" | "needed"; estimated: boolean };
-export type SpecItem = { key: SpecKey; feature: string; model: string; disk: number; min: Need; rec: Need; weaker: string; measured: string[]; here: { verdict: "rec" | "ok" | "slow" | "no"; why: string } | null };
+export type SpecItem = { key: SpecKey; feature: string; model: string; disk: number; min: Need; rec: Need; weaker: string; measured: string[]; measured_keys?: (string | null)[]; here: { verdict: "rec" | "ok" | "slow" | "no"; why: string } | null };
 export type Specs = { list: SpecItem[]; ordersMs: number | null; ordersOn: string; coach: string };
 
 const ts = (k: string, v?: Record<string, string | number>) => tr(`downloads:specs.${k}`, v);
@@ -62,8 +62,8 @@ export function AiSpecs({ k, bare }: { k: SpecKey; bare?: boolean }) {
               <dt>{ts("measured")}</dt>
               <dd>
                 <ul>
-                  {item.measured.map((m) => (
-                    <li key={m}>{m}</li>
+                  {item.measured.map((m, i) => (
+                    <li key={m}>{serverText({ m, m_key: item.measured_keys?.[i] ?? undefined }, "m")}</li>
                   ))}
                 </ul>
               </dd>

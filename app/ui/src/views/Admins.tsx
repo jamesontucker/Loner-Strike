@@ -233,7 +233,7 @@ export function Admins({ data, installed }: { data: Online | null; installed?: s
                 <span className="person-sub">
                   <span className="mono">{p.id}</span>
                   {p.expires && <span className={p.expired ? "err-text" : ""}> · {expiry(p, d.today)}</span>}
-                  {p.note && <span> · {p.note}</span>}
+                  {p.note && <span> · {serverText(p, "note")}</span>}
                 </span>
               </div>
               <div className="row">

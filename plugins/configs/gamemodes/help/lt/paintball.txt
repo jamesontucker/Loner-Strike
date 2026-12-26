@@ -1,0 +1,7 @@
+PAINTBALL
+
+ Vienas pataikymas ir tu iškritai, kol neiškris ir tas, kas tave pašovė.
+
+ /pbgun   išsirink paintball ginklą
+
+/help general  meniu ir balsavimas   /help addons  priedai

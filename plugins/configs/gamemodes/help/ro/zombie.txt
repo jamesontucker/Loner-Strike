@@ -1,0 +1,10 @@
+ZOMBIE PLAGUE
+
+ Un jucător devine zombi și îi infectează pe ceilalți. Oamenii
+ supraviețuiesc până la finalul rundei; zombii îi infectează pe toți.
+ Runde speciale: Nemesis, Survivor și altele.
+
+ zpmenu  meniul Zombie Plague (arme, extra iteme, clase)
+ Cu ammo pack-uri cumperi extra iteme; le câștigi jucând.
+
+/help general  meniul și votul   /help addons  addon-uri

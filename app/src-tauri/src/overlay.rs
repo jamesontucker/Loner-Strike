@@ -881,7 +881,7 @@ pub fn sync_userconfig(dir: &Path) -> Result<(Vec<String>, Option<String>), Stri
     let (lines, keep, conflict) = plan_key(key.as_deref(), &binds, &cfg_binds, &bound, &p.nonce);
     let new = crate::playvoice::with_block_of(&old, &lines, KEY_START, KEY_END);
     if new != old && !(old.is_empty() && lines.is_empty()) {
-        crate::safety::before("Overlay", "Changed userconfig.cfg", &path);
+        crate::safety::before("Overlay", &crate::i18n::Msg::new("tools.playercfg.history.changed", "Changed userconfig.cfg").en(), &path);
         crate::sys::make_writable(&path);
         crate::sys::write_latin1_atomic(&path, &new).map_err(|e| crate::i18n::Msg::new("overlay.couldntSaveKey", "Couldn't save the overlay key in userconfig.cfg ({{reason}}).").arg("reason", &e).en())?;
     }

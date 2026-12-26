@@ -354,7 +354,11 @@
     "compilingName": "{{name}} wird kompiliert",
     "joining": "Verbindet…",
     "noGameTitle": "Kompilieren braucht das Spiel",
-    "noGameNeed": "Der Map-Compiler baut mit den Texturen des Spiels, und der Playtest öffnet deine Map im Spiel, also brauchen beide Counter-Strike 1.6 oder Condition Zero auf diesem Computer. Bauen und speichern kannst du deine Map trotzdem schon."
+    "noGameNeed": "Der Map-Compiler baut mit den Texturen des Spiels, und der Playtest öffnet deine Map im Spiel, also brauchen beide Counter-Strike 1.6 oder Condition Zero auf diesem Computer. Bauen und speichern kannst du deine Map trotzdem schon.",
+    "problemCount_one": "{{count}} Problem",
+    "problemCount_other": "{{count}} Probleme",
+    "warningCount_one": "{{count}} Warnung",
+    "warningCount_other": "{{count}} Warnungen"
   },
   "componentPanel": {
     "searchComponents": "Komponenten suchen",
@@ -1005,7 +1009,10 @@
       "path": "Pfad",
       "area": "Bereich",
       "spot": "Stelle"
-    }
+    },
+    "needsTag_one": "braucht {{count}}",
+    "needsTag_other": "braucht {{count}}",
+    "readyTag": "bereit"
   },
   "layout": {
     "whatTheColorsMean": "Was die Farben bedeuten",
@@ -1987,7 +1994,7 @@
     "hide": "Ausblenden",
     "isolate": "Isolieren",
     "delete": "Löschen",
-    "mapSettings": "Map-Einstellungen",
+    "mapSettings": "Map-Eigenschaften",
     "mapProperties": "Map-Eigenschaften…",
     "entityReport": "Entity-Bericht…",
     "sky": "Himmel",

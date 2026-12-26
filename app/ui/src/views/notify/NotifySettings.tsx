@@ -7,15 +7,55 @@ import { useQuery } from "@tanstack/react-query";
 import { getJsonAt, ON_THIS_COMPUTER, postJson, useActions, useActivity } from "../../api";
 import { queryClient } from "../../queries";
 import { useNav } from "../../store";
-import { serverText, tr, useT } from "../../i18n";
+import { hasText, isPseudo, serverText, tr, useLang, useT } from "../../i18n";
 import { BusyButton, Switch, useToast } from "../../ui";
 import "./notify.css";
+import { useEffect } from "react";
 import { DocsLink } from "../DocsLink";
 
 export type NotifyKind = { id: string; on: boolean; preset: boolean; set: boolean };
 export type NotifySettings = { on: boolean; kinds: Record<string, boolean>; quietOn: boolean; quietFrom: number; quietTo: number; backgroundOnly: boolean; batch: boolean; idleNudge: boolean; tray: boolean };
 export type Moment = { id: string; kind: string; career: string; title: string; body: string; open: string; at: number; state: string };
 export type NextNight = { career: string; clan: string; night: string; kind: string; vs: string; map: string; at: number | null; realtime: boolean; open: string };
+/** Career's notification messages (career/alerts.rs, careernotify.rs): the system shows them, so
+ *  their words in the app's language go to careernotify.rs (useNotifyWords) */
+export const NOTIFY_KEYS = [
+  "andMore", "champions", "cup", "dm", "earned", "earnedBy", "earnedTrophy", "earnedTrophyBy", "idle", "many", "manyAwards", "manyMessages", "manyResults", "manySims", "manyTaunts",
+  "message", "poach", "poachFrom", "result", "salty", "scrim", "sim", "taunt", "test", "title", "titleAll", "worlds",
+  "what.award", "what.clutch", "what.engrave", "what.lanGold", "what.lanSilver", "what.mvp", "what.trophy",
+].map((k) => `career.notify.${k}`).concat(["career.remindBlocked", "career.remindNow", "career.remindSoon"]);
+const PLURAL_FORMS = ["zero", "one", "two", "few", "many", "other"];
+
+let sentWords = "";
+/** The notification messages in the app's language, to the app (from this computer's own window
+ *  only, at start and whenever the language changes): each key's text with its {{placeholders}},
+ *  a plural key's forms, and which form each count 0-199 takes. App.tsx. */
+export function useNotifyWords() {
+  const lang = useLang((s) => s.lang);
+  const rev = useLang((s) => s.rev);
+  useEffect(() => {
+    if (!ON_THIS_COMPUTER || isPseudo(lang) || sentWords === lang) return;
+    sentWords = lang;
+    let rules: Intl.PluralRules | null = null;
+    try {
+      rules = new Intl.PluralRules(lang);
+    } catch {
+      rules = null;
+    }
+    const cats = Array.from({ length: 200 }, (_, n) => (rules ? rules.select(n) : n === 1 ? "one" : "other"));
+    const texts: Record<string, string> = {};
+    const plurals: Record<string, Record<string, string>> = {};
+    for (const k of NOTIFY_KEYS) {
+      const forms = PLURAL_FORMS.filter((f) => hasText(`server:${k}_${f}`));
+      if (forms.length) plurals[k] = Object.fromEntries(forms.map((f) => [f, tr(`server:${k}_${f}`)]));
+      else if (hasText(`server:${k}`)) texts[k] = tr(`server:${k}`);
+    }
+    postJson("/api/app/notifications/words", { lang, cats, texts, plurals }).catch(() => {
+      sentWords = "";
+    });
+  }, [lang, rev]);
+}
+
 export type NotifyInfo = { settings: NotifySettings; preset: string; kinds: NotifyKind[]; permission: "granted" | "denied" | "notAsked" | "unknown"; recent: Moment[]; next: NextNight[]; realtime: boolean; trayAvailable: boolean; platform: string };
 type Answer = Partial<NotifyInfo> & { ok?: boolean; error?: string; permission?: NotifyInfo["permission"] };
 

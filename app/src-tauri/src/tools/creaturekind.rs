@@ -48,10 +48,10 @@ fn credit_key(name: &str) -> String {
 fn own_type(ini: &str, name: &str) -> Result<(), String> {
     let n = name.trim().to_ascii_lowercase();
     if cp::is_builtin(&n) {
-        return Err(format!("{n} is one of the game's own types: everyone has it already."));
+        return Err(crate::i18n::Msg::new("tools.creaturekind.gamesOwnType", "{{name}} is one of the game's own types: everyone has it already.").arg("name", &n).en());
     }
     if cp::is_shared_name(&n) {
-        return Err(format!("{n} came from Community. Remix it to make your own copy, then share that."));
+        return Err(crate::i18n::Msg::new("tools.classes.share.fromCommunity", "{{name}} came from Community. Remix it to make your own copy, then share that.").arg("name", &n).en());
     }
     let (user, _) = cp::split_blocks(ini);
     if !user.lines().any(|l| l.trim().strip_prefix('[').and_then(|r| r.split(']').next()).is_some_and(|s| s.trim().eq_ignore_ascii_case(&n))) {
@@ -77,7 +77,7 @@ pub fn readiness(hl: &Path, game: &str, lib: &Path, name: &str) -> Result<Value,
     match super::weaponkind::bundle(&hl.join(game), &super::studio::graphs_dir(), &super::weaponkind::refs_in_text(&text), Some(super::weaponkind::check_namespace().as_str()), true) {
         Ok(b) => {
             for f in b.missing(&hl.join(game)) {
-                blockers.push(json!(format!("A custom weapon it drops names {f}, which the game doesn't have: put it back or pick another file in Weapon Studio.")));
+                blockers.push(json!(crate::i18n::Msg::new("tools.creaturekind.dropsMissingFile", "A custom weapon it drops names {{path}}, which the game doesn't have: put it back or pick another file in Weapon Studio.").arg("path", &f).en()));
             }
             weapons = b.summary();
             needs_weapons = b.declared;
@@ -86,7 +86,10 @@ pub fn readiness(hl: &Path, game: &str, lib: &Path, name: &str) -> Result<Value,
     }
     let credit = super::communitylib::credits(lib).get(&credit_key(&n)).cloned();
     // (the publisher's GameBanana member id when this computer knows it: their creatures' namespace)
-    Ok(json!({"name": n, "includes": l["includes"], "weapons": weapons, "needsWeapons": needs_weapons, "blockers": blockers, "remixOf": credit, "member": super::community::known_member()}))
+    let mut v = json!({"name": n, "includes": l["includes"], "weapons": weapons, "needsWeapons": needs_weapons, "blockers": blockers, "remixOf": credit, "member": super::community::known_member()});
+    // (each blocker's key, for Publish to show it translated)
+    super::community::list_keys(&mut v, &["blockers", "includes"]);
+    Ok(v)
 }
 
 #[derive(Deserialize, Default, Clone)]
@@ -113,7 +116,7 @@ pub fn build_package(hl: &Path, game: &str, lib: &Path, name: &str, req: &Creatu
     let ns = cp::namespace_of(member).ok_or_else(|| crate::i18n::Msg::new("tools.creaturekind.addYourGameBananaProfile", "Add your GameBanana profile link: your creatures are named for your GameBanana account.").en())?;
     let first = cp::pack_types(hl, game, std::slice::from_ref(&n), &ns)?;
     if first.is_empty() {
-        return Err(format!("{n} couldn't be packed."));
+        return Err(crate::i18n::Msg::new("tools.creaturekind.couldntPack", "{{name}} couldn't be packed.").arg("name", &n).en());
     }
     // the custom weapons its drops name: your own packed with it (with their logic), shared ones
     // named; and the creature types those weapons spawn, packed with it too
@@ -223,9 +226,9 @@ pub fn install(game_dir: &Path, src: &Path, namespace: &str, mut note: Installed
     note.installed = now();
     note.pending = 0;
     super::communitylib::save(&super::communitylib::lib_dir(), &note)?;
-    let mut msg = format!("Added {}. Modes and maps can spawn it from the next map.", done.types.join(", "));
+    let mut msg = crate::i18n::Msg::plural("tools.creaturekind.added", "Added {{names}}. Modes and maps can spawn it from the next map.", "Added {{names}}. Modes and maps can spawn them from the next map.").count(done.types.len()).arg("names", done.types.join(", ")).en();
     if !done.kept.is_empty() {
-        msg.push_str(&format!(" Kept your own {} (a different file of that name).", done.kept.join(", ")));
+        msg = crate::i18n::Msg::new("tools.community.keptOwnAfter", "{{text}} Kept your own {{files}} (a different file of that name).").arg("text", &msg).arg("files", done.kept.join(", ")).en();
     }
     Ok(json!({"ok": true, "kind": "creature", "types": done.types, "kept": done.kept, "message": msg}))
 }
@@ -249,7 +252,7 @@ pub fn remix_name(shared: &str, taken: &dyn Fn(&str) -> bool) -> String {
 pub fn remix(game_dir: &Path, lib: &Path, shared: &str, new_name: Option<&str>) -> Result<String, String> {
     let shared = shared.trim().to_ascii_lowercase();
     let installed = cp::installed_types(game_dir);
-    let from = installed.get(&shared).and_then(|ids| ids.first()).cloned().ok_or_else(|| format!("{shared} isn't installed."))?;
+    let from = installed.get(&shared).and_then(|ids| ids.first()).cloned().ok_or_else(|| crate::i18n::Msg::new("tools.classes.share.notInstalled", "{{name}} isn't installed.").arg("name", &shared).en())?;
     let ini = crate::sys::read_game_text(&game_dir.join(super::creatures::FILE_REL)).unwrap_or_default();
     let (user, _) = cp::split_blocks(&ini);
     let have: Vec<String> = super::creatures::resolve(&super::creatures::Doc::parse(&user)).into_iter().map(|r| r.t.name).collect();

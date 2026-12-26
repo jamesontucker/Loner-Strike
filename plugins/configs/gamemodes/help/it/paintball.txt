@@ -1,0 +1,7 @@
+PAINTBALL
+
+ Un colpo e sei fuori, finché non esce anche chi ti ha colpito.
+
+ /pbgun   scegli il tuo marcatore da paintball
+
+/help general  il menu e le votazioni   /help addons  add-on

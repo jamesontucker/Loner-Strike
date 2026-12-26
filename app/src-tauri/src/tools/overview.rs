@@ -1474,14 +1474,14 @@ fn to_png(rgb: &[u8]) -> Result<Vec<u8>, Fail> {
 
 /// The installed picture as RGB at 1024x768 (other sizes are scaled to it).
 fn current_rgb(m: &MapFile) -> Result<Vec<u8>, Fail> {
-    let none = || Fail::new(StatusCode::NOT_FOUND, "This map has no overview yet.");
+    let none = || Fail::new(StatusCode::NOT_FOUND, crate::i18n::Msg::new("tools.overview.noOverview", "This map has no overview yet.").en());
     let (_, text) = installed(m).ok_or_else(none)?;
-    let image = parse_txt(&text).and_then(|p| p.image).ok_or_else(|| Fail::new(StatusCode::UNPROCESSABLE_ENTITY, "The overview file can't be read by the game."))?;
-    let path = installed_image(m, &image).ok_or_else(|| Fail::new(StatusCode::NOT_FOUND, "The overview's picture isn't on this computer."))?;
+    let image = parse_txt(&text).and_then(|p| p.image).ok_or_else(|| Fail::new(StatusCode::UNPROCESSABLE_ENTITY, crate::i18n::Msg::new("tools.overview.txtUnreadable", "The overview file can't be read by the game.").en()))?;
+    let path = installed_image(m, &image).ok_or_else(|| Fail::new(StatusCode::NOT_FOUND, crate::i18n::Msg::new("tools.overview.pictureMissing", "The overview's picture isn't on this computer.").en()))?;
     let bytes = goldsrc::read_capped(&path, "picture", 32 << 20)?;
     // [Caps] by pixels too (the game's overviews are 1024x768)
     let fmt = path.extension().is_some_and(|e| e.eq_ignore_ascii_case("tga")).then_some(image::ImageFormat::Tga);
-    let img = crate::caps::decode_picture(&bytes, fmt, crate::caps::MAX_PICTURE_SIDE).map_err(|e| Fail::new(StatusCode::UNPROCESSABLE_ENTITY, if e.contains("too big") { e.replacen("That picture", "The overview's picture", 1) } else { "The overview's picture can't be read.".to_string() }))?;
+    let img = crate::caps::decode_picture(&bytes, fmt, crate::caps::MAX_PICTURE_SIDE).map_err(|e| Fail::new(StatusCode::UNPROCESSABLE_ENTITY, if e.contains("too big") { e.replacen("That picture", "The overview's picture", 1) } else { crate::i18n::Msg::new("tools.overview.pictureUnreadable", "The overview's picture can't be read.").en() }))?;
     let img = if img.width() != WIDTH || img.height() != HEIGHT { img.resize_exact(WIDTH, HEIGHT, image::imageops::FilterType::Triangle) } else { img };
     Ok(img.to_rgb8().into_raw())
 }
@@ -1533,18 +1533,22 @@ fn install(m: &MapFile, req: &InstallReq) -> Result<Value, String> {
     let save = super::doctor::save_file;
     let mut backed = save(&dir.join(format!("{}.{ext}", m.name)), &bytes).map_err(|e| crate::i18n::Msg::new("tools.overview.couldntSaveThePicture", "Couldn't save the picture ({{reason}}).").arg("reason", &e).en())?;
     backed |= save(&dir.join(format!("{}.txt", m.name)), write_txt(&m.name, &fr, &image_rel).as_bytes()).map_err(|e| crate::i18n::Msg::new("tools.overview.couldntSaveTheOverviewFile", "Couldn't save the overview file ({{reason}}).").arg("reason", &e).en())?;
-    let mut msg = format!("Installed. Spectators see it in overview mode the next time {} loads.", m.name);
+    // one whole sentence each in `lines` (the panel shows them translated); `message` joins them
+    let mut lines = vec![crate::i18n::Msg::new("tools.overview.installed", "Installed. Spectators see it in overview mode the next time {{map}} loads.").arg("map", &m.name)];
     if backed {
-        msg.push_str(" The old files are kept next to them as .bak.");
+        lines.push(crate::i18n::Msg::new("tools.overview.oldKept", "The old files are kept next to them as .bak."));
     }
     let stock = super::doctor::stock_map(&m.name, &m.game);
     if req.res && !stock {
         match super::doctor::write_res(m) {
-            Ok(_) => msg.push_str(&format!(" {}.res now lists it, so players joining your server get it too.", m.name)),
-            Err(e) => msg.push_str(&format!(" The .res couldn't be updated: {e}")),
+            Ok(_) => lines.push(crate::i18n::Msg::new("tools.overview.resLists", "{{map}}.res now lists it, so players joining your server get it too.").arg("map", &m.name)),
+            Err(e) => lines.push(crate::i18n::Msg::new("tools.overview.resNotUpdated", "The .res couldn't be updated: {{reason}}").arg("reason", &e)),
         }
     }
-    Ok(json!({"ok": true, "message": msg, "frame": {"zoom": fr.zoom, "origin": fr.origin, "rotated": fr.rotated}}))
+    let msg = lines.iter().map(|l| l.en()).collect::<Vec<_>>().join(" ");
+    let mut v = json!({"ok": true, "message": msg, "frame": {"zoom": fr.zoom, "origin": fr.origin, "rotated": fr.rotated}});
+    crate::navs::put_list(&mut v, "lines", &lines);
+    Ok(v)
 }
 
 /// Puts the `.bak` files back (the overview from before our first install).
@@ -1577,6 +1581,14 @@ async fn api_info(State(st): State<Shared>, UrlPath(name): UrlPath<String>) -> R
 
 /// Bad picture settings, in words (QA4-T2 L5: not serde's "unknown variant").
 const BAD_SETTINGS: &str = "Those overview settings aren't ones the Radar maker knows.";
+/// BAD_SETTINGS and the overview's picture too big (caps.rs's words, as current_rgb changes
+/// them) as templates the reply middleware recognizes (i18n::annotate)
+#[allow(dead_code)]
+const TEXTS: [crate::i18n::Msg; 3] = [
+    crate::i18n::Msg::new("tools.overview.badSettings", "Those overview settings aren't ones the Radar maker knows."),
+    crate::i18n::Msg::new("tools.overview.pictureTooBig", "The overview's picture is too big: {{width}}×{{height}} — the most is {{max}}×{{max}}."),
+    crate::i18n::Msg::new("tools.overview.pictureNeedsMemory", "The overview's picture is too big: {{width}}×{{height}} — it needs too much memory to open."),
+];
 
 async fn api_preview(State(st): State<Shared>, UrlPath(name): UrlPath<String>, q: Result<Query<Options>, axum::extract::rejection::QueryRejection>) -> Response {
     let Ok(Query(o)) = q else { return png_answer(Err(Fail::new(StatusCode::BAD_REQUEST, BAD_SETTINGS))) };

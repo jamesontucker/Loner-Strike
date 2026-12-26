@@ -1,0 +1,10 @@
+ZOMBIE PLAGUE
+
+ Bir o‘yinchi zombiga aylanadi va boshqalarni yuqtiradi. Odamlar
+ raund oxirigacha omon qolsa yutadi; zombilar hammani yuqtirsa.
+ Maxsus raundlar: Nemesis, Survivor va boshqalar.
+
+ zpmenu  Zombie Plague menyusi (qurollar, extra itemlar, klasslar)
+ Ammo packlarga extra itemlar olasan; ularni o‘ynab topasan.
+
+/help general  menyu va ovoz berish   /help addons  qo‘shimchalar

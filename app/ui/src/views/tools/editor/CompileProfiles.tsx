@@ -12,7 +12,7 @@ import { DialogSection, EditorDialog, Field } from "./EditorDialog";
 import { checkSwitches, deleteProfile, getProfiles, saveProfile, type Profile, type Profiles, type StageId, type SwitchInfo } from "./parityApi";
 import type { Preset } from "./compileApi";
 import "./parity.css";
-import { serverText, tr, type Vars } from "../../../i18n";
+import { serverList, serverText, tr, type Vars } from "../../../i18n";
 
 const STAGES: StageId[] = ["csg", "bsp", "vis", "rad"];
 const PROGRAM: Record<StageId, string> = { csg: "sdHLCSG", bsp: "sdHLBSP", vis: "sdHLVIS", rad: "sdHLRAD" };
@@ -112,7 +112,7 @@ export function ProfilesDialog({ list, start, onClose, onSaved, onDeleted }: { l
   useEffect(() => {
     const id = setTimeout(() => {
       for (const s of STAGES) {
-        void checkSwitches(s, d.switches[s]).then((r) => setErrors((e) => ({ ...e, [s]: r.error ? [serverText(r)] : r.errors ?? [] })));
+        void checkSwitches(s, d.switches[s]).then((r) => setErrors((e) => ({ ...e, [s]: r.error ? [serverText(r)] : serverList(r, "errors") })));
       }
     }, 250);
     return () => clearTimeout(id);
@@ -238,7 +238,7 @@ export function ProfilesDialog({ list, start, onClose, onSaved, onDeleted }: { l
                 {sw.name}
               </button>
               <span className="mono muted">{takes(sw)}</span>
-              <span>{sw.help}</span>
+              <span>{serverText(sw, "help")}</span>
             </li>
           ))}
         </ul>

@@ -1,0 +1,10 @@
+ADD-ON - attivati in F3 > Add-on
+
+ Rampino          assegna un tasto a +hook (bind v +hook) e tienilo premuto
+ Paracadute       tieni premuto salto mentre cadi
+ Roll the Dice    /rtd per un bonus o una maledizione a caso
+ Musica finale    /music la attiva o la disattiva per te
+ Suoni Quake      first blood, multi kill e altro
+ Ultimate gore    sangue, pezzi e schizzi
+
+/help  aiuto di questa modalità   /help general  il menu e le votazioni

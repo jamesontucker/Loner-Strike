@@ -21,6 +21,9 @@ pub fn valid_playerid(s: &str) -> bool {
 
 /// What a Moderator is told when the player is the owner, an Admin, a Moderator or a helper.
 pub const OUTRANKED: &str = "Moderators can't ban, mute, kick, slap or slay the server's owner, its Admins or Moderators, or anyone helping run it.";
+/// OUTRANKED as a template the reply middleware recognizes (i18n::annotate)
+#[allow(dead_code)]
+const OUTRANKED_MSG: crate::i18n::Msg = crate::i18n::Msg::new("control.outranked", "Moderators can't ban, mute, kick, slap or slay the server's owner, its Admins or Moderators, or anyone helping run it.");
 
 /// The SteamID of the player with this userid, from the game's `status` answer
 /// (`#  2 "Name" 7 STEAM_0:1:123 0 05:00 30 0 1.2.3.4:27005`). None: not in the game.

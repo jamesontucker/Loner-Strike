@@ -195,7 +195,7 @@ fn install_is_crossover(ctx: &Ctx) -> bool {
 pub fn includes(rec: &mut Record, ctx: &Ctx) -> Result<(), String> {
     let src = ctx.res.join("plugins").join("scripting");
     let mut incs: Vec<String> = std::fs::read_dir(src.join("include"))
-        .map_err(|e| format!("Couldn't read Loner-Strike's plugin includes ({e})."))?
+        .map_err(|e| crate::i18n::Msg::new("setup.couldntReadLonerStrikes", "Couldn't read Loner-Strike's plugin includes ({{reason}}).").arg("reason", &e).en())?
         .flatten()
         .filter_map(|e| e.file_name().to_str().map(String::from))
         .filter(|n| n.ends_with(".inc"))
@@ -572,9 +572,14 @@ pub fn configs(rec: &mut Record, ctx: &Ctx, modes: &BTreeSet<String>, addons: &B
                 // (people.ini: Loner-Strike's new hobbies join their list, once)
                 if rel == "people.ini" {
                     let mine: String = current.as_deref().unwrap_or_default().iter().map(|&b| b as char).collect();
-                    if let Some(merged) = crate::tools::people::add_new_hobbies(&mine, &text, &offered_hobbies(rec)) {
-                        crate::safety::before("Setup", "Updated by Loner-Strike's setup", &rec.full(&dest)?);
-                        rec.write(&dest, &merged)?;
+                    let hobbies = crate::tools::people::add_new_hobbies(&mine, &text, &offered_hobbies(rec));
+                    // (2.0.1's countries join a region line they never changed: the line every file had before)
+                    let regions = crate::tools::people::add_new_regions(hobbies.as_deref().unwrap_or(&mine), &text);
+                    if let Some(merged) = regions.as_ref().or(hobbies.as_ref()) {
+                        crate::safety::before("Setup", &crate::i18n::Msg::new("setup.history.updated", "Updated by Loner-Strike's setup").en(), &rec.full(&dest)?);
+                        rec.write(&dest, merged)?;
+                    }
+                    if hobbies.is_some() {
                         ctx.progress.note(&crate::i18n::Msg::new("setup.core.addedNewHobbies", "Added Loner-Strike's new hobbies to your people.ini. The rest of your changes stay as they were.").en());
                     }
                     note_offered_hobbies(rec, &text);
@@ -597,7 +602,7 @@ pub fn configs(rec: &mut Record, ctx: &Ctx, modes: &BTreeSet<String>, addons: &B
             let full = rec.full(&dest)?;
             if let Some(current) = std::fs::read(&full).ok().filter(|c| content_hash(c) != content_hash(&bytes)) {
                 let written = rec.data.extra.get(WRITTEN).and_then(|w| w.get(&dest)).and_then(|h| h.as_str()).map(String::from);
-                crate::safety::before("Setup", "Updated by Loner-Strike's setup", &full);
+                crate::safety::before("Setup", &crate::i18n::Msg::new("setup.history.updated", "Updated by Loner-Strike's setup").en(), &full);
                 // (modes.ini: the Game Mode Studio's lines in it stay, see shape_config)
                 if base != "modes.ini" && written.is_some_and(|w| w != content_hash(&current)) {
                     ctx.progress.note(&crate::i18n::Msg::new("setup.core.yourChangesToWereReplaced", "Your changes to {{path}} were replaced by this version's; yours is kept under Settings, Backups & defaults.").arg("path", &rel).en());
@@ -732,7 +737,7 @@ pub fn bot_styles(rec: &mut Record, ctx: &Ctx, game: &str) -> Result<(), String>
         }
     }
     let Some(base) = rec.read("BotProfileEnhanced.db").or_else(|| rec.read("BotProfile.db")) else {
-        ctx.progress.note("No bot profile found, so the bot styles keep the game's own personalities.");
+        ctx.progress.note(&crate::i18n::Msg::new("setup.core.noBotProfile", "No bot profile found, so the bot styles keep the game's own personalities.").en());
         return Ok(());
     };
     // one file per style and way of playing together (configs/gamemodes/botplay.ini picks)

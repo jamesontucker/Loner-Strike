@@ -33,6 +33,9 @@ use std::io::Read;
 use std::path::{Path, PathBuf};
 
 pub const IN_USE: &str = "The game has this map loaded right now. Change to another map (or close the game) and try again.";
+/// IN_USE as a template the reply middleware recognizes (i18n::annotate)
+#[allow(dead_code)]
+const IN_USE_MSG: crate::i18n::Msg = crate::i18n::Msg::new("tools.doctor.inUse", "The game has this map loaded right now. Change to another map (or close the game) and try again.");
 const MAX_COPY: usize = 200;
 /// Game folders a file may be found in when it isn't where the game looks.
 const OTHER_FOLDERS: [&str; 7] = ["cstrike", "czero", "valve", "czeror", "cstrike_downloads", "czero_downloads", "valve_downloads"];
@@ -487,7 +490,7 @@ pub fn write_res(m: &MapFile) -> Result<Value, String> {
     super::studio::guard_real_game(&m.hl)?;
     // QA4-T2 L6: a stock map's own .res is Valve's, and every player has the map's files
     if stock_map(&m.name, &m.game) {
-        return Err(format!("{} came with the game, so it needs no download list.", m.name));
+        return Err(crate::i18n::Msg::new("tools.doctor.stockNoRes", "{{name}} came with the game, so it needs no download list.").arg("name", &m.name).en());
     }
     let f = Finder::default();
     let (ents, _) = read_map_parts(&m.bsp).map_err(|e| crate::i18n::Msg::new("tools.doctor.mapFileCantRead", "The map file can't be read: {{reason}}").arg("reason", &e).en())?;
@@ -501,18 +504,22 @@ pub fn write_res(m: &MapFile) -> Result<Value, String> {
     let text = res_text(&m.name, &wanted, &keep);
     let listed = mapcopy::res_files(&text).len();
     let backed = save_file(&dest, text.as_bytes()).map_err(|e| crate::i18n::Msg::new("tools.doctor.theFileCouldntBeSaved", "The file couldn't be saved in the maps folder ({{reason}}).").arg("reason", &e).en())?;
-    let mut msg = if listed == 0 {
-        format!("Saved {}.res. The map only uses files every player has, so the list is empty.", m.name)
+    // one whole sentence each in `lines` (the panel shows them translated); `message` joins them
+    let mut lines = vec![if listed == 0 {
+        crate::i18n::Msg::new("tools.doctor.savedResEmpty", "Saved {{name}}.res. The map only uses files every player has, so the list is empty.").arg("name", &m.name)
     } else {
-        crate::i18n::Msg::plural("tools.doctor.savedResPlayersJoiningGet", "Saved {{name}}.res: players joining get {{count}} file with the map.", "Saved {{name}}.res: players joining get {{count}} files with the map.").count(listed).arg("name", &m.name).en()
-    };
+        crate::i18n::Msg::plural("tools.doctor.savedResPlayersJoiningGet", "Saved {{name}}.res: players joining get {{count}} file with the map.", "Saved {{name}}.res: players joining get {{count}} files with the map.").count(listed).arg("name", &m.name)
+    }];
     if dropped > 0 {
-        msg.push_str(&format!(" Left out {dropped} line{} for files that aren't on this computer.", if dropped == 1 { "" } else { "s" }));
+        lines.push(crate::i18n::Msg::plural("tools.doctor.resLinesLeftOut", "Left out {{count}} line for files that aren't on this computer.", "Left out {{count}} lines for files that aren't on this computer.").count(dropped));
     }
     if backed {
-        msg.push_str(" The old one is kept next to it as .res.bak.");
+        lines.push(crate::i18n::Msg::new("tools.doctor.resBakKept", "The old one is kept next to it as .res.bak."));
     }
-    Ok(json!({"ok": true, "message": msg, "listed": listed}))
+    let msg = lines.iter().map(|l| l.en()).collect::<Vec<_>>().join(" ");
+    let mut v = json!({"ok": true, "message": msg, "listed": listed});
+    crate::navs::put_list(&mut v, "lines", &lines);
+    Ok(v)
 }
 
 /// Copies the asked-for files that are only in another game folder into the map's game

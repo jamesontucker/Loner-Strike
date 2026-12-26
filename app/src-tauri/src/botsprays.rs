@@ -89,7 +89,7 @@ pub fn items(game_dir: &Path, data_dir: &Path, own_names: &serde_json::Map<Strin
     let is_on = |f: &str| listed.as_ref().map_or(true, |l| l.iter().any(|x| x == f));
     let mut out = Vec::new();
     if game_dir.join(LOGO).is_file() {
-        out.push(Item { file: LOGO.into(), name: "Loner-Strike logo".into(), sample: true, on: is_on(LOGO) });
+        out.push(Item { file: LOGO.into(), name: crate::i18n::Msg::new("botsprays.logo", "Loner-Strike logo").en(), sample: true, on: is_on(LOGO) });
     }
     let mut mine: Vec<(std::time::SystemTime, Item)> = Vec::new();
     if let Ok(rd) = std::fs::read_dir(game_dir.join(DIR)) {

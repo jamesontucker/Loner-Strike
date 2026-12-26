@@ -65,9 +65,9 @@ pub fn is_shared_name(n: &str) -> bool {
 }
 
 pub fn shared_name_problem(n: &str) -> Option<String> {
-    let Some((a, t)) = n.split_once('.') else { return Some(format!("{n} isn't named for who made it (gb<member id>.type).")) };
+    let Some((a, t)) = n.split_once('.') else { return Some(crate::i18n::Msg::new("tools.creaturepack.notNamedForMaker", "{{name}} isn't named for who made it (gb<member id>.type).").arg("name", n).en()) };
     if n.len() > 31 || !author_part(a) || !plain_part(t) {
-        return Some(format!("{n} isn't a shared creature name (gb<member id>.type: small letters, digits and _, 31 at most)."));
+        return Some(crate::i18n::Msg::new("tools.creaturepack.notSharedName", "{{name}} isn't a shared creature name (gb<member id>.type: small letters, digits and _, 31 at most).").arg("name", n).en());
     }
     None
 }
@@ -105,7 +105,7 @@ pub fn shared_name(slug: &str, name: &str) -> Result<String, String> {
     let room = 31usize.saturating_sub(slug.len() + 1);
     let short: String = name.chars().take(room).collect::<String>().trim_end_matches('_').to_string();
     if short.is_empty() {
-        return Err(format!("{name} can't be shared under your name: rename it in the Creature Studio."));
+        return Err(crate::i18n::Msg::new("tools.creaturepack.cantShareUnderName", "{{name}} can't be shared under your name: rename it in the Creature Studio.").arg("name", &name).en());
     }
     let n = format!("{slug}.{short}");
     match shared_name_problem(&n) {
@@ -539,18 +539,19 @@ impl Pack {
             .map(|t| {
                 let m = t.files.iter().filter(|f| f.ends_with(".mdl")).count();
                 let s = t.files.len() - m;
+                // (each a whole message, so Publish shows it translated)
                 let with = match (m, s) {
-                    (0, 0) => String::new(),
-                    (1, 0) => " (with its model)".into(),
-                    (0, 1) => " (with its sound)".into(),
-                    (0, n) => format!(" (with its {n} sounds)"),
-                    (1, n) => format!(" (with its model and {n} sound{})", if n == 1 { "" } else { "s" }),
-                    (a, 0) => format!(" (with its {a} models)"),
-                    (a, n) => format!(" (with its {a} models and {n} sound{})", if n == 1 { "" } else { "s" }),
+                    (0, 0) => return t.from.clone(),
+                    (1, 0) => crate::i18n::Msg::new("tools.creaturepack.withModel", "{{name}} (with its model)"),
+                    (0, 1) => crate::i18n::Msg::new("tools.creaturepack.withSound", "{{name}} (with its sound)"),
+                    (0, n) => crate::i18n::Msg::plural("tools.creaturepack.withSounds", "{{name}} (with its sound)", "{{name}} (with its {{count}} sounds)").count(n),
+                    (1, n) => crate::i18n::Msg::plural("tools.creaturepack.withModelSounds", "{{name}} (with its model and {{count}} sound)", "{{name}} (with its model and {{count}} sounds)").count(n),
+                    (a, 0) => crate::i18n::Msg::plural("tools.creaturepack.withModels", "{{name}} (with its model)", "{{name}} (with its {{count}} models)").count(a),
+                    (a, n) => crate::i18n::Msg::plural("tools.creaturepack.withModelsSounds", "{{name}} (with its {{models}} models and {{count}} sound)", "{{name}} (with its {{models}} models and {{count}} sounds)").count(n).arg("models", a),
                 };
-                format!("{}{with}", t.from)
+                with.arg("name", &t.from).en()
             })
-            .chain((!self.npc.is_empty()).then(|| format!("NPC files: {}", self.npc.iter().map(|(r, _)| r.rsplit('/').next().unwrap_or(r)).collect::<Vec<_>>().join(", "))))
+            .chain((!self.npc.is_empty()).then(|| crate::i18n::Msg::new("tools.creaturepack.npcFiles", "NPC files: {{files}}").arg("files", self.npc.iter().map(|(r, _)| r.rsplit('/').next().unwrap_or(r)).collect::<Vec<_>>().join(", ")).en()))
             .collect()
     }
 }
@@ -666,8 +667,10 @@ pub fn listing(hl: &Path, game: &str, names: &[String]) -> Value {
                 .filter(|t| is_shared_name(&t.from))
                 .map(|t| {
                     let (ty, member) = display_name(&t.name);
-                    let who = member.and_then(maker_name).unwrap_or_else(|| "someone else".into());
-                    format!("{ty} is {who}'s: it can be listed once their own item is, and only unchanged.")
+                    match member.and_then(maker_name) {
+                        Some(who) => crate::i18n::Msg::new("tools.creaturepack.carriedOf", "{{name}} is {{who}}'s: it can be listed once their own item is, and only unchanged.").arg("name", &ty).arg("who", who).en(),
+                        None => crate::i18n::Msg::new("tools.creaturepack.carriedSomeone", "{{name}} is someone else's: it can be listed once their own item is, and only unchanged.").arg("name", &ty).en(),
+                    }
                 })
                 .collect();
             let mut notes = p.notes.clone();
@@ -701,7 +704,7 @@ pub fn pack_types(hl: &Path, game: &str, names: &[String], namespace: &str) -> R
     let mut order: Vec<String> = Vec::new();
     for n in &wanted {
         if !have.contains(n) {
-            return Err(format!("{n} isn't one of your creature types. Make it in the Creature Studio, or pick another type."));
+            return Err(crate::i18n::Msg::new("tools.creaturepack.notYourType", "{{name}} isn't one of your creature types. Make it in the Creature Studio, or pick another type.").arg("name", n).en());
         }
         let mut chain: Vec<String> = base_chain(&ini, n).into_iter().filter(|b| !is_builtin(b) && have.contains(b)).collect();
         chain.reverse();
@@ -721,11 +724,11 @@ pub fn pack_types(hl: &Path, game: &str, names: &[String], namespace: &str) -> R
     for n in &order {
         let to = shared_name(&slug, n)?;
         if let Some((other, _)) = renames.iter().find(|(_, v)| **v == to) {
-            return Err(format!("{other} and {n} would both be shared as {to}: rename one in the Creature Studio."));
+            return Err(crate::i18n::Msg::new("tools.creaturepack.sameSharedName", "{{name}} and {{other}} would both be shared as {{shared}}: rename one in the Creature Studio.").arg("name", other).arg("other", n).arg("shared", &to).en());
         }
         let part = to.split_once('.').map(|x| x.1).unwrap_or("");
         if !is_shared_name(n) && part != n {
-            notes.push(format!("{n} is shared as {part}: the full name is too long."));
+            notes.push(crate::i18n::Msg::new("tools.creaturepack.sharedAsShort", "{{name}} is shared as {{shared}}: the full name is too long.").arg("name", n).arg("shared", part).en());
         }
         renames.insert(n.clone(), to);
     }
@@ -1229,7 +1232,7 @@ pub(super) fn check_for(game_dir: &Path, text: &str, namespace: &str, replacing:
 fn namespace_problem(p: &Parsed, installed: &[Block], namespace: &str) -> Option<String> {
     let slug = namespace.to_string();
     if !author_part(&slug) {
-        return Some("Couldn't tell who uploaded this download, so its creatures weren't added.".into());
+        return Some(crate::i18n::Msg::new("tools.creaturepack.uploaderUnknown", "Couldn't tell who uploaded this download, so its creatures weren't added.").en());
     }
     for t in &p.types {
         let author = t.split('.').next().unwrap_or("");
@@ -1240,7 +1243,7 @@ fn namespace_problem(p: &Parsed, installed: &[Block], namespace: &str) -> Option
         if installed.iter().any(|b| b.owner == author && b.types.iter().any(|x| x == t)) {
             continue;
         }
-        return Some(format!("It uses the creature {t}, which isn't the uploader's, and this game doesn't have it from its own maker. Get that creature from Community first (if it isn't there any more, this can't be installed)."));
+        return Some(crate::i18n::Msg::new("tools.creaturepack.carriedMissing", "It uses the creature {{name}}, which isn't the uploader's, and this game doesn't have it from its own maker. Get that creature from Community first (if it isn't there any more, this can't be installed).").arg("name", t).en());
     }
     None
 }
@@ -1338,9 +1341,9 @@ fn install_inner(game_dir: &Path, id: &str, text: &str, src: Option<&Path>, publ
             (Some(f), true) if ours => {
                 let real = std::fs::canonicalize(f).map_err(|e| e.to_string())?;
                 if !src.and_then(|s| std::fs::canonicalize(s).ok()).is_some_and(|s| real.starts_with(s)) {
-                    return Err(format!("{rel} in the download isn't inside it."));
+                    return Err(crate::i18n::Msg::new("tools.creaturepack.notInside", "{{path}} in the download points outside its folder.").arg("path", &rel).en());
                 }
-                crate::safety::before(TOOL, "update a shared creature's file", &dest);
+                crate::safety::before(TOOL, &crate::i18n::Msg::new("tools.creaturepack.history.updateFile", "update a shared creature's file").en(), &dest);
                 std::fs::copy(&real, &dest).map_err(|e| crate::i18n::Msg::new("extras.couldntCopy", "Couldn't copy {{path}} ({{reason}}).").arg("path", &rel).arg("reason", &e).en())?;
                 wrote.push(rel.clone());
                 fresh.push(rel.clone());
@@ -1349,7 +1352,7 @@ fn install_inner(game_dir: &Path, id: &str, text: &str, src: Option<&Path>, publ
             (Some(f), false) => {
                 let real = std::fs::canonicalize(f).map_err(|e| e.to_string())?;
                 if !src.and_then(|s| std::fs::canonicalize(s).ok()).is_some_and(|s| real.starts_with(s)) {
-                    return Err(format!("{rel} in the download isn't inside it."));
+                    return Err(crate::i18n::Msg::new("tools.creaturepack.notInside", "{{path}} in the download points outside its folder.").arg("path", &rel).en());
                 }
                 if let Some(d) = dest.parent() {
                     std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("extras.couldntCopy", "Couldn't copy {{path}} ({{reason}}).").arg("path", &rel).arg("reason", &e).en())?;
@@ -1386,7 +1389,7 @@ fn install_inner(game_dir: &Path, id: &str, text: &str, src: Option<&Path>, publ
     blocks.push(block);
     let new = join_blocks(&user, &blocks);
     if new != old {
-        write_ini(game_dir, &new, &format!("Add shared creatures from {id}"))?;
+        write_ini(game_dir, &new, &crate::i18n::Msg::new("tools.creaturepack.history.add", "Add shared creatures from {{id}}").arg("id", id).en())?;
     }
     Ok(done)
 }
@@ -1415,7 +1418,7 @@ fn drop_files(game_dir: &Path, gone: &[String], from: &Block, others: &mut [Bloc
         let p = game_dir.join(f);
         if safe_rel(f) && p.is_file() && from.unchanged(f, &p) {
             // (kept by the safety net first)
-            crate::safety::before(TOOL, "remove a shared creature's file", &p);
+            crate::safety::before(TOOL, &crate::i18n::Msg::new("tools.creaturepack.history.removeFile", "remove a shared creature's file").en(), &p);
             if std::fs::remove_file(&p).is_ok() {
                 removed.push(f.clone());
             }
@@ -1432,7 +1435,7 @@ pub fn uninstall_pack(game_dir: &Path, id: &str) -> Result<Vec<String>, String> 
     let Some(i) = blocks.iter().position(|b| b.id == id) else { return Ok(vec![]) };
     let b = blocks.remove(i);
     let removed = drop_files(game_dir, &b.wrote, &b, &mut blocks);
-    write_ini(game_dir, &join_blocks(&user, &blocks), &format!("Remove shared creatures from {id}"))?;
+    write_ini(game_dir, &join_blocks(&user, &blocks), &crate::i18n::Msg::new("tools.creaturepack.history.remove", "Remove shared creatures from {{id}}").arg("id", id).en())?;
     Ok(removed)
 }
 
@@ -1477,7 +1480,7 @@ pub fn restore_block(game_dir: &Path, id: &str, kept: Option<&str>) -> Result<()
     }
     let new = join_blocks(&user, &blocks);
     if new != old {
-        write_ini(game_dir, &new, &format!("Put back shared creatures from {id}"))?;
+        write_ini(game_dir, &new, &crate::i18n::Msg::new("tools.creaturepack.history.putBack", "Put back shared creatures from {{id}}").arg("id", id).en())?;
     }
     Ok(())
 }
@@ -1553,7 +1556,7 @@ pub fn remix_type(game_dir: &Path, shared: &str, new_name: &str) -> Result<(), S
     if sections_in(&user).iter().any(|n| n.eq_ignore_ascii_case(new_name)) || is_builtin(new_name) {
         return Err(crate::i18n::Msg::new("tools.creaturepack.theresAlreadyATypeCalled", "There's already a type called {{new_name}}.").arg("new_name", &new_name).en());
     }
-    let Some(b) = blocks.iter().find(|b| b.types.iter().any(|t| t.eq_ignore_ascii_case(shared))) else { return Err(format!("{shared} isn't installed.")) };
+    let Some(b) = blocks.iter().find(|b| b.types.iter().any(|t| t.eq_ignore_ascii_case(shared))) else { return Err(crate::i18n::Msg::new("tools.classes.share.notInstalled", "{{name}} isn't installed.").arg("name", shared).en()) };
     // the chain inside the block, root first
     let mut chain = vec![shared.to_ascii_lowercase()];
     chain.extend(base_chain(&b.body, shared));
@@ -1572,7 +1575,7 @@ pub fn remix_type(game_dir: &Path, shared: &str, new_name: &str) -> Result<(), S
         user.push('\n');
     }
     user.push_str(&s);
-    write_ini(game_dir, &join_blocks(&user, &blocks), &format!("Remix {shared} as {new_name}"))
+    write_ini(game_dir, &join_blocks(&user, &blocks), &crate::i18n::Msg::new("tools.creaturepack.history.remix", "Remix {{name}} as {{copy}}").arg("name", shared).arg("copy", &new_name).en())
 }
 
 // ---- prefabs: the package's .map files ------------------------------------------------------------

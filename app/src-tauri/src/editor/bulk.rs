@@ -454,7 +454,7 @@ pub fn rescale_unknown(doc: &MapDocument, spec: &FindSpec) -> Option<String> {
     }
     (!unknown.is_empty()).then(|| {
         let list: Vec<String> = unknown.into_iter().take(6).collect();
-        format!("Kept the scale where a texture's size isn't known ({}): add its WAD in Map properties to rescale those.", list.join(", "))
+        crate::i18n::Msg::new("editor.bulk.keptScaleUnknown", "Kept the scale where a texture's size isn't known ({{textures}}): add its WAD in Map properties to rescale those.").arg("textures", list.join(", ")).en()
     })
 }
 

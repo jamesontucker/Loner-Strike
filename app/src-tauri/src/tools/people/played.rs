@@ -601,7 +601,7 @@ fn put_named(p: &mut People, f: Fixed) -> Result<(), String> {
         return Ok(());
     }
     if p.fixed.len() >= MAX_PEOPLE {
-        return Err(format!("There's room for {MAX_PEOPLE} named bots and that's reached: take one out first."));
+        return Err(crate::i18n::Msg::new("tools.people.played.theresRoomNamedBots", "There's room for {{max}} named bots and that's reached: take one out first.").arg("max", MAX_PEOPLE).en());
     }
     p.fixed.push(f);
     Ok(())
@@ -635,17 +635,24 @@ async fn api_edit(State(st): State<Shared>, h: HeaderMap, Json(r): Json<EditReq>
         put_named(&mut people, fixed.clone())?;
         let wrote = save(&f, &SaveReq { people: Some(people), ..Default::default() })?;
         let live = wrote.contains(&"people") && reload(&g);
-        let mut message = if wrote.is_empty() {
-            "Nothing changed.".to_string()
-        } else if was_named {
-            format!("Saved: {} is changed. {}", fixed.name, if live { "The game knows now." } else { "Used from the next game." })
-        } else {
-            format!("Saved: {} is a named bot now, the same person in every game. {}", fixed.name, if live { "The game knows now." } else { "Used from the next game." })
-        };
-        if !row.career.is_empty() {
-            message.push_str(" Career keeps its own people: a career's nights still play them as the career has them.");
+        // (one message for each mix, so it's translated whole)
+        use crate::i18n::Msg;
+        let career = !row.career.is_empty();
+        let message = match (wrote.is_empty(), was_named, live, career) {
+            (true, _, _, false) => Msg::new("tools.people.nothingChanged", "Nothing changed."),
+            (true, _, _, true) => Msg::new("tools.people.played.nothingCareer", "Nothing changed. Career keeps its own people: a career's nights still play them as the career has them."),
+            (false, true, true, false) => Msg::new("tools.people.played.changedLive", "Saved: {{name}} is changed. The game knows now."),
+            (false, true, false, false) => Msg::new("tools.people.played.changedNext", "Saved: {{name}} is changed. Used from the next game."),
+            (false, false, true, false) => Msg::new("tools.people.played.namedLive", "Saved: {{name}} is a named bot now, the same person in every game. The game knows now."),
+            (false, false, false, false) => Msg::new("tools.people.played.namedNext", "Saved: {{name}} is a named bot now, the same person in every game. Used from the next game."),
+            (false, true, true, true) => Msg::new("tools.people.played.changedLiveCareer", "Saved: {{name}} is changed. The game knows now. Career keeps its own people: a career's nights still play them as the career has them."),
+            (false, true, false, true) => Msg::new("tools.people.played.changedNextCareer", "Saved: {{name}} is changed. Used from the next game. Career keeps its own people: a career's nights still play them as the career has them."),
+            (false, false, true, true) => Msg::new("tools.people.played.namedLiveCareer", "Saved: {{name}} is a named bot now, the same person in every game. The game knows now. Career keeps its own people: a career's nights still play them as the career has them."),
+            (false, false, false, true) => Msg::new("tools.people.played.namedNextCareer", "Saved: {{name}} is a named bot now, the same person in every game. Used from the next game. Career keeps its own people: a career's nights still play them as the career has them."),
         }
-        Ok(json!({"ok": true, "message": message, "live": live, "named": fixed, "career": row.career, "status": status(&f)?}))
+        .arg("name", &fixed.name)
+        .en();
+        Ok(super::keyed(json!({"ok": true, "message": message, "live": live, "named": fixed, "career": row.career, "status": status(&f)?}), "message"))
     })
     .await
 }
@@ -728,13 +735,21 @@ async fn api_bulk(State(st): State<Shared>, h: HeaderMap, Json(r): Json<BulkReq>
         }
         let wrote = save(&f, &SaveReq { people: Some(people), ..Default::default() })?;
         let live = wrote.contains(&"people") && reload(&g);
-        let what = match action.as_str() {
-            "keep" => "named bots now, exactly as you last played them",
-            "reset" => "back as you last played them",
-            _ => "not named bots any more: the game works them out from their names again",
-        };
-        let message = format!("Saved: {} {what}. {}", done.join(", "), if live { "The game knows now." } else { "Used from the next game." });
-        Ok(json!({"ok": true, "message": message, "done": done, "skipped": skipped, "live": live, "status": status(&f)?}))
+        use crate::i18n::Msg;
+        let message = match (action.as_str(), live) {
+            ("keep", true) => Msg::plural("tools.people.played.keepLive", "Saved: {{names}} is a named bot now, exactly as you last played them. The game knows now.", "Saved: {{names}} are named bots now, exactly as you last played them. The game knows now."),
+            ("keep", false) => Msg::plural("tools.people.played.keepNext", "Saved: {{names}} is a named bot now, exactly as you last played them. Used from the next game.", "Saved: {{names}} are named bots now, exactly as you last played them. Used from the next game."),
+            ("reset", true) => Msg::plural("tools.people.played.resetLive", "Saved: {{names}} is back as you last played them. The game knows now.", "Saved: {{names}} are back as you last played them. The game knows now."),
+            ("reset", false) => Msg::plural("tools.people.played.resetNext", "Saved: {{names}} is back as you last played them. Used from the next game.", "Saved: {{names}} are back as you last played them. Used from the next game."),
+            (_, true) => Msg::plural("tools.people.played.unnameLive", "Saved: {{names}} isn't a named bot any more: the game works them out from their name again. The game knows now.", "Saved: {{names}} aren't named bots any more: the game works them out from their names again. The game knows now."),
+            (_, false) => Msg::plural("tools.people.played.unnameNext", "Saved: {{names}} isn't a named bot any more: the game works them out from their name again. Used from the next game.", "Saved: {{names}} aren't named bots any more: the game works them out from their names again. Used from the next game."),
+        }
+        .count(done.len())
+        .arg("names", done.join(", "));
+        // put, not annotate: the one-bot form has no {{count}} for annotate to find
+        let mut v = json!({"ok": true, "done": done, "skipped": skipped, "live": live, "status": status(&f)?});
+        message.put(&mut v, "message");
+        Ok(v)
     })
     .await
 }

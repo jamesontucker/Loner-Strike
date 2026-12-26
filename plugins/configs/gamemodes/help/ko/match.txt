@@ -1,0 +1,10 @@
+매치 (5v5)
+
+ 워밍업 후 모두 /ready 입력. 칼 라운드로 진영을 정해요.
+
+ /ready /notready   모두 준비되면 매치 시작
+ /score /match      점수와 매치 상태
+ /stay /switch      칼 라운드 승리 팀이 진영 선택
+ /pause /unpause    주장과 관리자, 다음 프리즈 타임에
+
+/help general  메뉴와 투표

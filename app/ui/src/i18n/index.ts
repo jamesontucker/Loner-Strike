@@ -402,7 +402,14 @@ export function serverText(reply: object | null | undefined, field = "error"): s
   // key: <name>_key / <name>_args beside it
   const args: Vars = {};
   for (const [k, v] of Object.entries(raw ?? {})) {
-    if (k.endsWith("_key") || k.endsWith("_args")) continue;
+    if (k.endsWith("_key") || k.endsWith("_args") || k.endsWith("_list")) continue;
+    // a value that's a list of messages ("the mode x, your class y": <name>_list, one
+    // {text, key, args} per item): each item translated, joined the language's way
+    const list = raw?.[`${k}_list`];
+    if (Array.isArray(list)) {
+      args[k] = fmtList(list.map((it: { text?: string; key?: string; args?: unknown } | string) => (typeof it === "string" ? it : serverText({ m: it.text ?? "", m_key: it.key, m_args: it.args }, "m"))));
+      continue;
+    }
     args[k] = typeof raw?.[`${k}_key`] === "string" ? serverText({ m: v, m_key: raw[`${k}_key`], m_args: raw[`${k}_args`] }, "m") : k === "place" && typeof v === "string" ? placeText(v) : (v as Vars[string]);
   }
   const s = lookup(lang, "server", key, args);

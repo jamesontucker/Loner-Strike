@@ -1,0 +1,15 @@
+JAILBREAK
+
+ I prigionieri (T) fanno ciò che dice il capo. Le guardie (CT) possono
+ uccidere solo i ribelli: un prigioniero che colpisce una guardia, prende
+ un'arma, rompe una grata, perde un gioco o disobbedisce dopo un avviso.
+ Uccidere chiunque altro è freekill.
+
+ /jb     le regole
+ /w      diventa il capo (guardie)   /uw  smetti di fare il capo
+ /menu   ordini, giochi e giorni speciali del capo
+ /lr     ultimo desiderio: l'ultimo prigioniero sceglie un duello
+
+ Il giorno 1 è freeday. Le celle si aprono da sole dopo un po'.
+
+/help general  il menu e le votazioni   /help addons  add-on

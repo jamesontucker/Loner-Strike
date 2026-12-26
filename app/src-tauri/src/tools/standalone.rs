@@ -160,9 +160,9 @@ fn helper_name(name: &str) -> String {
 
 fn write(p: &Path, bytes: &[u8]) -> Result<(), String> {
     if let Some(d) = p.parent() {
-        std::fs::create_dir_all(d).map_err(|e| format!("Couldn't write {} ({e}).", p.display()))?;
+        std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("backup.couldntWrite", "Couldn't write {{path}} ({{reason}}).").arg("path", p.display()).arg("reason", &e).en())?;
     }
-    std::fs::write(p, bytes).map_err(|e| format!("Couldn't write {} ({e}).", p.display()))
+    std::fs::write(p, bytes).map_err(|e| crate::i18n::Msg::new("backup.couldntWrite", "Couldn't write {{path}} ({{reason}}).").arg("path", p.display()).arg("reason", &e).en())
 }
 
 /// A plain relative game path (`/`, no `..`, no drive or root, printable) joined under `base`, when
@@ -188,9 +188,9 @@ fn copy_rel(src_game: &Path, stage: &Path, rel: &str) -> Result<bool, String> {
         return Ok(false);
     }
     if let Some(d) = dest.parent() {
-        std::fs::create_dir_all(d).map_err(|e| format!("Couldn't copy {rel} ({e})."))?;
+        std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("extras.couldntCopy", "Couldn't copy {{path}} ({{reason}}).").arg("path", &rel).arg("reason", &e).en())?;
     }
-    std::fs::copy(&src, &dest).map_err(|e| format!("Couldn't copy {rel} ({e})."))?;
+    std::fs::copy(&src, &dest).map_err(|e| crate::i18n::Msg::new("extras.couldntCopy", "Couldn't copy {{path}} ({{reason}}).").arg("path", &rel).arg("reason", &e).en())?;
     Ok(true)
 }
 
@@ -280,7 +280,7 @@ fn new_stage(work: &Path, game_name: &str, kind: &str, name: &str) -> Result<Sta
     let nanos = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_nanos()).unwrap_or(0);
     let root = work.join(format!("{kind}-{name}-{}-{nanos}", std::process::id()));
     let game = root.join(game_name);
-    std::fs::create_dir_all(&game).map_err(|e| format!("Couldn't make the export's work folder ({e})."))?;
+    std::fs::create_dir_all(&game).map_err(|e| crate::i18n::Msg::new("tools.standalone.couldntMakeExportsWork", "Couldn't make the export's work folder ({{reason}}).").arg("reason", &e).en())?;
     Ok(Stage { root, game })
 }
 
@@ -307,7 +307,7 @@ fn carry_weapons(src: &Source, sg: &Path, id: &str, used: &BTreeSet<String>, pla
     }
     let missing: Vec<&String> = used.iter().filter(|n| !plan.weapons.iter().any(|w| w == *n)).collect();
     if !missing.is_empty() {
-        plan.blockers.push(format!("This game doesn't have the custom weapons {}: make or install them first.", missing.iter().map(|s| s.as_str()).collect::<Vec<_>>().join(", ")));
+        plan.blockers.push(Msg::new("tools.export.weaponsMissing", "This game doesn't have the custom weapons {{names}}: make or install them first.").arg("names", missing.iter().map(|s| s.as_str()).collect::<Vec<_>>().join(", ")).en());
     }
     if !plan.runtime.iter().any(|r| r == "gm_customweapons") {
         plan.runtime.push("gm_customweapons".into());
@@ -333,9 +333,9 @@ fn stage(src: &Source, kind: &str, name: &str) -> Result<(Stage, Plan), String> 
     let mut brain_bots = false;
     let mut mode_plugin: Option<(String, String)> = None; // (plugin name, source)
     plan.needs.push(Need {
-        what: "AMX Mod X 1.9 or 1.10 on Metamod (Metamod-R or Metamod-P), ReHLDS or HLDS".into(),
+        what: Msg::new("tools.export.needAmxx", "AMX Mod X 1.9 or 1.10 on Metamod (Metamod-R or Metamod-P), ReHLDS or HLDS").en(),
         level: "required",
-        why: "Its plugins are AMX Mod X plugins, with the cstrike, fun, fakemeta, hamsandwich and engine modules (they load on their own).".into(),
+        why: Msg::new("tools.export.needAmxxWhy", "Its plugins are AMX Mod X plugins, with the cstrike, fun, fakemeta, hamsandwich and engine modules (they load on their own).").en(),
         url: Some("https://www.amxmodx.org/downloads.php".into()),
     });
     match kind {
@@ -422,7 +422,7 @@ fn stage(src: &Source, kind: &str, name: &str) -> Result<(Stage, Plan), String> 
                 plan.runtime.push("gm_botnav".into());
             }
             if let Some(rules) = super::studio::gen::ours::rules(&g) {
-                plan.needs.push(Need { what: format!("Loner-Strike's {rules} plugins"), level: "required", why: format!("The mode builds on Loner-Strike's {rules}: its plugins and files aren't in this export (they come with Loner-Strike's servers)."), url: None });
+                plan.needs.push(Need { what: Msg::new("tools.export.needRules", "Loner-Strike's {{rules}} plugins").arg("rules", &rules).en(), level: "required", why: Msg::new("tools.export.needRulesWhy", "The mode builds on Loner-Strike's {{rules}}: its plugins and files aren't in this export (they come with Loner-Strike's servers).").arg("rules", &rules).en(), url: None });
             }
             // custom weapons it uses or offers, classes, creatures
             let mut used: BTreeSet<String> = super::weaponkind::weapons_used(&g).into_iter().collect();
@@ -431,7 +431,7 @@ fn stage(src: &Source, kind: &str, name: &str) -> Result<(Stage, Plan), String> 
             used.extend(super::classsend::weapons_of(src.game, &classes));
             let mut types: BTreeSet<String> = super::creaturepack::types_for_mode(&g, Some(src.game)).into_iter().filter(|t| t != "all").collect();
             if needs.creatures.iter().any(|t| t == "all") {
-                plan.notes.push("Its waves spawn the creature types their wave tables name: those in this game's creatures.ini that it names come along.".into());
+                plan.notes.push(Msg::new("tools.export.wavesTypes", "Its waves spawn the creature types their wave tables name: those in this game's creatures.ini that it names come along.").en());
             }
             types.extend(super::weaponkind::creature_types_of(src.game, &used));
             carry_weapons(src, &sg, &id, &used, &mut plan)?;
@@ -452,7 +452,7 @@ fn stage(src: &Source, kind: &str, name: &str) -> Result<(Stage, Plan), String> 
             // (the mode's own lists are read for the mode playing now: the Game Mode Menu's file)
             if !g.weapons.is_empty() || !g.classes.is_empty() {
                 write(&sg.join("addons/amxmodx/data/gamemodes/current.txt"), format!("{name}\n").as_bytes())?;
-                plan.notes.push(format!("Its custom weapons and classes are read for the mode {name} (data/gamemodes/current.txt): one such mode per server at a time."));
+                plan.notes.push(Msg::new("tools.export.oneModeLists", "Its custom weapons and classes are read for the mode {{mode}} (data/gamemodes/current.txt): one such mode per server at a time.").arg("mode", &name).en());
             }
             if !types.is_empty() {
                 let custom: BTreeSet<String> = types.iter().filter(|t| !cp::is_builtin(t)).cloned().collect();
@@ -471,7 +471,7 @@ fn stage(src: &Source, kind: &str, name: &str) -> Result<(Stage, Plan), String> 
                     continue;
                 }
                 if !copy_rel(src.game, &sg, &rel)? {
-                    plan.blockers.push(format!("It uses {rel}, which this game doesn't have: put it back or pick another file."));
+                    plan.blockers.push(Msg::new("tools.export.usesMissing", "It uses {{path}}, which this game doesn't have: put it back or pick another file.").arg("path", &rel).en());
                 }
             }
             // its texts in other languages
@@ -482,7 +482,7 @@ fn stage(src: &Source, kind: &str, name: &str) -> Result<(Stage, Plan), String> 
             // the maps it's made for
             let marks: Vec<String> = g.markers.iter().filter(|m| m.min > 0).map(|m| m.label.clone()).collect();
             if !marks.is_empty() {
-                plan.notes.push(format!("It needs these markers in the map: {}. Loner-Strike's map editor places them; maps made for the mode have them.", marks.join(", ")));
+                plan.notes.push(Msg::new("tools.export.needsMarkers", "It needs these markers in the map: {{markers}}. Loner-Strike's map editor places them; maps made for the mode have them.").arg("markers", marks.join(", ")).en());
             }
             let saved = super::requirements::load(src.graphs, &name);
             let mut maps: Vec<String> = Vec::new();
@@ -492,7 +492,7 @@ fn stage(src: &Source, kind: &str, name: &str) -> Result<(Stage, Plan), String> 
                 }
             }
             if !maps.is_empty() {
-                plan.notes.push(format!("Made for the maps {} (not in this export: the server needs them).", maps.join(", ")));
+                plan.notes.push(Msg::new("tools.export.madeForMaps", "Made for the maps {{maps}} (not in this export: the server needs them).").arg("maps", maps.join(", ")).en());
             }
             // bots
             let mn = super::requirements::mode_needs(&g);
@@ -509,21 +509,21 @@ fn stage(src: &Source, kind: &str, name: &str) -> Result<(Stage, Plan), String> 
     }
     if brain_required {
         plan.needs.push(Need {
-            what: "Loner-Strike's ReGameDLL (its bot brain)".into(),
+            what: Msg::new("tools.export.needBrain", "Loner-Strike's ReGameDLL (its bot brain)").en(),
             level: "required",
-            why: format!("Creatures ({}) live in it: on a stock ReGameDLL or Valve's game code they don't spawn (the server's log says so). Put its cs.so (Linux) or mp.dll (Windows) in the game's dlls folder; everything else stays as it is.", plan.creatures.join(", ")),
+            why: Msg::new("tools.export.needBrainWhy", "Creatures ({{types}}) live in it: on a stock ReGameDLL or Valve's game code they don't spawn (the server's log says so). Put its cs.so (Linux) or mp.dll (Windows) in the game's dlls folder; everything else stays as it is.").arg("types", plan.creatures.join(", ")).en(),
             url: Some(BRAIN_URL.into()),
         });
     } else if brain_bots {
         plan.needs.push(Need {
-            what: "Loner-Strike's ReGameDLL (its bot brain), for its bots".into(),
+            what: Msg::new("tools.export.needBrainBots", "Loner-Strike's ReGameDLL (its bot brain), for its bots").en(),
             level: "optional",
-            why: "The mode's bot orders and goals are read by Loner-Strike's bot brain. With a stock ReGameDLL the mode works and bots play as usual, ignoring them.".into(),
+            why: Msg::new("tools.export.needBrainBotsWhy", "The mode's bot orders and goals are read by Loner-Strike's bot brain. With a stock ReGameDLL the mode works and bots play as usual, ignoring them.").en(),
             url: Some(BRAIN_URL.into()),
         });
     }
     if !plan.weapons.is_empty() {
-        plan.notes.push("Bots buy and use custom weapons only with Loner-Strike's bot brain; players buy them with say /weapons.".into());
+        plan.notes.push(Msg::new("tools.export.botsBuyWeapons", "Bots buy and use custom weapons only with Loner-Strike's bot brain; players buy them with say /weapons.").en());
     }
     // our runtime: the plugins, their sources and includes, their in-game text
     let mut order: Vec<String> = RUNTIME.iter().filter(|r| plan.runtime.iter().any(|x| x == *r)).map(|r| r.to_string()).collect();
@@ -531,7 +531,7 @@ fn stage(src: &Source, kind: &str, name: &str) -> Result<(Stage, Plan), String> 
     plan.runtime = order;
     for r in &plan.runtime {
         if !copy_rel(src.game, &sg, &format!("addons/amxmodx/plugins/{r}.amxx"))? {
-            plan.blockers.push(format!("This game has no compiled {r}.amxx: run Loner-Strike's setup again (Settings), then export."));
+            plan.blockers.push(Msg::new("tools.export.noCompiledPlugin", "This game has no compiled {{plugin}}.amxx: run Loner-Strike's setup again (Settings), then export.").arg("plugin", r).en());
         }
         copy_rel(src.game, &sg, &format!("addons/amxmodx/scripting/{r}.sma"))?;
     }
@@ -556,7 +556,7 @@ fn stage(src: &Source, kind: &str, name: &str) -> Result<(Stage, Plan), String> 
         }
         let lines: String = plan.runtime.iter().map(|r| format!("{r}.amxx\n")).collect();
         write(&sg.join(RUNTIME_INI), format!("; Loner-Strike's plugins (GPL-3.0): what its standalone exports run on. Each once.\n{lines}").as_bytes())?;
-        plan.needs.push(Need { what: format!("Loner-Strike's {}", plan.runtime.iter().map(|r| format!("{r}.amxx")).collect::<Vec<_>>().join(", ")), level: "included", why: "In this export, with their sources (GPL-3.0).".into(), url: None });
+        plan.needs.push(Need { what: Msg::new("tools.export.ourPlugins", "Loner-Strike's {{plugins}}").arg("plugins", plan.runtime.iter().map(|r| format!("{r}.amxx")).collect::<Vec<_>>().join(", ")).en(), level: "included", why: Msg::new("tools.export.ourPluginsWhy", "In this export, with their sources (GPL-3.0).").en(), url: None });
     }
     // its own plugin, and the mode's
     let helper = helper_name(&name);
@@ -584,7 +584,7 @@ fn stage(src: &Source, kind: &str, name: &str) -> Result<(Stage, Plan), String> 
         let work = scripting.join("studio").join("export");
         let inc = work.join("include");
         let _one = super::studio::COMPILING.lock().unwrap_or_else(|e| e.into_inner());
-        super::studio::write_includes(&inc).map_err(|e| format!("Couldn't write the plugin ({e})."))?;
+        super::studio::write_includes(&inc).map_err(|e| crate::i18n::Msg::new("studio.testrun.couldntWritePlugin", "Couldn't write the plugin ({{reason}}).").arg("reason", &e).en())?;
         let mut sources: Vec<(String, String)> = vec![(helper.clone(), helper_source(&plan, brain_required, brain_bots))];
         if let Some(m) = &mode_plugin {
             sources.insert(0, m.clone());
@@ -592,26 +592,26 @@ fn stage(src: &Source, kind: &str, name: &str) -> Result<(Stage, Plan), String> 
         for (p, source) in sources {
             let s = work.join(format!("{p}.sma"));
             let out = work.join(format!("{p}.amxx"));
-            crate::sys::write_atomic(&s, source.as_bytes()).map_err(|e| format!("Couldn't write the plugin ({e})."))?;
+            crate::sys::write_atomic(&s, source.as_bytes()).map_err(|e| crate::i18n::Msg::new("studio.testrun.couldntWritePlugin", "Couldn't write the plugin ({{reason}}).").arg("reason", &e).en())?;
             let (ok, output) = super::studio::run_amxxpc(install, &scripting, &s, &inc, &out)?;
             if !ok {
                 crate::diagnostics::log_error("export: compile", &output.chars().rev().take(3000).collect::<String>().chars().rev().collect::<String>());
                 let _ = std::fs::remove_file(&s);
-                return Err(format!("{p} didn't compile. Copy diagnostics in Settings has the compiler's output."));
+                return Err(Msg::new("tools.export.didntCompile", "{{plugin}} didn't compile. Copy diagnostics in Settings has the compiler's output.").arg("plugin", &p).en());
             }
             let _ = std::fs::create_dir_all(sg.join("addons/amxmodx/plugins"));
-            std::fs::copy(&out, sg.join(format!("addons/amxmodx/plugins/{p}.amxx"))).map_err(|e| format!("Couldn't copy {p}.amxx ({e})."))?;
+            std::fs::copy(&out, sg.join(format!("addons/amxmodx/plugins/{p}.amxx"))).map_err(|e| crate::i18n::Msg::new("tools.standalone.couldntCopyAmxx", "Couldn't copy {{plugin}}.amxx ({{reason}}).").arg("plugin", &p).arg("reason", &e).en())?;
             let _ = std::fs::remove_file(&s);
             let _ = std::fs::remove_file(&out);
         }
     } else {
-        plan.notes.push("Its own plugins are compiled when you export.".into());
+        plan.notes.push(Msg::new("tools.export.compiledOnExport", "Its own plugins are compiled when you export.").en());
     }
     // every file the lists name is in the package or the game's own (a server without one of
     // them stops at the map's precache)
     for rel in named_files(&sg, src.game_name) {
         if !sg.join(&rel).is_file() && !crate::tools::doctor::is_stock(&rel, src.game_name) {
-            plan.blockers.push(format!("It names {rel}, which this game doesn't have: put it back or pick another file."));
+            plan.blockers.push(Msg::new("tools.export.namesMissing", "It names {{path}}, which this game doesn't have: put it back or pick another file.").arg("path", &rel).en());
         }
     }
     // the lists: what's in it
@@ -682,7 +682,7 @@ fn write_zip(st: &Stage, plan: &Plan, game_name: &str, out_dir: &Path) -> Result
     walk(&st.game, &mut all);
     for p in &all {
         let rel = rel_of(&st.game, p);
-        let body = std::fs::read(p).map_err(|e| format!("Couldn't read {rel} ({e})."))?;
+        let body = std::fs::read(p).map_err(|e| crate::i18n::Msg::new("fastdl.couldntRead", "Couldn't read {{path}} ({{reason}}).").arg("path", &rel).arg("reason", &e).en())?;
         let folder = if MERGED.contains(&rel.as_str()) { format!("merge/{src_game_name}") } else { src_game_name.to_string() };
         entries.push((format!("{top}/{folder}/{rel}"), body));
     }
@@ -712,8 +712,8 @@ fn write_zip(st: &Stage, plan: &Plan, game_name: &str, out_dir: &Path) -> Result
         }
         z.finish().map_err(|e| e.to_string())?;
     }
-    std::fs::create_dir_all(out_dir).map_err(|e| format!("Couldn't make the exports folder ({e})."))?;
-    crate::sys::write_atomic(&out_dir.join(&plan.file), &buf.into_inner()).map_err(|e| format!("Couldn't save the export ({e})."))
+    std::fs::create_dir_all(out_dir).map_err(|e| crate::i18n::Msg::new("tools.standalone.couldntMakeExportsFolder", "Couldn't make the exports folder ({{reason}}).").arg("reason", &e).en())?;
+    crate::sys::write_atomic(&out_dir.join(&plan.file), &buf.into_inner()).map_err(|e| crate::i18n::Msg::new("tools.standalone.couldntSaveExport", "Couldn't save the export ({{reason}}).").arg("reason", &e).en())
 }
 
 /// The files players download, as a map's .res lists them.
@@ -904,10 +904,27 @@ async fn api_plan(State(st): State<Shared>, Query(q): Query<PlanQuery>) -> Respo
             let work = exports_dir().join("work");
             let src = Source { game: &g.dir, game_name: &g.name, graphs: &super::studio::graphs_dir(), compiler: None, work: &work };
             let p = plan(&src, &q.kind, &q.name).map_err(|e| Fail::new(StatusCode::OK, e))?;
-            Ok(serde_json::to_value(p).unwrap_or_default())
+            Ok(with_keys(serde_json::to_value(p).unwrap_or_default()))
         })
         .await,
     )
+}
+
+/// The plan with its messages' keys (each blocker, need and note), for the sheet to show them
+/// translated; the English stays as it is (the README is written from it).
+fn with_keys(mut v: Value) -> Value {
+    super::community::list_keys(&mut v, &["blockers"]);
+    if let Some(needs) = v["needs"].as_array_mut() {
+        for n in needs {
+            if let Some((k, a)) = n["what"].as_str().and_then(crate::i18n::key_of) {
+                n["what_key"] = json!(k);
+                n["what_args"] = a;
+            }
+        }
+    }
+    // (why and notes: the reply middleware's fields, done here too in case the plan is big)
+    crate::i18n::annotate(&mut v);
+    v
 }
 
 #[derive(Deserialize)]
@@ -957,7 +974,7 @@ async fn api_reveal(h: HeaderMap, Json(req): Json<RevealReq>) -> Response {
     let r = crate::sys::host_command("explorer").arg(format!("/select,{}", p.display())).spawn().map(crate::sys::reap);
     #[cfg(not(any(target_os = "macos", windows)))]
     let r = crate::sys::host_command("xdg-open").arg(p.parent().unwrap_or(&p)).spawn().map(crate::sys::reap);
-    json_answer(r.map(|_| json!({"ok": true})).map_err(|e| Fail::new(StatusCode::OK, format!("Couldn't show the folder ({e})."))))
+    json_answer(r.map(|_| json!({"ok": true})).map_err(|e| Fail::new(StatusCode::OK, Msg::new("tools.demos.couldntShowTheFolder", "Couldn't show the folder ({{reason}}).").arg("reason", &e).en())))
 }
 
 pub fn routes() -> Router<Shared> {

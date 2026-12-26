@@ -34,7 +34,10 @@ pub const MAX_DISPLAY: usize = 47;
 /// gm_customweapons' value[400]: the longest value it reads (a longer one is left out)
 pub const MAX_VALUE: usize = 399;
 const NO_GAME: &str = "Set up the game on this computer first.";
-const INTERNAL: &str = "Something went wrong on Loner-Strike's side.";
+/// a worker thread that didn't come back (the panel gets it translated)
+fn internal() -> String {
+    crate::i18n::Msg::new("tools.internalError", "Something went wrong on Loner-Strike's side.").en()
+}
 
 pub const CLASSES: [&str; 6] = ["pistol", "smg", "shotgun", "rifle", "sniper", "mg"];
 pub const FIRE_MODES: [&str; 5] = ["semi", "auto", "burst", "pump", "bolt"];
@@ -1060,8 +1063,8 @@ impl Files {
 pub fn read_text(p: &Path) -> Result<Option<String>, String> {
     match std::fs::metadata(p) {
         Err(_) => Ok(None),
-        Ok(m) if m.len() > MAX_FILE => Err("That file is too big to be a settings file.".into()),
-        Ok(_) => crate::sys::read_game_text(p).map(Some).map_err(|e| format!("Couldn't read {}: {e}", p.display())),
+        Ok(m) if m.len() > MAX_FILE => Err(crate::i18n::Msg::new("tools.weapons.fileTooBigSettings", "That file is too big to be a settings file.").en().into()),
+        Ok(_) => crate::sys::read_game_text(p).map(Some).map_err(|e| crate::i18n::Msg::new("tools.creatures.couldntRead", "Couldn't read {{path}}: {{reason}}").arg("path", p.display()).arg("reason", &e).en()),
     }
 }
 
@@ -1069,12 +1072,12 @@ fn put(path: &Path, text: &str, reason: &str) -> Result<(), String> {
     let file = path.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
     crate::safety::before(TOOL, reason, path);
     if let Some(d) = path.parent() {
-        std::fs::create_dir_all(d).map_err(|e| format!("Couldn't save {file}: {e}"))?;
+        std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("tools.creatures.couldntSave", "Couldn't save {{file}}: {{reason}}").arg("file", &file).arg("reason", &e).en())?;
     }
     crate::sys::make_writable(path);
     crate::sys::write_game_text_atomic(path, text).map_err(|e| match e.kind() {
-        std::io::ErrorKind::PermissionDenied => format!("Loner-Strike isn't allowed to change {file}."),
-        _ => format!("Couldn't save {file}: {e}"),
+        std::io::ErrorKind::PermissionDenied => crate::i18n::Msg::new("tools.classes.notAllowed", "Loner-Strike isn't allowed to change {{file}}.").arg("file", &file).en(),
+        _ => crate::i18n::Msg::new("tools.creatures.couldntSave", "Couldn't save {{file}}: {{reason}}").arg("file", &file).arg("reason", &e).en(),
     })
 }
 
@@ -1164,6 +1167,9 @@ pub fn status(f: &Files) -> Result<Value, String> {
     }
     Ok(json!({
         "game": f.label,
+        // (its translated display: the English above stays what drafts compare)
+        "game_key": super::label_key(&f.label).0,
+        "game_args": super::label_key(&f.label).1,
         "server": f.label.starts_with("the server"),
         "file": FILE_REL,
         "exists": text.is_some(),
@@ -1205,7 +1211,7 @@ pub fn save(f: &Files, req: &SaveReq) -> Result<bool, String> {
     let new = super::creaturepack::join_blocks(&new, &blocks);
     let mut changed = false;
     if new != old {
-        put(&f.ini(), &new, "Saved custom weapons")?;
+        put(&f.ini(), &new, &crate::i18n::Msg::new("tools.weapons.history.saved", "Saved custom weapons").en())?;
         changed = true;
     }
     // each weapon's HUD entry (the plugin renames the slot only when it's there)
@@ -1214,7 +1220,7 @@ pub fn save(f: &Files, req: &SaveReq) -> Result<bool, String> {
         let txt = hud_txt(w, stock_hud(f, b.name).as_deref());
         let p = f.hud(&w.name);
         if read_text(&p).ok().flatten().as_deref() != Some(txt.as_str()) {
-            put(&p, &txt, "Saved a custom weapon's HUD entry")?;
+            put(&p, &txt, &crate::i18n::Msg::new("tools.weapons.history.savedHud", "Saved a custom weapon's HUD entry").en())?;
             changed = true;
         }
     }
@@ -1500,8 +1506,8 @@ pub fn save_offers(f: &Files, r: &OffersReq) -> Result<bool, String> {
     let p = f.offers(&r.mode);
     if r.reset {
         if p.is_file() {
-            crate::safety::before(TOOL, "Take a mode's custom weapons away", &p);
-            std::fs::remove_file(&p).map_err(|e| format!("Couldn't remove {}: {e}", p.display()))?;
+            crate::safety::before(TOOL, &crate::i18n::Msg::new("tools.weapons.history.modeTakenAway", "Take a mode's custom weapons away").en(), &p);
+            std::fs::remove_file(&p).map_err(|e| crate::i18n::Msg::new("tools.weapons.couldntRemove", "Couldn't remove {{path}}: {{reason}}").arg("path", p.display()).arg("reason", &e).en())?;
             return Ok(true);
         }
         return Ok(false);
@@ -1515,7 +1521,7 @@ pub fn save_offers(f: &Files, r: &OffersReq) -> Result<bool, String> {
     if read_text(&p)?.as_deref() == Some(text.as_str()) {
         return Ok(false);
     }
-    put(&p, &text, "Saved a mode's custom weapons")?;
+    put(&p, &text, &crate::i18n::Msg::new("tools.weapons.history.modeSaved", "Saved a mode's custom weapons").en())?;
     Ok(true)
 }
 
@@ -1595,7 +1601,7 @@ fn forbidden() -> Response {
 }
 
 async fn blocking(f: impl FnOnce() -> Result<Value, String> + Send + 'static) -> Response {
-    answer(tokio::task::spawn_blocking(f).await.unwrap_or_else(|_| Err(INTERNAL.into())))
+    answer(tokio::task::spawn_blocking(f).await.unwrap_or_else(|_| Err(internal())))
 }
 
 fn target(st: &Shared) -> Result<(Arc<crate::game::Game>, Files), String> {
@@ -1603,7 +1609,7 @@ fn target(st: &Shared) -> Result<(Arc<crate::game::Game>, Files), String> {
     if g.remote.is_some() {
         return Err(Msg::new("tools.weapons.remoteServer", "This server is on another computer: send your weapons to it instead.").en());
     }
-    let label = if g.dedicated { format!("the server on port {}", g.port) } else if g.name == "czero" { "Condition Zero".into() } else { "Counter-Strike 1.6".into() };
+    let label = if g.dedicated { super::server_label(g.port) } else if g.name == "czero" { "Condition Zero".into() } else { "Counter-Strike 1.6".into() };
     let f = Files { hl: g.hl.clone(), game: g.name.clone(), dir: g.dir.clone(), label };
     Ok((g, f))
 }

@@ -745,7 +745,7 @@
     "opening": "Otvaranje…",
     "saveFirst": "Prvo spremi oružje.",
     "graphName": "Logika {{name}}",
-    "madeWith": "Oružje {{name}} dolazi s grafom logike: otvori ga gumbom „Uredi u Studiju načina igre“, a kompajliraj ga ondje.",
+    "madeWith": "Oružje {{name}} dolazi s grafom logike: otvori ga gumbom „Uredi u Studiju načina igre“ i ondje ga kompajliraj.",
     "unreadable": "Čitanje logike ovog oružja nije uspjelo. Ništa nije promijenjeno.",
     "damaged": "Datoteka logike ovog oružja ({{id}}) je oštećena. Ništa nije promijenjeno: popravi je ili izbriši u Studiju načina igre.",
     "others": "Logika oružja {{other}} već ima ovaj naziv: nazivi tih dvaju oružja počinju s istih 20 slova. Preimenuj jedno od njih.",

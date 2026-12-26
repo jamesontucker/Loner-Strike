@@ -1,0 +1,8 @@
+TOUR OF DUTY (Condition Zero)
+
+ Balíčky misí se vybírají na obrazovce Tour of Duty v Condition
+ Zero. Herní režimy se během misí samy pozastaví a vrátí se,
+ když zase hraješ normální hru.
+ Nastavení botů v F3 platí i pro mise.
+
+/help general  menu a hlasování

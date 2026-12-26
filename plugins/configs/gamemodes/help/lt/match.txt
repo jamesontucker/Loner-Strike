@@ -1,0 +1,10 @@
+MAČAS (5v5)
+
+ Apšilimas, tada visi rašo /ready. Peilių raundas nulemia puses.
+
+ /ready /notready   mačas prasideda, kai visi pasiruošę
+ /score /match      rezultatas ir mačo būsena
+ /stay /switch      peilių raundo laimėtojai renkasi pusę
+ /pause /unpause    kapitonai ir adminai, per kitą freeze time
+
+/help general  meniu ir balsavimas

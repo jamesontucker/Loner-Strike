@@ -223,7 +223,7 @@ impl<'a> Tx<'a> {
     pub fn move_files(&mut self, pairs: Vec<(std::path::PathBuf, std::path::PathBuf)>) -> Result<(), String> {
         for (a, b) in &pairs {
             if !a.exists() {
-                return Err(format!("{} isn't there any more.", a.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default()));
+                return Err(crate::i18n::Msg::new("editor.history.fileGone", "{{file}} isn't there any more.").arg("file", a.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default()).en());
             }
             if b.exists() {
                 return Err(crate::i18n::Msg::new("editor.history.fileCalledAlready", "There's a file called {{file}} there already.").arg("file", &(b.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default())).en());
@@ -236,7 +236,7 @@ impl<'a> Tx<'a> {
             }
             if let Err(e) = std::fs::rename(a, b) {
                 move_files(&done, false);
-                return Err(format!("{} couldn't be moved ({e}).", a.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default()));
+                return Err(crate::i18n::Msg::new("editor.history.couldntMove", "{{file}} couldn't be moved ({{reason}}).").arg("file", a.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default()).arg("reason", e).en());
             }
             done.push((a.clone(), b.clone()));
         }
@@ -731,7 +731,7 @@ pub fn cmd_move_to_world(doc: &mut MapDocument, h: &mut History, entity: EntityI
 }
 
 pub fn cmd_set_world(doc: &mut MapDocument, h: &mut History, w: WorldSettings) {
-    let mut tx = Tx::new(doc, "Map settings");
+    let mut tx = Tx::new(doc, "Map properties");
     tx.set_world(w);
     tx.commit(h);
 }
@@ -1079,6 +1079,157 @@ pub fn cmd_fix(doc: &mut MapDocument, h: &mut History, fixes: &[FixIt], with: Op
     }
     tx.commit(h);
     Ok(n)
+}
+
+// ---- the steps' names, translated ------------------------------------------------------------
+
+/// Every undo step's name the editor gives (the labels passed to Tx::new), as messages, so the
+/// Edit menu, the history list and the Undid/Redid notes show in the player's language
+/// (label_key). The labels stay English in History (the log, MCP, tests). A label not here (one
+/// the page named itself) is shown as it is.
+static LABELS: [crate::i18n::Msg; 83] = [
+    crate::i18n::Msg::new("editor.history.label.addBox", "Add box"),
+    crate::i18n::Msg::new("editor.history.label.addCylinder", "Add cylinder"),
+    crate::i18n::Msg::new("editor.history.label.addWedge", "Add wedge"),
+    crate::i18n::Msg::new("editor.history.label.addSpike", "Add spike"),
+    crate::i18n::Msg::new("editor.history.label.addSphere", "Add sphere"),
+    crate::i18n::Msg::new("editor.history.label.addCone", "Add cone"),
+    crate::i18n::Msg::new("editor.history.label.addTorus", "Add torus"),
+    crate::i18n::Msg::new("editor.history.label.addArch", "Add arch"),
+    crate::i18n::Msg::new("editor.history.label.addNextPathCorner", "Add next path corner"),
+    crate::i18n::Msg::new("editor.history.label.insertPathCorner", "Insert path corner"),
+    crate::i18n::Msg::new("editor.history.label.reversePath", "Reverse path"),
+    crate::i18n::Msg::new("editor.history.label.addSurfRamp", "Add surf ramp"),
+    crate::i18n::Msg::new("editor.history.label.editSurfRamp", "Edit surf ramp"),
+    crate::i18n::Msg::new("editor.history.label.keepRampAsBrushes", "Keep ramp as brushes"),
+    crate::i18n::Msg::new("editor.history.label.alignTexture", "Align texture"),
+    crate::i18n::Msg::new("editor.history.label.applyTexture", "Apply texture"),
+    crate::i18n::Msg::new("editor.history.label.applyTextureAndAlignment", "Apply texture and alignment"),
+    crate::i18n::Msg::new("editor.history.label.carve", "Carve"),
+    crate::i18n::Msg::new("editor.history.label.clip", "Clip"),
+    crate::i18n::Msg::new("editor.history.label.delete", "Delete"),
+    crate::i18n::Msg::new("editor.history.label.merge", "Merge"),
+    crate::i18n::Msg::new("editor.history.label.group", "Group"),
+    crate::i18n::Msg::new("editor.history.label.ungroup", "Ungroup"),
+    crate::i18n::Msg::new("editor.history.label.triangulate", "Triangulate"),
+    crate::i18n::Msg::new("editor.history.label.duplicate", "Duplicate"),
+    crate::i18n::Msg::new("editor.history.label.copy", "Copy"),
+    crate::i18n::Msg::new("editor.history.label.extrude", "Extrude"),
+    crate::i18n::Msg::new("editor.history.label.split", "Split"),
+    crate::i18n::Msg::new("editor.history.label.hollow", "Hollow"),
+    crate::i18n::Msg::new("editor.history.label.mergeCorners", "Merge corners"),
+    crate::i18n::Msg::new("editor.history.label.moveCorners", "Move corners"),
+    crate::i18n::Msg::new("editor.history.label.moveFace", "Move face"),
+    crate::i18n::Msg::new("editor.history.label.move", "Move"),
+    crate::i18n::Msg::new("editor.history.label.rotate", "Rotate"),
+    crate::i18n::Msg::new("editor.history.label.scale", "Scale"),
+    crate::i18n::Msg::new("editor.history.label.mirror", "Mirror"),
+    crate::i18n::Msg::new("editor.history.label.shear", "Shear"),
+    crate::i18n::Msg::new("editor.history.label.paste", "Paste"),
+    crate::i18n::Msg::new("editor.history.label.pasteCopies", "Paste copies"),
+    crate::i18n::Msg::new("editor.history.label.pasteSpecial", "Paste special"),
+    crate::i18n::Msg::new("editor.history.label.hideGroup", "Hide group"),
+    crate::i18n::Msg::new("editor.history.label.lockGroup", "Lock group"),
+    crate::i18n::Msg::new("editor.history.label.moveIntoGroup", "Move into group"),
+    crate::i18n::Msg::new("editor.history.label.takeOutOfGroup", "Take out of group"),
+    crate::i18n::Msg::new("editor.history.label.renameGroup", "Rename group"),
+    crate::i18n::Msg::new("editor.history.label.lineUp", "Line up"),
+    crate::i18n::Msg::new("editor.history.label.spreadOut", "Spread out"),
+    crate::i18n::Msg::new("editor.history.label.replaceTextures", "Replace textures"),
+    crate::i18n::Msg::new("editor.history.label.replaceClassnames", "Replace classnames"),
+    crate::i18n::Msg::new("editor.history.label.renameKeys", "Rename keys"),
+    crate::i18n::Msg::new("editor.history.label.replaceValues", "Replace values"),
+    crate::i18n::Msg::new("editor.history.label.replaceTexture", "Replace texture"),
+    crate::i18n::Msg::new("editor.history.label.snapToGrid", "Snap to grid"),
+    crate::i18n::Msg::new("editor.history.label.moveToWorld", "Move to world"),
+    crate::i18n::Msg::new("editor.history.label.mapSettings", "Map properties"),
+    crate::i18n::Msg::new("editor.history.label.placePrefab", "Place prefab"),
+    crate::i18n::Msg::new("editor.history.label.placeDecal", "Place decal"),
+    crate::i18n::Msg::new("editor.history.label.textureLights", "Texture lights"),
+    crate::i18n::Msg::new("editor.history.label.loadComponents", "Load components"),
+    crate::i18n::Msg::new("editor.history.label.fixAProblem", "Fix a problem"),
+    crate::i18n::Msg::new("editor.history.label.fixProblems", "Fix problems"),
+    crate::i18n::Msg::new("editor.history.label.createTerrain", "Create terrain"),
+    crate::i18n::Msg::new("editor.history.label.sculptRaise", "Sculpt: raise"),
+    crate::i18n::Msg::new("editor.history.label.sculptLower", "Sculpt: lower"),
+    crate::i18n::Msg::new("editor.history.label.sculptFlatten", "Sculpt: flatten"),
+    crate::i18n::Msg::new("editor.history.label.sculptSmooth", "Sculpt: smooth"),
+    crate::i18n::Msg::new("editor.history.label.sculptNoise", "Sculpt: noise"),
+    crate::i18n::Msg::new("editor.history.label.sculptMakeWalkable", "Sculpt: make walkable"),
+    crate::i18n::Msg::new("editor.history.label.paintBySlope", "Paint by slope"),
+    crate::i18n::Msg::new("editor.history.label.paintTerrain", "Paint terrain"),
+    crate::i18n::Msg::new("editor.history.label.terrainSettings", "Terrain settings"),
+    crate::i18n::Msg::new("editor.history.label.importHeightmap", "Import heightmap"),
+    crate::i18n::Msg::new("editor.history.label.turnCollisionBoxIntoBrushes", "Turn collision box into brushes"),
+    crate::i18n::Msg::new("editor.history.label.backgroundPicture", "Background picture"),
+    crate::i18n::Msg::new("editor.history.label.backgroundPictureSettings", "Background picture settings"),
+    crate::i18n::Msg::new("editor.history.label.removeBackgroundPicture", "Remove background picture"),
+    crate::i18n::Msg::new("editor.history.label.deleteFile", "Delete {{file}}"),
+    crate::i18n::Msg::new("editor.history.label.renameFile", "Rename {{file}}"),
+    crate::i18n::Msg::new("editor.history.label.moveFile", "Move {{file}}"),
+    crate::i18n::Msg::new("editor.history.label.setKeyOn", "Set {{key}} on {{count}}"),
+    crate::i18n::Msg::new("editor.history.label.setKey", "Set {{key}}"),
+    crate::i18n::Msg::new("editor.history.label.addEntity", "Add {{classname}}"),
+    crate::i18n::Msg::new("editor.history.label.tieTo", "Tie to {{classname}}"),
+];
+
+/// A label's message key and values, when it's one of LABELS (exactly, or a template's English
+/// with its values filled in: "Tie to func_door").
+pub fn label_key(label: &str) -> Option<(String, serde_json::Value)> {
+    use std::sync::OnceLock;
+    // (key, the template's literal pieces, the placeholders' names), most literal text first
+    static T: OnceLock<Vec<(String, Option<regex::Regex>, String, Vec<String>)>> = OnceLock::new();
+    let list = T.get_or_init(|| {
+        let ph = regex::Regex::new(r"\{\{(\w+)\}\}").expect("a fixed pattern");
+        let mut v: Vec<(String, Option<regex::Regex>, String, Vec<String>)> = LABELS
+            .iter()
+            .filter_map(|m| {
+                let j = m.error_json();
+                let (key, en) = (j["error_key"].as_str()?.to_string(), j["error"].as_str()?.to_string());
+                let names: Vec<String> = ph.captures_iter(&en).map(|c| c[1].to_string()).collect();
+                if names.is_empty() {
+                    return Some((key, None, en, names));
+                }
+                let pat = format!("^{}$", ph.split(&en).map(regex::escape).collect::<Vec<_>>().join("(.+?)"));
+                Some((key, regex::Regex::new(&pat).ok(), ph.replace_all(&en, "").to_string(), names))
+            })
+            .collect();
+        v.sort_by_key(|x| std::cmp::Reverse(x.2.len()));
+        v
+    });
+    if let Some((k, _, _, _)) = list.iter().find(|x| x.1.is_none() && x.2 == label) {
+        return Some((k.clone(), serde_json::json!({})));
+    }
+    list.iter().filter(|x| x.1.is_some()).find_map(|(k, re, _, names)| {
+        let c = re.as_ref()?.captures(label)?;
+        let args: serde_json::Map<String, serde_json::Value> = names
+            .iter()
+            .enumerate()
+            .map(|(i, n)| {
+                let v = c.get(i + 1).map_or("", |m| m.as_str());
+                (n.clone(), if n == "count" { v.parse::<i64>().map_or_else(|_| serde_json::json!(v), |x| serde_json::json!(x)) } else { serde_json::json!(v) })
+            })
+            .collect();
+        Some((k.clone(), serde_json::Value::Object(args)))
+    })
+}
+
+/// Puts `label` under `field` with `<field>_key` / `<field>_args` beside it (null when it has no
+/// key, so a page that merges states doesn't keep an old step's key).
+pub fn put_label(out: &mut serde_json::Value, field: &str, label: Option<&str>) {
+    let k = label.and_then(label_key);
+    out[field] = serde_json::json!(label);
+    out[format!("{field}_key")] = k.as_ref().map_or(serde_json::Value::Null, |x| serde_json::json!(x.0));
+    out[format!("{field}_args")] = k.map_or(serde_json::Value::Null, |x| x.1);
+}
+
+/// Labels as a list with their keys beside (`<field>_keys` / `<field>_args`, one per item, null
+/// where none), as i18n::annotate does for `notes`.
+pub fn put_labels(out: &mut serde_json::Value, field: &str, labels: &[&str]) {
+    let found: Vec<Option<(String, serde_json::Value)>> = labels.iter().map(|l| label_key(l)).collect();
+    out[field] = serde_json::json!(labels);
+    out[format!("{field}_keys")] = serde_json::Value::Array(found.iter().map(|f| f.as_ref().map_or(serde_json::Value::Null, |x| serde_json::json!(x.0))).collect());
+    out[format!("{field}_args")] = serde_json::Value::Array(found.into_iter().map(|f| f.map_or(serde_json::Value::Null, |x| x.1)).collect());
 }
 
 #[cfg(test)]

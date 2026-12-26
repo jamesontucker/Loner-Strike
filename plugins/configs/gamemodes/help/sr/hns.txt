@@ -1,0 +1,8 @@
+HIDE AND SEEK
+
+ Teroristi se kriju, pa ih kanteri traže sa nožem. Oni koji se
+ kriju imaju flešove; tragači ne vide ništa dok traje skrivanje.
+
+ /hnshelp   pomoć samog moda
+
+/help general  meni i glasanje   /help addons  dodaci

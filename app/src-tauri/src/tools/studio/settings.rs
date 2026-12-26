@@ -154,19 +154,19 @@ pub fn check_value(def: &Value, v: &Value) -> Result<(f64, Option<String>), Stri
     let x = match v {
         Value::Bool(b) => if *b { 1.0 } else { 0.0 },
         Value::Number(n) => n.as_f64().unwrap_or(f64::NAN),
-        _ => return Err(format!("{label} takes a number.")),
+        _ => return Err(crate::i18n::Msg::new("tools.studio.settings.takesNumber", "{{label}} takes a number.").arg("label", label).en()),
     };
     if !x.is_finite() || x.abs() > 1e9 {
-        return Err(format!("{label} takes a number."));
+        return Err(crate::i18n::Msg::new("tools.studio.settings.takesNumber", "{{label}} takes a number.").arg("label", label).en());
     }
     if ty == "bool" && x != 0.0 && x != 1.0 {
-        return Err(format!("{label} is yes or no (1 or 0)."));
+        return Err(crate::i18n::Msg::new("tools.studio.settings.yesOrNo", "{{label}} is yes or no (1 or 0).").arg("label", label).en());
     }
     if ty == "choice" && x.fract() != 0.0 {
-        return Err(format!("{label} takes one of its choices (a whole number)."));
+        return Err(crate::i18n::Msg::new("tools.studio.settings.takesChoice", "{{label}} takes one of its choices (a whole number).").arg("label", label).en());
     }
     let (lo, hi) = (def["min"].as_f64().unwrap_or(0.0), def["max"].as_f64().unwrap_or(0.0));
-    let warn = (x < lo || x > hi).then(|| format!("{label}: {x} is outside what the mode's author suggests ({lo}-{hi}); the mode may misbehave."));
+    let warn = (x < lo || x > hi).then(|| crate::i18n::Msg::new("tools.studio.settings.outsideRange", "{{label}}: {{value}} is outside what the mode's author suggests ({{min}}-{{max}}); the mode may misbehave.").arg("label", label).arg("value", x).arg("min", lo).arg("max", hi).en());
     Ok((x, warn))
 }
 

@@ -1,0 +1,7 @@
+PAINTBALL
+
+ O lovitură și ai ieșit, până iese și cel care te-a lovit.
+
+ /pbgun   alege-ți arma de paintball
+
+/help general  meniul și votul   /help addons  addon-uri

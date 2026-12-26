@@ -147,7 +147,7 @@ pub fn move_in(project: &Path, doc: &mut MapDocument, history: &mut crate::edito
     }
     let src = project.join(&from);
     if !src.is_file() {
-        return Err(format!("{from} isn't in the project's folder."));
+        return Err(crate::i18n::Msg::new("tools.editor.filemgr.notInProject", "{{file}} isn't in the project's folder.").arg("file", &from).en());
     }
     // the model's T and sequence files follow it: xT.mdl → yT.mdl, x01.mdl → y01.mdl
     let mut pairs = vec![(from.clone(), to.clone())];
@@ -182,7 +182,7 @@ pub fn move_in(project: &Path, doc: &mut MapDocument, history: &mut crate::edito
 pub fn delete_in(project: &Path, bin: &Path, doc: &mut MapDocument, history: &mut crate::editor::history::History, rel: &str) -> Result<Value, String> {
     let rel = checked_rel(rel)?;
     if !project.join(&rel).is_file() {
-        return Err(format!("{rel} isn't in the project's folder."));
+        return Err(crate::i18n::Msg::new("tools.editor.filemgr.notInProject", "{{file}} isn't in the project's folder.").arg("file", &rel).en());
     }
     let secs = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_nanos()).unwrap_or(0);
     let mut files = vec![rel.clone()];
@@ -233,10 +233,10 @@ pub fn new_folder(project: &Path, kind: &str, path: &str) -> Result<String, Stri
         "sprite" => "spr",
         _ => "wav",
     };
-    checked_rel(&format!("{rel}/x.{ext}")).map_err(|_| format!("{rel} isn't a folder name the game or Windows can use (letters, digits, _ - .)"))?;
+    checked_rel(&format!("{rel}/x.{ext}")).map_err(|_| crate::i18n::Msg::new("tools.editor.filemgr.badFolderName", "{{folder}} isn't a folder name the game or Windows can use (letters, digits, _ - .)").arg("folder", &rel).en())?;
     let dir = project.join(&rel);
     if dir.exists() {
-        return Err(format!("{rel} is there already."));
+        return Err(crate::i18n::Msg::new("tools.editor.filemgr.alreadyThere", "{{folder}} is there already.").arg("folder", &rel).en());
     }
     std::fs::create_dir_all(&dir).map_err(|e| crate::i18n::Msg::new("tools.editor.filemgr.couldntMake", "Couldn't make {{path}} ({{reason}}).").arg("path", &rel).arg("reason", &e).en())?;
     Ok(rel)
@@ -259,6 +259,9 @@ fn others(project_file: &Path) -> usize {
 }
 
 const NO_PROJECT: &str = "Save the project first: your files live in its folder.";
+/// NO_PROJECT as a message, so an error reply with it gets its key (i18n::annotate).
+#[allow(dead_code)]
+const NO_PROJECT_MSG: crate::i18n::Msg = crate::i18n::Msg::new("tools.editor.filemgr.noProject", "Save the project first: your files live in its folder.");
 
 async fn api_folders(Extension(ed): Extension<Ed>) -> Response {
     blocking(move || {

@@ -1,0 +1,10 @@
+マッチ（5v5）
+
+ ウォームアップの後、全員が /ready と入力。ナイフラウンドで陣営決め。
+
+ /ready /notready   全員が準備完了で試合開始
+ /score /match      スコアと試合の状況
+ /stay /switch      ナイフラウンドの勝者が陣営を選ぶ
+ /pause /unpause    キャプテンと管理者、次のフリーズタイムに
+
+/help general  メニューと投票

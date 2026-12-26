@@ -1,0 +1,8 @@
+TOUR OF DUTY (Condition Zero)
+
+ I pacchetti di missioni si scelgono nella schermata Tour of Duty
+ di Condition Zero. Durante le missioni le modalità vanno in pausa
+ da sole e tornano quando rigiochi una partita normale.
+ Le impostazioni dei bot in F3 valgono anche nelle missioni.
+
+/help general  il menu e le votazioni

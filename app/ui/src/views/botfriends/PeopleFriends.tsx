@@ -192,7 +192,7 @@ function MakeFriend({ archetypes, catalog, onDone }: { archetypes: string[]; cat
             <label key={x.key}><span>{TRAIT_WORDS()[x.key]?.label ?? x.key}</span>
               <select aria-label={TRAIT_WORDS()[x.key]?.label ?? x.key} value={traits[x.key] ?? ""} onChange={(e) => setTraits({ ...traits, [x.key]: e.target.value })}>
                 <option value="">{t("make.traitAny")}</option>
-                {x.values.map((v) => <option key={v} value={v}>{word(v)}</option>)}
+                {x.values.map((v) => <option key={v} value={v}>{word(v, x.key)}</option>)}
               </select>
             </label>
           ))}

@@ -36,83 +36,83 @@ pub fn stock(doc: &MapDocument, out: &mut Vec<Issue>) {
         let kind_of = |k: &str| val(k).and_then(|n| names.get(n));
         let wrong_kind = |k: &str, ok: &dyn Fn(&str) -> bool| kind_of(k).is_some_and(|cs| !cs.iter().any(|c| ok(c)));
         if NEEDS_ORIGIN.contains(&cls) && with_brushes.contains(id) && !with_origin.contains(id) {
-            say(Level::Warning, "needs-origin", format!("{cls} has no origin brush: it turns round (or rides the track by) the middle of the map instead. Add a small brush with the ORIGIN texture."));
+            say(Level::Warning, "needs-origin", crate::i18n::Msg::new("editor.checks.logic.needsOrigin", "{{classname}} has no origin brush: it turns round (or rides the track by) the middle of the map instead. Add a small brush with the ORIGIN texture.").arg("classname", cls).en());
         }
         match cls {
             "trigger_random" | "trigger_random_time" | "trigger_random_unique" => {
                 let n = num("target_count").clamp(0.0, 16.0) as usize;
                 if n == 0 {
-                    say(Level::Warning, "random-no-count", format!("{cls} has How many targets at 0, so it never picks anything."));
+                    say(Level::Warning, "random-no-count", crate::i18n::Msg::new("editor.checks.logic.randomNoCount", "{{classname}} has How many targets at 0, so it never picks anything.").arg("classname", cls).en());
                 } else {
                     let empty: Vec<String> = (0..n).filter(|i| val(&format!("target{i}")).is_none()).map(|i| (i + 1).to_string()).collect();
                     if !empty.is_empty() {
-                        say(Level::Warning, "random-empty-target", format!("{cls} picks among {n} targets, but Target {} is empty: those picks set off nothing.", empty.join(", ")));
+                        say(Level::Warning, "random-empty-target", crate::i18n::Msg::plural("editor.checks.logic.randomEmptyTarget", "{{classname}} picks among {{count}} target, but Target {{targets}} is empty: those picks set off nothing.", "{{classname}} picks among {{count}} targets, but Target {{targets}} is empty: those picks set off nothing.").arg("classname", cls).count(n).arg("targets", empty.join(", ")).en());
                     }
                 }
                 let timed = cls == "trigger_random_time" || (cls == "trigger_random" && flags & 8 != 0);
                 if timed && (num("min_delay") <= 0.0 || num("max_delay") <= 0.0) {
-                    say(Level::Info, "random-no-wait", format!("{cls} is timed but a wait is 0: it picks once and stops."));
+                    say(Level::Info, "random-no-wait", crate::i18n::Msg::new("editor.checks.logic.randomNoWait", "{{classname}} is timed but a wait is 0: it picks once and stops.").arg("classname", cls).en());
                 }
                 if timed && flags & 1 == 0 && val("targetname").is_none() {
-                    say(Level::Warning, "random-never-starts", format!("{cls} is timed, doesn't start on, and has no name: nothing can start it."));
+                    say(Level::Warning, "random-never-starts", crate::i18n::Msg::new("editor.checks.logic.randomNeverStarts", "{{classname}} is timed, doesn't start on, and has no name: nothing can start it.").arg("classname", cls).en());
                 }
             }
             "trigger_setorigin" => {
                 if val("target").is_none() {
-                    say(Level::Warning, "setorigin-no-target", "trigger_setorigin moves nothing: name the entities in Moves.".into());
+                    say(Level::Warning, "setorigin-no-target", crate::i18n::Msg::new("editor.checks.logic.setoriginNoTarget", "trigger_setorigin moves nothing: name the entities in Moves.").en());
                 }
                 if val("copypointer").is_none() {
-                    say(Level::Warning, "setorigin-no-copy", "trigger_setorigin has nowhere to move them: name an entity in Moves them to.".into());
+                    say(Level::Warning, "setorigin-no-copy", crate::i18n::Msg::new("editor.checks.logic.setoriginNoCopy", "trigger_setorigin has nowhere to move them: name an entity in Moves them to.").en());
                 }
             }
             "env_global" if val("globalstate").is_none() => {
-                say(Level::Error, "global-no-name", "env_global has no Global state name: the game removes it.".into());
+                say(Level::Error, "global-no-name", crate::i18n::Msg::new("editor.checks.logic.globalNoName", "env_global has no Global state: the game removes it.").en());
             }
             "game_counter" => {
                 if val("target").is_none() {
-                    say(Level::Info, "counter-no-target", "game_counter sets off nothing when it reaches its limit.".into());
+                    say(Level::Info, "counter-no-target", crate::i18n::Msg::new("editor.checks.logic.counterNoTarget", "game_counter sets off nothing when it reaches its limit.").en());
                 }
                 if num("health") == 0.0 && num("frags") == 0.0 {
-                    say(Level::Info, "counter-zero-limit", "game_counter's Limit is 0 (the same as its start): it only fires when counted back down to 0.".into());
+                    say(Level::Info, "counter-zero-limit", crate::i18n::Msg::new("editor.checks.logic.counterZeroLimit", "game_counter's Limit is 0 (the same as its start): it only fires when counted back down to 0.").en());
                 }
             }
             "game_counter_set" | "game_team_set" | "game_player_team" if val("target").is_none() => {
                 let what = if cls == "game_counter_set" { "game_counter" } else { "game_team_master" };
-                say(Level::Warning, "rule-no-target", format!("{cls} needs a {what} as its target; it has none."));
+                say(Level::Warning, "rule-no-target", crate::i18n::Msg::new("editor.checks.logic.ruleNoTarget", "{{classname}} needs a {{target}} as its target; it has none.").arg("classname", cls).arg("target", what).en());
             }
             "game_team_master" if val("triggerstate").is_none() && val("target").is_some() => {
-                say(Level::Info, "teammaster-sends-off", "game_team_master's Sends is unset, so it sends Off: doors and buttons ignore that. Pick On or Toggle.".into());
+                say(Level::Info, "teammaster-sends-off", crate::i18n::Msg::new("editor.checks.logic.teammasterSendsOff", "game_team_master's Sends is unset, so it sends Off: doors and buttons ignore that. Pick On or Toggle.").en());
             }
             "game_end" => {
-                say(Level::Info, "ends-map", "game_end ends the map for everyone when it's set off.".into());
+                say(Level::Info, "ends-map", crate::i18n::Msg::new("editor.checks.logic.endsMap", "game_end ends the map for everyone when it's set off.").en());
             }
             "game_zone_player" if ["intarget", "outtarget", "incount", "outcount"].iter().all(|k| val(k).is_none()) => {
-                say(Level::Warning, "zone-no-targets", "game_zone_player sets off nothing: fill In, Out or a count.".into());
+                say(Level::Warning, "zone-no-targets", crate::i18n::Msg::new("editor.checks.logic.zoneNoTargets", "game_zone_player sets off nothing: fill In, Out or a count.").en());
             }
             "momentary_rot_button" => {
                 if num("distance") == 0.0 {
-                    say(Level::Error, "wheel-no-distance", "momentary_rot_button has Turns at 0: it can't turn (and breaks what it drives).".into());
+                    say(Level::Error, "wheel-no-distance", crate::i18n::Msg::new("editor.checks.logic.wheelNoDistance", "momentary_rot_button has Turns at 0: it can't turn (and breaks what it drives).").en());
                 }
                 if val("target").is_none() {
-                    say(Level::Info, "wheel-no-target", "momentary_rot_button drives nothing: point its target at a momentary_door.".into());
+                    say(Level::Info, "wheel-no-target", crate::i18n::Msg::new("editor.checks.logic.wheelNoTarget", "momentary_rot_button drives nothing: point its target at a momentary_door.").en());
                 }
             }
             "momentary_door" if !val("targetname").is_some_and(|n| driven.contains(n)) => {
-                say(Level::Info, "momentary-undriven", "No momentary_rot_button drives this momentary_door, so it never moves.".into());
+                say(Level::Info, "momentary-undriven", crate::i18n::Msg::new("editor.checks.logic.momentaryUndriven", "No momentary_rot_button drives this momentary_door, so it never moves.").en());
             }
             "func_tracktrain" => {
                 if val("target").is_none() {
-                    say(Level::Error, "train-no-track", "func_tracktrain has no First stop: it won't move. Name its first path_track.".into());
+                    say(Level::Error, "train-no-track", crate::i18n::Msg::new("editor.checks.logic.trainNoTrack", "func_tracktrain has no First stop: it won't move. Name its first path_track.").en());
                 } else if wrong_kind("target", &|c| c == "path_track") {
-                    say(Level::Error, "train-not-track", "func_tracktrain's First stop isn't a path_track; the game stops it.".into());
+                    say(Level::Error, "train-not-track", crate::i18n::Msg::new("editor.checks.logic.trainNotTrack", "func_tracktrain's First stop isn't a path_track; the game stops it.").en());
                 }
             }
             "path_track" => {
                 if wrong_kind("target", &|c| c == "path_track") {
-                    say(Level::Warning, "track-next-not-track", "This path_track's Next stop isn't a path_track: the track ends here.".into());
+                    say(Level::Warning, "track-next-not-track", crate::i18n::Msg::new("editor.checks.logic.trackNextNotTrack", "This path_track's Next stop isn't a path_track: the track ends here.").en());
                 }
                 if val("targetname").is_none() {
-                    say(Level::Warning, "track-unnamed", "path_track has no name, so no train or stop can lead to it.".into());
+                    say(Level::Warning, "track-unnamed", crate::i18n::Msg::new("editor.checks.logic.trackUnnamed", "path_track has no name, so no train or stop can lead to it.").en());
                 }
             }
             "func_traincontrols" | "func_vehiclecontrols" | "func_tankcontrols" => {
@@ -122,48 +122,59 @@ pub fn stock(doc: &MapDocument, out: &mut Vec<Issue>) {
                     _ => ("func_tank", |c| c.starts_with("func_tank") && c != "func_tankcontrols"),
                 };
                 if val("target").is_none() {
-                    say(Level::Warning, "controls-no-target", format!("{cls} controls nothing: name its {what}."));
+                    say(Level::Warning, "controls-no-target", crate::i18n::Msg::new("editor.checks.logic.controlsNoTarget", "{{classname}} controls nothing: name its {{target}}.").arg("classname", cls).arg("target", what).en());
                 } else if wrong_kind("target", &ok) {
-                    say(Level::Warning, "controls-wrong-target", format!("{cls}'s target isn't a {what}."));
+                    say(Level::Warning, "controls-wrong-target", crate::i18n::Msg::new("editor.checks.logic.controlsWrongTarget", "{{classname}}'s target isn't a {{target}}.").arg("classname", cls).arg("target", what).en());
                 }
                 if cls == "func_tankcontrols" {
                     let tank_off = val("target").is_some_and(|n| {
                         doc.entities.values().any(|t| t.get("targetname").map(str::trim) == Some(n) && t.classname().starts_with("func_tank") && t.get("spawnflags").and_then(|f| f.trim().parse::<i64>().ok()).unwrap_or(0) & 32 == 0)
                     });
                     if tank_off {
-                        say(Level::Warning, "tank-not-controllable", "The turret this func_tankcontrols names doesn't have Players can control it, so nobody can take it.".into());
+                        say(Level::Warning, "tank-not-controllable", crate::i18n::Msg::new("editor.checks.logic.tankNotControllable", "The turret this func_tankcontrols names doesn't have Players can control it, so nobody can take it.").en());
                     }
                 }
             }
             "func_tank" | "func_tankmortar" | "func_tanklaser" => {
                 if num("yawrate") == 0.0 && num("pitchrate") == 0.0 {
-                    say(Level::Warning, "tank-no-turn", format!("{cls} has both turn speeds at 0, so it never aims (30 is usual)."));
+                    say(Level::Warning, "tank-no-turn", crate::i18n::Msg::new("editor.checks.logic.tankNoTurn", "{{classname}} has both turn speeds at 0, so it never aims (30 is usual).").arg("classname", cls).en());
                 }
                 if flags & 1 != 0 && num("persistence") <= 0.0 {
-                    say(Level::Warning, "tank-no-persist", format!("{cls} starts on but Keeps firing is 0, so it never fires on its own (1 is usual)."));
+                    say(Level::Warning, "tank-no-persist", crate::i18n::Msg::new("editor.checks.logic.tankNoPersist", "{{classname}} starts on but Keeps firing is 0, so it never fires on its own (1 is usual).").arg("classname", cls).en());
                 }
                 if cls == "func_tank" && num("bullet") == 0.0 {
-                    say(Level::Warning, "tank-no-bullets", "func_tank's Bullets is None: it fires nothing.".into());
+                    say(Level::Warning, "tank-no-bullets", crate::i18n::Msg::new("editor.checks.logic.tankNoBullets", "func_tank's Bullets is None: it fires nothing.").en());
                 }
                 if cls == "func_tankmortar" && num("iMagnitude") == 0.0 {
-                    say(Level::Warning, "tank-no-blast", "func_tankmortar's Explosion size is 0: its shots do nothing.".into());
+                    say(Level::Warning, "tank-no-blast", crate::i18n::Msg::new("editor.checks.logic.tankNoBlast", "func_tankmortar's Explosion size is 0: its shots do nothing.").en());
                 }
                 if cls == "func_tanklaser" && (val("laserentity").is_none() || wrong_kind("laserentity", &|c| c == "env_laser")) {
-                    say(Level::Error, "tank-no-laser", "func_tanklaser needs an env_laser named in Laser, or the game removes it.".into());
+                    say(Level::Error, "tank-no-laser", crate::i18n::Msg::new("editor.checks.logic.tankNoLaser", "func_tanklaser needs an env_laser named in Laser, or the game removes it.").en());
                 }
             }
             "func_trackchange" | "func_trackautochange" => {
-                let empty: Vec<&str> = [("train", "Train"), ("toptrack", "Top track"), ("bottomtrack", "Bottom track")].into_iter().filter(|(k, _)| val(k).is_none()).map(|(_, l)| l).collect();
-                if !empty.is_empty() {
-                    say(Level::Warning, "trackchange-missing", format!("{cls} needs {} filled in.", empty.join(", ")));
+                // (the keys' names as the entity form shows them; each set of them a word with its own key)
+                use crate::i18n::Msg;
+                let what = match (val("train").is_none(), val("toptrack").is_none(), val("bottomtrack").is_none()) {
+                    (false, false, false) => None,
+                    (true, false, false) => Some(Msg::new("editor.checks.what.train", "Train")),
+                    (false, true, false) => Some(Msg::new("editor.checks.what.topTrack", "Top track")),
+                    (false, false, true) => Some(Msg::new("editor.checks.what.bottomTrack", "Bottom track")),
+                    (true, true, false) => Some(Msg::new("editor.checks.what.trainTopTrack", "Train, Top track")),
+                    (true, false, true) => Some(Msg::new("editor.checks.what.trainBottomTrack", "Train, Bottom track")),
+                    (false, true, true) => Some(Msg::new("editor.checks.what.topBottomTrack", "Top track, Bottom track")),
+                    (true, true, true) => Some(Msg::new("editor.checks.what.trainTopBottomTrack", "Train, Top track, Bottom track")),
+                };
+                if let Some(what) = what {
+                    say(Level::Warning, "trackchange-missing", Msg::new("editor.checks.logic.trackchangeMissing", "{{classname}} needs {{what}} filled in.").arg("classname", cls).arg("what", what).en());
                 }
             }
             "func_guntarget" => {
                 if val("target").is_none() {
-                    say(Level::Warning, "guntarget-no-path", "func_guntarget has no First stop, so it never moves or takes damage. Name a path_corner.".into());
+                    say(Level::Warning, "guntarget-no-path", crate::i18n::Msg::new("editor.checks.logic.guntargetNoPath", "func_guntarget has no First stop, so it never moves or takes damage. Name a path_corner.").en());
                 }
                 if num("health") <= 0.0 {
-                    say(Level::Info, "guntarget-no-health", "func_guntarget's Health is 0: shooting it never stops it.".into());
+                    say(Level::Info, "guntarget-no-health", crate::i18n::Msg::new("editor.checks.logic.guntargetNoHealth", "func_guntarget's Health is 0: shooting it never stops it.").en());
                 }
             }
             _ => {}

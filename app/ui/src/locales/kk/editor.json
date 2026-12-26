@@ -354,7 +354,11 @@
     "compilingName": "Компиляциялануда: {{name}}",
     "joining": "Кіруде…",
     "noGameTitle": "Компиляцияға ойын керек",
-    "noGameNeed": "Карта компиляторы ойынның өз текстураларымен жинайды, ал плейтест картаңды ойында ашады, сондықтан екеуіне де осы компьютерде Counter-Strike 1.6 не Condition Zero керек. Әзірге картаңды жасап, сақтай беруге болады."
+    "noGameNeed": "Карта компиляторы ойынның өз текстураларымен жинайды, ал плейтест картаңды ойында ашады, сондықтан екеуіне де осы компьютерде Counter-Strike 1.6 не Condition Zero керек. Әзірге картаңды жасап, сақтай беруге болады.",
+    "problemCount_one": "{{count}} мәселе",
+    "problemCount_other": "{{count}} мәселе",
+    "warningCount_one": "{{count}} ескерту",
+    "warningCount_other": "{{count}} ескерту"
   },
   "componentPanel": {
     "searchComponents": "Компонент іздеу",
@@ -1005,7 +1009,10 @@
       "path": "Жол",
       "area": "Аймақ",
       "spot": "Орын"
-    }
+    },
+    "needsTag_one": "керегі: {{count}}",
+    "needsTag_other": "керегі: {{count}}",
+    "readyTag": "дайын"
   },
   "layout": {
     "whatTheColorsMean": "Түстер нені білдіреді",
@@ -1987,7 +1994,7 @@
     "hide": "Жасыру",
     "isolate": "Оқшаулау",
     "delete": "Жою",
-    "mapSettings": "Карта баптаулары",
+    "mapSettings": "Карта қасиеттері",
     "mapProperties": "Карта қасиеттері…",
     "entityReport": "Энтити есебі…",
     "sky": "Аспан",

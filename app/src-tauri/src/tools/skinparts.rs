@@ -831,23 +831,23 @@ impl Recolor {
             "tint" => Mode::Tint,
             "hue" => Mode::Hue,
             "color" => Mode::Color,
-            _ => return Err("The recolor mode is tint, hue or color.".into()),
+            _ => return Err(crate::i18n::Msg::new("tools.skinParts.recolorModeTintHue", "The recolor mode is tint, hue or color.").en().into()),
         };
         let color = match v["color"].as_str() {
-            Some(c) => hex(c).ok_or("That isn't a color (#rrggbb).")?,
+            Some(c) => hex(c).ok_or_else(|| crate::i18n::Msg::new("tools.skinParts.isntColorRrggbb", "That isn't a color (#rrggbb).").en())?,
             None if mode == Mode::Hue => [255, 0, 0],
-            None => return Err("Say the color (#rrggbb).".into()),
+            None => return Err(crate::i18n::Msg::new("tools.skinParts.sayColorRrggbb", "Say the color (#rrggbb).").en().into()),
         };
         let hue = v["hue"].as_f64().unwrap_or(0.0);
         if !(-360.0..=360.0).contains(&hue) {
-            return Err("The hue turn is -360 to 360 degrees.".into());
+            return Err(crate::i18n::Msg::new("tools.skinParts.hueTurnDegrees", "The hue turn is -360 to 360 degrees.").en().into());
         }
         if mode == Mode::Hue && hue == 0.0 {
-            return Err("Say how far to turn the hue (-180 to 180 degrees).".into());
+            return Err(crate::i18n::Msg::new("tools.skinParts.sayHowFarTurn", "Say how far to turn the hue (-180 to 180 degrees).").en().into());
         }
         let amount = v["amount"].as_f64().unwrap_or(100.0);
         if !(0.0..=100.0).contains(&amount) {
-            return Err("The amount is 0 to 100.".into());
+            return Err(crate::i18n::Msg::new("tools.skinParts.amount", "The amount is 0 to 100.").en().into());
         }
         Ok(Recolor { mode, color, hue: hue as f32, amount: amount as f32 / 100.0 })
     }
@@ -912,7 +912,7 @@ pub fn recolor(rgba: &mut [u8], labels: &[u8], part: u8, r: &Recolor) -> usize {
 /// (`name`), or the saved skin `id`, where the part goes over what that skin already did.
 /// `slot`: one model (v, p, w, m), else every model of the target that has the part.
 pub fn recolor_part(g: &crate::game::Game, req: &Value) -> Result<Value, String> {
-    let part = req["part"].as_str().map(str::trim).filter(|p| !p.is_empty()).ok_or("Say which part (its id or name: grip, barrel, slide...).")?;
+    let part = req["part"].as_str().map(str::trim).filter(|p| !p.is_empty()).ok_or_else(|| crate::i18n::Msg::new("tools.skinParts.sayWhichPartId", "Say which part (its id or name: grip, barrel, slide...).").en())?;
     let how = Recolor::from_json(req)?;
     let slot = req["slot"].as_str().filter(|s| !s.is_empty());
     // the skin to change, or a new one
@@ -921,7 +921,7 @@ pub fn recolor_part(g: &crate::game::Game, req: &Value) -> Result<Value, String>
             let mut s = ws::read_skin(&ws::skin_path(g, id)?)?;
             s["id"] = json!(id);
             if let Some(w) = req["weapon"].as_str().filter(|w| !w.is_empty() && *w != s["weapon"].as_str().unwrap_or("")) {
-                return Err(format!("That skin is for {}, not {}.", ws::target_label(s["weapon"].as_str().unwrap_or("")), ws::target_label(w)));
+                return Err(crate::i18n::Msg::new("tools.skinParts.skinNot", "That skin is for {{skin}}, not {{weapon}}.").arg("skin", ws::target_label(s["weapon"].as_str().unwrap_or(""))).arg("weapon", ws::target_label(w)).en());
             }
             if let Some(n) = req["name"].as_str().filter(|n| !n.trim().is_empty()) {
                 s["name"] = json!(n.trim());
@@ -929,14 +929,14 @@ pub fn recolor_part(g: &crate::game::Game, req: &Value) -> Result<Value, String>
             s
         }
         None => {
-            let weapon = req["weapon"].as_str().filter(|w| !w.is_empty()).ok_or("Say the weapon (ak47, deagle, player:gign, hands...) or the skin's id.")?;
-            ws::target_of(weapon).ok_or("That isn't something Skin Studio can skin.")?;
-            let name = req["name"].as_str().map(str::trim).filter(|n| !n.is_empty()).ok_or("Name the new skin.")?;
+            let weapon = req["weapon"].as_str().filter(|w| !w.is_empty()).ok_or_else(|| crate::i18n::Msg::new("tools.skinParts.sayWeaponAkDeagle", "Say the weapon (ak47, deagle, player:gign, hands...) or the skin's id.").en())?;
+            ws::target_of(weapon).ok_or_else(|| crate::i18n::Msg::new("tools.skinParts.isntSomethingSkinStudio", "That isn't something Skin Studio can skin.").en())?;
+            let name = req["name"].as_str().map(str::trim).filter(|n| !n.is_empty()).ok_or_else(|| crate::i18n::Msg::new("tools.skinParts.nameNewSkin", "Name the new skin.").en())?;
             json!({"name": name, "weapon": weapon, "dither": true, "models": []})
         }
     };
     let weapon = skin["weapon"].as_str().unwrap_or("").to_string();
-    let models = ws::target_models(g, &weapon).ok_or("That isn't in your game.")?;
+    let models = ws::target_models(g, &weapon).ok_or_else(|| crate::i18n::Msg::new("tools.skinParts.isntYourGame", "That isn't in your game.").en())?;
     let mut changed = Vec::new();
     let mut seen_parts: Vec<&'static str> = Vec::new();
     for (sl, rel, exists) in models {
@@ -954,7 +954,7 @@ pub fn recolor_part(g: &crate::game::Game, req: &Value) -> Result<Value, String>
         let Some(label) = map.find(part) else { continue };
         let pi = label as usize - 1;
         // this model's entry in the skin
-        let list = skin["models"].as_array_mut().ok_or("That skin is damaged.")?;
+        let list = skin["models"].as_array_mut().ok_or_else(|| crate::i18n::Msg::new("tools.skinParts.skinDamaged", "That skin is damaged.").en())?;
         let mi = match list.iter().position(|m| m["path"].as_str().is_some_and(|p| p.eq_ignore_ascii_case(&rel))) {
             Some(i) => i,
             None => {
@@ -965,7 +965,7 @@ pub fn recolor_part(g: &crate::game::Game, req: &Value) -> Result<Value, String>
         let mut n = 0;
         for &ti in &map.parts[pi].1 {
             let t = &l.model.textures[ti];
-            let texs = list[mi]["textures"].as_array_mut().ok_or("That skin is damaged.")?;
+            let texs = list[mi]["textures"].as_array_mut().ok_or_else(|| crate::i18n::Msg::new("tools.skinParts.skinDamaged", "That skin is damaged.").en())?;
             let had = texs.iter().position(|x| x["index"].as_u64() == Some(ti as u64));
             // over what the skin already did to it, else the game's own
             let mut rgba = match had.and_then(|i| texs[i]["png"].as_str()) {

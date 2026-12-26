@@ -357,7 +357,7 @@ pub fn overlays(tris: &[Tri], sizes: &[(u32, u32)], layers: &[Layer]) -> Result<
             if mine[t.tex].is_none() {
                 taken += w as u64 * h as u64;
                 if taken > MAX_OVERLAY_TEXELS {
-                    return Err("The stickers land on more texture than Skin Studio bakes at once (this model's textures are unusually big).".into());
+                    return Err(crate::i18n::Msg::new("tools.skins.stickersLandMoreTexture", "The stickers land on more texture than Skin Studio bakes at once (this model's textures are unusually big).").en().into());
                 }
                 mine[t.tex] = Some(Overlay::new(w, h));
                 out[t.tex] = Some(Overlay::new(w, h));

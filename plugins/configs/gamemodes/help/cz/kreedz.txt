@@ -1,0 +1,7 @@
+KREEDZ (lezení)
+
+ Vylez mapu na čas, s checkpointy a top 15.
+
+ /menu   menu lezení: checkpointy, časovač, top 15
+
+/help general  menu a hlasování   /help addons  doplňky

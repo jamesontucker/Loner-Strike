@@ -389,11 +389,29 @@ impl Record {
 }
 
 fn couldnt(what: &str, rel: &str, e: std::io::Error) -> String {
+    use crate::i18n::Msg;
     // (Windows: in use by another program, usually the game itself)
-    if matches!(e.raw_os_error(), Some(32 | 33 | 1224)) && cfg!(windows) {
-        return format!("Couldn't {what} {rel}: another program has it open. Close Counter-Strike (and any server using this folder), then try again.");
-    }
-    format!("Couldn't {what} {rel} ({e}).")
+    let in_use = matches!(e.raw_os_error(), Some(32 | 33 | 1224)) && cfg!(windows);
+    // (each verb a whole message)
+    let m = match (what, in_use) {
+        ("back up", true) => Msg::new("setup.record.inUse.backUp", "Couldn't back up {{file}}: another program has it open. Close Counter-Strike (and any server using this folder), then try again."),
+        ("back up", false) => Msg::new("setup.record.failed.backUp", "Couldn't back up {{file}} ({{reason}})."),
+        ("put back", true) => Msg::new("setup.record.inUse.putBack", "Couldn't put back {{file}}: another program has it open. Close Counter-Strike (and any server using this folder), then try again."),
+        ("put back", false) => Msg::new("setup.record.failed.putBack", "Couldn't put back {{file}} ({{reason}})."),
+        ("read", true) => Msg::new("setup.record.inUse.read", "Couldn't read {{file}}: another program has it open. Close Counter-Strike (and any server using this folder), then try again."),
+        ("read", false) => Msg::new("setup.record.failed.read", "Couldn't read {{file}} ({{reason}})."),
+        ("remove", true) => Msg::new("setup.record.inUse.remove", "Couldn't remove {{file}}: another program has it open. Close Counter-Strike (and any server using this folder), then try again."),
+        ("remove", false) => Msg::new("setup.record.failed.remove", "Couldn't remove {{file}} ({{reason}})."),
+        ("restore", true) => Msg::new("setup.record.inUse.restore", "Couldn't restore {{file}}: another program has it open. Close Counter-Strike (and any server using this folder), then try again."),
+        ("restore", false) => Msg::new("setup.record.failed.restore", "Couldn't restore {{file}} ({{reason}})."),
+        ("save", true) => Msg::new("setup.record.inUse.save", "Couldn't save {{file}}: another program has it open. Close Counter-Strike (and any server using this folder), then try again."),
+        ("save", false) => Msg::new("setup.record.failed.save", "Couldn't save {{file}} ({{reason}})."),
+        ("write", true) => Msg::new("setup.record.inUse.write", "Couldn't write {{file}}: another program has it open. Close Counter-Strike (and any server using this folder), then try again."),
+        ("write", false) => Msg::new("setup.record.failed.write", "Couldn't write {{file}} ({{reason}})."),
+        (_, true) => return format!("Couldn't {what} {rel}: another program has it open. Close Counter-Strike (and any server using this folder), then try again."),
+        (_, false) => return format!("Couldn't {what} {rel} ({e})."),
+    };
+    m.arg("file", rel).arg("reason", &e).en()
 }
 
 /// shutil.copy2: copies the contents and keeps the modification time.

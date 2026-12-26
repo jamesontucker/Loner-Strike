@@ -238,8 +238,14 @@ Err(Msg::new("servers.portInUse", "Port {{port}} is already used.").arg("port", 
 The key travels as English text, and the reply middleware (`i18n::annotate`, run by
 `diagnostics::log_errors`) recognizes it against the templates in server.json and adds
 `<field>_key`/`<field>_args` to the fields `error`, `message`, `note`, `warning`, `detail`,
-`label`, `reason` (at any depth), and `<field>_keys`/`<field>_args` (one entry per item,
-null when unknown) to the lists `notes`, `warnings`, `errors`. In the panel:
+`label`, `reason`, `hint`, `why`, `summary`, `title`, `help`, `text`, `tip`, `about`, `fix`,
+`how`, `desc`, `headline`, `caption`, `line` (at any depth), and `<field>_keys`/`<field>_args`
+(one entry per item, null when unknown) to the lists `notes`, `warnings`, `errors`, `hints`,
+`tips`, `reasons`, `problems`, `lines`, `insights`. The middleware only reads replies up to
+64 KB: a route whose reply can be bigger calls `crate::i18n::annotate` on it itself. The whole
+string must be one message: a summary glued from sentences goes out as a list of whole
+messages instead (`navs::put_list`, `lines`), and a plural's one-form without `{{count}}`
+gets count 1 from annotate. In the panel:
 `serverText(reply, "message")`. Don't compare backend English in the UI; compare the key
 (`state.reason_key === "game.offline"`).
 

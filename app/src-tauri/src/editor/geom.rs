@@ -201,16 +201,17 @@ pub enum BrushProblem {
 
 impl BrushProblem {
     pub fn message(&self) -> String {
+        use crate::i18n::Msg;
         match self {
-            BrushProblem::TooFewFaces => "A brush needs at least 4 faces.".into(),
-            BrushProblem::BadPoints(i) => format!("Face {} has its three points in a line.", i + 1),
-            BrushProblem::DuplicatePlane(a, b) => format!("Faces {} and {} lie on the same plane.", a + 1, b + 1),
-            BrushProblem::FaceNotOnSolid(i) => format!("Face {} doesn't touch the brush (it's hidden by other faces).", i + 1),
-            BrushProblem::Open => "The faces don't close the brush.".into(),
-            BrushProblem::Empty => "The faces leave no space inside.".into(),
-            BrushProblem::NotFinite => "The brush has coordinates that aren't numbers.".into(),
-            BrushProblem::NotFlat(i) => format!("face {} isn't flat (vertex editing bent it).", i + 1),
-            BrushProblem::NotConvex => "it isn't convex (vertex editing dented it).".into(),
+            BrushProblem::TooFewFaces => Msg::new("editor.geom.tooFewFaces", "A brush needs at least 4 faces.").en(),
+            BrushProblem::BadPoints(i) => Msg::new("editor.geom.pointsInLine", "Face {{face}} has its three points in a line.").arg("face", i + 1).en(),
+            BrushProblem::DuplicatePlane(a, b) => Msg::new("editor.geom.samePlane", "Faces {{first}} and {{second}} lie on the same plane.").arg("first", a + 1).arg("second", b + 1).en(),
+            BrushProblem::FaceNotOnSolid(i) => Msg::new("editor.geom.faceNotOnSolid", "Face {{face}} doesn't touch the brush (it's hidden by other faces).").arg("face", i + 1).en(),
+            BrushProblem::Open => Msg::new("editor.geom.open", "The faces don't close the brush.").en(),
+            BrushProblem::Empty => Msg::new("editor.geom.empty", "The faces leave no space inside.").en(),
+            BrushProblem::NotFinite => Msg::new("editor.geom.notFinite", "The brush has coordinates that aren't numbers.").en(),
+            BrushProblem::NotFlat(i) => Msg::new("editor.geom.notFlat", "face {{face}} isn't flat (vertex editing bent it).").arg("face", i + 1).en(),
+            BrushProblem::NotConvex => Msg::new("editor.geom.notConvex", "it isn't convex (vertex editing dented it).").en(),
         }
     }
 }

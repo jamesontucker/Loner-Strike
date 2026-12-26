@@ -1,0 +1,8 @@
+HIDE AND SEEK
+
+ Teroriștii se ascund, apoi contrateroriștii îi caută cu cuțitul.
+ Cei ascunși au flash-uri; căutătorii nu văd nimic cât se ascund ceilalți.
+
+ /hnshelp   ajutorul modului
+
+/help general  meniul și votul   /help addons  addon-uri

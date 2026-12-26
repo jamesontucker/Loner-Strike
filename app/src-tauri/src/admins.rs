@@ -1091,6 +1091,13 @@ pub fn ensure_claimed_owner(g: &Game, id: &str, name: &str) -> Result<bool, Stri
 
 /// The note on admins shared control adds, so it only ever changes or removes its own
 pub const SHARED_NOTE: &str = "Shared control";
+/// OWNER_NOTE, CLAIMED_NOTE and SHARED_NOTE (the panel shows a person's note through serverText) as templates the reply middleware recognizes (i18n::annotate)
+#[allow(dead_code)]
+const NOTE_TEXTS: [crate::i18n::Msg; 3] = [
+    crate::i18n::Msg::new("admins.note.owner", "You (this computer's Steam account)"),
+    crate::i18n::Msg::new("admins.note.claimed", "You (claimed in game)"),
+    crate::i18n::Msg::new("admins.note.shared", "Shared control"),
+];
 
 /// Shared control (control/): someone who helps run the server is an in-game admin with
 /// the matching role (None: no longer). An admin the owner added by hand with that SteamID

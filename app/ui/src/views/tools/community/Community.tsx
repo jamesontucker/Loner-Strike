@@ -175,7 +175,7 @@ function BrowseList({ onOpen, kind, setKind }: { onOpen: (e: Entry) => void; kin
             <select value={weapon} onChange={(e) => setWeapon(e.target.value)} aria-label={tx("skinsForWeapon")} data-testid="cm-weapon">
               <option value="">{tx("anyWeapon")}</option>
               {weaponChoices.map((w) => (
-                <option key={w.weapon} value={w.weapon}>{tx("weaponCount", { label: w.label, count: w.count })}</option>
+                <option key={w.weapon} value={w.weapon}>{tx("weaponCount", { label: serverText(w, "label"), count: w.count })}</option>
               ))}
             </select>
           </label>
@@ -487,7 +487,7 @@ function Creation({ d }: { d: Details }) {
         setTimeout(() => qc.invalidateQueries({ queryKey: ["tools", "community"] }), 1500);
       }
       else if (j.state === "error") setStage({ state: "failed", message: serverText(j, "message") || tx("couldntInstall") });
-      else setStage({ state: "installing", job: stage.job, got: j.got, size: j.size, message: j.message });
+      else setStage({ state: "installing", job: stage.job, got: j.got, size: j.size, message: j.message ? serverText(j, "message") : undefined });
     };
     const t = setInterval(tick, 1000);
     tick();
@@ -514,7 +514,7 @@ function Creation({ d }: { d: Details }) {
     if (!r.error && (r.weaponsAdded?.length || r.missingWeapons?.length)) qc.invalidateQueries({ queryKey: ["tools", "weapons"] });
     // the mode's own graph does more than what was shown: asked again before anything installs
     if (!r.error && r.needsConfirm) {
-      setAsk(r.riskCodes?.length && !r.creatures?.length ? riskQuestion(r.riskCodes, !!r.differs, !!r.logic) : r.needsConfirm);
+      setAsk(r.riskCodes?.length && !r.creatures?.length ? riskQuestion(r.riskCodes, !!r.differs, !!r.logic) : serverText(r, "needsConfirm"));
       setAskCodes(r.riskCodes ?? []);
       return setStage({ state: "asking" });
     }
@@ -739,7 +739,7 @@ function Creation({ d }: { d: Details }) {
             <p className="cm-ok"><Trans t={tx} k="installed" vars={{ sprayNote: d.kind === "spray" ? tx("pickGetMoreSprays") : "" }} /></p>
           ) : (
             <>
-              <button className="btn primary cm-tryit" disabled={!d.canTry || getting !== null} title={!d.canTry ? d.why || (d.trust.allowed ? undefined : trustNote(d.trust)) : undefined} onClick={() => go(false)}>{missingNeeds.length ? (d.kind === "drill" ? tx("justDrill") : tx("justMode")) : d.kind === "creature" || d.kind === "weapon" || d.kind === "class" || d.kind === "drill" ? tx("get") : tx("try")}</button>
+              <button className="btn primary cm-tryit" disabled={!d.canTry || getting !== null} title={!d.canTry ? (d.why ? serverText(d, "why") : undefined) || (d.trust.allowed ? undefined : trustNote(d.trust)) : undefined} onClick={() => go(false)}>{missingNeeds.length ? (d.kind === "drill" ? tx("justDrill") : tx("justMode")) : d.kind === "creature" || d.kind === "weapon" || d.kind === "class" || d.kind === "drill" ? tx("get") : tx("try")}</button>
               {d.kind === "map" && d.item?.source && <RemixButton model={d.model} id={d.id} name={d.name} />}
               {missingNeeds.length > 0 && (
                 <button className="btn" disabled={!d.canTry || getting !== null} onClick={() => void getEverything()} title={tx("modePlusMapsContent")}>
@@ -756,7 +756,7 @@ function Creation({ d }: { d: Details }) {
               {getNotes.map((n) => (
                 <p key={n} className="muted small-note">{n}</p>
               ))}
-              {d.why && <p className="muted small-note">{d.why}</p>}
+              {d.why && <p className="muted small-note">{serverText(d, "why")}</p>}
               {d.otherGame && <p className="muted small-note">{d.otherGame.replace(/ Install it anyway\?$/, "")}</p>}
             </>
           )}

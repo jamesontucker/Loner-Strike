@@ -663,7 +663,7 @@ impl Said {
 
 /// The programs on the machine: ls-tts, and its graphics card build where the machine has a card
 fn send_programs(r: &RemoteInfo, card: bool) -> Result<(), String> {
-    let res = super::pack::res().ok_or_else(|| "This copy of Loner-Strike doesn't include the live lines program for Linux servers. Reinstalling the app should fix it.".to_string())?;
+    let res = super::pack::res().ok_or_else(|| crate::i18n::Msg::new("botvoice.copyLonerStrikeDoesnt", "This copy of Loner-Strike doesn't include the live lines program for Linux servers. Reinstalling the app should fix it.").en())?;
     let (sha, bytes) = crate::voice::shipped(&res, RES)?;
     crate::voice::send_program(r, BIN, &sha, &bytes)?;
     if card {

@@ -1,0 +1,13 @@
+ZOMBIE ESCAPE
+
+ Odamlar kartadagi qochish joyiga (vertolyot, poyezd, eshik) yuguradi,
+ zombilar esa ularni ovlaydi. Knockback bilan qaytar, eshiklarni ushla
+ va to‘xtama. Qochish boshlangach, hech kim qaytmaydi: vaqtida yet,
+ aks holda qolib ketasan.
+
+ zpmenu  Zombie Plague menyusi (qurollar, itemlar)
+
+ Zombilar HP'si, knockback va birinchi zombilar soni
+ F3 > Match sozlamalari ichida.
+
+/help general  menyu va ovoz berish   /help addons  qo‘shimchalar

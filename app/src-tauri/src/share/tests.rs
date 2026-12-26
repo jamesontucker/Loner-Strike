@@ -219,6 +219,66 @@ fn long_text_is_fitted() {
     assert!(lines.len() == 2 && lines.iter().all(|l| width(l, F::Body, 24.0) <= 200.5), "{lines:?}");
 }
 
+/// The cards' words in a language, as the page sends them (share.json cardLabels: English ->
+/// the language's).
+fn labels_of(lang: &str) -> Value {
+    let read = |l: &str| -> Value {
+        let p = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join(format!("../ui/src/locales/{l}/share.json"));
+        serde_json::from_str::<Value>(&std::fs::read_to_string(&p).unwrap_or_else(|e| panic!("{}: {e}", p.display()))).unwrap()["cardLabels"].clone()
+    };
+    let (en, here) = (read("en"), read(lang));
+    let mut out = serde_json::Map::new();
+    for (k, v) in en.as_object().unwrap() {
+        if let (Some(e), Some(t)) = (v.as_str(), here[k].as_str()) {
+            out.insert(e.to_string(), json!(t));
+        }
+    }
+    Value::Object(out)
+}
+
+/// Translated words go on the cards in every script: Latin, Cyrillic and Greek with the bundled
+/// fonts, Chinese, Japanese, Korean, Thai, Arabic and Hebrew with the computer's (when it has
+/// them); right-to-left text as a right-to-left paragraph.
+/// `SHARE_CARDS_OUT=<dir>` writes them (<lang>-match.png, <lang>-verdict.png) to look at.
+#[test]
+fn cards_in_every_script() {
+    use super::text::{bundled_has, F};
+    let out = std::env::var("SHARE_CARDS_OUT").ok().map(PathBuf::from);
+    let names = [("en", "Viper"), ("ru", "Иван"), ("el", "Γιώργος"), ("ja", "たろう"), ("ko", "김민준"), ("zh-CN", "王伟"), ("th", "สมชาย"), ("ar", "أحمد"), ("he", "דוד")];
+    let all = samples();
+    let english: Vec<Vec<u8>> = ["match", "verdict"].iter().map(|t| card::render(&all.iter().find(|(n, _)| n == t).unwrap().1).unwrap().0).collect();
+    for (lang, name) in names {
+        let labels = labels_of(lang);
+        for (i, t) in ["match", "verdict"].iter().enumerate() {
+            let mut c = all.iter().find(|(n, _)| n == t).unwrap().1.clone();
+            c.data["labels"] = labels.clone();
+            c.data["lang"] = json!(lang);
+            c.data["mvp"]["name"] = json!(name);
+            c.data["accused"] = json!(name);
+            let svg = card::sample_svg_for_test(&c);
+            let word = if *t == "match" { "Player of the match" } else { "Evidence" };
+            let tr = labels[word].as_str().unwrap_or(word).to_string();
+            let caps: String = super::text::Caps::caps(tr.as_str());
+            assert!(svg.contains(&super::text::esc(&caps)) || svg.contains(&super::text::esc(&tr)), "{lang} {t}: the card has its word {tr:?}");
+            if ["ar", "he"].contains(&lang) {
+                assert!(svg.contains('\u{202B}'), "{lang}: right-to-left paragraphs");
+            }
+            if ["ru", "el"].contains(&lang) {
+                // the bundled Noto has every letter (no system font needed)
+                assert!(bundled_has(&tr, F::Body) && bundled_has(name, F::Stencil), "{lang}: bundled letters for {tr} {name}");
+            }
+            let (png, ..) = card::render(&c).unwrap_or_else(|e| panic!("{lang} {t}: {e}"));
+            if lang != "en" {
+                assert_ne!(png, english[i], "{lang} {t}: not the English card");
+            }
+            if let Some(o) = &out {
+                std::fs::create_dir_all(o).unwrap();
+                std::fs::write(o.join(format!("{lang}-{t}.png")), &png).unwrap();
+            }
+        }
+    }
+}
+
 // ---- privacy ----------------------------------------------------------------------------------
 
 fn here() -> Private {

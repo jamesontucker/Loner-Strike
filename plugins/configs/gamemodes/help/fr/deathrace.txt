@@ -1,0 +1,13 @@
+DEATH RACE
+
+ Course au couteau pour tout le monde. Touche une caisse pour la casser :
+ vitesse, gravité, godmode, vie, armure, grenade ou uzi à 3 balles.
+ Évite les caisses mortelles ; gel, drogue et secousse te ralentissent.
+ Le premier au bouton d'arrivée gagne, le dernier coureur en vie aussi.
+
+ /checkpoint  retour à ton checkpoint (avec la réincarnation activée)
+ /respawn     retour dans la course (avec la réincarnation activée)
+
+ Le respawn et l'aspiration sont dans F3 > Paramètres du match.
+
+/help general  le menu et les votes   /help addons  add-ons

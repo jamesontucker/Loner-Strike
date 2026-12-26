@@ -41,6 +41,12 @@ mod played;
 const NO_GAME: &str = "Set up the game on this computer first.";
 const NOT_SET_UP: &str = "Loner-Strike isn't set up in this game yet, so there are no bot people to edit. Set it up in Settings › Setup first.";
 const INTERNAL: &str = "Loner-Strike hit an internal error with the bot people. Try again, and copy the diagnostics from Settings if it keeps happening.";
+/// NOT_SET_UP and INTERNAL as messages (the same English), so the replies that carry them get their keys
+#[allow(dead_code)]
+const FIXED_TEXTS: [crate::i18n::Msg; 2] = [
+    crate::i18n::Msg::new("tools.people.notSetUp", "Loner-Strike isn't set up in this game yet, so there are no bot people to edit. Set it up in Settings › Setup first."),
+    crate::i18n::Msg::new("tools.people.internal", "Loner-Strike hit an internal error with the bot people. Try again, and copy the diagnostics from Settings if it keeps happening."),
+];
 const KEEP: usize = 10;
 const MAX_FILE: u64 = 4 << 20;
 
@@ -54,16 +60,22 @@ pub const TRAITS: [(&str, &[&str]); 10] = [
     ("age", &["kid", "teen", "adult", "old"]),
     ("skill", &["newbie", "average", "good", "pro"]),
     ("role", &["regular", "drifter", "admin", "clan", "afk"]),
-    ("region", &["us", "uk", "de", "se", "pl", "ru", "br", "fr", "nl", "es", "au", "fi", "dk"]),
+    // (2.0.1: every country a bot can be from, the 13 of before first; gm_people reads the [weights] by place,
+    // so a new one only ever goes at the end)
+    ("region", &["us", "uk", "de", "se", "pl", "ru", "br", "fr", "nl", "es", "au", "fi", "dk", "lv", "tr", "ua", "cn", "ro", "bg", "rs", "hr", "cz", "sk", "hu", "lt", "it", "pt", "kz", "az", "uz", "vn", "id", "mn", "gr", "ee", "by", "ph", "my", "tw", "jp", "kr", "th"]),
     ("style", &["rusher", "roamer", "lurker", "careful", "camper", "awper", "knifer", "nader", "ninja", "objective", "weirdgun"]),
 ];
 const T_STYLE: usize = 9;
+/// how many region weights a people.ini from before 2.0.1 has (us to dk)
+const REGION_WEIGHTS_BEFORE: usize = 13;
 /// gm_people's own hobbies (BUILTIN_HOBBIES): what the game uses without a [hobbies] section, and the
 /// places the hobby draws are made in (a bot keeps the hobbies its name gave it before 2.0).
 pub const HOBBIES: [&str; 16] = ["wc3", "wow", "halo", "school", "work", "cars", "music", "lan", "cz", "source", "awp", "sleep", "food", "girlfriend", "footy", "metal"];
 /// how common each built-in hobby is (HOBBY_WEIGHT), the most one can be (HOBBY_MAX_WEIGHT)
 pub const HOBBY_WEIGHT: u32 = 10;
 pub const HOBBY_MAX_WEIGHT: u32 = 100;
+/// how many of those "region=uk:12" weights a hobby has at most (gm_people's HOBBY_MODS)
+pub const HOBBY_MODS: usize = 32;
 /// gm_people's MAX_HOBBIES and an id's room (HOBBY_LEN - 1)
 pub const MAX_HOBBIES: usize = 160;
 pub const HOBBY_ID_LEN: usize = 15;
@@ -102,7 +114,7 @@ pub const SHIPPED_16_MODS: [(&str, &str); 4] = [
     ("school", "age=kid:14 age=teen:14 age=adult:2"),
     ("work", "age=teen:4 age=adult:14 age=old:12"),
     ("girlfriend", "age=teen:12 age=old:3"),
-    ("footy", "region=us:3 region=au:5 region=uk:14 region=de:12 region=br:16 region=es:14 region=it:16 region=pt:16"),
+    ("footy", "region=us:3 region=au:5 region=uk:14 region=de:12 region=br:16 region=es:14 region=it:16 region=pt:16 region=tr:16 region=hr:16 region=rs:14 region=ro:14 region=hu:12 region=bg:12 region=cz:12 region=ua:12 region=uz:12 region=th:10 region=kz:8 region=kr:6 region=jp:5 region=cn:5 region=gr:14 region=sk:12 region=az:8 region=vn:8 region=id:8 region=my:8"),
 ];
 
 pub const MORE_HOBBIES: [(&str, u32, &str); 107] = [
@@ -117,9 +129,9 @@ pub const MORE_HOBBIES: [(&str, u32, &str); 107] = [
     ("skins", 4, "age=old:1"),
     ("skatepark", 4, "age=kid:6 age=teen:10 age=adult:3 age=old:0"),
     ("snowboarding", 3, "region=se:6 region=fi:5 age=old:0"),
-    ("basketball", 4, "region=us:8 region=lt:14 region=gr:6 region=ph:14"),
+    ("basketball", 4, "region=us:8 region=lt:14 region=gr:6 region=ph:14 region=rs:12 region=hr:10 region=lv:10 region=cn:10 region=tw:8 region=tr:6 region=ee:6"),
     ("nfl", 2, "region=us:12"),
-    ("hockey", 2, "region=fi:14 region=se:12 region=ru:8 region=cz:10 region=sk:10 region=lv:10 region=by:8 region=us:4"),
+    ("hockey", 2, "region=fi:14 region=se:12 region=ru:8 region=cz:10 region=sk:10 region=lv:10 region=by:8 region=us:4 region=kz:6 region=ee:6"),
     ("paintball", 3, "age=old:1"),
     ("gym", 4, "age=adult:7 age=kid:1"),
     ("guitar", 6, ""),
@@ -130,7 +142,7 @@ pub const MORE_HOBBIES: [(&str, u32, &str); 107] = [
     ("linux", 2, "region=fi:6 region=de:5 age=kid:0"),
     ("irc", 5, "region=fi:8 region=se:7"),
     ("limewire", 5, "age=old:1"),
-    ("anime", 4, "region=jp:14 region=kr:6 region=ph:8 age=old:1"),
+    ("anime", 4, "region=jp:14 region=kr:6 region=ph:8 region=tw:8 region=th:6 region=cn:5 region=vn:4 region=id:4 region=my:4 age=old:1"),
     ("simpsons", 6, ""),
     ("wrestling", 3, "region=us:6 age=kid:8 age=teen:6"),
     ("fishing", 2, "region=fi:5 region=se:5 age=old:12"),
@@ -173,7 +185,7 @@ pub const MORE_HOBBIES: [(&str, u32, &str); 107] = [
     ("sims", 2, ""),
     ("maplestory", 1, "age=kid:5 age=teen:4 region=kr:10 region=tw:8 region=cn:6 region=jp:5 age=old:0"),
     ("retro", 2, "age=adult:3 age=old:12 age=kid:0"),
-    ("chess", 2, "region=ru:6 region=ua:6 age=old:4"),
+    ("chess", 2, "region=ru:6 region=ua:6 region=hu:6 region=uz:5 region=az:6 region=by:5 region=mn:3 age=old:4"),
     ("modding", 3, "age=kid:1"),
     ("tuning", 2, "age=teen:4 age=adult:3"),
     ("photography", 2, ""),
@@ -184,7 +196,7 @@ pub const MORE_HOBBIES: [(&str, u32, &str); 107] = [
     ("webdesign", 2, ""),
     ("collecting", 2, ""),
     ("drums", 3, ""),
-    ("karaoke", 1, "region=jp:8 region=kr:8 region=ph:12"),
+    ("karaoke", 1, "region=jp:8 region=kr:8 region=ph:12 region=th:12 region=tw:10 region=cn:6 region=vn:8 region=id:6 region=my:6"),
     ("farming", 2, "region=pl:5 region=ua:5 region=ro:5 age=kid:1"),
     ("nightshift", 2, "age=adult:5 age=kid:0 age=teen:1"),
     ("mechanic", 2, "age=adult:4 age=kid:0"),
@@ -200,7 +212,7 @@ pub const MORE_HOBBIES: [(&str, u32, &str); 107] = [
     ("aquarium", 1, ""),
     ("gardening", 1, "age=old:8"),
     ("motorbike", 2, "age=adult:3 age=kid:0"),
-    ("netcafe", 2, "region=kr:10 region=cn:10 region=ru:4 region=br:5 region=ph:8 region=vn:8 region=id:6"),
+    ("netcafe", 2, "region=kr:10 region=cn:10 region=ru:4 region=br:5 region=ph:8 region=vn:8 region=id:6 region=th:10 region=tw:8 region=kz:5 region=ro:4 region=bg:4 region=ua:4 region=my:6 region=mn:5 region=by:4 region=az:4"),
     ("animecon", 1, "region=us:2 age=teen:2 age=kid:0"),
     ("kids", 2, "age=adult:5 age=old:2 age=kid:0 age=teen:0"),
     ("beer", 3, "age=adult:5 region=de:7 region=cz:8 region=uk:6 age=kid:0 age=teen:1"),
@@ -311,6 +323,37 @@ pub fn add_new_hobbies(text: &str, shipped: &str, offered: &[String]) -> Option<
         out.push_str(nl);
     }
     Some(out)
+}
+
+/// The region weights every people.ini had before 2.0.1 (us to dk)
+const OLD_REGION_WEIGHTS: &str = "25 12 10 6 7 6 6 5 5 5 4 4 5";
+
+/// A person's own people.ini with 2.0.1's countries in its region weights, when its region line is still the one
+/// every file had before (the person never changed where bots are from): that line becomes this version's
+/// (`shipped`), which keeps the 13 countries' mix and adds the new ones. A region line they changed stays as it
+/// is (the countries after its 13 aren't rolled there). None: nothing to change.
+pub fn add_new_regions(text: &str, shipped: &str) -> Option<String> {
+    let region_line = |l: &str| -> Option<String> {
+        let t = l.trim();
+        let (k, v) = t.split_once('|')?;
+        k.trim().eq_ignore_ascii_case("region").then(|| v.split_whitespace().collect::<Vec<_>>().join(" "))
+    };
+    let new = shipped.lines().find_map(|l| region_line(l).map(|_| l.trim().to_string()))?;
+    let mut on = false;
+    let mut out = Vec::new();
+    let mut changed = false;
+    for line in text.split_inclusive('\n') {
+        let body = line.trim_end_matches(['\r', '\n']);
+        if let Some(name) = heading(body.trim()) {
+            on = name.eq_ignore_ascii_case("weights");
+        } else if on && !changed && region_line(body).as_deref() == Some(OLD_REGION_WEIGHTS) {
+            out.push(format!("{new}{}", &line[body.len()..]));
+            changed = true;
+            continue;
+        }
+        out.push(line.to_string());
+    }
+    changed.then(|| out.concat())
 }
 
 /// Whether an id is one gm_people reads (read_hobby): a letter, then letters, digits or _, 15 at most.
@@ -645,7 +688,7 @@ fn hobby_mods(mods: &str) -> Vec<(usize, usize, i32)> {
             let v = value_index(Some(t), v, &[])?;
             Some((t, v, n.trim().parse::<i64>().unwrap_or(0).clamp(0, HOBBY_MAX_WEIGHT as i64) as i32))
         })
-        .take(8)
+        .take(HOBBY_MODS)
         .collect()
 }
 
@@ -865,122 +908,184 @@ pub struct Problem {
     pub at: String,
     pub text: String,
     pub error: bool,
+    /// text's key and values when it was made with one (lp: a "Kind 3" label inside is a message
+    /// too, label_key / label_args, which the page translates first)
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub text_key: Option<Value>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub text_args: Option<Value>,
+}
+
+/// A kind's or a named bot's name in a problem, or "Kind 3" / "Named bot 2" (its own message)
+/// for one without a name
+struct Label {
+    text: String,
+    msg: Option<crate::i18n::Msg>,
+}
+
+impl Label {
+    fn of(name: &str, unnamed: crate::i18n::Msg) -> Label {
+        if name.is_empty() {
+            Label { text: unnamed.en(), msg: Some(unnamed) }
+        } else {
+            Label { text: name.to_string(), msg: None }
+        }
+    }
+}
+
+/// A problem about a kind or a named bot: `m` with {{label}}, its key and values beside the text
+fn lp(at: &str, m: crate::i18n::Msg, label: &Label, error: bool) -> Problem {
+    let m = m.arg("label", &label.text);
+    let j = m.error_json();
+    let mut args = j["error_args"].clone();
+    if let Some(lm) = &label.msg {
+        let lj = lm.error_json();
+        args["label_key"] = lj["error_key"].clone();
+        args["label_args"] = lj["error_args"].clone();
+    }
+    Problem { at: at.into(), text: m.en(), error, text_key: Some(j["error_key"].clone()), text_args: Some(args) }
+}
+
+/// A reply with a status in it can be bigger than the middleware's annotate reads: `field`'s key
+/// added here
+pub(crate) fn keyed(mut v: Value, field: &str) -> Value {
+    if let Some((k, a)) = v[field].as_str().and_then(crate::i18n::key_of) {
+        v[format!("{field}_key")] = json!(k);
+        v[format!("{field}_args")] = a;
+    }
+    v
+}
+
+/// The problems with their messages' keys (a status reply is too big for the middleware's annotate)
+pub(crate) fn problems_json<T: Serialize>(list: T) -> Value {
+    let mut v = json!(list);
+    crate::i18n::annotate(&mut v);
+    v
 }
 
 fn problem(at: impl Into<String>, text: impl Into<String>, error: bool) -> Problem {
-    Problem { at: at.into(), text: text.into(), error }
+    Problem { at: at.into(), text: text.into(), error, text_key: None, text_args: None }
 }
 
-fn pair_problem(p: &Pair, hob: &[String]) -> Option<String> {
-    if p.key != "hobby" && trait_index(&p.key).is_none() {
-        return Some(format!("\"{}\" isn't a trait.", p.key));
-    }
-    if p.index(hob).is_none() {
-        if p.key == "hobby" {
-            return Some(format!("there's no hobby called \"{}\" (Hobbies).", p.value));
-        }
-        return Some(format!("\"{}\" isn't a value for {}.", p.value, p.key));
-    }
-    None
+/// A trait pair's problem; `label` (a kind's or a named bot's) in front when it's given
+fn pair_problem(p: &Pair, hob: &[String], label: bool) -> Option<crate::i18n::Msg> {
+    use crate::i18n::Msg;
+    Some(if p.key != "hobby" && trait_index(&p.key).is_none() {
+        let m = if label { Msg::new("tools.people.check.notTraitOf", "{{label}}: \"{{trait}}\" isn't a trait.") } else { Msg::new("tools.people.check.notTrait", "\"{{trait}}\" isn't a trait.") };
+        m.arg("trait", &p.key)
+    } else if p.index(hob).is_none() && p.key == "hobby" {
+        let m = if label { Msg::new("tools.people.check.noHobbyOf", "{{label}}: there's no hobby called \"{{hobby}}\" (Hobbies).") } else { Msg::new("tools.people.check.noHobby", "there's no hobby called \"{{hobby}}\" (Hobbies).") };
+        m.arg("hobby", &p.value)
+    } else if p.index(hob).is_none() {
+        let m = if label { Msg::new("tools.people.check.badValueOf", "{{label}}: \"{{value}}\" isn't a value for {{trait}}.") } else { Msg::new("tools.people.check.badValue", "\"{{value}}\" isn't a value for {{trait}}.") };
+        m.arg("value", &p.value).arg("trait", &p.key)
+    } else {
+        return None;
+    })
 }
 
 /// The [hobbies] list's problems ("hobby:<index>", or "hobbies" for the whole list)
 fn check_hobbies(list: &[Hobby], out: &mut Vec<Problem>) {
+    use crate::i18n::Msg;
     if list.len() > MAX_HOBBIES {
-        out.push(problem("hobbies", format!("The game reads {MAX_HOBBIES} hobbies at most; there are {}.", list.len()), true));
+        out.push(problem("hobbies", Msg::new("tools.people.check.tooManyHobbies", "The game reads {{max}} hobbies at most; there are {{count}}.").arg("max", MAX_HOBBIES).arg("count", list.len()).en(), true));
     }
     if list.iter().filter(|h| h.weight > 0).count() < 2 {
-        out.push(problem("hobbies", "Every bot has two hobbies, so at least two need \"how common\" above 0.", true));
+        out.push(problem("hobbies", Msg::new("tools.people.check.twoHobbies", "Every bot has two hobbies, so at least two need \"how common\" above 0.").en(), true));
     }
     let mut seen = std::collections::HashSet::new();
     for (i, h) in list.iter().enumerate() {
         let at = format!("hobby:{i}");
         if h.id.is_empty() {
-            out.push(problem(&at, "Give the hobby a name.", true));
+            out.push(problem(&at, Msg::new("tools.people.check.hobbyName", "Give the hobby a name.").en(), true));
         } else if !hobby_id_ok(&h.id) {
-            out.push(problem(&at, format!("{}: the game knows a hobby by a short id: up to {HOBBY_ID_LEN} small letters, digits and _, starting with a letter.", h.id), true));
+            out.push(problem(&at, Msg::new("tools.people.check.hobbyId", "{{id}}: the game knows a hobby by a short id: up to {{max}} small letters, digits and _, starting with a letter.").arg("id", &h.id).arg("max", HOBBY_ID_LEN).en(), true));
         } else if !seen.insert(h.id.clone()) {
-            out.push(problem(&at, format!("{}: two hobbies have this id.", h.id), true));
+            out.push(problem(&at, Msg::new("tools.people.check.hobbyTwice", "{{id}}: two hobbies have this id.").arg("id", &h.id).en(), true));
         }
         if h.weight > HOBBY_MAX_WEIGHT {
-            out.push(problem(&at, format!("{}: \"how common\" goes up to {HOBBY_MAX_WEIGHT}.", h.id), true));
+            out.push(problem(&at, Msg::new("tools.people.check.hobbyWeight", "{{id}}: \"how common\" goes up to {{max}}.").arg("id", &h.id).arg("max", HOBBY_MAX_WEIGHT).en(), true));
         }
     }
 }
 
 pub fn check(p: &People) -> Vec<Problem> {
+    use crate::i18n::Msg;
     let mut out = Vec::new();
     if let Some(list) = &p.hobbies {
         check_hobbies(list, &mut out);
     }
     let hob = known_hobby_ids(p);
     if p.archetypes.is_empty() {
-        out.push(problem("", "There are no kinds of people: every bot would be a plain player.", true));
+        out.push(problem("", Msg::new("tools.people.check.noKinds", "There are no kinds of people: every bot would be a plain player.").en(), true));
     }
     if p.archetypes.len() > MAX_ARCH {
-        out.push(problem("", format!("The game reads {MAX_ARCH} kinds of people at most; there are {}.", p.archetypes.len()), true));
+        out.push(problem("", Msg::new("tools.people.check.tooManyKinds", "The game reads {{max}} kinds of people at most; there are {{count}}.").arg("max", MAX_ARCH).arg("count", p.archetypes.len()).en(), true));
     }
     if !p.archetypes.is_empty() && p.archetypes.iter().all(|a| a.weight == 0) {
-        out.push(problem("", "Every kind of person has \"how common\" at 0, so none would ever be picked.", true));
+        out.push(problem("", Msg::new("tools.people.check.allZero", "Every kind of person has \"how common\" at 0, so none would ever be picked.").en(), true));
     }
     let mut seen = std::collections::HashSet::new();
     for (i, a) in p.archetypes.iter().enumerate() {
         let at = format!("arch:{i}");
-        let label = if a.name.is_empty() { format!("Kind {}", i + 1) } else { a.name.clone() };
+        let label = Label::of(&a.name, Msg::new("tools.people.check.kindN", "Kind {{n}}").arg("n", i + 1));
         if a.name.is_empty() {
-            out.push(problem(&at, "Give it a name.", true));
+            out.push(problem(&at, Msg::new("creatures.check.giveName", "Give it a name.").en(), true));
         } else if a.name.len() > 31 || !a.name.bytes().all(|c| c.is_ascii_alphanumeric() || c == b'_') {
-            out.push(problem(&at, format!("{label}: a name is up to 31 letters, digits and _ (no spaces)."), true));
+            out.push(lp(&at, Msg::new("tools.people.check.kindNameChars", "{{label}}: a name is up to 31 letters, digits and _ (no spaces)."), &label, true));
         } else if !seen.insert(a.name.to_ascii_lowercase()) {
-            out.push(problem(&at, format!("{label}: another kind has this name. Bots remember their kind by name, so each needs its own."), true));
+            out.push(lp(&at, Msg::new("tools.people.check.kindNameTwice", "{{label}}: another kind has this name. Bots remember their kind by name, so each needs its own."), &label, true));
         }
         if a.weight > 1000 {
-            out.push(problem(&at, format!("{label}: \"how common\" goes up to 1000."), true));
+            out.push(lp(&at, Msg::new("tools.people.check.kindWeightMax", "{{label}}: \"how common\" goes up to 1000."), &label, true));
         } else if a.weight == 0 {
-            out.push(problem(&at, format!("{label}: \"how common\" is 0, so it's never picked for a new bot."), false));
+            out.push(lp(&at, Msg::new("tools.people.check.kindWeightZero", "{{label}}: \"how common\" is 0, so it's never picked for a new bot."), &label, false));
         }
         if a.letter.chars().count() != 1 || !LETTERS.contains(a.letter.as_str()) {
-            out.push(problem(&at, format!("{label}: pick how it chats (its chat personality)."), true));
+            out.push(lp(&at, Msg::new("tools.people.check.kindLetter", "{{label}}: pick how it chats (its chat personality)."), &label, true));
         }
         if a.style != "-" && value_index(Some(T_STYLE), &a.style, &hob).is_none() {
-            out.push(problem(&at, format!("{label}: \"{}\" isn't a play style.", a.style), true));
+            out.push(lp(&at, Msg::new("tools.people.check.kindStyle", "{{label}}: \"{{style}}\" isn't a play style.").arg("style", &a.style), &label, true));
         }
         let mut keys = std::collections::HashSet::new();
         for f in &a.fixed {
-            if let Some(e) = pair_problem(f, &hob) {
-                out.push(problem(&at, format!("{label}: {e}"), true));
+            if let Some(e) = pair_problem(f, &hob, true) {
+                out.push(lp(&at, e, &label, true));
             } else if f.key == "style" {
-                out.push(problem(&at, format!("{label}: set the play style in its own field, not as a fixed trait."), true));
+                out.push(lp(&at, Msg::new("tools.people.check.styleField", "{{label}}: set the play style in its own field, not as a fixed trait."), &label, true));
             } else if !keys.insert(f.key.clone()) {
-                out.push(problem(&at, format!("{label}: {} is fixed twice.", f.key), true));
+                out.push(lp(&at, Msg::new("tools.people.check.fixedTwice", "{{label}}: {{trait}} is fixed twice.").arg("trait", &f.key), &label, true));
             }
         }
         let line = arch_line(a);
         let fixed_len = line.splitn(5, '|').nth(4).map(str::len).unwrap_or(0);
         if line.len() > MAX_LINE || fixed_len > MAX_FIXED {
-            out.push(problem(&at, format!("{label}: too many fixed traits for the game to read. Take some out."), true));
+            out.push(lp(&at, Msg::new("tools.people.check.tooManyFixed", "{{label}}: too many fixed traits for the game to read. Take some out."), &label, true));
         }
         // fixed on both sides of a never-together pair: the game can't fix that
         for c in &p.conflicts {
             let has = |q: &Pair| a.fixed.iter().any(|f| f.key == q.key && f.index(&hob) == q.index(&hob) && f.index(&hob).is_some()) || (q.key == "style" && a.style == q.value);
             if has(&c.a) && has(&c.b) {
-                out.push(problem(&at, format!("{label}: fixes {}={} and {}={}, which never go together.", c.a.key, c.a.value, c.b.key, c.b.value), false));
+                out.push(lp(&at, Msg::new("tools.people.check.fixesConflict", "{{label}}: fixes {{a}}={{av}} and {{b}}={{bv}}, which never go together.").arg("a", &c.a.key).arg("av", &c.a.value).arg("b", &c.b.key).arg("bv", &c.b.value), &label, false));
             }
         }
     }
     for (t, (name, values)) in TRAITS.iter().enumerate() {
         let at = format!("weight:{name}");
         match p.weights.iter().find(|w| w.key == *name) {
-            None => out.push(problem(&at, format!("{name}: no weights, so every rolled {name} is \"{}\".", values[0]), false)),
+            None => out.push(problem(&at, Msg::new("tools.people.check.noWeights", "{{trait}}: no weights, so every bot gets \"{{value}}\".").arg("trait", name).arg("value", values[0]).en(), false)),
             Some(w) => {
-                if w.weights.len() != values.len() {
-                    out.push(problem(&at, format!("{name}: needs {} weights, one per value; it has {}.", values.len(), w.weights.len()), true));
+                // (region: a file from before 2.0.1 has the first 13 countries' weights; the ones after them are 0, never
+                // rolled, as the game reads it)
+                let short_ok = *name == "region" && w.weights.len() >= REGION_WEIGHTS_BEFORE && w.weights.len() < values.len();
+                if w.weights.len() != values.len() && !short_ok {
+                    out.push(problem(&at, Msg::new("tools.people.check.weightCount", "{{trait}}: needs {{need}} weights, one per value; it has {{have}}.").arg("trait", name).arg("need", values.len()).arg("have", w.weights.len()).en(), true));
                 }
                 if w.weights.iter().all(|&n| n == 0) {
-                    out.push(problem(&at, format!("{name}: every weight is 0."), true));
+                    out.push(problem(&at, Msg::new("tools.people.check.weightsZero", "{{trait}}: every weight is 0.").arg("trait", name).en(), true));
                 }
                 if w.weights.iter().any(|&n| n > 1000) {
-                    out.push(problem(&at, format!("{name}: a weight goes up to 1000."), true));
+                    out.push(problem(&at, Msg::new("tools.people.check.weightMax", "{{trait}}: a weight goes up to 1000.").arg("trait", name).en(), true));
                 }
             }
         }
@@ -988,77 +1093,77 @@ pub fn check(p: &People) -> Vec<Problem> {
     }
     for w in &p.weights {
         if trait_index(&w.key).is_none() {
-            out.push(problem(format!("weight:{}", w.key), format!("\"{}\" isn't a trait.", w.key), true));
+            out.push(problem(format!("weight:{}", w.key), Msg::new("tools.people.check.notTrait", "\"{{trait}}\" isn't a trait.").arg("trait", &w.key).en(), true));
         }
     }
     if p.conflicts.len() > MAX_CONFLICTS {
-        out.push(problem("", format!("The game reads {MAX_CONFLICTS} never-together pairs at most; there are {}.", p.conflicts.len()), true));
+        out.push(problem("", Msg::new("tools.people.check.tooManyPairs", "The game reads {{max}} never-together pairs at most; there are {{count}}.").arg("max", MAX_CONFLICTS).arg("count", p.conflicts.len()).en(), true));
     }
     for (i, c) in p.conflicts.iter().enumerate() {
         let at = format!("conflict:{i}");
-        for e in [pair_problem(&c.a, &hob), pair_problem(&c.b, &hob)].into_iter().flatten() {
-            out.push(problem(&at, e, true));
+        for e in [pair_problem(&c.a, &hob, false), pair_problem(&c.b, &hob, false)].into_iter().flatten() {
+            out.push(problem(&at, e.en(), true));
         }
         if c.a.key == c.b.key && c.a.key != "hobby" {
-            out.push(problem(&at, format!("{0} can only have one value, so {0}={1} and {0}={2} are never together anyway.", c.a.key, c.a.value, c.b.value), false));
+            out.push(problem(&at, Msg::new("tools.people.check.sameTrait", "{{trait}} can only have one value, so {{trait}}={{a}} and {{trait}}={{b}} are never together anyway.").arg("trait", &c.a.key).arg("a", &c.a.value).arg("b", &c.b.value).en(), false));
         }
     }
     if p.fixed.len() > MAX_PEOPLE {
-        out.push(problem("", format!("The game reads {MAX_PEOPLE} named bots here at most; there are {}.", p.fixed.len()), true));
+        out.push(problem("", Msg::new("tools.people.check.tooManyNamed", "The game reads {{max}} named bots here at most; there are {{count}}.").arg("max", MAX_PEOPLE).arg("count", p.fixed.len()).en(), true));
     }
     let mut seen = std::collections::HashMap::new();
     for (i, f) in p.fixed.iter().enumerate() {
         let at = format!("fixed:{i}");
-        let label = if f.name.is_empty() { format!("Named bot {}", i + 1) } else { f.name.clone() };
+        let label = Label::of(&f.name, Msg::new("tools.people.check.namedBotN", "Named bot {{n}}").arg("n", i + 1));
         if f.name.trim().is_empty() {
-            out.push(problem(&at, "Give it a name.", true));
+            out.push(problem(&at, Msg::new("creatures.check.giveName", "Give it a name.").en(), true));
         } else if f.name.len() >= 32 || f.name.contains('"') || f.name.chars().any(char::is_control) {
-            out.push(problem(&at, format!("{label}: a name is under 32 characters, with no quotes."), true));
+            out.push(lp(&at, Msg::new("tools.people.check.botNameChars", "{{label}}: a name is under 32 characters, with no quotes."), &label, true));
         }
         if let Some(j) = seen.insert(bare_name(&f.name).to_ascii_lowercase(), i) {
-            out.push(problem(&at, format!("{label}: named twice (also line {}); the game goes by the later one.", j + 1), false));
+            out.push(lp(&at, Msg::new("tools.people.check.botNamedTwice", "{{label}}: named twice (also line {{line}}); the game goes by the later one.").arg("line", j + 1), &label, false));
         }
         // (a kind or a word that would split the line, or add one: F7-03)
         if f.arch != "-" && !f.arch.is_empty() && (crate::datafile::word(&f.arch) != f.arch) {
-            out.push(problem(&at, format!("{label}: a kind of person's name is one word, with no spaces, bars, quotes, = or ;."), true));
+            out.push(lp(&at, Msg::new("tools.people.check.botKindWord", "{{label}}: a kind of person's name is one word, with no spaces, bars, quotes, = or ;."), &label, true));
         } else if f.arch != "-" && !f.arch.is_empty() && !p.archetypes.iter().any(|a| a.name.eq_ignore_ascii_case(&f.arch)) {
-            out.push(problem(&at, format!("{label}: there's no kind of person called {}, so the game rolls one from the name.", f.arch), false));
+            out.push(lp(&at, Msg::new("tools.people.check.botNoKind", "{{label}}: there's no kind of person called {{kind}}, so the game rolls one from the name.").arg("kind", &f.arch), &label, false));
         }
         if !f.sex.is_empty() && sex_word(&f.sex).is_none() {
-            out.push(problem(&at, format!("{label}: a man or a woman is \"man\", \"woman\", or nothing (automatic)."), true));
+            out.push(lp(&at, Msg::new("tools.people.check.botSex", "{{label}}: a man or a woman is \"man\", \"woman\", or nothing (automatic)."), &label, true));
         }
         if !f.micspam.is_empty() && !MICSPAM.contains(&f.micspam.as_str()) {
-            out.push(problem(&at, format!("{label}: Mic spam is By personality, Never, Music or Sound clips."), true));
+            out.push(lp(&at, Msg::new("tools.people.check.botMicspam", "{{label}}: Mic spam is By personality, Never, Music or Sound clips."), &label, true));
         }
         if !f.voice.is_empty() && !crate::botvoice::valid_id(&f.voice) {
-            out.push(problem(&at, format!("{label}: a voice is one of the voice pack's, or Automatic."), true));
+            out.push(lp(&at, Msg::new("tools.people.check.botVoice", "{{label}}: a voice is one of the voice pack's, or Automatic."), &label, true));
         } else if !f.voice.is_empty() && sex_word(&f.sex).is_none() {
-            out.push(problem(&at, format!("{label}: pick Man or Woman before a voice (a voice is a man's or a woman's)."), true));
+            out.push(lp(&at, Msg::new("tools.people.check.botVoiceSex", "{{label}}: pick Man or Woman before a voice (a voice is a man's or a woman's)."), &label, true));
         } else if let Some(v) = crate::botvoice::pack::list().into_iter().find(|v| v.id == f.voice) {
             if (v.sex == "f") != (sex_word(&f.sex) == Some("woman")) {
-                out.push(problem(&at, format!("{label}: that voice is a {}'s; pick one that fits, or Automatic.", if v.sex == "f" { "woman" } else { "man" }), true));
+                out.push(lp(&at, if v.sex == "f" { Msg::new("tools.people.check.voiceWoman", "{{label}}: that voice is a woman's; pick one that fits, or Automatic.") } else { Msg::new("tools.people.check.voiceMan", "{{label}}: that voice is a man's; pick one that fits, or Automatic.") }, &label, true));
             }
         }
         if let Some(w) = f.other.iter().find(|w| w.is_empty() || other_word(w) != **w) {
-            out.push(problem(&at, format!("{label}: {w:?} can't go on the line (each word is one word, with no bars, quotes or ;)."), true));
+            out.push(lp(&at, Msg::new("tools.people.check.botWord", "{{label}}: {{word}} can't go on the line (each word is one word, with no bars, quotes or ;).").arg("word", format!("{w:?}")), &label, true));
         }
         for t in &f.traits {
-            if let Some(e) = pair_problem(t, &hob) {
-                out.push(problem(&at, format!("{label}: {e}"), true));
+            if let Some(e) = pair_problem(t, &hob, true) {
+                out.push(lp(&at, e, &label, true));
             }
         }
         if fixed_line(f).len() > MAX_LINE {
-            out.push(problem(&at, format!("{label}: too much on one line for the game to read. Take some traits out."), true));
+            out.push(lp(&at, Msg::new("tools.people.check.botLine", "{{label}}: too much on one line for the game to read. Take some traits out."), &label, true));
         }
     }
     if p.sexes.len() > MAX_SEXES {
-        out.push(problem("names", format!("The game reads {MAX_SEXES} names with a man or a woman chosen at most; there are {}.", p.sexes.len()), true));
+        out.push(problem("names", Msg::new("tools.people.check.tooManySexes", "The game reads {{max}} names with a man or a woman chosen at most; there are {{count}}.").arg("max", MAX_SEXES).arg("count", p.sexes.len()).en(), true));
     }
     for x in &p.sexes {
         if bare_name(&x.name).trim().is_empty() || x.name.len() >= 32 || x.name.contains('"') || x.name.chars().any(char::is_control) {
-            out.push(problem("names", format!("{:?}: a name with a man or a woman chosen is under 32 characters, with no quotes.", x.name), true));
+            out.push(problem("names", Msg::new("tools.people.check.sexNameChars", "{{name}}: a name with a man or a woman chosen is under 32 characters, with no quotes.").arg("name", format!("{:?}", x.name)).en(), true));
         } else if sex_word(&x.sex).is_none() {
-            out.push(problem("names", format!("{}: a man or a woman is \"man\" or \"woman\".", x.name), true));
+            out.push(problem("names", Msg::new("tools.people.check.sexWord", "{{name}}: a man or a woman is \"man\" or \"woman\".").arg("name", &x.name).en(), true));
         }
     }
     out
@@ -1147,9 +1252,9 @@ pub fn edit_names(text: &str, e: &NameEdits) -> Result<String, String> {
     let mut lines: Vec<String> = text.lines().map(String::from).collect();
     let mut existing: std::collections::HashSet<String> = names(text).into_iter().collect();
     for (old, new) in &e.renamed {
-        let Some(l) = lines.iter_mut().find(|l| l.trim() == old) else { return Err(format!("{old} isn't in the list any more.")) };
+        let Some(l) = lines.iter_mut().find(|l| l.trim() == old) else { return Err(crate::i18n::Msg::new("tools.people.renameGone", "{{name}} isn't in the list any more.").arg("name", old).en()) };
         if old != new && existing.contains(new) {
-            return Err(format!("{new} is already in the list."));
+            return Err(crate::i18n::Msg::new("tools.people.renameTaken", "{{name}} is already in the list.").arg("name", new).en());
         }
         *l = new.clone();
         existing.remove(old);
@@ -1452,7 +1557,7 @@ impl Rules {
         }
         for w in &p.weights {
             if let Some(t) = trait_index(&w.key) {
-                r.weights[t] = w.weights.iter().take(16).map(|&n| n as i32).collect();
+                r.weights[t] = w.weights.iter().take(TRAITS[t].1.len()).map(|&n| n as i32).collect();
             }
         }
         for c in p.conflicts.iter().take(MAX_CONFLICTS) {
@@ -1770,7 +1875,7 @@ impl Files {
 fn read_text(p: &Path) -> Result<Option<String>, String> {
     match std::fs::metadata(p) {
         Err(_) => Ok(None),
-        Ok(m) if m.len() > MAX_FILE => Err(format!("{} is too big to be a settings file.", p.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default())),
+        Ok(m) if m.len() > MAX_FILE => Err(crate::i18n::Msg::new("tools.people.fileTooBig", "{{file}} is too big to be a settings file.").arg("file", p.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default()).en()),
         Ok(_) => crate::sys::read_latin1(p).map(Some).map_err(|e| crate::i18n::Msg::new("tools.creatures.couldntRead", "Couldn't read {{path}}: {{reason}}").arg("path", &p.display()).arg("reason", &e).en()),
     }
 }
@@ -1870,8 +1975,11 @@ pub fn status(f: &Files) -> Result<Value, String> {
     let regs = read_text(&f.regulars())?.unwrap_or_default();
     Ok(json!({
         "game": f.label,
+        // (its translated display: the English above stays what drafts compare)
+        "game_key": super::label_key(&f.label).0,
+        "game_args": super::label_key(&f.label).1,
         "people": doc.people,
-        "problems": check(&doc.people),
+        "problems": problems_json(check(&doc.people)),
         "names": names(&names_text),
         "regulars": regulars(&regs).into_iter().map(|(p, n)| json!({"profile": p, "name": n})).collect::<Vec<_>>(),
         "newBeside": f.people_new().is_file(),
@@ -1954,17 +2062,17 @@ pub fn save(f: &Files, req: &SaveReq) -> Result<Vec<&'static str>, String> {
     for w in &req.words {
         if let Some(why) = super::botchat::word_problem(&w.lang, &w.hobby, &w.word) {
             let lang = crate::smartchat::lang::english_name(&w.lang);
-            return Err(format!("Not saved: what bots call {} in {lang} (\"{}\"): {why}.", hobby_name_for(f, req, &w.hobby), w.word.trim()));
+            return Err(crate::i18n::Msg::new("tools.people.notSavedWhatBots", "Not saved: what bots call {{name}} in {{lang}} (\"{{word}}\"): {{text}}.").arg("name", hobby_name_for(f, req, &w.hobby)).arg("lang", &lang).arg("word", w.word.trim()).arg("text", &why).en());
         }
     }
     for (_, to) in &req.renamed_hobbies {
         if !hobby_id_ok(to) {
-            return Err(format!("Not saved: \"{to}\" isn't a hobby id."));
+            return Err(crate::i18n::Msg::new("tools.people.notSavedIsntHobby", "Not saved: \"{{id}}\" isn't a hobby id.").arg("id", &to).en());
         }
     }
     let chat = f.chat();
     let changes: Vec<(String, String, String)> = req.words.iter().map(|w| (w.lang.clone(), w.hobby.clone(), w.word.clone())).collect();
-    let plan = super::botchat::plan_hobby_edits(&chat, &req.renamed_hobbies, &req.removed_hobbies, &changes).map_err(|e| format!("Not saved: {e}"))?;
+    let plan = super::botchat::plan_hobby_edits(&chat, &req.renamed_hobbies, &req.removed_hobbies, &changes).map_err(|e| crate::i18n::Msg::new("tools.people.notSaved", "Not saved: {{text}}").arg("text", &e).en())?;
     let regulars = if req.forget.is_empty() {
         None
     } else {
@@ -2102,7 +2210,7 @@ fn target(st: &Shared) -> Result<(std::sync::Arc<crate::game::Game>, Files), Str
     if g.remote.is_some() {
         return Err(crate::i18n::Msg::new("tools.people.thisServerIsOnAnother", "This server is on another computer: edit its bots' people there.").en().into());
     }
-    let label = if g.dedicated { format!("the server on port {}", g.port) } else if g.name == "czero" { "Condition Zero".into() } else { "Counter-Strike 1.6".into() };
+    let label = if g.dedicated { super::server_label(g.port) } else if g.name == "czero" { "Condition Zero".into() } else { "Counter-Strike 1.6".into() };
     let f = Files { cfg: g.dir.join("addons/amxmodx/configs/gamemodes"), data: g.data.clone(), app: g.app.clone(), label };
     Ok((g, f))
 }
@@ -2149,23 +2257,29 @@ async fn api_save(State(st): State<Shared>, h: HeaderMap, Json(r): Json<SaveReq>
     blocking(move || {
         let wrote = save(&f, &r)?;
         if wrote.is_empty() {
-            return Ok(json!({"ok": true, "message": crate::i18n::Msg::new("tools.people.nothingChanged", "Nothing changed.").en(), "status": status(&f)?}));
+            return Ok(keyed(json!({"ok": true, "message": crate::i18n::Msg::new("tools.people.nothingChanged", "Nothing changed.").en(), "status": status(&f)?}), "message"));
         }
         let live = wrote.contains(&"people") && reload(&g);
         if wrote.contains(&"words") {
             super::botchat::reload(&g);
         }
-        let mut msg = String::from("Saved.");
-        if wrote.contains(&"people") {
-            msg.push_str(if live { " The bots in the game are who you made them now (a regular the game already knows keeps its kind)." } else { " Used from the next game." });
+        // (one message for each mix of what was saved, so it's translated whole)
+        use crate::i18n::Msg;
+        let people = wrote.contains(&"people");
+        let names = wrote.contains(&"names") || wrote.contains(&"regulars");
+        let words = wrote.contains(&"words") && !people;
+        let msg = match (people, live, names, words) {
+            (true, true, false, _) => Msg::new("tools.people.afterSave.live", "Saved. The bots in the game are who you made them now (a regular the game already knows keeps its kind)."),
+            (true, true, true, _) => Msg::new("tools.people.afterSave.liveNames", "Saved. The bots in the game are who you made them now (a regular the game already knows keeps its kind). Name changes show from the next map."),
+            (true, false, false, _) => Msg::new("tools.people.afterSave.next", "Saved. Used from the next game."),
+            (true, false, true, _) => Msg::new("tools.people.afterSave.nextNames", "Saved. Used from the next game. Name changes show from the next map."),
+            (false, _, true, true) => Msg::new("tools.people.afterSave.namesWords", "Saved. Name changes show from the next map. Bots call the hobbies what you wrote from their next line."),
+            (false, _, true, false) => Msg::new("tools.people.afterSave.names", "Saved. Name changes show from the next map."),
+            (false, _, false, true) => Msg::new("tools.people.afterSave.words", "Saved. Bots call the hobbies what you wrote from their next line."),
+            (false, _, false, false) => Msg::new("tools.weapons.saved", "Saved."),
         }
-        if wrote.contains(&"names") || wrote.contains(&"regulars") {
-            msg.push_str(" Name changes show from the next map.");
-        }
-        if wrote.contains(&"words") && !wrote.contains(&"people") {
-            msg.push_str(" Bots call the hobbies what you wrote from their next line.");
-        }
-        Ok(json!({"ok": true, "message": msg, "live": live, "status": status(&f)?}))
+        .en();
+        Ok(keyed(json!({"ok": true, "message": msg, "live": live, "status": status(&f)?}), "message"))
     })
     .await
 }
@@ -2184,15 +2298,22 @@ async fn api_restore(State(st): State<Shared>, h: HeaderMap) -> Response {
         if !r.chat.is_empty() || !r.changed_since.is_empty() {
             super::botchat::reload(&g);
         }
-        let mut msg = String::from(if live { "Your previous people.ini is back, and the game is using it." } else { "Your previous people.ini is back." });
-        if !r.chat.is_empty() {
-            msg.push_str(" So are your bot chat lines and hobby words from before that save.");
+        // (one message for each mix, so it's translated whole; the languages by their English names)
+        use crate::i18n::Msg;
+        let langs: Vec<String> = r.changed_since.iter().map(|l| crate::smartchat::lang::english_name(l)).collect();
+        let msg = match (live, !r.chat.is_empty(), !langs.is_empty()) {
+            (true, false, false) => Msg::new("tools.people.afterRestore.live", "Your previous people.ini is back, and the game is using it."),
+            (false, false, false) => Msg::new("tools.people.afterRestore.plain", "Your previous people.ini is back."),
+            (true, true, false) => Msg::new("tools.people.afterRestore.liveChat", "Your previous people.ini is back, and the game is using it. So are your bot chat lines and hobby words from before that save."),
+            (false, true, false) => Msg::new("tools.people.afterRestore.chat", "Your previous people.ini is back. So are your bot chat lines and hobby words from before that save."),
+            (true, false, true) => Msg::new("tools.people.afterRestore.liveChanged", "Your previous people.ini is back, and the game is using it. Your {{langs}} bot chat lines changed since that save, so only the hobby names in them went back."),
+            (false, false, true) => Msg::new("tools.people.afterRestore.changed", "Your previous people.ini is back. Your {{langs}} bot chat lines changed since that save, so only the hobby names in them went back."),
+            (true, true, true) => Msg::new("tools.people.afterRestore.liveChatChanged", "Your previous people.ini is back, and the game is using it. So are your bot chat lines and hobby words from before that save. Your {{langs}} bot chat lines changed since that save, so only the hobby names in them went back."),
+            (false, true, true) => Msg::new("tools.people.afterRestore.chatChanged", "Your previous people.ini is back. So are your bot chat lines and hobby words from before that save. Your {{langs}} bot chat lines changed since that save, so only the hobby names in them went back."),
         }
-        if !r.changed_since.is_empty() {
-            let langs: Vec<String> = r.changed_since.iter().map(|l| crate::smartchat::lang::english_name(l)).collect();
-            msg.push_str(&format!(" Your {} bot chat lines changed since that save, so only the hobby names in them went back.", langs.join(", ")));
-        }
-        Ok(json!({"ok": true, "message": msg, "status": status(&f)?}))
+        .arg("langs", langs.join(", "))
+        .en();
+        Ok(keyed(json!({"ok": true, "message": msg, "status": status(&f)?}), "message"))
     })
     .await
 }
@@ -2259,16 +2380,16 @@ async fn api_import(State(st): State<Shared>, h: HeaderMap) -> Response {
 fn bp_status(name: &str, people: &People, friends: &crate::botfriends::Store) -> (&'static str, Option<String>) {
     let bare = bare_name(name);
     if bare.is_empty() {
-        return ("bad", Some("It has no name the game can use.".into()));
+        return ("bad", Some(crate::i18n::Msg::new("tools.people.bp.noName", "It has no name the game can use.").en()));
     }
     if let Some(why) = name_problem(name) {
         return ("bad", Some(why.en()));
     }
     if name.contains('|') && name.matches('|').count() > 1 {
-        return ("bad", Some(format!("{name:?} has more than one | in it, which the game reads as the end of the name.")));
+        return ("bad", Some(crate::i18n::Msg::new("tools.people.bp.bars", "{{name}} has more than one | in it, which the game reads as the end of the name.").arg("name", format!("{name:?}")).en()));
     }
     if friends.friends.iter().any(|f| bare_name(&f.card.name).eq_ignore_ascii_case(&bare)) {
-        return ("friend", Some(format!("Your bot friend {bare} has this name, and a friend stays who they are.")));
+        return ("friend", Some(crate::i18n::Msg::new("tools.people.bp.friend", "Your bot friend {{name}} has this name, and a friend stays who they are.").arg("name", &bare).en()));
     }
     if people.fixed.iter().any(|f| bare_name(&f.name).eq_ignore_ascii_case(&bare)) {
         return ("named", None);
@@ -2331,8 +2452,8 @@ pub fn bp_preview(text: &str, people: &People, names: &[String], friends: &crate
         "bots": bots,
         "templates": f.templates.iter().map(|t| json!({"name": t.name, "sets": attrs_words(&t.attrs)})).collect::<Vec<_>>(),
         "default": attrs_words(&f.default),
-        "notes": f.notes,
-        "unused": bp::UNUSED.iter().map(|(k, v)| json!({"field": k, "why": v})).collect::<Vec<_>>(),
+        "notes": problems_json(&f.notes),
+        "unused": problems_json(bp::UNUSED.iter().map(|(k, v)| json!({"field": k, "why": v})).collect::<Vec<_>>()),
         "counts": counts,
         "room": MAX_PEOPLE.saturating_sub(people.fixed.len()),
         "named": people.fixed.len(),
@@ -2360,7 +2481,7 @@ pub fn bp_apply(people: &mut People, names: &[String], req: &BpImportReq, friend
     use super::botprofile_db as bp;
     let f = bp::parse(&req.text);
     if f.bots.is_empty() {
-        return Err(f.notes.last().map(|n| n.text.clone()).unwrap_or_else(|| "There are no bots in that file.".into()));
+        return Err(f.notes.last().map(|n| n.text.clone()).unwrap_or_else(|| crate::i18n::Msg::new("tools.people.bp.noBots", "There are no bots in that file.").en()));
     }
     let mode = if req.names.is_empty() { "add" } else { req.names.as_str() };
     if !["add", "only", "none"].contains(&mode) {
@@ -2380,7 +2501,7 @@ pub fn bp_apply(people: &mut People, names: &[String], req: &BpImportReq, friend
         match bp_status(&b.name, people, friends) {
             ("new", _) => {
                 if people.fixed.len() >= MAX_PEOPLE {
-                    return Err(format!("There's room for {MAX_PEOPLE} named bots and that's reached: bring in fewer, or take some out first."));
+                    return Err(crate::i18n::Msg::new("tools.people.theresRoomNamedBots", "There's room for {{max}} named bots and that's reached: bring in fewer, or take some out first.").arg("max", MAX_PEOPLE).en());
                 }
                 people.fixed.push(entry);
                 added.push(b.name.clone());
@@ -2432,7 +2553,7 @@ async fn api_bp_preview(State(st): State<Shared>, h: HeaderMap, Json(r): Json<Bp
     let app = st.app.get().cloned();
     blocking(move || {
         let (text, file) = match r.text {
-            Some(t) if t.len() > super::botprofile_db::MAX_TEXT => return Err("That's over 1 MB: not a bot profile.".into()),
+            Some(t) if t.len() > super::botprofile_db::MAX_TEXT => return Err(crate::i18n::Msg::new("tools.people.thatsOverMbNot", "That's over 1 MB: not a bot profile.").en().into()),
             Some(t) => (t, String::new()),
             None => {
                 let Some(app) = app else { return Err(INTERNAL.into()) };
@@ -2507,7 +2628,7 @@ struct LangQ {
 /// What bots call each hobby in a language: Loner-Strike's words and the person's own
 pub fn hobby_words_answer(f: &Files, lang: &str) -> Result<Value, String> {
     let lang = if lang.is_empty() { "en" } else { lang };
-    let Some(lang) = crate::smartchat::lang::LANGS.iter().find(|l| l.eq_ignore_ascii_case(lang)) else { return Err(format!("Bots don't type in \"{lang}\".")) };
+    let Some(lang) = crate::smartchat::lang::LANGS.iter().find(|l| l.eq_ignore_ascii_case(lang)) else { return Err(crate::i18n::Msg::new("tools.people.botsDontType", "Bots don't type in \"{{lang}}\".").arg("lang", &lang).en()) };
     let chat = f.chat();
     let (shipped, mine) = super::botchat::hobby_words(&chat, lang)?;
     let langs: Vec<Value> = crate::smartchat::lang::LANGS.iter().map(|l| json!({"code": l, "shipped": *l == "en" || chat.lang_dir(l).is_dir()})).collect();
@@ -3115,10 +3236,10 @@ mod tests {
             let h = hobbies.iter().find(|h| h.id == id).unwrap();
             assert!(hobby_mods(&h.mods).contains(&(5, 0, 0)), "{id}: {}", h.mods);
         }
-        // every hobby's own weights are words the game reads (8 at most, trait=value:weight)
+        // every hobby's own weights are words the game reads (HOBBY_MODS at most, trait=value:weight)
         for h in &hobbies {
             let n = h.mods.split_whitespace().count();
-            assert!(n <= 8 && h.mods.split_whitespace().all(|w| w.contains('=') && w.contains(':')), "{}: {}", h.id, h.mods);
+            assert!(n <= HOBBY_MODS && h.mods.split_whitespace().all(|w| w.contains('=') && w.contains(':')), "{}: {}", h.id, h.mods);
         }
         // a kid is never into college, an old-timer is into golf far more than a kid is
         let hints = name_hints(&parse(&text));
@@ -3143,6 +3264,23 @@ mod tests {
     /// Setup and a people.ini the person changed: Loner-Strike's new hobbies join their list once, after
     /// their own lines; one they take out isn't put back; a file without a list gets one (the 16 as the
     /// game had them, then the new ones); nothing else in the file changes, line ends included
+    #[test]
+    fn new_regions_join_an_unchanged_region_line() {
+        let ship = real("people.ini");
+        let new = ship.lines().find(|l| l.starts_with("region|")).unwrap();
+        assert_eq!(new.split('|').nth(1).unwrap().split_whitespace().count(), TRAITS[8].1.len());
+        // a file from before 2.0.1 that never changed the region weights (Windows line ends kept)
+        let mine = "[weights]\r\nwarmth|25 50 25\r\nregion|25 12 10  6 7 6 6 5 5 5 4 4 5\r\nstyle|1 2\r\n[people]\r\nBob|-|region=uk\r\n";
+        let out = add_new_regions(mine, &ship).unwrap();
+        assert_eq!(out, mine.replace("region|25 12 10  6 7 6 6 5 5 5 4 4 5", new));
+        assert_eq!(add_new_regions(&out, &ship), None);
+        // their own mix stays (and still loads: the countries after dk aren't rolled)
+        let own = "[weights]\nregion|100 0 0 0 0 0 0 0 0 0 0 0 0\n";
+        assert_eq!(add_new_regions(own, &ship), None);
+        let model = parse(own).people;
+        assert!(check(&model).iter().all(|p| p.at != "weight:region"), "{:?}", check(&model));
+    }
+
     #[test]
     fn new_hobbies_join_a_changed_file_once() {
         let ship = real("people.ini");

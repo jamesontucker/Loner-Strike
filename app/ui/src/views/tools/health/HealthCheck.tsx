@@ -158,7 +158,7 @@ function SummaryRow({ r, onOpen }: { r: ReportSummary; onOpen: () => void }) {
             <Trans t={tx} k="botsMin" vars={{ mode: modeName({ id: r.mode, name: r.modeName }), count: r.bots, minutes: r.minutes, when: when(r.when) }} />
           </span>
         </span>
-        <span className="health-row-head">{r.failed ? serverText(r, "failed") : r.headline}</span>
+        <span className="health-row-head">{r.failed ? serverText(r, "failed") : serverText(r, "headline")}</span>
         <Verdict v={r.verdict} failed={!!r.failed} />
       </button>
     </li>
@@ -201,7 +201,7 @@ function Setup({ maps, onStarted }: { maps: MapInfo[]; onStarted: () => void }) 
     setMode(null);
   }, [map]);
   const pickedMode = (mode && (!o || o.modes.length === 0 || o.modes.some((m) => m.id === mode)) ? mode : null) ?? o?.mode ?? "classic";
-  const blocked = o?.why ?? o?.busy ?? null;
+  const blocked = o?.why ? serverText(o, "why") : o?.busy ? serverText(o, "busy") : null;
   // a remembered server that's gone: the map's default
   const pickedServer = server && o?.servers.some((s) => s.id === server) ? server : (o?.server ?? null);
 
@@ -284,7 +284,7 @@ function Setup({ maps, onStarted }: { maps: MapInfo[]; onStarted: () => void }) 
         <BusyButton className="btn primary" busy={starting} disabled={!o || !!blocked} label={tx("runSimulation")} busyLabel={tx("starting")} onClick={go} />
         {o && !blocked && (
           <span className="muted">
-            <Trans t={tx} k="about" vars={{ duration: duration(testing ? Number(rounds) * 90 + 120 : Number(minutes) * 60 + 60), plusSetup: o.fromGame ? tx("plusFewMinutesSet") : "", server: o.fromGame ?? (o.servers.length === 1 ? tx("usesHiddenCopyServer", { name: o.servers[0].name }) : "") }} />
+            <Trans t={tx} k="about" vars={{ duration: duration(testing ? Number(rounds) * 90 + 120 : Number(minutes) * 60 + 60), plusSetup: o.fromGame ? tx("plusFewMinutesSet") : "", server: o.fromGame ? serverText(o, "fromGame") : (o.servers.length === 1 ? tx("usesHiddenCopyServer", { name: o.servers[0].name }) : "") }} />
           </span>
         )}
         {!map && <span className="muted">{tx("chooseMapFirst")}</span>}
@@ -360,7 +360,7 @@ function FindingRow({ f, map, recording, onDismiss }: { f: Finding; map: string;
   return (
     <li className={`health-finding ${f.level}`}>
       <span className="health-dot" aria-hidden="true" />
-      <span className="health-finding-text">{f.text}</span>
+      <span className="health-finding-text">{serverText(f, "text")}</span>
       {f.kind === "engine" && onDismiss && (
         <span className="row health-finding-actions">
           <button type="button" className="btn small" onClick={onDismiss} title={tx("hideNoticeReport")}>
@@ -468,7 +468,7 @@ function ReportView({ id, onBack, onStarted }: { id: string; onBack: () => void;
     }
     setAgain(true);
     const o = await healthOptions(r.map).catch(() => null);
-    const blocked = !o || o.error ? serverText(o) || tx("couldntStartSimulation") : (o.why ?? o.busy);
+    const blocked = !o || o.error ? serverText(o) || tx("couldntStartSimulation") : o.why ? serverText(o, "why") : o.busy ? serverText(o, "busy") : null;
     if (!o || blocked) {
       setAgain(false);
       return toast(blocked || tx("couldntStartSimulation"), true);

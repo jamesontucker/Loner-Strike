@@ -1,0 +1,8 @@
+BATTLE ROYALE
+
+ Planează până jos, calcă peste loot ca să-l iei și rezistă în fața
+ zidului furtunii. Heal-urile sunt în slotul 5.
+
+ /br   ajutorul modului
+
+/help general  meniul și votul   /help addons  addon-uri

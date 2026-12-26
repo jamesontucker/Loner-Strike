@@ -1,0 +1,24 @@
+REJIMLAR MENYUSI - F3 ni bos yoki /gm yoz
+
+ Presetlar, o‘yin rejimi, kartalar, botlar, match qoidalari, effektlar,
+ o‘yinchilar, qo‘shimchalar va AMX Mod X menyulari.
+ F4: tezkor amallar (raund restarti, botlar, respawn, joyni saqlash).
+
+CHAT
+ /help            shu rejim yordami
+ /help addons     qo‘shimchalar     /help career   Tour of Duty
+ rtv              yangi karta (va rejim) uchun ovoz ber
+ rtm              boshqa rejim uchun ovoz ber
+ nominate <karta>, nominatemode <rejim>   ovozga taklif qil
+ /rank /top15 /statsme   statistika     /hp   seni kim o‘ldirdi
+ /welcome         serverning xush kelibsiz sahifasi
+
+MASHQ
+ F4 > Joyimni saqlash / Saqlangan joyimga qaytish
+ Ko‘ngilochar effektlar > Meni darhol respawn qilish, Cheksiz pul
+ Botlar > Tinch botlar (qimirlamaydi va otmaydi)
+
+BOTLAR KARTADA JOYIDAN QIMIRLAMAYAPTIMI?
+ Kartada hali bot navigatsiyasi yo‘q: Kartalar > Bot navigatsiyasi
+ vositalari > Kartani hozir o‘rganish. Ro‘yxatda * belgili kartalarga
+ u hali kerak.

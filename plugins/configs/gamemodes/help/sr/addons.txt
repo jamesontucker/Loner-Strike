@@ -1,0 +1,10 @@
+DODACI - uključuju se u F3 > Dodaci
+
+ Kuka                  bindaj taster na +hook (bind v +hook) i drži ga
+ Padobran              drži skok dok padaš
+ Baci kocku            /rtd za nasumičan buff ili kletvu
+ Muzika za kraj runde  /music ti je uključuje ili isključuje
+ Quake zvuci           first blood, multi kilovi i još
+ Ultimate gore         krv, komadi i prskanje
+
+/help  pomoć za ovaj mod     /help general  meni i glasanje

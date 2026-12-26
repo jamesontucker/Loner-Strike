@@ -1,0 +1,15 @@
+JAILBREAK
+
+ Kaliniai (T) daro, ką liepia prižiūrėtojas. Sargybiniai (CT) gali
+ žudyti tik maištininkus: kalinį, kuris trenkė sargybiniui, paėmė
+ ginklą, išlaužė ventiliaciją, pralaimėjo žaidimą ar nepakluso po
+ įspėjimo. Bet kurio kito nužudymas yra freekillas.
+
+ /jb     taisyklės
+ /w      tapk prižiūrėtoju (sargybiniai)    /uw  nustok juo būti
+ /menu   prižiūrėtojo įsakymai, žaidimai ir ypatingos dienos
+ /lr     paskutinis noras: paskutinis kalinys renkasi dvikovą
+
+ Pirma diena – freeday. Kameros po kurio laiko atsidaro pačios.
+
+/help general  meniu ir balsavimas   /help addons  priedai

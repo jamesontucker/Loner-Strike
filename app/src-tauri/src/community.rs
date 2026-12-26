@@ -97,10 +97,10 @@ pub fn tidy_words(words: &[String]) -> Result<Vec<String>, String> {
             continue;
         }
         if w.chars().any(|c| c.is_whitespace() || c.is_control()) {
-            return Err(format!("\"{}\" has a space in it. Add one word at a time.", clean(&w, 40)));
+            return Err(crate::i18n::Msg::new("community.wordSpace", "\"{{word}}\" has a space in it. Add one word at a time.").arg("word", clean(&w, 40)).en());
         }
         if w.chars().count() < 2 || w.len() > MAX_WORD {
-            return Err(format!("\"{}\" is too short or too long. Words are 2 to {MAX_WORD} letters.", clean(&w, 40)));
+            return Err(crate::i18n::Msg::new("community.wordLength", "\"{{word}}\" is too short or too long. Words are 2 to {{max}} letters.").arg("word", clean(&w, 40)).arg("max", MAX_WORD).en());
         }
         if w.starts_with(';') {
             return Err(crate::i18n::Msg::new("community.wordCantStart", "A word can't start with ;.").en().into());

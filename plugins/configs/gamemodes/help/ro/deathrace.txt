@@ -1,0 +1,14 @@
+DEATH RACE
+
+ Toată lumea aleargă pe traseu cu cuțitul. Atinge o ladă ca s-o spargi:
+ viteză, gravitație, godmode, viață, armură, o grenadă sau un uzi cu
+ 3 gloanțe. Ferește-te de lăzile morții. Lăzile de înghețare, drog și
+ zguduire te încetinesc. Câștigă primul care apasă butonul de final;
+ la fel și ultimul alergător rămas în viață.
+
+ /checkpoint  înapoi la checkpoint (cu Respawn unde ai murit pornit)
+ /respawn     înapoi în cursă (cu Respawn unde ai murit pornit)
+
+ Respawn-ul și slipstream-ul sunt în F3 > Setări de meci.
+
+/help general  meniul și votul   /help addons  addon-uri

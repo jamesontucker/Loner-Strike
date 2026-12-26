@@ -1,0 +1,7 @@
+DEATHMATCH
+
+ O‘lganingdan keyin darhol tasodifiy joyda qaytasan.
+
+ /guns   qurollarni qayta tanla
+
+/help general  menyu va ovoz berish   /help addons  qo‘shimchalar

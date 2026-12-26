@@ -29,7 +29,7 @@ pub const PLAYER_BONES: [&str; 53] = [
 /// The names in a model file's bytes: bones, and attachments (number, name, the bone it's on).
 pub fn points(bytes: &[u8]) -> Result<(Vec<String>, Vec<Value>), String> {
     let r = Le::new(bytes, "model file");
-    let bad = || "That isn't a Half-Life model file (models/...mdl).".to_string();
+    let bad = || crate::i18n::Msg::new("tools.studio.notAModel", "That isn't a Half-Life model file (models/...mdl).").en();
     if r.bytes(0, 4).map_err(|_| bad())? != b"IDST" || r.i32(4).map_err(|_| bad())? != 10 {
         return Err(bad());
     }
@@ -78,7 +78,7 @@ pub fn lookup(hl: Option<(&Path, &str)>, model: &str) -> Value {
     if m == "models/player.mdl" {
         return json!({"model": m, "bones": PLAYER_BONES.to_vec(), "attachments": [], "fallback": true});
     }
-    json!({"error": format!("{m} isn't in the game on this computer.")})
+    json!({"error": crate::i18n::Msg::new("tools.studio.modelNotInGame", "{{model}} isn't in the game on this computer.").arg("model", m).en()})
 }
 
 #[derive(Deserialize)]

@@ -137,7 +137,7 @@ mouse-up with one `merge_key` per drag, so undo takes back the whole gesture.
 | Place an entity from the browser | `cmd_add_entity(Entity::new(class) + origin)` |
 | Tie to entity / move to world | `cmd_tie_to_entity(ids, "func_wall")`, `cmd_move_to_world(entity)` |
 | Group / ungroup, hide / lock groups | `cmd_group`, `cmd_ungroup`; hidden/locked flags on `Group` |
-| Map settings (sky, WADs, light) | `cmd_set_world` |
+| Map properties (sky, WADs, light) | `cmd_set_world` |
 | Undo / Redo (Ctrl+Z / Ctrl+Shift+Z, labels in the menu) | `History::undo/redo`, `undo_label/redo_label` |
 | Live checks panel (click an issue to select the brush/entity) | `checks::run(doc, wad textures)` after each change; `Issue.brush/entity` ids |
 | Status bar | `checks::stats` |

@@ -75,7 +75,7 @@ pub(crate) fn save(g: &crate::game::Game, names: &[String]) -> Result<(), String
     crate::sys::write_atomic(&list_path(g), serde_json::to_string_pretty(names).unwrap_or_default().as_bytes()).map_err(|e| e.to_string())?;
     let ini = g.dir.join("addons/amxmodx/configs/plugins.ini");
     let old = crate::sys::read_latin1(&ini).unwrap_or_default();
-    crate::safety::before("Mods", "Changed your plugins in plugins.ini", &ini);
+    crate::safety::before("Mods", &crate::i18n::Msg::new("plugins.history.changed", "Changed your plugins in plugins.ini").en(), &ini);
     crate::sys::write_latin1(&ini, &rewrite_ini(&old, names)).map_err(|e| crate::i18n::Msg::new("backup.couldntUpdatePluginsIni", "Couldn't update plugins.ini ({{reason}}).").arg("reason", &e).en())
 }
 
@@ -215,7 +215,7 @@ pub fn remove(g: &crate::game::Game, name: &str) -> Result<(), String> {
     save(g, &names)?;
     let am = g.dir.join("addons/amxmodx");
     for f in [am.join("plugins").join(format!("{name}.amxx")), am.join("scripting").join(format!("{name}.sma"))] {
-        crate::safety::before("Mods", &format!("Removed your plugin {name}"), &f);
+        crate::safety::before("Mods", &crate::i18n::Msg::new("plugins.history.removed", "Removed your plugin {{name}}").arg("name", &name).en(), &f);
         let _ = std::fs::remove_file(f);
     }
     Ok(())

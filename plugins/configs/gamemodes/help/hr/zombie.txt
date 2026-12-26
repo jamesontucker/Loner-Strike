@@ -1,0 +1,10 @@
+ZOMBIE PLAGUE
+
+ Jedan igrač postaje zombi i zarazi ostale. Ljudi pobjeđuju ako
+ prežive do kraja runde; zombiji ako zaraze sve.
+ Posebne runde: Nemesis, Survivor i još.
+
+ zpmenu  Zombie Plague izbornik (oružje, extra itemi, klase)
+ Ammo packovima kupuješ extra iteme; dobivaš ih igranjem.
+
+/help general  izbornik i glasanje   /help addons  dodaci
