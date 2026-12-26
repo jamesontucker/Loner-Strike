@@ -1,0 +1,7 @@
+DEATHMATCH
+
+ Après ta mort, tu reviens tout de suite, à un endroit au hasard.
+
+ /guns   choisir à nouveau tes armes
+
+/help general  le menu et les votes   /help addons  add-ons

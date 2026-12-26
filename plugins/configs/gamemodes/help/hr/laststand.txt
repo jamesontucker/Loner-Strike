@@ -1,0 +1,8 @@
+LAST STAND
+
+ Brani ispostavu od valova stvorenja. Kupuj između valova,
+ povlačite se zajedno kad vrata padnu i oživljavajte pale.
+
+ /ls   pomoć samog načina
+
+/help general  izbornik i glasanje   /help addons  dodaci

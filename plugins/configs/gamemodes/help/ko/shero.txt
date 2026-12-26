@@ -1,0 +1,9 @@
+SUPERHERO
+
+ 레벨을 올리고 영웅을 고르세요. 영웅마다 고유 능력이 있어요.
+
+ /herolist      모든 영웅
+ /myheroes      내 영웅
+ /drop <영웅>   영웅 버리기
+
+/help general  메뉴와 투표   /help addons  애드온

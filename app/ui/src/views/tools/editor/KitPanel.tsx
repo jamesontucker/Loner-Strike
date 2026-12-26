@@ -11,7 +11,7 @@ import { COMPONENT_MIME } from "./P4Scene";
 import { useEditor } from "./store";
 import "./p4.css";
 import "./p5.css";
-import { tr } from "../../../i18n";
+import { serverText, tr } from "../../../i18n";
 
 function needText(min: number, max: number | null) {
   if (max === min) return `${min}`;
@@ -60,7 +60,7 @@ function KitGroup({ kit, chosen, needs }: { kit: Kit; chosen: boolean; needs: Is
       <button type="button" className="p5-kit-head" aria-expanded={open} onClick={() => setOpen(!open)}>
         <span aria-hidden="true">{open ? "▾" : "▸"}</span> <strong>{kit.mode.name}</strong>
         <span className="muted small-note">{kit.mode.description}</span>
-        {chosen && <span className="p5-kit-tag">{needs.length ? `needs ${needs.length}` : "ready"}</span>}
+        {chosen && <span className="p5-kit-tag">{needs.length ? tr("editor:kitPanel.needsTag", { count: needs.length }) : tr("editor:kitPanel.readyTag")}</span>}
       </button>
       {open && (
         <div className="stack-tight">
@@ -68,7 +68,7 @@ function KitGroup({ kit, chosen, needs }: { kit: Kit; chosen: boolean; needs: Is
             <ul className="p5-kit-needs" aria-label={tr("editor:kitPanel.whatStillNeeds", { name: kit.mode.name })}>
               {needs.map((n, i) => (
                 <li key={i}>
-                  <span>{n.message}</span>
+                  <span>{serverText(n, "message")}</span>
                   {n.place && (
                     <button type="button" className="btn small" onClick={() => placeKit(n.place!)}>
                       {tr("editor:kitPanel.place")}
@@ -169,7 +169,7 @@ export function KitPanel() {
       </fieldset>
       {reply.bad.length > 0 && (
         <p className="small-note muted">
-          {tr("editor:kitPanel.badFiles", { count: reply.bad.length, list: reply.bad.map((b) => `${b.file} (${b.error})`).join("; ") })}
+          {tr("editor:kitPanel.badFiles", { count: reply.bad.length, list: reply.bad.map((b) => `${b.file} (${serverText(b)})`).join("; ") })}
         </p>
       )}
       {sorted.map((k) => (

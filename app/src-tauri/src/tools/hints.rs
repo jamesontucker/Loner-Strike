@@ -93,42 +93,42 @@ fn num(v: f32) -> String {
 /// Why a hint can't be saved as it is (None: fine).
 pub fn problem(h: &Hint) -> Option<String> {
     if !KINDS.contains(&h.kind.as_str()) {
-        return Some(format!("\"{}\" isn't a hint kind.", h.kind));
+        return Some(crate::i18n::Msg::new("tools.hints.badKind", "\"{{kind}}\" isn't a hint kind.").arg("kind", &h.kind).en());
     }
     let want_route = h.kind == "route";
     if want_route && !(2..=MAX_ROUTE_POINTS).contains(&h.pts.len()) {
-        return Some(format!("A route needs 2 to {MAX_ROUTE_POINTS} points."));
+        return Some(crate::i18n::Msg::new("tools.hints.routePoints", "A route needs 2 to {{max}} points.").arg("max", MAX_ROUTE_POINTS).en());
     }
     if !want_route && h.pts.len() != 1 {
-        return Some("A hint has one point.".into());
+        return Some(crate::i18n::Msg::new("tools.hints.onePoint", "A hint has one point.").en());
     }
     if h.pts.iter().flatten().any(|c| !c.is_finite() || c.abs() > MAX_COORD) {
-        return Some("A hint is outside the map.".into());
+        return Some(crate::i18n::Msg::new("tools.hints.outsideMap", "A hint is outside the map.").en());
     }
     if let Some(r) = h.r {
         if !(r.is_finite() && (8.0..=4096.0).contains(&r)) {
-            return Some("A hint's size is 8 to 4096 units.".into());
+            return Some(crate::i18n::Msg::new("tools.hints.badSize", "A hint's size is 8 to 4096 units.").en());
         }
     }
     for side in [h.w, h.l].into_iter().flatten() {
         if !(side.is_finite() && PLOT_SIDES.contains(&side)) {
-            return Some("A base spot's width and length are 128 to 512 units.".into());
+            return Some(crate::i18n::Msg::new("tools.hints.badPlot", "A base spot's width and length are 128 to 512 units.").en());
         }
     }
     if let Some(y) = h.yaw {
         // (the brain drops a yaw past 100000 too: angle loops never end on one that big)
         if !y.is_finite() || y.abs() > 100_000.0 {
-            return Some("A hint's direction isn't a number.".into());
+            return Some(crate::i18n::Msg::new("tools.hints.badYaw", "A hint's direction isn't a number.").en());
         }
     }
     if let Some(t) = &h.team {
         if t != "t" && t != "ct" {
-            return Some("A hint's team is t or ct.".into());
+            return Some(crate::i18n::Msg::new("tools.hints.badTeam", "A hint's team is t or ct.").en());
         }
     }
     if let Some(e) = &h.ent {
         if e.is_empty() || e.len() > 64 || !e.chars().all(|c| c.is_ascii_alphanumeric() || "*_-.".contains(c)) {
-            return Some("A button's name can only use letters, numbers and * _ - .".into());
+            return Some(crate::i18n::Msg::new("tools.hints.badButton", "A button's name can only use letters, numbers and * _ - .").en());
         }
     }
     None
@@ -203,7 +203,7 @@ pub fn parse(text: &str) -> Result<(Vec<Hint>, Vec<String>), String> {
     let mut skipped = vec![];
     for line in lines {
         if hints.len() >= MAX_HINTS {
-            skipped.push(format!("Only the first {MAX_HINTS} hints are read."));
+            skipped.push(crate::i18n::Msg::new("tools.hints.onlyFirst", "Only the first {{max}} hints are read.").arg("max", MAX_HINTS).en());
             break;
         }
         match parse_line(line) {
@@ -228,7 +228,7 @@ fn parse_line(line: &str) -> Result<Option<Hint>, String> {
     }
     let mut h = Hint { kind, pts: vec![], r: None, yaw: None, team: None, w: None, l: None, ent: None, note: note.filter(|n| !n.is_empty()) };
     let mut cur: Vec<f32> = vec![];
-    let bad = || format!("Couldn't read \"{}\".", line.chars().take(60).collect::<String>());
+    let bad = || crate::i18n::Msg::new("tools.hints.badLine", "Couldn't read \"{{line}}\".").arg("line", line.chars().take(60).collect::<String>()).en();
     let flush = |cur: &mut Vec<f32>, pts: &mut Vec<[f32; 3]>| -> bool {
         if cur.is_empty() {
             return true;
@@ -287,9 +287,9 @@ fn hints_path(game: &crate::game::Game, name: &str) -> PathBuf {
 fn read_file(p: &std::path::Path) -> Done<(Vec<Hint>, Vec<String>, bool)> {
     match std::fs::metadata(p) {
         Err(_) => Ok((vec![], vec![], false)),
-        Ok(md) if md.len() > MAX_FILE => Err(Fail::new(StatusCode::OK, "That map's hints file is too big to read.")),
+        Ok(md) if md.len() > MAX_FILE => Err(Fail::new(StatusCode::OK, crate::i18n::Msg::new("tools.hints.fileTooBig", "That map's hints file is too big to read."))),
         Ok(_) => {
-            let b = std::fs::read(p).map_err(|e| Fail::new(StatusCode::OK, format!("Couldn't read the hints file ({e}).")))?;
+            let b = std::fs::read(p).map_err(|e| Fail::new(StatusCode::OK, crate::i18n::Msg::new("tools.hints.couldntRead", "Couldn't read the hints file ({{reason}}).").arg("reason", e)))?;
             let text = String::from_utf8_lossy(&b);
             let (h, s) = parse(&text).map_err(|e| Fail::new(StatusCode::OK, e))?;
             Ok((h, s, true))
@@ -368,13 +368,13 @@ async fn api_save(State(st): State<Shared>, Path(name): Path<String>, h: HeaderM
         (Err(f), _) | (_, Err(f)) => Err(f),
         (Ok((game, name)), Ok(())) => {
             blocking(move || {
-                let b: SaveBody = serde_json::from_slice(&body[..body.len().min(4 << 20)]).map_err(|_| Fail::new(StatusCode::BAD_REQUEST, "Those hints couldn't be read."))?;
+                let b: SaveBody = serde_json::from_slice(&body[..body.len().min(4 << 20)]).map_err(|_| Fail::new(StatusCode::BAD_REQUEST, crate::i18n::Msg::new("tools.hints.bodyUnreadable", "Those hints couldn't be read.")))?;
                 let p = hints_path(&game, &name);
                 let wrote = save_to(&p, &b.hints).map_err(|e| Fail::new(StatusCode::OK, e))?;
                 let n = b.hints.len();
                 let mut v = answer(&p, b.hints, vec![], wrote);
                 v["saved"] = json!(true);
-                v["message"] = json!(if wrote { crate::i18n::Msg::plural("tools.hints.savedHints", "Saved {{count}} hint for {{name}}.", "Saved {{count}} hints for {{name}}.").count(n).arg("name", &name).en() } else { format!("No hints left: {name} plays as it does without them.") });
+                v["message"] = json!(if wrote { crate::i18n::Msg::plural("tools.hints.savedHints", "Saved {{count}} hint for {{name}}.", "Saved {{count}} hints for {{name}}.").count(n).arg("name", &name).en() } else { crate::i18n::Msg::new("tools.hints.noneLeft", "No hints left: {{name}} plays as it does without them.").arg("name", &name).en() });
                 Ok(v)
             })
             .await
@@ -395,9 +395,9 @@ async fn api_import(State(st): State<Shared>, Path(name): Path<String>, h: Heade
         (Err(f), _) | (_, Err(f)) => Err(f),
         (Ok(_), Ok(())) => {
             blocking(move || {
-                let b: ImportBody = serde_json::from_slice(&body[..body.len().min(IMPORT_BODY)]).map_err(|_| Fail::new(StatusCode::BAD_REQUEST, "That file couldn't be sent."))?;
+                let b: ImportBody = serde_json::from_slice(&body[..body.len().min(IMPORT_BODY)]).map_err(|_| Fail::new(StatusCode::BAD_REQUEST, crate::i18n::Msg::new("tools.hints.fileNotSent", "That file couldn't be sent.")))?;
                 use base64::Engine;
-                let bytes = base64::engine::general_purpose::STANDARD.decode(b.data.as_bytes()).map_err(|_| Fail::new(StatusCode::BAD_REQUEST, "That file couldn't be sent."))?;
+                let bytes = base64::engine::general_purpose::STANDARD.decode(b.data.as_bytes()).map_err(|_| Fail::new(StatusCode::BAD_REQUEST, crate::i18n::Msg::new("tools.hints.fileNotSent", "That file couldn't be sent.")))?;
                 if bytes.len() > MAX_WAYPOINT_FILE {
                     return Err(Fail::new(StatusCode::OK, crate::i18n::Msg::new("tools.hints.waypointTooBig", "That file is too big to be a waypoint file (2 MB at most).").en()));
                 }

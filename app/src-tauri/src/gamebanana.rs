@@ -214,7 +214,7 @@ impl StoreError {
     pub fn message(&self) -> String {
         match self {
             StoreError::Bad(m) => m.clone(),
-            StoreError::Net => "Couldn't reach GameBanana. Check your internet connection.".into(),
+            StoreError::Net => crate::i18n::Msg::new("tools.community.couldntReachGamebananaCheck", "Couldn't reach GameBanana. Check your internet connection.").en(),
         }
     }
 }
@@ -225,6 +225,9 @@ impl StoreError {
 const RETRY_WAITS: &[Duration] = &[Duration::from_secs(2), Duration::from_secs(6), Duration::from_secs(15)];
 
 const BUSY: &str = "GameBanana is busy and didn't send it properly. Try again in a minute.";
+/// BUSY as a template the reply middleware recognizes (i18n::annotate)
+#[allow(dead_code)]
+const BUSY_MSG: crate::i18n::Msg = crate::i18n::Msg::new("gamebanana.busy", "GameBanana is busy and didn't send it properly. Try again in a minute.");
 
 fn get_json(path: &str, params: &[(&str, String)]) -> Result<Value, StoreError> {
     get_json_waiting(path, params, RETRY_WAITS)

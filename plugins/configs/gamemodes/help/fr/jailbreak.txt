@@ -1,0 +1,15 @@
+JAILBREAK
+
+ Les prisonniers (T) obéissent au chef. Les gardiens (CT) ne tuent
+ que les rebelles : un prisonnier qui frappe un gardien, prend une
+ arme, casse une grille, perd un jeu ou désobéit après un avertissement.
+ Tuer quelqu'un d'autre, c'est un freekill.
+
+ /jb     les règles
+ /w      devenir le chef (gardiens)   /uw  ne plus être le chef
+ /menu   les ordres, jeux et jours spéciaux du chef
+ /lr     dernière volonté : le dernier prisonnier choisit un duel
+
+ Le jour 1 est un freeday. Les cellules s'ouvrent seules après un moment.
+
+/help general  le menu et les votes   /help addons  add-ons

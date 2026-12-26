@@ -32,6 +32,22 @@ use std::sync::{Arc, Mutex, OnceLock};
 const NO_NAV: &str = "This map has no bot nav file yet. Play it with bots once and the game makes one.";
 const NO_LSV: &str = "The bots haven't learned this map yet. Play it with bots and they work it out as they go.";
 const NO_RECORDING: &str = "That recording isn't open any more. Pick it again from the list.";
+/// The messages above as templates the reply middleware recognizes (i18n::annotate)
+#[allow(dead_code)]
+const TEXTS: [crate::i18n::Msg; 3] = [
+    crate::i18n::Msg::new("tools.overlays.noNav", "This map has no bot nav file yet. Play it with bots once and the game makes one."),
+    crate::i18n::Msg::new("tools.overlays.noLsv", "The bots haven't learned this map yet. Play it with bots and they work it out as they go."),
+    crate::i18n::Msg::new("tools.overlays.noRecording", "That recording isn't open any more. Pick it again from the list."),
+];
+
+/// `warning`'s key and values beside it (warning_key, warning_args): these replies are too big
+/// for the reply middleware
+fn warning_key(v: &mut Value) {
+    if let Some((k, a)) = v["warning"].as_str().and_then(crate::i18n::key_of) {
+        v["warning_key"] = json!(k);
+        v["warning_args"] = a;
+    }
+}
 
 // ---- small helpers ----------------------------------------------------------------------
 
@@ -113,10 +129,11 @@ fn nav_for(m: &MapFile) -> Done<Value> {
     // (ladders need the map's trees; a map we can't trace still shows its nav)
     let (ladders, warning) = match hulls(m) {
         Ok(h) => (nav::build_ladders(&n, &h.ladders, h.as_ref()), None),
-        Err(f) => (Vec::new(), Some(format!("Ladders aren't shown: {}", f.msg))),
+        Err(f) => (Vec::new(), Some(crate::i18n::Msg::new("tools.overlays.noLadders", "Ladders aren't shown: {{text}}").arg("text", &f.msg).en())),
     };
     let mut v = nav_json(&n, size, &ladders);
     v["warning"] = json!(warning);
+    warning_key(&mut v);
     Ok(v)
 }
 
@@ -206,11 +223,11 @@ pub fn know_bundle(k: &lsv::Lsv, nav: Option<&nav::Nav>) -> Vec<u8> {
     ];
     let materials: serde_json::Map<String, Value> = lsv::MATERIALS.iter().map(|(c, name)| ((*c as u32).to_string(), json!(name))).collect();
     let warning = match (nav, key_matches) {
-        (None, _) => Some("This map has no nav file, so the knowledge can't be placed on it."),
-        (Some(_), Some(false)) => Some("Knowledge was built for a different nav. Play the map again with bots to rebuild it."),
+        (None, _) => Some(crate::i18n::Msg::new("tools.overlays.knowNoNav", "This map has no nav file, so the knowledge can't be placed on it.").en()),
+        (Some(_), Some(false)) => Some(crate::i18n::Msg::new("tools.overlays.knowOtherNav", "Knowledge was built for a different nav. Play the map again with bots to rebuild it.").en()),
         _ => None,
     };
-    let header = json!({
+    let mut header = json!({
         "format": "LSMB", "kind": "know", "version": k.head.version,
         "stage": k.head.stage, "stageName": k.stage_name(), "done": k.head.stage as usize == lsv::STAGES.len() - 1,
         "count": n, "navCount": nav.map(|nv| nv.areas.len()),
@@ -225,6 +242,7 @@ pub fn know_bundle(k: &lsv::Lsv, nav: Option<&nav::Nav>) -> Vec<u8> {
             "exposed*": "per angle: bits 0-8 = the area's 3x3 points seen", "pointCover*": "per point: bit d = solid within 64 units that way",
         },
     });
+    warning_key(&mut header);
     mesh::write_bundle(header, &sections)
 }
 
@@ -274,7 +292,7 @@ async fn api_probe(State(st): State<Shared>, Path(name): Path<String>, q: Option
     let Some(Query(q)) = q else { return json_answer(Err(Fail::new(StatusCode::BAD_REQUEST, "Give a point: x, y and z."))) };
     let ok = |v: f32| v.is_finite() && v.abs() <= 65536.0;
     if !(ok(q.x) && ok(q.y) && ok(q.z)) {
-        return json_answer(Err(Fail::new(StatusCode::BAD_REQUEST, "That point is outside any map.")));
+        return json_answer(Err(Fail::new(StatusCode::BAD_REQUEST, crate::i18n::Msg::new("tools.overlays.pointOutside", "That point is outside any map.").en())));
     }
     let up = q.dir.as_deref() == Some("up");
     let r = match find_map(&st, &name) {
@@ -408,33 +426,42 @@ fn scan(p: &std::path::Path) -> Result<replay::Scan, String> {
 /// the map simulator's run (`health-<id>_…`, with its mode, bots and length from the saved
 /// report in `reports`), a demo's path (`demo-<name>_…`), else the file's name.
 pub fn source_of(stem: &str, reports: &std::path::Path) -> String {
+    source_msg(stem, reports).en()
+}
+
+/// source_of as one whole message for each kind and each mix of what the report says (the
+/// panel shows it translated: `source_key` / `source_args`)
+pub fn source_msg(stem: &str, reports: &std::path::Path) -> crate::i18n::Msg {
+    use crate::i18n::Msg;
     if let Some(id) = stem.strip_prefix("health-").and_then(|r| r.split('_').next()).filter(|i| !i.is_empty() && i.bytes().all(|c| c.is_ascii_alphanumeric() || c == b'-')) {
         let rep: Value = std::fs::read(reports.join(format!("{id}.json"))).ok().filter(|b| b.len() < 4 << 20).and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or(Value::Null);
-        let mode = rep["modeName"].as_str().filter(|m| !m.is_empty()).or(rep["mode"].as_str()).unwrap_or("");
-        let mut parts = vec!["Map simulator".to_string()];
-        if !mode.is_empty() {
-            parts.push(mode.to_string());
-        }
-        if let Some(b) = rep["botsWanted"].as_u64().filter(|b| *b > 0) {
-            parts.push(format!("{b} {}", if b == 1 { "bot" } else { "bots" }));
-        }
-        if let Some(m) = rep["minutes"].as_u64().filter(|m| *m > 0) {
-            parts.push(format!("{m} min"));
-        }
-        return parts.join(", ");
+        let mode = rep["modeName"].as_str().filter(|m| !m.is_empty()).or(rep["mode"].as_str()).unwrap_or("").to_string();
+        let bots = rep["botsWanted"].as_u64().filter(|b| *b > 0);
+        let mins = rep["minutes"].as_u64().filter(|m| *m > 0);
+        let m = match (!mode.is_empty(), bots, mins) {
+            (false, None, None) => Msg::new("tools.overlays.source.sim", "Map simulator"),
+            (true, None, None) => Msg::new("tools.overlays.source.simMode", "Map simulator, {{mode}}"),
+            (false, Some(b), None) => Msg::plural("tools.overlays.source.simBots", "Map simulator, {{count}} bot", "Map simulator, {{count}} bots").count(b),
+            (false, None, Some(_)) => Msg::new("tools.overlays.source.simMinutes", "Map simulator, {{minutes}} min"),
+            (true, Some(b), None) => Msg::plural("tools.overlays.source.simModeBots", "Map simulator, {{mode}}, {{count}} bot", "Map simulator, {{mode}}, {{count}} bots").count(b),
+            (true, None, Some(_)) => Msg::new("tools.overlays.source.simModeMinutes", "Map simulator, {{mode}}, {{minutes}} min"),
+            (false, Some(b), Some(_)) => Msg::plural("tools.overlays.source.simBotsMinutes", "Map simulator, {{count}} bot, {{minutes}} min", "Map simulator, {{count}} bots, {{minutes}} min").count(b),
+            (true, Some(b), Some(_)) => Msg::plural("tools.overlays.source.simAll", "Map simulator, {{mode}}, {{count}} bot, {{minutes}} min", "Map simulator, {{mode}}, {{count}} bots, {{minutes}} min").count(b),
+        };
+        return m.arg("mode", mode).arg("minutes", mins.unwrap_or(0));
     }
     if let Some(rest) = stem.strip_prefix("demo-") {
         let name = rest.split('_').next().unwrap_or("");
-        return if name.is_empty() { "A demo's path".into() } else { format!("Demo {name}") };
+        return if name.is_empty() { Msg::new("tools.overlays.source.demoPath", "A demo's path") } else { Msg::new("tools.overlays.source.demo", "Demo {{name}}").arg("name", name) };
     }
     // (a Play game the coach recorded: playcoach.rs; a Career night: career/mod.rs)
     if stem.starts_with("coach-") {
-        return "Match review".into();
+        return Msg::new("tools.overlays.source.coach", "Match review");
     }
     if stem.starts_with("career-") {
-        return "Career night".into();
+        return Msg::new("tools.overlays.source.career", "Career night");
     }
-    format!("File {stem}.csv")
+    Msg::new("tools.overlays.source.file", "File {{name}}.csv").arg("name", stem)
 }
 
 fn recording_meta(p: &std::path::Path, game: Option<&crate::game::Game>) -> Value {
@@ -443,8 +470,10 @@ fn recording_meta(p: &std::path::Path, game: Option<&crate::game::Game>) -> Valu
     let stem = p.file_stem().map(|n| n.to_string_lossy().to_string()).unwrap_or_default();
     let map = map_of(&stem, |m| crate::maps::safe_arg(m) && game.map(|g| super::mapinfo::locate(g, m).is_some()).unwrap_or(false));
     let st = cache::Stamp::of(p).ok();
-    let source = source_of(&stem, &crate::sys::app_dir().join("tools").join("health"));
-    let mut v = json!({"id": id, "file": file, "map": map, "when": st.map(|s| s.mtime), "size": st.map(|s| s.size), "hasTrace": trace_for(p).is_some(), "source": source});
+    let source = source_msg(&stem, &crate::sys::app_dir().join("tools").join("health"));
+    let mut v = json!({"id": id, "file": file, "map": map, "when": st.map(|s| s.mtime), "size": st.map(|s| s.size), "hasTrace": trace_for(p).is_some()});
+    // (source, source_key, source_args: the panel shows it translated)
+    source.put(&mut v, "source");
     match scan(p) {
         Ok(s) => {
             v["seconds"] = json!(match (s.start, s.end) {
@@ -492,7 +521,7 @@ async fn api_open(State(st): State<Shared>, headers: HeaderMap) -> Response {
     if !crate::panel_api::from_panel(&headers) {
         return (StatusCode::FORBIDDEN, Json(json!({"error": "forbidden"}))).into_response();
     }
-    let Some(app) = st.app.get().cloned() else { return json_answer(Err(Fail::new(StatusCode::CONFLICT, "The file picker isn't available."))) };
+    let Some(app) = st.app.get().cloned() else { return json_answer(Err(Fail::new(StatusCode::CONFLICT, crate::i18n::Msg::new("tools.assetimport.theFilePickerIsntAvailable", "The file picker isn't available.").en()))) };
     let game = st.local_game();
     json_answer(
         blocking(move || {
@@ -518,7 +547,7 @@ fn parsed(p: &std::path::Path) -> Done<Arc<replay::Recording>> {
     if stamp.size > replay::MAX_FILE {
         return Err(Fail::new(StatusCode::PAYLOAD_TOO_LARGE, replay::too_big(stamp.size)));
     }
-    let f = std::fs::File::open(p).map_err(|e| Fail::new(StatusCode::NOT_FOUND, format!("Couldn't read the recording: {e}")))?;
+    let f = std::fs::File::open(p).map_err(|e| Fail::new(StatusCode::NOT_FOUND, crate::i18n::Msg::new("tools.overlays.recordingUnreadable", "Couldn't read the recording: {{reason}}").arg("reason", &e).en()))?;
     let r = Arc::new(replay::parse_recording(std::io::BufReader::new(f)).map_err(|e| Fail::new(StatusCode::UNPROCESSABLE_ENTITY, e))?);
     let mut list = memo.lock().unwrap_or_else(|e| e.into_inner());
     list.push((p.to_path_buf(), stamp, r.clone()));
@@ -583,12 +612,12 @@ async fn api_trace(State(st): State<Shared>, Path(id): Path<String>) -> Response
     let r = blocking(move || {
         let p = path_of(&id)?;
         let rec = parsed(&p)?;
-        let tp = trace_for(&p).ok_or_else(|| Fail::new(StatusCode::OK, "There's no bot trace for this recording. Recordings made with gm_simrec come with one (lstrace.csv)."))?;
+        let tp = trace_for(&p).ok_or_else(|| Fail::new(StatusCode::OK, crate::i18n::Msg::new("tools.overlays.noTrace", "There's no bot trace for this recording. Recordings made with gm_simrec come with one (lstrace.csv).").en()))?;
         let size = std::fs::metadata(&tp).map(|m| m.len()).unwrap_or(0);
         if size > replay::MAX_FILE {
             return Err(Fail::new(StatusCode::OK, replay::too_big(size).replace("recording", "trace")));
         }
-        let f = std::fs::File::open(&tp).map_err(|e| Fail::new(StatusCode::OK, format!("Couldn't read the trace: {e}")))?;
+        let f = std::fs::File::open(&tp).map_err(|e| Fail::new(StatusCode::OK, crate::i18n::Msg::new("tools.overlays.traceUnreadable", "Couldn't read the trace: {{reason}}").arg("reason", &e).en()))?;
         let mut v = replay::parse_trace(std::io::BufReader::new(f), &rec).map_err(|e| Fail::new(StatusCode::OK, e))?;
         v["file"] = json!(tp.file_name().map(|n| n.to_string_lossy().to_string()));
         Ok(v)

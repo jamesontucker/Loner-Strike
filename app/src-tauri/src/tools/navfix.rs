@@ -38,6 +38,13 @@ const NO_NAV: &str = "This map has no bot nav file yet. Play it with bots once a
 const NOT_PANEL: &str = "That has to come from the Loner-Strike window.";
 const LOADED: &str = "The game has this map loaded right now. Change to another map (or close the game) and save again: the game keeps the nav it loaded and would carry on with the old one.";
 const CHANGED: &str = "The nav file changed on disk since you opened it (the game may have learned it again). Reload to see the new one; your edits here would be lost.";
+/// The consts above the panel sees, as messages: an error reply with one gets its key (i18n::annotate).
+#[allow(dead_code)]
+const TEXTS: [crate::i18n::Msg; 3] = [
+    crate::i18n::Msg::new("tools.navfix.noNav", "This map has no bot nav file yet. Play it with bots once and the game makes one, then fix it here."),
+    crate::i18n::Msg::new("tools.navfix.mapLoaded", "The game has this map loaded right now. Change to another map (or close the game) and save again: the game keeps the nav it loaded and would carry on with the old one."),
+    crate::i18n::Msg::new("tools.navfix.changedOnDisk", "The nav file changed on disk since you opened it (the game may have learned it again). Reload to see the new one; your edits here would be lost."),
+];
 
 /// Most undo steps kept per map.
 const MAX_UNDO: usize = 300;
@@ -284,6 +291,8 @@ pub struct Edited {
     pub doc: Doc,
     /// For the undo button: "Add area 1144".
     pub label: String,
+    /// The label as the page gets it (said): Null when the page named the step itself.
+    pub said: Value,
     /// Things worth saying ("Couldn't find the floor under it: kept the height you drew at").
     pub notes: Vec<String>,
     /// The area an add made.
@@ -332,11 +341,11 @@ fn nearby_place(doc: &Doc, at: [f32; 3]) -> u16 {
 fn lay(a: &mut Area, lo: [f32; 2], hi: [f32; 2], z: f32, snap: bool, ground: Option<&dyn Ground>, notes: &mut Vec<String>) {
     let h = match (snap, ground) {
         (true, Some(g)) => snap_corners(g, lo, hi, z).unwrap_or_else(|| {
-            notes.push("Couldn't find the floor under it, so it's flat at the height you drew it.".into());
+            notes.push(crate::i18n::Msg::new("tools.navfix.noFloorFlat", "Couldn't find the floor under it, so it's flat at the height you drew it.").en());
             [z; 4]
         }),
         (true, None) => {
-            notes.push("The map couldn't be read, so it's flat at the height you drew it.".into());
+            notes.push(crate::i18n::Msg::new("tools.navfix.mapUnreadFlat", "The map couldn't be read, so it's flat at the height you drew it.").en());
             [z; 4]
         }
         _ => [z; 4],
@@ -348,17 +357,60 @@ fn lay(a: &mut Area, lo: [f32; 2], hi: [f32; 2], z: f32, snap: bool, ground: Opt
     if let Some(g) = ground {
         let c = a.center();
         if snap && a.attr & nav::ATTR_CROUCH == 0 && !g.fits([c[0], c[1], a.z_at(c[0], c[1])]) {
-            notes.push("A standing player doesn't fit there. Mark it crouch if it's a vent or a low gap.".into());
+            notes.push(crate::i18n::Msg::new("tools.navfix.standingDoesntFit", "A standing player doesn't fit there. Mark it crouch if it's a vent or a low gap.").en());
         }
     }
 }
 
-fn plural(n: usize, one: &str, many: &str) -> String {
-    if n == 1 {
-        format!("1 {one}")
-    } else {
-        format!("{n} {many}")
+/// A message as the page gets it, beside its English: {"x": English, "x_key", "x_args"} (put_said).
+fn said(m: crate::i18n::Msg) -> (String, Value) {
+    let mut v = json!({});
+    m.put(&mut v, "x");
+    (m.en(), v)
+}
+
+/// A message with another one as its {{text}} (the inner one's key and values beside it, as
+/// i18n::annotate adds them), so the page translates both.
+fn nested(outer: crate::i18n::Msg, inner: &Value) -> (String, Value) {
+    let (en, mut v) = said(outer);
+    if let (Some(a), Some(k)) = (v.get_mut("x_args").and_then(Value::as_object_mut), inner.get("x_key")) {
+        a.insert("text_key".into(), k.clone());
+        a.insert("text_args".into(), inner["x_args"].clone());
     }
+    (en, v)
+}
+
+/// Puts a said message's English under `field`, with its key and values beside it when it has them.
+fn put_said(out: &mut Value, field: &str, en: &str, said: &Value) {
+    out[field] = json!(en);
+    if let Some(k) = said.get("x_key") {
+        out[format!("{field}_key")] = k.clone();
+        out[format!("{field}_args")] = said["x_args"].clone();
+    }
+}
+
+/// The area flags an edit marks, as words with their keys (the undo label says them translated).
+static ATTR_WORDS: [(u8, crate::i18n::Msg); 4] = [
+    (nav::ATTR_CROUCH, crate::i18n::Msg::new("tools.navfix.what.crouch", "crouch")),
+    (nav::ATTR_JUMP, crate::i18n::Msg::new("tools.navfix.what.jump", "jump")),
+    (nav::ATTR_PRECISE, crate::i18n::Msg::new("tools.navfix.what.precise", "precise")),
+    (nav::ATTR_NO_JUMP, crate::i18n::Msg::new("tools.navfix.what.noJump", "no jump")),
+];
+
+/// A label with the flags as its {{what}}: one flag's word carries its key (what_key).
+fn with_flags(m: crate::i18n::Msg, bits: u8) -> (String, Value) {
+    let words: Vec<&(u8, crate::i18n::Msg)> = ATTR_WORDS.iter().filter(|(b, _)| bits & b != 0).collect();
+    let (en, mut v) = said(m.arg("what", words.iter().map(|(_, w)| w.en()).collect::<Vec<_>>().join(", ")));
+    if let Some(a) = v.get_mut("x_args").and_then(Value::as_object_mut) {
+        if let [(_, w)] = words.as_slice() {
+            a.insert("what_key".into(), w.error_json()["error_key"].clone());
+            a.insert("what_args".into(), json!({}));
+        } else if words.len() > 1 {
+            // several flags: each word translated, joined the panel's way (serverText's <name>_list)
+            a.insert("what_list".into(), Value::Array(words.iter().map(|(_, w)| json!({"text": w.en(), "key": w.error_json()["error_key"], "args": {}})).collect()));
+        }
+    }
+    (en, v)
 }
 
 /// Applies one edit. The document isn't changed: the result is a new version (or why not).
@@ -376,9 +428,14 @@ pub fn apply(doc: &Doc, op: &Op, ground: Option<&dyn Ground>) -> Result<Edited, 
             cur = Some(e);
         }
         let last = cur.expect("at least one edit");
-        let label: String = label.as_deref().map(|l| l.chars().filter(|c| !c.is_control()).take(60).collect::<String>()).filter(|l| !l.trim().is_empty()).unwrap_or_else(|| format!("{} edits", ops.len()));
+        let given: Option<String> = label.as_deref().map(|l| l.chars().filter(|c| !c.is_control()).take(60).collect::<String>()).filter(|l| !l.trim().is_empty());
+        // (a label the page gave is in the player's language already)
+        let (label, said) = match given {
+            Some(l) => (l, Value::Null),
+            None => said(crate::i18n::Msg::plural("tools.navfix.label.edits", "{{count}} edit", "{{count}} edits").count(ops.len())),
+        };
         notes.dedup();
-        return Ok(Edited { doc: last.doc, label, notes, new_id: last.new_id });
+        return Ok(Edited { doc: last.doc, label, said, notes, new_id: last.new_id });
     }
     let mut d = doc.next();
     let mut notes = Vec::new();
@@ -398,7 +455,7 @@ pub fn apply(doc: &Doc, op: &Op, ground: Option<&dyn Ground>) -> Result<Edited, 
             };
             d.areas.push(Arc::new(a));
             new_id = Some(id);
-            format!("Add area {id}")
+            said(crate::i18n::Msg::new("tools.navfix.label.add", "Add area {{id}}").arg("id", id))
         }
         Op::Delete { ids } => {
             let gone: HashSet<u32> = ids.iter().copied().collect();
@@ -431,9 +488,9 @@ pub fn apply(doc: &Doc, op: &Op, ground: Option<&dyn Ground>) -> Result<Edited, 
             let mut list: Vec<u32> = gone.into_iter().collect();
             list.sort_unstable();
             if list.len() == 1 {
-                format!("Delete area {}", list[0])
+                said(crate::i18n::Msg::new("tools.navfix.label.deleteArea", "Delete area {{id}}").arg("id", list[0]))
             } else {
-                format!("Delete {}", plural(list.len(), "area", "areas"))
+                said(crate::i18n::Msg::plural("tools.navfix.label.deleteAreas", "Delete {{count}} area", "Delete {{count}} areas").count(list.len()))
             }
         }
         Op::Reshape { id, x, y, z, snap } => {
@@ -451,14 +508,14 @@ pub fn apply(doc: &Doc, op: &Op, ground: Option<&dyn Ground>) -> Result<Edited, 
                 for h in a.hiding.iter_mut() {
                     h.pos = [h.pos[0] + lo[0] - olo[0], h.pos[1] + lo[1] - olo[1], h.pos[2] + dz];
                 }
-                format!("Move area {id}")
+                said(crate::i18n::Msg::new("tools.navfix.label.move", "Move area {{id}}").arg("id", id))
             } else {
                 let before = a.hiding.len();
                 a.hiding.retain(|h| h.pos[0] >= lo[0] && h.pos[0] <= hi[0] && h.pos[1] >= lo[1] && h.pos[1] <= hi[1]);
                 if a.hiding.len() < before {
-                    notes.push(format!("{} outside the new size went.", plural(before - a.hiding.len(), "hiding spot", "hiding spots")));
+                    notes.push(crate::i18n::Msg::plural("tools.navfix.hidingSpotsWent", "{{count}} hiding spot outside the new size went.", "{{count}} hiding spots outside the new size went.").count(before - a.hiding.len()).en());
                 }
-                format!("Resize area {id}")
+                said(crate::i18n::Msg::new("tools.navfix.label.resize", "Resize area {{id}}").arg("id", id))
             }
         }
         Op::Link { a, b, one_way } => {
@@ -468,7 +525,11 @@ pub fn apply(doc: &Doc, op: &Op, ground: Option<&dyn Ground>) -> Result<Edited, 
             let (ia, ib) = (d.pos(*a)?, d.pos(*b)?);
             let had = (links_to(&d.areas[ia], *b), links_to(&d.areas[ib], *a));
             if had.0 && (had.1 != *one_way) {
-                return Err(if *one_way { format!("Area {a} already drops to {b}.") } else { format!("Areas {a} and {b} are already linked both ways.") });
+                return Err(if *one_way {
+                    crate::i18n::Msg::new("tools.navfix.alreadyDrops", "Area {{first}} already drops to {{second}}.").arg("first", a).arg("second", b).en()
+                } else {
+                    crate::i18n::Msg::new("tools.navfix.alreadyLinkedBoth", "Areas {{first}} and {{second}} are already linked both ways.").arg("first", a).arg("second", b).en()
+                });
             }
             let dir = direction(&d.areas[ia], &d.areas[ib]);
             if !had.0 {
@@ -478,13 +539,13 @@ pub fn apply(doc: &Doc, op: &Op, ground: Option<&dyn Ground>) -> Result<Edited, 
                 for c in Arc::make_mut(&mut d.areas[ib]).conns.iter_mut() {
                     c.retain(|i| i != a);
                 }
-                format!("One-way drop from {a} to {b}")
+                said(crate::i18n::Msg::new("tools.navfix.label.drop", "One-way drop from {{first}} to {{second}}").arg("first", a).arg("second", b))
             } else {
                 if !had.1 {
                     let back = direction(&d.areas[ib], &d.areas[ia]);
                     Arc::make_mut(&mut d.areas[ib]).conns[back].push(*a);
                 }
-                format!("Link {a} and {b}")
+                said(crate::i18n::Msg::new("tools.navfix.label.link", "Link {{first}} and {{second}}").arg("first", a).arg("second", b))
             }
         }
         Op::Unlink { a, b, both } => {
@@ -501,9 +562,9 @@ pub fn apply(doc: &Doc, op: &Op, ground: Option<&dyn Ground>) -> Result<Edited, 
                 for c in Arc::make_mut(&mut d.areas[ib]).conns.iter_mut() {
                     c.retain(|i| i != a);
                 }
-                format!("Unlink {a} and {b}")
+                said(crate::i18n::Msg::new("tools.navfix.label.unlink", "Unlink {{first}} and {{second}}").arg("first", a).arg("second", b))
             } else {
-                format!("Unlink {a} → {b}")
+                said(crate::i18n::Msg::new("tools.navfix.label.unlinkOneWay", "Unlink {{first}} → {{second}}").arg("first", a).arg("second", b))
             }
         }
         Op::Attr { ids, set, clear } => {
@@ -515,13 +576,15 @@ pub fn apply(doc: &Doc, op: &Op, ground: Option<&dyn Ground>) -> Result<Edited, 
                 let a = Arc::make_mut(&mut d.areas[i]);
                 a.attr = (a.attr & !(clear & ATTR_MASK)) | (set & ATTR_MASK);
             }
-            let what = [(nav::ATTR_CROUCH, "crouch"), (nav::ATTR_JUMP, "jump"), (nav::ATTR_PRECISE, "precise"), (nav::ATTR_NO_JUMP, "no jump")];
-            let names = |bits: u8| what.iter().filter(|(b, _)| bits & b != 0).map(|(_, n)| *n).collect::<Vec<_>>().join(", ");
-            let whose = if ids.len() == 1 { format!("area {}", ids[0]) } else { plural(ids.len(), "area", "areas") };
+            let one = ids.len() == 1;
+            let (id, n) = (ids[0], ids.len());
             match (set & ATTR_MASK, clear & ATTR_MASK) {
-                (s, 0) if s != 0 => format!("Mark {whose} {}", names(s)),
-                (0, c) if c != 0 => format!("Unmark {} on {whose}", names(c)),
-                _ => format!("Change how bots move on {whose}"),
+                (s, 0) if s != 0 && one => with_flags(crate::i18n::Msg::new("tools.navfix.label.markArea", "Mark area {{id}}: {{what}}").arg("id", id), s),
+                (s, 0) if s != 0 => with_flags(crate::i18n::Msg::plural("tools.navfix.label.markAreas", "Mark {{count}} area: {{what}}", "Mark {{count}} areas: {{what}}").count(n), s),
+                (0, c) if c != 0 && one => with_flags(crate::i18n::Msg::new("tools.navfix.label.unmarkArea", "Unmark {{what}} on area {{id}}").arg("id", id), c),
+                (0, c) if c != 0 => with_flags(crate::i18n::Msg::plural("tools.navfix.label.unmarkAreas", "Unmark {{what}} on {{count}} area", "Unmark {{what}} on {{count}} areas").count(n), c),
+                _ if one => said(crate::i18n::Msg::new("tools.navfix.label.changeArea", "Change how bots move on area {{id}}").arg("id", id)),
+                _ => said(crate::i18n::Msg::plural("tools.navfix.label.changeAreas", "Change how bots move on {{count}} area", "Change how bots move on {{count}} areas").count(n)),
             }
         }
         // (handled above)
@@ -535,15 +598,17 @@ pub fn apply(doc: &Doc, op: &Op, ground: Option<&dyn Ground>) -> Result<Edited, 
                 let i = d.pos(*id)?;
                 Arc::make_mut(&mut d.areas[i]).place = p;
             }
-            let whose = if ids.len() == 1 { format!("area {}", ids[0]) } else { plural(ids.len(), "area", "areas") };
-            if name.trim().is_empty() {
-                format!("Clear the place of {whose}")
-            } else {
-                format!("Name {whose} {}", name.trim())
+            let (one, id, n) = (ids.len() == 1, ids[0], ids.len());
+            match (name.trim(), one) {
+                ("", true) => said(crate::i18n::Msg::new("tools.navfix.label.clearPlaceArea", "Clear the place of area {{id}}").arg("id", id)),
+                ("", false) => said(crate::i18n::Msg::plural("tools.navfix.label.clearPlaceAreas", "Clear the place of {{count}} area", "Clear the place of {{count}} areas").count(n)),
+                (place, true) => said(crate::i18n::Msg::new("tools.navfix.label.nameArea", "Name area {{id}}: {{place}}").arg("id", id).arg("place", place)),
+                (place, false) => said(crate::i18n::Msg::plural("tools.navfix.label.nameAreas", "Name {{count}} area: {{place}}", "Name {{count}} areas: {{place}}").count(n).arg("place", place)),
             }
         }
     };
-    Ok(Edited { doc: d, label, notes, new_id })
+    let (label, said) = label;
+    Ok(Edited { doc: d, label, said, notes, new_id })
 }
 
 /// A place name's number (1-based), added to the list if it's new; 0 for "".
@@ -584,13 +649,37 @@ pub struct Problem {
     pub at: [f32; 3],
     /// A one-click fix: (button label, the edit).
     pub fix: Option<(String, Value)>,
+    /// The text, hint and fix label as the page gets them (said): {"text", "hint", "fix"}.
+    said: Value,
 }
 
 impl Problem {
     fn json(&self) -> Value {
-        json!({"kind": self.kind, "text": self.text, "hint": self.hint, "areas": self.areas, "at": self.at,
-               "fix": self.fix.as_ref().map(|(label, op)| json!({"label": label, "op": op}))})
+        let mut v = json!({"kind": self.kind, "areas": self.areas, "at": self.at});
+        put_said(&mut v, "text", &self.text, &self.said["text"]);
+        put_said(&mut v, "hint", &self.hint, &self.said["hint"]);
+        if let Some((label, op)) = &self.fix {
+            let mut f = json!({"op": op});
+            put_said(&mut f, "label", label, &self.said["fix"]);
+            v["fix"] = f;
+        } else {
+            v["fix"] = Value::Null;
+        }
+        v
     }
+}
+
+/// A problem from its messages: the text (said), what to do, and a one-click fix (its button's label, the edit).
+fn problem(kind: &'static str, text: (String, Value), hint: crate::i18n::Msg, areas: Vec<u32>, at: [f32; 3], fix: Option<(crate::i18n::Msg, Value)>) -> Problem {
+    let (hint, hint_said) = said(hint);
+    let (fix, fix_said) = match fix {
+        Some((m, op)) => {
+            let (label, s) = said(m);
+            (Some((label, op)), s)
+        }
+        None => (None, Value::Null),
+    };
+    Problem { kind, text: text.0, hint, areas, at, fix, said: json!({"text": text.1, "hint": hint_said, "fix": fix_said}) }
 }
 
 #[derive(Debug, Clone)]
@@ -698,19 +787,25 @@ fn ids(n: &Nav, list: &[usize]) -> Vec<u32> {
 /// 1.0.1: where a group of areas is, so two problems of the same kind read differently:
 /// "areas 12, 48 and 3 more near Long A". The place is the group's own (the commonest), else
 /// the nearest named area's within 384 units.
-fn where_is(n: &Nav, list: &[usize]) -> String {
-    let mut text = if list.len() == 1 {
-        format!("area {}", n.areas[list[0]].id)
+fn where_is(n: &Nav, list: &[usize]) -> (String, Value) {
+    // (in, near or neither: each a message of its own, so a language puts the place where it goes)
+    enum Shape {
+        One(u32),
+        List(String, String),
+        More(String, usize),
+    }
+    let shape = if list.len() == 1 {
+        Shape::One(n.areas[list[0]].id)
     } else {
         let first: Vec<String> = list.iter().take(3).map(|&i| n.areas[i].id.to_string()).collect();
         let rest = list.len().saturating_sub(3);
         if rest == 0 {
             match first.split_last() {
-                Some((last, head)) => format!("areas {} and {last}", head.join(", ")),
-                None => String::new(),
+                Some((last, head)) => Shape::List(head.join(", "), last.clone()),
+                None => return (String::new(), Value::Null),
             }
         } else {
-            format!("areas {} and {rest} more", first.join(", "))
+            Shape::More(first.join(", "), rest)
         }
     };
     let mut counts: HashMap<u16, usize> = HashMap::new();
@@ -733,12 +828,19 @@ fn where_is(n: &Nav, list: &[usize]) -> String {
             .min_by(|a, b| a.0.total_cmp(&b.0))
             .map(|(_, p)| p)
     });
-    if let Some(name) = place.and_then(|p| n.places.get(p as usize - 1)) {
-        let pretty = name.replace('_', " ");
-        text.push_str(if own.is_some() { " in " } else { " near " });
-        text.push_str(&pretty);
-    }
-    text
+    use crate::i18n::Msg;
+    let pretty = place.and_then(|p| n.places.get(p as usize - 1)).map(|name| name.replace('_', " "));
+    said(match (shape, pretty, own.is_some()) {
+        (Shape::One(id), None, _) => Msg::new("tools.navfix.where.area", "area {{id}}").arg("id", id),
+        (Shape::One(id), Some(p), true) => Msg::new("tools.navfix.where.areaIn", "area {{id}} in {{place}}").arg("id", id).arg("place", p),
+        (Shape::One(id), Some(p), false) => Msg::new("tools.navfix.where.areaNear", "area {{id}} near {{place}}").arg("id", id).arg("place", p),
+        (Shape::List(ids, last), None, _) => Msg::new("tools.navfix.where.areas", "areas {{ids}} and {{last}}").arg("ids", ids).arg("last", last),
+        (Shape::List(ids, last), Some(p), true) => Msg::new("tools.navfix.where.areasIn", "areas {{ids}} and {{last}} in {{place}}").arg("ids", ids).arg("last", last).arg("place", p),
+        (Shape::List(ids, last), Some(p), false) => Msg::new("tools.navfix.where.areasNear", "areas {{ids}} and {{last}} near {{place}}").arg("ids", ids).arg("last", last).arg("place", p),
+        (Shape::More(ids, rest), None, _) => Msg::plural("tools.navfix.where.areasMore", "areas {{ids}} and {{count}} more", "areas {{ids}} and {{count}} more").arg("ids", ids).count(rest),
+        (Shape::More(ids, rest), Some(p), true) => Msg::plural("tools.navfix.where.areasMoreIn", "areas {{ids}} and {{count}} more in {{place}}", "areas {{ids}} and {{count}} more in {{place}}").arg("ids", ids).count(rest).arg("place", p),
+        (Shape::More(ids, rest), Some(p), false) => Msg::plural("tools.navfix.where.areasMoreNear", "areas {{ids}} and {{count}} more near {{place}}", "areas {{ids}} and {{count}} more near {{place}}").arg("ids", ids).count(rest).arg("place", p),
+    })
 }
 
 /// A ladder's ends and the areas at each (indices), as the game picks them
@@ -930,7 +1032,11 @@ pub fn check(n: &Nav, spawns: &[[f32; 3]], ladders: &[LadderEnds], ground: Optio
         if let Some(big) = clusters(n, &all, &index).into_iter().next() {
             starts = big;
         }
-        note = Some(if spawns.is_empty() { "No spawn points were found in this map, so the biggest connected part of the nav counts as the main map." } else { "No area is under this map's spawn points, so the biggest connected part of the nav counts as the main map." }.to_string());
+        note = Some(if spawns.is_empty() {
+            crate::i18n::Msg::new("tools.navfix.noSpawnsMainMap", "No spawn points were found in this map, so the biggest connected part of the nav counts as the main map.").en()
+        } else {
+            crate::i18n::Msg::new("tools.navfix.noAreaUnderSpawns", "No area is under this map's spawn points, so the biggest connected part of the nav counts as the main map.").en()
+        });
     }
     // stepping off an edge where no link goes: bots don't plan it, but they end up there
     let mut loose: Vec<Vec<(usize, bool)>> = vec![Vec::new(); count];
@@ -962,67 +1068,71 @@ pub fn check(n: &Nav, spawns: &[[f32; 3]], ladders: &[LadderEnds], ground: Optio
             falls.push(i);
         }
     }
+    use crate::i18n::Msg;
+    // (where the group is goes in as the message's {{text}}: nested)
     for g in clusters(n, &never, &index) {
-        let text = if g.len() == 1 { format!("Bots can't reach {} from any spawn", where_is(n, &g)) } else { format!("Bots can't reach {} areas from any spawn: {}", g.len(), where_is(n, &g)) };
-        problems.push(Problem {
-            kind: "unreachable",
-            text,
-            hint: "Link them to the walkable area next to them (Link, then click one of these and one that's reachable). Delete them if nobody can really stand there.".into(),
-            areas: ids(n, &g),
-            at: mid(n, &g),
-            fix: None,
-        });
+        let (wen, w) = where_is(n, &g);
+        let text = if g.len() == 1 {
+            nested(Msg::new("tools.navfix.unreachableOne", "Bots can't reach {{text}} from any spawn").arg("text", &wen), &w)
+        } else {
+            nested(Msg::plural("tools.navfix.unreachable", "Bots can't reach {{count}} area from any spawn: {{text}}", "Bots can't reach {{count}} areas from any spawn: {{text}}").count(g.len()).arg("text", &wen), &w)
+        };
+        let hint = Msg::new("tools.navfix.unreachableHint", "Link them to the walkable area next to them (Link, then click one of these and one that's reachable). Delete them if nobody can really stand there.");
+        problems.push(problem("unreachable", text, hint, ids(n, &g), mid(n, &g), None));
     }
     for g in clusters(n, &trapped, &index) {
-        let text = if g.len() == 1 { format!("Bots that get to {} can't walk back out", where_is(n, &g)) } else { format!("Bots that get to these {} areas can't walk back out: {}", g.len(), where_is(n, &g)) };
-        problems.push(Problem {
-            kind: "trap",
-            text,
-            hint: "Bots only get there by dropping down (a one-way link, or falling off an edge). Fine for a pit you really can't climb out of; otherwise link them back to where they lead.".into(),
-            areas: ids(n, &g),
-            at: mid(n, &g),
-            fix: None,
-        });
+        let (wen, w) = where_is(n, &g);
+        let text = if g.len() == 1 {
+            nested(Msg::new("tools.navfix.trapOne", "Bots that get to {{text}} can't walk back out").arg("text", &wen), &w)
+        } else {
+            nested(Msg::plural("tools.navfix.trap", "Bots that get to this area can't walk back out: {{text}}", "Bots that get to these {{count}} areas can't walk back out: {{text}}").count(g.len()).arg("text", &wen), &w)
+        };
+        let hint = Msg::new("tools.navfix.trapHint", "Bots only get there by dropping down (a one-way link, or falling off an edge). Fine for a pit you really can't climb out of; otherwise add links from them back to the areas around them.");
+        problems.push(problem("trap", text, hint, ids(n, &g), mid(n, &g), None));
     }
     for g in clusters(n, &falls, &index) {
-        let text = if g.len() == 1 { format!("Bots only get to {} by falling in", where_is(n, &g)) } else { format!("Bots only get to these {} areas by falling in: {}", g.len(), where_is(n, &g)) };
+        let (wen, w) = where_is(n, &g);
+        let text = if g.len() == 1 {
+            nested(Msg::new("tools.navfix.fallsOne", "Bots only get to {{text}} by falling in").arg("text", &wen), &w)
+        } else {
+            nested(Msg::plural("tools.navfix.falls", "Bots only get to this area by falling in: {{text}}", "Bots only get to these {{count}} areas by falling in: {{text}}").count(g.len()).arg("text", &wen), &w)
+        };
         // the link bots would need: from an area they plan to reach to where they fall or walk in
         let way_in = (0..count).filter(|&i| planned[i]).find_map(|i| loose[i].iter().find(|(j, _)| g.contains(j)).map(|&(j, drop)| (i, j, drop)));
-        problems.push(Problem {
-            kind: "falls",
-            text,
-            hint: "No link leads there, so bots never go there on purpose; they only land there falling off an edge (or stumbling in). Link them to the area they fall from (a one-way drop) or walk in from.".into(),
-            areas: ids(n, &g),
-            at: mid(n, &g),
-            fix: way_in.map(|(i, j, drop)| {
-                let (a, b) = (n.areas[i].id, n.areas[j].id);
-                let label = if drop { format!("Add a drop from {a} to {b}") } else { format!("Link {a} and {b}") };
-                (label, json!({"op": "link", "a": a, "b": b, "oneWay": drop}))
-            }),
+        let hint = Msg::new("tools.navfix.fallsHint", "No link leads there, so bots never go there on purpose; they only land there falling off an edge (or stumbling in). Link them to the area they fall from (a one-way drop) or walk in from.");
+        let fix = way_in.map(|(i, j, drop)| {
+            let (a, b) = (n.areas[i].id, n.areas[j].id);
+            let label = if drop {
+                Msg::new("tools.navfix.fix.addDrop", "Add a drop from {{first}} to {{second}}").arg("first", a).arg("second", b)
+            } else {
+                Msg::new("tools.navfix.label.link", "Link {{first}} and {{second}}").arg("first", a).arg("second", b)
+            };
+            (label, json!({"op": "link", "a": a, "b": b, "oneWay": drop}))
         });
+        problems.push(problem("falls", text, hint, ids(n, &g), mid(n, &g), fix));
     }
 
     // links to areas that aren't there, and to themselves
     for a in &n.areas {
         for id in a.conns.iter().flatten() {
             if *id == a.id {
-                problems.push(Problem {
-                    kind: "self",
-                    text: format!("Area {} links to itself", a.id),
-                    hint: "Harmless, but it makes the bots' paths odd. Remove it.".into(),
-                    areas: vec![a.id],
-                    at: a.center(),
-                    fix: Some(("Remove the link".into(), json!({"op": "unlink", "a": a.id, "b": a.id, "both": false}))),
-                });
+                problems.push(problem(
+                    "self",
+                    said(Msg::new("tools.navfix.linksToItself", "Area {{id}} links to itself").arg("id", a.id)),
+                    Msg::new("tools.navfix.linksToItselfHint", "Harmless, but it makes the bots' paths odd. Remove the link."),
+                    vec![a.id],
+                    a.center(),
+                    Some((Msg::new("tools.navfix.fix.removeLink", "Remove the link"), json!({"op": "unlink", "a": a.id, "b": a.id, "both": false}))),
+                ));
             } else if !index.contains_key(id) {
-                problems.push(Problem {
-                    kind: "dangling",
-                    text: format!("Area {} links to area {id}, which isn't in the nav", a.id),
-                    hint: "The game can't follow a link to an area that isn't there. Remove it.".into(),
-                    areas: vec![a.id],
-                    at: a.center(),
-                    fix: Some(("Remove the link".into(), json!({"op": "unlink", "a": a.id, "b": id, "both": false}))),
-                });
+                problems.push(problem(
+                    "dangling",
+                    said(Msg::new("tools.navfix.linksToMissing", "Area {{first}} links to area {{second}}, which isn't in the nav").arg("first", a.id).arg("second", id)),
+                    Msg::new("tools.navfix.linksToMissingHint", "The game can't follow a link to an area that isn't there. Remove it."),
+                    vec![a.id],
+                    a.center(),
+                    Some((Msg::new("tools.navfix.fix.removeLink", "Remove the link"), json!({"op": "unlink", "a": a.id, "b": id, "both": false}))),
+                ));
             }
         }
     }
@@ -1030,14 +1140,14 @@ pub fn check(n: &Nav, spawns: &[[f32; 3]], ladders: &[LadderEnds], ground: Optio
     let mut seen_ids = HashMap::new();
     for (i, a) in n.areas.iter().enumerate() {
         if let Some(&first) = seen_ids.get(&a.id) {
-            problems.push(Problem {
-                kind: "duplicate",
-                text: format!("Two areas are both number {}", a.id),
-                hint: "The game only finds one of them, so links to the other go astray. Delete one and draw it again.".into(),
-                areas: vec![a.id],
-                at: mid(n, &[first, i]),
-                fix: None,
-            });
+            problems.push(problem(
+                "duplicate",
+                said(Msg::new("tools.navfix.duplicateId", "Two areas are both number {{id}}").arg("id", a.id)),
+                Msg::new("tools.navfix.duplicateIdHint", "The game only finds one of them, so links to the other go astray. Delete one and draw it again."),
+                vec![a.id],
+                mid(n, &[first, i]),
+                None,
+            ));
         } else {
             seen_ids.insert(a.id, i);
         }
@@ -1046,14 +1156,14 @@ pub fn check(n: &Nav, spawns: &[[f32; 3]], ladders: &[LadderEnds], ground: Optio
     for a in &n.areas {
         let (lo, hi) = rect(a);
         if hi[0] - lo[0] < 0.5 || hi[1] - lo[1] < 0.5 {
-            problems.push(Problem {
-                kind: "flat",
-                text: format!("Area {} has no size", a.id),
-                hint: "Bots can't stand on an area with no width. Delete it.".into(),
-                areas: vec![a.id],
-                at: a.center(),
-                fix: Some(("Delete it".into(), json!({"op": "delete", "ids": [a.id]}))),
-            });
+            problems.push(problem(
+                "flat",
+                said(Msg::new("tools.navfix.noSize", "Area {{id}} has no size").arg("id", a.id)),
+                Msg::new("tools.navfix.noSizeHint", "Bots can't stand on an area with no width. Delete it."),
+                vec![a.id],
+                a.center(),
+                Some((Msg::new("tools.navfix.fix.deleteIt", "Delete it"), json!({"op": "delete", "ids": [a.id]}))),
+            ));
         }
     }
     // a standing player doesn't fit (crouch areas are crouched through on purpose)
@@ -1071,37 +1181,37 @@ pub fn check(n: &Nav, spawns: &[[f32; 3]], ladders: &[LadderEnds], ground: Optio
         }
         for i in cramped {
             let a = &n.areas[i];
-            problems.push(Problem {
-                kind: "cramped",
-                text: format!("A player can't stand in area {}", a.id),
-                hint: "Something's in the way of a standing player there. If it's a vent or a low gap, mark it crouch; if it's inside a wall, delete it.".into(),
-                areas: vec![a.id],
-                at: a.center(),
-                fix: Some(("Mark it crouch".into(), json!({"op": "attr", "ids": [a.id], "set": nav::ATTR_CROUCH}))),
-            });
+            problems.push(problem(
+                "cramped",
+                said(Msg::new("tools.navfix.cramped", "A player can't stand in area {{id}}").arg("id", a.id)),
+                Msg::new("tools.navfix.crampedHint", "Something's in the way of a standing player there. If it's a vent or a low gap, mark it crouch; if it's inside a wall, delete it."),
+                vec![a.id],
+                a.center(),
+                Some((Msg::new("tools.navfix.fix.markCrouch", "Mark it crouch"), json!({"op": "attr", "ids": [a.id], "set": nav::ATTR_CROUCH}))),
+            ));
         }
     }
     // ladders without an area at an end
     for l in ladders {
         if l.at_bottom.is_empty() {
-            problems.push(Problem {
-                kind: "ladder",
-                text: "A ladder has no area at its foot".into(),
-                hint: "Bots can't get on it. Draw an area on the floor where the ladder starts.".into(),
-                areas: ids(n, &l.at_top),
-                at: l.bottom,
-                fix: None,
-            });
+            problems.push(problem(
+                "ladder",
+                said(Msg::new("tools.navfix.ladderNoFoot", "A ladder has no area at its foot")),
+                Msg::new("tools.navfix.ladderNoFootHint", "Bots can't get on it. Draw an area on the floor where the ladder starts."),
+                ids(n, &l.at_top),
+                l.bottom,
+                None,
+            ));
         }
         if l.at_top.is_empty() {
-            problems.push(Problem {
-                kind: "ladder",
-                text: "A ladder has no area at its top".into(),
-                hint: "Bots climb it but can't get off. Draw an area where players step off at the top.".into(),
-                areas: ids(n, &l.at_bottom),
-                at: l.top,
-                fix: None,
-            });
+            problems.push(problem(
+                "ladder",
+                said(Msg::new("tools.navfix.ladderNoTop", "A ladder has no area at its top")),
+                Msg::new("tools.navfix.ladderNoTopHint", "Bots climb it but can't get off. Draw an area where players step off at the top."),
+                ids(n, &l.at_bottom),
+                l.top,
+                None,
+            ));
         }
     }
     let more = problems.len().saturating_sub(MAX_PROBLEMS);
@@ -1166,9 +1276,9 @@ pub fn rebuild_seconds(areas: usize) -> u64 {
 
 fn about(secs: u64) -> String {
     if secs < 90 {
-        "about a minute".into()
+        crate::i18n::Msg::new("tools.navfix.aboutAMinute", "about a minute").en()
     } else {
-        format!("about {} minutes", (secs + 30) / 60)
+        crate::i18n::Msg::plural("tools.navfix.aboutMinutes", "about {{count}} minute", "about {{count}} minutes").count((secs + 30) / 60).en()
     }
 }
 
@@ -1180,8 +1290,9 @@ struct Session {
     disk: Option<cache::Stamp>,
     doc: Doc,
     saved_gen: u64,
-    undo: Vec<(String, Doc)>,
-    redo: Vec<(String, Doc)>,
+    /// each step's label: its English and as the page gets it (said)
+    undo: Vec<((String, Value), Doc)>,
+    redo: Vec<((String, Value), Doc)>,
     used: std::time::Instant,
 }
 
@@ -1266,8 +1377,8 @@ struct View {
     doc: Doc,
     nav_path: PathBuf,
     dirty: bool,
-    undo: Option<String>,
-    redo: Option<String>,
+    undo: Option<(String, Value)>,
+    redo: Option<(String, Value)>,
     steps: usize,
 }
 
@@ -1289,7 +1400,7 @@ fn state_json(m: &MapFile, v: &View, ctx: &MapCtx, extra: Value, can_rebuild: Re
     let ends = ctx.hulls.as_ref().map(|h| ladder_ends(&ladders, &h.ladders)).unwrap_or_default();
     let checked = check(&n, &ctx.spawns, &ends, ground);
     let mut navj = super::overlays::nav_json(&n, ctx.bsp_size, &ladders);
-    navj["warning"] = json!(ctx.hull_error.as_ref().map(|e| format!("The map's shape couldn't be read, so heights aren't snapped to the floor and ladders aren't shown: {e}")));
+    navj["warning"] = json!(ctx.hull_error.as_ref().map(|e| crate::i18n::Msg::new("tools.navfix.shapeUnread", "The map's shape couldn't be read, so heights aren't snapped to the floor and ladders aren't shown: {{reason}}").arg("reason", e).en()));
     let know = knowledge_of(&v.nav_path, &n);
     let secs = rebuild_seconds(n.areas.len());
     let mut out = json!({
@@ -1302,16 +1413,27 @@ fn state_json(m: &MapFile, v: &View, ctx: &MapCtx, extra: Value, can_rebuild: Re
         "moreProblems": checked.more,
         "checkNote": checked.note,
         "dirty": v.dirty,
-        "undo": v.undo,
-        "redo": v.redo,
         "steps": v.steps,
         "backup": v.nav_path.with_file_name(format!("{}.bak", v.nav_path.file_name().map(|f| f.to_string_lossy().to_string()).unwrap_or_default())).is_file(),
         "knowledge": know.map(|(stage, fits)| json!({"stage": stage, "done": stage >= 4, "fits": fits})),
         "rebuild": {"seconds": secs, "about": about(secs), "can": can_rebuild.is_ok(), "why": can_rebuild.err(), "job": REBUILD_KIND},
     });
+    for (field, label) in [("undo", &v.undo), ("redo", &v.redo)] {
+        match label {
+            Some((en, said)) => put_said(&mut out, field, en, said),
+            None => out[field] = Value::Null,
+        }
+    }
     if let (Value::Object(o), Value::Object(e)) = (&mut out, extra) {
         o.extend(e);
     }
+    // the messages' keys (notes, the warning, the save's message, checkNote...): this reply is
+    // bigger than the panel's middleware reads (i18n.rs)
+    if let Some((k, a)) = out["checkNote"].as_str().and_then(crate::i18n::key_of) {
+        out["checkNote_key"] = json!(k);
+        out["checkNote_args"] = a;
+    }
+    crate::i18n::annotate(&mut out);
     out
 }
 
@@ -1346,21 +1468,25 @@ fn save_session(s: &mut Session, loaded: bool) -> Done<Value> {
     let n = s.doc.to_nav();
     let bytes = n.write();
     // (never write something the game would refuse)
-    Nav::parse(&bytes).map_err(|e| Fail::new(StatusCode::INTERNAL_SERVER_ERROR, format!("The nav came out wrong, so nothing was saved ({e}).")))?;
-    let backed = write_nav(&s.nav_path, &bytes).map_err(|e| Fail::new(StatusCode::INTERNAL_SERVER_ERROR, format!("The nav couldn't be saved in the maps folder ({e}).")))?;
+    Nav::parse(&bytes).map_err(|e| Fail::new(StatusCode::INTERNAL_SERVER_ERROR, crate::i18n::Msg::new("tools.navfix.cameOutWrong", "The nav came out wrong, so nothing was saved ({{reason}}).").arg("reason", e)))?;
+    let backed = write_nav(&s.nav_path, &bytes).map_err(|e| Fail::new(StatusCode::INTERNAL_SERVER_ERROR, crate::i18n::Msg::new("tools.callouts.theNavCouldntBeSaved", "The nav couldn't be saved in the maps folder ({{reason}}).").arg("reason", e)))?;
     s.disk = cache::Stamp::of(&s.nav_path).ok();
     s.saved_gen = s.doc.gen;
     let know = knowledge_of(&s.nav_path, &n);
     let stale = matches!(know, Some((_, false)));
     let bak = format!("{}.bak", s.nav_path.file_name().map(|f| f.to_string_lossy().to_string()).unwrap_or_default());
-    let mut msg = format!("Saved {}.", s.nav_path.file_name().map(|f| f.to_string_lossy().to_string()).unwrap_or_default());
-    if backed {
-        msg.push_str(&format!(" The nav you started from is kept as {bak}."));
-    }
-    if stale {
-        msg.push_str(" The bots' map knowledge was made for the old nav: rebuild it, or play the map and the bots rebuild it themselves in the first minutes.");
-    }
-    Ok(json!({"saved": true, "message": msg, "backedUp": backed, "knowledgeStale": stale}))
+    let file = s.nav_path.file_name().map(|f| f.to_string_lossy().to_string()).unwrap_or_default();
+    // (one message for each case, so a language can say it whole)
+    use crate::i18n::Msg;
+    let msg = match (backed, stale) {
+        (false, false) => Msg::new("tools.navfix.saved", "Saved {{file}}.").arg("file", &file),
+        (true, false) => Msg::new("tools.navfix.savedKept", "Saved {{file}}. The nav you started from is kept as {{backup}}.").arg("file", &file).arg("backup", &bak),
+        (false, true) => Msg::new("tools.navfix.savedStale", "Saved {{file}}. The bots' map knowledge was made for the old nav: rebuild it, or play the map and the bots rebuild it themselves in the first minutes.").arg("file", &file),
+        (true, true) => Msg::new("tools.navfix.savedKeptStale", "Saved {{file}}. The nav you started from is kept as {{backup}}. The bots' map knowledge was made for the old nav: rebuild it, or play the map and the bots rebuild it themselves in the first minutes.").arg("file", &file).arg("backup", &bak),
+    };
+    let mut out = json!({"saved": true, "backedUp": backed, "knowledgeStale": stale});
+    msg.put(&mut out, "message");
+    Ok(out)
 }
 
 // ---- routes ---------------------------------------------------------------------------------
@@ -1400,12 +1526,14 @@ async fn api_edit(State(st): State<Shared>, Path(name): Path<String>, h: HeaderM
                 let (v, extra) = with_session(&m, false, |s| {
                     let e = apply(&s.doc, &op, ground).map_err(|msg| Fail::new(StatusCode::OK, msg))?;
                     let old = std::mem::replace(&mut s.doc, e.doc);
-                    s.undo.push((e.label.clone(), old));
+                    s.undo.push(((e.label.clone(), e.said.clone()), old));
                     if s.undo.len() > MAX_UNDO {
                         s.undo.remove(0);
                     }
                     s.redo.clear();
-                    Ok((view(s), json!({"did": e.label, "notes": e.notes, "newId": e.new_id})))
+                    let mut extra = json!({"notes": e.notes, "newId": e.new_id});
+                    put_said(&mut extra, "did", &e.label, &e.said);
+                    Ok((view(s), extra))
                 })?;
                 state_for(&st, &m, v, extra)
             })
@@ -1432,11 +1560,16 @@ async fn history(st: Shared, name: String, h: HeaderMap, undo: bool) -> Response
                 let (v, extra) = with_session(&m, false, |s| {
                     let (from, to) = if undo { (&mut s.undo, &mut s.redo) } else { (&mut s.redo, &mut s.undo) };
                     let Some((label, doc)) = from.pop() else {
-                        return Err(Fail::new(StatusCode::OK, if undo { "Nothing to undo." } else { "Nothing to redo." }));
+                        return Err(Fail::new(StatusCode::OK, if undo { crate::i18n::Msg::new("tools.navfix.nothingToUndo", "Nothing to undo.") } else { crate::i18n::Msg::new("tools.navfix.nothingToRedo", "Nothing to redo.") }));
                     };
                     let cur = std::mem::replace(&mut s.doc, doc);
                     to.push((label.clone(), cur));
-                    Ok((view(s), json!({"did": if undo { format!("Undid: {label}") } else { format!("Redid: {label}") }})))
+                    // (the step's own label inside: its key too, when it has one)
+                    let m = if undo { crate::i18n::Msg::new("tools.navfix.undid", "Undid: {{text}}") } else { crate::i18n::Msg::new("tools.navfix.redid", "Redid: {{text}}") };
+                    let (did, did_said) = nested(m.arg("text", &label.0), &label.1);
+                    let mut extra = json!({});
+                    put_said(&mut extra, "did", &did, &did_said);
+                    Ok((view(s), extra))
                 })?;
                 state_for(&st, &m, v, extra)
             })
@@ -1472,7 +1605,9 @@ async fn api_reload(State(st): State<Shared>, Path(name): Path<String>, h: Heade
             blocking(move || {
                 let m = locate(&game, &name)?;
                 let v = with_session(&m, true, |s| Ok(view(s)))?;
-                state_for(&st, &m, v, json!({"did": "Read the nav file again"}))
+                let mut extra = json!({});
+                crate::i18n::Msg::new("tools.navfix.readAgain", "Read the nav file again").put(&mut extra, "did");
+                state_for(&st, &m, v, extra)
             })
             .await
         }
@@ -1487,13 +1622,13 @@ async fn api_rebuild(State(st): State<Shared>, Path(name): Path<String>, h: Head
             blocking(move || {
                 let m = locate(&game, &name)?;
                 if map_loaded(&game, &m.name) {
-                    return Err(Fail::new(StatusCode::OK, "The game has this map loaded right now: the bots there are already rebuilding its knowledge. Change map first to rebuild it here."));
+                    return Err(Fail::new(StatusCode::OK, crate::i18n::Msg::new("tools.navfix.loadedRebuilding", "The game has this map loaded right now: the bots there are already rebuilding its knowledge. Change map first to rebuild it here.")));
                 }
                 let dirty = with_session(&m, false, |s| Ok(s.doc.gen != s.saved_gen))?;
                 if dirty {
-                    return Err(Fail::new(StatusCode::OK, "Save the nav first: the knowledge is built for the saved file."));
+                    return Err(Fail::new(StatusCode::OK, crate::i18n::Msg::new("tools.navfix.saveFirst", "Save the nav first: the knowledge is built for the saved file.")));
                 }
-                let client = crate::servers::client(&st).ok_or_else(|| Fail::new(StatusCode::OK, "Set up the game on this computer first."))?;
+                let client = crate::servers::client(&st).ok_or_else(|| Fail::new(StatusCode::OK, crate::i18n::Msg::new("tools.studio.settings.setGameComputerFirst", "Set up the game on this computer first.")))?;
                 let p = nav_path(&m)?;
                 let job = start_rebuild(client, m, p).map_err(|e| Fail::new(StatusCode::OK, e))?;
                 Ok(json!({"ok": true, "job": job}))
@@ -1623,8 +1758,17 @@ fn start_rebuild(client: crate::steam::Install, m: MapFile, nav_path: PathBuf) -
     let first = !crate::servers::hlds_in(&root.join(".base")).is_file();
     let secs = rebuild_seconds(n.areas.len());
     let steps = vec![
-        crate::setup::server_step(&m.game, "knowfix-prep", if first { "Getting a hidden server ready (downloads Valve's server the first time, about 1 GB)" } else { "Getting a hidden server ready" }, 1.0),
-        crate::setup::server_step(&m.game, "knowfix-run", format!("Bots are studying {}'s new nav ({})", m.name, about(secs)), 3.0),
+        crate::setup::server_step(
+            &m.game,
+            "knowfix-prep",
+            if first {
+                crate::i18n::Msg::new("tools.navfix.step.prepFirst", "Getting a hidden server ready (downloads Valve's server the first time, about 1 GB)").en()
+            } else {
+                crate::i18n::Msg::new("tools.navfix.step.prep", "Getting a hidden server ready").en()
+            },
+            1.0,
+        ),
+        crate::setup::server_step(&m.game, "knowfix-run", crate::i18n::Msg::new("tools.navfix.step.study", "Bots are studying {{map}}'s new nav ({{about}})").arg("map", &m.name).arg("about", about(secs)).en(), 3.0),
     ];
     let mut learner = crate::navs::LocalLearner::new(client.clone())?;
     let game = m.game.clone();
@@ -1766,8 +1910,14 @@ fn study(job: &crate::setup::Job, client: &crate::steam::Install, dir: &std::pat
             Some(u32::from_le_bytes([head[16], head[17], head[18], head[19]]))
         });
         job.detail(&match stage {
-            Some(s) if (s as usize) < lsv::STAGES.len() - 1 => format!("Working out {} ({} of 4)", ["sightlines", "cover", "angles to watch", "exposure"][s as usize], s + 1),
-            _ => format!("Loading the map ({} s)", started.elapsed().as_secs()),
+            Some(s) if (s as usize) < lsv::STAGES.len() - 1 => [
+                crate::i18n::Msg::new("tools.navfix.step.sightlines", "Working out sightlines (1 of 4)"),
+                crate::i18n::Msg::new("tools.navfix.step.cover", "Working out cover (2 of 4)"),
+                crate::i18n::Msg::new("tools.navfix.step.angles", "Working out angles to watch (3 of 4)"),
+                crate::i18n::Msg::new("tools.navfix.step.exposure", "Working out exposure (4 of 4)"),
+            ][(s as usize).min(3)]
+            .en(),
+            _ => crate::i18n::Msg::new("tools.navfix.step.loading", "Loading the map ({{seconds}} s)").arg("seconds", started.elapsed().as_secs()).en(),
         });
     };
     let _ = crate::rcon::Rcon::at(password, "127.0.0.1", port).send("quit");
@@ -1780,7 +1930,7 @@ fn study(job: &crate::setup::Job, client: &crate::steam::Install, dir: &std::pat
     crate::sys::stop_child(child, Duration::from_secs(3));
     let finish = || -> Result<(), String> {
         result.map_err(|why| crate::i18n::Msg::new("tools.navfix.theKnowledgeCouldntBeBuilt", "The knowledge couldn't be built: {{reason}}").arg("reason", &why).en())?;
-        let b = crate::caps::read_file(&lsv_out, "knowledge file", crate::goldsrc::lsv::MAX_LSV).map_err(|e| if e.contains("too big") { e } else { "The knowledge couldn't be built: the hidden server didn't save it.".to_string() })?; // [Caps]
+        let b = crate::caps::read_file(&lsv_out, "knowledge file", crate::goldsrc::lsv::MAX_LSV).map_err(|e| if e.contains("too big") { e } else { crate::i18n::Msg::new("tools.navfix.notSaved", "The knowledge couldn't be built: the hidden server didn't save it.").en() })?; // [Caps]
         let k = lsv::Lsv::parse(&b).map_err(|e| crate::i18n::Msg::new("tools.navfix.theKnowledgeCameOutDamaged", "The knowledge came out damaged ({{reason}}).").arg("reason", &e).en())?;
         if k.head.key != lsv::nav_key(n) || k.head.stage < 4 {
             return Err(crate::i18n::Msg::new("tools.navfix.knowledgeCameIsntNav", "The knowledge that came out isn't for this nav. Try again.").en().into());
@@ -1788,10 +1938,10 @@ fn study(job: &crate::setup::Job, client: &crate::steam::Install, dir: &std::pat
         let dest = sibling_lsv(nav_path).unwrap_or_else(|| nav_path.with_extension("lsv"));
         let name = dest.file_name().map(|f| f.to_string_lossy().to_string()).unwrap_or_default();
         let part = dest.with_file_name(format!("{name}.part"));
-        crate::safety::before("Nav fixer", &format!("Learned the map into {name}"), &dest);
+        crate::safety::before("Nav fixer", &crate::i18n::Msg::new("tools.navfix.learnedInto", "Wrote the bots' map knowledge to {{name}}").arg("name", &name).en(), &dest);
         std::fs::write(&part, &b).and_then(|_| std::fs::rename(&part, &dest)).map_err(|e| {
             let _ = std::fs::remove_file(&part);
-            format!("The knowledge couldn't be saved in the maps folder ({e}).")
+            crate::i18n::Msg::new("tools.navfix.knowledgeNotSaved", "The knowledge couldn't be saved in the maps folder ({{reason}}).").arg("reason", e).en()
         })?;
         Ok(())
     };

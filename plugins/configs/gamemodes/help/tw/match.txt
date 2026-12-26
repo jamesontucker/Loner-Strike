@@ -1,0 +1,10 @@
+比賽（5v5）
+
+ 先熱身，然後所有人輸入 /ready。刀戰回合決定陣營。
+
+ /ready /notready   所有人準備好後比賽開始
+ /score /match      比分和比賽狀態
+ /stay /switch      刀戰勝方選擇陣營
+ /pause /unpause    隊長和管理員，在下一次凍結時間暫停
+
+/help general  選單與投票

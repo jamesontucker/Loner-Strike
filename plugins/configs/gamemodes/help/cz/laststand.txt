@@ -1,0 +1,8 @@
+LAST STAND
+
+ Ubraň základnu proti vlnám příšer. Nakupuj mezi vlnami, ustupte
+ společně, když padne brána, a oživujte padlé.
+
+ /ls   vlastní nápověda režimu
+
+/help general  menu a hlasování   /help addons  doplňky

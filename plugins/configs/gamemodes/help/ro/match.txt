@@ -1,0 +1,10 @@
+MECI (5v5)
+
+ Încălzire, apoi toată lumea scrie /ready. Runda de cuțite alege părțile.
+
+ /ready /notready   meciul începe când toți sunt gata
+ /score /match      scorul și starea meciului
+ /stay /switch      câștigătorii rundei de cuțite aleg partea
+ /pause /unpause    căpitanii și adminii, la următorul freeze time
+
+/help general  meniul și votul

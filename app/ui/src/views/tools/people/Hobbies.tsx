@@ -9,7 +9,7 @@ import { useMemo, useState } from "react";
 import { BusyButton, Info } from "../../../ui";
 import { sectionLabel } from "../botchat/chatWords";
 import { errorText } from "../common/api";
-import { fmtLanguage, fmtList, fmtNumber, tr, useLang, type Vars } from "../../../i18n";
+import { fmtLanguage, fmtList, fmtNumber, serverText, tr, useLang, type Vars } from "../../../i18n";
 import { NumBox } from "../../../numberSlider";
 import { hobbyUses, hobbyWords, type Catalog, type Hobby, type HobbyEdits, type HobbyUses, type People, type Problem } from "./peopleApi";
 import { archLabel, HOBBY_GROUPS, hobbyGroup, hobbyGroupLabel, hobbyId, hobbyLabel, hobbyModsText, TRAIT_WORDS, word } from "./words";
@@ -195,7 +195,7 @@ export function Hobbies({ people, catalog, problems, saved, ownWords, edits, onC
         <ul className="pp-problems">
           {listProblems.map((p, i) => (
             <li key={i} className={p.error ? "pp-error" : "pp-warning"}>
-              {tr(p.error ? "problemFix" : "problemNote", { text: p.text }, "people")}
+              {tr(p.error ? "problemFix" : "problemNote", { text: serverText(p, "text") }, "people")}
             </li>
           ))}
         </ul>

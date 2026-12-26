@@ -1,0 +1,13 @@
+ZOMBIE ESCAPE
+
+ Ljudi beže ka izlazu sa mape (helikopter, voz, vrata) dok ih
+ zombiji love. Uzvrati knockbackom, drži vrata i ne zaustavljaj se.
+ Kad bekstvo krene, niko se više ne vraća: stigni na vreme
+ ili ostaješ.
+
+ zpmenu  Zombie Plague meni (oružje, itemi)
+
+ Život zombija, knockback i koliko ima prvih zombija
+ su u F3 > Podešavanja meča.
+
+/help general  meni i glasanje   /help addons  dodaci

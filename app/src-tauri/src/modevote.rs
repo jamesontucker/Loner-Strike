@@ -135,7 +135,7 @@ async fn api_set(State(st): State<Shared>, headers: HeaderMap, Json(req): Json<S
     let Some(g) = st.game() else { return bad(crate::i18n::Msg::new("admins.noGameFound", "No game found.").en()) };
     let r = tokio::task::spawn_blocking(move || -> Result<Value, String> {
         let path = g.data.join(FILE);
-        crate::safety::before("Settings", if req.reset { "Reset the mode vote list" } else { "Changed the mode vote list" }, &path);
+        crate::safety::before("Settings", &if req.reset { crate::i18n::Msg::new("modevote.history.reset", "Reset the mode vote list").en() } else { crate::i18n::Msg::new("modevote.history.changed", "Changed the mode vote list").en() }, &path);
         if req.reset {
             match std::fs::remove_file(&path) {
                 Err(e) if e.kind() != std::io::ErrorKind::NotFound => return Err(crate::i18n::Msg::new("modevote.couldntResetTheList", "Couldn't reset the list ({{reason}}).").arg("reason", &e).en()),

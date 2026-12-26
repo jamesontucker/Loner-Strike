@@ -74,9 +74,46 @@ pub fn notes_of(n: &Night) -> Vec<Note> {
     n.extra.get(KEY).and_then(|h| serde_json::from_value(h["notes"].clone()).ok()).unwrap_or_default()
 }
 
-/// The coach says a note in his own words (AI Conversation), from its plain facts; None without
-/// the model, when it's slow or its line was filtered
-fn said(c: &Career, n: &Note, half: bool) -> Option<String> {
+/// The language words kept from before are in (a note's `said_lang`; none: English)
+fn said_lang(l: &str) -> &str {
+    if l.is_empty() {
+        "en"
+    } else {
+        l
+    }
+}
+
+/// Whether words the coach said before, in `lang`, show now: only in the language he speaks now
+/// (the app's, when the model writes it). Otherwise the written note goes, in the app's language.
+fn said_fits(lang: &str, now: Option<&str>) -> bool {
+    now.is_some_and(|n| crate::smartchat::lang::code(said_lang(lang)) == crate::smartchat::lang::code(n))
+}
+
+/// The career as the page gets it (mod.rs view), its coach's notes without words he said in another
+/// language than the one he speaks now (the app's, when AI Conversation's model writes it): the
+/// written note shows instead, translated, and the page asks him again
+pub fn hide_other_words(career: &mut Value) {
+    hide_other_words_in(career, crate::smartchat::coach_lang().as_deref());
+}
+
+fn hide_other_words_in(career: &mut Value, now: Option<&str>) {
+    let Some(nights) = career.get_mut("nights").and_then(Value::as_array_mut) else { return };
+    for n in nights.iter_mut() {
+        for list in ["/result/coach", "/half/notes"] {
+            for x in n.pointer_mut(list).and_then(Value::as_array_mut).into_iter().flatten() {
+                let fits = x.get("said").is_none() || said_fits(x["said_lang"].as_str().unwrap_or(""), now);
+                if let (false, Some(o)) = (fits, x.as_object_mut()) {
+                    o.remove("said");
+                    o.remove("said_lang");
+                }
+            }
+        }
+    }
+}
+
+/// The coach says a note in his own words (AI Conversation), from its plain facts, in `lang`; None
+/// without the model, when it's slow or its line was filtered
+fn said(c: &Career, n: &Note, half: bool, lang: &str) -> Option<String> {
     if n.plain.is_empty() || !crate::smartchat::ready_for_talk() {
         return None;
     }
@@ -101,8 +138,8 @@ fn said(c: &Career, n: &Note, half: bool) -> Option<String> {
         events: vec![crate::smartchat::reply::plain(&n.plain, 160)],
         rude: false,
         lobby: "normal".into(),
-        // (the coach answers in the app's language when the model writes it)
-        lang: crate::smartchat::coach_lang(),
+        // (the coach answers in the app's language: coach_talks)
+        lang: lang.to_string(),
         ..Default::default()
     }
     .tidy();
@@ -132,7 +169,12 @@ pub async fn api_say(State(st): State<Shared>, UrlPath(id): UrlPath<String>, hea
         };
         let Some(n) = c.night(&req.night).cloned() else { return err(crate::i18n::Msg::new("career.noSuchNight", "That night isn't in the career.").en()) };
         let notes = if req.half { notes_of(&n) } else { n.result.as_ref().map(|o| o.coach.clone()).unwrap_or_default() };
-        let words: Vec<Option<String>> = notes.iter().map(|x| x.said.clone().or_else(|| said(&c, x, req.half))).collect();
+        // (words he said before only in the language he speaks now; none when the model is off or
+        // doesn't write the app's language: each note keeps its written words, translated)
+        let lang = crate::smartchat::coach_talks();
+        let now = lang.as_deref();
+        let words: Vec<Option<String>> = notes.iter().map(|x| x.said.clone().filter(|_| said_fits(&x.said_lang, now)).or_else(|| now.and_then(|l| said(&c, x, req.half, l)))).collect();
+        let lang = lang.unwrap_or_default();
         let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
         let mut c = match load_open(&id) {
             Ok(c) => c,
@@ -146,6 +188,7 @@ pub async fn api_say(State(st): State<Shared>, UrlPath(id): UrlPath<String>, hea
                     for (x, w) in list.iter_mut().zip(&words) {
                         if let Some(w) = w {
                             x["said"] = json!(w);
+                            x["said_lang"] = json!(lang);
                         }
                     }
                 }
@@ -154,6 +197,7 @@ pub async fn api_say(State(st): State<Shared>, UrlPath(id): UrlPath<String>, hea
             for (x, w) in o.coach.iter_mut().zip(&words) {
                 if w.is_some() {
                     x.said = w.clone();
+                    x.said_lang = lang.clone();
                 }
             }
         }
@@ -252,7 +296,48 @@ mod tests {
         let c = new_career("c-said", "cstrike", 1);
         let n = Note { kind: "cost".into(), plain: "we lost 3 rounds 5v3".into(), ..Default::default() };
         // (AI Conversation isn't on in tests)
-        assert_eq!(said(&c, &n, true), None);
-        assert_eq!(said(&c, &Note::default(), false), None);
+        assert_eq!(said(&c, &n, true, "en"), None);
+        assert_eq!(said(&c, &Note::default(), false, "de"), None);
+    }
+
+    /// Words the coach said in one language never show in another: a German app whose model doesn't
+    /// write German (Light) shows the written notes, translated, not English he said before; words
+    /// from before 2.0.1 (no language kept) count as English
+    #[test]
+    fn the_coachs_words_show_only_in_the_language_he_speaks_now() {
+        assert!(said_fits("de", Some("de")));
+        assert!(said_fits("uk", Some("ua")));
+        assert!(said_fits("", Some("en")));
+        assert!(!said_fits("", Some("de")));
+        assert!(!said_fits("en", Some("de")));
+        assert!(!said_fits("en", None));
+        assert!(!said_fits("de", None));
+        let note = |said: Option<&str>, lang: &str| json!({"kind": "cost", "key": "coach.x", "args": {}, "rounds": [], "said": said, "said_lang": lang});
+        let mut career = json!({"nights": [
+            {"id": "w1", "result": {"coach": [note(Some("we lost the eco"), "en"), note(Some("wir haben den Eco verloren"), "de"), {"kind": "keep", "key": "coach.y", "args": {}, "rounds": []}]}},
+            {"id": "w2", "half": {"notes": [note(Some("old words"), "")]}}
+        ]});
+        // (German now: the English words go, the German stay, a note without words stays as it is)
+        let mut de = career.clone();
+        hide_other_words_in(&mut de, Some("de"));
+        let coach = &de["nights"][0]["result"]["coach"];
+        assert!(coach[0].get("said").is_none() && coach[0].get("said_lang").is_none(), "{coach}");
+        assert_eq!(coach[1]["said"], "wir haben den Eco verloren");
+        assert_eq!(coach[2]["key"], "coach.y");
+        assert!(de["nights"][1]["half"]["notes"][0].get("said").is_none());
+        // (no model, or one that doesn't write the app's language: no words at all, the written notes)
+        let mut off = career.clone();
+        hide_other_words_in(&mut off, None);
+        assert!(off["nights"][0]["result"]["coach"].as_array().unwrap().iter().all(|x| x.get("said").is_none()));
+        // (English now: English words and words from before stay)
+        hide_other_words_in(&mut career, Some("en"));
+        assert_eq!(career["nights"][0]["result"]["coach"][0]["said"], "we lost the eco");
+        assert!(career["nights"][0]["result"]["coach"][1].get("said").is_none());
+        assert_eq!(career["nights"][1]["half"]["notes"][0]["said"], "old words");
+        // (a note keeps its language in the career file, and one from before reads without it)
+        let n: Note = serde_json::from_value(json!({"kind": "cost", "key": "k", "said": "x"})).unwrap();
+        assert_eq!((n.said.as_deref(), n.said_lang.as_str()), (Some("x"), ""));
+        let n2 = Note { said: Some("y".into()), said_lang: "de".into(), ..Default::default() };
+        assert_eq!(serde_json::to_value(&n2).unwrap()["said_lang"], "de");
     }
 }

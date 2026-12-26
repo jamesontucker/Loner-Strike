@@ -125,7 +125,7 @@ fn sky_file(m: &MapFile, sky: &str, side: &str) -> Option<PathBuf> {
 
 /// (also the map editor's sky picker, tools/editor/parity.rs)
 pub(super) fn sky_png(path: &std::path::Path) -> Result<Vec<u8>, Fail> {
-    let damaged = || Fail::new(StatusCode::UNPROCESSABLE_ENTITY, "That sky picture is damaged.");
+    let damaged = || Fail::new(StatusCode::UNPROCESSABLE_ENTITY, crate::i18n::Msg::new("tools.render.skyDamaged", "That sky picture is damaged.").en());
     if std::fs::metadata(path).map(|md| md.len() > MAX_SKY_FILE).unwrap_or(true) {
         return Err(damaged());
     }
@@ -293,12 +293,12 @@ async fn api_sky(State(st): State<Shared>, Path((name, side)): Path<(String, Str
     let side = side.strip_suffix(".png").unwrap_or(&side).to_ascii_lowercase();
     let r = match find_map(&st, &name) {
         Err(f) => Err(f),
-        Ok(_) if !SIDES.contains(&side.as_str()) => Err(Fail::new(StatusCode::BAD_REQUEST, "That isn't a side of the sky.")),
+        Ok(_) if !SIDES.contains(&side.as_str()) => Err(Fail::new(StatusCode::BAD_REQUEST, crate::i18n::Msg::new("tools.render.notSkySide", "That isn't a side of the sky.").en())),
         Ok((game, name)) => {
             blocking(move || {
                 let m = locate(&game, &name)?;
                 let lite = mapinfo::read_lite(&m.bsp, false)?;
-                let sky = sky_name(&lite.entities).ok_or_else(|| Fail::new(StatusCode::NOT_FOUND, "This map's sky has an odd name."))?;
+                let sky = sky_name(&lite.entities).ok_or_else(|| Fail::new(StatusCode::NOT_FOUND, crate::i18n::Msg::new("tools.render.oddSkyName", "This map's sky has an odd name.").en()))?;
                 let path = sky_file(&m, &sky, &side).ok_or_else(|| Fail::new(StatusCode::NOT_FOUND, "That sky picture isn't on this computer."))?;
                 let bytes = sky_png(&path)?;
                 Ok(Some(Cached { bytes, kind: "image/png", etag: String::new() }))

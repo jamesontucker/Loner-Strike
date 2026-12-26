@@ -248,6 +248,13 @@ fn saved_view(g: &Game, mode: &str) -> Value {
     json!({"mode": mode, "map": map, "bots": bots, "modes": modes(g), "settings": settings, "addons": addons, "addonsets": addonsets, "foundation": foundation})
 }
 
+/// blocked's words as templates the reply middleware recognizes (i18n::annotate)
+#[allow(dead_code)]
+const BLOCKED_TEXTS: [crate::i18n::Msg; 2] = [
+    crate::i18n::Msg::new("saved.remoteOffline", "Changing settings before a game isn't possible for a server on another machine yet. Start the server to change them."),
+    crate::i18n::Msg::new("saved.changeLive", "The game is running now: change it live instead."),
+];
+
 /// Why the saved settings can't be changed from here now, if they can't.
 pub(crate) fn blocked(g: &Game) -> Option<&'static str> {
     if g.remote.is_some() {
@@ -329,7 +336,7 @@ struct SetReq {
 fn place(g: &Game, req: &SetReq) -> Result<std::path::PathBuf, String> {
     let d = defs().iter().find(|d| d.cvar.eq_ignore_ascii_case(&req.cvar) && d.cat != CAT_HIDDEN).ok_or_else(|| crate::i18n::Msg::new("saved.isntSettingHere", "That isn't a setting here.").en())?;
     if !choices(g, d).0.split_whitespace().any(|v| v == req.value) {
-        return Err(format!("{} isn't a choice for {}.", req.value, d.name));
+        return Err(crate::i18n::Msg::new("saved.notAChoice", "{{value}} isn't a choice for {{setting}}.").arg("value", &req.value).arg("setting", &d.name).en());
     }
     match d.scope {
         SC_GLOBAL => Ok(g.data.join("global.cfg")),
@@ -385,7 +392,7 @@ async fn api_saved_addon(State(st): State<Shared>, headers: HeaderMap, Json(req)
         if let Some(on) = req.on {
             // what the plugin writes when one is switched (sounds.rs does the same for Sounds)
             let (txt, plugins) = crate::sounds::write_addons_offline(&read(&ini), &read(&g.data.join("addons.txt")), &req.id, on)?;
-            crate::safety::before("Settings", &format!("Switched the {} add-on", req.id), &g.data.join("addons.txt"));
+            crate::safety::before("Settings", &crate::i18n::Msg::new("saved.history.addon", "Switched the {{addon}} add-on").arg("addon", &req.id).en(), &g.data.join("addons.txt"));
             crate::sys::write_latin1_atomic(&g.data.join("addons.txt"), &txt).map_err(|e| e.to_string())?;
             crate::sys::write_latin1_atomic(&g.dir.join("addons/amxmodx/configs/plugins-gmaddons.ini"), &plugins).map_err(|e| e.to_string())?;
             return Ok(());
@@ -394,7 +401,7 @@ async fn api_saved_addon(State(st): State<Shared>, headers: HeaderMap, Json(req)
         let id = addon_rows(g).into_iter().map(|w| w[0].clone()).find(|i| i.eq_ignore_ascii_case(&req.id)).ok_or_else(|| crate::i18n::Msg::new("sounds.thatAddOnIsntInstalled", "That add-on isn't installed.").en())?;
         let set = addon_sets(g, &id).into_iter().find(|s| s[0].eq_ignore_ascii_case(&cvar)).ok_or_else(|| crate::i18n::Msg::new("saved.isntOneSettings", "That isn't one of its settings.").en())?;
         if !set[2].split_whitespace().any(|v| v == value) || !crate::maps::safe_arg(&value) {
-            return Err(format!("{value} isn't a choice for {}.", set[1]));
+            return Err(crate::i18n::Msg::new("saved.notAChoice", "{{value}} isn't a choice for {{setting}}.").arg("value", &value).arg("setting", &set[1]).en());
         }
         set_cfg_values(&g.data.join(format!("addon_{id}.cfg")), &[(set[0].clone(), value)]).map_err(|e| crate::i18n::Msg::new("crashes.couldntSaveSettingWhy", "Couldn't save the setting ({{reason}}).").arg("reason", &e).en())
     })
@@ -428,7 +435,7 @@ async fn api_saved_reset(State(st): State<Shared>, headers: HeaderMap, Json(req)
             if !path.is_file() {
                 return Ok(());
             }
-            crate::safety::before("Settings", "Reset the shared bot and fun settings", &path);
+            crate::safety::before("Settings", &crate::i18n::Msg::new("saved.history.resetShared", "Reset the shared bot and fun settings").en(), &path);
             crate::sys::write_latin1_atomic(&path, &without_shared(&read(&path))).map_err(|e| crate::i18n::Msg::new("saved.couldntResetWhy", "Couldn't reset them ({{reason}}).").arg("reason", &e).en())
         }
         "mode" => {
@@ -436,7 +443,7 @@ async fn api_saved_reset(State(st): State<Shared>, headers: HeaderMap, Json(req)
             if !crate::maps::safe_arg(&mode) || !known_mode(g, &mode) {
                 return Err(crate::i18n::Msg::new("saved.thatModeIsntInstalled", "That mode isn't installed.").en().into());
             }
-            crate::safety::before("Settings", &format!("Reset the {mode} mode's settings"), &g.data.join(format!("mode_{mode}.cfg")));
+            crate::safety::before("Settings", &crate::i18n::Msg::new("saved.history.resetMode", "Reset the {{mode}} mode's settings").arg("mode", &mode).en(), &g.data.join(format!("mode_{mode}.cfg")));
             match std::fs::remove_file(g.data.join(format!("mode_{mode}.cfg"))) {
                 Err(e) if e.kind() != std::io::ErrorKind::NotFound => Err(crate::i18n::Msg::new("saved.couldntResetWhy", "Couldn't reset them ({{reason}}).").arg("reason", &e).en()),
                 _ => Ok(()),

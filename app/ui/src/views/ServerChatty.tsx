@@ -8,9 +8,9 @@ import { getJson, postJson, useActions } from "../api";
 import type { ServerInfo } from "../types";
 import { Info, LoadError, SectionHead, Skeleton, useToast } from "../ui";
 import { serverText, tr } from "../i18n";
-import { AiConvPanel, LocalModel, ModelChoice, ModelLine, Progress, TryIt, modelInUse, size, useDownloadDone, useDownloadThenOn, useSmartChat, waitsForDownload, type Choice, type Line, type ScInfo } from "./SmarterChat";
+import { AiConvPanel, LocalModel, ModelChoice, ModelLine, Progress, TryIt, modelInUse, failReason, size, useDownloadDone, useDownloadThenOn, useSmartChat, waitsForDownload, type Choice, type Line, type ScInfo } from "./SmarterChat";
 
-type LocalState = { state: "off" | "waiting" | "starting" | "ready" | "failed"; reason: string | null };
+type LocalState = { state: "off" | "waiting" | "starting" | "ready" | "failed"; reason: string | null; model_name?: string; why?: string; retry?: { text: string | null } };
 /** A Linux server's setup while it runs: the script's step and the model download's percent. */
 type Setup = { on: boolean; step: string; percent: number | null };
 type Status = {
@@ -53,7 +53,7 @@ function localLine(st: Status, d: ScInfo, pending: boolean): Line {
   if (!st.enabled) return { text: tr("bots:serverChat.off"), tone: "" };
   if (!modelInUse(d, st.model_id).downloaded) return { text: tr("bots:serverChat.onNoModel"), tone: "err" };
   const s = st.status;
-  if (s?.state === "failed") return { text: tr("bots:smartChat.notWorking", { reason: s.reason ?? "" }), tone: "err" };
+  if (s?.state === "failed") return { text: tr("bots:smartChat.notWorking", { reason: failReason(s) }), tone: "err" };
   if (!st.running) return { text: tr("bots:serverChat.localStopped"), tone: "" };
   if (s?.state === "ready") return { text: tr("bots:smartChat.ready"), tone: "ok" };
   if (s?.state === "starting") return { text: tr("bots:smartChat.starting"), tone: "", spin: true };

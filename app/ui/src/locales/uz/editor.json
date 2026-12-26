@@ -354,7 +354,11 @@
     "compilingName": "Kompilyatsiya: {{name}}",
     "joining": "Kirilmoqda…",
     "noGameTitle": "Kompilyatsiya uchun o‘yin kerak",
-    "noGameNeed": "Karta kompilyatori o‘yinning o‘z teksturalari bilan yig‘adi, pleytest esa kartangizni o‘yinda ochadi, shuning uchun ikkalasiga ham shu kompyuterda Counter-Strike 1.6 yoki Condition Zero kerak. Shu orada kartangizni qurib, saqlashda davom etishingiz mumkin."
+    "noGameNeed": "Karta kompilyatori o‘yinning o‘z teksturalari bilan yig‘adi, pleytest esa kartangizni o‘yinda ochadi, shuning uchun ikkalasiga ham shu kompyuterda Counter-Strike 1.6 yoki Condition Zero kerak. Shu orada kartangizni qurib, saqlashda davom etishingiz mumkin.",
+    "problemCount_one": "{{count}} ta muammo",
+    "problemCount_other": "{{count}} ta muammo",
+    "warningCount_one": "{{count}} ta ogohlantirish",
+    "warningCount_other": "{{count}} ta ogohlantirish"
   },
   "componentPanel": {
     "searchComponents": "Komponentlarni qidirish",
@@ -1005,7 +1009,10 @@
       "path": "Yo‘l",
       "area": "Hudud",
       "spot": "Nuqta"
-    }
+    },
+    "needsTag_one": "yana {{count}} ta kerak",
+    "needsTag_other": "yana {{count}} ta kerak",
+    "readyTag": "tayyor"
   },
   "layout": {
     "whatTheColorsMean": "Ranglar nimani bildiradi",
@@ -1987,7 +1994,7 @@
     "hide": "Yashirish",
     "isolate": "Ajratib ko‘rsatish",
     "delete": "O‘chirish",
-    "mapSettings": "Karta sozlamalari",
+    "mapSettings": "Karta xususiyatlari",
     "mapProperties": "Karta xususiyatlari…",
     "entityReport": "Entity hisoboti…",
     "sky": "Osmon",

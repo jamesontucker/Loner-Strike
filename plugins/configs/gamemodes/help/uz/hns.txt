@@ -1,0 +1,9 @@
+HIDE AND SEEK
+
+ Terroristlar yashirinadi, keyin kontrlar ularni pichoq bilan qidiradi.
+ Yashiringanlarda flashkalar bor; qidiruvchilar yashirinish vaqtida
+ hech narsa ko‘rmaydi.
+
+ /hnshelp   rejimning o‘z yordami
+
+/help general  menyu va ovoz berish   /help addons  qo‘shimchalar

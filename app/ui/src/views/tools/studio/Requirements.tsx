@@ -7,7 +7,7 @@
 import { useEffect, useState } from "react";
 import { get, post } from "../common/api";
 import { BusyButton } from "../../../ui";
-import { serverText, tr } from "../../../i18n";
+import { serverList, serverText, tr } from "../../../i18n";
 
 type Link = { model: "Mod" | "Spray"; id: number; name: string };
 type MapReq = { name: string; source: "base" | "loner" | "community" | "local"; key?: string; have: boolean; warning?: string };
@@ -50,7 +50,7 @@ export function MapPicker({ maps, picked, disabled, onChange }: { maps: MapReq[]
       {picked.length > 0 ? (
         <ul className="st-req-chips" aria-label={tr("studio:requirements.recommendedMaps")}>
           {picked.map((m) => (
-            <li key={m.name} className="st-req-chip" title={m.warning ?? SOURCE[m.source]}>
+            <li key={m.name} className="st-req-chip" title={m.warning ? serverText(m, "warning") : SOURCE[m.source]}>
               {m.name}
               {m.warning && <span className="warn"> !</span>}
               <button type="button" aria-label={tr("studio:a11y.removeName", { name: m.name })} disabled={disabled} onClick={() => onChange(names.filter((x) => x !== m.name))}>
@@ -146,7 +146,7 @@ export function Requirements({ id }: { id: string }) {
           </option>
         ))}
       </select>
-      {r.defaultMap?.warning && <p className="small-note warn">{r.defaultMap.warning}</p>}
+      {r.defaultMap?.warning && <p className="small-note warn">{serverText(r.defaultMap, "warning")}</p>}
       <h4>{tr("studio:requirements.recommendedMaps")}</h4>
       <p className="st-side-help">{tr("studio:requirements.mapsThatSuitTheMode")}</p>
       <MapPicker maps={r.installedMaps} picked={r.maps} disabled={saving} onChange={(maps) => void save({ maps })} />
@@ -206,7 +206,7 @@ export function Requirements({ id }: { id: string }) {
           .filter(Boolean)
           .join(" · ") || tr("studio:requirements.nothingElse")}
       </p>
-      {r.warnings.map((w) => (
+      {serverList(r, "warnings").map((w) => (
         <p key={w} className="small-note warn">
           {w}
         </p>

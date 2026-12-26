@@ -219,7 +219,7 @@ async fn api_shared_add(State(st): State<Shared>, Path(name): Path<String>, h: H
                 }
                 let to = game.dir.join("maps").join(format!("{name}.lsp"));
                 if to.is_file() {
-                    crate::safety::before("Tactics", &format!("Added the plans that came with {name}"), &to);
+                    crate::safety::before("Tactics", &crate::i18n::Msg::new("tools.tacticsmap.history.added", "Added the plans that came with {{name}}").arg("name", &name).en(), &to);
                 }
                 std::fs::create_dir_all(game.dir.join("maps")).map_err(|e| Fail::new(StatusCode::OK, Msg::new("tools.tactics.couldntMakeFolder", "Couldn't make the maps folder ({{reason}}).").arg("reason", e).en()))?;
                 crate::sys::write_atomic(&to, text.as_bytes()).map_err(|e| Fail::new(StatusCode::OK, Msg::new("tools.tactics.couldntSave", "Couldn't save the tactics ({{reason}}).").arg("reason", e).en()))?;

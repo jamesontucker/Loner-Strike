@@ -1,0 +1,10 @@
+WARCRAFT 3
+
+ Irq tanla, XP yig‘ va skilllar, itemlar va ultimate'ni oshir.
+ XP'ing saqlanib qoladi.
+
+ /war3menu     Warcraft 3 menyusi
+ /changerace   boshqa irq tanla
+ /shopmenu     item sotib ol
+
+/help general  menyu va ovoz berish   /help addons  qo‘shimchalar

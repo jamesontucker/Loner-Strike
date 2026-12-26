@@ -5,7 +5,7 @@
 import { StatsExport } from "./StatsExport";
 import { useState } from "react";
 import { postJson, useActions } from "../../api";
-import { useT, type T } from "../../i18n";
+import { serverText, useT, type T } from "../../i18n";
 import { BusyButton, Info, SectionHead, useConfirm, useToast } from "../../ui";
 import { Crest } from "./art";
 import { Portrait } from "./models";
@@ -561,7 +561,7 @@ export function FixtureRow({ f, i, s, you, nm, sim, openTab }: { f: Fixture; i: 
         {openTab && sim && s.running && s.running[0] === i && <button type="button" className="wk-btn wk-small lg-fx-act" onClick={() => goTo(openTab, "night", `match:${i}:${s.running![1]}`)}>{t("week2.watchLive")}</button>}
         {f.score && f.recording && <BusyButton className="wk-btn wk-small lg-fx-act" busy={replay.opening(`f${i}`)} label={t("week2.replay")} busyLabel={t("result.opening")} onClick={() => replay.open(`f${i}`, f.recording!)} />}
       </span>
-      {f.note && !f.score && <span className="career-warn career-fx-note">{t("league.admins", { why: f.note })}</span>}
+      {f.note && !f.score && <span className="career-warn career-fx-note">{t("league.admins", { why: serverText(f, "note") })}</span>}
       {f.score && f.how === "quick" && (f.tries ?? 0) >= 4 && <span className="muted career-fx-note">{t("league.settled")}</span>}
       <span className="muted career-fx-map">{f.map}</span>
     </li>

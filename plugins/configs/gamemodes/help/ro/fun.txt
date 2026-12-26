@@ -1,0 +1,6 @@
+FUN
+
+ Harta așa cum e făcută: butoanele ei (apasă E), teleporturi,
+ arene, atracții și arme. Fără bombă și fără ostatici.
+
+/help general  meniul și votul   /help addons  addon-uri

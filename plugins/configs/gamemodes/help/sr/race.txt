@@ -1,0 +1,12 @@
+TRKE
+
+ Vozi ili trči do cilja, ili odvozi krugove staze. Redosled na
+ cilju je na ekranu; pobednik dobija 3 poena, drugi 2, svi
+ ostali koji stignu do cilja 1.
+
+ /race   poredak
+
+ Krugovi, borbe između trkača i čekanje posle pobednika
+ su u F3 > Podešavanja meča.
+
+/help general  meni i glasanje   /help addons  dodaci

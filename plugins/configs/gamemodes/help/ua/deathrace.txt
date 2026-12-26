@@ -1,13 +1,13 @@
 DEATH RACE
 
- Everyone races the course with a knife. Touch a crate to break it:
- speed, gravity, godmode, health, armor, a grenade or a 3-bullet uzi.
- Keep off the death crates. Freeze, drug and shake crates slow you down.
- The first to press the finish button wins; so does the last runner alive.
+ Усі біжать трасою з ножем. Торкнися ящика, щоб розбити його:
+ швидкість, гравітація, godmode, HP, броня, граната або uzi на 3 патрони.
+ Тримайся подалі від ящиків смерті. Заморозка, наркота й трясіння
+ сповільнюють. Перемагає перший, хто натисне кнопку фінішу, і останній живий.
 
- /checkpoint  back to your checkpoint (with Reincarnation on)
- /respawn     back in the race (with Reincarnation on)
+ /checkpoint  назад на чекпоінт (якщо увімкнено Відродження там, де загинув)
+ /respawn     назад у гонку (якщо увімкнено Відродження там, де загинув)
 
- Respawning and slipstream are in F3 > Match settings.
+ Відродження й сліпстрім - у F3 > Налаштування матчу.
 
-/help general  the menu and voting   /help addons  add-ons
+/help general  меню і голосування   /help addons  доповнення

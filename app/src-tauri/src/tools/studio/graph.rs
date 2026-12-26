@@ -1998,22 +1998,22 @@ pub fn validate_core(g: &Graph) -> Vec<Problem> {
     // weapon is in play (no round, timer or player events: it loads in every mode)
     if !g.mode.weapon.is_empty() {
         if !crate::tools::weapons::valid_name(&g.mode.weapon) {
-            p.push(Problem::err(None, "A weapon's logic names its weapon: small letters, digits and _ (24 at most)."));
+            p.push(Problem::err(None, Msg::new("studio.check.weaponLogicName", "A weapon's logic names its weapon: small letters, digits and _ (24 at most).").en()));
         }
         for n in g.nodes.iter().filter(|n| reg.get(n.kind.as_str()).is_some_and(|d| d.event) && !n.kind.starts_with("wpn.on_") && n.kind != "event.custom") {
-            p.push(Problem::err(Some(&n.id), "A weapon's logic starts from its weapon's events only (On Weapon Fire, On Weapon Hit...): it loads in every mode, so other events would run without the weapon."));
+            p.push(Problem::err(Some(&n.id), Msg::new("studio.check.weaponLogicEvents", "A weapon's logic starts from its weapon's events only (On Weapon Fire, On Weapon Hit...): it loads in every mode, so other events would run without the weapon.").en()));
         }
         if !g.weapons.is_empty() {
-            p.push(Problem::err(None, "A weapon's logic doesn't offer weapons: that's a mode's list."));
+            p.push(Problem::err(None, Msg::new("studio.check.weaponLogicNoWeapons", "A weapon's logic doesn't offer weapons: that's a mode's list.").en()));
         }
         if !g.classes.is_empty() {
-            p.push(Problem::err(None, "A weapon's logic doesn't offer classes: that's a mode's list."));
+            p.push(Problem::err(None, Msg::new("studio.check.weaponLogicNoClasses", "A weapon's logic doesn't offer classes: that's a mode's list.").en()));
         }
     }
     // the classes it offers (Class Studio): words the game knows, class names it can hold
     if !g.classes.is_empty() {
         if let Some(why) = crate::tools::classes::mode_problem(&g.classes) {
-            p.push(Problem::err(None, &format!("Classes: {why}")));
+            p.push(Problem::err(None, Msg::new("studio.check.classes", "The mode's classes: {{text}}").arg("text", &why).en()));
         }
     }
     if !g.mode.uid.is_empty() && !valid_uid(&g.mode.uid) {

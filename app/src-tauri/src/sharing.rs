@@ -23,18 +23,19 @@ pub const GAME_PORT: u16 = 27015;
 const TUNNEL_NAME: &str = "cz-server";
 const PLAYITD: &str = if cfg!(windows) { "playitd.exe" } else { "playitd" };
 
-fn error_words(code: &str) -> Option<&'static str> {
-    Some(match code {
+fn error_words(code: &str) -> Option<String> {
+    let m = match code {
         "RequiresPlayitPremium" | "PublicPortRequiresPlayitPremium" | "RegionRequiresPlayitPremium" => {
-            "playit.gg wants a paid Premium account for this. Use Direct or a virtual LAN instead."
+            crate::i18n::Msg::new("sharing.playitWantsPremium", "playit.gg wants a paid Premium account for this. Use Direct or a virtual LAN instead.")
         }
-        "RequiresVerifiedAccount" => "Verify your email on playit.gg (check your inbox), then press Start sharing again.",
-        "AgentVersionTooOld" => "playit.gg says this copy of playit is too old. Update Loner-Strike to update it.",
-        "AgentNotFound" => "playit.gg doesn't know this computer any more. Disconnect and set it up again.",
-        "CodeExpired" => "The setup link expired. Start again.",
-        "UserRejected" => "Setup was canceled on playit.gg.",
+        "RequiresVerifiedAccount" => crate::i18n::Msg::new("sharing.playitVerifyEmail", "Verify your email on playit.gg (check your inbox), then press Start sharing again."),
+        "AgentVersionTooOld" => crate::i18n::Msg::new("sharing.playitAgentTooOld", "playit.gg says this copy of playit is too old. Update Loner-Strike to update it."),
+        "AgentNotFound" => crate::i18n::Msg::new("sharing.playitAgentNotFound", "playit.gg doesn't know this computer any more. Disconnect and set it up again."),
+        "CodeExpired" => crate::i18n::Msg::new("sharing.playitCodeExpired", "The setup link expired. Start again."),
+        "UserRejected" => crate::i18n::Msg::new("sharing.playitUserRejected", "Setup was canceled on playit.gg."),
         _ => return None,
-    })
+    };
+    Some(m.en())
 }
 
 /// The most a server name can be: Steam's server browser and master list take 64 bytes with the
@@ -92,13 +93,13 @@ fn call(path: &str, body: Value, key: Option<&str>) -> Result<Value, String> {
     if let Some(k) = key {
         req = req.header("Authorization", format!("Agent-Key {k}"));
     }
-    let unreachable = || "Couldn't reach playit.gg. Check your internet connection.".to_string();
+    let unreachable = || crate::i18n::Msg::new("sharing.couldntReachPlayit", "Couldn't reach playit.gg. Check your internet connection.").en();
     let r = req.send().map_err(|_| unreachable())?;
     let code = r.status();
     let text = r.text().map_err(|_| unreachable())?;
     let res: Value = match serde_json::from_str(if text.is_empty() { "{}" } else { &text }) {
         Ok(v) => v,
-        Err(_) if !code.is_success() => return Err(format!("playit.gg answered with an error ({}).", code.as_u16())),
+        Err(_) if !code.is_success() => return Err(crate::i18n::Msg::new("sharing.playitError", "playit.gg answered with an error ({{status}}).").arg("status", code.as_u16()).en()),
         Err(_) => return Err(unreachable()),
     };
     if res["status"] == "success" {
@@ -116,7 +117,7 @@ fn call(path: &str, body: Value, key: Option<&str>) -> Result<Value, String> {
         Value::Null => "None".into(),
         v => v.to_string(),
     };
-    Err(error_words(&code).map(String::from).unwrap_or_else(|| format!("playit.gg said: {code}")))
+    Err(error_words(&code).unwrap_or_else(|| crate::i18n::Msg::new("sharing.playitSaid", "playit.gg said: {{reason}}").arg("reason", &code).en()))
 }
 
 // ---- state -------------------------------------------------------------------------
@@ -407,7 +408,7 @@ impl Sharing {
                 break;
             }
             if step == "UserRejected" {
-                return Err(error_words("UserRejected").unwrap().into());
+                return Err(error_words("UserRejected").unwrap_or_default());
             }
             let next = if step == "WaitingForUser" { "approve" } else { "waiting" };
             self.with_claim(code, |c| {
@@ -423,7 +424,7 @@ impl Sharing {
                 return Err(crate::i18n::Msg::new("sharing.theSetupLinkExpiredStart", "The setup link expired. Start again.").en().into());
             }
             match call("/claim/exchange", json!({"code": code}), None) {
-                Ok(d) => break d["secret_key"].as_str().map(String::from).ok_or("playit.gg sent no key.")?,
+                Ok(d) => break d["secret_key"].as_str().map(String::from).ok_or_else(|| crate::i18n::Msg::new("sharing.playitNoKey", "playit.gg sent no key.").en())?,
                 Err(e) if e.contains("NotAccepted") || e.contains("NotSetup") => std::thread::sleep(Duration::from_secs(2)),
                 Err(e) => return Err(e),
             }
@@ -492,7 +493,7 @@ impl Sharing {
     pub fn start(self: &Arc<Self>) -> Result<(), String> {
         let key = self.key().ok_or_else(|| crate::i18n::Msg::new("sharing.setUpPlayitGg", "Set up playit.gg first.").en())?;
         let Some(binary) = self.binary() else {
-            return Err("playit isn't installed with the app.".into());
+            return Err(crate::i18n::Msg::new("sharing.playitMissing", "playit isn't installed with the app.").en());
         };
         let gen = {
             let mut run = self.run.lock().unwrap();
@@ -588,7 +589,7 @@ impl Sharing {
                 }
                 Err(e) => {
                     drop(run);
-                    return self.fail(gen, format!("Couldn't start playit ({e})."));
+                    return self.fail(gen, crate::i18n::Msg::new("sharing.playitDidntStart", "Couldn't start playit ({{reason}}).").arg("reason", &e).en());
                 }
             }
         };
@@ -604,7 +605,7 @@ impl Sharing {
                 let exited = run.proc.as_mut().map(|p| !matches!(p.try_wait(), Ok(None))).unwrap_or(true);
                 if exited {
                     drop(run);
-                    return self.fail(gen, format!("playit stopped unexpectedly. Details are in {}.", self.log_file.display()));
+                    return self.fail(gen, crate::i18n::Msg::new("sharing.playitStopped", "playit stopped unexpectedly. Details are in {{path}}.").arg("path", self.log_file.display()).en());
                 }
             }
             match self.find_tunnel(key) {
@@ -661,11 +662,11 @@ impl Sharing {
             run.error.clear();
         } else if let Some(r) = reasons.first() {
             run.error = match r.as_str() {
-                "PublicAllocationPending" => "playit.gg is still picking an address. This can take a minute.".into(),
-                "AgentOverLimit" => "Your playit.gg account has too many computers connected. Remove an old one on playit.gg.".into(),
-                "AgentDisabled" => "This computer is turned off on playit.gg. Turn it back on there.".into(),
-                "TunnelDisabled" => "Sharing for this game is turned off on playit.gg. Turn it back on there.".into(),
-                other => format!("playit.gg says: {other}. Stop sharing and start it again."),
+                "PublicAllocationPending" => crate::i18n::Msg::new("sharing.playitPickingAddress", "playit.gg is still picking an address. This can take a minute.").en(),
+                "AgentOverLimit" => crate::i18n::Msg::new("sharing.playitTooManyComputers", "Your playit.gg account has too many computers connected. Remove an old one on playit.gg.").en(),
+                "AgentDisabled" => crate::i18n::Msg::new("sharing.playitComputerOff", "This computer is turned off on playit.gg. Turn it back on there.").en(),
+                "TunnelDisabled" => crate::i18n::Msg::new("sharing.playitTunnelOff", "Sharing for this game is turned off on playit.gg. Turn it back on there.").en(),
+                other => crate::i18n::Msg::new("sharing.playitSaysRestart", "playit.gg says: {{reason}}. Stop sharing and start it again.").arg("reason", other).en(),
             };
         }
     }

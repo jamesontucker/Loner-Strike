@@ -354,7 +354,11 @@
     "compilingName": "Хөрвүүлж байна: {{name}}",
     "joining": "Нэгдэж байна…",
     "noGameTitle": "Хөрвүүлэхэд тоглоом хэрэгтэй",
-    "noGameNeed": "Мапын хөрвүүлэгч тоглоомын өөрийн текстураар бүтээдэг, Плейтест мапыг тоглоомд нээдэг тул хоёуланд нь энэ компьютер дээр Counter-Strike 1.6 эсвэл Condition Zero хэрэгтэй. Энэ хооронд мапаа бүтээж, хадгалж болно."
+    "noGameNeed": "Мапын хөрвүүлэгч тоглоомын өөрийн текстураар бүтээдэг, Плейтест мапыг тоглоомд нээдэг тул хоёуланд нь энэ компьютер дээр Counter-Strike 1.6 эсвэл Condition Zero хэрэгтэй. Энэ хооронд мапаа бүтээж, хадгалж болно.",
+    "problemCount_one": "{{count}} асуудал",
+    "problemCount_other": "{{count}} асуудал",
+    "warningCount_one": "{{count}} анхааруулга",
+    "warningCount_other": "{{count}} анхааруулга"
   },
   "componentPanel": {
     "searchComponents": "Компонент хайх",
@@ -1005,7 +1009,10 @@
       "path": "Зам",
       "area": "Бүс",
       "spot": "Цэг"
-    }
+    },
+    "needsTag_one": "{{count}} хэрэгтэй",
+    "needsTag_other": "{{count}} хэрэгтэй",
+    "readyTag": "бэлэн"
   },
   "layout": {
     "whatTheColorsMean": "Өнгөнүүд юуг илэрхийлэх",
@@ -1987,7 +1994,7 @@
     "hide": "Нуух",
     "isolate": "Тусгаарлах",
     "delete": "Устгах",
-    "mapSettings": "Мапын тохиргоо",
+    "mapSettings": "Мапын шинж чанар",
     "mapProperties": "Мапын шинж чанар…",
     "entityReport": "Энтитийн тайлан…",
     "sky": "Тэнгэр",

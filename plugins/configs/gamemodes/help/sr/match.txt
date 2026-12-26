@@ -1,0 +1,10 @@
+MEČ (5v5)
+
+ Zagrevanje, pa svi kucaju /ready. Nož runda bira strane.
+
+ /ready /notready   meč počinje kad su svi spremni
+ /score /match      rezultat i stanje meča
+ /stay /switch      pobednici nož runde biraju stranu
+ /pause /unpause    kapiteni i admini, u sledećem freeze timeu
+
+/help general  meni i glasanje

@@ -916,6 +916,13 @@ pub(crate) fn current_mode(g: &crate::game::Game) -> String {
 
 /// A server on another machine whose files couldn't be reached just now.
 const REMOTE_MODE_SETTINGS: &str = "Couldn't reach the server's machine to read that mode's settings. Try again in a moment.";
+/// REMOTE_MODE_SETTINGS and the AUR update note as templates the reply middleware recognizes
+/// (i18n::annotate)
+#[allow(dead_code)]
+const TEXTS: [crate::i18n::Msg; 2] = [
+    crate::i18n::Msg::new("appApi.remoteModeSettings", "Couldn't reach the server's machine to read that mode's settings. Try again in a moment."),
+    crate::i18n::Msg::new("appApi.aurUpdate", "This copy of Loner-Strike came from the AUR, so update it with your AUR helper (for example yay -Syu), or download the AppImage from lonerstrike.com."),
+];
 
 /// The one-shot start file in the game folder (see api_launch); gamemodes.sma empties it.
 const START_CFG: &str = "loner_start.cfg";
@@ -1096,7 +1103,7 @@ fn start_in(g: &crate::game::Game, mode: &str, map: Option<&str>, settings: &std
     for (k, v) in settings {
         let Some((_, is_global, allowed)) = START_SETTINGS.iter().find(|(c, _, _)| c == k) else { continue };
         if !allowed.contains(&v.as_str()) {
-            return Err(format!("{v} isn't a value for {k}."));
+            return Err(crate::i18n::Msg::new("tools.playercfg.badValue", "{{value}} isn't a value for {{name}}.").arg("value", v).arg("name", k).en());
         }
         if *is_global { global.push((k.clone(), v.clone())) } else { own.push((k.clone(), v.clone())) };
     }

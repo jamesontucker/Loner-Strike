@@ -139,21 +139,34 @@ pub fn ported_from(rights: &Value) -> Option<String> {
 pub fn verdict(rights: &Value) -> (&'static str, String) {
     let line = |k: &str| rights["checklist"][k].as_str().unwrap_or("ask").to_string();
     let (gb, other) = (line("parts_gb"), line("parts_other"));
-    let name = rights["name"].as_str().filter(|n| !n.is_empty()).unwrap_or("This download");
-    let by = rights["submitter"]["name"].as_str().filter(|n| !n.is_empty()).map(|n| format!(" by {n}")).unwrap_or_default();
+    // (the download's name goes in as {{text}}: "This download" when it has none, translated too)
+    use crate::i18n::Msg;
+    let name = rights["name"].as_str().filter(|n| !n.is_empty()).map(str::to_string).unwrap_or_else(|| Msg::new("tools.credits.thisDownload", "This download").en());
+    let by = rights["submitter"]["name"].as_str().filter(|n| !n.is_empty()).map(str::to_string);
+    // one message with " by <who>" and one without, for each verdict
+    let say = |with: Msg, without: Msg| match &by {
+        Some(who) => with.arg("text", &name).arg("author", who).en(),
+        None => without.arg("text", &name).en(),
+    };
     if let Some(c) = ported_from(rights).filter(|c| DEFINITE_NO.contains(&c.as_str())) {
-        return ("no", format!("{name}{by} is ported from {c}'s content, which GameBanana never allows. Leave it out, or record that you have permission."));
+        return (
+            "no",
+            say(
+                Msg::new("tools.credits.portedBy", "{{text}} by {{author}} is ported from {{source}}'s content, which GameBanana never allows. Leave it out, or record that you have permission.").arg("source", &c),
+                Msg::new("tools.credits.ported", "{{text}} is ported from {{source}}'s content, which GameBanana never allows. Leave it out, or record that you have permission.").arg("source", &c),
+            ),
+        );
     }
     if gb == "no" || other == "no" {
-        return ("no", format!("{name}{by} says you may not use parts of it in something you share. Leave it out, or ask them and record that you have permission."));
+        return ("no", say(Msg::new("tools.credits.mayNotBy", "{{text}} by {{author}} says you may not use parts of it in something you share. Leave it out, or ask them and record that you have permission."), Msg::new("tools.credits.mayNot", "{{text}} says you may not use parts of it in something you share. Leave it out, or ask them and record that you have permission.")));
     }
     if gb == "yes" && other == "yes" {
-        return ("ok", format!("{name}{by} lets you use parts of it in something you share, with credit."));
+        return ("ok", say(Msg::new("tools.credits.mayBy", "{{text}} by {{author}} lets you use parts of it in something you share, with credit."), Msg::new("tools.credits.may", "{{text}} lets you use parts of it in something you share, with credit.")));
     }
     if gb == "only_if_same" || other == "only_if_same" {
-        return ("ask", format!("{name}{by} allows it only if you offer the same rights. Check its terms, or ask them and record that you have permission."));
+        return ("ask", say(Msg::new("tools.credits.sameRightsBy", "{{text}} by {{author}} allows it only if you offer the same rights. Check its terms, or ask them and record that you have permission."), Msg::new("tools.credits.sameRights", "{{text}} allows it only if you offer the same rights. Check its terms, or ask them and record that you have permission.")));
     }
-    ("ask", format!("{name}{by} uses GameBanana's default terms: ask first before using it in a map you share. Ask them, then mark it Permission granted with a note."))
+    ("ask", say(Msg::new("tools.credits.defaultTermsBy", "{{text}} by {{author}} uses GameBanana's default terms: ask first before using it in a map you share. Ask them, then mark it Permission granted with a note."), Msg::new("tools.credits.defaultTerms", "{{text}} uses GameBanana's default terms: ask first before using it in a map you share. Ask them, then mark it Permission granted with a note.")))
 }
 
 // ---- where a file came from ---------------------------------------------------------------------
@@ -365,7 +378,7 @@ pub fn asset_answer(a: &Asset) -> Value {
         "licence": if a.licence.is_empty() { Value::Null } else { json!(a.licence) },
         "ported": !a.ported.is_empty(),
         "verdict": verdict,
-        "why": if a.permission.as_ref().is_some_and(|p| p.granted) { format!("Permission recorded: {}", a.permission.as_ref().map(|p| p.note.clone()).unwrap_or_default()) } else { a.why.clone() },
+        "why": if a.permission.as_ref().is_some_and(|p| p.granted) { crate::i18n::Msg::new("tools.credits.permissionRecorded", "Permission recorded: {{note}}").arg("note", a.permission.as_ref().map(|p| p.note.clone()).unwrap_or_default()).en() } else { a.why.clone() },
         "permission": a.permission,
     })
 }
@@ -430,7 +443,7 @@ pub fn resolve(rel: &str, sha: &str, stock: bool, ctx: &Ctx) -> Asset {
     if stock {
         a.source = "stock".into();
         a.verdict = "none".into();
-        a.why = "Every player has it already; it isn't shipped or credited.".into();
+        a.why = crate::i18n::Msg::new("tools.credits.stock", "Every player has it already; it isn't shipped or credited.").en();
         return a;
     }
     let gb = ctx.by_path.get(&low).or_else(|| ctx.by_sha.get(sha)).filter(|r| r["page"].is_string());
@@ -446,7 +459,9 @@ pub fn resolve(rel: &str, sha: &str, stock: bool, ctx: &Ctx) -> Asset {
         let (v, why) = if r["checklist"].as_object().is_some_and(|c| !c.is_empty()) {
             verdict(r)
         } else {
-            ("ask", format!("{} was installed before Loner-Strike kept downloads' terms. Check its page, then mark it Permission granted if it says you may.", if a.name.is_empty() { "This file" } else { &a.name }))
+            // (the name goes in as {{text}}: "This file" when it has none, translated too)
+            let name = if a.name.is_empty() { crate::i18n::Msg::new("tools.credits.thisFile", "This file").en() } else { a.name.clone() };
+            ("ask", crate::i18n::Msg::new("tools.credits.installedBefore", "{{text}} was installed before Loner-Strike kept downloads' terms. Check its page, then mark it Permission granted if it says you may.").arg("text", name).en())
         };
         a.verdict = v.into();
         a.why = why;
@@ -460,14 +475,14 @@ pub fn resolve(rel: &str, sha: &str, stock: bool, ctx: &Ctx) -> Asset {
         // the creation's own credits for this file, else its creator
         a.authors = credits.iter().find(|c| c.files.iter().any(|f| f.eq_ignore_ascii_case(rel))).map(|c| c.authors.clone()).unwrap_or_else(|| authors_of(who));
         a.verdict = "ok".into();
-        a.why = "Shared on Loner-Strike Community; its creator is credited.".into();
+        a.why = crate::i18n::Msg::new("tools.credits.community", "Shared on Loner-Strike Community; its creator is credited.").en();
         a.permission = noted(&a.page);
         return a;
     }
     if ctx.mine.contains(sha) {
         a.source = "mine".into();
         a.verdict = "none".into();
-        a.why = "Your own file.".into();
+        a.why = crate::i18n::Msg::new("tools.credits.mine", "Your own file.").en();
         return a;
     }
     if let Some(n) = noted(&format!("sha:{sha}")) {
@@ -475,13 +490,13 @@ pub fn resolve(rel: &str, sha: &str, stock: bool, ctx: &Ctx) -> Asset {
         a.page = n.page.clone();
         a.authors = n.authors.clone();
         a.verdict = "ok".into();
-        a.why = "Credited by you.".into();
+        a.why = crate::i18n::Msg::new("tools.credits.creditedByYou", "Credited by you.").en();
         a.permission = Some(n);
         return a;
     }
     a.source = "unknown".into();
     a.verdict = "ask".into();
-    a.why = "Loner-Strike doesn't know where this file is from. Add a credit for whoever made it (or mark it as yours).".into();
+    a.why = crate::i18n::Msg::new("tools.credits.unknown", "Loner-Strike doesn't know where this file is from. Add a credit for whoever made it (or mark it as yours).").en();
     a
 }
 
@@ -659,7 +674,7 @@ async fn api_asset(State(st): State<Shared>, axum::extract::Query(q): axum::extr
     run(move || {
         let rel = clean_rel(&q.path).ok_or_else(|| crate::i18n::Msg::new("tools.credits.isntFilePath", "That isn't a file path.").en())?;
         if q.folder == "project" {
-            let a = Asset { rel, source: "mine".into(), verdict: "none".into(), why: "A file next to your map project: yours.".into(), checklist: json!({}), ..Default::default() };
+            let a = Asset { rel, source: "mine".into(), verdict: "none".into(), why: crate::i18n::Msg::new("tools.credits.nextToProject", "A file next to your map project: yours.").en(), checklist: json!({}), ..Default::default() };
             return Ok(asset_answer(&a));
         }
         const FOLDERS: [&str; 6] = ["cstrike", "czero", "valve", "cstrike_downloads", "czero_downloads", "valve_downloads"];

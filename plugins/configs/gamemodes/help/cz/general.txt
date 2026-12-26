@@ -1,0 +1,23 @@
+MENU REŽIMŮ - zmáčkni F3 nebo napiš /gm
+
+ Předvolby, herní režim, mapy, boti, pravidla zápasu, efekty,
+ hráči, doplňky a menu AMX Mod X.
+ F4: rychlé akce (restart kola, boti, respawn, uložení místa).
+
+CHAT
+ /help            nápověda k tomuhle režimu
+ /help addons     doplňky     /help career   Tour of Duty
+ rtv              hlasování o nové mapě (a režimu)
+ rtm              hlasování o jiném režimu
+ nominate <mapa>, nominatemode <režim>   navrhni do hlasování
+ /rank /top15 /statsme   statistiky     /hp   kdo tě zabil
+ /welcome         uvítací stránka serveru
+
+TRÉNINK
+ F4 > Uložit moje místo / Zpět na uložené místo
+ Zábava a efekty > Respawnout mě hned, Nekonečné peníze
+ Boti > Mírumilovní boti (nehýbou se a nestřílí)
+
+BOTI NA MAPĚ STOJÍ NA MÍSTĚ?
+ Mapa ještě nemá navigaci botů: Mapy > Nástroje navigace botů >
+ Naučit boty tuhle mapu. Mapy s * v seznamu ji ještě potřebují.

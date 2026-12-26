@@ -181,19 +181,15 @@ fn connect(r: &RemoteInfo) -> Result<Session, String> {
     };
     auth.map_err(|e| {
         if first.contains("ENCRYPTED") || e.message().contains("passphrase") {
-            "That key has a passphrase, which isn't supported yet. Make a key without one for the server.".to_string()
+            crate::i18n::Msg::new("remote.keyPassphrase", "That key has a passphrase, which isn't supported yet. Make a key without one for the server.").en()
         } else {
-            format!(
-                "The server didn't accept the key for {} ({}). Check the user name{} and that this key was added to the server.",
-                r.user,
-                e.message(),
-                // the usual mix-up: hosts differ in which account they give you
-                match r.user.as_str() {
-                    "ubuntu" => " (Hetzner, DigitalOcean and Vultr use root)",
-                    "root" => " (Oracle and AWS use ubuntu)",
-                    _ => "",
-                }
-            )
+            // the usual mix-up: hosts differ in which account they give you
+            let m = match r.user.as_str() {
+                "ubuntu" => crate::i18n::Msg::new("remote.keyRefusedUbuntu", "The server didn't accept the key for {{user}} ({{reason}}). Check the user name (Hetzner, DigitalOcean and Vultr use root) and that this key was added to the server."),
+                "root" => crate::i18n::Msg::new("remote.keyRefusedRoot", "The server didn't accept the key for {{user}} ({{reason}}). Check the user name (Oracle and AWS use ubuntu) and that this key was added to the server."),
+                _ => crate::i18n::Msg::new("remote.keyRefused", "The server didn't accept the key for {{user}} ({{reason}}). Check the user name and that this key was added to the server."),
+            };
+            m.arg("user", &r.user).arg("reason", e.message()).en()
         }
     })?;
     if !s.authenticated() {
@@ -260,7 +256,7 @@ pub fn probe(r: &RemoteInfo) -> Result<(String, bool, String), String> {
 /// Is this really the machine? Its key must match what this computer's SSH has on
 /// record for it (~/.ssh/known_hosts) and what the app saved the first time.
 fn check_identity(s: &Session, r: &RemoteInfo) -> Result<(), String> {
-    const CHANGED: &str = "The server's identity has changed since this computer last connected, so the app won't connect. If you rebuilt the machine, run ssh-keygen -R with its address, then delete this server in Loner-Strike and make it again with New server. Otherwise don't connect: someone may be intercepting the connection.";
+    const CHANGED: crate::i18n::Msg = crate::i18n::Msg::new("remote.identityChanged", "The server's identity has changed since this computer last connected, so the app won't connect. If you rebuilt the machine, run ssh-keygen -R with its address, then delete this server in Loner-Strike and make it again with New server. Otherwise don't connect: someone may be intercepting the connection.");
     let (key, _) = s.host_key().ok_or_else(|| crate::i18n::Msg::new("remote.serverDidntIdentifyItself", "The server didn't identify itself.").en())?;
     if let Some(kh) = dirs::home_dir().and_then(|home| known_hosts(s, &home)) {
         if let ssh2::CheckResult::Mismatch = kh.check_port(&r.host, r.ssh_port, key) {
@@ -1929,6 +1925,25 @@ sudo systemctl enable --now lonerstrike-logs.timer >/dev/null 2>&1 || true
         )
     };
 }
+
+/// What the setup scripts here say when they fail (`fail "..."` / `echo "@@FAIL ..."`): templates
+/// the reply middleware recognizes (i18n::annotate) when a job's error is one of them, byte for byte
+/// what the script prints with the shell's values in the placeholders
+#[allow(dead_code)]
+const SCRIPT_TEXTS: [crate::i18n::Msg; 12] = [
+    crate::i18n::Msg::new("remote.script.checksum", "{{file}} didn't match its checksum."),
+    crate::i18n::Msg::new("remote.script.download", "Couldn't download {{file}}."),
+    crate::i18n::Msg::new("remote.script.noMetamodPlugins", "Metamod's plugins.ini is missing on the server ({{path}}). Repair the server (Update server files) and try again."),
+    crate::i18n::Msg::new("remote.script.notDebian", "Only Ubuntu and Debian are supported. Reinstall the machine with Ubuntu 24.04 at your provider."),
+    crate::i18n::Msg::new("remote.script.noSudo", "The user {{user}} can't use sudo without a password, which setup needs. Use the root user instead, or give this user sudo without a password."),
+    crate::i18n::Msg::new("remote.script.notX86", "This machine is {{arch}}. The Counter-Strike server only runs on x86 (AMD or Intel) machines."),
+    crate::i18n::Msg::new("remote.script.oldGlibc", "This machine's Linux is too old for the server (glibc {{version}}). It needs Ubuntu 22.04, Debian 12 or newer: reinstall the machine with Ubuntu 24.04 at your provider."),
+    crate::i18n::Msg::new("remote.script.valveUnfinished", "Valve's download didn't finish. Try again in a while."),
+    crate::i18n::Msg::new("remote.script.landlockUnknown", "Couldn't ask this machine's kernel whether it has Landlock, so its service wasn't changed. Try again."),
+    crate::i18n::Msg::new("remote.script.syscallsUnknown", "Couldn't ask systemd which system calls it knows, so its service wasn't changed. Try again."),
+    crate::i18n::Msg::new("remote.script.syscallsUnclear", "systemd's answer about system calls wasn't clear, so its service wasn't changed. Try again."),
+    crate::i18n::Msg::new("remote.script.landlockUnclear", "The kernel's answer about Landlock wasn't clear, so its service wasn't changed. Try again."),
+];
 
 /// Sets up the machine and the server (safe to run again): the 32-bit libraries the
 /// server needs, the game ports in the machine's own firewall, SteamCMD and Valve's

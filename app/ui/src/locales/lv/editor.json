@@ -365,7 +365,13 @@
     "compilingName": "Kompilē {{name}}",
     "joining": "Pievienojas…",
     "noGameTitle": "Kompilēšanai vajag spēli",
-    "noGameNeed": "Karšu kompilators būvē ar pašas spēles tekstūrām, un testēšana atver tavu karti spēlē, tāpēc abiem šajā datorā vajag Counter-Strike 1.6 vai Condition Zero. Pa to laiku vari turpināt būvēt un saglabāt savu karti."
+    "noGameNeed": "Karšu kompilators būvē ar pašas spēles tekstūrām, un testēšana atver tavu karti spēlē, tāpēc abiem šajā datorā vajag Counter-Strike 1.6 vai Condition Zero. Pa to laiku vari turpināt būvēt un saglabāt savu karti.",
+    "problemCount_zero": "{{count}} problēmas",
+    "problemCount_one": "{{count}} problēma",
+    "problemCount_other": "{{count}} problēmas",
+    "warningCount_zero": "{{count}} brīdinājumi",
+    "warningCount_one": "{{count}} brīdinājums",
+    "warningCount_other": "{{count}} brīdinājumi"
   },
   "componentPanel": {
     "searchComponents": "Meklēt komponentus",
@@ -1041,7 +1047,11 @@
       "path": "Ceļš",
       "area": "Zona",
       "spot": "Vieta"
-    }
+    },
+    "needsTag_zero": "vajag {{count}}",
+    "needsTag_one": "vajag {{count}}",
+    "needsTag_other": "vajag {{count}}",
+    "readyTag": "gatavs"
   },
   "layout": {
     "whatTheColorsMean": "Ko nozīmē krāsas",
@@ -2047,7 +2057,7 @@
     "hide": "Paslēpt",
     "isolate": "Izolēt",
     "delete": "Dzēst",
-    "mapSettings": "Kartes iestatījumi",
+    "mapSettings": "Kartes īpašības",
     "mapProperties": "Kartes īpašības…",
     "entityReport": "Entītiju pārskats…",
     "sky": "Debesis",

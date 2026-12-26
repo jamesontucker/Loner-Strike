@@ -1,0 +1,8 @@
+TOUR OF DUTY（Condition Zero）
+
+ ミッションパックは Condition Zero の Tour of Duty 画面で選びます。
+ ミッション中はゲームモードが自動で一時停止し、通常のゲームを
+ 遊ぶと元に戻ります。
+ F3 のボット設定はミッションにも適用されます。
+
+/help general  メニューと投票

@@ -746,7 +746,7 @@
     "opening": "Otváranie…",
     "saveFirst": "Najprv ulož zbraň.",
     "graphName": "Logika {{name}}",
-    "madeWith": "{{name}} prichádza s logickým grafom: otvor ho cez „Upraviť v Štúdiu herných režimov“ a skompiluj ho tam.",
+    "madeWith": "{{name}} má logický graf: otvor ho cez „Upraviť v Štúdiu herných režimov“ a skompiluj ho tam.",
     "unreadable": "Logiku tejto zbrane sa nepodarilo prečítať. Nič sa nezmenilo.",
     "damaged": "Súbor logiky tejto zbrane ({{id}}) je poškodený. Nič sa nezmenilo: oprav ho alebo odstráň v Štúdiu herných režimov.",
     "others": "Logika zbrane {{other}} už má tento názov: názvy oboch zbraní sa začínajú rovnakými 20 písmenami. Jednu z nich premenuj.",

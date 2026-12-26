@@ -262,15 +262,15 @@ async fn api_save(State(st): State<Shared>, h: HeaderMap, Json(req): Json<CardRe
     if !crate::panel_api::from_panel(&h) {
         return forbidden();
     }
-    let Some(app) = st.app.get().cloned() else { return err("Saving pictures needs the Loner-Strike window.") };
+    let Some(app) = st.app.get().cloned() else { return err(crate::i18n::Msg::new("share.saveNeedsWindow", "Saving pictures needs the Loner-Strike window.").en()) };
     blocking(move || {
         let Made { png, file: name, .. } = make(req)?;
         let Some(dest) = app.dialog().file().set_title("Save the card").set_file_name(&name).add_filter("PNG picture", &["png"]).blocking_save_file() else {
             return Ok(json!({"cancelled": true}));
         };
         let dest = dest.into_path().map_err(|e| e.to_string())?;
-        std::fs::write(&dest, png).map_err(|e| format!("Couldn't save it: {e}"))?;
-        Ok(json!({"ok": true, "message": format!("Saved {}.", dest.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default())}))
+        std::fs::write(&dest, png).map_err(|e| crate::i18n::Msg::new("tools.assets.couldntSaveWhy", "Couldn't save it: {{reason}}").arg("reason", e).en())?;
+        Ok(json!({"ok": true, "message": crate::i18n::Msg::new("tools.assets.saved", "Saved {{file}}.").arg("file", dest.file_name().map(|n| n.to_string_lossy().to_string()).unwrap_or_default()).en()}))
     })
     .await
 }
@@ -282,7 +282,7 @@ async fn api_copy(h: HeaderMap, Json(req): Json<CardReq>) -> Reply {
     blocking(move || {
         let png = make(req)?.png;
         native::copy_png(&png)?;
-        Ok(json!({"ok": true, "message": "Copied the picture. Paste it into a post or a chat."}))
+        Ok(json!({"ok": true, "message": crate::i18n::Msg::new("share.copied", "Copied the picture. Paste it into a post or a chat.").en()}))
     })
     .await
 }
@@ -300,7 +300,7 @@ async fn api_os_share(State(st): State<Shared>, h: HeaderMap, Json(req): Json<Os
     if !crate::panel_api::from_panel(&h) {
         return forbidden();
     }
-    let Some(app) = st.app.get().cloned() else { return err("Sharing needs the Loner-Strike window.") };
+    let Some(app) = st.app.get().cloned() else { return err(crate::i18n::Msg::new("share.sheetNeedsWindow", "Sharing needs the Loner-Strike window.").en()) };
     blocking(move || {
         let Made { png, file: name, .. } = make(req.card)?;
         // the file the sheet hands on: in a folder of its own, replaced each time
@@ -329,14 +329,14 @@ async fn api_hook(h: HeaderMap, Json(req): Json<HookReq>) -> Reply {
         let file = hook_file();
         if req.url.trim().is_empty() {
             let _ = std::fs::remove_file(&file);
-            return Ok(json!({"ok": true, "discord": false, "message": "Removed the Discord webhook."}));
+            return Ok(json!({"ok": true, "discord": false, "message": crate::i18n::Msg::new("share.hookRemoved", "Removed the Discord webhook.").en()}));
         }
         let url = crate::webstatus::clean_hook(&req.url)?;
         if let Some(d) = file.parent() {
             std::fs::create_dir_all(d).map_err(|e| e.to_string())?;
         }
         crate::sys::write_private(&file, url.as_bytes()).map_err(|e| e.to_string())?;
-        Ok(json!({"ok": true, "discord": true, "message": "Saved. Cards go to that channel when you press Post to Discord."}))
+        Ok(json!({"ok": true, "discord": true, "message": crate::i18n::Msg::new("share.hookSaved", "Saved. Cards go to that channel when you press Post to Discord.").en()}))
     })
     .await
 }
@@ -353,7 +353,7 @@ async fn api_post(h: HeaderMap, Json(req): Json<PostReq>) -> Reply {
         return forbidden();
     }
     blocking(move || {
-        let Some(url) = hook() else { return Err("Set your Discord webhook first (Share settings, Discord).".into()) };
+        let Some(url) = hook() else { return Err(crate::i18n::Msg::new("share.noHook", "Set your Discord webhook first (Share settings, Discord).").en()) };
         let p = private_here(req.card.show_name.unwrap_or(true));
         let (card, _) = cleaned(req.card, &p);
         let name = clean_file_name(&card, &p);
@@ -368,13 +368,13 @@ async fn api_post(h: HeaderMap, Json(req): Json<PostReq>) -> Reply {
             .timeout(std::time::Duration::from_secs(60))
             .body(body)
             .send()
-            .map_err(|_| "Couldn't reach Discord. Check your connection and try again.".to_string())?;
+            .map_err(|_| crate::i18n::Msg::new("share.discordUnreachable", "Couldn't reach Discord. Check your connection and try again.").en())?;
         match r.status().as_u16() {
-            200..=299 => Ok(json!({"ok": true, "message": "Posted to Discord."})),
-            401 | 403 | 404 => Err("Discord didn't take it: the webhook was deleted or its link is wrong. Set it again in Share settings.".into()),
-            413 => Err("Discord says the picture is too big.".into()),
-            429 => Err("Discord asks to slow down. Try again in a minute.".into()),
-            s => Err(format!("Discord didn't take it (error {s}).")),
+            200..=299 => Ok(json!({"ok": true, "message": crate::i18n::Msg::new("share.posted", "Posted to Discord.").en()})),
+            401 | 403 | 404 => Err(crate::i18n::Msg::new("share.hookGone", "Discord didn't take it: the webhook was deleted or its link is wrong. Set it again in Share settings.").en()),
+            413 => Err(crate::i18n::Msg::new("share.tooBig", "Discord says the picture is too big.").en()),
+            429 => Err(crate::i18n::Msg::new("share.slowDown", "Discord asks to slow down. Try again in a minute.").en()),
+            s => Err(crate::i18n::Msg::new("share.discordRefused", "Discord didn't take it (error {{status}}).").arg("status", s).en()),
         }
     })
     .await

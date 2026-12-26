@@ -447,7 +447,7 @@ pub(crate) fn problems(g: &Graph, v: &View, p: &mut Vec<Problem>) {
     let with: Vec<&(&str, &str, &str)> = RULES.iter().filter(|(pre, _, _)| g.nodes.iter().any(|n| n.kind.starts_with(pre))).collect();
     if let [first, .., _] = with.as_slice() {
         for n in g.nodes.iter().filter(|n| with.iter().any(|r| r.0 != first.0 && n.kind.starts_with(r.0))) {
-            p.push(Problem { level: "error", node: Some(n.id.clone()), pin: None, edge: None, message: format!("This mode already plays by {}'s rules: Jailbreak, Racing and Zombie Escape nodes can't be in one mode.", first.2) });
+            p.push(Problem { level: "error", node: Some(n.id.clone()), pin: None, edge: None, message: crate::i18n::Msg::new("studio.gen.oneRulesOnly", "This mode already plays by {{rules}}'s rules: Jailbreak, Racing and Zombie Escape nodes can't be in one mode.").arg("rules", first.2).en() });
         }
     }
     for n in g.nodes.iter().filter(|n| matches!(n.kind.as_str(), "wpn.take" | "wpn.has" | "wpn.is_holding")) {
@@ -460,13 +460,13 @@ pub(crate) fn problems(g: &Graph, v: &View, p: &mut Vec<Problem>) {
             if n.kind == "wpn.is_holding" {
                 continue;
             }
-            ("warning", "No weapon picked: this does nothing until you pick one of your custom weapons, or wire a name in.")
+            ("warning", crate::i18n::Msg::new("studio.gen.noWeaponPicked", "No weapon picked: this does nothing until you pick one of your custom weapons, or wire a name in."))
         } else if weapon_text(s) != s {
-            ("error", "A custom weapon's name is small letters, digits and _ (24 at most), as Weapon Studio names it (like plasma_rifle).")
+            ("error", crate::i18n::Msg::new("studio.gen.weaponName", "A custom weapon's name is small letters, digits and _ (24 at most), as Weapon Studio names it (like plasma_rifle)."))
         } else {
             continue;
         };
-        p.push(Problem { level, node: Some(n.id.clone()), pin: None, edge: None, message: message.into() });
+        p.push(Problem { level, node: Some(n.id.clone()), pin: None, edge: None, message: message.en() });
     }
 }
 

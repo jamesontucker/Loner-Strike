@@ -280,7 +280,7 @@
   "pick": "Scegli {{label}}",
   "pickAlt": "Scegli…",
   "pickType": "Scegli un tipo",
-  "pickClickShiftClick": "Selezione: clic, Maiusc+clic, trascina un box, doppio clic su un luogo",
+  "pickClickShiftClick": "Selezione: clic, Maiusc+clic, trascina un box, doppio clic su una zona",
   "pickEverything": "Seleziona tutto",
   "pickNothing": "Deseleziona tutto",
   "pickPngJpegBmp": "Scegli immagini PNG, JPEG, BMP, TGA o WebP.",

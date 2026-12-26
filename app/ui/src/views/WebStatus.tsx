@@ -220,7 +220,7 @@ export function WebStatus({ server }: { server: ServerInfo }) {
             </>
           ) : (
             <>
-              {st.reason && <p className="err-text">{st.reason}</p>}
+              {st.reason && <p className="err-text">{serverText(st, "reason")}</p>}
               <p className="muted small-note">{tr("webStatus:webStatus.checkedFromThisComputerEvery")}</p>
             </>
           )}
@@ -435,7 +435,7 @@ function Health({ id }: { id: string }) {
         <dl className="hltv-facts">
           {rows.map(([label, c]) => (
             <Fact key={label} label={label}>
-              {c.ok ? <span className="live on">{tr("webStatus:health.working")}</span> : <span className="err-text">{tr("webStatus:health.notWorking", { why: c.why })}</span>}
+              {c.ok ? <span className="live on">{tr("webStatus:health.working")}</span> : <span className="err-text">{tr("webStatus:health.notWorking", { why: serverText(c, "why") })}</span>}
             </Fact>
           ))}
         </dl>

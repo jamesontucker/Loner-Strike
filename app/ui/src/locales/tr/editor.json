@@ -343,7 +343,9 @@
     "compilingName": "Derleniyor: {{name}}",
     "joining": "Bağlanılıyor…",
     "noGameTitle": "Derlemek için oyun gerekli",
-    "noGameNeed": "Harita derleyicisi oyunun kendi texture'larını kullanır, test de haritanı oyunda açar; bu yüzden ikisi için de bu bilgisayarda Counter-Strike 1.6 veya Condition Zero gerekir. Bu arada haritanı yapıp kaydedebilirsin."
+    "noGameNeed": "Harita derleyicisi oyunun kendi texture'larını kullanır, test de haritanı oyunda açar; bu yüzden ikisi için de bu bilgisayarda Counter-Strike 1.6 veya Condition Zero gerekir. Bu arada haritanı yapıp kaydedebilirsin.",
+    "problemCount_other": "{{count}} sorun",
+    "warningCount_other": "{{count}} uyarı"
   },
   "componentPanel": {
     "searchComponents": "Bileşen ara",
@@ -969,7 +971,9 @@
       "path": "Yol",
       "area": "Alan",
       "spot": "Nokta"
-    }
+    },
+    "needsTag_other": "{{count}} gerekli",
+    "readyTag": "hazır"
   },
   "layout": {
     "whatTheColorsMean": "Renkler ne anlama geliyor",
@@ -1927,7 +1931,7 @@
     "hide": "Gizle",
     "isolate": "İzole et",
     "delete": "Sil",
-    "mapSettings": "Harita ayarları",
+    "mapSettings": "Harita özellikleri",
     "mapProperties": "Harita özellikleri…",
     "entityReport": "Entity raporu…",
     "sky": "Gökyüzü",

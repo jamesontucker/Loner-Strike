@@ -1,0 +1,8 @@
+LAST STAND
+
+ Brani ispostavu od talasa stvorenja. Kupuj između talasa,
+ povlačite se zajedno kad kapija padne i oživljavajte pale.
+
+ /ls   pomoć samog moda
+
+/help general  meni i glasanje   /help addons  dodaci

@@ -82,7 +82,10 @@ pub const MAX_TRIGGERS: usize = 8;
 /// behaviors (or effects) in one list
 pub const MAX_LIST: usize = 4;
 const NO_GAME: &str = "Set up the game on this computer first.";
-const INTERNAL: &str = "Something went wrong on Loner-Strike's side.";
+/// a worker thread that didn't come back (the panel gets it translated)
+fn internal() -> String {
+    Msg::new("tools.internalError", "Something went wrong on Loner-Strike's side.").en()
+}
 /// The characters a shown name refuses (INI and format injection), as weapons.ini's shown name.
 pub const REFUSED: [char; 7] = ['"', ';', '%', '[', ']', '=', '|'];
 
@@ -1507,6 +1510,9 @@ pub fn status(f: &Files) -> Result<Value, String> {
     let weapon_list: Vec<Value> = weapons::every(&f.dir).iter().map(|w| json!({"name": w.name, "display": w.display, "item": w.is_item(), "class": w.class})).collect();
     Ok(json!({
         "game": f.label,
+        // (its translated display: the English above stays what drafts compare)
+        "game_key": super::label_key(&f.label).0,
+        "game_args": super::label_key(&f.label).1,
         "server": f.label.starts_with("the server"),
         "file": FILE_REL,
         "exists": text.is_some(),
@@ -1569,7 +1575,7 @@ pub fn save(f: &Files, req: &SaveReq) -> Result<bool, String> {
     if new == old {
         return Ok(false);
     }
-    put(&ini(f), &new, "Saved player classes")?;
+    put(&ini(f), &new, &Msg::new("tools.classes.history.saved", "Saved player classes").en())?;
     Ok(true)
 }
 
@@ -1673,7 +1679,7 @@ pub fn save_mode(f: &Files, r: &ModeReq) -> Result<bool, String> {
     }
     if r.reset || (mc.classes.is_empty() && mc.also.is_empty()) {
         if p.is_file() {
-            crate::safety::before(TOOL, "Take a mode's classes away", &p);
+            crate::safety::before(TOOL, &Msg::new("tools.classes.history.modeTakenAway", "Take a mode's classes away").en(), &p);
             std::fs::remove_file(&p).map_err(|e| Msg::new("tools.classes.couldntRemove", "Couldn't remove {{file}} ({{reason}}).").arg("file", p.display()).arg("reason", &e).en())?;
             return Ok(true);
         }
@@ -1690,7 +1696,7 @@ pub fn save_mode(f: &Files, r: &ModeReq) -> Result<bool, String> {
     if weapons::read_text(&p)?.as_deref() == Some(text.as_str()) {
         return Ok(false);
     }
-    put(&p, &text, "Saved a mode's classes")?;
+    put(&p, &text, &Msg::new("tools.classes.history.modeSaved", "Saved a mode's classes").en())?;
     Ok(true)
 }
 
@@ -1766,7 +1772,7 @@ fn forbidden() -> Response {
 }
 
 async fn blocking(f: impl FnOnce() -> Result<Value, String> + Send + 'static) -> Response {
-    answer(tokio::task::spawn_blocking(f).await.unwrap_or_else(|_| Err(INTERNAL.into())))
+    answer(tokio::task::spawn_blocking(f).await.unwrap_or_else(|_| Err(internal())))
 }
 
 fn target(st: &Shared) -> Result<(Arc<crate::game::Game>, Files), String> {
@@ -1774,7 +1780,7 @@ fn target(st: &Shared) -> Result<(Arc<crate::game::Game>, Files), String> {
     if g.remote.is_some() {
         return Err(Msg::new("tools.classes.remoteServer", "This server is on another computer: send your classes to it instead.").en());
     }
-    let label = if g.dedicated { format!("the server on port {}", g.port) } else if g.name == "czero" { "Condition Zero".into() } else { "Counter-Strike 1.6".into() };
+    let label = if g.dedicated { super::server_label(g.port) } else if g.name == "czero" { "Condition Zero".into() } else { "Counter-Strike 1.6".into() };
     let f = Files { hl: g.hl.clone(), game: g.name.clone(), dir: g.dir.clone(), label };
     Ok((g, f))
 }

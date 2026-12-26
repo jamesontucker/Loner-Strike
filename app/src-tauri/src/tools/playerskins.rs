@@ -142,14 +142,14 @@ pub fn preset(m: &mdl::Model, spot: Spot) -> Option<Place> {
 
 /// A logo PNG made into a sticker picture data URL (at most 1024 a side: a bigger one is shrunk).
 fn sticker_png(png: &[u8]) -> Result<(String, u32, u32), String> {
-    let img = image::load_from_memory_with_format(png, image::ImageFormat::Png).map_err(|_| "That logo isn't a readable PNG.".to_string())?.to_rgba8();
+    let img = image::load_from_memory_with_format(png, image::ImageFormat::Png).map_err(|_| crate::i18n::Msg::new("tools.playerSkins.logoIsntReadablePng", "That logo isn't a readable PNG.").en())?.to_rgba8();
     let img = if img.width().max(img.height()) > decal::MAX_IMAGE {
         image::DynamicImage::ImageRgba8(img).resize(decal::MAX_IMAGE, decal::MAX_IMAGE, image::imageops::FilterType::Triangle).to_rgba8()
     } else {
         img
     };
     if img.width() == 0 || img.height() == 0 {
-        return Err("That logo is empty.".into());
+        return Err(crate::i18n::Msg::new("tools.playerSkins.logoEmpty", "That logo is empty.").en().into());
     }
     Ok((ws::data_png(img.width(), img.height(), img.as_raw())?, img.width(), img.height()))
 }
@@ -172,23 +172,23 @@ pub fn clan_model_name(tag: &str, model: &str) -> Option<String> {
 /// rewritten in place, its sequences, bones and everything else exactly as they were.
 pub fn clan_patch_bytes(base_mdl: &[u8], model: &str, logo_png: &[u8], spot: PatchSpot) -> Result<Vec<u8>, String> {
     if !PLAYERS.iter().any(|(n, _, _)| *n == model) {
-        return Err("That isn't a stock player model.".into());
+        return Err(crate::i18n::Msg::new("tools.playerSkins.isntStockPlayerModel", "That isn't a stock player model.").en().into());
     }
     let m = mdl::Model::parse(base_mdl.to_vec()).map_err(|e| e.to_string())?;
-    let place = preset(&m, spot).ok_or("Couldn't find that place on the model.")?;
+    let place = preset(&m, spot).ok_or_else(|| crate::i18n::Msg::new("tools.playerSkins.couldntFindPlaceModel", "Couldn't find that place on the model.").en())?;
     let (url, w, h) = sticker_png(logo_png)?;
     let l = layer_json(&url, w, h, &place, 1.0, 1.0, "logo");
     let stickers: Vec<Sticker> = vec![ws::sticker_of(&ws::check_layer(&l)?)?];
     let mut skipped = Vec::new();
-    ws::build_model_bytes(base_mdl.to_vec(), &ws::player_rel(model), &[], &stickers, true, &mut skipped)?.ok_or_else(|| "The logo didn't land on the model.".to_string())
+    ws::build_model_bytes(base_mdl.to_vec(), &ws::player_rel(model), &[], &stickers, true, &mut skipped)?.ok_or_else(|| crate::i18n::Msg::new("tools.playerSkins.logoDidntLandModel", "The logo didn't land on the model.").en())
 }
 
 /// Writes a clan's patched model (`clan_model_name`) into each game folder (the player's game and
 /// the night's server: the same file in both), made from the player's own stock model. Nothing is
 /// written when anything fails (Career then uses the stock model). Returns the model name.
 pub fn write_clan_model(g: &crate::game::Game, tag: &str, model: &str, logo_png: &[u8], spot: PatchSpot, game_dirs: &[&Path]) -> Result<String, String> {
-    let name = clan_model_name(tag, model).ok_or("That clan tag or model isn't usable.")?;
-    let base = ws::base_file(g, &ws::player_rel(model), false).ok_or("That player model isn't in your game.")?;
+    let name = clan_model_name(tag, model).ok_or_else(|| crate::i18n::Msg::new("tools.playerSkins.clanTagModelIsnt", "That clan tag or model isn't usable.").en())?;
+    let base = ws::base_file(g, &ws::player_rel(model), false).ok_or_else(|| crate::i18n::Msg::new("tools.playerSkins.playerModelIsntYour", "That player model isn't in your game.").en())?;
     let bytes = crate::goldsrc::read_capped(&base, "model file", mdl::MAX_MDL).map_err(|e| e.to_string())?;
     let out = clan_patch_bytes(&bytes, model, logo_png, spot)?;
     let rel = format!("models/player/{name}/{name}.mdl");
@@ -202,7 +202,7 @@ pub fn write_clan_model(g: &crate::game::Game, tag: &str, model: &str, logo_png:
             for w in &written {
                 let _ = std::fs::remove_file(w);
             }
-            return Err(format!("Couldn't write {rel}: {e}"));
+            return Err(crate::i18n::Msg::new("tools.playerSkins.couldntWrite", "Couldn't write {{path}}: {{reason}}").arg("path", &rel).arg("reason", &e).en());
         }
         written.push(dest);
     }
@@ -248,10 +248,10 @@ pub fn skin_model_name(id: &str) -> String {
 /// never touched. Returns (the model's name, its side: "ct" or "t"). Nothing is left half written.
 pub fn write_skin_model(g: &crate::game::Game, id: &str, game_dirs: &[&Path]) -> Result<(String, &'static str), String> {
     let s = ws::read_skin(&ws::skin_path(g, id)?)?;
-    let Some(Target::Player(model)) = ws::target_of(s["weapon"].as_str().unwrap_or("")) else { return Err("That skin isn't a player skin.".into()) };
-    let side = crate::servercontent::class_team(&model).ok_or("The VIP's skin can't be worn on a team.")?;
+    let Some(Target::Player(model)) = ws::target_of(s["weapon"].as_str().unwrap_or("")) else { return Err(crate::i18n::Msg::new("tools.playerSkins.skinIsntPlayerSkin", "That skin isn't a player skin.").en().into()) };
+    let side = crate::servercontent::class_team(&model).ok_or_else(|| crate::i18n::Msg::new("tools.playerSkins.vipsSkinCantWorn", "The VIP's skin can't be worn on a team.").en())?;
     let rel = ws::player_rel(&model);
-    let base = ws::base_file(g, &rel, false).ok_or("That skin's model isn't in your game.")?;
+    let base = ws::base_file(g, &rel, false).ok_or_else(|| crate::i18n::Msg::new("tools.playerSkins.skinsModelIsntYour", "That skin's model isn't in your game.").en())?;
     let bytes = crate::goldsrc::read_capped(&base, "model file", mdl::MAX_MDL).map_err(|e| e.to_string())?;
     let m = s["models"].as_array().into_iter().flatten().find(|m| m["path"].as_str().is_some_and(|p| p.eq_ignore_ascii_case(&rel)));
     let textures: Vec<&Value> = m.and_then(|m| m["textures"].as_array()).into_iter().flatten().collect();
@@ -274,7 +274,7 @@ pub fn write_skin_model(g: &crate::game::Game, id: &str, game_dirs: &[&Path]) ->
             for w in &written {
                 let _ = std::fs::remove_file(w);
             }
-            return Err(format!("Couldn't write {dest_rel}: {e}"));
+            return Err(crate::i18n::Msg::new("tools.playerSkins.couldntWrite", "Couldn't write {{path}}: {{reason}}").arg("path", &dest_rel).arg("reason", &e).en());
         }
         written.push(dest);
     }
@@ -295,14 +295,14 @@ pub struct StickerSpec {
 /// place is found). It's a normal saved skin: in Skin Studio's list (marked with `earned`'s
 /// label), editable, appliable, shareable. Returns its id.
 pub fn make_skin(g: &crate::game::Game, target: &str, name: &str, stickers: &[StickerSpec], earned: Option<Value>) -> Result<String, String> {
-    let t = ws::target_of(target).ok_or("That isn't a weapon or player model Skin Studio knows.")?;
+    let t = ws::target_of(target).ok_or_else(|| crate::i18n::Msg::new("tools.playerSkins.isntWeaponPlayerModel", "That isn't a weapon or player model Skin Studio knows.").en())?;
     let paths: Vec<(String, String)> = match &t {
         Target::Player(p) => vec![("m".into(), ws::player_rel(p))],
         Target::Weapon(_) => {
-            let w = super::weaponskins::weapon_models(g, target).ok_or("That weapon isn't in your game.")?;
+            let w = super::weaponskins::weapon_models(g, target).ok_or_else(|| crate::i18n::Msg::new("tools.playerSkins.weaponIsntYourGame", "That weapon isn't in your game.").en())?;
             w.into_iter().filter(|(_, _, exists)| *exists).map(|(s, p, _)| (s, p)).collect()
         }
-        Target::Hands => return Err("Stickers don't go on the hands.".into()),
+        Target::Hands => return Err(crate::i18n::Msg::new("tools.playerSkins.stickersDontGoHands", "Stickers don't go on the hands.").en().into()),
     };
     let pictures: Vec<(String, u32, u32)> = stickers.iter().map(|s| sticker_png(&s.png)).collect::<Result<_, _>>()?;
     let mut models = Vec::new();
@@ -321,14 +321,14 @@ pub fn make_skin(g: &crate::game::Game, target: &str, name: &str, stickers: &[St
         }
     }
     if models.is_empty() {
-        return Err("None of those places is on that model.".into());
+        return Err(crate::i18n::Msg::new("tools.playerSkins.noneThosePlacesModel", "None of those places is on that model.").en().into());
     }
     let mut v = json!({"name": name, "weapon": target, "dither": true, "models": models});
     if let Some(e) = earned {
         v["earned"] = e;
     }
     let r = ws::save(g, v)?;
-    r["id"].as_str().map(str::to_string).ok_or_else(|| "Couldn't save the skin.".to_string())
+    r["id"].as_str().map(str::to_string).ok_or_else(|| crate::i18n::Msg::new("tools.playerSkins.couldntSaveSkin", "Couldn't save the skin.").en())
 }
 
 /// Applies a saved skin to the player's own game.

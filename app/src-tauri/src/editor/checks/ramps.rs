@@ -237,29 +237,32 @@ pub fn ramp_checks(sc: &Scan, map: &str, out: &mut Vec<Issue>) {
         out.push(Issue {
             brush: Some(s.brush),
             at: Some(s.at),
-            hint: Some(format!(
-                "Surfers crossing from brush {} to brush {} hit a {:.3}-unit ledge and can stop dead (a ramp bug). Make both pieces share the same corners on whole units: the Ramp tool makes joints exact, or move the corners together with the vertex tool.",
-                s.brush, s.other, s.step
-            )),
-            ..issue(Level::Warning, "ramp-seam", format!("Ramp joint with a {:.3}-unit step: surfers can get stopped here.", s.step))
+            hint: Some(
+                crate::i18n::Msg::new("editor.checks.ramps.stepHint", "Surfers crossing from brush {{brush}} to brush {{other}} hit a {{step}}-unit ledge and can stop dead (a ramp bug). Make both pieces share the same corners on whole units: the Ramp tool makes joints exact, or move the corners together with the vertex tool.")
+                    .arg("brush", s.brush)
+                    .arg("other", s.other)
+                    .arg("step", format!("{:.3}", s.step))
+                    .en(),
+            ),
+            ..issue(Level::Warning, "ramp-seam", crate::i18n::Msg::new("editor.checks.ramps.step", "Ramp joint with a {{step}}-unit step: surfers can get stopped here.").arg("step", format!("{:.3}", s.step)).en())
         });
     }
     if steps.len() > LIST_MAX {
-        out.push(issue(Level::Warning, "ramp-seam", format!("{} more ramp joints with a step.", steps.len() - LIST_MAX)));
+        out.push(issue(Level::Warning, "ramp-seam", crate::i18n::Msg::plural("editor.checks.ramps.moreSteps", "{{count}} more ramp joint with a step.", "{{count}} more ramp joints with a step.").count(steps.len() - LIST_MAX).en()));
     }
     for s in rep.seams.iter().filter(|s| s.kind == "corners").take(LIST_MAX) {
         out.push(Issue {
             brush: Some(s.brush),
             at: Some(s.at),
-            hint: Some("The faces are flush, so it usually surfs fine, but corners that don't meet can open a small step when the map is compiled. Sharing the corners is safest.".into()),
-            ..issue(Level::Info, "ramp-corners", "Ramp joint whose corners don't line up.".into())
+            hint: Some(crate::i18n::Msg::new("editor.checks.ramps.cornersHint", "The faces are flush, so it usually surfs fine, but corners that don't meet can open a small step when the map is compiled. Sharing the corners is safest.").en()),
+            ..issue(Level::Info, "ramp-corners", crate::i18n::Msg::new("editor.checks.ramps.corners", "Ramp joint whose corners don't line up.").en())
         });
     }
     for b in rep.off_grid.iter().take(LIST_MAX) {
         out.push(Issue {
             brush: Some(*b),
-            hint: Some("The compiler works out each brush's sides from its corners; corners between whole units come out a little different on each piece, which can leave a tiny step at a joint. Snap the ramp's corners to whole units.".into()),
-            ..issue(Level::Info, "ramp-off-grid", "Surf ramp corners between whole units.".into())
+            hint: Some(crate::i18n::Msg::new("editor.checks.ramps.offGridHint", "The compiler works out each brush's sides from its corners; corners between whole units come out a little different on each piece, which can leave a tiny step at a joint. Snap the ramp's corners to whole units.").en()),
+            ..issue(Level::Info, "ramp-off-grid", crate::i18n::Msg::new("editor.checks.ramps.offGrid", "Surf ramp corners between whole units.").en())
         });
     }
     // surf ramps (the Ramp tool's) with a part flat enough to stand on
@@ -279,8 +282,8 @@ pub fn ramp_checks(sc: &Scan, map: &str, out: &mut Vec<Issue>) {
                     brush: Some(id.0),
                     face: Some(f),
                     at: Some(at(b.bounds.center())),
-                    hint: Some("At 45.6 degrees or flatter a player can stand, so surfers stop there. Make the ramp steeper or bank it less at this point.".into()),
-                    ..issue(Level::Warning, "ramp-walkable", format!("Part of surf ramp \"{}\" is flat enough to stand on.", g.name))
+                    hint: Some(crate::i18n::Msg::new("editor.checks.ramps.walkableHint", "At 45.6 degrees or flatter a player can stand, so surfers stop there. Make the ramp steeper or bank it less at this point.").en()),
+                    ..issue(Level::Warning, "ramp-walkable", crate::i18n::Msg::new("editor.checks.ramps.walkable", "Part of surf ramp \"{{name}}\" is flat enough to stand on.").arg("name", &g.name).en())
                 });
                 break;
             }

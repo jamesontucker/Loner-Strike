@@ -15,7 +15,7 @@ import { originOf, useEditor } from "./store";
 import { placeKit } from "./KitPanel"; // P5
 import { useCheckMarks } from "./CheckMarkers";
 import "./checks.css";
-import { tr } from "../../../i18n";
+import { serverText, tr } from "../../../i18n";
 import { NumInput } from "../../../numInput";
 
 const levelLabel = (l: Issue["level"]) => tr(`editor:checksPanel.level.${l}`);
@@ -203,10 +203,10 @@ export function ChecksPanel() {
                     return (
                       <li key={n} className={`editor-issue ${i.level}`} data-code={i.code} onMouseEnter={() => useCheckMarks.getState().set({ focus: n })}>
                         <span className="ck-msg">
-                          <strong>{tr("editor:checksPanel.levelColon", { level: levelLabel(i.level) })}</strong> {i.message}
+                          <strong>{tr("editor:checksPanel.levelColon", { level: levelLabel(i.level) })}</strong> {serverText(i, "message")}
                         </span>
                         {i.at && <span className="ck-at muted">{tr("editor:checksPanel.at", { where: fmtAt(i.at) })}</span>}
-                        {i.hint && <span className="ck-hint">{i.hint}</span>}
+                        {i.hint && <span className="ck-hint">{serverText(i, "hint")}</span>}
                         <span className="ck-actions">
                           {where && (
                             <button type="button" className="btn small" onClick={() => pick(i)} title={tr("editor:checksPanel.select")}>

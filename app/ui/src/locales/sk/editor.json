@@ -365,7 +365,13 @@
     "compilingName": "Kompilácia: {{name}}",
     "joining": "Pripájanie…",
     "noGameTitle": "Kompilácia potrebuje hru",
-    "noGameNeed": "Kompilátor máp stavia s vlastnými textúrami hry a Playtest otvára mapu v hre, takže obe potrebujú na tomto počítači Counter-Strike 1.6 alebo Condition Zero. Mapu môžeš medzitým ďalej stavať a ukladať."
+    "noGameNeed": "Kompilátor máp stavia s vlastnými textúrami hry a Playtest otvára mapu v hre, takže obe potrebujú na tomto počítači Counter-Strike 1.6 alebo Condition Zero. Mapu môžeš medzitým ďalej stavať a ukladať.",
+    "problemCount_one": "{{count}} problém",
+    "problemCount_few": "{{count}} problémy",
+    "problemCount_other": "{{count}} problémov",
+    "warningCount_one": "{{count}} varovanie",
+    "warningCount_few": "{{count}} varovania",
+    "warningCount_other": "{{count}} varovaní"
   },
   "componentPanel": {
     "searchComponents": "Hľadať komponenty",
@@ -1041,7 +1047,11 @@
       "path": "Cesta",
       "area": "Oblasť",
       "spot": "Miesto"
-    }
+    },
+    "needsTag_one": "chýba: {{count}}",
+    "needsTag_few": "chýba: {{count}}",
+    "needsTag_other": "chýba: {{count}}",
+    "readyTag": "pripravené"
   },
   "layout": {
     "whatTheColorsMean": "Čo znamenajú farby",
@@ -2047,7 +2057,7 @@
     "hide": "Skryť",
     "isolate": "Izolovať",
     "delete": "Odstrániť",
-    "mapSettings": "Nastavenia mapy",
+    "mapSettings": "Vlastnosti mapy",
     "mapProperties": "Vlastnosti mapy…",
     "entityReport": "Prehľad entít…",
     "sky": "Obloha",

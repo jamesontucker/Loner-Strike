@@ -167,33 +167,35 @@ pub fn parse(text: &str) -> Result<Kit, String> {
     }
     let mut seen = Vec::new();
     for m in &k.markers {
-        let what = format!("Marker “{}”", m.id);
+        // (each problem one message with the marker's id in it)
+        use crate::i18n::Msg;
+        let id = m.id.as_str();
         if !name_ok(&m.id, 24, false) || seen.contains(&m.id) {
-            return Err(format!("{what}: its id isn't 1–24 of a-z, 0-9 and _, or is used twice."));
+            return Err(Msg::new("tools.editor.kits.marker.badId", "Marker “{{id}}”: its id isn't 1–24 of a-z, 0-9 and _, or is used twice.").arg("id", id).en());
         }
         seen.push(m.id.clone());
         if !plain(&m.label, 30) || m.label.trim().is_empty() || !plain(&m.description, 200) {
-            return Err(format!("{what}: its label or description is too long."));
+            return Err(Msg::new("tools.editor.kits.marker.longLabel", "Marker “{{id}}”: its label or description is too long.").arg("id", id).en());
         }
         if !["point", "area", "path"].contains(&m.kind.as_str()) {
-            return Err(format!("{what}: type must be point, area or path."));
+            return Err(Msg::new("tools.editor.kits.marker.badType", "Marker “{{id}}”: type must be point, area or path.").arg("id", id).en());
         }
         let r = &m.required;
         if r.min > 64 || r.max.is_some_and(|x| x == 0 || x > 64 || x < r.min) {
-            return Err(format!("{what}: required min/max are out of range."));
+            return Err(Msg::new("tools.editor.kits.marker.badRange", "Marker “{{id}}”: required min/max are out of range.").arg("id", id).en());
         }
         if m.keys.len() > 8 {
-            return Err(format!("{what}: more than 8 keys."));
+            return Err(Msg::new("tools.editor.kits.marker.tooManyKeys", "Marker “{{id}}”: more than 8 keys.").arg("id", id).en());
         }
         for key in &m.keys {
             if !name_ok(&key.name, 24, false) || RESERVED.contains(&key.name.as_str()) {
-                return Err(format!("{what}: the key “{}” isn't allowed.", key.name));
+                return Err(Msg::new("tools.editor.kits.marker.keyNotAllowed", "Marker “{{id}}”: the key “{{key}}” isn't allowed.").arg("id", id).arg("key", &key.name).en());
             }
             if !["number", "text", "bool", "choice"].contains(&key.kind.as_str()) || !plain(&key.help, 120) {
-                return Err(format!("{what}: the key “{}” has an unknown type or a long help.", key.name));
+                return Err(Msg::new("tools.editor.kits.marker.keyBadType", "Marker “{{id}}”: the key “{{key}}” has an unknown type or a long help.").arg("id", id).arg("key", &key.name).en());
             }
             if key.kind == "choice" && (key.choices.is_empty() || key.choices.len() > 16 || key.choices.iter().any(|(v, l)| !name_ok(v, 24, false) || !plain(l, 40))) {
-                return Err(format!("{what}: the key “{}” needs 1–16 choices with plain values.", key.name));
+                return Err(Msg::new("tools.editor.kits.marker.keyBadChoices", "Marker “{{id}}”: the key “{{key}}” needs 1–16 choices with plain values.").arg("id", id).arg("key", &key.name).en());
             }
         }
         let d = &m.draw;
@@ -203,7 +205,7 @@ pub fn parse(text: &str) -> Result<Kit, String> {
             || d.size.is_some_and(|s| s.iter().any(|x| !(1.0..=4096.0).contains(x)))
             || d.radius.is_some_and(|x| !(1.0..=4096.0).contains(&x))
         {
-            return Err(format!("{what}: its draw settings (colour, icon, shape, size) aren't valid."));
+            return Err(Msg::new("tools.editor.kits.marker.badDraw", "Marker “{{id}}”: its draw settings (color, icon, shape, size) aren't valid.").arg("id", id).en());
         }
     }
     for c in &k.components {
@@ -297,14 +299,51 @@ fn for_mode(e: &Entity, mode: &str) -> bool {
     matches!(e.get("mode").map(str::trim), None | Some("") | Some("any")) || e.get("mode").is_some_and(|m| m.trim() == mode)
 }
 
-fn count_text(n: usize, min: u32, max: Option<u32>) -> String {
-    let want = match max {
-        Some(x) if x == min => format!("{min}"),
-        Some(x) if min == 0 => format!("at most {x}"),
-        Some(x) => format!("{min}–{x}"),
-        None => format!("at least {min}"),
+/// How many a kit wants, for its "needs" messages: exactly `min`, `min`–`max`, or at least `min`
+/// (a need is only said when there are fewer than `min`, so never "at most").
+#[derive(Clone, Copy, PartialEq)]
+enum Want {
+    Exactly(u32),
+    Range(u32, u32),
+    AtLeast(u32),
+}
+
+fn want_of(min: u32, max: Option<u32>) -> Want {
+    match max {
+        Some(x) if x == min => Want::Exactly(min),
+        Some(x) => Want::Range(min, x),
+        None => Want::AtLeast(min),
+    }
+}
+
+/// "<mode> needs 2–32 (has 0) “Spawn” markers: <what it's for>." One message for each way of
+/// counting and for markers or paths; the kit's own words go in as they are.
+fn marker_needs(mode: &str, want: Want, has: usize, label: &str, paths: bool, about: &str) -> String {
+    use crate::i18n::Msg;
+    let (m, count) = match (want, paths) {
+        (Want::Exactly(c), false) => (Msg::plural("tools.editor.kits.needsMarkers", "{{mode}} needs {{count}} (has {{has}}) “{{label}}” marker: {{about}}.", "{{mode}} needs {{count}} (has {{has}}) “{{label}}” markers: {{about}}."), c),
+        (Want::Exactly(c), true) => (Msg::plural("tools.editor.kits.needsPaths", "{{mode}} needs {{count}} (has {{has}}) “{{label}}” path: {{about}}.", "{{mode}} needs {{count}} (has {{has}}) “{{label}}” paths: {{about}}."), c),
+        (Want::Range(lo, hi), false) => (Msg::plural("tools.editor.kits.needsMarkersRange", "{{mode}} needs {{min}}–{{count}} (has {{has}}) “{{label}}” marker: {{about}}.", "{{mode}} needs {{min}}–{{count}} (has {{has}}) “{{label}}” markers: {{about}}.").arg("min", lo), hi),
+        (Want::Range(lo, hi), true) => (Msg::plural("tools.editor.kits.needsPathsRange", "{{mode}} needs {{min}}–{{count}} (has {{has}}) “{{label}}” path: {{about}}.", "{{mode}} needs {{min}}–{{count}} (has {{has}}) “{{label}}” paths: {{about}}.").arg("min", lo), hi),
+        (Want::AtLeast(c), false) => (Msg::plural("tools.editor.kits.needsMarkersAtLeast", "{{mode}} needs at least {{count}} (has {{has}}) “{{label}}” marker: {{about}}.", "{{mode}} needs at least {{count}} (has {{has}}) “{{label}}” markers: {{about}}."), c),
+        (Want::AtLeast(c), true) => (Msg::plural("tools.editor.kits.needsPathsAtLeast", "{{mode}} needs at least {{count}} (has {{has}}) “{{label}}” path: {{about}}.", "{{mode}} needs at least {{count}} (has {{has}}) “{{label}}” paths: {{about}}."), c),
     };
-    format!("{want} (has {n})")
+    m.count(count).arg("mode", mode).arg("has", has).arg("label", label).arg("about", about).en()
+}
+
+/// "<mode> needs at least 1 (has 0) ls_x: <its note>." for a component (with or without the kit's note).
+fn component_needs(mode: &str, want: Want, has: usize, classname: &str, note: &str) -> String {
+    use crate::i18n::Msg;
+    let with = !note.is_empty();
+    let (m, count) = match (want, with) {
+        (Want::Exactly(c), false) => (Msg::plural("tools.editor.kits.needsComponent", "{{mode}} needs {{count}} (has {{has}}) {{classname}}.", "{{mode}} needs {{count}} (has {{has}}) {{classname}}."), c),
+        (Want::Exactly(c), true) => (Msg::plural("tools.editor.kits.needsComponentNote", "{{mode}} needs {{count}} (has {{has}}) {{classname}}: {{note}}.", "{{mode}} needs {{count}} (has {{has}}) {{classname}}: {{note}}."), c),
+        (Want::Range(lo, hi), false) => (Msg::plural("tools.editor.kits.needsComponentRange", "{{mode}} needs {{min}}–{{count}} (has {{has}}) {{classname}}.", "{{mode}} needs {{min}}–{{count}} (has {{has}}) {{classname}}.").arg("min", lo), hi),
+        (Want::Range(lo, hi), true) => (Msg::plural("tools.editor.kits.needsComponentRangeNote", "{{mode}} needs {{min}}–{{count}} (has {{has}}) {{classname}}: {{note}}.", "{{mode}} needs {{min}}–{{count}} (has {{has}}) {{classname}}: {{note}}.").arg("min", lo), hi),
+        (Want::AtLeast(c), false) => (Msg::plural("tools.editor.kits.needsComponentAtLeast", "{{mode}} needs at least {{count}} (has {{has}}) {{classname}}.", "{{mode}} needs at least {{count}} (has {{has}}) {{classname}}."), c),
+        (Want::AtLeast(c), true) => (Msg::plural("tools.editor.kits.needsComponentAtLeastNote", "{{mode}} needs at least {{count}} (has {{has}}) {{classname}}: {{note}}.", "{{mode}} needs at least {{count}} (has {{has}}) {{classname}}: {{note}}."), c),
+    };
+    m.count(count).arg("mode", mode).arg("has", has).arg("classname", classname).arg("note", note).en()
 }
 
 /// What one mode still needs, as live check issues.
@@ -328,13 +367,17 @@ pub fn check_kit_with(doc: &MapDocument, kit: &Kit, packs: &[Pack]) -> Vec<Issue
             }
             for (p, list) in &paths {
                 if list.len() < 2 {
-                    out.push(Issue { entity: Some(list[0].0), place: Some(format!("{mode}:{}", m.id)), ..issue(Level::Warning, "kit-path", format!("{name}: path {p} of “{}” has one spot; a path needs 2 or more.", m.label)) });
+                    out.push(Issue { entity: Some(list[0].0), place: Some(format!("{mode}:{}", m.id)), ..issue(Level::Warning, "kit-path", crate::i18n::Msg::new("tools.editor.kits.pathOneSpot", "{{mode}}: path {{path}} of “{{label}}” has one spot; a path needs 2 or more.").arg("mode", name).arg("path", p).arg("label", &m.label).en()) });
                 }
                 let mut orders: Vec<&String> = list.iter().map(|x| &x.1).collect();
                 orders.sort();
                 if let Some(w) = orders.windows(2).find(|w| w[0] == w[1]) {
                     let id = list.iter().find(|x| &x.1 == w[0]).map(|x| x.0);
-                    out.push(Issue { entity: id, ..issue(Level::Warning, "kit-path", format!("{name}: path {p} of “{}” has two spots with order {}.", m.label, if w[0].is_empty() { "(none)" } else { w[0] })) });
+                    out.push(Issue { entity: id, ..issue(Level::Warning, "kit-path", if w[0].is_empty() {
+                            crate::i18n::Msg::new("tools.editor.kits.pathSameOrderNone", "{{mode}}: path {{path}} of “{{label}}” has two spots with order (none).").arg("mode", name).arg("path", p).arg("label", &m.label).en()
+                        } else {
+                            crate::i18n::Msg::new("tools.editor.kits.pathSameOrder", "{{mode}}: path {{path}} of “{{label}}” has two spots with order {{order}}.").arg("mode", name).arg("path", p).arg("label", &m.label).arg("order", w[0]).en()
+                        }) });
                 }
             }
             paths.len()
@@ -343,10 +386,10 @@ pub fn check_kit_with(doc: &MapDocument, kit: &Kit, packs: &[Pack]) -> Vec<Issue
         };
         let r = &m.required;
         if (n as u32) < r.min {
-            let what = if m.kind == "path" { "paths" } else { "markers" };
-            out.push(Issue { place: Some(format!("{mode}:{}", m.id)), ..issue(Level::Warning, "kit-needs", format!("{name} needs {} “{}” {what}: {}.", count_text(n, r.min, r.max), m.label, m.description.trim_end_matches('.'))) });
+            let text = marker_needs(name, want_of(r.min, r.max), n, &m.label, m.kind == "path", m.description.trim_end_matches('.'));
+            out.push(Issue { place: Some(format!("{mode}:{}", m.id)), ..issue(Level::Warning, "kit-needs", text) });
         } else if r.max.is_some_and(|x| n as u32 > x) {
-            out.push(Issue { entity: spots.last().map(|s| s.0), ..issue(Level::Warning, "kit-too-many", format!("{name} uses {} “{}” at most; the map has {n}.", r.max.unwrap_or(0), m.label)) });
+            out.push(Issue { entity: spots.last().map(|s| s.0), ..issue(Level::Warning, "kit-too-many", crate::i18n::Msg::new("tools.editor.kits.tooManyMarkers", "{{mode}} uses {{max}} “{{label}}” at most; the map has {{count}}.").arg("mode", name).arg("max", r.max.unwrap_or(0)).arg("label", &m.label).arg("count", n).en()) });
         }
         // the keys, of the right type
         for (id, e) in &spots {
@@ -359,16 +402,19 @@ pub fn check_kit_with(doc: &MapDocument, kit: &Kit, packs: &[Pack]) -> Vec<Issue
                     _ => v.chars().count() > 60,
                 };
                 if wrong {
-                    let want = match k.kind.as_str() {
+                    // (one message for each kind of value the key takes)
+                    use crate::i18n::Msg;
+                    let msg = match k.kind.as_str() {
                         "number" => match (k.min, k.max) {
-                            (Some(a), Some(b)) => format!("a number from {a} to {b}"),
-                            _ => "a number".into(),
+                            (Some(a), Some(b)) => Msg::new("tools.editor.kits.keyNumberRange", "{{mode}}: “{{label}}” key {{key}} is “{{value}}”; it should be a number from {{min}} to {{max}}.").arg("min", a).arg("max", b),
+                            _ => Msg::new("tools.editor.kits.keyNumber", "{{mode}}: “{{label}}” key {{key}} is “{{value}}”; it should be a number."),
                         },
-                        "bool" => "0 or 1".into(),
-                        "choice" => format!("one of {}", k.choices.iter().map(|c| c.0.as_str()).collect::<Vec<_>>().join(", ")),
-                        _ => "up to 60 letters".into(),
+                        "bool" => Msg::new("tools.editor.kits.keyBool", "{{mode}}: “{{label}}” key {{key}} is “{{value}}”; it should be 0 or 1."),
+                        "choice" => Msg::new("tools.editor.kits.keyChoice", "{{mode}}: “{{label}}” key {{key}} is “{{value}}”; it should be one of {{choices}}.").arg("choices", k.choices.iter().map(|c| c.0.as_str()).collect::<Vec<_>>().join(", ")),
+                        _ => Msg::new("tools.editor.kits.keyText", "{{mode}}: “{{label}}” key {{key}} is “{{value}}”; it should be up to 60 letters."),
                     };
-                    out.push(Issue { entity: Some(*id), ..issue(Level::Warning, "kit-key", format!("{name}: “{}” key {} is “{v}”; it should be {want}.", m.label, k.name)) });
+                    let text = msg.arg("mode", name).arg("label", &m.label).arg("key", &k.name).arg("value", v).en();
+                    out.push(Issue { entity: Some(*id), ..issue(Level::Warning, "kit-key", text) });
                 }
             }
         }
@@ -376,10 +422,10 @@ pub fn check_kit_with(doc: &MapDocument, kit: &Kit, packs: &[Pack]) -> Vec<Issue
     for c in &kit.components {
         let n = doc.entities.values().filter(|e| e.classname() == c.classname || (e.classname() == "ls_marker" && for_mode(e, mode) && e.get("kind").map(str::trim) == Some(c.classname.as_str()))).count();
         if (n as u32) < c.min {
-            let note = if c.note.is_empty() { String::new() } else { format!(": {}", c.note.trim_end_matches('.')) };
-            out.push(Issue { place: Some(format!("{mode}:{}", c.classname)), ..issue(Level::Warning, "kit-needs", format!("{name} needs {} {}{note}.", count_text(n, c.min, c.max), c.classname)) });
+            let text = component_needs(name, want_of(c.min, c.max), n, &c.classname, c.note.trim_end_matches('.'));
+            out.push(Issue { place: Some(format!("{mode}:{}", c.classname)), ..issue(Level::Warning, "kit-needs", text) });
         } else if c.max.is_some_and(|x| n as u32 > x) {
-            out.push(issue(Level::Warning, "kit-too-many", format!("{name} uses {} {} at most; the map has {n}.", c.max.unwrap_or(0), c.classname)));
+            out.push(issue(Level::Warning, "kit-too-many", crate::i18n::Msg::new("tools.editor.kits.tooManyComponents", "{{mode}} uses {{max}} {{classname}} at most; the map has {{count}}.").arg("mode", name).arg("max", c.max.unwrap_or(0)).arg("classname", &c.classname).arg("count", n).en()));
         }
     }
     out.extend(airspace(doc, kit, packs));
@@ -433,15 +479,13 @@ fn airspace(doc: &MapDocument, kit: &Kit, packs: &[Pack]) -> Vec<Issue> {
         if map_air.is_empty() {
             return vec![];
         }
-        let n = |k: usize| if k == 1 { "1 air spawner".to_string() } else { format!("{k} air spawners") };
-        return vec![Issue {
-            entity: map_air.first().map(|i| i.0),
-            ..issue(
-                Level::Warning,
-                "kit-air-twice",
-                format!("{}: the map has {}, and its components file {file} has {} more. The game loads both, so fliers would come in from all of them. Keep them in one place: take them out of the map, or out of that file.", kit.mode.name, n(map_air.len()), pack_air.len()),
-            )
-        }];
+        let text = crate::i18n::Msg::plural("tools.editor.kits.airTwice", "{{mode}}: the map has {{count}} air spawner, and its components file {{file}} has {{more}} more. The game loads both, so fliers would come in from all of them. Keep them in one place: take them out of the map, or out of that file.", "{{mode}}: the map has {{count}} air spawners, and its components file {{file}} has {{more}} more. The game loads both, so fliers would come in from all of them. Keep them in one place: take them out of the map, or out of that file.")
+        .count(map_air.len())
+        .arg("mode", &kit.mode.name)
+        .arg("file", file)
+        .arg("more", pack_air.len())
+        .en();
+        return vec![Issue { entity: map_air.first().map(|i| i.0), ..issue(Level::Warning, "kit-air-twice", text) }];
     }
     if !map_air.is_empty() {
         return vec![];
@@ -454,12 +498,13 @@ fn airspace(doc: &MapDocument, kit: &Kit, packs: &[Pack]) -> Vec<Issue> {
     };
     let stand_ins: Vec<String> = fliers.iter().filter_map(|t| creatures::stand_in(&t.name)).filter_map(creatures::builtin).map(|t| plural(&t)).collect();
     let fliers_text = and(fliers.iter().map(plural).collect());
-    let comes = if stand_ins.len() == fliers.len() { format!("{fliers_text} will come as {} there", and(stand_ins)) } else { format!("{fliers_text} will come as their stand-ins on the ground there") };
-    vec![issue(
-        Level::Info,
-        "kit-no-air",
-        format!("{}: this map has no airspace for fliers (no {AIR_SPAWNER} with air=1 or placed {AIR_HEIGHT} units or more over the floor, in the map or its components file), so {comes}. Set air=1 on a spawner up in the open (high in a big room, under the sky) for them to fly in.", kit.mode.name),
-    )]
+    // (the creatures' names go in as they are; one message with their stand-ins named, one without)
+    let text = if stand_ins.len() == fliers.len() {
+        crate::i18n::Msg::new("tools.editor.kits.noAirStandIns", "{{mode}}: this map has no airspace for fliers (no {{spawner}} with air=1 or placed {{height}} units or more over the floor, in the map or its components file), so {{fliers}} will come as {{standIns}} there. Set air=1 on a spawner up in the open (high in a big room, under the sky) for them to fly in.").arg("standIns", and(stand_ins))
+    } else {
+        crate::i18n::Msg::new("tools.editor.kits.noAir", "{{mode}}: this map has no airspace for fliers (no {{spawner}} with air=1 or placed {{height}} units or more over the floor, in the map or its components file), so {{fliers}} will come as their stand-ins on the ground there. Set air=1 on a spawner up in the open (high in a big room, under the sky) for them to fly in.")
+    };
+    vec![issue(Level::Info, "kit-no-air", text.arg("mode", &kit.mode.name).arg("spawner", AIR_SPAWNER).arg("height", AIR_HEIGHT).arg("fliers", &fliers_text).en())]
 }
 
 /// A map's components pack for a mode, as gm_components loads it on top of the map's own entities:
@@ -556,7 +601,7 @@ pub fn issues_with(doc: &MapDocument, kits: &[Kit], packs: &dyn Fn(&str) -> Vec<
             None => out.push(issue(
                 Level::Info,
                 "kit-unknown",
-                format!("The map is made for the mode “{}”, which isn't installed here, so what it needs can't be checked. Install that mode (Game Mode Studio or Community) to see it.", m.id),
+                crate::i18n::Msg::new("tools.editor.kits.unknownMode", "The map is made for the mode “{{mode}}”, which isn't installed here, so what it needs can't be checked. Install that mode (Game Mode Studio or Community) to see it.").arg("mode", &m.id).en(),
             )),
         }
     }

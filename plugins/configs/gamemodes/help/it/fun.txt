@@ -1,0 +1,6 @@
+FUN
+
+ La mappa così com'è costruita: i suoi pulsanti (premi E), teletrasporti,
+ arene, giostre e armi. Niente bomba né ostaggi.
+
+/help general  il menu e le votazioni   /help addons  add-on

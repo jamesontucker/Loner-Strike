@@ -1,0 +1,13 @@
+ZOMBIE ESCAPE
+
+ Gli umani corrono verso la via di fuga (un elicottero, un treno,
+ una porta) mentre gli zombie li cacciano. Rispondi col knockback, tieni
+ le porte e continua a muoverti. Quando la fuga parte, nessuno torna
+ indietro: arrivaci in tempo o resti tagliato fuori.
+
+ zpmenu  il menu di Zombie Plague (armi, oggetti)
+
+ Vita degli zombie, knockback e quanti primi zombie ci sono stanno
+ in F3 > Impostazioni match.
+
+/help general  il menu e le votazioni   /help addons  add-on

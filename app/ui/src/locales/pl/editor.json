@@ -376,7 +376,15 @@
     "compilingName": "Kompilowanie: {{name}}",
     "joining": "Dołączanie…",
     "noGameTitle": "Kompilacja wymaga gry",
-    "noGameNeed": "Kompilator map buduje z teksturami samej gry, a Playtest otwiera mapę w grze, więc oba potrzebują Counter-Strike 1.6 albo Condition Zero na tym komputerze. W międzyczasie możesz dalej budować i zapisywać mapę."
+    "noGameNeed": "Kompilator map buduje z teksturami samej gry, a Playtest otwiera mapę w grze, więc oba potrzebują Counter-Strike 1.6 albo Condition Zero na tym komputerze. W międzyczasie możesz dalej budować i zapisywać mapę.",
+    "problemCount_one": "{{count}} problem",
+    "problemCount_few": "{{count}} problemy",
+    "problemCount_many": "{{count}} problemów",
+    "problemCount_other": "{{count}} problemu",
+    "warningCount_one": "{{count}} ostrzeżenie",
+    "warningCount_few": "{{count}} ostrzeżenia",
+    "warningCount_many": "{{count}} ostrzeżeń",
+    "warningCount_other": "{{count}} ostrzeżenia"
   },
   "componentPanel": {
     "searchComponents": "Szukaj komponentów",
@@ -1077,7 +1085,12 @@
       "path": "Ścieżka",
       "area": "Obszar",
       "spot": "Miejsce"
-    }
+    },
+    "needsTag_one": "potrzeba {{count}}",
+    "needsTag_few": "potrzeba {{count}}",
+    "needsTag_many": "potrzeba {{count}}",
+    "needsTag_other": "potrzeba {{count}}",
+    "readyTag": "gotowe"
   },
   "layout": {
     "whatTheColorsMean": "Co znaczą kolory",
@@ -2107,7 +2120,7 @@
     "hide": "Ukryj",
     "isolate": "Izoluj",
     "delete": "Usuń",
-    "mapSettings": "Ustawienia mapy",
+    "mapSettings": "Właściwości mapy",
     "mapProperties": "Właściwości mapy…",
     "entityReport": "Raport encji…",
     "sky": "Niebo",

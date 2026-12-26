@@ -1,0 +1,23 @@
+MENIUL DE MODURI - apasă F3 sau scrie /gm
+
+ Presetări, mod de joc, hărți, boți, reguli de meci, efecte,
+ jucători, addon-uri și meniurile AMX Mod X.
+ F4: acțiuni rapide (restart la rundă, boți, respawn, salvare loc).
+
+CHAT
+ /help            ajutorul modului curent
+ /help addons     addon-uri     /help career   Tour of Duty
+ rtv              votează o hartă nouă (și un mod)
+ rtm              votează alt mod
+ nominate <hartă>, nominatemode <mod>   propune una la vot
+ /rank /top15 /statsme   statistici     /hp   cine te-a omorât
+ /welcome         pagina de bun venit a serverului
+
+ANTRENAMENT
+ F4 > Salvează-mi locul / Înapoi la locul salvat
+ Distracție și efecte > Respawn instant pentru mine, Bani nelimitați
+ Boți > Boți pașnici (nu se mișcă și nu trag)
+
+BOȚII STAU PE LOC PE O HARTĂ?
+ Harta n-are încă navigație: Hărți > Unelte de navigație pentru boți >
+ Învață harta acum. Hărțile cu * în listă încă au nevoie de ea.

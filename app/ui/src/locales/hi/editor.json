@@ -354,7 +354,11 @@
     "compilingName": "{{name}} कंपाइल हो रहा है",
     "joining": "कनेक्ट हो रहा है…",
     "noGameTitle": "कंपाइल करने के लिए गेम चाहिए",
-    "noGameNeed": "मैप कंपाइलर गेम के अपने टेक्सचर से बनाता है, और “टेस्ट खेलें” आपका मैप गेम में खोलता है, इसलिए दोनों के लिए इस कंप्यूटर पर Counter-Strike 1.6 या Condition Zero चाहिए। तब तक आप अपना मैप बना और सहेज सकते हैं।"
+    "noGameNeed": "मैप कंपाइलर गेम के अपने टेक्सचर से बनाता है, और “टेस्ट खेलें” आपका मैप गेम में खोलता है, इसलिए दोनों के लिए इस कंप्यूटर पर Counter-Strike 1.6 या Condition Zero चाहिए। तब तक आप अपना मैप बना और सहेज सकते हैं।",
+    "problemCount_one": "{{count}} समस्या",
+    "problemCount_other": "{{count}} समस्याएँ",
+    "warningCount_one": "{{count}} चेतावनी",
+    "warningCount_other": "{{count}} चेतावनियाँ"
   },
   "componentPanel": {
     "searchComponents": "कंपोनेंट खोजें",
@@ -1005,7 +1009,10 @@
       "path": "पाथ",
       "area": "एरिया",
       "spot": "जगह"
-    }
+    },
+    "needsTag_one": "{{count}} चाहिए",
+    "needsTag_other": "{{count}} चाहिए",
+    "readyTag": "तैयार"
   },
   "layout": {
     "whatTheColorsMean": "रंगों का मतलब",
@@ -1987,7 +1994,7 @@
     "hide": "छिपाएँ",
     "isolate": "सिर्फ़ यही दिखाएँ",
     "delete": "डिलीट करें",
-    "mapSettings": "मैप सेटिंग्स",
+    "mapSettings": "मैप प्रॉपर्टीज़",
     "mapProperties": "मैप प्रॉपर्टीज़…",
     "entityReport": "एंटिटी रिपोर्ट…",
     "sky": "आसमान",

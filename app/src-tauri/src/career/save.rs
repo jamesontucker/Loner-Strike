@@ -170,6 +170,10 @@ pub struct Note {
     /// the coach's own words for it (AI Conversation), once asked; the written note otherwise
     #[serde(skip_serializing_if = "Option::is_none")]
     pub said: Option<String>,
+    /// the language `said` is in (app codes; none from before 2.0.1: English, the coach's language then
+    /// unless the model wrote the app's): words in another language than the coach's now aren't shown
+    #[serde(skip_serializing_if = "String::is_empty")]
+    pub said_lang: String,
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]

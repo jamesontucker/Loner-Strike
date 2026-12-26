@@ -1,0 +1,7 @@
+PAINTBALL
+
+ 一発当たればアウト。自分を倒したプレイヤーがアウトになると復帰。
+
+ /pbgun   ペイントボール銃を選ぶ
+
+/help general  メニューと投票   /help addons  アドオン

@@ -1,0 +1,10 @@
+WARCRAFT 3
+
+ Alege o rasă, strânge XP și crește skill-uri, iteme și un ultimate.
+ XP-ul tău rămâne salvat.
+
+ /war3menu     meniul Warcraft 3
+ /changerace   alege altă rasă
+ /shopmenu     cumpără iteme
+
+/help general  meniul și votul   /help addons  addon-uri

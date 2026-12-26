@@ -10,7 +10,13 @@ import { JobProgress } from "./JobProgress";
 import { CommunityChip, communityMap, useCommunity, useOrigins } from "./tools/community/chip";
 import { MenuButton } from "./tools/common/Menu";
 import { CATS, CopyFromGame, CopyToServers } from "./MapCopy";
-import { tr, useT, serverText } from "../i18n";
+import { tr, useT, serverList, serverText } from "../i18n";
+
+/** A reply's sentences (`lines`, each translated), or its `message` when it has none */
+const linesText = (r: object | null | undefined) => {
+  const lines = serverList(r, "lines");
+  return lines.length ? lines.join(" ") : serverText(r, "message");
+};
 import { remixUpdates, type RemixUpdate } from "./tools/editor/compileApi"; // Parity A
 
 /** Where a map came from and whether it's hidden or new to the bots: one menu, so the chips stay about map types. */
@@ -202,7 +208,7 @@ export function Maps({ current: currentMap, live, maps, loading, reload: reloadP
     stopPicking();
     const j = await waitForSetupJob();
     const res = await getJsonAt<{ result?: { message?: string } | null }>("/api/navs/learn", null).catch(() => null);
-    const msg = res?.result?.message;
+    const msg = linesText(res?.result);
     if (!j) toast(t("teach.lostTrack"), true);
     else if (j.state === "done") toast(msg || t("teach.done"));
     else toast(msg || serverText(j) || t("teach.failed"), true);
@@ -216,7 +222,7 @@ export function Maps({ current: currentMap, live, maps, loading, reload: reloadP
     type Sent = { ok?: boolean; error?: string; message?: string; sent?: number };
     const r = await postJson<Sent>("/api/navs/send", { map: name }).catch((): Sent => ({ error: t("unreachable") }));
     if (r.error) return toast(serverText(r), true);
-    toast(r.message ? serverText(r, "message") : t("sent"));
+    toast(r.message ? linesText(r) : t("sent"));
   }, tr("maps:sendingNav", { name }));
 
   // the other game's maps (a Condition Zero map in CS 1.6, a CS 1.6 map in Condition

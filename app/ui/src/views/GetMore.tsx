@@ -305,7 +305,7 @@ export function GetMore({ onInstalled: onInstalledProp, server, only, title = tr
           {searching && !query && <span className="search-status" role="status"><span className="spinner" aria-hidden="true" />{tr("getMore:loading")}</span>}
           {cats.length > 1 && (
             <select value={cat ?? cats[0][0]} onChange={(e) => setCat(+e.target.value)} aria-label={tr("getMore:type")}>
-              {cats.map(([id, name]) => <option key={id} value={id}>{name}</option>)}
+              {cats.map(([id, name]) => <option key={id} value={id}>{serverText({ m: name, m_key: `content.cat.${section}.c${id}`, m_args: {} }, "m")}</option>)}
             </select>
           )}
           <div className="seg" role="group" aria-label={tr("getMore:sort")}>

@@ -57,18 +57,20 @@ pub const SDHLT_LINUX_BYTES: u64 = 674_888;
 pub const DOWNLOAD_BYTES: u64 = SDHLT_BYTES + if crate::gamebin::LINUX { SDHLT_LINUX_BYTES } else { 0 };
 /// The folder everything is in inside the zip.
 const ZIP_ROOT: &str = "sdhlt-v1.3.1";
-const LICENCE: &str = if crate::gamebin::LINUX {
-    "SDHLT is free software under the GPL v2, with the Valve SDK 2.3 license taking priority where needed. It isn't part of Loner-Strike: it's downloaded from its official GitHub release and kept with its license (LICENSE.md). Its Linux programs are Loner-Strike's build of the same version's source, unchanged, so they also run on older Linux versions."
+/// The compiler's license note, as the Compile panel shows it (translated: status puts its key).
+const LICENCE: crate::i18n::Msg = if crate::gamebin::LINUX {
+    crate::i18n::Msg::new("tools.compile.licenceLinux", "SDHLT is free software under the GPL v2, with the Valve SDK 2.3 license taking priority where needed. It isn't part of Loner-Strike: it's downloaded from its official GitHub release and kept with its license (LICENSE.md). Its Linux programs are Loner-Strike's build of the same version's source, unchanged, so they also run on older Linux versions.")
 } else {
-    "SDHLT is free software under the GPL v2, with the Valve SDK 2.3 license taking priority where needed. It isn't part of Loner-Strike: it's downloaded from its official GitHub release and kept with its license (LICENSE.md)."
+    crate::i18n::Msg::new("tools.compile.licence", "SDHLT is free software under the GPL v2, with the Valve SDK 2.3 license taking priority where needed. It isn't part of Loner-Strike: it's downloaded from its official GitHub release and kept with its license (LICENSE.md).")
 };
 
-const INTERNAL: &str = "Loner-Strike hit an internal error with the map compiler. Try again, and copy the diagnostics from Settings if it keeps happening.";
+// (messages: each use makes a String of the English with its key known to i18n::annotate)
+const INTERNAL: crate::i18n::Msg = crate::i18n::Msg::new("tools.compile.internal", "Loner-Strike hit an internal error with the map compiler. Try again, and copy the diagnostics from Settings if it keeps happening.");
 /// (also Try it with bots': editor/bottest.rs)
-pub(crate) const NO_GAME: &str = "Compiling and Playtest need Counter-Strike 1.6 or Condition Zero on this computer, and Loner-Strike couldn't find either. The Compile panel says where to get it.";
-const NO_DOC: &str = "No map is open in the editor.";
-const BUSY: &str = "The compiler is already busy. Wait for it to finish, or stop it.";
-const NEEDS_SDHLT: &str = "Compiling maps needs SDHLT, a free GoldSrc map compiler. Download it first.";
+pub(crate) const NO_GAME: crate::i18n::Msg = crate::i18n::Msg::new("tools.compile.noGame", "Compiling and Playtest need Counter-Strike 1.6 or Condition Zero on this computer, and Loner-Strike couldn't find either. The Compile panel says where to get it.");
+const NO_DOC: crate::i18n::Msg = crate::i18n::Msg::new("tools.compile.noDoc", "No map is open in the editor.");
+const BUSY: crate::i18n::Msg = crate::i18n::Msg::new("tools.compile.busy", "The compiler is already busy. Wait for it to finish, or stop it.");
+const NEEDS_SDHLT: crate::i18n::Msg = crate::i18n::Msg::new("tools.compile.needsSdhlt", "Compiling maps needs SDHLT, a free GoldSrc map compiler. Download it first.");
 
 /// Most log lines kept (the page streams them; the start goes first).
 const MAX_LOG: usize = 20_000;
@@ -237,13 +239,15 @@ impl Stage {
         }
     }
     /// What the page says while it runs.
-    pub fn label(self) -> &'static str {
-        match self {
-            Stage::Csg => "Compiling brushes…",
-            Stage::Bsp => "Building the map…",
-            Stage::Vis => "Working out what can be seen from where…",
-            Stage::Rad => "Lighting…",
-        }
+    pub fn label(self) -> String {
+        use crate::i18n::Msg;
+        let m = match self {
+            Stage::Csg => Msg::new("tools.compile.stage.csg", "Compiling brushes…"),
+            Stage::Bsp => Msg::new("tools.compile.stage.bsp", "Building the map…"),
+            Stage::Vis => Msg::new("tools.compile.stage.vis", "Working out what can be seen from where…"),
+            Stage::Rad => Msg::new("tools.compile.stage.rad", "Lighting…"),
+        };
+        m.en()
     }
     /// 1.0.1: its name in the panel's list of stages (with the program's short name mappers know).
     pub fn short(self) -> &'static str {
@@ -370,7 +374,7 @@ impl Layout {
     pub fn arg_path(&self, p: &Path) -> Result<String, String> {
         match self.runner {
             Runner::Native => Ok(p.to_string_lossy().to_string()),
-            Runner::Wine { .. } => c_drive_path(p).ok_or_else(|| format!("{} isn't inside the game's CrossOver bottle, so the compiler can't reach it.", p.display())),
+            Runner::Wine { .. } => c_drive_path(p).ok_or_else(|| crate::i18n::Msg::new("tools.compile.notInBottle", "{{path}} isn't inside the game's CrossOver bottle, so the compiler can't reach it.").arg("path", p.display()).en()),
         }
     }
 
@@ -484,7 +488,7 @@ fn glibc_at_least(v: &str, major: u32, minor: u32) -> bool {
 /// Copies the tools folder (not the Linux builds) where wine can see it; files already there
 /// with the same size are left alone.
 fn mirror_tools(from: &Path, to: &Path) -> Result<(), String> {
-    let fail = |e: std::io::Error| format!("Couldn't copy the compiler into the game's bottle ({e}).");
+    let fail = |e: std::io::Error| crate::i18n::Msg::new("tools.compile.couldntMirror", "Couldn't copy the compiler into the game's bottle ({{reason}}).").arg("reason", e).en();
     std::fs::create_dir_all(to).map_err(fail)?;
     for entry in std::fs::read_dir(from).map_err(fail)?.flatten() {
         let name = entry.file_name();
@@ -960,7 +964,7 @@ pub fn resolve_wads(names: &[String], find: &dyn Fn(&str) -> Option<PathBuf>, la
 const MAX_MAP_PLANES: f64 = 32768.0;
 
 fn limit_message(name: &str, pct: f64) -> String {
-    format!("The map is over the limit for {name} ({pct:.1}% of what the game allows).")
+    crate::i18n::Msg::new("tools.compile.overLimitFor", "The map is over the limit for {{limit}} ({{percent}}% of what the game allows).").arg("limit", name).arg("percent", format!("{pct:.1}")).en()
 }
 
 /// Each limit's share of what the game allows, as the LAST report in `text` says it (hlcsg's
@@ -1104,27 +1108,24 @@ fn re(cell: &'static OnceLock<regex::Regex>, pat: &str) -> &'static regex::Regex
 
 /// What a limit means, in plain words.
 fn limit_words(name: &str) -> String {
+    use crate::i18n::Msg;
     let what = match name {
-        "MAX_MAP_CLIPNODES" => "too much collision detail (clip nodes). Make detailed shapes players can't touch into func_illusionary or func_wall, or cover them with CLIP brushes",
-        "MAX_MAP_PLANES" | "MAX_INTERNAL_MAP_PLANES" => "too many different surface angles (planes). Snap brushes to the grid and simplify odd angles",
-        "MAX_MAP_FACES" | "MAX_MAP_SURFEDGES" | "MAX_MAP_EDGES" | "MAX_MAP_VERTS" | "MAX_MAP_MARKSURFACES" => "too many faces. Cover faces nobody sees with NULL, and simplify detailed brushes",
-        "MAX_MAP_LEAFS" | "MAX_MAP_NODES" => "too many separate spaces (leaves). Turn small detail into func_wall or func_illusionary",
-        "MAX_MAP_MODELS" => "too many brush entities (the game allows 512)",
-        "MAX_MAP_ENTITIES" | "MAX_ENGINE_ENTITIES" => "too many entities",
-        "MAX_MAP_TEXTURES" | "MAX_MAP_MIPTEX" | "MAX_TEXFILES" => "too many textures, or too much texture data",
-        "MAX_MAP_TEXINFO" => "too many different texture alignments",
-        "MAX_MAP_LIGHTING" => "too much lighting data. Raise the texture scale on big surfaces",
-        "MAX_PATCHES" | "MAX_SINGLEMAP" => "lighting too fine for the compiler. Raise the texture scale on big surfaces",
-        "MAX_MAP_BRUSHES" | "MAX_MAP_SIDES" => "too many brushes",
-        "MAX_SWITCHED_LIGHTS" => "too many lights that switch on and off (the game allows 32 named light styles)",
-        "MAX_TEXLIGHTS" => "too many light-giving textures",
-        _ => "",
+        "MAX_MAP_CLIPNODES" => Msg::new("tools.compile.limit.clipnodes", "The map has too much collision detail (clip nodes). Make detailed shapes players can't touch into func_illusionary or func_wall, or cover them with CLIP brushes."),
+        "MAX_MAP_PLANES" | "MAX_INTERNAL_MAP_PLANES" => Msg::new("tools.compile.limit.planes", "The map has too many different surface angles (planes). Snap brushes to the grid and simplify odd angles."),
+        "MAX_MAP_FACES" | "MAX_MAP_SURFEDGES" | "MAX_MAP_EDGES" | "MAX_MAP_VERTS" | "MAX_MAP_MARKSURFACES" => Msg::new("tools.compile.limit.faces", "The map has too many faces. Cover faces nobody sees with NULL, and simplify detailed brushes."),
+        "MAX_MAP_LEAFS" | "MAX_MAP_NODES" => Msg::new("tools.compile.limit.leaves", "The map has too many separate spaces (leaves). Turn small detail into func_wall or func_illusionary."),
+        "MAX_MAP_MODELS" => Msg::new("tools.compile.limit.models", "The map has too many brush entities (the game allows 512)."),
+        "MAX_MAP_ENTITIES" | "MAX_ENGINE_ENTITIES" => Msg::new("tools.compile.limit.entities", "The map has too many entities."),
+        "MAX_MAP_TEXTURES" | "MAX_MAP_MIPTEX" | "MAX_TEXFILES" => Msg::new("tools.compile.limit.textures", "The map has too many textures, or too much texture data."),
+        "MAX_MAP_TEXINFO" => Msg::new("tools.compile.limit.texinfo", "The map has too many different texture alignments."),
+        "MAX_MAP_LIGHTING" => Msg::new("tools.compile.limit.lighting", "The map has too much lighting data. Raise the texture scale on big surfaces."),
+        "MAX_PATCHES" | "MAX_SINGLEMAP" => Msg::new("tools.compile.limit.patches", "The map has lighting too fine for the compiler. Raise the texture scale on big surfaces."),
+        "MAX_MAP_BRUSHES" | "MAX_MAP_SIDES" => Msg::new("tools.compile.limit.brushes", "The map has too many brushes."),
+        "MAX_SWITCHED_LIGHTS" => Msg::new("tools.compile.limit.switchedLights", "The map has too many lights that switch on and off (the game allows 32 named light styles)."),
+        "MAX_TEXLIGHTS" => Msg::new("tools.compile.limit.texlights", "The map has too many light-giving textures."),
+        _ => Msg::new("tools.compile.limit.other", "The map is over one of GoldSrc's limits ({{limit}}).").arg("limit", name),
     };
-    if what.is_empty() {
-        format!("The map is over one of GoldSrc's limits ({name}).")
-    } else {
-        format!("The map has {what}.")
-    }
+    what.en()
 }
 
 /// A brush or entity message, in plain words.
@@ -1132,21 +1133,22 @@ fn brush_words(tail: &str) -> String {
     let t = tail.trim();
     let low = t.to_lowercase();
     if low.contains("outside world") {
-        "This brush is outside the area maps can use.".into()
+        crate::i18n::Msg::new("tools.compile.brush.outsideWorld", "This brush is outside the area maps can use.").en()
     } else if low.contains("mixed face contents") {
-        "This brush mixes special textures (like water, sky or CLIP) with normal ones. Use one kind on all its faces.".into()
+        crate::i18n::Msg::new("tools.compile.brush.mixedContents", "This brush mixes special textures (like water, sky or CLIP) with normal ones. Use one kind on all its faces.").en()
     } else if low.contains("plane with no normal") {
-        "This brush has a broken face (its corners are in a line). Snap it to the grid or remake it.".into()
+        crate::i18n::Msg::new("tools.compile.brush.noNormal", "This brush has a broken face (its corners are in a line). Snap it to the grid or remake it.").en()
     } else if low.contains("no sides") {
-        "This brush has no faces left. Delete it.".into()
+        crate::i18n::Msg::new("tools.compile.brush.noSides", "This brush has no faces left. Delete it.").en()
     } else if low.contains("coplanar plane") {
-        "This brush has two faces on the same plane. Snap it to the grid or remake it.".into()
+        crate::i18n::Msg::new("tools.compile.brush.coplanar", "This brush has two faces on the same plane. Snap it to the grid or remake it.").en()
     } else if low.contains("edge without opposite face") {
-        "This brush isn't a closed shape. Snap it to the grid or remake it.".into()
+        crate::i18n::Msg::new("tools.compile.brush.notClosed", "This brush isn't a closed shape. Snap it to the grid or remake it.").en()
     } else if low.contains("not allowed in world") {
-        format!("{} Tie it to an entity.", t)
+        // (the compiler's own words, then what to do)
+        crate::i18n::Msg::new("tools.compile.brush.notInWorld", "{{output}} Tie it to an entity.").arg("output", t).en()
     } else {
-        format!("Problem with this brush: {t}")
+        crate::i18n::Msg::new("tools.compile.brush.other", "Problem with this brush: {{output}}").arg("output", t).en()
     }
 }
 
@@ -1204,9 +1206,9 @@ pub fn parse_output(text: &str, idx: &Index, doc: &MapDocument) -> Vec<Problem> 
             add(&mut out, Problem {
                 level: "error".into(),
                 kind: "other".into(),
-                message: "The map has nothing inside it for the compiler to start from. Put a player spawn (info_player_start) inside a sealed room.".into(),
+                message: crate::i18n::Msg::new("tools.compile.nothingInside", "The map has nothing inside it for the compiler to start from. Put a player spawn (info_player_start) inside a sealed room.").en(),
                 detail: line.to_string(),
-                help: Some("The compiler fills the map from its entities; with none inside, everything counts as outside.".into()),
+                help: Some(crate::i18n::Msg::new("tools.compile.nothingInsideHelp", "The compiler fills the map from its entities; with none inside, everything counts as outside.").en()),
                 brush: None,
                 entity: None,
                 at: None,
@@ -1219,7 +1221,7 @@ pub fn parse_output(text: &str, idx: &Index, doc: &MapDocument) -> Vec<Problem> 
                 let mut p = Problem {
                     level: "error".into(),
                     kind: "leak".into(),
-                    message: "The map leaks: there's a gap between the inside and the void outside. Follow the red leak line from the entity to the gap and close it with a brush.".into(),
+                    message: crate::i18n::Msg::new("tools.compile.leaks", "The map leaks: there's a gap between the inside and the void outside. Follow the red leak line from the entity to the gap and close it with a brush.").en(),
                     detail: line.to_string(),
                     ..Default::default()
                 };
@@ -1234,7 +1236,7 @@ pub fn parse_output(text: &str, idx: &Index, doc: &MapDocument) -> Vec<Problem> 
         } else if let Some(c) = limit.captures(line) {
             add(&mut out, Problem { level: "error".into(), kind: "limit".into(), message: limit_words(&c[1]), detail: line.into(), ..Default::default() });
         } else if line.contains("AllocBlock") && line.to_lowercase().contains("full") {
-            add(&mut out, Problem { level: "error".into(), kind: "limit".into(), message: "The map has too many lightmaps (AllocBlock). Raise the texture scale on big surfaces, or cover hidden faces with NULL.".into(), detail: line.into(), ..Default::default() });
+            add(&mut out, Problem { level: "error".into(), kind: "limit".into(), message: crate::i18n::Msg::new("tools.compile.allocBlock", "The map has too many lightmaps (AllocBlock). Raise the texture scale on big surfaces, or cover hidden faces with NULL.").en(), detail: line.into(), ..Default::default() });
         } else if chart.is_match(line) {
             // (said after the loop: the last row for each limit counts, see chart_values)
         } else if let Some(c) = tex.captures(line) {
@@ -1242,7 +1244,7 @@ pub fn parse_output(text: &str, idx: &Index, doc: &MapDocument) -> Vec<Problem> 
             add(&mut out, Problem {
                 level: "error".into(),
                 kind: "texture".into(),
-                message: format!("The texture \"{name}\" isn't in any of the map's texture files (WADs). Add its WAD in Map settings, or paint those faces with another texture."),
+                message: crate::i18n::Msg::new("tools.compile.textureNotFound", "The texture \"{{name}}\" isn't in any of the map's texture files (WADs). Add its WAD in Map properties, or paint those faces with another texture.").arg("name", &name).en(),
                 detail: line.into(),
                 brush: brushes_with_texture(doc, &name),
                 ..Default::default()
@@ -1250,7 +1252,11 @@ pub fn parse_output(text: &str, idx: &Index, doc: &MapDocument) -> Vec<Problem> 
         } else if let Some(c) = wad.captures(line) {
             let file = c[1].trim();
             let base = file.rsplit(['\\', '/']).next().unwrap_or(file);
-            let message = if base.is_empty() { "A texture file (WAD) the map lists couldn't be found.".to_string() } else { format!("The texture file {base} couldn't be opened. Check it's in the game folder, or remove it in Map settings.") };
+            let message = if base.is_empty() {
+                crate::i18n::Msg::new("tools.compile.wadNotFound", "A texture file (WAD) the map lists couldn't be found.").en()
+            } else {
+                crate::i18n::Msg::new("tools.compile.wadNotOpened", "The texture file {{file}} couldn't be opened. Check it's in the game folder, or remove it in Map properties.").arg("file", base).en()
+            };
             add(&mut out, Problem { level: "error".into(), kind: "wad".into(), message, detail: line.into(), ..Default::default() });
         } else if line.contains("Could not find wad file") {
             // (the line after "Could not open wad file ...": said already)
@@ -1273,13 +1279,13 @@ pub fn parse_output(text: &str, idx: &Index, doc: &MapDocument) -> Vec<Problem> 
             let rest = rest.trim();
             // (the leak's own "Error:" heading has nothing after it)
             if !rest.is_empty() {
-                add(&mut out, Problem { level: "error".into(), kind: "other".into(), message: format!("The compiler said: {rest}"), detail: line.into(), ..Default::default() });
+                add(&mut out, Problem { level: "error".into(), kind: "other".into(), message: crate::i18n::Msg::new("tools.compile.compilerSaid", "The compiler said: {{output}}").arg("output", rest).en(), detail: line.into(), ..Default::default() });
             }
         } else if let Some(rest) = line.strip_prefix("Warning:") {
             let rest = rest.trim();
             // (no vis information is what the Fast preset asks for)
             if !rest.is_empty() && !rest.starts_with("===") && !rest.starts_with("No vis information") {
-                add(&mut out, Problem { level: "warning".into(), kind: "other".into(), message: format!("The compiler warned: {rest}"), detail: line.into(), ..Default::default() });
+                add(&mut out, Problem { level: "warning".into(), kind: "other".into(), message: crate::i18n::Msg::new("tools.compile.compilerWarned", "The compiler warned: {{output}}").arg("output", rest).en(), detail: line.into(), ..Default::default() });
             }
         }
         if out.len() > before {
@@ -1633,8 +1639,7 @@ fn progress_json(from: Option<usize>) -> Value {
         Some(f) => j.log.iter().skip(f.saturating_sub(j.dropped)).collect(),
         None => Vec::new(),
     };
-    json!({
-        "job": {
+    let mut job = json!({
             "id": j.id,
             "kind": j.kind,
             "running": j.running,
@@ -1648,7 +1653,12 @@ fn progress_json(from: Option<usize>) -> Value {
             "error": j.error,
             "stopped": j.stopped,
             "stages": stage_rows(&j.stages, Instant::now(), j.running),
-        },
+    });
+    // the problems' and steps' keys: with the log lines this reply can be more than the panel's
+    // middleware reads (i18n.rs)
+    crate::i18n::annotate(&mut job);
+    json!({
+        "job": job,
         "lines": lines,
         "from": from.map(|f| f.max(j.dropped)),
         "next": next,
@@ -1899,8 +1909,14 @@ fn plan(st: &Shared, req: StartReq) -> Result<Plan, String> {
         (c.doc, c.warnings)
     };
     // P5: models, sprites, sounds or a sky the entities name that aren't on this computer
-    if let Some(n) = super::editor::assets::compile_note(st) {
-        warnings.push(Problem { level: "warning".into(), kind: "other".into(), message: n, ..Default::default() });
+    if let Some(mut n) = super::editor::assets::compile_note(st) {
+        // a warning for each thing missing (each one message, so it's shown translated), the
+        // last sentence (where to find them) as the last one's help
+        let tip = n.pop();
+        let last = n.len().saturating_sub(1);
+        for (i, m) in n.into_iter().enumerate() {
+            warnings.push(Problem { level: "warning".into(), kind: "other".into(), message: m, help: if i == last { tip.clone() } else { None }, ..Default::default() });
+        }
     }
     let mut not_in_game: Option<String> = None;
     let (maps, assets) = if req.install {
@@ -2261,12 +2277,11 @@ fn status(st: &Shared) -> Value {
         Some(c) => layout_for(&c, &dir, false).map(|_| ()),
     };
     let suggest = super::editor::open_document().map(|(d, n)| project_map_name(&d, &n));
-    json!({
+    let mut out = json!({
         "installed": installed,
         "version": SDHLT_VERSION,
         "bytes": DOWNLOAD_BYTES,
         "url": SDHLT_URL,
-        "licence": LICENCE,
         "folder": dir.to_string_lossy(),
         "canRun": can_run.is_ok(),
         "cantRun": can_run.err(),
@@ -2276,7 +2291,9 @@ fn status(st: &Shared) -> Value {
         "cores": cores(),
         "threads": compile_threads(cores(), false),
         "busy": running(),
-    })
+    });
+    LICENCE.put(&mut out, "licence");
+    out
 }
 
 // ---- the map editor's Try it with bots (tools/editor/bottest.rs) ----------------------------
@@ -3310,7 +3327,7 @@ mod tests {
         let (_, v) = call("POST", "/api/tools/compile/start", true, r#"{"preset":"fast"}"#).await;
         assert!(v["error"].as_str().is_some_and(|e| !e.is_empty()), "{v}");
         // B-W4: with no game, that's what it says (not "download SDHLT", which needs the game too)
-        assert_eq!(v["error"], NO_GAME, "{v}");
+        assert_eq!(v["error"], NO_GAME.en(), "{v}");
         let (s, _) = call("POST", "/api/tools/compile/start", true, r#"{"preset":"ultra"}"#).await;
         assert!(s.is_client_error());
         let (s, v) = call("GET", "/api/tools/compile/progress?from=0", false, "").await;

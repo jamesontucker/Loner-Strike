@@ -154,7 +154,7 @@ export default function Creatures() {
   // (Waves is a step of its own for Back and the crumbs; waves not saved yet would be lost, so those ask)
   useReportAddress("creatures", tab === "waves" ? `creatures:${WAVES}` : null);
   useToolSteps("creatures", (to) => (to === "" || to === WAVES) && !useDirtyStore.getState().dirty["creatures-waves"] && (setTab(to ? "waves" : "types"), true));
-  useToolCrumbs("creatures", tab === "waves" ? [{ label: tx("waves") }] : inst ? [{ label: inst.label ?? inst.name }] : placed ? [{ label: placed.title }] : t ? [{ label: t.display || t.name }] : null);
+  useToolCrumbs("creatures", tab === "waves" ? [{ label: tx("waves") }] : inst ? [{ label: inst.label ? serverText(inst, "label") : inst.name }] : placed ? [{ label: placed.title }] : t ? [{ label: t.display || t.name }] : null);
 
   const filtered = useMemo(() => {
     const w = searchWords(q);
@@ -378,7 +378,7 @@ export default function Creatures() {
       <div className="tl-head cs-head-row">
         <Segmented label={tx("part")} values="types waves" labels={[tx("partTypes"), tx("partWaves")].join("|")} current={tab} onPick={(v) => setTab(v as Tab)} />
         <p className="cs-target" role="note">
-          <Trans t={tx} k={st.server ? "targetServer" : "targetHost"} vars={{ game: st.game }} components={{ b: <strong /> }} />{" "}
+          <Trans t={tx} k={st.server ? "targetServer" : "targetHost"} vars={{ game: serverText(st, "game") }} components={{ b: <strong /> }} />{" "}
           <a href={`${DOCS_URL}#creatures-how`} target="_blank" rel="noreferrer">
             {tx("works")}
           </a>
@@ -442,7 +442,7 @@ export default function Creatures() {
                     <li key={x.name}>
                       <button type="button" role="option" aria-selected={instName === x.name} className={`cs-item${instName === x.name ? " on" : ""}`} onClick={() => (setPlacedId(null), setInstName(x.name))}>
                         <span className="cs-item-name">
-                          <strong>{x.label ?? x.name}</strong>
+                          <strong>{x.label ? serverText(x, "label") : x.name}</strong>
                           {x.display && <span className="muted">{x.display}</span>}
                         </span>
                         <span className="cs-tag">{tx("communityAlt")}</span>
@@ -563,7 +563,7 @@ export default function Creatures() {
           dirty={dirty}
           errors={errors.length}
           working={working}
-          where={errors.length > 0 && errors[0] ? `${errors[0].at ? errors[0].at + ": " : ""}${errors[0].text}` : tx("fileFor", { game: st.game })}
+          where={errors.length > 0 && errors[0] ? `${errors[0].at ? errors[0].at + ": " : ""}${serverText(errors[0], "text")}` : tx("fileFor", { game: serverText(st, "game") })}
           save={{ onClick: save }}
           undo={() => reset(st)}
           publish={{
@@ -666,11 +666,11 @@ function UsedBy({ name }: { name: string }) {
 
 /** A type a community item installed: what it is and where from. Read only; "Remix…" (a copy
  *  under your name) goes here once the creature remix lands (CP fork, `onRemix`). */
-export function InstalledView({ t, onRemix }: { t: { name: string; label?: string; display: string; base: string; summary: string; from: string[] }; onRemix?: (name: string) => void }) {
+export function InstalledView({ t, onRemix }: { t: { name: string; label?: string; display: string; base: string; summary: string; from: string[]; type?: Creature }; onRemix?: (name: string) => void }) {
   return (
     <>
-      <h3>{t.label ?? t.name}</h3>
-      <p className="cs-summary">{t.summary}</p>
+      <h3>{t.label ? serverText(t, "label") : t.name}</h3>
+      <p className="cs-summary">{t.type ? typeSummary(t.type) : t.summary}</p>
       <p className="banner cs-placed-how">
         <Trans t={tx} k="fromCommunityReadOnly" vars={{ count: t.from.length, base: t.base ? tx("starts", { base: t.base }) : "" }} components={{ strong: <strong /> }} />
       </p>

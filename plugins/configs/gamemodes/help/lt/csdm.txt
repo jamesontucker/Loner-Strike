@@ -1,0 +1,7 @@
+DEATHMATCH
+
+ Žuvęs iškart grįžti atsitiktinėje vietoje.
+
+ /guns   iš naujo išsirink ginklus
+
+/help general  meniu ir balsavimas   /help addons  priedai

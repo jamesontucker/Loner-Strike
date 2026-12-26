@@ -261,7 +261,8 @@ function useSafetyActions(refresh: () => void) {
     window.dispatchEvent(new CustomEvent("ls-files-restored"));
   };
   const restore = async (f: SafetyFile, v: SafetyVersion) => {
-    const what = v.existed ? tx("putBackWayWas", { name: f.name, reason: v.reason, whenText: whenText(v.time) }) : tx("removeWasntThereBefore", { name: f.name, reason: v.reason, whenText: whenText(v.time) });
+    const reason = serverText(v, "reason");
+    const what = v.existed ? tx("putBackWayWas", { name: f.name, reason, whenText: whenText(v.time) }) : tx("removeWasntThereBefore", { name: f.name, reason, whenText: whenText(v.time) });
     if (!(await ask(`${what} ${KEPT_NOTE()}`, { ok: v.existed ? tx("restore") : tx("removeAlt") }))) return;
     await run(tx("busy.restoring"), async () => done(await post("/api/safety/restore", { id: f.id, seq: v.seq })));
   };

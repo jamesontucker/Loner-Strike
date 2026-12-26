@@ -1,0 +1,6 @@
+FUN
+
+ Mapa onakva kakva je napravljena: njena dugmad (pritisni E), teleporti,
+ arene, vožnje i oružja. Bez bombe i taoca.
+
+/help general  meni i glasanje   /help addons  dodaci

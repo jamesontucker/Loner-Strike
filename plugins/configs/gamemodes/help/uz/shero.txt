@@ -1,0 +1,9 @@
+SUPERHERO
+
+ Level oshir va qahramonlar tanla, har birining o‘z kuchi bor.
+
+ /herolist         barcha qahramonlar
+ /myheroes         sening qahramonlaring
+ /drop <qahramon>  qahramondan voz kech
+
+/help general  menyu va ovoz berish   /help addons  qo‘shimchalar

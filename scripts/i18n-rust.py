@@ -17,9 +17,9 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "app", "src-tauri", "src")
 OUT = os.path.join(ROOT, "app", "ui", "src", "locales", "en", "server.json")
-CALL = re.compile(r'Msg::new\(\s*"([A-Za-z0-9_.]+)"\s*,\s*"((?:[^"\\]|\\.)*)"\s*\)', re.S)
+CALL = re.compile(r'Msg::new\(\s*"([A-Za-z0-9_.]+)"\s*,\s*"((?:[^"\\]|\\.)*)"\s*,?\s*\)', re.S)
 # Msg::plural("key", "one form", "other form"): key_one and key_other
-PLURAL = re.compile(r'Msg::plural\(\s*"([A-Za-z0-9_.]+)"\s*,\s*"((?:[^"\\]|\\.)*)"\s*,\s*"((?:[^"\\]|\\.)*)"\s*\)', re.S)
+PLURAL = re.compile(r'Msg::plural\(\s*"([A-Za-z0-9_.]+)"\s*,\s*"((?:[^"\\]|\\.)*)"\s*,\s*"((?:[^"\\]|\\.)*)"\s*,?\s*\)', re.S)
 
 
 def unescape(s):

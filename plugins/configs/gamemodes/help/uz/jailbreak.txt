@@ -1,0 +1,15 @@
+JAILBREAK
+
+ Mahbuslar (T) boshliq aytganini qiladi. Soqchilar (CT) faqat
+ isyonchilarni o‘ldirishi mumkin: soqchini urgan, qurol olgan,
+ ventilyatsiyani buzgan, o‘yinda yutqazgan yoki ogohlantirishdan
+ keyin bo‘ysunmagan mahbusni. Boshqa har qanday o‘ldirish - frikill.
+
+ /jb     qoidalar
+ /w      boshliq bo‘l (soqchilar)    /uw  boshliqlikdan voz kech
+ /menu   boshliqning buyruqlari, o‘yinlari va maxsus kunlari
+ /lr     so‘nggi istak: oxirgi mahbus duel tanlaydi
+
+ 1-kun fridey. Kameralar biroz vaqtdan keyin o‘zi ochiladi.
+
+/help general  menyu va ovoz berish   /help addons  qo‘shimchalar

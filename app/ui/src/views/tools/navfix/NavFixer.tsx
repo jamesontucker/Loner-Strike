@@ -374,8 +374,8 @@ function Fixer({ map, onBack }: { map: string; onBack: () => void }) {
             </button>
           ))}
         </div>
-        <button className="btn" disabled={!st?.undo || !!busy} title={st?.undo ? tx("undoModZ", { undo: st.undo }) : tx("nothingUndo")} onClick={undo}>{tx("undo")}</button>
-        <button className="btn" disabled={!st?.redo || !!busy} title={st?.redo ? tx("redoShiftModZ", { redo: st.redo }) : tx("nothingRedo")} onClick={redo}>{tx("redo")}</button>
+        <button className="btn" disabled={!st?.undo || !!busy} title={st?.undo ? tx("undoModZ", { undo: serverText(st, "undo") }) : tx("nothingUndo")} onClick={undo}>{tx("undo")}</button>
+        <button className="btn" disabled={!st?.redo || !!busy} title={st?.redo ? tx("redoShiftModZ", { redo: serverText(st, "redo") }) : tx("nothingRedo")} onClick={redo}>{tx("redo")}</button>
       </div>
       {st?.nav.warning && <Banner>{st.nav.warning}</Banner>}
       {st?.nav.matchesMap === false && <Banner>{tx("navMadeDifferentVersion")}</Banner>}
@@ -489,7 +489,7 @@ function Fixer({ map, onBack }: { map: string; onBack: () => void }) {
         <ActionBar
           dirty={st.dirty}
           working={busy}
-          where={saved ?? (st.dirty ? (st.did ? tx("changesLast", { count: st.steps, last: st.did }) : tx("changes", { count: st.steps })) : st.file)}
+          where={saved ?? (st.dirty ? (st.did ? tx("changesLast", { count: st.steps, last: serverText(st, "did") }) : tx("changes", { count: st.steps })) : st.file)}
           info={tx("savingKeepsNavFirst")}
           save={{ label: tx("saveNav"), onClick: save }}
           undo={startOver}
@@ -756,7 +756,7 @@ function Problems({ st, busy, onShow, edit, fixAll }: { st: FixState; busy: bool
         {tx("problems")} <span className="muted small-note">{st.problems.length + st.moreProblems || ""}</span>
         <Info text={tx("checkedAfterChangeAreas")} />
       </h3>
-      {st.checkNote && <p className="small-note muted">{st.checkNote}</p>}
+      {st.checkNote && <p className="small-note muted">{serverText(st, "checkNote")}</p>}
       {!st.problems.length ? (
         <p className="small-note navfix-clear">{tx("nothingFoundBotsReach")}</p>
       ) : (
@@ -775,12 +775,12 @@ function Problems({ st, busy, onShow, edit, fixAll }: { st: FixState; busy: bool
               {isOpen && (
                 <ul className="navfix-problems">
                   {list.map((p, i) => (
-                    <li key={`${p.kind}-${p.areas[0] ?? i}-${i}`} className={`navfix-problem navfix-${p.kind}`} title={p.hint}>
-                      <span>{p.text}</span>
+                    <li key={`${p.kind}-${p.areas[0] ?? i}-${i}`} className={`navfix-problem navfix-${p.kind}`} title={serverText(p, "hint")}>
+                      <span>{serverText(p, "text")}</span>
                       <div className="row">
                         <button className="btn small" onClick={() => onShow(p)}>{tx("showMe")}</button>
-                        {p.fix && <button className="btn small primary" disabled={busy} onClick={() => void edit(tx("busy.fixing"), p.fix!.op)}>{p.fix.label}</button>}
-                        <Info text={p.hint} />
+                        {p.fix && <button className="btn small primary" disabled={busy} onClick={() => void edit(tx("busy.fixing"), p.fix!.op)}>{serverText(p.fix, "label")}</button>}
+                        <Info text={serverText(p, "hint")} />
                       </div>
                     </li>
                   ))}
@@ -874,8 +874,8 @@ function Knowledge({ st, busy, rebuilding, onRebuild, onDone }: { st: FixState; 
             onClick={onRebuild}
           />
           <p className="small-note muted navfix-row">
-            {!st.rebuild.can && st.rebuild.why ? st.rebuild.why : tx("takes", { about: st.rebuild.about })}
-            <Info text={tx("hiddenServerComputerLoads", { about: st.rebuild.about, count: st.nav.areas.length })} />
+            {!st.rebuild.can && st.rebuild.why ? serverText(st.rebuild, "why") : tx("takes", { about: serverText(st.rebuild, "about") })}
+            <Info text={tx("hiddenServerComputerLoads", { about: serverText(st.rebuild, "about"), count: st.nav.areas.length })} />
           </p>
         </>
       )}

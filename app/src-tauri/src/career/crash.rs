@@ -1014,6 +1014,10 @@ pub fn judge(c: &mut Career, night: &str, e: Evidence) -> Option<Stop> {
         (Some(why), true) if stop.evidence.busy.is_none() => format!("{} ({why})", stop.text),
         _ => stop.text.clone(),
     };
+    // (the page shows this note in the stop's own words, from stoplog, while it's still the one
+    // the stop wrote: stops.tsx noteText)
+    let note = n.note.clone();
+    n.extra.insert("stopNote".into(), json!(note));
     save::journal(&save::dir(&c.id), json!({"at": stop.at, "what": "stop", "night": night, "kind": stop.kind, "reason": stop.reason, "counts": counts, "lenient": lenient, "forfeit": forfeit, "from": from_round, "evidence": stop.evidence}));
     Some(stop)
 }

@@ -24,7 +24,7 @@ import type { ToolProps } from "../registry";
 import { currentUrl, DEFAULT_CHOICE, installOverview, overviewInfo, previewUrl, restoreOverview, type Choice, type Format, type MarkKind, type OverviewInfo, type Style } from "./overviewApi";
 import { FIT, PanZoom, zoomBy, type View } from "./PanZoom";
 import "./overview.css";
-import { fmtNumber, serverText, tr, Trans, type Vars } from "../../../i18n";
+import { fmtNumber, serverList, serverText, tr, Trans, type Vars } from "../../../i18n";
 import { ClipText } from "../common/ClipText";
 const tx = (k: string, v?: Vars) => tr(k, v, "overview");
 
@@ -218,7 +218,9 @@ function Maker({ map, onBack }: { map: string; onBack: () => void }) {
     const r = await installOverview(map, choice, format, res && !i.stock);
     setBusy(null);
     if (r.error || !r.ok) return toast(serverText(r) || tx("couldntInstallOverview"), true);
-    setDone(serverText(r, "message") || tx("installedDone"));
+    // (its sentences, each in the current language)
+    const lines = serverList(r, "lines");
+    setDone((lines.length ? lines.join(" ") : serverText(r, "message")) || tx("installedDone"));
     setN((x) => x + 1);
     qc.invalidateQueries({ queryKey: ["tools", "overview", map] });
   };

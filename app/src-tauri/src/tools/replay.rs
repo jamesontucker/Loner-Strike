@@ -43,11 +43,7 @@ const MAX_LINE: usize = 4096;
 const MAX_ID: i64 = 64;
 
 pub fn too_big(size: u64) -> String {
-    format!(
-        "This recording is too big to open here ({} MB; the limit is {} MB). Record shorter games, or split the file.",
-        size >> 20,
-        MAX_FILE >> 20
-    )
+    crate::i18n::Msg::new("tools.replay.tooBig", "This recording is too big to open here ({{size}} MB; the limit is {{max}} MB). Record shorter games, or split the file.").arg("size", size >> 20).arg("max", MAX_FILE >> 20).en()
 }
 
 #[derive(Debug, Clone, Default, Serialize)]

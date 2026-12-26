@@ -17,6 +17,7 @@ import { OverlayPanel, type OvCareer, type OvModel } from "./OverlayPanel";
 import { useHalfView, type HalfView } from "../career/coachLive";
 import { CoopOverlay } from "../career/coop/CoopOverlay";
 import { useLive } from "../career/live/useLive";
+import { goalText } from "../career/feel/types";
 
 /** A night being played now: in your game, or a co-op night on the hidden server (career/coop/nights.rs) */
 const tonight = (n: { state: string; how?: string }) => n.state === "playing" || (n.state === "simulating" && n.how === "coop");
@@ -119,7 +120,7 @@ export function feelModel(v: View, samples: number[]): Pick<OvCareer, "hltv" | "
     hltv: hltvOn && count > 0 ? { count, up: !!live?.hltv_up, samples: samples.length ? samples : f?.result?.hltv?.samples?.map((s) => s[1]) ?? [] } : null,
     goals: plan.contracts.map((g) => {
       const l = live?.contracts.find((x) => x.kind === g.kind);
-      return { text: g.text, why: g.why, count: l?.count ?? 0, target: g.target, done: l?.done === 1 };
+      return { text: goalText(g, "text"), why: goalText(g, "why"), count: l?.count ?? 0, target: g.target, done: l?.done === 1 };
     }),
   };
 }

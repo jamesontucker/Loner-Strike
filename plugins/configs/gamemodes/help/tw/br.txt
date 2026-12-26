@@ -1,0 +1,8 @@
+BATTLE ROYALE
+
+ 滑翔降落，走過物資就能撿起，撐過不斷逼近的風暴牆。
+ 補血道具在第 5 格。
+
+ /br   模式內建的說明
+
+/help general  選單與投票   /help addons  擴充功能

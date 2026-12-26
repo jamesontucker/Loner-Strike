@@ -46,14 +46,15 @@ pub enum Arg {
     Rgb(f64, f64),
 }
 
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Debug)]
 pub struct Switch {
     pub name: &'static str,
     pub arg: Arg,
-    pub help: &'static str,
+    /// what it does, in plain words (the panel shows it translated: list_in)
+    pub help: crate::i18n::Msg,
 }
 
-const fn sw(name: &'static str, arg: Arg, help: &'static str) -> Switch {
+const fn sw(name: &'static str, arg: Arg, help: crate::i18n::Msg) -> Switch {
     Switch { name, arg, help }
 }
 
@@ -61,141 +62,141 @@ use Arg::*;
 
 /// Every stage has these.
 const SHARED: &[Switch] = &[
-    sw("-chart", Flag, "Print the map's limits (planes, clipnodes, ...) in the log."),
-    sw("-estimate", Flag, "Show the time left while it works."),
-    sw("-verbose", Flag, "A longer log, with more detail."),
-    sw("-noinfo", Flag, "Leave the settings list out of the log."),
-    sw("-dev", Int(0, 4), "Developer messages in the log (0 to 4)."),
-    sw("-texdata", Int(1024, 1_048_576), "Memory for textures, in KB."),
-    sw("-lightdata", Int(1024, 1_048_576), "Memory for lighting, in KB."),
+    sw("-chart", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.shared.chart", "Print the map's limits (planes, clipnodes, ...) in the log.")),
+    sw("-estimate", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.shared.estimate", "Show the time left while it works.")),
+    sw("-verbose", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.shared.verbose", "A longer log, with more detail.")),
+    sw("-noinfo", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.shared.noinfo", "Leave the settings list out of the log.")),
+    sw("-dev", Int(0, 4), crate::i18n::Msg::new("tools.compileProfiles.help.shared.dev", "Developer messages in the log (0 to 4).")),
+    sw("-texdata", Int(1024, 1_048_576), crate::i18n::Msg::new("tools.compileProfiles.help.shared.texdata", "Memory for textures, in KB.")),
+    sw("-lightdata", Int(1024, 1_048_576), crate::i18n::Msg::new("tools.compileProfiles.help.shared.lightdata", "Memory for lighting, in KB.")),
 ];
 
 const CSG: &[Switch] = &[
-    sw("-nowadtextures", Flag, "Put every texture the map uses inside the .bsp (players then need no WADs)."),
-    sw("-noclip", Flag, "Build no collision: players fall through everything. For quick looks only."),
-    sw("-clipeconomy", Flag, "Leave out collision nobody can reach (fewer clipnodes)."),
-    sw("-cliptype", Choice(&["smallest", "normalized", "simple", "precise", "legacy"]), "How collision is built round brushes: simple is the default (the compiler's own help says legacy, but simple is what it uses); precise stops floaty ramps."),
-    sw("-noskyclip", Flag, "Don't add collision to sky brushes automatically."),
-    sw("-tiny", Num(0.0, 64.0), "Faces smaller than this area are thrown away."),
-    sw("-brushunion", Num(0.0, 100.0), "Warn when brushes overlap by more than this percent."),
-    sw("-nonulltex", Flag, "Keep NULL faces (they're normally removed)."),
-    sw("-nonullifytrigger", Flag, "Keep AAATRIGGER faces (they're normally removed)."),
-    sw("-nolightopt", Flag, "Don't merge lights that need no entity in the game."),
-    sw("-notextconvert", Flag, "Don't convert game_text messages to UTF-8."),
-    sw("-nowadautodetect", Flag, "Use every WAD the map lists, used or not."),
+    sw("-nowadtextures", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.csg.nowadtextures", "Put every texture the map uses inside the .bsp (players then need no WADs).")),
+    sw("-noclip", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.csg.noclip", "Build no collision: players fall through everything. For quick looks only.")),
+    sw("-clipeconomy", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.csg.clipeconomy", "Leave out collision nobody can reach (fewer clipnodes).")),
+    sw("-cliptype", Choice(&["smallest", "normalized", "simple", "precise", "legacy"]), crate::i18n::Msg::new("tools.compileProfiles.help.csg.cliptype", "How collision is built round brushes: simple is the default (the compiler's own help says legacy, but simple is what it uses); precise stops floaty ramps.")),
+    sw("-noskyclip", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.csg.noskyclip", "Don't add collision to sky brushes automatically.")),
+    sw("-tiny", Num(0.0, 64.0), crate::i18n::Msg::new("tools.compileProfiles.help.csg.tiny", "Faces smaller than this area are thrown away.")),
+    sw("-brushunion", Num(0.0, 100.0), crate::i18n::Msg::new("tools.compileProfiles.help.csg.brushunion", "Warn when brushes overlap by more than this percent.")),
+    sw("-nonulltex", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.csg.nonulltex", "Keep NULL faces (they're normally removed).")),
+    sw("-nonullifytrigger", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.csg.nonullifytrigger", "Keep AAATRIGGER faces (they're normally removed).")),
+    sw("-nolightopt", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.csg.nolightopt", "Don't merge lights that need no entity in the game.")),
+    sw("-notextconvert", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.csg.notextconvert", "Don't convert game_text messages to UTF-8.")),
+    sw("-nowadautodetect", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.csg.nowadautodetect", "Use every WAD the map lists, used or not.")),
 ];
 
 const BSP: &[Switch] = &[
-    sw("-subdivide", Int(64, 512), "Split faces bigger than this (240 is the game's usual; up to 512 for the 25th anniversary game)."),
-    sw("-maxnodesize", Int(64, 65536), "The biggest piece the map is cut into for visibility (default 1024)."),
-    sw("-notjunc", Flag, "Don't fix T-junctions (cracks may show). Not for final maps."),
-    sw("-nobrink", Flag, "Don't smooth brinks (players may catch on edges). Not for final maps."),
-    sw("-noclip", Flag, "Build no collision. For quick looks only."),
-    sw("-nofill", Flag, "Don't fill the outside: hides leaks instead of finding them. Not for final maps."),
-    sw("-noinsidefill", Flag, "Don't fill empty spaces inside solid areas."),
-    sw("-noopt", Flag, "Don't optimize planes when writing the map. Not for final maps."),
-    sw("-noclipnodemerge", Flag, "Don't merge clipnodes."),
-    sw("-nonulltex", Flag, "Keep NULL faces."),
-    sw("-nohull2", Flag, "Leave out the big hull (big monsters and pushables): saves clipnodes; Counter-Strike doesn't use it."),
-    sw("-nohull3", Flag, "Leave out the crouching hull. Counter-Strike players crouch: keep it."),
-    sw("-viewportal", Flag, "Write the portals to a .pts file to look at."),
+    sw("-subdivide", Int(64, 512), crate::i18n::Msg::new("tools.compileProfiles.help.bsp.subdivide", "Split faces bigger than this (240 is the game's usual; up to 512 for the 25th anniversary game).")),
+    sw("-maxnodesize", Int(64, 65536), crate::i18n::Msg::new("tools.compileProfiles.help.bsp.maxnodesize", "The biggest piece the map is cut into for visibility (default 1024).")),
+    sw("-notjunc", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.bsp.notjunc", "Don't fix T-junctions (cracks may show). Not for final maps.")),
+    sw("-nobrink", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.bsp.nobrink", "Don't smooth brinks (players may catch on edges). Not for final maps.")),
+    sw("-noclip", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.bsp.noclip", "Build no collision. For quick looks only.")),
+    sw("-nofill", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.bsp.nofill", "Don't fill the outside: hides leaks instead of finding them. Not for final maps.")),
+    sw("-noinsidefill", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.bsp.noinsidefill", "Don't fill empty spaces inside solid areas.")),
+    sw("-noopt", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.bsp.noopt", "Don't optimize planes when writing the map. Not for final maps.")),
+    sw("-noclipnodemerge", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.bsp.noclipnodemerge", "Don't merge clipnodes.")),
+    sw("-nonulltex", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.bsp.nonulltex", "Keep NULL faces.")),
+    sw("-nohull2", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.bsp.nohull2", "Leave out the big hull (big monsters and pushables): saves clipnodes; Counter-Strike doesn't use it.")),
+    sw("-nohull3", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.bsp.nohull3", "Leave out the crouching hull. Counter-Strike players crouch: keep it.")),
+    sw("-viewportal", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.bsp.viewportal", "Write the portals to a .pts file to look at.")),
 ];
 
 const VIS: &[Switch] = &[
-    sw("-fast", Flag, "Quick visibility: draws more than it needs. For testing."),
-    sw("-full", Flag, "Thorough visibility: slower, draws less. For release."),
-    sw("-nofixprt", Flag, "Keep the portal file as it is (for J.A.C.K.'s portal view)."),
-    sw("-maxdistance", Int(0, 65536), "Nothing further than this many units is drawn (0: no limit)."),
+    sw("-fast", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.vis.fast", "Quick visibility: draws more than it needs. For testing.")),
+    sw("-full", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.vis.full", "Thorough visibility: slower, draws less. For release.")),
+    sw("-nofixprt", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.vis.nofixprt", "Keep the portal file as it is (for J.A.C.K.'s portal view).")),
+    sw("-maxdistance", Int(0, 65536), crate::i18n::Msg::new("tools.compileProfiles.help.vis.maxdistance", "Nothing further than this many units is drawn (0: no limit).")),
 ];
 
 const RAD: &[Switch] = &[
-    sw("-fast", Flag, "Quick lighting. For testing."),
-    sw("-extra", Flag, "Smoother lighting (9 samples per point), and at least 12 bounces unless -bounce says otherwise. For release."),
-    sw("-vismatrix", Choice(&["normal", "sparse", "off"]), "How RAD keeps what sees what: sparse or off use less memory on big maps."),
-    sw("-pre25", Flag, "Light for the game from before its 25th anniversary update."),
-    sw("-bounce", Int(0, 100), "Light bounces off walls this many times (default 8)."),
-    sw("-ambient", Rgb(0.0, 1.0), "Light everywhere, red green blue from 0 to 1."),
-    sw("-ao", Flag, "Ambient occlusion: darker corners and creases."),
-    sw("-aoscale", Num(0.0, 1024.0), "Ambient occlusion: how far it reaches."),
-    sw("-aogain", Num(0.0, 64.0), "Ambient occlusion: how sharp corners get."),
-    sw("-aolevel", Int(1, 8), "Ambient occlusion: sampling level, 1 to 8."),
-    sw("-aominweight", Num(0.0, 0.1), "Ambient occlusion: skip rays below this weight (0 to 0.1)."),
-    sw("-aostudio", Int(0, 3), "Ambient occlusion from models: 0 as they say, 1 fast, 2 normal, 3 slow."),
-    sw("-aoopacity", Num(0.0, 8.0), "Ambient occlusion: strength, 0 to 8."),
-    sw("-aocolor", Rgb(0.0, 255.0), "Ambient occlusion: tint, red green blue from 0 to 255."),
-    sw("-aomode", Int(0, 1), "Ambient occlusion tint: 0 normal, 1 additive."),
-    sw("-aostats", Flag, "Ambient occlusion statistics in the log."),
-    sw("-limiter", Int(-1, 255), "Clip light brighter than this (-1: no limit)."),
-    sw("-circus", Flag, "Light unlit spots brightly so you can find them."),
-    sw("-nospread", Flag, "No spread on the sun's light."),
-    sw("-nopaque", Flag, "Brush entities set to cast shadows don't, this time."),
-    sw("-nostudioshadow", Flag, "Models don't cast shadows, this time."),
-    sw("-smooth", Num(0.0, 180.0), "Corners sharper than this many degrees aren't lit smoothly."),
-    sw("-smooth2", Num(0.0, 180.0), "The same between faces with different textures."),
-    sw("-chop", Num(1.0, 1024.0), "Light sample size on walls in units (default 64; smaller is finer and slower)."),
-    sw("-texchop", Num(1.0, 1024.0), "Light sample size on texture lights (default 32)."),
-    sw("-notexscale", Flag, "Light samples don't follow the texture's scale."),
-    sw("-coring", Num(0.0, 255.0), "Light under this is black."),
-    sw("-dlight", Num(0.0, 255.0), "Direct light under this is left out."),
-    sw("-nolerp", Flag, "Nearest bounce light instead of blending."),
-    sw("-fade", Num(0.0, 64.0), "Lights fade faster (bigger) or slower."),
-    sw("-texlightgap", Num(0.0, 64.0), "Dark gap in front of texture lights, in texture pixels."),
-    sw("-scale", Num(0.0, 64.0), "All light times this."),
-    sw("-gamma", Num(0.1, 4.0), "Lighting gamma (default 0.55)."),
-    sw("-sky", Num(0.0, 1.0), "How much sunlight reaches the shade outside."),
-    sw("-noskyfix", Flag, "light_environment isn't everywhere."),
-    sw("-incremental", Flag, "Keep the light transfers in a file to reuse next time."),
-    sw("-colourgamma", Rgb(0.1, 4.0), "Gamma for red, green and blue."),
-    sw("-colourscale", Rgb(0.0, 64.0), "Light scale for red, green and blue."),
-    sw("-colourjitter", Rgb(0.0, 255.0), "Noise per color, against banding."),
-    sw("-jitter", Rgb(0.0, 255.0), "Gray noise, against banding."),
-    sw("-customshadowwithbounce", Flag, "Custom shadows also on bounced light."),
-    sw("-rgbtransfers", Flag, "Colored light transfers (for custom shadows)."),
-    sw("-minlight", Int(0, 255), "The darkest any surface gets, 0 to 255."),
-    sw("-compress", Int(0, 2), "Light transfer precision: 0 32-bit, 1 16-bit, 2 8-bit."),
-    sw("-rgbcompress", Int(0, 3), "Colored transfer precision: 0 96-bit to 3 24-bit."),
-    sw("-softsky", Int(0, 1), "Smooth sky light: 0 off, 1 on."),
-    sw("-depth", Num(0.0, 64.0), "Thickness of see-through surfaces."),
-    sw("-blockopaque", Int(0, 1), "Remove dark edges round shadow-casting entities: 0 off, 1 on."),
-    sw("-notextures", Flag, "Don't read textures: no colored bounce light."),
-    sw("-texreflectgamma", Num(0.1, 4.0), "How texture color turns into reflected light."),
-    sw("-texreflectscale", Num(0.0, 1.0), "How much a white texture reflects."),
-    sw("-blur", Num(1.0, 16.0), "Blur the lightmap (bigger samples)."),
-    sw("-blurclamp", Num(0.0, 1.0), "Keep blur out of shadow edges, 0 to 1."),
-    sw("-nobleedfix", Flag, "Don't fix light bleeding through walls with big blur."),
-    sw("-noemitterrange", Flag, "Don't fix pointy texture lights."),
-    sw("-pcf", Int(1, 8), "Softer shadow edges: samples per axis, 1 (off) to 8."),
-    sw("-drawoverload", Flag, "Show the spots that are too bright."),
+    sw("-fast", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.rad.fast", "Quick lighting. For testing.")),
+    sw("-extra", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.rad.extra", "Smoother lighting (9 samples per point), and at least 12 bounces unless -bounce says otherwise. For release.")),
+    sw("-vismatrix", Choice(&["normal", "sparse", "off"]), crate::i18n::Msg::new("tools.compileProfiles.help.rad.vismatrix", "How RAD keeps what sees what: sparse or off use less memory on big maps.")),
+    sw("-pre25", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.rad.pre25", "Light for the game from before its 25th anniversary update.")),
+    sw("-bounce", Int(0, 100), crate::i18n::Msg::new("tools.compileProfiles.help.rad.bounce", "Light bounces off walls this many times (default 8).")),
+    sw("-ambient", Rgb(0.0, 1.0), crate::i18n::Msg::new("tools.compileProfiles.help.rad.ambient", "Light everywhere, red green blue from 0 to 1.")),
+    sw("-ao", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.rad.ao", "Ambient occlusion: darker corners and creases.")),
+    sw("-aoscale", Num(0.0, 1024.0), crate::i18n::Msg::new("tools.compileProfiles.help.rad.aoscale", "Ambient occlusion: how far it reaches.")),
+    sw("-aogain", Num(0.0, 64.0), crate::i18n::Msg::new("tools.compileProfiles.help.rad.aogain", "Ambient occlusion: how sharp corners get.")),
+    sw("-aolevel", Int(1, 8), crate::i18n::Msg::new("tools.compileProfiles.help.rad.aolevel", "Ambient occlusion: sampling level, 1 to 8.")),
+    sw("-aominweight", Num(0.0, 0.1), crate::i18n::Msg::new("tools.compileProfiles.help.rad.aominweight", "Ambient occlusion: skip rays below this weight (0 to 0.1).")),
+    sw("-aostudio", Int(0, 3), crate::i18n::Msg::new("tools.compileProfiles.help.rad.aostudio", "Ambient occlusion from models: 0 as they say, 1 fast, 2 normal, 3 slow.")),
+    sw("-aoopacity", Num(0.0, 8.0), crate::i18n::Msg::new("tools.compileProfiles.help.rad.aoopacity", "Ambient occlusion: strength, 0 to 8.")),
+    sw("-aocolor", Rgb(0.0, 255.0), crate::i18n::Msg::new("tools.compileProfiles.help.rad.aocolor", "Ambient occlusion: tint, red green blue from 0 to 255.")),
+    sw("-aomode", Int(0, 1), crate::i18n::Msg::new("tools.compileProfiles.help.rad.aomode", "Ambient occlusion tint: 0 normal, 1 additive.")),
+    sw("-aostats", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.rad.aostats", "Ambient occlusion statistics in the log.")),
+    sw("-limiter", Int(-1, 255), crate::i18n::Msg::new("tools.compileProfiles.help.rad.limiter", "Clip light brighter than this (-1: no limit).")),
+    sw("-circus", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.rad.circus", "Light unlit spots brightly so you can find them.")),
+    sw("-nospread", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.rad.nospread", "No spread on the sun's light.")),
+    sw("-nopaque", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.rad.nopaque", "Brush entities set to cast shadows don't, this time.")),
+    sw("-nostudioshadow", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.rad.nostudioshadow", "Models don't cast shadows, this time.")),
+    sw("-smooth", Num(0.0, 180.0), crate::i18n::Msg::new("tools.compileProfiles.help.rad.smooth", "Corners sharper than this many degrees aren't lit smoothly.")),
+    sw("-smooth2", Num(0.0, 180.0), crate::i18n::Msg::new("tools.compileProfiles.help.rad.smooth2", "The same between faces with different textures.")),
+    sw("-chop", Num(1.0, 1024.0), crate::i18n::Msg::new("tools.compileProfiles.help.rad.chop", "Light sample size on walls in units (default 64; smaller is finer and slower).")),
+    sw("-texchop", Num(1.0, 1024.0), crate::i18n::Msg::new("tools.compileProfiles.help.rad.texchop", "Light sample size on texture lights (default 32).")),
+    sw("-notexscale", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.rad.notexscale", "Light samples don't follow the texture's scale.")),
+    sw("-coring", Num(0.0, 255.0), crate::i18n::Msg::new("tools.compileProfiles.help.rad.coring", "Light under this is black.")),
+    sw("-dlight", Num(0.0, 255.0), crate::i18n::Msg::new("tools.compileProfiles.help.rad.dlight", "Direct light under this is left out.")),
+    sw("-nolerp", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.rad.nolerp", "Nearest bounce light instead of blending.")),
+    sw("-fade", Num(0.0, 64.0), crate::i18n::Msg::new("tools.compileProfiles.help.rad.fade", "Lights fade faster (bigger) or slower.")),
+    sw("-texlightgap", Num(0.0, 64.0), crate::i18n::Msg::new("tools.compileProfiles.help.rad.texlightgap", "Dark gap in front of texture lights, in texture pixels.")),
+    sw("-scale", Num(0.0, 64.0), crate::i18n::Msg::new("tools.compileProfiles.help.rad.scale", "All light times this.")),
+    sw("-gamma", Num(0.1, 4.0), crate::i18n::Msg::new("tools.compileProfiles.help.rad.gamma", "Lighting gamma (default 0.55).")),
+    sw("-sky", Num(0.0, 1.0), crate::i18n::Msg::new("tools.compileProfiles.help.rad.sky", "How much sunlight reaches the shade outside.")),
+    sw("-noskyfix", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.rad.noskyfix", "light_environment doesn't light the whole map from the sky (the old way).")),
+    sw("-incremental", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.rad.incremental", "Keep the light transfers in a file to reuse next time.")),
+    sw("-colourgamma", Rgb(0.1, 4.0), crate::i18n::Msg::new("tools.compileProfiles.help.rad.colourgamma", "Gamma for red, green and blue.")),
+    sw("-colourscale", Rgb(0.0, 64.0), crate::i18n::Msg::new("tools.compileProfiles.help.rad.colourscale", "Light scale for red, green and blue.")),
+    sw("-colourjitter", Rgb(0.0, 255.0), crate::i18n::Msg::new("tools.compileProfiles.help.rad.colourjitter", "Noise per color, against banding.")),
+    sw("-jitter", Rgb(0.0, 255.0), crate::i18n::Msg::new("tools.compileProfiles.help.rad.jitter", "Gray noise, against banding.")),
+    sw("-customshadowwithbounce", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.rad.customshadowwithbounce", "Custom shadows also on bounced light.")),
+    sw("-rgbtransfers", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.rad.rgbtransfers", "Colored light transfers (for custom shadows).")),
+    sw("-minlight", Int(0, 255), crate::i18n::Msg::new("tools.compileProfiles.help.rad.minlight", "The darkest any surface gets, 0 to 255.")),
+    sw("-compress", Int(0, 2), crate::i18n::Msg::new("tools.compileProfiles.help.rad.compress", "Light transfer precision: 0 32-bit, 1 16-bit, 2 8-bit.")),
+    sw("-rgbcompress", Int(0, 3), crate::i18n::Msg::new("tools.compileProfiles.help.rad.rgbcompress", "Colored transfer precision: 0 96-bit to 3 24-bit.")),
+    sw("-softsky", Int(0, 1), crate::i18n::Msg::new("tools.compileProfiles.help.rad.softsky", "Smooth sky light: 0 off, 1 on.")),
+    sw("-depth", Num(0.0, 64.0), crate::i18n::Msg::new("tools.compileProfiles.help.rad.depth", "Thickness of see-through surfaces.")),
+    sw("-blockopaque", Int(0, 1), crate::i18n::Msg::new("tools.compileProfiles.help.rad.blockopaque", "Remove dark edges round shadow-casting entities: 0 off, 1 on.")),
+    sw("-notextures", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.rad.notextures", "Don't read textures: no colored bounce light.")),
+    sw("-texreflectgamma", Num(0.1, 4.0), crate::i18n::Msg::new("tools.compileProfiles.help.rad.texreflectgamma", "How texture color turns into reflected light.")),
+    sw("-texreflectscale", Num(0.0, 1.0), crate::i18n::Msg::new("tools.compileProfiles.help.rad.texreflectscale", "How much a white texture reflects.")),
+    sw("-blur", Num(1.0, 16.0), crate::i18n::Msg::new("tools.compileProfiles.help.rad.blur", "Blur the lightmap (bigger samples).")),
+    sw("-blurclamp", Num(0.0, 1.0), crate::i18n::Msg::new("tools.compileProfiles.help.rad.blurclamp", "Keep blur out of shadow edges, 0 to 1.")),
+    sw("-nobleedfix", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.rad.nobleedfix", "Don't fix light bleeding through walls with big blur.")),
+    sw("-noemitterrange", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.rad.noemitterrange", "Don't fix the sharp bright spots small texture lights make.")),
+    sw("-pcf", Int(1, 8), crate::i18n::Msg::new("tools.compileProfiles.help.rad.pcf", "Softer shadow edges: samples per axis, 1 (off) to 8.")),
+    sw("-drawoverload", Flag, crate::i18n::Msg::new("tools.compileProfiles.help.rad.drawoverload", "Show the spots that are too bright.")),
 ];
 
 /// Switches the app sets itself or that would break its steps, with why.
-const NOT_ALLOWED: &[(&str, &str)] = &[
-    ("-low", "Loner-Strike already runs the compiler at low priority."),
-    ("-high", "Loner-Strike runs the compiler at low priority so the computer stays usable."),
-    ("-threads", "Set how many cores it uses with All cores in the Compile panel."),
-    ("-console", "The compiler's output already shows in the Compile panel."),
-    ("-lang", "The compiler's messages stay in English, so Loner-Strike can read them."),
-    ("-nolog", "Loner-Strike reads the compile log to show problems."),
-    ("-noresetlog", "Loner-Strike keeps each compile's log for you."),
-    ("-wadinclude", "Loner-Strike puts your own WADs inside the map for you."),
-    ("-wadcfgfile", "WADs come from the map's WAD list (Map properties)."),
-    ("-wadconfig", "WADs come from the map's WAD list (Map properties)."),
-    ("-waddir", "WADs come from the map's WAD list (Map properties)."),
-    ("-nullfile", "It reads a file from anywhere on the computer."),
-    ("-hullfile", "It reads a file from anywhere on the computer."),
-    ("-lights", "Use Map > Texture lights… for this map's texture lights."),
-    ("-onlyents", "An entities-only update needs a map compiled before; compile the whole map."),
-    ("-leakonly", "A leak-only run makes no map, and the next stages need one."),
-    ("-scale", "On CSG it scales the whole map away from what the editor shows."),
-    ("-worldextent", "The game can't load maps beyond its usual size limits."),
-    ("-dump", "It writes debug files you can't look at here."),
-    ("-drawpatch", "It writes debug files you can't look at here."),
-    ("-drawsample", "It writes debug files you can't look at here."),
-    ("-drawedge", "It writes debug files you can't look at here."),
-    ("-drawlerp", "It writes debug files you can't look at here."),
-    ("-drawnudge", "It writes debug files you can't look at here."),
-    ("-sparse", "Use -vismatrix sparse."),
-    ("-nomatrix", "Use -vismatrix off."),
+const NOT_ALLOWED: &[(&str, crate::i18n::Msg)] = &[
+    ("-low", crate::i18n::Msg::new("tools.compileProfiles.why.low", "Loner-Strike already runs the compiler at low priority.")),
+    ("-high", crate::i18n::Msg::new("tools.compileProfiles.why.high", "Loner-Strike runs the compiler at low priority so the computer stays usable.")),
+    ("-threads", crate::i18n::Msg::new("tools.compileProfiles.why.threads", "Set how many cores it uses with Use all cores in the Compile panel.")),
+    ("-console", crate::i18n::Msg::new("tools.compileProfiles.why.console", "The compiler's output already shows in the Compile panel.")),
+    ("-lang", crate::i18n::Msg::new("tools.compileProfiles.why.lang", "The compiler's messages stay in English, so Loner-Strike can read them.")),
+    ("-nolog", crate::i18n::Msg::new("tools.compileProfiles.why.nolog", "Loner-Strike reads the compile log to show problems.")),
+    ("-noresetlog", crate::i18n::Msg::new("tools.compileProfiles.why.noresetlog", "Loner-Strike keeps each compile's log for you.")),
+    ("-wadinclude", crate::i18n::Msg::new("tools.compileProfiles.why.wadinclude", "Loner-Strike puts your own WADs inside the map for you.")),
+    ("-wadcfgfile", crate::i18n::Msg::new("tools.compileProfiles.why.wadcfgfile", "WADs come from the map's WAD list (Map properties).")),
+    ("-wadconfig", crate::i18n::Msg::new("tools.compileProfiles.why.wadcfgfile", "WADs come from the map's WAD list (Map properties).")),
+    ("-waddir", crate::i18n::Msg::new("tools.compileProfiles.why.wadcfgfile", "WADs come from the map's WAD list (Map properties).")),
+    ("-nullfile", crate::i18n::Msg::new("tools.compileProfiles.why.nullfile", "It reads a file from anywhere on the computer.")),
+    ("-hullfile", crate::i18n::Msg::new("tools.compileProfiles.why.nullfile", "It reads a file from anywhere on the computer.")),
+    ("-lights", crate::i18n::Msg::new("tools.compileProfiles.why.lights", "Use Map > Texture lights… for this map's texture lights.")),
+    ("-onlyents", crate::i18n::Msg::new("tools.compileProfiles.why.onlyents", "An entities-only update needs a map compiled before; compile the whole map.")),
+    ("-leakonly", crate::i18n::Msg::new("tools.compileProfiles.why.leakonly", "A leak-only run makes no map, and the next stages need one.")),
+    ("-scale", crate::i18n::Msg::new("tools.compileProfiles.why.scale", "On CSG it scales the whole map away from what the editor shows.")),
+    ("-worldextent", crate::i18n::Msg::new("tools.compileProfiles.why.worldextent", "The game can't load maps beyond its usual size limits.")),
+    ("-dump", crate::i18n::Msg::new("tools.compileProfiles.why.dump", "It writes debug files you can't look at here.")),
+    ("-drawpatch", crate::i18n::Msg::new("tools.compileProfiles.why.dump", "It writes debug files you can't look at here.")),
+    ("-drawsample", crate::i18n::Msg::new("tools.compileProfiles.why.dump", "It writes debug files you can't look at here.")),
+    ("-drawedge", crate::i18n::Msg::new("tools.compileProfiles.why.dump", "It writes debug files you can't look at here.")),
+    ("-drawlerp", crate::i18n::Msg::new("tools.compileProfiles.why.dump", "It writes debug files you can't look at here.")),
+    ("-drawnudge", crate::i18n::Msg::new("tools.compileProfiles.why.dump", "It writes debug files you can't look at here.")),
+    ("-sparse", crate::i18n::Msg::new("tools.compileProfiles.why.sparse", "Use -vismatrix sparse.")),
+    ("-nomatrix", crate::i18n::Msg::new("tools.compileProfiles.why.nomatrix", "Use -vismatrix off.")),
 ];
 
 /// The switches a stage takes here (the stage's own, then the shared ones).
@@ -206,7 +207,7 @@ pub fn switches(stage: Stage) -> Vec<Switch> {
         Stage::Vis => VIS,
         Stage::Rad => RAD,
     };
-    own.iter().chain(SHARED.iter()).copied().collect()
+    own.iter().chain(SHARED.iter()).cloned().collect()
 }
 
 fn arg_json(a: Arg) -> Value {
@@ -267,7 +268,8 @@ pub fn check(stage: Stage, text: &str) -> Result<Vec<String>, Vec<String>> {
         let low = w.to_ascii_lowercase();
         let Some(s) = known.iter().find(|s| s.name == low) else {
             if let Some((_, why)) = NOT_ALLOWED.iter().find(|(n, _)| *n == low) {
-                errors.push(crate::i18n::Msg::new("tools.compileProfiles.notAllowed", "{{switch}} can't be used here: {{why}}").arg("switch", &low).arg("why", why).en());
+                // (why is a message of its own: the panel translates it inside this one)
+                errors.push(crate::i18n::Msg::new("tools.compileProfiles.notAllowedHere", "{{switch}} can't be used here: {{text}}").arg("switch", &low).arg("text", why).en());
             } else {
                 let near = known.iter().map(|s| (distance(&low, s.name), s.name)).min().filter(|(d, _)| *d <= 3).map(|(_, n)| n);
                 errors.push(match near {
@@ -293,7 +295,7 @@ pub fn check(stage: Stage, text: &str) -> Result<Vec<String>, Vec<String>> {
         let vals: Vec<&str> = words[i..].iter().take(need).copied().collect();
         // (a value can be negative, so "-1" after -limiter is its value)
         if vals.len() < need || vals.iter().any(|v| v.starts_with('-') && number(v).is_none()) {
-            errors.push(crate::i18n::Msg::new("tools.compileProfiles.needsValue", "{{switch}} needs {{what}} after it.").arg("switch", &s.name).arg("what", &what_it_takes(s.arg)).en());
+            errors.push(needs_value(s.name, s.arg));
             continue;
         }
         i += need;
@@ -312,7 +314,7 @@ pub fn check(stage: Stage, text: &str) -> Result<Vec<String>, Vec<String>> {
             vals_out.push(if matches!(s.arg, Choice(_)) { v.to_ascii_lowercase() } else { v.to_string() });
         }
         if bad {
-            errors.push(crate::i18n::Msg::new("tools.compileProfiles.badValue", "{{switch}} takes {{what}}, not \"{{value}}\".").arg("switch", &s.name).arg("what", &what_it_takes(s.arg)).arg("value", &vals.join(" ")).en());
+            errors.push(bad_value(s.name, s.arg, &vals.join(" ")));
             continue;
         }
         out.push(s.name.to_string());
@@ -337,15 +339,33 @@ pub fn check(stage: Stage, text: &str) -> Result<Vec<String>, Vec<String>> {
     }
 }
 
-fn what_it_takes(a: Arg) -> String {
+/// "-bounce needs a whole number from 0 to 1000 after it." (a message for each kind of value,
+/// so a language says what it takes in its own words)
+fn needs_value(name: &str, a: Arg) -> String {
+    use crate::i18n::Msg;
     let n = crate::editor::mapfile::fmt_num;
-    match a {
-        Flag => "nothing".into(),
-        Int(lo, hi) => format!("a whole number from {lo} to {hi}"),
-        Num(lo, hi) => format!("a number from {} to {}", n(lo), n(hi)),
-        Rgb(lo, hi) => format!("three numbers (red green blue) from {} to {}", n(lo), n(hi)),
-        Choice(c) => format!("one of {}", c.join(", ")),
-    }
+    let m = match a {
+        Flag => Msg::new("tools.compileProfiles.needsNothing", "{{switch}} needs nothing after it.").arg("switch", name),
+        Int(lo, hi) => Msg::new("tools.compileProfiles.needsInt", "{{switch}} needs a whole number from {{min}} to {{max}} after it.").arg("switch", name).arg("min", lo).arg("max", hi),
+        Num(lo, hi) => Msg::new("tools.compileProfiles.needsNumber", "{{switch}} needs a number from {{min}} to {{max}} after it.").arg("switch", name).arg("min", n(lo)).arg("max", n(hi)),
+        Rgb(lo, hi) => Msg::new("tools.compileProfiles.needsRgb", "{{switch}} needs three numbers (red green blue) from {{min}} to {{max}} after it.").arg("switch", name).arg("min", n(lo)).arg("max", n(hi)),
+        Choice(c) => Msg::new("tools.compileProfiles.needsChoice", "{{switch}} needs one of {{choices}} after it.").arg("switch", name).arg("choices", c.join(", ")),
+    };
+    m.en()
+}
+
+/// "-bounce takes a whole number from 0 to 1000, not "x"."
+fn bad_value(name: &str, a: Arg, value: &str) -> String {
+    use crate::i18n::Msg;
+    let n = crate::editor::mapfile::fmt_num;
+    let m = match a {
+        Flag => Msg::new("tools.compileProfiles.badNothing", "{{switch}} takes no value (not \"{{value}}\").").arg("switch", name),
+        Int(lo, hi) => Msg::new("tools.compileProfiles.badInt", "{{switch}} takes a whole number from {{min}} to {{max}}, not \"{{value}}\".").arg("switch", name).arg("min", lo).arg("max", hi),
+        Num(lo, hi) => Msg::new("tools.compileProfiles.badNumber", "{{switch}} takes a number from {{min}} to {{max}}, not \"{{value}}\".").arg("switch", name).arg("min", n(lo)).arg("max", n(hi)),
+        Rgb(lo, hi) => Msg::new("tools.compileProfiles.badRgb", "{{switch}} takes three numbers (red green blue) from {{min}} to {{max}}, not \"{{value}}\".").arg("switch", name).arg("min", n(lo)).arg("max", n(hi)),
+        Choice(c) => Msg::new("tools.compileProfiles.badChoice", "{{switch}} takes one of {{choices}}, not \"{{value}}\".").arg("switch", name).arg("choices", c.join(", ")),
+    };
+    m.arg("value", value).en()
 }
 
 // ---- profiles --------------------------------------------------------------------------------
@@ -571,9 +591,26 @@ pub fn list_in(file: &Path) -> Value {
     profiles.extend(load(file).iter().map(|p| profile_json(p, false)));
     let sw: serde_json::Map<String, Value> = Stage::ALL
         .iter()
-        .map(|s| (s.id().to_string(), Value::Array(switches(*s).iter().map(|x| json!({"name": x.name, "help": x.help, "arg": arg_json(x.arg)})).collect())))
+        .map(|s| {
+            let list = switches(*s)
+                .iter()
+                .map(|x| {
+                    let mut v = json!({"name": x.name, "arg": arg_json(x.arg)});
+                    x.help.put(&mut v, "help");
+                    v
+                })
+                .collect();
+            (s.id().to_string(), Value::Array(list))
+        })
         .collect();
-    let not: Vec<Value> = NOT_ALLOWED.iter().map(|(n, why)| json!({"name": n, "why": why})).collect();
+    let not: Vec<Value> = NOT_ALLOWED
+        .iter()
+        .map(|(n, why)| {
+            let mut v = json!({"name": n});
+            why.put(&mut v, "why");
+            v
+        })
+        .collect();
     json!({"compiler": format!("SDHLT {}", super::compile::SDHLT_VERSION), "profiles": profiles, "switches": sw, "notAllowed": not})
 }
 
@@ -1231,7 +1268,7 @@ mod tests {
         let clip = cp.keys.iter().find(|k| k.name == "cliptype").unwrap();
         assert_eq!(clip.choices.iter().find(|c| c.value == "2").unwrap().label, "Simple");
         assert!(!clip.choices.iter().any(|c| c.label.contains("default")), "no choice is called the default: Default is");
-        let help = CSG.iter().find(|s| s.name == "-cliptype").unwrap().help;
+        let help = CSG.iter().find(|s| s.name == "-cliptype").unwrap().help.en();
         assert!(help.contains("simple is the default"), "{help}");
     }
 

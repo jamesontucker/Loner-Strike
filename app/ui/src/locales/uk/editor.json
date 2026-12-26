@@ -376,7 +376,15 @@
     "compilingName": "Компіляція {{name}}",
     "joining": "Підключення…",
     "noGameTitle": "Для компіляції потрібна гра",
-    "noGameNeed": "Компілятор мап бере текстури самої гри, а плейтест відкриває мапу в грі, тож для обох потрібен Counter-Strike 1.6 або Condition Zero на цьому комп'ютері. Тим часом можеш будувати й зберігати мапу."
+    "noGameNeed": "Компілятор мап бере текстури самої гри, а плейтест відкриває мапу в грі, тож для обох потрібен Counter-Strike 1.6 або Condition Zero на цьому комп'ютері. Тим часом можеш будувати й зберігати мапу.",
+    "problemCount_one": "{{count}} проблема",
+    "problemCount_few": "{{count}} проблеми",
+    "problemCount_many": "{{count}} проблем",
+    "problemCount_other": "{{count}} проблеми",
+    "warningCount_one": "{{count}} попередження",
+    "warningCount_few": "{{count}} попередження",
+    "warningCount_many": "{{count}} попереджень",
+    "warningCount_other": "{{count}} попередження"
   },
   "componentPanel": {
     "searchComponents": "Пошук компонентів",
@@ -1077,7 +1085,12 @@
       "path": "Шлях",
       "area": "Зона",
       "spot": "Точка"
-    }
+    },
+    "needsTag_one": "бракує: {{count}}",
+    "needsTag_few": "бракує: {{count}}",
+    "needsTag_many": "бракує: {{count}}",
+    "needsTag_other": "бракує: {{count}}",
+    "readyTag": "готово"
   },
   "layout": {
     "whatTheColorsMean": "Що означають кольори",
@@ -2107,7 +2120,7 @@
     "hide": "Сховати",
     "isolate": "Ізолювати",
     "delete": "Видалити",
-    "mapSettings": "Налаштування мапи",
+    "mapSettings": "Властивості мапи",
     "mapProperties": "Властивості мапи…",
     "entityReport": "Звіт про ентіті…",
     "sky": "Небо",

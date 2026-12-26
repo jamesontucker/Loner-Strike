@@ -365,7 +365,13 @@
     "compilingName": "קומפילציה: {{name}}",
     "joining": "התחברות…",
     "noGameTitle": "קומפילציה צריכה את המשחק",
-    "noGameNeed": "הקומפיילר בונה את המפה עם הטקסטורות של המשחק עצמו, ו\"משחק בדיקה\" פותח את המפה במשחק, אז שניהם צריכים Counter-Strike 1.6 או Condition Zero על המחשב הזה. בינתיים אפשר להמשיך לבנות ולשמור את המפה."
+    "noGameNeed": "הקומפיילר בונה את המפה עם הטקסטורות של המשחק עצמו, ו\"משחק בדיקה\" פותח את המפה במשחק, אז שניהם צריכים Counter-Strike 1.6 או Condition Zero על המחשב הזה. בינתיים אפשר להמשיך לבנות ולשמור את המפה.",
+    "problemCount_one": "בעיה אחת",
+    "problemCount_two": "{{count}} בעיות",
+    "problemCount_other": "{{count}} בעיות",
+    "warningCount_one": "אזהרה אחת",
+    "warningCount_two": "{{count}} אזהרות",
+    "warningCount_other": "{{count}} אזהרות"
   },
   "componentPanel": {
     "searchComponents": "חיפוש רכיבים",
@@ -1041,7 +1047,11 @@
       "path": "מסלול",
       "area": "אזור",
       "spot": "נקודה"
-    }
+    },
+    "needsTag_one": "חסר {{count}}",
+    "needsTag_two": "חסרים {{count}}",
+    "needsTag_other": "חסרים {{count}}",
+    "readyTag": "מוכן"
   },
   "layout": {
     "whatTheColorsMean": "מה הצבעים אומרים",
@@ -2047,7 +2057,7 @@
     "hide": "הסתרה",
     "isolate": "בידוד",
     "delete": "מחיקה",
-    "mapSettings": "הגדרות המפה",
+    "mapSettings": "מאפייני המפה",
     "mapProperties": "מאפייני המפה…",
     "entityReport": "דוח אנטיטים…",
     "sky": "שמיים",

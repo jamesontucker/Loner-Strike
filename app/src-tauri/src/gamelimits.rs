@@ -48,7 +48,7 @@ enum Answer {
 /// ASK's answer. An answer that's cut short or unclear is none of them: an Err, asked again the
 /// next time.
 fn parse(out: &str) -> Result<Answer, String> {
-    let unclear = || "The machine's answer wasn't clear. Try again.".to_string();
+    let unclear = || crate::i18n::Msg::new("gamelimits.unclearAnswer", "The machine's answer wasn't clear. Try again.").en();
     let lines: Vec<&str> = out.lines().map(str::trim_end).collect();
     let (Some(a), Some(b)) = (lines.iter().position(|l| *l == "LS-FIRST"), lines.iter().position(|l| *l == "LS-LAST")) else { return Err(unclear()) };
     let said = lines.get(a + 1..b).unwrap_or_default();

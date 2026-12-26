@@ -18,7 +18,7 @@ import { selectionBounds, useEditor } from "./store";
 import "./p4.css";
 import "./p5.css";
 import { CommunityChip, CommunityLink, communityPrefab, OriginTag, useCommunity, useOrigins } from "../community/chip";
-import { serverText, splitList, tr } from "../../../i18n";
+import { serverList, serverText, splitList, tr } from "../../../i18n";
 
 const AUTHOR_KEY = "ls.editor.prefabAuthor";
 
@@ -33,7 +33,7 @@ function savedAuthor() {
 /** Every word of the search somewhere in the name, tags, textures or author (any case; _ and - don't matter). */
 function matches(p: Prefab, q: string) {
   const norm = (s: string) => s.toLowerCase().replace(/[_-]+/g, " ");
-  const hay = norm([p.name, p.author, p.description, ...p.tags, ...p.textures].join(" "));
+  const hay = norm([p.name, serverText(p, "name"), p.author, p.description, serverText(p, "description"), ...p.tags, ...p.textures].join(" "));
   return norm(q).split(/\s+/).filter(Boolean).every((w) => hay.includes(w));
 }
 
@@ -83,9 +83,9 @@ export function PrefabPanel() {
     if (!r.prefabs?.length && !r.copies?.length && !r.waiting?.length && !r.skipped?.length && !r.notes?.length) return toast(tr("editor:prefabPanel.nothingAdded"), true);
     // P5: an update of one you have (same source) waits below for a yes; one with a borrowed id is a copy
     if (r.prefabs?.length) toast(r.wads?.length ? tr("editor:prefabPanel.addedWithWads", { names: r.prefabs.join(", "), wads: r.wads.join(", ") }) : tr("editor:prefabPanel.added", { names: r.prefabs.join(", ") }));
-    for (const c of r.copies ?? []) toast(c);
+    for (const c of serverList(r, "copies")) toast(c);
     // 2.0: Hammer / J.A.C.K. libraries: invalid solids triangulated, prefabs that couldn't be read
-    for (const n of r.notes ?? []) toast(n);
+    for (const n of serverList(r, "notes")) toast(n);
     if (r.skipped?.length) toast(tr("editor:prefabPanel.someSkipped", { list: r.skipped.slice(0, 4).join("; ") }), true);
     if (r.waiting?.length) toast(tr("editor:prefabPanel.aNewerIsWaitingBelow", { name: r.waiting.join(", ") }));
     bump();
@@ -213,11 +213,11 @@ function Row({ p, rev, onShare, onEdit, onDelete }: { p: Prefab; rev: number; on
         dragging.current = { id: p.id, size: p.size };
       }}
       onDragEnd={() => (dragging.current = null)}
-      title={[p.name, p.description, tr("editor:prefabPanel.sizeLine", { size: sizeText(p), what: [tr("editor:count.brushes", { count: p.brushes }), p.entities ? tr("editor:count.entities", { count: p.entities }) : ""].filter(Boolean).join(", ") }), p.wads.length ? tr("editor:prefabPanel.textures", { wads: p.wads.join(", ") }) : "", tr("editor:prefabPanel.dragToPlace")].filter(Boolean).join("\n")}
+      title={[serverText(p, "name"), serverText(p, "description"), tr("editor:prefabPanel.sizeLine", { size: sizeText(p), what: [tr("editor:count.brushes", { count: p.brushes }), p.entities ? tr("editor:count.entities", { count: p.entities }) : ""].filter(Boolean).join(", ") }), p.wads.length ? tr("editor:prefabPanel.textures", { wads: p.wads.join(", ") }) : "", tr("editor:prefabPanel.dragToPlace")].filter(Boolean).join("\n")}
     >
       <img ref={img} className="p4-row-thumb" src={`${p.thumb}?r=${rev}`} alt="" draggable={false} loading="lazy" />
       <span className="p4-row-text">
-        <span className="p4-row-name ed-ellipsis">{p.name}</span>
+        <span className="p4-row-name ed-ellipsis">{serverText(p, "name")}</span>
         <span className="p4-row-meta ed-ellipsis muted">{meta}</span>
         {cm ? <CommunityChip chip={cm} /> : !p.builtin && origin && <OriginTag o={origin} />}
       </span>

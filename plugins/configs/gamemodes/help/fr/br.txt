@@ -1,0 +1,8 @@
+BATTLE ROYALE
+
+ Plane jusqu'au sol, marche sur le loot pour le ramasser et survis
+ au mur de la tempête. Les soins sont dans le slot 5.
+
+ /br   l'aide du mode
+
+/help general  le menu et les votes   /help addons  add-ons

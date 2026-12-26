@@ -1,0 +1,10 @@
+MATCH (5v5)
+
+ Warmup, poi tutti scrivono /ready. Un round a coltelli sceglie i lati.
+
+ /ready /notready   il match parte quando tutti sono pronti
+ /score /match      il punteggio e lo stato del match
+ /stay /switch      chi vince il round a coltelli sceglie il lato
+ /pause /unpause    capitani e admin, al prossimo freeze time
+
+/help general  il menu e le votazioni

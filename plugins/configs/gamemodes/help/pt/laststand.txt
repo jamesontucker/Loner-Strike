@@ -1,0 +1,8 @@
+LAST STAND
+
+ Defende o posto avançado contra vagas de criaturas. Compra entre
+ vagas, recua com a equipa quando um portão cede e reanima os caídos.
+
+ /ls   a ajuda do próprio modo
+
+/help general  o menu e as votações   /help addons  complementos

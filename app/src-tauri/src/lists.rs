@@ -336,7 +336,8 @@ fn rejoin_in(c: &mut Config, old: &str, new: &str, lists: &[String], old_gone: b
 
 async fn api_get() -> Json<Value> {
     let c = load();
-    let mut targets: Vec<Value> = local_id().map(|id| json!({"id": id, "name": "Your game"})).into_iter().collect();
+    // (local: this computer's game, whose name the panel shows translated: lists.yourGame)
+    let mut targets: Vec<Value> = local_id().map(|id| json!({"id": id, "name": crate::i18n::Msg::new("lists.yourGame", "Your game").en(), "local": true})).into_iter().collect();
     targets.extend(crate::servers::load().into_iter().filter(|e| e.ready).map(|e| json!({"id": e.id, "name": e.name})));
     let lists: BTreeMap<&str, Vec<String>> = LISTS.iter().map(|(id, _)| (*id, c.get(*id).map(|g| g.members.clone()).unwrap_or_default())).collect();
     Json(json!({"lists": lists, "names": LISTS.iter().map(|(id, n)| (id.to_string(), n.to_string())).collect::<BTreeMap<_, _>>(), "targets": targets}))

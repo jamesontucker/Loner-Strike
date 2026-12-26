@@ -21,17 +21,17 @@ pub fn copy_png(png: &[u8]) -> Result<(), String> {
     let data = arboard::ImageData { width: w as usize, height: h as usize, bytes: std::borrow::Cow::Owned(img.into_raw()) };
     let mut g = CB.get_or_init(|| Mutex::new(None)).lock().unwrap_or_else(|e| e.into_inner());
     if g.is_none() {
-        *g = Some(arboard::Clipboard::new().map_err(|e| format!("Couldn't reach the clipboard ({e}). Save the picture instead."))?);
+        *g = Some(arboard::Clipboard::new().map_err(|e| crate::i18n::Msg::new("share.native.couldntReachClipboardSave", "Couldn't reach the clipboard ({{reason}}). Save the picture instead.").arg("reason", &e).en())?);
     }
     let cb = g.as_mut().expect("clipboard");
-    cb.set_image(data).map_err(|e| format!("Couldn't copy the picture ({e}). Save it instead."))
+    cb.set_image(data).map_err(|e| crate::i18n::Msg::new("share.native.couldntCopyPictureSave", "Couldn't copy the picture ({{reason}}). Save it instead.").arg("reason", &e).en())
 }
 
 /// Opens the share sheet for the file at `path`, pointing at (x, y) in the window.
 #[cfg(target_os = "macos")]
 pub fn share_sheet(app: &tauri::AppHandle, path: &Path, x: f64, y: f64) -> Result<(), String> {
     use tauri::Manager;
-    let win = app.get_webview_window("main").ok_or("The Loner-Strike window isn't open.")?;
+    let win = app.get_webview_window("main").ok_or_else(|| crate::i18n::Msg::new("share.native.lonerStrikeWindowIsnt", "The Loner-Strike window isn't open.").en())?;
     let view = win.ns_view().map_err(|e| e.to_string())? as usize;
     let path = path.to_string_lossy().to_string();
     let (tx, rx) = std::sync::mpsc::channel();
@@ -39,7 +39,7 @@ pub fn share_sheet(app: &tauri::AppHandle, path: &Path, x: f64, y: f64) -> Resul
         let _ = tx.send(mac::show(view, &path, x, y));
     })
     .map_err(|e| e.to_string())?;
-    rx.recv_timeout(Duration::from_secs(10)).map_err(|_| "The share sheet didn't open.".to_string())?
+    rx.recv_timeout(Duration::from_secs(10)).map_err(|_| crate::i18n::Msg::new("share.native.shareSheetDidntOpen", "The share sheet didn't open.").en())?
 }
 
 #[cfg(target_os = "macos")]
@@ -60,7 +60,7 @@ mod mac {
     pub fn show(view: usize, path: &str, x: f64, y: f64) -> Result<(), String> {
         let _main = MainThreadMarker::new().ok_or("not on the main thread")?;
         if view == 0 {
-            return Err("The Loner-Strike window isn't open.".into());
+            return Err(crate::i18n::Msg::new("share.native.lonerStrikeWindowIsnt", "The Loner-Strike window isn't open.").en().into());
         }
         // SAFETY: tauri's ns_view is the window's live content view, used on the main thread
         let view: &NSView = unsafe { &*(view as *const NSView) };
@@ -81,15 +81,15 @@ mod mac {
 #[cfg(windows)]
 pub fn share_sheet(app: &tauri::AppHandle, path: &Path, _x: f64, _y: f64) -> Result<(), String> {
     use tauri::Manager;
-    let win = app.get_webview_window("main").ok_or("The Loner-Strike window isn't open.")?;
+    let win = app.get_webview_window("main").ok_or_else(|| crate::i18n::Msg::new("share.native.lonerStrikeWindowIsnt", "The Loner-Strike window isn't open.").en())?;
     let hwnd = win.hwnd().map_err(|e| e.to_string())?.0 as isize;
     let path = path.to_path_buf();
     let (tx, rx) = std::sync::mpsc::channel();
     app.run_on_main_thread(move || {
-        let _ = tx.send(win32::file(&path).map_err(|e| format!("Couldn't hand the picture to Windows ({e}).")).and_then(|file| win32::show(hwnd, file).map_err(|e| format!("The Share window didn't open ({e})."))));
+        let _ = tx.send(win32::file(&path).map_err(|e| crate::i18n::Msg::new("share.native.couldntHandPictureWindows", "Couldn't hand the picture to Windows ({{reason}}).").arg("reason", &e).en()).and_then(|file| win32::show(hwnd, file).map_err(|e| crate::i18n::Msg::new("share.native.shareWindowDidntOpen", "The Share window didn't open ({{reason}}).").arg("reason", &e).en())));
     })
     .map_err(|e| e.to_string())?;
-    rx.recv_timeout(Duration::from_secs(10)).map_err(|_| "The Share window didn't open.".to_string())?
+    rx.recv_timeout(Duration::from_secs(10)).map_err(|_| crate::i18n::Msg::new("share.native.shareWindowDidntOpenPlain", "The Share window didn't open.").en())?
 }
 
 #[cfg(windows)]
@@ -142,5 +142,5 @@ mod win32 {
 
 #[cfg(not(any(target_os = "macos", windows)))]
 pub fn share_sheet(_app: &tauri::AppHandle, _path: &Path, _x: f64, _y: f64) -> Result<(), String> {
-    Err("This system has no share sheet. Save or copy the picture instead.".into())
+    Err(crate::i18n::Msg::new("share.native.systemHasNoShare", "This system has no share sheet. Save or copy the picture instead.").en().into())
 }

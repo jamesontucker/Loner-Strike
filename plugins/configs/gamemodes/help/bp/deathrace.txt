@@ -1,13 +1,14 @@
 DEATH RACE
 
- Everyone races the course with a knife. Touch a crate to break it:
- speed, gravity, godmode, health, armor, a grenade or a 3-bullet uzi.
- Keep off the death crates. Freeze, drug and shake crates slow you down.
- The first to press the finish button wins; so does the last runner alive.
+ Todo mundo corre o percurso de faca. Encoste numa caixa para quebrá-la:
+ velocidade, gravidade, godmode, vida, colete, granada ou uzi de 3 balas.
+ Fique longe das caixas da morte. Caixas de congelar, droga e tremedeira
+ te deixam lento. Ganha o primeiro a apertar o botão de chegada, e o
+ último corredor vivo também.
 
- /checkpoint  back to your checkpoint (with Reincarnation on)
- /respawn     back in the race (with Reincarnation on)
+ /checkpoint  volta ao seu checkpoint (com Respawn onde morreu ligado)
+ /respawn     volta para a corrida (com Respawn onde morreu ligado)
 
- Respawning and slipstream are in F3 > Match settings.
+ O respawn e o vácuo ficam em F3 > Partida.
 
-/help general  the menu and voting   /help addons  add-ons
+/help general  o menu e as votações   /help addons  add-ons

@@ -39,7 +39,7 @@ export const loadCallouts = (map: string): Promise<CalloutNav> => get<CalloutNav
 export const suggest = (map: string, from: "usual" | "other" | "marks") => tryGet<{ changes?: Change[]; message?: string }>(`${base(map)}/suggest?from=${from}`);
 
 export const saveCallouts = (map: string, stamp: string, changes: Change[]) =>
-  post<{ ok?: boolean; changed?: number; message?: string; stamp?: string; knowledge?: boolean | null }>(base(map), { stamp, changes });
+  post<{ ok?: boolean; changed?: number; message?: string; notes?: string[]; stamp?: string; knowledge?: boolean | null }>(base(map), { stamp, changes });
 
 /** The same rule as the server: a letter, then letters, digits or _, up to 31. */
 export const validPlace = (n: string) => /^[A-Za-z][A-Za-z0-9_]{0,30}$/.test(n);

@@ -22,6 +22,8 @@ export type TimingRow = {
   meet?: { at: Vec3; t: number; ct: number };
   routes: Partial<Record<"t" | "ct" | "start", Vec3[]>>;
   note: string | null;
+  /** the note's sentences, each with its key (notes_keys): shown translated */
+  notes?: string[];
 };
 export type Side = { id: "t" | "ct" | "start"; label: string; spawns: number; offFloor: number; rifle: { name: string; speed: number } | null };
 export type Timings = {

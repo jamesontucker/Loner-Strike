@@ -79,11 +79,11 @@ fn trim_of(m: &mdl::Model, labels: &[Vec<u16>], game: &str, weapon: &str, slot: 
 /// [{slot, path, textures: [{index, name, width, height, masked, png}]}]. Err when none of the
 /// weapon's models in the player's game has the trim the data names.
 pub fn trim_models(g: &crate::game::Game, weapon: &str, color: &str) -> Result<Vec<Value>, String> {
-    let color = hex(color).ok_or("That isn't a color.")?;
+    let color = hex(color).ok_or_else(|| crate::i18n::Msg::new("tools.skinTrim.isntColor", "That isn't a color.").en())?;
     if !has_trim(weapon) {
-        return Err("That weapon has no trim to recolor.".into());
+        return Err(crate::i18n::Msg::new("tools.skinTrim.weaponHasNoTrim", "That weapon has no trim to recolor.").en().into());
     }
-    let paths = ws::weapon_models(g, weapon).ok_or("That weapon isn't in your game.")?;
+    let paths = ws::weapon_models(g, weapon).ok_or_else(|| crate::i18n::Msg::new("tools.skinTrim.weaponIsntYourGame", "That weapon isn't in your game.").en())?;
     let game = g.name.as_str();
     let mut models = Vec::new();
     for (slot, rel, exists) in paths {
@@ -109,7 +109,7 @@ pub fn trim_models(g: &crate::game::Game, weapon: &str, color: &str) -> Result<V
         models.push(json!({"slot": slot, "path": rel, "textures": textures, "layers": []}));
     }
     if models.is_empty() {
-        return Err("None of that weapon's models in your game has the trim Loner-Strike knows.".into());
+        return Err(crate::i18n::Msg::new("tools.skinTrim.noneWeaponsModelsYour", "None of that weapon's models in your game has the trim Loner-Strike knows.").en().into());
     }
     Ok(models)
 }
@@ -123,7 +123,7 @@ pub fn make_trim_skin(g: &crate::game::Game, weapon: &str, name: &str, color: &s
         v["earned"] = e;
     }
     let r = ws::save(g, v)?;
-    r["id"].as_str().map(str::to_string).ok_or_else(|| "Couldn't save the skin.".to_string())
+    r["id"].as_str().map(str::to_string).ok_or_else(|| crate::i18n::Msg::new("tools.skinTrim.couldntSaveSkin", "Couldn't save the skin.").en())
 }
 
 #[cfg(test)]

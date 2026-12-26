@@ -331,7 +331,7 @@ impl Game {
             // or a map loads - 2026-12-18 21:06:51, 16 bots added in ZE - isn't "no game loaded")
             Err(RconError::Offline) if !self.dedicated && self.remote.is_none() && game_open() => Err(CmdError::Game(no_answer().en())),
             Err(RconError::Offline) => Err(CmdError::Game(offline().en())),
-            Err(RconError::Refused) => Err(CmdError::Game("That has characters the game's console can't take (emoji, other alphabets or line breaks).".into())),
+            Err(RconError::Refused) => Err(CmdError::Game(crate::i18n::Msg::new("game.consoleRefused", "That has characters the game's console can't take (emoji, other alphabets or line breaks).").en())),
         }
     }
 
@@ -383,10 +383,10 @@ impl Game {
         if !self.dedicated {
             let running = sys::running_game_dirs();
             if let Some(other) = running.iter().find(|d| !sys::same_game_dir(d, &self.hl)) {
-                return format!(
-                    "A different copy of the game is running ({other}), not the one Loner-Strike is set up in ({}). Close it and start the game from Play.",
-                    self.hl.display()
-                );
+                return crate::i18n::Msg::new("game.otherCopyRunning", "A different copy of the game is running ({{running}}), not the one Loner-Strike is set up in ({{dir}}). Close it and start the game from Play.")
+                    .arg("running", other)
+                    .arg("dir", self.hl.display())
+                    .en();
             }
         }
         if !self.dedicated && crate::steam::too_old(&self.hl) {
@@ -406,19 +406,25 @@ impl Game {
                     // (only the checks that keep Loner-Strike from loading: not the keys, the owner's
                     // rights or the warnings about another bot brain or bot files)
                     .filter(|c| !c["ok"].as_bool().unwrap_or(true) && c["name"].as_str().is_some_and(|n| LOADING_CHECKS.contains(&n)))
-                    .filter_map(|c| c["name"].as_str().map(plain_check))
+                    .filter_map(|c| c["name"].as_str().map(String::from))
                     .collect()
             })
             .unwrap_or_default();
+        if let [one] = failed.as_slice() {
+            if let Some(m) = not_loading(one) {
+                return m.en();
+            }
+        }
         if !failed.is_empty() {
+            let plain: Vec<String> = failed.iter().map(|c| plain_check(c)).collect();
             // (files gone that Loner-Strike put there: often an antivirus taking them)
-            let gone = failed.iter().any(|f| f.contains("missing"));
-            return format!(
-                "Loner-Strike isn't loading in this game, so there are no bots and the panel can't connect: {}. {}\
-                 Open Mods and click Repair, then restart the game. More help: lonerstrike.com/docs#no-bots",
-                failed.join(", "),
-                if gone { "Your antivirus may have removed its files: allow the game's folder in it first. " } else { "" }
-            );
+            let gone = plain.iter().any(|f| f.contains("missing"));
+            let m = if gone {
+                crate::i18n::Msg::new("game.notLoadingGone", "Loner-Strike isn't loading in this game, so there are no bots and the panel can't connect: {{problems}}. Your antivirus may have removed its files: allow the game's folder in it first. Open Mods and click Repair, then restart the game. More help: lonerstrike.com/docs#no-bots")
+            } else {
+                crate::i18n::Msg::new("game.notLoading", "Loner-Strike isn't loading in this game, so there are no bots and the panel can't connect: {{problems}}. Open Mods and click Repair, then restart the game. More help: lonerstrike.com/docs#no-bots")
+            };
+            return m.arg("problems", plain.join(", ")).en();
         }
         // (AMX Mod X writes its log as each map starts: a recent one means it's running)
         let amxx_running = std::fs::read_dir(self.dir.join("addons/amxmodx/logs"))
@@ -430,19 +436,28 @@ impl Game {
             })
             .unwrap_or(false);
         if amxx_running {
-            "Something in the game sets its own console password after Loner-Strike does. Remove the rcon_password line from \
-             server.cfg, autoexec.cfg or listenserver.cfg in the game's folder, then restart the map. More help: lonerstrike.com/docs#bad-rcon"
-                .into()
+            crate::i18n::Msg::new("game.otherRconPassword", "Something in the game sets its own console password after Loner-Strike does. Remove the rcon_password line from server.cfg, autoexec.cfg or listenserver.cfg in the game's folder, then restart the map. More help: lonerstrike.com/docs#bad-rcon").en()
         } else {
-            "Loner-Strike didn't start in this game, so there are no bots and the panel can't connect. Restart the \
-             game. Still the same? Open Mods and click Repair. More help: lonerstrike.com/docs#no-bots"
-                .into()
+            crate::i18n::Msg::new("game.didntStart", "Loner-Strike didn't start in this game, so there are no bots and the panel can't connect. Restart the game. Still the same? Open Mods and click Repair. More help: lonerstrike.com/docs#no-bots").en()
         }
     }
 }
 
 /// The health checks that keep Loner-Strike from loading when they fail (the rcon message's list)
 const LOADING_CHECKS: &[&str] = &["Game loads Metamod", "Metamod installed", "Metamod loads AMX Mod X", "AMX Mod X installed", "Game Mode Menu installed", "Game Mode Menu enabled"];
+
+/// Why Loner-Strike isn't loading when one check failed (each a whole message, translated)
+fn not_loading(check: &str) -> Option<crate::i18n::Msg> {
+    Some(match check {
+        "Game loads Metamod" => crate::i18n::Msg::new("game.notLoadingOne.liblist", "Loner-Strike isn't loading in this game, so there are no bots and the panel can't connect: the game isn't set to load the mods. Open Mods and click Repair, then restart the game. More help: lonerstrike.com/docs#no-bots"),
+        "Metamod installed" => crate::i18n::Msg::new("game.notLoadingOne.metamod", "Loner-Strike isn't loading in this game, so there are no bots and the panel can't connect: Metamod is missing. Your antivirus may have removed its files: allow the game's folder in it first. Open Mods and click Repair, then restart the game. More help: lonerstrike.com/docs#no-bots"),
+        "Metamod loads AMX Mod X" => crate::i18n::Msg::new("game.notLoadingOne.metamodPlugins", "Loner-Strike isn't loading in this game, so there are no bots and the panel can't connect: Metamod isn't set to load AMX Mod X. Open Mods and click Repair, then restart the game. More help: lonerstrike.com/docs#no-bots"),
+        "AMX Mod X installed" => crate::i18n::Msg::new("game.notLoadingOne.amxx", "Loner-Strike isn't loading in this game, so there are no bots and the panel can't connect: AMX Mod X is missing. Your antivirus may have removed its files: allow the game's folder in it first. Open Mods and click Repair, then restart the game. More help: lonerstrike.com/docs#no-bots"),
+        "Game Mode Menu installed" => crate::i18n::Msg::new("game.notLoadingOne.menu", "Loner-Strike isn't loading in this game, so there are no bots and the panel can't connect: the Game Mode Menu is missing. Your antivirus may have removed its files: allow the game's folder in it first. Open Mods and click Repair, then restart the game. More help: lonerstrike.com/docs#no-bots"),
+        "Game Mode Menu enabled" => crate::i18n::Msg::new("game.notLoadingOne.menuOff", "Loner-Strike isn't loading in this game, so there are no bots and the panel can't connect: the Game Mode Menu is switched off. Open Mods and click Repair, then restart the game. More help: lonerstrike.com/docs#no-bots"),
+        _ => return None,
+    })
+}
 
 /// A failed check in plain words, for a message.
 fn plain_check(name: &str) -> String {
@@ -658,7 +673,7 @@ pub fn health_check(cz: &Path, repair: bool, own: bool) -> Value {
                 let backup = cz.join(format!("liblist.gam.steam-{}", sys::stamp()));
                 sys::make_writable(&liblist);
                 if sys::write_latin1(&backup, &text).is_ok() && sys::write_latin1_atomic(&liblist, &new).is_ok() {
-                    fixed.push("Steam had reset liblist.gam, so the mods weren't loading. Fixed it. Restart the game.".into());
+                    fixed.push(crate::i18n::Msg::new("game.liblistFixed", "Steam had reset liblist.gam, so the mods weren't loading. Fixed it. Restart the game.").en());
                     check("Game loads Metamod", true, "repaired");
                 } else {
                     check("Game loads Metamod", false, "liblist.gam doesn't point at Metamod");
@@ -678,7 +693,7 @@ pub fn health_check(cz: &Path, repair: bool, own: bool) -> Value {
         Some(list) if repair && mm_ini.parent().map(|d| d.is_dir()).unwrap_or(false) => {
             sys::make_writable(&mm_ini);
             if sys::write_latin1_atomic(&mm_ini, &list).is_ok() {
-                fixed.push("Metamod's plugin list was missing AMX Mod X. Fixed it. Restart the game.".into());
+                fixed.push(crate::i18n::Msg::new("game.metamodPluginsFixed", "Metamod's plugin list was missing AMX Mod X. Fixed it. Restart the game.").en());
                 check("Metamod loads AMX Mod X", true, "repaired");
             } else {
                 check("Metamod loads AMX Mod X", false, "");
@@ -701,7 +716,7 @@ pub fn health_check(cz: &Path, repair: bool, own: bool) -> Value {
             .open(&pl_ini)
             .and_then(|mut f| f.write_all(b"\r\ngamemodes.amxx\t\t; Game Mode Menu\r\n"));
         if res.is_ok() {
-            fixed.push("The Game Mode Menu had been removed from plugins.ini. Added it back. Restart the map.".into());
+            fixed.push(crate::i18n::Msg::new("game.menuFixed", "The Game Mode Menu had been removed from plugins.ini. Added it back. Restart the map.").en());
             check("Game Mode Menu enabled", true, "repaired");
         } else {
             check("Game Mode Menu enabled", false, "");

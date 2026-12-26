@@ -106,6 +106,18 @@ impl Fail {
     }
 }
 
+/// "the server on port N": a dedicated server's label in the studios' status replies (the
+/// English is also the identity drafts compare; the panel shows it by game_key).
+pub(crate) fn server_label(port: impl std::fmt::Display) -> String {
+    crate::i18n::Msg::new("tools.serverOnPort", "the server on port {{port}}").arg("port", port).en()
+}
+
+/// The key and values of a status reply's "game" label when it's a message (server_label), for
+/// "game_key" / "game_args" (null for a game's own name).
+pub(crate) fn label_key(label: &str) -> (Value, Value) {
+    crate::i18n::key_of(label).map_or((Value::Null, Value::Null), |(k, a)| (json!(k), a))
+}
+
 impl From<goldsrc::Error> for Fail {
     fn from(e: goldsrc::Error) -> Fail {
         let status = match e {

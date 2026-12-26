@@ -9,7 +9,7 @@ import { useSetupJob, useSetupJobWatch, waitForSetupJob } from "../queries";
 import type { MapInfo } from "../types";
 import { BusyButton, Sheet, useToast } from "../ui";
 import { JobProgress } from "./JobProgress";
-import { tr, serverText, fmtFixed } from "../i18n";
+import { tr, serverList, serverText, fmtFixed } from "../i18n";
 import { TabLink } from "./goto";
 import { fitsMode, MODE_PREFIX, STOCK_NAME } from "../modeMaps";
 
@@ -57,10 +57,12 @@ function useCopy() {
       if (r.error) return toast(serverText({ ...r }), true);
       const j = await waitForSetupJob();
       const res = await getJsonAt<{ result?: Result | null }>("/api/mapcopy", null).catch(() => null);
-      const msg = res?.result?.message;
+      // the run's sentences, each in the current language (`lines`), else its message
+      const lines = serverList(res?.result, "lines");
+      const msg = lines.length ? lines.join(" ") : serverText(res?.result, "message");
       if (!j) toast(tr("mapCopy:useCopy.lostTrackOfTheCopy"), true);
       else if (j.state === "done") toast(msg || tr("mapCopy:useCopy.copied"));
-      else toast(msg || j.error || tr("mapCopy:useCopy.couldntCopyThoseMaps"), true);
+      else toast(msg || serverText(j) || tr("mapCopy:useCopy.couldntCopyThoseMaps"), true);
       after();
     }, label);
   const stop = () => run("mapcopy:stop", async () => {

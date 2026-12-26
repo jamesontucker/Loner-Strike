@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { afterJump, getHistory, jumpHistory } from "./p5store";
 import { useEditor } from "./store";
-import { serverText, tr } from "../../../i18n";
+import { serverList, serverText, tr } from "../../../i18n";
 
 export function HistoryPanel() {
   const rev = useEditor((s) => s.doc?.revision);
@@ -13,7 +13,7 @@ export function HistoryPanel() {
   const now = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     let live = true;
-    void getHistory().then((r) => live && !r.error && setH({ undo: r.undo, redo: r.redo }));
+    void getHistory().then((r) => live && !r.error && setH({ undo: serverList(r, "undo"), redo: serverList(r, "redo") }));
     return () => {
       live = false;
     };

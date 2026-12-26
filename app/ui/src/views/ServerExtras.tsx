@@ -377,7 +377,7 @@ function Rotation({ d, maps, send, saveSettings, onDirty, server, onMapsChanged 
         ) : (
           <>
             {!scope && d.rotation.main_error ? (
-              <p className="inline-error" role="alert" data-testid="rot-main-error">{tr("serverExtras:rotation.refreshThePageToTry", { error: d.rotation.main_error })}</p>
+              <p className="inline-error" role="alert" data-testid="rot-main-error">{tr("serverExtras:rotation.refreshThePageToTry", { error: serverText(d.rotation, "main_error") })}</p>
             ) : list.length === 0 ? (
               <p className="muted rot-empty">{tr("serverExtras:rotation.noMapsYetAddSome")}</p>
             ) : (

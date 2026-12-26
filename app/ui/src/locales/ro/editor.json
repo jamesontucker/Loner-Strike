@@ -365,7 +365,13 @@
     "compilingName": "Se compilează {{name}}",
     "joining": "Se intră…",
     "noGameTitle": "Compilarea are nevoie de joc",
-    "noGameNeed": "Compilatorul de hărți folosește texturile jocului, iar „Testează” îți deschide harta în joc, deci amândouă au nevoie de Counter-Strike 1.6 sau Condition Zero pe calculatorul ăsta. Între timp poți construi și salva harta."
+    "noGameNeed": "Compilatorul de hărți folosește texturile jocului, iar „Testează” îți deschide harta în joc, deci amândouă au nevoie de Counter-Strike 1.6 sau Condition Zero pe calculatorul ăsta. Între timp poți construi și salva harta.",
+    "problemCount_one": "{{count}} problemă",
+    "problemCount_few": "{{count}} probleme",
+    "problemCount_other": "{{count}} de probleme",
+    "warningCount_one": "{{count}} avertisment",
+    "warningCount_few": "{{count}} avertismente",
+    "warningCount_other": "{{count}} de avertismente"
   },
   "componentPanel": {
     "searchComponents": "Caută componente",
@@ -1041,7 +1047,11 @@
       "path": "Traseu",
       "area": "Zonă",
       "spot": "Punct"
-    }
+    },
+    "needsTag_one": "mai trebuie {{count}}",
+    "needsTag_few": "mai trebuie {{count}}",
+    "needsTag_other": "mai trebuie {{count}}",
+    "readyTag": "gata"
   },
   "layout": {
     "whatTheColorsMean": "Ce înseamnă culorile",
@@ -2047,7 +2057,7 @@
     "hide": "Ascunde",
     "isolate": "Izolează",
     "delete": "Șterge",
-    "mapSettings": "Setările hărții",
+    "mapSettings": "Proprietățile hărții",
     "mapProperties": "Proprietățile hărții…",
     "entityReport": "Raport de entități…",
     "sky": "Cer",

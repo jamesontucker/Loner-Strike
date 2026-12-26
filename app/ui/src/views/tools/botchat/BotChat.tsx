@@ -32,7 +32,7 @@ function ProblemList({ list }: { list: Problem[] }) {
     <ul className="pp-problems">
       {list.map((p, i) => (
         <li key={i} className={p.error ? "pp-error" : "pp-warning"}>
-          {tc(p.error ? "problemFix" : "problemNote", { text: p.text })}
+          {tc(p.error ? "problemFix" : "problemNote", { text: serverText(p, "text") })}
         </li>
       ))}
     </ul>
@@ -227,7 +227,7 @@ export default function BotChat() {
           <Info text={tc("langInfo")} />
         </label>
         <span className="muted">
-          <Trans t={tc} k="for" vars={{ game: st.game }} />
+          <Trans t={tc} k="for" vars={{ game: serverText(st, "game") }} />
         </span>
       </div>
       {bad && <p className="muted bc-note">{tc("langNoBots", { lang: fmtLanguage(appLang) })}</p>}
@@ -388,7 +388,7 @@ export default function BotChat() {
         dirty={dirty}
         errors={errors.length}
         working={working}
-        where={tc("save.where", { lang: fmtLanguage(st.lang), game: st.game })}
+        where={tc("save.where", { lang: fmtLanguage(st.lang), game: serverText(st, "game") })}
         info={tc("save.info")}
         save={{ onClick: save, busyLabel: tc("save.saving") }}
         undo={() => reset(st)}

@@ -1,0 +1,9 @@
+SUPERHERO
+
+ Kelk lygį ir rinkis herojus, kiekvienas su savo galia.
+
+ /herolist      visi herojai
+ /myheroes      tavo herojai
+ /drop <herojus>  atsisakyk herojaus
+
+/help general  meniu ir balsavimas   /help addons  priedai

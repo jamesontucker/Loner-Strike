@@ -1,0 +1,9 @@
+SUPERHERO
+
+ Lvluj a vybírej hrdiny, každý má svou vlastní schopnost.
+
+ /herolist      všichni hrdinové
+ /myheroes      tvoji hrdinové
+ /drop <hrdina> vzdej se hrdiny
+
+/help general  menu a hlasování   /help addons  doplňky

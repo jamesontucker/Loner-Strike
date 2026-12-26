@@ -1,0 +1,10 @@
+ZOMBIE PLAGUE
+
+ 한 명이 좀비가 되어 다른 사람들을 감염시켜요. 인간은 라운드가
+ 끝날 때까지 살아남고, 좀비는 모두를 감염시키면 이겨요.
+ 특수 라운드: Nemesis, Survivor 등.
+
+ zpmenu  Zombie Plague 메뉴 (총, 추가 아이템, 클래스)
+ 탄약 팩으로 추가 아이템을 사요. 플레이하면 모여요.
+
+/help general  메뉴와 투표   /help addons  애드온

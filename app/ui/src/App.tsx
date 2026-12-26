@@ -16,6 +16,7 @@ import { AppSettings, noteUpdateChecked } from "./views/AppSettings";
 import { Bots } from "./views/Bots";
 import { NoGameHelp } from "./views/NoGameHelp";
 import { useVoiceAppLang } from "./views/VoiceChoice";
+import { useNotifyWords } from "./views/notify/NotifySettings";
 import { Radio, RadioButton } from "./views/Radio";
 import { DownloadsButton } from "./views/Downloads";
 import { Friends } from "./views/Friends";
@@ -342,6 +343,7 @@ function OverlayButton() {
 function Shell() {
   // (voice commands on Automatic follow the app's language: voice.rs is told it)
   useVoiceAppLang();
+  useNotifyWords();
   const { t } = useT("nav");
   const { state, reconnecting, lost, refresh } = useGameState();
   const { section, server: openServer, moreOpen, setupOpen, setupIntro, setupLater, go, openServer: enterServer, openServerTab, setMoreOpen, setSetupOpen, laterSetup } = useNav();

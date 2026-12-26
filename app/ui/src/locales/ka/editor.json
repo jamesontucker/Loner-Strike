@@ -354,7 +354,11 @@
     "compilingName": "კომპილირდება: {{name}}",
     "joining": "შესვლა…",
     "noGameTitle": "კომპილაციას თამაში სჭირდება",
-    "noGameNeed": "რუკის კომპილერი თამაშის საკუთარ ტექსტურებს იყენებს, ფლეითესტი კი შენს რუკას თამაშში ხსნის, ამიტომ ორივეს ამ კომპიუტერზე Counter-Strike 1.6 ან Condition Zero სჭირდება. მანამდე რუკის აწყობა და შენახვა მაინც შეგიძლია."
+    "noGameNeed": "რუკის კომპილერი თამაშის საკუთარ ტექსტურებს იყენებს, ფლეითესტი კი შენს რუკას თამაშში ხსნის, ამიტომ ორივეს ამ კომპიუტერზე Counter-Strike 1.6 ან Condition Zero სჭირდება. მანამდე რუკის აწყობა და შენახვა მაინც შეგიძლია.",
+    "problemCount_one": "{{count}} პრობლემა",
+    "problemCount_other": "{{count}} პრობლემა",
+    "warningCount_one": "{{count}} გაფრთხილება",
+    "warningCount_other": "{{count}} გაფრთხილება"
   },
   "componentPanel": {
     "searchComponents": "კომპონენტების ძებნა",
@@ -1005,7 +1009,10 @@
       "path": "გზა",
       "area": "არე",
       "spot": "ადგილი"
-    }
+    },
+    "needsTag_one": "საჭიროა {{count}}",
+    "needsTag_other": "საჭიროა {{count}}",
+    "readyTag": "მზადაა"
   },
   "layout": {
     "whatTheColorsMean": "რას ნიშნავს ფერები",
@@ -1987,7 +1994,7 @@
     "hide": "დამალვა",
     "isolate": "იზოლირება",
     "delete": "წაშლა",
-    "mapSettings": "რუკის პარამეტრები",
+    "mapSettings": "რუკის თვისებები",
     "mapProperties": "რუკის თვისებები…",
     "entityReport": "ენთითების ანგარიში…",
     "sky": "ცა",

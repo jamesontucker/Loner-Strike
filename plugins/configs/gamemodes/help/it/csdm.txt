@@ -1,0 +1,7 @@
+DEATHMATCH
+
+ Quando muori torni subito, in un punto a caso.
+
+ /guns   scegli di nuovo le armi
+
+/help general  il menu e le votazioni   /help addons  add-on

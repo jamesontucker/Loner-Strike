@@ -155,7 +155,7 @@ pub fn answer(g: &Graph, saved: &Saved, h: &Here) -> Value {
             v["key"] = json!(k);
         }
         if source == "local" {
-            v["warning"] = json!("Share this map first so players can get it.");
+            v["warning"] = json!(crate::i18n::Msg::new("tools.requirements.shareMapFirst", "Share this map first so players can get it.").en());
         }
         v
     };
@@ -178,13 +178,13 @@ pub fn answer(g: &Graph, saved: &Saved, h: &Here) -> Value {
     let mut warnings: Vec<String> = vec![];
     let unlinked: Vec<&str> = content.iter().filter(|c| c["link"].is_null()).filter_map(|c| c["path"].as_str()).collect();
     if !unlinked.is_empty() {
-        warnings.push(format!("Not linked to a community or GameBanana item, so players may not have them: {}.", unlinked.join(", ")));
+        warnings.push(crate::i18n::Msg::new("tools.requirements.notLinked", "Not linked to a community or GameBanana item, so players may not have them: {{files}}.").arg("files", unlinked.join(", ")).en());
     }
     let lost: Vec<&str> = content.iter().filter(|c| c["link"].is_null() && c["have"] == false).filter_map(|c| c["path"].as_str()).collect();
     let maps: Vec<Value> = saved.maps.iter().map(|m| map(m)).collect();
     let local: Vec<&str> = maps.iter().filter(|m| m["source"] == "local").filter_map(|m| m["name"].as_str()).collect();
     if !local.is_empty() {
-        warnings.push(format!("Only on this computer (share them first so players can get them): {}.", local.join(", ")));
+        warnings.push(crate::i18n::Msg::new("tools.requirements.onlyHere", "Only on this computer (share them first so players can get them): {{maps}}.").arg("maps", local.join(", ")).en());
     }
     // (custom creatures travel in the package: creaturepack, listed on the Publish step)
     json!({
@@ -290,7 +290,7 @@ pub fn cleaned(req: &Value) -> Result<Saved, String> {
     let mut maps: Vec<String> = vec![];
     for m in req["maps"].as_array().into_iter().flatten().filter_map(Value::as_str).map(str::trim) {
         if !name_ok(m) {
-            return Err(format!("{m} isn't a map name."));
+            return Err(crate::i18n::Msg::new("tools.requirements.badMapName", "{{map}} isn't a map name.").arg("map", m).en());
         }
         if !maps.iter().any(|x| x.eq_ignore_ascii_case(m)) {
             maps.push(m.to_string());
@@ -301,7 +301,7 @@ pub fn cleaned(req: &Value) -> Result<Saved, String> {
     }
     let mut links = BTreeMap::new();
     for (p, l) in req["links"].as_object().into_iter().flatten() {
-        let path = clean_path(p).ok_or_else(|| format!("{p} isn't a model, sound or sprite path."))?;
+        let path = clean_path(p).ok_or_else(|| crate::i18n::Msg::new("tools.requirements.badPath", "{{path}} isn't a model, sound or sprite path.").arg("path", p).en())?;
         if l.is_null() {
             continue;
         }

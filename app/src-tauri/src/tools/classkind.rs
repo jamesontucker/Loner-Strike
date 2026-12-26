@@ -71,10 +71,6 @@ fn read_ini(dir: &Path) -> String {
     crate::sys::read_game_text(&dir.join(FILE_REL)).unwrap_or_default()
 }
 
-fn m(key: &'static str, en: &'static str) -> String {
-    Msg::new(key, en).en()
-}
-
 /// A shared class's name: `gb<id>_<name>`, 24 at most (the same rule as a shared weapon's).
 pub fn shared_name(ns: &str, name: &str) -> String {
     weaponkind::shared_name(ns, name)
@@ -265,12 +261,15 @@ pub fn readiness(dir: &Path, lib: &Path, graphs: &Path, name: &str) -> Result<Va
         blockers.push(json!(p));
     }
     let credit = super::communitylib::credits(lib).get(&credit_key(&c.name)).cloned();
-    Ok(json!({
+    let mut v = json!({
         "name": c.name, "display": c.display,
         "includes": files.iter().map(|(f, _)| f.clone()).collect::<Vec<_>>(),
         "weapons": b.summary(), "declared": b.declared, "logic": b.caps,
         "creatures": l["includes"], "blockers": blockers, "remixOf": credit, "member": super::community::known_member(),
-    }))
+    });
+    // (each blocker's and creature line's key, for Publish to show them translated)
+    super::community::list_keys(&mut v, &["blockers", "creatures"]);
+    Ok(v)
 }
 
 #[derive(Deserialize, Default, Clone)]
@@ -287,10 +286,10 @@ pub fn build_package(dir: &Path, game: &str, lib: &Path, graphs: &Path, name: &s
     let title = one_line(&req.publish.title, 80);
     let author = one_line(&req.publish.author, 40);
     if title.is_empty() || author.is_empty() {
-        return Err(m("tools.classes.share.titleAuthor", "Give it a name and say who made it (your GameBanana name)."));
+        return Err(Msg::new("tools.community.giveNameSayMade", "Give it a name and say who made it (your GameBanana name).").en());
     }
     let member = if req.publish.member > 0 { req.publish.member } else { super::community::known_member() };
-    let ns = cp::namespace_of(member).ok_or_else(|| m("tools.classes.share.needMember", "Add your GameBanana profile link: shared classes are named for your GameBanana account."))?;
+    let ns = cp::namespace_of(member).ok_or_else(|| Msg::new("tools.classes.share.needMember", "Add your GameBanana profile link: shared classes are named for your GameBanana account.").en())?;
     // the custom weapons it names: your own packed under your name (with their files and logic),
     // shared ones declared; the creature types it (and they) spawn in its creature pack
     let mut b = weaponkind::bundle(dir, graphs, &used_weapons(&c), Some(&ns), true)?;
@@ -310,7 +309,7 @@ pub fn build_package(dir: &Path, game: &str, lib: &Path, graphs: &Path, name: &s
             }
         }
     }
-    let (pic, ext) = if req.preview.data.is_empty() { return Err(m("tools.classes.share.preview", "Add a preview picture (the player model view).")) } else { decode_shot(&req.preview)? };
+    let (pic, ext) = if req.preview.data.is_empty() { return Err(Msg::new("tools.classes.share.preview", "Add a preview picture (the player model view).").en()) } else { decode_shot(&req.preview)? };
     let remix_of: Option<Credit> = super::communitylib::credits(lib).get(&credit_key(&c.name)).cloned();
     let item = Item {
         kind: Kind::Class,
@@ -351,7 +350,7 @@ pub fn build_package(dir: &Path, game: &str, lib: &Path, graphs: &Path, name: &s
         let body = std::fs::read(&p).map_err(|e| Msg::new("tools.classes.share.cantRead", "Couldn't read {{path}} ({{reason}}).").arg("path", from).arg("reason", &e).en())?;
         size += body.len() as u64;
         if size > MAX_ZIP / 2 {
-            return Err(m("tools.classes.share.tooBig", "The class's files are too big to share (64 MB at most)."));
+            return Err(Msg::new("tools.classes.share.tooBig", "The class's files are too big to share (64 MB at most).").en());
         }
         entries.push((to.clone(), body));
     }
@@ -419,20 +418,20 @@ pub fn gamebanana_form(p: &Package) -> Value {
 pub fn read_pack(src: &Path, namespace: &str, known: &[String]) -> Result<Option<Vec<Class>>, String> {
     let p = src.join(PACK_INI);
     let Ok(meta) = std::fs::symlink_metadata(&p) else { return Ok(None) };
-    let unreadable = || m("tools.classes.share.unreadable", "The classes in this download can't be read (classes/classes.ini).");
+    let unreadable = || Msg::new("tools.classes.share.unreadable", "The classes in this download can't be read (classes/classes.ini).").en();
     if !meta.is_file() || meta.len() > 256 << 10 {
         return Err(unreadable());
     }
     let text = std::fs::read(&p).map(|b| crate::sys::game_text(&b)).map_err(|_| unreadable())?;
     let list = classes::parse(&text);
     if list.is_empty() {
-        return Err(m("tools.classes.share.empty", "This download has no class in it (classes/classes.ini)."));
+        return Err(Msg::new("tools.classes.share.empty", "This download has no class in it (classes/classes.ini).").en());
     }
     // (the shared weapons it names may be left out at Get: declared, not packed)
     let mut known = known.to_vec();
     known.extend(list.iter().flat_map(|c| c.custom_weapons()).filter(|n| is_shared_name(n)));
     if namespace.is_empty() || !cp::valid_id(namespace) {
-        return Err(m("tools.classes.share.noNamespace", "Its classes aren't named for who shared them: it wasn't installed."));
+        return Err(Msg::new("tools.classes.share.noNamespace", "Its classes aren't named for who shared them: it wasn't installed.").en());
     }
     let prefix = format!("{namespace}_");
     if let Some(c) = list.iter().find(|c| !c.name.starts_with(&prefix)) {
@@ -494,10 +493,10 @@ pub fn write_ini(p: &Path, text: &str, why: &str) -> Result<(), String> {
 /// that block's. Returns (names, kept files).
 pub fn install_block(game_dir: &Path, src: &Path, id: &str, namespace: &str) -> Result<(Vec<String>, Vec<String>), String> {
     if !cp::valid_id(id) {
-        return Err(m("tools.classes.share.badId", "That package can't be named in classes.ini."));
+        return Err(Msg::new("tools.classes.share.badId", "That package can't be named in classes.ini.").en());
     }
     let known = classes::weapon_names(game_dir);
-    let mut list = read_pack(src, namespace, &known)?.ok_or_else(|| m("tools.classes.share.empty", "This download has no class in it (classes/classes.ini)."))?;
+    let mut list = read_pack(src, namespace, &known)?.ok_or_else(|| Msg::new("tools.classes.share.empty", "This download has no class in it (classes/classes.ini).").en())?;
     if let Some(why) = model_refusal(src, &list) {
         return Err(why);
     }
@@ -529,7 +528,7 @@ pub fn install_block(game_dir: &Path, src: &Path, id: &str, namespace: &str) -> 
     // a file of its maker's folder that another of their packages brought here with other contents:
     // this package's gets a name of its own (its texts follow it), and its classes are read again
     if !super::weaponsend::fit_names(src, game_dir, &mut files, &|f: &str| weaponkind::at_home(f, namespace))?.is_empty() {
-        list = read_pack(src, namespace, &known)?.ok_or_else(|| m("tools.classes.share.empty", "This download has no class in it (classes/classes.ini)."))?;
+        list = read_pack(src, namespace, &known)?.ok_or_else(|| Msg::new("tools.classes.share.empty", "This download has no class in it (classes/classes.ini).").en())?;
         list.retain(|c| !elsewhere.contains(&c.name));
     }
     // (only files in its sharer's own folders, like a creature's: read_pack refused any other)
@@ -539,7 +538,7 @@ pub fn install_block(game_dir: &Path, src: &Path, id: &str, namespace: &str) -> 
     let take_back = |wrote: &[String]| {
         for rel in wrote {
             if let Some(p) = weapons::inside(game_dir, rel).filter(|p| p.is_file()) {
-                crate::safety::before(TOOL, "take back a file of a class that didn't install", &p);
+                crate::safety::before(TOOL, &Msg::new("tools.classes.history.takeBackFile", "take back a file of a class that didn't install").en(), &p);
                 let _ = std::fs::remove_file(&p);
             }
         }
@@ -576,7 +575,7 @@ pub fn install_block(game_dir: &Path, src: &Path, id: &str, namespace: &str) -> 
     let (_, mut new) = cp::split_blocks(&b);
     new.iter_mut().for_each(|b| b.note_sums(game_dir, &wrote));
     blocks.append(&mut new);
-    if let Err(e) = write_ini(&p, &cp::join_blocks(&user, &blocks), "Install a shared class") {
+    if let Err(e) = write_ini(&p, &cp::join_blocks(&user, &blocks), &Msg::new("tools.classes.history.installShared", "Install a shared class").en()) {
         take_back(&wrote);
         return Err(e);
     }
@@ -627,18 +626,19 @@ pub fn install(st: &Shared, game_dir: &Path, src: &Path, ns: &str, mut note: Ins
         return Err(e);
     }
     let types: Vec<String> = v["types"].as_array().into_iter().flatten().filter_map(|x| x.as_str().map(String::from)).collect();
+    // one message the panel can translate: each added sentence wraps the one before ({{text}})
     let mut msg = if types.is_empty() {
-        m("tools.classes.share.alreadyHere", "Its classes were already here (another installed item brings them).")
+        Msg::new("tools.classes.share.alreadyHere", "Its classes were already here (another installed item brings them).").en()
     } else {
         Msg::new("tools.classes.share.added", "Added {{names}}. Modes offer it once you list it in Class Studio > Modes.").arg("names", types.join(", ")).en()
     };
     let weapons: Vec<String> = v["weapons"].as_array().into_iter().flatten().filter_map(|x| x.as_str().map(String::from)).collect();
     if !weapons.is_empty() {
-        msg.push_str(&format!(" {}", Msg::new("tools.classes.share.bringsWeapons", "Brings the custom weapons {{names}}.").arg("names", weapons.join(", ")).en()));
+        msg = Msg::new("tools.community.bringsWeaponsAfter", "{{text}} Brings the custom weapons {{names}}.").arg("text", &msg).arg("names", weapons.join(", ")).en();
     }
     let kept: Vec<String> = v["kept"].as_array().into_iter().flatten().filter_map(|x| x.as_str().map(String::from)).collect();
     if !kept.is_empty() {
-        msg.push_str(&format!(" {}", Msg::new("tools.classes.share.keptOwn", "Kept your own {{files}} (a different file of that name).").arg("files", kept.join(", ")).en()));
+        msg = Msg::new("tools.community.keptOwnAfter", "{{text}} Kept your own {{files}} (a different file of that name).").arg("text", &msg).arg("files", kept.join(", ")).en();
     }
     v["ok"] = json!(true);
     v["kind"] = json!("class");
@@ -660,9 +660,9 @@ pub fn drop_block(game_dir: &Path, id: &str) -> Result<(), String> {
     let mut own = cp::Block::default();
     own.files = classes::parse(&user).iter().flat_map(|c| files_of(c, game_dir)).collect();
     let keep: Vec<cp::Block> = rest.iter().cloned().chain(std::iter::once(own)).collect();
-    super::weaponsend::remove_written(game_dir, &gone, &keep, &named, &[], TOOL, "remove a shared class's file");
+    super::weaponsend::remove_written(game_dir, &gone, &keep, &named, &[], TOOL, &Msg::new("tools.classes.history.removeSharedFile", "remove a shared class's file").en());
     super::weaponsend::hand_over(game_dir, &gone, &mut rest, &named, &[]);
-    write_ini(&p, &cp::join_blocks(&user, &rest), "Remove a shared class")
+    write_ini(&p, &cp::join_blocks(&user, &rest), &Msg::new("tools.classes.history.removeShared", "Remove a shared class").en())
 }
 
 /// Takes an installed package's classes (and the files only they wrote) off the game, refused
@@ -968,7 +968,7 @@ impl ClassBundle {
             let body = std::fs::read(&p).map_err(|e| Msg::new("tools.classes.share.cantRead", "Couldn't read {{path}} ({{reason}}).").arg("path", from).arg("reason", &e).en())?;
             size += body.len() as u64;
             if size > limit {
-                return Err(m("tools.classes.share.tooBig", "The class's files are too big to share (64 MB at most)."));
+                return Err(Msg::new("tools.classes.share.tooBig", "The class's files are too big to share (64 MB at most).").en());
             }
             out.push((to.clone(), body));
         }
@@ -1070,7 +1070,7 @@ pub fn restore_kept(game_dir: &Path, id: &str, keep: &Path) -> Result<(), String
     let Some(kept) = kept else { return Ok(()) };
     let (_, mut old) = cp::split_blocks(&kept);
     old.retain(|b| b.id == id);
-    let Some(block) = old.first().cloned() else { return Err(m("tools.classes.share.keptUnreadable", "The classes kept from before can't be read.")) };
+    let Some(block) = old.first().cloned() else { return Err(Msg::new("tools.classes.share.keptUnreadable", "The classes kept from before can't be read.").en()) };
     for rel in block.wrote.iter() {
         let (Some(src), Some(dst)) = (weapons::inside(keep.join("files").as_path(), rel), weapons::inside(game_dir, rel)) else { continue };
         if !src.is_file() || dst.exists() {
@@ -1084,7 +1084,7 @@ pub fn restore_kept(game_dir: &Path, id: &str, keep: &Path) -> Result<(), String
     let (user, mut blocks) = cp::split_blocks(&read_ini(game_dir));
     blocks.retain(|b| b.id != id);
     blocks.push(block);
-    write_ini(&game_dir.join(FILE_REL), &cp::join_blocks(&user, &blocks), "Put the earlier classes back")
+    write_ini(&game_dir.join(FILE_REL), &cp::join_blocks(&user, &blocks), &Msg::new("tools.classes.history.putBackEarlier", "Put the earlier classes back").en())
 }
 
 /// Copies the installed shared class `shared` into your own classes as `new_name` (or its name
@@ -1124,7 +1124,7 @@ pub fn remix(game_dir: &Path, lib: &Path, shared: &str, new_name: Option<&str>) 
     copy.name = name.clone();
     own.push(copy);
     let new = cp::join_blocks(&format!("{}; Remixed from {shared}\n", classes::write(&user, &own)), &blocks);
-    write_ini(&game_dir.join(FILE_REL), &new, "Remix a shared class")?;
+    write_ini(&game_dir.join(FILE_REL), &new, &Msg::new("tools.classes.history.remixShared", "Remix a shared class").en())?;
     let credit = super::communitylib::parse_key(&block)
         .map(|(model, gb)| {
             let it = super::communitylib::load(lib, model, gb);

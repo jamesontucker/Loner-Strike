@@ -2,7 +2,7 @@
 // of the node's Model, read from the game by the app (GET /api/tools/studio/model-points).
 import { useEffect, useState } from "react";
 import { getJson } from "../../../api";
-import { tr } from "../../../i18n";
+import { serverText, tr } from "../../../i18n";
 
 type Points = { bones?: string[]; attachments?: { index: number; name: string; bone: string }[]; fallback?: boolean; error?: string };
 
@@ -12,7 +12,8 @@ export function ModelPointPicker({ kind, model, value, onChange }: { kind: "bone
     let live = true;
     setPts(null);
     getJson<Points>(`/api/tools/studio/model-points?model=${encodeURIComponent(model || "models/player.mdl")}`)
-      .then((p) => live && setPts(p))
+      // (the app's own words, in the app's language: serverText)
+      .then((p) => live && setPts(p.error ? { ...p, error: serverText(p) } : p))
       .catch(() => live && setPts({ get error() { return tr("studio:modelPointPicker.couldntReadTheModelsList"); } }));
     return () => {
       live = false;

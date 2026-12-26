@@ -301,7 +301,7 @@ pub fn metamod(rec: &mut Record, ctx: &Ctx, tmp: &TempDir) -> Result<(), String>
     for f in FLAVORS {
         // a server that already runs Metamod (often Metamod-R) keeps its own
         if theirs(rec, f.metamod) {
-            ctx.progress.note("Kept the Metamod that was already there.");
+            ctx.progress.note(&crate::i18n::Msg::new("setup.foundation.keptMetamod", "Kept the Metamod that was already there.").en());
         } else {
             let mm = get(pins(f)[0], ctx, tmp, &sub_for(f, "mm"))?;
             let mut from = need(mm.join(f.metamod), "Metamod-P")?;
@@ -310,7 +310,7 @@ pub fn metamod(rec: &mut Record, ctx: &Ctx, tmp: &TempDir) -> Result<(), String>
             if let Some(res) = f.metamod_fixed_res {
                 match bundled(ctx, res) {
                     Some(fixed) => from = fixed,
-                    None => ctx.progress.note("Loner-Strike's fixed Metamod is missing from the app, so the game may crash when you start a match. Reinstalling the app should fix it."),
+                    None => ctx.progress.note(&crate::i18n::Msg::new("setup.foundation.fixedMetamodMissing", "Loner-Strike's fixed Metamod is missing from the app, so the game may crash when you start a match. Reinstalling the app should fix it.").en()),
                 }
             }
             rec.copy(&from, f.metamod)?;
@@ -346,7 +346,7 @@ pub fn amxmodx(rec: &mut Record, ctx: &Ctx, tmp: &TempDir) -> Result<(), String>
     let [_, base, cs] = pins(f);
     for (p, sub) in [(base, sub_for(f, "amxx_base")), (cs, sub_for(f, "amxx_cstrike"))] {
         let src = get(p, ctx, tmp, &sub)?;
-        ctx.progress.detail("Copying AMX Mod X into the game");
+        ctx.progress.detail(&crate::i18n::Msg::new("setup.foundation.copyingAmxx", "Copying AMX Mod X into the game").en());
         for (full, rel) in tree(&src) {
             if !rel.starts_with("addons/") {
                 continue;
@@ -367,7 +367,7 @@ pub fn amxmodx(rec: &mut Record, ctx: &Ctx, tmp: &TempDir) -> Result<(), String>
         if let Some(patched) = bundled(ctx, f.ham_fixed_res) {
             rec.copy(&patched, f.ham)?;
         } else {
-            ctx.progress.note("Loner-Strike's fixed Ham Sandwich module is missing from the app, so the game may crash on map changes. Reinstalling the app should fix it.");
+            ctx.progress.note(&crate::i18n::Msg::new("setup.foundation.fixedHamMissing", "Loner-Strike's fixed Ham Sandwich module is missing from the app, so the game may crash on map changes. Reinstalling the app should fix it.").en());
         }
     }
     Ok(())
@@ -435,7 +435,7 @@ pub fn regamedll(rec: &mut Record, ctx: &Ctx, tmp: &TempDir) -> Result<(), Strin
         ctx.progress.kept_other_brain();
     }
     if updated {
-        ctx.progress.note("Updated Loner-Strike's bot brain (its ReGameDLL) to the current one. The old one is backed up.");
+        ctx.progress.note(&crate::i18n::Msg::new("setup.foundation.brainUpdated", "Updated Loner-Strike's bot brain (its ReGameDLL) to the current one. The old one is backed up.").en());
     }
     for cfg in ["game.cfg", "game_init.cfg"] {
         if !rec.exists(cfg) {
@@ -496,6 +496,9 @@ fn is_our_brain(rec: &Record, rel: &str) -> bool {
 
 pub const KEPT_OTHER_REGAMEDLL: &str =
     "Kept the ReGameDLL that was already there. It isn't Loner-Strike's, so bots won't have Loner-Strike's brain until it's replaced.";
+/// KEPT_OTHER_REGAMEDLL as a template the reply middleware recognizes (i18n::annotate)
+#[allow(dead_code)]
+const KEPT_OTHER_MSG: crate::i18n::Msg = crate::i18n::Msg::new("setup.foundation.keptOtherBrain", "Kept the ReGameDLL that was already there. It isn't Loner-Strike's, so bots won't have Loner-Strike's brain until it's replaced.");
 
 /// Puts Loner-Strike's ReGameDLL in place of another one setup kept (the setup done screen's
 /// "Use Loner-Strike's"): the old one is backed up, like every file setup replaces.
@@ -545,7 +548,7 @@ pub fn liblist(rec: &mut Record) -> Result<(), String> {
 }
 
 pub fn no_liblist(game: &Path) -> String {
-    format!("{} has no liblist.gam, so it doesn't look like a Counter-Strike folder.", game.display())
+    crate::i18n::Msg::new("setup.foundation.noLiblist", "{{path}} has no liblist.gam, so it doesn't look like a Counter-Strike folder.").arg("path", game.display()).en()
 }
 
 #[cfg(test)]

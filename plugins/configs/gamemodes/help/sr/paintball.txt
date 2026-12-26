@@ -1,0 +1,7 @@
+PAINTBALL
+
+ Jedan pogodak i ispao si, dok ne ispadne i onaj ko te je pogodio.
+
+ /pbgun   izaberi paintball pušku
+
+/help general  meni i glasanje   /help addons  dodaci

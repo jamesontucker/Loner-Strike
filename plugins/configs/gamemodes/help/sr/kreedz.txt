@@ -1,0 +1,7 @@
+KREEDZ (penjanje)
+
+ Penji se po mapi protiv sata, sa checkpointima i top 15.
+
+ /menu   meni za penjanje: checkpointi, tajmer, top 15
+
+/help general  meni i glasanje   /help addons  dodaci

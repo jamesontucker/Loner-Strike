@@ -744,6 +744,12 @@ fn file_json(s: &Store, res: Option<&Path>, key: &str, ix: &Index, with_changes:
     let mut after_exists = current.is_some();
     for v in ix.versions.iter().rev() {
         let mut j = json!({"seq": v.seq, "time": v.time, "tool": v.tool, "reason": v.reason, "existed": v.existed, "size": v.size, "original": v.original, "kept": !v.existed || v.sha.is_some()});
+        // the reason's key, for History to show it translated (this reply is often past what the
+        // reply middleware reads)
+        if let Some((k, a)) = crate::i18n::key_of(&v.reason) {
+            j["reason_key"] = json!(k);
+            j["reason_args"] = a;
+        }
         let mine = if with_changes { s.bytes_of(key, v).ok().flatten() } else { None };
         if with_changes {
             j["created"] = json!(!v.existed && after_exists);

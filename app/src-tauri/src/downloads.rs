@@ -344,7 +344,7 @@ pub fn space_text(w: &Wait) -> String {
             .arg("place", place)
             .en(),
         Wait::Paused => "Paused".into(),
-        Wait::Retrying => "Trying again".into(),
+        Wait::Retrying => crate::i18n::Msg::new("downloads.tryingAgain", "Trying again").en(),
     }
 }
 

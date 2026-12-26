@@ -271,7 +271,7 @@ export default function Weapons() {
       g.nodes = g.nodes.map((n) => (n.type.startsWith("wpn.on_") ? { ...n, params: { ...n.params, name } } : n));
       // (never over one that's there already)
       const r = await findLogic(name).then((x) => (x === "none" ? saveGraph(g) : { error: tx("logic.kept") })).catch((e) => ({ error: errorText(e) }));
-      if ((r as { error?: string }).error) toast((r as { error?: string }).error ?? "", true);
+      if ((r as { error?: string }).error) toast(serverText(r as object), true);
       else toast(tx("logic.madeWith", { name }));
     }
   };
@@ -502,7 +502,7 @@ export default function Weapons() {
       <div className="tl-head cs-head-row">
         <Segmented label={tx("part")} values="weapons modes" labels={[tx("tab.weaponsItems"), tx("tab.modes")].join("|")} current={tab} onPick={(v) => setTab(v as Tab)} />
         <p className="cs-target" role="note">
-          {tx("whatIsIt")} {st.server && <Trans t={tx} k="editingServer" vars={{ game: st.game }} components={{ b: <strong /> }} />}{" "}
+          {tx("whatIsIt")} {st.server && <Trans t={tx} k="editingServer" vars={{ game: serverText(st, "game") }} components={{ b: <strong /> }} />}{" "}
           <a href={`${DOCS_URL}#first-weapon`} target="_blank" rel="noreferrer">
             {tx("howItWorks")}
           </a>
@@ -650,7 +650,7 @@ export default function Weapons() {
         dirty={dirty}
         errors={errors.length}
         working={working}
-        where={errors.length > 0 && errors[0] ? `${errors[0].at ? errors[0].at + ": " : ""}${serverText(errors[0], "text")}` : tx("fileFor", { game: st.game })}
+        where={errors.length > 0 && errors[0] ? `${errors[0].at ? errors[0].at + ": " : ""}${serverText(errors[0], "text")}` : tx("fileFor", { game: serverText(st, "game") })}
         save={{ onClick: save, busyLabel: tx("busy.saving") }}
         undo={() => (reset(st), setEdits({}))}
         publish={{

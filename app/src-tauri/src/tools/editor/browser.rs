@@ -268,7 +268,8 @@ pub fn sound_info(bytes: &[u8], mp3: bool) -> Value {
         return json!({"format": "mp3", "note": crate::i18n::Msg::new("tools.editor.browser.mpSPlayOnlyThrough", "MP3s play only through the music commands (mp3 play), not ambient_generic or entity sounds.").en()});
     }
     if bytes.len() < 12 || &bytes[0..4] != b"RIFF" || &bytes[8..12] != b"WAVE" {
-        return json!({"format": "unknown", "warn": "This isn't a WAV file the game can read."});
+        let w = crate::i18n::Msg::new("tools.editor.browser.notWav", "This isn't a WAV file the game can read.").en();
+        return json!({"format": "unknown", "warn": w, "warnings": [w]});
     }
     let (mut fmt, mut ch, mut rate, mut bits, mut data) = (0u16, 0u16, 0u32, 0u16, 0u32);
     let mut cues = false;
@@ -291,21 +292,28 @@ pub fn sound_info(bytes: &[u8], mp3: bool) -> Value {
     }
     let per_sec = rate as u64 * ch.max(1) as u64 * (bits.max(8) as u64 / 8);
     let seconds = if per_sec > 0 { data as f64 / per_sec as f64 } else { 0.0 };
+    // (each problem also as a sentence of its own in `warnings`, so the panel shows it translated)
+    use crate::i18n::Msg;
     let mut warn = Vec::new();
+    let mut warnings = Vec::new();
     if fmt != 1 {
         warn.push("not plain PCM (the game plays only uncompressed WAVs)");
+        warnings.push(Msg::new("tools.editor.browser.notPcm", "It's not plain PCM (the game plays only uncompressed WAVs).").en());
     }
     if bits != 8 && bits != 16 {
         warn.push("not 8- or 16-bit");
+        warnings.push(Msg::new("tools.editor.browser.notBits", "It's not 8- or 16-bit.").en());
     }
     if rate > 44100 {
         warn.push("over 44.1 kHz");
+        warnings.push(Msg::new("tools.editor.browser.overRate", "It's over 44.1 kHz.").en());
     }
     if ch > 1 {
         warn.push("stereo (the game plays it, but in the world it isn't placed: use mono for map sounds)");
+        warnings.push(Msg::new("tools.editor.browser.stereo", "It's stereo (the game plays it, but in the world it isn't placed: use mono for map sounds).").en());
     }
     json!({"format": "wav", "rate": rate, "bits": bits, "channels": ch, "seconds": (seconds * 100.0).round() / 100.0, "loops": cues,
-        "warn": if warn.is_empty() { Value::Null } else { json!(format!("Check it: {}.", warn.join("; "))) }})
+        "warn": if warn.is_empty() { Value::Null } else { json!(format!("Check it: {}.", warn.join("; "))) }, "warnings": warnings})
 }
 
 async fn api_sound_info(State(st): State<Shared>, Extension(ed): Extension<Ed>, Query(q): Query<FileQ>) -> Response {

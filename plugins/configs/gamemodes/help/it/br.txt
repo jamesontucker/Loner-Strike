@@ -1,0 +1,8 @@
+BATTLE ROYALE
+
+ Plana giù, passa sopra il loot per raccoglierlo e resisti al muro
+ della tempesta. Le cure sono nello slot 5.
+
+ /br   l'aiuto della modalità
+
+/help general  il menu e le votazioni   /help addons  add-on

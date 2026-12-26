@@ -1,0 +1,7 @@
+PAINTBALL
+
+ Bitta tegdi - chiqding, seni urgan o‘yinchi ham chiqmaguncha.
+
+ /pbgun   paintball qurolingni tanla
+
+/help general  menyu va ovoz berish   /help addons  qo‘shimchalar

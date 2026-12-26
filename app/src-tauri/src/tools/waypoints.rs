@@ -90,7 +90,7 @@ fn cstr(b: &[u8]) -> String {
 
 /// YaPB's ULZ (ystl/ulz.h `uncompress`): exactly `want` bytes, all the input used.
 pub fn ulz_decode(inp: &[u8], want: usize) -> Result<Vec<u8>, String> {
-    let bad = || "The waypoint file is damaged (it doesn't unpack).".to_string();
+    let bad = || crate::i18n::Msg::new("tools.waypoints.damaged", "The waypoint file is damaged (it doesn't unpack).").en();
     let mut out: Vec<u8> = Vec::with_capacity(want);
     let mut ip = 0usize;
     let varint = |ip: &mut usize| -> Option<usize> {
@@ -397,12 +397,12 @@ fn to_hints(nodes: &[Node], flavor: Flavor) -> (Vec<Hint>, Vec<String>) {
             *left.entry("lift (the map's own entities say it)").or_default() += 1;
         }
     }
-    let mut skipped = vec![format!("{} waypoints and their paths: the nav still decides where bots walk.", nodes.len())];
+    let mut skipped = vec![crate::i18n::Msg::plural("tools.waypoints.pathsSkipped", "{{count}} waypoint and its paths: the nav still decides where bots walk.", "{{count}} waypoints and their paths: the nav still decides where bots walk.").count(nodes.len()).en()];
     for (what, k) in left {
         skipped.push(format!("{k} × {what}"));
     }
     if out.len() > MAX_HINTS {
-        skipped.push(format!("Only the first {MAX_HINTS} hints are kept."));
+        skipped.push(crate::i18n::Msg::new("tools.waypoints.hintsCapped", "Only the first {{max}} hints are kept.").arg("max", MAX_HINTS).en());
         out.truncate(MAX_HINTS);
     }
     (out, skipped)

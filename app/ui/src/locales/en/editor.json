@@ -354,7 +354,11 @@
     "compilingName": "Compiling {{name}}",
     "joining": "Joining…",
     "noGameTitle": "Compiling needs the game",
-    "noGameNeed": "The map compiler builds with the game's own textures, and Playtest opens your map in the game, so both need Counter-Strike 1.6 or Condition Zero on this computer. You can still build and save your map meanwhile."
+    "noGameNeed": "The map compiler builds with the game's own textures, and Playtest opens your map in the game, so both need Counter-Strike 1.6 or Condition Zero on this computer. You can still build and save your map meanwhile.",
+    "problemCount_one": "{{count}} problem",
+    "problemCount_other": "{{count}} problems",
+    "warningCount_one": "{{count}} warning",
+    "warningCount_other": "{{count}} warnings"
   },
   "componentPanel": {
     "searchComponents": "Search components",
@@ -1005,7 +1009,10 @@
       "path": "Path",
       "area": "Area",
       "spot": "Spot"
-    }
+    },
+    "needsTag_one": "needs {{count}}",
+    "needsTag_other": "needs {{count}}",
+    "readyTag": "ready"
   },
   "layout": {
     "whatTheColorsMean": "What the colors mean",
@@ -1987,7 +1994,7 @@
     "hide": "Hide",
     "isolate": "Isolate",
     "delete": "Delete",
-    "mapSettings": "Map settings",
+    "mapSettings": "Map properties",
     "mapProperties": "Map properties…",
     "entityReport": "Entity report…",
     "sky": "Sky",

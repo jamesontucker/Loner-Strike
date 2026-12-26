@@ -369,7 +369,7 @@
     "howSpawn": "Jucătorii le primesc la fiecare spawn."
   },
   "send": {
-    "title": "Trimite-mi armele la…",
+    "title": "Trimite armele mele la…",
     "intro": "Armele tale ajung pe serverele tale cu modelele, sunetele și imaginile lor de HUD. Armele proprii ale unui server nu sunt atinse niciodată.",
     "online": "Online, jucătorii văd focurile unei arme custom cu un ping întârziere: jocul lor nu le poate prezice, așa că le redă serverul. Acolo unde un mod o vinde, jucătorii o cumpără cu /weapons: meniul de cumpărare al jocului nu poate afișa arme noi.",
     "looking": "Se verifică serverele tale…",

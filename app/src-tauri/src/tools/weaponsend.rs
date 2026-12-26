@@ -514,7 +514,7 @@ pub fn drop_block(server_game: &Path, id: &str) -> Result<(), String> {
     let Some(gone) = blocks.iter().find(|b| b.id == id).cloned() else { return Ok(()) };
     let mut rest: Vec<cp::Block> = blocks.into_iter().filter(|b| b.id != id).collect();
     let (named, pieces) = named_files(&weapons::parse(&gone.body));
-    remove_written(server_game, &gone, &rest, &named, &pieces, TOOL, "remove a weapon's file from a server");
+    remove_written(server_game, &gone, &rest, &named, &pieces, TOOL, &crate::i18n::Msg::new("tools.weaponSend.history.removeFile", "remove a weapon's file from a server").en());
     hand_over(server_game, &gone, &mut rest, &named, &pieces);
     // (the weapons' logic plugins go with them, and the creature types only they brought: carry_used)
     let names: Vec<String> = weapons::parse(&gone.body).into_iter().map(|w| w.name).collect();
@@ -522,7 +522,7 @@ pub fn drop_block(server_game: &Path, id: &str) -> Result<(), String> {
     if let Some(cid) = creature_block_id(id) {
         cp::uninstall_pack(server_game, &cid)?;
     }
-    write_ini(&p, &cp::join_blocks(&user, &rest), "Take your weapons off a server")
+    write_ini(&p, &cp::join_blocks(&user, &rest), &crate::i18n::Msg::new("tools.weaponSend.history.takeOff", "Take your weapons off a server").en())
 }
 
 /// The custom files a weapon's logic graph uses, for a server: what its package wrote here for
@@ -557,10 +557,10 @@ fn carry_logic(local_game: &Path, server_game: &Path, weapon: &str) -> Result<Op
     let id = plugin.strip_prefix("studio_").unwrap_or(&plugin).to_string();
     let uid = if uid == "-" { "" } else { uid.as_str() };
     super::studio::check_weapon_logic(&server_game.join("addons/amxmodx/configs"), weapon, uid, &id, &plugin)?;
-    crate::safety::before(TOOL, "put a weapon's logic on a server", &dest);
+    crate::safety::before(TOOL, &crate::i18n::Msg::new("tools.weaponSend.history.putLogic", "put a weapon's logic on a server").en(), &dest);
     // (in one piece over the one there, read-only or not: a server reads plugins at map start)
-    let body = std::fs::read(&src).map_err(|e| format!("Couldn't copy {name} to the server ({e})."))?;
-    crate::sys::write_atomic(&dest, &body).map_err(|e| format!("Couldn't copy {name} to the server ({e})."))?;
+    let body = std::fs::read(&src).map_err(|e| crate::i18n::Msg::new("tools.communitylib.couldntCopyToTheServer", "Couldn't copy {{name}} to the server ({{reason}}).").arg("name", &name).arg("reason", &e).en())?;
+    crate::sys::write_atomic(&dest, &body).map_err(|e| crate::i18n::Msg::new("tools.communitylib.couldntCopyToTheServer", "Couldn't copy {{name}} to the server ({{reason}}).").arg("name", &name).arg("reason", &e).en())?;
     super::studio::register_weapon_logic(&server_game.join("addons/amxmodx/configs"), weapon, uid, &id, &plugin)?;
     Ok(Some(plugin))
 }
@@ -568,12 +568,12 @@ fn carry_logic(local_game: &Path, server_game: &Path, weapon: &str) -> Result<Op
 pub fn write_ini(p: &Path, text: &str, why: &str) -> Result<(), String> {
     crate::safety::before(TOOL, why, p);
     if let Some(d) = p.parent() {
-        std::fs::create_dir_all(d).map_err(|e| format!("Couldn't save weapons.ini ({e})."))?;
+        std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("tools.weaponSend.couldntSaveWeaponsIni", "Couldn't save weapons.ini ({{reason}}).").arg("reason", &e).en())?;
     }
     crate::sys::make_writable(p);
     // (the block's note names what it is)
     let text = text.replace("(shared creatures: Loner-Strike", "(shared weapons: Loner-Strike");
-    crate::sys::write_game_text_atomic(p, &text).map_err(|e| format!("Couldn't save weapons.ini ({e})."))
+    crate::sys::write_game_text_atomic(p, &text).map_err(|e| crate::i18n::Msg::new("tools.weaponSend.couldntSaveWeaponsIni", "Couldn't save weapons.ini ({{reason}}).").arg("reason", &e).en())
 }
 
 /// Puts the weapons `want` names on a server as the block `id`, in place of the one it had:
@@ -630,7 +630,7 @@ fn carry_picked(local_game: &Path, server_game: &Path, id: &str, want: &BTreeSet
     // the files the app had put there before that are new now (a model replaced here)
     let updated: Vec<String> = new.iter().flat_map(|b| b.sums.iter()).filter(|(k, v)| was.get(&k.to_ascii_lowercase()).is_some_and(|old| old != *v)).map(|(k, _)| k.clone()).collect();
     blocks.append(&mut new);
-    write_ini(&p, &cp::join_blocks(&user, &blocks), "Add your weapons to a server")?;
+    write_ini(&p, &cp::join_blocks(&user, &blocks), &crate::i18n::Msg::new("tools.weaponSend.history.addYours", "Add your weapons to a server").en())?;
     let mut logic: Vec<String> = Vec::new();
     for n in &names {
         if carry_logic(local_game, server_game, n)?.is_some() {
@@ -650,7 +650,7 @@ fn carry_picked(local_game: &Path, server_game: &Path, id: &str, want: &BTreeSet
 /// Nothing to put: the block just goes. Returns {"types": [...], "kept": [...], "skipped": [...]}.
 pub fn carry_used(local_game: &Path, server_game: &Path, id: &str, used: &BTreeSet<String>) -> Result<Value, String> {
     if !cp::valid_id(id) {
-        return Err("That can't be named in weapons.ini.".into());
+        return Err(crate::i18n::Msg::new("tools.weaponSend.cantNamedWeaponsIni", "That can't be named in weapons.ini.").en().into());
     }
     let (local_user, local_blocks) = cp::split_blocks(&read_latin1(&local_game.join(FILE_REL)));
     let own = sections(&local_user);
@@ -710,7 +710,7 @@ pub fn carry_used(local_game: &Path, server_game: &Path, id: &str, used: &BTreeS
     let (_, mut new) = cp::split_blocks(&b);
     new.iter_mut().for_each(|b| b.note_sums(server_game, &wrote));
     blocks.append(&mut new);
-    write_ini(&p, &cp::join_blocks(&user, &blocks), "Add custom weapons to a server")?;
+    write_ini(&p, &cp::join_blocks(&user, &blocks), &crate::i18n::Msg::new("tools.weaponSend.history.addCustom", "Add custom weapons to a server").en())?;
     let mut logic: Vec<String> = Vec::new();
     for n in &names {
         if carry_logic(local_game, server_game, n)?.is_some() {
@@ -810,7 +810,7 @@ pub fn send(local_game: &Path, server_game: &Path, add: &[String], remove: &[Str
     let mine = own(local_game);
     for n in add {
         if !mine.contains_key(&n.to_ascii_lowercase()) {
-            return Err(format!("{n} isn't one of your weapons."));
+            return Err(crate::i18n::Msg::new("tools.weaponSend.notYours", "{{name}} isn't one of your weapons.").arg("name", n).en());
         }
     }
     let (_, blocks) = cp::split_blocks(&read_latin1(&server_game.join(FILE_REL)));
@@ -854,7 +854,7 @@ pub fn send_listed(local_game: &Path, server_game: &Path, add: &[String], remove
     let on = if modes { on } else { vec![] };
     let (now, _) = modelists::plan(local_game, server_game, Kind::Weapons, &on, &off);
     if planned.is_some_and(|p| p != now) {
-        return Err(modelists::MOVED_ON.into());
+        return Err(modelists::moved_on());
     }
     let mut v = send(local_game, server_game, add, remove)?;
     modelists::finish(&mut v, local_game, server_game, Kind::Weapons, &on, &off, &now);
@@ -870,7 +870,7 @@ fn forbidden() -> Response {
 fn source(st: &Shared) -> Result<std::sync::Arc<crate::game::Game>, Fail> {
     let g = st.local_game().ok_or_else(|| Fail::new(StatusCode::OK, "Set up the game on this computer first."))?;
     if g.remote.is_some() {
-        return Err(Fail::new(StatusCode::OK, "Pick your own game or a server on this computer in Weapon Studio first."));
+        return Err(Fail::new(StatusCode::OK, crate::i18n::Msg::new("tools.weaponSend.pickOwn", "Pick your own game or a server on this computer in Weapon Studio first.").en()));
     }
     Ok(g)
 }
@@ -915,7 +915,7 @@ struct SendReq {
 async fn api_send_preview(State(st): State<Shared>, Query(a): Query<modelists::Ask>) -> Response {
     json_answer(
         blocking(move || {
-            let r: modelists::LookReq = serde_json::from_str(&a.q).map_err(|_| Fail::new(StatusCode::BAD_REQUEST, "That isn't a send."))?;
+            let r: modelists::LookReq = serde_json::from_str(&a.q).map_err(|_| Fail::new(StatusCode::BAD_REQUEST, crate::i18n::Msg::new("tools.studioSend.notASend", "That isn't a send.").en()))?;
             let g = source(&st)?;
             let list: Vec<Value> = targets(&g)
                 .iter()
@@ -946,13 +946,13 @@ async fn api_send(State(st): State<Shared>, h: HeaderMap, Json(r): Json<SendReq>
         blocking(move || {
             let g = source(&st)?;
             if r.servers.is_empty() || (r.weapons.is_empty() && r.remove.is_empty()) {
-                return Err(Fail::new(StatusCode::OK, "Pick a server and a weapon."));
+                return Err(Fail::new(StatusCode::OK, crate::i18n::Msg::new("tools.weaponSend.pick", "Pick a server and a weapon.").en()));
             }
             let all = targets(&g);
             let mut results: Vec<Value> = Vec::new();
             for id in &r.servers {
                 let Some(e) = all.iter().find(|e| e.id == *id) else {
-                    results.push(json!({"id": id, "ok": false, "error": "That server isn't in your list any more."}));
+                    results.push(json!({"id": id, "ok": false, "error": crate::i18n::Msg::new("tools.classes.send.gone", "That server isn't in your list any more.").en()}));
                     continue;
                 };
                 let game_dir = e.dir.join(&e.game);
@@ -974,7 +974,7 @@ async fn api_send(State(st): State<Shared>, h: HeaderMap, Json(r): Json<SendReq>
                         o.insert("error".into(), err);
                     }
                     if let Some(Err(err)) = &uploaded {
-                        o.insert("error".into(), json!(format!("Saved in its copy here, but the upload failed ({err}). It goes up with the next upload.")));
+                        o.insert("error".into(), json!(crate::i18n::Msg::new("tools.classes.send.uploadFailed", "Saved in its copy here, but the upload failed ({{reason}}). It goes up with the next upload.").arg("reason", err).en()));
                     }
                     o.insert("weapons".into(), json!(status(&g.dir, &game_dir)));
                 }
@@ -983,9 +983,10 @@ async fn api_send(State(st): State<Shared>, h: HeaderMap, Json(r): Json<SendReq>
             let good = results.iter().filter(|x| x["ok"] == true).count();
             let removing = r.weapons.is_empty();
             let message = match (good, results.len()) {
-                (0, _) => if removing { "Nothing was removed." } else { "Nothing was sent." }.to_string(),
-                (n, t) if n == t => format!("{} {n} server{}. {} from {} next map.", if removing { "Removed from" } else { "Sent to" }, if n == 1 { "" } else { "s" }, if removing { "It goes" } else { "They load it" }, if n == 1 { "its" } else { "their" }),
-                (n, t) => format!("{} {n} of {t} servers.", if removing { "Removed from" } else { "Sent to" }),
+                (0, _) => if removing { crate::i18n::Msg::new("tools.studioSend.nothingRemoved", "Nothing was removed.") } else { crate::i18n::Msg::new("tools.studioSend.nothingSent", "Nothing was sent.") }.en(),
+                (n, t) if n == t && removing => crate::i18n::Msg::plural("tools.studioSend.removedAll", "Removed from {{count}} server. It's gone from the server's next map on.", "Removed from {{count}} servers. It's gone from each server's next map on.").count(n).en(),
+                (n, t) if n == t => crate::i18n::Msg::plural("tools.studioSend.sentAll", "Sent to {{count}} server. The server loads it from its next map.", "Sent to {{count}} servers. They load it from their next map.").count(n).en(),
+                (n, t) => if removing { crate::i18n::Msg::new("tools.studioSend.removedSome", "Removed from {{done}} of {{total}} servers.") } else { crate::i18n::Msg::new("tools.studioSend.sentSome", "Sent to {{done}} of {{total}} servers.") }.arg("done", n).arg("total", t).en(),
             };
             Ok(json!({"ok": good > 0, "message": message, "results": results}))
         })

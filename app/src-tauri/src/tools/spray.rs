@@ -33,8 +33,13 @@ use std::sync::Mutex;
 pub mod fonts;
 
 const NO_GAME: &str = "Set up the game on this computer first.";
-const NO_PICTURE: &str = "Choose a picture first.";
-const INTERNAL: &str = "Loner-Strike hit an internal error making the spray. Try again, and copy the diagnostics from Settings if it keeps happening.";
+/// (the panel gets these translated)
+fn no_picture() -> String {
+    crate::i18n::Msg::new("tools.assets.noPicture", "Choose a picture first.").en()
+}
+fn internal() -> String {
+    crate::i18n::Msg::new("tools.spray.internalError", "Loner-Strike hit an internal error making the spray. Try again, and copy the diagnostics from Settings if it keeps happening.").en()
+}
 /// The biggest picture file we open, and its biggest side.
 const MAX_FILE: u64 = 40 << 20;
 const MAX_SIDE: u32 = 8192;
@@ -75,9 +80,9 @@ pub fn load_picture(path: &Path) -> Result<RgbaImage, String> {
         return Err(crate::i18n::Msg::new("caps.thatIsntAPictureLoner", "That isn't a picture Loner-Strike can read. Use a PNG, JPEG, BMP, TGA or WebP file.").en().into());
     }
     let img = r.decode().map_err(|e| match e {
-        image::ImageError::Limits(_) => format!("That picture is too big. Pick one under {MAX_SIDE}x{MAX_SIDE} pixels."),
-        image::ImageError::Unsupported(_) => "That isn't a picture Loner-Strike can read. Use a PNG, JPEG, BMP, TGA or WebP file.".into(),
-        _ => "That picture looks damaged. Try saving it again, or pick another.".into(),
+        image::ImageError::Limits(_) => crate::i18n::Msg::new("tools.spray.pictureTooManyPixels", "That picture is too big. Pick one under {{max}}x{{max}} pixels.").arg("max", MAX_SIDE).en(),
+        image::ImageError::Unsupported(_) => crate::i18n::Msg::new("caps.thatIsntAPictureLoner", "That isn't a picture Loner-Strike can read. Use a PNG, JPEG, BMP, TGA or WebP file.").en(),
+        _ => crate::i18n::Msg::new("caps.pictureDamaged", "That picture looks damaged. Try saving it again, or pick another.").en(),
     })?;
     Ok(img.to_rgba8())
 }
@@ -190,10 +195,10 @@ fn set_read_only(p: &Path, on: bool) -> std::io::Result<()> {
 /// written beside it and moved over, then made read-only when `lock`.
 fn put(app: &Path, game: &str, dir: &Path, bytes: &[u8], lock: bool, backup: bool) -> Result<(), String> {
     let target = dir.join(FILE);
-    crate::safety::before("Spray maker", if backup { "Saved the spray" } else { "Put back the previous spray" }, &target);
+    crate::safety::before("Spray maker", &(if backup { crate::i18n::Msg::new("tools.spray.history.saved", "Saved the spray") } else { crate::i18n::Msg::new("tools.spray.history.putBack", "Put back the previous spray") }).en(), &target);
     let words = |e: std::io::Error| match e.kind() {
-        std::io::ErrorKind::PermissionDenied => format!("Loner-Strike isn't allowed to change files in the {game} folder."),
-        _ => format!("Couldn't save the spray in the {game} folder: {e}"),
+        std::io::ErrorKind::PermissionDenied => crate::i18n::Msg::new("tools.playercfg.notAllowed", "Loner-Strike isn't allowed to change files in the {{game}} folder.").arg("game", game).en(),
+        _ => crate::i18n::Msg::new("tools.spray.couldntSave", "Couldn't save the spray in the {{game}} folder: {{reason}}").arg("game", game).arg("reason", &e).en(),
     };
     if target.is_file() {
         if backup {
@@ -302,8 +307,8 @@ pub fn use_drawn(name: &str, data_url: &str) -> Result<Value, String> {
         .decode()
         .map_err(|e| match e {
             // QA4-T2 L4: too big isn't damaged
-            image::ImageError::Limits(_) => "The drawn spray is too big: 2048 pixels each way at most.".to_string(),
-            _ => "The drawn spray was damaged.".to_string(),
+            image::ImageError::Limits(_) => crate::i18n::Msg::new("tools.spray.drawnTooManyPixels", "The drawn spray is too big: 2048 pixels each way at most.").en(),
+            _ => crate::i18n::Msg::new("tools.spray.theDrawnSprayWasDamaged", "The drawn spray was damaged.").en(),
         })?
         .to_rgba8();
     let name: String = name.chars().filter(|c| !c.is_control()).take(60).collect();
@@ -352,7 +357,7 @@ pub fn designs(app: &Path) -> Value {
 pub fn open_design(app: &Path, id: &str) -> Result<Value, String> {
     let p = design_path(app, id)?;
     // [Caps] never bigger than save_design lets through
-    let bytes = crate::caps::read_file(&p, "design", MAX_DESIGN as u64 + 4096).map_err(|e| if e.contains("too big") { e } else { "That design isn't there any more.".to_string() })?;
+    let bytes = crate::caps::read_file(&p, "design", MAX_DESIGN as u64 + 4096).map_err(|e| if e.contains("too big") { e } else { crate::i18n::Msg::new("tools.spray.designIsntMore", "That design isn't there any more.").en() })?;
     let mut d: Value = serde_json::from_slice(&bytes).map_err(|_| crate::i18n::Msg::new("tools.spray.thatDesignsFileIsDamaged", "That design's file is damaged.").en())?;
     d["id"] = json!(id);
     Ok(d)
@@ -443,7 +448,7 @@ fn forbidden() -> Response {
 }
 
 async fn blocking(f: impl FnOnce() -> Result<Value, String> + Send + 'static) -> Response {
-    answer(tokio::task::spawn_blocking(f).await.unwrap_or_else(|_| Err(INTERNAL.into())))
+    answer(tokio::task::spawn_blocking(f).await.unwrap_or_else(|_| Err(internal())))
 }
 
 fn folders(st: &Shared) -> Result<(PathBuf, PathBuf), String> {
@@ -464,7 +469,7 @@ async fn api_pick(State(st): State<Shared>, h: HeaderMap) -> Response {
     if !crate::panel_api::from_panel(&h) {
         return forbidden();
     }
-    let Some(app) = st.app.get().cloned() else { return answer(Err(INTERNAL.into())) };
+    let Some(app) = st.app.get().cloned() else { return answer(Err(internal())) };
     blocking(move || {
         let Some(path) = app.dialog().file().set_title("Choose a picture for your spray").add_filter("Pictures", &["png", "jpg", "jpeg", "bmp", "tga", "webp"]).blocking_pick_file() else {
             return Ok(json!({"cancelled": true}));
@@ -484,7 +489,7 @@ async fn api_preview(h: HeaderMap, Json(c): Json<Choice>) -> Response {
         return forbidden();
     }
     blocking(move || {
-        let img = picked(|p| p.img.clone()).ok_or(NO_PICTURE)?;
+        let img = picked(|p| p.img.clone()).ok_or_else(no_picture)?;
         describe(&wadwrite::make(&img, &c.options()))
     })
     .await
@@ -513,7 +518,7 @@ async fn api_install(State(st): State<Shared>, h: HeaderMap, Json(req): Json<Ins
         Err(e) => return answer(Err(e)),
     };
     blocking(move || {
-        let img = picked(|p| p.img.clone()).ok_or(NO_PICTURE)?;
+        let img = picked(|p| p.img.clone()).ok_or_else(no_picture)?;
         install(&hl, &app, &img, &req.choice, &req.games, req.lock)
     })
     .await
@@ -623,11 +628,11 @@ struct FontQ {
 async fn api_font(Query(q): Query<FontQ>) -> Response {
     let r = tokio::task::spawn_blocking(move || {
         let all = fonts::faces();
-        let face = fonts::regular(&all, &q.family).ok_or_else(|| format!("{} isn't installed on this computer.", q.family))?;
+        let face = fonts::regular(&all, &q.family).ok_or_else(|| crate::i18n::Msg::new("tools.spray.fontNotInstalled", "{{name}} isn't installed on this computer.").arg("name", &q.family).en())?;
         fonts::face_bytes(face)
     })
     .await
-    .unwrap_or_else(|_| Err(INTERNAL.into()));
+    .unwrap_or_else(|_| Err(internal()));
     match r {
         Ok(bytes) => ([(axum::http::header::CONTENT_TYPE, "font/sfnt"), (axum::http::header::CACHE_CONTROL, "private, max-age=3600")], bytes).into_response(),
         Err(e) => (StatusCode::NOT_FOUND, Json(json!({"error": e}))).into_response(),

@@ -48,13 +48,13 @@ pub struct Options {
 /// Why sprite settings can't be used (None: they can).
 pub fn size_problem(w: u32, h: u32, frames: usize) -> Option<String> {
     if w < 8 || h < 8 || w > MAX_SIDE || h > MAX_SIDE || w % 8 != 0 || h % 8 != 0 {
-        return Some(format!("The size must be a multiple of 8, from 8 to {MAX_SIDE}."));
+        return Some(crate::i18n::Msg::new("goldsrc.sprwrite.badSize", "The size must be a multiple of 8, from 8 to {{max}}.").arg("max", MAX_SIDE).en());
     }
     if frames == 0 {
-        return Some("Add a picture.".into());
+        return Some(crate::i18n::Msg::new("goldsrc.sprwrite.addPicture", "Add a picture.").en());
     }
     if frames > MAX_FRAMES {
-        return Some(format!("A sprite holds {MAX_FRAMES} frames at most."));
+        return Some(crate::i18n::Msg::new("goldsrc.sprwrite.tooManyFrames", "A sprite holds {{max}} frames at most.").arg("max", MAX_FRAMES).en());
     }
     None
 }

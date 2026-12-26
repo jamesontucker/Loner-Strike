@@ -343,7 +343,9 @@
     "compilingName": "{{name}} 컴파일 중",
     "joining": "접속하는 중…",
     "noGameTitle": "컴파일하려면 게임이 필요해요",
-    "noGameNeed": "맵 컴파일러는 게임에 든 텍스처로 맵을 만들고, 플레이 테스트는 게임에서 맵을 열어요. 그래서 둘 다 이 컴퓨터에 Counter-Strike 1.6이나 Condition Zero가 있어야 해요. 그동안에도 맵을 만들고 저장할 수는 있어요."
+    "noGameNeed": "맵 컴파일러는 게임에 든 텍스처로 맵을 만들고, 플레이 테스트는 게임에서 맵을 열어요. 그래서 둘 다 이 컴퓨터에 Counter-Strike 1.6이나 Condition Zero가 있어야 해요. 그동안에도 맵을 만들고 저장할 수는 있어요.",
+    "problemCount_other": "문제 {{count}}개",
+    "warningCount_other": "경고 {{count}}개"
   },
   "componentPanel": {
     "searchComponents": "컴포넌트 검색",
@@ -969,7 +971,9 @@
       "path": "경로",
       "area": "영역",
       "spot": "지점"
-    }
+    },
+    "needsTag_other": "{{count}}개 필요",
+    "readyTag": "준비됨"
   },
   "layout": {
     "whatTheColorsMean": "색의 의미",
@@ -1927,7 +1931,7 @@
     "hide": "숨기기",
     "isolate": "단독 표시",
     "delete": "삭제",
-    "mapSettings": "맵 설정",
+    "mapSettings": "맵 속성",
     "mapProperties": "맵 속성…",
     "entityReport": "엔티티 보고서…",
     "sky": "하늘",

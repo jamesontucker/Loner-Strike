@@ -365,7 +365,13 @@
     "compilingName": "Kompiliuojama: {{name}}",
     "joining": "Jungiamasi…",
     "noGameTitle": "Kompiliavimui reikia žaidimo",
-    "noGameNeed": "Žemėlapių kompiliatorius naudoja paties žaidimo tekstūras, o išbandymas atidaro žemėlapį žaidime, todėl abiem reikia šiame kompiuteryje įdiegto Counter-Strike 1.6 arba Condition Zero. Kol kas vis tiek gali kurti ir išsaugoti žemėlapį."
+    "noGameNeed": "Žemėlapių kompiliatorius naudoja paties žaidimo tekstūras, o išbandymas atidaro žemėlapį žaidime, todėl abiem reikia šiame kompiuteryje įdiegto Counter-Strike 1.6 arba Condition Zero. Kol kas vis tiek gali kurti ir išsaugoti žemėlapį.",
+    "problemCount_one": "{{count}} problema",
+    "problemCount_few": "{{count}} problemos",
+    "problemCount_other": "{{count}} problemų",
+    "warningCount_one": "{{count}} įspėjimas",
+    "warningCount_few": "{{count}} įspėjimai",
+    "warningCount_other": "{{count}} įspėjimų"
   },
   "componentPanel": {
     "searchComponents": "Ieškoti komponentų",
@@ -1041,7 +1047,11 @@
       "path": "Kelias",
       "area": "Zona",
       "spot": "Vieta"
-    }
+    },
+    "needsTag_one": "reikia {{count}}",
+    "needsTag_few": "reikia {{count}}",
+    "needsTag_other": "reikia {{count}}",
+    "readyTag": "paruošta"
   },
   "layout": {
     "whatTheColorsMean": "Ką reiškia spalvos",
@@ -2047,7 +2057,7 @@
     "hide": "Slėpti",
     "isolate": "Izoliuoti",
     "delete": "Ištrinti",
-    "mapSettings": "Žemėlapio nustatymai",
+    "mapSettings": "Žemėlapio savybės",
     "mapProperties": "Žemėlapio savybės…",
     "entityReport": "Esybių ataskaita…",
     "sky": "Dangus",

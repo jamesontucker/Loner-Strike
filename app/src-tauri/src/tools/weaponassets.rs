@@ -229,13 +229,15 @@ pub fn weapon_models(hl: &Path, game: &str, app: &Path) -> Vec<Value> {
             let (kind, note) = if m.folder == "valve" {
                 super::creatures::availability(&m.folder, &m.rel, &imported)
             } else if stock && !m.folder.ends_with("_downloads") {
-                ("game", super::creatures::NOTE_GAME)
+                ("game", super::creatures::stock_file_note())
             } else {
-                ("custom", super::creatures::NOTE_CUSTOM)
+                ("custom", super::creatures::custom_file_note())
             };
             let yours = m.folder == game && !stock && (low.starts_with(IMPORTED_DIR) || imported.contains(&format!("{}/{low}", m.folder)));
             let used: Vec<Value> = uses.iter().filter(|(_, _, f)| f.contains(&low)).map(|(n, d, _)| json!({"name": n, "display": d})).collect();
-            let mut v = json!({"path": m.rel, "folder": m.folder, "kind": kind, "note": note, "slot": slot, "yours": yours, "usedBy": used, "size": std::fs::metadata(&m.path).map(|x| x.len()).unwrap_or(0)});
+            let mut v = json!({"path": m.rel, "folder": m.folder, "kind": kind, "slot": slot, "yours": yours, "usedBy": used, "size": std::fs::metadata(&m.path).map(|x| x.len()).unwrap_or(0)});
+            // (the note with its key here: a long list is past what the reply middleware reads)
+            note.put(&mut v, "note");
             // (yours: every file Remove takes away, its own texture and sequence files too)
             if yours {
                 v["files"] = json!(super::assetimport::removal_set(hl, game, &m.rel).map(|set| set.into_iter().map(|(r, _)| r).collect::<Vec<_>>()).unwrap_or_else(|| vec![m.rel.clone()]));

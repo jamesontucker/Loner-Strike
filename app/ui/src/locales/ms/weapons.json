@@ -740,7 +740,7 @@
     "opening": "Membuka…",
     "saveFirst": "Simpan senjata dahulu.",
     "graphName": "Logik {{name}}",
-    "madeWith": "{{name}} datang dengan graf logik: bukanya dengan “Sunting dalam Studio mode game”, dan compile di situ.",
+    "madeWith": "{{name}} disertakan dengan graf logik: bukanya dengan “Sunting dalam Studio mode game”, dan compile di situ.",
     "unreadable": "Gagal membaca logik senjata ini. Tiada apa diubah.",
     "damaged": "Fail logik senjata ini ({{id}}) rosak. Tiada apa diubah: baiki atau padamnya dalam Studio mode game.",
     "others": "Logik {{other}} sudah guna nama ini: nama kedua-dua senjata bermula dengan 20 huruf yang sama. Namakan semula salah satu.",

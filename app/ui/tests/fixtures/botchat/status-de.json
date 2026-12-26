@@ -475,6 +475,8 @@
     }
   ],
   "game": "Counter-Strike 1.6",
+  "game_args": null,
+  "game_key": null,
   "hobbies": [
     "wc3",
     "wow",

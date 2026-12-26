@@ -1,0 +1,10 @@
+WARCRAFT 3
+
+ Избери раса, трупай XP и вдигай умения, предмети и ултимейт.
+ XP-то ти се пази.
+
+ /war3menu     менюто на Warcraft 3
+ /changerace   избери друга раса
+ /shopmenu     купи предмети
+
+/help general  менюто и гласуването   /help addons  добавки

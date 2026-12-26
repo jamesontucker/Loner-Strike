@@ -20,7 +20,7 @@ import { MapBrowser, rememberMap, type MapBadge } from "../common/MapBrowser";
 import { ActionBar } from "../common/ActionBar";
 import { ReadyForBots } from "../common/ReadyForBots";
 import "./doctor.css";
-import { fmtNumber, serverText, tr, Trans, type Vars } from "../../../i18n";
+import { fmtNumber, serverList, serverText, tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "doctor");
 
 export default function Doctor({ maps }: ToolProps) {
@@ -126,7 +126,8 @@ function Checkup({ map, onBack }: { map: string; onBack: () => void }) {
     const r = await fn();
     setBusy(null);
     if (r.error || !r.ok) toast(serverText(r) || fail, true);
-    else if (!quiet) toast(serverText(r, "message") || tx("done"));
+    // (a reply's sentences, each in the current language, when it has them)
+    else if (!quiet) toast((serverList(r, "lines").join(" ") || serverText(r, "message")) || tx("done"));
     reload();
     return !r.error && !!r.ok;
   };
@@ -141,7 +142,9 @@ function Checkup({ map, onBack }: { map: string; onBack: () => void }) {
     const j = await waitForSetupJob();
     const res = await learnResult();
     setBusy(null);
-    const msg = res?.result?.message;
+    // (the run's sentences, each in the current language)
+    const lines = serverList(res?.result, "lines");
+    const msg = lines.length ? lines.join(" ") : serverText(res?.result, "message");
     if (!j) toast(tx("lostTrackBotsLearning"), true);
     else if (j.state === "done") toast(msg || tx("botsLearnedMap"));
     else toast(msg || serverText(j) || tx("botsCouldntLearnMap"), true);

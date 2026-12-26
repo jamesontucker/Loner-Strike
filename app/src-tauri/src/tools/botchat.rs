@@ -37,6 +37,12 @@ pub const USER_FILE: &str = "botchat-user.ini";
 const NO_GAME: &str = "Set up the game on this computer first.";
 const NOT_SET_UP: &str = "Loner-Strike isn't set up in this game yet, so there are no bot chat lines to edit. Set it up in Settings › Setup first.";
 const INTERNAL: &str = "Loner-Strike hit an internal error with the bot chat lines. Try again, and copy the diagnostics from Settings if it keeps happening.";
+/// NOT_SET_UP and INTERNAL as messages (the same English), so the replies that carry them get their keys
+#[allow(dead_code)]
+const FIXED_TEXTS: [crate::i18n::Msg; 2] = [
+    crate::i18n::Msg::new("tools.botchat.notSetUp", "Loner-Strike isn't set up in this game yet, so there are no bot chat lines to edit. Set it up in Settings › Setup first."),
+    crate::i18n::Msg::new("tools.botchat.internal", "Loner-Strike hit an internal error with the bot chat lines. Try again, and copy the diagnostics from Settings if it keeps happening."),
+];
 const KEEP: usize = 10;
 const MAX_FILE: u64 = 4 << 20;
 
@@ -195,12 +201,12 @@ impl Files {
 fn read_file(p: &Path, lang: &str) -> Result<Option<String>, String> {
     match std::fs::metadata(p) {
         Err(_) => Ok(None),
-        Ok(m) if m.len() > MAX_FILE => Err(format!("{} is too big to be a bot chat file.", p.display())),
+        Ok(m) if m.len() > MAX_FILE => Err(crate::i18n::Msg::new("tools.botchat.fileTooBig", "{{file}} is too big to be a bot chat file.").arg("file", p.display()).en()),
         Ok(_) => {
             if lang == "en" {
-                crate::sys::read_latin1(p).map(Some).map_err(|e| format!("Couldn't read {}: {e}", p.display()))
+                crate::sys::read_latin1(p).map(Some).map_err(|e| crate::i18n::Msg::new("tools.creatures.couldntRead", "Couldn't read {{path}}: {{reason}}").arg("path", p.display()).arg("reason", &e).en())
             } else {
-                std::fs::read(p).map(|b| Some(String::from_utf8_lossy(&b).into_owned())).map_err(|e| format!("Couldn't read {}: {e}", p.display()))
+                std::fs::read(p).map(|b| Some(String::from_utf8_lossy(&b).into_owned())).map_err(|e| crate::i18n::Msg::new("tools.creatures.couldntRead", "Couldn't read {{path}}: {{reason}}").arg("path", p.display()).arg("reason", &e).en())
             }
         }
     }
@@ -747,64 +753,64 @@ fn is_number(v: &str) -> bool {
 pub fn check_cond(cond: &str, k: &Known) -> Vec<(String, bool)> {
     let mut out = vec![];
     if cond.trim().is_empty() {
-        out.push(("A line needs at least one condition: * is anyone.".into(), true));
+        out.push((crate::i18n::Msg::new("tools.botchat.check.needsCondition", "A line needs at least one condition: * is anyone.").en(), true));
         return out;
     }
     if cond.len() > MAX_COND {
-        out.push((format!("The conditions are {} characters; the game reads {MAX_COND}.", cond.len()), true));
+        out.push((crate::i18n::Msg::new("tools.botchat.check.condLong", "The conditions are {{count}} characters; the game reads {{max}}.").arg("count", cond.len()).arg("max", MAX_COND).en(), true));
     }
     if cond.contains(['|', '\r', '\n']) || cond.chars().any(char::is_control) {
-        out.push(("The conditions can't have a | or a line break in them.".into(), true));
+        out.push((crate::i18n::Msg::new("tools.botchat.check.condChars", "The conditions can't have a | or a line break in them.").en(), true));
     }
     for t in tokens(cond) {
         match t.kind {
             "option" => {
                 if !OPTIONS.contains(&t.key.as_str()) || t.value.is_empty() {
-                    out.push((format!("!{} isn't an option: !odds=, !cd=, !once= or !set=.", t.key), true));
+                    out.push((crate::i18n::Msg::new("tools.botchat.check.badOption", "!{{option}} isn't an option: !odds=, !cd=, !once= or !set=.").arg("option", &t.key).en(), true));
                 } else if (t.key == "odds" || t.key == "cd") && !is_number(&t.value) {
-                    out.push((format!("!{} needs a number.", t.key), true));
+                    out.push((crate::i18n::Msg::new("tools.botchat.check.optionNumber", "!{{option}} needs a number.").arg("option", &t.key).en(), true));
                 } else if t.key == "odds" && t.value.parse::<f64>().is_ok_and(|v| !(1.0..=100.0).contains(&v)) {
-                    out.push(("!odds is a percent from 1 to 100.".into(), true));
+                    out.push((crate::i18n::Msg::new("tools.botchat.check.oddsRange", "!odds is a percent from 1 to 100.").en(), true));
                 } else if t.key == "once" && t.value != "map" && t.value != "session" {
-                    out.push(("!once is once=map or once=session.".into(), true));
+                    out.push((crate::i18n::Msg::new("tools.botchat.check.onceValues", "!once is once=map or once=session.").en(), true));
                 } else if t.key == "set" && !t.value.split('/').next().is_some_and(|n| !n.is_empty() && n.bytes().all(|c| c.is_ascii_alphanumeric() || c == b'_')) {
-                    out.push(("!set=name/seconds: a flag's name is letters, digits and _.".into(), true));
+                    out.push((crate::i18n::Msg::new("tools.botchat.check.setName", "!set=name/seconds: a flag's name is letters, digits and _.").en(), true));
                 }
             }
             "any" => {}
             "fact" => {
                 let Some((_, kind)) = fact(&t.key) else {
-                    out.push((format!("\"{}\" isn't a condition the game knows.", t.key), true));
+                    out.push((crate::i18n::Msg::new("tools.botchat.check.unknownCond", "\"{{cond}}\" isn't a condition the game knows.").arg("cond", &t.key).en(), true));
                     continue;
                 };
                 let eq_only = !matches!(kind, Kind::Trait | Kind::Number);
                 if eq_only && t.op != "=" && t.op != "!=" {
-                    out.push((format!("{} takes = or != only.", t.key), true));
+                    out.push((crate::i18n::Msg::new("tools.botchat.check.eqOnly", "{{cond}} takes = or != only.").arg("cond", &t.key).en(), true));
                 }
                 if t.value.is_empty() {
-                    out.push((format!("{} needs a value.", t.key), true));
+                    out.push((crate::i18n::Msg::new("tools.botchat.check.needsValue", "{{cond}} needs a value.").arg("cond", &t.key).en(), true));
                     continue;
                 }
                 match kind {
                     Kind::Trait => {
                         let vals = trait_values(&t.key).unwrap_or(&[]);
                         if !vals.contains(&t.value.as_str()) && !t.value.bytes().all(|c| c.is_ascii_digit()) {
-                            out.push((format!("{} has no value \"{}\" ({}).", t.key, t.value, vals.join(" ")), true));
+                            out.push((crate::i18n::Msg::new("tools.botchat.check.noValue", "{{cond}} has no value \"{{value}}\" ({{values}}).").arg("cond", &t.key).arg("value", &t.value).arg("values", vals.join(" ")).en(), true));
                         }
                     }
                     Kind::Words(w) => {
                         if !w.contains(&t.value.as_str()) {
-                            out.push((format!("{} is one of {}.", t.key, w.join(", ")), true));
+                            out.push((crate::i18n::Msg::new("tools.botchat.check.oneOf", "{{cond}} is one of {{values}}.").arg("cond", &t.key).arg("values", w.join(", ")).en(), true));
                         }
                     }
                     Kind::Number => {
                         if !is_number(&t.value) {
-                            out.push((format!("{} needs a number.", t.key), true));
+                            out.push((crate::i18n::Msg::new("tools.botchat.check.condNumber", "{{cond}} needs a number.").arg("cond", &t.key).en(), true));
                         }
                     }
                     Kind::Arch => {
                         if !k.kinds.iter().any(|x| x.eq_ignore_ascii_case(&t.value)) {
-                            out.push((format!("There's no kind of person called {} (Bot people), so no bot would say it.", t.value), false));
+                            out.push((crate::i18n::Msg::new("tools.botchat.check.noKind", "There's no kind of person called {{kind}} (Bot people), so no bot would say it.").arg("kind", &t.value).en(), false));
                         }
                     }
                     Kind::Hobby => {
@@ -814,22 +820,22 @@ pub fn check_cond(cond: &str, k: &Known) -> Vec<(String, bool)> {
                         // out in Bot people mustn't stop every later save of the language)
                         let builtin = people::HOBBIES.iter().any(|x| x.eq_ignore_ascii_case(&t.value));
                         if !builtin && !k.hobbies.iter().any(|x| x.eq_ignore_ascii_case(&t.value)) {
-                            out.push((format!("There's no hobby called {} (Bot people › Hobbies), so no bot would say it.", t.value), false));
+                            out.push((crate::i18n::Msg::new("tools.botchat.check.noHobby", "There's no hobby called {{hobby}} (Bot people › Hobbies), so no bot would say it.").arg("hobby", &t.value).en(), false));
                         }
                     }
                     Kind::Mode => {
                         if !k.modes.is_empty() && !k.modes.iter().any(|m| m.starts_with(&t.value)) {
-                            out.push((format!("No game mode's id starts with {}.", t.value), true));
+                            out.push((crate::i18n::Msg::new("tools.botchat.check.noMode", "No game mode's id starts with {{mode}}.").arg("mode", &t.value).en(), true));
                         }
                     }
                     Kind::Lang => {
                         if crate::smartchat::lang::LANGS.iter().all(|l| !l.eq_ignore_ascii_case(&t.value)) && !LANG_CODES.contains(&t.value.as_str()) {
-                            out.push((format!("{} isn't a language bots type in.", t.value), true));
+                            out.push((crate::i18n::Msg::new("tools.botchat.check.noLang", "{{lang}} isn't a language bots type in.").arg("lang", &t.value).en(), true));
                         }
                     }
                     Kind::Free => {
                         if t.key == "flag" && !t.value.bytes().all(|c| c.is_ascii_alphanumeric() || c == b'_') {
-                            out.push(("A flag's name is letters, digits and _.".into(), true));
+                            out.push((crate::i18n::Msg::new("tools.botchat.check.flagName", "A flag's name is letters, digits and _.").en(), true));
                         }
                     }
                 }
@@ -837,9 +843,9 @@ pub fn check_cond(cond: &str, k: &Known) -> Vec<(String, bool)> {
             _ => {
                 let bad: String = t.letters.chars().filter(|c| !people::LETTERS.contains(*c)).collect();
                 if !bad.is_empty() {
-                    out.push((format!("\"{}{}\" isn't a condition: unknown personality letters {bad}.", t.letters, t.moods), true));
+                    out.push((crate::i18n::Msg::new("tools.botchat.check.badLetters", "\"{{word}}\" isn't a condition: unknown personality letters {{letters}}.").arg("word", format!("{}{}", t.letters, t.moods)).arg("letters", &bad).en(), true));
                 } else if t.letters.chars().count() > 15 {
-                    out.push(("Up to 15 personality letters in one word.".into(), true));
+                    out.push((crate::i18n::Msg::new("tools.botchat.check.tooManyLetters", "Up to 15 personality letters in one word.").en(), true));
                 }
             }
         }
@@ -855,33 +861,33 @@ pub fn check_text(text: &str, lang: &str, k: &Known) -> Vec<(String, bool)> {
     let mut out = vec![];
     let t = text.trim();
     if t.is_empty() {
-        out.push(("Write what the bot says.".into(), true));
+        out.push((crate::i18n::Msg::new("tools.botchat.check.writeText", "Write what the bot says.").en(), true));
         return out;
     }
     if t.chars().any(char::is_control) {
-        out.push(("The text can't have a line break or a control character in it.".into(), true));
+        out.push((crate::i18n::Msg::new("tools.botchat.check.textChars", "The text can't have a line break or a control character in it.").en(), true));
     }
     let body = t.split('>').next().unwrap_or("").trim_end();
     if lang == "en" && t.chars().any(|c| (c as u32) > 126) {
-        out.push(("English lines are plain letters (no accents or other alphabets): the game's chat and the bots' typing expect that.".into(), true));
+        out.push((crate::i18n::Msg::new("tools.botchat.check.englishPlain", "English lines are plain letters (no accents or other alphabets): the game's chat and the bots' typing expect that.").en(), true));
     }
     if body.chars().count() > MAX_TEXT_CHARS {
-        out.push((format!("Over {MAX_TEXT_CHARS} characters: keep pub chat short (most lines are a few words)."), true));
+        out.push((crate::i18n::Msg::new("tools.botchat.check.tooLong", "Over {{max}} characters: keep pub chat short (most lines are a few words).").arg("max", MAX_TEXT_CHARS).en(), true));
     } else if body.chars().count() > 60 {
-        out.push(("Long for pub chat: most real lines were a few words.".into(), false));
+        out.push((crate::i18n::Msg::new("tools.botchat.check.longish", "Long for pub chat: most real lines were a few words.").en(), false));
     }
     if lang != "en" && body.len() > MAX_TEXT_BYTES_LANG {
-        out.push((format!("Over {MAX_TEXT_BYTES_LANG} bytes: the game's chat would cut it."), true));
+        out.push((crate::i18n::Msg::new("tools.botchat.check.tooManyBytes", "Over {{max}} bytes: the game's chat would cut it.").arg("max", MAX_TEXT_BYTES_LANG).en(), true));
     }
     if t.matches('>').count() > 1 {
-        out.push(("Only one > (asking for a reply) in a line.".into(), true));
+        out.push((crate::i18n::Msg::new("tools.botchat.check.oneReply", "Only one > (asking for a reply) in a line.").en(), true));
     }
     if let Some((_, tag)) = t.split_once('>') {
         let tag = tag.trim();
         if tag.is_empty() || !tag.bytes().all(|c| c.is_ascii_lowercase() || c == b'_') {
-            out.push((format!("After > comes the reply section's tag in small letters and _ (\"{tag}\")."), true));
+            out.push((crate::i18n::Msg::new("tools.botchat.check.replyTag", "After > comes the reply section's tag in small letters and _ (\"{{tag}}\").").arg("tag", &tag).en(), true));
         } else if !k.sections.contains(&format!("r_{tag}")) {
-            out.push((format!("It asks for a reply from [r_{tag}], which has no lines: nobody would answer."), false));
+            out.push((crate::i18n::Msg::new("tools.botchat.check.replyEmpty", "It asks for a reply from [r_{{tag}}], which has no lines: nobody would answer.").arg("tag", &tag).en(), false));
         }
     }
     let mut depth = 0i32;
@@ -897,9 +903,9 @@ pub fn check_text(text: &str, lang: &str, k: &Known) -> Vec<(String, bool)> {
                 depth -= 1;
                 if depth == 0 {
                     if !cur.contains('|') && !PLACEHOLDERS.contains(&cur.as_str()) {
-                        out.push((format!("{{{cur}}} isn't a placeholder the game fills in."), true));
+                        out.push((crate::i18n::Msg::new("tools.botchat.check.badPlaceholder", "{{name}} isn't a placeholder the game fills in.").arg("name", format!("{{{cur}}}")).en(), true));
                     } else if cur.contains('|') && cur.split('|').filter(|o| !o.trim().is_empty()).count() < 2 {
-                        out.push(("A choice {a|b} needs at least two options.".into(), true));
+                        out.push((crate::i18n::Msg::new("tools.botchat.check.choiceTwo", "A choice {a|b} needs at least two options.").en(), true));
                     }
                 }
             }
@@ -911,18 +917,18 @@ pub fn check_text(text: &str, lang: &str, k: &Known) -> Vec<(String, bool)> {
         }
     }
     if depth != 0 || body.matches('{').count() != body.matches('}').count() {
-        out.push(("The { } don't pair up.".into(), true));
+        out.push((crate::i18n::Msg::new("tools.botchat.check.bracesPair", "The { } don't pair up.").en(), true));
     }
     if outside.contains('|') {
-        out.push(("A | in the text only goes inside a choice like {nice|ns|good one}.".into(), true));
+        out.push((crate::i18n::Msg::new("tools.botchat.check.barOutside", "A | in the text only goes inside a choice like {nice|ns|good one}.").en(), true));
     }
     // (the game's chat: a # at the start would be looked up as one of the game's own texts, and % starts a format;
     // the game and gm_botchat's dead-bot chat change them, so the line shows differently than written)
     if body.trim_start_matches('@').trim_start().starts_with('#') {
-        out.push(("It starts with #, which the game shows as ＃ (a # there could pass for one of the game's own messages).".into(), false));
+        out.push((crate::i18n::Msg::new("tools.botchat.check.hashStart", "It starts with #, which the game shows as ＃ (a # there could pass for one of the game's own messages).").en(), false));
     }
     if body.as_bytes().windows(2).any(|w| w[0] == b'%' && w[1] != b' ') {
-        out.push(("A % right before a letter, number or sign shows as a space in game chat (\"50% hp\" is fine).".into(), false));
+        out.push((crate::i18n::Msg::new("tools.botchat.check.percent", "A % right before a letter, number or sign shows as a space in game chat (\"50% hp\" is fine).").en(), false));
     }
     out
 }
@@ -947,7 +953,7 @@ fn problem(at: impl Into<String>, text: impl Into<String>, error: bool) -> Probl
 pub fn check(mine: &Mine, lang: &str, shipped: &BTreeMap<String, Section>, english: &BTreeMap<String, Section>, k: &Known) -> Vec<Problem> {
     let mut out = vec![];
     if mine.lines.len() > MAX_MINE {
-        out.push(problem("", format!("That's {} lines of your own; {MAX_MINE} at most.", mine.lines.len()), true));
+        out.push(problem("", crate::i18n::Msg::new("tools.botchat.check.tooManyLines", "That's {{count}} lines of your own; {{max}} at most.").arg("count", mine.lines.len()).arg("max", MAX_MINE).en(), true));
     }
     let max_line = if lang == "en" { MAX_LINE_EN } else { MAX_LINE_LANG };
     let mut seen = std::collections::HashSet::new();
@@ -956,9 +962,9 @@ pub fn check(mine: &Mine, lang: &str, shipped: &BTreeMap<String, Section>, engli
         let at = format!("line:{i}");
         let sec = l.section.as_str();
         if sec.is_empty() || sec.len() > MAX_SECTION_NAME || !sec.bytes().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == b'_') || sec.starts_with('_') {
-            out.push(problem(&at, format!("\"{sec}\" isn't a section name the game reads: small letters, digits and _, up to {MAX_SECTION_NAME}."), true));
+            out.push(problem(&at, crate::i18n::Msg::new("tools.botchat.check.badSection", "\"{{section}}\" isn't a section name the game reads: small letters, digits and _, up to {{max}}.").arg("section", &sec).arg("max", MAX_SECTION_NAME).en(), true));
         } else if !english.contains_key(sec) && !k.sections.contains(sec) {
-            out.push(problem(&at, format!("Nothing in the game asks for [{sec}], so bots never say these."), false));
+            out.push(problem(&at, crate::i18n::Msg::new("tools.botchat.check.unusedSection", "Nothing in the game asks for [{{section}}], so bots never say these.").arg("section", &sec).en(), false));
         }
         for (t, e) in check_cond(&l.cond, k) {
             out.push(problem(&at, t, e));
@@ -968,57 +974,57 @@ pub fn check(mine: &Mine, lang: &str, shipped: &BTreeMap<String, Section>, engli
         }
         let whole = line_text(l);
         if whole.len() > max_line {
-            out.push(problem(&at, format!("The whole line is {} bytes; the game keeps {max_line}. Take out a condition or some words.", whole.len()), true));
+            out.push(problem(&at, crate::i18n::Msg::new("tools.botchat.check.lineBytes", "The whole line is {{count}} bytes; the game keeps {{max}}. Take out a condition or some words.").arg("count", whole.len()).arg("max", max_line).en(), true));
         }
         if !seen.insert((sec, l.cond.trim(), l.text.trim())) {
-            out.push(problem(&at, "You have this line twice.", false));
+            out.push(problem(&at, crate::i18n::Msg::new("tools.botchat.check.lineTwice", "You have this line twice.").en(), false));
         }
         if shipped.get(sec).is_some_and(|s| s.lines.iter().any(|x| x.cond == l.cond.trim() && x.text == l.text.trim())) && !mine.off.iter().any(|o| o.section == sec && (o.line.is_empty() || o.line == whole)) {
-            out.push(problem(&at, "Loner-Strike's own lines have this one already.", false));
+            out.push(problem(&at, crate::i18n::Msg::new("tools.botchat.check.lineShipped", "Loner-Strike's own lines have this one already.").en(), false));
         }
         *counts.entry(sec).or_default() += 1;
     }
     let new_sections = counts.keys().filter(|s| !english.contains_key(**s)).count();
     if lang == "en" && english.len() + new_sections > MAX_SECTIONS {
-        out.push(problem("", format!("The game reads {MAX_SECTIONS} sections; with yours there are {}.", english.len() + new_sections), true));
+        out.push(problem("", crate::i18n::Msg::new("tools.botchat.check.tooManySections", "The game reads {{max}} sections; with yours there are {{count}}.").arg("max", MAX_SECTIONS).arg("count", english.len() + new_sections).en(), true));
     }
     for (sec, n) in &counts {
         let off_all = mine.off.iter().any(|o| o.section == *sec && o.line.is_empty());
         let shipped_n = if off_all { 0 } else { shipped.get(*sec).map_or(0, |s| s.lines.len()) };
         if shipped_n + n > MAX_CANDIDATES {
-            out.push(problem("", format!("[{sec}] would have {} lines; a bot picks from the first {MAX_CANDIDATES} that fit.", shipped_n + n), false));
+            out.push(problem("", crate::i18n::Msg::new("tools.botchat.check.tooManyCandidates", "[{{section}}] would have {{count}} lines; a bot picks from the first {{max}} that fit.").arg("section", &sec).arg("count", shipped_n + n).arg("max", MAX_CANDIDATES).en(), false));
         }
     }
     let mut seen_off = std::collections::HashSet::new();
     for (i, o) in mine.off.iter().enumerate() {
         let at = format!("off:{i}");
         if !seen_off.insert(o) {
-            out.push(problem(&at, "Turned off twice.", false));
+            out.push(problem(&at, crate::i18n::Msg::new("tools.botchat.check.offTwice", "Turned off twice.").en(), false));
         }
         match shipped.get(&o.section) {
-            None => out.push(problem(&at, format!("Loner-Strike has no [{}] here any more, so this turns nothing off.", o.section), false)),
+            None => out.push(problem(&at, crate::i18n::Msg::new("tools.botchat.check.offGone", "Loner-Strike has no [{{section}}] here any more, so this turns nothing off.").arg("section", &o.section).en(), false)),
             Some(s) if !o.line.is_empty() && !s.lines.iter().any(|x| format!("{}|{}", x.cond, x.text) == o.line) => {
-                out.push(problem(&at, format!("\"{}\" isn't one of Loner-Strike's lines any more (an update changed it), so it's said as written now if it's there.", o.line), false))
+                out.push(problem(&at, crate::i18n::Msg::new("tools.botchat.check.offChanged", "\"{{line}}\" isn't one of Loner-Strike's lines any more (an update changed it), so it's said as written now if it's there.").arg("line", &o.line).en(), false))
             }
             _ => {}
         }
         if o.section.contains(['|', '[', ']']) || o.section.chars().any(char::is_control) || o.line.chars().any(char::is_control) {
-            out.push(problem(&at, "That can't be written on one line.", true));
+            out.push(problem(&at, crate::i18n::Msg::new("tools.botchat.check.oneLine", "That can't be written on one line.").en(), true));
         }
     }
     let mut seen_word = std::collections::HashSet::new();
     for (i, w) in mine.words.iter().enumerate() {
         let at = format!("word:{i}");
         if !people::hobby_id_ok(&w.hobby) {
-            out.push(problem(&at, format!("\"{}\" isn't a hobby id.", w.hobby), true));
+            out.push(problem(&at, crate::i18n::Msg::new("tools.botchat.check.notHobbyId", "\"{{hobby}}\" isn't a hobby id.").arg("hobby", &w.hobby).en(), true));
             continue;
         } else if !seen_word.insert(w.hobby.clone()) {
-            out.push(problem(&at, format!("{} has two names here; the game uses the last.", w.hobby), false));
+            out.push(problem(&at, crate::i18n::Msg::new("tools.botchat.check.wordTwice", "{{hobby}} has two names here; the game uses the last.").arg("hobby", &w.hobby).en(), false));
         }
         if w.word.trim().is_empty() {
-            out.push(problem(&at, format!("{}: write what bots call it.", w.hobby), true));
-        } else if let Some(why) = word_problem(lang, &w.hobby, &w.word) {
-            out.push(problem(&at, format!("{}: {why}.", w.hobby), true));
+            out.push(problem(&at, crate::i18n::Msg::new("tools.botchat.check.writeWord", "{{hobby}}: write what bots call it.").arg("hobby", &w.hobby).en(), true));
+        } else if let Some(why) = word_why(lang, &w.hobby, &w.word) {
+            out.push(problem(&at, why.sentence(&w.hobby), true));
         }
     }
     out
@@ -1031,26 +1037,72 @@ pub const MAX_WORD: usize = 40;
 /// can use it. An empty word is fine: theirs goes. The reason alone ("too long: …"), for the caller to
 /// say whose word it is. Bot people's save and Bot chat's checks both go by it.
 pub fn word_problem(lang: &str, hobby: &str, word: &str) -> Option<String> {
-    let lang = match norm_lang(lang) {
-        Ok(l) => l,
-        Err(e) => return Some(e.trim_end_matches('.').to_string()),
-    };
+    word_why(lang, hobby, word).map(|w| w.fragment(hobby))
+}
+
+/// Why a hobby's word can't be used (word_problem's reasons), for whole messages
+pub enum WordWhy {
+    /// not a language bots type in (as asked)
+    Lang(String),
+    Id,
+    Control,
+    Chars,
+    Plain,
+    Long,
+}
+
+impl WordWhy {
+    /// The reason alone ("too long: …"), the same English as before; each a message, so one
+    /// inside a {{text}} is translated too
+    pub fn fragment(&self, hobby: &str) -> String {
+        use crate::i18n::Msg;
+        match self {
+            WordWhy::Lang(l) => Msg::new("tools.botchat.word.lang", "Bots don't type in \"{{lang}}\"").arg("lang", l).en(),
+            WordWhy::Id => Msg::new("tools.botchat.word.id", "\"{{hobby}}\" isn't a hobby id").arg("hobby", hobby).en(),
+            WordWhy::Control => Msg::new("tools.botchat.word.control", "no line breaks or other control characters").en(),
+            WordWhy::Chars => Msg::new("tools.botchat.word.chars", "no | { } or >").en(),
+            WordWhy::Plain => Msg::new("tools.botchat.word.plain", "English is plain letters only (no accents or other alphabets)").en(),
+            WordWhy::Long => Msg::new("tools.botchat.word.long", "too long: at most {{max}} bytes (about 20 Cyrillic or Greek letters, or 13 Chinese, Japanese or Korean ones)").arg("max", MAX_WORD).en(),
+        }
+    }
+
+    /// "{hobby}: {reason}." as one message
+    pub fn sentence(&self, hobby: &str) -> String {
+        use crate::i18n::Msg;
+        let m = match self {
+            WordWhy::Lang(l) => Msg::new("tools.botchat.word.langOf", "{{hobby}}: bots don't type in \"{{lang}}\".").arg("lang", l),
+            WordWhy::Id => Msg::new("tools.botchat.check.notHobbyId", "\"{{hobby}}\" isn't a hobby id."),
+            WordWhy::Control => Msg::new("tools.botchat.word.controlOf", "{{hobby}}: no line breaks or other control characters."),
+            WordWhy::Chars => Msg::new("tools.botchat.word.charsOf", "{{hobby}}: no | { } or >."),
+            WordWhy::Plain => Msg::new("tools.botchat.word.plainOf", "{{hobby}}: English is plain letters only (no accents or other alphabets)."),
+            WordWhy::Long => Msg::new("tools.botchat.word.longOf", "{{hobby}}: too long: at most {{max}} bytes (about 20 Cyrillic or Greek letters, or 13 Chinese, Japanese or Korean ones).").arg("max", MAX_WORD),
+        };
+        m.arg("hobby", hobby).en()
+    }
+}
+
+/// word_problem's reason, or None when the game can use the word
+pub fn word_why(lang: &str, hobby: &str, word: &str) -> Option<WordWhy> {
+    if norm_lang(lang).is_err() {
+        return Some(WordWhy::Lang(if lang.is_empty() { "en".into() } else { lang.to_string() }));
+    }
+    let lang = norm_lang(lang).unwrap_or_default();
     if !people::hobby_id_ok(hobby) {
-        return Some(format!("\"{hobby}\" isn't a hobby id"));
+        return Some(WordWhy::Id);
     }
     let w = word.trim();
     // (a control character would garble the chat line, or end it: \x02-\x04 are colors in the game's chat)
     if w.chars().any(char::is_control) {
-        return Some("no line breaks or other control characters".into());
+        return Some(WordWhy::Control);
     }
     if w.contains(['|', '{', '}', '>']) {
-        return Some("no | { } or >".into());
+        return Some(WordWhy::Chars);
     }
     if lang == "en" && w.chars().any(|c| !(' '..='~').contains(&c)) {
-        return Some("English is plain letters only (no accents or other alphabets)".into());
+        return Some(WordWhy::Plain);
     }
     if w.len() > MAX_WORD {
-        return Some(format!("too long: at most {MAX_WORD} bytes (about 20 Cyrillic or Greek letters, or 13 Chinese, Japanese or Korean ones)"));
+        return Some(WordWhy::Long);
     }
     None
 }
@@ -1312,11 +1364,14 @@ pub fn status(f: &Files, lang: &str) -> Result<Value, String> {
     let samples_v = samples(&p, &hints, &sample_names(f, &p), 10);
     Ok(json!({
         "game": f.label,
+        // (its translated display: the English above stays what drafts compare)
+        "game_key": super::label_key(&f.label).0,
+        "game_args": super::label_key(&f.label).1,
         "lang": lang,
         "langs": langs(f),
         "sections": sections,
         "mine": doc.mine,
-        "problems": problems,
+        "problems": super::people::problems_json(&problems),
         "hobbies": ids,
         "hobbyWords": ship_words,
         "kinds": p.archetypes.iter().map(|a| json!({"name": a.name, "letter": a.letter})).collect::<Vec<_>>(),
@@ -1355,7 +1410,7 @@ fn kind_values(k: Kind, key: &str) -> Vec<&'static str> {
 /// A language code the page sends ("en", "pt-BR"): one bots type in
 fn norm_lang(lang: &str) -> Result<String, String> {
     let l = if lang.is_empty() { "en" } else { lang };
-    crate::smartchat::lang::LANGS.iter().find(|x| x.eq_ignore_ascii_case(l)).map(|x| x.to_string()).ok_or_else(|| format!("Bots don't type in \"{l}\"."))
+    crate::smartchat::lang::LANGS.iter().find(|x| x.eq_ignore_ascii_case(l)).map(|x| x.to_string()).ok_or_else(|| crate::i18n::Msg::new("tools.botchat.botsDontType", "Bots don't type in \"{{lang}}\".").arg("lang", &l).en())
 }
 
 /// The regulars the preview goes by: the named bots, then the regulars' names (60 in all)
@@ -1405,7 +1460,7 @@ fn put(f: &Files, lang: &str, text: &str, backup: bool) -> Result<Option<PathBuf
     let mut kept = None;
     if backup && path.is_file() {
         let b = backup_dir(&f.app);
-        std::fs::create_dir_all(&b).map_err(|e| format!("Couldn't keep a copy of {USER_FILE}: {e}"))?;
+        std::fs::create_dir_all(&b).map_err(|e| crate::i18n::Msg::new("tools.people.couldntKeepCopyWhy", "Couldn't keep a copy of {{file}}: {{reason}}").arg("file", USER_FILE).arg("reason", &e).en())?;
         let ms = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_millis()).unwrap_or(0);
         let name = backup_name(lang);
         // (two saves in the same millisecond, Bot people's languages one after another: never the same name)
@@ -1415,18 +1470,18 @@ fn put(f: &Files, lang: &str, text: &str, backup: bool) -> Result<Option<PathBuf
             at = b.join(format!("{name}-{ms:015}-{n}"));
             n += 1;
         }
-        std::fs::copy(&path, &at).map_err(|e| format!("Couldn't keep a copy of {USER_FILE}: {e}"))?;
+        std::fs::copy(&path, &at).map_err(|e| crate::i18n::Msg::new("tools.people.couldntKeepCopyWhy", "Couldn't keep a copy of {{file}}: {{reason}}").arg("file", USER_FILE).arg("reason", &e).en())?;
         for old in backups(&f.app, &name).into_iter().skip(KEEP) {
             let _ = std::fs::remove_file(old);
         }
         kept = Some(at);
     }
     if let Some(d) = path.parent() {
-        std::fs::create_dir_all(d).map_err(|e| format!("Couldn't save {USER_FILE}: {e}"))?;
+        std::fs::create_dir_all(d).map_err(|e| crate::i18n::Msg::new("tools.creatures.couldntSave", "Couldn't save {{file}}: {{reason}}").arg("file", USER_FILE).arg("reason", &e).en())?;
     }
     crate::sys::make_writable(&path);
     crate::sys::write_atomic(&path, &file_bytes(text, lang)).map_err(|e| match e.kind() {
-        std::io::ErrorKind::PermissionDenied => format!("Loner-Strike isn't allowed to change {USER_FILE}."),
+        std::io::ErrorKind::PermissionDenied => crate::i18n::Msg::new("tools.classes.notAllowed", "Loner-Strike isn't allowed to change {{file}}.").arg("file", USER_FILE).en(),
         _ => format!("Couldn't save {USER_FILE}: {e}"),
     })?;
     Ok(kept)
@@ -1559,7 +1614,7 @@ pub fn undo_written(f: &Files, w: &Written) -> Result<bool, String> {
         }
         None => {
             crate::safety::before("Bot chat", &format!("Put back your previous {lang} bot chat lines"), &path);
-            std::fs::remove_file(&path).map_err(|e| format!("Couldn't put back {USER_FILE}: {e}"))?;
+            std::fs::remove_file(&path).map_err(|e| crate::i18n::Msg::new("tools.botchat.couldntPutBack", "Couldn't put back {{file}}: {{reason}}").arg("file", USER_FILE).arg("reason", &e).en())?;
         }
     }
     Ok(true)
@@ -1575,13 +1630,13 @@ pub fn plan_hobby_edits(f: &Files, renamed: &[(String, String)], removed: &[Stri
     let mut by_lang: BTreeMap<String, Vec<(String, String)>> = BTreeMap::new();
     for (l, h, w) in words {
         if let Some(why) = word_problem(l, h, w) {
-            return Err(format!("\"{}\" can't be what bots call {h} in {}: {why}.", w.trim(), crate::smartchat::lang::english_name(l)));
+            return Err(crate::i18n::Msg::new("tools.botchat.word.cantBe", "\"{{word}}\" can't be what bots call {{hobby}} in {{lang}}: {{text}}.").arg("word", w.trim()).arg("hobby", h).arg("lang", crate::smartchat::lang::english_name(l)).arg("text", why).en());
         }
         by_lang.entry(norm_lang(l)?).or_default().push((h.clone(), w.trim().to_string()));
     }
     for (from, to) in renamed {
         if !people::hobby_id_ok(to) {
-            return Err(format!("\"{to}\" isn't a hobby id."));
+            return Err(crate::i18n::Msg::new("tools.botchat.check.notHobbyId", "\"{{hobby}}\" isn't a hobby id.").arg("hobby", to).en());
         }
         let _ = from;
     }
@@ -1634,8 +1689,8 @@ pub fn set_words(f: &Files, changes: &[(String, String, String)]) -> Result<Vec<
 
 pub fn restore(f: &Files, lang: &str) -> Result<(), String> {
     let lang = norm_lang(lang)?;
-    let Some(newest) = backups(&f.app, &backup_name(&lang)).into_iter().next() else { return Err(format!("There's no earlier copy of your {lang} lines kept.")) };
-    let bytes = std::fs::read(&newest).map_err(|e| format!("Couldn't read the kept copy: {e}"))?;
+    let Some(newest) = backups(&f.app, &backup_name(&lang)).into_iter().next() else { return Err(crate::i18n::Msg::new("tools.botchat.theresNoEarlierCopy", "There's no earlier copy of your {{lang}} lines kept.").arg("lang", &lang).en()) };
+    let bytes = std::fs::read(&newest).map_err(|e| crate::i18n::Msg::new("tools.people.couldntReadTheKeptCopy", "Couldn't read the kept copy: {{reason}}").arg("reason", &e).en())?;
     let text = if lang == "en" { bytes.iter().map(|&b| b as char).collect() } else { String::from_utf8_lossy(&bytes).into_owned() };
     put(f, &lang, &text, false)?;
     let _ = std::fs::remove_file(&newest);
@@ -1683,9 +1738,9 @@ async fn blocking(f: impl FnOnce() -> Result<Value, String> + Send + 'static) ->
 pub fn target(st: &Shared) -> Result<(std::sync::Arc<crate::game::Game>, Files), String> {
     let g = st.local_game().ok_or(NO_GAME)?;
     if g.remote.is_some() {
-        return Err("This server is on another computer: edit its bot chat there.".into());
+        return Err(crate::i18n::Msg::new("tools.botchat.serverAnotherComputerEdit", "This server is on another computer: edit its bot chat there.").en().into());
     }
-    let label = if g.dedicated { format!("the server on port {}", g.port) } else if g.name == "czero" { "Condition Zero".into() } else { "Counter-Strike 1.6".into() };
+    let label = if g.dedicated { super::server_label(g.port) } else if g.name == "czero" { "Condition Zero".into() } else { "Counter-Strike 1.6".into() };
     let f = Files { cfg: g.dir.join("addons/amxmodx/configs/gamemodes"), app: g.app.clone(), label };
     Ok((g, f))
 }
@@ -1774,11 +1829,11 @@ async fn api_save(State(st): State<Shared>, h: HeaderMap, Json(r): Json<SaveReq>
     blocking(move || {
         let wrote = save(&f, &r.lang, &r.mine)?;
         if !wrote {
-            return Ok(json!({"ok": true, "message": "Nothing changed.", "status": status(&f, &r.lang)?}));
+            return Ok(super::people::keyed(json!({"ok": true, "message": crate::i18n::Msg::new("tools.people.nothingChanged", "Nothing changed.").en(), "status": status(&f, &r.lang)?}), "message"));
         }
         let live = reload(&g);
-        let msg = if live { "Saved. The bots in the game say your lines now." } else { "Saved. Used from the next game." };
-        Ok(json!({"ok": true, "message": msg, "live": live, "status": status(&f, &r.lang)?}))
+        let msg = if live { crate::i18n::Msg::new("tools.botchat.savedLive", "Saved. The bots in the game say your lines now.").en() } else { crate::i18n::Msg::new("tools.people.afterSave.next", "Saved. Used from the next game.").en() };
+        Ok(super::people::keyed(json!({"ok": true, "message": msg, "live": live, "status": status(&f, &r.lang)?}), "message"))
     })
     .await
 }
@@ -1794,7 +1849,7 @@ async fn api_restore(State(st): State<Shared>, h: HeaderMap, Json(r): Json<LangQ
     blocking(move || {
         restore(&f, &r.lang)?;
         let live = reload(&g);
-        Ok(json!({"ok": true, "message": if live { "Your previous lines are back, and the game is using them." } else { "Your previous lines are back." }, "status": status(&f, &r.lang)?}))
+        Ok(super::people::keyed(json!({"ok": true, "message": if live { crate::i18n::Msg::new("tools.botchat.restoredLive", "Your previous lines are back, and the game is using them.").en() } else { crate::i18n::Msg::new("tools.botchat.restored", "Your previous lines are back.").en() }, "status": status(&f, &r.lang)?}), "message"))
     })
     .await
 }

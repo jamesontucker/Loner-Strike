@@ -354,7 +354,11 @@
     "compilingName": "Kompilyasiya edilir: {{name}}",
     "joining": "Qoşulur…",
     "noGameTitle": "Kompilyasiya üçün oyun lazımdır",
-    "noGameNeed": "Xəritə kompilyatoru oyunun öz teksturları ilə yığır, «Test oyunu» isə xəritənizi oyunda açır, ona görə hər ikisinə bu kompüterdə Counter-Strike 1.6 və ya Condition Zero lazımdır. Bu arada xəritənizi qurub yadda saxlaya bilərsiniz."
+    "noGameNeed": "Xəritə kompilyatoru oyunun öz teksturları ilə yığır, «Test oyunu» isə xəritənizi oyunda açır, ona görə hər ikisinə bu kompüterdə Counter-Strike 1.6 və ya Condition Zero lazımdır. Bu arada xəritənizi qurub yadda saxlaya bilərsiniz.",
+    "problemCount_one": "{{count}} problem",
+    "problemCount_other": "{{count}} problem",
+    "warningCount_one": "{{count}} xəbərdarlıq",
+    "warningCount_other": "{{count}} xəbərdarlıq"
   },
   "componentPanel": {
     "searchComponents": "Komponentlərdə axtar",
@@ -1005,7 +1009,10 @@
       "path": "Yol",
       "area": "Sahə",
       "spot": "Nöqtə"
-    }
+    },
+    "needsTag_one": "{{count}} lazımdır",
+    "needsTag_other": "{{count}} lazımdır",
+    "readyTag": "hazır"
   },
   "layout": {
     "whatTheColorsMean": "Rənglər nə deməkdir",
@@ -1987,7 +1994,7 @@
     "hide": "Gizlət",
     "isolate": "Təcrid et",
     "delete": "Sil",
-    "mapSettings": "Xəritə ayarları",
+    "mapSettings": "Xəritənin xüsusiyyətləri",
     "mapProperties": "Xəritənin xüsusiyyətləri…",
     "entityReport": "Entity hesabatı…",
     "sky": "Səma",

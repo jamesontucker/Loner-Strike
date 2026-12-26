@@ -1,0 +1,15 @@
+JAILBREAK
+
+ Vězni (T) dělají, co řekne velitel. Dozorci (CT) smí zabíjet jen
+ rebely: vězně, který udeří dozorce, sebere zbraň, rozbije
+ větrání, prohraje hru nebo neposlechne po varování.
+ Zabití kohokoli jiného je freekill.
+
+ /jb     pravidla
+ /w      staň se velitelem (dozorci)    /uw  přestaň být velitel
+ /menu   rozkazy, hry a speciální dny velitele
+ /lr     poslední přání: poslední vězeň si vybere duel
+
+ 1. den je freeday. Cely se po chvíli otevřou samy.
+
+/help general  menu a hlasování   /help addons  doplňky

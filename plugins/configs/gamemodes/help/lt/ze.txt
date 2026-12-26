@@ -1,0 +1,13 @@
+ZOMBIE ESCAPE
+
+ Žmonės bėga į žemėlapio pabėgimo vietą (sraigtasparnis, traukinys,
+ durys), o zombiai juos medžioja. Atsimušk knockbacku, laikyk duris
+ ir nesustok. Kai pabėgimas prasideda, niekas nebegrįžta: suspėk
+ arba liksi.
+
+ zpmenu  Zombie Plague meniu (ginklai, daiktai)
+
+ Zombių gyvybes, knockbacką ir pirmųjų zombių skaičių
+ rasi F3 > Mačo nustatymai.
+
+/help general  meniu ir balsavimas   /help addons  priedai

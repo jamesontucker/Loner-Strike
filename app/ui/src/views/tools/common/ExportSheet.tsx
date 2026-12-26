@@ -6,7 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { BusyButton, Sheet, useToast } from "../../../ui";
 import { errorText, get, post } from "./api";
-import { serverText, tr, type Vars } from "../../../i18n";
+import { serverList, serverText, tr, type Vars } from "../../../i18n";
 import "./exportSheet.css";
 import { DocsLink } from "../../DocsLink";
 const tx = (k: string, v?: Vars) => tr(`export.${k}`, v, "toolsCommon");
@@ -108,7 +108,7 @@ export function ExportSheet({ kind, name, onClose }: { kind: ExportKind; name: s
               <div className="ex-blockers" role="alert">
                 <strong>{tx("blocked")}</strong>
                 <ul>
-                  {plan.blockers.map((b) => (
+                  {serverList(plan, "blockers").map((b) => (
                     <li key={b}>{b}</li>
                   ))}
                 </ul>
@@ -121,9 +121,9 @@ export function ExportSheet({ kind, name, onClose }: { kind: ExportKind; name: s
                   <li key={n.what} className={`ex-need ${n.level}`}>
                     <span className="ex-level">{level(n.level)}</span>
                     <div>
-                      <strong>{n.what}</strong>
+                      <strong>{serverText(n, "what")}</strong>
                       <p className="muted">
-                        {n.why}
+                        {serverText(n, "why")}
                         {n.url && (
                           <>
                             {" "}
@@ -171,7 +171,7 @@ export function ExportSheet({ kind, name, onClose }: { kind: ExportKind; name: s
             </section>
             {plan.notes.length > 0 && (
               <ul className="ex-notes muted">
-                {plan.notes.map((n) => (
+                {serverList(plan, "notes").map((n) => (
                   <li key={n}>{n}</li>
                 ))}
               </ul>

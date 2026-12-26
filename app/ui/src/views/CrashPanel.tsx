@@ -99,7 +99,7 @@ function CrashRow({ server, c }: { server: string; c: Crash }) {
           {c.map ? ` · ${c.map}` : ""}
           {c.kind !== "crash" ? ` · ${c.kind}` : ""}
           {what ? <span className="muted"> · {what}</span> : null}
-          {c.atStop && <p className="muted small-note">{c.note ?? tr("servers:crashRow.atAStopNotCounted")}</p>}
+          {c.atStop && <p className="muted small-note">{(c.note ? serverText(c, "note") : null) ?? tr("servers:crashRow.atAStopNotCounted")}</p>}
         </div>
         <div className="row">
           <button type="button" className="btn small" aria-expanded={open} onClick={() => setOpen(!open)}>
@@ -192,7 +192,7 @@ export function CrashPanel({ server }: { server: ServerInfo }) {
           {r.warnings.map((w) => (
             <div key={w.id} className="banner" role="alert" style={{ borderLeftColor: "#d9826b" }}>
               <div>
-                <b>{w.module}</b>: {serverText(w, "message")} <span className="muted">{w.fix}</span>
+                <b>{w.module}</b>: {serverText(w, "message")} <span className="muted">{serverText(w, "fix")}</span>
               </div>
             </div>
           ))}

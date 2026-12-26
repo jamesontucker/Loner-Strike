@@ -1,0 +1,7 @@
+KREEDZ (cățărare)
+
+ Urcă harta contra cronometru, cu checkpoint-uri și un top 15.
+
+ /menu   meniul de climb: checkpoint-uri, cronometru, top 15
+
+/help general  meniul și votul   /help addons  addon-uri

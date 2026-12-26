@@ -1,0 +1,10 @@
+ZOMBIE PLAGUE
+
+ Jeden hráč se promění v zombíka a nakazí ostatní. Lidi vyhrají,
+ když přežijí do konce kola; zombíci, když nakazí všechny.
+ Speciální kola: Nemesis, Survivor a další.
+
+ zpmenu  menu Zombie Plague (zbraně, extra itemy, třídy)
+ Za ammo packy kupuješ extra itemy; dostáváš je za hraní.
+
+/help general  menu a hlasování   /help addons  doplňky

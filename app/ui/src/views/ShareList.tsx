@@ -4,7 +4,9 @@ import { Info, Switch, useConfirm, useToast } from "../ui";
 import { tr, serverText } from "../i18n";
 
 export type ListId = "admins" | "bans" | "filter" | "welcome" | "messages";
-type Data = { lists: Record<ListId, string[]>; targets: { id: string; name: string }[] };
+type Data = { lists: Record<ListId, string[]>; targets: { id: string; name: string; local?: boolean }[] };
+/** A target's name: this computer's game in the current language */
+const targetName = (t: { name: string; local?: boolean }) => (t.local ? serverText({ m: t.name, m_key: "lists.yourGame", m_args: {} }, "m") : t.name);
 
 /** "Share across servers" for one list: a change saved on any of the checked servers
  *  (or your game) is copied to the others. */
@@ -35,7 +37,10 @@ function ShareListFor({ list, onShared }: { list: ListId; onShared?: () => void 
   const members = data.lists[list] ?? [];
   const on = members.includes(me) && members.length >= 2;
   const others = data.targets.filter((t) => t.id !== me);
-  const nameOf = (id: string) => data.targets.find((t) => t.id === id)?.name ?? id;
+  const nameOf = (id: string) => {
+    const t = data.targets.find((x) => x.id === id);
+    return t ? targetName(t) : id;
+  };
   const key = `share:${list}:${me}`;
 
   /** Saves who shares the list. Resolves true when it was saved. */
@@ -101,7 +106,7 @@ function ShareListFor({ list, onShared }: { list: ListId; onShared?: () => void 
         <div className="share-with">
           {others.map((t) => (
             <label key={t.id} className="follow-toggle small-note">
-              <input type="checkbox" checked={on && members.includes(t.id)} disabled={working} onChange={(e) => tick(t.id, e.target.checked)} /> {t.name}
+              <input type="checkbox" checked={on && members.includes(t.id)} disabled={working} onChange={(e) => tick(t.id, e.target.checked)} /> {targetName(t)}
             </label>
           ))}
         </div>

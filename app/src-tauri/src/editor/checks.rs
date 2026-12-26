@@ -283,8 +283,8 @@ pub fn deeper(doc: &MapDocument, opts: &Options) -> Vec<Issue> {
     }
     lap("rooms");
     match (&opts.vis, &field) {
-        (Some((points, when)), _) => views::heavy_views(points, HEAVY_PVS, &format!("from the compile of {when}"), &mut out),
-        (None, Some(f)) => views::heavy_views(&views::sampled_views(&sc, f, &hidden.set), HEAVY_SAMPLED, "estimated; compile for exact numbers", &mut out),
+        (Some((points, when)), _) => views::heavy_views(points, HEAVY_PVS, &crate::i18n::Msg::new("editor.checks.views.fromCompile", "from the compile of {{when}}").arg("when", when).en(), &mut out),
+        (None, Some(f)) => views::heavy_views(&views::sampled_views(&sc, f, &hidden.set), HEAVY_SAMPLED, &crate::i18n::Msg::new("editor.checks.views.estimated", "estimated; compile for exact numbers").en(), &mut out),
         _ => {}
     }
     lap("views");
@@ -311,10 +311,15 @@ fn basic(doc: &MapDocument, known_textures: Option<&HashSet<String>>) -> Vec<Iss
         if let Some(p) = validate(b).first() {
             // 2.0: an invalid solid from vertex editing (or broken planes round a closed shape):
             // Triangulate splits it into valid brushes; deleting it is the other way out
-            let what = if b.shape.is_some() { "Invalid solid" } else { "Broken brush" };
-            let mut i = Issue { brush: Some(id.0), ..issue(Level::Error, "bad-brush", format!("{what}: {}", p.message())) };
+            // (what's wrong goes in as the message's {{text}}: the panel translates both)
+            let what = if b.shape.is_some() {
+                crate::i18n::Msg::new("editor.checks.invalidSolid", "Invalid solid: {{text}}")
+            } else {
+                crate::i18n::Msg::new("editor.checks.brokenBrush", "Broken brush: {{text}}")
+            };
+            let mut i = Issue { brush: Some(id.0), ..issue(Level::Error, "bad-brush", what.arg("text", p.message()).en()) };
             if b.shape.is_some() {
-                i.hint = Some("The compiler would build something else from it, or nothing. Triangulate splits it into valid brushes that fill the same shape.".into());
+                i.hint = Some(crate::i18n::Msg::new("editor.checks.invalidSolidHint", "The compiler would build something else from it, or nothing. Triangulate splits it into valid brushes that fill the same shape.").en());
             }
             if super::triangulate::can_fix(b) {
                 i.fix = Some("triangulate");
@@ -335,21 +340,21 @@ fn basic(doc: &MapDocument, known_textures: Option<&HashSet<String>>) -> Vec<Iss
             if out_of_world <= 20 {
                 out.push(Issue {
                     brush: Some(id.0),
-                    ..issue(Level::Warning, "outside-world", "This brush goes past the edge of the world (4096 units from the center).".into())
+                    ..issue(Level::Warning, "outside-world", crate::i18n::Msg::new("editor.checks.outsideWorld", "This brush goes past the edge of the world (4096 units from the center).").en())
                 });
             }
         }
     }
     if out_of_world > 20 {
-        out.push(Issue { fix: None, ..issue(Level::Warning, "outside-world", format!("{} more brushes go past the edge of the world.", out_of_world - 20)) });
+        out.push(Issue { fix: None, ..issue(Level::Warning, "outside-world", crate::i18n::Msg::plural("editor.checks.moreOutsideWorld", "{{count}} more brush goes past the edge of the world.", "{{count}} more brushes go past the edge of the world.").count(out_of_world - 20).en()) });
     }
     if st.brushes > limits::MAX_BRUSHES {
-        out.push(issue(Level::Error, "too-many-brushes", format!("{} brushes; the compilers stop at {}.", st.brushes, limits::MAX_BRUSHES)));
+        out.push(issue(Level::Error, "too-many-brushes", crate::i18n::Msg::new("editor.checks.tooManyBrushes", "{{count}} brushes; the compilers stop at {{max}}.").arg("count", st.brushes).arg("max", limits::MAX_BRUSHES).en()));
     } else if st.brushes > limits::MAX_BRUSHES_CLASSIC {
         out.push(issue(
             Level::Info,
             "many-brushes",
-            format!("{} brushes: fine for current compilers, too many for old ZHLT ({}).", st.brushes, limits::MAX_BRUSHES_CLASSIC),
+            crate::i18n::Msg::new("editor.checks.manyBrushes", "{{count}} brushes: fine for current compilers, too many for old ZHLT ({{max}}).").arg("count", st.brushes).arg("max", limits::MAX_BRUSHES_CLASSIC).en(),
         ));
     }
 
@@ -360,19 +365,19 @@ fn basic(doc: &MapDocument, known_textures: Option<&HashSet<String>>) -> Vec<Iss
     let detail_models = doc.brushes.values().filter_map(|b| b.entity).filter(|e| detail.contains(e)).collect::<HashSet<_>>().len();
     let st = Stats { entities: st.entities - detail.len(), brush_entities: st.brush_entities - detail_models, ..st };
     if st.entities > limits::MAX_ENTITIES {
-        out.push(issue(Level::Error, "too-many-entities", format!("{} entities; a map can hold {}.", st.entities, limits::MAX_ENTITIES)));
+        out.push(issue(Level::Error, "too-many-entities", crate::i18n::Msg::new("editor.checks.tooManyEntities", "{{count}} entities; a map can hold {{max}}.").arg("count", st.entities).arg("max", limits::MAX_ENTITIES).en()));
     } else if st.entities > limits::DEFAULT_EDICTS - 100 {
         out.push(issue(
             Level::Warning,
             "many-entities",
-            format!("{} entities: close to the server's default of {} (players and dropped guns count too).", st.entities, limits::DEFAULT_EDICTS),
+            crate::i18n::Msg::new("editor.checks.manyEntities", "{{count}} entities: close to the server's default of {{max}} (players and dropped guns count too).").arg("count", st.entities).arg("max", limits::DEFAULT_EDICTS).en(),
         ));
     }
     let models = st.brush_entities + 1;
     if models > limits::MAX_MODELS - 1 {
-        out.push(issue(Level::Error, "too-many-models", format!("{} brush entities; the limit is {}.", st.brush_entities, limits::MAX_MODELS - 1)));
+        out.push(issue(Level::Error, "too-many-models", crate::i18n::Msg::new("editor.checks.tooManyModels", "{{count}} brush entities; the limit is {{max}}.").arg("count", st.brush_entities).arg("max", limits::MAX_MODELS - 1).en()));
     } else if models > limits::MAX_MODELS_CLASSIC {
-        out.push(issue(Level::Warning, "many-models", format!("{} brush entities: over the classic limit of {}.", st.brush_entities, limits::MAX_MODELS_CLASSIC - 1)));
+        out.push(issue(Level::Warning, "many-models", crate::i18n::Msg::new("editor.checks.manyModels", "{{count}} brush entities: over the classic limit of {{max}}.").arg("count", st.brush_entities).arg("max", limits::MAX_MODELS_CLASSIC - 1).en()));
     }
     let mut entstring = 40 + doc.world.keys.iter().map(|(k, v)| k.len() + v.len() + 6).sum::<usize>() + doc.world.wad_key().len();
     let with_brushes: HashSet<EntityId> = doc.brushes.values().filter_map(|b| b.entity).collect();
@@ -381,11 +386,11 @@ fn basic(doc: &MapDocument, known_textures: Option<&HashSet<String>>) -> Vec<Iss
         entstring += 4 + e.keys.iter().map(|(k, v)| k.len() + v.len() + 6).sum::<usize>();
         let cls = e.classname();
         if cls.is_empty() {
-            out.push(Issue { entity: eid, ..issue(Level::Error, "no-classname", "An entity has no classname.".into()) });
+            out.push(Issue { entity: eid, ..issue(Level::Error, "no-classname", crate::i18n::Msg::new("editor.checks.noClassname", "An entity has no classname.").en()) });
             continue;
         }
         if cls == "worldspawn" {
-            out.push(Issue { entity: eid, ..issue(Level::Error, "extra-worldspawn", "There's a second worldspawn.".into()) });
+            out.push(Issue { entity: eid, ..issue(Level::Error, "extra-worldspawn", crate::i18n::Msg::new("editor.checks.extraWorldspawn", "There's a second worldspawn.").en()) });
         }
         // trigger_relay, trigger_auto, trigger_camera and trigger_changetarget are point entities
         let point_trigger = matches!(
@@ -395,14 +400,14 @@ fn basic(doc: &MapDocument, known_textures: Option<&HashSet<String>>) -> Vec<Iss
         let needs_brushes = ((cls.starts_with("func_") || cls.starts_with("trigger_")) && !point_trigger) || matches!(cls, "momentary_rot_button" | "momentary_door" | "button_target" | "game_zone_player");
         let has_brushes = with_brushes.contains(id);
         if needs_brushes && !has_brushes {
-            out.push(Issue { entity: eid, ..issue(Level::Error, "empty-brush-entity", format!("{cls} has no brushes.")) });
+            out.push(Issue { entity: eid, ..issue(Level::Error, "empty-brush-entity", crate::i18n::Msg::new("editor.checks.noBrushes", "{{classname}} has no brushes.").arg("classname", cls).en()) });
         }
         if !has_brushes && !needs_brushes && e.origin().is_none() && !matches!(cls, "info_map_parameters" | "env_fog" | "game_player_equip") {
-            out.push(Issue { entity: eid, ..issue(Level::Warning, "no-origin", format!("{cls} has no position (origin).")) });
+            out.push(Issue { entity: eid, ..issue(Level::Warning, "no-origin", crate::i18n::Msg::new("editor.checks.noOrigin", "{{classname}} has no position (origin).").arg("classname", cls).en()) });
         }
         for (k, v) in &e.keys {
             if k.len() > limits::MAX_KEY || v.len() > limits::MAX_VALUE {
-                out.push(Issue { entity: eid, ..issue(Level::Warning, "long-key", format!("{cls}: the key \"{k}\" or its value is too long.")) });
+                out.push(Issue { entity: eid, ..issue(Level::Warning, "long-key", crate::i18n::Msg::new("editor.checks.longKey", "{{classname}}: the key \"{{key}}\" or its value is too long.").arg("classname", cls).arg("key", k).en()) });
             }
         }
     }
@@ -415,15 +420,15 @@ fn basic(doc: &MapDocument, known_textures: Option<&HashSet<String>>) -> Vec<Iss
         }
         let cls = doc.entities.get(&l.from).map(|e| e.classname()).unwrap_or("");
         let how = match l.kind {
-            super::io::Kind::Master => format!("{cls}'s master is \"{}\", which nothing is named: it may never work.", l.name),
-            _ if l.key == l.name || l.key.starts_with(&format!("{}#", l.name)) => format!("{cls} fires \"{}\", which nothing is named.", l.name),
-            _ => format!("{cls} points at \"{}\" ({}), which nothing is named.", l.name, l.key),
+            super::io::Kind::Master => crate::i18n::Msg::new("editor.checks.masterNamesNothing", "{{classname}}'s master is \"{{name}}\", which nothing is named: it may never work.").arg("classname", cls).arg("name", &l.name).en(),
+            _ if l.key == l.name || l.key.starts_with(&format!("{}#", l.name)) => crate::i18n::Msg::new("editor.checks.firesNothingNamed", "{{classname}} fires \"{{name}}\", which nothing is named.").arg("classname", cls).arg("name", &l.name).en(),
+            _ => crate::i18n::Msg::new("editor.checks.pointsAtNothingNamed", "{{classname}} points at \"{{name}}\" ({{key}}), which nothing is named.").arg("classname", cls).arg("name", &l.name).arg("key", &l.key).en(),
         };
         out.push(Issue { entity: Some(l.from.0), ..issue(Level::Info, "dangling-target", how) });
     }
     effects(doc, &mut out);
     if entstring > limits::MAX_ENTSTRING {
-        out.push(issue(Level::Warning, "entstring", format!("About {} KB of entity text; older tools stop at 128 KB.", entstring / 1024)));
+        out.push(issue(Level::Warning, "entstring", crate::i18n::Msg::new("editor.checks.entstring", "About {{kb}} KB of entity text; older tools stop at 128 KB.").arg("kb", entstring / 1024).en()));
     }
 
     // the stock entities' own needs (random triggers, game_ rules, trains, turrets)
@@ -433,13 +438,13 @@ fn basic(doc: &MapDocument, known_textures: Option<&HashSet<String>>) -> Vec<Iss
     let count = |c: &str| doc.entities.values().filter(|e| e.classname() == c).count();
     let (ct, t) = (count("info_player_start"), count("info_player_deathmatch"));
     if ct == 0 && t == 0 {
-        out.push(issue(Level::Warning, "no-spawns", "No spawn points: add info_player_start (CT) and info_player_deathmatch (T).".into()));
+        out.push(issue(Level::Warning, "no-spawns", crate::i18n::Msg::new("editor.checks.noSpawns", "No spawn points: add info_player_start (CT) and info_player_deathmatch (T).").en()));
     } else {
         if ct == 0 {
-            out.push(issue(Level::Warning, "no-ct-spawns", "No CT spawns (info_player_start).".into()));
+            out.push(issue(Level::Warning, "no-ct-spawns", crate::i18n::Msg::new("editor.checks.noCtSpawns", "No CT spawns (info_player_start).").en()));
         }
         if t == 0 {
-            out.push(issue(Level::Warning, "no-t-spawns", "No T spawns (info_player_deathmatch).".into()));
+            out.push(issue(Level::Warning, "no-t-spawns", crate::i18n::Msg::new("editor.checks.noTSpawns", "No T spawns (info_player_deathmatch).").en()));
         }
     }
 
@@ -454,11 +459,11 @@ fn basic(doc: &MapDocument, known_textures: Option<&HashSet<String>>) -> Vec<Iss
         }
     }
     if used.len() > limits::MAX_TEXTURES {
-        out.push(issue(Level::Error, "too-many-textures", format!("{} different textures; a map can use {}.", used.len(), limits::MAX_TEXTURES)));
+        out.push(issue(Level::Error, "too-many-textures", crate::i18n::Msg::new("editor.checks.tooManyTextures", "{{count}} different textures; a map can use {{max}}.").arg("count", used.len()).arg("max", limits::MAX_TEXTURES).en()));
     }
     for (name, ids) in &used {
         if name.len() > limits::MAX_TEXTURE_NAME {
-            out.push(Issue { brush: Some(ids[0].0), texture: Some(name.clone()), ..issue(Level::Error, "long-texture-name", format!("Texture name \"{name}\" is longer than 15 letters.")) });
+            out.push(Issue { brush: Some(ids[0].0), texture: Some(name.clone()), ..issue(Level::Error, "long-texture-name", crate::i18n::Msg::new("editor.checks.longTextureName", "Texture name \"{{name}}\" is longer than 15 letters.").arg("name", name).en()) });
         }
     }
     let from_doc: HashSet<String>;
@@ -476,7 +481,7 @@ fn basic(doc: &MapDocument, known_textures: Option<&HashSet<String>>) -> Vec<Iss
                 continue;
             }
             let (level, msg) = if TOOL_TEXTURES.contains(&name.as_str()) {
-                (Level::Info, format!("\"{name}\" is a compiler tool texture; it comes from the compiler's own WAD."))
+                (Level::Info, crate::i18n::Msg::new("editor.checks.toolTexture", "\"{{name}}\" is a compiler tool texture; it comes from the compiler's own WAD.").arg("name", name).en())
             } else {
                 (Level::Error, crate::i18n::Msg::plural("editor.checks.textureIsntMapsWads", "Texture \"{{name}}\" isn't in any of the map's WADs ({{count}} brush).", "Texture \"{{name}}\" isn't in any of the map's WADs ({{count}} brushes).").count(ids.len()).arg("name", &name).en())
             };
@@ -485,7 +490,7 @@ fn basic(doc: &MapDocument, known_textures: Option<&HashSet<String>>) -> Vec<Iss
         }
     }
     if doc.world.wads.is_empty() && !used.is_empty() {
-        out.push(issue(Level::Warning, "no-wads", "The map lists no WAD files, so the compiler won't find any textures.".into()));
+        out.push(issue(Level::Warning, "no-wads", crate::i18n::Msg::new("editor.checks.noWads", "The map lists no WAD files, so the compiler won't find any textures.").en()));
     }
     out
 }
@@ -508,33 +513,41 @@ fn effects(doc: &MapDocument, out: &mut Vec<Issue>) {
         match cls {
             "env_beam" | "env_laser" => {
                 if val(e, "texture").is_none() {
-                    warn(Level::Error, "beam-no-sprite", format!("{cls} has no beam sprite: in the game it removes itself. Pick one (sprites/laserbeam.spr is the usual)."));
+                    warn(Level::Error, "beam-no-sprite", crate::i18n::Msg::new("editor.checks.beamNoSprite", "{{classname}} has no beam sprite: in the game it removes itself. Pick one (sprites/laserbeam.spr is the usual).").arg("classname", cls).en());
                 }
                 if cls == "env_laser" && val(e, "LaserTarget").is_none() {
-                    warn(Level::Warning, "beam-no-end", "env_laser points at nothing: name an entity in Points at (an info_target is usual).".into());
+                    warn(Level::Warning, "beam-no-end", crate::i18n::Msg::new("editor.checks.laserNoEnd", "env_laser points at nothing: name an entity in Points at (an info_target is usual).").en());
                 }
                 for k in BEAM_END_KEYS {
                     if let Some(n) = val(e, k) {
                         if !named.contains(n.as_str()) {
-                            warn(Level::Warning, "beam-end-missing", format!("{cls}'s {} \"{n}\" names nothing, so the beam has no end there.", if k == "LightningStart" { "start" } else { "end" }));
+                            warn(Level::Warning, "beam-end-missing", if k == "LightningStart" {
+                                crate::i18n::Msg::new("editor.checks.beamStartMissing", "{{classname}}'s start \"{{name}}\" names nothing, so the beam has no start there.").arg("classname", cls).arg("name", &n).en()
+                            } else {
+                                crate::i18n::Msg::new("editor.checks.beamEndMissing", "{{classname}}'s end \"{{name}}\" names nothing, so the beam has no end there.").arg("classname", cls).arg("name", &n).en()
+                            });
                         }
                     }
                 }
             }
             "env_shooter" if val(e, "shootmodel").or_else(|| val(e, "model")).is_none() => {
-                warn(Level::Error, "shooter-no-model", "env_shooter has nothing to throw: pick a model or sprite.".into());
+                warn(Level::Error, "shooter-no-model", crate::i18n::Msg::new("editor.checks.shooterNoModel", "env_shooter has nothing to throw: pick a model or sprite.").en());
             }
             // (a sprite with no draw mode is drawn Normal: a glow's black background shows as a box)
             "env_sprite" | "env_glow" if val(e, "rendermode").is_none_or(|m| m == "0") && val(e, "model").is_none_or(|m| m.to_ascii_lowercase().ends_with(".spr")) => {
-                warn(Level::Warning, "sprite-normal", format!("{cls}'s Draw mode is Normal: a glow or light sprite shows its black background as a box. Set Draw mode to {} (Normal is only for an opaque picture).", if cls == "env_glow" { "Glow" } else { "Additive" }));
+                warn(Level::Warning, "sprite-normal", if cls == "env_glow" {
+                    crate::i18n::Msg::new("editor.checks.spriteNormalGlow", "{{classname}}'s Draw mode is Normal: a glow or light sprite shows its black background as a box. Set Draw mode to Glow (Normal is only for an opaque picture).").arg("classname", cls).en()
+                } else {
+                    crate::i18n::Msg::new("editor.checks.spriteNormalAdditive", "{{classname}}'s Draw mode is Normal: a glow or light sprite shows its black background as a box. Set Draw mode to Additive (Normal is only for an opaque picture).").arg("classname", cls).en()
+                });
             }
             "env_message" if val(e, "message").is_none() => {
-                warn(Level::Warning, "message-empty", "env_message has no message name (from titles.txt), so it shows nothing.".into());
+                warn(Level::Warning, "message-empty", crate::i18n::Msg::new("editor.checks.messageEmpty", "env_message has no message name (from titles.txt), so it shows nothing.").en());
             }
             _ => {}
         }
         if matches!(cls, "gibshooter" | "env_shooter" | "env_blood" | "env_funnel" | "env_beverage" | "env_message") && val(e, "targetname").is_none() {
-            out.push(Issue { entity: eid, ..issue(Level::Info, "effect-unnamed", format!("{cls} only works when set off, and it has no name for anything to set it off.")) });
+            out.push(Issue { entity: eid, ..issue(Level::Info, "effect-unnamed", crate::i18n::Msg::new("editor.checks.effectUnnamed", "{{classname}} only works when set off, and it has no name for anything to set it off.").arg("classname", cls).en()) });
         }
     }
 }
