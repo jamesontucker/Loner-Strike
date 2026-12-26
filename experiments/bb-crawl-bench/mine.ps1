@@ -1,0 +1,1 @@
+Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -like ('*' + $(if ($env:BB_BENCH) { $env:BB_BENCH } else { 'C:\bb-bench' }) + '*') } | Select ProcessId,ParentProcessId,Name,@{n='cl';e={$_.CommandLine.Substring(0,[Math]::Min(120,$_.CommandLine.Length))}} | Format-Table -AutoSize | Out-String -Width 250

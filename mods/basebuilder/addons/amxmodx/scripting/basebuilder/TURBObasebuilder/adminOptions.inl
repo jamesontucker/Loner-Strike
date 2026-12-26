@@ -142,7 +142,7 @@ public selectAllBlock(id){
 		
 	new szClass[10], szTarget[10];
 		
-	for(new ent = maxPlayers; ent < 1024; ent  ++){
+	for(new ent = firstWorldEnt(); ent < 1024; ent  ++){
 						
 		if(!pev_valid(ent) ) continue;	
 		if(getOwner(ent) != viewBlock[id]) continue;
@@ -824,7 +824,7 @@ new Float:saveEntOrigin[4096][3];	// CZ panel: maxEnts is now glb_maxEntities
 public adminResetBlock(type, id1, id2){
 	new szClass[10], szTarget[7];
 	new Float:fOrigin[3];
-	for(new ent=maxPlayers+1; ent<maxEnts;ent ++){
+	for(new ent=firstWorldEnt(); ent<maxEnts;ent ++){
 	
 		if( ent >= sizeof(saveEntOrigin) ) break;
 		if( !pev_valid(ent) ) continue;
@@ -1406,7 +1406,7 @@ public selectAllBlockMenu_2(id, menu, item){
 		case 4..6:{
 			new szClass[10], szTarget[10];
 			new Float:fOrigin[3];
-			for(new ent = maxPlayers; ent < 1024; ent  ++){
+			for(new ent = firstWorldEnt(); ent < 1024; ent  ++){
 								
 				if( !pev_valid(ent) ) continue;	
 				

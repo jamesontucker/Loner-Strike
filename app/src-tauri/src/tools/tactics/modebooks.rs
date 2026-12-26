@@ -5,7 +5,6 @@
 //!   hiders' spawn floors, the south upper corridor - and climb=40: hidenseek.sma lets 40% of its seekers go up ladders
 //!   instead of the 25% everyone draws; 41% against 11% with the old book);
 //! - jail_rehab: prisoners "Armory break" (prisoners won 32% against 11%);
-//! - bb_aztec: builders "West base" (the plan's base built in 35 of 35 rounds, builders 57% against 49%);
 //! - br_valley: squads "Spread drops" (squads land on the map's drops and follow their routes; neutral). Its 8 drops
 //!   are more groups than the Tactics editor makes: gm_battleroyale reads squads plans itself (16 groups at most).
 //! - br_port: squads "Spread drops" (the harbor map's own drops, maps-src/br_port/br_port.mode.lsp; the same squads
@@ -18,7 +17,6 @@
 
 /// (map, the book)
 pub const BOOKS: &[(&str, &str)] = &[
-    ("bb_aztec", include_str!("modebooks/bb_aztec.lsp")),
     ("br_port", include_str!("modebooks/br_port.lsp")),
     ("br_valley", include_str!("modebooks/br_valley.lsp")),
     ("hns_2k12", include_str!("modebooks/hns_2k12.lsp")),
@@ -47,7 +45,7 @@ mod tests {
 
     #[test]
     fn every_mode_book_is_a_good_tactics_file_for_its_mode() {
-        assert_eq!(BOOKS.len(), 6);
+        assert_eq!(BOOKS.len(), 5);
         for (map, text) in BOOKS {
             assert!(text.is_ascii(), "{map}");
             let (t, skipped) = format::parse(text).unwrap_or_else(|e| panic!("{map}: {e}"));
@@ -83,7 +81,9 @@ mod tests {
         assert_eq!(climb("hns_2k12"), ["40"]);
         assert!(climb("hns_floppytown").is_empty());
         assert_eq!(sides("jail_rehab"), ["prisoners"]);
-        assert_eq!(sides("bb_aztec"), ["builders"]);
+        // (bb_aztec's "West base" went in 2.0.1: it put the bots' base in the same place every round, for no gain - 57%
+        // against 49%, both in the band - and it was walled shut less often; gm_botbuild picks among its own bases)
+        assert!(BOOKS.iter().all(|b| b.0 != "bb_aztec"));
         assert_eq!(sides("br_valley"), ["squads"]);
         assert_eq!(sides("br_port"), ["squads"]);
         assert_eq!(file_name("hns_2k12"), "maps/hns_2k12.mode.lsp");

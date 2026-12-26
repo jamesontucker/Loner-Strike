@@ -65,7 +65,7 @@ plan name in a book or finish is ignored. Unknown settings and lines are skipped
 ### Modes
 The app ships a plan book for some of these modes' maps (app/src-tauri/src/tools/tactics/modebooks/, each A/B tested
 as below): hns_floppytown (hiders "Spread roofs", seekers "Two up top"), hns_2k12 (seekers "South sweep"), jail_rehab
-(prisoners "Armory break"), bb_aztec (builders "West base") and br_valley (squads "Spread drops"). hns_floppytown's two
+(prisoners "Armory break") and br_valley (squads "Spread drops"); bb_aztec's builders book ("West base") went in 2.0.1 - the same base every round, no gain in the A/B test below. hns_floppytown's two
 together, as shipped (2026-12-12, PC, c10 brain, 10 bots, timescale 2, 40-minute arms side by side, 2 each): seekers 44% +- 6
 (64 rounds) against 57% +- 6 (68) with no book; falls to death 0.05 a round. Setup writes each
 beside the map as `maps/<map>.mode.lsp` (core-configs, in the core's hash, so updates bring new versions); gm_tactics

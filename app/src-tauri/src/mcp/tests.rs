@@ -1700,6 +1700,13 @@ async fn settings_tools_follow_the_table() {
     assert_eq!((s["cvar"].as_str(), s["scope"].as_str(), s["page"].as_str()), (Some("gm_botbuild_per_base"), Some("per mode"), Some("rules")));
     assert_eq!(s["modes"], json!(["basebuilder"]));
     assert_eq!(s["choices"][0], json!({"value": "0", "label": "No limit"}));
+    // (the bot bases' way in and second walls, the same way: Base Builder's only)
+    for (cvar, first) in [("gm_botbuild_doors", json!({"value": "mixed", "label": "Mixed"})), ("gm_botbuild_layered", json!({"value": "35", "label": "Sometimes"}))] {
+        let v: Value = serde_json::from_str(&text(&call_tool(&t0, "settings_list", json!({"search": cvar})).await)).unwrap();
+        let s = v["settings"].as_array().unwrap().iter().find(|s| s["cvar"] == cvar).unwrap_or_else(|| panic!("{cvar}"));
+        assert_eq!(s["modes"], json!(["basebuilder"]), "{cvar}");
+        assert_eq!(s["choices"][0], first, "{cvar}");
+    }
     // (the test app has no saved-settings page: what counts is the call it got)
     let _ = call_tool(&on, "settings_set", json!({"cvar": "gm_botbuild_per_base", "value": "2", "where": "saved", "mode": "basebuilder"})).await;
     assert!(on.calls.lock().unwrap().iter().any(|c| c.starts_with("POST /api/app/saved-settings ") && c.contains(r#""cvar":"gm_botbuild_per_base""#) && c.contains(r#""value":"2""#)));

@@ -364,7 +364,7 @@ public buildingBuild(id){
 stock bool:cloneAllowed(){
 	if( engfunc(EngFunc_NumberOfEntities) >= maxEnts - BB_EDICT_HEADROOM ) return false;
 	new count;
-	for(new ent=maxPlayers+1; ent<maxEnts; ent ++){
+	for(new ent=firstWorldEnt(); ent<maxEnts; ent ++){
 		if( pev_valid(ent) && getLock(ent) == 3 && ++count >= BB_MAX_CLONES ) return false;
 	}
 	return true;
@@ -443,6 +443,12 @@ stock setOwner(ent,id)		set_pev(ent, pev_iuser1, id);
 stock getOwner(ent)		return pev(ent, pev_iuser1);		
 stock delOwner(ent)		set_pev(ent, pev_iuser1, 0);
 
+// Loner-Strike fix: the first entity after the player slots. The loops over the map's blocks started at
+// a fixed 33 (maxPlayers), so on a server with fewer than 32 slots the blocks numbered from maxplayers+1
+// to 32 were never reset at a new round: they stayed where the last round put them, still owned by the
+// player who moved them, and nobody else could take them
+stock firstWorldEnt()		return get_maxplayers() + 1;
+
 stock setLastMover(ent,id)	set_pev(ent, pev_iuser2, id);
 stock getLastMover(ent)		return pev(ent, pev_iuser2);
 stock delLastMover(ent)		set_pev(ent, pev_iuser2, 0); 
@@ -477,7 +483,7 @@ public resetBlocks(){
 
 	new szClass[10], szTarget[10];
 	new Float:fOrigin[3];		
-	for(new ent=maxPlayers; ent < maxEnts;ent ++){
+	for(new ent=firstWorldEnt(); ent < maxEnts;ent ++){
 		 
 		if( !pev_valid(ent) ) continue;
 		if( ent == gBarrier )  continue;
@@ -509,7 +515,7 @@ public resetBlocks(){
 public removeNotUsedBlock(){
 
 	new szClass[10], szTarget[10];
-	for(new ent=maxPlayers; ent<maxEnts;ent ++){
+	for(new ent=firstWorldEnt(); ent<maxEnts;ent ++){
 		
 		if( !pev_valid(ent) ) continue;
 		if( ent == gBarrier )  continue;

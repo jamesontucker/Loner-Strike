@@ -59,6 +59,9 @@
 
 #define SBK        8                                   // gm_botbuild's candidate slots from here are saved bases
 #define SB_MAX     16
+#define TW_I        (SB_MAX - 1)                       // the round's tower, as a saved base
+#define TW_B        (SB_MAX - 2)                       // its boost, a second way up
+#define SB_SAVED    (SB_MAX - 2)                       // the saved bases people keep: the two slots above are the tower's
 #define SB_ALL     (SB_MAX + MAX_ACT)                 // (after the saved ones: the hard doors of the bots' own bases, one a slot)
 #define SB_BLK     64
 #define SB_WAY     16
@@ -98,7 +101,10 @@ new Float:g_RpTurn[MAX_ACT]                             // the next zombie's tur
 new g_RpDone[MAX_ACT][2], g_RpTries[MAX_ACT][2]        // (the log) tries and successes: zombies, builders
 new g_SbBad, bool:g_SbFull                             // lines left out of the player's own file; it had more than fit
 new g_SbDir_[128], g_SbMap[64]
-new g_pSaved, g_pHard, g_pZTry
+new g_pSaved, g_pHard, g_pZTry, g_pDoors
+// each base's way in this round (DK_HARD unless drawn: a base made after the build's start keeps the hard door)
+enum { DK_HARD, DK_PLAIN, DK_CRAWL, DK_JUMP, DK_TOWER }
+new g_DoorKind[MAX_ACT]
 
 // ---- this round
 enum { I_TODO, I_SKIP }
@@ -144,6 +150,11 @@ sb_init()
 	g_pSaved = register_cvar("gm_botbuild_saved", "1")
 	// (the bots' own bases: a door to crouch-jump through, 0: a plain gap)
 	g_pHard = register_cvar("gm_botbuild_harddoor", "1")
+	// (with it on, each base's way in is drawn as people build theirs: mixed (the default), or one kind every round -
+	// hard (a sill to crouch-jump, a lid over it), plain (a gap), crawl (a lid at crouch height, no sill), jump (the sill
+	// alone); or four weights in that order: plain hard crawl jump. The same base every round with the same hard door
+	// was what people saw of the bots. On the Rules page)
+	g_pDoors = register_cvar("gm_botbuild_doors", "mixed")
 	// (how often of 100 a zombie bot makes a way in like that, the least skilled; 4 more a step of skill)
 	g_pZTry = register_cvar("gm_botbuild_zombie_try", "5")
 	register_clcmd("ls_bases", "cmd_bases")
@@ -317,9 +328,9 @@ sb_load(bool:ours, bool:play = false)
 			if (open)
 				sb_keep()
 			open = false
-			if (g_SbN >= SB_MAX)
+			if (g_SbN >= SB_SAVED)
 			{
-				log_amx("[botbuild] more than %d saved bases: the rest of %s is left out", SB_MAX, path)
+				log_amx("[botbuild] more than %d saved bases: the rest of %s is left out", SB_SAVED, path)
 				if (!ours)
 					g_SbFull = true
 				break
@@ -1023,9 +1034,9 @@ sb_save(id, bool:near)
 		sb_say(id, "BBS_BUILDER")
 		return
 	}
-	if (g_SbN >= SB_MAX)
+	if (g_SbN >= SB_SAVED)
 	{
-		sb_say(id, "BBS_FULL", SB_MAX)
+		sb_say(id, "BBS_FULL", SB_SAVED)
 		return
 	}
 	if (sb_collect(id, near) < MIN_BLK)
@@ -1086,7 +1097,7 @@ sb_saved(bool:closed)
 	// (no way in found, or too twisted a one: kept all the same - the saver shows it)
 	if (!g_SfOpN || g_SvWayN < 2)
 		g_SvWayN = g_SfOpN = 0
-	if (g_SbN >= SB_MAX)
+	if (g_SbN >= SB_SAVED)
 		return
 	dbg("felt out: %s, %d opening(s), %d points, way of %d", closed ? "shut" : "open", g_SfOpN, g_SfN, g_SvWayN)
 	new i = g_SbN
@@ -2669,6 +2680,20 @@ sb_replay_off(id)
 // Somebody's on the way in already
 bool:sb_taken(s)
 {
+	// (a tower's stair in the fight: zombies go up it in a line, as people rush one - one at a time, each one alone on
+	// top with all the builders, a tower never fell: aztec, builders 11 of 11 with zombies up it 23 times)
+	if (bb_game() && tw_slot(s))
+	{
+		new n, Float:now = get_gametime()
+		for (new p = 1; p <= MaxClients; p++)
+			if (g_RpBase[p] >= 0 && g_RpSlot[p] == s && get_user_team(p) == USER_ZOMBIE)
+			{
+				if (now - g_RpAt[p] < 0.7)
+					return true
+				n++
+			}
+		return n >= 4
+	}
 	if (bb_game() && get_gametime() < g_RpTurn[s])
 		return true
 	for (new p = 1; p <= MaxClients; p++)
@@ -2953,7 +2978,12 @@ public sb_prethink(id)
 				if (sb_shown(g_Act[s]) && dist2d(at, g_SbP[sb_idx(s)][g_SbPN[sb_idx(s)] / 2]) < 170.0)
 					g_NoHop[id] = now + 0.5
 			for (new s = 0; s < g_ActN; s++)
-				if (sb_shown(g_Act[s]) && sb_try(id, s, get_pcvar_num(g_pZTry) + bot_skill(id) * 4))
+				if (sb_shown(g_Act[s]) && sb_try(id, s, sb_of(g_Act[s]) == TW_I ? tw_chance(id) : sb_is(g_Act[s]) || g_DoorKind[s] != DK_CRAWL ? get_pcvar_num(g_pZTry) + bot_skill(id) * 4
+					// (a crawl door takes no knack, only nerve: some make it, one at a time and crouched - the builders' shots
+					// are what keeps it. With the hard door's few in 100 none came through in a round; at 40 + 8 a skill step
+					// street's zombie bots came in by it first in 5 crawl-door rounds of 8, the round over in 40-130 s. It
+					// moves with the balance's hard-door tries: inferno's builders won every round with the damage at its floor)
+					: min(95, 20 + get_pcvar_num(g_pZTry) + bot_skill(id) * 6)))
 					break
 		}
 		return FMRES_IGNORED
@@ -3052,8 +3082,8 @@ sb_replay_frame(id)
 	if (g_SbPN[i] < 2 || (g_RpMiss[id] >= 0 && t >= g_RpMiss[id]) || t >= g_SbPN[i] - 1)
 	{
 		new bool:in = t >= g_SbPN[i] - 1 && sb_in(i, me)
-		dbg("%d: way in, slot %d: %s at step %.0f of %d, at %.0f %.0f %.0f%s", id, g_RpSlot[id], in ? "in" : g_RpMiss[id] >= 0 ? "missed" : "through, not in", t, g_SbPN[i], me[0], me[1], me[2],
-			get_user_team(id) == USER_ZOMBIE ? " (zombie)" : "")
+		dbg("%d: way in, slot %d: %s at step %.0f of %d, at %.0f %.0f %.0f%s%s", id, g_RpSlot[id], in ? "in" : g_RpMiss[id] >= 0 ? "missed" : "through, not in", t, g_SbPN[i], me[0], me[1], me[2],
+			get_user_team(id) == USER_ZOMBIE ? " (zombie)" : "", i == TW_B ? " (boosted)" : i == TW_I ? " (tower stair)" : "")
 		if (get_user_team(id) == USER_HUMAN)
 			g_RpFails[id]++
 		if (in && get_user_team(id) == USER_HUMAN)
@@ -3512,7 +3542,66 @@ help_found(bool:closed)
 
 #define SILL 56.0
 #define SLOT 45.0
-new bool:g_HdTried[MAX_ACT], bool:g_HdLid[MAX_ACT], Float:g_HdTop[MAX_ACT], Float:g_HdCeil[MAX_ACT]
+// (a crawl door: the lid's underside over the floor - a crouching player is 36, people leave a few more)
+#define CRAWL_LID 46.0
+new bool:g_HdTried[MAX_ACT], bool:g_HdLid[MAX_ACT], Float:g_HdTop[MAX_ACT], Float:g_HdCeil[MAX_ACT], Float:g_HdFloor[MAX_ACT]
+new const DK_NAME[][] = { "a hard door", "a plain door", "a crawl door", "a jump door", "a tower" }
+
+// The way in a base gets this round: drawn by gm_botbuild_doors' weights (plain, hard, crawl, jump)
+door_draw(bool:tower = false)
+{
+	new txt[48], w[5], arg[8], at = 0, sum
+	get_pcvar_string(g_pDoors, txt, charsmax(txt))
+	trim(txt)
+	// (mixed: crawl and plain doors' rounds went to the zombies more often than hard doors' - 5 of 17 and 2 of 8 for the
+	// builders on aztec and street, the hard door 12 of 19 - so fewer plain gaps than people make)
+	// (the fifth: a tower instead of walls - drawn as the base is picked, tw_plan; a base that can't have one draws again
+	// among the doors)
+	static const NAMED[][] = { "mixed", "plain", "hard", "crawl", "jump", "tower" }
+	static const NAMEDW[][] = { "10 40 25 15 10", "100 0 0 0 0", "0 100 0 0 0", "0 0 100 0 0", "0 0 0 100 0", "0 0 0 0 100" }
+	new bool:mixed = equali(txt, "mixed") != 0
+	for (new k = 0; k < sizeof NAMED; k++)
+		if (equali(txt, NAMED[k]))
+			copy(txt, charsmax(txt), NAMEDW[k])
+	for (new k = 0; k < 5; k++)
+	{
+		at = at >= 0 ? argparse(txt, at, arg, charsmax(arg)) : -1
+		w[k] = at >= 0 ? max(0, str_to_num(arg)) : 0
+	}
+	if (!tower)
+		w[4] = 0
+	// (mixed goes with the map's balance, with the balance on: where the builders win most rounds more plain gaps and fewer
+	// hard doors, where the zombies do the other way and fewer crawl doors - the bases that fell most often: builders won
+	// 2 of 11 crawl-door rounds on aztec, 0 of 8 on street, and inferno's builders 17 rounds in 24 with the damage at its
+	// floor)
+	if (mixed && get_pcvar_num(g_pAdapt))
+	{
+		new Float:f = floatclamp((g_AdRate - 0.5) / 0.25, -1.0, 1.0)
+		// (and with the bots' damage near its top - the balance nearly out of room to help the builders - as when the
+		// zombies win most: aztec and street ran at 4.7-5 of 6 with the doors drawn)
+		new Float:dmg = get_cvar_float("bb_bot_damage")
+		if (dmg > 4.5)
+			f = floatmin(f, -floatclamp(dmg - 4.5, 0.0, 1.0))
+		w[0] = floatround(w[0] * floatmax(0.0, 1.0 + 2.0 * f))
+		w[1] = floatround(w[1] * (1.0 - 0.5 * f))
+		w[4] = floatround(w[4] * (1.0 - 0.5 * f))
+		if (f < 0.0)
+			w[2] = floatround(w[2] * floatmax(0.25, 1.0 + f))
+	}
+	for (new k = 0; k < 5; k++)
+		sum += w[k]
+	if (sum <= 0)
+		return DK_HARD
+	new r = random(sum)
+	static const KIND[] = { DK_PLAIN, DK_HARD, DK_CRAWL, DK_JUMP, DK_TOWER }
+	for (new k = 0; k < 5; k++)
+	{
+		if (r < w[k])
+			return KIND[k]
+		r -= w[k]
+	}
+	return DK_HARD
+}
 
 hd_reset(s)
 {
@@ -3567,6 +3656,30 @@ hd_plan(s)
 		if (sf_hull(p, q, f))
 			ceil = floatmin(ceil, p[2] + 120.0 * f + 18.0)
 	}
+	g_HdFloor[s] = out[2]
+	g_HdCeil[s] = ceil
+	vec_copy(in, g_SbIn[i])
+	vec_copy(out, g_SbWay[i][0])
+	// (a crawl door: one block, its underside at crouch height, no sill - a doorway already lower than that is left plain)
+	if (g_DoorKind[s] == DK_CRAWL)
+	{
+		if (ceil - out[2] < CRAWL_LID + 20.0)
+		{
+			dbg("crawl door, slot %d: the doorway's too low for a lid (%.0f)", s, ceil - out[2])
+			g_DoorKind[s] = DK_PLAIN
+			return
+		}
+		g_HdTop[s] = out[2]
+		// (and a second lid further out: a tunnel two blocks deep. With one, a zombie crouched at its mouth was a
+		// knife's reach from the builders inside - on aztec and street they were knifed before any zombie got in)
+		if (hd_choose(s, 0))
+		{
+			g_SbBN[i] = 1
+			if (hd_choose(s, 1))
+				g_SbBN[i] = 2
+		}
+		return
+	}
 	new Float:top = floatmin(out[2] + SILL, ceil - 38.5), Float:room = ceil - top
 	if (top < out[2] + 40.0)
 	{
@@ -3574,15 +3687,12 @@ hd_plan(s)
 		nohd_note(g_Act[s], false)
 		return
 	}
-	vec_copy(in, g_SbIn[i])
-	vec_copy(out, g_SbWay[i][0])
 	g_HdTop[s] = top
-	g_HdCeil[s] = ceil
 	if (hd_choose(s, 0))
 	{
 		g_SbBN[i] = 1
-		// (a low ceiling is the second one)
-		if (room >= 60.0 && hd_choose(s, 1))
+		// (a low ceiling is the second one; a jump door has none)
+		if (room >= 60.0 && g_DoorKind[s] != DK_JUMP && hd_choose(s, 1))
 			g_SbBN[i] = 2
 	}
 }
@@ -3595,14 +3705,18 @@ bool:hd_choose(s, t)
 		if (g_H[s][o][c] < 0.0)
 			gap++
 	new al = g_OpAxis[k][o] == 0 ? 0 : 1, ac = 1 - al, Float:best = 99999.0
+	new bool:crawl = g_DoorKind[s] == DK_CRAWL, Float:lidRoom = g_HdCeil[s] - (g_HdFloor[s] + CRAWL_LID)
 	for (new b = 0; b < g_BN; b++)
 	{
 		if (b == g_SbB[s][1 - t] || !sb_free(b, 0) || g_BSize[b][al] < gap * CELL + 8.0 || g_BSize[b][al] > 320.0 || g_BSize[b][ac] > 96.0
-			|| (t == 0 && g_BSize[b][2] < 40.0))
+			|| (t == 0 && !crawl && g_BSize[b][2] < 40.0) || (crawl && (g_BSize[b][2] < 20.0 || g_BSize[b][2] > lidRoom)))
 			continue
 		new Float:c[3]
 		block_center(b, c)
 		new Float:v = get_distance_f(c, g_Center[k]) + floatabs(c[2] - g_Center[k][2]) * 2.0 + floatabs(g_BSize[b][al] - 110.0) + g_BSize[b][ac] * 2.0
+		// (a crawl door's lid: the taller the better - less of the gap over it left open)
+		if (crawl)
+			v -= g_BSize[b][2] * 2.0
 		if (v < best)
 		{
 			best = v
@@ -3611,15 +3725,17 @@ bool:hd_choose(s, t)
 	}
 	if (use < 0)
 	{
-		dbg("hard door, slot %d: no block for its %s", s, t ? "lid" : "sill")
+		dbg("%s, slot %d: no block for its %s", DK_NAME[g_DoorKind[s]][2], s, t || crawl ? "lid" : "sill")
 		return false
 	}
 	new was = g_S, Float:at[3], Float:face = t ? g_SbSz[i][0][ac] : g_BSize[use][ac]
 	g_S = s
 	// (the sill stands out from the line, the lid a little further still)
-	op_point(o, door_mid(), t ? -(face + 12.0) + g_BSize[use][ac] * 0.5 : -face * 0.5, at)
+	op_point(o, door_mid(), crawl && t ? -(face + g_BSize[use][ac] * 0.5) : t ? -(face + 12.0) + g_BSize[use][ac] * 0.5 : -face * 0.5, at)
 	g_S = was
 	at[2] = t ? g_HdTop[s] + SLOT + g_BSize[use][2] * 0.5 : g_HdTop[s] - g_BSize[use][2] * 0.5
+	if (crawl)
+		at[2] = g_HdFloor[s] + CRAWL_LID + g_BSize[use][2] * 0.5
 	vec_copy(at, g_SbAt[i][t])
 	vec_copy(g_BSize[use], g_SbSz[i][t])
 	g_SbM[i][t] = sb_model(g_BEnt[use])
@@ -3638,7 +3754,14 @@ hd_reserve()
 	blocks_off()
 	for (g_S = 0; g_S < g_ActN; g_S++)
 	{
+		g_DoorKind[g_S] = DK_HARD
 		if (sb_is(g_Act[g_S]) || g_Act[g_S] == HELPK || g_DoorOp[g_S] < 0)
+			continue
+		g_DoorKind[g_S] = door_draw()
+		if (g_DoorKind[g_S] == DK_TOWER)
+			g_DoorKind[g_S] = DK_HARD
+		log_amx("[botbuild] base %d this round: %s", g_Act[g_S], DK_NAME[g_DoorKind[g_S]])
+		if (g_DoorKind[g_S] == DK_PLAIN)
 			continue
 		hd_plan(g_S)
 		for (new t = 0; t < g_SbBN[SB_MAX + g_S]; t++)
@@ -3655,7 +3778,7 @@ hd_reserve()
 bool:hd_due(Float:now)
 {
 	new s = g_S, k = g_Act[s], i = SB_MAX + s, Float:left = g_BuildEnd - now
-	if (!get_pcvar_num(g_pHard) || k < 0 || sb_is(k) || k == HELPK || g_DoorOp[s] < 0 || left < 9.0 || left > 52.0)
+	if (!get_pcvar_num(g_pHard) || k < 0 || sb_is(k) || k == HELPK || g_DoorOp[s] < 0 || left < 9.0 || left > 52.0 || g_DoorKind[s] == DK_PLAIN)
 		return false
 	if (!g_HdTried[s])
 		return true
@@ -3740,6 +3863,17 @@ hd_off_sill(id, Float:now, bool:builder = false)
 		new i = SB_MAX + s
 		if (sb_is(g_Act[s]) || g_Act[s] == HELPK || !g_SbBN[i] || sb_idx(s) != i || !g_SbPN[i])
 			continue
+		// (a crawl door: a builder under its lid - in the doorway, out past the wall's line - back in. One standing
+		// there can't get under the lid and is knifed from outside; it dies, its blocks go with it, and the zombies
+		// walked in through the holes: aztec, 9 of 11 builders killed before any zombie got in stood there)
+		if (g_DoorKind[s] == DK_CRAWL)
+		{
+			if (!builder || !sb_placed(s, 0) || floatabs(me[0] - g_SbAt[i][0][0]) > g_SbSz[i][0][0] * 0.5 + 20.0
+				|| floatabs(me[1] - g_SbAt[i][0][1]) > g_SbSz[i][0][1] * 0.5 + 20.0 || me[2] > g_SbAt[i][0][2] + 20.0)
+				continue
+			hd_push(id, i, now, true, s)
+			return
+		}
 		new Float:top = g_SbAt[i][0][2] + g_SbSz[i][0][2] * 0.5
 		if (floatabs(me[0] - g_SbAt[i][0][0]) > g_SbSz[i][0][0] * 0.5 + 16.0 || floatabs(me[1] - g_SbAt[i][0][1]) > g_SbSz[i][0][1] * 0.5 + 16.0
 			|| me[2] < top + 8.0 || me[2] > top + 80.0 || !sb_placed(s, 0))
@@ -3755,32 +3889,40 @@ hd_off_sill(id, Float:now, bool:builder = false)
 			if (sill < 0 || get_tr2(0, TR_pHit) != g_BEnt[sill])
 				continue
 		}
-		new Float:v[3], Float:l
-		for (new j = 0; j < 2; j++)
-		{
-			v[j] = g_SbWay[i][0][j] - g_SbIn[i][j]
-			l += v[j] * v[j]
-		}
-		l = floatsqroot(l)
-		if (l < 1.0)
-			continue
-		new Float:o[2] = { 0.0, 0.0 }
-		for (new j = 0; j < 2; j++)
-			o[j] = v[j] / l * (builder ? -250.0 : 250.0)
-		pev(id, pev_velocity, v)
-		v[0] = o[0]
-		v[1] = o[1]
-		v[2] = floatmin(v[2], 0.0)
-		set_pev(id, pev_velocity, v)
-		g_NoHop[id] = now + 1.0
-		static Float:said[33]
-		if (now > said[id])
-		{
-			said[id] = now + 2.0
-			dbg("%s %d off the sill of base %d's hard door%s", builder ? "builder" : "zombie", id, g_Act[s], builder ? ", back in" : " (no try got it there)")
-		}
-		return
+		if (hd_push(id, i, now, builder, s))
+			return
 	}
+}
+
+// Off a door's sill or out of its doorway: in for a builder, out for a zombie (false: no way to tell which way)
+bool:hd_push(id, i, Float:now, bool:builder, s)
+{
+	new Float:v[3], Float:l
+	for (new j = 0; j < 2; j++)
+	{
+		v[j] = g_SbWay[i][0][j] - g_SbIn[i][j]
+		l += v[j] * v[j]
+	}
+	l = floatsqroot(l)
+	if (l < 1.0)
+		return false
+	new Float:o[2] = { 0.0, 0.0 }
+	for (new j = 0; j < 2; j++)
+		o[j] = v[j] / l * (builder ? -250.0 : 250.0)
+	pev(id, pev_velocity, v)
+	v[0] = o[0]
+	v[1] = o[1]
+	v[2] = floatmin(v[2], 0.0)
+	set_pev(id, pev_velocity, v)
+	g_NoHop[id] = now + 1.0
+	static Float:said[33]
+	if (now > said[id])
+	{
+		said[id] = now + 2.0
+		dbg("%s %d off the %s of base %d's %s%s", builder ? "builder" : "zombie", id, g_DoorKind[s] == DK_CRAWL ? "doorway" : "sill", g_Act[s], DK_NAME[g_DoorKind[s]][2],
+			builder ? ", back in" : " (no try got it there)")
+	}
+	return true
 }
 
 hd_home(s, t)
@@ -3802,11 +3944,34 @@ hd_finish()
 		return
 	new bool:sill = sb_placed(s, 0)
 	g_HdLid[s] = g_SbBN[i] > 1 && sb_placed(s, 1)
+	// (a crawl door's one block is its lid: the way under it, or out of the door again)
+	if (g_DoorKind[s] == DK_CRAWL)
+	{
+		if (sill && hd_way(s))
+		{
+			log_amx("[botbuild] base %d has a crawl door%s", g_Act[s], g_HdLid[s] ? ", two blocks deep" : "")
+			return
+		}
+		if (sill && g_HdLid[s])
+		{
+			hd_home(s, 1)
+			g_HdLid[s] = false
+			if (hd_way(s))
+			{
+				log_amx("[botbuild] base %d has a crawl door (the second lid didn't fit)", g_Act[s])
+				return
+			}
+		}
+		hd_home(s, 0)
+		g_SbPN[i] = 0
+		log_amx("[botbuild] base %d: no crawl door (%s), a plain one", g_Act[s], sill ? "nobody could get under it" : "its block didn't get there")
+		return
+	}
 	if (sill)
 	{
 		if (hd_way(s))
 		{
-			log_amx("[botbuild] base %d has a hard door%s", g_Act[s], g_HdLid[s] ? ", with a lid" : "")
+			log_amx("[botbuild] base %d has %s%s", g_Act[s], DK_NAME[g_DoorKind[s]], g_HdLid[s] ? ", with a lid" : "")
 			nohd_note(g_Act[s], true)
 			return
 		}
@@ -3840,9 +4005,47 @@ hd_add(s, Float:across, Float:z, f)
 	g_SbPN[i]++
 }
 
+// A crawl door's way: up to it, crouched under the lid, up again inside
+bool:hd_way_crawl(s)
+{
+	new i = SB_MAX + s, al = 1 - (g_OpAxis[g_Act[s]][g_DoorOp[s]] == 0 ? 0 : 1)
+	new Float:out[3], Float:in[3], Float:f, Float:face = g_SbSz[i][0][al] + (g_HdLid[s] ? g_SbSz[i][1][al] : 0.0)
+	g_SbPN[i] = 0
+	blocks_off()
+	new bool:fo = hd_floor(-(face + 24.0), out), bool:fi = hd_floor(64.0, in)
+	blocks_on()
+	if (!fo)
+		out[2] = g_SbWay[i][0][2]
+	if (!fi)
+		in[2] = g_SbIn[i][2]
+	if ((!fo && g_SbWay[i][0][2] == 0.0) || (!fi && g_SbIn[i][2] == 0.0))
+		return false
+	new Float:at, Float:from = -(face + 26.0), Float:to = 40.0
+	for (at = -(face + 70.0); at < from; at += 11.0)
+		hd_add(s, at, out[2] + 36.5, 6)
+	for (at = from; at < to; at += 4.0)
+		hd_add(s, at, out[2] + (in[2] - out[2]) * (at - from) / (to - from) + 18.5, 7)
+	for (at = to; at <= 76.0; at += 11.0)
+		hd_add(s, at, in[2] + 36.5, 6)
+	for (new w = 1; w < g_SbPN[i]; w++)
+	{
+		if (!(g_SbPF[i][w] & 1) || !(g_SbPF[i][w - 1] & 1))
+			continue
+		if (!sf_hull(g_SbP[i][w - 1], g_SbP[i][w], f) || f < 1.0)
+		{
+			dbg("crawl door, slot %d: stopped at step %d of %d, %.0f %.0f %.0f", s, w, g_SbPN[i], g_SbP[i][w][0], g_SbP[i][w][1], g_SbP[i][w][2])
+			g_SbPN[i] = 0
+			return false
+		}
+	}
+	return true
+}
+
 // The way over: up to it, up in the air and crouched, over, down
 bool:hd_way(s)
 {
+	if (g_DoorKind[s] == DK_CRAWL)
+		return hd_way_crawl(s)
 	new i = SB_MAX + s, al = 1 - (g_OpAxis[g_Act[s]][g_DoorOp[s]] == 0 ? 0 : 1)
 	new Float:out[3], Float:in[3], Float:f
 	g_SbPN[i] = 0
@@ -3958,7 +4161,8 @@ sb_check()
 		if (!g_SbChecked[s] && g_SfKind == SF_IDLE && g_SbRoom[i] && (!left || g_BuildEnd - now < 30.0))
 		{
 			g_SbChecked[s] = true
-			sb_feel(s, SF_CHECK)
+			if (i != TW_I)
+				sb_feel(s, SF_CHECK)
 		}
 	}
 }
@@ -4097,6 +4301,8 @@ sb_next_final()
 		if (!g_SbFinal[s])
 			continue
 		g_SbFinal[s] = false
+		if (sb_of(g_Act[s]) == TW_I)
+			continue
 		if (sb_is(g_Act[s]) ? sb_feel(s, SF_FINAL) : own_feel(s, SF_FINAL))
 			return
 	}
@@ -4285,7 +4491,7 @@ public cmd_bases_test()
 		server_print("[botbuild] gm_bases_test show: ^"%s^" %d steps, written %d", g_SbName[i], n, sb_write())
 		return PLUGIN_HANDLED
 	}
-	if (!g_ActN || g_SfKind != SF_IDLE || g_SbN >= SB_MAX || g_SbFull)
+	if (!g_ActN || g_SfKind != SF_IDLE || g_SbN >= SB_SAVED || g_SbFull)
 	{
 		server_print("[botbuild] gm_bases_test: not now")
 		return PLUGIN_HANDLED
