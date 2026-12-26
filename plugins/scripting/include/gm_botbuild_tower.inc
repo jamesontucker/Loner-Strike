@@ -27,7 +27,7 @@ new Float:g_TwTop, Float:g_TwFloor, bool:g_TwBoostOk, Float:g_TwBoost[3]
 // in another 36-108 aside - off the edge: 4 of 5 falls with it held still and no zombie near)
 #define TW_CELLS 36
 new Float:g_TwCell[TW_CELLS][3], g_TwCellN, g_TwCellOf[33] = { -1, ... }, bool:g_TwWalk[33], Float:g_TwWalkUntil[33]
-new g_TwHelper, Float:g_TwHelperAt, g_TwFalls, bool:g_TwOn[33], Float:g_TwOnAt[33], g_TwOnSt[33], Float:g_TwOnV[33], Float:g_TwOnZ[33]
+new g_TwHelper, Float:g_TwHelperAt, g_TwFalls, bool:g_TwOn[33], Float:g_TwOnAt[33], g_TwOnSt[33], Float:g_TwOnV[33], Float:g_TwOnZ[33], Float:g_TwOnHp[33]
 
 // the round's free blocks, at home
 new g_TwE[MAX_BLK], Float:g_TwSz[MAX_BLK][3], Float:g_TwC[MAX_BLK][3], g_TwN
@@ -629,6 +629,7 @@ tw_falls(Float:now)
 			g_TwOn[id] = true
 			g_TwOnAt[id] = now
 			g_TwOnSt[id] = botnav_status(id)
+			pev(id, pev_health, g_TwOnHp[id])
 			g_TwOnV[id] = floatsqroot(v[0] * v[0] + v[1] * v[1])
 			// (the nearest zombie then: one on the top with it, a push)
 			g_TwOnZ[id] = 9999.0
@@ -645,9 +646,12 @@ tw_falls(Float:now)
 		{
 			g_TwOn[id] = false
 			g_TwFalls++
-			log_amx("[botbuild] tower: builder %d fell off at %.0f %.0f %.0f (%d this round; on top %.1f s before: held %d, moving %.0f, nearest zombie %.0f, way %d) - %s",
-				id, p[0], p[1], p[2], g_TwFalls, now - g_TwOnAt[id], g_TwOnSt[id] == BN_HOLD, g_TwOnV[id], g_TwOnZ[id], g_RpBase[id],
-				g_TwOnZ[id] < 150.0 ? "a zombie by it" : "by itself")
+			// (hit as it went: a zombie's knife or a shot knocks a player back - knocked off)
+			new Float:hp
+			pev(id, pev_health, hp)
+			log_amx("[botbuild] tower: builder %d fell off at %.0f %.0f %.0f (%d this round; on top %.1f s before: held %d, moving %.0f, nearest zombie %.0f, way %d, hurt %.0f) - %s",
+				id, p[0], p[1], p[2], g_TwFalls, now - g_TwOnAt[id], g_TwOnSt[id] == BN_HOLD, g_TwOnV[id], g_TwOnZ[id], g_RpBase[id], g_TwOnHp[id] - hp,
+				g_TwOnHp[id] - hp > 0.5 ? "knocked off" : g_TwOnZ[id] < 150.0 ? "a zombie by it" : "by itself")
 		}
 	}
 }
