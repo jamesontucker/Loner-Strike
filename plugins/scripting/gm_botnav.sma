@@ -3165,7 +3165,9 @@ public fw_postthink(id)
 	if (hp < g_LastHp[id])
 		g_HurtAt[id] = get_gametime()
 	g_LastHp[id] = hp
-	if (g_Jumps > 0 && g_Loaded)
+	// (modes on jumps by skill only: Hide and Seek has its own rule for what its seekers have seen, and its balance
+	// is tuned on it - with everyone's own jumps counted too its seekers won 76% on hns_floppytown, 57% without)
+	if (g_Jumps > 0 && g_Loaded && get_pcvar_num(g_pJumps))
 		people_jump(id)
 	// (taken up a ladder it hung on and off its top: stood there a moment, not run on - off the far side of a narrow roof
 	// at hns_floppytown's and hns_2k12's ladders, 350-400 down)
