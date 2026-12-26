@@ -252,6 +252,8 @@ new g_LadFailUp[MAX_LADLINKS], g_LadFailDown[MAX_LADLINKS]
 new bool:g_LadVerbose                             // (botnav_ladders: say what each ladder found)
 new Float:g_WpAt[33]                                         // when the bot set off for its waypoint
 new g_pDebug
+#define TRAP_COST 4000.0
+new bool:g_Trap[MAX_AREAS], g_RouteGoal = -1
 #define MAX_RIDGES 4096
 new g_RidgeA[MAX_RIDGES], g_RidgeB[MAX_RIDGES], g_Ridges, bool:g_RidgeArea[MAX_AREAS]
 new g_RFirst[MAX_AREAS + 1], g_RList[MAX_RIDGES * 2]    // (each area's partners over a low wall)
@@ -329,6 +331,7 @@ public plugin_cfg()
 		link_ridges()
 	}
 	link_ladders()
+	mark_traps()
 	set_task(TICK, "task_tick", TASK_TICK, _, _, "b")
 }
 
@@ -384,6 +387,7 @@ public ev_newround()
 			link_ridges()
 		}
 		link_ladders()
+		mark_traps()
 	}
 	// (jump links asked for after the map started - a mode's config runs after plugin_cfg)
 	else if (get_pcvar_num(g_pJumpFind) && g_Jumps == 0 && g_JfState == 0)
@@ -394,6 +398,7 @@ public ev_newround()
 		link_ladders()
 		link_ridges()
 		link_ladders()
+		mark_traps()
 	}
 }
 
@@ -1073,6 +1078,9 @@ Float:edge_cost(a, b)
 		c += 30.0
 	if (is_ridge(a, b))
 		c += 40.0            // (a hop over a low wall)
+	// (into a pocket with no way back out - a ledge dropped onto, a pit: only if the route ends there; through one, never)
+	if (g_Trap[b] && !g_Trap[a] && b != g_RouteGoal)
+		c += TRAP_COST
 	// a drop that hurts (fall damage starts at ~210 units and kills at ~650): dearer the higher,
 	// one that would most likely kill as dear as deadly ground
 	new Float:drop = g_ACz[a] - g_ACz[b]
@@ -2088,6 +2096,102 @@ jump_find_trim()
 	log_amx("Bot navigation: %d jump links the bots kept missing left out of %s", drop, path)
 }
 
+// Areas with no way back to where the bots spawn, on the mesh's own links, ladders (both ways) and jump links: a pocket
+// dropped into. Routes through them cost TRAP_COST (they end in one only when it's the goal): seekers who dropped onto
+// hns_nova's east ledge by the way stood there the rest of the round, every route out failing
+mark_traps()
+{
+	arrayset(g_Trap, false, MAX_AREAS)
+	if (!g_Loaded)
+		return
+	// (the areas that link into each area: the links turned round)
+	static revFirst[MAX_AREAS + 1], rev[MAX_CONNS], fill[MAX_AREAS], queue[MAX_AREAS]
+	static bool:seen[MAX_AREAS]
+	arrayset(revFirst, 0, MAX_AREAS + 1)
+	for (new c = 0; c < g_Conns; c++)
+		if (g_Conn[c] >= 0)
+			revFirst[g_Conn[c] + 1]++
+	for (new a = 0; a < g_Areas; a++)
+		revFirst[a + 1] += revFirst[a]
+	for (new a = 0; a < g_Areas; a++)
+		fill[a] = revFirst[a]
+	for (new a = 0; a < g_Areas; a++)
+		for (new c = g_AFirst[a], end = g_AFirst[a + 1]; c < end; c++)
+		{
+			new b = g_Conn[c]
+			if (b >= 0)
+				rev[fill[b]++] = a
+		}
+	// (from the spawns, back along every way in)
+	arrayset(seen, false, MAX_AREAS)
+	new qh, qt, spawns
+	new ent = -1, Float:o[3]
+	while ((ent = engfunc(EngFunc_FindEntityByString, ent, "classname", "info_player_start")) > 0)
+	{
+		pev(ent, pev_origin, o)
+		new a = area_at(o)
+		if (a >= 0 && !seen[a])
+		{
+			seen[a] = true
+			queue[qt++] = a
+			spawns++
+		}
+	}
+	ent = -1
+	while ((ent = engfunc(EngFunc_FindEntityByString, ent, "classname", "info_player_deathmatch")) > 0)
+	{
+		pev(ent, pev_origin, o)
+		new a = area_at(o)
+		if (a >= 0 && !seen[a])
+		{
+			seen[a] = true
+			queue[qt++] = a
+			spawns++
+		}
+	}
+	if (!spawns)
+		return
+	while (qh < qt)
+	{
+		new x = queue[qh++]
+		for (new k = revFirst[x], end = revFirst[x + 1]; k < end; k++)
+		{
+			new a = rev[k]
+			if (!seen[a])
+			{
+				seen[a] = true
+				queue[qt++] = a
+			}
+		}
+		// (ladders: either way)
+		if (g_OnLad[x])
+			for (new l = 0; l < g_LadN; l++)
+			{
+				new a = g_LadA[l] == x ? g_LadB[l] : (g_LadB[l] == x ? g_LadA[l] : -1)
+				if (a >= 0 && !seen[a])
+				{
+					seen[a] = true
+					queue[qt++] = a
+				}
+			}
+		// (jump links that land here: from their takeoff)
+		for (new j = 0; j < g_Jumps; j++)
+			if (g_JmpB[j] == x && !seen[g_JmpA[j]])
+			{
+				seen[g_JmpA[j]] = true
+				queue[qt++] = g_JmpA[j]
+			}
+	}
+	new traps
+	for (new a = 0; a < g_Areas; a++)
+		if (!seen[a])
+		{
+			g_Trap[a] = true
+			traps++
+		}
+	log_amx("Bot navigation: %d of %d areas have no way back to the spawns (pockets routes keep out of)", traps, g_Areas)
+}
+
 // (farther: stop there - the areas beyond stay -1; 0 none. A flood for what's near is that much less work)
 flood(slot, s, bool:ladders = false, Float:farther = 0.0)
 {
@@ -2202,6 +2306,7 @@ compute_path(id)
 	g_JmpMaxKind = g_JumpMax[id]
 	g_JmpSeenBit = (g_JumpMode[id] == 2) ? (1 << clamp(get_user_team(id) - 1, 0, 3)) : 0
 	g_RouteId = id
+	g_RouteGoal = g
 	new last = astar(s, g, reached)
 	// (no way from here on its own level - up on a ledge or roof it got to some other way, a ladder its brain took after
 	// someone: down the ladders, then. Seekers left up on hns_nova's ledges with routes that took no ladders failed every
