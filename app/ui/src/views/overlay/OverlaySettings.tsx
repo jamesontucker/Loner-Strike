@@ -8,9 +8,9 @@ import { crossGo } from "../../hubs";
 import { queryClient } from "../../queries";
 import { useNav } from "../../store";
 import type { PhoneInfo } from "../../types";
-import { tr, useT } from "../../i18n";
+import { tr, Trans, useT } from "../../i18n";
 import { BusyButton, SectionHead, Sheet, Switch, useConfirm, useToast } from "../../ui";
-import { createContext, lazy, Suspense, useContext, useEffect, useState } from "react";
+import { createContext, lazy, Suspense, useContext, useEffect, useState, type ReactNode } from "react";
 import type { View as CareerView } from "../career/types";
 
 const OverlayTab = lazy(() => import("../career/OverlayTab"));
@@ -28,7 +28,11 @@ import type { Summary as CareerSummary } from "../career/types";
 
 /** overlay.rs settings_json: `conflict` is the player's own command on the key (then it isn't
  *  bound); `fullscreen`: the game looks to be in true fullscreen, where the overlay can't show */
-export type OvSettings = { borderless: boolean; menu: boolean; key_on: boolean; key: string; keys: string[]; conflict: string | null; fullscreen: boolean; told_fullscreen: boolean };
+export type OvSettings = { borderless: boolean; menu: boolean; key_on: boolean; key: string; keys: string[]; conflict: string | null; fullscreen: boolean; told_fullscreen: boolean;
+  /** Play would start the game borderless now: only when the game is set to the screen's size (gamevideo.rs) */
+  borderless_used?: boolean;
+  /** the size the game is set to (null: none picked yet) */
+  game_size?: [number, number] | null };
 type OvSwitch = "borderless" | "menu" | "key_on";
 
 /** Windows: a game in true fullscreen minimizes when the overlay takes the focus */
@@ -93,7 +97,7 @@ export function OverlaySettingsSection({ onPhone }: { onPhone: () => void }) {
     retry: 0,
   });
   const hasCareer = (careers.data?.careers?.length ?? 0) > 0;
-  const sw = (what: OvSwitch, label: string, note: string) => {
+  const sw = (what: OvSwitch, label: string, note: ReactNode) => {
     const saving = o.busy(`overlay:set:${what}`);
     return (
       <div className="row between setting-line toggle">
@@ -105,6 +109,24 @@ export function OverlaySettingsSection({ onPhone }: { onPhone: () => void }) {
       </div>
     );
   };
+  // (borderless keeps the player's resolution: at another size than the screen's it isn't used, and says so)
+  const ask = useConfirm();
+  const other = o.ovs?.borderless && o.ovs.borderless_used === false ? o.ovs.game_size : null;
+  const openVideo = () => {
+    try {
+      localStorage.setItem("ls-tools-playercfg-tab", "video");
+    } catch {
+      /* the page opens on its last tab */
+    }
+    void crossGo("tools:playercfg", ask);
+  };
+  const borderlessNote = other ? (
+    <Trans t={(k, v) => tr(`career:${k}`, v)} k="overlay2.borderlessOtherSize" vars={{ size: `${other[0]} × ${other[1]}` }} components={{ link: <button type="button" className="link inline" onClick={openVideo} /> }} />
+  ) : o.ovs && !o.ovs.borderless && (ON_WINDOWS || o.ovs.fullscreen) ? (
+    tr("career:overlay2.borderlessOffWin")
+  ) : (
+    tr("career:overlay2.borderlessSub")
+  );
   // (careerux: Career has no Overlay page now; what it looks like opens here, over Settings)
   const [looks, setLooks] = useState(false);
   const openCareerOverlay = () => setLooks(true);
@@ -119,7 +141,7 @@ export function OverlaySettingsSection({ onPhone }: { onPhone: () => void }) {
           <>
             <OverlayKeySetting o={o} />
             {/* (off on Windows, or a game seen in true fullscreen: what that means for the overlay) */}
-            {sw("borderless", tr("career:overlay2.borderless"), o.ovs && !o.ovs.borderless && (ON_WINDOWS || o.ovs.fullscreen) ? tr("career:overlay2.borderlessOffWin") : tr("career:overlay2.borderlessSub"))}
+            {sw("borderless", tr("career:overlay2.borderless"), borderlessNote)}
             {/* (U-093: it takes the overlay key's place, so it says so) */}
             {sw("menu", tr("career:overlay2.menuKey"), tr("career:overlay2.menuKeyNote", { key: keyLabel(o.ovs?.key ?? "f9") }))}
           </>

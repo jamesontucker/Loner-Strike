@@ -1125,6 +1125,13 @@
   "gamelimits": {
     "fenceMissing": "Couldn't put the game's fence on the machine ({{reason}}), so nothing was done in the server's folder. Try again."
   },
+  "gamevideo": {
+    "badSize": "Pick a resolution from the list.",
+    "couldntSave": "Couldn't save the resolution ({{reason}}).",
+    "macInGame": "On a Mac, change the resolution in the game's Options › Video.",
+    "nextStart": "Saved. The game is open, so it starts at {{w}} × {{h}} next time.",
+    "saved": "Saved. The game starts at {{w}} × {{h}} next time."
+  },
   "hamguard": {
     "couldntKeepCopyHam": "Couldn't keep a copy of the Ham Sandwich module that was there ({{reason}}).",
     "couldntPutFixedHam": "Couldn't put the fixed Ham Sandwich back ({{reason}}). Is the game running?",

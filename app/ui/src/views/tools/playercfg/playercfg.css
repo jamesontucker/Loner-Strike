@@ -81,3 +81,12 @@
 /* "Screen" and "Zoom" before their choices under the preview */
 .pc-labelled { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
 .pc-num > .nsl-box { width: 80px; }
+
+/* Video and HUD › Resolution: the size over the display mode, short notes under the row */
+.pc-res { display: grid; gap: 6px; width: 100%; justify-items: start; }
+.pc-res-size { width: 100%; }
+.pc-section .tl-row.pc-res-row { border-bottom: 0; box-shadow: none; padding-bottom: 6px; }
+.pc-res-notes { display: grid; gap: 4px; padding: 0 0 11px; font-size: 13px; line-height: 1.4; border-bottom: 1px solid var(--bevel-lo); box-shadow: 0 1px 0 rgba(136,145,128,.12); }
+.pc-res-notes:empty { display: none; }
+.pc-res-notes p { max-width: 72ch; }
+.pc-res-notes p { margin: 0; }

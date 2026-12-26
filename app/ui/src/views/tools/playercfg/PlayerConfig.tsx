@@ -14,7 +14,8 @@ import { ActionBar } from "../common/ActionBar";
 import { errorText, useBusy } from "../common/api";
 import { ACTIONS, ALL_ACTIONS, COLOURS, commandWords, keyFromCode, keyLabel, MOUSE, NET, PRESETS, RESERVED } from "./catalog";
 import { CrosshairPreview, CrosshairSwatch, type Motion } from "./Crosshair";
-import { cfgStatus, previewCfg, removeCfg, restoreCfg, saveCfg, type Bind, type Choice, type GameCfg } from "./playercfgApi";
+import { cfgStatus, previewCfg, removeCfg, restoreCfg, saveCfg, setVideo, videoStatus, type Bind, type Choice, type GameCfg, type VideoMode } from "./playercfgApi";
+import { ResolutionRow, sameMode, startMode } from "./Resolution";
 import "./playercfg.css";
 import { serverText, tr, Trans, type Vars } from "../../../i18n";
 import { useDirty, useSaveOnQuit } from "../../../store";
@@ -127,6 +128,10 @@ export default function PlayerConfig() {
   const ask = useConfirm();
   const qc = useQueryClient();
   const status = useQuery({ queryKey: ["tools", "playercfg"], queryFn: ({ signal }) => cfgStatus(signal) });
+  // the game's resolution (Video and HUD): its own setting, shared by both games
+  const video = useQuery({ queryKey: ["tools", "playercfg", "video"], queryFn: ({ signal }) => videoStatus(signal), retry: 0 });
+  const [vid, setVid] = useState<VideoMode | null>(null);
+  const [vidStart, setVidStart] = useState<VideoMode | null>(null);
   const games = status.data?.games ?? [];
   const [gameId, setGameId] = useState<string | null>(null);
   // (the game picked here, else the one the app is on: CZ chosen opens CZ's config, cz-pass Z-13)
@@ -211,7 +216,18 @@ export default function PlayerConfig() {
     };
   }, [game, choice]);
 
-  const dirty = !!choice && !!start && !same(choice, start);
+  // (what's read again starts the resolution over only when it isn't changed here)
+  useEffect(() => {
+    if (!video.data) return;
+    const m = startMode(video.data);
+    if (!vid || !vidStart || sameMode(vid, vidStart) || !m) {
+      setVid(m);
+      setVidStart(m);
+    }
+  }, [video.dataUpdatedAt]); // eslint-disable-line react-hooks/exhaustive-deps
+  const cfgDirty = !!choice && !!start && !same(choice, start);
+  const vidDirty = !!vid && !!vidStart && !sameMode(vid, vidStart);
+  const dirty = cfgDirty || vidDirty;
   useDirty("playercfg", dirty);
   const saveRef = useRef<() => Promise<boolean>>(async () => false);
   useSaveOnQuit("playercfg", () => saveRef.current());
@@ -254,7 +270,23 @@ export default function PlayerConfig() {
     void qc.invalidateQueries({ queryKey: ["tools", "playercfg"] });
     return true;
   };
-  const save = async () => (await run(tx("busy.saving"), async () => after(await saveCfg(game.game, choice), tx("saved")))) === true;
+  const save = async () =>
+    (await run(tx("busy.saving"), async () => {
+      if (vidDirty && vid) {
+        const r = await setVideo(vid);
+        if (r.error) {
+          toast(serverText(r), true);
+          return false;
+        }
+        setVidStart(vid);
+        qc.setQueryData(["tools", "playercfg", "video"], r);
+        if (!cfgDirty) {
+          toast(serverText(r, "message") || tx("saved"));
+          return true;
+        }
+      }
+      return after(await saveCfg(game.game, choice), tx("saved"));
+    })) === true;
   saveRef.current = save;
   const takeOut = async () => {
     if (!(await ask(tx("takeBuildersSettingsOwn", { label: game.label }), { ok: tx("take") }))) return;
@@ -368,6 +400,11 @@ export default function PlayerConfig() {
     ),
     video: (
       <>
+        {video.data && !video.data.error && (
+          <Rows bare>
+            <ResolutionRow v={video.data} pick={vid} onPick={setVid} />
+          </Rows>
+        )}
         <Rows bare>
           <Row name={tx("frameRateLimit")} info={tx("frameRateLimitInfo")}>
             <NumberField label={tx("frameRateLimit")} value={s.fps_max} min={30} max={1000} step={1} unit="fps" onChange={(v) => set("fps_max", v)} />
@@ -517,10 +554,13 @@ export default function PlayerConfig() {
         dirty={dirty}
         errors={lineError ? 1 : 0}
         working={working}
-        where={tx("userconfigOf", { game: game.label })}
+        where={vidDirty && !cfgDirty ? tx("res.where") : tx("userconfigOf", { game: game.label })}
         info={tx("savedInfo")}
         save={{ onClick: save }}
-        undo={() => setChoice(start)}
+        undo={() => {
+          setChoice(start);
+          setVid(vidStart);
+        }}
         more={[
           { label: tx("showGetsSaved"), onClick: () => setShowLines(true) },
           { label: tx("putBackPreviousFile"), busyLabel: tx("puttingBack"), onClick: putBack, hidden: !game.canRestore },

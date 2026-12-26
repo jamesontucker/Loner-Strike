@@ -298,7 +298,8 @@ function OverlayBar({ full, setFull }: { full: boolean; setFull: (v: boolean) =>
           <b>{t("overlay.fullscreenTitle")}</b>
           <p>{t("overlay.fullscreenText")}</p>
           <div className="row">
-            <BusyButton className="btn" busy={o.busy("overlay:set:fs")} label={t("overlay.fullscreenFix")} busyLabel={tr("career:overlay2.saving")} onClick={() => o.save("fs", { borderless: true, told_fullscreen: true })} />
+            {/* (already on: the game is set to another size than the screen's, which borderless keeps) */}
+            {!o.ovs.borderless && <BusyButton className="btn" busy={o.busy("overlay:set:fs")} label={t("overlay.fullscreenFix")} busyLabel={tr("career:overlay2.saving")} onClick={() => o.save("fs", { borderless: true, told_fullscreen: true })} />}
             <button type="button" className="btn" disabled={o.busy("overlay:set:fs")} onClick={() => o.save("fs", { told_fullscreen: true })}>{t("overlay.fullscreenOk")}</button>
           </div>
         </div>

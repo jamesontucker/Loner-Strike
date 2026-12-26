@@ -733,7 +733,7 @@ pub(crate) fn account_names_in(vdf: &str) -> Vec<String> {
     vdf.lines().filter_map(|l| l.trim().strip_prefix("\"AccountName\"").map(|r| r.trim().trim_matches('"').to_string())).filter(|n| !n.is_empty()).collect()
 }
 
-fn steam_roots_here() -> Vec<PathBuf> {
+pub(crate) fn steam_roots_here() -> Vec<PathBuf> {
     #[cfg(target_os = "linux")]
     {
         linux_steam_roots()

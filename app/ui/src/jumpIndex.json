@@ -1910,6 +1910,19 @@
    ]
   },
   {
+   "label": "k:playercfg:res.title",
+   "info": "k:playercfg:res.info",
+   "page": "tools:playercfg",
+   "path": [
+    {
+     "t": "pc-tab-video"
+    }
+   ],
+   "where": [
+    "k:playercfg:videoHud"
+   ]
+  },
+  {
    "label": "k:playercfg:sameModelEveryone",
    "note": "k:playercfg:onePlayerModelPer",
    "page": "tools:playercfg",

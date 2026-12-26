@@ -13,6 +13,12 @@ export const CFG = {
   games: [{ game: "cstrike", label: "Counter-Strike 1.6", exists: true, current: { crosshair: "1", cl_crosshair_color: "50 250 50", cl_crosshair_size: "auto", cl_crosshair_translucent: "1", cl_dynamiccrosshair: "1", sensitivity: "2.5", zoom_sensitivity_ratio: "1.2", m_rawinput: "1", m_filter: "0", volume: "0.6", voice_enable: "1", voice_scale: "1" }, binds: {}, ours: { settings: {}, binds: [] }, hasBlock: false, ownLines: 0, overridden: [], canRestore: false }],
   running: false,
 };
+/** The game's resolution (gamevideo.rs): set to the screen's size, borderless on and used */
+export const VIDEO = {
+  store: "registry", can_set: true, current: { w: 1920, h: 1080, windowed: false }, pending: null, screen: [1920, 1080],
+  sizes: [[640, 480], [800, 600], [1024, 768], [1152, 864], [1280, 720], [1280, 800], [1280, 960], [1280, 1024], [1366, 768], [1400, 1050], [1440, 900], [1600, 900], [1600, 1200], [1680, 1050], [1920, 1080]],
+  running: false, borderless: true, borderless_used: true, steam: [],
+};
 const here = dirname(fileURLToPath(import.meta.url));
 const fx = (n: string) => JSON.parse(readFileSync(join(here, "fixtures", "botchat", `${n}.json`), "utf8"));
 /** Bot people and Bot chat's answers (the fake app's are bare): their fixtures */
@@ -39,7 +45,7 @@ export async function app(page: Page, section = "play", o: AppOpts = {}) {
   page.on("pageerror", (e) => errors.push(e.message));
   await page.route("**/thumb/**", (r) => r.fulfill({ status: 404 }));
   await page.route((u) => /^https?:$/.test(u.protocol) && !/^(127\.0\.0\.1|localhost)$/.test(u.hostname), (r) => r.abort());
-  const gaps: Record<string, unknown> = { "/api/features": features(), "/api/downloads": NO_DL, "/api/botvoice": bv(), "/api/micspam": micspam(), "/api/playvoice/mics": { mics: [{ name: "USB Headset", default: true }] }, "/api/tools/playercfg": CFG, "/api/chatwords": CHATWORDS, "/api/playvoice": voice(false), "/api/smartchat": ai(false), ...BOT_PAGES };
+  const gaps: Record<string, unknown> = { "/api/features": features(), "/api/downloads": NO_DL, "/api/botvoice": bv(), "/api/micspam": micspam(), "/api/playvoice/mics": { mics: [{ name: "USB Headset", default: true }] }, "/api/tools/playercfg": CFG, "/api/tools/playercfg/video": VIDEO, "/api/chatwords": CHATWORDS, "/api/playvoice": voice(false), "/api/smartchat": ai(false), ...BOT_PAGES };
   await page.route((u) => u.pathname.startsWith("/api/"), async (r) => {
     const req = r.request();
     const url = new URL(req.url());
