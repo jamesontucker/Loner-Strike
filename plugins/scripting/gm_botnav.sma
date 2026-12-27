@@ -2681,7 +2681,7 @@ flood_from(slot, const seeds[], nseeds, bool:ladders = false, Float:farther = 0.
 			new b = g_LadA[l] == a ? g_LadB[l] : (g_LadB[l] == a ? g_LadA[l] : -1)
 			if (b < 0 || g_DoneAt[b] == g_Search)
 				continue
-			if ((b == g_LadB[l] && g_LadFailUp[l] >= BROKEN_FAILS) || (b == g_LadA[l] && g_LadFailDown[l] >= BROKEN_FAILS))
+			if (!g_IgnoreLadFail && ((b == g_LadB[l] && g_LadFailUp[l] >= BROKEN_FAILS) || (b == g_LadA[l] && g_LadFailDown[l] >= BROKEN_FAILS)))
 				continue
 			new Float:cost = g_Cost[a] + g_LadCost[l]
 			if (g_SeenAt[b] == g_Search && cost >= g_Cost[b])
@@ -5051,7 +5051,19 @@ public n_flood(plugin, params)
 	new Float:pos[3]
 	get_array_f(2, pos, 3)
 	new s = area_at(pos)
-	return s < 0 ? 0 : flood(slot, s, params >= 3 && get_param(3) != 0, params >= 4 ? get_param_f(4) : 0.0)
+	if (s < 0)
+		return 0
+	new bool:lad = params >= 3 && get_param(3) != 0
+	new n = flood(slot, s, lad, params >= 4 ? get_param_f(4) : 0.0)
+	// (nowhere at all with the ladders bots have failed on left out: with them - hns_floppytown's roof 38 has one way
+	// down, a ladder bots had counted out, and its Chase runners up there had nowhere to run and stood)
+	if (n <= 1 && lad && g_LadN > 0)
+	{
+		g_IgnoreLadFail = true
+		n = flood(slot, s, lad, params >= 4 ? get_param_f(4) : 0.0)
+		g_IgnoreLadFail = false
+	}
+	return n
 }
 
 // botnav_ladder_near(Float:pos[3], Float:radius): 1 when a ladder's top or foot is within radius of pos (a hiding place
