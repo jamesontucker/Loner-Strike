@@ -102,10 +102,11 @@ new const Float:g_fHcSearchAt[HC_LEVELS] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
 // hnschase_runner_*)
 // (and the seekers going after a hider they've seen or heard run no faster than this there (0: full speed))
 new const Float:g_fHcPursueAt[HC_LEVELS] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 235.0, 215.0, 195.0 };
-// (the weakest three: how far a seeker picks a T out by eye, and how soon a T sees trouble coming - by eye and by walk.
+// (the strongest two farther - hns_snowtown's Chase seekers sat at level 0 still losing 6 in 10 - and the weakest three
+// nearer: how far a seeker picks a T out by eye, and how soon a T sees trouble coming - by eye and by walk.
 // hns_green_me and hns_minecraft sat at level 12 with seekers still winning 7-8 in 10: small and open, three seekers
 // within 600 of every catch, half the Ts caught standing or cut off where they ran to)
-new const Float:g_fHcSightAt[HC_LEVELS] = { 1500.0, 1500.0, 1500.0, 1500.0, 1500.0, 1500.0, 1500.0, 1500.0, 1500.0, 1500.0, 1250.0, 1000.0, 800.0 };
+new const Float:g_fHcSightAt[HC_LEVELS] = { 2000.0, 1750.0, 1500.0, 1500.0, 1500.0, 1500.0, 1500.0, 1500.0, 1500.0, 1500.0, 1250.0, 1000.0, 800.0 };
 // (Classic, with hns_bot_autobalance on there too: not the share that climbs - that stays hns_bot_climb_chase, more
 // climbers jammed ladders - but how near a hider in sight has to be before a seeker goes for him, how near a spot it's
 // checking it slows to a walk, its pace searching and going after a clue. Level 4 is Classic as it was tuned)
@@ -129,6 +130,7 @@ new hns_bot_autobalance;
 new hns_bot_jumps, hns_bot_reach_rule, hns_bot_level_lock;
 new g_HcLevel = -1, g_HcLevelMap[32], g_HcStreak, g_HcUpAcc;
 new g_HbSkill[33] = { 2, ... };
+new g_HbDestHow[33], bool:g_bHbInPocket[33];
 new bool:g_bChase;
 new Float:g_fHcFloodAt, bool:g_bHcFlood;
 new Float:g_fHcCheckAt[33], Float:g_fHcHopAt[33], g_HcRuns[33];
@@ -4821,6 +4823,12 @@ hnsbot_flee(plr, seeker)
 		{
 			continue;
 		}
+		// (nor down into a pit with no way back out, but when there's nowhere else: Chase's cornered runners fled into
+		// hns_nova's one-area east pit and stood there till they were stabbed)
+		if( pass == 0 && botnav_pocket(fPos) )
+		{
+			continue;
+		}
 		new Float:fMeDist = get_distance_f(fMe, fPos);
 		new Float:fThemDist = get_distance_f(fThem, fPos);
 		
@@ -4935,6 +4943,7 @@ hnsbot_flee(plr, seeker)
 		// (up and down ladders too - a ladder's an escape, and the way the route checked; no roof's edge
 		// stepped off on the run; and round a crouch-only stretch where it can - a vent at a third of the speed,
 		// a seeker 900 back caught up)
+		g_HbDestHow[plr] = 2;
 		botnav_path_to(plr, fPick[best], HS_RUN);
 		hnsbot_moving(plr);
 		g_HbState[plr] = HB_FLEEING;
@@ -4957,6 +4966,7 @@ hnsbot_flee(plr, seeker)
 				g_fHbSpot[plr] = fPos;
 				g_bHbSneaking[plr] = false;
 				botnav_set_speed(plr, 0.0);
+				g_HbDestHow[plr] = 3;
 				botnav_path_to(plr, fPos, HS_RUN);
 				hnsbot_moving(plr);
 				g_HbState[plr] = HB_FLEEING;
@@ -5207,6 +5217,11 @@ hnsbot_sneak(plr, seeker)
 		// (nor anywhere no seeker can get to: a ledge dropped onto is out of the game, not away - hns_snowtown's hiders
 		// ran to one and the seekers stood under it for the rest of the round)
 		if( g_bHbFloods && botnav_flood_dist(0, area) < 0.0 )
+		{
+			continue;
+		}
+		// (nor down into a pit with no way back out)
+		if( botnav_pocket(fPos) )
 		{
 			continue;
 		}
@@ -7489,6 +7504,41 @@ bool:hnschase_go(plr, Float:fNow, bool:bRun, seeker)
 			best = k;
 		}
 	}
+	// (on the run: the best whose way there keeps clear of every seeker it knows of - a route past one is a run into
+	// him: "ran at a seeker" was 8-13 of a map's catches on hns_tyo, hns_smario, hns_nova, hns_green_me; none clear,
+	// the best anyway)
+	if( bRun && seeker && picks > 1 )
+	{
+		new Float:fThem2[3];
+		pev(seeker, pev_origin, fThem2);
+		new Float:fGap2 = get_distance_f(fMe, fThem2);
+		new Float:fTry[HB_FLEE_PICKS];
+		for( new k = 0; k < picks; k++ )
+		{
+			fTry[k] = fPickScore[k];
+		}
+		for( new t = 0; t < picks && t < 4; t++ )
+		{
+			new b2 = 0;
+			for( new k = 1; k < picks; k++ )
+			{
+				if( fTry[k] > fTry[b2] )
+				{
+					b2 = k;
+				}
+			}
+			if( fTry[b2] < -9000000.0 )
+			{
+				break;
+			}
+			if( hnsbot_route_safe(fMe, fPick[b2], fThem2, fGap2) )
+			{
+				best = b2;
+				break;
+			}
+			fTry[b2] = -9999999.0;
+		}
+	}
 	if( bRun && seeker )
 	{
 		new Float:fThem[3];
@@ -7510,6 +7560,7 @@ bool:hnschase_go(plr, Float:fNow, bool:bRun, seeker)
 	g_bHbSneaking[plr] = false;
 	botnav_set_fight(plr, 0.0);
 	botnav_set_speed(plr, 0.0);
+	g_HbDestHow[plr] = 1;
 	botnav_path_to(plr, fPick[best], HS_RUN);
 	hnsbot_moving(plr);
 	g_HbState[plr] = bRun ? HB_FLEEING : HB_GOING;
@@ -7527,6 +7578,21 @@ bool:hnschase_go(plr, Float:fNow, bool:bRun, seeker)
 hnschase_hider(plr, Float:fNow)
 {
 	new seeker;
+	// (hns_bot_debug: how a runner comes to be in a pit it can't get out of - a run's pick, the flee's, cornered, or a
+	// fall on the way to somewhere else)
+	if( get_pcvar_num(hns_bot_debug) && (pev(plr, pev_flags) & FL_ONGROUND) )
+	{
+		new Float:fMeP[3];
+		pev(plr, pev_origin, fMeP);
+		new bool:bIn = botnav_pocket(fMeP) != 0;
+		if( bIn && !g_bHbInPocket[plr] )
+		{
+			static const hows[][] = { "?", "run pick", "flee pick", "cornered" };
+			log_message("HNS_POCKET bot=%d at=%.0f %.0f %.0f how=%s dest_in_pocket=%d state=%d", plr, fMeP[0], fMeP[1], fMeP[2],
+				hows[clamp(g_HbDestHow[plr], 0, 3)], botnav_pocket(g_fHbSpot[plr]), g_HbState[plr]);
+		}
+		g_bHbInPocket[plr] = bIn;
+	}
 	switch( g_HbState[plr] )
 	{
 		case HB_NONE:
