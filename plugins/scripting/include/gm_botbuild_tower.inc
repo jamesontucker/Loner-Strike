@@ -683,21 +683,7 @@ tw_falls(Float:now)
 // sb_replay on another of the slot's ways (the boost's)
 tw_replay(id, s, i, chance)
 {
-	botnav_stop(id)
-	g_RpBase[id] = i
-	g_RpSlot[id] = s
-	g_RpAt[id] = get_gametime() + 0.25
-	g_RpMiss[id] = -1
-	g_RpLag[id] = g_RpTick[id] = 0.0
-	if (random_num(1, 100) > chance)
-	{
-		new air[SB_PATH], n
-		for (new w = 1; w < g_SbPN[i] - 8; w++)
-			if (!(g_SbPF[i][w] & 2))
-				air[n++] = w
-		g_RpMiss[id] = n ? air[random(n / 4 + 1)] : g_SbPN[i] / 2
-	}
-	pev(id, pev_gravity, g_RpGrav[id])
+	sb_rp_start(id, s, i, chance)
 	g_RpTries[s][0]++
 }
 

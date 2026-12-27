@@ -94,8 +94,10 @@ new g_SbPN[SB_ALL], Float:g_SbP[SB_ALL][SB_PATH][3], g_SbPF[SB_ALL][SB_PATH]
 // showing the way in: who, into which base
 new g_RecWho, g_RecIdx = -1, g_RecName[SB_NAME], g_RecN, Float:g_RecNext, Float:g_RecIn, bool:g_RecOut, Float:g_RecP[SB_REC][3], g_RecF[SB_REC]
 // bots doing it
-new g_RpBase[33] = { -1, ... }, g_RpSlot[33], Float:g_RpAt[33], g_RpMiss[33], Float:g_RpNext[33], Float:g_RpGrav[33]
-new Float:g_RpLag[33], Float:g_RpTick[33]
+new g_RpBase[33] = { -1, ... }, g_RpSlot[33], Float:g_RpAt[33], g_RpMiss[33], Float:g_RpNext[33]
+// (how far along the way it's got, and since when; the jump it took last (its first air point), when it left the ground,
+// and since when it's stood waiting on a booster's head)
+new g_RpW[33], Float:g_RpWAt[33], g_RpJumpW[33], Float:g_RpAirAt[33], Float:g_RpWaitAt[33]
 new g_RpWho[MAX_ACT], g_RpFails[33], g_WayId          // whose turn it is of the builders; the bot way_step is for
 new Float:g_RpTurn[MAX_ACT]                             // the next zombie's turn
 new g_RpDone[MAX_ACT][2], g_RpTries[MAX_ACT][2]        // (the log) tries and successes: zombies, builders
@@ -2350,30 +2352,12 @@ Float:sb_seg_dist(const Float:p[3], const Float:a[3], const Float:b[3])
 	return floatsqroot(x * x + y * y)
 }
 
-// (crouched where the way in is low)
+// One on a way in: its keys only - the game moves it, as anyone (sb_rp_keys)
 public sb_cmdstart(id, uc, seed)
 {
-	if (id >= 1 && id <= 32 && g_RpBase[id] >= 0)
+	if (id >= 1 && id <= 32 && g_RpBase[id] >= 0 && is_user_alive(id))
 	{
-		new b = g_RpBase[id], w = floatround((get_gametime() - g_RpAt[id]) / SB_STEP, floatround_floor)
-		new buttons = get_uc(uc, UC_Buttons) & ~(IN_JUMP | IN_DUCK | IN_FORWARD | IN_BACK | IN_MOVELEFT | IN_MOVERIGHT | IN_ATTACK)
-		// (a crouch takes a moment to go down on the ground: from a little before)
-		if (w >= 0 && ((g_SbPF[b][min(w, g_SbPN[b] - 1)] & 1) || ((g_SbPF[b][min(w + 8, g_SbPN[b] - 1)] & 3) == 3 && (g_SbPF[b][min(w, g_SbPN[b] - 1)] & 2))))
-			buttons |= IN_DUCK
-		set_uc(uc, UC_Buttons, buttons)
-		set_uc(uc, UC_ForwardMove, 0.0)
-		set_uc(uc, UC_SideMove, 0.0)
-		if (w >= 0)
-		{
-			new Float:va[3], Float:dx, Float:dy
-			get_uc(uc, UC_ViewAngles, va)
-			new e = min(w + 6, g_SbPN[b] - 1)
-			dx = g_SbP[b][e][0] - g_SbP[b][min(w, e)][0]
-			dy = g_SbP[b][e][1] - g_SbP[b][min(w, e)][1]
-			if (dx * dx + dy * dy > 64.0)
-				va[1] = floatatan2(dy, dx, degrees)
-			set_uc(uc, UC_ViewAngles, va)
-		}
+		sb_rp_keys(id, uc)
 		return FMRES_IGNORED
 	}
 	if (id < 1 || id > 32 || !g_ActN || !human_bot(id))
@@ -2647,23 +2631,24 @@ sb_recorded(id, i)
 sb_replay(id, s, chance)
 {
 	new i = sb_idx(s), zm = get_user_team(id) == USER_ZOMBIE ? 0 : 1
+	sb_rp_start(id, s, i, chance)
+	g_RpTries[s][zm]++
+}
+
+// Off along way i (slot s) from its start: only its keys move it (sb_rp_keys). chance: how likely it gets its jumps right -
+// the rest fumble one, as people do now and then (no tuck in the air, the forward key let go), and the game decides
+sb_rp_start(id, s, i, chance)
+{
 	botnav_stop(id)
 	g_RpBase[id] = i
 	g_RpSlot[id] = s
-	g_RpAt[id] = get_gametime() + 0.25
-	g_RpMiss[id] = -1
-	g_RpLag[id] = g_RpTick[id] = 0.0
-	if (random_num(1, 100) > chance)
-	{
-		// (a miss: early in the jump - one that falls off the top falls in as often as out)
-		new air[SB_PATH], n
-		for (new w = 1; w < g_SbPN[i] - 8; w++)
-			if (!(g_SbPF[i][w] & 2))
-				air[n++] = w
-		g_RpMiss[id] = n ? air[random(n / 4 + 1)] : g_SbPN[i] / 2
-	}
-	pev(id, pev_gravity, g_RpGrav[id])
-	g_RpTries[s][zm]++
+	g_RpAt[id] = get_gametime()
+	g_RpW[id] = 0
+	g_RpWAt[id] = get_gametime()
+	g_RpJumpW[id] = -1
+	g_RpAirAt[id] = 0.0
+	g_RpWaitAt[id] = 0.0
+	g_RpMiss[id] = random_num(1, 100) > chance ? 1 : -1
 }
 
 sb_replay_off(id)
@@ -2672,8 +2657,6 @@ sb_replay_off(id)
 		return
 	g_RpBase[id] = -1
 	g_RpTurn[g_RpSlot[id]] = get_gametime() + random_float(1.0, 3.0)
-	if (is_user_connected(id))
-		set_pev(id, pev_gravity, g_RpGrav[id] > 0.1 ? g_RpGrav[id] : 1.0)
 	g_RpNext[id] = get_gametime() + (get_user_team(id) == USER_ZOMBIE ? random_float(2.0, 5.0) : 0.3)
 }
 
@@ -2720,7 +2703,7 @@ bool:sb_try(id, s, chance)
 			if (dist2d(me, g_SbP[i][w]) < 24.0 && floatabs(me[2] - g_SbP[i][w][2]) < 28.0)
 			{
 				sb_replay(id, s, 100)
-				g_RpAt[id] = now - w * SB_STEP
+				g_RpW[id] = w
 				return true
 			}
 		return false
@@ -3074,91 +3057,182 @@ bool:on_floor(k, const Float:p[3], Float:more)
 	return false
 }
 
-sb_replay_frame(id)
+// A way's point's distance from a player there: along the ground, and a half of how far up or down
+Float:sb_rp_d(const Float:a[3], const Float:b[3])
 {
-	new i = g_RpBase[id], Float:me[3], Float:to[3], Float:v[3]
-	new Float:t = (get_gametime() + 0.02 - g_RpAt[id]) / SB_STEP
-	pev(id, pev_origin, me)
-	if (g_SbPN[i] < 2 || (g_RpMiss[id] >= 0 && t >= g_RpMiss[id]) || t >= g_SbPN[i] - 1)
+	return dist2d(a, b) + floatabs(a[2] - b[2]) * 0.5
+}
+
+// Feet under a way's point w
+Float:sb_rp_feet(i, w)
+{
+	return g_SbP[i][w][2] - ((g_SbPF[i][w] & 1) ? 18.0 : 36.0)
+}
+
+// The first point of a stretch in the air starting within 'ahead' points of w (-1 none)
+sb_rp_air(i, w, ahead)
+{
+	for (new k = max(w, 1); k < g_SbPN[i] && k <= w + ahead; k++)
+		if (!(g_SbPF[i][k] & 2) && (g_SbPF[i][k - 1] & 2))
+			return k
+	return -1
+}
+
+// That stretch in the air (from k) goes up: a jump, not a step off something
+bool:sb_rp_rises(i, k)
+{
+	new Float:z0 = sb_rp_feet(i, k - 1)
+	for (new j = k; j < g_SbPN[i] && j < k + 14 && !(g_SbPF[i][j] & 2); j++)
+		if (sb_rp_feet(i, j) > z0 + 8.0)
+			return true
+	return false
+}
+
+// The way rises straight up from point w, standing both times: stood on someone's head while he stands up (a boost)
+bool:sb_rp_lift(i, w)
+{
+	return w + 1 < g_SbPN[i] && (g_SbPF[i][w] & 2) && (g_SbPF[i][w + 1] & 2) && dist2d(g_SbP[i][w], g_SbP[i][w + 1]) < 8.0
+		&& g_SbP[i][w + 1][2] - g_SbP[i][w][2] > 20.0
+}
+
+// How far along it's got: the nearest of the next points to where it is (never back)
+sb_rp_progress(id, i, const Float:me[3])
+{
+	new w = g_RpW[id], best = w, Float:bd = sb_rp_d(me, g_SbP[i][w])
+	for (new k = w + 1; k < g_SbPN[i] && k <= w + 12; k++)
 	{
-		new bool:in = t >= g_SbPN[i] - 1 && sb_in(i, me)
-		dbg("%d: way in, slot %d: %s at step %.0f of %d, at %.0f %.0f %.0f%s%s", id, g_RpSlot[id], in ? "in" : g_RpMiss[id] >= 0 ? "missed" : "through, not in", t, g_SbPN[i], me[0], me[1], me[2],
-			get_user_team(id) == USER_ZOMBIE ? " (zombie)" : "", i == TW_B ? " (boosted)" : i == TW_I ? " (tower stair)" : "")
-		if (get_user_team(id) == USER_HUMAN)
-			g_RpFails[id]++
-		if (in && get_user_team(id) == USER_HUMAN)
-			clear_landing(id)
-		if (in)
-			g_RpDone[g_RpSlot[id]][get_user_team(id) == USER_ZOMBIE ? 0 : 1]++
+		new Float:d = sb_rp_d(me, g_SbP[i][k])
+		if (d <= bd)
+		{
+			bd = d
+			best = k
+		}
+	}
+	if (best > w)
+	{
+		g_RpW[id] = best
+		g_RpWAt[id] = get_gametime()
+	}
+}
+
+// The keys of one on a way in, each command: toward the way a little ahead of where it's got, the jump where the way leaves
+// the ground going up (at the takeoff, or right at what it jumps), tucked in the air where the way is, crouched where it's
+// low. No speed, no gravity and no place is set: a miss is the game's - jumped too far out, too short, its head on a lid.
+// A fumble (the chance it was sent with) is a jump with the forward key let go and no tuck, as a person flubs one
+sb_rp_keys(id, uc)
+{
+	new i = g_RpBase[id], n = g_SbPN[i], Float:me[3], Float:now = get_gametime()
+	if (n < 2)
+		return
+	pev(id, pev_origin, me)
+	sb_rp_progress(id, i, me)
+	new w = g_RpW[id], bool:ground = (pev(id, pev_flags) & FL_ONGROUND) != 0
+	new buttons = get_uc(uc, UC_Buttons) & ~(IN_JUMP | IN_DUCK | IN_FORWARD | IN_BACK | IN_MOVELEFT | IN_MOVERIGHT | IN_ATTACK | IN_ATTACK2 | IN_USE)
+	new Float:fwd = 250.0
+	// (on someone's head, the way straight up from there: still till he stands, a moment - then on from where it is)
+	if (ground && sb_rp_lift(i, w))
+	{
+		if (g_RpWaitAt[id] <= 0.0)
+			g_RpWaitAt[id] = now
+		if (now - g_RpWaitAt[id] < 1.5)
+		{
+			fwd = 0.0
+			g_RpWAt[id] = now
+		}
 		else
 		{
-			// (hit its head, slipped off: back the way it came)
-			pev(id, pev_velocity, v)
-			for (new j = 0; j < 2; j++)
-				v[j] = (g_SbP[i][0][j] - me[j]) * 3.0
-			v[2] = -60.0
-			set_pev(id, pev_velocity, v)
+			while (sb_rp_lift(i, w))
+				w++
+			g_RpW[id] = w
+			g_RpWAt[id] = now
+			g_RpWaitAt[id] = 0.0
 		}
-		sb_replay_off(id)
-		return
 	}
-	new w = t > 0.0 ? floatround(t, floatround_floor) : 0
-	new Float:fr = t > 0.0 ? t - w : 0.0
-	for (new j = 0; j < 3; j++)
-		to[j] = g_SbP[i][w][j] + (g_SbP[i][w + 1][j] - g_SbP[i][w][j]) * fr
-	new bool:same = ((g_SbPF[i][w] & 1) != 0) == ((pev(id, pev_flags) & FL_DUCKING) != 0)
-	// (held up, by somebody in the way mostly: it waits for them a moment, the ones who are over
-	// the worst of it have made it)
-	new Float:late = get_gametime() - g_RpTick[id]
-	g_RpTick[id] = get_gametime()
-	new bool:behind = dist2d(me, to) > 26.0 || (same && floatabs(me[2] - to[2]) > 26.0)
-	if (t > 4.0 && behind && late > 0.0 && late < 0.2 && g_RpLag[id] < 1.5)
-	{
-		g_RpLag[id] += late
-		g_RpAt[id] += late
-	}
-	else if (t > 4.0 && get_user_team(id) == USER_HUMAN && behind && w > g_SbPN[i] * 2 / 3 && sb_in(i, me))
-	{
-		g_RpDone[g_RpSlot[id]][1]++
-		clear_landing(id)
-		sb_replay_off(id)
-		return
-	}
-	// (stopped by somebody, or something that isn't as it was)
-	if (t > 4.0 && g_RpLag[id] >= 1.5 && (dist2d(me, to) > 48.0 || (same && floatabs(me[2] - to[2]) > 40.0)))
-	{
-		if (get_user_team(id) == USER_HUMAN)
-		{
-			dbg("%d: way in, slot %d: stopped at step %.0f of %d, at %.0f %.0f %.0f, not %.0f %.0f %.0f, %s", id, g_RpSlot[id], t, g_SbPN[i], me[0], me[1], me[2], to[0], to[1], to[2], (pev(id, pev_flags) & FL_DUCKING) ? "ducked" : "up")
-			g_RpFails[id]++
-		}
-		sb_replay_off(id)
-		return
-	}
-	new Float:l
-	for (new j = 0; j < 2; j++)
-	{
-		v[j] = (to[j] - me[j]) * 25.0
-		l += v[j] * v[j]
-	}
-	l = floatsqroot(l)
-	new Float:most = t > 0.0 ? 420.0 : 240.0
-	if (l > most)
-	{
-		v[0] *= most / l
-		v[1] *= most / l
-	}
-	if (t <= 0.0)
-		v[2] = 0.0
-	else if (same)
-		v[2] = floatclamp((to[2] - me[2]) * 25.0, -500.0, 400.0)
 	else
-		v[2] = (g_SbP[i][w + 1][2] - g_SbP[i][w][2]) / SB_STEP * (((g_SbPF[i][w] ^ g_SbPF[i][w + 1]) & 1) ? 0.0 : 1.0)
-	set_pev(id, pev_gravity, t > 0.0 ? 0.01 : 1.0)
-	set_pev(id, pev_velocity, v)
-	// (off the ground when they were, or the floor holds it)
-	if (t > 0.0 && !(g_SbPF[i][w] & 2))
-		set_pev(id, pev_flags, pev(id, pev_flags) & ~FL_ONGROUND)
+		g_RpWaitAt[id] = 0.0
+	// heading for the first point 24 on
+	new t = w
+	while (t < n - 1 && dist2d(me, g_SbP[i][t]) < 24.0)
+		t++
+	new Float:va[3], Float:dx = g_SbP[i][t][0] - me[0], Float:dy = g_SbP[i][t][1] - me[1]
+	get_uc(uc, UC_ViewAngles, va)
+	va[0] = 0.0
+	if (dx * dx + dy * dy > 16.0)
+		va[1] = floatatan2(dy, dx, degrees)
+	else if (t >= n - 1)
+		fwd = 0.0
+	// the jump
+	new k = sb_rp_air(i, w, 2), bool:takeoff
+	if (ground && k >= 0 && k != g_RpJumpW[id] && w >= k - 2 && sb_rp_rises(i, k))
+	{
+		buttons |= IN_JUMP
+		g_RpJumpW[id] = k
+		g_RpAirAt[id] = now
+		takeoff = true
+	}
+	// crouched: where the way is (on the ground a moment early - a crouch takes a moment there), in the air once off the
+	// ground (the tuck that pulls the legs up), never at a takeoff (a jump from a crouch is a low one)
+	new bool:duck = (g_SbPF[i][w] & 1) || (g_SbPF[i][min(w + 1, n - 1)] & 1)
+	if (ground && (g_SbPF[i][min(w + 8, n - 1)] & 3) == 3)
+		duck = true
+	if (!ground)
+		duck = duck || (g_SbPF[i][min(w + 2, n - 1)] & 1)
+	if (takeoff)
+		duck = false
+	if (!ground && g_RpMiss[id] >= 0 && g_RpJumpW[id] >= 0)
+	{
+		duck = false
+		fwd = 0.0
+	}
+	if (fwd > 0.0)
+		buttons |= IN_FORWARD
+	if (duck)
+		buttons |= IN_DUCK
+	set_uc(uc, UC_ViewAngles, va)
+	set_uc(uc, UC_ForwardMove, fwd)
+	set_uc(uc, UC_SideMove, 0.0)
+	set_uc(uc, UC_UpMove, 0.0)
+	set_uc(uc, UC_Buttons, buttons)
+	set_pev(id, pev_v_angle, va)
+	set_pev(id, pev_angles, va)
+}
+
+// Each frame of one on a way in: through it, off it (missed, stopped), or on (its keys do the rest)
+sb_replay_frame(id)
+{
+	new i = g_RpBase[id], n = g_SbPN[i], Float:me[3], Float:now = get_gametime()
+	pev(id, pev_origin, me)
+	new w = min(g_RpW[id], n - 1), bool:ground = (pev(id, pev_flags) & FL_ONGROUND) != 0, bool:human = get_user_team(id) == USER_HUMAN
+	new what[24]
+	if (n < 2)
+		copy(what, charsmax(what), "no way")
+	else if (ground && (w >= n - 2 || (human && w > n * 2 / 3 && sb_in(i, me))))
+		copy(what, charsmax(what), sb_in(i, me) ? "in" : "through, not in")
+	else if (ground && g_RpJumpW[id] >= 0 && now - g_RpAirAt[id] > 0.3)
+	{
+		// (down off it: below where the way is at the furthest it got, or well off to one side)
+		new Float:off = 9999.0
+		for (new k = w; k < n && k <= w + 12; k++)
+			off = floatmin(off, sb_rp_d(me, g_SbP[i][k]))
+		if (sb_rp_feet(i, w) - (me[2] - ((pev(id, pev_flags) & FL_DUCKING) ? 18.0 : 36.0)) > 24.0 || off > 48.0)
+			copy(what, charsmax(what), g_RpMiss[id] >= 0 ? "missed (fumbled)" : "missed")
+	}
+	if (!what[0] && (now - g_RpWAt[id] > 1.5 || now - g_RpAt[id] > n * SB_STEP * 2.5 + 4.0))
+		copy(what, charsmax(what), "stopped")
+	if (!what[0])
+		return
+	new bool:in = equal(what, "in") != 0
+	dbg("%d: way in, slot %d: %s at step %d of %d, at %.0f %.0f %.0f%s%s", id, g_RpSlot[id], what, w, n, me[0], me[1], me[2],
+		human ? "" : " (zombie)", i == TW_B ? " (boosted)" : i == TW_I ? " (tower stair)" : "")
+	if (in)
+	{
+		g_RpDone[g_RpSlot[id]][human ? 1 : 0]++
+		if (human)
+			clear_landing(id)
+	}
+	else if (human)
+		g_RpFails[id]++
+	sb_replay_off(id)
 }
 
 // Where in base k to stand so the others get in: on its floor, clear of where the way in comes down

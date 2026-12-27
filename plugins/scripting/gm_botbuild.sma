@@ -6237,6 +6237,9 @@ public fw_cmdstart(id, uc, seed)
 {
 	if (id < 1 || id > 32 || !is_user_bot(id) || !is_user_alive(id))
 		return FMRES_IGNORED
+	// (on a way in: its own keys, sb_cmdstart)
+	if (g_RpBase[id] >= 0)
+		return FMRES_IGNORED
 	if (tw_cmd(id, uc) || tw_zcmd(id, uc))
 		return FMRES_IGNORED
 	new buttons = get_uc(uc, UC_Buttons)
