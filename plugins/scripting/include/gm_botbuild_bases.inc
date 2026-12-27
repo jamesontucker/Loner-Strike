@@ -99,7 +99,7 @@ new g_RpBase[33] = { -1, ... }, g_RpSlot[33], Float:g_RpAt[33], g_RpMiss[33], Fl
 // and since when it's stood waiting on a booster's head)
 new g_RpW[33], Float:g_RpWAt[33], g_RpJumpW[33], Float:g_RpAirAt[33], Float:g_RpWaitAt[33]
 // (missed it: back to its start by its keys, out of the next one's way, till then)
-new Float:g_RpBackUntil[33], Float:g_RpBackTo[33][3], bool:g_RpTuck[33]
+new Float:g_RpBackUntil[33], Float:g_RpBackTo[33][3], bool:g_RpTuck[33], g_RpKilled[MAX_ACT][2]
 new g_RpWho[MAX_ACT], g_RpFails[33], g_WayId          // whose turn it is of the builders; the bot way_step is for
 new Float:g_RpTurn[MAX_ACT]                             // the next zombie's turn
 new g_RpDone[MAX_ACT][2], g_RpTries[MAX_ACT][2]        // (the log) tries and successes: zombies, builders
@@ -167,6 +167,7 @@ sb_init()
 	register_srvcmd("gm_bases", "cmd_bases_info")
 	register_srvcmd("gm_bases_test", "cmd_bases_test")
 	register_forward(FM_CmdStart, "sb_cmdstart")
+	RegisterHam(Ham_Killed, "player", "sb_killed", 1)
 	register_forward(FM_PlayerPreThink, "sb_prethink")
 	register_forward(FM_PlayerPostThink, "sb_postthink", 1)
 	register_forward(FM_StartFrame, "sb_startframe")
@@ -2354,6 +2355,20 @@ Float:sb_seg_dist(const Float:p[3], const Float:a[3], const Float:b[3])
 	return floatsqroot(x * x + y * y)
 }
 
+// Killed on a way in (shot off a tower's stair, knifed in a doorway): off it, said so - Base Builder brings a zombie straight
+// back at its spawn, and the way's next frame read that as a miss
+public sb_killed(id)
+{
+	if (id < 1 || id > 32 || g_RpBase[id] < 0)
+		return HAM_IGNORED
+	dbg("%d: way in, slot %d: killed at step %d of %d%s", id, g_RpSlot[id], g_RpW[id], g_SbPN[g_RpBase[id]],
+		get_user_team(id) == USER_ZOMBIE ? " (zombie)" : "")
+	g_RpKilled[g_RpSlot[id]][get_user_team(id) == USER_ZOMBIE ? 0 : 1]++
+	g_RpBackUntil[id] = 0.0
+	sb_replay_off(id)
+	return HAM_IGNORED
+}
+
 // One on a way in: its keys only - the game moves it, as anyone (sb_rp_keys)
 public sb_cmdstart(id, uc, seed)
 {
@@ -3020,6 +3035,24 @@ Float:sb_rp_speed(i, a, b)
 	return b > a ? dist2d(g_SbP[i][a], g_SbP[i][b]) / ((b - a) * SB_STEP) : 0.0
 }
 
+// Up against what it's to jump: a wall right in front of it the way it goes (toward where the way comes down after k)
+bool:sb_rp_blocked(id, i, k, const Float:me[3])
+{
+	new l = k
+	while (l < g_SbPN[i] - 1 && !(g_SbPF[i][l] & 2))
+		l++
+	new Float:dx = g_SbP[i][l][0] - me[0], Float:dy = g_SbP[i][l][1] - me[1], Float:d = floatsqroot(dx * dx + dy * dy), Float:to[3], Float:f, Float:nrm[3]
+	if (d < 1.0)
+		return false
+	to[0] = me[0] + dx / d * 6.0
+	to[1] = me[1] + dy / d * 6.0
+	to[2] = me[2]
+	engfunc(EngFunc_TraceHull, me, to, IGNORE_MONSTERS, (pev(id, pev_flags) & FL_DUCKING) ? HULL_HEAD : HULL_HUMAN, id, 0)
+	get_tr2(0, TR_flFraction, f)
+	get_tr2(0, TR_vecPlaneNormal, nrm)
+	return f < 1.0 && nrm[2] < 0.7
+}
+
 // How far along it's got: the nearest of the next points to where it is (never back)
 sb_rp_progress(id, i, const Float:me[3])
 {
@@ -3080,6 +3113,29 @@ sb_rp_keys(id, uc)
 	while (t < n - 1 && dist2d(me, g_SbP[i][t]) < 24.0)
 		t++
 	new Float:va[3], Float:dx = g_SbP[i][t][0] - me[0], Float:dy = g_SbP[i][t][1] - me[1]
+	// (coming up to a jump on the ground: onto the line the way runs at its takeoff and along it, as a player lines up a
+	// jump - aimed at the way 24 on from off to one side, it ran in at an angle into the doorframe and slid along it)
+	new kl = sb_rp_air(i, w, 6)
+	if (ground && kl >= 1 && sb_rp_rises(i, kl))
+	{
+		new a = max(0, kl - 5), Float:lx = g_SbP[i][kl - 1][0] - g_SbP[i][a][0], Float:ly = g_SbP[i][kl - 1][1] - g_SbP[i][a][1], Float:ll = floatsqroot(lx * lx + ly * ly)
+		if (ll < 8.0)
+		{
+			lx = g_SbP[i][min(kl + 6, n - 1)][0] - g_SbP[i][kl - 1][0]
+			ly = g_SbP[i][min(kl + 6, n - 1)][1] - g_SbP[i][kl - 1][1]
+			ll = floatsqroot(lx * lx + ly * ly)
+		}
+		if (ll >= 8.0)
+		{
+			lx /= ll
+			ly /= ll
+			new Float:rx = me[0] - g_SbP[i][kl - 1][0], Float:ry = me[1] - g_SbP[i][kl - 1][1]
+			new Float:along = rx * lx + ry * ly
+			// (a point on the line 40 on from abreast of it)
+			dx = g_SbP[i][kl - 1][0] + lx * (along + 40.0) - me[0]
+			dy = g_SbP[i][kl - 1][1] + ly * (along + 40.0) - me[1]
+		}
+	}
 	get_uc(uc, UC_ViewAngles, va)
 	va[0] = 0.0
 	if (dx * dx + dy * dy > 16.0)
@@ -3092,16 +3148,24 @@ sb_rp_keys(id, uc)
 	new ka = sb_rp_air(i, w, 4)
 	if (ground && fwd > 0.0)
 	{
-		new Float:js = ka >= 0 && sb_rp_rises(i, ka) ? sb_rp_speed(i, ka - 1, ka + 3) : -1.0
-		fwd = floatclamp(1.2 * (js >= 30.0 ? js : js >= 0.0 ? 250.0 : sb_rp_speed(i, w, w + 2)), 50.0, 250.0)
+		new Float:js = ka >= 0 && sb_rp_rises(i, ka) ? sb_rp_speed(i, ka, ka + 4) : -1.0
+		fwd = floatclamp(1.2 * (js >= 30.0 ? js : js >= 0.0 ? 250.0 : sb_rp_speed(i, w, w + 2)), js >= 30.0 ? 90.0 : 50.0, 250.0)
 	}
 	// (a jump straight up at a wall - a hard door's sill - from a run, a couple of steps out, as people take a crate: the run
 	// carries it over once it's up; a hop that moves - a stair's step - at its takeoff)
 	new k = sb_rp_air(i, w, 5), bool:takeoff, bool:seen
 	if (ground && k >= 0 && k != g_RpJumpW[id] && sb_rp_rises(i, k))
 	{
-		seen = sb_rp_speed(i, k - 1, k + 3) < 30.0
+		seen = sb_rp_speed(i, k, k + 4) < 30.0
 		takeoff = seen ? w >= k - 2 : (w >= k - 1 || (w >= k - 2 && dist2d(me, g_SbP[i][k - 1]) < 10.0))
+		// (or up against what it jumps, short of where the way takes off: a stair's riser a block's slack nearer than
+		// planned - a zombie stood pressed to it, its takeoff the other side of the block's face)
+		if (!takeoff && w >= k - 5)
+		{
+			new Float:v[3]
+			pev(id, pev_velocity, v)
+			takeoff = v[0] * v[0] + v[1] * v[1] < 900.0 && now - g_RpWAt[id] > 0.15 && sb_rp_blocked(id, i, k, me)
+		}
 	}
 	if (takeoff)
 	{
@@ -3153,6 +3217,15 @@ sb_rp_keys(id, uc)
 	set_uc(uc, UC_Buttons, buttons)
 	set_pev(id, pev_v_angle, va)
 	set_pev(id, pev_angles, va)
+	// (gm_botbuild_debug 3: every command of one on a way in)
+	if (get_pcvar_num(g_pDebug) >= 3)
+	{
+		new Float:v[3]
+		pev(id, pev_velocity, v)
+		log_amx("[botbuild] rp %d s%d w%d/%d t%d k%d g%d d%d at %.0f %.0f %.1f (feet %.1f, way's %.1f) v %.0f %.0f %.0f fwd %.0f yaw %.0f btn%s%s%s miss %d",
+			id, i, w, n, t, k, ground, (pev(id, pev_flags) & FL_DUCKING) != 0, me[0], me[1], me[2], me[2] - ((pev(id, pev_flags) & FL_DUCKING) ? 18.0 : 36.0),
+			sb_rp_feet(i, w), v[0], v[1], v[2], fwd, va[1], (buttons & IN_JUMP) ? " J" : "", (buttons & IN_DUCK) ? " D" : "", (buttons & IN_FORWARD) ? " F" : "", g_RpMiss[id])
+	}
 }
 
 // Each frame of one on a way in: through it, off it (missed, stopped), or on (its keys do the rest)
@@ -3162,6 +3235,14 @@ sb_replay_frame(id)
 	pev(id, pev_origin, me)
 	new w = min(g_RpW[id], n - 1), bool:ground = (pev(id, pev_flags) & FL_ONGROUND) != 0, bool:human = get_user_team(id) == USER_HUMAN
 	new what[24]
+	// (put back at a spawn in a tick - killed, and back at once: Base Builder's zombies)
+	if (n >= 2 && dist2d(me, g_SbP[i][w]) > 300.0 && dist2d(me, g_SbP[i][0]) > 300.0)
+	{
+		dbg("%d: way in, slot %d: killed at step %d of %d%s", id, g_RpSlot[id], w, n, get_user_team(id) == USER_ZOMBIE ? " (zombie)" : "")
+		g_RpKilled[g_RpSlot[id]][get_user_team(id) == USER_ZOMBIE ? 0 : 1]++
+		sb_replay_off(id)
+		return
+	}
 	// (in: in the base's box and on the level the way ends on - a builder on a tower's last step, under its top, was "in"
 	// and stood where the next ones jumped to)
 	new Float:feet = me[2] - ((pev(id, pev_flags) & FL_DUCKING) ? 18.0 : 36.0)
@@ -4198,10 +4279,11 @@ sb_tries()
 	{
 		if (!g_SbPN[sb_idx(s)])
 			continue
-		log_amx("[botbuild] way in, slot %d: builders %d of %d tries, zombies %d of %d", s, g_RpDone[s][1], g_RpTries[s][1], g_RpDone[s][0], g_RpTries[s][0])
+		log_amx("[botbuild] way in, slot %d: builders %d of %d tries, zombies %d of %d (killed on it: builders %d, zombies %d)", s, g_RpDone[s][1], g_RpTries[s][1],
+			g_RpDone[s][0], g_RpTries[s][0], g_RpKilled[s][1], g_RpKilled[s][0])
 	}
 	for (new s = 0; s < MAX_ACT; s++)
-		g_RpDone[s][0] = g_RpDone[s][1] = g_RpTries[s][0] = g_RpTries[s][1] = 0
+		g_RpDone[s][0] = g_RpDone[s][1] = g_RpTries[s][0] = g_RpTries[s][1] = g_RpKilled[s][0] = g_RpKilled[s][1] = 0
 }
 
 // ---- the check, and the log --------------------------------------------------------------------
