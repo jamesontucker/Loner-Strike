@@ -6465,49 +6465,40 @@ hnsseek_next(plr)
 		g_bHsNoClimb[plr] = true;
 	}
 
-	// (Chase below level 0: one seeker a floor step goes to look where no seeker is - the unlooked-at spot farthest from
-	// every seeker by walk - as a team sends someone round the far side. hns_snowtown's survivors were 80-150 s from any
-	// seeker when the round ran out, in its low south-west)
+	// (Chase below level 0: one seeker a floor step keeps going to look where no seeker is - the place farthest by walk
+	// from every seeker, where runners go to be: they pick their places by that walk too. hns_snowtown's survivors were
+	// 70-150 s from any seeker when the round ran out, in its low south-west, which its hiding spots don't cover)
 	new fl5 = g_bChase ? hnschase_floor() : 0;
-	if( fl5 > 0 && g_bHcFlood && g_HsFar[plr] != g_PlRoundNo + 1 )
+	if( fl5 > 0 && g_bHcFlood )
 	{
 		new far = 0;
 		for( new s5 = 1; s5 <= g_MaxPlayers; s5++ )
 		{
-			if( s5 != plr && g_bAlive[s5] && g_bHsOn[s5] && g_HsFar[s5] == g_PlRoundNo + 1 && g_HsTarget[s5] >= 0 )
+			if( s5 != plr && g_bAlive[s5] && g_bHsOn[s5] && g_HsTarget[s5] == -3 )
 			{
 				far++;
 			}
 		}
 		if( far < fl5 )
 		{
-			new bool:bSp5, Float:fP5[3], ar5, pick5 = -1, Float:dBest5 = 0.0;
-			new cnt5 = min(hnsbot_candidate_count(bSp5), HS_MAX_CAND);
-			for( new i = 0; i < cnt5; i++ )
+			new cnt5 = botnav_area_count(), step5 = cnt5 / 600 + 1, best5 = -1, Float:dBest5 = 1200.0, Float:fP5[3];
+			for( new a5 = random(step5); a5 < cnt5; a5 += step5 )
 			{
-				if( g_bHsChecked[i] )
-				{
-					continue;
-				}
-				new cl5 = g_HsClaim[i];
-				if( cl5 && cl5 != plr && g_bAlive[cl5] && g_bHsOn[cl5] && g_HsTarget[cl5] == i )
-				{
-					continue;
-				}
-				hnsbot_candidate(i, bSp5, fP5, ar5);
-				new Float:d5 = (ar5 >= 0) ? hnschase_seek_dist(ar5) : -1.0;
+				new Float:d5 = hnschase_seek_dist(a5);
 				if( d5 > dBest5 )
 				{
-					dBest5 = d5;
-					pick5 = i;
+					botnav_area(a5, fP5);
+					if( !botnav_pocket(fP5) )
+					{
+						dBest5 = d5;
+						best5 = a5;
+					}
 				}
 			}
-			if( pick5 >= 0 && dBest5 > 1200.0 )
+			if( best5 >= 0 )
 			{
-				hnsbot_candidate(pick5, bSp5, fP5, ar5);
-				g_HsTarget[plr] = pick5;
-				g_HsClaim[pick5] = plr;
-				g_HsFar[plr] = g_PlRoundNo + 1;
+				botnav_area(best5, fP5);
+				g_HsTarget[plr] = -3;
 				botnav_path_to(plr, fP5, hnsseek_route(plr));
 				hnsbot_moving(plr);
 				return;
