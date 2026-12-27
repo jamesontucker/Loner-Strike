@@ -3020,107 +3020,6 @@ Float:sb_rp_speed(i, a, b)
 	return b > a ? dist2d(g_SbP[i][a], g_SbP[i][b]) / ((b - a) * SB_STEP) : 0.0
 }
 
-// Would a jump now land where the way comes down after its stretch in the air from k? As a player judges it: the jump played
-// out from here with its own speed (and the landing's slowdown it still has), its gravity, the forward key held toward the
-// landing (the air's little push), tucked if the way tucks, through the world and the players there. true: it lands there
-bool:sb_rp_sim(id, i, k, const Float:me[3])
-{
-	new n = g_SbPN[i], l = k
-	while (l < n && !(g_SbPF[i][l] & 2))
-		l++
-	if (l >= n)
-		return false
-	new bool:tuck
-	for (new j = k; j < l; j++)
-		if (g_SbPF[i][j] & 1)
-			tuck = true
-	new Float:lf = sb_rp_feet(i, l), Float:v[3], Float:o[3], Float:to[3], Float:wd[3], Float:f, Float:nrm[3]
-	pev(id, pev_velocity, v)
-	vec_copy(me, o)
-	new Float:hs = floatsqroot(v[0] * v[0] + v[1] * v[1]), Float:slow, Float:grav
-	pev(id, pev_fuser2, slow)
-	pev(id, pev_gravity, grav)
-	if (slow > 0.0)
-	{
-		v[0] *= (100.0 - slow * 0.001 * 19.0) * 0.01
-		v[1] *= (100.0 - slow * 0.001 * 19.0) * 0.01
-	}
-	wd[0] = g_SbP[i][l][0] - me[0]
-	wd[1] = g_SbP[i][l][1] - me[1]
-	new Float:wl = floatsqroot(wd[0] * wd[0] + wd[1] * wd[1])
-	if (wl < 1.0 || hs < 1.0)
-		hs = 0.0
-	if (wl >= 1.0)
-	{
-		wd[0] /= wl
-		wd[1] /= wl
-	}
-	v[2] = 268.3
-	static pGrav
-	if (!pGrav)
-		pGrav = get_cvar_pointer("sv_gravity")
-	new Float:g = (pGrav ? get_pcvar_float(pGrav) : 800.0) * (grav > 0.0 ? grav : 1.0)
-	new bool:tucked
-	for (new Float:t = 0.0; t < 1.2; t += 0.02)
-	{
-		if (tuck && !tucked && t >= 0.04)
-			tucked = true
-		// (the air's push toward the landing, as pm_shared's air acceleration: to 30 along the wish at most)
-		new Float:along = v[0] * wd[0] + v[1] * wd[1], Float:add = 30.0 - along
-		if (add > 0.0 && wl >= 1.0)
-		{
-			add = floatmin(add, 10.0 * 250.0 * 0.02)
-			v[0] += wd[0] * add
-			v[1] += wd[1] * add
-		}
-		v[2] -= g * 0.02
-		for (new j = 0; j < 3; j++)
-			to[j] = o[j] + v[j] * 0.02
-		engfunc(EngFunc_TraceHull, o, to, DONT_IGNORE_MONSTERS, tucked ? HULL_HEAD : HULL_HUMAN, id, 0)
-		if (get_tr2(0, TR_StartSolid) || get_tr2(0, TR_AllSolid))
-			return false
-		get_tr2(0, TR_flFraction, f)
-		get_tr2(0, TR_vecEndPos, o)
-		if (f >= 1.0)
-			continue
-		get_tr2(0, TR_vecPlaneNormal, nrm)
-		if (nrm[2] > 0.7 && v[2] <= 0.0)
-		{
-			// (down: where the way comes down or past it, on its level - or up on what it goes over, by the way there:
-			// a hard door's sill, a step on the way to the landing)
-			new Float:feet = o[2] - (tucked ? 18.0 : 36.0), Float:z0 = sb_rp_feet(i, k - 1)
-			for (new j = k; j < n && j < l + 12; j++)
-				if (dist2d(o, g_SbP[i][j]) < 32.0 && floatabs(feet - sb_rp_feet(i, j)) < 14.0 && (j >= l || feet > z0 + 20.0))
-					return true
-			return floatabs(feet - lf) < 14.0 && dist2d(o, g_SbP[i][l]) < 40.0
-		}
-		// (a wall or a ceiling: along it, as the game slides a player)
-		new Float:d = v[0] * nrm[0] + v[1] * nrm[1] + v[2] * nrm[2]
-		if (d < 0.0)
-			for (new j = 0; j < 3; j++)
-				v[j] -= nrm[j] * d
-	}
-	return false
-}
-
-// Up against what it's to jump: a wall right in front of it the way it goes (toward where the way comes down after k)
-bool:sb_rp_blocked(id, i, k, const Float:me[3])
-{
-	new l = k
-	while (l < g_SbPN[i] - 1 && !(g_SbPF[i][l] & 2))
-		l++
-	new Float:dx = g_SbP[i][l][0] - me[0], Float:dy = g_SbP[i][l][1] - me[1], Float:d = floatsqroot(dx * dx + dy * dy), Float:to[3], Float:f, Float:nrm[3]
-	if (d < 1.0)
-		return false
-	to[0] = me[0] + dx / d * 6.0
-	to[1] = me[1] + dy / d * 6.0
-	to[2] = me[2]
-	engfunc(EngFunc_TraceHull, me, to, IGNORE_MONSTERS, (pev(id, pev_flags) & FL_DUCKING) ? HULL_HEAD : HULL_HUMAN, id, 0)
-	get_tr2(0, TR_flFraction, f)
-	get_tr2(0, TR_vecPlaneNormal, nrm)
-	return f < 1.0 && nrm[2] < 0.7
-}
-
 // How far along it's got: the nearest of the next points to where it is (never back)
 sb_rp_progress(id, i, const Float:me[3])
 {
@@ -3196,16 +3095,13 @@ sb_rp_keys(id, uc)
 		new Float:js = ka >= 0 && sb_rp_rises(i, ka) ? sb_rp_speed(i, ka - 1, ka + 3) : -1.0
 		fwd = floatclamp(1.2 * (js >= 30.0 ? js : js >= 0.0 ? 250.0 : sb_rp_speed(i, w, w + 2)), 50.0, 250.0)
 	}
-	// the jump: the first moment coming up to it that it'd land where the way comes down (sb_rp_sim); or, not seeing one, at
-	// its takeoff - past it, or stopped against what it jumps (a jump straight up at a wall and over)
+	// (a jump straight up at a wall - a hard door's sill - from a run, a couple of steps out, as people take a crate: the run
+	// carries it over once it's up; a hop that moves - a stair's step - at its takeoff)
 	new k = sb_rp_air(i, w, 5), bool:takeoff, bool:seen
 	if (ground && k >= 0 && k != g_RpJumpW[id] && sb_rp_rises(i, k))
 	{
-		new Float:v[3]
-		pev(id, pev_velocity, v)
-		new Float:sp = floatsqroot(v[0] * v[0] + v[1] * v[1])
-		seen = sb_rp_sim(id, i, k, me)
-		takeoff = seen || w >= k || (sp < 40.0 && w >= k - 3 && sb_rp_blocked(id, i, k, me))
+		seen = sb_rp_speed(i, k - 1, k + 3) < 30.0
+		takeoff = seen ? w >= k - 2 : (w >= k - 1 || (w >= k - 2 && dist2d(me, g_SbP[i][k - 1]) < 10.0))
 	}
 	if (takeoff)
 	{
@@ -3222,7 +3118,7 @@ sb_rp_keys(id, uc)
 			new Float:v[3]
 			pev(id, pev_velocity, v)
 			dbg("%d: way in: jump at step %d for %d (%.0f from its takeoff, feet %.0f, the way's %.0f, lands %.0f), speed %.0f%s%s", id, w, k, dist2d(me, g_SbP[i][k - 1]),
-				me[2] - ((pev(id, pev_flags) & FL_DUCKING) ? 18.0 : 36.0), sb_rp_feet(i, k - 1), sb_rp_feet(i, min(k + 9, n - 1)), floatsqroot(v[0] * v[0] + v[1] * v[1]), g_RpMiss[id] >= 0 ? " (fumbles)" : "", seen ? " (seen to land)" : " (at its takeoff)")
+				me[2] - ((pev(id, pev_flags) & FL_DUCKING) ? 18.0 : 36.0), sb_rp_feet(i, k - 1), sb_rp_feet(i, min(k + 9, n - 1)), floatsqroot(v[0] * v[0] + v[1] * v[1]), g_RpMiss[id] >= 0 ? " (fumbles)" : "", seen ? " (a run at a wall)" : " (a hop)")
 		}
 	}
 	// crouched: where the way is (on the ground a moment early - a crouch takes a moment there), in the air once off the
