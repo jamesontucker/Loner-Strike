@@ -3035,6 +3035,29 @@ Float:sb_rp_speed(i, a, b)
 	return b > a ? dist2d(g_SbP[i][a], g_SbP[i][b]) / ((b - a) * SB_STEP) : 0.0
 }
 
+// A jump now comes up short of where the way lands after k: the height its jump has (less the game's cut for one made soon
+// after landing, pev_fuser2; and the tuck's 18 if the way tucks) under the rise
+bool:sb_rp_short(id, i, k, const Float:me[3])
+{
+	new n = g_SbPN[i], l = k, bool:tuck
+	while (l < n - 1 && !(g_SbPF[i][l] & 2))
+	{
+		if (g_SbPF[i][l] & 1)
+			tuck = true
+		l++
+	}
+	new Float:slow, Float:grav
+	pev(id, pev_fuser2, slow)
+	pev(id, pev_gravity, grav)
+	static pGrav
+	if (!pGrav)
+		pGrav = get_cvar_pointer("sv_gravity")
+	new Float:g = (pGrav ? get_pcvar_float(pGrav) : 800.0) * (grav > 0.0 ? grav : 1.0)
+	new Float:vz = 268.3 * (slow > 0.0 ? (100.0 - slow * 0.001 * 19.0) * 0.01 : 1.0)
+	new Float:rise = sb_rp_feet(i, l) - (me[2] - ((pev(id, pev_flags) & FL_DUCKING) ? 18.0 : 36.0))
+	return vz * vz / (2.0 * g) + (tuck ? 18.0 : 0.0) < rise + 3.0
+}
+
 // Up against what it's to jump: a wall right in front of it the way it goes (toward where the way comes down after k)
 bool:sb_rp_blocked(id, i, k, const Float:me[3])
 {
@@ -3166,6 +3189,13 @@ sb_rp_keys(id, uc)
 			pev(id, pev_velocity, v)
 			takeoff = v[0] * v[0] + v[1] * v[1] < 900.0 && now - g_RpWAt[id] > 0.15 && sb_rp_blocked(id, i, k, me)
 		}
+		// (and not before its legs are back: the game takes a share off a jump made soon after landing one, up to a fifth -
+		// a 58 step taken straight after the 34 one came up 8 short, every time. A player waits the moment out)
+		if (takeoff && sb_rp_short(id, i, k, me))
+		{
+			takeoff = false
+			fwd = floatmin(fwd, 90.0)
+		}
 	}
 	if (takeoff)
 	{
@@ -3187,7 +3217,17 @@ sb_rp_keys(id, uc)
 	}
 	// crouched: where the way is (on the ground a moment early - a crouch takes a moment there), in the air once off the
 	// ground (the tuck that pulls the legs up), never at a takeoff (a jump from a crouch is a low one)
-	new bool:duck = (g_SbPF[i][w] & 1) || (g_SbPF[i][min(w + 1, n - 1)] & 1)
+	// (on the ground only where the way crouches on the ground - a step's tread read "crouched in the air" from the tuck that
+	// landed it there, and it crept across it crouched with no run for the next; under a lid the game keeps it crouched)
+	new bool:duck = ground ? ((g_SbPF[i][w] & 3) == 3 || (g_SbPF[i][min(w + 1, n - 1)] & 3) == 3) : ((g_SbPF[i][w] & 1) || (g_SbPF[i][min(w + 1, n - 1)] & 1))
+	// (and on the ground where the way goes on crouched at its level - over a sill under a doorway's top or a lid: stood up
+	// on castle's sill it walked into the lintel and stopped there)
+	if (ground && !duck)
+	{
+		new Float:ft = me[2] - ((pev(id, pev_flags) & FL_DUCKING) ? 18.0 : 36.0)
+		for (new j = w + 1; j <= w + 3 && j < n && !duck; j++)
+			duck = (g_SbPF[i][j] & 1) && floatabs(sb_rp_feet(i, j) - ft) < 12.0
+	}
 	if (ground && (g_SbPF[i][min(w + 8, n - 1)] & 3) == 3)
 		duck = true
 	// (up on its feet coming up to a jump up: landed on a step from a tucked jump, still crouched, it jumped the next from
@@ -3246,10 +3286,10 @@ sb_replay_frame(id)
 	// (in: in the base's box and on the level the way ends on - a builder on a tower's last step, under its top, was "in"
 	// and stood where the next ones jumped to)
 	new Float:feet = me[2] - ((pev(id, pev_flags) & FL_DUCKING) ? 18.0 : 36.0)
-	new bool:there = n >= 2 && sb_in(i, me) && floatabs(feet - sb_rp_feet(i, n - 1)) < 24.0
+	new bool:there = n >= 2 && (sb_in(i, me) || dist2d(me, g_SbP[i][n - 1]) < 48.0) && floatabs(feet - sb_rp_feet(i, n - 1)) < 24.0
 	if (n < 2)
 		copy(what, charsmax(what), "no way")
-	else if (ground && (w >= n - 2 || (human && w > n * 2 / 3 && there)))
+	else if (ground && (w >= n - 2 || (w > n * 2 / 3 && there)))
 		copy(what, charsmax(what), there ? "in" : "through, not in")
 	else if (ground && g_RpJumpW[id] >= 0 && now - g_RpAirAt[id] > 0.3)
 	{
