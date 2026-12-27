@@ -118,7 +118,7 @@ fn find(dir: &Path, stem: &str, ext: &str) -> Option<PathBuf> {
 /// in on their own too wherever the pair doesn't (they're for the map and its physics, not a nav:
 /// next to a hand-made nav as well).
 pub fn step_for(maps_dir: &Path, m: &PackMap) -> Option<Step> {
-    pair_step(maps_dir, m).or_else(|| (bsp_matches(maps_dir, m) && (lines_due(maps_dir, m) || jumps_due(maps_dir, m))).then_some(Step::Lines))
+    pair_step(maps_dir, m).or_else(|| (bsp_matches(maps_dir, m) && (lines_due(maps_dir, m) || jumps_due(maps_dir, m, false))).then_some(Step::Lines))
 }
 
 /// The map's name as its .bsp is written there (the list's names are lower case; a map file can be hnscn_SMario.bsp,
@@ -206,10 +206,40 @@ fn lines_due(maps_dir: &Path, m: &PackMap) -> bool {
     !m.lss_sha256.is_empty() && !find(maps_dir, &m.map, "lss").and_then(|p| std::fs::read(p).ok()).is_some_and(|x| sha_hex(&x).eq_ignore_ascii_case(&m.lss_sha256))
 }
 
-/// Whether the pack's jump links should go in: it has some for this map and the map's .jmp isn't them (missing, or
-/// an older pack's: the plugin only reads the file, nothing in the game writes one)
-fn jumps_due(maps_dir: &Path, m: &PackMap) -> bool {
-    !m.jmp_sha256.is_empty() && !find(maps_dir, &m.map, "jmp").and_then(|p| std::fs::read(p).ok()).is_some_and(|x| sha_hex(&x).eq_ignore_ascii_case(&m.jmp_sha256))
+/// The line a .jmp someone changed in Loner-Strike carries (tools/jumps.rs OWN_MARK, the Nav Fixer): theirs
+const JMP_OWN_MARK: &str = "# edited in Loner-Strike";
+/// The first line of a .jmp gm_botnav's in-game finder wrote
+const JMP_FOUND_IN_GAME: &str = "# found in game";
+
+/// Whether the pack's jump links should go in: it has some for this map, the nav there is the pack's (or comes
+/// with them: `nav_coming`) - the links name its areas, and on any other nav they'd point at the wrong ones - and
+/// the map's .jmp isn't them: missing, an older pack's, or one gm_botnav's in-game finder wrote (unchecked; the
+/// pack's are flown in the game first). A .jmp someone made or changed is theirs, like a hand-made nav: left alone.
+/// gm_botnav and the bot brain (bot_ls_jumps) both read it
+fn jumps_due(maps_dir: &Path, m: &PackMap, nav_coming: bool) -> bool {
+    if m.jmp_sha256.is_empty() {
+        return false;
+    }
+    let packs_nav = nav_coming || find(maps_dir, &m.map, "nav").and_then(|p| std::fs::read(p).ok()).is_some_and(|b| sha_hex(&b).eq_ignore_ascii_case(&m.nav_sha256));
+    if !packs_nav {
+        return false;
+    }
+    let Some(have) = find(maps_dir, &m.map, "jmp").and_then(|p| std::fs::read(p).ok()) else { return true };
+    let sha = sha_hex(&have);
+    if sha.eq_ignore_ascii_case(&m.jmp_sha256) {
+        return false;
+    }
+    jmp_replaceable(&have, &sha, &shipped())
+}
+
+/// A .jmp the pack may write over or take away: one it published, or one gm_botnav's finder wrote (never one with
+/// the app's own mark, or anything else: someone's own)
+fn jmp_replaceable(have: &[u8], sha: &str, shipped: &std::collections::HashSet<String>) -> bool {
+    let text = String::from_utf8_lossy(have);
+    if text.lines().any(|l| l.trim_start().starts_with(JMP_OWN_MARK)) {
+        return false;
+    }
+    shipped.contains(&sha.to_ascii_lowercase()) || text.lines().next().is_some_and(|l| l.trim_start().starts_with(JMP_FOUND_IN_GAME))
 }
 
 /// How a pack file comes down: in parts (HTTP ranges), each part asked for with its own wait, so a
@@ -361,7 +391,7 @@ fn install(game_dir: &Path, maps_dir: &Path, m: &PackMap, step: &Step, fetch: &d
         None
     };
     // (the jump links the same way)
-    let jmp = if jumps_due(maps_dir, m) {
+    let jmp = if jumps_due(maps_dir, m, pair) {
         match fetch(&format!("{FILE_BASE}{}.jmp", m.map)) {
             Ok(x) if sha_hex(&x).eq_ignore_ascii_case(&m.jmp_sha256) => Some(x),
             Ok(_) if *step == Step::Lines => return Err(format!("{}.jmp didn't download whole", m.map)),
@@ -465,6 +495,11 @@ pub fn undo(game_dir: &Path) -> Vec<String> {
     let mut failed = vec![];
     for (rel, aside) in &ledger.files {
         let Some(full) = crate::setup::record::inside(game_dir, rel) else { continue };
+        // (jump links someone changed since the pack wrote them - the app marks them: the Nav Fixer keeps them
+        // to the nav it saves - are theirs now)
+        if rel.to_ascii_lowercase().ends_with(".jmp") && std::fs::read(&full).is_ok_and(|b| String::from_utf8_lossy(&b).lines().any(|l| l.trim_start().starts_with(JMP_OWN_MARK))) {
+            continue;
+        }
         let r = match aside {
             Some(a) => crate::setup::record::copy2(&game_dir.join(crate::setup::record::RECORD_DIR).join(a), &full),
             None if full.exists() => std::fs::remove_file(&full),
@@ -1305,8 +1340,13 @@ mod tests {
         assert_eq!(run_with(&hl, &list, &fetch).added, vec!["hnscn_smario".to_string()]);
         assert_eq!(std::fs::read(maps.join("hnscn_SMario.jmp")).unwrap(), b"jumps");
         assert_eq!(step_for(&maps, &m), None, "all there");
-        // (an older pack's links: the new ones go in, only them)
-        std::fs::write(maps.join("hnscn_SMario.jmp"), b"older").unwrap();
+        // (someone's own links - made by hand, or changed in the app - are left alone, like a hand-made nav)
+        std::fs::write(maps.join("hnscn_SMario.jmp"), b"mine").unwrap();
+        assert_eq!(step_for(&maps, &m), None);
+        std::fs::write(maps.join("hnscn_SMario.jmp"), format!("{JMP_OWN_MARK}: the Nav Fixer kept 1 of 2\n")).unwrap();
+        assert_eq!(step_for(&maps, &m), None);
+        // (gm_botnav's in-game finder's links: the pack's, flown in the game first, go in, only them)
+        std::fs::write(maps.join("hnscn_SMario.jmp"), format!("{JMP_FOUND_IN_GAME} on hnscn_SMario\n")).unwrap();
         assert_eq!(step_for(&maps, &m), Some(Step::Lines));
         let only = |url: &str| -> Result<Vec<u8>, String> { if url.ends_with(".jmp") { Ok(b"jumps".to_vec()) } else { Err("only the links".into()) } };
         assert_eq!(run_with(&hl, &list, &only).replaced, vec!["hnscn_smario".to_string()]);
@@ -1318,10 +1358,37 @@ mod tests {
         assert!(find(&maps, "hnscn_smario", "jmp").is_none());
         // (an older list without them: nothing about them)
         assert_eq!(step_for(&maps, &PackMap { jmp_sha256: String::new(), ..m.clone() }), None);
+        // (an older pack's links are replaced: a pack sha256)
+        assert!(jmp_replaceable(b"older", &sha_hex(b"older"), &[sha_hex(b"older")].into_iter().collect()));
+        assert!(!jmp_replaceable(format!("{JMP_OWN_MARK}\n").as_bytes(), "x", &[String::from("x")].into_iter().collect()), "the mark wins");
         // (undone with the rest)
         assert_eq!(run_with(&hl, &list, &fetch).replaced, vec!["hnscn_smario".to_string()]);
         assert!(undo(&hl.join("cstrike")).is_empty());
         assert!(find(&maps, "hnscn_smario", "jmp").is_none(), "the pack's links go when Loner-Strike does");
+        // (links someone changed after the pack wrote them stay when Loner-Strike goes)
+        assert_eq!(run_with(&hl, &list, &fetch).added, vec!["hnscn_smario".to_string()]);
+        let edited = format!("{JMP_OWN_MARK}: the Nav Fixer kept 0 of 0\n");
+        std::fs::write(maps.join("hnscn_SMario.jmp"), &edited).unwrap();
+        assert!(undo(&hl.join("cstrike")).is_empty());
+        assert_eq!(std::fs::read_to_string(maps.join("hnscn_SMario.jmp")).unwrap(), edited);
+        let _ = std::fs::remove_dir_all(&hl);
+    }
+
+    /// The pack's jump links name its nav's areas: none beside someone else's nav
+    #[test]
+    fn jump_links_only_beside_the_packs_nav() {
+        let hl = dir("jumpsnav");
+        let maps = hl.join("cstrike/maps");
+        std::fs::write(maps.join("de_j.bsp"), vec![0u8; 300]).unwrap();
+        // (a hand-made nav, with place names: the pack leaves it, and so its links too)
+        std::fs::write(maps.join("de_j.nav"), nav(5, 300, 3)).unwrap();
+        let packed = nav(5, 300, 0);
+        let m = PackMap { map: "de_j".into(), bsp: 300, nav_sha256: sha_hex(&packed), lsv_sha256: sha_hex(b"k"), replaces: vec![], lss_sha256: String::new(), jmp_sha256: sha_hex(b"jumps") };
+        assert_eq!(step_for(&maps, &m), None);
+        assert!(!jumps_due(&maps, &m, false));
+        assert!(jumps_due(&maps, &m, true), "with the pack's nav coming in");
+        std::fs::write(maps.join("de_j.nav"), &packed).unwrap();
+        assert!(jumps_due(&maps, &m, false));
         let _ = std::fs::remove_dir_all(&hl);
     }
 
