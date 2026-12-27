@@ -4271,7 +4271,10 @@ public task_tick()
 			g_ProgressAt[id] = now
 			continue
 		}
-		if (now - g_ProgressAt[id] < 1.5)
+		// (a run from someone: 0.8 s pressed against something is long enough - three was the catch, half of Hide and Seek:
+		// Chase's runners caught "moving" on the spot, against a box's corner or a pool's lip)
+		new bool:hurry = (g_Flags[id] & BN_HURRY) != 0 && g_WpLad[id] < 0 && g_WpJmp[id] < 0
+		if (now - g_ProgressAt[id] < (hurry ? 0.8 : 1.5))
 			continue
 
 		g_ProgressAt[id] = now
@@ -4290,6 +4293,21 @@ public task_tick()
 			log_amx("Bot navigation: %d STALL %d at %.0f %.0f %.0f to %.0f %.0f %.0f (%.0f off), areas %d->%d, jump %d ridge %d link %d duck %d air %d",
 				id, g_Stuck[id] + 1, org[0], org[1], org[2], g_Wp[id][0], g_Wp[id][1], g_Wp[id][2], d, g_AId[a0], g_AId[b0], g_WpJump[id], is_ridge(a0, b0),
 				g_WpJmp[id], g_WpDuck[id], !(pev(id, pev_flags) & FL_ONGROUND))
+		}
+		if (hurry && g_Stuck[id] < 2)
+		{
+			// (right by the waypoint and held off it: the crossing's past it - on to the next; else that crossing counts
+			// against it for everyone and a new way now, no jumping at the wall first)
+			if (++g_Stuck[id] == 1 && d < 48.0 && w + 1 < n)
+			{
+				set_waypoint(id, w + 1, org)
+				continue
+			}
+			note_failed_link(id)
+			if (budget > 0)
+				budget--
+			compute_path(id)
+			continue
 		}
 		switch (++g_Stuck[id])
 		{
