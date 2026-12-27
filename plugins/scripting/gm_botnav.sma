@@ -310,7 +310,7 @@ new const Float:GRAV_B[3] = { 800.0, 600.0, 400.0 }
 new g_JcState, g_JcArea, g_JcK, g_JcFly, g_JcEasy, g_JcShort, g_pJumpSave
 new Float:g_JmpExpAt[MAX_JUMPS][2], bool:g_JmpExp[MAX_JUMPS][2]   // (a landing a known enemy sees, by team: when judged, and so)
 new g_JsMade, g_JsMiss, g_JsOver, g_JsSwap, Float:g_JsMaxRatio
-new Float:g_SeenFoeAt[33], g_JmpSwapBack[33], bool:g_JmpSwap[33], Float:g_JmpSwapAt[33]
+new Float:g_SeenFoeAt[33], g_JmpSwapBack[33], bool:g_JmpSwap[33], Float:g_JmpSwapAt[33], Float:g_AirDuckUntil[33]
 #define BN_CHASE 64                   // a route after someone: its jumps are worth more (with BN_HURRY's run from someone)
 new g_JfFound
 new bool:g_UseLad                                  // (astar: this search may climb)
@@ -3778,7 +3778,10 @@ public fw_postthink(id)
 		new bool:runup = g_RunJump[id] && now >= g_BackUntil[id] && len < 56.0
 		if (!guarded && now >= g_NextJump[id] && now >= g_BackUntil[id] && (runup || g_ForceJump[id] || (g_WpJump[id] && len < 64.0)))
 		{
-			vel[2] = runup ? 345.0 : (g_ForceJump[id] ? 270.0 : g_WpJumpV[id])
+			// (a player's jump, 268 up, crouched in the air - 18 more under its feet - never more: a run-up's 345 went 11
+			// higher than any crouch-jump gets)
+			vel[2] = (runup || g_ForceJump[id]) ? JUMP_V : floatmin(g_WpJumpV[id], JUMP_V)
+			g_AirDuckUntil[id] = now + 0.6
 			g_ForceJump[id] = false
 			g_RunJump[id] = false
 			g_TakeOff[id] = now
@@ -3832,6 +3835,9 @@ public fw_cmdstart(id, uc, seed)
 {
 	if (id < 1 || id > 32)
 		return FMRES_IGNORED
+	// (a steering jump's crouch in the air)
+	if (get_gametime() < g_AirDuckUntil[id] && !(pev(id, pev_flags) & FL_ONGROUND) && is_user_alive(id))
+		set_uc(uc, UC_Buttons, get_uc(uc, UC_Buttons) | IN_DUCK)
 	// (stood on someone of the other side's head: off it, to his side - nobody can be knifed from on top of him, and a
 	// bot there stayed there: hns_snowtown's seekers stood on a hider crouched in a corner a minute at a time, the
 	// hider safe under their feet till the round ended)
@@ -4391,13 +4397,20 @@ public task_tick()
 				id, g_Stuck[id] + 1, org[0], org[1], org[2], g_Wp[id][0], g_Wp[id][1], g_Wp[id][2], d, g_AId[a0], g_AId[b0], g_WpJump[id], is_ridge(a0, b0),
 				g_WpJmp[id], g_WpDuck[id], !(pev(id, pev_flags) & FL_ONGROUND))
 		}
-		if (hurry && g_Stuck[id] < 2)
+		if (hurry && g_Stuck[id] < 3)
 		{
-			// (right by the waypoint and held off it: the crossing's past it - on to the next; else that crossing counts
-			// against it for everyone and a new way now, no jumping at the wall first)
-			if (++g_Stuck[id] == 1 && d < 48.0 && w + 1 < n)
+			// (right by the waypoint and held off it: the crossing's past it - on to the next; else a crouch-jump at what's
+			// in the way, as a player does - a box's edge, a lip a step too high (runners were caught pressed against ones
+			// they could have hopped); then that crossing counts against it for everyone and a new way)
+			++g_Stuck[id]
+			if (g_Stuck[id] == 1 && d < 48.0 && w + 1 < n)
 			{
 				set_waypoint(id, w + 1, org)
+				continue
+			}
+			if (g_Stuck[id] == 1)
+			{
+				g_ForceJump[id] = true
 				continue
 			}
 			note_failed_link(id)
