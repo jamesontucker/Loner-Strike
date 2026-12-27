@@ -501,8 +501,13 @@ tw_boost_plan(Float:cx, Float:cy, Float:w, Float:l, Float:z, Float:top, sdx, sdy
 		tw_walk(i, a, b, z)
 		vec_copy(b, a)
 		b[0] = at[0]; b[1] = at[1]
-		// (its head: 72 up, as a person stands on another's)
-		tw_jump(i, a, b, z, z + 72.0)
+		// (onto its head while it's crouched, 36 up - no jump reaches a standing player's head; then it stands, 72 up,
+		// as people boost: sb_rp_keys waits on it for that, tw_helper_cmd stands it up)
+		tw_jump(i, a, b, z, z + 36.0)
+		new Float:up[3]
+		vec_copy(b, up)
+		up[2] = z + 72.0 + 36.5
+		tw_add(i, up, 2)
 		vec_copy(b, a)
 		b[0] = cx + fx * (edge - 26.0); b[1] = cy + fy * (edge - 26.0)
 		tw_jump(i, a, b, z + 72.0, z + top)
@@ -578,7 +583,7 @@ tw_tick(Float:now)
 	pev(g_TwHelper, pev_origin, p)
 	new Float:v[3]
 	pev(g_TwHelper, pev_velocity, v)
-	if (dist2d(p, g_TwBoost) > 14.0 || !(pev(g_TwHelper, pev_flags) & FL_ONGROUND) || (pev(g_TwHelper, pev_flags) & FL_DUCKING)
+	if (dist2d(p, g_TwBoost) > 14.0 || !(pev(g_TwHelper, pev_flags) & FL_ONGROUND) || !(pev(g_TwHelper, pev_flags) & FL_DUCKING)
 		|| floatsqroot(v[0] * v[0] + v[1] * v[1]) > 30.0)
 		return
 	// (a climber: another zombie close by, its turn)
@@ -920,6 +925,23 @@ bool:tw_slot(s)
 
 // A zombie up on the tower goes for the nearest builder there itself: the brain's hunt has no mesh up there, and walked
 // it off the edge to the floor under the builders (aztec: zombies on top 17 times in 6 rounds, not one tower fell)
+// The zombie standing for a boost: crouched at its spot till one is on its head, then up (it lifts him), as people boost
+bool:tw_helper_cmd(id, uc)
+{
+	if (id != g_TwHelper || g_TwSlot < 0 || !bb_game() || !(pev(id, pev_flags) & FL_ONGROUND))
+		return false
+	new Float:p[3]
+	pev(id, pev_origin, p)
+	if (dist2d(p, g_TwBoost) > 20.0)
+		return false
+	new bool:on
+	for (new c = 1; c <= MaxClients && !on; c++)
+		on = c != id && is_user_alive(c) && g_RpBase[c] == TW_B && pev(c, pev_groundentity) == id
+	new b = get_uc(uc, UC_Buttons) & ~(IN_DUCK | IN_JUMP)
+	set_uc(uc, UC_Buttons, on ? b : (b | IN_DUCK))
+	return true
+}
+
 bool:tw_zcmd(id, uc)
 {
 	if (g_TwSlot < 0 || !bb_game() || g_RpBase[id] >= 0 || get_user_team(id) != USER_ZOMBIE)

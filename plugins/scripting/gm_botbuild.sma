@@ -6240,7 +6240,7 @@ public fw_cmdstart(id, uc, seed)
 	// (on a way in: its own keys, sb_cmdstart)
 	if (g_RpBase[id] >= 0)
 		return FMRES_IGNORED
-	if (tw_cmd(id, uc) || tw_zcmd(id, uc))
+	if (tw_cmd(id, uc) || tw_helper_cmd(id, uc) || tw_zcmd(id, uc))
 		return FMRES_IGNORED
 	new buttons = get_uc(uc, UC_Buttons)
 	if (g_Building && (buttons & IN_USE) && get_user_team(id) == USER_HUMAN)
