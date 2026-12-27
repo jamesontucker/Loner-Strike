@@ -6966,6 +6966,17 @@ public task_defend(id)
 		}
 		radius = floatmin(radius, 24.0)
 	}
+	// (the prep: nobody waits in the doorway or just inside it while the rest still have to come in by it - its holders
+	// take their place at the release (task_defend again); till then a spot off the way in, a player's room from the others)
+	if (bb_prep() && door && inside(id))
+	{
+		new Float:aside[3]
+		if (room_spot(id, k, aside))
+		{
+			vec_copy(aside, spot)
+			radius = 24.0
+		}
+	}
 	vec_copy(spot, g_Post[id])
 	// (into a plot by its door: walked there first, the brain takes over inside)
 	if (walk_in_time(id) && !inside(id))
