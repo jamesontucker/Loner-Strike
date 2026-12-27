@@ -229,7 +229,7 @@ new bool:g_bHsForcedUp[33];
 new g_HsFailN[33], Float:g_fHsFailAt[33];
 new g_iHsPocketRound = -1, g_HsPocketN, g_iHsPocketIn[33];
 // (Classic: how many seekers a round go down into pits with no way back out to look, by the learned level)
-new const g_HkPocketAt[HC_LEVELS] = { 3, 3, 3, 2, 2, 1, 1, 0, 0, 0, 0, 0, 0 };
+new const g_HkPocketAt[HC_LEVELS] = { 2, 2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 // (a spot looked at a while ago isn't empty for good: hiders sneak into the corners already searched. Looked at more than
 // this long ago it's to be looked at again - the strong end goes back sooner; 0 never. Classic's survivors on
 // hns_snowtown were at spots looked at earlier in the round, its sweep near complete)
@@ -6368,10 +6368,6 @@ bool:hnsseek_think(plr, Float:fNow, bool:bSeek)
 		pev(plr, pev_origin, fMeP);
 		if( botnav_pocket(fMeP) )
 		{
-			if( fNow - g_fHsFailAt[plr] < 5.0 )
-			{
-				return true;
-			}
 			g_fHsFailAt[plr] = fNow;
 			botnav_hold(plr, 0);
 			return true;
@@ -6635,9 +6631,10 @@ hnsseek_route(plr, bool:bChase = false)
 }
 
 // 0 when this seeker may go down into the pocket at fTo (and is counted in), else 32 (BN_NOPOCKET: to its edge).
-// How many a round by the learned level - Classic: the strong levels send seekers down into the pits to look (three at
-// levels 0-2 ... none from level 7); with them all kept out, hns_snowtown's and hns_tyo's hiders won from the pits and
-// the level sat at 0. One a round goes in after a hider it sees there itself, at any level, Chase too
+// How many a round by the learned level - Classic: the strong levels send seekers down into the pits to look (two at
+// levels 0-1, one at 2-3, none from 4; three at 0-2 left hns_nova's seekers in its east pit 70 s a round). With them all
+// kept out, hns_snowtown's and hns_tyo's hiders won from the pits and the level sat at 0. One a round goes in after a
+// hider it sees there itself, at any level, Chase too
 hnsseek_pocket_flags(plr, const Float:fGoal[3], bool:bSeen)
 {
 	new Float:fTo[3];
