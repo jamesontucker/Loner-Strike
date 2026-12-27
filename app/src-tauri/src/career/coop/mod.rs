@@ -1302,12 +1302,22 @@ pub fn friend_action(path: &str, m: &Mate, b: &Value) -> Result<Value, String> {
             // lockermem.rs; the model reads a line the rules can't place, when it's up)
             // (named the way the Locker room reads names: @nick, nick:, a name anywhere, a short form
             // or a close typo: irc.rs)
-            let bot = super::irc::read(&c, "#clan", &text).all().into_iter().filter_map(|id| c.player(&id)).find(|p| p.clan == c.clan.id && !is_human(p)).map(|p| (p.id.clone(), p.name.clone()));
+            // (v8b: a line that sounds really down gets the written support line, AI Conversation on or off; a clan bot
+            // answers it even when nobody was named)
+            let support = crate::smartchat::support_for(&text, &[], false, &crate::smartchat::reply::app_lang(), c.messages.len());
+            let named = super::irc::read(&c, "#clan", &text).all().into_iter().filter_map(|id| c.player(&id)).find(|p| p.clan == c.clan.id && !is_human(p));
+            let bot = named.or_else(|| support.as_ref().and_then(|_| c.players.iter().find(|p| p.clan == c.clan.id && !is_human(p)))).map(|p| (p.id.clone(), p.name.clone()));
             if let Some((bot, name)) = bot {
                 let up = crate::smartchat::ready_for_talk();
                 let pid = player_of(&c, &m.id).map(|p| p.id.clone()).unwrap_or_default();
                 let history: Vec<String> = clan_lines(&c).iter().rev().take(6).rev().map(|l| format!("<{}> {}", l["name"].as_str().unwrap_or(""), l["args"]["text"].as_str().unwrap_or(""))).collect();
-                let reply = if up { super::talk::request_for(&c, &bot, &pid, &text, &history, &[], super::talk::rude_now()).and_then(|r| crate::smartchat::reply_now(&r)).map(|t| super::talk::own_words(&c, &bot, &t)) } else { None };
+                let reply = if support.is_some() {
+                    support
+                } else if up {
+                    super::talk::request_for(&c, &bot, &pid, &text, &history, &[], super::talk::rude_now()).and_then(|r| crate::smartchat::reply_now(&r)).map(|t| super::talk::own_words(&c, &bot, &t))
+                } else {
+                    None
+                };
                 let ask = |p: &str| crate::smartchat::complete_now(p, 16);
                 let model: Option<&dyn Fn(&str) -> Option<String>> = if up { Some(&ask) } else { None };
                 let (found, src) = super::lockermem::read_typed(&name, &text, reply.as_deref(), model);

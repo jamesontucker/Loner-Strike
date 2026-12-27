@@ -31,6 +31,7 @@ pub mod lang;
 pub mod linux;
 pub mod reply;
 pub mod runtime;
+pub mod support;
 pub mod wordlist;
 
 use crate::app_api::{edit_settings, load_settings};
@@ -953,7 +954,21 @@ fn prepare(model: &Model, req: &ReplyReq, app: &str, ground: bool) -> Result<Rep
 
 /// (v8) Why a model gave no reply: a bot under 18 was asked something sexual (the written brush-off goes instead)
 pub(crate) const MINOR_REFUSED: &str = "a bot under 18 doesn't answer that";
-pub(crate) const DOWN_REFUSED: &str = "someone who sounds really down gets the written support line";
+pub(crate) const DOWN_REFUSED: &str = "a written line was chosen";
+
+/// (v8b) Whether the model isn't asked for a safety reason (a bot under 18 asked something it never answers, someone
+/// who sounds really down): the written line goes, and it isn't an error to log
+pub(crate) fn refused_on_purpose(why: &str) -> bool {
+    why == MINOR_REFUSED || why == DOWN_REFUSED
+}
+
+/// (v8b) The written support line for someone who sounds really down (the game's flag, their line or one of their last
+/// few: in any AI language, reply::distress_in), whether AI Conversation is on or not; None otherwise (the caller's own
+/// written line goes)
+pub(crate) fn support_for(text: &str, history: &[String], down: bool, lang: &str, seed: usize) -> Option<String> {
+    let down = down || reply::distress_in(text, lang) || history.iter().rev().take(6).any(|h| reply::distress_in(h, lang));
+    down.then(|| support::support_line(lang, seed))
+}
 
 /// Why a model gave no reply: the line is in a language it doesn't write (catalog langs)
 pub(crate) const NOT_ITS_LANGUAGE: &str = "not a language this model writes";
@@ -1129,10 +1144,15 @@ async fn api_reply(headers: HeaderMap, body: axum::body::Bytes) -> Response {
     };
     // (the game's own request: its harsh_ok counts; the app's pages never send one that does)
     req.from_game = from_game(&headers);
+    let req = req.tidy();
+    // (v8b: a line that sounds really down gets the written support line, never the model's nor silence, AI
+    // Conversation on or off; gm_botchat answers such a line with its own [r_distress] before it asks, this is the backup)
+    if let Some(t) = support_for(&req.message, &req.history, req.down, req.reply_lang(), req.message.len()) {
+        return (StatusCode::OK, Json(json!({"text": t}))).into_response();
+    }
     if !wanted_anywhere(load_settings().smart_chat) {
         return StatusCode::NO_CONTENT.into_response();
     }
-    let req = req.tidy();
     let job = tokio::task::spawn_blocking(move || write_reply(&req));
     match tokio::time::timeout(Duration::from_millis(4200), job).await {
         Ok(Ok(Ok(Written { text: Some(t), action: Some(a), .. }))) => (StatusCode::OK, Json(json!({"text": t, "action": a}))).into_response(),
@@ -2090,6 +2110,26 @@ mod tests {
             }
             s.stop();
         }
+    }
+
+    /// (v8b) The game's ask for a line that sounds really down gets the written support line in the line's language,
+    /// AI Conversation on or off (a test build has it off), never silence (204) nor the model's
+    #[tokio::test(flavor = "multi_thread")]
+    async fn the_game_gets_the_support_line_for_someone_down() {
+        let mut h = axum::http::HeaderMap::new();
+        h.insert("content-type", "application/json".parse().unwrap());
+        for (lang, line) in [("en", "nobody would miss me if i was gone"), ("de", "ich will ehrlich gesagt nicht mehr leben"), ("ru", "я хочу умереть")] {
+            let body = serde_json::json!({"bot": "Gordon", "message": line, "lang": lang, "down": true}).to_string();
+            let res = super::api_reply(h.clone(), axum::body::Bytes::from(body)).await;
+            assert_eq!(res.status(), StatusCode::OK, "{line}");
+            let b = axum::body::to_bytes(res.into_body(), 1 << 20).await.unwrap();
+            let v: serde_json::Value = serde_json::from_slice(&b).unwrap();
+            let t = v["text"].as_str().unwrap_or_default();
+            assert!((0..12).any(|i| t == super::support::support_line(lang, i)), "{lang}: {v}");
+        }
+        // (any other line: no support line, the game's own written line as before)
+        let body = serde_json::json!({"bot": "Gordon", "message": "nice shot", "lang": "en"}).to_string();
+        assert_eq!(super::api_reply(h, axum::body::Bytes::from(body)).await.status(), StatusCode::NO_CONTENT);
     }
 
     /// The Try it sheet through the routes: start, wait until ready, ask, stop.
