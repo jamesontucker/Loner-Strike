@@ -133,3 +133,20 @@ test("nav fixer: pick a jump link, delete it, undo, and add one by takeoff and l
   await page.keyboard.press("Control+z");
   await expect(page.getByText("No unsaved changes")).toBeVisible({ timeout: 15_000 });
 });
+
+test("nav fixer: Find jumps for this map runs as a job and comes in as one Undo step", async ({ page }) => {
+  test.setTimeout(600_000);
+  await page.goto(`/tools-dev.html?open=${encodeURIComponent("navfix:de_dust2")}`);
+  await page.locator(".navfix-view canvas").first().waitFor({ timeout: 60_000 });
+  await expect(page.locator(".tools-overlay")).toHaveCount(0, { timeout: 60_000 });
+  await page.waitForTimeout(1000);
+  await page.keyboard.press("j");
+  const panel = page.getByTestId("navfix-jumps");
+  await panel.getByRole("button", { name: "Find jumps for this map" }).click();
+  await shot(page, "navfix-find-running.png");
+  await expect(panel.getByTestId("last-find")).toContainText(/Find jumps: \d+ new links/, { timeout: 540_000 });
+  await shot(page, "navfix-find-done.png");
+  await expect(page.getByText(/Unsaved changes/).first()).toBeVisible();
+  await page.keyboard.press("Control+z");
+  await expect(page.getByText("No unsaved changes")).toBeVisible({ timeout: 15_000 });
+});
