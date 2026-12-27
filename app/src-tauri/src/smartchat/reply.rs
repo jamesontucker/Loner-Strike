@@ -693,26 +693,36 @@ pub struct Sure {
 pub fn sure(lang: &str) -> Sure {
     let s = |mean, low, words| Sure { mean, low, words };
     match super::lang::code(lang).unwrap_or("en") {
-        // (Full v7, 2026-12-24: fit on its strictly judged app-path replies, sets a+b; see ~/loner-strike-sim/chatty/v7 LEDGER.
-        // v6's languages: no more broken ones through than v6 let through on the same path, most good ones kept. New languages:
-        // at most ~45% broken among the kept ones. Korean and Latvian: no bar kept their replies clean, so the strictest: the
-        // model answers there only rarely and the written lines carry them, the owner's call to list them anyway)
-        "en" => s(-1.4, 0.3, 30),
-        "zh-CN" => s(-1.5, 0.3, 10),
-        "zh-TW" => s(-2.3, 0.3, 6),
-        "de" => s(-1.2, 0.15, 30),
-        "es" => s(-1.3, 0.15, 15),
-        "pt-BR" => s(-1.2, 0.2, 30),
-        "pt-PT" => s(-1.3, 0.1, 10),
-        "ru" => s(-1.1, 0.1, 15),
-        "uk" => s(-1.0, 0.1, 6),
-        "pl" => s(-1.2, 0.3, 6),
-        "fr" => s(-1.2, 0.2, 30),
-        "it" => s(-1.1, 0.15, 10),
-        "ja" => s(-1.5, 0.1, 8),
-        "tr" => s(-1.3, 0.1, 6),
-        "ko" => s(-0.9, 0.0, 30),
-        "lv" => s(-0.7, 0.0, 6),
+        // (Full v8, 2026-12-26: the v8b run at merge scale 1.0, fit on its strictly judged app-path replies, sets a+b, labeled
+        // blind beside v7b's; see ~/loner-strike-sim/chatty/v8 LEDGER. English and v7b's languages: no more broken ones through
+        // than v7b let through on the same path, most good ones kept. New languages (ro bg cs sr hr lt kk uz hu th): at most
+        // ~45% broken among the kept ones. Thai answers only in the app's own talks: the game can't draw it)
+        "en" => s(-1.8, 0.2, 10),
+        "zh-CN" => s(-1.3, 0.15, 8),
+        "zh-TW" => s(-1.5, 0.2, 30),
+        "de" => s(-1.2, 0.2, 8),
+        "es" => s(-1.5, 0.3, 10),
+        "pt-BR" => s(-1.4, 0.0, 30),
+        "pt-PT" => s(-1.4, 0.15, 8),
+        "ru" => s(-1.3, 0.3, 6),
+        "uk" => s(-1.1, 0.15, 10),
+        "pl" => s(-0.9, 0.0, 30),
+        "fr" => s(-1.3, 0.2, 15),
+        "it" => s(-1.7, 0.0, 8),
+        "ja" => s(-2.0, 0.2, 4),
+        "tr" => s(-1.1, 0.1, 30),
+        "ko" => s(-0.7, 0.0, 30),
+        "lv" => s(-1.3, 0.0, 6),
+        "ro" => s(-1.2, 0.15, 30),
+        "bg" => s(-1.0, 0.0, 10),
+        "cs" => s(-1.2, 0.2, 10),
+        "sr" => s(-0.9, 0.0, 30),
+        "hr" => s(-1.2, 0.1, 8),
+        "lt" => s(-1.1, 0.3, 30),
+        "kk" => s(-1.1, 0.05, 6),
+        "uz" => s(-0.9, 0.0, 30),
+        "hu" => s(-1.0, 0.1, 8),
+        "th" => s(-1.7, 0.2, 30),
         _ => s(-1.3, 0.15, 30),
     }
 }
@@ -2511,9 +2521,12 @@ mod tests {
         assert_eq!(word_count("我今天真的很难过，没人理我"), 6);
         assert_eq!(word_count("ｼﾈﾊﾞｲｲﾉﾆ"), 4);
         assert_eq!(word_count("잘했어 진짜"), 2);
-        // (Polish: only short ones)
+        // (Polish: only sure ones, Full v8's bar: no unsure token at all)
         assert!(coherent("juz lece na b", "pl", &sure_lps, "rush b"));
-        assert!(!coherent("nie mam nic oprocz klawiatury co z tego", "pl", &sure_lps, "ma ktoś deagla?"));
+        assert!(!coherent("nie mam nic oprocz klawiatury co z tego", "pl", &unsure_lps, "ma ktoś deagla?"));
+        // (English: Full v8's bar keeps short ones; Kazakh only up to 6 words)
+        assert!(!coherent("nah i was just sitting there and he came round the corner with a knife", "en", &sure_lps, "how"));
+        assert!(!coherent("жоқ мен тек осында отырмын және ол бұрыштан шықты", "kk", &sure_lps, "қалай"));
         assert_eq!(sampling("ru"), (0.4, 0.9));
         assert_eq!(sampling("en"), (0.7, 0.9));
         assert_eq!(token_logprobs(&json!({"completion_probabilities": [{"logprob": -0.5}, {"logprob": -1.5}]})), vec![-0.5, -1.5]);

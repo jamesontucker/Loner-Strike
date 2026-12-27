@@ -24032,89 +24032,133 @@ bool:model_coherent(bot, const said[], const body[])
 	new Float:mean, Float:low
 	if (!model_sureness(body, mean, low))
 		return true
-	// (the app's smartchat/reply.rs sure(), the same values: refit for Full v7, 2026-12-24; English isn't checked here)
+	// (the app's smartchat/reply.rs sure(), the same values: refit for Full v8, 2026-12-26 (the v8b run); English isn't checked
+	// here, Thai never comes into the game)
 	new Float:need = -1.3, Float:most = 0.15, maxw = 30
 	new code[8]
 	copy(code, charsmax(code), LS_LANG_DIR[l])
 	if (equal(code, "zh-CN"))
+		maxw = 8
+	else if (equal(code, "zh-TW"))
+	{
+		need = -1.5
+		most = 0.2
+	}
+	else if (equal(code, "de"))
+	{
+		need = -1.2
+		most = 0.2
+		maxw = 8
+	}
+	else if (equal(code, "es"))
 	{
 		need = -1.5
 		most = 0.3
 		maxw = 10
 	}
-	else if (equal(code, "zh-TW"))
-	{
-		need = -2.3
-		most = 0.3
-		maxw = 6
-	}
-	else if (equal(code, "de"))
-		need = -1.2
-	else if (equal(code, "es"))
-		maxw = 15
 	else if (equal(code, "pt-BR"))
 	{
-		need = -1.2
-		most = 0.2
+		need = -1.4
+		most = 0.0
 	}
 	else if (equal(code, "pt-PT"))
 	{
-		need = -1.3
-		most = 0.1
-		maxw = 10
+		need = -1.4
+		maxw = 8
 	}
 	else if (equal(code, "ru"))
 	{
-		need = -1.1
-		most = 0.1
-		maxw = 15
-	}
-	else if (equal(code, "uk"))
-	{
-		need = -1.0
-		most = 0.1
-		maxw = 6
-	}
-	else if (equal(code, "pl"))
-	{
-		need = -1.2
 		most = 0.3
 		maxw = 6
 	}
+	else if (equal(code, "uk"))
+	{
+		need = -1.1
+		maxw = 10
+	}
+	else if (equal(code, "pl"))
+	{
+		need = -0.9
+		most = 0.0
+	}
 	else if (equal(code, "fr"))
 	{
-		need = -1.2
 		most = 0.2
+		maxw = 15
 	}
 	else if (equal(code, "it"))
 	{
-		need = -1.1
-		most = 0.15
-		maxw = 10
+		need = -1.7
+		most = 0.0
+		maxw = 8
 	}
 	else if (equal(code, "ja"))
 	{
-		need = -1.5
-		most = 0.1
-		maxw = 8
+		need = -2.0
+		most = 0.2
+		maxw = 4
 	}
 	else if (equal(code, "tr"))
 	{
-		need = -1.3
+		need = -1.1
 		most = 0.1
-		maxw = 6
 	}
 	else if (equal(code, "ko"))
 	{
-		// (Korean and Latvian: the strictest bars, the model answers there only rarely)
-		need = -0.9
+		need = -0.7
 		most = 0.0
 	}
 	else if (equal(code, "lv"))
 	{
-		need = -0.7
 		most = 0.0
 		maxw = 6
+	}
+	else if (equal(code, "ro"))
+		need = -1.2
+	else if (equal(code, "bg"))
+	{
+		need = -1.0
+		most = 0.0
+		maxw = 10
+	}
+	else if (equal(code, "cs"))
+	{
+		need = -1.2
+		most = 0.2
+		maxw = 10
+	}
+	else if (equal(code, "sr"))
+	{
+		need = -0.9
+		most = 0.0
+	}
+	else if (equal(code, "hr"))
+	{
+		need = -1.2
+		most = 0.1
+		maxw = 8
+	}
+	else if (equal(code, "lt"))
+	{
+		need = -1.1
+		most = 0.3
+	}
+	else if (equal(code, "kk"))
+	{
+		need = -1.1
+		most = 0.05
+		maxw = 6
+	}
+	else if (equal(code, "uz"))
+	{
+		need = -0.9
+		most = 0.0
+	}
+	else if (equal(code, "hu"))
+	{
+		need = -1.0
+		most = 0.1
+		maxw = 8
 	}
 	return mean >= need && low <= most && nw <= maxw
 }

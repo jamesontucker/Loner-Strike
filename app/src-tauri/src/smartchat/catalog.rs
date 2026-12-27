@@ -158,8 +158,8 @@ pub const MODELS: &[Model] = &[
         credit: "Loner-Strike's fine-tune (AI Conversation v8) of Qwen3.5 2B by Alibaba Cloud, Apache 2.0.",
         page: "https://huggingface.co/Qwen/Qwen3.5-2B",
         url: NOT_UPLOADED,
-        // (TO FILL: the trained file's sha256 and size)
-        sha256: "0000000000000000000000000000000000000000000000000000000000000000",
+        // (the v8b run, 2026-12-26: full8\lora.pt continued 1 epoch on mix8b, merged onto v7b at 1.0, Q4_K_M)
+        sha256: "526e23b9a0985fc0c11662b23701483bea0485d327d7f14c7a53f742e5ea3981",
         mode: PromptMode::Trained,
         tier: Tier::Full,
         fmt: 10,
