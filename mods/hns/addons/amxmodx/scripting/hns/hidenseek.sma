@@ -1496,18 +1496,7 @@ public fwdTouch(booster, plr)
 		return FMRES_IGNORED;
 	}
 	
-	// Loner-Strike: two bots of a team on top of each other aren't boosting - they crowd at a ladder or a
-	// hiding spot. The one on top steps off instead of both being slapped (25 a second) for it
-	if( is_user_bot(booster) && is_user_bot(plr) )
-	{
-		new Float:vVel[3], Float:fA = random_float(0.0, 360.0);
-		pev(plr, pev_velocity, vVel);
-		vVel[0] = floatcos(fA, degrees) * 160.0;
-		vVel[1] = floatsin(fA, degrees) * 160.0;
-		set_pev(plr, pev_velocity, vVel);
-		return FMRES_IGNORED;
-	}
-	
+	// (bots as people: slapped for it the same - a bot on a teammate's head steps off by its keys, fwdCmdStart)
 	switch( get_pcvar_num(hns_noboosting_punish) )
 	{
 		case 3:
@@ -1533,6 +1522,31 @@ public fwdCmdStart(plr, ucHandle, seed)
 	if( !g_bHnsOn || !g_bAlive[plr] )
 	{
 		return FMRES_IGNORED;
+	}
+	
+	// Loner-Strike: a bot stood on a teammate's head (two crowding at a ladder or a hiding spot, not a boost) steps off
+	// him by its keys, away from his middle - as a person does when the no-boosting slap starts
+	if( is_user_bot(plr) )
+	{
+		new ge = pev(plr, pev_groundentity);
+		if( 1 <= ge <= g_MaxPlayers && ge != plr && g_bAlive[ge] && cs_get_user_team(ge) == cs_get_user_team(plr) )
+		{
+			new Float:vMe[3], Float:vHim[3], Float:vAng[3];
+			pev(plr, pev_origin, vMe);
+			pev(ge, pev_origin, vHim);
+			get_uc(ucHandle, UC_ViewAngles, vAng);
+			new Float:ax = vMe[0] - vHim[0], Float:ay = vMe[1] - vHim[1], Float:al = floatsqroot(ax * ax + ay * ay);
+			if( al < 4.0 )
+			{
+				ax = floatcos(float(plr * 47), degrees); ay = floatsin(float(plr * 47), degrees); al = 1.0;
+			}
+			ax /= al; ay /= al;
+			new Float:fx = floatcos(vAng[1], degrees), Float:fy = floatsin(vAng[1], degrees);
+			set_uc(ucHandle, UC_ForwardMove, (ax * fx + ay * fy) * 250.0);
+			set_uc(ucHandle, UC_SideMove, (ax * fy - ay * fx) * 250.0);
+			set_uc(ucHandle, UC_Buttons, get_uc(ucHandle, UC_Buttons) & ~(IN_JUMP | IN_DUCK));
+			return FMRES_IGNORED;
+		}
 	}
 	
 	// CZ bot patch: the hide-time blindness is a client screen fade, so seeker
