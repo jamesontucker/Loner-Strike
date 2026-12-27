@@ -510,8 +510,9 @@ def main():
     links = sorted(x for r, st in res for x in r)
     st = {k: sum(r[1][k] for r in res) for k in res[0][1]}
     if len(links) > MAX_FILE:
-        # (gm_botnav reads 1024: the cheapest kinds, the surest, then the shortest)
-        links = sorted(sorted(links, key=lambda x: (x[2], -x[10], math.hypot(x[12] - x[3], x[13] - x[4])))[:MAX_FILE])
+        # (gm_botnav reads 1024: links anyone makes before ones only light classes make, then the cheapest kinds, the
+        # surest, the shortest)
+        links = sorted(sorted(links, key=lambda x: (-float(x[15]) if len(x) > 15 else -1.0, x[2], -x[10], math.hypot(x[12] - x[3], x[13] - x[4])))[:MAX_FILE])
     import hashlib
     navsha = hashlib.sha256(open(navp, 'rb').read()).hexdigest()
     with open(outp, 'w', newline='\n') as f:

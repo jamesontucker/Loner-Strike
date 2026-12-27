@@ -25,6 +25,21 @@ if not os.path.exists(D + '\\.complete'):
 for m in maps:
     if not os.path.exists('%s\\%s.bsp' % (M, m)) and os.path.exists('%s\\bsp\\%s.bsp' % (F, m)):
         shutil.copy('%s\\bsp\\%s.bsp' % (F, m), '%s\\%s.bsp' % (M, m))
+# (and the models and sprites its entities name, from the game's czero or cstrike: Condition Zero maps use CZ's own)
+import struct
+STEAM = r'C:\Program Files (x86)\Steam\steamapps\common\Half-Life'
+for m in maps:
+    try:
+        d = open('%s\\%s.bsp' % (M, m), 'rb').read(); o, l = struct.unpack_from('<ii', d, 4)
+        for rel in set(re.findall(r'"(?:model|sprite|texture)"\s+"((?:models|sprites)/[^"]+\.(?:mdl|spr))"', d[o:o + l].decode('latin-1'))):
+            rel = rel.replace('/', '\\')
+            if '..' in rel or ':' in rel or os.path.exists(os.path.join(C, rel)): continue
+            for g in ('czero', 'cstrike', 'valve'):
+                src = os.path.join(STEAM, g, rel)
+                if os.path.exists(src):
+                    os.makedirs(os.path.dirname(os.path.join(C, rel)), exist_ok=True); shutil.copy(src, os.path.join(C, rel)); break
+    except OSError:
+        pass
 for wd in glob.glob(F + '\\dlwad\\*.wad'):
     if not os.path.exists(C + '\\' + os.path.basename(wd)): shutil.copy(wd, C)
 links = {}
@@ -132,16 +147,19 @@ try:
             for g in sorted({grav(j) for j in need}, reverse=True):
                 plan += [(g, b) for b in batches(ls, [j for j in need if grav(j) == g])]
             cur_g = None
+            gone = set()
             for g, b in plan:
                 if g != cur_g:
                     rcon('sv_gravity %d' % (210 if abs(g - 0.26) < 0.01 else round(800 * g))); cur_g = g; time.sleep(0.5)
                 for rep in range(2 if rnd == 0 else 1):
                     seen = os.path.getsize(cpath)
-                    rcon(['botnav_jumptest %d %d' % (k + 1, j) for k, j in enumerate(b)])
+                    ids = [i for i in range(1, BOTS + 1) if i not in gone] or list(range(1, BOTS + 1))
+                    b = b[:len(ids)]
+                    rcon(['botnav_jumptest %d %d' % (ids[k], j) for k, j in enumerate(b)])
                     for j in b: tries[j] += 1
                     # (until every bot of the batch has landed or missed, at most TRY)
                     t0b = time.time()
-                    while time.time() - t0b < TRY:
+                    while time.time() - t0b < TRY * max(1.0, (1.0 / max(g, 0.1)) ** 0.5):
                         time.sleep(0.2)
                         t = text(seen)
                         done = {int(x) for x in re.findall(r'Bot navigation: \d+ JUMP (?:ok|missed) (\d+) ', t)}
@@ -154,8 +172,11 @@ try:
                             (ok if mm.group(2) == 'ok' else bad)[j] += 1
                     # (a bot that died - a missed jump over a drop - stays dead till the round ends: start the round
                     # again so every bot is up for the next batch)
-                    if re.search(r'committed suicide|killed|botnav_jumptest: no bot', t):
-                        rcon('sv_restart 1'); time.sleep(3.5)
+                    # (a player index with no bot - fewer joined - is left out from then on; a bot that died brings
+                    # the round back once, and every index is tried again)
+                    gone |= {int(x) for x in re.findall(r'botnav_jumptest: no bot (\d+)', t)}
+                    if re.search(r'committed suicide|killed', t):
+                        rcon('sv_restart 1'); time.sleep(3.5); gone = set()
                         if cur_g is not None and cur_g != 1.0: rcon('sv_gravity %d' % (210 if abs(cur_g - 0.26) < 0.01 else round(800 * cur_g)))
         if p.poll() is not None:
             say(m, 'server died during the check - nothing written'); break
