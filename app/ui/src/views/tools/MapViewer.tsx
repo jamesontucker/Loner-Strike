@@ -9,9 +9,9 @@ import { COLLATOR, MapCard } from "../Maps";
 import { Empty, Loading } from "./common";
 import { Inspector } from "./panels/Inspector";
 import { Layers } from "./panels/Layers";
-import type { Know, Nav, Replay, Trace } from "./overlays";
+import type { Jumps, Know, Nav, Replay, Trace } from "./overlays";
 import { Timeline } from "./panels/Timeline";
-import { useEntities, useKnow, useMesh, useNavData, useToolsInfo, type MapEntity } from "./toolsApi";
+import { useEntities, useJumps, useKnow, useMesh, useNavData, useToolsInfo, type MapEntity } from "./toolsApi";
 import type { MeshBundle } from "./viewer/bundle";
 import { fmtVec } from "./viewer/coords";
 import { canDraw3d, Scene, SceneBoundary } from "./viewer/Scene";
@@ -79,6 +79,7 @@ export type ReplayExtra = { data: Replay; trace: Trace | null; title: string; no
 export function Viewer({ map, replay = null }: { map: string; replay?: ReplayExtra | null }) {
   const openMap = useTools((s) => s.openMap);
   const navOn = useTools((s) => s.layers.nav);
+  const jumpsOn = useTools((s) => s.layers.jumps);
   const knowMode = useTools((s) => s.know);
   const camera = useTools((s) => s.camera);
   const setCamera = useTools((s) => s.setCamera);
@@ -88,6 +89,7 @@ export function Viewer({ map, replay = null }: { map: string; replay?: ReplayExt
   const info = useToolsInfo(map, mesh.isSuccess);
   const nav = useNavData(map, mesh.isSuccess && navOn);
   const know = useKnow(map, mesh.isSuccess && navOn && knowMode !== "off");
+  const jumps = useJumps(map, mesh.isSuccess && jumpsOn);
   const overlays: Overlays = {
     nav: navOn ? nav.data ?? null : null,
     navError: navOn && nav.error instanceof Error ? nav.error.message : null,
@@ -95,6 +97,9 @@ export function Viewer({ map, replay = null }: { map: string; replay?: ReplayExt
     know: navOn && knowMode !== "off" ? know.data ?? null : null,
     knowError: navOn && knowMode !== "off" && know.error instanceof Error ? know.error.message : null,
     knowLoading: navOn && knowMode !== "off" && know.isLoading,
+    jumps: jumpsOn ? jumps.data ?? null : null,
+    jumpsError: jumpsOn && jumps.error instanceof Error ? jumps.error.message : null,
+    jumpsLoading: jumpsOn && jumps.isLoading,
     replay: replay?.data ?? null,
     trace: replay?.trace ?? null,
   };
@@ -146,7 +151,7 @@ export function Viewer({ map, replay = null }: { map: string; replay?: ReplayExt
 
 /** The view and its side panels; while the map's data is on its way, a spinner and placeholders. */
 /** The bots' data shown on the map, and how fetching it went. */
-export type Overlays = { nav: Nav | null; navError: string | null; navLoading: boolean; know: Know | null; knowError: string | null; knowLoading: boolean; replay: Replay | null; trace: Trace | null };
+export type Overlays = { nav: Nav | null; navError: string | null; navLoading: boolean; know: Know | null; knowError: string | null; knowLoading: boolean; jumps?: Jumps | null; jumpsError?: string | null; jumpsLoading?: boolean; replay: Replay | null; trace: Trace | null };
 
 function Loaded({ bundle, entities, map, overlays }: { bundle: MeshBundle | null; entities: MapEntity[]; map: string; overlays: Overlays }) {
   const looking = useTools((s) => s.looking);

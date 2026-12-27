@@ -15,5 +15,15 @@
   "navArea": "Nav area {{id}}",
   "navAreaPlace": "Nav area {{id}} · {{place}}",
   "lookGame": "Like the game",
-  "lookBright": "Bright"
+  "lookBright": "Bright",
+  "jumpKind1": "Running jump",
+  "jumpKind2": "Duck jump",
+  "jumpKind3": "Long jump",
+  "jumpKind4": "Count jump",
+  "jumpHover": "{{kind}}, {{wins}} of 10 landed (areas {{from}} to {{to}})",
+  "jumpRisky": "a miss can kill",
+  "jumpKindLower1": "running jump",
+  "jumpKindLower2": "duck jump",
+  "jumpKindLower3": "long jump",
+  "jumpKindLower4": "count jump"
 }

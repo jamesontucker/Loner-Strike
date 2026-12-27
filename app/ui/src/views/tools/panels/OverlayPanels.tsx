@@ -5,9 +5,10 @@ import { useMemo } from "react";
 import { copyText } from "../../../api";
 import { useTools } from "../../../stores/tools";
 import { useToast } from "../../../ui";
-import { attrWords, stateAt, traceRow, type Know, type Nav, type Replay, type Trace } from "../overlays";
+import { attrWords, stateAt, traceRow, type Jumps, type Know, type Nav, type Replay, type Trace } from "../overlays";
 import { fmtVec } from "../viewer/coords";
 import { knowFacts } from "../viewer/KnowLayer";
+import { KIND_COLOURS, kindWord } from "../viewer/JumpLayer";
 import { TEAM_COLOUR } from "../viewer/ReplayLayer";
 import { fmtList, tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "panels");
@@ -145,6 +146,53 @@ export function BotPanel({ replay, trace, id }: { replay: Replay; trace: Trace |
           </ul>
         </>
       )}
+    </section>
+  );
+}
+
+/** A picked jump link: its kind, how sure it is, how far a miss falls, and its two areas. */
+/** `look` and `pickArea`: what Look at and an area's id do (the Map Viewer's camera and pick when left out). */
+export function JumpPanel({ jumps, nav, index, look: lookAt, pickArea }: { jumps: Jumps; nav: Nav | null; index: number; look?: (p: [number, number, number], size: number) => void; pickArea?: (id: number) => void }) {
+  const { select } = useTools.getState();
+  const look = lookAt ?? useTools.getState().look;
+  const l = jumps.links[index];
+  if (!l) return null;
+  const mid: [number, number, number] = [(l.takeoff[0] + l.landing[0]) / 2, (l.takeoff[1] + l.landing[1]) / 2, (l.takeoff[2] + l.landing[2]) / 2];
+  const across = Math.round(Math.hypot(l.landing[0] - l.takeoff[0], l.landing[1] - l.takeoff[1]));
+  const up = Math.round(l.landing[2] - l.takeoff[2]);
+  const area = (id: number) => {
+    const j = nav?.index.get(id);
+    return j === undefined ? <span className="mono">{id}</span> : (
+      <button type="button" className="link inline mono" onClick={() => (pickArea ? pickArea(id) : (select({ kind: "area", index: j }), look(nav!.centres[j], 200)))}>{id}</button>
+    );
+  };
+  const misfit = l.misfit === "noArea" ? tx("jumpMisfitNoArea") : l.misfit === "offArea" ? tx("jumpMisfitOffArea") : l.misfit === "walkable" ? tx("jumpMisfitWalkable") : null;
+  return (
+    <section className="tools-panel" aria-label={tx("picked")}>
+      <h3>
+        <span className="tools-swatch" style={{ background: KIND_COLOURS[l.kind] }} aria-hidden="true" />
+        {tx("jumpLinkTitle", { kind: kindWord(l.kind) })}
+      </h3>
+      {misfit && <p className="small-note tools-warn">{misfit}</p>}
+      {l.risky && <p className="small-note tools-warn">{l.miss >= 9999 ? tx("jumpRiskyDeadlyGround") : tx("jumpRiskyFall", { units: Math.round(l.miss) })}</p>}
+      <div className="row">
+        <button className="btn small" onClick={() => look(mid, Math.max(200, across * 1.5))}>{tx("look")}</button>
+        {!lookAt && <button className="btn small" onClick={() => select(null)}>{tx("clear")}</button>}
+      </div>
+      <dl className="tools-keys">
+        <dt>{tx("jumpReliability")}</dt>
+        <dd>{tx("jumpWinsOf10", { wins: l.wins })}</dd>
+        <dt>{tx("jumpAcross")}</dt>
+        <dd>{up === 0 ? tx("unitsValue", { n: across }) : tx(up > 0 ? "jumpAcrossUp" : "jumpAcrossDown", { across, height: Math.abs(up) })}</dd>
+        <dt>{tx("jumpRunUp")}</dt>
+        <dd>{tx("jumpRunUpValue", { speed: Math.round(l.speed), runup: Math.round(l.runup) })}</dd>
+        <dt>{tx("jumpMissFall")}</dt>
+        <dd>{l.miss >= 9999 ? tx("jumpMissDeadlyGround") : l.miss > 0 ? tx("jumpMissUnits", { count: Math.max(1, Math.round(l.miss)) }) : tx("jumpMissNone")}</dd>
+        <dt>{tx("jumpAreas")}</dt>
+        <dd>{area(l.from)} → {area(l.to)}</dd>
+        <dt>{tx("jumpTakeoff")}</dt>
+        <dd className="mono">{fmtVec(l.takeoff)}</dd>
+      </dl>
     </section>
   );
 }

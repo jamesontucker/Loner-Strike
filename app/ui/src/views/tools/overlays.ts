@@ -142,6 +142,89 @@ export function attrWords(nav: Nav, attr: number): string[] {
   return [attr & b.crouch && tr("panels:moveCrouch"), attr & b.jump && tr("panels:moveJump"), attr & b.precise && tr("panels:moveCarefully"), attr & b.noJump && tr("panels:moveNoJump")].filter(Boolean) as string[];
 }
 
+// ---- jump links (.jmp) ----------------------------------------------------------------------
+
+/** 1 running jump, 2 duck jump, 3 long jump, 4 count jump */
+export type JumpKind = 1 | 2 | 3 | 4;
+export type JumpLink = {
+  from: number;
+  to: number;
+  kind: JumpKind;
+  takeoff: Vec3;
+  landing: Vec3;
+  yaw: number;
+  speed: number;
+  duck: boolean;
+  runup: number;
+  /** tries of 10 that landed when it was found */
+  wins: number;
+  /** how far the worst miss falls (9999: onto deadly ground) */
+  miss: number;
+  /** a miss can kill (miss >= the deadly drop) */
+  risky: boolean;
+  /** why it doesn't fit this map's nav (null: it does): an area that isn't there, a takeoff or
+   *  landing off its area, or the nav walks between them already */
+  misfit: "noArea" | "offArea" | "walkable" | null;
+};
+export type Jumps = {
+  /** a file is there */
+  found: boolean;
+  file: string;
+  folder: string;
+  /** the nav pack's file, one gm_botnav found in the game, or someone's own */
+  source: "pack" | "game" | "own";
+  links: JumpLink[];
+  badLines: number;
+  /** links past the 1024 the game reads */
+  extra: number;
+  noArea: number;
+  offArea: number;
+  walkable: number;
+  hasNav: boolean;
+  /** the file names the nav it was made for, and it isn't this one */
+  navMatches: boolean | null;
+  /** "N of M jumped twice by a bot ..." when it was checked in the game */
+  checked: string | null;
+  deadlyDrop: number;
+};
+
+const KINDS = new Set([1, 2, 3, 4]);
+
+export function toJumps(raw: Record<string, unknown>): Jumps {
+  const links: JumpLink[] = (Array.isArray(raw.links) ? raw.links : []).map((l: Record<string, unknown>) => ({
+    from: num(l.from),
+    to: num(l.to),
+    kind: (KINDS.has(num(l.kind)) ? num(l.kind) : 1) as JumpKind,
+    takeoff: vec(l.takeoff),
+    landing: vec(l.landing),
+    yaw: num(l.yaw),
+    speed: num(l.speed),
+    duck: !!l.duck,
+    runup: num(l.runup),
+    wins: Math.max(0, Math.min(10, num(l.wins))),
+    miss: num(l.miss),
+    risky: !!l.risky,
+    misfit: l.fits === "noArea" || l.fits === "offArea" || l.fits === "walkable" ? l.fits : null,
+  }));
+  const src = raw.source === "pack" || raw.source === "game" ? raw.source : "own";
+  return {
+    found: raw.found === true,
+    file: typeof raw.file === "string" ? raw.file : "",
+    folder: typeof raw.folder === "string" ? raw.folder : "",
+    source: src,
+    links,
+    badLines: num(raw.badLines),
+    extra: num(raw.extra),
+    noArea: num(raw.noArea),
+    offArea: num(raw.offArea),
+    walkable: num(raw.walkable),
+    hasNav: raw.hasNav !== false,
+    navMatches: typeof raw.navMatches === "boolean" ? raw.navMatches : null,
+    checked: typeof raw.checked === "string" ? raw.checked : null,
+    deadlyDrop: num(raw.deadlyDrop, 400),
+  };
+}
+
 // ---- knowledge (.lsv) -----------------------------------------------------------------------
 
 export type Know = {

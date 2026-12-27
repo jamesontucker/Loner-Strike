@@ -10,7 +10,7 @@ import { fmtVec, type Vec3 } from "../viewer/coords";
 import { entityCentre } from "../viewer/Entities";
 import type { ModelMesh } from "../viewer/World";
 import type { Overlays } from "../MapViewer";
-import { AreaPanel, BotPanel } from "./OverlayPanels";
+import { AreaPanel, BotPanel, JumpPanel } from "./OverlayPanels";
 import { matches, searchWords } from "../common/search";
 import { tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "panels");
@@ -114,6 +114,7 @@ export function Inspector({ entities, meshes, overlays }: { entities: MapEntity[
   };
 
   if (sel?.kind === "area" && overlays.nav) return <AreaPanel nav={overlays.nav} know={overlays.know} index={sel.index} />;
+  if (sel?.kind === "jump" && overlays.jumps?.links[sel.index]) return <JumpPanel jumps={overlays.jumps} nav={overlays.nav} index={sel.index} />;
   if (sel?.kind === "bot" && overlays.replay) return <BotPanel replay={overlays.replay} trace={overlays.trace} id={sel.id} />;
 
   if (sel?.kind === "face") {

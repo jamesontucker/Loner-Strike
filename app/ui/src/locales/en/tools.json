@@ -194,5 +194,6 @@
   "cameraTop": "Top-down",
   "atPoint": "at {{point}}",
   "damagedKnowledge": "This map's knowledge file couldn't be read. It may be damaged; playing the map with bots rebuilds it.",
-  "damagedRecording": "This recording couldn't be read. It may be cut off or damaged."
+  "damagedRecording": "This recording couldn't be read. It may be cut off or damaged.",
+  "testRoomNoJumps": "The test room has no jump links."
 }
