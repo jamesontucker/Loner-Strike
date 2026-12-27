@@ -896,6 +896,18 @@ bool:tw_on(id)
 
 
 // A spot on top with the top under it (a tower not finished in the build time has holes: one held over one fell through)
+// (correctness log at the release) How much of the tower's top has no floor: of its spots, the ones a block short under
+tw_holes_note()
+{
+	if (g_TwSlot < 0 || !g_TwCellN)
+		return
+	new holes
+	for (new c = 0; c < g_TwCellN; c++)
+		if (!tw_floored(c))
+			holes++
+	log_amx("[botbuild] tower top: %d of %d spots with no floor under them%s", holes, g_TwCellN, holes ? " (a block short)" : "")
+}
+
 bool:tw_floored(c)
 {
 	new Float:a[3], Float:b[3], Float:f
