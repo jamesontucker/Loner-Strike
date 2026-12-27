@@ -90,9 +90,8 @@
 	    the brain only reaches round by the outside, which walked builders back out over a hard door. Routes
 	    cross a base's floor freely once on it (botnav_wall 2), so a way from one spot inside to another
 	    doesn't go out round the walls
-	  - builders standing in each other (a small base, the way in's foot) stay not solid between moves: the
-	    brain sets one that's in another player 36-108 aside ("out of a stack") - out of the base through its
-	    door, every round on aztec
+	  - builders are solid to each other, as people are: they take the way in one at a time and stand clear of
+	    where it comes down and of each other
 	  - one that's out again (led out, knocked out, never sent) walks back in, as often as it takes
 	  - only a builder still out at the prep's last seconds is put in (a last resort, every one in the log
 	    with where it was and how its way in went)
@@ -423,7 +422,6 @@ new Float:g_NextPower[33], Float:g_ReleaseAt, Float:g_PrepAt, g_LastResort, bool
 new bool:g_WasIn[33], Float:g_ReWalk[33], g_OutAgain   // prep: got in once; when it's next sent in; how often one was out again
 new Float:g_JoinAt[33]                                 // when it came on the server (the log's last resort line)
 new g_ThinkOf                                          // (debug: whose think it is - 0 between them)
-new g_GhostN, Float:g_GhostAt                          // (debug: stack_ghost's last)
 new Float:g_PushTo[33][3], Float:g_PushUntil[33]        // straight in through a plain door from right in front (straight_in)
 new g_RsWhy[4]                                         // (room_spot's tries left out: no room, not straight, not in, its route out)
 
@@ -6817,8 +6815,8 @@ public fw_setorigin_dbg(ent, const Float:to[3])
 		new cls[32]
 		if (hit > 0 && pev_valid(hit))
 			pev(hit, pev_classname, cls, charsmax(cls))
-		log_amx("[botbuild] setorigin: %d from %.0f %.0f %.0f to %.0f %.0f %.0f (think of %d, ducked %d, solid there %d by %d %s, %d overlap, own solid %d, time %.2f, ghosted %d, last ghosting %d at %.2f)", ent, was[0], was[1], was[2], to[0], to[1], to[2],
-			g_ThinkOf, (pev(ent, pev_flags) & FL_DUCKING) != 0, solid, hit, cls, over, pev(ent, pev_solid), get_gametime(), (g_Semi & (1 << (ent - 1))) != 0, g_GhostN, g_GhostAt)
+		log_amx("[botbuild] setorigin: %d from %.0f %.0f %.0f to %.0f %.0f %.0f (think of %d, ducked %d, solid there %d by %d %s, %d overlap, own solid %d, time %.2f)", ent, was[0], was[1], was[2], to[0], to[1], to[2],
+			g_ThinkOf, (pev(ent, pev_flags) & FL_DUCKING) != 0, solid, hit, cls, over, pev(ent, pev_solid), get_gametime())
 	}
 	return FMRES_IGNORED
 }

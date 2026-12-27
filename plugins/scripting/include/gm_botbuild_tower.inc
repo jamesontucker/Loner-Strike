@@ -703,12 +703,8 @@ tw_hold()
 		if (!is_user_alive(id) || !human_bot(id) || g_BotBase[id] != g_TwSlot || g_RpBase[id] >= 0)
 		{
 			seen[id] = false
-			tw_solid(id, true)
 			continue
 		}
-		// (before the zombies come, only the ones at their spots are solid: one on its way, up the stair or
-		// across the top, walked into a held one and the brain set the held one aside - off the edge)
-		tw_solid(id, !(bb_build() || bb_prep()) || (botnav_status(id) == BN_HOLD && !tw_crowded(id, p)))
 		pev(id, pev_origin, p)
 		// (the log: put somewhere else in a tick, not walked - the brain's "out of a stack", a teleport)
 		if (seen[id] && sb_in(TW_I, last[id]) && get_distance_f(p, last[id]) > 40.0)
@@ -754,7 +750,6 @@ tw_hold()
 				continue
 			}
 			botnav_hold(id, 0)
-			tw_solid(id, !(bb_build() || bb_prep()) || !tw_crowded(id, p))
 		}
 	}
 }
@@ -771,17 +766,6 @@ bool:tw_crowded(id, const Float:p[3])
 				return true
 		}
 	return false
-}
-
-// Not solid for the others for a while (set back by the same, and at the round's end)
-tw_solid(id, bool:on)
-{
-	static bool:off[33]
-	if (on == !off[id])
-		return
-	off[id] = !on
-	if (is_user_alive(id))
-		set_pev(id, pev_solid, on ? SOLID_SLIDEBOX : SOLID_NOT)
 }
 
 // The spots on top: a grid a player's room apart, 20 in from the edges, none where the way comes up

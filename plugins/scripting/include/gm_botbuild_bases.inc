@@ -2802,110 +2802,19 @@ bool:sb_zombie(id, s, Float:now)
 	return true
 }
 
-// Frames: the one being shown how, the bots doing it, and the builders kept in
-// Builder bots don't get in each other's way while they get back into their bases (the last ones in were
-// stuck behind the first, who had nowhere to go): for the time one of them moves, the rest aren't solid
-// to it. People are, always
-new g_Semi, Float:g_Overlap[33]
-
-semi_on(id)
-{
-	for (new o = 1; o <= MaxClients; o++)
-		if (o != id && human_bot(o) && pev(o, pev_solid) == SOLID_SLIDEBOX)
-		{
-			set_pev(o, pev_solid, SOLID_NOT)
-			g_Semi |= 1 << (o - 1)
-		}
-}
-
-semi_off()
-{
-	for (new o = 1; o <= MaxClients && g_Semi; o++)
-		if (g_Semi & (1 << (o - 1)))
-		{
-			if (is_user_alive(o) && pev(o, pev_solid) == SOLID_NOT)
-				set_pev(o, pev_solid, SOLID_SLIDEBOX)
-			g_Semi &= ~(1 << (o - 1))
-		}
-}
-
+// Frames: the one being shown how, the bots doing it, and the builders kept in. Builder bots are solid to each other as
+// people are (they once weren't, in the prep and wherever two stood in each other: a rule people don't have) - the way
+// in's turns, room_spot and clear_landing keep them out of each other's way
 public sb_postthink(id)
 {
 	g_ThinkOf = 0
-	if (g_Semi)
-		semi_off()
-	stack_ghost()
 	return FMRES_IGNORED
 }
 
 public sb_startframe()
 {
 	g_ThinkOf = 0
-	if (g_Semi)
-		semi_off()
-	stack_ghost()
 	return FMRES_IGNORED
-}
-
-// In the prep, builder bots standing in each other stay not solid between their moves too: the brain sets one that's
-// in another player down 36-108 aside ("out of a stack", for its own modes' pile-ups) - in a base whose floor is a few
-// strips, out of it through the door, and the hard door kept it out (aztec, every round). They're not solid to each
-// other for their moves in the prep anyway; the fight's start sets them apart (overlaps)
-stack_ghost()
-{
-	if (!g_ActN || !bb_prep())
-		return
-	static Float:lo[33][3], Float:hi[33][3], who[33], n
-	n = 0
-	g_GhostN = 0
-	g_GhostAt = get_gametime()
-	for (new o = 1; o <= MaxClients; o++)
-		if (human_bot(o) && is_user_alive(o) && pev(o, pev_solid) == SOLID_SLIDEBOX)
-		{
-			pev(o, pev_absmin, lo[n])
-			pev(o, pev_absmax, hi[n])
-			who[n++] = o
-		}
-	for (new i = 0; i < n; i++)
-		for (new j = i + 1; j < n; j++)
-			if (lo[i][0] < hi[j][0] - 2.0 && hi[i][0] > lo[j][0] + 2.0 && lo[i][1] < hi[j][1] - 2.0 && hi[i][1] > lo[j][1] + 2.0
-				&& lo[i][2] < hi[j][2] - 2.0 && hi[i][2] > lo[j][2] + 2.0)
-			{
-				for (new t = 0; t < 2; t++)
-				{
-					new o = t ? who[j] : who[i]
-					if (pev(o, pev_solid) == SOLID_SLIDEBOX)
-					{
-						set_pev(o, pev_solid, SOLID_NOT)
-						g_Semi |= 1 << (o - 1)
-						g_GhostN++
-					}
-				}
-			}
-}
-
-// Standing in another builder bot still (the fight's started): apart first
-bool:overlaps(id)
-{
-	static Float:next[33]
-	new Float:now = get_gametime()
-	if (now >= next[id])
-	{
-		next[id] = now + 0.1
-		new Float:lo[3], Float:hi[3], Float:a[3], Float:b[3]
-		pev(id, pev_absmin, lo)
-		pev(id, pev_absmax, hi)
-		for (new o = 1; o <= MaxClients; o++)
-		{
-			if (o == id || !human_bot(o))
-				continue
-			pev(o, pev_absmin, a)
-			pev(o, pev_absmax, b)
-			if (a[0] < hi[0] - 2.0 && b[0] > lo[0] + 2.0 && a[1] < hi[1] - 2.0 && b[1] > lo[1] + 2.0 && a[2] < hi[2] - 2.0 && b[2] > lo[2] + 2.0)
-				g_Overlap[id] = now + 0.2
-		}
-	}
-	return now < g_Overlap[id]
 }
 
 public sb_prethink(id)
@@ -2913,8 +2822,6 @@ public sb_prethink(id)
 	if (id < 1 || id > 32)
 		return FMRES_IGNORED
 	g_ThinkOf = id
-	if (g_Semi)
-		semi_off()
 	// (straight in through a plain door from right in front: at a walk's speed, whatever its keys - gm_botnav holds them)
 	if (g_PushUntil[id] > get_gametime() && bb_prep() && is_user_alive(id))
 	{
@@ -2929,8 +2836,6 @@ public sb_prethink(id)
 			set_pev(id, pev_velocity, v)
 		}
 	}
-	if (g_ActN && human_bot(id) && (bb_prep() || (bb_game() && overlaps(id))))
-		semi_on(id)
 	if (g_RecWho == id)
 		sb_record(id)
 	if (!g_ActN || !is_user_alive(id) || !is_user_bot(id))
