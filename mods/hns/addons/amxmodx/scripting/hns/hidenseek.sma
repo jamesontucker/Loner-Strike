@@ -6268,7 +6268,12 @@ bool:hnsseek_think(plr, Float:fNow, bool:bSeek)
 			// (and, having gone up, its routes take ladders down for the rest of the round)
 			g_iHsUpRound[plr] = g_PlRoundNo;
 		}
-		botnav_path_to(plr, g_fHsClue[plr], bUp ? (hnsseek_route(plr, true) & 32) | HS_ROUTE : hnsseek_route(plr, true));
+		// (Chase's strongest two: after a hider the way a good player runs one down - bunny-hopping the straight stretches
+		// (gm_botnav's run, BN_HURRY): hns_snowtown's Ts beat its seekers at level 0 6 rounds in 10)
+		new lvlB = g_bChase ? hnschase_level() : -1;
+		new bool:bHop = lvlB >= 0 && lvlB <= 1;
+		botnav_set_bhop(plr, bHop ? (lvlB == 0 ? 290.0 : 270.0) : 0.0);
+		botnav_path_to(plr, g_fHsClue[plr], (bUp ? (hnsseek_route(plr, true) & 32) | HS_ROUTE : hnsseek_route(plr, true)) | (bHop ? 4 : 0));
 		hnsbot_moving(plr);
 		return true;
 	}
