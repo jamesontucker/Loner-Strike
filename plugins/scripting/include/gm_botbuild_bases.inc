@@ -3220,13 +3220,21 @@ sb_rp_keys(id, uc)
 	// (on the ground only where the way crouches on the ground - a step's tread read "crouched in the air" from the tuck that
 	// landed it there, and it crept across it crouched with no run for the next; under a lid the game keeps it crouched)
 	new bool:duck = ground ? ((g_SbPF[i][w] & 3) == 3 || (g_SbPF[i][min(w + 1, n - 1)] & 3) == 3) : ((g_SbPF[i][w] & 1) || (g_SbPF[i][min(w + 1, n - 1)] & 1))
-	// (and on the ground where the way goes on crouched at its level - over a sill under a doorway's top or a lid: stood up
-	// on castle's sill it walked into the lintel and stopped there)
-	if (ground && !duck)
+	// (and on the ground where there's no standing room a step on the way it goes - over a sill under a doorway's top or a
+	// lid: stood up on castle's sill it walked into the lintel and stopped there. As a player ducks a low lintel he sees)
+	if (ground && !duck && fwd > 0.0)
 	{
-		new Float:ft = me[2] - ((pev(id, pev_flags) & FL_DUCKING) ? 18.0 : 36.0)
-		for (new j = w + 1; j <= w + 3 && j < n && !duck; j++)
-			duck = (g_SbPF[i][j] & 1) && floatabs(sb_rp_feet(i, j) - ft) < 12.0
+		new Float:yw = va[1], Float:a[3], Float:f
+		vec_copy(me, a)
+		if (pev(id, pev_flags) & FL_DUCKING)
+			a[2] += 18.0
+		a[0] += floatcos(yw, degrees) * 20.0
+		a[1] += floatsin(yw, degrees) * 20.0
+		if (!sf_hull(a, a, f, HULL_HUMAN))
+		{
+			a[2] -= 18.0
+			duck = sf_hull(a, a, f, HULL_HEAD)
+		}
 	}
 	if (ground && (g_SbPF[i][min(w + 8, n - 1)] & 3) == 3)
 		duck = true
@@ -3286,7 +3294,7 @@ sb_replay_frame(id)
 	// (in: in the base's box and on the level the way ends on - a builder on a tower's last step, under its top, was "in"
 	// and stood where the next ones jumped to)
 	new Float:feet = me[2] - ((pev(id, pev_flags) & FL_DUCKING) ? 18.0 : 36.0)
-	new bool:there = n >= 2 && (sb_in(i, me) || dist2d(me, g_SbP[i][n - 1]) < 48.0) && floatabs(feet - sb_rp_feet(i, n - 1)) < 24.0
+	new bool:there = n >= 2 && (sb_in(i, me) || (!human && dist2d(me, g_SbP[i][n - 1]) < 48.0)) && floatabs(feet - sb_rp_feet(i, n - 1)) < 24.0
 	if (n < 2)
 		copy(what, charsmax(what), "no way")
 	else if (ground && (w >= n - 2 || (w > n * 2 / 3 && there)))
