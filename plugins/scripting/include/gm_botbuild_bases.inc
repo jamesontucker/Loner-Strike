@@ -2398,7 +2398,8 @@ public sb_cmdstart(id, uc, seed)
 			b[2] -= 64.0
 			engfunc(EngFunc_TraceHull, a, b, IGNORE_MONSTERS, HULL_HEAD, id, 0)
 			get_tr2(0, TR_flFraction, f)
-			if ((pev(id, pev_flags) & FL_ONGROUND) && f >= 1.0 && !get_tr2(0, TR_StartSolid))
+			// (a drop: no floor, or one more than a step's 16 under its feet - a pit a block deep in a tower's top too)
+			if ((pev(id, pev_flags) & FL_ONGROUND) && !get_tr2(0, TR_StartSolid) && (f >= 1.0 || f * 64.0 > ((pev(id, pev_flags) & FL_DUCKING) ? 0.0 : 18.0) + 16.0))
 			{
 				g_RpBackUntil[id] = 0.0
 				return FMRES_IGNORED

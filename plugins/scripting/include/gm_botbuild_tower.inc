@@ -872,7 +872,7 @@ bool:tw_cmd(id, uc)
 	b[2] -= 60.0
 	engfunc(EngFunc_TraceHull, a, b, IGNORE_MONSTERS, HULL_HEAD, id, 0)
 	get_tr2(0, TR_flFraction, f)
-	if (f >= 1.0 && !get_tr2(0, TR_StartSolid))
+	if (!get_tr2(0, TR_StartSolid) && (f >= 1.0 || f * 60.0 > ((pev(id, pev_flags) & FL_DUCKING) ? 0.0 : 18.0) + 16.0))
 	{
 		g_TwCellOf[id] = -1
 		g_TwWalk[id] = false
