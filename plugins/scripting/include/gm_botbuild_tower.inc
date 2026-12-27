@@ -889,13 +889,32 @@ bool:tw_helper_cmd(id, uc)
 		return false
 	new Float:p[3]
 	pev(id, pev_origin, p)
-	if (dist2d(p, g_TwBoost) > 20.0)
+	new Float:d = dist2d(p, g_TwBoost)
+	if (d > 140.0)
 		return false
 	new bool:on
 	for (new c = 1; c <= MaxClients && !on; c++)
 		on = c != id && is_user_alive(c) && g_RpBase[c] == TW_B && pev(c, pev_groundentity) == id
-	new b = get_uc(uc, UC_Buttons) & ~(IN_DUCK | IN_JUMP)
-	set_uc(uc, UC_Buttons, on ? b : (b | IN_DUCK))
+	new b = get_uc(uc, UC_Buttons) & ~(IN_DUCK | IN_JUMP | IN_FORWARD | IN_BACK | IN_MOVELEFT | IN_MOVERIGHT | IN_ATTACK | IN_ATTACK2)
+	// (the last of the way to its spot by its own keys, slower as it comes: the brain's hold stopped it 50 short, where the
+	// way up doesn't go)
+	new Float:fwd = 0.0
+	if (d > 4.0 && !on)
+	{
+		new Float:va[3]
+		get_uc(uc, UC_ViewAngles, va)
+		va[0] = 0.0
+		va[1] = floatatan2(g_TwBoost[1] - p[1], g_TwBoost[0] - p[0], degrees)
+		set_uc(uc, UC_ViewAngles, va)
+		set_pev(id, pev_v_angle, va)
+		set_pev(id, pev_angles, va)
+		fwd = floatclamp(d * 6.0, 40.0, 250.0)
+		b |= IN_FORWARD
+	}
+	set_uc(uc, UC_ForwardMove, fwd)
+	set_uc(uc, UC_SideMove, 0.0)
+	// (crouched once it's there, till someone's on its head)
+	set_uc(uc, UC_Buttons, on || d > 12.0 ? b : (b | IN_DUCK))
 	return true
 }
 
