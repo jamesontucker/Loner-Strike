@@ -2866,15 +2866,12 @@ bool:sb_enter(id)
 	return false
 }
 
-// A zombie whose target is a base with a way in someone showed: there, and its turn (false: another kind)
-bool:sb_zombie(id, s, Float:now)
+// Where a zombie waits its turn at way i: a little back and to the sides of its start, not on its first step - a ring of
+// spots by the zombie's number behind where the way starts (they stood in each other at its foot, and one walking back
+// from a miss to the start itself stood in the next one's way)
+sb_wait_spot(id, i, Float:p[3])
 {
-	if (!sb_shown(g_Act[s]))
-		return false
-	new Float:p[3], i = sb_idx(s)
 	sb_start_spot(i, p)
-	// (waiting their turn a little back and to the sides of it, not all on its first step: a ring of spots by the zombie's
-	// number, behind where the way starts - they stood in each other at its foot and the one on it was stopped by them)
 	new Float:dx = g_SbP[i][0][0] - g_SbP[i][min(8, g_SbPN[i] - 1)][0], Float:dy = g_SbP[i][0][1] - g_SbP[i][min(8, g_SbPN[i] - 1)][1]
 	new Float:l = floatmax(1.0, floatsqroot(dx * dx + dy * dy)), Float:q[3], Float:f
 	new Float:side = (float(id % 5) - 2.0) * 40.0, Float:back = 40.0 + float((id / 5) % 3) * 36.0
@@ -2890,6 +2887,15 @@ bool:sb_zombie(id, s, Float:now)
 			p[1] = q[1]
 		}
 	}
+}
+
+// A zombie whose target is a base with a way in someone showed: there, and its turn (false: another kind)
+bool:sb_zombie(id, s, Float:now)
+{
+	if (!sb_shown(g_Act[s]))
+		return false
+	new Float:p[3], i = sb_idx(s)
+	sb_wait_spot(id, i, p)
 	g_ZPlot[id] = false
 	g_ZBash[id] = false
 	server_cmd("ls_mode goal %d go_hold %.0f %.0f %.0f 0 72 %.0f 40", id, p[0], p[1], p[2], g_ZUntil[id] - now + 2.0)
@@ -3446,7 +3452,10 @@ sb_replay_frame(id)
 	// (missed or stopped on it: back to where it starts, out of the way of the next one - as a person walks back for another go)
 	if (!in && n >= 2 && equal(what, "through, not in") == 0)
 	{
-		vec_copy(g_SbP[i][0], g_RpBackTo[id])
+		if (human)
+			vec_copy(g_SbP[i][0], g_RpBackTo[id])
+		else
+			sb_wait_spot(id, i, g_RpBackTo[id])
 		g_RpBackUntil[id] = now + 1.5
 		botnav_stop(id)
 	}
@@ -4255,7 +4264,7 @@ bool:hd_push(id, i, Float:now, bool:builder, s)
 	// onto its sills and walked in 8 times in 10, aztec's and street's 1 in 100)
 	if (!builder && random_num(1, 100) > z_chance(id, s))
 	{
-		vec_copy(g_SbP[i][0], g_RpBackTo[id])
+		sb_wait_spot(id, i, g_RpBackTo[id])
 		g_RpBackUntil[id] = now + 1.0
 		g_RpNext[id] = now + random_float(2.0, 4.0)
 		botnav_stop(id)
