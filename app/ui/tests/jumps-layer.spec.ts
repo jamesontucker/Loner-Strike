@@ -57,6 +57,17 @@ test("a map's jump links: how many, where from, the legend, and a picked link", 
   await panel.getByRole("button", { name: "Look at" }).click();
   await page.waitForTimeout(800);
   await shot(page, "jumps-dust2-picked.png");
+  // (the app's toasts on this page: one column, opaque, three at most)
+  await page.evaluate(() => {
+    for (const t of ["A first note.", "A second, rather longer note that wraps onto another line here.", "A third note.", "The landing isn't on a nav area. End a jump link on an area bots walk."])
+      window.dispatchEvent(new CustomEvent("ls-error", { detail: t }));
+  });
+  const toasts = page.locator(".toasts .toast");
+  await expect(toasts).toHaveCount(3);
+  const edges = await toasts.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().right)));
+  expect(new Set(edges).size, `right edges ${edges}`).toBe(1);
+  await page.waitForTimeout(400);
+  await shot(page, "toasts-viewer.png");
 });
 
 test("no jump links for a map yet", async ({ page }) => {

@@ -418,6 +418,7 @@ const ToastCtx = createContext<Push>(() => {});
 export const useToast = () => useContext(ToastCtx);
 
 export function ToastProvider({ children }: { children: ReactNode }) {
+  const MAX_TOASTS = 3;
   const [toasts, setToasts] = useState<Toast[]>([]);
   const dismiss = useCallback((id: number) => setToasts((t) => t.filter((x) => x.id !== id)), []);
   const push = useCallback<Push>(
@@ -431,7 +432,8 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         const undo = !error && !action ? t.find((x) => x.undoAt && Date.now() - x.undoAt < 3000) : undefined;
         if (undo) return t.map((x) => (x === undo ? { ...x, text, undoAt: undefined } : x));
         // the same message twice in a row shows once
-        return [...t.filter((x) => x.text !== text), { id, text, error, action, undoAt: action && text === tr("common:toast.undoSave") ? Date.now() : undefined }];
+        // (three at most: the oldest goes - a stack of them covered the side panels)
+        return [...t.filter((x) => x.text !== text), { id, text, error, action, undoAt: action && text === tr("common:toast.undoSave") ? Date.now() : undefined }].slice(-MAX_TOASTS);
       });
       // errors stay long enough to read (and until dismissed when there's something to do)
       if (!action || ms) setTimeout(() => dismiss(id), ms ?? (error ? 9000 : 2600));
