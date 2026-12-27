@@ -71,3 +71,54 @@ def whisper(code=None):
             return v4lib._whisper(p)
     return _whisper4(code)
 v4lib.whisper = whisper
+
+# Who is really on the card (2026-12-26): v4lib's integration_gpu() counted any ls-tts-vk / ls-voice-vk / llama-server /
+# ls-intent-vk under \ls-dev\ as a card user, and others_busy() any python whose command line looks like training, so a
+# llama-server running on the processor (srvlang201's) made this job stop about 25 times with nobody waiting. Now a process
+# counts only when the card lists it (nvidia-smi's compute apps: a program with a context on the card); F:/gpu-want lines,
+# the owner's game and a foreign F:/gpu-lock count as before.
+import subprocess as _sp
+def card_pids():
+    try:
+        out = _sp.check_output(['nvidia-smi', '--query-compute-apps=pid', '--format=csv,noheader'], creationflags=0x08000000, timeout=30).decode()
+        return {int(x) for x in out.split() if x.strip().isdigit()}
+    except Exception:
+        return None   # (can't tell: the old checks decide)
+
+_integration4, _others4 = v4lib.integration_gpu, v4lib.others_busy
+def integration_gpu():
+    if not _integration4():
+        return False
+    pids = card_pids()
+    if pids is None:
+        return True
+    r = _sp.run(['powershell', '-NoProfile', '-Command',
+                 "Get-Process ls-tts-vk,ls-voice-vk,llama-server,ls-intent-vk -ErrorAction SilentlyContinue | ForEach-Object { \"$($_.Id)`t$($_.Path)\" }"],
+                capture_output=True, text=True, creationflags=0x08000000)
+    for l in r.stdout.splitlines():
+        pid, _, path = l.partition('\t'); p = path.lower()
+        if pid.strip().isdigit() and int(pid) in pids and any(k in p for k in ('\\ls-dev\\', '\\integration\\aisrv', '\\aispeed\\')):
+            return True
+    return False
+
+def others_busy():
+    why = _others4()
+    if not why:
+        return None
+    pids = card_pids()
+    if pids is None:
+        return why
+    r = _sp.run(['powershell', '-NoProfile', '-Command',
+                 "Get-CimInstance Win32_Process -Filter \"Name='python.exe' or Name='pythonw.exe' or Name='wsl.exe'\" | ForEach-Object { \"$($_.ProcessId)`t$($_.CommandLine)\" }"],
+                capture_output=True, text=True, creationflags=0x08000000)
+    for l in r.stdout.splitlines():
+        pid, _, cmd = l.partition('\t'); c = cmd.lower()
+        if 'voices4' in c or 'voices8' in c or not pid.strip().isdigit() or int(pid) == os.getpid():
+            continue
+        # (WSL training runs on the card through the Windows host: wsl.exe itself never holds a context, so it counts
+        # as before)
+        if any(k in c for k in v4lib.OTHERS) and (int(pid) in pids or 'wsl' in c):
+            return 'training on the card: ' + cmd.strip()[:80]
+    return None
+
+v4lib.integration_gpu, v4lib.others_busy = integration_gpu, others_busy
