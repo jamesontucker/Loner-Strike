@@ -1495,6 +1495,26 @@ Float:room_needed()
 	return floatclamp(float(max(n, 3)) * 2800.0, 9000.0, 40000.0)
 }
 
+// A plot's side: room for every builder on the team, solid as people are, with the door's lane clear. A plot is too dear in
+// blocks for a team to split over two (see the split's block check), so it's all of them - sized for half, 8 builders in a
+// 118 box queued single file at its door and half of them were still out when the zombies came
+Float:plot_side()
+{
+	// (the search runs as the map starts, the bots still joining: half of who'll be here - the people in and the bot
+	// quota - if that's more than the builders in now)
+	new n, people
+	for (new p = 1; p <= MaxClients; p++)
+		if (is_user_connected(p))
+		{
+			if (get_user_team(p) == USER_HUMAN)
+				n++
+			if (!is_user_bot(p))
+				people++
+		}
+	n = max(n, (people + get_cvar_num("bot_quota")) / 2)
+	return floatclamp(floatsqroot(float(max(n, 3)) * 2200.0), 112.0, 176.0)
+}
+
 // (not the spawn itself: a base there walls the spawn's way out, which servers don't allow)
 bool:seed_ok(a)
 {
@@ -1852,7 +1872,7 @@ bool:wall_plots(a, gi)
 		ny++
 	if (gi >= nx * ny)
 		return false
-	new Float:side = floatclamp(floatsqroot(room_needed()), 112.0, 176.0)
+	new Float:side = plot_side()
 	new Float:g[3], Float:gq[3], Float:f, Float:lo[2], Float:hi[2]
 	g[0] = g_X0[a] + 24.0 + 96.0 * float(gi % nx)
 	g[1] = g_Y0[a] + 24.0 + 96.0 * float(gi / nx)
@@ -1919,7 +1939,7 @@ bool:corner_seen(Float:x, Float:y, Float:z)
 
 corner_plots(a)
 {
-	new Float:side = floatclamp(floatsqroot(room_needed()), 112.0, 176.0)
+	new Float:side = plot_side()
 	if (!seed_ok(a) || g_DH[a] > 3500.0 || g_X1[a] - g_X0[a] < 24.0 || g_Y1[a] - g_Y0[a] < 24.0)
 		return
 	g_CornerWhy[0]++
