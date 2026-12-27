@@ -3687,12 +3687,14 @@ public fw_postthink(id)
 	new bool:guarded
 	// (but not the drop the route itself takes - one it chose, under DEADLY_DROP, to the area it's headed for: the guard
 	// refused every drop over 250 that the route allowed up to 400, and a seeker on a roof whose way down was a 300 drop
-	// stood at its edge for the rest of the round, re-routed over the same edge again and again - hns201 sims)
+	// stood at its edge for the rest of the round, re-routed over the same edge again and again - hns201 sims; on a run
+	// from someone the drop where it lands may be 128 deeper than the route's areas say, not 64: Chase runners stood at
+	// hns_nova's 320 drops with a seeker coming)
 	new nb = g_Path[id][g_W[id] < g_PathLen[id] ? g_W[id] : g_PathLen[id] - 1]
 	new Float:planned = (org[2] - 36.0) - g_ACz[nb]
 	if ((g_Flags[id] & (BN_LADDERS | BN_SAFE)) && (pev(id, pev_flags) & FL_ONGROUND) && !(g_WpJump[id] && g_Deadly[nb])
 		&& !(g_WpLad[id] < 0 && planned > 120.0 && planned < DEADLY_DROP && fall_damage(drop_ahead(id, org, wx, wy)) < float(get_user_health(id)) - 15.0
-			&& drop_ahead(id, org, wx, wy) < planned + 64.0)
+			&& drop_ahead(id, org, wx, wy) < planned + ((g_Flags[id] & BN_HURRY) ? 128.0 : 64.0))
 		&& ledge_ahead(id, org, wx, wy))
 	{
 		guarded = true
