@@ -7327,6 +7327,9 @@ bool:hnschase_go(plr, Float:fNow, bool:bRun, seeker)
 	// (pass 3, nothing left that it gets to first: still a run, the farthest from the seekers it can - standing still
 	// is the one thing that never works; with a run to where it stood taken away, cornered Ts on hns_floppytown and
 	// hns_nova held still and were stabbed)
+	// (islands left out first; only when that leaves nothing at all, with them - on a map of roofs joined by ladders,
+	// hns_floppytown, nearly everywhere is one, and left out always its runners never moved)
+	for( new isl = 0; isl < 2 && !picks; isl++ )
 	for( new pass = 0; pass < (bRun ? 4 : 3) && !picks; pass++ )
 	for( new a = random(step); a < count; a += step )
 	{
@@ -7350,7 +7353,7 @@ bool:hnschase_go(plr, Float:fNow, bool:bRun, seeker)
 		// (nor an island - a roof or a ledge whose way off is a ladder: a score alone didn't keep them off it, a pass whose
 		// every pick was an island chose one, and hns_nova's and hns_floppytown's runners stood on them till a seeker came
 		// up; only the last pass, cornered)
-		if( pass < 3 && g_bChase && a < HC_AREAS && a < g_HcEscapeDone && g_HcEscape[a] < count / 8 )
+		if( isl == 0 && g_bChase && a < HC_AREAS && a < g_HcEscapeDone && g_HcEscape[a] < count / 8 )
 		{
 			continue;
 		}
