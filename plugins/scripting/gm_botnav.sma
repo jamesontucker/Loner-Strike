@@ -393,6 +393,7 @@ public plugin_natives()
 	register_native("botnav_area", "n_area")
 	register_native("botnav_area_at", "n_area_at")
 	register_native("botnav_pocket", "n_pocket")
+	register_native("botnav_on_mesh", "n_on_mesh")
 	register_native("botnav_area_box", "n_area_box")
 	register_native("botnav_area_link", "n_area_link")
 	register_native("botnav_flood", "n_flood")
@@ -4950,6 +4951,20 @@ public n_area(plugin, params)
 	c[0] = g_ACx[a]; c[1] = g_ACy[a]; c[2] = area_z(a, c[0], c[1])
 	set_array_f(2, c, 3)
 	return g_AFlags[a] | ((g_AFirst[a + 1] - g_AFirst[a]) << 8)
+}
+
+// botnav_on_mesh(Float:pos[3]): 1 when an area of the mesh is under that standing origin, on its level (within 24) -
+// a crate top or a ledge the mesh has no area on is 0 (no route reaches it)
+public n_on_mesh(plugin, params)
+{
+	if (!g_Loaded)
+		return 0
+	new Float:pos[3]
+	get_array_f(1, pos, 3)
+	new a = area_under(pos)
+	if (a < 0)
+		return 0
+	return floatabs(pos[2] - 36.0 - area_z(a, pos[0], pos[1])) <= 24.0 ? 1 : 0
 }
 
 // botnav_pocket(Float:pos[3]): 1 when the area there has no way back to the spawns (botnav_noway 1 only)
