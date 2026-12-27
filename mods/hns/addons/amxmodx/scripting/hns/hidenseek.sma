@@ -7304,7 +7304,10 @@ bool:hnschase_go(plr, Float:fNow, bool:bRun, seeker)
 	new Float:fReach = 2600.0;
 	new Float:fPick[HB_FLEE_PICKS][3], Float:fPickScore[HB_FLEE_PICKS], picks;
 	new Float:fPos[3];
-	for( new pass = 0; pass < 3 && !picks; pass++ )
+	// (pass 3, nothing left that it gets to first: still a run, the farthest from the seekers it can - standing still
+	// is the one thing that never works; with a run to where it stood taken away, cornered Ts on hns_floppytown and
+	// hns_nova held still and were stabbed)
+	for( new pass = 0; pass < (bRun ? 4 : 3) && !picks; pass++ )
 	for( new a = random(step); a < count; a += step )
 	{
 		new Float:dMe = botnav_flood_dist(3, a);
@@ -7338,6 +7341,10 @@ bool:hnschase_go(plr, Float:fNow, bool:bRun, seeker)
 		}
 		// (pass 2, cornered: anywhere it can still get to first or nearly - a dash past is better than waiting)
 		if( pass == 2 && (dMe < 100.0 || fLead < -200.0) )
+		{
+			continue;
+		}
+		if( pass == 3 && dMe < 150.0 )
 		{
 			continue;
 		}
