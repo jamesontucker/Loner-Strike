@@ -78,10 +78,33 @@ tw_collect()
 			if (g_TwSz[g_TwN][j] < 16.0 || g_TwSz[g_TwN][j] > 200.0)
 				ok = false
 		}
-		if (!ok)
+		// (gm_botbuild_test_away 2, a test of the zombies' climbs alone: any blocks)
+		if (!ok || (!tw_full(ent, lo, hi) && get_cvar_num("gm_botbuild_test_away") < 2))
 			continue
 		g_TwE[g_TwN++] = ent
 	}
+}
+
+// Whether a block is solid right across its top - a box, as a tower's blocks must be. aztec's chamfered and odd-shaped
+// blocks fill their engine box in places only: towers of them had a third of the top with nothing under a builder's
+// feet, and builders fell through them to the floor inside (lines down onto them: 1 in 25 hit some, 10-14 others)
+bool:tw_full(ent, const Float:lo[3], const Float:hi[3])
+{
+	new hits, Float:a[3], Float:b[3], Float:f, tr = create_tr2()
+	for (new gx = 0; gx < 5; gx++)
+		for (new gy = 0; gy < 5; gy++)
+		{
+			a[0] = lo[0] + 3.0 + (hi[0] - lo[0] - 6.0) * gx / 4.0
+			a[1] = lo[1] + 3.0 + (hi[1] - lo[1] - 6.0) * gy / 4.0
+			a[2] = hi[2] + 8.0
+			b[0] = a[0]; b[1] = a[1]; b[2] = hi[2] - 6.0
+			engfunc(EngFunc_TraceModel, a, b, HULL_POINT, ent, tr)
+			get_tr2(tr, TR_flFraction, f)
+			if (f < 1.0)
+				hits++
+		}
+	free_tr2(tr)
+	return hits >= 23
 }
 
 bool:tw_same(a, b)
@@ -901,11 +924,64 @@ tw_holes_note()
 {
 	if (g_TwSlot < 0 || !g_TwCellN)
 		return
-	new holes
+	new holes, unplaced, i = sb_idx(g_TwSlot), msg[400], len
 	for (new c = 0; c < g_TwCellN; c++)
 		if (!tw_floored(c))
+		{
 			holes++
-	log_amx("[botbuild] tower top: %d of %d spots with no floor under them%s", holes, g_TwCellN, holes ? " (a block short)" : "")
+			if (len < 340)
+			{
+				// (what's under it: the height a hull dropped from the top comes to)
+				new Float:a[3], Float:b[3], Float:f
+				vec_copy(g_TwCell[c], a)
+				a[2] = g_TwTop + 37.0
+				vec_copy(a, b)
+				b[2] -= 400.0
+				engfunc(EngFunc_TraceHull, a, b, IGNORE_MONSTERS, HULL_HUMAN, 0, 0)
+				get_tr2(0, TR_flFraction, f)
+				new hh = get_tr2(0, TR_pHit), Float:lf
+				b[2] = g_TwTop - 20.0
+				a[2] = g_TwTop + 10.0
+				engfunc(EngFunc_TraceLine, a, b, IGNORE_MONSTERS, 0, 0)
+				get_tr2(0, TR_flFraction, lf)
+				len += formatex(msg[len], charsmax(msg) - len, " %.0f,%.0f%s%.0f[%d]L%.0f[%d]", g_TwCell[c][0], g_TwCell[c][1],
+					get_tr2(0, TR_StartSolid) ? "(in solid)" : ":", 400.0 * f - 1.0, hh, 30.0 * lf, get_tr2(0, TR_pHit))
+			}
+		}
+	new bl[700], bn
+	for (new t = 0; i >= 0 && t < g_SbBN[i]; t++)
+	{
+		if (!sb_placed(g_TwSlot, t))
+			unplaced++
+		new b = g_SbB[g_TwSlot][t]
+		if (holes && b >= 0 && pev_valid(g_BEnt[b]) && g_SbAt[i][t][2] > g_TwTop - 70.0 && bn < 660)
+		{
+			new Float:lo[3], Float:hi[3], e = g_BEnt[b]
+			pev(e, pev_absmin, lo)
+			pev(e, pev_absmax, hi)
+			// (lines down over it, 5 by 5: how many hit it, how many anything)
+			new hitIt, hitAny, Float:la[3], Float:lb[3], Float:lf
+			for (new gx = 0; gx < 5; gx++)
+				for (new gy = 0; gy < 5; gy++)
+				{
+					la[0] = lo[0] + 6.0 + (hi[0] - lo[0] - 12.0) * gx / 4.0
+					la[1] = lo[1] + 6.0 + (hi[1] - lo[1] - 12.0) * gy / 4.0
+					la[2] = hi[2] + 8.0
+					lb[0] = la[0]; lb[1] = la[1]; lb[2] = hi[2] - 12.0
+					engfunc(EngFunc_TraceLine, la, lb, IGNORE_MONSTERS, 0, 0)
+					get_tr2(0, TR_flFraction, lf)
+					if (lf < 1.0)
+						hitAny++
+					if (get_tr2(0, TR_pHit) == e)
+						hitIt++
+				}
+			bn += formatex(bl[bn], charsmax(bl) - bn, " %d:%.0f,%.0f-%.0f,%.0f@%.0f s%d h%d/%d", e, lo[0], lo[1], hi[0], hi[1], hi[2], pev(e, pev_solid), hitIt, hitAny)
+		}
+	}
+	if (holes)
+		log_amx("[botbuild] tower top blocks (absmin-absmax xy @ top z, solid):%s", bl)
+	log_amx("[botbuild] tower top: %d of %d spots with no floor under them, %d of %d blocks not in place; top %.0f, box %.0f %.0f - %.0f %.0f; holes (drop):%s",
+		holes, g_TwCellN, unplaced, i >= 0 ? g_SbBN[i] : 0, g_TwTop, g_SbLo[i][0], g_SbLo[i][1], g_SbHi[i][0], g_SbHi[i][1], msg)
 }
 
 bool:tw_floored(c)
