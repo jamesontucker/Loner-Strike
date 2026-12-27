@@ -175,6 +175,9 @@
 // (the balance's reach toward the zombies: the bots' damage on bot zombies down to this, then the hard doors' tries up to
 // this. Inferno's builders, staying in and out of reach since 2.0.1, won 78% of 40 rounds at 0.6 and 45, the old ends)
 #define BAL_DMG_LO 0.45
+// (bb_bot_damage as the host set it when the map started: over 1, the bot builders' extra damage on bot zombies is on and the
+// balance tunes it; 1 - the default - it's off: bots hit as hard as anyone and the balance only has the zombies' tries)
+new bool:g_DmgOn
 #define BAL_TRY_HI 65
 #define PLOT_OFF   30.0                               // (in the fight a builder in a plot holds this far off its walls)
 #define PLOT_CORNER 40.0                               // (what blocks are left beside it there are under a player wide)
@@ -3860,14 +3863,14 @@ adapt(bool:won)
 	new tstep = max(1, floatround(float(tries) * (floatpower(step, g) - 1.0)))
 	if (won)
 	{
-		if (d > BAL_DMG_LO)
+		if (g_DmgOn && d > BAL_DMG_LO)
 			to = d / floatpower(step, g)
 		else
 			tries = min(tries + tstep, BAL_TRY_HI)
 	}
 	else
 	{
-		if (tries > 4)
+		if (tries > 4 || !g_DmgOn)
 			tries = max(tries - tstep, 4)
 		else
 			to = d * floatpower(step, g)
@@ -3999,6 +4002,8 @@ adapt_load()
 	g_AdGain = 1.0
 	g_NhN = 0
 	g_AdSig = adapt_sig()
+	new pDmg0 = get_cvar_pointer("bb_bot_damage")
+	g_DmgOn = pDmg0 && get_pcvar_float(pDmg0) > 1.001
 	if (!g_SbMap[0] || !get_pcvar_num(g_pAdapt) || g_Plan != 2)
 		return
 	new path[192], line[96], key[16], val[32], sig = -1, Float:dmg = -1.0, tries = -1, rounds, recent, seen, Float:rate = 0.5, Float:gain = -1.0, side
@@ -4082,7 +4087,7 @@ adapt_load()
 	g_AdSide = side
 	g_AdExt = rate
 	new pDmg = get_cvar_pointer("bb_bot_damage")
-	if (pDmg)
+	if (pDmg && g_DmgOn)
 		set_pcvar_float(pDmg, floatclamp(dmg, BAL_DMG_LO, 6.0))
 	if (tries >= 0)
 		set_pcvar_num(g_pZTry, clamp(tries, 4, BAL_TRY_HI))

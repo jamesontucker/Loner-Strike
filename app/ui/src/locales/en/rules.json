@@ -110,7 +110,7 @@
     "gm_botbuild_saved": "Bots rebuild the bases people saved on the map (say /bases)",
     "gm_botbuild_doors": "How the bot builders' bases are entered. Mixed changes it each round: a hard door to crouch-jump over, a crawl door to duck under, a sill to jump, a plain gap, or a tower of blocks with a stair up one side",
     "gm_botbuild_layered": "How often the bot builders put a second wall behind their first one",
-    "bb_bot_damage": "How much harder a bot builder hits a bot zombie (the classes' thousands of health are made for people, who aim for heads and upgrade their guns)",
+    "bb_bot_damage": "Bot builders do extra damage to bot zombies; never affects players. Off by default. On, the bots' balance tunes it for each map",
     "sh_savexp": "Saved keeps everyone's XP and levels from map to map. This map only starts everyone again each map, with the quicker short-term level table",
     "sh_lvllimit": "How many heroes of your own top level you can hold (one more for each level below). Off: no limit, as this server has always played",
     "sh_alivedrop": "Whether players can drop a hero while alive. SuperHero's own default is only when dead: alive, someone can take a hero's guns and then drop it",

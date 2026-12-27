@@ -323,7 +323,7 @@ new const SETTINGS[][SettingData] =
 	{ "bb_prep_time", "Prep time", "20 30 40 60", "20s|30s|40s|60s", CAT_MATCH, SC_MODE, "" },
 	{ "bb_move_max_block", "Blocks per builder", "15 25 40 999", "15|25|40|No limit", CAT_MATCH, SC_MODE, "" },
 	{ "bb_bot_zombie_classes", "Bot zombie classes",  "1 3 6 12",                  "Basic|3|6|All",                         CAT_BOT, SC_MODE, "" },
-	{ "bb_bot_damage", "Bot builder damage", "1 1.5 2.5 4", "1x|1.5x|2.5x|4x", CAT_BOT, SC_MODE, "" },
+	{ "bb_bot_damage", "Bot builder damage", "1 1.5 2.5 4", "Off|1.5x|2.5x|4x", CAT_BOT, SC_MODE, "" },
 	{ "gm_botbuild_per_base",  "Bots per base",       "0 2 3 4",                   "No limit|2|3|4",                        CAT_MATCH, SC_MODE, "" },
 	{ "gm_botbuild", "Bots build bases", "1 0", "On|Off", CAT_BOT, SC_MODE, "" },
 	{ "gm_botbuild_split", "Bots split at", "4 6 8 99", "4 bots|6 bots|8 bots|Never", CAT_BOT, SC_MODE, "" },
