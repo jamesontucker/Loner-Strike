@@ -7330,7 +7330,9 @@ bool:hnschase_go(plr, Float:fNow, bool:bRun, seeker)
 		{
 			continue;
 		}
-		if( pass == 1 && bRun && fLead < 0.0 )
+		// (and never a "run" to where it already stands: hns_floppytown's Ts in a corner of narrow strips were sent to the
+		// area next to them four times a second, arrived at once, and stood there "moving" until a seeker came)
+		if( pass == 1 && bRun && (fLead < 0.0 || dMe < 200.0) )
 		{
 			continue;
 		}
@@ -7357,9 +7359,9 @@ bool:hnschase_go(plr, Float:fNow, bool:bRun, seeker)
 			// a roof up a ladder is the safest place there is; hns_green_me's Ts kept to the ground and lost 9 in 10)
 			new lvl = hnschase_level();
 			new Float:fClimb = float((lvl >= 0) ? g_HcClimbAt[lvl] : hnschase_climb()) / 100.0;
-			// (but on the run from one right behind it, never: he comes up the ladder after it, and up there it's cornered -
-			// hns_nova's ledge over its east pit held a third of its runners caught on the spot)
-			if( bRun && seeker )
+			// (Chase: never - a runner up a ladder is cornered when one comes up after it, and how much the seekers climb is
+			// the level's, not the runner's to bet on: hns_nova's ledge over its east pit held a third of its runners caught)
+			if( g_bChase )
 			{
 				fClimb = 1.0;
 			}
