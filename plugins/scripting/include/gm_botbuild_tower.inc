@@ -905,24 +905,7 @@ bool:tw_floored(c)
 	b[2] -= 8.0
 	engfunc(EngFunc_TraceHull, a, b, IGNORE_MONSTERS, HULL_HUMAN, 0, 0)
 	get_tr2(0, TR_flFraction, f)
-	if (f >= 1.0 || get_tr2(0, TR_StartSolid))
-		return false
-	// (floor under all of it, its middle and a step either way: one by a hole a block short, half on the top, had builders
-	// step down into the hole on their way to it)
-	static const Float:OX[] = { 0.0, 16.0, -16.0, 0.0, 0.0 }, Float:OY[] = { 0.0, 0.0, 0.0, 16.0, -16.0 }
-	for (new k = 0; k < 5; k++)
-	{
-		a[0] = g_TwCell[c][0] + OX[k]
-		a[1] = g_TwCell[c][1] + OY[k]
-		a[2] = g_TwTop + 4.0
-		vec_copy(a, b)
-		b[2] = g_TwTop - 12.0
-		engfunc(EngFunc_TraceLine, a, b, IGNORE_MONSTERS, 0, 0)
-		get_tr2(0, TR_flFraction, f)
-		if (f >= 1.0)
-			return false
-	}
-	return true
+	return f < 1.0 && !get_tr2(0, TR_StartSolid)
 }
 
 public tw_owner_later()

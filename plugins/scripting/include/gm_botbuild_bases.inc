@@ -3157,7 +3157,7 @@ sb_rp_keys(id, uc)
 	sb_rp_progress(id, i, me)
 	new w = g_RpW[id], bool:ground = (pev(id, pev_flags) & FL_ONGROUND) != 0
 	new buttons = get_uc(uc, UC_Buttons) & ~(IN_JUMP | IN_DUCK | IN_FORWARD | IN_BACK | IN_MOVELEFT | IN_MOVERIGHT | IN_ATTACK | IN_ATTACK2 | IN_USE)
-	new Float:fwd = 250.0
+	new Float:fwd = 250.0, Float:side = 0.0
 	// (on someone's head, the way straight up from there: still till he stands, a moment - then on from where it is)
 	if (ground && sb_rp_lift(i, w))
 	{
@@ -3359,9 +3359,48 @@ sb_rp_keys(id, uc)
 		buttons |= IN_BACK
 	if (duck)
 		buttons |= IN_DUCK
+	// (a zombie on a way with a builder in its reach - one standing at a stair's head, in a doorway - claws at him as it
+	// comes, looking at him, as a zombie player does: that's how a stair's head is cleared, not by waiting under it)
+	if (get_user_team(id) == USER_ZOMBIE)
+	{
+		new Float:e[3], Float:best = 72.0, who
+		for (new h = 1; h <= MaxClients; h++)
+		{
+			if (!is_user_alive(h) || get_user_team(h) != USER_HUMAN)
+				continue
+			pev(h, pev_origin, e)
+			new Float:d = get_distance_f(me, e)
+			if (d < best)
+			{
+				best = d
+				who = h
+			}
+		}
+		if (who)
+		{
+			pev(who, pev_origin, e)
+			new Float:ex = e[0] - me[0], Float:ey = e[1] - me[1], Float:fl = floatmax(1.0, floatsqroot(ex * ex + ey * ey))
+			new Float:m = va[1]
+			va[1] = floatatan2(ey, ex, degrees)
+			va[0] = -floatatan2(e[2] - me[2], fl, degrees)
+			// (its run on along the way: the keys turned with the view, so the way's own direction stays the walk)
+			side = fwd * floatsin(va[1] - m, degrees)
+			fwd = fwd * floatcos(va[1] - m, degrees)
+			buttons &= ~(IN_FORWARD | IN_BACK)
+			if (fwd > 1.0)
+				buttons |= IN_FORWARD
+			else if (fwd < -1.0)
+				buttons |= IN_BACK
+			if (side > 1.0)
+				buttons |= IN_MOVERIGHT
+			else if (side < -1.0)
+				buttons |= IN_MOVELEFT
+			buttons |= (best < 48.0) ? IN_ATTACK2 : IN_ATTACK
+		}
+	}
 	set_uc(uc, UC_ViewAngles, va)
 	set_uc(uc, UC_ForwardMove, fwd)
-	set_uc(uc, UC_SideMove, 0.0)
+	set_uc(uc, UC_SideMove, side)
 	set_uc(uc, UC_UpMove, 0.0)
 	set_uc(uc, UC_Buttons, buttons)
 	set_pev(id, pev_v_angle, va)
@@ -3435,8 +3474,10 @@ sb_replay_frame(id)
 			server_cmd("ls_mode goal_clear %d", id)
 			// (to its own spot on the top, one with floor under it: a top a block short has a hole, and the way's end
 			// walked them into it)
-			if (tw_cell_spot(id, me, g_RpBackTo[id]))
-				g_RpBackUntil[id] = now + 1.2
+			// (no spot: on to where the way ends, at least off the stair's head - the next one up was stopped under it)
+			if (!tw_cell_spot(id, me, g_RpBackTo[id]))
+				vec_copy(g_SbP[i][n - 1], g_RpBackTo[id])
+			g_RpBackUntil[id] = now + 1.2
 		}
 		// (up on its level at the way's end but at the edge of the base's box: on to where the way ends, by its keys, before
 		// anything sends it round again)
