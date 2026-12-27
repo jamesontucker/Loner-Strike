@@ -53,6 +53,7 @@ test("a map's jump links: how many, where from, the legend, and a picked link", 
   await expect(panel).toContainText(/\d+ of 10 test jumps landed/);
   await expect(panel).toContainText("Run-up");
   await expect(panel).toContainText("Nav areas");
+  await expect(panel).toContainText("Allowed gravity");
   await panel.getByRole("button", { name: "Look at" }).click();
   await page.waitForTimeout(800);
   await shot(page, "jumps-dust2-picked.png");
