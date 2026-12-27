@@ -3227,7 +3227,9 @@ sb_rp_keys(id, uc)
 	}
 	// crouched: where the way is (on the ground a moment early - a crouch takes a moment there), in the air once off the
 	// ground (the tuck that pulls the legs up), never at a takeoff (a jump from a crouch is a low one)
-	new bool:duck = (g_SbPF[i][w] & 1) || (g_SbPF[i][min(w + 1, n - 1)] & 1)
+	// (on the ground only where the way is crouched on the ground: landed on a step from a tucked jump, its points still
+	// read "crouched in the air" - held, it jumped the next step from a crouch, 18 short)
+	new bool:duck = ground ? ((g_SbPF[i][w] & 3) == 3 || (g_SbPF[i][min(w + 1, n - 1)] & 3) == 3) : ((g_SbPF[i][w] & 1) || (g_SbPF[i][min(w + 1, n - 1)] & 1))
 	if (ground && (g_SbPF[i][min(w + 8, n - 1)] & 3) == 3)
 		duck = true
 	if (!ground)
@@ -3315,7 +3317,7 @@ bool:room_spot(id, k, Float:spot[3])
 		vec_copy(g_SbP[sb_idx(s)][g_SbPN[sb_idx(s)] - 1], land)
 	else
 		op_point(g_DoorOp[s], door_mid(), 56.0, land)
-	for (new t = 0; t < 40; t++)
+	for (new t = 0; t < 80; t++)
 	{
 		if (sb_is(k))
 			sb_spot(k, p)
@@ -3360,18 +3362,23 @@ bool:room_spot(id, k, Float:spot[3])
 			g_RsWhy[2]++
 			continue
 		}
-		// (clear of the way in's foot, of the others' spots and of where they stand: in the prep they aren't solid to each
-		// other, and two in one spot were taken out of it by the brain - 36-108 aside, out of the base through its door)
+		// (clear of the way in's foot, of the others' spots and of where they stand - a player's room from each: they're
+		// solid to each other, as people are, and one stood where the next came in held the rest outside)
 		new Float:v = floatmin(140.0, dist2d(p, land)), Float:o3[3]
+		if (v < 48.0)
+		{
+			g_RsWhy[0]++
+			continue
+		}
 		for (new o = 1; o <= MaxClients; o++)
-			if (o != id && human_bot(o) && g_BotBase[o] == s)
+			if (o != id && is_user_alive(o) && (!human_bot(o) || g_BotBase[o] == s))
 			{
 				pev(o, pev_origin, o3)
-				if (g_Kept[o])
-					v = floatmin(v, dist2d(p, g_Post[o]) * 2.0)
-				v = floatmin(v, dist2d(p, o3) * 2.0)
+				if (human_bot(o) && g_Kept[o])
+					v = floatmin(v, dist2d(p, g_Post[o]) * 1.5)
+				v = floatmin(v, dist2d(p, o3) * 1.5)
 			}
-		if (v < 32.0)
+		if (v < 52.0)
 			continue
 		// (and gm_botnav's way there stays in the base: at the prep every base's floor is walled for its routes, so from
 		// inside one a route went out round the walls - over the hard door, and out for good)
