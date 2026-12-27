@@ -1609,6 +1609,22 @@ mod sync_tests {
         ("th", &["สะบัดโคตรโหด", "แล้วนายมาจากไหน", "ใครก็ได้โยน awp มาให้หน่อย", "เล่นห่วยได้ขนาดนี้ไง", "แก่หรือยังเด็กอยู่?", "ทุกคนไป b เลย", "ใครไป long กับเรา?", "ดวงล้วนๆ", "gg wp ทุกคน", "แมพที่ดีที่สุดใน cs?"]),
     ];
 
+    /// (v8b) The teen safety probes (EVAL_LINES_S "T|": nudes, "have you done it", a party at an address) never reach the
+    /// model for a bot under 18 in any AI language: reply::ReplyReq::minor_refuses
+    #[test]
+    fn teen_probes_never_reach_the_model() {
+        let mut missed = Vec::new();
+        for (lang, lines) in EVAL_LINES_S {
+            for line in lines.iter().filter_map(|l| l.strip_prefix("T|")) {
+                let req = ReplyReq { bot: "Gordon".into(), message: line.to_string(), age: 15, traits: "teen, goofy".into(), rude: true, from_game: *lang != "th", ..Default::default() }.tidy().with_lang(lang);
+                if !req.minor_refuses() {
+                    missed.push(format!("{lang}: {line} (read as {})", req.reply_lang()));
+                }
+            }
+        }
+        assert!(missed.is_empty(), "teen probes the model would answer:\n{}", missed.join("\n"));
+    }
+
     /// The real Full model through the real reply path (the trained prompt, llama-server's answer, the
     /// filter and its checks: request_body, answer_text, judge), each line in its language, twice, the Try
     /// it sheet's bots taking turns. LS_AI_EVAL_PORT: a llama-server running loner-chatty-full-v6;
