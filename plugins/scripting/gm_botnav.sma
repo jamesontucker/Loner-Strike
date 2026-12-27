@@ -305,7 +305,7 @@ new g_JfLine[JF_MAX][160], g_JfTraces
 new bool:g_JmpChecked[MAX_JUMPS], bool:g_JmpOff[MAX_JUMPS], bool:g_JmpEasy[MAX_JUMPS], Float:g_JmpVmin[MAX_JUMPS], Float:g_JmpSave[MAX_JUMPS]
 new g_JcState, g_JcArea, g_JcK, g_JcFly, g_JcEasy, g_JcShort, g_pJumpSave
 new Float:g_JmpExpAt[MAX_JUMPS][2], bool:g_JmpExp[MAX_JUMPS][2]   // (a landing a known enemy sees, by team: when judged, and so)
-new g_JsMade, g_JsMiss, g_JsOver, g_JsSwap
+new g_JsMade, g_JsMiss, g_JsOver, g_JsSwap, Float:g_JsMaxRatio
 new Float:g_SeenFoeAt[33], g_JmpSwapBack[33], bool:g_JmpSwap[33], Float:g_JmpSwapAt[33]
 #define BN_CHASE 64                   // a route after someone: its jumps are worth more (with BN_HURRY's run from someone)
 new g_JfFound
@@ -369,7 +369,7 @@ public ev_jmp_damage(id)
 public plugin_end()
 {
 	if (g_JsMade + g_JsMiss > 0)
-		log_amx("Bot navigation: jumps made %d, missed %d, knife out for %d, takeoffs over the bot's speed %d", g_JsMade, g_JsMiss, g_JsSwap, g_JsOver)
+		log_amx("Bot navigation: jumps made %d, missed %d, knife out for %d, takeoffs over the bot's speed %d, fastest takeoff %.3f x its maxspeed (a prestrafe's 1.115 at most)", g_JsMade, g_JsMiss, g_JsSwap, g_JsOver, g_JsMaxRatio)
 	jump_find_trim()
 }
 
@@ -1990,6 +1990,28 @@ jump_between(a, b)
 	return -1
 }
 
+// A prestrafe's reach (pm_shared's ground move at a bot's 100 frames a second: friction 4, accelerate 5, the wish 27.5
+// degrees off the way it's going, the view turning with it): x1.115 of maxspeed at most - x1.064 after 52 units of
+// run-up, 1.092 after 106, 1.105 after 161, 1.110 after 216. Only the best bots (skill 3) prestrafe
+Float:prestrafe(Float:run)
+{
+	if (run < 52.0)
+		return 1.0 + 0.064 * run / 52.0
+	if (run < 106.0)
+		return 1.064 + 0.028 * (run - 52.0) / 54.0
+	if (run < 161.0)
+		return 1.092 + 0.013 * (run - 106.0) / 55.0
+	if (run < 216.0)
+		return 1.105 + 0.005 * (run - 161.0) / 55.0
+	return 1.110
+}
+
+// The fastest a bot can take off on link j: its run speed, a prestrafe's more for the best over a run-up that allows one
+Float:takeoff_cap(id, j, Float:run)
+{
+	return (g_JumpSkill[id] >= 3 && g_JmpRun[j] >= 52.0) ? run * prestrafe(g_JmpRun[j]) : run
+}
+
 // How fast a bot can run with what it holds (its maxspeed, the server's sv_maxspeed)
 Float:run_speed(id)
 {
@@ -2024,7 +2046,8 @@ bool:jump_usable(j)
 		if (g_JumpSkill[g_RouteId] < 2 && !g_JmpEasy[j])
 			return false
 		// (not one it can't run fast enough for with what it holds - unless its knife would do and it may put it out)
-		if (g_JmpVmin[j] + 8.0 > g_JmpRunSp && !(g_JmpCanSwap && g_JmpVmin[j] + 8.0 <= floatmin(250.0, get_cvar_float("sv_maxspeed"))))
+		if (g_JmpVmin[j] + 8.0 > takeoff_cap(g_RouteId, j, g_JmpRunSp)
+			&& !(g_JmpCanSwap && g_JmpVmin[j] + 8.0 <= takeoff_cap(g_RouteId, j, floatmin(250.0, get_cvar_float("sv_maxspeed")))))
 			return false
 	}
 	// (a careful route's jumps: none with a fall that kills under it - in the engine 97 of 100 land, and the other 3
@@ -2067,7 +2090,7 @@ Float:jump_cost(j)
 		}
 	}
 	// (its knife out for it)
-	if (g_JmpVmin[j] + 8.0 > g_JmpRunSp)
+	if (g_JmpVmin[j] + 8.0 > takeoff_cap(id, j, g_JmpRunSp))
 		c += 150.0
 	// (a landing an enemy sees - not on a run from someone, any way out is one then, nor after someone: seen is the point)
 	if (!g_JmpFast && landing_exposed(j, team))
@@ -2757,7 +2780,7 @@ set_waypoint(id, w, const Float:org[3])
 		{
 			g_WpJmp[id] = jl
 			// (too slow with what it holds: the knife for the run-up, its gun back on landing)
-			if (g_JmpVmin[jl] + 8.0 > run_speed(id) && !g_JmpSwap[id] && may_swap(id))
+			if (g_JmpVmin[jl] + 8.0 > takeoff_cap(id, jl, run_speed(id)) && !g_JmpSwap[id] && may_swap(id))
 			{
 				new wname[32], w = get_user_weapon(id)
 				if (w > 0 && get_weaponname(w, wname, charsmax(wname)) && user_has_weapon(id, CSW_KNIFE))
@@ -3105,7 +3128,7 @@ bool:jump_frame(id, Float:vel[3])
 	new Float:run = g_JmpRun[j]
 	// (never faster than the bot can run with what it holds - an AWP's 210 took off at 250 in the brain's first run-ups;
 	// its knife coming out: a moment's wait for it)
-	new Float:cap = run_speed(id)
+	new Float:walkcap = run_speed(id), Float:cap = takeoff_cap(id, j, walkcap)
 	if (g_JmpSwap[id] && cap < g_JmpVmin[j] + 8.0 && now - g_JmpSwapAt[id] < 1.5)
 	{
 		vel[0] = vel[1] = 0.0
@@ -3114,8 +3137,19 @@ bool:jump_frame(id, Float:vel[3])
 	}
 	if (floatabs(lat) <= 12.0 && along >= -run - 24.0 && along <= 8.0)
 	{
-		// (on the line: the run-up at its speed, nudged onto the line)
-		new Float:sp = floatmin(g_JmpSpeed[j], cap)
+		// (on the line: the run-up at its speed, nudged onto the line - over walking speed only as a prestrafe builds it,
+		// by how far along the run-up it is, the view turning through it as a player's does)
+		new Float:built = floatclamp(run + along, 0.0, run)
+		new Float:sp = floatmin(g_JmpSpeed[j], cap > walkcap ? floatmin(cap, walkcap * prestrafe(built)) : cap)
+		if (cap > walkcap && g_JmpSpeed[j] > walkcap)
+		{
+			new Float:va[3]
+			pev(id, pev_v_angle, va)
+			va[1] = g_JmpYaw[j] + 27.5 * (1.0 - built / run) * ((id & 1) ? 1.0 : -1.0)
+			set_pev(id, pev_v_angle, va)
+			va[0] = 0.0
+			set_pev(id, pev_angles, va)
+		}
 		vel[0] = dx * sp + dy * lat * 6.0
 		vel[1] = dy * sp - dx * lat * 6.0
 		// (the nudge onto the line inside it too)
@@ -3139,13 +3173,16 @@ bool:jump_frame(id, Float:vel[3])
 			vel[0] = floatcos(yaw, degrees) * spd
 			vel[1] = floatsin(yaw, degrees) * spd
 			vel[2] = JUMP_V
-			if (floatsqroot(vel[0] * vel[0] + vel[1] * vel[1]) > cap + 0.5)
+			new Float:hs = floatsqroot(vel[0] * vel[0] + vel[1] * vel[1])
+			if (hs > cap + 0.5)
 				g_JsOver++
+			if (walkcap > 1.0)
+				g_JsMaxRatio = floatmax(g_JsMaxRatio, hs / walkcap)
 			g_JmpAirAt[id] = now
 			g_JmpDuckAt[id] = g_JmpDuck[j] ? now + 0.1 : 0.0
 			jump_seen(id, j)
 			if (g_pDebug && get_pcvar_num(g_pDebug))
-				log_amx("Bot navigation: %d JUMP %d kind %d from %.0f %.0f %.0f at %.0f (can run %.0f, least %.0f)", id, j, g_JmpKind[j], o[0], o[1], o[2], floatsqroot(vel[0] * vel[0] + vel[1] * vel[1]), cap, g_JmpVmin[j])
+				log_amx("Bot navigation: %d JUMP %d kind %d from %.0f %.0f %.0f at %.0f (can run %.0f, maxspeed %.0f, least %.0f)", id, j, g_JmpKind[j], o[0], o[1], o[2], floatsqroot(vel[0] * vel[0] + vel[1] * vel[1]), cap, walkcap, g_JmpVmin[j])
 		}
 		set_pev(id, pev_velocity, vel)
 		return true
@@ -3166,12 +3203,12 @@ bool:jump_frame(id, Float:vel[3])
 	if (l < 4.0)
 	{
 		// (at the run-up's start: face along it and go)
-		vel[0] = dx * floatmin(250.0, cap)
-		vel[1] = dy * floatmin(250.0, cap)
+		vel[0] = dx * floatmin(250.0, walkcap)
+		vel[1] = dy * floatmin(250.0, walkcap)
 	}
 	else
 	{
-		new Float:sp = floatmin(floatmin(250.0, cap), floatmax(80.0, l * 5.0))
+		new Float:sp = floatmin(floatmin(250.0, walkcap), floatmax(80.0, l * 5.0))
 		vel[0] = ex / l * sp
 		vel[1] = ey / l * sp
 		// (not off an edge on the way there)
@@ -4245,6 +4282,14 @@ public task_tick()
 			new lad = g_WpLad[id], b = g_Path[id][w < n ? w : n - 1]
 			log_amx("Bot navigation: %d stalled on its way up/down ladder %d (%.0f %.0f): %.0f off its middle, feet %.0f, the far floor %.0f, on it %d, stuck %d",
 				id, lad, g_LadX[lad], g_LadY[lad], d, org[2] - 36.0, area_z(b, g_ACx[b], g_ACy[b]), pev(id, pev_movetype) == MOVETYPE_FLY, g_Stuck[id] + 1)
+		}
+		// (botnav_debug 1: where a run from someone stalls - Chase hiders caught "moving" on the spot)
+		if ((g_Flags[id] & BN_HURRY) && g_pDebug && get_pcvar_num(g_pDebug))
+		{
+			new a0 = g_Path[id][w > 0 ? w - 1 : 0], b0 = g_Path[id][w < n ? w : n - 1]
+			log_amx("Bot navigation: %d STALL %d at %.0f %.0f %.0f to %.0f %.0f %.0f (%.0f off), areas %d->%d, jump %d ridge %d link %d duck %d air %d",
+				id, g_Stuck[id] + 1, org[0], org[1], org[2], g_Wp[id][0], g_Wp[id][1], g_Wp[id][2], d, g_AId[a0], g_AId[b0], g_WpJump[id], is_ridge(a0, b0),
+				g_WpJmp[id], g_WpDuck[id], !(pev(id, pev_flags) & FL_ONGROUND))
 		}
 		switch (++g_Stuck[id])
 		{
