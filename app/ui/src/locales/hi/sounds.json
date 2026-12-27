@@ -4,8 +4,6 @@
   "adding": "जोड़ा जा रहा है…",
   "announcer": "अनाउंसर",
   "appliesNextStart": "बदलाव गेम अगली बार शुरू होने पर लागू होते हैं।",
-  "czAlsoPlays_one": "Condition Zero, Counter-Strike 1.6 के फ़ोल्डर से {{count}} ट्रैक भी बजाता है।",
-  "czAlsoPlays_other": "Condition Zero, Counter-Strike 1.6 के फ़ोल्डर से {{count}} ट्रैक भी बजाता है।",
   "formats": "mp3 सबसे अच्छा चलता है। wav मोनो, 8 या 16-बिट, 11025 या 22050 Hz पर होना चाहिए। {{size}} तक के ट्रैक लिए जाते हैं।",
   "friendsDownload": "दोस्त जुड़ने पर इन्हें डाउनलोड करते हैं, इसलिए हर mp3 {{size}} से छोटी हो तो यह जल्दी होता है।",
   "getSounds": "साउंड पाएँ",

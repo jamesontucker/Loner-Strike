@@ -4,8 +4,6 @@
   "adding": "Lägger till…",
   "announcer": "Utropare",
   "appliesNextStart": "Ändringarna gäller nästa gång spelet startar.",
-  "czAlsoPlays_one": "Condition Zero spelar också {{count}} låt från mappen för Counter-Strike 1.6.",
-  "czAlsoPlays_other": "Condition Zero spelar också {{count}} låtar från mappen för Counter-Strike 1.6.",
   "formats": "mp3 fungerar bäst. En wav måste vara mono, 8 eller 16 bitar, med 11025 eller 22050 Hz. Låtar upp till {{size}} accepteras.",
   "friendsDownload": "Vänner laddar ner dem när de ansluter, så mp3-filer under {{size}} styck håller det snabbt.",
   "getSounds": "Skaffa ljud",

@@ -4,8 +4,6 @@
   "adding": "Lisätään…",
   "announcer": "Kuuluttaja",
   "appliesNextStart": "Muutokset tulevat voimaan, kun peli seuraavan kerran käynnistyy.",
-  "czAlsoPlays_one": "Condition Zero soittaa myös {{count}} kappaleen Counter-Strike 1.6:n kansiosta.",
-  "czAlsoPlays_other": "Condition Zero soittaa myös {{count}} kappaletta Counter-Strike 1.6:n kansiosta.",
   "formats": "mp3 toimii parhaiten. Wavin on oltava mono, 8- tai 16-bittinen, 11025 tai 22050 Hz. Kappaleen enimmäiskoko on {{size}}.",
   "friendsDownload": "Kaverit lataavat ne liittyessään, joten lataus pysyy nopeana, kun jokainen mp3 on alle {{size}}.",
   "getSounds": "Hae ääniä",

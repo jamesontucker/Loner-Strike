@@ -4,8 +4,6 @@
   "adding": "Ավելացվում է…",
   "announcer": "Դիկտոր",
   "appliesNextStart": "Փոփոխությունները կկիրառվեն խաղի հաջորդ գործարկման ժամանակ։",
-  "czAlsoPlays_one": "Condition Zero-ն նաև նվագարկում է Counter-Strike 1.6-ի թղթապանակի {{count}} թրեք։",
-  "czAlsoPlays_other": "Condition Zero-ն նաև նվագարկում է Counter-Strike 1.6-ի թղթապանակի {{count}} թրեք։",
   "formats": "mp3-ն ամենալավն է աշխատում։ wav-ը պետք է լինի mono, 8 կամ 16-bit, 11025 կամ 22050 Hz։ Ընդունվում են մինչև {{size}} չափի թրեքեր։",
   "friendsDownload": "Ընկերները դրանք ներբեռնում են միանալիս, այնպես որ ամեն mp3 թող մինչև {{size}} լինի, որ ներբեռնումն արագ լինի։",
   "getSounds": "Ստանալ ձայներ",

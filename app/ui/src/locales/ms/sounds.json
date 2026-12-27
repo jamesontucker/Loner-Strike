@@ -3,7 +3,6 @@
   "adding": "Menambah…",
   "announcer": "Announcer",
   "appliesNextStart": "Perubahan berkuat kuasa bila game dimulakan lagi.",
-  "czAlsoPlays_other": "Condition Zero juga memainkan {{count}} lagu dari folder Counter-Strike 1.6.",
   "formats": "mp3 paling sesuai. Fail wav mesti mono, 8 atau 16-bit, pada 11025 atau 22050 Hz. Lagu hingga {{size}} diterima.",
   "friendsDownload": "Kawan memuat turunnya bila mereka masuk, jadi mp3 bawah {{size}} setiap satu memastikannya pantas.",
   "getSounds": "Dapatkan bunyi",

@@ -4,8 +4,6 @@
   "adding": "Қосылуда…",
   "announcer": "Диктор",
   "appliesNextStart": "Өзгерістер ойын келесі рет іске қосылғанда қолданылады.",
-  "czAlsoPlays_one": "Condition Zero Counter-Strike 1.6 бумасындағы {{count}} тректі де ойнатады.",
-  "czAlsoPlays_other": "Condition Zero Counter-Strike 1.6 бумасындағы {{count}} тректі де ойнатады.",
   "formats": "mp3 ең жақсы жұмыс істейді. wav моно, 8 не 16 бит, 11025 не 22050 Гц болуы керек. Өлшемі {{size}} аспайтын тректер қабылданады.",
   "friendsDownload": "Достар оларды кіргенде жүктейді, сондықтан әрқайсысы {{size}} аспайтын mp3 болса, тез болады.",
   "getSounds": "Дыбыс алу",

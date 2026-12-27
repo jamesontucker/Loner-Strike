@@ -4,8 +4,6 @@
   "adding": "Əlavə olunur…",
   "announcer": "Diktor",
   "appliesNextStart": "Dəyişikliklər oyun növbəti dəfə başlayanda tətbiq olunur.",
-  "czAlsoPlays_one": "Condition Zero Counter-Strike 1.6 qovluğundan da {{count}} trek oxudur.",
-  "czAlsoPlays_other": "Condition Zero Counter-Strike 1.6 qovluğundan da {{count}} trek oxudur.",
   "formats": "mp3 ən yaxşı işləyir. wav mono, 8 və ya 16 bit, 11025 və ya 22050 Hz olmalıdır. Trek ölçüsü ən çoxu {{size}} ola bilər.",
   "friendsDownload": "Dostlar qoşulanda onları endirir, ona görə hər biri ən çoxu {{size}} olan mp3-lər bunu sürətli saxlayır.",
   "getSounds": "Səs endir",

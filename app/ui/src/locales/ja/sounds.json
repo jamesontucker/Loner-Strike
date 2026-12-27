@@ -3,7 +3,6 @@
   "adding": "追加中…",
   "announcer": "アナウンサー",
   "appliesNextStart": "変更は次にゲームを起動した時に反映されます。",
-  "czAlsoPlays_other": "Condition ZeroはCounter-Strike 1.6のフォルダーにある{{count}}曲も再生します。",
   "formats": "mp3がおすすめです。wavはモノラル、8または16ビット、11025か22050 Hzにしてください。{{size}}までの曲を受け付けます。",
   "friendsDownload": "参加時にフレンドがダウンロードするので、1曲{{size}}未満のmp3なら素早く済みます。",
   "getSounds": "サウンドを入手",

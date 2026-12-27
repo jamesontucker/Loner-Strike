@@ -9,6 +9,8 @@
 //! and uses each .mp3/.wav it finds (not sub-folders, not names with spaces, at most 16 a
 //! folder). So a track is turned off by moving it into an `off` folder beside it, and every
 //! change applies from the next map. Clients download the tracks when they join.
+//! Only the game's own folder counts: not Condition Zero's cstrike/ fallback or the
+//! <game>_downloads/ folder, where a copy of a track that's off here would still play (2.0.0).
 //!
 //! Quake sounds are AMX Mod X's miscstats.amxx, the "quakesounds" add-on of the Game Mode
 //! Menu. Add-ons are switched with gm_addon while the game runs; when it doesn't, this
@@ -814,11 +816,6 @@ fn summary(g: &Game) -> Value {
     let installed = components.iter().any(|c| c == "addon-roundmusic") || music_addon["installed"] == json!(true);
     music["installed"] = json!(installed);
     music["on"] = music_addon["on"].clone();
-    // Condition Zero also reads Counter-Strike 1.6's folder, so its tracks play too
-    if g.name == "czero" {
-        let cs = g.hl.join("cstrike");
-        music["fallback"] = json!(POOLS.iter().filter_map(|(id, _, _)| pool_dir(&cs, id, false)).map(|d| list_dir(&d).len()).sum::<usize>());
-    }
     json!({
         "game": g.name, "hl": g.hl, "dedicated": g.dedicated,
         "setup": components.iter().any(|c| c == "core"),
@@ -1304,6 +1301,55 @@ mod tests {
         remove_track(&game, "t", "a_2.mp3", false).unwrap();
         assert!(!game.join("sound/roundsound/t_win/a_2.mp3").exists());
         assert!(remove_track(&game, "t", "a_2.mp3", false).is_err());
+        let _ = std::fs::remove_dir_all(&root);
+    }
+
+    /// What roundmusic.sma precaches for a pool: the sound files directly in the game's own
+    /// folder (not sub-folders, not names with spaces), lower case, as its ScanFolder does.
+    fn plugin_plays(game: &Path, pool: &str) -> Vec<String> {
+        let d = pool_dir(game, pool, false).unwrap();
+        let mut v: Vec<String> = std::fs::read_dir(&d).into_iter().flatten().flatten().filter(|e| e.path().is_file()).map(|e| e.file_name().to_string_lossy().to_lowercase()).filter(|n| sound_kind(n).is_some() && !n.contains(' ') && !n.starts_with('.')).collect();
+        v.sort();
+        v
+    }
+
+    /// The 2.0.0 bug "round-end music plays even when turned off": the plugin listed the
+    /// engine's whole search path, so in Condition Zero a track turned off here still played
+    /// from Counter-Strike 1.6's folder (set up with the same tracks), and anywhere from
+    /// <game>_downloads/ (a server joined had it). Now it reads only the game's own folder,
+    /// so what plays is what the Sounds page shows as on.
+    #[test]
+    fn off_tracks_never_play_from_another_folder() {
+        let sma = include_str!("../../../mods/roundmusic/addons/amxmodx/scripting/roundmusic/roundmusic.sma");
+        let calls: Vec<&str> = sma.lines().map(str::trim).filter(|l| !l.starts_with("//") && l.contains("open_dir(")).collect();
+        assert_eq!(calls, ["new hDir = open_dir(szSearch, szFile, charsmax(szFile), iType)"], "one plain listing of the game's own folder, never the Valve FS's search path");
+        assert!(sma.contains("iType == FileType_Directory"), "the off folder (and any other) is skipped");
+
+        let root = tmp("rm-off");
+        let hl = root.join("Half-Life");
+        let cz = hl.join("czero");
+        put(&cz.join("sound/roundsound/t_win/stock.mp3"), b"ID3");
+        put(&cz.join("sound/roundsound/t_win/mine.mp3"), b"ID3");
+        put(&cz.join("sound/roundsound/ct_win/got.mp3"), b"ID3");
+        // Counter-Strike 1.6 set up too: the same stock track, on there
+        put(&hl.join("cstrike/sound/roundsound/t_win/stock.mp3"), b"ID3");
+        put(&hl.join("cstrike/sound/roundsound/t_win/cs_only.mp3"), b"ID3");
+        // a joined server's copy
+        put(&hl.join("czero_downloads/sound/roundsound/ct_win/got.mp3"), b"ID3");
+        put(&hl.join("czero_downloads/sound/roundsound/ct_win/stranger.mp3"), b"ID3");
+
+        move_track(&cz, "t", "stock.mp3", false, "t", true).unwrap();
+        move_track(&cz, "ct", "got.mp3", false, "ct", true).unwrap();
+        let v = tracks(&cz, &HashMap::new());
+        for (i, pool) in ["t", "ct", "any"].iter().enumerate() {
+            let shown_on: Vec<String> = v["pools"][i]["tracks"].as_array().unwrap().iter().filter(|t| t["on"] == true).map(|t| t["name"].as_str().unwrap().to_lowercase()).collect();
+            assert_eq!(plugin_plays(&cz, pool), shown_on, "{pool}: what plays is what the page shows as on");
+        }
+        assert_eq!(plugin_plays(&cz, "t"), ["mine.mp3"]);
+        assert!(plugin_plays(&cz, "ct").is_empty(), "off here: not from czero_downloads either");
+        // and turned on again, it plays again
+        move_track(&cz, "t", "stock.mp3", true, "t", false).unwrap();
+        assert_eq!(plugin_plays(&cz, "t"), ["mine.mp3", "stock.mp3"]);
         let _ = std::fs::remove_dir_all(&root);
     }
 

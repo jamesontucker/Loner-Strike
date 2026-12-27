@@ -3,7 +3,6 @@
   "adding": "Đang thêm…",
   "announcer": "Giọng đọc",
   "appliesNextStart": "Thay đổi áp dụng khi game khởi động lần tới.",
-  "czAlsoPlays_other": "Condition Zero cũng phát {{count}} bài từ thư mục của Counter-Strike 1.6.",
   "formats": "mp3 là tốt nhất. File wav phải là mono, 8 hoặc 16-bit, ở 11025 hoặc 22050 Hz. Nhận bài tối đa {{size}}.",
   "friendsDownload": "Bạn bè tải chúng về khi vào server, nên mỗi file mp3 dưới {{size}} sẽ giúp tải nhanh.",
   "getSounds": "Tải âm thanh",
