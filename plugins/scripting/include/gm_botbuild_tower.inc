@@ -364,6 +364,14 @@ bool:tw_try(k, p, s, cols, rows, layers, steps, Float:z, Float:ox, Float:oy, idx
 	}
 	// the stair: one block wide, out from the middle of a side, the highest next to the platform
 	new Float:sl = idx ? g_TwSz[s][0] : g_TwSz[s][1], Float:sw = idx ? g_TwSz[s][1] : g_TwSz[s][0], Float:sh = g_TwSz[s][2]
+	// (a step over a plain jump's worth - a crouch-jump's - wants a tread a run fits on: on street's 56 crates a crate's
+	// length long, builders stood at the top's face and jumped from a stand, 60 up, and came back down. People build such a
+	// stair with long treads, or lower steps)
+	if ((sh > 46.0 || top - steps * sh > 46.0) && sl < 64.0)
+	{
+		g_TwWhy[5]++
+		return false
+	}
 	new Float:edge = idx ? w * 0.5 : l * 0.5
 	new Float:slo[3], Float:shi[3]
 	for (new j = 1; j <= steps; j++)

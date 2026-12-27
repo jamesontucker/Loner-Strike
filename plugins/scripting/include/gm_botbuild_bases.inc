@@ -99,7 +99,7 @@ new g_RpBase[33] = { -1, ... }, g_RpSlot[33], Float:g_RpAt[33], g_RpMiss[33], Fl
 // and since when it's stood waiting on a booster's head)
 new g_RpW[33], Float:g_RpWAt[33], g_RpJumpW[33], Float:g_RpAirAt[33], Float:g_RpWaitAt[33]
 // (missed it: back to its start by its keys, out of the next one's way, till then)
-new Float:g_RpBackUntil[33], Float:g_RpBackTo[33][3], bool:g_RpTuck[33], g_RpKilled[MAX_ACT][2], Float:g_RpBackup[33], Float:g_RpRunupAt[33]
+new Float:g_RpBackUntil[33], Float:g_RpBackTo[33][3], bool:g_RpTuck[33], g_RpKilled[MAX_ACT][2], Float:g_RpBackup[33], Float:g_RpRunupAt[33], bool:g_RpBalk[33]
 new g_RpWho[MAX_ACT], g_RpFails[33], g_WayId          // whose turn it is of the builders; the bot way_step is for
 new Float:g_RpTurn[MAX_ACT]                             // the next zombie's turn
 new g_RpDone[MAX_ACT][2], g_RpTries[MAX_ACT][2]        // (the log) tries and successes: zombies, builders
@@ -2688,6 +2688,7 @@ sb_rp_start(id, s, i, chance)
 	g_RpWaitAt[id] = 0.0
 	g_RpMiss[id] = random_num(1, 100) > chance ? 1 : -1
 	g_RpBackup[id] = g_RpRunupAt[id] = 0.0
+	g_RpBalk[id] = false
 }
 
 sb_replay_off(id)
@@ -3252,13 +3253,21 @@ sb_rp_keys(id, uc)
 		}
 		// (and not before its legs are back: the game takes a share off a jump made soon after landing one, up to a fifth -
 		// a 58 step taken straight after the 34 one came up 8 short, every time. A player waits the moment out)
-		if (takeoff && sb_rp_short(id, i, k, me))
+		// (standing where it is for its legs - creeping on to the face spent the run it then had no room for)
+		if (sb_rp_short(id, i, k, me) && (takeoff || w >= k - 6))
 		{
 			takeoff = false
-			fwd = floatmin(fwd, 90.0)
+			fwd = 0.0
 			// (waiting, not stuck)
 			g_RpWAt[id] = now
 		}
+	}
+	// (a fumble - the chance it was sent with: it balks at the jump, as a player who doesn't trust it, and goes back for
+	// another go. A jump flubbed in the air got over a low sill anyway: the tries meant little where the sill was low)
+	if (takeoff && g_RpMiss[id] >= 0)
+	{
+		takeoff = false
+		g_RpBalk[id] = true
 	}
 	if (takeoff)
 	{
@@ -3379,6 +3388,8 @@ sb_replay_frame(id)
 		if (sb_rp_feet(i, w) - (me[2] - ((pev(id, pev_flags) & FL_DUCKING) ? 18.0 : 36.0)) > 24.0 || off > 48.0)
 			copy(what, charsmax(what), g_RpMiss[id] >= 0 ? "missed (fumbled)" : "missed")
 	}
+	if (!what[0] && g_RpBalk[id])
+		copy(what, charsmax(what), "balked (fumbled)")
 	if (!what[0] && (now - g_RpWAt[id] > 1.5 || now - g_RpAt[id] > n * SB_STEP * 2.5 + 4.0))
 		copy(what, charsmax(what), "stopped")
 	if (!what[0])
@@ -3399,6 +3410,8 @@ sb_replay_frame(id)
 		if (human && i == TW_I)
 		{
 			botnav_stop(id)
+			// (and the brain's goal from before the climb let go of: its defend spot below walked it off the edge)
+			server_cmd("ls_mode goal_clear %d", id)
 			vec_copy(g_SbP[i][n - 1], g_RpBackTo[id])
 			g_RpBackUntil[id] = now + 0.8
 		}
