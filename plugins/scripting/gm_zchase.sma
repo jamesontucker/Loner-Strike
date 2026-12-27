@@ -192,7 +192,8 @@ send(id, mode, const Float:to[3], flags, Float:secs, Float:fight)
 	g_Until[id] = get_gametime() + secs
 	g_Stat[mode]++
 	botnav_set_fight(id, fight)
-	botnav_path_to(id, to, flags)
+	// (a zombie sent after someone: gm_botnav BN_CHASE, 64 - jump links that save less are worth it on a chase)
+	botnav_path_to(id, to, flags | 64)
 }
 
 public task_think()
