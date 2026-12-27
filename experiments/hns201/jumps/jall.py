@@ -1,8 +1,8 @@
-# jall.py <outdir> <procs> <parallel> [--oldsolid] [maps...]: jumpfind for every pack map (bsp\, nav\) not done yet; log <outdir>\jall.log
+# jall.py <outdir> <procs> <parallel> [--oldsolid] [--zombie] [maps...]: jumpfind for every pack map (bsp\, nav\) not done yet; log <outdir>\jall.log
 import subprocess, sys, os, time, json, threading
 R = r'F:\ls-dev\jumps201'
 out, procs, par = sys.argv[1], sys.argv[2], int(sys.argv[3])
-extra = ['--oldsolid'] if '--oldsolid' in sys.argv else []
+extra = [a for a in ('--oldsolid', '--zombie', '--scoutz') if a in sys.argv]
 maps = [a for a in sys.argv[4:] if not a.startswith('--')]
 if not maps:
     maps = [x['map'] for x in json.load(open(R + r'\list.json'))['maps']]

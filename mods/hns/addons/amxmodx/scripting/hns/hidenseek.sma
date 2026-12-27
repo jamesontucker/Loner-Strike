@@ -7344,7 +7344,9 @@ bool:hnschase_go(plr, Float:fNow, bool:bRun, seeker)
 		{
 			continue;
 		}
-		if( pass == 1 && bRun && fLead < 0.0 )
+		// (and never a "run" to where it already stands: hns_floppytown's Ts in a corner of narrow strips were sent to the
+		// area next to them four times a second, arrived at once, and stood there "moving" until a seeker came)
+		if( pass == 1 && bRun && (fLead < 0.0 || dMe < 200.0) )
 		{
 			continue;
 		}
@@ -7371,6 +7373,12 @@ bool:hnschase_go(plr, Float:fNow, bool:bRun, seeker)
 			// a roof up a ladder is the safest place there is; hns_green_me's Ts kept to the ground and lost 9 in 10)
 			new lvl = hnschase_level();
 			new Float:fClimb = float((lvl >= 0) ? g_HcClimbAt[lvl] : hnschase_climb()) / 100.0;
+			// (Chase: never - a runner up a ladder is cornered when one comes up after it, and how much the seekers climb is
+			// the level's, not the runner's to bet on: hns_nova's ledge over its east pit held a third of its runners caught)
+			if( g_bChase )
+			{
+				fClimb = 1.0;
+			}
 			fScore += (esc < count / 8) ? (-900.0 * fClimb + 600.0 * (1.0 - fClimb)) : floatmin(float(esc), 300.0) * 3.0;
 		}
 		// (not straight back to where it ran to last: two spots and the seeker in between)
@@ -7462,7 +7470,9 @@ bool:hnschase_go(plr, Float:fNow, bool:bRun, seeker)
 		// in after was knifed there)
 		if( botnav_pocket(fPick[k]) )
 		{
-			fPickScore[k] -= 400.0;
+			// (a dead end in a chase is where it ends: only when there's nowhere else - nova's east pit held a third of
+			// its runners caught "moving" on the spot)
+			fPickScore[k] -= 3000.0;
 			for( new i = 1; i <= g_MaxPlayers; i++ )
 			{
 				if( g_bConnected[i] && g_bAlive[i] && cs_get_user_team(i) == HNS_TEAM_SEEKER )
