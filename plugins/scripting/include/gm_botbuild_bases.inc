@@ -3363,11 +3363,17 @@ sb_replay_frame(id)
 		// builders off its edge in the prep, where nothing put them back any more)
 		if (human && i != TW_I)
 			clear_landing(id)
+		// (on a tower's top, off the stair's head at once - toward the top's middle, by its keys, then its spot: one stood
+		// where it came up and the next, a crouch-jump under him, couldn't get over the edge past him)
 		if (human && i == TW_I)
+		{
 			botnav_stop(id)
-		// (up on its level at the way's end but at the edge of the base's box - a tower's top by the stair: on to where the
-		// way ends, by its keys, before anything sends it round again)
-		if (human && !sb_in(i, me))
+			vec_copy(g_SbIn[i], g_RpBackTo[id])
+			g_RpBackUntil[id] = now + 0.8
+		}
+		// (up on its level at the way's end but at the edge of the base's box: on to where the way ends, by its keys, before
+		// anything sends it round again)
+		else if (human && !sb_in(i, me))
 		{
 			vec_copy(g_SbP[i][n - 1], g_RpBackTo[id])
 			g_RpBackUntil[id] = now + 1.0
