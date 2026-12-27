@@ -93,8 +93,8 @@
 	  - builders are solid to each other, as people are: they take the way in one at a time and stand clear of
 	    where it comes down and of each other
 	  - one that's out again (led out, knocked out, never sent) walks back in, as often as it takes
-	  - only a builder still out at the prep's last seconds is put in (a last resort, every one in the log
-	    with where it was and how its way in went)
+	  - a builder still out at the prep's last seconds stays out (nobody is put in; every one in the log with
+	    where it was and how its way in went)
 
 	Then (prep time and the fight, the brain's part):
 	  - every built block (anyone's) is told to the brain as a wall (ls_mode wall): paths
@@ -897,22 +897,6 @@ go_status(id)
 		return BN_MOVING
 	}
 	return st
-}
-
-// a person (not a bot) alive standing in this box
-bool:person_in(const Float:lo[3], const Float:hi[3])
-{
-	new Float:pl[3], Float:ph[3]
-	for (new p = 1; p <= MaxClients; p++)
-	{
-		if (!is_user_alive(p) || is_user_bot(p))
-			continue
-		pev(p, pev_absmin, pl)
-		pev(p, pev_absmax, ph)
-		if (pl[0] < hi[0] && ph[0] > lo[0] && pl[1] < hi[1] && ph[1] > lo[1] && pl[2] < hi[2] && ph[2] > lo[2])
-			return true
-	}
-	return false
 }
 
 // anyone alive standing in this box
@@ -3735,7 +3719,7 @@ public bb_start_release()
 		if (g_ActN && inside(bots[i]))
 			in++
 	}
-	log_amx("[botbuild] release: %d human bots, %d in their base (%d put there), %d of %d looks by the barrier in build and prep, %d base(s); %d time(s) out again in the prep and walked back in",
+	log_amx("[botbuild] release: %d human bots, %d in their base (%d still out at the prep's end), %d of %d looks by the barrier in build and prep, %d base(s); %d time(s) out again in the prep and walked back in",
 		nb, in, g_LastResort, g_NearN, g_NearOf, g_ActN, g_OutAgain)
 	g_LastResort = 0
 	g_OutAgain = 0
@@ -7044,83 +7028,21 @@ bool:walk_in_time(id)
 }
 
 // The prep's last seconds, and it isn't in yet: put inside, where there's room to stand
+// A builder still out at the prep's last seconds: logged once (where it was, how its way in went), and left to walk in -
+// nobody is put in a base, as nobody puts a person in his
 last_resort(id)
 {
 	static pPrep
 	if (!pPrep)
 		pPrep = get_cvar_pointer("bb_prep_time")
-	if (!bb_prep() || get_gametime() - g_PrepAt < (pPrep ? get_pcvar_float(pPrep) : 20.0) - 3.0)
+	if (!bb_prep() || get_gametime() - g_PrepAt < (pPrep ? get_pcvar_float(pPrep) : 20.0) - 3.0 || g_PutIn[id])
 		return
-	new k = g_Act[g_S], Float:p[3], Float:lo[3], Float:hi[3], Float:f
-	if (!g_PutIn[id])
-	{
-		pev(id, pev_origin, p)
-		if (get_gametime() >= g_Aside[id])
-			dbg("%d: still out of base %d at %.0f %.0f %.0f: walked in %d, nav %d, step %.0f %.0f %.0f, turn %d", id, k, p[0], p[1], p[2], g_WalkIn[id], botnav_status(id), g_Step[id][0], g_Step[id][1], g_Step[id][2], g_RpWho[g_S] == id)
-		g_Aside[id] = get_gametime() + 5.0
-	}
-	// (40 tries clear of everyone; then 20 more where only builder bots stand - they're not solid to each other in the
-	// prep, and the fight's start sets them apart)
-	// (every other try beside a teammate already in: a base whose floor is all narrow areas found no room otherwise)
-	// (a tower: its own spot on top, nobody's - put in "beside a teammate", it stood in one and the brain set it aside,
-	// off the edge)
-	if (g_TwSlot == g_S && tw_put_on(id))
-		return
-	new mates[32], nm
-	for (new o = 1; o <= MaxClients; o++)
-		if (o != id && human_bot(o) && g_BotBase[o] == g_S && inside(o))
-			mates[nm++] = o
-	for (new t = 0; t < 60; t++)
-	{
-		if ((t % 2) && nm)
-		{
-			new m = mates[random(nm)]
-			pev(m, pev_origin, p)
-			p[0] += random_float(-40.0, 40.0)
-			p[1] += random_float(-40.0, 40.0)
-			p[2] = feet_of(m)
-		}
-		else if (sb_is(k))
-			sb_spot(k, p)
-		else
-		{
-			// (round the middle, or anywhere on its floor)
-			vec_copy(g_Center[k], p)
-			new a = t && g_RegN[k] > 0 ? g_Reg[k][random(g_RegN[k])] : -1
-			if (a >= 0)
-			{
-				if (g_X1[a] - g_X0[a] < 40.0 || g_Y1[a] - g_Y0[a] < 40.0)
-					continue
-				p[0] = random_float(g_X0[a] + 18.0, g_X1[a] - 18.0)
-				p[1] = random_float(g_Y0[a] + 18.0, g_Y1[a] - 18.0)
-				p[2] = g_Z[a]
-			}
-		}
-		p[2] += 40.0
-		if (!base_has(k, p))
-			continue
-		for (new i = 0; i < 3; i++)
-		{
-			lo[i] = p[i] - (i == 2 ? 38.0 : 18.0)
-			hi[i] = p[i] + (i == 2 ? 38.0 : 18.0)
-		}
-		if (!sf_hull(p, p, f, HULL_HUMAN) || (t < 40 ? box_taken(lo, hi) : person_in(lo, hi)))
-			continue
-		sb_replay_off(id)
-		new Float:was[3]
-		pev(id, pev_origin, was)
-		engfunc(EngFunc_SetOrigin, id, p)
-		set_pev(id, pev_velocity, Float:{ 0.0, 0.0, 0.0 })
-		// (a last resort, never the way in: said every time, with where it was and how its way in went)
-		if (!g_PutIn[id])
-		{
-			g_LastResort++
-			log_amx("[botbuild] last resort: builder %d put in base %d at the prep's end, from %.0f %.0f %.0f (walking in %d, nav %d, its turn at the way in %d, got in before %d, joined %.0f s into the prep)",
-				id, k, was[0], was[1], was[2], g_WalkIn[id], botnav_status(id), g_RpWho[g_S] == id, g_WasIn[id], g_JoinAt[id] > g_PrepAt ? g_JoinAt[id] - g_PrepAt : -1.0)
-		}
-		g_PutIn[id] = true
-		return
-	}
+	new Float:p[3]
+	pev(id, pev_origin, p)
+	g_PutIn[id] = true
+	g_LastResort++
+	log_amx("[botbuild] still out: builder %d out of base %d at the prep's end, at %.0f %.0f %.0f (walking in %d, nav %d, its turn at the way in %d, on it %d, got in before %d, joined %.0f s into the prep)",
+		id, g_Act[g_S], p[0], p[1], p[2], g_WalkIn[id], botnav_status(id), g_RpWho[g_S] == id, g_RpBase[id] >= 0, g_WasIn[id], g_JoinAt[id] > g_PrepAt ? g_JoinAt[id] - g_PrepAt : -1.0)
 }
 
 // A spot in its base to shoot from: the doorway's inside in clear sight, not right at it, away from
