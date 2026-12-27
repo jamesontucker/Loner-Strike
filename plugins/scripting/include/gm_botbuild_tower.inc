@@ -802,6 +802,16 @@ tw_cells(i, const Float:land[3])
 }
 
 // A builder's spot on top (-1: none left): its own, else the nearest nobody has
+// Its spot on the tower's top (false none): where to walk to once it's up
+bool:tw_cell_spot(id, const Float:p[3], Float:out[3])
+{
+	new c = tw_cell(id, p)
+	if (c < 0)
+		return false
+	vec_copy(g_TwCell[c], out)
+	return true
+}
+
 tw_cell(id, const Float:p[3])
 {
 	if (g_TwCellOf[id] >= 0)

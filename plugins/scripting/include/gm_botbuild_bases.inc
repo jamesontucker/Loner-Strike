@@ -2389,6 +2389,20 @@ public sb_cmdstart(id, uc, seed)
 			get_uc(uc, UC_ViewAngles, va)
 			va[0] = 0.0
 			va[1] = floatatan2(dy, dx, degrees)
+			// (no walking off into a drop on the way: stopped there)
+			new Float:a[3], Float:b[3], Float:f
+			a[0] = me[0] + floatcos(va[1], degrees) * 24.0
+			a[1] = me[1] + floatsin(va[1], degrees) * 24.0
+			a[2] = me[2]
+			vec_copy(a, b)
+			b[2] -= 64.0
+			engfunc(EngFunc_TraceHull, a, b, IGNORE_MONSTERS, HULL_HEAD, id, 0)
+			get_tr2(0, TR_flFraction, f)
+			if ((pev(id, pev_flags) & FL_ONGROUND) && f >= 1.0 && !get_tr2(0, TR_StartSolid))
+			{
+				g_RpBackUntil[id] = 0.0
+				return FMRES_IGNORED
+			}
 			set_uc(uc, UC_ViewAngles, va)
 			set_uc(uc, UC_ForwardMove, 250.0)
 			set_uc(uc, UC_SideMove, 0.0)
@@ -3412,8 +3426,10 @@ sb_replay_frame(id)
 			botnav_stop(id)
 			// (and the brain's goal from before the climb let go of: its defend spot below walked it off the edge)
 			server_cmd("ls_mode goal_clear %d", id)
-			vec_copy(g_SbP[i][n - 1], g_RpBackTo[id])
-			g_RpBackUntil[id] = now + 0.8
+			// (to its own spot on the top, one with floor under it: a top a block short has a hole, and the way's end
+			// walked them into it)
+			if (tw_cell_spot(id, me, g_RpBackTo[id]))
+				g_RpBackUntil[id] = now + 1.2
 		}
 		// (up on its level at the way's end but at the edge of the base's box: on to where the way ends, by its keys, before
 		// anything sends it round again)
