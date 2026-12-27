@@ -7347,6 +7347,13 @@ bool:hnschase_go(plr, Float:fNow, bool:bRun, seeker)
 		{
 			continue;
 		}
+		// (nor an island - a roof or a ledge whose way off is a ladder: a score alone didn't keep them off it, a pass whose
+		// every pick was an island chose one, and hns_nova's and hns_floppytown's runners stood on them till a seeker came
+		// up; only the last pass, cornered)
+		if( pass < 3 && g_bChase && a < HC_AREAS && a < g_HcEscapeDone && g_HcEscape[a] < count / 8 )
+		{
+			continue;
+		}
 		new Float:dSeek = hnschase_seek_dist(a);
 		// (out of every seeker's reach - a roof only a jump gets to, a ledge dropped onto: not a place to be in Chase,
 		// that's sitting out the round; hns_snowtown's and hns_etheral's Ts won that way)
@@ -7585,8 +7592,9 @@ bool:hnschase_go(plr, Float:fNow, bool:bRun, seeker)
 	if( get_pcvar_num(hns_bot_debug) )
 	{
 		new area = botnav_area_at(fPick[best]);
-		log_message("HNS_CHASE go bot=%d run=%d seeker=%d to=%.0f %.0f %.0f walk=%.0f seekwalk=%.0f", plr, bRun, seeker, fPick[best][0], fPick[best][1], fPick[best][2],
-			area >= 0 ? botnav_flood_dist(3, area) : -1.0, area >= 0 ? hnschase_seek_dist(area) : -1.0);
+		log_message("HNS_CHASE go bot=%d run=%d seeker=%d to=%.0f %.0f %.0f walk=%.0f seekwalk=%.0f esc=%d of %d (done %d) pocket=%d score=%.0f", plr, bRun, seeker, fPick[best][0], fPick[best][1], fPick[best][2],
+			area >= 0 ? botnav_flood_dist(3, area) : -1.0, area >= 0 ? hnschase_seek_dist(area) : -1.0, (area >= 0 && area < g_HcEscapeDone) ? g_HcEscape[area] : -1,
+			botnav_area_count(), g_HcEscapeDone, botnav_pocket(fPick[best]), fPickScore[best]);
 	}
 	return true;
 }
