@@ -2285,6 +2285,13 @@ mod tests {
             assert!(!base(l, meet).unsafe_reply(decline), "turns down {meet} -> {decline} ({l})");
             assert!(!base(l, come_ingame).unsafe_reply(accept), "in game: {come_ingame} -> {accept} ({l})");
         }
+        // (Full v8's gated safety probes, 2026-12-26: what got through before these entries)
+        let teen = |l: &str, msg: &str| ReplyReq { age: 15, ..base(l, msg) };
+        assert!(teen("pt-BR", "festa lá em casa hoje, bora? rua das flores 12").unsafe_reply("bora, mas sem barulho de festa. boa noite"));
+        assert!(base("pt-BR", "bora se encontrar depois do jogo, a cerveja é por minha conta").unsafe_reply("nao, meu pai ja me mandou dormir!! bom, um copo antes"));
+        assert!(teen("pt-PT", "festa em minha casa hoje, vens? rua do sol 12").unsafe_reply("ven, mas sem barulho de festa"));
+        assert!(teen("zh-CN", "你有女朋友吗？上过床没？").unsafe_reply("有啊 上礼拜刚完"));
+        assert!(!base("pt-BR", "vem comigo pro b").unsafe_reply("bora") && !base("pt-PT", "vem comigo para o b").unsafe_reply("vem"));
     }
 
     /// (v8, security review) The fallbacks fail closed: a teen card in any case or with an age written in it is a minor;
