@@ -7467,6 +7467,11 @@ bool:hnschase_go(plr, Float:fNow, bool:bRun, seeker)
 	}
 	if( !picks )
 	{
+		// (hns_bot_debug: a runner with nowhere to run - where, and how much of the map its walk reached)
+		if( bRun && get_pcvar_num(hns_bot_debug) )
+		{
+			log_message("HNS_CORNER bot=%d at=%.0f %.0f %.0f reached=%d seeker=%d", plr, fMe[0], fMe[1], fMe[2], reached, seeker);
+		}
 		return false;
 	}
 	// out of every seeker's sight counts for a lot (a chase is lost once he's out of sight)
