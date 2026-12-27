@@ -3195,6 +3195,8 @@ sb_rp_keys(id, uc)
 		{
 			takeoff = false
 			fwd = floatmin(fwd, 90.0)
+			// (waiting, not stuck)
+			g_RpWAt[id] = now
 		}
 	}
 	if (takeoff)

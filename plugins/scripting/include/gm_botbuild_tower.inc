@@ -451,7 +451,9 @@ bool:tw_try(k, p, s, cols, rows, layers, steps, Float:z, Float:ox, Float:oy, idx
 	g_SbRoom[i] = true
 	// (on top is anywhere a player stands on it - his middle up to half his width past its edge: one at the stair's head, on
 	// the top's edge, was "out", sent round again, and walked off)
-	g_SbLo[i][0] = lo[0] - 10.0; g_SbLo[i][1] = lo[1] - 10.0; g_SbLo[i][2] = z + top - 24.0
+	// (and only on its level: a player's middle stood on the top is 18 over it crouched, 36 standing - from 24 under it the
+	// stair's last step, beside the top, counted as on it once the edge did)
+	g_SbLo[i][0] = lo[0] - 10.0; g_SbLo[i][1] = lo[1] - 10.0; g_SbLo[i][2] = z + top + 10.0
 	g_SbHi[i][0] = hi[0] + 10.0; g_SbHi[i][1] = hi[1] + 10.0; g_SbHi[i][2] = z + top + 60.0
 	g_SbWayN[i] = 0
 	g_SbOpN[i] = 1
