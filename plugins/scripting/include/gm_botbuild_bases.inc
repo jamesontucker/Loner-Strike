@@ -3227,11 +3227,13 @@ sb_rp_keys(id, uc)
 	}
 	// crouched: where the way is (on the ground a moment early - a crouch takes a moment there), in the air once off the
 	// ground (the tuck that pulls the legs up), never at a takeoff (a jump from a crouch is a low one)
-	// (on the ground only where the way is crouched on the ground: landed on a step from a tucked jump, its points still
-	// read "crouched in the air" - held, it jumped the next step from a crouch, 18 short)
-	new bool:duck = ground ? ((g_SbPF[i][w] & 3) == 3 || (g_SbPF[i][min(w + 1, n - 1)] & 3) == 3) : ((g_SbPF[i][w] & 1) || (g_SbPF[i][min(w + 1, n - 1)] & 1))
+	new bool:duck = (g_SbPF[i][w] & 1) || (g_SbPF[i][min(w + 1, n - 1)] & 1)
 	if (ground && (g_SbPF[i][min(w + 8, n - 1)] & 3) == 3)
 		duck = true
+	// (up on its feet coming up to a jump up: landed on a step from a tucked jump, still crouched, it jumped the next from
+	// a crouch, 18 short. Under a lid there's no jump up ahead, and the game keeps it crouched where it can't stand)
+	if (ground && ka >= 0 && ka <= w + 3 && sb_rp_rises(i, ka) && !((g_SbPF[i][w] & 3) == 3))
+		duck = false
 	if (!ground)
 		duck = duck || (g_SbPF[i][min(w + 2, n - 1)] & 1) || (g_RpJumpW[id] >= 0 && g_RpTuck[id] && now - g_RpAirAt[id] > 0.03)
 	if (takeoff)
