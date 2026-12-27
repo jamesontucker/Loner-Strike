@@ -3315,10 +3315,19 @@ bool:room_spot(id, k, Float:spot[3])
 	new s = g_BotBase[id], Float:land[3], Float:p[3], Float:q[3], Float:best = -1.0, Float:f, Float:me[3]
 	pev(id, pev_origin, me)
 	new bool:there = base_in(k, me) || (g_Kept[id] && on_floor(k, me, 40.0))
+	// (the way in's last stretch, where the ones after it come in: the way's last half second, or a plain door's lane)
+	new Float:lane[3]
 	if (sb_shown(k))
+	{
 		vec_copy(g_SbP[sb_idx(s)][g_SbPN[sb_idx(s)] - 1], land)
+		vec_copy(g_SbP[sb_idx(s)][max(0, g_SbPN[sb_idx(s)] - 10)], lane)
+	}
 	else
+	{
 		op_point(g_DoorOp[s], door_mid(), 56.0, land)
+		op_point(g_DoorOp[s], door_mid(), -8.0, lane)
+	}
+	new Float:bestTry = -1.0, Float:tryAt[3]
 	for (new t = 0; t < 80; t++)
 	{
 		if (sb_is(k))
@@ -3364,24 +3373,25 @@ bool:room_spot(id, k, Float:spot[3])
 			g_RsWhy[2]++
 			continue
 		}
-		// (clear of the way in's foot, of the others' spots and of where they stand - a player's room from each: they're
-		// solid to each other, as people are, and one stood where the next came in held the rest outside)
-		new Float:v = floatmin(140.0, dist2d(p, land)), Float:o3[3]
-		if (v < 48.0)
-		{
-			g_RsWhy[0]++
-			continue
-		}
+		// (clear of the way in's last stretch, of the others' spots and of where they stand - a player's room from each:
+		// they're solid to each other, as people are, and one stood where the next came in held the rest outside)
+		new Float:v = floatmin(140.0, sb_seg_dist2(p, lane, land)), Float:o3[3]
 		for (new o = 1; o <= MaxClients; o++)
 			if (o != id && is_user_alive(o) && (!human_bot(o) || g_BotBase[o] == s))
 			{
 				pev(o, pev_origin, o3)
 				if (human_bot(o) && g_Kept[o])
-					v = floatmin(v, dist2d(p, g_Post[o]) * 1.5)
-				v = floatmin(v, dist2d(p, o3) * 1.5)
+					v = floatmin(v, dist2d(p, g_Post[o]))
+				v = floatmin(v, dist2d(p, o3))
 			}
-		if (v < 52.0)
+		if (v > bestTry && (!there || walk_straight(me, q)))
+		{
+			bestTry = v
+			vec_copy(p, tryAt)
+		}
+		if (v < 34.0)
 			continue
+		v *= 2.0
 		// (and gm_botnav's way there stays in the base: at the prep every base's floor is walled for its routes, so from
 		// inside one a route went out round the walls - over the hard door, and out for good)
 		if (v > best && there && !route_in(k, me, q))
@@ -3392,7 +3402,22 @@ bool:room_spot(id, k, Float:spot[3])
 			vec_copy(p, spot)
 		}
 	}
+	// (no spot with a player's room: the roomiest it saw, off the way in at least - a full base is packed, not blocked)
+	if (best <= 0.0 && bestTry >= 20.0)
+	{
+		vec_copy(tryAt, spot)
+		return true
+	}
 	return best > 0.0
+}
+
+// How far p is from the stretch a-b, along the ground (any height)
+Float:sb_seg_dist2(const Float:p[3], const Float:a[3], const Float:b[3])
+{
+	new Float:dx = b[0] - a[0], Float:dy = b[1] - a[1], Float:l = dx * dx + dy * dy
+	new Float:t = l > 1.0 ? floatclamp(((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / l, 0.0, 1.0) : 0.0
+	new Float:x = a[0] + dx * t - p[0], Float:y = a[1] + dy * t - p[1]
+	return floatsqroot(x * x + y * y)
 }
 
 // Whether gm_botnav's route from a to b, both in base k, keeps in it
