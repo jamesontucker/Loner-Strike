@@ -18,8 +18,15 @@
 	    a line of them up one ladder is a line shot off it.
 	gm_botnav does the moving (and its care for the mode: botnav_care, botnav_jumps in the mode's config).
 
+	  - a boost (gm_zchase_stack): a human camping up on a crate or a ledge no route reaches, 64-125 above the floor
+	    beside it - too high for one zombie's jump, not for two: one crouches against it, another jumps onto its head,
+	    the first stands up, and the one on top jumps up onto the human's spot, as zombie players do. Only keys -
+	    crouch, jump, forward - and the game's own movement; both back to their brains after it, or after 20 s.
+	gm_botnav does the moving (and its care for the mode: botnav_care, botnav_jumps in the mode's config).
+
 	Cvars: gm_zchase 1, gm_zchase_jumps 1, gm_zchase_jumpers 2 (zombies on their way over jumps after one human at once),
-	gm_zchase_cut 1, gm_zchase_climb 2 (0 no cap), gm_zchase_debug 0 (each one sent, and a count a round)
+	gm_zchase_cut 1, gm_zchase_climb 2 (0 no cap), gm_zchase_stack 1, gm_zchase_debug 0 (each one sent, and a count a
+	round)
 */
 
 #include <amxmodx>
@@ -42,6 +49,8 @@ native botnav_area_at(const Float:pos[3])
 native Float:botnav_jump_plan(id, const Float:goal[3], Float:land[3], Float:takeoff[3])
 native botnav_ladder_at(const Float:pos[3])
 native botnav_ladder_info(ent, Float:foot[3], Float:top[3])
+native botnav_hold(id, duck = 1)
+native botnav_on_mesh(const Float:pos[3])
 
 #define BN_IDLE    0
 #define BN_PENDING 1
@@ -51,8 +60,8 @@ native botnav_ladder_info(ent, Float:foot[3], Float:top[3])
 #define BN_SAFE    16
 
 enum { ZP_NONE, ZP_43, ZP_50 }
-enum { M_BRAIN, M_JUMP, M_CUT, M_AROUND, M_WAIT }
-new const MODE_NAMES[][] = { "brain", "jump", "cut-off", "round the ladder", "waits at the ladder" }
+enum { M_BRAIN, M_JUMP, M_CUT, M_AROUND, M_WAIT, M_BASE, M_CLIMB }
+new const MODE_NAMES[][] = { "brain", "jump", "cut-off", "round the ladder", "waits at the ladder", "boost base", "boost climber" }
 
 #define THINK 0.2
 #define EVALS 3                 // zombies looked at a think for a jump (a route search or two each)
@@ -65,7 +74,12 @@ new const MODE_NAMES[][] = { "brain", "jump", "cut-off", "round the ladder", "wa
 new g_zp, g_pOn, g_pJumps, g_pCut, g_pClimb, g_pDebug, g_pJumpers
 new g_Mode[33], Float:g_Until[33], Float:g_Next[33], g_Target[33], g_Lad[33]
 new Float:g_CutNext[33]
-new g_Stat[5]
+new g_Stat[7]
+// (a boost: the human up there, the floor spot under his ledge's edge where the base crouches, which way the edge is,
+// the pair, the step, when it began; per human, not again before)
+new g_StHuman, Float:g_StSpot[3], Float:g_StDir[2], Float:g_StTop, g_StBase, g_StClimb, g_StStep, Float:g_StAt, Float:g_StStepAt
+new Float:g_StNext[33], g_pStack, g_StDone, g_StTried
+new Float:g_HighSince[33], Float:g_HighPos[33][3]
 
 public plugin_natives()
 {
@@ -86,6 +100,8 @@ public plugin_init()
 	g_pClimb = register_cvar("gm_zchase_climb", "2")
 	g_pDebug = register_cvar("gm_zchase_debug", "0")
 	g_pJumpers = register_cvar("gm_zchase_jumpers", "2")
+	g_pStack = register_cvar("gm_zchase_stack", "1")
+	register_forward(FM_CmdStart, "fw_cmdstart", 1)
 	register_event("HLTV", "ev_new_round", "a", "1=0", "2=0")
 }
 
@@ -105,9 +121,13 @@ public plugin_cfg()
 
 public ev_new_round()
 {
-	if (get_pcvar_num(g_pDebug) && (g_Stat[M_JUMP] || g_Stat[M_CUT] || g_Stat[M_AROUND] || g_Stat[M_WAIT]))
-		log_amx("[zchase] round: %d jumps, %d cut-offs, %d round a ladder, %d waits at one", g_Stat[M_JUMP], g_Stat[M_CUT], g_Stat[M_AROUND], g_Stat[M_WAIT])
+	if (get_pcvar_num(g_pDebug) && (g_Stat[M_JUMP] || g_Stat[M_CUT] || g_Stat[M_AROUND] || g_Stat[M_WAIT] || g_StTried))
+		log_amx("[zchase] round: %d jumps, %d cut-offs, %d round a ladder, %d waits at one, %d boosts tried, %d up", g_Stat[M_JUMP], g_Stat[M_CUT], g_Stat[M_AROUND], g_Stat[M_WAIT], g_StTried, g_StDone)
 	arrayset(g_Stat, 0, sizeof g_Stat)
+	g_StTried = g_StDone = 0
+	stack_end("new round")
+	arrayset(g_StNext, 0, sizeof g_StNext)
+	arrayset(g_HighSince, 0, sizeof g_HighSince)
 	for (new id = 1; id <= 32; id++)
 	{
 		g_Mode[id] = M_BRAIN
@@ -215,6 +235,8 @@ public task_think()
 				release(id, "not a zombie bot alive")
 			continue
 		}
+		if (g_Mode[id] == M_BASE || g_Mode[id] == M_CLIMB)
+			continue
 		if (g_Mode[id] != M_BRAIN)
 		{
 			watch(id, now)
@@ -230,6 +252,276 @@ public task_think()
 	}
 	if (get_pcvar_num(g_pCut))
 		cut_offs(now)
+	if (get_pcvar_num(g_pStack))
+		stacks(now)
+}
+
+/* ---- a boost: two zombies, one on the other's head, up to a human camping where no route goes ---- */
+
+// Where a human stands high with no way up for a zombie: on the ground, no area of the mesh on his level, and floor
+// 64-125 below him just past an edge of what he's on (the spot under it the base crouches on, on the mesh). 0 none
+bool:high_spot(h, Float:spot[3], Float:dir[2], &Float:top)
+{
+	new Float:p[3], Float:a[3], Float:b[3], Float:frac, Float:end[3]
+	pev(h, pev_origin, p)
+	if (!(pev(h, pev_flags) & FL_ONGROUND) || botnav_on_mesh(p))
+		return false
+	new Float:feet = p[2] - ((pev(h, pev_flags) & FL_DUCKING) ? 18.0 : 36.0)
+	new Float:bestD = 999.0
+	for (new k = 0; k < 8; k++)
+	{
+		new Float:dx = floatcos(float(k) * 45.0, degrees), Float:dy = floatsin(float(k) * 45.0, degrees)
+		// (out from him until there's no floor at his level: the edge; the base stands 20 past it)
+		new Float:edge = -1.0
+		for (new Float:r = 16.0; r <= 96.0; r += 8.0)
+		{
+			a[0] = p[0] + dx * r; a[1] = p[1] + dy * r; a[2] = feet + 8.0
+			b = a; b[2] = feet - 8.0
+			engfunc(EngFunc_TraceLine, a, b, IGNORE_MONSTERS, h, 0)
+			get_tr2(0, TR_flFraction, frac)
+			if (frac >= 1.0)
+			{
+				edge = r
+				break
+			}
+		}
+		if (edge < 0.0)
+			continue
+		a[0] = p[0] + dx * (edge + 20.0); a[1] = p[1] + dy * (edge + 20.0); a[2] = feet + 8.0
+		b = a; b[2] = feet - 160.0
+		engfunc(EngFunc_TraceHull, a, b, IGNORE_MONSTERS, HULL_HUMAN, h, 0)
+		get_tr2(0, TR_flFraction, frac)
+		if (frac >= 1.0 || get_tr2(0, TR_StartSolid))
+			continue
+		get_tr2(0, TR_vecEndPos, end)
+		new Float:d = feet - (end[2] - 36.0)
+		if (d < 64.0 || d > 125.0 || !botnav_on_mesh(end))
+			continue
+		if (d < bestD)
+		{
+			bestD = d
+			spot = end
+			dir[0] = -dx; dir[1] = -dy
+			top = feet
+		}
+	}
+	return bestD < 999.0
+}
+
+stacks(Float:now)
+{
+	if (g_StHuman)
+	{
+		stack_run(now)
+		return
+	}
+	for (new h = 1; h <= MaxClients; h++)
+	{
+		if (!is_user_alive(h) || is_zombie(h) || now < g_StNext[h])
+			continue
+		new Float:p[3]
+		pev(h, pev_origin, p)
+		// (camping: on the same spot 3 s)
+		if (g_HighSince[h] <= 0.0 || get_distance_f(p, g_HighPos[h]) > 48.0)
+		{
+			g_HighSince[h] = now
+			g_HighPos[h] = p
+			continue
+		}
+		if (now - g_HighSince[h] < 3.0)
+			continue
+		g_StNext[h] = now + 2.0
+		new Float:spot[3], Float:dir[2], Float:top
+		if (!high_spot(h, spot, dir, top))
+			continue
+		// (two zombie bots on their brains near enough: the nearest the base, the next the climber)
+		new z1, z2, Float:d1 = 900.0, Float:d2 = 900.0, Float:o[3]
+		for (new z = 1; z <= MaxClients; z++)
+		{
+			if (!is_user_alive(z) || !is_user_bot(z) || !is_zombie(z) || g_Mode[z] != M_BRAIN || pev(z, pev_movetype) == MOVETYPE_FLY)
+				continue
+			pev(z, pev_origin, o)
+			new Float:d = get_distance_f(o, spot)
+			if (d < d1)
+			{
+				z2 = z1; d2 = d1
+				z1 = z; d1 = d
+			}
+			else if (d < d2)
+			{
+				z2 = z; d2 = d
+			}
+		}
+		if (!z1 || !z2)
+			continue
+		g_StHuman = h
+		g_StSpot = spot
+		g_StDir = dir
+		g_StTop = top
+		g_StBase = z1
+		g_StClimb = z2
+		g_StStep = 0
+		g_StAt = g_StStepAt = now
+		g_StTried++
+		g_Mode[z1] = M_BASE
+		g_Mode[z2] = M_CLIMB
+		g_Target[z1] = g_Target[z2] = h
+		botnav_set_fight(z1, 0.0)
+		botnav_set_fight(z2, 0.0)
+		botnav_path_to(z1, spot, BN_SAFE | 64)
+		new Float:back[3]
+		back = spot
+		back[0] -= dir[0] * 70.0; back[1] -= dir[1] * 70.0
+		botnav_path_to(z2, back, BN_SAFE | 64)
+		if (get_pcvar_num(g_pDebug))
+			log_amx("[zchase] boost: %d crouches at %.0f %.0f %.0f under %d (%.0f up), %d climbs", z1, spot[0], spot[1], spot[2], h, top - (spot[2] - 36.0), z2)
+		return
+	}
+}
+
+// The boost's steps: 0 both on their way, 1 the base crouched there and the climber running onto its head, 2 on it:
+// the base stands up, 3 the climber jumps for the ledge
+stack_run(Float:now)
+{
+	new h = g_StHuman, b = g_StBase, c = g_StClimb
+	if (!is_user_alive(h) || is_zombie(h) || !is_user_alive(b) || !is_user_alive(c) || !is_zombie(b) || !is_zombie(c))
+	{
+		stack_end("someone's gone")
+		return
+	}
+	if (now - g_StAt > 20.0)
+	{
+		stack_end("20 s")
+		return
+	}
+	new Float:hp[3], Float:bp[3], Float:cp[3]
+	pev(h, pev_origin, hp)
+	pev(b, pev_origin, bp)
+	pev(c, pev_origin, cp)
+	// (he's moved off it: off)
+	if (get_distance_f(hp, g_HighPos[h]) > 96.0)
+	{
+		stack_end("he moved")
+		return
+	}
+	switch (g_StStep)
+	{
+		case 0:
+		{
+			new Float:db = floatsqroot((bp[0] - g_StSpot[0]) * (bp[0] - g_StSpot[0]) + (bp[1] - g_StSpot[1]) * (bp[1] - g_StSpot[1]))
+			if (db < 24.0 && floatabs(bp[2] - g_StSpot[2]) < 40.0)
+			{
+				botnav_hold(b, 1)
+				botnav_stop(c)
+				g_StStep = 1
+				g_StStepAt = now
+			}
+			else if (now - g_StStepAt > 12.0 || botnav_status(b) == BN_FAILED)
+				stack_end("the base didn't get there")
+		}
+		case 1:
+		{
+			// (on its head: the base stands)
+			if (pev(c, pev_groundentity) == b)
+			{
+				botnav_hold(b, 0)
+				g_StStep = 2
+				g_StStepAt = now
+			}
+			else if (now - g_StStepAt > 6.0)
+				stack_end("the climber didn't get on")
+		}
+		case 2:
+		{
+			if (now - g_StStepAt > 0.35)
+			{
+				g_StStep = 3
+				g_StStepAt = now
+			}
+		}
+		case 3:
+		{
+			new Float:feet = cp[2] - ((pev(c, pev_flags) & FL_DUCKING) ? 18.0 : 36.0)
+			if ((pev(c, pev_flags) & FL_ONGROUND) && pev(c, pev_groundentity) != b && feet > g_StTop - 12.0)
+			{
+				g_StDone++
+				stack_end("up")
+			}
+			else if (now - g_StStepAt > 2.0)
+				stack_end("missed the ledge")
+		}
+	}
+}
+
+stack_end(const why[])
+{
+	if (!g_StHuman)
+		return
+	if (get_pcvar_num(g_pDebug))
+		log_amx("[zchase] boost for %d ends: %s (step %d)", g_StHuman, why, g_StStep)
+	g_StNext[g_StHuman] = get_gametime() + (equal(why, "up") ? 4.0 : 15.0)
+	new b = g_StBase, c = g_StClimb
+	g_StHuman = 0
+	g_StBase = g_StClimb = 0
+	if (b && is_user_connected(b))
+	{
+		g_Mode[b] = M_JUMP
+		release(b, why)
+	}
+	if (c && is_user_connected(c))
+	{
+		g_Mode[c] = M_JUMP
+		release(c, why)
+	}
+}
+
+// The climber's keys: at the base, run onto its head with a crouch-jump; on it, wait for it to stand; then a crouch-jump
+// forward at the ledge. Only keys - the game moves it
+public fw_cmdstart(id, uc, seed)
+{
+	if (!g_StHuman || id != g_StClimb || g_StStep < 1 || !is_user_alive(id))
+		return FMRES_IGNORED
+	new Float:o[3], Float:t[3], Float:ang[3]
+	pev(id, pev_origin, o)
+	new buttons = get_uc(uc, UC_Buttons) & ~(IN_JUMP | IN_DUCK | IN_FORWARD | IN_BACK | IN_MOVELEFT | IN_MOVERIGHT | IN_ATTACK | IN_ATTACK2)
+	new Float:fwd = 0.0
+	new bool:ground = (pev(id, pev_flags) & FL_ONGROUND) != 0
+	if (g_StStep == 1)
+	{
+		pev(g_StBase, pev_origin, t)
+		new Float:dx = t[0] - o[0], Float:dy = t[1] - o[1], Float:d = floatsqroot(dx * dx + dy * dy)
+		ang[1] = floatatan2(dy, dx, degrees)
+		fwd = d > 6.0 ? 250.0 : 0.0
+		// (a step out from it: the jump, crouched in the air, onto its head)
+		if (ground && d < 52.0 && pev(id, pev_groundentity) != g_StBase)
+			buttons |= IN_JUMP
+		if (!ground)
+			buttons |= IN_DUCK
+	}
+	else if (g_StStep == 2)
+	{
+		ang[1] = floatatan2(g_StDir[1], g_StDir[0], degrees)
+		buttons |= IN_DUCK
+	}
+	else
+	{
+		// (up: at the ledge, jump and crouch in the air)
+		ang[1] = floatatan2(g_StDir[1], g_StDir[0], degrees)
+		fwd = 250.0
+		if (ground && pev(id, pev_groundentity) == g_StBase)
+			buttons |= IN_JUMP
+		if (!ground)
+			buttons |= IN_DUCK
+	}
+	if (fwd > 0.0)
+		buttons |= IN_FORWARD
+	set_uc(uc, UC_ViewAngles, ang)
+	set_uc(uc, UC_ForwardMove, fwd)
+	set_uc(uc, UC_SideMove, 0.0)
+	set_uc(uc, UC_Buttons, buttons)
+	set_pev(id, pev_v_angle, ang)
+	set_pev(id, pev_angles, ang)
+	return FMRES_IGNORED
 }
 
 // A zombie of ours on its way: back to its brain when it's done, or a human's right there
