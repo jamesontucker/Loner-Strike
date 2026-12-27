@@ -3873,33 +3873,33 @@ hd_off_sill(id, Float:now, bool:builder = false)
 	}
 }
 
-// Off a door's sill or out of its doorway: in for a builder, out for a zombie (false: no way to tell which way)
+// On a door's sill or in its doorway: on along the way in from where it is, by its keys (sb_rp_keys) - a builder back in,
+// a zombie in after it, as anyone there would go (they were pushed at 250, a zombie out again: no try had got it there).
+// false: not near the way
 bool:hd_push(id, i, Float:now, bool:builder, s)
 {
-	new Float:v[3], Float:l
-	for (new j = 0; j < 2; j++)
-	{
-		v[j] = g_SbWay[i][0][j] - g_SbIn[i][j]
-		l += v[j] * v[j]
-	}
-	l = floatsqroot(l)
-	if (l < 1.0)
+	new Float:me[3], w = -1, Float:bd = 48.0
+	if (now < g_RpNext[id])
 		return false
-	new Float:o[2] = { 0.0, 0.0 }
-	for (new j = 0; j < 2; j++)
-		o[j] = v[j] / l * (builder ? -250.0 : 250.0)
-	pev(id, pev_velocity, v)
-	v[0] = o[0]
-	v[1] = o[1]
-	v[2] = floatmin(v[2], 0.0)
-	set_pev(id, pev_velocity, v)
-	g_NoHop[id] = now + 1.0
+	pev(id, pev_origin, me)
+	for (new k = 0; k < g_SbPN[i] - 1; k++)
+	{
+		new Float:d = sb_rp_d(me, g_SbP[i][k])
+		if (d < bd)
+		{
+			bd = d
+			w = k
+		}
+	}
+	if (w < 0)
+		return false
+	sb_replay(id, s, 100)
+	g_RpW[id] = w
 	static Float:said[33]
 	if (now > said[id])
 	{
 		said[id] = now + 2.0
-		dbg("%s %d off the %s of base %d's %s%s", builder ? "builder" : "zombie", id, g_DoorKind[s] == DK_CRAWL ? "doorway" : "sill", g_Act[s], DK_NAME[g_DoorKind[s]][2],
-			builder ? ", back in" : " (no try got it there)")
+		dbg("%s %d on the %s of base %d's %s: on in from step %d", builder ? "builder" : "zombie", id, g_DoorKind[s] == DK_CRAWL ? "doorway" : "sill", g_Act[s], DK_NAME[g_DoorKind[s]][2], w)
 	}
 	return true
 }
