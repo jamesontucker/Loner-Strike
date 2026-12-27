@@ -97,17 +97,15 @@ new const Float:g_fHcFightAt[HC_LEVELS] = { 800.0, 700.0, 600.0, 500.0, 420.0, 3
 // (and at the weakest, how fast they search when nobody's in sight - a chase is still flat out; 0 full speed. Maps where
 // even level 7 left the seekers winning 9 rounds in 10: hns_green_me, hns_gtgcity)
 new const Float:g_fHcSearchAt[HC_LEVELS] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 230.0, 200.0, 170.0, 150.0, 130.0, 110.0 };
-// (and at the weakest three, the hiders on the run bunny-hop up to this speed (hns_bot_bhop, if higher, wins): on an
-// open map with the spawns close - hns_green_me - seekers at the weakest the rest allows still won 8 in 10)
-new const Float:g_fHcBhopAt[HC_LEVELS] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 270.0, 290.0, 310.0 };
+// (the runners themselves are the same at every level - a level weakens or strengthens the seekers, never makes the
+// runners worse: how soon a runner sees trouble coming and whether it bunny-hops go by its skill, as a person's do -
+// hnschase_runner_*)
 // (and the seekers going after a hider they've seen or heard run no faster than this there (0: full speed))
 new const Float:g_fHcPursueAt[HC_LEVELS] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 235.0, 215.0, 195.0 };
 // (the weakest three: how far a seeker picks a T out by eye, and how soon a T sees trouble coming - by eye and by walk.
 // hns_green_me and hns_minecraft sat at level 12 with seekers still winning 7-8 in 10: small and open, three seekers
 // within 600 of every catch, half the Ts caught standing or cut off where they ran to)
 new const Float:g_fHcSightAt[HC_LEVELS] = { 1500.0, 1500.0, 1500.0, 1500.0, 1500.0, 1500.0, 1500.0, 1500.0, 1500.0, 1500.0, 1250.0, 1000.0, 800.0 };
-new const Float:g_fHcWarnAt[HC_LEVELS] = { 650.0, 650.0, 650.0, 650.0, 650.0, 650.0, 650.0, 650.0, 650.0, 650.0, 800.0, 950.0, 1100.0 };
-new const Float:g_fHcWarnWalkAt[HC_LEVELS] = { 450.0, 450.0, 450.0, 450.0, 450.0, 450.0, 450.0, 450.0, 450.0, 450.0, 600.0, 750.0, 900.0 };
 // (Classic, with hns_bot_autobalance on there too: not the share that climbs - that stays hns_bot_climb_chase, more
 // climbers jammed ladders - but how near a hider in sight has to be before a seeker goes for him, how near a spot it's
 // checking it slows to a walk, its pace searching and going after a clue. Level 4 is Classic as it was tuned)
@@ -129,7 +127,8 @@ new const Float:g_fHkMemoryAt[HC_LEVELS] = { 1500.0, 1200.0, 900.0, 600.0, 400.0
 new const Float:g_fHkPursueAt[HC_LEVELS] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 240.0, 230.0, 220.0, 210.0 };
 new hns_bot_autobalance;
 new hns_bot_jumps, hns_bot_reach_rule, hns_bot_level_lock;
-new g_HcLevel = -1, g_HcLevelMap[32], g_HcStreak;
+new g_HcLevel = -1, g_HcLevelMap[32], g_HcStreak, g_HcUpAcc;
+new g_HbSkill[33] = { 2, ... };
 new bool:g_bChase;
 new Float:g_fHcFloodAt, bool:g_bHcFlood;
 new Float:g_fHcCheckAt[33], Float:g_fHcHopAt[33], g_HcRuns[33];
@@ -229,7 +228,7 @@ new bool:g_bHsForcedUp[33];
 new g_HsFailN[33], Float:g_fHsFailAt[33];
 new g_iHsPocketRound = -1, g_HsPocketN, g_iHsPocketIn[33];
 // (Classic: how many seekers a round go down into pits with no way back out to look, by the learned level)
-new const g_HkPocketAt[HC_LEVELS] = { 2, 2, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+new const g_HkPocketAt[HC_LEVELS] = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
 // (a spot looked at a while ago isn't empty for good: hiders sneak into the corners already searched. Looked at more than
 // this long ago it's to be looked at again - the strong end goes back sooner; 0 never. Classic's survivors on
 // hns_snowtown were at spots looked at earlier in the round, its sweep near complete)
@@ -3993,6 +3992,7 @@ hnsbot_jumps(plr)
 	new on = get_pcvar_num(hns_bot_jumps);
 	new skill = LibraryExists("gm_people", LibType_Library) ? people_get(plr, "skill") : 2;
 	skill = (skill < 0) ? 2 : clamp(skill, 0, 3);
+	g_HbSkill[plr] = skill;
 	new CsTeams:t = cs_get_user_team(plr);
 	// (seekers at the strongest three learned levels know the map's jumps as the hiders do - the reach the strong end
 	// was missing on hns_etheral, where the hiders' jumps left them standing at level 0)
@@ -6632,10 +6632,8 @@ hnsseek_route(plr, bool:bChase = false)
 }
 
 // 0 when this seeker may go down into the pocket at fTo (and is counted in), else 32 (BN_NOPOCKET: to its edge).
-// How many a round by the learned level - Classic: the strong levels send seekers down into the pits to look (two at
-// levels 0-1, one at 2-3, none from 4; three at 0-2 left hns_nova's seekers in its east pit 70 s a round). With them all
-// kept out, hns_snowtown's and hns_tyo's hiders won from the pits and the level sat at 0. One a round goes in after a
-// hider it sees there itself, at any level, Chase too
+// Nobody goes down into a pit it can't leave just to look (g_HkPocketAt: none at any level - two a round at the strong
+// levels left hns_nova's seekers in its east pit up to 65 s a round); one a round goes in after a hider it sees there
 hnsseek_pocket_flags(plr, const Float:fGoal[3], bool:bSeen)
 {
 	new Float:fTo[3];
@@ -7222,9 +7220,9 @@ hnschase_threat(plr)
 {
 	new Float:fMe[3], Float:fThem[3], best, Float:fBest = 999999.0;
 	pev(plr, pev_origin, fMe);
-	new lvlW = hnschase_level();
-	new Float:fWarn = (g_bChase && lvlW >= 0) ? g_fHcWarnAt[lvlW] : 650.0;
-	new Float:fWarnWalk = (g_bChase && lvlW >= 0) ? g_fHcWarnWalkAt[lvlW] : 450.0;
+	// (by its skill: 650 by eye and 450 by walk at the least, 1100 and 900 at the best)
+	new Float:fWarn = g_bChase ? 650.0 + 150.0 * float(g_HbSkill[plr]) : 650.0;
+	new Float:fWarnWalk = g_bChase ? 450.0 + 150.0 * float(g_HbSkill[plr]) : 450.0;
 	for( new i = 1; i <= g_MaxPlayers; i++ )
 	{
 		if( !g_bConnected[i] || !g_bAlive[i] || cs_get_user_team(i) != HNS_TEAM_SEEKER )
@@ -7484,9 +7482,10 @@ bool:hnschase_go(plr, Float:fNow, bool:bRun, seeker)
 	}
 	g_fHcLast[plr] = g_fHbSpot[plr];
 	new Float:fHop = get_pcvar_float(hns_bot_bhop);
-	if( g_bChase && hnschase_level() >= 0 )
+	// (Chase runners from skill 2 bunny-hop the straight stretches of a run, the best faster)
+	if( g_bChase && g_HbSkill[plr] >= 2 )
 	{
-		fHop = floatmax(fHop, g_fHcBhopAt[hnschase_level()]);
+		fHop = floatmax(fHop, g_HbSkill[plr] >= 3 ? 290.0 : 270.0);
 	}
 	botnav_set_bhop(plr, bRun ? fHop : 0.0);
 	g_fHbSpot[plr] = fPick[best];
@@ -7764,6 +7763,14 @@ hnschase_balance_step(bool:bSeekersWon)
 	// rounds to climb from 0 to where it holds, seekers winning 8 in 10 meanwhile)
 	g_HcStreak = (bSeekersWon == (g_HcStreak > 0) && g_HcStreak != 0) ? g_HcStreak + (bSeekersWon ? 1 : -1) : (bSeekersWon ? 1 : -1);
 	new step = (abs(g_HcStreak) >= 3) ? 2 : 1;
+	// (Chase holds where the seekers win about 6 in 10, not 5: chasers may win more often, so long as the catches are
+	// real chases - a seekers' win moves the level two thirds of a hiders' win, which settles at 60%. Classic: even)
+	if( g_bChase && bSeekersWon )
+	{
+		g_HcUpAcc += 2 * step;
+		step = g_HcUpAcc / 3;
+		g_HcUpAcc %= 3;
+	}
 	g_HcLevel = clamp(g_HcLevel + (bSeekersWon ? step : -step), 0, HC_LEVELS - 1);
 	hnschase_balance_save(g_HcLevelMap, g_HcLevel);
 	if( get_pcvar_num(hns_bot_debug) )
