@@ -118,31 +118,24 @@ impl JumpSet {
         c
     }
 
-    /// Links found again ("Find jumps"), merged: the ones added by hand stay as they are, the ones removed by
-    /// hand stay out, a found one replaces an older one between the same areas. (new, replaced, kept out)
+    /// Links found again ("Find jumps"), merged: only pairs of areas with no link yet come in - a link already
+    /// there stays as it is (the nav pack's were also jumped by bots in the game), the ones removed by hand stay
+    /// out. (new, there already, kept out by hand)
     pub fn merge(&mut self, found: Vec<super::jumps::Link>) -> (usize, usize, usize) {
-        let (mut new, mut replaced, mut out) = (0, 0, 0);
+        let (mut new, mut there, mut out) = (0, 0, 0);
         for l in found {
             let pair = (l.from, l.to);
-            if self.removed.contains(&pair) || self.added.contains(&pair) {
+            if self.removed.contains(&pair) {
                 out += 1;
-                continue;
-            }
-            match self.links.iter().position(|x| (x.from, x.to) == pair) {
-                Some(i) => {
-                    if self.links[i] != l {
-                        self.links[i] = l;
-                        replaced += 1;
-                    }
-                }
-                None => {
-                    self.links.push(l);
-                    new += 1;
-                }
+            } else if self.links.iter().any(|x| (x.from, x.to) == pair) {
+                there += 1;
+            } else {
+                self.links.push(l);
+                new += 1;
             }
         }
         self.links.truncate(super::jumps::MAX_LINKS);
-        (new, replaced, out)
+        (new, there, out)
     }
 }
 
@@ -698,10 +691,10 @@ pub fn apply(doc: &Doc, op: &Op, ground: Option<&dyn Ground>) -> Result<Edited, 
         }
         Op::JumpMerge { found } => {
             let mut j = (*d.jumps).clone();
-            let (new, replaced, out) = j.merge(found.clone());
+            let (new, there, out) = j.merge(found.clone());
             j.edited = true;
             d.jumps = Arc::new(j);
-            notes.push(crate::i18n::Msg::new("tools.navfix.foundJumps", "Find jumps: {{new}} new links, {{replaced}} found again a little differently, {{out}} left as you set them by hand.").arg("new", new).arg("replaced", replaced).arg("out", out).en());
+            notes.push(crate::i18n::Msg::new("tools.navfix.foundJumps", "Find jumps: {{new}} new links; {{there}} were there already and stay as they are; {{out}} you deleted by hand stay out.").arg("new", new).arg("there", there).arg("out", out).en());
             said(crate::i18n::Msg::plural("tools.navfix.label.jumpFind", "Find jumps ({{count}} new)", "Find jumps ({{count}} new)").count(new))
         }
         Op::JumpPut { link } => {
@@ -2639,6 +2632,21 @@ mod tests {
         assert_eq!(said["jumpsSaved"]["removed"], json!(true));
         assert!(!dir.join("cs_test.jmp").exists());
         let _ = std::fs::remove_dir_all(&dir);
+    }
+
+    /// "Find jumps" brings in only pairs with no link yet; one deleted by hand stays out; the hand marks
+    /// go through the file and back
+    #[test]
+    fn found_jumps_merge_around_hand_edits() {
+        let l = |a: u32, b: u32, w: u8| crate::tools::jumps::Link { from: a, to: b, kind: 1, takeoff: [0.0; 3], yaw: 0.0, speed: 250.0, duck: false, runup: 40.0, wins: w, miss: 0.0, landing: [0.0; 3] };
+        let mut j = JumpSet { links: vec![l(1, 2, 10), l(3, 4, 9)], file: true, ..Default::default() };
+        j.removed.push((5, 6));
+        j.added.push((3, 4));
+        let (new, there, out) = j.merge(vec![l(1, 2, 8), l(3, 4, 8), l(5, 6, 10), l(7, 8, 9)]);
+        assert_eq!((new, there, out), (1, 2, 1));
+        assert_eq!(j.links.iter().map(|x| (x.from, x.to, x.wins)).collect::<Vec<_>>(), vec![(1, 2, 10), (3, 4, 9), (7, 8, 9)], "the ones there stay as they were");
+        let back = JumpSet::from_file(crate::tools::jumps::parse(&crate::tools::jumps::write(&j.comments_out(), &j.links)));
+        assert_eq!((back.added, back.removed, back.links.len()), (vec![(3, 4)], vec![(5, 6)], 3));
     }
 
     #[test]

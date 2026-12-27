@@ -354,6 +354,11 @@ pub fn fly_pair(h: &MapHulls, n: &Nav, a: usize, b: usize, takeoff: [f32; 3], la
 pub fn find_all(h: &MapHulls, n: &Nav, max: usize, progress: &dyn Fn(usize, usize), stop: &dyn Fn() -> bool) -> Vec<Link> {
     let areas = &n.areas;
     let index = n.index_of();
+    // (a damaged or made-up nav: areas with corners or heights that aren't numbers, or outside the world,
+    // are left out - their grid cells would never end)
+    const WORLD: f32 = 32768.0;
+    let sane = |a: &crate::goldsrc::nav::Area| a.lo.iter().chain(a.hi.iter()).chain([a.ne_z, a.sw_z].iter()).all(|v| v.is_finite() && v.abs() <= WORLD);
+    let ok_area: Vec<bool> = areas.iter().map(sane).collect();
     let ctr: Vec<[f32; 3]> = areas.iter().map(|a| {
         let c = a.center();
         [c[0], c[1], a.z_at(c[0], c[1])]
@@ -393,21 +398,36 @@ pub fn find_all(h: &MapHulls, n: &Nav, max: usize, progress: &dyn Fn(usize, usiz
     };
     // (the pairs, near ones found through a coarse grid)
     let cell = 400.0f32;
+    // (cell numbers clamped to the world's: 32768 / 400 each way)
+    let lim = (WORLD / cell).ceil() as i32 + 1;
+    let c = |v: f32| ((v / cell).floor() as i32).clamp(-lim, lim);
     let mut grid: std::collections::HashMap<(i32, i32), Vec<usize>> = Default::default();
     for (i, a) in areas.iter().enumerate() {
+        if !ok_area[i] {
+            continue;
+        }
         let (x0, y0, x1, y1) = bx(a);
-        for gx in (x0 / cell).floor() as i32..=(x1 / cell).floor() as i32 {
-            for gy in (y0 / cell).floor() as i32..=(y1 / cell).floor() as i32 {
+        for gx in c(x0)..=c(x1) {
+            for gy in c(y0)..=c(y1) {
                 grid.entry((gx, gy)).or_default().push(i);
             }
+        }
+        if i % 256 == 0 && stop() {
+            return vec![];
         }
     }
     let mut pairs = vec![];
     for (i, a) in areas.iter().enumerate() {
+        if !ok_area[i] {
+            continue;
+        }
+        if i % 64 == 0 && stop() {
+            return vec![];
+        }
         let (x0, y0, x1, y1) = bx(a);
         let mut near: Vec<usize> = vec![];
-        for gx in ((x0 - 300.0) / cell).floor() as i32..=((x1 + 300.0) / cell).floor() as i32 {
-            for gy in ((y0 - 300.0) / cell).floor() as i32..=((y1 + 300.0) / cell).floor() as i32 {
+        for gx in c(x0 - 300.0)..=c(x1 + 300.0) {
+            for gy in c(y0 - 300.0)..=c(y1 + 300.0) {
                 near.extend(grid.get(&(gx, gy)).into_iter().flatten().copied());
             }
         }
@@ -508,6 +528,30 @@ mod tests {
         let mut walk = n.clone();
         walk.areas[0].conns[1].push(2);
         assert!(!find_all(&h, &walk, 1024, &|_, _| {}, &|| false).iter().any(|l| l.from == 1 && l.to == 2));
+    }
+
+    /// A damaged nav (a corner far outside the world, a height that isn't a number) can't make the finder
+    /// spin: those areas are left out and it finishes at once
+    #[test]
+    fn a_damaged_nav_finishes_fast() {
+        let (h, mut n, _, _) = room();
+        let mut huge = n.areas[0].clone();
+        huge.id = 3;
+        huge.lo[0] = -1.0e30;
+        huge.hi[0] = 1.0e30;
+        let mut nan = n.areas[0].clone();
+        nan.id = 4;
+        nan.ne_z = f32::NAN;
+        let mut inf = n.areas[1].clone();
+        inf.id = 5;
+        inf.hi[1] = f32::INFINITY;
+        n.areas.extend([huge, nan, inf]);
+        let t = std::time::Instant::now();
+        let found = find_all(&h, &n, 1024, &|_, _| {}, &|| false);
+        assert!(t.elapsed() < std::time::Duration::from_secs(10), "{:?}", t.elapsed());
+        assert!(found.iter().all(|l| l.from <= 2 && l.to <= 2), "{found:?}");
+        // (and stop() ends it)
+        assert!(find_all(&h, &n, 1024, &|_, _| {}, &|| true).is_empty());
     }
 
     #[test]

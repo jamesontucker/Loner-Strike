@@ -5067,7 +5067,7 @@
         "markCrouch": "Mark it crouch",
         "removeLink": "Remove the link"
       },
-      "foundJumps": "Find jumps: {{new}} new links, {{replaced}} found again a little differently, {{out}} left as you set them by hand.",
+      "foundJumps": "Find jumps: {{new}} new links; {{there}} were there already and stay as they are; {{out}} you deleted by hand stay out.",
       "hidingSpotsWent_one": "{{count}} hiding spot outside the new size went.",
       "hidingSpotsWent_other": "{{count}} hiding spots outside the new size went.",
       "jumpNoShape": "The map's shape couldn't be read, so jumps can't be tried here.",

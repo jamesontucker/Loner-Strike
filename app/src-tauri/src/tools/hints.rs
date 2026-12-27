@@ -424,14 +424,17 @@ fn suggest_jumps(game: &crate::game::Game, map: &str, pairs: &[([f32; 3], [f32; 
     let nav = m.sibling("nav").and_then(|p| crate::goldsrc::read_capped(&p, "navigation file", crate::goldsrc::nav::MAX_NAV).ok()).and_then(|b| crate::goldsrc::nav::Nav::parse(&b).ok());
     let hulls = crate::goldsrc::read_capped(&m.bsp, "map file", crate::goldsrc::MAX_BSP).ok().and_then(|b| crate::goldsrc::hull::MapHulls::parse(&b).ok());
     let (Some(nav), Some(hulls)) = (nav, hulls) else { return json!({"tried": 0, "links": [], "why": {}, "noNav": true}) };
-    let have: Vec<(u32, u32)> = super::jumps::find_file(&m).and_then(|p| std::fs::read(p).ok()).map(|b| super::jumps::parse(&b).links.iter().map(|l| (l.from, l.to)).collect()).unwrap_or_default();
+    let have: std::collections::HashSet<(u32, u32)> = super::jumps::find_file(&m)
+        .and_then(|p| crate::goldsrc::read_capped(&p, "jump links file", super::jumps::MAX_JMP).ok())
+        .map(|b| super::jumps::parse(&b).links.iter().map(|l| (l.from, l.to)).collect())
+        .unwrap_or_default();
     let mut links: Vec<Value> = vec![];
-    let mut seen: Vec<(u32, u32)> = vec![];
+    let mut seen: std::collections::HashSet<(u32, u32)> = Default::default();
     let mut why: std::collections::BTreeMap<&'static str, usize> = Default::default();
     for (a, b) in pairs {
         match super::jumpfly::fly_link(&hulls, &nav, *a, *b) {
             Ok(l) if !have.contains(&(l.from, l.to)) && !seen.contains(&(l.from, l.to)) => {
-                seen.push((l.from, l.to));
+                seen.insert((l.from, l.to));
                 let mut j = super::jumps::links_json(&[l], None)["links"][0].clone();
                 j["pick"] = json!([a, b]);
                 links.push(j);
