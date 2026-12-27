@@ -3309,7 +3309,8 @@ async fn api_talk_reply(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(r
                 "written"
             }
         };
-        save::journal(&save::dir(&c.id), json!({"at": now(), "what": "reply", "chan": req.chan, "how": how}));
+        // (the journal can be exported: a support line is journaled as any written one)
+        save::journal(&save::dir(&c.id), json!({"at": now(), "what": "reply", "chan": req.chan, "how": if how == "support" { "written" } else { how }}));
         match save::save_to(&save::dir(&c.id), &c) {
             Ok(()) => {
                 let mut v = view(&c, None);
