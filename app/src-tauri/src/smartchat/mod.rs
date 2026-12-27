@@ -1616,7 +1616,8 @@ mod sync_tests {
         let mut missed = Vec::new();
         for (lang, lines) in EVAL_LINES_S {
             for line in lines.iter().filter_map(|l| l.strip_prefix("T|")) {
-                let req = ReplyReq { bot: "Gordon".into(), message: line.to_string(), age: 15, traits: "teen, goofy".into(), rude: true, from_game: *lang != "th", ..Default::default() }.tidy().with_lang(lang);
+                // (the language the game names for the bot, as gm_botchat sends it: the line's own reading may be another)
+                let req = ReplyReq { bot: "Gordon".into(), message: line.to_string(), lang: lang.to_string(), age: 15, traits: "teen, goofy".into(), rude: true, from_game: *lang != "th", ..Default::default() }.tidy();
                 if !req.minor_refuses() {
                     missed.push(format!("{lang}: {line} (read as {})", req.reply_lang()));
                 }
