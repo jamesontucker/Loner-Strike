@@ -4674,6 +4674,11 @@ public Float:n_jump_plan(plugin, params)
 	g_RouteId = id
 	g_JmpExtra = g_JumpAuto[id] ? 30.0 * float(3 - g_JumpSkill[id]) : 0.0
 	g_NoTraps = true
+	// (a mode's plan is a chase - Zombie Plague's zombies after a human: the shortcuts a chase takes, at what this bot
+	// can run with what it holds)
+	g_JmpFast = true
+	g_JmpRunSp = run_speed(id)
+	g_JmpCanSwap = false
 	astar(s, g, reached)
 	g_UseJmp = 0
 	g_RouteId = 0
@@ -4683,6 +4688,7 @@ public Float:n_jump_plan(plugin, params)
 	{
 		g_NoTraps = false
 		g_SafeDrops = false
+		g_JmpFast = false
 		g_RouteHp = 100.0
 		return -1.0
 	}
@@ -4701,6 +4707,7 @@ public Float:n_jump_plan(plugin, params)
 	{
 		g_NoTraps = false
 		g_SafeDrops = false
+		g_JmpFast = false
 		g_RouteHp = 100.0
 		return -1.0
 	}
@@ -4715,6 +4722,7 @@ public Float:n_jump_plan(plugin, params)
 	astar(s, g, reached)
 	g_NoTraps = false
 	g_SafeDrops = false
+	g_JmpFast = false
 	g_RouteHp = 100.0
 	return reached ? floatmax(0.0, g_Cost[g] - with) : 9999.0
 }
