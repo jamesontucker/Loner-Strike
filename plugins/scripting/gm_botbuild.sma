@@ -6861,6 +6861,10 @@ public task_defend(id)
 {
 	if (!human_bot(id) || !g_ActN || !g_Brain)
 		return
+	// (up on its tower: held at its spot there (tw_hold), no goal - a defend spot walked builders who'd got up in the prep
+	// back off the top, where once the prep's end put them back on it)
+	if (g_TwSlot >= 0 && g_BotBase[id] == g_TwSlot && tw_on(id))
+		return
 	g_S = g_BotBase[id] < g_ActN ? g_BotBase[id] : 0
 	new k = g_Act[g_S]
 	new o = -1
