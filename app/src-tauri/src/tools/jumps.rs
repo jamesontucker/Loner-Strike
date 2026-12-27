@@ -52,6 +52,9 @@ pub struct Link {
     /// how far down the worst miss falls (9999: onto deadly ground)
     pub miss: f32,
     pub landing: [f32; 3],
+    /// the most gravity the jump allows, as a factor (the 16th column; 1 when it's not there): 0.75 or 0.5 is a jump
+    /// only light zombie classes make (gm_botnav's finder and the pack's zombie pass write it)
+    pub gravity: f32,
 }
 
 impl Link {
@@ -61,9 +64,9 @@ impl Link {
             s.strip_suffix(".0").map(str::to_string).unwrap_or(s)
         };
         format!(
-            "{} {} {} {} {} {} {} {} {} {} {} {} {} {} {}",
+            "{} {} {} {} {} {} {} {} {} {} {} {} {} {} {} {:.2}",
             self.from, self.to, self.kind, f(self.takeoff[0]), f(self.takeoff[1]), f(self.takeoff[2]), f(self.yaw), f(self.speed),
-            u8::from(self.duck), f(self.runup), self.wins, f(self.miss), f(self.landing[0]), f(self.landing[1]), f(self.landing[2])
+            u8::from(self.duck), f(self.runup), self.wins, f(self.miss), f(self.landing[0]), f(self.landing[1]), f(self.landing[2]), self.gravity
         )
     }
 
@@ -130,6 +133,7 @@ pub fn parse(b: &[u8]) -> Jmp {
                 wins: (n(10)? as i32).clamp(0, 10) as u8,
                 miss: n(11)?,
                 landing: [n(12)?, n(13)?, n(14)?],
+                gravity: n(15).map(|g| g.clamp(0.1, 1.0)).unwrap_or(1.0),
             })
         })();
         match parsed {
@@ -260,7 +264,7 @@ pub fn links_json(links: &[Link], nav: Option<&nav::Nav>) -> Value {
             }
             json!({
                 "from": l.from, "to": l.to, "kind": l.kind, "takeoff": l.takeoff, "landing": l.landing, "yaw": l.yaw,
-                "speed": l.speed, "duck": l.duck, "runup": l.runup, "wins": l.wins, "miss": l.miss, "risky": l.risky(),
+                "speed": l.speed, "duck": l.duck, "runup": l.runup, "wins": l.wins, "miss": l.miss, "risky": l.risky(), "gravity": l.gravity,
                 "fits": fit.map(|f| match f { Misfit::NoArea => "noArea", Misfit::OffArea => "offArea", Misfit::Walkable => "walkable" }),
             })
         })
@@ -387,7 +391,10 @@ mod tests {
         assert_eq!((k.links[0].kind, k.links[0].speed, k.links[0].runup, k.links[0].wins), (4, 300.0, 16.0, 10));
         // (a line round trip)
         assert_eq!(parse(write(&[], &j.links).as_slice()).links, j.links);
-        assert_eq!(j.links[0].line(), "1 2 1 96 50 37 0 250 0 40 10 120.5 210 50 37");
+        assert_eq!(j.links[0].line(), "1 2 1 96 50 37 0 250 0 40 10 120.5 210 50 37 1.00");
+        // (a 16th column: the most gravity the jump allows - zombie classes; 15 columns are full gravity)
+        let z = parse(b"1 2 1 96 50 37 0 190 0 40 9 30 210 50 37 0.75\n");
+        assert_eq!((z.links.len(), z.links[0].gravity, j.links[0].gravity), (1, 0.75, 1.0));
     }
 
     #[test]

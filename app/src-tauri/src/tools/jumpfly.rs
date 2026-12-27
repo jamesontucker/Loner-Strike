@@ -341,6 +341,7 @@ pub fn fly_pair(h: &MapHulls, n: &Nav, a: usize, b: usize, takeoff: [f32; 3], la
             wins,
             miss: r1(miss.min(9999.0)),
             landing: [r1(end[0]), r1(end[1]), r1(end[2])],
+            gravity: 1.0,
         });
     }
     Err((why, best_wins))

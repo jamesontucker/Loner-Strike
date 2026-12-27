@@ -162,6 +162,8 @@ export type JumpLink = {
   miss: number;
   /** a miss can kill (miss >= the deadly drop) */
   risky: boolean;
+  /** the most gravity the jump allows, as a factor: 1 for everyone, 0.75 / 0.5 only for zombie classes that fall lighter */
+  gravity: number;
   /** why it doesn't fit this map's nav (null: it does): an area that isn't there, a takeoff or
    *  landing off its area, or the nav walks between them already */
   misfit: "noArea" | "offArea" | "walkable" | null;
@@ -204,6 +206,7 @@ export function toJumps(raw: Record<string, unknown>): Jumps {
     wins: Math.max(0, Math.min(10, num(l.wins))),
     miss: num(l.miss),
     risky: !!l.risky,
+    gravity: Math.max(0.1, Math.min(1, num(l.gravity, 1))),
     misfit: l.fits === "noArea" || l.fits === "offArea" || l.fits === "walkable" ? l.fits : null,
   }));
   const src = raw.source === "pack" || raw.source === "game" ? raw.source : "own";

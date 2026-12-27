@@ -186,6 +186,8 @@ export function JumpPanel({ jumps, nav, index, look: lookAt, pickArea }: { jumps
         <dd>{up === 0 ? tx("unitsValue", { n: across }) : tx(up > 0 ? "jumpAcrossUp" : "jumpAcrossDown", { across, height: Math.abs(up) })}</dd>
         <dt>{tx("jumpRunUp")}</dt>
         <dd>{tx("jumpRunUpValue", { speed: Math.round(l.speed), runup: Math.round(l.runup) })}</dd>
+        <dt>{tx("jumpGravity")}</dt>
+        <dd>{l.gravity >= 0.999 ? tx("jumpGravityAny") : tx("jumpGravityLight", { g: l.gravity.toFixed(2) })}</dd>
         <dt>{tx("jumpMissFall")}</dt>
         <dd>{l.miss >= 9999 ? tx("jumpMissDeadlyGround") : l.miss > 0 ? tx("jumpMissUnits", { count: Math.max(1, Math.round(l.miss)) }) : tx("jumpMissNone")}</dd>
         <dt>{tx("jumpAreas")}</dt>

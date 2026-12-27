@@ -2652,7 +2652,7 @@ mod tests {
     /// go through the file and back
     #[test]
     fn found_jumps_merge_around_hand_edits() {
-        let l = |a: u32, b: u32, w: u8| crate::tools::jumps::Link { from: a, to: b, kind: 1, takeoff: [0.0; 3], yaw: 0.0, speed: 250.0, duck: false, runup: 40.0, wins: w, miss: 0.0, landing: [0.0; 3] };
+        let l = |a: u32, b: u32, w: u8| crate::tools::jumps::Link { from: a, to: b, kind: 1, takeoff: [0.0; 3], yaw: 0.0, speed: 250.0, duck: false, runup: 40.0, wins: w, miss: 0.0, landing: [0.0; 3], gravity: 1.0 };
         let mut j = JumpSet { links: vec![l(1, 2, 10), l(3, 4, 9)], file: true, ..Default::default() };
         j.removed.push((5, 6));
         j.added.push((3, 4));

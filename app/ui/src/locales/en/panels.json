@@ -268,5 +268,8 @@
   "jumpAreas": "Nav areas",
   "jumpTakeoff": "Takeoff",
   "jumpMissUnits_one": "{{count}} unit",
-  "jumpMissUnits_other": "{{count}} units"
+  "jumpMissUnits_other": "{{count}} units",
+  "jumpGravity": "Allowed gravity",
+  "jumpGravityAny": "Full gravity: anyone can make it",
+  "jumpGravityLight": "{{g}} or lighter: only zombie classes that fall slower"
 }

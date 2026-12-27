@@ -86,7 +86,7 @@ pub fn specs() -> Vec<Spec> {
             description: "Nav areas by id, place name or distance from a point: corners (nw/se), heights, links per direction (N E S W), place, attributes." },
         Spec { name: "map_jump_links", title: "Jump links", kind: Read,
             schema: || obj(json!({"map": map_prop(), "risky_only": {"type": "boolean", "description": "Only links where a miss falls far enough to kill"}, "limit": {"type": "integer", "minimum": 0, "maximum": 1024}}), &["map"]),
-            description: "The map's jump links (maps/<map>.jmp, the Map Viewer's Jumps layer): where the file came from (pack, found in game, own), counts by kind (1 running, 2 duck, 3 long, 4 count jump), how many a miss can kill (fall >= deadlyDrop), links that don't fit the map's nav, and the links themselves (areas, takeoff, landing, wins of 10, miss fall)." },
+            description: "The map's jump links (maps/<map>.jmp, the Map Viewer's Jumps layer): where the file came from (pack, found in game, own), counts by kind (1 running, 2 duck, 3 long, 4 count jump), how many a miss can kill (fall >= deadlyDrop), links that don't fit the map's nav, and the links themselves (areas, takeoff, landing, wins of 10, miss fall, the most gravity it allows: 1, or 0.75/0.5 for light zombie classes)." },
         Spec { name: "map_knowledge", title: "Bot map knowledge", kind: Read, schema: map_only,
             description: "The bot brain's learned knowledge for the map (.lsv): stage (0-4), whether it fits the current nav, counts." },
         Spec { name: "map_probe", title: "Find the floor", kind: Read,
