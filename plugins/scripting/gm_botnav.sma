@@ -383,6 +383,7 @@ public plugin_init()
 	register_srvcmd("botnav_route", "cmd_route")
 	register_srvcmd("botnav_near", "cmd_near")
 	register_srvcmd("botnav_jumptest", "cmd_jumptest")
+	register_srvcmd("botnav_jumpinfo", "cmd_jumpinfo")
 	g_MaxPlayers = get_maxplayers()
 	g_pGravity = get_cvar_pointer("sv_gravity")
 	g_pFallDmg = get_cvar_pointer("mp_falldamage")
@@ -2161,8 +2162,8 @@ Float:jump_cost(j)
 	// (its knife out for it)
 	if (g_JmpVmin[j] + 8.0 > g_JmpRunSp)
 		c += 150.0
-	// (a landing an enemy sees - not when running from someone: then any way out is)
-	if (!g_Hurry && landing_exposed(j, team))
+	// (a landing an enemy sees - not on a run from someone, any way out is one then, nor after someone: seen is the point)
+	if (!g_JmpFast && landing_exposed(j, team))
 		c += 500.0
 	return c
 }
@@ -5391,6 +5392,18 @@ public cmd_trace()
 	get_tr2(0, TR_vecPlaneNormal, nrm)
 	log_amx("botnav_trace: fraction %.2f startsolid %d allsolid %d end %.0f %.0f %.0f normal %.1f %.1f %.1f, contents at end %d", frac,
 		get_tr2(0, TR_StartSolid), get_tr2(0, TR_AllSolid), end[0], end[1], end[2], nrm[0], nrm[1], nrm[2], engfunc(EngFunc_PointContents, end))
+}
+
+// botnav_jumpinfo [from] [n]: the links' check results (a test)
+public cmd_jumpinfo()
+{
+	new arg[16], from = 0, n = 40
+	if (read_argc() > 1) { read_argv(1, arg, charsmax(arg)); from = str_to_num(arg); }
+	if (read_argc() > 2) { read_argv(2, arg, charsmax(arg)); n = str_to_num(arg); }
+	log_amx("botnav_jumpinfo: %d links, check state %d", g_Jumps, g_JcState)
+	for (new j = max(0, from); j < g_Jumps && j < from + n; j++)
+		log_amx("  link %d: %d->%d kind %d speed %.0f least %.0f save %.0f checked %d off %d easy %d ok %d bad %d", j, g_AId[g_JmpA[j]], g_AId[g_JmpB[j]], g_JmpKind[j],
+			g_JmpSpeed[j], g_JmpVmin[j], g_JmpSave[j], g_JmpChecked[j], g_JmpOff[j], g_JmpEasy[j], g_JmpOk[j], g_JmpBad[j])
 }
 
 // botnav_route x y z x y z [ladders]: the route between two points and where it goes (a test)
