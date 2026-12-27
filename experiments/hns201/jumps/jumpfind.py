@@ -33,6 +33,24 @@ import surfsim as S
 JUMPV = math.sqrt(2 * 800.0 * 45.0)
 MAX_FILE = 1024                  # (gm_botnav's MAX_JUMPS)
 KINDS = [(1, 250.0, False, 40.0), (2, 250.0, True, 40.0), (3, 275.0, True, 120.0), (4, 295.0, True, 160.0)]
+# --zombie (Zombie Plague / Escape maps): zombie classes run at 155-225 and some fall lighter (0.75, zp5's specials 0.5).
+# After the player kinds at full gravity, slower running and duck jumps at full gravity; then a light-gravity pass
+# (600, then 400: kinds 1 and 2 at 250 and 190) for pairs up to 100 above. A 16th column says the most gravity the jump
+# allows (1.00, 0.75, 0.50) - gm_botnav reads it, its other readers take 15 and ignore it. The speed column is the speed
+# that lands at full gravity when one does.
+ZOMBIE = '--zombie' in sys.argv
+Z_SLOW = [(1, 190.0, False, 40.0), (2, 190.0, True, 40.0), (1, 155.0, False, 40.0), (2, 155.0, True, 40.0)]
+LIGHT = [(1, 250.0, False, 40.0), (2, 250.0, True, 40.0), (1, 190.0, False, 40.0), (2, 190.0, True, 40.0)]
+# --scoutz (Scoutz & Knivez: sv_gravity 210, sv_airaccelerate 100 - a jump rises ~3.8 times as high and carries far):
+# a pass at 210 for pairs up to 160 above and 600 across, marked 0.26 in the 16th column (the air control doesn't
+# matter here: the flights take no air input)
+SCOUTZ = '--scoutz' in sys.argv
+S_KINDS = [(1, 250.0, False, 40.0), (2, 250.0, True, 40.0)]
+# (gravity factor, sv_gravity, kinds, the most a far floor may be above, the most across)
+PASSES = [(1.0, 800.0, KINDS + (Z_SLOW if ZOMBIE else []), 60.0, 300.0)] + ([(0.75, 600.0, LIGHT, 100.0, 300.0), (0.5, 400.0, LIGHT, 100.0, 300.0)] if ZOMBIE else []) \
+    + ([(0.26, 210.0, S_KINDS, 160.0, 600.0)] if SCOUTZ else [])
+MAX_UP = max(p[3] for p in PASSES)
+MAX_GAP = max(p[4] for p in PASSES)
 OLD_SOLID = ('func_wall', 'func_wall_toggle', 'func_conveyor', 'func_train', 'func_plat', 'func_tracktrain', 'func_rotating',
              'func_pushable', 'func_guntarget')    # (the first finder's: Hide and Seek takes doors and breakables out)
 # Brush entities a player bumps into at map start (SOLID_BSP), with the spawnflag that makes one not solid (ReGameDLL:
@@ -263,7 +281,7 @@ def walk_dist(areas, byid, a, b, limit):
     return math.inf
 
 
-def fly(hs, hd, o, v, duck_at, secs=2.0):
+def fly(hs, hd, o, v, duck_at, secs=2.0, grav=800.0):
     """A jump's flight from origin o with velocity v (standing hull), ducked from duck_at s (None: not). Returns
     (landed, origin, feet z, ducked, hit something deadly)"""
     p = S.Player(hs, o, 0.0); p.v = list(v); p.onground = False
@@ -271,7 +289,7 @@ def fly(hs, hd, o, v, duck_at, secs=2.0):
     while t < secs:
         if duck_at is not None and not ducked and t >= duck_at:
             p.h = hd; ducked = True       # (in the air the hull shrinks around the origin: the feet come up 18)
-        p.v[2] -= S.GRAV * 0.5 * S.DT
+        p.v[2] -= grav * 0.5 * S.DT
         p.fly_move()
         p.h.trace  # noqa
         # (on the ground: a floor under it, moving down)
@@ -280,7 +298,7 @@ def fly(hs, hd, o, v, duck_at, secs=2.0):
             if frac < 1.0 and n[2] >= 0.7 and not starts:
                 feet = end[2] - (18 if ducked else 36)
                 return True, end, feet, ducked, False
-        p.v[2] -= S.GRAV * 0.5 * S.DT
+        p.v[2] -= grav * 0.5 * S.DT
         for bx in hs.hurts:
             if p.in_box(bx):
                 return False, p.o, p.o[2] - 36, ducked, True
@@ -302,13 +320,13 @@ def floored_runup(hs, o, yaw, length):
     return True
 
 
-def try_jump(hs, hd, a, b, o, yaw, speed, duck, noise=None):
+def try_jump(hs, hd, a, b, o, yaw, speed, duck, noise=None, grav=800.0):
     if noise:
         yaw += noise[0]; speed += noise[1]
         o = [o[0] - math.sin(math.radians(yaw)) * noise[2], o[1] + math.cos(math.radians(yaw)) * noise[2], o[2]]
     v = [math.cos(math.radians(yaw)) * speed, math.sin(math.radians(yaw)) * speed, JUMPV]
     duck_at = (0.1 + (noise[3] if noise else 0.0)) if duck else None
-    landed, end, feet, ducked, deadly = fly(hs, hd, o, v, duck_at)
+    landed, end, feet, ducked, deadly = fly(hs, hd, o, v, duck_at, secs=2.0 * max(1.0, 800.0 / grav) ** 0.5 * 1.5 if grav < 800 else 2.0, grav=grav)
     inb = landed and b['x0'] - 8 <= end[0] <= b['x1'] + 8 and b['y0'] - 8 <= end[1] <= b['y1'] + 8 \
         and abs(feet - area_z(b, end[0], end[1])) < 24
     return inb, end, feet, deadly
@@ -336,7 +354,7 @@ def brain_runup(hs, pt, o, yaw, run):
     return False
 
 
-def brain_fly(hs, hd, b, o0, yaw, speed, duck, land, side=0.0, dyaw=0.0, dspeed=0.0):
+def brain_fly(hs, hd, b, o0, yaw, speed, duck, land, side=0.0, dyaw=0.0, dspeed=0.0, grav=800.0):
     """cs_bot_ls_jumps.cpp Fly: the flight from the takeoff (a unit under the file's), side units off the line, 0.02 s
     steps, one hull trace a step, ducked from 0.1 s; landed on a floor (normal z 0.7+, falling) in the far area's box
     (+-8, feet within 24 of its floor) or within 48 of the landing"""
@@ -347,16 +365,16 @@ def brain_fly(hs, hd, b, o0, yaw, speed, duck, land, side=0.0, dyaw=0.0, dspeed=
     if hs.solid_at(o):
         return False
     ducked = False; t = 0.0
-    for _ in range(100):
+    for _ in range(100 if grav >= 800 else int(100 * 1.5 * (800.0 / grav) ** 0.5)):
         if duck and not ducked and t >= 0.1 - 1e-6:
             ducked = True
-        v[2] -= 400.0 * 0.02
+        v[2] -= grav / 2 * 0.02
         e = [o[i] + v[i] * 0.02 for i in range(3)]
         frac, end, n, alls, starts = (hd if ducked else hs).trace(o, e)
         if alls:
             return False
         o = list(end)
-        v[2] -= 400.0 * 0.02
+        v[2] -= grav / 2 * 0.02
         if frac < 1.0:
             if n[2] >= 0.7 and v[2] <= 0.0:
                 feet = o[2] - (18.0 if ducked else 36.0)
@@ -368,11 +386,11 @@ def brain_fly(hs, hd, b, o0, yaw, speed, duck, land, side=0.0, dyaw=0.0, dspeed=
     return False
 
 
-def brain_keeps(hs, hd, pt, a, b, o, yaw, speed, duck, run, land):
+def brain_keeps(hs, hd, pt, a, b, o, yaw, speed, duck, run, land, grav=800.0):
     """What the brain's check at map load keeps (Load's area test, RunUp, Fly from the takeoff and 4 either side)"""
     if box_gap_pt(a, o) > 24 or box_gap_pt(b, land) > 24 or abs(area_z(a, o[0], o[1]) + 37.0 - o[2]) > 30:
         return False
-    return brain_runup(hs, pt, o, yaw, run) and all(brain_fly(hs, hd, b, o, yaw, speed, duck, land, s) for s in (0.0, -4.0, 4.0))
+    return brain_runup(hs, pt, o, yaw, run) and all(brain_fly(hs, hd, b, o, yaw, speed, duck, land, s, grav=grav) for s in (0.0, -4.0, 4.0))
 
 
 def box_gap_pt(a, p):
@@ -424,30 +442,35 @@ def find_for(args):
             if hs.solid_at(o):
                 continue
             link = None
-            for kind, speed, duck, runup in KINDS:
-                ok, end, feet, deadly = try_jump(hs, hd, a, b, o, yaw, speed, duck)
-                if not ok:
+            for gfac, grav, kinds, up, across in PASSES:
+                if link or b['cz'] - a['cz'] > up or gap(a, b) > across:
                     continue
-                if not floored_runup(hs, o, yaw, runup):
-                    continue
-                wins = 0; worst = 0.0
-                for k in range(10):
-                    n = (rnd.uniform(-2.5, 2.5), rnd.uniform(-6, 6), rnd.uniform(-4, 4), rnd.uniform(-0.05, 0.05))
-                    ok2, e2, f2, dl = try_jump(hs, hd, a, b, o, yaw, speed, duck, n)
-                    if ok2:
-                        wins += 1
-                    else:
-                        worst = max(worst, 9999.0 if dl else (az - f2))
-                if wins < 8:
-                    continue
-                flew = True
-                if not OLD and not brain_keeps(hs, hd, pt, a, b, o, yaw, speed, duck, runup, end):
-                    continue
-                if not OLD and worst < 9999.0:
-                    worst = max(worst, under(pt, o, end))
-                link = (a['id'], b['id'], kind, round(o[0], 1), round(o[1], 1), round(o[2], 1), round(yaw, 1), speed,
-                        1 if duck else 0, runup, wins, round(worst, 1), round(end[0], 1), round(end[1], 1), round(end[2], 1))
-                break
+                for kind, speed, duck, runup in kinds:
+                    ok, end, feet, deadly = try_jump(hs, hd, a, b, o, yaw, speed, duck, grav=grav)
+                    if not ok:
+                        continue
+                    if not floored_runup(hs, o, yaw, runup):
+                        continue
+                    wins = 0; worst = 0.0
+                    for k in range(10):
+                        n = (rnd.uniform(-2.5, 2.5), rnd.uniform(-6, 6), rnd.uniform(-4, 4), rnd.uniform(-0.05, 0.05))
+                        ok2, e2, f2, dl = try_jump(hs, hd, a, b, o, yaw, speed, duck, n, grav=grav)
+                        if ok2:
+                            wins += 1
+                        else:
+                            worst = max(worst, 9999.0 if dl else (az - f2))
+                    if wins < 8:
+                        continue
+                    flew = True
+                    if not OLD and not brain_keeps(hs, hd, pt, a, b, o, yaw, speed, duck, runup, end, grav=grav):
+                        continue
+                    if not OLD and worst < 9999.0:
+                        worst = max(worst, under(pt, o, end))
+                    link = (a['id'], b['id'], kind, round(o[0], 1), round(o[1], 1), round(o[2], 1), round(yaw, 1), speed,
+                            1 if duck else 0, runup, wins, round(worst, 1), round(end[0], 1), round(end[1], 1), round(end[2], 1))
+                    if ZOMBIE or SCOUTZ:
+                        link += ('%.2f' % gfac,)
+                    break
             if link:
                 out.append(link)
                 stats['flew'] += 1
@@ -470,7 +493,7 @@ def main():
             if a is b or b['id'] in a['links']:
                 continue
             g = gap(a, b)
-            if g < 16 or g > 300 or b['cz'] - a['cz'] > 60 or a['cz'] - b['cz'] > 300:
+            if g < 16 or g > MAX_GAP or b['cz'] - a['cz'] > MAX_UP or a['cz'] - b['cz'] > 300:
                 continue
             w = walk_dist(areas, byid, a, b, max(400.0, 3.0 * g))
             if w < math.inf:
@@ -492,10 +515,10 @@ def main():
     import hashlib
     navsha = hashlib.sha256(open(navp, 'rb').read()).hexdigest()
     with open(outp, 'w', newline='\n') as f:
-        f.write('# jump links: from to kind x y z yaw speed duck runup wins/10 worstmissfall lx ly lz\n')
+        f.write('# jump links: from to kind x y z yaw speed duck runup wins/10 worstmissfall lx ly lz%s\n' % (' maxgravity' if ZOMBIE or SCOUTZ else ''))
         f.write('# nav sha256 %s\n' % navsha)
         f.write('# jumpfind %s: %d pairs tried, %d flew, %d dropped by the brain check, %d from a takeoff moved along the edge\n'
-                % ('1 (old solids)' if OLD else '2', st['tried'], st['flew'], st['brain_drop'], st['side_saved']))
+                % ('1 (old solids)' if OLD else '3 (zombie speeds and gravities)' if ZOMBIE else '3 (Scoutz gravity 210)' if SCOUTZ else '2', st['tried'], st['flew'], st['brain_drop'], st['side_saved']))
         for x in links:
             f.write(' '.join(str(v) for v in x) + '\n')
     kinds = {}
