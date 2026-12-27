@@ -353,6 +353,43 @@ pub fn fly_pair(h: &MapHulls, n: &Nav, a: usize, b: usize, takeoff: [f32; 3], la
 /// At most `max` links (the cheapest kinds, the surest, the shortest first). Err: the nav is too big or too
 /// damaged to search (more grid cells than GRID_BUDGET), or `stop` said so
 pub fn find_all(h: &MapHulls, n: &Nav, max: usize, progress: &dyn Fn(usize, usize), stop: &dyn Fn() -> bool) -> Result<Vec<Link>, FindError> {
+    find_all_within(h, n, max, progress, stop, PAIR_BUDGET)
+}
+
+/// The nav's own walk from `from` toward `to` (middles, along its links), up to `limit`: whether it gets there.
+/// `stop` is asked every 1024 areas looked at
+fn walk_reaches(areas: &[crate::goldsrc::nav::Area], index: &std::collections::HashMap<u32, usize>, ctr: &[[f32; 3]], from: usize, to: usize, limit: f32, stop: &dyn Fn() -> bool) -> Result<bool, FindError> {
+    let mut best: std::collections::HashMap<usize, f32> = std::collections::HashMap::new();
+    let mut q = std::collections::BinaryHeap::new();
+    best.insert(from, 0.0);
+    q.push((std::cmp::Reverse(0u32), from));
+    let mut seen = 0usize;
+    while let Some((std::cmp::Reverse(dq), i)) = q.pop() {
+        seen += 1;
+        if seen % 1024 == 0 && stop() {
+            return Err(FindError::Stopped);
+        }
+        let d = dq as f32 / 16.0;
+        if i == to {
+            return Ok(true);
+        }
+        if d > *best.get(&i).unwrap_or(&f32::MAX) || d > limit {
+            continue;
+        }
+        for id in areas[i].conns.iter().flatten() {
+            let Some(&j) = index.get(id) else { continue };
+            let nd = d + (ctr[j][0] - ctr[i][0]).hypot(ctr[j][1] - ctr[i][1]) + (ctr[j][2] - ctr[i][2]).abs() * 0.5;
+            if nd < *best.get(&j).unwrap_or(&f32::MAX) && nd <= limit {
+                best.insert(j, nd);
+                q.push((std::cmp::Reverse((nd * 16.0) as u32), j));
+            }
+        }
+    }
+    Ok(false)
+}
+
+/// [`find_all`] with its own budget of area pairs to try (more: TooBig)
+fn find_all_within(h: &MapHulls, n: &Nav, max: usize, progress: &dyn Fn(usize, usize), stop: &dyn Fn() -> bool, pair_budget: usize) -> Result<Vec<Link>, FindError> {
     let areas = &n.areas;
     let index = n.index_of();
     // (a damaged or made-up nav: areas with corners or heights that aren't numbers, or outside the world,
@@ -377,31 +414,6 @@ pub fn find_all(h: &MapHulls, n: &Nav, max: usize, progress: &dyn Fn(usize, usiz
         let dy = (by0 - ay1).max(ay0 - by1).max(0.0);
         dx.hypot(dy)
     };
-    // (walk along the mesh's own links between middles, up to a limit; None: farther or none)
-    let walks = |from: usize, to: usize, limit: f32| -> bool {
-        let mut best: std::collections::HashMap<usize, f32> = std::collections::HashMap::new();
-        let mut q = std::collections::BinaryHeap::new();
-        best.insert(from, 0.0);
-        q.push((std::cmp::Reverse(0u32), from));
-        while let Some((std::cmp::Reverse(dq), i)) = q.pop() {
-            let d = dq as f32 / 16.0;
-            if i == to {
-                return true;
-            }
-            if d > *best.get(&i).unwrap_or(&f32::MAX) || d > limit {
-                continue;
-            }
-            for id in areas[i].conns.iter().flatten() {
-                let Some(&j) = index.get(id) else { continue };
-                let nd = d + (ctr[j][0] - ctr[i][0]).hypot(ctr[j][1] - ctr[i][1]) + (ctr[j][2] - ctr[i][2]).abs() * 0.5;
-                if nd < *best.get(&j).unwrap_or(&f32::MAX) && nd <= limit {
-                    best.insert(j, nd);
-                    q.push((std::cmp::Reverse((nd * 16.0) as u32), j));
-                }
-            }
-        }
-        false
-    };
     // (the pairs, near ones found through a coarse grid)
     let cell = 400.0f32;
     // (cell numbers clamped to the world's: 32768 / 400 each way)
@@ -410,6 +422,9 @@ pub fn find_all(h: &MapHulls, n: &Nav, max: usize, progress: &dyn Fn(usize, usiz
     let mut grid: std::collections::HashMap<(i32, i32), Vec<usize>> = Default::default();
     let mut put = 0usize;
     for (i, a) in areas.iter().enumerate() {
+        if i % 256 == 0 && stop() {
+            return Err(FindError::Stopped);
+        }
         if !ok_area[i] {
             continue;
         }
@@ -423,17 +438,15 @@ pub fn find_all(h: &MapHulls, n: &Nav, max: usize, progress: &dyn Fn(usize, usiz
         if put > GRID_BUDGET {
             return Err(FindError::TooBig);
         }
-        if i % 256 == 0 && stop() {
-            return Err(FindError::Stopped);
-        }
     }
     let mut pairs = vec![];
+    let mut looked = 0usize;
     for (i, a) in areas.iter().enumerate() {
-        if !ok_area[i] {
-            continue;
-        }
         if i % 64 == 0 && stop() {
             return Err(FindError::Stopped);
+        }
+        if !ok_area[i] {
+            continue;
         }
         let (x0, y0, x1, y1) = bx(a);
         let mut near: std::collections::BTreeSet<usize> = Default::default();
@@ -443,6 +456,10 @@ pub fn find_all(h: &MapHulls, n: &Nav, max: usize, progress: &dyn Fn(usize, usiz
             }
         }
         for j in near {
+            looked += 1;
+            if looked % 4096 == 0 && stop() {
+                return Err(FindError::Stopped);
+            }
             if j == i || a.conns.iter().any(|c| c.contains(&areas[j].id)) {
                 continue;
             }
@@ -450,8 +467,11 @@ pub fn find_all(h: &MapHulls, n: &Nav, max: usize, progress: &dyn Fn(usize, usiz
             if !(16.0..=300.0).contains(&g) || ctr[j][2] - ctr[i][2] > 60.0 || ctr[i][2] - ctr[j][2] > 300.0 {
                 continue;
             }
-            if walks(i, j, (3.0 * g).max(400.0)) {
+            if walk_reaches(areas, &index, &ctr, i, j, (3.0 * g).max(400.0), stop)? {
                 continue;
+            }
+            if pairs.len() >= pair_budget {
+                return Err(FindError::TooBig);
             }
             pairs.push((i, j));
         }
@@ -504,6 +524,8 @@ pub fn find_all(h: &MapHulls, n: &Nav, max: usize, progress: &dyn Fn(usize, usiz
 pub const MAX_SIDE: f32 = 4096.0;
 /// The most grid entries the finder makes (a real nav of 10,000 areas makes a few tens of thousands)
 pub const GRID_BUDGET: usize = 2_000_000;
+/// The most area pairs it tries (the pack's biggest maps have under 30,000)
+pub const PAIR_BUDGET: usize = 3_000_000;
 
 /// Why the whole-map finder gave up
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -593,6 +615,38 @@ mod tests {
         let t = std::time::Instant::now();
         assert_eq!(find_all(&h, &n, 1024, &|_, _| {}, &|| false).unwrap_err(), FindError::TooBig);
         assert!(t.elapsed() < std::time::Duration::from_secs(10), "{:?}", t.elapsed());
+    }
+
+    /// More pairs to try than the budget: TooBig, not a long run
+    #[test]
+    fn a_pair_budget_ends_it() {
+        let (h, n, _, _) = room();
+        assert_eq!(find_all_within(&h, &n, 1024, &|_, _| {}, &|| false, 0).unwrap_err(), FindError::TooBig);
+        assert!(find_all_within(&h, &n, 1024, &|_, _| {}, &|| false, 10).is_ok());
+    }
+
+    /// The nav's walk asks stop() as it goes: a long chain of linked areas can't keep it from stopping
+    #[test]
+    fn stop_is_heard_in_the_middle_of_a_walk() {
+        let area = |id: u32, x: f32| crate::goldsrc::nav::Area { id, attr: 0, lo: [x, 0.0, 0.0], hi: [x + 0.1, 1.0, 0.0], ne_z: 0.0, sw_z: 0.0, conns: Default::default(), hiding: vec![], approach: vec![], encounters: vec![], place: 0 };
+        let mut areas: Vec<crate::goldsrc::nav::Area> = (0..5000u32).map(|k| area(k + 1, k as f32 * 0.1)).collect();
+        for k in 0..5000usize {
+            if k > 0 {
+                areas[k].conns[3].push(k as u32);
+            }
+            if k + 1 < 5000 {
+                areas[k].conns[1].push(k as u32 + 2);
+            }
+        }
+        let index: std::collections::HashMap<u32, usize> = areas.iter().enumerate().map(|(i, a)| (a.id, i)).collect();
+        let ctr: Vec<[f32; 3]> = areas.iter().map(|a| a.center()).collect();
+        let calls = std::cell::Cell::new(0);
+        let r = walk_reaches(&areas, &index, &ctr, 0, 4999, 10_000.0, &|| {
+            calls.set(calls.get() + 1);
+            true
+        });
+        assert_eq!((r, calls.get()), (Err(FindError::Stopped), 1), "stopped at the first check, 1024 areas in");
+        assert_eq!(walk_reaches(&areas, &index, &ctr, 0, 4999, 10_000.0, &|| false), Ok(true));
     }
 
     #[test]

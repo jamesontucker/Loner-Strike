@@ -1901,7 +1901,7 @@ pub const FIND_KIND: &str = "jumpfind";
 static FIND_STOP: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 const FIND_LIMIT: std::time::Duration = std::time::Duration::from_secs(20 * 60);
 fn stop_find() {
-    FIND_STOP.store(true, Ordering::Relaxed);
+    FIND_STOP.store(true, Ordering::SeqCst);
 }
 
 /// The last "Find jumps" of each nav, for the panel: what it found and what the merge did
@@ -1928,13 +1928,14 @@ async fn api_findjumps(State(st): State<Shared>, Path(name): Path<String>, h: He
                 }
                 let steps = vec![crate::setup::server_step(&m.game, "jumpfind-run", crate::i18n::Msg::new("tools.navfix.step.findJumps", "Trying jumps over {{map}}").arg("map", &m.name).en(), 1.0)];
                 let game_id = m.game.clone();
-                FIND_STOP.store(false, Ordering::Relaxed);
-                // (a job the app starts for the person: it gives way to one the host starts, and stops after FIND_LIMIT)
-                let id = crate::setup::start_job_as(FIND_KIND, None, steps, Some(stop_find as fn()), || {}, move |job| {
+                // (a job the app starts for the person: it gives way to one the host starts, and stops after FIND_LIMIT;
+                // the stop flag is cleared only once this one has the slot - a request that doesn't get it leaves a
+                // running one's stop alone)
+                let id = crate::setup::start_job_as(FIND_KIND, None, steps, Some(stop_find as fn()), || FIND_STOP.store(false, Ordering::SeqCst), move |job| {
                     job.run(&format!("{game_id}/jumpfind-run"), || {
                         use crate::setup::Progress;
                         let started = std::time::Instant::now();
-                        let stop = || FIND_STOP.load(Ordering::Relaxed) || started.elapsed() > FIND_LIMIT;
+                        let stop = || FIND_STOP.load(Ordering::SeqCst) || started.elapsed() > FIND_LIMIT;
                         let found = super::jumpfly::find_all(&hulls, &nav, super::jumps::MAX_LINKS, &|done, total| {
                             job.fraction(if total == 0 { 0.0 } else { done as f64 / total as f64 });
                             job.detail(&crate::i18n::Msg::new("tools.navfix.step.findJumpsDetail", "{{done}} of {{total}} gaps tried").arg("done", done).arg("total", total).en());
