@@ -3294,7 +3294,7 @@ sb_replay_frame(id)
 	// (in: in the base's box and on the level the way ends on - a builder on a tower's last step, under its top, was "in"
 	// and stood where the next ones jumped to)
 	new Float:feet = me[2] - ((pev(id, pev_flags) & FL_DUCKING) ? 18.0 : 36.0)
-	new bool:there = n >= 2 && (sb_in(i, me) || (!human && dist2d(me, g_SbP[i][n - 1]) < 48.0)) && floatabs(feet - sb_rp_feet(i, n - 1)) < 24.0
+	new bool:there = n >= 2 && (sb_in(i, me) || dist2d(me, g_SbP[i][n - 1]) < 48.0) && floatabs(feet - sb_rp_feet(i, n - 1)) < 24.0
 	if (n < 2)
 		copy(what, charsmax(what), "no way")
 	else if (ground && (w >= n - 2 || (w > n * 2 / 3 && there)))
@@ -3318,8 +3318,20 @@ sb_replay_frame(id)
 	if (in)
 	{
 		g_RpDone[g_RpSlot[id]][human ? 1 : 0]++
-		if (human)
+		// (a tower's top: its own spot there, tw_hold - the mesh has no floor up there, and a route to a spot "in" walked
+		// builders off its edge in the prep, where nothing put them back any more)
+		if (human && i != TW_I)
 			clear_landing(id)
+		if (human && i == TW_I)
+			botnav_stop(id)
+		// (up on its level at the way's end but at the edge of the base's box - a tower's top by the stair: on to where the
+		// way ends, by its keys, before anything sends it round again)
+		if (human && !sb_in(i, me))
+		{
+			vec_copy(g_SbP[i][n - 1], g_RpBackTo[id])
+			g_RpBackUntil[id] = now + 1.0
+			botnav_stop(id)
+		}
 	}
 	else if (human)
 		g_RpFails[id]++
