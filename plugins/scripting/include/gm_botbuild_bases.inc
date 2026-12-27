@@ -2822,20 +2822,6 @@ public sb_prethink(id)
 	if (id < 1 || id > 32)
 		return FMRES_IGNORED
 	g_ThinkOf = id
-	// (straight in through a plain door from right in front: at a walk's speed, whatever its keys - gm_botnav holds them)
-	if (g_PushUntil[id] > get_gametime() && bb_prep() && is_user_alive(id))
-	{
-		new Float:me[3], Float:v[3]
-		pev(id, pev_origin, me)
-		pev(id, pev_velocity, v)
-		new Float:dx = g_PushTo[id][0] - me[0], Float:dy = g_PushTo[id][1] - me[1], Float:l = floatsqroot(dx * dx + dy * dy)
-		if (l > 8.0)
-		{
-			v[0] = dx / l * 240.0
-			v[1] = dy / l * 240.0
-			set_pev(id, pev_velocity, v)
-		}
-	}
 	if (g_RecWho == id)
 		sb_record(id)
 	if (!g_ActN || !is_user_alive(id) || !is_user_bot(id))

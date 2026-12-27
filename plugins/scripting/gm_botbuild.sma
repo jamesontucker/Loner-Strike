@@ -247,6 +247,7 @@ native botnav_wall(area, on)
 native botnav_route(Float:from[3], Float:to[3], Float:out[], maxpts, ladders = 0)
 native Float:botnav_jump_plan(id, Float:goal[3], Float:land[3], Float:takeoff[3])
 
+#define BN_IDLE    0
 #define BN_MOVING  2
 #define BN_ARRIVED 3
 #define BN_FAILED  4
@@ -5812,7 +5813,9 @@ step_aside(const Float:lo[3], const Float:hi[3])
 		// (the shorter way out of it)
 		new ac = hi[0] - lo[0] < hi[1] - lo[1] ? 0 : 1
 		pev(id, pev_velocity, v)
-		v[ac] = p[ac] > (lo[ac] + hi[ac]) * 0.5 ? 220.0 : -220.0
+		// (a step out at a walk, no faster than its legs: what its keys would do)
+		new Float:most = floatmin(220.0, floatmax(100.0, Float:pev(id, pev_maxspeed)))
+		v[ac] = p[ac] > (lo[ac] + hi[ac]) * 0.5 ? most : -most
 		v[1 - ac] = 0.0
 		set_pev(id, pev_velocity, v)
 		// (and somewhere to stand out of it: one carrying a block to a place right there walked straight
@@ -6220,7 +6223,7 @@ public fw_cmdstart(id, uc, seed)
 	if (id < 1 || id > 32 || !is_user_bot(id) || !is_user_alive(id))
 		return FMRES_IGNORED
 	// (on a way in: its own keys, sb_cmdstart)
-	if (g_RpBase[id] >= 0)
+	if (g_RpBase[id] >= 0 || straight_in_cmd(id, uc))
 		return FMRES_IGNORED
 	if (tw_cmd(id, uc) || tw_helper_cmd(id, uc) || tw_zcmd(id, uc))
 		return FMRES_IGNORED
@@ -6732,8 +6735,8 @@ wait_spot(id, k, Float:spot[3])
 	spot[2] = feet_of(id) + 8.0
 }
 
-// Right in front of a plain door in the prep, with nothing between it and inside: straight in, held by gm_botnav
-// (no keys) and walked by its speed (sb_prethink). The mesh doesn't know the walls built round a plot, and its way
+// Right in front of a plain door in the prep, with nothing between it and inside: straight in, gm_botnav let go of it
+// and walked in by its keys (straight_in_cmd). The mesh doesn't know the walls built round a plot, and its way
 // in from out in front could start back out round them: on aztec all 8 went back and forth in front of an open door
 // till the prep was over
 bool:straight_in(id, Float:now)
@@ -6767,8 +6770,30 @@ bool:straight_in(id, Float:now)
 		dbg("%d: in front of base %d's door (%.0f out, %.0f to the side): straight in", id, k, -across, off)
 	vec_copy(to, g_PushTo[id])
 	g_PushUntil[id] = now + 0.4
-	if (botnav_status(id) != BN_HOLD)
-		botnav_hold(id, 0)
+	if (botnav_status(id) != BN_IDLE)
+		botnav_stop(id)
+	return true
+}
+
+// Its keys while it walks straight in at a plain door (straight_in): facing in, forward (true: these are its keys)
+bool:straight_in_cmd(id, uc)
+{
+	if (g_PushUntil[id] <= get_gametime() || !bb_prep())
+		return false
+	new Float:me[3], Float:va[3]
+	pev(id, pev_origin, me)
+	new Float:dx = g_PushTo[id][0] - me[0], Float:dy = g_PushTo[id][1] - me[1]
+	if (dx * dx + dy * dy < 64.0)
+		return false
+	get_uc(uc, UC_ViewAngles, va)
+	va[0] = 0.0
+	va[1] = floatatan2(dy, dx, degrees)
+	set_uc(uc, UC_ViewAngles, va)
+	set_uc(uc, UC_ForwardMove, 250.0)
+	set_uc(uc, UC_SideMove, 0.0)
+	set_uc(uc, UC_Buttons, (get_uc(uc, UC_Buttons) & ~(IN_JUMP | IN_DUCK | IN_BACK | IN_MOVELEFT | IN_MOVERIGHT | IN_USE)) | IN_FORWARD)
+	set_pev(id, pev_v_angle, va)
+	set_pev(id, pev_angles, va)
 	return true
 }
 
