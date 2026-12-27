@@ -7393,7 +7393,9 @@ bool:hnschase_go(plr, Float:fNow, bool:bRun, seeker)
 			{
 				fClimb = 1.0;
 			}
-			fScore += (esc < count / 8) ? (-900.0 * fClimb + 600.0 * (1.0 - fClimb)) : floatmin(float(esc), 300.0) * 3.0;
+			// (Chase: as bad as a pit - a roof whose one way off is the ladder a seeker comes up: hns_floppytown's runners
+			// stood on one and were stabbed, a -900 outweighed by its open ground)
+			fScore += (esc < count / 8) ? (g_bChase ? -3000.0 : (-900.0 * fClimb + 600.0 * (1.0 - fClimb))) : floatmin(float(esc), 300.0) * 3.0;
 		}
 		// (not straight back to where it ran to last: two spots and the seeker in between)
 		if( get_distance_f(fPos, g_fHcLast[plr]) < 250.0 )
