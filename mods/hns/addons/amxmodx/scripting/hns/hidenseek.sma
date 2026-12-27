@@ -7448,7 +7448,9 @@ bool:hnschase_go(plr, Float:fNow, bool:bRun, seeker)
 		// in after was knifed there)
 		if( botnav_pocket(fPick[k]) )
 		{
-			fPickScore[k] -= 400.0;
+			// (a dead end in a chase is where it ends: only when there's nowhere else - nova's east pit held a third of
+			// its runners caught "moving" on the spot)
+			fPickScore[k] -= 3000.0;
 			for( new i = 1; i <= g_MaxPlayers; i++ )
 			{
 				if( g_bConnected[i] && g_bAlive[i] && cs_get_user_team(i) == HNS_TEAM_SEEKER )
