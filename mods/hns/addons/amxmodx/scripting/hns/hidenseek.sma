@@ -6623,11 +6623,12 @@ hnsseek_next(plr)
 hnsseek_route(plr, bool:bChase = false)
 {
 	new flags = hnsseek_route0(plr, bChase);
+	// (after a hider: gm_botnav BN_CHASE, 64 - jump links that save less are worth it now)
 	if( bChase && get_gametime() - g_fHsClueAt[plr] < 1.0 )
 	{
-		return flags | hnsseek_pocket_flags(plr, g_fHsClue[plr], true);
+		return flags | 64 | hnsseek_pocket_flags(plr, g_fHsClue[plr], true);
 	}
-	return flags | 32;
+	return flags | 32 | (bChase ? 64 : 0);
 }
 
 // 0 when this seeker may go down into the pocket at fTo (and is counted in), else 32 (BN_NOPOCKET: to its edge).
