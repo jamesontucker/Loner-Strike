@@ -4991,6 +4991,8 @@
     },
     "internalError": "Something went wrong on Loner-Strike's side.",
     "jumps": {
+      "findStopped": "Finding jumps stopped before it was done (it ran out of time or another job needed the slot).",
+      "findTooBig": "This nav is too big or too damaged to search for jumps.",
       "why": {
         "ceiling": "The jump hits the ceiling on the way and drops short.",
         "elsewhere": "The jump comes down somewhere else (a wall turns it, or it goes past the landing).",

@@ -1897,6 +1897,12 @@ async fn api_jumpfly(State(st): State<Shared>, Path(name): Path<String>, q: Opti
 
 /// The job kind "Find jumps for this map" runs as (the app's job progress)
 pub const FIND_KIND: &str = "jumpfind";
+/// "Find jumps" stops: another job wants the slot (set), or it ran this long
+static FIND_STOP: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+const FIND_LIMIT: std::time::Duration = std::time::Duration::from_secs(20 * 60);
+fn stop_find() {
+    FIND_STOP.store(true, Ordering::Relaxed);
+}
 
 /// The last "Find jumps" of each nav, for the panel: what it found and what the merge did
 fn finds() -> &'static Mutex<HashMap<PathBuf, Value>> {
@@ -1917,16 +1923,23 @@ async fn api_findjumps(State(st): State<Shared>, Path(name): Path<String>, h: He
                 let ctx = map_ctx(&m)?;
                 let hulls = ctx.hulls.clone().ok_or_else(|| Fail::new(StatusCode::OK, crate::i18n::Msg::new("tools.navfix.jumpNoShape", "The map's shape couldn't be read, so jumps can't be tried here.")))?;
                 let nav = with_session(&m, false, |s| Ok(s.doc.to_nav()))?;
+                if nav.areas.len() > MAX_AREAS {
+                    return Err(Fail::new(StatusCode::OK, crate::i18n::Msg::new("tools.navfix.navAreasMostFixer", "This nav has {{max}} areas, the most the fixer makes.").arg("max", &MAX_AREAS)));
+                }
                 let steps = vec![crate::setup::server_step(&m.game, "jumpfind-run", crate::i18n::Msg::new("tools.navfix.step.findJumps", "Trying jumps over {{map}}").arg("map", &m.name).en(), 1.0)];
                 let game_id = m.game.clone();
-                let id = crate::setup::start_job(FIND_KIND, steps, move |job| {
+                FIND_STOP.store(false, Ordering::Relaxed);
+                // (a job the app starts for the person: it gives way to one the host starts, and stops after FIND_LIMIT)
+                let id = crate::setup::start_job_as(FIND_KIND, None, steps, Some(stop_find as fn()), || {}, move |job| {
                     job.run(&format!("{game_id}/jumpfind-run"), || {
                         use crate::setup::Progress;
                         let started = std::time::Instant::now();
+                        let stop = || FIND_STOP.load(Ordering::Relaxed) || started.elapsed() > FIND_LIMIT;
                         let found = super::jumpfly::find_all(&hulls, &nav, super::jumps::MAX_LINKS, &|done, total| {
                             job.fraction(if total == 0 { 0.0 } else { done as f64 / total as f64 });
                             job.detail(&crate::i18n::Msg::new("tools.navfix.step.findJumpsDetail", "{{done}} of {{total}} gaps tried").arg("done", done).arg("total", total).en());
-                        }, &|| false);
+                        }, &stop)
+                        .map_err(|e| e.msg().en())?;
                         let n = found.len();
                         let merged = with_session(&m, false, |s| {
                             let e = apply(&s.doc, &Op::JumpMerge { found }, None).map_err(|msg| Fail::new(StatusCode::OK, msg))?;

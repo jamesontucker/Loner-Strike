@@ -350,14 +350,20 @@ pub fn fly_pair(h: &MapHulls, n: &Nav, a: usize, b: usize, takeoff: [f32; 3], la
 /// short hop apart (16-300 across, the far floor up to 60 above and 300 below) with no walk between them nearly
 /// as short, a jump from the near area's edge toward the far one (and up to 16 along the edge when the takeoff
 /// is too tight), test-flown as [`fly_pair`]. `progress(done, total)` is called now and then; `stop` ends it early.
-/// At most `max` links (the cheapest kinds, the surest, the shortest first)
-pub fn find_all(h: &MapHulls, n: &Nav, max: usize, progress: &dyn Fn(usize, usize), stop: &dyn Fn() -> bool) -> Vec<Link> {
+/// At most `max` links (the cheapest kinds, the surest, the shortest first). Err: the nav is too big or too
+/// damaged to search (more grid cells than GRID_BUDGET), or `stop` said so
+pub fn find_all(h: &MapHulls, n: &Nav, max: usize, progress: &dyn Fn(usize, usize), stop: &dyn Fn() -> bool) -> Result<Vec<Link>, FindError> {
     let areas = &n.areas;
     let index = n.index_of();
     // (a damaged or made-up nav: areas with corners or heights that aren't numbers, or outside the world,
     // are left out - their grid cells would never end)
     const WORLD: f32 = 32768.0;
-    let sane = |a: &crate::goldsrc::nav::Area| a.lo.iter().chain(a.hi.iter()).chain([a.ne_z, a.sw_z].iter()).all(|v| v.is_finite() && v.abs() <= WORLD);
+    // (and areas bigger than any a nav makes: the learner's are at most a few hundred units a side)
+    let sane = |a: &crate::goldsrc::nav::Area| {
+        a.lo.iter().chain(a.hi.iter()).chain([a.ne_z, a.sw_z].iter()).all(|v| v.is_finite() && v.abs() <= WORLD)
+            && (a.hi[0] - a.lo[0]).abs() <= MAX_SIDE
+            && (a.hi[1] - a.lo[1]).abs() <= MAX_SIDE
+    };
     let ok_area: Vec<bool> = areas.iter().map(sane).collect();
     let ctr: Vec<[f32; 3]> = areas.iter().map(|a| {
         let c = a.center();
@@ -402,6 +408,7 @@ pub fn find_all(h: &MapHulls, n: &Nav, max: usize, progress: &dyn Fn(usize, usiz
     let lim = (WORLD / cell).ceil() as i32 + 1;
     let c = |v: f32| ((v / cell).floor() as i32).clamp(-lim, lim);
     let mut grid: std::collections::HashMap<(i32, i32), Vec<usize>> = Default::default();
+    let mut put = 0usize;
     for (i, a) in areas.iter().enumerate() {
         if !ok_area[i] {
             continue;
@@ -410,10 +417,14 @@ pub fn find_all(h: &MapHulls, n: &Nav, max: usize, progress: &dyn Fn(usize, usiz
         for gx in c(x0)..=c(x1) {
             for gy in c(y0)..=c(y1) {
                 grid.entry((gx, gy)).or_default().push(i);
+                put += 1;
             }
         }
+        if put > GRID_BUDGET {
+            return Err(FindError::TooBig);
+        }
         if i % 256 == 0 && stop() {
-            return vec![];
+            return Err(FindError::Stopped);
         }
     }
     let mut pairs = vec![];
@@ -422,17 +433,15 @@ pub fn find_all(h: &MapHulls, n: &Nav, max: usize, progress: &dyn Fn(usize, usiz
             continue;
         }
         if i % 64 == 0 && stop() {
-            return vec![];
+            return Err(FindError::Stopped);
         }
         let (x0, y0, x1, y1) = bx(a);
-        let mut near: Vec<usize> = vec![];
+        let mut near: std::collections::BTreeSet<usize> = Default::default();
         for gx in c(x0 - 300.0)..=c(x1 + 300.0) {
             for gy in c(y0 - 300.0)..=c(y1 + 300.0) {
                 near.extend(grid.get(&(gx, gy)).into_iter().flatten().copied());
             }
         }
-        near.sort_unstable();
-        near.dedup();
         for j in near {
             if j == i || a.conns.iter().any(|c| c.contains(&areas[j].id)) {
                 continue;
@@ -453,7 +462,7 @@ pub fn find_all(h: &MapHulls, n: &Nav, max: usize, progress: &dyn Fn(usize, usiz
         if k % 64 == 0 {
             progress(k, total);
             if stop() {
-                break;
+                return Err(FindError::Stopped);
             }
         }
         let (a, b) = (&areas[i], &areas[j]);
@@ -488,7 +497,30 @@ pub fn find_all(h: &MapHulls, n: &Nav, max: usize, progress: &dyn Fn(usize, usiz
         out.truncate(max);
     }
     out.sort_by_key(|l| (l.from, l.to));
-    out
+    Ok(out)
+}
+
+/// The biggest nav area side the finder takes (bigger: left out as damaged)
+pub const MAX_SIDE: f32 = 4096.0;
+/// The most grid entries the finder makes (a real nav of 10,000 areas makes a few tens of thousands)
+pub const GRID_BUDGET: usize = 2_000_000;
+
+/// Why the whole-map finder gave up
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum FindError {
+    /// the nav covers more of the map than any real one (damaged)
+    TooBig,
+    /// stopped: asked to, or out of time
+    Stopped,
+}
+
+impl FindError {
+    pub fn msg(self) -> crate::i18n::Msg {
+        match self {
+            FindError::TooBig => crate::i18n::Msg::new("tools.jumps.findTooBig", "This nav is too big or too damaged to search for jumps."),
+            FindError::Stopped => crate::i18n::Msg::new("tools.jumps.findStopped", "Finding jumps stopped before it was done (it ran out of time or another job needed the slot)."),
+        }
+    }
 }
 
 /// Whether a made link's miss could kill (the layer's red mark, gm_botnav's careful routes skip it)
@@ -522,12 +554,12 @@ mod tests {
     #[test]
     fn finds_the_hop_by_itself() {
         let (h, n, _, _) = room();
-        let found = find_all(&h, &n, 1024, &|_, _| {}, &|| false);
+        let found = find_all(&h, &n, 1024, &|_, _| {}, &|| false).unwrap();
         assert!(found.iter().any(|l| l.from == 1 && l.to == 2), "{found:?}");
         // (none where the nav walks already)
         let mut walk = n.clone();
         walk.areas[0].conns[1].push(2);
-        assert!(!find_all(&h, &walk, 1024, &|_, _| {}, &|| false).iter().any(|l| l.from == 1 && l.to == 2));
+        assert!(!find_all(&h, &walk, 1024, &|_, _| {}, &|| false).unwrap().iter().any(|l| l.from == 1 && l.to == 2));
     }
 
     /// A damaged nav (a corner far outside the world, a height that isn't a number) can't make the finder
@@ -547,11 +579,20 @@ mod tests {
         inf.hi[1] = f32::INFINITY;
         n.areas.extend([huge, nan, inf]);
         let t = std::time::Instant::now();
-        let found = find_all(&h, &n, 1024, &|_, _| {}, &|| false);
+        let found = find_all(&h, &n, 1024, &|_, _| {}, &|| false).unwrap();
         assert!(t.elapsed() < std::time::Duration::from_secs(10), "{:?}", t.elapsed());
         assert!(found.iter().all(|l| l.from <= 2 && l.to <= 2), "{found:?}");
         // (and stop() ends it)
-        assert!(find_all(&h, &n, 1024, &|_, _| {}, &|| true).is_empty());
+        assert_eq!(find_all(&h, &n, 1024, &|_, _| {}, &|| true).unwrap_err(), FindError::Stopped);
+        // (many areas as big as they may be, all over the world: a budget, not a hang)
+        let (h, mut n, _, _) = room();
+        let big = |id: u32, x: f32, y: f32| crate::goldsrc::nav::Area { id, attr: 0, lo: [x, y, 0.0], hi: [x + MAX_SIDE, y + MAX_SIDE, 0.0], ne_z: 0.0, sw_z: 0.0, conns: Default::default(), hiding: vec![], approach: vec![], encounters: vec![], place: 0 };
+        for k in 0..20_000u32 {
+            n.areas.push(big(10 + k, -16000.0 + (k % 7) as f32 * 4000.0, -16000.0 + (k % 5) as f32 * 4000.0));
+        }
+        let t = std::time::Instant::now();
+        assert_eq!(find_all(&h, &n, 1024, &|_, _| {}, &|| false).unwrap_err(), FindError::TooBig);
+        assert!(t.elapsed() < std::time::Duration::from_secs(10), "{:?}", t.elapsed());
     }
 
     #[test]
