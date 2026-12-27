@@ -2895,12 +2895,7 @@ public sb_prethink(id)
 				if (sb_shown(g_Act[s]) && dist2d(at, g_SbP[sb_idx(s)][g_SbPN[sb_idx(s)] / 2]) < 170.0)
 					g_NoHop[id] = now + 0.5
 			for (new s = 0; s < g_ActN; s++)
-				if (sb_shown(g_Act[s]) && sb_try(id, s, sb_of(g_Act[s]) == TW_I ? tw_chance(id) : sb_is(g_Act[s]) || g_DoorKind[s] != DK_CRAWL ? get_pcvar_num(g_pZTry) + bot_skill(id) * 4
-					// (a crawl door takes no knack, only nerve: some make it, one at a time and crouched - the builders' shots
-					// are what keeps it. With the hard door's few in 100 none came through in a round; at 40 + 8 a skill step
-					// street's zombie bots came in by it first in 5 crawl-door rounds of 8, the round over in 40-130 s. It
-					// moves with the balance's hard-door tries: inferno's builders won every round with the damage at its floor)
-					: min(95, 20 + get_pcvar_num(g_pZTry) + bot_skill(id) * 6)))
+				if (sb_shown(g_Act[s]) && sb_try(id, s, z_chance(id, s)))
 					break
 		}
 		return FMRES_IGNORED
@@ -4155,6 +4150,19 @@ hd_off_sill(id, Float:now, bool:builder = false)
 	}
 }
 
+// How likely a zombie bot gets a way in right this go (the balance's tries: the bots' knack, not the way's): a tower's stair
+// or boost by tw_chance; a crawl door takes no knack, only nerve: some make it, one at a time and crouched - the builders'
+// shots are what keeps it (with the hard door's few in 100 none came through in a round; at 40 + 8 a skill step street's
+// zombie bots came in by it first in 5 crawl-door rounds of 8). It moves with the balance's hard-door tries
+z_chance(id, s)
+{
+	if (sb_of(g_Act[s]) == TW_I)
+		return tw_chance(id)
+	if (sb_is(g_Act[s]) || g_DoorKind[s] != DK_CRAWL)
+		return get_pcvar_num(g_pZTry) + bot_skill(id) * 4
+	return min(95, 20 + get_pcvar_num(g_pZTry) + bot_skill(id) * 6)
+}
+
 // On a door's sill or in its doorway: on along the way in from where it is, by its keys (sb_rp_keys) - a builder back in,
 // a zombie in after it, as anyone there would go (they were pushed at 250, a zombie out again: no try had got it there).
 // false: not near the way
@@ -4176,6 +4184,17 @@ bool:hd_push(id, i, Float:now, bool:builder, s)
 	// (not one already at the end of it, inside: in)
 	if (w < 0 || w >= g_SbPN[i] - 8)
 		return false
+	// (a zombie up on a sill by its own hop or a crawl takes the same tries as any zombie's way in - the balance's lever for
+	// every map alike: a miss is a fumble there, back down outside, by its keys, for another go later. Castle's zombies hopped
+	// onto its sills and walked in 8 times in 10, aztec's and street's 1 in 100)
+	if (!builder && random_num(1, 100) > z_chance(id, s))
+	{
+		vec_copy(g_SbP[i][0], g_RpBackTo[id])
+		g_RpBackUntil[id] = now + 1.0
+		g_RpNext[id] = now + random_float(2.0, 4.0)
+		botnav_stop(id)
+		return true
+	}
 	sb_replay(id, s, 100)
 	g_RpW[id] = w
 	static Float:said[33]
