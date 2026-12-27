@@ -845,6 +845,24 @@ bool:tw_cmd(id, uc)
 	va[1] = floatatan2(g_TwCell[c][1] - me[1], g_TwCell[c][0] - me[0], degrees)
 	set_uc(uc, UC_ViewAngles, va)
 	new Float:d = dist2d(me, g_TwCell[c])
+	// (no walking into a hole in the top - a block short of it: another spot)
+	new Float:a[3], Float:b[3], Float:f
+	a[0] = me[0] + floatcos(va[1], degrees) * 24.0
+	a[1] = me[1] + floatsin(va[1], degrees) * 24.0
+	a[2] = me[2]
+	vec_copy(a, b)
+	b[2] -= 60.0
+	engfunc(EngFunc_TraceHull, a, b, IGNORE_MONSTERS, HULL_HEAD, id, 0)
+	get_tr2(0, TR_flFraction, f)
+	if (f >= 1.0 && !get_tr2(0, TR_StartSolid))
+	{
+		g_TwCellOf[id] = -1
+		g_TwWalk[id] = false
+		set_uc(uc, UC_ForwardMove, 0.0)
+		set_uc(uc, UC_SideMove, 0.0)
+		set_uc(uc, UC_Buttons, get_uc(uc, UC_Buttons) & ~(IN_JUMP | IN_FORWARD | IN_BACK | IN_MOVELEFT | IN_MOVERIGHT | IN_DUCK))
+		return true
+	}
 	set_uc(uc, UC_ForwardMove, d > 24.0 ? 150.0 : 70.0)
 	set_uc(uc, UC_SideMove, 0.0)
 	set_uc(uc, UC_Buttons, (get_uc(uc, UC_Buttons) & ~(IN_JUMP | IN_BACK | IN_MOVELEFT | IN_MOVERIGHT | IN_DUCK)) | IN_FORWARD)

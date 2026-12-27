@@ -2704,17 +2704,14 @@ bool:sb_taken(s)
 {
 	// (a tower's stair in the fight: zombies go up it in a line, as people rush one - one at a time, each one alone on
 	// top with all the builders, a tower never fell: aztec, builders 11 of 11 with zombies up it 23 times)
+	// (one at a time onto it, the next once the one ahead is a body or two up - as on a builders' way. Four at once 0.7 s
+	// apart jammed the one-block stair: the one ahead missed or waited, the ones behind stood in each other, 1-4 in 100 got up)
 	if (bb_game() && tw_slot(s))
 	{
-		new n, Float:now = get_gametime()
 		for (new p = 1; p <= MaxClients; p++)
-			if (g_RpBase[p] >= 0 && g_RpSlot[p] == s && get_user_team(p) == USER_ZOMBIE)
-			{
-				if (now - g_RpAt[p] < 0.7)
-					return true
-				n++
-			}
-		return n >= 4
+			if (g_RpBase[p] >= 0 && g_RpSlot[p] == s && get_user_team(p) == USER_ZOMBIE && g_RpW[p] < 10)
+				return true
+		return false
 	}
 	if (bb_game() && get_gametime() < g_RpTurn[s])
 		return true
@@ -2739,8 +2736,29 @@ bool:sb_try(id, s, chance)
 		return false
 	if (dist2d(me, g_SbP[i][0]) > 72.0 || floatabs(me[2] - g_SbP[i][0][2]) > 48.0)
 	{
+		// (a zombie waiting its turn back from the start: when the way's free and it's the nearest of those waiting, it walks
+		// up to the start by its keys)
+		if (get_user_team(id) == USER_ZOMBIE)
+		{
+			new Float:d = dist2d(me, g_SbP[i][0])
+			if (d > 170.0 || floatabs(me[2] - g_SbP[i][0][2]) > 48.0 || now < g_RpNext[id] || sb_taken(s))
+				return false
+			new Float:q[3]
+			for (new o = 1; o <= MaxClients; o++)
+			{
+				if (o == id || !is_user_alive(o) || get_user_team(o) != USER_ZOMBIE || g_RpBase[o] >= 0)
+					continue
+				pev(o, pev_origin, q)
+				if (dist2d(q, g_SbP[i][0]) < d)
+					return false
+			}
+			sb_start_spot(i, q)
+			vec_copy(q, g_RpBackTo[id])
+			g_RpBackUntil[id] = now + 1.0
+			return true
+		}
 		// (a builder stopped half way over it: on from there)
-		if (get_user_team(id) != USER_HUMAN || now < g_RpNext[id] || sb_taken(s))
+		if (now < g_RpNext[id] || sb_taken(s))
 			return false
 		for (new w = g_SbPN[i] - 2; w > 4; w--)
 			if (dist2d(me, g_SbP[i][w]) < 24.0 && floatabs(me[2] - g_SbP[i][w][2]) < 28.0)
@@ -2837,8 +2855,25 @@ bool:sb_zombie(id, s, Float:now)
 {
 	if (!sb_shown(g_Act[s]))
 		return false
-	new Float:p[3]
-	sb_start_spot(sb_idx(s), p)
+	new Float:p[3], i = sb_idx(s)
+	sb_start_spot(i, p)
+	// (waiting their turn a little back and to the sides of it, not all on its first step: a ring of spots by the zombie's
+	// number, behind where the way starts - they stood in each other at its foot and the one on it was stopped by them)
+	new Float:dx = g_SbP[i][0][0] - g_SbP[i][min(8, g_SbPN[i] - 1)][0], Float:dy = g_SbP[i][0][1] - g_SbP[i][min(8, g_SbPN[i] - 1)][1]
+	new Float:l = floatmax(1.0, floatsqroot(dx * dx + dy * dy)), Float:q[3], Float:f
+	new Float:side = (float(id % 5) - 2.0) * 40.0, Float:back = 40.0 + float((id / 5) % 3) * 36.0
+	q[0] = p[0] + (dx * back - dy * side) / l
+	q[1] = p[1] + (dy * back + dx * side) / l
+	q[2] = p[2] + 36.0
+	if (sf_hull(q, q, f, HULL_HUMAN))
+	{
+		new a = spot_area(q)
+		if (a >= 0 && floatabs(g_Z[a] - p[2]) < 40.0)
+		{
+			p[0] = q[0]
+			p[1] = q[1]
+		}
+	}
 	g_ZPlot[id] = false
 	g_ZBash[id] = false
 	server_cmd("ls_mode goal %d go_hold %.0f %.0f %.0f 0 72 %.0f 40", id, p[0], p[1], p[2], g_ZUntil[id] - now + 2.0)
@@ -3358,12 +3393,13 @@ sb_replay_frame(id)
 		// builders off its edge in the prep, where nothing put them back any more)
 		if (human && i != TW_I)
 			clear_landing(id)
-		// (on a tower's top, off the stair's head at once - toward the top's middle, by its keys, then its spot: one stood
-		// where it came up and the next, a crouch-jump under him, couldn't get over the edge past him)
+		// (on a tower's top, off the stair's head at once - on to where the way ends on the top, by its keys, then its spot:
+		// one stood where it came up and the next, a crouch-jump under him, couldn't get over the edge past him. Not toward
+		// the top's middle: a top a block short has a hole there, and builders walked into it)
 		if (human && i == TW_I)
 		{
 			botnav_stop(id)
-			vec_copy(g_SbIn[i], g_RpBackTo[id])
+			vec_copy(g_SbP[i][n - 1], g_RpBackTo[id])
 			g_RpBackUntil[id] = now + 0.8
 		}
 		// (up on its level at the way's end but at the edge of the base's box: on to where the way ends, by its keys, before
