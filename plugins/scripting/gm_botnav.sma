@@ -989,6 +989,26 @@ portal(a, b, const Float:from[3], Float:out[3])
 }
 
 // Nothing to stand on within 250 below the spot 24 units ahead of the bot in that direction (a roof's edge)
+// (botnav_noway 1) The floor a step ahead is a pocket - no way back out - that the route isn't going into: a step off a
+// lip down into it is the round over (Chase runners on hns_green_me's stream walkway slipped into its pools, seekers came)
+bool:pocket_ahead(id, const Float:org[3], Float:vx, Float:vy, nb)
+{
+	if (!get_pcvar_num(g_pNoWay))
+		return false
+	new Float:l = floatsqroot(vx * vx + vy * vy)
+	if (l < 1.0)
+		return false
+	new here = area_under(org)
+	if (here < 0 || g_Trap[here] || g_Trap[nb])
+		return false
+	new Float:p[3]
+	p[0] = org[0] + vx / l * 28.0
+	p[1] = org[1] + vy / l * 28.0
+	p[2] = org[2]
+	new a = area_under(p)
+	return a >= 0 && a != here && g_Trap[a] && (org[2] - 36.0) - area_z(a, p[0], p[1]) > 24.0
+}
+
 bool:ledge_ahead(id, const Float:org[3], Float:vx, Float:vy)
 {
 	new Float:l = floatsqroot(vx * vx + vy * vy)
@@ -3695,7 +3715,7 @@ public fw_postthink(id)
 	if ((g_Flags[id] & (BN_LADDERS | BN_SAFE)) && (pev(id, pev_flags) & FL_ONGROUND) && !(g_WpJump[id] && g_Deadly[nb])
 		&& !(g_WpLad[id] < 0 && planned > 120.0 && planned < DEADLY_DROP && fall_damage(drop_ahead(id, org, wx, wy)) < float(get_user_health(id)) - 15.0
 			&& drop_ahead(id, org, wx, wy) < planned + ((g_Flags[id] & BN_HURRY) ? 128.0 : 64.0))
-		&& ledge_ahead(id, org, wx, wy))
+		&& (ledge_ahead(id, org, wx, wy) || pocket_ahead(id, org, wx, wy, nb)))
 	{
 		guarded = true
 		new Float:wl = floatsqroot(wx * wx + wy * wy)
