@@ -286,12 +286,28 @@ new g_JmpFails[33][MAX_JUMPS]
 new g_JumpMode[33], g_JumpMax[33], g_JumpSkill[33]          // (mode 0 none, 1 every link, 2 only ones its team saw)
 new g_WpJmp[33] = { -1, ... }, Float:g_JmpAirAt[33], Float:g_JmpDuckAt[33], Float:g_JmpStartAt[33], g_JmpUsed[33]
 new g_UseJmp, g_JmpMaxKind, g_JmpSeenBit, g_RouteId, bool:g_JmpAnyMiss, bool:g_IgnoreLadFail
+new bool:g_JmpFast, Float:g_JmpRunSp = 250.0, bool:g_JmpCanSwap, Float:g_JmpHurtAt[33]
 new g_FloodJmp, g_FloodJmpBit                               // (floods: 0 no jumps, 1 all, 2 only those seen by g_FloodJmpBit)
 // The jump finder (botnav_jump_find 1): a map with a mesh and no .jmp gets its jump links found here, in the game, the
 // way jumps/jumpfind.py finds the pack's - each candidate's flight run over the engine's own hulls, a little each tick -
 // and written to maps/<map>.jmp ("# found in game"). Bots' own success counts then trim it: at the map's end, links
 // they missed far more than they made come out. A map's own .jmp (the pack's) is never written over
-new g_pJumpFind, g_JfState, g_JfA, g_JfB, bool:g_JfOurs
+new g_pJumpFind, g_JfState, g_JfA, g_JfB, bool:g_JfOurs, bool:g_JfRedo
+#define JF_TRACES 2500                // (hull traces a tick at most: a few ms)
+#define JF_MAX 1024
+new g_JfLine[JF_MAX][160], g_JfTraces
+// Each link flown again here at load, a few a tick (the bot brain's check, bot_ls_jumps): kept only if it lands from its
+// takeoff and 4 either side, its run-up clear and floored - doors, breakables and tight hulls the offline finder never
+// saw. Forgiving ones (yaw +-2.5, speed -12/+8 land too) are the only ones weak bots take. Its least speed that lands
+// (vmin: a bot that can't run that fast with what it holds doesn't take it) and what it saves against the walk (a hop
+// over a lip the walk goes round as fast isn't worth the noise: botnav_jump_save, 200; a run from someone or after
+// someone 0.6 of it)
+new bool:g_JmpChecked[MAX_JUMPS], bool:g_JmpOff[MAX_JUMPS], bool:g_JmpEasy[MAX_JUMPS], Float:g_JmpVmin[MAX_JUMPS], Float:g_JmpSave[MAX_JUMPS]
+new g_JcState, g_JcArea, g_JcK, g_JcFly, g_JcEasy, g_JcShort, g_pJumpSave
+new Float:g_JmpExpAt[MAX_JUMPS][2], bool:g_JmpExp[MAX_JUMPS][2]   // (a landing a known enemy sees, by team: when judged, and so)
+new g_JsMade, g_JsMiss, g_JsOver, g_JsSwap
+new Float:g_SeenFoeAt[33], g_JmpSwapBack[33], bool:g_JmpSwap[33], Float:g_JmpSwapAt[33]
+#define BN_CHASE 64                   // a route after someone: its jumps are worth more (with BN_HURRY's run from someone)
 new g_JfFound
 new bool:g_UseLad                                  // (astar: this search may climb)
 new bool:g_SafeDrops                               // (astar: this search keeps off drops that hurt - BN_LADDERS or BN_SAFE,
@@ -313,6 +329,8 @@ public plugin_init()
 	// (1: routes keep out of pockets with no way back to the spawns - mark_traps. For modes where every place should
 	// lead back, Hide and Seek; ZE, ZP and Deathrun maps are one-way by design, 223 of dustwood's 287 areas are "pockets")
 	g_pNoWay = register_cvar("botnav_noway", "0")
+	g_pJumpSave = register_cvar("botnav_jump_save", "200")
+	register_event("Damage", "ev_jmp_damage", "b", "2!0")
 	register_srvcmd("botnav_gridtest", "cmd_gridtest")
 	register_srvcmd("botnav_send", "cmd_send")
 	register_srvcmd("botnav_islands", "cmd_islands")
@@ -341,8 +359,16 @@ public plugin_cfg()
 	set_task(TICK, "task_tick", TASK_TICK, _, _, "b")
 }
 
+public ev_jmp_damage(id)
+{
+	if (1 <= id <= 32)
+		g_JmpHurtAt[id] = get_gametime()
+}
+
 public plugin_end()
 {
+	if (g_JsMade + g_JsMiss > 0)
+		log_amx("Bot navigation: jumps made %d, missed %d, knife out for %d, takeoffs over the bot's speed %d", g_JsMade, g_JsMiss, g_JsSwap, g_JsOver)
 	jump_find_trim()
 }
 
@@ -1759,15 +1785,26 @@ load_jumps()
 		}
 		return
 	}
-	new line[256], t[15][16]
+	new line[256], t[15][16], lines, firstSeen, otherNotes
 	while (!feof(f) && g_Jumps < MAX_JUMPS)
 	{
 		fgets(f, line, charsmax(line))
 		trim(line)
-		if (equal(line, "# found in game", 15))
-			g_JfOurs = true
+		// (ours - the finder's - only when its first line says so and nothing else is noted in it: a pack's file, a
+		// person's own, one the Nav Fixer made, are never written over)
+		if (line[0] && !firstSeen)
+		{
+			firstSeen = 1
+			if (equal(line, "# found in game", 15))
+				g_JfOurs = true
+			else if (line[0] == '#')
+				otherNotes++
+		}
+		else if (line[0] == '#')
+			otherNotes++
 		if (!line[0] || line[0] == '#')
 			continue
+		lines++
 		if (parse(line, t[0], 15, t[1], 15, t[2], 15, t[3], 15, t[4], 15, t[5], 15, t[6], 15, t[7], 15, t[8], 15, t[9], 15,
 			t[10], 15, t[11], 15, t[12], 15, t[13], 15, t[14], 15) < 15)
 			continue
@@ -1799,9 +1836,31 @@ load_jumps()
 		// (what's under its flight, from the takeoff: a miss over a deep drop kills, whatever the finder's noisy tries
 		// said - none of them missed on hns_floppytown's roof gap, and bots that did fell 865 to their death)
 		g_JmpMiss[j] = floatmax(g_JmpMiss[j], jump_under(j))
+		g_JmpChecked[j] = g_JmpOff[j] = g_JmpEasy[j] = false
+		g_JmpVmin[j] = g_JmpSpeed[j]
+		g_JmpSave[j] = 0.0
+		g_JmpExpAt[j][0] = g_JmpExpAt[j][1] = 0.0
 		g_Jumps++
 	}
 	fclose(f)
+	if (otherNotes)
+		g_JfOurs = false
+	// (a file made for another mesh: its area numbers name other places - the PC's zm_deko2.jmp matched 2 of 260. Not
+	// used; found again here if it was the finder's own and the mode finds them, never over anyone else's)
+	if (lines >= 8 && g_Jumps * 2 < lines)
+	{
+		log_amx("Bot navigation: %s is for another nav (%d of %d links fit this one) - not used", path, g_Jumps, lines)
+		g_Jumps = 0
+		arrayset(g_JFirst, 0, MAX_AREAS + 1)
+		if (g_JfOurs && get_pcvar_num(g_pJumpFind) && map_name_ok(map))
+		{
+			g_JfRedo = true
+			g_JfState = 1
+			g_JfA = g_JfB = g_JfFound = 0
+			log_amx("Bot navigation: finding jump links for %s again", map)
+		}
+		return
+	}
 	// (each area's links out, in a list)
 	new n = 0
 	for (new a = 0; a < g_Areas; a++)
@@ -1813,6 +1872,93 @@ load_jumps()
 	}
 	g_JFirst[g_Areas] = n
 	log_amx("Bot navigation: %d jump links from %s", g_Jumps, path)
+	g_JcState = g_Jumps > 0 ? 1 : 0
+	g_JcArea = g_JcK = g_JcFly = g_JcEasy = g_JcShort = 0
+}
+
+// One tick's worth of the links' check (g_JcState 1): area by area, its walk flooded once, its links flown
+jump_check_step()
+{
+	g_JfTraces = 0
+	while (g_JfTraces < JF_TRACES && g_JcState == 1)
+	{
+		if (g_JcArea >= g_Areas)
+		{
+			g_JcState = 2
+			log_amx("Bot navigation: %d of %d jump links fly here (%d forgiving), %d of them save %.0f+ of walk", g_JcFly, g_Jumps, g_JcEasy, g_JcShort, get_pcvar_float(g_pJumpSave))
+			return
+		}
+		new a = g_JcArea, first = g_JFirst[a], end = g_JFirst[a + 1]
+		if (first + g_JcK >= end)
+		{
+			g_JcArea++
+			g_JcK = 0
+			continue
+		}
+		if (g_JcK == 0)
+		{
+			// (its walk without jumps: a route's own costs)
+			new keep = g_FloodJmp
+			g_FloodJmp = 0
+			flood(JF_SLOT, a, false, 4000.0)
+			g_FloodJmp = keep
+			g_JfTraces += 200
+		}
+		jump_check(g_JList[first + g_JcK])
+		g_JcK++
+	}
+}
+
+// A link's flight from its takeoff (lat units to its side) at speed sp, yaw off by dyaw: lands on its far area
+bool:jc_fly(j, Float:lat, Float:sp, Float:dyaw)
+{
+	new Float:yaw = g_JmpYaw[j] + dyaw, Float:o[3], Float:v[3], Float:land[3]
+	o[0] = g_JmpO[j][0] - floatsin(g_JmpYaw[j], degrees) * lat
+	o[1] = g_JmpO[j][1] + floatcos(g_JmpYaw[j], degrees) * lat
+	o[2] = g_JmpO[j][2]
+	v[0] = floatcos(yaw, degrees) * sp; v[1] = floatsin(yaw, degrees) * sp; v[2] = JUMP_V
+	if (jf_fly(o, v, g_JmpDuck[j] ? 0.1 : -1.0, g_JmpB[j], land))
+		return true
+	// (or down on the landing's level beside it, as a bot's landing counts)
+	return dist2d(land, g_JmpL[j]) < 80.0 && floatabs(land[2] - g_JmpL[j][2]) < 30.0
+}
+
+jump_check(j)
+{
+	g_JmpChecked[j] = true
+	new Float:dx = floatcos(g_JmpYaw[j], degrees), Float:dy = floatsin(g_JmpYaw[j], degrees), Float:sp = g_JmpSpeed[j]
+	if (!jf_runup(g_JmpO[j], dx, dy, g_JmpRun[j]) || !jc_fly(j, 0.0, sp, 0.0) || !jc_fly(j, 4.0, sp, 0.0) || !jc_fly(j, -4.0, sp, 0.0))
+	{
+		g_JmpOff[j] = true
+		return
+	}
+	g_JcFly++
+	g_JmpEasy[j] = jc_fly(j, 0.0, sp - 12.0, 2.5) && jc_fly(j, 0.0, sp - 12.0, -2.5) && jc_fly(j, 0.0, floatmin(sp + 8.0, 320.0), 2.5)
+		&& jc_fly(j, 0.0, floatmin(sp + 8.0, 320.0), -2.5)
+	if (g_JmpEasy[j])
+		g_JcEasy++
+	// (its least speed that lands, and 4 either side)
+	new Float:lo = 100.0, Float:hi = sp
+	for (new i = 0; i < 5; i++)
+	{
+		new Float:mid = (lo + hi) * 0.5
+		if (jc_fly(j, 0.0, mid, 0.0) && jc_fly(j, 4.0, mid, 0.0) && jc_fly(j, -4.0, mid, 0.0))
+			hi = mid
+		else
+			lo = mid
+	}
+	g_JmpVmin[j] = hi
+	// (what it saves: the walk between the areas' middles, less middle to takeoff, the flight, landing to middle)
+	new a = g_JmpA[j], b = g_JmpB[j]
+	new Float:walk = g_Flood[JF_SLOT][b]
+	new Float:c[3]
+	c[0] = g_ACx[a]; c[1] = g_ACy[a]; c[2] = g_ACz[a] + 36.0
+	new Float:via = dist2d(c, g_JmpO[j]) + dist2d(g_JmpO[j], g_JmpL[j])
+	c[0] = g_ACx[b]; c[1] = g_ACy[b]
+	via += dist2d(g_JmpL[j], c)
+	g_JmpSave[j] = walk < 0.0 ? 99999.0 : walk - via
+	if (g_JmpSave[j] >= get_pcvar_float(g_pJumpSave))
+		g_JcShort++
 }
 
 // The deepest floor under a link's flight line below its takeoff's feet (2000: nothing within 1000)
@@ -1838,16 +1984,48 @@ Float:jump_under(j)
 jump_between(a, b)
 {
 	for (new k = g_JFirst[a], end = g_JFirst[a + 1]; k < end; k++)
-		if (g_JmpB[g_JList[k]] == b)
+		if (g_JmpB[g_JList[k]] == b && g_JmpChecked[g_JList[k]] && !g_JmpOff[g_JList[k]])
 			return g_JList[k]
 	return -1
+}
+
+// How fast a bot can run with what it holds (its maxspeed, the server's sv_maxspeed)
+Float:run_speed(id)
+{
+	new Float:m = 250.0
+	pev(id, pev_maxspeed, m)
+	if (m <= 1.0)
+		m = 250.0
+	return floatmin(m, get_cvar_float("sv_maxspeed"))
+}
+
+// A bot that may put its knife out for a jump's run-up: a person's speed with a knife (250) where what it holds is
+// slower, and nothing going on - no enemy seen for 8 s, not hurt for 8 s. Zombies hold knives already
+bool:may_swap(id)
+{
+	new Float:now = get_gametime()
+	if (now - g_SeenFoeAt[id] < 8.0 || now - g_JmpHurtAt[id] < 8.0 || get_user_weapon(id) == CSW_KNIFE)
+		return false
+	return !(pev(id, pev_button) & (IN_ATTACK | IN_ATTACK2 | IN_RELOAD | IN_USE))
 }
 
 // Whether route searches now may take jump link j (g_UseJmp, g_JmpMaxKind, g_JmpSeenBit, g_RouteId: compute_path's)
 bool:jump_usable(j)
 {
-	if (g_JmpKind[j] > g_JmpMaxKind)
+	if (g_JmpKind[j] > g_JmpMaxKind || !g_JmpChecked[j] || g_JmpOff[j])
 		return false
+	// (only real shortcuts: a run from or after someone takes ones that save less)
+	if (g_JmpSave[j] < get_pcvar_float(g_pJumpSave) * (g_JmpFast ? 0.6 : 1.0))
+		return false
+	if (g_RouteId >= 1 && g_RouteId <= 32)
+	{
+		// (weak bots only the forgiving ones)
+		if (g_JumpSkill[g_RouteId] < 2 && !g_JmpEasy[j])
+			return false
+		// (not one it can't run fast enough for with what it holds - unless its knife would do and it may put it out)
+		if (g_JmpVmin[j] + 8.0 > g_JmpRunSp && !(g_JmpCanSwap && g_JmpVmin[j] + 8.0 <= floatmin(250.0, get_cvar_float("sv_maxspeed"))))
+			return false
+	}
 	// (a careful route's jumps: none with a fall that kills under it - in the engine 97 of 100 land, and the other 3
 	// over hns_etheral's pit were seekers dead)
 	if (g_SafeDrops && g_JmpMiss[j] >= DEADLY_DROP && !g_JmpAnyMiss)
@@ -1864,7 +2042,63 @@ bool:jump_usable(j)
 Float:jump_cost(j)
 {
 	new Float:dx = g_JmpL[j][0] - g_JmpO[j][0], Float:dy = g_JmpL[j][1] - g_JmpO[j][1]
-	return floatsqroot(dx * dx + dy * dy) + 60.0 + float(g_JmpKind[j]) * 25.0
+	new Float:c = floatsqroot(dx * dx + dy * dy) + 60.0 + float(g_JmpKind[j]) * 25.0
+	new id = g_RouteId
+	if (id < 1 || id > 32)
+		return c
+	new team = get_user_team(id)
+	// (a teammate on it now: a queue at one takeoff fed a site one at a time - the brain's de_inferno)
+	new Float:p[3]
+	for (new i = 1; i <= g_MaxPlayers; i++)
+	{
+		if (i == id || !is_user_alive(i) || get_user_team(i) != team)
+			continue
+		if (g_WpJmp[i] == j)
+		{
+			c += 250.0
+			break
+		}
+		pev(i, pev_origin, p)
+		if (dist2d(p, g_JmpO[j]) < 40.0 && floatabs(p[2] - g_JmpO[j][2]) < 40.0)
+		{
+			c += 250.0
+			break
+		}
+	}
+	// (its knife out for it)
+	if (g_JmpVmin[j] + 8.0 > g_JmpRunSp)
+		c += 150.0
+	// (a landing an enemy sees - not when running from someone: then any way out is)
+	if (!g_Hurry && landing_exposed(j, team))
+		c += 500.0
+	return c
+}
+
+// Whether an enemy of team sees link j's landing now (judged once a second a team)
+bool:landing_exposed(j, team)
+{
+	new t = (team == 2) ? 1 : 0, Float:now = get_gametime()
+	if (now - g_JmpExpAt[j][t] < 1.0)
+		return g_JmpExp[j][t]
+	g_JmpExpAt[j][t] = now
+	new Float:l[3], Float:e[3], Float:frac
+	l = g_JmpL[j]
+	l[2] += 20.0
+	new bool:seen
+	for (new i = 1; i <= g_MaxPlayers && !seen; i++)
+	{
+		if (!is_user_alive(i) || get_user_team(i) == team || get_user_team(i) < 1 || get_user_team(i) > 2)
+			continue
+		pev(i, pev_origin, e)
+		if (get_distance_f(e, l) > 2000.0)
+			continue
+		e[2] += 17.0
+		engfunc(EngFunc_TraceLine, e, l, IGNORE_MONSTERS, i, 0)
+		get_tr2(0, TR_flFraction, frac)
+		seen = frac >= 1.0
+	}
+	g_JmpExp[j][t] = seen
+	return seen
 }
 
 // The gap between two areas' boxes, seen from above (0: they touch or overlap)
@@ -1896,9 +2130,6 @@ bool:map_name_ok(const map[])
 	return true
 }
 
-#define JF_TRACES 2500                // (hull traces a tick at most: a few ms)
-#define JF_MAX 1024
-new g_JfLine[JF_MAX][160], g_JfTraces
 
 // One tick's worth of the finder: candidate pairs from area g_JfA on, the near area's walk flooded once
 jump_find_step()
@@ -2057,9 +2288,10 @@ jump_find_write()
 	if (!map_name_ok(map))
 		return
 	formatex(path, charsmax(path), "maps/%s.jmp", map)
-	// (never over one that's there - the pack's, or one written meanwhile)
-	if (file_exists(path))
+	// (never over one that's there - the pack's, or one written meanwhile; the finder's own made for another nav it may)
+	if (file_exists(path) && !g_JfRedo)
 		return
+	g_JfRedo = false
 	new f = fopen(path, "wt")
 	if (!f)
 	{
@@ -2376,6 +2608,9 @@ compute_path(id)
 	g_Hurry = (g_Flags[id] & BN_HURRY) != 0
 	g_DownOnly = (g_Flags[id] & BN_LADDOWN) != 0
 	g_UseJmp = g_JumpMode[id] > 0 && g_Jumps > 0
+	g_JmpFast = (g_Flags[id] & (BN_HURRY | BN_CHASE)) != 0
+	g_JmpRunSp = run_speed(id)
+	g_JmpCanSwap = g_JmpRunSp < 249.0 && may_swap(id)
 	g_JmpMaxKind = g_JumpMax[id]
 	g_JmpSeenBit = (g_JumpMode[id] == 2) ? (1 << clamp(get_user_team(id) - 1, 0, 3)) : 0
 	g_RouteId = id
@@ -2425,6 +2660,7 @@ compute_path(id)
 			g_Flags[id] |= BN_LADDERS
 	}
 	g_UseJmp = 0
+	g_JmpFast = false
 	g_RouteId = 0
 	g_TrapOn = false
 	g_UseLad = false
@@ -2519,6 +2755,19 @@ set_waypoint(id, w, const Float:org[3])
 		if (jl >= 0)
 		{
 			g_WpJmp[id] = jl
+			// (too slow with what it holds: the knife for the run-up, its gun back on landing)
+			if (g_JmpVmin[jl] + 8.0 > run_speed(id) && !g_JmpSwap[id] && may_swap(id))
+			{
+				new wname[32], w = get_user_weapon(id)
+				if (w > 0 && get_weaponname(w, wname, charsmax(wname)) && user_has_weapon(id, CSW_KNIFE))
+				{
+					g_JmpSwapBack[id] = w
+					g_JmpSwap[id] = true
+					g_JmpSwapAt[id] = get_gametime()
+					g_JsSwap++
+					engclient_cmd(id, "weapon_knife")
+				}
+			}
 			g_Wp[id][0] = g_JmpO[jl][0]
 			g_Wp[id][1] = g_JmpO[jl][1]
 			g_Wp[id][2] = g_JmpO[jl][2] - 36.0
@@ -2853,12 +3102,28 @@ bool:jump_frame(id, Float:vel[3])
 	new Float:rx = o[0] - g_JmpO[j][0], Float:ry = o[1] - g_JmpO[j][1]
 	new Float:along = rx * dx + ry * dy, Float:lat = -rx * dy + ry * dx
 	new Float:run = g_JmpRun[j]
+	// (never faster than the bot can run with what it holds - an AWP's 210 took off at 250 in the brain's first run-ups;
+	// its knife coming out: a moment's wait for it)
+	new Float:cap = run_speed(id)
+	if (g_JmpSwap[id] && cap < g_JmpVmin[j] + 8.0 && now - g_JmpSwapAt[id] < 1.5)
+	{
+		vel[0] = vel[1] = 0.0
+		set_pev(id, pev_velocity, vel)
+		return true
+	}
 	if (floatabs(lat) <= 12.0 && along >= -run - 24.0 && along <= 8.0)
 	{
 		// (on the line: the run-up at its speed, nudged onto the line)
-		new Float:sp = g_JmpSpeed[j]
+		new Float:sp = floatmin(g_JmpSpeed[j], cap)
 		vel[0] = dx * sp + dy * lat * 6.0
 		vel[1] = dy * sp - dx * lat * 6.0
+		// (the nudge onto the line inside it too)
+		new Float:vs = floatsqroot(vel[0] * vel[0] + vel[1] * vel[1])
+		if (vs > cap)
+		{
+			vel[0] *= cap / vs
+			vel[1] *= cap / vs
+		}
 		if (along >= -6.0)
 		{
 			// (the takeoff - with a miss now and then below the best, never where a miss could kill)
@@ -2869,14 +3134,17 @@ bool:jump_frame(id, Float:vel[3])
 				yaw += random_float(-1.2, 1.2) * err
 				spd += random_float(-5.0, 5.0) * err
 			}
+			spd = floatmin(spd, cap)
 			vel[0] = floatcos(yaw, degrees) * spd
 			vel[1] = floatsin(yaw, degrees) * spd
 			vel[2] = JUMP_V
+			if (floatsqroot(vel[0] * vel[0] + vel[1] * vel[1]) > cap + 0.5)
+				g_JsOver++
 			g_JmpAirAt[id] = now
 			g_JmpDuckAt[id] = g_JmpDuck[j] ? now + 0.1 : 0.0
 			jump_seen(id, j)
 			if (g_pDebug && get_pcvar_num(g_pDebug))
-				log_amx("Bot navigation: %d JUMP %d kind %d from %.0f %.0f %.0f at %.0f", id, j, g_JmpKind[j], o[0], o[1], o[2], floatsqroot(vel[0] * vel[0] + vel[1] * vel[1]))
+				log_amx("Bot navigation: %d JUMP %d kind %d from %.0f %.0f %.0f at %.0f (can run %.0f, least %.0f)", id, j, g_JmpKind[j], o[0], o[1], o[2], floatsqroot(vel[0] * vel[0] + vel[1] * vel[1]), cap, g_JmpVmin[j])
 		}
 		set_pev(id, pev_velocity, vel)
 		return true
@@ -2897,12 +3165,12 @@ bool:jump_frame(id, Float:vel[3])
 	if (l < 4.0)
 	{
 		// (at the run-up's start: face along it and go)
-		vel[0] = dx * 250.0
-		vel[1] = dy * 250.0
+		vel[0] = dx * floatmin(250.0, cap)
+		vel[1] = dy * floatmin(250.0, cap)
 	}
 	else
 	{
-		new Float:sp = floatmin(250.0, floatmax(80.0, l * 5.0))
+		new Float:sp = floatmin(floatmin(250.0, cap), floatmax(80.0, l * 5.0))
 		vel[0] = ex / l * sp
 		vel[1] = ey / l * sp
 		// (not off an edge on the way there)
@@ -2929,6 +3197,17 @@ jump_result(id, bool:ok, const Float:o[3])
 	g_JmpAirAt[id] = 0.0
 	g_JmpDuckAt[id] = 0.0
 	g_JmpUsed[id]++
+	if (ok)
+		g_JsMade++
+	else
+		g_JsMiss++
+	if (g_JmpSwap[id])
+	{
+		g_JmpSwap[id] = false
+		new wname[32]
+		if (is_user_alive(id) && g_JmpSwapBack[id] > 0 && user_has_weapon(id, g_JmpSwapBack[id]) && get_weaponname(g_JmpSwapBack[id], wname, charsmax(wname)))
+			engclient_cmd(id, wname)
+	}
 	if (ok)
 		g_JmpOk[j]++
 	else
@@ -3662,6 +3941,8 @@ public task_tick()
 		g_JfState = 0
 	if (g_JfState == 1)
 		jump_find_step()
+	else if (g_JcState == 1)
+		jump_check_step()
 	ladder_hangs(now)
 	smokes(now)
 	// (the bots in turn from a different one each tick: from bot 1 every time, the first few asking for routes again and
@@ -4182,6 +4463,14 @@ ladder_hangs(Float:now)
 
 // the nearest enemy in sight within radius (0 none)
 enemy_in_sight(id, Float:radius)
+{
+	new foe = enemy_in_sight0(id, radius)
+	if (foe)
+		g_SeenFoeAt[id] = get_gametime()
+	return foe
+}
+
+enemy_in_sight0(id, Float:radius)
 {
 	new Float:org[3], Float:eye[3], Float:other[3]
 	pev(id, pev_origin, org)
