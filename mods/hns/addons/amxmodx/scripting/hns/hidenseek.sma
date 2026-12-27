@@ -129,10 +129,10 @@ new const Float:g_fHkPursueAt[HC_LEVELS] = { 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 
 new hns_bot_autobalance;
 new hns_bot_jumps, hns_bot_reach_rule, hns_bot_level_lock;
 new g_HcLevel = -1, g_HcLevelMap[32], g_HcStreak, g_HcUpAcc;
-// (Chase below level 0: 1-3 more steps for a map whose hiders still win at the strongest seekers - the runners' choices a
+// (Chase below level 0: 1-5 more steps for a map whose hiders still win at the strongest seekers - the runners' choices a
 // little worse there, as a less sharp player's: a shorter look for where to go, a slower read of trouble, rougher picks.
 // hns_snowtown sat at 0 with its seekers winning 1 round in 4. Learned per map as <map>:floor)
-#define HC_FLOOR 3
+#define HC_FLOOR 5
 new g_HcFloor;
 new g_HbSkill[33] = { 2, ... };
 new g_HbDestHow[33], bool:g_bHbInPocket[33], g_HsFar[33];
@@ -6479,7 +6479,7 @@ hnsseek_next(plr)
 				far++;
 			}
 		}
-		if( far < fl5 )
+		if( far < min(fl5, 4) )
 		{
 			new cnt5 = botnav_area_count(), step5 = cnt5 / 600 + 1, best5 = -1, Float:dBest5 = 1200.0, Float:fP5[3];
 			for( new a5 = random(step5); a5 < cnt5; a5 += step5 )
@@ -7368,7 +7368,7 @@ bool:hnschase_go(plr, Float:fNow, bool:bRun, seeker)
 	// (anywhere it gets to before the seekers: the lead below says so. A cap to what it could walk in the hide time
 	// kept hns_2k12's Ts in their spawn building - joined to the rest by ladders only - where they were caught in ~30 s)
 	new fl = hnschase_floor();
-	new Float:fReach = 2600.0 - 500.0 * float(fl);
+	new Float:fReach = 2600.0 - 300.0 * float(fl);
 	new Float:fPick[HB_FLEE_PICKS][3], Float:fPickScore[HB_FLEE_PICKS], picks;
 	new Float:fPos[3];
 	// (pass 3, nothing left that it gets to first: still a run, the farthest from the seekers it can - standing still
