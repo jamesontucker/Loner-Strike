@@ -101,7 +101,7 @@ new g_RpW[33], Float:g_RpWAt[33], g_RpJumpW[33], Float:g_RpAirAt[33], Float:g_Rp
 // (missed it: back to its start by its keys, out of the next one's way, till then)
 // (a zombie's go at a bot base's sill or crawl lid: rolled once as it comes to the door (z_chance), kept a while - made, it
 // goes over or under by any means; not, it keeps off the jump and the crouch there till the next go)
-new bool:g_ZDoorOk[33], Float:g_ZDoorUntil[33], bool:g_ZDoorNear[33], g_ZRolls[2], bool:g_RpContested[33]
+new bool:g_ZDoorOk[33], Float:g_ZDoorUntil[33], bool:g_ZDoorNear[33], g_ZRolls[2], g_RpContested[33], Float:g_ZDoorMadeAt[33]
 new Float:g_RpBackUntil[33], Float:g_RpBackTo[33][3], bool:g_RpTuck[33], g_RpKilled[MAX_ACT][2], Float:g_RpBackup[33], Float:g_RpRunupAt[33], bool:g_RpBalk[33]
 new g_RpWho[MAX_ACT], g_RpFails[33], g_WayId          // whose turn it is of the builders; the bot way_step is for
 new Float:g_RpTurn[MAX_ACT]                             // the next zombie's turn
@@ -170,7 +170,8 @@ sb_init()
 	register_srvcmd("gm_bases", "cmd_bases_info")
 	register_srvcmd("gm_bases_test", "cmd_bases_test")
 	register_forward(FM_CmdStart, "sb_cmdstart")
-	RegisterHam(Ham_Killed, "player", "sb_killed", 1)
+	RegisterHam(Ham_Killed, "player", "sb_killed", 1, true)
+	RegisterHam(Ham_TakeDamage, "player", "sb_hurt", 1, true)
 	register_forward(FM_PlayerPreThink, "sb_prethink")
 	register_forward(FM_PlayerPostThink, "sb_postthink", 1)
 	register_forward(FM_StartFrame, "sb_startframe")
@@ -2707,18 +2708,8 @@ sb_rp_start(id, s, i, chance)
 	g_RpMiss[id] = random_num(1, 100) > chance ? 1 : -1
 	g_RpBackup[id] = g_RpRunupAt[id] = 0.0
 	g_RpBalk[id] = false
-	// (correctness log: a climb is contested with a builder alive within 160 of where the way comes up)
-	g_RpContested[id] = false
-	if (get_user_team(id) == USER_ZOMBIE && g_SbPN[i] >= 2)
-	{
-		new Float:e[3]
-		for (new h = 1; h <= MaxClients && !g_RpContested[id]; h++)
-			if (is_user_alive(h) && get_user_team(h) == USER_HUMAN)
-			{
-				pev(h, pev_origin, e)
-				g_RpContested[id] = get_distance_f(e, g_SbP[i][g_SbPN[i] - 1]) < 160.0
-			}
-	}
+	// (correctness log: a tower climb's start - nobody at the head, an opening, or watched)
+	g_RpContested[id] = i == TW_I && get_user_team(id) == USER_ZOMBIE ? z_tower_state(id) : 0
 }
 
 sb_replay_off(id)
@@ -2731,7 +2722,7 @@ sb_replay_off(id)
 }
 
 // Somebody's on the way in already
-bool:sb_taken(s)
+bool:sb_taken(s, me = 0)
 {
 	// (a tower's stair in the fight: zombies go up it in a line, as people rush one - one at a time, each one alone on
 	// top with all the builders, a tower never fell: aztec, builders 11 of 11 with zombies up it 23 times)
@@ -2739,9 +2730,28 @@ bool:sb_taken(s)
 	// apart jammed the one-block stair: the one ahead missed or waited, the ones behind stood in each other, 1-4 in 100 got up)
 	if (bb_game() && tw_slot(s))
 	{
+		new i = sb_idx(s), n = g_SbPN[i], Float:zp[3]
 		for (new p = 1; p <= MaxClients; p++)
-			if (g_RpBase[p] >= 0 && g_RpSlot[p] == s && get_user_team(p) == USER_ZOMBIE && g_RpW[p] < 10)
-				return true
+		{
+			if (p == me || !is_user_alive(p) || get_user_team(p) != USER_ZOMBIE)
+				continue
+			if (g_RpBase[p] >= 0 && g_RpSlot[p] == s)
+			{
+				// (the one ahead on the same side: till it's half way up. The stair and a boost are two sides - a zombie at
+				// each at once, as people come at a tower)
+				if ((g_RpBase[p] == TW_B) == (me == 0) && g_RpW[p] < g_SbPN[g_RpBase[p]] / 2)
+					return true
+				continue
+			}
+			if (!me)
+				continue
+			// (nor while one that's turned back from it - balked, missed - still stands in the stair's lane: the next one
+			// walked into it head on at the foot, and both stood there; aztec 40 of 100 climbs "stopped" at steps 0-4)
+			pev(p, pev_origin, zp)
+			for (new k = 0; k < n / 2; k += 2)
+				if (sb_rp_d(zp, g_SbP[i][k]) < 34.0 && floatabs(zp[2] - g_SbP[i][k][2]) < 60.0)
+					return true
+		}
 		return false
 	}
 	if (bb_game() && get_gametime() < g_RpTurn[s])
@@ -2772,7 +2782,7 @@ bool:sb_try(id, s, chance)
 		if (get_user_team(id) == USER_ZOMBIE)
 		{
 			new Float:d = dist2d(me, g_SbP[i][0])
-			if (d > 170.0 || floatabs(me[2] - g_SbP[i][0][2]) > 48.0 || now < g_RpNext[id] || sb_taken(s))
+			if (d > 170.0 || floatabs(me[2] - g_SbP[i][0][2]) > 48.0 || now < g_RpNext[id] || sb_taken(s, id))
 				return false
 			new Float:q[3]
 			for (new o = 1; o <= MaxClients; o++)
@@ -2789,7 +2799,7 @@ bool:sb_try(id, s, chance)
 			return true
 		}
 		// (a builder stopped half way over it: on from there)
-		if (now < g_RpNext[id] || sb_taken(s))
+		if (now < g_RpNext[id] || sb_taken(s, id))
 			return false
 		for (new w = g_SbPN[i] - 2; w > 4; w--)
 			if (dist2d(me, g_SbP[i][w]) < 24.0 && floatabs(me[2] - g_SbP[i][w][2]) < 28.0)
@@ -2800,7 +2810,7 @@ bool:sb_try(id, s, chance)
 			}
 		return false
 	}
-	if (now < g_RpNext[id] || sb_taken(s))
+	if (now < g_RpNext[id] || sb_taken(s, id))
 		return true
 	sb_replay(id, s, chance)
 	return true
@@ -2875,6 +2885,9 @@ bool:sb_enter(id)
 	if (!sb_shown(k))
 		return false
 	if (g_RpBase[id] >= 0)
+		return true
+	// (test of the zombies' climbs alone, gm_botbuild_test_away: nobody up the tower)
+	if (sb_of(k) == TW_I && get_cvar_num("gm_botbuild_test_away") > 0)
 		return true
 	if (sb_turn(id, g_S))
 		return sb_try(id, g_S, 100)
@@ -3473,7 +3486,7 @@ sb_replay_frame(id)
 		return
 	new bool:in = equal(what, "in") != 0
 	dbg("%d: way in, slot %d: %s at step %d of %d, at %.0f %.0f %.0f%s%s%s", id, g_RpSlot[id], what, w, n, me[0], me[1], me[2],
-		human ? "" : " (zombie)", i == TW_B ? " (boosted)" : i == TW_I ? " (tower stair)" : "", human ? "" : g_RpContested[id] ? " contested" : " uncontested")
+		human ? "" : " (zombie)", i == TW_B ? " (boosted)" : i == TW_I ? " (tower stair)" : "", human || i != TW_I ? "" : g_RpContested[id] == 2 ? " contested" : g_RpContested[id] == 1 ? " contested (an opening)" : " uncontested")
 	if (in)
 	{
 		g_RpDone[g_RpSlot[id]][human ? 1 : 0]++
@@ -3678,8 +3691,18 @@ clear_landing(id)
 	g_Kept[id] = true
 	if (!room_spot(id, g_Act[g_S], spot))
 	{
-		dbg("%d: in, nowhere to walk to inside without going out: waits where it landed", id)
-		return
+		// (a step aside from the landing, at least, for the ones after it)
+		new Float:me[3], Float:land[3], k = g_Act[g_S]
+		pev(id, pev_origin, me)
+		if (sb_shown(k))
+			vec_copy(g_SbP[sb_idx(g_S)][g_SbPN[sb_idx(g_S)] - 1], land)
+		else
+			vec_copy(me, land)
+		if (!step_aside_spot(id, k, me, land, spot))
+		{
+			dbg("%d: in, nowhere to walk to inside without going out: waits where it landed", id)
+			return
+		}
 	}
 	vec_copy(spot, g_Post[id])
 	botnav_path_to(id, spot)
@@ -4283,6 +4306,33 @@ hd_off_sill(id, Float:now, bool:builder = false)
 	}
 }
 
+// (correctness log) A bot builder's hits on zombies in the fight: on the one of those it sees nearest to getting into its
+// base (nearest its middle), or another - counted for the round's end
+new g_FocusHit[2]
+public sb_hurt(victim, inflictor, attacker, Float:dmg, bits)
+{
+	if (!get_pcvar_num(g_pDebug) || !g_ActN || !bb_game() || attacker < 1 || attacker > MaxClients || !is_user_bot(attacker)
+		|| !is_user_alive(attacker) || get_user_team(attacker) != USER_HUMAN || victim < 1 || victim > MaxClients || get_user_team(victim) != USER_ZOMBIE)
+		return
+	new sl = g_BotBase[attacker] < g_ActN ? g_BotBase[attacker] : 0, k = g_Act[sl]
+	new best, Float:bd = 99999.0, Float:zp[3]
+	for (new z = 1; z <= MaxClients; z++)
+	{
+		if (!is_user_alive(z) || get_user_team(z) != USER_ZOMBIE)
+			continue
+		pev(z, pev_origin, zp)
+		if (z != victim && !sees(attacker, zp, z))
+			continue
+		new Float:d = get_distance_f(zp, g_Center[k])
+		if (d < bd)
+		{
+			bd = d
+			best = z
+		}
+	}
+	g_FocusHit[best == victim ? 1 : 0]++
+}
+
 // A zombie by a bot base's hard, jump or crawl door: its go there rolled once (z_chance) as it comes to it, kept 6 s. Every
 // way over or under goes by it - the way in, a hop of its own, the crawl's feel for a sill or a lid. Castle's zombies came
 // over its sills 85 times in 100 by their own hops and the crawl with no roll at all; the first breach of a lost round
@@ -4305,6 +4355,8 @@ z_door_roll(id, Float:now)
 		{
 			g_ZDoorOk[id] = random_num(1, 100) <= z_chance(id, s)
 			g_ZDoorUntil[id] = now + 6.0
+			if (g_ZDoorOk[id])
+				g_ZDoorMadeAt[id] = now
 			g_ZRolls[g_ZDoorOk[id] ? 1 : 0]++
 		}
 		return
@@ -4317,6 +4369,36 @@ bool:z_door_held(id)
 	return g_ZDoorNear[id] && !g_ZDoorOk[id] && get_gametime() < g_ZDoorUntil[id]
 }
 
+// How the tower's stair head is held, for a zombie at its foot: 0 nobody there (no builder alive within 200 of it), 1 an
+// opening (each of them reloading, or looking more than 70 degrees off the stair), 2 watched
+z_tower_state(id)
+{
+	new i = TW_I, n = g_SbPN[i]
+	if (n < 2)
+		return 0
+	new Float:head[3], Float:foot[3], Float:e[3], Float:va[3], near, busy
+	vec_copy(g_SbP[i][n - 1], head)
+	pev(id, pev_origin, foot)
+	for (new h = 1; h <= MaxClients; h++)
+	{
+		if (!is_user_alive(h) || get_user_team(h) != USER_HUMAN)
+			continue
+		pev(h, pev_origin, e)
+		if (get_distance_f(e, head) > 200.0)
+			continue
+		near++
+		new wpn = get_pdata_cbase(h, 373, 5)
+		new bool:reloading = wpn > 0 && pev_valid(wpn) && get_pdata_int(wpn, 54, 4) != 0
+		pev(h, pev_v_angle, va)
+		new Float:off = floatatan2(foot[1] - e[1], foot[0] - e[0], degrees) - va[1]
+		while (off > 180.0) off -= 360.0
+		while (off < -180.0) off += 360.0
+		if (reloading || floatabs(off) > 70.0)
+			busy++
+	}
+	return !near ? 0 : busy == near ? 1 : 2
+}
+
 // How likely a zombie bot gets a way in right this go (the balance's tries: the bots' knack, not the way's): a tower's stair
 // or boost by tw_chance; a crawl door takes no knack, only nerve: some make it, one at a time and crouched - the builders'
 // shots are what keeps it (with the hard door's few in 100 none came through in a round; at 40 + 8 a skill step street's
@@ -4324,7 +4406,16 @@ bool:z_door_held(id)
 z_chance(id, s)
 {
 	if (sb_of(g_Act[s]) == TW_I)
+	{
+		// (as a player sizes up a stair: nobody at its head, up it nearly always; the builders there all reloading or
+		// looking elsewhere, a good chance; watched, the balance's)
+		switch (z_tower_state(id))
+		{
+			case 0: return min(95, 85 + bot_skill(id) * 3)
+			case 1: return min(90, 65 + get_pcvar_num(g_pZTry) + bot_skill(id) * 5)
+		}
 		return tw_chance(id)
+	}
 	if (sb_is(g_Act[s]) || g_DoorKind[s] != DK_CRAWL)
 		return get_pcvar_num(g_pZTry) + bot_skill(id) * 4
 	return min(95, 20 + get_pcvar_num(g_pZTry) + bot_skill(id) * 6)
