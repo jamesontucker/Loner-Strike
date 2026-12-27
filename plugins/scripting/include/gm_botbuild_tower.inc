@@ -585,7 +585,12 @@ tw_tick(Float:now)
 	pev(g_TwHelper, pev_velocity, v)
 	if (dist2d(p, g_TwBoost) > 14.0 || !(pev(g_TwHelper, pev_flags) & FL_ONGROUND) || !(pev(g_TwHelper, pev_flags) & FL_DUCKING)
 		|| floatsqroot(v[0] * v[0] + v[1] * v[1]) > 30.0)
+	{
+		if (get_pcvar_num(g_pDebug) >= 2)
+			dbg("tower: helper %d not ready: %.0f from its spot, ground %d, ducked %d, speed %.0f", g_TwHelper, dist2d(p, g_TwBoost), (pev(g_TwHelper, pev_flags) & FL_ONGROUND) != 0,
+				(pev(g_TwHelper, pev_flags) & FL_DUCKING) != 0, floatsqroot(v[0] * v[0] + v[1] * v[1]))
 		return
+	}
 	// (a climber: another zombie close by, its turn)
 	if (sb_taken(g_TwSlot))
 		return

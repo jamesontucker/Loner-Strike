@@ -2986,6 +2986,13 @@ bool:sb_rp_lift(i, w)
 		&& g_SbP[i][w + 1][2] - g_SbP[i][w][2] > 20.0
 }
 
+// How fast the way goes from point a to point b (along the ground)
+Float:sb_rp_speed(i, a, b)
+{
+	b = min(b, g_SbPN[i] - 1)
+	return b > a ? dist2d(g_SbP[i][a], g_SbP[i][b]) / ((b - a) * SB_STEP) : 0.0
+}
+
 // How far along it's got: the nearest of the next points to where it is (never back)
 sb_rp_progress(id, i, const Float:me[3])
 {
@@ -3052,14 +3059,26 @@ sb_rp_keys(id, uc)
 		va[1] = floatatan2(dy, dx, degrees)
 	else if (t >= n - 1)
 		fwd = 0.0
-	// the jump
+	// (as fast as the way goes - coming up to a jump, as fast as the jump goes: a hop up a stair's step is a slow one, one at
+	// a run overshot the tread into the step above and came down where it was)
+	new ka = sb_rp_air(i, w, 4)
+	if (ground && fwd > 0.0)
+		fwd = floatclamp(1.2 * (ka >= 0 && sb_rp_rises(i, ka) ? sb_rp_speed(i, ka - 1, ka + 3) : sb_rp_speed(i, w, w + 2)), 50.0, 250.0)
+	// the jump: at its takeoff (or a step short of it, right by it)
 	new k = sb_rp_air(i, w, 2), bool:takeoff
-	if (ground && k >= 0 && k != g_RpJumpW[id] && w >= k - 2 && sb_rp_rises(i, k))
+	if (ground && k >= 0 && k != g_RpJumpW[id] && (w >= k - 1 || (w >= k - 2 && dist2d(me, g_SbP[i][k - 1]) < 10.0)) && sb_rp_rises(i, k))
 	{
 		buttons |= IN_JUMP
 		g_RpJumpW[id] = k
 		g_RpAirAt[id] = now
 		takeoff = true
+		if (get_pcvar_num(g_pDebug) >= 2)
+		{
+			new Float:v[3]
+			pev(id, pev_velocity, v)
+			dbg("%d: way in: jump at step %d for %d (%.0f from its takeoff, feet %.0f, the way's %.0f, lands %.0f), speed %.0f%s", id, w, k, dist2d(me, g_SbP[i][k - 1]),
+				me[2] - ((pev(id, pev_flags) & FL_DUCKING) ? 18.0 : 36.0), sb_rp_feet(i, k - 1), sb_rp_feet(i, min(k + 9, n - 1)), floatsqroot(v[0] * v[0] + v[1] * v[1]), g_RpMiss[id] >= 0 ? " (fumbles)" : "")
+		}
 	}
 	// crouched: where the way is (on the ground a moment early - a crouch takes a moment there), in the air once off the
 	// ground (the tuck that pulls the legs up), never at a takeoff (a jump from a crouch is a low one)
@@ -3095,10 +3114,14 @@ sb_replay_frame(id)
 	pev(id, pev_origin, me)
 	new w = min(g_RpW[id], n - 1), bool:ground = (pev(id, pev_flags) & FL_ONGROUND) != 0, bool:human = get_user_team(id) == USER_HUMAN
 	new what[24]
+	// (in: in the base's box and on the level the way ends on - a builder on a tower's last step, under its top, was "in"
+	// and stood where the next ones jumped to)
+	new Float:feet = me[2] - ((pev(id, pev_flags) & FL_DUCKING) ? 18.0 : 36.0)
+	new bool:there = n >= 2 && sb_in(i, me) && floatabs(feet - sb_rp_feet(i, n - 1)) < 24.0
 	if (n < 2)
 		copy(what, charsmax(what), "no way")
-	else if (ground && (w >= n - 2 || (human && w > n * 2 / 3 && sb_in(i, me))))
-		copy(what, charsmax(what), sb_in(i, me) ? "in" : "through, not in")
+	else if (ground && (w >= n - 2 || (human && w > n * 2 / 3 && there)))
+		copy(what, charsmax(what), there ? "in" : "through, not in")
 	else if (ground && g_RpJumpW[id] >= 0 && now - g_RpAirAt[id] > 0.3)
 	{
 		// (down off it: below where the way is at the furthest it got, or well off to one side)
