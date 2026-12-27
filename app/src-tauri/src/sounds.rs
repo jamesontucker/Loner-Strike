@@ -299,6 +299,23 @@ pub fn remove_track(game: &Path, pool: &str, name: &str, off: bool) -> Result<()
     Ok(())
 }
 
+/// Whether setup should leave out a round-end track it would put in a game (`rel`, relative to
+/// the game folder): the player turned it off (a copy with its name sits in the off folder
+/// beside it), or, when setup put it there before (`put_in_before`), moved or removed it since.
+/// 2.0.0 copied the add-on's stock tracks in again at every update, so tracks turned off played
+/// again.
+pub fn left_out_by_player(game: &Path, rel: &str, put_in_before: bool) -> bool {
+    let parts: Vec<&str> = rel.split('/').collect();
+    let (pool, name) = match parts.as_slice() {
+        [s, r, name] if s.eq_ignore_ascii_case("sound") && r.eq_ignore_ascii_case("roundsound") => ("", *name),
+        [s, r, sub, name] if s.eq_ignore_ascii_case("sound") && r.eq_ignore_ascii_case("roundsound") => (*sub, *name),
+        _ => return false,
+    };
+    let Some(id) = POOLS.iter().find(|p| p.1.eq_ignore_ascii_case(pool)).map(|p| p.0) else { return false };
+    let (Some(dir), Some(off)) = (pool_dir(game, id, false), pool_dir(game, id, true)) else { return false };
+    sound_kind(name).is_some() && (exists_ci(&off, name) || (put_in_before && !exists_ci(&dir, name)))
+}
+
 /// Copies files the player picked into a pool. Returns (added names, notes).
 pub fn add_tracks(game: &Path, pool: &str, files: &[PathBuf]) -> Result<(Vec<String>, Vec<String>), String> {
     let dir = pool_dir(game, pool, false).ok_or_else(|| crate::i18n::Msg::new("lists.unknownList", "Unknown list.").en())?;
@@ -1347,6 +1364,11 @@ mod tests {
         }
         assert_eq!(plugin_plays(&cz, "t"), ["mine.mp3"]);
         assert!(plugin_plays(&cz, "ct").is_empty(), "off here: not from czero_downloads either");
+        // an update doesn't put an off track back on (setup's copy of the add-on's files)
+        assert!(left_out_by_player(&cz, "sound/roundsound/ct_win/got.mp3", false) && left_out_by_player(&cz, "sound/roundsound/t_win/stock.mp3", true));
+        assert!(!left_out_by_player(&cz, "sound/roundsound/t_win/mine.mp3", true), "on: updated");
+        assert!(left_out_by_player(&cz, "sound/roundsound/any_gone.mp3", true) && !left_out_by_player(&cz, "sound/roundsound/any_gone.mp3", false), "removed after setup put it in");
+        assert!(!left_out_by_player(&cz, "sound/roundsound/CREDITS.txt", true) && !left_out_by_player(&cz, "sound/misc/x.wav", true) && !left_out_by_player(&cz, "addons/amxmodx/plugins/roundmusic.amxx", true));
         // and turned on again, it plays again
         move_track(&cz, "t", "stock.mp3", true, "t", false).unwrap();
         assert_eq!(plugin_plays(&cz, "t"), ["mine.mp3", "stock.mp3"]);
