@@ -1913,6 +1913,9 @@ jump_check_step()
 		{
 			g_JcState = 2
 			log_amx("Bot navigation: %d of %d jump links fly here (%d forgiving), %d of them save %.0f+ of walk", g_JcFly, g_Jumps, g_JcEasy, g_JcShort, get_pcvar_float(g_pJumpSave))
+			// (the pockets again without the links that don't fly: hns_floppytown's roof 38 was "left" by one, and its
+			// Chase runners went up there and stood till they were stabbed)
+			mark_traps()
 			return
 		}
 		new a = g_JcArea, first = g_JFirst[a], end = g_JFirst[a + 1]
@@ -2533,9 +2536,9 @@ mark_traps()
 					queue[qt++] = a
 				}
 			}
-		// (jump links that land here: from their takeoff)
+		// (jump links that land here: from their takeoff - not one the load's check found doesn't fly)
 		for (new j = 0; j < g_Jumps; j++)
-			if (g_JmpB[j] == x && !seen[g_JmpA[j]])
+			if (g_JmpB[j] == x && !seen[g_JmpA[j]] && !(g_JmpChecked[j] && g_JmpOff[j]))
 			{
 				seen[g_JmpA[j]] = true
 				queue[qt++] = g_JmpA[j]
