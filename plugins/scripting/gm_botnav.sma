@@ -317,6 +317,10 @@ new g_JfLine[JF_MAX][160], g_JfTraces
 // over a lip the walk goes round as fast isn't worth the noise: botnav_jump_save, 200; a run from someone or after
 // someone 0.6 of it)
 new bool:g_JmpChecked[MAX_JUMPS], bool:g_JmpOff[MAX_JUMPS], bool:g_JmpEasy[MAX_JUMPS], Float:g_JmpVmin[MAX_JUMPS], Float:g_JmpSave[MAX_JUMPS]
+// (and by gravity - 800, 600, 400: a 0.75-gravity zombie class flies farther and higher. The least speed that lands
+// there (9999 none) and a speed that does)
+new Float:g_JmpVminG[MAX_JUMPS][3], Float:g_JmpVhiG[MAX_JUMPS][3], Float:g_FlyG = 800.0, g_JmpGB
+new const Float:GRAV_B[3] = { 800.0, 600.0, 400.0 }
 new g_JcState, g_JcArea, g_JcK, g_JcFly, g_JcEasy, g_JcShort, g_pJumpSave
 new Float:g_JmpExpAt[MAX_JUMPS][2], bool:g_JmpExp[MAX_JUMPS][2]   // (a landing a known enemy sees, by team: when judged, and so)
 new g_JsMade, g_JsMiss, g_JsOver, g_JsSwap, Float:g_JsMaxRatio
@@ -433,6 +437,7 @@ public plugin_natives()
 	register_native("botnav_area", "n_area")
 	register_native("botnav_area_at", "n_area_at")
 	register_native("botnav_pocket", "n_pocket")
+	register_native("botnav_on_mesh", "n_on_mesh")
 	register_native("botnav_area_box", "n_area_box")
 	register_native("botnav_area_link", "n_area_link")
 	register_native("botnav_flood", "n_flood")
@@ -1927,6 +1932,7 @@ load_jumps()
 		g_JmpMiss[j] = floatmax(g_JmpMiss[j], jump_under(j))
 		g_JmpChecked[j] = g_JmpOff[j] = g_JmpEasy[j] = false
 		g_JmpVmin[j] = g_JmpSpeed[j]
+		g_JmpVminG[j][0] = g_JmpVminG[j][1] = g_JmpVminG[j][2] = 9999.0
 		g_JmpSave[j] = 0.0
 		g_JmpExpAt[j][0] = g_JmpExpAt[j][1] = 0.0
 		g_Jumps++
@@ -2016,27 +2022,63 @@ jump_check(j)
 {
 	g_JmpChecked[j] = true
 	new Float:dx = floatcos(g_JmpYaw[j], degrees), Float:dy = floatsin(g_JmpYaw[j], degrees), Float:sp = g_JmpSpeed[j]
-	if (!jf_runup(g_JmpO[j], dx, dy, g_JmpRun[j]) || !jc_fly(j, 0.0, sp, 0.0) || !jc_fly(j, 4.0, sp, 0.0) || !jc_fly(j, -4.0, sp, 0.0))
+	if (!jf_runup(g_JmpO[j], dx, dy, g_JmpRun[j]))
+	{
+		g_JmpOff[j] = true
+		return
+	}
+	// (at each gravity: a speed that lands from the takeoff and 4 either side - the finder's, or as much less as the
+	// gravity is (the same reach) - and the least that does)
+	new bool:any
+	for (new gb = 0; gb < 3; gb++)
+	{
+		g_FlyG = GRAV_B[gb]
+		g_JmpVminG[j][gb] = g_JmpVhiG[j][gb] = 9999.0
+		new Float:hi = -1.0
+		new Float:tries[3]
+		tries[0] = sp; tries[1] = sp * GRAV_B[gb] / 800.0; tries[2] = (sp + tries[1]) * 0.5
+		for (new t = 0; t < (gb ? 3 : 1) && hi < 0.0; t++)
+			if (jc_fly(j, 0.0, tries[t], 0.0) && jc_fly(j, 4.0, tries[t], 0.0) && jc_fly(j, -4.0, tries[t], 0.0))
+				hi = tries[t]
+		if (hi < 0.0)
+			continue
+		any = true
+		g_JmpVhiG[j][gb] = hi
+		new Float:lo = 60.0, Float:top = hi
+		for (new i = 0; i < 5; i++)
+		{
+			new Float:mid = (lo + top) * 0.5
+			if (jc_fly(j, 0.0, mid, 0.0) && jc_fly(j, 4.0, mid, 0.0) && jc_fly(j, -4.0, mid, 0.0))
+				top = mid
+			else
+				lo = mid
+		}
+		g_JmpVminG[j][gb] = top
+	}
+	g_FlyG = 800.0
+	if (!any)
 	{
 		g_JmpOff[j] = true
 		return
 	}
 	g_JcFly++
+	g_JmpVmin[j] = g_JmpVminG[j][0]
+	if (g_JmpVminG[j][0] >= 9999.0)
+	{
+		// (only at a lower gravity: not for weak bots, and no shortcut sum from the full one)
+		g_JmpEasy[j] = false
+		jump_save(j)
+		return
+	}
 	g_JmpEasy[j] = jc_fly(j, 0.0, sp - 12.0, 2.5) && jc_fly(j, 0.0, sp - 12.0, -2.5) && jc_fly(j, 0.0, floatmin(sp + 8.0, 320.0), 2.5)
 		&& jc_fly(j, 0.0, floatmin(sp + 8.0, 320.0), -2.5)
 	if (g_JmpEasy[j])
 		g_JcEasy++
-	// (its least speed that lands, and 4 either side)
-	new Float:lo = 100.0, Float:hi = sp
-	for (new i = 0; i < 5; i++)
-	{
-		new Float:mid = (lo + hi) * 0.5
-		if (jc_fly(j, 0.0, mid, 0.0) && jc_fly(j, 4.0, mid, 0.0) && jc_fly(j, -4.0, mid, 0.0))
-			hi = mid
-		else
-			lo = mid
-	}
-	g_JmpVmin[j] = hi
+	jump_save(j)
+}
+
+jump_save(j)
+{
 	// (what it saves: the walk between the areas' middles, less middle to takeoff, the flight, landing to middle)
 	new a = g_JmpA[j], b = g_JmpB[j]
 	new Float:walk = g_Flood[JF_SLOT][b]
@@ -2100,6 +2142,17 @@ Float:takeoff_cap(id, j, Float:run)
 	return (g_JumpSkill[id] >= 3 && g_JmpRun[j] >= 52.0) ? run * prestrafe(g_JmpRun[j]) : run
 }
 
+// The gravity a bot jumps with, as the check's bucket it's no lighter than: 0 800, 1 600, 2 400
+grav_b(id)
+{
+	new Float:g = 1.0
+	pev(id, pev_gravity, g)
+	if (g <= 0.0)
+		g = 1.0
+	g *= get_cvar_float("sv_gravity")
+	return g <= 401.0 ? 2 : (g <= 601.0 ? 1 : 0)
+}
+
 // How fast a bot can run with what it holds (its maxspeed, the server's sv_maxspeed)
 Float:run_speed(id)
 {
@@ -2134,8 +2187,11 @@ bool:jump_usable(j)
 		if (g_JumpSkill[g_RouteId] < 2 && !g_JmpEasy[j])
 			return false
 		// (not one it can't run fast enough for with what it holds - unless its knife would do and it may put it out)
-		if (g_JmpVmin[j] + 8.0 > takeoff_cap(g_RouteId, j, g_JmpRunSp)
-			&& !(g_JmpCanSwap && g_JmpVmin[j] + 8.0 <= takeoff_cap(g_RouteId, j, floatmin(250.0, get_cvar_float("sv_maxspeed")))))
+		new Float:vm = g_JmpVminG[j][g_JmpGB]
+		if (vm >= 9999.0)
+			return false
+		if (vm + 8.0 > takeoff_cap(g_RouteId, j, g_JmpRunSp)
+			&& !(g_JmpCanSwap && vm + 8.0 <= takeoff_cap(g_RouteId, j, floatmin(250.0, get_cvar_float("sv_maxspeed")))))
 			return false
 	}
 	// (a careful route's jumps: none with a fall that kills under it - in the engine 97 of 100 land, and the other 3
@@ -2183,7 +2239,7 @@ Float:jump_cost(j)
 		}
 	}
 	// (its knife out for it)
-	if (g_JmpVmin[j] + 8.0 > takeoff_cap(id, j, g_JmpRunSp))
+	if (g_JmpVminG[j][g_JmpGB] + 8.0 > takeoff_cap(id, j, g_JmpRunSp))
 		c += 150.0
 	// (a landing an enemy sees - not on a run from someone, any way out is one then, nor after someone: seen is the point)
 	if (!g_JmpFast && landing_exposed(j, team))
@@ -2268,7 +2324,7 @@ jump_find_step()
 			if (b == a || g_JfFound >= JF_MAX)
 				continue
 			new Float:gp = box_gap(a, b)
-			if (gp < 16.0 || gp > 300.0 || g_ACz[b] - g_ACz[a] > 60.0 || g_ACz[a] - g_ACz[b] > 300.0 || has_link(a, b))
+			if (gp < 16.0 || gp > 300.0 || g_ACz[b] - g_ACz[a] > 100.0 || g_ACz[a] - g_ACz[b] > 300.0 || has_link(a, b))
 				continue
 			new Float:w = g_Flood[JF_SLOT][b]
 			if (w >= 0.0 && w <= floatmax(400.0, 3.0 * gp))
@@ -2294,7 +2350,7 @@ bool:jf_fly(const Float:o0[3], const Float:v0[3], Float:duck, b, Float:land[3])
 	{
 		if (duck >= 0.0 && hull == HULL_HUMAN && t >= duck)
 			hull = HULL_HEAD
-		v[2] -= 800.0 * 0.02
+		v[2] -= g_FlyG * 0.02
 		e[0] = o[0] + v[0] * 0.02; e[1] = o[1] + v[1] * 0.02; e[2] = o[2] + v[2] * 0.02
 		engfunc(EngFunc_TraceHull, o, e, IGNORE_MONSTERS, hull, 0, 0)
 		g_JfTraces++
@@ -2336,12 +2392,23 @@ jump_find_pair(a, b)
 	g_JfTraces++
 	if (get_tr2(0, TR_StartSolid) || get_tr2(0, TR_AllSolid))
 		return
-	static const Float:speeds[4] = { 250.0, 250.0, 275.0, 295.0 }
-	static const Float:runs[4] = { 40.0, 40.0, 120.0, 160.0 }
-	static const bool:ducks[4] = { false, true, true, true }
+	// (a person's kinds at 250-295, then slower runs that don't carry past a short gap's landing - a 190 zombie class's
+	// jumps - then the lighter gravities of the zombie classes: 0.75 and 0.5, the ledges only they reach; kind by duck
+	// and run-up, the gravity it needs at most in a 16th column)
+	static const Float:speeds[10] = { 250.0, 250.0, 275.0, 295.0, 190.0, 190.0, 155.0, 155.0, 190.0, 250.0 }
+	static const Float:runs[10] = { 40.0, 40.0, 120.0, 160.0, 40.0, 40.0, 40.0, 40.0, 40.0, 40.0 }
+	static const bool:ducks[10] = { false, true, true, true, false, true, false, true, true, true }
+	static const kinds[10] = { 1, 2, 3, 4, 1, 2, 1, 2, 2, 2 }
 	new Float:land[3], Float:v[3]
-	for (new k = 0; k < 4; k++)
+	new bool:high = g_ACz[b] - g_ACz[a] > 60.0
+	for (new kk = 0; kk < 14; kk++)
 	{
+		// (0-7 at full gravity, 8-9 at 600, 10-11 at 400 - the high pairs only the light gravities)
+		new k = kk < 8 ? kk : 8 + (kk - 8) % 2
+		new Float:grav = kk < 8 ? 800.0 : (kk < 10 ? 600.0 : (kk < 12 ? 400.0 : -1.0))
+		if (grav < 0.0 || (high && kk < 8))
+			continue
+		g_FlyG = grav
 		v[0] = dx * speeds[k]; v[1] = dy * speeds[k]; v[2] = JUMP_V
 		if (!jf_fly(o, v, ducks[k] ? 0.1 : -1.0, b, land))
 			continue
@@ -2365,11 +2432,13 @@ jump_find_pair(a, b)
 		}
 		if (wins < 5)
 			continue
-		formatex(g_JfLine[g_JfFound], 159, "%d %d %d %.1f %.1f %.1f %.1f %.1f %d %.1f %d %.1f %.1f %.1f %.1f", g_AId[a], g_AId[b], k + 1,
-			o[0], o[1], o[2], yaw, speeds[k], ducks[k] ? 1 : 0, runs[k], wins * 10 / 6, worst, landed[0], landed[1], lz)
+		g_FlyG = 800.0
+		formatex(g_JfLine[g_JfFound], 159, "%d %d %d %.1f %.1f %.1f %.1f %.1f %d %.1f %d %.1f %.1f %.1f %.1f %.2f", g_AId[a], g_AId[b], kinds[k],
+			o[0], o[1], o[2], yaw, speeds[k], ducks[k] ? 1 : 0, runs[k], wins * 10 / 6, worst, landed[0], landed[1], lz, grav / 800.0)
 		g_JfFound++
 		return
 	}
+	g_FlyG = 800.0
 }
 
 // Clear (standing box) and floored (within 20 below) for len behind o
@@ -2415,7 +2484,7 @@ jump_find_write()
 		log_amx("Bot navigation: couldn't write %s", path)
 		return
 	}
-	fputs(f, "# found in game: from to kind x y z yaw speed duck runup wins/10 worstmissfall lx ly lz^n")
+	fputs(f, "# found in game: from to kind x y z yaw speed duck runup wins/10 worstmissfall lx ly lz maxgravity^n")
 	for (new i = 0; i < g_JfFound; i++)
 	{
 		fputs(f, g_JfLine[i])
@@ -2730,6 +2799,7 @@ compute_path(id)
 	g_JmpExtra = g_JumpAuto[id] ? 30.0 * float(3 - g_JumpSkill[id]) : 0.0
 	g_JmpFast = (g_Flags[id] & (BN_HURRY | BN_CHASE)) != 0
 	g_JmpRunSp = run_speed(id)
+	g_JmpGB = grav_b(id)
 	g_JmpCanSwap = g_JmpRunSp < 249.0 && may_swap(id)
 	g_JmpMaxKind = g_JumpMax[id]
 	g_JmpSeenBit = (g_JumpMode[id] == 2) ? (1 << clamp(get_user_team(id) - 1, 0, 3)) : 0
@@ -2877,7 +2947,7 @@ set_waypoint(id, w, const Float:org[3])
 		{
 			g_WpJmp[id] = jl
 			// (too slow with what it holds: the knife for the run-up, its gun back on landing)
-			if (g_JmpVmin[jl] + 8.0 > takeoff_cap(id, jl, run_speed(id)) && !g_JmpSwap[id] && may_swap(id))
+			if (g_JmpVminG[jl][grav_b(id)] + 8.0 > takeoff_cap(id, jl, run_speed(id)) && !g_JmpSwap[id] && may_swap(id))
 			{
 				new wname[32], w = get_user_weapon(id)
 				if (w > 0 && get_weaponname(w, wname, charsmax(wname)) && user_has_weapon(id, CSW_KNIFE))
@@ -3229,8 +3299,8 @@ bool:jump_frame(id, Float:vel[3])
 	new Float:run = g_JmpRun[j]
 	// (never faster than the bot can run with what it holds - an AWP's 210 took off at 250 in the brain's first run-ups;
 	// its knife coming out: a moment's wait for it)
-	new Float:walkcap = run_speed(id), Float:cap = takeoff_cap(id, j, walkcap)
-	if (g_JmpSwap[id] && cap < g_JmpVmin[j] + 8.0 && now - g_JmpSwapAt[id] < 1.5)
+	new Float:walkcap = run_speed(id), Float:cap = takeoff_cap(id, j, walkcap), gb = grav_b(id)
+	if (g_JmpSwap[id] && cap < g_JmpVminG[j][gb] + 8.0 && now - g_JmpSwapAt[id] < 1.5)
 	{
 		vel[0] = vel[1] = 0.0
 		set_pev(id, pev_velocity, vel)
@@ -3241,8 +3311,10 @@ bool:jump_frame(id, Float:vel[3])
 		// (on the line: the run-up at its speed, nudged onto the line - over walking speed only as a prestrafe builds it,
 		// by how far along the run-up it is, the view turning through it as a player's does)
 		new Float:built = floatclamp(run + along, 0.0, run)
-		new Float:sp = floatmin(g_JmpSpeed[j], cap > walkcap ? floatmin(cap, walkcap * prestrafe(built)) : cap)
-		if (cap > walkcap && g_JmpSpeed[j] > walkcap)
+		// (the speed that lands at its gravity: the finder's at full gravity, a lighter class's own)
+		new Float:want = (gb == 0 || g_JmpVhiG[j][gb] >= 9999.0) ? g_JmpSpeed[j] : floatmax(g_JmpVhiG[j][gb], g_JmpVminG[j][gb] + 8.0)
+		new Float:sp = floatmin(want, cap > walkcap ? floatmin(cap, walkcap * prestrafe(built)) : cap)
+		if (cap > walkcap && want > walkcap)
 		{
 			new Float:va[3]
 			pev(id, pev_v_angle, va)
@@ -3291,7 +3363,7 @@ bool:jump_frame(id, Float:vel[3])
 			g_JmpDuckAt[id] = g_JmpDuck[j] ? now + 0.1 : 0.0
 			jump_seen(id, j)
 			if (g_pDebug && get_pcvar_num(g_pDebug))
-				log_amx("Bot navigation: %d JUMP %d kind %d from %.0f %.0f %.0f at %.0f (can run %.0f, maxspeed %.0f, least %.0f)", id, j, g_JmpKind[j], o[0], o[1], o[2], floatsqroot(vel[0] * vel[0] + vel[1] * vel[1]), cap, walkcap, g_JmpVmin[j])
+				log_amx("Bot navigation: %d JUMP %d kind %d from %.0f %.0f %.0f at %.0f (can run %.0f, maxspeed %.0f, least %.0f, gravity %.0f)", id, j, g_JmpKind[j], o[0], o[1], o[2], floatsqroot(vel[0] * vel[0] + vel[1] * vel[1]), cap, walkcap, g_JmpVminG[j][gb], GRAV_B[gb])
 		}
 		set_pev(id, pev_velocity, vel)
 		return true
@@ -4482,7 +4554,10 @@ public task_tick()
 			g_ProgressAt[id] = now
 			continue
 		}
-		if (now - g_ProgressAt[id] < 1.5)
+		// (a run from someone: 0.8 s pressed against something is long enough - three was the catch, half of Hide and Seek:
+		// Chase's runners caught "moving" on the spot, against a box's corner or a pool's lip)
+		new bool:hurry = (g_Flags[id] & BN_HURRY) != 0 && g_WpLad[id] < 0 && g_WpJmp[id] < 0
+		if (now - g_ProgressAt[id] < (hurry ? 0.8 : 1.5))
 			continue
 
 		g_ProgressAt[id] = now
@@ -4501,6 +4576,21 @@ public task_tick()
 			log_amx("Bot navigation: %d STALL %d at %.0f %.0f %.0f to %.0f %.0f %.0f (%.0f off), areas %d->%d, jump %d ridge %d link %d duck %d air %d",
 				id, g_Stuck[id] + 1, org[0], org[1], org[2], g_Wp[id][0], g_Wp[id][1], g_Wp[id][2], d, g_AId[a0], g_AId[b0], g_WpJump[id], is_ridge(a0, b0),
 				g_WpJmp[id], g_WpDuck[id], !(pev(id, pev_flags) & FL_ONGROUND))
+		}
+		if (hurry && g_Stuck[id] < 2)
+		{
+			// (right by the waypoint and held off it: the crossing's past it - on to the next; else that crossing counts
+			// against it for everyone and a new way now, no jumping at the wall first)
+			if (++g_Stuck[id] == 1 && d < 48.0 && w + 1 < n)
+			{
+				set_waypoint(id, w + 1, org)
+				continue
+			}
+			note_failed_link(id)
+			if (budget > 0)
+				budget--
+			compute_path(id)
+			continue
 		}
 		switch (++g_Stuck[id])
 		{
@@ -5255,6 +5345,20 @@ public n_area(plugin, params)
 	return g_AFlags[a] | ((g_AFirst[a + 1] - g_AFirst[a]) << 8)
 }
 
+// botnav_on_mesh(Float:pos[3]): 1 when an area of the mesh is under that standing origin, on its level (within 24) -
+// a crate top or a ledge the mesh has no area on is 0 (no route reaches it)
+public n_on_mesh(plugin, params)
+{
+	if (!g_Loaded)
+		return 0
+	new Float:pos[3]
+	get_array_f(1, pos, 3)
+	new a = area_under(pos)
+	if (a < 0)
+		return 0
+	return floatabs(pos[2] - 36.0 - area_z(a, pos[0], pos[1])) <= 24.0 ? 1 : 0
+}
+
 // botnav_pocket(Float:pos[3]): 1 when the area there has no way back to the spawns (botnav_noway 1 only)
 public n_pocket(plugin, params)
 {
@@ -5455,8 +5559,8 @@ public cmd_jumpinfo()
 	if (read_argc() > 2) { read_argv(2, arg, charsmax(arg)); n = str_to_num(arg); }
 	log_amx("botnav_jumpinfo: %d links, check state %d", g_Jumps, g_JcState)
 	for (new j = max(0, from); j < g_Jumps && j < from + n; j++)
-		log_amx("  link %d: %d->%d kind %d speed %.0f least %.0f save %.0f checked %d off %d easy %d ok %d bad %d", j, g_AId[g_JmpA[j]], g_AId[g_JmpB[j]], g_JmpKind[j],
-			g_JmpSpeed[j], g_JmpVmin[j], g_JmpSave[j], g_JmpChecked[j], g_JmpOff[j], g_JmpEasy[j], g_JmpOk[j], g_JmpBad[j])
+		log_amx("  link %d: %d->%d kind %d speed %.0f least %.0f/%.0f/%.0f save %.0f checked %d off %d easy %d ok %d bad %d", j, g_AId[g_JmpA[j]], g_AId[g_JmpB[j]], g_JmpKind[j],
+			g_JmpSpeed[j], g_JmpVminG[j][0], g_JmpVminG[j][1], g_JmpVminG[j][2], g_JmpSave[j], g_JmpChecked[j], g_JmpOff[j], g_JmpEasy[j], g_JmpOk[j], g_JmpBad[j])
 }
 
 // botnav_route x y z x y z [ladders]: the route between two points and where it goes (a test)
@@ -5608,6 +5712,22 @@ public cmd_jumptest()
 	g_JumpMode[id] = 1
 	g_JumpMax[id] = 4
 	g_JumpSkill[id] = 3
+	// ([maxspeed] [gravity] [skill]: a class's speed and gravity to try it with)
+	if (read_argc() > 3)
+	{
+		read_argv(3, arg, charsmax(arg))
+		set_pev(id, pev_maxspeed, str_to_float(arg))
+	}
+	if (read_argc() > 4)
+	{
+		read_argv(4, arg, charsmax(arg))
+		set_pev(id, pev_gravity, str_to_float(arg))
+	}
+	if (read_argc() > 5)
+	{
+		read_argv(5, arg, charsmax(arg))
+		g_JumpSkill[id] = clamp(str_to_num(arg), 0, 3)
+	}
 	arrayset(g_JmpFails[id], 0, MAX_JUMPS)
 	g_Goal[id] = g_JmpL[j]
 	g_Goal[id][2] -= 36.0
@@ -5624,7 +5744,11 @@ public cmd_jumptest()
 	g_State[id] = BN_MOVING
 	g_AimW[id] = 0
 	set_waypoint(id, 1, o)
-	log_amx("botnav_jumptest %d link %d kind %d (area %d to %d)", id, j, g_JmpKind[j], g_AId[g_JmpA[j]], g_AId[g_JmpB[j]])
+	new Float:ms, Float:gr
+	pev(id, pev_maxspeed, ms)
+	pev(id, pev_gravity, gr)
+	log_amx("botnav_jumptest %d link %d kind %d (area %d to %d), maxspeed %.0f gravity %.2f skill %d, least here %.0f", id, j, g_JmpKind[j], g_AId[g_JmpA[j]], g_AId[g_JmpB[j]],
+		ms, gr, g_JumpSkill[id], g_JmpVminG[j][grav_b(id)])
 	return PLUGIN_HANDLED
 }
 
