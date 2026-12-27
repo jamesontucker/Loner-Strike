@@ -7336,6 +7336,12 @@ bool:hnschase_go(plr, Float:fNow, bool:bRun, seeker)
 		{
 			continue;
 		}
+		// (a pit with no way back out: not a place to run to while there's anywhere else - picked and then marked down,
+		// hns_nova's east pit was still where its runners went; only the last pass, cornered)
+		if( pass < 3 && botnav_pocket(fPos) )
+		{
+			continue;
+		}
 		new Float:dSeek = hnschase_seek_dist(a);
 		// (out of every seeker's reach - a roof only a jump gets to, a ledge dropped onto: not a place to be in Chase,
 		// that's sitting out the round; hns_snowtown's and hns_etheral's Ts won that way)
