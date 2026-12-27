@@ -4342,7 +4342,9 @@ public task_tick()
 			g_S = g_BotBase[id] < g_ActN ? g_BotBase[id] : 0
 			if (g_ActN && walk_in_time(id) && human_bot(id) && !inside(id))
 			{
-				if (!straight_in(id, now) && !sb_enter(id) && !detour(id, now) && go_status(id) == BN_FAILED)
+				// (let go of by its straight walk in, or by a way in it missed and walked back from: routed on again)
+				if (!straight_in(id, now) && !sb_enter(id) && !detour(id, now) && (go_status(id) == BN_FAILED
+					|| (botnav_status(id) == BN_IDLE && g_RpBase[id] < 0 && now >= g_RpBackUntil[id] && now >= g_PushUntil[id])))
 					go_to(id, g_Goal[id])
 			}
 			else if (g_ActN && human_bot(id) && inside(id) && now < g_Aside[id] && botnav_status(id) != BN_FAILED && botnav_status(id) != BN_ARRIVED)
@@ -6223,7 +6225,7 @@ public fw_cmdstart(id, uc, seed)
 	if (id < 1 || id > 32 || !is_user_bot(id) || !is_user_alive(id))
 		return FMRES_IGNORED
 	// (on a way in: its own keys, sb_cmdstart)
-	if (g_RpBase[id] >= 0 || straight_in_cmd(id, uc))
+	if (g_RpBase[id] >= 0 || get_gametime() < g_RpBackUntil[id] || straight_in_cmd(id, uc))
 		return FMRES_IGNORED
 	if (tw_cmd(id, uc) || tw_helper_cmd(id, uc) || tw_zcmd(id, uc))
 		return FMRES_IGNORED
