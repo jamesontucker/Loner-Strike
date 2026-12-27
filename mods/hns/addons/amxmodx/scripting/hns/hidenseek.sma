@@ -7357,6 +7357,12 @@ bool:hnschase_go(plr, Float:fNow, bool:bRun, seeker)
 			// a roof up a ladder is the safest place there is; hns_green_me's Ts kept to the ground and lost 9 in 10)
 			new lvl = hnschase_level();
 			new Float:fClimb = float((lvl >= 0) ? g_HcClimbAt[lvl] : hnschase_climb()) / 100.0;
+			// (but on the run from one right behind it, never: he comes up the ladder after it, and up there it's cornered -
+			// hns_nova's ledge over its east pit held a third of its runners caught on the spot)
+			if( bRun && seeker )
+			{
+				fClimb = 1.0;
+			}
 			fScore += (esc < count / 8) ? (-900.0 * fClimb + 600.0 * (1.0 - fClimb)) : floatmin(float(esc), 300.0) * 3.0;
 		}
 		// (not straight back to where it ran to last: two spots and the seeker in between)
