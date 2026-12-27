@@ -52,7 +52,12 @@ export function plotOf(h: Hint): { hx: number; hy: number; turn: number | null }
 }
 
 /** What a waypoint import found (shown before anything is kept). */
-export type Imported = { format: string; version: number; nodes: number; author: string; map: string; hints: Hint[]; counts: [string, number][]; skipped: string[] };
+export type Imported = {
+  format: string; version: number; nodes: number; author: string; map: string; hints: Hint[]; counts: [string, number][]; skipped: string[];
+  /** the links marked jump, test-flown by the app as jump links: the ones that land (each with the two points
+   *  it was tried from), and why the rest didn't, by reason */
+  jumps?: { tried: number; links: { kind: number; from: number; to: number; wins: number; pick: [Vec3, Vec3] }[]; why: Record<string, number>; noNav?: boolean };
+};
 
 type Loaded = { file: string; exists: boolean; hints: Hint[]; skipped: string[]; saved?: boolean; message?: string };
 

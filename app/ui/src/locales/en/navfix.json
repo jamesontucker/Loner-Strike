@@ -199,7 +199,9 @@
     "marking": "Marking…",
     "unmarking": "Unmarking…",
     "unlinking": "Unlinking…",
-    "snapping": "Snapping…"
+    "snapping": "Snapping…",
+    "tryingJump": "Trying the jump…",
+    "deletingJump": "Deleting the jump link…"
   },
   "viewTop": "Top-down",
   "changes_one": "{{count}} change",
@@ -217,8 +219,35 @@
     "select": "Click an area to pick it · Shift-click adds more · F looks at it · scroll zooms to the mouse · Hold right mouse + WASD to fly",
     "draw": "Drag on the floor to draw an area · middle-drag pans · Alt: no snapping · Esc stops · Hold right mouse + WASD to fly",
     "link": "Click an area, then the one it leads to · Shift-click for a one-way drop · Esc stops · Hold right mouse + WASD to fly",
-    "hints": "Click the map to place a hint · click a hint to pick it · Del deletes it · Esc stops · Hold right mouse + WASD to fly"
+    "hints": "Click the map to place a hint · click a hint to pick it · Del deletes it · Esc stops · Hold right mouse + WASD to fly",
+    "jumps": "Click the floor where a jump starts, then where it lands · click a takeoff disc to pick a link · Del deletes it · Esc stops · Hold right mouse + WASD to fly"
   },
   "saved": "Saved.",
-  "otherProblems": "Other"
+  "otherProblems": "Other",
+  "jumpsMode": "Jumps",
+  "jumpsModeHint": "Click the floor where a jump starts, then where it lands; click a takeoff disc to pick a link",
+  "jumpsChip": "Click where a jump starts, then where it lands. The app tries it first.",
+  "addedJump": "Added a {{kind}} ({{wins}} of 10 test jumps landed).",
+  "deletedJump": "Deleted the jump link {{from}} → {{to}}.",
+  "jumpLinksTitle": "Jump links",
+  "jumpLinksHelp": "Jumps bots can take where the nav has no walk: across gaps and up ledges. Saved to maps/<map>.jmp with the nav. A new link is test-flown first: it goes in only if it lands at least 8 of 10 times with the run-up a little off, the way the nav pack's links are made.",
+  "jumpLinksCount_one": "{{count}} jump link.",
+  "jumpLinksCount_other": "{{count}} jump links.",
+  "jumpLinksNone": "No jump links for this map yet.",
+  "jumpLinksNoneLeft": "No jump links left.",
+  "jumpLinksEdited": "Changed here: the file will be yours once saved (the nav pack won't write over it).",
+  "jumpLinksOff_one": "{{count}} link no longer fits the nav as edited. It's grey, and saving takes it out.",
+  "jumpLinksOff_other": "{{count}} links no longer fit the nav as edited. They're grey, and saving takes them out.",
+  "jumpPickTakeoff": "To add a link, click the floor where the jump starts.",
+  "jumpPickLanding": "Takeoff at {{xyz}}. Now click where it lands (Esc to start over).",
+  "deleteJump": "Delete this link",
+  "addJumpLinksLabel_one": "Add {{count}} jump link",
+  "addJumpLinksLabel_other": "Add {{count}} jump links",
+  "addedJumps_one": "Added {{count}} jump link from the waypoints.",
+  "addedJumps_other": "Added {{count}} jump links from the waypoints.",
+  "findJumps": "Find jumps for this map",
+  "findJumpsHelp": "Tries a jump across every gap and up every ledge the nav has no walk for, the way the nav pack's links are made: each lands at least 8 of 10 times with the run-up a little off, and lands from a few units to either side too. The links it finds come into your edits as one Undo step; links you added or deleted by hand stay as you left them. Save to keep them.",
+  "findingJumps": "Trying jumps over the map",
+  "findJumpsDidntStart": "Finding jumps didn't start.",
+  "jumpsByHand": "By hand here: {{added}} added, {{removed}} deleted (Find jumps leaves these as they are)."
 }

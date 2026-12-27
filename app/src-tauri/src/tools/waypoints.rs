@@ -42,6 +42,31 @@ pub struct Imported {
     pub counts: Vec<(String, usize)>,
     /// what was left out and why, for the page
     pub skipped: Vec<String>,
+    /// the links marked jump, as (from, to) floor points: the import route test-flies them as jump links
+    #[serde(skip)]
+    pub jump_pairs: Vec<([f32; 3], [f32; 3])>,
+}
+
+/// Jump-marked links kept for test-flying, at most
+pub const MAX_JUMP_PAIRS: usize = 400;
+
+/// The links marked jump, as (from, to) floor points (each pair once)
+fn jump_pairs(nodes: &[Node], flavor: Flavor) -> Vec<([f32; 3], [f32; 3])> {
+    let f = flag_set(flavor);
+    let mut out: Vec<([f32; 3], [f32; 3])> = vec![];
+    for n in nodes {
+        for &(to, lf) in &n.links {
+            if lf & 1 == 0 || to < 0 {
+                continue;
+            }
+            let Some(t) = nodes.get(to as usize) else { continue };
+            let pair = (floor_of(n, &f), floor_of(t, &f));
+            if !out.contains(&pair) && out.len() < MAX_JUMP_PAIRS {
+                out.push(pair);
+            }
+        }
+    }
+    out
 }
 
 /// One waypoint as the formats share it.
@@ -450,7 +475,8 @@ pub fn import(name: &str, b: &[u8]) -> Result<Imported, String> {
             counts.push((k.to_string(), c));
         }
     }
-    Ok(Imported { format: format.into(), version: ver, nodes: nodes.len(), author, map, hints, counts, skipped })
+    let jump_pairs = jump_pairs(&nodes, flavor);
+    Ok(Imported { format: format.into(), version: ver, nodes: nodes.len(), author, map, hints, counts, skipped, jump_pairs })
 }
 
 #[cfg(test)]
@@ -521,6 +547,10 @@ mod tests {
         assert_eq!(jumps.len(), 1);
         // (the sniper node's jump link goes to node 2, straight north)
         assert_eq!(jumps[0].yaw, Some(90.0));
+        // (and it's kept as a pair of floor points, to be test-flown as a jump link)
+        assert_eq!(got.jump_pairs.len(), 1);
+        assert_eq!(got.jump_pairs[0].0[0], jumps[0].pts[0][0]);
+        assert!(got.jump_pairs[0].1[1] > got.jump_pairs[0].0[1], "north");
         assert!(got.skipped.iter().any(|s| s.contains("ladder")));
         assert!(got.skipped[0].contains("nav still decides"));
         for h in &got.hints {

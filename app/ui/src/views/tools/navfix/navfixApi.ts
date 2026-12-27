@@ -2,7 +2,7 @@
 // the app: every edit, undo and save answers with the whole state, so the page just shows it.
 
 import { post as postJson, ToolsError } from "../common/api";
-import { toNav, type Nav } from "../overlays";
+import { toJumps, toNav, type JumpLink, type Nav } from "../overlays";
 import type { Vec3 } from "../viewer/coords";
 import { serverText, tr, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "navfix");
@@ -16,6 +16,10 @@ export type Op =
   | { op: "unlink"; a: number; b: number; both?: boolean }
   | { op: "attr"; ids: number[]; set?: number; clear?: number }
   | { op: "place"; ids: number[]; name: string }
+  /** a jump link out, by its two areas */
+  | { op: "jumpdelete"; from: number; to: number }
+  /** a jump link from a takeoff to a landing (points on the floor), test-flown by the app first */
+  | { op: "jumpadd"; takeoff: Vec3; landing: Vec3 }
   /** several edits as one step: one Undo takes them all back */
   | { op: "batch"; ops: Op[]; label?: string };
 
@@ -51,6 +55,17 @@ export type FixState = {
   saved?: boolean;
   message?: string;
   knowledgeStale?: boolean;
+  /** what the save did to the map's jump links (maps/<map>.jmp): links that no longer fit the saved nav go */
+  jumpsSaved?: { had: number; kept: number; removed: boolean };
+  jumpsMessage?: string;
+  /** the map's jump links as edited here (maps/<map>.jmp), checked against the nav as edited */
+  jumps: {
+    links: JumpLink[]; file: boolean; edited: boolean; noArea: number; offArea: number; walkable: number;
+    /** links added and deleted by hand ("Find jumps" leaves them as they are) */
+    byHand?: { added: number; removed: number };
+    /** what the last "Find jumps" did */
+    lastFind?: { found: number; said: string; seconds: number } | null;
+  };
 };
 
 /** `answered`: the app said what's wrong in its own words (common/api.ts deadEnd) */
@@ -63,7 +78,14 @@ class FixError extends ToolsError {
 function toState(raw: Record<string, unknown>): FixState {
   if (typeof raw.error === "string") throw new FixError(serverText(raw), true);
   const nav = toNav((raw.nav ?? {}) as Record<string, unknown>);
-  return { ...(raw as unknown as FixState), nav, reach: Array.isArray(raw.reach) ? (raw.reach as number[]) : [], problems: Array.isArray(raw.problems) ? (raw.problems as Problem[]) : [] };
+  const jr = (raw.jumps ?? {}) as Record<string, unknown>;
+  const j = toJumps({ ...jr, found: true });
+  const jumps = {
+    links: j.links, file: jr.file === true, edited: jr.edited === true, noArea: j.noArea, offArea: j.offArea, walkable: j.walkable,
+    byHand: (jr.byHand ?? undefined) as FixState["jumps"]["byHand"],
+    lastFind: (jr.lastFind ?? null) as FixState["jumps"]["lastFind"],
+  };
+  return { ...(raw as unknown as FixState), nav, jumps, reach: Array.isArray(raw.reach) ? (raw.reach as number[]) : [], problems: Array.isArray(raw.problems) ? (raw.problems as Problem[]) : [] };
 }
 
 const base = (map: string) => `/api/tools/navfix/${encodeURIComponent(map)}`;
@@ -99,6 +121,13 @@ export const reloadNav = (map: string) => post(map, "reload");
 export async function rebuildKnowledge(map: string): Promise<string> {
   const r = await postJson<{ ok?: boolean; job?: string }>(`${base(map)}/rebuild`);
   if (r.error || !r.job) throw new FixError(serverText(r) || tx("rebuildDidntStart"));
+  return r.job;
+}
+
+/** Starts "Find jumps for this map" (a job); its links come into the edits when it's done. */
+export async function findJumps(map: string): Promise<string> {
+  const r = await postJson<{ started?: boolean; job?: string }>(`${base(map)}/findjumps`);
+  if (r.error || !r.job) throw new FixError(serverText(r) || tx("findJumpsDidntStart"));
   return r.job;
 }
 

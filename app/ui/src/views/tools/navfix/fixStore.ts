@@ -8,7 +8,7 @@ import type { Vec3 } from "../viewer/coords";
 
 export type ViewKind = "orbit" | "top";
 /** what a left click does: pick, draw a box, or link two areas */
-export type Mode = "select" | "draw" | "link" | "hints";
+export type Mode = "select" | "draw" | "link" | "hints" | "jumps";
 export type Layout = ViewKind | "split";
 export type LinkShow = "picked" | "all";
 
@@ -37,6 +37,11 @@ type FixView = {
   /** the 3D view flies (hold right mouse + WASD) instead of orbiting; kept on this computer */
   fly: boolean;
   setFly: (fly: boolean) => void;
+  /** the Jumps mode: the takeoff picked for a new link, the picked link (its place in the list) and
+   *  what a click on the map does (set by the page) */
+  jumpFrom: Vec3 | null;
+  jumpSel: number | null;
+  jumpClick: ((p: Vec3, radius: number) => void) | null;
 };
 
 const FLY_KEY = "ls.navfix.fly";
@@ -68,6 +73,9 @@ export const useFix = create<FixView>((set, get) => ({
     set({ draft });
   },
   look: (point, size = 96) => set({ focus: { point, size, at: performance.now() } }),
+  jumpFrom: null,
+  jumpSel: null,
+  jumpClick: null,
   fly: savedFly(),
   setFly: (fly) => {
     try {

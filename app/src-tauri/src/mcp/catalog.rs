@@ -84,6 +84,9 @@ pub fn specs() -> Vec<Spec> {
         Spec { name: "map_nav_areas", title: "Nav areas", kind: Read,
             schema: || obj(json!({"map": map_prop(), "ids": {"type": "array", "items": {"type": "integer"}}, "place": {"type": "string"}, "near": vec3("Areas whose middle is within radius of this point"), "radius": {"type": "number"}, "limit": {"type": "integer", "minimum": 1, "maximum": 300}}), &["map"]),
             description: "Nav areas by id, place name or distance from a point: corners (nw/se), heights, links per direction (N E S W), place, attributes." },
+        Spec { name: "map_jump_links", title: "Jump links", kind: Read,
+            schema: || obj(json!({"map": map_prop(), "risky_only": {"type": "boolean", "description": "Only links where a miss falls far enough to kill"}, "limit": {"type": "integer", "minimum": 0, "maximum": 1024}}), &["map"]),
+            description: "The map's jump links (maps/<map>.jmp, the Map Viewer's Jumps layer): where the file came from (pack, found in game, own), counts by kind (1 running, 2 duck, 3 long, 4 count jump), how many a miss can kill (fall >= deadlyDrop), links that don't fit the map's nav, and the links themselves (areas, takeoff, landing, wins of 10, miss fall)." },
         Spec { name: "map_knowledge", title: "Bot map knowledge", kind: Read, schema: map_only,
             description: "The bot brain's learned knowledge for the map (.lsv): stage (0-4), whether it fits the current nav, counts." },
         Spec { name: "map_probe", title: "Find the floor", kind: Read,
@@ -184,12 +187,23 @@ pub fn specs() -> Vec<Spec> {
             schema: || obj(json!({"map": map_prop(), "a": {"type": "integer"}, "b": {"type": "integer"}, "both": {"type": "boolean"}}), &["map", "a", "b"]),
             description: "Removes the link a to b (and b to a unless both is false). Undoable until saved." },
         Spec { name: "nav_edit", title: "Nav fixer: other edits", kind: Change,
-            schema: || obj(json!({"map": map_prop(), "edit": {"type": "object", "description": "{op: delete, ids} | {op: reshape, id, x, y, z?} | {op: attr, ids, set, clear} | {op: place, ids, name} | a problem's fix edit"}}), &["map", "edit"]),
+            schema: || obj(json!({"map": map_prop(), "edit": {"type": "object", "description": "{op: delete, ids} | {op: reshape, id, x, y, z?} | {op: attr, ids, set, clear} | {op: place, ids, name} | {op: jumpdelete, from, to} | {op: jumpadd, takeoff, landing} | a problem's fix edit"}}), &["map", "edit"]),
             description: "Any nav fixer edit, including a problem's suggested fix. Undoable until saved." },
+        Spec { name: "nav_jump_try", title: "Nav fixer: try a jump link", kind: Read,
+            schema: || obj(json!({"map": map_prop(), "takeoff": vec3("Takeoff: a point on the floor of a nav area"), "landing": vec3("Landing: a point on the floor of another nav area")}), &["map", "takeoff", "landing"]),
+            description: "Test-flies a jump link from takeoff to landing over the map's hulls and the nav as it's being edited (the pack finder's kinds and 10 tries; 8 must land), without adding it: the link (kind 1 running, 2 duck, 3 long, 4 count; wins of 10; miss fall) or why not, in plain words." },
+        Spec { name: "nav_jump_add", title: "Nav fixer: add a jump link", kind: Change,
+            schema: || obj(json!({"map": map_prop(), "takeoff": vec3("Takeoff: a point on the floor of a nav area"), "landing": vec3("Landing: a point on the floor of another nav area")}), &["map", "takeoff", "landing"]),
+            description: "Adds a jump link if it test-flies reliably (see nav_jump_try); refused with the reason otherwise. Saved to maps/<map>.jmp with the nav. Undoable until saved." },
+        Spec { name: "nav_jump_delete", title: "Nav fixer: delete a jump link", kind: Change,
+            schema: || obj(json!({"map": map_prop(), "from": {"type": "integer", "description": "The link's takeoff area id"}, "to": {"type": "integer", "description": "Its landing area id"}}), &["map", "from", "to"]),
+            description: "Deletes the jump link between two areas. Saved to maps/<map>.jmp with the nav. Undoable until saved." },
+        Spec { name: "nav_find_jumps", title: "Nav fixer: find jump links", kind: Change, schema: map_only,
+            description: "Starts 'Find jumps for this map' (a job of a minute or so): every jump link the nav as edited leaves out, test-flown over the map; when done they're merged into the unsaved edits as one Undo step, leaving links added or deleted by hand as they were. nav_open's jumps.lastFind says what it did once it's done. Save writes them." },
         Spec { name: "nav_undo", title: "Nav fixer: undo", kind: Change, schema: map_only, description: "Undoes the last nav edit." },
         Spec { name: "nav_redo", title: "Nav fixer: redo", kind: Change, schema: map_only, description: "Redoes the last undone nav edit." },
         Spec { name: "nav_save", title: "Nav fixer: save", kind: Risky, schema: map_only,
-            description: "Writes the edited nav over the map's .nav (a .bak of the original is kept the first time). Asks the person first." },
+            description: "Writes the edited nav over the map's .nav (a .bak of the original is kept the first time), and the jump links that still fit it to its .jmp. Asks the person first." },
         // replay
         Spec { name: "replay_list", title: "Recordings", kind: Read, schema: none,
             description: "Bot recordings (map simulations, the sim): id, map, when, length, bots, kills." },
@@ -530,6 +544,10 @@ async fn run(ctx: &Ctx, name: &str, a: &Value) -> Done {
             let v = get(ctx, &format!("/api/tools/map/{}/nav", map_arg(a)?)).await?;
             nav_areas(&v, a)
         }
+        "map_jump_links" => {
+            let v = get(ctx, &format!("/api/tools/map/{}/jumps", map_arg(a)?)).await?;
+            Ok(jump_summary(&v, a))
+        }
         "map_knowledge" => get(ctx, &format!("/api/tools/map/{}/know", map_arg(a)?)).await,
         "map_probe" => {
             let m = map_arg(a)?;
@@ -761,6 +779,27 @@ async fn run(ctx: &Ctx, name: &str, a: &Value) -> Done {
             let e = a.get("edit").filter(|e| e["op"].is_string()).cloned().ok_or_else(|| err("edit must be an object with an op."))?;
             nav_edit(ctx, a, e).await
         }
+        "nav_jump_try" => {
+            let m = map_arg(a)?;
+            let p = |k: &str| -> Result<[f64; 3], Fail> {
+                let v = a.get(k).and_then(Value::as_array).filter(|v| v.len() == 3).ok_or_else(|| err(format!("{k} must be [x, y, z].")))?;
+                let n = |i: usize| v[i].as_f64().filter(|x| x.is_finite()).ok_or_else(|| err(format!("{k} must be [x, y, z].")));
+                Ok([n(0)?, n(1)?, n(2)?])
+            };
+            let (t, l) = (p("takeoff")?, p("landing")?);
+            get(ctx, &format!("/api/tools/navfix/{m}/jumpfly?tx={}&ty={}&tz={}&lx={}&ly={}&lz={}", t[0], t[1], t[2], l[0], l[1], l[2])).await
+        }
+        "nav_jump_add" => {
+            let mut e = pick(a, &["takeoff", "landing"]);
+            e.insert("op".into(), json!("jumpadd"));
+            nav_edit(ctx, a, Value::Object(e)).await
+        }
+        "nav_jump_delete" => {
+            let mut e = pick(a, &["from", "to"]);
+            e.insert("op".into(), json!("jumpdelete"));
+            nav_edit(ctx, a, Value::Object(e)).await
+        }
+        "nav_find_jumps" => post(ctx, &format!("/api/tools/navfix/{}/findjumps", map_arg(a)?), json!({})).await,
         "nav_undo" | "nav_redo" => {
             let m = map_arg(a)?;
             let v = post(ctx, &format!("/api/tools/navfix/{m}/{}", if name == "nav_undo" { "undo" } else { "redo" }), json!({})).await?;
@@ -912,6 +951,34 @@ async fn nav_edit(ctx: &Ctx, a: &Value, edit: Value) -> Done {
     Ok(nav_session(&v))
 }
 
+/// The Jumps layer's answer in a few numbers, with the links (risky only if asked, up to limit).
+fn jump_summary(v: &Value, a: &Value) -> Value {
+    if v["found"] != json!(true) {
+        return json!({"found": false, "hasNav": v["hasNav"]});
+    }
+    let all = v["links"].as_array().cloned().unwrap_or_default();
+    let mut kinds = Map::new();
+    for l in &all {
+        let k = l["kind"].as_u64().unwrap_or(0).to_string();
+        let n = kinds.get(&k).and_then(Value::as_u64).unwrap_or(0) + 1;
+        kinds.insert(k, json!(n));
+    }
+    let risky = all.iter().filter(|l| l["risky"] == json!(true)).count();
+    let only_risky = a.get("risky_only").and_then(Value::as_bool).unwrap_or(false);
+    let picked: Vec<Value> = all.iter().filter(|l| !only_risky || l["risky"] == json!(true)).take(limit(a, 50, 1024)).cloned().collect();
+    let mut out = Map::new();
+    for k in ["file", "folder", "source", "badLines", "extra", "noArea", "offArea", "walkable", "hasNav", "navMatches", "checked", "deadlyDrop"] {
+        out.insert(k.into(), v[k].clone());
+    }
+    out.insert("found".into(), json!(true));
+    out.insert("count".into(), json!(all.len()));
+    out.insert("byKind".into(), Value::Object(kinds));
+    out.insert("risky".into(), json!(risky));
+    out.insert("shown".into(), json!(picked.len()));
+    out.insert("links".into(), json!(picked));
+    Value::Object(out)
+}
+
 /// The nav fixer's whole-state answer, without the whole nav.
 fn nav_session(v: &Value) -> Value {
     let mut out = Map::new();
@@ -922,6 +989,11 @@ fn nav_session(v: &Value) -> Value {
     }
     let areas = v["nav"]["areas"].as_array().map(Vec::len).unwrap_or(0);
     out.insert("areas".into(), json!(areas));
+    // (the jump links in a few numbers: map_jump_links lists them)
+    if let Some(j) = v.get("jumps").filter(|j| j.is_object()) {
+        let links = j["links"].as_array().map(Vec::len).unwrap_or(0);
+        out.insert("jumps".into(), json!({"links": links, "file": j["file"], "edited": j["edited"], "byHand": j["byHand"], "lastFind": j["lastFind"], "noArea": j["noArea"], "offArea": j["offArea"], "walkable": j["walkable"]}));
+    }
     if let Some(r) = v["reach"].as_array() {
         let count = |n: i64| r.iter().filter(|x| x.as_i64() == Some(n)).count();
         out.insert("unreachable".into(), json!(count(1)));
@@ -1127,6 +1199,7 @@ pub fn resource_templates() -> Vec<Value> {
         json!({"uriTemplate": "loner://map/{map}/info", "name": "map-info", "title": "Map info", "description": "One map's facts.", "mimeType": "application/json"}),
         json!({"uriTemplate": "loner://map/{map}/doctor", "name": "map-doctor", "title": "Map doctor report", "description": "The map doctor's report for a map.", "mimeType": "application/json"}),
         json!({"uriTemplate": "loner://map/{map}/nav", "name": "map-nav", "title": "Nav summary", "description": "The map's bot navigation in brief.", "mimeType": "application/json"}),
+        json!({"uriTemplate": "loner://map/{map}/jumps", "name": "map-jumps", "title": "Jump links", "description": "The map's jump links (.jmp) in brief, with the first links.", "mimeType": "application/json"}),
         json!({"uriTemplate": "loner://health/{id}", "name": "health-report", "title": "Map simulation report", "description": "One map simulation report.", "mimeType": "application/json"}),
     ]
 }
@@ -1151,6 +1224,7 @@ pub async fn read_resource(ctx: &Ctx, uri: &str) -> Result<String, ResourceError
         ["map", m, "info"] => ("map_info", json!({"map": m})),
         ["map", m, "doctor"] => ("map_doctor", json!({"map": m})),
         ["map", m, "nav"] => ("map_nav_summary", json!({"map": m})),
+        ["map", m, "jumps"] => ("map_jump_links", json!({"map": m})),
         _ => return Err(ResourceError::Unknown),
     };
     let r = run(ctx, tool, &args).await;

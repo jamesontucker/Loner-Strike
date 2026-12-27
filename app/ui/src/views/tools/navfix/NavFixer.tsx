@@ -22,12 +22,15 @@ import { canDraw3d, SceneBoundary } from "../viewer/Scene";
 import { useModelMeshes } from "../viewer/World";
 import { FixScene, LINK, type ColourBy, type Mode } from "./FixScene";
 import { saveLayout, saveLinks, savedLayout, savedLinks, useFix, type Layout, type LinkShow, type ViewKind } from "./fixStore";
-import { ATTRS, DIRS, editNav, openFix, rebuildKnowledge, redoNav, reloadNav, saveNav, undoNav, REACH_FALLS, REACH_NEVER, REACH_OK, REACH_TRAP, type FixState, type Op, type Problem } from "./navfixApi";
+import { ATTRS, DIRS, editNav, findJumps, openFix, rebuildKnowledge, redoNav, reloadNav, saveNav, undoNav, REACH_FALLS, REACH_NEVER, REACH_OK, REACH_TRAP, type FixState, type Op, type Problem } from "./navfixApi";
 import { HintsPanel } from "../common/HintsPanel";
 import { isDirty, useHints } from "../common/hints";
 import "./navfix.css";
 import { serverList, serverText, tr, Trans, type Vars } from "../../../i18n";
 import { ClipText } from "../common/ClipText";
+import { JumpPanel } from "../panels/OverlayPanels";
+import type { Jumps } from "../overlays";
+import type { Vec3 } from "../viewer/coords";
 const tx = (k: string, v?: Vars) => tr(k, v, "navfix");
 
 export default function NavFixer({ maps }: ToolProps) {
@@ -84,9 +87,10 @@ const HINTS = (): Record<Mode, string> => ({
   draw: tx("dragFloorDrawArea"),
   link: tx("clickAreaOneLeads"),
   hints: tx("clickMapPlaceHint"),
+  jumps: tx("jumpsModeHint"),
 });
-const MODE_KEY: Record<Mode, string> = { select: "V", draw: "D", link: "L", hints: "H" };
-const MODE_NAME = (): Record<Mode, string> => ({ select: tx("select"), draw: tx("drawArea"), link: tx("link"), hints: tx("hints") });
+const MODE_KEY: Record<Mode, string> = { select: "V", draw: "D", link: "L", hints: "H", jumps: "J" };
+const MODE_NAME = (): Record<Mode, string> => ({ select: tx("select"), draw: tx("drawArea"), link: tx("link"), hints: tx("hints"), jumps: tx("jumpsMode") });
 
 /** The middle and size of some areas (for F and Look at). */
 function areasBox(st: FixState, ids: Iterable<number>): { at: [number, number, number]; size: number } | null {
@@ -199,8 +203,15 @@ function Fixer({ map, onBack }: { map: string; onBack: () => void }) {
   const save = () =>
     act(tx("busy.saving"), () => saveNav(map), (s) => {
       setSaved(serverText(s, "message") || tx("saved"));
+      // the map's jump links name nav areas: the save kept only the ones that still fit (said once, and kept in view)
+      const jumps = serverText(s, "jumpsMessage");
+      if (jumps) {
+        setSaved(`${serverText(s, "message") || tx("saved")} ${jumps}`);
+        toast(jumps, true);
+      }
       // the map viewer's nav layer reads the file again
       void qc.invalidateQueries({ queryKey: ["tools", "nav", map] });
+      void qc.invalidateQueries({ queryKey: ["tools", "jumps", map] });
       void qc.invalidateQueries({ queryKey: ["tools", "know", map] });
     });
   const startOver = async () => {
@@ -232,6 +243,60 @@ function Fixer({ map, onBack }: { map: string; onBack: () => void }) {
     setShown(new Set(ids));
     setSelected(new Set());
   };
+  // the Jumps mode: a click picks the link whose takeoff is by it, or starts a new link there, then ends it
+  // (the app test-flies it; one that doesn't land reliably is refused with why)
+  const jumpFrom = useFix((s) => s.jumpFrom);
+  const jumpSel = useFix((s) => s.jumpSel);
+  useEffect(() => {
+    useFix.setState({
+      jumpClick: (p, r) => {
+        const cur = now();
+        if (!cur || busy) return;
+        const { jumpFrom: from } = useFix.getState();
+        if (!from) {
+          const i = cur.jumps.links.findIndex((l) => Math.hypot(l.takeoff[0] - p[0], l.takeoff[1] - p[1]) <= r && Math.abs(l.takeoff[2] - 36 - p[2]) < 64);
+          if (i >= 0) return void useFix.setState({ jumpSel: i });
+          return void useFix.setState({ jumpFrom: p, jumpSel: null });
+        }
+        void edit(tx("busy.tryingJump"), { op: "jumpadd", takeoff: from, landing: p }, (s) => {
+          const l = s.jumps.links[s.jumps.links.length - 1];
+          useFix.setState({ jumpFrom: null, jumpSel: s.jumps.links.length - 1 });
+          if (l) said(tx("addedJump", { kind: tr(`viewer:jumpKindLower${l.kind}`), wins: l.wins }));
+        }).then(() => useFix.getState().jumpFrom && useFix.setState({ jumpFrom: null }));
+      },
+    });
+    return () => useFix.setState({ jumpClick: null });
+  });
+  useEffect(() => {
+    if (mode !== "jumps") useFix.setState({ jumpFrom: null });
+  }, [mode]);
+  useEffect(() => useFix.setState({ jumpFrom: null, jumpSel: null }), [map]);
+  // a waypoint file's jump marks the app found landing: all in as one step (each test-flown again)
+  const addJumps = (picks: [Vec3, Vec3][]) => {
+    if (!picks.length) return;
+    const ops: Op[] = picks.map(([takeoff, landing]) => ({ op: "jumpadd", takeoff, landing }));
+    void edit(tx("busy.tryingJump"), ops.length === 1 ? ops[0] : { op: "batch", ops, label: tx("addJumpLinksLabel", { count: ops.length }) }, () => said(tx("addedJumps", { count: ops.length })));
+  };
+  // "Find jumps for this map": a job; its links come in as one Undo step when it's done
+  const [finding, setFinding] = useState(false);
+  const find = async () => {
+    if (busy) return;
+    setBusy(tx("busy.starting"));
+    try {
+      await findJumps(map);
+      setFinding(true);
+    } catch (e) {
+      toast(e instanceof Error ? e.message : String(e), true);
+    } finally {
+      setBusy(null);
+    }
+  };
+  const delJump = (i: number) => {
+    const l = st?.jumps.links[i];
+    if (!l) return;
+    void edit(tx("busy.deletingJump"), { op: "jumpdelete", from: l.from, to: l.to }, () => (useFix.setState({ jumpSel: null }), said(tx("deletedJump", { from: l.from, to: l.to }))));
+  };
+
   const del = (ids: number[]) =>
     ids.length && edit(ids.length === 1 ? tx("deletingArea") : tx("deletingAreas"), { op: "delete", ids }, () => (setSelected(new Set()), said(ids.length === 1 ? tx("deletedArea", { ids: ids[0] }) : tx("deletedAreas", { count: ids.length }))));
 
@@ -279,6 +344,12 @@ function Fixer({ map, onBack }: { map: string; onBack: () => void }) {
     const on = (e: KeyboardEvent) => {
       if (isField(e.target) || document.querySelector(".sheet-backdrop")) return;
       const mod = e.metaKey || e.ctrlKey;
+      // the Jumps mode: Delete takes the picked link out; Esc drops the takeoff, then the pick
+      if (mode === "jumps" && !mod && !e.altKey) {
+        const j = useFix.getState();
+        if ((e.key === "Delete" || e.key === "Backspace") && j.jumpSel != null) return void (e.preventDefault(), delJump(j.jumpSel));
+        if (e.key === "Escape" && (j.jumpFrom || j.jumpSel != null)) return void (e.preventDefault(), useFix.setState(j.jumpFrom ? { jumpFrom: null } : { jumpSel: null }));
+      }
       // the Hints layer has its own undo, delete, Enter and Esc
       if (mode === "hints") {
         const h = useHints.getState();
@@ -334,6 +405,7 @@ function Fixer({ map, onBack }: { map: string; onBack: () => void }) {
       else if (e.code === "KeyD") setMode("draw");
       else if (e.code === "KeyL") setMode("link");
       else if (e.code === "KeyH") setMode("hints");
+      else if (e.code === "KeyJ") setMode("jumps");
       else if (e.code === "KeyO") setLayout("orbit");
       else if (e.code === "KeyT") setLayout("top");
       else if (e.code === "KeyS") setLayout(layout === "split" ? "orbit" : "split");
@@ -368,7 +440,7 @@ function Fixer({ map, onBack }: { map: string; onBack: () => void }) {
         </button>
         <span className="push" />
         <div className="navfix-tools" role="group" aria-label={tx("clicks")}>
-          {(["select", "draw", "link", "hints"] as Mode[]).map((m) => (
+          {(["select", "draw", "link", "hints", "jumps"] as Mode[]).map((m) => (
             <button key={m} type="button" aria-pressed={mode === m} disabled={m !== "select" && !ready} title={`${HINTS()[m]} (${MODE_KEY[m]})`} onClick={() => setMode(mode === m && m !== "select" ? "select" : m)}>
               {MODE_NAME()[m]}<kbd>{MODE_KEY[m]}</kbd>
             </button>
@@ -424,6 +496,7 @@ function Fixer({ map, onBack }: { map: string; onBack: () => void }) {
                           onPick={pickNow}
                           onDraw={drawNow}
                           onLost={() => setLost(true)}
+                          jumps={st!.jumps.links}
                         />
                         {layout === "split" && <span className="navfix-view-label">{v === "top" ? "Top-down" : "3D"}</span>}
                       </div>
@@ -462,7 +535,8 @@ function Fixer({ map, onBack }: { map: string; onBack: () => void }) {
               <section className="tools-panel"><Skeleton rows={4} /></section>
             ) : (
               <>
-                {mode === "hints" && <HintsPanel map={map} where="navfix" />}
+                {mode === "hints" && <HintsPanel map={map} where="navfix" onJumps={addJumps} />}
+                {mode === "jumps" && <JumpsEdit st={st} sel={jumpSel} from={jumpFrom} busy={!!busy} onDelete={delJump} finding={finding} onFind={find} onFound={() => (setFinding(false), void q.refetch())} />}
                 <ReachPanel st={st} colourBy={colourBy} setColourBy={setColourBy} links={links} setLinks={setLinks} onShow={showReach} />
                 {mode !== "select" && mode !== "hints" && (
                   <section className="tools-panel navfix-mode">
@@ -536,12 +610,14 @@ function ModeChip({ mode, linkFrom, oneWay, setOneWay, onDone, fly }: { mode: Mo
   if (mode === "select") return null;
   return (
     <div className={`navfix-chip navfix-chip-${mode}`} role="status" data-mode={mode}>
-      <strong>{mode === "draw" ? tx("drawingAreas") : mode === "hints" ? tx("mapHints") : tx("linking")}</strong>
+      <strong>{mode === "draw" ? tx("drawingAreas") : mode === "hints" ? tx("mapHints") : mode === "jumps" ? tx("jumpsMode") : tx("linking")}</strong>
       <span className="navfix-chip-text">
         {mode === "draw"
           ? tx("dragFloorDragPans", { button: fly ? tx("middle") : tx("right") })
           : mode === "hints"
             ? tx("likeWaypointsTopNav")
+          : mode === "jumps"
+            ? tx("jumpsChip")
             : linkFrom === null
             ? tx("clickAreaLinkAlt")
             : tx("clickAreaLeadsAlt", { linkFrom })}
@@ -565,7 +641,7 @@ function CursorHint({ st, mode, linkFrom, oneWay }: { st: FixState; mode: Mode; 
   const area = useFix((s) => s.hoverArea);
   const draft = useFix((s) => s.draft);
   const shift = useShift();
-  if (mode === "select" || mode === "hints" || !mouse || !view) return null;
+  if (mode === "select" || mode === "hints" || mode === "jumps" || !mouse || !view) return null;
   let text: string;
   let tone = "";
   if (mode === "draw") {
@@ -877,6 +953,41 @@ function Knowledge({ st, busy, rebuilding, onRebuild, onDone }: { st: FixState; 
             {!st.rebuild.can && st.rebuild.why ? serverText(st.rebuild, "why") : tx("takes", { about: serverText(st.rebuild, "about") })}
             <Info text={tx("hiddenServerComputerLoads", { about: serverText(st.rebuild, "about"), count: st.nav.areas.length })} />
           </p>
+        </>
+      )}
+    </section>
+  );
+}
+
+/** The Jumps mode's panel: how many links, the picked one (with Delete), and how to add one. */
+function JumpsEdit({ st, sel, from, busy, onDelete, finding, onFind, onFound }: { st: FixState; sel: number | null; from: Vec3 | null; busy: boolean; onDelete: (i: number) => void; finding: boolean; onFind: () => void; onFound: () => void }) {
+  const j = st.jumps;
+  const off = j.noArea + j.offArea;
+  const l = sel != null ? j.links[sel] : undefined;
+  const jumps: Jumps = { found: true, file: "", folder: "", source: "own", links: j.links, badLines: 0, extra: 0, noArea: j.noArea, offArea: j.offArea, walkable: j.walkable, hasNav: true, navMatches: null, checked: null, deadlyDrop: 400 };
+  return (
+    <section className="tools-panel navfix-jumps" aria-label={tx("jumpsMode")} data-testid="navfix-jumps">
+      <h3>{tx("jumpLinksTitle")} <Info text={tx("jumpLinksHelp")} /></h3>
+      <p className="small-note muted">
+        {j.links.length ? tx("jumpLinksCount", { count: j.links.length }) : j.file ? tx("jumpLinksNoneLeft") : tx("jumpLinksNone")}
+        {j.edited ? ` ${tx("jumpLinksEdited")}` : ""}
+      </p>
+      {off > 0 && <p className="small-note tools-warn">{tx("jumpLinksOff", { count: off })}</p>}
+      {finding ? (
+        <JobProgress title={tx("findingJumps")} onEnd={onFound} onClose={onFound} />
+      ) : (
+        <div className="navfix-row">
+          <button type="button" className="btn small" disabled={busy} onClick={onFind}>{tx("findJumps")}</button>
+          <Info text={tx("findJumpsHelp")} />
+        </div>
+      )}
+      {!finding && j.lastFind?.said && <p className="small-note muted" data-testid="last-find">{j.lastFind.said}</p>}
+      {(j.byHand?.added || j.byHand?.removed) ? <p className="small-note muted">{tx("jumpsByHand", { added: j.byHand?.added ?? 0, removed: j.byHand?.removed ?? 0 })}</p> : null}
+      <p className="small-note">{from ? tx("jumpPickLanding", { xyz: fmtVec(from) }) : tx("jumpPickTakeoff")}</p>
+      {l && sel != null && (
+        <>
+          <JumpPanel jumps={jumps} nav={st.nav} index={sel} look={(p, size) => useFix.getState().look(p, size)} />
+          <button type="button" className="btn small danger" disabled={busy} onClick={() => onDelete(sel)}>{tx("deleteJump")}</button>
         </>
       )}
     </section>

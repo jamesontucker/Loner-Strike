@@ -67,11 +67,88 @@ pub struct Doc {
     pub places: Vec<String>,
     pub areas: Vec<Arc<Area>>,
     pub gen: u64,
+    /// the map's jump links (maps/<map>.jmp beside the nav), edited with it: one undo stack
+    pub jumps: Arc<JumpSet>,
+}
+
+/// The jump links being edited with the nav
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct JumpSet {
+    pub links: Vec<super::jumps::Link>,
+    /// the file's comment lines
+    pub comments: Vec<String>,
+    /// there's a file
+    pub file: bool,
+    /// someone added or deleted a link here (the file is theirs once saved)
+    pub edited: bool,
+    /// links someone added or deleted by hand (as area pairs): "Find jumps" leaves them as they are.
+    /// Kept in the file as "# by hand: added|removed <from> <to>" lines
+    pub added: Vec<(u32, u32)>,
+    pub removed: Vec<(u32, u32)>,
+}
+
+const BY_HAND: &str = "# by hand: ";
+
+impl JumpSet {
+    /// From a file's links and comments (its "by hand" lines read back)
+    pub fn from_file(j: super::jumps::Jmp) -> JumpSet {
+        let mut s = JumpSet { links: j.links, file: true, ..Default::default() };
+        for c in j.comments {
+            if let Some(rest) = c.strip_prefix(BY_HAND) {
+                let w: Vec<&str> = rest.split_whitespace().collect();
+                if let (Some(k), Some(a), Some(b)) = (w.first(), w.get(1).and_then(|x| x.parse().ok()), w.get(2).and_then(|x| x.parse().ok())) {
+                    match *k {
+                        "added" => s.added.push((a, b)),
+                        "removed" => s.removed.push((a, b)),
+                        _ => {}
+                    }
+                }
+                continue;
+            }
+            s.comments.push(c);
+        }
+        s
+    }
+
+    /// The comment lines to write: the file's own, then the "by hand" lines
+    pub fn comments_out(&self) -> Vec<String> {
+        let mut c = self.comments.clone();
+        c.extend(self.added.iter().map(|(a, b)| format!("{BY_HAND}added {a} {b}")));
+        c.extend(self.removed.iter().map(|(a, b)| format!("{BY_HAND}removed {a} {b}")));
+        c
+    }
+
+    /// Links found again ("Find jumps"), merged: the ones added by hand stay as they are, the ones removed by
+    /// hand stay out, a found one replaces an older one between the same areas. (new, replaced, kept out)
+    pub fn merge(&mut self, found: Vec<super::jumps::Link>) -> (usize, usize, usize) {
+        let (mut new, mut replaced, mut out) = (0, 0, 0);
+        for l in found {
+            let pair = (l.from, l.to);
+            if self.removed.contains(&pair) || self.added.contains(&pair) {
+                out += 1;
+                continue;
+            }
+            match self.links.iter().position(|x| (x.from, x.to) == pair) {
+                Some(i) => {
+                    if self.links[i] != l {
+                        self.links[i] = l;
+                        replaced += 1;
+                    }
+                }
+                None => {
+                    self.links.push(l);
+                    new += 1;
+                }
+            }
+        }
+        self.links.truncate(super::jumps::MAX_LINKS);
+        (new, replaced, out)
+    }
 }
 
 impl Doc {
     pub fn from_nav(n: Nav) -> Doc {
-        Doc { bsp_size: n.bsp_size, places: n.places, areas: n.areas.into_iter().map(Arc::new).collect(), gen: GEN.fetch_add(1, Ordering::Relaxed) }
+        Doc { bsp_size: n.bsp_size, places: n.places, areas: n.areas.into_iter().map(Arc::new).collect(), gen: GEN.fetch_add(1, Ordering::Relaxed), jumps: Arc::default() }
     }
 
     pub fn to_nav(&self) -> Nav {
@@ -273,6 +350,19 @@ pub enum Op {
     },
     /// The place name of areas ("" for none); a new name joins the nav's place list.
     Place { ids: Vec<u32>, name: String },
+    /// A jump link out, by its two areas.
+    #[serde(rename = "jumpdelete")]
+    JumpDelete { from: u32, to: u32 },
+    /// A jump link from a takeoff to a landing (points on the floor): test-flown over the map
+    /// first (jumpfly), and only one that lands reliably goes in. The route resolves it to JumpPut.
+    #[serde(rename = "jumpadd")]
+    JumpAdd { takeoff: [f32; 3], landing: [f32; 3] },
+    /// A test-flown link in (made from JumpAdd here, never sent by the page)
+    #[serde(skip)]
+    JumpPut { link: super::jumps::Link },
+    /// Links "Find jumps" found, merged in (never sent by the page)
+    #[serde(skip)]
+    JumpMerge { found: Vec<super::jumps::Link> },
     /// Several edits as one step (one Undo takes them all back): "Fix 2" on the problems list.
     /// `label` names the step ("Fix 2 problems").
     Batch {
@@ -588,7 +678,48 @@ pub fn apply(doc: &Doc, op: &Op, ground: Option<&dyn Ground>) -> Result<Edited, 
             }
         }
         // (handled above)
-        Op::Batch { .. } => return Err(crate::i18n::Msg::new("tools.navfix.editIsntOneNav", "That edit isn't one the nav fixer knows.").en().into()),
+        Op::Batch { .. } | Op::JumpAdd { .. } => return Err(crate::i18n::Msg::new("tools.navfix.editIsntOneNav", "That edit isn't one the nav fixer knows.").en().into()),
+        Op::JumpDelete { from, to } => {
+            let mut j = (*d.jumps).clone();
+            let before = j.links.len();
+            j.links.retain(|l| !(l.from == *from && l.to == *to));
+            if j.links.len() == before {
+                return Err(crate::i18n::Msg::new("tools.navfix.noJumpLink", "There's no jump link from area {{from}} to {{to}} (it may have been deleted).").arg("from", from).arg("to", to).en());
+            }
+            j.edited = true;
+            // (one added here and deleted again leaves no mark; any other is kept out of "Find jumps")
+            if let Some(i) = j.added.iter().position(|p| *p == (*from, *to)) {
+                j.added.remove(i);
+            } else if !j.removed.contains(&(*from, *to)) {
+                j.removed.push((*from, *to));
+            }
+            d.jumps = Arc::new(j);
+            said(crate::i18n::Msg::new("tools.navfix.label.jumpDelete", "Delete jump link {{from}} → {{to}}").arg("from", from).arg("to", to))
+        }
+        Op::JumpMerge { found } => {
+            let mut j = (*d.jumps).clone();
+            let (new, replaced, out) = j.merge(found.clone());
+            j.edited = true;
+            d.jumps = Arc::new(j);
+            notes.push(crate::i18n::Msg::new("tools.navfix.foundJumps", "Find jumps: {{new}} new links, {{replaced}} found again a little differently, {{out}} left as you set them by hand.").arg("new", new).arg("replaced", replaced).arg("out", out).en());
+            said(crate::i18n::Msg::plural("tools.navfix.label.jumpFind", "Find jumps ({{count}} new)", "Find jumps ({{count}} new)").count(new))
+        }
+        Op::JumpPut { link } => {
+            let mut j = (*d.jumps).clone();
+            // (one link a pair: the new one replaces an old one between the same areas)
+            j.links.retain(|l| !(l.from == link.from && l.to == link.to));
+            if j.links.len() >= super::jumps::MAX_LINKS {
+                return Err(crate::i18n::Msg::new("tools.navfix.jumpsFull", "This map has {{max}} jump links, the most the game reads.").arg("max", super::jumps::MAX_LINKS).en());
+            }
+            j.links.push(link.clone());
+            j.edited = true;
+            j.removed.retain(|p| *p != (link.from, link.to));
+            if !j.added.contains(&(link.from, link.to)) {
+                j.added.push((link.from, link.to));
+            }
+            d.jumps = Arc::new(j);
+            said(crate::i18n::Msg::new("tools.navfix.label.jumpAdd", "Add jump link {{from}} → {{to}}").arg("from", link.from).arg("to", link.to))
+        }
         Op::Place { ids, name } => {
             if ids.is_empty() {
                 return Err(crate::i18n::Msg::new("tools.navfix.pickTheAreasFirst", "Pick the areas first.").en().into());
@@ -1343,7 +1474,19 @@ fn nav_path(m: &MapFile) -> Done<PathBuf> {
 
 fn read_doc(p: &std::path::Path) -> Done<Doc> {
     let b = goldsrc::read_capped(p, "navigation file", nav::MAX_NAV)?;
-    Ok(Doc::from_nav(Nav::parse(&b)?))
+    let mut d = Doc::from_nav(Nav::parse(&b)?);
+    // (the jump links beside it, edited with it)
+    if let Some(jp) = jmp_beside(p) {
+        let j = super::jumps::parse(&goldsrc::read_capped(&jp, "jump links file", super::jumps::MAX_JMP)?);
+        d.jumps = Arc::new(JumpSet::from_file(j));
+    }
+    Ok(d)
+}
+
+/// The .jmp beside a nav, whatever its case
+fn jmp_beside(nav_path: &std::path::Path) -> Option<PathBuf> {
+    let (dir, stem) = (nav_path.parent()?, nav_path.file_stem()?.to_str()?);
+    crate::mapcopy::Finder::default().find(dir, &format!("{stem}.jmp"))
 }
 
 /// Runs `f` on the map's session (opened from the file if there's none, or `fresh`).
@@ -1403,6 +1546,12 @@ fn state_json(m: &MapFile, v: &View, ctx: &MapCtx, extra: Value, can_rebuild: Re
     navj["warning"] = json!(ctx.hull_error.as_ref().map(|e| crate::i18n::Msg::new("tools.navfix.shapeUnread", "The map's shape couldn't be read, so heights aren't snapped to the floor and ladders aren't shown: {{reason}}").arg("reason", e).en()));
     let know = knowledge_of(&v.nav_path, &n);
     let secs = rebuild_seconds(n.areas.len());
+    let mut jumps = super::jumps::links_json(&v.doc.jumps.links, Some(&n));
+    jumps["file"] = json!(v.doc.jumps.file);
+    jumps["edited"] = json!(v.doc.jumps.edited);
+    jumps["byHand"] = json!({"added": v.doc.jumps.added.len(), "removed": v.doc.jumps.removed.len()});
+    jumps["lastFind"] = finds().lock().unwrap_or_else(|e| e.into_inner()).get(&v.nav_path).cloned().unwrap_or(Value::Null);
+    jumps["findJob"] = json!(FIND_KIND);
     let mut out = json!({
         "map": m.name,
         "file": v.nav_path.file_name().map(|f| f.to_string_lossy().to_string()),
@@ -1417,6 +1566,8 @@ fn state_json(m: &MapFile, v: &View, ctx: &MapCtx, extra: Value, can_rebuild: Re
         "backup": v.nav_path.with_file_name(format!("{}.bak", v.nav_path.file_name().map(|f| f.to_string_lossy().to_string()).unwrap_or_default())).is_file(),
         "knowledge": know.map(|(stage, fits)| json!({"stage": stage, "done": stage >= 4, "fits": fits})),
         "rebuild": {"seconds": secs, "about": about(secs), "can": can_rebuild.is_ok(), "why": can_rebuild.err(), "job": REBUILD_KIND},
+        // (the map's jump links as edited here, checked against the nav as edited)
+        "jumps": jumps,
     });
     for (field, label) in [("undo", &v.undo), ("redo", &v.redo)] {
         match label {
@@ -1467,6 +1618,7 @@ fn save_session(s: &mut Session, loaded: bool) -> Done<Value> {
     }
     let n = s.doc.to_nav();
     let bytes = n.write();
+    let nav_changed = std::fs::read(&s.nav_path).ok().as_deref() != Some(bytes.as_slice());
     // (never write something the game would refuse)
     Nav::parse(&bytes).map_err(|e| Fail::new(StatusCode::INTERNAL_SERVER_ERROR, crate::i18n::Msg::new("tools.navfix.cameOutWrong", "The nav came out wrong, so nothing was saved ({{reason}}).").arg("reason", e)))?;
     let backed = write_nav(&s.nav_path, &bytes).map_err(|e| Fail::new(StatusCode::INTERNAL_SERVER_ERROR, crate::i18n::Msg::new("tools.callouts.theNavCouldntBeSaved", "The nav couldn't be saved in the maps folder ({{reason}}).").arg("reason", e)))?;
@@ -1486,7 +1638,66 @@ fn save_session(s: &mut Session, loaded: bool) -> Done<Value> {
     };
     let mut out = json!({"saved": true, "backedUp": backed, "knowledgeStale": stale});
     msg.put(&mut out, "message");
+    // (the map's jump links name nav areas: the ones that no longer fit the saved nav go, so neither
+    // gm_botnav nor the brain reads links onto the wrong areas)
+    match save_jumps(&s.nav_path, &s.doc.jumps, &n, &bytes, nav_changed) {
+        Ok(Some((k, said, now))) => {
+            out["jumpsSaved"] = json!({"had": k.had, "kept": k.kept, "removed": k.removed});
+            if let Some(m) = said {
+                m.put(&mut out, "jumpsMessage");
+            }
+            s.doc.jumps = Arc::new(now);
+        }
+        Ok(None) => {}
+        Err(e) => {
+            Msg::new("tools.navfix.jumpsNotSaved", "The nav is saved, but the map's jump links couldn't be updated ({{reason}}): some may point at the wrong areas until the map's links are found again.").arg("reason", e).put(&mut out, "jumpsMessage");
+        }
+    }
     Ok(out)
+}
+
+/// Saves the jump links with a saved nav (`<map>.jmp` beside it, `.part` then rename, `.bak` the
+/// first time): the ones that still fit it (jumps::refit_links), marked as the person's own. Nothing
+/// is written when nothing changed. What happened, a line for the panel when links went, and the
+/// set as it is now. None: no links and no file
+fn save_jumps(nav_path: &std::path::Path, j: &JumpSet, n: &Nav, nav_bytes: &[u8], nav_changed: bool) -> std::io::Result<Option<(super::jumps::Kept, Option<crate::i18n::Msg>, JumpSet)>> {
+    use crate::i18n::Msg;
+    if !j.file && j.links.is_empty() {
+        return Ok(None);
+    }
+    let path = jmp_beside(nav_path).unwrap_or_else(|| nav_path.with_extension("jmp"));
+    let file = path.file_name().map(|f| f.to_string_lossy().to_string()).unwrap_or_default();
+    let (k, bytes) = super::jumps::refit_links(&j.comments_out(), &j.links, n, nav_bytes);
+    if !j.edited && !nav_changed && k.kept == k.had {
+        return Ok(Some((k, None, j.clone())));
+    }
+    let said = match &bytes {
+        Some(b) => {
+            write_nav(&path, b)?;
+            (k.kept < k.had).then(|| {
+                Msg::new("tools.navfix.jumpsDropped", "{{dropped}} of the map's {{had}} jump links no longer fit the saved nav and were taken out of {{file}} ({{kept}} kept). Find jumps for this map again to get links for the changed areas.")
+                    .arg("dropped", k.had - k.kept).arg("had", k.had).arg("kept", k.kept).arg("file", &file)
+            })
+        }
+        None if path.is_file() => {
+            // (none left: the file is set aside, so the game doesn't read links onto other areas - and
+            // gm_botnav's in-game finder, which only looks when there's no file, can find new ones)
+            crate::safety::before("Nav fixer", &format!("Set aside {file}"), &path);
+            let bak = path.with_file_name(format!("{file}.bak"));
+            if bak.exists() {
+                std::fs::remove_file(&path)?;
+            } else {
+                std::fs::rename(&path, &bak)?;
+            }
+            (k.had > 0).then(|| Msg::new("tools.navfix.jumpsRemoved", "None of the map's {{had}} jump links fit the saved nav, so {{file}} was set aside ({{file}}.bak). Find jumps for this map again.").arg("had", k.had).arg("file", &file))
+        }
+        None => None,
+    };
+    let now = match &bytes {
+        Some(b) => JumpSet::from_file(super::jumps::parse(b)),
+        None => JumpSet::default(),
+    };
+    Ok(Some((k, said, now)))
 }
 
 // ---- routes ---------------------------------------------------------------------------------
@@ -1524,6 +1735,7 @@ async fn api_edit(State(st): State<Shared>, Path(name): Path<String>, h: HeaderM
                 let ctx = map_ctx(&m)?;
                 let ground: Option<&dyn Ground> = ctx.hulls.as_deref().map(|h| h as &dyn Ground);
                 let (v, extra) = with_session(&m, false, |s| {
+                    let op = resolve_jumps(op, &ctx, &s.doc)?;
                     let e = apply(&s.doc, &op, ground).map_err(|msg| Fail::new(StatusCode::OK, msg))?;
                     let old = std::mem::replace(&mut s.doc, e.doc);
                     s.undo.push(((e.label.clone(), e.said.clone()), old));
@@ -1639,9 +1851,123 @@ async fn api_rebuild(State(st): State<Shared>, Path(name): Path<String>, h: Head
     json_answer(r)
 }
 
+/// A jump link to add, test-flown over the map first (jumpfly): JumpAdd becomes JumpPut with the link,
+/// or the edit is refused with why (in a batch too)
+fn resolve_jumps(op: Op, ctx: &MapCtx, doc: &Doc) -> Done<Op> {
+    Ok(match op {
+        Op::JumpAdd { takeoff, landing } => Op::JumpPut { link: try_jump(ctx, doc, takeoff, landing)? },
+        Op::Batch { ops, label } => Op::Batch { ops: ops.into_iter().map(|o| resolve_jumps(o, ctx, doc)).collect::<Done<Vec<Op>>>()?, label },
+        o => o,
+    })
+}
+
+fn try_jump(ctx: &MapCtx, doc: &Doc, takeoff: [f32; 3], landing: [f32; 3]) -> Done<super::jumps::Link> {
+    if takeoff.iter().chain(landing.iter()).any(|v| !v.is_finite() || v.abs() > WORLD) {
+        return Err(Fail::new(StatusCode::BAD_REQUEST, crate::i18n::Msg::new("tools.navfix.jumpPointsOff", "The takeoff and the landing have to be points in the map.")));
+    }
+    let h = ctx.hulls.as_deref().ok_or_else(|| Fail::new(StatusCode::OK, crate::i18n::Msg::new("tools.navfix.jumpNoShape", "The map's shape couldn't be read, so jumps can't be tried here.")))?;
+    super::jumpfly::fly_link(h, &doc.to_nav(), takeoff, landing).map_err(|(why, wins)| Fail::new(StatusCode::OK, why.msg(wins)))
+}
+
+#[derive(Deserialize)]
+struct FlyQuery {
+    tx: f32,
+    ty: f32,
+    tz: f32,
+    lx: f32,
+    ly: f32,
+    lz: f32,
+}
+
+/// `GET /api/tools/navfix/:name/jumpfly?tx&ty&tz&lx&ly&lz`: a jump link from the takeoff to the landing
+/// (points on the floor) test-flown over the map and the nav as it's being edited, without adding it:
+/// `{ok: true, link}` or `{ok: false, why, message}`
+async fn api_jumpfly(State(st): State<Shared>, Path(name): Path<String>, q: Option<axum::extract::Query<FlyQuery>>) -> Response {
+    let r = match (find_map(&st, &name), q) {
+        (Err(f), _) => Err(f),
+        (_, None) => Err(Fail::new(StatusCode::BAD_REQUEST, crate::i18n::Msg::new("tools.navfix.jumpPointsOff", "The takeoff and the landing have to be points in the map."))),
+        (Ok((game, name)), Some(q)) => {
+            blocking(move || {
+                let m = locate(&game, &name)?;
+                let ctx = map_ctx(&m)?;
+                with_session(&m, false, |s| match try_jump(&ctx, &s.doc, [q.tx, q.ty, q.tz], [q.lx, q.ly, q.lz]) {
+                    Ok(l) => Ok(json!({"ok": true, "link": super::jumps::links_json(&[l], None)["links"][0].clone()})),
+                    Err(f) if f.status == StatusCode::OK => Ok(json!({"ok": false, "message": f.msg})),
+                    Err(f) => Err(f),
+                })
+            })
+            .await
+        }
+    };
+    json_answer(r)
+}
+
+/// The job kind "Find jumps for this map" runs as (the app's job progress)
+pub const FIND_KIND: &str = "jumpfind";
+
+/// The last "Find jumps" of each nav, for the panel: what it found and what the merge did
+fn finds() -> &'static Mutex<HashMap<PathBuf, Value>> {
+    static F: OnceLock<Mutex<HashMap<PathBuf, Value>>> = OnceLock::new();
+    F.get_or_init(Default::default)
+}
+
+/// `POST /api/tools/navfix/:name/findjumps`: every jump link the nav (as edited) leaves out, found by test-flying
+/// jumps over the map (jumpfly::find_all: the nav pack's finder and the brain's own check) as a job with the app's
+/// progress; when it's done they're merged into the edits as one Undo step - links added or deleted by hand stay as
+/// they were - and saving writes them to the map's .jmp
+async fn api_findjumps(State(st): State<Shared>, Path(name): Path<String>, h: HeaderMap) -> Response {
+    let r = match (find_map(&st, &name), panel(&h)) {
+        (Err(f), _) | (_, Err(f)) => Err(f),
+        (Ok((game, name)), Ok(())) => {
+            blocking(move || {
+                let m = locate(&game, &name)?;
+                let ctx = map_ctx(&m)?;
+                let hulls = ctx.hulls.clone().ok_or_else(|| Fail::new(StatusCode::OK, crate::i18n::Msg::new("tools.navfix.jumpNoShape", "The map's shape couldn't be read, so jumps can't be tried here.")))?;
+                let nav = with_session(&m, false, |s| Ok(s.doc.to_nav()))?;
+                let steps = vec![crate::setup::server_step(&m.game, "jumpfind-run", crate::i18n::Msg::new("tools.navfix.step.findJumps", "Trying jumps over {{map}}").arg("map", &m.name).en(), 1.0)];
+                let game_id = m.game.clone();
+                let id = crate::setup::start_job(FIND_KIND, steps, move |job| {
+                    job.run(&format!("{game_id}/jumpfind-run"), || {
+                        use crate::setup::Progress;
+                        let started = std::time::Instant::now();
+                        let found = super::jumpfly::find_all(&hulls, &nav, super::jumps::MAX_LINKS, &|done, total| {
+                            job.fraction(if total == 0 { 0.0 } else { done as f64 / total as f64 });
+                            job.detail(&crate::i18n::Msg::new("tools.navfix.step.findJumpsDetail", "{{done}} of {{total}} gaps tried").arg("done", done).arg("total", total).en());
+                        }, &|| false);
+                        let n = found.len();
+                        let merged = with_session(&m, false, |s| {
+                            let e = apply(&s.doc, &Op::JumpMerge { found }, None).map_err(|msg| Fail::new(StatusCode::OK, msg))?;
+                            let old = std::mem::replace(&mut s.doc, e.doc);
+                            s.undo.push(((e.label.clone(), e.said.clone()), old));
+                            if s.undo.len() > MAX_UNDO {
+                                s.undo.remove(0);
+                            }
+                            s.redo.clear();
+                            Ok(e.notes.first().cloned().unwrap_or_default())
+                        })
+                        .map_err(|f| f.msg)?;
+                        let summary = json!({"found": n, "said": merged, "seconds": started.elapsed().as_secs()});
+                        if let Ok(p) = nav_path(&m) {
+                            finds().lock().unwrap_or_else(|e| e.into_inner()).insert(p, summary);
+                        }
+                        job.detail(&merged);
+                        Ok(())
+                    })
+                })
+                .map_err(|e| Fail::new(StatusCode::CONFLICT, e))?;
+                Ok(json!({"started": true, "job": id, "kind": FIND_KIND}))
+            })
+            .await
+        }
+    };
+    json_answer(r)
+}
+
 pub fn routes() -> Router<Shared> {
     Router::new()
         .route("/api/tools/navfix/:name", get(api_open))
+        .route("/api/tools/navfix/:name/findjumps", post(api_findjumps))
+        .route("/api/tools/navfix/:name/jumpfly", get(api_jumpfly))
         .route("/api/tools/navfix/:name/edit", post(api_edit))
         .route("/api/tools/navfix/:name/undo", post(api_undo))
         .route("/api/tools/navfix/:name/redo", post(api_redo))
@@ -2279,6 +2605,40 @@ mod tests {
         assert!(check(&n, &[SPAWN], &[], Some(&Floor)).problems.iter().any(|p| p.kind == "cramped"));
         n.areas[3].attr = nav::ATTR_CROUCH;
         assert!(!check(&n, &[SPAWN], &[], Some(&Floor)).problems.iter().any(|p| p.kind == "cramped"));
+    }
+
+    /// A save keeps the map's jump links on areas that are still there and still under them; a
+    /// deleted area's links go, and with none left the file is set aside (not left naming other areas)
+    #[test]
+    fn saving_keeps_the_jump_links_right() {
+        let dir = std::env::temp_dir().join(format!("ls-navfix-jumps-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let p = dir.join("cs_test.nav");
+        let d = rooms();
+        std::fs::write(&p, d.to_nav().write()).unwrap();
+        // (a link from each of the first two areas' middles to the fourth's, which nothing walks to)
+        let c = |i: usize| d.areas[i].center();
+        let line = |a: usize, b: usize| format!("{} {} 1 {} {} {} 0 250 0 40 10 0 {} {} {}\n", d.areas[a].id, d.areas[b].id, c(a)[0], c(a)[1], c(a)[2] + 37.0, c(b)[0], c(b)[1], c(b)[2] + 37.0);
+        let jmp = format!("# jump links\n{}{}", line(0, 3), line(1, 3));
+        std::fs::write(dir.join("cs_test.jmp"), &jmp).unwrap();
+        let doc = read_doc(&p).unwrap();
+        let mut s = Session { disk: cache::Stamp::of(&p).ok(), saved_gen: doc.gen, doc, nav_path: p.clone(), undo: vec![], redo: vec![], used: std::time::Instant::now() };
+        let first = d.areas[0].id;
+        s.doc = run(&s.doc, json!({"op": "delete", "ids": [first]}));
+        let said = save_session(&mut s, false).unwrap();
+        assert_eq!(said["jumpsSaved"], json!({"had": 2, "kept": 1, "removed": false}), "{said}");
+        assert!(said["jumpsMessage"].as_str().is_some_and(|m| m.contains("1 of the map's 2")), "{said}");
+        let kept = super::super::jumps::parse(&std::fs::read(dir.join("cs_test.jmp")).unwrap());
+        assert!(kept.own_mark && kept.links.len() == 1 && kept.links[0].from == d.areas[1].id);
+        assert_eq!(std::fs::read_to_string(dir.join("cs_test.jmp.bak")).unwrap(), jmp, "the first version kept");
+        // (the other takeoff's area goes too: nothing fits, the file is set aside)
+        let second = d.areas[1].id;
+        s.doc = run(&s.doc, json!({"op": "delete", "ids": [second]}));
+        let said = save_session(&mut s, false).unwrap();
+        assert_eq!(said["jumpsSaved"]["removed"], json!(true));
+        assert!(!dir.join("cs_test.jmp").exists());
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     #[test]
