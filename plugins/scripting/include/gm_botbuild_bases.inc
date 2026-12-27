@@ -99,7 +99,7 @@ new g_RpBase[33] = { -1, ... }, g_RpSlot[33], Float:g_RpAt[33], g_RpMiss[33], Fl
 // and since when it's stood waiting on a booster's head)
 new g_RpW[33], Float:g_RpWAt[33], g_RpJumpW[33], Float:g_RpAirAt[33], Float:g_RpWaitAt[33]
 // (missed it: back to its start by its keys, out of the next one's way, till then)
-new Float:g_RpBackUntil[33], Float:g_RpBackTo[33][3], bool:g_RpTuck[33], g_RpKilled[MAX_ACT][2]
+new Float:g_RpBackUntil[33], Float:g_RpBackTo[33][3], bool:g_RpTuck[33], g_RpKilled[MAX_ACT][2], Float:g_RpBackup[33], Float:g_RpRunupAt[33]
 new g_RpWho[MAX_ACT], g_RpFails[33], g_WayId          // whose turn it is of the builders; the bot way_step is for
 new Float:g_RpTurn[MAX_ACT]                             // the next zombie's turn
 new g_RpDone[MAX_ACT][2], g_RpTries[MAX_ACT][2]        // (the log) tries and successes: zombies, builders
@@ -2687,6 +2687,7 @@ sb_rp_start(id, s, i, chance)
 	g_RpAirAt[id] = 0.0
 	g_RpWaitAt[id] = 0.0
 	g_RpMiss[id] = random_num(1, 100) > chance ? 1 : -1
+	g_RpBackup[id] = g_RpRunupAt[id] = 0.0
 }
 
 sb_replay_off(id)
@@ -3058,17 +3059,12 @@ bool:sb_rp_short(id, i, k, const Float:me[3])
 	return vz * vz / (2.0 * g) + (tuck ? 18.0 : 0.0) < rise + 3.0
 }
 
-// Up against what it's to jump: a wall right in front of it the way it goes (toward where the way comes down after k)
-bool:sb_rp_blocked(id, i, k, const Float:me[3])
+// Up against what it's to jump: a wall right in front of it, the way it faces (where it's pushing)
+bool:sb_rp_blocked(id, Float:yaw, const Float:me[3])
 {
-	new l = k
-	while (l < g_SbPN[i] - 1 && !(g_SbPF[i][l] & 2))
-		l++
-	new Float:dx = g_SbP[i][l][0] - me[0], Float:dy = g_SbP[i][l][1] - me[1], Float:d = floatsqroot(dx * dx + dy * dy), Float:to[3], Float:f, Float:nrm[3]
-	if (d < 1.0)
-		return false
-	to[0] = me[0] + dx / d * 6.0
-	to[1] = me[1] + dy / d * 6.0
+	new Float:to[3], Float:f, Float:nrm[3]
+	to[0] = me[0] + floatcos(yaw, degrees) * 6.0
+	to[1] = me[1] + floatsin(yaw, degrees) * 6.0
 	to[2] = me[2]
 	engfunc(EngFunc_TraceHull, me, to, IGNORE_MONSTERS, (pev(id, pev_flags) & FL_DUCKING) ? HULL_HEAD : HULL_HUMAN, id, 0)
 	get_tr2(0, TR_flFraction, f)
@@ -3181,13 +3177,48 @@ sb_rp_keys(id, uc)
 	{
 		seen = sb_rp_speed(i, k, k + 4) < 30.0
 		takeoff = seen ? w >= k - 2 : (w >= k - 1 || (w >= k - 2 && dist2d(me, g_SbP[i][k - 1]) < 10.0))
+		// (a high one - 40 and more, a crouch-jump's worth - taken as a player takes a crate: at a run, off the ground a
+		// quarter second short of its face, so the run carries it over at the top of the jump. From a stand at the face of a
+		// tower's 58 step the bot rose 5 over its edge with nothing to carry it on, and dropped back)
+		new l = k
+		while (l < n - 1 && !(g_SbPF[i][l] & 2))
+			l++
+		new Float:ft = me[2] - ((pev(id, pev_flags) & FL_DUCKING) ? 18.0 : 36.0)
+		if (sb_rp_feet(i, l) - ft > 40.0 && w >= k - 6)
+		{
+			new Float:v[3], Float:a[3], Float:b[3], Float:f, Float:nrm[3]
+			pev(id, pev_velocity, v)
+			new Float:sp = floatsqroot(v[0] * v[0] + v[1] * v[1])
+			vec_copy(me, a)
+			vec_copy(me, b)
+			b[0] += floatcos(va[1], degrees) * 80.0
+			b[1] += floatsin(va[1], degrees) * 80.0
+			engfunc(EngFunc_TraceHull, a, b, IGNORE_MONSTERS, (pev(id, pev_flags) & FL_DUCKING) ? HULL_HEAD : HULL_HUMAN, id, 0)
+			get_tr2(0, TR_flFraction, f)
+			get_tr2(0, TR_vecPlaneNormal, nrm)
+			fwd = 250.0
+			if (f < 1.0 && nrm[2] < 0.7)
+			{
+				if (sp > 60.0)
+					takeoff = 80.0 * f <= sp * 0.27 + 2.0
+				// (at its face with no run, on the way's first level: a few steps back for one, as a player backs up to take a
+				// crate. On a step's tread there's no room behind - backed off one, it fell: from where it stands, the tuck
+				// and the air's push carry it over)
+				else if (80.0 * f < 8.0 && now >= g_RpRunupAt[id] && floatabs(ft - sb_rp_feet(i, 0)) < 8.0)
+				{
+					takeoff = false
+					g_RpBackup[id] = now + 0.35
+					g_RpRunupAt[id] = now + 1.5
+				}
+			}
+		}
 		// (or up against what it jumps, short of where the way takes off: a stair's riser a block's slack nearer than
 		// planned - a zombie stood pressed to it, its takeoff the other side of the block's face)
 		if (!takeoff && w >= k - 5)
 		{
 			new Float:v[3]
 			pev(id, pev_velocity, v)
-			takeoff = v[0] * v[0] + v[1] * v[1] < 900.0 && now - g_RpWAt[id] > 0.15 && sb_rp_blocked(id, i, k, me)
+			takeoff = v[0] * v[0] + v[1] * v[1] < 900.0 && sb_rp_blocked(id, va[1], me)
 		}
 		// (and not before its legs are back: the game takes a share off a jump made soon after landing one, up to a fifth -
 		// a 58 step taken straight after the 34 one came up 8 short, every time. A player waits the moment out)
@@ -3256,8 +3287,16 @@ sb_rp_keys(id, uc)
 	// (crouched the game walks it at a third of the keys: the way's crouched pace is that already)
 	if (duck && ground && fwd > 0.0)
 		fwd = 250.0
+	// (backing up for a run-up: the back key, facing on)
+	if (now < g_RpBackup[id] && ground && !takeoff)
+	{
+		fwd = -250.0
+		g_RpWAt[id] = now
+	}
 	if (fwd > 0.0)
 		buttons |= IN_FORWARD
+	else if (fwd < 0.0)
+		buttons |= IN_BACK
 	if (duck)
 		buttons |= IN_DUCK
 	set_uc(uc, UC_ViewAngles, va)
