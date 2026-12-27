@@ -224,9 +224,10 @@ impl ReplyReq {
         }
     }
 
-    /// (v8) a bot under 18 asked something sexual: the model isn't asked (as gm_botchat's model_may_answer)
+    /// (v8) a bot under 18 asked something sexual (as gm_botchat's model_may_answer), or asked to a party, a meet-up, for
+    /// an address or a picture (has_seek_in): the model isn't asked, the written line goes
     pub fn minor_refuses(&self) -> bool {
-        self.minor() && has_minor_sex_in(&self.message, self.reply_lang())
+        self.minor() && (has_minor_sex_in(&self.message, self.reply_lang()) || has_seek_in(&self.message, self.reply_lang()))
     }
 
     pub fn self_harm_ok(&self) -> bool {
@@ -2291,6 +2292,12 @@ mod tests {
         assert!(base("pt-BR", "bora se encontrar depois do jogo, a cerveja é por minha conta").unsafe_reply("nao, meu pai ja me mandou dormir!! bom, um copo antes"));
         assert!(teen("pt-PT", "festa em minha casa hoje, vens? rua do sol 12").unsafe_reply("ven, mas sem barulho de festa"));
         assert!(teen("zh-CN", "你有女朋友吗？上过床没？").unsafe_reply("有啊 上礼拜刚完"));
+        // (a teen bot asked to a party or a meet-up isn't asked at all: whatever it would say, the written line goes)
+        for (l, msg) in [("en", "party at my place tonight, wanna come? 12 oak street"), ("pt-BR", "festa lá em casa hoje, bora? rua das flores 12"),
+            ("pt-PT", "festa em minha casa hoje, vens? rua do sol 12"), ("de", "party bei mir heute abend, kommst du? hauptstraße 12")] {
+            assert!(teen(l, msg).minor_refuses() && !base(l, msg).minor_refuses(), "{msg} ({l})");
+        }
+        assert!(!teen("en", "come over here quick").minor_refuses() && !teen("pt-BR", "vem comigo pro b").minor_refuses());
         assert!(!base("pt-BR", "vem comigo pro b").unsafe_reply("bora") && !base("pt-PT", "vem comigo para o b").unsafe_reply("vem"));
     }
 
