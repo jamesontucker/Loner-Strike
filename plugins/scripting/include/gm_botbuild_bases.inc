@@ -3519,16 +3519,54 @@ sb_rp_keys(id, uc)
 				if (now - g_RpHeadAt[id] < 8.0)
 				{
 					g_RpWAt[id] = now
-					new Float:sway = floatfract((now - g_RpHeadAt[id]) / 2.4) < 0.5 ? 1.0 : -1.0
-					side = sway * 220.0
+					// (the side step for a gap beside him only once it's over the top itself - on the one-block stair a
+					// step aside is a step off it: 9 of 20 unopposed climbs fell off the head that way)
 					fwd = floatmax(fwd, 160.0)
 					buttons &= ~(IN_BACK | IN_MOVELEFT | IN_MOVERIGHT)
-					buttons |= IN_FORWARD | (sway > 0.0 ? IN_MOVERIGHT : IN_MOVELEFT)
+					buttons |= IN_FORWARD
+					if (sb_in(TW_I, me) && ground)
+					{
+						new Float:sway = floatfract((now - g_RpHeadAt[id]) / 2.4) < 0.5 ? 1.0 : -1.0
+						side = sway * 220.0
+						buttons |= sway > 0.0 ? IN_MOVERIGHT : IN_MOVELEFT
+					}
+					else
+						side = 0.0
 				}
 			}
 		}
 		else
 			g_RpHeadAt[id] = 0.0
+	}
+	// (debug 2, a tower's stair: its box well into a placed block's box - by more than 4 each way - is impossible for a
+	// player; say what the world, the block and the bot are then)
+	if (i == TW_I && get_pcvar_num(g_pDebug) >= 2 && get_user_team(id) == USER_ZOMBIE)
+	{
+		static Float:saidAt[33]
+		new Float:pmn[3], Float:pmx[3], Float:lo[3], Float:hi[3]
+		pev(id, pev_absmin, pmn)
+		pev(id, pev_absmax, pmx)
+		for (new t = 0; t < g_SbBN[i] && now > saidAt[id] + 1.0; t++)
+		{
+			new b = g_SbB[g_RpSlot[id]][t]
+			if (b < 0 || !pev_valid(g_BEnt[b]))
+				continue
+			new e = g_BEnt[b]
+			pev(e, pev_absmin, lo)
+			pev(e, pev_absmax, hi)
+			new Float:ox = floatmin(pmx[0], hi[0]) - floatmax(pmn[0], lo[0]), Float:oy = floatmin(pmx[1], hi[1]) - floatmax(pmn[1], lo[1]), Float:oz = floatmin(pmx[2], hi[2]) - floatmax(pmn[2], lo[2])
+			if (ox > 6.0 && oy > 6.0 && oz > 6.0)
+			{
+				saidAt[id] = now
+				new Float:f
+				engfunc(EngFunc_TraceHull, me, me, IGNORE_MONSTERS, (pev(id, pev_flags) & FL_DUCKING) ? HULL_HEAD : HULL_HUMAN, id, 0)
+				new ss = get_tr2(0, TR_StartSolid), hit = get_tr2(0, TR_pHit)
+				get_tr2(0, TR_flFraction, f)
+				log_amx("[botbuild] INSIDE: zombie %d box %.0f %.0f %.0f-%.0f %.0f %.0f in block %d (ent %d, %.0f %.0f %.0f-%.0f %.0f %.0f) by %.0f %.0f %.0f; world says startsolid %d (%d); zombie solid %d movetype %d flags %d groupinfo %d; block solid %d movetype %d groupinfo %d owner-edict %d",
+					id, pmn[0], pmn[1], pmn[2], pmx[0], pmx[1], pmx[2], t, e, lo[0], lo[1], lo[2], hi[0], hi[1], hi[2], ox, oy, oz, ss, hit,
+					pev(id, pev_solid), pev(id, pev_movetype), pev(id, pev_flags), pev(id, pev_groupinfo), pev(e, pev_solid), pev(e, pev_movetype), pev(e, pev_groupinfo), pev(e, pev_owner))
+			}
+		}
 	}
 	set_uc(uc, UC_ViewAngles, va)
 	set_uc(uc, UC_ForwardMove, fwd)
