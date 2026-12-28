@@ -1745,6 +1745,16 @@ async fn settings_tools_follow_the_table() {
     assert!(matches!(routes::policy("POST", "/api/app/mode-settings", &json!({"mode": "basebuilder", "cvar": "gm_botbuild_per_base", "value": "2; quit"})), routes::Policy::Ask(_) | routes::Policy::UserOnly(_)));
 }
 
+/// The 2.0.1 brain's switches (trick jumps, ladder grates, racing) are typed and readable with changes off.
+#[test]
+fn brain_switches_of_2_0_1() {
+    for c in ["bot_ls_jumps", "bot_ls_jumps_log", "bot_ls_jumps_sides", "bot_ls_jumps_test", "bot_ls_ladder_break", "bot_ls_race_ab", "bot_ls_race_learn"] {
+        assert!(debug::BRAIN_CVARS.iter().any(|(n, d)| *n == c && !d.is_empty()), "{c}");
+        assert_eq!(debug::console_policy(c, false), Ok(debug::Console::Read), "{c} reads with changes off");
+        assert_eq!(debug::console_policy(&format!("{c} 1"), true), Ok(debug::Console::Change), "{c} 1");
+    }
+}
+
 /// The brain's 1.2.0 switches are typed (brain_set takes them) and readable with changes off.
 #[test]
 fn brain_switches_of_1_2_0() {
