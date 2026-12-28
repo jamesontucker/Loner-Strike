@@ -189,5 +189,6 @@
   "cameraTop": "Dari atas",
   "atPoint": "di {{point}}",
   "damagedKnowledge": "Fail pengetahuan map ini tidak dapat dibaca. Ia mungkin rosak; memainkan map dengan bot akan membinanya semula.",
-  "damagedRecording": "Rakaman ini tidak dapat dibaca. Ia mungkin terpotong atau rosak."
+  "damagedRecording": "Rakaman ini tidak dapat dibaca. Ia mungkin terpotong atau rosak.",
+  "testRoomNoJumps": "Bilik ujian tiada pautan lompat."
 }

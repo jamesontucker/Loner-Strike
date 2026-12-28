@@ -199,5 +199,29 @@
     "reload": "Izmantot jaunos iestatījumus",
     "keep": "Paturēt manas izvēles"
   },
-  "seeThrough": "Caurspīdīgs"
+  "seeThrough": "Caurspīdīgs",
+  "res": {
+    "title": "Izšķirtspēja",
+    "info": "Izmērs un attēlošanas režīms, kādā sākas Counter-Strike un Condition Zero. Tas ir tas pats iestatījums, kas spēles Options › Video: izmaiņa vienā vietā redzama abās, un tā attiecas uz abām spēlēm.",
+    "now": "Tagad: {{size}}, {{mode}}",
+    "notSet": "Vēl nav izvēlēts: spēle izmanto savu noklusējumu",
+    "sizeLabel": "Ekrāna izmērs",
+    "modeLabel": "Attēlošanas režīms",
+    "fullscreen": "Pilnekrāns",
+    "windowed": "Logā",
+    "yourScreen": "{{size}} (tavs ekrāns)",
+    "groupStandard": "4:3 un 5:4",
+    "groupWide": "Platekrāns",
+    "borderlessUsed": "Tava ekrāna izmērā „Spēlēt” palaiž spēli kā logu bez rāmja, lai pārklājs varētu parādīties virs tās (<link>„Iestatījumi” › „Pārklājs”</link>).",
+    "borderlessNotUsed": "Šajā izmērā spēle sākas pilnekrāna režīmā, tieši kā iestatīts šeit. Pārklājs nevar parādīties virs pilnekrāna: lai to izmantotu, izvēlies „Logā” vai sava ekrāna izmēru (<link>„Iestatījumi” › „Pārklājs”</link>).",
+    "borderlessNotUsedWindowed": "Šajā izmērā spēle sākas logā, tieši kā iestatīts šeit, un pārklājs var parādīties virs tās (<link>„Iestatījumi” › „Pārklājs”</link>).",
+    "borderlessOff": "Spēle sākas tieši kā iestatīts šeit. Lai izmantotu pārklāju virs pilnekrāna, ieslēdz logu bez rāmja sadaļā <link>„Iestatījumi” › „Pārklājs”</link>.",
+    "blackBars": "Platekrāna monitorā tas, vai šis izmērs aizpilda ekrānu vai rāda melnas joslas, ir atkarīgs no tavas videokartes mērogošanas iestatījuma, nevis no spēles.",
+    "steam": "Tavas Steam palaišanas opcijas spēlei {{game}} nosaka logu ({{switches}}), un tās ir noteicošās. Lai izmantotu šo iestatījumu, noņem tās Steam: ar peles labo pogu klikšķini uz spēles, tad „Properties”.",
+    "running": "Spēle ir atvērta: izmaiņa šeit stāsies spēkā nākamajā palaišanas reizē.",
+    "pending": "Saglabāts nākamajai palaišanai: {{size}}.",
+    "mac": "Mac datorā izšķirtspēju maini spēles Options › Video. Loner-Strike patur to, ko tur izvēlies.",
+    "appStore": "Loner-Strike palaiž spēli šeit izvēlētajā izmērā.",
+    "where": "Spēles izšķirtspēja (CS un CZ)"
+  }
 }

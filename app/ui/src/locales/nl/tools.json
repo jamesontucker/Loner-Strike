@@ -194,5 +194,6 @@
   "cameraTop": "Bovenaf",
   "atPoint": "op {{point}}",
   "damagedKnowledge": "Het kennisbestand van deze map kon niet gelezen worden. Het is misschien beschadigd; de map met bots spelen bouwt het opnieuw op.",
-  "damagedRecording": "Deze opname kon niet gelezen worden. Hij is misschien afgekapt of beschadigd."
+  "damagedRecording": "Deze opname kon niet gelezen worden. Hij is misschien afgekapt of beschadigd.",
+  "testRoomNoJumps": "De testruimte heeft geen spronglinks."
 }

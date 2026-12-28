@@ -204,5 +204,6 @@
   "cameraTop": "Z góry",
   "atPoint": "w punkcie {{point}}",
   "damagedKnowledge": "Nie udało się odczytać pliku wiedzy tej mapy. Może być uszkodzony; gra na tej mapie z botami odbuduje go.",
-  "damagedRecording": "Nie udało się odczytać tego nagrania. Może być ucięte albo uszkodzone."
+  "damagedRecording": "Nie udało się odczytać tego nagrania. Może być ucięte albo uszkodzone.",
+  "testRoomNoJumps": "Pokój testowy nie ma połączeń skokowych."
 }

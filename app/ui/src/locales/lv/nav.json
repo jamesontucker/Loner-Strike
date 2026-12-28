@@ -222,7 +222,7 @@
     "hide": "Aizvērt pārklāju",
     "resize": "Velc, lai mainītu pārklāja izmēru",
     "fullscreenTitle": "Tava spēle ir īstā pilnekrāna režīmā",
-    "fullscreenText": "Pārklājs nevar parādīties virs spēles, kas ir īstā pilnekrāna režīmā: spēle tā vietā tiek minimizēta. Spēlē logā bez rāmja: ieslēdz šeit „Palaist spēli bez rāmja” un vēlreiz palaid spēli no lapas „Spēlēt” vai izvēlies loga režīmu spēles „Video” opcijās.",
+    "fullscreenText": "Pārklājs nevar parādīties virs spēles, kas ir īstā pilnekrāna režīmā: spēle tā vietā tiek minimizēta. Ieslēdz šeit „Palaist spēli bez rāmja” (to izmanto, kad spēle ir iestatīta tava ekrāna izmērā) vai sadaļā „Tēmēklis un konfigs” › „Video un HUD” izvēlies „Logā”. Tad vēlreiz palaid spēli no lapas „Spēlēt”.",
     "fullscreenFix": "Palaist spēli bez rāmja",
     "fullscreenOk": "Skaidrs"
   },
@@ -313,7 +313,7 @@
     "more": "gamebanana lejupielādēt iegūt vairāk kartes",
     "tools_people": "boti vārdi personības raksturs",
     "tools_community": "kopīgot publicēt lejupielādēt kopiena",
-    "tools_playercfg": "tēmēklis konfigs taustiņi pele",
+    "tools_playercfg": "tēmēklis konfigs taustiņi pele izšķirtspēja ekrāna izmērs pilnekrāns logā video",
     "bots_memory": "atmiņa atcerēties privātums aizmirst iesaukas momenti botu draugi",
     "settings": "preferences opcijas valoda",
     "yourgame": "mana spēle sava lokālā hosts cilvēki",

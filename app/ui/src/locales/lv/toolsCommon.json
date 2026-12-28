@@ -758,11 +758,20 @@
     "sideShown": "Tas ir zombiju režīmā: iestati, vai par to var būt cilvēki, zombiji vai abi."
   },
   "takenYours": "{{name}} jau esi pievienojis. Aizstāj to ar šo (vecais paliek rezerves kopijā) vai ienes šo ar citu nosaukumu.",
-  "replacedFile": "{{file}} aizstāts: visam, kas to izmanto, ir jaunais.",
-  "couldntReplaceFile": "Neizdevās aizstāt failu.",
   "replaceIt": "Aizstāt",
   "replacing": "Aizstāj…",
+  "replacedFile": "{{file}} aizstāts: visam, kas to izmanto, ir jaunais.",
+  "couldntReplaceFile": "Neizdevās aizstāt failu.",
   "takenYoursUsed_zero": "{{name}} jau esi pievienojis, un to izmanto: {{users}}. Aizstāj to ar šo (viņi saņems jauno, vecais paliek rezerves kopijā) vai ienes šo ar citu nosaukumu.",
   "takenYoursUsed_one": "{{name}} jau esi pievienojis, un to izmanto: {{users}}. Aizstāj to ar šo (viņi saņems jauno, vecais paliek rezerves kopijā) vai ienes šo ar citu nosaukumu.",
-  "takenYoursUsed_other": "{{name}} jau esi pievienojis, un to izmanto: {{users}}. Aizstāj to ar šo (viņi saņems jauno, vecais paliek rezerves kopijā) vai ienes šo ar citu nosaukumu."
+  "takenYoursUsed_other": "{{name}} jau esi pievienojis, un to izmanto: {{users}}. Aizstāj to ar šo (viņi saņems jauno, vecais paliek rezerves kopijā) vai ienes šo ar citu nosaukumu.",
+  "jumpMarksTitle": "Lēcienu saites",
+  "jumpMarksNoNav": "Waypointi atzīmē lēcienus, bet šai kartei vēl trūkst botu nav faila, tāpēc tos nevar izmēģināt kā lēcienu saites.",
+  "jumpMarksLand_zero": "{{count}} no {{tried}} waypointos atzīmētajiem lēcieniem droši piezemējas, kad lietotne tos izmēģina, tāpēc tie var kļūt par lēcienu saitēm, ko izmanto boti (norādes paliek, kā ir).",
+  "jumpMarksLand_one": "{{count}} no {{tried}} waypointos atzīmētajiem lēcieniem droši piezemējas, kad lietotne to izmēģina, tāpēc tas var kļūt par lēciena saiti, ko izmanto boti (norādes paliek, kā ir).",
+  "jumpMarksLand_other": "{{count}} no {{tried}} waypointos atzīmētajiem lēcieniem droši piezemējas, kad lietotne tos izmēģina, tāpēc tie var kļūt par lēcienu saitēm, ko izmanto boti (norādes paliek, kā ir).",
+  "addJumpLinks_zero": "Pievienot {{count}} lēcienu saites",
+  "addJumpLinks_one": "Pievienot {{count}} lēciena saiti",
+  "addJumpLinks_other": "Pievienot {{count}} lēcienu saites",
+  "jumpMarksInNavFixer": "Importē šo failu Nav failu labotāja sadaļā „Norādes”, lai tos pievienotu kā lēcienu saites."
 }

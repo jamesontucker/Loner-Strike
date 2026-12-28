@@ -686,9 +686,14 @@
     "sideShown": "Ia dalam mode zombie: tetapkan sama ada manusia, zombie atau kedua-duanya boleh menggunakannya."
   },
   "takenYours": "Anda pernah menambah {{name}}. Gantikan dengan yang ini (yang lama disandarkan), atau bawa masuk yang ini dengan nama lain.",
-  "replacedFile": "{{file}} diganti: semua yang menggunakannya kini ada yang baharu.",
-  "couldntReplaceFile": "Tidak dapat mengganti fail.",
   "replaceIt": "Ganti",
   "replacing": "Menggantikan…",
-  "takenYoursUsed_other": "Anda pernah menambah {{name}}, dan {{users}} menggunakannya. Gantikan dengan yang ini (mereka mendapat yang baharu, yang lama disandarkan), atau bawa masuk yang ini dengan nama lain."
+  "replacedFile": "{{file}} diganti: semua yang menggunakannya kini ada yang baharu.",
+  "couldntReplaceFile": "Tidak dapat mengganti fail.",
+  "takenYoursUsed_other": "Anda pernah menambah {{name}}, dan {{users}} menggunakannya. Gantikan dengan yang ini (mereka mendapat yang baharu, yang lama disandarkan), atau bawa masuk yang ini dengan nama lain.",
+  "jumpMarksTitle": "Pautan lompat",
+  "jumpMarksNoNav": "Waypoint menanda lompatan, tetapi map ini belum ada nav bot, jadi ia tidak boleh dicuba sebagai pautan lompat.",
+  "jumpMarksLand_other": "{{count}} daripada {{tried}} lompatan yang ditanda waypoint mendarat dengan konsisten bila aplikasi mencubanya, jadi ia boleh jadi pautan lompat yang bot guna (petunjuk kekal seperti sedia ada).",
+  "addJumpLinks_other": "Tambah {{count}} pautan lompat",
+  "jumpMarksInNavFixer": "Import fail ini dalam Petunjuk di Pembaik nav untuk menambahnya sebagai pautan lompat."
 }

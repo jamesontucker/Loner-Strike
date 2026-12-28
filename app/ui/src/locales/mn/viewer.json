@@ -15,5 +15,15 @@
   "navArea": "Nav бүс {{id}}",
   "navAreaPlace": "Nav бүс {{id}} · {{place}}",
   "lookGame": "Тоглоом шиг",
-  "lookBright": "Тод"
+  "lookBright": "Тод",
+  "jumpKind1": "Гүйлттэй үсрэлт",
+  "jumpKind2": "Суулттай үсрэлт",
+  "jumpKind3": "Long jump",
+  "jumpKind4": "Count jump",
+  "jumpHover": "{{kind}}, 10-аас {{wins}} нь буусан (бүс {{from}} → {{to}})",
+  "jumpRisky": "алдвал үхэж болно",
+  "jumpKindLower1": "гүйлттэй үсрэлт",
+  "jumpKindLower2": "суулттай үсрэлт",
+  "jumpKindLower3": "long jump",
+  "jumpKindLower4": "count jump"
 }

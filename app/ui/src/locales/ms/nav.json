@@ -214,7 +214,7 @@
     "hide": "Tutup overlay",
     "resize": "Seret untuk ubah saiz overlay",
     "fullscreenTitle": "Game anda dalam skrin penuh sebenar",
-    "fullscreenText": "Overlay tidak boleh dipaparkan di atas game dalam skrin penuh sebenar: game akan diminimumkan. Main tanpa bingkai: hidupkan “Mulakan game tanpa bingkai” di sini dan mulakan game dari “Main” semula, atau pilih mode tetingkap dalam pilihan Video game.",
+    "fullscreenText": "Overlay tidak boleh dipaparkan di atas game dalam skrin penuh sebenar: game akan diminimumkan. Hidupkan “Mulakan game tanpa bingkai” di sini (ia digunakan bila game ditetapkan pada saiz skrin anda), atau pilih Tetingkap dalam Crosshair & config › Video & HUD. Kemudian mulakan game dari Main semula.",
     "fullscreenFix": "Mulakan game tanpa bingkai",
     "fullscreenOk": "Faham"
   },
@@ -297,7 +297,7 @@
     "more": "gamebanana muat turun dapatkan map download get more maps",
     "tools_people": "bot nama personaliti names personalities",
     "tools_community": "kongsi terbitkan muat turun share publish download",
-    "tools_playercfg": "crosshair config kekunci mouse keys",
+    "tools_playercfg": "crosshair config kekunci mouse resolusi saiz skrin skrin penuh tetingkap video keys resolution fullscreen windowed",
     "bots_memory": "memori ingat privasi lupa nama panggilan detik kawan bot memory remember privacy forget nickname",
     "settings": "tetapan pilihan bahasa preferences options language",
     "yourgame": "game saya sendiri tempatan host orang my game local",

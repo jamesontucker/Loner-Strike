@@ -191,7 +191,9 @@
     "marking": "Menanda…",
     "unmarking": "Membuang tanda…",
     "unlinking": "Menyahpaut…",
-    "snapping": "Men-snap…"
+    "snapping": "Men-snap…",
+    "tryingJump": "Mencuba lompatan…",
+    "deletingJump": "Memadam pautan lompat…"
   },
   "viewTop": "Dari atas",
   "changes_other": "{{count}} perubahan",
@@ -207,8 +209,31 @@
     "select": "Klik kawasan untuk memilihnya · Shift-klik tambah lagi · F lihat padanya · scroll zum ke arah mouse · Tahan mouse kanan + WASD untuk terbang",
     "draw": "Seret di lantai untuk melukis kawasan · seret klik tengah untuk pan · Alt: tanpa snap · Esc berhenti · Tahan mouse kanan + WASD untuk terbang",
     "link": "Klik kawasan, kemudian kawasan yang ditujunya · Shift-klik untuk jatuh sehala · Esc berhenti · Tahan mouse kanan + WASD untuk terbang",
-    "hints": "Klik map untuk meletak petunjuk · klik petunjuk untuk memilihnya · Del memadamnya · Esc berhenti · Tahan mouse kanan + WASD untuk terbang"
+    "hints": "Klik map untuk meletak petunjuk · klik petunjuk untuk memilihnya · Del memadamnya · Esc berhenti · Tahan mouse kanan + WASD untuk terbang",
+    "jumps": "Klik lantai tempat lompatan bermula, kemudian tempat ia mendarat · klik bulatan lompat untuk memilih pautan · Del memadamnya · Esc berhenti · Tahan mouse kanan + WASD untuk terbang"
   },
   "saved": "Disimpan.",
-  "otherProblems": "Lain-lain"
+  "otherProblems": "Lain-lain",
+  "jumpsMode": "Lompatan",
+  "jumpsModeHint": "Klik lantai tempat lompatan bermula, kemudian tempat ia mendarat; klik bulatan lompat untuk memilih pautan",
+  "jumpsChip": "Klik tempat lompatan bermula, kemudian tempat ia mendarat. Aplikasi mencubanya dahulu.",
+  "addedJump": "Ditambah: {{kind}} ({{wins}} daripada 10 lompatan ujian mendarat).",
+  "deletedJump": "Pautan lompat {{from}} → {{to}} dipadam.",
+  "jumpLinksTitle": "Pautan lompat",
+  "jumpLinksHelp": "Lompatan yang bot boleh buat di tempat nav tiada laluan jalan: merentas celah dan naik ke birai. Disimpan ke maps/<map>.jmp bersama nav. Pautan baru diuji dahulu: ia hanya dimasukkan jika mendarat sekurang-kurangnya 8 daripada 10 kali dengan larian yang sedikit lari, sama seperti pautan pek nav dibuat.",
+  "jumpLinksCount_other": "{{count}} pautan lompat.",
+  "jumpLinksNone": "Belum ada pautan lompat untuk map ini.",
+  "jumpLinksNoneLeft": "Tiada pautan lompat lagi.",
+  "jumpLinksEdited": "Diubah di sini: fail ini jadi milik anda bila disimpan (pek nav tidak akan menulis gantinya).",
+  "jumpLinksOff_other": "{{count}} pautan tidak lagi sesuai dengan nav yang diedit. Ia berwarna kelabu, dan menyimpan akan membuangnya.",
+  "jumpPickTakeoff": "Untuk menambah pautan, klik lantai tempat lompatan bermula.",
+  "jumpPickLanding": "Titik lompat di {{xyz}}. Sekarang klik tempat ia mendarat (Esc untuk mula semula).",
+  "deleteJump": "Padam pautan ini",
+  "addJumpLinksLabel_other": "Tambah {{count}} pautan lompat",
+  "addedJumps_other": "{{count}} pautan lompat ditambah daripada waypoint.",
+  "findJumps": "Cari lompatan untuk map ini",
+  "findJumpsHelp": "Mencuba lompatan merentas setiap celah dan naik ke setiap birai yang nav tiada laluan jalan, sama seperti pautan pek nav dibuat: setiap satu mesti mendarat sekurang-kurangnya 8 daripada 10 kali dengan larian yang sedikit lari, dan juga mendarat bila bermula beberapa unit ke kiri atau kanan. Pautan yang dijumpai masuk ke suntingan anda sebagai satu langkah Buat asal; pautan yang anda tambah atau padam sendiri kekal seperti yang anda tinggalkan. Simpan untuk mengekalkannya.",
+  "findingJumps": "Mencuba lompatan di seluruh map",
+  "findJumpsDidntStart": "Carian lompatan tidak bermula.",
+  "jumpsByHand": "Dibuat sendiri di sini: {{added}} ditambah, {{removed}} dipadam (Cari lompatan membiarkannya seperti sedia ada)."
 }

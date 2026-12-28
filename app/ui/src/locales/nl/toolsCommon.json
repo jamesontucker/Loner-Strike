@@ -722,10 +722,17 @@
     "sideShown": "Het zit in een zombiemodus: stel in of mensen, zombies of allebei het kunnen zijn."
   },
   "takenYours": "Je hebt {{name}} al eerder toegevoegd. Vervang het door dit bestand (van het oude blijft een back-up) of haal dit binnen onder een andere naam.",
-  "replacedFile": "{{file}} vervangen: alles wat het gebruikt heeft het nieuwe.",
-  "couldntReplaceFile": "Kon het bestand niet vervangen.",
   "replaceIt": "Vervangen",
   "replacing": "Bezig met vervangen…",
+  "replacedFile": "{{file}} vervangen: alles wat het gebruikt heeft het nieuwe.",
+  "couldntReplaceFile": "Kon het bestand niet vervangen.",
   "takenYoursUsed_one": "Je hebt {{name}} al eerder toegevoegd, en {{users}} gebruikt het. Vervang het door dit bestand (het wapen krijgt het nieuwe, van het oude blijft een back-up) of haal dit binnen onder een andere naam.",
-  "takenYoursUsed_other": "Je hebt {{name}} al eerder toegevoegd, en {{users}} gebruiken het. Vervang het door dit bestand (zij krijgen het nieuwe, van het oude blijft een back-up) of haal dit binnen onder een andere naam."
+  "takenYoursUsed_other": "Je hebt {{name}} al eerder toegevoegd, en {{users}} gebruiken het. Vervang het door dit bestand (zij krijgen het nieuwe, van het oude blijft een back-up) of haal dit binnen onder een andere naam.",
+  "jumpMarksTitle": "Spronglinks",
+  "jumpMarksNoNav": "De waypoints markeren sprongen, maar deze map heeft nog geen botnav, dus ze kunnen niet als spronglinks uitgeprobeerd worden.",
+  "jumpMarksLand_one": "{{count}} van de {{tried}} sprongen die de waypoints markeren landt betrouwbaar als de app hem uitprobeert, dus hij kan een spronglink worden die de bots nemen (de hints blijven zoals ze zijn).",
+  "jumpMarksLand_other": "{{count}} van de {{tried}} sprongen die de waypoints markeren landen betrouwbaar als de app ze uitprobeert, dus ze kunnen spronglinks worden die de bots nemen (de hints blijven zoals ze zijn).",
+  "addJumpLinks_one": "{{count}} spronglink toevoegen",
+  "addJumpLinks_other": "{{count}} spronglinks toevoegen",
+  "jumpMarksInNavFixer": "Importeer dit bestand bij Hints in de Navreparatie om ze als spronglinks toe te voegen."
 }

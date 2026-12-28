@@ -794,12 +794,23 @@
     "sideShown": "To jest w trybie zombie: ustaw, czy mogą tym być ludzie, zombie, czy jedni i drudzy."
   },
   "takenYours": "Już wcześniej dodano {{name}}. Zastąp to tym plikiem (stary zostaje w kopii zapasowej) albo dodaj ten pod inną nazwą.",
-  "replacedFile": "Zastąpiono {{file}}: wszystko, co go używa, ma nowy.",
-  "couldntReplaceFile": "Nie udało się zastąpić pliku.",
   "replaceIt": "Zastąp",
   "replacing": "Zamienianie…",
+  "replacedFile": "Zastąpiono {{file}}: wszystko, co go używa, ma nowy.",
+  "couldntReplaceFile": "Nie udało się zastąpić pliku.",
   "takenYoursUsed_one": "Już wcześniej dodano {{name}} i używa tego: {{users}}. Zastąp to tym plikiem (broń dostanie nowy, stary zostaje w kopii zapasowej) albo dodaj ten pod inną nazwą.",
   "takenYoursUsed_few": "Już wcześniej dodano {{name}} i używają tego: {{users}}. Zastąp to tym plikiem (dostaną nowy, stary zostaje w kopii zapasowej) albo dodaj ten pod inną nazwą.",
   "takenYoursUsed_many": "Już wcześniej dodano {{name}} i używają tego: {{users}}. Zastąp to tym plikiem (dostaną nowy, stary zostaje w kopii zapasowej) albo dodaj ten pod inną nazwą.",
-  "takenYoursUsed_other": "Już wcześniej dodano {{name}} i używają tego: {{users}}. Zastąp to tym plikiem (dostaną nowy, stary zostaje w kopii zapasowej) albo dodaj ten pod inną nazwą."
+  "takenYoursUsed_other": "Już wcześniej dodano {{name}} i używają tego: {{users}}. Zastąp to tym plikiem (dostaną nowy, stary zostaje w kopii zapasowej) albo dodaj ten pod inną nazwą.",
+  "jumpMarksTitle": "Połączenia skokowe",
+  "jumpMarksNoNav": "Waypointy oznaczają skoki, ale ta mapa nie ma jeszcze nava dla botów, więc nie da się ich przetestować jako połączeń skokowych.",
+  "jumpMarksLand_one": "{{count}} z {{tried}} skoków oznaczonych w waypointach ląduje pewnie, gdy aplikacja go testuje, więc może zostać połączeniem skokowym, z którego korzystają boty (wskazówki zostają bez zmian).",
+  "jumpMarksLand_few": "{{count}} z {{tried}} skoków oznaczonych w waypointach lądują pewnie, gdy aplikacja je testuje, więc mogą zostać połączeniami skokowymi, z których korzystają boty (wskazówki zostają bez zmian).",
+  "jumpMarksLand_many": "{{count}} z {{tried}} skoków oznaczonych w waypointach ląduje pewnie, gdy aplikacja je testuje, więc mogą zostać połączeniami skokowymi, z których korzystają boty (wskazówki zostają bez zmian).",
+  "jumpMarksLand_other": "{{count}} z {{tried}} skoków oznaczonych w waypointach ląduje pewnie, gdy aplikacja je testuje, więc mogą zostać połączeniami skokowymi, z których korzystają boty (wskazówki zostają bez zmian).",
+  "addJumpLinks_one": "Dodaj {{count}} połączenie skokowe",
+  "addJumpLinks_few": "Dodaj {{count}} połączenia skokowe",
+  "addJumpLinks_many": "Dodaj {{count}} połączeń skokowych",
+  "addJumpLinks_other": "Dodaj {{count}} połączenia skokowego",
+  "jumpMarksInNavFixer": "Zaimportuj ten plik w zakładce „Wskazówki” Naprawiacza nava, żeby dodać je jako połączenia skokowe."
 }

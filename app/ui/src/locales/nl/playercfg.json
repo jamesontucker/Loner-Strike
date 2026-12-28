@@ -199,5 +199,29 @@
     "reload": "Nieuwe instellingen gebruiken",
     "keep": "Mijn keuzes houden"
   },
-  "seeThrough": "Doorzichtig"
+  "seeThrough": "Doorzichtig",
+  "res": {
+    "title": "Resolutie",
+    "info": "De grootte en weergavemodus waarin Counter-Strike en Condition Zero starten. Het is dezelfde instelling als Options › Video in het spel: een wijziging op de ene plek zie je ook op de andere, en hij geldt voor beide spellen.",
+    "now": "Nu: {{size}}, {{mode}}",
+    "notSet": "Nog niet gekozen: het spel gebruikt zijn standaard",
+    "sizeLabel": "Schermgrootte",
+    "modeLabel": "Weergavemodus",
+    "fullscreen": "Volledig scherm",
+    "windowed": "Venster",
+    "yourScreen": "{{size}} (je scherm)",
+    "groupStandard": "4:3 en 5:4",
+    "groupWide": "Breedbeeld",
+    "borderlessUsed": "Op de grootte van je scherm start “Spelen” het spel als randloos venster, zodat de overlay erboven kan verschijnen (<link>Instellingen › Overlay</link>).",
+    "borderlessNotUsed": "Op deze grootte start het spel op volledig scherm, precies zoals hier ingesteld. De overlay kan niet boven volledig scherm verschijnen: kies “Venster” of de grootte van je scherm om hem te gebruiken (<link>Instellingen › Overlay</link>).",
+    "borderlessNotUsedWindowed": "Op deze grootte start het spel in een venster, precies zoals hier ingesteld, en de overlay kan erboven verschijnen (<link>Instellingen › Overlay</link>).",
+    "borderlessOff": "Het spel start precies zoals hier ingesteld. Zet het randloze venster aan in <link>Instellingen › Overlay</link> om de overlay boven volledig scherm te gebruiken.",
+    "blackBars": "Of deze grootte op een breedbeeldmonitor het hele scherm vult of zwarte balken toont, hangt af van de schaalinstelling van je videokaart, niet van het spel.",
+    "steam": "Je Steam-startopties voor {{game}} bepalen het venster ({{switches}}), en die gaan voor deze instelling. Verwijder ze in Steam om deze instelling te gebruiken: klik met rechts op het spel en dan op Eigenschappen.",
+    "running": "Het spel is open: een wijziging hier geldt vanaf de volgende keer dat het start.",
+    "pending": "Opgeslagen voor de volgende start: {{size}}.",
+    "mac": "Op een Mac wijzig je de resolutie in Options › Video in het spel. Loner-Strike houdt wat je daar kiest.",
+    "appStore": "Loner-Strike start het spel op de grootte die hier gekozen is.",
+    "where": "De resolutie van het spel (CS en CZ)"
+  }
 }

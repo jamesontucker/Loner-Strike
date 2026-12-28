@@ -199,5 +199,6 @@
   "cameraTop": "No augšas",
   "atPoint": "punktā {{point}}",
   "damagedKnowledge": "Neizdevās nolasīt šīs kartes zināšanu failu. Tas var būt bojāts; spēlējot karti ar botiem, tas tiek uzbūvēts no jauna.",
-  "damagedRecording": "Neizdevās nolasīt šo ierakstu. Tas var būt nogriezts vai bojāts."
+  "damagedRecording": "Neizdevās nolasīt šo ierakstu. Tas var būt nogriezts vai bojāts.",
+  "testRoomNoJumps": "Testa telpā nav lēcienu saišu."
 }

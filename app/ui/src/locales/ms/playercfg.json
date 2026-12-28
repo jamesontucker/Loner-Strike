@@ -199,5 +199,29 @@
     "reload": "Guna tetapan baharu",
     "keep": "Kekalkan pilihan saya"
   },
-  "seeThrough": "Lut sinar"
+  "seeThrough": "Lut sinar",
+  "res": {
+    "title": "Resolusi",
+    "info": "Saiz dan mod paparan semasa Counter-Strike dan Condition Zero bermula. Ia tetapan yang sama dengan Options › Video dalam game: perubahan di mana-mana satu tempat ditunjukkan di kedua-duanya, dan ia terpakai untuk kedua-dua game.",
+    "now": "Sekarang: {{size}}, {{mode}}",
+    "notSet": "Belum dipilih: game guna lalainya",
+    "sizeLabel": "Saiz skrin",
+    "modeLabel": "Mod paparan",
+    "fullscreen": "Skrin penuh",
+    "windowed": "Tetingkap",
+    "yourScreen": "{{size}} (skrin anda)",
+    "groupStandard": "4:3 dan 5:4",
+    "groupWide": "Skrin lebar",
+    "borderlessUsed": "Pada saiz skrin anda, Main memulakan game sebagai tetingkap tanpa bingkai supaya overlay boleh dipaparkan di atasnya (<link>Tetapan › Overlay</link>).",
+    "borderlessNotUsed": "Pada saiz ini, game bermula dalam skrin penuh, tepat seperti yang ditetapkan di sini. Overlay tidak boleh dipaparkan di atas skrin penuh: pilih Tetingkap atau saiz skrin anda untuk menggunakannya (<link>Tetapan › Overlay</link>).",
+    "borderlessNotUsedWindowed": "Pada saiz ini, game bermula dalam tetingkap, tepat seperti yang ditetapkan di sini, dan overlay boleh dipaparkan di atasnya (<link>Tetapan › Overlay</link>).",
+    "borderlessOff": "Game bermula tepat seperti yang ditetapkan di sini. Untuk guna overlay di atas skrin penuh, hidupkan tetingkap tanpa bingkai di <link>Tetapan › Overlay</link>.",
+    "blackBars": "Pada monitor skrin lebar, sama ada saiz ini memenuhi skrin atau menunjukkan jalur hitam bergantung pada tetapan scaling kad grafik anda, bukan pada game.",
+    "steam": "Pilihan pelancaran Steam anda untuk {{game}} menetapkan tetingkap ({{switches}}), dan ia mengatasi tetapan ini. Untuk guna tetapan ini, buang pilihan itu dalam Steam: klik kanan game, kemudian Properties.",
+    "running": "Game sedang dibuka: perubahan di sini terpakai pada kali seterusnya ia bermula.",
+    "pending": "Disimpan untuk permulaan seterusnya: {{size}}.",
+    "mac": "Pada Mac, tukar resolusi dalam Options › Video game. Loner-Strike mengekalkan apa yang anda pilih di sana.",
+    "appStore": "Loner-Strike memulakan game pada saiz yang dipilih di sini.",
+    "where": "Resolusi game (CS dan CZ)"
+  }
 }

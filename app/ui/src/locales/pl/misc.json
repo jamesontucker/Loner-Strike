@@ -310,6 +310,7 @@
     "languageInfo": "Komendy głosowe rozumieją ten język. Automatycznie oznacza język aplikacji. Jest ustawiony, a nie zgadywany przy każdej linijce, bo zgadywanie po kilku słowach często się myli. Jedno ustawienie dla twoich własnych gier i twoich serwerów na tym komputerze; serwer na Linuksie dostaje je przy konfiguracji głosu.",
     "auto": "Automatycznie ({{name}})",
     "asSaid": "Linijki w tym języku trafiają do botów tak, jak je mówisz.",
+    "weakLang": "Polecenia głosowe rozumieją ten język gorzej niż większość innych. Pisany czat jest pewniejszy.",
     "model": "Model mowy",
     "base": "Base",
     "small": "Small",

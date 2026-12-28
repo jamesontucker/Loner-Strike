@@ -304,6 +304,7 @@
     "languageInfo": "Arahan suara memahami bahasa ini. “Automatik” mengikut bahasa aplikasi. Ia ditetapkan, bukan diteka untuk setiap ayat, kerana tekaan daripada beberapa patah perkataan selalunya salah. Satu pilihan untuk game anda sendiri dan server anda di komputer ini; server Linux mendapatnya apabila suara disediakan di sana.",
     "auto": "Automatik ({{name}})",
     "asSaid": "Ayat dalam bahasa ini sampai kepada bot sama seperti yang anda sebut.",
+    "weakLang": "Arahan suara kurang faham bahasa ini berbanding kebanyakan bahasa lain. Chat bertaip lebih boleh diharap.",
     "model": "Model percakapan",
     "base": "Base",
     "small": "Small",

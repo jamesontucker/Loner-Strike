@@ -847,12 +847,12 @@
   "modelPick": {
     "search": "Meklēt modeļus: v_, ak47, custom/…",
     "usedBy": "Izmanto: {{users}}",
+    "removing": "Noņem…",
     "removeTitle": "Noņemt {{file}} no spēles",
     "removeAsk": "Noņemt {{file}} no spēles? Paliek rezerves kopija, un to vienmēr var importēt vēlreiz.",
     "removeFailed": "Neizdevās noņemt modeli.",
     "removed": "{{file}} noņemts no spēles.",
     "more": "Rāda {{shown}} no {{total}}. Pārējos atrodi meklējot.",
-    "removing": "Noņem…",
     "removeAskUsed_zero": "Noņemt {{file}} no spēles? To izmanto: {{users}}; tie atgriezīsies pie savas bāzes modeļa, līdz izvēlēsies citu. Paliek rezerves kopija.",
     "removeAskUsed_one": "Noņemt {{file}} no spēles? To izmanto: {{users}}; tie atgriezīsies pie savas bāzes modeļa, līdz izvēlēsies citu. Paliek rezerves kopija.",
     "removeAskUsed_other": "Noņemt {{file}} no spēles? To izmanto: {{users}}; tie atgriezīsies pie savas bāzes modeļa, līdz izvēlēsies citu. Paliek rezerves kopija."

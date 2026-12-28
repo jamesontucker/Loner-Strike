@@ -308,6 +308,7 @@
     "languageInfo": "Balss komandas saprot šo valodu. Automātiski seko lietotnes valodai. Tā ir iestatīta, nevis minēta katrai frāzei, jo minējums pēc dažiem vārdiem bieži ir kļūdains. Viena izvēle tavām spēlēm un taviem serveriem šajā datorā; Linux serveris to saņem, kad tajā iestata balsi.",
     "auto": "Automātiski ({{name}})",
     "asSaid": "Frāzes šajā valodā nonāk pie botiem tieši tā, kā tu tās saki.",
+    "weakLang": "Balss komandas šo valodu saprot sliktāk nekā vairumu citu. Rakstīts čats ir uzticamāks.",
     "model": "Runas modelis",
     "base": "Base",
     "small": "Small",

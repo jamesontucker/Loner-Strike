@@ -16,5 +16,15 @@
   "navArea": "Zona {{id}}",
   "navAreaPlace": "Zona {{id}} · {{place}}",
   "lookGame": "Kā spēlē",
-  "lookBright": "Gaišs"
+  "lookBright": "Gaišs",
+  "jumpKind1": "Lēciens ar ieskrējienu",
+  "jumpKind2": "Duck jump",
+  "jumpKind3": "Long jump",
+  "jumpKind4": "Count jump",
+  "jumpHover": "{{kind}}, {{wins}} no 10 piezemējās (no zonas {{from}} uz {{to}})",
+  "jumpRisky": "kļūda var nogalināt",
+  "jumpKindLower1": "lēciens ar ieskrējienu",
+  "jumpKindLower2": "duck jump",
+  "jumpKindLower3": "long jump",
+  "jumpKindLower4": "count jump"
 }

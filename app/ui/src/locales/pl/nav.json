@@ -226,7 +226,7 @@
     "hide": "Zamknij nakładkę",
     "resize": "Przeciągnij, żeby zmienić rozmiar nakładki",
     "fullscreenTitle": "Twoja gra jest w prawdziwym pełnym ekranie",
-    "fullscreenText": "Nakładka nie pokaże się nad grą w prawdziwym pełnym ekranie: gra się wtedy minimalizuje. Graj w oknie bez ramki: włącz tu „Uruchamiaj grę w oknie bez ramki” i uruchom grę ponownie ze strony Graj albo wybierz tryb okienkowy w opcjach wideo w grze.",
+    "fullscreenText": "Nakładka nie pokaże się nad grą w prawdziwym pełnym ekranie: gra się wtedy minimalizuje. Włącz tu „Uruchamiaj grę w oknie bez ramki” (działa, gdy gra jest ustawiona na rozmiar twojego ekranu) albo wybierz „W oknie” w „Celownik i config” › „Obraz i HUD”. Potem uruchom grę ponownie ze strony Graj.",
     "fullscreenFix": "Uruchamiaj grę w oknie bez ramki",
     "fullscreenOk": "Jasne"
   },
@@ -321,7 +321,7 @@
     "more": "gamebanana pobierz pobieranie więcej mapy",
     "tools_people": "boty nicki nazwy osobowości",
     "tools_community": "udostępnij opublikuj pobierz",
-    "tools_playercfg": "celownik config cfg klawisze mysz",
+    "tools_playercfg": "celownik config cfg klawisze mysz rozdzielczość rozmiar ekranu pełny ekran w oknie okno obraz wideo",
     "bots_memory": "pamięć pamiętaj prywatność zapomnij ksywka chwile kumple-boty",
     "settings": "preferencje opcje język",
     "yourgame": "moja gra własna lokalna host ludzie",

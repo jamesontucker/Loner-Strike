@@ -199,5 +199,29 @@
     "reload": "Użyj nowych ustawień",
     "keep": "Zachowaj moje wybory"
   },
-  "seeThrough": "Przezroczysty"
+  "seeThrough": "Przezroczysty",
+  "res": {
+    "title": "Rozdzielczość",
+    "info": "Rozmiar i tryb wyświetlania, w jakim uruchamiają się Counter-Strike i Condition Zero. To to samo ustawienie co Options › Video w grze: zmiana w jednym miejscu pokazuje się w obu i dotyczy obu gier.",
+    "now": "Teraz: {{size}}, {{mode}}",
+    "notSet": "Jeszcze nie wybrano: gra używa domyślnego",
+    "sizeLabel": "Rozmiar ekranu",
+    "modeLabel": "Tryb wyświetlania",
+    "fullscreen": "Pełny ekran",
+    "windowed": "W oknie",
+    "yourScreen": "{{size}} (twój ekran)",
+    "groupStandard": "4:3 i 5:4",
+    "groupWide": "Panoramiczne",
+    "borderlessUsed": "W rozmiarze twojego ekranu „Graj” uruchamia grę w oknie bez ramki, żeby nakładka mogła się nad nią pokazać (<link>„Ustawienia” › „Nakładka”</link>).",
+    "borderlessNotUsed": "W tym rozmiarze gra uruchamia się na pełnym ekranie, dokładnie tak, jak tu ustawiono. Nakładka nie pokaże się nad pełnym ekranem: żeby jej używać, wybierz „W oknie” albo rozmiar swojego ekranu (<link>„Ustawienia” › „Nakładka”</link>).",
+    "borderlessNotUsedWindowed": "W tym rozmiarze gra uruchamia się w oknie, dokładnie tak, jak tu ustawiono, a nakładka może się nad nią pokazać (<link>„Ustawienia” › „Nakładka”</link>).",
+    "borderlessOff": "Gra uruchamia się dokładnie tak, jak tu ustawiono. Żeby używać nakładki nad pełnym ekranem, włącz okno bez ramki w <link>„Ustawienia” › „Nakładka”</link>.",
+    "blackBars": "Na monitorze panoramicznym to, czy ten rozmiar wypełni ekran, czy pokaże czarne pasy, zależy od ustawienia skalowania karty graficznej, a nie od gry.",
+    "steam": "Twoje opcje uruchamiania w Steamie dla gry {{game}} ustawiają okno ({{switches}}) i mają pierwszeństwo przed tym ustawieniem. Żeby go używać, usuń je w Steamie: kliknij grę prawym przyciskiem, potem „Właściwości”.",
+    "running": "Gra jest otwarta: zmiana tutaj zadziała przy następnym uruchomieniu.",
+    "pending": "Zapisano na następne uruchomienie: {{size}}.",
+    "mac": "Na Macu rozdzielczość zmienisz w grze w Options › Video. Loner-Strike zachowa to, co tam wybierzesz.",
+    "appStore": "Loner-Strike uruchamia grę w rozmiarze wybranym tutaj.",
+    "where": "Rozdzielczość gry (CS i CZ)"
+  }
 }

@@ -15,5 +15,15 @@
   "navArea": "Navgebied {{id}}",
   "navAreaPlace": "Navgebied {{id}} · {{place}}",
   "lookGame": "Zoals het spel",
-  "lookBright": "Helder"
+  "lookBright": "Helder",
+  "jumpKind1": "Sprong met aanloop",
+  "jumpKind2": "Duck jump",
+  "jumpKind3": "Long jump",
+  "jumpKind4": "Count jump",
+  "jumpHover": "{{kind}}, {{wins}} van de 10 geland (gebieden {{from}} naar {{to}})",
+  "jumpRisky": "een misser kan dodelijk zijn",
+  "jumpKindLower1": "sprong met aanloop",
+  "jumpKindLower2": "duck jump",
+  "jumpKindLower3": "long jump",
+  "jumpKindLower4": "count jump"
 }

@@ -199,7 +199,9 @@
     "marking": "Bezig met markeren…",
     "unmarking": "Markering wordt weggehaald…",
     "unlinking": "Bezig met ontkoppelen…",
-    "snapping": "Bezig met snappen…"
+    "snapping": "Bezig met snappen…",
+    "tryingJump": "Sprong uitproberen…",
+    "deletingJump": "Spronglink verwijderen…"
   },
   "viewTop": "Bovenaf",
   "changes_one": "{{count}} wijziging",
@@ -217,8 +219,35 @@
     "select": "Klik op een gebied om het te selecteren · Shift-klik voegt meer toe · F bekijkt het · scrollen zoomt naar de muis · Rechtermuisknop + WASD ingedrukt om te vliegen",
     "draw": "Sleep over de vloer om een gebied te tekenen · middelste knop slepen pant · Alt: niet snappen · Esc stopt · Rechtermuisknop + WASD ingedrukt om te vliegen",
     "link": "Klik op een gebied, dan op het gebied waar het naartoe leidt · Shift-klik voor een drop in één richting · Esc stopt · Rechtermuisknop + WASD ingedrukt om te vliegen",
-    "hints": "Klik op de map om een hint te plaatsen · klik op een hint om hem te selecteren · Del wist hem · Esc stopt · Rechtermuisknop + WASD ingedrukt om te vliegen"
+    "hints": "Klik op de map om een hint te plaatsen · klik op een hint om hem te selecteren · Del wist hem · Esc stopt · Rechtermuisknop + WASD ingedrukt om te vliegen",
+    "jumps": "Klik op de vloer waar een sprong begint, dan waar hij landt · klik op een afzetschijf om een link te selecteren · Del verwijdert hem · Esc stopt · Rechtermuisknop + WASD ingedrukt om te vliegen"
   },
   "saved": "Opgeslagen.",
-  "otherProblems": "Overig"
+  "otherProblems": "Overig",
+  "jumpsMode": "Sprongen",
+  "jumpsModeHint": "Klik op de vloer waar een sprong begint, dan waar hij landt; klik op een afzetschijf om een link te selecteren",
+  "jumpsChip": "Klik waar een sprong begint, dan waar hij landt. De app probeert hem eerst uit.",
+  "addedJump": "Toegevoegd: {{kind}} ({{wins}} van de 10 testsprongen landden).",
+  "deletedJump": "Spronglink {{from}} → {{to}} verwijderd.",
+  "jumpLinksTitle": "Spronglinks",
+  "jumpLinksHelp": "Sprongen die bots kunnen maken waar de nav geen looppad heeft: over gaten en richels op. Opgeslagen in maps/<map>.jmp, samen met de nav. Een nieuwe link wordt eerst testgesprongen: hij komt er alleen in als hij minstens 8 van de 10 keer landt met een aanloop die een beetje afwijkt, zoals de links van het navpakket gemaakt worden.",
+  "jumpLinksCount_one": "{{count}} spronglink.",
+  "jumpLinksCount_other": "{{count}} spronglinks.",
+  "jumpLinksNone": "Nog geen spronglinks voor deze map.",
+  "jumpLinksNoneLeft": "Geen spronglinks meer over.",
+  "jumpLinksEdited": "Hier gewijzigd: het bestand is van jou zodra je opslaat (het navpakket overschrijft het niet).",
+  "jumpLinksOff_one": "{{count}} link past niet meer bij de bewerkte nav. Hij is grijs, en bij opslaan wordt hij eruit gehaald.",
+  "jumpLinksOff_other": "{{count}} links passen niet meer bij de bewerkte nav. Ze zijn grijs, en bij opslaan worden ze eruit gehaald.",
+  "jumpPickTakeoff": "Klik op de vloer waar de sprong begint om een link toe te voegen.",
+  "jumpPickLanding": "Afzet op {{xyz}}. Klik nu waar hij landt (Esc om opnieuw te beginnen).",
+  "deleteJump": "Deze link verwijderen",
+  "addJumpLinksLabel_one": "{{count}} spronglink toevoegen",
+  "addJumpLinksLabel_other": "{{count}} spronglinks toevoegen",
+  "addedJumps_one": "{{count}} spronglink toegevoegd uit de waypoints.",
+  "addedJumps_other": "{{count}} spronglinks toegevoegd uit de waypoints.",
+  "findJumps": "Sprongen zoeken voor deze map",
+  "findJumpsHelp": "Probeert een sprong over elk gat en elke richel op waar de nav geen looppad heeft, zoals de links van het navpakket gemaakt worden: elke sprong moet minstens 8 van de 10 keer landen met een aanloop die een beetje afwijkt, en ook landen vanaf een paar units naar links of rechts. De gevonden links komen in je bewerkingen als één stap voor Ongedaan maken; links die je met de hand hebt toegevoegd of verwijderd blijven zoals je ze liet. Sla op om ze te houden.",
+  "findingJumps": "Sprongen uitproberen op de map",
+  "findJumpsDidntStart": "Het zoeken naar sprongen is niet gestart.",
+  "jumpsByHand": "Hier met de hand: {{added}} toegevoegd, {{removed}} verwijderd (Sprongen zoeken laat deze zoals ze zijn)."
 }

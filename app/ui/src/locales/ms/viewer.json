@@ -14,5 +14,15 @@
   "navArea": "Kawasan nav {{id}}",
   "navAreaPlace": "Kawasan nav {{id}} · {{place}}",
   "lookGame": "Macam dalam game",
-  "lookBright": "Terang"
+  "lookBright": "Terang",
+  "jumpKind1": "Running jump",
+  "jumpKind2": "Duck jump",
+  "jumpKind3": "Long jump",
+  "jumpKind4": "Count jump",
+  "jumpHover": "{{kind}}, {{wins}} daripada 10 mendarat (kawasan {{from}} ke {{to}})",
+  "jumpRisky": "tersasar boleh mati",
+  "jumpKindLower1": "running jump",
+  "jumpKindLower2": "duck jump",
+  "jumpKindLower3": "long jump",
+  "jumpKindLower4": "count jump"
 }

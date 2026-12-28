@@ -306,6 +306,7 @@
     "languageInfo": "Spraakopdrachten begrijpen deze taal. “Automatisch” volgt de taal van de app. De taal staat vast en wordt niet per zin geraden, want een gok op basis van een paar woorden zit er vaak naast. Eén keuze voor je eigen games en je servers op deze computer; een Linux-server krijgt hem als voice daar wordt ingesteld.",
     "auto": "Automatisch ({{name}})",
     "asSaid": "Zinnen in deze taal gaan naar de bots zoals je ze zegt.",
+    "weakLang": "Spraakopdrachten verstaan deze taal minder betrouwbaar dan de meeste andere. Getypte chat is betrouwbaarder.",
     "model": "Spraakmodel",
     "base": "Base",
     "small": "Small",

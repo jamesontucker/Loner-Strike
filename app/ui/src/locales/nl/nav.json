@@ -218,7 +218,7 @@
     "hide": "Overlay sluiten",
     "resize": "Sleep om de grootte van de overlay te wijzigen",
     "fullscreenTitle": "Je spel staat op echt volledig scherm",
-    "fullscreenText": "De overlay kan niet verschijnen boven een spel op echt volledig scherm: het spel minimaliseert dan. Speel randloos: zet hier “Het spel randloos starten” aan en start het spel opnieuw via “Spelen”, of kies een venstermodus in de Video-opties van het spel.",
+    "fullscreenText": "De overlay kan niet verschijnen boven een spel op echt volledig scherm: het spel minimaliseert dan. Zet hier “Het spel randloos starten” aan (dat wordt gebruikt als het spel op de grootte van je scherm staat), of kies “Venster” in Crosshair & config › Video & HUD. Start het spel daarna opnieuw via “Spelen”.",
     "fullscreenFix": "Het spel randloos starten",
     "fullscreenOk": "Begrepen"
   },
@@ -305,7 +305,7 @@
     "more": "gamebanana download get more maps halen downloaden meer",
     "tools_people": "bots names personalities namen persoonlijkheden botmensen",
     "tools_community": "share publish download delen publiceren downloaden",
-    "tools_playercfg": "crosshair config keys mouse toetsen muis",
+    "tools_playercfg": "crosshair config keys mouse toetsen muis resolutie schermgrootte volledig scherm venster video resolution fullscreen windowed",
     "bots_memory": "memory remember privacy forget nickname moments bot friends geheugen onthouden vergeten bijnaam momenten botvrienden",
     "settings": "preferences options language voorkeuren opties taal instellingen",
     "yourgame": "my game own local host people mijn spel eigen lokaal hosten mensen",

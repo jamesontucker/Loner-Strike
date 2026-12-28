@@ -17,5 +17,15 @@
   "navArea": "Obszar nava {{id}}",
   "navAreaPlace": "Obszar nava {{id}} · {{place}}",
   "lookGame": "Jak w grze",
-  "lookBright": "Jasny"
+  "lookBright": "Jasny",
+  "jumpKind1": "Skok z rozbiegu",
+  "jumpKind2": "Duck jump",
+  "jumpKind3": "Long jump",
+  "jumpKind4": "Count jump",
+  "jumpHover": "{{kind}}, udane: {{wins}} z 10 (obszary {{from}} → {{to}})",
+  "jumpRisky": "chybienie może zabić",
+  "jumpKindLower1": "skok z rozbiegu",
+  "jumpKindLower2": "duck jump",
+  "jumpKindLower3": "long jump",
+  "jumpKindLower4": "count jump"
 }
