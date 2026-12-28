@@ -321,6 +321,16 @@ def floored_runup(hs, o, yaw, length):
     return True
 
 
+def margin_clear(h, o, b):
+    """A landing in the 8-unit margin outside the far area's box counts only with nothing solid between it and the area (the
+    brain's check from 2026-12-28: scoutzdeaglez links 118/214 "landed" against a wall with area 247 behind it)"""
+    if b['x0'] <= o[0] <= b['x1'] and b['y0'] <= o[1] <= b['y1']:
+        return True
+    ins = [min(max(o[0], b['x0'] + 1.0), b['x1'] - 1.0), min(max(o[1], b['y0'] + 1.0), b['y1'] - 1.0), o[2] + 2.0]
+    frac, end, n, alls, starts = h.trace([o[0], o[1], o[2] + 2.0], ins)
+    return not starts and frac >= 1.0
+
+
 def try_jump(hs, hd, a, b, o, yaw, speed, duck, noise=None, grav=800.0):
     if noise:
         yaw += noise[0]; speed += noise[1]
@@ -330,6 +340,8 @@ def try_jump(hs, hd, a, b, o, yaw, speed, duck, noise=None, grav=800.0):
     landed, end, feet, ducked, deadly = fly(hs, hd, o, v, duck_at, secs=2.0 * max(1.0, 800.0 / grav) ** 0.5 * 1.5 if grav < 800 else 2.0, grav=grav)
     inb = landed and b['x0'] - 8 <= end[0] <= b['x1'] + 8 and b['y0'] - 8 <= end[1] <= b['y1'] + 8 \
         and abs(feet - area_z(b, end[0], end[1])) < 24
+    if inb and STRICT:
+        inb = margin_clear(hd if ducked else hs, end, b)
     return inb, end, feet, deadly
 
 
@@ -380,6 +392,8 @@ def brain_fly(hs, hd, b, o0, yaw, speed, duck, land, side=0.0, dyaw=0.0, dspeed=
             if n[2] >= 0.7 and v[2] <= 0.0:
                 feet = o[2] - (18.0 if ducked else 36.0)
                 inb = b['x0'] - 8 < o[0] < b['x1'] + 8 and b['y0'] - 8 < o[1] < b['y1'] + 8 and abs(feet - area_z(b, o[0], o[1])) < 24
+                if inb and STRICT:
+                    inb = margin_clear(hd if ducked else hs, o, b)
                 # (on the far area only, as the brain now checks: "within 48 of the landing" took flights that came down short)
                 return inb if STRICT else (inb or (math.hypot(o[0] - land[0], o[1] - land[1]) < 48 and abs(feet - area_z(b, land[0], land[1])) < 24))
             back = v[0] * n[0] + v[1] * n[1] + v[2] * n[2]

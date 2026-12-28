@@ -326,8 +326,8 @@ new Float:g_JmpVminG[MAX_JUMPS][4], Float:g_JmpVhiG[MAX_JUMPS][4], Float:g_FlyG 
 new Float:GRAV_B[4] = { 800.0, 600.0, 400.0, 400.0 }
 new g_JcState, g_JcArea, g_JcK, g_JcFly, g_JcEasy, g_JcShort, g_pJumpSave
 new Float:g_JmpExpAt[MAX_JUMPS][2], bool:g_JmpExp[MAX_JUMPS][2]   // (a landing a known enemy sees, by team: when judged, and so)
-new g_JsMade, g_JsMiss, g_JsOver, g_JsSwap, Float:g_JsMaxRatio
-new Float:g_SeenFoeAt[33], g_JmpSwapBack[33], bool:g_JmpSwap[33], Float:g_JmpSwapAt[33], Float:g_AirDuckUntil[33], bool:g_PressJump[33]
+new g_JsMade, g_JsMiss, g_JsOver, g_JsSwap, g_JsAbort, Float:g_JsMaxRatio
+new Float:g_SeenFoeAt[33], g_JmpSwapBack[33], bool:g_JmpSwap[33], Float:g_JmpSwapAt[33], Float:g_AirDuckUntil[33], bool:g_PressJump[33], Float:g_DriveX[33], Float:g_DriveY[33], Float:g_DriveAt[33], Float:g_AirTurn[33], Float:g_LadDuckUntil[33], Float:g_PreYaw[33], Float:g_PreAt[33], g_PreSide[33], Float:g_JtUntil[33]
 #define BN_CHASE 64                   // a route after someone: its jumps are worth more (with BN_HURRY's run from someone)
 new g_JfFound
 new bool:g_UseLad                                  // (astar: this search may climb)
@@ -421,7 +421,7 @@ public ev_jmp_damage(id)
 public plugin_end()
 {
 	if (g_JsMade + g_JsMiss > 0)
-		log_amx("Bot navigation: jumps made %d, missed %d, knife out for %d, takeoffs over the bot's speed %d, fastest takeoff %.3f x its maxspeed (a prestrafe's 1.115 at most)", g_JsMade, g_JsMiss, g_JsSwap, g_JsOver, g_JsMaxRatio)
+		log_amx("Bot navigation: jumps made %d, missed %d, not taken at the takeoff %d, knife out for %d, takeoffs over the bot's speed %d, fastest takeoff %.3f x its maxspeed", g_JsMade, g_JsMiss, g_JsAbort, g_JsSwap, g_JsOver, g_JsMaxRatio)
 	jump_find_trim()
 }
 
@@ -2102,6 +2102,14 @@ jump_check(j)
 		g_JmpOff[j] = true
 		return
 	}
+	// (the longest clear run-up behind it, to 208: from a stand the keys need ~65 to a full run - 40 left bots at 226-231
+	// for a link whose least was 244 - and a prestrafe the rest)
+	for (new Float:len = 208.0; len > g_JmpRun[j]; len -= 16.0)
+		if (jf_runup(g_JmpO[j], dx, dy, len))
+		{
+			g_JmpRun[j] = len
+			break
+		}
 	// (at each gravity: a speed that lands from the takeoff and 4 either side - the finder's, or as much less as the
 	// gravity is (the same reach) - and the least that does)
 	new bool:any
@@ -2216,7 +2224,12 @@ Float:prestrafe(Float:run)
 // The fastest a bot can take off on link j: its run speed, a prestrafe's more for the best over a run-up that allows one
 Float:takeoff_cap(id, j, Float:run)
 {
-	return (g_JumpSkill[id] >= 3 && g_JmpRun[j] >= 52.0) ? run * prestrafe(g_JmpRun[j]) : run
+	// (a prestrafe by keys for the best, over a run-up long enough: its first 64 to get to a full run from the start's
+	// slow-down, the rest strafing with the view turned 27.5 off the run - what pm_shared's ground move gives for it)
+	// (the keys' zigzag gets 0.8 of the ideal curve's gain: 271 at 250 over a 208 run-up, where the curve says 275)
+	if (g_JumpSkill[id] >= 3 && g_JmpRun[j] >= 100.0)
+		return run * (1.0 + (prestrafe(g_JmpRun[j] - 64.0) - 1.0) * 0.8)
+	return run
 }
 
 // The gravity a bot jumps with, as the check's bucket it's no lighter than: 0 800, 1 600, 2 400
@@ -3265,7 +3278,7 @@ bool:mount_down(id, lad, const Float:o[3], Float:vel[3])
 			// (on its hop over the lip: on toward the ladder till it's caught)
 			vel[0] = nx * 70.0 - ny * sv
 			vel[1] = ny * 70.0 + nx * sv
-			set_pev(id, pev_velocity, vel)
+			drive(id, vel)
 			g_ProgressAt[id] = get_gametime()
 			return true
 		}
@@ -3274,7 +3287,7 @@ bool:mount_down(id, lad, const Float:o[3], Float:vel[3])
 		// off the edge: back to the wall, over the ladder
 		vel[0] = -nx * 80.0 - ny * sv
 		vel[1] = -ny * 80.0 + nx * sv
-		set_pev(id, pev_velocity, vel)
+		drive(id, vel)
 		g_ProgressAt[id] = get_gametime()
 		return true
 	}
@@ -3300,7 +3313,7 @@ bool:mount_down(id, lad, const Float:o[3], Float:vel[3])
 		g_PressJump[id] = true
 		g_NextJump[id] = now + 1.2
 		g_LadHopUntil[id] = now + 0.7
-		set_pev(id, pev_velocity, vel)
+		drive(id, vel)
 		g_ProgressAt[id] = now
 		return true
 	}
@@ -3312,7 +3325,7 @@ bool:mount_down(id, lad, const Float:o[3], Float:vel[3])
 		sv = floatclamp(-side * 5.0, -150.0, 150.0)
 	vel[0] = nx * ov - ny * sv
 	vel[1] = ny * ov + nx * sv
-	set_pev(id, pev_velocity, vel)
+	drive(id, vel)
 	g_ProgressAt[id] = get_gametime()
 	return true
 }
@@ -3390,11 +3403,12 @@ bool:jump_frame(id, Float:vel[3])
 			new Float:want = floatatan2(ly, lx, degrees), Float:have = floatatan2(hy, hx, degrees), Float:d = want - have
 			while (d > 180.0) d -= 360.0
 			while (d < -180.0) d += 360.0
-			new Float:turn = floatclamp(d, -0.08 * float(1 + g_JumpSkill[id]), 0.08 * float(1 + g_JumpSkill[id]))
-			vel[0] = floatcos(have + turn, degrees) * hs
-			vel[1] = floatsin(have + turn, degrees) * hs
-			set_pev(id, pev_velocity, vel)
+			// (the strafe key toward it, the view along the flight: the air move turns it, as much a frame as the key's
+			// size allows - fw_cmdstart)
+			g_AirTurn[id] = floatclamp(d, -0.08 * float(1 + g_JumpSkill[id]), 0.08 * float(1 + g_JumpSkill[id]))
 		}
+		else
+			g_AirTurn[id] = 0.0
 		return true
 	}
 	if (!ground)
@@ -3419,25 +3433,42 @@ bool:jump_frame(id, Float:vel[3])
 	if (g_JmpSwap[id] && cap < g_JmpVminG[j][gb] + 8.0 && now - g_JmpSwapAt[id] < 1.5)
 	{
 		vel[0] = vel[1] = 0.0
-		set_pev(id, pev_velocity, vel)
+		drive(id, vel)
 		return true
 	}
-	if (floatabs(lat) <= 12.0 && along >= -run - 24.0 && along <= 8.0)
+	// (on the line means running along it: one come onto it from the side near the takeoff, its speed still across the
+	// line, goes back to the run-up's start - with keys a run turns no faster than the game's accelerate; that one
+	// reached the edge 50-170 degrees off the line on hns_snowtown)
+	new Float:hv = floatsqroot(vel[0] * vel[0] + vel[1] * vel[1])
+	new bool:along_it = hv < 60.0 || (vel[0] * dx + vel[1] * dy) / hv > 0.87 || along < -run + 8.0
+	if (floatabs(lat) <= 12.0 && along >= -run - 24.0 && along <= 8.0 && along_it)
 	{
 		// (on the line: the run-up at its speed, nudged onto the line - over walking speed only as a prestrafe builds it,
 		// by how far along the run-up it is, the view turning through it as a player's does)
 		new Float:built = floatclamp(run + along, 0.0, run)
 		// (the speed that lands at its gravity: the finder's at full gravity, a lighter class's own)
 		new Float:want = (gb == 0 || g_JmpVhiG[j][gb] >= 9999.0) ? g_JmpSpeed[j] : floatmax(g_JmpVhiG[j][gb], g_JmpVminG[j][gb] + 8.0)
-		new Float:sp = floatmin(want, cap > walkcap ? floatmin(cap, walkcap * prestrafe(built)) : cap)
-		if (cap > walkcap && want > walkcap)
+		#pragma unused built
+		new Float:sp = floatmin(want, cap)
+		new Float:have[3]
+		have = vel
+		// (the prestrafe, by keys: forward held, the view 27.5 off the run to one side - the game's ground move then
+		// lifts the run past maxspeed - the side flipped as the run swings 3 off where it should head (onto the line),
+		// so it zigzags along it; the game's own friction holds it near x1.1. From 64 into the run-up, with a full run under it)
+		if (want > walkcap && cap > walkcap && along >= -run + 64.0 && along < -6.0 && hv > 200.0 && hv < walkcap * 1.12)
 		{
-			new Float:va[3]
-			pev(id, pev_v_angle, va)
-			va[1] = g_JmpYaw[j] + 27.5 * (1.0 - built / run) * ((id & 1) ? 1.0 : -1.0)
-			set_pev(id, pev_v_angle, va)
-			va[0] = 0.0
-			set_pev(id, pev_angles, va)
+			new Float:hdg = floatatan2(vel[1], vel[0], degrees) - g_JmpYaw[j]
+			while (hdg > 180.0) hdg -= 360.0
+			while (hdg < -180.0) hdg += 360.0
+			new Float:aim = floatclamp(-lat * 1.5, -8.0, 8.0)
+			if (g_PreSide[id] == 0)
+				g_PreSide[id] = (id & 1) ? 1 : -1
+			if (hdg > aim + 3.0)
+				g_PreSide[id] = -1
+			else if (hdg < aim - 3.0)
+				g_PreSide[id] = 1
+			g_PreYaw[id] = g_JmpYaw[j] + hdg + 27.5 * float(g_PreSide[id])
+			g_PreAt[id] = now
 		}
 		vel[0] = dx * sp + dy * lat * 6.0
 		vel[1] = dy * sp - dx * lat * 6.0
@@ -3453,25 +3484,56 @@ bool:jump_frame(id, Float:vel[3])
 		if (along >= -6.0 && body_ahead(id, o, dx, dy))
 		{
 			vel[0] = vel[1] = 0.0
-			set_pev(id, pev_velocity, vel)
+			drive(id, vel)
 			return true
 		}
 		if (along >= -6.0)
 		{
-			// (the takeoff - with a miss now and then below the best, never where a miss could kill)
-			new Float:yaw = g_JmpYaw[j], Float:spd = sp
-			if (g_JumpSkill[id] < 3 && g_JmpMiss[j] < 200.0)
+			// (the takeoff at the speed the run-up's keys made: too slow for it, or still turning onto it - no jump,
+			// another way, as a player would pull up)
+			new Float:hs = floatsqroot(have[0] * have[0] + have[1] * have[1])
+			new Float:hdg = floatatan2(have[1], have[0], degrees) - g_JmpYaw[j]
+			while (hdg > 180.0) hdg -= 360.0
+			while (hdg < -180.0) hdg += 360.0
+			if (hs < g_JmpVminG[j][gb] + 4.0 || floatabs(hdg) > 12.0)
 			{
-				new Float:err = float(3 - g_JumpSkill[id])
-				yaw += random_float(-1.2, 1.2) * err
-				spd += random_float(-5.0, 5.0) * err
+				if (g_pDebug && get_pcvar_num(g_pDebug))
+					log_amx("Bot navigation: %d JUMP %d not taken - at %.0f (least %.0f), heading %.0f off its line, run-up %.0f, could reach %.0f", id, j, hs, g_JmpVminG[j][gb], hdg, run, cap)
+				g_JmpFails[id][j]++
+				g_JsAbort++
+				g_WpJmp[id] = -1
+				g_State[id] = BN_PENDING
+				g_WaitUntil[id] = 0.0
+				vel[0] = vel[1] = 0.0
+				drive(id, vel)
+				return true
 			}
-			spd = floatmin(spd, cap)
-			vel[0] = floatcos(yaw, degrees) * spd
-			vel[1] = floatsin(yaw, degrees) * spd
+			// (and the flight clear as things are now - a block built in Base Builder's way since the map's check: a player
+			// sees it there and doesn't jump into it. bb_aztec's builders' drop 54 came down 45 out, 0 of 6, into blocks)
+			new Float:fo[3], Float:fv[3], Float:fl[3], Float:bg = 1.0, Float:keepG = g_FlyG
+			pev(id, pev_origin, fo)
+			pev(id, pev_gravity, bg)
+			g_FlyG = (bg > 0.0 ? bg : 1.0) * get_cvar_float("sv_gravity")
+			fv[0] = have[0]; fv[1] = have[1]; fv[2] = JUMP_V
+			new bool:clear = jf_fly(fo, fv, g_JmpDuck[j] ? 0.1 : -1.0, g_JmpB[j], fl) || dist2d(fl, g_JmpL[j]) < 80.0
+			g_FlyG = keepG
+			if (!clear)
+			{
+				if (g_pDebug && get_pcvar_num(g_pDebug))
+					log_amx("Bot navigation: %d JUMP %d not taken - its flight would come down at %.0f %.0f %.0f, something in the way", id, j, fl[0], fl[1], fl[2])
+				g_JmpFails[id][j] = 2
+				g_JsAbort++
+				g_WpJmp[id] = -1
+				g_State[id] = BN_PENDING
+				g_WaitUntil[id] = 0.0
+				vel[0] = vel[1] = 0.0
+				drive(id, vel)
+				return true
+			}
+			vel[0] = have[0]
+			vel[1] = have[1]
 			// (the jump itself the key's: the game's own jump at the bot's gravity)
 			g_PressJump[id] = true
-			new Float:hs = floatsqroot(vel[0] * vel[0] + vel[1] * vel[1])
 			if (hs > cap + 0.5)
 				g_JsOver++
 			if (walkcap > 1.0)
@@ -3482,12 +3544,12 @@ bool:jump_frame(id, Float:vel[3])
 			if (g_pDebug && get_pcvar_num(g_pDebug))
 				log_amx("Bot navigation: %d JUMP %d kind %d from %.0f %.0f %.0f at %.0f (can run %.0f, maxspeed %.0f, least %.0f, gravity %.0f)", id, j, g_JmpKind[j], o[0], o[1], o[2], floatsqroot(vel[0] * vel[0] + vel[1] * vel[1]), cap, walkcap, g_JmpVminG[j][gb], GRAV_B[gb])
 		}
-		set_pev(id, pev_velocity, vel)
+		drive(id, vel)
 		return true
 	}
 	// (to the start of the run-up, then the run-up: walk there)
 	new Float:tx, Float:ty
-	if (floatabs(lat) > 12.0 || along < -run - 24.0 || along > 8.0)
+	if (floatabs(lat) > 12.0 || along < -run - 24.0 || along > 8.0 || !along_it)
 	{
 		tx = g_JmpO[j][0] - dx * (run + 8.0)
 		ty = g_JmpO[j][1] - dy * (run + 8.0)
@@ -3520,7 +3582,7 @@ bool:jump_frame(id, Float:vel[3])
 			}
 		}
 	}
-	set_pev(id, pev_velocity, vel)
+	drive(id, vel)
 	return true
 }
 
@@ -3619,8 +3681,9 @@ brain_edge(id)
 	new Float:drop = drop_ahead(id, o, vel[0], vel[1])
 	if (drop < 250.0 || fall_damage(drop) < float(get_user_health(id)) - 15.0)
 		return
+	// (the other way's keys till it stops, as a player pulls up at an edge - fw_cmdstart)
 	vel[0] = vel[1] = 0.0
-	set_pev(id, pev_velocity, vel)
+	drive(id, vel)
 }
 
 fall_watch(id)
@@ -3765,9 +3828,7 @@ public fw_postthink(id)
 	if (get_gametime() < g_RescueUntil[id] && g_RescueUp[id] && pev(id, pev_movetype) != MOVETYPE_FLY && (pev(id, pev_flags) & FL_ONGROUND))
 	{
 		new Float:rv[3]
-		pev(id, pev_velocity, rv)
-		rv[0] = rv[1] = 0.0
-		set_pev(id, pev_velocity, rv)
+		drive(id, rv)
 		g_RescueUntil[id] = floatmin(g_RescueUntil[id], get_gametime() + 0.6)
 		return FMRES_IGNORED
 	}
@@ -3786,9 +3847,7 @@ public fw_postthink(id)
 	if (st == BN_HOLD)
 	{
 		vel[0] = vel[1] = 0.0
-		if (vel[2] > 0.0 && (pev(id, pev_flags) & FL_ONGROUND))
-			vel[2] = 0.0
-		set_pev(id, pev_velocity, vel)
+		drive(id, vel)
 		return FMRES_IGNORED
 	}
 
@@ -3820,7 +3879,7 @@ public fw_postthink(id)
 			if (tnow - g_LadWaitAt[id] < LADDER_WAIT && dist2d(o, g_Wp[id]) < 140.0)
 			{
 				vel[0] = vel[1] = 0.0
-				set_pev(id, pev_velocity, vel)
+				drive(id, vel)
 				g_ProgressAt[id] = tnow
 				g_LadNearAt[id] = tnow
 				g_WishAt[id] = 0.0
@@ -3853,10 +3912,8 @@ public fw_postthink(id)
 				}
 				else if (tnow - g_TopAt[id] > 0.6)
 				{
-					vel[0] = -g_LadNX[lad] * 140.0
-					vel[1] = -g_LadNY[lad] * 140.0
-					set_pev(id, pev_velocity, vel)
-					g_PressJump[id] = true
+					// (a crouch as it climbs, its head under the lip: up past it with the keys - fw_cmdstart)
+					g_LadDuckUntil[id] = tnow + 0.5
 					g_TopAt[id] = tnow + 0.4
 				}
 			}
@@ -3872,7 +3929,7 @@ public fw_postthink(id)
 		{
 			vel[0] = -nx * 200.0
 			vel[1] = -ny * 200.0
-			set_pev(id, pev_velocity, vel)
+			drive(id, vel)
 			g_ProgressAt[id] = get_gametime()
 			return FMRES_IGNORED
 		}
@@ -3885,7 +3942,7 @@ public fw_postthink(id)
 			new Float:sv = floatclamp(-side * 8.0, -100.0, 100.0)
 			vel[0] = -nx * 150.0 - ny * sv
 			vel[1] = -ny * 150.0 + nx * sv
-			set_pev(id, pev_velocity, vel)
+			drive(id, vel)
 			g_ProgressAt[id] = get_gametime()
 			return FMRES_IGNORED
 		}
@@ -4058,7 +4115,6 @@ public fw_postthink(id)
 			vel[1] = diry * keep
 			g_PressJump[id] = true
 			g_Hopping[id] = true
-			set_pev(id, pev_fuser2, 0.0)            // (no landing slowdown: a hop chained like a player's)
 		}
 		else
 			g_Hopping[id] = false
@@ -4078,10 +4134,9 @@ public fw_postthink(id)
 	}
 	else if (g_Hopping[id] && hop)
 	{
-		// (in the air on a hop: a little faster each time, the way a strafe gains it, toward the waypoint)
-		new Float:faster = floatmin(hopv + 0.8, g_Bhop[id])   // (~50 a hop, at 100 frames a second)
-		vel[0] = dirx * faster
-		vel[1] = diry * faster
+		// (in the air on a hop: the keys toward the waypoint - what speed it keeps is the hop's own)
+		vel[0] = dirx * want
+		vel[1] = diry * want
 	}
 	else if (now < g_JumpUntil[id])
 	{
@@ -4090,10 +4145,10 @@ public fw_postthink(id)
 	}
 	else
 	{
-		vel[0] = vel[0] * 0.9 + wx * 0.1
-		vel[1] = vel[1] * 0.9 + wy * 0.1
+		vel[0] = wx
+		vel[1] = wy
 	}
-	set_pev(id, pev_velocity, vel)
+	drive(id, vel)
 	g_WishX[id] = wx
 	g_WishY[id] = wy
 	g_WishAt[id] = now
@@ -4118,6 +4173,71 @@ public fw_postthink(id)
 	return FMRES_IGNORED
 }
 
+// The move the steering wants (fw_postthink, mount_down, jump_frame, brain_edge): never the bot's velocity - the next
+// command's keys (apply_drive). Bots play by the players' rules: a player moves by the keys and the view, the game's
+// own accelerate, friction and air move turning them into speed
+drive(id, const Float:v[3])
+{
+	g_DriveX[id] = v[0]
+	g_DriveY[id] = v[1]
+	g_DriveAt[id] = get_gametime()
+}
+
+// The keys for the move asked for this frame, in the command's own view: forward and side, as long as the wanted speed
+// (the game caps it at the bot's maxspeed). A stop is the other way's keys while it still slides on the ground, as a
+// player pulls up, then none. False when no move was asked for (the bot's brain has the keys)
+bool:apply_drive(id, uc)
+{
+	if (get_gametime() - g_DriveAt[id] > 0.05 || !is_user_alive(id) || pev(id, pev_movetype) == MOVETYPE_FLY)
+		return false
+	new Float:vx = g_DriveX[id], Float:vy = g_DriveY[id]
+	if (vx * vx + vy * vy < 1.0)
+	{
+		new Float:v[3]
+		pev(id, pev_velocity, v)
+		new Float:hs = floatsqroot(v[0] * v[0] + v[1] * v[1])
+		if ((pev(id, pev_flags) & FL_ONGROUND) && hs > 40.0)
+		{
+			vx = -v[0] / hs * 250.0
+			vy = -v[1] / hs * 250.0
+		}
+	}
+	// (a slow move - under a shift-walk's 130: the game's accelerate is the key's size x 5 a second against a friction of
+	// at least 3 a frame, so a key held at 40 never moves the bot at all. A player creeps by tapping a full key: held while
+	// it's slower than it wants that way, let go when it's there)
+	new Float:wl = floatsqroot(vx * vx + vy * vy)
+	if (wl >= 1.0 && wl < 150.0)
+	{
+		new Float:v[3]
+		pev(id, pev_velocity, v)
+		if ((v[0] * vx + v[1] * vy) / wl < wl)
+		{
+			vx *= 150.0 / wl
+			vy *= 150.0 / wl
+		}
+		else
+			vx = vy = 0.0
+	}
+	new Float:ang[3]
+	get_uc(uc, UC_ViewAngles, ang)
+	new Float:cy = floatcos(ang[1], degrees), Float:sy = floatsin(ang[1], degrees)
+	new Float:fwd = vx * cy + vy * sy
+	new Float:side = vx * sy - vy * cy
+	set_uc(uc, UC_ForwardMove, fwd)
+	set_uc(uc, UC_SideMove, side)
+	new buttons = get_uc(uc, UC_Buttons) & ~(IN_FORWARD | IN_BACK | IN_MOVELEFT | IN_MOVERIGHT)
+	if (fwd > 1.0)
+		buttons |= IN_FORWARD
+	else if (fwd < -1.0)
+		buttons |= IN_BACK
+	if (side > 1.0)
+		buttons |= IN_MOVERIGHT
+	else if (side < -1.0)
+		buttons |= IN_MOVELEFT
+	set_uc(uc, UC_Buttons, buttons)
+	return true
+}
+
 // After every other key of this command (a jump link's flight clears the jump key): a jump asked for is the jump key,
 // pressed now - the game's jump
 public fw_cmdstart_jump(id, uc, seed)
@@ -4138,6 +4258,22 @@ public fw_cmdstart(id, uc, seed)
 {
 	if (id < 1 || id > 32)
 		return FMRES_IGNORED
+	if (is_user_bot(id))
+	{
+		apply_drive(id, uc)
+		// (a run-up's prestrafe: forward held, the view where jump_frame turned it)
+		if (get_gametime() - g_PreAt[id] < 0.05 && is_user_alive(id) && (pev(id, pev_flags) & FL_ONGROUND))
+		{
+			new Float:pa[3]
+			get_uc(uc, UC_ViewAngles, pa)
+			pa[1] = g_PreYaw[id]
+			set_uc(uc, UC_ViewAngles, pa)
+			set_pev(id, pev_v_angle, pa)
+			set_uc(uc, UC_ForwardMove, 250.0)
+			set_uc(uc, UC_SideMove, 0.0)
+			set_uc(uc, UC_Buttons, (get_uc(uc, UC_Buttons) | IN_FORWARD) & ~(IN_BACK | IN_MOVELEFT | IN_MOVERIGHT))
+		}
+	}
 	// (a steering jump's crouch in the air; a jump asked for is the jump key, pressed this command - the game's jump)
 	if (get_gametime() < g_AirDuckUntil[id] && !(pev(id, pev_flags) & FL_ONGROUND) && is_user_alive(id))
 		set_uc(uc, UC_Buttons, get_uc(uc, UC_Buttons) | IN_DUCK)
@@ -4238,9 +4374,27 @@ public fw_cmdstart(id, uc, seed)
 		new buttons = get_uc(uc, UC_Buttons) & ~(IN_JUMP | IN_FORWARD | IN_BACK | IN_MOVELEFT | IN_MOVERIGHT | IN_DUCK | IN_ATTACK | IN_ATTACK2)
 		if (g_JmpDuckAt[id] > 0.0 && get_gametime() >= g_JmpDuckAt[id])
 			buttons |= IN_DUCK
+		// (a little steer onto the landing: the view along the flight, the strafe key toward it - the air move turns the
+		// flight by what a key that size gives a frame, no more)
+		new Float:side = 0.0, Float:v[3]
+		pev(id, pev_velocity, v)
+		new Float:hs = floatsqroot(v[0] * v[0] + v[1] * v[1])
+		if (g_AirTurn[id] != 0.0 && hs > 50.0)
+		{
+			new Float:ang[3]
+			get_uc(uc, UC_ViewAngles, ang)
+			ang[1] = floatatan2(v[1], v[0], degrees)
+			set_uc(uc, UC_ViewAngles, ang)
+			set_pev(id, pev_v_angle, ang)
+			new Float:aa = floatmax(get_cvar_float("sv_airaccelerate"), 1.0), Float:ft = floatmax(float(get_uc(uc, UC_Msec)) / 1000.0, 0.001)
+			side = floatmin(hs * floatabs(g_AirTurn[id]) * 0.0174533 / (aa * ft), 250.0)
+			if (g_AirTurn[id] > 0.0)
+				side = -side                         // (turning left: the left key)
+			buttons |= side > 0.0 ? IN_MOVERIGHT : IN_MOVELEFT
+		}
 		set_uc(uc, UC_Buttons, buttons)
 		set_uc(uc, UC_ForwardMove, 0.0)
-		set_uc(uc, UC_SideMove, 0.0)
+		set_uc(uc, UC_SideMove, side)
 		return FMRES_IGNORED
 	}
 	if (g_State[id] == BN_HOLD)
@@ -4253,6 +4407,7 @@ public fw_cmdstart(id, uc, seed)
 		set_uc(uc, UC_ForwardMove, 0.0)
 		set_uc(uc, UC_SideMove, 0.0)
 		set_uc(uc, UC_UpMove, 0.0)
+		apply_drive(id, uc)
 	}
 	else if (g_State[id] == BN_MOVING && !g_Released[id] && g_WpLad[id] >= 0 && g_W[id] < g_PathLen[id] && is_user_alive(id))
 	{
@@ -4307,8 +4462,13 @@ public fw_cmdstart(id, uc, seed)
 			set_uc(uc, UC_ForwardMove, fwd)
 			set_uc(uc, UC_SideMove, sidem)
 			set_uc(uc, UC_Buttons, (get_uc(uc, UC_Buttons) | IN_FORWARD) & ~(IN_JUMP | IN_BACK | IN_MOVELEFT | IN_MOVERIGHT | IN_DUCK))
+			if (onLad && get_gametime() < g_LadDuckUntil[id])
+				set_uc(uc, UC_Buttons, get_uc(uc, UC_Buttons) | IN_DUCK)
 			set_pev(id, pev_v_angle, ang)
 			set_pev(id, pev_angles, ang)
+			// (off its top or at its foot off it: the steering's own keys in this view - mount_down, the hop over a lip)
+			if (!onLad)
+				apply_drive(id, uc)
 		}
 	}
 	else if (g_State[id] == BN_MOVING && !g_Released[id] && is_user_alive(id) && pev(id, pev_movetype) == MOVETYPE_FLY && (g_StrayLad[id] = ladder_at_bot(id)) >= 0)
@@ -4336,26 +4496,7 @@ public fw_cmdstart(id, uc, seed)
 			set_uc(uc, UC_Buttons, get_uc(uc, UC_Buttons) | IN_DUCK)
 		// (the keys along the route, in the bot's own view frame; nothing pressed where the steering stops it - a
 		// ledge's edge)
-		if (cares(id, CARE_STEER) && now - g_WishAt[id] < 0.25 && pev(id, pev_movetype) != MOVETYPE_FLY && is_user_alive(id))
-		{
-			new Float:ang[3]
-			get_uc(uc, UC_ViewAngles, ang)
-			new Float:cy = floatcos(ang[1], degrees), Float:sy = floatsin(ang[1], degrees)
-			new Float:fwd = g_WishX[id] * cy + g_WishY[id] * sy
-			new Float:side = g_WishX[id] * sy - g_WishY[id] * cy
-			set_uc(uc, UC_ForwardMove, fwd)
-			set_uc(uc, UC_SideMove, side)
-			new buttons = get_uc(uc, UC_Buttons) & ~(IN_FORWARD | IN_BACK | IN_MOVELEFT | IN_MOVERIGHT)
-			if (fwd > 1.0)
-				buttons |= IN_FORWARD
-			else if (fwd < -1.0)
-				buttons |= IN_BACK
-			if (side > 1.0)
-				buttons |= IN_MOVERIGHT
-			else if (side < -1.0)
-				buttons |= IN_MOVELEFT
-			set_uc(uc, UC_Buttons, buttons)
-		}
+		// (the keys along the route: apply_drive, at the top)
 	}
 	if (g_pDebug && get_pcvar_num(g_pDebug))
 	{
@@ -4921,7 +5062,7 @@ public n_no_jump(plugin, params)
 public n_set_jumps(plugin, params)
 {
 	new id = get_param(1)
-	if (1 <= id <= 32)
+	if (1 <= id <= 32 && get_gametime() >= g_JtUntil[id])        // (not while botnav_jumptest has it)
 	{
 		g_JumpMode[id] = get_param(2)
 		g_JumpMax[id] = get_param(3)
@@ -5886,6 +6027,7 @@ public cmd_jumptest()
 	g_JumpMode[id] = 1
 	g_JumpMax[id] = 4
 	g_JumpSkill[id] = 3
+	g_JtUntil[id] = get_gametime() + 12.0
 	// ([maxspeed] [gravity] [skill]: a class's speed and gravity to try it with)
 	if (read_argc() > 3)
 	{

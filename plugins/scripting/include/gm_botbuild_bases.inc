@@ -112,6 +112,7 @@ new g_pSaved, g_pHard, g_pZTry, g_pDoors
 // each base's way in this round (DK_HARD unless drawn: a base made after the build's start keeps the hard door)
 enum { DK_HARD, DK_PLAIN, DK_CRAWL, DK_JUMP, DK_TOWER }
 new g_DoorKind[MAX_ACT]
+new Float:g_KeepTo[33][2], Float:g_KeepBack[33]          // (keep_in: a builder's step back onto its base's floor, by its keys)
 
 // ---- this round
 enum { I_TODO, I_SKIP }
@@ -2773,7 +2774,7 @@ bool:sb_taken(s, me = 0)
 	// (one at a time at its start: the next goes once the one ahead is a body or two along - people queue into a tunnel or
 	// over a sill one after another, not one in, then the next)
 	for (new p = 1; p <= MaxClients; p++)
-		if (g_RpBase[p] >= 0 && g_RpSlot[p] == s && g_RpW[p] < 10)
+		if (g_RpBase[p] >= 0 && g_RpSlot[p] == s && g_RpW[p] < (get_user_team(p) == USER_HUMAN ? 7 : 10))
 			return true
 	return false
 }
@@ -2842,7 +2843,8 @@ bool:sb_turn(id, s)
 	{
 		// (unless that one's still on its way and this one's here)
 		pev(w, pev_origin, p)
-		if ((g_RpBase[w] >= 0 && g_RpW[w] < 10) || (g_RpBase[w] < 0 && dist2d(p, g_SbP[i][0]) < 130.0))
+		// (close behind the one ahead, as people go in one after another - a body or so back, not once it's in)
+		if ((g_RpBase[w] >= 0 && g_RpW[w] < (i == TW_I ? 10 : 7)) || (g_RpBase[w] < 0 && dist2d(p, g_SbP[i][0]) < 130.0))
 			return false
 		pev(id, pev_origin, p)
 		if (dist2d(p, g_SbP[i][0]) > 150.0)
@@ -3028,13 +3030,15 @@ public sb_prethink(id)
 	{
 		new Float:to = p[j] + v[j] * 0.1
 		if (to < g_SbLo[i][j] + 2.0 || to > g_SbHi[i][j] - 2.0)
-		{
-			v[j] = 0.0
 			held = true
-		}
 	}
+	// (about to step off its floor: a step back toward its middle by its walk keys - as a player stops at an edge)
 	if (held)
-		set_pev(id, pev_velocity, v)
+	{
+		g_KeepTo[id][0] = (g_SbLo[i][0] + g_SbHi[i][0]) * 0.5
+		g_KeepTo[id][1] = (g_SbLo[i][1] + g_SbHi[i][1]) * 0.5
+		g_KeepBack[id] = get_gametime() + 0.25
+	}
 	return FMRES_IGNORED
 }
 
@@ -3073,11 +3077,11 @@ keep_in(id)
 	}
 	if (on_floor(k, p, 12.0))
 		return
-	pev(id, pev_velocity, v)
-	new Float:d = floatmax(1.0, dist2d(p, last[id]))
-	for (new i = 0; i < 2; i++)
-		v[i] = (last[id][i] - p[i]) / d * 180.0
-	set_pev(id, pev_velocity, v)
+	// (a step back onto it by its walk keys)
+	g_KeepTo[id][0] = last[id][0]
+	g_KeepTo[id][1] = last[id][1]
+	g_KeepBack[id] = get_gametime() + 0.25
+	#pragma unused v
 }
 
 // Over the floor of candidate base k, or that near it
@@ -4308,7 +4312,7 @@ bool:hd_choose(s, t)
 	new bool:crawl = g_DoorKind[s] == DK_CRAWL, Float:lidRoom = g_HdCeil[s] - (g_HdFloor[s] + CRAWL_LID)
 	for (new b = 0; b < g_BN; b++)
 	{
-		if (b == g_SbB[s][1 - t] || !sb_free(b, 0) || g_BSize[b][al] < gap * CELL + 8.0 || g_BSize[b][al] > 320.0 || g_BSize[b][ac] > 96.0
+		if (b == g_SbB[s][1 - t] || !sb_free(b, 0) || g_BTried[b] >= 2 || g_BSize[b][al] < gap * CELL + 8.0 || g_BSize[b][al] > 320.0 || g_BSize[b][ac] > 96.0
 			|| (t == 0 && !crawl && g_BSize[b][2] < 40.0) || (crawl && (g_BSize[b][2] < 20.0 || g_BSize[b][2] > lidRoom)))
 			continue
 		new Float:c[3]
@@ -4382,10 +4386,31 @@ bool:hd_due(Float:now)
 		return false
 	if (!g_HdTried[s])
 		return true
+	// (its sill still not in with 20 s of the build left and nobody bringing it: the door's left plain, now, and the
+	// builders go in by it - as players drop a door they've no block for, not fetch a far one to the end and leave it
+	// out of the door for the prep. aztec: "its blocks didn't get there", and the builders were still outside it)
+	if (left < 20.0 && g_SbBN[i] > 0 && !sb_placed(s, 0) && !sb_who(s, 0))
+	{
+		hd_give_up(s)
+		return false
+	}
 	for (new t = 0; t < g_SbBN[i]; t++)
-		if (!sb_placed(s, t) && !sb_who(s, t) && g_SbTries[s][t] < 4)
+		if (!sb_placed(s, t) && !sb_who(s, t) && g_SbTries[s][t] < 2)
 			return true
 	return false
+}
+
+// A hard, jump or crawl door given up in the build: its blocks home again, a plain doorway
+hd_give_up(s)
+{
+	new i = SB_MAX + s
+	hd_home(s, 1)
+	hd_home(s, 0)
+	g_SbBN[i] = 0
+	g_SbPN[i] = 0
+	g_HdLid[s] = false
+	log_amx("[botbuild] base %d: its %s given up in the build (%s), a plain door", g_Act[s], DK_NAME[g_DoorKind[s]][2], "its sill didn't come in time")
+	g_DoorKind[s] = DK_PLAIN
 }
 
 // pick_job's part: one of the two blocks of its base's hard door (false: the walls)
@@ -4402,10 +4427,20 @@ bool:hd_pick(id, Float:now)
 	}
 	for (new t = 0; t < g_SbBN[i]; t++)
 	{
-		if (sb_placed(s, t) || sb_who(s, t) || g_SbTries[s][t] >= 4)
+		if (sb_placed(s, t) || sb_who(s, t) || g_SbTries[s][t] >= 2)
 			continue
 		if (g_SbB[s][t] >= 0 && g_BState[g_SbB[s][t]] == B_TAKEN && !g_BBy[g_SbB[s][t]])
 			g_BState[g_SbB[s][t]] = B_FREE
+		// (a fetch of it that came to nothing: not that block again - the next handiest, as a player grabs another)
+		if (g_SbTries[s][t] >= 1 && g_SbB[s][t] >= 0)
+		{
+			g_BTried[g_SbB[s][t]] = 9
+			if (!hd_choose(s, t))
+			{
+				g_SbTries[s][t] = 9
+				continue
+			}
+		}
 		// (somebody's, or out of reach: another. The lid's place goes by the sill's)
 		if (!sb_free(g_SbB[s][t], id) && !hd_choose(s, t))
 		{
