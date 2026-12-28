@@ -1934,6 +1934,13 @@
     "fenceMissing": "Nu s-a putut pune îngrădirea jocului pe mașină ({{reason}}), așa că nu s-a făcut nimic în folderul serverului. Încearcă din nou.",
     "unclearAnswer": "Răspunsul mașinii nu a fost clar. Încearcă din nou."
   },
+  "gamevideo": {
+    "badSize": "Alege o rezoluție din listă.",
+    "couldntSave": "Nu s-a putut salva rezoluția ({{reason}}).",
+    "macInGame": "Pe Mac, schimbă rezoluția din Options › Video în joc.",
+    "nextStart": "Salvat. Jocul e deschis, așa că data viitoare pornește la {{w}} × {{h}}.",
+    "saved": "Salvat. Data viitoare jocul pornește la {{w}} × {{h}}."
+  },
   "goldsrc": {
     "sprwrite": {
       "addPicture": "Adaugă o imagine.",
@@ -2905,9 +2912,13 @@
       "crashedAtStart": "llama-server a dat crash la pornire ({{code}}), înainte să scrie ceva. Copiază diagnosticul din Setări pentru un raport de bug.",
       "downloadIsntFileLoner": "Descărcarea {{what}} nu e fișierul pe care îl așteaptă Loner-Strike (s-a schimbat la sursă), așa că nu a fost păstrată.",
       "filesMissing": "llama-server n-a putut porni: unul dintre fișierele lui lipsește sau e deteriorat ({{code}}). Poate l-a șters un antivirus: elimină modelul Conversației AI și descarcă-l din nou.",
+      "killedOutOfMemory": "llama-server a fost oprit de sistem ({{code}}), cel mai probabil pentru că calculatorul a rămas fără memorie. Închide alte programe sau alege modelul Ușor.",
       "llamaCppDownloadMissing": "Descărcării llama.cpp îi lipsește llama-server.",
+      "missingLibrary": "llama-server n-a putut porni: calculatorul ăsta n-are biblioteca de sistem {{lib}}. Instaleaz-o cu managerul de pachete al sistemului, apoi pornește din nou Conversația AI.",
+      "missingLibraryPackage": "llama-server n-a putut porni: calculatorul ăsta n-are biblioteca de sistem {{lib}} (pachetul ei se numește de obicei {{package}}). Instaleaz-o cu managerul de pachete al sistemului, apoi pornește din nou Conversația AI.",
       "outOfMemory": "llama-server a rămas fără memorie ({{code}}). Închide alte programe sau alege modelul Ușor.",
-      "stoppedUnexpectedly": "llama-server s-a oprit pe neașteptate ({{code}})."
+      "stoppedUnexpectedly": "llama-server s-a oprit pe neașteptate ({{code}}).",
+      "systemTooOld": "llama-server n-a putut porni: bibliotecile de sistem ale calculatorului sunt mai vechi decât are nevoie ({{version}}). Actualizează sistemul, apoi pornește din nou Conversația AI."
     },
     "smarterChatDoesntRun": "Conversația AI nu merge încă pe genul ăsta de calculator.",
     "tooSlowSoAWritten": "Prea lent, așa că s-ar folosi o replică scrisă.",
@@ -5153,6 +5164,24 @@
       "waypointTooBig": "Fișierul e prea mare ca să fie un fișier de waypointuri (maximum 2 MB)."
     },
     "internalError": "Ceva n-a mers bine în Loner-Strike.",
+    "jumps": {
+      "findStopped": "Căutarea de sărituri s-a oprit înainte să termine (a expirat timpul sau altă sarcină avea nevoie de slot).",
+      "findTooBig": "Nav-ul ăsta e prea mare sau prea stricat ca să se caute sărituri în el.",
+      "why": {
+        "ceiling": "Săritura lovește tavanul pe drum și cade prea scurt.",
+        "elsewhere": "Săritura aterizează în altă parte (un perete o deviază sau trece de aterizare).",
+        "noLandingArea": "Aterizarea nu e pe o zonă nav. Termină o legătură de săritură pe o zonă pe care merg boții.",
+        "noRoom": "Un jucător nu încape la desprindere (e în cale un perete sau un tavan jos).",
+        "noRunUp": "Nu e loc de elan până la desprindere: e ceva în spatele ei sau nu e podea.",
+        "noTakeoffArea": "Desprinderea nu e pe o zonă nav. Începe o legătură de săritură pe o zonă pe care merg boții.",
+        "nothingUnder": "Nu e nimic pe care să aterizeze pe drum: săritura cade pe lângă aterizare.",
+        "sameArea": "Desprinderea și aterizarea sunt pe aceeași zonă: boții merg deja pe acolo.",
+        "tooFar": "Prea departe: nici măcar un count jump nu ajunge până la aterizare.",
+        "tooTight": "Prea strâmt: aterizează de pe linia exactă, dar nu și de la câteva unități în lateral, așa că boții ar rata-o.",
+        "unreliable": "Aterizează doar de {{wins}} ori din 10 când elanul e puțin deviat (are nevoie de 8).",
+        "walkable": "Nav-ul leagă deja cele două zone, așa că jocul n-ar folosi o săritură acolo."
+      }
+    },
     "mapsource": {
       "couldntMakeTheRemixFolder": "Nu s-a putut crea folderul remixului ({{reason}}).",
       "couldntSaveTheRemix": "Nu s-a putut salva remixul ({{reason}}).",
@@ -5216,9 +5245,16 @@
         "markCrouch": "Marcheaz-o ca ghemuire",
         "removeLink": "Elimină legătura"
       },
+      "foundJumps": "Găsește sărituri: {{new}} legături noi; {{there}} erau deja și rămân cum sunt; {{out}} șterse de tine de mână rămân scoase.",
       "hidingSpotsWent_one": "{{count}} ascunziș din afara noii mărimi a dispărut.",
       "hidingSpotsWent_few": "{{count}} ascunzișuri din afara noii mărimi au dispărut.",
       "hidingSpotsWent_other": "{{count}} de ascunzișuri din afara noii mărimi au dispărut.",
+      "jumpNoShape": "Forma hărții n-a putut fi citită, așa că aici nu se pot încerca sărituri.",
+      "jumpPointsOff": "Desprinderea și aterizarea trebuie să fie puncte din hartă.",
+      "jumpsDropped": "{{dropped}} din cele {{had}} legături de săritură ale hărții nu se mai potrivesc cu nav-ul salvat și au fost scoase din {{file}} ({{kept}} păstrate). Folosește din nou Găsește sărituri pe harta asta ca să ai legături pentru zonele schimbate.",
+      "jumpsFull": "Harta asta are {{max}} legături de săritură, cele mai multe pe care le citește jocul.",
+      "jumpsNotSaved": "Nav-ul e salvat, dar legăturile de săritură ale hărții n-au putut fi actualizate ({{reason}}): unele pot arăta spre zonele greșite până când legăturile hărții sunt găsite din nou.",
+      "jumpsRemoved": "Niciuna din cele {{had}} legături de săritură ale hărții nu se potrivește cu nav-ul salvat, așa că {{file}} a fost pus deoparte ({{file}}.bak). Folosește din nou Găsește sărituri pe harta asta.",
       "knowledgeCameIsntNav": "Cunoștințele rezultate nu sunt pentru nav-ul ăsta. Încearcă din nou.",
       "knowledgeNotSaved": "Cunoștințele nu au putut fi salvate în folderul de hărți ({{reason}}).",
       "label": {
@@ -5239,6 +5275,11 @@
         "edits_one": "{{count}} editare",
         "edits_few": "{{count}} editări",
         "edits_other": "{{count}} de editări",
+        "jumpAdd": "Adăugare legătură de săritură {{from}} → {{to}}",
+        "jumpDelete": "Ștergere legătură de săritură {{from}} → {{to}}",
+        "jumpFind_one": "Găsește sărituri ({{count}} nouă)",
+        "jumpFind_few": "Găsește sărituri ({{count}} noi)",
+        "jumpFind_other": "Găsește sărituri ({{count}} de noi)",
         "link": "Legare {{first}} și {{second}}",
         "markArea": "Marcare zonă {{id}}: {{what}}",
         "markAreas_one": "Marcare {{count}} zonă: {{what}}",
@@ -5274,6 +5315,7 @@
       "noAreaNavMay": "Nav-ul ăsta nu are zona {{id}} (poate a fost ștearsă).",
       "noAreaUnderSpawns": "Nicio zonă nu e sub punctele de spawn ale hărții, așa că cea mai mare parte conectată a nav-ului e socotită harta principală.",
       "noFloorFlat": "Nu s-a găsit podeaua de sub ea, așa că e plată, la înălțimea la care ai desenat-o.",
+      "noJumpLink": "Nu există o legătură de săritură din zona {{from}} în {{to}} (poate a fost ștearsă).",
       "noNav": "Harta nu are încă fișier nav pentru boți. Joac-o o dată cu boți și jocul face unul, apoi repară-l aici.",
       "noSize": "Zona {{id}} nu are mărime",
       "noSizeHint": "Boții nu pot sta pe o zonă fără lățime. Șterge-o.",
@@ -5299,6 +5341,8 @@
         "angles": "Se calculează unghiurile de urmărit (3 din 4)",
         "cover": "Se calculează acoperirile (2 din 4)",
         "exposure": "Se calculează expunerea (4 din 4)",
+        "findJumps": "Se încearcă sărituri pe {{map}}",
+        "findJumpsDetail": "{{done}} din {{total}} goluri încercate",
         "loading": "Se încarcă harta ({{seconds}} s)",
         "prep": "Se pregătește un server ascuns",
         "prepFirst": "Se pregătește un server ascuns (prima dată descarcă serverul Valve, cam 1 GB)",

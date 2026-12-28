@@ -1934,6 +1934,13 @@
     "fenceMissing": "Não foi possível colocar a cerca do jogo na máquina ({{reason}}), então nada foi feito na pasta do servidor. Tente de novo.",
     "unclearAnswer": "A resposta da máquina não ficou clara. Tente de novo."
   },
+  "gamevideo": {
+    "badSize": "Escolha uma resolução da lista.",
+    "couldntSave": "Não foi possível salvar a resolução ({{reason}}).",
+    "macInGame": "No Mac, mude a resolução no Options › Video do jogo.",
+    "nextStart": "Salvo. O jogo está aberto, então ele inicia em {{w}} × {{h}} na próxima vez.",
+    "saved": "Salvo. O jogo inicia em {{w}} × {{h}} na próxima vez."
+  },
   "goldsrc": {
     "sprwrite": {
       "addPicture": "Adicione uma imagem.",
@@ -2905,9 +2912,13 @@
       "crashedAtStart": "O llama-server crashou ao iniciar ({{code}}), antes de escrever qualquer coisa. Copie o diagnóstico em Configurações para um relatório de bug.",
       "downloadIsntFileLoner": "O download de {{what}} não é o arquivo que o Loner-Strike espera (mudou na origem), então não foi mantido.",
       "filesMissing": "O llama-server não conseguiu iniciar: um dos arquivos dele está faltando ou danificado ({{code}}). Um antivírus pode tê-lo removido: remova o modelo da Conversa com IA e baixe de novo.",
+      "killedOutOfMemory": "O llama-server foi parado pelo sistema ({{code}}), muito provavelmente porque o computador ficou sem memória. Feche outros programas, ou escolha o modelo Leve.",
       "llamaCppDownloadMissing": "Falta o llama-server no download do llama.cpp.",
+      "missingLibrary": "O llama-server não conseguiu iniciar: este computador não tem a biblioteca do sistema {{lib}}. Instale-a com o gerenciador de pacotes do seu sistema e ligue a Conversa com IA de novo.",
+      "missingLibraryPackage": "O llama-server não conseguiu iniciar: este computador não tem a biblioteca do sistema {{lib}} (o pacote dela costuma se chamar {{package}}). Instale-a com o gerenciador de pacotes do seu sistema e ligue a Conversa com IA de novo.",
       "outOfMemory": "O llama-server ficou sem memória ({{code}}). Feche outros programas, ou escolha o modelo Leve.",
-      "stoppedUnexpectedly": "O llama-server parou inesperadamente ({{code}})."
+      "stoppedUnexpectedly": "O llama-server parou inesperadamente ({{code}}).",
+      "systemTooOld": "O llama-server não conseguiu iniciar: as bibliotecas do sistema deste computador são mais antigas do que ele precisa ({{version}}). Atualize o sistema e ligue a Conversa com IA de novo."
     },
     "smarterChatDoesntRun": "A Conversa com IA ainda não roda neste tipo de computador.",
     "tooSlowSoAWritten": "Lento demais, então seria usada uma fala pronta.",
@@ -5153,6 +5164,24 @@
       "waypointTooBig": "Esse arquivo é grande demais para ser um arquivo de waypoints (no máximo 2 MB)."
     },
     "internalError": "Algo deu errado do lado do Loner-Strike.",
+    "jumps": {
+      "findStopped": "A busca de pulos parou antes de terminar (o tempo acabou ou outro trabalho precisou da vaga).",
+      "findTooBig": "Este nav é grande demais ou está danificado demais para buscar pulos.",
+      "why": {
+        "ceiling": "O pulo bate no teto no caminho e cai antes.",
+        "elsewhere": "O pulo cai em outro lugar (uma parede desvia ele, ou ele passa do pouso).",
+        "noLandingArea": "O pouso não está numa área do nav. Termine uma ligação de pulo numa área por onde os bots andam.",
+        "noRoom": "Um jogador não cabe na saída (uma parede ou um teto baixo está no caminho).",
+        "noRunUp": "Não há espaço para pegar embalo até a saída: tem algo atrás dela, ou não tem chão.",
+        "noTakeoffArea": "A saída não está numa área do nav. Comece uma ligação de pulo numa área por onde os bots andam.",
+        "nothingUnder": "Não há onde cair no caminho: o pulo cai além do pouso.",
+        "sameArea": "A saída e o pouso estão na mesma área: os bots já andam por ali.",
+        "tooFar": "Longe demais: até um count jump cai antes do pouso.",
+        "tooTight": "Apertado demais: cai certo saindo da linha exata, mas não saindo de algumas unidades para o lado, então os bots errariam.",
+        "unreliable": "Só cai certo {{wins}} de 10 vezes quando o embalo está um pouco torto (precisa de 8).",
+        "walkable": "O nav já liga essas duas áreas, então o jogo não usaria um pulo ali."
+      }
+    },
     "mapsource": {
       "couldntMakeTheRemixFolder": "Não foi possível criar a pasta do remix ({{reason}}).",
       "couldntSaveTheRemix": "Não foi possível salvar o remix ({{reason}}).",
@@ -5216,9 +5245,16 @@
         "markCrouch": "Marcar como agachar",
         "removeLink": "Remover a ligação"
       },
+      "foundJumps": "Achar pulos: {{new}} ligações novas; {{there}} já existiam e ficam como estão; {{out}} que você excluiu na mão continuam fora.",
       "hidingSpotsWent_one": "{{count}} esconderijo fora do novo tamanho foi removido.",
       "hidingSpotsWent_many": "{{count}} esconderijos fora do novo tamanho foram removidos.",
       "hidingSpotsWent_other": "{{count}} esconderijos fora do novo tamanho foram removidos.",
+      "jumpNoShape": "Não foi possível ler a forma do mapa, então não dá para testar pulos aqui.",
+      "jumpPointsOff": "A saída e o pouso precisam ser pontos dentro do mapa.",
+      "jumpsDropped": "{{dropped}} das {{had}} ligações de pulo do mapa não servem mais para o nav salvo e foram tiradas de {{file}} ({{kept}} mantidas). Use Achar pulos neste mapa de novo para ter ligações nas áreas alteradas.",
+      "jumpsFull": "Este mapa tem {{max}} ligações de pulo, o máximo que o jogo lê.",
+      "jumpsNotSaved": "O nav foi salvo, mas não foi possível atualizar as ligações de pulo do mapa ({{reason}}): algumas podem apontar para as áreas erradas até as ligações do mapa serem achadas de novo.",
+      "jumpsRemoved": "Nenhuma das {{had}} ligações de pulo do mapa serve para o nav salvo, então {{file}} foi deixado de lado ({{file}}.bak). Use Achar pulos neste mapa de novo.",
       "knowledgeCameIsntNav": "O conhecimento gerado não é deste nav. Tente de novo.",
       "knowledgeNotSaved": "Não foi possível salvar o conhecimento na pasta de mapas ({{reason}}).",
       "label": {
@@ -5239,16 +5275,21 @@
         "edits_one": "{{count}} edição",
         "edits_many": "{{count}} edições",
         "edits_other": "{{count}} edições",
+        "jumpAdd": "Adicionar ligação de pulo {{from}} → {{to}}",
+        "jumpDelete": "Excluir ligação de pulo {{from}} → {{to}}",
+        "jumpFind_one": "Achar pulos ({{count}} nova)",
+        "jumpFind_many": "Achar pulos ({{count}} novas)",
+        "jumpFind_other": "Achar pulos ({{count}} novas)",
         "link": "Ligar {{first}} e {{second}}",
         "markArea": "Marcar a área {{id}}: {{what}}",
         "markAreas_one": "Marcar {{count}} área: {{what}}",
         "markAreas_many": "Marcar {{count}} áreas: {{what}}",
         "markAreas_other": "Marcar {{count}} áreas: {{what}}",
         "move": "Mover a área {{id}}",
-        "nameArea": "Dar o nome {{place}} à área {{id}}",
-        "nameAreas_one": "Dar o nome {{place}} a {{count}} área",
-        "nameAreas_many": "Dar o nome {{place}} a {{count}} áreas",
-        "nameAreas_other": "Dar o nome {{place}} a {{count}} áreas",
+        "nameArea": "Dar nome à área {{id}}: {{place}}",
+        "nameAreas_one": "Dar nome a {{count}} área: {{place}}",
+        "nameAreas_many": "Dar nome a {{count}} áreas: {{place}}",
+        "nameAreas_other": "Dar nome a {{count}} áreas: {{place}}",
         "resize": "Redimensionar a área {{id}}",
         "unlink": "Desligar {{first}} e {{second}}",
         "unlinkOneWay": "Desligar {{first}} → {{second}}",
@@ -5274,6 +5315,7 @@
       "noAreaNavMay": "Não existe a área {{id}} neste nav (ela pode ter sido excluída).",
       "noAreaUnderSpawns": "Nenhuma área está sob os pontos de spawn deste mapa, então a maior parte conectada do nav conta como o mapa principal.",
       "noFloorFlat": "Não foi possível achar o chão embaixo dela, então ela fica plana na altura em que você desenhou.",
+      "noJumpLink": "Não há ligação de pulo da área {{from}} para a {{to}} (ela pode ter sido excluída).",
       "noNav": "Este mapa ainda não tem arquivo nav dos bots. Jogue-o uma vez com bots e o jogo cria um; depois corrija aqui.",
       "noSize": "A área {{id}} não tem tamanho",
       "noSizeHint": "Os bots não conseguem ficar numa área sem largura. Exclua-a.",
@@ -5299,6 +5341,8 @@
         "angles": "Calculando os ângulos para vigiar (3 de 4)",
         "cover": "Calculando as coberturas (2 de 4)",
         "exposure": "Calculando a exposição (4 de 4)",
+        "findJumps": "Testando pulos em {{map}}",
+        "findJumpsDetail": "{{done}} de {{total}} vãos testados",
         "loading": "Carregando o mapa ({{seconds}} s)",
         "prep": "Preparando um servidor oculto",
         "prepFirst": "Preparando um servidor oculto (na primeira vez baixa o servidor da Valve, cerca de 1 GB)",

@@ -1034,7 +1034,7 @@
     "needHostSteam": "Com um endereço do jogo definido, o servidor da noite reconhece-te pelo SteamID, e a Steam deste computador não o indica. Inicia sessão na Steam, ou apaga o endereço do jogo.",
     "needServer": "As noites co-op jogam-se no servidor oculto: a «Simulação dos jogos» em «Rápida» não o corre. Muda primeiro a «Simulação dos jogos» para outro nível.",
     "newCertificate": "O Loner-Strike de {{host}} tem um certificado de segurança novo desde que entraste (foi configurado outra vez, ou o endereço agora é de outra pessoa). Pede-lhe um convite novo.",
-    "noCard": "Essa noite não tem tabela final.",
+    "noCard": "Essa noite não tem cartão nas «Tabelas finais».",
     "noNight": "Não há nenhuma noite co-op a decorrer agora. O anfitrião começa-a depois da verificação de prontos.",
     "noNightHost": "Não há nenhuma noite co-op a decorrer agora.",
     "noOwnSteam": "A Steam não indicou o teu SteamID. Inicia a Steam, inicia sessão e tenta novamente.",
@@ -1873,6 +1873,13 @@
   "gamelimits": {
     "fenceMissing": "Não foi possível pôr a vedação do jogo na máquina ({{reason}}), por isso não foi feito nada na pasta do servidor. Tenta novamente.",
     "unclearAnswer": "A resposta da máquina não foi clara. Tenta novamente."
+  },
+  "gamevideo": {
+    "badSize": "Escolhe uma resolução da lista.",
+    "couldntSave": "Não foi possível guardar a resolução ({{reason}}).",
+    "macInGame": "Num Mac, muda a resolução em Options › Video no jogo.",
+    "nextStart": "Guardado. O jogo está aberto, por isso arranca em {{w}} × {{h}} da próxima vez.",
+    "saved": "Guardado. O jogo arranca em {{w}} × {{h}} da próxima vez."
   },
   "goldsrc": {
     "sprwrite": {
@@ -2817,9 +2824,13 @@
       "crashedAtStart": "O llama-server foi abaixo ao arrancar ({{code}}), antes de escrever alguma coisa. Copia os diagnósticos em «Definições» para um relatório de erro.",
       "downloadIsntFileLoner": "A transferência de {{what}} não é o ficheiro que o Loner-Strike espera (mudou na origem), por isso não foi mantida.",
       "filesMissing": "O llama-server não conseguiu arrancar: falta um dos ficheiros dele ou está danificado ({{code}}). Um antivírus pode tê-lo removido: remove o modelo da Conversa com IA e transfere-o outra vez.",
+      "killedOutOfMemory": "O llama-server foi parado pelo sistema ({{code}}), muito provavelmente porque o computador ficou sem memória. Fecha outros programas, ou escolhe o modelo «Leve».",
       "llamaCppDownloadMissing": "Falta o llama-server na transferência do llama.cpp.",
+      "missingLibrary": "O llama-server não conseguiu arrancar: este computador não tem a biblioteca de sistema {{lib}}. Instala-a com o gestor de pacotes do teu sistema e volta a ligar a Conversa com IA.",
+      "missingLibraryPackage": "O llama-server não conseguiu arrancar: este computador não tem a biblioteca de sistema {{lib}} (o pacote costuma chamar-se {{package}}). Instala-a com o gestor de pacotes do teu sistema e volta a ligar a Conversa com IA.",
       "outOfMemory": "O llama-server ficou sem memória ({{code}}). Fecha outros programas, ou escolhe o modelo «Leve».",
-      "stoppedUnexpectedly": "O llama-server parou inesperadamente ({{code}})."
+      "stoppedUnexpectedly": "O llama-server parou inesperadamente ({{code}}).",
+      "systemTooOld": "O llama-server não conseguiu arrancar: as bibliotecas de sistema deste computador são mais antigas do que ele precisa ({{version}}). Atualiza o sistema e volta a ligar a Conversa com IA."
     },
     "smarterChatDoesntRun": "A Conversa com IA ainda não corre neste tipo de computador.",
     "tooSlowSoAWritten": "Demasiado lento, por isso seria usada uma frase escrita.",
@@ -4979,6 +4990,24 @@
       "waypointTooBig": "Esse ficheiro é demasiado grande para ser um ficheiro de waypoints (máximo 2 MB)."
     },
     "internalError": "Algo correu mal do lado do Loner-Strike.",
+    "jumps": {
+      "findStopped": "A procura de saltos parou antes de acabar (o tempo esgotou-se ou outro trabalho precisou da vaga).",
+      "findTooBig": "Este nav é demasiado grande ou está demasiado danificado para procurar saltos.",
+      "why": {
+        "ceiling": "O salto bate no teto pelo caminho e fica curto.",
+        "elsewhere": "O salto aterra noutro sítio (uma parede desvia-o, ou passa da aterragem).",
+        "noLandingArea": "A aterragem não está numa área do nav. Acaba uma ligação de salto numa área por onde os bots andam.",
+        "noRoom": "Um jogador não cabe na partida (uma parede ou um teto baixo está no caminho).",
+        "noRunUp": "Não há espaço para tomar balanço até à partida: há algo atrás dela, ou não há chão.",
+        "noTakeoffArea": "A partida não está numa área do nav. Começa uma ligação de salto numa área por onde os bots andam.",
+        "nothingUnder": "Não há onde aterrar pelo caminho: o salto cai para lá da aterragem.",
+        "sameArea": "A partida e a aterragem estão na mesma área: os bots já andam por ali.",
+        "tooFar": "Demasiado longe: até um count jump fica curto da aterragem.",
+        "tooTight": "Demasiado apertado: aterra a partir da linha exata, mas não de algumas unidades para o lado, por isso os bots falhariam.",
+        "unreliable": "Só aterra bem {{wins}} em 10 vezes quando o balanço está um pouco desviado (precisa de 8).",
+        "walkable": "O nav já liga essas duas áreas, por isso o jogo não usaria um salto ali."
+      }
+    },
     "mapsource": {
       "couldntMakeTheRemixFolder": "Não foi possível criar a pasta do remix ({{reason}}).",
       "couldntSaveTheRemix": "Não foi possível guardar o remix ({{reason}}).",
@@ -5040,8 +5069,15 @@
         "markCrouch": "Marcar como agachar",
         "removeLink": "Remover a ligação"
       },
+      "foundJumps": "Procurar saltos: {{new}} ligações novas; {{there}} já lá estavam e ficam como estão; {{out}} que eliminaste à mão continuam fora.",
       "hidingSpotsWent_one": "{{count}} esconderijo fora do tamanho novo desapareceu.",
       "hidingSpotsWent_other": "{{count}} esconderijos fora do tamanho novo desapareceram.",
+      "jumpNoShape": "Não foi possível ler a forma do mapa, por isso não dá para testar saltos aqui.",
+      "jumpPointsOff": "A partida e a aterragem têm de ser pontos dentro do mapa.",
+      "jumpsDropped": "{{dropped}} das {{had}} ligações de salto do mapa já não encaixam no nav guardado e foram retiradas de {{file}} ({{kept}} mantidas). Volta a usar Procurar saltos neste mapa para ter ligações nas áreas alteradas.",
+      "jumpsFull": "Este mapa tem {{max}} ligações de salto, o máximo que o jogo lê.",
+      "jumpsNotSaved": "O nav foi guardado, mas não foi possível atualizar as ligações de salto do mapa ({{reason}}): algumas podem apontar para as áreas erradas até as ligações do mapa serem encontradas de novo.",
+      "jumpsRemoved": "Nenhuma das {{had}} ligações de salto do mapa encaixa no nav guardado, por isso {{file}} foi posto de lado ({{file}}.bak). Volta a usar Procurar saltos neste mapa.",
       "knowledgeCameIsntNav": "O conhecimento gerado não é para este nav. Tenta novamente.",
       "knowledgeNotSaved": "Não foi possível guardar o conhecimento na pasta de mapas ({{reason}}).",
       "label": {
@@ -5058,6 +5094,10 @@
         "drop": "Queda de sentido único de {{first}} para {{second}}",
         "edits_one": "{{count}} edição",
         "edits_other": "{{count}} edições",
+        "jumpAdd": "Adicionar ligação de salto {{from}} → {{to}}",
+        "jumpDelete": "Eliminar ligação de salto {{from}} → {{to}}",
+        "jumpFind_one": "Procurar saltos ({{count}} nova)",
+        "jumpFind_other": "Procurar saltos ({{count}} novas)",
         "link": "Ligar {{first}} e {{second}}",
         "markArea": "Marcar a área {{id}}: {{what}}",
         "markAreas_one": "Marcar {{count}} área: {{what}}",
@@ -5090,6 +5130,7 @@
       "noAreaNavMay": "Não existe a área {{id}} neste nav (pode ter sido eliminada).",
       "noAreaUnderSpawns": "Não há nenhuma área por baixo dos pontos de spawn deste mapa, por isso a maior parte ligada do nav conta como o mapa principal.",
       "noFloorFlat": "Não foi possível encontrar o chão por baixo, por isso fica plana à altura a que a desenhaste.",
+      "noJumpLink": "Não há ligação de salto da área {{from}} para a {{to}} (pode ter sido eliminada).",
       "noNav": "Este mapa ainda não tem ficheiro de nav dos bots. Joga-o uma vez com bots e o jogo cria um; depois corrige-o aqui.",
       "noSize": "A área {{id}} não tem tamanho",
       "noSizeHint": "Os bots não conseguem estar numa área sem largura. Elimina-a.",
@@ -5115,6 +5156,8 @@
         "angles": "A calcular os ângulos a vigiar (3 de 4)",
         "cover": "A calcular as coberturas (2 de 4)",
         "exposure": "A calcular a exposição (4 de 4)",
+        "findJumps": "A testar saltos em {{map}}",
+        "findJumpsDetail": "{{done}} de {{total}} buracos testados",
         "loading": "A carregar o mapa ({{seconds}} s)",
         "prep": "A preparar um servidor oculto",
         "prepFirst": "A preparar um servidor oculto (da primeira vez transfere o servidor da Valve, cerca de 1 GB)",
