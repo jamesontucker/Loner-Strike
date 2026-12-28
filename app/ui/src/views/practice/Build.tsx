@@ -15,7 +15,7 @@ import { ANY, kindLabel, MapSelect, PQ, useStart } from "./shared";
 async function mapPicture(map: string): Promise<string | undefined> {
   if (map === ANY) return undefined;
   try {
-    const r = await fetch(`/thumb/${encodeURIComponent(map)}.png`);
+    const r = await fetch(`/thumb/${encodeURIComponent(map)}.png`, { credentials: "same-origin", headers: { "X-Panel": "1" } });
     if (!r.ok) return undefined;
     const b = await r.blob();
     const url = await new Promise<string>((ok, bad) => {

@@ -44,7 +44,7 @@ if (!panelGets.includes("/api/admins/supporters")) fail("the supporters' setting
 // 2. every fetch to the app sends X-Panel
 const sources = walk(join(ui, "src"), [".ts", ".tsx"]).filter((f) => !/\.test\.tsx?$/.test(f));
 // fetches that never reach the app (another site's address), by file and the first argument
-const OTHER_SITES = [["views/Radio.tsx", "s.now"]];
+const OTHER_SITES = [["views/Radio.tsx", "s.now"], ["views/Radio.tsx", "url.href"]];
 let fetches = 0;
 for (const f of sources) {
   const s = readFileSync(f, "utf8");

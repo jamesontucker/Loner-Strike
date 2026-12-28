@@ -42,7 +42,7 @@ export class SoundPlayer {
       f = (async () => {
         try {
           ctx ??= new AudioContext();
-          const r = await fetch(url);
+          const r = await fetch(url, { credentials: "same-origin", headers: { "X-Panel": "1" } });
           if (!r.ok) return null;
           return await ctx.decodeAudioData(await r.arrayBuffer());
         } catch {
