@@ -6361,6 +6361,7 @@ public fw_cmdstart(id, uc, seed)
 		g_LastVel[id][1] = v[1]
 		if (esc_cmd(id, uc))
 			return FMRES_IGNORED
+		watch_look(id, uc)
 	}
 	// (on a way in: its own keys, sb_cmdstart)
 	if (g_RpBase[id] >= 0 || get_gametime() < g_RpBackUntil[id] || straight_in_cmd(id, uc))
@@ -7837,6 +7838,9 @@ overrun_check(k, inside, const Float:hole[3], Float:now)
 // builder of the base alive with a clear line to it and looking within 60 degrees of it (the door's mouth; a tower's
 // stair head). Counted at 0.5 s steps, said at the round's end
 new Float:g_WatchNear[MAX_ACT], Float:g_WatchBlind[MAX_ACT], Float:g_WatchAt[MAX_ACT]
+// (who keeps an eye on each base's way in while nothing's in sight: a door holder not reloading, else the builder inside
+// nearest it - as players do, one of them on the door while the others reload or look about; and the spot)
+new g_Watcher[MAX_ACT], Float:g_WatchPt[MAX_ACT][3]
 watch_check(k, Float:now)
 {
 	if (!(g_ReleaseAt > g_PrepAt && now > g_ReleaseAt + 3.0))
@@ -7859,6 +7863,27 @@ watch_check(k, Float:now)
 		return
 	new Float:dt = g_WatchAt[g_S] > 0.0 ? floatmin(now - g_WatchAt[g_S], 1.0) : 0.5
 	g_WatchAt[g_S] = now
+	vec_copy(at, g_WatchPt[g_S])
+	{
+		new best, Float:bd = 9999.0, Float:q[3], bool:holder
+		for (new id = 1; id <= MaxClients; id++)
+		{
+			if (!human_bot(id) || g_BotBase[id] != g_S || esc_on(id) || bot_reloading(id))
+				continue
+			pev(id, pev_origin, q)
+			if (!base_near(k, q) && !(g_TwSlot == g_S && tw_on(id)))
+				continue
+			new Float:d = get_distance_f(q, at)
+			// (a door holder first, the nearest of them)
+			if ((g_DoorHold[id] && !holder) || ((g_DoorHold[id] || !holder) && d < bd))
+			{
+				holder = holder || g_DoorHold[id]
+				bd = d
+				best = id
+			}
+		}
+		g_Watcher[g_S] = best
+	}
 	new Float:p[3], bool:near
 	for (new z = 1; z <= MaxClients && !near; z++)
 		if (is_user_alive(z) && get_user_team(z) == USER_ZOMBIE)
@@ -7883,6 +7908,50 @@ watch_check(k, Float:now)
 			return
 	}
 	g_WatchBlind[g_S] += dt
+}
+
+// Reloading just now (its gun's reload under way)
+bool:bot_reloading(id)
+{
+	new wpn = get_pdata_cbase(id, 373, 5)
+	return wpn > 0 && pev_valid(wpn) && get_pdata_int(wpn, 54, 4) != 0
+}
+
+// The watcher's eyes on its base's way in, by its view keys, when it sees no zombie and isn't firing (a look round now
+// and then, a second in seven) - its brain has every say once one's in sight
+watch_look(id, uc)
+{
+	if (!g_ActN || !bb_game() || g_BotBase[id] >= g_ActN || g_Watcher[g_BotBase[id]] != id || g_ReleaseAt <= g_PrepAt)
+		return
+	if (get_uc(uc, UC_Buttons) & IN_ATTACK)
+		return
+	new Float:now = get_gametime()
+	if (floatfract(now / 7.0) > 0.86)
+		return
+	new Float:me[3], Float:zp[3]
+	pev(id, pev_origin, me)
+	for (new z = 1; z <= MaxClients; z++)
+		if (is_user_alive(z) && get_user_team(z) == USER_ZOMBIE)
+		{
+			pev(z, pev_origin, zp)
+			if (get_distance_f(me, zp) < 1500.0 && sees(id, zp, z))
+				return
+		}
+	new Float:va[3], Float:eye[3], Float:ofs[3], sl = g_BotBase[id]
+	get_uc(uc, UC_ViewAngles, va)
+	pev(id, pev_view_ofs, ofs)
+	eye[0] = me[0] + ofs[0]; eye[1] = me[1] + ofs[1]; eye[2] = me[2] + ofs[2]
+	new Float:wy = floatatan2(g_WatchPt[sl][1] - eye[1], g_WatchPt[sl][0] - eye[0], degrees)
+	new Float:wp = -floatatan2(g_WatchPt[sl][2] - eye[2], dist2d(eye, g_WatchPt[sl]), degrees)
+	new Float:dy = wy - va[1]
+	while (dy > 180.0) dy -= 360.0
+	while (dy < -180.0) dy += 360.0
+	va[1] += floatclamp(dy, -9.0, 9.0)
+	va[0] += floatclamp(wp - va[0], -6.0, 6.0)
+	set_uc(uc, UC_ViewAngles, va)
+	set_pev(id, pev_v_angle, va)
+	va[0] /= -3.0
+	set_pev(id, pev_angles, va)
 }
 
 watch_note()
