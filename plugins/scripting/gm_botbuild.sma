@@ -6334,6 +6334,9 @@ public fw_postthink(id)
 // lids, and the brain's crouch after a builder it had knifed in the doorway, with no roll made): no jump nor crouch there
 public fw_cmdstart_last(id, uc, seed)
 {
+	// (test 3 of the climbs: the builders hold fire and knife alike, after every plugin's keys)
+	if (g_TestHold && id >= 1 && id <= 32 && is_user_alive(id) && get_user_team(id) == USER_HUMAN)
+		set_uc(uc, UC_Buttons, get_uc(uc, UC_Buttons) & ~(IN_ATTACK | IN_ATTACK2))
 	if (id >= 1 && id <= 32 && is_user_bot(id) && is_user_alive(id) && get_user_team(id) == USER_ZOMBIE && g_RpBase[id] < 0 && z_door_held(id))
 	{
 		set_uc(uc, UC_Buttons, get_uc(uc, UC_Buttons) & ~(IN_JUMP | IN_DUCK))
