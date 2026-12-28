@@ -1356,7 +1356,7 @@
   "bb_bot_damage": {
     "name": "Botu būvētāju bojājumi",
     "options": {
-      "0": "1x",
+      "0": "Izsl.",
       "1": "1,5x",
       "2": "2,5x",
       "3": "4x"
@@ -1392,6 +1392,25 @@
     "options": {
       "0": "Iesl.",
       "1": "Izsl."
+    }
+  },
+  "gm_botbuild_doors": {
+    "name": "Ieeja botu bāzēs",
+    "options": {
+      "0": "Jaukti",
+      "1": "Grūtas durvis",
+      "2": "Vienkāršas spraugas",
+      "3": "Rāpšanās durvis",
+      "4": "Lēciena durvis",
+      "5": "Torņi"
+    }
+  },
+  "gm_botbuild_layered": {
+    "name": "Botu bāzu otrās sienas",
+    "options": {
+      "0": "Dažreiz",
+      "1": "Nekad",
+      "2": "Vienmēr"
     }
   },
   "bb_unlocks": {

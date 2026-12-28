@@ -1356,7 +1356,7 @@
   "bb_bot_damage": {
     "name": "Damage builder bot",
     "options": {
-      "0": "1x",
+      "0": "Nonaktif",
       "1": "1,5x",
       "2": "2,5x",
       "3": "4x"
@@ -1392,6 +1392,25 @@
     "options": {
       "0": "Aktif",
       "1": "Nonaktif"
+    }
+  },
+  "gm_botbuild_doors": {
+    "name": "Jalan masuk base bot",
+    "options": {
+      "0": "Campur",
+      "1": "Pintu sulit",
+      "2": "Celah biasa",
+      "3": "Pintu merangkak",
+      "4": "Pintu lompat",
+      "5": "Menara"
+    }
+  },
+  "gm_botbuild_layered": {
+    "name": "Dinding kedua base bot",
+    "options": {
+      "0": "Kadang",
+      "1": "Tidak pernah",
+      "2": "Selalu"
     }
   },
   "bb_unlocks": {

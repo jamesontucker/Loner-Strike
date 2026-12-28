@@ -1356,7 +1356,7 @@
   "bb_bot_damage": {
     "name": "Botbyggarnas skada",
     "options": {
-      "0": "1x",
+      "0": "Av",
       "1": "1,5x",
       "2": "2,5x",
       "3": "4x"
@@ -1392,6 +1392,25 @@
     "options": {
       "0": "På",
       "1": "Av"
+    }
+  },
+  "gm_botbuild_doors": {
+    "name": "Ingång till botbaser",
+    "options": {
+      "0": "Blandat",
+      "1": "Svåra dörrar",
+      "2": "Vanliga glipor",
+      "3": "Krypdörrar",
+      "4": "Hoppdörrar",
+      "5": "Torn"
+    }
+  },
+  "gm_botbuild_layered": {
+    "name": "Andra väggar i botbaser",
+    "options": {
+      "0": "Ibland",
+      "1": "Aldrig",
+      "2": "Alltid"
     }
   },
   "bb_unlocks": {

@@ -1356,7 +1356,7 @@
   "bb_bot_damage": {
     "name": "Dégâts des bots constructeurs",
     "options": {
-      "0": "1x",
+      "0": "Désactivé",
       "1": "1,5x",
       "2": "2,5x",
       "3": "4x"
@@ -1392,6 +1392,25 @@
     "options": {
       "0": "Activé",
       "1": "Désactivé"
+    }
+  },
+  "gm_botbuild_doors": {
+    "name": "Entrée des bases des bots",
+    "options": {
+      "0": "Mixte",
+      "1": "Portes dures",
+      "2": "Simples trous",
+      "3": "Portes à ramper",
+      "4": "Portes à sauter",
+      "5": "Tours"
+    }
+  },
+  "gm_botbuild_layered": {
+    "name": "Seconds murs des bases des bots",
+    "options": {
+      "0": "Parfois",
+      "1": "Jamais",
+      "2": "Toujours"
     }
   },
   "bb_unlocks": {

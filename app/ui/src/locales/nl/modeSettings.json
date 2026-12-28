@@ -1356,7 +1356,7 @@
   "bb_bot_damage": {
     "name": "Schade van botbouwers",
     "options": {
-      "0": "1x",
+      "0": "Uit",
       "1": "1,5x",
       "2": "2,5x",
       "3": "4x"
@@ -1392,6 +1392,25 @@
     "options": {
       "0": "Aan",
       "1": "Uit"
+    }
+  },
+  "gm_botbuild_doors": {
+    "name": "Ingang van botbases",
+    "options": {
+      "0": "Gemengd",
+      "1": "Moeilijke deuren",
+      "2": "Gewone gaten",
+      "3": "Kruipdeuren",
+      "4": "Springdeuren",
+      "5": "Torens"
+    }
+  },
+  "gm_botbuild_layered": {
+    "name": "Tweede muren van botbases",
+    "options": {
+      "0": "Soms",
+      "1": "Nooit",
+      "2": "Altijd"
     }
   },
   "bb_unlocks": {

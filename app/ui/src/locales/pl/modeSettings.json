@@ -1356,7 +1356,7 @@
   "bb_bot_damage": {
     "name": "Obrażenia botów-budowniczych",
     "options": {
-      "0": "1x",
+      "0": "Wył.",
       "1": "1,5x",
       "2": "2,5x",
       "3": "4x"
@@ -1392,6 +1392,25 @@
     "options": {
       "0": "Wł.",
       "1": "Wył."
+    }
+  },
+  "gm_botbuild_doors": {
+    "name": "Wejście do baz botów",
+    "options": {
+      "0": "Mieszane",
+      "1": "Trudne drzwi",
+      "2": "Zwykłe szczeliny",
+      "3": "Drzwi do czołgania",
+      "4": "Drzwi do skoku",
+      "5": "Wieże"
+    }
+  },
+  "gm_botbuild_layered": {
+    "name": "Drugie ściany baz botów",
+    "options": {
+      "0": "Czasem",
+      "1": "Nigdy",
+      "2": "Zawsze"
     }
   },
   "bb_unlocks": {

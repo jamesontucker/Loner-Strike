@@ -1356,7 +1356,7 @@
   "bb_bot_damage": {
     "name": "Schaden der Bot-Builder",
     "options": {
-      "0": "1x",
+      "0": "Aus",
       "1": "1,5x",
       "2": "2,5x",
       "3": "4x"
@@ -1392,6 +1392,25 @@
     "options": {
       "0": "An",
       "1": "Aus"
+    }
+  },
+  "gm_botbuild_doors": {
+    "name": "Eingang der Bot-Basen",
+    "options": {
+      "0": "Gemischt",
+      "1": "Harte Türen",
+      "2": "Einfache Lücken",
+      "3": "Kriechtüren",
+      "4": "Sprungtüren",
+      "5": "Türme"
+    }
+  },
+  "gm_botbuild_layered": {
+    "name": "Zweite Mauern der Bot-Basen",
+    "options": {
+      "0": "Manchmal",
+      "1": "Nie",
+      "2": "Immer"
     }
   },
   "bb_unlocks": {

@@ -1356,7 +1356,7 @@
   "bb_bot_damage": {
     "name": "Bot qurucunun zərəri",
     "options": {
-      "0": "1x",
+      "0": "Bağlı",
       "1": "1,5x",
       "2": "2,5x",
       "3": "4x"
@@ -1392,6 +1392,25 @@
     "options": {
       "0": "Açıq",
       "1": "Bağlı"
+    }
+  },
+  "gm_botbuild_doors": {
+    "name": "Bot bazalarına giriş",
+    "options": {
+      "0": "Qarışıq",
+      "1": "Çətin qapılar",
+      "2": "Sadə boşluqlar",
+      "3": "Sürünmə qapıları",
+      "4": "Tullanma qapıları",
+      "5": "Qüllələr"
+    }
+  },
+  "gm_botbuild_layered": {
+    "name": "Bot bazalarının ikinci divarları",
+    "options": {
+      "0": "Bəzən",
+      "1": "Heç vaxt",
+      "2": "Həmişə"
     }
   },
   "bb_unlocks": {

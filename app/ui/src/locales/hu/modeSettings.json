@@ -1356,7 +1356,7 @@
   "bb_bot_damage": {
     "name": "Botépítők sebzése",
     "options": {
-      "0": "1x",
+      "0": "Ki",
       "1": "1,5x",
       "2": "2,5x",
       "3": "4x"
@@ -1392,6 +1392,25 @@
     "options": {
       "0": "Be",
       "1": "Ki"
+    }
+  },
+  "gm_botbuild_doors": {
+    "name": "Botbázisok bejárata",
+    "options": {
+      "0": "Vegyes",
+      "1": "Nehéz ajtók",
+      "2": "Sima rések",
+      "3": "Kúszóajtók",
+      "4": "Ugróajtók",
+      "5": "Tornyok"
+    }
+  },
+  "gm_botbuild_layered": {
+    "name": "Botbázisok második fala",
+    "options": {
+      "0": "Néha",
+      "1": "Soha",
+      "2": "Mindig"
     }
   },
   "bb_unlocks": {

@@ -1356,7 +1356,7 @@
   "bb_bot_damage": {
     "name": "Poškození od botů-stavitelů",
     "options": {
-      "0": "1×",
+      "0": "Vypnuto",
       "1": "1,5×",
       "2": "2,5×",
       "3": "4×"
@@ -1392,6 +1392,25 @@
     "options": {
       "0": "Zapnuto",
       "1": "Vypnuto"
+    }
+  },
+  "gm_botbuild_doors": {
+    "name": "Vstup do základen botů",
+    "options": {
+      "0": "Mix",
+      "1": "Těžké dveře",
+      "2": "Obyčejné mezery",
+      "3": "Plazicí dveře",
+      "4": "Skokové dveře",
+      "5": "Věže"
+    }
+  },
+  "gm_botbuild_layered": {
+    "name": "Druhé zdi základen botů",
+    "options": {
+      "0": "Občas",
+      "1": "Nikdy",
+      "2": "Vždy"
     }
   },
   "bb_unlocks": {

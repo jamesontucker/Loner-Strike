@@ -1356,7 +1356,7 @@
   "bb_bot_damage": {
     "name": "Daunele constructorilor boți",
     "options": {
-      "0": "1x",
+      "0": "Dezactivat",
       "1": "1,5x",
       "2": "2,5x",
       "3": "4x"
@@ -1392,6 +1392,25 @@
     "options": {
       "0": "Activat",
       "1": "Dezactivat"
+    }
+  },
+  "gm_botbuild_doors": {
+    "name": "Intrarea în bazele boților",
+    "options": {
+      "0": "Mixt",
+      "1": "Uși grele",
+      "2": "Goluri simple",
+      "3": "Uși de târât",
+      "4": "Uși de sărit",
+      "5": "Turnuri"
+    }
+  },
+  "gm_botbuild_layered": {
+    "name": "Al doilea zid al bazelor boților",
+    "options": {
+      "0": "Uneori",
+      "1": "Niciodată",
+      "2": "Mereu"
     }
   },
   "bb_unlocks": {

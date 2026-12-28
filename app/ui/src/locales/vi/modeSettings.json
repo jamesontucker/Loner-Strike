@@ -1356,7 +1356,7 @@
   "bb_bot_damage": {
     "name": "Sát thương bot thợ xây",
     "options": {
-      "0": "1x",
+      "0": "Tắt",
       "1": "1,5x",
       "2": "2,5x",
       "3": "4x"
@@ -1392,6 +1392,25 @@
     "options": {
       "0": "Bật",
       "1": "Tắt"
+    }
+  },
+  "gm_botbuild_doors": {
+    "name": "Lối vào căn cứ bot",
+    "options": {
+      "0": "Trộn",
+      "1": "Cửa khó",
+      "2": "Khe trống",
+      "3": "Cửa bò",
+      "4": "Cửa nhảy",
+      "5": "Tháp"
+    }
+  },
+  "gm_botbuild_layered": {
+    "name": "Tường thứ hai của căn cứ bot",
+    "options": {
+      "0": "Đôi khi",
+      "1": "Không bao giờ",
+      "2": "Luôn luôn"
     }
   },
   "bb_unlocks": {

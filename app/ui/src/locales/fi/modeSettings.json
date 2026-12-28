@@ -1356,7 +1356,7 @@
   "bb_bot_damage": {
     "name": "Rakentajabottien vahinko",
     "options": {
-      "0": "1x",
+      "0": "Pois",
       "1": "1,5x",
       "2": "2,5x",
       "3": "4x"
@@ -1392,6 +1392,25 @@
     "options": {
       "0": "Päällä",
       "1": "Pois"
+    }
+  },
+  "gm_botbuild_doors": {
+    "name": "Bottitukikohtien sisäänkäynti",
+    "options": {
+      "0": "Sekalainen",
+      "1": "Vaikeat ovet",
+      "2": "Pelkät aukot",
+      "3": "Ryömintäovet",
+      "4": "Hyppyovet",
+      "5": "Tornit"
+    }
+  },
+  "gm_botbuild_layered": {
+    "name": "Bottitukikohtien toiset seinät",
+    "options": {
+      "0": "Joskus",
+      "1": "Ei koskaan",
+      "2": "Aina"
     }
   },
   "bb_unlocks": {

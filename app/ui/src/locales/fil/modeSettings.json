@@ -1356,7 +1356,7 @@
   "bb_bot_damage": {
     "name": "Damage ng bot builder",
     "options": {
-      "0": "1x",
+      "0": "Off",
       "1": "1.5x",
       "2": "2.5x",
       "3": "4x"
@@ -1392,6 +1392,25 @@
     "options": {
       "0": "On",
       "1": "Off"
+    }
+  },
+  "gm_botbuild_doors": {
+    "name": "Pasukan ng base ng bot",
+    "options": {
+      "0": "Halo",
+      "1": "Mahirap na pinto",
+      "2": "Simpleng puwang",
+      "3": "Pintong gagapangan",
+      "4": "Pintong tatalunin",
+      "5": "Tore"
+    }
+  },
+  "gm_botbuild_layered": {
+    "name": "Pangalawang pader ng base ng bot",
+    "options": {
+      "0": "Minsan",
+      "1": "Hindi kailanman",
+      "2": "Palagi"
     }
   },
   "bb_unlocks": {

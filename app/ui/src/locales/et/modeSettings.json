@@ -1356,7 +1356,7 @@
   "bb_bot_damage": {
     "name": "Bottidest ehitajate kahju",
     "options": {
-      "0": "1x",
+      "0": "Väljas",
       "1": "1,5x",
       "2": "2,5x",
       "3": "4x"
@@ -1392,6 +1392,25 @@
     "options": {
       "0": "Sees",
       "1": "Väljas"
+    }
+  },
+  "gm_botbuild_doors": {
+    "name": "Bottide baaside sissepääs",
+    "options": {
+      "0": "Segamini",
+      "1": "Rasked uksed",
+      "2": "Lihtsad avad",
+      "3": "Roomamisuksed",
+      "4": "Hüppeuksed",
+      "5": "Tornid"
+    }
+  },
+  "gm_botbuild_layered": {
+    "name": "Bottide baaside teised seinad",
+    "options": {
+      "0": "Mõnikord",
+      "1": "Mitte kunagi",
+      "2": "Alati"
     }
   },
   "bb_unlocks": {

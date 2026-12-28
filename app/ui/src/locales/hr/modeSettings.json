@@ -1356,7 +1356,7 @@
   "bb_bot_damage": {
     "name": "Šteta botova graditelja",
     "options": {
-      "0": "1x",
+      "0": "Isklj.",
       "1": "1,5x",
       "2": "2,5x",
       "3": "4x"
@@ -1392,6 +1392,25 @@
     "options": {
       "0": "Uklj.",
       "1": "Isklj."
+    }
+  },
+  "gm_botbuild_doors": {
+    "name": "Ulaz u baze botova",
+    "options": {
+      "0": "Mješovito",
+      "1": "Teška vrata",
+      "2": "Obični otvori",
+      "3": "Vrata za puzanje",
+      "4": "Vrata za skok",
+      "5": "Tornjevi"
+    }
+  },
+  "gm_botbuild_layered": {
+    "name": "Drugi zidovi baza botova",
+    "options": {
+      "0": "Ponekad",
+      "1": "Nikad",
+      "2": "Uvijek"
     }
   },
   "bb_unlocks": {
