@@ -3763,7 +3763,7 @@ check_spots()
 	g_Replan = true
 }
 
-new bool:g_TestAway
+new bool:g_TestAway, bool:g_TestHold
 public test_away()
 {
 	// (every builder off to the far end of the map from its base, by its keys: the zombies' ways in left to them)
@@ -3806,9 +3806,10 @@ public bb_start_release()
 	g_OutAgain = 0
 	tw_holes_note()
 	// (test only, gm_botbuild_test_away 1: the builders leave their bases at the release - the zombies' ways in uncontested)
-	g_TestAway = get_cvar_num("gm_botbuild_test_away") > 0
+	g_TestAway = get_cvar_num("gm_botbuild_test_away") == 1 || get_cvar_num("gm_botbuild_test_away") == 2
 	if (g_TestAway)
 		set_task(1.0, "test_away")
+	g_TestHold = get_cvar_num("gm_botbuild_test_away") == 3
 	if (g_XState == 0 && g_AN > 0)
 	{
 		g_XState = 1
@@ -6362,6 +6363,9 @@ public fw_cmdstart(id, uc, seed)
 		if (esc_cmd(id, uc))
 			return FMRES_IGNORED
 		watch_look(id, uc)
+		// (test 3 of the zombies' climbs: the builders hold their fire)
+		if (g_TestHold && bb_game())
+			set_uc(uc, UC_Buttons, get_uc(uc, UC_Buttons) & ~(IN_ATTACK | IN_ATTACK2))
 	}
 	// (on a way in: its own keys, sb_cmdstart)
 	if (g_RpBase[id] >= 0 || get_gametime() < g_RpBackUntil[id] || straight_in_cmd(id, uc))

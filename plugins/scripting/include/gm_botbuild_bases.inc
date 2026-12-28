@@ -2895,8 +2895,8 @@ bool:sb_enter(id)
 		return false
 	if (g_RpBase[id] >= 0)
 		return true
-	// (test of the zombies' climbs alone, gm_botbuild_test_away: nobody up the tower)
-	if (sb_of(k) == TW_I && get_cvar_num("gm_botbuild_test_away") > 0)
+	// (test of the zombies' climbs alone, gm_botbuild_test_away 1 and 2: nobody up the tower)
+	if (sb_of(k) == TW_I && (get_cvar_num("gm_botbuild_test_away") == 1 || get_cvar_num("gm_botbuild_test_away") == 2))
 		return true
 	if (sb_turn(id, g_S))
 		return sb_try(id, g_S, 100)
@@ -4445,7 +4445,8 @@ bool:z_door_held(id)
 z_tower_state(id)
 {
 	new i = TW_I, n = g_SbPN[i]
-	if (n < 2)
+	// (test 3 of the climbs: the builders on top hold their fire - every climb unopposed)
+	if (n < 2 || get_cvar_num("gm_botbuild_test_away") == 3)
 		return 0
 	new Float:head[3], Float:foot[3], Float:e[3], Float:va[3], near, busy
 	vec_copy(g_SbP[i][n - 1], head)
