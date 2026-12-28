@@ -847,12 +847,12 @@
   "modelPick": {
     "search": "Caută modele: v_, ak47, custom/…",
     "usedBy": "Folosit de {{users}}",
+    "removing": "Se elimină…",
     "removeTitle": "Elimină {{file}} din joc",
     "removeAsk": "Elimini {{file}} din joc? Rămâne o copie de rezervă și îl poți importa din nou oricând.",
     "removeFailed": "Nu s-a putut elimina modelul.",
     "removed": "{{file}} eliminat din joc.",
     "more": "Se afișează {{shown}} din {{total}}. Caută ca să le găsești pe celelalte.",
-    "removing": "Se elimină…",
     "removeAskUsed_one": "Elimini {{file}} din joc? {{users}} îl folosește și revine la modelul bazei sale până alegi altul. Rămâne o copie de rezervă.",
     "removeAskUsed_few": "Elimini {{file}} din joc? {{users}} îl folosesc și revin la modelul bazei lor până alegi altul. Rămâne o copie de rezervă.",
     "removeAskUsed_other": "Elimini {{file}} din joc? {{users}} îl folosesc și revin la modelul bazei lor până alegi altul. Rămâne o copie de rezervă."

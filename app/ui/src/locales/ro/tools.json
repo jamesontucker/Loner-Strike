@@ -199,5 +199,6 @@
   "cameraTop": "De sus",
   "atPoint": "la {{point}}",
   "damagedKnowledge": "Fișierul de cunoștințe al hărții nu s-a putut citi. Poate e deteriorat; dacă joci harta cu boți, se reface.",
-  "damagedRecording": "Înregistrarea nu s-a putut citi. Poate e trunchiată sau deteriorată."
+  "damagedRecording": "Înregistrarea nu s-a putut citi. Poate e trunchiată sau deteriorată.",
+  "testRoomNoJumps": "Camera de test n-are legături de săritură."
 }

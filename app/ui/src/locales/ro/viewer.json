@@ -16,5 +16,15 @@
   "navArea": "Zona nav {{id}}",
   "navAreaPlace": "Zona nav {{id}} · {{place}}",
   "lookGame": "Ca în joc",
-  "lookBright": "Luminos"
+  "lookBright": "Luminos",
+  "jumpKind1": "Săritură din alergare",
+  "jumpKind2": "Săritură ghemuit",
+  "jumpKind3": "Long jump",
+  "jumpKind4": "Count jump",
+  "jumpHover": "{{kind}}, {{wins}} din 10 au aterizat (zonele {{from}} până la {{to}})",
+  "jumpRisky": "o ratare poate omorî",
+  "jumpKindLower1": "săritură din alergare",
+  "jumpKindLower2": "săritură ghemuit",
+  "jumpKindLower3": "long jump",
+  "jumpKindLower4": "count jump"
 }

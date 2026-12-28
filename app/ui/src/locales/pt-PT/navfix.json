@@ -199,7 +199,9 @@
     "marking": "A marcar…",
     "unmarking": "A desmarcar…",
     "unlinking": "A desligar…",
-    "snapping": "A ajustar…"
+    "snapping": "A ajustar…",
+    "tryingJump": "A testar o salto…",
+    "deletingJump": "A eliminar a ligação de salto…"
   },
   "viewTop": "De cima",
   "changes_one": "{{count}} alteração",
@@ -217,8 +219,35 @@
     "select": "Clica numa área para a selecionar · Shift+clique junta mais · F olha para ela · a roda faz zoom no rato · Mantém o botão direito + WASD para voar",
     "draw": "Arrasta no chão para desenhar uma área · botão do meio desloca · Alt: sem ajuste · Esc termina · Mantém o botão direito + WASD para voar",
     "link": "Clica numa área e depois naquela para onde leva · Shift+clique para uma queda de sentido único · Esc termina · Mantém o botão direito + WASD para voar",
-    "hints": "Clica no mapa para colocar uma dica · clica numa dica para a selecionar · Delete elimina-a · Esc termina · Mantém o botão direito + WASD para voar"
+    "hints": "Clica no mapa para colocar uma dica · clica numa dica para a selecionar · Delete elimina-a · Esc termina · Mantém o botão direito + WASD para voar",
+    "jumps": "Clica no chão onde o salto começa e depois onde aterra · clica num disco de partida para selecionar uma ligação · Delete elimina-a · Esc termina · Mantém o botão direito + WASD para voar"
   },
   "saved": "Guardado.",
-  "otherProblems": "Outros"
+  "otherProblems": "Outros",
+  "jumpsMode": "Saltos",
+  "jumpsModeHint": "Clica no chão onde o salto começa e depois onde aterra; clica num disco de partida para selecionar uma ligação",
+  "jumpsChip": "Clica onde o salto começa e depois onde aterra. A app testa-o primeiro.",
+  "addedJump": "Foi adicionado um {{kind}} ({{wins}} de 10 saltos de teste aterraram bem).",
+  "deletedJump": "A ligação de salto {{from}} → {{to}} foi eliminada.",
+  "jumpLinksTitle": "Ligações de salto",
+  "jumpLinksHelp": "Saltos que os bots podem dar onde o nav não tem caminho: por cima de buracos e para cima de saliências. Guardado em maps/<map>.jmp com o nav. Uma ligação nova é testada primeiro: só entra se aterrar bem pelo menos 8 em 10 vezes com o balanço um pouco desviado, tal como são feitas as ligações do pacote de navs.",
+  "jumpLinksCount_one": "{{count}} ligação de salto.",
+  "jumpLinksCount_other": "{{count}} ligações de salto.",
+  "jumpLinksNone": "Ainda não há ligações de salto neste mapa.",
+  "jumpLinksNoneLeft": "Já não sobra nenhuma ligação de salto.",
+  "jumpLinksEdited": "Alterado aqui: o ficheiro passa a ser teu depois de guardado (o pacote de navs não o vai substituir).",
+  "jumpLinksOff_one": "{{count}} ligação já não encaixa no nav editado. Está a cinzento, e ao guardar é retirada.",
+  "jumpLinksOff_other": "{{count}} ligações já não encaixam no nav editado. Estão a cinzento, e ao guardar são retiradas.",
+  "jumpPickTakeoff": "Para adicionar uma ligação, clica no chão onde o salto começa.",
+  "jumpPickLanding": "Partida em {{xyz}}. Agora clica onde aterra (Esc para recomeçar).",
+  "deleteJump": "Eliminar esta ligação",
+  "addJumpLinksLabel_one": "Adicionar {{count}} ligação de salto",
+  "addJumpLinksLabel_other": "Adicionar {{count}} ligações de salto",
+  "addedJumps_one": "Foi adicionada {{count}} ligação de salto a partir dos waypoints.",
+  "addedJumps_other": "Foram adicionadas {{count}} ligações de salto a partir dos waypoints.",
+  "findJumps": "Procurar saltos neste mapa",
+  "findJumpsHelp": "Testa um salto por cima de cada buraco e para cima de cada saliência onde o nav não tem caminho, tal como são feitas as ligações do pacote de navs: cada um aterra bem pelo menos 8 em 10 vezes com o balanço um pouco desviado, e também aterra partindo de algumas unidades para cada lado. As ligações encontradas entram nas tuas edições como um só passo de «Anular»; as ligações que adicionaste ou eliminaste à mão ficam como as deixaste. Guarda para as manter.",
+  "findingJumps": "A testar saltos pelo mapa",
+  "findJumpsDidntStart": "A procura de saltos não arrancou.",
+  "jumpsByHand": "À mão aqui: {{added}} adicionadas, {{removed}} eliminadas (Procurar saltos deixa-as como estão)."
 }

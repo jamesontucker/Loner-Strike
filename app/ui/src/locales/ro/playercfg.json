@@ -199,5 +199,29 @@
     "reload": "Folosește setările noi",
     "keep": "Păstrează alegerile mele"
   },
-  "seeThrough": "Transparent"
+  "seeThrough": "Transparent",
+  "res": {
+    "title": "Rezoluție",
+    "info": "Mărimea și modul de afișare cu care pornesc Counter-Strike și Condition Zero. E aceeași setare ca Options › Video din joc: o schimbare într-un loc apare în amândouă și se aplică ambelor jocuri.",
+    "now": "Acum: {{size}}, {{mode}}",
+    "notSet": "Încă nealeasă: jocul o folosește pe cea implicită",
+    "sizeLabel": "Mărimea ecranului",
+    "modeLabel": "Mod de afișare",
+    "fullscreen": "Fullscreen",
+    "windowed": "În fereastră",
+    "yourScreen": "{{size}} (ecranul tău)",
+    "groupStandard": "4:3 și 5:4",
+    "groupWide": "Widescreen",
+    "borderlessUsed": "La mărimea ecranului tău, Joacă pornește jocul ca fereastră fără margini, ca overlay-ul să poată apărea peste el (<link>Setări › Overlay</link>).",
+    "borderlessNotUsed": "La mărimea asta, jocul pornește în fullscreen, exact cum e setat aici. Overlay-ul nu poate apărea peste fullscreen: alege În fereastră sau mărimea ecranului tău ca să-l folosești (<link>Setări › Overlay</link>).",
+    "borderlessNotUsedWindowed": "La mărimea asta, jocul pornește într-o fereastră, exact cum e setat aici, iar overlay-ul poate apărea peste el (<link>Setări › Overlay</link>).",
+    "borderlessOff": "Jocul pornește exact cum e setat aici. Ca să folosești overlay-ul peste fullscreen, activează fereastra fără margini în <link>Setări › Overlay</link>.",
+    "blackBars": "Pe un monitor widescreen, dacă mărimea asta umple ecranul sau arată benzi negre depinde de setarea de scalare a plăcii video, nu de joc.",
+    "steam": "Opțiunile de lansare din Steam pentru {{game}} setează fereastra ({{switches}}) și au prioritate față de asta. Ca să folosești setarea asta, scoate-le din Steam: click dreapta pe joc, apoi Proprietăți.",
+    "running": "Jocul e deschis: o schimbare aici se aplică data viitoare când pornește.",
+    "pending": "Salvat pentru următoarea pornire: {{size}}.",
+    "mac": "Pe Mac, schimbă rezoluția din Options › Video în joc. Loner-Strike păstrează ce alegi acolo.",
+    "appStore": "Loner-Strike pornește jocul la mărimea aleasă aici.",
+    "where": "Rezoluția jocului (CS și CZ)"
+  }
 }

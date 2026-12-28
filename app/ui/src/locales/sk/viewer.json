@@ -16,5 +16,15 @@
   "navArea": "Oblasť navu {{id}}",
   "navAreaPlace": "Oblasť navu {{id}} · {{place}}",
   "lookGame": "Ako v hre",
-  "lookBright": "Jasný"
+  "lookBright": "Jasný",
+  "jumpKind1": "Skok z rozbehu",
+  "jumpKind2": "Skok s čupnutím",
+  "jumpKind3": "Long jump",
+  "jumpKind4": "Count jump",
+  "jumpHover": "{{kind}}, dopadlo {{wins}} z 10 (oblasti {{from}} až {{to}})",
+  "jumpRisky": "minutie môže zabiť",
+  "jumpKindLower1": "skok z rozbehu",
+  "jumpKindLower2": "skok s čupnutím",
+  "jumpKindLower3": "long jump",
+  "jumpKindLower4": "count jump"
 }

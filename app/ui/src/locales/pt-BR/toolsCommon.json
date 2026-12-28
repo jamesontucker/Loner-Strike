@@ -766,11 +766,20 @@
     "sideShown": "Está num modo de zumbi: defina se humanos, zumbis ou os dois podem usá-lo."
   },
   "takenYours": "Você já adicionou {{name}}. Substitua por este (o antigo fica guardado em cópia) ou traga este com outro nome.",
-  "replacedFile": "{{file}} substituído: tudo que o usa tem o novo.",
-  "couldntReplaceFile": "Não foi possível substituir o arquivo.",
   "replaceIt": "Substituir",
   "replacing": "Substituindo…",
+  "replacedFile": "{{file}} substituído: tudo que o usa tem o novo.",
+  "couldntReplaceFile": "Não foi possível substituir o arquivo.",
   "takenYoursUsed_one": "Você já adicionou {{name}}, e {{users}} o usa. Substitua por este (a arma recebe o novo, e o antigo fica guardado em cópia) ou traga este com outro nome.",
   "takenYoursUsed_many": "Você já adicionou {{name}}, e {{users}} o usam. Substitua por este (eles recebem o novo, e o antigo fica guardado em cópia) ou traga este com outro nome.",
-  "takenYoursUsed_other": "Você já adicionou {{name}}, e {{users}} o usam. Substitua por este (eles recebem o novo, e o antigo fica guardado em cópia) ou traga este com outro nome."
+  "takenYoursUsed_other": "Você já adicionou {{name}}, e {{users}} o usam. Substitua por este (eles recebem o novo, e o antigo fica guardado em cópia) ou traga este com outro nome.",
+  "jumpMarksTitle": "Ligações de pulo",
+  "jumpMarksNoNav": "Os waypoints marcam pulos, mas este mapa ainda não tem nav de bots, então eles não podem ser testados como ligações de pulo.",
+  "jumpMarksLand_one": "{{count}} dos {{tried}} pulos que os waypoints marcam cai certo com segurança quando o app testa, então pode virar uma ligação de pulo que os bots usam (as dicas ficam como estão).",
+  "jumpMarksLand_many": "{{count}} dos {{tried}} pulos que os waypoints marcam caem certo com segurança quando o app testa, então podem virar ligações de pulo que os bots usam (as dicas ficam como estão).",
+  "jumpMarksLand_other": "{{count}} dos {{tried}} pulos que os waypoints marcam caem certo com segurança quando o app testa, então podem virar ligações de pulo que os bots usam (as dicas ficam como estão).",
+  "addJumpLinks_one": "Adicionar {{count}} ligação de pulo",
+  "addJumpLinks_many": "Adicionar {{count}} ligações de pulo",
+  "addJumpLinks_other": "Adicionar {{count}} ligações de pulo",
+  "jumpMarksInNavFixer": "Importe este arquivo nas Dicas do Corretor de nav para adicionar eles como ligações de pulo."
 }

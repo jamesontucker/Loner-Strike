@@ -199,5 +199,6 @@
   "cameraTop": "Zhora",
   "atPoint": "na {{point}}",
   "damagedKnowledge": "Súbor znalostí tejto mapy sa nepodarilo prečítať. Môže byť poškodený; hranie mapy s botmi ho zostaví znova.",
-  "damagedRecording": "Tento záznam sa nepodarilo prečítať. Môže byť odseknutý alebo poškodený."
+  "damagedRecording": "Tento záznam sa nepodarilo prečítať. Môže byť odseknutý alebo poškodený.",
+  "testRoomNoJumps": "Testovacia miestnosť nemá skokové prepojenia."
 }

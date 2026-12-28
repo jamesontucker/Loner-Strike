@@ -199,5 +199,29 @@
     "reload": "Použiť nové nastavenia",
     "keep": "Ponechať moje voľby"
   },
-  "seeThrough": "Priehľadný"
+  "seeThrough": "Priehľadný",
+  "res": {
+    "title": "Rozlíšenie",
+    "info": "Veľkosť a režim zobrazenia, v ktorých sa spúšťa Counter-Strike a Condition Zero. Je to to isté nastavenie ako Options › Video v hre: zmena na jednom mieste sa ukáže na oboch a platí pre obe hry.",
+    "now": "Teraz: {{size}}, {{mode}}",
+    "notSet": "Ešte nevybrané: hra použije svoje predvolené",
+    "sizeLabel": "Veľkosť obrazovky",
+    "modeLabel": "Režim zobrazenia",
+    "fullscreen": "Celá obrazovka",
+    "windowed": "V okne",
+    "yourScreen": "{{size}} (tvoja obrazovka)",
+    "groupStandard": "4:3 a 5:4",
+    "groupWide": "Širokouhlé",
+    "borderlessUsed": "Pri veľkosti tvojej obrazovky spustí Hrať hru ako okno bez okrajov, aby sa nad ňou mohol zobraziť overlay (<link>Nastavenia › Overlay</link>).",
+    "borderlessNotUsed": "Pri tejto veľkosti sa hra spustí na celú obrazovku, presne ako je tu nastavené. Nad celou obrazovkou sa overlay nezobrazí: ak ho chceš používať, vyber „V okne“ alebo veľkosť svojej obrazovky (<link>Nastavenia › Overlay</link>).",
+    "borderlessNotUsedWindowed": "Pri tejto veľkosti sa hra spustí v okne, presne ako je tu nastavené, a overlay sa nad ňou môže zobraziť (<link>Nastavenia › Overlay</link>).",
+    "borderlessOff": "Hra sa spustí presne tak, ako je tu nastavené. Ak chceš overlay nad celou obrazovkou, zapni okno bez okrajov v <link>Nastavenia › Overlay</link>.",
+    "blackBars": "Na širokouhlom monitore závisí to, či táto veľkosť vyplní obrazovku alebo ukáže čierne pruhy, od nastavenia škálovania tvojej grafickej karty, nie od hry.",
+    "steam": "Tvoje možnosti spustenia v Steame pre {{game}} nastavujú okno ({{switches}}) a majú prednosť pred týmto. Ak chceš použiť toto nastavenie, odstráň ich v Steame: pravým klikom na hru, potom Vlastnosti.",
+    "running": "Hra je otvorená: zmena tu sa prejaví pri ďalšom spustení.",
+    "pending": "Uložené na ďalšie spustenie: {{size}}.",
+    "mac": "Na Macu zmeň rozlíšenie v hre v Options › Video. Loner-Strike si ponechá, čo tam vyberieš.",
+    "appStore": "Loner-Strike spustí hru vo veľkosti vybranej tu.",
+    "where": "Rozlíšenie hry (CS a CZ)"
+  }
 }

@@ -168,7 +168,7 @@
     "mode-deathrace": "Death Race: preteky na mapách deathrace_ s nožom, rozbíjaj debny pre rýchlosť, God mode alebo uzi s 3 nábojmi, vyhýbaj sa debnám smrti, kto prvý stlačí tlačidlo v cieli, vyhráva (pretekajú aj boti)",
     "mode-deathrun": "Jeden hráč spúšťa pasce, všetci ostatní bežia trať (boti pasce tiež stláčajú)",
     "mode-gungame": "Gun Game - prejdi všetky zbrane cez fragy; vyhráva, kto prvý dôjde na úroveň noža (každý sám za seba, tímy so spoločnou úrovňou alebo dva tímy, kde každý postupuje sám)",
-    "mode-hns": "Schovávačka: teroristi sa skrývajú s granátmi, CT ich lovia s nožmi; keď hľadači vyhrajú, tímy sa vymenia",
+    "mode-hns": "Schovávačka: Klasická (teroristi sa skrývajú s granátmi, CT ich lovia s nožmi) a Naháňačka (teroristi utekajú a využívajú movement, CT ich naháňajú s nožmi); keď hľadači vyhrajú, tímy sa vymenia",
     "mode-kreedz": "Kreedz: sólo lezecké mapy s časomierou, checkpointmi a lokálnymi rekordmi Top 15 (bez botov)",
     "mode-paintball": "Paintball Elimination: paintballové zbrane, jeden zásah a si vonku, kým nevypadne ten, kto ťa trafil; šprint pravým tlačidlom",
     "mode-shero": "Leveluj a vyberaj superhrdinov (40 hrdinov); boti vyberajú hrdinov a používajú schopnosti; XP sa ukladá",

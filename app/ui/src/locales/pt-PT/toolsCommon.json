@@ -722,10 +722,17 @@
     "sideShown": "Está num modo de zombies: define se pode ser usado por humanos, zombies ou ambos."
   },
   "takenYours": "Já adicionaste {{name}}. Substitui-o por este (o antigo fica guardado em cópia) ou traz este com outro nome.",
-  "replacedFile": "{{file}} substituído: tudo o que o usa tem o novo.",
-  "couldntReplaceFile": "Não foi possível substituir o ficheiro.",
   "replaceIt": "Substituir",
   "replacing": "A substituir…",
+  "replacedFile": "{{file}} substituído: tudo o que o usa tem o novo.",
+  "couldntReplaceFile": "Não foi possível substituir o ficheiro.",
   "takenYoursUsed_one": "Já adicionaste {{name}}, e {{users}} usa-o. Substitui-o por este (a arma recebe o novo, e o antigo fica guardado em cópia) ou traz este com outro nome.",
-  "takenYoursUsed_other": "Já adicionaste {{name}}, e {{users}} usam-no. Substitui-o por este (recebem o novo, e o antigo fica guardado em cópia) ou traz este com outro nome."
+  "takenYoursUsed_other": "Já adicionaste {{name}}, e {{users}} usam-no. Substitui-o por este (recebem o novo, e o antigo fica guardado em cópia) ou traz este com outro nome.",
+  "jumpMarksTitle": "Ligações de salto",
+  "jumpMarksNoNav": "Os waypoints marcam saltos, mas este mapa ainda não tem nav de bots, por isso não podem ser testados como ligações de salto.",
+  "jumpMarksLand_one": "{{count}} dos {{tried}} saltos que os waypoints marcam aterra bem de forma fiável quando a app o testa, por isso pode ser uma ligação de salto que os bots usam (as dicas ficam como estão).",
+  "jumpMarksLand_other": "{{count}} dos {{tried}} saltos que os waypoints marcam aterram bem de forma fiável quando a app os testa, por isso podem ser ligações de salto que os bots usam (as dicas ficam como estão).",
+  "addJumpLinks_one": "Adicionar {{count}} ligação de salto",
+  "addJumpLinks_other": "Adicionar {{count}} ligações de salto",
+  "jumpMarksInNavFixer": "Importa este ficheiro nas «Dicas» do Corretor de nav para os adicionar como ligações de salto."
 }

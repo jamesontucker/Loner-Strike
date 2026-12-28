@@ -17,5 +17,15 @@
   "navArea": "Nav-область {{id}}",
   "navAreaPlace": "Nav-область {{id}} · {{place}}",
   "lookGame": "Как в игре",
-  "lookBright": "Светлее"
+  "lookBright": "Светлее",
+  "jumpKind1": "Прыжок с разбега",
+  "jumpKind2": "Прыжок с приседом",
+  "jumpKind3": "Long jump",
+  "jumpKind4": "Count jump",
+  "jumpHover": "{{kind}}, приземлились {{wins}} из 10 (области {{from}} → {{to}})",
+  "jumpRisky": "промах может убить",
+  "jumpKindLower1": "прыжок с разбега",
+  "jumpKindLower2": "прыжок с приседом",
+  "jumpKindLower3": "long jump",
+  "jumpKindLower4": "count jump"
 }

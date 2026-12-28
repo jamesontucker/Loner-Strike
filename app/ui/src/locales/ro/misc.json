@@ -308,6 +308,7 @@
     "languageInfo": "Comenzile vocale înțeleg limba asta. „Automat” urmează limba aplicației. E setată, nu ghicită la fiecare replică, pentru că o ghicire din câteva cuvinte e deseori greșită. O singură alegere pentru jocurile tale și serverele tale de pe calculatorul ăsta; un server Linux o primește când i se instalează vocea.",
     "auto": "Automat ({{name}})",
     "asSaid": "Replicile în limba asta ajung la boți exact cum le spui.",
+    "weakLang": "Comenzile vocale înțeleg limba asta mai puțin sigur decât pe majoritatea. Chatul scris e mai sigur.",
     "model": "Model de vorbire",
     "base": "Base",
     "small": "Small",

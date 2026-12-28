@@ -842,12 +842,12 @@
   "modelPick": {
     "search": "Procurar modelos: v_, ak47, custom/…",
     "usedBy": "Usado por {{users}}",
+    "removing": "A remover…",
     "removeTitle": "Remover {{file}} do teu jogo",
     "removeAsk": "Remover {{file}} do teu jogo? Fica uma cópia de segurança, e podes importá-lo outra vez quando quiseres.",
     "removeFailed": "Não foi possível remover o modelo.",
     "removed": "{{file}} removido do teu jogo.",
     "more": "A mostrar {{shown}} de {{total}}. Procura para encontrar o resto.",
-    "removing": "A remover…",
     "removeAskUsed_one": "Remover {{file}} do teu jogo? {{users}} usa-o e volta ao modelo da sua base até escolheres outro. Fica uma cópia de segurança.",
     "removeAskUsed_other": "Remover {{file}} do teu jogo? {{users}} usam-no e voltam ao modelo da sua base até escolheres outro. Fica uma cópia de segurança."
   }

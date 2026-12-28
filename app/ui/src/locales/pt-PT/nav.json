@@ -218,7 +218,7 @@
     "hide": "Fechar o overlay",
     "resize": "Arrasta para redimensionar o overlay",
     "fullscreenTitle": "O teu jogo está em ecrã inteiro a sério",
-    "fullscreenText": "O overlay não consegue aparecer por cima de um jogo em ecrã inteiro a sério: em vez disso, o jogo é minimizado. Joga em janela sem margens: liga «Iniciar o jogo em janela sem margens» aqui e volta a iniciar o jogo a partir de «Jogar», ou escolhe um modo em janela nas opções de vídeo do jogo.",
+    "fullscreenText": "O overlay não consegue aparecer por cima de um jogo em ecrã inteiro a sério: em vez disso, o jogo é minimizado. Liga «Iniciar o jogo em janela sem margens» aqui (é usado quando o jogo está no tamanho do teu ecrã), ou escolhe «Em janela» em «Mira e config › Vídeo e HUD». Depois volta a iniciar o jogo a partir de «Jogar».",
     "fullscreenFix": "Iniciar o jogo em janela sem margens",
     "fullscreenOk": "Entendido"
   },
@@ -305,7 +305,7 @@
     "more": "gamebanana transferir obter mais mapas",
     "tools_people": "bots nomes personalidades",
     "tools_community": "partilhar publicar transferir",
-    "tools_playercfg": "mira config teclas rato",
+    "tools_playercfg": "mira config teclas rato resolução tamanho do ecrã ecrã inteiro janela fullscreen windowed vídeo",
     "bots_memory": "memória lembrar privacidade esquecer alcunha momentos bots amigos",
     "settings": "preferências opções língua idioma",
     "yourgame": "o meu jogo próprio local alojar pessoas",

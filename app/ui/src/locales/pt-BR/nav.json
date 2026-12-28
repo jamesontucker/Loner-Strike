@@ -223,7 +223,7 @@
     "hide": "Fechar o overlay",
     "resize": "Arraste para redimensionar o overlay",
     "fullscreenTitle": "Seu jogo está em tela cheia de verdade",
-    "fullscreenText": "O overlay não aparece sobre um jogo em tela cheia de verdade: o jogo minimiza. Jogue em janela sem bordas: ligue “Iniciar o jogo sem bordas” aqui e inicie o jogo de novo pelo Jogar, ou escolha um modo em janela nas opções de Vídeo do jogo.",
+    "fullscreenText": "O overlay não aparece sobre um jogo em tela cheia de verdade: o jogo minimiza. Ligue “Iniciar o jogo sem bordas” aqui (vale quando o jogo está no tamanho da sua tela), ou escolha Em janela em Mira e config › Vídeo e HUD. Depois inicie o jogo de novo pelo Jogar.",
     "fullscreenFix": "Iniciar o jogo sem bordas",
     "fullscreenOk": "Entendi"
   },
@@ -314,7 +314,7 @@
     "more": "gamebanana baixar download mapas mais",
     "tools_people": "bots nomes personalidades perfis",
     "tools_community": "compartilhar publicar baixar comunidade",
-    "tools_playercfg": "mira crosshair config teclas mouse",
+    "tools_playercfg": "mira crosshair config teclas mouse resolução tamanho da tela tela cheia janela fullscreen windowed vídeo",
     "bots_memory": "memória lembrar privacidade esquecer apelido momentos bots amigos",
     "settings": "preferências opções idioma configurações",
     "yourgame": "meu jogo próprio local hospedar pessoas",

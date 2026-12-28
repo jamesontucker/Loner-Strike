@@ -758,11 +758,20 @@
     "sideShown": "E într-un mod cu zombi: setează pentru cine e: oameni, zombi sau ambele părți."
   },
   "takenYours": "Ai mai adăugat {{name}}. Înlocuiește-l cu acesta (cel vechi rămâne în copie de rezervă) sau adu-l pe acesta sub alt nume.",
-  "replacedFile": "{{file}} înlocuit: tot ce îl folosește are noul fișier.",
-  "couldntReplaceFile": "Nu s-a putut înlocui fișierul.",
   "replaceIt": "Înlocuiește-l",
   "replacing": "Se înlocuiește…",
+  "replacedFile": "{{file}} înlocuit: tot ce îl folosește are noul fișier.",
+  "couldntReplaceFile": "Nu s-a putut înlocui fișierul.",
   "takenYoursUsed_one": "Ai mai adăugat {{name}}, iar {{users}} îl folosește. Înlocuiește-l cu acesta (arma primește noul fișier, cel vechi rămâne în copie de rezervă) sau adu-l pe acesta sub alt nume.",
   "takenYoursUsed_few": "Ai mai adăugat {{name}}, iar {{users}} îl folosesc. Înlocuiește-l cu acesta (primesc noul fișier, cel vechi rămâne în copie de rezervă) sau adu-l pe acesta sub alt nume.",
-  "takenYoursUsed_other": "Ai mai adăugat {{name}}, iar {{users}} îl folosesc. Înlocuiește-l cu acesta (primesc noul fișier, cel vechi rămâne în copie de rezervă) sau adu-l pe acesta sub alt nume."
+  "takenYoursUsed_other": "Ai mai adăugat {{name}}, iar {{users}} îl folosesc. Înlocuiește-l cu acesta (primesc noul fișier, cel vechi rămâne în copie de rezervă) sau adu-l pe acesta sub alt nume.",
+  "jumpMarksTitle": "Legături de săritură",
+  "jumpMarksNoNav": "Waypointurile marchează sărituri, dar harta asta n-are încă nav pentru boți, așa că nu pot fi încercate ca legături de săritură.",
+  "jumpMarksLand_one": "{{count}} din cele {{tried}} sărituri marcate de waypointuri aterizează sigur când o încearcă aplicația, așa că poate deveni o legătură de săritură pe care o folosesc boții (hinturile rămân cum sunt).",
+  "jumpMarksLand_few": "{{count}} din cele {{tried}} sărituri marcate de waypointuri aterizează sigur când le încearcă aplicația, așa că pot deveni legături de săritură pe care le folosesc boții (hinturile rămân cum sunt).",
+  "jumpMarksLand_other": "{{count}} din cele {{tried}} de sărituri marcate de waypointuri aterizează sigur când le încearcă aplicația, așa că pot deveni legături de săritură pe care le folosesc boții (hinturile rămân cum sunt).",
+  "addJumpLinks_one": "Adaugă {{count}} legătură de săritură",
+  "addJumpLinks_few": "Adaugă {{count}} legături de săritură",
+  "addJumpLinks_other": "Adaugă {{count}} de legături de săritură",
+  "jumpMarksInNavFixer": "Importă fișierul ăsta în Hinturile din Reparator nav ca să le adaugi ca legături de săritură."
 }

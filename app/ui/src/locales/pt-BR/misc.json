@@ -308,6 +308,7 @@
     "languageInfo": "Os comandos de voz entendem este idioma. Automático segue o idioma do app. Ele é definido, não adivinhado a cada frase, porque adivinhar com poucas palavras costuma errar. Uma escolha só para as suas partidas e os seus servidores neste computador; um servidor Linux a recebe quando a voz é configurada nele.",
     "auto": "Automático ({{name}})",
     "asSaid": "As frases neste idioma vão para os bots do jeito que você fala.",
+    "weakLang": "Os comandos de voz entendem este idioma com menos precisão que a maioria. O chat digitado é mais confiável.",
     "model": "Modelo de fala",
     "base": "Base",
     "small": "Small",
