@@ -151,22 +151,46 @@ bool:tw_clear(const Float:lo[3], const Float:hi[3])
 }
 
 // The floor under a box's footprint is level at z (each corner and the middle within 6)
-bool:tw_floor(const Float:lo[3], const Float:hi[3], Float:z)
+bool:tw_floor(const Float:lo[3], const Float:hi[3], &Float:z, bool:adjust = false)
 {
 	new Float:a[3], Float:b[3], Float:f
+	// (the platform: built from the highest of its floor's corners, 40 over to 80 under the base's)
+	if (adjust)
+	{
+		new Float:top = -99999.0
+		for (new c = 0; c < 5; c++)
+		{
+			a[0] = c == 4 ? (lo[0] + hi[0]) * 0.5 : (c & 1) ? hi[0] - 4.0 : lo[0] + 4.0
+			a[1] = c == 4 ? (lo[1] + hi[1]) * 0.5 : (c & 2) ? hi[1] - 4.0 : lo[1] + 4.0
+			a[2] = z + 40.0
+			vec_copy(a, b)
+			b[2] = z - 80.0
+			engfunc(EngFunc_TraceLine, a, b, IGNORE_MONSTERS, 0, 0)
+			get_tr2(0, TR_flFraction, f)
+			if (f < 1.0 && !get_tr2(0, TR_StartSolid))
+				top = floatmax(top, a[2] - 120.0 * f)
+		}
+		// (a floor a little off the base's: inferno's bases are on streets that rise and fall - the way up is checked
+		// from where the builders are, tw_path_ok)
+		if (top > -99999.0)
+			z = top
+	}
 	for (new c = 0; c < 5; c++)
 	{
 		a[0] = c == 4 ? (lo[0] + hi[0]) * 0.5 : (c & 1) ? hi[0] - 4.0 : lo[0] + 4.0
 		a[1] = c == 4 ? (lo[1] + hi[1]) * 0.5 : (c & 2) ? hi[1] - 4.0 : lo[1] + 4.0
 		a[2] = z + 30.0
 		vec_copy(a, b)
-		b[2] = z - 30.0
+		b[2] = z - 60.0
 		engfunc(EngFunc_TraceLine, a, b, IGNORE_MONSTERS, 0, 0)
 		get_tr2(0, TR_flFraction, f)
-		if (f >= 1.0 || floatabs(a[2] - 60.0 * f - z) > 6.0)
+		// (a little lower is all right - blocks stay where they're put, and the stair's first step is that much higher: still
+		// a jump; higher, the bottom blocks would be in the floor. inferno's streets were 7 off level everywhere)
+		new Float:dz = a[2] - 90.0 * f - z
+		if (f >= 1.0 || dz > 6.0 || dz < -36.0)
 		{
 			if (!g_TwWhy[0] && !g_TwWhy[1])
-				log_amx("[botbuild] tower floor: at %.0f %.0f the floor is %.0f, not %.0f (%s)", a[0], a[1], a[2] - 60.0 * f, z, f >= 1.0 ? "none within 30" : get_tr2(0, TR_StartSolid) ? "started in something" : "another height")
+				log_amx("[botbuild] tower floor: at %.0f %.0f the floor is %.0f, not %.0f (%s)", a[0], a[1], a[2] - 90.0 * f, z, f >= 1.0 ? "none within 60" : get_tr2(0, TR_StartSolid) ? "started in something" : "another height")
 			return false
 		}
 	}
@@ -375,11 +399,13 @@ bool:tw_try(k, p, s, cols, rows, layers, steps, Float:z, Float:ox, Float:oy, idx
 	new Float:cx = g_Center[k][0] + ox, Float:cy = g_Center[k][1] + oy
 	lo[0] = cx - w * 0.5; lo[1] = cy - l * 0.5; lo[2] = z
 	hi[0] = cx + w * 0.5; hi[1] = cy + l * 0.5; hi[2] = z + top + 80.0
-	if (!tw_floor(lo, hi, z))
+	if (!tw_floor(lo, hi, z, true))
 	{
 		g_TwWhy[0]++
 		return false
 	}
+	lo[2] = z
+	hi[2] = z + top + 80.0
 	if (!tw_clear(lo, hi))
 	{
 		g_TwWhy[1]++
