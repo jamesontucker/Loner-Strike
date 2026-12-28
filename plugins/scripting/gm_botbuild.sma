@@ -244,6 +244,7 @@ native botnav_area(index, Float:center[3])
 native botnav_area_at(Float:pos[3])
 native botnav_flood(slot, Float:origin[3], ladders = 0, Float:farther = 0.0)
 native botnav_farthest(slot, Float:out[3])
+native botnav_no_jump(id, Float:secs)
 native Float:botnav_flood_dist(slot, area)
 native botnav_area_box(index, Float:lo[3], Float:hi[3])
 native botnav_area_link(index, n)
@@ -4208,6 +4209,7 @@ public bb_end_round()
 	log_amx("[botbuild] round over %.0f s after the release: %d builders left, the %s won", held, g_Left, won ? "builders" : "zombies")
 	log_amx("[botbuild] fight: %d hit(s) on the zombie nearest getting in, %d on others; zombie rolls at doors %d made, %d not", g_FocusHit[1], g_FocusHit[0], g_ZRolls[1], g_ZRolls[0])
 	g_FocusHit[0] = g_FocusHit[1] = g_ZRolls[0] = g_ZRolls[1] = 0
+	watch_note()
 	adapt(won)
 	g_LeftAt = 0.0
 }
@@ -6744,7 +6746,7 @@ report_build(const when[])
 		log_amx("[botbuild] %s: base %d: %d of %d walled openings shut (%d cells open besides the door), %d held openings, door %s, inner layers up %d of %d, %d builders%s%s",
 			when, k, shut, walls, gaps, held, g_DoorOp[g_S] < 0 ? "none" : sb_shown(k) ? "hard" : door_open() ? "open" : "SHUT",
 			up, layers, builders, shut == walls && !held ? ", enclosed" : "",
-			g_DoorOp[g_S] >= 0 && (g_DoorKind[g_S] == DK_HARD || g_DoorKind[g_S] == DK_JUMP || g_DoorKind[g_S] == DK_CRAWL) && sb_shown(k) ? (hd_built(g_S) ? ", its door's sill up" : ", its door's sill NOT up") : "")
+			g_DoorOp[g_S] >= 0 && !sb_is(k) && (g_DoorKind[g_S] == DK_HARD || g_DoorKind[g_S] == DK_JUMP || g_DoorKind[g_S] == DK_CRAWL) && sb_shown(k) ? (hd_built(g_S) ? ", its door's sill up" : ", its door's sill NOT up") : "")
 	}
 	blocks_on()
 	// (what the walls look like, and how safe the build was: once, at the prep)
@@ -6869,8 +6871,10 @@ wait_spot(id, k, Float:spot[3])
 // (false: none 40 clear of the landing)
 bool:step_aside_spot(id, k, const Float:me[3], const Float:land[3], Float:spot[3])
 {
-	new Float:best = 40.0, bool:got, Float:p[3], Float:q[3], Float:f, Float:o3[3]
-	for (new r = 40; r <= 96; r += 28)
+	// (shoulder to shoulder is room enough: a player's 32 wide, and a cramped base held three where the landing's lane
+	// had to stay clear)
+	new Float:best = 33.0, bool:got, Float:p[3], Float:q[3], Float:f, Float:o3[3]
+	for (new r = 34; r <= 96; r += 31)
 		for (new a = 0; a < 16; a++)
 		{
 			p[0] = me[0] + floatcos(a * 22.5, degrees) * r
@@ -6890,7 +6894,7 @@ bool:step_aside_spot(id, k, const Float:me[3], const Float:land[3], Float:spot[3
 				if (o != id && is_user_alive(o))
 				{
 					pev(o, pev_origin, o3)
-					v = floatmin(v, dist2d(p, o3) + 6.0)
+					v = floatmin(v, dist2d(p, o3))
 				}
 			if (v > best)
 			{
@@ -7693,7 +7697,7 @@ breach_tick(Float:now)
 					g_ZInLogged[z] = true
 					new Float:dd = g_DoorOp[g_S] >= 0 ? get_distance_f(zp, doorOut) : 9999.0
 					log_amx("[botbuild] zombie in: %d in base %d %s%s%s (door kind %d, sill up %d, ducked %d, on %d, on a way %d, crawl %d)", z, k, now < g_BreachUntil[g_S] ? "" : "FIRST ", dd < 150.0 ? "by the door" : "away from the door",
-						dd < 150.0 ? (!hd_built(g_S) ? ", no roll there (no sill or lid)" : g_ZDoorOk[z] || (g_ZDoorMadeAt[z] > 0.0 && now - g_ZDoorMadeAt[z] < 9.0) ? ", its roll made" : ", its roll NOT made") : "",
+						dd < 150.0 ? (!hd_built(g_S) && !(sb_is(k) && sb_shown(k) && sb_way_hard(sb_idx(g_S))) ? ", no roll there (no sill or lid)" : g_ZDoorOk[z] || (g_ZDoorMadeAt[z] > 0.0 && now - g_ZDoorMadeAt[z] < 9.0) ? ", its roll made" : ", its roll NOT made") : "",
 						g_DoorKind[g_S], hd_built(g_S), (pev(z, pev_flags) & FL_DUCKING) ? 1 : 0, pev(z, pev_groundentity), g_RpBase[z] >= 0 ? 1 : 0, g_COn[z] ? 1 : 0)
 				}
 			}
@@ -7730,6 +7734,7 @@ breach_tick(Float:now)
 		if (atDoor >= 3)
 			frost_at(doorOut, now, true)
 		overrun_check(k, inside, hole, now)
+		watch_check(k, now)
 	}
 }
 
@@ -7778,6 +7783,62 @@ overrun_check(k, inside, const Float:hole[3], Float:now)
 		return
 	log_amx("[botbuild] overrun: base %d, %d zombie(s) in, %d builder(s) holding it; getting away", k, inside, held)
 	fort_escape(hole, now)
+}
+
+// (correctness log) How long each base's way in went unwatched in the fight while a zombie was within 400 of it: no
+// builder of the base alive with a clear line to it and looking within 60 degrees of it (the door's mouth; a tower's
+// stair head). Counted at 0.5 s steps, said at the round's end
+new Float:g_WatchNear[MAX_ACT], Float:g_WatchBlind[MAX_ACT], Float:g_WatchAt[MAX_ACT]
+watch_check(k, Float:now)
+{
+	if (!(g_ReleaseAt > g_PrepAt && now > g_ReleaseAt + 3.0))
+		return
+	new Float:at[3]
+	if (g_TwSlot == g_S && g_SbPN[TW_I] > 1)
+		vec_copy(g_SbP[TW_I][g_SbPN[TW_I] - 1], at)
+	else if (g_DoorOp[g_S] >= 0)
+	{
+		op_point(g_DoorOp[g_S], door_mid(), 0.0, at)
+		at[2] = g_Center[k][2] + 20.0
+	}
+	else
+		return
+	new Float:dt = g_WatchAt[g_S] > 0.0 ? floatmin(now - g_WatchAt[g_S], 1.0) : 0.5
+	g_WatchAt[g_S] = now
+	new Float:p[3], bool:near
+	for (new z = 1; z <= MaxClients && !near; z++)
+		if (is_user_alive(z) && get_user_team(z) == USER_ZOMBIE)
+		{
+			pev(z, pev_origin, p)
+			near = get_distance_f(p, at) < 400.0
+		}
+	if (!near)
+		return
+	g_WatchNear[g_S] += dt
+	new Float:va[3]
+	for (new id = 1; id <= MaxClients; id++)
+	{
+		if (!human_bot(id) || g_BotBase[id] != g_S)
+			continue
+		pev(id, pev_origin, p)
+		pev(id, pev_v_angle, va)
+		new Float:off = floatatan2(at[1] - p[1], at[0] - p[0], degrees) - va[1]
+		while (off > 180.0) off -= 360.0
+		while (off < -180.0) off += 360.0
+		if (floatabs(off) < 60.0 && sees(id, at, -1))
+			return
+	}
+	g_WatchBlind[g_S] += dt
+}
+
+watch_note()
+{
+	for (new s = 0; s < g_ActN; s++)
+	{
+		if (g_WatchNear[s] > 0.0)
+			log_amx("[botbuild] watch: base %d's way in unwatched %.0f s of %.0f s with a zombie near", g_Act[s], g_WatchBlind[s], g_WatchNear[s])
+		g_WatchNear[s] = g_WatchBlind[s] = g_WatchAt[s] = 0.0
+	}
 }
 
 // Slot g_S's builders get away from a spot (its overrun fort, or for the climb test the base itself), each as a player

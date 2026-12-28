@@ -2706,6 +2706,15 @@ sb_rp_start(id, s, i, chance)
 	g_RpAirAt[id] = 0.0
 	g_RpWaitAt[id] = 0.0
 	g_RpMiss[id] = random_num(1, 100) > chance ? 1 : -1
+	// (a zombie's go at a bot base's door by its way in is the door's one roll: its own hop there after goes by it too)
+	if (get_user_team(id) == USER_ZOMBIE && i != TW_I && i != TW_B && ((i == SB_MAX + s && hd_built(s)) || (sb_is(g_Act[s]) && sb_way_hard(i))))
+	{
+		g_ZDoorNear[id] = true
+		g_ZDoorOk[id] = g_RpMiss[id] < 0
+		g_ZDoorUntil[id] = get_gametime() + 6.0
+		if (g_ZDoorOk[id])
+			g_ZDoorMadeAt[id] = get_gametime()
+	}
 	g_RpBackup[id] = g_RpRunupAt[id] = 0.0
 	g_RpBalk[id] = false
 	// (correctness log: a tower climb's start - nobody at the head, an opening, or watched)
@@ -2969,7 +2978,10 @@ public sb_prethink(id)
 	if (get_user_team(id) == USER_ZOMBIE)
 	{
 		if (bb_game())
+		{
 			z_door_roll(id, now)
+			z_door_held(id)
+		}
 		if (bb_game())
 			hd_off_sill(id, now)
 		if (bb_game() && now >= next[id])
@@ -4345,11 +4357,23 @@ z_door_roll(id, Float:now)
 	for (new s = 0; s < g_ActN; s++)
 	{
 		new i = SB_MAX + s
-		if (sb_is(g_Act[s]) || g_Act[s] == HELPK || !g_SbBN[i] || sb_idx(s) != i || !g_SbPN[i] || !sb_placed(s, 0)
-			|| (g_DoorKind[s] != DK_HARD && g_DoorKind[s] != DK_JUMP && g_DoorKind[s] != DK_CRAWL))
-			continue
-		if (dist2d(me, g_SbAt[i][0]) > 120.0 || floatabs(me[2] - g_SbAt[i][0][2]) > 110.0)
-			continue
+		if (sb_is(g_Act[s]))
+		{
+			// (a saved base - a player's own, kept from another game: its way in, where that takes a jump or a crouch)
+			i = sb_idx(s)
+			if (i < 0 || i == TW_I || !sb_shown(g_Act[s]) || g_SbPN[i] < 2 || !sb_way_hard(i))
+				continue
+			if (!sb_near_way(me, i))
+				continue
+		}
+		else
+		{
+			if (g_Act[s] == HELPK || !g_SbBN[i] || sb_idx(s) != i || !g_SbPN[i] || !sb_placed(s, 0)
+				|| (g_DoorKind[s] != DK_HARD && g_DoorKind[s] != DK_JUMP && g_DoorKind[s] != DK_CRAWL))
+				continue
+			if ((dist2d(me, g_SbAt[i][0]) > 120.0 && dist2d(me, g_SbP[i][0]) > 90.0) || floatabs(me[2] - g_SbAt[i][0][2]) > 110.0)
+				continue
+		}
 		g_ZDoorNear[id] = true
 		if (now >= g_ZDoorUntil[id])
 		{
@@ -4363,10 +4387,32 @@ z_door_roll(id, Float:now)
 	}
 }
 
-// Whether a zombie keeps off the jump and the crouch at a door just now (its go there not made)
+// Whether a way in takes a jump or a crouch (any point of it off the ground, or ducked)
+bool:sb_way_hard(i)
+{
+	for (new w = 0; w < g_SbPN[i]; w++)
+		if (!(g_SbPF[i][w] & 2) || (g_SbPF[i][w] & 1))
+			return true
+	return false
+}
+
+// Within 60 of a way's start or of its first half
+bool:sb_near_way(const Float:me[3], i)
+{
+	for (new w = 0; w <= g_SbPN[i] / 2; w += 2)
+		if (dist2d(me, g_SbP[i][w]) < (w ? 60.0 : 90.0) && floatabs(me[2] - g_SbP[i][w][2]) < 90.0)
+			return true
+	return false
+}
+
+// Whether a zombie keeps off the jump and the crouch at a door just now (its go there not made) - its keys' and gm_botnav's
+// steering jumps alike (the steering's own hops took zombies over aztec's sills with no roll made: 69 of 106 first ones in)
 bool:z_door_held(id)
 {
-	return g_ZDoorNear[id] && !g_ZDoorOk[id] && get_gametime() < g_ZDoorUntil[id]
+	new bool:held = g_ZDoorNear[id] && !g_ZDoorOk[id] && get_gametime() < g_ZDoorUntil[id]
+	if (held)
+		botnav_no_jump(id, 0.3)
+	return held
 }
 
 // How the tower's stair head is held, for a zombie at its foot: 0 nobody there (no builder alive within 200 of it), 1 an
