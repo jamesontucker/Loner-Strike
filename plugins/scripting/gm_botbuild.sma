@@ -8231,7 +8231,7 @@ public escape_note(id)
 // sees it, one a few seconds (door: only one holding the door)
 frost_at(const Float:at[3], Float:now, bool:door)
 {
-	if (now < g_FrostAt[g_S])
+	if (now < g_FrostAt[g_S] || g_TestHold)
 		return
 	new best, Float:near = 900.0, Float:me[3]
 	for (new id = 1; id <= MaxClients; id++)
@@ -8300,7 +8300,8 @@ power_tick(id, Float:now)
 		case C_HUNTER, C_SHOOTER, C_ELECTRIC: use = (now - g_ReleaseAt > 4.0 && now - g_ReleaseAt < 12.0) || zombie_near(id, me, 1000.0, false)
 		default: use = zombie_near(id, me, 650.0, true)
 	}
-	if (use)
+	// (climb test 3: nothing of the builders' that hurts a zombie - their class powers zapped the climbers)
+	if (use && !g_TestHold)
 		amxclient_cmd(id, "moc")
 	// (low on health: the shop's +50 HP, if it can afford it)
 	if (get_user_health(id) < 45 && random_num(1, 100) <= 50)
