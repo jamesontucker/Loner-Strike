@@ -1510,13 +1510,9 @@ public fwdTouch(booster, plr)
 	
 	// Loner-Strike: two bots of a team on top of each other aren't boosting - they crowd at a ladder or a
 	// hiding spot. The one on top steps off instead of both being slapped (25 a second) for it
+	// (stepped off with its keys - gm_botnav's off-someone's-head rule - not pushed)
 	if( is_user_bot(booster) && is_user_bot(plr) )
 	{
-		new Float:vVel[3], Float:fA = random_float(0.0, 360.0);
-		pev(plr, pev_velocity, vVel);
-		vVel[0] = floatcos(fA, degrees) * 160.0;
-		vVel[1] = floatsin(fA, degrees) * 160.0;
-		set_pev(plr, pev_velocity, vVel);
 		return FMRES_IGNORED;
 	}
 	
