@@ -4529,7 +4529,7 @@ public task_tick()
 					// (a base with a way in that takes a jump or a crouch, one at a time: not its turn, it waits by the
 					// way's start for it - routed to the inside instead, the mesh's way through the base's walls failed
 					// over and over and one wandered beside the door for the prep's last 16 s)
-					if (sb_shown(g_Act[g_S]) && g_RpBase[id] < 0)
+					if (sb_shown(g_Act[g_S]) && g_RpBase[id] < 0 && sb_idx(g_S) != TW_I)
 					{
 						new Float:st[3]
 						g_WayId = id
@@ -5065,7 +5065,7 @@ loiter(id, why = L_OTHER)
 			sb_spot(g_Act[g_S], c)
 		// (its base shut but for a way in that takes a jump or a crouch: by that way's start, not routed at its middle
 		// through walls the mesh can't see past - one stood 700 off with no route for the build's last half minute)
-		if (sb_shown(g_Act[g_S]) && !inside(id))
+		if (sb_shown(g_Act[g_S]) && !inside(id) && sb_idx(g_S) != TW_I)
 		{
 			g_WayId = id
 			sb_way_spot(g_S, c)
