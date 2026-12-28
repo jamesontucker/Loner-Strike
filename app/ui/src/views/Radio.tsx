@@ -18,6 +18,8 @@ type Station = {
   soma?: boolean;
   /** Rainwave: its own API */
   rainwave?: boolean;
+  /** the station's Ogg stream, played on Windows instead (see FEED: Rainwave doesn't let pages read its MP3) */
+  ogg?: string;
   /** an Airtime station: its live-info API */
   airtime?: boolean;
   /** an AzuraCast station: its now-playing API */
@@ -45,7 +47,7 @@ const STATIONS: Station[] = [
   { name: "HardBase.FM", key: 5, desc: "Hardstyle and jumpstyle", stream: "https://listener3.mp3.tb-group.fm/hb.mp3", site: "https://www.hardbase.fm/", credit: "HardBase.FM" },
   { name: "SomaFM DEF CON Radio", key: 6, desc: "Music for hacking, from the DEF CON hacker conference", stream: "https://ice1.somafm.com/defcon-128-mp3", site: "https://somafm.com/defcon/", credit: "SomaFM: DEF CON Radio", soma: true, now: "https://somafm.com/songs/defcon.json" },
   { name: "SceneSat", key: 7, desc: "Demoscene and computer music", stream: "https://streams.scenesat.com/main/hq.mp3", site: "https://scenesat.com/", credit: "SceneSat Radio", now: "https://streams.scenesat.com/status-json.xsl", mount: "/main/hq.mp3" },
-  { name: "Rainwave", key: 8, desc: "Video game music, on air since 2003", stream: "https://relay.rainwave.cc/game.mp3", site: "https://rainwave.cc/", credit: "Rainwave", rainwave: true, now: "https://rainwave.cc/api4/info?sid=1" },
+  { name: "Rainwave", key: 8, desc: "Video game music, on air since 2003", stream: "https://relay.rainwave.cc/game.mp3", ogg: "https://relay.rainwave.cc/game.ogg", site: "https://rainwave.cc/", credit: "Rainwave", rainwave: true, now: "https://rainwave.cc/api4/info?sid=1" },
   { name: "0N 2000s", key: 9, desc: "Hits from the 2000s", stream: "https://0n-2000s.radionetz.de/0n-2000s.mp3", site: "https://www.0nlineradio.com/", credit: "0nlineradio: 2000s", now: "https://0n-2000s.radionetz.de/status-json.xsl", mount: "/0n-2000s.mp3" },
   { name: "Radio Bob Nu Metal", key: 10, desc: "Nu metal, from Korn to Linkin Park", stream: "https://streams.radiobob.de/numetal/mp3-192/", site: "https://www.radiobob.de/", credit: "Radio Bob" },
   { name: "Generations 2000s", key: 11, desc: "2000s rap and R&B, by Paris hip-hop station Generations", stream: "https://generations-2000.ice.infomaniak.ch/generations-2000.mp3", site: "https://generations.fr/radio/webradio/53/generations-2000-s", credit: "Generations: 2000s" },
@@ -62,9 +64,9 @@ const STATIONS: Station[] = [
   { name: "SomaFM Vaporwaves", key: 17, desc: "Vaporwave, slowed and dreamy", stream: "https://ice1.somafm.com/vaporwaves-128-mp3", site: "https://somafm.com/vaporwaves/", credit: "SomaFM: Vaporwaves", soma: true, chill: true, now: "https://somafm.com/songs/vaporwaves.json" },
   { name: "Nightride FM Chillsynth", key: 18, desc: "Chill synthwave", stream: "https://stream.nightride.fm/chillsynth.mp3", site: "https://nightride.fm/", credit: "Nightride FM: Chillsynth", chill: true, nightride: "chillsynth", now: "https://nightride.fm/meta" },
   { name: "Radio Paradise Mellow Mix", key: 19, desc: "Mellow rock, folk and world music, mixed by hand", stream: "https://stream.radioparadise.com/mellow-192", site: "https://radioparadise.com/", credit: "Radio Paradise: Mellow Mix", chill: true },
-  { name: "Rainwave OC ReMix", key: 20, desc: "Fan remixes of video game music", stream: "https://relay.rainwave.cc/ocremix.mp3", site: "https://rainwave.cc/ocremix/", credit: "Rainwave: OC ReMix", rainwave: true, chill: true, now: "https://rainwave.cc/api4/info?sid=2" },
-  { name: "Rainwave Chiptune", key: 21, desc: "Chiptunes from old consoles and computers", stream: "https://relay.rainwave.cc/chiptune.mp3", site: "https://rainwave.cc/chiptune/", credit: "Rainwave: Chiptune", rainwave: true, chill: true, now: "https://rainwave.cc/api4/info?sid=4" },
-  { name: "Rainwave Chill", key: 22, desc: "Calm video game music", stream: "https://relay.rainwave.cc/chill.mp3", site: "https://rainwave.cc/chill/", credit: "Rainwave: Chill", rainwave: true, chill: true, now: "https://rainwave.cc/api4/info?sid=6" },
+  { name: "Rainwave OC ReMix", key: 20, desc: "Fan remixes of video game music", stream: "https://relay.rainwave.cc/ocremix.mp3", ogg: "https://relay.rainwave.cc/ocremix.ogg", site: "https://rainwave.cc/ocremix/", credit: "Rainwave: OC ReMix", rainwave: true, chill: true, now: "https://rainwave.cc/api4/info?sid=2" },
+  { name: "Rainwave Chiptune", key: 21, desc: "Chiptunes from old consoles and computers", stream: "https://relay.rainwave.cc/chiptune.mp3", ogg: "https://relay.rainwave.cc/chiptune.ogg", site: "https://rainwave.cc/chiptune/", credit: "Rainwave: Chiptune", rainwave: true, chill: true, now: "https://rainwave.cc/api4/info?sid=4" },
+  { name: "Rainwave Chill", key: 22, desc: "Calm video game music", stream: "https://relay.rainwave.cc/chill.mp3", ogg: "https://relay.rainwave.cc/chill.ogg", site: "https://rainwave.cc/chill/", credit: "Rainwave: Chill", rainwave: true, chill: true, now: "https://rainwave.cc/api4/info?sid=6" },
 ];
 
 /** Nightride FM: its /meta is a live event stream that opens with what's on every station. Read
@@ -118,19 +120,102 @@ async function nowPlaying(s: Station, signal: AbortSignal): Promise<string> {
   const main = sources.find((x: { listenurl?: string }) => x.listenurl?.endsWith(s.mount ?? "/stream")) ?? sources[0];
   return String(main?.title ?? "").trim();
 }
+const UA = typeof navigator === "undefined" ? "" : navigator.userAgent;
+const WINDOWS = /Windows/.test(UA);
+/** Windows: the radio's WebView2 (Edge; 159 measured, 2026-12-28) won't start an MP3 stream until
+ *  it has read about 1 MB of it (its FFmpeg demuxer's probe): ~60 s at 128 kbps, ~40 s at 192, so
+ *  every station "wasn't answering" after the 15 s the radio waits (2.0.0's "the radio's broken").
+ *  Handed over through Media Source, Edge starts the same stream at once: there the stream is read
+ *  here with fetch and fed in (feed). That needs the station to let pages read it (CORS), as all of
+ *  ours do but Rainwave, which plays its Ogg stream on Windows instead (Edge starts that at once).
+ *  Anything else (a player's own station without CORS) plays the plain way, given longer to start. */
+const FEED = WINDOWS && typeof MediaSource !== "undefined" && MediaSource.isTypeSupported("audio/mpeg");
+
+/** Why a station stopped: the audio element's MediaError code, or the radio's own reason. */
+type Why = number | "slow" | "stalled" | "blocked";
 /** Why a station didn't play, from the audio element's MediaError code. 4 (no source it can play):
  *  on Linux the WebKitGTK player has no MP3/AAC decoder without GStreamer's plugins; on Windows
  *  WebView2 plays both, so there it's a stream that never arrived (as 2, the network). On
  *  Windows the stream is fetched by the WebView2 process (msedgewebview2.exe), which a firewall
- *  rule for Loner-Strike alone doesn't cover. Anything else: the plain message. */
-const failed = (code = 0) => {
-  const ua = typeof navigator === "undefined" ? "" : navigator.userAgent;
-  const linux = /Linux/.test(ua) && !/Android/.test(ua);
-  if (/Windows/.test(ua) && (code === 2 || code === 4)) return tr("misc:radio.failedWindows");
+ *  rule for Loner-Strike alone doesn't cover. "slow": connected but no music came; "stalled": the
+ *  music stopped coming; "blocked": the webview wouldn't start the sound (autoplay rules).
+ *  Anything else: the plain message. */
+const failed = (code: Why = 0) => {
+  const linux = /Linux/.test(UA) && !/Android/.test(UA);
+  if (code === "slow") return tr("misc:radio.failedSlow");
+  if (code === "stalled") return tr("misc:radio.failedStalled");
+  if (code === "blocked") return tr("misc:radio.failedBlocked");
+  if (WINDOWS && (code === 2 || code === 4)) return tr("misc:radio.failedWindows");
   if (code === 4) return tr(linux ? "misc:radio.failedCodecLinux" : "misc:radio.failedCodec");
   if (code === 2) return tr("misc:radio.failedNetwork");
   return tr("misc:radio.failed");
 };
+
+/** True once `event` fires on `target`; false if `signal` aborts first. */
+const until = (target: EventTarget, event: string, signal: AbortSignal) =>
+  new Promise<boolean>((done) => {
+    if (signal.aborted) return done(false);
+    const on = () => { signal.removeEventListener("abort", off); done(true); };
+    const off = () => { target.removeEventListener(event, on); done(false); };
+    target.addEventListener(event, on, { once: true });
+    signal.addEventListener("abort", off, { once: true });
+  });
+
+/** Plays `url` in `a` through Media Source, the stream read here with fetch (see FEED). False when
+ *  the page may not read the stream, or it isn't MP3: the caller plays it the plain way then. The
+ *  reading goes on until `signal` aborts or the station hangs up; about the last minute is kept. */
+async function feed(a: HTMLAudioElement, url: string, signal: AbortSignal): Promise<boolean> {
+  let r: Response;
+  try {
+    r = await fetch(url, { signal, cache: "no-store" });
+  } catch {
+    return false;
+  }
+  const body = r.body;
+  const type = (r.headers.get("content-type") ?? "").split(";")[0].trim().toLowerCase();
+  if (signal.aborted || !r.ok || !body || (type !== "audio/mpeg" && type !== "audio/mp3")) {
+    body?.cancel().catch(() => {});
+    return false;
+  }
+  const ms = new MediaSource();
+  const src = URL.createObjectURL(ms);
+  a.src = src;
+  const opened = await until(ms, "sourceopen", signal);
+  URL.revokeObjectURL(src);
+  if (!opened) {
+    body.cancel().catch(() => {});
+    return true;
+  }
+  const sb = ms.addSourceBuffer("audio/mpeg");
+  // (an MP3 stream has no timestamps: each piece goes on after the last)
+  sb.mode = "sequence";
+  const reader = body.getReader();
+  signal.addEventListener("abort", () => reader.cancel().catch(() => {}), { once: true });
+  // one append or remove, done (rejects when the source is gone: stopped)
+  const step = (run: () => void) =>
+    new Promise<void>((ok, bad) => {
+      const done = () => { sb.removeEventListener("error", err); ok(); };
+      const err = () => { sb.removeEventListener("updateend", done); bad(new Error("radio: append")); };
+      sb.addEventListener("updateend", done, { once: true });
+      sb.addEventListener("error", err, { once: true });
+      run();
+    });
+  void (async () => {
+    try {
+      for (;;) {
+        const { value, done } = await reader.read();
+        if (done || signal.aborted) break;
+        const b = sb.buffered;
+        if (b.length && a.currentTime - b.start(0) > 60) await step(() => sb.remove(0, a.currentTime - 30));
+        await step(() => sb.appendBuffer(value));
+      }
+      if (!signal.aborted && ms.readyState === "open") ms.endOfStream();
+    } catch {
+      /* stopped, or the station dropped: what's buffered plays out, then the stuck check says so */
+    }
+  })();
+  return true;
+}
 /** A station's description in the current language (by its key); the player's own show where they stream from. */
 const desc = (s: Station) => (s.mine ? host(s.stream) : tr(`misc:radio.desc.${s.key}`));
 const host = (url: string) => { try { return new URL(url).host; } catch { return url; } };
@@ -201,27 +286,44 @@ async function fromPlaylist(url: URL): Promise<string> {
   return link;
 }
 
-/** Plays a link for a moment, muted, to see that it really is audio that answers. */
+/** Plays a link for a moment, muted, to see that it really is audio that answers. On Windows it's
+ *  fed in where it can be (FEED); one played the plain way there that's still arriving without an
+ *  error when time's up counts too (Edge only starts it after about 1 MB). */
 function tryStream(src: string, ms = 12000): Promise<void> {
   return new Promise((resolve, reject) => {
     const a = new Audio();
     a.muted = true;
     a.preload = "auto";
+    const ctl = new AbortController();
+    let plain = !FEED;
     let done = false;
     const end = (ok: boolean) => {
       if (done) return;
       done = true;
       clearTimeout(timer);
+      ctl.abort();
       a.pause();
       a.removeAttribute("src");
       a.load();
       if (ok) resolve(); else reject(new AddError("noPlay"));
     };
-    const timer = window.setTimeout(() => end(false), ms);
+    const timer = window.setTimeout(() => end(WINDOWS && plain && !a.error && a.networkState === HTMLMediaElement.NETWORK_LOADING), ms);
     a.addEventListener("playing", () => end(true));
     a.addEventListener("error", () => end(false));
-    a.src = src;
-    a.play().catch((e: DOMException) => { if (e.name !== "AbortError") end(false); });
+    const start = () => a.play().catch((e: DOMException) => { if (e.name !== "AbortError") end(false); });
+    if (!FEED) {
+      a.src = src;
+      start();
+      return;
+    }
+    void feed(a, src, ctl.signal).then((fed) => {
+      if (done) return;
+      if (!fed) {
+        plain = true;
+        a.src = src;
+      }
+      start();
+    });
   });
 }
 
@@ -285,7 +387,7 @@ export function Radio() {
   const [at, setAt] = useState(() => savedStation(all));
   const [state, setState] = useState<State>("stopped");
   // (the last failure's MediaError code, for failed())
-  const [errCode, setErrCode] = useState(0);
+  const [errCode, setErrCode] = useState<Why>(0);
   const [seconds, setSeconds] = useState(0);
   const [vol, setVol] = useState(() => {
     const v = Number(keep.get("ls-radio-volume") ?? "70");
@@ -310,6 +412,8 @@ export function Radio() {
   const [list, setList] = useState(false);
   const audio = useRef<HTMLAudioElement | null>(null);
   const tick = useRef<number | null>(null);
+  // (the stream being read in, on Windows: aborted to hang up)
+  const reading = useRef<AbortController | null>(null);
   const stateRef = useRef<State>("stopped");
   const canvas = useRef<HTMLCanvasElement>(null);
   const titleRef = useRef<HTMLDivElement>(null);
@@ -330,13 +434,15 @@ export function Radio() {
   const disconnect = useCallback(() => {
     if (tick.current) clearInterval(tick.current);
     tick.current = null;
+    reading.current?.abort();
+    reading.current = null;
     const a = audio.current;
     if (!a) return;
     a.pause();
     a.removeAttribute("src");
     a.load();
   }, []);
-  const fail = useCallback((code = 0) => {
+  const fail = useCallback((code: Why = 0) => {
     // (read before disconnect: dropping the source clears the element's error)
     setErrCode(code);
     disconnect();
@@ -350,13 +456,36 @@ export function Radio() {
     setSeconds(0);
     let last = 0;
     let stuck = 0;
-    a.src = allRef.current[index].stream;
-    a.play().catch((e: DOMException) => { if (e.name !== "AbortError" && stateRef.current === "connecting") fail(a.error?.code ?? (e.name === "NotSupportedError" ? 4 : 0)); });
-    // once a second: the clock, and give up if the stream hasn't moved for 15 s
+    let started = false;
+    const on = allRef.current[index];
+    const ctl = new AbortController();
+    reading.current = ctl;
+    const rejected = (e: DOMException) => {
+      if (e.name === "AbortError" || ctl.signal.aborted || stateRef.current !== "connecting") return;
+      fail(e.name === "NotAllowedError" ? "blocked" : a.error?.code ?? (e.name === "NotSupportedError" ? 4 : 0));
+    };
+    // (the plain way: the element fetches the stream itself)
+    let plain = !FEED;
+    const plainly = (url: string) => {
+      plain = true;
+      a.src = url;
+      a.play().catch(rejected);
+    };
+    if (WINDOWS && on.ogg) plainly(on.ogg);
+    else if (!FEED) plainly(on.stream);
+    else void feed(a, on.stream, ctl.signal).then((fed) => {
+      if (ctl.signal.aborted) return;
+      if (fed) a.play().catch(rejected);
+      else plainly(on.stream);
+    });
+    // once a second: the clock, and give up if the stream hasn't moved for 15 s. On Windows a stream
+    // played the plain way that's still arriving gets 90 s to start (Edge waits for ~1 MB, FEED).
     tick.current = window.setInterval(() => {
       if (a.currentTime > last) { last = a.currentTime; stuck = 0; } else stuck++;
+      if (stateRef.current === "playing") started = true;
       if (stateRef.current === "playing" && !stuck) setSeconds((s) => s + 1);
-      if (stuck >= 15) fail();
+      const arriving = WINDOWS && plain && !started && a.readyState === HTMLMediaElement.HAVE_NOTHING && a.networkState === HTMLMediaElement.NETWORK_LOADING;
+      if (stuck >= (arriving ? 90 : 15)) fail(started ? "stalled" : "slow");
     }, 1000);
   }, [at, fail]);
 
