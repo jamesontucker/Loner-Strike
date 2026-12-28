@@ -308,6 +308,7 @@
     "languageInfo": "Balso komandos supranta šią kalbą. „Automatiškai“ seka programos kalbą. Ji nustatyta, o ne spėjama kiekvienai eilutei, nes spėjimas iš kelių žodžių dažnai klaidingas. Vienas pasirinkimas tavo žaidimams ir serveriams šiame kompiuteryje; Linux serveris jį gauna, kai jame nustatomas balsas.",
     "auto": "Automatiškai ({{name}})",
     "asSaid": "Šia kalba pasakytos eilutės botams perduodamos taip, kaip jas pasakai.",
+    "weakLang": "Balso komandos šią kalbą supranta prasčiau nei daugumą kitų. Rašyti pokalbyje patikimiau.",
     "model": "Kalbos modelis",
     "base": "Base",
     "small": "Small",

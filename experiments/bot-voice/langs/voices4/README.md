@@ -75,3 +75,93 @@ All voices are invented: plain voice descriptions (castspec4.py). No real person
 - Voices 21-42 of each cast.
 - A better Latvian source voice.
 - More of each language's lines.
+
+## Pack 2g (2.0.1): Romanian, Bulgarian, Czech, Serbian, Croatian, Lithuanian, Kazakh, Uzbek, Hungarian (2026-12-24 to 27)
+
+The same idea as 2f for the speech-to-text languages added in 2.0.1 (Hungarian came a day later): invented native voices
+saying each language's most typed bot chat lines, made offline; live speech stays Qwen3-TTS's ten languages. The scripts
+are in experiments/bot-voice/langs (castspec8.py, natlines8.py, get8.py, v8lib.py, v8vox.py, v8vc.py, v8mtl.py, v8uz.py,
+choose8.py, rescore8.py, rejudge8.py, v8spk.py, pack2g.py, v8chain.py), the data in voices8/; the PC workspace is
+F:\ls-dev\voices8 (models), with S:\ls-agents\voices8 for the pack, the Uzbek judge and the test server.
+
+### Sources and licenses (checked 2026-12-24)
+
+None of the eight is a VoxCPM2 language, so every voice is designed by VoxCPM2 from its castspec8.py description saying
+Russian (only its timbre is used), and each language's words come from a free source; get8.py pins every download (a
+revision and a sha256 a file, the toolkit's commit zip).
+
+| Use | Source | License |
+|---|---|---|
+| Romanian, Bulgarian, Czech, Kazakh, Hungarian words (piloted) | Piper ro_RO-mihai, bg_BG-dimitar, cs_CZ-jirka (CC0; base hifi_tts_92, CC BY 4.0), cs_CZ-kasandra (CC BY 4.0, the author's own recordings), kk_KZ-issai-high (ISSAI KazakhTTS, CC BY 4.0, trained from scratch), hu_HU-imre (CC0), anna and berta (CC0; base hifi_tts_92) | as listed |
+| Croatian, Lithuanian words (piloted), Serbian in Latin letters | NeonGecko tts-vits-cv-hr, tts-vits-cv-lt (Coqui VITS on Common Voice) | BSD-3-Clause; data CC0 |
+| Serbian, Croatian, Lithuanian (chosen) | Chatterbox Multilingual (Resemble AI), the line written in Polish letters ("povlačim se" -> "powlaczim se"), language "pl" | MIT |
+| Uzbek | UAzimov/Uzbek-tts-chatterbox (a LoRA on Chatterbox, loaded with gokhaneraslan/chatterbox-finetuning, Apache-2.0); data: ISSAI USC (CC BY 4.0), Common Voice (CC0), YouTube-derived sets published as Apache-2.0 (the owner OK'd this provenance, 2026-12-24) | MIT |
+| Voice conversion | Chatterbox VC | MIT |
+| Checks | Whisper small and large-v3-turbo (MIT); Uzbek: BuzzASR/uzbek (MIT, Whisper large-v3 fine-tuned for Uzbek, FLEURS CER 6.6%) | MIT |
+
+Ruled out: Piper sr_RS-serbski_institut (CC BY-NC-SA, and Sorbian data), Piper cs_CZ-jirka-low and the Lithuanian
+reginute1/ingute voices (built on the en_US-lessac base, the open licensing question in piper-voices discussion 94;
+ingute also OpenRAIL-D), MMS-TTS (CC BY-NC), the gated Central Asian Chatterbox/CosyVoice models, abbos2332/uzbek-tts
+(no redistribution), Sayro (gated terms).
+
+### Lines
+
+natlines8.py: natlines4.py's choice (the pack's lines each chat types at least 3 times, its 16 most typed own lines, the
+core calls in its words), with two fixes: a translated section pairs with the English one only when it lines up (no
+English line kept in it sits elsewhere; ro and sr [smalltalk] paired "glhf" with "parallel parking is impossible"), and
+phrases that don't mean what the line's clip says are left out (OFF_PHRASE, reviewed by hand: "nice spray" doesn't play
+"good round", "over there" doesn't play "I'm here"); sites are found in Cyrillic too. Lines a voice: ro 65, bg 61, cs 66,
+sr 59, hr 66, lt 64, kk 50, uz 56, hu 64. spoken8.json, written by hand: diacritics put back, gamer English as players say
+it ("ghe ghe", "gé gé", "гэ гэ", "nájsz sot"), Czech sites as "áčko", "béčko".
+
+### Pilot and route (2 voices a language, every line; choose8.py)
+
+| lang | Piper/Neon + voice conversion | VoxCPM2 | Chatterbox Multilingual | route |
+|---|---|---|---|---|
+| ro | 60% | 88% | | VoxCPM2 |
+| bg | 65% | 86% | | VoxCPM2 |
+| cs | 83% | 79% | | conversion |
+| sr | 34% | 78% | 85% | Chatterbox Multilingual |
+| hr | 29% | 77% | 89% | Chatterbox Multilingual |
+| lt | 29% | 89% | 93% | Chatterbox Multilingual |
+| kk | 51% | 69% | | VoxCPM2 |
+| hu | 62% | 81% | | VoxCPM2 |
+
+NeonGecko's voices drop the first sounds of short lines ("kupujte" -> "Ukujite"), which no conversion mends.
+
+### Result: pack 2g (2026-12-27, not uploaded)
+
+- **Pack:** gm_botvoice-2g.zip, 250,237,760 bytes, sha256 3f4f29cbd58a5da2105c67ac7b291ced30c52bbe50327c1549b4ce18e24ae2e8,
+  802 voices (2f's 622 plus 180), 54,099 clips. S:\ls-agents\voices8\pack. Its url waits for the owner's OK
+  (pack.rs NOT_UPLOADED; https://dl.lonerstrike.com/voices/gm_botvoice-2g.zip).
+- **The casts:** the first 20 voices a language with a designed voice (castspec8.py's order; a kid whose design failed
+  makes room for the next), each with 4 kids and 3 very old.
+
+| lang | voices | of them kids / very old | lines a voice | clips heard right | pass rate |
+|---|---|---|---|---|---|
+| ro | 20 | 4 / 3 | 65 | 1110 of 1300 | 85% |
+| bg | 20 | 4 / 3 | 61 | 1077 of 1220 | 88% |
+| cs | 20 | 4 / 3 | 66 | 1096 of 1320 | 83% |
+| sr | 20 | 4 / 3 | 59 | 1064 of 1180 | 90% |
+| hr | 20 | 4 / 3 | 66 | 1184 of 1320 | 89% |
+| lt | 20 | 4 / 3 | 64 | 1197 of 1280 | 93% |
+| kk | 20 | 4 / 3 | 50 | 769 of 1000 | 76% |
+| uz | 20 | 4 / 3 | 56 | 853 of 1120 | 76% |
+| hu | 20 | 4 / 3 | 64 | 1005 of 1280 | 78% |
+
+- **"Heard right"** is v4lib.verdict as in 2f, with no language guess for any of the nine (Whisper calls a one-second
+  Serbian clip "hr" or "bs", Bulgarian "ru", Kazakh "ru"; "Mindegy!" heard exactly failed as another language: Hungarian
+  was rescored from the stored hearing, rescore8.py). Kazakh is judged by Whisper large-v3-turbo; Uzbek by BuzzASR/uzbek
+  (rejudge8.py re-heard the takes made before it: 72% against Whisper turbo's 46% on the same takes; Whisper's own Uzbek
+  is 46-72% of characters wrong, so with it "heard right" measured Whisper). Serbian and Uzbek are compared in Latin
+  letters. The English game phrases heard as English count ("Nice shot!").
+- **29 clips** (hr 12, lt 8, sr 8, ro 1, mostly breathy Chatterbox takes) failed lsv-encode's read-back check: they aren't
+  in the pack, those voices type those lines (gm_botvoice-2g.zip.dropped.txt).
+- **Countries to voices** (gm_botvoice region_lang, 2.0.1's 42 countries): a bot from cn/tw, jp, kr gets a Chinese, Japanese,
+  Korean native voice even when it chats in English; pl lv tr ua ro bg rs hr cz lt kz uz hu their pack cast's; de ru by br
+  pt fr es it the main cast's as before; the rest (th too) English. gm_botvoice_selftest on a hidden test server
+  (selftest8.py): 103 passed, 0 failed.
+- **Problems on the way:** Chatterbox Multilingual (0.1.7) let a special token (7363 > 6561) into s3gen: a device-side
+  assert left the card unusable mid-run; only speech tokens go there now, and a line that breaks a model is that line's
+  failed take. A llama-server on the processor was counted as a card user (about 25 needless stops): a card user is now
+  one nvidia-smi lists.

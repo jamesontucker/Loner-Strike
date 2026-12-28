@@ -306,6 +306,7 @@
     "languageInfo": "Voice commands understand this language. Automatic follows the app's language. It's set, not guessed for each line, because a guess from a few words is often wrong. One choice for your own games and your servers on this computer; a Linux server gets it when voice is set up there.",
     "auto": "Automatic ({{name}})",
     "asSaid": "Lines in this language go to the bots as you say them.",
+    "weakLang": "Voice commands understand this language less reliably than most. Typed chat is more reliable.",
     "model": "Speech model",
     "base": "Base",
     "small": "Small",

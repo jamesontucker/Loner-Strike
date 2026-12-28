@@ -71,28 +71,51 @@ pub fn speech_for(lang: &str, size: &str) -> &'static Speech {
 
 /// The languages voice understands (Whisper's codes): the ones measured good enough in
 /// docs/notes/VOICE-LANGUAGES.md, the same as the bots' spoken voices and orders in any wording.
-pub const LANGS: &[&str] = &["en", "de", "es", "fr", "it", "ja", "ko", "lv", "pl", "pt", "ru", "tr", "uk", "zh"];
+/// (2.0.1: Romanian, Bulgarian, Czech, Serbian, Croatian, Lithuanian and Kazakh too. Not Uzbek: Whisper gets 72% of its
+/// characters wrong with Base and 46% with Small, so Uzbek players type their orders (owner, 2026-12-24); ls-voice
+/// still knows it, lang.rs ALL)
+/// Hungarian too (2026-12-25: FLEURS Base 14.6%, Small 10.0%, like Ukrainian). Thai isn't offered: the game can't draw it,
+/// so the line the person said shows as boxes in the game's "Heard:" note, and the bot chat has no Thai phrases to
+/// act on (docs/notes/VOICE-LANGUAGES.md)
+pub const LANGS: &[&str] = &["en", "de", "es", "fr", "it", "ja", "ko", "lv", "pl", "pt", "ru", "tr", "uk", "zh", "ro", "bg", "cs", "sr", "hr", "lt", "kk", "hu"];
+
+/// A code's base as Whisper has it: "pt-BR" -> "pt", and AMX Mod X's own codes ("ua", "cz", "kz") as ISO ones
+fn base_code(code: &str) -> String {
+    let c = code.trim().to_ascii_lowercase();
+    let base = c.split(['-', '_']).next().unwrap_or("").to_string();
+    match base.as_str() {
+        "ua" => "uk".into(),
+        "cz" => "cs".into(),
+        "kz" => "kk".into(),
+        _ => base,
+    }
+}
 
 /// Whisper's code for one of the app's ("pt-BR" -> "pt", "zh-CN" -> "zh"); English for
 /// anything else.
 pub fn whisper_lang(code: &str) -> &'static str {
-    let c = code.trim().to_ascii_lowercase();
-    let base = c.split(['-', '_']).next().unwrap_or("");
-    let base = if base == "ua" { "uk" } else { base };
+    let base = base_code(code);
     LANGS.iter().find(|l| **l == base).copied().unwrap_or("en")
 }
 
 /// One of the languages voice understands, by the app's code or Whisper's.
 pub fn known_lang(code: &str) -> bool {
-    let c = code.trim().to_ascii_lowercase();
-    let base = c.split(['-', '_']).next().unwrap_or("");
-    base == "ua" || LANGS.contains(&base)
+    LANGS.contains(&base_code(code).as_str())
 }
 
 /// Languages where Base often gets short lines wrong in our tests and Small is clearly better
 /// (docs/notes/VOICE-LANGUAGES.md): Small is recommended there on a computer that runs it in
 /// time. (Latvian is poor with both: Small barely helps it. Korean: Base about as good as Small.)
-const BASE_POOR: &[&str] = &["es", "fr", "it", "ja", "pl", "uk", "zh"];
+/// (2.0.1: the eight languages added then measured on FLEURS, 40 real speakers each: Base's character error rate in
+/// Romanian, Bulgarian, Czech, Serbian, Croatian, Lithuanian and Kazakh is at or above Polish's and Ukrainian's;
+/// Kazakh's most of all, 35% against Small's 18%. Uzbek, poor with both, isn't offered: LANGS)
+/// Hungarian (Base 14.6%) and Thai (Base 40%, Small 24%) as well, measured the same way on 2026-12-25 (Thai for when it's offered)
+const BASE_POOR: &[&str] = &["es", "fr", "it", "ja", "pl", "uk", "zh", "ro", "bg", "cs", "sr", "hr", "lt", "kk", "hu", "th"];
+
+/// Languages voice hears less reliably with either model (docs/notes/VOICE-LANGUAGES.md): offered, with a note that
+/// typed chat works better. Lithuanian: 30% of its characters wrong with Base, 25% with Small; Thai (for when it's
+/// offered): 40% and 24%.
+pub const WEAK: &[&str] = &["lt", "th"];
 
 /// The voice settings for this computer (the app's settings.json): what people talk in and
 /// the speech model's size. One choice for Play voice and every server's voice here; a Linux
@@ -192,6 +215,8 @@ pub fn choice_json() -> Value {
         "cores": n,
         // (what the language list offers: the page lists only these of the app's languages)
         "langs": LANGS,
+        // (the language heard is one voice hears less reliably: the page says typed chat works better)
+        "weak": WEAK.contains(&lang),
     })
 }
 
@@ -1879,7 +1904,13 @@ mod tests {
         assert_eq!(Prefs { size: "small".into(), ..Default::default() }.speech().file, "ggml-small-q5_1.bin");
         assert_eq!(Prefs { size: "huge".into(), ..Default::default() }.size(), "base");
         assert_ne!(Prefs { lang: "de".into(), ..Default::default() }.key(), Prefs::default().key());
-        assert!(known_lang("pt-BR") && known_lang("zh-CN") && known_lang("en") && known_lang("fr") && known_lang("ja-JP") && !known_lang("kk") && !known_lang("auto"));
+        assert!(known_lang("pt-BR") && known_lang("zh-CN") && known_lang("en") && known_lang("fr") && known_lang("ja-JP") && !known_lang("mn") && !known_lang("auto"));
+        assert!(known_lang("kk") && known_lang("kz") && known_lang("cz") && known_lang("ro") && known_lang("sr") && known_lang("ua") && !known_lang("uz"));
+        assert_eq!(whisper_lang("uz"), "en");
+        assert_eq!(whisper_lang("cz"), "cs");
+        assert_eq!(whisper_lang("kz"), "kk");
+        assert_eq!(whisper_lang("bg"), "bg");
+        assert!(known_lang("hu") && !known_lang("th") && WEAK.contains(&"lt"));
         assert_eq!(whisper_lang("ko"), "ko");
         assert_eq!(whisper_lang("it-IT"), "it");
         assert_eq!(whisper_lang("ar"), "en");

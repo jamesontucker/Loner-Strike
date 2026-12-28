@@ -59,7 +59,7 @@ fn fixes(lang: &str) -> &'static Fixes {
 
 /// Languages written without spaces between words (lang.rs's prompts for them are in their script).
 fn no_spaces(lang: &str) -> bool {
-    matches!(lang, "zh" | "ja")
+    matches!(lang, "zh" | "ja" | "th")
 }
 
 /// Full-width letters, digits and signs as plain ones ("ＡＷＰ", "Ｂ" -> "AWP", "B"), and the
@@ -75,11 +75,46 @@ fn narrow(text: &str) -> String {
         .collect()
 }
 
+/// Serbian in Latin letters (Whisper writes it in Cyrillic or Latin; players type it, and the orders
+/// file has it, in Latin): the two alphabets match letter for letter. Other languages as they are.
+fn script(text: &str, lang: &str) -> String {
+    if lang != "sr" {
+        return text.to_string();
+    }
+    let mut out = String::with_capacity(text.len());
+    for c in text.chars() {
+        let up = c.is_uppercase();
+        let lc: String = c.to_lowercase().collect();
+        let t = match lc.as_str() {
+            "а" => "a", "б" => "b", "в" => "v", "г" => "g", "д" => "d", "ђ" => "đ", "е" => "e", "ж" => "ž", "з" => "z", "и" => "i",
+            "ј" => "j", "к" => "k", "л" => "l", "љ" => "lj", "м" => "m", "н" => "n", "њ" => "nj", "о" => "o", "п" => "p", "р" => "r",
+            "с" => "s", "т" => "t", "ћ" => "ć", "у" => "u", "ф" => "f", "х" => "h", "ц" => "c", "ч" => "č", "џ" => "dž", "ш" => "š",
+            _ => {
+                out.push(c);
+                continue;
+            }
+        };
+        if up {
+            let mut cs = t.chars();
+            if let Some(f) = cs.next() {
+                out.extend(f.to_uppercase());
+                out.push_str(cs.as_str());
+            }
+        } else {
+            out.push_str(t);
+        }
+    }
+    out
+}
+
 /// Whisper's empty or made-up lines on silence and noise: dropped.
 pub fn junk(text: &str, lang: &str) -> bool {
     // (Turkish's İ lowercases with a dot over it: dropped, so "izlediğiniz" matches)
     // (French puts a space before ! and ?, and Whisper writes ’ for ')
     let t = text.trim().trim_matches(|c: char| ".!?,¡¿。！？，… ".contains(c)).to_lowercase().replace('\u{307}', "").replace('’', "'");
+    // (Romanian: Whisper writes ş and ţ with a cedilla or ș and ț with a comma: the comma ones, as lang.rs has them.
+    // Turkish's ş stays)
+    let t = if lang == "ro" { t.replace('ş', "ș").replace('ţ', "ț") } else { t };
     if crate::lang::made_up(lang).contains(&t.as_str()) || crate::lang::CREDITS.iter().any(|c| t.contains(c)) {
         return true;
     }
@@ -296,7 +331,7 @@ fn tidy(text: &str, lang: &str) -> String {
 /// The whole tidy-up, and safe to put in quotes on a console line: at most 120 letters and 190
 /// bytes (about what chat shows: 85 Cyrillic letters, 60 Chinese).
 pub fn clean(text: &str, name_parts: &[String], lang: &str) -> String {
-    let t = tidy(&fix_names(&callouts(narrow(text).trim(), lang), name_parts), lang);
+    let t = tidy(&fix_names(&callouts(script(&narrow(text), lang).trim(), lang), name_parts), lang);
     let mut out = String::new();
     for c in t.replace('"', "'").replace(';', ",").chars().filter(|c| !c.is_control()).take(120) {
         if out.len() + c.len_utf8() > 190 {
@@ -372,6 +407,15 @@ mod tests {
             ("zh", "冲冲冲冲冲冲冲冲B", "冲冲冲B"),
             ("ko", "어, 다들 따라와, 다들 따라와.", "다들 따라와."),
             ("ko", "야, Ｂ 러쉬, 형.", "B 러쉬."),
+            ("ro", "Frate, Derrick, vino aici, mă.", "Derek, vino aici."),
+            ("bg", "Абе, Дерек, ела тук, брат.", "Derek, ела тук."),
+            ("cs", "Hele, Gil, pojď sem, kámo.", "Gill, pojď sem."),
+            ("sr", "Брате, Дерек, дођи овамо, бре.", "Derek, dođi ovamo."),
+            ("sr", "Ajde za mnom, brate.", "Ajde za mnom."),
+            ("hr", "Ovaj, Kale, dođi ovamo, stari.", "Kale, dođi ovamo."),
+            ("lt", "Nu, Gil, ateik čia, bro.", "Gill, ateik čia."),
+            ("kk", "Енді, Дерек, мұнда кел, братан.", "Derek, мұнда кел."),
+            ("hu", "Tesó, Derrick, gyere ide, haver.", "Derek, gyere ide."),
         ] {
             assert_eq!(clean(heard, &n, lang), want, "{lang}: {heard}");
         }
@@ -405,6 +449,16 @@ mod tests {
             ("ko", "시청해주셔서 감사합니다."),
             ("ko", "MBC 뉴스 이덕영입니다."),
             ("ko", "A, B, long, short, mid, catwalk, tunnels, CT spawn, T spawn, T"),
+            ("cs", "Titulky vytvořil JohnyX"),
+            ("cs", "Děkuji za pozornost."),
+            ("ro", "Vă mulţumesc pentru vizionare!"),
+            ("bg", "Благодаря за вниманието!"),
+            ("sr", "Хвала што сте гледали."),
+            ("sr", "Hvala na pažnji."),
+            ("hr", "Hvala na gledanju!"),
+            ("lt", "Ačiū už dėmesį."),
+            ("kk", "Көргеніңіз үшін рахмет!"),
+            ("hu", "Köszönöm a figyelmet!"),
             ("ja", "Aサイト、Bサイト、ミッド、long, short, mid, catwalk, tunnels"),
         ] {
             assert!(junk(line, lang), "{lang}: {line}");
@@ -412,6 +466,8 @@ mod tests {
         for (lang, line) in [
             ("de", "Folgt mir"), ("ru", "Иди сюда"), ("zh", "过来"), ("tr", "Buraya gel"), ("es", "Ven aquí"), ("fr", "Viens là"),
             ("it", "Vieni qui"), ("ja", "こっち来て"), ("ko", "이리 와"),
+            ("ro", "Vino aici"), ("bg", "Ела тук"), ("cs", "Pojď sem"), ("sr", "Dođi ovamo"), ("hr", "Dođi ovamo"), ("lt", "Ateik čia"),
+            ("kk", "Мұнда кел"), ("hu", "Gyere ide"),
         ] {
             assert!(!junk(line, lang), "{lang}: {line}");
         }

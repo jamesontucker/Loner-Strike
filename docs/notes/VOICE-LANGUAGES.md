@@ -116,6 +116,68 @@ the way Cyrillic ones are.
 The app's language list now shows only the languages voice understands (voice.rs LANGS, sent with the choice), and
 Automatic in another app language says English, which is what it hears.
 
+## Romanian, Bulgarian, Czech, Serbian, Croatian, Lithuanian, Kazakh and Uzbek (2.0.1, measured 2026-12-24)
+
+Added so voice to text covers the top countries that play (seven of the eight: Uzbek was measured, not shipped; Hungarian
+below): each has its own Whisper prompt (Serbian and Uzbek in
+Latin letters, as players type them and the orders files have them; Bulgarian and Kazakh in Cyrillic), made-up lines
+("Titulky vytvořil JohnyX", "Vă mulțumesc pentru vizionare", "Хвала што сте гледали", "Көргеніңіз үшін рахмет"), fillers
+and start and end words ("bre", "brate", "kámo", "абе", "xullas"). Serbian that Whisper writes in Cyrillic goes to the
+bots in Latin letters (letter for letter); AMX Mod X's codes "cz" and "kz" are Czech and Kazakh.
+
+Measured on the PC's processor with ls-voice `--files` (the real path: the prompt, the cleanup), 4 Whisper threads:
+**FLEURS** (google/fleurs, CC-BY-4.0, the dev split's 40 shortest recordings a language, 3-10 s, real speakers;
+experiments/bot-voice/langs fleurs8.py, sttcer8.py) and, for short orders, the 12 lines above said by the free voices
+pack 2g's words come from (orders8.py; two voices or two paces, 24 clips; Uzbek has none on the processor). CER is the
+share of characters wrong in what Whisper wrote (accents folded, Serbian and Uzbek compared in Latin letters); "< 20%"
+counts the clips with at most a fifth of their characters wrong. Four languages voice already ships went through the
+same FLEURS test to compare.
+
+| Language | Base CER | Small CER | clips < 20%: Base / Small (of 40) | Base ms | Small ms | Small CER, 24 short orders |
+|---|---|---|---|---|---|---|
+| ro | 18.7% | 11.9% | 21 / 32 | 593 | 1515 | 16.7% |
+| bg | 25.7% | 14.1% | 14 / 34 | 654 | 1546 | 28.8% |
+| cs | 21.7% | 14.9% | 15 / 29 | 693 | 1653 | 16.0% |
+| sr | 17.4% | 10.3% | 28 / 39 | 683 | 1753 | 27.2% |
+| hr | 19.0% | 13.0% | 32 / 36 | 661 | 1657 | 25.2% |
+| lt | 29.8% | 24.9% | 4 / 9 | 601 | 1422 | 21.5% |
+| kk | 34.7% | 18.3% | 3 / 23 | 889 | 2186 | 20.4% |
+| uz | 71.7% | 46.1% | 0 / 0 | 1298 | 2183 | - |
+| de (ships) | 6.4% | 4.3% | 38 / 39 | 526 | 1332 | |
+| pl (ships) | 12.0% | 6.2% | 35 / 39 | 649 | 1407 | |
+| uk (ships) | 15.4% | 8.9% | 29 / 39 | 648 | 1778 | |
+| lv (ships) | 19.9% | 13.2% | 18 / 32 | 668 | 1650 | |
+
+The short orders run high in Serbian, Croatian and Bulgarian because of the voices saying them (NeonGecko's Common
+Voice VITS mumbles; Piper's Bulgarian), not Whisper: FLEURS is the real-speaker number. Whisper wrote all 40 Serbian
+clips in Latin letters with the Latin prompt.
+
+- **Romanian, Bulgarian, Czech, Serbian, Croatian, Kazakh**: Base's error is at or above Polish's and Ukrainian's,
+  Small clearly better: in the Base poor list (Small recommended from 16 threads). Kazakh most of all (35% vs 18%;
+  the 2.0 Piper test's "unusable" was its x_low voice).
+- **Lithuanian**: weak with both (30% / 25%). Offered, and the voice page says typed chat is more reliable (voice.rs
+  WEAK).
+- **Uzbek**: unusable with both models: 72% with Base, 46% with Small, no clip under 20% (Whisper writes Latin-letter
+  guesses: "Uwai feix, kon'gora kon'in yasade dedu."). Not offered (owner, 2026-12-24): Uzbek players type their
+  orders. ls-voice keeps its prompt and cleanup (lang.rs), so turning it on later is one word in voice.rs LANGS.
+
+## Hungarian and Thai (2.0.1, measured 2026-12-25)
+
+The same FLEURS test (40 shortest dev recordings, ls-voice `--files` with each language's own prompt; Thai compared with
+its vowel and tone marks, which are letters there):
+
+| Language | Base CER | Small CER | clips < 20%: Base / Small (of 40) | Base ms | Small ms |
+|---|---|---|---|---|---|
+| hu | 14.6% | 10.0% | 29 / 33 | 812 | 2153 |
+| th | 40.2% | 24.1% | 3 / 15 | 1078 | 2324 |
+
+- **Hungarian**: like Ukrainian (15.4% / 8.9%). Offered, in the Base poor list.
+- **Thai**: Base is unusable, Small weak (about Lithuanian's). Not offered. Voice to text only ever goes to a game (Play
+  voice and servers' voice: the bot chat's "ask", gm_extras), and there Thai can't work well: the game can't draw Thai, so
+  the "Heard:" note shows boxes, and gm_botchat has no Thai phrases to match (Thai bots chat in English). Only the order
+  model could act on a Thai line, if it reads Thai and gm_orders_langs lists it. There is no app-only conversation that
+  listens to the microphone. voice.rs has Thai in BASE_POOR and WEAK for if it's offered later; ls-voice keeps its prompt.
+
 ## Where Base is poor
 
 - **Latvian**: poor with both (28% / 17% with Base, about the same with Small). Typed chat is the
@@ -218,6 +280,7 @@ on Windows, set them too:
 
 - **Kazakh** (kk_KZ-iseke-x_low, one voice at two speeds, 32 clips, told `kk`): 1 of 24 orders
   with Base, 1 of 24 with Small, WER over 100% (Base writes Latin-letter guesses: "Munda-kir"
-  for "Мұнда кел"). Unusable with either; typed chat only.
+  for "Мұнда кел"). Unusable with either; typed chat only. (2.0.1: with real speakers and a Kazakh prompt it does
+  far better, see above; it ships.)
 - **Mongolian**: not measured, Piper has no Mongolian voice and nothing else offline was at
   hand. Whisper's own tables put it among its weakest languages, so expect Kazakh-like results.

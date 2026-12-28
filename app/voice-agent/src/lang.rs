@@ -6,15 +6,25 @@
 //! (gm_botchat) understands it in that language.
 
 /// The languages the app ships, by the app's code ("pt-BR", "zh-CN") or Whisper's ("pt", "zh").
-pub const ALL: &[&str] = &["en", "de", "es", "fr", "it", "ja", "ko", "lv", "pl", "pt", "ru", "tr", "uk", "zh"];
+/// (2.0.1: Romanian, Bulgarian, Czech, Serbian, Croatian, Lithuanian and Kazakh too: docs/notes/VOICE-LANGUAGES.md.
+/// Uzbek was measured and isn't shipped, Whisper hears it too badly; its prompt and cleanup below stay for `--files`,
+/// which measures any language Whisper knows)
+/// (Hungarian from 2026-12-25 too; Thai, measured, isn't shipped: the game can't draw it. Its prompt and cleanup stay for
+/// `--files`)
+pub const ALL: &[&str] = &["en", "de", "es", "fr", "it", "ja", "ko", "lv", "pl", "pt", "ru", "tr", "uk", "zh", "ro", "bg", "cs", "sr", "hr", "lt", "kk", "hu"];
 
 /// Whisper's code for a language the app names ("pt-BR" -> "pt", "zh-CN" -> "zh"); English
 /// for anything it doesn't know (and for "auto": Whisper guessing on short lines misfires).
 pub fn whisper(code: &str) -> &'static str {
     let c = code.trim().to_ascii_lowercase();
     let base = c.split(['-', '_']).next().unwrap_or("");
-    // ("ua" is AMX Mod X's code for Ukrainian)
-    let base = if base == "ua" { "uk" } else { base };
+    // (AMX Mod X's own codes: "ua" Ukrainian, "cz" Czech, "kz" Kazakh)
+    let base = match base {
+        "ua" => "uk",
+        "cz" => "cs",
+        "kz" => "kk",
+        b => b,
+    };
     ALL.iter().find(|l| **l == base).copied().unwrap_or("en")
 }
 
@@ -47,9 +57,26 @@ pub fn hint_as(lang: &str, names: &[String], how: &str) -> String {
         "tr" => ("Counter-Strike takım sesi.", "Oyuncular", "Yerler", "Buraya gel, herkes beni takip etsin, rush B, burada bekleyin."),
         "uk" => ("Голосовий чат команди в Counter-Strike.", "Гравці", "Місця", "Іди сюди, всі за мною, раш Б, чекайте тут."),
         // (in Simplified Chinese, so Whisper writes that and not Traditional)
+        "ro" => ("Chat vocal de echipă în Counter-Strike.", "Jucători", "Locuri", "Vino aici, după mine, rush B, așteptați aici."),
+        "bg" => ("Гласов чат на отбора в Counter-Strike.", "Играчи", "Места", "Ела тук, всички след мен, ръш Б, чакайте тук."),
+        "cs" => ("Týmový hlasový chat v Counter-Strike.", "Hráči", "Místa", "Pojď sem, všichni za mnou, rush B, čekejte tady."),
+        // (Serbian in Latin letters, as players type it and the orders file has it: the prompt's script is the one
+        // Whisper writes. clean.rs turns Cyrillic it writes anyway into Latin)
+        "sr" => ("Glasovni čet tima u Counter-Strikeu.", "Igrači", "Mesta", "Dođi ovamo, svi za mnom, rush B, čekajte ovde."),
+        "hr" => ("Glasovni chat tima u Counter-Strikeu.", "Igrači", "Mjesta", "Dođi ovamo, svi za mnom, rush B, čekajte ovdje."),
+        "lt" => ("Counter-Strike komandos balso pokalbis.", "Žaidėjai", "Vietos", "Ateik čia, visi paskui mane, rush B, laukite čia."),
+        "kk" => ("Counter-Strike командасының дауыстық чаты.", "Ойыншылар", "Орындар", "Мұнда кел, бәрің менің артымнан, раш Б, осында күтіңдер."),
+        "hu" => ("Counter-Strike csapat hangcsevegés.", "Játékosok", "Helyek", "Gyere ide, mindenki utánam, rush B, várjatok itt."),
+        // (Uzbek in Latin letters, as the orders file has it)
+        "uz" => ("Counter-Strike jamoa ovozli chati.", "O'yinchilar", "Joylar", "Bu yoqqa kel, hammang orqamdan, rush B, shu yerda kutinglar."),
         "zh" => {
             let o = if how == "full" { "过来，大家跟我走，冲B，在这里等。" } else { "" };
             return format!("反恐精英团队语音。玩家：{n}。地点：A点、B点、中路、长廊、短廊、CT出生点、T出生点。{guns}。{o}");
+        }
+        // (Thai writes no spaces between words either: its own script, the places as players say them)
+        "th" => {
+            let o = if how == "full" { " มานี่ ทุกคนตามผมมา รัช B รอตรงนี้" } else { "" };
+            return format!("เสียงทีม Counter-Strike ผู้เล่น: {n} ตำแหน่ง: A, B, มิด, ลอง, ช็อต, CT สปอว์น, T สปอว์น {guns}{o}");
         }
         // (Japanese has no spaces either: its own punctuation, the places as players say them)
         "ja" => {
@@ -88,6 +115,17 @@ pub fn made_up(lang: &str) -> &'static [&'static str] {
         "tr" => &["teşekkürler", "teşekkür ederim", "izlediğiniz için teşekkürler", "altyazı", "müzik"],
         "uk" => &["дякую", "дякую за перегляд", "дякую за увагу", "музика", "субтитри"],
         "zh" => &["谢谢", "谢谢观看", "谢谢大家", "音乐", "字幕"],
+        "ro" => &["mulțumesc", "vă mulțumesc", "mulțumesc pentru vizionare", "vă mulțumesc pentru vizionare", "mulțumesc frumos", "abonează-te", "nu uitați să vă abonați", "muzică", "subtitrare"],
+        "bg" => &["благодаря", "благодаря ви", "благодаря за вниманието", "благодаря ви за вниманието", "благодаря за гледането", "абонирайте се", "музика", "субтитри"],
+        "cs" => &["děkuji", "děkuju", "děkuji za pozornost", "děkuji vám za pozornost", "děkuji za sledování", "díky za pozornost", "hudba", "titulky"],
+        // (both scripts: Whisper writes Serbian in Cyrillic or Latin)
+        "sr" => &["hvala", "hvala vam", "hvala na pažnji", "hvala što ste gledali", "muzika", "titlovi", "хвала", "хвала вам", "хвала на пажњи", "хвала што сте гледали", "музика", "титлови"],
+        "hr" => &["hvala", "hvala vam", "hvala na pažnji", "hvala na gledanju", "hvala što ste gledali", "glazba", "titlovi"],
+        "lt" => &["ačiū", "ačiū už dėmesį", "ačiū, kad žiūrėjote", "ačiū, kad žiūrite", "muzika", "subtitrai"],
+        "kk" => &["рахмет", "рақмет", "назарларыңызға рахмет", "көргеніңіз үшін рахмет", "қош болыңыз", "музыка", "субтитрлер"],
+        "hu" => &["köszönöm", "köszönöm szépen", "köszönöm a figyelmet", "köszi", "zene", "feliratok"],
+        "th" => &["ขอบคุณ", "ขอบคุณครับ", "ขอบคุณค่ะ", "ขอบคุณที่รับชม", "ดนตรี", "คำบรรยาย"],
+        "uz" => &["rahmat", "e'tiboringiz uchun rahmat", "tomosha qilganingiz uchun rahmat", "obuna bo'ling", "musiqa", "рахмат", "раҳмат", "эътиборингиз учун раҳмат", "мусиқа"],
         _ => &[],
     }
 }
@@ -99,6 +137,10 @@ pub const CREDITS: &[&str] = &[
     "altyazı", "субтитрував", "字幕由", "字幕提供", "字幕志愿者", "请不吝点赞", "明镜与点点", "sous-titres réalisés", "sous-titrage",
     "sous-titres par", "sottotitoli a cura", "sottotitoli creati", "sottotitoli e revisione", "ご視聴ありがとう", "チャンネル登録", "字幕作成",
     "시청해주셔서", "시청해 주셔서", "구독과 좋아요", "mbc 뉴스", "자막 제공",
+    "titulky vytvořil", "titulky vytvořila", "titulky:", "subtitrare realizată", "subtitrarea", "subtitrare de", "субтитри от",
+    "субтитрите", "prijevod i titlovi", "titlovi:", "prevod i titlovi", "превод и титлови", "subtitrai", "subtitrus", "субтитрлерді",
+    "subtitrlar", "obuna bo'ling", "абонирайте се", "nu uitați să vă abonați",
+    "a feliratot készítette", "feliratozta", "magyar felirat", "ซับไตเติ้ลโดย", "คำบรรยายโดย", "ติดตามช่อง",
 ];
 
 /// Sounds people make between words in each language ("äh", "ну"), as a regex alternative.
@@ -117,6 +159,16 @@ pub fn fillers(lang: &str) -> &'static str {
         "tr" => "ı+|ıı+|ee+|hım+|mm+",
         "uk" => "е+|ем+|ее+|хм+|мм+",
         "zh" => "嗯+|呃+",
+        "ro" => "ă+|ăm+|îm+|hm+|mm+",
+        "bg" => "ъ+|ъм+|е+м|хм+|мм+",
+        "cs" => "ehm+|eh+|ee+|hm+|mm+",
+        "sr" => "e+h|ee+|hm+|mm+|ovaj|е+х|ее+|хм+|мм+|овај",
+        "hr" => "e+h|ee+|hm+|mm+|ovaj",
+        "lt" => "ee+|em+|hm+|mm+",
+        "kk" => "э+|эм+|ээ+|хм+|мм+",
+        "hu" => "ö+|öö+|hm+|mm+|izé",
+        "th" => "เอ่อ+|อืม+|อ่า+",
+        "uz" => "e+h|ee+|hm+|xm+|mm+|э+|хм+",
         _ => "uh+|um+|erm+|uhm+|hmm+",
     }
 }
@@ -138,6 +190,16 @@ pub fn lead_words(lang: &str) -> &'static str {
         "tr" => "yo|bro|kanka|abi|lan|hey|şey",
         "uk" => "йо|бро|ну|коротше|слухай|гей|так",
         "zh" => "那个|就是|哎|喂|兄弟",
+        "ro" => "yo|bro|frate|mă|bă|deci|hei",
+        "bg" => "йо|бро|брат|абе|бе|ей|ами|значи",
+        "cs" => "yo|bro|kámo|vole|hele|hej|tak",
+        "sr" => "jo|bro|brate|bre|ej|ovaj|йо|бро|брате|бре|еј|овај",
+        "hr" => "jo|bro|brate|stari|ej|hej|ovaj",
+        "lt" => "yo|bro|nu|klausyk|ei|žodžiu",
+        "kk" => "йо|бро|братан|енді|ей|қысқасы",
+        "hu" => "yo|bro|tesó|figyelj|szóval|hé|na",
+        "th" => "เฮ้|นี่|เออ|โย่",
+        "uz" => "yo|bro|aka|uka|xullas|ey|йо|бро|ака|хуллас",
         _ => "yo|bro|dude|ok so|okay so|so|hey|man",
     }
 }
@@ -157,12 +219,22 @@ pub fn tail_words(lang: &str) -> &'static str {
         "tr" => "bro|kanka|abi|lan",
         "uk" => "бро|ну",
         "zh" => "兄弟|啊|呀",
+        "ro" => "bro|frate|mă|bă|coaie",
+        "bg" => "бро|брат|брато|бе",
+        "cs" => "bro|kámo|vole",
+        "sr" => "bro|brate|bre|бро|брате|бре",
+        "hr" => "bro|brate|stari",
+        "lt" => "bro|brolau",
+        "kk" => "бро|братан",
+        "hu" => "bro|tesó|haver",
+        "th" => "เพื่อน|นะ",
+        "uz" => "bro|aka|uka|бро|ака",
         _ => "bro|dude|man|yo",
     }
 }
 
-/// A word in Cyrillic as Latin letters, for matching bot names Whisper writes in Russian or
-/// Ukrainian ("Дерек" -> "derek"). Other words come back as they are.
+/// A word in Cyrillic as Latin letters, for matching bot names Whisper writes in Russian,
+/// Ukrainian, Bulgarian, Serbian or Kazakh ("Дерек" -> "derek"). Other words come back as they are.
 pub fn latin(word: &str) -> String {
     let mut out = String::new();
     for c in word.chars() {
@@ -173,6 +245,9 @@ pub fn latin(word: &str) -> String {
             "н" => "n", "о" => "o", "п" => "p", "р" => "r", "с" => "s", "т" => "t", "у" => "u", "ф" => "f", "х" => "h",
             "ц" => "ts", "ч" => "ch", "ш" => "sh", "щ" => "sch", "ъ" => "", "ы" => "y", "ь" => "", "э" => "e", "ю" => "yu",
             "я" => "ya", "'" | "’" => "",
+            // (Serbian, Kazakh and Uzbek letters)
+            "ђ" => "dj", "ј" => "j", "љ" => "lj", "њ" => "nj", "ћ" => "c", "џ" => "dz", "ә" => "a", "ғ" => "g", "қ" => "k",
+            "ң" => "n", "ө" => "o", "ұ" => "u", "ү" => "u", "һ" => "h", "ў" => "u", "ҳ" => "h",
             _ => {
                 out.push_str(&lc);
                 continue;
@@ -197,7 +272,14 @@ mod tests {
         assert_eq!(whisper("fr"), "fr");
         assert_eq!(whisper("ja"), "ja");
         assert_eq!(whisper("ko-KR"), "ko");
-        assert_eq!(whisper("kk"), "en");
+        assert_eq!(whisper("kk"), "kk");
+        assert_eq!(whisper("kz"), "kk");
+        assert_eq!(whisper("cz"), "cs");
+        assert_eq!(whisper("sr"), "sr");
+        assert_eq!(whisper("mn"), "en");
+        assert_eq!(whisper("uz"), "en");
+        assert_eq!(whisper("hu"), "hu");
+        assert_eq!(whisper("th"), "en");
         assert_eq!(whisper(""), "en");
     }
 
@@ -217,5 +299,7 @@ mod tests {
         assert_eq!(latin("Дерек"), "derek");
         assert_eq!(latin("Гілл"), "gill");
         assert_eq!(latin("Kale"), "kale");
+        assert_eq!(latin("Ђорђе"), "djordje");
+        assert_eq!(latin("Әлібек"), "alibek");
     }
 }
