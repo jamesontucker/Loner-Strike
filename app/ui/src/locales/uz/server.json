@@ -1874,6 +1874,13 @@
     "fenceMissing": "Mashinada o‘yin uchun cheklov (fence) o‘rnatib bo‘lmadi ({{reason}}), shuning uchun server jildida hech narsa qilinmadi. Qayta urinib ko‘ring.",
     "unclearAnswer": "Mashinaning javobi tushunarsiz bo‘ldi. Qayta urinib ko‘ring."
   },
+  "gamevideo": {
+    "badSize": "Ro‘yxatdan ekran ruxsatini tanlang.",
+    "couldntSave": "Ekran ruxsatini saqlab bo‘lmadi ({{reason}}).",
+    "macInGame": "Mac’da ekran ruxsatini o‘yinning «Options › Video» bo‘limida o‘zgartiring.",
+    "nextStart": "Saqlandi. O‘yin ochiq, shuning uchun keyingi safar {{w}} × {{h}} o‘lchamida boshlanadi.",
+    "saved": "Saqlandi. O‘yin keyingi safar {{w}} × {{h}} o‘lchamida boshlanadi."
+  },
   "goldsrc": {
     "sprwrite": {
       "addPicture": "Rasm qo‘shing.",
@@ -2817,9 +2824,13 @@
       "crashedAtStart": "llama-server ishga tushayotganda, hech narsa yozmasdan quladi ({{code}}). Xato haqida xabar berish uchun «Sozlamalar» bo‘limidan diagnostikani nusxalang.",
       "downloadIsntFileLoner": "{{what}} yuklanmasi Loner-Strike kutgan fayl emas (manbada o‘zgargan), shuning uchun saqlanmadi.",
       "filesMissing": "llama-server ishga tushmadi: uning fayllaridan biri yo‘q yoki buzilgan ({{code}}). Uni antivirus o‘chirgan bo‘lishi mumkin: «AI bilan suhbat» modelini olib tashlab, qaytadan yuklab oling.",
+      "killedOutOfMemory": "llama-server’ni tizim to‘xtatdi ({{code}}), ehtimol kompyuterda xotira tugab qolgan. Boshqa dasturlarni yoping yoki «Yengil» modelni tanlang.",
       "llamaCppDownloadMissing": "llama.cpp yuklanmasida llama-server yo‘q.",
+      "missingLibrary": "llama-server ishga tushmadi: bu kompyuterda {{lib}} tizim kutubxonasi yo‘q. Uni tizimingizning paket menejeri bilan o‘rnating, keyin «AI bilan suhbat» funksiyasini yana yoqing.",
+      "missingLibraryPackage": "llama-server ishga tushmadi: bu kompyuterda {{lib}} tizim kutubxonasi yo‘q (uning paketi odatda {{package}} deb ataladi). Uni tizimingizning paket menejeri bilan o‘rnating, keyin «AI bilan suhbat» funksiyasini yana yoqing.",
       "outOfMemory": "llama-server’ga xotira yetmadi ({{code}}). Boshqa dasturlarni yoping yoki «Yengil» modelni tanlang.",
-      "stoppedUnexpectedly": "llama-server kutilmaganda to‘xtadi ({{code}})."
+      "stoppedUnexpectedly": "llama-server kutilmaganda to‘xtadi ({{code}}).",
+      "systemTooOld": "llama-server ishga tushmadi: bu kompyuterning tizim kutubxonalari unga keragidan eskiroq ({{version}}). Tizimni yangilang, keyin «AI bilan suhbat» funksiyasini yana yoqing."
     },
     "smarterChatDoesntRun": "«AI bilan suhbat» bunday turdagi kompyuterda hozircha ishlamaydi.",
     "tooSlowSoAWritten": "Juda sekin, shuning uchun yozilgan tayyor gap ishlatiladi.",
@@ -4979,6 +4990,24 @@
       "waypointTooBig": "Bu fayl waypoint fayli bo‘lishi uchun juda katta (ko‘pi bilan 2 MB)."
     },
     "internalError": "Loner-Strike tomonida nimadir xato ketdi.",
+    "jumps": {
+      "findStopped": "Sakrashlarni topish tugamasdan to‘xtadi (vaqt tugadi yoki boshqa ish shu slotni talab qildi).",
+      "findTooBig": "Bu nav sakrashlarni qidirish uchun juda katta yoki juda shikastlangan.",
+      "why": {
+        "ceiling": "Sakrash yo‘lda shiftga urilib, yetmay tushadi.",
+        "elsewhere": "Sakrash boshqa joyga tushadi (devor uni burib yuboradi yoki u qo‘nish joyidan o‘tib ketadi).",
+        "noLandingArea": "Qo‘nish joyi nav hududida emas. Sakrash bog‘lanishini botlar yuradigan hududda tugating.",
+        "noRoom": "Sakrash nuqtasiga o‘yinchi sig‘maydi (devor yoki past shift xalaqit beradi).",
+        "noRunUp": "Sakrash nuqtasiga yugurib kelishga joy yo‘q: orqasida nimadir bor yoki pol yo‘q.",
+        "noTakeoffArea": "Sakrash nuqtasi nav hududida emas. Sakrash bog‘lanishini botlar yuradigan hududda boshlang.",
+        "nothingUnder": "Yo‘lda qo‘nadigan narsa yo‘q: sakrash qo‘nish joyidan o‘tib, pastga tushib ketadi.",
+        "sameArea": "Sakrash nuqtasi va qo‘nish joyi bitta hududda: botlar u yerda allaqachon yuradi.",
+        "tooFar": "Juda uzoq: hatto count jump ham qo‘nish joyiga yetmay tushadi.",
+        "tooTight": "Juda tor: aniq chiziqdan qo‘nadi, lekin bir necha birlik yondan qo‘nmaydi, shuning uchun botlar xato qiladi.",
+        "unreliable": "Yugurib kelish biroz noto‘g‘ri bo‘lganda u 10 martadan faqat {{wins}} marta qo‘nadi (8 marta kerak).",
+        "walkable": "Nav bu ikki hududni allaqachon bog‘laydi, shuning uchun o‘yin u yerda sakrashdan foydalanmaydi."
+      }
+    },
     "mapsource": {
       "couldntMakeTheRemixFolder": "Remiks jildini yaratib bo‘lmadi ({{reason}}).",
       "couldntSaveTheRemix": "Remiksni saqlab bo‘lmadi ({{reason}}).",
@@ -5040,8 +5069,15 @@
         "markCrouch": "Cho‘kkalash deb belgilash",
         "removeLink": "Bog‘lanishni olib tashlash"
       },
+      "foundJumps": "Sakrashlarni topish: {{new}} ta yangi bog‘lanish; {{there}} tasi avvaldan bor edi va o‘zgarmaydi; siz qo‘lda o‘chirgan {{out}} tasi qaytarilmaydi.",
       "hidingSpotsWent_one": "Yangi o‘lchamdan tashqaridagi {{count}} ta yashirinish joyi olib tashlandi.",
       "hidingSpotsWent_other": "Yangi o‘lchamdan tashqaridagi {{count}} ta yashirinish joyi olib tashlandi.",
+      "jumpNoShape": "Kartaning shaklini o‘qib bo‘lmadi, shuning uchun bu yerda sakrashlarni sinab bo‘lmaydi.",
+      "jumpPointsOff": "Sakrash nuqtasi va qo‘nish joyi kartadagi nuqtalar bo‘lishi kerak.",
+      "jumpsDropped": "Kartaning {{had}} ta sakrash bog‘lanishidan {{dropped}} tasi saqlangan navga endi mos kelmaydi va {{file}} faylidan olib tashlandi ({{kept}} tasi qoldi). O‘zgargan hududlar uchun bog‘lanishlar olish uchun bu karta sakrashlarini yana toping.",
+      "jumpsFull": "Bu kartada {{max}} ta sakrash bog‘lanishi bor — o‘yin o‘qiydigan eng ko‘p miqdor.",
+      "jumpsNotSaved": "Nav saqlandi, lekin kartaning sakrash bog‘lanishlarini yangilab bo‘lmadi ({{reason}}): kartaning bog‘lanishlari qayta topilmaguncha ba’zilari noto‘g‘ri hududlarga ishora qilishi mumkin.",
+      "jumpsRemoved": "Kartaning {{had}} ta sakrash bog‘lanishidan hech biri saqlangan navga mos kelmaydi, shuning uchun {{file}} fayli chetga olindi ({{file}}.bak). Bu karta sakrashlarini yana toping.",
       "knowledgeCameIsntNav": "Chiqqan bilimlar bu nav uchun emas. Qayta urinib ko‘ring.",
       "knowledgeNotSaved": "Bilimni maps jildiga saqlab bo‘lmadi ({{reason}}).",
       "label": {
@@ -5058,6 +5094,10 @@
         "drop": "{{first}}-hududdan {{second}}-hududga bir tomonlama tushish",
         "edits_one": "{{count}} ta tahrir",
         "edits_other": "{{count}} ta tahrir",
+        "jumpAdd": "{{from}} → {{to}} sakrash bog‘lanishini qo‘shish",
+        "jumpDelete": "{{from}} → {{to}} sakrash bog‘lanishini o‘chirish",
+        "jumpFind_one": "Sakrashlarni topish ({{count}} ta yangi)",
+        "jumpFind_other": "Sakrashlarni topish ({{count}} ta yangi)",
         "link": "{{first}} va {{second}} hududlarini bog‘lash",
         "markArea": "{{id}}-hududni belgilash: {{what}}",
         "markAreas_one": "{{count}} ta hududni belgilash: {{what}}",
@@ -5090,6 +5130,7 @@
       "noAreaNavMay": "Bu navda {{id}} hududi yo‘q (o‘chirilgan bo‘lishi mumkin).",
       "noAreaUnderSpawns": "Bu kartaning spawn nuqtalari ostida hudud yo‘q, shuning uchun navning eng katta bog‘langan qismi asosiy karta hisoblanadi.",
       "noFloorFlat": "Uning ostidagi polni topib bo‘lmadi, shuning uchun hudud siz chizgan balandlikda tekis qoldi.",
+      "noJumpLink": "{{from}}-hududdan {{to}}-hududga sakrash bog‘lanishi yo‘q (u o‘chirilgan bo‘lishi mumkin).",
       "noNav": "Bu kartada hali bot nav fayli yo‘q. Uni bir marta botlar bilan o‘ynang, o‘yin nav yaratadi, keyin uni shu yerda tuzating.",
       "noSize": "{{id}}-hududning o‘lchami yo‘q",
       "noSizeHint": "Botlar eni yo‘q hududda tura olmaydi. Uni o‘chiring.",
@@ -5115,6 +5156,8 @@
         "angles": "Kuzatiladigan burchaklar hisoblanmoqda (3/4)",
         "cover": "Panalar hisoblanmoqda (2/4)",
         "exposure": "Ochiq joylar hisoblanmoqda (4/4)",
+        "findJumps": "Sakrashlar sinab ko‘rilmoqda: {{map}}",
+        "findJumpsDetail": "{{total}} ta bo‘shliqdan {{done}} tasi sinab ko‘rildi",
         "loading": "Karta yuklanmoqda ({{seconds}} s)",
         "prep": "Yashirin server tayyorlanmoqda",
         "prepFirst": "Yashirin server tayyorlanmoqda (birinchi marta Valve serveri yuklab olinadi, taxminan 1 GB)",

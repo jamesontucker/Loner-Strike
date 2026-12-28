@@ -1814,6 +1814,13 @@
     "fenceMissing": "无法在机器上给游戏设置围栏（{{reason}}），所以没有对服务器文件夹做任何操作。请重试。",
     "unclearAnswer": "机器的回应不明确。请重试。"
   },
+  "gamevideo": {
+    "badSize": "请从列表里选一个分辨率。",
+    "couldntSave": "无法保存分辨率（{{reason}}）。",
+    "macInGame": "在 Mac 上，请在游戏的“选项 › 视频”里修改分辨率。",
+    "nextStart": "已保存。游戏正开着，下次会以 {{w}} × {{h}} 启动。",
+    "saved": "已保存。游戏下次会以 {{w}} × {{h}} 启动。"
+  },
   "goldsrc": {
     "sprwrite": {
       "addPicture": "请添加一张图片。",
@@ -2729,9 +2736,13 @@
       "crashedAtStart": "llama-server 刚启动就崩溃了（{{code}}），什么都还没输出。请在“设置”里复制诊断信息，用于提交错误报告。",
       "downloadIsntFileLoner": "下载的 {{what}} 不是 Loner-Strike 预期的文件（上游改过了），所以没有保留。",
       "filesMissing": "llama-server 无法启动：它的某个文件丢失或损坏（{{code}}）。可能被杀毒软件删掉了：请移除 AI 对话模型后重新下载。",
+      "killedOutOfMemory": "llama-server 被系统停止了（{{code}}），很可能是电脑内存不够。关掉其他程序，或者选轻量模型。",
       "llamaCppDownloadMissing": "下载的 llama.cpp 里缺少 llama-server。",
+      "missingLibrary": "llama-server 无法启动：这台电脑缺少系统库 {{lib}}。用系统的包管理器安装它，然后重新打开 AI 对话。",
+      "missingLibraryPackage": "llama-server 无法启动：这台电脑缺少系统库 {{lib}}（它的软件包通常叫 {{package}}）。用系统的包管理器安装它，然后重新打开 AI 对话。",
       "outOfMemory": "llama-server 内存不足（{{code}}）。请关掉其他程序，或者选择轻量模型。",
-      "stoppedUnexpectedly": "llama-server 意外停止了（{{code}}）。"
+      "stoppedUnexpectedly": "llama-server 意外停止了（{{code}}）。",
+      "systemTooOld": "llama-server 无法启动：这台电脑的系统库比它需要的旧（{{version}}）。更新系统，然后重新打开 AI 对话。"
     },
     "smarterChatDoesntRun": "“AI 对话”暂时还不能在这类电脑上运行。",
     "tooSlowSoAWritten": "太慢了，所以会改用预设的台词。",
@@ -3401,7 +3412,7 @@
       "badPlaceName": "“{{place}}”不能作为地点名：请用字母和数字（以及 _），以字母开头，最多 31 个。",
       "changedOnDisk": "自你打开以来，磁盘上的导航文件变了（机器人可能重新学习了地图）。请重新加载查看，然后再改一遍。",
       "chatterNotSaved": "无法保存 {{file}}（{{reason}}）。",
-      "gameWontKnow": "{{text}} 在保存成功之前，游戏不会知道这些新名字。",
+      "gameWontKnow": "{{text}} 在这一步成功之前，游戏不会知道这些新名字。",
       "knowledgeFits": "机器人的地图知识仍然适用：它和区域绑定，不和名字绑定。",
       "knowledgeOld": "机器人的地图知识本来就是为另一个导航做的；下次带机器人玩这张地图时，它们会重新摸索。",
       "namedFromCstrikeNav_other": "已根据 CS 1.6 里这张地图的导航文件给 {{count}} 个区域命名。检查一遍再保存。",
@@ -4805,6 +4816,24 @@
       "waypointTooBig": "这个文件太大，不可能是路点文件（最多 2 MB）。"
     },
     "internalError": "Loner-Strike 这边出了点问题。",
+    "jumps": {
+      "findStopped": "查找跳跃没做完就停了（超时了，或者别的任务要用这个位置）。",
+      "findTooBig": "这个导航文件太大或损坏太严重，无法查找跳跃。",
+      "why": {
+        "ceiling": "跳的途中撞到天花板，没跳够距离就掉下来了。",
+        "elsewhere": "跳跃落到了别处（被墙挡偏了，或者跳过了落点）。",
+        "noLandingArea": "落点不在导航区域上。请让跳跃连接结束在机器人能走的区域上。",
+        "noRoom": "起跳点站不下一个玩家（有墙或低矮的天花板挡着）。",
+        "noRunUp": "起跳点前没有助跑的空间：后面有东西挡着，或者没有地面。",
+        "noTakeoffArea": "起跳点不在导航区域上。请让跳跃连接从机器人能走的区域开始。",
+        "nothingUnder": "途中没有能落脚的地方：跳跃会越过落点掉下去。",
+        "sameArea": "起跳点和落点在同一个区域上：机器人本来就能走过去。",
+        "tooFar": "太远了：就算 CJ 也跳不到落点。",
+        "tooTight": "太窄了：按精确路线能落地，但向旁边偏几个单位就不行，机器人会跳失手。",
+        "unreliable": "助跑稍微偏一点时，10 次只落地 {{wins}} 次（需要 8 次）。",
+        "walkable": "导航文件已经把这两个区域连起来了，所以游戏不会在那里用跳跃。"
+      }
+    },
     "mapsource": {
       "couldntMakeTheRemixFolder": "无法创建改编文件夹（{{reason}}）。",
       "couldntSaveTheRemix": "无法保存改编（{{reason}}）。",
@@ -4864,7 +4893,14 @@
         "markCrouch": "标为下蹲",
         "removeLink": "移除连接"
       },
+      "foundJumps": "查找跳跃：新连接 {{new}} 个；已有的 {{there}} 个保持不变；你手动删除的 {{out}} 个仍不加入。",
       "hidingSpotsWent_other": "超出新尺寸的 {{count}} 个藏身点被移除了。",
+      "jumpNoShape": "无法读取地图的形状，所以这里没法试跳。",
+      "jumpPointsOff": "起跳点和落点必须是地图里的点。",
+      "jumpsDropped": "地图的 {{had}} 个跳跃连接中，有 {{dropped}} 个和保存的导航文件不再匹配，已从 {{file}} 移除（保留 {{kept}} 个）。请重新为这张地图查找跳跃，为改过的区域生成连接。",
+      "jumpsFull": "这张地图已有 {{max}} 个跳跃连接，这是游戏能读取的上限。",
+      "jumpsNotSaved": "导航文件已保存，但无法更新地图的跳跃连接（{{reason}}）：在重新查找这张地图的连接之前，有些可能指向错误的区域。",
+      "jumpsRemoved": "地图的 {{had}} 个跳跃连接都和保存的导航文件不匹配，所以 {{file}} 已被移到一边（{{file}}.bak）。请重新为这张地图查找跳跃。",
       "knowledgeCameIsntNav": "生成的地图知识不属于这个导航文件。请重试。",
       "knowledgeNotSaved": "无法把地图知识保存到 maps 文件夹（{{reason}}）。",
       "label": {
@@ -4877,6 +4913,9 @@
         "deleteAreas_other": "删除 {{count}} 个区域",
         "drop": "从 {{first}} 到 {{second}} 的单向落差",
         "edits_other": "{{count}} 处修改",
+        "jumpAdd": "添加跳跃连接 {{from}} → {{to}}",
+        "jumpDelete": "删除跳跃连接 {{from}} → {{to}}",
+        "jumpFind_other": "查找跳跃（新增 {{count}} 个）",
         "link": "连接 {{first}} 和 {{second}}",
         "markArea": "标记区域 {{id}}：{{what}}",
         "markAreas_other": "标记 {{count}} 个区域：{{what}}",
@@ -4906,6 +4945,7 @@
       "noAreaNavMay": "这个导航文件里没有区域 {{id}}（可能已经被删了）。",
       "noAreaUnderSpawns": "这张地图的出生点下面没有区域，所以导航里最大的连通部分被当作主地图。",
       "noFloorFlat": "找不到它下面的地面，所以这个区域会平放在你画它的高度。",
+      "noJumpLink": "没有从区域 {{from}} 到 {{to}} 的跳跃连接（可能已被删除）。",
       "noNav": "这张地图还没有机器人导航文件。带机器人玩一次，游戏就会生成一个，然后再来这里修。",
       "noSize": "区域 {{id}} 没有大小",
       "noSizeHint": "机器人没法站在没有宽度的区域上。请删除它。",
@@ -4931,6 +4971,8 @@
         "angles": "正在计算要盯守的角度（3/4）",
         "cover": "正在计算掩体（2/4）",
         "exposure": "正在计算暴露程度（4/4）",
+        "findJumps": "正在 {{map}} 上试跳",
+        "findJumpsDetail": "已试 {{done}} / {{total}} 个缺口",
         "loading": "正在加载地图（{{seconds}} 秒）",
         "prep": "正在准备隐藏服务器",
         "prepFirst": "正在准备隐藏服务器（第一次要下载 Valve 的服务器，约 1 GB）",

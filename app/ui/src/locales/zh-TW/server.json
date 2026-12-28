@@ -1814,6 +1814,13 @@
     "fenceMissing": "無法在主機上為遊戲設定隔離（{{reason}}），所以伺服器的資料夾沒有任何變動。請再試一次。",
     "unclearAnswer": "主機的回應不明確。請再試一次。"
   },
+  "gamevideo": {
+    "badSize": "請從清單中選一個解析度。",
+    "couldntSave": "無法儲存解析度（{{reason}}）。",
+    "macInGame": "在 Mac 上，請在遊戲的「選項 › 視訊」中修改解析度。",
+    "nextStart": "已儲存。遊戲正在執行，下次會以 {{w}} × {{h}} 啟動。",
+    "saved": "已儲存。遊戲下次會以 {{w}} × {{h}} 啟動。"
+  },
   "goldsrc": {
     "sprwrite": {
       "addPicture": "請加入一張圖片。",
@@ -2729,9 +2736,13 @@
       "crashedAtStart": "llama-server 在啟動時當掉了（{{code}}），還沒寫出任何東西。回報錯誤時，請從「設定」複製診斷資訊。",
       "downloadIsntFileLoner": "下載的 {{what}} 不是 Loner-Strike 預期的檔案（來源已變更），所以沒有保留。",
       "filesMissing": "llama-server 無法啟動：它的某個檔案遺失或損毀（{{code}}）。可能被防毒軟體移除了：請移除 AI 對話的模型再重新下載。",
+      "killedOutOfMemory": "llama-server 被系統停止了（{{code}}），很可能是電腦的記憶體不足。請關閉其他程式，或選「輕量」模型。",
       "llamaCppDownloadMissing": "llama.cpp 下載中缺少 llama-server。",
+      "missingLibrary": "llama-server 無法啟動：這台電腦缺少系統函式庫 {{lib}}。請用系統的套件管理工具安裝它，然後重新開啟 AI 對話。",
+      "missingLibraryPackage": "llama-server 無法啟動：這台電腦缺少系統函式庫 {{lib}}（它的套件通常叫 {{package}}）。請用系統的套件管理工具安裝它，然後重新開啟 AI 對話。",
       "outOfMemory": "llama-server 記憶體不足（{{code}}）。請關閉其他程式，或選「輕量」模型。",
-      "stoppedUnexpectedly": "llama-server 意外停止了（{{code}}）。"
+      "stoppedUnexpectedly": "llama-server 意外停止了（{{code}}）。",
+      "systemTooOld": "llama-server 無法啟動：這台電腦的系統函式庫比它需要的舊（{{version}}）。請更新系統，然後重新開啟 AI 對話。"
     },
     "smarterChatDoesntRun": "AI 對話目前還不能在這種電腦上執行。",
     "tooSlowSoAWritten": "太慢了，所以會改用預先寫好的台詞。",
@@ -4805,6 +4816,24 @@
       "waypointTooBig": "這個檔案太大，不可能是路徑點檔（最多 2 MB）。"
     },
     "internalError": "Loner-Strike 這邊出了點問題。",
+    "jumps": {
+      "findStopped": "尋找跳躍還沒做完就停了（時間到了，或其他工作需要這個位置）。",
+      "findTooBig": "這個導航檔太大或損壞太嚴重，無法尋找跳躍。",
+      "why": {
+        "ceiling": "跳到一半撞到天花板，距離不夠就掉下來了。",
+        "elsewhere": "跳躍落到別的地方（被牆擋偏了，或跳過了落點）。",
+        "noLandingArea": "落點不在導航區域上。請讓跳躍連接結束在機器人能走的區域上。",
+        "noRoom": "起跳點站不下一個玩家（有牆或低矮的天花板擋著）。",
+        "noRunUp": "起跳點前沒有助跑的空間：後面有東西擋著，或沒有地面。",
+        "noTakeoffArea": "起跳點不在導航區域上。請讓跳躍連接從機器人能走的區域開始。",
+        "nothingUnder": "途中沒有能落腳的地方：跳躍會越過落點掉下去。",
+        "sameArea": "起跳點和落點在同一個區域上：機器人本來就能走過去。",
+        "tooFar": "太遠了：就算 CJ 也跳不到落點。",
+        "tooTight": "太窄了：照精確路線能落地，但往旁邊偏幾個單位就不行，機器人會跳失手。",
+        "unreliable": "助跑稍微偏一點時，10 次只落地 {{wins}} 次（需要 8 次）。",
+        "walkable": "導航檔已經把這兩個區域連起來了，所以遊戲不會在那裡用跳躍。"
+      }
+    },
     "mapsource": {
       "couldntMakeTheRemixFolder": "無法建立改編資料夾（{{reason}}）。",
       "couldntSaveTheRemix": "無法儲存改編（{{reason}}）。",
@@ -4864,7 +4893,14 @@
         "markCrouch": "標記為蹲下",
         "removeLink": "移除連接"
       },
+      "foundJumps": "尋找跳躍：新連接 {{new}} 個；原本就有的 {{there}} 個維持原樣；你手動刪除的 {{out}} 個仍不加入。",
       "hidingSpotsWent_other": "新大小範圍外的 {{count}} 個藏身點已移除。",
+      "jumpNoShape": "無法讀取地圖的形狀，所以這裡沒辦法試跳。",
+      "jumpPointsOff": "起跳點和落點必須是地圖裡的點。",
+      "jumpsDropped": "地圖的 {{had}} 個跳躍連接中，有 {{dropped}} 個和儲存的導航檔不再相符，已從 {{file}} 移除（保留 {{kept}} 個）。請重新為這張地圖尋找跳躍，為改過的區域產生連接。",
+      "jumpsFull": "這張地圖已有 {{max}} 個跳躍連接，這是遊戲能讀取的上限。",
+      "jumpsNotSaved": "導航檔已儲存，但無法更新地圖的跳躍連接（{{reason}}）：在重新尋找這張地圖的連接之前，有些可能會指向錯誤的區域。",
+      "jumpsRemoved": "地圖的 {{had}} 個跳躍連接都和儲存的導航檔不相符，所以 {{file}} 已被移到一旁（{{file}}.bak）。請重新為這張地圖尋找跳躍。",
       "knowledgeCameIsntNav": "產生的知識不屬於這個導航檔。請再試一次。",
       "knowledgeNotSaved": "無法把知識儲存到 maps 資料夾（{{reason}}）。",
       "label": {
@@ -4877,6 +4913,9 @@
         "deleteAreas_other": "刪除 {{count}} 個區域",
         "drop": "從 {{first}} 到 {{second}} 的單向落差",
         "edits_other": "{{count}} 項編輯",
+        "jumpAdd": "新增跳躍連接 {{from}} → {{to}}",
+        "jumpDelete": "刪除跳躍連接 {{from}} → {{to}}",
+        "jumpFind_other": "尋找跳躍（新增 {{count}} 個）",
         "link": "連接 {{first}} 和 {{second}}",
         "markArea": "標記區域 {{id}}：{{what}}",
         "markAreas_other": "標記 {{count}} 個區域：{{what}}",
@@ -4906,6 +4945,7 @@
       "noAreaNavMay": "這個導航檔中沒有區域 {{id}}（可能已被刪除）。",
       "noAreaUnderSpawns": "這張地圖的出生點下方沒有任何區域，所以導航檔中最大的相連部分會被當成主要地圖。",
       "noFloorFlat": "找不到這個區域下方的地板，所以它會平放在你畫的高度。",
+      "noJumpLink": "沒有從區域 {{from}} 到 {{to}} 的跳躍連接（可能已被刪除）。",
       "noNav": "這張地圖還沒有機器人導航檔。和機器人玩一次，遊戲就會產生一個，然後再到這裡修正。",
       "noSize": "區域 {{id}} 沒有大小",
       "noSizeHint": "機器人無法站在沒有寬度的區域上。請刪除它。",
@@ -4931,6 +4971,8 @@
         "angles": "正在計算要盯的角度（3/4）",
         "cover": "正在計算掩護（2/4）",
         "exposure": "正在計算暴露程度（4/4）",
+        "findJumps": "正在 {{map}} 上試跳",
+        "findJumpsDetail": "已試 {{done}} / {{total}} 個缺口",
         "loading": "正在載入地圖（{{seconds}} 秒）",
         "prep": "正在準備隱藏伺服器",
         "prepFirst": "正在準備隱藏伺服器（第一次會下載 Valve 的伺服器，約 1 GB）",

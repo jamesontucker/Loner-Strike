@@ -1814,6 +1814,13 @@
     "fenceMissing": "Không đặt được sandbox của game trên máy ({{reason}}), nên chưa làm gì trong thư mục của server. Thử lại.",
     "unclearAnswer": "Câu trả lời của máy không rõ ràng. Thử lại."
   },
+  "gamevideo": {
+    "badSize": "Chọn một độ phân giải trong danh sách.",
+    "couldntSave": "Không lưu được độ phân giải ({{reason}}).",
+    "macInGame": "Trên Mac, đổi độ phân giải trong Options › Video của game.",
+    "nextStart": "Đã lưu. Game đang mở, nên lần sau game sẽ mở ở {{w}} × {{h}}.",
+    "saved": "Đã lưu. Lần sau game sẽ mở ở {{w}} × {{h}}."
+  },
   "goldsrc": {
     "sprwrite": {
       "addPicture": "Thêm một hình.",
@@ -2729,9 +2736,13 @@
       "crashedAtStart": "llama-server bị crash ngay khi khởi động ({{code}}), trước khi ghi ra bất cứ gì. Sao chép thông tin chẩn đoán trong “Cài đặt” để gửi báo lỗi.",
       "downloadIsntFileLoner": "Bản tải {{what}} không phải file Loner-Strike cần (đã thay đổi ở nguồn), nên không được giữ lại.",
       "filesMissing": "llama-server không khởi động được: một file của nó bị thiếu hoặc hỏng ({{code}}). Có thể trình diệt virus đã xóa nó: gỡ model Trò chuyện AI rồi tải lại.",
+      "killedOutOfMemory": "llama-server đã bị hệ thống dừng ({{code}}), nhiều khả năng do máy hết bộ nhớ. Đóng bớt chương trình khác, hoặc chọn model Nhẹ.",
       "llamaCppDownloadMissing": "Bản tải llama.cpp thiếu llama-server.",
+      "missingLibrary": "llama-server không khởi động được: máy này thiếu thư viện hệ thống {{lib}}. Cài nó bằng trình quản lý gói của hệ thống, rồi bật lại Trò chuyện AI.",
+      "missingLibraryPackage": "llama-server không khởi động được: máy này thiếu thư viện hệ thống {{lib}} (gói của nó thường tên là {{package}}). Cài nó bằng trình quản lý gói của hệ thống, rồi bật lại Trò chuyện AI.",
       "outOfMemory": "llama-server hết bộ nhớ ({{code}}). Đóng bớt chương trình khác, hoặc chọn model “Nhẹ”.",
-      "stoppedUnexpectedly": "llama-server dừng bất ngờ ({{code}})."
+      "stoppedUnexpectedly": "llama-server dừng bất ngờ ({{code}}).",
+      "systemTooOld": "llama-server không khởi động được: thư viện hệ thống của máy này cũ hơn mức nó cần ({{version}}). Cập nhật hệ thống, rồi bật lại Trò chuyện AI."
     },
     "smarterChatDoesntRun": "Trò chuyện AI chưa chạy được trên loại máy tính này.",
     "tooSlowSoAWritten": "Quá chậm, nên sẽ dùng câu viết sẵn.",
@@ -3401,7 +3412,7 @@
       "badPlaceName": "“{{place}}” không thể là tên khu vực: dùng chữ cái và số (và _), bắt đầu bằng chữ cái, tối đa 31.",
       "changedOnDisk": "File nav trên ổ đĩa đã thay đổi kể từ khi bạn mở (có thể bot đã học lại map). Tải lại để xem, rồi làm lại các thay đổi của bạn.",
       "chatterNotSaved": "Không lưu được {{file}} ({{reason}}).",
-      "gameWontKnow": "{{text}} Game sẽ chưa biết các tên mới cho đến khi lưu được.",
+      "gameWontKnow": "{{text}} Game sẽ chưa biết các tên mới cho đến khi việc này thành công.",
       "knowledgeFits": "Kiến thức map của bot vẫn khớp: nó gắn với các vùng, không phải tên của chúng.",
       "knowledgeOld": "Kiến thức map của bot đã được tạo cho một nav khác; chúng sẽ tính lại vào lần tới map được chơi với bot.",
       "namedFromCstrikeNav_other": "Đã đặt tên {{count}} vùng theo nav của CS 1.6 cho map này. Xem lại rồi lưu.",
@@ -4805,6 +4816,24 @@
       "waypointTooBig": "File đó quá lớn để là file waypoint (tối đa 2 MB)."
     },
     "internalError": "Có lỗi xảy ra từ phía Loner-Strike.",
+    "jumps": {
+      "findStopped": "Việc tìm cú nhảy đã dừng trước khi xong (hết thời gian hoặc có việc khác cần chỗ chạy).",
+      "findTooBig": "Nav này quá lớn hoặc hỏng quá nặng để tìm cú nhảy.",
+      "why": {
+        "ceiling": "Cú nhảy đụng trần giữa chừng và rơi hụt.",
+        "elsewhere": "Cú nhảy rơi xuống chỗ khác (tường làm nó lệch hướng, hoặc nó bay quá điểm tiếp đất).",
+        "noLandingArea": "Điểm tiếp đất không nằm trên vùng nav nào. Hãy kết thúc liên kết nhảy trên một vùng bot đi được.",
+        "noRoom": "Người chơi không vừa ở điểm bật nhảy (có tường hoặc trần thấp cản).",
+        "noRunUp": "Không có chỗ lấy đà tới điểm bật nhảy: có vật gì phía sau, hoặc không có sàn.",
+        "noTakeoffArea": "Điểm bật nhảy không nằm trên vùng nav nào. Hãy bắt đầu liên kết nhảy trên một vùng bot đi được.",
+        "nothingUnder": "Dọc đường không có gì để đáp xuống: cú nhảy rơi qua khỏi điểm tiếp đất.",
+        "sameArea": "Điểm bật nhảy và điểm tiếp đất nằm trên cùng một vùng: bot đã đi bộ được chỗ đó rồi.",
+        "tooFar": "Quá xa: ngay cả count jump cũng rơi hụt trước điểm tiếp đất.",
+        "tooTight": "Quá hẹp: nhảy đúng đường thì tiếp đất được, nhưng lệch sang bên vài đơn vị là hụt, nên bot sẽ nhảy trượt.",
+        "unreliable": "Khi đà chạy hơi lệch, nó chỉ tiếp đất {{wins}}/10 lần (cần 8).",
+        "walkable": "Nav đã nối hai vùng đó rồi, nên game sẽ không dùng cú nhảy ở đó."
+      }
+    },
     "mapsource": {
       "couldntMakeTheRemixFolder": "Không tạo được thư mục remix ({{reason}}).",
       "couldntSaveTheRemix": "Không lưu được bản remix ({{reason}}).",
@@ -4864,7 +4893,14 @@
         "markCrouch": "Đánh dấu là ngồi",
         "removeLink": "Gỡ liên kết"
       },
+      "foundJumps": "Tìm cú nhảy: {{new}} liên kết mới; {{there}} cái đã có sẵn và giữ nguyên; {{out}} cái bạn tự xóa vẫn bị bỏ ra.",
       "hidingSpotsWent_other": "{{count}} chỗ ẩn nấp nằm ngoài kích thước mới đã bị bỏ.",
+      "jumpNoShape": "Không đọc được hình dạng của map, nên không thử nhảy ở đây được.",
+      "jumpPointsOff": "Điểm bật nhảy và điểm tiếp đất phải là các điểm trong map.",
+      "jumpsDropped": "{{dropped}} trong {{had}} liên kết nhảy của map không còn khớp với nav đã lưu và đã bị bỏ khỏi {{file}} (giữ lại {{kept}}). Hãy tìm cú nhảy cho map này lại để có liên kết cho các vùng đã đổi.",
+      "jumpsFull": "Map này đã có {{max}} liên kết nhảy, mức tối đa game đọc được.",
+      "jumpsNotSaved": "Nav đã được lưu, nhưng không cập nhật được liên kết nhảy của map ({{reason}}): một số có thể trỏ sai vùng cho đến khi tìm lại liên kết của map.",
+      "jumpsRemoved": "Không liên kết nào trong {{had}} liên kết nhảy của map khớp với nav đã lưu, nên {{file}} đã được cất sang một bên ({{file}}.bak). Hãy tìm cú nhảy cho map này lại.",
       "knowledgeCameIsntNav": "Kiến thức map tạo ra không dành cho nav này. Thử lại.",
       "knowledgeNotSaved": "Không lưu được kiến thức map vào thư mục maps ({{reason}}).",
       "label": {
@@ -4877,6 +4913,9 @@
         "deleteAreas_other": "Xóa {{count}} vùng",
         "drop": "Chỗ rơi một chiều từ {{first}} xuống {{second}}",
         "edits_other": "{{count}} chỉnh sửa",
+        "jumpAdd": "Thêm liên kết nhảy {{from}} → {{to}}",
+        "jumpDelete": "Xóa liên kết nhảy {{from}} → {{to}}",
+        "jumpFind_other": "Tìm cú nhảy ({{count}} mới)",
         "link": "Nối {{first}} và {{second}}",
         "markArea": "Đánh dấu vùng {{id}}: {{what}}",
         "markAreas_other": "Đánh dấu {{count}} vùng: {{what}}",
@@ -4906,6 +4945,7 @@
       "noAreaNavMay": "Nav này không có vùng {{id}} (có thể đã bị xóa).",
       "noAreaUnderSpawns": "Không có vùng nào nằm dưới các điểm spawn của map này, nên phần nav liền mạch lớn nhất được tính là map chính.",
       "noFloorFlat": "Không tìm thấy sàn bên dưới vùng này, nên nó phẳng ở độ cao bạn đã vẽ.",
+      "noJumpLink": "Không có liên kết nhảy nào từ vùng {{from}} tới {{to}} (có thể nó đã bị xóa).",
       "noNav": "Map này chưa có file nav cho bot. Chơi nó với bot một lần để game tạo file, rồi sửa ở đây.",
       "noSize": "Vùng {{id}} không có kích thước",
       "noSizeHint": "Bot không đứng được trên vùng không có chiều rộng. Xóa nó đi.",
@@ -4931,6 +4971,8 @@
         "angles": "Đang tính các góc cần canh (3/4)",
         "cover": "Đang tính chỗ núp (2/4)",
         "exposure": "Đang tính độ lộ diện (4/4)",
+        "findJumps": "Đang thử nhảy khắp map {{map}}",
+        "findJumpsDetail": "Đã thử {{done}}/{{total}} khe trống",
         "loading": "Đang tải map ({{seconds}} giây)",
         "prep": "Đang chuẩn bị server ẩn",
         "prepFirst": "Đang chuẩn bị server ẩn (lần đầu sẽ tải server của Valve, khoảng 1 GB)",
