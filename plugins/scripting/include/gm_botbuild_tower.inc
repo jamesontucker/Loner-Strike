@@ -869,6 +869,17 @@ tw_hold()
 			continue
 		}
 		g_TwWalk[id] = false
+		// (never held in the stair head's lane - the next one up jumped into it and stopped on the top step, 9 times in 10
+		// rounds: another spot, and the time to walk to it)
+		if (tw_in_lane(p) && g_TwRetry[id] < 6)
+		{
+			g_TwRetry[id]++
+			g_TwCellOf[id] = -1
+			g_TwWalkUntil[id] = get_gametime() + 3.0
+			if (botnav_status(id) == BN_HOLD)
+				botnav_stop(id)
+			continue
+		}
 		if (botnav_status(id) != BN_HOLD)
 		{
 			// (not held on top of another: two held in one place, the brain set one aside, off the edge - its walk
@@ -882,6 +893,16 @@ tw_hold()
 			botnav_hold(id, 0)
 		}
 	}
+}
+
+// Within 40 of the stair's last stretch on top - its head, where the next one up comes over the edge
+bool:tw_in_lane(const Float:p[3])
+{
+	new n = g_SbPN[TW_I]
+	for (new w = max(0, n - 16); w < n; w++)
+		if (dist2d(p, g_SbP[TW_I][w]) < 40.0 && g_SbP[TW_I][w][2] > g_TwTop - 40.0)
+			return true
+	return false
 }
 
 // Somebody else stands where this one is
@@ -908,7 +929,8 @@ tw_cells(i, const Float:land[3])
 		{
 			new Float:c[3]
 			c[0] = x; c[1] = y; c[2] = g_TwTop
-			if (dist2d(c, land) < 26.0)
+			// (none in the stair head's lane: the next one up jumps through there)
+			if (dist2d(c, land) < 26.0 || tw_in_lane(c))
 				continue
 			vec_copy(c, g_TwCell[g_TwCellN++])
 		}
