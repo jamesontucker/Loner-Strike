@@ -199,5 +199,6 @@
   "cameraTop": "Iš viršaus",
   "atPoint": "ties {{point}}",
   "damagedKnowledge": "Nepavyko perskaityti šio žemėlapio žinių failo. Jis gali būti sugadintas; žaidžiant žemėlapį su botais jis sukuriamas iš naujo.",
-  "damagedRecording": "Nepavyko perskaityti šio įrašo. Jis gali būti nukirstas ar sugadintas."
+  "damagedRecording": "Nepavyko perskaityti šio įrašo. Jis gali būti nukirstas ar sugadintas.",
+  "testRoomNoJumps": "Bandymų kambarys neturi šuolio ryšių."
 }

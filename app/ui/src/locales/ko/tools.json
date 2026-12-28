@@ -189,5 +189,6 @@
   "cameraTop": "탑다운",
   "atPoint": "위치: {{point}}",
   "damagedKnowledge": "이 맵의 지식 파일을 읽지 못했어요. 손상됐을 수 있어요. 봇과 맵을 플레이하면 다시 만들어져요.",
-  "damagedRecording": "이 녹화를 읽지 못했어요. 잘렸거나 손상됐을 수 있어요."
+  "damagedRecording": "이 녹화를 읽지 못했어요. 잘렸거나 손상됐을 수 있어요.",
+  "testRoomNoJumps": "테스트 룸에는 점프 연결이 없어요."
 }

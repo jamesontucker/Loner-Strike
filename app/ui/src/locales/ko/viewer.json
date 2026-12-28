@@ -14,5 +14,15 @@
   "navArea": "nav 영역 {{id}}",
   "navAreaPlace": "nav 영역 {{id}} · {{place}}",
   "lookGame": "게임처럼",
-  "lookBright": "밝게"
+  "lookBright": "밝게",
+  "jumpKind1": "러닝 점프",
+  "jumpKind2": "덕 점프",
+  "jumpKind3": "롱 점프",
+  "jumpKind4": "카운트 점프",
+  "jumpHover": "{{kind}}, 10번 중 {{wins}}번 착지(영역 {{from}} → {{to}})",
+  "jumpRisky": "실패하면 죽을 수 있어요",
+  "jumpKindLower1": "러닝 점프",
+  "jumpKindLower2": "덕 점프",
+  "jumpKindLower3": "롱 점프",
+  "jumpKindLower4": "카운트 점프"
 }

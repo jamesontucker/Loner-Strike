@@ -847,12 +847,12 @@
   "modelPick": {
     "search": "Ieškoti modelių: v_, ak47, custom/…",
     "usedBy": "Naudoja: {{users}}",
+    "removing": "Šalinama…",
     "removeTitle": "Pašalinti {{file}} iš žaidimo",
     "removeAsk": "Pašalinti {{file}} iš žaidimo? Lieka atsarginė kopija, ir bet kada galėsite jį importuoti vėl.",
     "removeFailed": "Nepavyko pašalinti modelio.",
     "removed": "{{file}} pašalintas iš žaidimo.",
     "more": "Rodoma {{shown}} iš {{total}}. Likusius raskite paieška.",
-    "removing": "Šalinama…",
     "removeAskUsed_one": "Pašalinti {{file}} iš žaidimo? Jį naudoja: {{users}}; jie grįš prie savo pagrindo modelio, kol pasirinksite kitą. Lieka atsarginė kopija.",
     "removeAskUsed_few": "Pašalinti {{file}} iš žaidimo? Jį naudoja: {{users}}; jie grįš prie savo pagrindo modelio, kol pasirinksite kitą. Lieka atsarginė kopija.",
     "removeAskUsed_other": "Pašalinti {{file}} iš žaidimo? Jį naudoja: {{users}}; jie grįš prie savo pagrindo modelio, kol pasirinksite kitą. Lieka atsarginė kopija."

@@ -758,11 +758,20 @@
     "sideShown": "Tai zombių režime: nustatyk, ar ja gali būti žmonės, zombiai ar abu."
   },
   "takenYours": "{{name}} jau buvote pridėję. Pakeiskite šiuo failu (senasis lieka atsarginėje kopijoje) arba įkelkite šį kitu pavadinimu.",
-  "replacedFile": "{{file}} pakeistas: visa, kas jį naudoja, turi naująjį.",
-  "couldntReplaceFile": "Nepavyko pakeisti failo.",
   "replaceIt": "Pakeisti",
   "replacing": "Keičiama…",
+  "replacedFile": "{{file}} pakeistas: visa, kas jį naudoja, turi naująjį.",
+  "couldntReplaceFile": "Nepavyko pakeisti failo.",
   "takenYoursUsed_one": "{{name}} jau buvote pridėję, ir jį naudoja: {{users}}. Pakeiskite šiuo failu (jie gaus naująjį, senasis lieka atsarginėje kopijoje) arba įkelkite šį kitu pavadinimu.",
   "takenYoursUsed_few": "{{name}} jau buvote pridėję, ir jį naudoja: {{users}}. Pakeiskite šiuo failu (jie gaus naująjį, senasis lieka atsarginėje kopijoje) arba įkelkite šį kitu pavadinimu.",
-  "takenYoursUsed_other": "{{name}} jau buvote pridėję, ir jį naudoja: {{users}}. Pakeiskite šiuo failu (jie gaus naująjį, senasis lieka atsarginėje kopijoje) arba įkelkite šį kitu pavadinimu."
+  "takenYoursUsed_other": "{{name}} jau buvote pridėję, ir jį naudoja: {{users}}. Pakeiskite šiuo failu (jie gaus naująjį, senasis lieka atsarginėje kopijoje) arba įkelkite šį kitu pavadinimu.",
+  "jumpMarksTitle": "Šuolio ryšiai",
+  "jumpMarksNoNav": "Waypointai žymi šuolius, bet šis žemėlapis dar neturi botų nav, todėl jų negalima išbandyti kaip šuolio ryšių.",
+  "jumpMarksLand_one": "{{count}} iš {{tried}} waypointų pažymėtų šuolių patikimai nusileidžia, kai programa juos išbando, todėl gali tapti šuolio ryšiais, kuriais naudojasi botai (užuominos lieka kaip buvo).",
+  "jumpMarksLand_few": "{{count}} iš {{tried}} waypointų pažymėtų šuolių patikimai nusileidžia, kai programa juos išbando, todėl gali tapti šuolio ryšiais, kuriais naudojasi botai (užuominos lieka kaip buvo).",
+  "jumpMarksLand_other": "{{count}} iš {{tried}} waypointų pažymėtų šuolių patikimai nusileidžia, kai programa juos išbando, todėl gali tapti šuolio ryšiais, kuriais naudojasi botai (užuominos lieka kaip buvo).",
+  "addJumpLinks_one": "Pridėti {{count}} šuolio ryšį",
+  "addJumpLinks_few": "Pridėti {{count}} šuolio ryšius",
+  "addJumpLinks_other": "Pridėti {{count}} šuolio ryšių",
+  "jumpMarksInNavFixer": "Importuok šį failą Nav failų taisymo „Užuominose“, kad pridėtum juos kaip šuolio ryšius."
 }

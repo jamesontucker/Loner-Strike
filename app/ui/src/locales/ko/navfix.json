@@ -191,7 +191,9 @@
     "marking": "표시하는 중…",
     "unmarking": "표시 해제하는 중…",
     "unlinking": "연결 해제하는 중…",
-    "snapping": "스냅하는 중…"
+    "snapping": "스냅하는 중…",
+    "tryingJump": "점프를 시험하는 중…",
+    "deletingJump": "점프 연결을 삭제하는 중…"
   },
   "viewTop": "탑다운",
   "changes_other": "변경 {{count}}개",
@@ -207,8 +209,31 @@
     "select": "영역 클릭: 선택 · Shift+클릭: 추가 · F: 보기 · 스크롤: 마우스 쪽으로 확대 · 마우스 오른쪽 버튼 + WASD: 비행",
     "draw": "바닥을 드래그해 영역 그리기 · 가운데 드래그: 화면 이동 · Alt: 스냅 없음 · Esc: 중지 · 마우스 오른쪽 버튼 + WASD: 비행",
     "link": "영역을 클릭한 다음 이어지는 영역 클릭 · Shift+클릭: 한 방향 낙하 · Esc: 중지 · 마우스 오른쪽 버튼 + WASD: 비행",
-    "hints": "맵 클릭: 힌트 배치 · 힌트 클릭: 선택 · Del: 삭제 · Esc: 중지 · 마우스 오른쪽 버튼 + WASD: 비행"
+    "hints": "맵 클릭: 힌트 배치 · 힌트 클릭: 선택 · Del: 삭제 · Esc: 중지 · 마우스 오른쪽 버튼 + WASD: 비행",
+    "jumps": "점프를 시작할 바닥 클릭, 그다음 착지할 곳 클릭 · 도약 원판 클릭: 연결 선택 · Del: 삭제 · Esc: 중지 · 마우스 오른쪽 버튼 + WASD: 비행"
   },
   "saved": "저장했어요.",
-  "otherProblems": "기타"
+  "otherProblems": "기타",
+  "jumpsMode": "점프",
+  "jumpsModeHint": "점프를 시작할 바닥을 클릭한 다음 착지할 곳을 클릭하세요. 연결을 고르려면 도약 원판을 클릭하세요",
+  "jumpsChip": "점프를 시작할 곳을 클릭한 다음 착지할 곳을 클릭하세요. 앱이 먼저 시험해 봐요.",
+  "addedJump": "{{kind}}를 추가했어요(시험 점프 10번 중 {{wins}}번 착지).",
+  "deletedJump": "점프 연결({{from}} → {{to}})을 삭제했어요.",
+  "jumpLinksTitle": "점프 연결",
+  "jumpLinksHelp": "nav에 걸어갈 길이 없는 곳에서 봇이 쓸 수 있는 점프예요: 틈을 건너거나 턱 위로 올라가요. nav와 함께 maps/<map>.jmp에 저장돼요. 새 연결은 먼저 시험해 보고, 도움닫기가 조금 어긋나도 10번 중 8번 이상 착지할 때만 들어가요. nav 팩의 연결도 이렇게 만들어져요.",
+  "jumpLinksCount_other": "점프 연결 {{count}}개.",
+  "jumpLinksNone": "이 맵에는 아직 점프 연결이 없어요.",
+  "jumpLinksNoneLeft": "남은 점프 연결이 없어요.",
+  "jumpLinksEdited": "여기서 바뀜: 저장하면 파일이 내 것이 돼요(nav 팩이 덮어쓰지 않아요).",
+  "jumpLinksOff_other": "연결 {{count}}개가 수정한 nav에 더 이상 맞지 않아요. 회색으로 표시되고, 저장하면 빠져요.",
+  "jumpPickTakeoff": "연결을 추가하려면 점프를 시작할 바닥을 클릭하세요.",
+  "jumpPickLanding": "도약 지점: {{xyz}}. 이제 착지할 곳을 클릭하세요(Esc: 처음부터 다시).",
+  "deleteJump": "이 연결 삭제",
+  "addJumpLinksLabel_other": "점프 연결 {{count}}개 추가",
+  "addedJumps_other": "웨이포인트에서 점프 연결 {{count}}개를 추가했어요.",
+  "findJumps": "이 맵의 점프 찾기",
+  "findJumpsHelp": "nav에 걸어갈 길이 없는 모든 틈과 모든 턱에서 점프를 시험해요. nav 팩의 연결을 만드는 방식과 같아요: 도움닫기가 조금 어긋나도 10번 중 8번 이상 착지하고, 양옆으로 몇 유닛 비켜서도 착지해야 해요. 찾은 연결은 ‘실행 취소’ 한 번 단위로 수정 내용에 들어가요. 직접 추가하거나 삭제한 연결은 그대로 둬요. 남기려면 저장하세요.",
+  "findingJumps": "맵 전체에서 점프를 시험하는 중",
+  "findJumpsDidntStart": "점프 찾기를 시작하지 못했어요.",
+  "jumpsByHand": "여기서 직접: {{added}}개 추가, {{removed}}개 삭제(‘점프 찾기’는 이것들을 건드리지 않아요)."
 }

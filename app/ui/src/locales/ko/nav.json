@@ -214,7 +214,7 @@
     "hide": "오버레이 닫기",
     "resize": "드래그해서 오버레이 크기 조절",
     "fullscreenTitle": "게임이 진짜 전체 화면이에요",
-    "fullscreenText": "진짜 전체 화면 게임 위에는 오버레이를 표시할 수 없어서 게임이 최소화돼요. 테두리 없는 창으로 플레이하세요: 여기서 ‘테두리 없는 창으로 게임 시작’을 켜고 ‘플레이’에서 게임을 다시 시작하거나, 게임의 비디오 옵션에서 창 모드를 고르세요.",
+    "fullscreenText": "진짜 전체 화면 게임 위에는 오버레이를 표시할 수 없어서 게임이 최소화돼요. 여기서 ‘테두리 없는 창으로 게임 시작’을 켜거나(게임이 화면 크기로 설정되어 있을 때 쓰여요), 크로스헤어 & 컨피그 › 화면 & HUD에서 ‘창 모드’를 고르세요. 그다음 ‘플레이’에서 게임을 다시 시작하세요.",
     "fullscreenFix": "테두리 없는 창으로 게임 시작",
     "fullscreenOk": "알겠어요"
   },
@@ -297,7 +297,7 @@
     "more": "gamebanana 다운로드 받기 맵 download maps",
     "tools_people": "봇 이름 성격 인물 bots names",
     "tools_community": "공유 게시 다운로드 커뮤니티 share publish",
-    "tools_playercfg": "크로스헤어 컨피그 키 마우스 감도 crosshair config",
+    "tools_playercfg": "크로스헤어 컨피그 키 마우스 감도 해상도 화면 크기 전체 화면 창 모드 비디오 crosshair config keys mouse resolution screen size fullscreen windowed video",
     "bots_memory": "기억 프라이버시 잊기 별명 순간 봇 친구 memory privacy",
     "settings": "환경설정 옵션 언어 preferences options language",
     "yourgame": "내 게임 로컬 방장 호스트 사람 my game host",

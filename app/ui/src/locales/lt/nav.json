@@ -222,7 +222,7 @@
     "hide": "Uždaryti perdangą",
     "resize": "Vilk, kad pakeistum perdangos dydį",
     "fullscreenTitle": "Tavo žaidimas veikia tikru viso ekrano režimu",
-    "fullscreenText": "Perdanga negali būti rodoma virš žaidimo, veikiančio tikru viso ekrano režimu: žaidimas tiesiog sumažinamas. Žaisk lange be rėmelio: įjunk čia „Paleisti žaidimą be rėmelio“ ir vėl paleisk žaidimą iš skilties „Žaisti“ arba žaidimo nustatymuose „Video“ pasirink režimą lange.",
+    "fullscreenText": "Perdanga negali būti rodoma virš žaidimo, veikiančio tikru viso ekrano režimu: žaidimas tiesiog sumažinamas. Įjunk čia „Paleisti žaidimą be rėmelio“ (naudojama, kai žaidimui nustatytas tavo ekrano dydis) arba skiltyje Taikiklis ir configas › Vaizdas ir HUD pasirink „Lange“. Tada vėl paleisk žaidimą iš skilties „Žaisti“.",
     "fullscreenFix": "Paleisti žaidimą be rėmelio",
     "fullscreenOk": "Supratau"
   },
@@ -313,7 +313,7 @@
     "more": "gamebanana atsisiųsti gauti daugiau žemėlapių",
     "tools_people": "botai vardai charakteriai asmenybės",
     "tools_community": "dalintis paskelbti atsisiųsti",
-    "tools_playercfg": "taikiklis crosshair configas klavišai pelė",
+    "tools_playercfg": "taikiklis crosshair configas klavišai pelė raiška ekrano dydis visas ekranas lange vaizdas crosshair config keys mouse resolution screen size fullscreen windowed video",
     "bots_memory": "atmintis prisiminti privatumas pamiršti pravardė akimirkos botai draugai",
     "settings": "nuostatos parinktys kalba",
     "yourgame": "mano žaidimas savas vietinis hostinti žmonės",

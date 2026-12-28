@@ -14,5 +14,15 @@
   "navArea": "navエリア{{id}}",
   "navAreaPlace": "navエリア{{id}} · {{place}}",
   "lookGame": "ゲームと同じ",
-  "lookBright": "明るい"
+  "lookBright": "明るい",
+  "jumpKind1": "ランニングジャンプ",
+  "jumpKind2": "しゃがみジャンプ",
+  "jumpKind3": "ロングジャンプ",
+  "jumpKind4": "カウントジャンプ",
+  "jumpHover": "{{kind}}、10回中{{wins}}回着地（エリア{{from}}から{{to}}）",
+  "jumpRisky": "失敗すると死ぬ",
+  "jumpKindLower1": "ランニングジャンプ",
+  "jumpKindLower2": "しゃがみジャンプ",
+  "jumpKindLower3": "ロングジャンプ",
+  "jumpKindLower4": "カウントジャンプ"
 }

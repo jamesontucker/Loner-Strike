@@ -15,5 +15,15 @@
   "navArea": "nav არე {{id}}",
   "navAreaPlace": "nav არე {{id}} · {{place}}",
   "lookGame": "როგორც თამაშში",
-  "lookBright": "კაშკაშა"
+  "lookBright": "კაშკაშა",
+  "jumpKind1": "სირბილით ნახტომი",
+  "jumpKind2": "ჩაცუცქვით ნახტომი",
+  "jumpKind3": "ლონგჯამპი",
+  "jumpKind4": "კაუნთჯამპი",
+  "jumpHover": "{{kind}}, 10-დან {{wins}} დაეშვა (არეები {{from}}-დან {{to}}-მდე)",
+  "jumpRisky": "აცდენამ შეიძლება მოგკლას",
+  "jumpKindLower1": "სირბილით ნახტომი",
+  "jumpKindLower2": "ჩაცუცქვით ნახტომი",
+  "jumpKindLower3": "ლონგჯამპი",
+  "jumpKindLower4": "კაუნთჯამპი"
 }

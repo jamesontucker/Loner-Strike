@@ -15,5 +15,15 @@
   "navArea": "Nav аймағы №{{id}}",
   "navAreaPlace": "Nav аймағы №{{id}} · {{place}}",
   "lookGame": "Ойындағыдай",
-  "lookBright": "Жарық"
+  "lookBright": "Жарық",
+  "jumpKind1": "Жүгіріп секіру",
+  "jumpKind2": "Отырып секіру",
+  "jumpKind3": "Лонгджамп",
+  "jumpKind4": "Каунтджамп",
+  "jumpHover": "{{kind}}, 10-нан {{wins}} қонды ({{from}}–{{to}} аймақтары)",
+  "jumpRisky": "қате секіру өлтіруі мүмкін",
+  "jumpKindLower1": "жүгіріп секіру",
+  "jumpKindLower2": "отырып секіру",
+  "jumpKindLower3": "лонгджамп",
+  "jumpKindLower4": "каунтджамп"
 }

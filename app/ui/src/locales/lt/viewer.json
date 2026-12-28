@@ -16,5 +16,15 @@
   "navArea": "Nav zona {{id}}",
   "navAreaPlace": "Nav zona {{id}} · {{place}}",
   "lookGame": "Kaip žaidime",
-  "lookBright": "Šviesus"
+  "lookBright": "Šviesus",
+  "jumpKind1": "Šuolis įsibėgėjus",
+  "jumpKind2": "Šuolis pritūpus",
+  "jumpKind3": "Longjumpas",
+  "jumpKind4": "Countjumpas",
+  "jumpHover": "{{kind}}, nusileido {{wins}} iš 10 (zonos {{from}}–{{to}})",
+  "jumpRisky": "nepataikius galima žūti",
+  "jumpKindLower1": "šuolis įsibėgėjus",
+  "jumpKindLower2": "šuolis pritūpus",
+  "jumpKindLower3": "longjumpas",
+  "jumpKindLower4": "countjumpas"
 }

@@ -199,5 +199,29 @@
     "reload": "Naudoti naujus nustatymus",
     "keep": "Palikti mano pasirinkimus"
   },
-  "seeThrough": "Permatomas"
+  "seeThrough": "Permatomas",
+  "res": {
+    "title": "Raiška",
+    "info": "Dydis ir rodymo režimas, kuriais pasileidžia Counter-Strike ir Condition Zero. Tai tas pats nustatymas kaip žaidimo Options › Video: pakeitimas vienoje vietoje matomas abiejose ir taikomas abiem žaidimams.",
+    "now": "Dabar: {{size}}, {{mode}}",
+    "notSet": "Dar nepasirinkta: žaidimas naudoja numatytąjį",
+    "sizeLabel": "Ekrano dydis",
+    "modeLabel": "Rodymo režimas",
+    "fullscreen": "Visas ekranas",
+    "windowed": "Lange",
+    "yourScreen": "{{size}} (tavo ekranas)",
+    "groupStandard": "4:3 ir 5:4",
+    "groupWide": "Platusis ekranas",
+    "borderlessUsed": "Tavo ekrano dydžiu „Žaisti“ paleidžia žaidimą kaip langą be rėmelio, kad perdanga galėtų būti rodoma virš jo (<link>Nustatymai › Perdanga</link>).",
+    "borderlessNotUsed": "Šiuo dydžiu žaidimas pasileidžia visame ekrane, tiksliai taip, kaip nustatyta čia. Perdanga negali būti rodoma virš viso ekrano: kad ją naudotum, pasirink „Lange“ arba savo ekrano dydį (<link>Nustatymai › Perdanga</link>).",
+    "borderlessNotUsedWindowed": "Šiuo dydžiu žaidimas pasileidžia lange, tiksliai taip, kaip nustatyta čia, ir perdanga gali būti rodoma virš jo (<link>Nustatymai › Perdanga</link>).",
+    "borderlessOff": "Žaidimas pasileidžia tiksliai taip, kaip nustatyta čia. Kad perdangą naudotum virš viso ekrano, įjunk langą be rėmelio skiltyje <link>Nustatymai › Perdanga</link>.",
+    "blackBars": "Plačiaekraniame monitoriuje tai, ar šis dydis užpildys ekraną, ar bus juodos juostos, priklauso nuo vaizdo plokštės mastelio nustatymo, o ne nuo žaidimo.",
+    "steam": "Tavo Steam paleidimo parinktys žaidimui {{game}} nustato langą ({{switches}}), ir jos svarbesnės už šį nustatymą. Kad naudotum šį nustatymą, pašalink jas Steam: dešiniuoju pelės mygtuku spustelėk žaidimą, tada Properties.",
+    "running": "Žaidimas atidarytas: pakeitimas čia įsigalios kitą kartą jį paleidus.",
+    "pending": "Išsaugota kitam paleidimui: {{size}}.",
+    "mac": "Mac kompiuteryje raišką keisk žaidimo Options › Video. Loner-Strike išlaiko tai, ką ten pasirenki.",
+    "appStore": "Loner-Strike paleidžia žaidimą čia pasirinktu dydžiu.",
+    "where": "Žaidimo raiška (CS ir CZ)"
+  }
 }
