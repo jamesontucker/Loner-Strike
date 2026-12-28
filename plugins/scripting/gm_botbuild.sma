@@ -430,6 +430,7 @@ new Float:g_JoinAt[33]                                 // when it came on the se
 new g_ThinkOf                                          // (debug: whose think it is - 0 between them)
 new bool:g_ZInLogged[33]                               // (correctness log: a zombie's way into a base said once)
 #define TASK_ESCNOTE 7700
+new Float:g_StepOutDir[33][2], Float:g_StepOutUntil[33]    // (step_aside: out from under a block going in, by its keys)
 #define TASK_RELINK 48799
 new Float:g_HdEarlyAt[MAX_ACT]                          // (a door's way worked out early: when next tried)
 new Float:g_StraightOff[33]                             // (straight_in given up a moment: pressed to something)
@@ -6016,12 +6017,12 @@ step_aside(const Float:lo[3], const Float:hi[3])
 			continue
 		// (the shorter way out of it)
 		new ac = hi[0] - lo[0] < hi[1] - lo[1] ? 0 : 1
-		pev(id, pev_velocity, v)
-		// (a step out at a walk, no faster than its legs: what its keys would do)
-		new Float:most = floatmin(220.0, floatmax(100.0, Float:pev(id, pev_maxspeed)))
-		v[ac] = p[ac] > (lo[ac] + hi[ac]) * 0.5 ? most : -most
+		// (a step out by its keys, the way it faces turned to it, for a moment - its walk keys, nothing else)
+		v[ac] = p[ac] > (lo[ac] + hi[ac]) * 0.5 ? 1.0 : -1.0
 		v[1 - ac] = 0.0
-		set_pev(id, pev_velocity, v)
+		g_StepOutDir[id][0] = v[0]
+		g_StepOutDir[id][1] = v[1]
+		g_StepOutUntil[id] = get_gametime() + 0.45
 		// (and somewhere to stand out of it: one carrying a block to a place right there walked straight
 		// back in - a block waited 6 s and was let go of. Not one putting its own in)
 		if (g_Task[id] == T_PLACE || get_gametime() < g_OutUntil[id])
@@ -6426,6 +6427,16 @@ public fw_postthink(id)
 // lids, and the brain's crouch after a builder it had knifed in the doorway, with no roll made): no jump nor crouch there
 public fw_cmdstart_last(id, uc, seed)
 {
+	// (stepping out from under a block a teammate's putting in: its walk keys toward the way out, against where it faces)
+	if (id >= 1 && id <= 32 && is_user_alive(id) && get_gametime() < g_StepOutUntil[id])
+	{
+		new Float:va[3]
+		get_uc(uc, UC_ViewAngles, va)
+		new Float:rel = floatatan2(g_StepOutDir[id][1], g_StepOutDir[id][0], degrees) - va[1]
+		set_uc(uc, UC_ForwardMove, floatcos(rel, degrees) * 250.0)
+		set_uc(uc, UC_SideMove, -floatsin(rel, degrees) * 250.0)
+		set_uc(uc, UC_Buttons, get_uc(uc, UC_Buttons) & ~(IN_JUMP | IN_DUCK))
+	}
 	// (test 3 of the climbs: the builders hold fire and knife alike, after every plugin's keys)
 	if (g_TestHold && id >= 1 && id <= 32 && is_user_alive(id) && get_user_team(id) == USER_HUMAN)
 		set_uc(uc, UC_Buttons, get_uc(uc, UC_Buttons) & ~(IN_ATTACK | IN_ATTACK2))
