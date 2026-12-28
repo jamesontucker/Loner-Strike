@@ -16,5 +16,15 @@
   "navArea": "Oblast nava {{id}}",
   "navAreaPlace": "Oblast nava {{id}} · {{place}}",
   "lookGame": "Kao u igri",
-  "lookBright": "Svetlije"
+  "lookBright": "Svetlije",
+  "jumpKind1": "Skok u trku",
+  "jumpKind2": "Duck jump",
+  "jumpKind3": "Long jump",
+  "jumpKind4": "Count jump",
+  "jumpHover": "{{kind}}, {{wins}} od 10 je doskočilo (oblasti {{from}} do {{to}})",
+  "jumpRisky": "promašaj može da ubije",
+  "jumpKindLower1": "skok u trku",
+  "jumpKindLower2": "duck jump",
+  "jumpKindLower3": "long jump",
+  "jumpKindLower4": "count jump"
 }

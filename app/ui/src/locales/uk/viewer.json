@@ -17,5 +17,15 @@
   "navArea": "Nav-зона {{id}}",
   "navAreaPlace": "Nav-зона {{id}} · {{place}}",
   "lookGame": "Як у грі",
-  "lookBright": "Яскраво"
+  "lookBright": "Яскраво",
+  "jumpKind1": "Стрибок з розбігу",
+  "jumpKind2": "Стрибок із присіду",
+  "jumpKind3": "Long jump",
+  "jumpKind4": "Count jump",
+  "jumpHover": "{{kind}}, приземлилися {{wins}} з 10 (зони {{from}} → {{to}})",
+  "jumpRisky": "промах може вбити",
+  "jumpKindLower1": "стрибок з розбігу",
+  "jumpKindLower2": "стрибок із присіду",
+  "jumpKindLower3": "long jump",
+  "jumpKindLower4": "count jump"
 }

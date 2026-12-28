@@ -15,5 +15,15 @@
   "navArea": "Nav-area {{id}}",
   "navAreaPlace": "Nav-area {{id}} · {{place}}",
   "lookGame": "Som spelet",
-  "lookBright": "Ljusare"
+  "lookBright": "Ljusare",
+  "jumpKind1": "Springhopp",
+  "jumpKind2": "Duckhopp",
+  "jumpKind3": "Long jump",
+  "jumpKind4": "Count jump",
+  "jumpHover": "{{kind}}, {{wins}} av 10 landade (areor {{from}} till {{to}})",
+  "jumpRisky": "en miss kan döda",
+  "jumpKindLower1": "springhopp",
+  "jumpKindLower2": "duckhopp",
+  "jumpKindLower3": "long jump",
+  "jumpKindLower4": "count jump"
 }

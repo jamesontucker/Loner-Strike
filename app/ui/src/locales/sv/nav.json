@@ -218,7 +218,7 @@
     "hide": "Stäng overlayen",
     "resize": "Dra för att ändra storlek på overlayen",
     "fullscreenTitle": "Ditt spel körs i äkta helskärm",
-    "fullscreenText": "Overlayen kan inte visas över ett spel i äkta helskärm: spelet minimeras i stället. Spela kantlöst: slå på ”Starta spelet kantlöst” här och starta spelet från Spela igen, eller välj ett fönsterläge under ”Options > Video” i spelet.",
+    "fullscreenText": "Overlayen kan inte visas över ett spel i äkta helskärm: spelet minimeras i stället. Slå på ”Starta spelet kantlöst” här (det används när spelet är inställt på skärmens storlek), eller välj ”Fönster” under ”Crosshair & config › Video & HUD”. Starta sedan spelet från Spela igen.",
     "fullscreenFix": "Starta spelet kantlöst",
     "fullscreenOk": "Uppfattat"
   },
@@ -305,7 +305,7 @@
     "more": "gamebanana ladda ner skaffa mer banor",
     "tools_people": "bottar namn personligheter botfolk",
     "tools_community": "dela publicera ladda ner",
-    "tools_playercfg": "crosshair config tangenter mus",
+    "tools_playercfg": "crosshair config tangenter mus upplösning resolution skärmstorlek helskärm fullscreen fönster windowed video",
     "bots_memory": "minne minns integritet glöm smeknamn stunder botvänner",
     "settings": "inställningar alternativ språk",
     "yourgame": "mitt spel eget lokalt hosta folk",

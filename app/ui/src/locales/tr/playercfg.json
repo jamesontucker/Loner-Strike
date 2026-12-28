@@ -199,5 +199,29 @@
     "reload": "Yeni ayarları kullan",
     "keep": "Seçimlerimi koru"
   },
-  "seeThrough": "Saydam"
+  "seeThrough": "Saydam",
+  "res": {
+    "title": "Çözünürlük",
+    "info": "Counter-Strike ve Condition Zero'nun açıldığı boyut ve görüntü modu. Oyunun Options › Video ayarıyla aynı ayardır: birinde yapılan değişiklik ikisinde de görünür ve iki oyun için de geçerlidir.",
+    "now": "Şu an: {{size}}, {{mode}}",
+    "notSet": "Henüz seçilmedi: oyun kendi varsayılanını kullanır",
+    "sizeLabel": "Ekran boyutu",
+    "modeLabel": "Görüntü modu",
+    "fullscreen": "Tam ekran",
+    "windowed": "Pencereli",
+    "yourScreen": "{{size}} (ekranın)",
+    "groupStandard": "4:3 ve 5:4",
+    "groupWide": "Geniş ekran",
+    "borderlessUsed": "Ekranının boyutunda Oyna, overlay üstünde görünebilsin diye oyunu çerçevesiz pencere olarak başlatır (<link>Ayarlar › Overlay</link>).",
+    "borderlessNotUsed": "Bu boyutta oyun tam ekran başlar, tam olarak burada ayarlandığı gibi. Overlay tam ekranın üstünde görünemez: kullanmak için Pencereli'yi ya da ekranının boyutunu seç (<link>Ayarlar › Overlay</link>).",
+    "borderlessNotUsedWindowed": "Bu boyutta oyun pencerede başlar, tam olarak burada ayarlandığı gibi, ve overlay üstünde görünebilir (<link>Ayarlar › Overlay</link>).",
+    "borderlessOff": "Oyun tam olarak burada ayarlandığı gibi başlar. Overlay'i tam ekranın üstünde kullanmak için <link>Ayarlar › Overlay</link> bölümünde çerçevesiz pencereyi aç.",
+    "blackBars": "Geniş ekran bir monitörde bu boyutun ekranı doldurması ya da siyah şeritler göstermesi oyuna değil, ekran kartının ölçekleme ayarına bağlıdır.",
+    "steam": "{{game}} için Steam başlatma seçeneklerin pencereyi belirliyor ({{switches}}) ve bu ayarın önüne geçiyor. Bu ayarı kullanmak için onları Steam'de kaldır: oyuna sağ tıkla, sonra Özellikler.",
+    "running": "Oyun açık: buradaki değişiklik oyun bir sonraki açılışında geçerli olur.",
+    "pending": "Bir sonraki açılış için kaydedildi: {{size}}.",
+    "mac": "Mac'te çözünürlüğü oyunun Options › Video bölümünden değiştir. Loner-Strike orada seçtiğini korur.",
+    "appStore": "Loner-Strike oyunu burada seçilen boyutta başlatır.",
+    "where": "Oyunun çözünürlüğü (CS ve CZ)"
+  }
 }

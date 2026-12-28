@@ -686,9 +686,14 @@
     "sideShown": "Bir zombi modunda: bunu insanların mı, zombilerin mi yoksa ikisinin de mi kullanabileceğini ayarla."
   },
   "takenYours": "{{name}} dosyasını daha önce eklemiştin. Bununla değiştir (eskisinin yedeği alınır) ya da bunu başka bir adla getir.",
-  "replacedFile": "{{file}} değiştirildi: onu kullanan her şeyde artık yenisi var.",
-  "couldntReplaceFile": "Dosya değiştirilemedi.",
   "replaceIt": "Değiştir",
   "replacing": "Değiştiriliyor…",
-  "takenYoursUsed_other": "{{name}} dosyasını daha önce eklemiştin ve {{users}} onu kullanıyor. Bununla değiştir (yenisini alırlar, eskisinin yedeği alınır) ya da bunu başka bir adla getir."
+  "replacedFile": "{{file}} değiştirildi: onu kullanan her şeyde artık yenisi var.",
+  "couldntReplaceFile": "Dosya değiştirilemedi.",
+  "takenYoursUsed_other": "{{name}} dosyasını daha önce eklemiştin ve {{users}} onu kullanıyor. Bununla değiştir (yenisini alırlar, eskisinin yedeği alınır) ya da bunu başka bir adla getir.",
+  "jumpMarksTitle": "Zıplama bağlantıları",
+  "jumpMarksNoNav": "Waypoint'ler zıplamaları işaretliyor ama bu haritanın henüz bot nav'ı yok, bu yüzden zıplama bağlantısı olarak denenemezler.",
+  "jumpMarksLand_other": "Waypoint'lerin işaretlediği {{tried}} zıplamadan {{count}} tanesi uygulama denediğinde güvenilir şekilde iniyor, yani botların kullandığı zıplama bağlantıları olabilirler (ipuçları olduğu gibi kalır).",
+  "addJumpLinks_other": "{{count}} zıplama bağlantısı ekle",
+  "jumpMarksInNavFixer": "Bunları zıplama bağlantısı olarak eklemek için bu dosyayı Nav düzeltici'nin İpuçları bölümünde içe aktar."
 }

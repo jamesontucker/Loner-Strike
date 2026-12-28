@@ -199,5 +199,29 @@
     "reload": "Använd de nya inställningarna",
     "keep": "Behåll mina val"
   },
-  "seeThrough": "Genomskinlig"
+  "seeThrough": "Genomskinlig",
+  "res": {
+    "title": "Upplösning",
+    "info": "Storleken och visningsläget som Counter-Strike och Condition Zero startar i. Det är samma inställning som spelets ”Options › Video”: en ändring på ena stället syns på båda, och den gäller för båda spelen.",
+    "now": "Nu: {{size}}, {{mode}}",
+    "notSet": "Inte vald än: spelet använder sin standard",
+    "sizeLabel": "Skärmstorlek",
+    "modeLabel": "Visningsläge",
+    "fullscreen": "Helskärm",
+    "windowed": "Fönster",
+    "yourScreen": "{{size}} (din skärm)",
+    "groupStandard": "4:3 och 5:4",
+    "groupWide": "Bredbild",
+    "borderlessUsed": "I skärmens storlek startar Spela spelet som ett kantlöst fönster så att overlayen kan visas över det (<link>Inställningar › Overlay</link>).",
+    "borderlessNotUsed": "I den här storleken startar spelet i helskärm, precis som det är inställt här. Overlayen kan inte visas över helskärm: välj Fönster eller skärmens storlek för att använda den (<link>Inställningar › Overlay</link>).",
+    "borderlessNotUsedWindowed": "I den här storleken startar spelet i ett fönster, precis som det är inställt här, och overlayen kan visas över det (<link>Inställningar › Overlay</link>).",
+    "borderlessOff": "Spelet startar precis som det är inställt här. Slå på det kantlösa fönstret under <link>Inställningar › Overlay</link> för att använda overlayen över helskärm.",
+    "blackBars": "På en bredbildsskärm beror det på grafikkortets skalningsinställning, inte på spelet, om den här storleken fyller skärmen eller visar svarta kanter.",
+    "steam": "Dina startalternativ i Steam för {{game}} bestämmer fönstret ({{switches}}), och de går före det här. Ta bort dem i Steam för att använda den här inställningen: högerklicka på spelet och välj sedan Egenskaper.",
+    "running": "Spelet är öppet: en ändring här gäller nästa gång det startar.",
+    "pending": "Sparat till nästa start: {{size}}.",
+    "mac": "På en Mac ändrar du upplösningen i spelets ”Options › Video”. Loner-Strike behåller det du väljer där.",
+    "appStore": "Loner-Strike startar spelet i storleken som väljs här.",
+    "where": "Spelets upplösning (CS och CZ)"
+  }
 }

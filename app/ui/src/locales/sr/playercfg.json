@@ -199,5 +199,29 @@
     "reload": "Koristi nova podešavanja",
     "keep": "Zadrži moje izbore"
   },
-  "seeThrough": "Providan"
+  "seeThrough": "Providan",
+  "res": {
+    "title": "Rezolucija",
+    "info": "Veličina i režim prikaza u kojima se Counter-Strike i Condition Zero pokreću. Ovo je isto podešavanje kao Options › Video u igri: promena na jednom mestu vidi se na oba, i važi za obe igre.",
+    "now": "Sada: {{size}}, {{mode}}",
+    "notSet": "Još nije izabrano: igra koristi svoju podrazumevanu",
+    "sizeLabel": "Veličina ekrana",
+    "modeLabel": "Režim prikaza",
+    "fullscreen": "Ceo ekran",
+    "windowed": "U prozoru",
+    "yourScreen": "{{size}} (tvoj ekran)",
+    "groupStandard": "4:3 i 5:4",
+    "groupWide": "Široki ekran",
+    "borderlessUsed": "U veličini tvog ekrana „Igraj“ pokreće igru kao prozor bez okvira, da overlay može da se prikaže preko nje (<link>Podešavanja › Overlay</link>).",
+    "borderlessNotUsed": "U ovoj veličini igra se pokreće preko celog ekrana, tačno kako je ovde podešeno. Overlay ne može da se prikaže preko celog ekrana: izaberi „U prozoru“ ili veličinu svog ekrana da ga koristiš (<link>Podešavanja › Overlay</link>).",
+    "borderlessNotUsedWindowed": "U ovoj veličini igra se pokreće u prozoru, tačno kako je ovde podešeno, i overlay može da se prikaže preko nje (<link>Podešavanja › Overlay</link>).",
+    "borderlessOff": "Igra se pokreće tačno kako je ovde podešeno. Da koristiš overlay preko celog ekrana, uključi prozor bez okvira u <link>Podešavanja › Overlay</link>.",
+    "blackBars": "Na širokom monitoru, da li ova veličina popunjava ekran ili pokazuje crne trake zavisi od podešavanja skaliranja grafičke kartice, ne od igre.",
+    "steam": "Tvoje Steam opcije pokretanja za {{game}} određuju prozor ({{switches}}) i one imaju prednost. Da koristiš ovo podešavanje, ukloni ih u Steamu: desni klik na igru, pa Properties.",
+    "running": "Igra je otvorena: promena ovde važi sledeći put kad se pokrene.",
+    "pending": "Sačuvano za sledeće pokretanje: {{size}}.",
+    "mac": "Na Macu rezoluciju menjaš u igri, u Options › Video. Loner-Strike zadržava ono što tamo izabereš.",
+    "appStore": "Loner-Strike pokreće igru u veličini izabranoj ovde.",
+    "where": "Rezolucija igre (CS i CZ)"
+  }
 }

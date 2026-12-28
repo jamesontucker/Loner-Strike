@@ -214,7 +214,7 @@
     "hide": "Overlay'i kapat",
     "resize": "Overlay'i yeniden boyutlandırmak için sürükle",
     "fullscreenTitle": "Oyunun gerçek tam ekranda",
-    "fullscreenText": "Overlay, gerçek tam ekrandaki bir oyunun üstünde görünemez: onun yerine oyun simge durumuna küçülür. Çerçevesiz oyna: buradan \"Oyunu çerçevesiz başlat\" ayarını aç ve oyunu Oyna sayfasından yeniden başlat ya da oyunun Video seçeneklerinden pencereli bir mod seç.",
+    "fullscreenText": "Overlay, gerçek tam ekrandaki bir oyunun üstünde görünemez: onun yerine oyun simge durumuna küçülür. Buradan \"Oyunu çerçevesiz başlat\" ayarını aç (oyun ekranının boyutuna ayarlıyken kullanılır) ya da \"Nişangâh ve config › Görüntü ve HUD\" bölümünde Pencereli'yi seç. Sonra oyunu Oyna sayfasından yeniden başlat.",
     "fullscreenFix": "Oyunu çerçevesiz başlat",
     "fullscreenOk": "Anladım"
   },
@@ -297,7 +297,7 @@
     "more": "gamebanana indir daha fazlası haritalar",
     "tools_people": "botlar isimler kişilikler",
     "tools_community": "paylaş yayınla indir",
-    "tools_playercfg": "nişangâh config tuşlar mouse",
+    "tools_playercfg": "nişangâh config tuşlar mouse fare çözünürlük resolution ekran boyutu tam ekran fullscreen pencereli windowed görüntü video",
     "bots_memory": "hafıza hatırla gizlilik unut lakap anlar bot arkadaşlar",
     "settings": "tercihler seçenekler dil",
     "yourgame": "oyunum kendi yerel host insanlar",

@@ -166,7 +166,7 @@
     "mode-deathrace": "Death Race: tävla på deathrace_-banorna med kniv, slå sönder lådor för fart, god mode eller en uzi med 3 kulor, undvik dödslådorna, först till målknappen vinner (bottarna tävlar också)",
     "mode-deathrun": "En spelare utlöser fällorna, alla andra springer banan (bottarna trycker också på fällor)",
     "mode-gungame": "Gun Game – klättra genom alla vapen genom att få kills; först till knivnivån vinner (alla mot alla, lag som delar nivå, eller två lag där alla levlar själva)",
-    "mode-hns": "Kurragömma: terroristerna gömmer sig med granater, CT jagar dem med knivar; lagen byter när sökarna vinner",
+    "mode-hns": "Kurragömma: Klassiskt (terroristerna gömmer sig med granater, CT jagar dem med knivar) och Jakt (terroristerna springer och använder movement, CT jagar dem med knivar); lagen byter när sökarna vinner",
     "mode-kreedz": "Kreedz: klätterbanor för en spelare med timer, checkpoints och lokala topp 15-rekord (inga bottar)",
     "mode-paintball": "Paintball Elimination: paintballvapen, en träff och du är ute tills den som tog dig är det; spurta med högerklick",
     "mode-shero": "Levla upp och välj superhjältar (40 hjältar); bottarna väljer hjältar och använder krafter; XP sparas",

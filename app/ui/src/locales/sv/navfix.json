@@ -199,7 +199,9 @@
     "marking": "Markerar…",
     "unmarking": "Avmarkerar…",
     "unlinking": "Tar bort länk…",
-    "snapping": "Fäster…"
+    "snapping": "Fäster…",
+    "tryingJump": "Provar hoppet…",
+    "deletingJump": "Tar bort hopplänken…"
   },
   "viewTop": "Ovanifrån",
   "changes_one": "{{count}} ändring",
@@ -217,8 +219,35 @@
     "select": "Klicka på en area för att markera den · Skift-klick lägger till fler · F riktar vyn mot den · scroll zoomar mot musen · Håll höger musknapp + WASD för att flyga",
     "draw": "Dra på golvet för att rita en area · mittendra panorerar · Alt: ingen fästning · Esc avbryter · Håll höger musknapp + WASD för att flyga",
     "link": "Klicka på en area och sedan på den den leder till · Skift-klick för ett enkelriktat drop · Esc avbryter · Håll höger musknapp + WASD för att flyga",
-    "hints": "Klicka på banan för att placera en markering · klicka på en markering för att välja den · Del raderar den · Esc avbryter · Håll höger musknapp + WASD för att flyga"
+    "hints": "Klicka på banan för att placera en markering · klicka på en markering för att välja den · Del raderar den · Esc avbryter · Håll höger musknapp + WASD för att flyga",
+    "jumps": "Klicka på golvet där ett hopp börjar, sedan där det landar · klicka på en avstampsskiva för att välja en länk · Del tar bort den · Esc avbryter · Håll höger musknapp + WASD för att flyga"
   },
   "saved": "Sparat.",
-  "otherProblems": "Övrigt"
+  "otherProblems": "Övrigt",
+  "jumpsMode": "Hopp",
+  "jumpsModeHint": "Klicka på golvet där ett hopp börjar, sedan där det landar; klicka på en avstampsskiva för att välja en länk",
+  "jumpsChip": "Klicka där ett hopp börjar, sedan där det landar. Appen provar det först.",
+  "addedJump": "La till ett {{kind}} ({{wins}} av 10 testhopp landade).",
+  "deletedJump": "Tog bort hopplänken {{from}} → {{to}}.",
+  "jumpLinksTitle": "Hopplänkar",
+  "jumpLinksHelp": "Hopp som bottar kan ta där navet saknar gångväg: över glipor och upp på avsatser. Sparas i maps/<map>.jmp tillsammans med navet. En ny länk provflygs först: den kommer bara med om den landar minst 8 av 10 gånger med ansatsen lite fel, på samma sätt som navpaketets länkar görs.",
+  "jumpLinksCount_one": "{{count}} hopplänk.",
+  "jumpLinksCount_other": "{{count}} hopplänkar.",
+  "jumpLinksNone": "Inga hopplänkar för den här banan än.",
+  "jumpLinksNoneLeft": "Inga hopplänkar kvar.",
+  "jumpLinksEdited": "Ändrad här: filen blir din när du sparar (navpaketet skriver inte över den).",
+  "jumpLinksOff_one": "{{count}} länk passar inte längre det redigerade navet. Den är grå, och när du sparar tas den bort.",
+  "jumpLinksOff_other": "{{count}} länkar passar inte längre det redigerade navet. De är grå, och när du sparar tas de bort.",
+  "jumpPickTakeoff": "Klicka på golvet där hoppet börjar för att lägga till en länk.",
+  "jumpPickLanding": "Avstamp vid {{xyz}}. Klicka nu där det landar (Esc för att börja om).",
+  "deleteJump": "Ta bort den här länken",
+  "addJumpLinksLabel_one": "Lägg till {{count}} hopplänk",
+  "addJumpLinksLabel_other": "Lägg till {{count}} hopplänkar",
+  "addedJumps_one": "La till {{count}} hopplänk från waypoints.",
+  "addedJumps_other": "La till {{count}} hopplänkar från waypoints.",
+  "findJumps": "Hitta hopp för den här banan",
+  "findJumpsHelp": "Provar ett hopp över varje glipa och upp på varje avsats som navet saknar gångväg för, på samma sätt som navpaketets länkar görs: varje hopp ska landa minst 8 av 10 gånger med ansatsen lite fel, och landa även från några enheter åt vardera sidan. Länkarna den hittar kommer in i dina ändringar som ett enda Ångra-steg; länkar du har lagt till eller tagit bort för hand lämnas som de är. Spara för att behålla dem.",
+  "findingJumps": "Provar hopp över banan",
+  "findJumpsDidntStart": "Sökningen efter hopp startade inte.",
+  "jumpsByHand": "För hand här: {{added}} tillagda, {{removed}} borttagna (”Hitta hopp” lämnar dem som de är)."
 }

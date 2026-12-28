@@ -189,5 +189,6 @@
   "cameraTop": "Kuşbakışı",
   "atPoint": "konum: {{point}}",
   "damagedKnowledge": "Bu haritanın bilgi dosyası okunamadı. Bozuk olabilir; haritayı botlarla oynamak onu yeniden oluşturur.",
-  "damagedRecording": "Bu kayıt okunamadı. Yarım kalmış ya da bozuk olabilir."
+  "damagedRecording": "Bu kayıt okunamadı. Yarım kalmış ya da bozuk olabilir.",
+  "testRoomNoJumps": "Test odasında zıplama bağlantısı yok."
 }

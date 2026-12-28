@@ -308,6 +308,7 @@
     "languageInfo": "Glasovne komande razumeju ovaj jezik. „Automatski“ prati jezik aplikacije. Zadaje se unapred, a ne pogađa za svaku rečenicu, jer pogađanje iz par reči često omane. Jedan izbor za tvoje igre i tvoje servere na ovom računaru; Linux server ga dobija kad se glas tamo podesi.",
     "auto": "Automatski ({{name}})",
     "asSaid": "Rečenice na ovom jeziku idu botovima onako kako ih izgovoriš.",
+    "weakLang": "Glasovne komande razumeju ovaj jezik slabije nego većinu drugih. Kucani čet je pouzdaniji.",
     "model": "Model govora",
     "base": "Base",
     "small": "Small",

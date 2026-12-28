@@ -758,11 +758,20 @@
     "sideShown": "U zombi modu je: podesi da li ljudi, zombiji ili obe strane mogu da ga imaju."
   },
   "takenYours": "Već ste dodali {{name}}. Zamenite ovim fajlom (stari ostaje u rezervnoj kopiji) ili dodajte ovaj pod drugim imenom.",
-  "replacedFile": "{{file}} je zamenjen: sve što ga koristi ima novi.",
-  "couldntReplaceFile": "Nije moguće zameniti fajl.",
   "replaceIt": "Zameni ga",
   "replacing": "Zamena…",
+  "replacedFile": "{{file}} je zamenjen: sve što ga koristi ima novi.",
+  "couldntReplaceFile": "Nije moguće zameniti fajl.",
   "takenYoursUsed_one": "Već ste dodali {{name}}, a koristi ga: {{users}}. Zamenite ovim fajlom (oružje dobija novi, stari ostaje u rezervnoj kopiji) ili dodajte ovaj pod drugim imenom.",
   "takenYoursUsed_few": "Već ste dodali {{name}}, a koriste ga: {{users}}. Zamenite ovim fajlom (dobijaju novi, stari ostaje u rezervnoj kopiji) ili dodajte ovaj pod drugim imenom.",
-  "takenYoursUsed_other": "Već ste dodali {{name}}, a koriste ga: {{users}}. Zamenite ovim fajlom (dobijaju novi, stari ostaje u rezervnoj kopiji) ili dodajte ovaj pod drugim imenom."
+  "takenYoursUsed_other": "Već ste dodali {{name}}, a koriste ga: {{users}}. Zamenite ovim fajlom (dobijaju novi, stari ostaje u rezervnoj kopiji) ili dodajte ovaj pod drugim imenom.",
+  "jumpMarksTitle": "Veze za skok",
+  "jumpMarksNoNav": "Waypointi označavaju skokove, ali ova mapa još nema bot nav, pa ne mogu da se isprobaju kao veze za skok.",
+  "jumpMarksLand_one": "{{count}} od {{tried}} skokova koje waypointi označavaju pouzdano doskače kad ga aplikacija isproba, pa može da bude veza za skok koju botovi koriste (oznake ostaju kakve jesu).",
+  "jumpMarksLand_few": "{{count}} od {{tried}} skokova koje waypointi označavaju pouzdano doskaču kad ih aplikacija isproba, pa mogu da budu veze za skok koje botovi koriste (oznake ostaju kakve jesu).",
+  "jumpMarksLand_other": "{{count}} od {{tried}} skokova koje waypointi označavaju pouzdano doskače kad ih aplikacija isproba, pa mogu da budu veze za skok koje botovi koriste (oznake ostaju kakve jesu).",
+  "addJumpLinks_one": "Dodaj {{count}} vezu za skok",
+  "addJumpLinks_few": "Dodaj {{count}} veze za skok",
+  "addJumpLinks_other": "Dodaj {{count}} veza za skok",
+  "jumpMarksInNavFixer": "Uvezi ovaj fajl u „Oznake“ u Popravci nava da ih dodaš kao veze za skok."
 }

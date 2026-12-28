@@ -722,10 +722,17 @@
     "sideShown": "Det är i ett zombieläge: ställ in om människor, zombier eller båda kan vara det."
   },
   "takenYours": "Du har redan lagt till {{name}}. Ersätt den med den här (den gamla säkerhetskopieras) eller ta in den här under ett annat namn.",
-  "replacedFile": "Ersatte {{file}}: allt som använder den har den nya.",
-  "couldntReplaceFile": "Kunde inte ersätta filen.",
   "replaceIt": "Ersätt den",
   "replacing": "Ersätter…",
+  "replacedFile": "Ersatte {{file}}: allt som använder den har den nya.",
+  "couldntReplaceFile": "Kunde inte ersätta filen.",
   "takenYoursUsed_one": "Du har redan lagt till {{name}}, och {{users}} använder den. Ersätt den med den här (vapnet får den nya, och den gamla säkerhetskopieras) eller ta in den här under ett annat namn.",
-  "takenYoursUsed_other": "Du har redan lagt till {{name}}, och {{users}} använder den. Ersätt den med den här (de får den nya, och den gamla säkerhetskopieras) eller ta in den här under ett annat namn."
+  "takenYoursUsed_other": "Du har redan lagt till {{name}}, och {{users}} använder den. Ersätt den med den här (de får den nya, och den gamla säkerhetskopieras) eller ta in den här under ett annat namn.",
+  "jumpMarksTitle": "Hopplänkar",
+  "jumpMarksNoNav": "Waypoints markerar hopp, men den här banan har inget bot-nav än, så de kan inte provas som hopplänkar.",
+  "jumpMarksLand_one": "{{count}} av de {{tried}} hopp som waypoints markerar landar pålitligt när appen provar det, så det kan bli en hopplänk som bottarna tar (markeringarna lämnas som de är).",
+  "jumpMarksLand_other": "{{count}} av de {{tried}} hopp som waypoints markerar landar pålitligt när appen provar dem, så de kan bli hopplänkar som bottarna tar (markeringarna lämnas som de är).",
+  "addJumpLinks_one": "Lägg till {{count}} hopplänk",
+  "addJumpLinks_other": "Lägg till {{count}} hopplänkar",
+  "jumpMarksInNavFixer": "Importera den här filen under Navfixarens Markeringar för att lägga till dem som hopplänkar."
 }

@@ -164,7 +164,7 @@
     "mode-deathrace": "Death Race: deathrace_ haritalarında bıçakla yarış, hız, godmode ya da 3 mermili uzi için sandık kır, ölüm sandıklarından uzak dur, bitiş düğmesine ilk basan kazanır (botlar da yarışır)",
     "mode-deathrun": "Bir oyuncu tuzakları açar, diğerleri parkuru koşar (botlar da tuzaklara basar)",
     "mode-gungame": "Gun Game - öldürerek her silahı geç; bıçak seviyesine ilk ulaşan kazanır (herkes tek başına, seviyeyi paylaşan takımlar ya da herkesin kendi seviyesinde olduğu iki takım)",
-    "mode-hns": "Saklambaç: teröristler el bombalarıyla saklanır, CT'ler onları bıçakla avlar; arayanlar kazanınca takımlar yer değiştirir",
+    "mode-hns": "Saklambaç: Klasik (teröristler el bombalarıyla saklanır, CT'ler onları bıçakla avlar) ve Kovalamaca (teröristler kaçar ve movement kullanır, CT'ler onları bıçakla kovalar); arayanlar kazanınca takımlar yer değiştirir",
     "mode-kreedz": "Kreedz: süre, checkpoint ve yerel Top 15 rekorlarıyla tek kişilik tırmanış haritaları (bot yok)",
     "mode-paintball": "Paintball Elimination: paintball silahları; tek isabette elenirsin, seni vuran da düşene kadar; sağ tıkla koş",
     "mode-shero": "Seviye atla, süper kahraman seç (40 kahraman); botlar kahraman seçip güçlerini kullanır; XP kaydedilir",

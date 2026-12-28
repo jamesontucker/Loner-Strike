@@ -222,7 +222,7 @@
     "hide": "Zatvori overlay",
     "resize": "Prevuci da promeniš veličinu overlay-a",
     "fullscreenTitle": "Igra ti je u pravom fullscreenu",
-    "fullscreenText": "Overlay ne može da se prikaže preko igre u pravom fullscreenu: igra se umesto toga minimizuje. Igraj bez okvira: ovde uključi „Pokreni igru bez okvira“ i ponovo pokreni igru sa stranice „Igraj“, ili u igri, u opcijama Video, izaberi režim u prozoru.",
+    "fullscreenText": "Overlay ne može da se prikaže preko igre u pravom fullscreenu: igra se umesto toga minimizuje. Ovde uključi „Pokreni igru bez okvira“ (koristi se kad je igra podešena na veličinu tvog ekrana) ili izaberi „U prozoru“ u „Nišan i config › Video i HUD“. Zatim ponovo pokreni igru sa stranice „Igraj“.",
     "fullscreenFix": "Pokreni igru bez okvira",
     "fullscreenOk": "Važi"
   },
@@ -313,7 +313,7 @@
     "more": "gamebanana preuzmi preuzimanje mape još jos download maps",
     "tools_people": "botovi imena ličnosti licnosti ljudi names personalities",
     "tools_community": "podeli objavi preuzmi zajednica share publish download",
-    "tools_playercfg": "nišan nisan crosshair config cfg tasteri miš mis keys mouse",
+    "tools_playercfg": "nišan nisan crosshair config cfg tasteri miš mis keys mouse rezolucija resolution veličina ekrana ceo ekran fullscreen u prozoru prozor windowed video",
     "bots_memory": "pamćenje pamcenje pamte privatnost zaboravi nadimak trenuci drugari-botovi memory privacy",
     "settings": "podešavanja podesavanja opcije jezik settings options language",
     "yourgame": "moja igra tvoja igra lokalno host hostuj ljudi local",

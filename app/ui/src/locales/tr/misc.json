@@ -304,6 +304,7 @@
     "languageInfo": "Sesli komutlar bu dili anlar. Otomatik, uygulamanın dilini kullanır. Dil her cümle için tahmin edilmez, baştan seçilir; birkaç kelimeden yapılan tahmin çoğu zaman yanlış çıkar. Bu bilgisayardaki kendi oyunların ve sunucuların için tek bir ayar; bir Linux sunucusu bunu ses orada kurulurken alır.",
     "auto": "Otomatik ({{name}})",
     "asSaid": "Bu dildeki cümleler botlara söylediğin gibi gider.",
+    "weakLang": "Sesli komutlar bu dili çoğu dilden daha az güvenilir anlıyor. Yazılı sohbet daha güvenilir.",
     "model": "Konuşma modeli",
     "base": "Base",
     "small": "Small",

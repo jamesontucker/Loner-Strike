@@ -194,5 +194,6 @@
   "cameraTop": "Ovanifrån",
   "atPoint": "vid {{point}}",
   "damagedKnowledge": "Banans kunskapsfil gick inte att läsa. Den kan vara skadad; när banan spelas med bottar byggs den upp igen.",
-  "damagedRecording": "Inspelningen gick inte att läsa. Den kan vara avklippt eller skadad."
+  "damagedRecording": "Inspelningen gick inte att läsa. Den kan vara avklippt eller skadad.",
+  "testRoomNoJumps": "Testrummet har inga hopplänkar."
 }

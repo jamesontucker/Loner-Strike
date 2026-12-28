@@ -14,5 +14,15 @@
   "navArea": "Nav alanı {{id}}",
   "navAreaPlace": "Nav alanı {{id}} · {{place}}",
   "lookGame": "Oyundaki gibi",
-  "lookBright": "Parlak"
+  "lookBright": "Parlak",
+  "jumpKind1": "Koşarak zıplama",
+  "jumpKind2": "Eğilerek zıplama",
+  "jumpKind3": "Long jump",
+  "jumpKind4": "Count jump",
+  "jumpHover": "{{kind}}, 10'da {{wins}} indi (alan {{from}} → {{to}})",
+  "jumpRisky": "ıskalamak öldürebilir",
+  "jumpKindLower1": "koşarak zıplama",
+  "jumpKindLower2": "eğilerek zıplama",
+  "jumpKindLower3": "long jump",
+  "jumpKindLower4": "count jump"
 }

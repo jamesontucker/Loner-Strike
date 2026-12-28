@@ -191,7 +191,9 @@
     "marking": "İşaretleniyor…",
     "unmarking": "İşaret kaldırılıyor…",
     "unlinking": "Bağlantı koparılıyor…",
-    "snapping": "Oturtuluyor…"
+    "snapping": "Oturtuluyor…",
+    "tryingJump": "Zıplama deneniyor…",
+    "deletingJump": "Zıplama bağlantısı siliniyor…"
   },
   "viewTop": "Kuşbakışı",
   "changes_other": "{{count}} değişiklik",
@@ -207,8 +209,31 @@
     "select": "Seçmek için bir alana tıkla · Shift-tık daha fazlasını ekler · F ona bakar · tekerlek fareye doğru yakınlaştırır · uçmak için sağ tuşu basılı tut + WASD",
     "draw": "Alan çizmek için zeminde sürükle · orta tuşla sürükle: kaydır · Alt: snap yok · Esc durdurur · uçmak için sağ tuşu basılı tut + WASD",
     "link": "Bir alana, sonra onun çıktığı alana tıkla · tek yönlü düşüş için Shift-tık · Esc durdurur · uçmak için sağ tuşu basılı tut + WASD",
-    "hints": "İpucu koymak için haritaya tıkla · seçmek için bir ipucuna tıkla · Del siler · Esc durdurur · uçmak için sağ tuşu basılı tut + WASD"
+    "hints": "İpucu koymak için haritaya tıkla · seçmek için bir ipucuna tıkla · Del siler · Esc durdurur · uçmak için sağ tuşu basılı tut + WASD",
+    "jumps": "Zıplamanın başladığı zemine, sonra indiği yere tıkla · bir bağlantıyı seçmek için kalkış diskine tıkla · Del siler · Esc durdurur · Uçmak için sağ fare tuşunu basılı tut + WASD"
   },
   "saved": "Kaydedildi.",
-  "otherProblems": "Diğer"
+  "otherProblems": "Diğer",
+  "jumpsMode": "Zıplamalar",
+  "jumpsModeHint": "Zıplamanın başladığı zemine, sonra indiği yere tıkla; bir bağlantıyı seçmek için kalkış diskine tıkla",
+  "jumpsChip": "Zıplamanın başladığı yere, sonra indiği yere tıkla. Uygulama önce onu dener.",
+  "addedJump": "Eklendi: {{kind}} (10 deneme zıplamasından {{wins}} tanesi indi).",
+  "deletedJump": "{{from}} → {{to}} zıplama bağlantısı silindi.",
+  "jumpLinksTitle": "Zıplama bağlantıları",
+  "jumpLinksHelp": "Nav'ın yürüyüş yolu olmayan yerlerde botların yapabildiği zıplamalar: boşlukların üstünden ve çıkıntıların üstüne. Nav ile birlikte maps/<map>.jmp dosyasına kaydedilir. Yeni bir bağlantı önce deneme uçuşundan geçer: hız alma biraz kaymışken 10 denemenin en az 8'inde inerse eklenir, tıpkı nav paketinin bağlantılarının yapıldığı gibi.",
+  "jumpLinksCount_other": "{{count}} zıplama bağlantısı.",
+  "jumpLinksNone": "Bu haritada henüz zıplama bağlantısı yok.",
+  "jumpLinksNoneLeft": "Hiç zıplama bağlantısı kalmadı.",
+  "jumpLinksEdited": "Burada değişti: kaydedince dosya senin olur (nav paketi üstüne yazmaz).",
+  "jumpLinksOff_other": "{{count}} bağlantı düzenlenmiş nav'a artık uymuyor. Gri görünürler ve kaydetmek onları çıkarır.",
+  "jumpPickTakeoff": "Bağlantı eklemek için zıplamanın başladığı zemine tıkla.",
+  "jumpPickLanding": "Kalkış: {{xyz}}. Şimdi indiği yere tıkla (baştan başlamak için Esc).",
+  "deleteJump": "Bu bağlantıyı sil",
+  "addJumpLinksLabel_other": "{{count}} zıplama bağlantısı ekle",
+  "addedJumps_other": "Waypoint'lerden {{count}} zıplama bağlantısı eklendi.",
+  "findJumps": "Bu harita için zıplamaları bul",
+  "findJumpsHelp": "Nav'ın yürüyüş yolu olmayan her boşluğun üstünden ve her çıkıntının üstüne bir zıplama dener, tıpkı nav paketinin bağlantılarının yapıldığı gibi: her biri hız alma biraz kaymışken 10 denemenin en az 8'inde inmeli, birkaç birim sağdan ya da soldan başlayınca da inmeli. Bulduğu bağlantılar düzenlemelerine tek bir Geri al adımı olarak gelir; elle eklediğin ya da sildiğin bağlantılar bıraktığın gibi kalır. Korumak için kaydet.",
+  "findingJumps": "Harita boyunca zıplamalar deneniyor",
+  "findJumpsDidntStart": "Zıplama arama başlamadı.",
+  "jumpsByHand": "Burada elle: {{added}} eklendi, {{removed}} silindi (Zıplamaları bul bunlara dokunmaz)."
 }

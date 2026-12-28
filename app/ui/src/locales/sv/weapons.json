@@ -842,12 +842,12 @@
   "modelPick": {
     "search": "Sök modeller: v_, ak47, custom/…",
     "usedBy": "Används av {{users}}",
+    "removing": "Tar bort…",
     "removeTitle": "Ta bort {{file}} från ditt spel",
     "removeAsk": "Ta bort {{file}} från ditt spel? Den säkerhetskopieras, och du kan importera den igen när som helst.",
     "removeFailed": "Kunde inte ta bort modellen.",
     "removed": "Tog bort {{file}} från ditt spel.",
     "more": "Visar {{shown}} av {{total}}. Sök för att hitta resten.",
-    "removing": "Tar bort…",
     "removeAskUsed_one": "Ta bort {{file}} från ditt spel? {{users}} använder den och går tillbaka till basens egen modell tills du väljer en annan. Den säkerhetskopieras.",
     "removeAskUsed_other": "Ta bort {{file}} från ditt spel? {{users}} använder den och går tillbaka till basens egen modell tills du väljer en annan. Den säkerhetskopieras."
   }

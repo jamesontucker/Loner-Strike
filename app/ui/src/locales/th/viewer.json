@@ -14,5 +14,15 @@
   "navArea": "พื้นที่ nav {{id}}",
   "navAreaPlace": "พื้นที่ nav {{id}} · {{place}}",
   "lookGame": "เหมือนในเกม",
-  "lookBright": "สว่าง"
+  "lookBright": "สว่าง",
+  "jumpKind1": "วิ่งกระโดด",
+  "jumpKind2": "ย่อกระโดด",
+  "jumpKind3": "Long jump",
+  "jumpKind4": "Count jump",
+  "jumpHover": "{{kind}} ลงได้ {{wins}} ใน 10 (พื้นที่ {{from}} ถึง {{to}})",
+  "jumpRisky": "พลาดแล้วอาจตาย",
+  "jumpKindLower1": "วิ่งกระโดด",
+  "jumpKindLower2": "ย่อกระโดด",
+  "jumpKindLower3": "long jump",
+  "jumpKindLower4": "count jump"
 }
