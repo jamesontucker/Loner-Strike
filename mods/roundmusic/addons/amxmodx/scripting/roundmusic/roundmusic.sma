@@ -7,7 +7,10 @@
 	        sound/roundsound/t_win/    -> played when Terrorists win
 	        sound/roundsound/ct_win/   -> played when Counter-Terrorists win
 	        sound/roundsound/          -> (files directly in it) played for either team
-	    and uses every .mp3 / .wav it finds (czero/ and cstrike/ are both searched).
+	    and uses every .mp3 / .wav it finds in this game's own folder (czero/ or cstrike/).
+	    Not sub-folders: a track turned off sits in an "off" folder beside the others.
+	    Not the engine's other search paths either (Condition Zero's cstrike/ fallback,
+	    <game>_downloads/ from servers joined): a copy there would play a track that's off here.
 	  - per-team tracks, chance per round, optional draw music, optional radio blocking
 	  - say /music (or /ers) toggles music for yourself (saved)
 
@@ -26,7 +29,7 @@
 #include <amxmisc>
 #include <nvault>
 
-#define PLUGIN_VERSION "2.3.1-cz"
+#define PLUGIN_VERSION "2.3.2-cz"
 
 #define MAX_PER_FOLDER 16     // precache cap per folder (sound precache limit is 512 per map)
 #define PATH_LEN 96
@@ -100,10 +103,10 @@ ScanFolder(p, const szDir[], Trie:tSeen)
 
 	formatex(szSearch, charsmax(szSearch), "sound/%s", szDir)
 
-	// Valve FS sees czero/ and its fallback cstrike/; fall back to the plain game dir
-	new hDir = open_dir(szSearch, szFile, charsmax(szFile), iType, true, NULL_STRING)
-	if (!hDir)
-		hDir = open_dir(szSearch, szFile, charsmax(szFile), iType)
+	// only this game's own folder, which Loner-Strike's Sounds page manages. (The Valve FS
+	// would also list Condition Zero's cstrike/ fallback and <game>_downloads/, where a copy
+	// of a track turned off here, or a stranger server's track, would still play.)
+	new hDir = open_dir(szSearch, szFile, charsmax(szFile), iType)
 
 	if (hDir)
 	{

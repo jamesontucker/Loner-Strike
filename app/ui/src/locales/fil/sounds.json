@@ -4,8 +4,6 @@
   "adding": "Idinadagdag…",
   "announcer": "Announcer",
   "appliesNextStart": "Ilalapat ang mga pagbabago sa susunod na pagsimula ng game.",
-  "czAlsoPlays_one": "Pinapatugtog din ng Condition Zero ang {{count}} kanta mula sa folder ng Counter-Strike 1.6.",
-  "czAlsoPlays_other": "Pinapatugtog din ng Condition Zero ang {{count}} kanta mula sa folder ng Counter-Strike 1.6.",
   "formats": "Pinakamaganda ang mp3. Kailangang mono ang wav, 8 o 16-bit, sa 11025 o 22050 Hz. Tinatanggap ang kanta hanggang {{size}}.",
   "friendsDownload": "Dina-download ito ng barkada pagsali nila, kaya mabilis pa rin kung mas maliit sa {{size}} ang bawat mp3.",
   "getSounds": "Kumuha ng sound",

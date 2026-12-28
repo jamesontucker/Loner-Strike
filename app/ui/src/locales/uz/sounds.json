@@ -4,8 +4,6 @@
   "adding": "Qo‘shilmoqda…",
   "announcer": "E’lonchi",
   "appliesNextStart": "O‘zgarishlar o‘yin keyingi safar ishga tushganda qo‘llanadi.",
-  "czAlsoPlays_one": "Condition Zero Counter-Strike 1.6 jildidagi {{count}} ta trekni ham ijro etadi.",
-  "czAlsoPlays_other": "Condition Zero Counter-Strike 1.6 jildidagi {{count}} ta trekni ham ijro etadi.",
   "formats": "mp3 eng yaxshi ishlaydi. wav mono, 8 yoki 16-bit, 11025 yoki 22050 Hz bo‘lishi kerak. Ko‘pi bilan {{size}} hajmli treklar qabul qilinadi.",
   "friendsDownload": "Do‘stlar kirganda ularni yuklab oladi, shuning uchun har biri {{size}} hajmdan kichik mp3’lar buni tez qiladi.",
   "getSounds": "Ovozlar olish",

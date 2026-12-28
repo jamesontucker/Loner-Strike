@@ -4,8 +4,6 @@
   "adding": "Добавяне…",
   "announcer": "Говорител",
   "appliesNextStart": "Промените важат при следващото стартиране на играта.",
-  "czAlsoPlays_one": "Condition Zero пуска и {{count}} песен от папката на Counter-Strike 1.6.",
-  "czAlsoPlays_other": "Condition Zero пуска и {{count}} песни от папката на Counter-Strike 1.6.",
   "formats": "mp3 работи най-добре. wav трябва да е моно, 8 или 16-битов, на 11025 или 22050 Hz. Приемат се песни до {{size}}.",
   "friendsDownload": "Приятелите ги изтеглят, когато влизат, затова дръж всеки mp3 под {{size}}, за да става бързо.",
   "getSounds": "Вземи звуци",

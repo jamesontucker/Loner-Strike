@@ -4,8 +4,6 @@
   "adding": "Lisamine…",
   "announcer": "Teadustaja",
   "appliesNextStart": "Muudatused rakenduvad mängu järgmisel käivitamisel.",
-  "czAlsoPlays_one": "Condition Zero mängib ka {{count}} lugu Counter-Strike 1.6 kaustast.",
-  "czAlsoPlays_other": "Condition Zero mängib ka {{count}} lugu Counter-Strike 1.6 kaustast.",
   "formats": "Kõige paremini töötab mp3. Wav peab olema mono, 8- või 16-bitine, 11025 või 22050 Hz. Vastu võetakse lugusid kuni {{size}}.",
   "friendsDownload": "Sõbrad laadivad need liitumisel alla, seega alla {{size}} mp3-d hoiavad selle kiirena.",
   "getSounds": "Hangi helisid",

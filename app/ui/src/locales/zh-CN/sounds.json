@@ -3,7 +3,6 @@
   "adding": "添加中…",
   "announcer": "播报语音",
   "appliesNextStart": "更改在下次启动游戏时生效。",
-  "czAlsoPlays_other": "Condition Zero 也会播放 Counter-Strike 1.6 文件夹里的 {{count}} 首曲目。",
   "formats": "mp3 效果最好。wav 必须是单声道、8 或 16 位、11025 或 22050 Hz。最大接受 {{size}} 的曲目。",
   "friendsDownload": "朋友加入时会下载这些曲目，所以每首 mp3 小于 {{size}} 能下得快一点。",
   "getSounds": "获取声音",

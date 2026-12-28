@@ -4,8 +4,6 @@
   "adding": "در حال افزودن…",
   "announcer": "گوینده",
   "appliesNextStart": "تغییرات دفعهٔ بعد که بازی اجرا شود اعمال می‌شوند.",
-  "czAlsoPlays_one": "Condition Zero {{count}} آهنگ از پوشهٔ Counter-Strike 1.6 را هم پخش می‌کند.",
-  "czAlsoPlays_other": "Condition Zero {{count}} آهنگ از پوشهٔ Counter-Strike 1.6 را هم پخش می‌کند.",
   "formats": "mp3 بهتر از همه کار می‌کند. فایل wav باید مونو، 8 یا 16 بیتی، با 11025 یا 22050 Hz باشد. آهنگ‌ها تا {{size}} قبول می‌شوند.",
   "friendsDownload": "دوستانت موقع ورود دانلودشان می‌کنند، پس اگر هر mp3 زیر {{size}} باشد، ورودشان سریع می‌ماند.",
   "getSounds": "دریافت صدا",

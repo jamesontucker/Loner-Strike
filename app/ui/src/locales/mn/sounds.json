@@ -4,8 +4,6 @@
   "adding": "Нэмж байна…",
   "announcer": "Зарлагч",
   "appliesNextStart": "Өөрчлөлт тоглоом дараа эхлэхэд үйлчилнэ.",
-  "czAlsoPlays_one": "Condition Zero мөн Counter-Strike 1.6-ийн хавтаснаас {{count}} трек тоглуулна.",
-  "czAlsoPlays_other": "Condition Zero мөн Counter-Strike 1.6-ийн хавтаснаас {{count}} трек тоглуулна.",
   "formats": "mp3 хамгийн сайн. wav нь mono, 8 эсвэл 16-bit, 11025 эсвэл 22050 Hz байх ёстой. {{size}} хүртэлх трекийг хүлээн авна.",
   "friendsDownload": "Найзууд нэгдэхдээ тэдгээрийг татдаг тул тус бүр нь {{size}} хүрэхгүй mp3 бол хурдан байна.",
   "getSounds": "Дуу авах",

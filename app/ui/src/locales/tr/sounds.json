@@ -3,7 +3,6 @@
   "adding": "Ekleniyor…",
   "announcer": "Spiker",
   "appliesNextStart": "Değişiklikler oyun bir sonraki başladığında uygulanır.",
-  "czAlsoPlays_other": "Condition Zero, Counter-Strike 1.6'nın klasöründeki {{count}} parçayı da çalar.",
   "formats": "En iyi mp3 çalışır. wav mono, 8 veya 16 bit, 11025 ya da 22050 Hz olmalı. {{size}} boyutuna kadar parçalar kabul edilir.",
   "friendsDownload": "Arkadaşların girince bunları indirir; her biri {{size}} altında olan mp3'ler bunu hızlandırır.",
   "getSounds": "Ses al",

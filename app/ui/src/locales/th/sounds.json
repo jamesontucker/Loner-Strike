@@ -3,7 +3,6 @@
   "adding": "กำลังเพิ่ม…",
   "announcer": "ผู้ประกาศ",
   "appliesNextStart": "มีผลตอนเริ่มเกมครั้งถัดไป",
-  "czAlsoPlays_other": "Condition Zero เล่น {{count}} เพลงจากโฟลเดอร์ของ Counter-Strike 1.6 ด้วย",
   "formats": "mp3 ใช้ได้ดีที่สุด wav ต้องเป็นโมโน 8 หรือ 16 บิต ที่ 11025 หรือ 22050 Hz รับเพลงขนาดไม่เกิน {{size}}",
   "friendsDownload": "เพื่อนจะดาวน์โหลดตอนเข้า เพราะงั้น mp3 ที่เล็กกว่า {{size}} ต่อไฟล์จะโหลดเร็ว",
   "getSounds": "หาเสียง",

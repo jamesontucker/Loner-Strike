@@ -4,8 +4,6 @@
   "adding": "Bezig met toevoegen…",
   "announcer": "Omroeper",
   "appliesNextStart": "Wijzigingen gaan in als het spel de volgende keer start.",
-  "czAlsoPlays_one": "Condition Zero speelt ook {{count}} nummer uit de folder van Counter-Strike 1.6.",
-  "czAlsoPlays_other": "Condition Zero speelt ook {{count}} nummers uit de folder van Counter-Strike 1.6.",
   "formats": "mp3 werkt het best. Een wav moet mono zijn, 8 of 16 bit, op 11025 of 22050 Hz. Nummers tot {{size}} worden geaccepteerd.",
   "friendsDownload": "Vrienden downloaden ze als ze joinen, dus mp3's onder {{size}} per stuk houden dat snel.",
   "getSounds": "Geluiden halen",

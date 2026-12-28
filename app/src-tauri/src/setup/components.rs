@@ -68,12 +68,22 @@ pub fn games_of(c: &Value) -> Vec<String> {
     }
 }
 
-fn copy_vendor(rec: &mut Record, ctx: &Ctx, vendor: &str) -> Result<(), String> {
+/// `before`: the component was installed already (an update or a repair).
+fn copy_vendor(rec: &mut Record, ctx: &Ctx, vendor: &str, before: bool) -> Result<(), String> {
     let root = inside(ctx.res, vendor).ok_or_else(|| crate::i18n::Msg::new("setup.components.catalogNamesFolderOutside", "The catalog names a folder outside Loner-Strike's files.").en())?;
     if !root.is_dir() {
         return Err(crate::i18n::Msg::new("setup.components.lonerStrikesFilesAreIncomplete", "Loner-Strike's files are incomplete ({{vendor}} is missing). Reinstalling the app should fix it.").arg("vendor", &vendor).en());
     }
-    for (full, rel) in tree(&root) {
+    copy_tree_in(rec, &root, before)
+}
+
+fn copy_tree_in(rec: &mut Record, root: &Path, before: bool) -> Result<(), String> {
+    for (full, rel) in tree(root) {
+        // a round-end track the player turned off, moved or removed on the Sounds page stays
+        // that way (2.0.0 put the stock tracks back on at every update)
+        if crate::sounds::left_out_by_player(&rec.game, &rel, before && rec.ours(&rel)) {
+            continue;
+        }
         rec.copy(&full, &rel)?;
     }
     Ok(())
@@ -336,10 +346,11 @@ fn entry_present(m: &Value, maps_dir: &std::path::Path) -> bool {
 /// Installs one component. Ok(false) if a plugin didn't compile (it won't load).
 pub fn install_component(rec: &mut Record, ctx: &Ctx, comp: &Value) -> Result<bool, String> {
     let id = comp["id"].as_str().unwrap_or_default();
+    let before = rec.installed(id);
     rec.begin(id);
     if let Some(v) = comp["vendor"].as_str() {
         ctx.progress.detail("Copying the mod's files");
-        copy_vendor(rec, ctx, v)?;
+        copy_vendor(rec, ctx, v, before)?;
     }
     for d in strs(&comp["dirs"]) {
         if let Some(p) = inside(&rec.game, &d) {
@@ -393,6 +404,53 @@ mod tests {
         // a file that's ours gets replaced on a repair
         assert!(place_resource(&mut rec, &src, "sound/new.wav", Some(&sha)).unwrap());
         assert!(rec.prepare("../outside.txt").is_err());
+        let _ = std::fs::remove_dir_all(root);
+    }
+
+    /// The round-end music add-on's stock tracks: an update (or a repair) puts the add-on's files
+    /// in again, but never a track the player turned off, moved or removed on the Sounds page
+    #[test]
+    fn an_update_keeps_round_music_the_player_turned_off() {
+        let root = crate::sys::make_temp_dir(&std::env::temp_dir().join("loner-strike-tests"), "rmv-").unwrap();
+        let vendor = root.join("mods/roundmusic");
+        for f in ["addons/amxmodx/scripting/roundmusic/roundmusic.sma", "sound/roundsound/t_win/a.mp3", "sound/roundsound/t_win/b.mp3", "sound/roundsound/t_win/c.mp3", "sound/roundsound/ct_win/d.mp3", "sound/roundsound/CREDITS.txt"] {
+            std::fs::create_dir_all(vendor.join(f).parent().unwrap()).unwrap();
+            std::fs::write(vendor.join(f), b"ID3 v1").unwrap();
+        }
+        let game = root.join("czero");
+        let mut rec = Record::open(&game);
+        rec.begin("addon-roundmusic");
+        copy_tree_in(&mut rec, &vendor, false).unwrap();
+        rec.done("addon-roundmusic", Value::from("v1")).unwrap();
+        let t = game.join("sound/roundsound/t_win");
+        assert!(["a.mp3", "b.mp3", "c.mp3"].iter().all(|n| t.join(n).is_file()));
+        // on the Sounds page: a off, b removed, d moved to the T list; c left on
+        crate::sounds::move_track(&game, "t", "a.mp3", false, "t", true).unwrap();
+        crate::sounds::remove_track(&game, "t", "b.mp3", false).unwrap();
+        crate::sounds::move_track(&game, "ct", "d.mp3", false, "t", false).unwrap();
+        // the update: new files for the add-on
+        for f in ["sound/roundsound/t_win/a.mp3", "sound/roundsound/t_win/c.mp3", "addons/amxmodx/scripting/roundmusic/roundmusic.sma"] {
+            std::fs::write(vendor.join(f), b"ID3 v2").unwrap();
+        }
+        let mut rec = Record::open(&game);
+        let before = rec.installed("addon-roundmusic");
+        assert!(before);
+        rec.begin("addon-roundmusic");
+        copy_tree_in(&mut rec, &vendor, before).unwrap();
+        assert!(!t.join("a.mp3").exists() && t.join("off/a.mp3").is_file(), "off stays off");
+        assert!(!t.join("b.mp3").exists(), "removed stays removed");
+        assert!(!game.join("sound/roundsound/ct_win/d.mp3").exists() && t.join("d.mp3").is_file(), "moved stays moved");
+        assert_eq!(std::fs::read(t.join("c.mp3")).unwrap(), b"ID3 v2", "a track that's on is updated");
+        assert_eq!(std::fs::read(game.join("addons/amxmodx/scripting/roundmusic/roundmusic.sma")).unwrap(), b"ID3 v2");
+        assert!(game.join("sound/roundsound/CREDITS.txt").is_file());
+        // a first install into a game whose player had turned one off already (an off copy there)
+        let other = root.join("cstrike");
+        std::fs::create_dir_all(other.join("sound/roundsound/t_win/off")).unwrap();
+        std::fs::write(other.join("sound/roundsound/t_win/off/a.mp3"), b"ID3 v1").unwrap();
+        let mut rec = Record::open(&other);
+        rec.begin("addon-roundmusic");
+        copy_tree_in(&mut rec, &vendor, false).unwrap();
+        assert!(!other.join("sound/roundsound/t_win/a.mp3").exists() && other.join("sound/roundsound/t_win/b.mp3").is_file());
         let _ = std::fs::remove_dir_all(root);
     }
 }

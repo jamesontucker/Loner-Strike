@@ -4,8 +4,6 @@
   "adding": "Ajout…",
   "announcer": "Annonceur",
   "appliesNextStart": "Les changements s'appliquent au prochain démarrage du jeu.",
-  "czAlsoPlays_one": "Condition Zero joue aussi {{count}} piste du dossier de Counter-Strike 1.6.",
-  "czAlsoPlays_other": "Condition Zero joue aussi {{count}} pistes du dossier de Counter-Strike 1.6.",
   "formats": "Le mp3 marche le mieux. Un wav doit être mono, 8 ou 16 bits, à 11 025 ou 22 050 Hz. Les pistes jusqu'à {{size}} sont acceptées.",
   "friendsDownload": "Tes amis les téléchargent en arrivant sur le serveur : avec des mp3 de moins de {{size}} chacun, ça reste rapide.",
   "getSounds": "Obtenir des sons",

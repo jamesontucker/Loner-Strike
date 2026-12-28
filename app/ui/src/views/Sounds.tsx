@@ -12,7 +12,7 @@ import { shownAs } from "../gameText";
 
 type Track = { name: string; size: number; on: boolean; kind: "mp3" | "wav"; pack?: string | null; problem?: string | null };
 type Pool = { id: "t" | "ct" | "any"; label: string; tracks: Track[]; on: number; over: boolean };
-type Music = { installed: boolean; on: boolean; pools: Pool[]; total: number; limit: number; good: number; warn_total: number; max: number; fallback?: number };
+type Music = { installed: boolean; on: boolean; pools: Pool[]; total: number; limit: number; good: number; warn_total: number; max: number };
 type Data = { game: string; hl: string; dedicated: boolean; setup: boolean; music: Music; quake: { installed: boolean; on: boolean }; announcer?: string; error?: string };
 type Pack = { id: number; name: string; author: string; kind: "music" | "replace"; about: string; installed: boolean; url: string; note?: string };
 type PackJob = { id: string; mod: number; state: string; message: string; got: number; size: number };
@@ -337,7 +337,6 @@ export function Sounds({ target }: { target: string }) {
               {tt("tracksOn", { count, size: size(m.total) })} {m.total > m.warn_total
                 ? tt("music.tooBig")
                 : tt("friendsDownload", { size: size(m.good) })}
-              {m.fallback ? ` ${tt("czAlsoPlays", { count: m.fallback })}` : ""}
             </p>
             {!ON_THIS_COMPUTER && <p className="muted">{tt("music.computerOnly")}</p>}
             <div className="sound-pools">

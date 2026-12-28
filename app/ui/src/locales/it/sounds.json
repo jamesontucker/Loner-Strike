@@ -4,8 +4,6 @@
   "adding": "Aggiunta…",
   "announcer": "Annunciatore",
   "appliesNextStart": "Le modifiche si applicano al prossimo avvio del gioco.",
-  "czAlsoPlays_one": "Condition Zero riproduce anche {{count}} traccia dalla cartella di Counter-Strike 1.6.",
-  "czAlsoPlays_other": "Condition Zero riproduce anche {{count}} tracce dalla cartella di Counter-Strike 1.6.",
   "formats": "L'mp3 funziona meglio. Un wav deve essere mono, a 8 o 16 bit, a 11025 o 22050 Hz. Sono accettate tracce fino a {{size}}.",
   "friendsDownload": "Gli amici le scaricano quando entrano, quindi mp3 sotto i {{size}} ciascuno mantengono il tutto veloce.",
   "getSounds": "Scarica suoni",

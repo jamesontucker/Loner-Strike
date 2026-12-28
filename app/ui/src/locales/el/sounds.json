@@ -4,8 +4,6 @@
   "adding": "Γίνεται προσθήκη…",
   "announcer": "Εκφωνητής",
   "appliesNextStart": "Οι αλλαγές ισχύουν την επόμενη φορά που θα ξεκινήσει το παιχνίδι.",
-  "czAlsoPlays_one": "Το Condition Zero παίζει επίσης {{count}} κομμάτι από τον φάκελο του Counter-Strike 1.6.",
-  "czAlsoPlays_other": "Το Condition Zero παίζει επίσης {{count}} κομμάτια από τον φάκελο του Counter-Strike 1.6.",
   "formats": "Το mp3 δουλεύει καλύτερα. Ένα wav πρέπει να είναι mono, 8 ή 16-bit, στα 11025 ή 22050 Hz. Γίνονται δεκτά κομμάτια έως {{size}}.",
   "friendsDownload": "Οι φίλοι τα κατεβάζουν όταν μπαίνουν, οπότε τα mp3 κάτω από {{size}} το καθένα το κρατούν γρήγορο.",
   "getSounds": "Βρες ήχους",

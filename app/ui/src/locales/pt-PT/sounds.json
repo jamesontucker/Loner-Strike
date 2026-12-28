@@ -4,8 +4,6 @@
   "adding": "A adicionar…",
   "announcer": "Locutor",
   "appliesNextStart": "As alterações aplicam-se da próxima vez que o jogo arrancar.",
-  "czAlsoPlays_one": "O Condition Zero também toca {{count}} faixa da pasta do Counter-Strike 1.6.",
-  "czAlsoPlays_other": "O Condition Zero também toca {{count}} faixas da pasta do Counter-Strike 1.6.",
   "formats": "O mp3 funciona melhor. Um wav tem de ser mono, 8 ou 16 bits, a 11025 ou 22050 Hz. São aceites faixas até {{size}}.",
   "friendsDownload": "Os amigos transferem-nas quando entram, por isso usa mp3 com menos de {{size}} cada para ser rápido.",
   "getSounds": "Obter sons",

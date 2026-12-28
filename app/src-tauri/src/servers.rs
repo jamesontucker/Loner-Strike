@@ -7128,6 +7128,27 @@ mod tests {
         assert!(needs_restart("maps/de_x.bsp") && needs_restart("addons/amxmodx/plugins/x.amxx") && !needs_restart("maps/de_x.nav"));
     }
 
+    /// A round-end track turned off on a server's Sounds page (moved into the off folder in the
+    /// copy here): the machine's playing copy goes, the off one goes up; turned on again, back
+    #[test]
+    fn round_music_off_follows_to_the_machine() {
+        let on = "sound/roundsound/t_win/a.mp3".to_string();
+        let off = "sound/roundsound/t_win/off/a.mp3".to_string();
+        let mut old = Manifest::new();
+        old.insert(on.clone(), (5, 1));
+        old.insert("maps/de_x.bsp".into(), (5, 1));
+        let mut now = Manifest::new();
+        // (a move keeps the file's size and time)
+        now.insert(off.clone(), (5, 1));
+        now.insert("maps/de_x.bsp".into(), (5, 1));
+        let (changed, gone) = plan_sync(Send::Changes, Some(&old), &now);
+        assert_eq!(gone, vec![on.clone()], "the machine doesn't keep playing it");
+        assert_eq!(changed.into_iter().collect::<Vec<_>>(), vec![off.clone()]);
+        let (changed, gone) = plan_sync(Send::Changes, Some(&now), &old);
+        assert_eq!((changed.into_iter().collect::<Vec<_>>(), gone), (vec![on], vec![off]));
+        assert!(upload_filter(Path::new("sound/roundsound/t_win/off/a.mp3")) && !server_owned("sound/roundsound/t_win/off/a.mp3"));
+    }
+
     /// The first sync after 1.1.0, with the record it kept: what 1.2 doesn't send any more (a
     /// host's own Reunion, lsrcon.cfg) stays on the machine; what's really gone here goes, and a
     /// secret file's old name only together with its new one going up

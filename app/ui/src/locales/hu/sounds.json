@@ -4,8 +4,6 @@
   "adding": "Hozzáadás…",
   "announcer": "Bemondó",
   "appliesNextStart": "A módosítások a játék következő indításakor lépnek életbe.",
-  "czAlsoPlays_one": "A Condition Zero {{count}} számot a Counter-Strike 1.6 mappájából is lejátszik.",
-  "czAlsoPlays_other": "A Condition Zero {{count}} számot a Counter-Strike 1.6 mappájából is lejátszik.",
   "formats": "Az mp3 működik a legjobban. A wav legyen mono, 8 vagy 16 bites, 11025 vagy 22050 Hz-es. Legfeljebb {{size}} méretű számokat fogad.",
   "friendsDownload": "A haverok csatlakozáskor letöltik őket, így a darabonként {{size}} alatti mp3-ak gyorsan mennek.",
   "getSounds": "Hangok beszerzése",

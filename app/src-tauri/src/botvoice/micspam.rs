@@ -724,20 +724,20 @@ pub fn add_any_at(d: &Path, name: &str, bytes: &[u8], kind: &str) -> Result<Adde
 /// The Quake sounds' files (miscstats), when the game has them
 const QUAKE: [&str; 15] = ["headshot", "ultrakill", "monsterkill", "godlike", "multikill", "killingspree", "rampage", "unstoppable", "dominating", "firstblood", "doublekill", "triplekill", "holyshit", "wickedsick", "humiliation"];
 
-/// Sounds-page files a game has that could go on the soundboard: (path in the game, name, group)
+/// Sounds-page files a game has that could go on the soundboard: (path in the game, name, group).
+/// Round-end tracks turned off there aren't offered (nor added with "add them all"): off means
+/// players don't hear it, from the bots' mics either.
 pub fn sounds_tracks(game: &Path) -> Vec<(String, String, &'static str)> {
     let mut out = Vec::new();
     for (pool, _, _) in crate::sounds::POOLS {
-        for off in [false, true] {
-            let Some(d) = crate::sounds::pool_dir(game, pool, off) else { continue };
-            let Ok(rd) = std::fs::read_dir(&d) else { continue };
-            let mut names: Vec<String> = rd.flatten().filter(|e| e.path().is_file()).map(|e| e.file_name().to_string_lossy().to_string()).filter(|n| n.to_ascii_lowercase().ends_with(".mp3") || n.to_ascii_lowercase().ends_with(".wav")).collect();
-            names.sort();
-            for n in names {
-                let rel = d.join(&n).strip_prefix(game).map(|p| p.to_string_lossy().replace('\\', "/")).unwrap_or_default();
-                if !rel.is_empty() {
-                    out.push((rel, name_of_file(&n), "music"));
-                }
+        let Some(d) = crate::sounds::pool_dir(game, pool, false) else { continue };
+        let Ok(rd) = std::fs::read_dir(&d) else { continue };
+        let mut names: Vec<String> = rd.flatten().filter(|e| e.path().is_file()).map(|e| e.file_name().to_string_lossy().to_string()).filter(|n| n.to_ascii_lowercase().ends_with(".mp3") || n.to_ascii_lowercase().ends_with(".wav")).collect();
+        names.sort();
+        for n in names {
+            let rel = d.join(&n).strip_prefix(game).map(|p| p.to_string_lossy().replace('\\', "/")).unwrap_or_default();
+            if !rel.is_empty() {
+                out.push((rel, name_of_file(&n), "music"));
             }
         }
     }
@@ -1427,7 +1427,8 @@ mod tests {
         std::fs::write(game.join("sound/misc/other.wav"), b"x").unwrap();
         let t = sounds_tracks(&game);
         let paths: Vec<&str> = t.iter().map(|x| x.0.as_str()).collect();
-        assert_eq!(paths, ["sound/roundsound/ct_win/rammstein_ctwin1.mp3", "sound/roundsound/ct_win/off/old.wav", "sound/misc/headshot.wav"]);
+        assert_eq!(paths, ["sound/roundsound/ct_win/rammstein_ctwin1.mp3", "sound/misc/headshot.wav"], "a track turned off on the Sounds page isn't offered");
+        assert!(sounds_file(&game, "sound/roundsound/ct_win/off/old.wav").is_err(), "nor read for the soundboard");
         assert!(sounds_file(&game, "sound/misc/other.wav").is_err());
         assert!(sounds_file(&game, "../../etc/passwd").is_err());
         let _ = std::fs::remove_dir_all(&d);
