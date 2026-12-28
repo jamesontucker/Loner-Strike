@@ -4389,6 +4389,17 @@ hd_off_sill(id, Float:now, bool:builder = false)
 new g_FocusHit[2]
 public sb_hurt(victim, inflictor, attacker, Float:dmg, bits)
 {
+	// (debug 2: what hurts a zombie on a way in - every hit staggers it, and a staggered one doesn't jump)
+	if (get_pcvar_num(g_pDebug) >= 2 && victim >= 1 && victim <= MaxClients && g_RpBase[victim] >= 0)
+	{
+		new cls[32], icls[32]
+		if (attacker > 0 && pev_valid(attacker))
+			pev(attacker, pev_classname, cls, charsmax(cls))
+		if (inflictor > 0 && pev_valid(inflictor))
+			pev(inflictor, pev_classname, icls, charsmax(icls))
+		dbg("%d: hurt %.0f on a way in by %d (%s, team %d) with %d (%s), bits %d", victim, dmg, attacker, cls,
+			attacker >= 1 && attacker <= MaxClients ? get_user_team(attacker) : -1, inflictor, icls, bits)
+	}
 	if (!get_pcvar_num(g_pDebug) || !g_ActN || !bb_game() || attacker < 1 || attacker > MaxClients || !is_user_bot(attacker)
 		|| !is_user_alive(attacker) || get_user_team(attacker) != USER_HUMAN || victim < 1 || victim > MaxClients || get_user_team(victim) != USER_ZOMBIE)
 		return
