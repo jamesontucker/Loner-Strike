@@ -1934,6 +1934,13 @@
     "fenceMissing": "Sandbox hry se na stroji nepodařilo nastavit ({{reason}}), takže se ve složce serveru nic neudělalo. Zkus to znovu.",
     "unclearAnswer": "Odpověď stroje nebyla jasná. Zkus to znovu."
   },
+  "gamevideo": {
+    "badSize": "Vyber rozlišení ze seznamu.",
+    "couldntSave": "Rozlišení se nepodařilo uložit ({{reason}}).",
+    "macInGame": "Na Macu změň rozlišení ve hře v Options › Video.",
+    "nextStart": "Uloženo. Hra je otevřená, takže příště se spustí v {{w}} × {{h}}.",
+    "saved": "Uloženo. Hra se příště spustí v {{w}} × {{h}}."
+  },
   "goldsrc": {
     "sprwrite": {
       "addPicture": "Přidej obrázek.",
@@ -2905,9 +2912,13 @@
       "crashedAtStart": "llama-server spadl hned při spuštění ({{code}}), ještě než cokoli zapsal. Diagnostiku pro hlášení chyby zkopíruješ v Nastavení.",
       "downloadIsntFileLoner": "Stažený soubor {{what}} není ten, který Loner-Strike čeká (u zdroje se změnil), takže se neponechal.",
       "filesMissing": "llama-server se nemohl spustit: jeden z jeho souborů chybí nebo je poškozený ({{code}}). Možná ho odstranil antivirus: odeber model AI konverzace a stáhni ho znovu.",
+      "killedOutOfMemory": "Systém zastavil llama-server ({{code}}), nejspíš proto, že počítači došla paměť. Zavři jiné programy, nebo vyber model Lehký.",
       "llamaCppDownloadMissing": "Ve staženém llama.cpp chybí llama-server.",
+      "missingLibrary": "llama-server se nepodařilo spustit: na tomhle počítači chybí systémová knihovna {{lib}}. Nainstaluj ji správcem balíčků svého systému a pak AI konverzaci znovu zapni.",
+      "missingLibraryPackage": "llama-server se nepodařilo spustit: na tomhle počítači chybí systémová knihovna {{lib}} (její balíček se obvykle jmenuje {{package}}). Nainstaluj ji správcem balíčků svého systému a pak AI konverzaci znovu zapni.",
       "outOfMemory": "llama-serveru došla paměť ({{code}}). Zavři jiné programy, nebo vyber model Lehký.",
-      "stoppedUnexpectedly": "llama-server se nečekaně zastavil ({{code}})."
+      "stoppedUnexpectedly": "llama-server se nečekaně zastavil ({{code}}).",
+      "systemTooOld": "llama-server se nepodařilo spustit: systémové knihovny tohoto počítače jsou starší, než potřebuje ({{version}}). Aktualizuj systém a pak AI konverzaci znovu zapni."
     },
     "smarterChatDoesntRun": "AI konverzace na tomto typu počítače zatím neběží.",
     "tooSlowSoAWritten": "Moc pomalé, takže by se použila napsaná hláška.",
@@ -5153,6 +5164,24 @@
       "waypointTooBig": "Ten soubor je na waypointy moc velký (nejvýš 2 MB)."
     },
     "internalError": "Něco se pokazilo na straně Loner-Strike.",
+    "jumps": {
+      "findStopped": "Hledání skoků skončilo dřív, než bylo hotové (došel čas nebo slot potřebovala jiná úloha).",
+      "findTooBig": "Tenhle nav je moc velký nebo moc poškozený na hledání skoků.",
+      "why": {
+        "ceiling": "Skok po cestě narazí do stropu a nedoletí.",
+        "elsewhere": "Skok dopadne jinam (stočí ho zeď, nebo přeletí dopad).",
+        "noLandingArea": "Dopad není na oblasti navu. Skokové propojení ukonči na oblasti, po které boti chodí.",
+        "noRoom": "Na místo odrazu se hráč nevejde (překáží zeď nebo nízký strop).",
+        "noRunUp": "Na rozběh k odrazu není místo: něco je za ním, nebo tam není podlaha.",
+        "noTakeoffArea": "Odraz není na oblasti navu. Skokové propojení začni na oblasti, po které boti chodí.",
+        "nothingUnder": "Po cestě není kam dopadnout: skok propadne kolem dopadu.",
+        "sameArea": "Odraz i dopad jsou na stejné oblasti: tam už boti chodí pěšky.",
+        "tooFar": "Moc daleko: ani count jump nedoletí k dopadu.",
+        "tooTight": "Moc těsné: dopadne z přesné čáry, ale ne při posunu o pár jednotek do strany, takže by ho boti minuli.",
+        "unreliable": "S trochu nepřesným rozběhem dopadne jen {{wins}} z 10 pokusů (potřebuje 8).",
+        "walkable": "Nav už tyhle dvě oblasti spojuje, takže by tam hra skok nepoužila."
+      }
+    },
     "mapsource": {
       "couldntMakeTheRemixFolder": "Složku remixu se nepodařilo vytvořit ({{reason}}).",
       "couldntSaveTheRemix": "Remix se nepodařilo uložit ({{reason}}).",
@@ -5216,9 +5245,16 @@
         "markCrouch": "Označit jako dřep",
         "removeLink": "Odebrat propojení"
       },
+      "foundJumps": "Hledání skoků: nová propojení: {{new}}; už existovala a zůstanou, jak jsou: {{there}}; ručně smazaná zůstanou smazaná: {{out}}.",
       "hidingSpotsWent_one": "{{count}} úkryt mimo novou velikost zmizel.",
       "hidingSpotsWent_few": "{{count}} úkryty mimo novou velikost zmizely.",
       "hidingSpotsWent_other": "{{count}} úkrytů mimo novou velikost zmizelo.",
+      "jumpNoShape": "Tvar mapy se nepodařilo přečíst, takže tady skoky nejde zkoušet.",
+      "jumpPointsOff": "Odraz i dopad musí být body v mapě.",
+      "jumpsDropped": "Skoková propojení mapy, která už nesedí na uložený nav: {{dropped}} z {{had}}; byla odebrána ze souboru {{file}} (ponecháno: {{kept}}). Najdi skoky pro tuhle mapu znovu, ať získáš propojení pro změněné oblasti.",
+      "jumpsFull": "Skoková propojení na této mapě: {{max}}, víc hra nenačte.",
+      "jumpsNotSaved": "Nav je uložený, ale skoková propojení mapy se nepodařilo aktualizovat ({{reason}}): některá můžou ukazovat na špatné oblasti, dokud se propojení mapy nenajdou znovu.",
+      "jumpsRemoved": "Žádné ze skokových propojení mapy (celkem {{had}}) nesedí na uložený nav, takže soubor {{file}} byl odložen stranou ({{file}}.bak). Najdi skoky pro tuhle mapu znovu.",
       "knowledgeCameIsntNav": "Vzniklé znalosti nejsou pro tenhle nav. Zkus to znovu.",
       "knowledgeNotSaved": "Znalosti se nepodařilo uložit do složky maps ({{reason}}).",
       "label": {
@@ -5239,6 +5275,11 @@
         "edits_one": "{{count}} úprava",
         "edits_few": "{{count}} úpravy",
         "edits_other": "{{count}} úprav",
+        "jumpAdd": "Přidat skokové propojení {{from}} → {{to}}",
+        "jumpDelete": "Smazat skokové propojení {{from}} → {{to}}",
+        "jumpFind_one": "Hledání skoků (nová: {{count}})",
+        "jumpFind_few": "Hledání skoků (nová: {{count}})",
+        "jumpFind_other": "Hledání skoků (nová: {{count}})",
         "link": "Propojit {{first}} a {{second}}",
         "markArea": "Označit oblast {{id}}: {{what}}",
         "markAreas_one": "Označit {{count}} oblast: {{what}}",
@@ -5274,6 +5315,7 @@
       "noAreaNavMay": "V tomto navu není oblast {{id}} (mohla být smazána).",
       "noAreaUnderSpawns": "Pod spawny téhle mapy není žádná oblast, takže se jako hlavní mapa počítá největší propojená část navu.",
       "noFloorFlat": "Podlahu pod tím se nepodařilo najít, takže je to rovné ve výšce, ve které je to nakreslené.",
+      "noJumpLink": "Z oblasti {{from}} do {{to}} nevede žádné skokové propojení (možná bylo smazáno).",
       "noNav": "Tahle mapa ještě nemá soubor navu pro boty. Jednou ji zahraj s boty, hra ho vytvoří, a pak ho tady oprav.",
       "noSize": "Oblast {{id}} nemá žádnou velikost",
       "noSizeHint": "Boti nemůžou stát na oblasti bez šířky. Smaž ji.",
@@ -5299,6 +5341,8 @@
         "angles": "Zjišťování úhlů ke sledování (3 ze 4)",
         "cover": "Zjišťování krytů (2 ze 4)",
         "exposure": "Zjišťování odkrytosti (4 ze 4)",
+        "findJumps": "Zkoušení skoků na mapě {{map}}",
+        "findJumpsDetail": "Vyzkoušeno mezer: {{done}} z {{total}}",
         "loading": "Načítání mapy ({{seconds}} s)",
         "prep": "Příprava skrytého serveru",
         "prepFirst": "Příprava skrytého serveru (poprvé stáhne server od Valve, asi 1 GB)",

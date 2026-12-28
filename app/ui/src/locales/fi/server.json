@@ -1874,6 +1874,13 @@
     "fenceMissing": "Pelin aitausta ei saatu koneelle ({{reason}}), joten palvelimen kansiossa ei tehty mitään. Yritä uudelleen.",
     "unclearAnswer": "Koneen vastaus ei ollut selvä. Yritä uudelleen."
   },
+  "gamevideo": {
+    "badSize": "Valitse resoluutio listasta.",
+    "couldntSave": "Resoluutiota ei voitu tallentaa ({{reason}}).",
+    "macInGame": "Macilla vaihda resoluutio pelin Options › Video -valikossa.",
+    "nextStart": "Tallennettu. Peli on auki, joten se käynnistyy ensi kerralla koossa {{w}} × {{h}}.",
+    "saved": "Tallennettu. Peli käynnistyy ensi kerralla koossa {{w}} × {{h}}."
+  },
   "goldsrc": {
     "sprwrite": {
       "addPicture": "Lisää kuva.",
@@ -2817,9 +2824,13 @@
       "crashedAtStart": "llama-server kaatui käynnistyessään ({{code}}), ennen kuin se kirjoitti mitään. Kopioi diagnostiikka Asetuksista virheraporttia varten.",
       "downloadIsntFileLoner": "Lataus ({{what}}) ei ole se tiedosto, jota Loner-Strike odottaa (se muuttui lähteessä), joten sitä ei säilytetty.",
       "filesMissing": "llama-server ei käynnistynyt: yksi sen tiedostoista puuttuu tai on vioittunut ({{code}}). Virustorjunta on voinut poistaa sen: poista Tekoälykeskustelun malli ja lataa se uudelleen.",
+      "killedOutOfMemory": "Järjestelmä pysäytti llama-serverin ({{code}}), luultavasti koska tietokoneelta loppui muisti. Sulje muita ohjelmia tai valitse Kevyt-malli.",
       "llamaCppDownloadMissing": "llama.cpp-latauksesta puuttuu llama-server.",
+      "missingLibrary": "llama-server ei käynnistynyt: tältä tietokoneelta puuttuu järjestelmäkirjasto {{lib}}. Asenna se järjestelmäsi paketinhallinnalla ja ota sitten Tekoälykeskustelu uudelleen käyttöön.",
+      "missingLibraryPackage": "llama-server ei käynnistynyt: tältä tietokoneelta puuttuu järjestelmäkirjasto {{lib}} (sen paketin nimi on yleensä {{package}}). Asenna se järjestelmäsi paketinhallinnalla ja ota sitten Tekoälykeskustelu uudelleen käyttöön.",
       "outOfMemory": "llama-serveriltä loppui muisti ({{code}}). Sulje muita ohjelmia tai valitse Kevyt-malli.",
-      "stoppedUnexpectedly": "llama-server pysähtyi odottamatta ({{code}})."
+      "stoppedUnexpectedly": "llama-server pysähtyi odottamatta ({{code}}).",
+      "systemTooOld": "llama-server ei käynnistynyt: tämän tietokoneen järjestelmäkirjastot ovat vanhempia kuin se tarvitsee ({{version}}). Päivitä järjestelmä ja ota sitten Tekoälykeskustelu uudelleen käyttöön."
     },
     "smarterChatDoesntRun": "Tekoälykeskustelu ei vielä toimi tämäntyyppisellä tietokoneella.",
     "tooSlowSoAWritten": "Liian hidas, joten käytettäisiin valmista repliikkiä.",
@@ -4979,6 +4990,24 @@
       "waypointTooBig": "Tiedosto on liian suuri ollakseen reittipistetiedosto (enintään 2 MB)."
     },
     "internalError": "Jokin meni vikaan Loner-Striken puolella.",
+    "jumps": {
+      "findStopped": "Hyppyjen etsintä pysähtyi kesken (aika loppui tai toinen työ tarvitsi paikan).",
+      "findTooBig": "Tämä nav-tiedosto on liian suuri tai liian vioittunut hyppyjen etsimiseen.",
+      "why": {
+        "ceiling": "Hyppy osuu matkalla kattoon ja jää lyhyeksi.",
+        "elsewhere": "Hyppy laskeutuu muualle (seinä kääntää sen, tai se menee alastulokohdan ohi).",
+        "noLandingArea": "Alastulo ei ole nav-alueella. Päätä hyppylinkki alueelle, jolla botit kävelevät.",
+        "noRoom": "Pelaaja ei mahdu ponnistuskohtaan (seinä tai matala katto on tiellä).",
+        "noRunUp": "Ponnistuskohtaan ei ole tilaa ottaa vauhtia: sen takana on jotain, tai lattiaa ei ole.",
+        "noTakeoffArea": "Ponnistus ei ole nav-alueella. Aloita hyppylinkki alueelta, jolla botit kävelevät.",
+        "nothingUnder": "Matkalla ei ole mitään, mille laskeutua: hyppy putoaa alastulokohdan ohi.",
+        "sameArea": "Ponnistus ja alastulo ovat samalla alueella: botit kävelevät sen jo.",
+        "tooFar": "Liian kaukana: edes countjump ei ylety alastulokohtaan asti.",
+        "tooTight": "Liian tarkka: se onnistuu täsmälleen oikealta linjalta mutta ei muutaman yksikön päästä sivulta, joten botit hyppäisivät ohi.",
+        "unreliable": "Se onnistuu vain {{wins}} kertaa 10:stä, kun vauhdinotto on vähän pielessä (vaaditaan 8).",
+        "walkable": "Nav-tiedosto yhdistää jo nuo kaksi aluetta, joten peli ei käyttäisi siinä hyppyä."
+      }
+    },
     "mapsource": {
       "couldntMakeTheRemixFolder": "Remiksikansiota ei voitu luoda ({{reason}}).",
       "couldntSaveTheRemix": "Remiksin tallennus epäonnistui ({{reason}}).",
@@ -5040,8 +5069,15 @@
         "markCrouch": "Merkitse kyykkyalueeksi",
         "removeLink": "Poista linkki"
       },
+      "foundJumps": "Hyppyjen etsintä: {{new}} uutta linkkiä; {{there}} oli jo olemassa ja jää ennalleen; {{out}} käsin poistamaasi pysyy poissa.",
       "hidingSpotsWent_one": "{{count}} uuden koon ulkopuolelle jäänyt piilopaikka poistui.",
       "hidingSpotsWent_other": "{{count}} uuden koon ulkopuolelle jäänyttä piilopaikkaa poistui.",
+      "jumpNoShape": "Kartan muotoa ei voitu lukea, joten hyppyjä ei voi kokeilla täällä.",
+      "jumpPointsOff": "Ponnistuksen ja alastulon on oltava pisteitä kartalla.",
+      "jumpsDropped": "{{dropped}}/{{had}} kartan hyppylinkistä ei enää sovi tallennettuun nav-tiedostoon, ja ne poistettiin tiedostosta {{file}} ({{kept}} säilytettiin). Etsi tämän kartan hypyt uudelleen saadaksesi linkit muuttuneille alueille.",
+      "jumpsFull": "Tällä kartalla on {{max}} hyppylinkkiä, eniten mitä peli lukee.",
+      "jumpsNotSaved": "Nav-tiedosto on tallennettu, mutta kartan hyppylinkkejä ei voitu päivittää ({{reason}}): osa voi osoittaa vääriin alueisiin, kunnes kartan linkit etsitään uudelleen.",
+      "jumpsRemoved": "Mikään kartan {{had}} hyppylinkistä ei sovi tallennettuun nav-tiedostoon, joten {{file}} siirrettiin sivuun ({{file}}.bak). Etsi tämän kartan hypyt uudelleen.",
       "knowledgeCameIsntNav": "Syntynyt karttatieto ei ole tälle nav-tiedostolle. Yritä uudelleen.",
       "knowledgeNotSaved": "Karttatietoa ei voitu tallentaa maps-kansioon ({{reason}}).",
       "label": {
@@ -5058,6 +5094,10 @@
         "drop": "Yksisuuntainen pudotus {{first}} → {{second}}",
         "edits_one": "{{count}} muutos",
         "edits_other": "{{count}} muutosta",
+        "jumpAdd": "Hyppylinkin lisäys {{from}} → {{to}}",
+        "jumpDelete": "Hyppylinkin poisto {{from}} → {{to}}",
+        "jumpFind_one": "Hyppyjen etsintä ({{count}} uusi)",
+        "jumpFind_other": "Hyppyjen etsintä ({{count}} uutta)",
         "link": "Linkitys {{first}} ↔ {{second}}",
         "markArea": "Alueen {{id}} merkintä: {{what}}",
         "markAreas_one": "{{count}} alueen merkintä: {{what}}",
@@ -5090,6 +5130,7 @@
       "noAreaNavMay": "Tässä nav-tiedostossa ei ole aluetta {{id}} (se on ehkä poistettu).",
       "noAreaUnderSpawns": "Tämän kartan spawnipisteiden alla ei ole aluetta, joten nav-tiedoston suurin yhtenäinen osa lasketaan pääkartaksi.",
       "noFloorFlat": "Sen alta ei löytynyt lattiaa, joten alue on tasainen siinä korkeudessa, johon piirsit sen.",
+      "noJumpLink": "Alueelta {{from}} alueelle {{to}} ei ole hyppylinkkiä (se on ehkä poistettu).",
       "noNav": "Tällä kartalla ei ole vielä bottien nav-tiedostoa. Pelaa sitä kerran bottien kanssa, niin peli tekee sellaisen, ja korjaa se sitten täällä.",
       "noSize": "Alueella {{id}} ei ole kokoa",
       "noSizeHint": "Botit eivät voi seistä alueella, jolla ei ole leveyttä. Poista se.",
@@ -5115,6 +5156,8 @@
         "angles": "Lasketaan vahdittavia kulmia (3/4)",
         "cover": "Lasketaan suojia (2/4)",
         "exposure": "Lasketaan alttiutta (4/4)",
+        "findJumps": "Kokeillaan hyppyjä kartalla {{map}}",
+        "findJumpsDetail": "{{done}}/{{total}} väliä kokeiltu",
         "loading": "Ladataan karttaa ({{seconds}} s)",
         "prep": "Valmistellaan piilopalvelinta",
         "prepFirst": "Valmistellaan piilopalvelinta (ensimmäisellä kerralla ladataan Valven palvelin, noin 1 GB)",
@@ -5774,7 +5817,7 @@
       "removedAll_one": "Poistettu {{count}} palvelimelta. Se on poissa palvelimen seuraavasta kartasta alkaen.",
       "removedAll_other": "Poistettu {{count}} palvelimelta. Se on poissa kunkin palvelimen seuraavasta kartasta alkaen.",
       "removedSome": "Poistettu {{done}}/{{total}} palvelimelta.",
-      "sentAll_one": "Lähetetty {{count}} palvelimelle. Palvelin lataa sen seuraavasta kartasta alkaen.",
+      "sentAll_one": "Lähetetty {{count}} palvelimelle. Palvelin lataa sen seuraavasta kartastaan alkaen.",
       "sentAll_other": "Lähetetty {{count}} palvelimelle. Palvelimet lataavat sen seuraavasta kartastaan alkaen.",
       "sentSome": "Lähetetty {{done}}/{{total}} palvelimelle."
     },

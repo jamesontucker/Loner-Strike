@@ -1874,6 +1874,13 @@
     "fenceMissing": "Konnte den Zaun des Spiels nicht auf der Maschine einrichten ({{reason}}), deshalb wurde im Ordner des Servers nichts gemacht. Versuch es noch mal.",
     "unclearAnswer": "Die Antwort der Maschine war unklar. Versuch es noch mal."
   },
+  "gamevideo": {
+    "badSize": "Wähl eine Auflösung aus der Liste.",
+    "couldntSave": "Die Auflösung konnte nicht gespeichert werden ({{reason}}).",
+    "macInGame": "Auf einem Mac änderst du die Auflösung im Spiel unter Optionen › Video.",
+    "nextStart": "Gespeichert. Das Spiel ist offen, also startet es beim nächsten Mal mit {{w}} × {{h}}.",
+    "saved": "Gespeichert. Das Spiel startet beim nächsten Mal mit {{w}} × {{h}}."
+  },
   "goldsrc": {
     "sprwrite": {
       "addPicture": "Füg ein Bild hinzu.",
@@ -2817,9 +2824,13 @@
       "crashedAtStart": "llama-server ist beim Start abgestürzt ({{code}}), bevor es etwas geschrieben hat. Kopier die Diagnosedaten aus den Einstellungen für einen Fehlerbericht.",
       "downloadIsntFileLoner": "Der Download von {{what}} ist nicht die Datei, die Loner-Strike erwartet (sie hat sich an der Quelle geändert), deshalb wurde er nicht behalten.",
       "filesMissing": "llama-server konnte nicht starten: eine seiner Dateien fehlt oder ist beschädigt ({{code}}). Vielleicht hat ein Virenscanner sie entfernt: entferne das Modell für KI-Gespräche und lade es neu herunter.",
+      "killedOutOfMemory": "llama-server wurde vom System beendet ({{code}}), wahrscheinlich weil dem Computer der Arbeitsspeicher ausging. Schließ andere Programme oder wähl das Modell „Leicht“.",
       "llamaCppDownloadMissing": "Im Download von llama.cpp fehlt llama-server.",
+      "missingLibrary": "llama-server konnte nicht starten: Diesem Computer fehlt die Systembibliothek {{lib}}. Installier sie mit dem Paketmanager deines Systems und schalte dann KI-Gespräche wieder ein.",
+      "missingLibraryPackage": "llama-server konnte nicht starten: Diesem Computer fehlt die Systembibliothek {{lib}} (ihr Paket heißt meist {{package}}). Installier sie mit dem Paketmanager deines Systems und schalte dann KI-Gespräche wieder ein.",
       "outOfMemory": "llama-server hatte nicht genug Arbeitsspeicher ({{code}}). Schließ andere Programme oder wähl das Modell „Leicht“.",
-      "stoppedUnexpectedly": "llama-server wurde unerwartet beendet ({{code}})."
+      "stoppedUnexpectedly": "llama-server wurde unerwartet beendet ({{code}}).",
+      "systemTooOld": "llama-server konnte nicht starten: Die Systembibliotheken dieses Computers sind älter als nötig ({{version}}). Aktualisier das System und schalte dann KI-Gespräche wieder ein."
     },
     "smarterChatDoesntRun": "KI-Gespräche laufen auf diesem Computertyp noch nicht.",
     "tooSlowSoAWritten": "Zu langsam, also würde eine vorgeschriebene Zeile genommen.",
@@ -3751,7 +3762,7 @@
       "missingFiles_one": "{{count}} Datei, die die Map nutzt, liegt nicht dort, wo das Spiel sucht ({{names}}); sie würde Spielern fehlen. Der Map-Doktor kann sie kopieren oder finden.",
       "missingFiles_other": "{{count}} Dateien, die die Map nutzt, liegen nicht dort, wo das Spiel sucht ({{names}}); sie würden Spielern fehlen. Der Map-Doktor kann sie kopieren oder finden.",
       "missingTextures_one": "{{count}} Textur ist in keiner Texturdatei hier; Spieler würden ein Schachbrettmuster sehen. Behebe das zuerst im Map-Doktor.",
-      "missingTextures_other": "{{count}} Texturen sind in keiner Texturdatei hier; Spieler würden ein Schachbrettmuster sehen. Behebe das zuerst im Map-Doktor.",
+      "missingTextures_other": "{{count}} Texturen sind in keiner Texturdatei hier; Spieler würden ein Schachbrettmuster sehen. Behebe sie zuerst im Map-Doktor.",
       "missingWeapons": "Es nutzt eigene Waffen, die dieses Spiel nicht hat: {{names}}. Hol sie dir aus der Community (Art: Waffen-Studio), um es so zu spielen, wie es gemacht ist.",
       "missingWeaponsAfter": "{{text}} Es nutzt eigene Waffen, die dieses Spiel nicht hat: {{names}}. Hol sie dir aus der Community (Art: Waffen-Studio), um es so zu spielen, wie es gemacht ist.",
       "noFileAppCanInstall": "Auf der Seite ist keine Datei, die die App installieren kann.",
@@ -4979,6 +4990,24 @@
       "waypointTooBig": "Diese Datei ist zu groß für eine Waypoint-Datei (höchstens 2 MB)."
     },
     "internalError": "Bei Loner-Strike ist etwas schiefgelaufen.",
+    "jumps": {
+      "findStopped": "Die Sprungsuche hat aufgehört, bevor sie fertig war (die Zeit lief ab oder ein anderer Job brauchte den Slot).",
+      "findTooBig": "Diese Nav ist zu groß oder zu beschädigt, um nach Sprüngen zu suchen.",
+      "why": {
+        "ceiling": "Der Sprung stößt unterwegs an die Decke und fällt zu kurz.",
+        "elsewhere": "Der Sprung kommt woanders runter (eine Wand lenkt ihn ab, oder er geht über die Landung hinaus).",
+        "noLandingArea": "Die Landung liegt auf keiner Nav-Area. Lass einen Sprung-Link auf einer Area enden, auf der Bots laufen.",
+        "noRoom": "Am Absprung passt kein Spieler hin (eine Wand oder eine niedrige Decke ist im Weg).",
+        "noRunUp": "Für einen Anlauf zum Absprung ist kein Platz: Dahinter ist etwas im Weg oder kein Boden.",
+        "noTakeoffArea": "Der Absprung liegt auf keiner Nav-Area. Lass einen Sprung-Link auf einer Area starten, auf der Bots laufen.",
+        "nothingUnder": "Unterwegs gibt es nichts zum Landen: Der Sprung fällt an der Landung vorbei.",
+        "sameArea": "Absprung und Landung liegen auf derselben Area: Da laufen Bots schon.",
+        "tooFar": "Zu weit: Selbst ein Countjump kommt vor der Landung runter.",
+        "tooTight": "Zu knapp: Er landet von genau der Linie, aber nicht ein paar Units daneben, also würden Bots ihn verfehlen.",
+        "unreliable": "Er landet nur {{wins}} von 10 Mal, wenn der Anlauf leicht verschoben ist (er braucht 8).",
+        "walkable": "Die Nav verbindet diese beiden Areas schon, also würde das Spiel dort keinen Sprung nutzen."
+      }
+    },
     "mapsource": {
       "couldntMakeTheRemixFolder": "Konnte den Remix-Ordner nicht anlegen ({{reason}}).",
       "couldntSaveTheRemix": "Konnte den Remix nicht speichern ({{reason}}).",
@@ -5040,8 +5069,15 @@
         "markCrouch": "Als Ducken markieren",
         "removeLink": "Verbindung entfernen"
       },
+      "foundJumps": "Sprünge finden: {{new}} neue Links; {{there}} waren schon da und bleiben, wie sie sind; {{out}}, die du von Hand gelöscht hast, bleiben draußen.",
       "hidingSpotsWent_one": "{{count}} Versteck außerhalb der neuen Größe wurde entfernt.",
       "hidingSpotsWent_other": "{{count}} Verstecke außerhalb der neuen Größe wurden entfernt.",
+      "jumpNoShape": "Die Form der Map konnte nicht gelesen werden, also lassen sich hier keine Sprünge ausprobieren.",
+      "jumpPointsOff": "Absprung und Landung müssen Punkte in der Map sein.",
+      "jumpsDropped": "{{dropped}} der {{had}} Sprung-Links der Map passen nicht mehr zur gespeicherten Nav und wurden aus {{file}} entfernt ({{kept}} behalten). Such erneut Sprünge für diese Map, um Links für die geänderten Areas zu bekommen.",
+      "jumpsFull": "Diese Map hat {{max}} Sprung-Links, mehr liest das Spiel nicht.",
+      "jumpsNotSaved": "Die Nav ist gespeichert, aber die Sprung-Links der Map konnten nicht aktualisiert werden ({{reason}}): Manche zeigen vielleicht auf die falschen Areas, bis die Links der Map neu gefunden werden.",
+      "jumpsRemoved": "Keiner der {{had}} Sprung-Links der Map passt zur gespeicherten Nav, also wurde {{file}} beiseitegelegt ({{file}}.bak). Such erneut Sprünge für diese Map.",
       "knowledgeCameIsntNav": "Das erzeugte Wissen passt nicht zu dieser Nav. Versuch es nochmal.",
       "knowledgeNotSaved": "Das Map-Wissen ließ sich nicht im maps-Ordner speichern ({{reason}}).",
       "label": {
@@ -5058,6 +5094,10 @@
         "drop": "Einbahn-Drop von {{first}} nach {{second}}",
         "edits_one": "{{count}} Änderung",
         "edits_other": "{{count}} Änderungen",
+        "jumpAdd": "Sprung-Link {{from}} → {{to}} hinzufügen",
+        "jumpDelete": "Sprung-Link {{from}} → {{to}} löschen",
+        "jumpFind_one": "Sprünge finden ({{count}} neu)",
+        "jumpFind_other": "Sprünge finden ({{count}} neu)",
         "link": "{{first}} und {{second}} verbinden",
         "markArea": "Area {{id}} markieren: {{what}}",
         "markAreas_one": "{{count}} Area markieren: {{what}}",
@@ -5090,6 +5130,7 @@
       "noAreaNavMay": "In dieser Nav gibt es keine Area {{id}} (vielleicht wurde sie gelöscht).",
       "noAreaUnderSpawns": "Unter den Spawnpunkten dieser Map liegt keine Area, deshalb zählt der größte zusammenhängende Teil der Nav als Haupt-Map.",
       "noFloorFlat": "Konnte den Boden darunter nicht finden, deshalb liegt die Area flach auf der Höhe, auf der du sie gezeichnet hast.",
+      "noJumpLink": "Es gibt keinen Sprung-Link von Area {{from}} zu {{to}} (er wurde vielleicht gelöscht).",
       "noNav": "Diese Map hat noch keine Bot-Nav-Datei. Spiel sie einmal mit Bots, damit das Spiel eine erstellt, und repariere sie dann hier.",
       "noSize": "Area {{id}} hat keine Größe",
       "noSizeHint": "Bots können nicht auf einer Area ohne Breite stehen. Lösch sie.",
@@ -5115,6 +5156,8 @@
         "angles": "Winkel zum Beobachten werden ermittelt (3 von 4)",
         "cover": "Deckung wird ermittelt (2 von 4)",
         "exposure": "Offene Stellen werden ermittelt (4 von 4)",
+        "findJumps": "Sprünge auf {{map}} werden ausprobiert",
+        "findJumpsDetail": "{{done}} von {{total}} Lücken ausprobiert",
         "loading": "Map wird geladen ({{seconds}} s)",
         "prep": "Versteckter Server wird vorbereitet",
         "prepFirst": "Versteckter Server wird vorbereitet (lädt beim ersten Mal Valves Server herunter, etwa 1 GB)",

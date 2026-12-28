@@ -1874,6 +1874,13 @@
     "fenceMissing": "Oyunun hasarını maşına qoymaq alınmadı ({{reason}}), ona görə serverin qovluğunda heç nə edilmədi. Yenidən cəhd edin.",
     "unclearAnswer": "Maşının cavabı aydın deyildi. Yenidən cəhd edin."
   },
+  "gamevideo": {
+    "badSize": "Siyahıdan ekran ölçüsü seçin.",
+    "couldntSave": "Ekran ölçüsünü yadda saxlamaq alınmadı ({{reason}}).",
+    "macInGame": "Mac-da ekran ölçüsünü oyunun «Options › Video» bölməsində dəyişin.",
+    "nextStart": "Yadda saxlanıldı. Oyun açıqdır, ona görə növbəti dəfə {{w}} × {{h}} ölçüsündə başlayacaq.",
+    "saved": "Yadda saxlanıldı. Oyun növbəti dəfə {{w}} × {{h}} ölçüsündə başlayacaq."
+  },
   "goldsrc": {
     "sprwrite": {
       "addPicture": "Şəkil əlavə edin.",
@@ -2817,9 +2824,13 @@
       "crashedAtStart": "llama-server başlayarkən, heç nə yazmamış çökdü ({{code}}). Xəta hesabatı üçün «Ayarlar» bölməsindən diaqnostikanı kopyalayın.",
       "downloadIsntFileLoner": "Endirilən {{what}} Loner-Strike-ın gözlədiyi fayl deyil (mənbədə dəyişib), ona görə saxlanmadı.",
       "filesMissing": "llama-server başlaya bilmədi: fayllarından biri yoxdur və ya zədələnib ({{code}}). Onu antivirus silmiş ola bilər: «AI ilə söhbət» modelini silib yenidən endirin.",
+      "killedOutOfMemory": "llama-server sistem tərəfindən dayandırıldı ({{code}}), çox güman ki, kompüterin yaddaşı çatmadı. Başqa proqramları bağlayın və ya «Yüngül» modeli seçin.",
       "llamaCppDownloadMissing": "llama.cpp endirməsində llama-server yoxdur.",
+      "missingLibrary": "llama-server başlamadı: bu kompüterdə {{lib}} sistem kitabxanası yoxdur. Onu sistemin paket meneceri ilə quraşdırın, sonra «AI ilə söhbət» funksiyasını yenidən açın.",
+      "missingLibraryPackage": "llama-server başlamadı: bu kompüterdə {{lib}} sistem kitabxanası yoxdur (paketi adətən {{package}} adlanır). Onu sistemin paket meneceri ilə quraşdırın, sonra «AI ilə söhbət» funksiyasını yenidən açın.",
       "outOfMemory": "llama-server-in yaddaşı çatmadı ({{code}}). Başqa proqramları bağlayın və ya «Yüngül» modeli seçin.",
-      "stoppedUnexpectedly": "llama-server gözlənilmədən dayandı ({{code}})."
+      "stoppedUnexpectedly": "llama-server gözlənilmədən dayandı ({{code}}).",
+      "systemTooOld": "llama-server başlamadı: bu kompüterin sistem kitabxanaları onun tələb etdiyindən köhnədir ({{version}}). Sistemi yeniləyin, sonra «AI ilə söhbət» funksiyasını yenidən açın."
     },
     "smarterChatDoesntRun": "«AI ilə söhbət» bu növ kompüterdə hələ işləmir.",
     "tooSlowSoAWritten": "Çox yavaşdır, ona görə hazır yazılmış sətir işlədiləcək.",
@@ -4979,6 +4990,24 @@
       "waypointTooBig": "Bu fayl waypoint faylı olmaq üçün çox böyükdür (ən çoxu 2 MB)."
     },
     "internalError": "Loner-Strike tərəfində nəsə səhv getdi.",
+    "jumps": {
+      "findStopped": "Tullanmaları tapmaq bitmədən dayandı (vaxt bitdi və ya slot başqa işə lazım oldu).",
+      "findTooBig": "Bu nav tullanma axtarmaq üçün çox böyük və ya çox zədəlidir.",
+      "why": {
+        "ceiling": "Tullanma yolda tavana dəyir və çatmadan düşür.",
+        "elsewhere": "Tullanma başqa yerə düşür (divar onu döndərir və ya eniş yerini keçir).",
+        "noLandingArea": "Eniş yeri nav zonasında deyil. Tullanma əlaqəsini botların yeridiyi zonada bitirin.",
+        "noRoom": "Təkan nöqtəsində oyunçu yerləşmir (divar və ya alçaq tavan mane olur).",
+        "noRunUp": "Təkan nöqtəsinə qaçış üçün yer yoxdur: arxasında nəsə var və ya döşəmə yoxdur.",
+        "noTakeoffArea": "Təkan nöqtəsi nav zonasında deyil. Tullanma əlaqəsini botların yeridiyi zonada başladın.",
+        "nothingUnder": "Yol boyu düşmək üçün heç nə yoxdur: tullanma eniş yerinin yanından keçib aşağı düşür.",
+        "sameArea": "Təkan nöqtəsi və eniş yeri eyni zonadadır: botlar ora onsuz da yeriyir.",
+        "tooFar": "Çox uzaqdır: hətta count jump da eniş yerinə çatmır.",
+        "tooTight": "Çox dardır: dəqiq xətdən düşür, amma bir neçə vahid yandan yox, ona görə botlar səhv edərdi.",
+        "unreliable": "Qaçış bir az əyri olanda 10 dəfədən yalnız {{wins}} dəfə yerə düşür (8 lazımdır).",
+        "walkable": "Nav bu iki zonanı artıq birləşdirir, ona görə oyun orada tullanma işlətməzdi."
+      }
+    },
     "mapsource": {
       "couldntMakeTheRemixFolder": "Remiks qovluğunu yaratmaq alınmadı ({{reason}}).",
       "couldntSaveTheRemix": "Remiksi yadda saxlamaq alınmadı ({{reason}}).",
@@ -5040,8 +5069,15 @@
         "markCrouch": "Çömbəlmə kimi işarələ",
         "removeLink": "Əlaqəni sil"
       },
+      "foundJumps": "Tullanmaları tap: {{new}} yeni əlaqə; {{there}} əlaqə artıq var idi və olduğu kimi qalır; əllə sildiyiniz {{out}} əlaqə silinmiş qalır.",
       "hidingSpotsWent_one": "Yeni ölçüdən kənarda qalan {{count}} gizlənmə nöqtəsi silindi.",
       "hidingSpotsWent_other": "Yeni ölçüdən kənarda qalan {{count}} gizlənmə nöqtəsi silindi.",
+      "jumpNoShape": "Xəritənin forması oxunmadı, ona görə burada tullanmaları sınamaq olmur.",
+      "jumpPointsOff": "Təkan nöqtəsi və eniş yeri xəritənin içində nöqtələr olmalıdır.",
+      "jumpsDropped": "Xəritənin {{had}} tullanma əlaqəsindən {{dropped}} əlaqə yadda saxlanılmış nav-a artıq uyğun gəlmir və {{file}} faylından çıxarıldı ({{kept}} əlaqə saxlanıldı). Dəyişmiş zonalar üçün əlaqə almaq üçün bu xəritə üçün tullanmaları yenidən tapın.",
+      "jumpsFull": "Bu xəritədə {{max}} tullanma əlaqəsi var, oyunun oxuduğu maksimum budur.",
+      "jumpsNotSaved": "Nav yadda saxlanıldı, amma xəritənin tullanma əlaqələrini yeniləmək alınmadı ({{reason}}): xəritənin əlaqələri yenidən tapılana qədər bəziləri səhv zonalara işarə edə bilər.",
+      "jumpsRemoved": "Xəritənin {{had}} tullanma əlaqəsindən heç biri yadda saxlanılmış nav-a uyğun gəlmir, ona görə {{file}} faylı kənara qoyuldu ({{file}}.bak). Bu xəritə üçün tullanmaları yenidən tapın.",
       "knowledgeCameIsntNav": "Çıxan bilik bu nav üçün deyil. Yenidən cəhd edin.",
       "knowledgeNotSaved": "Biliyi maps qovluğunda yadda saxlamaq alınmadı ({{reason}}).",
       "label": {
@@ -5058,6 +5094,10 @@
         "drop": "{{first}} zonasından {{second}} zonasına birtərəfli düşmə",
         "edits_one": "{{count}} redaktə",
         "edits_other": "{{count}} redaktə",
+        "jumpAdd": "Tullanma əlaqəsi əlavə et: {{from}} → {{to}}",
+        "jumpDelete": "Tullanma əlaqəsini sil: {{from}} → {{to}}",
+        "jumpFind_one": "Tullanmaları tap ({{count}} yeni)",
+        "jumpFind_other": "Tullanmaları tap ({{count}} yeni)",
         "link": "{{first}} və {{second}} zonalarını birləşdir",
         "markArea": "{{id}} zonasını işarələ: {{what}}",
         "markAreas_one": "{{count}} zonanı işarələ: {{what}}",
@@ -5090,6 +5130,7 @@
       "noAreaNavMay": "Bu nav-da {{id}} zonası yoxdur (silinmiş ola bilər).",
       "noAreaUnderSpawns": "Bu xəritənin spawn nöqtələrinin altında zona yoxdur, ona görə nav-ın ən böyük bağlı hissəsi əsas xəritə sayılır.",
       "noFloorFlat": "Altında döşəmə tapılmadı, ona görə zona onu çəkdiyiniz hündürlükdə düz qalır.",
+      "noJumpLink": "{{from}} zonasından {{to}} zonasına tullanma əlaqəsi yoxdur (silinmiş ola bilər).",
       "noNav": "Bu xəritənin hələ bot nav faylı yoxdur. Onu bir dəfə botlarla oynayın, oyun nav yaradacaq, sonra onu burada düzəldin.",
       "noSize": "{{id}} zonasının ölçüsü yoxdur",
       "noSizeHint": "Botlar eni olmayan zonada dura bilmir. Onu silin.",
@@ -5115,6 +5156,8 @@
         "angles": "İzlənəcək bucaqlar hesablanır (3/4)",
         "cover": "Sipərlər hesablanır (2/4)",
         "exposure": "Açıqda qalma hesablanır (4/4)",
+        "findJumps": "{{map}} xəritəsində tullanmalar sınanır",
+        "findJumpsDetail": "{{total}} boşluqdan {{done}} boşluq sınanıb",
         "loading": "Xəritə yüklənir ({{seconds}} s)",
         "prep": "Gizli server hazırlanır",
         "prepFirst": "Gizli server hazırlanır (ilk dəfə Valve-in serverini endirir, təxminən 1 GB)",

@@ -490,7 +490,7 @@
         "untraded_one": "{{count}} de tes morts n'a pas été tradée la dernière fois.",
         "untraded_other": "{{count}} de tes morts n'ont pas été tradées la dernière fois.",
         "wentKd": "{{name}} a fini à {{k}}-{{d}} la dernière fois.",
-        "wonCt": "Rounds CT gagnés la dernière fois : {{won}} sur {{of}}. À toi de conclure.",
+        "wonCt": "Rounds CT gagnés la dernière fois : {{won}} sur {{of}}. À toi de les plier.",
         "wonOpenings": "Duels d'ouverture gagnés par {{name}} la dernière fois : {{won}}. À garder.",
         "wonT": "Rounds T gagnés la dernière fois : {{won}} sur {{of}}. Pose la bombe."
       }
@@ -1874,6 +1874,13 @@
     "fenceMissing": "Impossible de mettre en place le bac à sable du jeu sur la machine ({{reason}}), donc rien n'a été fait dans le dossier du serveur. Réessaie.",
     "unclearAnswer": "La réponse de la machine n'était pas claire. Réessaie."
   },
+  "gamevideo": {
+    "badSize": "Choisis une résolution dans la liste.",
+    "couldntSave": "Impossible d'enregistrer la résolution ({{reason}}).",
+    "macInGame": "Sur Mac, change la résolution dans Options › Vidéo dans le jeu.",
+    "nextStart": "Enregistré. Le jeu est ouvert, donc il se lancera en {{w}} × {{h}} la prochaine fois.",
+    "saved": "Enregistré. Le jeu se lancera en {{w}} × {{h}} la prochaine fois."
+  },
   "goldsrc": {
     "sprwrite": {
       "addPicture": "Ajoute une image.",
@@ -2817,9 +2824,13 @@
       "crashedAtStart": "llama-server a planté au démarrage ({{code}}), avant d'écrire quoi que ce soit. Copie le diagnostic depuis « Paramètres » pour un rapport de bug.",
       "downloadIsntFileLoner": "Le téléchargement de {{what}} n'est pas le fichier attendu par Loner-Strike (il a changé à la source), il n'a donc pas été conservé.",
       "filesMissing": "llama-server n'a pas pu démarrer : un de ses fichiers manque ou est endommagé ({{code}}). Un antivirus l'a peut-être supprimé : retire le modèle de la Conversation IA et retélécharge-le.",
+      "killedOutOfMemory": "llama-server a été arrêté par le système ({{code}}), très probablement parce que l'ordinateur n'avait plus assez de mémoire. Ferme d'autres programmes, ou choisis le modèle Léger.",
       "llamaCppDownloadMissing": "Il manque llama-server dans le téléchargement de llama.cpp.",
+      "missingLibrary": "llama-server n'a pas pu démarrer : cet ordinateur n'a pas la bibliothèque système {{lib}}. Installe-la avec le gestionnaire de paquets de ton système, puis réactive la Conversation IA.",
+      "missingLibraryPackage": "llama-server n'a pas pu démarrer : cet ordinateur n'a pas la bibliothèque système {{lib}} (son paquet s'appelle en général {{package}}). Installe-la avec le gestionnaire de paquets de ton système, puis réactive la Conversation IA.",
       "outOfMemory": "llama-server n'a plus assez de mémoire ({{code}}). Ferme d'autres programmes, ou choisis le modèle Léger.",
-      "stoppedUnexpectedly": "llama-server s'est arrêté de façon inattendue ({{code}})."
+      "stoppedUnexpectedly": "llama-server s'est arrêté de façon inattendue ({{code}}).",
+      "systemTooOld": "llama-server n'a pas pu démarrer : les bibliothèques système de cet ordinateur sont plus anciennes que ce qu'il lui faut ({{version}}). Mets le système à jour, puis réactive la Conversation IA."
     },
     "smarterChatDoesntRun": "La Conversation IA ne tourne pas encore sur ce type d'ordinateur.",
     "tooSlowSoAWritten": "Trop lent : une réplique écrite serait utilisée.",
@@ -4979,6 +4990,24 @@
       "waypointTooBig": "Ce fichier est trop gros pour être un fichier de waypoints (2 Mo maximum)."
     },
     "internalError": "Quelque chose s'est mal passé du côté de Loner-Strike.",
+    "jumps": {
+      "findStopped": "La recherche de sauts s'est arrêtée avant la fin (plus de temps, ou une autre tâche avait besoin de la place).",
+      "findTooBig": "Cette nav est trop grande ou trop abîmée pour y chercher des sauts.",
+      "why": {
+        "ceiling": "Le saut touche le plafond en route et retombe trop court.",
+        "elsewhere": "Le saut retombe ailleurs (un mur le dévie, ou il dépasse l'arrivée).",
+        "noLandingArea": "L'arrivée n'est pas sur une zone de nav. Termine un lien de saut sur une zone où les bots marchent.",
+        "noRoom": "Un joueur ne tient pas au départ (un mur ou un plafond bas gêne).",
+        "noRunUp": "Pas de place pour prendre de l'élan jusqu'au départ : quelque chose est derrière, ou il n'y a pas de sol.",
+        "noTakeoffArea": "Le départ n'est pas sur une zone de nav. Commence un lien de saut sur une zone où les bots marchent.",
+        "nothingUnder": "Il n'y a rien où atterrir en chemin : le saut tombe au-delà de l'arrivée.",
+        "sameArea": "Le départ et l'arrivée sont sur la même zone : les bots y marchent déjà.",
+        "tooFar": "Trop loin : même un countjump retombe avant l'arrivée.",
+        "tooTight": "Trop juste : il atterrit depuis la ligne exacte, mais pas en partant à quelques unités sur le côté, donc les bots le rateraient.",
+        "unreliable": "Il n'atterrit que {{wins}} fois sur 10 quand l'élan est un peu décalé (il en faut 8).",
+        "walkable": "La nav relie déjà ces deux zones, donc le jeu n'utiliserait pas de saut ici."
+      }
+    },
     "mapsource": {
       "couldntMakeTheRemixFolder": "Impossible de créer le dossier du remix ({{reason}}).",
       "couldntSaveTheRemix": "Impossible d'enregistrer le remix ({{reason}}).",
@@ -5040,8 +5069,15 @@
         "markCrouch": "La marquer « Accroupi »",
         "removeLink": "Retirer le lien"
       },
+      "foundJumps": "Recherche de sauts : {{new}} nouveaux liens ; {{there}} étaient déjà là et restent comme ils sont ; {{out}} que tu as supprimés à la main restent retirés.",
       "hidingSpotsWent_one": "{{count}} cachette en dehors de la nouvelle taille a été retirée.",
       "hidingSpotsWent_other": "{{count}} cachettes en dehors de la nouvelle taille ont été retirées.",
+      "jumpNoShape": "La forme de la map n'a pas pu être lue, donc on ne peut pas essayer de sauts ici.",
+      "jumpPointsOff": "Le départ et l'arrivée doivent être des points dans la map.",
+      "jumpsDropped": "{{dropped}} des {{had}} liens de saut de la map ne correspondent plus à la nav enregistrée et ont été retirés de {{file}} ({{kept}} gardés). Relance la recherche de sauts de cette map pour avoir des liens pour les zones modifiées.",
+      "jumpsFull": "Cette map a {{max}} liens de saut, le maximum que le jeu lit.",
+      "jumpsNotSaved": "La nav est enregistrée, mais les liens de saut de la map n'ont pas pu être mis à jour ({{reason}}) : certains peuvent pointer vers les mauvaises zones jusqu'à ce que les liens de la map soient recherchés à nouveau.",
+      "jumpsRemoved": "Aucun des {{had}} liens de saut de la map ne correspond à la nav enregistrée, donc {{file}} a été mis de côté ({{file}}.bak). Relance la recherche de sauts de cette map.",
       "knowledgeCameIsntNav": "La connaissance obtenue ne correspond pas à cette nav. Réessaie.",
       "knowledgeNotSaved": "La connaissance n'a pas pu être enregistrée dans le dossier maps ({{reason}}).",
       "label": {
@@ -5058,6 +5094,10 @@
         "drop": "Chute à sens unique de {{first}} vers {{second}}",
         "edits_one": "{{count}} modification",
         "edits_other": "{{count}} modifications",
+        "jumpAdd": "Ajouter le lien de saut {{from}} → {{to}}",
+        "jumpDelete": "Supprimer le lien de saut {{from}} → {{to}}",
+        "jumpFind_one": "Trouver les sauts ({{count}} nouveau)",
+        "jumpFind_other": "Trouver les sauts ({{count}} nouveaux)",
         "link": "Lier {{first}} et {{second}}",
         "markArea": "Marquer la zone {{id}} : {{what}}",
         "markAreas_one": "Marquer {{count}} zone : {{what}}",
@@ -5090,6 +5130,7 @@
       "noAreaNavMay": "Il n'y a pas de zone {{id}} dans cette nav (elle a peut-être été supprimée).",
       "noAreaUnderSpawns": "Aucune zone ne se trouve sous les points de spawn de cette map : la plus grande partie connectée de la nav compte donc comme map principale.",
       "noFloorFlat": "Impossible de trouver le sol en dessous : la zone reste donc plate, à la hauteur où tu l'as dessinée.",
+      "noJumpLink": "Il n'y a pas de lien de saut de la zone {{from}} à la zone {{to}} (il a peut-être été supprimé).",
       "noNav": "Cette map n'a pas encore de fichier nav pour les bots. Joue-la une fois avec des bots pour que le jeu en crée un, puis corrige-le ici.",
       "noSize": "La zone {{id}} n'a pas de taille",
       "noSizeHint": "Les bots ne peuvent pas se tenir sur une zone sans largeur. Supprime-la.",
@@ -5115,6 +5156,8 @@
         "angles": "Calcul des angles à surveiller (3 sur 4)",
         "cover": "Calcul des couvertures (2 sur 4)",
         "exposure": "Calcul de l'exposition (4 sur 4)",
+        "findJumps": "Essai des sauts sur {{map}}",
+        "findJumpsDetail": "{{done}} trous essayés sur {{total}}",
         "loading": "Chargement de la map ({{seconds}} s)",
         "prep": "Préparation d'un serveur caché",
         "prepFirst": "Préparation d'un serveur caché (télécharge le serveur de Valve la première fois, environ 1 Go)",

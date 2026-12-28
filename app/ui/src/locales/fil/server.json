@@ -1874,6 +1874,13 @@
     "fenceMissing": "Hindi mailagay ang bakod ng game sa machine ({{reason}}), kaya walang ginawa sa folder ng server. Subukan ulit.",
     "unclearAnswer": "Hindi malinaw ang sagot ng machine. Subukan ulit."
   },
+  "gamevideo": {
+    "badSize": "Pumili ng resolution mula sa listahan.",
+    "couldntSave": "Hindi ma-save ang resolution ({{reason}}).",
+    "macInGame": "Sa Mac, palitan ang resolution sa Options › Video ng game.",
+    "nextStart": "Na-save. Bukas ang game, kaya magsisimula ito sa {{w}} × {{h}} sa susunod.",
+    "saved": "Na-save. Magsisimula ang game sa {{w}} × {{h}} sa susunod."
+  },
   "goldsrc": {
     "sprwrite": {
       "addPicture": "Magdagdag ng larawan.",
@@ -2817,9 +2824,13 @@
       "crashedAtStart": "Nag-crash ang llama-server habang nagsisimula ({{code}}), bago pa ito makapagsulat ng kahit ano. Kopyahin ang diagnostics mula sa Settings para sa bug report.",
       "downloadIsntFileLoner": "Hindi ang file na inaasahan ng Loner-Strike ang download ng {{what}} (nagbago ito sa pinagmulan), kaya hindi ito itinabi.",
       "filesMissing": "Hindi makapagsimula ang llama-server: nawawala o sira ang isa sa mga file nito ({{code}}). Baka inalis ito ng antivirus: alisin ang model ng Usapang AI at i-download ulit.",
+      "killedOutOfMemory": "Pinahinto ng system ang llama-server ({{code}}), malamang dahil naubusan ng memory ang computer. Isara ang ibang program, o piliin ang model na “Magaan”.",
       "llamaCppDownloadMissing": "Walang llama-server ang download ng llama.cpp.",
+      "missingLibrary": "Hindi makapagsimula ang llama-server: wala sa computer na ito ang system library na {{lib}}. I-install ito gamit ang package manager ng system mo, tapos i-on ulit ang Usapang AI.",
+      "missingLibraryPackage": "Hindi makapagsimula ang llama-server: wala sa computer na ito ang system library na {{lib}} (karaniwang {{package}} ang pangalan ng package nito). I-install ito gamit ang package manager ng system mo, tapos i-on ulit ang Usapang AI.",
       "outOfMemory": "Naubusan ng memory ang llama-server ({{code}}). Isara ang ibang program, o piliin ang model na “Magaan”.",
-      "stoppedUnexpectedly": "Biglang huminto ang llama-server ({{code}})."
+      "stoppedUnexpectedly": "Biglang huminto ang llama-server ({{code}}).",
+      "systemTooOld": "Hindi makapagsimula ang llama-server: mas luma ang mga system library ng computer na ito kaysa sa kailangan nito ({{version}}). I-update ang system, tapos i-on ulit ang Usapang AI."
     },
     "smarterChatDoesntRun": "Hindi pa tumatakbo ang Usapang AI sa ganitong klase ng computer.",
     "tooSlowSoAWritten": "Masyadong mabagal, kaya nakasulat na linya ang gagamitin.",
@@ -4979,6 +4990,24 @@
       "waypointTooBig": "Masyadong malaki ang file na iyan para maging waypoint file (hanggang 2 MB lang)."
     },
     "internalError": "May nagka-problema sa panig ng Loner-Strike.",
+    "jumps": {
+      "findStopped": "Huminto ang paghahanap ng mga talon bago matapos (naubusan ng oras o kinailangan ng ibang trabaho ang slot).",
+      "findTooBig": "Masyadong malaki o masyadong sira ang nav na ito para hanapan ng mga talon.",
+      "why": {
+        "ceiling": "Tumatama sa kisame ang talon habang nasa ere at kumukulang.",
+        "elsewhere": "Sa ibang lugar bumababa ang talon (may pader na lumiliko dito, o lumalampas ito sa landing).",
+        "noLandingArea": "Wala sa nav area ang landing. Tapusin ang jump link sa area na nilalakaran ng mga bot.",
+        "noRoom": "Hindi kasya ang player sa takeoff (may pader o mababang kisame na nakaharang).",
+        "noRunUp": "Walang espasyo para sa run-up papunta sa takeoff: may nakaharang sa likod nito, o walang sahig.",
+        "noTakeoffArea": "Wala sa nav area ang takeoff. Simulan ang jump link sa area na nilalakaran ng mga bot.",
+        "nothingUnder": "Walang malalapagan sa daan: lumalampas ang talon sa landing at nahuhulog.",
+        "sameArea": "Nasa iisang area ang takeoff at landing: nilalakaran na iyon ng mga bot.",
+        "tooFar": "Masyadong malayo: kahit count jump ay kumukulang bago ang landing.",
+        "tooTight": "Masyadong masikip: lumalapag ito mula sa eksaktong linya pero hindi mula sa ilang unit sa gilid, kaya sasablay ang mga bot.",
+        "unreliable": "{{wins}} sa 10 beses lang ito lumalapag kapag medyo mali ang run-up (kailangan ng 8).",
+        "walkable": "Magkadugtong na sa nav ang dalawang area na iyon, kaya hindi gagamit ng talon doon ang game."
+      }
+    },
     "mapsource": {
       "couldntMakeTheRemixFolder": "Hindi magawa ang remix folder ({{reason}}).",
       "couldntSaveTheRemix": "Hindi ma-save ang remix ({{reason}}).",
@@ -5040,8 +5069,15 @@
         "markCrouch": "Markahan itong crouch",
         "removeLink": "Alisin ang link"
       },
+      "foundJumps": "Paghahanap ng talon: {{new}} bagong link; {{there}} ang nandoon na at hindi ginalaw; {{out}} na dinelete mo nang mano-mano ang mananatiling wala.",
       "hidingSpotsWent_one": "Nawala ang {{count}} hiding spot na nasa labas ng bagong laki.",
       "hidingSpotsWent_other": "Nawala ang {{count}} hiding spot na nasa labas ng bagong laki.",
+      "jumpNoShape": "Hindi mabasa ang hugis ng map, kaya hindi masusubukan ang mga talon dito.",
+      "jumpPointsOff": "Kailangang mga punto sa loob ng map ang takeoff at landing.",
+      "jumpsDropped": "{{dropped}} sa {{had}} na jump link ng map ang hindi na tugma sa na-save na nav at inalis sa {{file}} ({{kept}} ang itinabi). Hanapin ulit ang mga talon sa map na ito para magkaroon ng link ang mga binagong area.",
+      "jumpsFull": "May {{max}} jump link na ang map na ito, ang pinakamaraming binabasa ng game.",
+      "jumpsNotSaved": "Na-save ang nav, pero hindi ma-update ang mga jump link ng map ({{reason}}): baka may ilang nakaturo sa maling area hanggang hanapin ulit ang mga link ng map.",
+      "jumpsRemoved": "Wala sa {{had}} na jump link ng map ang tugma sa na-save na nav, kaya itinabi ang {{file}} ({{file}}.bak). Hanapin ulit ang mga talon sa map na ito.",
       "knowledgeCameIsntNav": "Hindi para sa nav na ito ang lumabas na knowledge. Subukan ulit.",
       "knowledgeNotSaved": "Hindi ma-save ang kaalaman ng bot sa maps folder ({{reason}}).",
       "label": {
@@ -5058,6 +5094,10 @@
         "drop": "One-way na hulugan mula {{first}} papunta {{second}}",
         "edits_one": "{{count}} edit",
         "edits_other": "{{count}} edit",
+        "jumpAdd": "Idagdag ang jump link na {{from}} → {{to}}",
+        "jumpDelete": "I-delete ang jump link na {{from}} → {{to}}",
+        "jumpFind_one": "Hanapin ang mga talon ({{count}} bago)",
+        "jumpFind_other": "Hanapin ang mga talon ({{count}} bago)",
         "link": "I-link ang {{first}} at {{second}}",
         "markArea": "Markahan ang area {{id}}: {{what}}",
         "markAreas_one": "Markahan ang {{count}} area: {{what}}",
@@ -5090,6 +5130,7 @@
       "noAreaNavMay": "Walang area {{id}} sa nav na ito (baka na-delete ito).",
       "noAreaUnderSpawns": "Walang area sa ilalim ng mga spawn point ng map na ito, kaya ang pinakamalaking magkakadugtong na bahagi ng nav ang itinuturing na main map.",
       "noFloorFlat": "Hindi mahanap ang sahig sa ilalim nito, kaya patag ang area sa taas kung saan mo ito iginuhit.",
+      "noJumpLink": "Walang jump link mula sa area {{from}} papunta sa {{to}} (baka na-delete na ito).",
       "noNav": "Wala pang bot nav file ang map na ito. Laruin ito kasama ang mga bot nang isang beses at gagawa ang game, tapos ayusin ito rito.",
       "noSize": "Walang laki ang area {{id}}",
       "noSizeHint": "Hindi makakatayo ang mga bot sa area na walang lapad. I-delete ito.",
@@ -5115,6 +5156,8 @@
         "angles": "Inaalam ang mga anggulong babantayan (3 sa 4)",
         "cover": "Inaalam ang cover (2 sa 4)",
         "exposure": "Inaalam ang exposure (4 sa 4)",
+        "findJumps": "Sinusubukan ang mga talon sa {{map}}",
+        "findJumpsDetail": "{{done}} sa {{total}} na puwang ang nasubukan",
         "loading": "Nilo-load ang map ({{seconds}} s)",
         "prep": "Inihahanda ang nakatagong server",
         "prepFirst": "Inihahanda ang nakatagong server (dina-download ang server ng Valve sa unang beses, mga 1 GB)",

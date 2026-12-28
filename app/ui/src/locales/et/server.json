@@ -1874,6 +1874,13 @@
     "fenceMissing": "Mängu piirangu seadmine masinas ebaõnnestus ({{reason}}), seega serveri kaustas midagi ei tehtud. Proovi uuesti.",
     "unclearAnswer": "Masina vastus polnud selge. Proovi uuesti."
   },
+  "gamevideo": {
+    "badSize": "Vali eraldusvõime loendist.",
+    "couldntSave": "Eraldusvõime salvestamine ebaõnnestus ({{reason}}).",
+    "macInGame": "Macis muuda eraldusvõimet mängu menüüs „Options › Video“.",
+    "nextStart": "Salvestatud. Mäng on avatud, nii et järgmine kord käivitub see suurusega {{w}} × {{h}}.",
+    "saved": "Salvestatud. Järgmine kord käivitub mäng suurusega {{w}} × {{h}}."
+  },
   "goldsrc": {
     "sprwrite": {
       "addPicture": "Lisa pilt.",
@@ -2817,9 +2824,13 @@
       "crashedAtStart": "llama-server jooksis käivitumisel kokku ({{code}}), enne kui midagi kirjutas. Veateate jaoks kasuta jaotises „Seaded“ nuppu „Kopeeri diagnostika“.",
       "downloadIsntFileLoner": "Allalaaditud fail ({{what}}) pole see, mida Loner-Strike ootab (see muutus allikas), seega seda ei säilitatud.",
       "filesMissing": "llama-server ei saanud käivituda: üks selle failidest puudub või on kahjustatud ({{code}}). Viirusetõrje võis selle eemaldada: eemalda TI-vestluse mudel ja laadi see uuesti alla.",
+      "killedOutOfMemory": "Süsteem peatas llama-serveri ({{code}}), tõenäoliselt seetõttu, et arvutil sai mälu otsa. Sulge teisi programme või vali mudel „Kerge“.",
       "llamaCppDownloadMissing": "llama.cpp allalaadimisest puudub llama-server.",
+      "missingLibrary": "llama-server ei käivitunud: selles arvutis pole süsteemiteeki {{lib}}. Installi see oma süsteemi paketihalduriga ja lülita siis TI-vestlus uuesti sisse.",
+      "missingLibraryPackage": "llama-server ei käivitunud: selles arvutis pole süsteemiteeki {{lib}} (selle pakett on tavaliselt nimega {{package}}). Installi see oma süsteemi paketihalduriga ja lülita siis TI-vestlus uuesti sisse.",
       "outOfMemory": "llama-serveril sai mälu otsa ({{code}}). Sulge teisi programme või vali mudel „Kerge“.",
-      "stoppedUnexpectedly": "llama-server peatus ootamatult ({{code}})."
+      "stoppedUnexpectedly": "llama-server peatus ootamatult ({{code}}).",
+      "systemTooOld": "llama-server ei käivitunud: selle arvuti süsteemiteegid on vanemad, kui vaja ({{version}}). Uuenda süsteemi ja lülita siis TI-vestlus uuesti sisse."
     },
     "smarterChatDoesntRun": "TI-vestlus ei tööta seda tüüpi arvutis veel.",
     "tooSlowSoAWritten": "Liiga aeglane, seega kasutataks kirjutatud lauset.",
@@ -4979,6 +4990,24 @@
       "waypointTooBig": "See fail on waypoint-faili jaoks liiga suur (kuni 2 MB)."
     },
     "internalError": "Loner-Strike'i poolel läks midagi valesti.",
+    "jumps": {
+      "findStopped": "Hüpete otsimine peatus enne lõppu (aeg sai otsa või mõni teine töö vajas kohta).",
+      "findTooBig": "See nav-fail on hüpete otsimiseks liiga suur või liiga vigane.",
+      "why": {
+        "ceiling": "Hüpe põrkab teel vastu lage ja jääb lühikeseks.",
+        "elsewhere": "Hüpe maandub kuskil mujal (sein pöörab selle kõrvale või see läheb maandumiskohast üle).",
+        "noLandingArea": "Maandumiskoht pole nav-ala peal. Lõpeta hüppeühendus alal, kus botid käivad.",
+        "noRoom": "Äratõukekohta ei mahu mängija (sein või madal lagi on ees).",
+        "noRunUp": "Hoojooksuks pole äratõukekohani ruumi: selle taga on midagi ees või pole põrandat.",
+        "noTakeoffArea": "Äratõukekoht pole nav-ala peal. Alusta hüppeühendust alalt, kus botid käivad.",
+        "nothingUnder": "Teel pole millelegi maanduda: hüpe kukub maandumiskohast mööda.",
+        "sameArea": "Äratõuge ja maandumine on samal alal: seal käivad botid juba niigi.",
+        "tooFar": "Liiga kaugel: isegi count jump jääb maandumiskohast lühikeseks.",
+        "tooTight": "Liiga täpne: see maandub täpselt joonelt, aga mitte mõne ühiku võrra kõrvalt, nii et botid hüppaksid mööda.",
+        "unreliable": "See maandub veidi nihkes hoojooksuga ainult {{wins}} korda 10-st (vaja on 8).",
+        "walkable": "Nav-fail ühendab need kaks ala juba, nii et mäng ei kasutaks seal hüpet."
+      }
+    },
     "mapsource": {
       "couldntMakeTheRemixFolder": "Remiksi kausta loomine ebaõnnestus ({{reason}}).",
       "couldntSaveTheRemix": "Remiksi salvestamine ebaõnnestus ({{reason}}).",
@@ -5040,8 +5069,15 @@
         "markCrouch": "Märgi kükitamiseks",
         "removeLink": "Eemalda ühendus"
       },
+      "foundJumps": "Hüpete otsimine: {{new}} uut ühendust; {{there}} olid juba olemas ja jäävad nii, nagu on; {{out}}, mille käsitsi kustutasid, jäävad välja.",
       "hidingSpotsWent_one": "{{count}} peidukoht, mis jäi uuest suurusest välja, eemaldati.",
       "hidingSpotsWent_other": "{{count}} peidukohta, mis jäid uuest suurusest välja, eemaldati.",
+      "jumpNoShape": "Kaardi kuju ei õnnestunud lugeda, nii et siin ei saa hüppeid proovida.",
+      "jumpPointsOff": "Äratõuge ja maandumine peavad olema punktid kaardil.",
+      "jumpsDropped": "Kaardi {{had}} hüppeühendusest {{dropped}} ei sobi enam salvestatud nav-failiga ja need eemaldati failist {{file}} ({{kept}} jäeti alles). Muudetud alade jaoks ühenduste saamiseks otsi sellele kaardile uuesti hüppeid.",
+      "jumpsFull": "Sellel kaardil on {{max}} hüppeühendust, rohkem mäng ei loe.",
+      "jumpsNotSaved": "Nav-fail on salvestatud, aga kaardi hüppeühendusi ei õnnestunud uuendada ({{reason}}): mõni võib osutada valedele aladele, kuni kaardi ühendused uuesti leitakse.",
+      "jumpsRemoved": "Ükski kaardi {{had}} hüppeühendusest ei sobi salvestatud nav-failiga, nii et fail {{file}} pandi kõrvale ({{file}}.bak). Otsi sellele kaardile uuesti hüppeid.",
       "knowledgeCameIsntNav": "Saadud teadmised pole selle nav-faili jaoks. Proovi uuesti.",
       "knowledgeNotSaved": "Teadmisi ei õnnestunud kaartide kausta salvestada ({{reason}}).",
       "label": {
@@ -5058,6 +5094,10 @@
         "drop": "Ühesuunaline alla hüpe alalt {{first}} alale {{second}}",
         "edits_one": "{{count}} muudatus",
         "edits_other": "{{count}} muudatust",
+        "jumpAdd": "Hüppeühenduse {{from}} → {{to}} lisamine",
+        "jumpDelete": "Hüppeühenduse {{from}} → {{to}} kustutamine",
+        "jumpFind_one": "Hüpete otsimine ({{count}} uus)",
+        "jumpFind_other": "Hüpete otsimine ({{count}} uut)",
         "link": "Alade {{first}} ja {{second}} ühendamine",
         "markArea": "Ala {{id}} märkimine: {{what}}",
         "markAreas_one": "{{count}} ala märkimine: {{what}}",
@@ -5090,6 +5130,7 @@
       "noAreaNavMay": "Selles nav-failis pole ala {{id}} (see võib olla kustutatud).",
       "noAreaUnderSpawns": "Selle kaardi spawnipunktide all pole ühtegi ala, nii et nav-faili suurim ühendatud osa loetakse põhikaardiks.",
       "noFloorFlat": "Selle all olevat põrandat ei leitud, nii et ala on tasane sellel kõrgusel, kuhu selle joonistasid.",
+      "noJumpLink": "Alalt {{from}} alale {{to}} pole hüppeühendust (see võib olla kustutatud).",
       "noNav": "Sellel kaardil pole veel bottide nav-faili. Mängi seda üks kord bottidega ja mäng teeb selle, siis paranda see siin.",
       "noSize": "Alal {{id}} pole suurust",
       "noSizeHint": "Botid ei saa seista alal, millel pole laiust. Kustuta see.",
@@ -5115,6 +5156,8 @@
         "angles": "Jälgitavate nurkade arvutamine (3/4)",
         "cover": "Varjete arvutamine (2/4)",
         "exposure": "Avatuse arvutamine (4/4)",
+        "findJumps": "Hüpete proovimine kaardil {{map}}",
+        "findJumpsDetail": "{{total}} august proovitud {{done}}",
         "loading": "Kaardi laadimine ({{seconds}} s)",
         "prep": "Peidetud serveri ettevalmistamine",
         "prepFirst": "Peidetud serveri ettevalmistamine (esimesel korral laaditakse alla Valve'i server, umbes 1 GB)",
@@ -5774,8 +5817,8 @@
       "removedAll_one": "Eemaldatud {{count}} serverist. Serveri järgmisest kaardist alates seda seal enam pole.",
       "removedAll_other": "Eemaldatud {{count}} serverist. Iga serveri järgmisest kaardist alates seda seal enam pole.",
       "removedSome": "Eemaldatud serveritest: {{done}}/{{total}}.",
-      "sentAll_one": "Saadetud {{count}} serverisse. Server laadib selle järgmise kaardiga.",
-      "sentAll_other": "Saadetud {{count}} serverisse. Serverid laadivad selle järgmise kaardiga.",
+      "sentAll_one": "Saadetud {{count}} serverisse. Server laadib selle oma järgmisest kaardist alates.",
+      "sentAll_other": "Saadetud {{count}} serverisse. Need laadivad selle oma järgmisest kaardist alates.",
       "sentSome": "Saadetud serveritesse: {{done}}/{{total}}."
     },
     "tactics": {
