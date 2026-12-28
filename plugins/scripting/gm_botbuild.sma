@@ -5063,6 +5063,15 @@ loiter(id, why = L_OTHER)
 		vec_copy(g_Center[g_Act[g_S]], c)
 		if (sb_is(g_Act[g_S]))
 			sb_spot(g_Act[g_S], c)
+		// (its base shut but for a way in that takes a jump or a crouch: by that way's start, not routed at its middle
+		// through walls the mesh can't see past - one stood 700 off with no route for the build's last half minute)
+		if (sb_shown(g_Act[g_S]) && !inside(id))
+		{
+			g_WayId = id
+			sb_way_spot(g_S, c)
+			go_to(id, c)
+			return
+		}
 		if (by_door(g_Act[g_S]))
 		{
 			go_to(id, c)
