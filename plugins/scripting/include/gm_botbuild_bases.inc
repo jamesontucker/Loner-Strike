@@ -4309,7 +4309,7 @@ bool:hd_choose(s, t)
 	new bool:crawl = g_DoorKind[s] == DK_CRAWL, Float:lidRoom = g_HdCeil[s] - (g_HdFloor[s] + CRAWL_LID)
 	for (new b = 0; b < g_BN; b++)
 	{
-		if (b == g_SbB[s][1 - t] || !sb_free(b, 0) || g_BSize[b][al] < gap * CELL + 8.0 || g_BSize[b][al] > 320.0 || g_BSize[b][ac] > 96.0
+		if (b == g_SbB[s][1 - t] || !sb_free(b, 0) || g_BTried[b] >= 2 || g_BSize[b][al] < gap * CELL + 8.0 || g_BSize[b][al] > 320.0 || g_BSize[b][ac] > 96.0
 			|| (t == 0 && !crawl && g_BSize[b][2] < 40.0) || (crawl && (g_BSize[b][2] < 20.0 || g_BSize[b][2] > lidRoom)))
 			continue
 		new Float:c[3]
@@ -4383,10 +4383,31 @@ bool:hd_due(Float:now)
 		return false
 	if (!g_HdTried[s])
 		return true
+	// (its sill still not in with 20 s of the build left and nobody bringing it: the door's left plain, now, and the
+	// builders go in by it - as players drop a door they've no block for, not fetch a far one to the end and leave it
+	// out of the door for the prep. aztec: "its blocks didn't get there", and the builders were still outside it)
+	if (left < 20.0 && g_SbBN[i] > 0 && !sb_placed(s, 0) && !sb_who(s, 0))
+	{
+		hd_give_up(s)
+		return false
+	}
 	for (new t = 0; t < g_SbBN[i]; t++)
-		if (!sb_placed(s, t) && !sb_who(s, t) && g_SbTries[s][t] < 4)
+		if (!sb_placed(s, t) && !sb_who(s, t) && g_SbTries[s][t] < 2)
 			return true
 	return false
+}
+
+// A hard, jump or crawl door given up in the build: its blocks home again, a plain doorway
+hd_give_up(s)
+{
+	new i = SB_MAX + s
+	hd_home(s, 1)
+	hd_home(s, 0)
+	g_SbBN[i] = 0
+	g_SbPN[i] = 0
+	g_HdLid[s] = false
+	log_amx("[botbuild] base %d: its %s given up in the build (%s), a plain door", g_Act[s], DK_NAME[g_DoorKind[s]], "its sill didn't come in time")
+	g_DoorKind[s] = DK_PLAIN
 }
 
 // pick_job's part: one of the two blocks of its base's hard door (false: the walls)
@@ -4403,10 +4424,20 @@ bool:hd_pick(id, Float:now)
 	}
 	for (new t = 0; t < g_SbBN[i]; t++)
 	{
-		if (sb_placed(s, t) || sb_who(s, t) || g_SbTries[s][t] >= 4)
+		if (sb_placed(s, t) || sb_who(s, t) || g_SbTries[s][t] >= 2)
 			continue
 		if (g_SbB[s][t] >= 0 && g_BState[g_SbB[s][t]] == B_TAKEN && !g_BBy[g_SbB[s][t]])
 			g_BState[g_SbB[s][t]] = B_FREE
+		// (a fetch of it that came to nothing: not that block again - the next handiest, as a player grabs another)
+		if (g_SbTries[s][t] >= 1 && g_SbB[s][t] >= 0)
+		{
+			g_BTried[g_SbB[s][t]] = 9
+			if (!hd_choose(s, t))
+			{
+				g_SbTries[s][t] = 9
+				continue
+			}
+		}
 		// (somebody's, or out of reach: another. The lid's place goes by the sill's)
 		if (!sb_free(g_SbB[s][t], id) && !hd_choose(s, t))
 		{
