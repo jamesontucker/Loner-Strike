@@ -468,6 +468,7 @@ public plugin_init()
 	register_forward(FM_PlayerPostThink, "fw_postthink", 1)
 	register_event("DeathMsg", "ev_death", "a")
 	register_forward(FM_CmdStart, "fw_cmdstart")
+	register_forward(FM_CmdStart, "fw_cmdstart_last", 1)
 	register_forward(FM_SetOrigin, "fw_setorigin_dbg")
 	register_event("HLTV", "ev_newround", "a", "1=0", "2=0")
 	register_srvcmd("gm_botbuild_info", "cmd_info")
@@ -6327,6 +6328,15 @@ public fw_postthink(id)
 
 // Bots never use Base Builder's own grab (+use at a block): this plugin moves their blocks.
 // A zombie at a wall it can't get through hacks at it, and jumps now and then
+// The door roll's last word on a zombie's keys, after every plugin's own (gm_botnav's route crouched zombies under aztec's
+// lids, and the brain's crouch after a builder it had knifed in the doorway, with no roll made): no jump nor crouch there
+public fw_cmdstart_last(id, uc, seed)
+{
+	if (id >= 1 && id <= 32 && is_user_bot(id) && is_user_alive(id) && get_user_team(id) == USER_ZOMBIE && g_RpBase[id] < 0 && z_door_held(id))
+		set_uc(uc, UC_Buttons, get_uc(uc, UC_Buttons) & ~(IN_JUMP | IN_DUCK))
+	return FMRES_IGNORED
+}
+
 public fw_cmdstart(id, uc, seed)
 {
 	if (id < 1 || id > 32 || !is_user_bot(id) || !is_user_alive(id))
