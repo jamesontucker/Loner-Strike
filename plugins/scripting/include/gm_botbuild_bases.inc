@@ -3314,6 +3314,29 @@ sb_rp_keys(id, uc)
 			pev(id, pev_velocity, v)
 			takeoff = v[0] * v[0] + v[1] * v[1] < 900.0 && sb_rp_blocked(id, va[1], me)
 		}
+		// (and only running along the jump's line: a zombie that came at a stair's foot fast from the side hopped with its
+		// run still sideways, went past the first tread into the second one's riser and slid off the one-block stair - 4 of
+		// 7 climbs nobody contested. A player squares up first: no jump while its run is more than 25 degrees off the
+		// way or 50 a second across it)
+		if (takeoff)
+		{
+			new Float:v[3], j2 = min(n - 1, k + 3)
+			pev(id, pev_velocity, v)
+			new Float:sp = floatsqroot(v[0] * v[0] + v[1] * v[1])
+			new Float:jx = g_SbP[i][j2][0] - g_SbP[i][max(0, k - 1)][0], Float:jy = g_SbP[i][j2][1] - g_SbP[i][max(0, k - 1)][1]
+			new Float:jl = floatsqroot(jx * jx + jy * jy)
+			if (sp > 60.0 && jl > 4.0)
+			{
+				new Float:across = floatabs((v[0] * jy - v[1] * jx) / jl)
+				new Float:on = (v[0] * jx + v[1] * jy) / jl
+				if (across > 50.0 || on < sp * 0.9)
+				{
+					takeoff = false
+					fwd = floatmin(fwd, 120.0)
+					g_RpWAt[id] = now
+				}
+			}
+		}
 		// (and not before its legs are back: the game takes a share off a jump made soon after landing one, up to a fifth -
 		// a 58 step taken straight after the 34 one came up 8 short, every time. A player waits the moment out)
 		// (standing where it is for its legs - creeping on to the face spent the run it then had no room for)
