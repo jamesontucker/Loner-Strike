@@ -1814,6 +1814,13 @@
     "fenceMissing": "Oyunu kendi klasörüne kapatan kısıtlama makineye kurulamadı ({{reason}}), o yüzden sunucunun klasöründe hiçbir şey yapılmadı. Tekrar dene.",
     "unclearAnswer": "Makinenin cevabı net değildi. Tekrar dene."
   },
+  "gamevideo": {
+    "badSize": "Listeden bir çözünürlük seç.",
+    "couldntSave": "Çözünürlük kaydedilemedi ({{reason}}).",
+    "macInGame": "Mac'te çözünürlüğü oyunun Options › Video bölümünden değiştir.",
+    "nextStart": "Kaydedildi. Oyun açık, bu yüzden bir sonraki sefer {{w}} × {{h}} başlar.",
+    "saved": "Kaydedildi. Oyun bir sonraki sefer {{w}} × {{h}} başlar."
+  },
   "goldsrc": {
     "sprwrite": {
       "addPicture": "Bir resim ekle.",
@@ -2729,9 +2736,13 @@
       "crashedAtStart": "llama-server başlarken, hiçbir şey yazmadan çöktü ({{code}}). Hata bildirimi için \"Ayarlar\"dan tanılama bilgisini kopyala.",
       "downloadIsntFileLoner": "İndirilen {{what}}, Loner-Strike'ın beklediği dosya değil (kaynağında değişmiş), bu yüzden saklanmadı.",
       "filesMissing": "llama-server başlayamadı: dosyalarından biri eksik ya da bozuk ({{code}}). Bir antivirüs silmiş olabilir: AI sohbetinin modelini kaldırıp yeniden indir.",
+      "killedOutOfMemory": "llama-server sistem tarafından durduruldu ({{code}}), büyük ihtimalle bilgisayarın belleği bittiği için. Diğer programları kapat ya da Hafif modeli seç.",
       "llamaCppDownloadMissing": "llama.cpp indirmesinde llama-server eksik.",
+      "missingLibrary": "llama-server başlayamadı: bu bilgisayarda {{lib}} sistem kütüphanesi yok. Sistemin paket yöneticisiyle kur, sonra AI sohbetini yeniden aç.",
+      "missingLibraryPackage": "llama-server başlayamadı: bu bilgisayarda {{lib}} sistem kütüphanesi yok (paketinin adı genelde {{package}}). Sistemin paket yöneticisiyle kur, sonra AI sohbetini yeniden aç.",
       "outOfMemory": "llama-server'ın belleği yetmedi ({{code}}). Diğer programları kapat ya da Hafif modeli seç.",
-      "stoppedUnexpectedly": "llama-server beklenmedik şekilde durdu ({{code}})."
+      "stoppedUnexpectedly": "llama-server beklenmedik şekilde durdu ({{code}}).",
+      "systemTooOld": "llama-server başlayamadı: bu bilgisayarın sistem kütüphaneleri gerekenden eski ({{version}}). Sistemi güncelle, sonra AI sohbetini yeniden aç."
     },
     "smarterChatDoesntRun": "AI sohbeti bu tür bilgisayarlarda henüz çalışmıyor.",
     "tooSlowSoAWritten": "Çok yavaş, bu yüzden hazır yazılmış bir cümle kullanılırdı.",
@@ -4805,6 +4816,24 @@
       "waypointTooBig": "Bu dosya waypoint dosyası olamayacak kadar büyük (en fazla 2 MB)."
     },
     "internalError": "Loner-Strike tarafında bir şeyler ters gitti.",
+    "jumps": {
+      "findStopped": "Zıplama arama bitmeden durdu (süre doldu ya da başka bir işin bu yere ihtiyacı vardı).",
+      "findTooBig": "Bu nav, zıplama aramak için fazla büyük ya da fazla bozuk.",
+      "why": {
+        "ceiling": "Zıplama yolda tavana çarpıyor ve kısa düşüyor.",
+        "elsewhere": "Zıplama başka bir yere iniyor (bir duvar onu saptırıyor ya da inişi geçiyor).",
+        "noLandingArea": "İniş bir nav alanının üstünde değil. Zıplama bağlantısını botların yürüdüğü bir alanda bitir.",
+        "noRoom": "Kalkışa bir oyuncu sığmıyor (bir duvar ya da alçak bir tavan engel).",
+        "noRunUp": "Kalkışa hız almak için yer yok: arkasında bir şey var ya da zemin yok.",
+        "noTakeoffArea": "Kalkış bir nav alanının üstünde değil. Zıplama bağlantısını botların yürüdüğü bir alanda başlat.",
+        "nothingUnder": "Yol boyunca inecek bir şey yok: zıplama inişin yanından aşağı düşüyor.",
+        "sameArea": "Kalkış ve iniş aynı alanda: botlar orayı zaten yürüyor.",
+        "tooFar": "Çok uzak: count jump bile inişe varmadan düşüyor.",
+        "tooTight": "Çok dar: tam çizgiden iniyor ama birkaç birim yandan inmiyor, bu yüzden botlar ıskalar.",
+        "unreliable": "Hız alma biraz kayınca 10'da sadece {{wins}} kez iniyor (8 gerekiyor).",
+        "walkable": "Nav bu iki alanı zaten birleştiriyor, bu yüzden oyun orada zıplama kullanmaz."
+      }
+    },
     "mapsource": {
       "couldntMakeTheRemixFolder": "Remix klasörü oluşturulamadı ({{reason}}).",
       "couldntSaveTheRemix": "Remix kaydedilemedi ({{reason}}).",
@@ -4864,7 +4893,14 @@
         "markCrouch": "Eğil olarak işaretle",
         "removeLink": "Bağlantıyı kopar"
       },
+      "foundJumps": "Zıplamaları bul: {{new}} yeni bağlantı; {{there}} tanesi zaten vardı ve olduğu gibi kalıyor; elle sildiğin {{out}} tanesi dışarıda kalıyor.",
       "hidingSpotsWent_other": "Yeni boyutun dışında kalan {{count}} saklanma noktası kaldırıldı.",
+      "jumpNoShape": "Haritanın şekli okunamadı, bu yüzden burada zıplamalar denenemez.",
+      "jumpPointsOff": "Kalkış ve iniş haritanın içinde noktalar olmalı.",
+      "jumpsDropped": "Haritanın {{had}} zıplama bağlantısından {{dropped}} tanesi kaydedilen nav'a artık uymuyor ve {{file}} dosyasından çıkarıldı ({{kept}} tanesi kaldı). Değişen alanlar için bağlantı almak üzere bu haritanın zıplamalarını yeniden bul.",
+      "jumpsFull": "Bu haritada {{max}} zıplama bağlantısı var, oyunun okuyabildiği en fazla sayı bu.",
+      "jumpsNotSaved": "Nav kaydedildi ama haritanın zıplama bağlantıları güncellenemedi ({{reason}}): haritanın bağlantıları yeniden bulunana kadar bazıları yanlış alanları gösterebilir.",
+      "jumpsRemoved": "Haritanın {{had}} zıplama bağlantısının hiçbiri kaydedilen nav'a uymuyor, bu yüzden {{file}} kenara alındı ({{file}}.bak). Bu haritanın zıplamalarını yeniden bul.",
       "knowledgeCameIsntNav": "Çıkan harita bilgisi bu nav'a ait değil. Tekrar dene.",
       "knowledgeNotSaved": "Harita bilgisi maps klasörüne kaydedilemedi ({{reason}}).",
       "label": {
@@ -4877,6 +4913,9 @@
         "deleteAreas_other": "{{count}} alanı sil",
         "drop": "{{first}} alanından {{second}} alanına tek yönlü düşüş",
         "edits_other": "{{count}} düzenleme",
+        "jumpAdd": "Zıplama bağlantısı ekle {{from}} → {{to}}",
+        "jumpDelete": "Zıplama bağlantısını sil {{from}} → {{to}}",
+        "jumpFind_other": "Zıplamaları bul ({{count}} yeni)",
         "link": "{{first}} ve {{second}} alanlarını bağla",
         "markArea": "{{id}} numaralı alanı işaretle: {{what}}",
         "markAreas_other": "{{count}} alanı işaretle: {{what}}",
@@ -4906,6 +4945,7 @@
       "noAreaNavMay": "Bu nav'da {{id}} numaralı alan yok (silinmiş olabilir).",
       "noAreaUnderSpawns": "Bu haritanın spawn noktalarının altında hiç alan yok, bu yüzden nav'ın birbirine bağlı en büyük parçası ana harita sayılıyor.",
       "noFloorFlat": "Altındaki zemin bulunamadı, bu yüzden alan çizdiğin yükseklikte düz kaldı.",
+      "noJumpLink": "{{from}} numaralı alandan {{to}} numaralı alana zıplama bağlantısı yok (silinmiş olabilir).",
       "noNav": "Bu haritanın henüz bot nav dosyası yok. Bir kez botlarla oyna, oyun bir tane oluşturur; sonra burada düzelt.",
       "noSize": "{{id}} numaralı alanın boyutu yok",
       "noSizeHint": "Botlar genişliği olmayan bir alanda duramaz. Sil.",
@@ -4931,6 +4971,8 @@
         "angles": "İzlenecek açılar hesaplanıyor (3/4)",
         "cover": "Siperler hesaplanıyor (2/4)",
         "exposure": "Açıkta kalma hesaplanıyor (4/4)",
+        "findJumps": "{{map}} haritasında zıplamalar deneniyor",
+        "findJumpsDetail": "{{total}} boşluktan {{done}} tanesi denendi",
         "loading": "Harita yükleniyor ({{seconds}} sn)",
         "prep": "Gizli bir sunucu hazırlanıyor",
         "prepFirst": "Gizli bir sunucu hazırlanıyor (ilk seferde Valve'ın sunucusunu indirir, yaklaşık 1 GB)",

@@ -1874,6 +1874,13 @@
     "fenceMissing": "Kunde inte sätta upp spelets sandlåda på maskinen ({{reason}}), så inget gjordes i serverns mapp. Försök igen.",
     "unclearAnswer": "Maskinens svar var otydligt. Försök igen."
   },
+  "gamevideo": {
+    "badSize": "Välj en upplösning i listan.",
+    "couldntSave": "Kunde inte spara upplösningen ({{reason}}).",
+    "macInGame": "På en Mac ändrar du upplösningen i spelets ”Options › Video”.",
+    "nextStart": "Sparat. Spelet är öppet, så det startar i {{w}} × {{h}} nästa gång.",
+    "saved": "Sparat. Spelet startar i {{w}} × {{h}} nästa gång."
+  },
   "goldsrc": {
     "sprwrite": {
       "addPicture": "Lägg till en bild.",
@@ -2817,9 +2824,13 @@
       "crashedAtStart": "llama-server kraschade när den startade ({{code}}), innan den skrev något. Kopiera diagnostiken från ”Inställningar” till en buggrapport.",
       "downloadIsntFileLoner": "Nedladdningen av {{what}} är inte filen som Loner-Strike förväntar sig (den har ändrats hos källan), så den behölls inte.",
       "filesMissing": "llama-server kunde inte starta: en av dess filer saknas eller är skadad ({{code}}). Ett antivirusprogram kan ha tagit bort den: ta bort modellen för AI-samtal och ladda ner den igen.",
+      "killedOutOfMemory": "llama-server stoppades av systemet ({{code}}), troligen för att datorn fick slut på minne. Stäng andra program, eller välj modellen ”Lätt”.",
       "llamaCppDownloadMissing": "llama.cpp-nedladdningen saknar llama-server.",
+      "missingLibrary": "llama-server kunde inte starta: den här datorn saknar systembiblioteket {{lib}}. Installera det med systemets pakethanterare och slå sedan på AI-samtal igen.",
+      "missingLibraryPackage": "llama-server kunde inte starta: den här datorn saknar systembiblioteket {{lib}} (paketet heter oftast {{package}}). Installera det med systemets pakethanterare och slå sedan på AI-samtal igen.",
       "outOfMemory": "llama-server fick slut på minne ({{code}}). Stäng andra program, eller välj modellen ”Lätt”.",
-      "stoppedUnexpectedly": "llama-server stoppades oväntat ({{code}})."
+      "stoppedUnexpectedly": "llama-server stoppades oväntat ({{code}}).",
+      "systemTooOld": "llama-server kunde inte starta: datorns systembibliotek är äldre än det behöver ({{version}}). Uppdatera systemet och slå sedan på AI-samtal igen."
     },
     "smarterChatDoesntRun": "AI-samtal körs inte på den här typen av dator än.",
     "tooSlowSoAWritten": "För långsamt, så en färdigskriven replik skulle användas.",
@@ -4979,6 +4990,24 @@
       "waypointTooBig": "Den filen är för stor för att vara en waypoint-fil (högst 2 MB)."
     },
     "internalError": "Något gick fel hos Loner-Strike.",
+    "jumps": {
+      "findStopped": "Sökningen efter hopp stoppades innan den var klar (tiden tog slut eller ett annat jobb behövde platsen).",
+      "findTooBig": "Det här navet är för stort eller för trasigt för att söka efter hopp.",
+      "why": {
+        "ceiling": "Hoppet slår i taket på vägen och faller för kort.",
+        "elsewhere": "Hoppet landar någon annanstans (en vägg vrider det, eller det går förbi landningen).",
+        "noLandingArea": "Landningen ligger inte på en nav-area. Avsluta en hopplänk på en area som bottar går på.",
+        "noRoom": "En spelare får inte plats vid avstampet (en vägg eller ett lågt tak är i vägen).",
+        "noRunUp": "Det finns ingen plats för ansats fram till avstampet: något står bakom det, eller så finns inget golv.",
+        "noTakeoffArea": "Avstampet ligger inte på en nav-area. Börja en hopplänk på en area som bottar går på.",
+        "nothingUnder": "Det finns inget att landa på längs vägen: hoppet faller förbi landningen.",
+        "sameArea": "Avstampet och landningen ligger på samma area: där går bottarna redan.",
+        "tooFar": "För långt: även ett count jump landar före landningen.",
+        "tooTight": "För snävt: det landar från exakt rätt linje men inte från några enheter åt sidan, så bottar skulle missa det.",
+        "unreliable": "Det landar bara {{wins}} av 10 gånger när ansatsen är lite fel (det behövs 8).",
+        "walkable": "Navet förbinder redan de två areorna, så spelet skulle inte använda ett hopp där."
+      }
+    },
     "mapsource": {
       "couldntMakeTheRemixFolder": "Kunde inte skapa remixmappen ({{reason}}).",
       "couldntSaveTheRemix": "Kunde inte spara remixen ({{reason}}).",
@@ -5040,8 +5069,15 @@
         "markCrouch": "Markera som ”Ducka”",
         "removeLink": "Ta bort länken"
       },
+      "foundJumps": "Hitta hopp: {{new}} nya länkar; {{there}} fanns redan och lämnas som de är; {{out}} som du tog bort för hand förblir borta.",
       "hidingSpotsWent_one": "{{count}} gömställe utanför den nya storleken togs bort.",
       "hidingSpotsWent_other": "{{count}} gömställen utanför den nya storleken togs bort.",
+      "jumpNoShape": "Banans form kunde inte läsas, så hopp kan inte provas här.",
+      "jumpPointsOff": "Avstampet och landningen måste vara punkter i banan.",
+      "jumpsDropped": "{{dropped}} av banans {{had}} hopplänkar passar inte längre det sparade navet och togs bort ur {{file}} ({{kept}} behölls). Kör ”Hitta hopp” för den här banan igen för att få länkar för de ändrade areorna.",
+      "jumpsFull": "Den här banan har {{max}} hopplänkar, det mesta spelet läser.",
+      "jumpsNotSaved": "Navet är sparat, men banans hopplänkar kunde inte uppdateras ({{reason}}): några kan peka på fel areor tills banans länkar hittas igen.",
+      "jumpsRemoved": "Ingen av banans {{had}} hopplänkar passar det sparade navet, så {{file}} lades undan ({{file}}.bak). Kör ”Hitta hopp” för den här banan igen.",
       "knowledgeCameIsntNav": "Kunskapen som kom ut gäller inte den här nav-filen. Försök igen.",
       "knowledgeNotSaved": "Kunskapen kunde inte sparas i mappen maps ({{reason}}).",
       "label": {
@@ -5058,6 +5094,10 @@
         "drop": "Enkelriktat drop från {{first}} till {{second}}",
         "edits_one": "{{count}} ändring",
         "edits_other": "{{count}} ändringar",
+        "jumpAdd": "Lägg till hopplänk {{from}} → {{to}}",
+        "jumpDelete": "Ta bort hopplänk {{from}} → {{to}}",
+        "jumpFind_one": "Hitta hopp ({{count}} ny)",
+        "jumpFind_other": "Hitta hopp ({{count}} nya)",
         "link": "Länka {{first}} och {{second}}",
         "markArea": "Markera area {{id}}: {{what}}",
         "markAreas_one": "Markera {{count}} area: {{what}}",
@@ -5090,6 +5130,7 @@
       "noAreaNavMay": "Det finns ingen area {{id}} i den här nav-filen (den kan ha raderats).",
       "noAreaUnderSpawns": "Ingen area ligger under banans spawnpunkter, så den största sammanhängande delen av navet räknas som huvudbanan.",
       "noFloorFlat": "Kunde inte hitta golvet under arean, så den ligger plant på höjden där du ritade den.",
+      "noJumpLink": "Det finns ingen hopplänk från area {{from}} till {{to}} (den kan ha tagits bort).",
       "noNav": "Banan har ingen nav-fil för bottar än. Spela den med bottar en gång så skapar spelet en, och fixa den sedan här.",
       "noSize": "Area {{id}} har ingen storlek",
       "noSizeHint": "Bottar kan inte stå på en area utan bredd. Radera den.",
@@ -5115,6 +5156,8 @@
         "angles": "Räknar ut vinklar att bevaka (3 av 4)",
         "cover": "Räknar ut skydd (2 av 4)",
         "exposure": "Räknar ut exponering (4 av 4)",
+        "findJumps": "Provar hopp över {{map}}",
+        "findJumpsDetail": "{{done}} av {{total}} glipor provade",
         "loading": "Laddar banan ({{seconds}} s)",
         "prep": "Förbereder en dold server",
         "prepFirst": "Förbereder en dold server (laddar ner Valves server första gången, runt 1 GB)",
