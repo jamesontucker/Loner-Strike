@@ -1,0 +1,8 @@
+HIDE AND SEEK: CHASE
+
+ Os terroristas correm, saltam e fazem boost para fugir; os CT
+ perseguem-nos com facas. Pouco tempo para esconder, e começa a caçada.
+
+ /hnshelp   a ajuda do próprio modo
+
+/help general  o menu e as votações   /help addons  complementos

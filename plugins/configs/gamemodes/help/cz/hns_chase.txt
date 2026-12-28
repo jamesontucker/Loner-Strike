@@ -1,0 +1,8 @@
+HIDE AND SEEK: CHASE
+
+ Teroristi běhají, skáčou a boostují se, aby utekli; CTčka je
+ honí s nožem. Krátký čas na schování, pak začíná honička.
+
+ /hnshelp   vlastní nápověda režimu
+
+/help general  menu a hlasování   /help addons  doplňky

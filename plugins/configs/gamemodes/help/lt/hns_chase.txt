@@ -1,0 +1,8 @@
+HIDE AND SEEK: CHASE
+
+ Teroristai bėga, šokinėja ir boostinasi, kad pabėgtų; CT juos vejasi
+ su peiliais. Trumpas laikas pasislėpti, o tada prasideda gaudynės.
+
+ /hnshelp   paties režimo pagalba
+
+/help general  meniu ir balsavimas   /help addons  priedai

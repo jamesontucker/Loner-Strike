@@ -1,0 +1,8 @@
+HIDE AND SEEK: CHASE
+
+ 恐怖分子靠跑、跳和叠人来躲开追捕；反恐精英拿刀去追。
+ 躲藏时间很短，之后追逐就开始了。
+
+ /hnshelp   模式自带的帮助
+
+/help general  菜单和投票   /help addons  扩展

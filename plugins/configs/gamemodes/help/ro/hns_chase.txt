@@ -1,0 +1,8 @@
+HIDE AND SEEK: CHASE
+
+ Teroriștii fug, sar și își dau boost ca să scape; contrateroriștii îi
+ urmăresc cu cuțitul. Puțin timp de ascuns, apoi începe urmărirea.
+
+ /hnshelp   ajutorul modului
+
+/help general  meniul și votul   /help addons  addon-uri

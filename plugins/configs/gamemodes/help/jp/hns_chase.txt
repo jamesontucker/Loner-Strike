@@ -1,0 +1,8 @@
+HIDE AND SEEK: CHASE
+
+ T は走って、跳んで、ブーストして逃げ回り、CT がナイフで
+ 追いかけます。隠れる時間は短く、そのあと鬼ごっこ開始です。
+
+ /hnshelp   モード専用のヘルプ
+
+/help general  メニューと投票   /help addons  アドオン

@@ -1,0 +1,8 @@
+BÚJÓCSKA: HAJSZA (Hide and Seek: Chase)
+
+ A T-k futnak, ugranak és boostolnak, hogy meglógjanak; a CT-k késsel
+ üldözik őket. Rövid bújási idő, aztán indul a hajsza.
+
+ /hnshelp   a mód saját súgója
+
+/help general  a menü és a szavazás   /help addons  kiegészítők

@@ -1,0 +1,9 @@
+HIDE AND SEEK: CHASE
+
+ Los terroristas corren, saltan y se hacen boost para escapar; los
+ antiterroristas los persiguen con cuchillos. Poco tiempo para
+ esconderse, y empieza la persecución.
+
+ /hnshelp   la ayuda propia del modo
+
+/help general  el menú y las votaciones   /help addons  add-ons

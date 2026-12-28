@@ -1,0 +1,8 @@
+HIDE AND SEEK: CHASE
+
+ Teröristler kaçmak için koşar, zıplar ve boost atar; CT'ler onları
+ bıçakla kovalar. Kısa bir saklanma süresi, sonra kovalamaca başlar.
+
+ /hnshelp   modun kendi yardımı
+
+/help general  menü ve oylamalar   /help addons  eklentiler

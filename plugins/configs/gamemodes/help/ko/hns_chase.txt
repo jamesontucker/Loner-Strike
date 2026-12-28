@@ -1,0 +1,8 @@
+HIDE AND SEEK: CHASE
+
+ 테러는 뛰고, 점프하고, 부스트를 타며 도망치고, 대테러가 칼을 들고
+ 쫓아요. 숨는 시간은 짧고, 그다음엔 바로 추격전이에요.
+
+ /hnshelp   모드 전용 도움말
+
+/help general  메뉴와 투표   /help addons  애드온

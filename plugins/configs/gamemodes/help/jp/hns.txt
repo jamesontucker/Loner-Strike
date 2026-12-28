@@ -1,4 +1,4 @@
-HIDE AND SEEK
+HIDE AND SEEK: CLASSIC
 
  T が隠れ、そのあと CT がナイフで探します。隠れる側は
  フラッシュバン持ち。鬼は隠れる時間中、何も見えません。

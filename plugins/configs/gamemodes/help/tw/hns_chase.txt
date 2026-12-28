@@ -1,0 +1,8 @@
+HIDE AND SEEK: CHASE
+
+ T 靠跑、跳和疊人來躲開；CT 拿刀去追。
+ 躲藏時間很短，之後就開始追逐。
+
+ /hnshelp   模式內建的說明
+
+/help general  選單與投票   /help addons  擴充功能

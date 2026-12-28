@@ -1,0 +1,8 @@
+HIDE AND SEEK: CHASE
+
+ Teroristi skrien, lec un boostojas, lai aizbēgtu; CT viņus dzenā ar
+ nažiem. Īss slēpšanās laiks, un tad sākas pakaļdzīšanās.
+
+ /hnshelp   paša režīma palīdzība
+
+/help general  izvēlne un balsošana   /help addons  papildinājumi

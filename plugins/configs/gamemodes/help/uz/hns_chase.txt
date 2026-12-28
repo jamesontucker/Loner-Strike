@@ -1,0 +1,9 @@
+HIDE AND SEEK: CHASE
+
+ Terroristlar qochish uchun yuguradi, sakraydi va bir-birini bust qiladi;
+ kontrlar ularni pichoq bilan quvadi. Yashirinishga qisqa vaqt, keyin
+ quvlash boshlanadi.
+
+ /hnshelp   rejimning o‘z yordami
+
+/help general  menyu va ovoz berish   /help addons  qo‘shimchalar

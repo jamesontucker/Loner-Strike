@@ -1,4 +1,4 @@
-BÚJÓCSKA (Hide and Seek)
+BÚJÓCSKA: KLASSZIKUS (Hide and Seek)
 
  A T-k elbújnak, aztán a CT-k késsel megkeresik őket. A bújók
  flasht kapnak; a keresők nem látnak, amíg tart a bújási idő.

@@ -1,0 +1,8 @@
+HIDE AND SEEK: CHASE
+
+ Terroryści biegają, skaczą i boostują się, żeby uciec; antyterroryści
+ gonią ich z nożami. Krótki czas na schowanie się, a potem pościg.
+
+ /hnshelp   pomoc samego trybu
+
+/help general  menu i głosowania   /help addons  dodatki

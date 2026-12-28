@@ -1,0 +1,8 @@
+HIDE AND SEEK: CHASE
+
+ Die Terroristen rennen, springen und boosten, um zu entkommen; die
+ CTs jagen sie mit Messern. Kurze Versteckzeit, dann geht die Jagd los.
+
+ /hnshelp   die eigene Hilfe des Modus
+
+/help general  Menü und Abstimmungen   /help addons  Add-ons

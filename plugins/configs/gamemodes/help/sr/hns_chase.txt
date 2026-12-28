@@ -1,0 +1,8 @@
+HIDE AND SEEK: CHASE
+
+ Teroristi trče, skaču i bustuju se da pobegnu; kanteri ih jure sa
+ nožem. Kratko vreme za skrivanje, pa počinje potera.
+
+ /hnshelp   pomoć samog moda
+
+/help general  meni i glasanje   /help addons  dodaci
