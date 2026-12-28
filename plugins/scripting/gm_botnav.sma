@@ -1610,6 +1610,30 @@ link_ridges()
 	log_amx("Bot navigation: %d links over low walls (taken with a jump), %d off ledges", g_Ridges, g_Drops)
 }
 
+// A drop off a's edge at w with a kerb or low rail along the lip that a walk can't step over (more than a step, under
+// a crouch-jump): hop it. Chase runners on hns_snowtown pressed into a 23-high lip over its west pit (2377 to 185)
+// for seconds with a seeker coming - the mesh had it as a plain walk-off
+bool:lip_at(a, const Float:w[3])
+{
+	new Float:ux = w[0] - g_ACx[a], Float:uy = w[1] - g_ACy[a], Float:l = floatsqroot(ux * ux + uy * uy)
+	if (l < 1.0)
+		return false
+	ux /= l; uy /= l
+	new Float:p[3], Float:q[3], Float:frac
+	p[0] = floatclamp(w[0] - ux * 20.0, g_AX0[a], g_AX1[a]); p[1] = floatclamp(w[1] - uy * 20.0, g_AY0[a], g_AY1[a])
+	p[2] = area_z(a, p[0], p[1]) + 38.0
+	q[0] = w[0] + ux * 24.0; q[1] = w[1] + uy * 24.0; q[2] = p[2]
+	engfunc(EngFunc_TraceHull, p, q, IGNORE_MONSTERS, HULL_HUMAN, 0, 0)
+	get_tr2(0, TR_flFraction, frac)
+	if (get_tr2(0, TR_StartSolid) || frac >= 1.0)
+		return false
+	// (clear a hop's height up: a kerb, not a wall)
+	p[2] += 45.0; q[2] += 45.0
+	engfunc(EngFunc_TraceHull, p, q, IGNORE_MONSTERS, HULL_HUMAN, 0, 0)
+	get_tr2(0, TR_flFraction, frac)
+	return !get_tr2(0, TR_StartSolid) && !get_tr2(0, TR_AllSolid) && frac >= 1.0
+}
+
 bool:ridge_between(a, b)
 {
 	if (floatabs(g_ACz[a] - g_ACz[b]) > 24.0)
@@ -2588,8 +2612,35 @@ bool:g_pocket_at(const Float:pos[3])
 {
 	if (!g_Loaded || !get_pcvar_num(g_pNoWay))
 		return false
-	new a = area_at(pos)
+	new a = place_area(pos)
 	return a >= 0 && g_Trap[a]
+}
+
+// The area a player at pos is on, as area_at - but one up in the air over a pocket's lip (a hider bunny-hopping over a
+// pit) is on the floor beside it, not down in the pit: seekers on hnsbr_hoppa routed after hiders in mid-hop over its
+// 64-deep trenches, went down in after them and stood there the rest of the round, 45 s a round
+place_area(const Float:pos[3])
+{
+	new a = area_at(pos)
+	if (a < 0 || !g_Trap[a] || pos[2] - area_z(a, pos[0], pos[1]) < 72.0)
+		return a
+	new best = -1, Float:bestD = 64.0 * 64.0
+	for (new b = 0; b < g_Areas; b++)
+	{
+		if (g_Trap[b])
+			continue
+		new Float:dx = pos[0] - floatclamp(pos[0], g_AX0[b], g_AX1[b])
+		new Float:dy = pos[1] - floatclamp(pos[1], g_AY0[b], g_AY1[b])
+		new Float:d = dx * dx + dy * dy
+		if (d >= bestD)
+			continue
+		new Float:dz = pos[2] - area_z(b, floatclamp(pos[0], g_AX0[b], g_AX1[b]), floatclamp(pos[1], g_AY0[b], g_AY1[b]))
+		if (dz < -30.0 || dz > 90.0)
+			continue
+		bestD = d
+		best = b
+	}
+	return best >= 0 ? best : a
 }
 
 // The place outside g's pocket that leads into it nearest to pos: the pocket's areas from g (links either way, pocket
@@ -2744,7 +2795,7 @@ compute_path(id)
 		s = nearest_visible_area(org)
 	if (s < 0)
 		s = area_at(org)
-	new g = area_at(g_Goal[id])
+	new g = place_area(g_Goal[id])
 	if (s < 0 || g < 0)
 	{
 		fail(id)
@@ -2769,7 +2820,9 @@ compute_path(id)
 	g_JmpSeenBit = (g_JumpMode[id] == 2) ? (1 << clamp(get_user_team(id) - 1, 0, 3)) : 0
 	g_RouteId = id
 	g_TrapOn = !g_Hurry && get_pcvar_num(g_pNoWay) != 0
-	if (g_TrapOn && (g_Flags[id] & BN_NOPOCKET) && g_Trap[g] && !g_Trap[s])
+	// (a bot kept out of pockets stays out on a hurried route too - a chasing seeker - to the edge; only the pocket
+	// cost on the way is a calm route's, a run from someone may still drop into one)
+	if (get_pcvar_num(g_pNoWay) && (g_Flags[id] & BN_NOPOCKET) && g_Trap[g] && !g_Trap[s])
 	{
 		new e = pocket_edge(g, g_Goal[id])
 		if (e >= 0)
@@ -2972,7 +3025,7 @@ set_waypoint(id, w, const Float:org[3])
 			g_WpJump[id] = true
 			g_WpJumpV[id] = 300.0
 		}
-		else if (dz > STEP_HEIGHT || ((g_AFlags[a] | g_AFlags[b]) & NAV_JUMP) || is_ridge(a, b))
+		else if (dz > STEP_HEIGHT || ((g_AFlags[a] | g_AFlags[b]) & NAV_JUMP) || is_ridge(a, b) || (dz < -STEP_HEIGHT && lip_at(a, g_Wp[id])))
 		{
 			g_WpJump[id] = true
 			new Float:grav = g_pGravity ? get_pcvar_float(g_pGravity) : 800.0
@@ -5068,7 +5121,7 @@ public n_pocket(plugin, params)
 		return 0
 	new Float:pos[3]
 	get_array_f(1, pos, 3)
-	new a = area_at(pos)
+	new a = place_area(pos)
 	return (a >= 0 && g_Trap[a]) ? 1 : 0
 }
 
@@ -5311,7 +5364,10 @@ public cmd_near()
 	if (a < 0)
 		return
 	g_LadVerbose = true
-	log_amx("botnav_near: area %d (id %d) %.0f %.0f .. %.0f %.0f z %.0f, %d links", a, g_AId[a], g_AX0[a], g_AY0[a], g_AX1[a], g_AY1[a], g_ACz[a], g_AFirst[a + 1] - g_AFirst[a])
+	log_amx("botnav_near: area %d (id %d) %.0f %.0f .. %.0f %.0f z %.0f, %d links, pocket %d", a, g_AId[a], g_AX0[a], g_AY0[a], g_AX1[a], g_AY1[a], g_ACz[a], g_AFirst[a + 1] - g_AFirst[a], g_Trap[a])
+	for (new c = g_AFirst[a], end = g_AFirst[a + 1]; c < end; c++)
+		if (g_Conn[c] >= 0)
+			log_amx("  link to area %d (id %d) z %.0f, pocket %d", g_Conn[c], g_AId[g_Conn[c]], g_ACz[g_Conn[c]], g_Trap[g_Conn[c]])
 	for (new b = 0; b < g_Areas; b++)
 	{
 		if (b == a)
