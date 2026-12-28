@@ -4406,7 +4406,7 @@ hd_give_up(s)
 	g_SbBN[i] = 0
 	g_SbPN[i] = 0
 	g_HdLid[s] = false
-	log_amx("[botbuild] base %d: its %s given up in the build (%s), a plain door", g_Act[s], DK_NAME[g_DoorKind[s]], "its sill didn't come in time")
+	log_amx("[botbuild] base %d: its %s given up in the build (%s), a plain door", g_Act[s], DK_NAME[g_DoorKind[s]][2], "its sill didn't come in time")
 	g_DoorKind[s] = DK_PLAIN
 }
 
