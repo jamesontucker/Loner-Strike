@@ -218,7 +218,7 @@
     "hide": "Sulge overlay",
     "resize": "Lohista overlay suuruse muutmiseks",
     "fullscreenTitle": "Sinu mäng on päris täisekraanil",
-    "fullscreenText": "Overlay ei saa päris täisekraanil mängu peal näidata: mäng hoopis minimeeritakse. Mängi raamita aknas: lülita siin sisse „Käivita mäng raamita aknas“ ja käivita mäng uuesti lehelt „Mängi“ või vali mängu videoseadetes („Video“) aknarežiim.",
+    "fullscreenText": "Overlay ei saa päris täisekraanil mängu peal näidata: mäng hoopis minimeeritakse. Lülita siin sisse „Käivita mäng raamita aknas“ (see kehtib, kui mäng on seatud sinu ekraani suurusele) või vali „Aknas“ jaotises „Sihik ja konfig › Video ja HUD“. Seejärel käivita mäng uuesti lehelt „Mängi“.",
     "fullscreenFix": "Käivita mäng raamita aknas",
     "fullscreenOk": "Selge"
   },
@@ -305,7 +305,7 @@
     "more": "gamebanana allalaadimine hangi kaardid download",
     "tools_people": "botid nimed isiksused iseloom",
     "tools_community": "jaga avalda allalaadimine share",
-    "tools_playercfg": "sihik konfig cfg klahvid hiir crosshair",
+    "tools_playercfg": "sihik konfig cfg klahvid hiir crosshair eraldusvõime resolutsioon ekraani suurus täisekraan aknas video",
     "bots_memory": "mälu mäletamine privaatsus unusta hüüdnimi hetked botisõbrad",
     "settings": "eelistused valikud keel seaded",
     "yourgame": "minu mäng oma kohalik host hostimine inimesed",

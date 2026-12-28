@@ -308,6 +308,7 @@
     "languageInfo": "Hlasové příkazy rozumí tomuto jazyku. „Automaticky“ se řídí jazykem aplikace. Nastavuje se pevně a nehádá se u každé hlášky, protože odhad z pár slov bývá často špatně. Jedna volba pro tvoje hry i tvoje servery na tomto počítači; linuxový server ji dostane, když se na něm hlas nastaví.",
     "auto": "Automaticky ({{name}})",
     "asSaid": "Hlášky v tomto jazyce jdou botům tak, jak je řekneš.",
+    "weakLang": "Hlasové příkazy tomuhle jazyku rozumí hůř než většině ostatních. Psaný chat je spolehlivější.",
     "model": "Model řeči",
     "base": "Base",
     "small": "Small",

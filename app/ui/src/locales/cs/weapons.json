@@ -847,12 +847,12 @@
   "modelPick": {
     "search": "Hledat modely: v_, ak47, custom/…",
     "usedBy": "Používá: {{users}}",
+    "removing": "Odebírání…",
     "removeTitle": "Odebrat {{file}} ze hry",
     "removeAsk": "Odebrat {{file}} ze hry? Zůstane záloha a kdykoli ho můžeš importovat znovu.",
     "removeFailed": "Model se nepodařilo odebrat.",
     "removed": "{{file}} odebrán ze hry.",
     "more": "Zobrazeno {{shown}} z {{total}}. Zbytek najdeš hledáním.",
-    "removing": "Odebírání…",
     "removeAskUsed_one": "Odebrat {{file}} ze hry? Používá ho: {{users}}; vrátí se k modelu své základny, dokud nevybereš jiný. Zůstane záloha.",
     "removeAskUsed_few": "Odebrat {{file}} ze hry? Používá ho: {{users}}; vrátí se k modelu své základny, dokud nevybereš jiný. Zůstane záloha.",
     "removeAskUsed_other": "Odebrat {{file}} ze hry? Používá ho: {{users}}; vrátí se k modelu své základny, dokud nevybereš jiný. Zůstane záloha."

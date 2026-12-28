@@ -199,5 +199,6 @@
   "cameraTop": "Desde arriba",
   "atPoint": "en {{point}}",
   "damagedKnowledge": "No se pudo leer el archivo de conocimiento de este mapa. Puede estar dañado; jugar el mapa con bots lo reconstruye.",
-  "damagedRecording": "No se pudo leer esta grabación. Puede estar cortada o dañada."
+  "damagedRecording": "No se pudo leer esta grabación. Puede estar cortada o dañada.",
+  "testRoomNoJumps": "La sala de pruebas no tiene conexiones de salto."
 }

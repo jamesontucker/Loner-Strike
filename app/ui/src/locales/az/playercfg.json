@@ -199,5 +199,29 @@
     "reload": "Yeni ayarları işlət",
     "keep": "Seçimlərimi saxla"
   },
-  "seeThrough": "Şəffaf"
+  "seeThrough": "Şəffaf",
+  "res": {
+    "title": "Ekran ölçüsü",
+    "info": "Counter-Strike və Condition Zero-nun başladığı ölçü və ekran rejimi. Bu, oyunun «Options › Video» bölməsindəki eyni ayardır: birində dəyişiklik o birində də görünür və hər iki oyuna aiddir.",
+    "now": "İndi: {{size}}, {{mode}}",
+    "notSet": "Hələ seçilməyib: oyun öz standart ayarını işlədir",
+    "sizeLabel": "Ekran ölçüsü",
+    "modeLabel": "Ekran rejimi",
+    "fullscreen": "Tam ekran",
+    "windowed": "Pəncərədə",
+    "yourScreen": "{{size}} (ekranınız)",
+    "groupStandard": "4:3 və 5:4",
+    "groupWide": "Geniş ekran",
+    "borderlessUsed": "Ekranınızın ölçüsündə «Oyna» oyunu çərçivəsiz pəncərədə başladır ki, overlay onun üstündə görünə bilsin (<link>Ayarlar › Overlay</link>).",
+    "borderlessNotUsed": "Bu ölçüdə oyun tam ekranda, düz burada qurulduğu kimi başlayır. Overlay tam ekranın üstündə görünə bilmir: ondan istifadə etmək üçün «Pəncərədə» və ya ekranınızın ölçüsünü seçin (<link>Ayarlar › Overlay</link>).",
+    "borderlessNotUsedWindowed": "Bu ölçüdə oyun pəncərədə, düz burada qurulduğu kimi başlayır və overlay onun üstündə görünə bilir (<link>Ayarlar › Overlay</link>).",
+    "borderlessOff": "Oyun düz burada qurulduğu kimi başlayır. Overlay-dan tam ekranın üstündə istifadə etmək üçün <link>Ayarlar › Overlay</link> bölməsində çərçivəsiz pəncərəni açın.",
+    "blackBars": "Geniş ekranlı monitorda bu ölçünün ekranı doldurması və ya qara zolaqlar göstərməsi oyundan yox, videokartınızın miqyaslama ayarından asılıdır.",
+    "steam": "{{game}} üçün Steam başlatma parametrləriniz pəncərəni təyin edir ({{switches}}) və onlar bu ayardan üstündür. Bu ayardan istifadə etmək üçün onları Steam-də silin: oyuna sağ klik edin, sonra «Properties».",
+    "running": "Oyun açıqdır: buradakı dəyişiklik növbəti başlanğıcda tətbiq olunacaq.",
+    "pending": "Növbəti başlanğıc üçün yadda saxlanıldı: {{size}}.",
+    "mac": "Mac-da ekran ölçüsünü oyunun «Options › Video» bölməsində dəyişin. Loner-Strike orada seçdiyinizi saxlayır.",
+    "appStore": "Loner-Strike oyunu burada seçilmiş ölçüdə başladır.",
+    "where": "Oyunun ekran ölçüsü (CS və CZ)"
+  }
 }

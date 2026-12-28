@@ -842,12 +842,12 @@
   "modelPick": {
     "search": "Model axtar: v_, ak47, custom/…",
     "usedBy": "İstifadə edir: {{users}}",
+    "removing": "Silinir…",
     "removeTitle": "{{file}} faylını oyundan sil",
     "removeAsk": "{{file}} oyundan silinsin? Ehtiyat nüsxəsi qalır və istənilən vaxt yenidən idxal edə bilərsiniz.",
     "removeFailed": "Model silinə bilmədi.",
     "removed": "{{file}} oyundan silindi.",
     "more": "{{total}} içindən {{shown}} göstərilir. Qalanını axtarışla tapın.",
-    "removing": "Silinir…",
     "removeAskUsed_one": "{{file}} oyundan silinsin? {{users}} onu istifadə edir; siz başqasını seçənə qədər öz bazalarının modelinə qayıdırlar. Ehtiyat nüsxəsi qalır.",
     "removeAskUsed_other": "{{file}} oyundan silinsin? {{users}} onu istifadə edir; siz başqasını seçənə qədər öz bazalarının modelinə qayıdırlar. Ehtiyat nüsxəsi qalır."
   }

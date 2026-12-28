@@ -722,10 +722,17 @@
     "sideShown": "See on zombirežiimis: määra, kas see võib olla inimestel, zombidel või mõlemal."
   },
   "takenYours": "Oled faili {{name}} juba lisanud. Asenda see sellega (vanast jääb varukoopia) või too see teise nimega.",
-  "replacedFile": "{{file}} asendatud: kõigel, mis seda kasutab, on uus.",
-  "couldntReplaceFile": "Faili ei saanud asendada.",
   "replaceIt": "Asenda",
   "replacing": "Asendamine…",
+  "replacedFile": "{{file}} asendatud: kõigel, mis seda kasutab, on uus.",
+  "couldntReplaceFile": "Faili ei saanud asendada.",
   "takenYoursUsed_one": "Oled faili {{name}} juba lisanud ja seda kasutab: {{users}}. Asenda see sellega (relv saab uue, vanast jääb varukoopia) või too see teise nimega.",
-  "takenYoursUsed_other": "Oled faili {{name}} juba lisanud ja seda kasutavad: {{users}}. Asenda see sellega (nad saavad uue, vanast jääb varukoopia) või too see teise nimega."
+  "takenYoursUsed_other": "Oled faili {{name}} juba lisanud ja seda kasutavad: {{users}}. Asenda see sellega (nad saavad uue, vanast jääb varukoopia) või too see teise nimega.",
+  "jumpMarksTitle": "Hüppeühendused",
+  "jumpMarksNoNav": "Waypointid märgivad hüppeid, aga sellel kaardil pole veel bottide nav-faili, nii et neid ei saa hüppeühendustena proovida.",
+  "jumpMarksLand_one": "Waypointide märgitud {{tried}} hüppest {{count}} maandub kindlalt, kui rakendus seda proovib, nii et sellest saab teha hüppeühenduse, mida botid kasutavad (vihjed jäävad nii, nagu on).",
+  "jumpMarksLand_other": "Waypointide märgitud {{tried}} hüppest {{count}} maanduvad kindlalt, kui rakendus neid proovib, nii et neist saab teha hüppeühendused, mida botid kasutavad (vihjed jäävad nii, nagu on).",
+  "addJumpLinks_one": "Lisa {{count}} hüppeühendus",
+  "addJumpLinks_other": "Lisa {{count}} hüppeühendust",
+  "jumpMarksInNavFixer": "Impordi see fail Nav-parandaja jaotises „Vihjed“, et lisada need hüppeühendustena."
 }

@@ -166,7 +166,7 @@
     "mode-deathrace": "Death Race: Renn mit dem Messer über die deathrace_-Maps, zerschlag Kisten für Speed, God Mode oder eine Uzi mit 3 Schuss, meide die Todeskisten; wer zuerst den Ziel-Knopf drückt, gewinnt (Bots rennen mit)",
     "mode-deathrun": "Ein Spieler löst die Fallen aus, alle anderen rennen den Kurs (auch Bots lösen Fallen aus)",
     "mode-gungame": "Gun Game – steig mit Kills durch alle Waffen auf; wer zuerst das Messer-Level schafft, gewinnt (Jeder gegen jeden, Teams mit gemeinsamem Level oder zwei Teams, in denen jeder allein levelt)",
-    "mode-hns": "Hide and Seek: Terroristen verstecken sich mit Granaten, CTs jagen sie mit Messern; gewinnen die Sucher, werden die Teams getauscht",
+    "mode-hns": "Verstecken: Klassisch (Terroristen verstecken sich mit Granaten, CTs jagen sie mit Messern) und Jagd (Terroristen rennen und nutzen ihr Movement, CTs jagen sie mit Messern); gewinnen die Sucher, werden die Teams getauscht",
     "mode-kreedz": "Kreedz: Solo-Kletter-Maps mit Timer, Checkpoints und lokalen Top-15-Rekorden (keine Bots)",
     "mode-paintball": "Paintball Elimination: Paintball-Waffen, ein Treffer und du bist raus, bis dein Killer auch raus ist; Rechtsklick zum Sprinten",
     "mode-shero": "Leveln und Superhelden wählen (40 Helden); Bots wählen Helden und nutzen Kräfte; XP bleibt gespeichert",

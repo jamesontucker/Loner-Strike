@@ -722,10 +722,17 @@
     "sideShown": "C'est dans un mode zombie : choisis si les humains, les zombies ou les deux y ont accès."
   },
   "takenYours": "Vous avez déjà ajouté {{name}}. Remplacez-le par celui-ci (l'ancien est sauvegardé), ou importez celui-ci sous un autre nom.",
-  "replacedFile": "{{file}} remplacé : tout ce qui l'utilise a le nouveau.",
-  "couldntReplaceFile": "Impossible de remplacer le fichier.",
   "replaceIt": "Le remplacer",
   "replacing": "Remplacement…",
+  "replacedFile": "{{file}} remplacé : tout ce qui l'utilise a le nouveau.",
+  "couldntReplaceFile": "Impossible de remplacer le fichier.",
   "takenYoursUsed_one": "Vous avez déjà ajouté {{name}}, et {{users}} l'utilise. Remplacez-le par celui-ci (l'arme reçoit le nouveau, l'ancien est sauvegardé), ou importez celui-ci sous un autre nom.",
-  "takenYoursUsed_other": "Vous avez déjà ajouté {{name}}, et {{users}} l'utilisent. Remplacez-le par celui-ci (ils reçoivent le nouveau, l'ancien est sauvegardé), ou importez celui-ci sous un autre nom."
+  "takenYoursUsed_other": "Vous avez déjà ajouté {{name}}, et {{users}} l'utilisent. Remplacez-le par celui-ci (ils reçoivent le nouveau, l'ancien est sauvegardé), ou importez celui-ci sous un autre nom.",
+  "jumpMarksTitle": "Liens de saut",
+  "jumpMarksNoNav": "Les waypoints marquent des sauts, mais cette map n'a pas encore de nav de bots, donc on ne peut pas les essayer comme liens de saut.",
+  "jumpMarksLand_one": "{{count}} des {{tried}} sauts marqués par les waypoints atterrit de façon fiable quand l'app l'essaie, donc il peut devenir un lien de saut que les bots prennent (les indices restent comme ils sont).",
+  "jumpMarksLand_other": "{{count}} des {{tried}} sauts marqués par les waypoints atterrissent de façon fiable quand l'app les essaie, donc ils peuvent devenir des liens de saut que les bots prennent (les indices restent comme ils sont).",
+  "addJumpLinks_one": "Ajouter {{count}} lien de saut",
+  "addJumpLinks_other": "Ajouter {{count}} liens de saut",
+  "jumpMarksInNavFixer": "Importe ce fichier dans les Indices du Réparateur de nav pour les ajouter comme liens de saut."
 }

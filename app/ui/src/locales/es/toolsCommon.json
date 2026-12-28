@@ -758,11 +758,20 @@
     "sideShown": "Está en un modo zombie: indica si pueden serlo los humanos, los zombies o ambos."
   },
   "takenYours": "Ya añadiste {{name}} antes. Reemplázalo por este (se guarda una copia del anterior) o trae este con otro nombre.",
-  "replacedFile": "{{file}} reemplazado: todo lo que lo usa tiene el nuevo.",
-  "couldntReplaceFile": "No se pudo reemplazar el archivo.",
   "replaceIt": "Reemplazarlo",
   "replacing": "Reemplazando…",
+  "replacedFile": "{{file}} reemplazado: todo lo que lo usa tiene el nuevo.",
+  "couldntReplaceFile": "No se pudo reemplazar el archivo.",
   "takenYoursUsed_one": "Ya añadiste {{name}} antes y {{users}} lo usa. Reemplázalo por este (el arma recibe el nuevo y se guarda una copia del anterior) o trae este con otro nombre.",
   "takenYoursUsed_many": "Ya añadiste {{name}} antes y {{users}} lo usan. Reemplázalo por este (recibirán el nuevo y se guarda una copia del anterior) o trae este con otro nombre.",
-  "takenYoursUsed_other": "Ya añadiste {{name}} antes y {{users}} lo usan. Reemplázalo por este (recibirán el nuevo y se guarda una copia del anterior) o trae este con otro nombre."
+  "takenYoursUsed_other": "Ya añadiste {{name}} antes y {{users}} lo usan. Reemplázalo por este (recibirán el nuevo y se guarda una copia del anterior) o trae este con otro nombre.",
+  "jumpMarksTitle": "Conexiones de salto",
+  "jumpMarksNoNav": "Los waypoints marcan saltos, pero este mapa todavía no tiene nav de bots, así que no se pueden probar como conexiones de salto.",
+  "jumpMarksLand_one": "{{count}} de los {{tried}} saltos que marcan los waypoints aterriza bien cuando la app lo prueba, así que puede ser una conexión de salto que usen los bots (los hints quedan como están).",
+  "jumpMarksLand_many": "{{count}} de los {{tried}} saltos que marcan los waypoints aterrizan bien cuando la app los prueba, así que pueden ser conexiones de salto que usen los bots (los hints quedan como están).",
+  "jumpMarksLand_other": "{{count}} de los {{tried}} saltos que marcan los waypoints aterrizan bien cuando la app los prueba, así que pueden ser conexiones de salto que usen los bots (los hints quedan como están).",
+  "addJumpLinks_one": "Agregar {{count}} conexión de salto",
+  "addJumpLinks_many": "Agregar {{count}} conexiones de salto",
+  "addJumpLinks_other": "Agregar {{count}} conexiones de salto",
+  "jumpMarksInNavFixer": "Importa este archivo en Hints del Reparador de nav para agregarlos como conexiones de salto."
 }

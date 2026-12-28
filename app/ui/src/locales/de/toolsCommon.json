@@ -722,10 +722,17 @@
     "sideShown": "Es ist in einem Zombie-Modus: Leg fest, ob Menschen, Zombies oder beide es sein können."
   },
   "takenYours": "Du hast {{name}} schon einmal hinzugefügt. Ersetze es durch diese Datei (das Alte wird gesichert) oder bring diese unter einem anderen Namen ins Spiel.",
-  "replacedFile": "{{file}} ersetzt: Alles, was es nutzt, hat jetzt das neue.",
-  "couldntReplaceFile": "Die Datei konnte nicht ersetzt werden.",
   "replaceIt": "Ersetzen",
   "replacing": "Wird ersetzt…",
+  "replacedFile": "{{file}} ersetzt: Alles, was es nutzt, hat jetzt das neue.",
+  "couldntReplaceFile": "Die Datei konnte nicht ersetzt werden.",
   "takenYoursUsed_one": "Du hast {{name}} schon einmal hinzugefügt, und {{users}} nutzt es. Ersetze es durch diese Datei (die Waffe bekommt die neue, das Alte wird gesichert) oder bring diese unter einem anderen Namen ins Spiel.",
-  "takenYoursUsed_other": "Du hast {{name}} schon einmal hinzugefügt, und {{users}} nutzen es. Ersetze es durch diese Datei (sie bekommen die neue, das Alte wird gesichert) oder bring diese unter einem anderen Namen ins Spiel."
+  "takenYoursUsed_other": "Du hast {{name}} schon einmal hinzugefügt, und {{users}} nutzen es. Ersetze es durch diese Datei (sie bekommen die neue, das Alte wird gesichert) oder bring diese unter einem anderen Namen ins Spiel.",
+  "jumpMarksTitle": "Sprung-Links",
+  "jumpMarksNoNav": "Die Waypoints markieren Sprünge, aber diese Map hat noch keine Bot-Nav, also lassen sie sich nicht als Sprung-Links ausprobieren.",
+  "jumpMarksLand_one": "{{count}} der {{tried}} Sprünge, die die Waypoints markieren, landet zuverlässig, wenn die App ihn ausprobiert, und kann also ein Sprung-Link werden, den die Bots nehmen (die Hinweise bleiben, wie sie sind).",
+  "jumpMarksLand_other": "{{count}} der {{tried}} Sprünge, die die Waypoints markieren, landen zuverlässig, wenn die App sie ausprobiert, und können also Sprung-Links werden, die die Bots nehmen (die Hinweise bleiben, wie sie sind).",
+  "addJumpLinks_one": "{{count}} Sprung-Link hinzufügen",
+  "addJumpLinks_other": "{{count}} Sprung-Links hinzufügen",
+  "jumpMarksInNavFixer": "Importiere diese Datei in der Nav-Reparatur unter „Hinweise“, um sie als Sprung-Links hinzuzufügen."
 }

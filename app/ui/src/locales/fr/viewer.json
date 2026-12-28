@@ -15,5 +15,15 @@
   "navArea": "Zone de nav {{id}}",
   "navAreaPlace": "Zone de nav {{id}} · {{place}}",
   "lookGame": "Comme le jeu",
-  "lookBright": "Lumineux"
+  "lookBright": "Lumineux",
+  "jumpKind1": "Saut en courant",
+  "jumpKind2": "Saut accroupi",
+  "jumpKind3": "Longjump",
+  "jumpKind4": "Countjump",
+  "jumpHover": "{{kind}}, {{wins}} réussis sur 10 (zones {{from}} à {{to}})",
+  "jumpRisky": "un raté peut tuer",
+  "jumpKindLower1": "saut en courant",
+  "jumpKindLower2": "saut accroupi",
+  "jumpKindLower3": "longjump",
+  "jumpKindLower4": "countjump"
 }

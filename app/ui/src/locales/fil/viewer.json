@@ -15,5 +15,15 @@
   "navArea": "Nav area {{id}}",
   "navAreaPlace": "Nav area {{id}} · {{place}}",
   "lookGame": "Gaya ng game",
-  "lookBright": "Maliwanag"
+  "lookBright": "Maliwanag",
+  "jumpKind1": "Running jump",
+  "jumpKind2": "Duck jump",
+  "jumpKind3": "Long jump",
+  "jumpKind4": "Count jump",
+  "jumpHover": "{{kind}}, {{wins}} sa 10 ang lumapag (area {{from}} hanggang {{to}})",
+  "jumpRisky": "nakamamatay kapag sumablay",
+  "jumpKindLower1": "running jump",
+  "jumpKindLower2": "duck jump",
+  "jumpKindLower3": "long jump",
+  "jumpKindLower4": "count jump"
 }

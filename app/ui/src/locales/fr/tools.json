@@ -194,5 +194,6 @@
   "cameraTop": "Vue de dessus",
   "atPoint": "à {{point}}",
   "damagedKnowledge": "Le fichier de connaissance de cette map n'a pas pu être lu. Il est peut-être endommagé ; jouer la map avec des bots le reconstruit.",
-  "damagedRecording": "Cet enregistrement n'a pas pu être lu. Il est peut-être tronqué ou endommagé."
+  "damagedRecording": "Cet enregistrement n'a pas pu être lu. Il est peut-être tronqué ou endommagé.",
+  "testRoomNoJumps": "La salle de test n'a pas de liens de saut."
 }

@@ -16,5 +16,15 @@
   "navArea": "Área de nav {{id}}",
   "navAreaPlace": "Área de nav {{id}} · {{place}}",
   "lookGame": "Como el juego",
-  "lookBright": "Brillante"
+  "lookBright": "Brillante",
+  "jumpKind1": "Salto corriendo",
+  "jumpKind2": "Duck jump",
+  "jumpKind3": "Long jump",
+  "jumpKind4": "Count jump",
+  "jumpHover": "{{kind}}, {{wins}} de 10 aterrizaron (áreas {{from}} a {{to}})",
+  "jumpRisky": "fallar puede matar",
+  "jumpKindLower1": "salto corriendo",
+  "jumpKindLower2": "duck jump",
+  "jumpKindLower3": "long jump",
+  "jumpKindLower4": "count jump"
 }

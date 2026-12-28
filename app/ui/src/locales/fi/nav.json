@@ -218,7 +218,7 @@
     "hide": "Sulje overlay",
     "resize": "Muuta overlayn kokoa vetämällä",
     "fullscreenTitle": "Pelisi on aidossa koko näytön tilassa",
-    "fullscreenText": "Overlay ei voi näkyä aidossa koko näytön tilassa olevan pelin päällä: peli pienennetään sen sijaan. Pelaa reunattomassa ikkunassa: ota tästä käyttöön ”Käynnistä peli reunattomana” ja käynnistä peli uudelleen Pelaa-sivulta, tai valitse ikkunatila pelin ”Video”-asetuksista.",
+    "fullscreenText": "Overlay ei voi näkyä aidossa koko näytön tilassa olevan pelin päällä: peli pienennetään sen sijaan. Ota tästä käyttöön ”Käynnistä peli reunattomana” (sitä käytetään, kun peli on asetettu näyttösi kokoiseksi) tai valitse Ikkunassa kohdassa Tähtäin ja konffi › Kuva ja HUD. Käynnistä sitten peli uudelleen Pelaa-sivulta.",
     "fullscreenFix": "Käynnistä peli reunattomana",
     "fullscreenOk": "Selvä"
   },
@@ -305,7 +305,7 @@
     "more": "gamebanana lataa hae lisää karttoja kartat download maps",
     "tools_people": "botit nimet persoonallisuudet luonne bottihahmot bots names",
     "tools_community": "jaa julkaise lataa yhteisö share publish",
-    "tools_playercfg": "tähtäin konffi näppäimet hiiri crosshair config",
+    "tools_playercfg": "tähtäin konffi näppäimet hiiri crosshair config resoluutio näytön koko koko näyttö ikkuna video kuva",
     "bots_memory": "muisti muistaa yksityisyys unohda lempinimi hetket bottikaverit memory",
     "settings": "asetukset valinnat kieli preferences",
     "yourgame": "oma peli paikallinen isännöi ihmiset my game host",

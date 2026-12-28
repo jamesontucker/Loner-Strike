@@ -15,5 +15,15 @@
   "navArea": "Nav-Area {{id}}",
   "navAreaPlace": "Nav-Area {{id}} · {{place}}",
   "lookGame": "Wie im Spiel",
-  "lookBright": "Hell"
+  "lookBright": "Hell",
+  "jumpKind1": "Laufsprung",
+  "jumpKind2": "Duckjump",
+  "jumpKind3": "Longjump",
+  "jumpKind4": "Countjump",
+  "jumpHover": "{{kind}}, {{wins}} von 10 gelandet (Areas {{from}} bis {{to}})",
+  "jumpRisky": "Fehlsprung kann töten",
+  "jumpKindLower1": "Laufsprung",
+  "jumpKindLower2": "Duckjump",
+  "jumpKindLower3": "Longjump",
+  "jumpKindLower4": "Countjump"
 }

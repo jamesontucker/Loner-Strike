@@ -15,5 +15,15 @@
   "navArea": "Nav-ala {{id}}",
   "navAreaPlace": "Nav-ala {{id}} · {{place}}",
   "lookGame": "Nagu mängus",
-  "lookBright": "Hele"
+  "lookBright": "Hele",
+  "jumpKind1": "Jooksuhüpe",
+  "jumpKind2": "Duck jump",
+  "jumpKind3": "Long jump",
+  "jumpKind4": "Count jump",
+  "jumpHover": "{{kind}}, 10-st maandus {{wins}} (alad {{from}} kuni {{to}})",
+  "jumpRisky": "möödahüpe võib tappa",
+  "jumpKindLower1": "jooksuhüpe",
+  "jumpKindLower2": "duck jump",
+  "jumpKindLower3": "long jump",
+  "jumpKindLower4": "count jump"
 }

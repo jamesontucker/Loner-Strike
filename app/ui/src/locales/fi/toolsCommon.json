@@ -722,10 +722,17 @@
     "sideShown": "Se on zombitilassa: aseta, voivatko ihmiset, zombit vai molemmat olla se."
   },
   "takenYours": "Olet lisännyt tiedoston {{name}} aiemmin. Korvaa se tällä (vanhasta jää varmuuskopio) tai tuo tämä toisella nimellä.",
-  "replacedFile": "{{file}} korvattu: kaikilla sitä käyttävillä on uusi.",
-  "couldntReplaceFile": "Tiedostoa ei voitu korvata.",
   "replaceIt": "Korvaa",
   "replacing": "Korvataan…",
+  "replacedFile": "{{file}} korvattu: kaikilla sitä käyttävillä on uusi.",
+  "couldntReplaceFile": "Tiedostoa ei voitu korvata.",
   "takenYoursUsed_one": "Olet lisännyt tiedoston {{name}} aiemmin, ja {{users}} käyttää sitä. Korvaa se tällä (ase saa uuden, vanhasta jää varmuuskopio) tai tuo tämä toisella nimellä.",
-  "takenYoursUsed_other": "Olet lisännyt tiedoston {{name}} aiemmin, ja {{users}} käyttävät sitä. Korvaa se tällä (ne saavat uuden, vanhasta jää varmuuskopio) tai tuo tämä toisella nimellä."
+  "takenYoursUsed_other": "Olet lisännyt tiedoston {{name}} aiemmin, ja {{users}} käyttävät sitä. Korvaa se tällä (ne saavat uuden, vanhasta jää varmuuskopio) tai tuo tämä toisella nimellä.",
+  "jumpMarksTitle": "Hyppylinkit",
+  "jumpMarksNoNav": "Reittipisteet merkitsevät hyppyjä, mutta tällä kartalla ei ole vielä botin nav-tiedostoa, joten niitä ei voi kokeilla hyppylinkkeinä.",
+  "jumpMarksLand_one": "{{count}} reittipisteiden merkitsemästä {{tried}} hypystä onnistuu varmasti, kun sovellus kokeilee sitä, joten siitä voi tulla hyppylinkki, jota botit käyttävät (vihjeet jäävät ennalleen).",
+  "jumpMarksLand_other": "{{count}} reittipisteiden merkitsemästä {{tried}} hypystä onnistuu varmasti, kun sovellus kokeilee niitä, joten niistä voi tulla hyppylinkkejä, joita botit käyttävät (vihjeet jäävät ennalleen).",
+  "addJumpLinks_one": "Lisää {{count}} hyppylinkki",
+  "addJumpLinks_other": "Lisää {{count}} hyppylinkkiä",
+  "jumpMarksInNavFixer": "Tuo tämä tiedosto Nav-korjaimen Vihjeisiin lisätäksesi ne hyppylinkkeinä."
 }

@@ -194,5 +194,6 @@
   "cameraTop": "Ülaltvaade",
   "atPoint": "punktis {{point}}",
   "damagedKnowledge": "Selle kaardi kaarditeadmiste faili ei õnnestunud lugeda. See võib olla rikutud; kui kaarti bottidega mängid, ehitatakse see uuesti.",
-  "damagedRecording": "Seda salvestist ei õnnestunud lugeda. See võib olla katkenud või rikutud."
+  "damagedRecording": "Seda salvestist ei õnnestunud lugeda. See võib olla katkenud või rikutud.",
+  "testRoomNoJumps": "Testiruumil pole hüppeühendusi."
 }

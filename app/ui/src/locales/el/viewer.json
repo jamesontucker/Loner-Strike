@@ -15,5 +15,15 @@
   "navArea": "Περιοχή nav {{id}}",
   "navAreaPlace": "Περιοχή nav {{id}} · {{place}}",
   "lookGame": "Όπως στο παιχνίδι",
-  "lookBright": "Φωτεινή"
+  "lookBright": "Φωτεινή",
+  "jumpKind1": "Άλμα με φόρα",
+  "jumpKind2": "Duck jump",
+  "jumpKind3": "Long jump",
+  "jumpKind4": "Count jump",
+  "jumpHover": "{{kind}}, {{wins}} από 10 προσγειώθηκαν (περιοχές {{from}} έως {{to}})",
+  "jumpRisky": "η αστοχία μπορεί να σκοτώσει",
+  "jumpKindLower1": "άλμα με φόρα",
+  "jumpKindLower2": "duck jump",
+  "jumpKindLower3": "long jump",
+  "jumpKindLower4": "count jump"
 }

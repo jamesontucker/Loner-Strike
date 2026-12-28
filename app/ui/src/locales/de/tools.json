@@ -194,5 +194,6 @@
   "cameraTop": "Von oben",
   "atPoint": "bei {{point}}",
   "damagedKnowledge": "Die Wissensdatei dieser Map ließ sich nicht lesen. Vielleicht ist sie beschädigt; ein Spiel auf der Map mit Bots baut sie neu.",
-  "damagedRecording": "Diese Aufnahme ließ sich nicht lesen. Vielleicht ist sie abgeschnitten oder beschädigt."
+  "damagedRecording": "Diese Aufnahme ließ sich nicht lesen. Vielleicht ist sie abgeschnitten oder beschädigt.",
+  "testRoomNoJumps": "Der Testraum hat keine Sprung-Links."
 }

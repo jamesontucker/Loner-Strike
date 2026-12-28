@@ -199,5 +199,29 @@
     "reload": "Gamitin ang bagong settings",
     "keep": "Panatilihin ang mga pinili ko"
   },
-  "seeThrough": "Transparent"
+  "seeThrough": "Transparent",
+  "res": {
+    "title": "Resolution",
+    "info": "Ang laki at display mode na pinagsisimulan ng Counter-Strike at Condition Zero. Ito rin ang setting sa Options › Video ng game: lalabas sa pareho ang pagbabago sa alinman sa dalawa, at para ito sa parehong game.",
+    "now": "Ngayon: {{size}}, {{mode}}",
+    "notSet": "Hindi pa napipili: default ang ginagamit ng game",
+    "sizeLabel": "Laki ng screen",
+    "modeLabel": "Display mode",
+    "fullscreen": "Fullscreen",
+    "windowed": "Windowed",
+    "yourScreen": "{{size}} (screen mo)",
+    "groupStandard": "4:3 at 5:4",
+    "groupWide": "Widescreen",
+    "borderlessUsed": "Sa laki ng screen mo, sinisimulan ng Maglaro ang game bilang borderless window para lumabas ang overlay sa ibabaw nito (<link>Settings › Overlay</link>).",
+    "borderlessNotUsed": "Sa laking ito, magsisimula ang game sa fullscreen, eksakto gaya ng naka-set dito. Hindi lumalabas ang overlay sa ibabaw ng fullscreen: piliin ang Windowed o ang laki ng screen mo para magamit ito (<link>Settings › Overlay</link>).",
+    "borderlessNotUsedWindowed": "Sa laking ito, magsisimula ang game sa isang window, eksakto gaya ng naka-set dito, at lalabas ang overlay sa ibabaw nito (<link>Settings › Overlay</link>).",
+    "borderlessOff": "Magsisimula ang game eksakto gaya ng naka-set dito. Para magamit ang overlay sa ibabaw ng fullscreen, i-on ang borderless window sa <link>Settings › Overlay</link>.",
+    "blackBars": "Sa widescreen na monitor, kung mapupuno ng laking ito ang screen o magkakaroon ng itim na bar ay nakadepende sa scaling setting ng graphics card mo, hindi sa game.",
+    "steam": "Ang Steam launch options mo para sa {{game}} ang nagse-set ng window ({{switches}}), at mas nananaig ang mga iyon kaysa dito. Para magamit ang setting na ito, alisin ang mga iyon sa Steam: i-right-click ang game, tapos Properties.",
+    "running": "Bukas ang game: magkakabisa ang pagbabago dito sa susunod na pagsisimula nito.",
+    "pending": "Naka-save para sa susunod na pagsisimula: {{size}}.",
+    "mac": "Sa Mac, palitan ang resolution sa Options › Video ng game. Itatabi ng Loner-Strike ang pinili mo doon.",
+    "appStore": "Sinisimulan ng Loner-Strike ang game sa laking pinili dito.",
+    "where": "Resolution ng game (CS at CZ)"
+  }
 }

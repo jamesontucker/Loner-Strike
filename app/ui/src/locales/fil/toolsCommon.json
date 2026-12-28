@@ -722,10 +722,17 @@
     "sideShown": "Nasa zombie mode ito: i-set kung tao, zombie o pareho ang pwedeng maging ito."
   },
   "takenYours": "Nagdagdag ka na ng {{name}} dati. Palitan ito ng isang ito (may backup ang luma), o ipasok ito sa ibang pangalan.",
-  "replacedFile": "Pinalitan ang {{file}}: nasa lahat ng gumagamit nito na ang bago.",
-  "couldntReplaceFile": "Hindi mapalitan ang file.",
   "replaceIt": "Palitan",
   "replacing": "Pinapalitan…",
+  "replacedFile": "Pinalitan ang {{file}}: nasa lahat ng gumagamit nito na ang bago.",
+  "couldntReplaceFile": "Hindi mapalitan ang file.",
   "takenYoursUsed_one": "Nagdagdag ka na ng {{name}} dati, at ginagamit ito ng {{users}}. Palitan ito ng isang ito (makukuha nila ang bago, may backup ang luma), o ipasok ito sa ibang pangalan.",
-  "takenYoursUsed_other": "Nagdagdag ka na ng {{name}} dati, at ginagamit ito ng {{users}}. Palitan ito ng isang ito (makukuha nila ang bago, may backup ang luma), o ipasok ito sa ibang pangalan."
+  "takenYoursUsed_other": "Nagdagdag ka na ng {{name}} dati, at ginagamit ito ng {{users}}. Palitan ito ng isang ito (makukuha nila ang bago, may backup ang luma), o ipasok ito sa ibang pangalan.",
+  "jumpMarksTitle": "Mga jump link",
+  "jumpMarksNoNav": "May markang talon ang mga waypoint, pero wala pang bot nav ang map na ito, kaya hindi pa masusubukan ang mga ito bilang jump link.",
+  "jumpMarksLand_one": "{{count}} sa {{tried}} na talon na minarkahan ng mga waypoint ang maaasahang lumalapag kapag sinubukan ng app, kaya pwede itong maging jump link na gagamitin ng mga bot (hindi gagalawin ang mga hint).",
+  "jumpMarksLand_other": "{{count}} sa {{tried}} na talon na minarkahan ng mga waypoint ang maaasahang lumalapag kapag sinubukan ng app, kaya pwede silang maging jump link na gagamitin ng mga bot (hindi gagalawin ang mga hint).",
+  "addJumpLinks_one": "Idagdag ang {{count}} jump link",
+  "addJumpLinks_other": "Idagdag ang {{count}} jump link",
+  "jumpMarksInNavFixer": "I-import ang file na ito sa Mga hint ng Nav fixer para idagdag ang mga ito bilang jump link."
 }

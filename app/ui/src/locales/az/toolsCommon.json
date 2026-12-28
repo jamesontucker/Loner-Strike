@@ -722,10 +722,17 @@
     "sideShown": "Zombi rejimindədir: bu sinif insanlar, zombilər, yoxsa hər ikisi üçün olsun, təyin edin."
   },
   "takenYours": "{{name}} faylını əvvəl əlavə etmisiniz. Onu bununla əvəz edin (köhnəsinin ehtiyat nüsxəsi qalır) və ya bunu başqa adla gətirin.",
-  "replacedFile": "{{file}} əvəz edildi: onu istifadə edən hər şeydə artıq yenisi var.",
-  "couldntReplaceFile": "Fayl əvəz edilə bilmədi.",
   "replaceIt": "Əvəz et",
   "replacing": "Əvəz edilir…",
+  "replacedFile": "{{file}} əvəz edildi: onu istifadə edən hər şeydə artıq yenisi var.",
+  "couldntReplaceFile": "Fayl əvəz edilə bilmədi.",
   "takenYoursUsed_one": "{{name}} faylını əvvəl əlavə etmisiniz və {{users}} onu istifadə edir. Onu bununla əvəz edin (onlar yenisini alır, köhnəsinin ehtiyat nüsxəsi qalır) və ya bunu başqa adla gətirin.",
-  "takenYoursUsed_other": "{{name}} faylını əvvəl əlavə etmisiniz və {{users}} onu istifadə edir. Onu bununla əvəz edin (onlar yenisini alır, köhnəsinin ehtiyat nüsxəsi qalır) və ya bunu başqa adla gətirin."
+  "takenYoursUsed_other": "{{name}} faylını əvvəl əlavə etmisiniz və {{users}} onu istifadə edir. Onu bununla əvəz edin (onlar yenisini alır, köhnəsinin ehtiyat nüsxəsi qalır) və ya bunu başqa adla gətirin.",
+  "jumpMarksTitle": "Tullanma əlaqələri",
+  "jumpMarksNoNav": "Waypoint-lər tullanmaları işarələyir, amma bu xəritənin hələ bot nav-ı yoxdur, ona görə onları tullanma əlaqəsi kimi sınamaq olmur.",
+  "jumpMarksLand_one": "Waypoint-lərin işarələdiyi {{tried}} tullanmadan {{count}} tullanma tətbiq sınayanda etibarlı şəkildə yerə düşür, ona görə botların edəcəyi tullanma əlaqəsi ola bilər (işarələr olduğu kimi qalır).",
+  "jumpMarksLand_other": "Waypoint-lərin işarələdiyi {{tried}} tullanmadan {{count}} tullanma tətbiq sınayanda etibarlı şəkildə yerə düşür, ona görə botların edəcəyi tullanma əlaqələri ola bilər (işarələr olduğu kimi qalır).",
+  "addJumpLinks_one": "{{count}} tullanma əlaqəsi əlavə et",
+  "addJumpLinks_other": "{{count}} tullanma əlaqəsi əlavə et",
+  "jumpMarksInNavFixer": "Onları tullanma əlaqəsi kimi əlavə etmək üçün bu faylı Nav düzəldicinin «İşarələr» bölməsində idxal edin."
 }

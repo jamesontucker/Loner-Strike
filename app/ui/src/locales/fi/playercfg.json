@@ -199,5 +199,29 @@
     "reload": "Käytä uusia asetuksia",
     "keep": "Säilytä valintani"
   },
-  "seeThrough": "Läpinäkyvä"
+  "seeThrough": "Läpinäkyvä",
+  "res": {
+    "title": "Resoluutio",
+    "info": "Koko ja näyttötila, joilla Counter-Strike ja Condition Zero käynnistyvät. Sama asetus kuin pelin Options › Video: muutos kummassa tahansa näkyy molemmissa, ja se koskee kumpaakin peliä.",
+    "now": "Nyt: {{size}}, {{mode}}",
+    "notSet": "Ei vielä valittu: peli käyttää oletustaan",
+    "sizeLabel": "Näytön koko",
+    "modeLabel": "Näyttötila",
+    "fullscreen": "Koko näyttö",
+    "windowed": "Ikkunassa",
+    "yourScreen": "{{size}} (näyttösi)",
+    "groupStandard": "4:3 ja 5:4",
+    "groupWide": "Laajakuva",
+    "borderlessUsed": "Näyttösi koossa Pelaa käynnistää pelin reunattomana ikkunana, jotta overlay voi näkyä sen päällä (<link>Asetukset › Overlay</link>).",
+    "borderlessNotUsed": "Tässä koossa peli käynnistyy koko näytön tilassa, juuri niin kuin tässä on asetettu. Overlay ei voi näkyä koko näytön tilan päällä: valitse Ikkunassa tai näyttösi koko käyttääksesi sitä (<link>Asetukset › Overlay</link>).",
+    "borderlessNotUsedWindowed": "Tässä koossa peli käynnistyy ikkunassa, juuri niin kuin tässä on asetettu, ja overlay voi näkyä sen päällä (<link>Asetukset › Overlay</link>).",
+    "borderlessOff": "Peli käynnistyy juuri niin kuin tässä on asetettu. Jos haluat käyttää overlayta koko näytön tilassa, ota reunaton ikkuna käyttöön kohdassa <link>Asetukset › Overlay</link>.",
+    "blackBars": "Laajakuvanäytössä se, täyttääkö tämä koko ruudun vai näkyykö mustia palkkeja, riippuu näytönohjaimesi skaalausasetuksesta, ei pelistä.",
+    "steam": "Steamin käynnistysasetuksesi pelille {{game}} määräävät ikkunan ({{switches}}), ja ne voittavat tämän. Jos haluat käyttää tätä asetusta, poista ne Steamissä: napsauta peliä hiiren oikealla ja valitse Ominaisuudet.",
+    "running": "Peli on auki: muutos tulee voimaan, kun se seuraavan kerran käynnistyy.",
+    "pending": "Tallennettu seuraavaa käynnistystä varten: {{size}}.",
+    "mac": "Macilla vaihda resoluutio pelin Options › Video -valikossa. Loner-Strike säilyttää sen, minkä valitset siellä.",
+    "appStore": "Loner-Strike käynnistää pelin tässä valitussa koossa.",
+    "where": "Pelin resoluutio (CS ja CZ)"
+  }
 }

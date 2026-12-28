@@ -15,5 +15,15 @@
   "navArea": "nav एरिया {{id}}",
   "navAreaPlace": "nav एरिया {{id}} · {{place}}",
   "lookGame": "गेम जैसा",
-  "lookBright": "चमकीला"
+  "lookBright": "चमकीला",
+  "jumpKind1": "रनिंग जंप",
+  "jumpKind2": "डक जंप",
+  "jumpKind3": "लॉन्ग जंप",
+  "jumpKind4": "काउंट जंप",
+  "jumpHover": "{{kind}}, 10 में से {{wins}} सही लैंड हुए (एरिया {{from}} से {{to}})",
+  "jumpRisky": "चूकने पर मौत हो सकती है",
+  "jumpKindLower1": "रनिंग जंप",
+  "jumpKindLower2": "डक जंप",
+  "jumpKindLower3": "लॉन्ग जंप",
+  "jumpKindLower4": "काउंट जंप"
 }

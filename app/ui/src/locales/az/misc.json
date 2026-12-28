@@ -306,6 +306,7 @@
     "languageInfo": "Səsli əmrlər bu dili başa düşür. «Avtomatik» tətbiqin dilini izləyir. Dil hər cümlə üçün təxmin edilmir, əvvəlcədən seçilir, çünki bir neçə sözdən təxmin çox vaxt səhv çıxır. Bu kompüterdəki öz oyunlarınız və serverləriniz üçün bir seçim; Linux serveri onu orada səs qurulanda alır.",
     "auto": "Avtomatik ({{name}})",
     "asSaid": "Bu dildəki cümlələr botlara dediyiniz kimi çatır.",
+    "weakLang": "Səsli əmrlər bu dili əksər dillərdən daha az dəqiq başa düşür. Yazılı çat daha etibarlıdır.",
     "model": "Nitq modeli",
     "base": "Base",
     "small": "Small",

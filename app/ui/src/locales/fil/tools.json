@@ -194,5 +194,6 @@
   "cameraTop": "Top-down",
   "atPoint": "sa {{point}}",
   "damagedKnowledge": "Hindi mabasa ang knowledge file ng map na ito. Baka sira ito; bubuuin ulit ito kapag nilaro ang map kasama ang mga bot.",
-  "damagedRecording": "Hindi mabasa ang recording na ito. Baka putol o sira ito."
+  "damagedRecording": "Hindi mabasa ang recording na ito. Baka putol o sira ito.",
+  "testRoomNoJumps": "Walang jump link ang test room."
 }

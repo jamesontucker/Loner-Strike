@@ -166,7 +166,7 @@
     "mode-deathrace": "Death Race : fais la course sur les maps deathrace_ au couteau, casse des caisses pour gagner de la vitesse, le mode Dieu ou un uzi à 3 balles, évite les caisses piégées, le premier au bouton d'arrivée gagne (les bots courent aussi)",
     "mode-deathrun": "Un joueur déclenche les pièges, tous les autres font le parcours (les bots déclenchent aussi les pièges)",
     "mode-gungame": "Gun Game - passe par toutes les armes en faisant des kills ; le premier au niveau couteau gagne (chacun pour soi, équipes partageant un niveau, ou deux équipes où chacun progresse seul)",
-    "mode-hns": "Cache-cache : les Terroristes se cachent avec des grenades, les CT les chassent au couteau ; les équipes s'inversent quand les chercheurs gagnent",
+    "mode-hns": "Cache-cache : Classique (les Terroristes se cachent avec des grenades, les CT les chassent au couteau) et Poursuite (les Terroristes courent et jouent sur le mouvement, les CT les poursuivent au couteau) ; les équipes s'inversent quand les chercheurs gagnent",
     "mode-kreedz": "Kreedz : maps d'escalade en solo avec chrono, checkpoints et records Top 15 locaux (sans bots)",
     "mode-paintball": "Paintball Elimination : armes de paintball, une touche et tu sors jusqu'à ce que ton tueur sorte à son tour ; sprint avec clic droit",
     "mode-shero": "Monte en niveau et choisis des super-héros (40 héros) ; les bots choisissent des héros et utilisent des pouvoirs ; l'XP est sauvegardée",

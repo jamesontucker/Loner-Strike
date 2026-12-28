@@ -15,5 +15,15 @@
   "navArea": "ناحیهٔ nav {{id}}",
   "navAreaPlace": "ناحیهٔ nav {{id}} · {{place}}",
   "lookGame": "مثل بازی",
-  "lookBright": "روشن"
+  "lookBright": "روشن",
+  "jumpKind1": "پرش با دویدن",
+  "jumpKind2": "Duck jump",
+  "jumpKind3": "Long jump",
+  "jumpKind4": "Count jump",
+  "jumpHover": "{{kind}}، {{wins}} از 10 فرود آمد (ناحیه‌های {{from}} تا {{to}})",
+  "jumpRisky": "خطا می‌تواند بکشد",
+  "jumpKindLower1": "پرش با دویدن",
+  "jumpKindLower2": "duck jump",
+  "jumpKindLower3": "long jump",
+  "jumpKindLower4": "count jump"
 }

@@ -199,7 +199,9 @@
     "marking": "Merkitään…",
     "unmarking": "Poistetaan merkintää…",
     "unlinking": "Poistetaan linkkiä…",
-    "snapping": "Kohdistetaan…"
+    "snapping": "Kohdistetaan…",
+    "tryingJump": "Kokeillaan hyppyä…",
+    "deletingJump": "Poistetaan hyppylinkkiä…"
   },
   "viewTop": "Ylhäältä",
   "changes_one": "{{count}} muutos",
@@ -217,8 +219,35 @@
     "select": "Napsauta aluetta valitaksesi sen · Vaihto-napsautus lisää · F katsoo sitä · rulla zoomaa hiireen · Hiiren oikea pohjassa + WASD: lennä",
     "draw": "Piirrä alue vetämällä lattialla · keskiveto panoroi · Alt: ei kohdistusta · Esc lopettaa · Hiiren oikea pohjassa + WASD: lennä",
     "link": "Napsauta aluetta ja sitten sitä, johon se johtaa · Vaihto-napsautus yksisuuntaiselle pudotukselle · Esc lopettaa · Hiiren oikea pohjassa + WASD: lennä",
-    "hints": "Napsauta karttaa sijoittaaksesi vihjeen · napsauta vihjettä valitaksesi sen · Del poistaa sen · Esc lopettaa · Hiiren oikea pohjassa + WASD: lennä"
+    "hints": "Napsauta karttaa sijoittaaksesi vihjeen · napsauta vihjettä valitaksesi sen · Del poistaa sen · Esc lopettaa · Hiiren oikea pohjassa + WASD: lennä",
+    "jumps": "Napsauta lattiaa kohdasta, josta hyppy lähtee, ja sitten kohdasta, johon se laskeutuu · napsauta ponnistuskiekkoa valitaksesi linkin · Del poistaa sen · Esc lopettaa · Pidä oikeaa hiiren painiketta + WASD lentääksesi"
   },
   "saved": "Tallennettu.",
-  "otherProblems": "Muut"
+  "otherProblems": "Muut",
+  "jumpsMode": "Hypyt",
+  "jumpsModeHint": "Napsauta lattiaa kohdasta, josta hyppy lähtee, ja sitten kohdasta, johon se laskeutuu; napsauta ponnistuskiekkoa valitaksesi linkin",
+  "jumpsChip": "Napsauta, mistä hyppy lähtee, ja sitten, mihin se laskeutuu. Sovellus kokeilee sen ensin.",
+  "addedJump": "Lisätty: {{kind}} ({{wins}}/10 testihypystä onnistui).",
+  "deletedJump": "Hyppylinkki {{from}} → {{to}} poistettu.",
+  "jumpLinksTitle": "Hyppylinkit",
+  "jumpLinksHelp": "Hyppyjä, joita botit voivat tehdä siellä, missä nav-tiedostossa ei ole kävelyreittiä: kuilujen yli ja kielekkeille. Tallennetaan nav-tiedoston kanssa tiedostoon maps/<map>.jmp. Uusi linkki testataan ensin: se lisätään vain, jos se onnistuu vähintään 8 kertaa 10:stä, kun vauhdinotto on vähän pielessä, samaan tapaan kuin nav-paketin linkit tehdään.",
+  "jumpLinksCount_one": "{{count}} hyppylinkki.",
+  "jumpLinksCount_other": "{{count}} hyppylinkkiä.",
+  "jumpLinksNone": "Tällä kartalla ei ole vielä hyppylinkkejä.",
+  "jumpLinksNoneLeft": "Hyppylinkkejä ei ole enää jäljellä.",
+  "jumpLinksEdited": "Muutettu täällä: tiedosto on tallennuksen jälkeen sinun (nav-paketti ei kirjoita sen päälle).",
+  "jumpLinksOff_one": "{{count}} linkki ei enää sovi muokattuun nav-tiedostoon. Se on harmaa, ja tallennus poistaa sen.",
+  "jumpLinksOff_other": "{{count}} linkkiä ei enää sovi muokattuun nav-tiedostoon. Ne ovat harmaita, ja tallennus poistaa ne.",
+  "jumpPickTakeoff": "Lisää linkki napsauttamalla lattiaa kohdasta, josta hyppy lähtee.",
+  "jumpPickLanding": "Ponnistus kohdassa {{xyz}}. Napsauta nyt, mihin se laskeutuu (Esc aloittaa alusta).",
+  "deleteJump": "Poista tämä linkki",
+  "addJumpLinksLabel_one": "Lisää {{count}} hyppylinkki",
+  "addJumpLinksLabel_other": "Lisää {{count}} hyppylinkkiä",
+  "addedJumps_one": "Lisätty {{count}} hyppylinkki reittipisteistä.",
+  "addedJumps_other": "Lisätty {{count}} hyppylinkkiä reittipisteistä.",
+  "findJumps": "Etsi tämän kartan hypyt",
+  "findJumpsHelp": "Kokeilee hyppyä jokaisen kuilun yli ja jokaiselle kielekkeelle, jonne nav-tiedostossa ei ole kävelyreittiä, samaan tapaan kuin nav-paketin linkit tehdään: jokainen onnistuu vähintään 8 kertaa 10:stä, kun vauhdinotto on vähän pielessä, ja onnistuu myös muutaman yksikön päästä kummaltakin sivulta. Löydetyt linkit tulevat muutoksiisi yhtenä Kumoa-askeleena; käsin lisäämäsi tai poistamasi linkit jäävät ennalleen. Tallenna, niin ne säilyvät.",
+  "findingJumps": "Kokeillaan hyppyjä kartalla",
+  "findJumpsDidntStart": "Hyppyjen etsintä ei käynnistynyt.",
+  "jumpsByHand": "Käsin täällä: {{added}} lisätty, {{removed}} poistettu (hyppyjen etsintä jättää nämä ennalleen)."
 }

@@ -16,5 +16,15 @@
   "navArea": "אזור nav {{id}}",
   "navAreaPlace": "אזור nav {{id}} · {{place}}",
   "lookGame": "כמו במשחק",
-  "lookBright": "בהיר"
+  "lookBright": "בהיר",
+  "jumpKind1": "קפיצה בריצה",
+  "jumpKind2": "קפיצה בכריעה",
+  "jumpKind3": "לונג ג'אמפ",
+  "jumpKind4": "קאונט ג'אמפ",
+  "jumpHover": "{{kind}}, {{wins}} מתוך 10 נחתו (אזורים {{from}} עד {{to}})",
+  "jumpRisky": "החטאה יכולה להרוג",
+  "jumpKindLower1": "קפיצה בריצה",
+  "jumpKindLower2": "קפיצה בכריעה",
+  "jumpKindLower3": "לונג ג'אמפ",
+  "jumpKindLower4": "קאונט ג'אמפ"
 }

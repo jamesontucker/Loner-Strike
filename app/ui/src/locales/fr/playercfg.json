@@ -199,5 +199,29 @@
     "reload": "Utiliser les nouveaux réglages",
     "keep": "Garder mes choix"
   },
-  "seeThrough": "Transparent"
+  "seeThrough": "Transparent",
+  "res": {
+    "title": "Résolution",
+    "info": "La taille et le mode d'affichage dans lesquels Counter-Strike et Condition Zero se lancent. C'est le même réglage que Options › Vidéo dans le jeu : un changement à un endroit se voit aux deux, et il s'applique aux deux jeux.",
+    "now": "Actuellement : {{size}}, {{mode}}",
+    "notSet": "Pas encore choisie : le jeu utilise sa valeur par défaut",
+    "sizeLabel": "Taille d'écran",
+    "modeLabel": "Mode d'affichage",
+    "fullscreen": "Plein écran",
+    "windowed": "Fenêtré",
+    "yourScreen": "{{size}} (ton écran)",
+    "groupStandard": "4:3 et 5:4",
+    "groupWide": "Écran large",
+    "borderlessUsed": "À la taille de ton écran, Jouer lance le jeu en fenêtre sans bordure pour que l'overlay puisse s'afficher par-dessus (<link>Paramètres › Overlay</link>).",
+    "borderlessNotUsed": "À cette taille, le jeu se lance en plein écran, exactement comme réglé ici. L'overlay ne peut pas s'afficher par-dessus le plein écran : choisis Fenêtré ou la taille de ton écran pour l'utiliser (<link>Paramètres › Overlay</link>).",
+    "borderlessNotUsedWindowed": "À cette taille, le jeu se lance dans une fenêtre, exactement comme réglé ici, et l'overlay peut s'afficher par-dessus (<link>Paramètres › Overlay</link>).",
+    "borderlessOff": "Le jeu se lance exactement comme réglé ici. Pour utiliser l'overlay par-dessus le plein écran, active la fenêtre sans bordure dans <link>Paramètres › Overlay</link>.",
+    "blackBars": "Sur un écran large, que cette taille remplisse l'écran ou affiche des bandes noires dépend du réglage de mise à l'échelle de ta carte graphique, pas du jeu.",
+    "steam": "Tes options de lancement Steam pour {{game}} règlent la fenêtre ({{switches}}), et elles passent avant ce réglage. Pour utiliser ce réglage, retire-les dans Steam : clic droit sur le jeu, puis Propriétés.",
+    "running": "Le jeu est ouvert : un changement ici s'applique au prochain lancement.",
+    "pending": "Enregistré pour le prochain lancement : {{size}}.",
+    "mac": "Sur Mac, change la résolution dans Options › Vidéo dans le jeu. Loner-Strike garde ce que tu y choisis.",
+    "appStore": "Loner-Strike lance le jeu à la taille choisie ici.",
+    "where": "La résolution du jeu (CS et CZ)"
+  }
 }

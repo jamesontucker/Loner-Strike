@@ -168,7 +168,7 @@
     "mode-deathrace": "Death Race: carreras en los mapas deathrace_ con cuchillo; rompe cajas para conseguir velocidad, modo Dios o una uzi de 3 balas, evita las cajas de la muerte, y gana el primero en llegar al botón de la meta (los bots también corren)",
     "mode-deathrun": "Un jugador activa las trampas y el resto corre el recorrido (los bots también activan trampas)",
     "mode-gungame": "Gun Game: sube por todas las armas consiguiendo kills; gana el primero que llega al nivel del cuchillo (todos contra todos, equipos que comparten nivel o dos equipos donde cada uno sube solo)",
-    "mode-hns": "Escondidas: los terroristas se esconden con granadas y los CT los cazan a cuchillo; los equipos cambian cuando ganan los buscadores",
+    "mode-hns": "Escondidas: Clásico (los terroristas se esconden con granadas y los CT los cazan a cuchillo) y Persecución (los terroristas corren y usan el movimiento, los CT los persiguen a cuchillo); los equipos cambian cuando ganan los buscadores",
     "mode-kreedz": "Kreedz: mapas de escalada en solitario con cronómetro, checkpoints y récords Top 15 locales (sin bots)",
     "mode-paintball": "Paintball Elimination: armas de paintball; un impacto y quedas fuera hasta que caiga tu asesino; corre con clic derecho",
     "mode-shero": "Sube de nivel y elige superhéroes (40 héroes); los bots eligen héroes y usan poderes; la XP se guarda",

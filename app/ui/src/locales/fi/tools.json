@@ -194,5 +194,6 @@
   "cameraTop": "Ylhäältä",
   "atPoint": "kohdassa {{point}}",
   "damagedKnowledge": "Kartan karttatietotiedostoa ei voitu lukea. Se voi olla vioittunut; kartan pelaaminen bottien kanssa rakentaa sen uudelleen.",
-  "damagedRecording": "Tallennetta ei voitu lukea. Se voi olla katkennut tai vioittunut."
+  "damagedRecording": "Tallennetta ei voitu lukea. Se voi olla katkennut tai vioittunut.",
+  "testRoomNoJumps": "Testihuoneella ei ole hyppylinkkejä."
 }

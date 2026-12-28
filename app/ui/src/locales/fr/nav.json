@@ -218,7 +218,7 @@
     "hide": "Fermer l'overlay",
     "resize": "Fais glisser pour redimensionner l'overlay",
     "fullscreenTitle": "Ton jeu est en vrai plein écran",
-    "fullscreenText": "L'overlay ne peut pas s'afficher au-dessus d'un jeu en vrai plein écran : le jeu se réduit à la place. Joue sans bordure : active « Lancer le jeu sans bordure » ici et relance le jeu depuis Jouer, ou choisis un mode fenêtré dans les options vidéo du jeu.",
+    "fullscreenText": "L'overlay ne peut pas s'afficher au-dessus d'un jeu en vrai plein écran : le jeu se réduit à la place. Active « Lancer le jeu sans bordure » ici (c'est utilisé quand le jeu est réglé à la taille de ton écran), ou choisis Fenêtré dans Viseur et config › Vidéo et HUD. Puis relance le jeu depuis Jouer.",
     "fullscreenFix": "Lancer le jeu sans bordure",
     "fullscreenOk": "Compris"
   },
@@ -305,7 +305,7 @@
     "more": "gamebanana télécharger obtenir plus maps",
     "tools_people": "bots noms personnalités",
     "tools_community": "partager publier télécharger",
-    "tools_playercfg": "viseur config touches souris",
+    "tools_playercfg": "viseur config touches souris résolution taille d'écran plein écran fenêtré vidéo",
     "bots_memory": "mémoire souvenir confidentialité oublier surnom moments bots amis",
     "settings": "préférences options langue",
     "yourgame": "mon jeu local héberger joueurs",

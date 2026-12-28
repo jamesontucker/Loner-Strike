@@ -15,5 +15,15 @@
   "navArea": "Nav sahəsi {{id}}",
   "navAreaPlace": "Nav sahəsi {{id}} · {{place}}",
   "lookGame": "Oyundakı kimi",
-  "lookBright": "Parlaq"
+  "lookBright": "Parlaq",
+  "jumpKind1": "Qaçaraq tullanma",
+  "jumpKind2": "Duck jump",
+  "jumpKind3": "Long jump",
+  "jumpKind4": "Count jump",
+  "jumpHover": "{{kind}}, 10 tullanmadan {{wins}} tullanma yerə düşdü (zonalar {{from}} → {{to}})",
+  "jumpRisky": "səhv öldürə bilər",
+  "jumpKindLower1": "qaçaraq tullanma",
+  "jumpKindLower2": "duck jump",
+  "jumpKindLower3": "long jump",
+  "jumpKindLower4": "count jump"
 }

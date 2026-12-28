@@ -19,5 +19,15 @@
   "navArea": "منطقة nav رقم {{id}}",
   "navAreaPlace": "منطقة nav رقم {{id}} · {{place}}",
   "lookGame": "مثل اللعبة",
-  "lookBright": "ساطع"
+  "lookBright": "ساطع",
+  "jumpKind1": "قفزة ركض",
+  "jumpKind2": "قفزة انحناء (Duck jump)",
+  "jumpKind3": "قفزة طويلة (Long jump)",
+  "jumpKind4": "Count jump",
+  "jumpHover": "{{kind}}، هبطت {{wins}} من 10 (المناطق من {{from}} إلى {{to}})",
+  "jumpRisky": "الإخفاق قد يقتل",
+  "jumpKindLower1": "قفزة ركض",
+  "jumpKindLower2": "قفزة انحناء",
+  "jumpKindLower3": "قفزة طويلة",
+  "jumpKindLower4": "Count jump"
 }

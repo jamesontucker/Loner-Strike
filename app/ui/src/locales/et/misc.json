@@ -306,6 +306,7 @@
     "languageInfo": "Häälkäsklused saavad sellest keelest aru. „Automaatne“ järgib rakenduse keelt. Keel on määratud, mitte ei arvata iga lause järgi, sest paari sõna põhjal arvamine läheb tihti valesti. Üks valik sinu enda mängudele ja serveritele selles arvutis; Linuxi server saab selle, kui hääl seal seadistatakse.",
     "auto": "Automaatne ({{name}})",
     "asSaid": "Selles keeles laused lähevad bottidele nii, nagu sa need ütled.",
+    "weakLang": "Häälkäsklused saavad sellest keelest aru vähem usaldusväärselt kui enamikust. Kirjutatud chat on usaldusväärsem.",
     "model": "Kõnemudel",
     "base": "Base",
     "small": "Small",

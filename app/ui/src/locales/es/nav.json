@@ -222,7 +222,7 @@
     "hide": "Cerrar el overlay",
     "resize": "Arrastra para cambiar el tamaño del overlay",
     "fullscreenTitle": "Tu juego está en pantalla completa real",
-    "fullscreenText": "El overlay no se puede mostrar sobre un juego en pantalla completa real: el juego se minimiza. Juega en ventana sin bordes: activa \"Iniciar el juego sin bordes\" aquí y vuelve a iniciar el juego desde Jugar, o elige un modo en ventana en las opciones de Video del juego.",
+    "fullscreenText": "El overlay no se puede mostrar sobre un juego en pantalla completa real: el juego se minimiza. Activa \"Iniciar el juego sin bordes\" aquí (se usa cuando el juego está configurado al tamaño de tu pantalla), o elige En ventana en Mira y config › Video y HUD. Luego vuelve a iniciar el juego desde Jugar.",
     "fullscreenFix": "Iniciar el juego sin bordes",
     "fullscreenOk": "Entendido"
   },
@@ -313,7 +313,7 @@
     "more": "gamebanana descargar conseguir más mapas",
     "tools_people": "bots nombres personalidades personas",
     "tools_community": "compartir publicar descargar comunidad",
-    "tools_playercfg": "mira config teclas mouse ratón",
+    "tools_playercfg": "mira config teclas mouse ratón resolución tamaño de pantalla pantalla completa ventana video",
     "bots_memory": "memoria recordar privacidad olvidar apodo momentos bots amigos",
     "settings": "preferencias opciones idioma configuración",
     "yourgame": "mi juego propio local hostear gente",

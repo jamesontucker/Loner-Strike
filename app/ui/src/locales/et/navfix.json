@@ -199,7 +199,9 @@
     "marking": "Märkimine…",
     "unmarking": "Märkide eemaldamine…",
     "unlinking": "Ühenduse eemaldamine…",
-    "snapping": "Haakimine…"
+    "snapping": "Haakimine…",
+    "tryingJump": "Hüppe proovimine…",
+    "deletingJump": "Hüppeühenduse kustutamine…"
   },
   "viewTop": "Ülaltvaade",
   "changes_one": "{{count}} muudatus",
@@ -217,8 +219,35 @@
     "select": "Klõpsa alal, et see valida · Shift+klõps lisab veel · F vaatab seda · kerimine suumib hiire suunas · Lendamiseks hoia all hiire paremat nuppu + WASD",
     "draw": "Lohista põrandal, et ala joonistada · keskmise nupuga lohistamine nihutab · Alt: haakimiseta · Esc lõpetab · Lendamiseks hoia all hiire paremat nuppu + WASD",
     "link": "Klõpsa alal, siis sellel, kuhu see viib · Shift+klõps ühesuunalise alla hüppe jaoks · Esc lõpetab · Lendamiseks hoia all hiire paremat nuppu + WASD",
-    "hints": "Klõpsa kaardil, et vihje paigutada · klõpsa vihjel, et see valida · Del kustutab selle · Esc lõpetab · Lendamiseks hoia all hiire paremat nuppu + WASD"
+    "hints": "Klõpsa kaardil, et vihje paigutada · klõpsa vihjel, et see valida · Del kustutab selle · Esc lõpetab · Lendamiseks hoia all hiire paremat nuppu + WASD",
+    "jumps": "Klõpsa põrandal, kust hüpe algab, siis kuhu see maandub · klõpsa äratõukekettal, et ühendus valida · Del kustutab selle · Esc lõpetab · Lendamiseks hoia all hiire paremat nuppu + WASD"
   },
   "saved": "Salvestatud.",
-  "otherProblems": "Muu"
+  "otherProblems": "Muu",
+  "jumpsMode": "Hüpped",
+  "jumpsModeHint": "Klõpsa põrandal, kust hüpe algab, siis kuhu see maandub; klõpsa äratõukekettal, et ühendus valida",
+  "jumpsChip": "Klõpsa, kust hüpe algab, siis kuhu see maandub. Rakendus proovib selle enne läbi.",
+  "addedJump": "Lisatud: {{kind}} (10 testhüppest maandus {{wins}}).",
+  "deletedJump": "Hüppeühendus {{from}} → {{to}} kustutatud.",
+  "jumpLinksTitle": "Hüppeühendused",
+  "jumpLinksHelp": "Hüpped, mida botid saavad teha seal, kus nav-failis pole käiguteed: üle aukude ja servadele. Salvestatakse koos nav-failiga faili maps/<map>.jmp. Uus ühendus proovitakse enne läbi: see lisatakse ainult siis, kui see maandub veidi nihkes hoojooksuga vähemalt 8 korda 10-st, nii nagu tehakse nav-failide paki ühendusi.",
+  "jumpLinksCount_one": "{{count}} hüppeühendus.",
+  "jumpLinksCount_other": "{{count}} hüppeühendust.",
+  "jumpLinksNone": "Sellel kaardil pole veel hüppeühendusi.",
+  "jumpLinksNoneLeft": "Hüppeühendusi ei jäänud alles.",
+  "jumpLinksEdited": "Siin muudetud: pärast salvestamist on fail sinu oma (nav-failide pakk ei kirjuta seda üle).",
+  "jumpLinksOff_one": "{{count}} ühendus ei sobi enam muudetud nav-failiga. See on hall ja salvestamine eemaldab selle.",
+  "jumpLinksOff_other": "{{count}} ühendust ei sobi enam muudetud nav-failiga. Need on hallid ja salvestamine eemaldab need.",
+  "jumpPickTakeoff": "Ühenduse lisamiseks klõpsa põrandal, kust hüpe algab.",
+  "jumpPickLanding": "Äratõuge kohas {{xyz}}. Nüüd klõpsa, kuhu see maandub (Esc alustab otsast).",
+  "deleteJump": "Kustuta see ühendus",
+  "addJumpLinksLabel_one": "Lisa {{count}} hüppeühendus",
+  "addJumpLinksLabel_other": "Lisa {{count}} hüppeühendust",
+  "addedJumps_one": "Waypointidest lisati {{count}} hüppeühendus.",
+  "addedJumps_other": "Waypointidest lisati {{count}} hüppeühendust.",
+  "findJumps": "Leia sellele kaardile hüpped",
+  "findJumpsHelp": "Proovib hüpet üle iga augu ja igale servale, kuhu nav-failis pole käiguteed, nii nagu tehakse nav-failide paki ühendusi: iga hüpe peab veidi nihkes hoojooksuga maanduma vähemalt 8 korda 10-st ja maanduma ka mõne ühiku võrra kummalegi poole nihutatult. Leitud ühendused tulevad sinu muudatustesse ühe „Võta tagasi“ sammuna; käsitsi lisatud või kustutatud ühendused jäävad nii, nagu sa need jätsid. Nende alles hoidmiseks salvesta.",
+  "findingJumps": "Hüpete proovimine üle kaardi",
+  "findJumpsDidntStart": "Hüpete otsimine ei käivitunud.",
+  "jumpsByHand": "Siin käsitsi: {{added}} lisatud, {{removed}} kustutatud („Leia hüpped“ jätab need nii, nagu need on)."
 }

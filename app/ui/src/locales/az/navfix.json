@@ -199,7 +199,9 @@
     "marking": "İşarələnir…",
     "unmarking": "İşarə götürülür…",
     "unlinking": "Əlaqə qırılır…",
-    "snapping": "Bağlanır…"
+    "snapping": "Bağlanır…",
+    "tryingJump": "Tullanma yoxlanılır…",
+    "deletingJump": "Tullanma əlaqəsi silinir…"
   },
   "viewTop": "Yuxarıdan",
   "changes_one": "{{count}} dəyişiklik",
@@ -217,8 +219,35 @@
     "select": "Seçmək üçün zonaya klik edin · Shift+klik daha çox əlavə edir · F ona baxır · çarx siçana doğru böyüdür · Uçmaq üçün sağ düymə + WASD",
     "draw": "Zona çəkmək üçün döşəmədə dartın · orta düymə ilə dartmaq sürüşdürür · Alt: bağlanmasız · Esc dayandırır · Uçmaq üçün sağ düymə + WASD",
     "link": "Zonaya, sonra onun apardığı zonaya klik edin · birtərəfli enmə üçün Shift+klik · Esc dayandırır · Uçmaq üçün sağ düymə + WASD",
-    "hints": "İşarə qoymaq üçün xəritəyə klik edin · seçmək üçün işarəyə klik edin · Del silir · Esc dayandırır · Uçmaq üçün sağ düymə + WASD"
+    "hints": "İşarə qoymaq üçün xəritəyə klik edin · seçmək üçün işarəyə klik edin · Del silir · Esc dayandırır · Uçmaq üçün sağ düymə + WASD",
+    "jumps": "Tullanmanın başladığı döşəməyə, sonra düşdüyü yerə klik edin · əlaqəni seçmək üçün təkan diskinə klik edin · Del silir · Esc dayandırır · Uçmaq üçün sağ düymə + WASD"
   },
   "saved": "Yadda saxlanıldı.",
-  "otherProblems": "Digər"
+  "otherProblems": "Digər",
+  "jumpsMode": "Tullanmalar",
+  "jumpsModeHint": "Tullanmanın başladığı döşəməyə, sonra düşdüyü yerə klik edin; əlaqəni seçmək üçün təkan diskinə klik edin",
+  "jumpsChip": "Tullanmanın başladığı yerə, sonra düşdüyü yerə klik edin. Tətbiq onu əvvəlcə yoxlayır.",
+  "addedJump": "Əlavə olundu: {{kind}} (10 test tullanmasından {{wins}} tullanma yerə düşdü).",
+  "deletedJump": "Tullanma əlaqəsi silindi: {{from}} → {{to}}.",
+  "jumpLinksTitle": "Tullanma əlaqələri",
+  "jumpLinksHelp": "Nav-da yeriş olmayan yerlərdə botların edə bildiyi tullanmalar: boşluqların üstündən və çıxıntılara. Nav ilə birlikdə maps/<map>.jmp faylında saxlanılır. Yeni əlaqə əvvəlcə sınanır: yalnız qaçış bir az əyri olanda da 10 dəfədən ən azı 8-də yerə düşsə əlavə olunur, nav paketinin əlaqələri necə hazırlanırsa, eləcə.",
+  "jumpLinksCount_one": "{{count}} tullanma əlaqəsi.",
+  "jumpLinksCount_other": "{{count}} tullanma əlaqəsi.",
+  "jumpLinksNone": "Bu xəritə üçün hələ tullanma əlaqəsi yoxdur.",
+  "jumpLinksNoneLeft": "Tullanma əlaqəsi qalmadı.",
+  "jumpLinksEdited": "Burada dəyişdirilib: yadda saxlayandan sonra fayl sizin olacaq (nav paketi onun üstünə yazmayacaq).",
+  "jumpLinksOff_one": "{{count}} əlaqə redaktə olunmuş nav-a artıq uyğun gəlmir. O, boz rəngdədir və yadda saxlama onu çıxarır.",
+  "jumpLinksOff_other": "{{count}} əlaqə redaktə olunmuş nav-a artıq uyğun gəlmir. Onlar boz rəngdədir və yadda saxlama onları çıxarır.",
+  "jumpPickTakeoff": "Əlaqə əlavə etmək üçün tullanmanın başladığı döşəməyə klik edin.",
+  "jumpPickLanding": "Təkan nöqtəsi: {{xyz}}. İndi düşdüyü yerə klik edin (yenidən başlamaq üçün Esc).",
+  "deleteJump": "Bu əlaqəni sil",
+  "addJumpLinksLabel_one": "{{count}} tullanma əlaqəsi əlavə et",
+  "addJumpLinksLabel_other": "{{count}} tullanma əlaqəsi əlavə et",
+  "addedJumps_one": "Waypoint-lərdən {{count}} tullanma əlaqəsi əlavə olundu.",
+  "addedJumps_other": "Waypoint-lərdən {{count}} tullanma əlaqəsi əlavə olundu.",
+  "findJumps": "Bu xəritə üçün tullanmaları tap",
+  "findJumpsHelp": "Nav-da yeriş olmayan hər boşluğun üstündən və hər çıxıntıya tullanmanı sınayır, nav paketinin əlaqələri necə hazırlanırsa, eləcə: hər biri qaçış bir az əyri olanda da 10 dəfədən ən azı 8-də yerə düşür, bir neçə vahid sağdan və soldan da düşür. Tapdığı əlaqələr redaktələrinizə bir «Geri qaytar» addımı kimi daxil olur; əllə əlavə etdiyiniz və ya sildiyiniz əlaqələr olduğu kimi qalır. Saxlamaq üçün yadda saxlayın.",
+  "findingJumps": "Xəritədə tullanmalar sınanır",
+  "findJumpsDidntStart": "Tullanmaları tapmaq başlamadı.",
+  "jumpsByHand": "Burada əllə: {{added}} əlavə olunub, {{removed}} silinib («Tullanmaları tap» bunlara toxunmur)."
 }

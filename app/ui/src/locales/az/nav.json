@@ -218,7 +218,7 @@
     "hide": "Overlay-i bağla",
     "resize": "Overlay-in ölçüsünü dəyişmək üçün sürükləyin",
     "fullscreenTitle": "Oyununuz əsl tam ekrandadır",
-    "fullscreenText": "Overlay əsl tam ekrandakı oyunun üstündə görünə bilmir: oyun əvəzinə kiçilir. Çərçivəsiz oynayın: burada «Oyunu çərçivəsiz başlat» ayarını açıb oyunu yenidən «Oyna» səhifəsindən başladın və ya oyunun «Video» ayarlarında pəncərə rejimi seçin.",
+    "fullscreenText": "Overlay əsl tam ekrandakı oyunun üstündə görünə bilmir: oyun əvəzinə kiçilir. Burada «Oyunu çərçivəsiz başlat» ayarını açın (oyun ekranınızın ölçüsünə qurulanda işlənir) və ya «Nişangah və konfiq › Video və HUD» bölməsində «Pəncərədə» seçin. Sonra oyunu yenidən «Oyna» səhifəsindən başladın.",
     "fullscreenFix": "Oyunu çərçivəsiz başlat",
     "fullscreenOk": "Aydındır"
   },
@@ -305,7 +305,7 @@
     "more": "gamebanana endir yüklə xəritələr daha çox download get more maps",
     "tools_people": "botlar adlar xarakterlər bots names personalities",
     "tools_community": "paylaş dərc et endir icma share publish download",
-    "tools_playercfg": "nişangah konfiq düymələr siçan crosshair config keys mouse",
+    "tools_playercfg": "nişangah konfiq düymələr siçan ekran ölçüsü tam ekran pəncərə video crosshair config keys mouse resolution fullscreen windowed",
     "bots_memory": "yaddaş yadda saxla məxfilik unut ləqəb anlar bot dostları memory remember privacy forget nickname moments",
     "settings": "ayarlar seçimlər dil parametrlər preferences options language",
     "yourgame": "mənim oyunum öz lokal host insanlar my game own local people",

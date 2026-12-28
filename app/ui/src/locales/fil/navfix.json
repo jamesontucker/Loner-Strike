@@ -199,7 +199,9 @@
     "marking": "Minamarkahan…",
     "unmarking": "Inaalis ang marka…",
     "unlinking": "Ina-unlink…",
-    "snapping": "Sini-snap…"
+    "snapping": "Sini-snap…",
+    "tryingJump": "Sinusubukan ang talon…",
+    "deletingJump": "Dine-delete ang jump link…"
   },
   "viewTop": "Top-down",
   "changes_one": "{{count}} pagbabago",
@@ -217,8 +219,35 @@
     "select": "I-click ang area para piliin · nagdadagdag ang Shift-click · tinitingnan ito ng F · nagzo-zoom ang scroll sa mouse · I-hold ang right mouse + WASD para lumipad",
     "draw": "I-drag sa sahig para gumuhit ng area · nagpa-pan ang middle-drag · Alt: walang snap · Hihinto sa Esc · I-hold ang right mouse + WASD para lumipad",
     "link": "I-click ang area, tapos ang kasunod nito · Shift-click para sa one-way na hulugan · Hihinto sa Esc · I-hold ang right mouse + WASD para lumipad",
-    "hints": "I-click ang map para maglagay ng hint · i-click ang hint para piliin · dine-delete ito ng Del · Hihinto sa Esc · I-hold ang right mouse + WASD para lumipad"
+    "hints": "I-click ang map para maglagay ng hint · i-click ang hint para piliin · dine-delete ito ng Del · Hihinto sa Esc · I-hold ang right mouse + WASD para lumipad",
+    "jumps": "I-click ang sahig kung saan nagsisimula ang talon, tapos kung saan ito lalapag · i-click ang takeoff disc para pumili ng link · Del para i-delete ito · Esc para huminto · Pindutin nang matagal ang right mouse + WASD para lumipad"
   },
   "saved": "Na-save.",
-  "otherProblems": "Iba pa"
+  "otherProblems": "Iba pa",
+  "jumpsMode": "Talon",
+  "jumpsModeHint": "I-click ang sahig kung saan nagsisimula ang talon, tapos kung saan ito lalapag; i-click ang takeoff disc para pumili ng link",
+  "jumpsChip": "I-click kung saan nagsisimula ang talon, tapos kung saan ito lalapag. Susubukan muna ito ng app.",
+  "addedJump": "Nagdagdag ng {{kind}} ({{wins}} sa 10 test jump ang lumapag).",
+  "deletedJump": "Na-delete ang jump link na {{from}} → {{to}}.",
+  "jumpLinksTitle": "Mga jump link",
+  "jumpLinksHelp": "Mga talon na kayang gawin ng mga bot kung saan walang madadaanan sa nav: tawid sa mga puwang at akyat sa mga ledge. Sine-save sa maps/<map>.jmp kasama ng nav. Tine-test muna ang bagong link: isasama lang ito kung lumalapag ito nang hindi bababa sa 8 sa 10 beses kahit medyo mali ang run-up, gaya ng pagkakagawa ng mga link ng nav pack.",
+  "jumpLinksCount_one": "{{count}} jump link.",
+  "jumpLinksCount_other": "{{count}} jump link.",
+  "jumpLinksNone": "Wala pang jump link ang map na ito.",
+  "jumpLinksNoneLeft": "Wala nang natirang jump link.",
+  "jumpLinksEdited": "Binago dito: magiging iyo na ang file kapag na-save (hindi na ito papatungan ng nav pack).",
+  "jumpLinksOff_one": "{{count}} link ang hindi na tugma sa na-edit na nav. Kulay abo ito, at aalisin ito kapag nag-save.",
+  "jumpLinksOff_other": "{{count}} link ang hindi na tugma sa na-edit na nav. Kulay abo ang mga ito, at aalisin ang mga ito kapag nag-save.",
+  "jumpPickTakeoff": "Para magdagdag ng link, i-click ang sahig kung saan nagsisimula ang talon.",
+  "jumpPickLanding": "Takeoff sa {{xyz}}. Ngayon i-click kung saan ito lalapag (Esc para magsimula ulit).",
+  "deleteJump": "I-delete ang link na ito",
+  "addJumpLinksLabel_one": "Idagdag ang {{count}} jump link",
+  "addJumpLinksLabel_other": "Idagdag ang {{count}} jump link",
+  "addedJumps_one": "Nagdagdag ng {{count}} jump link mula sa mga waypoint.",
+  "addedJumps_other": "Nagdagdag ng {{count}} jump link mula sa mga waypoint.",
+  "findJumps": "Hanapin ang mga talon sa map na ito",
+  "findJumpsHelp": "Sinusubukan ang talon sa bawat puwang at bawat ledge na walang madadaanan sa nav, gaya ng pagkakagawa ng mga link ng nav pack: bawat isa ay lumalapag nang hindi bababa sa 8 sa 10 beses kahit medyo mali ang run-up, at lumalapag din mula sa ilang unit sa magkabilang gilid. Papasok ang mga nahanap na link sa mga edit mo bilang isang hakbang ng I-undo; mananatili ang mga link na idinagdag o dinelete mo nang mano-mano. I-save para itabi ang mga ito.",
+  "findingJumps": "Sinusubukan ang mga talon sa buong map",
+  "findJumpsDidntStart": "Hindi nagsimula ang paghahanap ng mga talon.",
+  "jumpsByHand": "Mano-mano dito: {{added}} idinagdag, {{removed}} dinelete (hindi ginagalaw ng paghahanap ng talon ang mga ito)."
 }

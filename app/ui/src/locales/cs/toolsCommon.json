@@ -758,11 +758,20 @@
     "sideShown": "Je to v zombie režimu: nastav, jestli to můžou být lidé, zombíci, nebo obojí."
   },
   "takenYours": "{{name}} jsi už přidal dřív. Nahraď to tímto souborem (starý zůstane v záloze), nebo tento přidej pod jiným názvem.",
-  "replacedFile": "{{file}} nahrazen: vše, co ho používá, má nový.",
-  "couldntReplaceFile": "Soubor se nepodařilo nahradit.",
   "replaceIt": "Nahradit",
   "replacing": "Nahrazování…",
+  "replacedFile": "{{file}} nahrazen: vše, co ho používá, má nový.",
+  "couldntReplaceFile": "Soubor se nepodařilo nahradit.",
   "takenYoursUsed_one": "{{name}} jsi už přidal dřív a používá to: {{users}}. Nahraď to tímto souborem (zbraň dostane nový, starý zůstane v záloze), nebo tento přidej pod jiným názvem.",
   "takenYoursUsed_few": "{{name}} jsi už přidal dřív a používá to: {{users}}. Nahraď to tímto souborem (dostanou nový, starý zůstane v záloze), nebo tento přidej pod jiným názvem.",
-  "takenYoursUsed_other": "{{name}} jsi už přidal dřív a používá to: {{users}}. Nahraď to tímto souborem (dostanou nový, starý zůstane v záloze), nebo tento přidej pod jiným názvem."
+  "takenYoursUsed_other": "{{name}} jsi už přidal dřív a používá to: {{users}}. Nahraď to tímto souborem (dostanou nový, starý zůstane v záloze), nebo tento přidej pod jiným názvem.",
+  "jumpMarksTitle": "Skoková propojení",
+  "jumpMarksNoNav": "Waypointy označují skoky, ale tahle mapa zatím nemá nav pro boty, takže je nejde vyzkoušet jako skoková propojení.",
+  "jumpMarksLand_one": "{{count}} ze skoků označených waypointy (celkem {{tried}}) spolehlivě dopadá, když ho aplikace zkusí, takže z něj může být skokové propojení pro boty (nápovědy zůstanou, jak jsou).",
+  "jumpMarksLand_few": "{{count}} ze skoků označených waypointy (celkem {{tried}}) spolehlivě dopadají, když je aplikace zkusí, takže z nich můžou být skoková propojení pro boty (nápovědy zůstanou, jak jsou).",
+  "jumpMarksLand_other": "{{count}} ze skoků označených waypointy (celkem {{tried}}) spolehlivě dopadá, když je aplikace zkusí, takže z nich můžou být skoková propojení pro boty (nápovědy zůstanou, jak jsou).",
+  "addJumpLinks_one": "Přidat {{count}} skokové propojení",
+  "addJumpLinks_few": "Přidat {{count}} skoková propojení",
+  "addJumpLinks_other": "Přidat {{count}} skokových propojení",
+  "jumpMarksInNavFixer": "Importuj tenhle soubor v Opraváři navu na kartě Nápovědy, ať se přidají jako skoková propojení."
 }

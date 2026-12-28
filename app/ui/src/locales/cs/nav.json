@@ -222,7 +222,7 @@
     "hide": "Zavřít overlay",
     "resize": "Tažením změníš velikost overlaye",
     "fullscreenTitle": "Tvoje hra běží ve skutečném fullscreenu",
-    "fullscreenText": "Overlay se nad hrou ve skutečném fullscreenu zobrazit nemůže: hra se místo toho minimalizuje. Hraj bez okrajů: zapni tady „Spouštět hru bez okrajů“ a spusť hru znovu ze stránky Hrát, nebo ve hře v nastavení „Video“ vyber režim v okně.",
+    "fullscreenText": "Overlay se nad hrou ve skutečném fullscreenu zobrazit nemůže: hra se místo toho minimalizuje. Zapni tady „Spouštět hru bez okrajů“ (použije se, když je hra nastavená na velikost tvé obrazovky), nebo v „Zaměřovač a config › Video a HUD“ vyber „V okně“. Pak hru znovu spusť ze stránky Hrát.",
     "fullscreenFix": "Spouštět hru bez okrajů",
     "fullscreenOk": "Rozumím"
   },
@@ -313,7 +313,7 @@
     "more": "gamebanana stáhnout získat další mapy",
     "tools_people": "boti jména povahy",
     "tools_community": "sdílet zveřejnit stáhnout",
-    "tools_playercfg": "zaměřovač crosshair config klávesy myš",
+    "tools_playercfg": "zaměřovač crosshair config klávesy myš rozlišení velikost obrazovky celá obrazovka fullscreen okno video resolution windowed",
     "bots_memory": "paměť pamatovat soukromí zapomenout přezdívka momenty botí kamarádi",
     "settings": "předvolby možnosti jazyk",
     "yourgame": "moje hra vlastní lokální hostovat lidi",

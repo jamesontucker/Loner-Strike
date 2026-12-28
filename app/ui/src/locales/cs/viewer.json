@@ -16,5 +16,15 @@
   "navArea": "Oblast navu {{id}}",
   "navAreaPlace": "Oblast navu {{id}} · {{place}}",
   "lookGame": "Jako ve hře",
-  "lookBright": "Jasný"
+  "lookBright": "Jasný",
+  "jumpKind1": "Skok z rozběhu",
+  "jumpKind2": "Duck jump",
+  "jumpKind3": "Long jump",
+  "jumpKind4": "Count jump",
+  "jumpHover": "{{kind}}, dopadlo {{wins}} z 10 (oblasti {{from}} až {{to}})",
+  "jumpRisky": "minutí může zabít",
+  "jumpKindLower1": "skok z rozběhu",
+  "jumpKindLower2": "duck jump",
+  "jumpKindLower3": "long jump",
+  "jumpKindLower4": "count jump"
 }

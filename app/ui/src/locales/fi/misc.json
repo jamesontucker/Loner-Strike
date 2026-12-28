@@ -306,6 +306,7 @@
     "languageInfo": "Äänikomennot ymmärtävät tätä kieltä. ”Automaattinen” seuraa sovelluksen kieltä. Kieli on asetettu eikä sitä arvata joka rivistä erikseen, koska muutaman sanan perusteella arvaus menee usein pieleen. Yksi valinta omille peleillesi ja palvelimillesi tällä tietokoneella; Linux-palvelin saa sen, kun äänikomennot otetaan siellä käyttöön.",
     "auto": "Automaattinen ({{name}})",
     "asSaid": "Tämänkieliset rivit menevät boteille juuri niin kuin sanot ne.",
+    "weakLang": "Äänikomennot ymmärtävät tätä kieltä heikommin kuin useimpia. Kirjoitettu chat toimii varmemmin.",
     "model": "Puhemalli",
     "base": "Base",
     "small": "Small",

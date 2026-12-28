@@ -17,5 +17,15 @@
   "navArea": "Nav-зона {{id}}",
   "navAreaPlace": "Nav-зона {{id}} · {{place}}",
   "lookGame": "Як у гульні",
-  "lookBright": "Ярка"
+  "lookBright": "Ярка",
+  "jumpKind1": "Скачок з разбегу",
+  "jumpKind2": "Duck jump",
+  "jumpKind3": "Long jump",
+  "jumpKind4": "Count jump",
+  "jumpHover": "{{kind}}, прызямліліся {{wins}} з 10 (зоны {{from}} → {{to}})",
+  "jumpRisky": "промах можа забіць",
+  "jumpKindLower1": "скачок з разбегу",
+  "jumpKindLower2": "duck jump",
+  "jumpKindLower3": "long jump",
+  "jumpKindLower4": "count jump"
 }

@@ -199,5 +199,29 @@
     "reload": "Kasuta uusi seadeid",
     "keep": "Jäta minu valikud"
   },
-  "seeThrough": "Läbipaistev"
+  "seeThrough": "Läbipaistev",
+  "res": {
+    "title": "Eraldusvõime",
+    "info": "Suurus ja kuvarežiim, millega Counter-Strike ja Condition Zero käivituvad. See on sama seade mis mängu „Options › Video“: muudatus ühes kohas paistab mõlemas ja kehtib mõlema mängu kohta.",
+    "now": "Praegu: {{size}}, {{mode}}",
+    "notSet": "Pole veel valitud: mäng kasutab oma vaikeväärtust",
+    "sizeLabel": "Ekraani suurus",
+    "modeLabel": "Kuvarežiim",
+    "fullscreen": "Täisekraan",
+    "windowed": "Aknas",
+    "yourScreen": "{{size}} (sinu ekraan)",
+    "groupStandard": "4:3 ja 5:4",
+    "groupWide": "Laiekraan",
+    "borderlessUsed": "Sinu ekraani suuruses käivitab „Mängi“ mängu raamita aknana, et overlay saaks selle peal näidata („<link>Seaded › Overlay</link>“).",
+    "borderlessNotUsed": "Selles suuruses käivitub mäng täisekraanil, täpselt nii, nagu siin seatud. Overlay ei saa täisekraani peal näidata: selle kasutamiseks vali „Aknas“ või oma ekraani suurus („<link>Seaded › Overlay</link>“).",
+    "borderlessNotUsedWindowed": "Selles suuruses käivitub mäng aknas, täpselt nii, nagu siin seatud, ja overlay saab selle peal näidata („<link>Seaded › Overlay</link>“).",
+    "borderlessOff": "Mäng käivitub täpselt nii, nagu siin seatud. Et overlay't täisekraani peal kasutada, lülita raamita aken sisse jaotises „<link>Seaded › Overlay</link>“.",
+    "blackBars": "Laiekraanmonitoril sõltub see, kas see suurus täidab ekraani või näitab musti ribasid, sinu graafikakaardi skaleerimisseadest, mitte mängust.",
+    "steam": "Sinu Steami käivitusvalikud mängule {{game}} määravad akna ({{switches}}) ja need on selle seade suhtes ülimuslikud. Selle seade kasutamiseks eemalda need Steamis: paremklõpsa mängul, siis „Properties“.",
+    "running": "Mäng on avatud: siin tehtud muudatus kehtib järgmisest käivitusest.",
+    "pending": "Salvestatud järgmiseks käivituseks: {{size}}.",
+    "mac": "Macis muuda eraldusvõimet mängu menüüs „Options › Video“. Loner-Strike jätab alles selle, mis sa seal valid.",
+    "appStore": "Loner-Strike käivitab mängu siin valitud suuruses.",
+    "where": "Mängu eraldusvõime (CS ja CZ)"
+  }
 }

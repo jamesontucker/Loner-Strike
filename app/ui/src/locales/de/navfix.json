@@ -199,7 +199,9 @@
     "marking": "Wird markiert…",
     "unmarking": "Markierung wird entfernt…",
     "unlinking": "Trennt…",
-    "snapping": "Wird auf Boden gesetzt…"
+    "snapping": "Wird auf Boden gesetzt…",
+    "tryingJump": "Sprung wird ausprobiert…",
+    "deletingJump": "Sprung-Link wird gelöscht…"
   },
   "viewTop": "Draufsicht",
   "changes_one": "{{count}} Änderung",
@@ -217,8 +219,35 @@
     "select": "Klick auf eine Area zum Auswählen · Umschalt-Klick fügt weitere hinzu · F schaut sie an · Scrollen zoomt zur Maus · Rechte Maustaste + WASD zum Fliegen",
     "draw": "Auf dem Boden ziehen, um eine Area zu zeichnen · mit der mittleren Maustaste ziehen schwenkt · Alt: kein Einrasten · Esc beendet · Rechte Maustaste + WASD zum Fliegen",
     "link": "Klick auf eine Area, dann die, zu der sie führt · Umschalt-Klick für einen Einbahn-Drop · Esc beendet · Rechte Maustaste + WASD zum Fliegen",
-    "hints": "Klick auf die Map, um einen Hinweis zu setzen · Klick auf einen Hinweis wählt ihn aus · Entf löscht ihn · Esc beendet · Rechte Maustaste + WASD zum Fliegen"
+    "hints": "Klick auf die Map, um einen Hinweis zu setzen · Klick auf einen Hinweis wählt ihn aus · Entf löscht ihn · Esc beendet · Rechte Maustaste + WASD zum Fliegen",
+    "jumps": "Klick auf den Boden, wo ein Sprung startet, dann, wo er landet · Klick auf eine Absprung-Scheibe wählt einen Link · Entf löscht ihn · Esc beendet · Rechte Maustaste + WASD zum Fliegen"
   },
   "saved": "Gespeichert.",
-  "otherProblems": "Sonstiges"
+  "otherProblems": "Sonstiges",
+  "jumpsMode": "Sprünge",
+  "jumpsModeHint": "Klick auf den Boden, wo ein Sprung startet, dann, wo er landet; Klick auf eine Absprung-Scheibe wählt einen Link",
+  "jumpsChip": "Klick, wo ein Sprung startet, dann, wo er landet. Die App probiert ihn zuerst aus.",
+  "addedJump": "{{kind}} hinzugefügt ({{wins}} von 10 Testsprüngen gelandet).",
+  "deletedJump": "Sprung-Link {{from}} → {{to}} gelöscht.",
+  "jumpLinksTitle": "Sprung-Links",
+  "jumpLinksHelp": "Sprünge, die Bots nehmen können, wo die Nav keinen Weg hat: über Lücken und auf Kanten. Wird mit der Nav in maps/<map>.jmp gespeichert. Ein neuer Link wird zuerst testgeflogen: Er kommt nur rein, wenn er mit leicht verschobenem Anlauf mindestens 8 von 10 Mal landet, so wie die Links des Nav-Pakets gemacht werden.",
+  "jumpLinksCount_one": "{{count}} Sprung-Link.",
+  "jumpLinksCount_other": "{{count}} Sprung-Links.",
+  "jumpLinksNone": "Noch keine Sprung-Links für diese Map.",
+  "jumpLinksNoneLeft": "Keine Sprung-Links mehr übrig.",
+  "jumpLinksEdited": "Hier geändert: Die Datei gehört nach dem Speichern dir (das Nav-Paket überschreibt sie nicht).",
+  "jumpLinksOff_one": "{{count}} Link passt nicht mehr zur bearbeiteten Nav. Er ist grau, und beim Speichern fliegt er raus.",
+  "jumpLinksOff_other": "{{count}} Links passen nicht mehr zur bearbeiteten Nav. Sie sind grau, und beim Speichern fliegen sie raus.",
+  "jumpPickTakeoff": "Um einen Link hinzuzufügen, klick auf den Boden, wo der Sprung startet.",
+  "jumpPickLanding": "Absprung bei {{xyz}}. Klick jetzt, wo er landet (Esc fängt neu an).",
+  "deleteJump": "Diesen Link löschen",
+  "addJumpLinksLabel_one": "{{count}} Sprung-Link hinzufügen",
+  "addJumpLinksLabel_other": "{{count}} Sprung-Links hinzufügen",
+  "addedJumps_one": "{{count}} Sprung-Link aus den Waypoints hinzugefügt.",
+  "addedJumps_other": "{{count}} Sprung-Links aus den Waypoints hinzugefügt.",
+  "findJumps": "Sprünge für diese Map finden",
+  "findJumpsHelp": "Probiert einen Sprung über jede Lücke und auf jede Kante, für die die Nav keinen Weg hat, so wie die Links des Nav-Pakets gemacht werden: Jeder landet mit leicht verschobenem Anlauf mindestens 8 von 10 Mal und landet auch ein paar Units weiter links oder rechts. Die gefundenen Links kommen als ein Rückgängig-Schritt in deine Änderungen; Links, die du von Hand hinzugefügt oder gelöscht hast, bleiben, wie du sie gelassen hast. Speichere, um sie zu behalten.",
+  "findingJumps": "Sprünge auf der Map werden ausprobiert",
+  "findJumpsDidntStart": "Die Sprungsuche ist nicht gestartet.",
+  "jumpsByHand": "Hier von Hand: {{added}} hinzugefügt, {{removed}} gelöscht („Sprünge finden“ lässt diese, wie sie sind)."
 }

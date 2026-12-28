@@ -199,7 +199,9 @@
     "marking": "Marquage…",
     "unmarking": "Retrait de la marque…",
     "unlinking": "Suppression du lien…",
-    "snapping": "Alignement…"
+    "snapping": "Alignement…",
+    "tryingJump": "Essai du saut…",
+    "deletingJump": "Suppression du lien de saut…"
   },
   "viewTop": "Vue de dessus",
   "changes_one": "{{count}} modification",
@@ -217,8 +219,35 @@
     "select": "Clique sur une zone pour la sélectionner · Maj+clic en ajoute · F la regarde · la molette zoome vers la souris · Maintiens le clic droit + ZQSD pour voler",
     "draw": "Glisse sur le sol pour dessiner une zone · glisser clic molette : déplacer la vue · Alt : sans aimantation · Échap arrête · Maintiens le clic droit + ZQSD pour voler",
     "link": "Clique sur une zone, puis sur celle où elle mène · Maj+clic pour une chute à sens unique · Échap arrête · Maintiens le clic droit + ZQSD pour voler",
-    "hints": "Clique sur la map pour placer un indice · clique sur un indice pour le sélectionner · Suppr le supprime · Échap arrête · Maintiens le clic droit + ZQSD pour voler"
+    "hints": "Clique sur la map pour placer un indice · clique sur un indice pour le sélectionner · Suppr le supprime · Échap arrête · Maintiens le clic droit + ZQSD pour voler",
+    "jumps": "Clique sur le sol là où un saut part, puis là où il atterrit · clique sur un disque de départ pour choisir un lien · Suppr le supprime · Échap arrête · Maintiens le clic droit + WASD pour voler"
   },
   "saved": "Enregistré.",
-  "otherProblems": "Autres"
+  "otherProblems": "Autres",
+  "jumpsMode": "Sauts",
+  "jumpsModeHint": "Clique sur le sol là où un saut part, puis là où il atterrit ; clique sur un disque de départ pour choisir un lien",
+  "jumpsChip": "Clique là où un saut part, puis là où il atterrit. L'app l'essaie d'abord.",
+  "addedJump": "Ajouté : {{kind}} ({{wins}} sauts d'essai réussis sur 10).",
+  "deletedJump": "Lien de saut {{from}} → {{to}} supprimé.",
+  "jumpLinksTitle": "Liens de saut",
+  "jumpLinksHelp": "Des sauts que les bots peuvent faire là où la nav n'a pas de passage à pied : au-dessus des trous et sur les rebords. Enregistrés dans maps/<map>.jmp avec la nav. Un nouveau lien est d'abord testé en vol : il n'est ajouté que s'il atterrit au moins 8 fois sur 10 avec un élan un peu décalé, comme les liens du pack de navs.",
+  "jumpLinksCount_one": "{{count}} lien de saut.",
+  "jumpLinksCount_other": "{{count}} liens de saut.",
+  "jumpLinksNone": "Pas encore de liens de saut pour cette map.",
+  "jumpLinksNoneLeft": "Il ne reste aucun lien de saut.",
+  "jumpLinksEdited": "Modifié ici : le fichier sera le tien une fois enregistré (le pack de navs ne l'écrasera pas).",
+  "jumpLinksOff_one": "{{count}} lien ne correspond plus à la nav modifiée. Il est en gris, et l'enregistrement le retire.",
+  "jumpLinksOff_other": "{{count}} liens ne correspondent plus à la nav modifiée. Ils sont en gris, et l'enregistrement les retire.",
+  "jumpPickTakeoff": "Pour ajouter un lien, clique sur le sol là où le saut part.",
+  "jumpPickLanding": "Départ en {{xyz}}. Clique maintenant là où il atterrit (Échap pour recommencer).",
+  "deleteJump": "Supprimer ce lien",
+  "addJumpLinksLabel_one": "Ajouter {{count}} lien de saut",
+  "addJumpLinksLabel_other": "Ajouter {{count}} liens de saut",
+  "addedJumps_one": "{{count}} lien de saut ajouté depuis les waypoints.",
+  "addedJumps_other": "{{count}} liens de saut ajoutés depuis les waypoints.",
+  "findJumps": "Trouver les sauts de cette map",
+  "findJumpsHelp": "Essaie un saut au-dessus de chaque trou et sur chaque rebord où la nav n'a pas de passage à pied, comme les liens du pack de navs : chacun atterrit au moins 8 fois sur 10 avec un élan un peu décalé, et atterrit aussi en partant à quelques unités sur chaque côté. Les liens trouvés arrivent dans tes modifications en une seule étape d'annulation ; les liens que tu as ajoutés ou supprimés à la main restent comme tu les as laissés. Enregistre pour les garder.",
+  "findingJumps": "Essai des sauts sur la map",
+  "findJumpsDidntStart": "La recherche de sauts n'a pas démarré.",
+  "jumpsByHand": "À la main ici : {{added}} ajouté(s), {{removed}} supprimé(s) (la recherche de sauts n'y touche pas)."
 }

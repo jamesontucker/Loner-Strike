@@ -218,7 +218,7 @@
     "hide": "ओवरले बंद करें",
     "resize": "ओवरले का साइज़ बदलने के लिए खींचें",
     "fullscreenTitle": "आपका गेम असली फ़ुलस्क्रीन में है",
-    "fullscreenText": "असली फ़ुलस्क्रीन वाले गेम के ऊपर ओवरले नहीं दिख सकता: गेम मिनिमाइज़ हो जाता है। बॉर्डरलेस में खेलें: यहाँ “गेम बॉर्डरलेस शुरू करें” चालू करें और “खेलें” से गेम फिर से शुरू करें, या गेम के Video ऑप्शन में कोई विंडो वाला मोड चुनें।",
+    "fullscreenText": "असली फ़ुलस्क्रीन वाले गेम के ऊपर ओवरले नहीं दिख सकता: गेम मिनिमाइज़ हो जाता है। यहाँ “गेम बॉर्डरलेस शुरू करें” चालू करें (यह तब इस्तेमाल होता है जब गेम आपकी स्क्रीन के साइज़ पर सेट हो), या “क्रॉसहेयर और कॉन्फ़िग › वीडियो और HUD” में “विंडो” चुनें। फिर “खेलें” से गेम फिर से शुरू करें।",
     "fullscreenFix": "गेम बॉर्डरलेस शुरू करें",
     "fullscreenOk": "ठीक है"
   },
@@ -305,7 +305,7 @@
     "more": "gamebanana download get more maps डाउनलोड मैप",
     "tools_people": "bots names personalities बॉट नाम पर्सनैलिटी किरदार",
     "tools_community": "share publish download शेयर पब्लिश डाउनलोड",
-    "tools_playercfg": "crosshair config keys mouse क्रॉसहेयर कॉन्फ़िग बटन माउस",
+    "tools_playercfg": "crosshair config keys mouse resolution fullscreen windowed video क्रॉसहेयर कॉन्फ़िग बटन माउस रेज़ोल्यूशन स्क्रीन साइज़ फ़ुलस्क्रीन विंडो वीडियो",
     "bots_memory": "memory remember privacy forget nickname moments bot friends यादें याद प्राइवेसी भूलना निकनेम पल बॉट दोस्त",
     "settings": "preferences options language पसंद विकल्प भाषा",
     "yourgame": "my game own local host people मेरा गेम अपना होस्ट लोग",

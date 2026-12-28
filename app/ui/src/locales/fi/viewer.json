@@ -15,5 +15,15 @@
   "navArea": "Nav-alue {{id}}",
   "navAreaPlace": "Nav-alue {{id}} · {{place}}",
   "lookGame": "Kuten pelissä",
-  "lookBright": "Kirkas"
+  "lookBright": "Kirkas",
+  "jumpKind1": "Juoksuhyppy",
+  "jumpKind2": "Kyykkyhyppy",
+  "jumpKind3": "Longjump",
+  "jumpKind4": "Countjump",
+  "jumpHover": "{{kind}}, {{wins}}/10 onnistui (alueet {{from}}–{{to}})",
+  "jumpRisky": "ohihyppy voi tappaa",
+  "jumpKindLower1": "juoksuhyppy",
+  "jumpKindLower2": "kyykkyhyppy",
+  "jumpKindLower3": "longjump",
+  "jumpKindLower4": "countjump"
 }

@@ -218,7 +218,7 @@
     "hide": "بستن اورلی",
     "resize": "برای تغییر اندازهٔ اورلی بکش",
     "fullscreenTitle": "بازی‌ات در حالت تمام‌صفحهٔ واقعی است",
-    "fullscreenText": "اورلی نمی‌تواند روی بازی‌ای که در تمام‌صفحهٔ واقعی است نشان داده شود: به جایش بازی کوچک می‌شود. بدون حاشیه بازی کن: «اجرای بازی بدون حاشیه» را همین‌جا روشن کن و بازی را دوباره از «بازی» شروع کن، یا در گزینه‌های Video بازی یک حالت پنجره‌ای انتخاب کن.",
+    "fullscreenText": "اورلی نمی‌تواند روی بازی‌ای که در تمام‌صفحهٔ واقعی است نشان داده شود: به جایش بازی کوچک می‌شود. «اجرای بازی بدون حاشیه» را همین‌جا روشن کن (وقتی به کار می‌رود که بازی روی اندازهٔ صفحه‌ات تنظیم شده باشد)، یا در کراس‌هیر و کانفیگ › تصویر و HUD «پنجره‌ای» را انتخاب کن. بعد بازی را دوباره از «بازی» شروع کن.",
     "fullscreenFix": "اجرای بازی بدون حاشیه",
     "fullscreenOk": "فهمیدم"
   },
@@ -305,7 +305,7 @@
     "more": "gamebanana دانلود دریافت نقشه و بیشتر نقشه download get more maps",
     "tools_people": "بات اسم شخصیت bots names personalities",
     "tools_community": "اشتراک انتشار دانلود share publish download",
-    "tools_playercfg": "کراس‌هیر کانفیگ کلید ماوس crosshair config keys mouse",
+    "tools_playercfg": "کراس‌هیر کانفیگ کلید ماوس رزولوشن اندازهٔ صفحه تمام‌صفحه پنجره‌ای تصویر crosshair config keys mouse resolution fullscreen windowed video",
     "bots_memory": "حافظه به خاطر سپردن حریم خصوصی فراموش لقب خاطره بات‌های دوست memory remember privacy forget nickname moments bot friends",
     "settings": "ترجیحات گزینه‌ها زبان preferences options language",
     "yourgame": "بازی من خودم محلی میزبانی آدم‌ها my game own local host people",

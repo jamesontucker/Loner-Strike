@@ -218,7 +218,7 @@
     "hide": "Overlay schließen",
     "resize": "Ziehen, um die Größe des Overlays zu ändern",
     "fullscreenTitle": "Dein Spiel läuft in echtem Vollbild",
-    "fullscreenText": "Über einem Spiel in echtem Vollbild kann das Overlay nicht erscheinen: Das Spiel wird stattdessen minimiert. Spiel randlos: Schalte hier „Spiel randlos starten“ ein und starte das Spiel erneut über „Spielen“, oder wähl in den Video-Optionen des Spiels einen Fenstermodus.",
+    "fullscreenText": "Über einem Spiel in echtem Vollbild kann das Overlay nicht erscheinen: Das Spiel wird stattdessen minimiert. Schalte hier „Spiel randlos starten“ ein (es greift, wenn das Spiel auf deine Bildschirmgröße eingestellt ist), oder wähl „Fenster“ unter Crosshair & Config › Video & HUD. Starte das Spiel dann erneut über „Spielen“.",
     "fullscreenFix": "Spiel randlos starten",
     "fullscreenOk": "Verstanden"
   },
@@ -305,7 +305,7 @@
     "more": "gamebanana download maps holen mehr",
     "tools_people": "bots namen persönlichkeiten",
     "tools_community": "teilen veröffentlichen download",
-    "tools_playercfg": "crosshair config tasten maus",
+    "tools_playercfg": "crosshair config tasten maus auflösung bildschirmgröße vollbild fenster video resolution",
     "bots_memory": "gedächtnis erinnern datenschutz vergessen spitzname momente bot-freunde",
     "settings": "einstellungen optionen sprache",
     "yourgame": "mein spiel eigenes lokal host leute",

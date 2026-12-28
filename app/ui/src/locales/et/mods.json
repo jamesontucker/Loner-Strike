@@ -166,7 +166,7 @@
     "mode-deathrace": "Death Race: võidusõit deathrace_ kaartidel noaga, lõhu kaste kiiruse, jumalarežiimi või 3 kuuliga uzi saamiseks, väldi surmakaste, esimesena finišinupuni jõudja võidab (botid sõidavad ka)",
     "mode-deathrun": "Üks mängija käivitab lõkse, kõik teised läbivad raja (botid vajutavad ka lõkse)",
     "mode-gungame": "Gun Game – liigu tappudega läbi kõigi relvade; esimesena noatasemele jõudnu võidab (kõik kõigi vastu, tiimid ühise tasemega või kaks tiimi, kus igaüks tõuseb üksi)",
-    "mode-hns": "Peitus: terroristid peituvad granaatidega, CT-d jahivad neid nugadega; kui otsijad võidavad, vahetavad tiimid",
+    "mode-hns": "Peitus: Klassikaline (terroristid peituvad granaatidega, CT-d jahivad neid nugadega) ja Tagaajamine (terroristid jooksevad ja kasutavad liikumisoskust, CT-d ajavad neid nugadega taga); kui otsijad võidavad, vahetavad tiimid",
     "mode-kreedz": "Kreedz: üksi ronimiskaardid taimeri, kontrollpunktide ja kohaliku Top 15 rekorditega (botteta)",
     "mode-paintball": "Paintball Elimination: värvikuulipüssid, üks tabamus ja oled väljas, kuni ka sinu tapja välja langeb; spurdi parema klõpsuga",
     "mode-shero": "Tõsta taset ja vali superkangelasi (40 kangelast); botid valivad kangelasi ja kasutavad võimeid; XP salvestatakse",

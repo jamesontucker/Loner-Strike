@@ -218,7 +218,7 @@
     "hide": "Isara ang overlay",
     "resize": "I-drag para i-resize ang overlay",
     "fullscreenTitle": "Nasa totoong fullscreen ang game mo",
-    "fullscreenText": "Hindi lumalabas ang overlay sa ibabaw ng game na nasa totoong fullscreen: nagmi-minimize ang game. Maglaro nang borderless: i-on ang “Simulan ang game nang borderless” dito at simulan ulit ang game mula sa “Maglaro”, o pumili ng windowed mode sa Video options ng game.",
+    "fullscreenText": "Hindi lumalabas ang overlay sa ibabaw ng game na nasa totoong fullscreen: nagmi-minimize ang game. I-on ang “Simulan ang game nang borderless” dito (ginagamit ito kapag naka-set ang game sa laki ng screen mo), o piliin ang Windowed sa Crosshair at config › Video at HUD. Tapos simulan ulit ang game mula sa “Maglaro”.",
     "fullscreenFix": "Simulan ang game nang borderless",
     "fullscreenOk": "Sige, gets ko"
   },
@@ -305,7 +305,7 @@
     "more": "gamebanana download kumuha map get more maps",
     "tools_people": "bot pangalan names personalidad personalities",
     "tools_community": "komunidad share i-share publish download",
-    "tools_playercfg": "crosshair config key keys mouse",
+    "tools_playercfg": "crosshair config key keys mouse resolution laki ng screen fullscreen windowed video",
     "bots_memory": "alaala memory naaalala remember privacy kalimutan forget palayaw nickname sandali moments kaibigang bot bot friends",
     "settings": "settings preferences options wika language",
     "yourgame": "game ko my game sarili own local host tao people",

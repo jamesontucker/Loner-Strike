@@ -306,6 +306,7 @@
     "languageInfo": "Die Sprachbefehle verstehen diese Sprache. Automatisch folgt der Sprache der App. Sie wird festgelegt und nicht für jede Zeile geraten, weil ein Tipp aus wenigen Wörtern oft danebenliegt. Eine Einstellung für deine eigenen Spiele und deine Server auf diesem Computer; ein Linux-Server bekommt sie, wenn Voice dort eingerichtet wird.",
     "auto": "Automatisch ({{name}})",
     "asSaid": "Zeilen in dieser Sprache gehen so an die Bots, wie du sie sagst.",
+    "weakLang": "Sprachbefehle verstehen diese Sprache weniger zuverlässig als die meisten. Getippter Chat ist zuverlässiger.",
     "model": "Sprachmodell",
     "base": "Base",
     "small": "Small",

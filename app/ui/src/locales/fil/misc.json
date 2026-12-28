@@ -306,6 +306,7 @@
     "languageInfo": "Naiintindihan ng voice command ang wikang ito. Sinusunod ng “Automatic” ang wika ng app. Naka-set ito, hindi hinuhulaan sa bawat linya, dahil madalas mali ang hula mula sa ilang salita. Iisang pili para sa sarili mong mga game at sa mga server mo sa computer na ito; makukuha ito ng Linux server kapag sine-set up doon ang voice.",
     "auto": "Automatic ({{name}})",
     "asSaid": "Ipinapasa sa mga bot ang mga linya sa wikang ito nang eksakto kung paano mo sinabi.",
+    "weakLang": "Mas hindi maaasahan ang pag-intindi ng voice command sa wikang ito kaysa sa karamihan. Mas maaasahan ang pag-type sa chat.",
     "model": "Speech model",
     "base": "Base",
     "small": "Small",

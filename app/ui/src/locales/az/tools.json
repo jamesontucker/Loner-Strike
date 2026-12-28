@@ -194,5 +194,6 @@
   "cameraTop": "Yuxarıdan",
   "atPoint": "yer: {{point}}",
   "damagedKnowledge": "Bu xəritənin bilik faylını oxumaq alınmadı. Zədələnmiş ola bilər; xəritəni botlarla oynamaq onu yenidən qurur.",
-  "damagedRecording": "Bu qeydi oxumaq alınmadı. Kəsilmiş və ya zədələnmiş ola bilər."
+  "damagedRecording": "Bu qeydi oxumaq alınmadı. Kəsilmiş və ya zədələnmiş ola bilər.",
+  "testRoomNoJumps": "Test otağında tullanma əlaqəsi yoxdur."
 }

@@ -15,5 +15,15 @@
   "navArea": "Nav област {{id}}",
   "navAreaPlace": "Nav област {{id}} · {{place}}",
   "lookGame": "Като в играта",
-  "lookBright": "Светло"
+  "lookBright": "Светло",
+  "jumpKind1": "Скок със засилване",
+  "jumpKind2": "Duck jump",
+  "jumpKind3": "Long jump",
+  "jumpKind4": "Count jump",
+  "jumpHover": "{{kind}}, {{wins}} от 10 се приземиха (области {{from}} до {{to}})",
+  "jumpRisky": "пропуск може да убие",
+  "jumpKindLower1": "скок със засилване",
+  "jumpKindLower2": "duck jump",
+  "jumpKindLower3": "long jump",
+  "jumpKindLower4": "count jump"
 }
