@@ -2012,6 +2012,14 @@ jump_check(j)
 		g_JmpOff[j] = true
 		return
 	}
+	// (the longest clear run-up behind it, to 112: from a stand the keys need ~65 to a full run - 40 left bots at 226-231
+	// for a link whose least was 244)
+	for (new Float:len = 112.0; len > g_JmpRun[j]; len -= 16.0)
+		if (jf_runup(g_JmpO[j], dx, dy, len))
+		{
+			g_JmpRun[j] = len
+			break
+		}
 	// (at each gravity: a speed that lands from the takeoff and 4 either side - the finder's, or as much less as the
 	// gravity is (the same reach) - and the least that does)
 	new bool:any
