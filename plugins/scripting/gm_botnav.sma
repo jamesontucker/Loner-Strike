@@ -3330,7 +3330,12 @@ bool:jump_frame(id, Float:vel[3])
 		drive(id, vel)
 		return true
 	}
-	if (floatabs(lat) <= 12.0 && along >= -run - 24.0 && along <= 8.0)
+	// (on the line means running along it: one come onto it from the side near the takeoff, its speed still across the
+	// line, goes back to the run-up's start - with keys a run turns no faster than the game's accelerate; that one
+	// reached the edge 50-170 degrees off the line on hns_snowtown)
+	new Float:hv = floatsqroot(vel[0] * vel[0] + vel[1] * vel[1])
+	new bool:along_it = hv < 60.0 || (vel[0] * dx + vel[1] * dy) / hv > 0.87 || along < -run + 8.0
+	if (floatabs(lat) <= 12.0 && along >= -run - 24.0 && along <= 8.0 && along_it)
 	{
 		// (on the line: the run-up at its speed, nudged onto the line - over walking speed only as a prestrafe builds it,
 		// by how far along the run-up it is, the view turning through it as a player's does)
@@ -3390,7 +3395,7 @@ bool:jump_frame(id, Float:vel[3])
 	}
 	// (to the start of the run-up, then the run-up: walk there)
 	new Float:tx, Float:ty
-	if (floatabs(lat) > 12.0 || along < -run - 24.0 || along > 8.0)
+	if (floatabs(lat) > 12.0 || along < -run - 24.0 || along > 8.0 || !along_it)
 	{
 		tx = g_JmpO[j][0] - dx * (run + 8.0)
 		ty = g_JmpO[j][1] - dy * (run + 8.0)
