@@ -194,5 +194,6 @@
   "cameraTop": "Dall'alto",
   "atPoint": "in {{point}}",
   "damagedKnowledge": "Impossibile leggere il file di conoscenza di questa mappa. Potrebbe essere danneggiato; giocando la mappa con i bot viene ricostruito.",
-  "damagedRecording": "Impossibile leggere questa registrazione. Potrebbe essere troncata o danneggiata."
+  "damagedRecording": "Impossibile leggere questa registrazione. Potrebbe essere troncata o danneggiata.",
+  "testRoomNoJumps": "La stanza di prova non ha collegamenti di salto."
 }

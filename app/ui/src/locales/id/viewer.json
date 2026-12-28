@@ -14,5 +14,15 @@
   "navArea": "Area nav {{id}}",
   "navAreaPlace": "Area nav {{id}} · {{place}}",
   "lookGame": "Seperti di game",
-  "lookBright": "Terang"
+  "lookBright": "Terang",
+  "jumpKind1": "Lompat sambil lari",
+  "jumpKind2": "Duck jump",
+  "jumpKind3": "Long jump",
+  "jumpKind4": "Count jump",
+  "jumpHover": "{{kind}}, {{wins}} dari 10 mendarat (area {{from}} ke {{to}})",
+  "jumpRisky": "gagal bisa mati",
+  "jumpKindLower1": "lompat sambil lari",
+  "jumpKindLower2": "duck jump",
+  "jumpKindLower3": "long jump",
+  "jumpKindLower4": "count jump"
 }

@@ -199,5 +199,29 @@
     "reload": "Usa le nuove impostazioni",
     "keep": "Tieni le mie scelte"
   },
-  "seeThrough": "Trasparente"
+  "seeThrough": "Trasparente",
+  "res": {
+    "title": "Risoluzione",
+    "info": "La dimensione e la modalità di visualizzazione con cui si avviano Counter-Strike e Condition Zero. È la stessa impostazione di Opzioni › Video nel gioco: una modifica in un posto si vede in entrambi, e vale per entrambi i giochi.",
+    "now": "Ora: {{size}}, {{mode}}",
+    "notSet": "Non ancora scelta: il gioco usa quella predefinita",
+    "sizeLabel": "Dimensione schermo",
+    "modeLabel": "Modalità di visualizzazione",
+    "fullscreen": "Schermo intero",
+    "windowed": "In finestra",
+    "yourScreen": "{{size}} (il tuo schermo)",
+    "groupStandard": "4:3 e 5:4",
+    "groupWide": "Widescreen",
+    "borderlessUsed": "Alla dimensione del tuo schermo, Gioca avvia il gioco in una finestra senza bordi così l'overlay può comparire sopra (<link>Impostazioni › Overlay</link>).",
+    "borderlessNotUsed": "A questa dimensione il gioco si avvia a schermo intero, esattamente come impostato qui. L'overlay non può comparire sopra lo schermo intero: per usarlo scegli In finestra o la dimensione del tuo schermo (<link>Impostazioni › Overlay</link>).",
+    "borderlessNotUsedWindowed": "A questa dimensione il gioco si avvia in una finestra, esattamente come impostato qui, e l'overlay può comparire sopra (<link>Impostazioni › Overlay</link>).",
+    "borderlessOff": "Il gioco si avvia esattamente come impostato qui. Per usare l'overlay sopra lo schermo intero, attiva la finestra senza bordi in <link>Impostazioni › Overlay</link>.",
+    "blackBars": "Su un monitor widescreen, se questa dimensione riempie lo schermo o mostra bande nere dipende dall'impostazione di ridimensionamento della scheda video, non dal gioco.",
+    "steam": "Le tue opzioni di avvio di Steam per {{game}} impostano la finestra ({{switches}}), e hanno la precedenza su questa. Per usare questa impostazione, toglile in Steam: clic destro sul gioco, poi Proprietà.",
+    "running": "Il gioco è aperto: una modifica qui vale dal prossimo avvio.",
+    "pending": "Salvata per il prossimo avvio: {{size}}.",
+    "mac": "Su Mac, cambia la risoluzione nel gioco, in Opzioni › Video. Loner-Strike tiene quello che scegli lì.",
+    "appStore": "Loner-Strike avvia il gioco alla dimensione scelta qui.",
+    "where": "La risoluzione del gioco (CS e CZ)"
+  }
 }

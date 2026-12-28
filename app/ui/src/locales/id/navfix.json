@@ -191,7 +191,9 @@
     "marking": "Menandai…",
     "unmarking": "Melepas tanda…",
     "unlinking": "Memutus koneksi…",
-    "snapping": "Men-snap…"
+    "snapping": "Men-snap…",
+    "tryingJump": "Mencoba lompatannya…",
+    "deletingJump": "Menghapus koneksi lompat…"
   },
   "viewTop": "Dari atas",
   "changes_other": "{{count}} perubahan",
@@ -207,8 +209,31 @@
     "select": "Klik area untuk memilihnya · Shift+klik menambah · F melihatnya · scroll zoom ke arah mouse · Tahan mouse kanan + WASD untuk terbang",
     "draw": "Seret di lantai untuk menggambar area · seret tengah menggeser · Alt: tanpa snap · Esc berhenti · Tahan mouse kanan + WASD untuk terbang",
     "link": "Klik area, lalu area tujuannya · Shift+klik untuk jatuh satu arah · Esc berhenti · Tahan mouse kanan + WASD untuk terbang",
-    "hints": "Klik map untuk menaruh hint · klik hint untuk memilihnya · Del menghapusnya · Esc berhenti · Tahan mouse kanan + WASD untuk terbang"
+    "hints": "Klik map untuk menaruh hint · klik hint untuk memilihnya · Del menghapusnya · Esc berhenti · Tahan mouse kanan + WASD untuk terbang",
+    "jumps": "Klik lantai tempat lompatan mulai, lalu tempat mendarat · klik cakram tolakan untuk memilih koneksi · Del menghapusnya · Esc berhenti · Tahan klik kanan + WASD untuk terbang"
   },
   "saved": "Disimpan.",
-  "otherProblems": "Lainnya"
+  "otherProblems": "Lainnya",
+  "jumpsMode": "Lompatan",
+  "jumpsModeHint": "Klik lantai tempat lompatan mulai, lalu tempat mendarat; klik cakram tolakan untuk memilih koneksi",
+  "jumpsChip": "Klik tempat lompatan mulai, lalu tempat mendarat. App mencobanya dulu.",
+  "addedJump": "{{kind}} ditambahkan ({{wins}} dari 10 lompatan uji berhasil mendarat).",
+  "deletedJump": "Koneksi lompat {{from}} → {{to}} dihapus.",
+  "jumpLinksTitle": "Koneksi lompat",
+  "jumpLinksHelp": "Lompatan yang bisa diambil bot di tempat nav tidak punya jalan: melintasi celah dan naik ke pinggiran. Disimpan ke maps/<map>.jmp bersama nav. Koneksi baru diuji dulu: baru masuk kalau mendarat minimal 8 dari 10 kali dengan ancang-ancang yang sedikit meleset, sama seperti cara koneksi di paket nav dibuat.",
+  "jumpLinksCount_other": "{{count}} koneksi lompat.",
+  "jumpLinksNone": "Map ini belum punya koneksi lompat.",
+  "jumpLinksNoneLeft": "Tidak ada koneksi lompat yang tersisa.",
+  "jumpLinksEdited": "Diubah di sini: file ini jadi milikmu setelah disimpan (paket nav tidak akan menimpanya).",
+  "jumpLinksOff_other": "{{count}} koneksi sudah tidak cocok dengan nav yang diedit. Warnanya abu-abu, dan menyimpan akan membuangnya.",
+  "jumpPickTakeoff": "Untuk menambah koneksi, klik lantai tempat lompatan mulai.",
+  "jumpPickLanding": "Tolakan di {{xyz}}. Sekarang klik tempat mendaratnya (Esc untuk mulai ulang).",
+  "deleteJump": "Hapus koneksi ini",
+  "addJumpLinksLabel_other": "Tambah {{count}} koneksi lompat",
+  "addedJumps_other": "{{count}} koneksi lompat ditambahkan dari waypoint.",
+  "findJumps": "Cari lompatan untuk map ini",
+  "findJumpsHelp": "Mencoba lompatan melintasi setiap celah dan naik ke setiap pinggiran yang tidak punya jalan di nav, sama seperti cara koneksi di paket nav dibuat: masing-masing harus mendarat minimal 8 dari 10 kali dengan ancang-ancang yang sedikit meleset, dan juga mendarat kalau mulai beberapa unit ke samping. Koneksi yang ditemukan masuk ke editanmu sebagai satu langkah Urungkan; koneksi yang kamu tambah atau hapus manual tetap seperti yang kamu tinggalkan. Simpan untuk mempertahankannya.",
+  "findingJumps": "Mencoba lompatan di seluruh map",
+  "findJumpsDidntStart": "Pencarian lompatan tidak mulai.",
+  "jumpsByHand": "Manual di sini: {{added}} ditambah, {{removed}} dihapus (Cari lompatan membiarkannya apa adanya)."
 }

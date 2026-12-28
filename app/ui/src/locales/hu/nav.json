@@ -218,7 +218,7 @@
     "hide": "Átfedés bezárása",
     "resize": "Húzd az átfedés átméretezéséhez",
     "fullscreenTitle": "A játékod valódi teljes képernyőn fut",
-    "fullscreenText": "Az átfedés nem jelenhet meg valódi teljes képernyős játék fölött: helyette a játék tálcára kerül. Játssz keret nélküli ablakban: kapcsold be itt a „Játék indítása keret nélküli ablakban” beállítást, és indítsd újra a játékot a „Játék” oldalról, vagy válassz ablakos módot a játék videóbeállításaiban.",
+    "fullscreenText": "Az átfedés nem jelenhet meg valódi teljes képernyős játék fölött: helyette a játék tálcára kerül. Kapcsold be itt a „Játék indítása keret nélküli ablakban” beállítást (akkor használja, ha a játék a képernyőd méretére van állítva), vagy válaszd az Ablakos módot itt: Célkereszt és config › Videó és HUD. Utána indítsd újra a játékot a „Játék” oldalról.",
     "fullscreenFix": "Játék indítása keret nélküli ablakban",
     "fullscreenOk": "Értem"
   },
@@ -305,7 +305,7 @@
     "more": "gamebanana letöltés továbbiak pályák beszerzése",
     "tools_people": "botok nevek személyiségek",
     "tools_community": "megosztás közzététel letöltés",
-    "tools_playercfg": "célkereszt config billentyűk egér crosshair",
+    "tools_playercfg": "célkereszt config billentyűk egér crosshair felbontás képernyőméret teljes képernyő ablakos fullscreen windowed videó",
     "bots_memory": "emlékezet emlékszik adatvédelem elfelejt becenév pillanatok bothaverok",
     "settings": "beállítások opciók nyelv",
     "yourgame": "saját játékom helyi host emberek",

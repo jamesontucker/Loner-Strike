@@ -218,7 +218,7 @@
     "hide": "Փակել օվերլեյը",
     "resize": "Քաշիր՝ օվերլեյի չափը փոխելու համար",
     "fullscreenTitle": "Քո խաղն իսկական լիաէկրան ռեժիմում է",
-    "fullscreenText": "Օվերլեյը չի կարող երևալ իսկական լիաէկրան խաղի վրա․ փոխարենը խաղը փոքրանում է։ Խաղա առանց շրջանակի․ միացրու «Գործարկել խաղն առանց շրջանակի» այստեղ և նորից սկսիր խաղը «Խաղալ» էջից, կամ ընտրիր պատուհանային ռեժիմ խաղի «Video options» բաժնում։",
+    "fullscreenText": "Օվերլեյը չի կարող երևալ իսկական լիաէկրան խաղի վրա․ փոխարենը խաղը փոքրանում է։ Միացրու «Գործարկել խաղն առանց շրջանակի» այստեղ (այն օգտագործվում է, երբ խաղը դրված է քո էկրանի չափով) կամ ընտրիր «Պատուհանային» «Կրոսհեյր և կոնֆիգ › Վիդեո և HUD» բաժնում։ Հետո նորից սկսիր խաղը «Խաղալ» էջից։",
     "fullscreenFix": "Գործարկել խաղն առանց շրջանակի",
     "fullscreenOk": "Հասկանալի է"
   },
@@ -305,7 +305,7 @@
     "more": "gamebanana ներբեռնել քարտեզներ և ավելին ստանալ download get maps more",
     "tools_people": "բոտեր անուններ բնավորություններ կերպարներ bots names personalities",
     "tools_community": "կիսվել հրապարակել ներբեռնել share publish download",
-    "tools_playercfg": "կրոսհեյր կոնֆիգ ստեղներ մկնիկ crosshair config keys mouse",
+    "tools_playercfg": "կրոսհեյր կոնֆիգ ստեղներ մկնիկ լուծաչափ էկրանի չափ լիաէկրան պատուհանային վիդեո crosshair config keys mouse resolution fullscreen windowed video",
     "bots_memory": "հիշողություն հիշել գաղտնիություն մոռանալ մականուն պահեր բոտ-ընկերներ memory remember privacy forget nickname moments bot friends",
     "settings": "նախապատվություններ պարամետրեր լեզու preferences options language",
     "yourgame": "իմ խաղը սեփական տեղային հոսթ մարդիկ my game own local host people",

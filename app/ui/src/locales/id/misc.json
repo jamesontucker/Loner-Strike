@@ -304,6 +304,7 @@
     "languageInfo": "Perintah suara memahami bahasa ini. “Otomatis” mengikuti bahasa app. Bahasanya ditetapkan, bukan ditebak per kalimat, karena tebakan dari beberapa kata sering salah. Satu pilihan untuk game kamu sendiri dan server-mu di komputer ini; server Linux mendapatkannya saat suara disiapkan di sana.",
     "auto": "Otomatis ({{name}})",
     "asSaid": "Kalimat dalam bahasa ini diteruskan ke bot persis seperti yang kamu ucapkan.",
+    "weakLang": "Perintah suara kurang andal memahami bahasa ini dibanding kebanyakan bahasa lain. Chat ketik lebih andal.",
     "model": "Model ucapan",
     "base": "Base",
     "small": "Small",

@@ -722,10 +722,17 @@
     "sideShown": "È in una modalità zombie: imposta se possono esserlo gli umani, gli zombie o entrambi."
   },
   "takenYours": "Hai già aggiunto {{name}}. Sostituiscilo con questo (del vecchio resta una copia) o importa questo con un altro nome.",
-  "replacedFile": "{{file}} sostituito: tutto ciò che lo usa ha quello nuovo.",
-  "couldntReplaceFile": "Impossibile sostituire il file.",
   "replaceIt": "Sostituiscilo",
   "replacing": "Sostituzione…",
+  "replacedFile": "{{file}} sostituito: tutto ciò che lo usa ha quello nuovo.",
+  "couldntReplaceFile": "Impossibile sostituire il file.",
   "takenYoursUsed_one": "Hai già aggiunto {{name}} e {{users}} lo usa. Sostituiscilo con questo (l'arma riceve quello nuovo, del vecchio resta una copia) o importa questo con un altro nome.",
-  "takenYoursUsed_other": "Hai già aggiunto {{name}} e {{users}} lo usano. Sostituiscilo con questo (riceveranno il nuovo, del vecchio resta una copia) o importa questo con un altro nome."
+  "takenYoursUsed_other": "Hai già aggiunto {{name}} e {{users}} lo usano. Sostituiscilo con questo (riceveranno il nuovo, del vecchio resta una copia) o importa questo con un altro nome.",
+  "jumpMarksTitle": "Collegamenti di salto",
+  "jumpMarksNoNav": "I waypoint segnano dei salti, ma questa mappa non ha ancora un nav per i bot, quindi non si possono provare come collegamenti di salto.",
+  "jumpMarksLand_one": "{{count}} dei {{tried}} salti segnati dai waypoint atterra in modo affidabile quando l'app lo prova, quindi può diventare un collegamento di salto che i bot usano (gli hint restano come sono).",
+  "jumpMarksLand_other": "{{count}} dei {{tried}} salti segnati dai waypoint atterrano in modo affidabile quando l'app li prova, quindi possono diventare collegamenti di salto che i bot usano (gli hint restano come sono).",
+  "addJumpLinks_one": "Aggiungi {{count}} collegamento di salto",
+  "addJumpLinks_other": "Aggiungi {{count}} collegamenti di salto",
+  "jumpMarksInNavFixer": "Importa questo file negli Hint del Correttore nav per aggiungerli come collegamenti di salto."
 }

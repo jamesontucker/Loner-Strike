@@ -758,11 +758,20 @@
     "sideShown": "U zombie je načinu: odredi mogu li to biti ljudi, zombiji ili oboje."
   },
   "takenYours": "Već ste dodali {{name}}. Zamijenite ovom datotekom (stara ostaje u sigurnosnoj kopiji) ili dodajte ovu pod drugim nazivom.",
-  "replacedFile": "{{file}} je zamijenjen: sve što ga koristi ima novi.",
-  "couldntReplaceFile": "Nije moguće zamijeniti datoteku.",
   "replaceIt": "Zamijeni",
   "replacing": "Zamjenjivanje…",
+  "replacedFile": "{{file}} je zamijenjen: sve što ga koristi ima novi.",
+  "couldntReplaceFile": "Nije moguće zamijeniti datoteku.",
   "takenYoursUsed_one": "Već ste dodali {{name}}, a koristi ga: {{users}}. Zamijenite ovom datotekom (oružje dobiva novu, stara ostaje u sigurnosnoj kopiji) ili dodajte ovu pod drugim nazivom.",
   "takenYoursUsed_few": "Već ste dodali {{name}}, a koriste ga: {{users}}. Zamijenite ovom datotekom (dobivaju novu, stara ostaje u sigurnosnoj kopiji) ili dodajte ovu pod drugim nazivom.",
-  "takenYoursUsed_other": "Već ste dodali {{name}}, a koriste ga: {{users}}. Zamijenite ovom datotekom (dobivaju novu, stara ostaje u sigurnosnoj kopiji) ili dodajte ovu pod drugim nazivom."
+  "takenYoursUsed_other": "Već ste dodali {{name}}, a koriste ga: {{users}}. Zamijenite ovom datotekom (dobivaju novu, stara ostaje u sigurnosnoj kopiji) ili dodajte ovu pod drugim nazivom.",
+  "jumpMarksTitle": "Veze za skok",
+  "jumpMarksNoNav": "Waypointi označavaju skokove, ali ova mapa još nema nav za botove, pa se ne mogu isprobati kao veze za skok.",
+  "jumpMarksLand_one": "{{count}} od {{tried}} skokova koje waypointi označavaju pouzdano doskoči kad ga aplikacija isproba, pa može biti veza za skok koju botovi koriste (hintovi ostaju kakvi jesu).",
+  "jumpMarksLand_few": "{{count}} od {{tried}} skokova koje waypointi označavaju pouzdano doskoče kad ih aplikacija isproba, pa mogu biti veze za skok koje botovi koriste (hintovi ostaju kakvi jesu).",
+  "jumpMarksLand_other": "{{count}} od {{tried}} skokova koje waypointi označavaju pouzdano doskoči kad ih aplikacija isproba, pa mogu biti veze za skok koje botovi koriste (hintovi ostaju kakvi jesu).",
+  "addJumpLinks_one": "Dodaj {{count}} vezu za skok",
+  "addJumpLinks_few": "Dodaj {{count}} veze za skok",
+  "addJumpLinks_other": "Dodaj {{count}} veza za skok",
+  "jumpMarksInNavFixer": "Uvezi ovu datoteku u Hintove Popravka nava da ih dodaš kao veze za skok."
 }

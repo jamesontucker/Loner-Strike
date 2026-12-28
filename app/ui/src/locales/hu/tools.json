@@ -194,5 +194,6 @@
   "cameraTop": "Felülnézet",
   "atPoint": "itt: {{point}}",
   "damagedKnowledge": "A pálya tudásfájlját nem sikerült beolvasni. Lehet, hogy sérült; ha botokkal játszol a pályán, újraépül.",
-  "damagedRecording": "Ezt a felvételt nem sikerült beolvasni. Lehet, hogy megszakadt vagy sérült."
+  "damagedRecording": "Ezt a felvételt nem sikerült beolvasni. Lehet, hogy megszakadt vagy sérült.",
+  "testRoomNoJumps": "A tesztszobában nincs ugrólink."
 }

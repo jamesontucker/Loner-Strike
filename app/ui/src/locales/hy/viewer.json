@@ -15,5 +15,15 @@
   "navArea": "Nav տարածք {{id}}",
   "navAreaPlace": "Nav տարածք {{id}} · {{place}}",
   "lookGame": "Ինչպես խաղում",
-  "lookBright": "Պայծառ"
+  "lookBright": "Պայծառ",
+  "jumpKind1": "Վազքով ցատկ",
+  "jumpKind2": "Duck jump",
+  "jumpKind3": "Long jump",
+  "jumpKind4": "Count jump",
+  "jumpHover": "{{kind}}, 10-ից {{wins}}-ը հաջողվեց (տարածքներ {{from}}-ից {{to}})",
+  "jumpRisky": "վրիպումը կարող է սպանել",
+  "jumpKindLower1": "վազքով ցատկ",
+  "jumpKindLower2": "duck jump",
+  "jumpKindLower3": "long jump",
+  "jumpKindLower4": "count jump"
 }

@@ -722,10 +722,17 @@
     "sideShown": "Egy zombis módban van: állítsd be, hogy az emberek, a zombik vagy mindkét oldal lehet-e ez."
   },
   "takenYours": "Már hozzáadtad ezt: {{name}}. Cseréld le erre (a régiről biztonsági másolat készül), vagy hozd be ezt más néven.",
-  "replacedFile": "{{file}} lecserélve: minden, ami használja, az újat kapta.",
-  "couldntReplaceFile": "Nem sikerült lecserélni a fájlt.",
   "replaceIt": "Csere",
   "replacing": "Csere…",
+  "replacedFile": "{{file}} lecserélve: minden, ami használja, az újat kapta.",
+  "couldntReplaceFile": "Nem sikerült lecserélni a fájlt.",
   "takenYoursUsed_one": "Már hozzáadtad ezt: {{name}}, és {{users}} használja. Cseréld le erre (a fegyver az újat kapja, a régiről biztonsági másolat készül), vagy hozd be ezt más néven.",
-  "takenYoursUsed_other": "Már hozzáadtad ezt: {{name}}, és {{users}} használja. Cseréld le erre (az újat kapják, a régiről biztonsági másolat készül), vagy hozd be ezt más néven."
+  "takenYoursUsed_other": "Már hozzáadtad ezt: {{name}}, és {{users}} használja. Cseréld le erre (az újat kapják, a régiről biztonsági másolat készül), vagy hozd be ezt más néven.",
+  "jumpMarksTitle": "Ugrólinkek",
+  "jumpMarksNoNav": "A waypointok ugrásokat jelölnek, de ennek a pályának még nincs botnavja, így nem lehet őket ugrólinkként kipróbálni.",
+  "jumpMarksLand_one": "A waypointok által jelölt {{tried}} ugrásból {{count}} megbízhatóan sikerül, amikor az app kipróbálja, így ugrólink lehet belőle, amelyet a botok használnak (a jelölések maradnak, ahogy vannak).",
+  "jumpMarksLand_other": "A waypointok által jelölt {{tried}} ugrásból {{count}} megbízhatóan sikerül, amikor az app kipróbálja őket, így ugrólinkek lehetnek belőlük, amelyeket a botok használnak (a jelölések maradnak, ahogy vannak).",
+  "addJumpLinks_one": "{{count}} ugrólink hozzáadása",
+  "addJumpLinks_other": "{{count}} ugrólink hozzáadása",
+  "jumpMarksInNavFixer": "Importáld ezt a fájlt a Nav-javító Jelölések részébe, hogy ugrólinkként add hozzá őket."
 }

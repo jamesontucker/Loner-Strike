@@ -199,5 +199,29 @@
     "reload": "Pakai setting yang baru",
     "keep": "Pertahankan pilihanku"
   },
-  "seeThrough": "Transparan"
+  "seeThrough": "Transparan",
+  "res": {
+    "title": "Resolusi",
+    "info": "Ukuran dan mode tampilan saat Counter-Strike dan Condition Zero dimulai. Ini pengaturan yang sama dengan Options › Video di game: perubahan di salah satu tempat terlihat di keduanya, dan berlaku untuk kedua game.",
+    "now": "Sekarang: {{size}}, {{mode}}",
+    "notSet": "Belum dipilih: game memakai default-nya",
+    "sizeLabel": "Ukuran layar",
+    "modeLabel": "Mode tampilan",
+    "fullscreen": "Fullscreen",
+    "windowed": "Windowed",
+    "yourScreen": "{{size}} (layar kamu)",
+    "groupStandard": "4:3 dan 5:4",
+    "groupWide": "Layar lebar",
+    "borderlessUsed": "Di ukuran layar kamu, Main memulai game sebagai jendela borderless supaya overlay bisa tampil di atasnya (<link>Pengaturan › Overlay</link>).",
+    "borderlessNotUsed": "Di ukuran ini game mulai dalam fullscreen, persis seperti yang diatur di sini. Overlay tidak bisa tampil di atas fullscreen: pilih Windowed atau ukuran layar kamu untuk memakainya (<link>Pengaturan › Overlay</link>).",
+    "borderlessNotUsedWindowed": "Di ukuran ini game mulai dalam jendela, persis seperti yang diatur di sini, dan overlay bisa tampil di atasnya (<link>Pengaturan › Overlay</link>).",
+    "borderlessOff": "Game mulai persis seperti yang diatur di sini. Untuk memakai overlay di atas fullscreen, aktifkan jendela borderless di <link>Pengaturan › Overlay</link>.",
+    "blackBars": "Di monitor layar lebar, apakah ukuran ini memenuhi layar atau menampilkan bar hitam tergantung pengaturan scaling kartu grafis kamu, bukan game-nya.",
+    "steam": "Opsi peluncuran Steam kamu untuk {{game}} mengatur jendelanya ({{switches}}), dan itu mengalahkan pengaturan ini. Untuk memakai pengaturan ini, hapus opsi itu di Steam: klik kanan game-nya, lalu Properti.",
+    "running": "Game sedang terbuka: perubahan di sini berlaku saat game dimulai berikutnya.",
+    "pending": "Disimpan untuk start berikutnya: {{size}}.",
+    "mac": "Di Mac, ganti resolusi di Options › Video dalam game. Loner-Strike mempertahankan pilihanmu di sana.",
+    "appStore": "Loner-Strike memulai game dengan ukuran yang dipilih di sini.",
+    "where": "Resolusi game (CS dan CZ)"
+  }
 }

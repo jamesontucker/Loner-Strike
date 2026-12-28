@@ -308,6 +308,7 @@
     "languageInfo": "Glasovne naredbe razumiju ovaj jezik. „Automatski“ prati jezik aplikacije. Postavlja se unaprijed, a ne pogađa za svaku rečenicu, jer pogađanje iz nekoliko riječi često promaši. Jedan izbor za tvoje igre i tvoje servere na ovom računalu; Linux server ga dobije kad se glas ondje postavi.",
     "auto": "Automatski ({{name}})",
     "asSaid": "Rečenice na ovom jeziku idu botovima onako kako ih izgovoriš.",
+    "weakLang": "Glasovne naredbe razumiju ovaj jezik lošije od većine drugih. Tipkani chat je pouzdaniji.",
     "model": "Model govora",
     "base": "Base",
     "small": "Small",

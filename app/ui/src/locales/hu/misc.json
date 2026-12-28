@@ -306,6 +306,7 @@
     "languageInfo": "A hangparancsok ezt a nyelvet értik. Az „Automatikus” az app nyelvét követi. Fix beállítás, nem soronként találgatja, mert pár szóból gyakran rossz a tipp. Egy beállítás a saját játékaidhoz és az ezen a gépen lévő szervereidhez; egy Linux szerver akkor kapja meg, amikor ott beállítod a hangot.",
     "auto": "Automatikus ({{name}})",
     "asSaid": "Az ezen a nyelven mondott sorok úgy jutnak el a botokhoz, ahogy mondod őket.",
+    "weakLang": "A hangparancsok ezt a nyelvet kevésbé megbízhatóan értik, mint a legtöbbet. A gépelt chat megbízhatóbb.",
     "model": "Beszédmodell",
     "base": "Base",
     "small": "Small",

@@ -306,6 +306,7 @@
     "languageInfo": "I comandi vocali capiscono questa lingua. «Automatica» segue la lingua dell'app. È fissata, non indovinata a ogni frase, perché un'ipotesi basata su poche parole è spesso sbagliata. Una sola scelta per le tue partite e i tuoi server su questo computer; un server Linux la riceve quando ci configuri la voce.",
     "auto": "Automatica ({{name}})",
     "asSaid": "Le frasi in questa lingua arrivano ai bot così come le dici.",
+    "weakLang": "I comandi vocali capiscono questa lingua in modo meno affidabile rispetto alla maggior parte delle altre. La chat scritta è più affidabile.",
     "model": "Modello vocale",
     "base": "Base",
     "small": "Small",

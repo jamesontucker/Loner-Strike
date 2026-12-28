@@ -199,7 +199,9 @@
     "marking": "Contrassegno…",
     "unmarking": "Rimozione del contrassegno…",
     "unlinking": "Scollegamento…",
-    "snapping": "Aggancio…"
+    "snapping": "Aggancio…",
+    "tryingJump": "Provo il salto…",
+    "deletingJump": "Elimino il collegamento di salto…"
   },
   "viewTop": "Dall'alto",
   "changes_one": "{{count}} modifica",
@@ -217,8 +219,35 @@
     "select": "Fai clic su un'area per selezionarla · Maiusc+clic ne aggiunge altre · F la inquadra · la rotella fa lo zoom verso il mouse · Tieni premuto il destro + WASD per volare",
     "draw": "Trascina sul pavimento per disegnare un'area · trascina col centrale per spostare la vista · Alt: senza aggancio · Esc per finire · Tieni premuto il destro + WASD per volare",
     "link": "Fai clic su un'area, poi su quella a cui porta · Maiusc+clic per una caduta a senso unico · Esc per finire · Tieni premuto il destro + WASD per volare",
-    "hints": "Fai clic sulla mappa per posizionare un hint · fai clic su un hint per selezionarlo · Canc lo elimina · Esc per finire · Tieni premuto il destro + WASD per volare"
+    "hints": "Fai clic sulla mappa per posizionare un hint · fai clic su un hint per selezionarlo · Canc lo elimina · Esc per finire · Tieni premuto il destro + WASD per volare",
+    "jumps": "Fai clic sul pavimento dove parte un salto, poi dove atterra · fai clic su un disco di stacco per scegliere un collegamento · Canc lo elimina · Esc per finire · Tieni premuto il destro + WASD per volare"
   },
   "saved": "Salvato.",
-  "otherProblems": "Altro"
+  "otherProblems": "Altro",
+  "jumpsMode": "Salti",
+  "jumpsModeHint": "Fai clic sul pavimento dove parte un salto, poi dove atterra; fai clic su un disco di stacco per scegliere un collegamento",
+  "jumpsChip": "Fai clic dove parte un salto, poi dove atterra. L'app lo prova prima.",
+  "addedJump": "Aggiunto: {{kind}} ({{wins}} salti di prova su 10 sono atterrati).",
+  "deletedJump": "Eliminato il collegamento di salto {{from}} → {{to}}.",
+  "jumpLinksTitle": "Collegamenti di salto",
+  "jumpLinksHelp": "Salti che i bot possono fare dove il nav non ha un passaggio a piedi: oltre i vuoti e su per le sporgenze. Salvati in maps/<map>.jmp insieme al nav. Un nuovo collegamento viene prima provato in volo: entra solo se atterra almeno 8 volte su 10 con la rincorsa un po' sbagliata, come vengono fatti i collegamenti del pacchetto nav.",
+  "jumpLinksCount_one": "{{count}} collegamento di salto.",
+  "jumpLinksCount_other": "{{count}} collegamenti di salto.",
+  "jumpLinksNone": "Ancora nessun collegamento di salto per questa mappa.",
+  "jumpLinksNoneLeft": "Non resta nessun collegamento di salto.",
+  "jumpLinksEdited": "Modificato qui: una volta salvato, il file sarà tuo (il pacchetto nav non lo sovrascriverà).",
+  "jumpLinksOff_one": "{{count}} collegamento non va più bene per il nav modificato. È grigio, e salvando viene tolto.",
+  "jumpLinksOff_other": "{{count}} collegamenti non vanno più bene per il nav modificato. Sono grigi, e salvando vengono tolti.",
+  "jumpPickTakeoff": "Per aggiungere un collegamento, fai clic sul pavimento dove parte il salto.",
+  "jumpPickLanding": "Stacco in {{xyz}}. Ora fai clic dove atterra (Esc per ricominciare).",
+  "deleteJump": "Elimina questo collegamento",
+  "addJumpLinksLabel_one": "Aggiungi {{count}} collegamento di salto",
+  "addJumpLinksLabel_other": "Aggiungi {{count}} collegamenti di salto",
+  "addedJumps_one": "Aggiunto {{count}} collegamento di salto dai waypoint.",
+  "addedJumps_other": "Aggiunti {{count}} collegamenti di salto dai waypoint.",
+  "findJumps": "Trova i salti per questa mappa",
+  "findJumpsHelp": "Prova un salto oltre ogni vuoto e su ogni sporgenza per cui il nav non ha un passaggio a piedi, come vengono fatti i collegamenti del pacchetto nav: ognuno deve atterrare almeno 8 volte su 10 con la rincorsa un po' sbagliata, e atterrare anche partendo qualche unità più a destra o a sinistra. I collegamenti trovati entrano nelle tue modifiche come un solo passo di Annulla; quelli che hai aggiunto o eliminato a mano restano come li hai lasciati. Salva per tenerli.",
+  "findingJumps": "Provo i salti sulla mappa",
+  "findJumpsDidntStart": "La ricerca dei salti non è partita.",
+  "jumpsByHand": "A mano qui: {{added}} aggiunti, {{removed}} eliminati (Trova i salti li lascia come sono)."
 }

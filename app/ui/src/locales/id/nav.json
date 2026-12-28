@@ -214,7 +214,7 @@
     "hide": "Tutup overlay",
     "resize": "Seret untuk mengubah ukuran overlay",
     "fullscreenTitle": "Game kamu dalam mode fullscreen penuh",
-    "fullscreenText": "Overlay tidak bisa tampil di atas game yang fullscreen penuh: game-nya malah ter-minimize. Main borderless: aktifkan “Mulai game borderless” di sini lalu mulai game lagi dari “Main”, atau pilih mode windowed di opsi Video game.",
+    "fullscreenText": "Overlay tidak bisa tampil di atas game yang fullscreen penuh: game-nya malah ter-minimize. Aktifkan “Mulai game borderless” di sini (dipakai kalau game diatur seukuran layar kamu), atau pilih Windowed di Crosshair & config › Video & HUD. Lalu mulai game lagi dari “Main”.",
     "fullscreenFix": "Mulai game borderless",
     "fullscreenOk": "Oke, paham"
   },
@@ -297,7 +297,7 @@
     "more": "gamebanana unduh download ambil map lainnya get more maps",
     "tools_people": "bot nama kepribadian names personalities",
     "tools_community": "bagikan publikasikan unduh share publish download",
-    "tools_playercfg": "crosshair config tombol mouse keys",
+    "tools_playercfg": "crosshair config tombol mouse keys resolusi ukuran layar fullscreen windowed layar penuh jendela video",
     "bots_memory": "ingatan ingat privasi lupakan julukan momen teman bot memory remember privacy",
     "settings": "pengaturan preferensi opsi bahasa preferences options language",
     "yourgame": "game-ku sendiri lokal host orang my game",

@@ -199,5 +199,29 @@
     "reload": "Új beállítások használata",
     "keep": "Választásaim megtartása"
   },
-  "seeThrough": "Átlátszó"
+  "seeThrough": "Átlátszó",
+  "res": {
+    "title": "Felbontás",
+    "info": "A méret és a megjelenítési mód, amelyben a Counter-Strike és a Condition Zero elindul. Ugyanaz a beállítás, mint a játékban az Options › Video: ha az egyik helyen módosítod, mindkettőn látszik, és mindkét játékra érvényes.",
+    "now": "Most: {{size}}, {{mode}}",
+    "notSet": "Még nincs kiválasztva: a játék az alapértelmezettet használja",
+    "sizeLabel": "Képernyőméret",
+    "modeLabel": "Megjelenítési mód",
+    "fullscreen": "Teljes képernyő",
+    "windowed": "Ablakos",
+    "yourScreen": "{{size}} (a képernyőd)",
+    "groupStandard": "4:3 és 5:4",
+    "groupWide": "Szélesvásznú",
+    "borderlessUsed": "A képernyőd méretében a Játék keret nélküli ablakként indítja a játékot, hogy az átfedés megjelenhessen fölötte (<link>Beállítások › Átfedés</link>).",
+    "borderlessNotUsed": "Ebben a méretben a játék teljes képernyőn indul, pontosan úgy, ahogy itt beállítottad. Az átfedés nem jelenhet meg teljes képernyő fölött: használatához válaszd az Ablakos módot vagy a képernyőd méretét (<link>Beállítások › Átfedés</link>).",
+    "borderlessNotUsedWindowed": "Ebben a méretben a játék ablakban indul, pontosan úgy, ahogy itt beállítottad, és az átfedés megjelenhet fölötte (<link>Beállítások › Átfedés</link>).",
+    "borderlessOff": "A játék pontosan úgy indul, ahogy itt beállítottad. Ha teljes képernyő fölött is használnád az átfedést, kapcsold be a keret nélküli ablakot itt: <link>Beállítások › Átfedés</link>.",
+    "blackBars": "Szélesvásznú monitoron az, hogy ez a méret kitölti-e a képernyőt vagy fekete sávok látszanak, a videókártyád méretezési beállításán múlik, nem a játékon.",
+    "steam": "A(z) {{game}} Steam indítási beállításai megadják az ablakot ({{switches}}), és ezek felülírják ezt. Ha ezt a beállítást szeretnéd használni, töröld őket a Steamben: jobb klikk a játékra, majd Tulajdonságok.",
+    "running": "A játék nyitva van: az itteni módosítás a következő indításkor lép életbe.",
+    "pending": "Elmentve a következő indításra: {{size}}.",
+    "mac": "Macen a felbontást a játékban, az Options › Video menüben módosítsd. A Loner-Strike megtartja, amit ott választasz.",
+    "appStore": "A Loner-Strike az itt választott méretben indítja a játékot.",
+    "where": "A játék felbontása (CS és CZ)"
+  }
 }

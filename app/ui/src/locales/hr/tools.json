@@ -199,5 +199,6 @@
   "cameraTop": "Odozgo",
   "atPoint": "na {{point}}",
   "damagedKnowledge": "Datoteka znanja ove mape nije se mogla pročitati. Možda je oštećena; igranje mape s botovima je ponovno gradi.",
-  "damagedRecording": "Ova snimka nije se mogla pročitati. Možda je odrezana ili oštećena."
+  "damagedRecording": "Ova snimka nije se mogla pročitati. Možda je odrezana ili oštećena.",
+  "testRoomNoJumps": "Testna soba nema veza za skok."
 }

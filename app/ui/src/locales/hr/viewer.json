@@ -16,5 +16,15 @@
   "navArea": "Nav područje {{id}}",
   "navAreaPlace": "Nav područje {{id}} · {{place}}",
   "lookGame": "Kao u igri",
-  "lookBright": "Svijetlo"
+  "lookBright": "Svijetlo",
+  "jumpKind1": "Skok iz trka",
+  "jumpKind2": "Duck jump",
+  "jumpKind3": "Long jump",
+  "jumpKind4": "Count jump",
+  "jumpHover": "{{kind}}, {{wins}} od 10 doskočilo (područja {{from}} do {{to}})",
+  "jumpRisky": "promašaj može ubiti",
+  "jumpKindLower1": "skok iz trka",
+  "jumpKindLower2": "duck jump",
+  "jumpKindLower3": "long jump",
+  "jumpKindLower4": "count jump"
 }

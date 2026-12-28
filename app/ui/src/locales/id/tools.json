@@ -189,5 +189,6 @@
   "cameraTop": "Dari atas",
   "atPoint": "di {{point}}",
   "damagedKnowledge": "File pengetahuan map ini tidak bisa dibaca. Mungkin rusak; memainkan map dengan bot akan membangunnya ulang.",
-  "damagedRecording": "Rekaman ini tidak bisa dibaca. Mungkin terpotong atau rusak."
+  "damagedRecording": "Rekaman ini tidak bisa dibaca. Mungkin terpotong atau rusak.",
+  "testRoomNoJumps": "Ruang uji tidak punya koneksi lompat."
 }

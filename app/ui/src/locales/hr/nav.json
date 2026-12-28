@@ -222,7 +222,7 @@
     "hide": "Zatvori overlay",
     "resize": "Povuci za promjenu veličine overlaya",
     "fullscreenTitle": "Igra ti je u pravom fullscreenu",
-    "fullscreenText": "Overlay se ne može prikazati iznad igre u pravom fullscreenu: igra se umjesto toga minimizira. Igraj bez okvira: ovdje uključi „Pokreni igru bez okvira“ i ponovno pokreni igru sa stranice Igraj ili u igri, u opcijama Video, odaberi način u prozoru.",
+    "fullscreenText": "Overlay se ne može prikazati iznad igre na pravom cijelom zaslonu: igra se umjesto toga minimizira. Ovdje uključi „Pokreni igru bez okvira“ (koristi se kad je igra postavljena na veličinu tvog zaslona) ili odaberi U prozoru u Nišan i config › Video i HUD. Zatim ponovno pokreni igru sa stranice Igraj.",
     "fullscreenFix": "Pokreni igru bez okvira",
     "fullscreenOk": "Jasno"
   },
@@ -313,7 +313,7 @@
     "more": "gamebanana preuzmi preuzimanje nabavi još mape",
     "tools_people": "botovi imena osobnosti",
     "tools_community": "podijeli objavi preuzmi",
-    "tools_playercfg": "nišan crosshair config tipke miš",
+    "tools_playercfg": "nišan crosshair config tipke miš rezolucija veličina zaslona cijeli zaslon prozor fullscreen windowed video",
     "bots_memory": "pamćenje pamte privatnost zaboravi nadimak trenuci botovi prijatelji",
     "settings": "postavke opcije jezik",
     "yourgame": "moja igra vlastita lokalno host ljudi",

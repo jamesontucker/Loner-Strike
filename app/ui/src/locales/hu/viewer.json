@@ -15,5 +15,15 @@
   "navArea": "{{id}}. nav terület",
   "navAreaPlace": "{{id}}. nav terület · {{place}}",
   "lookGame": "Mint a játékban",
-  "lookBright": "Világos"
+  "lookBright": "Világos",
+  "jumpKind1": "Futóugrás",
+  "jumpKind2": "Duck jump",
+  "jumpKind3": "Long jump",
+  "jumpKind4": "Count jump",
+  "jumpHover": "{{kind}}, 10-ből {{wins}} sikerült ({{from}}–{{to}} terület)",
+  "jumpRisky": "elhibázva halálos",
+  "jumpKindLower1": "futóugrás",
+  "jumpKindLower2": "duck jump",
+  "jumpKindLower3": "long jump",
+  "jumpKindLower4": "count jump"
 }

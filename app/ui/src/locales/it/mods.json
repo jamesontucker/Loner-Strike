@@ -166,7 +166,7 @@
     "mode-deathrace": "Death Race: corri sulle mappe deathrace_ col coltello, rompi le casse per avere velocità, god mode o un uzi da 3 colpi, evita le casse della morte, vince chi preme per primo il pulsante del traguardo (corrono anche i bot)",
     "mode-deathrun": "Un giocatore attiva le trappole, tutti gli altri corrono il percorso (anche i bot attivano le trappole)",
     "mode-gungame": "Gun Game: sali attraverso tutte le armi facendo kill; vince chi arriva per primo al livello del coltello (tutti contro tutti, squadre con un livello condiviso, o due squadre dove ognuno sale da solo)",
-    "mode-hns": "Nascondino: i Terroristi si nascondono con le granate, i CT li cacciano col coltello; le squadre si scambiano quando vincono i cercatori",
+    "mode-hns": "Nascondino: Classico (i Terroristi si nascondono con le granate, i CT li cacciano col coltello) e Inseguimento (i Terroristi corrono e sfruttano il movimento, i CT li inseguono col coltello); le squadre si scambiano quando vincono i cercatori",
     "mode-kreedz": "Kreedz: mappe di arrampicata in solitaria con timer, checkpoint e record Top 15 locali (niente bot)",
     "mode-paintball": "Paintball Elimination: fucili a vernice, un colpo e sei fuori finché non viene eliminato chi ti ha colpito; scatto col tasto destro",
     "mode-shero": "Sali di livello e scegli i supereroi (40 eroi); i bot scelgono eroi e usano i poteri; l'XP viene salvata",

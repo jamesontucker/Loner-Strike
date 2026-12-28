@@ -686,9 +686,14 @@
     "sideShown": "Ini ada di mode zombie: atur apakah manusia, zombie atau keduanya yang bisa memakainya."
   },
   "takenYours": "Kamu sudah pernah menambahkan {{name}}. Ganti dengan yang ini (yang lama dicadangkan), atau bawa yang ini dengan nama lain.",
-  "replacedFile": "{{file}} diganti: semua yang memakainya sekarang punya yang baru.",
-  "couldntReplaceFile": "Tidak bisa mengganti file.",
   "replaceIt": "Ganti",
   "replacing": "Mengganti…",
-  "takenYoursUsed_other": "Kamu sudah pernah menambahkan {{name}}, dan {{users}} memakainya. Ganti dengan yang ini (mereka mendapat yang baru, yang lama dicadangkan), atau bawa yang ini dengan nama lain."
+  "replacedFile": "{{file}} diganti: semua yang memakainya sekarang punya yang baru.",
+  "couldntReplaceFile": "Tidak bisa mengganti file.",
+  "takenYoursUsed_other": "Kamu sudah pernah menambahkan {{name}}, dan {{users}} memakainya. Ganti dengan yang ini (mereka mendapat yang baru, yang lama dicadangkan), atau bawa yang ini dengan nama lain.",
+  "jumpMarksTitle": "Koneksi lompat",
+  "jumpMarksNoNav": "Waypoint menandai lompatan, tapi map ini belum punya nav bot, jadi lompatan itu belum bisa dicoba sebagai koneksi lompat.",
+  "jumpMarksLand_other": "{{count}} dari {{tried}} lompatan yang ditandai waypoint mendarat dengan andal saat dicoba app, jadi bisa jadi koneksi lompat yang dipakai bot (hint tetap seperti apa adanya).",
+  "addJumpLinks_other": "Tambah {{count}} koneksi lompat",
+  "jumpMarksInNavFixer": "Impor file ini di Hint pada Perbaikan nav untuk menambahkannya sebagai koneksi lompat."
 }

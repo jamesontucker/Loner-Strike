@@ -199,7 +199,9 @@
     "marking": "Megjelölés…",
     "unmarking": "Jelölés törlése…",
     "unlinking": "Szétkapcsolás…",
-    "snapping": "Igazítás…"
+    "snapping": "Igazítás…",
+    "tryingJump": "Az ugrás kipróbálása…",
+    "deletingJump": "Az ugrólink törlése…"
   },
   "viewTop": "Felülnézet",
   "changes_one": "{{count}} módosítás",
@@ -217,8 +219,35 @@
     "select": "Kattints egy területre a kijelöléséhez · Shift+kattintás: továbbiak hozzáadása · F: odanéz · görgetés: nagyítás az egér felé · Jobb egérgomb + WASD: repülés",
     "draw": "Húzd a padlón egy terület rajzolásához · középső gombos húzás: mozgatás · Alt: igazítás nélkül · Esc: leállítás · Jobb egérgomb + WASD: repülés",
     "link": "Kattints egy területre, aztán arra, ahova vezet · Shift+kattintás: egyirányú leesés · Esc: leállítás · Jobb egérgomb + WASD: repülés",
-    "hints": "Kattints a pályára jelölés elhelyezéséhez · kattints egy jelölésre a kijelöléséhez · Del: törlés · Esc: leállítás · Jobb egérgomb + WASD: repülés"
+    "hints": "Kattints a pályára jelölés elhelyezéséhez · kattints egy jelölésre a kijelöléséhez · Del: törlés · Esc: leállítás · Jobb egérgomb + WASD: repülés",
+    "jumps": "Kattints a padlóra, ahol az ugrás kezdődik, aztán ahol landol · kattints egy elugrási korongra a link kiválasztásához · Del törli · Esc leállítja · Jobb egérgomb nyomva + WASD a repüléshez"
   },
   "saved": "Mentve.",
-  "otherProblems": "Egyéb"
+  "otherProblems": "Egyéb",
+  "jumpsMode": "Ugrások",
+  "jumpsModeHint": "Kattints a padlóra, ahol az ugrás kezdődik, aztán ahol landol; kattints egy elugrási korongra a link kiválasztásához",
+  "jumpsChip": "Kattints oda, ahol az ugrás kezdődik, aztán ahol landol. Az app előbb kipróbálja.",
+  "addedJump": "Hozzáadva: {{kind}} (10 tesztugrásból {{wins}} sikerült).",
+  "deletedJump": "Törölve az ugrólink: {{from}} → {{to}}.",
+  "jumpLinksTitle": "Ugrólinkek",
+  "jumpLinksHelp": "Ugrások, amelyeket a botok ott használhatnak, ahol a navban nincs járható út: rések fölött és peremekre fel. A navval együtt a maps/<map>.jmp fájlba mentődnek. Egy új linket előbb tesztben kipróbál: csak akkor kerül be, ha 10-ből legalább 8-szor sikerül, akkor is, ha a nekifutás kicsit elcsúszik, ugyanúgy, ahogy a navcsomag linkjei készülnek.",
+  "jumpLinksCount_one": "{{count}} ugrólink.",
+  "jumpLinksCount_other": "{{count}} ugrólink.",
+  "jumpLinksNone": "Ehhez a pályához még nincs ugrólink.",
+  "jumpLinksNoneLeft": "Nem maradt ugrólink.",
+  "jumpLinksEdited": "Itt módosítva: mentés után a fájl a tiéd (a navcsomag nem írja felül).",
+  "jumpLinksOff_one": "{{count}} link már nem illik a szerkesztett navhoz. Szürke, és a mentés eltávolítja.",
+  "jumpLinksOff_other": "{{count}} link már nem illik a szerkesztett navhoz. Szürkék, és a mentés eltávolítja őket.",
+  "jumpPickTakeoff": "Link hozzáadásához kattints a padlóra, ahol az ugrás kezdődik.",
+  "jumpPickLanding": "Elugrás itt: {{xyz}}. Most kattints oda, ahol landol (Esc: újrakezdés).",
+  "deleteJump": "Link törlése",
+  "addJumpLinksLabel_one": "{{count}} ugrólink hozzáadása",
+  "addJumpLinksLabel_other": "{{count}} ugrólink hozzáadása",
+  "addedJumps_one": "{{count}} ugrólink hozzáadva a waypointokból.",
+  "addedJumps_other": "{{count}} ugrólink hozzáadva a waypointokból.",
+  "findJumps": "Ugrások keresése ezen a pályán",
+  "findJumpsHelp": "Kipróbál egy ugrást minden rés fölött és minden peremre, ahol a navban nincs járható út, ugyanúgy, ahogy a navcsomag linkjei készülnek: mindegyiknek 10-ből legalább 8-szor sikerülnie kell, ha a nekifutás kicsit elcsúszik, és néhány egységgel oldalrébb indulva is. A talált linkek egyetlen Visszavonás-lépésként kerülnek a módosításaid közé; a kézzel hozzáadott vagy törölt linkek úgy maradnak, ahogy hagytad őket. Ments, hogy megtartsd őket.",
+  "findingJumps": "Ugrások kipróbálása a pályán",
+  "findJumpsDidntStart": "Az ugráskeresés nem indult el.",
+  "jumpsByHand": "Itt kézzel: {{added}} hozzáadva, {{removed}} törölve (az Ugrások keresése ezeket nem bántja)."
 }
