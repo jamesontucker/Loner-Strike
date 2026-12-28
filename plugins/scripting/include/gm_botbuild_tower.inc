@@ -117,8 +117,9 @@ bool:tw_pitch(ent, const Float:lo[3], const Float:hi[3], Float:pit[2])
 	for (new gx = 0; gx < 9; gx++)
 		for (new gy = 0; gy < 9; gy++)
 		{
-			a[0] = lo[0] + 1.0 + (hi[0] - lo[0] - 2.0) * gx / 8.0
-			a[1] = lo[1] + 1.0 + (hi[1] - lo[1] - 2.0) * gy / 8.0
+			// (3 in from the engine's box, which is a unit bigger than the block each way: a box's own edge is solid)
+			a[0] = lo[0] + 3.0 + (hi[0] - lo[0] - 6.0) * gx / 8.0
+			a[1] = lo[1] + 3.0 + (hi[1] - lo[1] - 6.0) * gy / 8.0
 			a[2] = hi[2] + 4.0
 			b[0] = a[0]; b[1] = a[1]; b[2] = lo[2] - 4.0
 			engfunc(EngFunc_TraceModel, a, b, HULL_POINT, ent, tr)
@@ -141,8 +142,9 @@ bool:tw_pitch(ent, const Float:lo[3], const Float:hi[3], Float:pit[2])
 					first = g
 				last = g
 			}
-		new Float:size = hi[ax] - lo[ax] - 2.0, Float:step = (hi[ax] - lo[ax] - 2.0) / 8.0
-		pit[ax] = first < 0 ? size : floatmin(size, (last - first) * step + step * 0.5)
+		// (each solid line stands for its grid step's width: all nine, the block's own size)
+		new Float:size = hi[ax] - lo[ax] - 2.0, Float:step = (hi[ax] - lo[ax] - 6.0) / 8.0
+		pit[ax] = first < 0 ? size : floatmin(size, (last - first + 1) * step + 4.0)
 	}
 	return true
 }
