@@ -326,6 +326,7 @@ public plugin_init()
 	register_plugin(PLUGIN, VERSION, AUTHOR)
 	register_forward(FM_PlayerPostThink, "fw_postthink", 1)
 	register_forward(FM_CmdStart, "fw_cmdstart")
+	register_forward(FM_CmdStart, "fw_cmdstart_jump")
 	register_event("HLTV", "ev_newround", "a", "1=0", "2=0")
 	register_srvcmd("botnav_info", "cmd_info")
 	g_pDebug = register_cvar("botnav_debug", "0")
@@ -3838,6 +3839,22 @@ public fw_postthink(id)
 	return FMRES_IGNORED
 }
 
+// After every other key of this command (a jump link's flight clears the jump key): a jump asked for is the jump key,
+// pressed now - the game's jump
+public fw_cmdstart_jump(id, uc, seed)
+{
+	if (id < 1 || id > 32 || !g_PressJump[id])
+		return FMRES_IGNORED
+	g_PressJump[id] = false
+	if (is_user_alive(id))
+	{
+		set_uc(uc, UC_Buttons, (get_uc(uc, UC_Buttons) | IN_JUMP) & ~IN_DUCK)
+		// (a key held from the last command doesn't jump again: let go of it just before)
+		set_pev(id, pev_oldbuttons, pev(id, pev_oldbuttons) & ~IN_JUMP)
+	}
+	return FMRES_IGNORED
+}
+
 public fw_cmdstart(id, uc, seed)
 {
 	if (id < 1 || id > 32)
@@ -3845,16 +3862,7 @@ public fw_cmdstart(id, uc, seed)
 	// (a steering jump's crouch in the air; a jump asked for is the jump key, pressed this command - the game's jump)
 	if (get_gametime() < g_AirDuckUntil[id] && !(pev(id, pev_flags) & FL_ONGROUND) && is_user_alive(id))
 		set_uc(uc, UC_Buttons, get_uc(uc, UC_Buttons) | IN_DUCK)
-	if (g_PressJump[id])
-	{
-		g_PressJump[id] = false
-		if (is_user_alive(id))
-		{
-			set_uc(uc, UC_Buttons, (get_uc(uc, UC_Buttons) | IN_JUMP) & ~IN_DUCK)
-			// (a key held from the last command doesn't jump again: let go of it just before)
-			set_pev(id, pev_oldbuttons, pev(id, pev_oldbuttons) & ~IN_JUMP)
-		}
-	}
+
 	// (stood on someone of the other side's head: off it, to his side - nobody can be knifed from on top of him, and a
 	// bot there stayed there: hns_snowtown's seekers stood on a hider crouched in a corner a minute at a time, the
 	// hider safe under their feet till the round ended)
