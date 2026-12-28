@@ -8068,7 +8068,7 @@ bool:kite_spot(id, k, Float:spot[3])
 {
 	new Float:me[3], Float:p[3], Float:e[3], Float:best, bool:got
 	pev(id, pev_origin, me)
-	best = zombie_gap(me) + 16.0
+	best = zombie_gap(me) - 0.25 * mate_gap(id, me) + 16.0
 	for (new r = 40; r <= 96; r += 28)
 		for (new a = 0; a < 16; a++)
 		{
@@ -8078,7 +8078,8 @@ bool:kite_spot(id, k, Float:spot[3])
 			if (!walk_straight(me, p) || !base_near(k, p))
 				continue
 			vec_copy(p, e)
-			new Float:g = zombie_gap(e)
+			// (away from the zombies, and toward its own rather than into a corner alone)
+			new Float:g = zombie_gap(e) - 0.25 * mate_gap(id, e)
 			if (g > best)
 			{
 				best = g
@@ -8087,6 +8088,18 @@ bool:kite_spot(id, k, Float:spot[3])
 			}
 		}
 	return got
+}
+
+Float:mate_gap(id, const Float:at[3])
+{
+	new Float:near = 400.0, Float:e[3]
+	for (new o = 1; o <= MaxClients; o++)
+		if (o != id && human_bot(o))
+		{
+			pev(o, pev_origin, e)
+			near = floatmin(near, get_distance_f(e, at))
+		}
+	return near
 }
 
 Float:zombie_gap(const Float:at[3])
