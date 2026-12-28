@@ -431,6 +431,7 @@ new g_ThinkOf                                          // (debug: whose think it
 new bool:g_ZInLogged[33]                               // (correctness log: a zombie's way into a base said once)
 #define TASK_ESCNOTE 7700
 #define TASK_RELINK 48799
+new Float:g_HdEarlyAt[MAX_ACT]                          // (a door's way worked out early: when next tried)
 new Float:g_StraightOff[33]                             // (straight_in given up a moment: pressed to something)
 new Float:g_LastVel[33][2]                              // (correctness log: a builder's speed its last command)
 new bool:g_Overrun[MAX_ACT], Float:g_EscAt[33], Float:g_EscFrom[33][3]   // (a fort overrun; a builder's escape from it: when, from where)
@@ -4429,6 +4430,16 @@ public task_tick()
 			// (done with its part in the build's last 20 s and its base has a way in that takes a jump or a crouch, one at
 			// a time: it goes in now, as players do, not at the prep - aztec's builders were still queued outside a hard
 			// door at the prep's end 3, 2 and 6 times in 8)
+			// (a hard, jump or crawl door's way is worked out at the build's end: done early once its blocks are in)
+			if (g_ActN && human_bot(id) && g_Task[id] == T_LOITER && g_BuildEnd - now < 20.0 && g_S < g_ActN && !sb_shown(g_Act[g_S])
+				&& !sb_is(g_Act[g_S]) && g_SbBN[SB_MAX + g_S] > 0 && sb_idx(g_S) == SB_MAX + g_S && sb_placed(g_S, 0)
+				&& (g_SbBN[SB_MAX + g_S] < 2 || sb_placed(g_S, 1)) && now >= g_HdEarlyAt[g_S])
+			{
+				g_HdEarlyAt[g_S] = now + 3.0
+				g_HdLid[g_S] = g_SbBN[SB_MAX + g_S] > 1
+				if (!hd_way(g_S))
+					g_SbPN[SB_MAX + g_S] = 0
+			}
 			if (g_ActN && human_bot(id) && g_Task[id] == T_LOITER && g_BuildEnd - now < 20.0 && g_S < g_ActN && sb_shown(g_Act[g_S])
 				&& !sb_is(g_Act[g_S]) && sb_idx(g_S) != TW_I && !inside(id) && g_RpBase[id] < 0 && now >= g_RpBackUntil[id])
 			{
