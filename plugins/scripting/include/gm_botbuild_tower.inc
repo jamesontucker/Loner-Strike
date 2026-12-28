@@ -433,6 +433,11 @@ bool:tw_plan_side(k, Float:side)
 			if (seen2 || g_TwSz[s][2] > TW_RISE || g_TwSz[s][2] < 16.0 || g_TwSz[s][0] < 32.0 || g_TwSz[s][1] < 32.0 || g_TwSz[s][0] > 96.0 || g_TwSz[s][1] > 96.0)
 				continue
 			new steps = floatround(top / g_TwSz[s][2], floatround_ceil) - 1
+			// (a stair one step taller than the top when that overtops it by a little: off its last step onto the top is a
+			// step down, no jump. The last jump up onto a top - 28 onto aztec's chamfered 130s - from a tread with no
+			// room for a run was missed 49 times in 58, nobody shooting)
+			if (steps >= 1 && (steps + 1) * g_TwSz[s][2] - top <= 12.0)
+				steps++
 			if (steps < 1 || top - steps * g_TwSz[s][2] > TW_RISE)
 				continue
 			new sneed = steps * (steps + 1) / 2
@@ -553,7 +558,10 @@ bool:tw_try(k, p, s, cols, rows, layers, steps, Float:z, Float:ox, Float:oy, idx
 	}
 	vec_copy(b, a)
 	b[0] = cx + dx * (edge - 26.0); b[1] = cy + dy * (edge - 26.0)
-	tw_jump(i, a, b, feet, z + top)
+	if (feet >= z + top - 1.0)
+		tw_walk(i, a, b, z + top)
+	else
+		tw_jump(i, a, b, feet, z + top)
 	// (a step in from the edge and no further: from there each goes to its own spot on top, tw_cells)
 	vec_copy(b, a)
 	b[0] = cx + dx * (edge - 40.0); b[1] = cy + dy * (edge - 40.0)
