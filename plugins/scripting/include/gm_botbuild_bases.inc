@@ -3381,6 +3381,15 @@ sb_rp_keys(id, uc)
 			g_RpWAt[id] = now
 		}
 	}
+	// (and not while it's still staggered from a hit: the game scales its speed down every frame till that wears off,
+	// half a second or so - a zombie that took a hit jumped at 45, was at 30 the moment it left the ground, and came down
+	// short of the next tread. A player waits the moment out on the tread)
+	if (takeoff && get_pdata_float(id, 108, 5) < 0.92)
+	{
+		takeoff = false
+		fwd = 0.0
+		g_RpWAt[id] = now
+	}
 	// (a fumble - the chance it was sent with: it balks at the jump, as a player who doesn't trust it, and goes back for
 	// another go. A jump flubbed in the air got over a low sill anyway: the tries meant little where the sill was low)
 	if (takeoff && g_RpMiss[id] >= 0)
@@ -3508,9 +3517,10 @@ sb_rp_keys(id, uc)
 	{
 		new Float:v[3]
 		pev(id, pev_velocity, v)
-		log_amx("[botbuild] rp %d s%d w%d/%d t%d k%d g%d d%d at %.0f %.0f %.1f (feet %.1f, way's %.1f) v %.0f %.0f %.0f fwd %.0f yaw %.0f btn%s%s%s miss %d",
+		log_amx("[botbuild] rp %d s%d w%d/%d t%d k%d g%d d%d at %.0f %.0f %.1f (feet %.1f, way's %.1f) v %.0f %.0f %.0f fwd %.0f yaw %.0f btn%s%s%s miss %d f2 %.0f max %.0f vm %.2f",
 			id, i, w, n, t, k, ground, (pev(id, pev_flags) & FL_DUCKING) != 0, me[0], me[1], me[2], me[2] - ((pev(id, pev_flags) & FL_DUCKING) ? 18.0 : 36.0),
-			sb_rp_feet(i, w), v[0], v[1], v[2], fwd, va[1], (buttons & IN_JUMP) ? " J" : "", (buttons & IN_DUCK) ? " D" : "", (buttons & IN_FORWARD) ? " F" : "", g_RpMiss[id])
+			sb_rp_feet(i, w), v[0], v[1], v[2], fwd, va[1], (buttons & IN_JUMP) ? " J" : "", (buttons & IN_DUCK) ? " D" : "", (buttons & IN_FORWARD) ? " F" : "", g_RpMiss[id],
+			Float:pev(id, pev_fuser2), Float:pev(id, pev_maxspeed), get_pdata_float(id, 108, 5))
 	}
 }
 

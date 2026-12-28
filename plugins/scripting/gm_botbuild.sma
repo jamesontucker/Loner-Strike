@@ -7952,6 +7952,46 @@ watch_check(k, Float:now)
 			return
 	}
 	g_WatchBlind[g_S] += dt
+	// (debug 2: why, now and then - the watcher, where it is, how far off its look, whether it sees the mouth at all)
+	static Float:said[MAX_ACT]
+	if (get_pcvar_num(g_pDebug) >= 2 && now > said[g_S] + 4.0)
+	{
+		said[g_S] = now
+		new w = g_Watcher[g_S], Float:wp[3], Float:wa[3], Float:off = 999.0, nb, nin
+		if (w && is_user_alive(w))
+		{
+			pev(w, pev_origin, wp)
+			pev(w, pev_v_angle, wa)
+			off = floatatan2(at[1] - wp[1], at[0] - wp[0], degrees) - wa[1]
+			while (off > 180.0) off -= 360.0
+			while (off < -180.0) off += 360.0
+		}
+		for (new id = 1; id <= MaxClients; id++)
+			if (human_bot(id) && g_BotBase[id] == g_S)
+			{
+				nb++
+				pev(id, pev_origin, p)
+				if (base_near(k, p))
+					nin++
+			}
+		log_amx("[botbuild] watch: base %d's mouth %.0f %.0f %.0f unwatched: watcher %d%s at %.0f %.0f %.0f, %.0f off its look, sees it %d, holder %d, enemy in sight %d; %d builders, %d in",
+			k, at[0], at[1], at[2], w, w && g_DoorHold[w] ? " (door holder)" : "", wp[0], wp[1], wp[2], off, w && sees(w, at, -1) ? 1 : 0, w && g_DoorHold[w] ? 1 : 0,
+			w && watch_enemy_seen(w) ? 1 : 0, nb, nin)
+	}
+}
+
+bool:watch_enemy_seen(id)
+{
+	new Float:me[3], Float:zp[3]
+	pev(id, pev_origin, me)
+	for (new z = 1; z <= MaxClients; z++)
+		if (is_user_alive(z) && get_user_team(z) == USER_ZOMBIE)
+		{
+			pev(z, pev_origin, zp)
+			if (get_distance_f(me, zp) < 1500.0 && sees(id, zp, z))
+				return true
+		}
+	return false
 }
 
 // Reloading just now (its gun's reload under way)
