@@ -2843,7 +2843,7 @@ bool:sb_turn(id, s)
 		// (unless that one's still on its way and this one's here)
 		pev(w, pev_origin, p)
 		// (close behind the one ahead, as people go in one after another - a body or so back, not once it's in)
-		if ((g_RpBase[w] >= 0 && g_RpW[w] < 7) || (g_RpBase[w] < 0 && dist2d(p, g_SbP[i][0]) < 130.0))
+		if ((g_RpBase[w] >= 0 && g_RpW[w] < (i == TW_I ? 10 : 7)) || (g_RpBase[w] < 0 && dist2d(p, g_SbP[i][0]) < 130.0))
 			return false
 		pev(id, pev_origin, p)
 		if (dist2d(p, g_SbP[i][0]) > 150.0)
