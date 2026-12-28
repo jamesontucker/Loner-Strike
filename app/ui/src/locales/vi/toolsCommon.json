@@ -686,9 +686,14 @@
     "sideShown": "Nó đang ở trong một chế độ zombie: đặt xem con người, zombie hay cả hai được dùng nó."
   },
   "takenYours": "Bạn đã thêm {{name}} trước đây. Thay bằng tệp này (bản cũ được sao lưu), hoặc đưa tệp này vào với tên khác.",
-  "replacedFile": "Đã thay {{file}}: mọi thứ dùng nó giờ có bản mới.",
-  "couldntReplaceFile": "Không thay được tệp.",
   "replaceIt": "Thay",
   "replacing": "Đang thay thế…",
-  "takenYoursUsed_other": "Bạn đã thêm {{name}} trước đây, và {{users}} đang dùng nó. Thay bằng tệp này (họ nhận bản mới, bản cũ được sao lưu), hoặc đưa tệp này vào với tên khác."
+  "replacedFile": "Đã thay {{file}}: mọi thứ dùng nó giờ có bản mới.",
+  "couldntReplaceFile": "Không thay được tệp.",
+  "takenYoursUsed_other": "Bạn đã thêm {{name}} trước đây, và {{users}} đang dùng nó. Thay bằng tệp này (họ nhận bản mới, bản cũ được sao lưu), hoặc đưa tệp này vào với tên khác.",
+  "jumpMarksTitle": "Liên kết nhảy",
+  "jumpMarksNoNav": "Waypoint có đánh dấu chỗ nhảy, nhưng map này chưa có nav cho bot, nên không thử chúng thành liên kết nhảy được.",
+  "jumpMarksLand_other": "{{count}} trong {{tried}} cú nhảy mà waypoint đánh dấu tiếp đất ổn định khi app thử, nên có thể thành liên kết nhảy cho bot dùng (các gợi ý vẫn giữ nguyên).",
+  "addJumpLinks_other": "Thêm {{count}} liên kết nhảy",
+  "jumpMarksInNavFixer": "Nhập file này trong mục “Gợi ý” của “Sửa nav” để thêm chúng thành liên kết nhảy."
 }

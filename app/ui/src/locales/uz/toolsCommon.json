@@ -722,10 +722,17 @@
     "sideShown": "U zombi rejimida: odamlar, zombilar yoki ikkalasi ham uni ola oladimi, belgilang."
   },
   "takenYours": "{{name}} ni avval qo'shgansiz. Uni shu bilan almashtiring (eskisining zaxira nusxasi qoladi) yoki buni boshqa nom bilan olib keling.",
-  "replacedFile": "{{file}} almashtirildi: uni ishlatadigan hamma narsada endi yangisi bor.",
-  "couldntReplaceFile": "Faylni almashtirib bo'lmadi.",
   "replaceIt": "Almashtirish",
   "replacing": "Almashtirilmoqda…",
+  "replacedFile": "{{file}} almashtirildi: uni ishlatadigan hamma narsada endi yangisi bor.",
+  "couldntReplaceFile": "Faylni almashtirib bo'lmadi.",
   "takenYoursUsed_one": "{{name}} ni avval qo'shgansiz va uni ishlatadi: {{users}}. Uni shu bilan almashtiring (ular yangisini oladi, eskisining zaxira nusxasi qoladi) yoki buni boshqa nom bilan olib keling.",
-  "takenYoursUsed_other": "{{name}} ni avval qo'shgansiz va uni ishlatadi: {{users}}. Uni shu bilan almashtiring (ular yangisini oladi, eskisining zaxira nusxasi qoladi) yoki buni boshqa nom bilan olib keling."
+  "takenYoursUsed_other": "{{name}} ni avval qo'shgansiz va uni ishlatadi: {{users}}. Uni shu bilan almashtiring (ular yangisini oladi, eskisining zaxira nusxasi qoladi) yoki buni boshqa nom bilan olib keling.",
+  "jumpMarksTitle": "Sakrash bog‘lanishlari",
+  "jumpMarksNoNav": "Waypointlar sakrashlarni belgilaydi, lekin bu kartada hali bot navi yo‘q, shuning uchun ularni sakrash bog‘lanishi sifatida sinab bo‘lmaydi.",
+  "jumpMarksLand_one": "Waypointlar belgilagan {{tried}} ta sakrashdan {{count}} tasi ilova sinab ko‘rganda ishonchli qo‘nadi, shuning uchun u botlar foydalanadigan sakrash bog‘lanishi bo‘la oladi (ishoralar o‘zgarmaydi).",
+  "jumpMarksLand_other": "Waypointlar belgilagan {{tried}} ta sakrashdan {{count}} tasi ilova sinab ko‘rganda ishonchli qo‘nadi, shuning uchun ular botlar foydalanadigan sakrash bog‘lanishlari bo‘la oladi (ishoralar o‘zgarmaydi).",
+  "addJumpLinks_one": "{{count}} ta sakrash bog‘lanishini qo‘shish",
+  "addJumpLinks_other": "{{count}} ta sakrash bog‘lanishini qo‘shish",
+  "jumpMarksInNavFixer": "Ularni sakrash bog‘lanishi sifatida qo‘shish uchun bu faylni «Nav tuzatish» vositasining «Ishoralar» bo‘limida import qiling."
 }

@@ -214,7 +214,7 @@
     "hide": "關閉覆蓋介面",
     "resize": "拖曳以調整覆蓋介面大小",
     "fullscreenTitle": "你的遊戲是真正的全螢幕",
-    "fullscreenText": "覆蓋介面無法顯示在真正全螢幕的遊戲上：遊戲會被縮到最小。請用無邊框模式玩：在這裡開啟「以無邊框視窗啟動遊戲」，再從「開始遊戲」重新啟動遊戲，或在遊戲的影像選項裡選一個視窗模式。",
+    "fullscreenText": "覆蓋介面無法顯示在真正全螢幕的遊戲上：遊戲會被縮到最小。請在這裡開啟「以無邊框視窗啟動遊戲」（遊戲設為你螢幕的大小時才會用到），或在「準星與設定檔 › 畫面與 HUD」中選「視窗」。然後從「開始遊戲」重新啟動遊戲。",
     "fullscreenFix": "以無邊框視窗啟動遊戲",
     "fullscreenOk": "知道了"
   },
@@ -297,7 +297,7 @@
     "more": "gamebanana 下載 取得更多 地圖",
     "tools_people": "機器人 名字 個性 玩家類型",
     "tools_community": "分享 發佈 下載 社群",
-    "tools_playercfg": "準星 設定檔 config 按鍵 滑鼠",
+    "tools_playercfg": "準星 設定檔 config 按鍵 滑鼠 解析度 螢幕大小 全螢幕 視窗 畫面 crosshair keys mouse resolution screen size fullscreen windowed video",
     "bots_memory": "記憶 記得 隱私 忘記 綽號 精彩時刻 機器人好友",
     "settings": "偏好設定 選項 語言",
     "yourgame": "我的遊戲 自己的 本機 架設 玩家",

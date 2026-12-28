@@ -214,7 +214,7 @@
     "hide": "关闭悬浮窗",
     "resize": "拖动调整悬浮窗大小",
     "fullscreenTitle": "你的游戏是真全屏",
-    "fullscreenText": "悬浮窗无法显示在真全屏的游戏上方：游戏会被最小化。请用无边框模式：在这里打开“以无边框启动游戏”，再从“开始游戏”重新启动游戏，或者在游戏的视频选项里选一个窗口模式。",
+    "fullscreenText": "悬浮窗无法显示在真全屏的游戏上方：游戏会被最小化。在这里打开“以无边框启动游戏”（游戏设为你屏幕的大小时才会用到），或者在“准星和配置 › 画面和 HUD”里选“窗口”。然后从“开始游戏”重新启动游戏。",
     "fullscreenFix": "以无边框启动游戏",
     "fullscreenOk": "知道了"
   },
@@ -297,7 +297,7 @@
     "more": "gamebanana 下载 获取 更多 地图",
     "tools_people": "机器人 名字 个性",
     "tools_community": "分享 发布 下载",
-    "tools_playercfg": "准星 配置 按键 鼠标",
+    "tools_playercfg": "准星 配置 按键 鼠标 分辨率 屏幕大小 全屏 窗口 画面 视频 crosshair config keys mouse resolution screen size fullscreen windowed video",
     "bots_memory": "记忆 记得 隐私 忘记 外号 瞬间 机器人好友",
     "settings": "偏好 选项 语言",
     "yourgame": "我的游戏 自己 本地 开服 玩家",

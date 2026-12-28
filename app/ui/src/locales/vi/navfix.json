@@ -191,7 +191,9 @@
     "marking": "Đang đánh dấu…",
     "unmarking": "Đang bỏ đánh dấu…",
     "unlinking": "Đang gỡ liên kết…",
-    "snapping": "Đang hạ xuống sàn…"
+    "snapping": "Đang hạ xuống sàn…",
+    "tryingJump": "Đang thử cú nhảy…",
+    "deletingJump": "Đang xóa liên kết nhảy…"
   },
   "viewTop": "Nhìn từ trên",
   "changes_other": "{{count}} thay đổi",
@@ -207,8 +209,31 @@
     "select": "Nhấp một vùng để chọn · Shift+nhấp để thêm · F để nhìn vào nó · lăn chuột để phóng to về phía con trỏ · Giữ chuột phải + WASD để bay",
     "draw": "Kéo trên sàn để vẽ vùng · kéo chuột giữa để kéo khung nhìn · Alt: không bám · Esc để dừng · Giữ chuột phải + WASD để bay",
     "link": "Nhấp một vùng, rồi vùng nó dẫn tới · Shift+nhấp cho chỗ rơi một chiều · Esc để dừng · Giữ chuột phải + WASD để bay",
-    "hints": "Nhấp lên map để đặt gợi ý · nhấp vào gợi ý để chọn · Del để xóa · Esc để dừng · Giữ chuột phải + WASD để bay"
+    "hints": "Nhấp lên map để đặt gợi ý · nhấp vào gợi ý để chọn · Del để xóa · Esc để dừng · Giữ chuột phải + WASD để bay",
+    "jumps": "Nhấp lên sàn chỗ bắt đầu nhảy, rồi chỗ tiếp đất · nhấp vào đĩa bật nhảy để chọn một liên kết · Del để xóa · Esc để dừng · Giữ chuột phải + WASD để bay"
   },
   "saved": "Đã lưu.",
-  "otherProblems": "Khác"
+  "otherProblems": "Khác",
+  "jumpsMode": "Nhảy",
+  "jumpsModeHint": "Nhấp lên sàn chỗ bắt đầu nhảy, rồi chỗ tiếp đất; nhấp vào đĩa bật nhảy để chọn một liên kết",
+  "jumpsChip": "Nhấp chỗ bắt đầu nhảy, rồi chỗ tiếp đất. App sẽ thử nhảy trước.",
+  "addedJump": "Đã thêm một cú {{kind}} ({{wins}}/10 lần nhảy thử tiếp đất được).",
+  "deletedJump": "Đã xóa liên kết nhảy {{from}} → {{to}}.",
+  "jumpLinksTitle": "Liên kết nhảy",
+  "jumpLinksHelp": "Những cú nhảy bot có thể dùng ở chỗ nav không có đường đi bộ: qua khe trống và lên gờ cao. Được lưu vào maps/<map>.jmp cùng với nav. Liên kết mới sẽ được bay thử trước: chỉ được thêm vào nếu tiếp đất ít nhất 8/10 lần khi đà chạy hơi lệch, giống cách làm các liên kết trong gói nav.",
+  "jumpLinksCount_other": "{{count}} liên kết nhảy.",
+  "jumpLinksNone": "Map này chưa có liên kết nhảy nào.",
+  "jumpLinksNoneLeft": "Không còn liên kết nhảy nào.",
+  "jumpLinksEdited": "Đã sửa ở đây: sau khi lưu, file sẽ là của bạn (gói nav sẽ không ghi đè lên nó).",
+  "jumpLinksOff_other": "{{count}} liên kết không còn khớp với nav đã sửa. Chúng có màu xám, và khi lưu sẽ bị bỏ đi.",
+  "jumpPickTakeoff": "Để thêm một liên kết, nhấp lên sàn chỗ bắt đầu nhảy.",
+  "jumpPickLanding": "Điểm bật nhảy ở {{xyz}}. Giờ nhấp chỗ tiếp đất (Esc để làm lại từ đầu).",
+  "deleteJump": "Xóa liên kết này",
+  "addJumpLinksLabel_other": "Thêm {{count}} liên kết nhảy",
+  "addedJumps_other": "Đã thêm {{count}} liên kết nhảy từ waypoint.",
+  "findJumps": "Tìm cú nhảy cho map này",
+  "findJumpsHelp": "Thử nhảy qua mọi khe trống và lên mọi gờ cao mà nav không có đường đi bộ, giống cách làm các liên kết trong gói nav: mỗi cú phải tiếp đất ít nhất 8/10 lần khi đà chạy hơi lệch, và vẫn tiếp đất khi lệch sang hai bên vài đơn vị. Các liên kết tìm được sẽ vào phần sửa của bạn thành một bước Hoàn tác; liên kết bạn tự thêm hoặc tự xóa vẫn giữ nguyên như bạn để. Lưu để giữ chúng.",
+  "findingJumps": "Đang thử nhảy khắp map",
+  "findJumpsDidntStart": "Không bắt đầu tìm cú nhảy được.",
+  "jumpsByHand": "Tự làm ở đây: thêm {{added}}, xóa {{removed}} (“Tìm cú nhảy” để nguyên những cái này)."
 }

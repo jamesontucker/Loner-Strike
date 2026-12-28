@@ -686,9 +686,14 @@
     "sideShown": "它在殭屍模式中：設定人類、殭屍或兩者是否都能使用它。"
   },
   "takenYours": "你之前加入過 {{name}}。用這個取代它（舊的會備份），或用其他名稱匯入這個。",
-  "replacedFile": "已取代 {{file}}：所有使用它的內容現在都是新的。",
-  "couldntReplaceFile": "無法取代該檔案。",
   "replaceIt": "取代",
   "replacing": "取代中…",
-  "takenYoursUsed_other": "你之前加入過 {{name}}，{{users}} 正在使用它。用這個取代它（它們會用上新的，舊的會備份），或用其他名稱匯入這個。"
+  "replacedFile": "已取代 {{file}}：所有使用它的內容現在都是新的。",
+  "couldntReplaceFile": "無法取代該檔案。",
+  "takenYoursUsed_other": "你之前加入過 {{name}}，{{users}} 正在使用它。用這個取代它（它們會用上新的，舊的會備份），或用其他名稱匯入這個。",
+  "jumpMarksTitle": "跳躍連接",
+  "jumpMarksNoNav": "路徑點標出了跳躍，但這張地圖還沒有機器人導航檔，所以無法把它們當成跳躍連接試跳。",
+  "jumpMarksLand_other": "路徑點標出的 {{tried}} 個跳躍中，有 {{count}} 個在 App 試跳時能穩定落地，可以成為機器人使用的跳躍連接（提示點維持原樣）。",
+  "addJumpLinks_other": "新增 {{count}} 個跳躍連接",
+  "jumpMarksInNavFixer": "在導航修復器的「提示點」中匯入這個檔案，就能把它們新增為跳躍連接。"
 }

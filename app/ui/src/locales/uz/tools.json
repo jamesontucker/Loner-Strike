@@ -194,5 +194,6 @@
   "cameraTop": "Yuqoridan",
   "atPoint": "joyi: {{point}}",
   "damagedKnowledge": "Bu kartaning bilim faylini o‘qib bo‘lmadi. U shikastlangan bo‘lishi mumkin; kartada botlar bilan o‘ynash uni qayta yaratadi.",
-  "damagedRecording": "Bu yozuvni o‘qib bo‘lmadi. U uzilgan yoki shikastlangan bo‘lishi mumkin."
+  "damagedRecording": "Bu yozuvni o‘qib bo‘lmadi. U uzilgan yoki shikastlangan bo‘lishi mumkin.",
+  "testRoomNoJumps": "Test xonasida sakrash bog‘lanishlari yo‘q."
 }

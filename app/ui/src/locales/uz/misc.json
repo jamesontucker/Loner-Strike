@@ -306,6 +306,7 @@
     "languageInfo": "Ovozli buyruqlar shu tilni tushunadi. «Avtomatik» ilova tiliga ergashadi. Til har bir gap uchun taxmin qilinmaydi, oldindan tanlanadi, chunki bir necha so‘zdan taxmin ko‘pincha xato chiqadi. Bu kompyuterdagi o‘z o‘yinlaringiz va serverlaringiz uchun bitta tanlov; Linux server uni o‘sha yerda ovoz sozlanganda oladi.",
     "auto": "Avtomatik ({{name}})",
     "asSaid": "Shu tildagi gaplar botlarga siz aytgandek boradi.",
+    "weakLang": "Ovozli buyruqlar bu tilni ko‘pchilik tillarga qaraganda yomonroq tushunadi. Chatga yozish ishonchliroq.",
     "model": "Nutq modeli",
     "base": "Base",
     "small": "Small",

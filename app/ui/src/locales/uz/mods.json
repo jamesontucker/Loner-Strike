@@ -166,7 +166,7 @@
     "mode-deathrace": "Death Race: deathrace_ kartalarida pichoq bilan poyga, tezlik, godmode yoki 3 o‘qli uzi uchun yashiklarni sindiring, o‘lim yashiklaridan qoching, marradagi tugmaga birinchi yetgan yutadi (botlar ham poyga qiladi)",
     "mode-deathrun": "Bitta o‘yinchi tuzoqlarni ishga tushiradi, qolganlar yo‘lakdan yuguradi (botlar ham tuzoqlarni bosadi)",
     "mode-gungame": "Gun Game — fraglar orqali har bir quroldan o‘ting; pichoq darajasiga birinchi yetgan yutadi (hamma hammaga qarshi, darajani bo‘lishadigan jamoalar yoki har kim o‘zi daraja oshiradigan ikki jamoa)",
-    "mode-hns": "Berkinmachoq: terroristlar granatalar bilan yashirinadi, CT ularni pichoq bilan ovlaydi; izlovchilar yutsa, jamoalar almashadi",
+    "mode-hns": "Berkinmachoq: Klassika (terroristlar granatalar bilan yashirinadi, CT ularni pichoq bilan ovlaydi) va Quvlash (terroristlar qochadi va harakat mahoratidan foydalanadi, CT ularni pichoq bilan quvadi); izlovchilar yutsa, jamoalar almashadi",
     "mode-kreedz": "Kreedz: taymer, chekpointlar va lokal Top 15 rekordlari bilan yakka tirmashish kartalari (botsiz)",
     "mode-paintball": "Paintball Elimination: paintbol qurollari, bitta tegsa, sizni urgan o‘yinchi chiqmaguncha o‘yindan chiqasiz; o‘ng tugma bilan sprint",
     "mode-shero": "Daraja oshiring va superqahramonlarni tanlang (40 ta qahramon); botlar qahramon tanlab, kuchlarini ishlatadi; XP saqlanadi",

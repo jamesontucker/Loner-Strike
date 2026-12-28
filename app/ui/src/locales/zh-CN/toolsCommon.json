@@ -686,9 +686,14 @@
     "sideShown": "它在僵尸模式里：设定人类、僵尸还是两边都能用它。"
   },
   "takenYours": "你之前添加过 {{name}}。用这个替换它（旧的会备份），或用其他名字导入这个。",
-  "replacedFile": "已替换 {{file}}：所有使用它的内容现在都是新的。",
-  "couldntReplaceFile": "无法替换该文件。",
   "replaceIt": "替换",
   "replacing": "替换中…",
-  "takenYoursUsed_other": "你之前添加过 {{name}}，{{users}} 正在使用它。用这个替换它（它们会用上新的，旧的会备份），或用其他名字导入这个。"
+  "replacedFile": "已替换 {{file}}：所有使用它的内容现在都是新的。",
+  "couldntReplaceFile": "无法替换该文件。",
+  "takenYoursUsed_other": "你之前添加过 {{name}}，{{users}} 正在使用它。用这个替换它（它们会用上新的，旧的会备份），或用其他名字导入这个。",
+  "jumpMarksTitle": "跳跃连接",
+  "jumpMarksNoNav": "路点标出了跳跃，但这张地图还没有机器人导航，所以无法把它们当作跳跃连接试跳。",
+  "jumpMarksLand_other": "路点标出的 {{tried}} 个跳跃中，有 {{count}} 个在应用试跳时能稳定落地，可以成为机器人使用的跳跃连接（提示保持不变）。",
+  "addJumpLinks_other": "添加 {{count}} 个跳跃连接",
+  "jumpMarksInNavFixer": "在导航修复器的“提示”里导入这个文件，就能把它们添加为跳跃连接。"
 }

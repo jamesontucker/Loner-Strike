@@ -199,5 +199,29 @@
     "reload": "使用新的設定",
     "keep": "保留我的選擇"
   },
-  "seeThrough": "半透明"
+  "seeThrough": "半透明",
+  "res": {
+    "title": "解析度",
+    "info": "Counter-Strike 和 Condition Zero 啟動時的大小和顯示模式。它和遊戲「選項 › 視訊」裡的是同一個設定：在任一處修改，兩邊都會顯示，而且兩個遊戲都適用。",
+    "now": "目前：{{size}}，{{mode}}",
+    "notSet": "還沒選：遊戲使用預設值",
+    "sizeLabel": "螢幕大小",
+    "modeLabel": "顯示模式",
+    "fullscreen": "全螢幕",
+    "windowed": "視窗",
+    "yourScreen": "{{size}}（你的螢幕）",
+    "groupStandard": "4:3 和 5:4",
+    "groupWide": "寬螢幕",
+    "borderlessUsed": "在你螢幕的大小下，「開始遊戲」會以無邊框視窗啟動遊戲，讓覆蓋介面可以顯示在上面（<link>設定 › 覆蓋介面</link>）。",
+    "borderlessNotUsed": "在這個大小下，遊戲會完全照這裡的設定以全螢幕啟動。覆蓋介面無法顯示在全螢幕上：要使用它，請選「視窗」或你螢幕的大小（<link>設定 › 覆蓋介面</link>）。",
+    "borderlessNotUsedWindowed": "在這個大小下，遊戲會完全照這裡的設定以視窗啟動，覆蓋介面可以顯示在上面（<link>設定 › 覆蓋介面</link>）。",
+    "borderlessOff": "遊戲會完全照這裡的設定啟動。要在全螢幕上使用覆蓋介面，請在<link>設定 › 覆蓋介面</link>中開啟無邊框視窗。",
+    "blackBars": "在寬螢幕顯示器上，這個大小會填滿螢幕還是出現黑邊，取決於顯示卡的縮放設定，而不是遊戲。",
+    "steam": "你在 Steam 為 {{game}} 設的啟動選項指定了視窗（{{switches}}），它們會優先於這個設定。要使用這個設定，請在 Steam 中移除它們：在遊戲上按右鍵，然後選「內容」。",
+    "running": "遊戲正在執行：這裡的變更會在下次啟動時套用。",
+    "pending": "已儲存，下次啟動時套用：{{size}}。",
+    "mac": "在 Mac 上，請在遊戲的「選項 › 視訊」中修改解析度。Loner-Strike 會保留你在那裡的選擇。",
+    "appStore": "Loner-Strike 會以這裡選的大小啟動遊戲。",
+    "where": "遊戲的解析度（CS 和 CZ）"
+  }
 }

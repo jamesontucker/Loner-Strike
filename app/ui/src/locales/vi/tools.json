@@ -189,5 +189,6 @@
   "cameraTop": "Nhìn từ trên",
   "atPoint": "tại {{point}}",
   "damagedKnowledge": "Không đọc được file kiến thức map của map này. Có thể nó bị hỏng; chơi map cùng bot sẽ dựng lại nó.",
-  "damagedRecording": "Không đọc được bản ghi này. Có thể nó bị cắt cụt hoặc hỏng."
+  "damagedRecording": "Không đọc được bản ghi này. Có thể nó bị cắt cụt hoặc hỏng.",
+  "testRoomNoJumps": "Phòng thử không có liên kết nhảy."
 }

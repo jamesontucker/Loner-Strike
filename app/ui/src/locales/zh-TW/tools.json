@@ -189,5 +189,6 @@
   "cameraTop": "俯視",
   "atPoint": "位於 {{point}}",
   "damagedKnowledge": "無法讀取這張地圖的知識檔。可能已損毀；讓機器人在這張地圖上玩就會重建。",
-  "damagedRecording": "無法讀取這個錄製檔。可能被截斷或已損毀。"
+  "damagedRecording": "無法讀取這個錄製檔。可能被截斷或已損毀。",
+  "testRoomNoJumps": "測試房間沒有跳躍連接。"
 }

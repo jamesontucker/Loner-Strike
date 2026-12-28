@@ -304,6 +304,7 @@
     "languageInfo": "Lệnh giọng nói hiểu ngôn ngữ này. “Tự động” theo ngôn ngữ của app. Ngôn ngữ được đặt cố định, không đoán theo từng câu, vì đoán từ vài chữ thường sai. Một lựa chọn chung cho game của riêng bạn và các server của bạn trên máy tính này; server Linux nhận lựa chọn này khi giọng nói được thiết lập ở đó.",
     "auto": "Tự động ({{name}})",
     "asSaid": "Câu nói bằng ngôn ngữ này được chuyển đến bot đúng như bạn nói.",
+    "weakLang": "Lệnh giọng nói hiểu ngôn ngữ này kém chính xác hơn phần lớn các ngôn ngữ khác. Gõ chat sẽ chắc ăn hơn.",
     "model": "Model giọng nói",
     "base": "Base",
     "small": "Small",

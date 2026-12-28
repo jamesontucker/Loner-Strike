@@ -14,5 +14,15 @@
   "navArea": "Vùng nav {{id}}",
   "navAreaPlace": "Vùng nav {{id}} · {{place}}",
   "lookGame": "Như trong game",
-  "lookBright": "Sáng"
+  "lookBright": "Sáng",
+  "jumpKind1": "Nhảy lấy đà",
+  "jumpKind2": "Duck jump",
+  "jumpKind3": "Long jump",
+  "jumpKind4": "Count jump",
+  "jumpHover": "{{kind}}, {{wins}}/10 lần tiếp đất (vùng {{from}} đến {{to}})",
+  "jumpRisky": "hụt là có thể chết",
+  "jumpKindLower1": "nhảy lấy đà",
+  "jumpKindLower2": "duck jump",
+  "jumpKindLower3": "long jump",
+  "jumpKindLower4": "count jump"
 }

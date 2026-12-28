@@ -14,5 +14,15 @@
   "navArea": "导航区域 {{id}}",
   "navAreaPlace": "导航区域 {{id}} · {{place}}",
   "lookGame": "游戏效果",
-  "lookBright": "明亮"
+  "lookBright": "明亮",
+  "jumpKind1": "助跑跳",
+  "jumpKind2": "蹲跳",
+  "jumpKind3": "远跳（LJ）",
+  "jumpKind4": "CJ（Count Jump）",
+  "jumpHover": "{{kind}}，10 次落地 {{wins}} 次（区域 {{from}} 到 {{to}}）",
+  "jumpRisky": "失手会摔死",
+  "jumpKindLower1": "助跑跳",
+  "jumpKindLower2": "蹲跳",
+  "jumpKindLower3": "远跳（LJ）",
+  "jumpKindLower4": "CJ（Count Jump）"
 }

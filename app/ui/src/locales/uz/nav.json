@@ -218,7 +218,7 @@
     "hide": "Overleyni yopish",
     "resize": "Overley o‘lchamini o‘zgartirish uchun suring",
     "fullscreenTitle": "O‘yiningiz haqiqiy to‘liq ekranda",
-    "fullscreenText": "Overley haqiqiy to‘liq ekrandagi o‘yin ustida ko‘rina olmaydi: o‘rniga o‘yin yig‘ilib qoladi. Ramkasiz o‘ynang: shu yerda «O‘yinni ramkasiz boshlash» sozlamasini yoqing va o‘yinni «O‘ynash» sahifasidan qayta boshlang yoki o‘yinning «Video» sozlamalarida oynali rejimni tanlang.",
+    "fullscreenText": "Overley haqiqiy to‘liq ekrandagi o‘yin ustida ko‘rina olmaydi: o‘rniga o‘yin yig‘ilib qoladi. Shu yerda «O‘yinni ramkasiz boshlash» sozlamasini yoqing (u o‘yin ekraningiz o‘lchamiga sozlanganda ishlatiladi) yoki «Pritsel va konfig» › «Video va HUD» bo‘limida «Oynali» rejimni tanlang. Keyin o‘yinni «O‘ynash» sahifasidan qayta boshlang.",
     "fullscreenFix": "O‘yinni ramkasiz boshlash",
     "fullscreenOk": "Tushunarli"
   },
@@ -305,7 +305,7 @@
     "more": "gamebanana yuklab olish karta kartalar download maps",
     "tools_people": "botlar ismlar xarakter bots names personalities",
     "tools_community": "ulashish e’lon yuklab olish share publish download",
-    "tools_playercfg": "pritsel konfig tugmalar sichqoncha crosshair config keys mouse",
+    "tools_playercfg": "pritsel konfig tugmalar sichqoncha ekran ruxsati ekran o‘lchami to‘liq ekran oynali video crosshair config keys mouse resolution screen size fullscreen windowed video",
     "bots_memory": "xotira eslash maxfiylik unutish laqab lahzalar bot do‘stlar memory remember privacy forget nickname",
     "settings": "sozlamalar parametrlar til preferences options language",
     "yourgame": "mening o‘yinim o‘z mahalliy xost odamlar my game local host",

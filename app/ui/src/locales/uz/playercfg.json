@@ -199,5 +199,29 @@
     "reload": "Yangi sozlamalarni ishlatish",
     "keep": "Tanlovlarimni qoldirish"
   },
-  "seeThrough": "Shaffof"
+  "seeThrough": "Shaffof",
+  "res": {
+    "title": "Ekran ruxsati",
+    "info": "Counter-Strike va Condition Zero qaysi o‘lcham va ko‘rsatish rejimida boshlanishi. Bu o‘yinning «Options › Video» bo‘limidagi sozlamaning o‘zi: istalgan joydagi o‘zgarish ikkalasida ham ko‘rinadi va ikkala o‘yinga ham qo‘llanadi.",
+    "now": "Hozir: {{size}}, {{mode}}",
+    "notSet": "Hali tanlanmagan: o‘yin standart qiymatini ishlatadi",
+    "sizeLabel": "Ekran o‘lchami",
+    "modeLabel": "Ko‘rsatish rejimi",
+    "fullscreen": "To‘liq ekran",
+    "windowed": "Oynali",
+    "yourScreen": "{{size}} (ekraningiz)",
+    "groupStandard": "4:3 va 5:4",
+    "groupWide": "Keng ekran",
+    "borderlessUsed": "Ekraningiz o‘lchamida «O‘ynash» o‘yinni ramkasiz oynada boshlaydi, shunda overley uning ustida ko‘rina oladi (<link>«Sozlamalar» › «Overley»</link>).",
+    "borderlessNotUsed": "Bu o‘lchamda o‘yin aynan shu yerda sozlangandek to‘liq ekranda boshlanadi. Overley to‘liq ekran ustida ko‘rina olmaydi: undan foydalanish uchun «Oynali» rejimni yoki ekraningiz o‘lchamini tanlang (<link>«Sozlamalar» › «Overley»</link>).",
+    "borderlessNotUsedWindowed": "Bu o‘lchamda o‘yin aynan shu yerda sozlangandek oynada boshlanadi va overley uning ustida ko‘rina oladi (<link>«Sozlamalar» › «Overley»</link>).",
+    "borderlessOff": "O‘yin aynan shu yerda sozlangandek boshlanadi. Overleyni to‘liq ekran ustida ishlatish uchun <link>«Sozlamalar» › «Overley»</link> bo‘limida ramkasiz oynani yoqing.",
+    "blackBars": "Keng ekranli monitorda bu o‘lcham ekranni to‘ldiradimi yoki chetlarda qora chiziqlar ko‘rinadimi — bu o‘yinga emas, videokartangizning masshtablash sozlamasiga bog‘liq.",
+    "steam": "{{game}} uchun Steam ishga tushirish parametrlaringiz oynani belgilaydi ({{switches}}) va ular bu sozlamadan ustun turadi. Bu sozlamadan foydalanish uchun ularni Steam’da olib tashlang: o‘yinni o‘ng tugma bilan bosing, keyin «Properties».",
+    "running": "O‘yin ochiq: bu yerdagi o‘zgarish u keyingi safar ishga tushganda qo‘llanadi.",
+    "pending": "Keyingi ishga tushirish uchun saqlandi: {{size}}.",
+    "mac": "Mac’da ekran ruxsatini o‘yinning «Options › Video» bo‘limida o‘zgartiring. Loner-Strike u yerda tanlaganingizni saqlab qoladi.",
+    "appStore": "Loner-Strike o‘yinni shu yerda tanlangan o‘lchamda boshlaydi.",
+    "where": "O‘yinning ekran ruxsati (CS va CZ)"
+  }
 }

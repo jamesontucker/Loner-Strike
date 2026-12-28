@@ -199,7 +199,9 @@
     "marking": "Belgilanmoqda…",
     "unmarking": "Belgi olib tashlanmoqda…",
     "unlinking": "Bog‘lanish uzilmoqda…",
-    "snapping": "Yopishtirilmoqda…"
+    "snapping": "Yopishtirilmoqda…",
+    "tryingJump": "Sakrash sinab ko‘rilmoqda…",
+    "deletingJump": "Sakrash bog‘lanishi o‘chirilmoqda…"
   },
   "viewTop": "Yuqoridan",
   "changes_one": "{{count}} ta o‘zgarish",
@@ -217,8 +219,35 @@
     "select": "Tanlash uchun hududni bosing · Shift + bosish ko‘proq qo‘shadi · F unga qaraydi · g‘ildirak sichqoncha tomon yaqinlashtiradi · uchish uchun o‘ng tugmani bosib turib WASD",
     "draw": "Hudud chizish uchun pol ustida sudrang · o‘rta tugma bilan sudrash — surish · Alt: yopishtirishsiz · Esc to‘xtatadi · uchish uchun o‘ng tugmani bosib turib WASD",
     "link": "Hududni, keyin u olib boradigan hududni bosing · bir tomonlama tushish uchun Shift + bosish · Esc to‘xtatadi · uchish uchun o‘ng tugmani bosib turib WASD",
-    "hints": "Ishora qo‘yish uchun kartani bosing · tanlash uchun ishorani bosing · Del o‘chiradi · Esc to‘xtatadi · uchish uchun o‘ng tugmani bosib turib WASD"
+    "hints": "Ishora qo‘yish uchun kartani bosing · tanlash uchun ishorani bosing · Del o‘chiradi · Esc to‘xtatadi · uchish uchun o‘ng tugmani bosib turib WASD",
+    "jumps": "Sakrash boshlanadigan polni, keyin qo‘nadigan joyni bosing · bog‘lanishni tanlash uchun sakrash doirasini bosing · Del o‘chiradi · Esc to‘xtatadi · uchish uchun o‘ng tugmani bosib turib WASD"
   },
   "saved": "Saqlandi.",
-  "otherProblems": "Boshqa"
+  "otherProblems": "Boshqa",
+  "jumpsMode": "Sakrashlar",
+  "jumpsModeHint": "Sakrash boshlanadigan polni, keyin qo‘nadigan joyni bosing; bog‘lanishni tanlash uchun sakrash doirasini bosing",
+  "jumpsChip": "Sakrash boshlanadigan joyni, keyin qo‘nadigan joyni bosing. Ilova avval uni sinab ko‘radi.",
+  "addedJump": "Qo‘shildi: {{kind}} (10 ta sinov sakrashidan {{wins}} tasi qo‘ndi).",
+  "deletedJump": "{{from}} → {{to}} sakrash bog‘lanishi o‘chirildi.",
+  "jumpLinksTitle": "Sakrash bog‘lanishlari",
+  "jumpLinksHelp": "Nav yurib o‘tish yo‘lini bermaydigan joylarda botlar qila oladigan sakrashlar: bo‘shliqlar ustidan va baland chetlarga. Nav bilan birga maps/<map>.jmp fayliga saqlanadi. Yangi bog‘lanish avval sinab ko‘riladi: yugurib kelish biroz noto‘g‘ri bo‘lganda ham 10 martadan kamida 8 marta qo‘nsagina qo‘shiladi — nav to‘plamidagi bog‘lanishlar ham shunday yasalgan.",
+  "jumpLinksCount_one": "{{count}} ta sakrash bog‘lanishi.",
+  "jumpLinksCount_other": "{{count}} ta sakrash bog‘lanishi.",
+  "jumpLinksNone": "Bu karta uchun hali sakrash bog‘lanishlari yo‘q.",
+  "jumpLinksNoneLeft": "Sakrash bog‘lanishlari qolmadi.",
+  "jumpLinksEdited": "Shu yerda o‘zgartirildi: saqlangach fayl sizniki bo‘ladi (nav to‘plami uning ustidan yozmaydi).",
+  "jumpLinksOff_one": "{{count}} ta bog‘lanish tahrirlangan navga endi mos kelmaydi. U kulrang, saqlashda olib tashlanadi.",
+  "jumpLinksOff_other": "{{count}} ta bog‘lanish tahrirlangan navga endi mos kelmaydi. Ular kulrang, saqlashda olib tashlanadi.",
+  "jumpPickTakeoff": "Bog‘lanish qo‘shish uchun sakrash boshlanadigan polni bosing.",
+  "jumpPickLanding": "Sakrash nuqtasi: {{xyz}}. Endi qo‘nadigan joyni bosing (qaytadan boshlash uchun Esc).",
+  "deleteJump": "Bu bog‘lanishni o‘chirish",
+  "addJumpLinksLabel_one": "{{count}} ta sakrash bog‘lanishini qo‘shish",
+  "addJumpLinksLabel_other": "{{count}} ta sakrash bog‘lanishini qo‘shish",
+  "addedJumps_one": "Waypointlardan {{count}} ta sakrash bog‘lanishi qo‘shildi.",
+  "addedJumps_other": "Waypointlardan {{count}} ta sakrash bog‘lanishi qo‘shildi.",
+  "findJumps": "Bu karta uchun sakrashlarni topish",
+  "findJumpsHelp": "Nav yurib o‘tish yo‘lini bermaydigan har bir bo‘shliq ustidan va har bir baland chetga sakrashni sinab ko‘radi, xuddi nav to‘plamidagi bog‘lanishlar yasalgandek: har biri yugurib kelish biroz noto‘g‘ri bo‘lganda ham 10 martadan kamida 8 marta qo‘nadi, ikki yonga bir necha birlik surilganda ham qo‘nadi. Topilgan bog‘lanishlar tahrirlaringizga bitta «Qaytarish» qadami bo‘lib qo‘shiladi; qo‘lda qo‘shgan yoki o‘chirgan bog‘lanishlaringiz siz qoldirgandek qoladi. Ularni saqlab qolish uchun saqlang.",
+  "findingJumps": "Karta bo‘ylab sakrashlar sinab ko‘rilmoqda",
+  "findJumpsDidntStart": "Sakrashlarni topish boshlanmadi.",
+  "jumpsByHand": "Shu yerda qo‘lda: {{added}} ta qo‘shildi, {{removed}} ta o‘chirildi («Sakrashlarni topish» bularni o‘zgartirmaydi)."
 }

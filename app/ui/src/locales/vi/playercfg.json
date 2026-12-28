@@ -199,5 +199,29 @@
     "reload": "Dùng cài đặt mới",
     "keep": "Giữ lựa chọn của tôi"
   },
-  "seeThrough": "Trong suốt"
+  "seeThrough": "Trong suốt",
+  "res": {
+    "title": "Độ phân giải",
+    "info": "Kích thước và chế độ hiển thị mà Counter-Strike và Condition Zero khởi động. Đây chính là cài đặt trong Options › Video của game: đổi ở chỗ nào thì chỗ kia cũng thấy, và áp dụng cho cả hai game.",
+    "now": "Hiện tại: {{size}}, {{mode}}",
+    "notSet": "Chưa chọn: game dùng mặc định của nó",
+    "sizeLabel": "Kích thước màn hình",
+    "modeLabel": "Chế độ hiển thị",
+    "fullscreen": "Toàn màn hình",
+    "windowed": "Cửa sổ",
+    "yourScreen": "{{size}} (màn hình của bạn)",
+    "groupStandard": "4:3 và 5:4",
+    "groupWide": "Màn hình rộng",
+    "borderlessUsed": "Ở kích thước màn hình của bạn, “Chơi” sẽ mở game ở cửa sổ không viền để overlay hiện được trên game (<link>Cài đặt › Overlay</link>).",
+    "borderlessNotUsed": "Ở kích thước này, game mở toàn màn hình, đúng như đặt ở đây. Overlay không hiện được trên toàn màn hình: chọn “Cửa sổ” hoặc kích thước màn hình của bạn để dùng overlay (<link>Cài đặt › Overlay</link>).",
+    "borderlessNotUsedWindowed": "Ở kích thước này, game mở trong cửa sổ, đúng như đặt ở đây, và overlay hiện được trên game (<link>Cài đặt › Overlay</link>).",
+    "borderlessOff": "Game mở đúng như đặt ở đây. Để dùng overlay trên toàn màn hình, bật cửa sổ không viền trong <link>Cài đặt › Overlay</link>.",
+    "blackBars": "Trên màn hình rộng, kích thước này lấp đầy màn hình hay hiện viền đen là do cài đặt co giãn của card đồ họa, không phải do game.",
+    "steam": "Tùy chọn khởi chạy Steam của bạn cho {{game}} đang đặt cửa sổ ({{switches}}), và chúng được ưu tiên hơn cài đặt này. Để dùng cài đặt này, hãy xóa chúng trong Steam: chuột phải vào game, rồi chọn Thuộc tính.",
+    "running": "Game đang mở: thay đổi ở đây sẽ áp dụng vào lần khởi động sau.",
+    "pending": "Đã lưu cho lần khởi động sau: {{size}}.",
+    "mac": "Trên Mac, đổi độ phân giải trong Options › Video của game. Loner-Strike giữ nguyên lựa chọn của bạn ở đó.",
+    "appStore": "Loner-Strike mở game ở kích thước chọn ở đây.",
+    "where": "Độ phân giải của game (CS và CZ)"
+  }
 }

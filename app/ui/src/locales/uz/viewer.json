@@ -15,5 +15,15 @@
   "navArea": "Nav hududi {{id}}",
   "navAreaPlace": "Nav hudud {{id}} · {{place}}",
   "lookGame": "O‘yindagidek",
-  "lookBright": "Yorqin"
+  "lookBright": "Yorqin",
+  "jumpKind1": "Yugurib sakrash",
+  "jumpKind2": "Duck jump",
+  "jumpKind3": "Long jump",
+  "jumpKind4": "Count jump",
+  "jumpHover": "{{kind}}, 10 tadan {{wins}} tasi qo‘ndi ({{from}}-hududdan {{to}}-hududga)",
+  "jumpRisky": "xato o‘ldirishi mumkin",
+  "jumpKindLower1": "yugurib sakrash",
+  "jumpKindLower2": "duck jump",
+  "jumpKindLower3": "long jump",
+  "jumpKindLower4": "count jump"
 }

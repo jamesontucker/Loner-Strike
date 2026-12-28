@@ -199,5 +199,29 @@
     "reload": "使用新设置",
     "keep": "保留我的选择"
   },
-  "seeThrough": "透明"
+  "seeThrough": "透明",
+  "res": {
+    "title": "分辨率",
+    "info": "Counter-Strike 和 Condition Zero 启动时的大小和显示模式。它和游戏“选项 › 视频”里的是同一个设置：在任一处修改，两边都会显示，并且对两个游戏都生效。",
+    "now": "当前：{{size}}，{{mode}}",
+    "notSet": "还没选：游戏使用默认值",
+    "sizeLabel": "屏幕大小",
+    "modeLabel": "显示模式",
+    "fullscreen": "全屏",
+    "windowed": "窗口",
+    "yourScreen": "{{size}}（你的屏幕）",
+    "groupStandard": "4:3 和 5:4",
+    "groupWide": "宽屏",
+    "borderlessUsed": "在你屏幕的大小下，“开始游戏”会以无边框窗口启动游戏，这样悬浮窗能显示在上面（<link>设置 › 悬浮窗</link>）。",
+    "borderlessNotUsed": "在这个大小下，游戏会完全按这里的设置以全屏启动。悬浮窗无法显示在全屏上：要用它，请选“窗口”或你屏幕的大小（<link>设置 › 悬浮窗</link>）。",
+    "borderlessNotUsedWindowed": "在这个大小下，游戏会完全按这里的设置以窗口启动，悬浮窗能显示在上面（<link>设置 › 悬浮窗</link>）。",
+    "borderlessOff": "游戏会完全按这里的设置启动。要在全屏上用悬浮窗，请在<link>设置 › 悬浮窗</link>里打开无边框窗口。",
+    "blackBars": "在宽屏显示器上，这个大小是铺满屏幕还是出现黑边，取决于显卡的缩放设置，而不是游戏。",
+    "steam": "你在 Steam 里给 {{game}} 设的启动选项指定了窗口（{{switches}}），它们优先于这个设置。要用这个设置，请在 Steam 里删掉它们：右键点击游戏，然后选“属性”。",
+    "running": "游戏正开着：这里的修改会在下次启动时生效。",
+    "pending": "已保存，下次启动生效：{{size}}。",
+    "mac": "在 Mac 上，请在游戏的“选项 › 视频”里修改分辨率。Loner-Strike 会保留你在那里的选择。",
+    "appStore": "Loner-Strike 会以这里选的大小启动游戏。",
+    "where": "游戏分辨率（CS 和 CZ）"
+  }
 }

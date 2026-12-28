@@ -191,7 +191,9 @@
     "marking": "標記中…",
     "unmarking": "取消標記中…",
     "unlinking": "取消連接中…",
-    "snapping": "貼齊中…"
+    "snapping": "貼齊中…",
+    "tryingJump": "正在試跳…",
+    "deletingJump": "正在刪除跳躍連接…"
   },
   "viewTop": "俯視",
   "changes_other": "{{count}} 項變更",
@@ -207,8 +209,31 @@
     "select": "點一下區域選取 · Shift+點一下加選 · F 查看 · 滾輪朝滑鼠縮放 · 按住滑鼠右鍵 + WASD 飛行",
     "draw": "在地面上拖曳畫出區域 · 中鍵拖曳平移 · Alt：不貼齊 · Esc 停止 · 按住滑鼠右鍵 + WASD 飛行",
     "link": "點一下區域，再點它通往的區域 · Shift+點一下設為單向落差 · Esc 停止 · 按住滑鼠右鍵 + WASD 飛行",
-    "hints": "點一下地圖放置提示點 · 點一下提示點選取 · Del 刪除 · Esc 停止 · 按住滑鼠右鍵 + WASD 飛行"
+    "hints": "點一下地圖放置提示點 · 點一下提示點選取 · Del 刪除 · Esc 停止 · 按住滑鼠右鍵 + WASD 飛行",
+    "jumps": "點一下起跳處的地面，再點落點 · 點一下起跳圓盤選取連接 · Del 刪除 · Esc 停止 · 按住滑鼠右鍵 + WASD 飛行"
   },
   "saved": "已儲存。",
-  "otherProblems": "其他"
+  "otherProblems": "其他",
+  "jumpsMode": "跳躍",
+  "jumpsModeHint": "點一下起跳處的地面，再點落點；點一下起跳圓盤選取連接",
+  "jumpsChip": "先點起跳處，再點落點。App 會先試跳。",
+  "addedJump": "已新增：{{kind}}（10 次試跳成功落地 {{wins}} 次）。",
+  "deletedJump": "已刪除跳躍連接 {{from}} → {{to}}。",
+  "jumpLinksTitle": "跳躍連接",
+  "jumpLinksHelp": "導航檔走不過去的地方，機器人可以用的跳躍：跨過缺口、跳上高台。和導航檔一起儲存到 maps/<map>.jmp。新連接會先試跳：助跑稍微偏一點時，10 次至少落地 8 次才會加入，和導航包裡的連接做法一樣。",
+  "jumpLinksCount_other": "{{count}} 個跳躍連接。",
+  "jumpLinksNone": "這張地圖還沒有跳躍連接。",
+  "jumpLinksNoneLeft": "沒有剩下的跳躍連接了。",
+  "jumpLinksEdited": "已在這裡修改：儲存後這個檔案就是你的了（導航包不會覆寫它）。",
+  "jumpLinksOff_other": "{{count}} 個連接和修改後的導航檔不再相符。它們顯示為灰色，儲存時會被移除。",
+  "jumpPickTakeoff": "要新增連接，先點一下起跳處的地面。",
+  "jumpPickLanding": "起跳點在 {{xyz}}。現在點一下落點（按 Esc 重來）。",
+  "deleteJump": "刪除這個連接",
+  "addJumpLinksLabel_other": "新增 {{count}} 個跳躍連接",
+  "addedJumps_other": "已從路徑點新增 {{count}} 個跳躍連接。",
+  "findJumps": "為這張地圖尋找跳躍",
+  "findJumpsHelp": "在導航檔走不過去的每個缺口和每個高台試跳，和導航包裡的連接做法一樣：每個跳躍在助跑稍微偏一點時 10 次至少落地 8 次，從左右偏幾個單位起跳也能落地。找到的連接會作為一個「復原」步驟加進你的修改；你手動新增或刪除的連接維持原樣。要儲存才會保留它們。",
+  "findingJumps": "正在全圖試跳",
+  "findJumpsDidntStart": "尋找跳躍沒有開始。",
+  "jumpsByHand": "在這裡手動：新增 {{added}} 個，刪除 {{removed}} 個（「尋找跳躍」不會動這些）。"
 }

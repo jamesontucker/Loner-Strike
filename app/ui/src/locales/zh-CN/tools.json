@@ -189,5 +189,6 @@
   "cameraTop": "俯视",
   "atPoint": "位于 {{point}}",
   "damagedKnowledge": "无法读取这张地图的知识文件，可能已损坏；带机器人玩一次这张地图就会重建。",
-  "damagedRecording": "无法读取这段录像，可能不完整或已损坏。"
+  "damagedRecording": "无法读取这段录像，可能不完整或已损坏。",
+  "testRoomNoJumps": "测试房间没有跳跃连接。"
 }

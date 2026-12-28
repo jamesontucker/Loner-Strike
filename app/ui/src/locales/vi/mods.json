@@ -164,7 +164,7 @@
     "mode-deathrace": "Death Race: đua trên các map deathrace_ chỉ với dao, phá thùng để được tăng tốc, bất tử hoặc khẩu uzi 3 viên, tránh thùng tử thần, ai bấm nút đích trước thì thắng (bot cũng đua)",
     "mode-deathrun": "Một người kích hoạt bẫy, những người còn lại chạy qua đường đua (bot cũng bấm bẫy)",
     "mode-gungame": "Gun Game - leo qua mọi khẩu súng bằng cách lấy kill; ai lên cấp dao đầu tiên thì thắng (hỗn chiến, theo đội cùng chung cấp, hoặc hai đội nhưng mỗi người tự lên cấp)",
-    "mode-hns": "Trốn tìm: Khủng bố trốn với lựu đạn, CT dùng dao săn; hai đội đổi phe khi phe tìm thắng",
+    "mode-hns": "Trốn tìm: Cổ điển (Khủng bố trốn với lựu đạn, CT cầm dao săn) và Rượt đuổi (Khủng bố chạy và dùng kỹ năng di chuyển, CT cầm dao đuổi); hai đội đổi phe khi phe tìm thắng",
     "mode-kreedz": "Kreedz: map leo trèo một mình có bấm giờ, checkpoint và bảng Top 15 cục bộ (không có bot)",
     "mode-paintball": "Paintball Elimination: súng bắn sơn, trúng một phát là bị loại cho đến khi người hạ bạn bị loại; chạy nhanh bằng chuột phải",
     "mode-shero": "Lên cấp và chọn siêu anh hùng (40 hero); bot cũng chọn hero và dùng sức mạnh; XP được lưu",

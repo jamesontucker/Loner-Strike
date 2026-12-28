@@ -214,7 +214,7 @@
     "hide": "Đóng overlay",
     "resize": "Kéo để đổi kích thước overlay",
     "fullscreenTitle": "Game của bạn đang ở chế độ toàn màn hình thật",
-    "fullscreenText": "Overlay không hiện được trên game ở chế độ toàn màn hình thật: game sẽ bị thu nhỏ xuống. Hãy chơi ở chế độ không viền: bật “Mở game ở chế độ không viền” tại đây rồi khởi động lại game từ “Chơi”, hoặc chọn chế độ cửa sổ trong mục “Video” của game.",
+    "fullscreenText": "Overlay không hiện được trên game ở chế độ toàn màn hình thật: game sẽ bị thu nhỏ xuống. Bật “Mở game ở chế độ không viền” tại đây (dùng khi game được đặt bằng kích thước màn hình của bạn), hoặc chọn “Cửa sổ” trong Tâm ngắm & config › Hình ảnh & HUD. Sau đó mở lại game từ “Chơi”.",
     "fullscreenFix": "Mở game ở chế độ không viền",
     "fullscreenOk": "Đã hiểu"
   },
@@ -297,7 +297,7 @@
     "more": "gamebanana tải về tải map thêm download get more maps",
     "tools_people": "bot tên tính cách nhân vật names personalities",
     "tools_community": "cộng đồng chia sẻ đăng tải về share publish download",
-    "tools_playercfg": "tâm ngắm config phím chuột crosshair keys mouse",
+    "tools_playercfg": "tâm ngắm config phím chuột độ phân giải kích thước màn hình toàn màn hình cửa sổ hình ảnh crosshair keys mouse resolution screen size fullscreen windowed video",
     "bots_memory": "trí nhớ nhớ riêng tư quên biệt danh khoảnh khắc bạn bot memory remember privacy forget nickname moments bot friends",
     "settings": "cài đặt tùy chọn ngôn ngữ preferences options language",
     "yourgame": "game của tôi máy mình mở trận người chơi my game own local host people",

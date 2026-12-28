@@ -191,7 +191,9 @@
     "marking": "标记中…",
     "unmarking": "取消标记中…",
     "unlinking": "断开中…",
-    "snapping": "吸附中…"
+    "snapping": "吸附中…",
+    "tryingJump": "正在试跳…",
+    "deletingJump": "正在删除跳跃连接…"
   },
   "viewTop": "俯视",
   "changes_other": "{{count}} 处修改",
@@ -207,8 +209,31 @@
     "select": "点击区域选中 · Shift+点击多选 · F 聚焦 · 滚轮向鼠标位置缩放 · 按住右键 + WASD 飞行",
     "draw": "在地面上拖动画出区域 · 中键拖动平移 · Alt：不吸附 · Esc 停止 · 按住右键 + WASD 飞行",
     "link": "点一个区域，再点它通向的区域 · Shift+点击设为单向落差 · Esc 停止 · 按住右键 + WASD 飞行",
-    "hints": "点击地图放置提示 · 点击提示选中 · Del 删除 · Esc 停止 · 按住右键 + WASD 飞行"
+    "hints": "点击地图放置提示 · 点击提示选中 · Del 删除 · Esc 停止 · 按住右键 + WASD 飞行",
+    "jumps": "点击起跳处的地面，再点落点 · 点击起跳圆盘选中连接 · Del 删除 · Esc 停止 · 按住右键 + WASD 飞行"
   },
   "saved": "已保存。",
-  "otherProblems": "其他"
+  "otherProblems": "其他",
+  "jumpsMode": "跳跃",
+  "jumpsModeHint": "点击起跳处的地面，再点落点；点击起跳圆盘选中连接",
+  "jumpsChip": "先点起跳处，再点落点。应用会先试跳。",
+  "addedJump": "已添加：{{kind}}（10 次试跳成功落地 {{wins}} 次）。",
+  "deletedJump": "已删除跳跃连接 {{from}} → {{to}}。",
+  "jumpLinksTitle": "跳跃连接",
+  "jumpLinksHelp": "导航文件里走不过去的地方，机器人可以用的跳跃：跨过缺口、跳上台阶。和导航文件一起保存到 maps/<map>.jmp。新连接会先试跳：助跑稍微偏一点时，10 次至少落地 8 次才会加入，和导航包里的连接做法一样。",
+  "jumpLinksCount_other": "{{count}} 个跳跃连接。",
+  "jumpLinksNone": "这张地图还没有跳跃连接。",
+  "jumpLinksNoneLeft": "没有剩下的跳跃连接了。",
+  "jumpLinksEdited": "已在这里修改：保存后这个文件就是你的了（导航包不会覆盖它）。",
+  "jumpLinksOff_other": "{{count}} 个连接和修改后的导航文件不再匹配。它们显示为灰色，保存时会被移除。",
+  "jumpPickTakeoff": "要添加连接，先点击起跳处的地面。",
+  "jumpPickLanding": "起跳点在 {{xyz}}。现在点击落点（按 Esc 重新开始）。",
+  "deleteJump": "删除这个连接",
+  "addJumpLinksLabel_other": "添加 {{count}} 个跳跃连接",
+  "addedJumps_other": "已从路点添加 {{count}} 个跳跃连接。",
+  "findJumps": "为这张地图查找跳跃",
+  "findJumpsHelp": "在导航文件走不过去的每个缺口和每个台阶处试跳，和导航包里的连接做法一样：每个跳跃在助跑稍微偏一点时 10 次至少落地 8 次，从左右偏几个单位起跳也能落地。找到的连接会作为一步“撤销”加进你的修改里；你手动添加或删除的连接保持原样。保存才会保留它们。",
+  "findingJumps": "正在全图试跳",
+  "findJumpsDidntStart": "查找跳跃没有开始。",
+  "jumpsByHand": "在这里手动：添加 {{added}} 个，删除 {{removed}} 个（“查找跳跃”不会动这些）。"
 }
