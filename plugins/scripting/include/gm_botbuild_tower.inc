@@ -432,6 +432,10 @@ bool:tw_plan_side(k, Float:side)
 				seen2 = tw_same(s, q)
 			if (seen2 || g_TwSz[s][2] > TW_RISE || g_TwSz[s][2] < 16.0 || g_TwSz[s][0] < 32.0 || g_TwSz[s][1] < 32.0 || g_TwSz[s][0] > 96.0 || g_TwSz[s][1] > 96.0)
 				continue
+			// (a stair's blocks solid across their whole box: a tread narrower than its box - aztec's small round blocks -
+			// let a zombie that came down on its edge fall through to the floor, 1 in 3 jumps up the stair)
+			if (g_TwPit[s][0] < g_TwSz[s][0] - 4.0 || g_TwPit[s][1] < g_TwSz[s][1] - 4.0)
+				continue
 			new steps = floatround(top / g_TwSz[s][2], floatround_ceil) - 1
 			// (a stair one step taller than the top when that overtops it by a little: off its last step onto the top is a
 			// step down, no jump. The last jump up onto a top - 28 onto aztec's chamfered 130s - from a tread with no
@@ -601,7 +605,8 @@ bool:tw_try(k, p, s, cols, rows, layers, steps, Float:z, Float:ox, Float:oy, idx
 		return false
 	}
 	tw_boost_plan(cx, cy, w, l, z, top, idx, idy)
-	log_amx("[botbuild] base %d this round: a tower, %.0f high, %.0f by %.0f (%d blocks, %d steps of %.0f)%s", k, top, w, l, g_SbBN[i], steps, sh,
+	log_amx("[botbuild] base %d this round: a tower, %.0f high, %.0f by %.0f (%d blocks, %d steps of %.0f; platform blocks %.0fx%.0f solid %.0fx%.0f, steps %.0fx%.0f solid %.0fx%.0f)%s",
+		k, top, w, l, g_SbBN[i], steps, sh, g_TwSz[p][0], g_TwSz[p][1], g_TwPit[p][0], g_TwPit[p][1], g_TwSz[s][0], g_TwSz[s][1], g_TwPit[s][0], g_TwPit[s][1],
 		g_TwBoostOk ? "" : ", no side to boost up")
 	return true
 }
@@ -1100,6 +1105,27 @@ tw_holes_note()
 	}
 	if (holes)
 		log_amx("[botbuild] tower top blocks (absmin-absmax xy @ top z, solid):%s", bl)
+	// (debug 3: every block of the record where it is, and where the record has it)
+	if (get_pcvar_num(g_pDebug) >= 3)
+		for (new t = 0; i >= 0 && t < g_SbBN[i]; t++)
+		{
+			new b = g_SbB[g_TwSlot][t], Float:lo[3], Float:hi[3]
+			if (b >= 0 && pev_valid(g_BEnt[b]))
+			{
+				pev(g_BEnt[b], pev_absmin, lo)
+				pev(g_BEnt[b], pev_absmax, hi)
+			}
+			// (and whether a standing player let down on its middle lands on it, by the world's trace - everything solid)
+			new Float:a[3], Float:c[3], Float:f
+			a[0] = (lo[0] + hi[0]) * 0.5; a[1] = (lo[1] + hi[1]) * 0.5; a[2] = hi[2] + 40.0
+			c[0] = a[0]; c[1] = a[1]; c[2] = hi[2] + 20.0
+			engfunc(EngFunc_TraceHull, a, c, IGNORE_MONSTERS, HULL_HUMAN, 0, 0)
+			get_tr2(0, TR_flFraction, f)
+			new hit = get_tr2(0, TR_pHit)
+			log_amx("[botbuild] tower block %d (ent %d, solid %d, rendermode %d): planned %.0f %.0f %.0f, is %.0f %.0f %.0f - %.0f %.0f %.0f (placed %d); a player let down on it lands %.0f over its top on %d",
+				t, b >= 0 ? g_BEnt[b] : -1, b >= 0 && pev_valid(g_BEnt[b]) ? pev(g_BEnt[b], pev_solid) : -1, b >= 0 && pev_valid(g_BEnt[b]) ? pev(g_BEnt[b], pev_rendermode) : -1,
+				g_SbAt[i][t][0], g_SbAt[i][t][1], g_SbAt[i][t][2], lo[0], lo[1], lo[2], hi[0], hi[1], hi[2], sb_placed(g_TwSlot, t), a[2] - 20.0 * f - 36.0 - hi[2], hit)
+		}
 	log_amx("[botbuild] tower top: %d of %d spots with no floor under them, %d of %d blocks not in place; top %.0f, box %.0f %.0f - %.0f %.0f; holes (drop):%s",
 		holes, g_TwCellN, unplaced, i >= 0 ? g_SbBN[i] : 0, g_TwTop, g_SbLo[i][0], g_SbLo[i][1], g_SbHi[i][0], g_SbHi[i][1], msg)
 }

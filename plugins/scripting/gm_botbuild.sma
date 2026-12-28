@@ -4211,6 +4211,22 @@ public bb_end_round()
 	new bool:won = held > (pTime ? get_pcvar_float(pTime) : 230.0) - 6.0
 	log_amx("[botbuild] round over %.0f s after the release: %d builders left, the %s won", held, g_Left, won ? "builders" : "zombies")
 	log_amx("[botbuild] fight: %d hit(s) on the zombie nearest getting in, %d on others; zombie rolls at doors %d made, %d not", g_FocusHit[1], g_FocusHit[0], g_ZRolls[1], g_ZRolls[0])
+	// (debug 3: the tower's blocks again at the round's end - moved or gone in the fight)
+	if (get_pcvar_num(g_pDebug) >= 3 && g_TwSlot >= 0)
+	{
+		new i = sb_idx(g_TwSlot)
+		for (new t = 0; i >= 0 && t < g_SbBN[i]; t++)
+			if (!sb_placed(g_TwSlot, t))
+			{
+				new b = g_SbB[g_TwSlot][t], Float:c[3]
+				if (b >= 0)
+					block_center(b, c)
+				log_amx("[botbuild] tower block %d NOT in place at the round's end: ent %d valid %d, at %.0f %.0f %.0f, state %d, owner %d, mover %d, solid %d",
+					t, b >= 0 ? g_BEnt[b] : -1, b >= 0 && pev_valid(g_BEnt[b]), c[0], c[1], c[2], b >= 0 ? g_BState[b] : -1,
+					b >= 0 && pev_valid(g_BEnt[b]) ? pev(g_BEnt[b], pev_iuser1) : -1, b >= 0 && pev_valid(g_BEnt[b]) ? pev(g_BEnt[b], pev_iuser3) : -1,
+					b >= 0 && pev_valid(g_BEnt[b]) ? pev(g_BEnt[b], pev_solid) : -1)
+			}
+	}
 	g_FocusHit[0] = g_FocusHit[1] = g_ZRolls[0] = g_ZRolls[1] = 0
 	watch_note()
 	adapt(won)
