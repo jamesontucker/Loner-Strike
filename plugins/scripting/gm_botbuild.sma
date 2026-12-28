@@ -7937,6 +7937,20 @@ watch_check(k, Float:now)
 		}
 	if (!near)
 		return
+	// (only while the base is held: a builder of it alive and in it, and not overrun - a fallen base has nobody to watch)
+	if (g_Overrun[g_S])
+		return
+	{
+		new bool:held, Float:q[3]
+		for (new id = 1; id <= MaxClients && !held; id++)
+			if (human_bot(id) && g_BotBase[id] == g_S)
+			{
+				pev(id, pev_origin, q)
+				held = base_near(k, q) || (g_TwSlot == g_S && tw_on(id))
+			}
+		if (!held)
+			return
+	}
 	g_WatchNear[g_S] += dt
 	new Float:va[3]
 	for (new id = 1; id <= MaxClients; id++)
