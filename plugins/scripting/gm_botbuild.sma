@@ -7142,7 +7142,36 @@ bool:straight_in_cmd(id, uc)
 	set_uc(uc, UC_ViewAngles, va)
 	set_uc(uc, UC_ForwardMove, 250.0)
 	set_uc(uc, UC_SideMove, 0.0)
-	set_uc(uc, UC_Buttons, (get_uc(uc, UC_Buttons) & ~(IN_JUMP | IN_DUCK | IN_BACK | IN_MOVELEFT | IN_MOVERIGHT | IN_USE)) | IN_FORWARD)
+	new buttons = (get_uc(uc, UC_Buttons) & ~(IN_JUMP | IN_DUCK | IN_BACK | IN_MOVELEFT | IN_MOVERIGHT | IN_USE)) | IN_FORWARD
+	// (a doorway with a raised sill - over a step's height, under a crouch-jump's: hopped, crouched at the top, as a player
+	// takes it; walked at, base 4's builders stood against aztec's raised threshold the whole prep, 6 and 8 of 8 out)
+	static bool:tuck[33]
+	if (pev(id, pev_flags) & FL_ONGROUND)
+	{
+		tuck[id] = false
+		new Float:a[3], Float:b[3], Float:f
+		a[0] = me[0]; a[1] = me[1]; a[2] = me[2] - 18.0
+		b[0] = a[0] + floatcos(va[1], degrees) * 24.0
+		b[1] = a[1] + floatsin(va[1], degrees) * 24.0
+		b[2] = a[2]
+		engfunc(EngFunc_TraceLine, a, b, IGNORE_MONSTERS, id, 0)
+		get_tr2(0, TR_flFraction, f)
+		if (f < 1.0)
+		{
+			a[2] += 46.0
+			b[2] += 46.0
+			engfunc(EngFunc_TraceLine, a, b, IGNORE_MONSTERS, id, 0)
+			get_tr2(0, TR_flFraction, f)
+			if (f >= 1.0)
+			{
+				buttons |= IN_JUMP
+				tuck[id] = true
+			}
+		}
+	}
+	else if (tuck[id])
+		buttons |= IN_DUCK
+	set_uc(uc, UC_Buttons, buttons)
 	set_pev(id, pev_v_angle, va)
 	set_pev(id, pev_angles, va)
 	return true
