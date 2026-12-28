@@ -4524,7 +4524,25 @@ public task_tick()
 			if (g_ActN && walk_in_time(id) && human_bot(id) && !inside(id))
 			{
 				// (let go of by its straight walk in, or by a way in it missed and walked back from: routed on again)
-				if (!straight_in(id, now) && !sb_enter(id) && !detour(id, now) && (go_status(id) == BN_FAILED
+				// (near its way's start, in sight and a straight walk, and not on it: the last steps there by its own keys)
+				if (sb_shown(g_Act[g_S]) && sb_idx(g_S) != TW_I && g_RpBase[id] < 0 && now >= g_RpBackUntil[id] && !esc_on(id))
+				{
+					new Float:st[3], Float:mp[3], Float:st2[3]
+					g_WayId = id
+					sb_way_spot(g_S, st)
+					pev(id, pev_origin, mp)
+					vec_copy(st, st2)
+					st2[2] = mp[2]
+					if (dist2d(mp, st) > 30.0 && dist2d(mp, st) < 220.0 && floatabs(mp[2] - st[2] - 36.0) < 40.0 && walk_straight(mp, st2))
+					{
+						botnav_stop(id)
+						esc_point(id, st, 1.0)
+					}
+				}
+				if (esc_on(id))
+				{
+				}
+				else if (!straight_in(id, now) && !sb_enter(id) && !detour(id, now) && (go_status(id) == BN_FAILED
 					|| (botnav_status(id) == BN_IDLE && g_RpBase[id] < 0 && now >= g_RpBackUntil[id] && now >= g_PushUntil[id])))
 				{
 					// (a base with a way in that takes a jump or a crouch, one at a time: not its turn, it waits by the
@@ -4532,9 +4550,16 @@ public task_tick()
 					// over and over and one wandered beside the door for the prep's last 16 s)
 					if (sb_shown(g_Act[g_S]) && g_RpBase[id] < 0 && sb_idx(g_S) != TW_I)
 					{
-						new Float:st[3]
+						new Float:st[3], Float:mp[3]
 						g_WayId = id
 						sb_way_spot(g_S, st)
+						pev(id, pev_origin, mp)
+						// (the last stretch to its turn's start, in sight and a straight walk: by its own keys, as a
+						// player walks the few steps - gm_botnav's route there circled round the start on aztec's base 3
+						// and six stood about it at the prep's end)
+						new Float:st2[3]
+						vec_copy(st, st2)
+						st2[2] = mp[2]
 						go_to(id, st)
 					}
 					else
