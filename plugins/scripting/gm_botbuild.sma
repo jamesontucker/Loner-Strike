@@ -7826,6 +7826,12 @@ watch_check(k, Float:now)
 	new Float:at[3]
 	if (g_TwSlot == g_S && g_SbPN[TW_I] > 1)
 		vec_copy(g_SbP[TW_I][g_SbPN[TW_I] - 1], at)
+	// (a saved base: where its way in comes over its wall, about two thirds along it)
+	else if (sb_is(k) && sb_shown(k) && g_SbPN[sb_idx(g_S)] > 1)
+	{
+		vec_copy(g_SbP[sb_idx(g_S)][g_SbPN[sb_idx(g_S)] * 2 / 3], at)
+		at[2] += 20.0
+	}
 	else if (g_DoorOp[g_S] >= 0)
 	{
 		op_point(g_DoorOp[g_S], door_mid(), 0.0, at)

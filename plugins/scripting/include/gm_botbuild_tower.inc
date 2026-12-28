@@ -32,6 +32,9 @@ new g_TwHelper, Float:g_TwHelperAt, g_TwFalls, bool:g_TwOn[33], Float:g_TwOnAt[3
 
 // the round's free blocks, at home
 new g_TwE[MAX_BLK], Float:g_TwSz[MAX_BLK][3], Float:g_TwC[MAX_BLK][3], g_TwN
+// (how far apart a platform's blocks go, each way: their box's size, or for a round block - aztec's barrels, solid in
+// a circle inside their box - its solid's width, so the circles touch and no player's box fits between them)
+new Float:g_TwPit[MAX_BLK][2]
 // (why a place didn't do, for the log: the floor, something in the way, the stair's, its foot, the blocks, the way up)
 new g_TwWhy[6], g_TwKinds, g_TwNeed, g_TwFew
 
@@ -78,17 +81,54 @@ tw_collect()
 			if (g_TwSz[g_TwN][j] < 16.0 || g_TwSz[g_TwN][j] > 200.0)
 				ok = false
 		}
-		// (gm_botbuild_test_away 2, a test of the zombies' climbs alone: any blocks)
-		if (!ok || (!tw_full(ent, lo, hi) && get_cvar_num("gm_botbuild_test_away") < 2))
+		if (!ok || !tw_pitch(ent, lo, hi, g_TwPit[g_TwN]))
 			continue
 		g_TwE[g_TwN++] = ent
 	}
 }
 
+// A block's solid width each way, down its whole height (9 by 9 lines through it): its box's size for a box, less for a
+// barrel. false: next to nothing solid in it
+bool:tw_pitch(ent, const Float:lo[3], const Float:hi[3], Float:pit[2])
+{
+	new Float:a[3], Float:b[3], Float:f, tr = create_tr2(), bool:col[9][9], hits
+	for (new gx = 0; gx < 9; gx++)
+		for (new gy = 0; gy < 9; gy++)
+		{
+			a[0] = lo[0] + 1.0 + (hi[0] - lo[0] - 2.0) * gx / 8.0
+			a[1] = lo[1] + 1.0 + (hi[1] - lo[1] - 2.0) * gy / 8.0
+			a[2] = hi[2] + 4.0
+			b[0] = a[0]; b[1] = a[1]; b[2] = lo[2] - 4.0
+			engfunc(EngFunc_TraceModel, a, b, HULL_POINT, ent, tr)
+			get_tr2(tr, TR_flFraction, f)
+			col[gx][gy] = f < 1.0
+			if (col[gx][gy])
+				hits++
+		}
+	free_tr2(tr)
+	if (hits < 9)
+		return false
+	// (the solid's width through the middle row and column, a grid step either side short of nothing)
+	for (new ax = 0; ax < 2; ax++)
+	{
+		new first = -1, last = -1
+		for (new g = 0; g < 9; g++)
+			if (ax == 0 ? col[g][4] : col[4][g])
+			{
+				if (first < 0)
+					first = g
+				last = g
+			}
+		new Float:size = hi[ax] - lo[ax] - 2.0, Float:step = (hi[ax] - lo[ax] - 2.0) / 8.0
+		pit[ax] = first < 0 ? size : floatmin(size, (last - first) * step + step * 0.5)
+	}
+	return true
+}
+
 // Whether a block is solid right across its top - a box, as a tower's blocks must be. aztec's chamfered and odd-shaped
 // blocks fill their engine box in places only: towers of them had a third of the top with nothing under a builder's
 // feet, and builders fell through them to the floor inside (lines down onto them: 1 in 25 hit some, 10-14 others)
-bool:tw_full(ent, const Float:lo[3], const Float:hi[3])
+stock bool:tw_full(ent, const Float:lo[3], const Float:hi[3])
 {
 	new hits, Float:a[3], Float:b[3], Float:f, tr = create_tr2()
 	for (new gx = 0; gx < 5; gx++)
@@ -112,7 +152,7 @@ bool:tw_same(a, b)
 	for (new j = 0; j < 3; j++)
 		if (floatabs(g_TwSz[a][j] - g_TwSz[b][j]) > 3.0)
 			return false
-	return true
+	return floatabs(g_TwPit[a][0] - g_TwPit[b][0]) <= 6.0 && floatabs(g_TwPit[a][1] - g_TwPit[b][1]) <= 6.0
 }
 
 // How many free blocks are like block a (taken ones aside)
@@ -327,7 +367,7 @@ tw_plan(const ks[], nk, nb)
 		if (seen)
 			continue
 		static bool:none[MAX_BLK]
-		n += formatex(txt[n], charsmax(txt) - n, " %.0fx%.0fx%.0f:%d", g_TwSz[p][0], g_TwSz[p][1], g_TwSz[p][2], tw_count(p, none))
+		n += formatex(txt[n], charsmax(txt) - n, " %.0fx%.0fx%.0f(%.0fx%.0f):%d", g_TwSz[p][0], g_TwSz[p][1], g_TwSz[p][2], g_TwPit[p][0], g_TwPit[p][1], tw_count(p, none))
 	}
 	log_amx("[botbuild] no tower: free kinds%s", txt)
 	if (g_TwOwnedEnt)
@@ -354,7 +394,7 @@ bool:tw_plan_side(k, Float:side)
 		new Float:top = layers * g_TwSz[p][2]
 		if (top > TW_TOP_HI)
 			continue
-		new cols = floatround(side / g_TwSz[p][0], floatround_ceil), rows = floatround(side / g_TwSz[p][1], floatround_ceil)
+		new cols = floatround(side / g_TwPit[p][0], floatround_ceil), rows = floatround(side / g_TwPit[p][1], floatround_ceil)
 		new need = cols * rows * layers
 		if (need > TW_MAXB - 3 || need > g_TwN)
 			continue
@@ -395,7 +435,7 @@ bool:tw_try(k, p, s, cols, rows, layers, steps, Float:z, Float:ox, Float:oy, idx
 {
 	new Float:dx = float(idx), Float:dy = float(idy)
 	new i = TW_I, Float:lo[3], Float:hi[3], Float:c[3]
-	new Float:w = cols * g_TwSz[p][0], Float:l = rows * g_TwSz[p][1], Float:top = layers * g_TwSz[p][2]
+	new Float:w = cols * g_TwPit[p][0], Float:l = rows * g_TwPit[p][1], Float:top = layers * g_TwSz[p][2]
 	new Float:cx = g_Center[k][0] + ox, Float:cy = g_Center[k][1] + oy
 	lo[0] = cx - w * 0.5; lo[1] = cy - l * 0.5; lo[2] = z
 	hi[0] = cx + w * 0.5; hi[1] = cy + l * 0.5; hi[2] = z + top + 80.0
@@ -451,8 +491,8 @@ bool:tw_try(k, p, s, cols, rows, layers, steps, Float:z, Float:ox, Float:oy, idx
 		for (new a = 0; a < cols; a++)
 			for (new b = 0; b < rows; b++)
 			{
-				c[0] = lo[0] + (a + 0.5) * g_TwSz[p][0]
-				c[1] = lo[1] + (b + 0.5) * g_TwSz[p][1]
+				c[0] = lo[0] + (a + 0.5) * g_TwPit[p][0]
+				c[1] = lo[1] + (b + 0.5) * g_TwPit[p][1]
 				c[2] = z + (L + 0.5) * g_TwSz[p][2]
 				if (!tw_put(i, p, taken, c))
 				{
