@@ -1934,6 +1934,13 @@
     "fenceMissing": "Postavljanje sandboxa igre na stroju nije uspjelo ({{reason}}), pa u folderu servera ništa nije učinjeno. Pokušaj ponovno.",
     "unclearAnswer": "Odgovor stroja nije bio jasan. Pokušaj ponovno."
   },
+  "gamevideo": {
+    "badSize": "Odaberi rezoluciju s popisa.",
+    "couldntSave": "Rezolucija se nije mogla spremiti ({{reason}}).",
+    "macInGame": "Na Macu rezoluciju mijenjaj u igri, u Options › Video.",
+    "nextStart": "Spremljeno. Igra je otvorena, pa se sljedeći put pokreće u {{w}} × {{h}}.",
+    "saved": "Spremljeno. Igra se sljedeći put pokreće u {{w}} × {{h}}."
+  },
   "goldsrc": {
     "sprwrite": {
       "addPicture": "Dodaj sliku.",
@@ -2905,9 +2912,13 @@
       "crashedAtStart": "llama-server se srušio pri pokretanju ({{code}}), prije nego što je išta zapisao. Kopiraj dijagnostiku iz Postavki za prijavu greške.",
       "downloadIsntFileLoner": "Preuzimanje {{what}} nije datoteka koju Loner-Strike očekuje (promijenila se na izvoru), pa nije zadržana.",
       "filesMissing": "llama-server se nije mogao pokrenuti: jedna od njegovih datoteka nedostaje ili je oštećena ({{code}}). Možda ju je uklonio antivirus: ukloni model za AI razgovor i ponovno ga preuzmi.",
+      "killedOutOfMemory": "Sustav je zaustavio llama-server ({{code}}), najvjerojatnije jer je računalu ponestalo memorije. Zatvori druge programe ili odaberi model „Lagani“.",
       "llamaCppDownloadMissing": "Preuzimanju llama.cpp nedostaje llama-server.",
+      "missingLibrary": "llama-server se nije mogao pokrenuti: ovo računalo nema sistemsku biblioteku {{lib}}. Instaliraj je upraviteljem paketa sustava, a zatim ponovno uključi AI razgovor.",
+      "missingLibraryPackage": "llama-server se nije mogao pokrenuti: ovo računalo nema sistemsku biblioteku {{lib}} (paket se obično zove {{package}}). Instaliraj je upraviteljem paketa sustava, a zatim ponovno uključi AI razgovor.",
       "outOfMemory": "llama-serveru je ponestalo memorije ({{code}}). Zatvori druge programe ili odaberi model „Lagani“.",
-      "stoppedUnexpectedly": "llama-server se neočekivano zaustavio ({{code}})."
+      "stoppedUnexpectedly": "llama-server se neočekivano zaustavio ({{code}}).",
+      "systemTooOld": "llama-server se nije mogao pokrenuti: sistemske biblioteke ovog računala starije su nego što mu treba ({{version}}). Ažuriraj sustav, a zatim ponovno uključi AI razgovor."
     },
     "smarterChatDoesntRun": "AI razgovor još ne radi na ovoj vrsti računala.",
     "tooSlowSoAWritten": "Presporo, pa bi se koristila unaprijed napisana rečenica.",
@@ -5153,6 +5164,24 @@
       "waypointTooBig": "Ta datoteka je prevelika za waypoint datoteku (najviše 2 MB)."
     },
     "internalError": "Nešto je pošlo po zlu na strani Loner-Strikea.",
+    "jumps": {
+      "findStopped": "Traženje skokova zaustavljeno je prije kraja (isteklo je vrijeme ili je drugom poslu trebalo mjesto).",
+      "findTooBig": "Ovaj je nav prevelik ili previše oštećen za traženje skokova.",
+      "why": {
+        "ceiling": "Skok usput udari u strop i padne prekratko.",
+        "elsewhere": "Skok padne negdje drugdje (zid ga skrene ili prijeđe doskok).",
+        "noLandingArea": "Doskok nije na području nava. Završi vezu za skok na području kojim botovi hodaju.",
+        "noRoom": "Igrač ne stane na mjesto odraza (smeta zid ili nizak strop).",
+        "noRunUp": "Nema mjesta za zalet do odraza: nešto je iza njega ili nema poda.",
+        "noTakeoffArea": "Odraz nije na području nava. Započni vezu za skok na području kojim botovi hodaju.",
+        "nothingUnder": "Usput nema ničega na što bi se doskočilo: skok padne mimo doskoka.",
+        "sameArea": "Odraz i doskok su na istom području: botovi to već prehodaju.",
+        "tooFar": "Predaleko: čak i count jump padne prije doskoka.",
+        "tooTight": "Pretijesno: doskoči s točne linije, ali ne i nekoliko jedinica sa strane, pa bi ga botovi promašili.",
+        "unreliable": "Doskoči samo {{wins}} od 10 puta kad je zalet malo pomaknut (treba 8).",
+        "walkable": "Nav već spaja ta dva područja, pa igra ondje ne bi koristila skok."
+      }
+    },
     "mapsource": {
       "couldntMakeTheRemixFolder": "Izrada foldera remiksa nije uspjela ({{reason}}).",
       "couldntSaveTheRemix": "Spremanje remiksa nije uspjelo ({{reason}}).",
@@ -5216,9 +5245,16 @@
         "markCrouch": "Označi kao čučanj",
         "removeLink": "Ukloni vezu"
       },
+      "foundJumps": "Pronađi skokove: novih veza {{new}}; {{there}} ih je već bilo i ostaju kakve jesu; {{out}} koje si ručno obrisao ostaju vani.",
       "hidingSpotsWent_one": "Uklonjena skrovišta izvan nove veličine: {{count}}.",
       "hidingSpotsWent_few": "Uklonjena skrovišta izvan nove veličine: {{count}}.",
       "hidingSpotsWent_other": "Uklonjena skrovišta izvan nove veličine: {{count}}.",
+      "jumpNoShape": "Oblik mape nije se mogao pročitati, pa se skokovi ovdje ne mogu isprobati.",
+      "jumpPointsOff": "Odraz i doskok moraju biti točke unutar mape.",
+      "jumpsDropped": "{{dropped}} od {{had}} veza za skok ove mape više ne odgovara spremljenom navu i uklonjeno je iz {{file}} (zadržano: {{kept}}). Ponovno pokreni traženje skokova za ovu mapu da dobiješ veze za promijenjena područja.",
+      "jumpsFull": "Ova mapa ima {{max}} veza za skok, najviše što igra čita.",
+      "jumpsNotSaved": "Nav je spremljen, ali veze za skok ove mape nisu se mogle ažurirati ({{reason}}): neke mogu pokazivati na kriva područja dok se veze mape ponovno ne pronađu.",
+      "jumpsRemoved": "Nijedna od {{had}} veza za skok ove mape ne odgovara spremljenom navu, pa je {{file}} sklonjena u stranu ({{file}}.bak). Ponovno pokreni traženje skokova za ovu mapu.",
       "knowledgeCameIsntNav": "Dobiveno znanje nije za ovaj nav. Pokušaj ponovno.",
       "knowledgeNotSaved": "Znanje se nije moglo spremiti u folder maps ({{reason}}).",
       "label": {
@@ -5239,6 +5275,11 @@
         "edits_one": "{{count}} izmjena",
         "edits_few": "{{count}} izmjene",
         "edits_other": "{{count}} izmjena",
+        "jumpAdd": "Dodavanje veze za skok {{from}} → {{to}}",
+        "jumpDelete": "Brisanje veze za skok {{from}} → {{to}}",
+        "jumpFind_one": "Pronađi skokove ({{count}} nova)",
+        "jumpFind_few": "Pronađi skokove ({{count}} nove)",
+        "jumpFind_other": "Pronađi skokove ({{count}} novih)",
         "link": "Povezivanje {{first}} i {{second}}",
         "markArea": "Označavanje područja {{id}}: {{what}}",
         "markAreas_one": "Označavanje područja ({{count}}): {{what}}",
@@ -5274,6 +5315,7 @@
       "noAreaNavMay": "U ovom navu nema područja {{id}} (možda je izbrisano).",
       "noAreaUnderSpawns": "Ispod točaka spawna ove mape nema nijednog područja, pa se najveći povezani dio nava računa kao glavna mapa.",
       "noFloorFlat": "Pod ispod područja nije pronađen, pa je ono ravno na visini na kojoj je nacrtano.",
+      "noJumpLink": "Nema veze za skok od područja {{from}} do {{to}} (možda je obrisana).",
       "noNav": "Ova mapa još nema nav datoteku za botove. Odigraj je jednom s botovima i igra će je napraviti, zatim je popravi ovdje.",
       "noSize": "Područje {{id}} nema veličinu",
       "noSizeHint": "Botovi ne mogu stajati na području bez širine. Izbriši ga.",
@@ -5299,6 +5341,8 @@
         "angles": "Izračun kutova za praćenje (3 od 4)",
         "cover": "Izračun zaklona (2 od 4)",
         "exposure": "Izračun izloženosti (4 od 4)",
+        "findJumps": "Isprobavam skokove na mapi {{map}}",
+        "findJumpsDetail": "Isprobano rupa: {{done}} od {{total}}",
         "loading": "Učitavanje mape ({{seconds}} s)",
         "prep": "Priprema skrivenog servera",
         "prepFirst": "Priprema skrivenog servera (prvi put preuzima Valveov server, oko 1 GB)",
@@ -5979,11 +6023,11 @@
       "notASend": "To nije slanje.",
       "nothingRemoved": "Ništa nije uklonjeno.",
       "nothingSent": "Ništa nije poslano.",
-      "removedAll_one": "Uklonjeno s {{count}} servera. Nestaje od sljedeće mape.",
+      "removedAll_one": "Uklonjeno s {{count}} servera. Nestaje od sljedeće mape tog servera.",
       "removedAll_few": "Uklonjeno s {{count}} servera. Sa svakog nestaje od njegove sljedeće mape.",
       "removedAll_other": "Uklonjeno s {{count}} servera. Sa svakog nestaje od njegove sljedeće mape.",
       "removedSome": "Uklonjeno sa {{done}} od {{total}} servera.",
-      "sentAll_one": "Poslano na {{count}} server. Učitava se od sljedeće mape.",
+      "sentAll_one": "Poslano na {{count}} server. Server ga učitava od svoje sljedeće mape.",
       "sentAll_few": "Poslano na {{count}} servera. Svaki ga učitava od svoje sljedeće mape.",
       "sentAll_other": "Poslano na {{count}} servera. Svaki ga učitava od svoje sljedeće mape.",
       "sentSome": "Poslano na {{done}} od {{total}} servera."

@@ -1814,6 +1814,13 @@
     "fenceMissing": "Gagal memasang kurungan game di mesin ({{reason}}), jadi tidak ada yang diubah di folder server. Coba lagi.",
     "unclearAnswer": "Jawaban mesin tidak jelas. Coba lagi."
   },
+  "gamevideo": {
+    "badSize": "Pilih resolusi dari daftar.",
+    "couldntSave": "Gagal menyimpan resolusi ({{reason}}).",
+    "macInGame": "Di Mac, ganti resolusi di Options › Video dalam game.",
+    "nextStart": "Tersimpan. Game sedang terbuka, jadi berikutnya game mulai di {{w}} × {{h}}.",
+    "saved": "Tersimpan. Berikutnya game mulai di {{w}} × {{h}}."
+  },
   "goldsrc": {
     "sprwrite": {
       "addPicture": "Tambahkan gambar.",
@@ -2729,9 +2736,13 @@
       "crashedAtStart": "llama-server crash saat start ({{code}}), sebelum sempat menulis apa pun. Salin diagnostik dari Pengaturan untuk laporan bug.",
       "downloadIsntFileLoner": "Unduhan {{what}} bukan file yang diharapkan Loner-Strike (berubah di sumbernya), jadi tidak disimpan.",
       "filesMissing": "llama-server gagal start: salah satu file-nya hilang atau rusak ({{code}}). Mungkin dihapus antivirus: hapus model Obrolan AI lalu unduh lagi.",
+      "killedOutOfMemory": "llama-server dihentikan oleh sistem ({{code}}), kemungkinan besar karena memori komputer habis. Tutup program lain, atau pilih model “Ringan”.",
       "llamaCppDownloadMissing": "Unduhan llama.cpp tidak berisi llama-server.",
+      "missingLibrary": "llama-server gagal jalan: komputer ini tidak punya library sistem {{lib}}. Instal lewat package manager sistem kamu, lalu aktifkan Obrolan AI lagi.",
+      "missingLibraryPackage": "llama-server gagal jalan: komputer ini tidak punya library sistem {{lib}} (paketnya biasanya bernama {{package}}). Instal lewat package manager sistem kamu, lalu aktifkan Obrolan AI lagi.",
       "outOfMemory": "llama-server kehabisan memori ({{code}}). Tutup program lain, atau pilih model “Ringan”.",
-      "stoppedUnexpectedly": "llama-server berhenti tiba-tiba ({{code}})."
+      "stoppedUnexpectedly": "llama-server berhenti tiba-tiba ({{code}}).",
+      "systemTooOld": "llama-server gagal jalan: library sistem di komputer ini lebih lama dari yang dibutuhkan ({{version}}). Update sistemnya, lalu aktifkan Obrolan AI lagi."
     },
     "smarterChatDoesntRun": "Obrolan AI belum bisa jalan di jenis komputer ini.",
     "tooSlowSoAWritten": "Terlalu lambat, jadi kalimat bawaan yang akan dipakai.",
@@ -4805,6 +4816,24 @@
       "waypointTooBig": "File itu terlalu besar untuk jadi file waypoint (maksimal 2 MB)."
     },
     "internalError": "Ada yang error di sisi Loner-Strike.",
+    "jumps": {
+      "findStopped": "Pencarian lompatan berhenti sebelum selesai (waktunya habis atau slot-nya dipakai pekerjaan lain).",
+      "findTooBig": "Nav ini terlalu besar atau terlalu rusak untuk dicari lompatannya.",
+      "why": {
+        "ceiling": "Lompatannya menabrak langit-langit di tengah jalan dan jatuh kurang jauh.",
+        "elsewhere": "Lompatannya mendarat di tempat lain (dibelokkan tembok, atau melewati titik pendaratan).",
+        "noLandingArea": "Titik pendaratan tidak berada di area nav. Akhiri koneksi lompat di area yang dilewati bot.",
+        "noRoom": "Pemain tidak muat di titik tolakan (terhalang tembok atau langit-langit rendah).",
+        "noRunUp": "Tidak ada ruang untuk ancang-ancang ke titik tolakan: ada sesuatu di belakangnya, atau tidak ada lantai.",
+        "noTakeoffArea": "Titik tolakan tidak berada di area nav. Mulai koneksi lompat di area yang dilewati bot.",
+        "nothingUnder": "Tidak ada pijakan di sepanjang jalan: lompatannya jatuh melewati titik pendaratan.",
+        "sameArea": "Titik tolakan dan pendaratan ada di area yang sama: bot sudah bisa jalan ke sana.",
+        "tooFar": "Terlalu jauh: bahkan count jump pun jatuh sebelum titik pendaratan.",
+        "tooTight": "Terlalu sempit: mendarat dari garis yang pas, tapi tidak dari beberapa unit ke samping, jadi bot bakal gagal.",
+        "unreliable": "Hanya mendarat {{wins}} dari 10 kali saat ancang-ancangnya sedikit meleset (butuh 8).",
+        "walkable": "Nav sudah menyambungkan kedua area itu, jadi game tidak akan memakai lompatan di sana."
+      }
+    },
     "mapsource": {
       "couldntMakeTheRemixFolder": "Gagal membuat folder remix ({{reason}}).",
       "couldntSaveTheRemix": "Gagal menyimpan remix ({{reason}}).",
@@ -4864,7 +4893,14 @@
         "markCrouch": "Tandai jongkok",
         "removeLink": "Hapus koneksi"
       },
+      "foundJumps": "Cari lompatan: {{new}} koneksi baru; {{there}} sudah ada dan tetap apa adanya; {{out}} yang kamu hapus manual tetap tidak dimasukkan.",
       "hidingSpotsWent_other": "{{count}} tempat sembunyi di luar ukuran baru dihapus.",
+      "jumpNoShape": "Bentuk map tidak bisa dibaca, jadi lompatan tidak bisa dicoba di sini.",
+      "jumpPointsOff": "Titik tolakan dan pendaratan harus berupa titik di dalam map.",
+      "jumpsDropped": "{{dropped}} dari {{had}} koneksi lompat map ini sudah tidak cocok dengan nav yang disimpan dan dikeluarkan dari {{file}} ({{kept}} dipertahankan). Cari lompatan untuk map ini lagi untuk mendapat koneksi bagi area yang berubah.",
+      "jumpsFull": "Map ini punya {{max}} koneksi lompat, batas maksimal yang dibaca game.",
+      "jumpsNotSaved": "Nav sudah disimpan, tapi koneksi lompat map ini gagal diperbarui ({{reason}}): sebagian mungkin menunjuk ke area yang salah sampai koneksi map ini dicari lagi.",
+      "jumpsRemoved": "Tidak ada satu pun dari {{had}} koneksi lompat map ini yang cocok dengan nav yang disimpan, jadi {{file}} disisihkan ({{file}}.bak). Cari lompatan untuk map ini lagi.",
       "knowledgeCameIsntNav": "Pengetahuan yang dihasilkan bukan untuk nav ini. Coba lagi.",
       "knowledgeNotSaved": "Pengetahuan tidak bisa disimpan di folder maps ({{reason}}).",
       "label": {
@@ -4877,6 +4913,9 @@
         "deleteAreas_other": "Menghapus {{count}} area",
         "drop": "Tempat jatuh satu arah dari {{first}} ke {{second}}",
         "edits_other": "{{count}} editan",
+        "jumpAdd": "Tambah koneksi lompat {{from}} → {{to}}",
+        "jumpDelete": "Hapus koneksi lompat {{from}} → {{to}}",
+        "jumpFind_other": "Cari lompatan ({{count}} baru)",
         "link": "Menyambungkan {{first}} dan {{second}}",
         "markArea": "Tandai area {{id}}: {{what}}",
         "markAreas_other": "Tandai {{count}} area: {{what}}",
@@ -4906,6 +4945,7 @@
       "noAreaNavMay": "Tidak ada area {{id}} di nav ini (mungkin sudah dihapus).",
       "noAreaUnderSpawns": "Tidak ada area di bawah titik spawn map ini, jadi bagian nav terbesar yang tersambung dianggap sebagai map utama.",
       "noFloorFlat": "Lantai di bawah area ini tidak ditemukan, jadi area ini rata di ketinggian tempat kamu menggambarnya.",
+      "noJumpLink": "Tidak ada koneksi lompat dari area {{from}} ke {{to}} (mungkin sudah dihapus).",
       "noNav": "Map ini belum punya file nav bot. Mainkan sekali dengan bot dan game akan membuatnya, lalu perbaiki di sini.",
       "noSize": "Area {{id}} tidak punya ukuran",
       "noSizeHint": "Bot tidak bisa berdiri di area tanpa lebar. Hapus saja.",
@@ -4931,6 +4971,8 @@
         "angles": "Menghitung sudut yang perlu dijaga (3 dari 4)",
         "cover": "Menghitung perlindungan (2 dari 4)",
         "exposure": "Menghitung area terbuka (4 dari 4)",
+        "findJumps": "Mencoba lompatan di {{map}}",
+        "findJumpsDetail": "{{done}} dari {{total}} celah sudah dicoba",
         "loading": "Memuat map ({{seconds}} dtk)",
         "prep": "Menyiapkan server tersembunyi",
         "prepFirst": "Menyiapkan server tersembunyi (pertama kali akan mengunduh server Valve, sekitar 1 GB)",

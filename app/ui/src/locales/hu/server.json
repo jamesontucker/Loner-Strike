@@ -1874,6 +1874,13 @@
     "fenceMissing": "Nem sikerült feltenni a játék kerítését a gépre ({{reason}}), ezért a szerver mappájában semmi sem történt. Próbáld újra.",
     "unclearAnswer": "A gép válasza nem volt egyértelmű. Próbáld újra."
   },
+  "gamevideo": {
+    "badSize": "Válassz felbontást a listából.",
+    "couldntSave": "Nem sikerült elmenteni a felbontást ({{reason}}).",
+    "macInGame": "Macen a felbontást a játékban, az Options › Video menüben módosítsd.",
+    "nextStart": "Elmentve. A játék nyitva van, így legközelebb {{w}} × {{h}} felbontásban indul.",
+    "saved": "Elmentve. A játék legközelebb {{w}} × {{h}} felbontásban indul."
+  },
   "goldsrc": {
     "sprwrite": {
       "addPicture": "Adj hozzá egy képet.",
@@ -2817,9 +2824,13 @@
       "crashedAtStart": "A llama-server indulás közben összeomlott ({{code}}), mielőtt bármit kiírt volna. A hibajelentéshez másold ki a diagnosztikát a „Beállítások” oldalon.",
       "downloadIsntFileLoner": "A letöltött fájl ({{what}}) nem az, amit a Loner-Strike vár (a forrásnál megváltozott), ezért nem lett megtartva.",
       "filesMissing": "A llama-server nem tudott elindulni: az egyik fájlja hiányzik vagy sérült ({{code}}). Lehet, hogy egy vírusirtó törölte: távolítsd el az MI-beszélgetés modelljét, és töltsd le újra.",
+      "killedOutOfMemory": "A rendszer leállította a llama-servert ({{code}}), valószínűleg mert elfogyott a gép memóriája. Zárj be más programokat, vagy válaszd a „Könnyű” modellt.",
       "llamaCppDownloadMissing": "A llama.cpp letöltéséből hiányzik a llama-server.",
+      "missingLibrary": "A llama-server nem tudott elindulni: ezen a gépen nincs meg a(z) {{lib}} rendszerkönyvtár. Telepítsd a rendszered csomagkezelőjével, aztán kapcsold be újra az MI-beszélgetést.",
+      "missingLibraryPackage": "A llama-server nem tudott elindulni: ezen a gépen nincs meg a(z) {{lib}} rendszerkönyvtár (a csomagja általában {{package}} néven fut). Telepítsd a rendszered csomagkezelőjével, aztán kapcsold be újra az MI-beszélgetést.",
       "outOfMemory": "A llama-servernek elfogyott a memóriája ({{code}}). Zárj be más programokat, vagy válaszd a „Könnyű” modellt.",
-      "stoppedUnexpectedly": "A llama-server váratlanul leállt ({{code}})."
+      "stoppedUnexpectedly": "A llama-server váratlanul leállt ({{code}}).",
+      "systemTooOld": "A llama-server nem tudott elindulni: a gép rendszerkönyvtárai régebbiek, mint amire szüksége van ({{version}}). Frissítsd a rendszert, aztán kapcsold be újra az MI-beszélgetést."
     },
     "smarterChatDoesntRun": "Az MI-beszélgetés még nem fut ilyen gépen.",
     "tooSlowSoAWritten": "Túl lassú, ezért egy megírt sor menne helyette.",
@@ -4979,6 +4990,24 @@
       "waypointTooBig": "Ez a fájl túl nagy ahhoz, hogy waypointfájl legyen (legfeljebb 2 MB)."
     },
     "internalError": "Valami elromlott a Loner-Strike oldalán.",
+    "jumps": {
+      "findStopped": "Az ugráskeresés leállt, mielőtt végzett volna (kifutott az időből, vagy egy másik feladatnak kellett a hely).",
+      "findTooBig": "Ez a nav túl nagy vagy túl sérült ahhoz, hogy ugrásokat keressünk benne.",
+      "why": {
+        "ceiling": "Az ugrás útközben a plafonba ütközik, és rövidre esik.",
+        "elsewhere": "Az ugrás máshol ér földet (egy fal eltéríti, vagy túlszáll az érkezésen).",
+        "noLandingArea": "Az érkezés nem navterületen van. Az ugrólink olyan területen végződjön, ahol a botok járnak.",
+        "noRoom": "Egy játékos nem fér el az elugrásnál (fal vagy alacsony plafon van útban).",
+        "noRunUp": "Nincs hely nekifutni az elugráshoz: valami van mögötte, vagy nincs padló.",
+        "noTakeoffArea": "Az elugrás nem navterületen van. Az ugrólink olyan területen kezdődjön, ahol a botok járnak.",
+        "nothingUnder": "Útközben nincs semmi, amire érkezni lehetne: az ugrás elzuhan az érkezés mellett.",
+        "sameArea": "Az elugrás és az érkezés ugyanazon a területen van: ezt a botok már végigjárják.",
+        "tooFar": "Túl messze: még egy count jump is rövidre esik az érkezéstől.",
+        "tooTight": "Túl szűk: a pontos vonalról sikerül, de néhány egységgel oldalrébbről nem, így a botok elhibáznák.",
+        "unreliable": "10-ből csak {{wins}} alkalommal sikerül, ha a nekifutás kicsit elcsúszik (8 kell).",
+        "walkable": "A nav már összeköti ezt a két területet, így a játék ott nem használna ugrást."
+      }
+    },
     "mapsource": {
       "couldntMakeTheRemixFolder": "Nem sikerült létrehozni a remix mappáját ({{reason}}).",
       "couldntSaveTheRemix": "Nem sikerült menteni a remixet ({{reason}}).",
@@ -5040,8 +5069,15 @@
         "markCrouch": "Guggolás jelölése",
         "removeLink": "A link eltávolítása"
       },
+      "foundJumps": "Ugrások keresése: {{new}} új link; {{there}} már megvolt, és úgy marad; a kézzel törölt {{out}} kimarad.",
       "hidingSpotsWent_one": "{{count}} búvóhely, ami az új méreten kívülre esett, eltűnt.",
       "hidingSpotsWent_other": "{{count}} búvóhely, ami az új méreten kívülre esett, eltűnt.",
+      "jumpNoShape": "A pálya alakját nem sikerült beolvasni, így itt nem lehet ugrásokat kipróbálni.",
+      "jumpPointsOff": "Az elugrásnak és az érkezésnek a pályán belüli pontnak kell lennie.",
+      "jumpsDropped": "A pálya {{had}} ugrólinkjéből {{dropped}} már nem illik a mentett navhoz, ezért kikerült a(z) {{file}} fájlból ({{kept}} maradt). Keress újra ugrásokat ezen a pályán, hogy a módosított területekhez is legyenek linkek.",
+      "jumpsFull": "Ezen a pályán {{max}} ugrólink van, ennyit olvas be legfeljebb a játék.",
+      "jumpsNotSaved": "A nav elmentve, de a pálya ugrólinkjeit nem sikerült frissíteni ({{reason}}): némelyik rossz területre mutathat, amíg újra nem keresed a pálya linkjeit.",
+      "jumpsRemoved": "A pálya {{had}} ugrólinkje közül egy sem illik a mentett navhoz, ezért a(z) {{file}} félre lett téve ({{file}}.bak). Keress újra ugrásokat ezen a pályán.",
       "knowledgeCameIsntNav": "A kijött tudás nem ehhez a navhoz való. Próbáld újra.",
       "knowledgeNotSaved": "A tudást nem sikerült menteni a maps mappába ({{reason}}).",
       "label": {
@@ -5058,6 +5094,10 @@
         "drop": "Egyirányú leesés: {{first}} → {{second}}",
         "edits_one": "{{count}} szerkesztés",
         "edits_other": "{{count}} szerkesztés",
+        "jumpAdd": "Ugrólink hozzáadása: {{from}} → {{to}}",
+        "jumpDelete": "Ugrólink törlése: {{from}} → {{to}}",
+        "jumpFind_one": "Ugrások keresése ({{count}} új)",
+        "jumpFind_other": "Ugrások keresése ({{count}} új)",
         "link": "Összekötés: {{first}} – {{second}}",
         "markArea": "A(z) {{id}}. terület megjelölése: {{what}}",
         "markAreas_one": "{{count}} terület megjelölése: {{what}}",
@@ -5090,6 +5130,7 @@
       "noAreaNavMay": "Ebben a navban nincs {{id}} azonosítójú terület (lehet, hogy törölték).",
       "noAreaUnderSpawns": "A pálya spawnpontjai alatt nincs terület, így a nav legnagyobb összefüggő része számít a fő pályának.",
       "noFloorFlat": "Nem található alatta padló, így a terület lapos marad azon a magasságon, ahol megrajzoltad.",
+      "noJumpLink": "Nincs ugrólink a(z) {{from}}. területről a(z) {{to}}. területre (lehet, hogy törölték).",
       "noNav": "Ennek a pályának még nincs botnavfájlja. Játssz rajta egyszer botokkal, és a játék elkészíti, aztán itt javítsd.",
       "noSize": "A(z) {{id}}. területnek nincs mérete",
       "noSizeHint": "A botok nem tudnak megállni egy szélesség nélküli területen. Töröld.",
@@ -5115,6 +5156,8 @@
         "angles": "A figyelendő szögek kiszámítása (3/4)",
         "cover": "A fedezékek kiszámítása (2/4)",
         "exposure": "A kitettség kiszámítása (4/4)",
+        "findJumps": "Ugrások kipróbálása ezen a pályán: {{map}}",
+        "findJumpsDetail": "{{total}} résből {{done}} kipróbálva",
         "loading": "A pálya betöltése ({{seconds}} mp)",
         "prep": "Egy rejtett szerver előkészítése",
         "prepFirst": "Egy rejtett szerver előkészítése (először letölti a Valve szerverét, kb. 1 GB)",

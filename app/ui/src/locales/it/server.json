@@ -1874,6 +1874,13 @@
     "fenceMissing": "Impossibile mettere il recinto del gioco sulla macchina ({{reason}}), quindi nella cartella del server non è stato fatto niente. Riprova.",
     "unclearAnswer": "La risposta della macchina non era chiara. Riprova."
   },
+  "gamevideo": {
+    "badSize": "Scegli una risoluzione dall'elenco.",
+    "couldntSave": "Impossibile salvare la risoluzione ({{reason}}).",
+    "macInGame": "Su Mac, cambia la risoluzione nel gioco, in Opzioni › Video.",
+    "nextStart": "Salvata. Il gioco è aperto, quindi la prossima volta si avvia a {{w}} × {{h}}.",
+    "saved": "Salvata. La prossima volta il gioco si avvia a {{w}} × {{h}}."
+  },
   "goldsrc": {
     "sprwrite": {
       "addPicture": "Aggiungi un'immagine.",
@@ -2817,9 +2824,13 @@
       "crashedAtStart": "llama-server è andato in crash all'avvio ({{code}}), prima di scrivere qualcosa. Copia la diagnostica dalle Impostazioni per una segnalazione di bug.",
       "downloadIsntFileLoner": "Il download di {{what}} non è il file che Loner-Strike si aspetta (è cambiato alla fonte), quindi non è stato tenuto.",
       "filesMissing": "llama-server non è riuscito ad avviarsi: uno dei suoi file manca o è danneggiato ({{code}}). Potrebbe averlo rimosso un antivirus: rimuovi il modello della Conversazione IA e scaricalo di nuovo.",
+      "killedOutOfMemory": "llama-server è stato fermato dal sistema ({{code}}), molto probabilmente perché il computer ha esaurito la memoria. Chiudi altri programmi, o scegli il modello «Leggero».",
       "llamaCppDownloadMissing": "Al download di llama.cpp manca llama-server.",
+      "missingLibrary": "llama-server non è riuscito ad avviarsi: su questo computer manca la libreria di sistema {{lib}}. Installala con il gestore di pacchetti del tuo sistema, poi riattiva Conversazione IA.",
+      "missingLibraryPackage": "llama-server non è riuscito ad avviarsi: su questo computer manca la libreria di sistema {{lib}} (di solito il suo pacchetto si chiama {{package}}). Installala con il gestore di pacchetti del tuo sistema, poi riattiva Conversazione IA.",
       "outOfMemory": "llama-server ha esaurito la memoria ({{code}}). Chiudi altri programmi, o scegli il modello Leggero.",
-      "stoppedUnexpectedly": "llama-server si è fermato inaspettatamente ({{code}})."
+      "stoppedUnexpectedly": "llama-server si è fermato inaspettatamente ({{code}}).",
+      "systemTooOld": "llama-server non è riuscito ad avviarsi: le librerie di sistema di questo computer sono più vecchie di quelle che gli servono ({{version}}). Aggiorna il sistema, poi riattiva Conversazione IA."
     },
     "smarterChatDoesntRun": "La Conversazione IA non gira ancora su questo tipo di computer.",
     "tooSlowSoAWritten": "Troppo lento, quindi verrebbe usata una frase già scritta.",
@@ -4979,6 +4990,24 @@
       "waypointTooBig": "Quel file è troppo grande per essere un file di waypoint (al massimo 2 MB)."
     },
     "internalError": "Qualcosa è andato storto da parte di Loner-Strike.",
+    "jumps": {
+      "findStopped": "La ricerca dei salti si è fermata prima di finire (è scaduto il tempo o un altro lavoro aveva bisogno dello slot).",
+      "findTooBig": "Questo nav è troppo grande o troppo danneggiato per cercarci dei salti.",
+      "why": {
+        "ceiling": "Il salto sbatte contro il soffitto durante il volo e cade corto.",
+        "elsewhere": "Il salto atterra da un'altra parte (un muro lo devia, o va oltre l'atterraggio).",
+        "noLandingArea": "L'atterraggio non è su un'area del nav. Fai finire il collegamento di salto su un'area dove camminano i bot.",
+        "noRoom": "Un giocatore non ci sta nel punto di stacco (c'è di mezzo un muro o un soffitto basso).",
+        "noRunUp": "Non c'è spazio per prendere la rincorsa fino allo stacco: c'è qualcosa dietro, o manca il pavimento.",
+        "noTakeoffArea": "Lo stacco non è su un'area del nav. Fai partire il collegamento di salto da un'area dove camminano i bot.",
+        "nothingUnder": "Lungo il percorso non c'è niente su cui atterrare: il salto cade oltre l'atterraggio.",
+        "sameArea": "Lo stacco e l'atterraggio sono sulla stessa area: i bot ci passano già a piedi.",
+        "tooFar": "Troppo lontano: anche un count jump atterra prima del punto di arrivo.",
+        "tooTight": "Troppo stretto: atterra dalla linea esatta ma non partendo qualche unità di lato, quindi i bot lo mancherebbero.",
+        "unreliable": "Atterra solo {{wins}} volte su 10 quando la rincorsa è un po' sbagliata (ne servono 8).",
+        "walkable": "Il nav collega già quelle due aree, quindi lì il gioco non userebbe un salto."
+      }
+    },
     "mapsource": {
       "couldntMakeTheRemixFolder": "Impossibile creare la cartella del remix ({{reason}}).",
       "couldntSaveTheRemix": "Impossibile salvare il remix ({{reason}}).",
@@ -5040,8 +5069,15 @@
         "markCrouch": "Contrassegnala come «Accovacciati»",
         "removeLink": "Rimuovi il collegamento"
       },
+      "foundJumps": "Trova i salti: {{new}} collegamenti nuovi; {{there}} c'erano già e restano come sono; {{out}} che hai eliminato a mano restano fuori.",
       "hidingSpotsWent_one": "Rimosso {{count}} nascondiglio fuori dalla nuova dimensione.",
       "hidingSpotsWent_other": "Rimossi {{count}} nascondigli fuori dalla nuova dimensione.",
+      "jumpNoShape": "Non è stato possibile leggere la forma della mappa, quindi qui non si possono provare salti.",
+      "jumpPointsOff": "Lo stacco e l'atterraggio devono essere punti dentro la mappa.",
+      "jumpsDropped": "{{dropped}} dei {{had}} collegamenti di salto della mappa non vanno più bene per il nav salvato e sono stati tolti da {{file}} ({{kept}} tenuti). Usa di nuovo Trova i salti per questa mappa per avere collegamenti per le aree cambiate.",
+      "jumpsFull": "Questa mappa ha {{max}} collegamenti di salto, il massimo che il gioco legge.",
+      "jumpsNotSaved": "Il nav è salvato, ma non è stato possibile aggiornare i collegamenti di salto della mappa ({{reason}}): alcuni potrebbero puntare alle aree sbagliate finché non si ritrovano i collegamenti della mappa.",
+      "jumpsRemoved": "Nessuno dei {{had}} collegamenti di salto della mappa va bene per il nav salvato, quindi {{file}} è stato messo da parte ({{file}}.bak). Usa di nuovo Trova i salti per questa mappa.",
       "knowledgeCameIsntNav": "La conoscenza ottenuta non è per questo nav. Riprova.",
       "knowledgeNotSaved": "Impossibile salvare la conoscenza nella cartella maps ({{reason}}).",
       "label": {
@@ -5058,6 +5094,10 @@
         "drop": "Caduta a senso unico da {{first}} a {{second}}",
         "edits_one": "{{count}} modifica",
         "edits_other": "{{count}} modifiche",
+        "jumpAdd": "Aggiungi il collegamento di salto {{from}} → {{to}}",
+        "jumpDelete": "Elimina il collegamento di salto {{from}} → {{to}}",
+        "jumpFind_one": "Trova i salti ({{count}} nuovo)",
+        "jumpFind_other": "Trova i salti ({{count}} nuovi)",
         "link": "Collega {{first}} e {{second}}",
         "markArea": "Segna l'area {{id}}: {{what}}",
         "markAreas_one": "Segna {{count}} area: {{what}}",
@@ -5090,6 +5130,7 @@
       "noAreaNavMay": "In questo nav non c'è l'area {{id}} (potrebbe essere stata eliminata).",
       "noAreaUnderSpawns": "Nessuna area è sotto i punti di spawn di questa mappa, quindi la parte collegata più grande del nav conta come mappa principale.",
       "noFloorFlat": "Impossibile trovare il pavimento sotto, quindi resta piatta all'altezza a cui l'hai disegnata.",
+      "noJumpLink": "Non c'è nessun collegamento di salto dall'area {{from}} alla {{to}} (forse è stato eliminato).",
       "noNav": "Questa mappa non ha ancora un file nav per i bot. Giocala una volta con i bot e il gioco ne crea uno, poi correggilo qui.",
       "noSize": "L'area {{id}} non ha dimensioni",
       "noSizeHint": "I bot non possono stare su un'area senza larghezza. Eliminala.",
@@ -5115,6 +5156,8 @@
         "angles": "Calcolo degli angoli da tenere d'occhio (3 di 4)",
         "cover": "Calcolo delle coperture (2 di 4)",
         "exposure": "Calcolo dell'esposizione (4 di 4)",
+        "findJumps": "Provo i salti su {{map}}",
+        "findJumpsDetail": "{{done}} vuoti provati su {{total}}",
         "loading": "Caricamento della mappa ({{seconds}} s)",
         "prep": "Preparazione di un server nascosto",
         "prepFirst": "Preparazione di un server nascosto (la prima volta scarica il server di Valve, circa 1 GB)",
