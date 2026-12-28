@@ -45,6 +45,7 @@ LIGHT = [(1, 250.0, False, 40.0), (2, 250.0, True, 40.0), (1, 190.0, False, 40.0
 # a pass at 210 for pairs up to 160 above and 600 across, marked 0.26 in the 16th column (the air control doesn't
 # matter here: the flights take no air input)
 SCOUTZ = '--scoutz' in sys.argv
+STRICT = '--lenient' not in sys.argv
 S_KINDS = [(1, 250.0, False, 40.0), (2, 250.0, True, 40.0)]
 # (gravity factor, sv_gravity, kinds, the most a far floor may be above, the most across)
 PASSES = [(1.0, 800.0, KINDS + (Z_SLOW if ZOMBIE else []), 60.0, 300.0)] + ([(0.75, 600.0, LIGHT, 100.0, 300.0), (0.5, 400.0, LIGHT, 100.0, 300.0)] if ZOMBIE else []) \
@@ -357,7 +358,7 @@ def brain_runup(hs, pt, o, yaw, run):
 def brain_fly(hs, hd, b, o0, yaw, speed, duck, land, side=0.0, dyaw=0.0, dspeed=0.0, grav=800.0):
     """cs_bot_ls_jumps.cpp Fly: the flight from the takeoff (a unit under the file's), side units off the line, 0.02 s
     steps, one hull trace a step, ducked from 0.1 s; landed on a floor (normal z 0.7+, falling) in the far area's box
-    (+-8, feet within 24 of its floor) or within 48 of the landing"""
+    (+-8, feet within 24 of its floor); with --lenient also within 48 of the landing (the brain before ls34-jumps 2026-12-27)"""
     y = math.radians(yaw + dyaw)
     dx, dy = math.cos(y), math.sin(y)
     o = [o0[0] - dy * side, o0[1] + dx * side, o0[2] - 1.0]
@@ -379,7 +380,8 @@ def brain_fly(hs, hd, b, o0, yaw, speed, duck, land, side=0.0, dyaw=0.0, dspeed=
             if n[2] >= 0.7 and v[2] <= 0.0:
                 feet = o[2] - (18.0 if ducked else 36.0)
                 inb = b['x0'] - 8 < o[0] < b['x1'] + 8 and b['y0'] - 8 < o[1] < b['y1'] + 8 and abs(feet - area_z(b, o[0], o[1])) < 24
-                return inb or (math.hypot(o[0] - land[0], o[1] - land[1]) < 48 and abs(feet - area_z(b, land[0], land[1])) < 24)
+                # (on the far area only, as the brain now checks: "within 48 of the landing" took flights that came down short)
+                return inb if STRICT else (inb or (math.hypot(o[0] - land[0], o[1] - land[1]) < 48 and abs(feet - area_z(b, land[0], land[1])) < 24))
             back = v[0] * n[0] + v[1] * n[1] + v[2] * n[2]
             v = [v[i] - n[i] * back for i in range(3)]
         t += 0.02
