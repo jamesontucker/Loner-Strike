@@ -184,6 +184,7 @@ new bool:g_ForceJump[33], Float:g_StrafeUntil[33], Float:g_StrafeSign[33]
 // a run-up for a ledge it couldn't jump: back off until then, run at it, jump near the edge
 new Float:g_BackUntil[33], bool:g_RunJump[33], Float:g_TakeOff[33]
 new Float:g_JumpUntil[33], Float:g_NextJump[33], Float:g_WaitUntil[33]
+new Float:g_NoJumpUntil[33]                    // (botnav_no_jump: none of its steering's jumps till then)
 new Float:g_FightRadius[33], bool:g_Released[33], Float:g_ReleaseUntil[33]
 // (a fight its brain can't get anywhere with - the one it sees up on a roof, at the top of a ladder, tucked at the end of
 // a vent: the brain stood there for the rest of the round, 80-150 s, five seekers at once (hns201 sims). Released, the
@@ -447,6 +448,7 @@ public plugin_natives()
 	register_native("botnav_smoke_between", "n_smoke_between")
 	register_native("botnav_set_bhop", "n_set_bhop")
 	register_native("botnav_set_jumps", "n_set_jumps")
+	register_native("botnav_no_jump", "n_no_jump")
 	register_native("botnav_flood_jumps", "n_flood_jumps")
 	register_native("botnav_jump_count", "n_jump_count")
 	register_native("botnav_farthest", "n_farthest")
@@ -3950,7 +3952,7 @@ public fw_postthink(id)
 	// (hopping: on a run, a straight stretch ahead - the waypoint 220+ away and the line to it, and to just past it, clear
 	// of edges - and not on a jump or crouch of the route's own)
 	new Float:hopv = floatsqroot(vel[0] * vel[0] + vel[1] * vel[1])
-	new bool:hop = g_Bhop[id] > 250.0 && (g_Flags[id] & BN_HURRY) && !guarded && len > 220.0 && !g_WpJump[id] && !g_WpDuck[id] && g_WpLad[id] < 0
+	new bool:hop = g_Bhop[id] > 250.0 && (g_Flags[id] & BN_HURRY) && !guarded && now >= g_NoJumpUntil[id] && len > 220.0 && !g_WpJump[id] && !g_WpDuck[id] && g_WpLad[id] < 0
 		&& now >= g_BackUntil[id] && now >= g_StrafeUntil[id]
 	if (pev(id, pev_flags) & FL_ONGROUND)
 	{
@@ -3969,7 +3971,7 @@ public fw_postthink(id)
 		else
 			g_Hopping[id] = false
 		new bool:runup = g_RunJump[id] && now >= g_BackUntil[id] && len < 56.0
-		if (!guarded && now >= g_NextJump[id] && now >= g_BackUntil[id] && (runup || g_ForceJump[id] || (g_WpJump[id] && len < 64.0)))
+		if (!guarded && now >= g_NextJump[id] && now >= g_BackUntil[id] && now >= g_NoJumpUntil[id] && (runup || g_ForceJump[id] || (g_WpJump[id] && len < 64.0)))
 		{
 			// (a player's jump, 268 up, crouched in the air - 18 more under its feet - never more: a run-up's 345 went 11
 			// higher than any crouch-jump gets)
@@ -4797,6 +4799,16 @@ bool:smoke_between(const Float:a[3], const Float:b[3])
 // botnav_set_jumps(id, mode, maxkind, skill): 0 no jump links, 1 every one, 2 only ones its team has seen taken; kinds
 // up to maxkind (1 running jump, 2 duck jump, 3 long jump, 4 count jump); skill 0-3 (a miss now and then below 3,
 // never on a link whose miss could kill)
+// botnav_no_jump(id, Float:secs): no jump or hop of its steering for that long - a mode's own rule that this bot can't
+// make a jump just now (Base Builder: a zombie whose go at a sill didn't come off)
+public n_no_jump(plugin, params)
+{
+	new id = get_param(1)
+	if (1 <= id <= 32)
+		g_NoJumpUntil[id] = get_gametime() + get_param_f(2)
+	return 1
+}
+
 public n_set_jumps(plugin, params)
 {
 	new id = get_param(1)
