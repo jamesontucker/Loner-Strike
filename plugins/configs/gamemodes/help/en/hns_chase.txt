@@ -1,0 +1,8 @@
+HIDE AND SEEK: CHASE
+
+ Terrorists run, jump and boost to stay away; the counter-terrorists
+ chase them with knives. A short hide time, then the chase is on.
+
+ /hnshelp   the mode's own help
+
+/help general  the menu and voting   /help addons  add-ons

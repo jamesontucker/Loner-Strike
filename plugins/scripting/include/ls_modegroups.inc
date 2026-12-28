@@ -15,7 +15,7 @@
 #define LS_GROUP_MORE 8
 stock const LS_GROUP_ID[LS_GROUPS][] = { "classic", "dm", "weapon", "zombies", "survival", "movement", "party", "rpg", "more" };
 
-/* The built-in modes' own groups (as the 34 lines in modes.ini have them) */
+/* The built-in modes' own groups (as the 35 lines in modes.ini have them) */
 stock const LS_GROUP_MODE[][] = {
 	"classic", "match", "practice",
 	"csdm", "csdm_ffa", "gungame", "gungame_team", "gungame_solo",
@@ -23,7 +23,7 @@ stock const LS_GROUP_MODE[][] = {
 	"zombie", "basebuilder", "zp5", "ze",
 	"laststand", "br", "br_duo", "br_squads",
 	"surf", "kreedz", "deathrun", "deathrace", "race",
-	"hns", "paintball", "jailbreak", "fun", "soccerjam",
+	"hns", "hns_chase", "paintball", "jailbreak", "fun", "soccerjam",
 	"war3", "shero"
 };
 stock const LS_GROUP_OF[sizeof LS_GROUP_MODE] = {
@@ -33,7 +33,7 @@ stock const LS_GROUP_OF[sizeof LS_GROUP_MODE] = {
 	3, 3, 3, 3,
 	4, 4, 4, 4,
 	5, 5, 5, 5, 5,
-	6, 6, 6, 6, 6,
+	6, 6, 6, 6, 6, 6,
 	7, 7
 };
 

@@ -522,6 +522,8 @@ mod tests {
         assert_eq!(family_of("br_drops").map(|m| m.len()), Some(3));
         assert_eq!(family_of("ls_ammo_scarce").map(|m| m.len()), Some(3));
         assert_eq!(family_of("ls_squad_ff"), Some(vec!["br_duo".to_string(), "br_squads".to_string()]));
+        // Hide and Seek's rows are Classic's and Chase's
+        assert_eq!(family_of("hns_hidetime"), Some(vec!["hns".to_string(), "hns_chase".to_string()]));
         assert_eq!((row("bb_unlocks").values.as_str(), row("bb_prep_time").values.as_str()), ("0 1 2", "20 30 40 60"));
         assert_eq!(table_choices(row("zp_human_armor_default")).0, "0 100 200");
         assert_eq!(family_of("gm_gg_order").map(|m| m.len()), Some(3));

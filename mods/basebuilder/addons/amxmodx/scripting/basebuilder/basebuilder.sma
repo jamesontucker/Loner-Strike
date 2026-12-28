@@ -435,9 +435,37 @@ public botGiveWeapon(id){
 	if(!is_user_alive(id) || !is_user_bot(id) || get_user_team(id) != USER_HUMAN) return;
 	new minW = clamp(get_pcvar_num(gCvarBotWeaponMin), 0, sizeof(allGuns) - 1);
 	new maxW = clamp(get_pcvar_num(gCvarBotWeaponMax), minW, sizeof(allGuns) - 1);
-	new item = random_num(minW, maxW);
+	// (as players pick for holding a base: what keeps a zombie slowed and off the door - shotguns, the quick-firing
+	// guns - more often than a scope; each hit slows a zombie the same, so it's hits a second that hold it back)
+	new w[TOTALWEAPONS], sum;
+	for(new g = minW; g <= maxW; g++){
+		w[g] = botGunWeight(g);
+		sum += w[g];
+	}
+	new r = random_num(1, max(1, sum)), item = minW;
+	for(new g = minW; g <= maxW; g++){
+		r -= w[g];
+		if(r <= 0){ item = g; break; }
+	}
 	userWeaponSelect[id] = item;
 	giveWeapons(id, item);
+}
+
+// How often a bot picks a gun for holding a base (by allGuns' order): shotguns and the machine gun most, the quick
+// rifles and SMGs next, pistols and the scoped guns least
+botGunWeight(g){
+	switch(g){
+		case 0..5: return 1;		// pistols
+		case 6, 7: return 2;		// Tmp, Mac10
+		case 8, 9: return 3;		// Ump45, Mp5
+		case 10: return 4;		// P90
+		case 11, 12: return 1;		// Scout, Awp
+		case 13: return 5;		// M3
+		case 14: return 6;		// Xm1014
+		case 21, 22: return 1;		// SG550, G3SG1
+		case 23: return 6;		// M249
+	}
+	return 4;				// the rifles
 }
 
 new botTeamTries[33];

@@ -1,0 +1,126 @@
+# navlearn.py <slot> <map> [map...]: pack navs on the PC, the way the nav pack's learn.sh does on the Mac - one bot learns
+# each map in plain Classic (no nav, no map knowledge to start), the map restarts and the brain builds its map knowledge;
+# the .nav and .lsv go to S:\ls-agents\hns201\navout. Own slot (port 27840+slot), -nomaster +sv_lan 1 on 127.0.0.1,
+# below normal, 25 minutes a map at most. Map files come from maps-dl\<map>\x (a GameBanana download, unpacked).
+import sys, os, subprocess, time, glob, shutil, json, re
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import formats  # services/serverlist/formats.py, copied beside this script
+R = r'S:\ls-agents\hns201'
+
+NAME_RE = re.compile(r'^[A-Za-z0-9_-]{1,63}$')
+# (only map assets out of a download; anything that could run - a dll, a plugin, a config - and the whole download is refused)
+ALLOWED = [re.compile(x) for x in (r'^maps/[^/]+\.(bsp|res|txt)$', r'^overviews/[^/]+\.(bmp|tga|txt)$', r'^[^/]+\.wad$',
+           r'^models/(?:[^/]+/)*[^/]+\.mdl$', r'^sprites/(?:[^/]+/)*[^/]+\.spr$', r'^sound/(?:[^/]+/)*[^/]+\.wav$', r'^gfx/env/[^/]+\.(tga|bmp)$')]
+FORBIDDEN_DIRS = ('addons', 'dlls', 'cl_dlls')
+FORBIDDEN_EXT = ('.dll', '.so', '.dylib', '.exe', '.amxx', '.amx', '.sma', '.cfg', '.ini', '.rc', '.bat', '.cmd', '.ps1', '.vbs', '.js', '.py', '.sh', '.com', '.scr', '.msi')
+
+def install(m, C, say=print):
+    """The map's files from its unpacked download (maps-dl\\<m>\\x): map assets only, each checked by the community
+    server's format checks (services/serverlist/formats.py). Returns the map's name as the .bsp has it, or None"""
+    if not NAME_RE.match(m):
+        say(m, 'REFUSED: not a map name'); return None
+    x = os.path.realpath(R + r'\maps-dl\%s\x' % m)
+    files = [os.path.join(dp, f) for dp, dn, fn in os.walk(x) for f in fn]
+    for f in files:
+        parts = [q.lower() for q in os.path.relpath(f, x).replace('\\', '/').split('/')]
+        if any(q in FORBIDDEN_DIRS for q in parts[:-1]) or parts[-1].endswith(FORBIDDEN_EXT) or os.path.islink(f):
+            say(m, 'REFUSED: the download holds', '/'.join(parts)); return None
+    bsps = [f for f in files if os.path.basename(f).lower() == m.lower() + '.bsp']
+    if len(bsps) != 1:
+        say(m, 'REFUSED: %d .bsp named %s' % (len(bsps), m)); return None
+    b = bsps[0]
+    name = os.path.splitext(os.path.basename(b))[0]
+    if not NAME_RE.match(name) or name.lower() != m.lower():
+        say(m, 'REFUSED: bsp name', name); return None
+    par = os.path.dirname(b)
+    root = os.path.dirname(par) if os.path.basename(par).lower() == 'maps' else par
+    croot = os.path.realpath(C)
+    took = 0
+    for src in files:
+        if not os.path.realpath(src).startswith(root + os.sep):
+            continue
+        rel = os.path.relpath(src, root).replace('\\', '/')
+        if src == b:
+            rel = 'maps/' + os.path.basename(b)
+        if not any(a.match(rel.lower()) for a in ALLOWED):
+            continue
+        try:
+            with open(src, 'rb') as fh:
+                formats.check(rel, fh, os.path.getsize(src))
+        except formats.FormatError as e:
+            say(m, 'REFUSED: %s: %s' % (rel, e)); return None
+        dst = os.path.realpath(os.path.join(C, rel))
+        if not dst.startswith(croot + os.sep):
+            say(m, 'REFUSED: outside the game folder', rel); return None
+        if os.path.exists(dst) and src != b:
+            continue
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        shutil.copy(src, dst); took += 1
+    say(m, 'installed', took, 'map files')
+    return name
+
+
+def main():
+    slot = int(sys.argv[1]); maps = sys.argv[2:]
+    D = R + '\\s%d' % slot; C = D + r'\cstrike'; A = C + r'\addons\amxmodx'; G = A + r'\data\gamemodes'; port = 27840 + slot
+    OUT = R + r'\navout'; os.makedirs(OUT, exist_ok=True)
+    log = open(R + r'\navlearn_s%d.out' % slot, 'a')
+    def say(*a):
+        log.write(time.strftime('%H:%M:%S ') + ' '.join(map(str, a)) + '\n'); log.flush()
+    if not os.path.exists(D + r'\.complete'):
+        say('making slot', D)
+        subprocess.run(['robocopy', R + r'\tpl', D, '/E', '/NFL', '/NDL', '/NJH', '/NJS', '/NP', '/R:1', '/W:1'], capture_output=True)
+        open(D + r'\.complete', 'w').write('1')
+    w = lambda p, t: open(p, 'w', newline='\n').write(t)
+
+    for m in maps:
+        name = install(m, C, say)
+        if not name:
+            say(m, 'NO BSP'); continue
+        for ext in ('nav', 'lsv'):
+            for f in glob.glob(C + r'\maps\%s.%s' % (glob.escape(name), ext)):
+                os.remove(f)
+        w(G + r'\current.txt', 'classic\n'); w(G + r'\modestart.txt', 'classic x ok 0\n'); w(A + r'\configs\gamemodes\mappresets.ini', '')
+        for f in ('lastpreset.txt', 'premode.txt', 'crashmap.txt'):
+            if os.path.exists(G + '\\' + f): os.remove(G + '\\' + f)
+        mp = A + r'\configs\gamemodes\classic.plugins.ini'
+        w(A + r'\configs\plugins-gamemode.ini', '; Generated by gamemodes.amxx - edit configs/gamemodes/classic.plugins.ini instead\n' + open(mp, encoding='latin-1').read())
+        w(G + r'\friends.cfg', '// nav batch\nsv_password ""\nsv_lan 1\nbot_join_after_player 0\nbot_quota 1\nmp_timelimit 0\nmp_maxrounds 0\nmp_winlimit 0\ngm_rtv 0\ngm_modevote 0\ngm_modevote_every 0\ngm_empty 0\ngm_churn 0\nmp_roundtime 9\n')
+        w(G + r'\global.cfg', 'bot_quota "1"\ngm_botstyle "1"\n')
+        w(G + r'\lastmap.txt', name + '\n')
+        for f in (D + r'\qconsole.log', C + r'\qconsole.log'):
+            if os.path.exists(f): os.remove(f)
+        si = subprocess.STARTUPINFO(); si.dwFlags = 1; si.wShowWindow = 0
+        p = subprocess.Popen([D + r'\hlds.exe', '-console', '-game', 'cstrike', '-insecure', '-nomaster', '-noipx', '-condebug', '-ip', '127.0.0.1', '-port', str(port),
+                              '+ip', '127.0.0.1', '+sv_lan', '1', '+maxplayers', '4', '+sys_ticrate', '100', '+map', name], cwd=D, startupinfo=si, creationflags=0x4000 | 0x10)
+        say(m, 'as', name, 'pid', p.pid)
+        t0 = time.time(); state = 'timeout'
+        try:
+            while time.time() - t0 < 1500:
+                time.sleep(10)
+                con = ''
+                for f in (D + r'\qconsole.log', C + r'\qconsole.log'):
+                    if os.path.exists(f): con += open(f, encoding='latin-1', errors='replace').read()
+                if ('map knowledge for %s:' % name).lower() in con.lower():
+                    state = 'ok'; time.sleep(3); break
+                if 'FATAL ERROR' in con or 'Host_Error' in con:
+                    state = 'died'; break
+                if p.poll() is not None:
+                    state = 'exited'; break
+        finally:
+            if p.poll() is None:
+                p.terminate(); p.wait(15)
+        got = []
+        for ext in ('nav', 'lsv'):
+            for f in glob.glob(C + r'\maps\%s.%s' % (glob.escape(name), ext)):
+                shutil.copy(f, OUT + '\\' + os.path.basename(f).lower()); got.append('%s %d' % (ext, os.path.getsize(f)))
+        say(m, state, 'after %.0f s' % (time.time() - t0), got, 'bsp', os.path.getsize(C + r'\maps\%s.bsp' % name))
+    say('done')
+
+if __name__ == '__main__':
+    if len(sys.argv) > 2 and sys.argv[1] == '--install':
+        # navlearn.py --install <game folder (cstrike)> <map>...: map assets only, into a template
+        for _m in sys.argv[3:]:
+            install(_m, sys.argv[2])
+    else:
+        main()

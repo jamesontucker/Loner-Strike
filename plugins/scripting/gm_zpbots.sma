@@ -118,6 +118,7 @@ new Trie:g_costs		// ZP 4.3's item prices, read from zombieplague.ini (5.0 says 
 // the first round's start (gm_zpstart)
 new g_pStart, g_pStartDebug
 new Float:g_roundAt		// when this round began (HLTV)
+new Float:g_highRoll[33]	// (this round's roll for the light class on a map whose humans camp high)
 new bool:g_roundOver	// it ended (or the game restarts it)
 new bool:g_hadMode		// this round's game mode started
 new g_stalled			// seconds in a row it has looked stalled
@@ -229,6 +230,8 @@ public ev_new_round()
 		return
 	// (a plugin's ls_mode reset all, or a mode change, turns it off: on again each round)
 	hint("zp on")
+	for (new i = 1; i <= MaxClients; i++)
+		g_highRoll[i] = random_float(0.0, 1.0)
 	for (new id = 1; id <= MaxClients; id++)
 	{
 		g_madness[id] = false
@@ -239,7 +242,102 @@ public ev_new_round()
 
 public ev_round_end()
 {
+	if (!g_roundOver)
+		high_learn()
 	g_roundOver = true
+}
+
+/* ---- where this map's humans camp: high, where no route goes ---- */
+
+// Each second of a running round: the living humans standing where the mesh has no area on their level (a crate top, a
+// ledge - zm_ice_attack3's boxes) against all of them. A round's share is learned per map (data/gm_zpbots_high.ini,
+// 0.8 old 0.2 new); a map whose humans camp high leans its bots toward the light class (Poison/Light: 0.75 gravity, the
+// jumps and boosts up there) at their next pick, as players learn a map
+native botnav_on_mesh(const Float:pos[3])
+new g_highN, g_highAll, Float:g_highShare = -1.0, g_highMap[32]
+
+high_sample()
+{
+	if (g_roundOver || !mode_running() || !LibraryExists("gm_botnav", LibType_Library))
+		return
+	new Float:o[3]
+	for (new j = 1; j <= MaxClients; j++)
+	{
+		if (!is_user_alive(j) || is_zombie(j) || !(pev(j, pev_flags) & FL_ONGROUND))
+			continue
+		pev(j, pev_origin, o)
+		g_highAll++
+		if (!botnav_on_mesh(o))
+			g_highN++
+	}
+}
+
+high_path(path[], len)
+{
+	get_localinfo("amxx_datadir", path, len)
+	add(path, len, "/gm_zpbots_high.ini")
+}
+
+Float:high_share()
+{
+	new map[32]
+	get_mapname(map, charsmax(map))
+	if (g_highShare >= 0.0 && equali(map, g_highMap))
+		return g_highShare
+	copy(g_highMap, charsmax(g_highMap), map)
+	g_highShare = 0.0
+	new path[128], line[96], key[40], val[16]
+	high_path(path, charsmax(path))
+	new f = fopen(path, "rt")
+	if (f)
+	{
+		while (!feof(f))
+		{
+			fgets(f, line, charsmax(line))
+			trim(line)
+			if (parse(line, key, charsmax(key), val, charsmax(val)) == 2 && equali(key, map))
+				g_highShare = floatclamp(str_to_float(val), 0.0, 1.0)
+		}
+		fclose(f)
+	}
+	return g_highShare
+}
+
+high_learn()
+{
+	if (g_highAll < 20)
+	{
+		g_highN = g_highAll = 0
+		return
+	}
+	new Float:round = float(g_highN) / float(g_highAll), Float:old = high_share()
+	g_highShare = old * 0.8 + round * 0.2
+	g_highN = g_highAll = 0
+	// (the file again with this map's line in it)
+	new path[128], tmp[132], line[96], key[40], val[16]
+	high_path(path, charsmax(path))
+	formatex(tmp, charsmax(tmp), "%s.new", path)
+	new out = fopen(tmp, "wt")
+	if (!out)
+		return
+	new f = fopen(path, "rt")
+	if (f)
+	{
+		while (!feof(f))
+		{
+			fgets(f, line, charsmax(line))
+			trim(line)
+			if (parse(line, key, charsmax(key), val, charsmax(val)) == 2 && !equali(key, g_highMap))
+				fprintf(out, "%s %s^n", key, val)
+		}
+		fclose(f)
+	}
+	fprintf(out, "%s %.3f^n", g_highMap, g_highShare)
+	fclose(out)
+	delete_file(path)
+	rename_file(tmp, path, 1)
+	if (get_pcvar_num(g_pDebug))
+		log_amx("zpclass map %s: humans high %.0f%% of the round, learned %.0f%%", g_highMap, round * 100.0, g_highShare * 100.0)
 }
 
 /* ---- the first round's start ---- */
@@ -485,6 +583,7 @@ public sync_all()
 		if (is_user_connected(id))
 			sync(id)
 	sync_last()
+	high_sample()
 	ze_classes()
 }
 
@@ -621,6 +720,13 @@ ze_classes()
 			{
 				kind = 3
 				copy(why, charsmax(why), "up high")
+			}
+			// (a map whose humans camp high: the light one some of the time - as much as they camp high, at most 6 in 10 -
+			// for the jumps and boosts up there; the all-rounder otherwise)
+			else if (high_share() >= 0.15 && g_highRoll[id] < floatmin(0.6, high_share() * 1.5))
+			{
+				kind = 3
+				copy(why, charsmax(why), "map's camps high")
 			}
 			else
 			{

@@ -818,7 +818,7 @@ public plugin_cfg()
 	// (gm_botfun skips the same modes: keep the two lists alike; gamemodes' STEERED_MODES is
 	// these but basebuilder, where gm_botbuild steers the builders only while they build, and fun,
 	// where the brain plays but the map runs on timers - doors, lasers - an idle bot would sit out, and jailbreak, where gm_jail gives the bots their orders)
-	static const NO_IDLE[][] = { "hns", "deathrun", "kreedz", "surf", "soccerjam", "basebuilder", "fun", "race", "deathrace", "jailbreak" }
+	static const NO_IDLE[][] = { "hns", "hns_chase", "deathrun", "kreedz", "surf", "soccerjam", "basebuilder", "fun", "race", "deathrace", "jailbreak" }
 	g_ModeTraits = ls_mode_traits(mode)
 	g_LastStand = bool:equal(mode, "laststand")
 	g_IdleMode = true

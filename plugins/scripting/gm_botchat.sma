@@ -1356,7 +1356,7 @@ public plugin_cfg()
 	if (!file_exists(fmt("maps/%s.nav", map), true))
 		set_task(20.0, "task_nav_hint", TASK_NAV)
 	g_ClassicMode = bool:equal(mode, "classic")
-	static const STEERED[][] = { "hns", "deathrun", "kreedz", "surf", "soccerjam", "zombie", "zp5", "ze", "basebuilder", "race", "deathrace", "jailbreak" }
+	static const STEERED[][] = { "hns", "hns_chase", "deathrun", "kreedz", "surf", "soccerjam", "zombie", "zp5", "ze", "basebuilder", "race", "deathrace", "jailbreak" }
 	for (new i = 0; i < sizeof STEERED; i++)
 		if (equal(mode, STEERED[i]))
 			g_SteeredMode = true
@@ -22476,6 +22476,9 @@ model_mode(out[], len)
 		copy(out, len, "kz")
 	else if (equal(m, "scoutz"))
 		copy(out, len, "awp")
+	// (Hide and Seek: Chase is hns to the model, the score and the round as Classic's)
+	else if (equal(m, "hns_chase"))
+		copy(out, len, "hns")
 	else
 		copy(out, len, m)
 }
@@ -22485,12 +22488,12 @@ model_mode(out[], len)
 // the model guessing, and its lines didn't fit the mode. "" for the CS modes it knows by name
 model_mode_info(out[], len)
 {
-	static const ID[][] = { "war3", "shero", "zombie", "zp5", "ze", "basebuilder", "jailbreak", "deathrun", "hns", "surf", "kreedz",
+	static const ID[][] = { "war3", "shero", "zombie", "zp5", "ze", "basebuilder", "jailbreak", "deathrun", "hns_chase", "hns", "surf", "kreedz",
 		"gungame", "br_duo", "br_squads", "br", "soccerjam", "race", "deathrace", "knife", "grenadewar", "paintball", "awp", "scoutz",
 		"deagle", "pistols", "csdm_ffa", "csdm", "laststand", "fun", "practice" }
 	static const INFO[][] = { "races, skills, items, ultimates, xp", "superheroes with powers, levels, xp", "zombies infect humans, humans survive",
 		"zombie infection, nemesis and survivor", "humans run to the escape, zombies chase", "humans build bases, then zombies come",
-		"prisoners, guards, warden orders, lr", "one sets off traps, the rest run", "ts hide, cts seek with knives",
+		"prisoners, guards, warden orders, lr", "one sets off traps, the rest run", "ts run, cts chase them with knives", "ts hide, cts seek with knives",
 		"surfing ramps, air control, no rounds", "climbing: timer and checkpoints", "a kill moves you up a gun, knife last",
 		"battle royale in pairs, revive your mate", "battle royale in squads of four", "loot, closing zone, last one standing",
 		"knife football, score goals", "race to the finish", "race, crates and death crates", "knives only", "he grenades only",

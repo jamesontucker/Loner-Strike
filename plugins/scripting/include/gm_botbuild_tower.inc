@@ -32,6 +32,9 @@ new g_TwHelper, Float:g_TwHelperAt, g_TwFalls, bool:g_TwOn[33], Float:g_TwOnAt[3
 
 // the round's free blocks, at home
 new g_TwE[MAX_BLK], Float:g_TwSz[MAX_BLK][3], Float:g_TwC[MAX_BLK][3], g_TwN
+// (how far apart a platform's blocks go, each way: their box's size, or for a round block - aztec's barrels, solid in
+// a circle inside their box - its solid's width, so the circles touch and no player's box fits between them)
+new Float:g_TwPit[MAX_BLK][2]
 // (why a place didn't do, for the log: the floor, something in the way, the stair's, its foot, the blocks, the way up)
 new g_TwWhy[6], g_TwKinds, g_TwNeed, g_TwFew
 
@@ -78,10 +81,94 @@ tw_collect()
 			if (g_TwSz[g_TwN][j] < 16.0 || g_TwSz[g_TwN][j] > 200.0)
 				ok = false
 		}
-		if (!ok)
+		if (!ok || !tw_pitch(ent, lo, hi, g_TwPit[g_TwN]) || !tw_standable(ent, lo, hi))
 			continue
 		g_TwE[g_TwN++] = ent
 	}
+}
+
+// Whether a player stands on top of the block across it: his standing box let down on it alone, at its middle and half
+// way to each edge, lands on its top (a ring or an arch - aztec's 130 blocks - dropped him to the floor through its middle)
+bool:tw_standable(ent, const Float:lo[3], const Float:hi[3])
+{
+	new Float:a[3], Float:b[3], Float:f, tr = create_tr2(), bool:ok = true
+	new Float:cx = (lo[0] + hi[0]) * 0.5, Float:cy = (lo[1] + hi[1]) * 0.5
+	new Float:hx = (hi[0] - lo[0]) * 0.25, Float:hy = (hi[1] - lo[1]) * 0.25
+	for (new k = 0; k < 5 && ok; k++)
+	{
+		a[0] = cx + (k == 1 ? hx : k == 2 ? -hx : 0.0)
+		a[1] = cy + (k == 3 ? hy : k == 4 ? -hy : 0.0)
+		a[2] = hi[2] + 40.0
+		b[0] = a[0]; b[1] = a[1]; b[2] = hi[2] + 20.0
+		engfunc(EngFunc_TraceModel, a, b, HULL_HUMAN, ent, tr)
+		get_tr2(tr, TR_flFraction, f)
+		// (the box's feet are 36 under its middle: landing within 10 of the top)
+		ok = f < 1.0 && a[2] - 20.0 * f - 36.0 >= hi[2] - 10.0
+	}
+	free_tr2(tr)
+	return ok
+}
+
+// A block's solid width each way, down its whole height (9 by 9 lines through it): its box's size for a box, less for a
+// barrel. false: next to nothing solid in it
+bool:tw_pitch(ent, const Float:lo[3], const Float:hi[3], Float:pit[2])
+{
+	new Float:a[3], Float:b[3], Float:f, tr = create_tr2(), bool:col[9][9], hits
+	for (new gx = 0; gx < 9; gx++)
+		for (new gy = 0; gy < 9; gy++)
+		{
+			// (3 in from the engine's box, which is a unit bigger than the block each way: a box's own edge is solid)
+			a[0] = lo[0] + 3.0 + (hi[0] - lo[0] - 6.0) * gx / 8.0
+			a[1] = lo[1] + 3.0 + (hi[1] - lo[1] - 6.0) * gy / 8.0
+			a[2] = hi[2] + 4.0
+			b[0] = a[0]; b[1] = a[1]; b[2] = lo[2] - 4.0
+			engfunc(EngFunc_TraceModel, a, b, HULL_POINT, ent, tr)
+			get_tr2(tr, TR_flFraction, f)
+			col[gx][gy] = f < 1.0
+			if (col[gx][gy])
+				hits++
+		}
+	free_tr2(tr)
+	if (hits < 9)
+		return false
+	// (the solid's width through the middle row and column, a grid step either side short of nothing)
+	for (new ax = 0; ax < 2; ax++)
+	{
+		new first = -1, last = -1
+		for (new g = 0; g < 9; g++)
+			if (ax == 0 ? col[g][4] : col[4][g])
+			{
+				if (first < 0)
+					first = g
+				last = g
+			}
+		// (each solid line stands for its grid step's width: all nine, the block's own size)
+		new Float:size = hi[ax] - lo[ax] - 2.0, Float:step = (hi[ax] - lo[ax] - 6.0) / 8.0
+		pit[ax] = first < 0 ? size : floatmin(size, (last - first + 1) * step + 4.0)
+	}
+	return true
+}
+
+// Whether a block is solid right across its top - a box, as a tower's blocks must be. aztec's chamfered and odd-shaped
+// blocks fill their engine box in places only: towers of them had a third of the top with nothing under a builder's
+// feet, and builders fell through them to the floor inside (lines down onto them: 1 in 25 hit some, 10-14 others)
+stock bool:tw_full(ent, const Float:lo[3], const Float:hi[3])
+{
+	new hits, Float:a[3], Float:b[3], Float:f, tr = create_tr2()
+	for (new gx = 0; gx < 5; gx++)
+		for (new gy = 0; gy < 5; gy++)
+		{
+			a[0] = lo[0] + 3.0 + (hi[0] - lo[0] - 6.0) * gx / 4.0
+			a[1] = lo[1] + 3.0 + (hi[1] - lo[1] - 6.0) * gy / 4.0
+			a[2] = hi[2] + 8.0
+			b[0] = a[0]; b[1] = a[1]; b[2] = hi[2] - 6.0
+			engfunc(EngFunc_TraceModel, a, b, HULL_POINT, ent, tr)
+			get_tr2(tr, TR_flFraction, f)
+			if (f < 1.0)
+				hits++
+		}
+	free_tr2(tr)
+	return hits >= 23
 }
 
 bool:tw_same(a, b)
@@ -89,7 +176,7 @@ bool:tw_same(a, b)
 	for (new j = 0; j < 3; j++)
 		if (floatabs(g_TwSz[a][j] - g_TwSz[b][j]) > 3.0)
 			return false
-	return true
+	return floatabs(g_TwPit[a][0] - g_TwPit[b][0]) <= 6.0 && floatabs(g_TwPit[a][1] - g_TwPit[b][1]) <= 6.0
 }
 
 // How many free blocks are like block a (taken ones aside)
@@ -128,22 +215,46 @@ bool:tw_clear(const Float:lo[3], const Float:hi[3])
 }
 
 // The floor under a box's footprint is level at z (each corner and the middle within 6)
-bool:tw_floor(const Float:lo[3], const Float:hi[3], Float:z)
+bool:tw_floor(const Float:lo[3], const Float:hi[3], &Float:z, bool:adjust = false)
 {
 	new Float:a[3], Float:b[3], Float:f
+	// (the platform: built from the highest of its floor's corners, 40 over to 80 under the base's)
+	if (adjust)
+	{
+		new Float:top = -99999.0
+		for (new c = 0; c < 5; c++)
+		{
+			a[0] = c == 4 ? (lo[0] + hi[0]) * 0.5 : (c & 1) ? hi[0] - 4.0 : lo[0] + 4.0
+			a[1] = c == 4 ? (lo[1] + hi[1]) * 0.5 : (c & 2) ? hi[1] - 4.0 : lo[1] + 4.0
+			a[2] = z + 40.0
+			vec_copy(a, b)
+			b[2] = z - 80.0
+			engfunc(EngFunc_TraceLine, a, b, IGNORE_MONSTERS, 0, 0)
+			get_tr2(0, TR_flFraction, f)
+			if (f < 1.0 && !get_tr2(0, TR_StartSolid))
+				top = floatmax(top, a[2] - 120.0 * f)
+		}
+		// (a floor a little off the base's: inferno's bases are on streets that rise and fall - the way up is checked
+		// from where the builders are, tw_path_ok)
+		if (top > -99999.0)
+			z = top
+	}
 	for (new c = 0; c < 5; c++)
 	{
 		a[0] = c == 4 ? (lo[0] + hi[0]) * 0.5 : (c & 1) ? hi[0] - 4.0 : lo[0] + 4.0
 		a[1] = c == 4 ? (lo[1] + hi[1]) * 0.5 : (c & 2) ? hi[1] - 4.0 : lo[1] + 4.0
 		a[2] = z + 30.0
 		vec_copy(a, b)
-		b[2] = z - 30.0
+		b[2] = z - 60.0
 		engfunc(EngFunc_TraceLine, a, b, IGNORE_MONSTERS, 0, 0)
 		get_tr2(0, TR_flFraction, f)
-		if (f >= 1.0 || floatabs(a[2] - 60.0 * f - z) > 6.0)
+		// (a little lower is all right - blocks stay where they're put, and the stair's first step is that much higher: still
+		// a jump; higher, the bottom blocks would be in the floor. inferno's streets were 7 off level everywhere)
+		new Float:dz = a[2] - 90.0 * f - z
+		if (f >= 1.0 || dz > 6.0 || dz < -36.0)
 		{
 			if (!g_TwWhy[0] && !g_TwWhy[1])
-				log_amx("[botbuild] tower floor: at %.0f %.0f the floor is %.0f, not %.0f (%s)", a[0], a[1], a[2] - 60.0 * f, z, f >= 1.0 ? "none within 30" : get_tr2(0, TR_StartSolid) ? "started in something" : "another height")
+				log_amx("[botbuild] tower floor: at %.0f %.0f the floor is %.0f, not %.0f (%s)", a[0], a[1], a[2] - 90.0 * f, z, f >= 1.0 ? "none within 60" : get_tr2(0, TR_StartSolid) ? "started in something" : "another height")
 			return false
 		}
 	}
@@ -280,7 +391,7 @@ tw_plan(const ks[], nk, nb)
 		if (seen)
 			continue
 		static bool:none[MAX_BLK]
-		n += formatex(txt[n], charsmax(txt) - n, " %.0fx%.0fx%.0f:%d", g_TwSz[p][0], g_TwSz[p][1], g_TwSz[p][2], tw_count(p, none))
+		n += formatex(txt[n], charsmax(txt) - n, " %.0fx%.0fx%.0f(%.0fx%.0f):%d", g_TwSz[p][0], g_TwSz[p][1], g_TwSz[p][2], g_TwPit[p][0], g_TwPit[p][1], tw_count(p, none))
 	}
 	log_amx("[botbuild] no tower: free kinds%s", txt)
 	if (g_TwOwnedEnt)
@@ -307,7 +418,7 @@ bool:tw_plan_side(k, Float:side)
 		new Float:top = layers * g_TwSz[p][2]
 		if (top > TW_TOP_HI)
 			continue
-		new cols = floatround(side / g_TwSz[p][0], floatround_ceil), rows = floatround(side / g_TwSz[p][1], floatround_ceil)
+		new cols = floatround(side / g_TwPit[p][0], floatround_ceil), rows = floatround(side / g_TwPit[p][1], floatround_ceil)
 		new need = cols * rows * layers
 		if (need > TW_MAXB - 3 || need > g_TwN)
 			continue
@@ -322,6 +433,11 @@ bool:tw_plan_side(k, Float:side)
 			if (seen2 || g_TwSz[s][2] > TW_RISE || g_TwSz[s][2] < 16.0 || g_TwSz[s][0] < 32.0 || g_TwSz[s][1] < 32.0 || g_TwSz[s][0] > 96.0 || g_TwSz[s][1] > 96.0)
 				continue
 			new steps = floatround(top / g_TwSz[s][2], floatround_ceil) - 1
+			// (a stair one step taller than the top when that overtops it by a little: off its last step onto the top is a
+			// step down, no jump. The last jump up onto a top - 28 onto aztec's chamfered 130s - from a tread with no
+			// room for a run was missed 49 times in 58, nobody shooting)
+			if (steps >= 1 && (steps + 1) * g_TwSz[s][2] - top <= 12.0)
+				steps++
 			if (steps < 1 || top - steps * g_TwSz[s][2] > TW_RISE)
 				continue
 			new sneed = steps * (steps + 1) / 2
@@ -348,15 +464,17 @@ bool:tw_try(k, p, s, cols, rows, layers, steps, Float:z, Float:ox, Float:oy, idx
 {
 	new Float:dx = float(idx), Float:dy = float(idy)
 	new i = TW_I, Float:lo[3], Float:hi[3], Float:c[3]
-	new Float:w = cols * g_TwSz[p][0], Float:l = rows * g_TwSz[p][1], Float:top = layers * g_TwSz[p][2]
+	new Float:w = cols * g_TwPit[p][0], Float:l = rows * g_TwPit[p][1], Float:top = layers * g_TwSz[p][2]
 	new Float:cx = g_Center[k][0] + ox, Float:cy = g_Center[k][1] + oy
 	lo[0] = cx - w * 0.5; lo[1] = cy - l * 0.5; lo[2] = z
 	hi[0] = cx + w * 0.5; hi[1] = cy + l * 0.5; hi[2] = z + top + 80.0
-	if (!tw_floor(lo, hi, z))
+	if (!tw_floor(lo, hi, z, true))
 	{
 		g_TwWhy[0]++
 		return false
 	}
+	lo[2] = z
+	hi[2] = z + top + 80.0
 	if (!tw_clear(lo, hi))
 	{
 		g_TwWhy[1]++
@@ -364,6 +482,14 @@ bool:tw_try(k, p, s, cols, rows, layers, steps, Float:z, Float:ox, Float:oy, idx
 	}
 	// the stair: one block wide, out from the middle of a side, the highest next to the platform
 	new Float:sl = idx ? g_TwSz[s][0] : g_TwSz[s][1], Float:sw = idx ? g_TwSz[s][1] : g_TwSz[s][0], Float:sh = g_TwSz[s][2]
+	// (a step over a plain jump's worth - a crouch-jump's - wants a tread a run fits on: on street's 56 crates a crate's
+	// length long, builders stood at the top's face and jumped from a stand, 60 up, and came back down. People build such a
+	// stair with long treads, or lower steps)
+	if ((sh > 46.0 || top - steps * sh > 46.0) && sl < 64.0)
+	{
+		g_TwWhy[5]++
+		return false
+	}
 	new Float:edge = idx ? w * 0.5 : l * 0.5
 	new Float:slo[3], Float:shi[3]
 	for (new j = 1; j <= steps; j++)
@@ -394,8 +520,8 @@ bool:tw_try(k, p, s, cols, rows, layers, steps, Float:z, Float:ox, Float:oy, idx
 		for (new a = 0; a < cols; a++)
 			for (new b = 0; b < rows; b++)
 			{
-				c[0] = lo[0] + (a + 0.5) * g_TwSz[p][0]
-				c[1] = lo[1] + (b + 0.5) * g_TwSz[p][1]
+				c[0] = lo[0] + (a + 0.5) * g_TwPit[p][0]
+				c[1] = lo[1] + (b + 0.5) * g_TwPit[p][1]
 				c[2] = z + (L + 0.5) * g_TwSz[p][2]
 				if (!tw_put(i, p, taken, c))
 				{
@@ -432,7 +558,10 @@ bool:tw_try(k, p, s, cols, rows, layers, steps, Float:z, Float:ox, Float:oy, idx
 	}
 	vec_copy(b, a)
 	b[0] = cx + dx * (edge - 26.0); b[1] = cy + dy * (edge - 26.0)
-	tw_jump(i, a, b, feet, z + top)
+	if (feet >= z + top - 1.0)
+		tw_walk(i, a, b, z + top)
+	else
+		tw_jump(i, a, b, feet, z + top)
 	// (a step in from the edge and no further: from there each goes to its own spot on top, tw_cells)
 	vec_copy(b, a)
 	b[0] = cx + dx * (edge - 40.0); b[1] = cy + dy * (edge - 40.0)
@@ -449,8 +578,12 @@ bool:tw_try(k, p, s, cols, rows, layers, steps, Float:z, Float:ox, Float:oy, idx
 	g_SbGone[i] = g_SbPlay[i] = false
 	g_SbIn[i][0] = cx; g_SbIn[i][1] = cy; g_SbIn[i][2] = z + top
 	g_SbRoom[i] = true
-	g_SbLo[i][0] = lo[0] + 6.0; g_SbLo[i][1] = lo[1] + 6.0; g_SbLo[i][2] = z + top - 24.0
-	g_SbHi[i][0] = hi[0] - 6.0; g_SbHi[i][1] = hi[1] - 6.0; g_SbHi[i][2] = z + top + 60.0
+	// (on top is anywhere a player stands on it - his middle up to half his width past its edge: one at the stair's head, on
+	// the top's edge, was "out", sent round again, and walked off)
+	// (and only on its level: a player's middle stood on the top is 18 over it crouched, 36 standing - from 24 under it the
+	// stair's last step, beside the top, counted as on it once the edge did)
+	g_SbLo[i][0] = lo[0] - 10.0; g_SbLo[i][1] = lo[1] - 10.0; g_SbLo[i][2] = z + top + 10.0
+	g_SbHi[i][0] = hi[0] + 10.0; g_SbHi[i][1] = hi[1] + 10.0; g_SbHi[i][2] = z + top + 60.0
 	g_SbWayN[i] = 0
 	g_SbOpN[i] = 1
 	g_SbOp[i][0][0] = cx + dx * edge; g_SbOp[i][0][1] = cy + dy * edge; g_SbOp[i][0][2] = z + top
@@ -501,8 +634,13 @@ tw_boost_plan(Float:cx, Float:cy, Float:w, Float:l, Float:z, Float:top, sdx, sdy
 		tw_walk(i, a, b, z)
 		vec_copy(b, a)
 		b[0] = at[0]; b[1] = at[1]
-		// (its head: 72 up, as a person stands on another's)
-		tw_jump(i, a, b, z, z + 72.0)
+		// (onto its head while it's crouched, 36 up - no jump reaches a standing player's head; then it stands, 72 up,
+		// as people boost: sb_rp_keys waits on it for that, tw_helper_cmd stands it up)
+		tw_jump(i, a, b, z, z + 36.0)
+		new Float:up[3]
+		vec_copy(b, up)
+		up[2] = z + 72.0 + 36.5
+		tw_add(i, up, 2)
 		vec_copy(b, a)
 		b[0] = cx + fx * (edge - 26.0); b[1] = cy + fy * (edge - 26.0)
 		tw_jump(i, a, b, z + 72.0, z + top)
@@ -578,9 +716,14 @@ tw_tick(Float:now)
 	pev(g_TwHelper, pev_origin, p)
 	new Float:v[3]
 	pev(g_TwHelper, pev_velocity, v)
-	if (dist2d(p, g_TwBoost) > 14.0 || !(pev(g_TwHelper, pev_flags) & FL_ONGROUND) || (pev(g_TwHelper, pev_flags) & FL_DUCKING)
+	if (dist2d(p, g_TwBoost) > 14.0 || !(pev(g_TwHelper, pev_flags) & FL_ONGROUND) || !(pev(g_TwHelper, pev_flags) & FL_DUCKING)
 		|| floatsqroot(v[0] * v[0] + v[1] * v[1]) > 30.0)
+	{
+		if (get_pcvar_num(g_pDebug) >= 2)
+			dbg("tower: helper %d not ready: %.0f from its spot, ground %d, ducked %d, speed %.0f", g_TwHelper, dist2d(p, g_TwBoost), (pev(g_TwHelper, pev_flags) & FL_ONGROUND) != 0,
+				(pev(g_TwHelper, pev_flags) & FL_DUCKING) != 0, floatsqroot(v[0] * v[0] + v[1] * v[1]))
 		return
+	}
 	// (a climber: another zombie close by, its turn)
 	if (sb_taken(g_TwSlot))
 		return
@@ -683,21 +826,7 @@ tw_falls(Float:now)
 // sb_replay on another of the slot's ways (the boost's)
 tw_replay(id, s, i, chance)
 {
-	botnav_stop(id)
-	g_RpBase[id] = i
-	g_RpSlot[id] = s
-	g_RpAt[id] = get_gametime() + 0.25
-	g_RpMiss[id] = -1
-	g_RpLag[id] = g_RpTick[id] = 0.0
-	if (random_num(1, 100) > chance)
-	{
-		new air[SB_PATH], n
-		for (new w = 1; w < g_SbPN[i] - 8; w++)
-			if (!(g_SbPF[i][w] & 2))
-				air[n++] = w
-		g_RpMiss[id] = n ? air[random(n / 4 + 1)] : g_SbPN[i] / 2
-	}
-	pev(id, pev_gravity, g_RpGrav[id])
+	sb_rp_start(id, s, i, chance)
 	g_RpTries[s][0]++
 }
 
@@ -712,12 +841,8 @@ tw_hold()
 		if (!is_user_alive(id) || !human_bot(id) || g_BotBase[id] != g_TwSlot || g_RpBase[id] >= 0)
 		{
 			seen[id] = false
-			tw_solid(id, true)
 			continue
 		}
-		// (before the zombies come, only the ones at their spots are solid: one on its way, up the stair or
-		// across the top, walked into a held one and the brain set the held one aside - off the edge)
-		tw_solid(id, !(bb_build() || bb_prep()) || (botnav_status(id) == BN_HOLD && !tw_crowded(id, p)))
 		pev(id, pev_origin, p)
 		// (the log: put somewhere else in a tick, not walked - the brain's "out of a stack", a teleport)
 		if (seen[id] && sb_in(TW_I, last[id]) && get_distance_f(p, last[id]) > 40.0)
@@ -752,6 +877,17 @@ tw_hold()
 			continue
 		}
 		g_TwWalk[id] = false
+		// (never held in the stair head's lane - the next one up jumped into it and stopped on the top step, 9 times in 10
+		// rounds: another spot, and the time to walk to it)
+		if (tw_in_lane(p) && g_TwRetry[id] < 6)
+		{
+			g_TwRetry[id]++
+			g_TwCellOf[id] = -1
+			g_TwWalkUntil[id] = get_gametime() + 3.0
+			if (botnav_status(id) == BN_HOLD)
+				botnav_stop(id)
+			continue
+		}
 		if (botnav_status(id) != BN_HOLD)
 		{
 			// (not held on top of another: two held in one place, the brain set one aside, off the edge - its walk
@@ -763,9 +899,18 @@ tw_hold()
 				continue
 			}
 			botnav_hold(id, 0)
-			tw_solid(id, !(bb_build() || bb_prep()) || !tw_crowded(id, p))
 		}
 	}
+}
+
+// Within 40 of the stair's last stretch on top - its head, where the next one up comes over the edge
+bool:tw_in_lane(const Float:p[3])
+{
+	new n = g_SbPN[TW_I]
+	for (new w = max(0, n - 16); w < n; w++)
+		if (dist2d(p, g_SbP[TW_I][w]) < 40.0 && g_SbP[TW_I][w][2] > g_TwTop - 40.0)
+			return true
+	return false
 }
 
 // Somebody else stands where this one is
@@ -782,17 +927,6 @@ bool:tw_crowded(id, const Float:p[3])
 	return false
 }
 
-// Not solid for the others for a while (set back by the same, and at the round's end)
-tw_solid(id, bool:on)
-{
-	static bool:off[33]
-	if (on == !off[id])
-		return
-	off[id] = !on
-	if (is_user_alive(id))
-		set_pev(id, pev_solid, on ? SOLID_SLIDEBOX : SOLID_NOT)
-}
-
 // The spots on top: a grid a player's room apart, 20 in from the edges, none where the way comes up
 tw_cells(i, const Float:land[3])
 {
@@ -803,13 +937,24 @@ tw_cells(i, const Float:land[3])
 		{
 			new Float:c[3]
 			c[0] = x; c[1] = y; c[2] = g_TwTop
-			if (dist2d(c, land) < 26.0)
+			// (none in the stair head's lane: the next one up jumps through there)
+			if (dist2d(c, land) < 26.0 || tw_in_lane(c))
 				continue
 			vec_copy(c, g_TwCell[g_TwCellN++])
 		}
 }
 
 // A builder's spot on top (-1: none left): its own, else the nearest nobody has
+// Its spot on the tower's top (false none): where to walk to once it's up
+bool:tw_cell_spot(id, const Float:p[3], Float:out[3])
+{
+	new c = tw_cell(id, p)
+	if (c < 0)
+		return false
+	vec_copy(g_TwCell[c], out)
+	return true
+}
+
 tw_cell(id, const Float:p[3])
 {
 	if (g_TwCellOf[id] >= 0)
@@ -861,6 +1006,24 @@ bool:tw_cmd(id, uc)
 	va[1] = floatatan2(g_TwCell[c][1] - me[1], g_TwCell[c][0] - me[0], degrees)
 	set_uc(uc, UC_ViewAngles, va)
 	new Float:d = dist2d(me, g_TwCell[c])
+	// (no walking into a hole in the top - a block short of it: another spot)
+	new Float:a[3], Float:b[3], Float:f
+	a[0] = me[0] + floatcos(va[1], degrees) * 24.0
+	a[1] = me[1] + floatsin(va[1], degrees) * 24.0
+	a[2] = me[2]
+	vec_copy(a, b)
+	b[2] -= 60.0
+	engfunc(EngFunc_TraceHull, a, b, IGNORE_MONSTERS, HULL_HEAD, id, 0)
+	get_tr2(0, TR_flFraction, f)
+	if (!get_tr2(0, TR_StartSolid) && (f >= 1.0 || f * 60.0 > ((pev(id, pev_flags) & FL_DUCKING) ? 0.0 : 18.0) + 16.0))
+	{
+		g_TwCellOf[id] = -1
+		g_TwWalk[id] = false
+		set_uc(uc, UC_ForwardMove, 0.0)
+		set_uc(uc, UC_SideMove, 0.0)
+		set_uc(uc, UC_Buttons, get_uc(uc, UC_Buttons) & ~(IN_JUMP | IN_FORWARD | IN_BACK | IN_MOVELEFT | IN_MOVERIGHT | IN_DUCK))
+		return true
+	}
 	set_uc(uc, UC_ForwardMove, d > 24.0 ? 150.0 : 70.0)
 	set_uc(uc, UC_SideMove, 0.0)
 	set_uc(uc, UC_Buttons, (get_uc(uc, UC_Buttons) & ~(IN_JUMP | IN_BACK | IN_MOVELEFT | IN_MOVERIGHT | IN_DUCK)) | IN_FORWARD)
@@ -874,40 +1037,73 @@ bool:tw_on(id)
 	return g_TwSlot >= 0 && sb_in(TW_I, p)
 }
 
-// last_resort's part for a tower: onto a spot on top nobody has, clear (false: none)
-bool:tw_put_on(id)
-{
-	new Float:p[3]
-	g_TwCellOf[id] = -1
-	for (new c = 0; c < g_TwCellN; c++)
-	{
-		new bool:had
-		for (new o = 1; o <= MaxClients && !had; o++)
-		{
-			if (o == id || !is_user_alive(o))
-				continue
-			pev(o, pev_origin, p)
-			had = g_TwCellOf[o] == c || dist2d(p, g_TwCell[c]) < 30.0
-		}
-		if (had || !tw_floored(c))
-			continue
-		vec_copy(g_TwCell[c], p)
-		p[2] = g_TwTop + 37.0
-		engfunc(EngFunc_TraceHull, p, p, DONT_IGNORE_MONSTERS, HULL_HUMAN, id, 0)
-		if (get_tr2(0, TR_StartSolid) || get_tr2(0, TR_AllSolid))
-			continue
-		set_pev(id, pev_origin, p)
-		set_pev(id, pev_velocity, Float:{ 0.0, 0.0, 0.0 })
-		g_TwCellOf[id] = c
-		g_PutIn[id] = true
-		g_LastResort++
-		log_amx("[botbuild] last resort: builder %d put on the tower at its spot %d", id, c)
-		return true
-	}
-	return false
-}
 
 // A spot on top with the top under it (a tower not finished in the build time has holes: one held over one fell through)
+// (correctness log at the release) How much of the tower's top has no floor: of its spots, the ones a block short under
+tw_holes_note()
+{
+	if (g_TwSlot < 0 || !g_TwCellN)
+		return
+	new holes, unplaced, i = sb_idx(g_TwSlot), msg[400], len
+	for (new c = 0; c < g_TwCellN; c++)
+		if (!tw_floored(c))
+		{
+			holes++
+			if (len < 340)
+			{
+				// (what's under it: the height a hull dropped from the top comes to)
+				new Float:a[3], Float:b[3], Float:f
+				vec_copy(g_TwCell[c], a)
+				a[2] = g_TwTop + 37.0
+				vec_copy(a, b)
+				b[2] -= 400.0
+				engfunc(EngFunc_TraceHull, a, b, IGNORE_MONSTERS, HULL_HUMAN, 0, 0)
+				get_tr2(0, TR_flFraction, f)
+				new hh = get_tr2(0, TR_pHit), Float:lf
+				b[2] = g_TwTop - 20.0
+				a[2] = g_TwTop + 10.0
+				engfunc(EngFunc_TraceLine, a, b, IGNORE_MONSTERS, 0, 0)
+				get_tr2(0, TR_flFraction, lf)
+				len += formatex(msg[len], charsmax(msg) - len, " %.0f,%.0f%s%.0f[%d]L%.0f[%d]", g_TwCell[c][0], g_TwCell[c][1],
+					get_tr2(0, TR_StartSolid) ? "(in solid)" : ":", 400.0 * f - 1.0, hh, 30.0 * lf, get_tr2(0, TR_pHit))
+			}
+		}
+	new bl[700], bn
+	for (new t = 0; i >= 0 && t < g_SbBN[i]; t++)
+	{
+		if (!sb_placed(g_TwSlot, t))
+			unplaced++
+		new b = g_SbB[g_TwSlot][t]
+		if (holes && b >= 0 && pev_valid(g_BEnt[b]) && g_SbAt[i][t][2] > g_TwTop - 70.0 && bn < 660)
+		{
+			new Float:lo[3], Float:hi[3], e = g_BEnt[b]
+			pev(e, pev_absmin, lo)
+			pev(e, pev_absmax, hi)
+			// (lines down over it, 5 by 5: how many hit it, how many anything)
+			new hitIt, hitAny, Float:la[3], Float:lb[3], Float:lf
+			for (new gx = 0; gx < 5; gx++)
+				for (new gy = 0; gy < 5; gy++)
+				{
+					la[0] = lo[0] + 6.0 + (hi[0] - lo[0] - 12.0) * gx / 4.0
+					la[1] = lo[1] + 6.0 + (hi[1] - lo[1] - 12.0) * gy / 4.0
+					la[2] = hi[2] + 8.0
+					lb[0] = la[0]; lb[1] = la[1]; lb[2] = hi[2] - 12.0
+					engfunc(EngFunc_TraceLine, la, lb, IGNORE_MONSTERS, 0, 0)
+					get_tr2(0, TR_flFraction, lf)
+					if (lf < 1.0)
+						hitAny++
+					if (get_tr2(0, TR_pHit) == e)
+						hitIt++
+				}
+			bn += formatex(bl[bn], charsmax(bl) - bn, " %d:%.0f,%.0f-%.0f,%.0f@%.0f s%d h%d/%d", e, lo[0], lo[1], hi[0], hi[1], hi[2], pev(e, pev_solid), hitIt, hitAny)
+		}
+	}
+	if (holes)
+		log_amx("[botbuild] tower top blocks (absmin-absmax xy @ top z, solid):%s", bl)
+	log_amx("[botbuild] tower top: %d of %d spots with no floor under them, %d of %d blocks not in place; top %.0f, box %.0f %.0f - %.0f %.0f; holes (drop):%s",
+		holes, g_TwCellN, unplaced, i >= 0 ? g_SbBN[i] : 0, g_TwTop, g_SbLo[i][0], g_SbLo[i][1], g_SbHi[i][0], g_SbHi[i][1], msg)
+}
+
 bool:tw_floored(c)
 {
 	new Float:a[3], Float:b[3], Float:f
@@ -934,6 +1130,42 @@ bool:tw_slot(s)
 
 // A zombie up on the tower goes for the nearest builder there itself: the brain's hunt has no mesh up there, and walked
 // it off the edge to the floor under the builders (aztec: zombies on top 17 times in 6 rounds, not one tower fell)
+// The zombie standing for a boost: crouched at its spot till one is on its head, then up (it lifts him), as people boost
+bool:tw_helper_cmd(id, uc)
+{
+	if (id != g_TwHelper || g_TwSlot < 0 || !bb_game() || !(pev(id, pev_flags) & FL_ONGROUND))
+		return false
+	new Float:p[3]
+	pev(id, pev_origin, p)
+	new Float:d = dist2d(p, g_TwBoost)
+	if (d > 140.0)
+		return false
+	new bool:on
+	for (new c = 1; c <= MaxClients && !on; c++)
+		on = c != id && is_user_alive(c) && g_RpBase[c] == TW_B && pev(c, pev_groundentity) == id
+	new b = get_uc(uc, UC_Buttons) & ~(IN_DUCK | IN_JUMP | IN_FORWARD | IN_BACK | IN_MOVELEFT | IN_MOVERIGHT | IN_ATTACK | IN_ATTACK2)
+	// (the last of the way to its spot by its own keys, slower as it comes: the brain's hold stopped it 50 short, where the
+	// way up doesn't go)
+	new Float:fwd = 0.0
+	if (d > 4.0 && !on)
+	{
+		new Float:va[3]
+		get_uc(uc, UC_ViewAngles, va)
+		va[0] = 0.0
+		va[1] = floatatan2(g_TwBoost[1] - p[1], g_TwBoost[0] - p[0], degrees)
+		set_uc(uc, UC_ViewAngles, va)
+		set_pev(id, pev_v_angle, va)
+		set_pev(id, pev_angles, va)
+		fwd = floatclamp(d * 6.0, 40.0, 250.0)
+		b |= IN_FORWARD
+	}
+	set_uc(uc, UC_ForwardMove, fwd)
+	set_uc(uc, UC_SideMove, 0.0)
+	// (crouched once it's there, till someone's on its head)
+	set_uc(uc, UC_Buttons, on || d > 12.0 ? b : (b | IN_DUCK))
+	return true
+}
+
 bool:tw_zcmd(id, uc)
 {
 	if (g_TwSlot < 0 || !bb_game() || g_RpBase[id] >= 0 || get_user_team(id) != USER_ZOMBIE)

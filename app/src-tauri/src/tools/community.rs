@@ -3045,7 +3045,7 @@ pub fn gamebanana_form(p: &Package) -> Value {
         Some("surf") => "Maps > Surf",
         Some("deathrun") => "Maps > Deathrun",
         Some("deathrace") => "Maps > Death Race",
-        Some("hns") => "Maps > Hide and Seek",
+        Some("hns") | Some("hns_chase") => "Maps > Hide and Seek",
         Some("jailbreak") => "Maps > Jailbreak",
         Some("zombie") | Some("zp5") | Some("ze") => "Maps > Zombie",
         Some("gungame") => "Maps > Gun Game",

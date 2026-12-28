@@ -489,7 +489,7 @@ const BUILTIN_GROUPS: &[(&str, &[&str])] = &[
     ("zombies", &["zombie", "zp5", "ze", "basebuilder"]),
     ("survival", &["laststand", "br", "br_duo", "br_squads"]),
     ("movement", &["kreedz", "surf", "race", "deathrace", "deathrun"]),
-    ("party", &["hns", "jailbreak", "paintball", "soccerjam", "fun"]),
+    ("party", &["hns", "hns_chase", "jailbreak", "paintball", "soccerjam", "fun"]),
     ("rpg", &["shero", "war3"]),
 ];
 

@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Publishes the ready-made bot navigation pack to Loner-Strike's download mirror (Cloudflare
 # R2, dl.lonerstrike.com/navs/): list.json plus <map>.nav and <map>.lsv for each map (and a surf
-# map's lines, <map>.lss, where its entry has lss_sha256). The app
+# map's lines, <map>.lss, where its entry has lss_sha256, and a map's jump links, <map>.jmp, where it has
+# jmp_sha256). The app
 # (navpack.rs) checks list.json a few minutes after it starts and every six hours.
 # The pack is built by the nav batch tooling (navpack/package.py) into one folder.
 #
@@ -33,8 +34,8 @@ files=$(python3 - "$pack" <<'PY'
 import hashlib, json, os, sys
 pack = sys.argv[1]
 for m in json.load(open(os.path.join(pack, "list.json")))["maps"]:
-    for ext, key in (("nav", "nav_sha256"), ("lsv", "lsv_sha256"), ("lss", "lss_sha256")):
-        if ext == "lss" and not m.get(key):
+    for ext, key in (("nav", "nav_sha256"), ("lsv", "lsv_sha256"), ("lss", "lss_sha256"), ("jmp", "jmp_sha256")):
+        if ext in ("lss", "jmp") and not m.get(key):
             continue
         name = f"{m['map']}.{ext}"
         data = open(os.path.join(pack, name), "rb").read()

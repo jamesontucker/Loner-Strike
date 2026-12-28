@@ -115,8 +115,10 @@ public plugin_cfg()
 	g_MatchMode = bool:equal(id, "match")
 	g_ClassicMode = bool:equal(id, "classic")
 	new p = get_cvar_pointer("ls_plan_mode")
+	// (Hide and Seek: Chase is "hns" to the brain: its knife chase and ledge guard are Hide and Seek's, and
+	// so are the plans: the brain picks plans by this id, so a plan made for hns plays in both)
 	if (p)
-		set_pcvar_string(p, id)
+		set_pcvar_string(p, equal(id, "hns_chase") ? "hns" : id)
 }
 
 // A plan's name said out loud by a bot ("long split"): a Career night, a scrim or match (Match mode, the Matchmaking

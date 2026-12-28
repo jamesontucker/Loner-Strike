@@ -79,7 +79,7 @@ new const HELP_PAGES[][][] =
 {
 	{ "csdm", "csdm" }, { "csdm_ffa", "csdm" }, { "zombie", "zombie" }, { "zp5", "zombie" }, { "ze", "ze" },
 	{ "jailbreak", "jailbreak" }, { "race", "race" }, { "deathrace", "deathrace" }, { "fun", "fun" }, { "war3", "war3" }, { "shero", "shero" },
-	{ "hns", "hns" }, { "paintball", "paintball" }, { "kreedz", "kreedz" }, { "match", "match" },
+	{ "hns", "hns" }, { "hns_chase", "hns_chase" }, { "paintball", "paintball" }, { "kreedz", "kreedz" }, { "match", "match" },
 	{ "laststand", "laststand" }, { "br", "br" }, { "br_duo", "br" }, { "br_squads", "br" }
 }
 
@@ -95,7 +95,7 @@ new const MODE_FAMILIES[][][] =
 	// version's modes would show a row that does nothing there)
 	{ "zp_spawn_delay", "zombie" }, { "zp_zombie_health_scale", "zombie" }, { "zp_zombie_speed_scale", "zombie" }, { "zp_zombie_first_hp_multiplier", "zp5" }, { "zp_zombie_first_hp", "zombie" }, { "zp_human_speed", "zombie" }, { "zp_nvg_give", "zombie" }, { "zp_human_health", "zombie" }, { "zp_nem_enabled", "zombie" }, { "zp_surv_enabled", "zombie" }, { "zp_sniper_chance", "zp5" }, { "zp_assassin_enable", "zp5" }, { "zp_lighting", "zombie zp5" },
 	{ "zp_gamemode_delay", "zp5 ze" }, { "zp_respawn_delay", "zp5" }, { "zp_leap_zombies", "zombie" }, { "zp_leap_zombie", "zp5" }, { "zp_ammop_", "zp5 ze" }, { "zp_buy_custom_time", "zp5 ze" }, { "zp_nvision_zombie", "zp5 ze" }, { "zp_human_armor_default", "zp5 ze" }, { "zp_grenade_frost_duration", "zp5 ze" }, { "zp_remove_doors", "zombie zp5" }, { "zp_knockback", "zombie" }, { "zp_delay", "zombie" }, { "zp_extra_items", "zombie" }, { "zp_zombie_classes", "zombie" }, { "zp_human_last_extrahp", "zombie" }, { "zp_zombie_armor", "zombie" }, { "zp_human_damage_reward", "zombie" }, { "zp_", "zombie zp5 ze" }, { "gm_ze_", "ze" }, { "gm_race_", "race" }, { "gm_jb_", "jailbreak" },
-	{ "wc3_", "war3" }, { "sh_", "shero" }, { "hns_", "hns" }, { "pbmoves_", "paintball" }, { "kz_", "kreedz" },
+	{ "wc3_", "war3" }, { "sh_", "shero" }, { "hns_", "hns hns_chase" }, { "pbmoves_", "paintball" }, { "kz_", "kreedz" },
 	{ "deathrun_", "deathrun" }, { "lst_", "laststand" }, { "br_bleed", "br_duo br_squads" }, { "br_lobby", "br_duo br_squads" }, { "br_", "br br_duo br_squads" }, { "dr_", "deathrun" }, { "PBR_", "paintball" },
 	{ "bb_", "basebuilder" }, { "gm_botbuild", "basebuilder" }, { "sj_", "soccerjam" }, { "fn_", "deathrace" }, { "deathrace_", "deathrace" }
 }
@@ -323,7 +323,7 @@ new const SETTINGS[][SettingData] =
 	{ "bb_prep_time", "Prep time", "20 30 40 60", "20s|30s|40s|60s", CAT_MATCH, SC_MODE, "" },
 	{ "bb_move_max_block", "Blocks per builder", "15 25 40 999", "15|25|40|No limit", CAT_MATCH, SC_MODE, "" },
 	{ "bb_bot_zombie_classes", "Bot zombie classes",  "1 3 6 12",                  "Basic|3|6|All",                         CAT_BOT, SC_MODE, "" },
-	{ "bb_bot_damage", "Bot builder damage", "1 1.5 2.5 4", "1x|1.5x|2.5x|4x", CAT_BOT, SC_MODE, "" },
+	{ "bb_bot_damage", "Bot builder damage", "1 1.5 2.5 4", "Off|1.5x|2.5x|4x", CAT_BOT, SC_MODE, "" },
 	{ "gm_botbuild_per_base",  "Bots per base",       "0 2 3 4",                   "No limit|2|3|4",                        CAT_MATCH, SC_MODE, "" },
 	{ "gm_botbuild", "Bots build bases", "1 0", "On|Off", CAT_BOT, SC_MODE, "" },
 	{ "gm_botbuild_split", "Bots split at", "4 6 8 99", "4 bots|6 bots|8 bots|Never", CAT_BOT, SC_MODE, "" },
@@ -3285,7 +3285,7 @@ wanted_profile_base(mode, const map[], out[], len)
 // gm_botfun's NOVELTY, as gm_botnav drives the builders during the build time)
 // (nor soccerjam: the brain plays it itself, bot_ls_soccer - it stays in NOVELTY and NO_IDLE, no
 // sprays, holds or AFKs on the pitch)
-new const STEERED_MODES[][] = { "hns", "deathrun", "kreedz", "surf" }
+new const STEERED_MODES[][] = { "hns", "hns_chase", "deathrun", "kreedz", "surf" }
 
 bool:steered_mode(mode)
 {
@@ -7797,7 +7797,8 @@ new const MODE_PREFIXES[][][] =
 	{ "zombie",      "zm_ zp_ ze_" },
 	{ "zp5",         "zm_ zp_ ze_" },
 	{ "ze",          "ze_" },
-	{ "hns",         "hns_ hide_ hide" },
+	{ "hns",         "hns_ hnsbr_ hnscn_ hnsru_ hnsbg_ hide_ hide" },
+	{ "hns_chase",   "hns_ hnsbr_ hnscn_ hnsru_ hnsbg_ hide_ hide" },
 	{ "deathrun",    "deathrun_ dr_" },
 	{ "deathrace",   "deathrace_" },
 	{ "fun",         "fun_ crazy supercrazy megacrazy" },
@@ -7865,7 +7866,7 @@ bool:also_fits(a, const map[])
 // Modes that only work on maps made for them: never offered on an everyday map
 new const MAP_MODES[][] = { "kreedz", "surf", "soccerjam", "basebuilder", "deathrun", "deathrace", "fun", "race", "jailbreak" }
 // Modes with a look of their own: their maps aren't everyday maps for other modes
-new const THEMED_MODES[][] = { "zombie", "zp5", "ze", "hns", "paintball" }
+new const THEMED_MODES[][] = { "zombie", "zp5", "ze", "hns", "hns_chase", "paintball" }
 
 bool:needs_maps(const id[])
 {
