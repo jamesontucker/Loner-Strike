@@ -724,6 +724,24 @@ new Float:g_RouteHp = 100.0
 // other, each fine on its own from 100 - hns_floppytown's hiders off their spawn roof - and the third killed)
 new Float:g_HpAt[MAX_AREAS]
 
+// How high a step up a player gets onto with a crouch-jump: the game's 268.3 jump at this gravity, 18 more crouched
+// (63 at 800). The route's bot's own gravity while routing (g_RouteReach), else the server's
+new Float:g_RouteReach = -1.0
+Float:honest_reach(Float:g)
+{
+	if (g < 50.0)
+		g = 50.0
+	// (+3: the mesh's floor heights at a link's two ends are its areas' planes, a few units off the real step)
+	return (JUMP_V * JUMP_V) / (2.0 * g) + 18.0 + 3.0
+}
+
+Float:route_reach()
+{
+	if (g_RouteReach > 0.0)
+		return g_RouteReach
+	return honest_reach(get_cvar_float("sv_gravity"))
+}
+
 Float:drop_between(a, b)
 {
 	return area_z(a, g_ACx[b], g_ACy[b]) - area_z(b, g_ACx[a], g_ACy[a])
@@ -1245,6 +1263,10 @@ astar(s, g, &bool:reached)
 			// (each drop with its spare against what's left after the ones before it, those as they really hurt)
 			new Float:dropAB = drop_between(a, b)
 			if (g_SafeDrops && (dropAB > DEADLY_DROP || fall_damage(dropAB) >= g_HpAt[a] - 15.0))
+				continue
+			// (nor a step up higher than this bot's crouch-jump reaches at its gravity: a route can't plan what the jump
+			// can't make - bb_aztec's builders were routed up a 63+ ledge to base 5 and stood under it)
+			if (-dropAB > route_reach())
 				continue
 			new Float:hurt = g_SafeDrops ? fall_damage_flat(dropAB) : 0.0
 			new Float:cost = g_Cost[a] + edge_cost(a, b)
@@ -2645,6 +2667,7 @@ flood_from(slot, const seeds[], nseeds, bool:ladders = false, Float:farther = 0.
 		heap_push(s, 0.0)
 	}
 	new reached
+	new Float:reach = route_reach()
 	while (g_HeapN > 0)
 	{
 		new a = heap_pop()
@@ -2661,6 +2684,9 @@ flood_from(slot, const seeds[], nseeds, bool:ladders = false, Float:farther = 0.
 			if (b < 0 || g_DoneAt[b] == g_Search)
 				continue
 			if (ladders && drop_between(a, b) > DEADLY_DROP)
+				continue
+			// (no step up a crouch-jump can't make - the same as routes)
+			if (-drop_between(a, b) > reach)
 				continue
 			new Float:cost = g_Cost[a] + edge_cost(a, b)
 			if (g_SeenAt[b] == g_Search && cost >= g_Cost[b])
@@ -2735,6 +2761,9 @@ compute_path(id)
 	g_JmpFast = (g_Flags[id] & (BN_HURRY | BN_CHASE)) != 0
 	g_JmpRunSp = run_speed(id)
 	g_JmpGB = grav_b(id)
+	new Float:bg = 1.0
+	pev(id, pev_gravity, bg)
+	g_RouteReach = honest_reach((bg > 0.0 ? bg : 1.0) * get_cvar_float("sv_gravity"))
 	g_JmpCanSwap = g_JmpRunSp < 249.0 && may_swap(id)
 	g_JmpMaxKind = g_JumpMax[id]
 	g_JmpSeenBit = (g_JumpMode[id] == 2) ? (1 << clamp(get_user_team(id) - 1, 0, 3)) : 0
@@ -2786,6 +2815,7 @@ compute_path(id)
 	}
 	g_UseJmp = 0
 	g_JmpFast = false
+	g_RouteReach = -1.0
 	g_RouteId = 0
 	g_TrapOn = false
 	g_UseLad = false
