@@ -1934,6 +1934,13 @@
     "fenceMissing": "Nepavyko mašinoje uždėti žaidimo tvoros ({{reason}}), todėl serverio aplanke nieko nedaryta. Bandyk dar kartą.",
     "unclearAnswer": "Mašinos atsakymas neaiškus. Bandyk dar kartą."
   },
+  "gamevideo": {
+    "badSize": "Pasirink raišką iš sąrašo.",
+    "couldntSave": "Nepavyko išsaugoti raiškos ({{reason}}).",
+    "macInGame": "Mac kompiuteryje raišką keisk žaidimo Options › Video.",
+    "nextStart": "Išsaugota. Žaidimas atidarytas, todėl kitą kartą jis pasileis {{w}} × {{h}} raiška.",
+    "saved": "Išsaugota. Kitą kartą žaidimas pasileis {{w}} × {{h}} raiška."
+  },
   "goldsrc": {
     "sprwrite": {
       "addPicture": "Pridėk paveikslėlį.",
@@ -2905,9 +2912,13 @@
       "crashedAtStart": "llama-server nulūžo vos pasileidęs ({{code}}), dar nieko neparašęs. Klaidos pranešimui nukopijuok diagnostiką skiltyje „Nustatymai“.",
       "downloadIsntFileLoner": "Atsisiųstas failas ({{what}}) nėra tas, kurio tikisi Loner-Strike (jis pasikeitė šaltinyje), todėl neišsaugotas.",
       "filesMissing": "llama-server nepavyko pasileisti: trūksta vieno iš jo failų arba jis sugadintas ({{code}}). Gal jį pašalino antivirusinė programa: pašalink DI pokalbių modelį ir atsisiųsk jį iš naujo.",
+      "killedOutOfMemory": "Sistema sustabdė llama-server ({{code}}), greičiausiai todėl, kad kompiuteriui pritrūko atminties. Uždaryk kitas programas arba pasirink „Lengvą“ modelį.",
       "llamaCppDownloadMissing": "llama.cpp atsisiuntime trūksta llama-server.",
+      "missingLibrary": "Nepavyko paleisti llama-server: šiame kompiuteryje nėra sistemos bibliotekos {{lib}}. Įdiek ją savo sistemos paketų tvarkykle, tada vėl įjunk DI pokalbius.",
+      "missingLibraryPackage": "Nepavyko paleisti llama-server: šiame kompiuteryje nėra sistemos bibliotekos {{lib}} (jos paketas paprastai vadinasi {{package}}). Įdiek ją savo sistemos paketų tvarkykle, tada vėl įjunk DI pokalbius.",
       "outOfMemory": "llama-server pritrūko atminties ({{code}}). Uždaryk kitas programas arba pasirink modelį „Lengvas“.",
-      "stoppedUnexpectedly": "llama-server netikėtai sustojo ({{code}})."
+      "stoppedUnexpectedly": "llama-server netikėtai sustojo ({{code}}).",
+      "systemTooOld": "Nepavyko paleisti llama-server: šio kompiuterio sistemos bibliotekos senesnės, nei reikia ({{version}}). Atnaujink sistemą, tada vėl įjunk DI pokalbius."
     },
     "smarterChatDoesntRun": "DI pokalbiai tokio tipo kompiuteryje dar neveikia.",
     "tooSlowSoAWritten": "Per lėta, todėl būtų naudojama paruošta eilutė.",
@@ -5153,6 +5164,24 @@
       "waypointTooBig": "Tas failas per didelis, kad būtų waypointų failas (daugiausia 2 MB)."
     },
     "internalError": "Loner-Strike pusėje kažkas nutiko ne taip.",
+    "jumps": {
+      "findStopped": "Šuolių paieška sustojo nebaigta (baigėsi laikas arba vietos prireikė kitam darbui).",
+      "findTooBig": "Šis nav per didelis arba per daug sugadintas, kad jame būtų galima ieškoti šuolių.",
+      "why": {
+        "ceiling": "Šuolis pakeliui atsitrenkia į lubas ir nukrenta per arti.",
+        "elsewhere": "Šuolis nusileidžia kitur (siena pakeičia kryptį arba jis peršoka nusileidimo vietą).",
+        "noLandingArea": "Nusileidimas nėra nav zonoje. Šuolio ryšį baik zonoje, kuria vaikšto botai.",
+        "noRoom": "Atsispyrimo vietoje netelpa žaidėjas (trukdo siena arba žemos lubos).",
+        "noRunUp": "Nėra vietos įsibėgėti iki atsispyrimo: už jo kažkas yra arba nėra grindų.",
+        "noTakeoffArea": "Atsispyrimas nėra nav zonoje. Šuolio ryšį pradėk zonoje, kuria vaikšto botai.",
+        "nothingUnder": "Pakeliui nėra ant ko nusileisti: šuolis praskrenda pro nusileidimo vietą ir krenta.",
+        "sameArea": "Atsispyrimas ir nusileidimas yra toje pačioje zonoje: botai ten jau vaikšto.",
+        "tooFar": "Per toli: net countjumpas nukrenta nepasiekęs nusileidimo vietos.",
+        "tooTight": "Per ankšta: nusileidžia iš tikslios linijos, bet ne pasislinkus keliais vienetais į šoną, todėl botai nepataikytų.",
+        "unreliable": "Kai įsibėgėjimas truputį netikslus, nusileidžia tik {{wins}} kartus iš 10 (reikia 8).",
+        "walkable": "Nav jau jungia šias dvi zonas, todėl žaidimas ten šuolio nenaudotų."
+      }
+    },
     "mapsource": {
       "couldntMakeTheRemixFolder": "Nepavyko sukurti remikso aplanko ({{reason}}).",
       "couldntSaveTheRemix": "Nepavyko išsaugoti remikso ({{reason}}).",
@@ -5216,9 +5245,16 @@
         "markCrouch": "Pažymėti „Pritūpti“",
         "removeLink": "Pašalinti ryšį"
       },
+      "foundJumps": "Rasti šuolius: naujų ryšių – {{new}}; {{there}} jau buvo ir lieka kaip buvo; {{out}} tavo ranka ištrintų lieka ištrinti.",
       "hidingSpotsWent_one": "Pašalinta {{count}} slėptuvė už naujo dydžio ribų.",
       "hidingSpotsWent_few": "Pašalintos {{count}} slėptuvės už naujo dydžio ribų.",
       "hidingSpotsWent_other": "Pašalinta {{count}} slėptuvių už naujo dydžio ribų.",
+      "jumpNoShape": "Nepavyko perskaityti žemėlapio formos, todėl čia šuolių išbandyti negalima.",
+      "jumpPointsOff": "Atsispyrimas ir nusileidimas turi būti taškai žemėlapyje.",
+      "jumpsDropped": "{{dropped}} iš {{had}} žemėlapio šuolio ryšių nebetiko išsaugotam nav ir buvo pašalinti iš {{file}} (palikta {{kept}}). Kad gautum ryšius pakeistoms zonoms, vėl rask šio žemėlapio šuolius.",
+      "jumpsFull": "Šis žemėlapis turi {{max}} šuolio ryšių – daugiausia, kiek žaidimas perskaito.",
+      "jumpsNotSaved": "Nav išsaugotas, bet žemėlapio šuolio ryšių atnaujinti nepavyko ({{reason}}): kai kurie gali rodyti į netinkamas zonas, kol žemėlapio ryšiai nebus rasti iš naujo.",
+      "jumpsRemoved": "Nė vienas iš {{had}} žemėlapio šuolio ryšių netinka išsaugotam nav, todėl {{file}} padėtas į šalį ({{file}}.bak). Vėl rask šio žemėlapio šuolius.",
       "knowledgeCameIsntNav": "Gautos žinios ne šiam nav failui. Bandyk dar kartą.",
       "knowledgeNotSaved": "Nepavyko išsaugoti žinių žemėlapių aplanke ({{reason}}).",
       "label": {
@@ -5239,6 +5275,11 @@
         "edits_one": "{{count}} pakeitimas",
         "edits_few": "{{count}} pakeitimai",
         "edits_other": "{{count}} pakeitimų",
+        "jumpAdd": "Pridėti šuolio ryšį {{from}} → {{to}}",
+        "jumpDelete": "Ištrinti šuolio ryšį {{from}} → {{to}}",
+        "jumpFind_one": "Rasti šuolius ({{count}} naujas)",
+        "jumpFind_few": "Rasti šuolius ({{count}} nauji)",
+        "jumpFind_other": "Rasti šuolius ({{count}} naujų)",
         "link": "Sujungti {{first}} ir {{second}}",
         "markArea": "Pažymėti zoną {{id}}: {{what}}",
         "markAreas_one": "Pažymėti {{count}} zoną: {{what}}",
@@ -5274,6 +5315,7 @@
       "noAreaNavMay": "Šiame nav faile nėra zonos {{id}} (galbūt ji ištrinta).",
       "noAreaUnderSpawns": "Po šio žemėlapio spawno taškais nėra jokios zonos, todėl pagrindiniu žemėlapiu laikoma didžiausia sujungta nav dalis.",
       "noFloorFlat": "Nepavyko rasti grindų po zona, todėl ji plokščia tame aukštyje, kuriame ją nubraižei.",
+      "noJumpLink": "Iš zonos {{from}} į {{to}} šuolio ryšio nėra (gal jis buvo ištrintas).",
       "noNav": "Šis žemėlapis dar neturi botų nav failo. Vieną kartą sužaisk jį su botais, ir žaidimas jį sukurs, tada pataisyk jį čia.",
       "noSize": "Zona {{id}} neturi dydžio",
       "noSizeHint": "Botai negali stovėti zonoje be pločio. Ištrink ją.",
@@ -5299,6 +5341,8 @@
         "angles": "Skaičiuojami stebimi kampai (3 iš 4)",
         "cover": "Skaičiuojamos priedangos (2 iš 4)",
         "exposure": "Skaičiuojamas atvirumas (4 iš 4)",
+        "findJumps": "Bandomi šuoliai žemėlapyje {{map}}",
+        "findJumpsDetail": "Išbandyta {{done}} iš {{total}} tarpų",
         "loading": "Kraunamas žemėlapis ({{seconds}} s)",
         "prep": "Ruošiamas paslėptas serveris",
         "prepFirst": "Ruošiamas paslėptas serveris (pirmą kartą atsisiunčiamas Valve serveris, apie 1 GB)",
@@ -5983,7 +6027,7 @@
       "removedAll_few": "Pašalinta iš {{count}} serverių. Kiekviename serveryje jo nebebus nuo kito žemėlapio.",
       "removedAll_other": "Pašalinta iš {{count}} serverių. Kiekviename serveryje jo nebebus nuo kito žemėlapio.",
       "removedSome": "Pašalinta iš {{done}} iš {{total}} serverių.",
-      "sentAll_one": "Nusiųsta į {{count}} serverį. Bus įkelta nuo kito žemėlapio.",
+      "sentAll_one": "Nusiųsta į {{count}} serverį. Serveris tai įkels nuo kito savo žemėlapio.",
       "sentAll_few": "Nusiųsta į {{count}} serverius. Jie įkels tai nuo kito savo žemėlapio.",
       "sentAll_other": "Nusiųsta į {{count}} serverių. Jie įkels tai nuo kito savo žemėlapio.",
       "sentSome": "Nusiųsta į {{done}} iš {{total}} serverių."
