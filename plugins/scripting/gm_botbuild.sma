@@ -7791,6 +7791,16 @@ overrun_check(k, inside, const Float:hole[3], Float:now)
 				log_amx("[botbuild] out of a holding fort: builder %d, base %d, at %.0f %.0f %.0f (%s)", id, k, p[0], p[1], p[2], g_WasIn[id] ? "it had been in" : "never in")
 			}
 		}
+	// (overrun, and one of its builders has no way out it's on: it backs off inside, step by step, from the zombies -
+	// shooting as it goes - rather than stand. A shut fort's only way out is where they came in)
+	if (g_Overrun[g_S])
+		for (new id = 1; id <= MaxClients; id++)
+			if (human_bot(id) && g_BotBase[id] == g_S && !esc_on(id))
+			{
+				new Float:spot[3]
+				if (kite_spot(id, k, spot))
+					esc_point(id, spot, 0.8)
+			}
 	// (overrun till it's been clear of zombies 3 s: not on and off as one steps in and out)
 	static Float:clearAt[MAX_ACT]
 	if (inside)
@@ -7859,6 +7869,45 @@ watch_note()
 			log_amx("[botbuild] watch: base %d's way in unwatched %.0f s of %.0f s with a zombie near", g_Act[s], g_WatchBlind[s], g_WatchNear[s])
 		g_WatchNear[s] = g_WatchBlind[s] = g_WatchAt[s] = 0.0
 	}
+}
+
+// A step back inside base k from the zombies: of spots 40-96 off it walks to straight, the one furthest from the nearest
+// zombie, if that's further than where it stands (false: nowhere better)
+bool:kite_spot(id, k, Float:spot[3])
+{
+	new Float:me[3], Float:p[3], Float:e[3], Float:best, bool:got
+	pev(id, pev_origin, me)
+	best = zombie_gap(me) + 16.0
+	for (new r = 40; r <= 96; r += 28)
+		for (new a = 0; a < 16; a++)
+		{
+			p[0] = me[0] + floatcos(a * 22.5, degrees) * r
+			p[1] = me[1] + floatsin(a * 22.5, degrees) * r
+			p[2] = me[2]
+			if (!walk_straight(me, p) || !base_near(k, p))
+				continue
+			vec_copy(p, e)
+			new Float:g = zombie_gap(e)
+			if (g > best)
+			{
+				best = g
+				vec_copy(p, spot)
+				got = true
+			}
+		}
+	return got
+}
+
+Float:zombie_gap(const Float:at[3])
+{
+	new Float:near = 9999.0, Float:e[3]
+	for (new z = 1; z <= MaxClients; z++)
+		if (is_user_alive(z) && get_user_team(z) == USER_ZOMBIE)
+		{
+			pev(z, pev_origin, e)
+			near = floatmin(near, get_distance_f(e, at))
+		}
+	return near
 }
 
 // Slot g_S's builders get away from a spot (its overrun fort, or for the climb test the base itself), each as a player

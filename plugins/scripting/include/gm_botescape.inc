@@ -96,6 +96,20 @@ stock bool:esc_start(id, const Float:to[3], Float:secs)
 	return true
 }
 
+// Straight to one spot for up to secs (a step or two: backing off inside a place it can't get out of)
+stock esc_point(id, const Float:to[3], Float:secs)
+{
+	g_EscPt[id][0][0] = to[0]; g_EscPt[id][0][1] = to[1]; g_EscPt[id][0][2] = to[2]
+	g_EscN[id] = 1
+	g_EscI[id] = 0
+	g_EscTo[id][0] = to[0]; g_EscTo[id][1] = to[1]; g_EscTo[id][2] = to[2]
+	g_EscUntil[id] = get_gametime() + secs
+	g_EscBest[id] = 99999.0
+	g_EscBestAt[id] = get_gametime()
+	g_EscReroute[id] = 3
+	g_EscTuck[id] = false
+}
+
 stock esc_stop(id)
 {
 	g_EscUntil[id] = 0.0
