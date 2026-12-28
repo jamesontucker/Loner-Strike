@@ -3255,7 +3255,7 @@ async fn api_talk_reply(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(r
     }
     blocking(move || {
         // what to ask, from the career as it is now (not held while the model writes)
-        let (ask, night) = {
+        let (ask, night, support) = {
             let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
             let c = match load_open(&id) {
                 Ok(c) => c,
@@ -3265,15 +3265,21 @@ async fn api_talk_reply(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(r
                 return err(crate::i18n::Msg::new("career.noSuchPerson", "They aren't in this career anymore.").en());
             }
             let night = c.events.get(req.event.unwrap_or(usize::MAX)).map(|e| e.night.clone()).unwrap_or_default();
-            let ask = crate::smartchat::ready_for_talk().then(|| talk::request_in(&c, &req.to, "you", &req.chan, &req.text, &req.history, &req.memories, talk::rude_now())).flatten();
-            (ask, night)
+            // (v8b: a line that sounds really down gets the written support line, AI Conversation on or off; the model isn't asked)
+            let support = crate::smartchat::support_for(&irc::spoken(&req.text), &req.history, false, &crate::smartchat::reply::app_lang(), c.messages.len());
+            let ask = (support.is_none() && crate::smartchat::ready_for_talk()).then(|| talk::request_in(&c, &req.to, "you", &req.chan, &req.text, &req.history, &req.memories, talk::rude_now())).flatten();
+            (ask, night, support)
         };
-        let ai = match &ask {
-            Some(r) => crate::smartchat::talk_reply(r, TALK_WAIT),
-            None => Err(String::new()),
+        let ai = match (&support, &ask) {
+            (Some(t), _) => Ok(t.clone()),
+            (None, Some(r)) => crate::smartchat::talk_reply(r, TALK_WAIT),
+            (None, None) => Err(String::new()),
         };
+        // (a line written on purpose - a bot under 18, someone down - isn't an error; nothing about why goes in the log)
         if let (Err(why), true) = (&ai, ask.is_some()) {
-            crate::diagnostics::log_error("career locker room", &format!("AI Conversation gave no reply, so a written one was used: {why}"));
+            if !crate::smartchat::refused_on_purpose(why) {
+                crate::diagnostics::log_error("career locker room", &format!("AI Conversation gave no reply, so a written one was used: {why}"));
+            }
         }
         let _l = LOCK.lock().unwrap_or_else(|e| e.into_inner());
         let mut c = match load_open(&id) {
@@ -3287,6 +3293,10 @@ async fn api_talk_reply(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(r
             to_you.insert("to".into(), json!(["you"]));
         }
         let how = match ai {
+            Ok(text) if support.is_some() => {
+                let _ = talk::say_with(&mut c, &req.chan, &req.to, &text, &night, false, to_you);
+                "support"
+            }
             Ok(text) => {
                 let text = talk::own_words(&c, &req.to, &text);
                 let _ = talk::say_with(&mut c, &req.chan, &req.to, &text, &night, false, to_you);
@@ -3299,7 +3309,8 @@ async fn api_talk_reply(UrlPath(id): UrlPath<String>, headers: HeaderMap, Json(r
                 "written"
             }
         };
-        save::journal(&save::dir(&c.id), json!({"at": now(), "what": "reply", "chan": req.chan, "how": how}));
+        // (the journal can be exported: a support line is journaled as any written one)
+        save::journal(&save::dir(&c.id), json!({"at": now(), "what": "reply", "chan": req.chan, "how": if how == "support" { "written" } else { how }}));
         match save::save_to(&save::dir(&c.id), &c) {
             Ok(()) => {
                 let mut v = view(&c, None);
@@ -4977,6 +4988,14 @@ mod tests {
         let last = m.last().unwrap();
         assert_eq!((last["who"].as_str(), last["chan"].as_str()), (Some(who.as_str()), Some("#clan")));
         assert!(last["key"].as_str().unwrap().starts_with("talk.w."), "{last}");
+        // (v8b) someone who sounds really down: the written support line, AI Conversation off or on
+        let ask = TalkReplyReq { chan: "#clan".into(), to: who.clone(), text: "honestly i want to die".into(), event: None, history: vec![], memories: vec![] };
+        let (_, Json(v)) = api_talk_reply(UrlPath(c.id.clone()), h.clone(), Json(ask)).await;
+        assert_eq!(v["how"], "support", "{v}");
+        let last = v["career"]["messages"].as_array().unwrap().last().unwrap().clone();
+        assert_eq!(last["who"].as_str(), Some(who.as_str()), "{last}");
+        let said = last.to_string();
+        assert!((0..9).any(|i| said.contains(&crate::smartchat::support::support_line("en", i))), "{last}");
         // someone not in the career: said, nothing written
         let ask = TalkReplyReq { chan: "#clan".into(), to: "nobody".into(), text: "hi".into(), event: None, history: vec![], memories: vec![] };
         let (_, Json(v)) = api_talk_reply(UrlPath(c.id.clone()), h, Json(ask)).await;

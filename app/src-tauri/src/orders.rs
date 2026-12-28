@@ -49,17 +49,20 @@ pub struct Size {
 }
 
 /// Qwen3 0.6B: quick on any computer. The one Linux servers get. small-3 (2.0): small-2 (run 6) taught the bot chat
-/// languages too, each tested in the game on its own unseen lines (docs/notes/VOICE-LANGUAGES.md)
+/// languages too, each tested in the game on its own unseen lines (docs/notes/VOICE-LANGUAGES.md). small-4: small-3's
+/// recipe with Romanian, Bulgarian, Czech, Serbian, Croatian, Lithuanian, Kazakh, Uzbek and Hungarian added (typed and
+/// spoken lines), the older languages read more (Korean and Japanese topped up)
 pub const SMALL: Size = Size {
     key: "small",
-    file: "loner-orders-small-3-Q4_K_M.gguf",
-    url: "https://dl.lonerstrike.com/models/loner-orders-small-3-Q4_K_M.gguf",
-    sha: "889fe12c0097b0347c7b0b4c04b5f64927ddbfe1f62d511942e3b14a564d1e20",
+    file: "loner-orders-small-4-Q4_K_M.gguf",
+    // (NOT UPLOADED yet: the mirror gets this file only with the owner's OK; until then the download fails its check)
+    url: "https://dl.lonerstrike.com/models/loner-orders-small-4-Q4_K_M.gguf",
+    sha: "22223e997bded2a8c5306dd81f54aa859e6ef56f7d242effc951355032990a38",
     bytes: 396_704_608,
     gate: "0.8",
     veto: "0.95",
     wait: "1.5",
-    langs: "en de es lv pl pt-BR pt-PT ru tr uk zh-CN zh-TW fr it ja ko",
+    langs: "en de es lv pl pt-BR pt-PT ru tr uk zh-CN zh-TW fr it ja ko ro bg cs sr hr lt kk uz hu",
 };
 /// Qwen3 1.7B: understands more, about three times slower.
 pub const BIG: Size = Size {

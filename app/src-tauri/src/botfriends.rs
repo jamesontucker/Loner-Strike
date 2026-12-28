@@ -427,7 +427,11 @@ pub fn card_from_people(name: &str, arch: &str, traits: &str) -> PlayerFile {
     // hobbies, role and skill are rolled from the name again)
     const ORDER: [&str; 8] = ["style", "temper", "humor", "warmth", "talk", "ego", "age", "skill"];
     let region = kept.iter().find_map(|t| t.strip_prefix("region=")).unwrap_or("").to_string();
-    kept.retain(|t| t.split_once('=').is_some_and(|(k, _)| ORDER.contains(&k)));
+    kept.retain(|t| t.split_once('=').is_some_and(|(k, _)| ORDER.contains(&k) && k != "age"));
+    // (v8: one age= token, the youngest band any of its age= words names, any case: rosters::reconcile_age)
+    let (age, one) = crate::career::rosters::reconcile_age(0, traits);
+    let age = if one.split_whitespace().any(|t| t.starts_with("age=")) { age } else { 20 };
+    kept.extend(one.split_whitespace().filter(|t| t.starts_with("age=")).map(String::from));
     kept.sort_by_key(|t| ORDER.iter().position(|k| t.starts_with(&format!("{k}="))).unwrap_or(9));
     kept.dedup_by(|a, b| a.split('=').next() == b.split('=').next());
     let pos = match style.as_str() {
@@ -443,7 +447,8 @@ pub fn card_from_people(name: &str, arch: &str, traits: &str) -> PlayerFile {
         version: 1,
         name: name.into(),
         country: region,
-        age: 20,
+        // (v8: the age its age= trait says, so the AI's safety backups see a kid or a teen as one; 20 without one)
+        age,
         pos: pos.into(),
         gun: if pos == "awp" { "awp".into() } else { "ak47".into() },
         traits: kept.join(" "),
@@ -517,6 +522,16 @@ pub fn apply_last_game(s: &mut Store, g: &LastGame) -> bool {
 fn people_line(f: &Friend) -> String {
     let c = &f.card;
     let mut traits: Vec<String> = c.traits.split_whitespace().filter(|t| t.contains('=')).map(String::from).collect();
+    // (v8: one age= word agreeing with the card's age, a card saved without one too: rosters::reconcile_age)
+    {
+        let one = crate::career::rosters::reconcile_age(c.age, &c.traits).1.split_whitespace().find(|t| t.starts_with("age=")).map(String::from);
+        let is_age = |t: &String| t.split('=').next().is_some_and(|k| k.eq_ignore_ascii_case("age"));
+        let at = traits.iter().position(is_age);
+        traits.retain(|t| !is_age(t));
+        if let Some(one) = one {
+            traits.insert(at.unwrap_or(traits.len()).min(traits.len()), one);
+        }
+    }
     let has = |k: &str, t: &[String]| t.iter().any(|x| x.starts_with(&format!("{k}=")));
     if !has("temper", &traits) {
         traits.push(format!("temper={}", night::temper(c.stats.nerve)));
@@ -1168,6 +1183,14 @@ mod tests {
         // a | in a name is a / (as the plugins write it)
         assert_eq!(parse_last_game("[players]\nGG / Glacier|-||1|1|0|0|1|0\n").unwrap().players[0].name, "GG / Glacier");
         assert_eq!(fair_card(&card_from_people("GG | Glacier", "", "")).unwrap().name, "GG / Glacier");
+        // (v8: the age its age= trait says, not always 20)
+        assert_eq!(card_from_people("Pip", "-", "age=teen talk=chatty").age, 16);
+        assert_eq!(card_from_people("Pip", "-", "age=kid").age, 14);
+        assert_eq!(card_from_people("Pip", "-", "age=old").age, 38);
+        assert_eq!(card_from_people("Pip", "-", "talk=chatty").age, 20);
+        let kc = card_from_people("Pip", "-", "age=adult talk=chatty AGE=Kid");
+        assert_eq!(kc.age, 14);
+        assert!(kc.traits.contains("age=kid") && !kc.traits.contains("adult"), "{}", kc.traits);
         assert_eq!((c.stats.aim, c.stats.reflexes, c.stats.nerve, c.stats.aggression, c.stats.teamwork), (60, 55, 75, 40, 70));
         let awp = card_from_people("Guy", "", &g.players[1].traits);
         assert_eq!((awp.pos.as_str(), awp.gun.as_str()), ("awp", "awp"));

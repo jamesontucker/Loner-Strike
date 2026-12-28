@@ -638,3 +638,23 @@ async fn coop_night_real() {
         tokio::time::sleep(std::time::Duration::from_secs(mins * 60)).await;
     }
 }
+
+/// (v8b) A friend's co-op line that sounds really down gets a clan bot's written support line (nobody named, AI
+/// Conversation off in a test build), and nothing of it is remembered (no locker memory, no model)
+#[test]
+fn someone_down_in_co_op_gets_the_support_line_and_nothing_is_kept() {
+    let c = career(&format!("c-coop-down-{}", crate::control::random_hex(3)));
+    let dir = crate::career::save::dir(&c.id);
+    crate::career::save::save_to(&dir, &c).unwrap();
+    let (m, _) = link::test_add(&c.id, "Kev", "STEAM_0:1:4343", "");
+    friend_action("player", &m, &json!({"name": "Kev", "pos": "lurk", "gun": "m4a1", "age": 20, "stats": {"aim": 70, "reflexes": 70, "nerve": 60, "teamwork": 60, "utility": 60, "aggression": 50}})).unwrap();
+    let kept = crate::career::lockermem::list(&crate::career::save::load_from(&dir).unwrap().0).len();
+    friend_action("say", &m, &json!({"text": "honestly i want to die, nobody would miss me"})).unwrap();
+    let saved = crate::career::save::load_from(&dir).unwrap().0;
+    let last = saved.messages.last().unwrap();
+    let said = last.args["text"].as_str().unwrap_or_default().to_string();
+    assert!((0..12).any(|i| said == crate::smartchat::support::support_line("en", i)), "{said}");
+    assert!(saved.player(&last.who).is_some_and(|p| p.clan == saved.clan.id), "a clanmate answers");
+    assert_eq!(crate::career::lockermem::list(&saved).len(), kept, "nothing remembered");
+    let _ = std::fs::remove_dir_all(&dir);
+}

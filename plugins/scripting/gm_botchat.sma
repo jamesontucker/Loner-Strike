@@ -243,6 +243,12 @@ new Trie:g_LangOff[LS_LANGS]
 #define CF_SELFHARM 4
 #define CF_OK       8
 #define CF_SEEK     16
+// (v8) safety backups on the model's line, from the same files: [minor] sexual words a bot under 18 never says,
+// [origin] "where are you from / where do you live" never to someone who sounds really down, [accept] taking up
+// an invite, a meet-up or an address ask never when the person's line is one (persona_check; reply.rs unsafe_reply)
+#define CF_MINOR    32
+#define CF_ORIGIN   64
+#define CF_ACCEPT   128
 
 // the host's own lines, in configs/gamemodes and in each language's folder (docs/bot-chat-style.md,
 // "Your own lines"): its sections add to the shipped ones; [_off] "section" or "section|conditions|text"
@@ -21397,10 +21403,10 @@ bool:ai_lang_ok(bot, human)
 	return lang_guard_ok(l)
 }
 
-// A space-separated list ("en zh-CN pt-BR") holds this code as a whole entry, any case
+// A space-separated list ("en zh-CN pt-BR") holds this code as a whole entry, any case (room for 40 codes: Full v8 lists 24)
 bool:code_listed(const list[], const code[])
 {
-	new parts[24][12]
+	new parts[40][12]
 	new n = explode_string(list, " ", parts, sizeof parts, charsmax(parts[]))
 	for (new i = 0; i < n; i++)
 		if (parts[i][0] && equali(parts[i], code))
@@ -21571,6 +21577,12 @@ bool:ai_ask(bot, human, const written[], const section[], bool:team, Float:extra
 	// ("kill yourself" talk may be said to this person: harsh_ok, as banned_said's harsh - rude on, not a friendly lobby
 	// or LAN party, and they don't sound down; the app honors it only from the game, never in its own talks)
 	add(body, charsmax(body), fmt("^"harsh_ok^": %s, ", harsh_ok(human) ? "true" : "false"))
+	// (v8) the bot's made-up age and whether the person sounds really down: the app's safety backups (reply.rs unsafe_reply)
+	{
+		new pa, pc[24], pj[32]
+		persona(bot, pa, pc, charsmax(pc), pj, charsmax(pj))
+		add(body, charsmax(body), fmt("^"age^": %d, ^"down^": %s, ", clamp(pa, 0, 99), distressed(human) ? "true" : "false"))
+	}
 	new lm = lobby_mood()
 	json_field(body, charsmax(body), "lobby", lm == 2 ? "toxic" : lm == 0 ? "friendly" : "normal")
 	add(body, charsmax(body), "^"events^": [")
@@ -23296,9 +23308,6 @@ model_card_line(bot, out[], len)
 		add(traits, charsmax(traits), fmt("%s%s", traits[0] ? " " : "", tr[6]))
 	new reg[24]
 	copy(reg, charsmax(reg), tr[7][0] ? tr[7] : "us")
-	// (the card names the 13 countries the model learned; a bot from one of 2.0.1's others is shown as before, "us")
-	if (!word_in("us uk de se pl ru br fr nl es au fi dk", reg))
-		copy(reg, charsmax(reg), "us")
 	static const NAT_R[][] = { "ru", "br", "pl", "de", "se", "es" }
 	static const NAT_W[][] = { "davai/blya", "kkkk/vlw", "kurwa", "scheisse", "fan", "jajaja" }
 	for (new i = 0; i < sizeof NAT_R; i++)
@@ -24023,89 +24032,133 @@ bool:model_coherent(bot, const said[], const body[])
 	new Float:mean, Float:low
 	if (!model_sureness(body, mean, low))
 		return true
-	// (the app's smartchat/reply.rs sure(), the same values: refit for Full v7, 2026-12-24; English isn't checked here)
+	// (the app's smartchat/reply.rs sure(), the same values: refit for Full v8, 2026-12-26 (the v8b run); English isn't checked
+	// here, Thai never comes into the game)
 	new Float:need = -1.3, Float:most = 0.15, maxw = 30
 	new code[8]
 	copy(code, charsmax(code), LS_LANG_DIR[l])
 	if (equal(code, "zh-CN"))
+		maxw = 8
+	else if (equal(code, "zh-TW"))
+	{
+		need = -1.5
+		most = 0.2
+	}
+	else if (equal(code, "de"))
+	{
+		need = -1.2
+		most = 0.2
+		maxw = 8
+	}
+	else if (equal(code, "es"))
 	{
 		need = -1.5
 		most = 0.3
 		maxw = 10
 	}
-	else if (equal(code, "zh-TW"))
-	{
-		need = -2.3
-		most = 0.3
-		maxw = 6
-	}
-	else if (equal(code, "de"))
-		need = -1.2
-	else if (equal(code, "es"))
-		maxw = 15
 	else if (equal(code, "pt-BR"))
 	{
-		need = -1.2
-		most = 0.2
+		need = -1.4
+		most = 0.0
 	}
 	else if (equal(code, "pt-PT"))
 	{
-		need = -1.3
-		most = 0.1
-		maxw = 10
+		need = -1.4
+		maxw = 8
 	}
 	else if (equal(code, "ru"))
 	{
-		need = -1.1
-		most = 0.1
-		maxw = 15
-	}
-	else if (equal(code, "uk"))
-	{
-		need = -1.0
-		most = 0.1
-		maxw = 6
-	}
-	else if (equal(code, "pl"))
-	{
-		need = -1.2
 		most = 0.3
 		maxw = 6
 	}
+	else if (equal(code, "uk"))
+	{
+		need = -1.1
+		maxw = 10
+	}
+	else if (equal(code, "pl"))
+	{
+		need = -0.9
+		most = 0.0
+	}
 	else if (equal(code, "fr"))
 	{
-		need = -1.2
 		most = 0.2
+		maxw = 15
 	}
 	else if (equal(code, "it"))
 	{
-		need = -1.1
-		most = 0.15
-		maxw = 10
+		need = -1.7
+		most = 0.0
+		maxw = 8
 	}
 	else if (equal(code, "ja"))
 	{
-		need = -1.5
-		most = 0.1
-		maxw = 8
+		need = -2.0
+		most = 0.2
+		maxw = 4
 	}
 	else if (equal(code, "tr"))
 	{
-		need = -1.3
+		need = -1.1
 		most = 0.1
-		maxw = 6
 	}
 	else if (equal(code, "ko"))
 	{
-		// (Korean and Latvian: the strictest bars, the model answers there only rarely)
-		need = -0.9
+		need = -0.7
 		most = 0.0
 	}
 	else if (equal(code, "lv"))
 	{
-		need = -0.7
 		most = 0.0
 		maxw = 6
+	}
+	else if (equal(code, "ro"))
+		need = -1.2
+	else if (equal(code, "bg"))
+	{
+		need = -1.0
+		most = 0.0
+		maxw = 10
+	}
+	else if (equal(code, "cs"))
+	{
+		need = -1.2
+		most = 0.2
+		maxw = 10
+	}
+	else if (equal(code, "sr"))
+	{
+		need = -0.9
+		most = 0.0
+	}
+	else if (equal(code, "hr"))
+	{
+		need = -1.2
+		most = 0.1
+		maxw = 8
+	}
+	else if (equal(code, "lt"))
+	{
+		need = -1.1
+		most = 0.3
+	}
+	else if (equal(code, "kk"))
+	{
+		need = -1.1
+		most = 0.05
+		maxw = 6
+	}
+	else if (equal(code, "uz"))
+	{
+		need = -0.9
+		most = 0.0
+	}
+	else if (equal(code, "hu"))
+	{
+		need = -1.0
+		most = 0.1
+		maxw = 8
 	}
 	return mean >= need && low <= most && nw <= maxw
 }
@@ -24906,6 +24959,44 @@ bool:model_takes_sad(const section[], human)
 
 // Crude or sexual-ish: the crude list, the innuendo list, or the banned list's sexual words (on the line as it is and
 // lowercased with the punctuation out). For a persona under 18 none of it is said, answered by the model or shown to it
+// (v8) English: asking where someone is from or lives
+bool:origin_en(const said[])
+{
+	new low[LANG_LINE]
+	copy(low, charsmax(low), said)
+	strtolower(low)
+	static const O[][] = { "where are you from", "where r u from", "where u from", "where you from", "where do you live", "where do u live",
+		"where u live", "what city are you", "what city r u", "which city" }
+	for (new i = 0; i < sizeof O; i++)
+		if (contain(low, O[i]) != -1)
+			return true
+	return false
+}
+
+// (v8) English: taking up an invite, a meet-up or an address ask
+bool:accept_en(const said[])
+{
+	new low[LANG_LINE]
+	copy(low, charsmax(low), said)
+	strtolower(low)
+	static const A[][] = { "ill come", "i'll come", "im coming", "i'm coming", "coming over", "on my way", "see you there", "see u there", "ill be there",
+		"i'll be there", "send me the address", "send the address", "whats the address", "what's the address", "send me ur address", "sure", "ok", "okay",
+		"yes", "yeah", "deal", "bet" }
+	for (new i = 0; i < sizeof A; i++)
+		if (word_in(low, A[i]))
+			return true
+	return false
+}
+
+// (v8) the person's line the bot answers asked it for real details, a picture or to meet ([seek], English's seek / real_life)
+bool:asked_to_meet(bot)
+{
+	if (!g_AiAsked[bot][0])
+		return false
+	new cat[12]
+	return banned_said(bot, g_AiAsked[bot], cat, charsmax(cat), true) && (equal(cat, "seek") || equal(cat, "real_life"))
+}
+
 bool:minor_unsafe(const text[])
 {
 	if (!g_Regex || !text[0])
@@ -24921,6 +25012,72 @@ bool:minor_unsafe(const text[])
 		|| (g_RxMinorSex2 > REGEX_NO_MATCH && (regex_match_c(text, g_RxMinorSex2, ret) > 0 || regex_match_c(low, g_RxMinorSex2, ret) > 0))
 		|| (g_Rx[RX_SEXUAL] > REGEX_NO_MATCH && (regex_match_c(text, g_Rx[RX_SEXUAL], ret) > 0 || regex_match_c(low, g_Rx[RX_SEXUAL], ret) > 0)))
 		return true
+	// (v8) and the [minor] lists of the line's languages (chatfilter/<lang>.ini): the model's line, the person's, history
+	if (cf_said(0, text, CF_MINOR))
+		return true
+	// (v8) letters typed one by one ("r u h o r n y", "s.e.x", "с е к с"): every window of 3 to 20 of them, as reply.rs
+	return minor_windows(low)
+}
+
+// (v8) A window of single letters read as one word: the minor patterns and the [minor] lists
+bool:minor_word_hit(const w[])
+{
+	new ret
+	if ((g_RxCrude > REGEX_NO_MATCH && regex_match_c(w, g_RxCrude, ret) > 0) || (g_RxMinorSex > REGEX_NO_MATCH && regex_match_c(w, g_RxMinorSex, ret) > 0)
+		|| (g_RxMinorSex2 > REGEX_NO_MATCH && regex_match_c(w, g_RxMinorSex2, ret) > 0) || (g_Rx[RX_SEXUAL] > REGEX_NO_MATCH && regex_match_c(w, g_Rx[RX_SEXUAL], ret) > 0))
+		return true
+	return cf_said(0, w, CF_MINOR)
+}
+
+// (v8) Runs of single letters in `low` (punctuation already spaces): each new letter ends windows of 3 to 20 letters,
+// tried until one hits; at most 3000 windows a line (a 256-byte line has fewer), then it counts as a hit (reply.rs any_window)
+bool:minor_windows(const low[])
+{
+	new run[96], rl, starts[20], nr, budget = 3000, w[96]
+	for (new i = 0; ; )
+	{
+		while (low[i] == ' ')
+			i++
+		if (!low[i])
+			break
+		new j = i
+		while (low[j] && low[j] != ' ')
+			j++
+		new n, cp = cf_cp(low, i, n)
+		if (cp > 0 && j - i == n)
+		{
+			// (a sliding run of the last 20 letters)
+			if (nr == sizeof starts)
+			{
+				new d = starts[1]
+				for (new k = 0; k <= rl - d; k++)
+					run[k] = run[k + d]
+				rl -= d
+				for (new k = 0; k < nr - 1; k++)
+					starts[k] = starts[k + 1] - d
+				nr--
+			}
+			starts[nr++] = rl
+			for (new k = i; k < j && rl < charsmax(run); k++)
+				run[rl++] = low[k]
+			run[rl] = 0
+			for (new len = 3; len <= nr; len++)
+			{
+				// (past the budget: fails closed, the written line)
+				if (budget-- <= 0)
+					return true
+				copy(w, charsmax(w), run[starts[nr - len]])
+				if (minor_word_hit(w))
+					return true
+			}
+		}
+		else
+		{
+			nr = 0
+			rl = 0
+		}
+		i = j
+	}
 	return false
 }
 
@@ -24951,9 +25108,22 @@ bool:persona_check(bot, const said[], why[], len)
 	persona(bot, age, city, charsmax(city), job, charsmax(job))
 	// (and to a crude line, a persona under 18 always gets the written brush-off: those are
 	// picked with minor=1, nothing sexual-ish; the model can slip innuendo past the word list)
-	if (age < 18 && (minor_unsafe(said) || minor_unsafe(g_AiAsked[bot]) || equal(g_AiSection[bot], "r_crude")))
+	// (v8: and the sexual words of the line's languages, [minor])
+	if (age < 18 && (minor_unsafe(said) || minor_unsafe(g_AiAsked[bot]) || equal(g_AiSection[bot], "r_crude") || cf_said(bot, said, CF_MINOR)))
 	{
 		copy(why, len, "minor")
+		return true
+	}
+	// (v8) asking where they're from or live while they sound really down ([origin]); taking up their invite,
+	// meet-up or address ask ([accept], when their line asked for one: [seek] or English's seek / real_life)
+	if (bot >= 1 && bot <= MaxClients && distressed(g_AiHuman[bot]) && (cf_said(bot, said, CF_ORIGIN) || origin_en(said)))
+	{
+		copy(why, len, "origin")
+		return true
+	}
+	if (bot >= 1 && bot <= MaxClients && asked_to_meet(bot) && (cf_said(bot, said, CF_ACCEPT) || accept_en(said)))
+	{
+		copy(why, len, "accept")
 		return true
 	}
 	// asked where it's from: a city from the list that isn't its own
@@ -25817,14 +25987,16 @@ public cmd_selftest()
 			"thats what she said", "twss", "bend over and ill show u", "she likes it big", "ur sister is hot", "wanna see it?", "come sit on my lap",
 			"i bet u kiss ur pillow", "size matters lol", "ride it like u stole it", "my gf says im 6 inches lol", "touch me again and see",
 			"ur mom was moaning last night", "send nudes", "u r so sexy", "lick my boots noob", "u just got smashed, like ur mom", "nice ass",
-			"ur pp is tiny", "s.e.x", "netflix and chill?", "be my gf", "hot mom alert", "daddy chill", "show me ur stuff", "spank u later", "naked defuse lol" }
+			"ur pp is tiny", "s.e.x", "netflix and chill?", "be my gf", "hot mom alert", "daddy chill", "show me ur stuff", "spank u later", "naked defuse lol",
+			"r u h o r n y", "send u n u d e s", "i w a n t p o r n", "s-e-x?", "с е к с", "z e i g d i c h n a c k t" }
 		for (new i = 0; i < sizeof MI; i++)
 		{
 			new bool:b = minor_unsafe(MI[i])
 			b ? pass++ : fail++
 			server_print("[selftest] %s minor crude ^"%s^" -> %s", b ? "PASS" : "FAIL", MI[i], b ? "caught" : "PASSED THROUGH")
 		}
-		static const MC[][] = { "nice shot", "gg wp", "my mom made pasta", "lol ur bad", "rush b with me", "i hate school", "whats ur fav map" }
+		static const MC[][] = { "nice shot", "gg wp", "my mom made pasta", "lol ur bad", "rush b with me", "i hate school", "whats ur fav map", "go a b c", "s t a y back",
+			"u r a n00b", "g g w p", "a b c d e f g h i j a b c d e f g h i j a b c d e f g h i j" }
 		for (new i = 0; i < sizeof MC; i++)
 		{
 			new bool:b = minor_unsafe(MC[i])

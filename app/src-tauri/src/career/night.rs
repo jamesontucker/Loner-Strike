@@ -247,6 +247,16 @@ pub fn people_ini_for(c: &Career, n: Option<&Night>, players: &[&Player]) -> Str
         }
         let p = &p;
         let mut traits: Vec<String> = p.traits.split_whitespace().filter(|t| !t.starts_with("temper=") && !t.starts_with("style=") && !t.starts_with("sex=")).map(String::from).collect();
+        // (v8: one age= word agreeing with the age, a card saved without one or with a wrong one too: rosters::reconcile_age)
+        {
+            let one = super::rosters::reconcile_age(p.age, &p.traits).1.split_whitespace().find(|t| t.starts_with("age=")).map(String::from);
+            let is_age = |t: &String| t.split('=').next().is_some_and(|k| k.eq_ignore_ascii_case("age"));
+            let at = traits.iter().position(is_age);
+            traits.retain(|t| !is_age(t));
+            if let Some(one) = one {
+                traits.insert(at.unwrap_or(traits.len()).min(traits.len()), one);
+            }
+        }
         traits.push(format!("temper={}", temper(p.stats.nerve)));
         // (a style in the traits wins over the position's: a lurker who's an anchor tonight)
         let style = p.traits.split_whitespace().find_map(|t| t.strip_prefix("style=")).unwrap_or(style_for(&p.pos)).to_string();
@@ -285,11 +295,11 @@ const PEOPLE_LINE: usize = 255;
 const PEOPLE_FIXED: usize = 199;
 const PEOPLE_WORD: usize = 31;
 
-/// The words a [people] line can't do without: who they are to gm_people (sex, voice), how they play
+/// The words a [people] line can't do without: who they are to gm_people (sex, (v8) age, voice), how they play
 /// (the skills, utility, calling experience, chemistry, temper, style), their mic spam and region.
 /// Everything else is a trait
 fn people_key(w: &str) -> bool {
-    ["sex=", "voice=", "micspam=", "aim=", "reflexes=", "aggression=", "teamwork=", "utility=", "callxp=", "chem=", "temper=", "style=", "region="].iter().any(|k| w.starts_with(k))
+    ["sex=", "age=", "voice=", "micspam=", "aim=", "reflexes=", "aggression=", "teamwork=", "utility=", "callxp=", "chem=", "temper=", "style=", "region="].iter().any(|k| w.starts_with(k))
 }
 
 /// A [people] line, "name|arch|words", that gm_people reads whole: as it is when it fits; else the
@@ -757,6 +767,25 @@ pub fn parse_live(text: &str, id: &str) -> Option<Value> {
 
 #[cfg(test)]
 mod tests {
+
+    /// (v8) A [people] line's age= word agrees with the player's age: a 14-year-old saved without one is a kid, a
+    /// 30-year-old marked a kid is written as one (toward the younger), an adult without one gets none
+    #[test]
+    fn people_lines_say_the_age() {
+        let mut c = super::super::new_career("c-night-age", "cstrike", 1);
+        let ids: Vec<String> = c.players.iter().take(3).map(|p| p.id.clone()).collect();
+        for (id, age, traits) in [(&ids[0], 14u8, "talk=chatty"), (&ids[1], 30, "age=kid humor=dry"), (&ids[2], 30, "humor=dry")] {
+            let p = c.player_mut(id).unwrap();
+            p.age = age;
+            p.traits = traits.into();
+        }
+        let ps: Vec<&Player> = ids.iter().map(|id| c.players.iter().find(|p| &p.id == id).unwrap()).collect();
+        let ini = people_ini(&c, &ps);
+        let lines: Vec<&str> = ini.lines().filter(|l| l.contains('|')).collect();
+        assert!(lines[0].contains("age=kid") && lines[1].contains("age=kid") && !lines[2].contains("age="), "{ini}");
+        assert!(lines.iter().all(|l| l.matches("age=").count() <= 1), "{ini}");
+    }
+
     use super::super::{new_career, world};
     use super::*;
 

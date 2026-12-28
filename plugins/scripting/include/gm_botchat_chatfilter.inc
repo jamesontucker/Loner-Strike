@@ -342,7 +342,7 @@ bool:cf_need(l)
 		if (line[0] == '[')
 		{
 			// ([swear] isn't blocked in game: its entries aren't kept)
-			bits = equal(line, "[slur]") ? CF_SLUR : equal(line, "[selfharm]") ? CF_SELFHARM : equal(line, "[seek]") ? CF_SEEK : equal(line, "[insult]") ? CF_INSULT : equal(line, "[ok]") ? CF_OK : 0
+			bits = equal(line, "[slur]") ? CF_SLUR : equal(line, "[selfharm]") ? CF_SELFHARM : equal(line, "[seek]") ? CF_SEEK : equal(line, "[insult]") ? CF_INSULT : equal(line, "[ok]") ? CF_OK : equal(line, "[minor]") ? CF_MINOR : equal(line, "[origin]") ? CF_ORIGIN : equal(line, "[accept]") ? CF_ACCEPT : 0
 			continue
 		}
 		if (bits)

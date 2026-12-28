@@ -123,12 +123,44 @@ pub fn index(code: &str) -> Option<usize> {
 
 /// The app's code for any code `index` knows ("ua" -> "uk", "pt-br" -> "pt-BR").
 pub fn code(code: &str) -> Option<&'static str> {
-    index(code).map(|i| LANGS[i])
+    index(code).map(|i| LANGS[i]).or_else(|| app_only(code))
+}
+
+/// (v8) Languages the AI Conversation model writes only in the app's own talks (Career IRC and Locker room, co-op, Try it,
+/// the coach), never in the game: its client can't draw them (Thai needs shaping; reply::shown). Not in LANGS: no phrase
+/// table, no plugin folder; their filter lists are their own (wordlist.rs app_only_hits). (code, English name)
+pub const APP_ONLY: &[(&str, &str)] = &[("th", "Thai")];
+
+/// (v8) An app-only language's code from the codes people use ("th", "th-TH", "tha")
+fn app_only(code: &str) -> Option<&'static str> {
+    let low = code.trim().to_ascii_lowercase().replace('_', "-");
+    let head = low.split('-').next().unwrap_or("");
+    APP_ONLY.iter().find(|(c, _)| *c == head || (*c == "th" && head == "tha")).map(|(c, _)| *c)
+}
+
+/// (v8) A Thai letter (the Thai block: consonants, vowels and their marks, digits)
+pub fn thai(c: char) -> bool {
+    ('\u{0E00}'..='\u{0E7F}').contains(&c)
+}
+
+/// (v8) A line written in Thai: two Thai letters or more, and at least half of its letters
+fn thai_line(text: &str) -> bool {
+    let (mut th, mut all) = (0, 0);
+    for c in text.chars().filter(|c| c.is_alphabetic() || thai(*c)) {
+        all += 1;
+        if thai(c) {
+            th += 1;
+        }
+    }
+    th >= 2 && th * 2 >= all
 }
 
 /// The language's name in English ("Russian"); the code itself for one bot chat doesn't know.
 pub fn english_name(code: &str) -> String {
-    index(code).map(|i| NAMES[i].to_string()).unwrap_or_else(|| code.to_string())
+    index(code)
+        .map(|i| NAMES[i].to_string())
+        .or_else(|| app_only(code).and_then(|c| APP_ONLY.iter().find(|(x, _)| *x == c)).map(|(_, n)| n.to_string()))
+        .unwrap_or_else(|| code.to_string())
 }
 
 /// The two languages that share their writing and most words closely enough that one line can't
@@ -244,7 +276,8 @@ struct Table {
     telling: Vec<String>,
     /// `[words]`: words that tell the language apart
     words: Vec<String>,
-    /// phrases whose English is an insult or a slur ("нуб" -> "noob", "去死" -> "kys"), longest first
+    /// phrases whose English is an insult or a slur ("нуб" -> "noob", "去死" -> "kys"), or (v8) someone sounding really down
+    /// ("хочу умереть" -> "i want to die": reply::distress_in), longest first
     flagged: Vec<(String, String)>,
 }
 
@@ -286,7 +319,7 @@ fn parse(l: usize, text: &str) -> Table {
             continue;
         }
         // (and "kill yourself" talk: the English "kys" / "go die" of "убейте себя", "самовипились"; reply::self_harm_in)
-        if super::reply::has_insult(&to) || super::reply::has_slur(&to) || super::reply::has_self_harm(&to) || super::reply::has_seek(&to) {
+        if super::reply::has_insult(&to) || super::reply::has_slur(&to) || super::reply::has_self_harm(&to) || super::reply::has_seek(&to) || super::reply::distress_en(&to) {
             t.flagged.push((from.clone(), to.clone()));
         }
         let short = from.chars().count() < 3 && from.chars().next().is_some_and(|c| (c as u32) < 0x800);
@@ -440,6 +473,10 @@ pub fn scores(text: &str) -> [i32; 38] {
 /// The language `text` is in, or None when nothing in it tells ("gg", "ok", a name). A tie goes to
 /// `prefer` when it's one of them (the app's language), else to the first in LANGS's order.
 pub fn detect(text: &str, prefer: &str) -> Option<&'static str> {
+    // (v8: Thai, an app-only language, by its letters)
+    if thai_line(text) {
+        return Some("th");
+    }
     let s = scores(text);
     let top = *s.iter().max().unwrap_or(&0);
     if top < SURE {
@@ -460,6 +497,9 @@ const SURE: i32 = 5;
 /// twin, the first of them); None for a tie between others ("ти такий нуб" reads as Russian, Ukrainian or
 /// Bulgarian alike) or a line that doesn't tell. A tie is left to detect() with the app's language.
 pub fn detect_clear(text: &str) -> Option<&'static str> {
+    if thai_line(text) {
+        return Some("th");
+    }
     let s = scores(text);
     let top = *s.iter().max().unwrap_or(&0);
     if top < SURE {
@@ -518,6 +558,10 @@ fn scripts(l: usize) -> &'static [Script] {
 /// Portuguese) at least twice the wanted one's score and 8 ahead. One stray word another table knows ("my" is
 /// Polish for "we", "давай" is Bulgarian too) isn't a different language; a line of English words is.
 pub fn written_in(text: &str, want: &str) -> bool {
+    // (v8: Thai, app-only: its letters, or only a few others - "gg", "555")
+    if app_only(want) == Some("th") && index(want).is_none() {
+        return thai_line(text) || text.chars().filter(|c| c.is_alphabetic() && !thai(*c)).count() <= 4;
+    }
     let Some(w) = index(want) else { return true };
     let allowed = scripts(w);
     if text.chars().filter_map(script_of).any(|sc| sc != Script::Latin && !allowed.contains(&sc)) {

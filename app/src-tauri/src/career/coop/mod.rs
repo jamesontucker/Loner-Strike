@@ -1302,7 +1302,19 @@ pub fn friend_action(path: &str, m: &Mate, b: &Value) -> Result<Value, String> {
             // lockermem.rs; the model reads a line the rules can't place, when it's up)
             // (named the way the Locker room reads names: @nick, nick:, a name anywhere, a short form
             // or a close typo: irc.rs)
-            let bot = super::irc::read(&c, "#clan", &text).all().into_iter().filter_map(|id| c.player(&id)).find(|p| p.clan == c.clan.id && !is_human(p)).map(|p| (p.id.clone(), p.name.clone()));
+            // (v8b: a line that sounds really down gets the written support line, AI Conversation on or off; a clan bot
+            // answers it even when nobody was named)
+            let support = crate::smartchat::support_for(&text, &[], false, &crate::smartchat::reply::app_lang(), c.messages.len());
+            let named = super::irc::read(&c, "#clan", &text).all().into_iter().filter_map(|id| c.player(&id)).find(|p| p.clan == c.clan.id && !is_human(p));
+            let bot = named.or_else(|| support.as_ref().and_then(|_| c.players.iter().find(|p| p.clan == c.clan.id && !is_human(p)))).map(|p| (p.id.clone(), p.name.clone()));
+            // (someone down: the support line and nothing else - no model, nothing remembered from it)
+            if let (Some(line), Some((bot, _))) = (&support, &bot) {
+                let _ = their_change(m, |c| {
+                    super::talk::say_raw(c, "#clan", bot, line, "");
+                    Ok(())
+                });
+                return Ok(json!({"ok": true}));
+            }
             if let Some((bot, name)) = bot {
                 let up = crate::smartchat::ready_for_talk();
                 let pid = player_of(&c, &m.id).map(|p| p.id.clone()).unwrap_or_default();
