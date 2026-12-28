@@ -430,6 +430,7 @@ new Float:g_JoinAt[33]                                 // when it came on the se
 new g_ThinkOf                                          // (debug: whose think it is - 0 between them)
 new bool:g_ZInLogged[33]                               // (correctness log: a zombie's way into a base said once)
 #define TASK_ESCNOTE 7700
+new Float:g_StraightOff[33]                             // (straight_in given up a moment: pressed to something)
 new Float:g_LastVel[33][2]                              // (correctness log: a builder's speed its last command)
 new bool:g_Overrun[MAX_ACT], Float:g_EscAt[33], Float:g_EscFrom[33][3]   // (a fort overrun; a builder's escape from it: when, from where)
 new Float:g_PushTo[33][3], Float:g_PushUntil[33]        // straight in through a plain door from right in front (straight_in)
@@ -6939,7 +6940,7 @@ bool:step_aside_spot(id, k, const Float:me[3], const Float:land[3], Float:spot[3
 bool:straight_in(id, Float:now)
 {
 	new k = g_Act[g_S], o = g_DoorOp[g_S]
-	if (o < 0 || sb_is(k) || sb_shown(k) || !bb_prep())
+	if (o < 0 || sb_is(k) || sb_shown(k) || !bb_prep() || now < g_StraightOff[id])
 		return false
 	new Float:me[3], Float:to[3], Float:mid = door_mid()
 	pev(id, pev_origin, me)
@@ -6962,6 +6963,43 @@ bool:straight_in(id, Float:now)
 			dbg("%d: in front of base %d's door (%.0f out, %.0f to the side) but no straight walk in (%.2f of the way clear, %.0f %.0f %.0f to %.0f %.0f %.0f)", id, k, -across, off, f, me[0], me[1], me[2], to[0], to[1], to[2])
 		}
 		return false
+	}
+	// (someone of its own standing in the doorway: asked to step aside, as one asks at a door - aztec's base 5 had a
+	// builder walk into the back of the one standing just inside for the last 20 s of the prep)
+	{
+		new Float:f
+		engfunc(EngFunc_TraceHull, me, to, DONT_IGNORE_MONSTERS, (pev(id, pev_flags) & FL_DUCKING) ? HULL_HEAD : HULL_HUMAN, id, 0)
+		get_tr2(0, TR_flFraction, f)
+		new hit = get_tr2(0, TR_pHit)
+		static Float:asked[33]
+		if (f < 1.0 && hit >= 1 && hit <= MaxClients && human_bot(hit) && g_BotBase[hit] == g_S && now > asked[hit] + 2.0)
+		{
+			asked[hit] = now
+			dbg("%d: in front of base %d's door, %d stands in the way in: it steps aside", id, k, hit)
+			new was = g_S
+			clear_landing(hit)
+			g_S = was
+		}
+	}
+	// (pressed to something that doesn't give a second and more: the route round, not the push)
+	static Float:pressAt[33]
+	{
+		new Float:v[3]
+		pev(id, pev_velocity, v)
+		if (now < g_PushUntil[id] && v[0] * v[0] + v[1] * v[1] < 400.0)
+		{
+			if (pressAt[id] <= 0.0)
+				pressAt[id] = now
+			else if (now - pressAt[id] > 1.5)
+			{
+				pressAt[id] = 0.0
+				g_PushUntil[id] = 0.0
+				g_StraightOff[id] = now + 3.0
+				return false
+			}
+		}
+		else
+			pressAt[id] = 0.0
 	}
 	if (now >= g_PushUntil[id] + 1.0)
 		dbg("%d: in front of base %d's door (%.0f out, %.0f to the side): straight in", id, k, -across, off)
