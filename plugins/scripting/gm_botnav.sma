@@ -312,7 +312,7 @@ new Float:GRAV_B[4] = { 800.0, 600.0, 400.0, 400.0 }
 new g_JcState, g_JcArea, g_JcK, g_JcFly, g_JcEasy, g_JcShort, g_pJumpSave
 new Float:g_JmpExpAt[MAX_JUMPS][2], bool:g_JmpExp[MAX_JUMPS][2]   // (a landing a known enemy sees, by team: when judged, and so)
 new g_JsMade, g_JsMiss, g_JsOver, g_JsSwap, g_JsAbort, Float:g_JsMaxRatio
-new Float:g_SeenFoeAt[33], g_JmpSwapBack[33], bool:g_JmpSwap[33], Float:g_JmpSwapAt[33], Float:g_AirDuckUntil[33], bool:g_PressJump[33], Float:g_DriveX[33], Float:g_DriveY[33], Float:g_DriveAt[33], Float:g_AirTurn[33], Float:g_LadDuckUntil[33], Float:g_PreYaw[33], Float:g_PreAt[33], g_PreSide[33]
+new Float:g_SeenFoeAt[33], g_JmpSwapBack[33], bool:g_JmpSwap[33], Float:g_JmpSwapAt[33], Float:g_AirDuckUntil[33], bool:g_PressJump[33], Float:g_DriveX[33], Float:g_DriveY[33], Float:g_DriveAt[33], Float:g_AirTurn[33], Float:g_LadDuckUntil[33], Float:g_PreYaw[33], Float:g_PreAt[33], g_PreSide[33], Float:g_JtUntil[33]
 #define BN_CHASE 64                   // a route after someone: its jumps are worth more (with BN_HURRY's run from someone)
 new g_JfFound
 new bool:g_UseLad                                  // (astar: this search may climb)
@@ -2136,8 +2136,9 @@ Float:takeoff_cap(id, j, Float:run)
 {
 	// (a prestrafe by keys for the best, over a run-up long enough: its first 64 to get to a full run from the start's
 	// slow-down, the rest strafing with the view turned 27.5 off the run - what pm_shared's ground move gives for it)
+	// (the keys' zigzag gets 0.8 of the ideal curve's gain: 271 at 250 over a 208 run-up, where the curve says 275)
 	if (g_JumpSkill[id] >= 3 && g_JmpRun[j] >= 100.0)
-		return run * prestrafe(g_JmpRun[j] - 64.0)
+		return run * (1.0 + (prestrafe(g_JmpRun[j] - 64.0) - 1.0) * 0.8)
 	return run
 }
 
@@ -4776,7 +4777,7 @@ bool:smoke_between(const Float:a[3], const Float:b[3])
 public n_set_jumps(plugin, params)
 {
 	new id = get_param(1)
-	if (1 <= id <= 32)
+	if (1 <= id <= 32 && get_gametime() >= g_JtUntil[id])        // (not while botnav_jumptest has it)
 	{
 		g_JumpMode[id] = get_param(2)
 		g_JumpMax[id] = get_param(3)
@@ -5600,6 +5601,7 @@ public cmd_jumptest()
 	g_JumpMode[id] = 1
 	g_JumpMax[id] = 4
 	g_JumpSkill[id] = 3
+	g_JtUntil[id] = get_gametime() + 12.0
 	// ([maxspeed] [gravity] [skill]: a class's speed and gravity to try it with)
 	if (read_argc() > 3)
 	{
