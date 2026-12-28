@@ -112,6 +112,7 @@ new g_pSaved, g_pHard, g_pZTry, g_pDoors
 // each base's way in this round (DK_HARD unless drawn: a base made after the build's start keeps the hard door)
 enum { DK_HARD, DK_PLAIN, DK_CRAWL, DK_JUMP, DK_TOWER }
 new g_DoorKind[MAX_ACT]
+new Float:g_KeepTo[33][2], Float:g_KeepBack[33]          // (keep_in: a builder's step back onto its base's floor, by its keys)
 
 // ---- this round
 enum { I_TODO, I_SKIP }
@@ -3029,13 +3030,15 @@ public sb_prethink(id)
 	{
 		new Float:to = p[j] + v[j] * 0.1
 		if (to < g_SbLo[i][j] + 2.0 || to > g_SbHi[i][j] - 2.0)
-		{
-			v[j] = 0.0
 			held = true
-		}
 	}
+	// (about to step off its floor: a step back toward its middle by its walk keys - as a player stops at an edge)
 	if (held)
-		set_pev(id, pev_velocity, v)
+	{
+		g_KeepTo[id][0] = (g_SbLo[i][0] + g_SbHi[i][0]) * 0.5
+		g_KeepTo[id][1] = (g_SbLo[i][1] + g_SbHi[i][1]) * 0.5
+		g_KeepBack[id] = get_gametime() + 0.25
+	}
 	return FMRES_IGNORED
 }
 
@@ -3074,11 +3077,11 @@ keep_in(id)
 	}
 	if (on_floor(k, p, 12.0))
 		return
-	pev(id, pev_velocity, v)
-	new Float:d = floatmax(1.0, dist2d(p, last[id]))
-	for (new i = 0; i < 2; i++)
-		v[i] = (last[id][i] - p[i]) / d * 180.0
-	set_pev(id, pev_velocity, v)
+	// (a step back onto it by its walk keys)
+	g_KeepTo[id][0] = last[id][0]
+	g_KeepTo[id][1] = last[id][1]
+	g_KeepBack[id] = get_gametime() + 0.25
+	#pragma unused v
 }
 
 // Over the floor of candidate base k, or that near it

@@ -6427,6 +6427,16 @@ public fw_postthink(id)
 // lids, and the brain's crouch after a builder it had knifed in the doorway, with no roll made): no jump nor crouch there
 public fw_cmdstart_last(id, uc, seed)
 {
+	// (stepping back onto its base's floor at its edge: its walk keys toward the inside, against where it faces)
+	if (id >= 1 && id <= 32 && is_user_alive(id) && get_gametime() < g_KeepBack[id] && get_gametime() >= g_StepOutUntil[id] && !esc_on(id) && g_EscAt[id] <= 0.0)
+	{
+		new Float:va[3], Float:me[3]
+		get_uc(uc, UC_ViewAngles, va)
+		pev(id, pev_origin, me)
+		new Float:rel = floatatan2(g_KeepTo[id][1] - me[1], g_KeepTo[id][0] - me[0], degrees) - va[1]
+		set_uc(uc, UC_ForwardMove, floatcos(rel, degrees) * 200.0)
+		set_uc(uc, UC_SideMove, -floatsin(rel, degrees) * 200.0)
+	}
 	// (stepping out from under a block a teammate's putting in: its walk keys toward the way out, against where it faces)
 	if (id >= 1 && id <= 32 && is_user_alive(id) && get_gametime() < g_StepOutUntil[id])
 	{
