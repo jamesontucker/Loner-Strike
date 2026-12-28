@@ -7291,7 +7291,7 @@ catch_note(victim, attacker)
 	new Float:dx = a[0] - v[0], Float:dy = a[1] - v[1], Float:dl = floatmax(1.0, floatsqroot(dx * dx + dy * dy))
 	new Float:toward = sp > 1.0 ? (vel[0] * dx + vel[1] * dy) / (sp * dl) : 0.0
 	// (cornered: of 8 steps 40 away, none clear of walls that takes it further from the zombie)
-	new free, Float:to[3], Float:f
+	new free, freeBodies, Float:to[3], Float:f
 	for (new k = 0; k < 8; k++)
 	{
 		new Float:yaw = k * 45.0
@@ -7303,11 +7303,20 @@ catch_note(victim, attacker)
 		engfunc(EngFunc_TraceHull, v, to, IGNORE_MONSTERS, (pev(victim, pev_flags) & FL_DUCKING) ? HULL_HEAD : HULL_HUMAN, victim, 0)
 		get_tr2(0, TR_flFraction, f)
 		if (f >= 0.99)
+		{
 			free++
+			// (and not shut by bodies - zombies or its own side packed round it)
+			engfunc(EngFunc_TraceHull, v, to, DONT_IGNORE_MONSTERS, (pev(victim, pev_flags) & FL_DUCKING) ? HULL_HEAD : HULL_HUMAN, victim, 0)
+			get_tr2(0, TR_flFraction, f)
+			if (f >= 0.99)
+				freeBodies++
+		}
 	}
 	new cause[24]
 	if (!free)
 		copy(cause, charsmax(cause), "cornered")
+	else if (!freeBodies)
+		copy(cause, charsmax(cause), "boxed in by bodies")
 	else if (sp < 20.0)
 		copy(cause, charsmax(cause), "stood still")
 	else if (toward > 0.5)
