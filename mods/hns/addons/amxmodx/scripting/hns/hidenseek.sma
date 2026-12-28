@@ -135,7 +135,11 @@ new g_HcLevel = -1, g_HcLevelMap[32], g_HcStreak, g_HcUpAcc;
 #define HC_FLOOR 5
 new g_HcFloor;
 new g_HbSkill[33] = { 2, ... };
-new g_HbDestHow[33], bool:g_bHbInPocket[33], g_HsFar[33];
+new g_HbDestHow[33], bool:g_bHbInPocket[33];
+// (Chase: a runner where no seeker can get - hns_snowtown's hider spawn roof, railed, no way on or off on the mesh - gets
+// off it the way a player does, a run and a crouch-jump down to the nearest floor the seekers reach; and the seekers'
+// sweep: when each place was last within 500 of a seeker, what the team has and hasn't looked at)
+new Float:g_fHcLeapTo[33][3], Float:g_fHcLeapUntil[33], Float:g_fHcLeapCheck[33], Float:g_fHcLeapJump[33];
 new bool:g_bChase;
 new Float:g_fHcFloodAt, bool:g_bHcFlood;
 new Float:g_fHcCheckAt[33], Float:g_fHcHopAt[33], g_HcRuns[33];
@@ -147,6 +151,7 @@ new g_HcOpen[HC_AREAS], g_HcOpenDone, g_HcOpenOf;
 // an island, the seekers come up the ladder and that's the end of it; hns_tyo's Ts ran round their spawn roof and 60 of
 // 70 died there. Slot 5, after the openness)
 new g_HcEscape[HC_AREAS], g_HcEscapeDone;
+new Float:g_fHsVisit[HC_AREAS], Float:g_fHsVisitAt, g_HsVisitRound = -1;
 // (the share of the map's areas that are islands, once known: -1 not yet. hns_bot_climb_chase -1 in Chase: seekers go up
 // ladders by it - every seeker on a map of roofs joined by ladders took hns_tyo's Ts off their roofs in 25 s)
 new Float:g_fHcIslands = -1.0;
@@ -1567,6 +1572,10 @@ public fwdCmdStart(plr, ucHandle, seed)
 	if( g_HbFlash[plr] && is_user_bot(plr) )
 	{
 		hnsbot_flash_cmd(plr, ucHandle);
+	}
+	else if( g_bChase && is_user_bot(plr) && cs_get_user_team(plr) == HNS_TEAM_HIDER && get_gametime() < g_fHcLeapUntil[plr] )
+	{
+		hnschase_leap_cmd(plr, ucHandle);
 	}
 	else if( g_bChase && g_HideTimer < 0 && is_user_bot(plr) && cs_get_user_team(plr) == HNS_TEAM_HIDER && g_HbState[plr] != HB_NONE )
 	{
@@ -4050,6 +4059,10 @@ public taskHnsBots()
 	{
 		hnschase_seeker_flood(fNow);
 		hnschase_openness();
+		if( g_HideTimer < 0 )
+		{
+			hnsseek_visits(fNow);
+		}
 	}
 	if( bOn && g_HideTimer < 0 && fNow - g_fHbSweptAt >= 0.5 )
 	{
@@ -6495,16 +6508,24 @@ hnsseek_next(plr)
 		}
 		if( far < min(fl5, 4) )
 		{
-			new cnt5 = botnav_area_count(), step5 = cnt5 / 600 + 1, best5 = -1, Float:dBest5 = 1200.0, Float:fP5[3];
+			// (where the team looked longest ago - the memory every seeker shares, as players call "nobody's checked south-west";
+			// the farthest walk alone kept picking the same far roofs, and hns_snowtown's low south-west went unvisited 70-150 s)
+			new cnt5 = min(botnav_area_count(), HC_AREAS), step5 = cnt5 / 600 + 1, best5 = -1, Float:dBest5 = 15.0, Float:fP5[3];
 			for( new a5 = random(step5); a5 < cnt5; a5 += step5 )
 			{
 				new Float:d5 = hnschase_seek_dist(a5);
-				if( d5 > dBest5 )
+				if( d5 < 0.0 )
+				{
+					continue;
+				}
+				// (how long unlooked-at, a little for the walk: the far side of a quiet map first)
+				new Float:sc5 = (get_gametime() - g_fHsVisit[a5]) + d5 / 400.0;
+				if( sc5 > dBest5 )
 				{
 					botnav_area(a5, fP5);
 					if( !botnav_pocket(fP5) )
 					{
-						dBest5 = d5;
+						dBest5 = sc5;
 						best5 = a5;
 					}
 				}
@@ -7668,6 +7689,12 @@ bool:hnschase_go(plr, Float:fNow, bool:bRun, seeker)
 hnschase_hider(plr, Float:fNow)
 {
 	new seeker;
+	// (somewhere no seeker can get - sitting the round out - off it, as a player jumps down from a roof; not in hide time's
+	// first 2 s, the floods aren't there yet)
+	if( fNow < g_fHcLeapUntil[plr] || (fNow - g_fHbSpawnTime[plr] > 2.0 && hnschase_leap_start(plr, fNow)) )
+	{
+		return;
+	}
 	// (hns_bot_debug: how a runner comes to be in a pit it can't get out of - a run's pick, the flee's, cornered, or a
 	// fall on the way to somewhere else)
 	if( get_pcvar_num(hns_bot_debug) && (pev(plr, pev_flags) & FL_ONGROUND) )
@@ -7835,6 +7862,137 @@ hnschase_hider(plr, Float:fNow)
 }
 
 // A seeker right on it: a hop now and then (a stab aimed at a hider's middle goes under one in the air)
+// A runner off somewhere no seeker can get to: the nearest floor below that the seekers do reach, a jump down to it
+// (40-420 below, within 300 across). Started when found; the keys are hnschase_leap_cmd's
+bool:hnschase_leap_start(plr, Float:fNow)
+{
+	if( fNow < g_fHcLeapCheck[plr] || fNow < g_fHcLeapUntil[plr] )
+	{
+		return false;
+	}
+	g_fHcLeapCheck[plr] = fNow + 2.0;
+	new Float:fMe[3], Float:fC[3];
+	pev(plr, pev_origin, fMe);
+	new here = botnav_area_at(fMe);
+	if( here < 0 || hnschase_seek_dist(here) >= 0.0 || !(pev(plr, pev_flags) & FL_ONGROUND) )
+	{
+		return false;
+	}
+	new count = botnav_area_count(), best = -1, Float:dBest = 300.0;
+	for( new a = 0; a < count; a++ )
+	{
+		if( a == here || hnschase_seek_dist(a) < 0.0 )
+		{
+			continue;
+		}
+		botnav_area(a, fC);
+		new Float:dz = fMe[2] - 36.0 - fC[2];
+		if( dz < 40.0 || dz > 420.0 )
+		{
+			continue;
+		}
+		new Float:dx = fC[0] - fMe[0], Float:dy = fC[1] - fMe[1], Float:d = floatsqroot(dx * dx + dy * dy);
+		if( d < dBest )
+		{
+			dBest = d;
+			best = a;
+		}
+	}
+	if( best < 0 )
+	{
+		return false;
+	}
+	botnav_area(best, g_fHcLeapTo[plr]);
+	g_fHcLeapUntil[plr] = fNow + 3.0;
+	botnav_stop(plr);
+	if( get_pcvar_num(hns_bot_debug) )
+	{
+		log_message("HNS_LEAP bot=%d from=%.0f %.0f %.0f to=%.0f %.0f %.0f (no seeker gets where it stands)", plr, fMe[0], fMe[1], fMe[2],
+			g_fHcLeapTo[plr][0], g_fHcLeapTo[plr][1], g_fHcLeapTo[plr][2]);
+	}
+	return true;
+}
+
+// The leap's keys: facing the floor it's for, a run at it, the jump at the edge (on the ground and moving), crouched in the
+// air - the game moves it. Over once it's on a floor the seekers reach
+hnschase_leap_cmd(plr, uc)
+{
+	new Float:fMe[3], Float:fNow = get_gametime(), Float:ang[3];
+	pev(plr, pev_origin, fMe);
+	new here = botnav_area_at(fMe);
+	new bool:ground = (pev(plr, pev_flags) & FL_ONGROUND) != 0;
+	if( ground && here >= 0 && hnschase_seek_dist(here) >= 0.0 )
+	{
+		g_fHcLeapUntil[plr] = 0.0;
+		g_HbState[plr] = HB_NONE;
+		return;
+	}
+	ang[1] = floatatan2(g_fHcLeapTo[plr][1] - fMe[1], g_fHcLeapTo[plr][0] - fMe[0], degrees);
+	new buttons = get_uc(uc, UC_Buttons) & ~(IN_JUMP | IN_DUCK | IN_BACK | IN_MOVELEFT | IN_MOVERIGHT | IN_ATTACK | IN_ATTACK2);
+	buttons |= IN_FORWARD;
+	new Float:fV[3];
+	pev(plr, pev_velocity, fV);
+	if( ground && fNow >= g_fHcLeapJump[plr] && fV[0] * fV[0] + fV[1] * fV[1] > 150.0 * 150.0 )
+	{
+		buttons |= IN_JUMP;
+		g_fHcLeapJump[plr] = fNow + 0.5;
+	}
+	if( !ground )
+	{
+		buttons |= IN_DUCK;
+	}
+	set_uc(uc, UC_ViewAngles, ang);
+	set_uc(uc, UC_ForwardMove, 250.0);
+	set_uc(uc, UC_SideMove, 0.0);
+	set_uc(uc, UC_Buttons, buttons);
+	set_pev(plr, pev_v_angle, ang);
+	set_pev(plr, pev_angles, ang);
+}
+
+// The team's memory of where it has looked: each area's last time a living seeker was within 500 (every half second)
+hnsseek_visits(Float:fNow)
+{
+	if( g_HsVisitRound != g_PlRoundNo )
+	{
+		g_HsVisitRound = g_PlRoundNo;
+		new count = min(botnav_area_count(), HC_AREAS);
+		for( new a = 0; a < count; a++ )
+		{
+			g_fHsVisit[a] = fNow;
+		}
+	}
+	if( fNow - g_fHsVisitAt < 0.5 )
+	{
+		return;
+	}
+	g_fHsVisitAt = fNow;
+	new Float:fS[33][3], ns;
+	for( new i = 1; i <= g_MaxPlayers; i++ )
+	{
+		if( g_bConnected[i] && g_bAlive[i] && cs_get_user_team(i) == HNS_TEAM_SEEKER )
+		{
+			pev(i, pev_origin, fS[ns++]);
+		}
+	}
+	if( !ns )
+	{
+		return;
+	}
+	new count = min(botnav_area_count(), HC_AREAS), Float:fC[3];
+	for( new a = 0; a < count; a++ )
+	{
+		botnav_area(a, fC);
+		for( new k = 0; k < ns; k++ )
+		{
+			if( floatabs(fC[0] - fS[k][0]) < 500.0 && floatabs(fC[1] - fS[k][1]) < 500.0 && floatabs(fC[2] + 36.0 - fS[k][2]) < 200.0 )
+			{
+				g_fHsVisit[a] = fNow;
+				break;
+			}
+		}
+	}
+}
+
 hnschase_hop_cmd(plr, uc)
 {
 	new Float:fNow = get_gametime();

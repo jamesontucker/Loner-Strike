@@ -320,12 +320,14 @@ new g_JfLine[JF_MAX][160], g_JfTraces
 new bool:g_JmpChecked[MAX_JUMPS], bool:g_JmpOff[MAX_JUMPS], bool:g_JmpEasy[MAX_JUMPS], Float:g_JmpVmin[MAX_JUMPS], Float:g_JmpSave[MAX_JUMPS]
 // (and by gravity - 800, 600, 400: a 0.75-gravity zombie class flies farther and higher. The least speed that lands
 // there (9999 none) and a speed that does)
-new Float:g_JmpVminG[MAX_JUMPS][3], Float:g_JmpVhiG[MAX_JUMPS][3], Float:g_FlyG = 800.0, g_JmpGB
-new const Float:GRAV_B[3] = { 800.0, 600.0, 400.0 }
+new Float:g_JmpVminG[MAX_JUMPS][4], Float:g_JmpVhiG[MAX_JUMPS][4], Float:g_FlyG = 800.0, g_JmpGB
+// (and a 4th: the server's own sv_gravity when it's under 400 - Scoutz's 210 - so jumps only that light a world makes
+// aren't thrown out; else 400 again)
+new Float:GRAV_B[4] = { 800.0, 600.0, 400.0, 400.0 }
 new g_JcState, g_JcArea, g_JcK, g_JcFly, g_JcEasy, g_JcShort, g_pJumpSave
 new Float:g_JmpExpAt[MAX_JUMPS][2], bool:g_JmpExp[MAX_JUMPS][2]   // (a landing a known enemy sees, by team: when judged, and so)
 new g_JsMade, g_JsMiss, g_JsOver, g_JsSwap, Float:g_JsMaxRatio
-new Float:g_SeenFoeAt[33], g_JmpSwapBack[33], bool:g_JmpSwap[33], Float:g_JmpSwapAt[33], Float:g_AirDuckUntil[33]
+new Float:g_SeenFoeAt[33], g_JmpSwapBack[33], bool:g_JmpSwap[33], Float:g_JmpSwapAt[33], Float:g_AirDuckUntil[33], bool:g_PressJump[33]
 #define BN_CHASE 64                   // a route after someone: its jumps are worth more (with BN_HURRY's run from someone)
 new g_JfFound
 new bool:g_UseLad                                  // (astar: this search may climb)
@@ -367,6 +369,7 @@ public plugin_init()
 	register_plugin(PLUGIN, VERSION, AUTHOR)
 	register_forward(FM_PlayerPostThink, "fw_postthink", 1)
 	register_forward(FM_CmdStart, "fw_cmdstart")
+	register_forward(FM_CmdStart, "fw_cmdstart_jump")
 	register_event("HLTV", "ev_newround", "a", "1=0", "2=0")
 	register_srvcmd("botnav_info", "cmd_info")
 	g_pDebug = register_cvar("botnav_debug", "0")
@@ -1954,7 +1957,7 @@ load_jumps()
 		g_JmpMiss[j] = floatmax(g_JmpMiss[j], jump_under(j))
 		g_JmpChecked[j] = g_JmpOff[j] = g_JmpEasy[j] = false
 		g_JmpVmin[j] = g_JmpSpeed[j]
-		g_JmpVminG[j][0] = g_JmpVminG[j][1] = g_JmpVminG[j][2] = 9999.0
+		g_JmpVminG[j][0] = g_JmpVminG[j][1] = g_JmpVminG[j][2] = g_JmpVminG[j][3] = 9999.0
 		g_JmpSave[j] = 0.0
 		g_JmpExpAt[j][0] = g_JmpExpAt[j][1] = 0.0
 		g_Jumps++
@@ -2055,7 +2058,9 @@ jump_check(j)
 	// (at each gravity: a speed that lands from the takeoff and 4 either side - the finder's, or as much less as the
 	// gravity is (the same reach) - and the least that does)
 	new bool:any
-	for (new gb = 0; gb < 3; gb++)
+	new Float:svg = get_cvar_float("sv_gravity")
+	GRAV_B[3] = (svg > 50.0 && svg < 390.0) ? svg : 400.0
+	for (new gb = 0; gb < 4; gb++)
 	{
 		g_FlyG = GRAV_B[gb]
 		g_JmpVminG[j][gb] = g_JmpVhiG[j][gb] = 9999.0
@@ -2175,6 +2180,8 @@ grav_b(id)
 	if (g <= 0.0)
 		g = 1.0
 	g *= get_cvar_float("sv_gravity")
+	if (GRAV_B[3] < 399.0 && g <= GRAV_B[3] + 1.0)
+		return 3
 	return g <= 401.0 ? 2 : (g <= 601.0 ? 1 : 0)
 }
 
@@ -3206,7 +3213,7 @@ bool:mount_down(id, lad, const Float:o[3], Float:vel[3])
 	{
 		vel[0] = nx * 70.0 - ny * sv
 		vel[1] = ny * 70.0 + nx * sv
-		vel[2] = 240.0
+		g_PressJump[id] = true
 		g_NextJump[id] = now + 1.2
 		g_LadHopUntil[id] = now + 0.7
 		set_pev(id, pev_velocity, vel)
@@ -3378,7 +3385,8 @@ bool:jump_frame(id, Float:vel[3])
 			spd = floatmin(spd, cap)
 			vel[0] = floatcos(yaw, degrees) * spd
 			vel[1] = floatsin(yaw, degrees) * spd
-			vel[2] = JUMP_V
+			// (the jump itself the key's: the game's own jump at the bot's gravity)
+			g_PressJump[id] = true
 			new Float:hs = floatsqroot(vel[0] * vel[0] + vel[1] * vel[1])
 			if (hs > cap + 0.5)
 				g_JsOver++
@@ -3763,8 +3771,8 @@ public fw_postthink(id)
 				{
 					vel[0] = -g_LadNX[lad] * 140.0
 					vel[1] = -g_LadNY[lad] * 140.0
-					vel[2] = 270.0
 					set_pev(id, pev_velocity, vel)
+					g_PressJump[id] = true
 					g_TopAt[id] = tnow + 0.4
 				}
 			}
@@ -3964,7 +3972,7 @@ public fw_postthink(id)
 			new Float:keep = floatmin(floatmax(hopv, want), g_Bhop[id])
 			vel[0] = dirx * keep
 			vel[1] = diry * keep
-			vel[2] = 260.0
+			g_PressJump[id] = true
 			g_Hopping[id] = true
 			set_pev(id, pev_fuser2, 0.0)            // (no landing slowdown: a hop chained like a player's)
 		}
@@ -3973,9 +3981,9 @@ public fw_postthink(id)
 		new bool:runup = g_RunJump[id] && now >= g_BackUntil[id] && len < 56.0
 		if (!guarded && now >= g_NextJump[id] && now >= g_BackUntil[id] && now >= g_NoJumpUntil[id] && (runup || g_ForceJump[id] || (g_WpJump[id] && len < 64.0)))
 		{
-			// (a player's jump, 268 up, crouched in the air - 18 more under its feet - never more: a run-up's 345 went 11
-			// higher than any crouch-jump gets)
-			vel[2] = (runup || g_ForceJump[id]) ? JUMP_V : floatmin(g_WpJumpV[id], JUMP_V)
+			// (a player's jump - the jump key, the game's own 268 up at whatever gravity the bot has - crouched in the air:
+			// never more. A run-up's 345 went 11 higher than any crouch-jump gets)
+			g_PressJump[id] = true
 			g_AirDuckUntil[id] = now + 0.6
 			g_ForceJump[id] = false
 			g_RunJump[id] = false
@@ -4026,13 +4034,30 @@ public fw_postthink(id)
 	return FMRES_IGNORED
 }
 
+// After every other key of this command (a jump link's flight clears the jump key): a jump asked for is the jump key,
+// pressed now - the game's jump
+public fw_cmdstart_jump(id, uc, seed)
+{
+	if (id < 1 || id > 32 || !g_PressJump[id])
+		return FMRES_IGNORED
+	g_PressJump[id] = false
+	if (is_user_alive(id))
+	{
+		set_uc(uc, UC_Buttons, (get_uc(uc, UC_Buttons) | IN_JUMP) & ~IN_DUCK)
+		// (a key held from the last command doesn't jump again: let go of it just before)
+		set_pev(id, pev_oldbuttons, pev(id, pev_oldbuttons) & ~IN_JUMP)
+	}
+	return FMRES_IGNORED
+}
+
 public fw_cmdstart(id, uc, seed)
 {
 	if (id < 1 || id > 32)
 		return FMRES_IGNORED
-	// (a steering jump's crouch in the air)
+	// (a steering jump's crouch in the air; a jump asked for is the jump key, pressed this command - the game's jump)
 	if (get_gametime() < g_AirDuckUntil[id] && !(pev(id, pev_flags) & FL_ONGROUND) && is_user_alive(id))
 		set_uc(uc, UC_Buttons, get_uc(uc, UC_Buttons) | IN_DUCK)
+
 	// (stood on someone of the other side's head: off it, to his side - nobody can be knifed from on top of him, and a
 	// bot there stayed there: hns_snowtown's seekers stood on a hider crouched in a corner a minute at a time, the
 	// hider safe under their feet till the round ended)
