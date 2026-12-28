@@ -4005,12 +4005,11 @@ public fw_cmdstart(id, uc, seed)
 	if (get_gametime() < g_AirDuckUntil[id] && !(pev(id, pev_flags) & FL_ONGROUND) && is_user_alive(id))
 		set_uc(uc, UC_Buttons, get_uc(uc, UC_Buttons) | IN_DUCK)
 
-	// (stood on someone of the other side's head, or on a bot of its own (crowding at a ladder or a spot - Hide and Seek's
-	// boost rule left that to this): off it, to his side - nobody can be knifed from on top of him, and a
+	// (stood on someone of the other side's head: off it, to his side - nobody can be knifed from on top of him, and a
 	// bot there stayed there: hns_snowtown's seekers stood on a hider crouched in a corner a minute at a time, the
 	// hider safe under their feet till the round ended)
 	new ge = pev(id, pev_groundentity)
-	if (ge >= 1 && ge <= 32 && ge != id && is_user_alive(id) && is_user_alive(ge) && is_user_bot(id) && (get_user_team(ge) != get_user_team(id) || is_user_bot(ge)))
+	if (ge >= 1 && ge <= 32 && ge != id && is_user_alive(id) && is_user_alive(ge) && is_user_bot(id) && get_user_team(ge) != get_user_team(id))
 	{
 		new Float:me[3], Float:them[3], Float:va[3]
 		pev(id, pev_origin, me)
