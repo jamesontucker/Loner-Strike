@@ -7706,6 +7706,16 @@ breach_tick(Float:now)
 				{
 					g_ZInLogged[z] = true
 					new Float:dd = g_DoorOp[g_S] >= 0 ? get_distance_f(zp, doorOut) : 9999.0
+					// (by a built sill: over it only if it's still within a body of the sill block - else in by a gap
+					// beside it, an open cell of the wall, which no roll is for)
+					if (dd < 150.0 && hd_built(g_S))
+					{
+						new Float:near = 9999.0
+						for (new w = 0; w < 10; w++)
+							near = floatmin(near, dist2d(g_Trail[z][w], g_SbAt[SB_MAX + g_S][0]))
+						if (near > 40.0)
+							dd = 9999.0
+					}
 					log_amx("[botbuild] zombie in: %d in base %d %s%s%s (door kind %d, sill up %d, ducked %d, on %d, on a way %d, crawl %d)", z, k, now < g_BreachUntil[g_S] ? "" : "FIRST ", dd < 150.0 ? "by the door" : "away from the door",
 						dd < 150.0 ? (!hd_built(g_S) && !(sb_is(k) && sb_shown(k) && sb_way_hard(sb_idx(g_S))) ? ", no roll there (no sill or lid)" : g_ZDoorOk[z] || (g_ZDoorMadeAt[z] > 0.0 && now - g_ZDoorMadeAt[z] < 9.0) ? ", its roll made" : ", its roll NOT made") : "",
 						g_DoorKind[g_S], hd_built(g_S), (pev(z, pev_flags) & FL_DUCKING) ? 1 : 0, pev(z, pev_groundentity), g_RpBase[z] >= 0 ? 1 : 0, g_COn[z] ? 1 : 0)
