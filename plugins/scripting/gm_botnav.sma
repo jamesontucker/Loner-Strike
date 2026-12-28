@@ -3397,6 +3397,28 @@ bool:jump_frame(id, Float:vel[3])
 				drive(id, vel)
 				return true
 			}
+			// (and the flight clear as things are now - a block built in Base Builder's way since the map's check: a player
+			// sees it there and doesn't jump into it. bb_aztec's builders' drop 54 came down 45 out, 0 of 6, into blocks)
+			new Float:fo[3], Float:fv[3], Float:fl[3], Float:bg = 1.0, Float:keepG = g_FlyG
+			pev(id, pev_origin, fo)
+			pev(id, pev_gravity, bg)
+			g_FlyG = (bg > 0.0 ? bg : 1.0) * get_cvar_float("sv_gravity")
+			fv[0] = have[0]; fv[1] = have[1]; fv[2] = JUMP_V
+			new bool:clear = jf_fly(fo, fv, g_JmpDuck[j] ? 0.1 : -1.0, g_JmpB[j], fl) || dist2d(fl, g_JmpL[j]) < 80.0
+			g_FlyG = keepG
+			if (!clear)
+			{
+				if (g_pDebug && get_pcvar_num(g_pDebug))
+					log_amx("Bot navigation: %d JUMP %d not taken - its flight would come down at %.0f %.0f %.0f, something in the way", id, j, fl[0], fl[1], fl[2])
+				g_JmpFails[id][j] = 2
+				g_JsAbort++
+				g_WpJmp[id] = -1
+				g_State[id] = BN_PENDING
+				g_WaitUntil[id] = 0.0
+				vel[0] = vel[1] = 0.0
+				drive(id, vel)
+				return true
+			}
 			vel[0] = have[0]
 			vel[1] = have[1]
 			// (the jump itself the key's: the game's own jump at the bot's gravity)
