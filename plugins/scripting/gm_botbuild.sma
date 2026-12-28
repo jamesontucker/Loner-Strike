@@ -4525,7 +4525,20 @@ public task_tick()
 				// (let go of by its straight walk in, or by a way in it missed and walked back from: routed on again)
 				if (!straight_in(id, now) && !sb_enter(id) && !detour(id, now) && (go_status(id) == BN_FAILED
 					|| (botnav_status(id) == BN_IDLE && g_RpBase[id] < 0 && now >= g_RpBackUntil[id] && now >= g_PushUntil[id])))
-					go_to(id, g_Goal[id])
+				{
+					// (a base with a way in that takes a jump or a crouch, one at a time: not its turn, it waits by the
+					// way's start for it - routed to the inside instead, the mesh's way through the base's walls failed
+					// over and over and one wandered beside the door for the prep's last 16 s)
+					if (sb_shown(g_Act[g_S]) && g_RpBase[id] < 0)
+					{
+						new Float:st[3]
+						g_WayId = id
+						sb_way_spot(g_S, st)
+						go_to(id, st)
+					}
+					else
+						go_to(id, g_Goal[id])
+				}
 			}
 			else if (g_ActN && human_bot(id) && inside(id) && now < g_Aside[id] && botnav_status(id) != BN_FAILED && botnav_status(id) != BN_ARRIVED)
 			{
