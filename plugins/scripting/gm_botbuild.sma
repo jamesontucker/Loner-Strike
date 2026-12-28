@@ -4426,6 +4426,21 @@ public task_tick()
 				g_BotBase[id] = 0
 			g_S = g_BotBase[id]
 			build_tick(id, now)
+			// (done with its part in the build's last 20 s and its base has a way in that takes a jump or a crouch, one at
+			// a time: it goes in now, as players do, not at the prep - aztec's builders were still queued outside a hard
+			// door at the prep's end 3, 2 and 6 times in 8)
+			if (g_ActN && human_bot(id) && g_Task[id] == T_LOITER && g_BuildEnd - now < 20.0 && g_S < g_ActN && sb_shown(g_Act[g_S])
+				&& !sb_is(g_Act[g_S]) && sb_idx(g_S) != TW_I && !inside(id) && g_RpBase[id] < 0 && now >= g_RpBackUntil[id])
+			{
+				g_WalkIn[id] = true
+				if (!sb_enter(id) && botnav_status(id) == BN_IDLE)
+				{
+					new Float:st[3]
+					g_WayId = id
+					sb_way_spot(g_S, st)
+					go_to(id, st)
+				}
+			}
 		}
 		else if (g_ActN && get_user_team(id) == USER_ZOMBIE && g_Brain && bb_game())
 			zombie_tick(id, now)
@@ -7365,6 +7380,31 @@ last_resort(id)
 	g_LastResort++
 	log_amx("[botbuild] still out: builder %d out of base %d at the prep's end, at %.0f %.0f %.0f (walking in %d, nav %d, its turn at the way in %d, on it %d, got in before %d, joined %.0f s into the prep)",
 		id, g_Act[g_S], p[0], p[1], p[2], g_WalkIn[id], botnav_status(id), g_RpWho[g_S] == id, g_RpBase[id] >= 0, g_WasIn[id], g_JoinAt[id] > g_PrepAt ? g_JoinAt[id] - g_PrepAt : -1.0)
+	// (no time left for its turn at a slow way in, not on it: off to another of the team's bases with an open way in,
+	// the nearest, as a player who sees the queue goes to hold with the others - not left standing in line)
+	if (g_RpBase[id] < 0 && g_ActN > 1)
+	{
+		new best = -1, Float:bd = 1500.0
+		for (new s2 = 0; s2 < g_ActN; s2++)
+		{
+			if (s2 == g_S || sb_shown(g_Act[s2]) || sb_is(g_Act[s2]))
+				continue
+			new Float:d = get_distance_f(p, g_Center[g_Act[s2]])
+			if (d < bd)
+			{
+				bd = d
+				best = s2
+			}
+		}
+		if (best >= 0)
+		{
+			log_amx("[botbuild] still out: builder %d goes to base %d instead (%.0f away, its way in open)", id, g_Act[best], bd)
+			g_BotBase[id] = best
+			g_S = best
+			g_WalkIn[id] = false
+			task_defend(id)
+		}
+	}
 }
 
 // (correctness log) A builder caught by a zombie in the fight, by cause, as Hide and Seek logs its catches: it stood still,

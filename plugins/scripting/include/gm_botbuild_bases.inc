@@ -2773,7 +2773,7 @@ bool:sb_taken(s, me = 0)
 	// (one at a time at its start: the next goes once the one ahead is a body or two along - people queue into a tunnel or
 	// over a sill one after another, not one in, then the next)
 	for (new p = 1; p <= MaxClients; p++)
-		if (g_RpBase[p] >= 0 && g_RpSlot[p] == s && g_RpW[p] < 10)
+		if (g_RpBase[p] >= 0 && g_RpSlot[p] == s && g_RpW[p] < (get_user_team(p) == USER_HUMAN ? 7 : 10))
 			return true
 	return false
 }
@@ -2842,7 +2842,8 @@ bool:sb_turn(id, s)
 	{
 		// (unless that one's still on its way and this one's here)
 		pev(w, pev_origin, p)
-		if ((g_RpBase[w] >= 0 && g_RpW[w] < 10) || (g_RpBase[w] < 0 && dist2d(p, g_SbP[i][0]) < 130.0))
+		// (close behind the one ahead, as people go in one after another - a body or so back, not once it's in)
+		if ((g_RpBase[w] >= 0 && g_RpW[w] < 7) || (g_RpBase[w] < 0 && dist2d(p, g_SbP[i][0]) < 130.0))
 			return false
 		pev(id, pev_origin, p)
 		if (dist2d(p, g_SbP[i][0]) > 150.0)
