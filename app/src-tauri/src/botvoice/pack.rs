@@ -417,7 +417,8 @@ mod tests {
 
     /// The real pack as built (LS_PACK_ZIP=<gm_botvoice-<version>.zip>): it unpacks through the app's own
     /// extractor, its checksum is the pinned one, every voice has its fingerprint, lines.ini fits the
-    /// plugin (gm_botvoice.sma: 1024 lines, ids of 15 letters, phrases of 39, rows of 255) and no mark of the
+    /// plugin (gm_botvoice.sma: MAX_LINES 2048 lines (2g: 1149), MAX_PHRASES 4096 phrases with botvoice-near.ini's, ids of 15
+    /// letters, phrases of 39, rows of 255) and no mark of the
     /// app's or file of a game's came along
     #[test]
     #[ignore]
@@ -436,7 +437,9 @@ mod tests {
         }
         let lines = std::fs::read_to_string(pack.join("lines.ini")).unwrap();
         let rows: Vec<&str> = lines.lines().map(str::trim).filter(|l| !l.is_empty() && !l.starts_with([';', '#'])).collect();
-        assert!(rows.len() <= 1024, "{} lines", rows.len());
+        assert!(rows.len() <= 2048, "{} lines", rows.len());
+        let phrases: usize = rows.iter().map(|r| r.split_once('=').map_or(0, |(_, p)| p.split('|').count())).sum();
+        assert!(phrases + 400 <= 4096, "{phrases} phrases (and botvoice-near.ini's ~360)");
         for r in &rows {
             assert!(r.len() < 255, "{r}");
             let (id, phrases) = r.split_once('=').unwrap();
