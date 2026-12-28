@@ -186,12 +186,13 @@ new bool:g_LiveNoMs
 #define POLL_EVERY 0.05
 new Float:g_QueueNext, Float:g_LiveNext
 
-// the server's frame times, in 2-second windows: live lines pause while its frames are slow
+// the server's frame times, in 2-second windows: live lines pause while its frames are slow (the frames
+// while a line is being made apart from the rest: a 0.5 s line on a graphics card is a quarter of a window)
 #define WINDOW 2.0
 #define CALM_WINDOWS 15     // 30 s of normal frames before live lines come back
 #define PAUSE_MIN 60.0      // and at least a minute after they paused
 new g_pState, g_pTicrate
-new Float:g_WinStart, Float:g_WinSum, g_WinN, Float:g_WinMax, g_WinLive
+new Float:g_WinStart, Float:g_WinSum, g_WinN, Float:g_WinLiveSum, g_WinLive
 new Float:g_Base, bool:g_Paused, Float:g_PausedAt, g_Calm
 
 // mic spammers (the section at the end)
@@ -1828,10 +1829,13 @@ bool:packet(bot)
 }
 
 // ---- the server's frames: live lines pause while it's busy -----------------------------------------
-// Each 2 s window's mean frame time, apart for windows where a live line was being made. Paused when the
-// server can't keep its own rate even without them (busy), or when making a line slows its frames
-// clearly (on a processor that's shared with the game). Back on after 30 s of normal frames, at least a
-// minute after pausing. The app shows it (gm_botvoice_live_state); players only hear fewer live lines.
+// Each 2 s window's mean frame time, the frames while a live line was being made apart from the others.
+// Paused when the server can't keep its own rate even without them (busy), or when making a line slows
+// its frames clearly (a processor or graphics card shared with the game). Back on after 30 s of normal
+// frames, at least a minute after pausing. The app shows it (gm_botvoice_live_state); players only hear
+// fewer live lines (pack lines instead). Before 2.0.1 a window only counted as making a line when it took
+// most of the window, so a line on a graphics card (about 0.5 s) never did: its slow frames went into
+// the server's normal instead, and a listen server never paused for them.
 
 frame_watch(Float:now)
 {
@@ -1850,19 +1854,23 @@ frame_watch(Float:now)
 	last = now
 	if (ft > 0.0 && ft < 1000.0)
 	{
-		g_WinSum += ft
-		g_WinN++
-		if (ft > g_WinMax)
-			g_WinMax = ft
 		if (g_LiveSock)
+		{
+			g_WinLiveSum += ft
 			g_WinLive++
+		}
+		else
+		{
+			g_WinSum += ft
+			g_WinN++
+		}
 	}
 	if (now - g_WinStart < WINDOW)
 		return
-	if (g_WinN >= 20)
-		window_done(g_WinSum / g_WinN, g_WinLive * 2 > g_WinN, now)
+	if (g_WinN + g_WinLive >= 20)
+		window_done(g_WinN >= 10 ? g_WinSum / g_WinN : 0.0, g_WinLive >= 5 ? g_WinLiveSum / g_WinLive : 0.0, now)
 	g_WinStart = now
-	g_WinSum = g_WinMax = 0.0
+	g_WinSum = g_WinLiveSum = 0.0
 	g_WinN = g_WinLive = 0
 }
 
@@ -1872,23 +1880,24 @@ frame_reset()
 	g_Calm = 0
 	g_Base = 0.0
 	g_WinN = g_WinLive = 0
-	g_WinSum = g_WinMax = 0.0
+	g_WinSum = g_WinLiveSum = 0.0
 	set_pcvar_string(g_pState, "")
 }
 
-window_done(Float:mean, bool:live, Float:now)
+// mean: the window's frames without a line being made, live: those while one was (0.0: too few to tell)
+window_done(Float:mean, Float:live, Float:now)
 {
 	// the frame time the server aims for (sys_ticrate; 300 when it can't be read)
 	new Float:rate = g_pTicrate ? get_pcvar_float(g_pTicrate) : 300.0
 	new Float:aim = 1000.0 / (rate > 10.0 ? rate : 300.0)
-	if (!live)
+	if (mean > 0.0)
 	{
-		// (the server's own normal, from windows without a line being made)
+		// (the server's own normal, from the frames without a line being made)
 		g_Base = g_Base > 0.0 ? g_Base * 0.8 + mean * 0.2 : mean
 	}
 	// (a listen server runs at the player's own frame rate, not sys_ticrate: only "hurt" counts there)
-	new bool:busy = !live && is_dedicated_server() && mean > floatmax(aim * 2.0, aim + 4.0)
-	new bool:hurt = live && g_Base > 0.0 && mean > floatmax(g_Base * 1.5, g_Base + 1.5)
+	new bool:busy = mean > 0.0 && is_dedicated_server() && mean > floatmax(aim * 2.0, aim + 4.0)
+	new bool:hurt = live > 0.0 && g_Base > 0.0 && live > floatmax(g_Base * 1.5, g_Base + 1.5)
 	if (busy || hurt)
 	{
 		g_Calm = 0
@@ -1897,9 +1906,9 @@ window_done(Float:mean, bool:live, Float:now)
 			g_Paused = true
 			g_PausedAt = now
 			new st[24]
-			formatex(st, charsmax(st), "paused %.1f", mean)
+			formatex(st, charsmax(st), "paused %.1f", hurt ? live : mean)
 			set_pcvar_string(g_pState, st)
-			log_amx("[botvoice] live lines paused: server busy (frame time %.1f ms%s); bots use pack lines until it calms down", mean, hurt ? " while making a line" : "")
+			log_amx("[botvoice] live lines paused: server busy (frame time %.1f ms%s); bots use pack lines until it calms down", hurt ? live : mean, hurt ? " while making a line" : "")
 		}
 		return
 	}
@@ -1908,7 +1917,7 @@ window_done(Float:mean, bool:live, Float:now)
 		set_pcvar_string(g_pState, "on")
 		return
 	}
-	if (!live && ++g_Calm >= CALM_WINDOWS && now - g_PausedAt >= PAUSE_MIN)
+	if (live == 0.0 && mean > 0.0 && ++g_Calm >= CALM_WINDOWS && now - g_PausedAt >= PAUSE_MIN)
 	{
 		g_Paused = false
 		g_Calm = 0

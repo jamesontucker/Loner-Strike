@@ -5,6 +5,7 @@
 mod admins;
 mod adopt; // 2.0: taking over Loner-Strike servers already running on a Linux machine
 mod app_api;
+mod gamecrash; // 2.0.1: your game's crashes and freezes in Play and Join, for Copy diagnostics
 mod gamevideo; // 2.0.1: the game's resolution (Video and HUD), and Play's borderless window around it
 mod linuxdesktop; // the app on a Linux desktop: its menu entry, its window name, loner-strike:// links
 mod botfriends; // 2.0.0: bot friends (docs/notes/BotFriends.md)

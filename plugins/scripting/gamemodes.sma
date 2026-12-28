@@ -695,6 +695,8 @@ new Float:g_SavedPos[33][3], Float:g_SavedAng[33][3], bool:g_HasPos[33]
 // crash memory and round-start summary
 new g_CrashMap[32]
 new bool:g_SummaryShown
+// a round is over or hasn't begun (freeze time): from the round's end or a new round to Round_Start
+new bool:g_RoundQuiet = true
 new g_LastPreset[80]
 
 // kill feed / chat log for the control panel (ring buffer of JSON fragments)
@@ -856,6 +858,8 @@ public plugin_init()
 	register_event("Money", "ev_money", "b")
 	register_event("DeathMsg", "ev_death", "a")
 	register_logevent("ev_roundstart", 2, "1=Round_Start")
+	register_logevent("ev_roundend", 2, "1=Round_End")
+	register_event("HLTV", "ev_newround", "a", "1=0", "2=0")
 	register_event("SendAudio", "ev_win_t", "a", "2&%!MRAD_terwin")
 	register_event("SendAudio", "ev_win_ct", "a", "2&%!MRAD_ctwin")
 	register_event("SendAudio", "ev_win_draw", "a", "2&%!MRAD_rounddraw")
@@ -873,6 +877,7 @@ public plugin_init()
 
 	// Control panel API (sent over RCON by the companion web app)
 	register_srvcmd("gm_status", "srv_status")
+	register_srvcmd("gm_quiet", "srv_quiet")
 	register_srvcmd("gm_mode", "srv_mode")
 	register_srvcmd("gm_claim_hw", "srv_claim_hw")
 	register_srvcmd("gm_modes_reload", "srv_modes_reload")
@@ -7624,6 +7629,7 @@ get_preset_label(out[], len)
 
 public ev_roundstart()
 {
+	g_RoundQuiet = false
 	if (get_pcvar_num(g_pNoBomb))
 		strip_c4_all()
 	add_event("^"kind^":^"round^",^"text^":^"Round started^"")
@@ -7667,6 +7673,22 @@ round_result(const text[])
 	if (!task_exists(TASK_FRIENDS_TEAM))
 		set_task(3.6, "task_friends_team", TASK_FRIENDS_TEAM)
 	add_event(fmt("^"kind^":^"round^",^"text^":^"%s^"", text))
+}
+
+public ev_roundend()  { g_RoundQuiet = true; }
+public ev_newround()  { g_RoundQuiet = true; }
+
+// For the app (hostwatch.rs): "GM quiet 1" at a quiet moment, when a helper that stopped (the voice
+// model, AI Conversation's) may load again without fighting the game mid-fight: freeze time, the
+// round over, or nobody playing alive (every person dead, watching, or none here)
+public srv_quiet()
+{
+	new bool:alive
+	for (new p = 1; p <= MaxClients && !alive; p++)
+		if (is_user_connected(p) && !is_user_bot(p) && !is_user_hltv(p) && is_user_alive(p))
+			alive = true
+	server_print("GM quiet %d", (g_RoundQuiet || !alive) ? 1 : 0)
+	return PLUGIN_HANDLED
 }
 
 public ev_win_t()    { round_result("Terrorists win the round"); }

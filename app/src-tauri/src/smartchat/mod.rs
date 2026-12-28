@@ -77,6 +77,8 @@ struct Running {
     server: runtime::Server,
     started: Instant,
     ready: bool,
+    /// started again after a crash mid-match: no warm-up ask on the card while the game plays
+    again: bool,
 }
 
 #[derive(Default)]
@@ -475,6 +477,10 @@ pub fn tick(st: &Shared) {
         });
     }
     let hidden = note_window(st);
+    // a model that crashed mid-match comes back at a quiet moment in the game (hostwatch::quiet: asked
+    // outside the lock, and only when a retry is due), or once it has waited QUIET_WAIT_MAX past its retry
+    let retry_due = with_run(|r| r.crashed.values().any(|(n, at, pending)| *pending && crash_retry_due(*n, at.elapsed())));
+    let quiet = retry_due && (games.is_empty() || crate::hostwatch::quiet(&games.iter().map(|(id, g, _)| (id.clone(), g.clone())).collect::<Vec<_>>()));
     with_run(|r| {
         if r.trial.is_some_and(|(_, at)| trial_over(at.elapsed(), r.trial_used.map(|u| u.elapsed()), hidden)) {
             r.trial = None;
@@ -491,7 +497,7 @@ pub fn tick(st: &Shared) {
         // a model that crashed while in use: started again once its retry is due
         // (once per crash: a retry that fails to load stays failed)
         for (id, (n, at, pending)) in r.crashed.iter_mut() {
-            if *pending && crash_retry_due(*n, at.elapsed()) {
+            if *pending && crash_retry_due(*n, at.elapsed()) && (quiet || at.elapsed() >= CRASH_RETRY + crate::hostwatch::QUIET_WAIT_MAX) {
                 *pending = false;
                 r.failed.remove(id);
             }
@@ -533,9 +539,12 @@ pub fn tick(st: &Shared) {
                     x.ready = true;
                     crate::hostwatch::mark("llama-server ready (model loaded)");
                     // (one tiny ask first, while the map may still be loading: the weights are read in
-                    // and its buffers made now, not on the first bot's reply)
-                    let port = x.server.port;
-                    std::thread::spawn(move || runtime::warm(port));
+                    // and its buffers made now, not on the first bot's reply; not after a crash mid-match,
+                    // with the game playing)
+                    if !x.again {
+                        let port = x.server.port;
+                        std::thread::spawn(move || runtime::warm(port));
+                    }
                 } else if x.started.elapsed() > LOAD_TIMEOUT {
                     if x.server.on_card {
                         r.card_failed.insert(x.server.model.id.into());
@@ -566,7 +575,8 @@ pub fn tick(st: &Shared) {
             match build.ok_or_else(|| crate::i18n::Msg::new("smartchat.llamaNotDownloaded", "llama.cpp isn't downloaded. Download the model again.").en()).and_then(|(e, vk)| runtime::Server::start(&e, m, slots, vk, card_ok)) {
                 Ok(server) => {
                     crate::hostwatch::mark(&format!("llama-server started ({}, {})", m.id, if server.on_card { "on the graphics card" } else { "on the processor" }));
-                    r.running.push(Running { server, started: Instant::now(), ready: false })
+                    let again = !games.is_empty() && r.crashed.get(m.id).is_some_and(|(n, _, _)| *n >= 1);
+                    r.running.push(Running { server, started: Instant::now(), ready: false, again })
                 }
                 Err(e) => {
                     r.failed.insert(m.id.into(), e);

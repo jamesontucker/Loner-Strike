@@ -1870,12 +1870,30 @@ fn plugin_written(key: &str) -> bool {
     matches!(key, "addons/amxmodx/configs/plugins-gamemode.ini" | "addons/amxmodx/configs/plugins-gmaddons.ini")
 }
 
+/// The settings and records under addons/amxmodx/data that a machine keeps as it has them when
+/// everything goes up again after Valve's update (Send::AllButData). Not the dictionaries in
+/// data/lang: they're Loner-Strike's text, and a machine without them shows raw keys
+/// ("ML_NOTFOUND: PB_RTV_WANTS_MAP") for every message, menu and vote.
+fn machine_settings(key: &str) -> bool {
+    key.starts_with("addons/amxmodx/data/") && !key.starts_with("addons/amxmodx/data/lang/")
+}
+
+/// The record of what's on the machine after a sync sent `changed`: those as they are here, the
+/// rest as the last record had them. A file it didn't send (a setting the machine keeps, after
+/// Valve's update) isn't recorded as there, so a later sync still sends it when it changes here
+/// or when the machine never had it.
+fn recorded_after(saved: Option<&Manifest>, now: &Manifest, changed: &std::collections::HashSet<String>) -> Manifest {
+    now.iter()
+        .filter_map(|(k, v)| if changed.contains(k) { Some((k.clone(), *v)) } else { saved.and_then(|s| s.get(k)).map(|o| (k.clone(), *o)) })
+        .collect()
+}
+
 /// What a sync sends and removes, from the record of the last upload (`saved`) and what's
 /// here now. (changed, gone)
 fn plan_sync(mode: Send, saved: Option<&Manifest>, now: &Manifest) -> (std::collections::HashSet<String>, Vec<String>) {
     match (saved, mode) {
         // (first: after Valve's update put stock configs back, the record can't be trusted)
-        (_, Send::AllButData) => (now.keys().filter(|k| !k.starts_with("addons/amxmodx/data/") && !plugin_written(k)).cloned().collect(), vec![]),
+        (_, Send::AllButData) => (now.keys().filter(|k| !machine_settings(k) && !plugin_written(k)).cloned().collect(), vec![]),
         (_, Send::Everything) => (now.keys().cloned().collect(), vec![]),
         (Some(old), Send::Changes) => (
             now.iter().filter(|(k, v)| !old.get(*k).is_some_and(|o| same_file(o, v))).map(|(k, _)| k.clone()).collect(),
@@ -1895,6 +1913,19 @@ fn plan_sync(mode: Send, saved: Option<&Manifest>, now: &Manifest) -> (std::coll
 /// the server's folder (the game's own are in the record).
 pub fn forget_uploaded(e: &Entry, paths: &[String]) {
     forget_in(&manifest_path(e), &e.game, paths);
+}
+
+/// 2.0.0's sync after Valve's update recorded Loner-Strike's dictionaries (data/lang) as sent
+/// without sending them, so machines updated that way have none, and an update leaves them out
+/// again (setup only rewrites a dictionary that changed). Once per server, they leave the upload
+/// record, so the next sync sends every one.
+fn resend_dictionaries_once(mp: &Path, game: &str) {
+    let done = mp.with_file_name(".uploaded-lang-201");
+    if done.exists() {
+        return;
+    }
+    forget_in(mp, game, &[format!("{game}/addons/amxmodx/data/lang")]);
+    let _ = std::fs::write(&done, "");
 }
 
 fn forget_in(mp: &Path, game: &str, paths: &[String]) {
@@ -2095,6 +2126,7 @@ fn sync_files(e: &Entry, mode: Send, progress: &dyn Fn(u64, u64)) -> Result<(usi
         crate::botvoice::micspam::forget_sent(&e.id);
     }
     let to = format!("{}/{}", crate::remote::server_dir(&e.id), e.game);
+    resend_dictionaries_once(&manifest_path(e), &e.game);
     let saved: Option<Manifest> = std::fs::read_to_string(manifest_path(e)).ok().and_then(|t| serde_json::from_str(&t).ok());
     let now = current_files(e);
     let (mut changed, mut gone) = plan_sync(mode, saved.as_ref(), &now);
@@ -2118,6 +2150,11 @@ fn sync_files(e: &Entry, mode: Send, progress: &dyn Fn(u64, u64)) -> Result<(usi
         crate::remote::remove_in(r, &chunk.iter().map(|g| format!("{to}/{g}")).collect::<Vec<_>>())?;
     }
     match &held {
+        // (what was sent: after Valve's update the settings stay as the machine has them, and the
+        // record keeps what it knew of them)
+        None if mode == Send::AllButData => {
+            save_manifest(&manifest_path(e), saved.as_ref(), &recorded_after(saved.as_ref(), &now, &changed));
+        }
         None => {
             save_manifest(&manifest_path(e), saved.as_ref(), &now);
         }
@@ -5264,6 +5301,7 @@ pub(crate) fn launch_join(st: &Shared, game: &str, address: &str, password: Opti
     args.extend(["+connect".to_string(), address.to_string()]);
     let appid = if game == "cstrike" { "10" } else { "80" };
     crate::steam::launch(&client.hl, appid, &args)?;
+    crate::gamecrash::watch(&client.hl, &dir, "join");
     if with_code {
         clear_after_game(client.hl.clone());
     }
@@ -7147,6 +7185,59 @@ mod tests {
         let (changed, gone) = plan_sync(Send::Changes, Some(&now), &old);
         assert_eq!((changed.into_iter().collect::<Vec<_>>(), gone), (vec![on], vec![off]));
         assert!(upload_filter(Path::new("sound/roundsound/t_win/off/a.mp3")) && !server_owned("sound/roundsound/t_win/off/a.mp3"));
+    }
+
+    /// After Valve's update everything goes up again but the machine's settings: Loner-Strike's
+    /// dictionaries go too (2.0.0 left them out with the settings, and the official servers showed
+    /// raw keys for every message), and the record lists only what went, so a setting that never
+    /// went up isn't taken for being there
+    #[test]
+    fn all_but_data_sends_the_dictionaries_and_records_what_went() {
+        let mut old = Manifest::new();
+        old.insert("addons/amxmodx/data/gamemodes/global.cfg".into(), (5, 1));
+        let mut now = Manifest::new();
+        now.insert("addons/amxmodx/data/gamemodes/global.cfg".into(), (6, 2));
+        now.insert("addons/amxmodx/data/gamemodes/new_setting.cfg".into(), (3, 2));
+        now.insert("addons/amxmodx/data/lang/loner_en.txt".into(), (9, 2));
+        now.insert("addons/amxmodx/data/lang/loner_pl.txt".into(), (9, 2));
+        now.insert("addons/amxmodx/plugins/gm_pubserver.amxx".into(), (7, 2));
+        let (changed, gone) = plan_sync(Send::AllButData, Some(&old), &now);
+        assert!(gone.is_empty());
+        let mut sent: Vec<&str> = changed.iter().map(String::as_str).collect();
+        sent.sort();
+        assert_eq!(sent, ["addons/amxmodx/data/lang/loner_en.txt", "addons/amxmodx/data/lang/loner_pl.txt", "addons/amxmodx/plugins/gm_pubserver.amxx"]);
+        let rec = recorded_after(Some(&old), &now, &changed);
+        // what went, as it is here; a setting kept on the machine, as the record knew it; a new
+        // setting that didn't go isn't recorded, so the next sync sends it
+        assert_eq!(rec.get("addons/amxmodx/data/lang/loner_pl.txt"), Some(&(9, 2)));
+        assert_eq!(rec.get("addons/amxmodx/data/gamemodes/global.cfg"), Some(&(5, 1)));
+        assert_eq!(rec.get("addons/amxmodx/data/gamemodes/new_setting.cfg"), None);
+        let (next, _) = plan_sync(Send::Changes, Some(&rec), &now);
+        assert!(next.contains("addons/amxmodx/data/gamemodes/new_setting.cfg") && next.contains("addons/amxmodx/data/gamemodes/global.cfg"));
+        assert!(!next.contains("addons/amxmodx/data/lang/loner_en.txt") && !next.contains("addons/amxmodx/plugins/gm_pubserver.amxx"));
+    }
+
+    /// A record from 2.0.0 that lists the dictionaries it never sent: they leave it once
+    #[test]
+    fn dictionaries_leave_a_2_0_0_record_once() {
+        let dir = std::env::temp_dir().join(format!("ls-langonce-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&dir);
+        std::fs::create_dir_all(&dir).unwrap();
+        let mp = dir.join(".uploaded.json");
+        let mut m = Manifest::new();
+        m.insert("addons/amxmodx/data/lang/loner_en.txt".into(), (9, 2));
+        m.insert("addons/amxmodx/data/lang/loner_pl.txt".into(), (9, 2));
+        m.insert("addons/amxmodx/plugins/gamemodes.amxx".into(), (7, 2));
+        std::fs::write(&mp, serde_json::to_string(&m).unwrap()).unwrap();
+        resend_dictionaries_once(&mp, "cstrike");
+        let after: Manifest = serde_json::from_str(&std::fs::read_to_string(&mp).unwrap()).unwrap();
+        assert_eq!(after.keys().collect::<Vec<_>>(), ["addons/amxmodx/plugins/gamemodes.amxx"]);
+        // sent and recorded again: a later sync leaves them in the record
+        std::fs::write(&mp, serde_json::to_string(&m).unwrap()).unwrap();
+        resend_dictionaries_once(&mp, "cstrike");
+        let again: Manifest = serde_json::from_str(&std::fs::read_to_string(&mp).unwrap()).unwrap();
+        assert_eq!(again.len(), 3);
+        let _ = std::fs::remove_dir_all(&dir);
     }
 
     /// The first sync after 1.1.0, with the record it kept: what 1.2 doesn't send any more (a

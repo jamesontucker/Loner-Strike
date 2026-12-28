@@ -445,6 +445,7 @@ impl Server {
         // (under the guard on a Mac and Linux, the job object on Windows: it ends with the app, a crash
         // included, sys::spawn_tied)
         let mut cmd = crate::sys::guarded_command(exe);
+        crate::sys::helper_priority(&mut cmd);
         cmd.args(["-m"])
             .arg(model_path(m))
             .args(["--host", "127.0.0.1", "--port", &port.to_string()]);
