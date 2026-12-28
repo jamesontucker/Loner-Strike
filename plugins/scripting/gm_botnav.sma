@@ -1943,7 +1943,7 @@ jump_check_step()
 }
 
 // A link's flight from its takeoff (lat units to its side) at speed sp, yaw off by dyaw: lands on its far area
-bool:jc_fly(j, Float:lat, Float:sp, Float:dyaw)
+bool:jc_fly(j, Float:lat, Float:sp, Float:dyaw, bool:strict = false)
 {
 	new Float:yaw = g_JmpYaw[j] + dyaw, Float:o[3], Float:v[3], Float:land[3]
 	o[0] = g_JmpO[j][0] - floatsin(g_JmpYaw[j], degrees) * lat
@@ -1952,8 +1952,9 @@ bool:jc_fly(j, Float:lat, Float:sp, Float:dyaw)
 	v[0] = floatcos(yaw, degrees) * sp; v[1] = floatsin(yaw, degrees) * sp; v[2] = JUMP_V
 	if (jf_fly(o, v, g_JmpDuck[j] ? 0.1 : -1.0, g_JmpB[j], land))
 		return true
-	// (or down on the landing's level beside it, as a bot's landing counts)
-	return dist2d(land, g_JmpL[j]) < 80.0 && floatabs(land[2] - g_JmpL[j][2]) < 30.0
+	// (or down on the landing's level beside it, as a bot's landing counts - not for the least speed: a flight that came down
+	// 80 short on a level floor "landed", and zm_deko2's count jump 35 had a least of 184 that bots at 240-250 missed 5 in 6)
+	return !strict && dist2d(land, g_JmpL[j]) < 80.0 && floatabs(land[2] - g_JmpL[j][2]) < 30.0
 }
 
 jump_check(j)
@@ -1988,7 +1989,7 @@ jump_check(j)
 		for (new i = 0; i < 5; i++)
 		{
 			new Float:mid = (lo + top) * 0.5
-			if (jc_fly(j, 0.0, mid, 0.0) && jc_fly(j, 4.0, mid, 0.0) && jc_fly(j, -4.0, mid, 0.0))
+			if (jc_fly(j, 0.0, mid, 0.0, true) && jc_fly(j, 4.0, mid, 0.0, true) && jc_fly(j, -4.0, mid, 0.0, true))
 				top = mid
 			else
 				lo = mid
