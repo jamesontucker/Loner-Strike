@@ -3313,6 +3313,39 @@ sb_rp_keys(id, uc)
 			new Float:v[3]
 			pev(id, pev_velocity, v)
 			takeoff = v[0] * v[0] + v[1] * v[1] < 900.0 && sb_rp_blocked(id, va[1], me)
+			// (from a stand at a step's face up onto a top whose edge isn't square - aztec's crates are chamfered: the air
+			// gives only 30 a second more, and a zombie that went up from a stand landed on the bevel and slid back, 284 of
+			// 396 climbs nobody contested. A player takes a step back for a run at it, where there's tread behind)
+			if (takeoff && now >= g_RpRunupAt[id] && sb_rp_feet(i, min(n - 1, k + 4)) - (me[2] - 36.0) > 20.0)
+			{
+				new Float:a[3], Float:b[3], Float:f
+				a[0] = me[0] - floatcos(va[1], degrees) * 26.0
+				a[1] = me[1] - floatsin(va[1], degrees) * 26.0
+				a[2] = me[2]
+				vec_copy(a, b)
+				b[2] -= 20.0
+				engfunc(EngFunc_TraceHull, a, b, IGNORE_MONSTERS, HULL_HUMAN, id, 0)
+				get_tr2(0, TR_flFraction, f)
+				if (f < 1.0 && !get_tr2(0, TR_StartSolid))
+				{
+					takeoff = false
+					g_RpBackup[id] = now + 0.22
+					g_RpRunupAt[id] = now + 1.5
+					g_RpWAt[id] = now
+				}
+			}
+			// (and on the run in after it, off the tread a stride short of the face, so the run carries it over the edge)
+			if (!takeoff && v[0] * v[0] + v[1] * v[1] >= 2025.0 && sb_rp_feet(i, min(n - 1, k + 4)) - (me[2] - 36.0) > 20.0)
+			{
+				new Float:to[3], Float:f, Float:nrm[3]
+				to[0] = me[0] + floatcos(va[1], degrees) * 18.0
+				to[1] = me[1] + floatsin(va[1], degrees) * 18.0
+				to[2] = me[2]
+				engfunc(EngFunc_TraceHull, me, to, IGNORE_MONSTERS, (pev(id, pev_flags) & FL_DUCKING) ? HULL_HEAD : HULL_HUMAN, id, 0)
+				get_tr2(0, TR_flFraction, f)
+				get_tr2(0, TR_vecPlaneNormal, nrm)
+				takeoff = f < 1.0 && nrm[2] < 0.7
+			}
 		}
 		// (and only running along the jump's line: a zombie that came at a stair's foot fast from the side hopped with its
 		// run still sideways, went past the first tread into the second one's riser and slid off the one-block stair - 4 of
