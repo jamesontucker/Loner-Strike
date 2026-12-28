@@ -35,6 +35,7 @@ new g_TwE[MAX_BLK], Float:g_TwSz[MAX_BLK][3], Float:g_TwC[MAX_BLK][3], g_TwN
 // (how far apart a platform's blocks go, each way: their box's size, or for a round block - aztec's barrels, solid in
 // a circle inside their box - its solid's width, so the circles touch and no player's box fits between them)
 new Float:g_TwPit[MAX_BLK][2]
+new g_TwStairFrom                                       // (the record's first stair block: before it, the platform's)
 // (why a place didn't do, for the log: the floor, something in the way, the stair's, its foot, the blocks, the way up)
 new g_TwWhy[6], g_TwKinds, g_TwNeed, g_TwFew
 
@@ -533,6 +534,7 @@ bool:tw_try(k, p, s, cols, rows, layers, steps, Float:z, Float:ox, Float:oy, idx
 					return false
 				}
 			}
+	g_TwStairFrom = g_SbBN[i]
 	for (new j = 1; j <= steps; j++)
 	{
 		new Float:along = edge + (steps - j) * sl + sl * 0.5
@@ -775,6 +777,18 @@ tw_chance(id)
 }
 
 // Builders that drop off the top in the fight without being killed off it (the log)
+// Whether every block of the tower's stair is there (Base Builder takes a dead builder's blocks away)
+tw_stair_whole()
+{
+	new i = sb_idx(g_TwSlot)
+	if (g_TwSlot < 0 || i < 0)
+		return 0
+	for (new t = g_TwStairFrom; t < g_SbBN[i]; t++)
+		if (!sb_placed(g_TwSlot, t))
+			return 0
+	return 1
+}
+
 tw_falls(Float:now)
 {
 	// (debug 3: each tower block still solid where a player stands on it, every 3 s in the fight - one turned up not

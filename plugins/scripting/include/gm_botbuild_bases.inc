@@ -101,7 +101,7 @@ new g_RpW[33], Float:g_RpWAt[33], g_RpJumpW[33], Float:g_RpAirAt[33], Float:g_Rp
 // (missed it: back to its start by its keys, out of the next one's way, till then)
 // (a zombie's go at a bot base's sill or crawl lid: rolled once as it comes to the door (z_chance), kept a while - made, it
 // goes over or under by any means; not, it keeps off the jump and the crouch there till the next go)
-new bool:g_ZDoorOk[33], Float:g_ZDoorUntil[33], bool:g_ZDoorNear[33], g_ZRolls[2], g_RpContested[33], Float:g_ZDoorMadeAt[33], Float:g_RpHeadAt[33], g_RpResync[33]
+new bool:g_ZDoorOk[33], Float:g_ZDoorUntil[33], bool:g_ZDoorNear[33], g_ZRolls[2], g_RpContested[33], Float:g_ZDoorMadeAt[33], Float:g_RpHeadAt[33], g_RpResync[33], g_RpBroken[33]
 new Float:g_RpBackUntil[33], Float:g_RpBackTo[33][3], bool:g_RpTuck[33], g_RpKilled[MAX_ACT][2], Float:g_RpBackup[33], Float:g_RpRunupAt[33], bool:g_RpBalk[33]
 new g_RpWho[MAX_ACT], g_RpFails[33], g_WayId          // whose turn it is of the builders; the bot way_step is for
 new Float:g_RpTurn[MAX_ACT]                             // the next zombie's turn
@@ -2721,6 +2721,9 @@ sb_rp_start(id, s, i, chance)
 	g_RpResync[id] = 0
 	// (correctness log: a tower climb's start - nobody at the head, an opening, or watched)
 	g_RpContested[id] = i == TW_I && get_user_team(id) == USER_ZOMBIE ? z_tower_state(id) : 0
+	// (and whether the tower's all there: Base Builder takes a dead builder's blocks away - his stair steps with them -
+	// so a climb up a stair that's lost a step is no climb at all)
+	g_RpBroken[id] = i == TW_I && !tw_stair_whole() ? 1 : 0
 }
 
 sb_replay_off(id)
@@ -2780,6 +2783,10 @@ bool:sb_try(id, s, chance)
 {
 	if (g_RpBase[id] >= 0)
 		return true
+	// (no climb up a tower's stair that's lost a step - its builder dead, Base Builder took his blocks: a player sees the
+	// gap and doesn't run at it)
+	if (get_user_team(id) == USER_ZOMBIE && sb_idx(s) == TW_I && !tw_stair_whole())
+		return false
 	new i = sb_idx(s), Float:me[3], Float:now = get_gametime()
 	if (now < g_RpBackUntil[id])
 		return true
@@ -3665,8 +3672,9 @@ sb_replay_frame(id)
 	if (!what[0])
 		return
 	new bool:in = equal(what, "in") != 0
-	dbg("%d: way in, slot %d: %s at step %d of %d, at %.0f %.0f %.0f%s%s%s", id, g_RpSlot[id], what, w, n, me[0], me[1], me[2],
-		human ? "" : " (zombie)", i == TW_B ? " (boosted)" : i == TW_I ? " (tower stair)" : "", human || i != TW_I ? "" : g_RpContested[id] == 2 ? " contested" : g_RpContested[id] == 1 ? " contested (an opening)" : " uncontested")
+	dbg("%d: way in, slot %d: %s at step %d of %d, at %.0f %.0f %.0f%s%s%s%s", id, g_RpSlot[id], what, w, n, me[0], me[1], me[2],
+		human ? "" : " (zombie)", i == TW_B ? " (boosted)" : i == TW_I ? " (tower stair)" : "", human || i != TW_I ? "" : g_RpContested[id] == 2 ? " contested" : g_RpContested[id] == 1 ? " contested (an opening)" : " uncontested",
+		i == TW_I && g_RpBroken[id] ? " (BROKEN: blocks gone)" : "")
 	if (in)
 	{
 		g_RpDone[g_RpSlot[id]][human ? 1 : 0]++
