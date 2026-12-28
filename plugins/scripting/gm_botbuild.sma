@@ -7898,8 +7898,10 @@ watch_check(k, Float:now)
 	}
 	else if (g_DoorOp[g_S] >= 0)
 	{
-		op_point(g_DoorOp[g_S], door_mid(), 0.0, at)
-		at[2] = g_Center[k][2] + 20.0
+		// (the doorway's mouth from inside, chest high: the door's line itself is in the sill and lid of a hard door -
+		// castle's held doors counted unwatched a quarter of the time with a holder looking straight at them)
+		op_point(g_DoorOp[g_S], door_mid(), 24.0, at)
+		at[2] = g_Center[k][2] + 40.0
 	}
 	else
 		return
