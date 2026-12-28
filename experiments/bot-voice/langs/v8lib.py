@@ -15,7 +15,7 @@ from v4lib import *
 W = v4lib.W
 ME = v4lib.ME = 'voices8 (pack 2g bot voices: ro bg cs sr hr lt kk uz)'
 WANT = 'F:/gpu-want'
-v4lib.NO_LID = ('lv', 'uk', 'ro', 'bg', 'cs', 'sr', 'hr', 'lt', 'kk', 'uz')
+v4lib.NO_LID = ('lv', 'uk', 'ro', 'bg', 'cs', 'sr', 'hr', 'lt', 'kk', 'uz', 'hu')   # (hu: 2026-12-27, "Mindegy!" was failed as heard as another language)
 v4lib.BIG_LANGS = tuple(os.environ.get('V8_BIG', 'lv,kk,uz').split(','))
 NO_LID = v4lib.NO_LID
 

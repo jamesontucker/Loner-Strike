@@ -25,7 +25,14 @@ pub struct PackFile {
 /// Not uploaded yet: offered only with a local test pack (LONER_STRIKE_VOICE_PACK)
 pub const NOT_UPLOADED: &str = "";
 
-/// The pack this version of the app uses. 2f: pack 2e plus native casts for the speech-to-text languages the voice model
+/// The pack this version of the app uses. 2g (2.0.1): pack 2f plus native casts for the speech-to-text languages added in
+/// 2.0.1 that the voice model doesn't speak, Romanian, Bulgarian, Czech, Serbian, Croatian, Lithuanian, Kazakh, Uzbek and
+/// Hungarian (experiments/bot-voice/langs castspec8.py, voices4/README.md "Pack 2g": invented voices designed with VoxCPM2;
+/// each language's words from the maker its pilot picked: VoxCPM2 for Romanian, Bulgarian, Kazakh and Hungarian, Piper +
+/// Chatterbox voice conversion for Czech, Chatterbox Multilingual for Serbian, Croatian and Lithuanian, a Chatterbox
+/// fine-tune for Uzbek), with their languages' most typed bot chat lines, each take heard right (Uzbek by BuzzASR's Uzbek
+/// model); pack lines only, the rest is typed. Not uploaded yet: the url waits for the owner's OK
+/// (https://dl.lonerstrike.com/voices/gm_botvoice-2g.zip). 2f: pack 2e plus native casts for the speech-to-text languages the voice model
 /// doesn't speak, Latvian, Polish, Turkish and Ukrainian (experiments/bot-voice/langs castspec4.py, voices4/README.md:
 /// invented voices, VoxCPM2 for Polish and Turkish, Piper + Chatterbox voice conversion for Latvian and Ukrainian), with
 /// their languages' most typed bot chat lines, each take heard right by Whisper; they say pack lines only (gm_botvoice
@@ -36,11 +43,11 @@ pub const NOT_UPLOADED: &str = "";
 /// Whisper). 2d, before it: pack 2c plus native casts for the languages the voice model speaks (de es fr it ja ko pt
 /// ru zh), voices.ini's 6th field "native". 2c: pack 1 plus 28 lines bots type most (pack2.py, pack2b.py, pack2c.py).
 pub const PACK: PackFile = PackFile {
-    version: "2f",
-    url: "https://dl.lonerstrike.com/voices/gm_botvoice-2f.zip",
-    sha256: "8811c36a8c245f8cf9184406ca8840719f74b57ff76206aa4954c542e34ee8c0",
-    bytes: 194_952_408,
-    voices: 622,
+    version: "2g",
+    url: NOT_UPLOADED,
+    sha256: "3f4f29cbd58a5da2105c67ac7b291ced30c52bbe50327c1549b4ce18e24ae2e8",
+    bytes: 250_237_760,
+    voices: 802,
 };
 
 static RES: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
@@ -578,8 +585,13 @@ mod tests {
     }
 
     #[test]
+    fn an_install_on_2f_moves_to_2g() {
+        moves_on("2f", "2g");
+    }
+
+    #[test]
     fn pack_versions_order_with_their_letters() {
-        assert!(rank("1") < rank("2") && rank("2") < rank("2b") && rank("2b") < rank("2c") && rank("2c") < rank("2d") && rank("2d") < rank("2e") && rank("2e") < rank("2f") && rank("2f") < rank("3") && rank("9") < rank("10"));
+        assert!(rank("1") < rank("2") && rank("2") < rank("2b") && rank("2b") < rank("2c") && rank("2c") < rank("2d") && rank("2d") < rank("2e") && rank("2e") < rank("2f") && rank("2f") < rank("2g") && rank("2g") < rank("3") && rank("9") < rank("10"));
         assert_eq!(rank("2.unpacking"), None);
         assert_eq!(rank("test"), None);
         assert_eq!(rank("2B"), None);

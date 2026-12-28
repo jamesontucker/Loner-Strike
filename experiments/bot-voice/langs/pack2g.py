@@ -55,6 +55,25 @@ if batch:
     open(W + '/lsvbatch.txt', 'w', encoding='utf-8').write('\n'.join(batch) + '\n')
     p = subprocess.run([ENC, '--batch', W + '/lsvbatch.txt'], capture_output=True, text=True)
     assert p.returncode == 0, p.stdout[-2000:] + p.stderr[-2000:]
+# (2g: lsv-encode skips a clip that fails its read-back check (it decodes what it made the way ls-voice reads players'
+# voice; a breathy or noisy take can read back too unlike itself, under 0.5) and says FAILED on stderr: such a clip isn't
+# in the pack, its line is typed for that voice, and it's listed in <zip>.dropped.txt. A voice that falls under the
+# thresholds after that is left out like any other)
+dropped = []
+for code in list(ship):
+    keep = []
+    for v, ok in ship[code]:
+        have = [r for r in ok if os.path.exists(f"{LSV}/{v['name']}/{r['line']}.lsv")]
+        dropped += [f"{v['name']}/{r['line']}" for r in ok if r not in have]
+        if len(have) >= MIN_CLIPS and len(have) >= 0.45 * len(said[code]):
+            keep.append((v, have))
+    stat[code].update(voices=len(keep), clips=sum(len(o) for _, o in keep))
+    if len(keep) >= MIN_VOICES:
+        ship[code] = keep
+    else:
+        del ship[code]
+open(ZIP + '.dropped.txt', 'w', encoding='utf-8').write(''.join(d + '\n' for d in dropped))
+print(len(dropped), 'clips failed lsv-encode\'s read-back check and stay out (', ZIP + '.dropped.txt', ')')
 LANG = {c: C['langs'][c]['name'] for c in ship}
 with zipfile.ZipFile(SRC) as src, zipfile.ZipFile(ZIP, 'w', zipfile.ZIP_DEFLATED) as z:
     for n in src.namelist():
@@ -84,5 +103,5 @@ with zipfile.ZipFile(SRC) as src, zipfile.ZipFile(ZIP, 'w', zipfile.ZIP_DEFLATED
 h = hashlib.sha256(open(ZIP, 'rb').read()).hexdigest(); size = os.path.getsize(ZIP)
 open(ZIP + '.sha256', 'w').write(f'{h}  {os.path.basename(ZIP)}\n')
 json.dump(dict(version='2g', file=os.path.basename(ZIP), bytes=size, sha256=h, voices=nvoices, files=nfiles, clips=nclips, languages=sorted(ship),
-               by_lang=stat), open(ZIP + '.json', 'w', encoding='utf-8'), indent=1)
+               by_lang=stat, encode_dropped=len(dropped)), open(ZIP + '.json', 'w', encoding='utf-8'), indent=1)
 print('PACK DONE', os.path.basename(ZIP), 'voices', nvoices, 'files', nfiles, 'clips', nclips, 'bytes', size, 'sha256', h)
