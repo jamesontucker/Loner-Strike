@@ -4394,7 +4394,9 @@ z_door_roll(id, Float:now)
 			if (g_Act[s] == HELPK || !g_SbBN[i] || sb_idx(s) != i || !g_SbPN[i] || !sb_placed(s, 0)
 				|| (g_DoorKind[s] != DK_HARD && g_DoorKind[s] != DK_JUMP && g_DoorKind[s] != DK_CRAWL))
 				continue
-			if ((dist2d(me, g_SbAt[i][0]) > 120.0 && dist2d(me, g_SbP[i][0]) > 90.0) || floatabs(me[2] - g_SbAt[i][0][2]) > 110.0)
+			// (by its sill or lid, or anywhere along its way - a zombie that came crouched along aztec's wall was under the
+			// crawl door's lid before it was "by" the door, and can't stand up under it to be held)
+			if ((dist2d(me, g_SbAt[i][0]) > 120.0 && !sb_near_way(me, i)) || floatabs(me[2] - g_SbAt[i][0][2]) > 110.0)
 				continue
 		}
 		g_ZDoorNear[id] = true
@@ -4422,7 +4424,7 @@ bool:sb_way_hard(i)
 // Within 60 of a way's start or of its first half
 bool:sb_near_way(const Float:me[3], i)
 {
-	for (new w = 0; w <= g_SbPN[i] / 2; w += 2)
+	for (new w = 0; w < g_SbPN[i]; w += 2)
 		if (dist2d(me, g_SbP[i][w]) < (w ? 60.0 : 90.0) && floatabs(me[2] - g_SbP[i][w][2]) < 90.0)
 			return true
 	return false

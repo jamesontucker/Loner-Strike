@@ -6333,7 +6333,16 @@ public fw_postthink(id)
 public fw_cmdstart_last(id, uc, seed)
 {
 	if (id >= 1 && id <= 32 && is_user_bot(id) && is_user_alive(id) && get_user_team(id) == USER_ZOMBIE && g_RpBase[id] < 0 && z_door_held(id))
+	{
 		set_uc(uc, UC_Buttons, get_uc(uc, UC_Buttons) & ~(IN_JUMP | IN_DUCK))
+		// (crouched already - under a lid it can't stand up under: it backs out, as one does who thinks better of it)
+		if (pev(id, pev_flags) & FL_DUCKING)
+		{
+			set_uc(uc, UC_ForwardMove, -200.0)
+			set_uc(uc, UC_SideMove, 0.0)
+			set_uc(uc, UC_Buttons, (get_uc(uc, UC_Buttons) | IN_BACK | IN_DUCK) & ~(IN_FORWARD | IN_MOVELEFT | IN_MOVERIGHT))
+		}
+	}
 	return FMRES_IGNORED
 }
 
@@ -7717,7 +7726,7 @@ breach_tick(Float:now)
 							dd = 9999.0
 					}
 					log_amx("[botbuild] zombie in: %d in base %d %s%s%s (door kind %d, sill up %d, ducked %d, on %d, on a way %d, crawl %d)", z, k, now < g_BreachUntil[g_S] ? "" : "FIRST ", dd < 150.0 ? "by the door" : "away from the door",
-						dd < 150.0 ? (!hd_built(g_S) && !(sb_is(k) && sb_shown(k) && sb_way_hard(sb_idx(g_S))) ? ", no roll there (no sill or lid)" : g_ZDoorOk[z] || (g_ZDoorMadeAt[z] > 0.0 && now - g_ZDoorMadeAt[z] < 9.0) ? ", its roll made" : ", its roll NOT made") : "",
+						dd < 150.0 ? (sb_idx(g_S) == TW_I ? ", a tower's climb" : !hd_built(g_S) && !(sb_is(k) && sb_shown(k) && sb_way_hard(sb_idx(g_S))) ? ", no roll there (no sill or lid)" : g_ZDoorOk[z] || (g_ZDoorMadeAt[z] > 0.0 && now - g_ZDoorMadeAt[z] < 9.0) ? ", its roll made" : ", its roll NOT made") : "",
 						g_DoorKind[g_S], hd_built(g_S), (pev(z, pev_flags) & FL_DUCKING) ? 1 : 0, pev(z, pev_groundentity), g_RpBase[z] >= 0 ? 1 : 0, g_COn[z] ? 1 : 0)
 				}
 			}
