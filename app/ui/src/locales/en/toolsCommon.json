@@ -727,5 +727,12 @@
   "replacedFile": "Replaced {{file}}: everything using it has the new one.",
   "couldntReplaceFile": "Couldn't replace the file.",
   "takenYoursUsed_one": "You added a {{name}} before, and {{users}} uses it. Replace it with this one (the weapon gets the new one, and the old one is backed up), or bring this one in under another name.",
-  "takenYoursUsed_other": "You added a {{name}} before, and {{users}} use it. Replace it with this one (they get the new one, and the old one is backed up), or bring this one in under another name."
+  "takenYoursUsed_other": "You added a {{name}} before, and {{users}} use it. Replace it with this one (they get the new one, and the old one is backed up), or bring this one in under another name.",
+  "jumpMarksTitle": "Jump links",
+  "jumpMarksNoNav": "The waypoints mark jumps, but this map has no bot nav yet, so they can't be tried as jump links.",
+  "jumpMarksLand_one": "{{count}} of the {{tried}} jumps the waypoints mark lands reliably when the app tries it, so it can be a jump link the bots take (the hints stay as they are).",
+  "jumpMarksLand_other": "{{count}} of the {{tried}} jumps the waypoints mark land reliably when the app tries them, so they can be jump links the bots take (the hints stay as they are).",
+  "addJumpLinks_one": "Add {{count}} jump link",
+  "addJumpLinks_other": "Add {{count}} jump links",
+  "jumpMarksInNavFixer": "Import this file in the Nav Fixer's Hints to add them as jump links."
 }

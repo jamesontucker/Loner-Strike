@@ -393,7 +393,7 @@ const IMPORT_BODY: usize = MAX_WAYPOINT_FILE / 3 * 4 + (1 << 20);
 async fn api_import(State(st): State<Shared>, Path(name): Path<String>, h: HeaderMap, body: axum::body::Bytes) -> Response {
     let r = match (find_map(&st, &name), panel(&h)) {
         (Err(f), _) | (_, Err(f)) => Err(f),
-        (Ok(_), Ok(())) => {
+        (Ok((game, map)), Ok(())) => {
             blocking(move || {
                 let b: ImportBody = serde_json::from_slice(&body[..body.len().min(IMPORT_BODY)]).map_err(|_| Fail::new(StatusCode::BAD_REQUEST, crate::i18n::Msg::new("tools.hints.fileNotSent", "That file couldn't be sent.")))?;
                 use base64::Engine;
@@ -402,12 +402,48 @@ async fn api_import(State(st): State<Shared>, Path(name): Path<String>, h: Heade
                     return Err(Fail::new(StatusCode::OK, crate::i18n::Msg::new("tools.hints.waypointTooBig", "That file is too big to be a waypoint file (2 MB at most).").en()));
                 }
                 let got = super::waypoints::import(&b.name, &bytes).map_err(|e| Fail::new(StatusCode::OK, e))?;
-                Ok(serde_json::to_value(got).unwrap_or_default())
+                let mut v = serde_json::to_value(&got).unwrap_or_default();
+                // (the links marked jump, test-flown as jump links over this map and its nav: the ones that land
+                // are offered as suggested links; the hints stay as they are)
+                if !got.jump_pairs.is_empty() {
+                    v["jumps"] = suggest_jumps(&game, &map, &got.jump_pairs);
+                }
+                Ok(v)
             })
             .await
         }
     };
     json_answer(r)
+}
+
+/// A waypoint file's jump-marked links (floor points) test-flown as jump links over the map's hulls and nav
+/// (jumpfly, the pack's tries): `{tried, links: [...with pick: [takeoff, landing]], why: {reason: count}}`;
+/// links between areas the map's .jmp already joins are left out
+fn suggest_jumps(game: &crate::game::Game, map: &str, pairs: &[([f32; 3], [f32; 3])]) -> Value {
+    let Some(m) = super::mapinfo::locate(game, map) else { return json!({"tried": 0, "links": [], "why": {}}) };
+    let nav = m.sibling("nav").and_then(|p| crate::goldsrc::read_capped(&p, "navigation file", crate::goldsrc::nav::MAX_NAV).ok()).and_then(|b| crate::goldsrc::nav::Nav::parse(&b).ok());
+    let hulls = crate::goldsrc::read_capped(&m.bsp, "map file", crate::goldsrc::MAX_BSP).ok().and_then(|b| crate::goldsrc::hull::MapHulls::parse(&b).ok());
+    let (Some(nav), Some(hulls)) = (nav, hulls) else { return json!({"tried": 0, "links": [], "why": {}, "noNav": true}) };
+    let have: std::collections::HashSet<(u32, u32)> = super::jumps::find_file(&m)
+        .and_then(|p| crate::goldsrc::read_capped(&p, "jump links file", super::jumps::MAX_JMP).ok())
+        .map(|b| super::jumps::parse(&b).links.iter().map(|l| (l.from, l.to)).collect())
+        .unwrap_or_default();
+    let mut links: Vec<Value> = vec![];
+    let mut seen: std::collections::HashSet<(u32, u32)> = Default::default();
+    let mut why: std::collections::BTreeMap<&'static str, usize> = Default::default();
+    for (a, b) in pairs {
+        match super::jumpfly::fly_link(&hulls, &nav, *a, *b) {
+            Ok(l) if !have.contains(&(l.from, l.to)) && !seen.contains(&(l.from, l.to)) => {
+                seen.insert((l.from, l.to));
+                let mut j = super::jumps::links_json(&[l], None)["links"][0].clone();
+                j["pick"] = json!([a, b]);
+                links.push(j);
+            }
+            Ok(_) => *why.entry("already").or_default() += 1,
+            Err((w, _)) => *why.entry(w.id()).or_default() += 1,
+        }
+    }
+    json!({"tried": pairs.len(), "links": links, "why": why})
 }
 
 pub fn routes() -> Router<Shared> {

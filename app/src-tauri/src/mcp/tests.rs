@@ -40,6 +40,12 @@ fn fake_app(calls: Calls, dirty: bool, people: usize) -> Router {
                           {"id": 2, "attr": 0, "nw": [100, 0, 0], "se": [200, 100, 0], "conns": [[], [], [1], []], "place": 0, "hiding": [{"id": 1}]}],
                 "ladders": [], "oneWay": 0, "danglingLinks": 0}))
         }))
+        .route("/api/tools/map/:name/jumps", get(|| async {
+            Json(json!({"found": true, "file": "de_box.jmp", "folder": "cstrike", "source": "pack", "badLines": 0, "extra": 0, "noArea": 0, "offArea": 1, "walkable": 0,
+                "hasNav": true, "navMatches": true, "checked": null, "deadlyDrop": 400,
+                "links": [{"from": 1, "to": 2, "kind": 1, "risky": false, "wins": 10, "miss": 20},
+                          {"from": 2, "to": 1, "kind": 3, "risky": true, "wins": 9, "miss": 650, "fits": "offArea"}]}))
+        }))
         .route("/api/tools/editor/doc", get(move || async move { Json(json!({"state": {"name": "arena", "dirty": dirty, "saved": true}, "brushes": [], "entities": [{"id": 1, "classname": "info_player_start"}, {"id": 2, "classname": "light"}]})) }))
         .route("/api/tools/editor/cmd", post(|Json(b): Json<Value>| async move { Json(json!({"created": {"brushes": [7]}, "got": b})) }))
         .route("/api/tools/editor/new", post(|| async { Json(json!({"state": {"name": "Untitled"}})) }))
@@ -399,6 +405,10 @@ async fn answers_are_trimmed_to_what_an_agent_needs() {
 
     let v: Value = serde_json::from_str(&text(&call_tool(&t, "map_nav_summary", json!({"map": "de_box"})).await)).unwrap();
     assert_eq!((v["areas"].clone(), v["places"]["Mid"].clone(), v["unnamedAreas"].clone(), v["crouchAreas"].clone()), (json!(2), json!(1), json!(1), json!(1)));
+    let v: Value = serde_json::from_str(&text(&call_tool(&t, "map_jump_links", json!({"map": "de_box"})).await)).unwrap();
+    assert_eq!((v["count"].clone(), v["risky"].clone(), v["byKind"]["3"].clone(), v["source"].clone(), v["offArea"].clone()), (json!(2), json!(1), json!(1), json!("pack"), json!(1)));
+    let v: Value = serde_json::from_str(&text(&call_tool(&t, "map_jump_links", json!({"map": "de_box", "risky_only": true})).await)).unwrap();
+    assert_eq!((v["shown"].clone(), v["links"][0]["kind"].clone()), (json!(1), json!(3)));
     let v: Value = serde_json::from_str(&text(&call_tool(&t, "map_nav_areas", json!({"map": "de_box", "place": "Mid"})).await)).unwrap();
     assert_eq!(v["areas"][0]["id"], 1);
     assert_eq!(v["areas"][0]["links"]["n"], json!([2]));
@@ -1075,6 +1085,24 @@ fn editor_extras_routes_and_tools() {
     assert!((v.schema)().to_string().contains("allow_invalid"));
     let r = tools.iter().find(|s| s.name == "editor_replace").unwrap();
     assert!((r.schema)().to_string().contains("rescale"));
+}
+
+/// 2.0.1 jump links: the viewer's route and the Nav Fixer's test flight read; adding, deleting and finding
+/// links are plain changes to the unsaved edits (undoable; the save asks); every tool says what it does
+#[test]
+fn jump_link_routes_and_tools() {
+    for p in ["/api/tools/map/de_x/jumps", "/api/tools/navfix/de_x/jumpfly"] {
+        assert_eq!(routes::policy("GET", p, &json!({})), routes::Policy::Read, "{p}");
+    }
+    for p in ["/api/tools/navfix/de_x/findjumps", "/api/tools/navfix/de_x/edit"] {
+        assert_eq!(routes::policy("POST", p, &json!({})), routes::Policy::Change, "{p}");
+    }
+    let tools = super::catalog::specs();
+    for (name, read) in [("map_jump_links", true), ("nav_jump_try", true), ("nav_jump_add", false), ("nav_jump_delete", false), ("nav_find_jumps", false)] {
+        let s = tools.iter().find(|s| s.name == name).unwrap_or_else(|| panic!("{name}"));
+        assert_eq!(matches!(s.kind, super::catalog::Kind::Read), read, "{name}");
+        assert!(s.description.len() > 80, "{name} says what it does");
+    }
 }
 
 /// Every route in the source is listed in routes.rs (or deliberately left out): run it after

@@ -21,6 +21,8 @@ pub const CONTENTS_TRANSLUCENT: i32 = -15;
 
 /// Half the standing player's height: hull 1's origin is this far above the feet.
 pub const PLAYER_HALF_HEIGHT: f32 = 36.0;
+/// [`MapHulls::trace`]'s hull for a ducked player (the BSP's hull 3, 32x32x36): 2
+pub const DUCKED: usize = 2;
 
 /// Brush entities that block players and bullets when they're where the map put them.
 const SOLID_CLASSES: &[&str] = &[
@@ -190,7 +192,7 @@ impl<'a> Walk<'a> {
 /// it (absmin/absmax: the model's bounds moved by the origin, 1 unit bigger each way).
 #[derive(Debug, Clone)]
 struct Solid {
-    heads: [i32; 2],
+    heads: [i32; 3],
     origin: [f32; 3],
     mins: [f32; 3],
     maxs: [f32; 3],
@@ -206,7 +208,8 @@ struct Solid {
 struct Model {
     mins: [f32; 3],
     maxs: [f32; 3],
-    heads: [i32; 2],
+    /// hull 0, hull 1 (standing) and hull 3 (ducked)
+    heads: [i32; 3],
 }
 
 /// The map's hull 0 and hull 1 trees, its solid brush entities and its ladders.
@@ -214,7 +217,8 @@ struct Model {
 pub struct MapHulls {
     planes: Vec<Plane>,
     trees: [Tree; 2],
-    world: [i32; 2],
+    /// the world model's heads: hull 0, 1 and 3 (DUCKED)
+    world: [i32; 3],
     solids: Vec<Solid>,
     /// `func_ladder` boxes, for [`super::nav::build_ladders`].
     pub ladders: Vec<LadderBox>,
@@ -334,8 +338,8 @@ impl MapHulls {
         let mut models = Vec::with_capacity(mn);
         for i in 0..mn {
             let at = mo + i * 64;
-            let heads = [r.i32(at + 36)?, r.i32(at + 40)?];
-            for (h, len) in heads.iter().zip([nodes0.len(), nodes1.len()]) {
+            let heads = [r.i32(at + 36)?, r.i32(at + 40)?, r.i32(at + 48)?];
+            for (h, len) in heads.iter().zip([nodes0.len(), nodes1.len(), nodes1.len()]) {
                 if *h >= 0 && *h as usize >= len {
                     return Err(Error::damaged(WHAT, format!("model {i} starts outside its tree")));
                 }
@@ -386,7 +390,8 @@ impl MapHulls {
 
     fn trace_one(&self, hull: usize, head: i32, start: [f32; 3], end: [f32; 3]) -> Trace {
         let t = Trace { fraction: 1.0, end, normal: [0.0; 3], all_solid: true, start_solid: false, in_open: false, in_water: false, hit: None };
-        let mut w = Walk { planes: &self.planes, tree: &self.trees[hull], head, t };
+        // (hulls 1 and 3 are both clip node trees)
+        let mut w = Walk { planes: &self.planes, tree: &self.trees[hull.min(1)], head, t };
         w.rec(head, 0.0, 1.0, start, end, 0);
         let mut t = w.t;
         if t.all_solid {
@@ -398,8 +403,9 @@ impl MapHulls {
         t
     }
 
-    /// A trace from `start` to `end` with hull 0 (a point) or 1 (a standing player's box,
-    /// positions are its centre): the world and the solid brush entities, the nearest hit.
+    /// A trace from `start` to `end` with hull 0 (a point), 1 (a standing player's box,
+    /// positions are its centre) or [`DUCKED`] (a ducked player's): the world and the solid brush
+    /// entities, the nearest hit.
     pub fn trace(&self, hull: usize, start: [f32; 3], end: [f32; 3]) -> Trace {
         self.trace_ignoring(hull, start, end, None)
     }
@@ -413,9 +419,13 @@ impl MapHulls {
     /// when the trace gets out of it again; like the engine, such an entity's answer then
     /// replaces a nearer world hit).
     pub fn trace_ignoring(&self, hull: usize, start: [f32; 3], end: [f32; 3], ignore: Option<usize>) -> Trace {
-        let hull = hull.min(1);
+        let hull = hull.min(DUCKED);
         let mut best = self.trace_one(hull, self.world[hull], start, end);
-        let grow = if hull == 1 { [16.0, 16.0, 36.0] } else { [0.0; 3] };
+        let grow = match hull {
+            1 => [16.0, 16.0, 36.0],
+            DUCKED => [16.0, 16.0, 18.0],
+            _ => [0.0; 3],
+        };
         for (k, s) in self.solids.iter().enumerate() {
             if best.all_solid {
                 break;

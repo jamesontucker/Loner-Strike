@@ -26,6 +26,8 @@ export type Layers = {
   triggers: boolean;
   /** the bots' nav: where they can walk */
   nav: boolean;
+  /** the map's jump links (maps/<map>.jmp): where bots jump across */
+  jumps: boolean;
 };
 
 export type NavColour = "place" | "island" | "moves";
@@ -37,6 +39,8 @@ export type Selection =
   | { kind: "face"; texture: string; model: number; face: number | null; point: Vec3 }
   /** a nav area, by its place in the nav file */
   | { kind: "area"; index: number }
+  /** a jump link, by its place in the map's .jmp (the links the viewer got) */
+  | { kind: "jump"; index: number }
   /** a player in the open recording */
   | { kind: "bot"; id: number }
   | null;
@@ -94,7 +98,7 @@ type ToolsState = {
   look: (point: Vec3, size?: number) => void;
 };
 
-const DEFAULT_LAYERS: Layers = { textures: true, lighting: true, entities: true, moving: true, triggers: false, nav: false };
+const DEFAULT_LAYERS: Layers = { textures: true, lighting: true, entities: true, moving: true, triggers: false, nav: false, jumps: false };
 
 function savedLayers(): Layers {
   try {
@@ -182,3 +186,6 @@ export const useTools = create<ToolsState>((set, get) => ({
 
 /** The argument the nav focus gave the open tool (e.g. a file or map name), or null. */
 export const useToolArg = () => useTools((s) => s.arg);
+
+// (dev only: the specs pick things the 3D view draws, e.g. a jump link, without aiming the mouse at them)
+if (import.meta.env.DEV) (window as unknown as { __lsTools?: unknown }).__lsTools = { useTools };

@@ -465,6 +465,12 @@ fn shipped() -> std::collections::HashSet<String> {
     set
 }
 
+/// A file the nav pack published (SHIPPED or the last list read here), by its sha256 (lower-case hex)
+pub fn is_shipped(sha: &str) -> bool {
+    static SET: std::sync::OnceLock<std::collections::HashSet<String>> = std::sync::OnceLock::new();
+    SET.get_or_init(shipped).contains(&sha.to_ascii_lowercase())
+}
+
 fn pack_file(name: &str) -> bool {
     let n = name.to_ascii_lowercase();
     n.ends_with(".nav") || n.ends_with(".lsv") || n.ends_with(".lss")

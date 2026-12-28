@@ -93,3 +93,9 @@ html:not([lang="en"]) .tools-field:has(> .seg) > .seg { flex: none; max-width: 1
   .tools-side { overflow: visible; }
   .tools-hint { display: none; }
 }
+
+/* 2.0.1: the Jumps layer's legend and the picked link's colour */
+.tools-swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-inline-end: 6px; vertical-align: -1px; flex: none; }
+.tools-legend { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 4px 10px; margin: 0; padding: 0; list-style: none; font-size: 12px; }
+.tools-legend li { display: flex; align-items: center; min-width: 0; }
+.tools-legend .tools-swatch.drop { width: 3px; height: 14px; border-radius: 1px; margin-inline: 4px 10px; }

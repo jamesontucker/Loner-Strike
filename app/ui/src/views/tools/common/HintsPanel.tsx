@@ -7,12 +7,14 @@ import { BusyButton, Info, Sheet, useConfirm, useToast } from "../../../ui";
 import { canEdit, importWaypoints, isDirty, kindInfo, KINDS, PLOT_SIZE, useHints, type Hint, type Imported } from "./hints";
 import { DocsLink } from "../../DocsLink";
 import "./hints.css";
+import type { Vec3 } from "../viewer/coords";
 import { tr, Trans, type Vars } from "../../../i18n";
 const tx = (k: string, v?: Vars) => tr(k, v, "toolsCommon");
 
 const LIKE_WAYPOINTS = () => tx("likeWaypoints");
 
-export function HintsPanel({ map, where }: { map: string; where: "navfix" | "editor" }) {
+/** `onJumps`: the Nav Fixer's: adds an import's suggested jump links (the points each was tried from) */
+export function HintsPanel({ map, where, onJumps }: { map: string; where: "navfix" | "editor"; onJumps?: (picks: [Vec3, Vec3][]) => void }) {
   const s = useHints();
   const toast = useToast();
   const confirm = useConfirm();
@@ -109,7 +111,7 @@ export function HintsPanel({ map, where }: { map: string; where: "navfix" | "edi
         <BusyButton busy={s.busy === tx("saving")} label={tx("saveHints")} busyLabel={tx("saving")} className="btn small primary" disabled={!dirty || !canEdit(s)} onClick={() => void save()} title={s.file ?? undefined} />
       </div>
       {s.file && <p className="small-note muted hints-file">{dirty ? `${tx("notSavedYet")} · ` : ""}{s.file}</p>}
-      {got && <ImportSheet got={got} have={s.hints.length} onKeep={(r) => void keep(r)} onClose={() => setGot(null)} />}
+      {got && <ImportSheet got={got} have={s.hints.length} onKeep={(r) => void keep(r)} onClose={() => setGot(null)} onJumps={onJumps && ((p) => (onJumps(p), setGot({ ...got, jumps: undefined })))} />}
     </section>
   );
 }
@@ -190,7 +192,8 @@ function Picked({ i, h }: { i: number; h: Hint }) {
   );
 }
 
-function ImportSheet({ got, have, onKeep, onClose }: { got: Imported; have: number; onKeep: (replace: boolean) => void; onClose: () => void }) {
+function ImportSheet({ got, have, onKeep, onClose, onJumps }: { got: Imported; have: number; onKeep: (replace: boolean) => void; onClose: () => void; onJumps?: (picks: [Vec3, Vec3][]) => void }) {
+  const j = got.jumps;
   return (
     <Sheet label={tx("importWaypointsAlt")} onClose={onClose}>
       <div className="hints-import">
@@ -221,6 +224,21 @@ function ImportSheet({ got, have, onKeep, onClose }: { got: Imported; have: numb
             ))}
           </ul>
         </details>
+        {j && j.tried > 0 && (
+          <div className="hints-jumps" data-testid="import-jumps">
+            <h4>{tx("jumpMarksTitle")}</h4>
+            <p className="small-note">
+              {j.noNav ? tx("jumpMarksNoNav") : tx("jumpMarksLand", { count: j.links.length, tried: j.tried })}
+            </p>
+            {j.links.length > 0 && (
+              onJumps ? (
+                <button type="button" className="btn" onClick={() => onJumps(j.links.map((l) => l.pick))}>{tx("addJumpLinks", { count: j.links.length })}</button>
+              ) : (
+                <p className="small-note muted">{tx("jumpMarksInNavFixer")}</p>
+              )
+            )}
+          </div>
+        )}
         <p className="small-note">{tx("theyreAddedMapsHints")}</p>
         <div className="hints-row">
           <button type="button" className="btn" onClick={onClose}>

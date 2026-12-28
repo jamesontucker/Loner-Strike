@@ -4990,6 +4990,24 @@
       "waypointTooBig": "That file is too big to be a waypoint file (2 MB at most)."
     },
     "internalError": "Something went wrong on Loner-Strike's side.",
+    "jumps": {
+      "findStopped": "Finding jumps stopped before it was done (it ran out of time or another job needed the slot).",
+      "findTooBig": "This nav is too big or too damaged to search for jumps.",
+      "why": {
+        "ceiling": "The jump hits the ceiling on the way and drops short.",
+        "elsewhere": "The jump comes down somewhere else (a wall turns it, or it goes past the landing).",
+        "noLandingArea": "The landing isn't on a nav area. End a jump link on an area bots walk.",
+        "noRoom": "A player doesn't fit at the takeoff (a wall or a low ceiling is in the way).",
+        "noRunUp": "There's no room to run up to the takeoff: something is behind it, or no floor.",
+        "noTakeoffArea": "The takeoff isn't on a nav area. Start a jump link on an area bots walk.",
+        "nothingUnder": "There's nothing to land on along the way: the jump falls past the landing.",
+        "sameArea": "The takeoff and the landing are on the same area: bots walk that already.",
+        "tooFar": "Too far: even a count jump comes down short of the landing.",
+        "tooTight": "Too tight: it lands from the exact line but not from a few units to the side, so bots would miss it.",
+        "unreliable": "It only lands {{wins}} of 10 times when the run-up is a little off (it needs 8).",
+        "walkable": "The nav already joins those two areas, so the game wouldn't use a jump there."
+      }
+    },
     "mapsource": {
       "couldntMakeTheRemixFolder": "Couldn't make the remix folder ({{reason}}).",
       "couldntSaveTheRemix": "Couldn't save the remix ({{reason}}).",
@@ -5051,8 +5069,15 @@
         "markCrouch": "Mark it crouch",
         "removeLink": "Remove the link"
       },
+      "foundJumps": "Find jumps: {{new}} new links; {{there}} were there already and stay as they are; {{out}} you deleted by hand stay out.",
       "hidingSpotsWent_one": "{{count}} hiding spot outside the new size went.",
       "hidingSpotsWent_other": "{{count}} hiding spots outside the new size went.",
+      "jumpNoShape": "The map's shape couldn't be read, so jumps can't be tried here.",
+      "jumpPointsOff": "The takeoff and the landing have to be points in the map.",
+      "jumpsDropped": "{{dropped}} of the map's {{had}} jump links no longer fit the saved nav and were taken out of {{file}} ({{kept}} kept). Find jumps for this map again to get links for the changed areas.",
+      "jumpsFull": "This map has {{max}} jump links, the most the game reads.",
+      "jumpsNotSaved": "The nav is saved, but the map's jump links couldn't be updated ({{reason}}): some may point at the wrong areas until the map's links are found again.",
+      "jumpsRemoved": "None of the map's {{had}} jump links fit the saved nav, so {{file}} was set aside ({{file}}.bak). Find jumps for this map again.",
       "knowledgeCameIsntNav": "The knowledge that came out isn't for this nav. Try again.",
       "knowledgeNotSaved": "The knowledge couldn't be saved in the maps folder ({{reason}}).",
       "label": {
@@ -5069,6 +5094,10 @@
         "drop": "One-way drop from {{first}} to {{second}}",
         "edits_one": "{{count}} edit",
         "edits_other": "{{count}} edits",
+        "jumpAdd": "Add jump link {{from}} → {{to}}",
+        "jumpDelete": "Delete jump link {{from}} → {{to}}",
+        "jumpFind_one": "Find jumps ({{count}} new)",
+        "jumpFind_other": "Find jumps ({{count}} new)",
         "link": "Link {{first}} and {{second}}",
         "markArea": "Mark area {{id}}: {{what}}",
         "markAreas_one": "Mark {{count}} area: {{what}}",
@@ -5101,6 +5130,7 @@
       "noAreaNavMay": "There's no area {{id}} in this nav (it may have been deleted).",
       "noAreaUnderSpawns": "No area is under this map's spawn points, so the biggest connected part of the nav counts as the main map.",
       "noFloorFlat": "Couldn't find the floor under it, so it's flat at the height you drew it.",
+      "noJumpLink": "There's no jump link from area {{from}} to {{to}} (it may have been deleted).",
       "noNav": "This map has no bot nav file yet. Play it with bots once and the game makes one, then fix it here.",
       "noSize": "Area {{id}} has no size",
       "noSizeHint": "Bots can't stand on an area with no width. Delete it.",
@@ -5126,6 +5156,8 @@
         "angles": "Working out angles to watch (3 of 4)",
         "cover": "Working out cover (2 of 4)",
         "exposure": "Working out exposure (4 of 4)",
+        "findJumps": "Trying jumps over {{map}}",
+        "findJumpsDetail": "{{done}} of {{total}} gaps tried",
         "loading": "Loading the map ({{seconds}} s)",
         "prep": "Getting a hidden server ready",
         "prepFirst": "Getting a hidden server ready (downloads Valve's server the first time, about 1 GB)",

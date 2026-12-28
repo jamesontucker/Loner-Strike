@@ -12,6 +12,7 @@ import { ROOT_ROTATION } from "./coords";
 import { Entities } from "./Entities";
 import { World, type ModelMesh } from "./World";
 import type { Overlays } from "../MapViewer";
+import { JumpLayer } from "./JumpLayer";
 import { KnowLayer } from "./KnowLayer";
 import { NavLayer } from "./NavLayer";
 import { ReplayLayer } from "./ReplayLayer";
@@ -94,6 +95,7 @@ export function Scene({ bundle, meshes, entities, map, overlays, onLost, childre
         <Entities entities={entities} meshes={meshes} />
         {overlays.nav && <NavLayer nav={overlays.nav} know={knowOk} />}
         {overlays.nav && knowOk && <KnowLayer nav={overlays.nav} know={knowOk} />}
+        {overlays.jumps?.found && overlays.jumps.links.length > 0 && <JumpLayer jumps={overlays.jumps} />}
         {overlays.replay && <ReplayLayer replay={overlays.replay} trace={overlays.trace} top={bundle.bounds[1][2] + 16} />}
         {children}
       </group>

@@ -8,7 +8,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { postJson } from "../../api";
 import { busy, checked, fetchOk as fetchOkShared, ToolsError } from "./common/api";
-import { decodeKnow, decodeReplay, toNav, toTrace, type Know, type Nav, type RecordingInfo } from "./overlays";
+import { decodeKnow, decodeReplay, toJumps, toNav, toTrace, type Jumps, type Know, type Nav, type RecordingInfo } from "./overlays";
 import { decodeBundle, type MeshBundle } from "./viewer/bundle";
 import { parseVec, type Vec3 } from "./viewer/coords";
 import { tr, type Vars } from "../../i18n";
@@ -160,6 +160,16 @@ async function getNav(map: string, signal?: AbortSignal): Promise<Nav> {
 async function getKnow(map: string, signal?: AbortSignal): Promise<Know> {
   if (forcedMock() || mockOn) throw new ToolsError(tx("testRoomNoKnowledge"), 200, true);
   return decodeKnow(await (await fetchOk(`${base(map)}/know`, signal)).arrayBuffer());
+}
+
+async function getJumps(map: string, signal?: AbortSignal): Promise<Jumps> {
+  if (forcedMock() || mockOn) throw new ToolsError(tx("testRoomNoJumps"), 200, true);
+  return toJumps(checked<Record<string, unknown>>(await (await fetchOk(`${base(map)}/jumps`, signal)).json()));
+}
+
+/** The map's jump links (maps/<map>.jmp), only fetched while the Jumps layer is on. */
+export function useJumps(map: string | null, on: boolean) {
+  return useQuery({ queryKey: ["tools", "jumps", map], queryFn: ({ signal }) => getJumps(map!, signal), enabled: !!map && on, retry: false, staleTime: 30_000 });
 }
 
 /** The map's nav (only fetched while a nav layer is on). */

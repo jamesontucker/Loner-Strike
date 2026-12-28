@@ -12,6 +12,8 @@ pub mod overlays;
 pub mod spray;
 pub mod replay;
 pub mod navfix;
+pub mod jumpfly; // 2.0.1: one jump link test-flown over the map's hulls (the pack finder's tries)
+pub mod jumps; // 2.0.1: the map's jump links (maps/<map>.jmp): the viewer's Jumps layer, kept right by the Nav Fixer
 pub mod hints; // map hints for the bot brain (maps/<map>.lsh), Nav fixer + Map editor
 pub mod tactics; // plans people make for the bots (maps/<map>.lsp)
 pub mod tacticsmap; // the Tactics page: the map under the plans
@@ -353,6 +355,7 @@ pub fn local_routes() -> Router<Shared> {
         .route("/api/tools/map/:name/tex/:file", get(api_texture))
         .route("/api/tools/map/:name/entities", get(api_entities))
         .merge(overlays::routes())
+        .merge(jumps::routes())
         .merge(spray::routes())
         .merge(navfix::routes())
         .merge(hints::routes())

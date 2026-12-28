@@ -598,14 +598,17 @@ select, .search {
 .panel h3 { margin: 0 0 10px; font-size: 17px; }
 .err-text { color: var(--danger); }
 
-.toasts { position: fixed; inset-inline-end: 20px; bottom: 20px; display: grid; justify-items: end; gap: 8px; z-index: 60; width: max-content; max-width: min(420px, calc(100vw - 32px)); pointer-events: none; contain: layout style; /* a toast coming or going lays out only the stack, not the page */ }
+.toasts { position: fixed; inset-inline-end: 20px; bottom: 20px; display: grid; justify-items: stretch; gap: 10px; z-index: 60; width: min(420px, calc(100vw - 32px)); pointer-events: none; contain: layout style; /* a toast coming or going lays out only the stack, not the page */ }
+/* (one column, one right edge: every toast as wide as the stack, so a short one and a long one don't sit at
+   different x over what's behind) */
 /* a short rise into place, nothing more */
 @media (prefers-reduced-motion: no-preference) {
   .toast { animation: toast-in 180ms cubic-bezier(.2, .7, .3, 1); }
 }
-@keyframes toast-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes toast-in { from { transform: translateY(8px); } }
+/* (no fade: a toast is never see-through over the text behind it, even as it comes in) */
 .toast { background: var(--panel-2); box-shadow: var(--raised), 0 6px 20px rgba(0,0,0,.35); padding: 10px 14px; border-radius: 2px; font-weight: 600; }
-.toast.err { border-inline-start: 3px solid #d9826b; }
+.toast.err { border-inline-start: 4px solid #d9826b; background: #4a3a33; color: var(--bone); }
 .toast { display: flex; align-items: center; gap: 10px; pointer-events: auto; }
 .toast-text { user-select: text; }
 .toast-x { background: none; border: 0; padding: 0 2px; font-size: 18px; line-height: 1; color: var(--bone-dim); }

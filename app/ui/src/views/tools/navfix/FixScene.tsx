@@ -21,6 +21,8 @@ import { REACH_FALLS, REACH_NEVER, REACH_TRAP } from "./navfixApi";
 import { FixCamera, visibleHit } from "./FixCamera";
 import { useFix, type LinkShow, type Mode, type ViewKind } from "./fixStore";
 import { HintMarkers } from "../common/HintMarkers";
+import { JumpLayer } from "../viewer/JumpLayer";
+import type { JumpLink } from "../overlays";
 import { useHints } from "../common/hints";
 import { tr, type Vars } from "../../../i18n";
 import { cvdColor, useCvd, type Cvd } from "../../../cvd";
@@ -69,6 +71,8 @@ type Props = {
   onPick: (id: number | null, shift: boolean) => void;
   onDraw: (x: [number, number], y: [number, number], z: number) => void;
   onLost: () => void;
+  /** the map's jump links as edited (drawn faint outside the Jumps mode) */
+  jumps: JumpLink[];
 };
 
 export function FixScene(p: Props) {
@@ -114,6 +118,7 @@ function Root(p: Props) {
       {p.mode === "link" && p.linkFrom !== null && <LinkBand nav={p.nav} from={p.linkFrom} oneWay={p.oneWay} />}
       {draft && <DraftBox draft={draft} />}
       <HintMarkers dim={p.mode !== "hints"} />
+      <Jumps links={p.jumps} mode={p.mode} />
       <Picker root={root} tiles={tiles} view={p.view} nav={p.nav} onPick={p.onPick} onDraw={p.onDraw} setDraft={setDraft} />
     </group>
   );
@@ -545,6 +550,10 @@ function Picker({ root, tiles, view, nav, onPick, onDraw, setDraft }: {
           const y: [number, number] = [Math.min(d.a[1], d.b[1]), Math.max(d.a[1], d.b[1])];
           if (x[1] - x[0] >= 2 && y[1] - y[0] >= 2) drew(x, y, d.a[2]);
         }
+      } else if (!moved && m === "jumps" && e.target === el) {
+        // (the Jumps mode: pick the link whose takeoff is by it, or a takeoff, then a landing - about 14 pixels)
+        const p = surfaceAt(e);
+        if (p) useFix.getState().jumpClick?.(p, Math.max(12, Math.min(120, 14 / pxPerUnit(p))));
       } else if (!moved && m === "hints" && e.target === el) {
         // (the Hints layer: place a hint there, or pick the one by it - about 14 pixels)
         const p = surfaceAt(e);
@@ -574,4 +583,13 @@ function Picker({ root, tiles, view, nav, onPick, onDraw, setDraft }: {
     };
   }, [gl, camera, raycaster, root, tiles, view, setDraft, invalidate]);
   return null;
+}
+
+/** The jump links: bright in the Jumps mode (with the picked one and a takeoff waiting for its landing), faint otherwise. */
+function Jumps({ links, mode }: { links: JumpLink[]; mode: Mode }) {
+  const from = useFix((s) => s.jumpFrom);
+  const sel = useFix((s) => s.jumpSel);
+  if (!links.length && !from) return null;
+  const on = mode === "jumps";
+  return <JumpLayer jumps={{ links }} picked={on ? sel : null} interactive={false} pending={on ? from : null} dim={!on} />;
 }
