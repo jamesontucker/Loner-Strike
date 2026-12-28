@@ -777,6 +777,44 @@ tw_chance(id)
 // Builders that drop off the top in the fight without being killed off it (the log)
 tw_falls(Float:now)
 {
+	// (debug 3: each tower block still solid where a player stands on it, every 3 s in the fight - one turned up not
+	// there to a zombie on the stair mid-fight)
+	static Float:probeAt
+	if (get_pcvar_num(g_pDebug) >= 3 && bb_game() && now >= probeAt && g_TwSlot >= 0)
+	{
+		probeAt = now + 3.0
+		new i = sb_idx(g_TwSlot)
+		for (new t = 0; i >= 0 && t < g_SbBN[i]; t++)
+		{
+			new b = g_SbB[g_TwSlot][t]
+			if (b < 0 || !pev_valid(g_BEnt[b]))
+				continue
+			new e = g_BEnt[b], Float:lo[3], Float:hi[3], Float:a[3], Float:c[3], Float:f, Float:tm
+			pev(e, pev_absmin, lo)
+			pev(e, pev_absmax, hi)
+			a[0] = (lo[0] + hi[0]) * 0.5; a[1] = (lo[1] + hi[1]) * 0.5; a[2] = hi[2] + 40.0
+			c[0] = a[0]; c[1] = a[1]; c[2] = hi[2] + 20.0
+			engfunc(EngFunc_TraceHull, a, c, IGNORE_MONSTERS, HULL_HUMAN, 0, 0)
+			get_tr2(0, TR_flFraction, f)
+			new hit = get_tr2(0, TR_pHit), tr = create_tr2()
+			engfunc(EngFunc_TraceModel, a, c, HULL_HUMAN, e, tr)
+			get_tr2(tr, TR_flFraction, tm)
+			free_tr2(tr)
+			// (the world's trace misses it where its own model says it's there: unlinked from the world's solid list)
+			if (f >= 1.0 && tm < 1.0 && hit != e)
+			{
+				// (and through its middle sideways, at mid height, by the world: does it stop there)
+				new Float:m0[3], Float:m1[3], Float:fm
+				m0[0] = lo[0] - 20.0; m0[1] = (lo[1] + hi[1]) * 0.5; m0[2] = (lo[2] + hi[2]) * 0.5
+				m1[0] = hi[0] + 20.0; m1[1] = m0[1]; m1[2] = m0[2]
+				engfunc(EngFunc_TraceLine, m0, m1, IGNORE_MONSTERS, 0, 0)
+				get_tr2(0, TR_flFraction, fm)
+				log_amx("[botbuild] tower block %d (ent %d) in the fight: its model's there but the world's trace %s (solid %d, movetype %d, owner %d, mover %d, state %d); a line through its middle %s (%d)",
+					t, e, f >= 1.0 ? "goes through" : "hits something else", pev(e, pev_solid), pev(e, pev_movetype), pev(e, pev_iuser1), pev(e, pev_iuser3), g_BState[b],
+					fm < 1.0 ? "stops" : "goes through", get_tr2(0, TR_pHit))
+			}
+		}
+	}
 	new Float:p[3]
 	for (new id = 1; id <= MaxClients; id++)
 	{

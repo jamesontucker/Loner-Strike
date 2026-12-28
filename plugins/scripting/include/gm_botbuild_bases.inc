@@ -3598,6 +3598,26 @@ sb_replay_frame(id)
 				return
 			}
 			copy(what, charsmax(what), g_RpMiss[id] >= 0 ? "missed (fumbled)" : "missed")
+			// (debug 2, a tower: where it came down - inside a block's box? and what a hull there says)
+			if (i == TW_I && get_pcvar_num(g_pDebug) >= 2)
+			{
+				new Float:f, inBox = -1, Float:lo[3], Float:hi[3]
+				engfunc(EngFunc_TraceHull, me, me, IGNORE_MONSTERS, (pev(id, pev_flags) & FL_DUCKING) ? HULL_HEAD : HULL_HUMAN, id, 0)
+				new ss = get_tr2(0, TR_StartSolid), hit = get_tr2(0, TR_pHit)
+				get_tr2(0, TR_flFraction, f)
+				for (new t = 0; t < g_SbBN[i] && inBox < 0; t++)
+				{
+					new b = g_SbB[g_RpSlot[id]][t]
+					if (b < 0 || !pev_valid(g_BEnt[b]))
+						continue
+					pev(g_BEnt[b], pev_absmin, lo)
+					pev(g_BEnt[b], pev_absmax, hi)
+					if (me[0] > lo[0] && me[0] < hi[0] && me[1] > lo[1] && me[1] < hi[1] && feet + 1.0 > lo[2] && feet + 1.0 < hi[2])
+						inBox = t
+				}
+				dbg("%d: came down at %.0f %.0f feet %.0f: its feet in tower block %d's box%s; its hull there in something %d (%d), ground %d", id, me[0], me[1], feet, inBox,
+					inBox >= 0 ? " (THROUGH it)" : "", ss, hit, pev(id, pev_groundentity))
+			}
 		}
 	}
 	if (!what[0] && g_RpBalk[id])

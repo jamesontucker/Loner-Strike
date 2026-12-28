@@ -430,6 +430,7 @@ new Float:g_JoinAt[33]                                 // when it came on the se
 new g_ThinkOf                                          // (debug: whose think it is - 0 between them)
 new bool:g_ZInLogged[33]                               // (correctness log: a zombie's way into a base said once)
 #define TASK_ESCNOTE 7700
+#define TASK_RELINK 48799
 new Float:g_StraightOff[33]                             // (straight_in given up a moment: pressed to something)
 new Float:g_LastVel[33][2]                              // (correctness log: a builder's speed its last command)
 new bool:g_Overrun[MAX_ACT], Float:g_EscAt[33], Float:g_EscFrom[33][3]   // (a fort overrun; a builder's escape from it: when, from where)
@@ -3764,6 +3765,30 @@ check_spots()
 	g_Replan = true
 }
 
+// Every block a bot has put in linked into the world again where it is: a block the world lost track of - its model
+// there, a player's box going through it - let zombies drop through a tower's stair (the blocks under others: a stair
+// column's lower blocks were walked through to the one at the bottom). A player's blocks are the game's own business
+relink_blocks()
+{
+	new Float:o[3], n
+	for (new b = 0; b < g_BN; b++)
+	{
+		new e = g_BEnt[b]
+		if (!pev_valid(e) || pev(e, pev_solid) != SOLID_BSP || pev(e, pev_iuser3))
+			continue
+		pev(e, pev_origin, o)
+		engfunc(EngFunc_SetOrigin, e, o)
+		n++
+	}
+	return n
+}
+
+public task_relink()
+{
+	if (bb_game() || bb_prep())
+		relink_blocks()
+}
+
 new bool:g_TestAway, bool:g_TestHold
 public test_away()
 {
@@ -3811,6 +3836,9 @@ public bb_start_release()
 	if (g_TestAway)
 		set_task(1.0, "test_away")
 	g_TestHold = get_cvar_num("gm_botbuild_test_away") == 3
+	relink_blocks()
+	remove_task(TASK_RELINK)
+	set_task(2.0, "task_relink", TASK_RELINK, _, _, "b")
 	if (g_XState == 0 && g_AN > 0)
 	{
 		g_XState = 1
