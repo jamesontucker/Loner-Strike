@@ -430,6 +430,7 @@ new Float:g_JoinAt[33]                                 // when it came on the se
 new g_ThinkOf                                          // (debug: whose think it is - 0 between them)
 new bool:g_ZInLogged[33]                               // (correctness log: a zombie's way into a base said once)
 #define TASK_ESCNOTE 7700
+#define TASK_RELINK 48799
 new Float:g_StraightOff[33]                             // (straight_in given up a moment: pressed to something)
 new Float:g_LastVel[33][2]                              // (correctness log: a builder's speed its last command)
 new bool:g_Overrun[MAX_ACT], Float:g_EscAt[33], Float:g_EscFrom[33][3]   // (a fort overrun; a builder's escape from it: when, from where)
@@ -3764,6 +3765,30 @@ check_spots()
 	g_Replan = true
 }
 
+// Every block a bot has put in linked into the world again where it is: a block the world lost track of - its model
+// there, a player's box going through it - let zombies drop through a tower's stair (the blocks under others: a stair
+// column's lower blocks were walked through to the one at the bottom). A player's blocks are the game's own business
+relink_blocks()
+{
+	new Float:o[3], n
+	for (new b = 0; b < g_BN; b++)
+	{
+		new e = g_BEnt[b]
+		if (!pev_valid(e) || pev(e, pev_solid) != SOLID_BSP || pev(e, pev_iuser3))
+			continue
+		pev(e, pev_origin, o)
+		engfunc(EngFunc_SetOrigin, e, o)
+		n++
+	}
+	return n
+}
+
+public task_relink()
+{
+	if (bb_game() || bb_prep())
+		relink_blocks()
+}
+
 new bool:g_TestAway, bool:g_TestHold
 public test_away()
 {
@@ -3811,6 +3836,9 @@ public bb_start_release()
 	if (g_TestAway)
 		set_task(1.0, "test_away")
 	g_TestHold = get_cvar_num("gm_botbuild_test_away") == 3
+	relink_blocks()
+	remove_task(TASK_RELINK)
+	set_task(2.0, "task_relink", TASK_RELINK, _, _, "b")
 	if (g_XState == 0 && g_AN > 0)
 	{
 		g_XState = 1
@@ -4211,6 +4239,22 @@ public bb_end_round()
 	new bool:won = held > (pTime ? get_pcvar_float(pTime) : 230.0) - 6.0
 	log_amx("[botbuild] round over %.0f s after the release: %d builders left, the %s won", held, g_Left, won ? "builders" : "zombies")
 	log_amx("[botbuild] fight: %d hit(s) on the zombie nearest getting in, %d on others; zombie rolls at doors %d made, %d not", g_FocusHit[1], g_FocusHit[0], g_ZRolls[1], g_ZRolls[0])
+	// (debug 3: the tower's blocks again at the round's end - moved or gone in the fight)
+	if (get_pcvar_num(g_pDebug) >= 3 && g_TwSlot >= 0)
+	{
+		new i = sb_idx(g_TwSlot)
+		for (new t = 0; i >= 0 && t < g_SbBN[i]; t++)
+			if (!sb_placed(g_TwSlot, t))
+			{
+				new b = g_SbB[g_TwSlot][t], Float:c[3]
+				if (b >= 0)
+					block_center(b, c)
+				log_amx("[botbuild] tower block %d NOT in place at the round's end: ent %d valid %d, at %.0f %.0f %.0f, state %d, owner %d, mover %d, solid %d",
+					t, b >= 0 ? g_BEnt[b] : -1, b >= 0 && pev_valid(g_BEnt[b]), c[0], c[1], c[2], b >= 0 ? g_BState[b] : -1,
+					b >= 0 && pev_valid(g_BEnt[b]) ? pev(g_BEnt[b], pev_iuser1) : -1, b >= 0 && pev_valid(g_BEnt[b]) ? pev(g_BEnt[b], pev_iuser3) : -1,
+					b >= 0 && pev_valid(g_BEnt[b]) ? pev(g_BEnt[b], pev_solid) : -1)
+			}
+	}
 	g_FocusHit[0] = g_FocusHit[1] = g_ZRolls[0] = g_ZRolls[1] = 0
 	watch_note()
 	adapt(won)
@@ -8187,7 +8231,7 @@ public escape_note(id)
 // sees it, one a few seconds (door: only one holding the door)
 frost_at(const Float:at[3], Float:now, bool:door)
 {
-	if (now < g_FrostAt[g_S])
+	if (now < g_FrostAt[g_S] || g_TestHold)
 		return
 	new best, Float:near = 900.0, Float:me[3]
 	for (new id = 1; id <= MaxClients; id++)
@@ -8256,7 +8300,8 @@ power_tick(id, Float:now)
 		case C_HUNTER, C_SHOOTER, C_ELECTRIC: use = (now - g_ReleaseAt > 4.0 && now - g_ReleaseAt < 12.0) || zombie_near(id, me, 1000.0, false)
 		default: use = zombie_near(id, me, 650.0, true)
 	}
-	if (use)
+	// (climb test 3: nothing of the builders' that hurts a zombie - their class powers zapped the climbers)
+	if (use && !g_TestHold)
 		amxclient_cmd(id, "moc")
 	// (low on health: the shop's +50 HP, if it can afford it)
 	if (get_user_health(id) < 45 && random_num(1, 100) <= 50)

@@ -101,7 +101,7 @@ new g_RpW[33], Float:g_RpWAt[33], g_RpJumpW[33], Float:g_RpAirAt[33], Float:g_Rp
 // (missed it: back to its start by its keys, out of the next one's way, till then)
 // (a zombie's go at a bot base's sill or crawl lid: rolled once as it comes to the door (z_chance), kept a while - made, it
 // goes over or under by any means; not, it keeps off the jump and the crouch there till the next go)
-new bool:g_ZDoorOk[33], Float:g_ZDoorUntil[33], bool:g_ZDoorNear[33], g_ZRolls[2], g_RpContested[33], Float:g_ZDoorMadeAt[33]
+new bool:g_ZDoorOk[33], Float:g_ZDoorUntil[33], bool:g_ZDoorNear[33], g_ZRolls[2], g_RpContested[33], Float:g_ZDoorMadeAt[33], Float:g_RpHeadAt[33], g_RpResync[33], g_RpBroken[33]
 new Float:g_RpBackUntil[33], Float:g_RpBackTo[33][3], bool:g_RpTuck[33], g_RpKilled[MAX_ACT][2], Float:g_RpBackup[33], Float:g_RpRunupAt[33], bool:g_RpBalk[33]
 new g_RpWho[MAX_ACT], g_RpFails[33], g_WayId          // whose turn it is of the builders; the bot way_step is for
 new Float:g_RpTurn[MAX_ACT]                             // the next zombie's turn
@@ -2717,8 +2717,13 @@ sb_rp_start(id, s, i, chance)
 	}
 	g_RpBackup[id] = g_RpRunupAt[id] = 0.0
 	g_RpBalk[id] = false
+	g_RpHeadAt[id] = 0.0
+	g_RpResync[id] = 0
 	// (correctness log: a tower climb's start - nobody at the head, an opening, or watched)
 	g_RpContested[id] = i == TW_I && get_user_team(id) == USER_ZOMBIE ? z_tower_state(id) : 0
+	// (and whether the tower's all there: Base Builder takes a dead builder's blocks away - his stair steps with them -
+	// so a climb up a stair that's lost a step is no climb at all)
+	g_RpBroken[id] = i == TW_I && !tw_stair_whole() ? 1 : 0
 }
 
 sb_replay_off(id)
@@ -2778,6 +2783,10 @@ bool:sb_try(id, s, chance)
 {
 	if (g_RpBase[id] >= 0)
 		return true
+	// (no climb up a tower's stair that's lost a step - its builder dead, Base Builder took his blocks: a player sees the
+	// gap and doesn't run at it)
+	if (get_user_team(id) == USER_ZOMBIE && sb_idx(s) == TW_I && !tw_stair_whole())
+		return false
 	new i = sb_idx(s), Float:me[3], Float:now = get_gametime()
 	if (now < g_RpBackUntil[id])
 		return true
@@ -3358,14 +3367,17 @@ sb_rp_keys(id, uc)
 			new Float:sp = floatsqroot(v[0] * v[0] + v[1] * v[1])
 			new Float:jx = g_SbP[i][j2][0] - g_SbP[i][max(0, k - 1)][0], Float:jy = g_SbP[i][j2][1] - g_SbP[i][max(0, k - 1)][1]
 			new Float:jl = floatsqroot(jx * jx + jy * jy)
+			// (nor coming in far faster than the hop goes: a zombie that ran at the stair's foot at 230 hopped at 120,
+			// carried past the first tread into the second's riser and came down where it started)
+			new Float:want = sb_rp_speed(i, k, k + 4)
 			if (sp > 60.0 && jl > 4.0)
 			{
 				new Float:across = floatabs((v[0] * jy - v[1] * jx) / jl)
 				new Float:on = (v[0] * jx + v[1] * jy) / jl
-				if (across > 50.0 || on < sp * 0.9)
+				if (across > 50.0 || on < sp * 0.9 || (want >= 30.0 && sp > floatmax(want * 1.6, 100.0)))
 				{
 					takeoff = false
-					fwd = floatmin(fwd, 120.0)
+					fwd = want >= 30.0 && sp > floatmax(want * 1.6, 100.0) ? 0.0 : floatmin(fwd, 120.0)
 					g_RpWAt[id] = now
 				}
 			}
@@ -3483,7 +3495,8 @@ sb_rp_keys(id, uc)
 				who = h
 			}
 		}
-		if (who)
+		// (not in the air: turning there swings its air control sideways and off a one-block stair)
+		if (who && ground)
 		{
 			pev(who, pev_origin, e)
 			new Float:ex = e[0] - me[0], Float:ey = e[1] - me[1], Float:fl = floatmax(1.0, floatsqroot(ex * ex + ey * ey))
@@ -3503,6 +3516,63 @@ sb_rp_keys(id, uc)
 			else if (side < -1.0)
 				buttons |= IN_MOVELEFT
 			buttons |= (best < 48.0) ? IN_ATTACK2 : IN_ATTACK
+			// (at a tower's head with a builder over it: it fights for the head - claws, and edges to one side then the
+			// other for a gap beside him onto the top, as a zombie player does - for up to 8 s before it gives the stair up,
+			// not stood on the last step)
+			if (i == TW_I && w >= n - 16)
+			{
+				if (g_RpHeadAt[id] <= 0.0)
+					g_RpHeadAt[id] = now
+				if (now - g_RpHeadAt[id] < 8.0)
+				{
+					g_RpWAt[id] = now
+					// (the side step for a gap beside him only once it's over the top itself - on the one-block stair a
+					// step aside is a step off it: 9 of 20 unopposed climbs fell off the head that way)
+					fwd = floatmax(fwd, 160.0)
+					buttons &= ~(IN_BACK | IN_MOVELEFT | IN_MOVERIGHT)
+					buttons |= IN_FORWARD
+					if (sb_in(TW_I, me) && ground)
+					{
+						new Float:sway = floatfract((now - g_RpHeadAt[id]) / 2.4) < 0.5 ? 1.0 : -1.0
+						side = sway * 220.0
+						buttons |= sway > 0.0 ? IN_MOVERIGHT : IN_MOVELEFT
+					}
+					else
+						side = 0.0
+				}
+			}
+		}
+		else
+			g_RpHeadAt[id] = 0.0
+	}
+	// (debug 2, a tower's stair: its box well into a placed block's box - by more than 4 each way - is impossible for a
+	// player; say what the world, the block and the bot are then)
+	if (i == TW_I && get_pcvar_num(g_pDebug) >= 2 && get_user_team(id) == USER_ZOMBIE)
+	{
+		static Float:saidAt[33]
+		new Float:pmn[3], Float:pmx[3], Float:lo[3], Float:hi[3]
+		pev(id, pev_absmin, pmn)
+		pev(id, pev_absmax, pmx)
+		for (new t = 0; t < g_SbBN[i] && now > saidAt[id] + 1.0; t++)
+		{
+			new b = g_SbB[g_RpSlot[id]][t]
+			if (b < 0 || !pev_valid(g_BEnt[b]))
+				continue
+			new e = g_BEnt[b]
+			pev(e, pev_absmin, lo)
+			pev(e, pev_absmax, hi)
+			new Float:ox = floatmin(pmx[0], hi[0]) - floatmax(pmn[0], lo[0]), Float:oy = floatmin(pmx[1], hi[1]) - floatmax(pmn[1], lo[1]), Float:oz = floatmin(pmx[2], hi[2]) - floatmax(pmn[2], lo[2])
+			if (ox > 6.0 && oy > 6.0 && oz > 6.0)
+			{
+				saidAt[id] = now
+				new Float:f
+				engfunc(EngFunc_TraceHull, me, me, IGNORE_MONSTERS, (pev(id, pev_flags) & FL_DUCKING) ? HULL_HEAD : HULL_HUMAN, id, 0)
+				new ss = get_tr2(0, TR_StartSolid), hit = get_tr2(0, TR_pHit)
+				get_tr2(0, TR_flFraction, f)
+				log_amx("[botbuild] INSIDE: zombie %d box %.0f %.0f %.0f-%.0f %.0f %.0f in block %d (ent %d, %.0f %.0f %.0f-%.0f %.0f %.0f) by %.0f %.0f %.0f; world says startsolid %d (%d); zombie solid %d movetype %d flags %d groupinfo %d; block solid %d movetype %d groupinfo %d owner-edict %d",
+					id, pmn[0], pmn[1], pmn[2], pmx[0], pmx[1], pmx[2], t, e, lo[0], lo[1], lo[2], hi[0], hi[1], hi[2], ox, oy, oz, ss, hit,
+					pev(id, pev_solid), pev(id, pev_movetype), pev(id, pev_flags), pev(id, pev_groupinfo), pev(e, pev_solid), pev(e, pev_movetype), pev(e, pev_groupinfo), pev(e, pev_owner))
+			}
 		}
 	}
 	set_uc(uc, UC_ViewAngles, va)
@@ -3554,7 +3624,46 @@ sb_replay_frame(id)
 		for (new k = w; k < n && k <= w + 12; k++)
 			off = floatmin(off, sb_rp_d(me, g_SbP[i][k]))
 		if (sb_rp_feet(i, w) - (me[2] - ((pev(id, pev_flags) & FL_DUCKING) ? 18.0 : 36.0)) > 24.0 || off > 48.0)
+		{
+			// (come down on a lower step of the way, on its line - a hop that carried past one tread into the next one's
+			// riser and back onto the first: on from there, as a player goes on up from the step he's on, not "missed")
+			new back = -1
+			for (new k = w; k >= 0 && k >= w - 24; k--)
+				if ((g_SbPF[i][k] & 2) && sb_rp_d(me, g_SbP[i][k]) < 24.0 && floatabs(sb_rp_feet(i, k) - feet) < 10.0)
+				{
+					back = k
+					break
+				}
+			if (back >= 0 && g_RpMiss[id] < 0 && g_RpResync[id] < 3)
+			{
+				g_RpResync[id]++
+				g_RpW[id] = back
+				g_RpWAt[id] = now
+				g_RpJumpW[id] = -1
+				return
+			}
 			copy(what, charsmax(what), g_RpMiss[id] >= 0 ? "missed (fumbled)" : "missed")
+			// (debug 2, a tower: where it came down - inside a block's box? and what a hull there says)
+			if (i == TW_I && get_pcvar_num(g_pDebug) >= 2)
+			{
+				new Float:f, inBox = -1, Float:lo[3], Float:hi[3]
+				engfunc(EngFunc_TraceHull, me, me, IGNORE_MONSTERS, (pev(id, pev_flags) & FL_DUCKING) ? HULL_HEAD : HULL_HUMAN, id, 0)
+				new ss = get_tr2(0, TR_StartSolid), hit = get_tr2(0, TR_pHit)
+				get_tr2(0, TR_flFraction, f)
+				for (new t = 0; t < g_SbBN[i] && inBox < 0; t++)
+				{
+					new b = g_SbB[g_RpSlot[id]][t]
+					if (b < 0 || !pev_valid(g_BEnt[b]))
+						continue
+					pev(g_BEnt[b], pev_absmin, lo)
+					pev(g_BEnt[b], pev_absmax, hi)
+					if (me[0] > lo[0] && me[0] < hi[0] && me[1] > lo[1] && me[1] < hi[1] && feet + 1.0 > lo[2] && feet + 1.0 < hi[2])
+						inBox = t
+				}
+				dbg("%d: came down at %.0f %.0f feet %.0f: its feet in tower block %d's box%s; its hull there in something %d (%d), ground %d", id, me[0], me[1], feet, inBox,
+					inBox >= 0 ? " (THROUGH it)" : "", ss, hit, pev(id, pev_groundentity))
+			}
+		}
 	}
 	if (!what[0] && g_RpBalk[id])
 		copy(what, charsmax(what), "balked (fumbled)")
@@ -3563,8 +3672,9 @@ sb_replay_frame(id)
 	if (!what[0])
 		return
 	new bool:in = equal(what, "in") != 0
-	dbg("%d: way in, slot %d: %s at step %d of %d, at %.0f %.0f %.0f%s%s%s", id, g_RpSlot[id], what, w, n, me[0], me[1], me[2],
-		human ? "" : " (zombie)", i == TW_B ? " (boosted)" : i == TW_I ? " (tower stair)" : "", human || i != TW_I ? "" : g_RpContested[id] == 2 ? " contested" : g_RpContested[id] == 1 ? " contested (an opening)" : " uncontested")
+	dbg("%d: way in, slot %d: %s at step %d of %d, at %.0f %.0f %.0f%s%s%s%s", id, g_RpSlot[id], what, w, n, me[0], me[1], me[2],
+		human ? "" : " (zombie)", i == TW_B ? " (boosted)" : i == TW_I ? " (tower stair)" : "", human || i != TW_I ? "" : g_RpContested[id] == 2 ? " contested" : g_RpContested[id] == 1 ? " contested (an opening)" : " uncontested",
+		i == TW_I && g_RpBroken[id] ? " (BROKEN: blocks gone)" : "")
 	if (in)
 	{
 		g_RpDone[g_RpSlot[id]][human ? 1 : 0]++
