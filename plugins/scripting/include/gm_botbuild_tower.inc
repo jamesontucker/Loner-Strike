@@ -81,10 +81,32 @@ tw_collect()
 			if (g_TwSz[g_TwN][j] < 16.0 || g_TwSz[g_TwN][j] > 200.0)
 				ok = false
 		}
-		if (!ok || !tw_pitch(ent, lo, hi, g_TwPit[g_TwN]))
+		if (!ok || !tw_pitch(ent, lo, hi, g_TwPit[g_TwN]) || !tw_standable(ent, lo, hi))
 			continue
 		g_TwE[g_TwN++] = ent
 	}
+}
+
+// Whether a player stands on top of the block across it: his standing box let down on it alone, at its middle and half
+// way to each edge, lands on its top (a ring or an arch - aztec's 130 blocks - dropped him to the floor through its middle)
+bool:tw_standable(ent, const Float:lo[3], const Float:hi[3])
+{
+	new Float:a[3], Float:b[3], Float:f, tr = create_tr2(), bool:ok = true
+	new Float:cx = (lo[0] + hi[0]) * 0.5, Float:cy = (lo[1] + hi[1]) * 0.5
+	new Float:hx = (hi[0] - lo[0]) * 0.25, Float:hy = (hi[1] - lo[1]) * 0.25
+	for (new k = 0; k < 5 && ok; k++)
+	{
+		a[0] = cx + (k == 1 ? hx : k == 2 ? -hx : 0.0)
+		a[1] = cy + (k == 3 ? hy : k == 4 ? -hy : 0.0)
+		a[2] = hi[2] + 40.0
+		b[0] = a[0]; b[1] = a[1]; b[2] = hi[2] + 20.0
+		engfunc(EngFunc_TraceModel, a, b, HULL_HUMAN, ent, tr)
+		get_tr2(tr, TR_flFraction, f)
+		// (the box's feet are 36 under its middle: landing within 10 of the top)
+		ok = f < 1.0 && a[2] - 20.0 * f - 36.0 >= hi[2] - 10.0
+	}
+	free_tr2(tr)
+	return ok
 }
 
 // A block's solid width each way, down its whole height (9 by 9 lines through it): its box's size for a box, less for a
