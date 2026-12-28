@@ -1934,6 +1934,13 @@
     "fenceMissing": "Neizdevās uzlikt spēles norobežojumu mašīnā ({{reason}}), tāpēc servera mapē nekas netika darīts. Mēģini vēlreiz.",
     "unclearAnswer": "Mašīnas atbilde nebija skaidra. Mēģini vēlreiz."
   },
+  "gamevideo": {
+    "badSize": "Izvēlies izšķirtspēju no saraksta.",
+    "couldntSave": "Neizdevās saglabāt izšķirtspēju ({{reason}}).",
+    "macInGame": "Mac datorā izšķirtspēju maini spēles Options › Video.",
+    "nextStart": "Saglabāts. Spēle ir atvērta, tāpēc nākamreiz tā sāksies ar {{w}} × {{h}}.",
+    "saved": "Saglabāts. Nākamreiz spēle sāksies ar {{w}} × {{h}}."
+  },
   "goldsrc": {
     "sprwrite": {
       "addPicture": "Pievieno attēlu.",
@@ -2905,9 +2912,13 @@
       "crashedAtStart": "llama-server avarēja palaišanas brīdī ({{code}}), pirms kaut ko uzrakstīja. Kļūdas ziņojumam izmanto pogu „Kopēt diagnostiku” sadaļā „Iestatījumi”.",
       "downloadIsntFileLoner": "Lejupielādētais {{what}} nav tas fails, ko gaida Loner-Strike (avotā tas ir mainījies), tāpēc tas netika paturēts.",
       "filesMissing": "llama-server nevarēja palaisties: kāds no tā failiem trūkst vai ir bojāts ({{code}}). Iespējams, to noņēma antivīruss: noņem MI sarunu modeli un lejupielādē to vēlreiz.",
+      "killedOutOfMemory": "Sistēma apturēja llama-server ({{code}}), visticamāk tāpēc, ka datoram pietrūka atmiņas. Aizver citas programmas vai izvēlies modeli „Vieglais”.",
       "llamaCppDownloadMissing": "llama.cpp lejupielādē trūkst llama-server.",
+      "missingLibrary": "llama-server nevarēja startēt: šajā datorā nav sistēmas bibliotēkas {{lib}}. Instalē to ar savas sistēmas pakotņu pārvaldnieku, tad atkal ieslēdz MI sarunas.",
+      "missingLibraryPackage": "llama-server nevarēja startēt: šajā datorā nav sistēmas bibliotēkas {{lib}} (tās pakotni parasti sauc {{package}}). Instalē to ar savas sistēmas pakotņu pārvaldnieku, tad atkal ieslēdz MI sarunas.",
       "outOfMemory": "llama-server pietrūka atmiņas ({{code}}). Aizver citas programmas vai izvēlies modeli „Vieglais”.",
-      "stoppedUnexpectedly": "llama-server negaidīti apstājās ({{code}})."
+      "stoppedUnexpectedly": "llama-server negaidīti apstājās ({{code}}).",
+      "systemTooOld": "llama-server nevarēja startēt: šī datora sistēmas bibliotēkas ir vecākas, nekā tam vajag ({{version}}). Atjaunini sistēmu, tad atkal ieslēdz MI sarunas."
     },
     "smarterChatDoesntRun": "MI sarunas šāda veida datorā vēl nedarbojas.",
     "tooSlowSoAWritten": "Par lēnu, tāpēc tiktu izmantota uzrakstīta frāze.",
@@ -5153,6 +5164,24 @@
       "waypointTooBig": "Šis fails ir par lielu, lai būtu waypointu fails (ne vairāk kā 2 MB)."
     },
     "internalError": "Loner-Strike pusē kaut kas nogāja greizi.",
+    "jumps": {
+      "findStopped": "Lēcienu meklēšana apstājās, pirms bija pabeigta (beidzās laiks vai citam darbam vajadzēja šo vietu).",
+      "findTooBig": "Šis nav fails ir par lielu vai pārāk bojāts, lai tajā meklētu lēcienus.",
+      "why": {
+        "ceiling": "Lēciens pa ceļam atsitas pret griestiem un nokrīt par īsu.",
+        "elsewhere": "Lēciens nonāk citur (siena to novirza vai tas aizlido garām piezemēšanās vietai).",
+        "noLandingArea": "Piezemēšanās vieta nav uz nav faila zonas. Beidz lēciena saiti uz zonas, pa kuru boti iet.",
+        "noRoom": "Atspēriena vietā spēlētājs neietilpst (traucē siena vai zemi griesti).",
+        "noRunUp": "Nav vietas ieskrējienam līdz atspērienam: aiz tā kaut kas ir vai nav grīdas.",
+        "noTakeoffArea": "Atspēriens nav uz nav faila zonas. Sāc lēciena saiti uz zonas, pa kuru boti iet.",
+        "nothingUnder": "Pa ceļam nav, kur piezemēties: lēciens krīt garām piezemēšanās vietai.",
+        "sameArea": "Atspēriens un piezemēšanās ir uz vienas zonas: tur boti jau iet kājām.",
+        "tooFar": "Par tālu: pat count jump nokrīt pirms piezemēšanās vietas.",
+        "tooTight": "Par šauru: piezemējas no precīzās līnijas, bet ne dažas vienības sānis, tāpēc boti nolēktu garām.",
+        "unreliable": "Ar nedaudz neprecīzu ieskrējienu tas piezemējas tikai {{wins}} reizes no 10 (vajag 8).",
+        "walkable": "Nav fails jau savieno šīs divas zonas, tāpēc spēle tur lēcienu neizmantotu."
+      }
+    },
     "mapsource": {
       "couldntMakeTheRemixFolder": "Neizdevās izveidot remiksa mapi ({{reason}}).",
       "couldntSaveTheRemix": "Neizdevās saglabāt remiksu ({{reason}}).",
@@ -5216,9 +5245,16 @@
         "markCrouch": "Atzīmēt „Pietupties”",
         "removeLink": "Noņemt saiti"
       },
+      "foundJumps": "Atrast lēcienus: jaunas saites: {{new}}; {{there}} jau bija un paliek, kā ir; {{out}}, ko izdzēsi ar roku, paliek ārā.",
       "hidingSpotsWent_zero": "{{count}} slēptuves ārpus jaunā izmēra tika noņemtas.",
       "hidingSpotsWent_one": "{{count}} slēptuve ārpus jaunā izmēra tika noņemta.",
       "hidingSpotsWent_other": "{{count}} slēptuves ārpus jaunā izmēra tika noņemtas.",
+      "jumpNoShape": "Neizdevās nolasīt kartes formu, tāpēc šeit lēcienus nevar izmēģināt.",
+      "jumpPointsOff": "Atspērienam un piezemēšanās vietai jābūt punktiem kartē.",
+      "jumpsDropped": "{{dropped}} no kartes {{had}} lēcienu saitēm vairs neatbilda saglabātajam nav failam un tika izņemtas no {{file}} (paturētas: {{kept}}). Vēlreiz atrodi lēcienus šai kartei, lai iegūtu saites mainītajām zonām.",
+      "jumpsFull": "Šai kartei ir {{max}} lēcienu saites – vairāk spēle nenolasa.",
+      "jumpsNotSaved": "Nav fails ir saglabāts, bet kartes lēcienu saites neizdevās atjaunināt ({{reason}}): dažas var norādīt uz nepareizām zonām, līdz kartes saites tiks atrastas no jauna.",
+      "jumpsRemoved": "Neviena no kartes {{had}} lēcienu saitēm neatbilst saglabātajam nav failam, tāpēc {{file}} tika nolikts malā ({{file}}.bak). Vēlreiz atrodi lēcienus šai kartei.",
       "knowledgeCameIsntNav": "Iegūtās zināšanas neatbilst šim nav failam. Mēģini vēlreiz.",
       "knowledgeNotSaved": "Zināšanas neizdevās saglabāt karšu mapē ({{reason}}).",
       "label": {
@@ -5239,6 +5275,11 @@
         "edits_zero": "{{count}} labojumi",
         "edits_one": "{{count}} labojums",
         "edits_other": "{{count}} labojumi",
+        "jumpAdd": "Pievienot lēciena saiti {{from}} → {{to}}",
+        "jumpDelete": "Dzēst lēciena saiti {{from}} → {{to}}",
+        "jumpFind_zero": "Atrast lēcienus (jaunas: {{count}})",
+        "jumpFind_one": "Atrast lēcienus (jaunas: {{count}})",
+        "jumpFind_other": "Atrast lēcienus (jaunas: {{count}})",
         "link": "Savienot {{first}} un {{second}}",
         "markArea": "Atzīmēt zonu {{id}}: {{what}}",
         "markAreas_zero": "Atzīmēt {{count}} zonas: {{what}}",
@@ -5274,6 +5315,7 @@
       "noAreaNavMay": "Šajā nav failā nav zonas {{id}} (tā varēja tikt izdzēsta).",
       "noAreaUnderSpawns": "Zem šīs kartes spawna punktiem nav nevienas zonas, tāpēc par galveno karti skaitās lielākā savienotā nav faila daļa.",
       "noFloorFlat": "Neizdevās atrast grīdu zem zonas, tāpēc tā ir plakana tajā augstumā, kur to uzzīmēji.",
+      "noJumpLink": "No zonas {{from}} uz {{to}} nav lēciena saites (tā var būt izdzēsta).",
       "noNav": "Šai kartei vēl nav botu nav faila. Vienreiz uzspēlē to ar botiem, un spēle to izveidos, tad salabo to šeit.",
       "noSize": "Zonai {{id}} nav izmēra",
       "noSizeHint": "Boti nevar stāvēt uz zonas bez platuma. Izdzēs to.",
@@ -5299,6 +5341,8 @@
         "angles": "Aprēķina vērojamos leņķus (3 no 4)",
         "cover": "Aprēķina aizsegus (2 no 4)",
         "exposure": "Aprēķina atklātību (4 no 4)",
+        "findJumps": "Izmēģina lēcienus kartē {{map}}",
+        "findJumpsDetail": "Izmēģinātas spraugas: {{done}} no {{total}}",
         "loading": "Ielādē karti ({{seconds}} s)",
         "prep": "Sagatavo slēpto serveri",
         "prepFirst": "Sagatavo slēpto serveri (pirmo reizi lejupielādē Valve serveri, apmēram 1 GB)",
@@ -5979,12 +6023,12 @@
       "notASend": "Tā nav nosūtīšana.",
       "nothingRemoved": "Nekas netika noņemts.",
       "nothingSent": "Nekas netika nosūtīts.",
-      "removedAll_zero": "Noņemts no {{count}} serveriem. No katra servera tas pazudīs, sākot ar tā nākamo karti.",
-      "removedAll_one": "Noņemts no {{count}} servera. Tas pazudīs, sākot ar nākamo karti.",
-      "removedAll_other": "Noņemts no {{count}} serveriem. No katra servera tas pazudīs, sākot ar tā nākamo karti.",
+      "removedAll_zero": "Noņemts no {{count}} serveriem. No katra servera tas pazūd, sākot ar tā nākamo karti.",
+      "removedAll_one": "Noņemts no {{count}} servera. No servera tas pazūd, sākot ar tā nākamo karti.",
+      "removedAll_other": "Noņemts no {{count}} serveriem. No katra servera tas pazūd, sākot ar tā nākamo karti.",
       "removedSome": "Noņemts no serveriem: {{done}} no {{total}}.",
       "sentAll_zero": "Nosūtīts uz {{count}} serveriem. Tie to ielādēs no savas nākamās kartes.",
-      "sentAll_one": "Nosūtīts uz {{count}} serveri. Ielādēsies, sākot ar nākamo karti.",
+      "sentAll_one": "Nosūtīts uz {{count}} serveri. Serveris to ielādēs no savas nākamās kartes.",
       "sentAll_other": "Nosūtīts uz {{count}} serveriem. Tie to ielādēs no savas nākamās kartes.",
       "sentSome": "Nosūtīts uz serveriem: {{done}} no {{total}}."
     },

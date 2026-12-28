@@ -1994,6 +1994,13 @@
     "fenceMissing": "Nie udało się założyć na maszynie ogrodzenia gry ({{reason}}), więc w folderze serwera nic nie zrobiono. Spróbuj ponownie.",
     "unclearAnswer": "Odpowiedź maszyny była niejasna. Spróbuj ponownie."
   },
+  "gamevideo": {
+    "badSize": "Wybierz rozdzielczość z listy.",
+    "couldntSave": "Nie udało się zapisać rozdzielczości ({{reason}}).",
+    "macInGame": "Na Macu rozdzielczość zmienisz w grze w Options › Video.",
+    "nextStart": "Zapisano. Gra jest otwarta, więc następnym razem uruchomi się w {{w}} × {{h}}.",
+    "saved": "Zapisano. Następnym razem gra uruchomi się w {{w}} × {{h}}."
+  },
   "goldsrc": {
     "sprwrite": {
       "addPicture": "Dodaj obrazek.",
@@ -2993,9 +3000,13 @@
       "crashedAtStart": "llama-server scrashował się przy starcie ({{code}}), zanim cokolwiek zapisał. Skopiuj diagnostykę z Ustawień do zgłoszenia błędu.",
       "downloadIsntFileLoner": "Pobrany plik {{what}} nie jest tym, którego oczekuje Loner-Strike (zmienił się u źródła), więc go nie zachowano.",
       "filesMissing": "llama-server nie mógł się uruchomić: brakuje jednego z jego plików albo jest uszkodzony ({{code}}). Mógł go usunąć antywirus: usuń model Rozmów z AI i pobierz go ponownie.",
+      "killedOutOfMemory": "System zatrzymał llama-server ({{code}}), najpewniej dlatego, że komputerowi zabrakło pamięci. Zamknij inne programy albo wybierz model „Lekki”.",
       "llamaCppDownloadMissing": "W pobranym llama.cpp brakuje llama-server.",
+      "missingLibrary": "Nie udało się uruchomić llama-server: na tym komputerze brakuje biblioteki systemowej {{lib}}. Zainstaluj ją menedżerem pakietów swojego systemu, a potem znowu włącz Rozmowy z AI.",
+      "missingLibraryPackage": "Nie udało się uruchomić llama-server: na tym komputerze brakuje biblioteki systemowej {{lib}} (jej pakiet zwykle nazywa się {{package}}). Zainstaluj ją menedżerem pakietów swojego systemu, a potem znowu włącz Rozmowy z AI.",
       "outOfMemory": "llama-server: zabrakło pamięci ({{code}}). Zamknij inne programy albo wybierz model „Lekki”.",
-      "stoppedUnexpectedly": "llama-server nieoczekiwanie się zatrzymał ({{code}})."
+      "stoppedUnexpectedly": "llama-server nieoczekiwanie się zatrzymał ({{code}}).",
+      "systemTooOld": "Nie udało się uruchomić llama-server: biblioteki systemowe tego komputera są starsze, niż trzeba ({{version}}). Zaktualizuj system, a potem znowu włącz Rozmowy z AI."
     },
     "smarterChatDoesntRun": "Rozmowy z AI nie działają jeszcze na tego typu komputerze.",
     "tooSlowSoAWritten": "Za wolno, więc użyto by gotowej linijki.",
@@ -5327,6 +5338,24 @@
       "waypointTooBig": "Ten plik jest za duży jak na plik waypointów (najwyżej 2 MB)."
     },
     "internalError": "Coś poszło nie tak po stronie Loner-Strike.",
+    "jumps": {
+      "findStopped": "Szukanie skoków zatrzymało się przed końcem (skończył się czas albo inne zadanie potrzebowało tego miejsca).",
+      "findTooBig": "Ten nav jest za duży albo zbyt uszkodzony, żeby szukać w nim skoków.",
+      "why": {
+        "ceiling": "Skok po drodze uderza w sufit i spada za krótko.",
+        "elsewhere": "Skok ląduje gdzie indziej (ściana go odbija albo przelatuje za miejsce lądowania).",
+        "noLandingArea": "Miejsce lądowania nie leży na obszarze nava. Zakończ połączenie skokowe na obszarze, po którym chodzą boty.",
+        "noRoom": "Gracz nie mieści się w miejscu wybicia (przeszkadza ściana albo niski sufit).",
+        "noRunUp": "Nie ma miejsca na rozbieg do wybicia: coś za nim stoi albo nie ma podłogi.",
+        "noTakeoffArea": "Wybicie nie leży na obszarze nava. Zacznij połączenie skokowe na obszarze, po którym chodzą boty.",
+        "nothingUnder": "Po drodze nie ma na czym wylądować: skok spada obok miejsca lądowania.",
+        "sameArea": "Wybicie i lądowanie są na tym samym obszarze: boty już tam chodzą.",
+        "tooFar": "Za daleko: nawet count jump spada przed miejscem lądowania.",
+        "tooTight": "Za ciasno: ląduje z dokładnej linii, ale nie z kilku jednostek w bok, więc boty by nie trafiały.",
+        "unreliable": "Przy lekko niedokładnym rozbiegu ląduje tylko {{wins}} razy na 10 (potrzeba 8).",
+        "walkable": "Nav już łączy te dwa obszary, więc gra nie użyłaby tam skoku."
+      }
+    },
     "mapsource": {
       "couldntMakeTheRemixFolder": "Nie udało się utworzyć folderu remiksu ({{reason}}).",
       "couldntSaveTheRemix": "Nie udało się zapisać remiksu ({{reason}}).",
@@ -5392,10 +5421,17 @@
         "markCrouch": "Oznacz jako Kucanie",
         "removeLink": "Usuń połączenie"
       },
+      "foundJumps": "Szukanie skoków: nowe połączenia: {{new}}; już istniejące, bez zmian: {{there}}; usunięte ręcznie, nadal poza plikiem: {{out}}.",
       "hidingSpotsWent_one": "Zniknęła {{count}} kryjówka poza nowym rozmiarem.",
       "hidingSpotsWent_few": "Zniknęły {{count}} kryjówki poza nowym rozmiarem.",
       "hidingSpotsWent_many": "Zniknęło {{count}} kryjówek poza nowym rozmiarem.",
       "hidingSpotsWent_other": "Zniknęło {{count}} kryjówki poza nowym rozmiarem.",
+      "jumpNoShape": "Nie udało się odczytać kształtu mapy, więc nie da się tu testować skoków.",
+      "jumpPointsOff": "Wybicie i lądowanie muszą być punktami na mapie.",
+      "jumpsDropped": "Połączenia skokowe mapy, które nie pasują już do zapisanego nava, usunięto z {{file}}: {{dropped}} z {{had}} (zostało: {{kept}}). Znajdź ponownie skoki na tej mapie, żeby dostać połączenia dla zmienionych obszarów.",
+      "jumpsFull": "Ta mapa ma już najwięcej połączeń skokowych, ile gra wczytuje (limit: {{max}}).",
+      "jumpsNotSaved": "Nav jest zapisany, ale nie udało się zaktualizować połączeń skokowych mapy ({{reason}}): niektóre mogą wskazywać złe obszary, dopóki połączenia mapy nie zostaną znalezione ponownie.",
+      "jumpsRemoved": "Żadne z połączeń skokowych mapy (było ich: {{had}}) nie pasuje do zapisanego nava, więc plik {{file}} odłożono na bok ({{file}}.bak). Znajdź ponownie skoki na tej mapie.",
       "knowledgeCameIsntNav": "Zbudowana wiedza nie pasuje do tego nava. Spróbuj ponownie.",
       "knowledgeNotSaved": "Nie udało się zapisać wiedzy w folderze map ({{reason}}).",
       "label": {
@@ -5420,6 +5456,12 @@
         "edits_few": "{{count}} zmiany",
         "edits_many": "{{count}} zmian",
         "edits_other": "{{count}} zmiany",
+        "jumpAdd": "Dodanie połączenia skokowego {{from}} → {{to}}",
+        "jumpDelete": "Usunięcie połączenia skokowego {{from}} → {{to}}",
+        "jumpFind_one": "Szukanie skoków (nowe: {{count}})",
+        "jumpFind_few": "Szukanie skoków (nowe: {{count}})",
+        "jumpFind_many": "Szukanie skoków (nowe: {{count}})",
+        "jumpFind_other": "Szukanie skoków (nowe: {{count}})",
         "link": "Połączenie {{first}} i {{second}}",
         "markArea": "Oznaczenie obszaru {{id}}: {{what}}",
         "markAreas_one": "Oznaczenie {{count}} obszaru: {{what}}",
@@ -5458,6 +5500,7 @@
       "noAreaNavMay": "W tym navie nie ma obszaru {{id}} (mógł zostać usunięty).",
       "noAreaUnderSpawns": "Pod punktami spawnu tej mapy nie ma żadnego obszaru, więc za główną mapę uznano największą połączoną część nava.",
       "noFloorFlat": "Nie znaleziono pod nim podłogi, więc jest płaski na wysokości, na której go narysowano.",
+      "noJumpLink": "Nie ma połączenia skokowego z obszaru {{from}} do {{to}} (mogło zostać usunięte).",
       "noNav": "Ta mapa nie ma jeszcze pliku nava dla botów. Zagraj na niej raz z botami, a gra go zrobi; potem popraw go tutaj.",
       "noSize": "Obszar {{id}} nie ma rozmiaru",
       "noSizeHint": "Boty nie mogą stać na obszarze bez szerokości. Usuń go.",
@@ -5483,6 +5526,8 @@
         "angles": "Ustalanie kątów do pilnowania (3 z 4)",
         "cover": "Ustalanie osłon (2 z 4)",
         "exposure": "Ustalanie odsłonięcia (4 z 4)",
+        "findJumps": "Testowanie skoków na mapie {{map}}",
+        "findJumpsDetail": "Sprawdzone szczeliny: {{done}} z {{total}}",
         "loading": "Wczytywanie mapy ({{seconds}} s)",
         "prep": "Przygotowywanie ukrytego serwera",
         "prepFirst": "Przygotowywanie ukrytego serwera (za pierwszym razem pobiera serwer Valve, około 1 GB)",

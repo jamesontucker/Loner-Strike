@@ -490,7 +490,7 @@
         "untraded_one": "{{count}} van je deaths werd vorige keer niet getraded.",
         "untraded_other": "{{count}} van je deaths werden vorige keer niet getraded.",
         "wentKd": "{{name}} ging vorige keer {{k}}-{{d}}.",
-        "wonCt": "Vorige keer won je {{won}} van de {{of}} CT-rondes: maak het af.",
+        "wonCt": "Vorige keer won je {{won}} van de {{of}} CT-rondes: maak ze nu ook af.",
         "wonOpenings": "{{name}} won vorige keer {{won}} openingsduels: hou dat vast.",
         "wonT": "Vorige keer won je {{won}} van de {{of}} T-rondes: plant die bom."
       }
@@ -1034,7 +1034,7 @@
     "needHostSteam": "Met een ingesteld speladres herkent de avondserver je aan je SteamID, en Steam op deze computer geeft die niet door. Log in bij Steam, of maak het speladres leeg.",
     "needServer": "Co-opavonden worden op de verborgen server gespeeld: met Matchsimulatie op “Snel” draait er geen. Zet Matchsimulatie eerst op een ander niveau.",
     "newCertificate": "De Loner-Strike van {{host}} heeft een nieuw beveiligingscertificaat sinds je meedeed (hij is opnieuw ingesteld, of het adres is nu van iemand anders). Vraag om een nieuwe uitnodiging.",
-    "noCard": "Die avond heeft geen scoreboardkaart.",
+    "noCard": "Die avond heeft geen Scoreboards-kaart.",
     "noNight": "Er loopt nu geen co-opavond. De host start hem na de ready check.",
     "noNightHost": "Er loopt nu geen co-opavond.",
     "noOwnSteam": "Steam gaf je SteamID niet door. Start Steam, log in en probeer het opnieuw.",
@@ -1873,6 +1873,13 @@
   "gamelimits": {
     "fenceMissing": "Kon de afscherming van het spel niet op de machine zetten ({{reason}}), dus er is niets gedaan in de folder van de server. Probeer het opnieuw.",
     "unclearAnswer": "Het antwoord van de machine was niet duidelijk. Probeer het opnieuw."
+  },
+  "gamevideo": {
+    "badSize": "Kies een resolutie uit de lijst.",
+    "couldntSave": "Kon de resolutie niet opslaan ({{reason}}).",
+    "macInGame": "Op een Mac wijzig je de resolutie in Options › Video in het spel.",
+    "nextStart": "Opgeslagen. Het spel is open, dus het start de volgende keer op {{w}} × {{h}}.",
+    "saved": "Opgeslagen. Het spel start de volgende keer op {{w}} × {{h}}."
   },
   "goldsrc": {
     "sprwrite": {
@@ -2817,9 +2824,13 @@
       "crashedAtStart": "llama-server crashte bij het starten ({{code}}), voordat het iets schreef. Kopieer de diagnose vanuit “Instellingen” voor een bugmelding.",
       "downloadIsntFileLoner": "De download van {{what}} is niet het bestand dat Loner-Strike verwacht (het is bij de bron veranderd), dus hij is niet bewaard.",
       "filesMissing": "llama-server kon niet starten: een van de bestanden ontbreekt of is beschadigd ({{code}}). Misschien heeft een virusscanner het verwijderd: verwijder het model van AI-gesprekken en download het opnieuw.",
+      "killedOutOfMemory": "llama-server is door het systeem gestopt ({{code}}), waarschijnlijk omdat de computer te weinig geheugen had. Sluit andere programma's, of kies het model “Licht”.",
       "llamaCppDownloadMissing": "In de download van llama.cpp ontbreekt llama-server.",
+      "missingLibrary": "llama-server kon niet starten: deze computer mist de systeembibliotheek {{lib}}. Installeer die met de pakketbeheerder van je systeem en zet AI-gesprekken daarna weer aan.",
+      "missingLibraryPackage": "llama-server kon niet starten: deze computer mist de systeembibliotheek {{lib}} (het pakket heet meestal {{package}}). Installeer die met de pakketbeheerder van je systeem en zet AI-gesprekken daarna weer aan.",
       "outOfMemory": "llama-server had te weinig geheugen ({{code}}). Sluit andere programma's, of kies het model “Licht”.",
-      "stoppedUnexpectedly": "llama-server is onverwacht gestopt ({{code}})."
+      "stoppedUnexpectedly": "llama-server is onverwacht gestopt ({{code}}).",
+      "systemTooOld": "llama-server kon niet starten: de systeembibliotheken van deze computer zijn ouder dan nodig ({{version}}). Werk het systeem bij en zet AI-gesprekken daarna weer aan."
     },
     "smarterChatDoesntRun": "AI-gesprekken draaien nog niet op dit soort computer.",
     "tooSlowSoAWritten": "Te traag, dus er zou een vaste zin gebruikt worden.",
@@ -3499,7 +3510,7 @@
       "badPlaceName": "“{{place}}” kan geen plaatsnaam zijn: gebruik letters en cijfers (en _), beginnend met een letter, maximaal 31.",
       "changedOnDisk": "De nav is op schijf gewijzigd sinds je hem opende (misschien hebben bots de map opnieuw geleerd). Laad opnieuw om hem te zien en voer je wijzigingen dan nog eens door.",
       "chatterNotSaved": "{{file}} kon niet opgeslagen worden ({{reason}}).",
-      "gameWontKnow": "{{text}} Het spel kent de nieuwe namen pas als dat lukt.",
+      "gameWontKnow": "{{text}} Het spel kent de nieuwe namen pas als dit werkt.",
       "knowledgeFits": "De mapkennis van de bots past nog: die hangt aan de gebieden, niet aan hun namen.",
       "knowledgeOld": "De mapkennis van de bots was al voor een andere nav gemaakt; ze bouwen die opnieuw op de volgende keer dat de map met bots gespeeld wordt.",
       "namedFromCstrikeNav_one": "{{count}} gebied benoemd uit de CS 1.6-nav van deze map. Kijk het na en sla dan op.",
@@ -3751,7 +3762,7 @@
       "missingFiles_one": "{{count}} bestand dat de map gebruikt staat niet waar het spel zoekt ({{names}}); het zou ontbreken voor spelers. De Mapdokter kan het kopiëren of zoeken.",
       "missingFiles_other": "{{count}} bestanden die de map gebruikt staan niet waar het spel zoekt ({{names}}); ze zouden ontbreken voor spelers. De Mapdokter kan ze kopiëren of zoeken.",
       "missingTextures_one": "{{count}} texture staat hier in geen enkel texturebestand; spelers zouden een dambordpatroon zien. Los het eerst op in de Mapdokter.",
-      "missingTextures_other": "{{count}} textures staan hier in geen enkel texturebestand; spelers zouden een dambordpatroon zien. Los ze eerst op in de Mapdokter.",
+      "missingTextures_other": "{{count}} textures staan hier in geen enkel texturebestand; spelers zouden een dambordpatroon zien. Los het eerst op in de Mapdokter.",
       "missingWeapons": "Het gebruikt eigen wapens die dit spel niet heeft: {{names}}. Haal ze uit Community (soort: Wapenstudio) om het te spelen zoals het gemaakt is.",
       "missingWeaponsAfter": "{{text}} Het gebruikt eigen wapens die dit spel niet heeft: {{names}}. Haal ze uit Community (soort: Wapenstudio) om het te spelen zoals het gemaakt is.",
       "noFileAppCanInstall": "Er staat geen bestand op de pagina dat de app kan installeren.",
@@ -4979,6 +4990,24 @@
       "waypointTooBig": "Dat bestand is te groot voor een waypointbestand (maximaal 2 MB)."
     },
     "internalError": "Er ging iets mis aan de kant van Loner-Strike.",
+    "jumps": {
+      "findStopped": "Het zoeken naar sprongen stopte voordat het klaar was (de tijd was op of een andere taak had het slot nodig).",
+      "findTooBig": "Deze nav is te groot of te beschadigd om er sprongen in te zoeken.",
+      "why": {
+        "ceiling": "De sprong raakt onderweg het plafond en valt te kort.",
+        "elsewhere": "De sprong komt ergens anders neer (een muur buigt hem af, of hij gaat voorbij de landing).",
+        "noLandingArea": "De landing ligt niet op een navgebied. Laat een spronglink eindigen op een gebied waar bots lopen.",
+        "noRoom": "Een speler past niet bij de afzet (een muur of een laag plafond zit in de weg).",
+        "noRunUp": "Er is geen ruimte voor een aanloop naar de afzet: er staat iets achter, of er is geen vloer.",
+        "noTakeoffArea": "De afzet ligt niet op een navgebied. Laat een spronglink beginnen op een gebied waar bots lopen.",
+        "nothingUnder": "Er is onderweg niets om op te landen: de sprong valt voorbij de landing.",
+        "sameArea": "De afzet en de landing liggen op hetzelfde gebied: daar lopen bots al.",
+        "tooFar": "Te ver: zelfs een count jump komt voor de landing neer.",
+        "tooTight": "Te krap: hij landt vanaf de exacte lijn, maar niet vanaf een paar units opzij, dus bots zouden hem missen.",
+        "unreliable": "Hij landt maar {{wins}} van de 10 keer als de aanloop een beetje afwijkt (er zijn er 8 nodig).",
+        "walkable": "De nav verbindt die twee gebieden al, dus het spel zou daar geen sprong gebruiken."
+      }
+    },
     "mapsource": {
       "couldntMakeTheRemixFolder": "Kon de remixfolder niet aanmaken ({{reason}}).",
       "couldntSaveTheRemix": "Kon de remix niet opslaan ({{reason}}).",
@@ -5040,8 +5069,15 @@
         "markCrouch": "Als hurken markeren",
         "removeLink": "Link verwijderen"
       },
+      "foundJumps": "Sprongen zoeken: {{new}} nieuwe links; {{there}} waren er al en blijven zoals ze zijn; {{out}} die je met de hand verwijderde blijven weg.",
       "hidingSpotsWent_one": "{{count}} schuilplek buiten de nieuwe grootte is verdwenen.",
       "hidingSpotsWent_other": "{{count}} schuilplekken buiten de nieuwe grootte zijn verdwenen.",
+      "jumpNoShape": "De vorm van de map kon niet gelezen worden, dus hier kunnen geen sprongen uitgeprobeerd worden.",
+      "jumpPointsOff": "De afzet en de landing moeten punten in de map zijn.",
+      "jumpsDropped": "{{dropped}} van de {{had}} spronglinks van de map passen niet meer bij de opgeslagen nav en zijn uit {{file}} gehaald ({{kept}} behouden). Zoek opnieuw sprongen voor deze map om links te krijgen voor de gewijzigde gebieden.",
+      "jumpsFull": "Deze map heeft {{max}} spronglinks, het maximum dat het spel leest.",
+      "jumpsNotSaved": "De nav is opgeslagen, maar de spronglinks van de map konden niet bijgewerkt worden ({{reason}}): sommige wijzen misschien naar de verkeerde gebieden tot de links van de map opnieuw gezocht zijn.",
+      "jumpsRemoved": "Geen van de {{had}} spronglinks van de map past bij de opgeslagen nav, dus {{file}} is opzijgezet ({{file}}.bak). Zoek opnieuw sprongen voor deze map.",
       "knowledgeCameIsntNav": "De kennis die eruit kwam, is niet voor deze nav. Probeer het opnieuw.",
       "knowledgeNotSaved": "De kennis kon niet opgeslagen worden in de mapsfolder ({{reason}}).",
       "label": {
@@ -5058,6 +5094,10 @@
         "drop": "Drop in één richting van {{first}} naar {{second}}",
         "edits_one": "{{count}} bewerking",
         "edits_other": "{{count}} bewerkingen",
+        "jumpAdd": "Spronglink {{from}} → {{to}} toevoegen",
+        "jumpDelete": "Spronglink {{from}} → {{to}} verwijderen",
+        "jumpFind_one": "Sprongen zoeken ({{count}} nieuwe)",
+        "jumpFind_other": "Sprongen zoeken ({{count}} nieuwe)",
         "link": "{{first}} en {{second}} koppelen",
         "markArea": "Gebied {{id}} markeren: {{what}}",
         "markAreas_one": "{{count}} gebied markeren: {{what}}",
@@ -5090,6 +5130,7 @@
       "noAreaNavMay": "Er is geen gebied {{id}} in deze nav (misschien is dat gewist).",
       "noAreaUnderSpawns": "Onder de spawnpunten van deze map ligt geen gebied, dus het grootste verbonden deel van de nav telt als de hoofdmap.",
       "noFloorFlat": "Kon de vloer eronder niet vinden, dus het is vlak op de hoogte waarop je het tekende.",
+      "noJumpLink": "Er is geen spronglink van gebied {{from}} naar {{to}} (misschien is hij verwijderd).",
       "noNav": "Deze map heeft nog geen nav-bestand voor bots. Speel hem één keer met bots, dan maakt het spel er een, en repareer hem dan hier.",
       "noSize": "Gebied {{id}} heeft geen grootte",
       "noSizeHint": "Bots kunnen niet staan op een gebied zonder breedte. Wis het.",
@@ -5115,6 +5156,8 @@
         "angles": "Hoeken om in de gaten te houden worden berekend (3 van 4)",
         "cover": "Dekking wordt berekend (2 van 4)",
         "exposure": "Blootstelling wordt berekend (4 van 4)",
+        "findJumps": "Sprongen uitproberen op {{map}}",
+        "findJumpsDetail": "{{done}} van de {{total}} gaten geprobeerd",
         "loading": "Map wordt geladen ({{seconds}} s)",
         "prep": "Verborgen server wordt klaargemaakt",
         "prepFirst": "Verborgen server wordt klaargemaakt (downloadt de eerste keer de server van Valve, ongeveer 1 GB)",
