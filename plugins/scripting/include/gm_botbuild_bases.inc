@@ -112,7 +112,8 @@ new g_pSaved, g_pHard, g_pZTry, g_pDoors
 // each base's way in this round (DK_HARD unless drawn: a base made after the build's start keeps the hard door)
 enum { DK_HARD, DK_PLAIN, DK_CRAWL, DK_JUMP, DK_TOWER }
 new g_DoorKind[MAX_ACT]
-new Float:g_KeepTo[33][2], Float:g_KeepBack[33]          // (keep_in: a builder's step back onto its base's floor, by its keys)
+new Float:g_KeepTo[33][2], Float:g_KeepBack[33]
+new Float:g_SbAvoid[33][3], Float:g_SbAvoidAt[33], g_SbReapp[33]   // (a door block's carrier: the approach it couldn't make, and how many tries)          // (keep_in: a builder's step back onto its base's floor, by its keys)
 
 // ---- this round
 enum { I_TODO, I_SKIP }
@@ -1983,6 +1984,7 @@ bool:sb_pick(id, Float:now)
 	g_SbB[s][best] = b
 	g_SbTries[s][best]++
 	g_SbItem[id] = best
+	g_SbReapp[id] = 0
 	g_BState[b] = B_TAKEN
 	g_BBy[b] = id
 	g_TBlk[id] = b
@@ -2133,6 +2135,20 @@ bool:sb_carry(id)
 		eye[2] += 46.0
 		if (!sb_reaches(eye, to))
 			continue
+		// (standing room there for a body with a block - off the base's own walls - and not the spot it just couldn't
+		// get to: aztec's sill carriers stuck against their walls by the door and dropped the block)
+		// (a door's blocks only - a tower's or a saved base's went in quick as they were, and checked so their build
+		// time doubled)
+		if (i >= SB_MAX)
+		{
+			new Float:q[3], Float:f
+			vec_copy(p, q)
+			q[2] += 30.0
+			if (!sf_hull(q, q, f, HULL_HUMAN))
+				continue
+			if (g_SbAvoidAt[id] > get_gametime() - 30.0 && dist2d(p, g_SbAvoid[id]) < 64.0)
+				continue
+		}
 		new Float:v = dist2d(me, p)
 		if (v < bestV)
 		{
@@ -2839,6 +2855,27 @@ bool:sb_try(id, s, chance)
 bool:sb_turn(id, s)
 {
 	new w = g_RpWho[s], Float:p[3], i = sb_idx(s)
+	// (the one whose turn it is getting nowhere - off the way, not a step further in 5 s: the turn goes on, as the next in a
+	// queue goes past someone who's stopped. Held by one standing still by the start, aztec's and street's builders all
+	// waited out the prep)
+	static Float:tAt[MAX_ACT][3], Float:tSince[MAX_ACT], tWho[MAX_ACT]
+	if (w && human_bot(w) && g_BotBase[w] == s && g_WalkIn[w] && g_RpBase[w] < 0 && g_RpFails[w] < 2)
+	{
+		new Float:now = get_gametime()
+		pev(w, pev_origin, p)
+		if (tWho[s] != w || get_distance_f(p, tAt[s]) > 24.0 || now - tSince[s] > 30.0)
+		{
+			tWho[s] = w
+			vec_copy(p, tAt[s])
+			tSince[s] = now
+		}
+		else if (now - tSince[s] > 5.0)
+		{
+			dbg("way in, slot %d: builder %d's turn, still at %.0f %.0f %.0f 5 s: the next one's", s, w, p[0], p[1], p[2])
+			g_RpFails[w] = 2
+			tSince[s] = now
+		}
+	}
 	if (w != id && w && human_bot(w) && g_BotBase[w] == s && g_WalkIn[w] && g_RpFails[w] < 2)
 	{
 		// (unless that one's still on its way and this one's here)
@@ -4310,6 +4347,12 @@ bool:hd_choose(s, t)
 			gap++
 	new al = g_OpAxis[k][o] == 0 ? 0 : 1, ac = 1 - al, Float:best = 99999.0
 	new bool:crawl = g_DoorKind[s] == DK_CRAWL, Float:lidRoom = g_HdCeil[s] - (g_HdFloor[s] + CRAWL_LID)
+	// (by the walk from the base to it, not the straight line: aztec's handiest-looking blocks were a 333 walk the fetcher
+	// never finished in 18 s, twice a round, and the door was given up)
+	new Float:from[3]
+	vec_copy(g_Center[k], from)
+	from[2] += 8.0
+	botnav_flood(4, from)
 	for (new b = 0; b < g_BN; b++)
 	{
 		if (b == g_SbB[s][1 - t] || !sb_free(b, 0) || g_BTried[b] >= 2 || g_BSize[b][al] < gap * CELL + 8.0 || g_BSize[b][al] > 320.0 || g_BSize[b][ac] > 96.0
@@ -4317,7 +4360,11 @@ bool:hd_choose(s, t)
 			continue
 		new Float:c[3]
 		block_center(b, c)
-		new Float:v = get_distance_f(c, g_Center[k]) + floatabs(c[2] - g_Center[k][2]) * 2.0 + floatabs(g_BSize[b][al] - 110.0) + g_BSize[b][ac] * 2.0
+		new Float:walk = botnav_flood_dist(4, botnav_area_at(c))
+		if (walk < 0.0)
+			continue
+
+		new Float:v = walk + floatabs(c[2] - g_Center[k][2]) * 2.0 + floatabs(g_BSize[b][al] - 110.0) + g_BSize[b][ac] * 2.0
 		// (a crawl door's lid: the taller the better - less of the gap over it left open)
 		if (crawl)
 			v -= g_BSize[b][2] * 2.0
@@ -4382,7 +4429,9 @@ hd_reserve()
 bool:hd_due(Float:now)
 {
 	new s = g_S, k = g_Act[s], i = SB_MAX + s, Float:left = g_BuildEnd - now
-	if (!get_pcvar_num(g_pHard) || k < 0 || sb_is(k) || k == HELPK || g_DoorOp[s] < 0 || left < 9.0 || left > 52.0 || g_DoorKind[s] == DK_PLAIN)
+	// (from 75 s before the build's end: the door is part of the base, fetched with time to spare - at 52 s a far block's
+	// one try took the time a second one needed)
+	if (!get_pcvar_num(g_pHard) || k < 0 || sb_is(k) || k == HELPK || g_DoorOp[s] < 0 || left < 9.0 || left > 75.0 || g_DoorKind[s] == DK_PLAIN)
 		return false
 	if (!g_HdTried[s])
 		return true
@@ -4391,7 +4440,15 @@ bool:hd_due(Float:now)
 	// out of the door for the prep. aztec: "its blocks didn't get there", and the builders were still outside it)
 	if (left < 20.0 && g_SbBN[i] > 0 && !sb_placed(s, 0) && !sb_who(s, 0))
 	{
-		hd_give_up(s)
+		new why[96]
+		formatex(why, charsmax(why), g_SbTries[s][0] >= 9 ? "no block for its sill within a walk" : "its sill not in with 20 s left after %d fetch(es)", g_SbTries[s][0])
+		hd_give_up(s, why)
+		return false
+	}
+	// (test: gm_botbuild_test_giveup 1 - every door given up 60 s before the build's end, whoever's bringing its blocks)
+	if (get_cvar_num("gm_botbuild_test_giveup") && left < 60.0 && g_SbBN[i] > 0)
+	{
+		hd_give_up(s, "the give-up test")
 		return false
 	}
 	for (new t = 0; t < g_SbBN[i]; t++)
@@ -4401,15 +4458,19 @@ bool:hd_due(Float:now)
 }
 
 // A hard, jump or crawl door given up in the build: its blocks home again, a plain doorway
-hd_give_up(s)
+hd_give_up(s, const why[])
 {
 	new i = SB_MAX + s
+	// (anyone bringing one of its blocks lets it go: there's no place for it now)
+	for (new id = 1; id <= MaxClients; id++)
+		if (human_bot(id) && g_BotBase[id] == s && g_TOp[id] < 0 && g_TBlk[id] >= 0 && g_Task[id] >= T_FETCH && g_Task[id] <= T_PLACE)
+			give_up(id, false)
 	hd_home(s, 1)
 	hd_home(s, 0)
 	g_SbBN[i] = 0
 	g_SbPN[i] = 0
 	g_HdLid[s] = false
-	log_amx("[botbuild] base %d: its %s given up in the build (%s), a plain door", g_Act[s], DK_NAME[g_DoorKind[s]][2], "its sill didn't come in time")
+	log_amx("[botbuild] base %d: its %s given up in the build (%s), a plain door", g_Act[s], DK_NAME[g_DoorKind[s]][2], why)
 	g_DoorKind[s] = DK_PLAIN
 }
 
@@ -4452,6 +4513,7 @@ bool:hd_pick(id, Float:now)
 		pev(id, pev_origin, me)
 		g_SbTries[s][t]++
 		g_SbItem[id] = t
+		g_SbReapp[id] = 0
 		g_BState[b] = B_TAKEN
 		g_BBy[b] = id
 		g_TBlk[id] = b
@@ -4921,10 +4983,72 @@ bool:hd_way(s)
 			dbg("hard door, slot %d: by %d (%.0f %.0f %.0f - %.0f %.0f %.0f)", s, hit, hc[0], hc[1], hc[2], hs[0], hs[1], hs[2])
 			dbg("hard door, slot %d: stopped at step %d of %d, %.0f %.0f %.0f", s, w, g_SbPN[i], g_SbP[i][w][0], g_SbP[i][w][1], g_SbP[i][w][2])
 			g_SbPN[i] = 0
+			hd_clear_runup(s, hit)
 			return false
 		}
 	}
 	return true
+}
+
+// A block of the team's lying on a hard door's run-up in the build (not one of the door's own): taken off it - by its owner
+// if he's one of the base's bots, else by the nearest of them - as a player clears his own door. Aztec: one left in front
+// of the door was found there by every look at the way, six times, nobody moved it, and every go at the door at the prep
+// ran into it and missed: 7 of 8 still out
+hd_clear_runup(s, ent)
+{
+	static Float:last[MAX_ACT]
+	new Float:now = get_gametime()
+	if (!g_Building || ent <= MaxClients || now - last[s] < 3.0)
+		return
+	new b = block_of(ent)
+	// (one lying there, not one of the base's own walls - the run-up along them is the plan's, a wall block taken up was
+	// put back in the same place, five times a build - and twice at most a round)
+	static tries[MAX_BLK], Float:triesAt
+	if (b < 0 || !movable(b) || g_BState[b] == B_TAKEN || own_wall(b, s))
+		return
+	if (triesAt < g_BuildAt)
+	{
+		arrayset(tries, 0, sizeof tries)
+		triesAt = now
+	}
+	if (b < sizeof tries && ++tries[b] > 2)
+		return
+	for (new t = 0; t < g_SbBN[SB_MAX + s]; t++)
+		if (g_SbB[s][t] == b)
+			return
+	last[s] = now
+	new owner = pev(ent, pev_iuser1), Float:c[3], Float:p[3], best, Float:bd = 99999.0
+	if (owner > 0 && owner <= MaxClients && human_bot(owner) && g_BotBase[owner] == s && g_Task[owner] != T_PLACE && !carries_door(owner))
+		best = owner
+	else
+	{
+		block_center(b, c)
+		for (new o = 1; o <= MaxClients; o++)
+		{
+			if (!human_bot(o) || !is_user_alive(o) || g_BotBase[o] != s || g_Task[o] == T_PLACE || carries_door(o))
+				continue
+			pev(o, pev_origin, p)
+			if (get_distance_f(p, c) < bd)
+			{
+				bd = get_distance_f(p, c)
+				best = o
+			}
+		}
+	}
+	if (best && retake_by(best, b))
+		log_amx("[botbuild] hard door, slot %d: block %d on its run-up, %d takes it off", s, ent, best)
+}
+
+// Whether a builder's carrying (or fetching) one of its base's hard door's blocks
+bool:carries_door(id)
+{
+	new b = g_TBlk[id], s = g_BotBase[id]
+	if (b < 0 || s < 0 || s >= MAX_ACT)
+		return false
+	for (new t = 0; t < g_SbBN[SB_MAX + s]; t++)
+		if (g_SbB[s][t] == b)
+			return true
+	return false
 }
 
 // The round's over: how many got in that way

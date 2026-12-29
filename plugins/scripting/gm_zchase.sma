@@ -60,8 +60,8 @@ native botnav_on_mesh(const Float:pos[3])
 #define BN_SAFE    16
 
 enum { ZP_NONE, ZP_43, ZP_50 }
-enum { M_BRAIN, M_JUMP, M_CUT, M_AROUND, M_WAIT, M_BASE, M_CLIMB }
-new const MODE_NAMES[][] = { "brain", "jump", "cut-off", "round the ladder", "waits at the ladder", "boost base", "boost climber" }
+enum { M_BRAIN, M_JUMP, M_CUT, M_AROUND, M_WAIT, M_BASE, M_CLIMB, M_HUNT }
+new const MODE_NAMES[][] = { "brain", "jump", "cut-off", "round the ladder", "waits at the ladder", "boost base", "boost climber", "after them (stood still)" }
 
 #define THINK 0.2
 #define EVALS 3                 // zombies looked at a think for a jump (a route search or two each)
@@ -74,7 +74,8 @@ new const MODE_NAMES[][] = { "brain", "jump", "cut-off", "round the ladder", "wa
 new g_zp, g_pOn, g_pJumps, g_pCut, g_pClimb, g_pDebug, g_pJumpers
 new g_Mode[33], Float:g_Until[33], Float:g_Next[33], g_Target[33], g_Lad[33]
 new Float:g_CutNext[33]
-new g_Stat[7]
+new g_Stat[8]
+new Float:g_StillAt[33], Float:g_StillPos[33][3]
 // (a boost: the human up there, the floor spot under his ledge's edge where the base crouches, which way the edge is,
 // the pair, the step, when it began; per human, not again before)
 new g_StHuman, Float:g_StSpot[3], Float:g_StDir[2], Float:g_StTop, g_StBase, g_StClimb, g_StStep, Float:g_StAt, Float:g_StStepAt
@@ -121,8 +122,8 @@ public plugin_cfg()
 
 public ev_new_round()
 {
-	if (get_pcvar_num(g_pDebug) && (g_Stat[M_JUMP] || g_Stat[M_CUT] || g_Stat[M_AROUND] || g_Stat[M_WAIT] || g_StTried))
-		log_amx("[zchase] round: %d jumps, %d cut-offs, %d round a ladder, %d waits at one, %d boosts tried, %d up", g_Stat[M_JUMP], g_Stat[M_CUT], g_Stat[M_AROUND], g_Stat[M_WAIT], g_StTried, g_StDone)
+	if (get_pcvar_num(g_pDebug) && (g_Stat[M_JUMP] || g_Stat[M_CUT] || g_Stat[M_AROUND] || g_Stat[M_WAIT] || g_StTried || g_Stat[M_HUNT]))
+		log_amx("[zchase] round: %d jumps, %d cut-offs, %d round a ladder, %d waits at one, %d boosts tried, %d up, %d after standing still", g_Stat[M_JUMP], g_Stat[M_CUT], g_Stat[M_AROUND], g_Stat[M_WAIT], g_StTried, g_StDone, g_Stat[M_HUNT])
 	arrayset(g_Stat, 0, sizeof g_Stat)
 	g_StTried = g_StDone = 0
 	stack_end("new round")
@@ -133,6 +134,7 @@ public ev_new_round()
 		g_Mode[id] = M_BRAIN
 		g_Next[id] = 0.0
 		g_CutNext[id] = 0.0
+		g_StillAt[id] = 0.0
 	}
 }
 
@@ -242,6 +244,8 @@ public task_think()
 			watch(id, now)
 			continue
 		}
+		if (stood_still(id, now))
+			continue
 		if (now < g_Next[id] || evals >= EVALS)
 			continue
 		g_Next[id] = now + random_float(1.5, 2.5)
@@ -571,6 +575,37 @@ watch(id, Float:now)
 	// (the cut-off's runner gone)
 	else if (g_Mode[id] == M_CUT && (!is_user_alive(g_Target[id]) || is_zombie(g_Target[id])))
 		release(id, "its runner's gone")
+}
+
+// A zombie its brain has left standing 8 s with humans alive - after a teleport its brain stopped planning (ze_dustwood_lb:
+// zombies stood 30-180 s against a wall where the zombies' teleports come out, every round): routed after the nearest
+// human from where it is now, 8 s, then its brain's again; the next try only after another 8 s still
+bool:stood_still(id, Float:now)
+{
+	new Float:o[3], Float:ms
+	pev(id, pev_origin, o)
+	pev(id, pev_maxspeed, ms)
+	if ((pev(id, pev_flags) & FL_FROZEN) || ms < 50.0 || pev(id, pev_movetype) == MOVETYPE_FLY
+		|| g_StillAt[id] <= 0.0 || get_distance_f(o, g_StillPos[id]) > 48.0)
+	{
+		g_StillAt[id] = now
+		g_StillPos[id] = o
+		return false
+	}
+	if (now - g_StillAt[id] < 8.0)
+		return false
+	new Float:d, h = nearest_human(id, d)
+	if (!h)
+		return false
+	new Float:p[3]
+	pev(h, pev_origin, p)
+	p[2] -= 36.0
+	g_Target[id] = h
+	g_StillAt[id] = now
+	if (get_pcvar_num(g_pDebug))
+		log_amx("[zchase] %d stood still 8 s at %.0f %.0f %.0f: after %d, %.0f away", id, o[0], o[1], o[2], h, d)
+	send(id, M_HUNT, p, BN_SAFE, 8.0, 160.0)
+	return true
 }
 
 // The way to the nearest human a lot shorter over a jump link it knows: routed to its landing
