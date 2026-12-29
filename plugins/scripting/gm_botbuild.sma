@@ -274,6 +274,7 @@ new g_CornerWhy[5]                                     // (the debug log: room c
 new bool:g_Trig[MAX_AREAS], bool:g_Lift[MAX_AREAS]                            // in a teleport or a push (a lift, a minigame's way in): no place for a base
 new g_Mark[MAX_AREAS], g_Stamp
 new g_InBase[MAX_AREAS]                                // bit k: in candidate base k
+new Float:g_OpClr[MAX_ACT][MAX_OPEN]                    // op_clear: the room out in front of an opening (-1: not looked yet)
 new bool:g_WallMe[MAX_AREAS]                           // walled this round by a builder that ran into a block on it (detour_wall)
 
 // ---- the base candidates (once a map) --------------------------------------------------------
@@ -3653,6 +3654,8 @@ start_slot()
 	// its gap: the way in twice as long, one zombie wide), then the ones the zombies reach first
 	new n0 = g_OpN[k]
 	arrayset(g_InnerOf[g_S], -1, MAX_OPEN)
+	for (new o = 0; o < MAX_OPEN; o++)
+		g_OpClr[g_S][o] = -1.0
 	// (Sometimes goes with the balance: fewer layered bases where the builders win most rounds, more where the zombies do -
 	// inferno, its damage at its floor, had the builders win 20 rounds in 24 with half its bases layered. Never and Always
 	// are what they say)
@@ -3674,7 +3677,8 @@ start_slot()
 		new src = -1, Float:nearest = 9999999.0
 		for (new o = 0; o < n0; o++)
 		{
-			if (!g_OpWall[k][o] || g_InnerOf[g_S][o] >= 0)
+			// (nor behind a wall that's laid inside its line - op_clear: the room behind it is the wall's)
+			if (!g_OpWall[k][o] || g_InnerOf[g_S][o] >= 0 || op_clear(o) < 66.0 + 64.0)
 				continue
 			new Float:p[3]
 			op_point(o, op_mid(o), -64.0, p)
@@ -5831,8 +5835,17 @@ start_place(id, bool:afar = false, bool:again = false)
 	g_PBridge[id] = g_SlotBridge
 	// (a block on top of others stands out as far as the thickest of them, never in from it: that's a
 	// step zombies climb)
-	new Float:across = (g_OpInner[k][o] ? depth * 0.5 + 1.0 : -depth * 0.5) + random_float(-j, j) * 0.5
-	if (!g_OpInner[k][o])
+	// (in front of the wall a corridor narrower than the block and a player side by side - aztec's base 1's door wall, 92
+	// to the corridor's far side: its blocks inside the line, as a player walls a passage he still has to walk along. Laid
+	// out in it, a 66 block left 26, and the builders coming the long way round to the door stood against it the prep
+	// through, 3 or fewer in 5 rounds in 26)
+	// (and room to spare past it: the bots' way along a corridor goes by its mesh, not round a block's edge - a 34 block
+	// laid out in the 80 left 46, and they stood against it)
+	new bool:inLine = !g_OpInner[k][o] && op_clear(o) < depth + 64.0
+	new Float:across = (g_OpInner[k][o] || inLine ? depth * 0.5 + 1.0 : -depth * 0.5) + random_float(-j, j) * 0.5
+	if (inLine)
+		front = false
+	if (!g_OpInner[k][o] && !inLine)
 	{
 		// (flush with the outer face of what's under it, not past it: a block out further than the one
 		// below is a step up, one further than that a foothold in the air)
@@ -6787,6 +6800,75 @@ bool:door_open()
 		p = q
 	}
 	return true
+}
+
+// The room out in front of opening o, from its line to the first thing in the way straight out (the map's, the blocks
+// nobody moved left out) or the mesh's floor's end, just over a stair step - a rail a walk doesn't get over is the corridor's side (aztec's base 1's
+// is low: a look at the waist went over it): the middle of 5 looks along it. Once a round a slot
+Float:op_clear(o)
+{
+	if (o < 0 || o >= MAX_OPEN || g_S < 0 || g_S >= MAX_ACT)
+		return 999.0
+	if (g_OpClr[g_S][o] >= 0.0)
+		return g_OpClr[g_S][o]
+	new k = g_Act[g_S], Float:d[5], Float:p[3], Float:q[3], Float:f
+	blocks_off()
+	for (new i = 0; i < 5; i++)
+	{
+		new Float:a = g_OpA0[k][o] + (g_OpA1[k][o] - g_OpA0[k][o]) * (0.1 + 0.2 * i)
+		op_point(o, a, -2.0, p)
+		op_point(o, a, -300.0, q)
+		p[2] = q[2] = g_OpZ[k][o] + 22.0
+		engfunc(EngFunc_TraceLine, p, q, IGNORE_MONSTERS, 0, 0)
+		get_tr2(0, TR_flFraction, f)
+		// (a look that starts in the map's walls says nothing: as if open)
+		if (get_tr2(0, TR_StartSolid))
+		{
+			d[i] = 999.0
+			continue
+		}
+		d[i] = 2.0 + 298.0 * f
+		// (and the mesh's floor there - the bots walk by it: aztec's base 1 has open floor past its corridor, a step up the
+		// mesh has no link to, and its corridor is 76 deep for the bots)
+		// (from where its floor starts: the mesh's edge is often a little off a wall's line)
+		new bool:on
+		for (new Float:t = 4.0; t < d[i]; t += 8.0)
+		{
+			op_point(o, a, -t, q)
+			q[2] = g_OpZ[k][o] + 20.0
+			// (botnav_area_at gives the nearest area off the mesh too: in one, or not)
+			new ar = botnav_area_at(q)
+			new bool:has = ar >= 0 && ar < g_AN && q[0] >= g_X0[ar] - 2.0 && q[0] <= g_X1[ar] + 2.0 && q[1] >= g_Y0[ar] - 2.0
+				&& q[1] <= g_Y1[ar] + 2.0 && floatabs(q[2] - 20.0 - g_Z[ar]) < 40.0
+			if (!on && !has && t > 48.0)
+				break
+			if (has)
+				on = true
+			else if (on)
+			{
+				d[i] = t - 4.0
+				break
+			}
+		}
+		// (a lane a player walks along, not a gap between two of the mesh's areas or a wall just off the line: under 48,
+		// where it was laid outside before - street's and aztec's other bases - it still is)
+		if (d[i] < 48.0)
+			d[i] = 999.0
+	}
+	blocks_on()
+	// (the middle one)
+	for (new i = 0; i < 5; i++)
+		for (new j = i + 1; j < 5; j++)
+			if (d[j] < d[i])
+			{
+				new Float:t = d[i]
+				d[i] = d[j]
+				d[j] = t
+			}
+	g_OpClr[g_S][o] = d[2]
+	if (d[2] < 130.0)
+		dbg("base %d: opening %d has %.0f in front of it (%.0f-%.0f): walled inside its line (a 66 block; a 34 one under 98)", k, o, d[2], d[0], d[4])
+	return d[2]
 }
 
 // Whether a player out in front of the door can walk off from it: 64 one of 7 ways (straight out, or as far round as
