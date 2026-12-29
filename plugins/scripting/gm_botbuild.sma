@@ -451,6 +451,7 @@ public plugin_init()
 	g_pDebug = register_cvar("gm_botbuild_debug", "0")
 	register_cvar("gm_botbuild_test_away", "0")
 	register_cvar("gm_botbuild_test_giveup", "0")
+	register_cvar("gm_botbuild_test_base", "-1")
 	// (1: the bots' fight evens itself out over a map's rounds, with bb_bot_damage)
 	g_pAdapt = register_cvar("gm_botbuild_adapt", "1")
 	// (1: bases in a room's corner too - off: on the maps tried they leaked at the ground and lost more)
@@ -3151,6 +3152,11 @@ start_build()
 	g_ActN = usable ? 1 : 0
 	arrayset(g_Act, -1, MAX_ACT)
 	g_Act[0] = usable ? order[first] : -1
+	// (test: gm_botbuild_test_base N - that base, if it's one of the usable ones)
+	new tb = get_cvar_num("gm_botbuild_test_base")
+	for (new i = 0; i < usable && tb >= 0; i++)
+		if (order[i] == tb)
+			g_Act[0] = tb
 	// (the map's plan for the builders, if the bot brain gave one out: the base nearest where it says)
 	if (usable && planned)
 	{
