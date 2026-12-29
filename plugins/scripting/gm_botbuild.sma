@@ -6829,39 +6829,90 @@ bool:door_reach()
 	return false
 }
 
-// door_reach's part: the mesh's way from in front of the door to the builders' spawn - the way they walk in at the prep,
-// from the spawn - walked a step at a time for its first 400 (to where it goes into the base, if it does: the mesh's way
-// through a base's walls isn't one). A base on aztec had its corridor to the door shut by a block outside the wall's line
-// past the door, the long way round 2000 further: 4 of 8 still out
+// door_reach's part: from in front of the door, out past the base's walls to 300 away by a player's steps on a 40 grid,
+// not through the base - the corridor in front of a door can be shut further along than a look from the door sees. A base
+// on aztec had its corridor to the door shut by a block outside the wall's line past the door, the long way round 2000
+// further: 4 of 8 still out (the mesh's route said nothing: pulled straight, it went from the spawn to the door in one)
+#define LANE_N 16
 bool:door_lane(const Float:from[3])
 {
-	new Float:pts[12 * 3], Float:a[3], Float:b[3], Float:c[3], Float:sp[3]
-	vec_copy(from, a)
-	vec_copy(g_HSpawn, sp)
-	new n = botnav_route(a, sp, pts, 12)
-	if (n <= 0)
+	static Float:q[(2 * LANE_N + 1) * (2 * LANE_N + 1)][3], bool:seen[(2 * LANE_N + 1) * (2 * LANE_N + 1)]
+	new k = g_Act[g_S], W = 2 * LANE_N + 1
+	if (k < 0)
 		return true
-	new Float:went, k = g_Act[g_S]
-	for (new i = 0; i < n && went < 400.0; i++)
+	arrayset(seen, false, sizeof seen)
+	new head, tail, Float:c[3], Float:b[3]
+	vec_copy(from, q[tail++])
+	seen[LANE_N * W + LANE_N] = true
+	static const DX[] = { 1, -1, 0, 0 }, DY[] = { 0, 0, 1, -1 }
+	while (head < tail)
 	{
-		b[0] = pts[i * 3]
-		b[1] = pts[i * 3 + 1]
-		b[2] = pts[i * 3 + 2] + 18.0
-		if (k >= 0 && base_in(k, b))
-			return true
-		new Float:d = dist2d(a, b), parts = floatround(d / 48.0, floatround_ceil)
-		for (new j = 1; j <= parts && went < 400.0; j++)
+		vec_copy(q[head++], c)
+		new cx = floatround((c[0] - from[0]) / 40.0) + LANE_N, cy = floatround((c[1] - from[1]) / 40.0) + LANE_N
+		for (new d = 0; d < 4; d++)
 		{
-			c[0] = a[0] + (b[0] - a[0]) * float(j) / float(parts)
-			c[1] = a[1] + (b[1] - a[1]) * float(j) / float(parts)
-			c[2] = a[2]
-			if (!sf_step(a, c))
-				return false
-			went += d / float(parts)
-			vec_copy(c, a)
+			new nx = cx + DX[d], ny = cy + DY[d]
+			if (nx < 0 || ny < 0 || nx >= W || ny >= W || seen[ny * W + nx])
+				continue
+			b[0] = from[0] + (nx - LANE_N) * 40.0
+			b[1] = from[1] + (ny - LANE_N) * 40.0
+			b[2] = c[2]
+			if (base_in(k, b) || !lane_step(c, b))
+				continue
+			seen[ny * W + nx] = true
+			if (dist2d(from, b) >= 300.0)
+			{
+				if (get_pcvar_num(g_pDebug) >= 3)
+					log_amx("[botbuild] door lane: open, from %.0f %.0f %.0f out to %.0f %.0f %.0f (%d spots)", from[0], from[1], from[2], b[0], b[1], b[2], tail)
+				return true
+			}
+			if (tail < sizeof q)
+				vec_copy(b, q[tail++])
 		}
 	}
+	dbg("door lane: shut, %d spot(s) in front of the door reached, none 300 out", tail)
+	return false
+}
+
+// door_lane's step: a walk from a to b (hull centers, crouched) on the level or up a stair's step and down no more than
+// one - no jump: the bots walk in by the mesh, which has no hop over a low wall (the flood went over aztec's corridor's
+// rail to the far side while the builders stood shut in it)
+bool:lane_step(const Float:a[3], Float:b[3])
+{
+	new Float:x[3], Float:y[3], Float:f
+	vec_copy(a, x)
+	x[2] += 18.0
+	if (!sf_hull(a, x, f))
+		return false
+	x[2] = a[2] + 18.0 * f
+	y[0] = b[0]
+	y[1] = b[1]
+	y[2] = x[2]
+	if (!sf_hull(x, y, f) || f < 1.0)
+		return false
+	x = y
+	y[2] = a[2] - 40.0
+	if (!sf_hull(x, y, f) || f >= 1.0)
+		return false
+	b[2] = x[2] + (y[2] - x[2]) * f
 	return true
+}
+
+// For a door with a way in over or under its blocks: door_lane from a little out in front of it, past where its blocks go
+bool:door_front_lane()
+{
+	new o = g_DoorOp[g_S]
+	if (o < 0)
+		return true
+	new Float:p[3], Float:q[3], Float:f
+	op_point(o, door_mid(), -80.0, p)
+	p[2] += 28.0
+	q = p
+	q[2] -= 100.0
+	if (!sf_hull(p, q, f))
+		return true
+	p[2] -= 100.0 * f
+	return door_lane(p)
 }
 
 // The door's gap in opening o, its middle dc along it

@@ -390,10 +390,12 @@ place_traps(b, const Float:to[3], &who)
 		if (sb_box_dist(p, lo, hi) < 112.0 && p[2] > lo[2] - 100.0 && p[2] < hi[2] + 100.0)
 			near[n++] = h
 	}
-	new bool:door
+	new bool:door, bool:way
 	new o = g_DoorOp[g_S]
-	if (o >= 0 && g_Act[g_S] >= 0 && !sb_is(g_Act[g_S]) && !sb_shown(g_Act[g_S]))
+	// (a door with a way in over or under its blocks - a hard, jump or crawl door: the walk up to it, not its gap)
+	if (o >= 0 && g_Act[g_S] >= 0 && !sb_is(g_Act[g_S]))
 	{
+		way = sb_shown(g_Act[g_S])
 		new Float:m[3]
 		op_point(o, door_mid(), 0.0, m)
 		m[2] = to[2]
@@ -415,7 +417,7 @@ place_traps(b, const Float:to[3], &who)
 	if (!res && door)
 	{
 		blocks_off()
-		if (!door_open() || !door_reach())
+		if (way ? !door_front_lane() : (!door_open() || !door_reach()))
 			res = 2
 		blocks_on()
 	}
@@ -428,7 +430,7 @@ place_traps(b, const Float:to[3], &who)
 	else if (res == 2)
 	{
 		blocks_off()
-		if (!door_open() || !door_reach())
+		if (way ? !door_front_lane() : (!door_open() || !door_reach()))
 			res = 0
 		blocks_on()
 	}
