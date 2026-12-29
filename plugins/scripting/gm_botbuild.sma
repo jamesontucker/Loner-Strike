@@ -5346,7 +5346,7 @@ carry_tick(id, Float:now)
 		vec_copy(g_TWork[id], leg)
 	// (a door's or saved base's block: the last stretch to where it's put in from by its own keys, as a player walks the
 	// few steps - the route's keys ran carriers into their base's walls by the door)
-	if (sb_job(id) && g_TLeg[id] == 2 && !esc_on(id))
+	if (sb_job(id) && sb_idx(g_BotBase[id]) >= SB_MAX && g_TLeg[id] == 2 && !esc_on(id))
 	{
 		new Float:d = dist2d(me, leg), Float:l2[3]
 		vec_copy(leg, l2)
@@ -5358,7 +5358,7 @@ carry_tick(id, Float:now)
 			return
 		}
 	}
-	if (esc_on(id) && sb_job(id))
+	if (esc_on(id) && sb_job(id) && sb_idx(g_BotBase[id]) >= SB_MAX)
 		return
 	if (dist2d(me, leg) < 48.0 || st == BN_ARRIVED || (st == BN_FAILED && g_TLeg[id] == 1))
 	{
@@ -5380,7 +5380,7 @@ carry_tick(id, Float:now)
 			return
 		}
 		// (a door's or saved base's block: another approach from another side, up to three - not dropped on the way)
-		if (sb_job(id) && g_SbReapp[id] < 3)
+		if (sb_job(id) && sb_idx(g_BotBase[id]) >= SB_MAX && g_SbReapp[id] < 3)
 		{
 			g_SbReapp[id]++
 			vec_copy(g_TWork[id], g_SbAvoid[id])

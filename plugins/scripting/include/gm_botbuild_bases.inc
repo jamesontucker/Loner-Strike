@@ -2137,13 +2137,18 @@ bool:sb_carry(id)
 			continue
 		// (standing room there for a body with a block - off the base's own walls - and not the spot it just couldn't
 		// get to: aztec's sill carriers stuck against their walls by the door and dropped the block)
-		new Float:q[3], Float:f
-		vec_copy(p, q)
-		q[2] += 30.0
-		if (!sf_hull(q, q, f, HULL_HUMAN))
-			continue
-		if (g_SbAvoidAt[id] > get_gametime() - 30.0 && dist2d(p, g_SbAvoid[id]) < 64.0)
-			continue
+		// (a door's blocks only - a tower's or a saved base's went in quick as they were, and checked so their build
+		// time doubled)
+		if (i >= SB_MAX)
+		{
+			new Float:q[3], Float:f
+			vec_copy(p, q)
+			q[2] += 30.0
+			if (!sf_hull(q, q, f, HULL_HUMAN))
+				continue
+			if (g_SbAvoidAt[id] > get_gametime() - 30.0 && dist2d(p, g_SbAvoid[id]) < 64.0)
+				continue
+		}
 		new Float:v = dist2d(me, p)
 		if (v < bestV)
 		{
