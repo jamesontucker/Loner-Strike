@@ -4591,7 +4591,12 @@ stock tell_brain()
 			g_rate[w], g_spread[w] == SP_LASER ? 0.0 : g_spreadDeg[w], g_range[w], g_rangeMod[w], g_clip[w], g_reload[w],
 			g_proj[w] != PJ_NONE ? g_projSpeed[w] : 0.0, MODE_WORDS[g_mode[w]], g_price[w], g_offerTeam[w], FX_WORDS[g_fx[w]], g_fxRadius[w], ROLE_WORDS[g_role[w]], KIND_WORDS[g_kind[w]]);
 		server_cmd("ls_weapon offer %d %d", w, g_offer[w] && g_give[w] == GIVE_BUY ? 1 : 0);
+		/* (run them as they go: two lines a weapon, some 230 letters, overflow the engine's command
+		   buffer at about 70 weapons, and the rest never reached the brain) */
+		if (w % 16 == 15)
+			server_exec();
 	}
+	server_exec();
 }
 
 /* ======================================================================================== */
