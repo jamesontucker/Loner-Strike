@@ -4344,7 +4344,7 @@ bool:hd_choose(s, t)
 			continue
 		// (and where it's picked up from: a spot a player stands at to grab it, near it and walked to from the base -
 		// street's "handiest" sills had their pick-up spot 147 off, with no way there, and the door was given up)
-		if (!ensure_spot(b) || get_distance_f(g_BFetch[b], c) > 110.0)
+		if (!ensure_spot(b) || get_distance_f(g_BFetch[b], c) > 170.0)
 			continue
 		new Float:fw = botnav_flood_dist(4, botnav_area_at(g_BFetch[b]))
 		if (fw < 0.0)
