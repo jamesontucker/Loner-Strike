@@ -450,6 +450,7 @@ public plugin_init()
 	g_pOn = register_cvar("gm_botbuild", "1")
 	g_pDebug = register_cvar("gm_botbuild_debug", "0")
 	register_cvar("gm_botbuild_test_away", "0")
+	register_cvar("gm_botbuild_test_giveup", "0")
 	// (1: the bots' fight evens itself out over a map's rounds, with bb_bot_damage)
 	g_pAdapt = register_cvar("gm_botbuild_adapt", "1")
 	// (1: bases in a room's corner too - off: on the maps tried they leaked at the ground and lost more)
@@ -5281,6 +5282,12 @@ plan_carry(id, b)
 	if (sb_carry(id))
 		return
 	new o = g_TOp[id], k = g_Act[g_S]
+	// (a door block whose door was given up: no wall place - it's let go of)
+	if (o < 0)
+	{
+		give_up(id, false)
+		return
+	}
 	new axis = g_OpAxis[k][o]
 	new Float:depth = g_BSize[b][axis == 0 ? 1 : 0]
 	new Float:along = op_mid(o) + random_float(-0.3, 0.3) * (g_OpA1[k][o] - g_OpA0[k][o])
@@ -5651,6 +5658,9 @@ bool:sees_place(id, const Float:me[3])
 	if (saved >= 0)
 		return saved > 0
 	new b = g_TBlk[id], o = g_TOp[id], k = g_Act[g_S]
+	// (no wall opening for it - a door's sill or lid whose door was given up while it carried: nowhere to put it)
+	if (o < 0 || b < 0)
+		return false
 	new Float:p[3], Float:d
 	op_point(o, g_OpA0[k][o] + g_PlanS[id] + g_PlanA[id] * 0.5, 0.0, p)
 	p[2] = g_OpZ[k][o] + 40.0
@@ -5668,6 +5678,11 @@ start_place(id, bool:afar = false, bool:again = false)
 	if (sb_start_place(id))
 		return
 	new b = g_TBlk[id], o = g_TOp[id], k = g_Act[g_S]
+	if (o < 0)
+	{
+		give_up(id, false)
+		return
+	}
 	botnav_stop(id)
 	if (!afar && hand_over(id))
 		return
@@ -5890,6 +5905,8 @@ bool:hand_over(id)
 	if (get_distance_f(me, at) > 300.0)
 		return false
 	new o = g_TOp[id]
+	if (o < 0)
+		return false
 	if (!op_need(o) && g_Task[sl] == T_WAIT && op_need(g_TLeg[sl]))
 	{
 		g_Workers[g_S][o]--

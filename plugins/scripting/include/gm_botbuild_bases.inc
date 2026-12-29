@@ -4310,6 +4310,12 @@ bool:hd_choose(s, t)
 			gap++
 	new al = g_OpAxis[k][o] == 0 ? 0 : 1, ac = 1 - al, Float:best = 99999.0
 	new bool:crawl = g_DoorKind[s] == DK_CRAWL, Float:lidRoom = g_HdCeil[s] - (g_HdFloor[s] + CRAWL_LID)
+	// (by the walk from the base to it, not the straight line: aztec's handiest-looking blocks were a 333 walk the fetcher
+	// never finished in 18 s, twice a round, and the door was given up)
+	new Float:from[3]
+	vec_copy(g_Center[k], from)
+	from[2] += 8.0
+	botnav_flood(4, from)
 	for (new b = 0; b < g_BN; b++)
 	{
 		if (b == g_SbB[s][1 - t] || !sb_free(b, 0) || g_BTried[b] >= 2 || g_BSize[b][al] < gap * CELL + 8.0 || g_BSize[b][al] > 320.0 || g_BSize[b][ac] > 96.0
@@ -4317,7 +4323,10 @@ bool:hd_choose(s, t)
 			continue
 		new Float:c[3]
 		block_center(b, c)
-		new Float:v = get_distance_f(c, g_Center[k]) + floatabs(c[2] - g_Center[k][2]) * 2.0 + floatabs(g_BSize[b][al] - 110.0) + g_BSize[b][ac] * 2.0
+		new Float:walk = botnav_flood_dist(4, botnav_area_at(c))
+		if (walk < 0.0)
+			continue
+		new Float:v = walk + floatabs(c[2] - g_Center[k][2]) * 2.0 + floatabs(g_BSize[b][al] - 110.0) + g_BSize[b][ac] * 2.0
 		// (a crawl door's lid: the taller the better - less of the gap over it left open)
 		if (crawl)
 			v -= g_BSize[b][2] * 2.0
@@ -4382,14 +4391,16 @@ hd_reserve()
 bool:hd_due(Float:now)
 {
 	new s = g_S, k = g_Act[s], i = SB_MAX + s, Float:left = g_BuildEnd - now
-	if (!get_pcvar_num(g_pHard) || k < 0 || sb_is(k) || k == HELPK || g_DoorOp[s] < 0 || left < 9.0 || left > 52.0 || g_DoorKind[s] == DK_PLAIN)
+	// (from 75 s before the build's end: the door is part of the base, fetched with time to spare - at 52 s a far block's
+	// one try took the time a second one needed)
+	if (!get_pcvar_num(g_pHard) || k < 0 || sb_is(k) || k == HELPK || g_DoorOp[s] < 0 || left < 9.0 || left > 75.0 || g_DoorKind[s] == DK_PLAIN)
 		return false
 	if (!g_HdTried[s])
 		return true
 	// (its sill still not in with 20 s of the build left and nobody bringing it: the door's left plain, now, and the
 	// builders go in by it - as players drop a door they've no block for, not fetch a far one to the end and leave it
 	// out of the door for the prep. aztec: "its blocks didn't get there", and the builders were still outside it)
-	if (left < 20.0 && g_SbBN[i] > 0 && !sb_placed(s, 0) && !sb_who(s, 0))
+	if ((left < 20.0 || (get_cvar_num("gm_botbuild_test_giveup") && left < 45.0)) && g_SbBN[i] > 0 && !sb_placed(s, 0) && !sb_who(s, 0))
 	{
 		hd_give_up(s)
 		return false
@@ -4404,6 +4415,10 @@ bool:hd_due(Float:now)
 hd_give_up(s)
 {
 	new i = SB_MAX + s
+	// (anyone bringing one of its blocks lets it go: there's no place for it now)
+	for (new id = 1; id <= MaxClients; id++)
+		if (human_bot(id) && g_BotBase[id] == s && g_TOp[id] < 0 && g_TBlk[id] >= 0 && g_Task[id] >= T_FETCH && g_Task[id] <= T_PLACE)
+			give_up(id, false)
 	hd_home(s, 1)
 	hd_home(s, 0)
 	g_SbBN[i] = 0
