@@ -415,7 +415,7 @@ place_traps(b, const Float:to[3], &who)
 	if (!res && door)
 	{
 		blocks_off()
-		if (!door_open())
+		if (!door_open() || !door_reach())
 			res = 2
 		blocks_on()
 	}
@@ -428,7 +428,7 @@ place_traps(b, const Float:to[3], &who)
 	else if (res == 2)
 	{
 		blocks_off()
-		if (!door_open())
+		if (!door_open() || !door_reach())
 			res = 0
 		blocks_on()
 	}

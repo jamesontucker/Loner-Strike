@@ -6768,6 +6768,81 @@ bool:door_open()
 	return true
 }
 
+// Whether a player out in front of the door can walk off from it: 64 one of 7 ways (straight out, or as far round as
+// along the wall either side), then 96 on (that way, or 60 degrees either side of it) - the way to the door from the rest
+// of the map, not only its gap. Blocks laid outside a wall's line beside the door shut the corridor in front of it on
+// aztec: a door gap open, and nobody could get to it
+bool:door_reach()
+{
+	new o = g_DoorOp[g_S]
+	if (o < 0)
+		return false
+	new Float:p[3], Float:q[3], Float:r[3], Float:in[3], Float:mid = door_mid(), Float:f
+	op_point(o, mid, -48.0, p)
+	op_point(o, mid, 0.0, in)
+	p[2] += 28.0
+	q = p
+	q[2] -= 100.0
+	if (!sf_hull(p, q, f))
+		return false
+	p[2] -= 100.0 * f
+	new Float:out = floatatan2(p[1] - in[1], p[0] - in[0], radian)
+	for (new d = 0; d < 7; d++)
+	{
+		new Float:a = out + (d - 3) * 0.5236
+		q[0] = p[0] + floatcos(a) * 64.0
+		q[1] = p[1] + floatsin(a) * 64.0
+		q[2] = p[2]
+		if (!sf_step(p, q))
+			continue
+		for (new e = -1; e <= 1; e++)
+		{
+			new Float:a2 = a + e * 1.0472
+			r[0] = q[0] + floatcos(a2) * 96.0
+			r[1] = q[1] + floatsin(a2) * 96.0
+			r[2] = q[2]
+			if (sf_step(q, r))
+				return door_lane(p)
+		}
+	}
+	return false
+}
+
+// door_reach's part: the mesh's way from in front of the door to the builders' spawn - the way they walk in at the prep,
+// from the spawn - walked a step at a time for its first 400 (to where it goes into the base, if it does: the mesh's way
+// through a base's walls isn't one). A base on aztec had its corridor to the door shut by a block outside the wall's line
+// past the door, the long way round 2000 further: 4 of 8 still out
+bool:door_lane(const Float:from[3])
+{
+	new Float:pts[12 * 3], Float:a[3], Float:b[3], Float:c[3], Float:sp[3]
+	vec_copy(from, a)
+	vec_copy(g_HSpawn, sp)
+	new n = botnav_route(a, sp, pts, 12)
+	if (n <= 0)
+		return true
+	new Float:went, k = g_Act[g_S]
+	for (new i = 0; i < n && went < 400.0; i++)
+	{
+		b[0] = pts[i * 3]
+		b[1] = pts[i * 3 + 1]
+		b[2] = pts[i * 3 + 2] + 18.0
+		if (k >= 0 && base_in(k, b))
+			return true
+		new Float:d = dist2d(a, b), parts = floatround(d / 48.0, floatround_ceil)
+		for (new j = 1; j <= parts && went < 400.0; j++)
+		{
+			c[0] = a[0] + (b[0] - a[0]) * float(j) / float(parts)
+			c[1] = a[1] + (b[1] - a[1]) * float(j) / float(parts)
+			c[2] = a[2]
+			if (!sf_step(a, c))
+				return false
+			went += d / float(parts)
+			vec_copy(c, a)
+		}
+	}
+	return true
+}
+
 // The door's gap in opening o, its middle dc along it
 set_door(o, Float:dc)
 {
