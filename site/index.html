@@ -2386,7 +2386,7 @@ footer { padding-bottom: calc(48px + var(--radio-clear, 0px)); }
       { name: "HardBase.FM", desc: "Hardstyle and jumpstyle", stream: "https://listener3.mp3.tb-group.fm/hb.mp3", site: "https://www.hardbase.fm/", credit: "HardBase.FM" },
       { name: "SomaFM DEF CON Radio", desc: "Music for hacking, from the DEF CON hacker conference", stream: "https://ice1.somafm.com/defcon-128-mp3", site: "https://somafm.com/defcon/", credit: "SomaFM: DEF CON Radio", soma: true, now: "https://somafm.com/songs/defcon.json" },
       { name: "SceneSat", desc: "Demoscene and computer music", stream: "https://streams.scenesat.com/main/hq.mp3", site: "https://scenesat.com/", credit: "SceneSat Radio", now: "https://streams.scenesat.com/status-json.xsl", mount: "/main/hq.mp3" },
-      { name: "Rainwave", desc: "Video game music, on air since 2003", stream: "https://relay.rainwave.cc/game.mp3", site: "https://rainwave.cc/", credit: "Rainwave", rainwave: true, now: "https://rainwave.cc/api4/info?sid=1" },
+      { name: "Rainwave", desc: "Video game music, on air since 2003", stream: "https://relay.rainwave.cc/game.mp3", ogg: "https://relay.rainwave.cc/game.ogg", site: "https://rainwave.cc/", credit: "Rainwave", rainwave: true, now: "https://rainwave.cc/api4/info?sid=1" },
       { name: "0N 2000s", desc: "Hits from the 2000s", stream: "https://0n-2000s.radionetz.de/0n-2000s.mp3", site: "https://www.0nlineradio.com/", credit: "0nlineradio: 2000s", now: "https://0n-2000s.radionetz.de/status-json.xsl", mount: "/0n-2000s.mp3" },
       { name: "Radio Bob Nu Metal", desc: "Nu metal, from Korn to Linkin Park", stream: "https://streams.radiobob.de/numetal/mp3-192/", site: "https://www.radiobob.de/", credit: "Radio Bob" },
       { name: "Generations 2000s", desc: "2000s rap and R&B, by Paris hip-hop station Generations", stream: "https://generations-2000.ice.infomaniak.ch/generations-2000.mp3", site: "https://generations.fr/radio/webradio/53/generations-2000-s", credit: "Generations: 2000s" },
@@ -2403,10 +2403,114 @@ footer { padding-bottom: calc(48px + var(--radio-clear, 0px)); }
       { name: "SomaFM Vaporwaves", desc: "Vaporwave, slowed and dreamy", stream: "https://ice1.somafm.com/vaporwaves-128-mp3", site: "https://somafm.com/vaporwaves/", credit: "SomaFM: Vaporwaves", soma: true, chill: true, now: "https://somafm.com/songs/vaporwaves.json" },
       { name: "Nightride FM Chillsynth", desc: "Chill synthwave", stream: "https://stream.nightride.fm/chillsynth.mp3", site: "https://nightride.fm/", credit: "Nightride FM: Chillsynth", chill: true, nightride: "chillsynth", now: "https://nightride.fm/meta" },
       { name: "Radio Paradise Mellow Mix", desc: "Mellow rock, folk and world music, mixed by hand", stream: "https://stream.radioparadise.com/mellow-192", site: "https://radioparadise.com/", credit: "Radio Paradise: Mellow Mix", chill: true },
-      { name: "Rainwave OC ReMix", desc: "Fan remixes of video game music", stream: "https://relay.rainwave.cc/ocremix.mp3", site: "https://rainwave.cc/ocremix/", credit: "Rainwave: OC ReMix", rainwave: true, chill: true, now: "https://rainwave.cc/api4/info?sid=2" },
-      { name: "Rainwave Chiptune", desc: "Chiptunes from old consoles and computers", stream: "https://relay.rainwave.cc/chiptune.mp3", site: "https://rainwave.cc/chiptune/", credit: "Rainwave: Chiptune", rainwave: true, chill: true, now: "https://rainwave.cc/api4/info?sid=4" },
-      { name: "Rainwave Chill", desc: "Calm video game music", stream: "https://relay.rainwave.cc/chill.mp3", site: "https://rainwave.cc/chill/", credit: "Rainwave: Chill", rainwave: true, chill: true, now: "https://rainwave.cc/api4/info?sid=6" },
+      { name: "Rainwave OC ReMix", desc: "Fan remixes of video game music", stream: "https://relay.rainwave.cc/ocremix.mp3", ogg: "https://relay.rainwave.cc/ocremix.ogg", site: "https://rainwave.cc/ocremix/", credit: "Rainwave: OC ReMix", rainwave: true, chill: true, now: "https://rainwave.cc/api4/info?sid=2" },
+      { name: "Rainwave Chiptune", desc: "Chiptunes from old consoles and computers", stream: "https://relay.rainwave.cc/chiptune.mp3", ogg: "https://relay.rainwave.cc/chiptune.ogg", site: "https://rainwave.cc/chiptune/", credit: "Rainwave: Chiptune", rainwave: true, chill: true, now: "https://rainwave.cc/api4/info?sid=4" },
+      { name: "Rainwave Chill", desc: "Calm video game music", stream: "https://relay.rainwave.cc/chill.mp3", ogg: "https://relay.rainwave.cc/chill.ogg", site: "https://rainwave.cc/chill/", credit: "Rainwave: Chill", rainwave: true, chill: true, now: "https://rainwave.cc/api4/info?sid=6" },
     ];
+    // Microsoft Edge (and the app's WebView2, the same engine) won't start an MP3 stream until it has
+    // read about 1 MB of it: ~60 s at 128 kbps, so every station "wasn't answering" after the 15 s the
+    // radio waits (measured on Edge 159, 2026-12-28). Handed over through Media Source, Edge starts it
+    // at once: there the stream is read here with fetch and fed in. That needs the station to let pages
+    // read it (CORS), as all of ours do but Rainwave, which plays its Ogg stream in Edge instead (Edge
+    // starts that at once). The app's radio does the same (app/ui/src/views/Radio.tsx, feed).
+    const EDGE = /Edg\//.test(navigator.userAgent);
+    const FEED = EDGE && typeof MediaSource !== "undefined" && MediaSource.isTypeSupported("audio/mpeg");
+    const until = (target, event, signal) => new Promise((done) => {
+      if (signal.aborted) return done(false);
+      const on = () => { signal.removeEventListener("abort", off); done(true); };
+      const off = () => { target.removeEventListener(event, on); done(false); };
+      target.addEventListener(event, on, { once: true });
+      signal.addEventListener("abort", off, { once: true });
+    });
+    const wait = (ms, signal) => new Promise((done) => {
+      if (signal.aborted) return done(false);
+      const off = () => { clearTimeout(t); done(false); };
+      const t = setTimeout(() => { signal.removeEventListener("abort", off); done(true); }, ms);
+      signal.addEventListener("abort", off, { once: true });
+    });
+    // the stream's body, if the page may read it and it's MP3; null otherwise
+    const openStream = async (url, signal) => {
+      let r;
+      try { r = await fetch(url, { signal, cache: "no-store" }); } catch { return null; }
+      const type = (r.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
+      if (signal.aborted || !r.ok || !r.body || (type !== "audio/mpeg" && type !== "audio/mp3")) {
+        r.body?.cancel().catch(() => {});
+        return null;
+      }
+      return r.body;
+    };
+    // Plays url in a through Media Source; false when it can't be (then it plays the plain way). Reads
+    // until signal aborts; keeps only the last minute behind what's playing; a station that hangs up
+    // or drops is dialed again (a few tries) and goes on where it was.
+    const feed = async (a, url, signal) => {
+      const first = await openStream(url, signal);
+      if (!first) return false;
+      const ms = new MediaSource();
+      const src = URL.createObjectURL(ms);
+      a.src = src;
+      const opened = await until(ms, "sourceopen", signal);
+      URL.revokeObjectURL(src);
+      if (!opened) { first.cancel().catch(() => {}); return true; }
+      const sb = ms.addSourceBuffer("audio/mpeg");
+      sb.mode = "sequence";
+      let reader = first.getReader();
+      // hung up: the connection closed and what's buffered let go of (before the source is dropped)
+      signal.addEventListener("abort", () => {
+        reader.cancel().catch(() => {});
+        try { if (ms.readyState === "open") ms.removeSourceBuffer(sb); } catch { /* already gone */ }
+      }, { once: true });
+      const step = (run) => new Promise((ok, bad) => {
+        const done = () => { sb.removeEventListener("error", err); ok(); };
+        const err = () => { sb.removeEventListener("updateend", done); bad(new Error("radio: append")); };
+        sb.addEventListener("updateend", done, { once: true });
+        sb.addEventListener("error", err, { once: true });
+        try { run(); } catch (e) { sb.removeEventListener("updateend", done); sb.removeEventListener("error", err); bad(e); }
+      });
+      const trim = async (keep) => {
+        const b = sb.buffered;
+        if (b.length && a.currentTime - keep > b.start(0) + 1) await step(() => sb.remove(0, a.currentTime - keep));
+      };
+      (async () => {
+        let tries = 0;
+        let fresh = false;
+        try {
+          for (;;) {
+            let chunk = null;
+            try { const { value, done } = await reader.read(); if (!done) chunk = value; } catch { /* dropped */ }
+            if (signal.aborted) return;
+            if (!chunk) {
+              if (++tries > 4 || !(await wait(1000 * tries, signal))) break;
+              const next = await openStream(url, signal);
+              if (signal.aborted) return;
+              if (next) { reader = next.getReader(); fresh = true; }
+              continue;
+            }
+            if (fresh) {
+              // a new connection starts mid-frame: drop the half frame left over, go on from the end
+              sb.abort();
+              const b = sb.buffered;
+              if (b.length) sb.timestampOffset = b.end(b.length - 1);
+              fresh = false;
+            }
+            tries = 0;
+            await trim(60);
+            try {
+              await step(() => sb.appendBuffer(chunk));
+            } catch (e) {
+              if (e?.name !== "QuotaExceededError") throw e;
+              await trim(10);
+              await step(() => sb.appendBuffer(chunk));
+            }
+          }
+          if (!signal.aborted && ms.readyState === "open") ms.endOfStream();
+        } catch {
+          /* stopped, or it can't take more: the stuck check says so */
+        } finally {
+          reader.cancel().catch(() => {});
+        }
+      })();
+      return true;
+    };
     const keep = {
       get(k) { try { return localStorage.getItem(k); } catch { return null; } },
       set(k, v) { try { localStorage.setItem(k, v); } catch {} },
@@ -2435,6 +2539,8 @@ footer { padding-bottom: calc(48px + var(--radio-clear, 0px)); }
     let stuck = 0;
     let tick = null;
     let running = false;
+    // the stream being read in (Edge, feed): aborted to hang up
+    let reading = null;
 
     // Title marquee: scrolls only when it doesn't fit, and never with reduced motion
     const setTitle = (text) => {
@@ -2569,16 +2675,23 @@ footer { padding-bottom: calc(48px + var(--radio-clear, 0px)); }
       watchNow(false);
       clearInterval(tick);
       tick = null;
+      reading?.abort();
+      reading = null;
       audio.pause();
       audio.removeAttribute("src");
       audio.load();
       visualise(false);
     };
-    const fail = () => {
+    // why: "slow" (connected, no music came), "stalled" (the music stopped coming), else the plain message
+    let failedText = "";
+    const fail = (why) => {
       disconnect();
       state = "error";
+      failedText = why === "slow" ? "This station is connected but its music never started. It may be down or busy: try again in a bit, or pick another."
+        : why === "stalled" ? "This station stopped sending music. Press Play to tune in again."
+        : "This station isn't answering. Try another.";
       show();
-      setTitle("This station isn't answering. Try another.");
+      setTitle(failedText);
     };
     const stop = () => {
       disconnect();
@@ -2595,13 +2708,29 @@ footer { padding-bottom: calc(48px + var(--radio-clear, 0px)); }
       stuck = 0;
       setTitle(stationTitle());
       show();
-      audio.src = STATIONS[at].stream;
-      audio.play().catch((e) => { if (e.name !== "AbortError" && state === "connecting") fail(); });
-      // Once a second: the clock, and give up if the stream hasn't moved for 15 s
+      const s = STATIONS[at];
+      const ctl = new AbortController();
+      reading = ctl;
+      const rejected = (e) => { if (e.name !== "AbortError" && !ctl.signal.aborted && state === "connecting") fail(); };
+      // the plain way: the browser fetches the stream itself
+      let plain = !FEED;
+      const plainly = (url) => { plain = true; audio.src = url; audio.play().catch(rejected); };
+      if (EDGE && s.ogg) plainly(s.ogg);
+      else if (!FEED) plainly(s.stream);
+      else feed(audio, s.stream, ctl.signal).then((fed) => {
+        if (ctl.signal.aborted) return;
+        if (fed) audio.play().catch(rejected);
+        else plainly(s.stream);
+      });
+      let started = false;
+      // Once a second: the clock, and give up if the stream hasn't moved for 15 s. In Edge a stream
+      // played the plain way that's still arriving gets 90 s to start (it waits for ~1 MB, FEED).
       tick = setInterval(() => {
         if (audio.currentTime > lastTime) { lastTime = audio.currentTime; stuck = 0; } else stuck++;
+        if (state === "playing") started = true;
         if (state === "playing" && !stuck) seconds++;
-        if (stuck >= 15) return fail();
+        const arriving = EDGE && plain && !started && audio.readyState === 0 && audio.networkState === 2;
+        if (stuck >= (arriving ? 90 : 15)) return fail(started ? "stalled" : "slow");
         show();
       }, 1000);
     };
@@ -2685,7 +2814,7 @@ footer { padding-bottom: calc(48px + var(--radio-clear, 0px)); }
     const setMin = (min, focus) => {
       box.hidden = min;
       tab.hidden = !min;
-      if (!min) setTitle(state === "error" ? "This station isn't answering. Try another." : stationTitle());
+      if (!min) setTitle(state === "error" ? failedText : stationTitle());
       if (focus) (min ? tab : $("play")).focus();
     };
     $("min").addEventListener("click", () => { keep.set("ls-radio-min", "1"); setMin(true, true); });
