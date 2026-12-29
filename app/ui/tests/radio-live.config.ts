@@ -6,7 +6,7 @@ import { defineConfig } from "@playwright/test";
 const port = Number(process.env.LS_VITE_PORT) || 5262;
 export default defineConfig({
   testDir: ".",
-  testMatch: ["radio-live-all.spec.ts"],
+  testMatch: ["radio-live-all.spec.ts", "radio-soak.spec.ts"],
   timeout: 45_000,
   workers: 1,
   reporter: [["list"]],

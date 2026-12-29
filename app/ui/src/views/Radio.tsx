@@ -161,57 +161,129 @@ const until = (target: EventTarget, event: string, signal: AbortSignal) =>
     signal.addEventListener("abort", off, { once: true });
   });
 
-/** Plays `url` in `a` through Media Source, the stream read here with fetch (see FEED). False when
- *  the page may not read the stream, or it isn't MP3: the caller plays it the plain way then. The
- *  reading goes on until `signal` aborts or the station hangs up; about the last minute is kept. */
-async function feed(a: HTMLAudioElement, url: string, signal: AbortSignal): Promise<boolean> {
+/** The stream's body, if the page may read it and it's MP3 (see FEED); null otherwise. */
+async function openStream(url: string, signal: AbortSignal): Promise<ReadableStream<Uint8Array> | null> {
   let r: Response;
   try {
     r = await fetch(url, { signal, cache: "no-store" });
   } catch {
-    return false;
+    return null;
   }
-  const body = r.body;
   const type = (r.headers.get("content-type") ?? "").split(";")[0].trim().toLowerCase();
-  if (signal.aborted || !r.ok || !body || (type !== "audio/mpeg" && type !== "audio/mp3")) {
-    body?.cancel().catch(() => {});
-    return false;
+  if (signal.aborted || !r.ok || !r.body || (type !== "audio/mpeg" && type !== "audio/mp3")) {
+    r.body?.cancel().catch(() => {});
+    return null;
   }
+  return r.body;
+}
+/** Waits `ms`; false if `signal` aborts first. */
+const pause = (ms: number, signal: AbortSignal) =>
+  new Promise<boolean>((done) => {
+    if (signal.aborted) return done(false);
+    const off = () => { clearTimeout(t); done(false); };
+    const t = window.setTimeout(() => { signal.removeEventListener("abort", off); done(true); }, ms);
+    signal.addEventListener("abort", off, { once: true });
+  });
+
+/** Plays `url` in `a` through Media Source, the stream read here with fetch (see FEED). False when
+ *  the page may not read the stream, or it isn't MP3: the caller plays it the plain way then. The
+ *  reading goes on until `signal` aborts (another station, Stop, a failure, the view closing). A
+ *  radio plays for hours: only the last minute behind what's playing is kept, and when the station
+ *  hangs up or the connection drops it's dialed again (a few tries, a moment apart) and goes on
+ *  where it was; if it can't be, what's buffered plays out and the radio's stuck check says so. */
+async function feed(a: HTMLAudioElement, url: string, signal: AbortSignal): Promise<boolean> {
+  const first = await openStream(url, signal);
+  if (!first) return false;
   const ms = new MediaSource();
   const src = URL.createObjectURL(ms);
   a.src = src;
   const opened = await until(ms, "sourceopen", signal);
   URL.revokeObjectURL(src);
   if (!opened) {
-    body.cancel().catch(() => {});
+    first.cancel().catch(() => {});
     return true;
   }
   const sb = ms.addSourceBuffer("audio/mpeg");
   // (an MP3 stream has no timestamps: each piece goes on after the last)
   sb.mode = "sequence";
-  const reader = body.getReader();
-  signal.addEventListener("abort", () => reader.cancel().catch(() => {}), { once: true });
-  // one append or remove, done (rejects when the source is gone: stopped)
+  let reader = first.getReader();
+  // hung up: the connection closed and what's buffered let go of (before the element drops the source)
+  signal.addEventListener("abort", () => {
+    reader.cancel().catch(() => {});
+    try {
+      if (ms.readyState === "open") ms.removeSourceBuffer(sb);
+    } catch {
+      /* already gone */
+    }
+  }, { once: true });
+  // one append or remove, done; rejects when it can't be (the source gone: stopped; or full)
   const step = (run: () => void) =>
     new Promise<void>((ok, bad) => {
       const done = () => { sb.removeEventListener("error", err); ok(); };
       const err = () => { sb.removeEventListener("updateend", done); bad(new Error("radio: append")); };
       sb.addEventListener("updateend", done, { once: true });
       sb.addEventListener("error", err, { once: true });
-      run();
+      try {
+        run();
+      } catch (e) {
+        sb.removeEventListener("updateend", done);
+        sb.removeEventListener("error", err);
+        bad(e);
+      }
     });
+  // what's more than `keep` seconds behind what's playing goes
+  const trim = async (keep: number) => {
+    const b = sb.buffered;
+    if (b.length && a.currentTime - keep > b.start(0) + 1) await step(() => sb.remove(0, a.currentTime - keep));
+  };
   void (async () => {
+    let tries = 0;
+    let fresh = false;
     try {
       for (;;) {
-        const { value, done } = await reader.read();
-        if (done || signal.aborted) break;
-        const b = sb.buffered;
-        if (b.length && a.currentTime - b.start(0) > 60) await step(() => sb.remove(0, a.currentTime - 30));
-        await step(() => sb.appendBuffer(value));
+        let chunk: Uint8Array | null = null;
+        try {
+          const { value, done } = await reader.read();
+          if (!done) chunk = value;
+        } catch {
+          /* the connection dropped */
+        }
+        if (signal.aborted) return;
+        if (!chunk) {
+          // hung up or dropped: dial again, 1, 2, 3 then 4 s apart
+          if (++tries > 4 || !(await pause(1000 * tries, signal))) break;
+          const next = await openStream(url, signal);
+          if (signal.aborted) return;
+          if (next) {
+            reader = next.getReader();
+            fresh = true;
+          }
+          continue;
+        }
+        if (fresh) {
+          // a new connection starts mid-frame: drop the half frame left over and go on from the end
+          sb.abort();
+          const b = sb.buffered;
+          if (b.length) sb.timestampOffset = b.end(b.length - 1);
+          fresh = false;
+        }
+        tries = 0;
+        const data = chunk;
+        await trim(60);
+        try {
+          await step(() => sb.appendBuffer(data));
+        } catch (e) {
+          if ((e as DOMException)?.name !== "QuotaExceededError") throw e;
+          // full: keep only the last 10 s behind and try once more
+          await trim(10);
+          await step(() => sb.appendBuffer(data));
+        }
       }
       if (!signal.aborted && ms.readyState === "open") ms.endOfStream();
     } catch {
-      /* stopped, or the station dropped: what's buffered plays out, then the stuck check says so */
+      /* stopped (the source is gone), or it can't take more: the stuck check says so */
+    } finally {
+      reader.cancel().catch(() => {});
     }
   })();
   return true;
@@ -414,6 +486,8 @@ export function Radio() {
   const tick = useRef<number | null>(null);
   // (the stream being read in, on Windows: aborted to hang up)
   const reading = useRef<AbortController | null>(null);
+  // (the station playing the plain way: dial it again after a drop; false if it can't be)
+  const dropped = useRef<(() => boolean) | null>(null);
   const stateRef = useRef<State>("stopped");
   const canvas = useRef<HTMLCanvasElement>(null);
   const titleRef = useRef<HTMLDivElement>(null);
@@ -436,6 +510,7 @@ export function Radio() {
     tick.current = null;
     reading.current?.abort();
     reading.current = null;
+    dropped.current = null;
     const a = audio.current;
     if (!a) return;
     a.pause();
@@ -466,11 +541,27 @@ export function Radio() {
     };
     // (the plain way: the element fetches the stream itself)
     let plain = !FEED;
+    // (the plain way's link, for dialing again)
+    let plainUrl = "";
     const plainly = (url: string) => {
       plain = true;
+      plainUrl = url;
       a.src = url;
       a.play().catch(rejected);
     };
+    let redials = 0;
+    // the plain way, music that stopped coming (or the connection dropped, a network error): the
+    // station dialed again, twice at most until a minute has played again (fed streams dial again
+    // themselves, feed)
+    const redial = () => {
+      if (!plain || !started || redials >= 2 || ctl.signal.aborted) return false;
+      redials++;
+      stuck = 0;
+      last = 0;
+      plainly(plainUrl);
+      return true;
+    };
+    dropped.current = redial;
     if (WINDOWS && on.ogg) plainly(on.ogg);
     else if (!FEED) plainly(on.stream);
     else void feed(a, on.stream, ctl.signal).then((fed) => {
@@ -484,6 +575,8 @@ export function Radio() {
       if (a.currentTime > last) { last = a.currentTime; stuck = 0; } else stuck++;
       if (stateRef.current === "playing") started = true;
       if (stateRef.current === "playing" && !stuck) setSeconds((s) => s + 1);
+      if (redials && a.currentTime > 60) redials = 0;
+      if (stuck >= 8 && redial()) return;
       const arriving = WINDOWS && plain && !started && a.readyState === HTMLMediaElement.HAVE_NOTHING && a.networkState === HTMLMediaElement.NETWORK_LOADING;
       if (stuck >= (arriving ? 90 : 15)) fail(started ? "stalled" : "slow");
     }, 1000);
@@ -581,7 +674,11 @@ export function Radio() {
     if (!a) return;
     const onPlaying = () => { if (stateRef.current === "connecting") set("playing"); };
     const onWaiting = () => { if (stateRef.current === "playing") set("connecting"); };
-    const onError = () => { if (stateRef.current === "playing" || stateRef.current === "connecting") fail(a.error?.code ?? 0); };
+    const onError = () => {
+      if (stateRef.current !== "playing" && stateRef.current !== "connecting") return;
+      if (a.error?.code === 2 && dropped.current?.()) return;
+      fail(a.error?.code ?? 0);
+    };
     a.addEventListener("playing", onPlaying);
     a.addEventListener("waiting", onWaiting);
     a.addEventListener("error", onError);
