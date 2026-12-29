@@ -112,7 +112,8 @@ new g_pSaved, g_pHard, g_pZTry, g_pDoors
 // each base's way in this round (DK_HARD unless drawn: a base made after the build's start keeps the hard door)
 enum { DK_HARD, DK_PLAIN, DK_CRAWL, DK_JUMP, DK_TOWER }
 new g_DoorKind[MAX_ACT]
-new Float:g_KeepTo[33][2], Float:g_KeepBack[33]          // (keep_in: a builder's step back onto its base's floor, by its keys)
+new Float:g_KeepTo[33][2], Float:g_KeepBack[33]
+new Float:g_SbAvoid[33][3], Float:g_SbAvoidAt[33], g_SbReapp[33]   // (a door block's carrier: the approach it couldn't make, and how many tries)          // (keep_in: a builder's step back onto its base's floor, by its keys)
 
 // ---- this round
 enum { I_TODO, I_SKIP }
@@ -1983,6 +1984,7 @@ bool:sb_pick(id, Float:now)
 	g_SbB[s][best] = b
 	g_SbTries[s][best]++
 	g_SbItem[id] = best
+	g_SbReapp[id] = 0
 	g_BState[b] = B_TAKEN
 	g_BBy[b] = id
 	g_TBlk[id] = b
@@ -2132,6 +2134,15 @@ bool:sb_carry(id)
 		vec_copy(p, eye)
 		eye[2] += 46.0
 		if (!sb_reaches(eye, to))
+			continue
+		// (standing room there for a body with a block - off the base's own walls - and not the spot it just couldn't
+		// get to: aztec's sill carriers stuck against their walls by the door and dropped the block)
+		new Float:q[3], Float:f
+		vec_copy(p, q)
+		q[2] += 30.0
+		if (!sf_hull(q, q, f, HULL_HUMAN))
+			continue
+		if (g_SbAvoidAt[id] > get_gametime() - 30.0 && dist2d(p, g_SbAvoid[id]) < 64.0)
 			continue
 		new Float:v = dist2d(me, p)
 		if (v < bestV)
@@ -4475,6 +4486,7 @@ bool:hd_pick(id, Float:now)
 		pev(id, pev_origin, me)
 		g_SbTries[s][t]++
 		g_SbItem[id] = t
+		g_SbReapp[id] = 0
 		g_BState[b] = B_TAKEN
 		g_BBy[b] = id
 		g_TBlk[id] = b

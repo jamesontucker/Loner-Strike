@@ -5338,6 +5338,22 @@ carry_tick(id, Float:now)
 		vec_copy(g_TDoor[id], leg)
 	else
 		vec_copy(g_TWork[id], leg)
+	// (a door's or saved base's block: the last stretch to where it's put in from by its own keys, as a player walks the
+	// few steps - the route's keys ran carriers into their base's walls by the door)
+	if (sb_job(id) && g_TLeg[id] == 2 && !esc_on(id))
+	{
+		new Float:d = dist2d(me, leg), Float:l2[3]
+		vec_copy(leg, l2)
+		l2[2] = me[2]
+		if (d > 40.0 && d < 220.0 && floatabs(me[2] - leg[2] - 28.0) < 40.0 && walk_straight(me, l2))
+		{
+			botnav_stop(id)
+			esc_point(id, leg, 1.5)
+			return
+		}
+	}
+	if (esc_on(id) && sb_job(id))
+		return
 	if (dist2d(me, leg) < 48.0 || st == BN_ARRIVED || (st == BN_FAILED && g_TLeg[id] == 1))
 	{
 		if (g_TLeg[id] == 1)
@@ -5355,6 +5371,17 @@ carry_tick(id, Float:now)
 		if (dist2d(me, g_TWork[id]) < 200.0 && in_base(id))
 		{
 			start_place(id)
+			return
+		}
+		// (a door's or saved base's block: another approach from another side, up to three - not dropped on the way)
+		if (sb_job(id) && g_SbReapp[id] < 3)
+		{
+			g_SbReapp[id]++
+			vec_copy(g_TWork[id], g_SbAvoid[id])
+			g_SbAvoidAt[id] = now
+			g_TUntil[id] = now + 10.0
+			dbg("%d: carrying block %d, no way to where it goes in from: another side (%d)", id, g_BEnt[g_TBlk[id]], g_SbReapp[id])
+			sb_carry(id)
 			return
 		}
 		if (++g_Retry[id] <= 2 && now < g_TUntil[id] + 6.0)
