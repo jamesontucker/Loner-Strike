@@ -49,7 +49,8 @@
 #define VERSION "0.1"
 
 #define LSW_IMPULSE 47400
-#define MAX_W       32
+/* weapons in weapons.ini, for the whole server (every mode reads the same list; ls_weapons.inc LSW_MAX) */
+#define MAX_W       128
 #define MAX_PAT     12
 #define TASK_SPAWN  7741100
 #define TASK_BOTITEMS 7741400

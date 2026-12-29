@@ -24,7 +24,7 @@
   "saveFirst": "Najpierw zapisz.",
   "makeOneFirst": "Najpierw zrób broń.",
   "countOfMax": "Bronie: {{count}} z {{max}}",
-  "countInfo": "Gra przyjmuje do 32 własnych broni: twoich i ze społeczności razem.",
+  "countInfo": "Gra przyjmuje do {{max}} własnych broni: twoich i ze społeczności razem.",
   "community": "Społeczność",
   "communityInfo": "Bronie, które przyszły z zainstalowanymi mapami, trybami albo przedmiotami. Tutaj tylko do odczytu.",
   "fromCommunity": "Ze społeczności (<strong>{{from}}</strong>): tylko do odczytu.",

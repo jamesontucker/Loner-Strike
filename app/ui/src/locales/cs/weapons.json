@@ -24,7 +24,7 @@
   "saveFirst": "Nejdřív ulož.",
   "makeOneFirst": "Nejdřív vytvoř zbraň.",
   "countOfMax": "Zbraně: {{count}} z {{max}}",
-  "countInfo": "Hra zvládne nejvýš 32 vlastních zbraní, tvých i z komunity dohromady.",
+  "countInfo": "Hra zvládne nejvýš {{max}} vlastních zbraní, tvých i z komunity dohromady.",
   "community": "Komunita",
   "communityInfo": "Zbraně, které přišly s nainstalovanými mapami, režimy nebo předměty. Tady jen ke čtení.",
   "fromCommunity": "Z komunity (<strong>{{from}}</strong>): jen ke čtení.",

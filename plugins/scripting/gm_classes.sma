@@ -1604,7 +1604,7 @@ stock weapon_words(ent, word[], wlen, cat[], clen)
 	if (!pev_valid(ent))
 		return;
 	new imp = pev(ent, pev_impulse);
-	if (imp >= LSW_IMPULSE && imp < LSW_IMPULSE + 64 && callfunc_begin("api_weapon", "gm_customweapons.amxx") == 1)
+	if (imp >= LSW_IMPULSE && imp < LSW_IMPULSE + 128 && callfunc_begin("api_weapon", "gm_customweapons.amxx") == 1)
 	{
 		new name[32], disp[48], info[5];
 		callfunc_push_int(imp - LSW_IMPULSE);

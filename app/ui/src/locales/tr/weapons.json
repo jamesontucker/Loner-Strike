@@ -24,7 +24,7 @@
   "saveFirst": "Önce kaydet.",
   "makeOneFirst": "Önce bir silah yap.",
   "countOfMax": "{{max}} silahtan {{count}}",
-  "countInfo": "Oyun en fazla 32 özel silah alır; seninkiler ve topluluğunkiler birlikte.",
+  "countInfo": "Oyun en fazla {{max}} özel silah alır; seninkiler ve topluluğunkiler birlikte.",
   "community": "Topluluk",
   "communityInfo": "Kurduğun haritalar, modlar ya da eşyalarla gelen silahlar. Burada salt okunur.",
   "fromCommunity": "Topluluktan (<strong>{{from}}</strong>): salt okunur.",

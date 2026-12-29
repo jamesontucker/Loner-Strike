@@ -401,7 +401,7 @@ new g_HelloUid[33]                       // who those two were set for (their us
 // a custom weapon (Weapon Studio) in a request's arg: CUSTOM_W + its number in gm_customweapons
 // ("drop me a plasma", "buy me a plasma"); CUSTOM_SELF + it: "buy plasma" (for themselves)
 #define CUSTOM_W 100
-#define CUSTOM_SELF 200
+#define CUSTOM_SELF 300                     // (above CUSTOM_W + gm_customweapons' 128 weapons)
 #define TASK_BRING 9461300                  // + bot: bringing a custom weapon bought for a teammate
 new g_BringLine[33], g_BringTo[33], g_BringUser[33], g_BringW[33], Float:g_BringBest[33], Float:g_BringMoved[33], Float:g_BringUntil[33], Float:g_BringGoto[33][3]
 

@@ -24,7 +24,7 @@
   "saveFirst": "Pirma išsaugok.",
   "makeOneFirst": "Pirma sukurk ginklą.",
   "countOfMax": "Ginklų: {{count}} iš {{max}}",
-  "countInfo": "Žaidimas priima iki 32 savų ginklų – tavo ir bendruomenės kartu.",
+  "countInfo": "Žaidimas priima iki {{max}} savų ginklų – tavo ir bendruomenės kartu.",
   "community": "Bendruomenė",
   "communityInfo": "Ginklai, atkeliavę su tavo įdiegtais žemėlapiais, režimais ar daiktais. Čia tik skaitymui.",
   "fromCommunity": "Iš bendruomenės (<strong>{{from}}</strong>): tik skaitymui.",

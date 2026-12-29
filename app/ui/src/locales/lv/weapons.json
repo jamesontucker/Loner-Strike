@@ -24,7 +24,7 @@
   "saveFirst": "Vispirms saglabā.",
   "makeOneFirst": "Vispirms izveido ieroci.",
   "countOfMax": "Ieroči: {{count}} no {{max}}",
-  "countInfo": "Spēle pieņem līdz 32 pielāgotiem ieročiem – taviem un kopienas kopā.",
+  "countInfo": "Spēle pieņem līdz {{max}} pielāgotiem ieročiem – taviem un kopienas kopā.",
   "community": "Kopiena",
   "communityInfo": "Ieroči, kas nāca kopā ar instalētām kartēm, režīmiem vai priekšmetiem. Šeit tikai lasāmi.",
   "fromCommunity": "No kopienas (<strong>{{from}}</strong>): tikai lasāms.",

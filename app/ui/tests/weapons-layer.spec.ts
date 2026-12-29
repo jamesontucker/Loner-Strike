@@ -21,24 +21,25 @@ export const WEAPONS = [
   row("medkit", { more: { kind: "item", item_use: "carry", on_use: "heal hps=50" } }),
 ];
 
+/** The weapons route's answer, for these weapons. */
+const listing = (weapons: unknown[]) => ({
+  game: "Counter-Strike", file: "addons/amxmodx/configs/gamemodes/weapons.ini", exists: true, weapons, installed: [], problems: [],
+  templates: [
+    row("cluster_grenade", { display: "Cluster grenade launcher", projectile: "grenade", more: { proj_split: "cluster_bomblet", proj_fuse: "1.5" } }),
+    row("cluster_bomblet", { display: "Cluster bomblet", projectile: "grenade", more: { part: "1" } }),
+    { ...row("shock_rifle", { display: "Shock rifle (with logic)", spread: "laser" }), logic: { schema: "loner-strike/graph", version: 4, mode: { id: "lsw_shock_rifle", name: "Shock rifle logic", description: "", weapon: "shock_rifle" }, variables: [], comments: [], nodes: [{ id: "n1", type: "wpn.on_hit", pos: { x: 80, y: 80 }, params: { name: "shock_rifle" } }], edges: [] } },
+  ],
+  bases: [{ name: "usp", class: "pistol", mode: "semi", rate: 0.15, clip: 12, ammo_max: 100, slot: 1, speed: 250, team: 0 }],
+  limits: { ranges: [], classes: ["pistol", "smg", "shotgun", "rifle", "sniper", "mg"], fireModes: ["semi", "auto", "burst", "pump", "bolt"], spreads: ["laser", "cone", "pattern"], projectiles: ["none", "bolt", "rocket", "grenade", "plasma"], effects: ["none", "tracer", "explode", "fire", "freeze"], teams: ["any", "t", "ct"], maxWeapons: 128, maxName: 24, maxDisplay: 47, layer: schema },
+});
+
 test.beforeEach(async ({ page }) => {
   // (the weapons' list is on the page in a window this wide)
   if (page.viewportSize()!.width < 1240) await page.setViewportSize({ width: 1240, height: 760 });
   await openSections(page);
   await advanced(page);
   await page.route("**/api/**", (r) => json(r, {}));
-  await page.route("**/api/tools/weapons", (r) =>
-    json(r, {
-      game: "Counter-Strike", file: "addons/amxmodx/configs/gamemodes/weapons.ini", exists: true, weapons: WEAPONS, installed: [], problems: [],
-      templates: [
-        row("cluster_grenade", { display: "Cluster grenade launcher", projectile: "grenade", more: { proj_split: "cluster_bomblet", proj_fuse: "1.5" } }),
-        row("cluster_bomblet", { display: "Cluster bomblet", projectile: "grenade", more: { part: "1" } }),
-        { ...row("shock_rifle", { display: "Shock rifle (with logic)", spread: "laser" }), logic: { schema: "loner-strike/graph", version: 4, mode: { id: "lsw_shock_rifle", name: "Shock rifle logic", description: "", weapon: "shock_rifle" }, variables: [], comments: [], nodes: [{ id: "n1", type: "wpn.on_hit", pos: { x: 80, y: 80 }, params: { name: "shock_rifle" } }], edges: [] } },
-      ],
-      bases: [{ name: "usp", class: "pistol", mode: "semi", rate: 0.15, clip: 12, ammo_max: 100, slot: 1, speed: 250, team: 0 }],
-      limits: { ranges: [], classes: ["pistol", "smg", "shotgun", "rifle", "sniper", "mg"], fireModes: ["semi", "auto", "burst", "pump", "bolt"], spreads: ["laser", "cone", "pattern"], projectiles: ["none", "bolt", "rocket", "grenade", "plasma"], effects: ["none", "tracer", "explode", "fire", "freeze"], teams: ["any", "t", "ct"], maxWeapons: 32, maxName: 24, maxDisplay: 47, layer: schema },
-    }),
-  );
+  await page.route("**/api/tools/weapons", (r) => json(r, listing(WEAPONS)));
   await page.route("**/api/tools/weapons/asset-check", (r) => {
     const b = r.request().postDataJSON() as { path: string };
     return json(r, b.path.includes("mine") ? { ok: false, path: b.path, custom: true, problems: ["It has no reload animation (a sequence named like reload): the weapon shows the wrong pose or none for that."] } : { ok: true, path: b.path, custom: false, problems: [] });
@@ -224,4 +225,14 @@ test("the range without 3D: the flat target instead", async ({ page }) => {
   await expect(page.getByTestId("range")).toHaveCount(0);
   await page.getByRole("option", { name: /chain/ }).first().click();
   await expect(page.getByRole("img", { name: /A player-sized target/ })).toBeVisible();
+});
+
+test("the count note: the server's 128 weapons, near the cap", async ({ page }) => {
+  // (128 on a server, all modes together; the note shows past three quarters of it)
+  const many = Array.from({ length: 100 }, (_, i) => row(`w${String(i).padStart(3, "0")}`, {}));
+  await page.route("**/api/tools/weapons", (r) => json(r, listing(many)));
+  await page.goto("/tools-dev.html?open=weapons");
+  const note = page.locator(".cs-note").filter({ hasText: "100 of 128 weapons" });
+  await expect(note).toBeVisible();
+  await expect(note.locator(".info")).toHaveAttribute("data-info", "The game takes up to 128 custom weapons, your own and the community's together.");
 });

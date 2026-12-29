@@ -24,7 +24,7 @@
   "saveFirst": "Tallenna ensin.",
   "makeOneFirst": "Tee ensin ase.",
   "countOfMax": "Aseita {{count}}/{{max}}",
-  "countInfo": "Pelissä voi olla enintään 32 omaa asetta, omasi ja yhteisön yhteensä.",
+  "countInfo": "Pelissä voi olla enintään {{max}} omaa asetta, omasi ja yhteisön yhteensä.",
   "community": "Yhteisö",
   "communityInfo": "Aseet, jotka tulivat asentamiesi karttojen, tilojen tai esineiden mukana. Täällä vain luettavissa.",
   "fromCommunity": "Yhteisöstä (<strong>{{from}}</strong>): vain luku.",

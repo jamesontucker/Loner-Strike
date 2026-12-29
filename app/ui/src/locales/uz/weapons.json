@@ -24,7 +24,7 @@
   "saveFirst": "Avval saqlang.",
   "makeOneFirst": "Avval qurol yasang.",
   "countOfMax": "Qurollar: {{count}} / {{max}}",
-  "countInfo": "O‘yin ko‘pi bilan 32 ta maxsus qurolni oladi, sizniki va hamjamiyatniki birgalikda.",
+  "countInfo": "O‘yin ko‘pi bilan {{max}} ta maxsus qurolni oladi, sizniki va hamjamiyatniki birgalikda.",
   "community": "Hamjamiyat",
   "communityInfo": "Siz o‘rnatgan kartalar, rejimlar yoki buyumlar bilan kelgan qurollar. Bu yerda faqat o‘qish uchun.",
   "fromCommunity": "Hamjamiyatdan (<strong>{{from}}</strong>): faqat o‘qish uchun.",

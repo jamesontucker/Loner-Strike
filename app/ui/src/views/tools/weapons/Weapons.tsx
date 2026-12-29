@@ -442,7 +442,7 @@ export default function Weapons() {
             </ul>
             {list.length + st.installed.length > st.limits.maxWeapons * 0.75 && (
               <p className="cs-note">
-                {tx("countOfMax", { count: list.length + st.installed.length, max: st.limits.maxWeapons })} <Info text={tx("countInfo")} />
+                {tx("countOfMax", { count: list.length + st.installed.length, max: st.limits.maxWeapons })} <Info text={tx("countInfo", { max: st.limits.maxWeapons })} />
               </p>
             )}
             {st.installed.length > 0 && (

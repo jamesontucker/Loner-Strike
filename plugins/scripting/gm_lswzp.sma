@@ -22,7 +22,8 @@ native zp_core_is_zombie(id);
 #define ZP_ITEM_AVAILABLE 0
 #define ZP_ITEM_DONT_SHOW 2
 
-#define MAX_W 32
+/* gm_customweapons' MAX_W */
+#define MAX_W 128
 
 new g_item[MAX_W];       /* ZP's item id of each of our weapons (-1: not registered) */
 new g_name[MAX_W][32];

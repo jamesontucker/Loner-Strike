@@ -24,7 +24,7 @@
   "saveFirst": "請先儲存。",
   "makeOneFirst": "請先製作一把武器。",
   "countOfMax": "{{count}}/{{max}} 把武器",
-  "countInfo": "遊戲最多支援 32 把自訂武器，你自己的和社群的加起來算。",
+  "countInfo": "遊戲最多支援 {{max}} 把自訂武器，你自己的和社群的加起來算。",
   "community": "社群",
   "communityInfo": "隨你安裝的地圖、模式或道具一起來的武器。在這裡只能檢視。",
   "fromCommunity": "來自社群（<strong>{{from}}</strong>）：唯讀。",

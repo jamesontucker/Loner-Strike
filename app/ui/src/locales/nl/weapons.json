@@ -24,7 +24,7 @@
   "saveFirst": "Sla eerst op.",
   "makeOneFirst": "Maak eerst een wapen.",
   "countOfMax": "Wapens: {{count}} van {{max}}",
-  "countInfo": "Het spel kan maximaal 32 eigen wapens aan, die van jou en van de community samen.",
+  "countInfo": "Het spel kan maximaal {{max}} eigen wapens aan, die van jou en van de community samen.",
   "community": "Community",
   "communityInfo": "Wapens die meekwamen met maps, modi of items die je hebt geïnstalleerd. Hier alleen te bekijken.",
   "fromCommunity": "Van de community (<strong>{{from}}</strong>): alleen te bekijken.",

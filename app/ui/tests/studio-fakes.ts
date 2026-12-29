@@ -24,7 +24,7 @@ export const weaponStatus = (more: Record<string, unknown> = {}) => ({
   bases: ["ak47", "m4a1", "m3", "awp", "usp", "deagle"].map((name) => ({ name, class: name === "m3" ? "shotgun" : name === "awp" ? "sniper" : /usp|deagle/.test(name) ? "pistol" : "rifle", mode: "auto", rate: 0.1, clip: 30, ammo_max: 90, slot: 1, speed: 221, team: 0 })),
   limits: {
     ranges: [range("damage", 0, 1000), range("headshot", 0, 20), range("clip", 1, 250, true), range("reserve", 0, 500, true), range("rate", 0.05, 5), range("reload", 0, 10), range("recoil", 0, 3), range("spread_deg", 0, 30), range("pellets", 1, 24, true), range("range_mod", 0.1, 1), range("range", 64, 8192, true), range("cost", 0, 16000, true), range("ammo_cost", 0, 16000, true), range("speed", 0, 400, true), range("zoom", 0, 2, true), range("proj_speed", 100, 4000, true), range("proj_gravity", 0, 2), range("effect_radius", 0, 1000, true), range("effect_damage", 0, 1000, true), range("burst", 2, 10, true)],
-    classes: ["pistol", "smg", "shotgun", "rifle", "sniper", "mg"], fireModes: ["semi", "auto", "burst", "pump", "bolt"], spreads: ["laser", "cone", "pattern"], projectiles: ["none", "bolt", "rocket", "grenade", "plasma"], effects: ["none", "tracer", "explode", "fire", "freeze"], teams: ["any", "t", "ct"], maxWeapons: 32, maxName: 24, maxDisplay: 31, layer: schema,
+    classes: ["pistol", "smg", "shotgun", "rifle", "sniper", "mg"], fireModes: ["semi", "auto", "burst", "pump", "bolt"], spreads: ["laser", "cone", "pattern"], projectiles: ["none", "bolt", "rocket", "grenade", "plasma"], effects: ["none", "tracer", "explode", "fire", "freeze"], teams: ["any", "t", "ct"], maxWeapons: 128, maxName: 24, maxDisplay: 31, layer: schema,
   },
   ...more,
 });

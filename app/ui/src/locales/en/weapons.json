@@ -24,7 +24,7 @@
   "saveFirst": "Save first.",
   "makeOneFirst": "Make a weapon first.",
   "countOfMax": "{{count}} of {{max}} weapons",
-  "countInfo": "The game takes up to 32 custom weapons, your own and the community's together.",
+  "countInfo": "The game takes up to {{max}} custom weapons, your own and the community's together.",
   "community": "Community",
   "communityInfo": "Weapons that came with maps, modes or items you installed. Read only here.",
   "fromCommunity": "From the community (<strong>{{from}}</strong>): read only.",

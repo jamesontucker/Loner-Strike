@@ -24,7 +24,7 @@
   "saveFirst": "Simpan dulu.",
   "makeOneFirst": "Buat senjata dulu.",
   "countOfMax": "{{count}} dari {{max}} senjata",
-  "countInfo": "Game menampung paling banyak 32 senjata kustom, punyamu dan punya komunitas digabung.",
+  "countInfo": "Game menampung paling banyak {{max}} senjata kustom, punyamu dan punya komunitas digabung.",
   "community": "Komunitas",
   "communityInfo": "Senjata yang ikut datang bersama map, mode atau item yang kamu instal. Di sini hanya bisa dibaca.",
   "fromCommunity": "Dari komunitas (<strong>{{from}}</strong>): hanya bisa dibaca.",

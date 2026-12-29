@@ -24,7 +24,7 @@
   "saveFirst": "Simpan dahulu.",
   "makeOneFirst": "Buat senjata dahulu.",
   "countOfMax": "{{count}} daripada {{max}} senjata",
-  "countInfo": "Game menerima sehingga 32 senjata tersuai, milik anda dan komuniti sekali.",
+  "countInfo": "Game menerima sehingga {{max}} senjata tersuai, milik anda dan komuniti sekali.",
   "community": "Komuniti",
   "communityInfo": "Senjata yang datang bersama map, mode atau item yang anda pasang. Baca sahaja di sini.",
   "fromCommunity": "Dari komuniti (<strong>{{from}}</strong>): baca sahaja.",
