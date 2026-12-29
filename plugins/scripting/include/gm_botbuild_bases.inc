@@ -2855,6 +2855,27 @@ bool:sb_try(id, s, chance)
 bool:sb_turn(id, s)
 {
 	new w = g_RpWho[s], Float:p[3], i = sb_idx(s)
+	// (the one whose turn it is getting nowhere - off the way, not a step further in 5 s: the turn goes on, as the next in a
+	// queue goes past someone who's stopped. Held by one standing still by the start, aztec's and street's builders all
+	// waited out the prep)
+	static Float:tAt[MAX_ACT][3], Float:tSince[MAX_ACT], tWho[MAX_ACT]
+	if (w && human_bot(w) && g_BotBase[w] == s && g_WalkIn[w] && g_RpBase[w] < 0 && g_RpFails[w] < 2)
+	{
+		new Float:now = get_gametime()
+		pev(w, pev_origin, p)
+		if (tWho[s] != w || get_distance_f(p, tAt[s]) > 24.0 || now - tSince[s] > 30.0)
+		{
+			tWho[s] = w
+			vec_copy(p, tAt[s])
+			tSince[s] = now
+		}
+		else if (now - tSince[s] > 5.0)
+		{
+			dbg("way in, slot %d: builder %d's turn, still at %.0f %.0f %.0f 5 s: the next one's", s, w, p[0], p[1], p[2])
+			g_RpFails[w] = 2
+			tSince[s] = now
+		}
+	}
 	if (w != id && w && human_bot(w) && g_BotBase[w] == s && g_WalkIn[w] && g_RpFails[w] < 2)
 	{
 		// (unless that one's still on its way and this one's here)
