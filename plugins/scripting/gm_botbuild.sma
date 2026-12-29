@@ -4503,8 +4503,9 @@ public task_tick()
 			if (get_pcvar_num(g_pDebug) >= 2 && now >= trace[id])
 			{
 				trace[id] = now + 0.5
-				log_amx("[botbuild] prep %.1f: %d at %.0f %.0f %.0f in %d kept %d walk %d replay %d nav %d task %d post %.0f %.0f %.0f", now - g_PrepAt, id, at[0], at[1], at[2],
-					in_base(id), g_Kept[id], g_WalkIn[id], g_RpBase[id] >= 0, botnav_status(id), g_Task[id], g_Post[id][0], g_Post[id][1], g_Post[id][2])
+				log_amx("[botbuild] prep %.1f: %d at %.0f %.0f %.0f in %d kept %d walk %d replay %d nav %d task %d post %.0f %.0f %.0f step %.0f %.0f goal %.0f %.0f", now - g_PrepAt, id, at[0], at[1], at[2],
+					in_base(id), g_Kept[id], g_WalkIn[id], g_RpBase[id] >= 0, botnav_status(id), g_Task[id], g_Post[id][0], g_Post[id][1], g_Post[id][2],
+					g_Step[id][0], g_Step[id][1], g_Goal[id][0], g_Goal[id][1])
 			}
 		}
 		// (correctness log: a builder on its way in that hasn't got 32 further in 10 s)
